@@ -114,6 +114,8 @@ func Sonarr(d Deps) http.Handler {
 	mux.HandleFunc("POST /seasonpass", h.seasonPass)
 	mux.HandleFunc("GET /episode", h.listEpisodes)
 	mux.HandleFunc("GET /episodefile", h.episodeFiles)
+	mux.HandleFunc("GET /episodefile/{id}", h.episodeFile)
+	mux.HandleFunc("DELETE /episodefile/{id}", h.deleteEpisodeFile)
 	mux.HandleFunc("PUT /episode/monitor", h.monitorEpisodes)
 	mux.HandleFunc("GET /episode/{id}", h.getEpisode)
 	mux.HandleFunc("PUT /episode/{id}", h.putEpisode)
@@ -144,6 +146,7 @@ func Radarr(d Deps) http.Handler {
 	mux.HandleFunc("GET /history/movie", h.titleHistory)
 	mux.HandleFunc("GET /moviefile", h.movieFiles)
 	mux.HandleFunc("GET /moviefile/{id}", h.movieFile)
+	mux.HandleFunc("DELETE /moviefile/{id}", h.deleteMovieFile)
 	mux.HandleFunc("GET /calendar", h.calendarMovies)
 	return h.serve(mux)
 }

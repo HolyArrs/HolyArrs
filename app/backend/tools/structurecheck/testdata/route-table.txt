@@ -48,10 +48,12 @@ DELETE /blocklist/bulk auth=unlisted scope=admin assurance=false part=-
 DELETE /blocklist/{id} auth=unlisted scope=admin assurance=false part=-
 DELETE /customformat/{id} auth=unlisted scope=admin assurance=false part=-
 DELETE /delayprofile/{id} auth=unlisted scope=admin assurance=false part=-
+DELETE /episodefile/{id} auth=unlisted scope=admin assurance=false part=-
 DELETE /indexer/{id} auth=unlisted scope=admin assurance=false part=-
 DELETE /lidarr/ auth=manage_library scope=compat assurance=false part=music
 DELETE /movie/editor auth=unlisted scope=admin assurance=false part=-
 DELETE /movie/{id} auth=unlisted scope=admin assurance=false part=-
+DELETE /moviefile/{id} auth=unlisted scope=admin assurance=false part=-
 DELETE /notification/{id} auth=unlisted scope=admin assurance=false part=-
 DELETE /qualityprofile/{id} auth=unlisted scope=admin assurance=false part=-
 DELETE /queue/bulk auth=unlisted scope=admin assurance=false part=-
@@ -348,6 +350,7 @@ GET /diskspace auth=unlisted scope=admin assurance=false part=-
 GET /episode auth=unlisted scope=admin assurance=false part=-
 GET /episode/{id} auth=unlisted scope=admin assurance=false part=-
 GET /episodefile auth=unlisted scope=admin assurance=false part=-
+GET /episodefile/{id} auth=unlisted scope=admin assurance=false part=-
 GET /exclusions/paged auth=unlisted scope=admin assurance=false part=-
 GET /health auth=unlisted scope=admin assurance=false part=-
 GET /healthz auth=unlisted scope=admin assurance=false part=core
