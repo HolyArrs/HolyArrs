@@ -193,6 +193,7 @@ func trackersFor(links []string) []string {
 
 // realSeeders replaces each torrent's seeder count with the most any tracker reports, when a tracker knows the torrent. Sites sometimes invent counts. A torrent no tracker knows (a private one) or no answer at all keeps the site's number. all is changed in place.
 func (s *Searcher) realSeeders(ctx context.Context, all []found) {
+	s.learnHashes(ctx, all)
 	var links, hashes []string
 	byHash := map[string][]int{}
 	for i, f := range all {
