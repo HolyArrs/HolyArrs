@@ -506,16 +506,18 @@ type Query struct {
 
 // Item is one search result, before parsing and judging.
 type Item struct {
-	Title     string
-	GUID      string
-	Link      string
-	Size      int64
-	Protocol  string
-	Seeders   *int
-	Peers     *int
-	Published time.Time
-	InfoHash  string
-	Files     int
+	Title    string
+	GUID     string
+	Link     string
+	Size     int64
+	Protocol string
+	Seeders  *int
+	// ClaimedSeeders is the count the site gave, kept when trackers gave a different one (see realSeeders). nil: Seeders is still the site's.
+	ClaimedSeeders *int
+	Peers          *int
+	Published      time.Time
+	InfoHash       string
+	Files          int
 	// InfoURL is the release's own page on the Source; "" when it gives none.
 	InfoURL string
 	// TVDB, TMDb and IMDb are the ids the Source gives for the release's

@@ -14,11 +14,13 @@ import (
 
 // ReleaseFacts is what the judge needs to know about one search result.
 type ReleaseFacts struct {
-	Name           string
-	Parse          releasename.Result
-	Size           int64
-	Protocol       string // torrent, usenet or a plugin's own download type
-	Seeders        *int
+	Name     string
+	Parse    releasename.Result
+	Size     int64
+	Protocol string // torrent, usenet or a plugin's own download type
+	Seeders  *int
+	// ClaimedSeeders is the count the site gave when Seeders was replaced by what trackers saw; nil otherwise.
+	ClaimedSeeders *int
 	PublishedAt    time.Time
 	InfoHash       string
 	Files          []string
@@ -572,6 +574,9 @@ func Judge(rel ReleaseFacts, set SlotSet, rules PickRulesBody) Verdict {
 			v.add("hard", "seeders", "pass", seedersLine(*rel.Seeders, *set.MinSeeders, false), 0)
 		}
 	}
+	if rel.Protocol == "torrent" && rel.Seeders != nil && rel.ClaimedSeeders != nil && seedersFar(*rel.ClaimedSeeders, *rel.Seeders) {
+		v.add("hard", "seeders_claimed", "warn", fmt.Sprintf("the site said %d seeders; trackers see %d", *rel.ClaimedSeeders, *rel.Seeders), 0)
+	}
 	switch {
 	case set.Out && set.GateDetail != "":
 		v.add("hard", "gate", "pass", set.GateDetail, 0)
@@ -697,4 +702,14 @@ func seedersLine(n, min int, failed bool) string {
 		return fmt.Sprintf("%d %s, needs at least %d", n, word, min)
 	}
 	return fmt.Sprintf("%d %s, at least %d", n, word, min)
+}
+
+// seedersFar says the site's count and the trackers' count differ by more than a quarter and by more than 5 seeders.
+func seedersFar(claimed, real int) bool {
+	d := claimed - real
+	if d < 0 {
+		d = -d
+	}
+	hi := max(claimed, real)
+	return d > 5 && d*4 > hi
 }
