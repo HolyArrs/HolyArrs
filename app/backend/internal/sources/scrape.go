@@ -214,7 +214,7 @@ func (s *Searcher) realSeeders(ctx context.Context, all []found) {
 	}
 	scrape := s.Scrape
 	if scrape == nil {
-		scrape = defaultScrape
+		scrape = scrapeFor()
 	}
 	applyRealSeeders(all, byHash, scrape(ctx, trackersFor(links), hashes))
 }
