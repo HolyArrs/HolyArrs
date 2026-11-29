@@ -14,11 +14,11 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
-// replacedInPlace says the file a rescan just read is not the one its
+// fileReplacedInPlace says the file a rescan just read is not the one its
 // stored facts were read from: both reads stamped the file, and its size or
 // modified time changed. A file with no stamp yet (facts from before the
 // stamps) is not taken for replaced.
-func replacedInPlace(old, fresh map[string]any) bool {
+func fileReplacedInPlace(old, fresh map[string]any) bool {
 	oldSize, ok := inspectionSize(old["inspection_size"])
 	newSize, ok2 := inspectionSize(fresh["inspection_size"])
 	if !ok || !ok2 || old["inspection_modified"] == nil {
