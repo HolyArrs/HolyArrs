@@ -472,9 +472,11 @@ func downloaderStuck(list []domain.Download, have map[string]Job, stallAfter tim
 		if j.State != StateDownloading || j.Progress >= 1 {
 			continue
 		}
-		if j.Progress == 0 && d.Progress == 0 && (d.ProgressAt == nil || now.Sub(*d.ProgressAt) < stallAfter) {
-			// A fresh grab that never started (the next one sent in while the
-			// connection is down) proves nothing either way.
+		if j.Progress == 0 && d.Progress == 0 {
+			// A grab that never started proves nothing either way: a fresh one may be
+			// the next one sent in while the connection is down, and an old one is
+			// most likely a dead torrent. Counting dead ones held every download's
+			// clock whenever only dead ones were left, so none of them ever failed.
 			continue
 		}
 		if j.Progress > d.Progress || d.ProgressAt == nil || now.Sub(*d.ProgressAt) < stallAfter {
