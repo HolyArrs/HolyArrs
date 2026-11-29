@@ -6,6 +6,22 @@ All notable changes to HolyArrs are listed here. The format follows [Keep a Chan
 ### Added
 - Plugins has a Refresh button that checks for new plugins right away.
 
+## [1.3.11] - 2026-11-29
+### Added
+- Plugins can add subtitle sites, even ones that write subtitles from the audio. ([#327](https://github.com/HolyArrs/HolyArrs/issues/327))
+- Save a movie or episode file to your device. ([#784](https://github.com/HolyArrs/HolyArrs/issues/784))
+- Pick the page HolyArrs opens on: Home, Explore, New & Popular or Library. ([#785](https://github.com/HolyArrs/HolyArrs/issues/785))
+- Set tags on a title from its Library tab or when adding it. ([#1001](https://github.com/HolyArrs/HolyArrs/issues/1001))
+- Want an episode in one Version only, like just the dub. ([#842](https://github.com/HolyArrs/HolyArrs/issues/842))
+- qBittorrent can move imported torrents to one category or one per type. ([#1098](https://github.com/HolyArrs/HolyArrs/issues/1098))
+### Fixed
+- Releases rank by the seeder counts the trackers really see. ([#1059](https://github.com/HolyArrs/HolyArrs/issues/1059))
+- Symlinked downloads import when links are followed. ([#754](https://github.com/HolyArrs/HolyArrs/issues/754))
+- A file replaced in place is read again on rescan. ([#832](https://github.com/HolyArrs/HolyArrs/issues/832))
+### Community plugins
+- [Whisper Subtitles](https://github.com/mandopatriot/whisper-subtitles) by [@mandopatriot](https://github.com/mandopatriot)
+- [Discord](https://github.com/NotCavnfox/holyarrs-discord) by [@NotCavnfox](https://github.com/NotCavnfox)
+
 ## [1.3.8] - 2026-11-29
 ### Added
 - Needs a decision alerts open the download they are about. ([#939](https://github.com/HolyArrs/HolyArrs/issues/939))
