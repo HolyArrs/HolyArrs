@@ -32,6 +32,8 @@ Already run one of them? Linking brings in every site at once.
 
    You should see how many Sources were added.
 
+   With Prowlarr, each indexer becomes a Source for shows, movies or music, going by the categories it has.
+
 :::caution
 Prowlarr needs a HolyArrs password on your account first. The card links to your account page if you have none.
 :::
@@ -79,7 +81,7 @@ Press **Unlink** on the card, then pick:
 | **Unreachable** | No answer, or an answer HolyArrs could not read |
 | **Key turned down** or **Key refused** | The key was not accepted |
 | **Slowed down** | The Source asked HolyArrs to wait |
-| **Blocked** | The site has a bot check, such as Cloudflare. Use Jackett or Prowlarr for it |
+| **Blocked** | The site has a bot check, such as Cloudflare. Use Jackett or Prowlarr for it, or the [FlareSolverr plugin](flaresolverr.md) |
 | **Paused** | You paused it. Press **Resume** to use it again |
 
 A failing Source is retried by itself: after 1 minute at first, then at double the wait each time, up to 6 hours. The Source shows the next try. **Try now** tries at once.
@@ -93,7 +95,7 @@ A failing Source is retried by itself: after 1 minute at first, then at double t
 | HolyArrs could not reach the Source | Check that Jackett, Prowlarr or the site is running and the address and port are right |
 | The answer is not a feed HolyArrs can read | The address is not a Torznab or Newznab feed. Copy it again |
 | The Source asked HolyArrs to slow down | Wait, or raise **Least time between calls** under **Limits** |
-| The site has a bot check | Add the site to Jackett or Prowlarr and link it, or install a bot-check plugin. A Source with a key needs its key typed again after the plugin is installed or changed |
+| The site has a bot check | Add the site to Jackett or Prowlarr and link it, or install a bot-check plugin such as [FlareSolverr](flaresolverr.md). A Source with a key needs its key typed again after the plugin is installed or changed |
 | Prowlarr will not link | Set a HolyArrs password first. Check Prowlarr can reach the address on the card |
 | Another app stopped working after linking Prowlarr | You replaced a key. Give that app the new key |
 
@@ -109,7 +111,7 @@ More in [Troubleshooting](../../help/troubleshooting/).
 | Media | Which kinds of title it is asked about: movies, TV shows, music | | A site carries one kind only |
 | Priority | 1 to 50. Lower is asked first and wins ties between equal Releases | 25 | You trust one Source more |
 | Fewest seeders | Torrents with fewer seeders are skipped | 1 | You want healthier torrents |
-| Tags | Only titles with a matching tag use it. Empty means all titles | Empty | A Source is for some titles only |
+| Tags | Only titles with a matching tag use it. Empty means all titles. A title without tags uses only Sources without tags. A title gets its tags from its Library folder, from Tags when it is added, or from the Tags row on its Library tab | Empty | A Source is for some titles only |
 | Send downloads to | Every Release chosen from this Source goes only to this Downloader, whatever the title's tags. If that Downloader is paused or down, the download waits and never goes to another one. If it is removed, the Source goes back to any Downloader and its settings say so | Any Downloader | Private trackers that must use their own torrent app |
 | Limits | **Most searches per window**, **Window (hours)**, **Least time between calls (ms)**, **Give up after (seconds)**. 0 is no limit, except give up after: 1 to 300 | 0 | The site has a daily cap or slows you down |
 | Proxy | Sends every call through an HTTP or SOCKS5 proxy, such as `socks5://name@host:1080` or `http://host:3128` | Empty | The site needs another route |

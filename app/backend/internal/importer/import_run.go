@@ -133,7 +133,11 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 	if it.Runtime != nil {
 		minutes = *it.Runtime
 	}
-	up, err := checkUpgrade(ctx, db, sl, ver, d, root, plan, cands, im.refuseFakes(ctx, db), minutes)
+	original := ""
+	if ti.OriginalLanguage != nil {
+		original = *ti.OriginalLanguage
+	}
+	up, err := checkUpgrade(ctx, db, sl, ver, d, root, plan, cands, im.refuseFakes(ctx, db), minutes, original)
 	if err != nil {
 		return nil, err
 	}
@@ -148,7 +152,7 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 		im.lowSpace(ctx, lowSpace, sl.ID, ti.ID, d.ID, by)
 	}
 	if up.lie != "" && !hasMain(plan) && !gone {
-		slotTo, err := im.reject(ctx, imp, sl, d, up.lie, by, up.old != nil, ver.KeepUpToDate && it.KeepUpToDate)
+		slotTo, err := im.reject(ctx, imp, sl, d, up.lie, by, up.old != nil, mediafiles.SlotKept(sl, it.KeepUpToDate, ver.KeepUpToDate))
 		if err != nil {
 			return imp, err
 		}
@@ -332,7 +336,7 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 			}
 		}
 	}
-	slotTo, reason := mediafiles.SlotNeedsADecision, im.nothingPlaced(dr, d.FilesSeen, plan)
+	slotTo, reason := mediafiles.SlotNeedsADecision, waitForFiles(d, im.nothingPlaced(dr, d.FilesSeen, plan), time.Now())
 	if why := notPlacedWhy(root, plan, imp.Result); why != "" {
 		reason = why
 	} else if why := im.unseenWhy(dr, d.FilesSeen, root, rootOK, plan, len(cands) == 0); why != "" {
@@ -451,7 +455,7 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 		if err := mediafiles.MoveSlotTx(tx, sl.ID, slotTo, reason, by); err != nil {
 			return err
 		}
-		if slotTo == mediafiles.SlotInLibrary && !ge && ver.KeepUpToDate && it.KeepUpToDate {
+		if slotTo == mediafiles.SlotInLibrary && !ge && mediafiles.SlotKept(sl, it.KeepUpToDate, ver.KeepUpToDate) {
 			slotTo = mediafiles.SlotBetterWanted
 			return mediafiles.MoveSlotTx(tx, sl.ID, slotTo, reason+"; below good enough, so a better copy is sought", by)
 		}

@@ -157,6 +157,13 @@
               "none"
             ],
             "type": "string"
+          },
+          "tags": {
+            "description": "Tags put on the title next to its Library folder's tags for new titles; tagged Sources and Downloaders serve only titles that share one. Cleaned like every tag: lowercase, spaces become '-', at most 20 of 40 characters.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
           }
         },
         "required": [
@@ -196,6 +203,13 @@
           },
           "search_on_add": {
             "type": "boolean"
+          },
+          "tags": {
+            "description": "Tags put on the title next to its Library folder's tags for new titles; tagged Sources and Downloaders serve only titles that share one. Cleaned like every tag: lowercase, spaces become '-', at most 20 of 40 characters.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
           }
         },
         "required": [
@@ -6090,12 +6104,13 @@
             "type": "string"
           },
           "made": {
-            "description": "What made the subtitle when a person did not: HolyArrs's own translation (whole or partial) or a site's machine-made file. Left out: a person.",
+            "description": "What made the subtitle when a person did not: HolyArrs's own translation (whole or partial), a site's machine-made file, or a file written from the video's own audio (transcribed, from a plugin site). Left out: a person.",
             "enum": [
               "translated",
               "translated_partial",
               "ai_translated",
-              "machine_translated"
+              "machine_translated",
+              "transcribed"
             ],
             "type": "string"
           },
@@ -6645,7 +6660,8 @@
               "bsplayer",
               "napiprojekt",
               "napisy24",
-              "assrt"
+              "assrt",
+              "plugin"
             ],
             "type": "string"
           },
@@ -6922,6 +6938,16 @@
             "type": "integer"
           },
           "release_gate": {
+            "type": "string"
+          },
+          "season_choice": {
+            "description": "Shows only.",
+            "enum": [
+              "all",
+              "future",
+              "latest",
+              "none"
+            ],
             "type": "string"
           },
           "tags": {
@@ -17823,7 +17849,7 @@
     },
     "/api/v1/files/{id}/subtitles/choose": {
       "post": {
-        "description": "Saves one candidate from the choices at any score; it replaces a subtitle HolyArrs saved for that language (held aside).",
+        "description": "Saves one candidate from the choices at any score; it replaces a subtitle HolyArrs saved for that language (held aside). A plugin site's candidate is made in a Job of its own, which may take an hour: the answer is then 202.",
         "operationId": "chooseSubtitle",
         "parameters": [
           {
@@ -17872,6 +17898,26 @@
               }
             },
             "description": "Saved path."
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "making": {
+                      "description": "A plugin site makes it in a Job of its own.",
+                      "type": "boolean"
+                    },
+                    "path": {
+                      "description": "Empty until the Job saves it.",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A plugin site is making it."
           },
           "400": {
             "content": {
@@ -25827,6 +25873,30 @@
         "x-holyarrs-scope": "admin"
       }
     },
+    "/api/v1/plugin-hooks/subtitles": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "A job (search, or make one offered subtitle), or 204 when none came"
+          }
+        },
+        "summary": "Next subtitle-site job for a plugin",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "owner",
+        "x-holyarrs-scope": "admin"
+      },
+      "post": {
+        "responses": {
+          "200": {
+            "description": "Answer taken"
+          }
+        },
+        "summary": "Answer a subtitle-site job",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "owner",
+        "x-holyarrs-scope": "admin"
+      }
+    },
     "/api/v1/plugin-hooks/tools": {
       "get": {
         "responses": {
@@ -26149,6 +26219,23 @@
           }
         },
         "summary": "Let plugins that list websites run without the network lock",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "owner",
+        "x-holyarrs-scope": "admin"
+      }
+    },
+    "/api/v1/plugins/refresh": {
+      "post": {
+        "description": "Owner only, never with an API key. Fetches the signed plugin lists and the language list from the plugin list server now instead of at the next 6-hour check; a second press within 30 seconds fetches nothing and answers changed false.",
+        "responses": {
+          "200": {
+            "description": "The plugin list, and whether a newer signed list came"
+          },
+          "502": {
+            "description": "The plugin list server could not be reached or its lists did not check out"
+          }
+        },
+        "summary": "Refresh the plugin lists",
         "x-holyarrs-part": "core",
         "x-holyarrs-permission": "owner",
         "x-holyarrs-scope": "admin"
@@ -35800,6 +35887,135 @@
         "x-holyarrs-scope": "admin"
       }
     },
+    "/api/v1/users/new-people": {
+      "put": {
+        "description": "Owner only. The request permissions every new member starts with: people who sign in with Plex, Jellyfin, Emby, single sign-on or a trusted proxy, people imported from a media server, and invites that pick none. Kids stay ask-only. Only ask, auto_approve and auto_approve_four_k are accepted.",
+        "operationId": "setNewPeoplePerms",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "perms": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "perms"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "options": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    "perms": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    "to_change": {
+                      "type": "integer"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Saved."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "A permission is unknown, not allowed for new people, or 4K is ticked without auto-approve."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Only the owner, with a recent password sign-in."
+          }
+        },
+        "summary": "Choose what new people start with",
+        "tags": [
+          "People"
+        ],
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "owner",
+        "x-holyarrs-scope": "admin"
+      }
+    },
+    "/api/v1/users/new-people/apply": {
+      "post": {
+        "description": "Owner only. Sets the saved list on every member who is not a Kid, leaving the owner, admins, Kids and any other power a member holds alone. Answers how many members changed.",
+        "operationId": "applyNewPeoplePerms",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "changed": {
+                      "type": "integer"
+                    },
+                    "perms": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Done."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Only the owner, with a recent password sign-in."
+          }
+        },
+        "summary": "Apply what new people start with to current members",
+        "tags": [
+          "People"
+        ],
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "owner",
+        "x-holyarrs-scope": "admin"
+      }
+    },
     "/api/v1/users/{id}": {
       "delete": {
         "description": "Signs the person out and removes their keys, links and two-factor; what they asked for stays. Nobody removes the owner or themself, and only the owner removes an admin.",
@@ -36493,7 +36709,7 @@
   "x-holyarrs-scopes": {
     "admin": "People, invites, ask limits, API keys, password and two-factor sign-in, sign-in settings, backups (list, download, restore) and the outside-service key settings: every route only the owner or an admin may use, the key and sign-in routes of My account, and every GET route not marked read. Making or promoting an admin also needs the control scope.",
     "all": "Read, write and admin together (every route but the controls). Every key made before scopes existed holds this one.",
-    "compat": "The arr API only (/sonarr/ and /radarr/, for Seerr and Overseerr). Only the keys made for it (POST /api/v1/settings/old-app-api/keys/{side}) hold this scope; an API key cannot be made with it.",
+    "compat": "The arr API only (/sonarr/ and /radarr/, for Seerr and Overseerr, and /lidarr/ for Prowlarr). Only the keys made for it (POST /api/v1/settings/old-app-api/keys/{side}) hold this scope; an API key cannot be made with it.",
     "control": "The controls: part switches, stage pause, resume and restart, reconnecting one linked app, whole-app restart, restart in safe mode and shut down.",
     "health_read": "Health states only, for monitoring companions.",
     "mcp": "An AI connection only: the AI tools route and nothing else. The tools act as the key's person, within their permissions.",

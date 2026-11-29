@@ -24,6 +24,8 @@ type queued struct {
 	kind   string
 	id     int64
 	params map[string]any
+	key    string
+	at     time.Time // zero unless queued for later
 }
 
 // svc builds a Service on the fixture with the lab's fake site added.
@@ -34,8 +36,12 @@ func svc(t *testing.T, f *fix, site *fakesite.Site) (*Service, *[]queued) {
 	t.Cleanup(srv.Close)
 	s := &Service{Store: f.st}
 	var q []queued
-	s.Enqueue = func(_ context.Context, kind string, subj *domain.Subject, params map[string]any, _ string) error {
-		q = append(q, queued{kind, subj.ID, params})
+	s.Enqueue = func(_ context.Context, kind string, subj *domain.Subject, params map[string]any, key string) error {
+		q = append(q, queued{kind: kind, id: subj.ID, params: params, key: key})
+		return nil
+	}
+	s.EnqueueAt = func(_ context.Context, kind string, subj *domain.Subject, params map[string]any, key string, at time.Time) error {
+		q = append(q, queued{kind: kind, id: subj.ID, params: params, key: key, at: at})
 		return nil
 	}
 	if _, err := AddSite(context.Background(), f.st, nil, SiteInput{Kind: "fake", URL: srv.URL, AllowLocalNetwork: true,
@@ -311,6 +317,32 @@ func TestService_SyncAndTurnDown(t *testing.T) {
 	}
 	if _, err := s.Sync(ctx, nr.ID, subtext.Fix{}, domain.System); err == nil {
 		t.Fatal("empty fix")
+	}
+	// A subtitle that was already beside the video is not ours to retime.
+	if err := f.st.Write(ctx, func(tx *sql.Tx) error {
+		_, err := tx.ExecContext(ctx, "UPDATE subtitles SET origin = 'found' WHERE id = ?", nr.ID)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	before, _ := os.ReadFile(f.abs(rel))
+	if _, err := s.Sync(ctx, nr.ID, subtext.Fix{OffsetMS: 1000}, domain.System); err != ErrNotOurs {
+		t.Fatalf("found subtitle: %v", err)
+	}
+	if after, _ := os.ReadFile(f.abs(rel)); string(after) != string(before) {
+		t.Fatal("found subtitle was changed")
+	}
+	if _, err := s.CleanAgain(ctx, nr.ID, domain.System); err != ErrNotOurs {
+		t.Fatalf("clean found subtitle: %v", err)
+	}
+	if after, _ := os.ReadFile(f.abs(rel)); string(after) != string(before) {
+		t.Fatal("found subtitle was cleaned")
+	}
+	if err := f.st.Write(ctx, func(tx *sql.Tx) error {
+		_, err := tx.ExecContext(ctx, "UPDATE subtitles SET origin = 'fetched' WHERE id = ?", nr.ID)
+		return err
+	}); err != nil {
+		t.Fatal(err)
 	}
 	if err := s.TurnDown(ctx, nr.ID, "wrong film", domain.System); err != nil {
 		t.Fatal(err)
