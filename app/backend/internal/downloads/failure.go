@@ -140,9 +140,10 @@ func (m *Manager) RemoveSaid(ctx context.Context, downloadID int64, c RemoveChoi
 	cleanNow := m.now()
 	next.CleanedAt = &cleanNow
 	search := c.TurnDown && c.SearchAgain
-	var moved []int64
+	var moved, freed []int64
 	rest := map[int64]mediafiles.SlotState{}
 	err = m.Store.Write(ctx, func(tx *sql.Tx) error {
+		moved, freed = nil, nil
 		// Read the state again inside the write so an earlier sync that ended the download wins.
 		var cur string
 		if err := tx.QueryRow("SELECT state FROM downloads WHERE id = ?", d.ID).Scan(&cur); err != nil {
@@ -178,7 +179,24 @@ func (m *Manager) RemoveSaid(ctx context.Context, downloadID int64, c RemoveChoi
 			if err := tx.QueryRow("SELECT state, active_download_id, file_id FROM slots WHERE id = ?", sid).Scan(&state, &active, &file); err != nil {
 				continue
 			}
-			if !active.Valid || active.Int64 != d.ID || (state != string(mediafiles.SlotDownloading) && state != string(mediafiles.SlotStalled)) {
+			if !active.Valid || active.Int64 != d.ID {
+				continue
+			}
+			if state == string(mediafiles.SlotNeedsADecision) {
+				// An import waiting in Review goes with its download (#1070).
+				to, err := releaseDecisionTx(tx, sid, reason, by)
+				if err != nil {
+					return err
+				}
+				rest[sid] = to
+				if search && to != mediafiles.SlotInLibrary {
+					moved = append(moved, sid)
+				} else {
+					freed = append(freed, sid)
+				}
+				continue
+			}
+			if state != string(mediafiles.SlotDownloading) && state != string(mediafiles.SlotStalled) {
 				continue
 			}
 			if err := mediafiles.MoveSlotTx(tx, sid, mediafiles.SlotFailed, reason, by); err != nil {
@@ -220,9 +238,16 @@ func (m *Manager) RemoveSaid(ctx context.Context, downloadID int64, c RemoveChoi
 	if !gone && !later {
 		note = m.removeFromClient(ctx, dr, d.ID, &next, c.DeleteFiles)
 	}
+	for _, sid := range freed {
+		m.publish("slot", map[string]any{"id": sid, "state": rest[sid], "reason": reason})
+	}
 	for _, sid := range moved {
 		if search {
-			m.publish("slot", map[string]any{"id": sid, "state": mediafiles.SlotFailed, "reason": reason})
+			st, ok := rest[sid]
+			if !ok {
+				st = mediafiles.SlotFailed
+			}
+			m.publish("slot", map[string]any{"id": sid, "state": st, "reason": reason})
 			if m.OnFailed != nil {
 				m.OnFailed(ctx, sid)
 			}
