@@ -6,6 +6,16 @@ All notable changes to HolyArrs are listed here. The format follows [Keep a Chan
 ### Added
 - Plugins has a Refresh button that checks for new plugins right away.
 
+## [1.3.9] - 2026-11-29
+### Fixed
+- Album tracks named with "&" or a shorter title import again. ([#1049](https://github.com/HolyArrs/HolyArrs/issues/1049))
+- Usenet albums are no longer refused for their file count. ([#1046](https://github.com/HolyArrs/HolyArrs/issues/1046))
+- An album grab that waits in the queue keeps all its tracks. ([#1048](https://github.com/HolyArrs/HolyArrs/issues/1048))
+- Sources work again through proxies like Gluetun. ([#718](https://github.com/HolyArrs/HolyArrs/issues/718))
+- A failed metadata lookup no longer counts as refreshed. ([#1013](https://github.com/HolyArrs/HolyArrs/pull/1013))
+- Plugins get their key when the owner allows running without the file lock. ([#746](https://github.com/HolyArrs/HolyArrs/issues/746))
+- A file matched by hand shows its quality right away. ([#1038](https://github.com/HolyArrs/HolyArrs/issues/1038))
+
 ## [1.3.8] - 2026-11-29
 ### Added
 - Needs a decision alerts open the download they are about. ([#939](https://github.com/HolyArrs/HolyArrs/issues/939))
