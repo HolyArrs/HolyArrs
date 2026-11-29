@@ -45,6 +45,7 @@ type Target struct {
 	Edition     string
 	IDs         map[string]string
 	Naming      *mediafiles.NamingSettings
+	ReleaseName string // the grabbed release, when the download is a grab
 }
 
 func (t Target) fileName(p releasename.Result, source string) string {
@@ -226,6 +227,7 @@ func Plan(cands []Candidate, t Target) []mediafiles.PlanStep {
 	ref := mediafiles.TitleRef{ID: t.TitleID, Name: t.TitleName, Aliases: t.Aliases, Year: t.Year}
 	var steps []mediafiles.PlanStep
 	var mains []int
+	videos := videoFiles(cands)
 	for _, c := range cands {
 		ext := strings.ToLower(filepath.Ext(c.Path))
 		s := mediafiles.PlanStep{SourceFile: c.Path, TargetSlotIDs: []int64{}, Why: []string{}}
@@ -255,6 +257,7 @@ func Plan(cands []Candidate, t Target) []mediafiles.PlanStep {
 					p, m = gp, gm
 				}
 			}
+			m = grabbedMovie(c, p, m, t, ref, videos)
 			s.Confidence = confidence(m.Conf)
 			if m.Title == nil {
 				s.Method, s.Why = "refuse", []string{"does not match the Title: " + m.Detail}
