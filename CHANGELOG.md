@@ -6,6 +6,18 @@ All notable changes to HolyArrs are listed here. The format follows [Keep a Chan
 ### Added
 - Plugins has a Refresh button that checks for new plugins right away.
 
+## [1.3.10] - 2026-11-29
+### Added
+- Link an album to its folder by hand, with a preview. ([#898](https://github.com/HolyArrs/HolyArrs/issues/898))
+- Plugins pick their folders from your Library folders. ([#1030](https://github.com/HolyArrs/HolyArrs/issues/1030))
+- Settings warns when tags leave titles with no Source to search. ([#1003](https://github.com/HolyArrs/HolyArrs/issues/1003))
+### Fixed
+- Stall times go under an hour; dead grabs no longer block them. ([#1058](https://github.com/HolyArrs/HolyArrs/issues/1058))
+- Library shows titles in your language, like Explore. ([#1044](https://github.com/HolyArrs/HolyArrs/issues/1044))
+- A refused movie download is cleared from its Downloader. ([#1053](https://github.com/HolyArrs/HolyArrs/pull/1053))
+### Thanks
+Thanks to [@Jaylouisw](https://github.com/HolyArrs/HolyArrs/pull/1019), [@wai-lau](https://github.com/HolyArrs/HolyArrs/pull/1057), [@NiftyMule](https://github.com/HolyArrs/HolyArrs/pull/1045), [@NotCavnfox](https://github.com/HolyArrs/HolyArrs/pull/1053), [@alexneo2003](https://github.com/HolyArrs/HolyArrs/pull/1004), [@wlatic](https://github.com/HolyArrs/HolyArrs/pull/879), [@ArBohe](https://github.com/HolyArrs/HolyArrs/issues/898), [@booooza](https://github.com/HolyArrs/HolyArrs/issues/1030) and [@Burner3212](https://github.com/HolyArrs/HolyArrs/issues/1031).
+
 ## [1.3.9] - 2026-11-29
 ### Fixed
 - Album tracks named with "&" or a shorter title import again. ([#1049](https://github.com/HolyArrs/HolyArrs/issues/1049))
