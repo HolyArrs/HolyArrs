@@ -74,6 +74,7 @@ var tagWords = setOf(
 	"proper", "repack", "rerip", "real", "internal", "sample", "featurette", "featurettes", "extras", "trailer",
 	"upscaled", "upscale", "aius", "uprez", "upsuhd", "upscaleduhd", "regrade", "regraded", "re-graded", "ai-enhanced", "ai-upscaled", "dubbed", "hc", "hardsub", "hardcoded", "korsub", "passworded", "password",
 	"multi", "dl", "dual",
+	"audiodescription", "audiodesc", "audiodescribed", "audio-description", "ad-fr", "ad-en",
 	// Source, size, codec and audio words that are never title words.
 	"uhdbd", "uhd-bd", "uhdbdrip", "bdlight", "hddvd", "hd-dvd", "hddvdrip", "bdmux", "brdisk", "bd25", "bd50", "bd66", "bd100",
 	"webmux", "ituneshd", "amazonhd", "amazonsd", "amazonuhd", "netflixhd", "netflixuhd", "disneyhd", "hbomaxhd", "maxdomehd",
@@ -371,7 +372,7 @@ func Parse(name string, h Hints) Result {
 		if m := reLastBrack.FindStringSubmatchIndex(s); m != nil {
 			inner := s[m[2]:m[3]]
 			// "[Thai]" at the end is a language, not the group.
-			if !strings.ContainsAny(inner, " .") && !isTag(inner) && !allLangWords(inner) {
+			if !strings.ContainsAny(inner, " .") && !isTag(inner) && !strings.EqualFold(inner, "ad") && !allLangWords(inner) {
 				r.Group = sure(inner)
 				bracketGroup = true
 				s = s[:m[0]]
@@ -789,6 +790,10 @@ func readTags(r *Result, tags []string, flags map[string]bool, h Hints) {
 	}
 	if has("ai") && has("hevc", "x265", "h265") {
 		flags["upscaled"] = true
+	}
+	set("audio_description", "ad", "ad-fr", "ad-en", "audiodescription", "audiodesc", "audiodescribed", "audio-description")
+	if strings.Contains(line, " audio description ") {
+		flags["audio_description"] = true
 	}
 	set("dubbed", "dubbed")
 	set("internal", "internal")
