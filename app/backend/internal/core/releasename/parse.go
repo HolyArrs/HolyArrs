@@ -31,7 +31,7 @@ const (
 
 // All patterns are compiled once, at start.
 var (
-	reSitePrefix = regexp.MustCompile(`(?i)^\[?(?:www\.)[^\s\]]+\]?\s*-\s*`)
+	reSitePrefix = regexp.MustCompile(`(?i)^(?:[\[(]\s*)?(www\.)?([-a-z0-9]{1,256})\.(?:[a-z]{2,6}\.[a-z]{2,6}|xn--[a-z0-9-]{4,}|[a-z]{2,})\b(?:\s*[\])]|[ -]{2,})[ -]*`)
 	reLangCount  = regexp.MustCompile(`^\d+[xX]([A-Za-z]+)$`)
 	reSeparators = regexp.MustCompile(`[\s._()\[\]]+`)
 	reLastBrack  = regexp.MustCompile(`\[([^\[\]]+)\]\s*$`)
@@ -233,8 +233,8 @@ func Parse(name string, h Hints) Result {
 	flags := map[string]bool{}
 	s := strings.TrimSpace(name)
 
-	if loc := reSitePrefix.FindStringIndex(s); loc != nil {
-		s = s[loc[1]:]
+	if n := sitePrefixLen(s); n > 0 {
+		s = s[n:]
 		flags["site_prefix"] = true
 	}
 
@@ -477,6 +477,19 @@ func Parse(name string, h Hints) Result {
 	}
 	slices.Sort(r.Flags)
 	return r
+}
+
+// sitePrefixLen is the length of a site's name in front of a Release name
+// ("[ Torrent911.io ] ", "(site.org) ", "www.site.org - "), or 0. Without
+// a bracket the domain needs "www.", so a dotted title before " - "
+// ("Dr.Dre - 2001", "Mr.Robot - S01E01") stays. "[Naruto-Kun.Hu]" is an
+// anime group, not a site.
+func sitePrefixLen(s string) int {
+	m := reSitePrefix.FindStringSubmatchIndex(s)
+	if m == nil || s[0] != '[' && s[0] != '(' && m[2] < 0 || strings.EqualFold(s[m[4]:m[5]], "naruto-kun") {
+		return 0
+	}
+	return m[1]
 }
 
 func sure[T any](v T) Field[T] { return Field[T]{v, Sure} }
