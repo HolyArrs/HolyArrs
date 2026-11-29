@@ -191,7 +191,7 @@ func trackersFor(links []string) []string {
 	return out
 }
 
-// realSeeders replaces each torrent's seeder count with the most any tracker reports, when a tracker knows the torrent. Sites sometimes invent counts. A torrent no tracker knows (a private one) or no answer at all keeps the site's number. all is changed in place.
+// realSeeders replaces each torrent's seeder count with the most any tracker reports, when a tracker knows the torrent. Sites sometimes invent counts. A tracker that answered counts even when it says nothing at all about the torrent: that is 0 seeders. No answer at all, or answers that leave the torrent out, keep the site's number. all is changed in place.
 func (s *Searcher) realSeeders(ctx context.Context, all []found) {
 	s.learnHashes(ctx, all)
 	var links, hashes []string
@@ -225,7 +225,7 @@ func applyRealSeeders(all []found, byHash map[string][]int, answers []map[string
 		best, tracked := 0, false
 		for _, a := range answers {
 			c, ok := a[h]
-			if !ok || c.Seeders+c.Leechers+c.Completed <= 0 {
+			if !ok {
 				continue
 			}
 			tracked = true
