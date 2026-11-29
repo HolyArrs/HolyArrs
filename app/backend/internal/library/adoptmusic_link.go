@@ -102,7 +102,15 @@ func (s *Service) linkAlbumFolder(ctx context.Context, partID int64, folder stri
 	if strings.TrimSpace(v.FolderName) != "" {
 		rel = path.Join(v.FolderName, folder)
 	}
-	if fi, err := os.Lstat(filepath.Join(lf.Path, filepath.FromSlash(rel))); err != nil || !fi.IsDir() {
+	dir := filepath.Clean(filepath.Join(lf.Path, filepath.FromSlash(rel)))
+	root := filepath.Clean(lf.Path)
+	if !strings.HasSuffix(root, string(filepath.Separator)) {
+		root += string(filepath.Separator)
+	}
+	if !strings.HasPrefix(dir, root) {
+		return out, ErrBadAlbumFolder
+	}
+	if fi, err := os.Lstat(dir); err != nil || !fi.IsDir() {
 		return out, ErrBadAlbumFolder
 	}
 	ns, err := mediafiles.ReadNaming(ctx, db)
