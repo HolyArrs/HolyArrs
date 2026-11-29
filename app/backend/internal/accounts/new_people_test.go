@@ -2,12 +2,9 @@ package accounts
 
 import (
 	"context"
-	"database/sql"
 	"strings"
 	"testing"
 
-	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
-	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 )
 
@@ -318,38 +315,5 @@ func TestNewPeopleApplyToCurrentMembers(t *testing.T) {
 	_ = f.s.ReadEvents().QueryRow("SELECT count(*) FROM events WHERE summary LIKE '%new people start with%'").Scan(&n)
 	if n == 0 {
 		t.Fatal("no event for changing what new people start with")
-	}
-}
-
-// An install that turned on the earlier on/off switch keeps its behaviour:
-// the old key reads as ask plus auto-approve until the owner saves a list.
-func TestNewPeopleReadsTheOldSwitch(t *testing.T) {
-	f := gated(t, Options{})
-	own := ownerOf(t, f)
-	if err := f.s.WriteCore(context.Background(), func(tx *sql.Tx) error {
-		return database.PutSetting(tx, settingsGroup, signInPrefix+"join_auto_approve", "true", domain.System, f.a.now())
-	}); err != nil {
-		t.Fatal(err)
-	}
-	if got := newPeopleOf(t, f, own); strings.Join(got.Perms, ",") != "ask,auto_approve" {
-		t.Fatalf("old switch on: %+v", got)
-	}
-	id, _, err := f.a.linkedUser(context.Background(), ProviderJellyfin, "x", "x", true, false, nil)
-	if err != nil || permsOf(t, f, id) != `["ask","auto_approve"]` {
-		t.Fatalf("join under the old switch: %v %s", err, permsOf(t, f, id))
-	}
-	startWith(t, f, own, `["ask"]`)
-	if got := newPeopleOf(t, f, own); strings.Join(got.Perms, ",") != "ask" {
-		t.Fatalf("a saved list must win over the old switch: %+v", got)
-	}
-	// And the old switch off (or never set) reads as today's default.
-	g := gated(t, Options{})
-	if err := g.s.WriteCore(context.Background(), func(tx *sql.Tx) error {
-		return database.PutSetting(tx, settingsGroup, signInPrefix+"join_auto_approve", "false", domain.System, g.a.now())
-	}); err != nil {
-		t.Fatal(err)
-	}
-	if got := newPeopleOf(t, g, ownerOf(t, g)); strings.Join(got.Perms, ",") != "ask" {
-		t.Fatalf("old switch off: %+v", got)
 	}
 }

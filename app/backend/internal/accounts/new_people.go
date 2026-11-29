@@ -21,9 +21,6 @@ import (
 // Kids stay ask-only and admins keep the admin defaults.
 const (
 	keyNewPeoplePerms = "new_people_perms" // JSON list; unset means the default
-	// keyJoinAutoApprove was an on/off switch for ask plus auto-approve. An
-	// install that turned it on keeps that until a list is saved.
-	keyJoinAutoApprove = "join_auto_approve"
 )
 
 // newPeopleOptions are the permissions the list may hold, in screen order:
@@ -31,14 +28,11 @@ const (
 // the owner gives person by person, never to everyone who joins.
 var newPeopleOptions = []webserver.Perm{webserver.PermAsk, webserver.PermAutoApprove, webserver.PermAutoApproveFourK}
 
-// newPeoplePerms is what a new member starts with: the saved list, the old
-// switch's reading when no list was saved, or today's default (ask only).
+// newPeoplePerms is what a new member starts with: the saved list, or
+// today's default (ask only) when none was saved.
 func (a *Auth) newPeoplePerms(ctx context.Context) []webserver.Perm {
 	if raw := a.signInSetting(ctx, keyNewPeoplePerms); raw != "" {
 		return onlyOptions(parsePerms(raw))
-	}
-	if a.signInSetting(ctx, keyJoinAutoApprove) == "true" {
-		return []webserver.Perm{webserver.PermAsk, webserver.PermAutoApprove}
 	}
 	return webserver.DefaultPerms(webserver.RoleMember)
 }
