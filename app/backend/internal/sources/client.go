@@ -760,6 +760,11 @@ func parseItems(body []byte, protocol string) ([]Item, error) {
 				if h := strings.ToLower(strings.TrimSpace(a.Value)); releasename.ValidInfoHash(h) {
 					i.InfoHash = h
 				}
+			case "magneturl":
+				// Prowlarr gives magnet-only indexers (Knaben) a download address but the magnet here; its hash needs no download.
+				if h := MagnetHash(strings.TrimSpace(a.Value)); h != "" && i.InfoHash == "" {
+					i.InfoHash = h
+				}
 			case "files":
 				if n, err := strconv.Atoi(a.Value); err == nil && n > 0 {
 					i.Files = n

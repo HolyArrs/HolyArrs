@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"strings"
 	"sync"
 	"testing"
 	"time"
@@ -144,5 +145,41 @@ func TestLearn_NoLinkHashFuncLeavesListingsAlone(t *testing.T) {
 	(&Searcher{Scrape: scrapeSaying(nil)}).realSeeders(context.Background(), all)
 	if all[0].item.InfoHash != "" {
 		t.Fatal("learned a hash with no LinkHash")
+	}
+}
+
+// Knaben through Prowlarr: no infohash attribute, and the link is Prowlarr's download address, which redirects to a magnet.
+func TestLearn_KnabenThroughProwlarrWithoutHash(t *testing.T) {
+	h := hashN(60)
+	link := "http://gluetun:9696/2/download?apikey=K&link=QVFyZWk&file=Hotel+Transylvania+The+Series+S02E26"
+	var asked string
+	s := &Searcher{
+		LinkHash: func(_ context.Context, l string, _ domain.Source) (string, bool, error) {
+			asked = l
+			return h, false, nil
+		},
+		Scrape: scrapeSaying(map[string]int{h: 0}),
+	}
+	all := []found{{item: Item{Title: "Hotel", Protocol: "torrent", Seeders: ptr(4), Link: link}}}
+	s.realSeeders(context.Background(), all)
+	it := all[0].item
+	if asked != link || it.InfoHash != h || *it.Seeders != 0 {
+		t.Fatalf("asked %q, item %+v", asked, it)
+	}
+}
+
+func TestLearn_MagnetOnlyListingNeedsNoDownload(t *testing.T) {
+	h := hashN(61)
+	s := &Searcher{
+		LinkHash: func(context.Context, string, domain.Source) (string, bool, error) {
+			t.Fatal("read a link that already is a magnet")
+			return "", false, nil
+		},
+		Scrape: scrapeSaying(map[string]int{h: 2}),
+	}
+	all := []found{{item: Item{Title: "m", Protocol: "torrent", Seeders: ptr(50), Link: "MAGNET:?dn=x&xt=urn:btih:" + strings.ToUpper(h) + "&tr=udp%3A%2F%2Ft.example%3A80"}}}
+	s.realSeeders(context.Background(), all)
+	if *all[0].item.Seeders != 2 {
+		t.Fatalf("seeders %d", *all[0].item.Seeders)
 	}
 }
