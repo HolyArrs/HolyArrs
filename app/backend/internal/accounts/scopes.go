@@ -19,6 +19,8 @@ var RoutePerms = map[string]webserver.Perm{
 	"POST /api/v1/plugin-hooks/botcheck":                webserver.NeedOwner, // a plugin token only; the handler refuses people
 	"GET /api/v1/plugin-hooks/metadata":                 webserver.NeedOwner, // a plugin token only; the handler refuses people
 	"POST /api/v1/plugin-hooks/metadata":                webserver.NeedOwner, // a plugin token only; the handler refuses people
+	"GET /api/v1/plugin-hooks/subtitles":                webserver.NeedOwner, // a plugin token only; the handler refuses people
+	"POST /api/v1/plugin-hooks/subtitles":               webserver.NeedOwner, // a plugin token only; the handler refuses people
 	"GET /api/v1/plugins/{id}/activity":                 webserver.NeedOwner,
 	"GET /api/v1/plugins/{id}/remote/status":            webserver.NeedOwner,
 	"POST /api/v1/plugins/{id}/remote/signout":          webserver.NeedOwner,
@@ -54,6 +56,7 @@ var RoutePerms = map[string]webserver.Perm{
 	"GET /api/v1/plugin-hooks/users":                    webserver.NeedOwner, // a plugin token only; the handler refuses people
 	"POST /api/v1/plugin-hooks/stream":                  webserver.NeedOwner, // a plugin token only; the handler refuses people
 	"GET /api/v1/plugin-images/{path...}":               webserver.NeedOwner,
+	"POST /api/v1/plugins/refresh":                      webserver.NeedOwner,
 	"POST /api/v1/plugins/{id}/install":                 webserver.NeedOwner,
 	"POST /api/v1/plugins/{id}/start":                   webserver.NeedOwner,
 	"POST /api/v1/plugins/{id}/stop":                    webserver.NeedOwner,
@@ -583,6 +586,8 @@ var RoutePerms = map[string]webserver.Perm{
 	"POST /api/v1/users/{id}/password":         webserver.NeedUsers,
 	"POST /api/v1/users/{id}/sessions/end-all": webserver.NeedUsers,
 	"DELETE /api/v1/users/{id}/sessions/{sid}": webserver.NeedUsers,
+	"PUT /api/v1/users/new-people":             webserver.NeedOwner,
+	"POST /api/v1/users/new-people/apply":      webserver.NeedOwner,
 	"GET /api/v1/users/invites":                webserver.NeedUsers,
 	"POST /api/v1/users/invites":               webserver.NeedUsers,
 	"DELETE /api/v1/users/invites/{id}":        webserver.NeedUsers,
@@ -660,6 +665,10 @@ var RoutePerms = map[string]webserver.Perm{
 	"POST /radarr/":   webserver.PermManageLibrary,
 	"PUT /radarr/":    webserver.PermManageLibrary,
 	"DELETE /radarr/": webserver.PermManageLibrary,
+	"GET /lidarr/":    webserver.PermManageLibrary,
+	"POST /lidarr/":   webserver.PermManageLibrary,
+	"PUT /lidarr/":    webserver.PermManageLibrary,
+	"DELETE /lidarr/": webserver.PermManageLibrary,
 	// Its settings: the switch, and one key per side.
 	"GET /api/v1/settings/old-app-api":                webserver.PermSettings,
 	"PUT /api/v1/settings/old-app-api":                webserver.PermSettings,
@@ -717,7 +726,7 @@ var ScopeNotes = map[string]string{
 	webserver.ScopeControl:    "The controls: part switches, stage pause, resume and restart, reconnecting one linked app, whole-app restart, restart in safe mode and shut down.",
 	webserver.ScopeAll:        "Read, write and admin together (every route but the controls). Every key made before scopes existed holds this one.",
 	webserver.ScopeMCP:        "An AI connection only: the AI tools route and nothing else. The tools act as the key's person, within their permissions.",
-	webserver.ScopeCompat:     "The arr API only (/sonarr/ and /radarr/, for Seerr and Overseerr). Only the keys made for it (POST /api/v1/settings/old-app-api/keys/{side}) hold this scope; an API key cannot be made with it.",
+	webserver.ScopeCompat:     "The arr API only (/sonarr/ and /radarr/, for Seerr and Overseerr, and /lidarr/ for Prowlarr). Only the keys made for it (POST /api/v1/settings/old-app-api/keys/{side}) hold this scope; an API key cannot be made with it.",
 }
 
 // Gate checks every signed-in request against RoutePerms. It must sit

@@ -395,7 +395,7 @@
 					</Field>
 				</div>
 				<Field id="st-url" label={t('settings.subtitles.address')} style="margin-top: var(--s-4)">
-					<input id="st-url" class="input mono" bind:value={form.url} autocomplete="off" spellcheck="false" required />
+					<input id="st-url" class="input mono" bind:value={form.url} autocomplete="off" spellcheck="false" placeholder={form.kind === 'plugin' ? 'plugin://whisper-subtitles' : undefined} required />
 				</Field>
 				{#if formKind?.needs_account}
 					<fieldset class="group account" data-testid="site-account">
@@ -736,4 +736,6 @@
 	:global(#lang-card > .body:has(> .wants > li.none) > *) { margin: 0 !important; box-shadow: none !important; padding-block: 12px !important; }
 	:global(#lang-card > .body:has(> .wants > li.none) > .add) { padding-inline: 14px !important; }
 	:global(#lang-card .add .ui-btn) { white-space: nowrap; }
+	/* With languages listed: Add a language sits with the rows (no line above it) and keeps room before the line below. */
+	:global(.settings-content #lang-card > .body > .add) { box-shadow: none !important; padding-bottom: 14px; }
 </style>

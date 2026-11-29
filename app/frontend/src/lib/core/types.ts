@@ -135,6 +135,8 @@ export interface SeasonSummary {
 	missing: number;
 	not_out_yet: number;
 	better_wanted: number;
+	// Episodes whose own Keep up to date switch is on.
+	kept?: number;
 	downloading?: number;
 	failed?: number;
 	next_air_date?: string;
@@ -177,6 +179,7 @@ export interface EpisodeSlot {
 	reason?: string;
 	file_id?: number;
 	good_enough?: boolean;
+	keep_up_to_date?: boolean; // This Version's own choice; absent when it follows the episode and the Version.
 	// Set when the list is asked for with points=1.
 	points?: number;
 	good_enough_points?: number;
