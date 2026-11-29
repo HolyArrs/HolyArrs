@@ -2471,5 +2471,6 @@
 	"server.migrate.imported-before-2": "schon früher importiert{title}",
 	"server.migrate.its-folder-belongs-to-another-movie": "sein Ordner {dir} gehört zu einem anderen Film in der Bibliothek",
 	"server.library.emptied-from-in-the-holding-folder": "{removed} aus {name} im Ordner für Zurückgehaltenes von {label} geleert",
-	"server.plugins.couldn-t-reach-the-plugin-site": "Plugin-Seite nicht erreichbar"
+	"server.plugins.couldn-t-reach-the-plugin-site": "Plugin-Seite nicht erreichbar",
+	"server.accounts.pick-home-or-explore": "Start / Entdecken / Neu und beliebt / Bibliothek"
 }

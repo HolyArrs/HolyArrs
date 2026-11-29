@@ -2471,5 +2471,6 @@
 	"server.migrate.imported-before-2": "sudah diimport sebelum ini{title}",
 	"server.migrate.its-folder-belongs-to-another-movie": "foldernya {dir} milik filem lain dalam Pustaka",
 	"server.library.emptied-from-in-the-holding-folder": "{removed} dikosongkan daripada {name} dalam folder penahan {label}",
-	"server.plugins.couldn-t-reach-the-plugin-site": "Tidak dapat mencapai laman pemalam"
+	"server.plugins.couldn-t-reach-the-plugin-site": "Tidak dapat mencapai laman pemalam",
+	"server.accounts.pick-home-or-explore": "Utama / Teroka / Baharu dan popular / Pustaka"
 }

@@ -2471,5 +2471,6 @@
 	"server.migrate.imported-before-2": "tuotu aiemmin{title}",
 	"server.migrate.its-folder-belongs-to-another-movie": "sen kansio {dir} kuuluu toiselle Kirjaston elokuvalle",
 	"server.library.emptied-from-in-the-holding-folder": "Tyhjennetty {removed} kohteesta {name} kansion {label} säilytyskansiossa",
-	"server.plugins.couldn-t-reach-the-plugin-site": "Laajennussivustoon ei saatu yhteyttä"
+	"server.plugins.couldn-t-reach-the-plugin-site": "Laajennussivustoon ei saatu yhteyttä",
+	"server.accounts.pick-home-or-explore": "Etusivu / Selaa / Uutta ja suosittua / Kirjasto"
 }

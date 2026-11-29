@@ -2471,5 +2471,6 @@
 	"server.migrate.imported-before-2": "eerder geïmporteerd{title}",
 	"server.migrate.its-folder-belongs-to-another-movie": "de map {dir} hoort bij een andere film in de Bibliotheek",
 	"server.library.emptied-from-in-the-holding-folder": "{removed} geleegd uit {name} in de map voor vastgehouden bestanden van {label}",
-	"server.plugins.couldn-t-reach-the-plugin-site": "Kan de pluginsite niet bereiken"
+	"server.plugins.couldn-t-reach-the-plugin-site": "Kan de pluginsite niet bereiken",
+	"server.accounts.pick-home-or-explore": "Start / Ontdekken / Nieuw en populair / Bibliotheek"
 }

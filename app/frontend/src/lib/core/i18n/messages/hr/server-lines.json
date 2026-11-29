@@ -2471,5 +2471,6 @@
 	"server.migrate.imported-before-2": "uvezeno ranije{title}",
 	"server.migrate.its-folder-belongs-to-another-movie": "njegova mapa {dir} pripada drugom filmu u Knjižnici",
 	"server.library.emptied-from-in-the-holding-folder": "Ispražnjeno: {removed} iz {name} u mapi za zadržavanje ({label})",
-	"server.plugins.couldn-t-reach-the-plugin-site": "Stranica dodataka nije dostupna"
+	"server.plugins.couldn-t-reach-the-plugin-site": "Stranica dodataka nije dostupna",
+	"server.accounts.pick-home-or-explore": "Početna / Istraži / Novo i popularno / Biblioteka"
 }
