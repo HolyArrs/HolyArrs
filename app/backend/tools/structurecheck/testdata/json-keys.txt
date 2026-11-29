@@ -178,6 +178,7 @@ anime
 anime_library_folder_id
 anime_pattern
 answered
+answers
 apiKey
 api_compat
 api_key
