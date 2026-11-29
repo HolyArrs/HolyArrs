@@ -145,10 +145,10 @@
 		if (loaded && openId && !allRows.some((r) => r.id === openId)) openId = 0;
 	});
 
-	// &open=<download id> or &slot=<slot id> (Home's Needs attention, the alerts list) opens that row's details once per link: a second link followed while already on Downloads opens its own row.
-	let handled: string | null = null;
+	// &open=<download id> or &slot=<slot id> (Home's Needs attention, the alerts list) opens that row's details once per navigation (page.url is a new object each time, so the same pin followed again reopens its row): a second link followed while already on Downloads opens its own row.
+	let handled: typeof page.url | null = null;
 	$effect(() => {
-		const link = page.url.search;
+		const link = page.url;
 		if (handled === link || !loaded) return;
 		const q = page.url.searchParams;
 		const dl = Number(q.get('open'));

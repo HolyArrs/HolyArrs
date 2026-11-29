@@ -135,13 +135,12 @@
 	const start = showOf(page.url.searchParams.get('show'));
 	let show = $state(start.show);
 	let sub = $state(start.sub);
-	// A link followed while the page is open (a pin in the alerts list) picks its tab too; the address this page writes itself reads back as the same tab.
-	let linkShow = page.url.searchParams.get('show');
+	// A link followed while the page is open (a pin in the alerts list) picks its tab too; the address this page writes itself (replaceState) leaves page.url as it was, so it is not read back.
+	let linkUrl = page.url;
 	$effect(() => {
-		const v = page.url.searchParams.get('show');
-		if (v === linkShow) return;
-		linkShow = v;
-		const next = showOf(v);
+		if (page.url === linkUrl) return;
+		linkUrl = page.url;
+		const next = showOf(page.url.searchParams.get('show'));
 		show = next.show;
 		sub = next.sub;
 	});
