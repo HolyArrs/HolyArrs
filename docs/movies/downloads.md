@@ -86,7 +86,7 @@ Fix: remove it with **Add its Release to Turned down** on.
 
 | Setting | What it does | Default | Change it when |
 | --- | --- | --- | --- |
-| Stalled after (hours) | When a row counts as stalled, 1 to 168. Queued or paused time does not count. | 6 | Slow, rare releases get flagged too early. |
+| Stalled after (hours) | When a row counts as stalled, 0.1 to 168. Queued or paused time does not count. | 6 | Slow, rare releases get flagged too early. |
 | Try the next Release after (hours) | When a stalled download gives way to the next release, counted from the last progress. At least the stalled time, at most 720. | 24 | You prefer to wait longer for rare releases. |
 | Remove failed downloads from the Downloader | Removes failed downloads and their files. | On | You want to inspect failed downloads. |
 | Fail downloads that hold programs or fakes | Fails a torrent as soon as its file list shows a program or a fake. | On | Rarely. |
