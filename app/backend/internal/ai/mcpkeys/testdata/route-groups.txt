@@ -224,6 +224,7 @@ GET /api/v1/plugin-hooks/metadata see
 GET /api/v1/plugin-hooks/pages see
 GET /api/v1/plugin-hooks/releases see
 GET /api/v1/plugin-hooks/sections see
+GET /api/v1/plugin-hooks/subtitles see
 GET /api/v1/plugin-hooks/tools see
 GET /api/v1/plugin-hooks/users see
 GET /api/v1/plugin-images/{path...} admin
@@ -295,6 +296,7 @@ GET /api/v1/titles/{id}/albums see
 GET /api/v1/titles/{id}/copies see
 GET /api/v1/titles/{id}/episode-groups see
 GET /api/v1/titles/{id}/episodes see
+GET /api/v1/titles/{id}/files/{fid}/save see
 GET /api/v1/titles/{id}/follow see
 GET /api/v1/titles/{id}/leftovers see
 GET /api/v1/titles/{id}/people see
@@ -555,6 +557,7 @@ POST /api/v1/plugin-hooks/pages add
 POST /api/v1/plugin-hooks/releases add
 POST /api/v1/plugin-hooks/sections add
 POST /api/v1/plugin-hooks/stream add
+POST /api/v1/plugin-hooks/subtitles add
 POST /api/v1/plugin-hooks/tools add
 POST /api/v1/plugin-pages/{plugin}/call plugins
 POST /api/v1/plugin-pages/{plugin}/play plugins
