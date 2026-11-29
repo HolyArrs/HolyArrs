@@ -84,6 +84,8 @@ func TestKodiTestAndTell(t *testing.T) {
 			[]string{"Files.GetDirectory /movies/", "VideoLibrary.Scan /movies/Film (2020)/", "VideoLibrary.Clean /movies/Film (2020)/ movies"}},
 		{"deleted show cleans from the folder above", []Update{{Path: "/tv/Gone", Change: Deleted, Kind: "show"}},
 			[]string{"VideoLibrary.Clean /tv/ tvshows"}},
+		{"shows deleted under one folder clean it once", []Update{{Path: "/tv/A", Change: Deleted, Kind: "show"}, {Path: "/tv/B", Change: Deleted, Kind: "show"}},
+			[]string{"VideoLibrary.Clean /tv/ tvshows"}},
 		{"deleted show at a root cleans itself", []Update{{Path: "/Gone", Change: Deleted, Kind: "show"}},
 			[]string{"VideoLibrary.Clean /Gone/ tvshows"}},
 		{"deleted title with no kind is a movie", []Update{{Path: "/movies/Gone", Change: Deleted}},

@@ -103,6 +103,9 @@ func kodiContent(kind string) string {
 // not match. Music stays out: Kodi scans music only as a whole library.
 func (l *Linker) kodiTell(ctx context.Context, m domain.MediaServer, us []Update) error {
 	listed := map[string]bool{}
+	// cleaned keeps one clean per folder and content in a batch: several shows
+	// under one folder would otherwise each clean that whole folder.
+	cleaned := map[string]bool{}
 	for _, u := range us {
 		if u.Kind == "artist" {
 			continue
@@ -125,6 +128,11 @@ func (l *Linker) kodiTell(ctx context.Context, m domain.MediaServer, us []Update
 				if u.Kind == "show" && parent != "" {
 					params["directory"] = parent
 				}
+				key := params["directory"].(string) + "|" + params["content"].(string)
+				if cleaned[key] {
+					continue
+				}
+				cleaned[key] = true
 			} else if parent != "" && !listed[parent] {
 				listed[parent] = true
 				l.kodiRefreshListing(ctx, m, parent)
