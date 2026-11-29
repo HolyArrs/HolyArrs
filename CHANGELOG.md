@@ -2,6 +2,101 @@
 
 All notable changes to HolyArrs are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+### Added
+- Plugins has a Refresh button that checks for new plugins right away.
+
+## [1.3.8] - 2026-11-29
+### Added
+- Needs a decision alerts open the download they are about. ([#939](https://github.com/HolyArrs/HolyArrs/issues/939))
+### Fixed
+- Imports that worked on a retry show as imported in History. ([#1064](https://github.com/HolyArrs/HolyArrs/issues/1064))
+- Settings no longer stays blank after leaving My account. ([#1032](https://github.com/HolyArrs/HolyArrs/issues/1032))
+- The bell count matches the pinned alerts in the list. ([#909](https://github.com/HolyArrs/HolyArrs/issues/909))
+- Pinned alerts are no longer cut off at the bottom. ([#936](https://github.com/HolyArrs/HolyArrs/issues/936))
+- Kodi picks up new shows and clears removed ones. ([#1024](https://github.com/HolyArrs/HolyArrs/issues/1024))
+- Single-file torrents from rdt-client import again. ([#984](https://github.com/HolyArrs/HolyArrs/issues/984))
+
+## [1.3.7] - 2026-11-29
+### Added
+- The owner picks what new people can do when they join. ([#691](https://github.com/HolyArrs/HolyArrs/issues/691))
+- History shows why a search failed. ([#999](https://github.com/HolyArrs/HolyArrs/issues/999))
+### Fixed
+- Searching a title with its year, like "Strike 2017", finds it. ([#989](https://github.com/HolyArrs/HolyArrs/issues/989))
+- Show files named by the show's letters, like "DBS", import again. ([#950](https://github.com/HolyArrs/HolyArrs/issues/950))
+- Two Downloaders on one qBittorrent no longer share categories. ([#952](https://github.com/HolyArrs/HolyArrs/issues/952))
+- IPTorrents added with a cookie shows sizes again. ([#930](https://github.com/HolyArrs/HolyArrs/pull/930))
+- The Plugins Refresh button fetches the lists right away. ([#1006](https://github.com/HolyArrs/HolyArrs/pull/1006))
+### Community plugins
+- [Discord](https://github.com/NotCavnfox/holyarrs-discord) by [@NotCavnfox](https://github.com/NotCavnfox)
+
+## [1.3.6] - 2026-11-27
+### Fixed
+- Plugin lists update again after the signing key change.
+### Community plugins
+- [Discord](https://github.com/NotCavnfox/holyarrs-discord) by [@NotCavnfox](https://github.com/NotCavnfox)
+- [FlareSolverr](https://github.com/wozniakpawel/holyarrs-flaresolverr) by [@wozniakpawel](https://github.com/wozniakpawel)
+- [Language Checker](https://github.com/roychassi/language-checker) by [@roychassi](https://github.com/roychassi)
+
+## [1.3.5] - 2026-11-27
+### Fixed
+- A missing movie file no longer blocks its new file. ([#798](https://github.com/HolyArrs/HolyArrs/issues/798))
+- Prowlarr music indexers now search for albums. ([#849](https://github.com/HolyArrs/HolyArrs/issues/849))
+- Language packs install again on new versions. ([#767](https://github.com/HolyArrs/HolyArrs/issues/767))
+- One rescan marks a moved file missing. ([#809](https://github.com/HolyArrs/HolyArrs/issues/809))
+- Movies with no poster get one in the scheduled refresh. ([#810](https://github.com/HolyArrs/HolyArrs/issues/810))
+- Long title pills clear the search bar; spacing fixes. ([#931](https://github.com/HolyArrs/HolyArrs/issues/931))
+- Show imports read quality from the grabbed release. ([#770](https://github.com/HolyArrs/HolyArrs/issues/770))
+- Imports trust the grab when a file shortens the show name. ([#950](https://github.com/HolyArrs/HolyArrs/issues/950))
+- Staff can change a show's only Version. ([#796](https://github.com/HolyArrs/HolyArrs/issues/796))
+- Show settings say Kept in part when some is kept. ([#927](https://github.com/HolyArrs/HolyArrs/issues/927))
+- The empty season note fits on one line. ([#928](https://github.com/HolyArrs/HolyArrs/issues/928))
+- Calendar jumps back to the current day again. ([#929](https://github.com/HolyArrs/HolyArrs/issues/929))
+- Found music files match after an artist refresh. ([#735](https://github.com/HolyArrs/HolyArrs/issues/735))
+- Album folders like "5_55 [FLAC 24-96]" match their album. ([#898](https://github.com/HolyArrs/HolyArrs/issues/898))
+- Import by hand can pick the album's Pressing. ([#777](https://github.com/HolyArrs/HolyArrs/issues/777))
+- Plugins get an API token without the file lock. ([#746](https://github.com/HolyArrs/HolyArrs/issues/746))
+- Newly published plugins show when none are installed. ([#924](https://github.com/HolyArrs/HolyArrs/issues/924))
+- An empty number setting turns Save off. ([#922](https://github.com/HolyArrs/HolyArrs/issues/922))
+- Developer plugins no longer show a Signed chip. ([#921](https://github.com/HolyArrs/HolyArrs/issues/921))
+- The bell counts the same alerts the panel shows. ([#909](https://github.com/HolyArrs/HolyArrs/issues/909))
+- The alerts panel scrolls so pinned rows aren't cut off. ([#936](https://github.com/HolyArrs/HolyArrs/issues/936))
+- The same Downloader warning names the shared category. ([#952](https://github.com/HolyArrs/HolyArrs/issues/952))
+- Paused search-only Sources retry once their wait is over. ([#711](https://github.com/HolyArrs/HolyArrs/issues/711))
+- Home no longer waits for pictures on every visit. ([#758](https://github.com/HolyArrs/HolyArrs/issues/758))
+- Partly fixed: tvdb:<id> search without a TheTVDB key says why. ([#732](https://github.com/HolyArrs/HolyArrs/issues/732))
+### Security
+- Plugins trust a new main signing key and an offline backup key. ([#960](https://github.com/HolyArrs/HolyArrs/pull/960))
+
+## [1.3.4] - 2026-11-26
+### Added
+- Outside links now sit higher on the title page. ([#745](https://github.com/HolyArrs/HolyArrs/issues/745))
+- Music import shows which artist is which in the match list. ([#741](https://github.com/HolyArrs/HolyArrs/issues/741))
+### Fixed
+- 4K files with no quality in the name now show as 4K. ([#874](https://github.com/HolyArrs/HolyArrs/issues/874))
+- Episode names from TheTVDB come in your language. ([#769](https://github.com/HolyArrs/HolyArrs/issues/769))
+- Future-only show asks with nothing listed show Upcoming, not Processing. ([#716](https://github.com/HolyArrs/HolyArrs/issues/716))
+- Deleted files leave the holding folder right on their keep time. ([#802](https://github.com/HolyArrs/HolyArrs/issues/802))
+- Removing an artist stops its running refresh. ([#805](https://github.com/HolyArrs/HolyArrs/issues/805))
+- Sync fix only retimes subtitles HolyArrs saved. ([#837](https://github.com/HolyArrs/HolyArrs/issues/837))
+- Who watched what opens when two accounts share a name. ([#734](https://github.com/HolyArrs/HolyArrs/issues/734))
+### Security
+- Thanks to Andreas Døhl for reporting the signing-key gap fixed in 1.3.2. ([#839](https://github.com/HolyArrs/HolyArrs/pull/839))
+
+## [1.3.3] - 2026-11-26
+### Fixed
+- Sources work through an HTTP proxy like Gluetun again. ([#768](https://github.com/HolyArrs/HolyArrs/issues/768))
+- Pick rules in Check releases can be changed from Standard. ([#714](https://github.com/HolyArrs/HolyArrs/issues/714))
+- SABnzbd downloads import when the job folder is the save folder. ([#861](https://github.com/HolyArrs/HolyArrs/issues/861))
+- Knaben feed checks ask only for the kinds you want. ([#806](https://github.com/HolyArrs/HolyArrs/issues/806))
+- Developer plugins with settings show the Settings button. ([#834](https://github.com/HolyArrs/HolyArrs/issues/834))
+- Install on a developer plugin's card uses its folder. ([#835](https://github.com/HolyArrs/HolyArrs/issues/835))
+- Owner hosts keep every port saved for a host name. ([#836](https://github.com/HolyArrs/HolyArrs/issues/836))
+- History shows subtitle and cleanup details. ([#823](https://github.com/HolyArrs/HolyArrs/issues/823))
+- Import takes a release the Pick rules chose as equal. ([#826](https://github.com/HolyArrs/HolyArrs/issues/826))
+### Changed
+- Cleanup says All languages, with a hint. ([#824](https://github.com/HolyArrs/HolyArrs/issues/824))
+
 ## [1.3.2] - 2026-11-26
 ### Added
 - Import files by hand right from the Library Add menu. ([#692](https://github.com/HolyArrs/HolyArrs/issues/692))
