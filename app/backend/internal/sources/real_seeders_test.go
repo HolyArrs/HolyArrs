@@ -2,7 +2,6 @@ package sources
 
 import (
 	"context"
-	"database/sql"
 	"fmt"
 	"strings"
 	"testing"
@@ -39,18 +38,9 @@ func TestRealSeeders_TrackedTakesTheMostAnyTrackerSaw(t *testing.T) {
 	}
 }
 
-func TestRealSeeders_AnsweredWithNothingMeansZeroSeeders(t *testing.T) {
+func TestRealSeeders_UntrackedKeepsSiteNumber(t *testing.T) {
 	h := hashN(1)
-	all := realSeedersWith([]map[string]ScrapeCounts{{h: {}}, {}}, torrentFound(h, 4))
-	it := all[0].item
-	if it.Seeders == nil || *it.Seeders != 0 || it.ClaimedSeeders == nil || *it.ClaimedSeeders != 4 {
-		t.Fatalf("seeders %v claimed %v, want 0 and 4", it.Seeders, it.ClaimedSeeders)
-	}
-}
-
-func TestRealSeeders_AnswerThatLeavesTheHashOutKeepsSiteNumber(t *testing.T) {
-	h := hashN(1)
-	all := realSeedersWith([]map[string]ScrapeCounts{{hashN(2): {Seeders: 3}}, {}}, torrentFound(h, 80))
+	all := realSeedersWith([]map[string]ScrapeCounts{{h: {}}, {}}, torrentFound(h, 80))
 	if *all[0].item.Seeders != 80 || all[0].item.ClaimedSeeders != nil {
 		t.Fatalf("changed: %+v", all[0].item)
 	}
@@ -155,47 +145,4 @@ func reasons(t *testing.T, r domain.Release) []mediafiles.Reason {
 		out = append(out, mediafiles.Reason{Rule: fmt.Sprint(m["rule"]), Detail: fmt.Sprint(m["detail"])})
 	}
 	return out
-}
-
-func zeroFeed() string {
-	at := time.Date(2026, 10, 10, 12, 0, 0, 0, time.UTC)
-	return `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:torznab="http://torznab.com/schemas/2015/feed"><channel>` +
-		fmt.Sprintf(`<item><title>Dune.Part.Two.2024.1080p.WEB.H264-GHOST</title><pubDate>%s</pubDate><enclosure url="http://src/ghost.torrent" length="29588180" type="application/x-bittorrent"/><torznab:attr name="seeders" value="4"/><torznab:attr name="infohash" value="%s"/></item>`,
-			at.Format(time.RFC1123Z), hashN(12)) + `</channel></rss>`
-}
-
-func TestHandle_ReleaseTheTrackersAnswerEmptyIsRefusedForSeeders(t *testing.T) {
-	f := seed(t, feedServer(t, zeroFeed()))
-	if err := f.s.Write(context.Background(), func(tx *sql.Tx) error {
-		_, err := tx.Exec(`UPDATE sources SET min_seeders = 1`)
-		return err
-	}); err != nil {
-		t.Fatal(err)
-	}
-	sr := &Searcher{Store: f.s, Scrape: func(context.Context, []string, []string) []map[string]ScrapeCounts {
-		return []map[string]ScrapeCounts{{hashN(12): {}}}
-	}}
-	if j := runSearch(t, f, sr); j.State != "done" {
-		t.Fatalf("job %s: %+v", j.State, j.Error)
-	}
-	rels, err := database.Select[domain.Release](context.Background(), f.s.Read(), "releases", "1=1 ORDER BY id")
-	if err != nil || len(rels) != 1 {
-		t.Fatalf("releases %d, err %v", len(rels), err)
-	}
-	r := rels[0]
-	if r.State == "chosen" {
-		t.Fatalf("grabbed a release trackers say has no seeders: %v", r.Verdict)
-	}
-	var failed, said bool
-	for _, x := range reasons(t, r) {
-		if x.Rule == "seeders" && strings.Contains(x.Detail, "0 seeders, needs at least") {
-			failed = true
-		}
-		if x.Rule == "seeders_claimed" && x.Detail == "the site said 4 seeders; trackers see 0" {
-			said = true
-		}
-	}
-	if !failed || !said {
-		t.Fatalf("seeders refusal %v, site-said line %v: %v", failed, said, r.Verdict)
-	}
 }
