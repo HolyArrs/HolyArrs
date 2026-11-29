@@ -192,12 +192,25 @@ func trackersFor(links []string) []string {
 }
 
 // realSeeders replaces each torrent's seeder count with the most any tracker reports, when a tracker knows the torrent. Sites sometimes invent counts. A torrent no tracker knows (a private one) or no answer at all keeps the site's number. all is changed in place.
+// It works in two passes. The first asks about the listings that claim seeders. Only when no tracker found a seeder for any of them (or none claimed any), the second asks about the listings that claim none, since old torrents can live on without a tracker knowing; one that really has seeders then competes with its real count.
 func (s *Searcher) realSeeders(ctx context.Context, all []found) {
-	s.learnHashes(ctx, all)
+	first := make([]bool, len(all)) // the listings that claim seeders, noted before the first pass changes any count
+	for i, f := range all {
+		first[i] = f.item.Seeders != nil && *f.item.Seeders > 0
+	}
+	if s.scrapePass(ctx, all, func(i int) bool { return first[i] }) {
+		return
+	}
+	s.scrapePass(ctx, all, func(i int) bool { return !first[i] })
+}
+
+// scrapePass scrapes the listings want accepts, after learning the hashes of those that lack one, and says whether any torrent has a seeder according to the trackers.
+func (s *Searcher) scrapePass(ctx context.Context, all []found, want func(int) bool) bool {
+	s.learnTier(ctx, all, want)
 	var links, hashes []string
 	byHash := map[string][]int{}
 	for i, f := range all {
-		if f.item.Protocol != "torrent" {
+		if f.item.Protocol != "torrent" || !want(i) {
 			continue
 		}
 		h := strings.ToLower(listingHash(f.item.InfoHash, f.item.Link))
@@ -211,16 +224,16 @@ func (s *Searcher) realSeeders(ctx context.Context, all []found) {
 		links = append(links, f.item.Link)
 	}
 	if len(hashes) == 0 {
-		return
+		return false
 	}
 	scrape := s.Scrape
 	if scrape == nil {
 		scrape = scrapeFor()
 	}
-	applyRealSeeders(all, byHash, scrape(ctx, trackersFor(links), hashes))
+	return applyRealSeeders(all, byHash, scrape(ctx, trackersFor(links), hashes))
 }
 
-func applyRealSeeders(all []found, byHash map[string][]int, answers []map[string]ScrapeCounts) {
+func applyRealSeeders(all []found, byHash map[string][]int, answers []map[string]ScrapeCounts) (anySeeder bool) {
 	for h, idx := range byHash {
 		best, tracked := 0, false
 		for _, a := range answers {
@@ -234,6 +247,7 @@ func applyRealSeeders(all []found, byHash map[string][]int, answers []map[string
 		if !tracked {
 			continue
 		}
+		anySeeder = anySeeder || best > 0
 		for _, i := range idx {
 			it := &all[i].item
 			if it.Seeders != nil {
@@ -244,4 +258,5 @@ func applyRealSeeders(all []found, byHash map[string][]int, answers []map[string
 			it.Seeders = &n
 		}
 	}
+	return anySeeder
 }

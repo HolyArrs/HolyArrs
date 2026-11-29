@@ -2,8 +2,10 @@ package sources
 
 import (
 	"context"
+	"database/sql"
 	"fmt"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 
@@ -145,4 +147,144 @@ func reasons(t *testing.T, r domain.Release) []mediafiles.Reason {
 		out = append(out, mediafiles.Reason{Rule: fmt.Sprint(m["rule"]), Detail: fmt.Sprint(m["detail"])})
 	}
 	return out
+}
+
+type scrapeLog struct {
+	mu    sync.Mutex
+	calls [][]string
+}
+
+func (l *scrapeLog) fn(answers map[string]ScrapeCounts) ScrapeFunc {
+	return func(_ context.Context, _, hashes []string) []map[string]ScrapeCounts {
+		l.mu.Lock()
+		l.calls = append(l.calls, append([]string(nil), hashes...))
+		l.mu.Unlock()
+		m := map[string]ScrapeCounts{}
+		for _, h := range hashes {
+			if c, ok := answers[h]; ok {
+				m[h] = c
+			}
+		}
+		return []map[string]ScrapeCounts{m}
+	}
+}
+
+func TestRealSeeders_FirstPassFindsSeederSoListedZeroIsNotScraped(t *testing.T) {
+	a, b := hashN(1), hashN(2)
+	var lg scrapeLog
+	s := &Searcher{Scrape: lg.fn(map[string]ScrapeCounts{a: {Seeders: 5, Leechers: 1}, b: {Seeders: 9}})}
+	all := []found{torrentFound(a, 50), torrentFound(b, 0)}
+	s.realSeeders(context.Background(), all)
+	if len(lg.calls) != 1 || len(lg.calls[0]) != 1 || lg.calls[0][0] != a {
+		t.Fatalf("scrape calls %v, want one call with only the listed-seeders torrent", lg.calls)
+	}
+	if *all[0].item.Seeders != 5 || *all[1].item.Seeders != 0 {
+		t.Fatalf("seeders %d %d", *all[0].item.Seeders, *all[1].item.Seeders)
+	}
+}
+
+func TestRealSeeders_FirstPassAllZeroRescuesListedZero(t *testing.T) {
+	a, b, c := hashN(1), hashN(2), hashN(3)
+	var lg scrapeLog
+	s := &Searcher{Scrape: lg.fn(map[string]ScrapeCounts{a: {Seeders: 0, Leechers: 2, Completed: 9}, b: {Seeders: 3, Leechers: 1}})}
+	all := []found{torrentFound(a, 50), torrentFound(b, 0), torrentFound(c, 0)}
+	s.realSeeders(context.Background(), all)
+	if len(lg.calls) != 2 || len(lg.calls[1]) != 2 {
+		t.Fatalf("scrape calls %v, want a second call for the two listed-zero torrents", lg.calls)
+	}
+	if *all[1].item.Seeders != 3 || all[1].item.ClaimedSeeders == nil || *all[1].item.ClaimedSeeders != 0 {
+		t.Fatalf("rescued item %+v", all[1].item)
+	}
+	if *all[2].item.Seeders != 0 || all[2].item.ClaimedSeeders != nil {
+		t.Fatalf("unknown item changed: %+v", all[2].item)
+	}
+}
+
+func TestRealSeeders_NoListedSeedersGoesStraightToSecondPass(t *testing.T) {
+	a := hashN(1)
+	var lg scrapeLog
+	s := &Searcher{Scrape: lg.fn(map[string]ScrapeCounts{a: {Seeders: 2}})}
+	all := []found{torrentFound(a, 0)}
+	s.realSeeders(context.Background(), all)
+	if *all[0].item.Seeders != 2 {
+		t.Fatalf("seeders %d", *all[0].item.Seeders)
+	}
+}
+
+func TestLearn_KnabenListedZeroLearnsHashInSecondPass(t *testing.T) {
+	h := hashN(62)
+	s := &Searcher{
+		LinkHash: func(context.Context, string, domain.Source) (string, bool, error) { return h, false, nil },
+		Scrape:   scrapeSaying(map[string]int{h: 4}),
+	}
+	all := []found{{item: Item{Title: "Hotel", Protocol: "torrent", Seeders: ptr(0), Link: "http://gluetun:9696/2/download?link=QVFyZWk"}}}
+	s.realSeeders(context.Background(), all)
+	if all[0].item.InfoHash != h || *all[0].item.Seeders != 4 {
+		t.Fatalf("item %+v", all[0].item)
+	}
+}
+
+func rescueFeed() string {
+	at := time.Date(2026, 10, 10, 12, 0, 0, 0, time.UTC)
+	return `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:torznab="http://torznab.com/schemas/2015/feed"><channel>` +
+		fmt.Sprintf(`<item><title>Dune.Part.Two.2024.1080p.WEB.H264-QUIET</title><pubDate>%s</pubDate><enclosure url="http://src/quiet.torrent" length="29588180" type="application/x-bittorrent"/><torznab:attr name="seeders" value="0"/><torznab:attr name="infohash" value="%s"/></item>`,
+			at.Format(time.RFC1123Z), hashN(12)) + `</channel></rss>`
+}
+
+func TestHandle_ListedZeroWithRealSeedersPassesTheSeedersRule(t *testing.T) {
+	f := seed(t, feedServer(t, rescueFeed()))
+	if err := f.s.Write(context.Background(), func(tx *sql.Tx) error {
+		_, err := tx.Exec(`UPDATE sources SET min_seeders = 1`)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	sr := &Searcher{Store: f.s, Scrape: func(context.Context, []string, []string) []map[string]ScrapeCounts {
+		return []map[string]ScrapeCounts{{hashN(12): {Seeders: 3, Leechers: 1}}}
+	}}
+	if j := runSearch(t, f, sr); j.State != "done" {
+		t.Fatalf("job %s: %+v", j.State, j.Error)
+	}
+	rels, err := database.Select[domain.Release](context.Background(), f.s.Read(), "releases", "1=1 ORDER BY id")
+	if err != nil || len(rels) != 1 {
+		t.Fatalf("releases %d, err %v", len(rels), err)
+	}
+	if rels[0].State != "chosen" {
+		t.Fatalf("state %s: %v", rels[0].State, rels[0].Verdict)
+	}
+	var pass, said bool
+	for _, x := range reasons(t, rels[0]) {
+		pass = pass || (x.Rule == "seeders" && x.Detail == "3 seeders, at least 1")
+		said = said || (x.Rule == "seeders_claimed" && x.Detail == "the site said 0 seeders; trackers see 3")
+	}
+	if !pass || !said {
+		t.Fatalf("seeders rule %v, trackers line %v: %v", pass, said, rels[0].Verdict)
+	}
+}
+
+func TestHandle_RealZeroIsNeverRefused(t *testing.T) {
+	f := seed(t, feedServer(t, zeroFeed()))
+	if err := f.s.Write(context.Background(), func(tx *sql.Tx) error {
+		_, err := tx.Exec(`UPDATE sources SET min_seeders = 1`)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	sr := &Searcher{Store: f.s, Scrape: func(context.Context, []string, []string) []map[string]ScrapeCounts {
+		return []map[string]ScrapeCounts{{hashN(12): {}}}
+	}}
+	if j := runSearch(t, f, sr); j.State != "done" {
+		t.Fatalf("job %s: %+v", j.State, j.Error)
+	}
+	rels, _ := database.Select[domain.Release](context.Background(), f.s.Read(), "releases", "1=1 ORDER BY id")
+	if len(rels) != 1 || rels[0].State != "chosen" {
+		t.Fatalf("a tracker answering nothing refused the release: %+v", rels)
+	}
+}
+
+func zeroFeed() string {
+	at := time.Date(2026, 10, 10, 12, 0, 0, 0, time.UTC)
+	return `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:torznab="http://torznab.com/schemas/2015/feed"><channel>` +
+		fmt.Sprintf(`<item><title>Dune.Part.Two.2024.1080p.WEB.H264-GHOST</title><pubDate>%s</pubDate><enclosure url="http://src/ghost.torrent" length="29588180" type="application/x-bittorrent"/><torznab:attr name="seeders" value="4"/><torznab:attr name="infohash" value="%s"/></item>`,
+			at.Format(time.RFC1123Z), hashN(12)) + `</channel></rss>`
 }

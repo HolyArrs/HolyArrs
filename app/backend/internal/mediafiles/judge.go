@@ -574,7 +574,7 @@ func Judge(rel ReleaseFacts, set SlotSet, rules PickRulesBody) Verdict {
 			v.add("hard", "seeders", "pass", seedersLine(*rel.Seeders, *set.MinSeeders, false), 0)
 		}
 	}
-	if rel.Protocol == "torrent" && rel.Seeders != nil && rel.ClaimedSeeders != nil && seedersFar(*rel.ClaimedSeeders, *rel.Seeders) {
+	if rel.Protocol == "torrent" && rel.Seeders != nil && rel.ClaimedSeeders != nil && (seedersFar(*rel.ClaimedSeeders, *rel.Seeders) || (*rel.ClaimedSeeders == 0 && *rel.Seeders > 0)) {
 		v.add("hard", "seeders_claimed", "warn", fmt.Sprintf("the site said %d seeders; trackers see %d", *rel.ClaimedSeeders, *rel.Seeders), 0)
 	}
 	switch {

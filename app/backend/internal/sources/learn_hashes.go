@@ -17,14 +17,17 @@ const (
 var learnBudget = 10 * time.Second
 
 // learnHashes finds the info hash of torrent listings that gave none, by reading their link, so the seeder check can ask trackers about them. The sites that invent seeder counts are often these. The listings with the highest claimed counts go first, at most learnMost of them, learnAtOnce at a time, within learnBudget in all. A private torrent, a link that fails, or one that is too slow is left alone and keeps the site's number. all is changed in place.
-func (s *Searcher) learnHashes(ctx context.Context, all []found) {
+func (s *Searcher) learnHashes(ctx context.Context, all []found) { s.learnTier(ctx, all, nil) }
+
+// learnTier is learnHashes for the listings want accepts (all of them when want is nil); the cap of learnMost counts only those.
+func (s *Searcher) learnTier(ctx context.Context, all []found, want func(int) bool) {
 	if s.LinkHash == nil {
 		return
 	}
 	var todo []int
 	for i, f := range all {
 		l := strings.ToLower(f.item.Link)
-		if f.item.Protocol == "torrent" && listingHash(f.item.InfoHash, f.item.Link) == "" && (strings.HasPrefix(l, "http://") || strings.HasPrefix(l, "https://")) {
+		if (want == nil || want(i)) && f.item.Protocol == "torrent" && listingHash(f.item.InfoHash, f.item.Link) == "" && (strings.HasPrefix(l, "http://") || strings.HasPrefix(l, "https://")) {
 			todo = append(todo, i)
 		}
 	}
