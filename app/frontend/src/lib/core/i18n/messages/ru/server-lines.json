@@ -2471,5 +2471,5 @@
 	"server.migrate.imported-before-2": "импортировано ранее{title}",
 	"server.migrate.its-folder-belongs-to-another-movie": "его папка {dir} принадлежит другому фильму в Библиотеке",
 	"server.library.emptied-from-in-the-holding-folder": "Очищено {removed} из {name} в папке отложенных в {label}",
-	"server.importer.the-downloaded-file-is-a-link": "загруженный файл — ссылка на файл, которого нет; проверьте, что диск, на который она указывает, подключён в HolyArrs, и импортируйте снова"
+	"server.plugins.couldn-t-reach-the-plugin-site": "Не удалось связаться с сайтом плагинов"
 }

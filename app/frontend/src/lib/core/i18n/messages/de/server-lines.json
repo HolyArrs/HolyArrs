@@ -2471,5 +2471,5 @@
 	"server.migrate.imported-before-2": "schon früher importiert{title}",
 	"server.migrate.its-folder-belongs-to-another-movie": "sein Ordner {dir} gehört zu einem anderen Film in der Bibliothek",
 	"server.library.emptied-from-in-the-holding-folder": "{removed} aus {name} im Ordner für Zurückgehaltenes von {label} geleert",
-	"server.importer.the-downloaded-file-is-a-link": "die heruntergeladene Datei ist ein Link auf eine Datei, die nicht da ist; prüfe, ob das Laufwerk, auf das er zeigt, in HolyArrs eingebunden ist, dann importiere erneut"
+	"server.plugins.couldn-t-reach-the-plugin-site": "Plugin-Seite nicht erreichbar"
 }

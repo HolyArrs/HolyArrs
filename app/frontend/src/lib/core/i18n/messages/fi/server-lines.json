@@ -2471,5 +2471,5 @@
 	"server.migrate.imported-before-2": "tuotu aiemmin{title}",
 	"server.migrate.its-folder-belongs-to-another-movie": "sen kansio {dir} kuuluu toiselle Kirjaston elokuvalle",
 	"server.library.emptied-from-in-the-holding-folder": "Tyhjennetty {removed} kohteesta {name} kansion {label} säilytyskansiossa",
-	"server.importer.the-downloaded-file-is-a-link": "ladattu tiedosto on linkki tiedostoon, jota ei ole; tarkista, että asema, johon se osoittaa, on liitetty HolyArrsiin, ja tuo sitten uudelleen"
+	"server.plugins.couldn-t-reach-the-plugin-site": "Laajennussivustoon ei saatu yhteyttä"
 }

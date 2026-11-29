@@ -87,7 +87,7 @@ func (h *AddHandlers) lookupShows(w http.ResponseWriter, r *http.Request) {
 	byID = byID && (k == "tmdb" || k == "tvdb" || k == "tvmaze" || k == "imdb")
 	if byID {
 		sh, err := New(h.Lib).LookupShow(r.Context(), k+":"+strings.TrimSpace(term[len(k)+1:]), source)
-		if err != nil && !errors.Is(err, metadata.ErrShowNotFound) {
+		if err != nil && (!errors.Is(err, metadata.ErrShowNotFound) || errors.Is(err, ErrTVDBIDNeedsKey)) {
 			h.Fail(w, err)
 			return
 		}
@@ -104,6 +104,7 @@ func (h *AddHandlers) lookupShows(w http.ResponseWriter, r *http.Request) {
 			h.Fail(w, err)
 			return
 		}
+		list = WithYear(r.Context(), p.SearchShows, term, list)
 	}
 	fillTMDBIDs(r.Context(), h.finderFor(source), list)
 	out := []ShowResult{}
@@ -147,7 +148,7 @@ func Source(lib *library.Service, name string) (metadata.ShowProvider, error) {
 	return lib.Shows.Get(name)
 }
 
-const addShowHelp = `send {"id": "tmdb:<number>"} (or tvdb:, tvmaze:, imdb:) with optional library_folder_id, pick_rules_id, keep_up_to_date, seasons (all, future, latest, none), new_seasons (all, none), episode_order (aired, daily, absolute), details_source (tmdb, tvmaze, tvdb), search_on_add, more_versions ([{"label": "4K", "pick_rules_id": <id>, "library_folder_id": <id>}])`
+const addShowHelp = `send {"id": "tmdb:<number>"} (or tvdb:, tvmaze:, imdb:) with optional library_folder_id, pick_rules_id, keep_up_to_date, seasons (all, future, latest, none), new_seasons (all, none), episode_order (aired, daily, absolute), details_source (tmdb, tvmaze, tvdb), search_on_add, more_versions ([{"label": "4K", "pick_rules_id": <id>, "library_folder_id": <id>}]), tags (["anime"])`
 
 func (h *AddHandlers) addShow(w http.ResponseWriter, r *http.Request) {
 	var body struct {

@@ -2471,5 +2471,5 @@
 	"server.migrate.imported-before-2": "importert før{title}",
 	"server.migrate.its-folder-belongs-to-another-movie": "mappen {dir} tilhører en annen film i Biblioteket",
 	"server.library.emptied-from-in-the-holding-folder": "Tømte {removed} fra {name} i oppbevaringsmappen til {label}",
-	"server.importer.the-downloaded-file-is-a-link": "den nedlastede filen er en lenke til en fil som ikke finnes; sjekk at disken den peker på er montert i HolyArrs, og importer på nytt"
+	"server.plugins.couldn-t-reach-the-plugin-site": "Fikk ikke kontakt med utvidelsessiden"
 }

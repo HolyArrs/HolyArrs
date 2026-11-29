@@ -2471,5 +2471,5 @@
 	"server.migrate.imported-before-2": "importado anteriormente{title}",
 	"server.migrate.its-folder-belongs-to-another-movie": "a pasta {dir} pertence a outro filme na Biblioteca",
 	"server.library.emptied-from-in-the-holding-folder": "{removed} esvaziado(s) de {name} na pasta de retenção de {label}",
-	"server.importer.the-downloaded-file-is-a-link": "o ficheiro transferido é uma ligação para um ficheiro que não existe; verifique se a unidade para onde aponta está montada no HolyArrs e importe de novo"
+	"server.plugins.couldn-t-reach-the-plugin-site": "Não foi possível aceder ao site de plugins"
 }

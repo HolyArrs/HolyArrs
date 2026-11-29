@@ -14,7 +14,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 )
 
-// #732: a tvdb:<id> the chosen source (TMDB) has no link for, with no
+// A tvdb:<id> the chosen source (TMDB) has no link for, with no
 // TVDB key set, is still found through TVMaze and added from it.
 func TestLookupTVDBIDWithoutSourceLink(t *testing.T) {
 	ctx := context.Background()
@@ -66,5 +66,20 @@ func TestLookupTVDBIDPrefersChosenSource(t *testing.T) {
 	sh, err := svc.LookupShow(context.Background(), "tvdb:200", "tmdb")
 	if err != nil || sh.Source != "tmdb" || sh.IDs["tvmaze"] != "300" {
 		t.Fatalf("%+v %v", sh, err)
+	}
+}
+
+// A tvdb:<id> that TVMaze and the chosen source don't know, with no TVDB
+// key, says that a TVDB key would look it up instead of finding nothing.
+func TestLookupTVDBIDNoKeySaysWhy(t *testing.T) {
+	svc := showService(open(t), metadata.ShowSources{"tmdb": &fakeShows{}, "tvmaze": &fakeShows{}, "tvdb": &fakeShows{err: metadata.ErrNoTVDBKey}})
+	_, err := svc.LookupShow(context.Background(), "tvdb:84847", "tmdb")
+	if !errors.Is(err, ErrTVDBIDNeedsKey) || !errors.Is(err, metadata.ErrShowNotFound) {
+		t.Fatalf("err %v", err)
+	}
+	// With a key, an id TVDB doesn't know is plainly not found.
+	svc = showService(open(t), metadata.ShowSources{"tmdb": &fakeShows{}, "tvmaze": &fakeShows{}, "tvdb": &fakeShows{}})
+	if _, err := svc.LookupShow(context.Background(), "tvdb:84847", "tmdb"); errors.Is(err, ErrTVDBIDNeedsKey) || !errors.Is(err, metadata.ErrShowNotFound) {
+		t.Fatalf("with key: %v", err)
 	}
 }

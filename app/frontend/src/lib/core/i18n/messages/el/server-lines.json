@@ -2471,5 +2471,5 @@
 	"server.migrate.imported-before-2": "εισήχθη παλαιότερα{title}",
 	"server.migrate.its-folder-belongs-to-another-movie": "ο φάκελός του {dir} ανήκει σε άλλη ταινία στη Βιβλιοθήκη",
 	"server.library.emptied-from-in-the-holding-folder": "Αδειάστηκαν {removed} από το «{name}» στον φάκελο αναμονής του {label}",
-	"server.importer.the-downloaded-file-is-a-link": "το ληφθέν αρχείο είναι σύνδεσμος σε αρχείο που δεν υπάρχει· ελέγξτε ότι ο δίσκος στον οποίο δείχνει είναι προσαρτημένος στο HolyArrs και κάντε ξανά εισαγωγή"
+	"server.plugins.couldn-t-reach-the-plugin-site": "Δεν ήταν δυνατή η πρόσβαση στον ιστότοπο πρόσθετων"
 }
