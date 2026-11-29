@@ -6,6 +6,17 @@ All notable changes to HolyArrs are listed here. The format follows [Keep a Chan
 ### Added
 - Plugins has a Refresh button that checks for new plugins right away.
 
+## [1.3.8] - 2026-11-29
+### Added
+- Needs a decision alerts open the download they are about. ([#939](https://github.com/HolyArrs/HolyArrs/issues/939))
+### Fixed
+- Imports that worked on a retry show as imported in History. ([#1064](https://github.com/HolyArrs/HolyArrs/issues/1064))
+- Settings no longer stays blank after leaving My account. ([#1032](https://github.com/HolyArrs/HolyArrs/issues/1032))
+- The bell count matches the pinned alerts in the list. ([#909](https://github.com/HolyArrs/HolyArrs/issues/909))
+- Pinned alerts are no longer cut off at the bottom. ([#936](https://github.com/HolyArrs/HolyArrs/issues/936))
+- Kodi picks up new shows and clears removed ones. ([#1024](https://github.com/HolyArrs/HolyArrs/issues/1024))
+- Single-file torrents from rdt-client import again. ([#984](https://github.com/HolyArrs/HolyArrs/issues/984))
+
 ## [1.3.7] - 2026-11-29
 ### Added
 - The owner picks what new people can do when they join. ([#691](https://github.com/HolyArrs/HolyArrs/issues/691))
