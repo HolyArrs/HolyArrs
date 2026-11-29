@@ -8,6 +8,7 @@ import (
 	"os"
 	"path"
 	"path/filepath"
+	"sort"
 	"strings"
 	"time"
 
@@ -29,6 +30,11 @@ type AlbumFolderLink struct {
 	Files   int      `json:"files"`
 	Linked  int      `json:"linked"`
 	Unknown []string `json:"unknown,omitempty"` // the files left alone, and why
+	// DryRun says nothing was written: Preview is the track each file would
+	// take, and Folders the artist's folders a person may pick from.
+	DryRun  bool             `json:"dry_run,omitempty"`
+	Preview []AdoptTrackFile `json:"preview,omitempty"`
+	Folders []string         `json:"folders,omitempty"`
 }
 
 // LinkAlbumFolder links one album folder of an artist's folder to the album's
@@ -40,8 +46,19 @@ type AlbumFolderLink struct {
 //
 // This is the album's own "force the association", as a show or a movie has.
 func (s *Service) LinkAlbumFolder(ctx context.Context, partID int64, folder string, by domain.Actor) (AlbumFolderLink, error) {
-	out := AlbumFolderLink{Folder: folder, Unknown: []string{}}
-	if !oneFolderName(folder) {
+	return s.linkAlbumFolder(ctx, partID, folder, false, by)
+}
+
+// PreviewAlbumFolder is LinkAlbumFolder without writing anything: the track
+// each file of the folder would take, and the artist's folders to pick from.
+// An empty folder lists only the folders.
+func (s *Service) PreviewAlbumFolder(ctx context.Context, partID int64, folder string) (AlbumFolderLink, error) {
+	return s.linkAlbumFolder(ctx, partID, folder, true, domain.System)
+}
+
+func (s *Service) linkAlbumFolder(ctx context.Context, partID int64, folder string, dry bool, by domain.Actor) (AlbumFolderLink, error) {
+	out := AlbumFolderLink{Folder: folder, Unknown: []string{}, DryRun: dry}
+	if !oneFolderName(folder) && !(dry && folder == "") {
 		return out, ErrBadAlbumFolder
 	}
 	db := s.Store.Read()
@@ -74,6 +91,13 @@ func (s *Service) LinkAlbumFolder(ctx context.Context, partID int64, folder stri
 	if lf.Kind != "music" {
 		return out, ErrNotMusicFolder
 	}
+	if dry {
+		out.Folders = artistSubfolders(filepath.Join(lf.Path, filepath.FromSlash(v.FolderName)))
+		out.Preview = []AdoptTrackFile{}
+		if folder == "" {
+			return out, nil
+		}
+	}
 	rel := folder
 	if strings.TrimSpace(v.FolderName) != "" {
 		rel = path.Join(v.FolderName, folder)
@@ -102,6 +126,26 @@ func (s *Service) LinkAlbumFolder(ctx context.Context, partID int64, folder stri
 		return out, nil
 	}
 	mapped, _ := mapTrackFiles(lf.Path, files, tracks, ns)
+	if dry {
+		for _, f := range mapped {
+			if f.slot != 0 {
+				var free int
+				if err := db.QueryRowContext(ctx, "SELECT count(*) FROM slots WHERE id = ? AND version_id = ? AND file_id IS NULL AND state != 'removed'", f.slot, v.ID).Scan(&free); err != nil {
+					return out, err
+				}
+				if free == 0 {
+					f.Track, f.Why, f.slot = "", "the track already has a file", 0
+				}
+			}
+			if f.slot == 0 {
+				out.Unknown = append(out.Unknown, f.Path+": "+f.Why)
+			} else {
+				out.Linked++
+			}
+			out.Preview = append(out.Preview, f)
+		}
+		return out, nil
+	}
 	err = s.Store.Write(ctx, func(tx *sql.Tx) error {
 		for _, f := range mapped {
 			if f.slot == 0 {
@@ -147,6 +191,23 @@ func (s *Service) LinkAlbumFolder(ctx context.Context, partID int64, folder stri
 			GroupKey: GroupKey(id)})
 	}
 	return out, nil
+}
+
+// artistSubfolders are the folders a person may link inside an artist's
+// folder, by name, in order.
+func artistSubfolders(dir string) []string {
+	out := []string{}
+	es, err := os.ReadDir(dir)
+	if err != nil {
+		return out
+	}
+	for _, e := range es {
+		if e.IsDir() && oneFolderName(e.Name()) {
+			out = append(out, e.Name())
+		}
+	}
+	sort.Strings(out)
+	return out
 }
 
 // oneFolderName says whether s names one folder: not empty, not "." or "..",

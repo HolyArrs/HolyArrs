@@ -160,7 +160,7 @@ func (h LibraryHandlers) GetAlbum(w http.ResponseWriter, r *http.Request) {
 	webserver.WriteJSON(w, http.StatusOK, map[string]any{"album": sum, "title_id": p.TitleID, "pressings": views})
 }
 
-const albumHelp = `send {"keep_up_to_date": true or false} and/or {"pressing_id": <id of one of the album's Pressings>}, and/or {"folder": "<one album folder inside the artist's folder>"} to link that folder's files to the album's tracks by hand`
+const albumHelp = `send {"keep_up_to_date": true or false} and/or {"pressing_id": <id of one of the album's Pressings>}, and/or {"folder": "<one album folder inside the artist's folder>"} to link that folder's files to the album's tracks by hand; add "dry_run": true to see the track each file would take and the artist's folders, without linking (an empty folder lists only the folders)`
 
 // SetAlbum answers PUT /api/v1/albums/{id}. A "folder" links that folder's
 // files to the album's tracks by hand, for a folder no scan could place: the
@@ -174,12 +174,26 @@ func (h LibraryHandlers) SetAlbum(w http.ResponseWriter, r *http.Request) {
 		KeepUpToDate *bool   `json:"keep_up_to_date"`
 		PressingID   int64   `json:"pressing_id"`
 		Folder       *string `json:"folder"`
+		DryRun       bool    `json:"dry_run"`
 	}
 	if !webserver.Decode(w, r, &body, albumHelp) {
 		return
 	}
 	if body.KeepUpToDate == nil && body.PressingID == 0 && body.Folder == nil {
 		webserver.Fail(w, http.StatusBadRequest, albumHelp)
+		return
+	}
+	if body.DryRun {
+		if body.Folder == nil || body.KeepUpToDate != nil || body.PressingID != 0 {
+			webserver.Fail(w, http.StatusBadRequest, albumHelp)
+			return
+		}
+		out, err := h.Library.PreviewAlbumFolder(r.Context(), p.ID, *body.Folder)
+		if err != nil {
+			h.fail(w, err)
+			return
+		}
+		webserver.WriteJSON(w, http.StatusOK, map[string]any{"folder": out})
 		return
 	}
 	if body.KeepUpToDate != nil || body.PressingID != 0 {
