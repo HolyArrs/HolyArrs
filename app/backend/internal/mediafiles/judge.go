@@ -568,13 +568,18 @@ func Judge(rel ReleaseFacts, set SlotSet, rules PickRulesBody) Verdict {
 		v.frenchVersion(p, rules)
 	}
 	if rel.Protocol == "torrent" && set.MinSeeders != nil && rel.Seeders != nil {
-		if *rel.Seeders < *set.MinSeeders {
-			v.add("hard", "seeders", "fail", seedersLine(*rel.Seeders, *set.MinSeeders, true), 0)
+		// Trackers undercount old torrents that live on DHT/PEX, so a real 0 under a listing that claimed seeders never refuses: the claim stands for this rule, and the real 0 only ranks it low.
+		n := *rel.Seeders
+		if n == 0 && rel.ClaimedSeeders != nil && *rel.ClaimedSeeders >= 1 {
+			n = *rel.ClaimedSeeders
+		}
+		if n < *set.MinSeeders {
+			v.add("hard", "seeders", "fail", seedersLine(n, *set.MinSeeders, true), 0)
 		} else {
-			v.add("hard", "seeders", "pass", seedersLine(*rel.Seeders, *set.MinSeeders, false), 0)
+			v.add("hard", "seeders", "pass", seedersLine(n, *set.MinSeeders, false), 0)
 		}
 	}
-	if rel.Protocol == "torrent" && rel.Seeders != nil && rel.ClaimedSeeders != nil && (seedersFar(*rel.ClaimedSeeders, *rel.Seeders) || (*rel.ClaimedSeeders == 0 && *rel.Seeders > 0)) {
+	if rel.Protocol == "torrent" && rel.Seeders != nil && rel.ClaimedSeeders != nil && (seedersFar(*rel.ClaimedSeeders, *rel.Seeders) || (*rel.ClaimedSeeders == 0 && *rel.Seeders > 0) || (*rel.Seeders == 0 && *rel.ClaimedSeeders > 0)) {
 		v.add("hard", "seeders_claimed", "warn", fmt.Sprintf("the site said %d seeders; trackers see %d", *rel.ClaimedSeeders, *rel.Seeders), 0)
 	}
 	switch {

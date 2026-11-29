@@ -288,3 +288,30 @@ func zeroFeed() string {
 		fmt.Sprintf(`<item><title>Dune.Part.Two.2024.1080p.WEB.H264-GHOST</title><pubDate>%s</pubDate><enclosure url="http://src/ghost.torrent" length="29588180" type="application/x-bittorrent"/><torznab:attr name="seeders" value="4"/><torznab:attr name="infohash" value="%s"/></item>`,
 			at.Format(time.RFC1123Z), hashN(12)) + `</channel></rss>`
 }
+
+func TestHandle_ListedSeedersRealZeroWithLeechersIsNotRefused(t *testing.T) {
+	f := seed(t, feedServer(t, zeroFeed()))
+	if err := f.s.Write(context.Background(), func(tx *sql.Tx) error {
+		_, err := tx.Exec(`UPDATE sources SET min_seeders = 1`)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	sr := &Searcher{Store: f.s, Scrape: func(context.Context, []string, []string) []map[string]ScrapeCounts {
+		return []map[string]ScrapeCounts{{hashN(12): {Seeders: 0, Leechers: 3}}}
+	}}
+	if j := runSearch(t, f, sr); j.State != "done" {
+		t.Fatalf("job %s: %+v", j.State, j.Error)
+	}
+	rels, _ := database.Select[domain.Release](context.Background(), f.s.Read(), "releases", "1=1 ORDER BY id")
+	if len(rels) != 1 || rels[0].State != "chosen" {
+		t.Fatalf("a real 0 under a listed claim was refused: %+v", rels)
+	}
+	said := false
+	for _, x := range reasons(t, rels[0]) {
+		said = said || (x.Rule == "seeders_claimed" && x.Detail == "the site said 4 seeders; trackers see 0")
+	}
+	if !said {
+		t.Fatalf("missing both-numbers reason: %v", rels[0].Verdict)
+	}
+}
