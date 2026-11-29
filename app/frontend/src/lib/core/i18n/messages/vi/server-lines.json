@@ -2471,5 +2471,6 @@
 	"server.migrate.imported-before-2": "đã nhập trước đây{title}",
 	"server.migrate.its-folder-belongs-to-another-movie": "thư mục {dir} của nó thuộc về một phim khác trong Thư viện",
 	"server.library.emptied-from-in-the-holding-folder": "Đã dọn {removed} khỏi {name} trong thư mục lưu giữ của {label}",
-	"server.plugins.couldn-t-reach-the-plugin-site": "Không thể kết nối tới trang plugin"
+	"server.plugins.couldn-t-reach-the-plugin-site": "Không thể kết nối tới trang plugin",
+	"server.accounts.pick-home-or-explore": "Trang chủ / Khám phá / Mới và phổ biến / Thư viện"
 }
