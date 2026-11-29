@@ -1,4 +1,6 @@
 {
+	"shows.seasonChoice.pilot": "Pilot only (S01E01)",
+	"shows.seasonChoice.pilotHelp": "Only the first episode of season 1. New seasons stay off; turn more episodes on later.",
 "shows.seasonChoice.all": "Všetky série",
 "shows.seasonChoice.allHelp": "Každá epizóda každej série (špeciály zostanú vypnuté).",
 "shows.seasonChoice.future": "Iba budúce série",

@@ -1,4 +1,6 @@
 {
+	"shows.seasonChoice.pilot": "Pilot only (S01E01)",
+	"shows.seasonChoice.pilotHelp": "Only the first episode of season 1. New seasons stay off; turn more episodes on later.",
 	"shows.seasonChoice.all": "सभी सीज़न",
 	"shows.seasonChoice.allHelp": "हर सीज़न का हर एपिसोड (स्पेशल बंद रहते हैं)।",
 	"shows.seasonChoice.future": "सिर्फ़ आने वाले सीज़न",

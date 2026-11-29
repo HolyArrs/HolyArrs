@@ -1,4 +1,6 @@
 {
+	"shows.seasonChoice.pilot": "Pilot only (S01E01)",
+	"shows.seasonChoice.pilotHelp": "Only the first episode of season 1. New seasons stay off; turn more episodes on later.",
 	"shows.seasonChoice.all": "모든 시즌",
 	"shows.seasonChoice.allHelp": "모든 시즌의 모든 에피소드(스페셜 제외).",
 	"shows.seasonChoice.future": "앞으로 나올 시즌만",

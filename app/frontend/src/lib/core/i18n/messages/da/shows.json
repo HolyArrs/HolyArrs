@@ -1,4 +1,6 @@
 {
+	"shows.seasonChoice.pilot": "Pilot only (S01E01)",
+	"shows.seasonChoice.pilotHelp": "Only the first episode of season 1. New seasons stay off; turn more episodes on later.",
 	"shows.seasonChoice.all": "Alle sæsoner",
 	"shows.seasonChoice.allHelp": "Alle episoder i alle sæsoner (specialer holdes ude).",
 	"shows.seasonChoice.future": "Kun fremtidige sæsoner",

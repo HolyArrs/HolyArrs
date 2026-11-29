@@ -1,4 +1,6 @@
 {
+	"shows.seasonChoice.pilot": "Pilot only (S01E01)",
+	"shows.seasonChoice.pilotHelp": "Only the first episode of season 1. New seasons stay off; turn more episodes on later.",
 	"shows.seasonChoice.all": "Tutte le stagioni",
 	"shows.seasonChoice.allHelp": "Ogni episodio di ogni stagione (gli speciali restano spenti).",
 	"shows.seasonChoice.future": "Solo stagioni future",

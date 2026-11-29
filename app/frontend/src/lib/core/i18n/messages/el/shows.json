@@ -1,4 +1,6 @@
 {
+	"shows.seasonChoice.pilot": "Pilot only (S01E01)",
+	"shows.seasonChoice.pilotHelp": "Only the first episode of season 1. New seasons stay off; turn more episodes on later.",
 	"shows.seasonChoice.all": "Όλες οι σεζόν",
 	"shows.seasonChoice.allHelp": "Κάθε επεισόδιο κάθε σεζόν (τα ειδικά επεισόδια μένουν εκτός).",
 	"shows.seasonChoice.future": "Μόνο μελλοντικές σεζόν",
