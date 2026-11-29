@@ -126,10 +126,7 @@
 	const srcCount = (k: string) => everyRow.filter((r) => protocolOf(r) === k).length;
 	// The picked tab and sub-tab live in the address as show=tab or tab.sub.
 	const dls = new Downloaders(() => watch);
-	const tabNow = (r: DownloadRow): PaneTab => {
-		const t = tabOf(r.id);
-		return tabsOf(r).includes(t) ? t : 'Info';
-	};
+	const tabNow = (r: DownloadRow): PaneTab => (tabsOf(r).includes(tabOf(r.id)) ? tabOf(r.id) : 'Info');
 	let xtabOn = $state<Record<number, PaneTab>>({});
 	const tabOf = (id: number) => xtabOn[id] ?? 'Info';
 	const start = showOf(page.url.searchParams.get('show'));
@@ -138,11 +135,7 @@
 	// A link followed while the page is open (a pin in the alerts list) picks its tab too; the address this page writes itself (replaceState) leaves page.url as it was, so it is not read back.
 	let linkUrl = page.url;
 	$effect(() => {
-		if (page.url === linkUrl) return;
-		linkUrl = page.url;
-		const next = showOf(page.url.searchParams.get('show'));
-		show = next.show;
-		sub = next.sub;
+		if (page.url !== linkUrl) ({ show, sub } = showOf((linkUrl = page.url).searchParams.get('show')));
 	});
 	function remember() {
 		try {
@@ -150,9 +143,7 @@
 			if (show === ALL) u.searchParams.delete('show');
 			else u.searchParams.set('show', sub ? `${show}.${sub}` : show);
 			if (u.href !== location.href) replaceState(u, page.state);
-		} catch {
-			/* The router is not ready yet; the next pick writes the address. */
-		}
+		} catch { /* The router is not ready yet; the next pick writes the address. */ }
 	}
 	const tabs = $derived(tabsFor(rows, torrent));
 	const filtered = $derived(!!(kindOn || q.trim() || trackKey)); // Unloaded torrents count on their tabs too (Torrent or Usenet filter included); other filters check loaded rows only.
