@@ -320,7 +320,13 @@ func Parse(name string, h Hints) Result {
 	if leadGroup != "" {
 		r.Group = sure(leadGroup)
 	} else if i := strings.LastIndexByte(s, '-'); i > 0 && i < len(s)-1 && s[i-1] != ' ' && s[i+1] != ' ' {
-		after := reSeparators.Split(strings.Trim(s[i+1:], " ._"), -1)
+		tail := s[i+1:]
+		// "[DV.WEB-GROUP]": tags and the group in one last bracket. The
+		// closing bracket is not a word after the group.
+		if m := reLastBrack.FindStringSubmatchIndex(s); m != nil && m[2] < i && strings.ContainsAny(s[m[2]:i], " .") {
+			tail = s[i+1 : m[3]]
+		}
+		after := reSeparators.Split(strings.Trim(tail, " ._"), -1)
 		before := s[:i]
 		if j := strings.LastIndexAny(before, " ._()[]"); j >= 0 {
 			before = before[j+1:]
