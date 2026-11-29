@@ -1,4 +1,4 @@
-import { barTone, facts, historyStatus, historyTotals, inHistory, matches, moving, totals } from './sections.ts';
+import { barTone, facts, historyStatus, historyTotals, inHistory, matches, moving, showsReview, totals } from './sections.ts';
 import { describe, expect, it } from 'vitest';
 import type { DownloadRow } from '../core/types.ts';
 
@@ -14,6 +14,20 @@ describe('sections', () => {
 	});
 	it('colours bars by state', () => {
 		expect(['downloading', 'waiting', 'paused', 'stalled', 'needs_a_decision'].map((p) => barTone(row({ phase: p })))).toEqual(['go', 'queued', 'held', 'held', 'bad']);
+	});
+});
+
+describe('review rows', () => {
+	it('shows a finished download with an open decision as Review', () => {
+		expect(['done', 'failed', 'importing'].map((p) => showsReview(row({ phase: p }), true))).toEqual([true, true, true]);
+	});
+	it('keeps a download that waits for its files as waiting', () => {
+		expect(showsReview(row({ phase: 'waiting_to_import' }), true)).toBe(false);
+	});
+	it('leaves rows without a decision, still moving, or already Review alone', () => {
+		expect(showsReview(row({ phase: 'done' }), false)).toBe(false);
+		expect(showsReview(row({ phase: 'downloading', active: true }), true)).toBe(false);
+		expect(showsReview(row({ phase: 'needs_a_decision' }), true)).toBe(false);
 	});
 });
 
