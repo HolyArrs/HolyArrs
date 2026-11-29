@@ -76,14 +76,21 @@ func (m *Manager) tidy(ctx context.Context) {
 // cleanSeeded removes every candidate whose seeding is done. Candidates are
 // read from their Downloader by hash, never from a background list.
 func (m *Manager) cleanSeeded(ctx context.Context) {
-	found, err := seedCandidates(ctx, m.Store.Read())
+	found, refused, err := seedCandidates(ctx, m.Store.Read())
 	if err != nil || len(found) == 0 {
 		return
 	}
 	// Only after a done import, with nothing placing or waiting for a person.
+	// A torrent Discard marked goes while its refusal is still the last word;
+	// one imported by hand since goes as any imported torrent.
 	var list []domain.Download
 	for _, d := range found {
-		if ok, err := mediafiles.ImportSettled(ctx, m.Store.Read(), d.ID, d.SlotIDs); err == nil && ok {
+		ok, err := mediafiles.ImportSettled(ctx, m.Store.Read(), d.ID, d.SlotIDs)
+		refused[d.ID] = err == nil && !ok && refused[d.ID]
+		if refused[d.ID] {
+			ok, err = mediafiles.ImportRefused(ctx, m.Store.Read(), d.ID)
+		}
+		if err == nil && ok {
 			list = append(list, d)
 		}
 	}
@@ -109,7 +116,7 @@ func (m *Manager) cleanSeeded(ctx context.Context) {
 				continue
 			}
 			if why := seedingDone(dr, j); why != "" {
-				m.removeSeeded(ctx, dr, e, d, j, why)
+				m.removeSeeded(ctx, dr, e, d, j, why, refused[d.ID])
 			}
 		}
 	}
@@ -220,13 +227,18 @@ func clientError(detail string) bool {
 }
 
 // removeSeeded ends d as cleaned and asks the Downloader to let go of it. A
-// client that does not answer is asked again on a later sync.
-func (m *Manager) removeSeeded(ctx context.Context, dr domain.Downloader, e Engine, d domain.Download, j Job, why string) {
-	deleteFiles, kept := dr.SeedGoal.DeleteFiles, ""
+// client that does not answer is asked again on a later sync. A refused
+// download placed nothing in the Library, so its files go with it, as
+// Remove failed downloads says, unless keepFilesWhy keeps them.
+func (m *Manager) removeSeeded(ctx context.Context, dr domain.Downloader, e Engine, d domain.Download, j Job, why string, refused bool) {
+	deleteFiles, kept := dr.SeedGoal.DeleteFiles || refused, ""
 	if deleteFiles {
 		if kept = m.keepFilesWhy(ctx, e, dr, j); kept != "" {
 			deleteFiles = false
 		}
+	}
+	if refused {
+		why += "; its import was refused"
 	}
 	reason := "removed after seeding: " + why
 	next := d
