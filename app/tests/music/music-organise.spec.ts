@@ -151,7 +151,7 @@ test('deleting one track with its file moves it to the holding folder; the album
 	await axe(page, 'album with history');
 });
 
-// #898: a folder no scan can place is linked to its album by hand, from the
+// A folder no scan can place is linked to its album by hand, from the
 // artist's album list, after a preview of the track each file takes.
 test('Link a folder shows each file and its track first, then links on confirm', async () => {
 	const spare = join(wren, 'Spare tapes');

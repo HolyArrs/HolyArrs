@@ -1,5 +1,5 @@
 <script lang="ts">
-	// Links one folder of the artist's folder to an album by hand (#898):
+	// Links one folder of the artist's folder to an album by hand:
 	// pick a folder, see the track each file would take, then link.
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import Icon from '#lib/ui/Icon.svelte';

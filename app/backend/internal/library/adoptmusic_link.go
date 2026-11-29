@@ -129,11 +129,11 @@ func (s *Service) linkAlbumFolder(ctx context.Context, partID int64, folder stri
 	if dry {
 		for _, f := range mapped {
 			if f.slot != 0 {
-				var free int
-				if err := db.QueryRowContext(ctx, "SELECT count(*) FROM slots WHERE id = ? AND version_id = ? AND file_id IS NULL AND state != 'removed'", f.slot, v.ID).Scan(&free); err != nil {
+				free, err := mediafiles.SlotStillEmpty(ctx, db, f.slot, v.ID)
+				if err != nil {
 					return out, err
 				}
-				if free == 0 {
+				if !free {
 					f.Track, f.Why, f.slot = "", "the track already has a file", 0
 				}
 			}
