@@ -120,7 +120,7 @@
 		heldTimer = setTimeout(() => (held = null), 60_000);
 	}
 	const baseRows = $derived([
-		...rows.map((r) => (decisionsByDownload.has(r.id) && !r.active && r.phase !== 'needs_a_decision' ? { ...r, phase: 'needs_a_decision', label: t('downloads.status.review') } : r)),
+		...rows.map((r) => (decisionsByDownload.has(r.id) && !r.active && r.phase !== 'needs_a_decision' && r.phase !== 'waiting_to_import' ? { ...r, phase: 'needs_a_decision', label: t('downloads.status.review') } : r)),
 		...decisions.items.filter((d) => !(d.download_id && rowIds.has(d.download_id))).map(decisionRow)
 	]);
 	const allRows = $derived(held && openId === held.id && !baseRows.some((r) => r.id === held!.id) ? [...baseRows, held] : baseRows);
