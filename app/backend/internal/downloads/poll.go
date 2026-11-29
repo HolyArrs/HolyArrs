@@ -98,6 +98,7 @@ func (m *Manager) SyncOnce(ctx context.Context) (int, error) {
 			}
 			m.downloaderOK(ctx, dr)
 		}
+		pause := m.clockPause(dr.ID, m.now())
 		have := jobIndex(jobsIn)
 		listed := len(jobsIn)
 		if fromStore {
@@ -172,7 +173,7 @@ func (m *Manager) SyncOnce(ctx context.Context) (int, error) {
 					j.Files = full.Files
 				}
 			}
-			if m.apply(ctx, dr, d, j, ok, dst, restarted) {
+			if m.applyPaused(ctx, dr, d, j, ok, dst, restarted, pause) {
 				active++
 			}
 		}
@@ -301,6 +302,11 @@ func (m *Manager) eventWith(ctx context.Context, d *domain.Download, kind, summa
 // restarted is when the Downloader's client started again, zero if unknown; a
 // Download last seen before that was forgotten by the client, not removed.
 func (m *Manager) apply(ctx context.Context, dr domain.Downloader, d domain.Download, j Job, found bool, st settings, restarted time.Time) bool {
+	return m.applyPaused(ctx, dr, d, j, found, st, restarted, stallPause{})
+}
+
+// applyPaused is apply with the stall clock skipping what pause says.
+func (m *Manager) applyPaused(ctx context.Context, dr domain.Downloader, d domain.Download, j Job, found bool, st settings, restarted time.Time, pause stallPause) bool {
 	now := m.now()
 	next := d
 	last := lastMoved(d)
@@ -351,11 +357,17 @@ func (m *Manager) apply(ctx context.Context, dr domain.Downloader, d domain.Down
 		// A higher mark restarts the stall timer. So does moving again after waiting or
 		// being paused, which never count.
 		waited := d.State == "queued" || d.State == "paused"
+		if pause.on() && d.ProgressAt != nil {
+			// The Downloader was away, or has just started again: that time says nothing
+			// about this torrent, so its clock skips it (and waits out the grace).
+			last = pause.shift(last, now)
+			next.ProgressAt = &last
+		}
 		if j.Progress > d.Progress || d.ProgressAt == nil || waited && j.State == StateDownloading {
 			last = now
 			next.ProgressAt = &now
 		}
-		quiet := now.Sub(last)
+		quiet := max(now.Sub(last), 0)
 		switch {
 		case j.State == StateQueued:
 			next.State = "queued"
