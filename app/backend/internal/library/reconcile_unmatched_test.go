@@ -453,3 +453,46 @@ func TestReconcileUnmatchedIdReasons(t *testing.T) {
 		t.Fatalf("reasons %v", got)
 	}
 }
+
+// When the file belongs to another Pressing of its album, the list names it.
+func TestUnmatchedNamesOtherPressing(t *testing.T) {
+	w := newUWorld(t)
+	ctx := context.Background()
+	root := func(p ...string) string { return filepath.Join(append([]string{w.lf.Path}, p...)...) }
+	rec := "e0000000-0000-4000-8000-000000000009"
+	err := w.s.Write(ctx, func(tx *sql.Tx) error {
+		for _, p := range []*domain.AlbumPressing{
+			{PartID: w.parts["Grown"], MBID: "c3000000-0000-4000-8000-000000000003", Name: "Grown (Live)", Status: "official", TrackCount: 1,
+				Tracks: []domain.PressingTrack{{Disc: 1, Number: 1, Position: 1, Name: "Encore", RecordingID: rec}}, ChosenBy: "auto"},
+			{PartID: w.parts["Short"], MBID: "c1000000-0000-4000-8000-000000000001", Name: "Short", Status: "official", TrackCount: 2, Chosen: true, ChosenBy: "auto"},
+			{PartID: w.parts["Short"], MBID: "c1000000-0000-4000-8000-000000000002", Name: "Short (Remaster)", Status: "official", TrackCount: 2, ChosenBy: "auto"},
+		} {
+			if _, err := database.Insert(tx, "pressings", p, domain.System); err != nil {
+				return err
+			}
+		}
+		return nil
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	flacFile(t, root("Main Band", "Grown", "09 - Encore.flac"), 90000, 100, "ALBUM=Grown", "TRACKNUMBER=9", "TITLE=Encore", "MUSICBRAINZ_TRACKID="+rec)
+	flacFile(t, root("Main Band", "Short", "b.flac"), 181000, 100, "ALBUM=Short", "TRACKNUMBER=2", "TITLE=Beta")
+	flacFile(t, root("Main Band", "Short Remaster", "02.flac"), 181000, 10, "ALBUM=Short", "TRACKNUMBER=2", "TITLE=Beta", "MUSICBRAINZ_ALBUMID=c1000000-0000-4000-8000-000000000002")
+	if _, err := w.svc.Rescan(ctx, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	ls, _, err := w.svc.LeftoverList(ctx, w.ids["Main Band"])
+	if err != nil {
+		t.Fatal(err)
+	}
+	got := map[string]string{}
+	for _, l := range ls {
+		if l.Music != nil {
+			got[l.RelativePath] = l.Reason + " " + l.Music.Pressing
+		}
+	}
+	if got["Main Band/Grown/09 - Encore.flac"] != musicOtherPressing+" Grown (Live)" || got["Main Band/Short Remaster/02.flac"] != musicOtherEdition+" Short (Remaster)" {
+		t.Fatalf("got %v", got)
+	}
+}

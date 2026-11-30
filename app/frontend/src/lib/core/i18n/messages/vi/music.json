@@ -442,6 +442,8 @@
 	"music.unmatched.reason.music_not_listed": "Bài của nó không còn trong album",
 	"music.unmatched.reason.music_no_release": "Bản phát hành MusicBrainz trong thẻ không phải album nào của nghệ sĩ này",
 	"music.unmatched.reason.music_recording_off": "ID bản thu của nó không có ở bài nào của bản ép đang theo dõi",
+	"music.unmatched.reason.music_other_pressing": "Bản thu này nằm ở bản ép {name}, không phải bản đang theo dõi",
+	"music.unmatched.reason.music_other_edition": "Bài đã có tệp; bản sao này từ bản ép {name}",
 	"music.linkAFolder": "Liên kết thư mục",
 	"music.linkAFolderFor": "Liên kết thư mục với {name}",
 	"music.pickTheFolder": "Chọn thư mục chứa album này.",
