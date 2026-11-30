@@ -9,7 +9,7 @@ import (
 )
 
 // A client that counts a download in two phases (debrid fetch, then a copy to disk)
-// starts again far below the old mark: the row follows it and the stall clock restarts.
+// starts again far below the old mark: the row follows it, and the rising copy keeps it alive.
 func TestNewClientPhaseFollowsLiveProgress(t *testing.T) {
 	w, m := setup(t)
 	ctx := context.Background()
@@ -26,9 +26,6 @@ func TestNewClientPhaseFollowsLiveProgress(t *testing.T) {
 	if d.Progress != 0.68 {
 		t.Fatalf("progress %v while the client copies the files, want 0.68", d.Progress)
 	}
-	if d.ProgressAt == nil || !d.ProgressAt.Equal(w.clock) {
-		t.Fatalf("stall clock not restarted: %v", d.ProgressAt)
-	}
 	// Past the stall window, a copy that keeps rising never stalls; one that stops does.
 	w.clock = w.clock.Add(9 * time.Minute)
 	w.fake.set(hash, map[string]any{"progress": 0.74})
@@ -43,19 +40,19 @@ func TestNewClientPhaseFollowsLiveProgress(t *testing.T) {
 	}
 }
 
-// A small fall is noise: the mark stays, and the stall clock is not restarted.
-func TestSmallProgressFallKeepsMark(t *testing.T) {
+// Any fall shows the client's number at once, so the page never flips between two values.
+func TestProgressFallShowsLiveValue(t *testing.T) {
 	w, m := setup(t)
 	ctx := context.Background()
 	id, _ := m.Grab(ctx, w.slotID, w.relID, domain.System)
-	w.fake.set(hash, map[string]any{"name": "x", "category": "holyarrs", "progress": 0.5, "state": "downloading"})
+	w.fake.set(hash, map[string]any{"name": "x", "category": "holyarrs", "progress": 0.99, "state": "downloading"})
 	_, _ = m.SyncOnce(ctx)
-	for _, p := range []float64{0.49, 0.48, 0.45} {
+	for _, p := range []float64{0.8, 0.79, 0.85} {
 		w.clock = w.clock.Add(time.Minute)
 		w.fake.set(hash, map[string]any{"progress": p})
 		_, _ = m.SyncOnce(ctx)
-		if d := w.download(t, id); d.Progress != 0.5 {
-			t.Fatalf("progress %v after a fall to %v, want 0.5 kept", d.Progress, p)
+		if d := w.download(t, id); d.Progress != p {
+			t.Fatalf("progress %v, want the client's %v", d.Progress, p)
 		}
 	}
 }
