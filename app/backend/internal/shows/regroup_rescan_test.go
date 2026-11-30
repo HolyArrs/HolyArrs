@@ -2,6 +2,7 @@ package shows
 
 import (
 	"context"
+	"database/sql"
 	"path/filepath"
 	"strconv"
 	"testing"
@@ -49,5 +50,20 @@ func TestRegroupLinksFilesNamedByTheOrder(t *testing.T) {
 	err := s.Read().QueryRow("SELECT s.id FROM files f JOIN slots s ON s.file_id = f.id WHERE f.relative_path = ?", rel).Scan(&slot)
 	if err != nil || slot != groupedRows(t, s, ti.ID)[4].Slot {
 		t.Fatalf("file not linked to TMDB E4 (the order's S03E03): slot %d %v", slot, err)
+	}
+
+	// A rescan already running read the old numbers: a new one queues behind it.
+	key := library.KindRescanTitle + ":" + strconv.FormatInt(ti.ID, 10)
+	if err := s.Write(ctx, func(tx *sql.Tx) error {
+		_, err := tx.Exec("UPDATE jobs SET state = 'running' WHERE dedupe_key = ?", key)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := svc.Regroup(ctx, ti.ID, nil, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	if err := s.Read().QueryRow("SELECT count(*) FROM jobs WHERE dedupe_key = ? AND state = 'queued'", key+":again").Scan(&queued); err != nil || queued != 1 {
+		t.Fatalf("rescan behind the running one: %d %v", queued, err)
 	}
 }
