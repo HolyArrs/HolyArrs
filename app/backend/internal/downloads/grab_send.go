@@ -160,6 +160,11 @@ func (m *Manager) send(ctx context.Context, d domain.Downloader, rel domain.Rele
 		if err != nil {
 			return "", false, err
 		}
+		if d.Adapter == "sabnzbd" && file != nil {
+			if err := checkNZB(file); err != nil {
+				return "", false, err
+			}
+		}
 	}
 	// Prowlarr and Jackett answer magnet-only sites with a redirect to a magnet,
 	// which Transmission, Deluge, rTorrent, aria2 and some qBittorrent stand-ins cannot follow. A
