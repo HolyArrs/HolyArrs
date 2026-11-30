@@ -331,3 +331,24 @@ func TestHandle_PicksLimitPerSource(t *testing.T) {
 		t.Fatalf("release %s slot %s", got.State, slotState(t, f).State)
 	}
 }
+
+// Two different torrents with one name stay apart when their hashes differ (#715).
+func TestDedupe_SameNameDifferentHash(t *testing.T) {
+	mk := func(title, hash string) found { return found{item: Item{Title: title, InfoHash: hash}} }
+	cases := []struct {
+		name string
+		in   []found
+		want int
+	}{
+		{"same name, different hash", []found{mk("A", "aa"), mk("A", "bb")}, 2},
+		{"same hash, different name", []found{mk("A", "AA"), mk("B", "aa")}, 1},
+		{"same name, no hash", []found{mk("A", ""), mk("a ", "")}, 1},
+		{"hashless copy of a hashed name", []found{mk("A", "aa"), mk("A", "")}, 1},
+		{"hashed copy after a hashless one", []found{mk("A", ""), mk("A", "aa")}, 1},
+	}
+	for _, c := range cases {
+		if got := len(dedupe(c.in)); got != c.want {
+			t.Errorf("%s: kept %d, want %d", c.name, got, c.want)
+		}
+	}
+}

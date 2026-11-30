@@ -100,13 +100,29 @@ func dedupeEach(all []found, dropped func(found)) []found {
 	seen := map[string]bool{}
 	var out []found
 	for _, f := range all {
-		keys := []string{"n:" + strings.ToLower(strings.TrimSpace(f.item.Title))}
+		// Two different torrents can share a name; with a hash on both, the hash alone tells them apart.
+		name := "n:" + strings.ToLower(strings.TrimSpace(f.item.Title))
+		var keys []string
 		if f.item.InfoHash != "" {
-			keys = append(keys, "h:"+strings.ToLower(f.item.InfoHash))
+			keys = []string{"h:" + strings.ToLower(f.item.InfoHash)}
+		} else {
+			keys = []string{name}
 		}
 		dup := false
 		for _, k := range keys {
 			dup = dup || seen[k]
+		}
+		if f.item.InfoHash != "" {
+			// A copy with no hash that already took this name stands for it.
+			dup = dup || seen["u:"+name]
+		} else {
+			dup = dup || seen["a:"+name]
+		}
+		if !dup {
+			seen["a:"+name] = true
+			if f.item.InfoHash == "" {
+				seen["u:"+name] = true
+			}
 		}
 		if dup {
 			if dropped != nil {
