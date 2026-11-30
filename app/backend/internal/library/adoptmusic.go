@@ -151,7 +151,7 @@ func listAudio(lib, folder string, limit int) []AdoptVideo {
 			return nil
 		}
 		linked, isLink := importer.LinkedFile(p)
-		if (e.Type()&fs.ModeSymlink != 0 && !isLink) || (!isLink && !e.Type().IsRegular()) || !importer.IsAudio(filepath.Ext(p)) || len(out) >= limit {
+		if (e.Type()&fs.ModeSymlink != 0 && !isLink) || (!isLink && !e.Type().IsRegular()) || importer.IsAppleDouble(e.Name()) || !importer.IsAudio(filepath.Ext(p)) || len(out) >= limit {
 			return nil
 		}
 		fi, err := e.Info()
