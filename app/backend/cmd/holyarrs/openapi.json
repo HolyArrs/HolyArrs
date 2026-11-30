@@ -2456,6 +2456,16 @@
             "description": "Days files stay in the holding folder; 0 keeps them.",
             "type": "integer"
           },
+          "id_files": {
+            "description": "ID files written into each show and movie folder so a media server matches it by id: off, plex (a show's .plexmatch), nfo (tvshow.nfo, movie.nfo) or both.",
+            "enum": [
+              "off",
+              "plex",
+              "nfo",
+              "both"
+            ],
+            "type": "string"
+          },
           "min_free_mb": {
             "description": "Free space an import must leave on the disk.",
             "minimum": 100,
