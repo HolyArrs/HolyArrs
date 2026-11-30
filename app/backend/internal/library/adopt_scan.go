@@ -261,12 +261,24 @@ func (s *Service) rescanFolder(ctx context.Context, lf mediafiles.LibraryFolder,
 	if gone >= 2 {
 		gone -= replacedInPlace(lf, goneFiles, knownPaths)
 	}
-	massGone := (gone >= 2 && gone == present) || (gone >= massGoneMin && gone*2 > present)
+	// A rescan of one title judges "most gone" against every file the whole
+	// Library folder knows, not the title's own few: taking one show's
+	// episodes off the disk is a delete, not a lost drive.
+	known := present
+	if titleID != 0 {
+		var all int
+		if err := db.QueryRowContext(ctx, `SELECT count(*) FROM files WHERE state = 'present' AND version_id IN
+			(SELECT v.id FROM versions v JOIN titles t ON t.id = v.title_id WHERE v.library_folder_id = ? AND t.state != 'removed')`, lf.ID).Scan(&all); err != nil {
+			return err
+		}
+		known = max(all, present)
+	}
+	massGone := (gone >= 2 && gone == known) || (gone >= massGoneMin && gone*2 > known)
 	if massGone {
 		res.Unreachable++
 		s.Emit(ctx, &domain.Event{Actor: by, Kind: domain.EventFolderUnreachable,
-			Summary: fmt.Sprintf("Library folder %s: %d of %d files are gone at once; is a drive or share not mounted? No file was marked missing", lf.Label, gone, present),
-			Data:    map[string]any{"library_folder_id": lf.ID, "path": lf.Path, "reason": "most files gone at once", "gone": gone, "known": present}})
+			Summary: fmt.Sprintf("Library folder %s: %d of %d files are gone at once; is a drive or share not mounted? No file was marked missing", lf.Label, gone, known),
+			Data:    map[string]any{"library_folder_id": lf.ID, "path": lf.Path, "reason": "most files gone at once", "gone": gone, "known": known}})
 	}
 	for _, c := range changes {
 		if c.to == "missing" && massGone {
