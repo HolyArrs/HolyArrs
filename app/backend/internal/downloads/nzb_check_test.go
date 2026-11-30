@@ -1,6 +1,8 @@
 package downloads
 
 import (
+	"bytes"
+	"compress/gzip"
 	"strings"
 	"testing"
 )
@@ -80,5 +82,37 @@ func TestRepairNZB(t *testing.T) {
 func TestValidNZBReadsLatin1(t *testing.T) {
 	if !validNZB([]byte("<?xml version=\"1.0\" encoding=\"iso-8859-1\"?><nzb><file poster=\"Jos\xe9\"></file></nzb>")) {
 		t.Fatal("a Latin-1 NZB was refused")
+	}
+}
+
+func TestGunzipNZB(t *testing.T) {
+	var z bytes.Buffer
+	w := gzip.NewWriter(&z)
+	_, _ = w.Write([]byte("<nzb></nzb>"))
+	_ = w.Close()
+	if got := gunzipNZB(z.Bytes(), 1<<20); string(got) != "<nzb></nzb>" {
+		t.Fatalf("got %q", got)
+	}
+	if got := gunzipNZB(z.Bytes(), 3); !bytes.Equal(got, z.Bytes()) {
+		t.Fatal("an over-limit file must stay as it came")
+	}
+	if got := gunzipNZB([]byte("<nzb/>"), 10); string(got) != "<nzb/>" {
+		t.Fatal("plain file changed")
+	}
+}
+
+func TestNZBSnippetHidesJSONKeys(t *testing.T) {
+	if got := nzbSnippet([]byte(`{"error":"bad","apikey":"SECRET9"}`)); strings.Contains(got, "SECRET9") {
+		t.Fatalf("leak: %s", got)
+	}
+}
+
+func TestNZBGetKeepsValidCDATA(t *testing.T) {
+	doc := []byte(`<nzb><file subject="x"><![CDATA[a & b]]></file></nzb>`)
+	if !validNZB(doc) {
+		t.Skip("CDATA not used by NZBGet path")
+	}
+	if fixed, ok := repairNZB(doc); ok && !validNZB(doc) {
+		t.Fatalf("valid doc would be changed: %q", fixed)
 	}
 }

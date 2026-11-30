@@ -2,6 +2,7 @@ package downloads
 
 import (
 	"bytes"
+	"compress/gzip"
 	"encoding/xml"
 	"errors"
 	"fmt"
@@ -20,6 +21,9 @@ import (
 // one-off. An NZB that breaks later on still goes to SABnzbd, which may read
 // it; warn says where it breaks (see repairNZB).
 func checkNZB(b []byte) (warn string, err error) {
+	if bytes.HasPrefix(b, []byte{0xff, 0xfe}) || bytes.HasPrefix(b, []byte{0xfe, 0xff}) {
+		return "", nil // UTF-16: left for SABnzbd to read
+	}
 	root, warn := readNZB(b)
 	if root == "nzb" {
 		return warn, nil
@@ -35,6 +39,7 @@ func checkNZB(b []byte) (warn string, err error) {
 // then reads cleanly; anything else goes on as it came.
 func repairNZB(b []byte) ([]byte, bool) {
 	var out bytes.Buffer
+	out.Grow(len(b) + 64)
 	changed := false
 	for i, c := range b {
 		if c == '&' && !entityAt(b[i+1:]) {
@@ -98,7 +103,7 @@ func htmlText(b []byte) string {
 	return s
 }
 
-var secretParam = regexp.MustCompile(`(?i)\b(apikey|api_key|r|i|key|token|passkey|uid|session)=[^&"'\s<>]+`)
+var secretParam = regexp.MustCompile(`(?i)\b(apikey|api_key|r|i|key|token|passkey|uid|session)(=|"\s*:\s*")[^&"'\s<>]+`)
 
 // nzbSnippet is the start of a refused answer for the log, on one line and
 // with key-like link values hidden, so a report shows what the Source sent.
@@ -107,5 +112,22 @@ func nzbSnippet(b []byte) string {
 		b = b[:300]
 	}
 	s := strings.Join(strings.Fields(strings.ToValidUTF8(string(b), "?")), " ")
-	return strconv.Quote(secretParam.ReplaceAllString(s, "$1=hidden"))
+	return strconv.Quote(secretParam.ReplaceAllString(s, "${1}${2}hidden"))
+}
+
+// gunzipNZB unpacks a file a Source sent still gzipped (a .nzb.gz with no
+// Content-Encoding), so it can be read like any NZB. Anything else is kept.
+func gunzipNZB(b []byte, limit int64) []byte {
+	if !bytes.HasPrefix(b, []byte{0x1f, 0x8b}) {
+		return b
+	}
+	z, err := gzip.NewReader(bytes.NewReader(b))
+	if err != nil {
+		return b
+	}
+	out, err := io.ReadAll(io.LimitReader(z, limit+1))
+	if err != nil || int64(len(out)) > limit || len(out) == 0 {
+		return b
+	}
+	return out
 }

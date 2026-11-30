@@ -169,7 +169,7 @@ func (n *NZBGet) Add(ctx context.Context, r AddRequest) (string, error) {
 	if magnet != "" {
 		return "", errors.New("the Release file is not an NZB document")
 	}
-	if fixed, ok := repairNZB(payload); ok {
+	if fixed, ok := repairNZB(payload); ok && !validNZB(payload) {
 		payload = fixed
 	}
 	if !validNZB(payload) {

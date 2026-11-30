@@ -161,6 +161,7 @@ func (m *Manager) send(ctx context.Context, d domain.Downloader, rel domain.Rele
 			return "", false, err
 		}
 		if d.Adapter == "sabnzbd" && file != nil {
+			file = gunzipNZB(file, limit)
 			warn, err := checkNZB(file)
 			if err != nil {
 				log.Printf("downloads: warning: %s answered %q with %d bytes that are not an NZB: %s", src.Name, rel.Name, len(file), nzbSnippet(file))
