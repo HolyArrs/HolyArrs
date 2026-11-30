@@ -3,8 +3,8 @@
 package downloads
 
 import (
-	"database/sql"
 	"context"
+	"database/sql"
 	"os"
 	"testing"
 	"time"
