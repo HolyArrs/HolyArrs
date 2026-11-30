@@ -214,7 +214,17 @@ func Remove(ctx context.Context, s *database.Store, id int64, by domain.Actor) e
 		}
 		d.Removed, d.State = true, "disabled"
 		d.Name = d.Name + " (removed " + strconv.FormatInt(id, 10) + ")"
-		return database.Update(tx, "downloaders", &d, by)
+		if err := database.Update(tx, "downloaders", &d, by); err != nil {
+			return err
+		}
+		// A failed or vanished download has nothing left to change in a removed
+		// Downloader and no button could end it, so it is closed with it. A download
+		// that failed for dangerous files keeps its reason: Sources still blocks it by that.
+		_, err = tx.Exec(`UPDATE downloads SET state = 'cleaned', cleaned_at = ?, updated_at = ?,
+			state_reason = CASE WHEN state_reason LIKE 'dangerous files%' THEN state_reason ELSE 'the Downloader was removed' END
+			WHERE downloader_id = ? AND state IN ('failed', 'vanished')`,
+			database.FormatTime(time.Now()), database.FormatTime(time.Now()), id)
+		return err
 	})
 }
 
