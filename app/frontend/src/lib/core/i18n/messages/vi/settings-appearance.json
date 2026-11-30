@@ -63,5 +63,6 @@
 	"settings.appearance.row.mood": "Theo tâm trạng",
 	"settings.appearance.row.hero": "Biểu ngữ trên cùng",
 	"settings.appearance.motion": "Chuyển động",
-	"settings.appearance.motionNote": "Theo cài đặt Giảm chuyển động của thiết bị"
+	"settings.appearance.motionNote": "Theo cài đặt Giảm chuyển động của thiết bị",
+	"settings.appearance.motionReduce": "Giảm"
 }

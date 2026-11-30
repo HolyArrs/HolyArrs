@@ -63,5 +63,6 @@
 	"settings.appearance.row.mood": "Pēc noskaņas",
 	"settings.appearance.row.hero": "Augšējais baneris",
 	"settings.appearance.motion": "Kustība",
-	"settings.appearance.motionNote": "Seko ierīces iestatījumam Samazināt kustību"
+	"settings.appearance.motionNote": "Seko ierīces iestatījumam Samazināt kustību",
+	"settings.appearance.motionReduce": "Samazināta"
 }

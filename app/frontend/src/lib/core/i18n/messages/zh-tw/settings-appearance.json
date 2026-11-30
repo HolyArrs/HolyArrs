@@ -63,5 +63,6 @@
 	"settings.appearance.row.mood": "依心情",
 	"settings.appearance.row.hero": "頂部橫幅",
 	"settings.appearance.motion": "動態效果",
-	"settings.appearance.motionNote": "跟隨你裝置上的「減弱動態效果」設定"
+	"settings.appearance.motionNote": "跟隨你裝置上的「減弱動態效果」設定",
+	"settings.appearance.motionReduce": "減弱"
 }

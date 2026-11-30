@@ -63,5 +63,6 @@
 	"settings.appearance.row.mood": "분위기별",
 	"settings.appearance.row.hero": "상단 배너",
 	"settings.appearance.motion": "모션",
-	"settings.appearance.motionNote": "기기의 동작 줄이기 설정을 따릅니다"
+	"settings.appearance.motionNote": "기기의 동작 줄이기 설정을 따릅니다",
+	"settings.appearance.motionReduce": "줄임"
 }

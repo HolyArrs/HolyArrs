@@ -63,5 +63,6 @@
 	"settings.appearance.row.mood": "ตามอารมณ์",
 	"settings.appearance.row.hero": "แบนเนอร์ด้านบน",
 	"settings.appearance.motion": "การเคลื่อนไหว",
-	"settings.appearance.motionNote": "ตามการตั้งค่าลดการเคลื่อนไหวของอุปกรณ์คุณ"
+	"settings.appearance.motionNote": "ตามการตั้งค่าลดการเคลื่อนไหวของอุปกรณ์คุณ",
+	"settings.appearance.motionReduce": "ลดลง"
 }

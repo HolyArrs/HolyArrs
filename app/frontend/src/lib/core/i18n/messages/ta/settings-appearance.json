@@ -63,5 +63,6 @@
 	"settings.appearance.row.mood": "மனநிலைப்படி",
 	"settings.appearance.row.hero": "மேல் பேனர்",
 	"settings.appearance.motion": "அசைவு",
-	"settings.appearance.motionNote": "உங்கள் சாதனத்தின் அசைவைக் குறை அமைப்பைப் பின்பற்றும்"
+	"settings.appearance.motionNote": "உங்கள் சாதனத்தின் அசைவைக் குறை அமைப்பைப் பின்பற்றும்",
+	"settings.appearance.motionReduce": "குறைவு"
 }

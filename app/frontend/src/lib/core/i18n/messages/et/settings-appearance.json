@@ -63,5 +63,6 @@
 	"settings.appearance.row.mood": "Meeleolu järgi",
 	"settings.appearance.row.hero": "Ülemine bänner",
 	"settings.appearance.motion": "Liikumine",
-	"settings.appearance.motionNote": "Järgib sinu seadme liikumise vähendamise seadet"
+	"settings.appearance.motionNote": "Järgib sinu seadme liikumise vähendamise seadet",
+	"settings.appearance.motionReduce": "Vähendatud"
 }

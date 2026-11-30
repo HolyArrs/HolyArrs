@@ -241,7 +241,7 @@ function say(text: string): void {
 // Adds a brief class so the page eases in after a handoff.
 function arrive(): void {
 	const root = document.documentElement;
-	if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+	if (matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.motion === 'reduce') return;
 	root.classList.add('hl-arrive');
 	setTimeout(() => root.classList.remove('hl-arrive'), ARRIVE_MS + 80);
 }

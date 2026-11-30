@@ -46,6 +46,7 @@ export const MS = {
 // Reads the reduced-motion setting, safe where no window exists.
 export function reducedMotion(win: MediaWindow | undefined = typeof window === 'undefined' ? undefined : window): boolean {
 	try {
+		if (typeof document !== 'undefined' && document.documentElement?.dataset?.motion === 'reduce') return true;
 		return !!win?.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 	} catch {
 		return false;

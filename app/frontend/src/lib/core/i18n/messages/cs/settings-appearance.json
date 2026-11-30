@@ -63,5 +63,6 @@
 	"settings.appearance.row.mood": "Podle nálady",
 	"settings.appearance.row.hero": "Horní banner",
 	"settings.appearance.motion": "Pohyb",
-	"settings.appearance.motionNote": "Řídí se nastavením Omezit pohyb ve vašem zařízení"
+	"settings.appearance.motionNote": "Řídí se nastavením Omezit pohyb ve vašem zařízení",
+	"settings.appearance.motionReduce": "Omezený"
 }

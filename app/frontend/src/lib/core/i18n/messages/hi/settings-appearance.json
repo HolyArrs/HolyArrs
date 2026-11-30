@@ -63,5 +63,6 @@
 	"settings.appearance.row.mood": "मूड के हिसाब से",
 	"settings.appearance.row.hero": "ऊपर का बैनर",
 	"settings.appearance.motion": "मोशन",
-	"settings.appearance.motionNote": "आपके डिवाइस की कम मोशन सेटिंग का पालन करता है"
+	"settings.appearance.motionNote": "आपके डिवाइस की कम मोशन सेटिंग का पालन करता है",
+	"settings.appearance.motionReduce": "कम"
 }

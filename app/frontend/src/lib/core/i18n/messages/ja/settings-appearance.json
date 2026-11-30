@@ -63,5 +63,6 @@
 	"settings.appearance.row.mood": "気分別",
 	"settings.appearance.row.hero": "上部バナー",
 "settings.appearance.motion": "動き",
-"settings.appearance.motionNote": "お使いのデバイスの「視覚効果を減らす」設定に従います"
+"settings.appearance.motionNote": "お使いのデバイスの「視覚効果を減らす」設定に従います",
+	"settings.appearance.motionReduce": "抑える"
 }

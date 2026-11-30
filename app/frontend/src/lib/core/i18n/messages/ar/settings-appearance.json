@@ -63,5 +63,6 @@
 	"settings.appearance.row.mood": "حسب المزاج",
 	"settings.appearance.row.hero": "الشريط العلوي",
 	"settings.appearance.motion": "الحركة",
-	"settings.appearance.motionNote": "يتبع إعداد تقليل الحركة في جهازك"
+	"settings.appearance.motionNote": "يتبع إعداد تقليل الحركة في جهازك",
+	"settings.appearance.motionReduce": "مخفّضة"
 }

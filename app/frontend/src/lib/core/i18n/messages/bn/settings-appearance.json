@@ -63,5 +63,6 @@
 	"settings.appearance.row.mood": "মুড অনুযায়ী",
 	"settings.appearance.row.hero": "উপরের ব্যানার",
 	"settings.appearance.motion": "মোশন",
-	"settings.appearance.motionNote": "আপনার ডিভাইসের মোশন কমানোর সেটিং অনুসরণ করে"
+	"settings.appearance.motionNote": "আপনার ডিভাইসের মোশন কমানোর সেটিং অনুসরণ করে",
+	"settings.appearance.motionReduce": "কম"
 }

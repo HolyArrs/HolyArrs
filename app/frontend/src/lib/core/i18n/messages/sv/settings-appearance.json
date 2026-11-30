@@ -63,5 +63,6 @@
 	"settings.appearance.row.mood": "Efter stämning",
 	"settings.appearance.row.hero": "Toppbanner",
 	"settings.appearance.motion": "Rörelse",
-	"settings.appearance.motionNote": "Följer enhetens inställning Minska rörelse"
+	"settings.appearance.motionNote": "Följer enhetens inställning Minska rörelse",
+	"settings.appearance.motionReduce": "Minskad"
 }
