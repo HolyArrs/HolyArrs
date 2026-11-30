@@ -497,7 +497,7 @@ func TestMoveDryRunThenApply(t *testing.T) {
 	}
 }
 
-func TestMoveRefusesFoundFiles(t *testing.T) {
+func TestMovePlansFoundFiles(t *testing.T) {
 	s := open(t)
 	ctx := context.Background()
 	addFolder(t, s)
@@ -513,7 +513,7 @@ func TestMoveRefusesFoundFiles(t *testing.T) {
 		return err
 	})
 	plans, err := PlanMove(ctx, s.Read(), s.Read(), id, to.ID)
-	if err != nil || len(plans) != 1 || plans[0].Blocked == "" || len(plans[0].Steps) != 0 {
+	if err != nil || len(plans) != 1 || plans[0].Blocked != "" || len(plans[0].Steps) != 1 || plans[0].Steps[0].Origin != "found" {
 		t.Fatalf("plans %+v %v", plans, err)
 	}
 }
@@ -586,4 +586,25 @@ func TestScanFindsImportedFile(t *testing.T) {
 		time.Sleep(5 * time.Millisecond)
 	}
 	t.Fatal("scan did not finish")
+}
+
+func TestMoveAnswersBlockedAtOnce(t *testing.T) {
+	s := open(t)
+	ctx := context.Background()
+	addFolder(t, s)
+	to, _ := AddFolder(ctx, s, FolderInput{Path: t.TempDir(), Kind: "movie"}, nil, domain.System)
+	id, err := AddMovie(ctx, s, dune, AddOptions{}, nil, now, domain.System)
+	if err != nil {
+		t.Fatal(err)
+	}
+	sl := slotsOf(t, s, id)[0]
+	_ = s.Write(ctx, func(tx *sql.Tx) error {
+		_, err := database.Insert(tx, "files", &mediafiles.File{SlotIDs: []int64{}, VersionID: sl.VersionID, RelativePath: "../x.mkv", AddedAt: now,
+			Languages: []string{}, MediaInfo: map[string]any{}, Origin: "imported", PlacedBy: "none", Role: "main", State: "present"}, domain.System)
+		return err
+	})
+	svc := &Service{Store: s}
+	if _, err := svc.Move(ctx, id, to.ID, true, domain.System); !errors.Is(err, ErrMoveBlocked) {
+		t.Fatalf("got %v, want ErrMoveBlocked", err)
+	}
 }

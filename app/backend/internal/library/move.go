@@ -36,8 +36,9 @@ type MovePlan struct {
 	FromDir   string     `json:"from_folder"`
 	ToDir     string     `json:"to_folder"`
 	Steps     []MoveStep `json:"steps"`
-	// Blocked says why the move cannot be applied: HolyArrs moves only Files
-	// it imported or adopted, never ones it merely found.
+	// Blocked says why the move cannot be applied. Files found by a rescan
+	// move with the rest: they sit inside the Version folder and pass the
+	// same checks.
 	Blocked string `json:"blocked,omitempty"`
 	// ToFolderName is the Version's folder in the new Library folder: ""
 	// when that folder is flat, a movie folder when a flat movie moves
@@ -122,10 +123,6 @@ func PlanMove(ctx context.Context, db database.Querier, lister database.Lister, 
 			rel, err := filepath.Rel(p.FromDir, filepath.Join(fromLib.Path, filepath.FromSlash(f.RelativePath)))
 			if err != nil || !filepath.IsLocal(rel) {
 				p.Blocked = "a File path leaves its Version folder: " + f.RelativePath
-				continue
-			}
-			if f.Origin != "imported" && f.Origin != "adopted" {
-				found++
 				continue
 			}
 			if folder == "" && v.FolderName != "" && strings.ContainsAny(filepath.ToSlash(rel), "/") {
@@ -243,13 +240,25 @@ func (s *Service) handleMove(ctx context.Context, r *jobs.Run) error {
 // Move queues a move of a Title to another Library folder: a dry run, or
 // the real move when apply is true.
 func (s *Service) Move(ctx context.Context, titleID, folderID int64, apply bool, by domain.Actor) (int64, error) {
-	if _, err := PlanMove(ctx, s.Store.Read(), s.Store.Read(), titleID, folderID); err != nil {
+	plans, err := PlanMove(ctx, s.Store.Read(), s.Store.Read(), titleID, folderID)
+	if err != nil {
 		return 0, err
+	}
+	if apply {
+		// Say it now, in the answer, instead of failing a job nobody watches.
+		for _, p := range plans {
+			if p.Blocked != "" {
+				return 0, fmt.Errorf("%w: %s", ErrMoveBlocked, p.Blocked)
+			}
+		}
 	}
 	id, _, err := s.Queue.Enqueue(ctx, KindMoveTitle, &domain.Subject{Type: "title", ID: titleID},
 		map[string]any{"library_folder_id": folderID, "apply": apply}, moveKey(titleID, apply), by)
 	return id, err
 }
+
+// ErrMoveBlocked starts the answer when a move cannot be done.
+var ErrMoveBlocked = errors.New("can't move the files")
 
 // jobError is a Job failure with a code.
 // A final one is never tried again.
