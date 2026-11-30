@@ -65,6 +65,9 @@ type Engine struct {
 	// NoFileLock is true when this system cannot give plugins the Landlock
 	// file lock. A plugin then starts only when the owner allowed it.
 	NoFileLock bool
+	// NoCaps is true when this system can't apply the memory, process and CPU
+	// caps (no writable, delegated cgroup v2); the Plugins page says so.
+	NoCaps bool
 	// FileLockReason says why: FileLockOldKernel, FileLockBlocked or
 	// FileLockTurnedOff.
 	FileLockReason string
@@ -227,6 +230,9 @@ type Overview struct {
 	AllowNoNetLock bool   `json:"allow_no_net_lock"`
 	NoNetLockAsked bool   `json:"no_net_lock_asked"`
 	NetLockReason  string `json:"net_lock_reason,omitempty"`
+	// NoCaps is true when this system can't apply the memory, process and
+	// CPU caps (no delegated cgroup v2), so plugins run without them.
+	NoCaps bool `json:"no_caps"`
 	// ListBad is true when the plugin list arrived but failed its signature
 	// check. A list that can't be reached (no address yet, 404) is not bad:
 	// the page just shows no plugins.
@@ -250,7 +256,7 @@ func (e *Engine) List(ctx context.Context) (*Overview, error) {
 	if err != nil {
 		return nil, err
 	}
-	ov := &Overview{KeySet: len(e.Keys) > 0, CanRun: e.Runner != nil, NoFileLock: e.Runner != nil && e.NoFileLock, Plugins: []Plugin{}}
+	ov := &Overview{KeySet: len(e.Keys) > 0, CanRun: e.Runner != nil, NoFileLock: e.Runner != nil && e.NoFileLock, NoCaps: e.Runner != nil && e.NoCaps, Plugins: []Plugin{}}
 	if ov.NoFileLock {
 		ov.FileLockReason = e.FileLockReason
 		if ov.FileLockReason == "" {
@@ -646,11 +652,6 @@ func (e *Engine) start(id string) error {
 	if e.NoFileLock {
 		log.Printf("plugins: %s started WITHOUT the file lock (%s): the owner allowed it on the Plugins page", id, e.FileLockReason)
 	}
-	if l, ok := p.(interface{ Limits() ActiveLimits }); ok {
-		if a := l.Limits(); !a.Cgroup {
-			log.Printf("plugins: %s runs WITHOUT memory, process and CPU caps: the container's cgroup is not delegated (see the plugin docs for a Docker setup)", id)
-		}
-	}
 	e.procs[id] = p
 	e.attachFeed(id, fd, after)
 	go func() {
@@ -774,29 +775,6 @@ func (e *Engine) StartEnabled() {
 			log.Printf("plugins: %s not started, disabled: %v", id, err)
 		}
 	}
-}
-
-// StopAll ends every running plugin (app shutdown).
-func (e *Engine) StopAll() {
-	if e.init() != nil {
-		return
-	}
-	e.mu.Lock()
-	ids := make([]string, 0, len(e.procs))
-	for id := range e.procs {
-		ids = append(ids, id)
-	}
-	e.mu.Unlock()
-	// In parallel, so each plugin's stop grace time doesn't add up.
-	var wg sync.WaitGroup
-	for _, id := range ids {
-		wg.Add(1)
-		go func(id string) {
-			defer wg.Done()
-			_ = e.stopProc(id)
-		}(id)
-	}
-	wg.Wait()
 }
 
 func (e *Engine) installed(id string) (*Installed, error) {
