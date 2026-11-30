@@ -460,6 +460,7 @@
 	"discover.titlePage.movie": "영화",
 	"discover.titlePage.winsCount": "{n}회 수상",
 	"discover.titlePage.alreadyInLibrary": "{name}은(는) 이미 내 라이브러리에 있습니다",
+	"discover.titlePage.alreadyOnServer": "{name}은(는) 이미 {server}에 있습니다",
 	"discover.titleLibrary.couldntUpdateSeason": "시즌을 업데이트하지 못했습니다",
 	"discover.titleLibrary.couldntUpdateEpisode": "에피소드를 업데이트하지 못했습니다",
 	"discover.titleLibrary.couldntStartSearch": "검색을 시작하지 못했습니다",

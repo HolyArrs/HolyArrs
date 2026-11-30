@@ -13,7 +13,7 @@
 	import LoadError from '#lib/ui/LoadError.svelte';
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import MoreOptions from '#lib/ui/MoreOptions.svelte';
-	import { choosePreset, presetOf, presetOptions, type Mix, Sessions, UserMediaLink, DeletePersonAsk, focusAfterAsk, InviteLinks, NewPeopleCard, type NewPeople, type Invite, kidLabel, ratingChoices } from '#lib/accounts/index.ts';
+	import { choosePreset, presetOf, presetOptions, tickPerm, type Mix, Sessions, UserMediaLink, DeletePersonAsk, focusAfterAsk, InviteLinks, InviteMediaPicker, NewPeopleCard, type NewPeople, type Invite, kidLabel, ratingChoices } from '#lib/accounts/index.ts';
 	import type { AskSettings, LimitKind, PersonLimit, PersonQualities, QualityLine } from '#lib/requests/index.ts';
 	import { QualityPicker, kindAsks } from '#lib/requests/index.ts';
 	import { onMount } from 'svelte';
@@ -47,6 +47,7 @@
 
 	const permWord = $derived<Record<Perm, string>>({
 		ask: t('settings.users.permAsk'),
+		ask_four_k: t('settings.users.permAsk4k'),
 		auto_approve: t('settings.users.permAuto'),
 		auto_approve_four_k: t('settings.users.permAuto4k'),
 		approve: t('settings.users.permApprove'),
@@ -55,11 +56,11 @@
 		save_files: t('settings.users.permSaveFiles')
 	});
 	const defaults: Record<'admin' | 'member', Perm[]> = {
-		admin: ['ask', 'auto_approve', 'approve', 'manage_library'],
+		admin: ['ask', 'ask_four_k', 'auto_approve', 'approve', 'manage_library'],
 		member: ['ask']
 	};
 	// What new people start with, set in the New people card; the invite form opens with it.
-	let newPeople = $state<NewPeople>({ perms: [...defaults.member], options: ['ask', 'auto_approve', 'auto_approve_four_k'], to_change: 0 });
+	let newPeople = $state<NewPeople>({ perms: [...defaults.member], options: ['ask', 'ask_four_k', 'auto_approve', 'auto_approve_four_k'], to_change: 0 });
 	const memberDefaults = $derived(newPeople.perms.filter((p) => session.can(p)));
 	const roleWord = $derived<Record<string, string>>({ owner: t('settings.users.owner'), admin: t('settings.users.admin'), member: t('settings.users.member') });
 	const providerWord: Record<string, string> = { plex: 'Plex', jellyfin: 'Jellyfin', emby: 'Emby' };
@@ -99,13 +100,12 @@
 
 	let users = $state<User[]>([]);
 	let invites = $state<Invite[]>([]);
-	let allPerms = $state<Perm[]>(['ask', 'auto_approve', 'auto_approve_four_k', 'approve', 'manage_library', 'settings', 'save_files']);
+	let allPerms = $state<Perm[]>(['ask', 'ask_four_k', 'auto_approve', 'auto_approve_four_k', 'approve', 'manage_library', 'settings', 'save_files']);
 	let loaded = $state(false);
 	let error = $state('');
 	let hasData = $state(false);
 
-	// New invite.
-	let role = $state<'admin' | 'member'>('member');
+	let role = $state<'admin' | 'member'>('member'); // new invite
 	let perms = $state<Perm[]>([...defaults.member]);
 	let maxRating = $state('');
 	let note = $state('');
@@ -116,6 +116,7 @@
 	let link = $state('');
 	// Whether the link just made takes one person only, for the line above it.
 	let linkOnce = $state(true);
+	let mediaPick = $state<{ media_server: number; media_libraries?: string[] } | null>(null), mediaBlocked = $state(false); // owner only: the Jellyfin or Emby account a member link makes (null: none)
 	// Only the owner may make a link with no end date or no limit; an admin's member links are counted and end.
 	const standing = $derived(role === 'member' && session.can('owner'));
 
@@ -219,7 +220,7 @@
 	}
 
 	function toggle(list: Perm[], p: Perm, on: boolean): Perm[] {
-		return on ? [...new Set([...list, p])] : list.filter((x) => x !== p);
+		return tickPerm(list, p, on);
 	}
 
 	function savedNewPeople(next: NewPeople) {
@@ -234,7 +235,7 @@
 		e.preventDefault();
 		making = true;
 		try {
-			const r = await api.post<{ path: string; max_uses: number }>('/users/invites', { role, perms, note: note.trim(), days, max_uses: uses, max_rating: maxRating, rating_country: 'US' });
+			const r = await api.post<{ path: string; max_uses: number }>('/users/invites', { role, perms, note: note.trim(), days, max_uses: uses, max_rating: maxRating, rating_country: 'US', ...(role === 'member' && mediaPick ? mediaPick : {}) });
 			link = location.origin + to(r.path);
 			linkOnce = r.max_uses === 1;
 			note = '';
@@ -684,9 +685,10 @@
 					<Field id="inv-uses" label={t('settings.users.uses')} hint={standing ? t('settings.users.zeroNoLimit') : undefined}>
 						<input id="inv-uses" class="input" type="number" min={standing ? 0 : 1} max="1000" bind:value={uses} aria-describedby={standing ? 'inv-uses-hint' : undefined} style="max-width: 120px" />
 					</Field>
+					{#if isOwner}<InviteMediaPicker bind:pick={mediaPick} bind:blocked={mediaBlocked} />{/if}
 				</MoreOptions>
 			{/if}
-			<Button icon="plus" variant="primary" type="submit" disabled={making} aria-busy={making}>{t('settings.users.makeInvite')}</Button>
+			<Button icon="plus" variant="primary" type="submit" disabled={making || (role === 'member' && mediaBlocked)} aria-busy={making}>{t('settings.users.makeInvite')}</Button>
 		</form>
 	</div>
 </Sheet>

@@ -257,10 +257,14 @@ func TestReadFinishedFolderAndFile(t *testing.T) {
 	}
 }
 
+// A rejected Usenet job goes at once with its files; a torrent waits for its
+// seeding goal (TestRefusedTorrentSeedsBeforeRemoval).
 func TestDiscardAfterRejectedImport(t *testing.T) {
 	w, m := setup(t)
 	letChange(t, m)
 	id := grabbed(t, w, m)
+	w.exec(t, "UPDATE downloaders SET protocol = 'usenet'")
+	addImport(t, w, id, "rejected", "[]")
 	if err := m.Discard(context.Background(), id); err != nil {
 		t.Fatal(err)
 	}

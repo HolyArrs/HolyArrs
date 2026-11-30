@@ -460,6 +460,7 @@
 	"discover.titlePage.movie": "Film",
 	"discover.titlePage.winsCount": "{n} Siege",
 	"discover.titlePage.alreadyInLibrary": "{name} ist schon in deiner Bibliothek",
+	"discover.titlePage.alreadyOnServer": "{name} ist schon auf {server}",
 	"discover.titleLibrary.couldntUpdateSeason": "Staffel konnte nicht aktualisiert werden",
 	"discover.titleLibrary.couldntUpdateEpisode": "Folge konnte nicht aktualisiert werden",
 	"discover.titleLibrary.couldntStartSearch": "Suche konnte nicht gestartet werden",

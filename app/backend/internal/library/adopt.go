@@ -84,6 +84,8 @@ type AdoptCandidate struct {
 	Cut      bool `json:"cut,omitempty"`
 	Episodes int  `json:"episodes,omitempty"`
 	Unknown  int  `json:"unknown,omitempty"`
+	// A show folder: how many files' episode names agree or disagree.
+	EpisodeChecks
 	// An artist folder: each album folder with the album it may be, and how
 	// many files hold a track.
 	Albums []AdoptAlbum `json:"albums,omitempty"`

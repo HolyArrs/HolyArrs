@@ -2425,6 +2425,8 @@
 	"server.migrate.holyarrs-reads-tmdb-lists-and-public-3": "HolyArrs чита само TMDB листе и јавне Trakt листе; ова листа остаје у Sonarr-у",
 	"server.migrate.holyarrs-reads-trakt-lists-and-watchlists-2": "HolyArrs чита Trakt листе и листе за гледање; листа одгледаног или колекције остаје у Sonarr-у",
 	"server.mediaservers.send-keys-scan-true": "пошаљи {\"keys\": [\"...\"], \"scan\": true}",
+	"server.mediaservers.only-plex-jellyfin-and-emby-libraries": "као своје се могу рачунати само Plex, Jellyfin и Emby библиотеке",
+	"server.mediaservers.send-keys": "пошаљи {\"keys\": [\"...\"]}",
 	"server.plugins.language-packs-are-not-set-up": "језички пакети нису подешени у овој верзији",
 	"server.plugins.language-packs-can-t-be-installed": "језички пакети не могу да се инсталирају: овој верзији недостаје кључ за потпис",
 	"server.plugins.no-pack-for-this-language-and": "нема пакета за овај језик и верзију апликације",
@@ -2472,5 +2474,8 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "његова фасцикла {dir} припада другом филму у Библиотеци",
 	"server.library.emptied-from-in-the-holding-folder": "Испражњено {removed} из {name} у фасцикли за задржавање у {label}",
 	"server.plugins.couldn-t-reach-the-plugin-site": "Сајт са додацима није доступан",
-	"server.library.files-of-linked-to-the-album": "{name}: датотеке из {folder} ручно повезане са албумом: {linked}"
+	"server.library.files-of-linked-to-the-album": "{name}: датотеке из {folder} ручно повезане са албумом: {linked}",
+	"server.accounts.did-not-make-your-account-try": "{name} није направио твој налог; покушај поново за тренутак или питај онога ко је послао везу",
+	"server.accounts.that-name-is-taken-on-pick": "то име је заузето на {name}; изабери друго",
+	"server.accounts.the-media-server-this-invite-makes": "медијски сервер на коме ова позивница прави налог више није повезан; питај онога ко је послао везу"
 }

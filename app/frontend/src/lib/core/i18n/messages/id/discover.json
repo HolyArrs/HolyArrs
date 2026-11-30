@@ -460,6 +460,7 @@
 	"discover.titlePage.movie": "Film",
 	"discover.titlePage.winsCount": "{n} kemenangan",
 	"discover.titlePage.alreadyInLibrary": "{name} sudah ada di Pustakamu",
+	"discover.titlePage.alreadyOnServer": "{name} sudah ada di {server}",
 	"discover.titleLibrary.couldntUpdateSeason": "Tidak bisa memperbarui musim",
 	"discover.titleLibrary.couldntUpdateEpisode": "Tidak bisa memperbarui episode",
 	"discover.titleLibrary.couldntStartSearch": "Tidak bisa memulai pencarian",

@@ -381,6 +381,7 @@
 	"accounts.invite.goSignIn": "サインインへ",
 	"accounts.invite.signedInAs": "{name} としてサインイン中です。この招待で参加するには、サインアウトしてください。",
 	"accounts.invite.goHome": "ホームへ",
+	"accounts.invite.mediaNote": "同じ名前とパスワードで {server} のアカウントも作成されます。",
 	"accounts.invite.signOutJoin": "サインアウトして参加",
 	"accounts.invite.yourNamePw": "{way} の名前とパスワード。",
 	"accounts.invite.wayName": "{way} の名前",

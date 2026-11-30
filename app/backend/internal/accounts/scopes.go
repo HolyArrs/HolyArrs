@@ -1,9 +1,7 @@
 package accounts
 
 import (
-	"encoding/json"
 	"net/http"
-	"slices"
 	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
@@ -349,6 +347,7 @@ var RoutePerms = map[string]webserver.Perm{
 	"POST /api/v1/media-servers/{id}/test":           webserver.PermSettings,
 	"GET /api/v1/media-servers/{id}/libraries":       webserver.PermSettings,
 	"PUT /api/v1/media-servers/{id}/libraries":       webserver.PermSettings,
+	"PUT /api/v1/media-servers/{id}/owned":           webserver.PermSettings,
 
 	// Running the Library.
 	"POST /api/v1/titles":           webserver.PermManageLibrary,
@@ -602,6 +601,7 @@ var RoutePerms = map[string]webserver.Perm{
 	"POST /api/v1/users/{id}/sso/unlink": webserver.NeedOwner,
 	// Linking someone to their account on a connected Jellyfin or Emby server.
 	"GET /api/v1/users/media-accounts":            webserver.NeedOwner,
+	"GET /api/v1/users/invite-media":              webserver.NeedOwner,
 	"PUT /api/v1/users/{id}/media-link":           webserver.NeedOwner,
 	"DELETE /api/v1/users/{id}/media-link/{kind}": webserver.NeedOwner,
 	// Setting up outside sign-in: link the owner's Plex, test an address, import people.
@@ -774,27 +774,4 @@ func Gate(m *http.ServeMux) http.Handler {
 		}
 		m.ServeHTTP(w, r)
 	})
-}
-
-func validPerm(p webserver.Perm) bool { return slices.Contains(webserver.AllPerms, p) }
-
-// parsePerms reads a JSON permission list, keeping only known ones.
-func parsePerms(s string) []webserver.Perm {
-	var raw []webserver.Perm
-	_ = json.Unmarshal([]byte(s), &raw)
-	out := []webserver.Perm{}
-	for _, p := range raw {
-		if validPerm(p) && !slices.Contains(out, p) {
-			out = append(out, p)
-		}
-	}
-	return out
-}
-
-func permsJSON(ps []webserver.Perm) string {
-	if ps == nil {
-		ps = []webserver.Perm{}
-	}
-	b, _ := json.Marshal(ps)
-	return string(b)
 }

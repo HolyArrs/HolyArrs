@@ -460,6 +460,7 @@
 	"discover.titlePage.movie": "Film",
 	"discover.titlePage.winsCount": "{n} győzelem",
 	"discover.titlePage.alreadyInLibrary": "A(z) {name} már a Médiatárban van",
+	"discover.titlePage.alreadyOnServer": "{name} már megvan itt: {server}",
 	"discover.titleLibrary.couldntUpdateSeason": "Az évadot nem sikerült frissíteni",
 	"discover.titleLibrary.couldntUpdateEpisode": "Az epizódot nem sikerült frissíteni",
 	"discover.titleLibrary.couldntStartSearch": "A keresést nem sikerült elindítani",
