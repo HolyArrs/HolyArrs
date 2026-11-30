@@ -2,8 +2,10 @@ package sources
 
 import (
 	"context"
+	"errors"
 	"net/http"
 	"net/http/httptest"
+	"slices"
 	"sync/atomic"
 	"testing"
 	"time"
@@ -111,5 +113,59 @@ func TestFeedCheck_ClearsFailedTestOnItsOwn(t *testing.T) {
 		if h := HealthOf(src); h.State != StateWorking {
 			t.Fatalf("feed %v: health %+v", feed, h)
 		}
+	}
+}
+
+// Failures soon after start (a VPN still coming up) keep the shortest wait,
+// however many there were; later ones climb the back-off as before.
+func TestPause_StartupGraceKeepsShortWait(t *testing.T) {
+	keep := startedAt
+	t.Cleanup(func() { startedAt = keep })
+	for _, c := range []struct {
+		name    string
+		started time.Duration
+		most    time.Duration
+		least   time.Duration
+	}{
+		{"just started", 0, 2 * time.Minute, 0},
+		{"running an hour", time.Hour, 0, 30 * time.Minute},
+	} {
+		startedAt = time.Now().Add(-c.started)
+		var up atomic.Bool
+		var calls atomic.Int32
+		f := seed(t, capsServer(t, &up, &calls))
+		exec(t, f, `UPDATE sources SET extra = json_set(extra, '$.failures', '5')`)
+		var src domain.Source
+		if err := database.Get(context.Background(), f.s.Read(), "sources", f.srcID, &src); err != nil {
+			t.Fatal(err)
+		}
+		(&Searcher{Store: f.s}).pause(context.Background(), src, errors.New("dial tcp: connection refused"))
+		if err := database.Get(context.Background(), f.s.Read(), "sources", f.srcID, &src); err != nil {
+			t.Fatal(err)
+		}
+		if src.PausedUntil == nil {
+			t.Fatalf("%s: not paused", c.name)
+		}
+		wait := time.Until(*src.PausedUntil)
+		if c.most > 0 && wait > c.most || wait < c.least {
+			t.Fatalf("%s: wait %v", c.name, wait)
+		}
+	}
+}
+
+// A Source that answers again tells open pages, so the red dot goes at once.
+func TestRecovered_PublishesSource(t *testing.T) {
+	var up atomic.Bool
+	var calls atomic.Int32
+	f := seed(t, capsServer(t, &up, &calls))
+	exec(t, f, `UPDATE sources SET state = 'paused', pause_reason = 'down', extra = json_set(extra, '$.failures', '1')`)
+	p := &pubs{}
+	var src domain.Source
+	if err := database.Get(context.Background(), f.s.Read(), "sources", f.srcID, &src); err != nil {
+		t.Fatal(err)
+	}
+	(&Searcher{Store: f.s, Live: p}).recovered(context.Background(), src)
+	if !slices.Contains(p.topics, "source") {
+		t.Fatalf("topics %v", p.topics)
 	}
 }
