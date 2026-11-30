@@ -48,6 +48,7 @@
 	"settings.requests.choices": "Wat mensen kunnen aanvragen",
 	"settings.requests.choicesDesc": "De kwaliteitsknoppen op de aanvraagvensters, in deze volgorde. Hernoem of verberg ze hier; kinderen krijgen de eerste zichtbare.",
 	"settings.requests.choiceShown": "Tonen aan mensen",
+	"settings.requests.choiceOwnCopy": "Keep as its own copy",
 	"settings.requests.choiceMain": "{rules} · de hoofdkopie van de titel",
 	"settings.requests.choiceOwn": "{rules} · bewaard als eigen kopie",
 	"settings.requests.choiceNotReady": "Wordt aangeboden zodra hierboven een 4K-kwaliteit is ingesteld",

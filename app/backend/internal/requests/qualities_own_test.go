@@ -141,7 +141,7 @@ func TestOwnLineHasItsOwnFolder(t *testing.T) {
 	bad := func(id int64) error {
 		set, _ := ReadSettings(ctx, r.st.Read())
 		set.Qualities = defaultQualities()
-		set.Qualities.Movie = append(set.Qualities.Movie, QualityLine{ID: "own-fr", Name: "French", PickRulesID: everyday, LibraryFolderID: id})
+		set.Qualities.Movie = append(set.Qualities.Movie, QualityLine{ID: "own-fr", Name: "French", PickRulesID: everyday, FolderID: id})
 		return SaveSettings(ctx, r.st, set, domain.System)
 	}
 	if err := bad(999999); !errors.Is(err, library.ErrNoFolder) {
@@ -159,7 +159,7 @@ func TestOwnLineHasItsOwnFolder(t *testing.T) {
 		t.Fatalf("line %+v", ls)
 	}
 	// A built-in line never keeps a folder of its own in the stored value.
-	if strings.Contains(storeQualities(QualityLists{Movie: []QualityLine{{ID: QualityStandard, LibraryFolderID: movie}}}), "library_folder_id") {
+	if strings.Contains(storeQualities(QualityLists{Movie: []QualityLine{{ID: QualityStandard, FolderID: movie}}}), "folder_id") {
 		t.Fatal("built-in line stored a folder")
 	}
 	res, err := r.svc.AskQuality(ctx, r.ana, "900002", "own-fr")
@@ -186,7 +186,7 @@ func TestOwnShowLineLandsInItsFolder(t *testing.T) {
 		t.Fatal(err)
 	}
 	saveQualities(t, r, func(q *QualityLists) {
-		q.Show = append(q.Show, QualityLine{ID: "own-fr", Name: "French", PickRulesID: everyday, LibraryFolderID: lf.ID})
+		q.Show = append(q.Show, QualityLine{ID: "own-fr", Name: "French", PickRulesID: everyday, FolderID: lf.ID})
 	})
 	res, err := r.svc.AskShowQuality(ctx, r.ana, "tmdb:100", []int{1}, nil, false, "own-fr")
 	if err != nil {

@@ -79,9 +79,12 @@
 		{ kind: 'show', title: t('settings.requests.showReq'), plain: settings.show_pick_rules_id, fourK: settings.show_four_k_pick_rules_id, rules: showRules, folders: showFolders }
 	] as const);
 	function lineHint(l: QualityLine, plain: number, fourK: number): string {
-		const id = l.id.startsWith('own-') ? l.pick_rules_id : l.extra ? fourK : plain;
+		const own = l.id.startsWith('own-');
+		// An owner's line says what its switch says now, before it is saved.
+		const extra = own ? l.own_copy : l.extra;
+		const id = own ? l.pick_rules_id : l.extra ? fourK : plain;
 		const name = id ? (rules.find((r) => r.id === id)?.name ?? '') : t(l.extra ? 'settings.requests.fourKNamedRules' : 'settings.requests.folderQuality');
-		const line = t(l.extra ? 'settings.requests.choiceOwn' : 'settings.requests.choiceMain', { rules: name });
+		const line = t(extra ? 'settings.requests.choiceOwn' : 'settings.requests.choiceMain', { rules: name });
 		return l.ready ? line : `${line}. ${t('settings.requests.choiceNotReady')}`;
 	}
 

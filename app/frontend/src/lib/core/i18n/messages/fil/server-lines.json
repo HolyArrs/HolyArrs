@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "hindi mabubura ang may-ari",
 	"server.accounts.you-cannot-delete-yourself": "hindi mo mabubura ang sarili mo",
 	"server.requests.give-every-quality-you-added-a": "bigyan ng pangalan ang bawat kalidad na idinagdag mo",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "hanggang 8 kalidad lang ang bawat isa sa mga pelikula at palabas",
 	"server.requests.leave-at-least-one-quality-this": "mag-iwan ng kahit isang kalidad na mapipili ng taong ito para sa mga pelikula at isa para sa mga palabas",
 	"server.discover.added-d-ago": "Idinagdag {n} araw na ang nakalipas",

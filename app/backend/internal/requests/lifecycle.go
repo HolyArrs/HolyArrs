@@ -181,10 +181,31 @@ func (s *Service) CheckReady(ctx context.Context) (int, error) {
 	if _, err := s.TellMovieFollows(ctx); err != nil {
 		log.Printf("asks: followed movies ready: %v", err)
 	}
-	// A 4K ask is ready once its 4K copy (the Version with the 4K mark) is in.
-	as, err := database.Select[domain.Ask](ctx, s.Store.Read(), "asks", checkReadySQL)
+	// An ask is ready once its own copy is in: the 4K copy for a 4K ask,
+	// a line's own copy for a line kept apart, else the plain copy.
+	found, err := database.Select[domain.Ask](ctx, s.Store.Read(), "asks", checkReadySQL)
 	if err != nil {
 		return 0, err
+	}
+	as := []domain.Ask{}
+	own, err := ownCopyLines(ctx, s.Store.Read(), "movie")
+	if err != nil {
+		return 0, err
+	}
+	for _, a := range found {
+		vid, err := copyFor(ctx, s.Store.Read(), *a.TitleID, askTarget(a), own)
+		if err != nil {
+			return 0, err
+		}
+		var n int
+		if vid != 0 {
+			if err := s.Store.Read().QueryRowContext(ctx, copyReadySQL, vid).Scan(&n); err != nil {
+				return 0, err
+			}
+		}
+		if n > 0 {
+			as = append(as, a)
+		}
 	}
 	if err := s.applySongPicks(ctx); err != nil {
 		return 0, err

@@ -48,6 +48,7 @@
 	"settings.requests.choices": "Ce pot cere oamenii",
 	"settings.requests.choicesDesc": "Butoanele de calitate din foile de cerere, în această ordine. Redenumește-le sau ascunde-le aici; copiii primesc primul afișat.",
 	"settings.requests.choiceShown": "Arată oamenilor",
+	"settings.requests.choiceOwnCopy": "Keep as its own copy",
 	"settings.requests.choiceMain": "{rules} · copia principală a titlului",
 	"settings.requests.choiceOwn": "{rules} · păstrată ca o copie separată",
 	"settings.requests.choiceNotReady": "Oferit după ce mai sus e setată o calitate 4K",

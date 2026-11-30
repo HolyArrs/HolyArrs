@@ -48,6 +48,7 @@
 	"settings.requests.choices": "Τι μπορούν να ζητήσουν οι χρήστες",
 	"settings.requests.choicesDesc": "Τα κουμπιά ποιότητας στα παράθυρα αιτήματος, με αυτή τη σειρά. Μετονομάστε ή κρύψτε τα εδώ· τα παιδιά παίρνουν το πρώτο ορατό.",
 	"settings.requests.choiceShown": "Εμφάνιση στους χρήστες",
+	"settings.requests.choiceOwnCopy": "Keep as its own copy",
 	"settings.requests.choiceMain": "{rules} · το κύριο αντίγραφο του τίτλου",
 	"settings.requests.choiceOwn": "{rules} · κρατιέται ως ξεχωριστό αντίγραφο",
 	"settings.requests.choiceNotReady": "Προσφέρεται μόλις οριστεί ποιότητα 4K παραπάνω",

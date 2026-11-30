@@ -48,6 +48,7 @@
 	"settings.requests.choices": "Mit kérhetnek az emberek",
 	"settings.requests.choicesDesc": "A minőséggombok a kérésablakokban, ebben a sorrendben. Itt nevezheti át vagy rejtheti el őket; a gyerekek az első láthatót kapják.",
 	"settings.requests.choiceShown": "Megjelenítés az embereknek",
+	"settings.requests.choiceOwnCopy": "Keep as its own copy",
 	"settings.requests.choiceMain": "{rules} · a cím fő másolata",
 	"settings.requests.choiceOwn": "{rules} · külön másolatként megtartva",
 	"settings.requests.choiceNotReady": "Akkor kérhető, ha fent be van állítva egy 4K minőség",

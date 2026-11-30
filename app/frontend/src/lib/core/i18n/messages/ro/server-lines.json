@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "proprietarul nu poate fi șters",
 	"server.accounts.you-cannot-delete-yourself": "nu te poți șterge pe tine",
 	"server.requests.give-every-quality-you-added-a": "dă un nume fiecărei calități adăugate",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "filmele și serialele pot avea cel mult 8 calități fiecare",
 	"server.requests.leave-at-least-one-quality-this": "lasă cel puțin o calitate pe care această persoană o poate alege pentru filme și una pentru seriale",
 	"server.discover.added-d-ago": "Adăugat acum {n} z",

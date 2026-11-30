@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "владельца удалить нельзя",
 	"server.accounts.you-cannot-delete-yourself": "нельзя удалить себя",
 	"server.requests.give-every-quality-you-added-a": "дайте название каждому добавленному качеству",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "у фильмов и у сериалов может быть не больше 8 качеств",
 	"server.requests.leave-at-least-one-quality-this": "оставьте хотя бы одно качество, которое этот человек может выбрать для фильмов, и одно для сериалов",
 	"server.discover.added-d-ago": "Добавлено {n} дн. назад",

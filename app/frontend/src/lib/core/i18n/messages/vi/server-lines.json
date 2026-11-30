@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "không thể xóa chủ sở hữu",
 	"server.accounts.you-cannot-delete-yourself": "bạn không thể tự xóa mình",
 	"server.requests.give-every-quality-you-added-a": "hãy đặt tên cho mỗi chất lượng bạn đã thêm",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "phim lẻ và phim bộ mỗi loại có tối đa 8 chất lượng",
 	"server.requests.leave-at-least-one-quality-this": "hãy để lại ít nhất một chất lượng người này có thể chọn cho phim và một cho chương trình",
 	"server.discover.added-d-ago": "Đã thêm {n} ngày trước",

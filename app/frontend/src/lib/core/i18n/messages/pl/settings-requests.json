@@ -48,6 +48,7 @@
 	"settings.requests.choices": "O co mogą prosić użytkownicy",
 	"settings.requests.choicesDesc": "Przyciski jakości w oknach próśb, w tej kolejności. Tu zmień ich nazwy lub je ukryj; dzieci dostają pierwszy widoczny.",
 	"settings.requests.choiceShown": "Pokaż użytkownikom",
+	"settings.requests.choiceOwnCopy": "Keep as its own copy",
 	"settings.requests.choiceMain": "{rules} · główna kopia tytułu",
 	"settings.requests.choiceOwn": "{rules} · trzymana jako osobna kopia",
 	"settings.requests.choiceNotReady": "Dostępne, gdy powyżej zostanie ustawiona jakość 4K",
