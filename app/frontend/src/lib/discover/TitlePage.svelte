@@ -487,7 +487,7 @@
 						<ActionButton icon="grid" pill={phone} label={t('discover.titleOwned.checkReleases')} caption={phone ? t('library.title.releases') : t('discover.titleOwned.checkReleases')} onclick={() => (checkOpen = true)} data-testid="hero-choose-release" />
 					{:else if d.kind === 'show' && d.show}
 						<ActionButton icon="plus" label={t('discover.titlePage.addToTheLibrary', { name: d.name })} caption={t('discover.titlePage.addToLibrary')} primary onclick={() => addShow?.open(d.show as LookupShow)} />
-						<ActionButton icon="grid" pill={phone} disabled label={t('discover.titlePage.checkShowWhy')} caption={phone ? t('library.title.releases') : t('discover.titleOwned.checkReleases')} data-testid="hero-choose-release-show" />
+						<ActionButton icon="grid" pill={phone} label={t('discover.titleOwned.checkReleases')} caption={phone ? t('library.title.releases') : t('discover.titleOwned.checkReleases')} onclick={() => toasts.push(t('discover.titleOwned.checkReleases'), 'info', { body: t('discover.titlePage.checkShowWhy') })} data-testid="hero-choose-release-show" />
 					{/if}
 				{:else if mayAsk && !d.neverAdd}
 					{#if d.kind === 'movie'}
