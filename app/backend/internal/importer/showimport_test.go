@@ -604,3 +604,24 @@ func TestShowImportReleaseNumbers(t *testing.T) {
 		}
 	}
 }
+
+// A show download every episode of which was refused names itself, so it can
+// leave its Downloader; one that placed an episode keeps it.
+func TestRefusedShowDownloadNamesItself(t *testing.T) {
+	w := showSetup(t, []int{1}, "Copper.Valley.S01E01.720p.WEB.H264-HOLYARRS.mkv")
+	var gone []int64
+	im := &Importer{Store: w.s, OnDownloadRejected: func(_ context.Context, id int64) { gone = append(gone, id) }}
+	imp, err := im.Import(context.Background(), w.dlID, false, domain.System)
+	if err != nil || imp.State != "rejected" {
+		t.Fatalf("%v %+v", err, imp)
+	}
+	if len(gone) != 1 || gone[0] != w.dlID {
+		t.Fatalf("OnDownloadRejected %v, want [%d]", gone, w.dlID)
+	}
+	w = showSetup(t, []int{1, 2}, ep(1), "Copper.Valley.S01E02.720p.WEB.H264-HOLYARRS.mkv")
+	gone = nil
+	im = &Importer{Store: w.s, OnDownloadRejected: func(_ context.Context, id int64) { gone = append(gone, id) }}
+	if imp, err := im.Import(context.Background(), w.dlID, false, domain.System); err != nil || imp.State != "partly_done" || len(gone) != 0 {
+		t.Fatalf("%v %+v %v", err, imp, gone)
+	}
+}
