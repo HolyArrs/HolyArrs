@@ -373,3 +373,25 @@ func TestMusicRuTrackerNames(t *testing.T) {
 		t.Errorf("album %q", p.Music.Album)
 	}
 }
+
+// Close variants of #1062: other leading tag brackets, a bracketed year or a
+// year with no comma starting the tags, and a trailing plain note on the album.
+func TestMusicRuTrackerVariants(t *testing.T) {
+	for _, n := range []string{
+		"[FLAC] Jethro Tull - Songs From The Wood - 1977",
+		"Jethro Tull - Songs From The Wood - (1977) FLAC (tracks)",
+		"Jethro Tull - Songs From The Wood - 1977 FLAC (tracks) (Rock)",
+	} {
+		if p := Parse(n, Hints{Music: true}); p.Music.Artist != "Jethro Tull" || p.Music.Album != "Songs From The Wood" {
+			t.Errorf("%s: %q / %q", n, p.Music.Artist, p.Music.Album)
+		}
+	}
+	p := Parse("[32/384] Jethro Tull - Songs From The Wood (Mixed By Steven Wilson) - 2017 (1977), WavPack (tracks) (Progressive Rock)", Hints{Music: true})
+	if p.Music.Artist != "Jethro Tull" || p.Music.BitDepth != 32 || !slices.Contains(p.Music.Alts, MusicAlt{"Jethro Tull", "Songs From The Wood"}) {
+		t.Errorf("mixed-by name: %+v", p.Music)
+	}
+	// A bracket of plain words before the artist stays in it.
+	if p := Parse("(Part One) Artist - Album", Hints{Music: true}); p.Music.Artist != "(Part One) Artist" {
+		t.Errorf("plain leading bracket: %q", p.Music.Artist)
+	}
+}
