@@ -2472,5 +2472,5 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "مجلده {dir} يخص فيلمًا آخر في المكتبة",
 	"server.library.emptied-from-in-the-holding-folder": "أُفرغ {removed} من {name} في مجلد الاحتفاظ لـ {label}",
 	"server.plugins.couldn-t-reach-the-plugin-site": "تعذّر الوصول إلى موقع الإضافات",
-	"server.accounts.pick-home-or-explore": "الرئيسية / الاستكشاف / الجديد والرائج / المكتبة"
+	"server.library.files-of-linked-to-the-album": "{name}: رُبط {linked} من ملفات {folder} بالألبوم يدويًا"
 }

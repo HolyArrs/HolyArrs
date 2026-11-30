@@ -2472,5 +2472,5 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "ο φάκελός του {dir} ανήκει σε άλλη ταινία στη Βιβλιοθήκη",
 	"server.library.emptied-from-in-the-holding-folder": "Αδειάστηκαν {removed} από το «{name}» στον φάκελο αναμονής του {label}",
 	"server.plugins.couldn-t-reach-the-plugin-site": "Δεν ήταν δυνατή η πρόσβαση στον ιστότοπο πρόσθετων",
-	"server.accounts.pick-home-or-explore": "Αρχική / Εξερεύνηση / Νέα και δημοφιλή / Βιβλιοθήκη"
+	"server.library.files-of-linked-to-the-album": "{name}: {linked} αρχεία του {folder} συνδέθηκαν με το άλμπουμ με το χέρι"
 }

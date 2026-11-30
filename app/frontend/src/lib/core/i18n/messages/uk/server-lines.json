@@ -2472,5 +2472,5 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "його тека {dir} належить іншому фільму в Бібліотеці",
 	"server.library.emptied-from-in-the-holding-folder": "Очищено {removed} з {name} у теці очікування: {label}",
 	"server.plugins.couldn-t-reach-the-plugin-site": "Не вдалося зв'язатися із сайтом плагінів",
-	"server.accounts.pick-home-or-explore": "Головна / Огляд / Нове й популярне / Бібліотека"
+	"server.library.files-of-linked-to-the-album": "{name}: файли з {folder} вручну прив'язано до альбому: {linked}"
 }

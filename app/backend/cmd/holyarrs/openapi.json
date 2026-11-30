@@ -2204,7 +2204,7 @@
           "stalled_after_hours": {
             "default": 6,
             "maximum": 168,
-            "minimum": 1,
+            "minimum": 0.1,
             "type": "number"
           },
           "try_next_downloader": {

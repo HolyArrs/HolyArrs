@@ -2472,5 +2472,5 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "dens mappe {dir} tilhører en anden film i Biblioteket",
 	"server.library.emptied-from-in-the-holding-folder": "Tømte {removed} fra {name} i holdemappen for {label}",
 	"server.plugins.couldn-t-reach-the-plugin-site": "Kunne ikke nå pluginsiden",
-	"server.accounts.pick-home-or-explore": "Hjem / Udforsk / Nyt og populært / Bibliotek"
+	"server.library.files-of-linked-to-the-album": "{name}: {linked} filer i {folder} tilknyttet albummet manuelt"
 }

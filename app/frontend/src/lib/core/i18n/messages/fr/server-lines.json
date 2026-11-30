@@ -2472,5 +2472,5 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "son dossier {dir} appartient à un autre film de la Bibliothèque",
 	"server.library.emptied-from-in-the-holding-folder": "{removed} vidé(s) de {name} dans le dossier de rétention de {label}",
 	"server.plugins.couldn-t-reach-the-plugin-site": "Impossible de joindre le site des plugins",
-	"server.accounts.pick-home-or-explore": "Accueil / Explorer / Nouveautés et populaires / Bibliothèque"
+	"server.library.files-of-linked-to-the-album": "{name} : {linked} fichiers de {folder} liés à l'album à la main"
 }

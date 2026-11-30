@@ -2472,5 +2472,5 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "इसका फ़ोल्डर {dir} लाइब्रेरी की किसी दूसरी मूवी का है",
 	"server.library.emptied-from-in-the-holding-folder": "{label} के होल्डिंग फ़ोल्डर में {name} से {removed} खाली किए गए",
 	"server.plugins.couldn-t-reach-the-plugin-site": "प्लगइन साइट तक नहीं पहुँच सके",
-	"server.accounts.pick-home-or-explore": "होम / एक्सप्लोर / नया और लोकप्रिय / लाइब्रेरी"
+	"server.library.files-of-linked-to-the-album": "{name}: {folder} की {linked} फ़ाइलें हाथ से एल्बम से जोड़ी गईं"
 }

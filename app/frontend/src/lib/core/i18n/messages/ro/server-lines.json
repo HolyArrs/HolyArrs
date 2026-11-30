@@ -2472,5 +2472,5 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "folderul său {dir} aparține altui film din Bibliotecă",
 	"server.library.emptied-from-in-the-holding-folder": "{removed} golite din {name} în dosarul de păstrare al {label}",
 	"server.plugins.couldn-t-reach-the-plugin-site": "Site-ul de pluginuri nu a putut fi accesat",
-	"server.accounts.pick-home-or-explore": "Acasă / Explorează / Noutăți și populare / Bibliotecă"
+	"server.library.files-of-linked-to-the-album": "{name}: {linked} fișiere din {folder} legate manual de album"
 }

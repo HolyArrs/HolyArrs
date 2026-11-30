@@ -2472,5 +2472,5 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "ang folder nitong {dir} ay pag-aari ng ibang pelikula sa Library",
 	"server.library.emptied-from-in-the-holding-folder": "Inalis ang {removed} mula sa {name} sa holding folder ng {label}",
 	"server.plugins.couldn-t-reach-the-plugin-site": "Hindi maabot ang site ng plugin",
-	"server.accounts.pick-home-or-explore": "Home / Explore / Bago at Sikat / Library"
+	"server.library.files-of-linked-to-the-album": "{name}: {linked} file ng {folder} na manu-manong na-link sa album"
 }

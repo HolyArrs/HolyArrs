@@ -2472,5 +2472,5 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "폴더 {dir}은(는) 라이브러리의 다른 영화에 속해 있습니다",
 	"server.library.emptied-from-in-the-holding-folder": "{label}의 보관 폴더에 있는 {name}에서 {removed}을(를) 비웠습니다",
 	"server.plugins.couldn-t-reach-the-plugin-site": "플러그인 사이트에 연결할 수 없습니다",
-	"server.accounts.pick-home-or-explore": "홈 / 둘러보기 / 신작 & 인기 / 라이브러리"
+	"server.library.files-of-linked-to-the-album": "{name}: {folder}의 파일 {linked}개를 앨범에 직접 연결했습니다"
 }
