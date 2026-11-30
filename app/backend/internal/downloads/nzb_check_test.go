@@ -19,3 +19,10 @@ func TestCheckNZB(t *testing.T) {
 		}
 	}
 }
+
+func TestCheckNZBIsNotFinal(t *testing.T) {
+	err := checkNZB([]byte(`<html>limit</html>`))
+	if f, ok := err.(interface{ Final() bool }); ok && f.Final() {
+		t.Fatal("a non-NZB answer must stay retryable")
+	}
+}
