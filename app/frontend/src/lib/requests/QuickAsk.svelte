@@ -113,6 +113,10 @@
 			const r = await api.post<{ ask: Ask; joined: boolean; already: boolean }>('/asks', c.kind === 'movie' ? { id: `tmdb:${tmdb}`, follow: true } : { kind: 'show', id: `tmdb:${tmdb}`, seasons: [], follow: true });
 			asked(r, c.name);
 		} catch (err) {
+			if (err instanceof ApiError && err.status === 409 && typeof err.body.server === 'string' && err.body.server) {
+				toasts.push(t('requests.quick.onServer', { name: c.name, server: err.body.server }), 'info');
+				return;
+			}
 			if (err instanceof ApiError && err.status === 409 && typeof err.body.title_id === 'number') {
 				refused(err.body);
 				const id = err.body.title_id;

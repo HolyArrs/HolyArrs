@@ -2472,5 +2472,7 @@
 	"server.importer.the-first-audio-track-is-not": "the first audio track is {a}, not the title's {b}",
 	"server.library.emptied-from-in-the-holding-folder": "Emptied {removed} from {name} in the holding folder of {label}",
 	"server.plugins.couldn-t-reach-the-plugin-site": "couldn't reach the plugin site",
-	"server.library.files-of-linked-to-the-album": "{name}: {linked} files of {folder} linked to the album by hand"
+	"server.library.files-of-linked-to-the-album": "{name}: {linked} files of {folder} linked to the album by hand",
+	"server.mediaservers.only-plex-jellyfin-and-emby-libraries": "only Plex, Jellyfin and Emby libraries can count as owned",
+	"server.mediaservers.send-keys": "send {\"keys\": [\"...\"]}"
 }

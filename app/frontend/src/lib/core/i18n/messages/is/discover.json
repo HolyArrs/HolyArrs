@@ -459,6 +459,7 @@
 	"discover.titlePage.movie": "Kvikmynd",
 	"discover.titlePage.winsCount": "{n} sigrar",
 	"discover.titlePage.alreadyInLibrary": "{name} er þegar í safninu þínu",
+	"discover.titlePage.alreadyOnServer": "{name} er nú þegar á {server}",
 	"discover.titleLibrary.couldntUpdateSeason": "Ekki tókst að uppfæra þáttaröð",
 	"discover.titleLibrary.couldntUpdateEpisode": "Ekki tókst að uppfæra þátt",
 	"discover.titleLibrary.couldntStartSearch": "Ekki tókst að ræsa leit",

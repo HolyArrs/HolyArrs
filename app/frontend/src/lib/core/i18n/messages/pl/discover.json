@@ -459,6 +459,7 @@
 	"discover.titlePage.movie": "Film",
 	"discover.titlePage.winsCount": "Wygrane: {n}",
 	"discover.titlePage.alreadyInLibrary": "{name} jest już w twojej Bibliotece",
+	"discover.titlePage.alreadyOnServer": "{name} jest już na {server}",
 	"discover.titleLibrary.couldntUpdateSeason": "Nie udało się zaktualizować sezonu",
 	"discover.titleLibrary.couldntUpdateEpisode": "Nie udało się zaktualizować odcinka",
 	"discover.titleLibrary.couldntStartSearch": "Nie udało się uruchomić wyszukiwania",

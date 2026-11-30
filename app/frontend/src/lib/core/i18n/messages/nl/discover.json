@@ -459,6 +459,7 @@
 	"discover.titlePage.movie": "Film",
 	"discover.titlePage.winsCount": "{n} prijzen",
 	"discover.titlePage.alreadyInLibrary": "{name} staat al in je Bibliotheek",
+	"discover.titlePage.alreadyOnServer": "{name} staat al op {server}",
 	"discover.titleLibrary.couldntUpdateSeason": "Seizoen bijwerken mislukt",
 	"discover.titleLibrary.couldntUpdateEpisode": "Aflevering bijwerken mislukt",
 	"discover.titleLibrary.couldntStartSearch": "Zoeken starten mislukt",
