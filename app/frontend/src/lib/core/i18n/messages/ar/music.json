@@ -440,6 +440,8 @@
 	"music.unmatched.reason.music_duplicate": "تم الاحتفاظ بنسخة أكبر من المقطع نفسه",
 	"music.unmatched.reason.music_other_artist": "موسوم لـ {name}، وهو في مجلد مكتبة آخر",
 	"music.unmatched.reason.music_not_listed": "مقطعه لم يعد في الألبوم",
+	"music.unmatched.reason.music_no_release": "لا يطابق إصدار MusicBrainz في وسومه أي ألبوم لهذا الفنان",
+	"music.unmatched.reason.music_recording_off": "معرّف تسجيله غير موجود في أي مقطع من الإصدار المتبع",
 	"music.linkAFolder": "ربط مجلد",
 	"music.linkAFolderFor": "ربط مجلد بـ {name}",
 	"music.pickTheFolder": "اختر المجلد الذي يضم هذا الألبوم.",

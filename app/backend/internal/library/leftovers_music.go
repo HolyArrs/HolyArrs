@@ -113,7 +113,7 @@ func (s *Service) musicLeftovers(ctx context.Context, t mediafiles.Title, ls []L
 			if stored := l.Reason; strings.HasPrefix(stored, "music_") || stored == "" {
 				l.Reason = ff.Reason
 			}
-			if l.Reason == importer.FoundOtherArtist || ff.Reason == importer.FoundNoAlbum && !ff.Tags.Empty() {
+			if l.Reason == importer.FoundOtherArtist || importer.NoAlbum(ff.Reason) && !ff.Tags.Empty() {
 				if owners == nil {
 					if owners, err = importer.NewMusicOwners(ctx, db); err != nil {
 						return nil, err
@@ -135,7 +135,7 @@ func (s *Service) musicLeftovers(ctx context.Context, t mediafiles.Title, ls []L
 			}
 			if ff.AlbumID != 0 {
 				l.Music = &MusicLeftover{AlbumID: ff.AlbumID, TrackID: ff.ItemID}
-				if ff.Reason == importer.FoundNoTrack || ff.Reason == importer.FoundUnsure {
+				if ff.Reason == importer.FoundNoTrack || ff.Reason == importer.FoundNoRecording || ff.Reason == importer.FoundUnsure {
 					byAlbum[ff.AlbumID] = append(byAlbum[ff.AlbumID], ff)
 				}
 			}

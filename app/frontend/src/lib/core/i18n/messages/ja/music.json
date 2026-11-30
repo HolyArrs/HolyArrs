@@ -440,6 +440,8 @@
 	"music.unmatched.reason.music_duplicate": "同じ曲のより大きいコピーを残しました",
 	"music.unmatched.reason.music_other_artist": "{name}のタグ付きですが、別のライブラリーフォルダーにあります",
 	"music.unmatched.reason.music_not_listed": "その曲はもうアルバムにありません",
+	"music.unmatched.reason.music_no_release": "タグにあるMusicBrainzのリリースは、このアーティストのどのアルバムでもありません",
+	"music.unmatched.reason.music_recording_off": "録音IDが、追っているプレスのどのトラックにもありません",
 	"music.linkAFolder": "フォルダをリンク",
 	"music.linkAFolderFor": "{name} にフォルダをリンク",
 	"music.pickTheFolder": "このアルバムが入っているフォルダを選んでください。",

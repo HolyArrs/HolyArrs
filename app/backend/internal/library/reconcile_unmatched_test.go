@@ -438,3 +438,18 @@ func TestReconcileUnmatchedEdges(t *testing.T) {
 		t.Errorf("library count %d %+v %v", total, artists, err)
 	}
 }
+
+// A file whose tags name a release or recording the artist's data lacks says so.
+func TestReconcileUnmatchedIdReasons(t *testing.T) {
+	w := newUWorld(t)
+	root := func(p ...string) string { return filepath.Join(append([]string{w.lf.Path}, p...)...) }
+	flacFile(t, root("Main Band", "Odd", "01.flac"), 1000, 100, "ALBUM=Odd", "TRACKNUMBER=1", "TITLE=Odd", "MUSICBRAINZ_ALBUMID=d0000000-0000-4000-8000-000000000009")
+	flacFile(t, root("Main Band", "Grown", "05 - Bonus Three.flac"), 90000, 100, "ALBUM=Grown", "TRACKNUMBER=5", "TITLE=Bonus Three", "MUSICBRAINZ_TRACKID=e0000000-0000-4000-8000-000000000009")
+	if _, err := w.svc.Rescan(context.Background(), domain.System); err != nil {
+		t.Fatal(err)
+	}
+	got := reasons(t, w.s)
+	if got["Main Band/Odd/01.flac"] != importer.FoundNoRelease || got["Main Band/Grown/05 - Bonus Three.flac"] != importer.FoundNoRecording {
+		t.Fatalf("reasons %v", got)
+	}
+}

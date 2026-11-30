@@ -440,6 +440,8 @@
 	"music.unmatched.reason.music_duplicate": "Uma cópia maior da mesma faixa foi mantida",
 	"music.unmatched.reason.music_other_artist": "Marcado para {name}, que está em outra pasta da biblioteca",
 	"music.unmatched.reason.music_not_listed": "A faixa dele não está mais no álbum",
+	"music.unmatched.reason.music_no_release": "O lançamento do MusicBrainz nas etiquetas não é nenhum álbum deste artista",
+	"music.unmatched.reason.music_recording_off": "O id da gravação não está em nenhuma faixa da edição seguida",
 	"music.linkAFolder": "Vincular uma pasta",
 	"music.linkAFolderFor": "Vincular uma pasta a {name}",
 	"music.pickTheFolder": "Escolha a pasta que contém este álbum.",

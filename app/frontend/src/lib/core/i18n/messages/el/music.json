@@ -440,6 +440,8 @@
 	"music.unmatched.reason.music_duplicate": "Κρατήθηκε μεγαλύτερο αντίγραφο του ίδιου κομματιού",
 	"music.unmatched.reason.music_other_artist": "Με ετικέτα για {name}, που είναι σε άλλο φάκελο βιβλιοθήκης",
 	"music.unmatched.reason.music_not_listed": "Το κομμάτι του δεν είναι πια στο άλμπουμ",
+	"music.unmatched.reason.music_no_release": "Η κυκλοφορία MusicBrainz των ετικετών του δεν είναι κανένα άλμπουμ του καλλιτέχνη",
+	"music.unmatched.reason.music_recording_off": "Το αναγνωριστικό ηχογράφησής του δεν υπάρχει σε κανένα κομμάτι της έκδοσης που ακολουθείται",
 	"music.linkAFolder": "Σύνδεση φακέλου",
 	"music.linkAFolderFor": "Σύνδεση φακέλου με {name}",
 	"music.pickTheFolder": "Διάλεξε τον φάκελο με αυτό το άλμπουμ.",
