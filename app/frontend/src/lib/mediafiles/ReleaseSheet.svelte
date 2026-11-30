@@ -92,9 +92,12 @@
 	async function load() {
 		loading = true;
 		const seen = searches;
+		const asked = reload;
 		try {
 			// Demo data only shows in dev builds.
 			const p = check ? await check.load() : import.meta.env.DEV && new URLSearchParams(location.search).get('releases') === 'demo' ? demoPage(name) : await api.get<ReleasePage>(`/titles/${titleId}/releases?${scope ? scope.query + '&' : ''}limit=${limit}&offset=0`);
+			// A list asked for before the owner's choices changed is stale: drop it.
+			if (asked !== reload) return;
 			releases = p.releases;
 			total = p.total;
 			last = p.last_search ?? null;
