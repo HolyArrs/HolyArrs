@@ -116,9 +116,15 @@ func (m *Manager) RemoveSaid(ctx context.Context, downloadID int64, c RemoveChoi
 	}
 	// A finished download on a Downloader HolyArrs may change goes too: the
 	// person stops its seeding or clears it, and the Library copy stays.
-	removable := func(state string) bool { return isActive(state) || finishedState(state) }
+	// A failed one goes too, so a job the Downloader or another tool already
+	// dropped does not stay on the list for good (#695). Only HolyArrs' own
+	// record changes then when HolyArrs may not change that Downloader.
+	removable := func(state string) bool { return isActive(state) || finishedState(state) || state == "failed" }
 	if !removable(d.State) {
 		return "", ErrNotActive
+	}
+	if d.State == "failed" && readOnlyFor(dr) {
+		gone = true
 	}
 	kept, later := "", false
 	if finishedState(d.State) && !gone {
@@ -139,6 +145,10 @@ func (m *Manager) RemoveSaid(ctx context.Context, downloadID int64, c RemoveChoi
 	next.State, next.StateReason, next.Speed, next.UpSpeed, next.Seeds, next.Peers, next.ETA = "cleaned", &reason, 0, 0, 0, 0, nil
 	cleanNow := m.now()
 	next.CleanedAt = &cleanNow
+	if d.State == "failed" && d.StateReason != nil && strings.HasPrefix(*d.StateReason, "dangerous files") {
+		// Its Release stays blocked: the dangerous-files check reads this reason.
+		next.StateReason = d.StateReason
+	}
 	search := c.TurnDown && c.SearchAgain
 	var moved, freed []int64
 	rest := map[int64]mediafiles.SlotState{}
