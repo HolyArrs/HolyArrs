@@ -57,6 +57,7 @@ var kindPools = map[string]Pool{
 	"import_download":     PoolHeavy,
 	"scan_title":          PoolHeavy,
 	"rescan_title":        PoolHeavy,
+	"write_id_files":      PoolHeavy,
 	"move_title":          PoolHeavy,
 	"rename_files":        PoolHeavy,
 	"clean_holding":       PoolHeavy,

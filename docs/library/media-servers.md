@@ -62,6 +62,20 @@ Turn it off to pause a server without removing it. The card shows **Off**.
 
 The token or key is stored encrypted and never shown. Leave the box empty to keep it. After an address change, paste it again, so it never goes to a different server.
 
+## ID files
+
+Without help, a media server guesses which show or movie a folder holds from its name, and it can guess wrong: The Office (US) as the UK show, or a remake as the original. ID files tell it exactly. Turn them on in **Settings, Naming, Where files go, ID files for media servers**:
+
+- **Plex (.plexmatch)**: each show folder gets a `.plexmatch` with the show's TMDB, IMDb and TheTVDB ids, its name and its year.
+- **Jellyfin, Emby and Kodi (NFO)**: each show folder gets a `tvshow.nfo` and each movie folder a `movie.nfo` with the ids only. The server still fetches the plot, artwork and episodes itself.
+- **Both**: all of these.
+
+They are written for every title when you turn them on, then again after an import, a move, an adopt, or a change of a title's ids. Turning them off leaves the files as they are.
+
+- A `.plexmatch` already in the folder is replaced, including the stale ones Sonarr left, unless it has the line `# holyarrs: off`.
+- An NFO that HolyArrs did not write is never replaced. Delete the first comment line in one HolyArrs wrote to keep it as your own.
+- Movies get no `.plexmatch`: Plex documents it for shows only. Movies sharing a folder, flat Library folders and look-only folders get no ID files.
+
 ## Check that it works
 
 The card shows the last check or the last error. Each update also lands in [History](../downloads/history.md) as **Told the media server about it** or **Could not reach the media server**, with the reason. [Health checks](../run/health.md) lists each server and its state.

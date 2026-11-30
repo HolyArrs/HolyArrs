@@ -878,6 +878,7 @@ i
 icon
 icon_url
 id
+id_files
 ids
 ignore_picture_tracks
 illegal

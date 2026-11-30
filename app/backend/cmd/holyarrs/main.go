@@ -453,9 +453,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 		}
 		return m.AltNames(name)
 	}
-	lib.Artists = artistMD
-	lib.DownloadRunning = downloads.RunningTx
-	lib.UnlinkDownloads = downloads.UnlinkTitleTx
+	lib.Artists, lib.DownloadRunning, lib.UnlinkDownloads = artistMD, downloads.RunningTx, downloads.UnlinkTitleTx
 	lib.Register(q)
 	// Once per install: grey stand-ins stored before they were refused are
 	// removed, so the picture run below fetches the real ones.
@@ -640,6 +638,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	reg.AlsoWait(he.Wait)
 	if !c.SafeMode {
 		media.Watch(ctx)
+		lib.WatchIDFiles()
 	}
 	optional(jobs.Loop{Name: "pack_watched", Label: "Season packs watched check", Every: 15 * time.Minute, Run: func(ctx context.Context) error {
 		ids, err := downloads.PackTitles(ctx, s.Read())
