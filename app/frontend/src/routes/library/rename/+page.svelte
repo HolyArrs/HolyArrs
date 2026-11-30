@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { page } from '$app/state';
 	import Button from '#lib/ui/Button.svelte';
 	import { RenamePreview, LibraryToolPage } from '#lib/mediafiles/index.ts';
 	import { to } from '#lib/core/paths.ts';
@@ -7,13 +6,6 @@
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 
 	let changeCount = $state(0);
-	// ?titles=1,2,3 comes from the Library's selection bar and limits the preview to those titles.
-	const titleIds = $derived(
-		(page.url.searchParams.get('titles') ?? '')
-			.split(',')
-			.map(Number)
-			.filter((n) => Number.isInteger(n) && n > 0)
-	);
 </script>
 
 <svelte:head><title>{t('library.rename.title')} · HolyArrs</title></svelte:head>
@@ -26,5 +18,5 @@
 		{/if}
 	{/snippet}
 
-	{#key titleIds.join(',')}<RenamePreview page {titleIds} bind:changeCount />{/key}
+	<RenamePreview page bind:changeCount />
 </LibraryToolPage>

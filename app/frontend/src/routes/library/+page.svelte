@@ -494,9 +494,17 @@
 			searchingAll = false;
 		}
 	}
-	// The rename preview, limited to the ticked titles.
+	// Rename files for the ticked titles: a preview in a dialog, like Find another copy.
+	let renameDialog = $state<HTMLDialogElement | null>(null);
+	let renameIds = $state<number[]>([]);
 	function renameTitles(ids: number[]) {
-		void goto(`${to('/library/rename')}?titles=${ids.join(',')}`);
+		renameIds = ids;
+		renameDialog?.showModal();
+	}
+	async function renamed() {
+		renameDialog?.close();
+		stopSelecting();
+		await load();
 	}
 	function askDelete(ids: number[]) {
 		if (!ids.length) return;
@@ -725,7 +733,7 @@
 	<LibrarySelectBar {selecting} {phone} {kind} {busy} pickedCount={pickedShown.length} pickedIds={pickedShown.map((t) => t.id)} shownCount={shown.length} {allPicked} copyPicksCount={copyPicks.length} {phoneActs} {moveItems} rulesItems={rulesItems.length && kind !== 'artist' ? [...rulesItems, { kind: 'separator' }, audioItem] : rulesItems} {pickAll} {setKeep} {searchTitles} {reviewCopies} {renameTitles} {askDelete} {stopSelecting} />
 </div>
 
-<LibraryDialogs bind:deleteDialog bind:copyDialog bind:missingDialog bind:saveDialog bind:copyPreview bind:saveName {deleteIds} {deleteWord} {busy} {missingCount} {searchingAll} {confirmDelete} {findCopies} {searchAllMissing} {saveCurrent} bind:audioDialog bind:audioCodes audioCount={audioIds.length} {setAudio} />
+<LibraryDialogs bind:deleteDialog bind:copyDialog bind:missingDialog bind:saveDialog bind:copyPreview bind:saveName {deleteIds} {deleteWord} {busy} {missingCount} {searchingAll} {confirmDelete} {findCopies} {searchAllMissing} {saveCurrent} bind:renameDialog bind:renameIds {renamed} bind:audioDialog bind:audioCodes audioCount={audioIds.length} {setAudio} />
 
 {#snippet sortFilter()}
 	<LibrarySortFilter {kind} {sort} {filter} {counts} {askers} {series} {subsTitles} {anyoneWatched} {loaded} {myId} {canManage} anyPart={!partOff('movies') || !partOff('shows') || !partOff('music')} {deletedCount} bind:groupSets {phone} {view} {sizeItems} foot={panelFoot} {setSort} {setFilter} {syncUrl} onclose={() => (sortOpen = false)} />

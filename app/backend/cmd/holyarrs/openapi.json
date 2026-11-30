@@ -27276,7 +27276,7 @@
         "x-holyarrs-scope": "read"
       },
       "post": {
-        "description": "Queues a rename Job for what the whole-Library preview showed (or for title_ids, with the hash of that preview). The Job plans again and fails with plan_changed, renaming nothing, when the plan differs from the preview: a file added since, other naming settings.",
+        "description": "Queues a rename Job for what the whole-Library preview showed, or for title_ids with the plan_hash of POST /api/v1/rename/preview for the same ids. The Job plans again and fails with plan_changed, renaming nothing, when the plan differs from the preview: a file added since, other naming settings.",
         "operationId": "renameAll",
         "requestBody": {
           "content": {
@@ -27333,6 +27333,63 @@
           }
         },
         "summary": "Rename the Library",
+        "tags": [
+          "Organise"
+        ],
+        "x-holyarrs-part": "media",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "write"
+      }
+    },
+    "/api/v1/rename/preview": {
+      "post": {
+        "description": "Every file of the given Titles whose name would change. The ids go in the body, so a large selection fits. Send the same title_ids with this plan_hash to POST /api/v1/rename.",
+        "operationId": "previewChosenRename",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "title_ids": {
+                    "items": {
+                      "format": "int64",
+                      "type": "integer"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "title_ids"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenamePlan"
+                }
+              }
+            },
+            "description": "The plan."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Bad body."
+          }
+        },
+        "summary": "Rename preview for some Titles",
         "tags": [
           "Organise"
         ],

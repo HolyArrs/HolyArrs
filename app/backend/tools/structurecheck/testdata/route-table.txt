@@ -577,6 +577,7 @@ POST /api/v1/releases/name-check auth=manage_library scope=write assurance=false
 POST /api/v1/releases/{id}/choose auth=manage_library scope=write assurance=false part=media
 POST /api/v1/releases/{id}/turn-down auth=manage_library scope=write assurance=false part=media
 POST /api/v1/rename auth=manage_library scope=write assurance=false part=media
+POST /api/v1/rename/preview auth=manage_library scope=write assurance=false part=media
 POST /api/v1/reports auth=signed_in scope=write assurance=false part=core
 POST /api/v1/reports/{id}/fix auth=manage_library scope=write assurance=false part=core
 POST /api/v1/reports/{id}/reopen auth=manage_library scope=write assurance=false part=core
