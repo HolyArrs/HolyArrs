@@ -1,6 +1,9 @@
 package mediafiles
 
-import "testing"
+import (
+	"strings"
+	"testing"
+)
 
 func TestCheckMovieFolder(t *testing.T) {
 	for _, c := range []struct {
@@ -19,6 +22,20 @@ func TestCheckMovieFolder(t *testing.T) {
 		s.FolderPattern = c.pat
 		if got := s.CheckMovieFolder() != nil; got != c.bad {
 			t.Errorf("%q: rejected=%v, want %v", c.pat, got, c.bad)
+		}
+	}
+}
+
+func TestCheckMovieFolderNamesEveryWord(t *testing.T) {
+	s := NamingDefaults()
+	s.FolderPattern = "{title} ({year}) {edition} {quality} {group} {video_codec}"
+	err := s.CheckMovieFolder()
+	if err == nil {
+		t.Fatal("want an error")
+	}
+	for _, w := range []string{"{edition}", "{quality}", "{group}", "{video_codec}"} {
+		if !strings.Contains(err.Error(), w) {
+			t.Errorf("message %q misses %s", err, w)
 		}
 	}
 }

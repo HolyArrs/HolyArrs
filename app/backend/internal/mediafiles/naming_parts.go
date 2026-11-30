@@ -153,10 +153,15 @@ func (s NamingSettings) CheckMovieFolder() error {
 	if err != nil {
 		return nil // Validate reports it
 	}
+	var bad []string
 	for _, w := range fileOnlyWords {
 		if words[w] {
-			return fmt.Errorf("the folder pattern cannot use {%s}: a movie folder is named when the movie is added, before any file exists. Put {%s} in the file pattern instead", w, w)
+			bad = append(bad, "{"+w+"}")
 		}
 	}
-	return nil
+	if len(bad) == 0 {
+		return nil
+	}
+	list := strings.Join(bad, " ")
+	return fmt.Errorf("the folder pattern cannot use %s: a movie folder is named when the movie is added, before any file exists. Put %s in the file pattern instead", list, list)
 }
