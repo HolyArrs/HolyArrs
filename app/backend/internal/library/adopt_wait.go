@@ -35,6 +35,19 @@ func WithAdoptWait(ctx context.Context, f func(left int, next time.Duration)) co
 	return context.WithValue(ctx, adoptWaitKey{}, &adoptWaiter{tell: f})
 }
 
+// WithoutAdoptWait runs an import under ctx without waiting on the metadata
+// server: a folder it keeps out fails at once, marked Waitable, so the caller
+// can go on with the rest and ask again later.
+func WithoutAdoptWait(ctx context.Context) context.Context {
+	return context.WithValue(ctx, adoptWaitKey{}, nil)
+}
+
+// HasAdoptWait says ctx makes an import wait on the metadata server.
+func HasAdoptWait(ctx context.Context) bool {
+	w, ok := ctx.Value(adoptWaitKey{}).(*adoptWaiter)
+	return ok && w != nil
+}
+
 // adoptWaitable says a later try can bring the folder in: the server was
 // down, busy, still fetching, or refused this install's own sign-in (it
 // signs up again on its own). A wrong key of the owner's never waits.
@@ -109,7 +122,7 @@ func (w *adoptWaiter) plan(asked time.Duration) (time.Duration, bool) {
 // is never tried again.
 func (s *Service) retryWaiting(ctx context.Context, lf mediafiles.LibraryFolder, choices []AdoptChoice, out []AdoptResult, errs []error, by domain.Actor) {
 	w, ok := ctx.Value(adoptWaitKey{}).(*adoptWaiter)
-	if !ok {
+	if !ok || w == nil {
 		return
 	}
 	done := 0

@@ -337,6 +337,9 @@ type run struct {
 	movieFolders map[string]int
 	// prowlarr is the kept Prowlarr address and key, read once.
 	prowlarr *secretsfile.MoveCredential
+	// noWait: titles the metadata server keeps out fail at once (deferred is set)
+	// and are tried again, waiting, after the rest of the import.
+	noWait, deferred bool
 }
 
 // referenceTime returns the persisted start of this move. Source timestamps
@@ -464,60 +467,98 @@ func (m *Mover) run(ctx context.Context, moveID int64, p *Plan, dry bool, by dom
 		total += len(g.Items)
 	}
 	done := 0
-	for _, g := range p.Groups {
-		for _, it := range g.Items {
-			if ctx.Err() != nil {
-				r.line(g.Name, it, ResFailed, "the import was stopped before this", "")
-				continue
+	type later struct {
+		g    string
+		it   Item
+		line int
+	}
+	var again []later
+	r.noWait = !dry && library.HasAdoptWait(ctx)
+	// handle brings in one item and writes its line; a retry puts the line
+	// where the first try left it (at, or -1 for a new line).
+	handle := func(g *Group, it Item, at int) {
+		if ctx.Err() != nil {
+			r.line(g.Name, it, ResFailed, "the import was stopped before this", "")
+			return
+		}
+		var res, detail string
+		r.choose, r.deferred = "", false
+		r.attn, r.attnFolder, r.found, r.attnTitle, r.here, r.missing = "", "", "", 0, "", ""
+		switch {
+		case g.Skipped && !strings.HasPrefix(it.Key, "names:"):
+			res, detail = ResSkipped, "you left "+strings.ToLower(GroupLabels[g.Name])+" out"
+		case partOf(it) != "" && !m.partOn(partOf(it)):
+			res, detail = ResSkipped, "its part is off"
+		default:
+			res, detail = r.one(g.Name, it)
+		}
+		if r.deferred && at < 0 && res == ResFailed {
+			again = append(again, later{g.Name, it, len(r.rep.Lines)})
+		}
+		// The old app's past downloads come to the title's History,
+		// also for a title moved before.
+		if !r.dry && it.Title != nil && len(it.Title.History) > 0 && (res == ResAlready || res == ResAdopted || res == ResCreated || res == ResChanged) {
+			if id := r.titleHere(it.Title); id != 0 {
+				r.bringPast(id, it.Title)
 			}
-			var res, detail string
-			r.choose = ""
-			r.attn, r.attnFolder, r.found, r.attnTitle, r.here, r.missing = "", "", "", 0, "", ""
-			switch {
-			case g.Skipped && !strings.HasPrefix(it.Key, "names:"):
-				res, detail = ResSkipped, "you left "+strings.ToLower(GroupLabels[g.Name])+" out"
-			case partOf(it) != "" && !m.partOn(partOf(it)):
-				res, detail = ResSkipped, "its part is off"
-			default:
-				res, detail = r.one(g.Name, it)
-			}
-			// The old app's past downloads come to the title's History,
-			// also for a title moved before.
-			if !r.dry && it.Title != nil && len(it.Title.History) > 0 && (res == ResAlready || res == ResAdopted || res == ResCreated || res == ResChanged) {
-				if id := r.titleHere(it.Title); id != 0 {
-					r.bringPast(id, it.Title)
-				}
-			}
-			needs := ""
-			if res == ResCreated || res == ResCreate {
-				needs = it.Needs
-			}
-			r.line(g.Name, it, res, detail, needs)
-			if r.found != "" {
-				r.rep.Lines[len(r.rep.Lines)-1].Name = r.found
-			}
-			if res == ResNotFound && r.missing != "" {
-				r.rep.Lines[len(r.rep.Lines)-1].missing = r.missing
-			}
-			if r.attn != "" {
-				l := &r.rep.Lines[len(r.rep.Lines)-1]
-				l.Attention, l.Folder, l.TitleID = r.attn, r.attnFolder, r.attnTitle
-			}
-			if r.here != "" {
-				l := &r.rep.Lines[len(r.rep.Lines)-1]
-				l.Here, l.TitleID = r.here, r.attnTitle
-			}
-			if r.choose != "" {
-				l := &r.rep.Lines[len(r.rep.Lines)-1]
-				l.Choose = r.choose
-				l.open = res == ResSkipped && it.Person != nil && it.Person.Choice != PersonSkip
-			}
+		}
+		needs := ""
+		if res == ResCreated || res == ResCreate {
+			needs = it.Needs
+		}
+		if at >= 0 {
+			r.rep.Counts[r.rep.Lines[at].Result]--
+		}
+		r.line(g.Name, it, res, detail, needs)
+		if at >= 0 {
+			last := len(r.rep.Lines) - 1
+			r.rep.Lines[at] = r.rep.Lines[last]
+			r.rep.Lines = r.rep.Lines[:last]
+		}
+		l := &r.rep.Lines[len(r.rep.Lines)-1]
+		if at >= 0 {
+			l = &r.rep.Lines[at]
+		}
+		if r.found != "" {
+			l.Name = r.found
+		}
+		if res == ResNotFound && r.missing != "" {
+			l.missing = r.missing
+		}
+		if r.attn != "" {
+			l.Attention, l.Folder, l.TitleID = r.attn, r.attnFolder, r.attnTitle
+		}
+		if r.here != "" {
+			l.Here, l.TitleID = r.here, r.attnTitle
+		}
+		if r.choose != "" {
+			l.Choose = r.choose
+			l.open = res == ResSkipped && it.Person != nil && it.Person.Choice != PersonSkip
+		}
+		if at < 0 {
 			done++
 			if watch != nil {
 				watch(done, total, it.Name, res)
 			}
 			if progress != nil && (done%25 == 0 || done == total) {
 				progress(done, total)
+			}
+		}
+	}
+	for gi := range p.Groups {
+		g := &p.Groups[gi]
+		for _, it := range g.Items {
+			handle(g, it, -1)
+		}
+	}
+	// Titles the metadata server kept out wait and are tried again now, so one
+	// stuck title never holds the rest of the import back.
+	r.noWait = false
+	for _, a := range again {
+		for gi := range p.Groups {
+			if g := &p.Groups[gi]; g.Name == a.g {
+				handle(g, a.it, a.line)
+				break
 			}
 		}
 	}

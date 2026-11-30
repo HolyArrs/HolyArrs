@@ -245,7 +245,14 @@ func (r *run) title(it Item) (string, string) {
 				c.ID, c.SeasonsDiffer, other = sid, o != "", o
 			}
 			var e error
-			res, e = r.m.Library.Adopt(r.ctx, lfID, []library.AdoptChoice{c}, r.by)
+			actx := r.ctx
+			if r.noWait {
+				actx = library.WithoutAdoptWait(actx)
+			}
+			res, e = r.m.Library.Adopt(actx, lfID, []library.AdoptChoice{c}, r.by)
+			if len(res) == 1 && res[0].Waitable {
+				r.deferred = true
+			}
 			if e == nil && len(res) == 1 && res[0].Error != "" {
 				e = errors.New(res[0].Error)
 			}
