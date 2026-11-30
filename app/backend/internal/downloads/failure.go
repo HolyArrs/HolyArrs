@@ -536,7 +536,7 @@ func readFinishedIn(ctx context.Context, j Job, pm []domain.PathMap, saveRoot st
 				return nil
 			}
 			info, err := d.Info()
-			if err != nil || !info.Mode().IsRegular() {
+			if err != nil || !info.Mode().IsRegular() || importer.IsAppleDouble(d.Name()) {
 				return nil
 			}
 			rel, err := filepath.Rel(local, p)

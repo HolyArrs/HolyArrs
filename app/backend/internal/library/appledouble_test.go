@@ -19,4 +19,12 @@ func TestScansSkipAppleDouble(t *testing.T) {
 	if got := listVideos(lib, "Band"); len(got) != 1 {
 		t.Fatalf("video: want 1, got %v", got)
 	}
+	c := filepath.Join(lib, "Films")
+	_ = os.MkdirAll(c, 0o755)
+	for _, n := range []string{"Alien (1979).mkv", "Aliens (1986).mkv", "._Alien (1979).mkv", "._Aliens (1986).mkv"} {
+		_ = os.WriteFile(filepath.Join(c, n), []byte("x"), 0o644)
+	}
+	if got := collectionFiles(c); len(got) != 2 {
+		t.Fatalf("collection: want 2, got %v", got)
+	}
 }
