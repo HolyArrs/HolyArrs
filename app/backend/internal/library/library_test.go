@@ -477,6 +477,10 @@ func TestMoveDryRunThenApply(t *testing.T) {
 	if v.LibraryFolderID != from.ID {
 		t.Fatal("dry run changed the Version folder")
 	}
+	// Files no rescan knows follow too (#1079), as in a whole-folder move.
+	_ = os.MkdirAll(filepath.Join(dir, "extras"), 0o755)
+	_ = os.WriteFile(filepath.Join(dir, "poster.jpg"), []byte("p"), 0o644)
+	_ = os.WriteFile(filepath.Join(dir, "extras", "note.txt"), []byte("n"), 0o644)
 	if _, err := svc.Move(ctx, id, to.ID, true, domain.System); err != nil {
 		t.Fatal(err)
 	}
@@ -487,6 +491,11 @@ func TestMoveDryRunThenApply(t *testing.T) {
 	b, err := os.ReadFile(filepath.Join(to.Path, "Dune - Part Two (2024)", "dune.mkv"))
 	if err != nil || string(b) != "movie bytes" {
 		t.Fatalf("moved file %q %v", b, err)
+	}
+	for _, rel := range []string{"poster.jpg", filepath.Join("extras", "note.txt")} {
+		if _, err := os.Stat(filepath.Join(to.Path, "Dune - Part Two (2024)", rel)); err != nil {
+			t.Fatalf("%s left behind: %v", rel, err)
+		}
 	}
 	if _, err := os.Stat(dir); !os.IsNotExist(err) {
 		t.Fatal("old empty folder left behind")

@@ -190,7 +190,7 @@ func (s *Service) handleMove(ctx context.Context, r *jobs.Run) error {
 	if h := CheckFolder(lf.Path, nil); !h.Usable() {
 		return jobError{code: "folder_unusable", msg: (&FolderError{Health: h}).Error()}
 	}
-	moved := 0
+	moved, others, left := 0, 0, []string{}
 	for _, p := range plans {
 		for _, st := range p.Steps {
 			if !importer.InsideReal(p.fromRoot, st.From) || !importer.InsideReal(p.toRoot, st.To) {
@@ -225,12 +225,19 @@ func (s *Service) handleMove(ctx context.Context, r *jobs.Run) error {
 			return err
 		}
 		if p.FromDir != p.fromRoot {
+			if p.ToFolderName != "" {
+				// The rest of the folder (artwork, notes, files no rescan
+				// knows) follows, so nothing is left behind.
+				o, l := moveRest(p)
+				others += o
+				left = append(left, l...)
+			}
 			// A show's season folders and an artist's album folders are
 			// left empty too; the old folder goes only when nothing is in it.
 			removeEmptyTree(p.FromDir)
 		}
 	}
-	r.SetResult(map[string]any{"dry_run": false, "plans": plans, "files": moved})
+	r.SetResult(map[string]any{"dry_run": false, "plans": plans, "files": moved, "other_files": others, "left": left})
 	s.Emit(ctx, &domain.Event{Actor: JobActor(r), Kind: domain.EventTitleMoved, TitleID: &titleID, JobID: &r.Job.ID,
 		Summary: fmt.Sprintf("Moved %d files to Library folder %s", moved, lf.Label), Data: map[string]any{"plans": plans},
 		GroupKey: GroupKey(titleID)})
@@ -255,6 +262,34 @@ func (s *Service) Move(ctx context.Context, titleID, folderID int64, apply bool,
 	id, _, err := s.Queue.Enqueue(ctx, KindMoveTitle, &domain.Subject{Type: "title", ID: titleID},
 		map[string]any{"library_folder_id": folderID, "apply": apply}, moveKey(titleID, apply), by)
 	return id, err
+}
+
+// moveRest moves what is still in a Version folder after its Files moved,
+// as a whole-folder move would. It never replaces a file; one it cannot
+// move stays where it is and is listed.
+func moveRest(p MovePlan) (int, []string) {
+	n, left := 0, []string{}
+	_ = filepath.WalkDir(p.FromDir, func(from string, d fs.DirEntry, err error) error {
+		if err != nil || d.IsDir() {
+			return nil
+		}
+		rel, err := filepath.Rel(p.FromDir, from)
+		if err != nil || !filepath.IsLocal(rel) {
+			return nil
+		}
+		to := filepath.Join(p.ToDir, rel)
+		if !importer.InsideReal(p.fromRoot, from) || !importer.InsideReal(p.toRoot, to) {
+			left = append(left, from)
+			return nil
+		}
+		if err := moveFile(from, to); err != nil {
+			left = append(left, from)
+			return nil
+		}
+		n++
+		return nil
+	})
+	return n, left
 }
 
 // ErrMoveBlocked starts the answer when a move cannot be done.
