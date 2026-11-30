@@ -39,6 +39,10 @@ No. Stored passwords, keys and tokens are locked with `holyarrs.key`, and backup
 
 Run `docker exec -it holyarrs /holyarrs reset-owner`. It asks for a new name and password and signs everyone out. The same command fixes an owner account someone else made. See [First run](../start/first-run/).
 
+## How do I take a title off the Never-add list?
+
+Open **Settings › Outside lists**, find the **Never-add list** card and press **Remove** next to the title. Lists can add it again from then on.
+
 ## Why can't I open a shell in the container?
 
 The image holds only the HolyArrs program, so there is less for an attacker to use. [Troubleshooting](../help/troubleshooting/) shows a throwaway helper container for a closer look.
