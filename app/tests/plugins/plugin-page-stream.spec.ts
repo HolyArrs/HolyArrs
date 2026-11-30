@@ -59,6 +59,9 @@ test('a plugin page asks the app to play: the app streams a range, the page gets
 		await expect.poll(() => page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight)).toBeLessThanOrEqual(0);
 		const fit = await page.locator('iframe').evaluate((el) => ({ h: el.getBoundingClientRect().height, radius: getComputedStyle(el).borderTopLeftRadius }));
 		expect(fit.h).toBeGreaterThan(size.height / 2);
+		// The frame reaches main's bottom padding: no empty band under it (phones have no top bar).
+		const end = await page.evaluate(() => document.querySelector('iframe')!.getBoundingClientRect().bottom + parseFloat(getComputedStyle(document.getElementById('main')!).paddingBottom));
+		expect(Math.abs(end - size.height)).toBeLessThanOrEqual(1);
 		expect(fit.radius).toBe('0px');
 	}
 
