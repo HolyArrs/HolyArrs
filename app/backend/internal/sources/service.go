@@ -11,6 +11,7 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
+	"net"
 	"net/url"
 	"slices"
 	"strings"
@@ -461,6 +462,9 @@ func explainWith(sourceURL string, err error, c doctor.Cause, dial doctor.Dial) 
 		if app := mainAddressOf(sourceURL); app != "" {
 			return mainAddressWords[app]
 		}
+		if isWebsiteAddress(sourceURL) {
+			return websiteWords
+		}
 	}
 	switch {
 	case c == doctor.Refused, c == doctor.Timeout, c == doctor.DNS:
@@ -482,6 +486,19 @@ func explainWith(sourceURL string, err error, c doctor.Cause, dial doctor.Dial) 
 var mainAddressWords = map[string]string{
 	"Prowlarr": "That is Prowlarr's main address, not one site's feed. Connect Prowlarr under Prowlarr or Jackett on this page to bring in all its sites, or paste one site's Torznab feed address from Prowlarr.",
 	"Jackett":  "That is Jackett's main address, not one site's feed. Connect Jackett under Prowlarr or Jackett on this page to bring in all its sites, or paste one site's Torznab feed address from Jackett.",
+}
+
+// websiteWords say what to do when a Source address is a website's front page.
+const websiteWords = "That address is a website's own page, not a feed, so HolyArrs cannot read it. A site like 1337x has no Torznab feed of its own: add it in Prowlarr or Jackett, then connect that app here or paste the site's Torznab feed address from it."
+
+// isWebsiteAddress says whether a Source address is a bare site name (no port,
+// no path), which is a web page and never a Torznab or Newznab feed.
+func isWebsiteAddress(sourceURL string) bool {
+	u, err := url.Parse(strings.TrimSpace(sourceURL))
+	if err != nil || u.Hostname() == "" || u.Port() != "" || strings.Trim(u.Path, "/") != "" {
+		return false
+	}
+	return net.ParseIP(u.Hostname()) == nil && strings.Contains(u.Hostname(), ".")
 }
 
 // mainAddressOf names Prowlarr or Jackett when a Source address is that app's

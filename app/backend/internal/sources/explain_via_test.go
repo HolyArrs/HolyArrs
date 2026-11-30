@@ -62,3 +62,23 @@ func TestExplainMainAddressOfBridgeApp(t *testing.T) {
 		}
 	}
 }
+
+// A bare website address (1337x and the like) is a web page, not a feed: say so
+// and point to Prowlarr or Jackett, not "check the port".
+func TestExplainWebsiteAddressIsNotAFeed(t *testing.T) {
+	html := errors.New("the answer is not valid XML: invalid character '<'")
+	for addr, want := range map[string]string{
+		"https://1337x.to":             "That address is a website's own page",
+		"https://1337x.to/":            "That address is a website's own page",
+		"http://www.1337x.to":          "That address is a website's own page",
+		"https://1337x.to/api":         "Another app answered",
+		"http://192.168.1.250:8080":    "Another app answered",
+		"http://192.168.1.250":         "Another app answered",
+		"https://indexer.example:443/": "Another app answered",
+		"http://nas:8080":              "Another app answered",
+	} {
+		if got := ExplainVia(addr, html, nil); !strings.HasPrefix(got, want) {
+			t.Errorf("%s: got %q, want it to start %q", addr, got, want)
+		}
+	}
+}
