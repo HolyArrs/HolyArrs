@@ -50,3 +50,22 @@ func TestDownloadsViewFailedRowCanBeRemoved(t *testing.T) {
 		}
 	}
 }
+
+// Removing a download that failed for dangerous files keeps that reason, so
+// its Release stays blocked.
+func TestRemoveKeepsTheDangerousReason(t *testing.T) {
+	w, m := setup(t)
+	id := grabbed(t, w, m)
+	if err := w.s.Write(context.Background(), func(tx *sql.Tx) error {
+		_, err := tx.Exec("UPDATE downloads SET state = 'failed', state_reason = 'dangerous files: x.exe' WHERE id = ?", id)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if err := m.Remove(context.Background(), id, RemoveChoice{}, luis, "luis"); err != nil {
+		t.Fatal(err)
+	}
+	if d := w.download(t, id); d.State != "cleaned" || d.StateReason == nil || *d.StateReason != "dangerous files: x.exe" {
+		t.Fatalf("state %s reason %v", d.State, d.StateReason)
+	}
+}
