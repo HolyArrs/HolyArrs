@@ -202,8 +202,7 @@
 		stale = total > 0 ? { groups: shownGroups, lib: shownLib } : null;
 		busy = true;
 		const holdMusic = !full && live.on !== false;
-		// An id names a movie or show, never an artist or a person.
-		const byID = isIDTerm(q);
+		const byID = isIDTerm(q); // an id names a movie or show, never an artist or a person
 		const want = (scope === 'all' ? order : order.filter((t) => t === scope)).filter((t) => !(holdMusic && t === 'music') && !(byID && (t === 'music' || t === 'people')));
 		const next: Record<Card['type'], Card[] | null> = { show: null, movie: null, music: null, people: null };
 		for (const t of order) next[t] = want.includes(t) ? null : [];

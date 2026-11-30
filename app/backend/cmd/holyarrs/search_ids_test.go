@@ -8,7 +8,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 )
 
-// Issue #989: "Strike 2017", "tmdb:72748" and "tvdb:319742" typed in the
+// A reported case: "Strike 2017", "tmdb:72748" and "tvdb:319742" typed in the
 // search field. Strike is a 2017 show; TMDB numbers movies and shows apart,
 // so movie 72748 is another title.
 

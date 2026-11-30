@@ -47,7 +47,7 @@ describe('search page scope and recents', () => {
 		expect(rankTop([[n('Vera Drake'), n('Drake & Josh')], [n('Drake')]], ' drake ', 3).map((c) => c.name)).toEqual(['Drake', 'Vera Drake', 'Drake & Josh']);
 		expect(rankTop([[n('Drake')], [n('Drake'), n('Drake'), n('X')]], 'drake', 4).map((c) => c.name)).toEqual(['Drake', 'Drake', 'Drake', 'X']);
 		expect(rankTop([[n('A')], [n('B')]], '', 6).map((c) => c.name)).toEqual(['A', 'B']);
-		// #989: words that end in a year count the hit of that name and year.
+		// Words that end in a year count the hit of that name and year.
 		const y = (name: string, year: number) => ({ name, year });
 		expect(rankTop([[y('Journey to the West: The Demons Strike Back', 2017), y('Strike Team', 2017)], [y('Strike Back', 2010), y('Strike', 2017)]], 'Strike 2017', 3).map((c) => c.name)).toEqual(['Strike', 'Journey to the West: The Demons Strike Back', 'Strike Back']);
 		expect(rankTop([[y('Strike', 2010)], [y('Strike Back', 2017)]], 'Strike (2017)', 2).map((c) => c.name)).toEqual(['Strike', 'Strike Back']);
