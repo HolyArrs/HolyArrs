@@ -612,5 +612,11 @@
 	"requests.addAll.summaryClean": "Dodano: {added}",
 	"requests.addAll.intro": "Svaki se film dodaje u tvoju biblioteku s mapom i pravilima odabira ispod i tvojim spremljenim zadanim postavkama. Filmovi koji su već u biblioteci prikazani su na popisu, ali se ne dodaju ponovno.",
 	"requests.ask.alsoAsk": "Zatraži i {name}",
-	"requests.add.handsOff": "Način bez diranja je uključen: mapa biblioteke nije potrebna. Ide u preuzimatelj i datoteke ostaju ondje."
+	"requests.add.handsOff": "Način bez diranja je uključen: mapa biblioteke nije potrebna. Ide u preuzimatelj i datoteke ostaju ondje.",
+	"requests.addShow.pickSeasons": "Odaberi sezone",
+	"requests.addShow.pickSeasonsHelp": "Ažurnima drži samo sezone koje uključiš.",
+	"requests.addShow.selectAll": "Odaberi sve",
+	"requests.addShow.clearAll": "Očisti sve",
+	"requests.addShow.asked": "Zatraženo",
+	"requests.addShow.pickOne": "Odaberi sezonu"
 }
