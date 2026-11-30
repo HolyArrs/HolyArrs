@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { LibraryDialogs, LibraryList, LibrarySavedFilters, LibrarySelectBar, LibrarySortFilter, LibraryToolbar, anchorOf, grow, lander, linkedPeople, listWaits, noFilter, partOff, placeGate, placeTop, reading, shrink, untilSettled, type Anchor, type View } from '#lib/mediafiles/index.ts';
+	import { LibraryDialogs, LibraryList, LibrarySavedFilters, LibrarySelectBar, LibraryTagsDialog, LibrarySortFilter, LibraryToolbar, anchorOf, grow, lander, linkedPeople, listWaits, noFilter, partOff, placeGate, placeTop, reading, shrink, untilSettled, type Anchor, type View } from '#lib/mediafiles/index.ts';
 		import Icon from '#lib/ui/Icon.svelte';
 	import Chip from '#lib/ui/Chip.svelte';
 	import Button from '#lib/ui/Button.svelte';
@@ -550,12 +550,17 @@
 		else report('audio', failed, ids.length);
 		await load();
 	}
+	// Tags on every ticked title at once (LibraryTagsDialog saves them; each title keeps its other tags).
+	let tagsDialog = $state<{ open: (mode: 'add' | 'remove') => void } | null>(null);
+	const tagsItems = $derived<MenuItem[]>((['add', 'remove'] as const).map((m) => ({ label: tr(m === 'add' ? 'mediafiles.select.addTags' : 'mediafiles.select.removeTags'), icon: m === 'add' ? 'plus' : 'x', disabled: busy || !pickedShown.length, onselect: () => tagsDialog?.open(m) })));
 	const audioItem = $derived<MenuItem>({ label: tr('mediafiles.select.audio'), icon: 'globe', disabled: busy || !audioIds.length, onselect: askAudio });
 	// Only rules that fit every ticked title (Music rules say "music", artist titles "artist").
 	const rulesItems = $derived.by<MenuItem[]>(() => {
 		const need = new Set((pickedShown.length ? pickedShown.map((t) => t.kind) : kind === 'all' ? [] : [kind]).map((k) => (k === 'artist' ? 'music' : k)));
 		return rules.filter((r) => !r.kinds.length || [...need].every((k) => r.kinds.includes(k))).map((r): MenuItem => ({ label: r.name, disabled: busy || !pickedShown.length, onselect: () => setRules(pickedShown.map((t) => t.id), r) }));
 	});
+	// The bar's Quality menu: Pick rules, audio languages, then tags, so the bar keeps its width.
+	const qualityItems = $derived<MenuItem[]>([...(rulesItems.length && kind !== 'artist' ? ([...rulesItems, { kind: 'separator' }, audioItem] as MenuItem[]) : rulesItems), ...(rulesItems.length ? ([{ kind: 'separator' }] as MenuItem[]) : []), { kind: 'heading', label: tr('mediafiles.select.tags') }, ...tagsItems]);
 	// Phones get the bar's actions as one menu (Downloads does the same).
 	const phoneActs = $derived<MenuItem[]>([
 		{ label: allPicked ? tr('mediafiles.select.none') : tr('mediafiles.select.all', { n: shown.length.toLocaleString(appLocale()) }), icon: 'check', onselect: pickAll },
@@ -566,6 +571,7 @@
 		...(kind === 'movie' ? ([{ label: tr('mediafiles.select.findCopy'), icon: 'copy', disabled: busy || !copyPicks.length, onselect: reviewCopies }] as MenuItem[]) : []),
 		...(kind === 'artist' ? [] : [audioItem]),
 		...(rulesItems.length ? ([{ kind: 'separator' }, { kind: 'heading', label: tr('mediafiles.select.quality') }, ...rulesItems] as MenuItem[]) : []),
+		{ kind: 'separator' }, { kind: 'heading', label: tr('mediafiles.select.tags') }, ...tagsItems,
 		...(moveItems.length > 1 ? ([{ kind: 'separator' }, { kind: 'heading', label: tr('library.page.moveTo') }, ...moveItems] as MenuItem[]) : [])
 	]);
 	function selectKey(e: KeyboardEvent) {
@@ -717,9 +723,10 @@
 
 	<LibraryList bind:this={list} {titles} {shown} {loaded} {error} {view} {kind} {libKind} {filter} {sort} {grouped} {kindTitle} {q} {filtersOn} {who} {canManage} {selecting} {picked} {lastOpenedId} {chosenCols} {density} {posterSize} {posterDetail} {posterDates} {seriesOfTitle} {seriesName} {phone} bind:listWidth bind:cutIds bind:gridEl bind:listEl {progressText} {artistHref} {episodeLabel} {retryLoad} {clearFilters} {togglePick} {startSelecting} {setSort} {searchTitles} {setKeep} {refreshTitle} />
 
-	<LibrarySelectBar {selecting} {phone} {kind} {busy} pickedCount={pickedShown.length} pickedIds={pickedShown.map((t) => t.id)} shownCount={shown.length} {allPicked} copyPicksCount={copyPicks.length} {phoneActs} {moveItems} rulesItems={rulesItems.length && kind !== 'artist' ? [...rulesItems, { kind: 'separator' }, audioItem] : rulesItems} {pickAll} {setKeep} {searchTitles} {reviewCopies} {askDelete} {stopSelecting} />
+	<LibrarySelectBar {selecting} {phone} {kind} {busy} pickedCount={pickedShown.length} pickedIds={pickedShown.map((t) => t.id)} shownCount={shown.length} {allPicked} copyPicksCount={copyPicks.length} {phoneActs} {moveItems} rulesItems={qualityItems} {pickAll} {setKeep} {searchTitles} {reviewCopies} {askDelete} {stopSelecting} />
 </div>
 
+<LibraryTagsDialog bind:this={tagsDialog} titles={pickedShown} bind:busy ondone={(_m, failed, total) => { report('tags', failed, total); void load(); }} />
 <LibraryDialogs bind:deleteDialog bind:copyDialog bind:missingDialog bind:saveDialog bind:copyPreview bind:saveName {deleteIds} {deleteWord} {busy} {missingCount} {searchingAll} {confirmDelete} {findCopies} {searchAllMissing} {saveCurrent} bind:audioDialog bind:audioCodes audioCount={audioIds.length} {setAudio} />
 
 {#snippet sortFilter()}

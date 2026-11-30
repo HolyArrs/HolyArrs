@@ -49,6 +49,7 @@ export { default as LibraryList } from './LibraryList.svelte';
 export { default as LibraryPoster } from './LibraryPoster.svelte';
 export { default as LibrarySavedFilters } from './LibrarySavedFilters.svelte';
 export { default as LibrarySelectBar } from './LibrarySelectBar.svelte';
+export { default as LibraryTagsDialog } from './LibraryTagsDialog.svelte';
 export { default as LibrarySortFilter } from './LibrarySortFilter.svelte';
 export { default as LibraryToolPage } from './LibraryToolPage.svelte';
 export { default as LibraryToolbar } from './LibraryToolbar.svelte';
