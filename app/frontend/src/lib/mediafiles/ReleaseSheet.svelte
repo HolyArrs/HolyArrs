@@ -69,7 +69,7 @@
 	const hidden = $derived(releases.length - releases.filter((r) => r.passed && r.state !== 'turned_down').length);
 
 	$effect(() => {
-		reload;
+		void reload;
 		if (open) void load();
 	});
 	// Poll while a search runs so results show as they arrive.
