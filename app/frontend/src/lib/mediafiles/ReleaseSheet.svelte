@@ -16,8 +16,7 @@
 	import type { Snippet } from 'svelte';
 
 	// check: releases of a movie not in the Library yet; it loads, searches and picks in place of the title's own list, and head holds its choices.
-	let { open = $bindable(false), titleId, name, scope = null, show = false, onchosen, check, head, reload = 0 }: { open?: boolean; titleId: number; name: string; scope?: { label: string; query: string; body: Record<string, unknown> } | null; show?: boolean; onchosen?: () => void; check?: ReleaseCheck; head?: Snippet; reload?: number } = $props();
-	// reload: the owner bumps it to make the open sheet list again (for example after its own choices changed), without closing or remounting it.
+	let { open = $bindable(false), titleId, name, scope = null, show = false, onchosen, check, head }: { open?: boolean; titleId: number; name: string; scope?: { label: string; query: string; body: Record<string, unknown> } | null; show?: boolean; onchosen?: () => void; check?: ReleaseCheck; head?: Snippet } = $props();
 	// A show is searched by season or episode: the whole-show sheet lists what was found and says where to search.
 	const partOnly = $derived(show && !scope);
 
@@ -66,10 +65,15 @@
 	const resolutions = $derived(resolutionsOf(releases));
 	const sources = $derived(sourcesOf(releases));
 	const languages = $derived(languagesOf(releases));
+	// A filter for a resolution, Source or language the list no longer has would hide every row with no chip left to clear it: drop it.
+	$effect(() => {
+		if (res && !resolutions.includes(res)) res = 0;
+		if (src && !sources.includes(src)) src = '';
+		if (lang && !languages.includes(lang)) lang = '';
+	});
 	const hidden = $derived(releases.length - releases.filter((r) => r.passed && r.state !== 'turned_down').length);
 
 	$effect(() => {
-		void reload;
 		if (open) void load();
 	});
 	// Poll while a search runs so results show as they arrive.
@@ -92,12 +96,9 @@
 	async function load() {
 		loading = true;
 		const seen = searches;
-		const asked = reload;
 		try {
 			// Demo data only shows in dev builds.
 			const p = check ? await check.load() : import.meta.env.DEV && new URLSearchParams(location.search).get('releases') === 'demo' ? demoPage(name) : await api.get<ReleasePage>(`/titles/${titleId}/releases?${scope ? scope.query + '&' : ''}limit=${limit}&offset=0`);
-			// A list asked for before the owner's choices changed is stale: drop it.
-			if (asked !== reload) return;
 			releases = p.releases;
 			total = p.total;
 			last = p.last_search ?? null;

@@ -35,9 +35,18 @@
 	}
 
 	const empty: ReleasePage = { releases: [], total: 0, limit: 0, offset: 0, running_job_ids: [] };
+	async function listNow(): Promise<ReleasePage> {
+		const id = checkId;
+		if (!id) return empty;
+		const p = await api.get<ReleasePage>(`/releases/check/${id}`);
+		return id === checkId ? p : listNow();
+	}
 	const check: ReleaseCheck = {
-		load: () => (checkId ? api.get<ReleasePage>(`/releases/check/${checkId}`) : Promise.resolve(empty)),
+		// Reading checkId here makes the open sheet list again when other Pick rules clear it.
+		// A list that answers for a check that is no longer the current one asks again for the current one, so old results never come back.
+		load: listNow,
 		async search() {
+			const asked = sheetKey;
 			const r = await api.post<{ job_ids: number[] }>('/releases/check', {
 				tmdb: Number(movie.ids.tmdb),
 				imdb: movie.ids.imdb ?? '',
@@ -46,6 +55,8 @@
 				year: movie.year || 0,
 				pick_rules_id: rulesId
 			});
+			// Pick rules changed while the check was starting: it judged by the old ones, so it is not the current check.
+			if (asked !== sheetKey) return [];
 			checkId = r.job_ids[0] ?? 0;
 			return r.job_ids;
 		},
@@ -55,7 +66,7 @@
 	};
 </script>
 
-<ReleaseSheet bind:open titleId={0} name={movie.name} {check} reload={sheetKey}>
+<ReleaseSheet bind:open titleId={0} name={movie.name} {check}>
 	{#snippet head()}
 		<label class="cr-rules">
 			<span>{t('requests.add.rules')}</span>
