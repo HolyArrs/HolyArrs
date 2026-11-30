@@ -71,6 +71,9 @@ func (m *Manager) MarkFailed(ctx context.Context, downloadID int64, by domain.Ac
 }
 
 // Discard removes a rejected download and its files from the client, only when the remove-failed setting is on. A download the client no longer has counts as done.
+// It never acts once an import of it placed files or was cut short placing them (mediafiles.ImportRefused).
+// A torrent is not cut short before its seeding goal, which would count against the person on a private
+// tracker: it is marked for Remove after seeding, which removes it with its files once seeding is done.
 func (m *Manager) Discard(ctx context.Context, downloadID int64) error {
 	if !m.settings(ctx).removeFailed {
 		return nil
@@ -83,6 +86,12 @@ func (m *Manager) Discard(ctx context.Context, downloadID int64) error {
 	if err := database.Get(ctx, m.Store.Read(), "downloaders", d.DownloaderID, &dr); err != nil {
 		return err
 	}
+	if ok, err := mediafiles.ImportRefused(ctx, m.Store.Read(), d.ID); err != nil || !ok {
+		return err
+	}
+	if dr.Protocol == "torrent" {
+		return m.seedThenRemove(ctx, dr, d)
+	}
 	e, err := m.engine(ctx, dr)
 	if err != nil {
 		return err
@@ -92,6 +101,23 @@ func (m *Manager) Discard(ctx context.Context, downloadID int64) error {
 		return err
 	}
 	m.event(ctx, &d, "download_removed", "Removed the rejected download from "+dr.Name)
+	return nil
+}
+
+// seedThenRemove marks a rejected torrent for Remove after seeding and says so in History.
+func (m *Manager) seedThenRemove(ctx context.Context, dr domain.Downloader, d domain.Download) error {
+	var marked bool
+	if err := m.Store.Write(ctx, func(tx *sql.Tx) (err error) {
+		marked, err = markRefusedTx(tx, d.ID)
+		return err
+	}); err != nil || !marked {
+		return err
+	}
+	said := "Kept in " + dr.Name + " to finish seeding; it is removed with its files once seeding is done"
+	if dr.AfterImport != "remove" {
+		said = "Kept in " + dr.Name + " to seed: this Downloader keeps torrents after seeding, so remove it by hand when you like"
+	}
+	m.event(ctx, &d, "download_changed", said)
 	return nil
 }
 
@@ -116,9 +142,15 @@ func (m *Manager) RemoveSaid(ctx context.Context, downloadID int64, c RemoveChoi
 	}
 	// A finished download on a Downloader HolyArrs may change goes too: the
 	// person stops its seeding or clears it, and the Library copy stays.
-	removable := func(state string) bool { return isActive(state) || finishedState(state) }
+	// A failed one goes too, so a job the Downloader or another tool already
+	// dropped does not stay on the list for good (#695). Only HolyArrs' own
+	// record changes then when HolyArrs may not change that Downloader.
+	removable := func(state string) bool { return isActive(state) || finishedState(state) || state == "failed" }
 	if !removable(d.State) {
 		return "", ErrNotActive
+	}
+	if d.State == "failed" && readOnlyFor(dr) {
+		gone = true
 	}
 	kept, later := "", false
 	if finishedState(d.State) && !gone {
@@ -139,10 +171,15 @@ func (m *Manager) RemoveSaid(ctx context.Context, downloadID int64, c RemoveChoi
 	next.State, next.StateReason, next.Speed, next.UpSpeed, next.Seeds, next.Peers, next.ETA = "cleaned", &reason, 0, 0, 0, 0, nil
 	cleanNow := m.now()
 	next.CleanedAt = &cleanNow
+	if d.State == "failed" && d.StateReason != nil && strings.HasPrefix(*d.StateReason, "dangerous files") {
+		// Its Release stays blocked: the dangerous-files check reads this reason.
+		next.StateReason = d.StateReason
+	}
 	search := c.TurnDown && c.SearchAgain
-	var moved []int64
+	var moved, freed []int64
 	rest := map[int64]mediafiles.SlotState{}
 	err = m.Store.Write(ctx, func(tx *sql.Tx) error {
+		moved, freed = nil, nil
 		// Read the state again inside the write so an earlier sync that ended the download wins.
 		var cur string
 		if err := tx.QueryRow("SELECT state FROM downloads WHERE id = ?", d.ID).Scan(&cur); err != nil {
@@ -178,7 +215,24 @@ func (m *Manager) RemoveSaid(ctx context.Context, downloadID int64, c RemoveChoi
 			if err := tx.QueryRow("SELECT state, active_download_id, file_id FROM slots WHERE id = ?", sid).Scan(&state, &active, &file); err != nil {
 				continue
 			}
-			if !active.Valid || active.Int64 != d.ID || (state != string(mediafiles.SlotDownloading) && state != string(mediafiles.SlotStalled)) {
+			if !active.Valid || active.Int64 != d.ID {
+				continue
+			}
+			if state == string(mediafiles.SlotNeedsADecision) {
+				// An import waiting in Review goes with its download (#1070).
+				to, err := releaseDecisionTx(tx, sid, reason, by)
+				if err != nil {
+					return err
+				}
+				rest[sid] = to
+				if search && to != mediafiles.SlotInLibrary {
+					moved = append(moved, sid)
+				} else {
+					freed = append(freed, sid)
+				}
+				continue
+			}
+			if state != string(mediafiles.SlotDownloading) && state != string(mediafiles.SlotStalled) {
 				continue
 			}
 			if err := mediafiles.MoveSlotTx(tx, sid, mediafiles.SlotFailed, reason, by); err != nil {
@@ -220,9 +274,16 @@ func (m *Manager) RemoveSaid(ctx context.Context, downloadID int64, c RemoveChoi
 	if !gone && !later {
 		note = m.removeFromClient(ctx, dr, d.ID, &next, c.DeleteFiles)
 	}
+	for _, sid := range freed {
+		m.publish("slot", map[string]any{"id": sid, "state": rest[sid], "reason": reason})
+	}
 	for _, sid := range moved {
 		if search {
-			m.publish("slot", map[string]any{"id": sid, "state": mediafiles.SlotFailed, "reason": reason})
+			st, ok := rest[sid]
+			if !ok {
+				st = mediafiles.SlotFailed
+			}
+			m.publish("slot", map[string]any{"id": sid, "state": st, "reason": reason})
 			if m.OnFailed != nil {
 				m.OnFailed(ctx, sid)
 			}
@@ -575,7 +636,9 @@ func (m *Manager) retryRemovals(ctx context.Context) {
 		external       string
 		pending        int64
 	}
-	rows, err := m.Store.Read().QueryContext(ctx, "SELECT id, downloader_id, external_id, removal_pending FROM downloads WHERE removal_pending IS NOT NULL ORDER BY id")
+	// A torrent marked to go after seeding is Remove after seeding's to remove.
+	rows, err := m.Store.Read().QueryContext(ctx, "SELECT id, downloader_id, external_id, removal_pending FROM downloads WHERE removal_pending IS NOT NULL AND removal_pending != ? ORDER BY id",
+		removalAfterSeeding)
 	if err != nil {
 		return
 	}

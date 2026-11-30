@@ -122,6 +122,9 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 	defer cleanup()
 	cands = append(cands, unpacked...)
 	t := Target{LibraryPath: lf.Path, FolderName: folder, TitleID: ti.ID, TitleName: ti.Name, Aliases: OtherNames(ti), Year: year, SlotIDs: d.SlotIDs, IDs: ti.SourceIDs, Naming: &ns, Edition: ver.Edition}
+	if d.ReleaseID != nil {
+		_ = db.QueryRowContext(ctx, "SELECT name FROM releases WHERE id = ?", *d.ReleaseID).Scan(&t.ReleaseName)
+	}
 	plan := append(Plan(cands, t), bad...)
 	if unpackWhy != "" {
 		plan = append(plan, unpackStep(root, unpackWhy))

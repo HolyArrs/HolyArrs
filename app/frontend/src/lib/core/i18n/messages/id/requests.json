@@ -612,5 +612,11 @@
 	"requests.addAll.summaryClean": "Ditambahkan: {added}",
 	"requests.addAll.intro": "Setiap film ditambahkan ke Pustakamu dengan folder dan aturan pilih di bawah serta bawaan yang kamu simpan. Film yang sudah ada di Pustaka tetap tampil di daftar, tetapi tidak ditambahkan lagi.",
 	"requests.ask.alsoAsk": "Minta juga {name}",
-	"requests.add.handsOff": "Mode lepas tangan aktif: tidak perlu folder pustaka. Dikirim ke pengunduh dan file tetap di sana."
+	"requests.add.handsOff": "Mode lepas tangan aktif: tidak perlu folder pustaka. Dikirim ke pengunduh dan file tetap di sana.",
+	"requests.addShow.pickSeasons": "Pilih musim",
+	"requests.addShow.pickSeasonsHelp": "Hanya musim yang kamu nyalakan yang terus diperbarui.",
+	"requests.addShow.selectAll": "Pilih semua",
+	"requests.addShow.clearAll": "Hapus semua",
+	"requests.addShow.asked": "Diminta",
+	"requests.addShow.pickOne": "Pilih satu musim"
 }
