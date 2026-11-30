@@ -210,7 +210,7 @@ func (r *run) title(it Item) (string, string) {
 			r.here, d = other, seasonsNote(d, other, res == ResAdopt)
 		}
 		if fk != nil {
-			d += r.fourKDryWords(fk)
+			d += r.fourKDryWords(t.Kind, fk)
 		}
 		return res, d
 	}
@@ -768,7 +768,8 @@ const fourKOnlyKept = "; Keep up to date on for its 4K copy only"
 // change back with the title. It returns what to add to the line, and
 // whether it kept the title up to date for its 4K copy alone.
 func (r *run) keepForFourK(id int64, t *TitlePlan, fk *FourKPlan, other string) (string, bool) {
-	if fk == nil || !fk.KeepUpToDate || other != "" {
+	// A show's episodes keep the 1080p app's choices.
+	if fk == nil || !fk.KeepUpToDate || other != "" || t.Kind != "movie" {
 		return "", false
 	}
 	// The 4K Version as saved: a look-only Library folder keeps it switched off.
