@@ -530,7 +530,7 @@
 	</div>
 {:else if error && entries.length === 0}
 	<LoadError hasData={false} message={t('discover.calendar.calendarCouldNotBe')} onretry={load} />
-{:else if libraryEmpty}
+{:else if libraryEmpty && entries.length === 0}
 	<EmptyState icon="calendar" title={t('discover.calendar.nothingComingUp')} text={t('discover.calendar.datesForYourMovies')} action={{ label: t('discover.calendar.addMedia'), href: to('/search'), icon: 'search' }} />
 {:else}
 	{#if error}<LoadError hasData message={t('discover.calendar.calendarCouldNotBe')} onretry={load} />{/if}

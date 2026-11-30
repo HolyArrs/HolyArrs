@@ -2,6 +2,9 @@ package discover
 
 import (
 	"context"
+	"database/sql"
+	"strconv"
+	"strings"
 	"sync"
 	"time"
 
@@ -50,30 +53,60 @@ func (c *waitingShows) get(ctx context.Context, src func(string) (metadata.ShowP
 	return s, true
 }
 
-// waitingEpisodes are the episodes in [from, to) of the shows the viewer
-// follows that are not in the Library yet (the follow waits for the show to
-// be added). They have no title or item id; the show's TMDB id names them.
-func (h *Handlers) waitingEpisodes(ctx context.Context, from, to time.Time) []calendarRow {
+// waitingShowCap is how many waiting shows the calendar reads at most; the
+// viewer's own come first.
+const waitingShowCap = 30
+
+// waitingEpisodes are the episodes in [from, to) of shows people follow that
+// are not in the Library yet (the follow waits for the show to be added),
+// with who follows each, like Library rows. They have no title or item id;
+// the show's TMDB id names them. kidMax hides shows above a Kid's limit.
+func (h *Handlers) waitingEpisodes(ctx context.Context, from, to time.Time, kidMax string) []calendarRow {
 	if h.ShowSource == nil {
 		return nil
 	}
-	rows, err := h.Store.Read().QueryContext(ctx, `SELECT tmdb_id FROM tmdb_follows WHERE user_id = ? AND kind = 'show' ORDER BY created_at LIMIT 30`, viewer(ctx))
+	me := viewer(ctx)
+	rows, err := h.Store.Read().QueryContext(ctx, `SELECT f.tmdb_id, u.id, u.name, (SELECT etag FROM user_avatars WHERE user_id = u.id)
+		FROM tmdb_follows f JOIN users u ON u.id = f.user_id
+		WHERE f.kind = 'show' AND u.state != 'disabled'
+		AND NOT EXISTS (SELECT 1 FROM titles t WHERE t.kind = 'show' AND t.state != 'removed' AND json_extract(t.source_ids, '$.tmdb') = f.tmdb_id)
+		ORDER BY (u.id != ?), f.created_at, u.id`, me)
 	if err != nil {
 		return nil
 	}
 	var ids []string
+	who := map[string][]calendarFollower{}
 	for rows.Next() {
 		var id string
-		if rows.Scan(&id) == nil {
+		var uid int64
+		var name string
+		var etag sql.NullString
+		if rows.Scan(&id, &uid, &name, &etag) != nil {
+			continue
+		}
+		if _, seen := who[id]; !seen {
+			if len(ids) == waitingShowCap {
+				continue
+			}
 			ids = append(ids, id)
 		}
+		f := calendarFollower{ID: uid, Name: strings.TrimSpace(name), Me: uid == me}
+		if etag.Valid && etag.String != "" {
+			u := "/api/v1/users/" + strconv.FormatInt(uid, 10) + "/avatar?v=" + etag.String
+			f.Avatar = &u
+		}
+		who[id] = append(who[id], f)
 	}
 	_ = rows.Close()
 	var out []calendarRow
 	for _, id := range ids {
 		s, ok := h.waiting.get(ctx, h.ShowSource, id)
-		if !ok {
+		if !ok || (kidMax != "" && !metadata.RatingAllows(kidMax, "show", s.Rating)) {
 			continue
+		}
+		mine := false
+		for _, f := range who[id] {
+			mine = mine || f.Me
 		}
 		year := s.Year
 		for _, ep := range s.Episodes {
@@ -108,7 +141,7 @@ func (h *Handlers) waitingEpisodes(ctx context.Context, from, to time.Time) []ca
 			if !e.Date.Before(to) || !end.After(from) {
 				continue
 			}
-			out = append(out, calendarRow{CalendarEntry: e, Following: true})
+			out = append(out, calendarRow{CalendarEntry: e, Following: mine, Followers: who[id]})
 		}
 	}
 	return out
