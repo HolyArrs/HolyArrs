@@ -459,6 +459,7 @@
 	"discover.titlePage.movie": "Film",
 	"discover.titlePage.winsCount": "Výhier: {n}",
 	"discover.titlePage.alreadyInLibrary": "{name} je už vo vašej Knižnici",
+	"discover.titlePage.alreadyOnServer": "{name} už je na {server}",
 	"discover.titleLibrary.couldntUpdateSeason": "Sériu sa nepodarilo aktualizovať",
 	"discover.titleLibrary.couldntUpdateEpisode": "Epizódu sa nepodarilo aktualizovať",
 	"discover.titleLibrary.couldntStartSearch": "Vyhľadávanie sa nepodarilo spustiť",

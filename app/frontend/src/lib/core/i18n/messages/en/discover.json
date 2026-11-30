@@ -459,6 +459,7 @@
 	"discover.titlePage.movie": "Movie",
 	"discover.titlePage.winsCount": "{n} wins",
 	"discover.titlePage.alreadyInLibrary": "{name} is already in your Library",
+	"discover.titlePage.alreadyOnServer": "{name} is already on {server}",
 	"discover.titleLibrary.couldntUpdateSeason": "Couldn't update season",
 	"discover.titleLibrary.couldntUpdateEpisode": "Couldn't update episode",
 	"discover.titleLibrary.couldntStartSearch": "Couldn't start search",

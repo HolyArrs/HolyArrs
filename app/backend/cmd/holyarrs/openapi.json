@@ -2456,6 +2456,16 @@
             "description": "Days files stay in the holding folder; 0 keeps them.",
             "type": "integer"
           },
+          "id_files": {
+            "description": "ID files written into each show and movie folder so a media server matches it by id: off, plex (a show's .plexmatch), nfo (tvshow.nfo, movie.nfo) or both.",
+            "enum": [
+              "off",
+              "plex",
+              "nfo",
+              "both"
+            ],
+            "type": "string"
+          },
           "min_free_mb": {
             "description": "Free space an import must leave on the disk.",
             "minimum": 100,
@@ -20620,7 +20630,7 @@
     },
     "/api/v1/media-servers/{id}/libraries": {
       "get": {
-        "description": "The movie, TV and music libraries on the server, each with its folders and whether the owner turned it on.",
+        "description": "The movie, TV and music libraries on the server, each with its folders, whether the owner turned it on and whether its titles count as owned, plus what the last owned read found.",
         "operationId": "listMediaServerLibraries",
         "parameters": [
           {
@@ -20652,6 +20662,9 @@
                           "on": {
                             "type": "boolean"
                           },
+                          "owned": {
+                            "type": "boolean"
+                          },
                           "paths": {
                             "items": {
                               "type": "string"
@@ -20665,6 +20678,21 @@
                         "type": "object"
                       },
                       "type": "array"
+                    },
+                    "owned": {
+                      "properties": {
+                        "movies": {
+                          "type": "integer"
+                        },
+                        "read_at": {
+                          "format": "date-time",
+                          "type": "string"
+                        },
+                        "shows": {
+                          "type": "integer"
+                        }
+                      },
+                      "type": "object"
                     }
                   },
                   "type": "object"
@@ -20739,6 +20767,69 @@
           }
         },
         "summary": "Pick a media server's libraries",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "settings",
+        "x-holyarrs-scope": "write"
+      }
+    },
+    "/api/v1/media-servers/{id}/owned": {
+      "put": {
+        "description": "Saves which of the server's movie and TV libraries count as owned and reads them now, in the background. Every title in them then shows as had (owned_on) on Explore, title pages and search, and a plain ask for it is refused, though HolyArrs holds no file. Plex, Jellyfin and Emby only; an empty list stops counting the server's titles at once.",
+        "operationId": "pickMediaServerOwnedLibraries",
+        "parameters": [
+          {
+            "description": "The record id.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "keys": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "keys": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    "reading": {
+                      "type": "boolean"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Pick a media server's owned libraries",
         "x-holyarrs-part": "core",
         "x-holyarrs-permission": "settings",
         "x-holyarrs-scope": "write"
@@ -35863,7 +35954,7 @@
     },
     "/api/v1/users/new-people": {
       "put": {
-        "description": "Owner only. The request permissions every new member starts with: people who sign in with Plex, Jellyfin, Emby, single sign-on or a trusted proxy, people imported from a media server, and invites that pick none. Kids stay ask-only. Only ask, auto_approve and auto_approve_four_k are accepted.",
+        "description": "Owner only. The request permissions every new member starts with: people who sign in with Plex, Jellyfin, Emby, single sign-on or a trusted proxy, people imported from a media server, and invites that pick none. Kids stay ask-only. Only ask, ask_four_k, auto_approve and auto_approve_four_k are accepted; auto_approve_four_k needs auto_approve and ask_four_k.",
         "operationId": "setNewPeoplePerms",
         "requestBody": {
           "content": {

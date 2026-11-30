@@ -5,7 +5,9 @@
 	import Button from '#lib/ui/Button.svelte';
 	import { MetadataNotice } from '#lib/metadata/index.ts';
 	import { needsFolder, secondVersion, builtInDefaults, startChoices, savedDefaults, saveSearchChoice } from '../mediafiles/index.ts';
-	import { detailsSources, episodeOrders, seasonChoices } from '../shows/index.ts';
+	import { detailsSources, episodeOrders, seasonChoices, seasonName, seasonWords } from '../shows/index.ts';
+	import { seasonRows, selectAll } from './season-list.ts';
+	import { askInfo, wantDetails } from './details.svelte.ts';
 	import type { ShowSettings } from '../shows/index.ts';
 	import type { TitleDefaults } from '../mediafiles/index.ts';
 	import { to } from '../core/paths.ts';
@@ -53,6 +55,8 @@
 	let moreLabel = $state('4K');
 	let moreRules = $state(0);
 	let moreFolder = $state(0);
+	// Pick seasons: the seasons ticked one by one (#994).
+	let chosen = $state<number[]>([]);
 	let adding = $state(false);
 	let error = $state('');
 	// The saved defaults once they are in; the sheet shows a placeholder until then.
@@ -67,6 +71,16 @@
 	const showFolders = $derived(folders.filter((f) => f.kind === 'show'));
 	// Hands-off mode needs no Library folder: the show only goes to the Downloader.
 	const noFolder = $derived(needsFolder(showFolders.length, session.s.handsOff));
+	const rows = $derived(seasonRows(picked?.seasons, picked?.ask?.seasons, !!picked?.ask && picked.ask.state !== 'turned_down'));
+	// Episode counts per season, from the show's details (read once, when the list opens).
+	const tmdb = $derived(picked?.ids.tmdb ?? '');
+	const info = $derived(tmdb ? askInfo({ kind: 'show', tmdb_id: tmdb }) : null);
+	$effect(() => {
+		if (seasons === 'pick' && tmdb) wantDetails({ kind: 'show', tmdb_id: tmdb });
+	});
+	const openRows = $derived(selectAll(rows));
+	const allOn = $derived(openRows.length > 0 && openRows.every((n) => chosen.includes(n)));
+	const choices = $derived([...seasonChoices.slice(0, 3), ['pick', t('requests.addShow.pickSeasons'), t('requests.addShow.pickSeasonsHelp')], ...seasonChoices.slice(3)] as [string, string, string][]);
 	const showRules = $derived(rules.filter((r) => !r.kinds.length || r.kinds.includes('show')));
 
 	/** Shows the dialog for one looked-up show. */
@@ -91,6 +105,7 @@
 		order = defaults?.episode_order ?? 'aired';
 		source = s.source || defaults?.details_source || 'tmdb';
 		more = false;
+		chosen = [];
 		const sv = secondVersion(showRules, showFolders, folderId);
 		moreLabel = sv.label;
 		moreRules = sv.pick_rules_id;
@@ -118,11 +133,16 @@
 		return '';
 	}
 
+	function toggle(n: number, on: boolean) {
+		chosen = on ? [...chosen, n].sort((a, b) => a - b) : chosen.filter((x) => x !== n);
+	}
+
 	async function add(e: SubmitEvent) {
 		e.preventDefault();
 		if (!picked) return;
 		adding = true;
 		error = '';
+		const pick = seasons === 'pick';
 		try {
 			const r = await api.post<{ title: TitleView }>('/shows', {
 				id: idOf(picked),
@@ -131,7 +151,7 @@
 				pick_rules_id: rulesId,
 				keep_up_to_date: keep,
 				search_on_add: searchOnAdd,
-				seasons,
+				...(pick ? { season_numbers: chosen } : { seasons }),
 				new_seasons: seasons === 'future' ? 'all' : newSeasons,
 				episode_order: order,
 				details_source: source,
@@ -184,10 +204,26 @@
 				<div class="field">
 					<label for="show-seasons">{t('requests.addShow.seasons')}</label>
 					<select id="show-seasons" class="input" bind:value={seasons}>
-						{#each seasonChoices as [v, l] (v)}<option value={v}>{l}</option>{/each}
+						{#each choices as [v, l] (v)}{#if v !== 'pick' || rows.length}<option value={v}>{l}</option>{/if}{/each}
 					</select>
-					<span class="hint">{seasonChoices.find(([v]) => v === seasons)?.[2]}</span>
+					<span class="hint">{choices.find(([v]) => v === seasons)?.[2]}</span>
 				</div>
+				{#if seasons === 'pick'}
+					<fieldset class="seasons" data-testid="add-seasons">
+						<legend class="sr-only">{t('requests.addShow.pickSeasons')}</legend>
+						{#if openRows.length > 1}<button type="button" class="all" onclick={() => (chosen = allOn ? [] : openRows)}>{allOn ? t('requests.addShow.clearAll') : t('requests.addShow.selectAll')}</button>{/if}
+						{#each rows as row (row.number)}
+							{@const on = chosen.includes(row.number)}
+							{@const n = info?.seasons.find((x) => x.number === row.number)?.episode_count ?? 0}
+							<label class="row" class:on class:have={row.asked}>
+								<span class="nm">{seasonName(row.number)}</span>
+								{#if n}<span class="xs muted">{t(n === 1 ? 'requests.parts.episodes.one' : 'requests.parts.episodes.other', { n })}</span>{/if}
+								{#if row.asked}<span class="xs muted">{t('requests.addShow.asked')}</span>{/if}
+								<span class="switch"><input type="checkbox" role="switch" checked={on} disabled={row.asked} onchange={(e) => toggle(row.number, e.currentTarget.checked)} aria-label={seasonName(row.number)} /><span class="sw"></span></span>
+							</label>
+						{/each}
+					</fieldset>
+				{/if}
 				<div class="field">
 					<label for="show-new">{t('requests.addShow.newSeasons')}</label>
 					<select id="show-new" class="input" bind:value={newSeasons} disabled={seasons === 'future'}>
@@ -255,7 +291,7 @@
 	{/if}
 	{#snippet footer()}
 				<Button variant="plain" onclick={() => (sheetOpen = false)}>{t('requests.add.cancel')}</Button>
-				<Button variant="primary" type="submit" form="add-show-title" disabled={noFolder || !ready} busy={adding}>{t('requests.add.submit')}</Button>
+				<Button variant="primary" type="submit" form="add-show-title" disabled={noFolder || !ready || (seasons === 'pick' && chosen.length === 0)} busy={adding}>{seasons !== 'pick' ? t('requests.add.submit') : chosen.length ? t('requests.add.title', { name: seasonWords(chosen) }) : t('requests.addShow.pickOne')}</Button>
 	{/snippet}
 </Sheet>
 
@@ -278,4 +314,10 @@
 		margin-top: var(--s-3);
 	}
 	.form-sk { display: flex; flex-direction: column; gap: 8px; }
+	.seasons { display: flex; flex-direction: column; gap: var(--s-2); margin: 0 0 var(--s-3); padding: 0; border: 0; max-height: 50vh; overflow-y: auto; }
+	.all { align-self: flex-end; min-height: 32px; padding: 0 var(--s-3); border: 1px solid var(--line-strong); border-radius: var(--r-btn); background: transparent; color: inherit; font: var(--t-callout); cursor: pointer; }
+	.row { display: flex; align-items: center; gap: var(--s-2); min-height: 44px; padding: 0 var(--s-3); border: 1px solid var(--line-strong); border-radius: var(--r-btn); cursor: pointer; }
+	.row.on { border-color: var(--accent); background: var(--accent-soft); }
+	.row.have { cursor: default; opacity: 0.6; }
+	.row .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 </style>

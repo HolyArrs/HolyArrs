@@ -459,6 +459,7 @@
 	"discover.titlePage.movie": "Фільм",
 	"discover.titlePage.winsCount": "Перемог: {n}",
 	"discover.titlePage.alreadyInLibrary": "{name} уже у твоїй бібліотеці",
+	"discover.titlePage.alreadyOnServer": "{name} уже є на {server}",
 	"discover.titleLibrary.couldntUpdateSeason": "Не вдалося оновити сезон",
 	"discover.titleLibrary.couldntUpdateEpisode": "Не вдалося оновити серію",
 	"discover.titleLibrary.couldntStartSearch": "Не вдалося почати пошук",

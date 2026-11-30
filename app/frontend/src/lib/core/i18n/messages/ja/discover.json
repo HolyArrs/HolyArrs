@@ -459,6 +459,7 @@
 	"discover.titlePage.movie": "映画",
 	"discover.titlePage.winsCount": "{n} 件受賞",
 	"discover.titlePage.alreadyInLibrary": "{name} はすでにライブラリにあります",
+	"discover.titlePage.alreadyOnServer": "{name} はすでに {server} にあります",
 	"discover.titleLibrary.couldntUpdateSeason": "シーズンを更新できませんでした",
 	"discover.titleLibrary.couldntUpdateEpisode": "エピソードを更新できませんでした",
 	"discover.titleLibrary.couldntStartSearch": "検索を開始できませんでした",

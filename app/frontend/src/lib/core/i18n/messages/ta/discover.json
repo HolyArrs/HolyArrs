@@ -459,6 +459,7 @@
 	"discover.titlePage.movie": "திரைப்படம்",
 	"discover.titlePage.winsCount": "{n} வெற்றிகள்",
 	"discover.titlePage.alreadyInLibrary": "{name} ஏற்கெனவே உங்கள் நூலகத்தில் உள்ளது",
+	"discover.titlePage.alreadyOnServer": "{name} ஏற்கனவே {server}-இல் உள்ளது",
 	"discover.titleLibrary.couldntUpdateSeason": "பருவத்தைப் புதுப்பிக்க முடியவில்லை",
 	"discover.titleLibrary.couldntUpdateEpisode": "எபிசோடைப் புதுப்பிக்க முடியவில்லை",
 	"discover.titleLibrary.couldntStartSearch": "தேடலைத் தொடங்க முடியவில்லை",

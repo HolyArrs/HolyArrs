@@ -459,6 +459,7 @@
 	"discover.titlePage.movie": "電影",
 	"discover.titlePage.winsCount": "獲獎 {n} 項",
 	"discover.titlePage.alreadyInLibrary": "{name} 已在你的媒體庫中",
+	"discover.titlePage.alreadyOnServer": "{name} 已在 {server} 上",
 	"discover.titleLibrary.couldntUpdateSeason": "無法更新這一季",
 	"discover.titleLibrary.couldntUpdateEpisode": "無法更新這一集",
 	"discover.titleLibrary.couldntStartSearch": "無法開始搜尋",
