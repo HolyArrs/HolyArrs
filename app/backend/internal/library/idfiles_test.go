@@ -73,6 +73,16 @@ func TestIDFilesShow(t *testing.T) {
 	if ok, _ := writeIDFile(p, files[plexmatchName]); ok {
 		t.Fatal("a .plexmatch marked as someone's own was replaced")
 	}
+	// A hand-written one whose episode lines name real files stays.
+	writeFile(t, filepath.Join(dir, "Season 02", "a.mkv"), "x")
+	writeFile(t, p, "TvdbId: 73244\nep: S02E01-E02: Season 02/a.mkv\n")
+	if ok, _ := writeIDFile(p, files[plexmatchName]); ok {
+		t.Fatal("a hand-written .plexmatch naming real files was replaced")
+	}
+	writeFile(t, p, "TvdbId: 73244\nEpisode: S02E01: ../../outside.mkv\nEpisode: S02E02: Season 02/gone.mkv\n")
+	if ok, _ := writeIDFile(p, files[plexmatchName]); !ok {
+		t.Fatal("a .plexmatch naming only missing files was kept")
+	}
 	if got := idFilesFor(mediafiles.Title{Kind: "show", Name: "No ids"}, IDFilesBoth); got != nil {
 		t.Fatalf("a show with no id got %v", got)
 	}

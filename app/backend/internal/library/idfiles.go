@@ -285,7 +285,7 @@ func writeIDFile(p string, body []byte) (bool, error) {
 	switch {
 	case err == nil && bytes.Equal(old, body):
 		return false, nil
-	case err == nil && !mayReplace(filepath.Base(p), old):
+	case err == nil && !mayReplace(p, old):
 		return false, nil
 	case err != nil && !errors.Is(err, os.ErrNotExist):
 		return false, err
@@ -296,13 +296,40 @@ func writeIDFile(p string, body []byte) (bool, error) {
 	return true, files.WriteFileSynced(p, body, 0o666)
 }
 
-// mayReplace says whether HolyArrs may replace the ID file named name that
-// holds old: its own, or a .plexmatch nobody marked as their own.
-func mayReplace(name string, old []byte) bool {
-	if name == plexmatchName {
-		return !bytes.Contains(bytes.ToLower(old), []byte(plexmatchOff))
+// mayReplace says whether HolyArrs may replace the ID file at p that holds
+// old: its own, or a .plexmatch nobody marked as their own whose episode
+// lines are all stale (a hand-written one still naming real files stays).
+func mayReplace(p string, old []byte) bool {
+	if filepath.Base(p) == plexmatchName {
+		return ownIDFile(old) || !bytes.Contains(bytes.ToLower(old), []byte(plexmatchOff)) && !liveEpisodeLine(filepath.Dir(p), old)
 	}
 	return ownIDFile(old)
+}
+
+// liveEpisodeLine says whether a .plexmatch in dir has an "Episode:" (or
+// "ep:") line whose file still exists, like "Episode: S01E01: Season 01/a.mkv".
+func liveEpisodeLine(dir string, b []byte) bool {
+	for _, line := range strings.Split(string(b), "\n") {
+		parts := strings.SplitN(strings.TrimSpace(line), ":", 3)
+		if len(parts) < 3 {
+			continue
+		}
+		if k := strings.ToLower(strings.TrimSpace(parts[0])); k != "episode" && k != "ep" {
+			continue
+		}
+		rel := strings.TrimSpace(parts[2])
+		if rel == "" || filepath.IsAbs(rel) {
+			continue
+		}
+		f := filepath.Join(dir, filepath.FromSlash(rel))
+		if !importer.InsideReal(dir, f) {
+			continue
+		}
+		if fi, err := os.Stat(f); err == nil && fi.Mode().IsRegular() {
+			return true
+		}
+	}
+	return false
 }
 
 // ownIDFile says whether an ID file holds HolyArrs' mark near its start.
