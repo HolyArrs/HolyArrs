@@ -303,7 +303,7 @@ func searchOtherNames(ctx context.Context, c *Client, q Query, items []Item, max
 		for _, n := range q.Aliases {
 			shared, sameYear := q.other.shared(ctx, n)
 			if shared && !sameYear {
-				other[plainName(n)] = true
+				other[searchName(n, q.other.script)] = true
 			}
 			if !sameYear {
 				names = append(names, n)
@@ -361,16 +361,13 @@ func otherNameTexts(title string, aliases []string, max int) []string {
 }
 
 // otherNameTextsScript is otherNameTexts where the names in script (lower
-// case) keep their own Cyrillic letters instead of being left out.
+// case) keep their own letters in any script instead of being left out.
 func otherNameTextsScript(title string, aliases []string, max int, script map[string]bool) []string {
 	own := strings.Fields(plainName(title))
 	var names []string
 	seen := map[string]bool{}
 	for _, a := range aliases {
-		t := plainName(a)
-		if t == "" && script[strings.ToLower(a)] {
-			t = cyrillicName(a)
-		}
+		t := searchName(a, script)
 		if len(strings.ReplaceAll(t, " ", "")) >= minNameLetters && !seen[t] {
 			seen[t] = true
 			names = append(names, t)
@@ -422,43 +419,31 @@ func holdsAll(words, want []string) bool {
 // ("L'Auberge", "d'Amélie").
 var letterApostrophe = regexp.MustCompile("(^|[^\\pL\\pN])(\\pL)['’‘`]")
 
-// cyrillicName is a wanted-language name written in Cyrillic as a word
-// search sends it: lower case, marks gone, words kept apart; empty when it
-// holds a letter of another script or is too long.
-func cyrillicName(name string) string {
-	var b strings.Builder
-	space := true
-	for _, r := range strings.ToLower(name) {
-		switch {
-		case unicode.Is(unicode.Cyrillic, r) || r < unicode.MaxASCII && (unicode.IsLetter(r) || unicode.IsDigit(r)):
-			b.WriteRune(r)
-			space = false
-		case unicode.IsLetter(r):
-			return ""
-		case !space:
-			b.WriteByte(' ')
-			space = true
-		}
+// searchName is plainName, except that a name in script (lower case), a
+// name in a wanted language, keeps letters of its own script: the sites of
+// that language release the title under it, as written.
+func searchName(name string, script map[string]bool) string {
+	if script[strings.ToLower(name)] {
+		return wordName(name, true)
 	}
-	out := strings.TrimSpace(b.String())
-	if len(out) > maxNameLen {
-		return ""
-	}
-	return out
+	return plainName(name)
 }
 
 // plainName is a name as a word search sends it: lower case, accents and
 // marks gone, a one-letter word before an apostrophe kept apart, and empty
 // when it holds a letter outside plain Latin, which most sites cannot search,
 // or is too long to be a name.
-func plainName(name string) string {
+func plainName(name string) string { return wordName(name, false) }
+
+// wordName is plainName; anyScript keeps letters outside plain Latin.
+func wordName(name string, anyScript bool) string {
 	name = letterApostrophe.ReplaceAllString(name, "$1$2 ")
 	clean := releasename.CleanName(strings.NewReplacer("'", "", "’", "", "‘", "", "`", "", "´", "", "＇", "").Replace(name))
 	if len(clean) > maxNameLen {
 		return ""
 	}
 	for _, r := range clean {
-		if r > unicode.MaxASCII {
+		if !anyScript && r > unicode.MaxASCII {
 			return ""
 		}
 	}

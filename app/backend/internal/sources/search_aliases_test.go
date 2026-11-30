@@ -351,15 +351,42 @@ func TestNameSearchesByTitle(t *testing.T) {
 	}
 }
 
-func TestOtherNameTextsKeepsWantedCyrillic(t *testing.T) {
-	aliases := []string{"Полярный", "Поляр Ный", "日本語の名前", "Polyarnyy"}
-	script := map[string]bool{"полярный": true, "日本語の名前": true}
-	got := otherNameTextsScript("The Territory", aliases, 5, script)
-	want := []string{"полярный", "polyarnyy"}
-	if len(got) != len(want) || got[0] != want[0] || got[1] != want[1] {
-		t.Fatalf("got %q, want %q", got, want)
+func TestOtherNameTextsKeepsWantedNamesInTheirScript(t *testing.T) {
+	cases := []struct {
+		name    string
+		aliases []string
+		wanted  []string
+		want    []string
+	}{
+		{"ru wanted kept (#1066)", []string{"Полярный", "Polyarnyy"}, []string{"Полярный"}, []string{"полярный", "polyarnyy"}},
+		{"punctuation and case", []string{"Брат-2: Возвращение!"}, []string{"Брат-2: Возвращение!"}, []string{"брат 2 возвращение"}},
+		{"ja wanted kept", []string{"進撃の巨人"}, []string{"進撃の巨人"}, []string{"進撃の巨人"}},
+		{"el accents folded", []string{"Το Νησί"}, []string{"Το Νησί"}, []string{"το νησι"}},
+		{"he wanted kept", []string{"פאודה"}, []string{"פאודה"}, []string{"פאודה"}},
+		{"unwanted Cyrillic alias still left out", []string{"Полярный", "Polyarnyy"}, nil, []string{"polyarnyy"}},
+		{"too short", []string{"Я"}, []string{"Я"}, nil},
+		{"empty and marks only", []string{"", "!!!"}, []string{"", "!!!"}, nil},
 	}
-	if got := otherNameTexts("The Territory", []string{"Полярный"}, 5); len(got) != 0 {
-		t.Fatalf("a name not wanted must stay left out, got %q", got)
+	for _, c := range cases {
+		script := map[string]bool{}
+		for _, w := range c.wanted {
+			script[strings.ToLower(w)] = true
+		}
+		got := otherNameTextsScript("The Territory", c.aliases, maxNameSearches, script)
+		if strings.Join(got, "|") != strings.Join(c.want, "|") {
+			t.Errorf("%s: got %q, want %q", c.name, got, c.want)
+		}
+	}
+}
+
+func TestWithWantedMarksScript(t *testing.T) {
+	var q Query
+	withWanted(&q, []string{"Полярный"})
+	if !q.other.script["полярный"] || q.other.wanted != 1 {
+		t.Fatalf("withWanted did not mark the name: %+v", q.other)
+	}
+	withWanted(&q, nil)
+	if !q.other.script["полярный"] {
+		t.Fatal("an empty wanted list must not clear the marks")
 	}
 }
