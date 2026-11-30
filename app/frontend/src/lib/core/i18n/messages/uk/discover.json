@@ -802,7 +802,6 @@
 	"discover.calendar.searchMissing": "Шукати відсутні: {n}",
 	"discover.calendar.searchingMissing": "Пошук відсутніх: {n}",
 	"discover.titleOwned.checkReleases": "Перевірити релізи",
-	"discover.titlePage.checkShowWhy": "Перевірка релізів доступна лише для фільмів. Релізи серіалу шукаються за сезоном і серією: додайте його до бібліотеки та відкрийте вкладку «Релізи»",
 	"discover.titleOwned.downloaded": "Завантажено",
 	"discover.titleLibrary.leftInDownloader": "Файли лишаються в завантажувачі.",
 	"discover.titleLibrary.leftInDownloaderShort": "Завантажено · лишилося в завантажувачі",

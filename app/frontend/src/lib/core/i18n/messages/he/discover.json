@@ -802,7 +802,6 @@
 	"discover.calendar.searchMissing": "חפש {n} חסרים",
 	"discover.calendar.searchingMissing": "מחפש {n} חסרים",
 	"discover.titleOwned.checkReleases": "בדיקת גרסאות",
-	"discover.titlePage.checkShowWhy": "בדיקת מהדורות זמינה לסרטים בלבד. מהדורות של סדרה נמצאות לפי עונה ופרק, לכן הוסיפו אותה לספרייה ובדקו בלשונית מהדורות",
 	"discover.titleOwned.downloaded": "הורד",
 	"discover.titleLibrary.leftInDownloader": "הקבצים נשארים במוריד.",
 	"discover.titleLibrary.leftInDownloaderShort": "הורד · נשאר במוריד",

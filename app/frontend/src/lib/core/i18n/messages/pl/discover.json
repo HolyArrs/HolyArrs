@@ -802,7 +802,6 @@
 	"discover.calendar.searchMissing": "Szukaj {n} brakujących",
 	"discover.calendar.searchingMissing": "Szukanie {n} brakujących",
 	"discover.titleOwned.checkReleases": "Sprawdź wydania",
-	"discover.titlePage.checkShowWhy": "Sprawdzanie wydań działa tylko dla filmów. Wydania serialu wyszukuje się według sezonu i odcinka, więc dodaj go do biblioteki i sprawdź kartę Wydania",
 	"discover.titleOwned.downloaded": "Pobrano",
 	"discover.titleLibrary.leftInDownloader": "Pliki zostają w Downloaderze.",
 	"discover.titleLibrary.leftInDownloaderShort": "Pobrano · zostawiono w Downloaderze",

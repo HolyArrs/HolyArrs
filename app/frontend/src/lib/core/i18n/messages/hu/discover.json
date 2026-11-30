@@ -802,7 +802,6 @@
 	"discover.calendar.searchMissing": "{n} hiányzó keresése",
 	"discover.calendar.searchingMissing": "{n} hiányzó keresése folyamatban",
 	"discover.titleOwned.checkReleases": "Kiadások ellenőrzése",
-	"discover.titlePage.checkShowWhy": "A kiadások ellenőrzése csak filmekhez van. A sorozatok kiadásai évadonként és epizódonként találhatók, ezért add hozzá a könyvtárhoz, és nézd meg a Kiadások lapot",
 	"discover.titleOwned.downloaded": "Letöltve",
 	"discover.titleLibrary.leftInDownloader": "A fájlok a letöltőben maradnak.",
 	"discover.titleLibrary.leftInDownloaderShort": "Letöltve · a letöltőben maradt",

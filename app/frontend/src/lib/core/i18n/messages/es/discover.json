@@ -802,7 +802,6 @@
 	"discover.calendar.searchMissing": "Buscar {n} que faltan",
 	"discover.calendar.searchingMissing": "Buscando {n} que faltan",
 	"discover.titleOwned.checkReleases": "Ver lanzamientos",
-	"discover.titlePage.checkShowWhy": "Comprobar lanzamientos es solo para películas. Los lanzamientos de una serie se buscan por temporada y episodio: añádela a la biblioteca y mira la pestaña Lanzamientos",
 	"discover.titleOwned.downloaded": "Descargado",
 	"discover.titleLibrary.leftInDownloader": "Los archivos se quedan en el gestor de descargas.",
 	"discover.titleLibrary.leftInDownloaderShort": "Descargado · en el gestor de descargas",

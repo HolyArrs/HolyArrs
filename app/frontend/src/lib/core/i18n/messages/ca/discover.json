@@ -802,7 +802,6 @@
 	"discover.calendar.searchMissing": "Cerca {n} que falten",
 	"discover.calendar.searchingMissing": "Cercant {n} que falten",
 	"discover.titleOwned.checkReleases": "Comprova les versions",
-	"discover.titlePage.checkShowWhy": "Comprovar llançaments és només per a pel·lícules. Els llançaments d'una sèrie es troben per temporada i episodi: afegeix-la a la biblioteca i mira la pestanya Llançaments",
 	"discover.titleOwned.downloaded": "Baixat",
 	"discover.titleLibrary.leftInDownloader": "Els fitxers es queden al gestor de baixades.",
 	"discover.titleLibrary.leftInDownloaderShort": "Baixat · deixat al gestor de baixades",

@@ -802,7 +802,6 @@
 	"discover.calendar.searchMissing": "جستجوی {n} مورد گمشده",
 	"discover.calendar.searchingMissing": "در حال جستجوی {n} مورد گمشده",
 	"discover.titleOwned.checkReleases": "بررسی نسخه‌ها",
-	"discover.titlePage.checkShowWhy": "بررسی نسخه‌ها فقط برای فیلم‌هاست. نسخه‌های یک سریال بر اساس فصل و قسمت پیدا می‌شوند، پس آن را به کتابخانه اضافه کنید و از زبانه نسخه‌ها بررسی کنید",
 	"discover.titleOwned.downloaded": "دانلود شد",
 	"discover.titleLibrary.leftInDownloader": "فایل‌ها در دانلودر می‌مانند.",
 	"discover.titleLibrary.leftInDownloaderShort": "دانلود شد · در دانلودر ماند",

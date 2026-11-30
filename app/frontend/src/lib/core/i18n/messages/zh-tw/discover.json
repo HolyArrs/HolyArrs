@@ -802,7 +802,6 @@
 	"discover.calendar.searchMissing": "搜尋 {n} 個缺少項目",
 	"discover.calendar.searchingMissing": "正在搜尋 {n} 個缺少項目",
 	"discover.titleOwned.checkReleases": "查看發行",
-	"discover.titlePage.checkShowWhy": "檢查發行版僅適用於電影。影集的發行版依季與集尋找，請先加入媒體庫，再到其「發行版」分頁查看",
 	"discover.titleOwned.downloaded": "已下載",
 	"discover.titleLibrary.leftInDownloader": "檔案留在下載器中。",
 	"discover.titleLibrary.leftInDownloaderShort": "已下載 · 留在下載器中",

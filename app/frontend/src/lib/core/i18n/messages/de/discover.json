@@ -802,7 +802,6 @@
 	"discover.calendar.searchMissing": "{n} fehlende suchen",
 	"discover.calendar.searchingMissing": "Suche nach {n} fehlenden",
 	"discover.titleOwned.checkReleases": "Releases prüfen",
-	"discover.titlePage.checkShowWhy": "Releases prüfen gibt es nur für Filme. Die Releases einer Serie werden pro Staffel und Folge gefunden: Füge sie zur Bibliothek hinzu und prüfe den Tab Releases",
 	"discover.titleOwned.downloaded": "Heruntergeladen",
 	"discover.titleLibrary.leftInDownloader": "Die Dateien bleiben im Downloader.",
 	"discover.titleLibrary.leftInDownloaderShort": "Heruntergeladen · liegt im Downloader",

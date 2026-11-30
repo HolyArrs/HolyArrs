@@ -802,7 +802,6 @@
 	"discover.calendar.searchMissing": "Sök efter {n} saknade",
 	"discover.calendar.searchingMissing": "Söker efter {n} saknade",
 	"discover.titleOwned.checkReleases": "Kolla utgåvor",
-	"discover.titlePage.checkShowWhy": "Kolla utgåvor gäller bara filmer. En series utgåvor hittas per säsong och avsnitt, så lägg till den i biblioteket och kolla fliken Utgåvor",
 	"discover.titleOwned.downloaded": "Nedladdad",
 	"discover.titleLibrary.leftInDownloader": "Filerna stannar i nedladdaren.",
 	"discover.titleLibrary.leftInDownloaderShort": "Nedladdad · ligger kvar i nedladdaren",

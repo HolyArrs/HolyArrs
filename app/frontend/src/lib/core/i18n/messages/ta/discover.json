@@ -802,7 +802,6 @@
 	"discover.calendar.searchMissing": "காணாத {n} ஐத் தேடு",
 	"discover.calendar.searchingMissing": "காணாத {n} தேடப்படுகிறது",
 	"discover.titleOwned.checkReleases": "வெளியீடுகளைப் பார்",
-	"discover.titlePage.checkShowWhy": "வெளியீடுகளைச் சரிபார்த்தல் திரைப்படங்களுக்கு மட்டும். தொடரின் வெளியீடுகள் சீசன், எபிசோட் வாரியாகக் கிடைக்கும்; எனவே அதை நூலகத்தில் சேர்த்து வெளியீடுகள் தாவலைப் பாருங்கள்",
 	"discover.titleOwned.downloaded": "பதிவிறக்கப்பட்டது",
 	"discover.titleLibrary.leftInDownloader": "கோப்புகள் பதிவிறக்கியிலேயே இருக்கும்.",
 	"discover.titleLibrary.leftInDownloaderShort": "பதிவிறக்கப்பட்டது · பதிவிறக்கியில் விடப்பட்டது",
