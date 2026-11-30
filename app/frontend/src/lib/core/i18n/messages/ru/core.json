@@ -156,5 +156,7 @@
 	"core.plain.deleted": "удалён",
 	"core.plain.deletedName": "{name} (удалён)",
 	"core.api.handsOffFiles": "Режим «без вмешательства» включён, поэтому HolyArrs не трогает загруженные файлы. Выключите его в Настройках, чтобы импортировать, переименовывать, перемещать или сканировать файлы.",
-	"core.api.handsOffSubtitles": "Режим «без вмешательства» включён, поэтому HolyArrs никогда не открывает загруженные файлы. Выключите его в Настройках, чтобы пользоваться субтитрами."
+	"core.api.handsOffSubtitles": "Режим «без вмешательства» включён, поэтому HolyArrs никогда не открывает загруженные файлы. Выключите его в Настройках, чтобы пользоваться субтитрами.",
+	"core.settings.games.label": "Games",
+	"core.settings.games.about": "Game lookups, the Games folder and how Releases are picked"
 }

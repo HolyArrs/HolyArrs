@@ -10,6 +10,7 @@ Cache-Control
 Cf-Mitigated
 Clear-Site-Data
 Click
+Client-ID
 Content-Disposition
 Content-Encoding
 Content-Length

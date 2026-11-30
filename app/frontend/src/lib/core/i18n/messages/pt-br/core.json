@@ -156,5 +156,7 @@
 	"core.plain.deleted": "excluído",
 	"core.plain.deletedName": "{name} (excluído)",
 	"core.api.handsOffFiles": "O modo sem intervenção está ativado, então o HolyArrs não mexe nos arquivos baixados. Desative-o em Configurações para importar, renomear, mover ou verificar arquivos.",
-	"core.api.handsOffSubtitles": "O modo sem intervenção está ativado, então o HolyArrs nunca abre os arquivos baixados. Desative-o em Configurações para usar legendas."
+	"core.api.handsOffSubtitles": "O modo sem intervenção está ativado, então o HolyArrs nunca abre os arquivos baixados. Desative-o em Configurações para usar legendas.",
+	"core.settings.games.label": "Games",
+	"core.settings.games.about": "Game lookups, the Games folder and how Releases are picked"
 }

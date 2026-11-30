@@ -576,5 +576,6 @@
 	"mediafiles.releaseSheet.checkHint": "Se hva Kildene dine har før du legger den til. Ingenting legges til før du velger en.",
 	"mediafiles.delete.handsOffKept": "Hands-off-modus er på, så filene blir i nedlasteren.",
 	"mediafiles.releaseSheet.openPage": "Åpne siden for {name} på {source}",
-	"mediafiles.byHand.moved": "Flyttet til Biblioteket"
+	"mediafiles.byHand.moved": "Flyttet til Biblioteket",
+	"mediafiles.parts.stopsGames": "game lookups, searches, and placing finished games"
 }

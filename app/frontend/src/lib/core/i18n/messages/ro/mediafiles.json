@@ -576,5 +576,6 @@
 	"mediafiles.releaseSheet.checkHint": "Vezi ce au Sursele tale înainte să-l adaugi. Nimic nu se adaugă până nu alegi una.",
 	"mediafiles.delete.handsOffKept": "Modul fără intervenție este activ, deci fișierele rămân în programul de descărcare.",
 	"mediafiles.releaseSheet.openPage": "Deschide pagina pentru {name} pe {source}",
-	"mediafiles.byHand.moved": "Mutat în Bibliotecă"
+	"mediafiles.byHand.moved": "Mutat în Bibliotecă",
+	"mediafiles.parts.stopsGames": "game lookups, searches, and placing finished games"
 }

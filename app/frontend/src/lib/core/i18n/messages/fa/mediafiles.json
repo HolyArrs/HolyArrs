@@ -576,5 +576,6 @@
 	"mediafiles.releaseSheet.checkHint": "پیش از افزودن ببینید منابع شما چه دارند. تا یکی را انتخاب نکنید چیزی افزوده نمی‌شود.",
 	"mediafiles.delete.handsOffKept": "حالت بدون دخالت روشن است، پس فایل‌ها در دانلودر می‌مانند.",
 	"mediafiles.releaseSheet.openPage": "باز کردن صفحه {name} در {source}",
-	"mediafiles.byHand.moved": "به کتابخانه منتقل شد"
+	"mediafiles.byHand.moved": "به کتابخانه منتقل شد",
+	"mediafiles.parts.stopsGames": "game lookups, searches, and placing finished games"
 }

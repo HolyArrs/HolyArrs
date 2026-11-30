@@ -576,5 +576,6 @@
 	"mediafiles.releaseSheet.checkHint": "Apskatiet, kas ir jūsu Avotos, pirms to pievienojat. Nekas netiek pievienots, kamēr neizvēlaties vienu.",
 	"mediafiles.delete.handsOffKept": "Neiejaukšanās režīms ir ieslēgts, tāpēc faili paliek lejupielādētājā.",
 	"mediafiles.releaseSheet.openPage": "Atvērt {name} lapu vietnē {source}",
-	"mediafiles.byHand.moved": "Pārvietots uz Bibliotēku"
+	"mediafiles.byHand.moved": "Pārvietots uz Bibliotēku",
+	"mediafiles.parts.stopsGames": "game lookups, searches, and placing finished games"
 }

@@ -5,6 +5,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/plugins/hooks"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/downloads"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/games"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/plugins"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/updates"
 
@@ -154,6 +155,8 @@ type services struct {
 	Parts *parts.Control
 	// Mover runs moves from the old apps; made on first use when nil.
 	Mover *migrate.Mover
+	// Games keeps, searches and places games; fill makes one when nil.
+	Games *games.Service
 	// ExitApp stops the process for a whole-app restart ("restart"), a
 	// restart in safe mode ("safe_mode") or a shut down ("shutdown"); nil
 	// refuses those controls. It returns an error, and stops nothing,
@@ -242,6 +245,7 @@ func (s *services) fill() {
 			s.Search.HasDownloader = s.Downloads.HasDownloader
 		}
 	}
+	s.wireGames()
 }
 
 // WireUpdateChecks hands the update check to the health checks: health

@@ -576,5 +576,6 @@
 	"mediafiles.releaseSheet.checkHint": "ดูว่าแหล่งของคุณมีอะไรก่อนเพิ่ม จะไม่มีอะไรถูกเพิ่มจนกว่าคุณจะเลือก",
 	"mediafiles.delete.handsOffKept": "เปิดโหมดไม่แตะต้องอยู่ ไฟล์จึงอยู่ในตัวดาวน์โหลด",
 	"mediafiles.releaseSheet.openPage": "เปิดหน้าของ {name} บน {source}",
-	"mediafiles.byHand.moved": "ย้ายเข้าคลังแล้ว"
+	"mediafiles.byHand.moved": "ย้ายเข้าคลังแล้ว",
+	"mediafiles.parts.stopsGames": "game lookups, searches, and placing finished games"
 }

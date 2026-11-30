@@ -28,7 +28,8 @@ export const LAYER: Record<string, number> = {
 	health: 9,
 	updates: 9,
 	setup: 9,
-	plugins: 9
+	plugins: 9,
+	games: 9
 };
 
 export function listFiles(dir = SRC, out: string[] = []): string[] {
@@ -87,6 +88,7 @@ const ROUTES: [RegExp, string][] = [
 	[/^routes\/downloads\b|^routes\/settings\/(downloaders|pick-rules)\b/, 'downloads'],
 	[/^routes\/library\b|^routes\/settings\/(naming|library-folders|title-defaults)\b/, 'mediafiles'],
 	[/^routes\/music\b|^routes\/settings\/music\b/, 'music'],
+	[/^routes\/games\b|^routes\/settings\/games\b/, 'games'],
 	[/^routes\/(reports|requests|wishlist)\b|^routes\/settings\/(wishlist|requests|outside-lists)\b/, 'requests'],
 	[/^routes\/settings\/alerts/, 'alerts'],
 	[/^routes\/settings\/api/, 'arrapi'],

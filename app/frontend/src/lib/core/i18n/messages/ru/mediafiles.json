@@ -576,5 +576,6 @@
 	"mediafiles.releaseSheet.checkHint": "Посмотрите, что есть у ваших Источников, прежде чем добавлять. Ничего не добавится, пока вы не выберете релиз.",
 	"mediafiles.delete.handsOffKept": "Режим «без вмешательства» включён, поэтому файлы остаются в загрузчике.",
 	"mediafiles.releaseSheet.openPage": "Открыть страницу {name} на {source}",
-	"mediafiles.byHand.moved": "Перемещено в Библиотеку"
+	"mediafiles.byHand.moved": "Перемещено в Библиотеку",
+	"mediafiles.parts.stopsGames": "game lookups, searches, and placing finished games"
 }

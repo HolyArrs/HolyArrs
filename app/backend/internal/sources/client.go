@@ -497,6 +497,9 @@ type Query struct {
 	Music  bool
 	Artist string
 	Album  string
+	// Game makes it a plain text search by Title, never a movie search, for
+	// the game categories in Categories (SearchGames).
+	Game bool
 	// feed asks a built-in site for its newest releases.
 	feed bool
 	// drops, when set, counts the id answers a Source sent that were not
@@ -571,6 +574,13 @@ func searchValues(q Query, caps Caps, withIDs bool) (url.Values, bool, error) {
 	v := url.Values{}
 	ids := false
 	switch {
+	case q.Game && caps.Search:
+		v.Set("t", "search")
+		if t := textQuery(Query{Title: q.Title}); t != "" {
+			v.Set("q", t)
+		}
+	case q.Game:
+		return nil, false, &Error{Kind: KindBroken, Msg: "the Source offers no text search"}
 	case q.Music && caps.MusicSearch:
 		v.Set("t", "music")
 		named := false

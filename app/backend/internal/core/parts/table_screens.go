@@ -81,6 +81,9 @@ var screenOwners = map[string]Owner{
 	"/settings/outside-lists":        Media,
 	"/settings/search":               Media,
 	"/settings/music":                music,
+	"/settings/games":                games,
+	"/games":                         games,
+	"/games/[id]":                    games,
 	"/settings/subtitles":            subtitles,
 	"/settings/requests":             wishlist,
 }
@@ -116,6 +119,8 @@ var loopOwners = map[string]Owner{
 	"trakt_ratings":    Media,
 	"wishlist":         wishlist,
 	"music_warm":       music,
+	"games_downloads":  games,
+	"games_search":     games,
 	"trailer_pass":     Media,
 }
 
@@ -237,7 +242,7 @@ func register() {
 	for _, p := range []struct {
 		part  Part
 		label string
-	}{{Movies, "Movies"}, {Shows, "TV shows"}, {Music, "Music"}, {Subtitles, "Subtitles"}, {Wishlist, "Requests"}, {Sources, "Sources"}} {
+	}{{Movies, "Movies"}, {Shows, "TV shows"}, {Music, "Music"}, {Subtitles, "Subtitles"}, {Wishlist, "Requests"}, {Sources, "Sources"}, {Games, "Games"}} {
 		startup.RegisterPart(p.part, p.label)
 	}
 	startup.RegisterOwners(startup.RouteOwners, routeOwners)

@@ -576,5 +576,6 @@
 	"mediafiles.releaseSheet.checkHint": "Вижте какво имат вашите Източници, преди да го добавите. Нищо не се добавя, докато не изберете издание.",
 	"mediafiles.delete.handsOffKept": "Режимът „без намеса“ е включен, затова файловете остават в програмата за изтегляне.",
 	"mediafiles.releaseSheet.openPage": "Отвори страницата на {name} в {source}",
-	"mediafiles.byHand.moved": "Преместено в Библиотеката"
+	"mediafiles.byHand.moved": "Преместено в Библиотеката",
+	"mediafiles.parts.stopsGames": "game lookups, searches, and placing finished games"
 }

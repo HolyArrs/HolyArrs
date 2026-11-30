@@ -576,5 +576,6 @@
 	"mediafiles.releaseSheet.checkHint": "Pozrite sa, čo majú vaše Zdroje, skôr než ho pridáte. Nič sa nepridá, kým jedno nevyberiete.",
 	"mediafiles.delete.handsOffKept": "Režim bez zásahu je zapnutý, takže súbory zostávajú v sťahovači.",
 	"mediafiles.releaseSheet.openPage": "Otvoriť stránku {name} na {source}",
-	"mediafiles.byHand.moved": "Presunuté do Knižnice"
+	"mediafiles.byHand.moved": "Presunuté do Knižnice",
+	"mediafiles.parts.stopsGames": "game lookups, searches, and placing finished games"
 }

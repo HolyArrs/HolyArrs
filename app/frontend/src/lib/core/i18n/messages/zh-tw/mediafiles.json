@@ -576,5 +576,6 @@
 	"mediafiles.releaseSheet.checkHint": "加入前先看看你的來源有什麼。選定一個之前不會加入任何內容。",
 	"mediafiles.delete.handsOffKept": "免操作模式已開啟，所以檔案留在下載器中。",
 	"mediafiles.releaseSheet.openPage": "在 {source} 上開啟 {name} 的頁面",
-	"mediafiles.byHand.moved": "已移到媒體庫"
+	"mediafiles.byHand.moved": "已移到媒體庫",
+	"mediafiles.parts.stopsGames": "game lookups, searches, and placing finished games"
 }

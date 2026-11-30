@@ -156,5 +156,7 @@
 	"core.plain.deleted": "dzēsts",
 	"core.plain.deletedName": "{name} (dzēsts)",
 	"core.api.handsOffFiles": "Neiejaukšanās režīms ir ieslēgts, tāpēc HolyArrs neaiztiek lejupielādētos failus. Izslēdziet to iestatījumos, lai importētu, pārdēvētu, pārvietotu vai skenētu failus.",
-	"core.api.handsOffSubtitles": "Neiejaukšanās režīms ir ieslēgts, tāpēc HolyArrs nekad neatver lejupielādētos failus. Izslēdziet to iestatījumos, lai lietotu subtitrus."
+	"core.api.handsOffSubtitles": "Neiejaukšanās režīms ir ieslēgts, tāpēc HolyArrs nekad neatver lejupielādētos failus. Izslēdziet to iestatījumos, lai lietotu subtitrus.",
+	"core.settings.games.label": "Games",
+	"core.settings.games.about": "Game lookups, the Games folder and how Releases are picked"
 }

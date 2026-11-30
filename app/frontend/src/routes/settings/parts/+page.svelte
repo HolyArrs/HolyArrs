@@ -128,7 +128,7 @@
 	}
 
 	// Part names in the app's language; the server sends them in English.
-	const partKeys: Record<string, string> = { movies: 'frame.nav.movies', shows: 'frame.nav.shows', music: 'frame.nav.music', subtitles: 'core.settings.subtitles.label', wishlist: 'frame.nav.requests', sources: 'core.settings.sources.label' };
+	const partKeys: Record<string, string> = { movies: 'frame.nav.movies', shows: 'frame.nav.shows', music: 'frame.nav.music', subtitles: 'core.settings.subtitles.label', wishlist: 'frame.nav.requests', sources: 'core.settings.sources.label', games: 'frame.nav.games' };
 	const partName = (p: PartView) => (partKeys[p.part] ? t(partKeys[p.part]) : serverWords(p.name));
 
 	const paused = (s: StageState) => s.state === 'off';

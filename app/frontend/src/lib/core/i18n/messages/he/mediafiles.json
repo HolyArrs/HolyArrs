@@ -576,5 +576,6 @@
 	"mediafiles.releaseSheet.checkHint": "ראו מה יש למקורות שלכם לפני ההוספה. שום דבר לא נוסף עד שתבחרו אחת.",
 	"mediafiles.delete.handsOffKept": "מצב ללא התערבות פעיל, ולכן הקבצים נשארים במוריד.",
 	"mediafiles.releaseSheet.openPage": "פתיחת הדף של {name} ב-{source}",
-	"mediafiles.byHand.moved": "הועבר לספרייה"
+	"mediafiles.byHand.moved": "הועבר לספרייה",
+	"mediafiles.parts.stopsGames": "game lookups, searches, and placing finished games"
 }

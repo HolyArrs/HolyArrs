@@ -269,6 +269,7 @@ back
 backdrop
 backdrop_path
 backdrops
+background_image
 backgrounds
 bad
 badge
@@ -298,6 +299,7 @@ blocked
 blocked_count
 blocked_groups
 blocked_recent
+blocked_words
 blocklist
 blocklist_checked_at
 blocklist_stale
@@ -452,6 +454,7 @@ counts
 cover
 coverType
 cover_medium
+cover_url
 cover_xl
 covered
 covers
@@ -507,6 +510,7 @@ delivery
 deluge
 department
 description
+description_raw
 desktop
 detail
 details
@@ -762,6 +766,7 @@ formatItems
 formats
 forward
 found
+found_at
 found_by
 four_k
 four_k_library_folder_id
@@ -785,6 +790,7 @@ full_update
 future_only
 g
 gain
+game_id
 gap
 gap_ms
 gate_closed_slots
@@ -889,9 +895,13 @@ icon_url
 id
 id_files
 ids
+igdb_client_id
+igdb_client_secret
+igdb_client_secret_set
 ignore_picture_tracks
 illegal
 image
+image_id
 image_required
 image_url
 images
@@ -1025,6 +1035,7 @@ last_pass
 last_release
 last_result
 last_run
+last_search_at
 last_seen
 last_seen_at
 last_sent_at
@@ -1102,6 +1113,7 @@ logos_read
 long_description
 look_only
 looked
+lookup
 loose
 loose_folders
 loose_movies
@@ -1132,6 +1144,7 @@ max_age_days
 max_rating
 max_rps
 max_s
+max_size_gb
 max_uses
 may_ask
 mb
@@ -1175,6 +1188,7 @@ min_points
 min_s
 min_score
 min_seeders
+min_size_mb
 min_upgrade_score
 mine
 minimumAvailability
@@ -1488,6 +1502,7 @@ physical
 physicalRelease
 physical_date
 pic_missed
+pick
 pick_many
 pick_rule_ids
 pick_rules
@@ -1507,6 +1522,8 @@ plain_password
 plan
 plan_hash
 plans
+platform
+platform_label
 platforms
 play_count
 playabilityStatus
@@ -1534,6 +1551,7 @@ prefer
 preferred
 preferred_protocol
 preferred_username
+preferred_words
 prefetch
 premiered
 prerelease
@@ -1585,6 +1603,7 @@ proxy_password
 proxy_url
 public_client
 publishDate
+published
 published_at
 qbittorrent
 qid
@@ -1617,6 +1636,8 @@ rating_country
 ratings
 ratio
 ratio_limit
+rawg_key
+rawg_key_set
 reachable
 reaches_app
 read
@@ -1776,10 +1797,12 @@ searchForMissingEpisodes
 searchForMovie
 search_again
 search_hours
+search_now
 search_on_add
 search_on_approve
 searched_at
 searches_per_window
+searching
 season
 seasonCount
 seasonFolder
@@ -1825,6 +1848,8 @@ selected
 selections
 sendUpdatesToClient
 sending
+sent
+sent_at
 serial
 series
 seriesId
@@ -2167,6 +2192,7 @@ trusted_proxies
 try_next_downloader
 tsnet_name
 turn_down
+turned_down
 turned_down_for
 tvDbId
 tvMazeId

@@ -2,7 +2,7 @@
 import { t } from '../core/i18n/i18n.svelte.ts';
 
 
-export type PartName = 'movies' | 'shows' | 'music' | 'subtitles' | 'wishlist' | 'sources';
+export type PartName = 'movies' | 'shows' | 'music' | 'subtitles' | 'wishlist' | 'sources' | 'games';
 
 export interface PartView {
 	part: PartName;
@@ -23,7 +23,7 @@ export interface PartsAnswer {
 }
 
 // Switch order: parts that need others come later.
-export const partOrder: PartName[] = ['movies', 'shows', 'music', 'subtitles', 'wishlist', 'sources'];
+export const partOrder: PartName[] = ['movies', 'shows', 'music', 'subtitles', 'wishlist', 'sources', 'games'];
 
 // The lines read their words when used, so they follow the language.
 export const partStops: Record<PartName, string> = {
@@ -44,6 +44,9 @@ export const partStops: Record<PartName, string> = {
 	},
 	get sources() {
 		return t('mediafiles.parts.stopsSources');
+	},
+	get games() {
+		return t('mediafiles.parts.stopsGames');
 	}
 };
 
@@ -57,7 +60,8 @@ export const partNeeds: Record<PartName, string> = {
 	get wishlist() {
 		return t('mediafiles.parts.needsWishlist');
 	},
-	sources: ''
+	sources: '',
+	games: ''
 };
 
 export function screenOwner(screens: Record<string, string>, path: string): string | null {

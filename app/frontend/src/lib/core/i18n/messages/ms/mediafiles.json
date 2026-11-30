@@ -576,5 +576,6 @@
 	"mediafiles.releaseSheet.checkHint": "Lihat apa yang Sumber anda ada sebelum menambahnya. Tiada apa ditambah sehingga anda memilih satu.",
 	"mediafiles.delete.handsOffKept": "Mod lepas tangan dihidupkan, jadi fail kekal dalam pemuat turun.",
 	"mediafiles.releaseSheet.openPage": "Buka halaman {name} di {source}",
-	"mediafiles.byHand.moved": "Dialih ke Pustaka"
+	"mediafiles.byHand.moved": "Dialih ke Pustaka",
+	"mediafiles.parts.stopsGames": "game lookups, searches, and placing finished games"
 }

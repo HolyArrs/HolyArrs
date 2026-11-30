@@ -576,5 +576,6 @@
 	"mediafiles.releaseSheet.checkHint": "Kijk wat je Bronnen hebben voordat je hem toevoegt. Er wordt niets toegevoegd tot je er een kiest.",
 	"mediafiles.delete.handsOffKept": "Handen-af-modus staat aan, dus de bestanden blijven in de Downloader.",
 	"mediafiles.releaseSheet.openPage": "Pagina van {name} openen op {source}",
-	"mediafiles.byHand.moved": "Naar de Bibliotheek verplaatst"
+	"mediafiles.byHand.moved": "Naar de Bibliotheek verplaatst",
+	"mediafiles.parts.stopsGames": "game lookups, searches, and placing finished games"
 }

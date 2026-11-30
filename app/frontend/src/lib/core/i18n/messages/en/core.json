@@ -156,5 +156,7 @@
 	"core.plain.deleted": "deleted",
 	"core.plain.deletedName": "{name} (deleted)",
 	"core.api.handsOffFiles": "Hands-off mode is on, so HolyArrs leaves the downloaded files alone. Turn it off in Settings to import, rename, move or scan files.",
-	"core.api.handsOffSubtitles": "Hands-off mode is on, so HolyArrs never opens the downloaded files. Turn it off in Settings to use subtitles."
+	"core.api.handsOffSubtitles": "Hands-off mode is on, so HolyArrs never opens the downloaded files. Turn it off in Settings to use subtitles.",
+	"core.settings.games.label": "Games",
+	"core.settings.games.about": "Game lookups, the Games folder and how Releases are picked"
 }

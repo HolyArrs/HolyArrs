@@ -19,7 +19,7 @@ describe('buildNav', () => {
 	it('gives owners every section, with Requests last under Your stuff', () => {
 		expect(labels(owner)).toEqual([
 			[null, ['Home', 'Explore', 'New & Popular']],
-			['Library', ['Movies', 'TV shows', 'Music', 'Stats']],
+			['Library', ['Movies', 'TV shows', 'Music', 'Games', 'Stats']],
 			['Your stuff', ['Calendar', 'Requests']],
 			['Activity', ['Downloads', 'History']],
 			['System', ['Status', 'Plugins', 'Settings']]
@@ -55,8 +55,15 @@ describe('buildNav', () => {
 	});
 	it('drops places whose part is off', () => {
 		const nav = buildNav({ ...owner, kinds: ['show'], off: (h) => h === '/requests' });
-		expect(nav.find((s) => s.id === 'library')?.items.map((i) => i.label)).toEqual(['TV shows', 'Stats']);
+		expect(nav.find((s) => s.id === 'library')?.items.map((i) => i.label)).toEqual(['TV shows', 'Games', 'Stats']);
 		expect(nav.find((s) => s.id === 'yours')?.items.map((i) => i.label)).not.toContain('Requests');
+	});
+	it('lists Games for people who manage the Library while its part is on, never for a Kid', () => {
+		const lib = (i: NavInput) => buildNav(i).find((s) => s.id === 'library')?.items.map((x) => x.href);
+		expect(lib(owner)).toContain('/games');
+		expect(lib(member)).not.toContain('/games');
+		expect(lib({ ...owner, kid: true })).not.toContain('/games');
+		expect(lib({ ...owner, off: (h) => h === '/games' })).not.toContain('/games');
 	});
 	it('carries the badge counts', () => {
 		const nav = buildNav(owner);

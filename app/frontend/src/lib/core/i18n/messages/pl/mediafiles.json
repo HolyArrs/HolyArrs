@@ -576,5 +576,6 @@
 	"mediafiles.releaseSheet.checkHint": "Zobacz, co mają Twoje Źródła, zanim go dodasz. Nic nie zostanie dodane, dopóki nie wybierzesz jednego.",
 	"mediafiles.delete.handsOffKept": "Tryb bez ingerencji jest włączony, więc pliki zostają w Downloaderze.",
 	"mediafiles.releaseSheet.openPage": "Otwórz stronę {name} w {source}",
-	"mediafiles.byHand.moved": "Przeniesiono do Biblioteki"
+	"mediafiles.byHand.moved": "Przeniesiono do Biblioteki",
+	"mediafiles.parts.stopsGames": "game lookups, searches, and placing finished games"
 }

@@ -576,5 +576,6 @@
 	"mediafiles.releaseSheet.checkHint": "Pažiūrėkite, ką turi jūsų Šaltiniai, prieš pridėdami. Niekas nepridedama, kol nepasirinksite vieno.",
 	"mediafiles.delete.handsOffKept": "Nesikišimo režimas įjungtas, todėl failai lieka atsisiuntėjuje.",
 	"mediafiles.releaseSheet.openPage": "Atidaryti {name} puslapį svetainėje {source}",
-	"mediafiles.byHand.moved": "Perkelta į Biblioteką"
+	"mediafiles.byHand.moved": "Perkelta į Biblioteką",
+	"mediafiles.parts.stopsGames": "game lookups, searches, and placing finished games"
 }

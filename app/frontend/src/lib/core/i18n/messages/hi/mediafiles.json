@@ -576,5 +576,6 @@
 	"mediafiles.releaseSheet.checkHint": "जोड़ने से पहले देखें कि आपके स्रोतों के पास क्या है। जब तक आप एक नहीं चुनते, कुछ नहीं जुड़ता।",
 	"mediafiles.delete.handsOffKept": "हैंड्स-ऑफ़ मोड चालू है, इसलिए फ़ाइलें डाउनलोडर में ही रहती हैं।",
 	"mediafiles.releaseSheet.openPage": "{source} पर {name} का पेज खोलें",
-	"mediafiles.byHand.moved": "लाइब्रेरी में ले जाया गया"
+	"mediafiles.byHand.moved": "लाइब्रेरी में ले जाया गया",
+	"mediafiles.parts.stopsGames": "game lookups, searches, and placing finished games"
 }

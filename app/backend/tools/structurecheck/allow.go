@@ -25,6 +25,7 @@ var layers = map[string]int{
 	"movies":       9,
 	"shows":        9,
 	"music":        11,
+	"games":        11, // games: lookups, search, sends and placing; uses sources and downloads
 	"requests":     10,
 	"discover":     13,
 	"arrapi":       11,
@@ -185,6 +186,11 @@ var tableOwner = map[string]string{
 	"music_packages":       "music",
 	"music_package_albums": "music",
 	"music_package_sync":   "music",
+
+	// games
+	"games":          "games",
+	"game_releases":  "games",
+	"game_downloads": "games",
 
 	// health
 	"health_checks": "health",

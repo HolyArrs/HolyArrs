@@ -576,5 +576,6 @@
 	"mediafiles.releaseSheet.checkHint": "Mira què tenen les teves Fonts abans d'afegir-la. No s'afegeix res fins que en triïs una.",
 	"mediafiles.delete.handsOffKept": "El mode sense intervenció està activat, així que els fitxers es queden al gestor de baixades.",
 	"mediafiles.releaseSheet.openPage": "Obre la pàgina de {name} a {source}",
-	"mediafiles.byHand.moved": "Mogut a la Biblioteca"
+	"mediafiles.byHand.moved": "Mogut a la Biblioteca",
+	"mediafiles.parts.stopsGames": "game lookups, searches, and placing finished games"
 }
