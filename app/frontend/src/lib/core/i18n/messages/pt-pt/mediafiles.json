@@ -576,5 +576,6 @@
 	"mediafiles.releaseSheet.checkHint": "Veja o que as suas Fontes têm antes de o adicionar. Nada é adicionado até escolher um.",
 	"mediafiles.delete.handsOffKept": "O modo sem intervenção está ativo, por isso os ficheiros ficam no gestor de downloads.",
 	"mediafiles.releaseSheet.openPage": "Abrir a página de {name} em {source}",
-	"mediafiles.byHand.moved": "Movido para a Biblioteca"
+	"mediafiles.byHand.moved": "Movido para a Biblioteca",
+	"mediafiles.parts.stopsGames": "game lookups, searches, and placing finished games"
 }

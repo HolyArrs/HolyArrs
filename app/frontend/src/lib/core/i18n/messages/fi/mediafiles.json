@@ -576,5 +576,6 @@
 	"mediafiles.releaseSheet.checkHint": "Katso, mitä Lähteilläsi on, ennen kuin lisäät sen. Mitään ei lisätä ennen kuin valitset yhden.",
 	"mediafiles.delete.handsOffKept": "Koskematon tila on päällä, joten tiedostot jäävät lataajaan.",
 	"mediafiles.releaseSheet.openPage": "Avaa kohteen {name} sivu lähteessä {source}",
-	"mediafiles.byHand.moved": "Siirretty Kirjastoon"
+	"mediafiles.byHand.moved": "Siirretty Kirjastoon",
+	"mediafiles.parts.stopsGames": "game lookups, searches, and placing finished games"
 }

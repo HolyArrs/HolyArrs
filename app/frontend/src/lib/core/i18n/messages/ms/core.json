@@ -156,5 +156,7 @@
 	"core.plain.deleted": "dipadam",
 	"core.plain.deletedName": "{name} (dipadam)",
 	"core.api.handsOffFiles": "Mod lepas tangan dihidupkan, jadi HolyArrs tidak menyentuh fail yang dimuat turun. Matikannya dalam Tetapan untuk mengimport, menamakan semula, memindahkan atau mengimbas fail.",
-	"core.api.handsOffSubtitles": "Mod lepas tangan dihidupkan, jadi HolyArrs tidak pernah membuka fail yang dimuat turun. Matikannya dalam Tetapan untuk menggunakan sari kata."
+	"core.api.handsOffSubtitles": "Mod lepas tangan dihidupkan, jadi HolyArrs tidak pernah membuka fail yang dimuat turun. Matikannya dalam Tetapan untuk menggunakan sari kata.",
+	"core.settings.games.label": "Games",
+	"core.settings.games.about": "Game lookups, the Games folder and how Releases are picked"
 }

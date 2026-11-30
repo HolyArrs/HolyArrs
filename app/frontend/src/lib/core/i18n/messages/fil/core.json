@@ -156,5 +156,7 @@
 	"core.plain.deleted": "binura",
 	"core.plain.deletedName": "{name} (binura)",
 	"core.api.handsOffFiles": "Naka-on ang hands-off mode, kaya hindi ginagalaw ng HolyArrs ang mga na-download na file. I-off ito sa Settings para mag-import, magpalit ng pangalan, maglipat o mag-scan ng mga file.",
-	"core.api.handsOffSubtitles": "Naka-on ang hands-off mode, kaya hindi kailanman binubuksan ng HolyArrs ang mga na-download na file. I-off ito sa Settings para gumamit ng subtitle."
+	"core.api.handsOffSubtitles": "Naka-on ang hands-off mode, kaya hindi kailanman binubuksan ng HolyArrs ang mga na-download na file. I-off ito sa Settings para gumamit ng subtitle.",
+	"core.settings.games.label": "Games",
+	"core.settings.games.about": "Game lookups, the Games folder and how Releases are picked"
 }

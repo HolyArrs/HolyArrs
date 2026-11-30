@@ -576,5 +576,6 @@
 	"mediafiles.releaseSheet.checkHint": "Xem Nguồn của bạn có gì trước khi thêm. Không có gì được thêm cho đến khi bạn chọn một bản.",
 	"mediafiles.delete.handsOffKept": "Chế độ không can thiệp đang bật nên tệp nằm lại trong trình tải.",
 	"mediafiles.releaseSheet.openPage": "Mở trang của {name} trên {source}",
-	"mediafiles.byHand.moved": "Đã chuyển vào Thư viện"
+	"mediafiles.byHand.moved": "Đã chuyển vào Thư viện",
+	"mediafiles.parts.stopsGames": "game lookups, searches, and placing finished games"
 }

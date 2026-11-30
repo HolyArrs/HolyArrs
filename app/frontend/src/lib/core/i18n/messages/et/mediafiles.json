@@ -576,5 +576,6 @@
 	"mediafiles.releaseSheet.checkHint": "Vaata enne lisamist, mis sinu Allikatel on. Midagi ei lisata enne, kui sa ühe valid.",
 	"mediafiles.delete.handsOffKept": "Sekkumiseta režiim on sees, seega jäävad failid allalaadijasse.",
 	"mediafiles.releaseSheet.openPage": "Ava {name} leht saidil {source}",
-	"mediafiles.byHand.moved": "Teisaldatud Kogusse"
+	"mediafiles.byHand.moved": "Teisaldatud Kogusse",
+	"mediafiles.parts.stopsGames": "game lookups, searches, and placing finished games"
 }

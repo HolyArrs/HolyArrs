@@ -365,6 +365,22 @@ var RoutePerms = map[string]webserver.Perm{
 	"PUT /api/v1/albums/{id}":        webserver.PermManageLibrary,
 	"GET /api/v1/settings/music":     webserver.PermManageLibrary,
 	"PUT /api/v1/settings/music":     webserver.PermSettings,
+
+	// Games: kept, searched and sent by the people who look after the Library.
+	"GET /api/v1/games":                          webserver.PermManageLibrary,
+	"POST /api/v1/games":                         webserver.PermManageLibrary,
+	"GET /api/v1/games/lookup":                   webserver.PermManageLibrary,
+	"GET /api/v1/games/platforms":                webserver.PermManageLibrary,
+	"GET /api/v1/games/{id}":                     webserver.PermManageLibrary,
+	"PUT /api/v1/games/{id}":                     webserver.PermManageLibrary,
+	"DELETE /api/v1/games/{id}":                  webserver.PermManageLibrary,
+	"POST /api/v1/games/{id}/search":             webserver.PermManageLibrary,
+	"POST /api/v1/games/{id}/refresh":            webserver.PermManageLibrary,
+	"POST /api/v1/games/{id}/look-again":         webserver.PermManageLibrary,
+	"POST /api/v1/games/releases/{id}/pick":      webserver.PermManageLibrary,
+	"POST /api/v1/games/releases/{id}/turn-down": webserver.PermManageLibrary,
+	"GET /api/v1/settings/games":                 webserver.PermManageLibrary,
+	"PUT /api/v1/settings/games":                 webserver.PermSettings,
 	// Organise.
 	"GET /api/v1/titles/{id}/rename":              webserver.PermManageLibrary,
 	"GET /api/v1/titles/{id}/episode-groups":      webserver.PermManageLibrary,

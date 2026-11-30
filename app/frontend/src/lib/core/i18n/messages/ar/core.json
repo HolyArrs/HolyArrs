@@ -156,5 +156,7 @@
 	"core.plain.deleted": "محذوف",
 	"core.plain.deletedName": "{name} (محذوف)",
 	"core.api.handsOffFiles": "وضع عدم التدخل مفعّل، لذا لا يلمس HolyArrs الملفات المنزّلة. أوقفه من الإعدادات لاستيراد الملفات أو إعادة تسميتها أو نقلها أو فحصها.",
-	"core.api.handsOffSubtitles": "وضع عدم التدخل مفعّل، لذا لا يفتح HolyArrs الملفات المنزّلة أبدًا. أوقفه من الإعدادات لاستخدام الترجمات."
+	"core.api.handsOffSubtitles": "وضع عدم التدخل مفعّل، لذا لا يفتح HolyArrs الملفات المنزّلة أبدًا. أوقفه من الإعدادات لاستخدام الترجمات.",
+	"core.settings.games.label": "Games",
+	"core.settings.games.about": "Game lookups, the Games folder and how Releases are picked"
 }

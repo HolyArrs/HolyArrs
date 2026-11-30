@@ -576,5 +576,6 @@
 	"mediafiles.releaseSheet.checkHint": "சேர்க்கும் முன் உங்கள் மூலங்களில் என்ன உள்ளது என்று பாருங்கள். ஒன்றைத் தேர்வு செய்யும் வரை எதுவும் சேர்க்கப்படாது.",
 	"mediafiles.delete.handsOffKept": "தலையிடா பயன்முறை இயக்கத்தில் உள்ளதால் கோப்புகள் பதிவிறக்கியிலேயே இருக்கும்.",
 	"mediafiles.releaseSheet.openPage": "{source} இல் {name} பக்கத்தைத் திற",
-	"mediafiles.byHand.moved": "நூலகத்துக்கு நகர்த்தப்பட்டது"
+	"mediafiles.byHand.moved": "நூலகத்துக்கு நகர்த்தப்பட்டது",
+	"mediafiles.parts.stopsGames": "game lookups, searches, and placing finished games"
 }

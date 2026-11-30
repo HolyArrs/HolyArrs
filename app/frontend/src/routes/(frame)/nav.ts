@@ -82,6 +82,8 @@ export function buildNav(input: NavInput): NavSection[] {
 			items: [
 				// Movie series live in the Library's Filter menu and its Group by series choice.
 				...input.kinds.filter((k) => !(input.kid && k === 'artist')).map((k) => kindItem(k)),
+				// Games are kept by the people who look after the Library; a Kid never sees them (they carry no age rating here).
+				...(input.kid ? [] : [{ href: '/games', label: t('frame.nav.games'), icon: 'gamepad', need: 'manage_library' } as NavItem]),
 				// Library stats, for people who look after the Library (also linked from the Sort and filter panel).
 				{ href: '/library/stats', label: t('frame.nav.stats'), icon: 'gauge', need: 'manage_library' }
 			]

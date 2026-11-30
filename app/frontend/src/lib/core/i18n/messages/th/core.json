@@ -156,5 +156,7 @@
 	"core.plain.deleted": "ถูกลบแล้ว",
 	"core.plain.deletedName": "{name} (ถูกลบแล้ว)",
 	"core.api.handsOffFiles": "เปิดโหมดไม่แตะต้องอยู่ HolyArrs จึงไม่แตะไฟล์ที่ดาวน์โหลด ปิดโหมดนี้ในการตั้งค่าเพื่อนำเข้า เปลี่ยนชื่อ ย้าย หรือสแกนไฟล์",
-	"core.api.handsOffSubtitles": "เปิดโหมดไม่แตะต้องอยู่ HolyArrs จึงไม่เปิดไฟล์ที่ดาวน์โหลดเลย ปิดโหมดนี้ในการตั้งค่าเพื่อใช้คำบรรยาย"
+	"core.api.handsOffSubtitles": "เปิดโหมดไม่แตะต้องอยู่ HolyArrs จึงไม่เปิดไฟล์ที่ดาวน์โหลดเลย ปิดโหมดนี้ในการตั้งค่าเพื่อใช้คำบรรยาย",
+	"core.settings.games.label": "Games",
+	"core.settings.games.about": "Game lookups, the Games folder and how Releases are picked"
 }

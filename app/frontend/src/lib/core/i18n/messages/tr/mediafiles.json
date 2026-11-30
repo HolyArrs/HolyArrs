@@ -576,5 +576,6 @@
 	"mediafiles.releaseSheet.checkHint": "Eklemeden önce Kaynaklarınızda ne olduğunu görün. Birini seçene kadar hiçbir şey eklenmez.",
 	"mediafiles.delete.handsOffKept": "Dokunmama modu açık, bu yüzden dosyalar indiricide kalır.",
 	"mediafiles.releaseSheet.openPage": "{source} üzerinde {name} sayfasını aç",
-	"mediafiles.byHand.moved": "Kütüphaneye taşındı"
+	"mediafiles.byHand.moved": "Kütüphaneye taşındı",
+	"mediafiles.parts.stopsGames": "game lookups, searches, and placing finished games"
 }

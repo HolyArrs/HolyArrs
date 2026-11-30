@@ -576,5 +576,6 @@
 	"mediafiles.releaseSheet.checkHint": "যোগ করার আগে আপনার উৎসগুলোতে কী আছে দেখুন। একটি বেছে না নেওয়া পর্যন্ত কিছুই যোগ হবে না।",
 	"mediafiles.delete.handsOffKept": "হ্যান্ডস-অফ মোড চালু, তাই ফাইলগুলো ডাউনলোডারেই থাকে।",
 	"mediafiles.releaseSheet.openPage": "{source}-এ {name}-এর পেজ খুলুন",
-	"mediafiles.byHand.moved": "লাইব্রেরিতে সরানো হয়েছে"
+	"mediafiles.byHand.moved": "লাইব্রেরিতে সরানো হয়েছে",
+	"mediafiles.parts.stopsGames": "game lookups, searches, and placing finished games"
 }

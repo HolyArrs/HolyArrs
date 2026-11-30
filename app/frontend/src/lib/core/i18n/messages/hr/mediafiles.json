@@ -576,5 +576,6 @@
 	"mediafiles.releaseSheet.checkHint": "Pogledajte što vaši Izvori imaju prije dodavanja. Ništa se ne dodaje dok ne odaberete jedno.",
 	"mediafiles.delete.handsOffKept": "Način bez diranja je uključen pa datoteke ostaju u preuzimatelju.",
 	"mediafiles.releaseSheet.openPage": "Otvori stranicu za {name} na {source}",
-	"mediafiles.byHand.moved": "Premješteno u Knjižnicu"
+	"mediafiles.byHand.moved": "Premješteno u Knjižnicu",
+	"mediafiles.parts.stopsGames": "game lookups, searches, and placing finished games"
 }

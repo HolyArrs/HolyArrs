@@ -576,5 +576,6 @@
 	"mediafiles.releaseSheet.checkHint": "Se vad dina Källor har innan du lägger till den. Inget läggs till förrän du väljer en.",
 	"mediafiles.delete.handsOffKept": "Hands-off-läget är på, så filerna stannar i nedladdaren.",
 	"mediafiles.releaseSheet.openPage": "Öppna sidan för {name} på {source}",
-	"mediafiles.byHand.moved": "Flyttad till Biblioteket"
+	"mediafiles.byHand.moved": "Flyttad till Biblioteket",
+	"mediafiles.parts.stopsGames": "game lookups, searches, and placing finished games"
 }

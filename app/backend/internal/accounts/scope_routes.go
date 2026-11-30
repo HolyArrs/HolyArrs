@@ -283,6 +283,7 @@ func init() {
 		"GET /api/v1/titles/{id}/albums", "GET /api/v1/titles/{id}/episodes", "GET /api/v1/titles/{id}/releases",
 		"GET /api/v1/titles/{id}/rename", "GET /api/v1/titles/{id}/leftovers", "GET /api/v1/titles/{id}/episode-groups", "GET /api/v1/titles/{id}/seasons", "GET /api/v1/titles/{id}/subtitles", "GET /api/v1/titles/{id}/search-outcome", "GET /api/v1/titles/{id}/points",
 		"GET /api/v1/turned-down", "GET /api/v1/users/{id}/avatar", "GET /api/v1/schedules", "GET /api/v1/app/update",
+		"GET /api/v1/games", "GET /api/v1/games/lookup", "GET /api/v1/games/platforms", "GET /api/v1/games/{id}", "GET /api/v1/settings/games",
 	} {
 		ReadRoutes[r] = true
 	}

@@ -2572,6 +2572,426 @@
         },
         "type": "object"
       },
+      "Game": {
+        "description": "A game kept for one platform.",
+        "properties": {
+          "auto_search": {
+            "type": "boolean"
+          },
+          "cover_url": {
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "download": {
+            "$ref": "#/components/schemas/GameDownload"
+          },
+          "folder": {
+            "type": "string"
+          },
+          "genres": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "last_search_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "platform": {
+            "type": "string"
+          },
+          "platform_label": {
+            "type": "string"
+          },
+          "platforms": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "released": {
+            "type": "string"
+          },
+          "source": {
+            "enum": [
+              "igdb",
+              "rawg"
+            ],
+            "type": "string"
+          },
+          "source_id": {
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "wanted",
+              "downloading",
+              "have"
+            ],
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "year": {
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "GameDownload": {
+        "description": "A Release sent to a Downloader for a game.",
+        "properties": {
+          "detail": {
+            "type": "string"
+          },
+          "downloader": {
+            "type": "string"
+          },
+          "downloader_id": {
+            "type": "integer"
+          },
+          "finished_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "game_id": {
+            "type": "integer"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "progress": {
+            "type": "number"
+          },
+          "protocol": {
+            "type": "string"
+          },
+          "release_name": {
+            "type": "string"
+          },
+          "sent_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "size": {
+            "type": "integer"
+          },
+          "state": {
+            "enum": [
+              "sent",
+              "downloading",
+              "placing",
+              "placed",
+              "failed"
+            ],
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "GameFound": {
+        "description": "A game IGDB or RAWG answered, not yet kept.",
+        "properties": {
+          "cover_url": {
+            "type": "string"
+          },
+          "genres": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "kept": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "description": "Platforms this game is already kept for, to the game id.",
+            "type": "object"
+          },
+          "name": {
+            "type": "string"
+          },
+          "platforms": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "released": {
+            "type": "string"
+          },
+          "source": {
+            "enum": [
+              "igdb",
+              "rawg"
+            ],
+            "type": "string"
+          },
+          "source_id": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "year": {
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "GameOutcome": {
+        "description": "What one search found and did.",
+        "properties": {
+          "answered": {
+            "type": "integer"
+          },
+          "asked": {
+            "type": "integer"
+          },
+          "note": {
+            "type": "string"
+          },
+          "releases": {
+            "items": {
+              "$ref": "#/components/schemas/GameRelease"
+            },
+            "type": "array"
+          },
+          "sent": {
+            "$ref": "#/components/schemas/GameDownload"
+          },
+          "skipped": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "GamePlatform": {
+        "description": "A machine a game is kept for, with the Torznab and Newznab categories searched for it.",
+        "properties": {
+          "categories": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "folder": {
+            "description": "Folder name under the Games folder.",
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "GameRelease": {
+        "description": "A search result kept for a game, with its score.",
+        "properties": {
+          "found_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "game_id": {
+            "type": "integer"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "info_url": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "peers": {
+            "type": "integer"
+          },
+          "protocol": {
+            "type": "string"
+          },
+          "published": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "refused": {
+            "description": "Why it is never picked by itself; empty when it fits.",
+            "type": "string"
+          },
+          "score": {
+            "type": "integer"
+          },
+          "seeders": {
+            "type": "integer"
+          },
+          "size": {
+            "type": "integer"
+          },
+          "source_id": {
+            "type": "integer"
+          },
+          "source_name": {
+            "type": "string"
+          },
+          "turned_down": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "GameView": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Game"
+          },
+          {
+            "properties": {
+              "downloads": {
+                "items": {
+                  "$ref": "#/components/schemas/GameDownload"
+                },
+                "type": "array"
+              },
+              "releases": {
+                "items": {
+                  "$ref": "#/components/schemas/GameRelease"
+                },
+                "type": "array"
+              },
+              "searching": {
+                "type": "boolean"
+              }
+            },
+            "type": "object"
+          }
+        ]
+      },
+      "GamesSettings": {
+        "description": "Settings > Games. The IGDB client secret and the RAWG key are written only: empty keeps the stored one, a dash removes it.",
+        "properties": {
+          "auto_search": {
+            "type": "boolean"
+          },
+          "blocked_words": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "category": {
+            "type": "string"
+          },
+          "folder": {
+            "type": "string"
+          },
+          "igdb_client_id": {
+            "type": "string"
+          },
+          "igdb_client_secret": {
+            "type": "string",
+            "writeOnly": true
+          },
+          "igdb_client_secret_set": {
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "lookup": {
+            "enum": [
+              "",
+              "igdb",
+              "rawg"
+            ],
+            "readOnly": true,
+            "type": "string"
+          },
+          "max_size_gb": {
+            "type": "integer"
+          },
+          "min_seeders": {
+            "type": "integer"
+          },
+          "min_size_mb": {
+            "type": "integer"
+          },
+          "place": {
+            "enum": [
+              "link",
+              "copy",
+              "move"
+            ],
+            "type": "string"
+          },
+          "platform": {
+            "type": "string"
+          },
+          "prefer": {
+            "enum": [
+              "",
+              "torrent",
+              "usenet"
+            ],
+            "type": "string"
+          },
+          "preferred_words": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "rawg_key": {
+            "type": "string",
+            "writeOnly": true
+          },
+          "rawg_key_set": {
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "search_hours": {
+            "type": "integer"
+          },
+          "sources": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
       "GateDefaults": {
         "properties": {
           "bulk_search_respects_gate": {
@@ -18117,6 +18537,630 @@
         "x-holyarrs-scope": "write"
       }
     },
+    "/api/v1/games": {
+      "get": {
+        "description": "Every kept game with its newest download.",
+        "operationId": "listGames",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Game"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "The games."
+          }
+        },
+        "summary": "Games",
+        "tags": [
+          "Games"
+        ],
+        "x-holyarrs-part": "games",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "read"
+      },
+      "post": {
+        "description": "Keeps a game looked up on IGDB or RAWG for one platform. search_now looks for it on the Sources at once.",
+        "operationId": "addGame",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "auto_search": {
+                    "type": "boolean"
+                  },
+                  "platform": {
+                    "type": "string"
+                  },
+                  "search_now": {
+                    "type": "boolean"
+                  },
+                  "source": {
+                    "enum": [
+                      "igdb",
+                      "rawg"
+                    ],
+                    "type": "string"
+                  },
+                  "source_id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "source",
+                  "source_id"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Game"
+                }
+              }
+            },
+            "description": "Kept."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Missing source or source_id."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Already kept for that platform."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No IGDB or RAWG keys."
+          }
+        },
+        "summary": "Keep a game",
+        "tags": [
+          "Games"
+        ],
+        "x-holyarrs-part": "games",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "write"
+      }
+    },
+    "/api/v1/games/lookup": {
+      "get": {
+        "description": "Looks games up by name on IGDB, or RAWG when only its key is set.",
+        "operationId": "lookupGames",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/GameFound"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Up to 20 games."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No q."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No IGDB or RAWG keys."
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The service did not answer."
+          }
+        },
+        "summary": "Look up games",
+        "tags": [
+          "Games"
+        ],
+        "x-holyarrs-part": "games",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "read"
+      }
+    },
+    "/api/v1/games/platforms": {
+      "get": {
+        "description": "The platforms a game can be kept for.",
+        "operationId": "listGamePlatforms",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/GamePlatform"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "The platforms."
+          }
+        },
+        "summary": "Game platforms",
+        "tags": [
+          "Games"
+        ],
+        "x-holyarrs-part": "games",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "read"
+      }
+    },
+    "/api/v1/games/releases/{id}/pick": {
+      "post": {
+        "description": "Sends one kept Release to a Downloader, even one the score refused.",
+        "operationId": "pickGameRelease",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GameDownload"
+                }
+              }
+            },
+            "description": "Sent."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No such Release."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No Downloader takes it."
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The Downloader refused it."
+          }
+        },
+        "summary": "Send a game Release",
+        "tags": [
+          "Games"
+        ],
+        "x-holyarrs-part": "games",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "write"
+      }
+    },
+    "/api/v1/games/releases/{id}/turn-down": {
+      "post": {
+        "description": "Keeps a Release from ever being picked for its game.",
+        "operationId": "turnDownGameRelease",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Turned down."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No such Release."
+          }
+        },
+        "summary": "Turn down a game Release",
+        "tags": [
+          "Games"
+        ],
+        "x-holyarrs-part": "games",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "write"
+      }
+    },
+    "/api/v1/games/{id}": {
+      "delete": {
+        "description": "Forgets the game, its Releases and download records. Placed files and Downloader jobs stay.",
+        "operationId": "removeGame",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Forgotten."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No such game."
+          }
+        },
+        "summary": "Forget a game",
+        "tags": [
+          "Games"
+        ],
+        "x-holyarrs-part": "games",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "write"
+      },
+      "get": {
+        "description": "A game with its downloads and the Releases its last search kept.",
+        "operationId": "getGame",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GameView"
+                }
+              }
+            },
+            "description": "The game."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No such game."
+          }
+        },
+        "summary": "A game",
+        "tags": [
+          "Games"
+        ],
+        "x-holyarrs-part": "games",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "read"
+      },
+      "put": {
+        "description": "Turns its automatic search on or off.",
+        "operationId": "editGame",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "auto_search": {
+                    "type": "boolean"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GameView"
+                }
+              }
+            },
+            "description": "The game."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No such game."
+          }
+        },
+        "summary": "Change a game",
+        "tags": [
+          "Games"
+        ],
+        "x-holyarrs-part": "games",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "write"
+      }
+    },
+    "/api/v1/games/{id}/look-again": {
+      "post": {
+        "description": "Puts a game back to being looked for, as when its files are gone.",
+        "operationId": "lookForGameAgain",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GameView"
+                }
+              }
+            },
+            "description": "The game."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No such game."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "It is downloading."
+          }
+        },
+        "summary": "Look for a game again",
+        "tags": [
+          "Games"
+        ],
+        "x-holyarrs-part": "games",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "write"
+      }
+    },
+    "/api/v1/games/{id}/refresh": {
+      "post": {
+        "description": "Reads the game's details again from IGDB or RAWG.",
+        "operationId": "refreshGame",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GameView"
+                }
+              }
+            },
+            "description": "The game."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No such game."
+          }
+        },
+        "summary": "Refresh a game's details",
+        "tags": [
+          "Games"
+        ],
+        "x-holyarrs-part": "games",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "write"
+      }
+    },
+    "/api/v1/games/{id}/search": {
+      "post": {
+        "description": "Asks the Sources for the game and scores what they found. pick sends the best Release that fits.",
+        "operationId": "searchGame",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "pick": {
+                    "type": "boolean"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GameOutcome"
+                }
+              }
+            },
+            "description": "What the search found."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Already being searched."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No Source can be searched for games."
+          }
+        },
+        "summary": "Search for a game",
+        "tags": [
+          "Games"
+        ],
+        "x-holyarrs-part": "games",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "write"
+      }
+    },
     "/api/v1/health": {
       "get": {
         "description": "Version, schema, uptime, write waits, Sources, Downloaders and live clients. The health checks are at /health/checks.",
@@ -28582,6 +29626,74 @@
           "Settings"
         ],
         "x-holyarrs-part": "media",
+        "x-holyarrs-permission": "settings",
+        "x-holyarrs-scope": "write"
+      }
+    },
+    "/api/v1/settings/games": {
+      "get": {
+        "description": "Where games are placed, how they are searched and scored, and which keys lookups use.",
+        "operationId": "getGamesSettings",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GamesSettings"
+                }
+              }
+            },
+            "description": "Settings."
+          }
+        },
+        "summary": "Games settings",
+        "tags": [
+          "Settings"
+        ],
+        "x-holyarrs-part": "games",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "read"
+      },
+      "put": {
+        "description": "Every field is saved as sent; a left-out key keeps its stored value.",
+        "operationId": "putGamesSettings",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GamesSettings"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GamesSettings"
+                }
+              }
+            },
+            "description": "Saved."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "A value is not valid."
+          }
+        },
+        "summary": "Change the Games settings",
+        "tags": [
+          "Settings"
+        ],
+        "x-holyarrs-part": "games",
         "x-holyarrs-permission": "settings",
         "x-holyarrs-scope": "write"
       }

@@ -46,6 +46,7 @@ export const sections: Section[] = [
 	{ href: '/settings/library-folders', group: 'library', tint: 'blue', get label() { return t('core.settings.libraryFolders.label'); }, icon: 'folder', get about() { return t('core.settings.libraryFolders.about'); } },
 	{ href: '/settings/title-defaults', group: 'library', tint: 'orange', get label() { return t('core.settings.titleDefaults.label'); }, icon: 'tv', get about() { return t('core.settings.titleDefaults.about'); }, need: 'library' },
 	{ href: '/settings/music', group: 'library', tint: 'pink', get label() { return t('core.settings.music.label'); }, icon: 'music', get about() { return t('core.settings.music.about'); } },
+	{ href: '/settings/games', group: 'library', tint: 'purple', get label() { return t('core.settings.games.label'); }, icon: 'gamepad', get about() { return t('core.settings.games.about'); }, need: 'library' },
 	{ href: '/settings/subtitles', group: 'library', tint: 'amber', get label() { return t('core.settings.subtitles.label'); }, icon: 'subtitle', get about() { return t('core.settings.subtitles.about'); } },
 	{ href: '/settings/naming', group: 'library', tint: 'teal', get label() { return t('core.settings.naming.label'); }, icon: 'film', get about() { return t('core.settings.naming.about'); } },
 	{ href: '/settings/parts', group: 'library', tint: 'graphite', get label() { return t('core.settings.parts.label'); }, icon: 'grid', get about() { return t('core.settings.parts.about'); }, need: 'users' },

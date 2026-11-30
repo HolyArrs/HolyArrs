@@ -576,5 +576,6 @@
 	"mediafiles.releaseSheet.checkHint": "Se hvad dine Kilder har, før du tilføjer den. Intet tilføjes, før du vælger en.",
 	"mediafiles.delete.handsOffKept": "Hands-off-tilstand er slået til, så filerne bliver i Downloader.",
 	"mediafiles.releaseSheet.openPage": "Åbn siden for {name} på {source}",
-	"mediafiles.byHand.moved": "Flyttet til Biblioteket"
+	"mediafiles.byHand.moved": "Flyttet til Biblioteket",
+	"mediafiles.parts.stopsGames": "game lookups, searches, and placing finished games"
 }

@@ -576,5 +576,6 @@
 	"mediafiles.releaseSheet.checkHint": "Lihat apa yang dimiliki Sumber Anda sebelum menambahkannya. Tidak ada yang ditambahkan sampai Anda memilih satu.",
 	"mediafiles.delete.handsOffKept": "Mode lepas tangan aktif, jadi file tetap di pengunduh.",
 	"mediafiles.releaseSheet.openPage": "Buka halaman {name} di {source}",
-	"mediafiles.byHand.moved": "Dipindahkan ke Pustaka"
+	"mediafiles.byHand.moved": "Dipindahkan ke Pustaka",
+	"mediafiles.parts.stopsGames": "game lookups, searches, and placing finished games"
 }

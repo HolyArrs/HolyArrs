@@ -576,5 +576,6 @@
 	"mediafiles.releaseSheet.checkHint": "See what your Sources have before you add it. Nothing is added until you pick one.",
 	"mediafiles.delete.handsOffKept": "Hands-off mode is on, so the files stay in the Downloader.",
 	"mediafiles.releaseSheet.openPage": "Open the page for {name} on {source}",
-	"mediafiles.byHand.moved": "Moved to the Library"
+	"mediafiles.byHand.moved": "Moved to the Library",
+	"mediafiles.parts.stopsGames": "game lookups, searches, and placing finished games"
 }

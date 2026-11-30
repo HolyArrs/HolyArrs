@@ -1,5 +1,6 @@
 // Package parts holds the parts a person can turn on, off or restart
-// while the app runs (Movies, Shows, Music, Subtitles, Requests, Sources),
+// while the app runs (Movies, Shows, Music, Subtitles, Requests, Sources,
+// Games),
 // the one table that says which routes, screens, background loops and Job
 // kinds belong to which part, and the Control that switches them.
 // Everything not in a part is the core: sign-in and accounts, Downloaders
@@ -27,6 +28,7 @@ const (
 	Subtitles Part = "subtitles"
 	Wishlist  Part = "wishlist"
 	Sources   Part = "sources"
+	Games     Part = "games"
 
 	Core    = startup.Core
 	Media   = startup.Media
@@ -78,6 +80,7 @@ var (
 	music     = Of(Music)
 	subtitles = Of(Subtitles)
 	wishlist  = Of(Wishlist)
+	games     = Of(Games)
 )
 
 // routeOwners gives every route the server registers its owner. A test in
@@ -714,6 +717,22 @@ var routeOwners = map[string]Owner{
 	"GET /api/v1/albums/{id}/tracks": music,
 	"GET /api/v1/albums/{id}/cover":  music,
 	"PUT /api/v1/albums/{id}":        music,
+
+	// Games.
+	"GET /api/v1/games":                          games,
+	"POST /api/v1/games":                         games,
+	"GET /api/v1/games/lookup":                   games,
+	"GET /api/v1/games/platforms":                games,
+	"GET /api/v1/games/{id}":                     games,
+	"PUT /api/v1/games/{id}":                     games,
+	"DELETE /api/v1/games/{id}":                  games,
+	"POST /api/v1/games/{id}/search":             games,
+	"POST /api/v1/games/{id}/refresh":            games,
+	"POST /api/v1/games/{id}/look-again":         games,
+	"POST /api/v1/games/releases/{id}/pick":      games,
+	"POST /api/v1/games/releases/{id}/turn-down": games,
+	"GET /api/v1/settings/games":                 games,
+	"PUT /api/v1/settings/games":                 games,
 
 	// Subtitles (4.16).
 	"GET /api/v1/settings/subtitles":            subtitles,

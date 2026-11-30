@@ -13,7 +13,7 @@ const screens = {
 };
 
 function answer(off: PartName[]): PartsAnswer {
-	const names: Record<PartName, string> = { movies: 'Movies', shows: 'TV shows', music: 'Music', subtitles: 'Subtitles', wishlist: 'Requests', sources: 'Sources' };
+	const names: Record<PartName, string> = { movies: 'Movies', shows: 'TV shows', music: 'Music', subtitles: 'Subtitles', wishlist: 'Requests', sources: 'Sources', games: 'Games' };
 	return {
 		parts: (Object.keys(names) as PartName[]).map((p) => ({ part: p, name: names[p], on: !off.includes(p), state: off.includes(p) ? 'off' : 'running' })),
 		screens,

@@ -576,5 +576,6 @@
 	"mediafiles.releaseSheet.checkHint": "Nézd meg, mi van a Forrásaidnál, mielőtt hozzáadod. Semmi sem kerül be, amíg nem választasz egyet.",
 	"mediafiles.delete.handsOffKept": "A beavatkozásmentes mód be van kapcsolva, így a fájlok a letöltőben maradnak.",
 	"mediafiles.releaseSheet.openPage": "{name} oldalának megnyitása itt: {source}",
-	"mediafiles.byHand.moved": "Áthelyezve a Könyvtárba"
+	"mediafiles.byHand.moved": "Áthelyezve a Könyvtárba",
+	"mediafiles.parts.stopsGames": "game lookups, searches, and placing finished games"
 }

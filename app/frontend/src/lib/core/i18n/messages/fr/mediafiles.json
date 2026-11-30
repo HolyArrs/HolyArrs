@@ -576,5 +576,6 @@
 	"mediafiles.releaseSheet.checkHint": "Regardez ce que vos Sources proposent avant de l'ajouter. Rien n'est ajouté tant que vous n'en choisissez pas une.",
 	"mediafiles.delete.handsOffKept": "Le mode sans intervention est activé, les fichiers restent donc dans le client de téléchargement.",
 	"mediafiles.releaseSheet.openPage": "Ouvrir la page de {name} sur {source}",
-	"mediafiles.byHand.moved": "Déplacé dans la Bibliothèque"
+	"mediafiles.byHand.moved": "Déplacé dans la Bibliothèque",
+	"mediafiles.parts.stopsGames": "game lookups, searches, and placing finished games"
 }

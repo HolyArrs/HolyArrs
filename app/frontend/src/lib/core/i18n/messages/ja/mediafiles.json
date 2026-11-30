@@ -576,5 +576,6 @@
 	"mediafiles.releaseSheet.checkHint": "追加する前にソースにあるものを確認できます。選ぶまで何も追加されません。",
 	"mediafiles.delete.handsOffKept": "ハンズオフモードがオンのため、ファイルはダウンローダーに残ります。",
 	"mediafiles.releaseSheet.openPage": "{source} で {name} のページを開く",
-	"mediafiles.byHand.moved": "ライブラリへ移動しました"
+	"mediafiles.byHand.moved": "ライブラリへ移動しました",
+	"mediafiles.parts.stopsGames": "game lookups, searches, and placing finished games"
 }

@@ -576,5 +576,6 @@
 	"mediafiles.releaseSheet.checkHint": "Подивіться, що мають ваші Джерела, перш ніж додавати. Нічого не додасться, доки ви не виберете реліз.",
 	"mediafiles.delete.handsOffKept": "Режим «без втручання» увімкнено, тож файли лишаються в завантажувачі.",
 	"mediafiles.releaseSheet.openPage": "Відкрити сторінку {name} на {source}",
-	"mediafiles.byHand.moved": "Переміщено до Бібліотеки"
+	"mediafiles.byHand.moved": "Переміщено до Бібліотеки",
+	"mediafiles.parts.stopsGames": "game lookups, searches, and placing finished games"
 }

@@ -576,5 +576,6 @@
 	"mediafiles.releaseSheet.checkHint": "추가하기 전에 소스에 무엇이 있는지 확인하세요. 하나를 고르기 전까지는 아무것도 추가되지 않습니다.",
 	"mediafiles.delete.handsOffKept": "핸즈오프 모드가 켜져 있어 파일이 다운로더에 남습니다.",
 	"mediafiles.releaseSheet.openPage": "{source}에서 {name} 페이지 열기",
-	"mediafiles.byHand.moved": "라이브러리로 이동함"
+	"mediafiles.byHand.moved": "라이브러리로 이동함",
+	"mediafiles.parts.stopsGames": "game lookups, searches, and placing finished games"
 }

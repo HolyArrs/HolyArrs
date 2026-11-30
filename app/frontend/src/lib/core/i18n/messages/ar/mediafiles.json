@@ -576,5 +576,6 @@
 	"mediafiles.releaseSheet.checkHint": "اطّلع على ما لدى مصادرك قبل إضافته. لن يُضاف شيء حتى تختار إصداراً.",
 	"mediafiles.delete.handsOffKept": "وضع عدم التدخل مفعّل، لذا تبقى الملفات في برنامج التنزيل.",
 	"mediafiles.releaseSheet.openPage": "افتح صفحة {name} على {source}",
-	"mediafiles.byHand.moved": "نُقل إلى المكتبة"
+	"mediafiles.byHand.moved": "نُقل إلى المكتبة",
+	"mediafiles.parts.stopsGames": "game lookups, searches, and placing finished games"
 }

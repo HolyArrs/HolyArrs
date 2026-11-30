@@ -576,5 +576,6 @@
 	"mediafiles.releaseSheet.groupBlocked": "Lokað á {group}",
 	"mediafiles.releaseSheet.groupBlockedHint": "Aldrei valið aftur með þessum valreglum",
 	"mediafiles.releaseSheet.blockGroupFailed": "Ekki tókst að loka á hópinn",
-  "mediafiles.byHand.moved": "Fært í Safnið"
+  "mediafiles.byHand.moved": "Fært í Safnið",
+  "mediafiles.parts.stopsGames": "game lookups, searches, and placing finished games"
 }
