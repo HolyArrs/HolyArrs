@@ -802,6 +802,7 @@
 	"discover.calendar.searchMissing": "Eksik {n} öğeyi ara",
 	"discover.calendar.searchingMissing": "Eksik {n} öğe aranıyor",
 	"discover.titleOwned.checkReleases": "Sürümlere bak",
+	"discover.titlePage.checkShowWhy": "Sürüm denetimi yalnızca filmler içindir. Bir dizinin sürümleri sezon ve bölüm başına bulunur; diziyi kitaplığa ekleyin ve Sürümler sekmesine bakın",
 	"discover.titleOwned.downloaded": "İndirildi",
 	"discover.titleLibrary.leftInDownloader": "Dosyalar indiricide kalır.",
 	"discover.titleLibrary.leftInDownloaderShort": "İndirildi · indiricide bırakıldı",

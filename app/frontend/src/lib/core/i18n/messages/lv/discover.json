@@ -802,6 +802,7 @@
 	"discover.calendar.searchMissing": "Meklēt {n} trūkstošos",
 	"discover.calendar.searchingMissing": "Meklē {n} trūkstošos",
 	"discover.titleOwned.checkReleases": "Pārbaudīt izlaidumus",
+	"discover.titlePage.checkShowWhy": "Izlaidumu pārbaude ir tikai filmām. Seriāla izlaidumi tiek meklēti pa sezonām un sērijām, tāpēc pievienojiet to bibliotēkai un skatiet cilni Izlaidumi",
 	"discover.titleOwned.downloaded": "Lejupielādēts",
 	"discover.titleLibrary.leftInDownloader": "Faili paliek lejupielādētājā.",
 	"discover.titleLibrary.leftInDownloaderShort": "Lejupielādēts · atstāts lejupielādētājā",

@@ -802,6 +802,7 @@
 	"discover.calendar.searchMissing": "Procurar {n} em falta",
 	"discover.calendar.searchingMissing": "A procurar {n} em falta",
 	"discover.titleOwned.checkReleases": "Ver lançamentos",
+	"discover.titlePage.checkShowWhy": "Verificar lançamentos é só para filmes. Os lançamentos de uma série são procurados por época e episódio: adicione-a à biblioteca e veja o separador Lançamentos",
 	"discover.titleOwned.downloaded": "Transferido",
 	"discover.titleLibrary.leftInDownloader": "Os ficheiros ficam no gestor de downloads.",
 	"discover.titleLibrary.leftInDownloaderShort": "Transferido · deixado no gestor de downloads",

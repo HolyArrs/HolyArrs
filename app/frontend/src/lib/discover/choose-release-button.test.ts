@@ -34,4 +34,10 @@ describe('Check releases on the title page', () => {
 		expect(reset).toContain('untrack(');
 		expect(reset.slice(0, reset.indexOf('untrack('))).not.toContain('rulesId');
 	});
+	it('shows shows a disabled Check releases that says why, instead of nothing', () => {
+		const line = src.split('\n').find((l) => l.includes('data-testid="hero-choose-release-show"')) ?? '';
+		expect(line).toContain('disabled');
+		expect(line).toContain("t('discover.titlePage.checkShowWhy')");
+		expect(line).not.toContain('checkOpen');
+	});
 });

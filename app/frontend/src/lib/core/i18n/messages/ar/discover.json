@@ -802,6 +802,7 @@
 	"discover.calendar.searchMissing": "ابحث عن {n} مفقود",
 	"discover.calendar.searchingMissing": "جارٍ البحث عن {n} مفقود",
 	"discover.titleOwned.checkReleases": "تحقق من الإصدارات",
+	"discover.titlePage.checkShowWhy": "التحقق من الإصدارات متاح للأفلام فقط. تُوجد إصدارات المسلسل لكل موسم وحلقة، لذا أضفه إلى المكتبة وتحقق من تبويب الإصدارات",
 	"discover.titleOwned.downloaded": "تم التنزيل",
 	"discover.titleLibrary.leftInDownloader": "تبقى الملفات في برنامج التنزيل.",
 	"discover.titleLibrary.leftInDownloaderShort": "تم التنزيل · بقي في برنامج التنزيل",

@@ -802,6 +802,7 @@
 	"discover.calendar.searchMissing": "Търси {n} липсващи",
 	"discover.calendar.searchingMissing": "Търсене на {n} липсващи",
 	"discover.titleOwned.checkReleases": "Провери изданията",
+	"discover.titlePage.checkShowWhy": "Проверката на издания е за филми. Изданията на сериал се търсят по сезон и епизод, затова го добавете в библиотеката и проверете от раздел „Издания“",
 	"discover.titleOwned.downloaded": "Изтеглено",
 	"discover.titleLibrary.leftInDownloader": "Файловете остават в програмата за изтегляне.",
 	"discover.titleLibrary.leftInDownloaderShort": "Изтеглено · остава в програмата за изтегляне",

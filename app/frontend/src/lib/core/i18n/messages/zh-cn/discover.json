@@ -802,6 +802,7 @@
 	"discover.calendar.searchMissing": "搜索 {n} 个缺失项",
 	"discover.calendar.searchingMissing": "正在搜索 {n} 个缺失项",
 	"discover.titleOwned.checkReleases": "查看发布",
+	"discover.titlePage.checkShowWhy": "检查发行版仅适用于电影。剧集的发行版按季和集查找，请先加入媒体库，再到其“发行版”标签页查看",
 	"discover.titleOwned.downloaded": "已下载",
 	"discover.titleLibrary.leftInDownloader": "文件留在下载器中。",
 	"discover.titleLibrary.leftInDownloaderShort": "已下载 · 留在下载器中",

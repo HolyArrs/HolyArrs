@@ -802,6 +802,7 @@
 	"discover.calendar.searchMissing": "Ieškoti {n} trūkstamų",
 	"discover.calendar.searchingMissing": "Ieškoma {n} trūkstamų",
 	"discover.titleOwned.checkReleases": "Tikrinti leidimus",
+	"discover.titlePage.checkShowWhy": "Leidimų patikra skirta tik filmams. Serialo leidimai ieškomi pagal sezoną ir seriją, todėl pridėkite jį į biblioteką ir žiūrėkite skirtuką Leidimai",
 	"discover.titleOwned.downloaded": "Atsisiųsta",
 	"discover.titleLibrary.leftInDownloader": "Failai lieka atsisiuntėjuje.",
 	"discover.titleLibrary.leftInDownloaderShort": "Atsisiųsta · palikta atsisiuntėjuje",

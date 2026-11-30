@@ -802,6 +802,7 @@
 	"discover.calendar.searchMissing": "Traži {n} koji nedostaju",
 	"discover.calendar.searchingMissing": "Traže se {n} koji nedostaju",
 	"discover.titleOwned.checkReleases": "Provjeri izdanja",
+	"discover.titlePage.checkShowWhy": "Provjera izdanja je samo za filmove. Izdanja serije traže se po sezoni i epizodi, zato je dodajte u knjižnicu i provjerite karticu Izdanja",
 	"discover.titleOwned.downloaded": "Preuzeto",
 	"discover.titleLibrary.leftInDownloader": "Datoteke ostaju u preuzimatelju.",
 	"discover.titleLibrary.leftInDownloaderShort": "Preuzeto · ostavljeno u preuzimatelju",

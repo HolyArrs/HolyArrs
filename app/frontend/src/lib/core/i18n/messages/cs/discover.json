@@ -802,6 +802,7 @@
 	"discover.calendar.searchMissing": "Hledat {n} chybějící",
 	"discover.calendar.searchingMissing": "Hledá se {n} chybějících",
 	"discover.titleOwned.checkReleases": "Zkontrolovat vydání",
+	"discover.titlePage.checkShowWhy": "Kontrola vydání je jen pro filmy. Vydání seriálu se hledají podle řady a epizody, proto ho přidejte do knihovny a podívejte se na kartě Vydání",
 	"discover.titleOwned.downloaded": "Staženo",
 	"discover.titleLibrary.leftInDownloader": "Soubory zůstávají ve stahovači.",
 	"discover.titleLibrary.leftInDownloaderShort": "Staženo · ponecháno ve stahovači",

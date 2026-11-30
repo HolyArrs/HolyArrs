@@ -802,6 +802,7 @@
 	"discover.calendar.searchMissing": "누락된 {n}개 검색",
 	"discover.calendar.searchingMissing": "누락된 {n}개 검색 중",
 	"discover.titleOwned.checkReleases": "릴리스 확인",
+	"discover.titlePage.checkShowWhy": "릴리스 확인은 영화 전용입니다. 시리즈의 릴리스는 시즌과 에피소드별로 찾으므로 라이브러리에 추가한 뒤 릴리스 탭에서 확인하세요",
 	"discover.titleOwned.downloaded": "다운로드됨",
 	"discover.titleLibrary.leftInDownloader": "파일은 다운로더에 남습니다.",
 	"discover.titleLibrary.leftInDownloaderShort": "다운로드됨 · 다운로더에 남음",

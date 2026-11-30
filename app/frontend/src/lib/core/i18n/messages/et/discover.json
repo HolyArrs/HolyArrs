@@ -802,6 +802,7 @@
 	"discover.calendar.searchMissing": "Otsi {n} puuduvat",
 	"discover.calendar.searchingMissing": "Otsitakse {n} puuduvat",
 	"discover.titleOwned.checkReleases": "Kontrolli väljalaskeid",
+	"discover.titlePage.checkShowWhy": "Väljaannete kontroll on ainult filmidele. Sarja väljaandeid leitakse hooaja ja episoodi kaupa, nii et lisa see kogusse ja vaata vahekaarti Väljaanded",
 	"discover.titleOwned.downloaded": "Alla laaditud",
 	"discover.titleLibrary.leftInDownloader": "Failid jäävad allalaadijasse.",
 	"discover.titleLibrary.leftInDownloaderShort": "Alla laaditud · jäi allalaadijasse",

@@ -802,6 +802,7 @@
 	"discover.calendar.searchMissing": "Søg efter {n} manglende",
 	"discover.calendar.searchingMissing": "Søger efter {n} manglende",
 	"discover.titleOwned.checkReleases": "Tjek udgivelser",
+	"discover.titlePage.checkShowWhy": "Tjek udgivelser er kun til film. En series udgivelser findes pr. sæson og afsnit, så tilføj den til biblioteket og tjek fanen Udgivelser",
 	"discover.titleOwned.downloaded": "Downloadet",
 	"discover.titleLibrary.leftInDownloader": "Filerne bliver i Downloader.",
 	"discover.titleLibrary.leftInDownloaderShort": "Downloadet · ligger i Downloader",

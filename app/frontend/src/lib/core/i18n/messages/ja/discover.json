@@ -802,6 +802,7 @@
 	"discover.calendar.searchMissing": "不足している{n}件を検索",
 	"discover.calendar.searchingMissing": "不足している{n}件を検索中",
 	"discover.titleOwned.checkReleases": "リリースを確認",
+	"discover.titlePage.checkShowWhy": "リリースの確認は映画専用です。番組のリリースはシーズンとエピソードごとに探すため、ライブラリに追加してから「リリース」タブで確認してください",
 	"discover.titleOwned.downloaded": "ダウンロード済み",
 	"discover.titleLibrary.leftInDownloader": "ファイルはダウンローダーに残ります。",
 	"discover.titleLibrary.leftInDownloaderShort": "ダウンロード済み · ダウンローダーに保存",

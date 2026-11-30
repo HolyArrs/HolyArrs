@@ -802,6 +802,7 @@
 	"discover.calendar.searchMissing": "Caută {n} lipsă",
 	"discover.calendar.searchingMissing": "Se caută {n} lipsă",
 	"discover.titleOwned.checkReleases": "Verifică lansările",
+	"discover.titlePage.checkShowWhy": "Verificarea lansărilor este doar pentru filme. Lansările unui serial se găsesc pe sezon și episod, așa că adaugă-l în bibliotecă și vezi fila Lansări",
 	"discover.titleOwned.downloaded": "Descărcat",
 	"discover.titleLibrary.leftInDownloader": "Fișierele rămân în programul de descărcare.",
 	"discover.titleLibrary.leftInDownloaderShort": "Descărcat · lăsat în programul de descărcare",

@@ -802,6 +802,7 @@
 	"discover.calendar.searchMissing": "{n}টি অনুপস্থিত খুঁজুন",
 	"discover.calendar.searchingMissing": "{n}টি অনুপস্থিত খোঁজা হচ্ছে",
 	"discover.titleOwned.checkReleases": "রিলিজ দেখুন",
+	"discover.titlePage.checkShowWhy": "রিলিজ যাচাই শুধু সিনেমার জন্য। সিরিজের রিলিজ সিজন ও এপিসোড অনুযায়ী পাওয়া যায়, তাই এটি লাইব্রেরিতে যোগ করে রিলিজ ট্যাব থেকে দেখুন",
 	"discover.titleOwned.downloaded": "ডাউনলোড হয়েছে",
 	"discover.titleLibrary.leftInDownloader": "ফাইলগুলো ডাউনলোডারেই থাকে।",
 	"discover.titleLibrary.leftInDownloaderShort": "ডাউনলোড হয়েছে · ডাউনলোডারে রাখা",

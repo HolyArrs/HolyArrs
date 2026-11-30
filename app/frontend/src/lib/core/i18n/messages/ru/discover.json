@@ -802,6 +802,7 @@
 	"discover.calendar.searchMissing": "Искать недостающие: {n}",
 	"discover.calendar.searchingMissing": "Поиск недостающих: {n}",
 	"discover.titleOwned.checkReleases": "Проверить релизы",
+	"discover.titlePage.checkShowWhy": "Проверка релизов доступна только для фильмов. Релизы сериала ищутся по сезону и серии: добавьте его в библиотеку и откройте вкладку «Релизы»",
 	"discover.titleOwned.downloaded": "Загружено",
 	"discover.titleLibrary.leftInDownloader": "Файлы остаются в загрузчике.",
 	"discover.titleLibrary.leftInDownloaderShort": "Загружено · оставлено в загрузчике",

@@ -802,6 +802,7 @@
 	"discover.calendar.searchMissing": "Zoek {n} ontbrekende",
 	"discover.calendar.searchingMissing": "Zoeken naar {n} ontbrekende",
 	"discover.titleOwned.checkReleases": "Releases bekijken",
+	"discover.titlePage.checkShowWhy": "Releases controleren is alleen voor films. De releases van een serie worden per seizoen en aflevering gevonden: voeg hem toe aan de bibliotheek en kijk op het tabblad Releases",
 	"discover.titleOwned.downloaded": "Gedownload",
 	"discover.titleLibrary.leftInDownloader": "De bestanden blijven in de Downloader.",
 	"discover.titleLibrary.leftInDownloaderShort": "Gedownload · in de Downloader gelaten",

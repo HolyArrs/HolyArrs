@@ -802,6 +802,7 @@
 	"discover.calendar.searchMissing": "Tìm {n} mục còn thiếu",
 	"discover.calendar.searchingMissing": "Đang tìm {n} mục còn thiếu",
 	"discover.titleOwned.checkReleases": "Xem bản phát hành",
+	"discover.titlePage.checkShowWhy": "Kiểm tra bản phát hành chỉ dành cho phim. Bản phát hành của loạt phim được tìm theo mùa và tập, nên hãy thêm vào Thư viện rồi xem tab Bản phát hành",
 	"discover.titleOwned.downloaded": "Đã tải xuống",
 	"discover.titleLibrary.leftInDownloader": "Tệp nằm lại trong trình tải.",
 	"discover.titleLibrary.leftInDownloaderShort": "Đã tải xuống · để lại trong trình tải",

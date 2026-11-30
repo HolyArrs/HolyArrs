@@ -802,6 +802,7 @@
 	"discover.calendar.searchMissing": "ค้นหา {n} รายการที่ขาด",
 	"discover.calendar.searchingMissing": "กำลังค้นหา {n} รายการที่ขาด",
 	"discover.titleOwned.checkReleases": "ตรวจรีลีส",
+	"discover.titlePage.checkShowWhy": "การตรวจสอบรีลีสใช้ได้กับภาพยนตร์เท่านั้น รีลีสของซีรีส์หาได้ตามซีซันและตอน ให้เพิ่มลงคลังแล้วดูที่แท็บรีลีส",
 	"discover.titleOwned.downloaded": "ดาวน์โหลดแล้ว",
 	"discover.titleLibrary.leftInDownloader": "ไฟล์จะอยู่ในตัวดาวน์โหลด",
 	"discover.titleLibrary.leftInDownloaderShort": "ดาวน์โหลดแล้ว · อยู่ในตัวดาวน์โหลด",

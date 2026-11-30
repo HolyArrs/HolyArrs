@@ -802,6 +802,7 @@
 	"discover.calendar.searchMissing": "Chercher {n} manquants",
 	"discover.calendar.searchingMissing": "Recherche de {n} manquants",
 	"discover.titleOwned.checkReleases": "Voir les sorties",
+	"discover.titlePage.checkShowWhy": "Vérifier les versions ne concerne que les films. Les versions d'une série se trouvent par saison et par épisode : ajoutez-la à la bibliothèque et ouvrez l'onglet Versions",
 	"discover.titleOwned.downloaded": "Téléchargé",
 	"discover.titleLibrary.leftInDownloader": "Les fichiers restent dans le client de téléchargement.",
 	"discover.titleLibrary.leftInDownloaderShort": "Téléchargé · laissé dans le client de téléchargement",

@@ -802,6 +802,7 @@
 	"discover.calendar.searchMissing": "Leita að {n} sem vantar",
 	"discover.calendar.searchingMissing": "Leitar að {n} sem vantar",
 	"discover.titleOwned.checkReleases": "Skoða útgáfur",
+	"discover.titlePage.checkShowWhy": "Athugun útgáfa er aðeins fyrir kvikmyndir. Útgáfur þátta finnast eftir þáttaröð og þætti, svo bættu þættinum í safnið og skoðaðu flipann Útgáfur",
 	"discover.titleOwned.downloaded": "Sótt",
 	"discover.titleLibrary.leftInDownloader": "Skrárnar verða áfram í niðurhalaranum.",
 	"discover.titleLibrary.leftInDownloaderShort": "Sótt · skilið eftir í niðurhalaranum",
