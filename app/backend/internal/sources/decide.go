@@ -92,46 +92,66 @@ func (c slotCtx) ref() mediafiles.TitleRef {
 	return ref
 }
 
-// dedupe drops repeats of one Release across Sources, matching on the lower-cased name or on the info hash.
+// dedupe drops repeats of one Release: the same info hash, the same item of one Source, or the same
+// name from two Sources when neither copy has a hash.
 func dedupe(all []found) []found { return dedupeEach(all, nil) }
 
 // dedupeEach is dedupe that tells dropped about each repeat it leaves out.
+// Different torrents can share a name (#715), so a name alone never merges two results that each carry a hash
+// or two items of one Source. Results with a hash are judged first, so the order of results never hides one.
 func dedupeEach(all []found, dropped func(found)) []found {
 	seen := map[string]bool{}
-	var out []found
-	for _, f := range all {
-		// Two different torrents can share a name; with a hash on both, the hash alone tells them apart.
-		name := "n:" + strings.ToLower(strings.TrimSpace(f.item.Title))
-		var keys []string
-		if f.item.InfoHash != "" {
-			keys = []string{"h:" + strings.ToLower(f.item.InfoHash)}
-		} else {
-			keys = []string{name}
+	names := map[string]int64{} // name -> Source of the first copy kept; -1 once two Sources kept it
+	drop := make([]bool, len(all))
+	nameOf := func(f found) string { return strings.ToLower(strings.TrimSpace(f.item.Title)) }
+	itemOf := func(f found) string {
+		id := strings.TrimSpace(f.item.GUID)
+		if id == "" {
+			id = strings.TrimSpace(f.item.Link)
 		}
-		dup := false
-		for _, k := range keys {
-			dup = dup || seen[k]
+		if id == "" {
+			id = "n:" + nameOf(f)
 		}
-		if f.item.InfoHash != "" {
-			// A copy with no hash that already took this name stands for it.
-			dup = dup || seen["u:"+name]
-		} else {
-			dup = dup || seen["a:"+name]
+		return "i:" + strconv.FormatInt(f.src.ID, 10) + ":" + id
+	}
+	keep := func(f found) {
+		n := nameOf(f)
+		if s, ok := names[n]; !ok {
+			names[n] = f.src.ID
+		} else if s != f.src.ID {
+			names[n] = -1
 		}
-		if !dup {
-			seen["a:"+name] = true
-			if f.item.InfoHash == "" {
-				seen["u:"+name] = true
+	}
+	for pass := 0; pass < 2; pass++ {
+		for i, f := range all {
+			hashed := f.item.InfoHash != ""
+			if hashed != (pass == 0) {
+				continue
 			}
+			item := itemOf(f)
+			dup := seen[item]
+			if hashed {
+				h := "h:" + strings.ToLower(f.item.InfoHash)
+				dup = dup || seen[h]
+				seen[h] = true
+			} else if s, ok := names[nameOf(f)]; ok && s != f.src.ID {
+				dup = true // the same release from another Source
+			}
+			seen[item] = true
+			if dup {
+				drop[i] = true
+				continue
+			}
+			keep(f)
 		}
-		if dup {
+	}
+	var out []found
+	for i, f := range all {
+		if drop[i] {
 			if dropped != nil {
 				dropped(f)
 			}
 			continue
-		}
-		for _, k := range keys {
-			seen[k] = true
 		}
 		out = append(out, f)
 	}
