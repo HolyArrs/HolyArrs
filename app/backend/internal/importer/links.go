@@ -157,3 +157,18 @@ func placeSymlink(s mediafiles.PlanStep) mediafiles.PlaceResult {
 	r.Outcome, r.PlacedBy, r.Linked = "placed", "copy", true
 	return r
 }
+
+// linkStep settles a link source before the plain-file checks: a dead
+// link is refused, and a link already placed at the target is done.
+func linkStep(s mediafiles.PlanStep, isLink bool, r mediafiles.PlaceResult) (mediafiles.PlaceResult, bool) {
+	if DeadLink(s.SourceFile) {
+		r.Outcome, r.Error = "refused", deadLinkWhy
+		return r, true
+	}
+	if isLink && sameLinkTarget(s.SourceFile, s.TargetPath) {
+		// Import again after the link was placed: it is there already.
+		r.Outcome, r.PlacedBy = "placed", "copy"
+		return r, true
+	}
+	return r, false
+}
