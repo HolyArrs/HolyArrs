@@ -100,6 +100,11 @@ func TestQbitAddStoppedAndFilePriority(t *testing.T) {
 			t.Fatalf("add %d: stopped %q paused %q, want %q", i, f.added[i]["stopped"], f.added[i]["paused"], want)
 		}
 	}
+	for i, want := range []string{"MetadataReceived", "", ""} {
+		if f.added[i]["stopCondition"] != want {
+			t.Fatalf("add %d: stopCondition %q, want %q", i, f.added[i]["stopCondition"], want)
+		}
+	}
 	f.set(hash, map[string]any{"name": "Lab.Show.S01", "category": "holyarrs", "state": "stoppedDL"})
 	f.files[hash] = packFiles()
 	f.files[hash][2]["priority"] = 0
