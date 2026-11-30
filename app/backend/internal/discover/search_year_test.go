@@ -29,3 +29,24 @@ func TestWithYearMoviesYearFirst(t *testing.T) {
 		t.Fatalf("no year: %d", n)
 	}
 }
+
+func TestIDOrYearText(t *testing.T) {
+	for _, c := range []struct {
+		name string
+		year int
+		q    string
+		byID bool
+		want float64
+	}{
+		{"Strike", 2017, "Strike 2017", false, 1},                  // the year is the year
+		{"Strike", 2010, "Strike 2017", false, 0.8},                // another year: a step lower
+		{"Blade Runner 2049", 2017, "Blade Runner 2049", false, 1}, // a year in the title still matches fully
+		{"Other Film", 1990, "tmdb:72748", true, 1},                // an id is a full match
+		{"Strike Back", 2010, "Strike", false, 1},                  // no year: as before
+		{"Lucky", 2017, "Strike 2017", false, 0.3},                 // a row the source matched another way
+	} {
+		if got := idOrYearText(c.byID, c.name, c.year, c.q); got < c.want-1e-9 || got > c.want+1e-9 {
+			t.Errorf("%q %d for %q = %v, want %v", c.name, c.year, c.q, got, c.want)
+		}
+	}
+}
