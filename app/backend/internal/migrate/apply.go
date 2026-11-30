@@ -468,7 +468,6 @@ func (m *Mover) run(ctx context.Context, moveID int64, p *Plan, dry bool, by dom
 	}
 	done := 0
 	type later struct {
-		g    string
 		it   Item
 		line int
 	}
@@ -495,7 +494,7 @@ func (m *Mover) run(ctx context.Context, moveID int64, p *Plan, dry bool, by dom
 			res, detail = r.one(g.Name, it)
 		}
 		if r.deferred && at < 0 && res == ResFailed {
-			again = append(again, later{g.Name, it, len(r.rep.Lines)})
+			again = append(again, later{it, len(r.rep.Lines)})
 		}
 		// The old app's past downloads come to the title's History,
 		// also for a title moved before.
@@ -552,18 +551,32 @@ func (m *Mover) run(ctx context.Context, moveID int64, p *Plan, dry bool, by dom
 		for _, it := range g.Items {
 			handle(g, it, -1)
 		}
-	}
-	// Titles the metadata server kept out wait and are tried again now, so one
-	// stuck title never holds the rest of the import back.
-	r.noWait = false
-	for _, a := range again {
-		for gi := range p.Groups {
-			if g := &p.Groups[gi]; g.Name == a.g {
+		// Titles the metadata server kept out are tried again together once
+		// the rest of their group is in, one wait per round (not one per
+		// title), so one stuck title never holds the others back. It runs
+		// before the later groups, whose items (turned-down releases, asks)
+		// need their title in the Library. A title that comes in starts the
+		// waits over.
+		got := false
+		for len(again) > 0 && library.AdoptWaitRound(ctx, len(again), got) {
+			got = false
+			var still []later
+			for _, a := range again {
+				if ctx.Err() != nil {
+					break
+				}
 				handle(g, a.it, a.line)
-				break
+				if r.deferred && r.rep.Lines[a.line].Result == ResFailed {
+					still = append(still, a)
+				} else if r.rep.Lines[a.line].Result != ResFailed {
+					got = true
+				}
 			}
+			again = still
 		}
+		again = nil
 	}
+	r.noWait = false
 	r.rep.Next = next(r.rep)
 	if r.rep.Checking = len(r.unchecked); dry {
 		r.warm(r.unchecked)

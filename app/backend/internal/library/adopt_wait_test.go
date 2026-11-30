@@ -198,3 +198,34 @@ func TestAdoptWithoutWaitMarksWaitable(t *testing.T) {
 		})
 	}
 }
+
+// AdoptWaitRound waits once per round for all folders left; the waits run
+// out after the steps, and a folder that came in starts them over.
+func TestAdoptWaitRound(t *testing.T) {
+	shortWaits(t)
+	if AdoptWaitRound(context.Background(), 1, false) {
+		t.Fatal("waited without WithAdoptWait")
+	}
+	told := 0
+	ctx := WithAdoptWait(context.Background(), func(left int, _ time.Duration) {
+		told++
+		if left != 3 {
+			t.Errorf("left = %d, want 3", left)
+		}
+	})
+	rounds := 0
+	for AdoptWaitRound(ctx, 3, false) {
+		rounds++
+	}
+	if rounds != len(adoptWaitSteps) || told == 0 {
+		t.Fatalf("rounds = %d (told %d), want %d", rounds, told, len(adoptWaitSteps))
+	}
+	if !AdoptWaitRound(ctx, 3, true) {
+		t.Fatal("a folder that came in did not start the waits over")
+	}
+	cctx, cancel := context.WithCancel(WithAdoptWait(context.Background(), func(int, time.Duration) {}))
+	cancel()
+	if AdoptWaitRound(cctx, 3, false) {
+		t.Fatal("a stopped import waited")
+	}
+}

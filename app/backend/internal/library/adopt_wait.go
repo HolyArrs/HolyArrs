@@ -48,6 +48,21 @@ func HasAdoptWait(ctx context.Context) bool {
 	return ok && w != nil
 }
 
+// AdoptWaitRound waits once before the caller tries all left folders the
+// metadata server kept out again (got says one came in last round, which
+// starts the waits over); false once the waits ran out or ctx ended.
+func AdoptWaitRound(ctx context.Context, left int, got bool) bool {
+	w, ok := ctx.Value(adoptWaitKey{}).(*adoptWaiter)
+	if !ok || w == nil {
+		return false
+	}
+	if got {
+		w.got()
+	}
+	d, ok := w.plan(max(serverAsked(time.Now()), 0))
+	return ok && adoptPause(ctx, d, left, w.tell)
+}
+
 // adoptWaitable says a later try can bring the folder in: the server was
 // down, busy, still fetching, or refused this install's own sign-in (it
 // signs up again on its own). A wrong key of the owner's never waits.

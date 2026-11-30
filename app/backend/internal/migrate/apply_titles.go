@@ -250,9 +250,9 @@ func (r *run) title(it Item) (string, string) {
 				actx = library.WithoutAdoptWait(actx)
 			}
 			res, e = r.m.Library.Adopt(actx, lfID, []library.AdoptChoice{c}, r.by)
-			if len(res) == 1 && res[0].Waitable {
-				r.deferred = true
-			}
+			// The last try decides: a show tried under another id after a
+			// refusal waits only when that try was kept out too.
+			r.deferred = len(res) == 1 && res[0].Waitable
 			if e == nil && len(res) == 1 && res[0].Error != "" {
 				e = errors.New(res[0].Error)
 			}
