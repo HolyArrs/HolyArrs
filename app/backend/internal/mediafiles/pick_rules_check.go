@@ -231,3 +231,6 @@ func CheckPickRules(name string, kinds []string, b PickRulesBody) error {
 	}
 	return nil
 }
+
+// CanWantLanguage says Pick rules accept the language code.
+func CanWantLanguage(code string) bool { return pickLangs[code] }
