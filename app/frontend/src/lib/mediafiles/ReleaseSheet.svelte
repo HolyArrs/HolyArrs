@@ -16,7 +16,8 @@
 	import type { Snippet } from 'svelte';
 
 	// check: releases of a movie not in the Library yet; it loads, searches and picks in place of the title's own list, and head holds its choices.
-	let { open = $bindable(false), titleId, name, scope = null, show = false, onchosen, check, head }: { open?: boolean; titleId: number; name: string; scope?: { label: string; query: string; body: Record<string, unknown> } | null; show?: boolean; onchosen?: () => void; check?: ReleaseCheck; head?: Snippet } = $props();
+	let { open = $bindable(false), titleId, name, scope = null, show = false, onchosen, check, head, reload = 0 }: { open?: boolean; titleId: number; name: string; scope?: { label: string; query: string; body: Record<string, unknown> } | null; show?: boolean; onchosen?: () => void; check?: ReleaseCheck; head?: Snippet; reload?: number } = $props();
+	// reload: the owner bumps it to make the open sheet list again (for example after its own choices changed), without closing or remounting it.
 	// A show is searched by season or episode: the whole-show sheet lists what was found and says where to search.
 	const partOnly = $derived(show && !scope);
 
@@ -68,6 +69,7 @@
 	const hidden = $derived(releases.length - releases.filter((r) => r.passed && r.state !== 'turned_down').length);
 
 	$effect(() => {
+		reload;
 		if (open) void load();
 	});
 	// Poll while a search runs so results show as they arrive.

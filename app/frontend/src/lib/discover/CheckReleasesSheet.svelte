@@ -55,18 +55,16 @@
 	};
 </script>
 
-{#key sheetKey}
-	<ReleaseSheet bind:open titleId={0} name={movie.name} {check}>
-		{#snippet head()}
-			<label class="cr-rules">
-				<span>{t('requests.add.rules')}</span>
-				<select value={rulesId} onchange={(e) => setRules(Number(e.currentTarget.value))} data-testid="check-rules">
-					{#each movieRules as r (r.id)}<option value={r.id}>{r.name}</option>{/each}
-				</select>
-			</label>
-		{/snippet}
-	</ReleaseSheet>
-{/key}
+<ReleaseSheet bind:open titleId={0} name={movie.name} {check} reload={sheetKey}>
+	{#snippet head()}
+		<label class="cr-rules">
+			<span>{t('requests.add.rules')}</span>
+			<select value={rulesId} onchange={(e) => setRules(Number(e.currentTarget.value))} data-testid="check-rules">
+				{#each movieRules as r (r.id)}<option value={r.id}>{r.name}</option>{/each}
+			</select>
+		</label>
+	{/snippet}
+</ReleaseSheet>
 
 <style>
 	.cr-rules { display: inline-flex; align-items: center; gap: 8px; color: var(--text-muted); font: 600 12.5px/1 var(--font-ui); }

@@ -34,4 +34,9 @@ describe('Check releases on the title page', () => {
 		expect(reset).toContain('untrack(');
 		expect(reset.slice(0, reset.indexOf('untrack('))).not.toContain('rulesId');
 	});
+	it('does not remount the sheet when other Pick rules are picked (#714)', () => {
+		// A {#key} would close and reopen the window; the sheet is told to list again instead.
+		expect(sheet).not.toContain('{#key');
+		expect(sheet).toContain('reload={sheetKey}');
+	});
 });
