@@ -171,7 +171,7 @@ func TestMapEpisodeFilesIdentity(t *testing.T) {
 			"Lost (2004) - S01E01-E02 - Pilot (1) + Pilot (2) [Bluray-1080p].mkv": {eps: []string{"S01E01", "S01E02"}, check: checkAgree},
 			"Lost (2004) - S01E03 - Tabula Rasa [Bluray-1080p].mkv":               {eps: []string{"S01E03"}, check: checkAgree}}},
 		{"double episode on a merged layout", lost(true), "aired", map[string]fileWant{
-			"Lost (2004) - S01E01-E02 - Pilot (1) + Pilot (2) [Bluray-1080p].mkv": {check: checkDisagree, why: "which no episode here is called"},
+			"Lost (2004) - S01E01-E02 - Pilot (1) + Pilot (2) [Bluray-1080p].mkv": {why: "this file's numbers alone place nothing"},
 			"Lost (2004) - S01E03 - Tabula Rasa [Bluray-1080p].mkv":               {eps: []string{"S01E02"}, check: checkByName}}},
 		{"swapped pair", labSeasons(), "aired", map[string]fileWant{
 			"Lab Show - S03E03 - Swap Two [HDTV-720p].mkv": {eps: []string{"S03E04"}, check: checkByName},
@@ -196,11 +196,11 @@ func TestMapEpisodeFilesIdentity(t *testing.T) {
 			"Daily Lab - 2024-01-06 - Jane Doe [WEBDL-1080p].mkv":    {check: checkDisagree, why: "which no episode here is called"}}},
 		{"name fits two other episodes", labSeasons(), "aired", map[string]fileWant{
 			"Lab Show - S03E01 - Twin Name [HDTV-720p].mkv": {check: checkDisagree, why: `number says S03E01, name says "Twin Name"`}}},
-		{"contradiction on TMDB is left alone", labSeasons(), "aired", map[string]fileWant{
-			"Lab Show - S02E02 - Old Working Title [HDTV-720p].mkv": {check: checkDisagree, why: "which no episode here is called"}}},
-		{"contradiction on TheTVDB keeps its numbers, counted", labSeasons("tvdb"), "aired", map[string]fileWant{
+		{"a name like no episode's keeps the numbers on TMDB", labSeasons(), "aired", map[string]fileWant{
+			"Lab Show - S02E02 - Old Working Title [HDTV-720p].mkv": {eps: []string{"S02E02"}, check: checkNumber}}},
+		{"a name like no episode's keeps the numbers on TheTVDB", labSeasons("tvdb"), "aired", map[string]fileWant{
 			"Lab Show - S02E01 - Return [HDTV-720p].mkv":            {eps: []string{"S02E01"}, check: checkAgree},
-			"Lab Show - S02E02 - Old Working Title [HDTV-720p].mkv": {eps: []string{"S02E02"}, check: checkDisagree},
+			"Lab Show - S02E02 - Old Working Title [HDTV-720p].mkv": {eps: []string{"S02E02"}, check: checkNumber},
 			"Lab Show - S02E03 - Third Time [HDTV-720p].mkv":        {eps: []string{"S02E03"}, check: checkAgree}}},
 		{"special on TMDB by number alone", fmab("tmdb", true), "aired", map[string]fileWant{
 			"Fullmetal.Alchemist.Brotherhood.S00E03.1080p.BluRay-GRP.mkv": {why: "S00E03 is a special"}}},

@@ -90,12 +90,13 @@ func TestMapEpisodeFilesLayouts(t *testing.T) {
 			return sh
 		}(), "daily", map[string]fileWant{
 			"Daily Lab - 2024-01-05 - Guest Night [WEBDL-1080p].mkv": {why: "gives that day's episode no name to check it by"}}},
-		// A season whose names mostly disagree on TheTVDB.
-		{"more names disagree than agree on TheTVDB", labSeasons("tvdb"), "aired", map[string]fileWant{
-			"Lab Show - S03E07 - Old Name A [HDTV-720p].mkv": {check: checkDisagree, why: "more files' episode names disagree with their numbers (2) than agree (1)"},
-			"Lab Show - S03E08 - Old Name B [HDTV-720p].mkv": {check: checkDisagree, why: "than agree (1)"},
+		// Names like no episode's on TheTVDB keep their numbers, and a
+		// season of them is no other layout (another language, edited titles).
+		{"names like no episode's do not outvote a season on TheTVDB", labSeasons("tvdb"), "aired", map[string]fileWant{
+			"Lab Show - S03E07 - Old Name A [HDTV-720p].mkv": {eps: []string{"S03E07"}, check: checkNumber},
+			"Lab Show - S03E08 - Old Name B [HDTV-720p].mkv": {eps: []string{"S03E08"}, check: checkNumber},
 			"Lab Show - S03E09 - Story 09 [HDTV-720p].mkv":   {eps: []string{"S03E09"}, check: checkAgree},
-			"Lab.Show.S03E10.1080p.WEB-DL-GRP.mkv":           {why: "in season 3 other files"}}},
+			"Lab.Show.S03E10.1080p.WEB-DL-GRP.mkv":           {eps: []string{"S03E10"}, check: checkNumber}}},
 		// Names cut short.
 		{"a cut-short name must start one episode's name only", namesLab(), "aired", map[string]fileWant{
 			"Lab Show - S05E01 - The Midnight Express... [HDTV-720p].mkv":     {check: checkDisagree, why: "which no episode here is called"},
