@@ -91,6 +91,9 @@ func (h *Handlers) calendar(w http.ResponseWriter, r *http.Request) {
 		webserver.Internal(w, "api", err)
 		return
 	}
+	if titles == library.CalendarAll || titles == library.CalendarShows {
+		out = append(out, h.waitingEpisodes(r.Context(), from, to)...)
+	}
 	h.calendarArt(r, out)
 	webserver.WriteJSON(w, http.StatusOK, map[string]any{"from": from.Format("2006-01-02"), "to": to.Format("2006-01-02"), "titles": titles, "dates": out,
 		"my_follows": mine, "people": people})
