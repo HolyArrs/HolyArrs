@@ -53,3 +53,19 @@ func TestOIDCPrivateProviderLogsHint(t *testing.T) {
 		t.Fatalf("hint missing from log: %q", buf.String())
 	}
 }
+
+func TestLogOIDCDiscoveryFailureEdges(t *testing.T) {
+	var buf bytes.Buffer
+	log.SetOutput(&buf)
+	defer log.SetOutput(os.Stderr)
+	oidcDiscoveryLog.last = time.Time{}
+	now := time.Now()
+	logOIDCDiscoveryFailure(now, fmt.Errorf("x: %w", errOIDCSuppressed))
+	if buf.Len() != 0 || !oidcDiscoveryLog.last.IsZero() {
+		t.Fatalf("held-back retry logged or used the slot: %q", buf.String())
+	}
+	logOIDCDiscoveryFailure(now, fmt.Errorf("dial: %w", outbound.ErrMetadataRefused))
+	if strings.Contains(buf.String(), "ALLOW_LOCAL_NETWORK") || !strings.Contains(buf.String(), "metadata") {
+		t.Fatalf("metadata address must not suggest the local-network setting: %q", buf.String())
+	}
+}

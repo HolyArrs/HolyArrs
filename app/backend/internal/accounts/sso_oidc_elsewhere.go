@@ -104,6 +104,10 @@ var oidcDiscoveryLog struct {
 // DNS server, a reverse proxy on the home network) is refused unless
 // HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK is on, so that case names the setting.
 func logOIDCDiscoveryFailure(now time.Time, err error) {
+	// A held-back retry says nothing new; the line for the real cause stays.
+	if errors.Is(err, errOIDCSuppressed) {
+		return
+	}
 	l := &oidcDiscoveryLog
 	l.Lock()
 	skip := !l.last.IsZero() && now.Sub(l.last) < time.Minute && !now.Before(l.last)
@@ -112,6 +116,10 @@ func logOIDCDiscoveryFailure(now time.Time, err error) {
 	}
 	l.Unlock()
 	if skip {
+		return
+	}
+	if errors.Is(err, outbound.ErrMetadataRefused) {
+		log.Printf("auth: single sign-on: provider address refused: it resolves to a cloud metadata address")
 		return
 	}
 	if errors.Is(err, outbound.ErrAddressRefused) {
