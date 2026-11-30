@@ -75,7 +75,7 @@ func (s *Service) reconcileFoundTracksOf(ctx context.Context, lf mediafiles.Libr
 	if cross {
 		var owners *importer.MusicOwners
 		for _, ff := range files {
-			if ff.Reason != importer.FoundNoAlbum || ff.Tags.Empty() {
+			if !importer.NoAlbum(ff.Reason) || ff.Tags.Empty() {
 				continue
 			}
 			if owners == nil {
