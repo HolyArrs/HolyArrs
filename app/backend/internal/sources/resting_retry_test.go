@@ -81,3 +81,35 @@ func TestFeedCheck_RestingSourceStillDown(t *testing.T) {
 		t.Fatalf("a Source still waiting was called")
 	}
 }
+
+// An enabled Source whose test failed while the network was still starting
+// shows red until a call works. The feed check calls it again by itself,
+// whether or not the Source is read for the feed.
+func TestFeedCheck_ClearsFailedTestOnItsOwn(t *testing.T) {
+	for _, feed := range []bool{false, true} {
+		var up atomic.Bool
+		var calls atomic.Int32
+		up.Store(true)
+		f := seed(t, capsServer(t, &up, &calls))
+		exec(t, f, `UPDATE sources SET extra = json_set(extra, '$.test_failed', 'down', '$.cause', 'timeout')`)
+		if !feed {
+			exec(t, f, `UPDATE sources SET use_for = json_set(use_for, '$.feed', json('false'))`)
+		}
+		needed, _, err := (&Searcher{Store: f.s}).ProbeFeed(context.Background(), time.Now())
+		if err != nil || !needed {
+			t.Fatalf("feed %v: probe needed %v, error %v", feed, needed, err)
+		}
+		runKind(t, f, &Searcher{Store: f.s}, jobs.KindFeedCheck, nil, nil)
+
+		var src domain.Source
+		if err := database.Get(context.Background(), f.s.Read(), "sources", f.srcID, &src); err != nil {
+			t.Fatal(err)
+		}
+		if src.Extra["test_failed"] != "" {
+			t.Fatalf("feed %v: failed test still shown: %v", feed, src.Extra)
+		}
+		if h := HealthOf(src); h.State != StateWorking {
+			t.Fatalf("feed %v: health %+v", feed, h)
+		}
+	}
+}
