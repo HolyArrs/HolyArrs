@@ -183,3 +183,43 @@ func TestOneTitleFailureDoesNotPauseBackground(t *testing.T) {
 		}
 	}
 }
+
+// One-title 503s pause nothing until gateTitleFails of them land within
+// gateTitleWindow: then the server itself is failing and the Gate pauses.
+func TestManyOneTitleFailuresPause(t *testing.T) {
+	for _, tc := range []struct {
+		name  string
+		gap   time.Duration
+		n     int
+		pause bool
+	}{
+		{"four quick ones", time.Second, 4, false},
+		{"five quick ones", time.Second, 5, true},
+		{"five spread out", 10 * time.Second, 5, false},
+		{"twenty spread out", 10 * time.Second, 20, false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			refusalLogs(t)
+			now := time.Unix(30000, 0)
+			g := &Gate{Now: func() time.Time { return now }, Next: refusalRT(func(r *http.Request) (*http.Response, error) {
+				b := `{"error":{"code":"lookup_failed","retry_after_seconds":1}}`
+				return &http.Response{StatusCode: 503, Header: http.Header{"Retry-After": {"1"}}, Body: io.NopCloser(strings.NewReader(b)), Request: r}, nil
+			})}
+			req, _ := http.NewRequest("GET", "https://x/v1/tmdb/movie/1", nil)
+			for range tc.n {
+				if _, err := g.RoundTrip(req.Clone(req.Context())); err != nil {
+					t.Fatal(err)
+				}
+				now = now.Add(tc.gap)
+			}
+			now = now.Add(-tc.gap)
+			// Read the pause directly: a probe request would count as one more failure.
+			if held := now.Before(g.aheadUntil); held != tc.pause {
+				t.Fatalf("held=%v, want %v", held, tc.pause)
+			}
+			if r, ok := CurrentRefusal(now); ok != tc.pause || (ok && r.Code != "lookup_failed") {
+				t.Fatalf("refusal=%+v %v, want %v", r, ok, tc.pause)
+			}
+		})
+	}
+}
