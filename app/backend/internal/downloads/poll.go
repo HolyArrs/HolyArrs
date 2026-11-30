@@ -298,6 +298,10 @@ func (m *Manager) eventWith(ctx context.Context, d *domain.Download, kind, summa
 	}
 }
 
+// newPhaseFall is how far a client's progress must drop below the stored mark to count
+// as a new phase rather than a rounding blip.
+const newPhaseFall = 0.25
+
 // apply records one Download's new state and reports whether it is still active.
 // restarted is when the Downloader's client started again, zero if unknown; a
 // Download last seen before that was forgotten by the client, not removed.
@@ -357,13 +361,16 @@ func (m *Manager) applyPaused(ctx context.Context, dr domain.Downloader, d domai
 		// A higher mark restarts the stall timer. So does moving again after waiting or
 		// being paused, which never count.
 		waited := d.State == "queued" || d.State == "paused"
+		// A client that counts a download in phases (a debrid fetch, then a copy to disk)
+		// starts again far below the old mark. That is a new phase, not noise: follow it.
+		phase := j.State == StateDownloading && d.Progress-next.Progress >= newPhaseFall
 		if pause.on() && d.ProgressAt != nil {
 			// The Downloader was away, or has just started again: that time says nothing
 			// about this torrent, so its clock skips it (and waits out the grace).
 			last = pause.shift(last, now)
 			next.ProgressAt = &last
 		}
-		if j.Progress > d.Progress || d.ProgressAt == nil || waited && j.State == StateDownloading {
+		if j.Progress > d.Progress || phase || d.ProgressAt == nil || waited && j.State == StateDownloading {
 			last = now
 			next.ProgressAt = &now
 		}
@@ -404,7 +411,7 @@ func (m *Manager) applyPaused(ctx context.Context, dr domain.Downloader, d domai
 			next.State = "downloading"
 			next.StateReason = nil
 		}
-		if next.Progress < d.Progress {
+		if next.Progress < d.Progress && !phase {
 			// Recorded, but only a higher mark resets the stall timer.
 			next.Progress = d.Progress
 		}
