@@ -494,6 +494,10 @@
 			searchingAll = false;
 		}
 	}
+	// The rename preview, limited to the ticked titles.
+	function renameTitles(ids: number[]) {
+		void goto(`${to('/library/rename')}?titles=${ids.join(',')}`);
+	}
 	function askDelete(ids: number[]) {
 		if (!ids.length) return;
 		deleteIds = ids;
@@ -565,6 +569,7 @@
 		{ label: tr('mediafiles.select.searchNow'), icon: 'search', disabled: busy || !pickedShown.length, onselect: () => searchTitles(pickedShown.map((t) => t.id)) },
 		...(kind === 'movie' ? ([{ label: tr('mediafiles.select.findCopy'), icon: 'copy', disabled: busy || !copyPicks.length, onselect: reviewCopies }] as MenuItem[]) : []),
 		...(kind === 'artist' ? [] : [audioItem]),
+		{ label: tr('library.rename.title'), icon: 'pencil', disabled: busy || !pickedShown.length, onselect: () => renameTitles(pickedShown.map((t) => t.id)) },
 		...(rulesItems.length ? ([{ kind: 'separator' }, { kind: 'heading', label: tr('mediafiles.select.quality') }, ...rulesItems] as MenuItem[]) : []),
 		...(moveItems.length > 1 ? ([{ kind: 'separator' }, { kind: 'heading', label: tr('library.page.moveTo') }, ...moveItems] as MenuItem[]) : [])
 	]);
@@ -717,7 +722,7 @@
 
 	<LibraryList bind:this={list} {titles} {shown} {loaded} {error} {view} {kind} {libKind} {filter} {sort} {grouped} {kindTitle} {q} {filtersOn} {who} {canManage} {selecting} {picked} {lastOpenedId} {chosenCols} {density} {posterSize} {posterDetail} {posterDates} {seriesOfTitle} {seriesName} {phone} bind:listWidth bind:cutIds bind:gridEl bind:listEl {progressText} {artistHref} {episodeLabel} {retryLoad} {clearFilters} {togglePick} {startSelecting} {setSort} {searchTitles} {setKeep} {refreshTitle} />
 
-	<LibrarySelectBar {selecting} {phone} {kind} {busy} pickedCount={pickedShown.length} pickedIds={pickedShown.map((t) => t.id)} shownCount={shown.length} {allPicked} copyPicksCount={copyPicks.length} {phoneActs} {moveItems} rulesItems={rulesItems.length && kind !== 'artist' ? [...rulesItems, { kind: 'separator' }, audioItem] : rulesItems} {pickAll} {setKeep} {searchTitles} {reviewCopies} {askDelete} {stopSelecting} />
+	<LibrarySelectBar {selecting} {phone} {kind} {busy} pickedCount={pickedShown.length} pickedIds={pickedShown.map((t) => t.id)} shownCount={shown.length} {allPicked} copyPicksCount={copyPicks.length} {phoneActs} {moveItems} rulesItems={rulesItems.length && kind !== 'artist' ? [...rulesItems, { kind: 'separator' }, audioItem] : rulesItems} {pickAll} {setKeep} {searchTitles} {reviewCopies} {renameTitles} {askDelete} {stopSelecting} />
 </div>
 
 <LibraryDialogs bind:deleteDialog bind:copyDialog bind:missingDialog bind:saveDialog bind:copyPreview bind:saveName {deleteIds} {deleteWord} {busy} {missingCount} {searchingAll} {confirmDelete} {findCopies} {searchAllMissing} {saveCurrent} bind:audioDialog bind:audioCodes audioCount={audioIds.length} {setAudio} />

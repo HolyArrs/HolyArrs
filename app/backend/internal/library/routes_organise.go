@@ -4,6 +4,7 @@ import (
 	"errors"
 	"net/http"
 	"strconv"
+	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 
@@ -209,7 +210,14 @@ func (h *OrganiseHandlers) renameTitle(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *OrganiseHandlers) previewRename(w http.ResponseWriter, r *http.Request) {
-	steps, hash, err := PlanRenameHashed(r.Context(), h.Store.Read(), nil)
+	// ?titles=1,2,3 limits the preview to those Titles, the same set a later rename sends as title_ids.
+	var only []int64
+	for _, f := range strings.Split(r.URL.Query().Get("titles"), ",") {
+		if n, err := strconv.ParseInt(strings.TrimSpace(f), 10, 64); err == nil && n > 0 {
+			only = append(only, n)
+		}
+	}
+	steps, hash, err := PlanRenameHashed(r.Context(), h.Store.Read(), only)
 	if err != nil {
 		webserver.Internal(w, "api", err)
 		return

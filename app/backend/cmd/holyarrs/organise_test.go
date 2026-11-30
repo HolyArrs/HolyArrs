@@ -131,6 +131,29 @@ func TestRenameLibraryAPI(t *testing.T) {
 	}
 }
 
+// route: GET /api/v1/rename
+// route: POST /api/v1/rename
+func TestRenameChosenTitlesAPI(t *testing.T) {
+	t.Parallel()
+	url, _, _, id, _ := organiseWorld(t)
+	// A preview for another title shows nothing of this one, and a rename of it sends the same title_ids.
+	other := string(lbDo(t, "GET", url+"/api/v1/rename?titles=999", "", 200))
+	if strings.Contains(other, "Dune") {
+		t.Fatalf("other %s", other)
+	}
+	b := string(lbDo(t, "GET", url+"/api/v1/rename?titles="+lbItoa(id)+",x,-1", "", 200))
+	if !strings.Contains(b, `"title_name":"Dune: Part Two"`) {
+		t.Fatalf("chosen %s", b)
+	}
+	var q struct {
+		JobID int64 `json:"job_id"`
+	}
+	_ = json.Unmarshal(lbDo(t, "POST", url+"/api/v1/rename", `{"title_ids":[`+lbItoa(id)+`],"plan_hash":"`+planHashOf(t, b)+`"}`, 202), &q)
+	if j := waitJob(t, url, q.JobID); j.State != "done" || j.Result["renamed"] != float64(1) {
+		t.Fatalf("job %+v", j)
+	}
+}
+
 func planHashOf(t *testing.T, preview string) string {
 	t.Helper()
 	var p struct {
