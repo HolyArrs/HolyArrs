@@ -349,17 +349,7 @@ func (s *Service) SetAlbum(ctx context.Context, partID int64, keep *bool, pressi
 				return err
 			}
 			if !pr.Chosen || pr.ChosenBy != "person" {
-				if _, err := tx.Exec("UPDATE pressings SET chosen = 0 WHERE part_id = ?", p.ID); err != nil {
-					return err
-				}
-				if _, err := tx.Exec("UPDATE pressings SET chosen = 1, chosen_by = 'person', updated_at = ?, updated_by = ? WHERE id = ?",
-					database.FormatTime(now), ActorText(by), pr.ID); err != nil {
-					return err
-				}
-				if _, err := syncTracksTx(ctx, tx, t.ID, p, pr.Tracks, now, by); err != nil {
-					return err
-				}
-				if _, _, err := trackGatesTx(ctx, tx, t.ID, now, by); err != nil {
+				if err := s.choosePressingTx(ctx, tx, p, pr, "person", by); err != nil {
 					return err
 				}
 				changed = append(changed, "Pressing "+pressingLabel(pr))
@@ -380,6 +370,24 @@ func (s *Service) SetAlbum(ctx context.Context, partID int64, keep *bool, pressi
 		s.rematchArtist(ctx, t.ID, by)
 	}
 	return p, nil
+}
+
+// choosePressingTx makes pr the album's chosen Pressing (chosenBy: person
+// or auto) and moves the tracks to it.
+func (s *Service) choosePressingTx(ctx context.Context, tx *sql.Tx, p mediafiles.Part, pr domain.AlbumPressing, chosenBy string, by domain.Actor) error {
+	now := s.now()
+	if _, err := tx.Exec("UPDATE pressings SET chosen = 0 WHERE part_id = ?", p.ID); err != nil {
+		return err
+	}
+	if _, err := tx.Exec("UPDATE pressings SET chosen = 1, chosen_by = ?, updated_at = ?, updated_by = ? WHERE id = ?",
+		chosenBy, database.FormatTime(now), ActorText(by), pr.ID); err != nil {
+		return err
+	}
+	if _, err := syncTracksTx(ctx, tx, p.TitleID, p, pr.Tracks, now, by); err != nil {
+		return err
+	}
+	_, _, err := trackGatesTx(ctx, tx, p.TitleID, now, by)
+	return err
 }
 
 // pressingLabel names a Pressing for people: "First Light (2020, XW, Digital Media, 2 tracks)".
