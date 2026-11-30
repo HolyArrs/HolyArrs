@@ -255,6 +255,10 @@ func (h *TitleHandlers) lookupTitles(w http.ResponseWriter, r *http.Request) {
 	}
 	var ms []metadata.Movie
 	low := strings.ToLower(term)
+	if strings.HasPrefix(low, "tvdb:") || strings.HasPrefix(low, "tvmaze:") {
+		webserver.Fail(w, http.StatusBadRequest, "tvdb: and tvmaze: ids are shows; look them up when adding a show. Movies take tmdb:<id> or imdb:<tt id>")
+		return
+	}
 	byID := strings.HasPrefix(low, "tmdb:") || strings.HasPrefix(low, "imdb:")
 	if byID {
 		m, err := h.Metadata.Movie(r.Context(), low[:5]+strings.TrimSpace(term[5:]))

@@ -16,7 +16,7 @@ import (
 // the words already answered with is lost.
 
 // WithYearMovies adds the movies the words without their trailing year
-// find. A search that was given a year keeps it: the year is no longer part
+// find, those of that year first. A search that was given a year keeps it: the year is no longer part
 // of the words then.
 func WithYearMovies(ctx context.Context, find func(context.Context, string, int) ([]metadata.Movie, error), term string, year int, got []metadata.Movie) []metadata.Movie {
 	if year != 0 || find == nil {
@@ -34,16 +34,23 @@ func WithYearMovies(ctx context.Context, find func(context.Context, string, int)
 	for _, m := range got {
 		seen[movieKey(m)] = true
 	}
-	out := got
+	ofYear := []metadata.Movie{}
+	rest := []metadata.Movie{}
 	for _, m := range more {
 		k := movieKey(m)
 		if seen[k] {
 			continue
 		}
 		seen[k] = true
-		out = append(out, m)
+		if m.Year == want {
+			ofYear = append(ofYear, m)
+		} else {
+			rest = append(rest, m)
+		}
 	}
-	return out
+	// A movie of the asked year comes first: the words alone, with the year
+	// as one more word, answer with unrelated rows.
+	return append(append(ofYear, got...), rest...)
 }
 
 // movieKey is what makes two search rows the same movie.
