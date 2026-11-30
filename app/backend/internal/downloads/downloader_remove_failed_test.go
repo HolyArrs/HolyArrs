@@ -38,10 +38,17 @@ func TestRemoveDownloaderClosesFailedDownloads(t *testing.T) {
 	add("vanished", a.ID, "vanished")
 	add("finished", a.ID, "finished")
 	add("other", b.ID, "failed")
+	add("dangerous", a.ID, "failed")
+	if err := s.Write(ctx, func(tx *sql.Tx) error {
+		_, err := tx.Exec("UPDATE downloads SET state_reason = 'dangerous files: a.exe' WHERE id = ?", ids["dangerous"])
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
 	if err := Remove(ctx, s, a.ID, domain.System); err != nil {
 		t.Fatal(err)
 	}
-	want := map[string]string{"failed": "cleaned", "vanished": "cleaned", "finished": "finished", "other": "failed"}
+	want := map[string]string{"failed": "cleaned", "vanished": "cleaned", "finished": "finished", "other": "failed", "dangerous": "failed"}
 	for name, state := range want {
 		var got string
 		var cleaned sql.NullString
