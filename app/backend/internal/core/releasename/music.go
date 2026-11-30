@@ -36,6 +36,13 @@ var (
 	reMusicYearRange     = regexp.MustCompile(`\b((?:19|20)\d\d) ?- ?((?:19|20)\d\d)\b`)
 	reMusicKbps          = regexp.MustCompile(`^(\d{2,3}) ?(?:kbps|kbit|kbits|k)$`)
 	reMusicWord          = regexp.MustCompile(`[a-z0-9]+(?:\.[0-9]+)?`)
+	// A leading "[16/44]" or "[24-96]" tag (RuTracker puts the depth first).
+	reMusicLeadTag = regexp.MustCompile(`^\[\s*((?:16|24|32) ?[-/ ] ?(?:44\.1|44|48|88\.2|88|96|176\.4|176|192|352\.8|384))\s*\]\s*`)
+	// A leading "For someone: " (a usenet poster's dedication).
+	reMusicForPrefix = regexp.MustCompile(`(?i)^for [^\s:\-]{1,40}: +`)
+	// A " - " piece that begins with a year and then a comma or bracket:
+	// "1977, FLAC (tracks) (Rock)", "1977/2017 (Rock) [TR24]", "1977 (UK), FLAC".
+	reMusicYearLead = regexp.MustCompile(`^(?:19|20)\d\d(?: ?/ ?(?:19|20)\d\d)? ?(?:,|[(\[{])`)
 )
 
 var musicFormats = map[string]struct {
@@ -259,7 +266,12 @@ func parseMusic(name string, h Hints) Result {
 	s = musicNormalise(s)
 
 	var artist, album string
-	var tags []string
+	var tags, lead []string
+	s = strings.TrimSpace(reMusicForPrefix.ReplaceAllString(s, ""))
+	if loc := reMusicLeadTag.FindStringSubmatchIndex(s); loc != nil {
+		lead = append(lead, s[loc[2]:loc[3]])
+		s = s[loc[1]:]
+	}
 	if i := strings.Index(s, " - "); i > 0 {
 		artist = strings.TrimSpace(s[:i])
 		rest := s[i+3:]
@@ -272,7 +284,7 @@ func parseMusic(name string, h Hints) Result {
 		segs := strings.Split(rest, " - ")
 		album, tags = musicAlbumRegion(segs[0])
 		for _, seg := range segs[1:] {
-			if len(tags) == 0 && !musicAllTags(seg) {
+			if len(tags) == 0 && !musicAllTags(seg) && !reMusicYearLead.MatchString(seg) {
 				// More of the album name: "Album - Part Two".
 				a, t := musicAlbumRegion(seg)
 				album = strings.TrimSpace(album + " - " + a)
@@ -335,6 +347,7 @@ func parseMusic(name string, h Hints) Result {
 	if artist == "" {
 		r.Title.Conf = Unknown
 	}
+	tags = append(tags, lead...)
 	readMusicTags(&r, m, strings.ToLower(strings.Join(tags, " ")), flags)
 	if m.Format != "" {
 		r.Audio.Format = m.Format

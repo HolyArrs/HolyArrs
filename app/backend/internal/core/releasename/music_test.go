@@ -341,3 +341,35 @@ func TestMusicAIFFIsLossless(t *testing.T) {
 		}
 	}
 }
+
+// RuTracker music names (#1062): a leading [16/44] tag and a "- 1977, FLAC
+// (tracks) (Genre)" piece are tags, not part of the artist or album.
+func TestMusicRuTrackerNames(t *testing.T) {
+	for _, c := range []struct {
+		name  string
+		depth int
+		fmt   string
+	}{
+		{"[16/44] Jethro Tull - Songs From The Wood - 1977, FLAC (tracks+.cue) (Rock) [LP]", 16, "flac"},
+		{"[24/96] Jethro Tull - Songs From The Wood [PBTHAL 2013] (UK) - 1977, FLAC (tracks) (Progressive Rock) [LP]", 24, "flac"},
+		{"[24/192] Jethro Tull - Songs From The Wood - 1977 [2017], FLAC (image+.cue) (Progressive Rock)", 24, "flac"},
+		{"Jethro Tull - Songs From The Wood - 1977, FLAC (tracks) (Rock) [LP] [24/96]", 24, "flac"},
+		{"Jethro Tull - Songs From The Wood - 1977 (UK), FLAC (image+.cue) (Folk Rock) [LP] [24/192]", 24, "flac"},
+		{"Jethro Tull - Songs From The Wood - 1977/2017 (Rock / Progressive Folk / Progressive Rock) [TR24] [ADVD]", 0, ""},
+		{"For mtngoat: Jethro Tull - Songs From The Wood [24-96], NMR", 24, ""},
+	} {
+		p := Parse(c.name, Hints{Music: true})
+		m := p.Music
+		if m == nil || m.Artist != "Jethro Tull" || m.Album != "Songs From The Wood" {
+			t.Errorf("%s: artist/album %+v", c.name, m)
+			continue
+		}
+		if m.BitDepth != c.depth || m.Format != c.fmt {
+			t.Errorf("%s: depth %d format %q, want %d %q", c.name, m.BitDepth, m.Format, c.depth, c.fmt)
+		}
+	}
+	// "Album - Part Two" stays one album name.
+	if p := Parse("Artist - Album - Part Two (2019) [FLAC]", Hints{Music: true}); p.Music.Album != "Album - Part Two" {
+		t.Errorf("album %q", p.Music.Album)
+	}
+}
