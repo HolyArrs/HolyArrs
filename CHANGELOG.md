@@ -6,6 +6,19 @@ All notable changes to HolyArrs are listed here. The format follows [Keep a Chan
 ### Added
 - Plugins has a Refresh button that checks for new plugins right away.
 
+## [1.3.13] - 2026-11-30
+### Added
+- Season packs on qBittorrent get a few episodes at a time again. ([#843](https://github.com/HolyArrs/HolyArrs/issues/843))
+- Removing a Downloader closes its failed downloads. ([#1133](https://github.com/HolyArrs/HolyArrs/issues/1133))
+- Albums follow the Pressing your files' tags name. ([#736](https://github.com/HolyArrs/HolyArrs/issues/736))
+- Unmatched music files say why, naming their Pressing. ([#739](https://github.com/HolyArrs/HolyArrs/issues/739))
+### Fixed
+- Download progress shows the downloader's own number, no flipping. ([#985](https://github.com/HolyArrs/HolyArrs/issues/985))
+- A refused show or album import removes its download. ([#1031](https://github.com/HolyArrs/HolyArrs/issues/1031))
+- RuTracker music names with a [16/44] tag are read right. ([#1062](https://github.com/HolyArrs/HolyArrs/issues/1062))
+- Scans and imports skip macOS ._ files. ([#1118](https://github.com/HolyArrs/HolyArrs/issues/1118))
+- Movie folders named like "Matrix, The (1999)" match on import. ([#1043](https://github.com/HolyArrs/HolyArrs/issues/1043))
+
 ## [1.3.12] - 2026-11-30
 ### Added
 - Pick which seasons to add when adding a show. ([#994](https://github.com/HolyArrs/HolyArrs/issues/994))
