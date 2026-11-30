@@ -348,7 +348,7 @@
 	"library.album.theArtist": "τον καλλιτέχνη",
 	"library.album.tracksHere": "{have} από {total} κομμάτια εδώ",
 	"library.album.followEdition": "Να ακολουθείται αυτή η έκδοση;",
-	"library.album.followNote": "Τα κομμάτια που δεν έχει φεύγουν, εκτός αν τα περιέχει κάποιο αρχείο.",
+	"library.album.followNote": "Τα κομμάτια που λείπουν από αυτή την έκδοση αφαιρούνται. Τα διαχειριζόμενα αρχεία τους μεταφέρονται στον φάκελο διατήρησης.",
 	"library.album.useEdition": "Χρήση αυτής της έκδοσης",
 	"library.stats.title": "Στατιστικά Βιβλιοθήκης",
 	"library.stats.files": "Τα αρχεία σας",

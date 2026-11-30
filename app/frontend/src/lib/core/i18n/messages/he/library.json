@@ -348,7 +348,7 @@
 	"library.album.theArtist": "האמן",
 	"library.album.tracksHere": "{have} מתוך {total} רצועות כאן",
 	"library.album.followEdition": "לעקוב אחרי המהדורה הזו?",
-	"library.album.followNote": "רצועות שאין לה נעלמות אלא אם קובץ מחזיק בהן.",
+	"library.album.followNote": "רצועות שאינן במהדורה זו מוסרות. הקבצים המנוהלים שלהן מועברים לתיקיית השמירה.",
 	"library.album.useEdition": "שימוש במהדורה הזו",
 	"library.stats.title": "סטטיסטיקות הספרייה",
 	"library.stats.files": "הקבצים שלך",

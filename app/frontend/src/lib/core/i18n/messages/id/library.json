@@ -348,7 +348,7 @@
 	"library.album.theArtist": "artisnya",
 	"library.album.tracksHere": "{have} dari {total} trek ada di sini",
 	"library.album.followEdition": "Ikuti edisi ini?",
-	"library.album.followNote": "Trek yang tidak dimilikinya akan dilepas kecuali ada file yang menyimpannya.",
+	"library.album.followNote": "Trek yang tidak ada dalam edisi ini dihapus. File yang dikelola dipindahkan ke folder penampungan.",
 	"library.album.useEdition": "Pakai edisi ini",
 	"library.stats.title": "Statistik Pustaka",
 	"library.stats.files": "File Anda",

@@ -348,7 +348,7 @@
 	"library.album.theArtist": "アーティスト",
 	"library.album.tracksHere": "{total} 曲中 {have} 曲がここにあります",
 	"library.album.followEdition": "この版に従いますか?",
-	"library.album.followNote": "持っていない曲は、ファイルが用意されない限り対象から外れます。",
+	"library.album.followNote": "このエディションにないトラックは削除されます。管理対象のファイルは保管フォルダーに移動されます。",
 	"library.album.useEdition": "この版を使う",
 	"library.stats.title": "ライブラリの統計",
 	"library.stats.files": "あなたのファイル",

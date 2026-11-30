@@ -348,7 +348,7 @@
 	"library.album.theArtist": "исполнитель",
 	"library.album.tracksHere": "Здесь {have} из {total} треков",
 	"library.album.followEdition": "Следовать этому изданию?",
-	"library.album.followNote": "Треки, которых в нём нет, уйдут, если их не содержит какой-либо файл.",
+	"library.album.followNote": "Треки, отсутствующие в этом издании, удаляются. Их управляемые файлы перемещаются в папку хранения.",
 	"library.album.useEdition": "Использовать это издание",
 	"library.stats.title": "Статистика медиатеки",
 	"library.stats.files": "Ваши файлы",

@@ -348,7 +348,7 @@
 	"library.album.theArtist": "kunstneren",
 	"library.album.tracksHere": "{have} af {total} numre her",
 	"library.album.followEdition": "Følg denne edition?",
-	"library.album.followNote": "Numre, den ikke har, forsvinder, medmindre en fil rummer dem.",
+	"library.album.followNote": "Numre, der mangler i denne udgave, fjernes. Deres administrerede filer flyttes til opbevaringsmappen.",
 	"library.album.useEdition": "Brug denne edition",
 	"library.stats.title": "Bibliotekstatistik",
 	"library.stats.files": "Dine filer",

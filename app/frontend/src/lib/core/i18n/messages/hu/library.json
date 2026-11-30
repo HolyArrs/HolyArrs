@@ -348,7 +348,7 @@
 	"library.album.theArtist": "az előadó",
 	"library.album.tracksHere": "{have} / {total} szám van itt",
 	"library.album.followEdition": "Követi ezt a kiadást?",
-	"library.album.followNote": "Amely számok nincsenek meg, azok hiányoznak, hacsak egy fájl nem tartalmazza őket.",
+	"library.album.followNote": "Az ebből a kiadásból hiányzó számok törlődnek. Kezelt fájljaik a megőrzési mappába kerülnek.",
 	"library.album.useEdition": "Ezen kiadás használata",
 	"library.stats.title": "Médiatár-statisztika",
 	"library.stats.files": "A fájljaid",
