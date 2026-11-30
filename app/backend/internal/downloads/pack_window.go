@@ -127,6 +127,8 @@ func (m *Manager) choosePackFiles(ctx context.Context, dr domain.Downloader, d d
 			return ErrNotSupported
 		}
 		return asInspector(e, func(t TorrentInspector) error {
+			// A magnet is added running (see Qbittorrent.Add): hold it while the files are chosen.
+			_ = c.PauseItem(ctx, d.ExternalID)
 			if err := t.SetFilePriority(ctx, d.ExternalID, off, 0); err != nil {
 				return err
 			}
