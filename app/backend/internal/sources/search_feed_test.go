@@ -353,6 +353,10 @@ func TestDedupe_SameNameDifferentHash(t *testing.T) {
 		{"no GUID: link tells items apart", []found{
 			{src: domain.Source{Meta: domain.Meta{ID: 1}}, item: Item{Title: "A", Link: "l1", GUID: ""}},
 			{src: domain.Source{Meta: domain.Meta{ID: 1}}, item: Item{Title: "A", Link: "l2", GUID: ""}}}, []string{"", ""}},
+		{"one link, different hashes", []found{
+			{src: domain.Source{Meta: domain.Meta{ID: 1}}, item: Item{Title: "A", Link: "l", GUID: "g1", InfoHash: "aa"}},
+			{src: domain.Source{Meta: domain.Meta{ID: 1}}, item: Item{Title: "B", Link: "l", GUID: "g1", InfoHash: "bb"}}}, []string{"g1", "g1"}},
+		{"hashless copy of a hashed item of one Source", []found{mk(1, "A", "g1", "aa"), mk(1, "A", "g1", "")}, []string{"g1"}},
 		{"empty", nil, nil},
 	}
 	for _, c := range cases {

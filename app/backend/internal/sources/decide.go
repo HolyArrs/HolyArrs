@@ -129,13 +129,14 @@ func dedupeEach(all []found, dropped func(found)) []found {
 				continue
 			}
 			item := itemOf(f)
-			dup := seen[item]
+			var dup bool
 			if hashed {
+				// The hash alone decides: different hashes are different torrents, even behind one link.
 				h := "h:" + strings.ToLower(f.item.InfoHash)
-				dup = dup || seen[h]
+				dup = seen[h]
 				seen[h] = true
-			} else if s, ok := names[nameOf(f)]; ok && s != f.src.ID {
-				dup = true // the same release from another Source
+			} else if s, ok := names[nameOf(f)]; seen[item] || ok && s != f.src.ID {
+				dup = true // the same item of this Source, or the same release from another Source
 			}
 			seen[item] = true
 			if dup {
