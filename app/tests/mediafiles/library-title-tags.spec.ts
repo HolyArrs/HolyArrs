@@ -64,3 +64,49 @@ test('Tags sent when a movie is added are put on it', async ({ page }) => {
 	const again = ((await added.json()) as { title: { id: number } }).title.id;
 	expect(await tagsOf(call, again)).toEqual(['toloka', 'ua-dub']);
 });
+
+test('The tag box offers tags already in use: Arrow keys and Enter pick one, and so does a click', async ({ page }) => {
+	await signIn(page, owner());
+	const call = await api(page);
+	const id = await freshMovie(call);
+	// Another movie puts two tags in use.
+	const other = 'Garnet Sextant';
+	const { titles } = (await (await call('GET', '/titles')).json()) as { titles: { id: number; name: string; kind: string }[] };
+	for (const t of titles.filter((x) => x.kind === 'movie' && x.name === other)) {
+		const gone = await call('POST', `/titles/${t.id}/delete`, { delete_files: true, never_add: false, apply: true });
+		expect(gone.ok(), await gone.text()).toBe(true);
+	}
+	const added = await call('POST', '/titles', { id: 'tmdb:900036', search_on_add: false, keep_up_to_date: false, follow: false, tags: ['ua-dub', 'toloka'] });
+	expect(added.status(), await added.text()).toBe(201);
+
+	await page.goto(`/library/${id}`);
+	await openLibraryTab(page);
+	const row = page.getByTestId('tags-row');
+	const input = row.getByTestId('title-tags-input');
+	const list = page.getByTestId('title-tags-suggestions');
+
+	// Typing narrows the list; the browser's own list is gone.
+	await expect(input).not.toHaveAttribute('list');
+	await input.fill('ua');
+	await expect(list.getByRole('option')).toHaveText(['ua-dub']);
+	await input.press('ArrowDown');
+	await expect(input).toHaveAttribute('aria-activedescendant', /title-tags-known-0/);
+	await input.press('Enter');
+	await expect(list).toBeHidden();
+	await expect.poll(() => tagsOf(call, id)).toEqual(['ua-dub']);
+
+	// A chosen tag is not offered again; a click on another picks it, and the half typed words are not saved.
+	await input.click();
+	await expect(list.getByRole('option')).not.toContainText(['ua-dub']);
+	await input.fill('tol');
+	await list.getByRole('option', { name: 'toloka' }).click();
+	await expect.poll(() => tagsOf(call, id)).toEqual(['toloka', 'ua-dub']);
+	await expect(input).toHaveValue('');
+
+	// Escape closes the list and leaves the page as it was.
+	await input.click();
+	await expect(list).toBeVisible();
+	await input.press('Escape');
+	await expect(list).toBeHidden();
+	await expect(input).toBeFocused();
+});
