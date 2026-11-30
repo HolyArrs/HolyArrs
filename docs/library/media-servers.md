@@ -52,6 +52,20 @@ Plex only. Turn on **Label requested titles** and HolyArrs adds a label to every
 
 Labels already on a title in Plex stay.
 
+### Count libraries as owned
+
+Plex, Jellyfin and Emby, all three the same way. On the server's card, select **Count libraries as owned**, switch on the movie and TV libraries to count, and select **Save**. Use it for libraries HolyArrs cannot manage: a debrid mount (zurg, Decypharr, rclone), `.strm` files, or a server on another machine.
+
+HolyArrs reads every movie and show in those libraries, by the TMDB, TVDB and IMDb ids the server matched them to, right after you save and then every 30 minutes. HolyArrs does not need the files. Each title then:
+
+- shows **On** and the server's name on Explore cards, title pages and search results, in place of the **Request** button,
+- is not requested again: a request says it is already on the server, and **Request all** skips it,
+- shows **Already on** and the server's name on Requests while an open request for it waits.
+
+A show counts as owned as a whole for now. Asking for the whole show is turned down, but picked seasons and future seasons can still be asked for, since the server may lack them. A 4K request still goes through. People who manage the Library can still add their own copy.
+
+A title the server no longer has stops counting at the next read. Switching a library off, switching the server off or removing it stops counting its titles. The card shows how many movies and shows the last read found, and when.
+
 ### Reach the local network
 
 On by default, since media servers are almost always at home. Turn it off for a server on the internet. HolyArrs never calls cloud metadata addresses, whatever this says.
@@ -78,6 +92,8 @@ The card shows the last check or the last error. Each update also lands in [Hist
 | "give both sides of the path map, or neither" | Fill both path boxes, or clear both |
 | "the browser address must be an http or https link with a host" | Enter the full address with `http://` or `https://` |
 | No Open in button on a title page | The server lacks that title, or its address for browsers is empty, or the server did not answer |
+| A title on the server does not show as owned | The server has no TMDB, TVDB or IMDb id for it (fix the match on the server), or its library is not counted as owned, or the next read has not run yet |
+| "only Plex, Jellyfin and Emby libraries can count as owned" | Kodi and Navidrome servers are only told to look again; they cannot count as owned |
 | The server scans, but nothing new shows | The paths differ. Set the path pair |
 
 ## For experts
@@ -93,6 +109,19 @@ HolyArrs waits 10 s and gathers every changed folder before it sends, so renamin
 | Emby | The list of created, changed or deleted folders |
 
 A request to a server times out after 20 s, and **Test** after 30 s.
+
+</details>
+
+<details class="ha-more"><summary>How owned libraries are read</summary>
+
+The **Owned titles read** job runs every 30 minutes, one whole pass per server. A server that fails keeps what its last whole pass found.
+
+| Server | What HolyArrs reads |
+|---|---|
+| Plex | `/library/sections/{id}/all?includeGuids=1`, a page of 500 at a time, with the ids in each item's Guid tags (and an old agent's guid) |
+| Jellyfin, Emby | `/Items?ParentId={library}&Recursive=true&Fields=ProviderIds`, a page of 500 at a time |
+
+Only the ids are kept, never titles or files. Titles matched by an agent without TMDB, TVDB or IMDb ids (such as AniDB-only anime agents) do not count.
 
 </details>
 
