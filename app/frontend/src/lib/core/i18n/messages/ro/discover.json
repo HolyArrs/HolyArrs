@@ -459,6 +459,7 @@
 	"discover.titlePage.movie": "Film",
 	"discover.titlePage.winsCount": "{n} premii",
 	"discover.titlePage.alreadyInLibrary": "{name} e deja în Biblioteca ta",
+	"discover.titlePage.alreadyOnServer": "{name} este deja pe {server}",
 	"discover.titleLibrary.couldntUpdateSeason": "Nu s-a putut actualiza sezonul",
 	"discover.titleLibrary.couldntUpdateEpisode": "Nu s-a putut actualiza episodul",
 	"discover.titleLibrary.couldntStartSearch": "Nu s-a putut porni căutarea",

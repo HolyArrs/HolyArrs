@@ -459,6 +459,7 @@
 	"discover.titlePage.movie": "Филм",
 	"discover.titlePage.winsCount": "{n} победи",
 	"discover.titlePage.alreadyInLibrary": "{name} вече е във вашата библиотека",
+	"discover.titlePage.alreadyOnServer": "{name} вече е в {server}",
 	"discover.titleLibrary.couldntUpdateSeason": "Сезонът не можа да се обнови",
 	"discover.titleLibrary.couldntUpdateEpisode": "Епизодът не можа да се обнови",
 	"discover.titleLibrary.couldntStartSearch": "Търсенето не можа да стартира",

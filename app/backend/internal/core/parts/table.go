@@ -327,6 +327,7 @@ var routeOwners = map[string]Owner{
 	"POST /api/v1/media-servers/{id}/test":     Core,
 	"GET /api/v1/media-servers/{id}/libraries": Core,
 	"PUT /api/v1/media-servers/{id}/libraries": Core,
+	"PUT /api/v1/media-servers/{id}/owned":     Core,
 	"GET /api/v1/settings/watch-history":       Media,
 	"PUT /api/v1/settings/watch-history":       Media,
 	"GET /api/v1/settings/plex-labels":         Media,

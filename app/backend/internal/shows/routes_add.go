@@ -12,6 +12,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediaservers"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 )
 
@@ -22,6 +23,8 @@ type ShowResult struct {
 	TitleID  int64 `json:"title_id,omitempty"` // set when already in the Library
 	NeverAdd bool  `json:"never_add,omitempty"`
 	Ask      any   `json:"ask,omitempty"` // the open ask for it, if any
+	// OwnedOn names the media servers holding it in a library counted as owned.
+	OwnedOn []string `json:"owned_on,omitempty"`
 	// Hidden: hidden from browsing; managers still find it here to add it.
 	Hidden bool `json:"hidden,omitempty"`
 }
@@ -120,6 +123,10 @@ func (h *AddHandlers) lookupShows(w http.ResponseWriter, r *http.Request) {
 		}
 		var err error
 		if v.TitleID, err = library.ShowByIDs(r.Context(), h.Store.Read(), sh.IDs); err != nil {
+			webserver.Internal(w, "api", err)
+			return
+		}
+		if v.OwnedOn, err = mediaservers.OwnedOn(r.Context(), h.Store.Read(), "show", sh.IDs); err != nil {
 			webserver.Internal(w, "api", err)
 			return
 		}

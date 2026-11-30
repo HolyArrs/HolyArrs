@@ -672,6 +672,7 @@ PUT /api/v1/library-folders/{id} settings
 PUT /api/v1/library-folders/{id}/path settings
 PUT /api/v1/media-servers/{id} settings
 PUT /api/v1/media-servers/{id}/libraries settings
+PUT /api/v1/media-servers/{id}/owned settings
 PUT /api/v1/metadata/album/{mbid}/follow add
 PUT /api/v1/metadata/movie/{tmdb_id}/follow add
 PUT /api/v1/metadata/show/{tmdb_id}/follow add

@@ -459,6 +459,7 @@
 	"discover.titlePage.movie": "Film",
 	"discover.titlePage.winsCount": "{n} võitu",
 	"discover.titlePage.alreadyInLibrary": "{name} on juba sinu meediakogus",
+	"discover.titlePage.alreadyOnServer": "{name} on juba serveris {server}",
 	"discover.titleLibrary.couldntUpdateSeason": "Hooaja uuendamine ebaõnnestus",
 	"discover.titleLibrary.couldntUpdateEpisode": "Episoodi uuendamine ebaõnnestus",
 	"discover.titleLibrary.couldntStartSearch": "Otsingu käivitamine ebaõnnestus",

@@ -459,6 +459,7 @@
 	"discover.titlePage.movie": "فيلم",
 	"discover.titlePage.winsCount": "{n} جوائز",
 	"discover.titlePage.alreadyInLibrary": "{name} في مكتبتك بالفعل",
+	"discover.titlePage.alreadyOnServer": "{name} موجود بالفعل على {server}",
 	"discover.titleLibrary.couldntUpdateSeason": "تعذّر تحديث الموسم",
 	"discover.titleLibrary.couldntUpdateEpisode": "تعذّر تحديث الحلقة",
 	"discover.titleLibrary.couldntStartSearch": "تعذّر بدء البحث",

@@ -459,6 +459,7 @@
 	"discover.titlePage.movie": "সিনেমা",
 	"discover.titlePage.winsCount": "{n}টি জয়",
 	"discover.titlePage.alreadyInLibrary": "{name} আগেই আপনার লাইব্রেরিতে আছে",
+	"discover.titlePage.alreadyOnServer": "{name} ইতিমধ্যে {server}-এ আছে",
 	"discover.titleLibrary.couldntUpdateSeason": "সিজন আপডেট করা যায়নি",
 	"discover.titleLibrary.couldntUpdateEpisode": "এপিসোড আপডেট করা যায়নি",
 	"discover.titleLibrary.couldntStartSearch": "সার্চ শুরু করা যায়নি",
