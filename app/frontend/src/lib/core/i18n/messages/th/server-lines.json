@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "ลบเจ้าของไม่ได้",
 	"server.accounts.you-cannot-delete-yourself": "คุณลบตัวเองไม่ได้",
 	"server.requests.give-every-quality-you-added-a": "ตั้งชื่อให้ทุกคุณภาพที่คุณเพิ่ม",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "ภาพยนตร์และซีรีส์มีคุณภาพได้อย่างละไม่เกิน 8 แบบ",
 	"server.requests.leave-at-least-one-quality-this": "เหลือคุณภาพที่คนนี้เลือกได้อย่างน้อยหนึ่งอย่างสำหรับภาพยนตร์ และหนึ่งอย่างสำหรับซีรีส์",
 	"server.discover.added-d-ago": "เพิ่มเมื่อ {n} วันก่อน",

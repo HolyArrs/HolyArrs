@@ -257,6 +257,52 @@ func SaveSettings(ctx context.Context, st *database.Store, s Settings, by domain
 	if err != nil {
 		return err
 	}
+	for _, kl := range []struct {
+		lines []QualityLine
+		kind  string
+		bad   error
+	}{{q.Movie, "movie", library.ErrNotMovieFolder}, {q.Show, "show", library.ErrNotShowFolder}} {
+		for _, l := range kl.lines {
+			if !ownLine(l.ID) || l.FolderID == 0 {
+				continue
+			}
+			var lf mediafiles.LibraryFolder
+			if err := database.Get(ctx, db, "library_folders", l.FolderID, &lf); errors.Is(err, database.ErrNotFound) {
+				return library.ErrNoFolder
+			} else if err != nil {
+				return err
+			}
+			if lf.Kind != kl.kind {
+				return kl.bad
+			}
+		}
+	}
+	// A line kept as its own copy is told apart from the main copy and from
+	// the other lines kept apart by its folder and Pick rules (copyLine), so
+	// no two may share both.
+	for _, kl := range []struct {
+		lines         []QualityLine
+		folder, rules int64
+	}{{q.Movie, s.LibraryFolderID, s.PickRulesID}, {q.Show, s.ShowLibraryFolderID, s.ShowPickRulesID}} {
+		type place struct{ folder, rules int64 }
+		taken := map[place]bool{}
+		if kl.rules != 0 {
+			taken[place{kl.folder, kl.rules}] = true
+		}
+		for _, l := range kl.lines {
+			if !ownLine(l.ID) || !l.OwnCopy {
+				continue
+			}
+			p := place{kl.folder, l.PickRulesID}
+			if l.FolderID != 0 {
+				p.folder = l.FolderID
+			}
+			if taken[p] {
+				return ErrQualityOwnPlace
+			}
+			taken[p] = true
+		}
+	}
 	for _, l := range append(append([]QualityLine{}, q.Movie...), q.Show...) {
 		if !ownLine(l.ID) {
 			continue

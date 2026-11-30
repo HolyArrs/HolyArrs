@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "le propriétaire ne peut pas être supprimé",
 	"server.accounts.you-cannot-delete-yourself": "vous ne pouvez pas vous supprimer vous-même",
 	"server.requests.give-every-quality-you-added-a": "donnez un nom à chaque qualité ajoutée",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "les films et les séries peuvent avoir au plus 8 qualités chacun",
 	"server.requests.leave-at-least-one-quality-this": "laisse au moins une qualité que cette personne peut choisir pour les films et une pour les séries",
 	"server.discover.added-d-ago": "Ajouté il y a {n} j",

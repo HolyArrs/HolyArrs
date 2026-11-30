@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "de eigenaar kan niet worden verwijderd",
 	"server.accounts.you-cannot-delete-yourself": "je kunt jezelf niet verwijderen",
 	"server.requests.give-every-quality-you-added-a": "geef elke toegevoegde kwaliteit een naam",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "films en series kunnen elk hoogstens 8 kwaliteiten hebben",
 	"server.requests.leave-at-least-one-quality-this": "laat minstens één kwaliteit die deze persoon kan kiezen voor films en één voor series",
 	"server.discover.added-d-ago": "{n} d geleden toegevoegd",

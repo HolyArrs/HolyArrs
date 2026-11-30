@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "مالک قابل حذف نیست",
 	"server.accounts.you-cannot-delete-yourself": "نمی‌توانید خودتان را حذف کنید",
 	"server.requests.give-every-quality-you-added-a": "به هر کیفیتی که افزوده‌اید نام بدهید",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "فیلم‌ها و سریال‌ها هرکدام حداکثر 8 کیفیت می‌توانند داشته باشند",
 	"server.requests.leave-at-least-one-quality-this": "دست‌کم یک کیفیت که این فرد بتواند برای فیلم‌ها انتخاب کند و یکی برای سریال‌ها باقی بگذارید",
 	"server.discover.added-d-ago": "{n} روز پیش اضافه شد",

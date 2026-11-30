@@ -742,6 +742,7 @@ flatrate
 folder
 folderName
 folderPath
+folder_id
 folder_moved
 folder_name
 folder_path
@@ -1069,6 +1070,7 @@ limit_down
 limit_up
 limits
 line
+line_asks
 lines
 link
 linked
@@ -1404,6 +1406,7 @@ outside_recent
 overlap
 overview
 overviewTranslations
+own_copy
 own_keys_note
 own_only
 owned

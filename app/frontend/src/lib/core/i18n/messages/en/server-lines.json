@@ -1526,6 +1526,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "the owner cannot be deleted",
 	"server.accounts.you-cannot-delete-yourself": "you cannot delete yourself",
 	"server.requests.give-every-quality-you-added-a": "give every quality you added a name",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "movies and shows can have at most 8 qualities each",
 	"server.requests.leave-at-least-one-quality-this": "leave at least one quality this person can pick for movies and one for shows",
 	"server.discover.added-d-ago": "Added {n}d ago",

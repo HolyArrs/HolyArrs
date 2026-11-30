@@ -48,6 +48,7 @@
 	"settings.requests.choices": "Ce que les gens peuvent demander",
 	"settings.requests.choicesDesc": "Les boutons de qualité des fiches de demande, dans cet ordre. Renommez-les ou masquez-les ici ; les enfants ont le premier visible.",
 	"settings.requests.choiceShown": "Montrer aux gens",
+	"settings.requests.choiceOwnCopy": "Keep as its own copy",
 	"settings.requests.choiceMain": "{rules} · la copie principale du titre",
 	"settings.requests.choiceOwn": "{rules} · gardée comme copie à part",
 	"settings.requests.choiceNotReady": "Proposé une fois une qualité 4K définie plus haut",

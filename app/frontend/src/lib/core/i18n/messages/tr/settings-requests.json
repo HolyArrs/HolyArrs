@@ -48,6 +48,7 @@
 	"settings.requests.choices": "İnsanların isteyebilecekleri",
 	"settings.requests.choicesDesc": "İstek sayfalarındaki Kalite düğmeleri, bu sırayla. Burada yeniden adlandırın veya gizleyin; çocuklar ilk görüneni alır.",
 	"settings.requests.choiceShown": "İnsanlara göster",
+	"settings.requests.choiceOwnCopy": "Keep as its own copy",
 	"settings.requests.choiceMain": "{rules} · başlığın ana kopyası",
 	"settings.requests.choiceOwn": "{rules} · ayrı bir kopya olarak tutulur",
 	"settings.requests.choiceNotReady": "Yukarıda bir 4K kalite ayarlanınca sunulur",

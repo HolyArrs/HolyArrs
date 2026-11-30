@@ -48,6 +48,7 @@
 	"settings.requests.choices": "آنچه افراد می‌توانند درخواست کنند",
 	"settings.requests.choicesDesc": "دکمه‌های کیفیت در برگه‌های درخواست، به همین ترتیب. اینجا نامشان را عوض کن یا پنهانشان کن؛ کودکان اولین دکمهٔ نمایان را می‌گیرند.",
 	"settings.requests.choiceShown": "نمایش به افراد",
+	"settings.requests.choiceOwnCopy": "Keep as its own copy",
 	"settings.requests.choiceMain": "{rules} · کپی اصلی عنوان",
 	"settings.requests.choiceOwn": "{rules} · به‌عنوان کپی جداگانه نگه داشته می‌شود",
 	"settings.requests.choiceNotReady": "وقتی کیفیت 4K در بالا تنظیم شود ارائه می‌شود",

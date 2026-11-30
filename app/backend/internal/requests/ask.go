@@ -532,9 +532,10 @@ func (s *Service) ask(ctx context.Context, p Person, tmdbID string, q QualityLin
 	if tid, err := library.TitleByTMDB(ctx, db, tmdbID); err != nil {
 		return Result{}, err
 	} else if tid != 0 {
-		// A 4K ask is fine for a movie in the Library without a 4K
-		// Version, a plain ask for one whose only copy is the 4K one.
-		vid, err := copyOf(ctx, db, tid, fourK)
+		// An ask is fine for a movie in the Library without the ask's own
+		// copy: a 4K ask without a 4K Version, a line kept as its own copy
+		// without that copy, a plain ask without a plain copy.
+		vid, err := askCopy(ctx, db, tid, "movie", q.ID, q.Extra)
 		if err != nil {
 			return Result{}, err
 		}
@@ -544,7 +545,7 @@ func (s *Service) ask(ctx context.Context, p Person, tmdbID string, q QualityLin
 			return Result{}, &InLibraryError{TitleID: tid, Ready: n > 0}
 		}
 	}
-	if !fourK {
+	if !q.Extra {
 		// A library counted as owned has it, though HolyArrs has no file.
 		if on, err := mediaservers.OwnedOn(ctx, db, "movie", map[string]string{"tmdb": tmdbID}); err != nil {
 			return Result{}, err
