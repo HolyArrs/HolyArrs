@@ -28,7 +28,7 @@ func JudgeName(name string, mediaInfo map[string]any) string {
 	}
 	if h, _ := mediaInfo["hdr"].(string); h != "" && len(p.HDR.Value) == 0 {
 		// Read from the video track ("HDR10", "HLG", "DV", "DV+HDR10"):
-		// a file renamed without "HDR" is still HDR, not 4K SDR (#874).
+		// a file renamed without "HDR" is still HDR, not 4K SDR.
 		name += " " + strings.ReplaceAll(h, "+", " ")
 	}
 	r, _ := mediaInfo["resolution"].(string)

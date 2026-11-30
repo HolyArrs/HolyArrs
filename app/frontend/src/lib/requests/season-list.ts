@@ -1,4 +1,4 @@
-// The owner's season list in the Add dialog (#994): which seasons can be ticked and what Select all ticks.
+// The owner's season list in the Add dialog: which seasons can be ticked and what Select all ticks.
 
 /** One season row: its number and whether it is already asked for (shown, not tickable). */
 export type SeasonRow = { number: number; asked: boolean };

@@ -8,7 +8,7 @@ import (
 )
 
 // A 2160p file renamed without "HDR" is judged by the HDR its video track
-// carries (#874), so it is not scored as 4K SDR.
+// carries, so it is not scored as 4K SDR.
 func TestJudgeNameReadsInspectedHDR(t *testing.T) {
 	name := "The Book of Boba Fett (2021) - 1x01 - Chapter 1.mkv"
 	cases := []struct {

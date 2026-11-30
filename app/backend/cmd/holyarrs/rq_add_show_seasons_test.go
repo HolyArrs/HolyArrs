@@ -7,7 +7,7 @@ import (
 )
 
 // TestAddShowPickedSeasons: season_numbers keeps exactly those seasons up to
-// date (#994), Specials stay off unless picked, and a bad number is refused.
+// date, Specials stay off unless picked, and a bad number is refused.
 func TestAddShowPickedSeasons(t *testing.T) {
 	t.Parallel()
 	srv, st := rqShowSetup(t)

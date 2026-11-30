@@ -60,7 +60,7 @@ test('an rss feed is read and its passkey stays hidden', async () => {
 
 test('the health page shows state, last answer and calls over time', async () => {
 	const row = page.getByTestId('source').filter({ hasText: 'Lab Torznab' });
-	// Picks over 30 days sit in the row, the last pick and result in its hover (#743).
+	// Picks over 30 days sit in the row, the last pick and result in its hover.
 	await expect(row.getByTestId('source-picked')).toHaveText('0picked');
 	await expect(row.getByTestId('source-picked')).toHaveAttribute('title', /^0 picked in the last 30 days · last pick never · last result /);
 	await page.setViewportSize({ width: 390, height: 844 });

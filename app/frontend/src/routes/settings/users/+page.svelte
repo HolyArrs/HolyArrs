@@ -105,8 +105,7 @@
 	let error = $state('');
 	let hasData = $state(false);
 
-	// New invite.
-	let role = $state<'admin' | 'member'>('member');
+	let role = $state<'admin' | 'member'>('member'); // new invite
 	let perms = $state<Perm[]>([...defaults.member]);
 	let maxRating = $state('');
 	let note = $state('');

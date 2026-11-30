@@ -151,7 +151,7 @@ func TestHandle_SeveralSourcesStatesAndStats(t *testing.T) {
 	if grabs != 1 {
 		t.Fatalf("grabs %d, want 1 (the chosen Release)", grabs)
 	}
-	// The list shows picks over 30 days, the last pick and the last result (#743).
+	// The list shows picks over 30 days, the last pick and the last result.
 	a1, b1 := sum[f.srcID], sum[idB]
 	if a1.Grabs+b1.Grabs != 1 || (a1.LastGrab == nil) == (b1.LastGrab == nil) {
 		t.Fatalf("picks a=%+v b=%+v, want one pick on one Source", a1, b1)

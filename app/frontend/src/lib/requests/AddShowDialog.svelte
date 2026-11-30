@@ -58,7 +58,7 @@
 	let moreLabel = $state('4K');
 	let moreRules = $state(0);
 	let moreFolder = $state(0);
-	// Pick seasons: the seasons ticked one by one (#994).
+	// Pick seasons: the seasons ticked one by one.
 	let chosen = $state<number[]>([]);
 	let adding = $state(false);
 	let error = $state('');

@@ -144,7 +144,7 @@ func (m *Manager) RemoveSaid(ctx context.Context, downloadID int64, c RemoveChoi
 	// A finished download on a Downloader HolyArrs may change goes too: the
 	// person stops its seeding or clears it, and the Library copy stays.
 	// A failed one goes too, so a job the Downloader or another tool already
-	// dropped does not stay on the list for good (#695). Only HolyArrs' own
+	// dropped does not stay on the list for good. Only HolyArrs' own
 	// record changes then when HolyArrs may not change that Downloader.
 	removable := func(state string) bool { return isActive(state) || finishedState(state) || state == "failed" }
 	if !removable(d.State) {

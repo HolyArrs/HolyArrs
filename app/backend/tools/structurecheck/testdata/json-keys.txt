@@ -810,6 +810,7 @@ good_enough_points
 good_enough_to
 grab_spacing_seconds
 grabs
+grabs_30d
 grabs_per_window
 grant_types
 grants
@@ -1012,6 +1013,7 @@ last_checked
 last_error
 last_failure
 last_good
+last_grab
 last_history_update
 last_job
 last_job_ended
@@ -1787,6 +1789,7 @@ season_count
 season_folder_pattern
 season_folders
 season_number
+season_numbers
 season_pack_prefer
 season_pack_upgrade
 season_title

@@ -739,16 +739,13 @@ func (im *Importer) publish(topic string, data any) {
 var ErrEpisodeImport = errors.New("placing episodes is turned off; the download stays in the Downloader")
 
 // ErrPackWaiting is returned when every episode a season pack fetched a few
-// at a time waits for is still downloading; the download goes back to
-// downloading.
+// at a time waits for is still downloading; the download goes back to downloading.
 var ErrPackWaiting = errors.New("the season pack's episodes are still downloading; the download goes back to downloading")
 
 // ErrAlbumImport is returned when placing albums is turned off.
 var ErrAlbumImport = errors.New("placing albums is turned off; the download stays in the Downloader")
 
-var canImportAlbums = true
-
-var canImportEpisodes = true
+var canImportAlbums, canImportEpisodes = true, true
 
 // RequeueStranded queues again the downloads whose import never finished.
 func (im *Importer) RequeueStranded(ctx context.Context, enqueue func(ctx context.Context, downloadID int64)) (int, error) {

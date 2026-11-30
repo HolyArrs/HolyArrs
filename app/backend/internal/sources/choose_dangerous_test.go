@@ -46,7 +46,7 @@ func TestDangerousFiles_StayRefused(t *testing.T) {
 }
 
 // dangerousStaysRefused is TestDangerousFiles_StayRefused, with the failed
-// download removed by hand first when removed is true (#695).
+// download removed by hand first when removed is true.
 func dangerousStaysRefused(t *testing.T, removed bool) {
 	const h = "0123456789abcdef0123456789abcdef01234567"
 	lf := &liveFeed{}

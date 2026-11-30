@@ -9,7 +9,7 @@ import (
 )
 
 // A failed download stays removable, so one the Downloader or another tool
-// already dropped does not sit in Downloads for good (#695). On a Downloader
+// already dropped does not sit in Downloads for good. On a Downloader
 // HolyArrs only reads, only HolyArrs' record goes and the client is not asked.
 func TestRemoveClearsAFailedDownload(t *testing.T) {
 	for _, writable := range []int{1, 0} {
