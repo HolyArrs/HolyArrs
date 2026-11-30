@@ -1,4 +1,5 @@
 import {
+	addTrait,
 	applySize,
 	applyStepSizes,
 	stepSizeRows,
@@ -439,5 +440,19 @@ describe('devices', () => {
 		expect(tidyBody({ ...b, devices: ['fire_tv'] }).devices).toEqual(['fire_tv']);
 		expect('devices' in tidyBody({ ...b, devices: [] })).toBe(false);
 		expect(deviceFamilies).toContain('web_browser');
+	});
+});
+
+describe('addTrait', () => {
+	it('moves a trait out of Never when it is added to Must have', () => {
+		expect(addTrait({ must_have: [], never: ['sample', '3d'] }, 'must_have', '3d')).toEqual({ must_have: ['3d'], never: ['sample'] });
+	});
+	it('moves a trait out of Must have when it is added to Never', () => {
+		expect(addTrait({ must_have: ['3d', 'hevc'], never: [] }, 'never', '3d')).toEqual({ must_have: ['hevc'], never: ['3d'] });
+	});
+	it('ignores an empty or repeated trait', () => {
+		const lists = { must_have: ['3d'], never: ['cam'] };
+		expect(addTrait(lists, 'must_have', '')).toEqual(lists);
+		expect(addTrait(lists, 'must_have', '3d')).toEqual(lists);
 	});
 });

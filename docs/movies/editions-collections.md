@@ -20,14 +20,16 @@ Upgrading HolyArrs does not relabel existing Versions or files as theatrical.
 
 ## Keep a 3D copy with a second Version
 
-You do not need a second HolyArrs for 3D. One Version of a movie can ask only for 3D releases, with its own folder, searches and upgrades.
+You do not need a second HolyArrs for 3D. One Version of a movie can take only 3D releases, with its own folder, searches and upgrades. Your other Versions keep blocking 3D, so they never grab it by mistake.
 
-1. Open **Settings > Pick rules** and make a set of rules. Under **Must have**, add the **3D** trait. Save it.
-2. Open the movie and press **Add a Version**.
-3. Set **Pick rules for this Version** to the 3D rules and **Library folder for this Version** to your 3D folder.
-4. Press **Add version**.
+1. Open **Settings > Pick rules**, open the rules your movies use and press **Make a copy**. Name the copy, for example 3D.
+2. Under **Must have**, add **3D**. The built-in rules list 3D under **Never**; adding it to **Must have** takes it out of **Never**.
+3. Check **Size**. 3D releases are often bigger than normal ones, so raise the largest size if it is low. Save.
+4. Open the movie and press **Add a Version**.
+5. Set **Pick rules for this Version** to the 3D rules and **Library folder for this Version** to your 3D folder.
+6. Press **Add version**.
 
-You should see the new Version listed with its folder. Searches for it take only releases marked 3D, and the movie's other Version keeps its normal copy. To get 3D copies of other movies, add a Version the same way on each one.
+You should see the new Version with its folder. Searches for it take only releases marked 3D. Add the same Version on each movie you want in 3D.
 
 ## See a collection
 

@@ -458,6 +458,13 @@ function listProblem(values: string[], allowed: string[], what: string): string 
 	return isOwnTrait(bad) ? say('downloads.pr.err.ownRemoved') : say('downloads.pr.err.notTrait', { bad });
 }
 
+/** Adds a trait to Must have or Never and takes it out of the other list, so a set never asks for and blocks the same trait (it would then match nothing). */
+export function addTrait(lists: { must_have: string[]; never: string[] }, to: 'must_have' | 'never', trait: string): { must_have: string[]; never: string[] } {
+	if (!trait || lists[to].includes(trait)) return lists;
+	const other = to === 'must_have' ? 'never' : 'must_have';
+	return { ...lists, [to]: [...lists[to], trait], [other]: lists[other].filter((x) => x !== trait) } as { must_have: string[]; never: string[] };
+}
+
 /** Adds a typed release group unless it is empty or already listed in any case. */
 export function addBlockedGroup(list: string[] | undefined, raw: string): string[] {
 	const g = raw.trim();
