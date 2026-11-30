@@ -152,6 +152,7 @@ func (r *oidcRuntime) discoverProvider(done chan struct{}) {
 	discoveryCtx = oidc.ClientContext(discoveryCtx, r.client)
 	provider, err := oidc.NewProvider(discoveryCtx, r.opt.Issuer)
 	if err != nil {
+		logOIDCDiscoveryFailure(time.Now(), err)
 		r.finishDiscovery(done, errOIDCProvider, nil, nil)
 		return
 	}
