@@ -7,7 +7,7 @@ import (
 )
 
 // 0163 gives ask_four_k to everyone who could ask before, so nobody loses
-// 4K on upgrade (#1102). People who could not ask, and open invite links,
+// 4K on upgrade. People who could not ask, and open invite links,
 // are left as they were.
 func TestAskFourKGivenToEveryoneWhoCouldAsk(t *testing.T) {
 	dir := t.TempDir()

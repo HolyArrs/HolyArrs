@@ -20,7 +20,7 @@ const (
 	PermAsk Perm = "ask" // ask for titles
 	// PermAskFourK: they may ask for 4K copies. New members start without
 	// it; the owner grants it per person, on an invite or in the New people
-	// defaults (#1102).
+	// defaults.
 	PermAskFourK    Perm = "ask_four_k"
 	PermAutoApprove Perm = "auto_approve" // their asks are approved without waiting
 	// PermAutoApproveFourK: their 4K asks are approved without waiting too
