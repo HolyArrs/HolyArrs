@@ -71,6 +71,9 @@ func (m *Manager) MarkFailed(ctx context.Context, downloadID int64, by domain.Ac
 }
 
 // Discard removes a rejected download and its files from the client, only when the remove-failed setting is on. A download the client no longer has counts as done.
+// It never acts once an import of it placed files or was cut short placing them (mediafiles.ImportRefused).
+// A torrent is not cut short before its seeding goal, which would count against the person on a private
+// tracker: it is marked for Remove after seeding, which removes it with its files once seeding is done.
 func (m *Manager) Discard(ctx context.Context, downloadID int64) error {
 	if !m.settings(ctx).removeFailed {
 		return nil
@@ -83,6 +86,12 @@ func (m *Manager) Discard(ctx context.Context, downloadID int64) error {
 	if err := database.Get(ctx, m.Store.Read(), "downloaders", d.DownloaderID, &dr); err != nil {
 		return err
 	}
+	if ok, err := mediafiles.ImportRefused(ctx, m.Store.Read(), d.ID); err != nil || !ok {
+		return err
+	}
+	if dr.Protocol == "torrent" {
+		return m.seedThenRemove(ctx, dr, d)
+	}
 	e, err := m.engine(ctx, dr)
 	if err != nil {
 		return err
@@ -92,6 +101,23 @@ func (m *Manager) Discard(ctx context.Context, downloadID int64) error {
 		return err
 	}
 	m.event(ctx, &d, "download_removed", "Removed the rejected download from "+dr.Name)
+	return nil
+}
+
+// seedThenRemove marks a rejected torrent for Remove after seeding and says so in History.
+func (m *Manager) seedThenRemove(ctx context.Context, dr domain.Downloader, d domain.Download) error {
+	var marked bool
+	if err := m.Store.Write(ctx, func(tx *sql.Tx) (err error) {
+		marked, err = markRefusedTx(tx, d.ID)
+		return err
+	}); err != nil || !marked {
+		return err
+	}
+	said := "Kept in " + dr.Name + " to finish seeding; it is removed with its files once seeding is done"
+	if dr.AfterImport != "remove" {
+		said = "Kept in " + dr.Name + " to seed: this Downloader keeps torrents after seeding, so remove it by hand when you like"
+	}
+	m.event(ctx, &d, "download_changed", said)
 	return nil
 }
 
@@ -610,7 +636,9 @@ func (m *Manager) retryRemovals(ctx context.Context) {
 		external       string
 		pending        int64
 	}
-	rows, err := m.Store.Read().QueryContext(ctx, "SELECT id, downloader_id, external_id, removal_pending FROM downloads WHERE removal_pending IS NOT NULL ORDER BY id")
+	// A torrent marked to go after seeding is Remove after seeding's to remove.
+	rows, err := m.Store.Read().QueryContext(ctx, "SELECT id, downloader_id, external_id, removal_pending FROM downloads WHERE removal_pending IS NOT NULL AND removal_pending != ? ORDER BY id",
+		removalAfterSeeding)
 	if err != nil {
 		return
 	}
