@@ -565,6 +565,9 @@ func place(s mediafiles.PlanStep, ops Ops, resumeFrom time.Time) mediafiles.Plac
 		return r
 	}
 	_, isLink := LinkedFile(s.SourceFile)
+	if res, done := linkStep(s, isLink, r); done {
+		return res
+	}
 	if !sfi.Mode().IsRegular() && !isLink {
 		r.Outcome, r.Error = "refused", "the source is not a plain file (a symlink or something else)"
 		return r

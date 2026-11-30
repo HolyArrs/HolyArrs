@@ -108,6 +108,7 @@ ads
 adult
 advanced
 after
+after_import_per_type
 after_seeding
 age
 ageHours
@@ -178,6 +179,7 @@ anime
 anime_library_folder_id
 anime_pattern
 answered
+answers
 apiKey
 api_compat
 api_key
@@ -344,6 +346,9 @@ cat
 categories
 category
 category_after_import
+category_after_import_movies
+category_after_import_music
+category_after_import_shows
 category_movies
 category_music
 category_shows
@@ -1365,6 +1370,7 @@ op
 openSubsonicExtensions
 open_files
 opens
+opens_on
 opensubtitles
 options
 order
@@ -1875,6 +1881,7 @@ similar
 since
 site
 site_agent
+site_forced
 site_format
 site_hi
 site_id
@@ -2277,6 +2284,7 @@ w
 wait_days
 wait_minutes_torrent
 wait_minutes_usenet
+wait_since
 waiting
 want
 wanted

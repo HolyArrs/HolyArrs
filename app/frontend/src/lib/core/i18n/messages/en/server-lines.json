@@ -2477,5 +2477,8 @@
 	"server.mediaservers.send-keys": "send {\"keys\": [\"...\"]}",
 	"server.accounts.did-not-make-your-account-try": "{name} did not make your account; try again in a moment, or ask whoever sent the link",
 	"server.accounts.that-name-is-taken-on-pick": "that name is taken on {name}; pick another",
-	"server.accounts.the-media-server-this-invite-makes": "the media server this invite makes an account on is not connected any more; ask whoever sent the link"
+	"server.accounts.the-media-server-this-invite-makes": "the media server this invite makes an account on is not connected any more; ask whoever sent the link",
+	"server.accounts.pick-home-explore-popular-or-library": "pick home, explore, popular or library",
+	"server.importer.the-downloaded-file-is-a-link": "the downloaded file is a link to a file that is not there; check that the drive it points to is mounted in HolyArrs, then import again",
+	"server.library.a-library-file-was-saved-to": "A Library file was saved to a device"
 }

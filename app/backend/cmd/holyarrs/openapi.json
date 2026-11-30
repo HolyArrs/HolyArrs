@@ -157,6 +157,13 @@
               "none"
             ],
             "type": "string"
+          },
+          "tags": {
+            "description": "Tags put on the title next to its Library folder's tags for new titles; tagged Sources and Downloaders serve only titles that share one. Cleaned like every tag: lowercase, spaces become '-', at most 20 of 40 characters.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
           }
         },
         "required": [
@@ -196,6 +203,13 @@
           },
           "search_on_add": {
             "type": "boolean"
+          },
+          "tags": {
+            "description": "Tags put on the title next to its Library folder's tags for new titles; tagged Sources and Downloaders serve only titles that share one. Cleaned like every tag: lowercase, spaces become '-', at most 20 of 40 characters.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
           }
         },
         "required": [
@@ -3762,6 +3776,16 @@
           "display_name": {
             "type": "string"
           },
+          "opens_on": {
+            "description": "The page the app opens on: home, explore, popular (New & Popular) or library.",
+            "enum": [
+              "home",
+              "explore",
+              "popular",
+              "library"
+            ],
+            "type": "string"
+          },
           "username": {
             "type": "string"
           }
@@ -6100,12 +6124,13 @@
             "type": "string"
           },
           "made": {
-            "description": "What made the subtitle when a person did not: HolyArrs's own translation (whole or partial) or a site's machine-made file. Left out: a person.",
+            "description": "What made the subtitle when a person did not: HolyArrs's own translation (whole or partial), a site's machine-made file, or a file written from the video's own audio (transcribed, from a plugin site). Left out: a person.",
             "enum": [
               "translated",
               "translated_partial",
               "ai_translated",
-              "machine_translated"
+              "machine_translated",
+              "transcribed"
             ],
             "type": "string"
           },
@@ -6655,7 +6680,8 @@
               "bsplayer",
               "napiprojekt",
               "napisy24",
-              "assrt"
+              "assrt",
+              "plugin"
             ],
             "type": "string"
           },
@@ -7350,6 +7376,16 @@
             "type": "string"
           },
           "name": {
+            "type": "string"
+          },
+          "opens_on": {
+            "description": "The page the app opens on: home, explore, popular (New & Popular) or library.",
+            "enum": [
+              "home",
+              "explore",
+              "popular",
+              "library"
+            ],
             "type": "string"
           },
           "rating_country": {
@@ -17843,7 +17879,7 @@
     },
     "/api/v1/files/{id}/subtitles/choose": {
       "post": {
-        "description": "Saves one candidate from the choices at any score; it replaces a subtitle HolyArrs saved for that language (held aside).",
+        "description": "Saves one candidate from the choices at any score; it replaces a subtitle HolyArrs saved for that language (held aside). A plugin site's candidate is made in a Job of its own, which may take an hour: the answer is then 202.",
         "operationId": "chooseSubtitle",
         "parameters": [
           {
@@ -17892,6 +17928,26 @@
               }
             },
             "description": "Saved path."
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "making": {
+                      "description": "A plugin site makes it in a Job of its own.",
+                      "type": "boolean"
+                    },
+                    "path": {
+                      "description": "Empty until the Job saves it.",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A plugin site is making it."
           },
           "400": {
             "content": {
@@ -23741,6 +23797,63 @@
         "x-holyarrs-scope": "write"
       }
     },
+    "/api/v1/my/opens-on": {
+      "put": {
+        "description": "Saves the page the app opens on for me: home or explore. A link to another page still opens that page.",
+        "operationId": "putMyOpensOn",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "opens_on": {
+                    "enum": [
+                      "home",
+                      "explore",
+                      "popular",
+                      "library"
+                    ],
+                    "example": "explore",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "opens_on"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MyProfile"
+                }
+              }
+            },
+            "description": "Saved."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not home or explore."
+          }
+        },
+        "summary": "Set the page the app opens on",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "write"
+      }
+    },
     "/api/v1/my/plex-watchlist": {
       "get": {
         "description": "My Plex watchlist switches, when it was last read and the newest entries with what came of each. Reads nothing from Plex.",
@@ -25923,6 +26036,30 @@
           }
         },
         "summary": "Short-lived stream link for a media file",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "owner",
+        "x-holyarrs-scope": "admin"
+      }
+    },
+    "/api/v1/plugin-hooks/subtitles": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "A job (search, or make one offered subtitle), or 204 when none came"
+          }
+        },
+        "summary": "Next subtitle-site job for a plugin",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "owner",
+        "x-holyarrs-scope": "admin"
+      },
+      "post": {
+        "responses": {
+          "200": {
+            "description": "Answer taken"
+          }
+        },
+        "summary": "Answer a subtitle-site job",
         "x-holyarrs-part": "core",
         "x-holyarrs-permission": "owner",
         "x-holyarrs-scope": "admin"
@@ -33633,6 +33770,47 @@
         "x-holyarrs-part": "title",
         "x-holyarrs-permission": "manage_library",
         "x-holyarrs-scope": "write"
+      }
+    },
+    "/api/v1/titles/{id}/files/{fid}/save": {
+      "get": {
+        "description": "Sends one Library file as it is (no conversion) as an attachment named after the file, with range requests (Range, If-Range) so a broken save can resume; HEAD works too. Needs the save_files permission, which only the owner has until the owner gives it; a Kid account never has it. Only the main file of a Version of that title, present on disk inside its Library folder, is sent; a subtitle or other side file, a missing file, a folder, a link out of the Library folder or a file of another title answers 404. Plugins can't use it. Each save that starts from the first byte writes a file_saved Event (title and file ids).",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "fid",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The file."
+          },
+          "206": {
+            "description": "The asked range of the file."
+          },
+          "403": {
+            "description": "No save_files permission, or the key's scope does not cover it."
+          },
+          "404": {
+            "description": "No such title or file, or not one that can be saved."
+          }
+        },
+        "summary": "Save a file to your device",
+        "x-holyarrs-part": "title",
+        "x-holyarrs-permission": "save_files",
+        "x-holyarrs-scope": "read"
       }
     },
     "/api/v1/titles/{id}/follow": {
