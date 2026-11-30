@@ -61,7 +61,8 @@ func nameSearches(ti mediafiles.Title, hand bool) int {
 // older movie app does.
 type nameAsk struct {
 	n      int
-	wanted int // how many of the asked names are in the Version's wanted languages
+	script map[string]bool // lower-cased wanted-language names kept in their own script
+	wanted int             // how many of the asked names are in the Version's wanted languages
 	shared func(ctx context.Context, name string) (shared, sameYear bool)
 }
 
@@ -120,6 +121,12 @@ func withWanted(q *Query, wanted []string) {
 	}
 	q.Aliases = append(append([]string{}, wanted...), q.Aliases...)
 	q.other.wanted = min(len(wanted), maxNameSearches)
+	// A wanted-language name is searched in its own script: the sites of
+	// that language release the title under it.
+	q.other.script = map[string]bool{}
+	for _, n := range wanted {
+		q.other.script[strings.ToLower(n)] = true
+	}
 	q.other.n = max(q.other.n, q.other.wanted)
 }
 
@@ -303,7 +310,7 @@ func searchOtherNames(ctx context.Context, c *Client, q Query, items []Item, max
 			}
 		}
 	}
-	for _, text := range otherNameTexts(q.Title, names, max) {
+	for _, text := range otherNameTextsScript(q.Title, names, max, q.other.script) {
 		if ctx.Err() != nil || !c.hasRoom() {
 			break
 		}
@@ -350,11 +357,21 @@ func (c *Client) hasRoom() bool {
 // leaving out a name that holds all the words of the title or of another name
 // (a word search for the longer one only finds less), up to max.
 func otherNameTexts(title string, aliases []string, max int) []string {
+	return otherNameTextsScript(title, aliases, max, nil)
+}
+
+// otherNameTextsScript is otherNameTexts where the names in script (lower
+// case) keep their own Cyrillic letters instead of being left out.
+func otherNameTextsScript(title string, aliases []string, max int, script map[string]bool) []string {
 	own := strings.Fields(plainName(title))
 	var names []string
 	seen := map[string]bool{}
 	for _, a := range aliases {
-		if t := plainName(a); len(strings.ReplaceAll(t, " ", "")) >= minNameLetters && !seen[t] {
+		t := plainName(a)
+		if t == "" && script[strings.ToLower(a)] {
+			t = cyrillicName(a)
+		}
+		if len(strings.ReplaceAll(t, " ", "")) >= minNameLetters && !seen[t] {
 			seen[t] = true
 			names = append(names, t)
 		}
@@ -404,6 +421,31 @@ func holdsAll(words, want []string) bool {
 // letterApostrophe finds a one-letter word joined to the next by an apostrophe
 // ("L'Auberge", "d'Amélie").
 var letterApostrophe = regexp.MustCompile("(^|[^\\pL\\pN])(\\pL)['’‘`]")
+
+// cyrillicName is a wanted-language name written in Cyrillic as a word
+// search sends it: lower case, marks gone, words kept apart; empty when it
+// holds a letter of another script or is too long.
+func cyrillicName(name string) string {
+	var b strings.Builder
+	space := true
+	for _, r := range strings.ToLower(name) {
+		switch {
+		case unicode.Is(unicode.Cyrillic, r) || r < unicode.MaxASCII && (unicode.IsLetter(r) || unicode.IsDigit(r)):
+			b.WriteRune(r)
+			space = false
+		case unicode.IsLetter(r):
+			return ""
+		case !space:
+			b.WriteByte(' ')
+			space = true
+		}
+	}
+	out := strings.TrimSpace(b.String())
+	if len(out) > maxNameLen {
+		return ""
+	}
+	return out
+}
 
 // plainName is a name as a word search sends it: lower case, accents and
 // marks gone, a one-letter word before an apostrophe kept apart, and empty

@@ -350,3 +350,16 @@ func TestNameSearchesByTitle(t *testing.T) {
 		}
 	}
 }
+
+func TestOtherNameTextsKeepsWantedCyrillic(t *testing.T) {
+	aliases := []string{"Полярный", "Поляр Ный", "日本語の名前", "Polyarnyy"}
+	script := map[string]bool{"полярный": true, "日本語の名前": true}
+	got := otherNameTextsScript("The Territory", aliases, 5, script)
+	want := []string{"полярный", "polyarnyy"}
+	if len(got) != len(want) || got[0] != want[0] || got[1] != want[1] {
+		t.Fatalf("got %q, want %q", got, want)
+	}
+	if got := otherNameTexts("The Territory", []string{"Полярный"}, 5); len(got) != 0 {
+		t.Fatalf("a name not wanted must stay left out, got %q", got)
+	}
+}
