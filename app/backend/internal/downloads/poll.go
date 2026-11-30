@@ -63,6 +63,12 @@ func (m *Manager) SyncOnce(ctx context.Context) (int, error) {
 			errs = append(errs, err)
 			continue
 		}
+		if dr.BackoffUntil != nil && dr.BackoffUntil.After(m.now()) {
+			// A resting Downloader is not asked again each tick (one log line and one
+			// error per tick). Its rows stay as they are; the health check ends the rest.
+			active += len(list)
+			continue
+		}
 		e, err := m.engine(ctx, dr)
 		if err != nil {
 			errs = append(errs, err)
