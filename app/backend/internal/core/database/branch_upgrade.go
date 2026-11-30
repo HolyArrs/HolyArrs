@@ -3,6 +3,7 @@ package database
 import (
 	"database/sql"
 	_ "embed"
+	"fmt"
 	"strings"
 )
 
@@ -10,6 +11,12 @@ import (
 //
 //go:embed branch_pilot.sql
 var branchPilotSQL string
+
+//go:embed branch_save_categories.sql
+var branchSaveCategoriesSQL string
+
+//go:embed branch_restore_categories.sql
+var branchRestoreCategoriesSQL string
 
 func branchUpgrade(db *sql.DB, ms []migration, cur, know int) (prefix, suffix []migration, pendingFrom int, err error) {
 	pendingFrom = cur
@@ -22,11 +29,12 @@ func branchUpgrade(db *sql.DB, ms []migration, cur, know int) (prefix, suffix []
 	if !hasUpstream {
 		return
 	}
-	var categories, pilot int
+	var categories, pilot, oldTypes int
 	err = db.QueryRow(`SELECT
   count(*) FILTER (WHERE version = 163 AND name = '0163_after_import_type_categories.sql'),
-  count(*) FILTER (WHERE version = 167 AND name = '0167_show_pilot.sql')
-  FROM schema_migrations`).Scan(&categories, &pilot)
+  count(*) FILTER (WHERE version = 167 AND name = '0167_show_pilot.sql'),
+  count(*) FILTER (WHERE version = 160 AND name = '0160_downloader_import_categories.sql')
+  FROM schema_migrations`).Scan(&categories, &pilot, &oldTypes)
 	if err != nil {
 		return
 	}
@@ -34,8 +42,22 @@ func branchUpgrade(db *sql.DB, ms []migration, cur, know int) (prefix, suffix []
 		return
 	}
 	repair := ""
+	if oldTypes == 1 {
+		if categories != 1 {
+			err = fmt.Errorf("branch migration 160 needs the branch category migration before repair")
+			return
+		}
+		repair = branchSaveCategoriesSQL
+
+		for _, m := range ms {
+			if m.name == "0160_plugin_download_types.sql" || m.name == "0164_after_import_type_categories.sql" {
+				repair += m.sql + "\n"
+			}
+		}
+		repair += branchRestoreCategoriesSQL
+	}
 	if pilot == 1 {
-		repair = "DELETE FROM schema_migrations WHERE version=167 AND name='0167_show_pilot.sql';\n"
+		repair += "DELETE FROM schema_migrations WHERE version=167 AND name='0167_show_pilot.sql';\n"
 		if cur == 167 {
 			pendingFrom = 166
 		}

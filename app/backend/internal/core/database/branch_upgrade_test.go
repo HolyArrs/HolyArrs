@@ -12,8 +12,12 @@ import (
 )
 
 func TestBranchMigrationNumbersUpgrade(t *testing.T) {
-	for _, version := range []int{163, 164, 166, 167} {
-		t.Run(fmt.Sprint(version), func(t *testing.T) {
+	for _, test := range []struct {
+		version  int
+		deployed bool
+	}{{163, false}, {164, false}, {166, false}, {167, false}, {164, true}} {
+		version := test.version
+		t.Run(fmt.Sprintf("%d/deployed=%t", version, test.deployed), func(t *testing.T) {
 			legacy := fstest.MapFS{}
 			err := fs.WalkDir(migrationsUpTo(t, 162), ".", func(path string, entry fs.DirEntry, err error) error {
 				if err != nil {
@@ -30,6 +34,10 @@ func TestBranchMigrationNumbersUpgrade(t *testing.T) {
 			})
 			if err != nil {
 				t.Fatal(err)
+			}
+			if test.deployed {
+				delete(legacy, "0160_plugin_download_types.sql")
+				legacy["0160_downloader_import_categories.sql"] = &fstest.MapFile{Data: []byte("-- Legacy branch used this number for imported categories.\n")}
 			}
 			current := migrationsUpTo(t, 166)
 			for old, name := range map[string]string{
@@ -107,6 +115,12 @@ func TestBranchMigrationNumbersUpgrade(t *testing.T) {
 			}
 			if err := s.Read().QueryRow("SELECT season_choice FROM titles WHERE id=1").Scan(&choice); err != nil || choice != wantChoice {
 				t.Fatalf("season choice changed: %q, want %q: %v", choice, wantChoice, err)
+			}
+			for _, table := range []string{"sources", "releases", "downloaders"} {
+				var schema string
+				if err := s.Read().QueryRow("SELECT sql FROM sqlite_master WHERE name=?", table).Scan(&schema); err != nil || !strings.Contains(schema, "length(protocol)") {
+					t.Fatalf("missing upstream plugin types on %s: %v", table, err)
+				}
 			}
 			for table, expected := range map[string]string{"subtitles": "transcribed", "titles": "pilot"} {
 				var schema string

@@ -1,0 +1,1 @@
+CREATE TEMP TABLE branch_saved_categories AS SELECT id,after_import_per_type,category_after_import_movies,category_after_import_shows,category_after_import_music FROM downloaders;
