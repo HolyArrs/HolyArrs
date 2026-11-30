@@ -790,7 +790,9 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 	}
 	// Nothing of the download was placed and every slot refused it: it may
 	// leave its Downloader (a placed file or a pack still arriving keeps it).
-	if imp.State == "rejected" && !dryRun && len(waiting) == 0 && im.OnDownloadRejected != nil {
+	// Only a refusal on quality counts: an episode the download did not seem
+	// to hold may be there under an odd name, for an import by hand.
+	if imp.State == "rejected" && !dryRun && len(waiting) == 0 && !anyMissing(d.SlotIDs, slots) && im.OnDownloadRejected != nil {
 		im.OnDownloadRejected(ctx, d.ID)
 	}
 	if im.OnRejected != nil {
@@ -802,4 +804,14 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 		im.OnFilesGone(ctx, ti.ID)
 	}
 	return imp, nil
+}
+
+// anyMissing says whether a live slot found nothing for it in the download.
+func anyMissing(ids []int64, slots map[int64]*showSlot) bool {
+	for _, id := range ids {
+		if ss := slots[id]; ss != nil && ss.live && ss.outcome == "missing" {
+			return true
+		}
+	}
+	return false
 }
