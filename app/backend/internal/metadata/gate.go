@@ -239,7 +239,10 @@ func (g *Gate) RoundTrip(req *http.Request) (*http.Response, error) {
 		log.Printf("metaslow: %s wait=%v headers=%v", req.URL.Path, t1.Sub(t0).Round(time.Millisecond), time.Since(t1).Round(time.Millisecond))
 	}
 	if resp.StatusCode == http.StatusTooManyRequests || resp.StatusCode == http.StatusServiceUnavailable {
-		g.refused(resp.StatusCode, resp.Header.Get("Retry-After"), peekRefusal(resp))
+		body := peekRefusal(resp)
+		if !oneTitleFailure(resp.StatusCode, body) {
+			g.refused(resp.StatusCode, resp.Header.Get("Retry-After"), body)
+		}
 	}
 	return resp, nil
 }
