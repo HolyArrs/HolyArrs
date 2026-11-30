@@ -504,7 +504,7 @@ func planMusicAdopt(ctx context.Context, db Reader, artists metadata.ArtistProvi
 			}
 			pick := pickPressing(ps, len(d.files), defs.ReleaseStatuses, defs.PressingRule)
 			if ns.MusicReadTags {
-				if k := pressingByID(ps, taggedRelease(albumFilePaths(lf.Path, d.files))); k >= 0 {
+				if k := filePressing(ps, albumFilePaths(lf.Path, d.files)); k >= 0 {
 					pick = k
 				}
 			}
@@ -686,10 +686,9 @@ func (s *Service) adoptAlbums(ctx context.Context, lf mediafiles.LibraryFolder, 
 		}
 		tagged := false
 		if ns.MusicReadTags {
-			if err := s.followFilePressing(ctx, r.PartID, ps, albumFilePaths(lf.Path, d.files), by); err != nil {
+			if tagged, err = s.followFilePressing(ctx, r.PartID, ps, albumFilePaths(lf.Path, d.files), by); err != nil {
 				return err
 			}
-			tagged = pressingByID(ps, taggedRelease(albumFilePaths(lf.Path, d.files))) >= 0
 		}
 		if i := pickPressing(ps, len(d.files), statuses, defs.PressingRule); !tagged && i >= 0 && !ps[i].Chosen {
 			if _, err := s.SetAlbum(ctx, r.PartID, nil, ps[i].ID, by); err != nil {

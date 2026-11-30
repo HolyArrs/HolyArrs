@@ -59,7 +59,7 @@ func (s *Service) reconcileFoundTracksOf(ctx context.Context, lf mediafiles.Libr
 		return 0, err
 	}
 	if ns.MusicReadTags {
-		if err := s.followFoundPressings(ctx, files, by); err != nil {
+		if err := s.followFoundPressings(ctx, lf, v, files, by); err != nil {
 			return 0, err
 		}
 	}
