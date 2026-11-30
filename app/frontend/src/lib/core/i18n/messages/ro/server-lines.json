@@ -2472,5 +2472,6 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "folderul său {dir} aparține altui film din Bibliotecă",
 	"server.library.emptied-from-in-the-holding-folder": "{removed} golite din {name} în dosarul de păstrare al {label}",
 	"server.plugins.couldn-t-reach-the-plugin-site": "Site-ul de pluginuri nu a putut fi accesat",
-	"server.library.files-of-linked-to-the-album": "{name}: {linked} fișiere din {folder} legate manual de album"
+	"server.library.files-of-linked-to-the-album": "{name}: {linked} fișiere din {folder} legate manual de album",
+	"server.accounts.this-issuer-is-on-your-local": "acest emitent este în rețeaua ta locală; setează HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true pentru a-l permite"
 }

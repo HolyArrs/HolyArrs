@@ -49,6 +49,9 @@ func TestOIDCPrivateProviderLogsHint(t *testing.T) {
 	if err := r.ensureProvider(context.Background()); err == nil {
 		t.Fatal("private address must be refused")
 	}
+	if !r.refusedLocalAddress() {
+		t.Fatal("settings Test must learn the address was refused")
+	}
 	if !strings.Contains(buf.String(), "HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK") {
 		t.Fatalf("hint missing from log: %q", buf.String())
 	}

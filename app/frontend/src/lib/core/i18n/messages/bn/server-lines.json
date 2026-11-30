@@ -2472,5 +2472,6 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "এর ফোল্ডার {dir} লাইব্রেরির অন্য একটি মুভির",
 	"server.library.emptied-from-in-the-holding-folder": "{label}-এর হোল্ডিং ফোল্ডারে {name} থেকে {removed} খালি করা হয়েছে",
 	"server.plugins.couldn-t-reach-the-plugin-site": "প্লাগইন সাইটে পৌঁছানো গেল না",
-	"server.library.files-of-linked-to-the-album": "{name}: {folder}-এর {linked}টি ফাইল হাতে অ্যালবামে যুক্ত হয়েছে"
+	"server.library.files-of-linked-to-the-album": "{name}: {folder}-এর {linked}টি ফাইল হাতে অ্যালবামে যুক্ত হয়েছে",
+	"server.accounts.this-issuer-is-on-your-local": "এই ইস্যুয়ার আপনার লোকাল নেটওয়ার্কে আছে; অনুমতি দিতে HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true সেট করুন"
 }

@@ -2472,5 +2472,6 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "پوشهٔ آن {dir} متعلق به فیلم دیگری در کتابخانه است",
 	"server.library.emptied-from-in-the-holding-folder": "{removed} از {name} در پوشه نگه‌داری {label} خالی شد",
 	"server.plugins.couldn-t-reach-the-plugin-site": "دسترسی به سایت افزونه‌ها ممکن نشد",
-	"server.library.files-of-linked-to-the-album": "{name}: {linked} فایل از {folder} به‌صورت دستی به آلبوم پیوند خورد"
+	"server.library.files-of-linked-to-the-album": "{name}: {linked} فایل از {folder} به‌صورت دستی به آلبوم پیوند خورد",
+	"server.accounts.this-issuer-is-on-your-local": "این صادرکننده در شبکهٔ محلی شماست؛ برای اجازه دادن HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true را تنظیم کنید"
 }

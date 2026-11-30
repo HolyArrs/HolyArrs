@@ -2472,5 +2472,6 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "la seva carpeta {dir} pertany a una altra pel·lícula de la Biblioteca",
 	"server.library.emptied-from-in-the-holding-folder": "S'han buidat {removed} de {name} a la carpeta de retenció de {label}",
 	"server.plugins.couldn-t-reach-the-plugin-site": "No s'ha pogut accedir al lloc de connectors",
-	"server.library.files-of-linked-to-the-album": "{name}: {linked} fitxers de {folder} enllaçats a l'àlbum a mà"
+	"server.library.files-of-linked-to-the-album": "{name}: {linked} fitxers de {folder} enllaçats a l'àlbum a mà",
+	"server.accounts.this-issuer-is-on-your-local": "aquest emissor és a la vostra xarxa local; definiu HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true per permetre'l"
 }

@@ -2472,5 +2472,6 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "sein Ordner {dir} gehört zu einem anderen Film in der Bibliothek",
 	"server.library.emptied-from-in-the-holding-folder": "{removed} aus {name} im Ordner für Zurückgehaltenes von {label} geleert",
 	"server.plugins.couldn-t-reach-the-plugin-site": "Plugin-Seite nicht erreichbar",
-	"server.library.files-of-linked-to-the-album": "{name}: {linked} Dateien aus {folder} von Hand mit dem Album verknüpft"
+	"server.library.files-of-linked-to-the-album": "{name}: {linked} Dateien aus {folder} von Hand mit dem Album verknüpft",
+	"server.accounts.this-issuer-is-on-your-local": "dieser Aussteller liegt in deinem lokalen Netzwerk; setze HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true, um ihn zu erlauben"
 }

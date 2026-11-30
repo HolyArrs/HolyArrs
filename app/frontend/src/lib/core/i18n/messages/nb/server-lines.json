@@ -2472,5 +2472,6 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "mappen {dir} tilhører en annen film i Biblioteket",
 	"server.library.emptied-from-in-the-holding-folder": "Tømte {removed} fra {name} i oppbevaringsmappen til {label}",
 	"server.plugins.couldn-t-reach-the-plugin-site": "Fikk ikke kontakt med utvidelsessiden",
-	"server.library.files-of-linked-to-the-album": "{name}: {linked} filer i {folder} koblet til albumet for hånd"
+	"server.library.files-of-linked-to-the-album": "{name}: {linked} filer i {folder} koblet til albumet for hånd",
+	"server.accounts.this-issuer-is-on-your-local": "denne utstederen er på det lokale nettverket ditt; sett HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true for å tillate den"
 }
