@@ -52,8 +52,9 @@
 	</div>
 </dialog>
 
-<dialog bind:this={renameDialog} aria-labelledby="bulk-rename-title" class="modal rename-modal" data-testid="bulk-rename" onclose={() => (renameIds = [])}>
+<dialog bind:this={renameDialog} aria-labelledby="bulk-rename-title" class="modal rename-modal" data-testid="bulk-rename">
 	<h2 id="bulk-rename-title" class="h2">{t('library.rename.title')}</h2>
+	<!-- Stays mounted when the dialog closes, so a rename already sent still reports and reloads; a new selection is a new array and starts afresh. -->
 	{#if renameIds.length}{#key renameIds}<RenamePreview titleIds={renameIds} onDone={renamed} onCancel={() => renameDialog?.close()} />{/key}{/if}
 </dialog>
 
