@@ -450,11 +450,19 @@ func (h *Handlers) searchBrowseCategory(w http.ResponseWriter, r *http.Request) 
 	if h.KidLimited(w, r) {
 		return
 	}
-	items, err := h.browseItems(r.Context(), h.LiveExplore(r.Context()), c, sw, kid, h.KidMax(r))
+	// The lists are fetched apart from this request, so one cut short (a slow
+	// metadata server) still lands them in the list cache and the retry is quick.
+	bg := context.WithoutCancel(r.Context())
+	items, err := h.browseItems(bg, h.LiveExplore(bg), c, sw, kid, h.KidMax(r))
 	if err == nil {
 		items, err = h.browseDropNever(r.Context(), items)
 	}
 	if err != nil {
+		if DetailsBusy(err) || errors.Is(err, context.Canceled) {
+			w.Header().Set("Retry-After", "5")
+			webserver.Fail(w, http.StatusServiceUnavailable, "The metadata server is slow right now. This comes back on its own.")
+			return
+		}
 		webserver.Internal(w, "api", err)
 		return
 	}

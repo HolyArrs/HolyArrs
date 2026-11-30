@@ -279,16 +279,22 @@ export function createSearchBrowse(ctx: { scope: SearchScope; cols: number }) {
 		if (catFor === k) return;
 		catFor = k;
 		catItems = null;
-		try {
-			const a = await api.get<{ name: string; items: ProviderItem[] }>(browseCategoryPath(c.type, c.id));
-			if (catFor !== k) return;
-			catName = a.name;
-			catItems = a.items ?? [];
-		} catch {
-			if (catFor === k) {
-				catItems = [];
-				catFor = '';
+		// A slow metadata server fails the first asks; the lists keep loading on the server, so asking again a few seconds later works.
+		for (let tries = 0; tries < 4; tries++) {
+			try {
+				const a = await api.get<{ name: string; items: ProviderItem[] }>(browseCategoryPath(c.type, c.id));
+				if (catFor !== k) return;
+				catName = a.name;
+				catItems = a.items ?? [];
+				return;
+			} catch {
+				if (catFor !== k) return;
+				if (tries < 3) await new Promise((r) => setTimeout(r, 4000));
 			}
+		}
+		if (catFor === k) {
+			catItems = [];
+			catFor = '';
 		}
 	}
 	$effect(() => {
