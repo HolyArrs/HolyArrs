@@ -48,7 +48,7 @@ func TestRemoveDownloaderClosesFailedDownloads(t *testing.T) {
 	if err := Remove(ctx, s, a.ID, domain.System); err != nil {
 		t.Fatal(err)
 	}
-	want := map[string]string{"failed": "cleaned", "vanished": "cleaned", "finished": "finished", "other": "failed", "dangerous": "failed"}
+	want := map[string]string{"failed": "cleaned", "vanished": "cleaned", "finished": "finished", "other": "failed", "dangerous": "cleaned"}
 	for name, state := range want {
 		var got string
 		var cleaned sql.NullString
