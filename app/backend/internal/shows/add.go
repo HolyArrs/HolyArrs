@@ -135,6 +135,14 @@ func (s *Service) LookupShow(ctx context.Context, id, source string) (metadata.S
 		}
 	}
 	sh, err := lookupShow(ctx, p, source, ids)
+	if errors.Is(err, metadata.ErrShowNotFound) && found.Source != "" {
+		// The chosen source cannot look a TVDB or IMDb id up itself (the
+		// metadata server's TVMaze reads only its own ids): find the same
+		// show there by name, matched on the ids the other source gave.
+		if m, ok := findByName(ctx, p, source, found); ok {
+			sh, err = m, nil
+		}
+	}
 	if errors.Is(err, metadata.ErrShowNotFound) {
 		switch {
 		case found.Source != "":
@@ -795,4 +803,26 @@ func narrowEpisodesTx(ctx context.Context, tx *sql.Tx, titleID int64, keepEpisod
 		}
 	}
 	return nil
+}
+
+// findByName looks a show up on p by the name of the same show found on
+// another source, and reads it by p's own id. It takes a hit only when the
+// TVDB or IMDb id agrees, never on the name alone.
+func findByName(ctx context.Context, p metadata.ShowProvider, source string, other metadata.Show) (metadata.Show, bool) {
+	if other.Name == "" || (other.IDs["tvdb"] == "" && other.IDs["imdb"] == "") {
+		return metadata.Show{}, false
+	}
+	hits, err := p.SearchShows(ctx, other.Name)
+	if err != nil {
+		return metadata.Show{}, false
+	}
+	for _, h := range hits {
+		if id := h.IDs[source]; id != "" && metadata.SameShow(other, h) {
+			if m, err := p.Show(ctx, source+":"+id); err == nil {
+				return m, true
+			}
+			break
+		}
+	}
+	return metadata.Show{}, false
 }
