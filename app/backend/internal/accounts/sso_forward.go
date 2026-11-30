@@ -1,6 +1,7 @@
 package accounts
 
 import (
+	"context"
 	"errors"
 	"net"
 	"net/http"
@@ -15,6 +16,10 @@ type ForwardAuthOptions struct {
 	Issuer       string
 	TrustedPeers []string
 	AllowJoin    bool
+	// MediaIDHeader names an optional header from the proxy that carries the
+	// person's Jellyfin user id. Empty (the default) ignores it, so nothing
+	// changes unless the owner turns it on.
+	MediaIDHeader string
 }
 
 type forwardRuntime struct {
@@ -57,7 +62,36 @@ func newForwardRuntime(opt ForwardAuthOptions) (*forwardRuntime, error) {
 	if len(f.peers) == 0 {
 		return nil, errors.New("forward-auth requires explicit trusted peers")
 	}
+	if h := opt.MediaIDHeader; h != "" && (len(h) > 100 || !validHeaderName(h)) {
+		return nil, errors.New("invalid forward-auth media id header")
+	}
 	return f, nil
+}
+
+// validHeaderName is true for a plain HTTP header name (letters, digits, dashes).
+func validHeaderName(h string) bool {
+	for _, c := range h {
+		if !(c == '-' || c >= '0' && c <= '9' || c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z') {
+			return false
+		}
+	}
+	return true
+}
+
+// forwardMediaID is the Jellyfin user id the proxy vouched for, "" when the
+// option is off or the header is absent. Only called for a request that
+// already passed the trusted-peer check in forwardIdentity. A header that is
+// sent twice or looks wrong is ignored (the sign-in still goes by name),
+// never trusted.
+func forwardMediaID(r *http.Request, fwd *forwardRuntime) string {
+	if fwd.opt.MediaIDHeader == "" {
+		return ""
+	}
+	v := r.Header.Values(fwd.opt.MediaIDHeader)
+	if len(v) != 1 || !ssoText(v[0], 100) || strings.Contains(v[0], ",") {
+		return ""
+	}
+	return v[0]
 }
 
 func (a *Auth) forwardIdentity(r *http.Request, fwd *forwardRuntime) (string, string, bool) {
@@ -157,7 +191,11 @@ func (a *Auth) forwardLogin(w http.ResponseWriter, r *http.Request) {
 		fail(w, http.StatusForbidden, "trusted proxy identity required")
 		return
 	}
-	id, name, err := a.ssoIdentity(r.Context(), "forward_auth", fwd.opt.Issuer, subject, display, fwd.opt.AllowJoin, 0)
+	ctx := r.Context()
+	if mid := forwardMediaID(r, fwd); mid != "" {
+		ctx = context.WithValue(ctx, mediaIDKey{}, mid)
+	}
+	id, name, err := a.ssoIdentity(ctx, "forward_auth", fwd.opt.Issuer, subject, display, fwd.opt.AllowJoin, 0)
 	if err != nil {
 		a.failedEvent(r, outsideName(display), ssoRefusal("forward_auth", err))
 		fail(w, http.StatusForbidden, "this identity is not allowed to sign in")

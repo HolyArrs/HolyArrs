@@ -19,6 +19,10 @@ var errIdentityLinked = errors.New("this identity is already linked to another a
 
 type ssoProofKey struct{}
 
+// mediaIDKey carries the Jellyfin user id a trusted proxy vouched for, so
+// the same write that finds or makes the person can tie it to them.
+type mediaIDKey struct{}
+
 type ssoLinkProof struct {
 	hash, family string
 	userID       int64
@@ -76,6 +80,7 @@ func (a *Auth) ssoIdentityWith(ctx context.Context, kind, issuer, subject, displ
 			return errNotAllowed
 		}
 		var state string
+		mediaID, _ := ctx.Value(mediaIDKey{}).(string)
 		id, name, state, err = ssoLinkedUser(ctx, tx, kind, issuer, subject)
 		if err == nil {
 			if linkID != 0 && linkID != id {
@@ -83,6 +88,11 @@ func (a *Auth) ssoIdentityWith(ctx context.Context, kind, issuer, subject, displ
 			}
 			if state != "active" {
 				return errDisabled
+			}
+			if mediaID != "" {
+				if err := a.backfillMediaLinkTx(ctx, tx, id, mediaID, display); err != nil {
+					return err
+				}
 			}
 			if groupRole != "" {
 				return a.applyGroupRoleTx(ctx, tx, id, groupRole)
@@ -99,6 +109,18 @@ func (a *Auth) ssoIdentityWith(ctx context.Context, kind, issuer, subject, displ
 			}
 			if state != "active" {
 				return errDisabled
+			}
+		} else if mid, ok := a.mediaLinkedTx(ctx, tx, mediaID); ok {
+			// The proxy name is new (a rename, or a first visit by the proxy)
+			// but this Jellyfin account already belongs to a person: same
+			// person, so they get no second account. A person has one proxy
+			// link per proxy, so an old name's link moves to the new name.
+			id, name, state = mid.id, mid.name, mid.state
+			if state != "active" {
+				return errDisabled
+			}
+			if _, err := tx.ExecContext(ctx, "DELETE FROM sso_links WHERE user_id = ? AND kind = ? AND issuer = ?", id, kind, issuer); err != nil {
+				return err
 			}
 		} else {
 			if !join {
@@ -129,6 +151,11 @@ func (a *Auth) ssoIdentityWith(ctx context.Context, kind, issuer, subject, displ
 			id, err = insertUserTx(tx, &domain.User{Name: name, Role: role, State: "active", Perms: permsJSON(perms)}, domain.System)
 			if err != nil {
 				return err
+			}
+			if mediaID != "" {
+				if err := insertUserLink(ctx, tx, id, ProviderJellyfin, mediaID, truncate(display, 200), database.FormatTime(a.now())); err != nil {
+					return err
+				}
 			}
 		}
 		return insertSSOLink(ctx, tx, kind, issuer, subject, id, truncate(display, 200), database.FormatTime(a.now()))
@@ -209,4 +236,37 @@ func (a *Auth) linkSessionCheckTx(tx *sql.Tx, proof ssoLinkProof, setupCounts bo
 		return errNotAllowed
 	}
 	return nil
+}
+
+type mediaPerson struct {
+	id          int64
+	name, state string
+}
+
+// mediaLinkedTx is the person already linked to this Jellyfin user id.
+func (a *Auth) mediaLinkedTx(ctx context.Context, tx *sql.Tx, mediaID string) (mediaPerson, bool) {
+	if mediaID == "" {
+		return mediaPerson{}, false
+	}
+	id, name, state, err := linkedUserRow(ctx, tx, ProviderJellyfin, mediaID)
+	return mediaPerson{id, name, state}, err == nil
+}
+
+// backfillMediaLinkTx ties a Jellyfin user id to a person who came in through
+// the proxy before the id was sent, unless they already have a Jellyfin link
+// or the id belongs to someone else; then both are left alone and it is logged.
+func (a *Auth) backfillMediaLinkTx(ctx context.Context, tx *sql.Tx, userID int64, mediaID, display string) error {
+	if owner, _, _, err := linkedUserRow(ctx, tx, ProviderJellyfin, mediaID); err == nil {
+		if owner != userID {
+			log.Printf("auth: jellyfin id of proxy sign-in for user %d is already linked to user %d; left alone", userID, owner)
+		}
+		return nil
+	} else if !errors.Is(err, sql.ErrNoRows) {
+		return err
+	}
+	var has int
+	if err := tx.QueryRowContext(ctx, "SELECT count(*) FROM user_links WHERE user_id = ? AND provider = ?", userID, ProviderJellyfin).Scan(&has); err != nil || has > 0 {
+		return err
+	}
+	return insertUserLink(ctx, tx, userID, ProviderJellyfin, mediaID, truncate(display, 200), database.FormatTime(a.now()))
 }
