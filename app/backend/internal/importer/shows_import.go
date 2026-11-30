@@ -789,8 +789,8 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 		im.OnImported(ctx, d.ID)
 	}
 	// Nothing of the download was placed and every slot refused it: it may
-	// leave its Downloader (a placed file keeps it, as for a movie).
-	if imp.State == "rejected" && !dryRun && im.OnDownloadRejected != nil {
+	// leave its Downloader (a placed file or a pack still arriving keeps it).
+	if imp.State == "rejected" && !dryRun && len(waiting) == 0 && im.OnDownloadRejected != nil {
 		im.OnDownloadRejected(ctx, d.ID)
 	}
 	if im.OnRejected != nil {
