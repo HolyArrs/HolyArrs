@@ -25,7 +25,7 @@ You do not need a second HolyArrs for 3D. One Version of a movie can ask only fo
 1. Open **Settings > Pick rules** and make a set of rules. Under **Must have**, add the **3D** trait. Save it.
 2. Open the movie and press **Add a Version**.
 3. Set **Pick rules for this Version** to the 3D rules and **Library folder for this Version** to your 3D folder.
-4. Save.
+4. Press **Add version**.
 
 You should see the new Version listed with its folder. Searches for it take only releases marked 3D, and the movie's other Version keeps its normal copy. To get 3D copies of other movies, add a Version the same way on each one.
 
