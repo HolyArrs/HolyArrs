@@ -379,6 +379,7 @@
 	"accounts.invite.goSignIn": "מעבר להתחברות",
 	"accounts.invite.signedInAs": "אתה מחובר בתור {name}. התנתק כדי להצטרף עם ההזמנה הזו.",
 	"accounts.invite.goHome": "חזרה הביתה",
+	"accounts.invite.mediaNote": "זה יוצר גם את החשבון שלך ב־{server}, עם אותו שם וסיסמה.",
 	"accounts.invite.signOutJoin": "התנתקות והצטרפות",
 	"accounts.invite.yourNamePw": "שם המשתמש והסיסמה שלך ב־{way}.",
 	"accounts.invite.wayName": "שם משתמש ב־{way}",

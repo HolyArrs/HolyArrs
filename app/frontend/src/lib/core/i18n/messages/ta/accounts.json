@@ -379,6 +379,7 @@
 	"accounts.invite.goSignIn": "உள்நுழைவுக்குச் செல்",
 	"accounts.invite.signedInAs": "நீங்கள் {name} ஆக உள்நுழைந்துள்ளீர்கள். இந்த அழைப்பில் சேர வெளியேறுங்கள்.",
 	"accounts.invite.goHome": "முகப்புக்குச் செல்",
+	"accounts.invite.mediaNote": "இது அதே பெயர் மற்றும் கடவுச்சொல்லுடன் உங்கள் {server} கணக்கையும் உருவாக்கும்.",
 	"accounts.invite.signOutJoin": "வெளியேறிச் சேர்",
 	"accounts.invite.yourNamePw": "உங்கள் {way} பெயரும் கடவுச்சொல்லும்.",
 	"accounts.invite.wayName": "{way} பெயர்",

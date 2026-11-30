@@ -379,6 +379,7 @@
 	"accounts.invite.goSignIn": "Idi na prijavu",
 	"accounts.invite.signedInAs": "Prijavljen si kao {name}. Odjavi se da se pridružiš ovom pozivnicom.",
 	"accounts.invite.goHome": "Idi na početnu",
+	"accounts.invite.mediaNote": "Ovo pravi i tvoj {server} račun, s istim imenom i lozinkom.",
 	"accounts.invite.signOutJoin": "Odjavi se i pridruži",
 	"accounts.invite.yourNamePw": "Tvoje ime i lozinka: {way}.",
 	"accounts.invite.wayName": "Ime ({way})",

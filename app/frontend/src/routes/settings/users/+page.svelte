@@ -13,7 +13,7 @@
 	import LoadError from '#lib/ui/LoadError.svelte';
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import MoreOptions from '#lib/ui/MoreOptions.svelte';
-	import { choosePreset, presetOf, presetOptions, tickPerm, type Mix, Sessions, UserMediaLink, DeletePersonAsk, focusAfterAsk, InviteLinks, NewPeopleCard, type NewPeople, type Invite, kidLabel, ratingChoices } from '#lib/accounts/index.ts';
+	import { choosePreset, presetOf, presetOptions, tickPerm, type Mix, Sessions, UserMediaLink, DeletePersonAsk, focusAfterAsk, InviteLinks, InviteMediaPicker, NewPeopleCard, type NewPeople, type Invite, kidLabel, ratingChoices } from '#lib/accounts/index.ts';
 	import type { AskSettings, LimitKind, PersonLimit, PersonQualities, QualityLine } from '#lib/requests/index.ts';
 	import { QualityPicker, kindAsks } from '#lib/requests/index.ts';
 	import { onMount } from 'svelte';
@@ -116,6 +116,7 @@
 	let link = $state('');
 	// Whether the link just made takes one person only, for the line above it.
 	let linkOnce = $state(true);
+	let mediaPick = $state<{ media_server: number; media_libraries?: string[] } | null>(null), mediaBlocked = $state(false); // owner only: the Jellyfin or Emby account a member link makes (null: none)
 	// Only the owner may make a link with no end date or no limit; an admin's member links are counted and end.
 	const standing = $derived(role === 'member' && session.can('owner'));
 
@@ -234,7 +235,7 @@
 		e.preventDefault();
 		making = true;
 		try {
-			const r = await api.post<{ path: string; max_uses: number }>('/users/invites', { role, perms, note: note.trim(), days, max_uses: uses, max_rating: maxRating, rating_country: 'US' });
+			const r = await api.post<{ path: string; max_uses: number }>('/users/invites', { role, perms, note: note.trim(), days, max_uses: uses, max_rating: maxRating, rating_country: 'US', ...(role === 'member' && mediaPick ? mediaPick : {}) });
 			link = location.origin + to(r.path);
 			linkOnce = r.max_uses === 1;
 			note = '';
@@ -684,9 +685,10 @@
 					<Field id="inv-uses" label={t('settings.users.uses')} hint={standing ? t('settings.users.zeroNoLimit') : undefined}>
 						<input id="inv-uses" class="input" type="number" min={standing ? 0 : 1} max="1000" bind:value={uses} aria-describedby={standing ? 'inv-uses-hint' : undefined} style="max-width: 120px" />
 					</Field>
+					{#if isOwner}<InviteMediaPicker bind:pick={mediaPick} bind:blocked={mediaBlocked} />{/if}
 				</MoreOptions>
 			{/if}
-			<Button icon="plus" variant="primary" type="submit" disabled={making} aria-busy={making}>{t('settings.users.makeInvite')}</Button>
+			<Button icon="plus" variant="primary" type="submit" disabled={making || (role === 'member' && mediaBlocked)} aria-busy={making}>{t('settings.users.makeInvite')}</Button>
 		</form>
 	</div>
 </Sheet>

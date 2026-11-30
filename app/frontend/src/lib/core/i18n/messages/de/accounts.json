@@ -379,6 +379,7 @@
 	"accounts.invite.goSignIn": "Zur Anmeldung",
 	"accounts.invite.signedInAs": "Du bist als {name} angemeldet. Melde dich ab, um mit dieser Einladung beizutreten.",
 	"accounts.invite.goHome": "Zur Startseite",
+	"accounts.invite.mediaNote": "Damit wird auch dein {server}-Konto angelegt, mit demselben Namen und Passwort.",
 	"accounts.invite.signOutJoin": "Abmelden und beitreten",
 	"accounts.invite.yourNamePw": "Dein Name und Passwort bei {way}.",
 	"accounts.invite.wayName": "Name bei {way}",

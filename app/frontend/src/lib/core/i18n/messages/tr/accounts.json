@@ -379,6 +379,7 @@
 	"accounts.invite.goSignIn": "Girişe git",
 	"accounts.invite.signedInAs": "{name} olarak giriş yaptın. Bu davetle katılmak için çıkış yap.",
 	"accounts.invite.goHome": "Ana sayfaya git",
+	"accounts.invite.mediaNote": "Bu, aynı ad ve parolayla {server} hesabını da oluşturur.",
 	"accounts.invite.signOutJoin": "Çıkış yap ve katıl",
 	"accounts.invite.yourNamePw": "{way} adın ve parolan.",
 	"accounts.invite.wayName": "{way} adı",

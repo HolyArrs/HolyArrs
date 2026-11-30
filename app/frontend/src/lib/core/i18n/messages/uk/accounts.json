@@ -379,6 +379,7 @@
 	"accounts.invite.goSignIn": "Перейти до входу",
 	"accounts.invite.signedInAs": "Ти ввійшов(-ла) як {name}. Вийди, щоб приєднатися за цим запрошенням.",
 	"accounts.invite.goHome": "На головну",
+	"accounts.invite.mediaNote": "Так буде створено й твій обліковий запис {server} з тими самими ім’ям і паролем.",
 	"accounts.invite.signOutJoin": "Вийти й приєднатися",
 	"accounts.invite.yourNamePw": "Твоє ім’я та пароль {way}.",
 	"accounts.invite.wayName": "Ім’я в {way}",
