@@ -210,10 +210,10 @@ func (p *execProcess) Stop() error {
 		if terminateProcess(p.cmd) == nil {
 			select {
 			case <-p.done:
-				return
 			case <-time.After(stopGrace):
 			}
 		}
+		// Kill whatever is left, children included, as before.
 		if p.cmd.Cancel != nil {
 			p.stopErr = p.cmd.Cancel()
 		} else {

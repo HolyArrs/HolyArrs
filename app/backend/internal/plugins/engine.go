@@ -787,9 +787,16 @@ func (e *Engine) StopAll() {
 		ids = append(ids, id)
 	}
 	e.mu.Unlock()
+	// In parallel, so each plugin's stop grace time doesn't add up.
+	var wg sync.WaitGroup
 	for _, id := range ids {
-		_ = e.stopProc(id)
+		wg.Add(1)
+		go func(id string) {
+			defer wg.Done()
+			_ = e.stopProc(id)
+		}(id)
 	}
+	wg.Wait()
 }
 
 func (e *Engine) installed(id string) (*Installed, error) {

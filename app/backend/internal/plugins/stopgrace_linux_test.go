@@ -47,3 +47,23 @@ func TestStopKillsAfterGrace(t *testing.T) {
 		t.Fatalf("want SIGKILL, got %v", ws)
 	}
 }
+
+// A child that ignores SIGTERM is still killed when the main process exits on it.
+func TestStopKillsLeftoverChildren(t *testing.T) {
+	cmd := exec.Command("sh", "-c", `(trap '' TERM; while :; do sleep 0.05; done) & trap 'exit 0' TERM; while :; do sleep 0.05; done`)
+	cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
+	if err := cmd.Start(); err != nil {
+		t.Fatal(err)
+	}
+	p := &execProcess{cmd: cmd, done: make(chan struct{})}
+	go func() { p.err = cmd.Wait(); close(p.done) }()
+	time.Sleep(200 * time.Millisecond)
+	pgid := cmd.Process.Pid
+	if err := p.Stop(); err != nil {
+		t.Fatal(err)
+	}
+	time.Sleep(100 * time.Millisecond)
+	if err := syscall.Kill(-pgid, 0); err != syscall.ESRCH {
+		t.Fatalf("group still alive after Stop: %v", err)
+	}
+}
