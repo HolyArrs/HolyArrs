@@ -19,6 +19,8 @@ var RoutePerms = map[string]webserver.Perm{
 	"POST /api/v1/plugin-hooks/botcheck":                webserver.NeedOwner, // a plugin token only; the handler refuses people
 	"GET /api/v1/plugin-hooks/metadata":                 webserver.NeedOwner, // a plugin token only; the handler refuses people
 	"POST /api/v1/plugin-hooks/metadata":                webserver.NeedOwner, // a plugin token only; the handler refuses people
+	"GET /api/v1/plugin-hooks/subtitles":                webserver.NeedOwner, // a plugin token only; the handler refuses people
+	"POST /api/v1/plugin-hooks/subtitles":               webserver.NeedOwner, // a plugin token only; the handler refuses people
 	"GET /api/v1/plugins/{id}/activity":                 webserver.NeedOwner,
 	"GET /api/v1/plugins/{id}/remote/status":            webserver.NeedOwner,
 	"POST /api/v1/plugins/{id}/remote/signout":          webserver.NeedOwner,
@@ -54,6 +56,7 @@ var RoutePerms = map[string]webserver.Perm{
 	"GET /api/v1/plugin-hooks/users":                    webserver.NeedOwner, // a plugin token only; the handler refuses people
 	"POST /api/v1/plugin-hooks/stream":                  webserver.NeedOwner, // a plugin token only; the handler refuses people
 	"GET /api/v1/plugin-images/{path...}":               webserver.NeedOwner,
+	"POST /api/v1/plugins/refresh":                      webserver.NeedOwner,
 	"POST /api/v1/plugins/{id}/install":                 webserver.NeedOwner,
 	"POST /api/v1/plugins/{id}/start":                   webserver.NeedOwner,
 	"POST /api/v1/plugins/{id}/stop":                    webserver.NeedOwner,
@@ -86,6 +89,7 @@ var RoutePerms = map[string]webserver.Perm{
 	"GET /api/v1/titles/{id}/people":                    webserver.NeedSignedIn,
 	"PUT /api/v1/titles/{id}/files/{fid}/choices":       webserver.PermManageLibrary,
 	"POST /api/v1/titles/{id}/files/{fid}/keep-and-add": webserver.PermManageLibrary,
+	"GET /api/v1/titles/{id}/files/{fid}/save":          webserver.PermSaveFiles, // the file itself, to the person's device
 	"PUT /api/v1/downloads/{id}/edition":                webserver.PermManageLibrary,
 	"GET /api/v1/collections":                           webserver.NeedSignedIn,
 	"GET /api/v1/collections/{id}":                      webserver.NeedSignedIn,
@@ -283,6 +287,7 @@ var RoutePerms = map[string]webserver.Perm{
 	"GET /api/v1/my/profile":                 webserver.NeedSignedIn,
 	"PUT /api/v1/my/profile":                 webserver.NeedSignedIn,
 	"PUT /api/v1/my/language":                webserver.NeedSignedIn,
+	"PUT /api/v1/my/opens-on":                webserver.NeedSignedIn,
 	// Language packs: anyone signed in may add one (signed text only); only the owner removes one.
 	"GET /api/v1/languages":                          webserver.NeedSignedIn,
 	"POST /api/v1/languages/{code}":                  webserver.NeedSignedIn,
@@ -582,6 +587,8 @@ var RoutePerms = map[string]webserver.Perm{
 	"POST /api/v1/users/{id}/password":         webserver.NeedUsers,
 	"POST /api/v1/users/{id}/sessions/end-all": webserver.NeedUsers,
 	"DELETE /api/v1/users/{id}/sessions/{sid}": webserver.NeedUsers,
+	"PUT /api/v1/users/new-people":             webserver.NeedOwner,
+	"POST /api/v1/users/new-people/apply":      webserver.NeedOwner,
 	"GET /api/v1/users/invites":                webserver.NeedUsers,
 	"POST /api/v1/users/invites":               webserver.NeedUsers,
 	"DELETE /api/v1/users/invites/{id}":        webserver.NeedUsers,

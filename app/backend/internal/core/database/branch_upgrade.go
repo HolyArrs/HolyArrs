@@ -1,0 +1,75 @@
+package database
+
+import (
+	"database/sql"
+	_ "embed"
+	"strings"
+)
+
+// Keep branch features out of upstream's numbered migration history.
+//
+//go:embed branch_pilot.sql
+var branchPilotSQL string
+
+func branchUpgrade(db *sql.DB, ms []migration, cur, know int) (prefix, suffix []migration, pendingFrom int, err error) {
+	pendingFrom = cur
+	hasUpstream := false
+	for _, m := range ms {
+		if m.name == "0166_user_opens_on.sql" {
+			hasUpstream = true
+		}
+	}
+	if !hasUpstream {
+		return
+	}
+	var categories, pilot int
+	err = db.QueryRow(`SELECT
+  count(*) FILTER (WHERE version = 163 AND name = '0163_after_import_type_categories.sql'),
+  count(*) FILTER (WHERE version = 167 AND name = '0167_show_pilot.sql')
+  FROM schema_migrations`).Scan(&categories, &pilot)
+	if err != nil {
+		return
+	}
+	if cur > know && !(cur == 167 && pilot == 1) {
+		return
+	}
+	repair := ""
+	if pilot == 1 {
+		repair = "DELETE FROM schema_migrations WHERE version=167 AND name='0167_show_pilot.sql';\n"
+		if cur == 167 {
+			pendingFrom = 166
+		}
+	}
+	if categories == 1 {
+		// Replace the two conflicting records and apply the missing subtitle change
+		// atomically, after migrate has made its checked backup.
+		for _, m := range ms {
+			if m.name == "0163_subtitle_transcribed.sql" {
+				repair += "DELETE FROM schema_migrations WHERE version IN (163,164);\n" + m.sql +
+					"\nINSERT INTO schema_migrations(version,name,applied_at) VALUES(163,'0163_subtitle_transcribed.sql',strftime('%Y-%m-%dT%H:%M:%SZ','now')),(164,'0164_after_import_type_categories.sql',strftime('%Y-%m-%dT%H:%M:%SZ','now'));"
+			}
+		}
+		if pendingFrom < 164 {
+			pendingFrom = 164
+		}
+	}
+	if repair != "" {
+		prefix = []migration{{version: know, name: "upstream migration compatibility", sql: repair, unrecorded: true}}
+	}
+	var titles string
+	err = db.QueryRow("SELECT coalesce(sql,'') FROM sqlite_master WHERE type='table' AND name='titles'").Scan(&titles)
+	if err == sql.ErrNoRows {
+		err = nil
+	}
+	if err != nil {
+		return
+	}
+	repair = ""
+	if !strings.Contains(titles, "'pilot'") {
+		repair = branchPilotSQL
+	}
+	if repair != "" {
+		suffix = []migration{{version: know, name: "branch pilot compatibility", sql: repair, unrecorded: true}}
+	}
+	return
+}

@@ -1,4 +1,6 @@
 {
+	"health.sections.privateBundle": "Изтегляне на частна диагностика",
+	"health.sections.privateBundleHelp": "Включва данни за средата и брой резултати от проверките. Без дневници, пътища, имена на хостове, адреси и подробни отчети.",
 	"health.at.checked": "Проверено",
 	"health.at.ran": "Изпълнено",
 	"health.at.sent": "Изпратено",

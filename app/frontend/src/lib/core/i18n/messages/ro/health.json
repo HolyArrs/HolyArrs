@@ -1,4 +1,6 @@
 {
+	"health.sections.privateBundle": "Descarcă diagnostice private",
+	"health.sections.privateBundleHelp": "Include detalii despre mediul de execuție și numărul rezultatelor verificărilor. Exclude jurnale, căi, nume de gazde, adrese și rapoarte detaliate.",
 	"health.at.checked": "Verificat",
 	"health.at.ran": "Rulat",
 	"health.at.sent": "Trimis",

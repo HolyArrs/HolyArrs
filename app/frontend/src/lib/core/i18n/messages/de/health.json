@@ -1,4 +1,6 @@
 {
+	"health.sections.privateBundle": "Private Diagnose herunterladen",
+	"health.sections.privateBundleHelp": "Enthält Laufzeitdetails und die Anzahl der Prüfergebnisse. Ohne Protokolle, Pfade, Hostnamen, Adressen und ausführliche Berichte.",
 	"health.at.checked": "Geprüft",
 	"health.at.ran": "Gelaufen",
 	"health.at.sent": "Gesendet",

@@ -1,4 +1,6 @@
 {
+	"health.sections.privateBundle": "Descargar diagnóstico privado",
+	"health.sections.privateBundleHelp": "Incluye datos del entorno y recuentos de resultados de comprobación. Excluye registros, rutas, nombres de servidor, direcciones e informes detallados.",
 	"health.at.checked": "Comprobado",
 	"health.at.ran": "Ejecutada",
 	"health.at.sent": "Enviado",

@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"net/http"
 	"regexp"
+	"runtime"
 	"strings"
 	"time"
 
@@ -40,10 +41,27 @@ func RedactBundle(s string) string {
 	return strings.Join(lines, "\n")
 }
 
+type bundleFile struct{ name, body string }
+
 // supportBundle is a zip to attach to a bug report: the newest log (masked,
 // then masked again), the About view, the doctor report and the health data.
 // Owner and admins only, like the log download.
+
 func (h *AppHandlers) supportBundle(w http.ResponseWriter, r *http.Request) {
+	if r.URL.Query().Get("privacy") == "true" {
+		ctx, cancel := context.WithTimeout(r.Context(), 30*time.Second)
+		defer cancel()
+		rep := RunDoctor(ctx, DoctorOptions{Version: h.Version, ConfigDir: h.configDir(), DB: h.Store.Read(), SavePath: h.SavePath,
+			FolderBudget: 10 * time.Second, NetTimeout: 5 * time.Second})
+		migration, _ := h.Store.Version()
+		body, _ := json.MarshalIndent(privateDiagnostics(rep, migration), "", "  ")
+		writeSupportBundle(w, []bundleFile{
+			{"diagnostics.json", string(body) + "\n"},
+			{"README.txt", "Privacy export: only runtime details, database schema version and doctor result counts. Logs, paths, hostnames, addresses, account data, configured version labels and free-text reports are excluded.\n"},
+		})
+		return
+	}
+
 	logText := "this HolyArrs keeps no log file; read the program's output (docker logs)\n"
 	if h.Log != nil {
 		if h.Secrets != nil {
@@ -64,15 +82,35 @@ func (h *AppHandlers) supportBundle(w http.ResponseWriter, r *http.Request) {
 		view = h.HealthView(r.Context())
 	}
 	healthJSON, _ := json.MarshalIndent(view, "", "  ")
-	var buf bytes.Buffer
-	zw := zip.NewWriter(&buf)
-	now := time.Now().UTC()
-	for _, f := range []struct{ name, body string }{
+	writeSupportBundle(w, []bundleFile{
 		{"log.txt", logText},
 		{"about.json", string(about) + "\n"},
 		{"doctor.txt", rep.Text()},
 		{"health.json", string(healthJSON) + "\n"},
-	} {
+	})
+}
+
+// Use a fixed allowlist: arbitrary report text cannot be reliably stripped of PII.
+func privateDiagnostics(rep Report, migration int) any {
+	counts := map[Status]int{StatusOK: 0, StatusWarn: 0, StatusFail: 0}
+	for _, check := range rep.Checks {
+		if _, ok := counts[check.Status]; ok {
+			counts[check.Status]++
+		}
+	}
+	return struct {
+		Go        string         `json:"go"`
+		OS        string         `json:"os"`
+		Migration int            `json:"migration"`
+		Doctor    map[Status]int `json:"doctor"`
+	}{runtime.Version(), runtime.GOOS + "/" + runtime.GOARCH, migration, counts}
+}
+
+func writeSupportBundle(w http.ResponseWriter, files []bundleFile) {
+	var buf bytes.Buffer
+	zw := zip.NewWriter(&buf)
+	now := time.Now().UTC()
+	for _, f := range files {
 		fw, err := zw.CreateHeader(&zip.FileHeader{Name: f.name, Method: zip.Deflate, Modified: now})
 		if err != nil {
 			webserver.Internal(w, "api", err)

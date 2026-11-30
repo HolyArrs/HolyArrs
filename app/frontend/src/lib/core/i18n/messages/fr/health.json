@@ -1,4 +1,6 @@
 {
+	"health.sections.privateBundle": "Télécharger le diagnostic privé",
+	"health.sections.privateBundleHelp": "Inclut les détails de l’environnement et le nombre de résultats des vérifications. Exclut les journaux, chemins, noms d’hôte, adresses et rapports détaillés.",
 	"health.at.checked": "Vérifié",
 	"health.at.ran": "Exécuté",
 	"health.at.sent": "Envoyé",

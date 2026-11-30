@@ -1,4 +1,6 @@
 {
+	"health.sections.privateBundle": "Hent privat diagnostik",
+	"health.sections.privateBundleHelp": "Indeholder oplysninger om miljøet og antal kontrolresultater. Udelader logfiler, stier, værtsnavne, adresser og detaljerede rapporter.",
 	"health.at.checked": "Tjekket",
 	"health.at.ran": "Kørte",
 	"health.at.sent": "Sendt",

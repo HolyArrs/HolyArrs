@@ -1,4 +1,6 @@
 {
+	"health.sections.privateBundle": "下載不含個人資訊的診斷",
+	"health.sections.privateBundleHelp": "包含執行環境詳情和檢查結果計數。不包含日誌、路徑、主機名稱、位址及詳細報告。",
 	"health.at.checked": "檢查於",
 	"health.at.ran": "執行於",
 	"health.at.sent": "傳送於",

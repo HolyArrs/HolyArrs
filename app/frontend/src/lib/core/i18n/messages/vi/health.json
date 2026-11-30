@@ -1,4 +1,6 @@
 {
+	"health.sections.privateBundle": "Tải chẩn đoán riêng tư",
+	"health.sections.privateBundleHelp": "Gồm chi tiết môi trường chạy và số lượng kết quả kiểm tra. Không gồm nhật ký, đường dẫn, tên máy chủ, địa chỉ và báo cáo chi tiết.",
 	"health.at.checked": "Đã kiểm tra",
 	"health.at.ran": "Đã chạy",
 	"health.at.sent": "Đã gửi",

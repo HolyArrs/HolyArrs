@@ -93,6 +93,7 @@ func (a *handlers) Routes(rt *webserver.Router) {
 	a.mf.Routes(m)
 	a.dl.Routes(m)
 	(&library.OrganiseHandlers{OrganiseDeps: library.OrganiseDeps{Store: a.s.Store, Lib: a.s.Library, Queue: a.s.Queue, TitleID: a.titleID, Fail: library.WriteError}}).Routes(m)
+	(&library.FileSaveHandlers{Store: a.s.Store}).Routes(m)
 	a.byHandRoutes(m)
 	a.holding().Routes(m)
 	a.healthHandlers().Routes(m)
@@ -103,7 +104,7 @@ func (a *handlers) Routes(rt *webserver.Router) {
 	a.appHandlers().Routes(m)
 	(&updates.Handlers{Checker: a.s.Updates, ImageVersion: version}).Routes(m)
 	(&datapack.Handlers{Deps: datapack.Deps{Store: a.s.Store}}).Routes(m)
-	(&plugins.Handlers{Engine: a.s.Plugins, LoginServer: os.Getenv("HOLYARRS_TAILSCALE_LOGIN_SERVER")}).Routes(m)
+	(&plugins.Handlers{Engine: a.s.Plugins, LoginServer: os.Getenv("HOLYARRS_TAILSCALE_LOGIN_SERVER"), Languages: a.s.Languages}).Routes(m)
 	a.pluginHookRoutes(m)
 	(&plugins.LanguageHandlers{Languages: a.s.Languages, SetupOpen: func(w http.ResponseWriter, r *http.Request) bool {
 		return a.s.Auth != nil && a.s.Auth.SetupOpen(w, r)

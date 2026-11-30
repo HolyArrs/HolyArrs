@@ -49,9 +49,10 @@ var (
 )
 
 type migration struct {
-	version int
-	name    string
-	sql     string
+	version    int
+	name       string
+	sql        string
+	unrecorded bool
 }
 
 // NewerDataError means a database holds migrations this build does not know:
@@ -209,15 +210,24 @@ func plan(w *writer, src fs.FS, label string) ([]migration, int, error) {
 	if len(ms) > 0 {
 		know = ms[len(ms)-1].version
 	}
-	if cur > know {
+	var prefix, suffix []migration
+	pendingFrom := cur
+	if label == "main" && know >= 166 {
+		prefix, suffix, pendingFrom, err = branchUpgrade(w.db, ms, cur, know)
+		if err != nil {
+			return nil, 0, err
+		}
+	}
+	if pendingFrom > know {
 		return nil, 0, &NewerDataError{Label: label, Have: cur, Know: know}
 	}
-	var out []migration
+	out := prefix
 	for _, m := range ms {
-		if m.version > cur {
+		if m.version > pendingFrom {
 			out = append(out, m)
 		}
 	}
+	out = append(out, suffix...)
 	return out, cur, nil
 }
 
@@ -299,9 +309,11 @@ func migrate(w *writer, path string, ms []migration, cur int, backupDir, label s
 			if _, err := tx.Exec(m.sql); err != nil {
 				return err
 			}
-			if _, err := tx.Exec("INSERT INTO schema_migrations(version, name, applied_at) VALUES (?, ?, ?)",
-				m.version, m.name, time.Now().UTC().Format(time.RFC3339Nano)); err != nil {
-				return err
+			if !m.unrecorded {
+				if _, err := tx.Exec("INSERT INTO schema_migrations(version, name, applied_at) VALUES (?, ?, ?)",
+					m.version, m.name, time.Now().UTC().Format(time.RFC3339Nano)); err != nil {
+					return err
+				}
 			}
 			if bad, err := foreignKeyCheck(tx); err != nil {
 				return err

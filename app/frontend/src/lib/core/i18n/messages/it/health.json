@@ -1,4 +1,6 @@
 {
+	"health.sections.privateBundle": "Scarica diagnostica privata",
+	"health.sections.privateBundleHelp": "Include dettagli dell’ambiente e conteggi dei risultati dei controlli. Esclude registri, percorsi, nomi host, indirizzi e rapporti dettagliati.",
 	"health.at.checked": "Controllato",
 	"health.at.ran": "Eseguito",
 	"health.at.sent": "Inviato",

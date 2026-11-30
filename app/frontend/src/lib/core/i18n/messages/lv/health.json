@@ -1,4 +1,6 @@
 {
+	"health.sections.privateBundle": "Lejupielādēt privātu diagnostiku",
+	"health.sections.privateBundleHelp": "Ietver izpildes vides datus un pārbaužu rezultātu skaitu. Bez žurnāliem, ceļiem, resursdatoru nosaukumiem, adresēm un detalizētiem pārskatiem.",
 	"health.at.checked": "Pārbaudīts",
 	"health.at.ran": "Palaists",
 	"health.at.sent": "Nosūtīts",

@@ -1,4 +1,6 @@
 {
+	"shows.seasonChoice.pilot": "Pilot only (S01E01)",
+	"shows.seasonChoice.pilotHelp": "Only the first episode of season 1. New seasons stay off; turn more episodes on later.",
 	"shows.seasonChoice.all": "Alle sæsoner",
 	"shows.seasonChoice.allHelp": "Alle episoder i alle sæsoner (specialer holdes ude).",
 	"shows.seasonChoice.future": "Kun fremtidige sæsoner",
@@ -115,6 +117,8 @@
 	"shows.sheet.missing": "Mangler",
 	"shows.sheet.lookForIt": "Led efter den",
 	"shows.sheet.file": "Fil",
+	"shows.sheet.saveToDevice": "Gem på enhed",
+	"shows.page.saveToDevice": "Gem på enhed",
 	"shows.sheet.quality": "Kvalitet",
 	"shows.sheet.size": "Størrelse",
 	"shows.sheet.added": "Tilføjet",

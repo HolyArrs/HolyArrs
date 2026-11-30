@@ -1,4 +1,6 @@
 {
+	"health.sections.privateBundle": "Hämta privat diagnostik",
+	"health.sections.privateBundleHelp": "Innehåller uppgifter om körmiljön och antal kontrollresultat. Utelämnar loggar, sökvägar, värdnamn, adresser och detaljerade rapporter.",
 	"health.at.checked": "Kontrollerad",
 	"health.at.ran": "Kördes",
 	"health.at.sent": "Skickad",

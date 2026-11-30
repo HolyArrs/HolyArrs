@@ -1,4 +1,6 @@
 {
+	"health.sections.privateBundle": "Muat turun diagnostik peribadi",
+	"health.sections.privateBundleHelp": "Merangkumi butiran persekitaran masa jalan dan bilangan hasil pemeriksaan. Tidak termasuk log, laluan, nama hos, alamat dan laporan terperinci.",
 	"health.at.checked": "Disemak",
 	"health.at.ran": "Dijalankan",
 	"health.at.sent": "Dihantar",

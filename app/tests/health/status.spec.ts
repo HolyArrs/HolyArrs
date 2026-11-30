@@ -66,6 +66,12 @@ for (const width of [1280, 390]) {
 		const zip = readFileSync((await download.path())!);
 		expect(zip.subarray(0, 2).toString()).toBe('PK');
 		for (const name of ['log.txt', 'about.json', 'doctor.txt', 'health.json']) expect(zip.includes(name), name).toBe(true);
+		const privateButton = page.getByTestId('status-private-support-bundle');
+		await privateButton.scrollIntoViewIfNeeded();
+		const [privateDownload] = await Promise.all([page.waitForEvent('download'), privateButton.click()]);
+		const privateZip = readFileSync((await privateDownload.path())!);
+		expect(privateZip.includes('diagnostics.json')).toBe(true);
+		for (const name of ['log.txt', 'about.json', 'doctor.txt', 'health.json']) expect(privateZip.includes(name), name).toBe(false);
 		await noSidewaysScroll(page);
 		await page.context().close();
 	});
@@ -99,6 +105,8 @@ test('status: a member never gets the support bundle, even with Status open', as
 	await open(uma, '/health?tab=about');
 	await expect(uma.locator('#st-panel-about')).toBeVisible();
 	await expect(uma.getByTestId('status-support-bundle')).toHaveCount(0);
+	await expect(uma.getByTestId('status-private-support-bundle')).toHaveCount(0);
+	expect((await uma.request.get('/api/v1/support/bundle?privacy=true')).status()).toBe(403);
 	expect((await uma.request.get('/api/v1/support/bundle')).status()).toBe(403);
 	await uma.context().close();
 	await own.context().close();

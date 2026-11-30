@@ -228,7 +228,11 @@ func (s *Service) rescanFolder(ctx context.Context, lf mediafiles.LibraryFolder,
 		if lf.Kind != "music" && f.Role == "main" && statErr == nil {
 			backfill := *backfillLeft > 0 && importer.NeedsFacts(f.MediaInfo)
 			if info, changed := InspectLibraryVideo(lf.Path, f.RelativePath, f.MediaInfo, backfill); changed {
-				if err := s.updateFileInspection(ctx, f.ID, info, by); err != nil {
+				update := s.updateFileInspection
+				if fileReplacedInPlace(f.MediaInfo, info) {
+					update = s.updateReplacedFile
+				}
+				if err := update(ctx, f.ID, info, by); err != nil {
 					return err
 				}
 				if backfill {
@@ -560,7 +564,8 @@ func (s *Service) recordFound(ctx context.Context, lf mediafiles.LibraryFolder, 
 			if info == nil {
 				info = map[string]any{}
 			}
-			f := &mediafiles.File{SlotIDs: []int64{}, VersionID: v.ID, RelativePath: vid.Path, Size: vid.Size, AddedAt: s.now(), Languages: []string{},
+			f := &mediafiles.File{SlotIDs: []int64{}, VersionID: v.ID, RelativePath: vid.Path, Size: vid.Size, AddedAt: s.now(),
+				Quality: mediafiles.OwnedQuality(release, info), Languages: []string{},
 				MediaInfo: info, ReleaseName: &release, Origin: "found", PlacedBy: "none", Role: "main", State: "present"}
 			f.Languages = InspectedLanguages(info)
 			if err := s.Store.Write(ctx, func(tx *sql.Tx) error { _, err := database.Insert(tx, "files", f, by); return err }); err != nil {

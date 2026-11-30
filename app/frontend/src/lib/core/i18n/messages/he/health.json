@@ -1,4 +1,6 @@
 {
+	"health.sections.privateBundle": "הורדת אבחון פרטי",
+	"health.sections.privateBundleHelp": "כולל פרטי סביבת ריצה וספירת תוצאות בדיקה. ללא יומנים, נתיבים, שמות מארחים, כתובות ודוחות מפורטים.",
 	"health.at.checked": "נבדק",
 	"health.at.ran": "רץ",
 	"health.at.sent": "נשלח",

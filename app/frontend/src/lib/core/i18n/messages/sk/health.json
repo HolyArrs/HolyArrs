@@ -1,4 +1,6 @@
 {
+	"health.sections.privateBundle": "Stiahnuť súkromnú diagnostiku",
+	"health.sections.privateBundleHelp": "Obsahuje údaje o prostredí a počty výsledkov kontrol. Bez protokolov, ciest, názvov hostiteľov, adries a podrobných správ.",
 	"health.at.checked": "Skontrolované",
 	"health.at.ran": "Spustené",
 	"health.at.sent": "Odoslané",

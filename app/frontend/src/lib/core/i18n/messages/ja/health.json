@@ -1,4 +1,6 @@
 {
+	"health.sections.privateBundle": "個人情報なしの診断をダウンロード",
+	"health.sections.privateBundleHelp": "実行環境の詳細とチェック結果の件数を含みます。ログ、パス、ホスト名、アドレス、詳細レポートは含みません。",
 	"health.at.checked": "確認",
 	"health.at.ran": "実行",
 	"health.at.sent": "送信",

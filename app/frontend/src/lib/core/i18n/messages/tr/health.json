@@ -1,4 +1,6 @@
 {
+	"health.sections.privateBundle": "Özel tanı verilerini indir",
+	"health.sections.privateBundleHelp": "Çalışma ortamı ayrıntılarını ve denetim sonuçlarının sayılarını içerir. Günlükleri, yolları, ana makine adlarını, adresleri ve ayrıntılı raporları içermez.",
 	"health.at.checked": "Denetlendi",
 	"health.at.ran": "Çalıştı",
 	"health.at.sent": "Gönderildi",

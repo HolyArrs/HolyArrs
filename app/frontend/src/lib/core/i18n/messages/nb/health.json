@@ -1,4 +1,6 @@
 {
+	"health.sections.privateBundle": "Last ned privat diagnostikk",
+	"health.sections.privateBundleHelp": "Inneholder detaljer om kjøremiljøet og antall kontrollresultater. Utelater logger, stier, vertsnavn, adresser og detaljerte rapporter.",
 	"health.at.checked": "Sjekket",
 	"health.at.ran": "Kjørte",
 	"health.at.sent": "Sendt",

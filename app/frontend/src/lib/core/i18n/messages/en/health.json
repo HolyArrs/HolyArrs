@@ -161,6 +161,8 @@
 	"health.sections.addSource": "Add a source",
 	"health.sections.allGood": "No problems. Everything is working.",
 	"health.sections.allJobs": "All jobs",
+	"health.sections.privateBundle": "Download private diagnostics",
+	"health.sections.privateBundleHelp": "Includes runtime details and doctor result counts. Excludes logs, paths, hostnames, addresses and detailed reports.",
 	"health.sections.bundle": "Download support bundle",
 	"health.sections.configFolder": "Config folder",
 	"health.sections.container": "Container",

@@ -1,4 +1,6 @@
 {
+	"health.sections.privateBundle": "Preuzmi privatnu dijagnostiku",
+	"health.sections.privateBundleHelp": "Uključuje podatke o okruženju i broj rezultata provjera. Bez zapisa, putanja, naziva računala, adresa i detaljnih izvješća.",
 	"health.at.checked": "Provjereno",
 	"health.at.ran": "Pokrenuto",
 	"health.at.sent": "Poslano",

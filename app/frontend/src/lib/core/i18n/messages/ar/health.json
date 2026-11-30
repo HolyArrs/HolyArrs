@@ -1,4 +1,6 @@
 {
+	"health.sections.privateBundle": "تنزيل تشخيصات خاصة",
+	"health.sections.privateBundleHelp": "يتضمن تفاصيل بيئة التشغيل وأعداد نتائج الفحص. يستبعد السجلات والمسارات وأسماء المضيفين والعناوين والتقارير المفصلة.",
 	"health.at.checked": "فُحص",
 	"health.at.ran": "عمل",
 	"health.at.sent": "أُرسل",

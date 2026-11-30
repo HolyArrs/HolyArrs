@@ -1,4 +1,6 @@
 {
+	"health.sections.privateBundle": "निजी डायग्नोस्टिक डाउनलोड करें",
+	"health.sections.privateBundleHelp": "रनटाइम विवरण और जाँच परिणामों की संख्या शामिल है। लॉग, पथ, होस्ट नाम, पते और विस्तृत रिपोर्ट शामिल नहीं हैं।",
 	"health.at.checked": "जांचा गया",
 	"health.at.ran": "चला",
 	"health.at.sent": "भेजा गया",

@@ -1,4 +1,6 @@
 {
+	"health.sections.privateBundle": "Lataa yksityinen diagnostiikka",
+	"health.sections.privateBundleHelp": "Sisältää ajoympäristön tiedot ja tarkistustulosten määrät. Ei lokeja, polkuja, isäntänimiä, osoitteita tai yksityiskohtaisia raportteja.",
 	"health.at.checked": "Tarkistettu",
 	"health.at.ran": "Ajettu",
 	"health.at.sent": "Lähetetty",

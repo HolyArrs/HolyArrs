@@ -1,4 +1,6 @@
 {
+	"health.sections.privateBundle": "Privédiagnostiek downloaden",
+	"health.sections.privateBundleHelp": "Bevat runtimegegevens en aantallen controleresultaten. Zonder logboeken, paden, hostnamen, adressen en gedetailleerde rapporten.",
 	"health.at.checked": "Gecontroleerd",
 	"health.at.ran": "Gedraaid",
 	"health.at.sent": "Verstuurd",

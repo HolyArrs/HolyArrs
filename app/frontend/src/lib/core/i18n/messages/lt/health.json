@@ -1,4 +1,6 @@
 {
+	"health.sections.privateBundle": "Atsisiųsti privačią diagnostiką",
+	"health.sections.privateBundleHelp": "Apima vykdymo aplinkos duomenis ir patikrų rezultatų skaičius. Be žurnalų, kelių, kompiuterių vardų, adresų ir išsamių ataskaitų.",
 	"health.at.checked": "Patikrinta",
 	"health.at.ran": "Paleista",
 	"health.at.sent": "Išsiųsta",

@@ -1,4 +1,6 @@
 {
+	"health.sections.privateBundle": "دریافت عیب‌یابی خصوصی",
+	"health.sections.privateBundleHelp": "شامل جزئیات محیط اجرا و شمار نتایج بررسی است. گزارش‌های ثبت‌شده، مسیرها، نام میزبان‌ها، نشانی‌ها و گزارش‌های تفصیلی حذف می‌شوند.",
 	"health.at.checked": "بررسی شد",
 	"health.at.ran": "اجرا شد",
 	"health.at.sent": "ارسال شد",

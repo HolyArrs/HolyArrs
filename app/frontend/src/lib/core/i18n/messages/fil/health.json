@@ -1,4 +1,6 @@
 {
+	"health.sections.privateBundle": "I-download ang pribadong diagnostic",
+	"health.sections.privateBundleHelp": "Kasama ang detalye ng runtime at bilang ng mga resulta ng pagsusuri. Hindi kasama ang mga log, path, hostname, address at detalyadong ulat.",
 	"health.at.checked": "Nasuri",
 	"health.at.ran": "Tumakbo",
 	"health.at.sent": "Naipadala",

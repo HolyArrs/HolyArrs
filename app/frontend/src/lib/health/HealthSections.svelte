@@ -343,6 +343,8 @@
 			<section class="st-plate" aria-labelledby="s-help">
 				<h2 id="s-help">{t('health.sections.help')}</h2>
 				<p class="help-text">{t('health.sections.helpText')}</p>
+				<p class="help-text">{t('health.sections.privateBundleHelp')}</p>
+				<AdminLinkButton href={to('/api/v1/support/bundle?privacy=true')} download class="private-bundle" data-testid="status-private-support-bundle">{t('health.sections.privateBundle')}</AdminLinkButton>
 				<AdminLinkButton href={to('/api/v1/support/bundle')} download data-testid="status-support-bundle">{t('health.sections.bundle')}</AdminLinkButton>
 			</section>
 		{/if}
@@ -440,6 +442,7 @@
 	.kv dt { font-weight: 600; color: var(--text-muted); }
 	.kv dd { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; color: var(--text); min-width: 0; overflow-wrap: anywhere; }
 	.muted { color: var(--text-muted); }
+	:global(.private-bundle) { max-width: 100%; white-space: normal; }
 	.help-text { margin: 0 0 12px; max-width: 760px; font-size: 14px; line-height: 1.5; color: var(--text-muted); }
 
 	@media (max-width: 900px) { .disks { grid-template-columns: minmax(0, 1fr); } }

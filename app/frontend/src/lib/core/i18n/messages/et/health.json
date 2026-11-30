@@ -1,4 +1,6 @@
 {
+	"health.sections.privateBundle": "Laadi alla privaatne diagnostika",
+	"health.sections.privateBundleHelp": "Sisaldab käituskeskkonna andmeid ja kontrollitulemuste arve. Ei sisalda logisid, teid, hostinimesid, aadresse ega üksikasjalikke aruandeid.",
 	"health.at.checked": "Kontrollitud",
 	"health.at.ran": "Käivitus",
 	"health.at.sent": "Saadetud",

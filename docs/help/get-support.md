@@ -17,7 +17,9 @@ Collect the right details once, hide what is private, and ask in the right place
 A support bundle is one zip with what a helper asks for first. Owners and admins can download it.
 
 1. Open the `/health` page.
-2. Click **Download support bundle**. You should get a `.zip` file.
+2. Click **Download private diagnostics** for a privacy export, or **Download support bundle** for detailed reports. You should get a `.zip` file.
+
+The privacy export contains only Go and operating system versions, CPU architecture, database schema version and doctor OK/WARN/FAIL counts in `diagnostics.json`. It excludes logs, paths, hostnames, addresses, account data and all free-text reports. This limits the detail available for troubleshooting. The standard bundle contains:
 
 | File | Holds |
 |---|---|
@@ -31,7 +33,7 @@ If you can't open the web page, send the doctor output and the last 100 log line
 
 ## Hide what is private
 
-Secrets are removed, but the bundle can still show folder paths and host names. Before you post anything:
+In the standard bundle, secrets are removed, but it can still show folder paths and host names. Before you post anything:
 
 - Replace host names, domains and public IP addresses with `example`.
 - Remove folder names you don't want public, such as your name in a path.
@@ -51,7 +53,7 @@ In your message, say what you did, what you expected and what happened. Attach t
 
 <details class="ha-more"><summary>Get the bundle from the API</summary>
 
-`GET /api/v1/support/bundle` with an owner or admin key holding the `admin` scope, sent in `X-Api-Key`, returns the same zip.
+`GET /api/v1/support/bundle` with an owner or admin key holding the `admin` scope, sent in `X-Api-Key`, returns the standard zip. Add `?privacy=true` for the export without personal data.
 
 </details>
 

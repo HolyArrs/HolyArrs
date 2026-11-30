@@ -1,4 +1,6 @@
 {
+	"health.sections.privateBundle": "下载不含个人信息的诊断",
+	"health.sections.privateBundleHelp": "包含运行环境详情和检查结果计数。不包含日志、路径、主机名、地址及详细报告。",
 	"health.at.checked": "检查于",
 	"health.at.ran": "运行于",
 	"health.at.sent": "发送于",

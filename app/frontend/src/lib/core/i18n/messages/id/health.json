@@ -1,4 +1,6 @@
 {
+	"health.sections.privateBundle": "Unduh diagnostik privat",
+	"health.sections.privateBundleHelp": "Mencakup detail lingkungan eksekusi dan jumlah hasil pemeriksaan. Tidak menyertakan log, jalur, nama host, alamat, dan laporan terperinci.",
 	"health.at.checked": "Diperiksa",
 	"health.at.ran": "Berjalan",
 	"health.at.sent": "Dikirim",

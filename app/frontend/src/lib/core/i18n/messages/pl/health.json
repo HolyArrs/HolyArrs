@@ -1,4 +1,6 @@
 {
+	"health.sections.privateBundle": "Pobierz prywatną diagnostykę",
+	"health.sections.privateBundleHelp": "Zawiera informacje o środowisku i liczby wyników kontroli. Bez dzienników, ścieżek, nazw hostów, adresów i szczegółowych raportów.",
 	"health.at.checked": "Sprawdzono",
 	"health.at.ran": "Uruchomiono",
 	"health.at.sent": "Wysłano",

@@ -1,4 +1,6 @@
 {
+	"health.sections.privateBundle": "ดาวน์โหลดการวินิจฉัยแบบส่วนตัว",
+	"health.sections.privateBundleHelp": "มีรายละเอียดสภาพแวดล้อมการทำงานและจำนวนผลการตรวจสอบ ไม่รวมบันทึก เส้นทาง ชื่อโฮสต์ ที่อยู่ และรายงานโดยละเอียด",
 	"health.at.checked": "ตรวจเมื่อ",
 	"health.at.ran": "รันเมื่อ",
 	"health.at.sent": "ส่งเมื่อ",

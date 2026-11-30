@@ -1,4 +1,6 @@
 {
+	"health.sections.privateBundle": "Baixa diagnòstics privats",
+	"health.sections.privateBundleHelp": "Inclou dades de l’entorn i recomptes dels resultats de comprovació. Exclou registres, camins, noms de servidor, adreces i informes detallats.",
 	"health.at.checked": "Comprovat",
 	"health.at.ran": "Executat",
 	"health.at.sent": "Enviat",

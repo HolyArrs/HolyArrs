@@ -1,4 +1,6 @@
 {
+	"health.sections.privateBundle": "Privát diagnosztika letöltése",
+	"health.sections.privateBundleHelp": "A futtatókörnyezet adatait és az ellenőrzési eredmények számát tartalmazza. Naplók, útvonalak, gépnevek, címek és részletes jelentések nélkül.",
 	"health.at.checked": "Ellenőrizve",
 	"health.at.ran": "Lefutott",
 	"health.at.sent": "Elküldve",

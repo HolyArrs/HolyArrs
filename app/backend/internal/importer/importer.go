@@ -560,6 +560,9 @@ func place(s mediafiles.PlanStep, ops Ops, resumeFrom time.Time) mediafiles.Plac
 		return r
 	}
 	_, isLink := LinkedFile(s.SourceFile)
+	if res, done := linkStep(s, isLink, r); done {
+		return res
+	}
 	if !sfi.Mode().IsRegular() && !isLink {
 		r.Outcome, r.Error = "refused", "the source is not a plain file (a symlink or something else)"
 		return r
@@ -699,7 +702,12 @@ type Importer struct {
 	Ops        Ops
 	SavePath   string
 	OnRejected func(ctx context.Context, slotID int64)
-	OnImported func(ctx context.Context, downloadID int64)
+	// OnDownloadRejected runs when an automatic movie import refused the
+	// whole download (nothing of it was placed), so it can leave its
+	// Downloader. OnRejected cannot find the download: the refusal has
+	// already cleared the Slot's active download.
+	OnDownloadRejected func(ctx context.Context, downloadID int64)
+	OnImported         func(ctx context.Context, downloadID int64)
 	// OnFilesGone runs when a finished download's files were all taken by
 	// another app before the import, so a rescan can link the copy that app
 	// placed in the Title's folder.

@@ -1,4 +1,6 @@
 {
+	"health.sections.privateBundle": "Sækja einkagreiningu",
+	"health.sections.privateBundleHelp": "Inniheldur upplýsingar um keyrsluumhverfi og fjölda niðurstaðna prófana. Útilokar annála, slóðir, hýsilnöfn, vistföng og ítarlegar skýrslur.",
 	"health.at.checked": "Athugað",
 	"health.at.ran": "Keyrt",
 	"health.at.sent": "Sent",

@@ -1,4 +1,6 @@
 {
+	"health.sections.privateBundle": "개인 정보 없는 진단 다운로드",
+	"health.sections.privateBundleHelp": "실행 환경 정보와 검사 결과 수를 포함합니다. 로그, 경로, 호스트 이름, 주소 및 상세 보고서는 제외합니다.",
 	"health.at.checked": "확인",
 	"health.at.ran": "실행",
 	"health.at.sent": "전송",

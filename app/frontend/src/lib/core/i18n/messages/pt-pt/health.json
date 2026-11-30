@@ -1,4 +1,6 @@
 {
+	"health.sections.privateBundle": "Descarregar diagnóstico privado",
+	"health.sections.privateBundleHelp": "Inclui detalhes do ambiente e contagens dos resultados das verificações. Exclui registos, caminhos, nomes de anfitrião, endereços e relatórios detalhados.",
 	"health.at.checked": "Verificado",
 	"health.at.ran": "Executado",
 	"health.at.sent": "Enviado",

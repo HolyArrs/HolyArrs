@@ -178,6 +178,7 @@ anime
 anime_library_folder_id
 anime_pattern
 answered
+answers
 apiKey
 api_compat
 api_key
@@ -548,6 +549,7 @@ dl_speed
 dlspeed
 docker
 docker_value
+doctor
 done
 done_at
 down
@@ -1362,6 +1364,7 @@ op
 openSubsonicExtensions
 open_files
 opens
+opens_on
 opensubtitles
 options
 order
@@ -1535,6 +1538,7 @@ pressing_rule
 pressings
 pressings_chosen
 prev
+preview
 previous
 previousAiring
 primary-type
@@ -1870,6 +1874,7 @@ similar
 since
 site
 site_agent
+site_forced
 site_format
 site_hi
 site_id
@@ -2272,6 +2277,7 @@ w
 wait_days
 wait_minutes_torrent
 wait_minutes_usenet
+wait_since
 waiting
 want
 wanted
