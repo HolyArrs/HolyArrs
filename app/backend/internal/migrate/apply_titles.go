@@ -258,7 +258,9 @@ func (r *run) title(it Item) (string, string) {
 			}
 			return e
 		})
-		if err != nil && usedHere != "" {
+		// A title the metadata server kept out is tried again later with its
+		// files, so it does not fall back to wanted with none.
+		if err != nil && usedHere != "" && !r.deferred {
 			// It comes over as wanted, as it would have without that folder.
 			noFiles, dir, fallback = true, wantedDir, filepath.ToSlash(usedHere)
 			r.attn, r.attnFolder = AttnUnreachable, filepath.ToSlash(filepath.Clean(wantedLib))
