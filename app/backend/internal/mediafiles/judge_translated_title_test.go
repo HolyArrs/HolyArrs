@@ -6,7 +6,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 )
 
-// Releases named with a translated title match once the Title holds that name (#820).
+// Releases named with a translated title match once the Title holds that name.
 func TestMatchTitleTranslatedNames(t *testing.T) {
 	lib := []TitleRef{
 		{ID: 1, Kind: "movie", Name: "Puss in Boots", Year: 2011, Aliases: []string{"Il gatto con gli stivali"}},

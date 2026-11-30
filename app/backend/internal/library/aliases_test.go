@@ -57,7 +57,7 @@ func TestMergeAliasesEveryScript(t *testing.T) {
 }
 
 // A Title that an older version filled to the old cap with other spellings
-// gets the fresh translations on refresh (#820).
+// gets the fresh translations on refresh.
 func TestMergeAliasesRefreshRebuildsFullList(t *testing.T) {
 	var have []string
 	for i := 0; i < 30; i++ {
@@ -66,5 +66,18 @@ func TestMergeAliasesRefreshRebuildsFullList(t *testing.T) {
 	got := MergeAliases(have, "Puss in Boots", []string{"Il gatto con gli stivali", "Le Chat potté"})
 	if got[0] != "Il gatto con gli stivali" || !slices.Contains(got, "Old Spelling aa") || len(got) != 32 {
 		t.Errorf("got %d names, first %q", len(got), got[0])
+	}
+}
+
+// A fresh add of a show with TMDB's real list shape: Percy Jackson has 54
+// other names and the Italian one is 34th, past the old cap of 30.
+func TestMergeAliasesKeepsLateTranslation(t *testing.T) {
+	var more []string
+	for i := 0; i < 54; i++ {
+		more = append(more, fmt.Sprintf("Translated Name %c%c", 'a'+i/26, 'a'+i%26))
+	}
+	more[33] = "Percy Jackson e gli dei dell'Olimpo"
+	if got := MergeAliases(nil, "Percy Jackson and the Olympians", more); !slices.Contains(got, more[33]) || len(got) != 54 {
+		t.Errorf("kept %d names, Italian kept %v", len(got), slices.Contains(got, more[33]))
 	}
 }
