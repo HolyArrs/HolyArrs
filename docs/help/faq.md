@@ -41,7 +41,7 @@ Run `docker exec -it holyarrs /holyarrs reset-owner`. It asks for a new name and
 
 ## How do I take a title off the Never-add list?
 
-Open **Settings › Outside lists**, find the **Never-add list** card and press **Remove** next to the title. Lists can add it again from then on.
+Open **Settings › Outside lists**, find the **Never-add list** card and press **Remove** next to the title. From then on it shows in Discover again and can be requested, added by hand or added by your lists.
 
 ## Why can't I open a shell in the container?
 
