@@ -323,8 +323,15 @@ func Parse(name string, h Hints) Result {
 		tail := s[i+1:]
 		// "[DV.WEB-GROUP]": tags and the group in one last bracket. The
 		// closing bracket is not a word after the group.
+		// Only when a quality tag joins the group ("WEB-GROUP"), not a
+		// language or a plain word ("Multi-Subs", "Cut-Edition").
 		if m := reLastBrack.FindStringSubmatchIndex(s); m != nil && m[2] < i && strings.ContainsAny(s[m[2]:i], " .") {
-			tail = s[i+1 : m[3]]
+			w := s[m[2]:i]
+			w = w[strings.LastIndexAny(w, " ._")+1:]
+			lw := strings.ToLower(w)
+			if _, lang := langWords[lw]; isTag(w) && !lang && lw != "multi" && lw != "dual" {
+				tail = s[i+1 : m[3]]
+			}
 		}
 		after := reSeparators.Split(strings.Trim(tail, " ._"), -1)
 		before := s[:i]
