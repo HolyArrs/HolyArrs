@@ -28,7 +28,7 @@ var (
 	ErrDelugeLabel = errors.New("Deluge labels use only lowercase letters, digits, _ - and .")
 	ErrAria2Folder = errors.New("aria2 keeps each category in a folder, so the category must be a plain folder name")
 	ErrPriority    = errors.New("priority must be 1 to 50 (1 is used first)")
-	ErrPathMap     = errors.New("each path map needs both paths, each starting with / or a drive letter")
+	ErrPathMap     = errors.New("each path map needs both paths, each starting with /, a drive letter or \\\\server\\share")
 	ErrUsername    = errors.New("the sign-in name must be at most 100 characters")
 	ErrKeyNeed     = errors.New("SABnzbd needs its API key (SABnzbd: Config > General)")
 	ErrQbitKey     = errors.New("qBittorrent needs an API key (qBittorrent 5.2 or newer: Options > Web UI > API key) or a user name and password")
@@ -272,7 +272,7 @@ func hostOf(raw string) string {
 }
 
 func absPath(p string) bool {
-	return strings.HasPrefix(p, "/") || len(p) >= 3 && p[1] == ':' && (p[2] == '\\' || p[2] == '/')
+	return strings.HasPrefix(p, "/") || strings.HasPrefix(p, `\\`) || len(p) >= 3 && p[1] == ':' && (p[2] == '\\' || p[2] == '/')
 }
 
 func fill(in Input, d *domain.Downloader, isNew bool) error {

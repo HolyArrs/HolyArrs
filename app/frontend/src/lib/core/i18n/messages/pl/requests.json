@@ -612,5 +612,11 @@
 	"requests.addAll.summaryClean": "Dodano: {added}",
 	"requests.addAll.intro": "Każdy film jest dodawany do Twojej Biblioteki z folderem i regułami wyboru poniżej oraz z zapisanymi ustawieniami domyślnymi. Filmy, które już są w Bibliotece, są na liście, ale nie są dodawane ponownie.",
 	"requests.ask.alsoAsk": "Poproś też o {name}",
-	"requests.add.handsOff": "Tryb bez ingerencji jest włączony: folder biblioteki nie jest potrzebny. Trafia do Downloadera, a pliki tam zostają."
+	"requests.add.handsOff": "Tryb bez ingerencji jest włączony: folder biblioteki nie jest potrzebny. Trafia do Downloadera, a pliki tam zostają.",
+	"requests.addShow.pickSeasons": "Wybierz sezony",
+	"requests.addShow.pickSeasonsHelp": "Aktualizuj tylko włączone sezony.",
+	"requests.addShow.selectAll": "Zaznacz wszystko",
+	"requests.addShow.clearAll": "Wyczyść wszystko",
+	"requests.addShow.asked": "Zgłoszono",
+	"requests.addShow.pickOne": "Wybierz sezon"
 }
