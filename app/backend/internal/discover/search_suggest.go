@@ -193,7 +193,9 @@ func (h *Suggest) searchSuggest(w http.ResponseWriter, r *http.Request) {
 	}
 	kid := h.KidMax(r) != ""
 	// Music has no ratings, so a Kid limit shows none of it (as Explore does).
-	withMusic := want("music") && h.Music().MusicOn() && !kid
+	// An id names a movie or show, never an artist or a person.
+	_, _, byID := mediafiles.IDTerm(q)
+	withMusic := want("music") && h.Music().MusicOn() && !kid && !byID
 	ctx, cancel := context.WithTimeout(r.Context(), suggestWait)
 	defer cancel()
 	results := make(chan []SuggestRow, 4)
@@ -214,7 +216,7 @@ func (h *Suggest) searchSuggest(w http.ResponseWriter, r *http.Request) {
 		if want("show") && on("show") {
 			run(func(ctx context.Context) []SuggestRow { return h.suggestShows(ctx, r, q) })
 		}
-		if want("people") {
+		if want("people") && !byID {
 			run(func(ctx context.Context) []SuggestRow { return h.suggestPeople(ctx, q) })
 		}
 	}

@@ -70,8 +70,8 @@ func TestSuggestFindsStrikeByYearAndID(t *testing.T) {
 			t.Fatalf("%s: %+v", q, got.Items)
 		}
 		for _, it := range got.Items {
-			if it.Kind == "movie" {
-				t.Fatalf("%s found a movie: %+v", q, it)
+			if it.Kind != "show" {
+				t.Fatalf("%s found more than the show: %+v", q, it)
 			}
 		}
 	}
