@@ -2,6 +2,7 @@ package accounts
 
 import (
 	"bytes"
+	"context"
 	"errors"
 	"fmt"
 	"log"
@@ -31,5 +32,24 @@ func TestLogOIDCDiscoveryFailureNamesCause(t *testing.T) {
 	logOIDCDiscoveryFailure(now.Add(2*time.Minute), errors.New("boom"))
 	if !strings.Contains(buf.String(), "could not reach the provider: boom") {
 		t.Fatalf("generic cause missing: %q", buf.String())
+	}
+}
+
+func TestOIDCPrivateProviderLogsHint(t *testing.T) {
+	var buf bytes.Buffer
+	log.SetOutput(&buf)
+	defer log.SetOutput(os.Stderr)
+	oidcDiscoveryLog.last = time.Time{}
+	r, err := newOIDCRuntime(OIDCOptions{Issuer: "https://127.0.0.1:9/realms/x", ClientID: "c",
+		RedirectURL: "https://holy.example/api/v1/auth/oidc/callback"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer r.cancel()
+	if err := r.ensureProvider(context.Background()); err == nil {
+		t.Fatal("private address must be refused")
+	}
+	if !strings.Contains(buf.String(), "HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK") {
+		t.Fatalf("hint missing from log: %q", buf.String())
 	}
 }
