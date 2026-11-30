@@ -195,6 +195,10 @@ func (s *Service) Regroup(ctx context.Context, titleID int64, prev *string, by d
 		if rerr := library.SetEpisodeGroup(ctx, s.Store, titleID, prev, by); rerr != nil {
 			return out, errors.Join(err, rerr)
 		}
+		return out, err
 	}
-	return out, err
+	// Files that matched no episode by the old numbers may match by the
+	// new ones; a failed rescan only leaves them for the next one.
+	_, _ = s.RescanTitle(ctx, titleID, by)
+	return out, nil
 }
