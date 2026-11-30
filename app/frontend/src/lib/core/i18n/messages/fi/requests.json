@@ -615,5 +615,11 @@
 	"requests.addAll.summaryClean": "Lisätty: {added}",
 	"requests.addAll.intro": "Jokainen elokuva lisätään Kirjastoosi alla valitulla kansiolla ja valintasäännöillä sekä tallennetuilla oletuksillasi. Kirjastossa jo olevat elokuvat näkyvät listassa, mutta niitä ei lisätä uudelleen.",
 	"requests.ask.alsoAsk": "Pyydä myös {name}",
-	"requests.add.handsOff": "Koskematon tila on päällä: kirjastokansiota ei tarvita. Se menee lataajaan ja tiedostot jäävät sinne."
+	"requests.add.handsOff": "Koskematon tila on päällä: kirjastokansiota ei tarvita. Se menee lataajaan ja tiedostot jäävät sinne.",
+	"requests.addShow.pickSeasons": "Valitse kaudet",
+	"requests.addShow.pickSeasonsHelp": "Pidä ajan tasalla vain kytkemäsi kaudet.",
+	"requests.addShow.selectAll": "Valitse kaikki",
+	"requests.addShow.clearAll": "Tyhjennä kaikki",
+	"requests.addShow.asked": "Pyydetty",
+	"requests.addShow.pickOne": "Valitse kausi"
 }

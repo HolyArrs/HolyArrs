@@ -615,5 +615,11 @@
 	"requests.addAll.summaryClean": "Hozzáadva: {added}",
 	"requests.addAll.intro": "Minden film a lent választott mappával és kiválasztási szabályokkal, valamint a mentett alapértékeiddel kerül a Médiatáradba. A már a Médiatárban lévő filmek szerepelnek a listán, de nem kerülnek be még egyszer.",
 	"requests.ask.alsoAsk": "{name} kérése is",
-	"requests.add.handsOff": "A beavatkozásmentes mód be van kapcsolva: nem kell médiatár-mappa. A letöltőbe kerül, és a fájlok ott maradnak."
+	"requests.add.handsOff": "A beavatkozásmentes mód be van kapcsolva: nem kell médiatár-mappa. A letöltőbe kerül, és a fájlok ott maradnak.",
+	"requests.addShow.pickSeasons": "Évadok választása",
+	"requests.addShow.pickSeasonsHelp": "Csak a bekapcsolt évadokat tartsd naprakészen.",
+	"requests.addShow.selectAll": "Összes kijelölése",
+	"requests.addShow.clearAll": "Összes törlése",
+	"requests.addShow.asked": "Kérve",
+	"requests.addShow.pickOne": "Válassz évadot"
 }

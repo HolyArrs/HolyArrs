@@ -615,5 +615,11 @@
 	"requests.addAll.summaryClean": "Added: {added}",
 	"requests.addAll.intro": "Each movie is added to your Library with the folder and Pick rules chosen below and your saved defaults. Movies already in your Library are listed but not added again.",
 	"requests.ask.alsoAsk": "Also ask for {name}",
-	"requests.add.handsOff": "Hands-off mode is on: no Library folder needed. It goes to the Downloader and the files stay there."
+	"requests.add.handsOff": "Hands-off mode is on: no Library folder needed. It goes to the Downloader and the files stay there.",
+	"requests.addShow.pickSeasons": "Pick seasons",
+	"requests.addShow.pickSeasonsHelp": "Keep only the seasons you switch on up to date.",
+	"requests.addShow.selectAll": "Select all",
+	"requests.addShow.clearAll": "Clear all",
+	"requests.addShow.asked": "Requested",
+	"requests.addShow.pickOne": "Pick a season"
 }

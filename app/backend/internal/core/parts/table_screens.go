@@ -146,6 +146,7 @@ var jobOwners = map[string]Owner{
 	"refresh_title":       ByTitle,
 	"scan_title":          ByTitle,
 	"rescan_title":        ByTitle,
+	"write_id_files":      ByTitle,
 	"move_title":          ByTitle,
 	"scan_library_folder": ByTitle,
 	"adopt_library":       ByTitle,

@@ -155,13 +155,15 @@ func Source(lib *library.Service, name string) (metadata.ShowProvider, error) {
 	return lib.Shows.Get(name)
 }
 
-const addShowHelp = `send {"id": "tmdb:<number>"} (or tvdb:, tvmaze:, imdb:) with optional library_folder_id, pick_rules_id, keep_up_to_date, seasons (all, future, latest, none), new_seasons (all, none), episode_order (aired, daily, absolute), details_source (tmdb, tvmaze, tvdb), search_on_add, more_versions ([{"label": "4K", "pick_rules_id": <id>, "library_folder_id": <id>}])`
+const addShowHelp = `send {"id": "tmdb:<number>"} (or tvdb:, tvmaze:, imdb:) with optional library_folder_id, pick_rules_id, keep_up_to_date, seasons (all, future, latest, none), new_seasons (all, none), episode_order (aired, daily, absolute), details_source (tmdb, tvmaze, tvdb), search_on_add, season_numbers ([1, 2]: keep only these seasons up to date; 0 is Specials), more_versions ([{"label": "4K", "pick_rules_id": <id>, "library_folder_id": <id>}])`
 
 func (h *AddHandlers) addShow(w http.ResponseWriter, r *http.Request) {
 	var body struct {
 		ID string `json:"id"`
 		ShowAddOptions
 		Follow *bool `json:"follow"` // put it on the adder's calendar (default true)
+		// SeasonList, when sent, keeps exactly these seasons up to date (the owner's season picker).
+		SeasonList *[]int `json:"season_numbers"`
 	}
 	sent, ok := webserver.DecodeKeys(w, r, &body, addShowHelp)
 	if !ok {
@@ -170,6 +172,16 @@ func (h *AddHandlers) addShow(w http.ResponseWriter, r *http.Request) {
 	if err := h.Defaults(r.Context(), sent, &body.ShowAddOptions); err != nil {
 		webserver.Internal(w, "api", err)
 		return
+	}
+	if body.SeasonList != nil {
+		body.SeasonNumbers = []int{}
+		for _, n := range *body.SeasonList {
+			if n < 0 {
+				webserver.Fail(w, http.StatusBadRequest, addShowHelp)
+				return
+			}
+			body.SeasonNumbers = append(body.SeasonNumbers, n)
+		}
 	}
 	if strings.TrimSpace(body.ID) == "" {
 		webserver.Fail(w, http.StatusBadRequest, addShowHelp)
