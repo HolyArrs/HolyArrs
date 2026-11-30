@@ -126,7 +126,7 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 	if unpackWhy != "" {
 		plan = append(plan, unpackStep(root, unpackWhy))
 	}
-	gone := sourcesGone(root, plan, dr.Protocol == "usenet")
+	gone := sourcesGone(root, plan, dr.Protocol == "usenet" || !dryRun && seenHere(ctx, db, d.ID, plan))
 	lowSpace, release := im.guard(plan, lf.Path, cands, rules)
 	defer release()
 	minutes := 0
