@@ -478,7 +478,9 @@ func (m *Mover) run(ctx context.Context, moveID int64, p *Plan, dry bool, by dom
 	// where the first try left it (at, or -1 for a new line).
 	handle := func(g *Group, it Item, at int) {
 		if ctx.Err() != nil {
-			r.line(g.Name, it, ResFailed, "the import was stopped before this", "")
+			if at < 0 {
+				r.line(g.Name, it, ResFailed, "the import was stopped before this", "")
+			}
 			return
 		}
 		var res, detail string
