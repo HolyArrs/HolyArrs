@@ -161,8 +161,18 @@ func (m *Manager) send(ctx context.Context, d domain.Downloader, rel domain.Rele
 			return "", false, err
 		}
 		if d.Adapter == "sabnzbd" && file != nil {
-			if err := checkNZB(file); err != nil {
+			warn, err := checkNZB(file)
+			if err != nil {
+				log.Printf("downloads: warning: %s answered %q with %d bytes that are not an NZB: %s", src.Name, rel.Name, len(file), nzbSnippet(file))
 				return "", false, err
+			}
+			if warn != "" {
+				if fixed, ok := repairNZB(file); ok {
+					file = fixed
+					log.Printf("downloads: %q from %s had a bare \"&\" (%s); sending it with that mended", rel.Name, src.Name, warn)
+				} else {
+					log.Printf("downloads: warning: %q from %s: %s; sending it to SABnzbd anyway", rel.Name, src.Name, warn)
+				}
 			}
 		}
 	}

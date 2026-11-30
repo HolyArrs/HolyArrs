@@ -4,31 +4,108 @@ import (
 	"bytes"
 	"encoding/xml"
 	"errors"
+	"fmt"
+	"io"
 	"regexp"
+	"strconv"
+	"strings"
+
+	"golang.org/x/text/encoding/charmap"
 )
+
+// checkNZB reads a fetched file the way an NZB reader would. A file whose
+// first element is not <nzb> (a page, a Newznab error, a limit notice that
+// some indexers answer with a normal status) is refused: SABnzbd would only say
+// "not well-formed". The refusal is not final, as such a page is often a
+// one-off. An NZB that breaks later on still goes to SABnzbd, which may read
+// it; warn says where it breaks (see repairNZB).
+func checkNZB(b []byte) (warn string, err error) {
+	root, warn := readNZB(b)
+	if root == "nzb" {
+		return warn, nil
+	}
+	if m := nzbErrorTag.FindSubmatch(b); m != nil && root == "error" {
+		return "", errors.New("the Source answered with an error instead of the NZB: " + htmlText(m[1]))
+	}
+	return "", errors.New("the Source answered with something other than an NZB file (a page or an error), so it was not sent to SABnzbd")
+}
+
+// repairNZB fixes the one slip some indexers make, a bare "&" in a subject or
+// name, which SABnzbd refuses as not well-formed. The copy is used only when it
+// then reads cleanly; anything else goes on as it came.
+func repairNZB(b []byte) ([]byte, bool) {
+	var out bytes.Buffer
+	changed := false
+	for i, c := range b {
+		if c == '&' && !entityAt(b[i+1:]) {
+			out.WriteString("&amp;")
+			changed = true
+			continue
+		}
+		out.WriteByte(c)
+	}
+	if !changed {
+		return b, false
+	}
+	if root, warn := readNZB(out.Bytes()); root != "nzb" || warn != "" {
+		return b, false
+	}
+	return out.Bytes(), true
+}
+
+// entityAt says whether b starts with the rest of an entity: "amp;", "#38;", "#x26;".
+var entityRest = regexp.MustCompile(`^(#[0-9]+|#x[0-9a-fA-F]+|[A-Za-z_][A-Za-z0-9_.-]*);`)
+
+func entityAt(b []byte) bool {
+	if len(b) > 40 {
+		b = b[:40]
+	}
+	return entityRest.Match(b)
+}
+
+// readNZB gives the first element's name and, for an NZB that breaks later
+// on, where it breaks.
+func readNZB(b []byte) (root, warn string) {
+	d := xml.NewDecoder(bytes.NewReader(b))
+	d.Strict = true
+	// Only the structure is checked, so any declared charset is read byte by
+	// byte as Latin-1, which keeps every tag and quote where it was.
+	d.CharsetReader = func(_ string, r io.Reader) (io.Reader, error) { return charmap.ISO8859_1.NewDecoder().Reader(r), nil }
+	for {
+		tok, err := d.Token()
+		if err != nil {
+			if root == "" || errors.Is(err, io.EOF) {
+				return root, ""
+			}
+			line, col := d.InputPos()
+			return root, fmt.Sprintf("the NZB may be damaged near line %d, column %d (%v)", line, col, err)
+		}
+		if s, ok := tok.(xml.StartElement); ok && root == "" {
+			if root = s.Name.Local; root != "nzb" {
+				return root, ""
+			}
+		}
+	}
+}
 
 var nzbErrorTag = regexp.MustCompile(`(?s)<error\b[^>]*\bdescription="([^"]*)"`)
 
-// checkNZB refuses a fetched file that is not an NZB, such as a page or a
-// Newznab error some indexers answer with a normal status. SABnzbd would only
-// say "not well-formed", so the Release gets a plain reason instead. Often a
-// one-off limit page, so the Release is tried again and not turned down.
-func checkNZB(b []byte) error {
-	t := bytes.TrimLeft(bytes.TrimPrefix(b, []byte("\xef\xbb\xbf")), " \t\r\n")
-	head := t
-	if len(head) > 4096 {
-		head = head[:4096]
+func htmlText(b []byte) string {
+	var s string
+	if xml.Unmarshal([]byte("<a>"+string(b)+"</a>"), &s) != nil || s == "" {
+		return string(b)
 	}
-	if bytes.Contains(bytes.ToLower(head), []byte("<nzb")) {
-		return nil
+	return s
+}
+
+var secretParam = regexp.MustCompile(`(?i)\b(apikey|api_key|r|i|key|token|passkey|uid|session)=[^&"'\s<>]+`)
+
+// nzbSnippet is the start of a refused answer for the log, on one line and
+// with key-like link values hidden, so a report shows what the Source sent.
+func nzbSnippet(b []byte) string {
+	if len(b) > 300 {
+		b = b[:300]
 	}
-	if m := nzbErrorTag.FindSubmatch(t); m != nil {
-		var s string
-		_ = xml.Unmarshal([]byte("<a>"+string(m[1])+"</a>"), &s)
-		if s == "" {
-			s = string(m[1])
-		}
-		return errors.New("the Source answered with an error instead of the NZB: " + s)
-	}
-	return errors.New("the Source answered with something other than an NZB file (a page or an error), so it was not sent to SABnzbd")
+	s := strings.Join(strings.Fields(strings.ToValidUTF8(string(b), "?")), " ")
+	return strconv.Quote(secretParam.ReplaceAllString(s, "$1=hidden"))
 }
