@@ -3,14 +3,16 @@ package shows
 import (
 	"context"
 	"path/filepath"
+	"strconv"
 	"testing"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 )
 
-// Choosing an episode order rescans the show's folder, so a file named by
+// Choosing an episode order queues a rescan of the show's folder, so a file named by
 // the order's numbers is linked at once (#1082).
 func TestRegroupLinksFilesNamedByTheOrder(t *testing.T) {
 	s := open(t)
@@ -20,6 +22,7 @@ func TestRegroupLinksFilesNamedByTheOrder(t *testing.T) {
 	src.set(sh, "tmdb:64485")
 	ti := seedShow(t, s, sh, library.SeasonsAll)
 	svc := showService(s, metadata.ShowSources{"tmdb": src})
+	svc.Queue = jobs.New(s, jobs.Options{})
 	svc.EpisodeGroups = &fakeGroups{}
 	var root string
 	if err := s.Read().QueryRow("SELECT path FROM library_folders LIMIT 1").Scan(&root); err != nil {
@@ -32,6 +35,14 @@ func TestRegroupLinksFilesNamedByTheOrder(t *testing.T) {
 		t.Fatal(err)
 	}
 	if _, err := svc.Regroup(ctx, ti.ID, nil, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	var queued int
+	if err := s.Read().QueryRow("SELECT count(*) FROM jobs WHERE dedupe_key = ?", library.KindRescanTitle+":"+strconv.FormatInt(ti.ID, 10)).Scan(&queued); err != nil || queued != 1 {
+		t.Fatalf("rescan job queued %d %v", queued, err)
+	}
+	// What that job does: the file is linked by the order's numbers.
+	if _, err := svc.RescanTitle(ctx, ti.ID, domain.System); err != nil {
 		t.Fatal(err)
 	}
 	var slot int64

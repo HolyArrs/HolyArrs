@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"slices"
+	"strconv"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
@@ -198,7 +199,12 @@ func (s *Service) Regroup(ctx context.Context, titleID int64, prev *string, by d
 		return out, err
 	}
 	// Files that matched no episode by the old numbers may match by the
-	// new ones; a failed rescan only leaves them for the next one.
-	_, _ = s.RescanTitle(ctx, titleID, by)
+	// new ones: the show's folder is rescanned as a Job, which waits while
+	// hands-off mode is on. A failed queue only leaves them for the next
+	// rescan.
+	if s.Queue != nil {
+		_, _, _ = s.Queue.Enqueue(ctx, library.KindRescanTitle, &domain.Subject{Type: "title", ID: titleID}, nil,
+			library.KindRescanTitle+":"+strconv.FormatInt(titleID, 10), by)
+	}
 	return out, nil
 }
