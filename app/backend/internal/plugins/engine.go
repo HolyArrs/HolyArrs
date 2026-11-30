@@ -644,7 +644,12 @@ func (e *Engine) start(id string) error {
 		log.Printf("plugins: %s started WITHOUT the network lock (%s): the owner allowed it on the Plugins page; UDP and raw sockets stay blocked", id, e.NetLockReason)
 	}
 	if e.NoFileLock {
-		log.Printf("plugins: %s started WITHOUT the file lock (%s): the owner allowed it on the Plugins page; memory, process and CPU limits stay on", id, e.FileLockReason)
+		log.Printf("plugins: %s started WITHOUT the file lock (%s): the owner allowed it on the Plugins page", id, e.FileLockReason)
+	}
+	if l, ok := p.(interface{ Limits() ActiveLimits }); ok {
+		if a := l.Limits(); !a.Cgroup {
+			log.Printf("plugins: %s runs WITHOUT memory, process and CPU caps: the container's cgroup is not delegated (see the plugin docs for a Docker setup)", id)
+		}
 	}
 	e.procs[id] = p
 	e.attachFeed(id, fd, after)
