@@ -1034,6 +1034,7 @@
 	"downloads.pr.traits.ddp_audio": "Dolby Digital Plus sound",
 	"downloads.pr.traits.deluxe": "Deluxe edition",
 	"downloads.pr.traits.disc_image": "A whole disc image",
+	"downloads.pr.traits.packed": "Packed in an archive (RAR, ZIP, 7z)",
 	"downloads.pr.traits.dts_audio": "DTS sound",
 	"downloads.pr.traits.dubbed_only": "Dubbed, without the original sound",
 	"downloads.pr.traits.dv": "Dolby Vision",

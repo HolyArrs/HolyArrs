@@ -25496,7 +25496,7 @@
         "x-holyarrs-scope": "read"
       },
       "post": {
-        "description": "Makes new Pick rules (never ready-made). Checks: name 1 to 200 characters and not taken by other Pick rules (any case); kinds one to three of movie, show, music, with music alone; steps from the ladder of those kinds, each once, at least one allowed; good_enough_at an allowed step; known traits with points from -10000 to 10000; safety traits (sample, executable, password_protected, disc_image) only in never; size limits keyed by * or a listed step with 0 <= min <= max <= 2^50; protocol prefer torrent, usenet or either and waits from 0 to 10080 minutes; known languages; order and proper_policy.mode known; proper_policy.max_age_days from 0 to 36500.",
+        "description": "Makes new Pick rules (never ready-made). Checks: name 1 to 200 characters and not taken by other Pick rules (any case); kinds one to three of movie, show, music, with music alone; steps from the ladder of those kinds, each once, at least one allowed; good_enough_at an allowed step; known traits with points from -10000 to 10000; safety traits (sample, executable, password_protected, disc_image, packed) only in never; size limits keyed by * or a listed step with 0 <= min <= max <= 2^50; protocol prefer torrent, usenet or either and waits from 0 to 10080 minutes; known languages; order and proper_policy.mode known; proper_policy.max_age_days from 0 to 36500.",
         "operationId": "addPickRules",
         "requestBody": {
           "content": {
@@ -25664,7 +25664,7 @@
         "x-holyarrs-scope": "read"
       },
       "put": {
-        "description": "Replaces name, kinds and body and bumps revision. Ready-made rules (preset) keep their name and kinds; their body may change. Rules in use (see in_use) cannot drop a kind something uses or switch between the video and music ladders. Checks: name 1 to 200 characters and not taken by other Pick rules (any case); kinds one to three of movie, show, music, with music alone; steps from the ladder of those kinds, each once, at least one allowed; good_enough_at an allowed step; known traits with points from -10000 to 10000; safety traits (sample, executable, password_protected, disc_image) only in never; size limits keyed by * or a listed step with 0 <= min <= max <= 2^50; protocol prefer torrent, usenet or either and waits from 0 to 10080 minutes; known languages; order and proper_policy.mode known; proper_policy.max_age_days from 0 to 36500.",
+        "description": "Replaces name, kinds and body and bumps revision. Ready-made rules (preset) keep their name and kinds; their body may change. Rules in use (see in_use) cannot drop a kind something uses or switch between the video and music ladders. Checks: name 1 to 200 characters and not taken by other Pick rules (any case); kinds one to three of movie, show, music, with music alone; steps from the ladder of those kinds, each once, at least one allowed; good_enough_at an allowed step; known traits with points from -10000 to 10000; safety traits (sample, executable, password_protected, disc_image, packed) only in never; size limits keyed by * or a listed step with 0 <= min <= max <= 2^50; protocol prefer torrent, usenet or either and waits from 0 to 10080 minutes; known languages; order and proper_policy.mode known; proper_policy.max_age_days from 0 to 36500.",
         "operationId": "editPickRules",
         "parameters": [
           {

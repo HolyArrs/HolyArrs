@@ -987,6 +987,7 @@
 	"downloads.pr.traits.ddp_audio": "Dolby Digital Plus 音訊",
 	"downloads.pr.traits.deluxe": "豪華版",
 	"downloads.pr.traits.disc_image": "完整光碟映像檔",
+	"downloads.pr.traits.packed": "打包在壓縮檔中（RAR、ZIP、7z）",
 	"downloads.pr.traits.dts_audio": "DTS 音訊",
 	"downloads.pr.traits.dubbed_only": "僅配音，沒有原聲",
 	"downloads.pr.traits.dv": "杜比視界",
