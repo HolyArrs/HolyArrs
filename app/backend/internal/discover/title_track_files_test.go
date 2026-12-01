@@ -16,7 +16,7 @@ import (
 // A plugin with a folder grant learns the file linked to a track (path
 // inside its folder, size); nobody else does, and a file outside its
 // folders stays hidden.
-func TestAddPluginTrackFiles(t *testing.T) {
+func TestAddPluginFiles(t *testing.T) {
 	t.Parallel()
 	s, err := database.Open(t.TempDir(), database.Options{})
 	if err != nil {
@@ -57,6 +57,47 @@ func TestAddPluginTrackFiles(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	outside, err := os.MkdirTemp("", "holyarrs-outside-")
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = os.RemoveAll(outside) })
+	if err := os.WriteFile(filepath.Join(outside, "elsewhere.flac"), []byte("x"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	linkRel := "Artist/Album/02 Link.flac"
+	linked := os.Symlink(filepath.Join(outside, "elsewhere.flac"), filepath.Join(lib, filepath.FromSlash(linkRel))) == nil
+	var linkID, goneID int64
+	err = s.Write(context.Background(), func(tx *sql.Tx) error {
+		var ver int64
+		if err := tx.QueryRow("SELECT version_id FROM files WHERE id = ?", fid).Scan(&ver); err != nil {
+			return err
+		}
+		add := func(rel string) int64 {
+			res, err := tx.Exec(`INSERT INTO files (created_at, created_by, updated_at, updated_by, slot_ids, version_id, relative_path, size, added_at, origin, placed_by, state) VALUES (?, ?, ?, ?, '[]', ?, ?, 5, ?, 'imported', 'copy', 'present')`, ts, by, ts, by, ver, rel, ts)
+			if err != nil {
+				t.Fatal(err)
+			}
+			id, _ := res.LastInsertId()
+			return id
+		}
+		linkID, goneID = add(linkRel), add("Artist/Album/03 Gone.flac")
+		return nil
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	// folderOf stands in for plugins.Engine.FolderOf (tested in its package).
+	folderOf := func(granted []string) FolderOf {
+		return func(_, file string) (string, string, bool) {
+			for _, g := range granted {
+				if r, err := filepath.Rel(g, file); err == nil && filepath.IsLocal(r) {
+					return "MUSIC", filepath.ToSlash(r), true
+				}
+			}
+			return "", "", false
+		}
+	}
 	plugin := webserver.Caller{Via: "plugin", PluginID: "checks"}
 	cases := []struct {
 		name    string
@@ -64,11 +105,12 @@ func TestAddPluginTrackFiles(t *testing.T) {
 		granted []string
 		want    string
 	}{
-		{"plugin with the library folder", &plugin, []string{lib}, rel},
-		{"plugin with a parent folder", &plugin, []string{filepath.Dir(lib)}, filepath.Base(lib) + "/" + rel},
-		{"plugin with another folder", &plugin, []string{t.TempDir()}, ""},
-		{"plugin with no folder", &plugin, nil, ""},
-		{"person", &webserver.Caller{Via: "session"}, []string{lib}, ""},
+		{"plugin given the library folder", &plugin, []string{lib}, rel},
+		{"plugin given a parent folder", &plugin, []string{filepath.Dir(lib)}, filepath.Base(lib) + "/" + rel},
+		{"plugin given another folder", &plugin, []string{t.TempDir()}, ""},
+		{"plugin given no folder", &plugin, nil, ""},
+		{"signed-in person", &webserver.Caller{Via: "session"}, []string{lib}, ""},
+		{"API key", &webserver.Caller{Via: "api_key"}, []string{lib}, ""},
 		{"no caller", nil, []string{lib}, ""},
 	}
 	for _, c := range cases {
@@ -76,17 +118,28 @@ func TestAddPluginTrackFiles(t *testing.T) {
 		if c.who != nil {
 			ctx = webserver.ContextWith(ctx, *c.who)
 		}
-		sl := map[int64][]shows.EpisodeSlot{1: {{FileID: &fid}, {}}}
-		AddPluginTrackFiles(ctx, s.Read(), sl, func(string) []string { return c.granted })
-		f := sl[1][0].File
+		sl := map[int64][]shows.EpisodeSlot{1: {{FileID: &fid}, {}, {FileID: &linkID}, {FileID: &goneID}}}
+		AddPluginFiles(ctx, s.Read(), sl, folderOf(c.granted))
+		got := sl[1][0]
 		switch {
-		case c.want == "" && f != nil:
-			t.Errorf("%s: got a file %+v; want none", c.name, f)
-		case c.want != "" && (f == nil || f.RelativePath != c.want || f.Size != 1234):
-			t.Errorf("%s: got %+v; want %s, 1234", c.name, f, c.want)
+		case c.want == "" && (got.PluginFile != nil || got.File != nil):
+			t.Errorf("%s: got %+v %+v; want nothing", c.name, got.PluginFile, got.File)
+		case c.want != "" && (got.PluginFile == nil || got.PluginFile.Path != c.want || got.PluginFile.Folder != "MUSIC"):
+			t.Errorf("%s: plugin file %+v; want MUSIC %s", c.name, got.PluginFile, c.want)
+		case c.want != "" && (got.File == nil || got.File.Size != 1234 || got.File.RelativePath != "" || got.File.ID != fid):
+			t.Errorf("%s: file %+v; want id %d, size 1234, no Library path", c.name, got.File, fid)
 		}
-		if sl[1][1].File != nil {
+		if sl[1][1].File != nil || sl[1][1].PluginFile != nil {
 			t.Errorf("%s: an empty slot got a file", c.name)
 		}
+		if linked && sl[1][2].PluginFile != nil {
+			t.Errorf("%s: a link out of the folder counted: %+v", c.name, sl[1][2].PluginFile)
+		}
+		if sl[1][3].PluginFile != nil {
+			t.Errorf("%s: a file gone from disk counted", c.name)
+		}
+	}
+	if !linked {
+		t.Log("symlinks unavailable here; the link case was skipped")
 	}
 }

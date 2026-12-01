@@ -173,7 +173,10 @@ func buildHandlers(s services) *handlers {
 			}
 			return v, nil
 		},
-		KindDefaultsFor: a.kindDefaultsFor, TitleID: a.titleID, StateLabels: StateLabels, Trim: discover.TrimEpisodeSlots, LibraryError: library.WriteError})
+		KindDefaultsFor: a.kindDefaultsFor, TitleID: a.titleID, StateLabels: StateLabels, Trim: func(ctx context.Context, sl map[int64][]EpisodeSlot) {
+			discover.TrimEpisodeSlots(ctx, sl)
+			discover.AddPluginFiles(ctx, a.s.Store.Read(), sl, a.pluginFolderOf())
+		}, LibraryError: library.WriteError})
 	// newTrailers built the music handlers before the trailers and shows existed.
 	mh := a.mh()
 	mh.Trailers, mh.SlotOfTitle, mh.SeasonLabel = a.trailers, a.shows.SlotOfTitle, a.shows.SeasonLabel
