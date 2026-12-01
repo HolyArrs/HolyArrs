@@ -22,6 +22,7 @@ func (s *Service) event(ctx context.Context, e *domain.Event) {
 		log.Printf("asks: event %s: %v", e.Kind, err)
 		return
 	}
+	s.watchlistPush(ctx, e)
 	if s.Live == nil {
 		return
 	}

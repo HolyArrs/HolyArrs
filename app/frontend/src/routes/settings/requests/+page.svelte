@@ -35,6 +35,7 @@
 		show_anime_library_folder_id: 0,
 		plex_watchlists: false,
 		plex_watchlists_everyone: false,
+		plex_watchlist_add: false,
 		plex_friends: false,
 		owner_auto_approve: true,
 		streaming_region: '',
@@ -330,6 +331,10 @@
 			<label class="checkline">
 				<input id="plex-watchlists-everyone" type="checkbox" bind:checked={settings.plex_watchlists_everyone} disabled={!settings.plex_watchlists} />
 				<span><b>{t('settings.requests.plexEveryone')}</b><br /><span class="hint">{t('settings.requests.plexEveryoneHint')}</span></span>
+			</label>
+			<label class="checkline">
+				<input id="plex-watchlist-add" type="checkbox" bind:checked={settings.plex_watchlist_add} data-testid="plex-watchlist-add" />
+				<span><b>{t('settings.requests.plexAdd')}</b><br /><span class="hint">{t('settings.requests.plexAddHint')}</span></span>
 			</label>
 			<label class="checkline">
 				<input id="plex-friends" type="checkbox" bind:checked={settings.plex_friends} disabled={!settings.plex_watchlists} data-testid="plex-friends" />

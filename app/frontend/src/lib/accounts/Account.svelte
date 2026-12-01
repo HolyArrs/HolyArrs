@@ -117,11 +117,11 @@
 	// Plex watchlist: new entries are asked for as me, when the owner allows it.
 	let watch = $state<PlexWatchlist | null>(null);
 	let watchBusy = $state(false);
-	async function setWatch(kind: 'movies' | 'shows', on: boolean) {
+	async function setWatch(kind: 'movies' | 'shows' | 'add', on: boolean) {
 		if (!watch) return;
 		watchBusy = true;
 		try {
-			watch = await api.put<PlexWatchlist>('/my/plex-watchlist', { movies: watch.movies, shows: watch.shows, [kind]: on });
+			watch = await api.put<PlexWatchlist>('/my/plex-watchlist', { movies: watch.movies, shows: watch.shows, add: !!watch.add, [kind]: on });
 			toasts.push(on ? t('accounts.account.watchOn') : t('accounts.account.settingsSaved'), 'ok', on ? { body: t('accounts.account.everyFew') } : undefined);
 		} catch (err) {
 			toasts.push(t('accounts.account.saveFailed'), 'fail', { body: message(err) });
@@ -476,6 +476,17 @@
 				</label>
 			</div>
 		</div>
+		{#if watch.add_on}
+			<div class="srow">
+				<div class="txt"><span class="label">{t('accounts.account.watchAdd')}</span><span class="hint">{t('accounts.account.watchAddHint')}</span></div>
+				<div class="ctl">
+					<label class="switch">
+						<input type="checkbox" checked={!!watch.add} disabled={watchBusy || (!watch.can_read && !watch.add)} onchange={(e) => setWatch('add', e.currentTarget.checked)} data-testid="watchlist-add" />
+						<span class="sw" aria-hidden="true"></span><span class="sr-only">{t('accounts.account.watchAdd')}</span>
+					</label>
+				</div>
+			</div>
+		{/if}
 		{#if watch.movies || watch.shows}
 			<div class="srow">
 				<div class="txt">
