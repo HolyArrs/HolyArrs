@@ -2482,8 +2482,14 @@
 	"server.accounts.did-not-make-your-account-try": "{name} não criou sua conta; tente de novo daqui a pouco ou pergunte a quem enviou o link",
 	"server.accounts.that-name-is-taken-on-pick": "esse nome já está em uso em {name}; escolha outro",
 	"server.accounts.the-media-server-this-invite-makes": "o servidor de mídia em que este convite cria uma conta não está mais conectado; pergunte a quem enviou o link",
+	"server.downloads.could-not-move-the-replaced-download": "Não foi possível mover o download substituído para {cat} em {name}: {error}; o HolyArrs tentará de novo na próxima melhoria",
+	"server.downloads.moved-to-after-its-file-was": "Movido para {cat} depois que o arquivo foi substituído",
+	"server.music.words-are-for-movies-and-shows": "as palavras são para filmes e séries; um álbum é buscado por artista e álbum",
+	"server.downloads.could-not-set-the-source-s": "Não foi possível definir a meta de seed da fonte em {name}: {error}",
 	"server.accounts.pick-home-explore-popular-or-library": "escolha início, explorar, popular ou biblioteca",
 	"server.importer.the-downloaded-file-is-a-link": "o arquivo baixado é um link para um arquivo que não existe; confira se a unidade para a qual ele aponta está montada no HolyArrs e importe de novo",
 	"server.library.a-library-file-was-saved-to": "Um arquivo da Biblioteca foi salvo em um dispositivo",
-	"server.library.library-folder-of-files-are-gone-2": "Pasta da Biblioteca {label}: {gone} de {known} arquivos sumiram de uma vez; um disco ou compartilhamento não está montado? Nenhum arquivo foi marcado como faltando"
+	"server.library.library-folder-of-files-are-gone-2": "Pasta da Biblioteca {label}: {gone} de {known} arquivos sumiram de uma vez; um disco ou compartilhamento não está montado? Nenhum arquivo foi marcado como faltando",
+	"server.health.only-the-owner-may-change-the-2": "só o dono pode alterar o nível do log",
+	"server.library.emptied-from-in-the-holding-folder-2": "{k} esvaziado(s) de {day} na pasta de retenção de {folder}"
 }

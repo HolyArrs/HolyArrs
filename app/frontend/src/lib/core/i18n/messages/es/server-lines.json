@@ -2482,8 +2482,14 @@
 	"server.accounts.did-not-make-your-account-try": "{name} no creó tu cuenta; inténtalo de nuevo en un momento o pregunta a quien te envió el enlace",
 	"server.accounts.that-name-is-taken-on-pick": "ese nombre ya está en uso en {name}; elige otro",
 	"server.accounts.the-media-server-this-invite-makes": "el servidor multimedia en el que esta invitación crea una cuenta ya no está conectado; pregunta a quien te envió el enlace",
+	"server.downloads.could-not-move-the-replaced-download": "No se pudo mover la descarga reemplazada a {cat} en {name}: {error}; HolyArrs lo intentará de nuevo en la próxima mejora",
+	"server.downloads.moved-to-after-its-file-was": "Movido a {cat} después de reemplazar su archivo",
+	"server.music.words-are-for-movies-and-shows": "las palabras son para películas y series; un álbum se busca por artista y álbum",
+	"server.downloads.could-not-set-the-source-s": "No se pudo poner el objetivo de siembra de la fuente en {name}: {error}",
 	"server.accounts.pick-home-explore-popular-or-library": "elige inicio, explorar, popular o biblioteca",
 	"server.importer.the-downloaded-file-is-a-link": "el archivo descargado es un enlace a un archivo que no existe; comprueba que la unidad a la que apunta esté montada en HolyArrs y vuelve a importar",
 	"server.library.a-library-file-was-saved-to": "Un archivo de la Biblioteca se guardó en un dispositivo",
-	"server.library.library-folder-of-files-are-gone-2": "Carpeta de la Biblioteca {label}: {gone} de {known} archivos han desaparecido a la vez; ¿falta montar una unidad o recurso compartido? No se marcó ningún archivo como faltante"
+	"server.library.library-folder-of-files-are-gone-2": "Carpeta de la Biblioteca {label}: {gone} de {known} archivos han desaparecido a la vez; ¿falta montar una unidad o recurso compartido? No se marcó ningún archivo como faltante",
+	"server.health.only-the-owner-may-change-the-2": "solo el propietario puede cambiar el nivel del registro",
+	"server.library.emptied-from-in-the-holding-folder-2": "Vaciados {k} de {day} en la carpeta de espera de {folder}"
 }

@@ -2484,6 +2484,12 @@
 	"server.accounts.pick-home-explore-popular-or-library": "pick home, explore, popular or library",
 	"server.importer.the-downloaded-file-is-a-link": "the downloaded file is a link to a file that is not there; check that the drive it points to is mounted in HolyArrs, then import again",
 	"server.library.a-library-file-was-saved-to": "A Library file was saved to a device",
+	"server.downloads.could-not-move-the-replaced-download": "Could not move the replaced download to {cat} in {name}: {error}; HolyArrs tries again on the next upgrade",
+	"server.downloads.moved-to-after-its-file-was": "Moved to {cat} after its file was replaced",
+	"server.music.words-are-for-movies-and-shows": "words are for movies and shows; an album is searched by artist and album",
+	"server.downloads.could-not-set-the-source-s": "Could not set the Source's seed goal in {name}: {error}",
 	"server.accounts.this-issuer-is-on-your-local": "this issuer is on your local network; set HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true to allow it",
-	"server.library.library-folder-of-files-are-gone-2": "Library folder {label}: {gone} of {known} files are gone at once; is a drive or share not mounted? No file was marked missing"
+	"server.library.library-folder-of-files-are-gone-2": "Library folder {label}: {gone} of {known} files are gone at once; is a drive or share not mounted? No file was marked missing",
+	"server.health.only-the-owner-may-change-the-2": "only the owner may change the log level",
+	"server.library.emptied-from-in-the-holding-folder-2": "Emptied {k} from {day} in the holding folder of {folder}"
 }

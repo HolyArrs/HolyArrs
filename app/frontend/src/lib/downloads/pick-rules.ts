@@ -26,6 +26,9 @@ const musicTraits = ['cd_source', 'web_source', 'vinyl_source', 'log_cue', 'hire
 /** Traits that can only be in Never. */
 export const safetyTraits = ['sample', 'executable', 'password_protected', 'disc_image'];
 
+/** Never-only traits that start off, for people who ask for them. */
+export const optionalNever = ['packed'];
+
 /** Languages HolyArrs can tell apart in a Release name. */
 /** French dub versions Pick rules can ask for. */
 export const frenchVersions = ['VFF', 'VFQ', 'VFI', 'VF2'] as const;
@@ -169,7 +172,7 @@ export function traitsFor(kinds: string[], mine: OwnTrait[] = []): string[] {
 
 /** Traits Never may hold: the kind's own, yours and the safety ones. */
 export function neverChoices(kinds: string[], mine: OwnTrait[] = []): string[] {
-	return [...traitsFor(kinds, mine), ...safetyTraits];
+	return [...traitsFor(kinds, mine), ...safetyTraits, ...optionalNever];
 }
 
 /** Reads a trait's terms box: one term per line, blank lines dropped. */
@@ -456,7 +459,7 @@ function listProblem(values: string[], allowed: string[], what: string): string 
 	if (new Set(values).size !== values.length) return say('downloads.pr.err.traitOnce');
 	const bad = values.find((v) => !allowed.includes(v));
 	if (bad === undefined) return undefined;
-	if (safetyTraits.includes(bad)) return say('downloads.pr.err.cannotBe', { trait: traitLabel(bad), what });
+	if (safetyTraits.includes(bad) || optionalNever.includes(bad)) return say('downloads.pr.err.cannotBe', { trait: traitLabel(bad), what });
 	return isOwnTrait(bad) ? say('downloads.pr.err.ownRemoved') : say('downloads.pr.err.notTrait', { bad });
 }
 

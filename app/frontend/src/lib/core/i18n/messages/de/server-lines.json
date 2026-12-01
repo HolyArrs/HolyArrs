@@ -2482,8 +2482,14 @@
 	"server.accounts.did-not-make-your-account-try": "{name} hat dein Konto nicht angelegt; versuche es gleich noch einmal oder frag, wer dir den Link geschickt hat",
 	"server.accounts.that-name-is-taken-on-pick": "dieser Name ist auf {name} vergeben; wähle einen anderen",
 	"server.accounts.the-media-server-this-invite-makes": "der Medienserver, auf dem diese Einladung ein Konto anlegt, ist nicht mehr verbunden; frag, wer dir den Link geschickt hat",
+	"server.downloads.could-not-move-the-replaced-download": "Der ersetzte Download konnte in {name} nicht nach {cat} verschoben werden: {error}; HolyArrs versucht es beim nächsten Upgrade erneut",
+	"server.downloads.moved-to-after-its-file-was": "Nach {cat} verschoben, nachdem die Datei ersetzt wurde",
+	"server.music.words-are-for-movies-and-shows": "Wörter sind für Filme und Serien; ein Album wird nach Künstler und Album gesucht",
+	"server.downloads.could-not-set-the-source-s": "Das Seed-Ziel der Quelle konnte in {name} nicht gesetzt werden: {error}",
 	"server.accounts.pick-home-explore-popular-or-library": "wähle Start, Entdecken, Beliebt oder Bibliothek",
 	"server.importer.the-downloaded-file-is-a-link": "die heruntergeladene Datei ist ein Link auf eine Datei, die nicht existiert; prüfe, ob das Laufwerk, auf das er zeigt, in HolyArrs eingebunden ist, und importiere dann erneut",
 	"server.library.a-library-file-was-saved-to": "Eine Bibliotheksdatei wurde auf einem Gerät gespeichert",
-	"server.library.library-folder-of-files-are-gone-2": "Bibliotheksordner {label}: {gone} von {known} Dateien sind auf einmal weg; ist ein Laufwerk oder eine Freigabe nicht eingebunden? Keine Datei wurde als fehlend markiert"
+	"server.library.library-folder-of-files-are-gone-2": "Bibliotheksordner {label}: {gone} von {known} Dateien sind auf einmal weg; ist ein Laufwerk oder eine Freigabe nicht eingebunden? Keine Datei wurde als fehlend markiert",
+	"server.health.only-the-owner-may-change-the-2": "nur der Besitzer darf das Log-Level ändern",
+	"server.library.emptied-from-in-the-holding-folder-2": "{k} aus {day} im Ordner für Zurückgehaltenes von {folder} geleert"
 }

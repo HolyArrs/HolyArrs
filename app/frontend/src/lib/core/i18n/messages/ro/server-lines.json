@@ -2482,8 +2482,14 @@
 	"server.accounts.did-not-make-your-account-try": "{name} nu ți-a creat contul; încearcă din nou peste puțin timp sau întreabă pe cine ți-a trimis linkul",
 	"server.accounts.that-name-is-taken-on-pick": "numele acesta e deja folosit pe {name}; alege altul",
 	"server.accounts.the-media-server-this-invite-makes": "serverul media pe care această invitație creează un cont nu mai e conectat; întreabă pe cine ți-a trimis linkul",
+	"server.downloads.could-not-move-the-replaced-download": "Descărcarea înlocuită nu a putut fi mutată în {cat} în {name}: {error}; HolyArrs încearcă din nou la următoarea îmbunătățire",
+	"server.downloads.moved-to-after-its-file-was": "Mutat în {cat} după ce fișierul său a fost înlocuit",
+	"server.music.words-are-for-movies-and-shows": "cuvintele sunt pentru filme și seriale; un album se caută după artist și album",
+	"server.downloads.could-not-set-the-source-s": "Nu s-a putut seta obiectivul de seeding al sursei în {name}: {error}",
 	"server.accounts.pick-home-explore-popular-or-library": "alege acasă, explorează, populare sau biblioteca",
 	"server.importer.the-downloaded-file-is-a-link": "fișierul descărcat este un link către un fișier care nu există; verifică dacă unitatea spre care indică este montată în HolyArrs, apoi importă din nou",
 	"server.library.a-library-file-was-saved-to": "Un fișier din Bibliotecă a fost salvat pe un dispozitiv",
-	"server.library.library-folder-of-files-are-gone-2": "Dosarul Bibliotecii {label}: {gone} din {known} fișiere au dispărut dintr-odată; nu e montat un disc sau o partajare? Niciun fișier nu a fost marcat ca lipsă"
+	"server.library.library-folder-of-files-are-gone-2": "Dosarul Bibliotecii {label}: {gone} din {known} fișiere au dispărut dintr-odată; nu e montat un disc sau o partajare? Niciun fișier nu a fost marcat ca lipsă",
+	"server.health.only-the-owner-may-change-the-2": "doar proprietarul poate schimba nivelul jurnalului",
+	"server.library.emptied-from-in-the-holding-folder-2": "{k} golite din {day} în dosarul de păstrare al {folder}"
 }

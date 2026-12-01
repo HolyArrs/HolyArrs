@@ -1020,6 +1020,7 @@
 	"downloads.pr.traits.ddp_audio": "Dolby Digital Plus 音频",
 	"downloads.pr.traits.deluxe": "豪华版",
 	"downloads.pr.traits.disc_image": "完整光盘镜像",
+	"downloads.pr.traits.packed": "打包在压缩档中（RAR、ZIP、7z）",
 	"downloads.pr.traits.dts_audio": "DTS 音频",
 	"downloads.pr.traits.dubbed_only": "仅配音，没有原声",
 	"downloads.pr.traits.dv": "杜比视界",
