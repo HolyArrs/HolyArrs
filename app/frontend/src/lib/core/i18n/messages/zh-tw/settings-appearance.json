@@ -39,7 +39,7 @@
 	"settings.appearance.everyone": "對所有人生效",
 	"settings.appearance.everyoneDesc": "適用於此伺服器上的每個人",
 	"settings.appearance.autoplay": "自動播放預告片",
-	"settings.appearance.autoplayHint": "在「探索」中靜音播放。兒童模式、減弱動態效果或網速較慢時不會播放。",
+	"settings.appearance.autoplayHint": "在「探索」、作品頁面和媒體庫卡片中靜音開始播放。兒童模式、手機、減弱動態效果或網速較慢時不會播放。",
 	"settings.appearance.signinArt": "在登入頁顯示媒體庫圖片",
 	"settings.appearance.signinArtHint": "任何人都能看到，不做分級篩選",
 	"settings.appearance.rowTitles": "探索行標題",

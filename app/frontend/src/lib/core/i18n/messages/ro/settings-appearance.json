@@ -39,7 +39,7 @@
 	"settings.appearance.everyone": "Pentru toți",
 	"settings.appearance.everyoneDesc": "Se aplică fiecărei persoane de pe acest server",
 	"settings.appearance.autoplay": "Redă trailerele singure",
-	"settings.appearance.autoplayHint": "Fără sunet, pe Explorează. Niciodată pentru Copii, Reducerea mișcării sau conexiuni lente.",
+	"settings.appearance.autoplayHint": "Pornește fără sunet, pe Explorează, pe paginile titlurilor și pe cardurile bibliotecii. Niciodată pentru Copii, pe telefoane, Reducerea mișcării sau conexiuni lente.",
 	"settings.appearance.signinArt": "Arată imaginile Bibliotecii pe pagina de autentificare",
 	"settings.appearance.signinArtHint": "Oricine le poate vedea, fără filtru de evaluare",
 	"settings.appearance.rowTitles": "Titlurile rândurilor din Explorează",

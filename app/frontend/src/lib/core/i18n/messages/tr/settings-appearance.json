@@ -39,7 +39,7 @@
 	"settings.appearance.everyone": "Herkes için",
 	"settings.appearance.everyoneDesc": "Bu sunucudaki herkese uygulanır",
 	"settings.appearance.autoplay": "Fragmanları kendiliğinden oynat",
-	"settings.appearance.autoplayHint": "Keşfet'te sessiz. Çocuklar, Hareketi azalt ya da yavaş bağlantılarda asla.",
+	"settings.appearance.autoplayHint": "Keşfet'te, başlık sayfalarında ve kitaplık kartlarında sessiz başlar. Çocuklar, telefonlar, Hareketi azalt ya da yavaş bağlantılarda asla.",
 	"settings.appearance.signinArt": "Giriş sayfasında Kütüphane görsellerini göster",
 	"settings.appearance.signinArtHint": "Herkes görebilir, yaş filtresi yok",
 	"settings.appearance.rowTitles": "Keşfet satır başlıkları",

@@ -39,7 +39,7 @@
 	"settings.appearance.everyone": "Para sa lahat",
 	"settings.appearance.everyoneDesc": "Nalalapat sa bawat tao sa server na ito",
 	"settings.appearance.autoplay": "Kusang i-play ang mga trailer",
-	"settings.appearance.autoplayHint": "Naka-mute, sa Explore. Hindi kailanman para sa Kids, Reduce motion o mabagal na koneksyon.",
+	"settings.appearance.autoplayHint": "Nagsisimulang naka-mute, sa Explore, mga title page at library card. Hindi kailanman para sa Kids, sa phone, Reduce motion o mabagal na koneksyon.",
 	"settings.appearance.signinArt": "Ipakita ang sining ng Library sa pahina ng sign-in",
 	"settings.appearance.signinArtHint": "Makikita ito ng sinuman, walang rating filter",
 	"settings.appearance.rowTitles": "Mga pamagat ng row sa Explore",
