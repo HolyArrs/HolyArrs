@@ -130,5 +130,10 @@
 	"settings.users.couldntDelete": "Не можа да се изтрие",
 	"settings.users.confirmDeleteKeys": "Ключовете за Seerr, които е създал, спират да работят за всички, докато не се създаде нов.",
 	"settings.users.qualities": "Качества",
-	"settings.users.qualitiesHint": "Могат да избират само включените. Когато всички са включени, се предлагат и новите."
+	"settings.users.qualitiesHint": "Могат да избират само включените. Когато всички са включени, се предлагат и новите.",
+	"settings.users.folders": "Папки",
+	"settings.users.movieFolder": "Папка за филми",
+	"settings.users.showFolder": "Папка за сериали",
+	"settings.users.sameAsSettings": "Като в настройките за заявки",
+	"settings.users.foldersHint": "Къде се запазват одобрените заявки на този човек. Той никога не го вижда."
 }

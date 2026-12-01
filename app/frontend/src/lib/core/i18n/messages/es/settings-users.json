@@ -130,5 +130,10 @@
 	"settings.users.couldntDelete": "No se pudo eliminar",
 	"settings.users.confirmDeleteKeys": "Las claves de Seerr que haya creado dejan de funcionar para todos hasta que se cree una nueva.",
 	"settings.users.qualities": "Calidades",
-	"settings.users.qualitiesHint": "Solo pueden elegir las activadas. Con todas activadas, también se ofrecen las nuevas."
+	"settings.users.qualitiesHint": "Solo pueden elegir las activadas. Con todas activadas, también se ofrecen las nuevas.",
+	"settings.users.folders": "Carpetas",
+	"settings.users.movieFolder": "Carpeta de películas",
+	"settings.users.showFolder": "Carpeta de series",
+	"settings.users.sameAsSettings": "Igual que en los ajustes de solicitudes",
+	"settings.users.foldersHint": "Dónde se guardan las solicitudes aprobadas de esta persona. Nunca lo ve."
 }
