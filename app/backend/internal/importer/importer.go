@@ -713,6 +713,10 @@ type Importer struct {
 	// already cleared the Slot's active download.
 	OnDownloadRejected func(ctx context.Context, downloadID int64)
 	OnImported         func(ctx context.Context, downloadID int64)
+	// OnReplaced runs once an upgrade replaced a Library file: root is its
+	// Library folder and rel its path there before, so the torrent that gave
+	// it can move to its category for replaced torrents.
+	OnReplaced func(ctx context.Context, root, rel string)
 	// OnFilesGone runs when a finished download's files were all taken by
 	// another app before the import, so a rescan can link the copy that app
 	// placed in the Title's folder.

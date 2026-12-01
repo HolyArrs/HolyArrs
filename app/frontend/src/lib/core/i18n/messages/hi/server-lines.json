@@ -2477,5 +2477,7 @@
 	"server.library.files-of-linked-to-the-album": "{name}: {folder} की {linked} फ़ाइलें हाथ से एल्बम से जोड़ी गईं",
 	"server.accounts.did-not-make-your-account-try": "{name} ने आपका अकाउंट नहीं बनाया; थोड़ी देर में फिर कोशिश करें या लिंक भेजने वाले से पूछें",
 	"server.accounts.that-name-is-taken-on-pick": "यह नाम {name} पर पहले से लिया गया है; कोई दूसरा चुनें",
-	"server.accounts.the-media-server-this-invite-makes": "जिस मीडिया सर्वर पर यह इनवाइट अकाउंट बनाता है, वह अब जुड़ा नहीं है; लिंक भेजने वाले से पूछें"
+	"server.accounts.the-media-server-this-invite-makes": "जिस मीडिया सर्वर पर यह इनवाइट अकाउंट बनाता है, वह अब जुड़ा नहीं है; लिंक भेजने वाले से पूछें",
+	"server.downloads.could-not-move-the-replaced-download": "बदले गए डाउनलोड को {name} में {cat} में नहीं ले जाया जा सका: {error}; HolyArrs अगले अपग्रेड पर फिर कोशिश करेगा",
+	"server.downloads.moved-to-after-its-file-was": "फ़ाइल बदले जाने के बाद {cat} में ले जाया गया"
 }

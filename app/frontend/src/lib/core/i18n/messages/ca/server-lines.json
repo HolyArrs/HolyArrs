@@ -2477,5 +2477,7 @@
 	"server.library.files-of-linked-to-the-album": "{name}: {linked} fitxers de {folder} enllaçats a l'àlbum a mà",
 	"server.accounts.did-not-make-your-account-try": "{name} no ha creat el teu compte; torna-ho a provar d’aquí a una estona o pregunta a qui t’ha enviat l’enllaç",
 	"server.accounts.that-name-is-taken-on-pick": "aquest nom ja s’utilitza a {name}; tria’n un altre",
-	"server.accounts.the-media-server-this-invite-makes": "el servidor multimèdia on aquesta invitació crea un compte ja no està connectat; pregunta a qui t’ha enviat l’enllaç"
+	"server.accounts.the-media-server-this-invite-makes": "el servidor multimèdia on aquesta invitació crea un compte ja no està connectat; pregunta a qui t’ha enviat l’enllaç",
+	"server.downloads.could-not-move-the-replaced-download": "No s’ha pogut moure la baixada substituïda a {cat} a {name}: {error}; HolyArrs ho tornarà a provar a la propera millora",
+	"server.downloads.moved-to-after-its-file-was": "Mogut a {cat} després que se’n substituís el fitxer"
 }
