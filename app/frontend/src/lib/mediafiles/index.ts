@@ -97,7 +97,7 @@ export { linkedPeople } from './library-view.ts';
 export { shrink } from './library-view.ts';
 export { anchorOf, lander, listWaits, placeGate, placeTop, reading, untilSettled } from './library-view.ts';
 export { libraryBrief } from './owned.ts';
-export { libraryState } from './library-state.ts';
+export { libraryState, partlyKept } from './library-state.ts';
 export { libraryGrid, libraryTitles } from './owned.ts';
 export { listedName } from './releases.ts';
 export { loadChoices } from './library.ts';

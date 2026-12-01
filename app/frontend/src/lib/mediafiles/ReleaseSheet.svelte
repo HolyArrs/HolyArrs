@@ -65,6 +65,12 @@
 	const resolutions = $derived(resolutionsOf(releases));
 	const sources = $derived(sourcesOf(releases));
 	const languages = $derived(languagesOf(releases));
+	// A filter for a resolution, Source or language the list no longer has would hide every row with no chip left to clear it: drop it.
+	$effect(() => {
+		if (res && !resolutions.includes(res)) res = 0;
+		if (src && !sources.includes(src)) src = '';
+		if (lang && !languages.includes(lang)) lang = '';
+	});
 	const hidden = $derived(releases.length - releases.filter((r) => r.passed && r.state !== 'turned_down').length);
 
 	$effect(() => {
