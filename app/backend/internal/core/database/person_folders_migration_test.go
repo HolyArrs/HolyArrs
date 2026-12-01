@@ -6,7 +6,7 @@ import (
 	"testing"
 )
 
-// 0172 gives each person's ask settings a movie and a show folder. Every row
+// 0173 gives each person's ask settings a movie and a show folder. Every row
 // that was there keeps its values and starts with no folder (the Request
 // settings' folder, as before).
 func TestPersonFoldersMigration(t *testing.T) {
@@ -31,7 +31,7 @@ func TestPersonFoldersMigration(t *testing.T) {
 		t.Fatal(err)
 	}
 	_ = old.Close()
-	s, err := Open(dir, Options{MainMigrations: upTo(t, 172)})
+	s, err := Open(dir, Options{MainMigrations: upTo(t, 173)})
 	if err != nil {
 		t.Fatal(err)
 	}
