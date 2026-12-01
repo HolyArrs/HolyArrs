@@ -74,8 +74,8 @@
 
 	// What people can ask for: each line's name, whether it is shown and its place. Standard and 4K take their Pick rules from the settings above; a line the owner added has its own.
 	const lineKinds = $derived([
-		{ kind: 'movie', title: t('settings.requests.movieReq'), plain: settings.pick_rules_id, fourK: settings.four_k_pick_rules_id, rules: movieRules },
-		{ kind: 'show', title: t('settings.requests.showReq'), plain: settings.show_pick_rules_id, fourK: settings.show_four_k_pick_rules_id, rules: showRules }
+		{ kind: 'movie', title: t('settings.requests.movieReq'), plain: settings.pick_rules_id, fourK: settings.four_k_pick_rules_id, rules: movieRules, folders: movieFolders },
+		{ kind: 'show', title: t('settings.requests.showReq'), plain: settings.show_pick_rules_id, fourK: settings.show_four_k_pick_rules_id, rules: showRules, folders: showFolders }
 	] as const);
 	function lineHint(l: QualityLine, plain: number, fourK: number): string {
 		const id = l.id.startsWith('own-') ? l.pick_rules_id : l.extra ? fourK : plain;
@@ -313,7 +313,7 @@
 				{#each lineKinds as k (k.kind)}
 					<div class="q-group">
 						<h3 class="q-kind">{k.title}</h3>
-						<QualityLines bind:lines={settings.qualities[k.kind]} kind={k.kind} rules={k.rules} hint={(l) => lineHint(l, k.plain, k.fourK)} />
+						<QualityLines bind:lines={settings.qualities[k.kind]} kind={k.kind} rules={k.rules} folders={k.folders} hint={(l) => lineHint(l, k.plain, k.fourK)} />
 					</div>
 				{/each}
 				<label class="checkline">

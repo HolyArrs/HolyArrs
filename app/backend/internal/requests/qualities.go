@@ -21,8 +21,9 @@ import (
 //
 // The two built-in lines take their Pick rules and folder from the Request
 // settings (the plain ones, and the four 4K ones), so they never move. A line
-// the owner added (its id starts with "own-") carries its name and its own
-// pick_rules_id and asks for the title's main copy. Who may pick which line
+// the owner added (its id starts with "own-") carries its name, its own
+// pick_rules_id and optionally its own library_folder_id (else the request
+// folder), and asks for the title's main copy. Who may pick which line
 // is set per person (PersonQualities). The array order is the order people see, so
 // reordering is rewriting it. Asks keep the line id, so none of this moves
 // stored asks.
@@ -122,13 +123,18 @@ type storedLine struct {
 	Label       string `json:"label,omitempty"`
 	Hidden      bool   `json:"hidden,omitempty"`
 	PickRulesID int64  `json:"pick_rules_id,omitempty"`
+	// LibraryFolderID is a line the owner added's own folder (0: the request folder).
+	LibraryFolderID int64 `json:"library_folder_id,omitempty"`
 }
 
-// stored is what is stored of l: the Pick rules only for a line the owner added.
+// stored is what is stored of l: the Pick rules and folder only for a line the owner added.
 func stored(l QualityLine) storedLine {
 	s := storedLine{ID: l.ID, Name: strings.TrimSpace(l.Name), Label: strings.TrimSpace(l.Label), Hidden: l.Hidden}
 	if ownLine(l.ID) {
 		s.PickRulesID = l.PickRulesID
+		if l.LibraryFolderID > 0 {
+			s.LibraryFolderID = l.LibraryFolderID
+		}
 	}
 	return s
 }
@@ -155,6 +161,9 @@ func parseQualities(v string) QualityLists {
 			line := QualityLine{ID: l.ID, Name: strings.TrimSpace(l.Name), Label: strings.TrimSpace(l.Label), Hidden: l.Hidden}
 			if ownLine(l.ID) {
 				line.PickRulesID = l.PickRulesID
+				if l.LibraryFolderID > 0 {
+					line.LibraryFolderID = l.LibraryFolderID
+				}
 			}
 			out = append(out, line)
 		}
@@ -250,7 +259,10 @@ func qualityLines(ctx context.Context, db querier, set Settings, kind string) ([
 			if err := db.QueryRowContext(ctx, askedRulesSQL, l.PickRulesID).Scan(&n); err != nil {
 				return nil, err
 			}
-			l.LibraryFolderID, l.Extra, l.Ready = plainFolder, false, n > 0
+			if l.LibraryFolderID == 0 {
+				l.LibraryFolderID = plainFolder
+			}
+			l.Extra, l.Ready = false, n > 0
 		}
 		out = append(out, l)
 	}

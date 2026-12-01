@@ -32065,6 +32065,16 @@
       "post": {
         "description": "Queues a job that runs the cleanup on every SRT subtitle HolyArrs saved in the Library.",
         "operationId": "cleanAllSubtitles",
+        "parameters": [
+          {
+            "description": "true also cleans SRT subtitles another app left beside the videos, such as Bazarr's. The originals go to the holding folder.",
+            "in": "query",
+            "name": "found",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
         "responses": {
           "202": {
             "content": {
@@ -32441,6 +32451,14 @@
             "required": true,
             "schema": {
               "type": "integer"
+            }
+          },
+          {
+            "description": "true also cleans SRT subtitles another app left beside the videos, such as Bazarr's. The originals go to the holding folder.",
+            "in": "query",
+            "name": "found",
+            "schema": {
+              "type": "boolean"
             }
           }
         ],
@@ -35171,6 +35189,14 @@
             "required": true,
             "schema": {
               "type": "integer"
+            }
+          },
+          {
+            "description": "true also cleans SRT subtitles another app left beside the videos, such as Bazarr's. The originals go to the holding folder.",
+            "in": "query",
+            "name": "found",
+            "schema": {
+              "type": "boolean"
             }
           }
         ],

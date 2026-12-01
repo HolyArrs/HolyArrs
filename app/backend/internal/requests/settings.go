@@ -257,6 +257,25 @@ func SaveSettings(ctx context.Context, st *database.Store, s Settings, by domain
 	if err != nil {
 		return err
 	}
+	for kind, ls := range map[string][]QualityLine{"movie": q.Movie, "show": q.Show} {
+		for _, l := range ls {
+			if !ownLine(l.ID) || l.LibraryFolderID <= 0 {
+				continue
+			}
+			var lf mediafiles.LibraryFolder
+			if err := database.Get(ctx, db, "library_folders", l.LibraryFolderID, &lf); errors.Is(err, database.ErrNotFound) {
+				return library.ErrNoFolder
+			} else if err != nil {
+				return err
+			}
+			if lf.Kind != kind {
+				if kind == "show" {
+					return library.ErrNotShowFolder
+				}
+				return library.ErrNotMovieFolder
+			}
+		}
+	}
 	for _, l := range append(append([]QualityLine{}, q.Movie...), q.Show...) {
 		if !ownLine(l.ID) {
 			continue

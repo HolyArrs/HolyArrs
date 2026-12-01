@@ -351,6 +351,7 @@ func (s *Service) addForAsk(ctx context.Context, a domain.Ask, set Settings, opt
 	if err != nil {
 		return 0, false, err
 	}
+	lineFolder(ctx, db, a, set, &opt)
 	if mine, ok := s.personPlace(ctx, a, set); ok {
 		set = mine
 	} else if set, err = s.animePlace(ctx, a, set, opt, tid != 0); err != nil {
@@ -452,6 +453,24 @@ func (s *Service) isAnime(ctx context.Context, a domain.Ask) (bool, error) {
 		return false, err
 	}
 	return metadata.LooksAnime(m.Genres, nil, m.OriginalLanguage), nil
+}
+
+// lineFolder puts the Library folder of a line the owner added on opt, when
+// the line has one that is still there and still the right kind, and the
+// approver picked none. It goes before the anime folder, which stands in only
+// for the request folder.
+func lineFolder(ctx context.Context, db database.Querier, a domain.Ask, set Settings, opt *ApproveOptions) {
+	if opt.LibraryFolderID != 0 || !ownLine(a.Quality) {
+		return
+	}
+	l, ok := lineByID(set.Qualities.of(a.Kind), a.Quality)
+	if !ok || l.LibraryFolderID <= 0 {
+		return
+	}
+	var lf mediafiles.LibraryFolder
+	if database.Get(ctx, db, "library_folders", l.LibraryFolderID, &lf) == nil && lf.Kind == a.Kind {
+		opt.LibraryFolderID = lf.ID
+	}
 }
 
 // askedRules puts what the ask's line asked for on opt: the Pick rules it
