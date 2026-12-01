@@ -761,8 +761,7 @@ func (r *run) applyMusicPolicyTx(tx *sql.Tx, titleID int64, p *MusicPolicyPlan) 
 	return nil
 }
 
-// fourKOnlyKept says on a title's line that keepForFourK kept it up to
-// date for its 4K copy alone.
+// fourKOnlyKept marks a title kept up to date for its 4K copy alone.
 const fourKOnlyKept = "; Keep up to date on for its 4K copy only"
 
 // keepForFourK keeps a merged movie's 4K copy searchable when the 4K app
@@ -772,10 +771,9 @@ const fourKOnlyKept = "; Keep up to date on for its 4K copy only"
 // up to date, the title is kept up to date too, with its main copy
 // switched off, so the 4K copy can still be upgraded. Only a 4K Version
 // that came over and was saved kept up to date counts; otherwise the
-// title stays as the 1080p app had it. Running it again changes nothing.
-// The run that makes the title calls it, so undoing that run takes the
-// change back with the title. It returns what to add to the line, and
-// whether it kept the title up to date for its 4K copy alone.
+// title stays as the 1080p app had it. It is safe to run again, and undoing
+// the run that made the title takes it back. It returns what to add to the
+// line, and whether it kept the title up to date for its 4K copy alone.
 func (r *run) keepForFourK(id int64, t *TitlePlan, fk *FourKPlan, other string) (string, bool) {
 	if fk == nil || !fk.KeepUpToDate || other != "" {
 		return "", false

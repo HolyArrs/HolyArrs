@@ -8,7 +8,7 @@ import (
 )
 
 // A category opened from Browse uses the titles the warm-up already fetched,
-// so it needs no outside call (#713).
+// so it needs no outside call.
 func TestBrowseWarmItems(t *testing.T) {
 	h := &Handlers{}
 	scifi, ok := engine.CategoryByID("scifi")

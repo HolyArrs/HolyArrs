@@ -1632,6 +1632,7 @@
 	"server.accounts.too-many-tries-wait-a-few": "Demasiadas tentativas; aguarde alguns minutos e tente novamente",
 	"server.library.found-files-fit-no-track-they": "{name}: {unmatched} ficheiros encontrados não correspondem a nenhuma faixa; estão em Ficheiros sem correspondência",
 	"server.sources.that-is-jackett-s-main-address": "Esse é o endereço principal do Jackett, não o feed de um site. Ligue o Jackett em «Prowlarr ou Jackett» nesta página para trazer todos os seus sites, ou cole o endereço do feed Torznab de um site a partir do Jackett.",
+	"server.sources.that-address-is-a-website-s-own": "Esse endereço é a página própria de um site, não um feed, por isso o HolyArrs não o consegue ler. Um site como o 1337x não tem feed Torznab próprio: adicione-o no Prowlarr ou no Jackett e depois ligue essa aplicação aqui ou cole de lá o endereço do feed Torznab do site.",
 	"server.sources.that-is-prowlarr-s-main-address": "Esse é o endereço principal do Prowlarr, não o feed de um site. Ligue o Prowlarr em «Prowlarr ou Jackett» nesta página para trazer todos os seus sites, ou cole o endereço do feed Torznab de um site a partir do Prowlarr.",
 	"server.migrate.its-bot-token-line": "o token do bot dele",
 	"server.migrate.its-bot-token-and-chat": "o token do bot e a conversa dele",
@@ -2479,5 +2480,8 @@
 	"server.library.files-of-linked-to-the-album": "{name}: {linked} ficheiros de {folder} associados ao álbum à mão",
 	"server.accounts.did-not-make-your-account-try": "{name} não criou a sua conta; tente novamente daqui a pouco ou pergunte a quem enviou a ligação",
 	"server.accounts.that-name-is-taken-on-pick": "esse nome já está em uso em {name}; escolha outro",
-	"server.accounts.the-media-server-this-invite-makes": "o servidor multimédia em que este convite cria uma conta já não está ligado; pergunte a quem enviou a ligação"
+	"server.accounts.the-media-server-this-invite-makes": "o servidor multimédia em que este convite cria uma conta já não está ligado; pergunte a quem enviou a ligação",
+	"server.accounts.pick-home-explore-popular-or-library": "escolha início, explorar, popular ou biblioteca",
+	"server.importer.the-downloaded-file-is-a-link": "o ficheiro transferido é uma ligação para um ficheiro que não existe; verifique se a unidade para a qual aponta está montada no HolyArrs e importe de novo",
+	"server.library.a-library-file-was-saved-to": "Um ficheiro da Biblioteca foi guardado num dispositivo"
 }

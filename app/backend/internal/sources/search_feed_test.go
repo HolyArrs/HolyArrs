@@ -332,7 +332,7 @@ func TestHandle_PicksLimitPerSource(t *testing.T) {
 	}
 }
 
-// Two different torrents with one name stay apart; real repeats are still dropped (#715).
+// Two different torrents with one name stay apart; real repeats are still dropped.
 func TestDedupe_SameNameDifferentHash(t *testing.T) {
 	mk := func(src int64, title, guid, hash string) found {
 		return found{src: domain.Source{Meta: domain.Meta{ID: src}}, item: Item{Title: title, GUID: guid, InfoHash: hash}}

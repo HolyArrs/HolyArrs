@@ -12,7 +12,7 @@ import (
 )
 
 // A Downloader that stopped answering is read once, then left alone until its
-// rest is over: one failure, not one per tick (#807).
+// rest is over: one failure, not one per tick.
 func TestSyncLeavesARestingDownloaderAlone(t *testing.T) {
 	w, m := setup(t)
 	ctx := context.Background()
@@ -34,7 +34,7 @@ func TestSyncLeavesARestingDownloaderAlone(t *testing.T) {
 	}
 }
 
-// A Downloader that stays down is logged once, and once when it is back (#807).
+// A Downloader that stays down is logged once, and once when it is back.
 func TestDownLoggedOnceAndBackOnce(t *testing.T) {
 	w, m := setup(t)
 	ctx := context.Background()

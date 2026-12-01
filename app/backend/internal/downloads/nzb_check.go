@@ -58,7 +58,7 @@ func repairNZB(b []byte) ([]byte, bool) {
 	return out.Bytes(), true
 }
 
-// entityAt says whether b starts with the rest of an entity: "amp;", "#38;", "#x26;".
+// entityAt says whether b starts with the rest of an entity: "amp;", or "#" plus decimal or "x" plus hex digits and ";".
 var entityRest = regexp.MustCompile(`^(#[0-9]+|#x[0-9a-fA-F]+|[A-Za-z_][A-Za-z0-9_.-]*);`)
 
 func entityAt(b []byte) bool {

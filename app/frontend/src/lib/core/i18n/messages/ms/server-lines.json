@@ -1632,6 +1632,7 @@
 	"server.accounts.too-many-tries-wait-a-few": "Terlalu banyak cubaan; tunggu beberapa minit dan cuba lagi",
 	"server.library.found-files-fit-no-track-they": "{name}: {unmatched} fail yang ditemui tidak sepadan dengan mana-mana lagu; ia disenaraikan dalam Fail tidak sepadan",
 	"server.sources.that-is-jackett-s-main-address": "Itu alamat utama Jackett, bukan suapan satu laman. Sambungkan Jackett di bawah \"Prowlarr atau Jackett\" pada halaman ini untuk membawa semua lamannya, atau tampal alamat suapan Torznab satu laman daripada Jackett.",
+	"server.sources.that-address-is-a-website-s-own": "Alamat itu ialah halaman milik sesebuah laman web, bukan suapan, jadi HolyArrs tidak dapat membacanya. Laman seperti 1337x tiada suapan Torznab sendiri: tambahkannya dalam Prowlarr atau Jackett, kemudian sambungkan aplikasi itu di sini atau tampal alamat suapan Torznab laman itu daripadanya.",
 	"server.sources.that-is-prowlarr-s-main-address": "Itu alamat utama Prowlarr, bukan suapan satu laman. Sambungkan Prowlarr di bawah \"Prowlarr atau Jackett\" pada halaman ini untuk membawa semua lamannya, atau tampal alamat suapan Torznab satu laman daripada Prowlarr.",
 	"server.migrate.its-bot-token-line": "token botnya",
 	"server.migrate.its-bot-token-and-chat": "token bot dan sembangnya",
@@ -2479,5 +2480,8 @@
 	"server.library.files-of-linked-to-the-album": "{name}: {linked} fail daripada {folder} dipautkan kepada album secara manual",
 	"server.accounts.did-not-make-your-account-try": "{name} tidak mencipta akaun anda; cuba lagi sebentar lagi atau tanya penghantar pautan",
 	"server.accounts.that-name-is-taken-on-pick": "nama itu sudah digunakan di {name}; pilih yang lain",
-	"server.accounts.the-media-server-this-invite-makes": "pelayan media tempat jemputan ini mencipta akaun sudah tidak disambungkan; tanya penghantar pautan"
+	"server.accounts.the-media-server-this-invite-makes": "pelayan media tempat jemputan ini mencipta akaun sudah tidak disambungkan; tanya penghantar pautan",
+	"server.accounts.pick-home-explore-popular-or-library": "pilih laman utama, terokai, popular atau pustaka",
+	"server.importer.the-downloaded-file-is-a-link": "fail yang dimuat turun ialah pautan ke fail yang tiada; semak sama ada pemacu yang ditujunya dilekapkan dalam HolyArrs, kemudian import semula",
+	"server.library.a-library-file-was-saved-to": "Fail pustaka telah disimpan ke peranti"
 }

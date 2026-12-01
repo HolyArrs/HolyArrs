@@ -281,7 +281,7 @@ func (m *Manager) downloaderFailed(ctx context.Context, d domain.Downloader, cau
 			last = doctor.Line(found)
 		}
 	}
-	// One line when it goes down or the error changes, not one per check (#807).
+	// One line when it goes down or the error changes, not one per check.
 	if d.FailCount == 0 || d.State != state || d.LastError != last {
 		log.Printf("downloaders: %s (%d): %s", d.Name, d.ID, last)
 	}

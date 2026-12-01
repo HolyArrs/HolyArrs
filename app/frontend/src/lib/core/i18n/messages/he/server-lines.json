@@ -1632,6 +1632,7 @@
 	"server.accounts.too-many-tries-wait-a-few": "יותר מדי ניסיונות; המתינו כמה דקות ונסו שוב",
 	"server.library.found-files-fit-no-track-they": "{name}: {unmatched} קבצים שנמצאו לא מתאימים לאף רצועה; הם מופיעים בקבצים שלא הותאמו",
 	"server.sources.that-is-jackett-s-main-address": "זו הכתובת הראשית של Jackett, לא הפיד של אתר אחד. חברו את Jackett תחת \"Prowlarr או Jackett\" בדף הזה כדי להביא את כל האתרים שלו, או הדביקו את כתובת פיד ה-Torznab של אתר אחד מתוך Jackett.",
+	"server.sources.that-address-is-a-website-s-own": "הכתובת הזו היא הדף של אתר, לא פיד, ולכן HolyArrs לא יכול לקרוא אותה. לאתר כמו 1337x אין פיד Torznab משלו: הוסיפו אותו ב-Prowlarr או ב-Jackett, ואז חברו את האפליקציה הזו כאן או הדביקו ממנה את כתובת פיד ה-Torznab של האתר.",
 	"server.sources.that-is-prowlarr-s-main-address": "זו הכתובת הראשית של Prowlarr, לא הפיד של אתר אחד. חברו את Prowlarr תחת \"Prowlarr או Jackett\" בדף הזה כדי להביא את כל האתרים שלו, או הדביקו את כתובת פיד ה-Torznab של אתר אחד מתוך Prowlarr.",
 	"server.migrate.its-bot-token-line": "אסימון הבוט שלו",
 	"server.migrate.its-bot-token-and-chat": "אסימון הבוט והצ׳אט שלו",
@@ -2479,5 +2480,8 @@
 	"server.library.files-of-linked-to-the-album": "{name}: {linked} קבצים מ-{folder} קושרו לאלבום ידנית",
 	"server.accounts.did-not-make-your-account-try": "{name} לא יצר את החשבון שלך; נסה שוב בעוד רגע או שאל את מי ששלח את הקישור",
 	"server.accounts.that-name-is-taken-on-pick": "השם הזה תפוס ב־{name}; בחר שם אחר",
-	"server.accounts.the-media-server-this-invite-makes": "שרת המדיה שבו ההזמנה הזו יוצרת חשבון כבר לא מחובר; שאל את מי ששלח את הקישור"
+	"server.accounts.the-media-server-this-invite-makes": "שרת המדיה שבו ההזמנה הזו יוצרת חשבון כבר לא מחובר; שאל את מי ששלח את הקישור",
+	"server.accounts.pick-home-explore-popular-or-library": "בחרו בית, גילוי, פופולרי או ספרייה",
+	"server.importer.the-downloaded-file-is-a-link": "הקובץ שהורד הוא קישור לקובץ שלא קיים; בדקו שהכונן שאליו הוא מצביע מחובר ב-HolyArrs, ואז ייבאו שוב",
+	"server.library.a-library-file-was-saved-to": "קובץ מהספרייה נשמר במכשיר"
 }

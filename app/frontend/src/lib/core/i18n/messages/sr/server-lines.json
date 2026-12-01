@@ -1632,6 +1632,7 @@
 	"server.accounts.too-many-tries-wait-a-few": "Превише покушаја; сачекајте неколико минута и покушајте поново",
 	"server.library.found-files-fit-no-track-they": "{name}: pronađeni fajlovi bez pesme: {unmatched}; nalaze se u Nepovezanim fajlovima",
 	"server.sources.that-is-jackett-s-main-address": "То је главна адреса за Jackett, а не фид једног сајта. Повежите Jackett под „Prowlarr или Jackett” на овој страници да додате све његове сајтове или налепите Torznab адресу фида једног сајта из Jackett.",
+	"server.sources.that-address-is-a-website-s-own": "Та адреса је сопствена страница сајта, а не фид, па је HolyArrs не може прочитати. Сајт као што је 1337x нема сопствени Torznab фид: додајте га у Prowlarr или Jackett, па повежите ту апликацију овде или из ње налепите Torznab адресу фида сајта.",
 	"server.sources.that-is-prowlarr-s-main-address": "То је главна адреса за Prowlarr, а не фид једног сајта. Повежите Prowlarr под „Prowlarr или Jackett” на овој страници да додате све његове сајтове или налепите Torznab адресу фида једног сајта из Prowlarr.",
 	"server.migrate.its-bot-token-line": "његов токен бота",
 	"server.migrate.its-bot-token-and-chat": "његов токен бота и ћаскање",
@@ -2479,5 +2480,8 @@
 	"server.library.files-of-linked-to-the-album": "{name}: датотеке из {folder} ручно повезане са албумом: {linked}",
 	"server.accounts.did-not-make-your-account-try": "{name} није направио твој налог; покушај поново за тренутак или питај онога ко је послао везу",
 	"server.accounts.that-name-is-taken-on-pick": "то име је заузето на {name}; изабери друго",
-	"server.accounts.the-media-server-this-invite-makes": "медијски сервер на коме ова позивница прави налог више није повезан; питај онога ко је послао везу"
+	"server.accounts.the-media-server-this-invite-makes": "медијски сервер на коме ова позивница прави налог више није повезан; питај онога ко је послао везу",
+	"server.accounts.pick-home-explore-popular-or-library": "изаберите почетну, истраживање, популарно или библиотеку",
+	"server.importer.the-downloaded-file-is-a-link": "преузета датотека је веза до датотеке која не постоји; проверите да ли је диск на који показује монтиран у HolyArrs и увезите поново",
+	"server.library.a-library-file-was-saved-to": "Датотека из библиотеке сачувана је на уређају"
 }

@@ -1632,6 +1632,7 @@
 	"server.accounts.too-many-tries-wait-a-few": "尝试次数过多；请等几分钟后再试",
 	"server.library.found-files-fit-no-track-they": "{name}：找到的 {unmatched} 个文件对不上任何曲目，已列在“未匹配的文件”中",
 	"server.sources.that-is-jackett-s-main-address": "这是 Jackett 的主地址，不是单个站点的订阅源。在本页“Prowlarr 或 Jackett”中连接 Jackett 以导入其所有站点，或从 Jackett 粘贴单个站点的 Torznab 订阅地址。",
+	"server.sources.that-address-is-a-website-s-own": "该地址是网站自己的页面，不是订阅源，所以 HolyArrs 无法读取。像 1337x 这样的站点没有自己的 Torznab 订阅源：请在 Prowlarr 或 Jackett 中添加它，然后在这里连接该应用，或从中粘贴该站点的 Torznab 订阅地址。",
 	"server.sources.that-is-prowlarr-s-main-address": "这是 Prowlarr 的主地址，不是单个站点的订阅源。在本页“Prowlarr 或 Jackett”中连接 Prowlarr 以导入其所有站点，或从 Prowlarr 粘贴单个站点的 Torznab 订阅地址。",
 	"server.migrate.its-bot-token-line": "它的机器人令牌",
 	"server.migrate.its-bot-token-and-chat": "它的机器人令牌和聊天",
@@ -2479,5 +2480,8 @@
 	"server.library.files-of-linked-to-the-album": "{name}：已手动将 {folder} 中的 {linked} 个文件关联到专辑",
 	"server.accounts.did-not-make-your-account-try": "{name} 未能创建你的账号；请稍后重试，或询问发送链接的人",
 	"server.accounts.that-name-is-taken-on-pick": "该名称在 {name} 上已被使用；请换一个",
-	"server.accounts.the-media-server-this-invite-makes": "此邀请用于创建账号的媒体服务器已不再连接；请询问发送链接的人"
+	"server.accounts.the-media-server-this-invite-makes": "此邀请用于创建账号的媒体服务器已不再连接；请询问发送链接的人",
+	"server.accounts.pick-home-explore-popular-or-library": "选择主页、探索、热门或媒体库",
+	"server.importer.the-downloaded-file-is-a-link": "下载的文件是指向不存在文件的链接；请检查它指向的磁盘是否已挂载到 HolyArrs，然后重新导入",
+	"server.library.a-library-file-was-saved-to": "媒体库文件已保存到设备"
 }

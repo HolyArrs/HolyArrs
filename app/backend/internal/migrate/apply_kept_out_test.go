@@ -32,7 +32,7 @@ func (k *keptOut) Movie(ctx context.Context, id string) (metadata.Movie, error) 
 	return k.Static.Movie(ctx, id)
 }
 
-// #697: one movie the metadata server keeps out never holds back the ones
+// One movie the metadata server keeps out never holds back the ones
 // after it. The import brings in the rest first, then waits once for the
 // kept-out one, and the report keeps one line per title.
 func TestMoveKeptOutTitleDoesNotHoldTheRest(t *testing.T) {

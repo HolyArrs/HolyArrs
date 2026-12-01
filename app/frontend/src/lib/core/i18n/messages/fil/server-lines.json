@@ -1632,6 +1632,7 @@
 	"server.accounts.too-many-tries-wait-a-few": "Masyadong maraming subok; maghintay ng ilang minuto at subukan ulit",
 	"server.library.found-files-fit-no-track-they": "{name}: {unmatched} nahanap na file ang walang katugmang track; nakalista sila sa Mga file na walang katugma",
 	"server.sources.that-is-jackett-s-main-address": "Ito ang pangunahing address ng Jackett, hindi feed ng isang site. Ikonekta ang Jackett sa \"Prowlarr o Jackett\" sa page na ito para makuha ang lahat ng site nito, o i-paste ang Torznab feed address ng isang site mula sa Jackett.",
+	"server.sources.that-address-is-a-website-s-own": "Ang address na iyon ay sariling page ng isang website, hindi feed, kaya hindi ito mabasa ng HolyArrs. Ang site na tulad ng 1337x ay walang sariling Torznab feed: idagdag ito sa Prowlarr o Jackett, tapos ikonekta ang app na iyon dito o i-paste ang Torznab feed address ng site mula roon.",
 	"server.sources.that-is-prowlarr-s-main-address": "Ito ang pangunahing address ng Prowlarr, hindi feed ng isang site. Ikonekta ang Prowlarr sa \"Prowlarr o Jackett\" sa page na ito para makuha ang lahat ng site nito, o i-paste ang Torznab feed address ng isang site mula sa Prowlarr.",
 	"server.migrate.its-bot-token-line": "bot token nito",
 	"server.migrate.its-bot-token-and-chat": "bot token at chat nito",
@@ -2479,5 +2480,8 @@
 	"server.library.files-of-linked-to-the-album": "{name}: {linked} file ng {folder} na manu-manong na-link sa album",
 	"server.accounts.did-not-make-your-account-try": "Hindi ginawa ng {name} ang iyong account; subukang muli mamaya o tanungin ang nagpadala ng link",
 	"server.accounts.that-name-is-taken-on-pick": "may gumagamit na ng pangalang iyan sa {name}; pumili ng iba",
-	"server.accounts.the-media-server-this-invite-makes": "hindi na nakakonekta ang media server kung saan gumagawa ng account ang imbitasyong ito; tanungin ang nagpadala ng link"
+	"server.accounts.the-media-server-this-invite-makes": "hindi na nakakonekta ang media server kung saan gumagawa ng account ang imbitasyong ito; tanungin ang nagpadala ng link",
+	"server.accounts.pick-home-explore-popular-or-library": "piliin ang home, explore, popular o library",
+	"server.importer.the-downloaded-file-is-a-link": "ang na-download na file ay link sa file na wala roon; tingnan kung naka-mount sa HolyArrs ang drive na tinuturo nito, tapos mag-import ulit",
+	"server.library.a-library-file-was-saved-to": "May Library file na na-save sa isang device"
 }

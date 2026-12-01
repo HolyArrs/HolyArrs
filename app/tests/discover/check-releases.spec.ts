@@ -1,7 +1,7 @@
 import { expect, test, type Page, type Route } from '@playwright/test';
 import { owner, signIn } from '../helpers/helpers.ts';
 
-// Check releases on a movie not in the Library (#714): picking other Pick rules
+// Check releases on a movie not in the Library: picking other Pick rules
 // keeps the same window open, clears the old list, and the next check uses the
 // new rules. A list for the old rules that answers late is dropped. The check
 // calls are answered here, so no Source is needed.

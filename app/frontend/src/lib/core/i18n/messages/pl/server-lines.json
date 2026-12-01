@@ -1632,6 +1632,7 @@
 	"server.accounts.too-many-tries-wait-a-few": "Zbyt wiele prób; odczekaj kilka minut i spróbuj ponownie",
 	"server.library.found-files-fit-no-track-they": "{name}: znalezione pliki bez utworu: {unmatched}; są w sekcji Niedopasowane pliki",
 	"server.sources.that-is-jackett-s-main-address": "To główny adres Jackett, a nie kanał jednej strony. Połącz Jackett w sekcji „Prowlarr lub Jackett” na tej stronie, aby dodać wszystkie jego strony, albo wklej adres kanału Torznab jednej strony z Jackett.",
+	"server.sources.that-address-is-a-website-s-own": "Ten adres to własna strona witryny, a nie kanał, więc HolyArrs nie może go odczytać. Strona taka jak 1337x nie ma własnego kanału Torznab: dodaj ją w Prowlarr lub Jackett, a potem połącz tę aplikację tutaj albo wklej z niej adres kanału Torznab strony.",
 	"server.sources.that-is-prowlarr-s-main-address": "To główny adres Prowlarr, a nie kanał jednej strony. Połącz Prowlarr w sekcji „Prowlarr lub Jackett” na tej stronie, aby dodać wszystkie jego strony, albo wklej adres kanału Torznab jednej strony z Prowlarr.",
 	"server.migrate.its-bot-token-line": "jego token bota",
 	"server.migrate.its-bot-token-and-chat": "jego token bota i czat",
@@ -2479,5 +2480,8 @@
 	"server.library.files-of-linked-to-the-album": "{name}: pliki z {folder} połączone z albumem ręcznie: {linked}",
 	"server.accounts.did-not-make-your-account-try": "{name} nie utworzył Twojego konta; spróbuj ponownie za chwilę lub zapytaj osobę, która wysłała link",
 	"server.accounts.that-name-is-taken-on-pick": "ta nazwa jest zajęta na {name}; wybierz inną",
-	"server.accounts.the-media-server-this-invite-makes": "serwer multimediów, na którym to zaproszenie tworzy konto, nie jest już połączony; zapytaj osobę, która wysłała link"
+	"server.accounts.the-media-server-this-invite-makes": "serwer multimediów, na którym to zaproszenie tworzy konto, nie jest już połączony; zapytaj osobę, która wysłała link",
+	"server.accounts.pick-home-explore-popular-or-library": "wybierz stronę główną, odkrywanie, popularne lub bibliotekę",
+	"server.importer.the-downloaded-file-is-a-link": "pobrany plik jest odnośnikiem do pliku, którego nie ma; sprawdź, czy dysk, na który wskazuje, jest zamontowany w HolyArrs, i zaimportuj ponownie",
+	"server.library.a-library-file-was-saved-to": "Plik z biblioteki został zapisany na urządzeniu"
 }

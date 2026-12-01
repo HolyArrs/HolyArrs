@@ -1632,6 +1632,7 @@
 	"server.accounts.too-many-tries-wait-a-few": "For mange forsøk; vent noen minutter og prøv igjen",
 	"server.library.found-files-fit-no-track-they": "{name}: {unmatched} funne filer passer ikke til noe spor; de står under Filer uten treff",
 	"server.sources.that-is-jackett-s-main-address": "Det er hovedadressen til Jackett, ikke feeden til ett nettsted. Koble til Jackett under «Prowlarr eller Jackett» på denne siden for å hente alle nettstedene, eller lim inn Torznab-feedadressen til ett nettsted fra Jackett.",
+	"server.sources.that-address-is-a-website-s-own": "Den adressen er et nettsteds egen side, ikke en feed, så HolyArrs kan ikke lese den. Et nettsted som 1337x har ingen egen Torznab-feed: legg det til i Prowlarr eller Jackett, og koble deretter den appen hit eller lim inn nettstedets Torznab-feedadresse derfra.",
 	"server.sources.that-is-prowlarr-s-main-address": "Det er hovedadressen til Prowlarr, ikke feeden til ett nettsted. Koble til Prowlarr under «Prowlarr eller Jackett» på denne siden for å hente alle nettstedene, eller lim inn Torznab-feedadressen til ett nettsted fra Prowlarr.",
 	"server.migrate.its-bot-token-line": "bot-tokenet",
 	"server.migrate.its-bot-token-and-chat": "bot-tokenet og chatten",
@@ -2479,5 +2480,8 @@
 	"server.library.files-of-linked-to-the-album": "{name}: {linked} filer i {folder} koblet til albumet for hånd",
 	"server.accounts.did-not-make-your-account-try": "{name} opprettet ikke kontoen din; prøv igjen om litt, eller spør den som sendte lenken",
 	"server.accounts.that-name-is-taken-on-pick": "det navnet er tatt på {name}; velg et annet",
-	"server.accounts.the-media-server-this-invite-makes": "medieserveren denne invitasjonen oppretter en konto på er ikke tilkoblet lenger; spør den som sendte lenken"
+	"server.accounts.the-media-server-this-invite-makes": "medieserveren denne invitasjonen oppretter en konto på er ikke tilkoblet lenger; spør den som sendte lenken",
+	"server.accounts.pick-home-explore-popular-or-library": "velg hjem, utforsk, populært eller bibliotek",
+	"server.importer.the-downloaded-file-is-a-link": "den nedlastede filen er en lenke til en fil som ikke finnes; sjekk at stasjonen den peker til er montert i HolyArrs, og importer på nytt",
+	"server.library.a-library-file-was-saved-to": "En bibliotekfil ble lagret på en enhet"
 }

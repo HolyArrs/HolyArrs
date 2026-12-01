@@ -1632,6 +1632,7 @@
 	"server.accounts.too-many-tries-wait-a-few": "Prea multe încercări; așteaptă câteva minute și încearcă din nou",
 	"server.library.found-files-fit-no-track-they": "{name}: {unmatched} fișiere găsite nu se potrivesc cu nicio piesă; sunt în Fișiere nepotrivite",
 	"server.sources.that-is-jackett-s-main-address": "Aceasta este adresa principală a Jackett, nu fluxul unui site. Conectează Jackett la „Prowlarr sau Jackett” pe această pagină pentru a aduce toate site-urile lui sau lipește adresa fluxului Torznab al unui site din Jackett.",
+	"server.sources.that-address-is-a-website-s-own": "Adresa aceea este pagina proprie a unui site, nu un flux, deci HolyArrs nu o poate citi. Un site ca 1337x nu are flux Torznab propriu: adaugă-l în Prowlarr sau Jackett, apoi conectează acea aplicație aici sau lipește de acolo adresa fluxului Torznab al site-ului.",
 	"server.sources.that-is-prowlarr-s-main-address": "Aceasta este adresa principală a Prowlarr, nu fluxul unui site. Conectează Prowlarr la „Prowlarr sau Jackett” pe această pagină pentru a aduce toate site-urile lui sau lipește adresa fluxului Torznab al unui site din Prowlarr.",
 	"server.migrate.its-bot-token-line": "tokenul lui de bot",
 	"server.migrate.its-bot-token-and-chat": "tokenul lui de bot și chatul",
@@ -2479,5 +2480,8 @@
 	"server.library.files-of-linked-to-the-album": "{name}: {linked} fișiere din {folder} legate manual de album",
 	"server.accounts.did-not-make-your-account-try": "{name} nu ți-a creat contul; încearcă din nou peste puțin timp sau întreabă pe cine ți-a trimis linkul",
 	"server.accounts.that-name-is-taken-on-pick": "numele acesta e deja folosit pe {name}; alege altul",
-	"server.accounts.the-media-server-this-invite-makes": "serverul media pe care această invitație creează un cont nu mai e conectat; întreabă pe cine ți-a trimis linkul"
+	"server.accounts.the-media-server-this-invite-makes": "serverul media pe care această invitație creează un cont nu mai e conectat; întreabă pe cine ți-a trimis linkul",
+	"server.accounts.pick-home-explore-popular-or-library": "alege acasă, explorează, populare sau biblioteca",
+	"server.importer.the-downloaded-file-is-a-link": "fișierul descărcat este un link către un fișier care nu există; verifică dacă unitatea spre care indică este montată în HolyArrs, apoi importă din nou",
+	"server.library.a-library-file-was-saved-to": "Un fișier din Bibliotecă a fost salvat pe un dispozitiv"
 }

@@ -1632,6 +1632,7 @@
 	"server.accounts.too-many-tries-wait-a-few": "محاولات كثيرة جداً؛ انتظر بضع دقائق ثم حاول مرة أخرى",
 	"server.library.found-files-fit-no-track-they": "{name}: {unmatched} من الملفات الموجودة لا تطابق أي مقطع؛ تجدها في الملفات غير المطابقة",
 	"server.sources.that-is-jackett-s-main-address": "هذا هو العنوان الرئيسي لـ Jackett، وليس خلاصة موقع واحد. اربط Jackett من قسم «Prowlarr أو Jackett» في هذه الصفحة لجلب كل مواقعه، أو الصق عنوان خلاصة Torznab لموقع واحد من Jackett.",
+	"server.sources.that-address-is-a-website-s-own": "هذا العنوان صفحة خاصة بموقع وليس خلاصة، لذا لا يستطيع HolyArrs قراءته. موقع مثل 1337x ليس له خلاصة Torznab خاصة به: أضفه في Prowlarr أو Jackett، ثم اربط ذلك التطبيق هنا أو الصق عنوان خلاصة Torznab للموقع منه.",
 	"server.sources.that-is-prowlarr-s-main-address": "هذا هو العنوان الرئيسي لـ Prowlarr، وليس خلاصة موقع واحد. اربط Prowlarr من قسم «Prowlarr أو Jackett» في هذه الصفحة لجلب كل مواقعه، أو الصق عنوان خلاصة Torznab لموقع واحد من Prowlarr.",
 	"server.migrate.its-bot-token-line": "رمز البوت الخاص به",
 	"server.migrate.its-bot-token-and-chat": "رمز البوت الخاص به ومحادثته",
@@ -2479,5 +2480,8 @@
 	"server.library.files-of-linked-to-the-album": "{name}: رُبط {linked} من ملفات {folder} بالألبوم يدويًا",
 	"server.accounts.did-not-make-your-account-try": "لم ينشئ {name} حسابك؛ حاول مرة أخرى بعد قليل أو اسأل من أرسل الرابط",
 	"server.accounts.that-name-is-taken-on-pick": "هذا الاسم مستخدم على {name}؛ اختر اسمًا آخر",
-	"server.accounts.the-media-server-this-invite-makes": "خادم الوسائط الذي تنشئ عليه هذه الدعوة حسابًا لم يعد متصلًا؛ اسأل من أرسل الرابط"
+	"server.accounts.the-media-server-this-invite-makes": "خادم الوسائط الذي تنشئ عليه هذه الدعوة حسابًا لم يعد متصلًا؛ اسأل من أرسل الرابط",
+	"server.accounts.pick-home-explore-popular-or-library": "اختر الرئيسية أو استكشف أو الشائع أو المكتبة",
+	"server.importer.the-downloaded-file-is-a-link": "الملف الذي تم تنزيله رابط إلى ملف غير موجود؛ تأكد من أن القرص الذي يشير إليه مثبّت في HolyArrs، ثم استورد مرة أخرى",
+	"server.library.a-library-file-was-saved-to": "تم حفظ ملف من المكتبة على جهاز"
 }

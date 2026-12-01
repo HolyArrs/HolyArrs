@@ -1632,6 +1632,7 @@
 	"server.accounts.too-many-tries-wait-a-few": "Trop de tentatives ; attendez quelques minutes et réessayez",
 	"server.library.found-files-fit-no-track-they": "{name} : {unmatched} fichiers trouvés ne correspondent à aucun morceau ; ils sont listés dans Fichiers non associés",
 	"server.sources.that-is-jackett-s-main-address": "C’est l’adresse principale de Jackett, pas le flux d’un site. Connectez Jackett dans « Prowlarr ou Jackett » sur cette page pour ajouter tous ses sites, ou collez l’adresse du flux Torznab d’un site depuis Jackett.",
+	"server.sources.that-address-is-a-website-s-own": "Cette adresse est la page propre d’un site web, pas un flux, donc HolyArrs ne peut pas la lire. Un site comme 1337x n’a pas de flux Torznab à lui : ajoutez-le dans Prowlarr ou Jackett, puis connectez cette appli ici ou collez-en l’adresse du flux Torznab du site.",
 	"server.sources.that-is-prowlarr-s-main-address": "C’est l’adresse principale de Prowlarr, pas le flux d’un site. Connectez Prowlarr dans « Prowlarr ou Jackett » sur cette page pour ajouter tous ses sites, ou collez l’adresse du flux Torznab d’un site depuis Prowlarr.",
 	"server.migrate.its-bot-token-line": "son jeton de bot",
 	"server.migrate.its-bot-token-and-chat": "son jeton de bot et sa discussion",
@@ -2479,5 +2480,8 @@
 	"server.library.files-of-linked-to-the-album": "{name} : {linked} fichiers de {folder} liés à l'album à la main",
 	"server.accounts.did-not-make-your-account-try": "{name} n’a pas créé votre compte ; réessayez dans un instant ou demandez à la personne qui a envoyé le lien",
 	"server.accounts.that-name-is-taken-on-pick": "ce nom est déjà pris sur {name} ; choisissez-en un autre",
-	"server.accounts.the-media-server-this-invite-makes": "le serveur multimédia sur lequel cette invitation crée un compte n’est plus connecté ; demandez à la personne qui a envoyé le lien"
+	"server.accounts.the-media-server-this-invite-makes": "le serveur multimédia sur lequel cette invitation crée un compte n’est plus connecté ; demandez à la personne qui a envoyé le lien",
+	"server.accounts.pick-home-explore-popular-or-library": "choisissez accueil, explorer, populaire ou bibliothèque",
+	"server.importer.the-downloaded-file-is-a-link": "le fichier téléchargé est un lien vers un fichier qui n’existe pas ; vérifiez que le disque vers lequel il pointe est monté dans HolyArrs, puis importez à nouveau",
+	"server.library.a-library-file-was-saved-to": "Un fichier de la bibliothèque a été enregistré sur un appareil"
 }

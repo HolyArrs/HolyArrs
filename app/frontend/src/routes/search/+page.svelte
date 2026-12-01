@@ -415,7 +415,6 @@
 	let askArtist: ReturnType<typeof AskArtistDialog> | undefined = $state();
 	/** The + on a movie or show card asks or adds as on Explore. */
 	let flow: ReturnType<typeof QuickAsk> | undefined = $state();
-
 </script>
 
 <svelte:head><title>{searched ? t('discover.search.searchTitle', { searched }) : t('discover.search.search')} · HolyArrs</title></svelte:head>
@@ -732,10 +731,8 @@
 		{/if}
 	</div>
 </section>
-
 {#if revealing}<MosaicReveal ondone={() => (revealing = false)} />{/if}
 {#if entry.covering}<MosaicReveal exit ondone={entry.left} />{/if}
-
 <AddArtistDialog bind:this={addArtist} folders={artists.folders} rules={artists.rules} defaults={artists.musicDefaults} onadded={artists.artistAdded} />
 <AskArtistDialog bind:this={askArtist} onasked={artists.artistAsked} onrefused={artists.artistRefused} />
 <QuickAsk bind:this={flow} />

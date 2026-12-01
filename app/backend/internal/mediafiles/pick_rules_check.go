@@ -43,7 +43,7 @@ var (
 		"h264", "dts_audio", "truehd_audio", "dv_no_fallback", "sdr_4k")
 	musicTraits       = traitSet("cd_source", "web_source", "vinyl_source", "log_cue", "hires", "mp3", "aac", "opus", "vorbis", "flac", "alac", "single_image", "lossy_transcode", "deluxe")
 	checkSafetyTraits = traitSet("sample", "executable", "password_protected", "disc_image")
-	pickLangs         = langSet() // every language the reader names (#760)
+	pickLangs         = langSet() // every language the reader names
 )
 
 // PickLanguages lists every language Pick rules can want, sorted: wanting

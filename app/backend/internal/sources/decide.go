@@ -97,7 +97,7 @@ func (c slotCtx) ref() mediafiles.TitleRef {
 func dedupe(all []found) []found { return dedupeEach(all, nil) }
 
 // dedupeEach is dedupe that tells dropped about each repeat it leaves out.
-// Different torrents can share a name (#715), so a name alone never merges two results that each carry a hash
+// Different torrents can share a name, so a name alone never merges two results that each carry a hash
 // or two items of one Source. Results with a hash are judged first, so the order of results never hides one.
 func dedupeEach(all []found, dropped func(found)) []found {
 	seen := map[string]bool{}

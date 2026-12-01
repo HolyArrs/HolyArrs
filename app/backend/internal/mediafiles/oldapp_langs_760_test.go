@@ -9,7 +9,7 @@ import (
 )
 
 // Every Sonarr and Radarr language imports as a language Pick rules accept
-// (#760), so none falls back to "any language" and the arr API can name it.
+// so none falls back to "any language" and the arr API can name it.
 func TestOldAppLanguagesAllWantable760(t *testing.T) {
 	for side, names := range subtitles.OldAppLanguages {
 		for id, n := range names {
