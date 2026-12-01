@@ -339,6 +339,8 @@
   "POST /api/v1/titles/{id}/subtitles/clean": "library.change",
   "POST /api/v1/titles/{id}/versions": "library.change",
   "POST /api/v1/titles/{id}/versions/{vid}/adopt": "library.change",
+  "POST /api/v1/titles/{id}/versions/{vid}/relink": "library.change",
+  "GET /api/v1/titles/{id}/versions/{vid}/relink": "library.read",
   "PUT /api/v1/albums/{id}": "library.music.change",
   "PUT /api/v1/ask-limits/{id}": "requests.limits.change",
   "PUT /api/v1/downloads/{id}/edition": "downloads.change",

@@ -629,6 +629,8 @@ POST /api/v1/titles/{id}/seasons/{number}/pack-next add
 POST /api/v1/titles/{id}/subtitles/clean delete
 POST /api/v1/titles/{id}/versions add
 POST /api/v1/titles/{id}/versions/{vid}/adopt add
+POST /api/v1/titles/{id}/versions/{vid}/relink add
+GET /api/v1/titles/{id}/versions/{vid}/relink see
 POST /api/v1/users/invites admin
 POST /api/v1/users/new-people/apply admin
 POST /api/v1/users/{id}/password admin
