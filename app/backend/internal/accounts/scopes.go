@@ -392,6 +392,7 @@ var RoutePerms = map[string]webserver.Perm{
 	"POST /api/v1/holding/clean":                  webserver.PermManageLibrary,
 	"GET /api/v1/holding":                         webserver.PermManageLibrary,
 	"POST /api/v1/holding/restore":                webserver.PermManageLibrary,
+	"POST /api/v1/holding/delete":                 webserver.NeedOwner, // cannot be undone
 	"POST /api/v1/library-folders/{id}/scan":      webserver.PermManageLibrary,
 	"POST /api/v1/library-folders/{id}/adopt":     webserver.PermManageLibrary,
 	"GET /api/v1/library-folders/{id}/tidy":       webserver.PermManageLibrary,

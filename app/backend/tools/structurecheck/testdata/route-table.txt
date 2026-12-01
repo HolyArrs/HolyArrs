@@ -308,6 +308,7 @@ GET /api/v1/titles/{id}/rename auth=manage_library scope=read assurance=false pa
 GET /api/v1/titles/{id}/search-outcome auth=signed_in scope=read assurance=false part=title
 GET /api/v1/titles/{id}/seasons auth=signed_in scope=read assurance=false part=shows
 GET /api/v1/titles/{id}/subtitles auth=manage_library scope=read assurance=false part=subtitles
+GET /api/v1/titles/{id}/versions/{vid}/relink auth=manage_library scope=read assurance=false part=title
 GET /api/v1/trailer/batch auth=signed_in scope=read assurance=false part=media
 GET /api/v1/trailer/stream/{id}/manifest.m3u8 auth=signed_in scope=read assurance=false part=media
 GET /api/v1/trailer/stream/{id}/seg/{n} auth=signed_in scope=read assurance=false part=media
@@ -505,6 +506,7 @@ POST /api/v1/files/{id}/subtitles/translate auth=manage_library scope=write assu
 POST /api/v1/health/checks/run auth=manage_library scope=write assurance=false part=core
 POST /api/v1/hidden auth=users scope=admin assurance=false part=media
 POST /api/v1/holding/clean auth=manage_library scope=write assurance=false part=media
+POST /api/v1/holding/delete auth=owner scope=admin assurance=false part=media
 POST /api/v1/holding/restore auth=manage_library scope=write assurance=false part=media
 POST /api/v1/languages/{code} auth=signed_in scope=write assurance=false part=core
 POST /api/v1/library-folders auth=settings scope=write assurance=false part=core
@@ -632,7 +634,6 @@ POST /api/v1/titles/{id}/subtitles/clean auth=manage_library scope=write assuran
 POST /api/v1/titles/{id}/versions auth=manage_library scope=write assurance=false part=title
 POST /api/v1/titles/{id}/versions/{vid}/adopt auth=manage_library scope=write assurance=false part=title
 POST /api/v1/titles/{id}/versions/{vid}/relink auth=manage_library scope=write assurance=false part=title
-GET /api/v1/titles/{id}/versions/{vid}/relink auth=manage_library scope=read assurance=false part=title
 POST /api/v1/users/invites auth=users scope=admin assurance=true part=core
 POST /api/v1/users/new-people/apply auth=owner scope=admin assurance=true part=core
 POST /api/v1/users/{id}/password auth=users scope=admin assurance=true part=core
