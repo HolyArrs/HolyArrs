@@ -583,6 +583,7 @@ var routeOwners = map[string]Owner{
 	"POST /api/v1/holding/clean":                  Media,
 	"GET /api/v1/holding":                         Media,
 	"POST /api/v1/holding/restore":                Media,
+	"POST /api/v1/holding/delete":                 Media,
 	"POST /api/v1/library-folders/{id}/scan":      Media,
 	"POST /api/v1/library-folders/{id}/adopt":     Media,
 	"GET /api/v1/library-folders/{id}/tidy":       Media,

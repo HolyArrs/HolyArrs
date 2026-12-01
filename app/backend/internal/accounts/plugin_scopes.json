@@ -271,6 +271,7 @@
   "POST /api/v1/health/checks/run": "system.health.change",
   "POST /api/v1/hidden": "library.hidden.change",
   "POST /api/v1/holding/clean": "files.delete",
+  "POST /api/v1/holding/delete": "files.delete",
   "POST /api/v1/holding/restore": "files.holding.change",
   "POST /api/v1/languages/{code}": "system.languages.change",
   "POST /api/v1/library/copies/search": "library.change",
