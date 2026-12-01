@@ -588,6 +588,7 @@ POST /api/v1/search/missing auth=manage_library scope=write assurance=false part
 POST /api/v1/settings/asks/streaming-cleanup auth=settings scope=write assurance=false part=wishlist
 POST /api/v1/settings/import-secrets auth=owner scope=admin assurance=false part=core
 POST /api/v1/settings/metadata/test auth=settings scope=write assurance=false part=core
+POST /api/v1/settings/music/apply auth=settings scope=write assurance=false part=music
 POST /api/v1/settings/naming/example auth=manage_library scope=write assurance=false part=media
 POST /api/v1/settings/old-app-api/keys/{side} auth=settings scope=admin assurance=true part=core
 POST /api/v1/settings/plex-labels/run auth=owner scope=admin assurance=false part=media

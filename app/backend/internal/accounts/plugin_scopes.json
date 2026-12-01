@@ -625,6 +625,7 @@
   "POST /api/v1/settings/asks/streaming-cleanup",
   "POST /api/v1/settings/import-secrets",
   "POST /api/v1/settings/metadata/test",
+  "POST /api/v1/settings/music/apply",
   "POST /api/v1/settings/naming/example",
   "POST /api/v1/settings/old-app-api/keys/{side}",
   "POST /api/v1/settings/plex-labels/run",

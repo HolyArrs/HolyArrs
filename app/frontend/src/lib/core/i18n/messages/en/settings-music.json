@@ -20,5 +20,11 @@
 	"settings.music.mbAddress": "MusicBrainz address",
 	"settings.music.optional": "(optional)",
 	"settings.music.mbHint": "Empty uses musicbrainz.org; mirrors work",
-	"settings.music.cache": "Cache answers for (hours)"
+	"settings.music.cache": "Cache answers for (hours)",
+	"settings.music.existing": "Artists already in the Library",
+	"settings.music.existingDesc": "Give them the settings above. Albums you picked by hand keep their monitoring and Pressing.",
+	"settings.music.existingMonitor": "Also want the albums the new kinds bring in",
+	"settings.music.existingApply": "Apply to existing artists",
+	"settings.music.existingSave": "Save the settings first.",
+	"settings.music.applied": "Applied to {n} artists; they refresh in the background"
 }

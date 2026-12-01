@@ -33,6 +33,7 @@ func (h LibraryHandlers) Routes(m *http.ServeMux) {
 	m.HandleFunc("PUT /api/v1/albums/{id}", h.SetAlbum)
 	m.HandleFunc("GET /api/v1/settings/music", h.GetSettings)
 	m.HandleFunc("PUT /api/v1/settings/music", h.PutSettings)
+	m.HandleFunc("POST /api/v1/settings/music/apply", h.ApplySettings)
 }
 
 // Error answers music refusals with a status and a reason; anything else
@@ -254,4 +255,21 @@ func (h LibraryHandlers) PutSettings(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	webserver.WriteJSON(w, http.StatusOK, d)
+}
+
+// ApplySettings answers POST /api/v1/settings/music/apply: the saved music
+// defaults go to every artist already in the Library.
+func (h LibraryHandlers) ApplySettings(w http.ResponseWriter, r *http.Request) {
+	body := struct {
+		Monitor *bool `json:"monitor"`
+	}{}
+	if !webserver.Decode(w, r, &body, "send {\"monitor\": true} to want the albums the new kinds bring in, false to only include them") {
+		return
+	}
+	n, err := h.Library.ApplyMusicDefaults(r.Context(), body.Monitor == nil || *body.Monitor, h.Actor(r))
+	if err != nil {
+		h.fail(w, err)
+		return
+	}
+	webserver.WriteJSON(w, http.StatusOK, map[string]int{"artists": n})
 }

@@ -29185,6 +29185,52 @@
         "x-holyarrs-scope": "write"
       }
     },
+    "/api/v1/settings/music/apply": {
+      "post": {
+        "description": "Gives every artist already in the Library the music defaults: new albums, album kinds, extra kinds and Pressing statuses. Albums an artist already includes keep their monitoring and chosen Pressing. With monitor false the albums the new kinds bring in are included but not wanted.",
+        "operationId": "applyMusicSettings",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "monitor": {
+                    "description": "Want the albums the new kinds bring in (default true).",
+                    "type": "boolean"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "artists": {
+                      "description": "How many artists were changed.",
+                      "type": "integer"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Applied; each artist refreshes in the background."
+          }
+        },
+        "summary": "Apply the music settings to the artists in the Library",
+        "tags": [
+          "Settings"
+        ],
+        "x-holyarrs-part": "music",
+        "x-holyarrs-permission": "settings",
+        "x-holyarrs-scope": "write"
+      }
+    },
     "/api/v1/settings/naming": {
       "get": {
         "description": "Patterns, colon and character rules, the words a pattern may use and an example name.",

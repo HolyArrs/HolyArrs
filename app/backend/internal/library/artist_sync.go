@@ -78,7 +78,7 @@ func syncAlbumsTx(ctx context.Context, tx *sql.Tx, t mediafiles.Title, a metadat
 				continue
 			}
 			if included != p.Included {
-				p.KeepUpToDate = included && newAlbumKeep(t, date)
+				p.KeepUpToDate = included && newAlbumKeep(t, date) && ctx.Value(unmonitoredKey{}) == nil
 				if _, err := tx.Exec("UPDATE items SET keep_up_to_date = ? WHERE part_id = ? AND kind = 'track'", p.KeepUpToDate, p.ID); err != nil {
 					return out, err
 				}

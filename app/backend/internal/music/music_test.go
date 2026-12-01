@@ -346,6 +346,73 @@ func TestMusicSettingsAPI(t *testing.T) {
 	}
 }
 
+// route: POST /api/v1/settings/music/apply
+// TestApplyMusicSettings: widened defaults reach artists already added; albums
+// picked by hand keep their monitoring, and monitor false includes the albums
+// the new kinds bring in without wanting them.
+func TestApplyMusicSettings(t *testing.T) {
+	t.Parallel()
+	srv, _, lib, _ := musicSetup(t)
+	u := srv.URL + "/api/v1"
+	ctx := context.Background()
+	var added struct {
+		Title struct {
+			ID int64 `json:"id"`
+		} `json:"title"`
+	}
+	_ = json.Unmarshal(do(t, "POST", u+"/artists", `{"id":"mbid:`+apiArtist+`"}`, 201), &added)
+	id := added.Title.ID
+	if _, err := lib.RefreshArtist(ctx, id, domain.System, nil); err != nil {
+		t.Fatal(err)
+	}
+	var albums struct {
+		Albums []library.AlbumSummary `json:"albums"`
+	}
+	find := func(mbid string) library.AlbumSummary {
+		_ = json.Unmarshal(do(t, "GET", fmt.Sprintf("%s/titles/%d/albums", u, id), "", 200), &albums)
+		for _, a := range albums.Albums {
+			if a.MBID == mbid {
+				return a
+			}
+		}
+		t.Fatalf("album %s missing", mbid)
+		return library.AlbumSummary{}
+	}
+	if find(apiLive).Included {
+		t.Fatal("the live album is included before the defaults change")
+	}
+	// An album picked by hand: monitoring off stays off.
+	var kept library.AlbumSummary
+	for _, a := range albums.Albums {
+		if a.Included {
+			kept = a
+			break
+		}
+	}
+	do(t, "PUT", fmt.Sprintf("%s/albums/%d", u, kept.ID), `{"keep_up_to_date":false}`, 200)
+
+	do(t, "PUT", u+"/settings/music", `{"secondary_types":["studio","live"]}`, 200)
+	var res struct {
+		Artists int `json:"artists"`
+	}
+	_ = json.Unmarshal(do(t, "POST", u+"/settings/music/apply", `{"monitor":false}`, 200), &res)
+	if res.Artists != 1 {
+		t.Fatalf("artists changed %d", res.Artists)
+	}
+	if _, err := lib.RefreshArtist(library.Unmonitored(ctx), id, domain.System, nil); err != nil {
+		t.Fatal(err)
+	}
+	if l := find(apiLive); !l.Included {
+		t.Fatalf("live album not included %+v", l)
+	}
+	if find(apiLive).KeepUpToDate {
+		t.Fatal("the live album is wanted although monitor was false")
+	}
+	if find(kept.MBID).KeepUpToDate {
+		t.Fatal("an album switched off by hand was switched back on")
+	}
+}
+
 // TestMusicNotSetUp: without MusicBrainz the music routes say so.
 func TestMusicNotSetUp(t *testing.T) {
 	t.Parallel()

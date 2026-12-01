@@ -588,6 +588,7 @@ POST /api/v1/search/missing control
 POST /api/v1/settings/asks/streaming-cleanup settings
 POST /api/v1/settings/import-secrets admin
 POST /api/v1/settings/metadata/test settings
+POST /api/v1/settings/music/apply settings
 POST /api/v1/settings/naming/example see
 POST /api/v1/settings/old-app-api/keys/{side} admin
 POST /api/v1/settings/plex-labels/run settings

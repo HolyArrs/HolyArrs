@@ -5,6 +5,7 @@
 	import PageHeader from '#lib/ui/PageHeader.svelte';
 	import SettingsCard from '#lib/ui/SettingsCard.svelte';
 	import SaveBar from '#lib/ui/SaveBar.svelte';
+	import Button from '#lib/ui/Button.svelte';
 	import LoadError from '#lib/ui/LoadError.svelte';
 	import { albumChoices, extraKinds, mainKinds, newAlbumChoices, pressingRules, pressingStatuses, toggle } from '#lib/music/index.ts';
 	import type { MusicSettings } from '#lib/music/index.ts';
@@ -30,6 +31,8 @@
 	let error = $state('');
 	let saved = $state('');
 	let loadError = $state('');
+	let monitorNew = $state(false);
+	let applying = $state(false);
 	const dirty = $derived(loaded && !!saved && JSON.stringify(settings) !== saved);
 	// Save waits until each group of kinds has at least one ticked.
 	const emptyKinds = $derived(
@@ -68,6 +71,20 @@
 			error = message(err);
 		} finally {
 			busy = false;
+		}
+	}
+
+	// Gives the saved defaults to the artists already in the Library; albums picked by hand keep their monitoring and Pressing.
+	async function apply() {
+		applying = true;
+		error = '';
+		try {
+			const r = await api.post<{ artists: number }>('/settings/music/apply', { monitor: monitorNew });
+			toasts.push(t('settings.music.applied', { n: r.artists }), 'ok');
+		} catch (err) {
+			error = message(err);
+		} finally {
+			applying = false;
 		}
 	}
 </script>
@@ -126,6 +143,11 @@
 					<span class="hint">{pressingRules.find(([v]) => v === settings.pressing_rule)?.[2]} {t('settings.music.ruleHint')}</span>
 				</Field>
 			{/snippet}
+		</SettingsCard>
+		<SettingsCard id="existing-artists" title={t('settings.music.existing')} description={t('settings.music.existingDesc')}>
+			<label class="box"><input type="checkbox" bind:checked={monitorNew} /> {t('settings.music.existingMonitor')}</label>
+			<div><Button type="button" onclick={apply} disabled={dirty || !!emptyKinds || applying} aria-busy={applying}>{t('settings.music.existingApply')}</Button></div>
+			{#if dirty}<span class="hint">{t('settings.music.existingSave')}</span>{/if}
 		</SettingsCard>
 		<SettingsCard id="musicbrainz" title="MusicBrainz" description={t('settings.music.mbDesc')}>
 			{#snippet advanced()}
