@@ -416,6 +416,7 @@ func planRename(ctx context.Context, db Reader, ns mediafiles.NamingSettings, ti
 			return nil, err
 		}
 		taken := map[string]bool{}
+		claimed := map[string]int64{} // new movie folder -> the Version moving into it
 		albums := map[int64]albumFacts{}
 		for _, f := range files {
 			var v mediafiles.Version
@@ -437,7 +438,14 @@ func planRename(ctx context.Context, db Reader, ns mediafiles.NamingSettings, ti
 				to = path.Join(v.FolderName, importer.EditionFileName(mediafiles.FileName(ns, facts), facts.Edition))
 			}
 			if t.Kind == "movie" {
-				to = movieFolderMove(ns, t, v, lf.Path, f.RelativePath, to, facts)
+				if moved := movieFolderMove(ns, t, v, lf.Path, f.RelativePath, to, facts); moved != to {
+					// Two Versions never move into one new folder.
+					k := strings.ToLower(lf.Path + "|" + path.Dir(moved))
+					if other, ok := claimed[k]; !ok || other == v.ID {
+						claimed[k] = v.ID
+						to = moved
+					}
+				}
 			}
 			if t.Kind == "show" {
 				// An episode file: show folder, season folder, episode name,
@@ -527,7 +535,7 @@ func movieFolderMove(ns mediafiles.NamingSettings, t mediafiles.Title, v mediafi
 	}
 	parent, base := path.Dir(dir), path.Base(dir)
 	facts.Genre = firstGenre(t.Genres)
-	if nb := mediafiles.Folder(ns, facts); nb != mediafiles.Folder(ns, mediafiles.NameFacts{Title: facts.Title, Year: facts.Year, TMDB: facts.TMDB, IMDB: facts.IMDB, Genre: facts.Genre}) {
+	if nb := mediafiles.Folder(ns, facts); nb != mediafiles.Folder(ns, mediafiles.NameFacts{Title: facts.Title, Year: facts.Year, TMDB: facts.TMDB, TVDB: facts.TVDB, IMDB: facts.IMDB, Genre: facts.Genre}) {
 		base = nb // the pattern holds words from the file
 	}
 	if parent == "." {
