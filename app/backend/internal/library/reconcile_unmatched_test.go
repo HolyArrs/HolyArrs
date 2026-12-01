@@ -461,6 +461,10 @@ func TestUnmatchedNamesOtherPressing(t *testing.T) {
 	root := func(p ...string) string { return filepath.Join(append([]string{w.lf.Path}, p...)...) }
 	rec := "e0000000-0000-4000-8000-000000000009"
 	err := w.s.Write(ctx, func(tx *sql.Tx) error {
+		// Grown's Pressing is a hand pick, so its file's tags do not move it.
+		if _, err := tx.ExecContext(ctx, `UPDATE pressings SET chosen_by = 'person' WHERE part_id = ? AND chosen = 1`, w.parts["Grown"]); err != nil {
+			return err
+		}
 		for _, p := range []*domain.AlbumPressing{
 			{PartID: w.parts["Grown"], MBID: "c3000000-0000-4000-8000-000000000003", Name: "Grown (Live)", Status: "official", TrackCount: 1,
 				Tracks: []domain.PressingTrack{{Disc: 1, Number: 1, Position: 1, Name: "Encore", RecordingID: rec}}, ChosenBy: "auto"},
