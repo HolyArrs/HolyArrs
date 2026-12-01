@@ -175,3 +175,33 @@ func TestWatchlistAddNeverTouchesWhatThePersonAddedByHand(t *testing.T) {
 		t.Fatalf("touched a title the person added: %v", got)
 	}
 }
+
+func TestWatchlistAddRemovedRequestTakesOffForEveryone(t *testing.T) {
+	r, f, _ := addRig(t)
+	ctx := context.Background()
+	ownerAdd(t, r, true)
+	personAdd(t, r, r.ana.UserID, true)
+	personAdd(t, r, r.bo.UserID, true)
+	res, err := r.svc.Ask(ctx, r.ana, "693134")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := r.svc.Ask(ctx, r.bo, "693134"); err != nil {
+		t.Fatal(err)
+	}
+	r.svc.sending.Wait()
+	// The owner removes the whole request: both lists lose it.
+	if err := r.svc.Remove(ctx, res.Ask.ID, r.luis); err != nil {
+		t.Fatal(err)
+	}
+	r.svc.sending.Wait()
+	got := f.putList()
+	if len(got) != 4 {
+		t.Fatalf("puts %v", got)
+	}
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	if f.onList["tok-ana"]["k-dune"] || f.onList["tok-bo"]["k-dune"] {
+		t.Fatalf("still on a list: %v", f.onList)
+	}
+}

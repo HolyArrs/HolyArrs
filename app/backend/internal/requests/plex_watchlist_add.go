@@ -42,7 +42,7 @@ func (s *Service) watchlistPush(ctx context.Context, e *domain.Event) {
 	case domain.EventAskTurnedDown:
 		users, _ = e.Data["asked_by_ids"].([]int64)
 	case domain.EventAskWithdrawn:
-		users = []int64{e.Actor.ID}
+		users, _ = e.Data["gone_ids"].([]int64)
 	default:
 		return
 	}
