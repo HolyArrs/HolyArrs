@@ -22,6 +22,7 @@ func (s *Service) event(ctx context.Context, e *domain.Event) {
 		log.Printf("asks: event %s: %v", e.Kind, err)
 		return
 	}
+	s.watchlistPush(ctx, e)
 	if s.Live == nil {
 		return
 	}
@@ -153,15 +154,17 @@ func (s *Service) Withdraw(ctx context.Context, id int64, p Person, staff bool) 
 	if err != nil {
 		return err
 	}
+	gone := ids // who no longer has the ask: p only when the others keep it
+	if left {
+		gone = []int64{p.UserID}
+	}
 	s.event(ctx, &domain.Event{Actor: p.actor(), Kind: domain.EventAskWithdrawn, Summary: p.Name + " took back the ask for " + label(a),
-		Data: map[string]any{"ask_id": a.ID}, GroupKey: groupKey(a.ID)})
+		Data: map[string]any{"ask_id": a.ID, "gone_ids": gone}, GroupKey: groupKey(a.ID)})
 	if s.Live != nil {
 		s.Live.PublishApprovers("ask_removed", map[string]any{"id": id})
 		// The people who asked see it go from their own open pages too:
 		// only p when the others keep the ask, else everyone on it.
-		gone := ids
 		if left {
-			gone = []int64{p.UserID}
 			s.changed(ctx, id)
 		}
 		for _, u := range gone {
