@@ -34,7 +34,7 @@ var HandsOffKinds = map[string]bool{
 // HandsOffRoutes are the routes that read or change files in a Library
 // folder; while hands-off mode is on they answer HandsOffFilesText.
 var HandsOffRoutes = map[string]bool{
-	"POST /api/v1/holding/clean": true, "POST /api/v1/holding/restore": true,
+	"POST /api/v1/holding/clean": true, "POST /api/v1/holding/restore": true, "POST /api/v1/holding/delete": true,
 	"POST /api/v1/library-folders/{id}/adopt": true, "POST /api/v1/library-folders/{id}/scan": true,
 	"POST /api/v1/library-folders/{id}/tidy": true, "POST /api/v1/library-folders/{id}/tidy/undo": true,
 	"POST /api/v1/manual-import": true, "POST /api/v1/manual-import/scan": true, "POST /api/v1/manual-import/folders": true, "POST /api/v1/rename": true,

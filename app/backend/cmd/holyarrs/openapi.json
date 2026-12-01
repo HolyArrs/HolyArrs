@@ -18624,6 +18624,70 @@
         "x-holyarrs-scope": "write"
       }
     },
+    "/api/v1/holding/delete": {
+      "post": {
+        "description": "Removes the chosen deleted files from the holding folders for good, before their days are up. Owner only; it cannot be undone. A file that is no longer held, or a protected copy, stays and says why.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "ids": {
+                    "items": {
+                      "format": "int64",
+                      "type": "integer"
+                    },
+                    "type": "array"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "results": {
+                      "items": {
+                        "properties": {
+                          "id": {
+                            "format": "int64",
+                            "type": "integer"
+                          },
+                          "path": {
+                            "type": "string"
+                          },
+                          "result": {
+                            "description": "deleted, or why it stayed.",
+                            "type": "string"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Done."
+          }
+        },
+        "summary": "Delete held files now",
+        "tags": [
+          "Organise"
+        ],
+        "x-holyarrs-part": "media",
+        "x-holyarrs-permission": "owner",
+        "x-holyarrs-scope": "admin"
+      }
+    },
     "/api/v1/holding/restore": {
       "post": {
         "description": "Moves held files back to where they were. A taken place is never overwritten. A deleted title comes back to the Library with its file, and a rescan is queued.",
