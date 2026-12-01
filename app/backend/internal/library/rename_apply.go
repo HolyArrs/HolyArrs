@@ -342,9 +342,9 @@ func (s *Service) finishRename(ctx context.Context, stepID, fileID int64, from, 
 			toRel, database.FormatTime(s.now()), ActorText(by), fileID); err != nil {
 			return err
 		}
-		// Group by genre moved the movie's whole folder: the Version's
-		// folder follows it.
-		if od, nd := path.Dir(f.RelativePath), path.Dir(toRel); od != nd && path.Base(od) == path.Base(nd) {
+		// The movie's whole folder moved (Group by genre, or a new folder
+		// name from the pattern): the Version's folder follows it.
+		if od, nd := path.Dir(f.RelativePath), path.Dir(toRel); od != nd && (path.Base(od) == path.Base(nd) || path.Dir(od) == path.Dir(nd)) {
 			if _, err := tx.Exec("UPDATE versions SET folder_name = ? WHERE id = ? AND folder_name = ?", nd, f.VersionID, od); err != nil {
 				return err
 			}
