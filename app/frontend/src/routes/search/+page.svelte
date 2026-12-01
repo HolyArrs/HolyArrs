@@ -1,6 +1,6 @@
 <script module lang="ts">
 	// Back to Search reuses what was on screen: the answers kept when Search was left, for that history entry and address only (a fresh visit loads anew).
-	import { historyIndex, SearchField, BrowseTile, MusicBrowseSections, MosaicReveal, browseCols, browseHref, BROWSE_ROWS, readCategory, readMood, shownCount, tileHue, SHELF_MIN, live, libraryNote, rankTop, readScope, scopeAddress, searchAddress, type SearchScope, describes, found, plainPath, understood, type PlainAnswer } from '#lib/discover/index.ts';
+	import { historyIndex, SearchField, BrowseTile, MusicBrowseSections, MosaicReveal, browseCols, browseHref, BROWSE_ROWS, readCategory, readMood, shownCount, tileHue, SHELF_MIN, live, libraryNote, isIDTerm, rankTop, readScope, scopeAddress, searchAddress, type SearchScope, describes, found, plainPath, understood, type PlainAnswer } from '#lib/discover/index.ts';
 	let kept: { key: string; data: unknown } | null = null;
 	function entryKey(): string {
 		if (typeof history === 'undefined') return '';
@@ -203,7 +203,8 @@
 		stale = total > 0 ? { groups: shownGroups, lib: shownLib } : null;
 		busy = true;
 		const holdMusic = !full && live.on !== false;
-		const want = (scope === 'all' ? order : order.filter((t) => t === scope)).filter((t) => !(holdMusic && t === 'music'));
+		const byID = isIDTerm(q); // an id names a movie or show, never an artist or a person
+		const want = (scope === 'all' ? order : order.filter((t) => t === scope)).filter((t) => !(holdMusic && t === 'music') && !(byID && (t === 'music' || t === 'people')));
 		const next: Record<Card['type'], Card[] | null> = { show: null, movie: null, music: null, people: null };
 		for (const t of order) next[t] = want.includes(t) ? null : [];
 		groups = next;
