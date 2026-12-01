@@ -510,12 +510,12 @@
 
 {#snippet newServicesRow(row: ExploreRow & { type: string }, cards: ExploreCard[])}
 	<div class="row-wrap wide-row" data-row={row.type} data-row-id={row.id}>
-		<Shelf title={serverWords(row.title)} href={to(newHref(type))} item="var(--title-item)" items={cards} key={(c) => c.key} placeholder="wide" lines={1}>
+		<Shelf title={serverWords(row.title)} href={to(newHref(type))} item="var(--title-item)" items={cards} key={(c) => c.key} placeholder="wide" lines={cards.some((c) => c.subtitle) ? 2 : 1}>
 			{#snippet card(raw: ExploreCard)}
 				{@const c = live(raw)}
 				{@const act = cardAction(c, { manage, ask: mayAsk })}
 				{@const mark = ownedMark(c, ownedTitle(c, owned), who)}
-				<WideCard cover title={c.name} href={cardHref(c)} image={c.wide ?? c.image} art={c.art} kind={c.kind} badges={c.badges} badgesAt="bottom" vtName={c.vtName} fresh={c.fresh} owned={mark} typed row={row.type} preview={cardTmdb(c) ? { kind: c.kind as 'movie' | 'show', tmdb: cardTmdb(c), year: c.year, titleId: c.titleId } : undefined}
+				<WideCard cover title={c.name} href={cardHref(c)} image={c.wide ?? c.image} art={c.art} kind={c.kind} subtitle={c.subtitle} badges={c.badges} badgesAt="bottom" vtName={c.vtName} fresh={c.fresh} owned={mark} typed row={row.type} preview={cardTmdb(c) ? { kind: c.kind as 'movie' | 'show', tmdb: cardTmdb(c), year: c.year, titleId: c.titleId } : undefined}
 					growService={c.streaming ? { name: c.streaming.name, logo: servicesView.services.find((s) => s.id === c.streaming?.service)?.logo } : null}
 					growContext={contextLine({ state: mark?.state, label: mark?.label, mine: c.mine, fresh: c.fresh }, { rowType: row.type, rowTitle: row.title, fresh: c.fresh, streaming: c.streaming })}
 					followTmdb={!c.titleId && c.kind === 'show'}>
