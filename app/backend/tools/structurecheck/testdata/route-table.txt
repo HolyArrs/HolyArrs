@@ -239,6 +239,7 @@ GET /api/v1/plugins/{id}/settings auth=owner scope=admin assurance=false part=co
 GET /api/v1/public/languages auth=public scope=admin assurance=false part=core
 GET /api/v1/public/signin-art auth=public scope=admin assurance=false part=core
 GET /api/v1/public/signin-pic/t/p/{size}/{file} auth=public scope=admin assurance=false part=core
+GET /api/v1/release-files/{id} auth=manage_library scope=write assurance=false part=media
 GET /api/v1/releases/check/{id} auth=manage_library scope=read assurance=false part=movies
 GET /api/v1/rename auth=manage_library scope=read assurance=false part=media
 GET /api/v1/reports auth=signed_in scope=read assurance=false part=core
