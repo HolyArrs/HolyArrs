@@ -55,6 +55,7 @@ import BringsPanel from './BringsPanel.svelte';
 		open = $bindable(false),
 		start = 'radarr',
 		startAddress = '',
+		startWay = 'api',
 		again = false,
 		saved = [],
 		known = [],
@@ -67,6 +68,8 @@ import BringsPanel from './BringsPanel.svelte';
 		start?: AppKind;
 		/** Edit: the address of the copy being read again ('' for a backup or an older read). */
 		startAddress?: string;
+		/** Edit: how that copy was read; a backup read opens on From a backup. */
+		startWay?: 'api' | 'backup';
 		again?: boolean;
 		saved?: SavedKey[];
 		/** Addresses already read; a saved key for one of them is not offered when adding another app. */
@@ -85,6 +88,10 @@ import BringsPanel from './BringsPanel.svelte';
 	let username = $state('');
 	let signWord = $state('');
 	let backupPath = $state('');
+	// From a backup: a file picked in the browser is sent as is (the server
+	// reads it like a typed path and deletes it); a typed path is for a
+	// config folder already on the server.
+	let backupFile = $state<File | null>(null);
 	let local = $state(true);
 	let useSaved = $state(true);
 	let error = $state('');
@@ -162,7 +169,7 @@ import BringsPanel from './BringsPanel.svelte';
 		if (open && !wasOpen) {
 			if (!busy) {
 				kind = start;
-				way = 'api';
+				way = again ? startWay : 'api';
 				useSaved = true;
 				const last = again ? lastRead[`${start} ${startAddress}`] : undefined;
 				address = again ? startAddress || (saved.find((x) => x.kind === start)?.address ?? last?.address ?? '') : (via?.address ?? '');
@@ -170,6 +177,7 @@ import BringsPanel from './BringsPanel.svelte';
 				username = last?.username ?? '';
 				signWord = last?.signWord ?? '';
 				backupPath = '';
+				backupFile = null;
 				ssl = false;
 				host = '';
 				port = appPort(start);
@@ -313,9 +321,9 @@ import BringsPanel from './BringsPanel.svelte';
 		return (err instanceof ApiError && err.body.code === 'reauth') || (err instanceof DOMException && err.name === 'AbortError');
 	}
 	function missing(): boolean {
-		if (way === 'backup' && !backupPath.trim()) {
+		if (way === 'backup' && !backupFile && !backupPath.trim()) {
 			error = t('migrate.addThePath');
-			document.getElementById('move-backup')?.focus();
+			document.getElementById('move-backup-file')?.focus();
 			return true;
 		}
 		if (way === 'api' && !withSaved && !(inline ? host.trim() : address.trim())) {
@@ -481,9 +489,12 @@ import BringsPanel from './BringsPanel.svelte';
 		startedAt = Date.now();
 		stopped = false;
 		reading = k;
+		const file = way === 'backup' ? backupFile : null;
 		changed();
 		try {
-			const r = await api.request<ReadAnswer>('/migrate/read', { method: 'POST', body: b, signal: ctrl.signal });
+			const r = file
+				? await api.request<ReadAnswer>(`/migrate/read?kind=${encodeURIComponent(k)}&name=${encodeURIComponent(file.name)}`, { method: 'POST', raw: file, signal: ctrl.signal })
+				: await api.request<ReadAnswer>('/migrate/read', { method: 'POST', body: b, signal: ctrl.signal });
 			if (!usedSaved) lastRead[`${k} ${r.snapshot.address ?? ''}`] = { address, key, username, signWord };
 			key = '';
 			signWord = '';
@@ -548,8 +559,17 @@ import BringsPanel from './BringsPanel.svelte';
 		{/if}
 		{#if way === 'backup'}
 			<div class="srow">
-				<div class="txt"><label for="move-backup">{t('migrate.backupPath')}</label></div>
-				<div class="ctl"><input id="move-backup" class="input mono" type="text" bind:value={backupPath} oninput={changed} placeholder="/config/import/radarr.zip" autocomplete="off" spellcheck="false" disabled={busy} /></div>
+				<div class="txt"><span class="label">{t('migrate.backupFile')}</span><span class="hint">{backupFile ? backupFile.name : t('migrate.backupFileHint')}</span></div>
+				<div class="ctl">
+					<label class="pick" aria-disabled={busy || !!backupPath.trim()}>
+						{t('migrate.chooseFile')}
+						<input id="move-backup-file" class="sr-only" type="file" accept=".zip,.db,.json,.xml,.conf,.ini,application/zip" disabled={busy || !!backupPath.trim()} onchange={(e) => { backupFile = e.currentTarget.files?.[0] ?? null; changed(); }} data-testid="backup-file" />
+					</label>
+				</div>
+			</div>
+			<div class="srow">
+				<div class="txt"><label for="move-backup">{t('migrate.backupPath')}</label><span class="hint">{t('migrate.backupPathHint')}</span></div>
+				<div class="ctl"><input id="move-backup" class="input mono" type="text" bind:value={backupPath} oninput={changed} placeholder="/config/import/seerr" autocomplete="off" spellcheck="false" disabled={busy || !!backupFile} /></div>
 			</div>
 		{:else}
 			{#if savedKey && !keptAgain}
@@ -763,6 +783,10 @@ import BringsPanel from './BringsPanel.svelte';
 {/if}
 
 <style>
+	/* From a backup: the file picker looks like a small button (as Restore from a file does on Backups). */
+	.pick { display: inline-flex; align-items: center; min-height: 36px; padding: 0 16px; border-radius: var(--r-btn); background: var(--surface-2); color: var(--text); font: var(--t-headline); font-size: 15px; cursor: pointer; white-space: nowrap; transition: background var(--dur-fast) var(--ease-out); }
+	.pick:hover { background: var(--surface-3); } .pick:has(input:focus-visible) { box-shadow: var(--focus-ring); } .pick[aria-disabled='true'] { opacity: .5; cursor: default; }
+	@media (pointer: coarse) { .pick { min-height: 44px; } }
 	.srow { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 16px; min-height: 52px; padding: 7px 0; border-top: 1px solid var(--line); }
 	.srow:first-child { border-top: 0; } .srow > .txt { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
 	.srow > .txt > :is(.label, label) { font: var(--t-callout); color: var(--text); } .srow > .txt > .hint { color: var(--text-muted); font: var(--t-footnote); }

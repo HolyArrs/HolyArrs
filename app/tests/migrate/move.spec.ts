@@ -374,16 +374,28 @@ test("variants: qBittorrent sign-in, backup file, Stop reading and Forget", asyn
   await sheet.getByLabel("Read from", { exact: true }).selectOption("backup");
   await expect(sheet.getByLabel("Address", { exact: true })).toHaveCount(0);
   await sheet.getByRole("button", { name: "Add qBittorrent" }).click();
-  await expect(sheet.getByRole("alert")).toContainText("Add the backup path.");
-  let sent: Record<string, unknown> | null = null;
-  await page.route("**/api/v1/migrate/read", async (route) => {
-    sent = route.request().postDataJSON();
+  await expect(sheet.getByRole("alert")).toContainText("Choose the backup file, or add its path.");
+  // A typed path (a config folder on the server) is sent as JSON.
+  let sent: { url: string; type: string; body: string } | null = null;
+  await page.route("**/api/v1/migrate/read**", async (route) => {
+    const q = route.request();
+    sent = { url: q.url(), type: (await q.headerValue("content-type")) ?? "", body: q.postData() ?? "" };
     await route.fulfill({ status: 422, contentType: "application/json", body: JSON.stringify({ error: "no such backup" }) });
   });
-  await sheet.getByLabel("Backup path", { exact: true }).fill("/config/import/qbittorrent");
+  await sheet.getByLabel("Path on the server", { exact: true }).fill("/config/import/qbittorrent");
   await sheet.getByRole("button", { name: "Add qBittorrent" }).click();
-  await expect.poll(() => sent).toEqual({ kind: "qbittorrent", path: "/config/import/qbittorrent" });
-  await page.unroute("**/api/v1/migrate/read");
+  await expect.poll(() => sent && JSON.parse(sent.body)).toEqual({ kind: "qbittorrent", path: "/config/import/qbittorrent" });
+  // A file picked in the browser is sent as is, named in the address; the path box locks while one is picked.
+  await sheet.getByLabel("Path on the server", { exact: true }).fill("");
+  sent = null;
+  await sheet.getByTestId("backup-file").setInputFiles({ name: "qBittorrent.conf", mimeType: "text/plain", buffer: Buffer.from("[Preferences]") });
+  await expect(sheet.getByText("qBittorrent.conf", { exact: true })).toBeVisible();
+  await expect(sheet.getByLabel("Path on the server", { exact: true })).toBeDisabled();
+  await sheet.getByRole("button", { name: "Add qBittorrent" }).click();
+  await expect.poll(() => sent?.url ?? "").toContain("/api/v1/migrate/read?kind=qbittorrent&name=qBittorrent.conf");
+  expect(sent!.type).toBe("application/octet-stream");
+  expect(sent!.body).toBe("[Preferences]");
+  await page.unroute("**/api/v1/migrate/read**");
   await sheet.getByLabel("Read from", { exact: true }).selectOption("api");
 
   await sheet.getByLabel("App", { exact: true }).selectOption("radarr");

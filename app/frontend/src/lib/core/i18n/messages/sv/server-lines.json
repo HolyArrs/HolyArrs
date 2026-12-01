@@ -2485,5 +2485,7 @@
 	"server.accounts.pick-home-explore-popular-or-library": "välj hem, utforska, populärt eller bibliotek",
 	"server.importer.the-downloaded-file-is-a-link": "den nedladdade filen är en länk till en fil som inte finns; kontrollera att enheten den pekar på är monterad i HolyArrs och importera igen",
 	"server.library.a-library-file-was-saved-to": "En biblioteksfil sparades på en enhet",
-	"server.library.library-folder-of-files-are-gone-2": "Biblioteksmappen {label}: {gone} av {known} filer är borta på en gång; är en disk eller delning inte monterad? Ingen fil markerades som saknad"
+	"server.library.library-folder-of-files-are-gone-2": "Biblioteksmappen {label}: {gone} av {known} filer är borta på en gång; är en disk eller delning inte monterad? Ingen fil markerades som saknad",
+	"server.migrate.send-the-app-as-kind-and": "skicka appen som ?kind= och säkerhetskopiefilens namn som ?name=",
+	"server.migrate.the-backup-upload-did-not-finish": "uppladdningen av säkerhetskopian blev inte klar"
 }

@@ -2485,5 +2485,7 @@
 	"server.accounts.pick-home-explore-popular-or-library": "vali avaleht, avasta, populaarne või meediakogu",
 	"server.importer.the-downloaded-file-is-a-link": "allalaaditud fail on link olematule failile; kontrolli, et ketas, kuhu see viitab, on HolyArrsis ühendatud, ja impordi uuesti",
 	"server.library.a-library-file-was-saved-to": "Meediakogu fail salvestati seadmesse",
-	"server.library.library-folder-of-files-are-gone-2": "Meediakogu kaust {label}: {gone} / {known} faili on korraga kadunud; kas ketas või jagatud kaust on ühendamata? Ühtegi faili ei märgitud puuduvaks"
+	"server.library.library-folder-of-files-are-gone-2": "Meediakogu kaust {label}: {gone} / {known} faili on korraga kadunud; kas ketas või jagatud kaust on ühendamata? Ühtegi faili ei märgitud puuduvaks",
+	"server.migrate.send-the-app-as-kind-and": "saada rakendus kui ?kind= ja varukoopia faili nimi kui ?name=",
+	"server.migrate.the-backup-upload-did-not-finish": "varukoopia üleslaadimine ei lõppenud"
 }

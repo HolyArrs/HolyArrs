@@ -2485,5 +2485,7 @@
 	"server.accounts.pick-home-explore-popular-or-library": "escolha início, explorar, popular ou biblioteca",
 	"server.importer.the-downloaded-file-is-a-link": "o ficheiro transferido é uma ligação para um ficheiro que não existe; verifique se a unidade para a qual aponta está montada no HolyArrs e importe de novo",
 	"server.library.a-library-file-was-saved-to": "Um ficheiro da Biblioteca foi guardado num dispositivo",
-	"server.library.library-folder-of-files-are-gone-2": "Pasta da Biblioteca {label}: {gone} de {known} ficheiros desapareceram de uma vez; um disco ou partilhamento não está montado? Nenhum ficheiro foi marcado como em falta"
+	"server.library.library-folder-of-files-are-gone-2": "Pasta da Biblioteca {label}: {gone} de {known} ficheiros desapareceram de uma vez; um disco ou partilhamento não está montado? Nenhum ficheiro foi marcado como em falta",
+	"server.migrate.send-the-app-as-kind-and": "envie a app como ?kind= e o nome do ficheiro da cópia como ?name=",
+	"server.migrate.the-backup-upload-did-not-finish": "o envio da cópia de segurança não terminou"
 }

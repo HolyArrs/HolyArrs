@@ -2485,5 +2485,7 @@
 	"server.accounts.pick-home-explore-popular-or-library": "veldu heim, skoða, vinsælt eða safn",
 	"server.importer.the-downloaded-file-is-a-link": "niðurhalaða skráin er tengill á skrá sem er ekki til; athugaðu hvort drifið sem hún vísar á sé tengt í HolyArrs og fluttu svo inn aftur",
 	"server.library.a-library-file-was-saved-to": "Skrá úr safninu var vistuð á tæki",
-	"server.library.library-folder-of-files-are-gone-2": "Safnmappa {label}: {gone} af {known} skrám eru horfnar í einu; er diskur eða sameign ekki tengd? Engin skrá var merkt sem vantandi"
+	"server.library.library-folder-of-files-are-gone-2": "Safnmappa {label}: {gone} af {known} skrám eru horfnar í einu; er diskur eða sameign ekki tengd? Engin skrá var merkt sem vantandi",
+	"server.migrate.send-the-app-as-kind-and": "sendu forritið sem ?kind= og heiti afritsskrárinnar sem ?name=",
+	"server.migrate.the-backup-upload-did-not-finish": "upphleðsla afritsins kláraðist ekki"
 }

@@ -2485,5 +2485,7 @@
 	"server.accounts.pick-home-explore-popular-or-library": "wybierz stronę główną, odkrywanie, popularne lub bibliotekę",
 	"server.importer.the-downloaded-file-is-a-link": "pobrany plik jest odnośnikiem do pliku, którego nie ma; sprawdź, czy dysk, na który wskazuje, jest zamontowany w HolyArrs, i zaimportuj ponownie",
 	"server.library.a-library-file-was-saved-to": "Plik z biblioteki został zapisany na urządzeniu",
-	"server.library.library-folder-of-files-are-gone-2": "Folder biblioteki {label}: {gone} z {known} plików zniknęło naraz; czy dysk lub udział nie jest zamontowany? Żaden plik nie został oznaczony jako brakujący"
+	"server.library.library-folder-of-files-are-gone-2": "Folder biblioteki {label}: {gone} z {known} plików zniknęło naraz; czy dysk lub udział nie jest zamontowany? Żaden plik nie został oznaczony jako brakujący",
+	"server.migrate.send-the-app-as-kind-and": "wyślij aplikację jako ?kind= i nazwę pliku kopii jako ?name=",
+	"server.migrate.the-backup-upload-did-not-finish": "przesyłanie kopii zapasowej nie zostało ukończone"
 }

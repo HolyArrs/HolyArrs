@@ -2485,5 +2485,7 @@
 	"server.accounts.pick-home-explore-popular-or-library": "изберете начало, разглеждане, популярни или библиотека",
 	"server.importer.the-downloaded-file-is-a-link": "изтегленият файл е връзка към файл, който не съществува; проверете дали устройството, към което сочи, е монтирано в HolyArrs, и импортирайте отново",
 	"server.library.a-library-file-was-saved-to": "Файл от библиотеката е запазен на устройство",
-	"server.library.library-folder-of-files-are-gone-2": "Папка на библиотеката {label}: {gone} от {known} файла са изчезнали наведнъж; не е ли монтиран диск или споделена папка? Никой файл не е отбелязан като липсващ"
+	"server.library.library-folder-of-files-are-gone-2": "Папка на библиотеката {label}: {gone} от {known} файла са изчезнали наведнъж; не е ли монтиран диск или споделена папка? Никой файл не е отбелязан като липсващ",
+	"server.migrate.send-the-app-as-kind-and": "изпратете приложението като ?kind= и името на файла с резервното копие като ?name=",
+	"server.migrate.the-backup-upload-did-not-finish": "качването на резервното копие не завърши"
 }
