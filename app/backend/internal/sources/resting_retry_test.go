@@ -15,6 +15,9 @@ import (
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 )
 
+// Tests run as if HolyArrs had been up a long time; the grace test sets its own start.
+func init() { startedAt = time.Time{} }
+
 // capsServer answers caps while up is true, and fails otherwise.
 func capsServer(t *testing.T, up *atomic.Bool, calls *atomic.Int32) string {
 	t.Helper()
@@ -149,6 +152,9 @@ func TestPause_StartupGraceKeepsShortWait(t *testing.T) {
 		wait := time.Until(*src.PausedUntil)
 		if c.most > 0 && wait > c.most || wait < c.least {
 			t.Fatalf("%s: wait %v", c.name, wait)
+		}
+		if c.started == 0 && src.Extra["failures"] != "1" {
+			t.Fatalf("%s: failures counted up during the grace: %q", c.name, src.Extra["failures"])
 		}
 	}
 }

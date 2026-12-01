@@ -54,13 +54,13 @@ func pauseSourceTx(tx *sql.Tx, ctx context.Context, sourceID int64, kind, detail
 	}
 	n, _ = strconv.Atoi(failures.String)
 	n++
-	back := Backoff(n)
 	if time.Since(startedAt) < startupGrace {
-		// Failures while a VPN or other container is still starting keep the
-		// shortest wait, so the Source is tried again a minute after it is up.
-		back = Backoff(1)
+		// Failures while a VPN or other container is still starting do not
+		// count up, so the Source is tried again a minute after it is up and
+		// the back-off starts from the beginning once the grace is over.
+		n = 1
 	}
-	until = time.Now().UTC().Add(max(wait, back))
+	until = time.Now().UTC().Add(max(wait, Backoff(n)))
 	now := time.Now().UTC()
 	res, err := tx.ExecContext(ctx, `UPDATE sources SET state = 'paused', pause_reason = ?, paused_until = ?,
 			extra = CASE WHEN ? = '' THEN json_remove(json_set(extra, '$.failures', ?), '$.block') ELSE json_set(extra, '$.failures', ?, '$.block', ?) END,
