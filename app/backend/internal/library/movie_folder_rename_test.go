@@ -3,6 +3,7 @@ package library
 import (
 	"context"
 	"database/sql"
+	"errors"
 	"path/filepath"
 	"testing"
 	"time"
@@ -110,5 +111,36 @@ func TestRenameMovieFolderStays(t *testing.T) {
 				}
 			}
 		})
+	}
+}
+
+// A power cut after the file moved but before the new name was saved: the
+// next start finishes it and the Version's folder still follows.
+func TestRenameMovieFolderPowerCut(t *testing.T) {
+	s := open(t)
+	lf := addFolder(t, s)
+	ctx := context.Background()
+	id, _ := AddMovie(ctx, s, dune, AddOptions{}, nil, now, domain.System)
+	svc := &Service{Store: s, Now: func() time.Time { return now }}
+	setFolderPattern(t, s, "{title} ({year}) {quality}")
+	putFile(t, s, lf, id, "Dune - Part Two (2024)/Dune.Part.Two.2024.2160p.BluRay.x265-HOLYARRS.mkv", "Dune.Part.Two.2024.2160p.BluRay.x265-HOLYARRS", "imported")
+	plan, _ := PlanRename(ctx, s.Read(), []int64{id})
+	renameCrash = func(at string) error {
+		if at == "after_move" {
+			return errors.New("power cut")
+		}
+		return nil
+	}
+	_, err := svc.ApplyRename(ctx, plan, 0, domain.System)
+	renameCrash = nil
+	if err == nil {
+		t.Fatal("no crash")
+	}
+	if n, err := svc.RecoverRenames(ctx, domain.System); err != nil || n != 1 {
+		t.Fatalf("recovered %d %v", n, err)
+	}
+	vs, _ := database.Select[mediafiles.Version](ctx, s.Read(), "versions", "title_id = ?", id)
+	if vs[0].FolderName != "Dune - Part Two (2024) 2160p BluRay" {
+		t.Fatalf("version folder %q", vs[0].FolderName)
 	}
 }
