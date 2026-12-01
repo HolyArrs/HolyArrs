@@ -348,7 +348,7 @@
 	"library.album.theArtist": "artisten",
 	"library.album.tracksHere": "{have} av {total} spår finns här",
 	"library.album.followEdition": "Följa den här utgåvan?",
-	"library.album.followNote": "Spår den inte har försvinner om inte en fil innehåller dem.",
+	"library.album.followNote": "Spår som saknas i den här utgåvan tas bort. Deras hanterade filer flyttas till förvaringsmappen.",
 	"library.album.useEdition": "Använd den här utgåvan",
 	"library.stats.title": "Biblioteksstatistik",
 	"library.stats.files": "Dina filer",

@@ -348,7 +348,7 @@
 	"library.album.theArtist": "извођач",
 	"library.album.tracksHere": "{have} од {total} нумера је овде",
 	"library.album.followEdition": "Пратити ово издање?",
-	"library.album.followNote": "Нумере које нема нестају осим ако их датотека садржи.",
+	"library.album.followNote": "Нумере којих нема у овом издању се уклањају. Њихове управљане датотеке премештају се у фасциклу за чување.",
 	"library.album.useEdition": "Користи ово издање",
 	"library.stats.title": "Статистика Библиотеке",
 	"library.stats.files": "Ваше датотеке",

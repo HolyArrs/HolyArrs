@@ -348,7 +348,7 @@
 	"library.album.theArtist": "виконавця",
 	"library.album.tracksHere": "Тут {have} із {total} треків",
 	"library.album.followEdition": "Йти за цим виданням?",
-	"library.album.followNote": "Треки, яких у ньому немає, зникають, якщо їх не утримує файл.",
+	"library.album.followNote": "Треки, відсутні в цьому виданні, видаляються. Їхні керовані файли переміщуються до папки зберігання.",
 	"library.album.useEdition": "Використати це видання",
 	"library.stats.title": "Статистика бібліотеки",
 	"library.stats.files": "Ваші файли",

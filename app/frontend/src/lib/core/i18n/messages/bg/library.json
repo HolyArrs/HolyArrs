@@ -348,7 +348,7 @@
 	"library.album.theArtist": "изпълнителя",
 	"library.album.tracksHere": "{have} от {total} песни са тук",
 	"library.album.followEdition": "Да се следва ли това издание?",
-	"library.album.followNote": "Песните, които няма, си отиват, освен ако файл не ги съдържа.",
+	"library.album.followNote": "Песните, които липсват в това издание, се премахват. Управляваните им файлове се преместват в папката за съхранение.",
 	"library.album.useEdition": "Ползване на това издание",
 	"library.stats.title": "Статистика на Библиотеката",
 	"library.stats.files": "Вашите файлове",

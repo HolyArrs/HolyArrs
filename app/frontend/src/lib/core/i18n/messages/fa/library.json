@@ -348,7 +348,7 @@
 	"library.album.theArtist": "هنرمند",
 	"library.album.tracksHere": "{have} از {total} آهنگ اینجاست",
 	"library.album.followEdition": "از این ویرایش پیروی شود؟",
-	"library.album.followNote": "آهنگ‌هایی که ندارد می‌روند مگر اینکه فایلی آن‌ها را داشته باشد.",
+	"library.album.followNote": "قطعه‌هایی که در این نسخه نیستند حذف می‌شوند. فایل‌های مدیریت‌شدهٔ آن‌ها به پوشهٔ نگهداری منتقل می‌شوند.",
 	"library.album.useEdition": "استفاده از این ویرایش",
 	"library.stats.title": "آمار کتابخانه",
 	"library.stats.files": "فایل‌های شما",

@@ -348,7 +348,7 @@
 	"library.album.theArtist": "artist",
 	"library.album.tracksHere": "{have} / {total} lugu siin",
 	"library.album.followEdition": "Kas järgida seda väljaannet?",
-	"library.album.followNote": "Lood, mida sellel pole, lähevad ära, kui neid ei sisalda mõni fail.",
+	"library.album.followNote": "Sellest väljaandest puuduvad lood eemaldatakse. Nende hallatavad failid teisaldatakse hoiukausta.",
 	"library.album.useEdition": "Kasuta seda väljaannet",
 	"library.stats.title": "Meediakogu statistika",
 	"library.stats.files": "Sinu failid",

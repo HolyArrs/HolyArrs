@@ -348,7 +348,7 @@
 	"library.album.theArtist": "el artista",
 	"library.album.tracksHere": "{have} de {total} pistas aquí",
 	"library.album.followEdition": "¿Seguir esta edición?",
-	"library.album.followNote": "Las pistas que no tiene se van, salvo que un archivo las contenga.",
+	"library.album.followNote": "Se eliminan las pistas ausentes de esta edición. Sus archivos gestionados se mueven a la carpeta de retención.",
 	"library.album.useEdition": "Usar esta edición",
 	"library.stats.title": "Estadísticas de la biblioteca",
 	"library.stats.files": "Tus archivos",

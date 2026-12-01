@@ -348,7 +348,7 @@
 	"library.album.theArtist": "कलाकार",
 	"library.album.tracksHere": "{total} में से {have} ट्रैक यहाँ",
 	"library.album.followEdition": "इस एडिशन को अपनाएं?",
-	"library.album.followNote": "जो ट्रैक इसमें नहीं हैं वे हट जाएँगे, जब तक कोई फ़ाइल उन्हें न रखे।",
+	"library.album.followNote": "इस संस्करण में अनुपस्थित ट्रैक हटाए जाते हैं। उनकी प्रबंधित फ़ाइलें होल्डिंग फ़ोल्डर में ले जाई जाती हैं।",
 	"library.album.useEdition": "यह एडिशन लें",
 	"library.stats.title": "लाइब्रेरी आँकड़े",
 	"library.stats.files": "आपकी फ़ाइलें",
