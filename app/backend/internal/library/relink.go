@@ -52,7 +52,11 @@ func (s *Service) relinkFolder(ctx context.Context, titleID, versionID int64, fo
 	if next == "." || !filepath.IsLocal(filepath.FromSlash(next)) {
 		return fmt.Errorf("%w: type the folder's name as it is inside %s", ErrCopyChoice, lf.Path)
 	}
-	abs := filepath.Join(lf.Path, filepath.FromSlash(next))
+	root := filepath.Clean(lf.Path)
+	abs := filepath.Join(root, filepath.FromSlash(next))
+	if !strings.HasPrefix(abs, strings.TrimRight(root, `/`)+string(filepath.Separator)) {
+		return fmt.Errorf("%w: type the folder's name as it is inside %s", ErrCopyChoice, lf.Path)
+	}
 	if fi, err := os.Stat(abs); err != nil || !fi.IsDir() || !importer.InsideReal(lf.Path, abs) {
 		return fmt.Errorf("%w: there is no folder %q inside %s", ErrCopyChoice, next, lf.Path)
 	}
