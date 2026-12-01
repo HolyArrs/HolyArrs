@@ -11,6 +11,7 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
+	"net"
 	"net/url"
 	"slices"
 	"strings"
@@ -461,6 +462,13 @@ func explainWith(sourceURL string, err error, c doctor.Cause, dial doctor.Dial) 
 		if app := mainAddressOf(sourceURL); app != "" {
 			return mainAddressWords[app]
 		}
+		if isWebsiteAddress(sourceURL) {
+			return websiteWords
+		}
+	}
+	// A bare website has nothing at the feed path HolyArrs adds (/api).
+	if c == doctor.NotFound && isWebsiteAddress(sourceURL) && bareAddress(sourceURL) {
+		return websiteWords
 	}
 	switch {
 	case c == doctor.Refused, c == doctor.Timeout, c == doctor.DNS:
@@ -482,6 +490,31 @@ func explainWith(sourceURL string, err error, c doctor.Cause, dial doctor.Dial) 
 var mainAddressWords = map[string]string{
 	"Prowlarr": "That is Prowlarr's main address, not one site's feed. Connect Prowlarr under Prowlarr or Jackett on this page to bring in all its sites, or paste one site's Torznab feed address from Prowlarr.",
 	"Jackett":  "That is Jackett's main address, not one site's feed. Connect Jackett under Prowlarr or Jackett on this page to bring in all its sites, or paste one site's Torznab feed address from Jackett.",
+}
+
+// websiteWords say what to do when a Source address is a website's front page.
+const websiteWords = "That address is a website's own page, not a feed, so HolyArrs cannot read it. A site like 1337x has no Torznab feed of its own: add it in Prowlarr or Jackett, then connect that app here or paste the site's Torznab feed address from it."
+
+// isWebsiteAddress says whether a Source address is a public website's page
+// (a dotted name on the usual web port, with no feed path), which is never a
+// Torznab or Newznab feed: the site's own address or one of its pages.
+func isWebsiteAddress(sourceURL string) bool {
+	u, err := url.Parse(strings.TrimSpace(sourceURL))
+	if err != nil || u.Hostname() == "" || u.Port() != "" || prowlarrSitePath.MatchString(strings.TrimSuffix(u.Path, "/")) || strings.Contains(u.Path, "/api/v2.0/indexers/") {
+		return false
+	}
+	for _, part := range strings.Split(strings.ToLower(u.Path), "/") {
+		if part == "api" || strings.HasPrefix(part, "rss") || strings.HasSuffix(part, ".xml") || strings.HasSuffix(part, ".rss") {
+			return false
+		}
+	}
+	return net.ParseIP(u.Hostname()) == nil && strings.Contains(u.Hostname(), ".")
+}
+
+// bareAddress says whether an address names only a host, with no path.
+func bareAddress(raw string) bool {
+	u, err := url.Parse(strings.TrimSpace(raw))
+	return err == nil && strings.Trim(u.Path, "/") == ""
 }
 
 // mainAddressOf names Prowlarr or Jackett when a Source address is that app's

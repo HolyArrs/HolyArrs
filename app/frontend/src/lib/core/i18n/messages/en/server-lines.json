@@ -1622,6 +1622,7 @@
 	"server.accounts.too-many-tries-wait-a-few": "too many tries; wait a few minutes and try again",
 	"server.library.found-files-fit-no-track-they": "{name}: {unmatched} found files fit no track; they are listed under Unmatched files",
 	"server.sources.that-is-jackett-s-main-address": "That is Jackett's main address, not one site's feed. Connect Jackett under Prowlarr or Jackett on this page to bring in all its sites, or paste one site's Torznab feed address from Jackett.",
+	"server.sources.that-address-is-a-website-s-own": "That address is a website's own page, not a feed, so HolyArrs cannot read it. A site like 1337x has no Torznab feed of its own: add it in Prowlarr or Jackett, then connect that app here or paste the site's Torznab feed address from it.",
 	"server.sources.that-is-prowlarr-s-main-address": "That is Prowlarr's main address, not one site's feed. Connect Prowlarr under Prowlarr or Jackett on this page to bring in all its sites, or paste one site's Torznab feed address from Prowlarr.",
 	"server.migrate.its-bot-token-line": "its bot token",
 	"server.migrate.its-bot-token-and-chat": "its bot token and chat",
