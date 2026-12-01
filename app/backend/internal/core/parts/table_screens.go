@@ -138,6 +138,7 @@ var jobOwners = map[string]Owner{
 	"sync_outside_lists": Media,
 	"rename_files":       Media,
 	"clean_holding":      Media,
+	"cleanup_rules":      Media,
 	"rescan_library":     Media,
 	"recheck_pick_rules": Media,
 	// The title (or Library folder) the Job is about decides.

@@ -19670,15 +19670,25 @@
     },
     "/api/v1/library/cleanup-rules": {
       "get": {
-        "responses": {},
-        "summary": "",
+        "description": "The saved clean-up rules, whether watch history is on, and the watch-history accounts a rule can wait for. Needs the owner or an admin.",
+        "responses": {
+          "200": {
+            "description": "The rules, watch_history and people."
+          }
+        },
+        "summary": "Clean-up rules",
         "x-holyarrs-part": "media",
         "x-holyarrs-permission": "users",
         "x-holyarrs-scope": "admin"
       },
       "post": {
-        "responses": {},
-        "summary": "",
+        "description": "Saves a rule for movies or shows, optionally one Library folder. Conditions (all must hold): finished_by {people, days}, last_watched_days, added_unwatched_days, asked_by [user ids]. A new rule always starts in preview. Needs the owner or an admin.",
+        "responses": {
+          "201": {
+            "description": "The saved rule."
+          }
+        },
+        "summary": "Add a clean-up rule",
         "x-holyarrs-part": "media",
         "x-holyarrs-permission": "users",
         "x-holyarrs-scope": "admin"
@@ -19686,8 +19696,13 @@
     },
     "/api/v1/library/cleanup-rules/preview": {
       "post": {
-        "responses": {},
-        "summary": "",
+        "description": "What the rule in the body would pick today, with the conditions met, titles left alone and why, and the delete plan of the first 200. Nothing changes.",
+        "responses": {
+          "200": {
+            "description": "Matches, skipped, bytes, folder_titles and too_wide."
+          }
+        },
+        "summary": "Preview an unsaved clean-up rule",
         "x-holyarrs-part": "media",
         "x-holyarrs-permission": "users",
         "x-holyarrs-scope": "admin"
@@ -19695,6 +19710,7 @@
     },
     "/api/v1/library/cleanup-rules/{id}": {
       "delete": {
+        "description": "Deletes the rule and its Leaving soon marks; no title is deleted.",
         "parameters": [
           {
             "in": "path",
@@ -19705,13 +19721,18 @@
             }
           }
         ],
-        "responses": {},
-        "summary": "",
+        "responses": {
+          "204": {
+            "description": "Deleted."
+          }
+        },
+        "summary": "Delete a clean-up rule",
         "x-holyarrs-part": "media",
         "x-holyarrs-permission": "users",
         "x-holyarrs-scope": "admin"
       },
       "put": {
+        "description": "Changes a rule and its state (preview, on, off). Turning it on needs a preview from the last 24 hours; changing what it picks needs a new one (409). A rule no longer on drops its Leaving soon marks.",
         "parameters": [
           {
             "in": "path",
@@ -19722,8 +19743,12 @@
             }
           }
         ],
-        "responses": {},
-        "summary": "",
+        "responses": {
+          "200": {
+            "description": "The saved rule."
+          }
+        },
+        "summary": "Change a clean-up rule",
         "x-holyarrs-part": "media",
         "x-holyarrs-permission": "users",
         "x-holyarrs-scope": "admin"
@@ -19731,6 +19756,7 @@
     },
     "/api/v1/library/cleanup-rules/{id}/preview": {
       "get": {
+        "description": "What the saved rule would pick today; stamps the preview so the rule may be turned on within 24 hours. Nothing else changes.",
         "parameters": [
           {
             "in": "path",
@@ -19741,8 +19767,12 @@
             }
           }
         ],
-        "responses": {},
-        "summary": "",
+        "responses": {
+          "200": {
+            "description": "Matches, skipped, bytes, folder_titles and too_wide."
+          }
+        },
+        "summary": "Preview a clean-up rule",
         "x-holyarrs-part": "media",
         "x-holyarrs-permission": "users",
         "x-holyarrs-scope": "admin"
@@ -19877,8 +19907,13 @@
     },
     "/api/v1/library/leaving-soon": {
       "get": {
-        "responses": {},
-        "summary": "",
+        "description": "Titles clean-up rules picked, soonest first, with the day each leaves. A Kid sees only titles within their age rating.",
+        "responses": {
+          "200": {
+            "description": "The titles."
+          }
+        },
+        "summary": "Leaving soon",
         "x-holyarrs-part": "media",
         "x-holyarrs-permission": "signed_in",
         "x-holyarrs-scope": "admin"
@@ -34077,6 +34112,7 @@
     },
     "/api/v1/titles/{id}/keep": {
       "get": {
+        "description": "Whether the title is marked Keep and, when a clean-up rule picked it, the day it leaves.",
         "parameters": [
           {
             "in": "path",
@@ -34087,13 +34123,18 @@
             }
           }
         ],
-        "responses": {},
-        "summary": "",
+        "responses": {
+          "200": {
+            "description": "keep and leaves_at."
+          }
+        },
+        "summary": "A title's Keep mark",
         "x-holyarrs-part": "title",
         "x-holyarrs-permission": "signed_in",
         "x-holyarrs-scope": "admin"
       },
       "put": {
+        "description": "{\"keep\": true} keeps every clean-up rule away from the title and takes it off Leaving soon; false lets rules pick it again. Needs the owner or an admin.",
         "parameters": [
           {
             "in": "path",
@@ -34104,8 +34145,12 @@
             }
           }
         ],
-        "responses": {},
-        "summary": "",
+        "responses": {
+          "200": {
+            "description": "The new keep value."
+          }
+        },
+        "summary": "Set a title's Keep mark",
         "x-holyarrs-part": "title",
         "x-holyarrs-permission": "users",
         "x-holyarrs-scope": "admin"
