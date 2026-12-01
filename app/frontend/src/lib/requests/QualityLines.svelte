@@ -12,8 +12,9 @@
 		lines = $bindable(),
 		kind,
 		rules,
+		folders = [],
 		hint
-	}: { lines: QualityLine[]; kind: 'movie' | 'show'; /** The Pick rules a line of this kind can use. */ rules: { id: number; name: string }[]; /** What a line asks for, in words. */ hint: (l: QualityLine) => string } = $props();
+	}: { lines: QualityLine[]; kind: 'movie' | 'show'; /** The Pick rules a line of this kind can use. */ rules: { id: number; name: string }[]; /** The Library folders a line the owner added can use (0: the request folder). */ folders?: { id: number; path: string }[]; /** What a line asks for, in words. */ hint: (l: QualityLine) => string } = $props();
 </script>
 
 <ul class="q-list">
@@ -35,6 +36,15 @@
 						<select id="{id}-rules" class="input" bind:value={lines[i].pick_rules_id} data-testid="q-rules-{kind}-{l.id}">
 							{#each rules as r (r.id)}
 								<option value={r.id}>{r.name}</option>
+							{/each}
+						</select></label
+					>
+					<label class="q-f" for="{id}-folder"
+						><span>{t(kind === 'show' ? 'settings.requests.showFolder' : 'settings.requests.movieFolder')}</span>
+						<select id="{id}-folder" class="input" bind:value={lines[i].library_folder_id} data-testid="q-folder-{kind}-{l.id}">
+							<option value={0}>{t('settings.requests.fourKSameFolder')}</option>
+							{#each folders as f (f.id)}
+								<option value={f.id}>{f.path}</option>
 							{/each}
 						</select></label
 					>
@@ -60,7 +70,7 @@
 	.q-list { display: grid; gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
 	.q-box { display: grid; gap: var(--s-2); padding: var(--s-4) var(--s-4) var(--s-2); border-radius: 16px; background: var(--surface-2); }
 	.q-names { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2) var(--s-3); }
-	.q-names.own { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	.q-names.own { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.q-f { display: grid; gap: var(--s-1); min-width: 0; }
 	.q-f span { font: var(--t-footnote); font-weight: 600; color: var(--text-muted); }
 	.q-box .input { min-height: 44px; width: 100%; background: var(--surface-1); }
