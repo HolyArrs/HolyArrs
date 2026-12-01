@@ -168,6 +168,10 @@ type Service struct {
 
 	cleanup streamingCleanup
 
+	// WatchAdd puts what a person asks for on their Plex watchlist, and
+	// takes it off when the ask is turned down or taken back (nil: never).
+	WatchAdd func(ctx context.Context, add bool, askID int64, users []int64)
+
 	fill     askFill
 	sendMu   sync.Mutex
 	sendTail <-chan struct{}

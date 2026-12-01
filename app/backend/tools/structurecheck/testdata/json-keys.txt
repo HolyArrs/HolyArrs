@@ -50,6 +50,8 @@ RemainingSizeHi
 RemainingSizeLo
 Response
 ScriptStatus
+SearchResult
+SearchResults
 SeriesId
 ServerName
 Source
@@ -93,6 +95,7 @@ addImportListExclusion
 addOptions
 add_cgnat
 add_home_ranges
+add_on
 added
 added_at
 added_names
@@ -1516,6 +1519,7 @@ plex
 plex_available
 plex_friends
 plex_name
+plex_watchlist_add
 plex_watchlists
 plex_watchlists_everyone
 plugin

@@ -297,6 +297,8 @@ type Linker struct {
 	// background one.
 	labelling sync.Mutex
 	stopLabel context.CancelFunc
+	// stopScanLabel ends the tries LabelAfterScan is waiting on.
+	stopScanLabel context.CancelFunc
 	// Langs reads language codes for default tracks.
 	Langs TrackLanguages
 	// tracking lets one default track pass run at a time; stopTracks ends
@@ -478,6 +480,9 @@ func (l *Linker) Stop() {
 	if l.stopLabel != nil {
 		l.stopLabel()
 	}
+	if l.stopScanLabel != nil {
+		l.stopScanLabel()
+	}
 	if l.stopTracks != nil {
 		l.stopTracks()
 	}
@@ -530,6 +535,14 @@ func (l *Linker) Flush(ctx context.Context) {
 		}
 		err := l.Tell(ctx, m, send)
 		l.record(ctx, m, send, err)
+		if err == nil && m.Kind == "plex" {
+			for _, u := range send {
+				if u.Change == sentChange(Created) {
+					l.LabelAfterScan() // new in the Library: label it once Plex has it
+					break
+				}
+			}
+		}
 	}
 }
 
