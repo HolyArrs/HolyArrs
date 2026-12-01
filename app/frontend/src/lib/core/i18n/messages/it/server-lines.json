@@ -2479,5 +2479,6 @@
 	"server.accounts.that-name-is-taken-on-pick": "quel nome è già usato su {name}; scegline un altro",
 	"server.accounts.the-media-server-this-invite-makes": "il server multimediale su cui questo invito crea un account non è più collegato; chiedi a chi ti ha mandato il link",
 	"server.downloads.could-not-move-the-replaced-download": "Impossibile spostare il download sostituito in {cat} su {name}: {error}; HolyArrs riproverà al prossimo miglioramento",
-	"server.downloads.moved-to-after-its-file-was": "Spostato in {cat} dopo la sostituzione del suo file"
+	"server.downloads.moved-to-after-its-file-was": "Spostato in {cat} dopo la sostituzione del suo file",
+	"server.music.words-are-for-movies-and-shows": "le parole sono per film e serie; un album si cerca per artista e album"
 }
