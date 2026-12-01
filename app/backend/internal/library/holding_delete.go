@@ -21,6 +21,21 @@ func (s *Service) DeleteHeld(ctx context.Context, ids []int64, by domain.Actor) 
 	unlock := s.Store.LockFiles()
 	defer unlock()
 	var out []RestoreResult
+	// One activity line per day folder, like the daily clean, not one per File.
+	type dayKey struct {
+		lf     int64
+		day    string
+		folder string
+	}
+	gone := map[dayKey]int{}
+	var order []dayKey
+	defer func() {
+		for _, k := range order {
+			s.Emit(ctx, &domain.Event{Actor: by, Kind: domain.EventHoldingCleaned,
+				Summary: fmt.Sprintf("Emptied %d from %s in the holding folder of %s", gone[k], k.day, k.folder),
+				Data:    map[string]any{"library_folder_id": k.lf, "day": k.day, "files": gone[k], "by_hand": true}})
+		}
+	}()
 	for _, id := range ids {
 		rows, err := s.heldFiles(ctx, id, 0)
 		if err != nil {
@@ -31,41 +46,46 @@ func (s *Service) DeleteHeld(ctx context.Context, ids []int64, by domain.Actor) 
 			continue
 		}
 		h := rows[0]
-		why, err := s.deleteHeldOne(ctx, by, &h)
+		why, day, err := s.deleteHeldOne(ctx, by, &h)
 		if err != nil {
 			return out, err
 		}
 		if why == "" {
 			why = "deleted"
+			k := dayKey{h.lfID, day, h.Folder}
+			if gone[k] == 0 {
+				order = append(order, k)
+			}
+			gone[k]++
 		}
 		out = append(out, RestoreResult{ID: id, Path: h.Path, Result: why})
 	}
 	return out, nil
 }
 
-// deleteHeldOne removes one held File from the disk; a non-empty answer
-// says why it stayed.
-func (s *Service) deleteHeldOne(ctx context.Context, by domain.Actor, h *heldRow) (string, error) {
+// deleteHeldOne removes one held File from the disk and names its day
+// folder; a non-empty why says why it stayed.
+func (s *Service) deleteHeldOne(ctx context.Context, by domain.Actor, h *heldRow) (why, day string, err error) {
 	var protected int
 	if err := s.Store.Read().QueryRowContext(ctx, "SELECT protected FROM files WHERE id = ?", h.ID).Scan(&protected); err != nil {
-		return "", err
+		return "", "", err
 	}
 	if protected == 1 {
-		return "a protected copy is kept", nil
+		return "a protected copy is kept", "", nil
 	}
 	day, _, ok := strings.Cut(strings.TrimPrefix(h.HeldPath, importer.HoldingDir+"/"), "/")
 	if !ok {
-		return "not in a holding folder", nil
+		return "not in a holding folder", "", nil
 	}
 	prefix := importer.HoldingDir + "/" + day + "/"
 	stop := filepath.Join(h.root, importer.HoldingDir, day)
 	full := filepath.Join(h.root, filepath.FromSlash(h.HeldPath))
 	dir := filepath.Dir(full)
 	if !importer.InsideReal(stop, dir) {
-		return "not in a holding folder", nil // a path or link leading out of the day folder
+		return "not in a holding folder", "", nil // a path or link leading out of the day folder
 	}
 	if err := os.Remove(full); err != nil && !os.IsNotExist(err) {
-		return "", err
+		return "", "", err
 	}
 	// The subtitles held with it (its file_held event names them) go too.
 	var raw sql.NullString
@@ -86,7 +106,7 @@ func (s *Service) deleteHeldOne(ctx context.Context, by domain.Actor, h *heldRow
 		}
 	}
 	if err := s.markHeldGone(ctx, by, h.lfID, h.HeldPath, h.HeldPath); err != nil {
-		return "", err
+		return "", "", err
 	}
 	// Remove the folders this left empty, up to the day folder.
 	for d := dir; ; d = filepath.Dir(d) {
@@ -94,8 +114,5 @@ func (s *Service) deleteHeldOne(ctx context.Context, by domain.Actor, h *heldRow
 			break
 		}
 	}
-	s.Emit(ctx, &domain.Event{Actor: by, Kind: domain.EventHoldingCleaned, TitleID: &h.TitleID,
-		Summary: fmt.Sprintf("Emptied %d from %s in the holding folder of %s", 1, day, h.Folder),
-		Data:    map[string]any{"library_folder_id": h.lfID, "day": day, "files": 1, "file_id": h.ID, "by_hand": true}})
-	return "", nil
+	return "", day, nil
 }

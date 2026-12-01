@@ -78,6 +78,10 @@ func TestHoldingDeleteNowAPI(t *testing.T) {
 	if b := string(do(t, "GET", url+"/api/v1/holding", "", 200)); !strings.Contains(b, `"files":[]`) {
 		t.Fatalf("after %s", b)
 	}
+	// One activity line, marked as done by hand.
+	if ev := string(do(t, "GET", url+"/api/v1/events?kind=holding_cleaned", "", 200)); strings.Count(ev, "\"by_hand\":true") != 1 {
+		t.Fatalf("events %s", ev)
+	}
 	// A second time: nothing there any more, nothing breaks, nothing restores.
 	b = string(do(t, "POST", url+"/api/v1/holding/delete", `{"ids":[`+itoa(fid)+`]}`, 200))
 	if !strings.Contains(b, `not in a holding folder`) {
