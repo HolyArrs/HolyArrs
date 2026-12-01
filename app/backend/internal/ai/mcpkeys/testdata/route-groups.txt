@@ -308,6 +308,7 @@ GET /api/v1/titles/{id}/rename see
 GET /api/v1/titles/{id}/search-outcome see
 GET /api/v1/titles/{id}/seasons see
 GET /api/v1/titles/{id}/subtitles see
+GET /api/v1/titles/{id}/versions/{vid}/relink see
 GET /api/v1/trailer/batch see
 GET /api/v1/trailer/stream/{id}/manifest.m3u8 see
 GET /api/v1/trailer/stream/{id}/seg/{n} see
@@ -505,6 +506,7 @@ POST /api/v1/files/{id}/subtitles/translate add
 POST /api/v1/health/checks/run settings
 POST /api/v1/hidden add
 POST /api/v1/holding/clean delete
+POST /api/v1/holding/delete delete
 POST /api/v1/holding/restore control
 POST /api/v1/languages/{code} add
 POST /api/v1/library-folders settings
@@ -632,7 +634,6 @@ POST /api/v1/titles/{id}/subtitles/clean delete
 POST /api/v1/titles/{id}/versions add
 POST /api/v1/titles/{id}/versions/{vid}/adopt add
 POST /api/v1/titles/{id}/versions/{vid}/relink add
-GET /api/v1/titles/{id}/versions/{vid}/relink see
 POST /api/v1/users/invites admin
 POST /api/v1/users/new-people/apply admin
 POST /api/v1/users/{id}/password admin
