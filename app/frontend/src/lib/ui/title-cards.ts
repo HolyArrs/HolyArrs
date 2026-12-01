@@ -6,7 +6,6 @@ import { factsOf, titleStatus, type Audience } from './title-status.ts';
 import type { Component } from 'svelte';
 import type { Ask, AskBrief, AskState, TitleView } from '../core/types.ts';
 import { t } from '#lib/core/i18n/i18n.svelte.ts';
-import { serverWords } from '#lib/core/i18n/server-words.ts';
 
 export type CardKind = 'movie' | 'show' | 'artist';
 
@@ -174,7 +173,7 @@ export function discoverCard(d: ProviderItem, row: string): ExploreCard {
 		name: d.name,
 		year: d.year,
 		image: d.poster ?? null,
-		subtitle: [d.year ? String(d.year) : '', ...(d.genres ?? []).slice(0, 2).map((g) => serverWords(g))].filter(Boolean).join(' · ') || undefined,
+		subtitle: d.year ? String(d.year) : undefined,
 		titleId: d.in_library ? d.title_id : undefined,
 		ref: `tmdb:${d.tmdb_id}`,
 		status: d.in_library ? 'in_library' : d.ask && d.ask.state !== 'turned_down' ? titleStatus({ ask: d.ask.state }, 'staff').kind : undefined,
