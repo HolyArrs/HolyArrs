@@ -19,6 +19,7 @@
 	import { createSearchBrowse } from '#lib/discover/index.ts';
 	import { type IconName } from '#lib/ui/Icon.svelte';
 	import Button from '#lib/ui/Button.svelte';
+	import LoadError from '#lib/ui/LoadError.svelte';
 	import SegmentedControl from '#lib/ui/SegmentedControl.svelte';
 	import Shelf from '#lib/ui/Shelf.svelte';
 	import WideCard from '#lib/ui/WideCard.svelte';
@@ -538,6 +539,8 @@
 				</div>
 				{#if browse.catItems === null}
 					<div class="grid-sk" aria-busy="true" aria-label={t('discover.search.loadingTitles')}><SkGrid kind="wide" min="var(--title-item)" count={12} /></div>
+				{:else if browse.catFailed}
+					<LoadError hasData={false} onretry={browse.retryCat} />
 				{:else if browse.catCards.length === 0}
 					<div class="empty"><h2 class="h2">{t('discover.search.nothingHereYet')}</h2><p class="muted">{t('discover.search.noTitlesFitThis')}</p></div>
 				{:else}
