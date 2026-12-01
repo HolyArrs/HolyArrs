@@ -168,6 +168,7 @@ var routeOwners = map[string]Owner{
 	"GET /api/v1/titles/{id}/copies":                    ByTitle,
 	"POST /api/v1/titles/{id}/versions/{vid}/adopt":     ByTitle,
 	"POST /api/v1/titles/{id}/versions/{vid}/relink":    ByTitle,
+	"GET /api/v1/titles/{id}/versions/{vid}/relink":     ByTitle,
 	"GET /api/v1/people/search":                         movies,
 	"GET /api/v1/people/popular":                        movies,
 	"GET /api/v1/people/shelves":                        movies,

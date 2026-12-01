@@ -342,6 +342,7 @@
 	"mediafiles.copy.relinkNote": "HolyArrs ค้นหาเรื่องนี้ใน {folder} หากคุณเปลี่ยนชื่อหรือย้ายโฟลเดอร์นั้น ให้พิมพ์ชื่อใหม่ตามที่เป็นอยู่ตอนนี้ภายในโฟลเดอร์ไลบรารี",
 	"mediafiles.copy.relinkFolder": "ชื่อโฟลเดอร์",
 	"mediafiles.copy.relinkGo": "ใช้โฟลเดอร์นี้",
+	"mediafiles.copy.relinkFound": "พบบนดิสก์",
 	"mediafiles.copy.relinked": "บันทึกโฟลเดอร์แล้ว กำลังตรวจไฟล์อีกครั้ง",
 	"mediafiles.copy.understand": "ฉันเข้าใจว่าการนี้จะยกเลิกการป้องกันสำเนา",
 	"mediafiles.copy.removeProtection": "ยกเลิกการป้องกัน",

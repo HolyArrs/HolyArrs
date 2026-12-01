@@ -342,6 +342,7 @@
 	"mediafiles.copy.relinkNote": "HolyArrs leter etter denne tittelen i {folder}. Hvis du har omdøpt eller flyttet mappen, skriv det nye navnet slik det er nå inne i Bibliotek-mappen.",
 	"mediafiles.copy.relinkFolder": "Mappenavn",
 	"mediafiles.copy.relinkGo": "Bruk denne mappen",
+	"mediafiles.copy.relinkFound": "Funnet på disken",
 	"mediafiles.copy.relinked": "Mappen er lagret. Filene i den sjekkes på nytt.",
 	"mediafiles.copy.understand": "Jeg forstår at dette fjerner beskyttelsen av kopien",
 	"mediafiles.copy.removeProtection": "Fjern beskyttelsen",

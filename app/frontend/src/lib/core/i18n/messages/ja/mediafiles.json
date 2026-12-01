@@ -343,6 +343,7 @@
 	"mediafiles.copy.relinkNote": "HolyArrs はこの作品を {folder} で探します。そのフォルダーの名前を変えたり移動したりした場合は、ライブラリフォルダー内の現在の名前を入力してください。",
 	"mediafiles.copy.relinkFolder": "フォルダー名",
 	"mediafiles.copy.relinkGo": "このフォルダーを使う",
+	"mediafiles.copy.relinkFound": "ディスク上で見つかりました",
 	"mediafiles.copy.relinked": "フォルダーを保存しました。中のファイルを再確認します。",
 	"mediafiles.copy.understand": "このコピーの保護が解除されることを理解しました",
 	"mediafiles.copy.removeProtection": "保護を解除",

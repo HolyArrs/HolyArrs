@@ -342,6 +342,7 @@
 	"mediafiles.copy.relinkNote": "HolyArrs mencari judul ini di {folder}. Jika kamu mengganti nama atau memindahkan folder itu, ketik nama barunya seperti yang sekarang ada di dalam folder Pustaka.",
 	"mediafiles.copy.relinkFolder": "Nama folder",
 	"mediafiles.copy.relinkGo": "Pakai folder ini",
+	"mediafiles.copy.relinkFound": "Ditemukan di disk",
 	"mediafiles.copy.relinked": "Folder disimpan. File-nya diperiksa lagi.",
 	"mediafiles.copy.understand": "Saya mengerti ini menghapus perlindungan salinan",
 	"mediafiles.copy.removeProtection": "Hapus perlindungan",

@@ -343,6 +343,7 @@
 	"mediafiles.copy.relinkNote": "HolyArrs looks for this title in {folder}. If you renamed or moved that folder, type its new name as it is now inside the Library folder.",
 	"mediafiles.copy.relinkFolder": "Folder name",
 	"mediafiles.copy.relinkGo": "Use this folder",
+	"mediafiles.copy.relinkFound": "Found on disk",
 	"mediafiles.copy.relinked": "Folder saved. Its files are checked again.",
 	"mediafiles.copy.understand": "I understand this removes the copy's protection",
 	"mediafiles.copy.removeProtection": "Remove protection",

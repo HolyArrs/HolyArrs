@@ -342,6 +342,7 @@
 	"mediafiles.copy.relinkNote": "Hinahanap ng HolyArrs ang titulong ito sa {folder}. Kung pinalitan mo ang pangalan o inilipat ang folder na iyon, i-type ang bago nitong pangalan kung ano ito ngayon sa loob ng folder ng Library.",
 	"mediafiles.copy.relinkFolder": "Pangalan ng folder",
 	"mediafiles.copy.relinkGo": "Gamitin ang folder na ito",
+	"mediafiles.copy.relinkFound": "Nakita sa disk",
 	"mediafiles.copy.relinked": "Na-save ang folder. Susuriin muli ang mga file nito.",
 	"mediafiles.copy.understand": "Naiintindihan kong aalisin nito ang proteksyon ng kopya",
 	"mediafiles.copy.removeProtection": "Alisin ang proteksyon",

@@ -343,6 +343,7 @@
 	"mediafiles.copy.relinkNote": "HolyArrs sucht diesen Titel in {folder}. Wenn du den Ordner umbenannt oder verschoben hast, gib seinen neuen Namen so ein, wie er jetzt im Bibliotheksordner heißt.",
 	"mediafiles.copy.relinkFolder": "Ordnername",
 	"mediafiles.copy.relinkGo": "Diesen Ordner nutzen",
+	"mediafiles.copy.relinkFound": "Auf der Festplatte gefunden",
 	"mediafiles.copy.relinked": "Ordner gespeichert. Seine Dateien werden erneut geprüft.",
 	"mediafiles.copy.understand": "Ich verstehe, dass dies den Schutz der Kopie aufhebt",
 	"mediafiles.copy.removeProtection": "Schutz aufheben",

@@ -343,6 +343,7 @@
 	"mediafiles.copy.relinkNote": "يبحث HolyArrs عن هذا العنوان في {folder}. إذا غيّرت اسم هذا المجلد أو نقلته، اكتب اسمه الجديد كما هو الآن داخل مجلد المكتبة.",
 	"mediafiles.copy.relinkFolder": "اسم المجلد",
 	"mediafiles.copy.relinkGo": "استخدم هذا المجلد",
+	"mediafiles.copy.relinkFound": "موجود على القرص",
 	"mediafiles.copy.relinked": "تم حفظ المجلد. تُفحص ملفاته من جديد.",
 	"mediafiles.copy.understand": "أدرك أن هذا يزيل حماية النسخة",
 	"mediafiles.copy.removeProtection": "أزل الحماية",

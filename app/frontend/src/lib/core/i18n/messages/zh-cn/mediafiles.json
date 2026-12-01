@@ -343,6 +343,7 @@
 	"mediafiles.copy.relinkNote": "HolyArrs 会在 {folder} 中查找这个条目。如果你重命名或移动了该文件夹，请输入它现在在媒体库文件夹内的新名称。",
 	"mediafiles.copy.relinkFolder": "文件夹名称",
 	"mediafiles.copy.relinkGo": "使用此文件夹",
+	"mediafiles.copy.relinkFound": "在磁盘上找到",
 	"mediafiles.copy.relinked": "文件夹已保存，其中的文件将重新检查。",
 	"mediafiles.copy.understand": "我明白这会取消这个副本的保护",
 	"mediafiles.copy.removeProtection": "取消保护",

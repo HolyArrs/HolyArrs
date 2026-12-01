@@ -342,6 +342,7 @@
 	"mediafiles.copy.relinkNote": "HolyArrs etsii tätä nimikettä kansiosta {folder}. Jos nimesit kansion uudelleen tai siirsit sen, kirjoita sen uusi nimi sellaisena kuin se nyt on Kirjaston kansion sisällä.",
 	"mediafiles.copy.relinkFolder": "Kansion nimi",
 	"mediafiles.copy.relinkGo": "Käytä tätä kansiota",
+	"mediafiles.copy.relinkFound": "Löytyi levyltä",
 	"mediafiles.copy.relinked": "Kansio tallennettu. Sen tiedostot tarkistetaan uudelleen.",
 	"mediafiles.copy.understand": "Ymmärrän, että tämä poistaa kopion suojauksen",
 	"mediafiles.copy.removeProtection": "Poista suojaus",

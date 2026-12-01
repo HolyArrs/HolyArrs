@@ -35490,7 +35490,9 @@
       }
     },
     "/api/v1/titles/{id}/versions/{vid}/relink": {
-      "post": {
+      "get": {
+        "description": "Folders beside this Version's old one that no other title uses and that hold its missing files under the same names (found), best first; with no missing files, folders whose name holds the title's name. missing is how many files are gone.",
+        "operationId": "getVersionRelinkFolders",
         "parameters": [
           {
             "in": "path",
@@ -35509,8 +35511,70 @@
             }
           }
         ],
-        "responses": {},
-        "summary": "",
+        "responses": {
+          "200": {
+            "description": "The folders to offer and the count of missing files."
+          },
+          "404": {
+            "description": "No such title or Version."
+          }
+        },
+        "summary": "List folders a renamed Version may now be in",
+        "x-holyarrs-part": "title",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "read"
+      },
+      "post": {
+        "description": "Points a Version at the folder its title now has inside the same Library folder, after it was renamed outside HolyArrs. File paths follow the new folder and the title is scanned again; nothing on disk moves.",
+        "operationId": "relinkVersionFolder",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "vid",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "folder": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "folder"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The rescan counts."
+          },
+          "400": {
+            "description": "The folder does not exist, leaves the Library folder, or is used by or around another title."
+          },
+          "404": {
+            "description": "No such title or Version."
+          }
+        },
+        "summary": "Point a Version at its renamed folder",
         "x-holyarrs-part": "title",
         "x-holyarrs-permission": "manage_library",
         "x-holyarrs-scope": "write"

@@ -342,6 +342,7 @@
 	"mediafiles.copy.relinkNote": "HolyArrs mencari tajuk ini dalam {folder}. Jika anda menamakan semula atau mengalihkan folder itu, taip nama barunya seperti sekarang di dalam folder Pustaka.",
 	"mediafiles.copy.relinkFolder": "Nama folder",
 	"mediafiles.copy.relinkGo": "Guna folder ini",
+	"mediafiles.copy.relinkFound": "Ditemui pada cakera",
 	"mediafiles.copy.relinked": "Folder disimpan. Failnya disemak semula.",
 	"mediafiles.copy.understand": "Saya faham ini membuang perlindungan salinan",
 	"mediafiles.copy.removeProtection": "Buang perlindungan",

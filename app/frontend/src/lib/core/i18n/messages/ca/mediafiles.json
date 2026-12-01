@@ -342,6 +342,7 @@
 	"mediafiles.copy.relinkNote": "HolyArrs busca aquest títol a {folder}. Si has canviat el nom d'aquesta carpeta o l'has moguda, escriu el nom nou tal com és ara dins de la carpeta de la Biblioteca.",
 	"mediafiles.copy.relinkFolder": "Nom de la carpeta",
 	"mediafiles.copy.relinkGo": "Fes servir aquesta carpeta",
+	"mediafiles.copy.relinkFound": "Trobat al disc",
 	"mediafiles.copy.relinked": "Carpeta desada. Els fitxers es tornen a comprovar.",
 	"mediafiles.copy.understand": "Entenc que això elimina la protecció de la còpia",
 	"mediafiles.copy.removeProtection": "Elimina la protecció",

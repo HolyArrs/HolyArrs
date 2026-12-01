@@ -343,6 +343,7 @@
 	"mediafiles.copy.relinkNote": "HolyArrs zoekt deze titel in {folder}. Als je die map hebt hernoemd of verplaatst, typ dan de nieuwe naam zoals die nu is binnen de Bibliotheekmap.",
 	"mediafiles.copy.relinkFolder": "Mapnaam",
 	"mediafiles.copy.relinkGo": "Deze map gebruiken",
+	"mediafiles.copy.relinkFound": "Gevonden op schijf",
 	"mediafiles.copy.relinked": "Map opgeslagen. De bestanden worden opnieuw gecontroleerd.",
 	"mediafiles.copy.understand": "Ik begrijp dat dit de bescherming van de kopie verwijdert",
 	"mediafiles.copy.removeProtection": "Bescherming verwijderen",

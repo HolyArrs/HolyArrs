@@ -342,6 +342,7 @@
 	"mediafiles.copy.relinkNote": "HolyArrs tìm tựa này trong {folder}. Nếu bạn đã đổi tên hoặc di chuyển thư mục đó, hãy nhập tên mới như hiện tại bên trong thư mục Thư viện.",
 	"mediafiles.copy.relinkFolder": "Tên thư mục",
 	"mediafiles.copy.relinkGo": "Dùng thư mục này",
+	"mediafiles.copy.relinkFound": "Tìm thấy trên ổ đĩa",
 	"mediafiles.copy.relinked": "Đã lưu thư mục. Các tệp của nó sẽ được kiểm tra lại.",
 	"mediafiles.copy.understand": "Tôi hiểu rằng việc này gỡ bảo vệ của bản sao",
 	"mediafiles.copy.removeProtection": "Gỡ bảo vệ",

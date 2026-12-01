@@ -342,6 +342,7 @@
 	"mediafiles.copy.relinkNote": "O HolyArrs procura este título em {folder}. Se mudou o nome ou moveu essa pasta, escreva o novo nome tal como está agora dentro da pasta da Biblioteca.",
 	"mediafiles.copy.relinkFolder": "Nome da pasta",
 	"mediafiles.copy.relinkGo": "Usar esta pasta",
+	"mediafiles.copy.relinkFound": "Encontrado no disco",
 	"mediafiles.copy.relinked": "Pasta guardada. Os ficheiros dela são verificados de novo.",
 	"mediafiles.copy.understand": "Compreendo que isto remove a proteção da cópia",
 	"mediafiles.copy.removeProtection": "Remover proteção",

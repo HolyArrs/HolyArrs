@@ -342,6 +342,7 @@
 	"mediafiles.copy.relinkNote": "HolyArrs இந்தத் தலைப்பை {folder} இல் தேடுகிறது. அந்தக் கோப்புறையை மறுபெயரிட்டிருந்தால் அல்லது நகர்த்தியிருந்தால், நூலகக் கோப்புறைக்குள் இப்போது உள்ளபடி அதன் புதிய பெயரை உள்ளிடுங்கள்.",
 	"mediafiles.copy.relinkFolder": "கோப்புறையின் பெயர்",
 	"mediafiles.copy.relinkGo": "இந்தக் கோப்புறையைப் பயன்படுத்து",
+	"mediafiles.copy.relinkFound": "வட்டில் கண்டறியப்பட்டது",
 	"mediafiles.copy.relinked": "கோப்புறை சேமிக்கப்பட்டது. அதன் கோப்புகள் மீண்டும் சரிபார்க்கப்படும்.",
 	"mediafiles.copy.understand": "இந்தப் பிரதியின் பாதுகாப்பு நீக்கப்படும் என்பதைப் புரிந்துகொள்கிறேன்",
 	"mediafiles.copy.removeProtection": "பாதுகாப்பை நீக்கு",

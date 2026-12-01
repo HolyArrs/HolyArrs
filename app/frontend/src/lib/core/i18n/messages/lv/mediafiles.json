@@ -342,6 +342,7 @@
 	"mediafiles.copy.relinkNote": "HolyArrs meklē šo nosaukumu mapē {folder}. Ja mapi pārdēvējāt vai pārvietojāt, ierakstiet tās jauno nosaukumu tādu, kāds tas tagad ir Bibliotēkas mapes iekšpusē.",
 	"mediafiles.copy.relinkFolder": "Mapes nosaukums",
 	"mediafiles.copy.relinkGo": "Izmantot šo mapi",
+	"mediafiles.copy.relinkFound": "Atrasts diskā",
 	"mediafiles.copy.relinked": "Mape saglabāta. Tās faili tiek pārbaudīti vēlreiz.",
 	"mediafiles.copy.understand": "Es saprotu, ka tas noņem kopijas aizsardzību",
 	"mediafiles.copy.removeProtection": "Noņemt aizsardzību",

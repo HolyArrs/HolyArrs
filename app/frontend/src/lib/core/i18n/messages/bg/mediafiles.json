@@ -342,6 +342,7 @@
 	"mediafiles.copy.relinkNote": "HolyArrs търси това заглавие в {folder}. Ако сте преименували или преместили папката, въведете новото ѝ име, както е сега, в папката на Медиатеката.",
 	"mediafiles.copy.relinkFolder": "Име на папката",
 	"mediafiles.copy.relinkGo": "Ползване на тази папка",
+	"mediafiles.copy.relinkFound": "Намерено на диска",
 	"mediafiles.copy.relinked": "Папката е запазена. Файловете ѝ се проверяват отново.",
 	"mediafiles.copy.understand": "Разбирам, че това премахва защитата на копието",
 	"mediafiles.copy.removeProtection": "Премахване на защитата",

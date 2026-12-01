@@ -342,6 +342,7 @@
 	"mediafiles.copy.relinkNote": "HolyArrs caută acest titlu în {folder}. Dacă ai redenumit sau mutat dosarul, scrie noul nume așa cum este acum în dosarul Bibliotecii.",
 	"mediafiles.copy.relinkFolder": "Numele dosarului",
 	"mediafiles.copy.relinkGo": "Folosește acest dosar",
+	"mediafiles.copy.relinkFound": "Găsit pe disc",
 	"mediafiles.copy.relinked": "Dosar salvat. Fișierele lui sunt verificate din nou.",
 	"mediafiles.copy.understand": "Înțeleg că asta elimină protecția copiei",
 	"mediafiles.copy.removeProtection": "Elimină protecția",

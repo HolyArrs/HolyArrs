@@ -21,6 +21,25 @@ func RelinkVersionFolderTx(tx *sql.Tx, versionID int64, old, next, now, by strin
 	return err
 }
 
+// VersionMissingPaths lists the paths, relative to the Library folder, of a
+// Version's files that are gone from disk.
+func VersionMissingPaths(ctx context.Context, q database.Lister, versionID int64) ([]string, error) {
+	rows, err := q.QueryContext(ctx, "SELECT relative_path FROM files WHERE version_id = ? AND state = 'missing' ORDER BY id LIMIT 200", versionID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var out []string
+	for rows.Next() {
+		var p string
+		if err := rows.Scan(&p); err != nil {
+			return nil, err
+		}
+		out = append(out, p)
+	}
+	return out, rows.Err()
+}
+
 // VersionFolderNested says a Version of another title still in the Library
 // has its folder inside folder, or folder lies inside its folder: a
 // Version pointed there would take that title's files.

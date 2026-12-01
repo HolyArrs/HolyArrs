@@ -342,6 +342,7 @@
 	"mediafiles.copy.relinkNote": "HolyArrs ieško šio pavadinimo aplanke {folder}. Jei aplanką pervadinote ar perkėlėte, įveskite jo naują pavadinimą tokį, koks jis dabar yra Bibliotekos aplanko viduje.",
 	"mediafiles.copy.relinkFolder": "Aplanko pavadinimas",
 	"mediafiles.copy.relinkGo": "Naudoti šį aplanką",
+	"mediafiles.copy.relinkFound": "Rasta diske",
 	"mediafiles.copy.relinked": "Aplankas išsaugotas. Jo failai tikrinami iš naujo.",
 	"mediafiles.copy.understand": "Suprantu, kad tai pašalina kopijos apsaugą",
 	"mediafiles.copy.removeProtection": "Pašalinti apsaugą",

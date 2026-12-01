@@ -342,6 +342,7 @@
 	"mediafiles.copy.relinkNote": "HolyArrs hľadá tento titul v priečinku {folder}. Ak ste priečinok premenovali alebo presunuli, napíšte jeho nový názov tak, ako je teraz vnútri priečinka Knižnice.",
 	"mediafiles.copy.relinkFolder": "Názov priečinka",
 	"mediafiles.copy.relinkGo": "Použiť tento priečinok",
+	"mediafiles.copy.relinkFound": "Nájdené na disku",
 	"mediafiles.copy.relinked": "Priečinok je uložený. Jeho súbory sa znova kontrolujú.",
 	"mediafiles.copy.understand": "Rozumiem, že tým sa odstráni ochrana kópie",
 	"mediafiles.copy.removeProtection": "Odstrániť ochranu",

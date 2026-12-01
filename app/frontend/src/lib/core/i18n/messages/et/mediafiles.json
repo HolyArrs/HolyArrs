@@ -342,6 +342,7 @@
 	"mediafiles.copy.relinkNote": "HolyArrs otsib seda pealkirja kaustast {folder}. Kui nimetasid kausta ümber või tõstsid selle, kirjuta selle uus nimi nii, nagu see on nüüd Meediakogu kausta sees.",
 	"mediafiles.copy.relinkFolder": "Kausta nimi",
 	"mediafiles.copy.relinkGo": "Kasuta seda kausta",
+	"mediafiles.copy.relinkFound": "Leitud kettalt",
 	"mediafiles.copy.relinked": "Kaust salvestatud. Selle faile kontrollitakse uuesti.",
 	"mediafiles.copy.understand": "Saan aru, et see eemaldab koopia kaitse",
 	"mediafiles.copy.removeProtection": "Eemalda kaitse",

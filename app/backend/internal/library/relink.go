@@ -7,6 +7,7 @@ import (
 	"os"
 	"path"
 	"path/filepath"
+	"sort"
 	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
@@ -76,4 +77,104 @@ func (s *Service) relinkFolder(ctx context.Context, titleID, versionID int64, fo
 	return s.Store.Write(ctx, func(tx *sql.Tx) error {
 		return mediafiles.RelinkVersionFolderTx(tx, v.ID, old, next, now, ActorText(by))
 	})
+}
+
+// RelinkCandidate is a folder a renamed Version may now be in: Found counts
+// its missing files that are there under the same names.
+type RelinkCandidate struct {
+	Folder string `json:"folder"`
+	Found  int    `json:"found"`
+}
+
+// RelinkCandidates lists the folders beside a Version's old one that no
+// other title uses and that hold its missing files, best first, or whose
+// name holds the title's name when it has none. The person still picks.
+func (s *Service) RelinkCandidates(ctx context.Context, titleID, versionID int64) ([]RelinkCandidate, int, error) {
+	v, err := versionOf(ctx, s.Store.Read(), titleID, versionID)
+	if err != nil {
+		return nil, 0, err
+	}
+	var t mediafiles.Title
+	if err := database.Get(ctx, s.Store.Read(), "titles", titleID, &t); err != nil {
+		return nil, 0, err
+	}
+	out := []RelinkCandidate{}
+	if t.State == "removed" || v.SharedFolder || v.FolderName == "" {
+		return out, 0, nil
+	}
+	var lf mediafiles.LibraryFolder
+	if err := database.Get(ctx, s.Store.Read(), "library_folders", v.LibraryFolderID, &lf); err != nil {
+		return nil, 0, err
+	}
+	missing, err := mediafiles.VersionMissingPaths(ctx, s.Store.Read(), v.ID)
+	if err != nil {
+		return nil, 0, err
+	}
+	// Each missing file's path under the old folder.
+	var rest []string
+	for _, p := range missing {
+		if r, ok := strings.CutPrefix(p, v.FolderName+"/"); ok {
+			rest = append(rest, r)
+		}
+	}
+	parent := path.Dir(v.FolderName)
+	entries, err := os.ReadDir(filepath.Join(lf.Path, filepath.FromSlash(parent)))
+	if err != nil {
+		return out, len(rest), nil
+	}
+	want := nameWords(t.Name)
+	for i, e := range entries {
+		if i >= 5000 {
+			break
+		}
+		if !e.IsDir() || strings.HasPrefix(e.Name(), ".") {
+			continue
+		}
+		cand := path.Join(parent, e.Name())
+		if cand == v.FolderName {
+			continue
+		}
+		dir := filepath.Join(lf.Path, filepath.FromSlash(cand))
+		found := 0
+		for _, r := range rest {
+			if fi, err := os.Stat(filepath.Join(dir, filepath.FromSlash(r))); err == nil && !fi.IsDir() {
+				found++
+			}
+		}
+		if found == 0 && (len(rest) > 0 || strings.TrimSpace(want) == "" || !strings.Contains(nameWords(e.Name()), want)) {
+			continue
+		}
+		if !importer.InsideReal(lf.Path, dir) {
+			continue
+		}
+		if taken, err := mediafiles.VersionFolderTaken(ctx, s.Store.Read(), lf.ID, cand); err != nil {
+			return nil, 0, err
+		} else if taken && !strings.EqualFold(cand, v.FolderName) {
+			continue
+		}
+		if nested, err := mediafiles.VersionFolderNested(ctx, s.Store.Read(), lf.ID, v.ID, cand); err != nil {
+			return nil, 0, err
+		} else if nested {
+			continue
+		}
+		out = append(out, RelinkCandidate{Folder: cand, Found: found})
+	}
+	sort.SliceStable(out, func(i, j int) bool {
+		if out[i].Found != out[j].Found {
+			return out[i].Found > out[j].Found
+		}
+		return out[i].Folder < out[j].Folder
+	})
+	if len(out) > 10 {
+		out = out[:10]
+	}
+	return out, len(rest), nil
+}
+
+// nameWords is a name in lower case with only its letters and digits, one
+// space between words: "Dune: Part Two (2024)" and "dune.part.two" meet.
+func nameWords(s string) string {
+	return " " + strings.Join(strings.FieldsFunc(strings.ToLower(s), func(c rune) bool {
+		return !(c >= 'a' && c <= 'z' || c >= '0' && c <= '9' || c > 127)
+	}), " ") + " "
 }

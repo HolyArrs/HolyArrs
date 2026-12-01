@@ -343,6 +343,7 @@
 	"mediafiles.copy.relinkNote": "HolyArrs bu yapımı {folder} içinde arar. O klasörü yeniden adlandırdıysanız veya taşıdıysanız, yeni adını Kütüphane klasörünün içinde şu an olduğu gibi yazın.",
 	"mediafiles.copy.relinkFolder": "Klasör adı",
 	"mediafiles.copy.relinkGo": "Bu klasörü kullan",
+	"mediafiles.copy.relinkFound": "Diskte bulundu",
 	"mediafiles.copy.relinked": "Klasör kaydedildi. Dosyaları yeniden denetleniyor.",
 	"mediafiles.copy.understand": "Bunun kopyanın korumasını kaldırdığını anlıyorum",
 	"mediafiles.copy.removeProtection": "Korumayı kaldır",

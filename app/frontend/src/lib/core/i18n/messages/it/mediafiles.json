@@ -343,6 +343,7 @@
 	"mediafiles.copy.relinkNote": "HolyArrs cerca questo titolo in {folder}. Se hai rinominato o spostato quella cartella, scrivi il suo nuovo nome com'è ora dentro la cartella della Libreria.",
 	"mediafiles.copy.relinkFolder": "Nome della cartella",
 	"mediafiles.copy.relinkGo": "Usa questa cartella",
+	"mediafiles.copy.relinkFound": "Trovato sul disco",
 	"mediafiles.copy.relinked": "Cartella salvata. I suoi file vengono ricontrollati.",
 	"mediafiles.copy.understand": "Ho capito che questo toglie la protezione alla copia",
 	"mediafiles.copy.removeProtection": "Togli la protezione",

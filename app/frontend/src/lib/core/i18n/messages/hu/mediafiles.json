@@ -342,6 +342,7 @@
 	"mediafiles.copy.relinkNote": "A HolyArrs ezt a címet a(z) {folder} mappában keresi. Ha átnevezted vagy áthelyezted a mappát, írd be az új nevét úgy, ahogy most a Könyvtár mappáján belül van.",
 	"mediafiles.copy.relinkFolder": "Mappa neve",
 	"mediafiles.copy.relinkGo": "Ezt a mappát használom",
+	"mediafiles.copy.relinkFound": "Megtalálva a lemezen",
 	"mediafiles.copy.relinked": "A mappa mentve. A fájljait újra ellenőrizzük.",
 	"mediafiles.copy.understand": "Tudomásul veszem, hogy ez eltávolítja a másolat védelmét",
 	"mediafiles.copy.removeProtection": "Védelem eltávolítása",

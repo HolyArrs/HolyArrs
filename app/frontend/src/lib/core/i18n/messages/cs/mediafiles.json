@@ -342,6 +342,7 @@
 	"mediafiles.copy.relinkNote": "HolyArrs hledá tento titul ve složce {folder}. Pokud jste složku přejmenovali nebo přesunuli, napište její nový název tak, jak je teď uvnitř složky Knihovny.",
 	"mediafiles.copy.relinkFolder": "Název složky",
 	"mediafiles.copy.relinkGo": "Použít tuto složku",
+	"mediafiles.copy.relinkFound": "Nalezeno na disku",
 	"mediafiles.copy.relinked": "Složka je uložena. Její soubory se znovu kontrolují.",
 	"mediafiles.copy.understand": "Chápu, že tím se kopii odebere ochrana",
 	"mediafiles.copy.removeProtection": "Odebrat ochranu",

@@ -342,6 +342,7 @@
 	"mediafiles.copy.relinkNote": "HolyArrs тражи овај наслов у {folder}. Ако сте фасциклу преименовали или преместили, унесите њено ново име онако како је сада унутар фасцикле Библиотеке.",
 	"mediafiles.copy.relinkFolder": "Назив фасцикле",
 	"mediafiles.copy.relinkGo": "Користи ову фасциклу",
+	"mediafiles.copy.relinkFound": "Pronađeno na disku",
 	"mediafiles.copy.relinked": "Фасцикла је сачувана. Њене датотеке се поново проверавају.",
 	"mediafiles.copy.understand": "Разумем да ово уклања заштиту копије",
 	"mediafiles.copy.removeProtection": "Уклони заштиту",

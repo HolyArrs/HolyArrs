@@ -342,6 +342,7 @@
 	"mediafiles.copy.relinkNote": "HolyArrs מחפש את הכותר הזה ב-{folder}. אם שיניתם את שם התיקייה או הזזתם אותה, הקלידו את שמה החדש כפי שהוא עכשיו בתוך תיקיית הספרייה.",
 	"mediafiles.copy.relinkFolder": "שם התיקייה",
 	"mediafiles.copy.relinkGo": "שימוש בתיקייה הזו",
+	"mediafiles.copy.relinkFound": "נמצא בדיסק",
 	"mediafiles.copy.relinked": "התיקייה נשמרה. הקבצים שלה נבדקים שוב.",
 	"mediafiles.copy.understand": "אני מבין שזה מסיר את ההגנה על העותק",
 	"mediafiles.copy.removeProtection": "הסרת הגנה",

@@ -629,6 +629,7 @@ POST /api/v1/titles/{id}/subtitles/clean auth=manage_library scope=write assuran
 POST /api/v1/titles/{id}/versions auth=manage_library scope=write assurance=false part=title
 POST /api/v1/titles/{id}/versions/{vid}/adopt auth=manage_library scope=write assurance=false part=title
 POST /api/v1/titles/{id}/versions/{vid}/relink auth=manage_library scope=write assurance=false part=title
+GET /api/v1/titles/{id}/versions/{vid}/relink auth=manage_library scope=read assurance=false part=title
 POST /api/v1/users/invites auth=users scope=admin assurance=true part=core
 POST /api/v1/users/new-people/apply auth=owner scope=admin assurance=true part=core
 POST /api/v1/users/{id}/password auth=users scope=admin assurance=true part=core

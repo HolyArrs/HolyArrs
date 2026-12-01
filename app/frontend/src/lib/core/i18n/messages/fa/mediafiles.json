@@ -342,6 +342,7 @@
 	"mediafiles.copy.relinkNote": "HolyArrs این عنوان را در {folder} می‌گردد. اگر نام آن پوشه را عوض کرده‌اید یا آن را جابه‌جا کرده‌اید، نام جدیدش را همان‌طور که اکنون داخل پوشه کتابخانه است بنویسید.",
 	"mediafiles.copy.relinkFolder": "نام پوشه",
 	"mediafiles.copy.relinkGo": "استفاده از این پوشه",
+	"mediafiles.copy.relinkFound": "پیدا شده روی دیسک",
 	"mediafiles.copy.relinked": "پوشه ذخیره شد. فایل‌های آن دوباره بررسی می‌شوند.",
 	"mediafiles.copy.understand": "می‌دانم این محافظت کپی را برمی‌دارد",
 	"mediafiles.copy.removeProtection": "برداشتن محافظت",

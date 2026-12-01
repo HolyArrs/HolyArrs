@@ -84,6 +84,21 @@ func TestRelinkFolder(t *testing.T) {
 		t.Fatalf("a refused relink changed the folder to %q", got)
 	}
 
+	// The folders offered: only the renamed one holds the missing file and is
+	// free. Group holds the file too, but also B's folder; an empty folder
+	// with a like name is not offered while files are missing.
+	put("Group/Dune.Part.Two.2024.1080p.WEB-DL.H264-GRP.mkv")
+	if err := os.MkdirAll(filepath.Join(lf.Path, "Dune Part Two Extras"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	cands, missing, err := svc.RelinkCandidates(ctx, a, vA.ID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if missing != 1 || len(cands) != 1 || cands[0] != (RelinkCandidate{Folder: "Dune Part Two", Found: 1}) {
+		t.Errorf("candidates %+v (missing %d), want only Dune Part Two with 1 file", cands, missing)
+	}
+
 	res, err := svc.RelinkFolder(ctx, a, vA.ID, " Dune Part Two/ ", domain.System)
 	if err != nil {
 		t.Fatalf("relink: %v", err)
@@ -100,6 +115,11 @@ func TestRelinkFolder(t *testing.T) {
 	}
 	if path != "Dune Part Two/Dune.Part.Two.2024.1080p.WEB-DL.H264-GRP.mkv" || state != "present" {
 		t.Errorf("file %q %q", path, state)
+	}
+	// Nothing missing any more: no folder holds a missing file, so none is
+	// offered; a Version without a file is offered folders by name.
+	if cands, missing, err := svc.RelinkCandidates(ctx, a, vA.ID); err != nil || missing != 0 || len(cands) != 1 || cands[0].Folder != "Dune Part Two Extras" {
+		t.Errorf("after relink: %+v %d %v, want the like-named folder only", cands, missing, err)
 	}
 	// Twice: the same folder again changes nothing.
 	if _, err := svc.RelinkFolder(ctx, a, vA.ID, "Dune Part Two", domain.System); err != nil {

@@ -343,6 +343,7 @@
 	"mediafiles.copy.relinkNote": "HolyArrs шукає цей тайтл у {folder}. Якщо ви перейменували або перемістили цю теку, введіть її нову назву такою, як вона зараз усередині теки Медіатеки.",
 	"mediafiles.copy.relinkFolder": "Назва теки",
 	"mediafiles.copy.relinkGo": "Використати цю теку",
+	"mediafiles.copy.relinkFound": "Знайдено на диску",
 	"mediafiles.copy.relinked": "Теку збережено. Її файли перевіряються знову.",
 	"mediafiles.copy.understand": "Я розумію, що це знімає захист копії",
 	"mediafiles.copy.removeProtection": "Зняти захист",

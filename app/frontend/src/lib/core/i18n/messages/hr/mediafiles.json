@@ -342,6 +342,7 @@
 	"mediafiles.copy.relinkNote": "HolyArrs traži ovaj naslov u {folder}. Ako ste mapu preimenovali ili premjestili, upišite njezin novi naziv onako kako je sada unutar mape Knjižnice.",
 	"mediafiles.copy.relinkFolder": "Naziv mape",
 	"mediafiles.copy.relinkGo": "Koristi ovu mapu",
+	"mediafiles.copy.relinkFound": "Pronađeno na disku",
 	"mediafiles.copy.relinked": "Mapa je spremljena. Njezine se datoteke ponovno provjeravaju.",
 	"mediafiles.copy.understand": "Razumijem da ovo uklanja zaštitu kopije",
 	"mediafiles.copy.removeProtection": "Ukloni zaštitu",
