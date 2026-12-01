@@ -210,7 +210,7 @@ func (v *Verdict) language(p releasename.Result, rules PickRulesBody, t *TitleRe
 		}
 	}
 	for _, l := range langs {
-		if rules.Language.OriginalOK && l == t.OriginalLanguage {
+		if rules.Language.OriginalOK && sameLanguage(l, t.OriginalLanguage) {
 			v.add("hard", "language", "pass", LanguageName(l)+" is the original language", 0)
 			v.originalOnly = len(rules.Language.Wanted) > 0
 			return
@@ -222,6 +222,17 @@ func (v *Verdict) language(p releasename.Result, rules PickRulesBody, t *TitleRe
 		return
 	}
 	v.add("hard", "language", "fail", "language "+LanguageName(langs[0])+" not wanted", 0)
+}
+
+// sameLanguage says whether two language codes name the same language for the original-language
+// check. TMDB writes Cantonese as "cn" (sometimes "yue"), while release names say "Chinese" or
+// "Cantonese", both read as "zh": a Hong Kong film's "Chinese" BluRay is its original Cantonese.
+func sameLanguage(a, b string) bool {
+	if a == b {
+		return true
+	}
+	chinese := func(c string) bool { return c == "zh" || c == "cn" || c == "yue" }
+	return chinese(a) && chinese(b)
 }
 
 // LanguageName is the English name of a language code, or the code when it is not known.
