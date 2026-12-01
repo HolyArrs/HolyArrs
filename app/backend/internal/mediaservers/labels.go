@@ -332,6 +332,48 @@ func (l *Linker) LabelPlexSoon() {
 	}()
 }
 
+// defaultLabelDelays are the waits before each try to label a new title
+// after Plex was told to scan: a scan takes seconds to minutes.
+var defaultLabelDelays = []time.Duration{15 * time.Second, time.Minute, 3 * time.Minute, 8 * time.Minute}
+
+// LabelAfterScan labels the newly asked-for titles once Plex has found them:
+// it tries after each wait in turn, in the background; the 15-minute pass
+// stays the catch-up. A try with nothing to label costs no Plex call. A
+// newer scan starts the waits over; Stop ends it.
+func (l *Linker) LabelAfterScan() {
+	if l.Paused {
+		return
+	}
+	delays := l.labelDelays
+	if delays == nil {
+		delays = defaultLabelDelays
+	}
+	l.mu.Lock()
+	if l.stopScanLabel != nil {
+		l.stopScanLabel()
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Minute)
+	l.stopScanLabel = cancel
+	l.wg.Add(1)
+	l.mu.Unlock()
+	go func() {
+		defer l.wg.Done()
+		defer cancel()
+		for _, d := range delays {
+			select {
+			case <-ctx.Done():
+				return
+			case <-time.After(d):
+			}
+			jobs.Guard("media_servers", func() {
+				if _, err := l.LabelPlex(ctx, false); err != nil && ctx.Err() == nil {
+					log.Printf("media servers: labels: %v", err)
+				}
+			})
+		}
+	}()
+}
+
 // LabelPass is the scheduled pass: titles that became available since
 // labels were turned on.
 func (l *Linker) LabelPass(ctx context.Context) error {

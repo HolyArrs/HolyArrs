@@ -2,6 +2,7 @@ package mediaservers
 
 import (
 	"context"
+	"database/sql"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
@@ -9,6 +10,7 @@ import (
 	"strings"
 	"sync"
 	"testing"
+	"time"
 
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 )
@@ -78,6 +80,8 @@ func newPlexLabelServer(t *testing.T) *plexLabelServer {
 				set = append(set, v[0])
 			}
 			p.labels[q.Get("id")] = set
+		case r.Method == http.MethodGet && strings.HasSuffix(r.URL.Path, "/refresh"):
+			w.WriteHeader(http.StatusOK)
 		default:
 			w.WriteHeader(http.StatusNotFound)
 		}
@@ -264,4 +268,33 @@ func TestPlexLabelRoutes(t *testing.T) {
 	}
 	send("POST", "/api/v1/settings/plex-labels/run", "", 202)
 	l.Wait()
+}
+
+// A new title sent to Plex is labelled by itself once Plex has it: the first
+// try finds it not scanned yet, a later one labels it; no 15-minute wait.
+func TestPlexLabelsAfterScanOfNewTitle(t *testing.T) {
+	w, p, l, _ := labelWorld(t)
+	ctx := context.Background()
+	labelsOn(t, w, LabelSettings{Enabled: true, Label: "holyarrs"})
+	if err := w.s.Write(ctx, func(tx *sql.Tx) error {
+		_, err := tx.ExecContext(ctx, "UPDATE media_servers SET on_import = 1")
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	l.Delay = time.Millisecond
+	l.labelDelays = []time.Duration{10 * time.Millisecond, 400 * time.Millisecond}
+	p.mu.Lock()
+	p.hidden["7"] = true
+	p.mu.Unlock()
+	l.Queue(ctx, "/media/Movies/Matrix", Created)
+	l.Flush(ctx)
+	time.Sleep(150 * time.Millisecond) // the first try: the show is not in Plex yet
+	p.mu.Lock()
+	p.hidden["7"] = false
+	p.mu.Unlock()
+	l.Wait()
+	if got, _ := p.state(); !slices.Equal(got["7"], []string{"holyarrs"}) || !slices.Equal(got["50"], []string{"Favs", "holyarrs"}) {
+		t.Fatalf("labels %v", got)
+	}
 }
