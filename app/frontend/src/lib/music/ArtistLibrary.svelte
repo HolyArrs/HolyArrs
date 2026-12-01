@@ -132,6 +132,10 @@
 			},
 			a.keep_up_to_date ? t('music.stoppedUpdating', { name: a.name }) : t('music.keepingUpToDate', { name: a.name })
 		);
+	const includeAlbum = (a: AlbumSummary) => run(`i${a.id}`, async () => {
+		await api.put(`/albums/${a.id}`, { include: true });
+		await load();
+	});
 	const keepTitle = () =>
 		run(
 			'keep',
@@ -310,6 +314,7 @@
 								</button>
 								{#if manage}
 									<span class="al-acts">
+										{#if !a.included}<Button size="sm" icon="plus" disabled={busy === `i${a.id}`} busy={busy === `i${a.id}`} aria-label={`${t('music.include')} ${a.name}`} onclick={() => includeAlbum(a)} data-testid="album-include">{t('music.include')}</Button>{/if}
 										{#if !a.tracks && a.included}<button type="button" class="al-ico" title={t('music.refreshDetails')} aria-label={t('library.page.refreshing', { name: a.name })} disabled={busy === 'refresh'} onclick={refresh} data-testid="album-refresh"><Icon name="refresh" size={15} /></button>{/if}
 										<button type="button" class="al-ico" title={t('music.getTheMissingTracks')} aria-label={t('music.getTheMissingTracks2', { name: a.name })} disabled={!a.missing || busy === `a${a.id}`} onclick={() => search({ album_id: a.id }, `a${a.id}`, t('music.searchingFor', { name: a.name }))}><Icon name="search" size={15} /></button>
 										<button type="button" class="al-ico" title={t('music.chooseARelease')} aria-label={t('music.chooseAReleaseFor', { name: a.name })} onclick={() => pick({ label: a.name, query: `album_id=${a.id}`, body: { album_id: a.id } })}><Icon name="grid" size={15} /></button>

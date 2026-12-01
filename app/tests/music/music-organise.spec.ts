@@ -260,6 +260,11 @@ test('delete an album from the Library list without opening its page', async () 
 	expect(existsSync(wrenFiles.one)).toBe(true);
 	await dialog.getByRole('button', { name: 'Close', exact: true }).click();
 	await page.unroute(endpoint);
+	await album.getByRole('button', { name: 'Include Low Orbit', exact: true }).click();
+	await expect(album.getByTestId('album-include')).toHaveCount(0);
+	await page.getByRole('group', { name: 'Releases shown' }).getByRole('button', { name: 'Included', exact: true }).click();
+	await expect(album).toBeVisible();
+	await expect(album.getByRole('button', { name: 'Keep Low Orbit up to date', exact: true })).toHaveAttribute('aria-pressed', 'true');
 });
 
 test('deleting the whole artist with Never-add keeps files it only found and leaves the Library', async () => {

@@ -47,6 +47,17 @@
 	let notFound = $state(false);
 	let chosen = $state(0);
 	let busy = $state('');
+	async function include() {
+		busy = 'include';
+		try {
+			await api.put(`/albums/${albumId}`, { include: true });
+			await load();
+		} catch (e) {
+			toasts.push(tr('library.album.updateFailed'), 'fail', { body: message(e) });
+		} finally {
+			busy = '';
+		}
+	}
 	async function refresh() {
 		busy = 'refresh';
 		try {
@@ -326,6 +337,7 @@
 					<p class="alb-state"><span class="dot {st.tone}" aria-hidden="true"></span><span data-testid="album-state">{st.label}</span></p>
 					<p class="alb-sub">{tr('library.album.haveOf', { have: album.in_library, total: album.tracks })}</p>
 					<div class="alb-acts">
+						{#if !album.included}<Button variant="primary" icon="plus" disabled={busy === 'include'} busy={busy === 'include'} onclick={include} data-testid="album-include">{tr('music.include')}</Button>{/if}
 						<button type="button" class="alb-btn primary" disabled={busy === 'search'} onclick={() => search(true)} data-testid="album-search-now"><Icon name="search" size={15} />{album.state === 'better_wanted' ? tr('shows.search.better') : tr('mediafiles.select.searchNow')}</button>
 						<button type="button" class="alb-btn" disabled={busy === 'list'} onclick={() => search(false)} data-testid="album-choose"><Icon name="grid" size={15} />{tr('mediafiles.releaseSheet.choose')}</button>
 					</div>
