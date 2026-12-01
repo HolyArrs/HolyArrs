@@ -67,6 +67,11 @@ func (s *Service) relinkFolder(ctx context.Context, titleID, versionID int64, fo
 	if taken && !strings.EqualFold(next, old) {
 		return fmt.Errorf("%w: another title already uses the folder %q", ErrCopyChoice, next)
 	}
+	if nested, err := mediafiles.VersionFolderNested(ctx, s.Store.Read(), lf.ID, v.ID, next); err != nil {
+		return err
+	} else if nested {
+		return fmt.Errorf("%w: the folder %q holds or sits inside another title's folder", ErrCopyChoice, next)
+	}
 	now := database.FormatTime(s.now())
 	return s.Store.Write(ctx, func(tx *sql.Tx) error {
 		return mediafiles.RelinkVersionFolderTx(tx, v.ID, old, next, now, ActorText(by))

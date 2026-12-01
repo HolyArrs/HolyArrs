@@ -1,8 +1,11 @@
 package mediafiles
 
 import (
+	"context"
 	"database/sql"
 	"unicode/utf8"
+
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 )
 
 // RelinkVersionFolderTx points a Version at the folder next, and moves every
@@ -16,4 +19,15 @@ func RelinkVersionFolderTx(tx *sql.Tx, versionID int64, old, next, now, by strin
 	_, err := tx.Exec("UPDATE files SET relative_path = ? || substr(relative_path, ?), updated_at = ?, updated_by = ? WHERE version_id = ? AND substr(relative_path, 1, ?) = ?",
 		next+"/", n+2, now, by, versionID, n+1, old+"/")
 	return err
+}
+
+// VersionFolderNested says a Version of another title still in the Library
+// has its folder inside folder, or folder lies inside its folder: a
+// Version pointed there would take that title's files.
+func VersionFolderNested(ctx context.Context, q database.Querier, lfID, versionID int64, folder string) (bool, error) {
+	var ok bool
+	err := q.QueryRowContext(ctx, `SELECT EXISTS (SELECT 1 FROM versions WHERE library_folder_id = ? AND id <> ? AND folder_name <> ''
+		AND (substr(lower(folder_name), 1, length(?) + 1) = lower(?) || '/' OR substr(lower(?), 1, length(folder_name) + 1) = lower(folder_name) || '/')
+		AND title_id IN (SELECT id FROM titles WHERE state != 'removed'))`, lfID, versionID, folder, folder, folder).Scan(&ok)
+	return ok, err
 }

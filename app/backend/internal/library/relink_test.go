@@ -42,6 +42,8 @@ func TestRelinkFolder(t *testing.T) {
 	rel := vA.FolderName + "/Dune.Part.Two.2024.1080p.WEB-DL.H264-GRP.mkv"
 	put(rel)
 	put(vB.FolderName + "/The.Lantern.Keepers.2027.mkv")
+	put(vB.FolderName + "/Extras/x.mkv")
+	put("Group/" + vB.FolderName + "/y.mkv")
 	if _, err := svc.AdoptMovieCopy(ctx, a, vA.ID, CopyAdoption{RelativePath: rel}, domain.System); err != nil {
 		t.Fatal(err)
 	}
@@ -62,10 +64,18 @@ func TestRelinkFolder(t *testing.T) {
 		"empty":               "  ",
 		"another title's":     vB.FolderName,
 		"another's, any case": strings.ToUpper(vB.FolderName),
+		"inside another's":    vB.FolderName + "/Extras",
 	} {
 		if _, err := svc.RelinkFolder(ctx, a, vA.ID, c, domain.System); !errors.Is(err, ErrCopyChoice) {
 			t.Errorf("%s: %v, want a refusal", name, err)
 		}
+	}
+	// B now lives in a group folder; that folder holds B, so A may not take it.
+	if _, err := svc.RelinkFolder(ctx, b, vB.ID, "Group/"+vB.FolderName, domain.System); err != nil {
+		t.Fatalf("relink B into a group folder: %v", err)
+	}
+	if _, err := svc.RelinkFolder(ctx, a, vA.ID, "Group", domain.System); !errors.Is(err, ErrCopyChoice) {
+		t.Errorf("a folder holding another title's: %v, want a refusal", err)
 	}
 	if _, err := svc.RelinkFolder(ctx, b, vA.ID, "Dune Part Two", domain.System); err == nil {
 		t.Error("a Version of another title was relinked")
