@@ -19,12 +19,6 @@ type PersonFolders struct {
 	Show  int64 `json:"show"`
 }
 
-const (
-	personFoldersSQL    = "SELECT movie_folder_id, show_folder_id FROM user_ask_settings WHERE user_id = ?"
-	setPersonFoldersSQL = `INSERT INTO user_ask_settings (user_id, movie_folder_id, show_folder_id) VALUES (?, ?, ?)
-			ON CONFLICT (user_id) DO UPDATE SET movie_folder_id = excluded.movie_folder_id, show_folder_id = excluded.show_folder_id`
-)
-
 // ReadPersonFolders reads one person's folders (0 for none).
 func ReadPersonFolders(ctx context.Context, db database.Querier, userID int64) (PersonFolders, error) {
 	var m, s sql.NullInt64

@@ -14,8 +14,8 @@
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import MoreOptions from '#lib/ui/MoreOptions.svelte';
 	import { choosePreset, presetOf, presetOptions, tickPerm, type Mix, Sessions, UserMediaLink, DeletePersonAsk, focusAfterAsk, InviteLinks, InviteMediaPicker, NewPeopleCard, type NewPeople, type Invite, kidLabel, ratingChoices } from '#lib/accounts/index.ts';
-	import type { AskSettings, LimitKind, PersonLimit, PersonQualities, QualityLine } from '#lib/requests/index.ts';
-	import { QualityPicker, kindAsks } from '#lib/requests/index.ts';
+	import type { AskSettings, LimitKind, LimitRow, PersonQualities, QualityLine } from '#lib/requests/index.ts';
+	import { PersonFolders, QualityPicker, kindAsks } from '#lib/requests/index.ts';
 	import { onMount } from 'svelte';
 	import { afterNavigate } from '$app/navigation';
 	import { to } from '#lib/core/paths.ts';
@@ -66,13 +66,6 @@
 	const providerWord: Record<string, string> = { plex: 'Plex', jellyfin: 'Jellyfin', emby: 'Emby' };
 
 	// Weekly ask limits, one per kind, from Request rules (absent when it is off).
-	interface LimitRow extends PersonLimit {
-		user_id: number;
-		used: Record<LimitKind, number>;
-		no_limit: boolean;
-		qualities?: PersonQualities;
-		folders?: { movie: number; show: number };
-	}
 	const limitFields = $derived([
 		{ kind: 'movies', key: 'movies_per_week', label: t('settings.users.movieReq') },
 		{ kind: 'shows', key: 'shows_per_week', label: t('settings.users.showReq') },
@@ -82,8 +75,6 @@
 	// Every line of what people can ask for, and the edited person's own choice of them.
 	let qualityLines = $state<{ movie: QualityLine[]; show: QualityLine[] } | null>(null);
 	let editQualities = $state<PersonQualities>({ movie: null, show: null });
-	// Library folders to pick for the edited person's own requests (none: the Request settings' folder).
-	let libFolders = $state<{ id: number; kind: string; label: string; path: string }[]>([]);
 	let editFolders = $state({ movie: 0, show: 0 });
 	let defaultsPerWeek = $state<Partial<Record<LimitKind, number>>>({});
 	let editLimits = $state<Record<LimitKind, string>>({ movies: '', shows: '', music: '' });
@@ -314,7 +305,6 @@
 		};
 		editQualities = { movie: l?.qualities?.movie ?? null, show: l?.qualities?.show ?? null };
 		editFolders = { movie: l?.folders?.movie ?? 0, show: l?.folders?.show ?? 0 };
-		if (l && !libFolders.length) api.get<{ library_folders: typeof libFolders }>('/library-folders').then((r) => (libFolders = r.library_folders)).catch(() => {});
 		dialog?.showModal();
 	}
 
@@ -639,32 +629,9 @@
 			{:else if limits[editing.id]?.no_limit}
 				<p class="hint">{t('settings.users.noWeeklyLimit', { name: editing.name })}</p>
 			{/if}
-			{#if limits[editing.id] && libFolders.some((f) => f.kind === 'movie' || f.kind === 'show')}
-				<fieldset class="field" aria-describedby="folders-hint">
-					<legend class="label">{t('settings.users.folders')}</legend>
-					<div class="limit-row">
-						<Field id="person-movie-folder" label={t('settings.users.movieFolder')}>
-							<select id="person-movie-folder" class="input" bind:value={editFolders.movie}>
-								<option value={0}>{t('settings.users.sameAsSettings')}</option>
-								{#each libFolders.filter((f) => f.kind === 'movie') as f (f.id)}
-									<option value={f.id}>{f.label || f.path}</option>
-								{/each}
-							</select>
-						</Field>
-						<Field id="person-show-folder" label={t('settings.users.showFolder')}>
-							<select id="person-show-folder" class="input" bind:value={editFolders.show}>
-								<option value={0}>{t('settings.users.sameAsSettings')}</option>
-								{#each libFolders.filter((f) => f.kind === 'show') as f (f.id)}
-									<option value={f.id}>{f.label || f.path}</option>
-								{/each}
-							</select>
-						</Field>
-					</div>
-					<span id="folders-hint" class="hint">{t('settings.users.foldersHint')}</span>
-				</fieldset>
-			{/if}
-			{#if limits[editing.id] && qualityLines}
-				<QualityPicker lines={qualityLines} bind:value={editQualities} />
+			{#if limits[editing.id]}
+				<PersonFolders bind:value={editFolders} />
+				{#if qualityLines}<QualityPicker lines={qualityLines} bind:value={editQualities} />{/if}
 			{/if}
 			<HiddenCard people={names} userId={editing.id} />
 			<div class="row end">
