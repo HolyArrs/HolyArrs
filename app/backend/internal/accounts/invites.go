@@ -414,12 +414,3 @@ func (a *Auth) acceptInvite(w http.ResponseWriter, r *http.Request) {
 	log.Printf("auth: invite used by new user %q (%d) from %s", c.Name, id, r.RemoteAddr)
 	a.startSession(w, r, id, c.Name, http.StatusCreated)
 }
-
-// permsJSON is the stored form of a permission list ("[]" for none).
-func permsJSON(ps []webserver.Perm) string {
-	if ps == nil {
-		ps = []webserver.Perm{}
-	}
-	b, _ := json.Marshal(ps)
-	return string(b)
-}
