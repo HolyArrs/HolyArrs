@@ -31,7 +31,7 @@ Old apps usually live on your home network, so turn on the local network switch 
 
 ### From a backup
 
-The import sheet reads through the app only. A backup can be read through the API: send `path` instead of `url` and `key` (see **API** below), with the full path, on the HolyArrs server, of one of these:
+In the Add an app sheet, pick **From a backup** under **Read from** and type the full path, on the HolyArrs server, of one of these. Through the API, send `path` instead of `url` and `key` (see **API** below):
 
 - a backup zip from Radarr, Sonarr, Lidarr, Prowlarr or Bazarr,
 - the config folder of Seerr, Overseerr, qBittorrent or SABnzbd,

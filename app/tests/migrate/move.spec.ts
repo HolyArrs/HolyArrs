@@ -370,6 +370,22 @@ test("variants: qBittorrent sign-in, backup file, Stop reading and Forget", asyn
   await expect(sheet.locator("#move-user:invalid")).toHaveCount(1);
   await expect(sheet.locator("#move-pass:invalid")).toHaveCount(1);
 
+  // From a backup: a path replaces the address and key, nothing else is sent.
+  await sheet.getByLabel("Read from", { exact: true }).selectOption("backup");
+  await expect(sheet.getByLabel("Address", { exact: true })).toHaveCount(0);
+  await sheet.getByRole("button", { name: "Add qBittorrent" }).click();
+  await expect(sheet.getByRole("alert")).toContainText("Add the backup path.");
+  let sent: Record<string, unknown> | null = null;
+  await page.route("**/api/v1/migrate/read", async (route) => {
+    sent = route.request().postDataJSON();
+    await route.fulfill({ status: 422, contentType: "application/json", body: JSON.stringify({ error: "no such backup" }) });
+  });
+  await sheet.getByLabel("Backup path", { exact: true }).fill("/config/import/qbittorrent");
+  await sheet.getByRole("button", { name: "Add qBittorrent" }).click();
+  await expect.poll(() => sent).toEqual({ kind: "qbittorrent", path: "/config/import/qbittorrent" });
+  await page.unroute("**/api/v1/migrate/read");
+  await sheet.getByLabel("Read from", { exact: true }).selectOption("api");
+
   await sheet.getByLabel("App", { exact: true }).selectOption("radarr");
   await noSidewaysScroll(page);
 

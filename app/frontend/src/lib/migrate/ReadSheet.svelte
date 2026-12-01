@@ -313,6 +313,11 @@ import BringsPanel from './BringsPanel.svelte';
 		return (err instanceof ApiError && err.body.code === 'reauth') || (err instanceof DOMException && err.name === 'AbortError');
 	}
 	function missing(): boolean {
+		if (way === 'backup' && !backupPath.trim()) {
+			error = t('migrate.addThePath');
+			document.getElementById('move-backup')?.focus();
+			return true;
+		}
 		if (way === 'api' && !withSaved && !(inline ? host.trim() : address.trim())) {
 			error = t('migrate.addTheAddress');
 			document.getElementById(inline ? 'rs-host' : 'move-address')?.focus();
@@ -530,7 +535,23 @@ import BringsPanel from './BringsPanel.svelte';
 				</select>
 			</div>
 		</div>
-		{#if way === 'api'}
+		{#if !again}
+			<div class="srow">
+				<div class="txt"><label for="move-way">{t('migrate.readFrom')}</label></div>
+				<div class="ctl">
+					<select id="move-way" class="input" bind:value={way} onchange={changed} disabled={busy} data-testid="read-way">
+						<option value="api">{t('migrate.wayApi')}</option>
+						<option value="backup">{t('migrate.wayBackup')}</option>
+					</select>
+				</div>
+			</div>
+		{/if}
+		{#if way === 'backup'}
+			<div class="srow">
+				<div class="txt"><label for="move-backup">{t('migrate.backupPath')}</label></div>
+				<div class="ctl"><input id="move-backup" class="input mono" type="text" bind:value={backupPath} oninput={changed} placeholder="/config/import/radarr.zip" autocomplete="off" spellcheck="false" disabled={busy} /></div>
+			</div>
+		{:else}
 			{#if savedKey && !keptAgain}
 				<div class="srow" data-testid="use-saved-key">
 					<div class="txt"><label for="move-saved">{t('migrate.useTheSavedKey')}</label><span class="hint">{t('migrate.sentOnlyTo', { address: savedKey.address })}</span></div>
