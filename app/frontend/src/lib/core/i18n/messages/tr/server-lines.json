@@ -2485,5 +2485,6 @@
 	"server.accounts.pick-home-explore-popular-or-library": "ana sayfa, keşfet, popüler ya da kütüphane seçin",
 	"server.importer.the-downloaded-file-is-a-link": "indirilen dosya, var olmayan bir dosyaya bağlantı; işaret ettiği sürücünün HolyArrs içinde bağlı olduğunu kontrol edin, sonra yeniden içe aktarın",
 	"server.library.a-library-file-was-saved-to": "Bir kütüphane dosyası bir cihaza kaydedildi",
-	"server.library.library-folder-of-files-are-gone-2": "{label} Kütüphane klasörü: {known} dosyanın {gone} tanesi bir anda gitti; bir sürücü ya da paylaşım bağlanmamış olabilir mi? Hiçbir dosya eksik olarak işaretlenmedi"
+	"server.library.library-folder-of-files-are-gone-2": "{label} Kütüphane klasörü: {known} dosyanın {gone} tanesi bir anda gitti; bir sürücü ya da paylaşım bağlanmamış olabilir mi? Hiçbir dosya eksik olarak işaretlenmedi",
+	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: Baskı ayrı albüm olarak tutuldu"
 }

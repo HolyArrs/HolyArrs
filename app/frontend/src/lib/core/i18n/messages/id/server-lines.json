@@ -2485,5 +2485,6 @@
 	"server.accounts.pick-home-explore-popular-or-library": "pilih beranda, jelajahi, populer, atau pustaka",
 	"server.importer.the-downloaded-file-is-a-link": "file yang diunduh adalah tautan ke file yang tidak ada; pastikan drive yang ditujunya terpasang di HolyArrs, lalu impor lagi",
 	"server.library.a-library-file-was-saved-to": "Sebuah file pustaka disimpan ke perangkat",
-	"server.library.library-folder-of-files-are-gone-2": "Folder pustaka {label}: {gone} dari {known} file hilang sekaligus; apakah drive atau share belum terpasang? Tidak ada file yang ditandai hilang"
+	"server.library.library-folder-of-files-are-gone-2": "Folder pustaka {label}: {gone} dari {known} file hilang sekaligus; apakah drive atau share belum terpasang? Tidak ada file yang ditandai hilang",
+	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: Edisi disimpan sebagai album tersendiri"
 }

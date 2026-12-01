@@ -2485,5 +2485,6 @@
 	"server.accounts.pick-home-explore-popular-or-library": "chọn trang chủ, khám phá, phổ biến hoặc thư viện",
 	"server.importer.the-downloaded-file-is-a-link": "tệp đã tải là liên kết tới một tệp không tồn tại; hãy kiểm tra ổ đĩa mà nó trỏ tới đã được gắn trong HolyArrs chưa, rồi nhập lại",
 	"server.library.a-library-file-was-saved-to": "Một tệp thư viện đã được lưu vào thiết bị",
-	"server.library.library-folder-of-files-are-gone-2": "Thư mục thư viện {label}: {gone} trên {known} tệp biến mất cùng lúc; có ổ đĩa hay thư mục chia sẻ nào chưa được gắn không? Không có tệp nào bị đánh dấu thiếu"
+	"server.library.library-folder-of-files-are-gone-2": "Thư mục thư viện {label}: {gone} trên {known} tệp biến mất cùng lúc; có ổ đĩa hay thư mục chia sẻ nào chưa được gắn không? Không có tệp nào bị đánh dấu thiếu",
+	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: Đã giữ phiên bản thành album riêng"
 }

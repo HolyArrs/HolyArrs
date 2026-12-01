@@ -2485,5 +2485,6 @@
 	"server.accounts.pick-home-explore-popular-or-library": "wähle Start, Entdecken, Beliebt oder Bibliothek",
 	"server.importer.the-downloaded-file-is-a-link": "die heruntergeladene Datei ist ein Link auf eine Datei, die nicht existiert; prüfe, ob das Laufwerk, auf das er zeigt, in HolyArrs eingebunden ist, und importiere dann erneut",
 	"server.library.a-library-file-was-saved-to": "Eine Bibliotheksdatei wurde auf einem Gerät gespeichert",
-	"server.library.library-folder-of-files-are-gone-2": "Bibliotheksordner {label}: {gone} von {known} Dateien sind auf einmal weg; ist ein Laufwerk oder eine Freigabe nicht eingebunden? Keine Datei wurde als fehlend markiert"
+	"server.library.library-folder-of-files-are-gone-2": "Bibliotheksordner {label}: {gone} von {known} Dateien sind auf einmal weg; ist ein Laufwerk oder eine Freigabe nicht eingebunden? Keine Datei wurde als fehlend markiert",
+	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: Ausgabe als eigenes Album behalten"
 }
