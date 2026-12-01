@@ -63,5 +63,6 @@
 	"settings.appearance.row.mood": "Per estat d'ànim",
 	"settings.appearance.row.hero": "Bàner superior",
 	"settings.appearance.motion": "Moviment",
-	"settings.appearance.motionNote": "Segueix l'opció Redueix el moviment del teu dispositiu"
+	"settings.appearance.motionNote": "Segueix l'opció Redueix el moviment del teu dispositiu",
+	"settings.appearance.motionReduce": "Reduït"
 }

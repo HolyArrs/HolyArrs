@@ -2472,5 +2472,6 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "klasörü {dir}, Kitaplıktaki başka bir filme ait",
 	"server.library.emptied-from-in-the-holding-folder": "{removed}, {label} bekletme klasöründeki {name} içinden boşaltıldı",
 	"server.plugins.couldn-t-reach-the-plugin-site": "Eklenti sitesine ulaşılamadı",
-	"server.library.files-of-linked-to-the-album": "{name}: {folder} içindeki {linked} dosya albüme elle bağlandı"
+	"server.library.files-of-linked-to-the-album": "{name}: {folder} içindeki {linked} dosya albüme elle bağlandı",
+	"server.accounts.this-issuer-is-on-your-local": "bu yayıncı yerel ağınızda; izin vermek için HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true ayarlayın"
 }

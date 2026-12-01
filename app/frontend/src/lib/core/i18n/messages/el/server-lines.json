@@ -2472,5 +2472,6 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "ο φάκελός του {dir} ανήκει σε άλλη ταινία στη Βιβλιοθήκη",
 	"server.library.emptied-from-in-the-holding-folder": "Αδειάστηκαν {removed} από το «{name}» στον φάκελο αναμονής του {label}",
 	"server.plugins.couldn-t-reach-the-plugin-site": "Δεν ήταν δυνατή η πρόσβαση στον ιστότοπο πρόσθετων",
-	"server.library.files-of-linked-to-the-album": "{name}: {linked} αρχεία του {folder} συνδέθηκαν με το άλμπουμ με το χέρι"
+	"server.library.files-of-linked-to-the-album": "{name}: {linked} αρχεία του {folder} συνδέθηκαν με το άλμπουμ με το χέρι",
+	"server.accounts.this-issuer-is-on-your-local": "αυτός ο εκδότης βρίσκεται στο τοπικό σας δίκτυο· ορίστε HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true για να επιτραπεί"
 }

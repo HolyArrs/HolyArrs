@@ -63,5 +63,6 @@
 	"settings.appearance.row.mood": "По настроение",
 	"settings.appearance.row.hero": "Горен банер",
 	"settings.appearance.motion": "Движение",
-	"settings.appearance.motionNote": "Следва настройката на устройството за намалено движение"
+	"settings.appearance.motionNote": "Следва настройката на устройството за намалено движение",
+	"settings.appearance.motionReduce": "Намалено"
 }

@@ -63,5 +63,6 @@
 	"settings.appearance.row.mood": "Por ambiente",
 	"settings.appearance.row.hero": "Faixa do topo",
 	"settings.appearance.motion": "Movimento",
-	"settings.appearance.motionNote": "Segue a configuração Reduzir movimento do seu dispositivo"
+	"settings.appearance.motionNote": "Segue a configuração Reduzir movimento do seu dispositivo",
+	"settings.appearance.motionReduce": "Reduzido"
 }

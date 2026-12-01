@@ -63,5 +63,6 @@
 	"settings.appearance.row.mood": "Po raspoloženju",
 	"settings.appearance.row.hero": "Gornji natpis",
 	"settings.appearance.motion": "Pokret",
-	"settings.appearance.motionNote": "Prati postavku Smanji pokret na tvom uređaju"
+	"settings.appearance.motionNote": "Prati postavku Smanji pokret na tvom uređaju",
+	"settings.appearance.motionReduce": "Smanjeno"
 }

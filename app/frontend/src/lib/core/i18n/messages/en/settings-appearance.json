@@ -63,5 +63,6 @@
 	"settings.appearance.row.mood": "By mood",
 	"settings.appearance.row.hero": "Top banner",
 	"settings.appearance.motion": "Motion",
-	"settings.appearance.motionNote": "Follows your device's Reduce motion setting"
+	"settings.appearance.motionNote": "Follows your device's Reduce motion setting",
+	"settings.appearance.motionReduce": "Reduced"
 }

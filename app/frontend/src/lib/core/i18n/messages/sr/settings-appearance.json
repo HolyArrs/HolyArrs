@@ -63,5 +63,6 @@
 	"settings.appearance.row.mood": "По расположењу",
 	"settings.appearance.row.hero": "Горњи банер",
 	"settings.appearance.motion": "Кретање",
-	"settings.appearance.motionNote": "Прати подешавање Смањено кретање на твом уређају"
+	"settings.appearance.motionNote": "Прати подешавање Смањено кретање на твом уређају",
+	"settings.appearance.motionReduce": "Smanjeno"
 }

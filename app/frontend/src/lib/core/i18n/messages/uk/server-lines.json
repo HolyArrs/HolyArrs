@@ -2472,5 +2472,6 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "його тека {dir} належить іншому фільму в Бібліотеці",
 	"server.library.emptied-from-in-the-holding-folder": "Очищено {removed} з {name} у теці очікування: {label}",
 	"server.plugins.couldn-t-reach-the-plugin-site": "Не вдалося зв'язатися із сайтом плагінів",
-	"server.library.files-of-linked-to-the-album": "{name}: файли з {folder} вручну прив'язано до альбому: {linked}"
+	"server.library.files-of-linked-to-the-album": "{name}: файли з {folder} вручну прив'язано до альбому: {linked}",
+	"server.accounts.this-issuer-is-on-your-local": "цей видавець у вашій локальній мережі; задайте HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true, щоб дозволити його"
 }

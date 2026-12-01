@@ -63,5 +63,6 @@
 	"settings.appearance.row.mood": "За настроєм",
 	"settings.appearance.row.hero": "Верхній банер",
 	"settings.appearance.motion": "Рух",
-	"settings.appearance.motionNote": "Враховує налаштування «Зменшити рух» на твоєму пристрої"
+	"settings.appearance.motionNote": "Враховує налаштування «Зменшити рух» на твоєму пристрої",
+	"settings.appearance.motionReduce": "Зменшено"
 }

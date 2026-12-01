@@ -63,5 +63,6 @@
 	"settings.appearance.row.mood": "По настроению",
 	"settings.appearance.row.hero": "Верхний баннер",
 	"settings.appearance.motion": "Анимация",
-	"settings.appearance.motionNote": "Следует настройке «Уменьшить движение» на вашем устройстве"
+	"settings.appearance.motionNote": "Следует настройке «Уменьшить движение» на вашем устройстве",
+	"settings.appearance.motionReduce": "Уменьшено"
 }

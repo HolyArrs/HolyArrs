@@ -2472,5 +2472,6 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "jeho složka {dir} patří jinému filmu v Knihovně",
 	"server.library.emptied-from-in-the-holding-folder": "Vyprázdněno: {removed} z {name} v odkládací složce {label}",
 	"server.plugins.couldn-t-reach-the-plugin-site": "Web s pluginy není dostupný",
-	"server.library.files-of-linked-to-the-album": "{name}: soubory z {folder} ručně propojené s albem: {linked}"
+	"server.library.files-of-linked-to-the-album": "{name}: soubory z {folder} ručně propojené s albem: {linked}",
+	"server.accounts.this-issuer-is-on-your-local": "tento vydavatel je ve vaší místní síti; povolíte ho nastavením HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true"
 }

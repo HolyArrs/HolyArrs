@@ -63,5 +63,6 @@
 	"settings.appearance.row.mood": "Hangulat szerint",
 	"settings.appearance.row.hero": "Felső sáv",
 	"settings.appearance.motion": "Mozgás",
-	"settings.appearance.motionNote": "Követi az eszköz Kevesebb mozgás beállítását"
+	"settings.appearance.motionNote": "Követi az eszköz Kevesebb mozgás beállítását",
+	"settings.appearance.motionReduce": "Csökkentett"
 }
