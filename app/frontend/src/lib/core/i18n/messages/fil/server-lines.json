@@ -2478,5 +2478,7 @@
 	"server.accounts.did-not-make-your-account-try": "Hindi ginawa ng {name} ang iyong account; subukang muli mamaya o tanungin ang nagpadala ng link",
 	"server.accounts.that-name-is-taken-on-pick": "may gumagamit na ng pangalang iyan sa {name}; pumili ng iba",
 	"server.accounts.the-media-server-this-invite-makes": "hindi na nakakonekta ang media server kung saan gumagawa ng account ang imbitasyong ito; tanungin ang nagpadala ng link",
+	"server.downloads.could-not-move-the-replaced-download": "Hindi mailipat ang napalitang download sa {cat} sa {name}: {error}; susubukan ulit ng HolyArrs sa susunod na upgrade",
+	"server.downloads.moved-to-after-its-file-was": "Inilipat sa {cat} matapos mapalitan ang file nito",
 	"server.downloads.could-not-set-the-source-s": "Hindi maitakda ang layunin sa pag-seed ng Source sa {name}: {error}"
 }

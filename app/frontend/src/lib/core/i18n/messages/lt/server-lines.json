@@ -2478,5 +2478,7 @@
 	"server.accounts.did-not-make-your-account-try": "{name} nesukūrė tavo paskyros; bandyk dar kartą po akimirkos arba paklausk nuorodos siuntėjo",
 	"server.accounts.that-name-is-taken-on-pick": "šis vardas serveryje {name} jau užimtas; pasirink kitą",
 	"server.accounts.the-media-server-this-invite-makes": "medijos serveris, kuriame šis kvietimas kuria paskyrą, nebeprijungtas; paklausk nuorodos siuntėjo",
+	"server.downloads.could-not-move-the-replaced-download": "Nepavyko perkelti pakeisto atsisiuntimo į {cat} kliente {name}: {error}; HolyArrs bandys dar kartą per kitą atnaujinimą",
+	"server.downloads.moved-to-after-its-file-was": "Perkelta į {cat}, kai buvo pakeistas jo failas",
 	"server.downloads.could-not-set-the-source-s": "Nepavyko nustatyti šaltinio dalijimosi tikslo {name}: {error}"
 }

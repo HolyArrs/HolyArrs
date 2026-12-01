@@ -2478,5 +2478,7 @@
 	"server.accounts.did-not-make-your-account-try": "{name} stofnaði ekki aðganginn þinn; reyndu aftur eftir smá stund eða spurðu þann sem sendi tengilinn",
 	"server.accounts.that-name-is-taken-on-pick": "það nafn er frátekið á {name}; veldu annað",
 	"server.accounts.the-media-server-this-invite-makes": "miðlaraþjónninn sem þetta boð stofnar aðgang á er ekki lengur tengdur; spurðu þann sem sendi tengilinn",
+	"server.downloads.could-not-move-the-replaced-download": "Ekki tókst að færa útskipta niðurhalið í {cat} í {name}: {error}; HolyArrs reynir aftur við næstu uppfærslu",
+	"server.downloads.moved-to-after-its-file-was": "Fært í {cat} eftir að skránni var skipt út",
 	"server.downloads.could-not-set-the-source-s": "Ekki tókst að setja deilimarkmið uppsprettunnar í {name}: {error}"
 }

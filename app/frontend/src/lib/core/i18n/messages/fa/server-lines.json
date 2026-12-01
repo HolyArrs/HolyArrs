@@ -2478,5 +2478,7 @@
 	"server.accounts.did-not-make-your-account-try": "{name} حساب شما را نساخت؛ کمی بعد دوباره امتحان کنید یا از فرستندهٔ پیوند بپرسید",
 	"server.accounts.that-name-is-taken-on-pick": "این نام در {name} گرفته شده است؛ نام دیگری انتخاب کنید",
 	"server.accounts.the-media-server-this-invite-makes": "سرور رسانه‌ای که این دعوت روی آن حساب می‌سازد دیگر وصل نیست؛ از فرستندهٔ پیوند بپرسید",
+	"server.downloads.could-not-move-the-replaced-download": "دانلود جایگزین‌شده در {name} به {cat} منتقل نشد: {error}؛ HolyArrs در ارتقای بعدی دوباره تلاش می‌کند",
+	"server.downloads.moved-to-after-its-file-was": "پس از جایگزینی فایلش به {cat} منتقل شد",
 	"server.downloads.could-not-set-the-source-s": "تنظیم هدف اشتراک‌گذاری منبع در {name} ممکن نشد: {error}"
 }

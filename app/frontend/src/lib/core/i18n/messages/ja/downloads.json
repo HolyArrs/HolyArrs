@@ -1018,6 +1018,7 @@
 	"downloads.pr.traits.ddp_audio": "Dolby Digital Plus 音声",
 	"downloads.pr.traits.deluxe": "デラックス版",
 	"downloads.pr.traits.disc_image": "ディスクイメージ丸ごと",
+	"downloads.pr.traits.packed": "アーカイブに圧縮 (RAR、ZIP、7z)",
 	"downloads.pr.traits.dts_audio": "DTS 音声",
 	"downloads.pr.traits.dubbed_only": "吹き替えのみ(原音なし)",
 	"downloads.pr.traits.dv": "Dolby Vision",

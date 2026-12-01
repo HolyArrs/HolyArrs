@@ -2478,5 +2478,7 @@
 	"server.accounts.did-not-make-your-account-try": "{name} உங்கள் கணக்கை உருவாக்கவில்லை; சிறிது நேரத்தில் மீண்டும் முயலவும் அல்லது இணைப்பை அனுப்பியவரிடம் கேட்கவும்",
 	"server.accounts.that-name-is-taken-on-pick": "இந்தப் பெயர் {name} இல் ஏற்கனவே உள்ளது; வேறு ஒன்றைத் தேர்வு செய்யவும்",
 	"server.accounts.the-media-server-this-invite-makes": "இந்த அழைப்பு கணக்கை உருவாக்கும் மீடியா சர்வர் இனி இணைக்கப்படவில்லை; இணைப்பை அனுப்பியவரிடம் கேட்கவும்",
+	"server.downloads.could-not-move-the-replaced-download": "மாற்றப்பட்ட பதிவிறக்கத்தை {name}-இல் {cat}-க்கு நகர்த்த முடியவில்லை: {error}; அடுத்த மேம்படுத்தலில் HolyArrs மீண்டும் முயலும்",
+	"server.downloads.moved-to-after-its-file-was": "கோப்பு மாற்றப்பட்ட பிறகு {cat}-க்கு நகர்த்தப்பட்டது",
 	"server.downloads.could-not-set-the-source-s": "{name} இல் மூலத்தின் சீடிங் இலக்கை அமைக்க முடியவில்லை: {error}"
 }

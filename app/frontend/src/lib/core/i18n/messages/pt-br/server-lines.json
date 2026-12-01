@@ -2478,5 +2478,7 @@
 	"server.accounts.did-not-make-your-account-try": "{name} não criou sua conta; tente de novo daqui a pouco ou pergunte a quem enviou o link",
 	"server.accounts.that-name-is-taken-on-pick": "esse nome já está em uso em {name}; escolha outro",
 	"server.accounts.the-media-server-this-invite-makes": "o servidor de mídia em que este convite cria uma conta não está mais conectado; pergunte a quem enviou o link",
+	"server.downloads.could-not-move-the-replaced-download": "Não foi possível mover o download substituído para {cat} em {name}: {error}; o HolyArrs tentará de novo na próxima melhoria",
+	"server.downloads.moved-to-after-its-file-was": "Movido para {cat} depois que o arquivo foi substituído",
 	"server.downloads.could-not-set-the-source-s": "Não foi possível definir a meta de seed da fonte em {name}: {error}"
 }

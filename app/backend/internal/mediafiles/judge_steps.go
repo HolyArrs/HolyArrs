@@ -78,6 +78,13 @@ func (v *Verdict) safety(rel ReleaseFacts, rules PickRulesBody, step string, set
 		}
 		v.add("hard", "safety:executable", "fail", "contains "+what+", not a video", 0)
 	}
+	if never("packed") {
+		if p.Has("packed") {
+			v.add("hard", "safety:packed", "fail", "is packed in an archive (rar, zip or 7z)", 0)
+		} else if packedFiles(rel.Files) {
+			v.add("hard", "safety:packed", "fail", "its video is inside an archive (rar, zip or 7z)", 0)
+		}
+	}
 	if p.Has("password_hint") {
 		v.add("hard", "safety:password_protected", "fail", "archive needs a password", 0)
 	}

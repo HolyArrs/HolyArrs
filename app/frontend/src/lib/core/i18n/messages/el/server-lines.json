@@ -2478,5 +2478,7 @@
 	"server.accounts.did-not-make-your-account-try": "Το {name} δεν δημιούργησε τον λογαριασμό σου· δοκίμασε ξανά σε λίγο ή ρώτα όποιον έστειλε τον σύνδεσμο",
 	"server.accounts.that-name-is-taken-on-pick": "αυτό το όνομα χρησιμοποιείται ήδη στο {name}· διάλεξε άλλο",
 	"server.accounts.the-media-server-this-invite-makes": "ο διακομιστής πολυμέσων όπου αυτή η πρόσκληση δημιουργεί λογαριασμό δεν είναι πια συνδεδεμένος· ρώτα όποιον έστειλε τον σύνδεσμο",
+	"server.downloads.could-not-move-the-replaced-download": "Η λήψη που αντικαταστάθηκε δεν μετακινήθηκε στο {cat} στο {name}: {error}· το HolyArrs θα ξαναδοκιμάσει στην επόμενη αναβάθμιση",
+	"server.downloads.moved-to-after-its-file-was": "Μετακινήθηκε στο {cat} αφού αντικαταστάθηκε το αρχείο του",
 	"server.downloads.could-not-set-the-source-s": "Δεν ήταν δυνατό να οριστεί ο στόχος διαμοιρασμού της πηγής στο {name}: {error}"
 }

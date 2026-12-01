@@ -69,6 +69,8 @@ type Input struct {
 	CategoryAfterImportMovies *string `json:"category_after_import_movies"`
 	CategoryAfterImportShows  *string `json:"category_after_import_shows"`
 	CategoryAfterImportMusic  *string `json:"category_after_import_music"`
+	// CategoryAfterReplace: "" clears it; qBittorrent only.
+	CategoryAfterReplace *string `json:"category_after_replace"`
 	// OwnOnly: show and change only HolyArrs's own items.
 	OwnOnly *bool `json:"own_only"`
 	// Protocol is the download type of a "plugin" Downloader, one its
@@ -434,6 +436,13 @@ func fill(in Input, d *domain.Downloader, isNew bool) error {
 		}
 		d.CategoryAfterImportMusic = c
 	}
+	if in.CategoryAfterReplace != nil {
+		c, err := checkCategory(*in.CategoryAfterReplace, d.Adapter)
+		if err != nil {
+			return err
+		}
+		d.CategoryAfterReplace = c
+	}
 	if err := checkAfterImport(*d); err != nil {
 		return err
 	}
@@ -507,7 +516,7 @@ func checkCategory(raw, adapter string) (string, error) {
 // checkAfterImport refuses a category after import on anything but
 // qBittorrent, and one that is a main category.
 func checkAfterImport(d domain.Downloader) error {
-	for _, c := range []string{d.CategoryAfterImport, d.CategoryAfterImportMovies, d.CategoryAfterImportShows, d.CategoryAfterImportMusic} {
+	for _, c := range []string{d.CategoryAfterImport, d.CategoryAfterImportMovies, d.CategoryAfterImportShows, d.CategoryAfterImportMusic, d.CategoryAfterReplace} {
 		if c == "" {
 			continue
 		}
@@ -528,5 +537,6 @@ func checkAfterImport(d domain.Downloader) error {
 func mainCategories(d domain.Downloader) []string {
 	d.CategoryAfterImport = ""
 	d.CategoryAfterImportMovies, d.CategoryAfterImportShows, d.CategoryAfterImportMusic = "", "", ""
+	d.CategoryAfterReplace = ""
 	return d.Categories()
 }

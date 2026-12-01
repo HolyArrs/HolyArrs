@@ -359,6 +359,9 @@ func serve(ctx context.Context, c config, o runOpts) error {
 		dm.ClearFinished(ctx, downloadID)
 		dm.MoveAfterImport(ctx, downloadID)
 	}
+	// An upgrade replaced a Library file: the torrent that gave it may move
+	// to its category for replaced torrents.
+	im.OnReplaced = dm.MoveReplaced
 	// Another app took a download's files before its import: a Library
 	// rescan links the copy that app placed in the Title's folder (one found
 	// movie video, or episode files by their numbers).
@@ -437,6 +440,12 @@ func serve(ctx context.Context, c config, o runOpts) error {
 		ImageServer: hosted.Service.Base() + "/v1/img",
 		Artwork: &library.ArtworkCache{Dir: filepath.Join(c.ConfigDir, "artwork"), Allowed: library.PictureSources(hosted.Service.Base()),
 			HTTP: artworkHTTP, Fallback: library.TMDBPassThrough(hosted.Service.Base())}}
+	// An upgrade whose folder pattern holds file words renames its folder.
+	cleared := im.OnImported
+	im.OnImported = func(ctx context.Context, downloadID int64) {
+		cleared(ctx, downloadID)
+		lib.FollowFolderAfterImport(ctx, downloadID)
+	}
 	// TMDB copies are kept at most six months (TMDB's rule).
 	go lib.Artwork.KeepTMDBFresh(ctx)
 	lib.Shows = showMD
@@ -740,7 +749,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	// before the app opens, so people keep seeing their language.
 	keepLanguages(ctx, langs, func() []string { return accounts.AccountLanguages(ctx, s.Read()) })
 	swap.set(routes(a, c))
-	log.Printf("holyarrs %s: config %s, listening on %s%s", version, c.ConfigDir, ln.Addr(), c.URLBase)
+	logs.Alwaysf("holyarrs %s: config %s, listening on %s%s", version, c.ConfigDir, ln.Addr(), c.URLBase)
 	if o.ready != nil {
 		o.ready(reg, ln.Addr().String())
 	}

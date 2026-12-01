@@ -208,6 +208,9 @@ type Downloader struct {
 	CategoryAfterImportMovies string `db:"category_after_import_movies"`
 	CategoryAfterImportShows  string `db:"category_after_import_shows"`
 	CategoryAfterImportMusic  string `db:"category_after_import_music"`
+	// CategoryAfterReplace: a torrent moves to this category once every
+	// Library file it gave was replaced by an upgrade (qBittorrent only).
+	CategoryAfterReplace string `db:"category_after_replace"`
 	// OwnOnly shows and changes only items in this Downloader's categories.
 	OwnOnly bool `db:"own_only"`
 	// CategoriesImported are the categories an import set; a check makes a
@@ -235,7 +238,7 @@ func (d Downloader) CategoryFor(kind string) string {
 // Categories returns the main category and every set kind category, once each.
 func (d Downloader) Categories() []string {
 	out := []string{d.Category}
-	for _, c := range []string{d.CategoryMovies, d.CategoryShows, d.CategoryMusic, d.CategoryAfterImport, d.CategoryAfterImportMovies, d.CategoryAfterImportShows, d.CategoryAfterImportMusic} {
+	for _, c := range []string{d.CategoryMovies, d.CategoryShows, d.CategoryMusic, d.CategoryAfterImport, d.CategoryAfterImportMovies, d.CategoryAfterImportShows, d.CategoryAfterImportMusic, d.CategoryAfterReplace} {
 		if c != "" && !slices.ContainsFunc(out, func(x string) bool { return strings.EqualFold(x, c) }) {
 			out = append(out, c)
 		}

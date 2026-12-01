@@ -2478,5 +2478,7 @@
 	"server.accounts.did-not-make-your-account-try": "{name} не створив твій обліковий запис; спробуй ще раз трохи згодом або запитай того, хто надіслав посилання",
 	"server.accounts.that-name-is-taken-on-pick": "це ім’я вже зайняте на {name}; вибери інше",
 	"server.accounts.the-media-server-this-invite-makes": "медіасервер, на якому це запрошення створює обліковий запис, більше не під’єднано; запитай того, хто надіслав посилання",
+	"server.downloads.could-not-move-the-replaced-download": "Не вдалося перенести замінене завантаження до {cat} у {name}: {error}; HolyArrs спробує знову під час наступного оновлення",
+	"server.downloads.moved-to-after-its-file-was": "Перенесено до {cat} після заміни файлу",
 	"server.downloads.could-not-set-the-source-s": "Не вдалося задати мету роздачі джерела в {name}: {error}"
 }

@@ -2478,5 +2478,7 @@
 	"server.accounts.did-not-make-your-account-try": "{name} chưa tạo tài khoản của bạn; hãy thử lại sau ít phút hoặc hỏi người đã gửi liên kết",
 	"server.accounts.that-name-is-taken-on-pick": "tên này đã được dùng trên {name}; hãy chọn tên khác",
 	"server.accounts.the-media-server-this-invite-makes": "máy chủ media mà lời mời này tạo tài khoản không còn được kết nối; hãy hỏi người đã gửi liên kết",
+	"server.downloads.could-not-move-the-replaced-download": "Không thể chuyển tải xuống đã bị thay sang {cat} trong {name}: {error}; HolyArrs sẽ thử lại ở lần nâng cấp tiếp theo",
+	"server.downloads.moved-to-after-its-file-was": "Đã chuyển sang {cat} sau khi tệp bị thay",
 	"server.downloads.could-not-set-the-source-s": "Không thể đặt mục tiêu seed của nguồn trong {name}: {error}"
 }
