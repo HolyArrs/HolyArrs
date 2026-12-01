@@ -991,6 +991,8 @@
 	"downloads.pr.lang.bs": "Bośniacki",
 	"downloads.pr.lang.pa": "Pendżabski",
 	"downloads.pr.lang.gu": "Gudżarati",
+	"downloads.pr.lang.rm": "retoromański",
+	"downloads.pr.lang.mn": "mongolski",
 	"downloads.pr.notUsed": "Jeszcze nieużywane",
 	"downloads.pr.order.points_then_quality.desc": "Punkty zawsze wygrywają; stopień rozstrzyga, gdy punktów jest tyle samo.",
 	"downloads.pr.order.points_then_quality.label": "Najpierw najwięcej punktów, potem stopień",

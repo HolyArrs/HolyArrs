@@ -26,7 +26,9 @@ describe('Check releases on the title page', () => {
 		expect(sheet).toContain("api.post<{ job_ids: number[] }>('/releases/check'");
 		expect(sheet).toContain('pick_rules_id: rulesId');
 		// Opening loads nothing from the Sources: with no check yet the list is empty.
-		expect(sheet).toContain('checkId ? api.get<ReleasePage>');
+		expect(sheet).toContain('if (!id) return empty;');
+		// A check started before other Pick rules were picked is not kept.
+		expect(sheet).toContain('if (asked !== sheetKey) return [];');
 	});
 	it('keeps the Pick rules picked in the sheet', () => {
 		// The open-reset must not read rulesId, or picking 4K re-runs it and puts the saved default back.
@@ -52,5 +54,10 @@ describe('Check releases on the title page', () => {
 		expect(dlg).toContain("if (!choose) void saveSearchChoice('show', searchOnAdd)");
 		expect(dlg).toContain("choose ? t('requests.add.submitChoose')");
 		expect(dlg).toContain('onadded(picked, r.title, choose)');
+	});
+	it('does not remount the sheet when other Pick rules are picked (#714)', () => {
+		// A {#key} would close and reopen the window; a late list for an old check asks again for the current one.
+		expect(sheet).not.toContain('{#key');
+		expect(sheet).toContain('return id === checkId ? p : listNow();');
 	});
 });

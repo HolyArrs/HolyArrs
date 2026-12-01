@@ -118,6 +118,9 @@ export default defineConfig({
 		{ name: 'kid', testMatch: '**/whole-app/kid.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['desktop'] },
 		{ name: 'invitebars', testMatch: '**/whole-app/invite-bars.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		// Trailers: the trailer pass looks titles up on a fake YouTube; the title hero plays the kept address, an age-restricted trailer gives way to the next, removed ones say so on screen, a title not looked up yet plays in YouTube's player.
+		// Check releases: other Pick rules keep the same window open; desktop and a 390-wide phone.
+		{ name: 'checkreleases', testMatch: '**/discover/check-releases.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
+		{ name: 'checkreleases-phone', testMatch: '**/discover/check-releases.spec.ts', use: { ...devices['Pixel 7'], viewport: { width: 390, height: 844 } }, dependencies: ['setup'] },
 		{ name: 'trailers', testMatch: '**/metadata/trailers.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		// A router or VPN in fake-IP mode: Settings > Metadata names 198.18.x.x and the host to add, at desktop and phone width.
 		{ name: 'fakeip', testMatch: '**/metadata/fake-ip.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },

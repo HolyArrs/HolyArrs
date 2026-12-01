@@ -1610,6 +1610,8 @@
 	"server.mediafiles.filipino": "フィリピノ語",
 	"server.mediafiles.georgian": "ジョージア語",
 	"server.mediafiles.gujarati": "グジャラート語",
+	"server.mediafiles.romansh": "ロマンシュ語",
+	"server.mediafiles.mongolian": "モンゴル語",
 	"server.mediafiles.icelandic": "アイスランド語",
 	"server.mediafiles.indonesian": "インドネシア語",
 	"server.mediafiles.kannada": "カンナダ語",
@@ -1630,6 +1632,7 @@
 	"server.accounts.too-many-tries-wait-a-few": "試行回数が多すぎます。数分待ってからもう一度お試しください",
 	"server.library.found-files-fit-no-track-they": "{name}: 見つかった {unmatched} 件のファイルはどの曲にも合いません。未一致のファイルに表示されます",
 	"server.sources.that-is-jackett-s-main-address": "これは Jackett のメインアドレスで、1つのサイトのフィードではありません。このページの「Prowlarr または Jackett」で Jackett を接続してすべてのサイトを取り込むか、Jackett から1つのサイトの Torznab フィードアドレスを貼り付けてください。",
+	"server.sources.that-address-is-a-website-s-own": "このアドレスはウェブサイト自体のページでフィードではないため、HolyArrs は読み取れません。1337x のようなサイトには独自の Torznab フィードがありません。Prowlarr または Jackett に追加し、そのアプリをここで接続するか、そこからサイトの Torznab フィードアドレスを貼り付けてください。",
 	"server.sources.that-is-prowlarr-s-main-address": "これは Prowlarr のメインアドレスで、1つのサイトのフィードではありません。このページの「Prowlarr または Jackett」で Prowlarr を接続してすべてのサイトを取り込むか、Prowlarr から1つのサイトの Torznab フィードアドレスを貼り付けてください。",
 	"server.migrate.its-bot-token-line": "そのボットのトークン",
 	"server.migrate.its-bot-token-and-chat": "そのボットのトークンとチャット",
@@ -2481,6 +2484,6 @@
 	"server.accounts.the-media-server-this-invite-makes": "この招待がアカウントを作成するメディアサーバーは接続されていません。リンクを送った人に確認してください",
 	"server.accounts.pick-home-explore-popular-or-library": "ホーム、探す、人気、ライブラリから選んでください",
 	"server.importer.the-downloaded-file-is-a-link": "ダウンロードしたファイルは存在しないファイルへのリンクです。リンク先のドライブが HolyArrs にマウントされているか確認してから、もう一度インポートしてください",
-	"server.library.a-library-file-was-saved-to": "ライブラリのファイルがデバイスに保存されました",
+	"server.library.a-library-file-was-saved-to": "ライブラリのファイルをデバイスに保存しました",
 	"server.library.library-folder-of-files-are-gone-2": "ライブラリフォルダー {label}: {known} 件のファイルのうち {gone} 件が一度になくなりました。ドライブや共有がマウントされていませんか?ファイルは不足としてマークされていません"
 }

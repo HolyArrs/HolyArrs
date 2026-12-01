@@ -1610,6 +1610,8 @@
 	"server.mediafiles.filipino": "ফিলিপিনো",
 	"server.mediafiles.georgian": "জর্জিয়ান",
 	"server.mediafiles.gujarati": "গুজরাটি",
+	"server.mediafiles.romansh": "রোমানশ",
+	"server.mediafiles.mongolian": "মঙ্গোলীয়",
 	"server.mediafiles.icelandic": "আইসল্যান্ডীয়",
 	"server.mediafiles.indonesian": "ইন্দোনেশীয়",
 	"server.mediafiles.kannada": "কন্নড়",
@@ -1630,6 +1632,7 @@
 	"server.accounts.too-many-tries-wait-a-few": "অনেক বেশি চেষ্টা; কয়েক মিনিট অপেক্ষা করে আবার চেষ্টা করুন",
 	"server.library.found-files-fit-no-track-they": "{name}: পাওয়া {unmatched}টি ফাইল কোনো ট্র্যাকে মেলেনি; সেগুলো মেলেনি এমন ফাইলে আছে",
 	"server.sources.that-is-jackett-s-main-address": "এটি Jackett-এর মূল ঠিকানা, কোনো একটি সাইটের ফিড নয়। এর সব সাইট আনতে এই পাতার \"Prowlarr বা Jackett\" অংশে Jackett যুক্ত করুন, অথবা Jackett থেকে একটি সাইটের Torznab ফিড ঠিকানা পেস্ট করুন।",
+	"server.sources.that-address-is-a-website-s-own": "এই ঠিকানাটি একটি ওয়েবসাইটের নিজস্ব পাতা, ফিড নয়, তাই HolyArrs এটি পড়তে পারে না। 1337x-এর মতো সাইটের নিজস্ব Torznab ফিড নেই: এটি Prowlarr বা Jackett-এ যুক্ত করুন, তারপর সেই অ্যাপ এখানে সংযুক্ত করুন অথবা সেখান থেকে সাইটের Torznab ফিড ঠিকানা পেস্ট করুন।",
 	"server.sources.that-is-prowlarr-s-main-address": "এটি Prowlarr-এর মূল ঠিকানা, কোনো একটি সাইটের ফিড নয়। এর সব সাইট আনতে এই পাতার \"Prowlarr বা Jackett\" অংশে Prowlarr যুক্ত করুন, অথবা Prowlarr থেকে একটি সাইটের Torznab ফিড ঠিকানা পেস্ট করুন।",
 	"server.migrate.its-bot-token-line": "এর বট টোকেন",
 	"server.migrate.its-bot-token-and-chat": "এর বট টোকেন ও চ্যাট",
@@ -2480,7 +2483,7 @@
 	"server.accounts.that-name-is-taken-on-pick": "এই নামটি {name}-এ আগেই নেওয়া; অন্য একটি বেছে নিন",
 	"server.accounts.the-media-server-this-invite-makes": "যে মিডিয়া সার্ভারে এই আমন্ত্রণ অ্যাকাউন্ট তৈরি করে, সেটি আর যুক্ত নেই; যিনি লিংক পাঠিয়েছেন তাঁকে জিজ্ঞাসা করুন",
 	"server.accounts.pick-home-explore-popular-or-library": "হোম, এক্সপ্লোর, জনপ্রিয় বা লাইব্রেরি বেছে নিন",
-	"server.importer.the-downloaded-file-is-a-link": "ডাউনলোড করা ফাইলটি এমন একটি ফাইলের লিংক যা নেই; এটি যে ড্রাইভ দেখায় তা HolyArrs-এ মাউন্ট করা আছে কিনা দেখুন, তারপর আবার ইমপোর্ট করুন",
-	"server.library.a-library-file-was-saved-to": "লাইব্রেরির একটি ফাইল একটি ডিভাইসে সেভ হয়েছে",
+	"server.importer.the-downloaded-file-is-a-link": "ডাউনলোড করা ফাইলটি এমন একটি ফাইলের লিংক যা নেই; এটি যে ড্রাইভকে নির্দেশ করে সেটি HolyArrs-এ মাউন্ট করা আছে কিনা দেখুন, তারপর আবার ইমপোর্ট করুন",
+	"server.library.a-library-file-was-saved-to": "একটি লাইব্রেরি ফাইল একটি ডিভাইসে সংরক্ষণ করা হয়েছে",
 	"server.library.library-folder-of-files-are-gone-2": "লাইব্রেরি ফোল্ডার {label}: {known}টি ফাইলের মধ্যে {gone}টি একসঙ্গে নেই; কোনো ড্রাইভ বা শেয়ার মাউন্ট করা নেই কি? কোনো ফাইল নেই বলে চিহ্নিত হয়নি"
 }

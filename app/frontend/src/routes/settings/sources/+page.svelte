@@ -21,6 +21,7 @@
 	import { healthTone, healthWord, pausedUntil, SourceCheck, emptyForm, formBody, formFrom, ms, uses, builtInSites, pickSite, sendToChoices, type SourceForm } from '#lib/sources/index.ts';
 	import type { SourceHealth, SourceView } from '#lib/sources/index.ts';
 	import { onMount } from 'svelte';
+	import { live } from '#lib/core/live.svelte.ts';
 	import { to } from '#lib/core/paths.ts';
 	import { api } from '#lib/core/api.ts';
 	import { recheckSettingsStatus } from '#lib/alerts/index.ts';
@@ -64,6 +65,11 @@
 	onMount(() => {
 		load();
 		loadDownloaders();
+		// A Source that pauses or answers again updates its row without a reload.
+		return live.on('source', (d) => {
+			const v = d as { id?: number; health?: SourceHealth };
+			if (v?.id && v.health) sources = sources.map((x) => (x.id === v.id ? { ...x, health: v.health! } : x));
+		});
 	});
 
 	function startAdd() {

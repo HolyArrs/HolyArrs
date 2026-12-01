@@ -975,6 +975,8 @@
 	"downloads.pr.lang.bs": "البوسنية",
 	"downloads.pr.lang.pa": "البنجابية",
 	"downloads.pr.lang.gu": "الغوجاراتية",
+	"downloads.pr.lang.rm": "الرومانشية",
+	"downloads.pr.lang.mn": "المنغولية",
 	"downloads.pr.notUsed": "غير مستخدمة بعد",
 	"downloads.pr.order.points_then_quality.desc": "النقاط تفوز دائمًا؛ وتحسم الدرجة عند تساوي النقاط.",
 	"downloads.pr.order.points_then_quality.label": "الأكثر نقاطًا أولًا، ثم الدرجة",

@@ -12,6 +12,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/health"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/music"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/shows"
 	engine "github.com/HolyArrs/holyarrs/app/backend/internal/suggest"
 )
 
@@ -119,6 +120,9 @@ func (a *handlers) suggest() *discover.Suggest {
 		PartOn:     a.partIsOn, KidMax: a.kidMax, UserID: func(r *http.Request) int64 { return a.person(r).UserID },
 		TitleAllowed: a.titleAllowed, TitleView: a.titleView, LibraryPeople: a.libraryPeople,
 		OpenAsk: a.openAsk, OpenShowAsk: a.openShowAsk,
+		LookupShow: func(ctx context.Context, id, source string) (metadata.Show, error) {
+			return shows.New(a.shows.Library).LookupShow(ctx, id, source)
+		},
 	}
 }
 

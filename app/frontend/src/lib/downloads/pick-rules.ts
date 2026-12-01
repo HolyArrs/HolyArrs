@@ -88,7 +88,9 @@ export const languages: [string, string][] = [
 	tup<[string, string]>('mk', () => say('downloads.pr.lang.mk')),
 	tup<[string, string]>('bs', () => say('downloads.pr.lang.bs')),
 	tup<[string, string]>('pa', () => say('downloads.pr.lang.pa')),
-	tup<[string, string]>('gu', () => say('downloads.pr.lang.gu'))
+	tup<[string, string]>('gu', () => say('downloads.pr.lang.gu')),
+	tup<[string, string]>('rm', () => say('downloads.pr.lang.rm')),
+	tup<[string, string]>('mn', () => say('downloads.pr.lang.mn'))
 ];
 
 export const kindChoices: [RulesKind, string][] = [

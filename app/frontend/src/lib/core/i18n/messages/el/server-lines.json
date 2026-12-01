@@ -1610,6 +1610,8 @@
 	"server.mediafiles.filipino": "Φιλιππινικά",
 	"server.mediafiles.georgian": "Γεωργιανά",
 	"server.mediafiles.gujarati": "Γκουτζαρατικά",
+	"server.mediafiles.romansh": "Ρομανικά",
+	"server.mediafiles.mongolian": "Μογγολικά",
 	"server.mediafiles.icelandic": "Ισλανδικά",
 	"server.mediafiles.indonesian": "Ινδονησιακά",
 	"server.mediafiles.kannada": "Κανάντα",
@@ -1630,6 +1632,7 @@
 	"server.accounts.too-many-tries-wait-a-few": "Πάρα πολλές προσπάθειες· περιμένετε λίγα λεπτά και δοκιμάστε ξανά",
 	"server.library.found-files-fit-no-track-they": "{name}: {unmatched} αρχεία που βρέθηκαν δεν ταιριάζουν σε κανένα κομμάτι· είναι στα Αρχεία χωρίς αντιστοίχιση",
 	"server.sources.that-is-jackett-s-main-address": "Αυτή είναι η κύρια διεύθυνση του Jackett, όχι η ροή ενός ιστότοπου. Συνδέστε το Jackett στο «Prowlarr ή Jackett» σε αυτή τη σελίδα για να φέρετε όλους τους ιστότοπούς του ή επικολλήστε τη διεύθυνση ροής Torznab ενός ιστότοπου από το Jackett.",
+	"server.sources.that-address-is-a-website-s-own": "Αυτή η διεύθυνση είναι η δική της σελίδα ενός ιστότοπου, όχι ροή, οπότε το HolyArrs δεν μπορεί να την διαβάσει. Ένας ιστότοπος όπως το 1337x δεν έχει δική του ροή Torznab: προσθέστε τον στο Prowlarr ή το Jackett, μετά συνδέστε εκείνη την εφαρμογή εδώ ή επικολλήστε τη διεύθυνση ροής Torznab του ιστότοπου από αυτήν.",
 	"server.sources.that-is-prowlarr-s-main-address": "Αυτή είναι η κύρια διεύθυνση του Prowlarr, όχι η ροή ενός ιστότοπου. Συνδέστε το Prowlarr στο «Prowlarr ή Jackett» σε αυτή τη σελίδα για να φέρετε όλους τους ιστότοπούς του ή επικολλήστε τη διεύθυνση ροής Torznab ενός ιστότοπου από το Prowlarr.",
 	"server.migrate.its-bot-token-line": "το διακριτικό του bot του",
 	"server.migrate.its-bot-token-and-chat": "το διακριτικό του bot του και η συνομιλία",
@@ -2480,7 +2483,7 @@
 	"server.accounts.that-name-is-taken-on-pick": "αυτό το όνομα χρησιμοποιείται ήδη στο {name}· διάλεξε άλλο",
 	"server.accounts.the-media-server-this-invite-makes": "ο διακομιστής πολυμέσων όπου αυτή η πρόσκληση δημιουργεί λογαριασμό δεν είναι πια συνδεδεμένος· ρώτα όποιον έστειλε τον σύνδεσμο",
 	"server.accounts.pick-home-explore-popular-or-library": "επιλέξτε αρχική, εξερεύνηση, δημοφιλή ή βιβλιοθήκη",
-	"server.importer.the-downloaded-file-is-a-link": "το αρχείο που κατέβηκε είναι σύνδεσμος σε αρχείο που δεν υπάρχει· ελέγξτε ότι ο δίσκος στον οποίο δείχνει είναι προσαρτημένος στο HolyArrs και κάντε ξανά εισαγωγή",
+	"server.importer.the-downloaded-file-is-a-link": "το αρχείο που κατέβηκε είναι σύνδεσμος προς αρχείο που δεν υπάρχει· ελέγξτε ότι ο δίσκος στον οποίο δείχνει είναι προσαρτημένος στο HolyArrs και εισαγάγετε ξανά",
 	"server.library.a-library-file-was-saved-to": "Ένα αρχείο της βιβλιοθήκης αποθηκεύτηκε σε συσκευή",
 	"server.library.library-folder-of-files-are-gone-2": "Φάκελος βιβλιοθήκης {label}: {gone} από {known} αρχεία χάθηκαν ταυτόχρονα· δεν είναι προσαρτημένος κάποιος δίσκος ή κοινόχρηστος φάκελος; Κανένα αρχείο δεν σημάνθηκε ως χαμένο"
 }
