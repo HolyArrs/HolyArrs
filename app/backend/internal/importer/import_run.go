@@ -69,6 +69,15 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 		if handled || err != nil {
 			return imp, err
 		}
+		// The files were free while the plugin looked: the download and its Slot
+		// may have changed. Stop and let the next attempt start from what is there.
+		var d2 domain.Download
+		var s2 mediafiles.Slot
+		if database.Get(ctx, db, "downloads", d.ID, &d2) != nil || mediafiles.LoadSlot(ctx, db, sl.ID, &s2) != nil ||
+			(d2.State != "finished" && d2.State != "seeding") || s2.State != sl.State ||
+			(s2.ActiveDownloadID == nil) != (sl.ActiveDownloadID == nil) {
+			return nil, errors.New("the download changed while a plugin checked it; importing it again")
+		}
 	}
 	if kind == "artist" {
 		if !canImportAlbums {

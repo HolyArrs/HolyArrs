@@ -58,7 +58,18 @@ func (im *Importer) askCheck(ctx context.Context, sl mediafiles.Slot, d domain.D
 // where they are and the Slot goes to Review (review) or the Release is
 // turned down and searched again (reject).
 func (im *Importer) checkBeforeImport(ctx context.Context, d domain.Download, dr domain.Downloader, sl mediafiles.Slot, kind, title string, by domain.Actor) (imp *mediafiles.Import, handled bool, err error) {
-	if sl.State != mediafiles.SlotDownloading && sl.State != mediafiles.SlotImporting {
+	// Ask when any Slot of the download still waits for it, not only the
+	// first one: the others of a pack or album may be live while it is not.
+	live := false
+	for _, id := range d.SlotIDs {
+		var s mediafiles.Slot
+		if mediafiles.LoadSlot(ctx, im.Store.Read(), id, &s) == nil && (s.State == mediafiles.SlotDownloading || s.State == mediafiles.SlotImporting) &&
+			(s.ActiveDownloadID == nil || *s.ActiveDownloadID == d.ID) {
+			live = true
+			break
+		}
+	}
+	if !live {
 		return nil, false, nil // the import's own checks answer these
 	}
 	root, ok := domain.MapPath(d.SavePath, dr.PathMap)
