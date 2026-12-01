@@ -15,6 +15,9 @@ var branchPilotSQL string
 //go:embed branch_removed_albums.sql
 var branchRemovedAlbumsSQL string
 
+//go:embed branch_user_included.sql
+var branchUserIncludedSQL string
+
 //go:embed branch_save_categories.sql
 var branchSaveCategoriesSQL string
 
@@ -111,6 +114,9 @@ func branchUpgrade(db *sql.DB, ms []migration, cur, know int) (prefix, suffix []
 	}
 	if !strings.Contains(parts, "user_removed") {
 		repair += "\n" + branchRemovedAlbumsSQL
+	}
+	if !strings.Contains(parts, "user_included") {
+		repair += "\n" + branchUserIncludedSQL
 	}
 	if repair != "" {
 		suffix = []migration{{version: know, name: "branch schema compatibility", sql: repair, unrecorded: true}}

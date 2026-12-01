@@ -154,6 +154,7 @@ type Part struct {
 	SecondaryTypes []string `db:"secondary_types,json"`
 	Included       bool     `db:"included"`
 	UserRemoved    bool     `db:"user_removed"`
+	UserIncluded   bool     `db:"user_included"` // a person asked for it, past the album kinds and statuses
 	Disambiguation *string  `db:"disambiguation"`
 }
 

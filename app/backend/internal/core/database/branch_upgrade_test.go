@@ -200,7 +200,7 @@ func TestBranchRemovedAlbumsNumberUpgrade(t *testing.T) {
 	if err := s.Read().QueryRow("SELECT name FROM schema_migrations WHERE version=170").Scan(&name); err != nil || name != "0170_close_removed_downloader_downloads.sql" {
 		t.Fatalf("migration 170: %q %v", name, err)
 	}
-	if err := s.Read().QueryRow("SELECT sql FROM sqlite_master WHERE name='parts'").Scan(&parts); err != nil || strings.Count(parts, "user_removed") != 1 {
+	if err := s.Read().QueryRow("SELECT sql FROM sqlite_master WHERE name='parts'").Scan(&parts); err != nil || strings.Count(parts, "user_removed") != 1 || strings.Count(parts, "user_included") != 1 {
 		t.Fatalf("parts.user_removed: %q %v", parts, err)
 	}
 }
