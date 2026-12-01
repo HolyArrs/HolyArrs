@@ -610,3 +610,20 @@ func TestLeavingSoonPlexLabel(t *testing.T) {
 		t.Fatalf("labels after unmark %v", got)
 	}
 }
+
+// The screen reads a rule's id as "id"; the row's bookkeeping stays out.
+func TestCleanupRuleJSONHasID(t *testing.T) {
+	var r CleanupRule
+	r.ID, r.Name, r.Kind, r.State = 7, "x", "movie", "preview"
+	b, err := json.Marshal(r)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var got map[string]any
+	if err := json.Unmarshal(b, &got); err != nil {
+		t.Fatal(err)
+	}
+	if got["id"] != float64(7) || got["ID"] != nil || got["CreatedAt"] != nil {
+		t.Fatalf("rule json = %s", b)
+	}
+}

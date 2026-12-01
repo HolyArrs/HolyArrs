@@ -3,6 +3,7 @@ package mediaservers
 import (
 	"context"
 	"database/sql"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"log"
@@ -59,6 +60,23 @@ type CleanupRule struct {
 	PlexLabel       bool              `db:"plex_label" json:"plex_label"`
 	State           string            `db:"state" json:"state"` // preview, on, off
 	PreviewedAt     *time.Time        `db:"previewed_at" json:"previewed_at"`
+}
+
+// MarshalJSON sends the rule with its id as "id" and without the row's
+// bookkeeping (the embedded Meta has no json names, so it came out as "ID").
+func (r CleanupRule) MarshalJSON() ([]byte, error) {
+	return json.Marshal(struct {
+		ID              int64             `json:"id"`
+		Name            string            `json:"name"`
+		Kind            string            `json:"kind"`
+		LibraryFolderID *int64            `json:"library_folder_id"`
+		Conditions      CleanupConditions `json:"conditions"`
+		GraceDays       int               `json:"grace_days"`
+		NeverAdd        bool              `json:"never_add"`
+		PlexLabel       bool              `json:"plex_label"`
+		State           string            `json:"state"`
+		PreviewedAt     *time.Time        `json:"previewed_at"`
+	}{r.ID, r.Name, r.Kind, r.LibraryFolderID, r.Conditions, r.GraceDays, r.NeverAdd, r.PlexLabel, r.State, r.PreviewedAt})
 }
 
 // CleanupConditions are what a title must meet, all of them, to be picked.
