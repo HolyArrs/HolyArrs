@@ -346,7 +346,11 @@ func (h *OrganiseHandlers) namingExample(w http.ResponseWriter, r *http.Request)
 	if !webserver.Decode(w, r, &ns, `send {"file_pattern","folder_pattern","colon","illegal"}`) {
 		return
 	}
-	if err := ns.Validate(); err != nil {
+	err = ns.Validate()
+	if err == nil {
+		err = ns.CheckMovieFolder()
+	}
+	if err != nil {
 		webserver.Fail(w, http.StatusBadRequest, err.Error())
 		return
 	}
@@ -362,6 +366,10 @@ func (h *OrganiseHandlers) putNaming(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if !webserver.Decode(w, r, &ns, `send {"file_pattern","folder_pattern","colon","illegal","rename_on_import"}`) {
+		return
+	}
+	if err := ns.CheckMovieFolder(); err != nil {
+		webserver.Fail(w, http.StatusBadRequest, err.Error())
 		return
 	}
 	if err := mediafiles.PutNamingSettings(r.Context(), h.Store, ns, webserver.ActorOr(r, database.Actor{Kind: "user", ID: 1})); err != nil {

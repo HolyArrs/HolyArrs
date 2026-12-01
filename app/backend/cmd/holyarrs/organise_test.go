@@ -371,3 +371,18 @@ func TestNamingShowPatternsAPI(t *testing.T) {
 		t.Fatalf("example %s", b)
 	}
 }
+
+// route: POST /api/v1/settings/naming/example, PUT /api/v1/settings/naming (#1077)
+func TestNamingFolderFileWordsAPI(t *testing.T) {
+	t.Parallel()
+	url, _, _, _, _ := organiseWorld(t)
+	bad := `{"file_pattern":"{title} ({year}) {quality}","folder_pattern":"{title} ({year}) {edition} {quality} {group} {video_codec}","colon":"smart","illegal":"replace"}`
+	if b := string(lbDo(t, "POST", url+"/api/v1/settings/naming/example", bad, 400)); !strings.Contains(b, "{video_codec}") || !strings.Contains(b, "file pattern") {
+		t.Fatalf("example %s", b)
+	}
+	lbDo(t, "PUT", url+"/api/v1/settings/naming", bad, 400)
+	if b := string(lbDo(t, "GET", url+"/api/v1/settings/naming", "", 200)); !strings.Contains(b, `"folder_pattern":"{title} ({year})"`) {
+		t.Fatalf("saved %s", b)
+	}
+	lbDo(t, "PUT", url+"/api/v1/settings/naming", `{"folder_pattern":"{title_year} {tmdb-{tmdb}}"}`, 200)
+}
