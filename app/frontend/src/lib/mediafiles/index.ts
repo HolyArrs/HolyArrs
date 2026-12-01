@@ -3,6 +3,7 @@
 export type * from './types.ts';
 export { activeCount } from './table.ts';
 export { airedEpisodes } from './table.ts';
+export { bulkSearchBody } from './table.ts';
 export { adoptInParts, adoptParts, askThrough, cutFromJobs, cutKeyOf, cutNote, cutsGone, findCut, findKept, foldersThenNotes, heldLocks, importKey, itemsAreFiles, holdWhile, jobForgotten, keepAsking, notesThenLocks, partEnd, quiet, scanEnd, scansGone, scanFromFirstLeft, staleCuts, throughJobs, throughNow, type Cut, type PartResult } from './adopt-parts.ts';
 export { lookFail } from './import-view.ts';
 export { leftInDownloader, needsFolder, standInFolder } from './hands-off.ts';
@@ -169,6 +170,7 @@ export { statusLabel } from './import-view.ts';
 export { canTick, tickCounts } from './import-view.ts';
 export { startChoices } from './title-defaults.ts';
 export { startDir } from './table.ts';
+export { statusCount } from './table.ts';
 export { startPick } from './import-files.ts';
 export { startPicks } from './organise.ts';
 export { startTicked, oneTickPerTrack, rematchAlbum, dropTrack } from './import-files.ts';
