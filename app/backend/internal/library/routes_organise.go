@@ -36,6 +36,7 @@ func (h *OrganiseHandlers) Routes(m *http.ServeMux) {
 	m.HandleFunc("POST /api/v1/titles/{id}/rename", h.renameTitle)
 	m.HandleFunc("GET /api/v1/rename", h.previewRename)
 	m.HandleFunc("POST /api/v1/rename", h.renameAll)
+	m.HandleFunc("POST /api/v1/rename/preview", h.previewChosenRename)
 	m.HandleFunc("GET /api/v1/jobs/{id}", h.getJob)
 	m.HandleFunc("GET /api/v1/settings/naming", h.getNaming)
 	m.HandleFunc("PUT /api/v1/settings/naming", h.putNaming)
@@ -210,6 +211,29 @@ func (h *OrganiseHandlers) renameTitle(w http.ResponseWriter, r *http.Request) {
 
 func (h *OrganiseHandlers) previewRename(w http.ResponseWriter, r *http.Request) {
 	steps, hash, err := PlanRenameHashed(r.Context(), h.Store.Read(), nil)
+	if err != nil {
+		webserver.Internal(w, "api", err)
+		return
+	}
+	webserver.WriteJSON(w, http.StatusOK, map[string]any{"steps": steps, "plan_hash": hash})
+}
+
+// previewChosenRename is the preview for some Titles. The ids go in the body, so a
+// large selection never hits a proxy's URL limit. Its plan_hash fits a POST /rename
+// with the same title_ids.
+func (h *OrganiseHandlers) previewChosenRename(w http.ResponseWriter, r *http.Request) {
+	var body struct {
+		TitleIDs []int64 `json:"title_ids"`
+	}
+	const want = `send {"title_ids": [<id>, ...]}`
+	if !webserver.Decode(w, r, &body, want) {
+		return
+	}
+	if len(body.TitleIDs) == 0 {
+		webserver.Fail(w, http.StatusBadRequest, want)
+		return
+	}
+	steps, hash, err := PlanRenameHashed(r.Context(), h.Store.Read(), body.TitleIDs)
 	if err != nil {
 		webserver.Internal(w, "api", err)
 		return

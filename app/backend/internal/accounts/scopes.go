@@ -378,6 +378,7 @@ var RoutePerms = map[string]webserver.Perm{
 	"POST /api/v1/titles/{id}/rescan":             webserver.PermManageLibrary,
 	"GET /api/v1/rename":                          webserver.PermManageLibrary,
 	"POST /api/v1/rename":                         webserver.PermManageLibrary,
+	"POST /api/v1/rename/preview":                 webserver.PermManageLibrary,
 	"GET /api/v1/jobs/{id}":                       webserver.PermManageLibrary,
 	"GET /api/v1/jobs/active":                     webserver.PermManageLibrary,
 	"GET /api/v1/settings/naming":                 webserver.PermManageLibrary,
@@ -789,12 +790,4 @@ func parsePerms(s string) []webserver.Perm {
 		}
 	}
 	return out
-}
-
-func permsJSON(ps []webserver.Perm) string {
-	if ps == nil {
-		ps = []webserver.Perm{}
-	}
-	b, _ := json.Marshal(ps)
-	return string(b)
 }

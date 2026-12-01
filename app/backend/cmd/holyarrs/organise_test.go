@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -128,6 +129,49 @@ func TestRenameLibraryAPI(t *testing.T) {
 	}
 	if b := string(lbDo(t, "GET", url+"/api/v1/rename", "", 200)); !strings.HasPrefix(b, "{\"plan_hash\":") || !strings.Contains(b, "\"steps\":[]") {
 		t.Fatalf("after %s", b)
+	}
+}
+
+// route: POST /api/v1/rename/preview
+func TestRenameChosenTitlesAPI(t *testing.T) {
+	t.Parallel()
+	url, s, lib, id, fid := organiseWorld(t)
+	lbDo(t, "POST", url+"/api/v1/rename/preview", `{}`, 400)
+	lbDo(t, "POST", url+"/api/v1/rename/preview", `{"title_ids":"x"}`, 400)
+	// A select-all on a big Library: 8,000 ids fit in one body (the JSON cap is 64 KB).
+	huge := make([]string, 0, 8000)
+	for i := 1; i <= 8000; i++ {
+		huge = append(huge, strconv.Itoa(i+100000))
+	}
+	lbDo(t, "POST", url+"/api/v1/rename/preview", `{"title_ids":[`+strings.Join(huge, ",")+`]}`, 200)
+	// An unknown Title shows nothing of this one.
+	if other := string(lbDo(t, "POST", url+"/api/v1/rename/preview", `{"title_ids":[999]}`, 200)); strings.Contains(other, "Dune") || !strings.Contains(other, `"steps":[]`) {
+		t.Fatalf("other %s", other)
+	}
+	b := string(lbDo(t, "POST", url+"/api/v1/rename/preview", `{"title_ids":[`+lbItoa(id)+`,999]}`, 200))
+	want := "Dune - Part Two (2024)/Dune - Part Two (2024) 1080p BluRay.mkv"
+	if !strings.Contains(b, `"to":"`+want+`"`) {
+		t.Fatalf("chosen %s", b)
+	}
+	var q struct {
+		JobID int64 `json:"job_id"`
+	}
+	// The same ids with the preview's hash rename exactly what it showed.
+	_ = json.Unmarshal(lbDo(t, "POST", url+"/api/v1/rename", `{"title_ids":[`+lbItoa(id)+`,999],"plan_hash":"`+planHashOf(t, b)+`"}`, 202), &q)
+	if j := waitJob(t, url, q.JobID); j.State != "done" || j.Result["renamed"] != float64(1) {
+		t.Fatalf("job %+v", j)
+	}
+	var f mediafiles.File
+	_ = database.Get(context.Background(), s.Read(), "files", fid, &f)
+	if f.RelativePath != want {
+		t.Fatalf("file %q", f.RelativePath)
+	}
+	if _, err := os.Stat(filepath.Join(lib, filepath.FromSlash(want))); err != nil {
+		t.Fatal(err)
+	}
+	// Run twice: the second preview has nothing left to rename.
+	if after := string(lbDo(t, "POST", url+"/api/v1/rename/preview", `{"title_ids":[`+lbItoa(id)+`]}`, 200)); !strings.Contains(after, `"steps":[]`) {
+		t.Fatalf("after %s", after)
 	}
 }
 
