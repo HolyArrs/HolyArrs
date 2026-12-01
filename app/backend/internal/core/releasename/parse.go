@@ -770,6 +770,9 @@ func readTags(r *Result, tags []string, flags map[string]bool, h Hints) {
 	}
 	set("three_d", "3d", "sbs", "hsbs", "ou", "hou")
 	set("hardcoded_subs", "hc", "hardsub", "hardcoded", "korsub")
+	if hasFrenchSubsTag(line, has) {
+		flags["hardcoded_subs"] = true
+	}
 	set("sample", "sample")
 	set("password_hint", "passworded", "password")
 	set("extras", "featurette", "featurettes", "extras", "trailer")
