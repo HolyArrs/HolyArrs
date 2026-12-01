@@ -381,6 +381,7 @@
 	"accounts.invite.goSignIn": "Đến trang đăng nhập",
 	"accounts.invite.signedInAs": "Bạn đang đăng nhập với tên {name}. Hãy đăng xuất để tham gia bằng lời mời này.",
 	"accounts.invite.goHome": "Về trang chủ",
+	"accounts.invite.mediaNote": "Việc này cũng tạo tài khoản {server} của bạn, cùng tên và mật khẩu.",
 	"accounts.invite.signOutJoin": "Đăng xuất và tham gia",
 	"accounts.invite.yourNamePw": "Tên và mật khẩu {way} của bạn.",
 	"accounts.invite.wayName": "Tên {way}",

@@ -2425,6 +2425,8 @@
 	"server.migrate.holyarrs-reads-tmdb-lists-and-public-3": "HolyArrs leser bare TMDB-lister og offentlige Trakt-lister. Denne listen blir i Sonarr",
 	"server.migrate.holyarrs-reads-trakt-lists-and-watchlists-2": "HolyArrs leser Trakt-lister og ønskelister. En sett- eller samlingsliste blir i Sonarr",
 	"server.mediaservers.send-keys-scan-true": "send {\"keys\": [\"...\"], \"scan\": true}",
+	"server.mediaservers.only-plex-jellyfin-and-emby-libraries": "bare biblioteker i Plex, Jellyfin og Emby kan telle som eide",
+	"server.mediaservers.send-keys": "send {\"keys\": [\"...\"]}",
 	"server.plugins.language-packs-are-not-set-up": "språkpakker er ikke satt opp i denne versjonen",
 	"server.plugins.language-packs-can-t-be-installed": "språkpakker kan ikke installeres: denne versjonen mangler signeringsnøkkelen",
 	"server.plugins.no-pack-for-this-language-and": "ingen pakke for dette språket og denne appversjonen",
@@ -2473,5 +2475,8 @@
 	"server.library.emptied-from-in-the-holding-folder": "Tømte {removed} fra {name} i oppbevaringsmappen til {label}",
 	"server.plugins.couldn-t-reach-the-plugin-site": "Fikk ikke kontakt med utvidelsessiden",
 	"server.library.files-of-linked-to-the-album": "{name}: {linked} filer i {folder} koblet til albumet for hånd",
-	"server.accounts.this-issuer-is-on-your-local": "denne utstederen er på det lokale nettverket ditt; sett HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true for å tillate den"
+	"server.accounts.this-issuer-is-on-your-local": "denne utstederen er på det lokale nettverket ditt; sett HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true for å tillate den",
+	"server.accounts.did-not-make-your-account-try": "{name} opprettet ikke kontoen din; prøv igjen om litt, eller spør den som sendte lenken",
+	"server.accounts.that-name-is-taken-on-pick": "det navnet er tatt på {name}; velg et annet",
+	"server.accounts.the-media-server-this-invite-makes": "medieserveren denne invitasjonen oppretter en konto på er ikke tilkoblet lenger; spør den som sendte lenken"
 }

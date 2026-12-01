@@ -2425,6 +2425,8 @@
 	"server.migrate.holyarrs-reads-tmdb-lists-and-public-3": "HolyArrs lit seulement les listes TMDB et les listes Trakt publiques ; cette liste reste dans Sonarr",
 	"server.migrate.holyarrs-reads-trakt-lists-and-watchlists-2": "HolyArrs lit les listes Trakt et les listes à voir ; une liste de vus ou de collection reste dans Sonarr",
 	"server.mediaservers.send-keys-scan-true": "envoyez {\"keys\": [\"...\"], \"scan\": true}",
+	"server.mediaservers.only-plex-jellyfin-and-emby-libraries": "seules les bibliothèques Plex, Jellyfin et Emby peuvent compter comme possédées",
+	"server.mediaservers.send-keys": "envoyez {\"keys\": [\"...\"]}",
 	"server.plugins.language-packs-are-not-set-up": "les packs de langue ne sont pas disponibles dans cette version",
 	"server.plugins.language-packs-can-t-be-installed": "impossible d'installer les packs de langue : cette version n'a pas la clé de signature",
 	"server.plugins.no-pack-for-this-language-and": "aucun pack pour cette langue et cette version de l'app",
@@ -2473,5 +2475,8 @@
 	"server.library.emptied-from-in-the-holding-folder": "{removed} vidé(s) de {name} dans le dossier de rétention de {label}",
 	"server.plugins.couldn-t-reach-the-plugin-site": "Impossible de joindre le site des plugins",
 	"server.library.files-of-linked-to-the-album": "{name} : {linked} fichiers de {folder} liés à l'album à la main",
-	"server.accounts.this-issuer-is-on-your-local": "cet émetteur est sur votre réseau local ; définissez HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true pour l'autoriser"
+	"server.accounts.this-issuer-is-on-your-local": "cet émetteur est sur votre réseau local ; définissez HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true pour l'autoriser",
+	"server.accounts.did-not-make-your-account-try": "{name} n’a pas créé votre compte ; réessayez dans un instant ou demandez à la personne qui a envoyé le lien",
+	"server.accounts.that-name-is-taken-on-pick": "ce nom est déjà pris sur {name} ; choisissez-en un autre",
+	"server.accounts.the-media-server-this-invite-makes": "le serveur multimédia sur lequel cette invitation crée un compte n’est plus connecté ; demandez à la personne qui a envoyé le lien"
 }

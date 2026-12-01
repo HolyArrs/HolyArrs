@@ -314,6 +314,7 @@ GET /api/v1/trailer/{kind}/{tmdb_id} auth=signed_in scope=read assurance=false p
 GET /api/v1/trash/profiles auth=settings scope=admin assurance=false part=media
 GET /api/v1/turned-down auth=manage_library scope=read assurance=false part=media
 GET /api/v1/users auth=users scope=admin assurance=false part=core
+GET /api/v1/users/invite-media auth=owner scope=admin assurance=false part=core
 GET /api/v1/users/invites auth=users scope=admin assurance=false part=core
 GET /api/v1/users/media-accounts auth=owner scope=admin assurance=false part=core
 GET /api/v1/users/{id}/avatar auth=signed_in scope=read assurance=false part=core
@@ -676,6 +677,7 @@ PUT /api/v1/library-folders/{id} auth=settings scope=write assurance=false part=
 PUT /api/v1/library-folders/{id}/path auth=settings scope=write assurance=false part=core
 PUT /api/v1/media-servers/{id} auth=settings scope=write assurance=false part=core
 PUT /api/v1/media-servers/{id}/libraries auth=settings scope=write assurance=false part=core
+PUT /api/v1/media-servers/{id}/owned auth=settings scope=write assurance=false part=core
 PUT /api/v1/metadata/album/{mbid}/follow auth=signed_in scope=write assurance=false part=music
 PUT /api/v1/metadata/movie/{tmdb_id}/follow auth=signed_in scope=write assurance=false part=wishlist
 PUT /api/v1/metadata/show/{tmdb_id}/follow auth=signed_in scope=write assurance=false part=wishlist

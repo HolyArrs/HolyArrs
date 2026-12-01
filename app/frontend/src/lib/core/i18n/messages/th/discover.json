@@ -462,6 +462,7 @@
 	"discover.titlePage.movie": "ภาพยนตร์",
 	"discover.titlePage.winsCount": "ได้รางวัล {n} รางวัล",
 	"discover.titlePage.alreadyInLibrary": "{name} อยู่ในไลบรารีของคุณแล้ว",
+	"discover.titlePage.alreadyOnServer": "{name} มีอยู่แล้วบน {server}",
 	"discover.titleLibrary.couldntUpdateSeason": "อัปเดตซีซันไม่สำเร็จ",
 	"discover.titleLibrary.couldntUpdateEpisode": "อัปเดตตอนไม่สำเร็จ",
 	"discover.titleLibrary.couldntStartSearch": "เริ่มการค้นหาไม่สำเร็จ",

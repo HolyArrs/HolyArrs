@@ -2425,6 +2425,8 @@
 	"server.migrate.holyarrs-reads-tmdb-lists-and-public-3": "HolyArrs yalnızca TMDB listelerini ve herkese açık Trakt listelerini okur; bu liste Sonarr'da kalır",
 	"server.migrate.holyarrs-reads-trakt-lists-and-watchlists-2": "HolyArrs Trakt listelerini ve izleme listelerini okur; izlenenler ya da koleksiyon listesi Sonarr'da kalır",
 	"server.mediaservers.send-keys-scan-true": "şunu gönder: {\"keys\": [\"...\"], \"scan\": true}",
+	"server.mediaservers.only-plex-jellyfin-and-emby-libraries": "yalnızca Plex, Jellyfin ve Emby kitaplıkları sahip olunan sayılabilir",
+	"server.mediaservers.send-keys": "şunu gönder: {\"keys\": [\"...\"]}",
 	"server.plugins.language-packs-are-not-set-up": "bu sürümde dil paketleri ayarlanmamış",
 	"server.plugins.language-packs-can-t-be-installed": "dil paketleri yüklenemiyor: bu sürümde imza anahtarı yok",
 	"server.plugins.no-pack-for-this-language-and": "bu dil ve uygulama sürümü için paket yok",
@@ -2473,5 +2475,8 @@
 	"server.library.emptied-from-in-the-holding-folder": "{removed}, {label} bekletme klasöründeki {name} içinden boşaltıldı",
 	"server.plugins.couldn-t-reach-the-plugin-site": "Eklenti sitesine ulaşılamadı",
 	"server.library.files-of-linked-to-the-album": "{name}: {folder} içindeki {linked} dosya albüme elle bağlandı",
-	"server.accounts.this-issuer-is-on-your-local": "bu yayıncı yerel ağınızda; izin vermek için HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true ayarlayın"
+	"server.accounts.this-issuer-is-on-your-local": "bu yayıncı yerel ağınızda; izin vermek için HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true ayarlayın",
+	"server.accounts.did-not-make-your-account-try": "{name} hesabını oluşturmadı; biraz sonra yeniden dene veya bağlantıyı gönderene sor",
+	"server.accounts.that-name-is-taken-on-pick": "bu ad {name} üzerinde alınmış; başka bir ad seç",
+	"server.accounts.the-media-server-this-invite-makes": "bu davetin hesap oluşturduğu medya sunucusu artık bağlı değil; bağlantıyı gönderene sor"
 }

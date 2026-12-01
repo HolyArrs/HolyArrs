@@ -462,6 +462,7 @@
 	"discover.titlePage.movie": "Film",
 	"discover.titlePage.winsCount": "Výher: {n}",
 	"discover.titlePage.alreadyInLibrary": "{name} už je ve vaší knihovně",
+	"discover.titlePage.alreadyOnServer": "{name} už je na {server}",
 	"discover.titleLibrary.couldntUpdateSeason": "Sezónu se nepodařilo aktualizovat",
 	"discover.titleLibrary.couldntUpdateEpisode": "Epizodu se nepodařilo aktualizovat",
 	"discover.titleLibrary.couldntStartSearch": "Hledání se nepodařilo spustit",

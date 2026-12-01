@@ -2425,6 +2425,8 @@
 	"server.migrate.holyarrs-reads-tmdb-lists-and-public-3": "HolyArrs liest nur TMDB-Listen und öffentliche Trakt-Listen; diese Liste bleibt in Sonarr",
 	"server.migrate.holyarrs-reads-trakt-lists-and-watchlists-2": "HolyArrs liest Trakt-Listen und Merklisten; eine Gesehen- oder Sammlungsliste bleibt in Sonarr",
 	"server.mediaservers.send-keys-scan-true": "sende {\"keys\": [\"...\"], \"scan\": true}",
+	"server.mediaservers.only-plex-jellyfin-and-emby-libraries": "nur Plex-, Jellyfin- und Emby-Bibliotheken können als vorhanden zählen",
+	"server.mediaservers.send-keys": "sende {\"keys\": [\"...\"]}",
 	"server.plugins.language-packs-are-not-set-up": "Sprachpakete sind in diesem Build nicht eingerichtet",
 	"server.plugins.language-packs-can-t-be-installed": "Sprachpakete können nicht installiert werden: diesem Build fehlt der Signaturschlüssel",
 	"server.plugins.no-pack-for-this-language-and": "kein Paket für diese Sprache und App-Version",
@@ -2473,5 +2475,8 @@
 	"server.library.emptied-from-in-the-holding-folder": "{removed} aus {name} im Ordner für Zurückgehaltenes von {label} geleert",
 	"server.plugins.couldn-t-reach-the-plugin-site": "Plugin-Seite nicht erreichbar",
 	"server.library.files-of-linked-to-the-album": "{name}: {linked} Dateien aus {folder} von Hand mit dem Album verknüpft",
-	"server.accounts.this-issuer-is-on-your-local": "dieser Aussteller liegt in deinem lokalen Netzwerk; setze HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true, um ihn zu erlauben"
+	"server.accounts.this-issuer-is-on-your-local": "dieser Aussteller liegt in deinem lokalen Netzwerk; setze HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true, um ihn zu erlauben",
+	"server.accounts.did-not-make-your-account-try": "{name} hat dein Konto nicht angelegt; versuche es gleich noch einmal oder frag, wer dir den Link geschickt hat",
+	"server.accounts.that-name-is-taken-on-pick": "dieser Name ist auf {name} vergeben; wähle einen anderen",
+	"server.accounts.the-media-server-this-invite-makes": "der Medienserver, auf dem diese Einladung ein Konto anlegt, ist nicht mehr verbunden; frag, wer dir den Link geschickt hat"
 }

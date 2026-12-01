@@ -26,6 +26,7 @@ func (m *Manager) SyncOnce(ctx context.Context) (int, error) {
 	m.retryRemovals(ctx)
 	m.retryClears(ctx)
 	m.relinkOrphans(ctx)
+	m.releaseStuckDecisions(ctx)
 	db := m.Store.Read()
 	dls, err := database.Select[domain.Download](ctx, db, "downloads", "state IN ("+activeStates+") ORDER BY id")
 	if err != nil {
@@ -354,7 +355,8 @@ func (m *Manager) applyPaused(ctx context.Context, dr domain.Downloader, d domai
 		} else {
 			next.ETA = nil
 		}
-		// A higher mark restarts the stall timer. So does moving again after waiting or
+		// The row shows the client's own number even when it falls (rdt-client restarts
+		// at 0 for its copy to disk). Only a rise restarts the stall timer. So does moving again after waiting or
 		// being paused, which never count.
 		waited := d.State == "queued" || d.State == "paused"
 		if pause.on() && d.ProgressAt != nil {
@@ -403,10 +405,6 @@ func (m *Manager) applyPaused(ctx context.Context, dr domain.Downloader, d domai
 		default:
 			next.State = "downloading"
 			next.StateReason = nil
-		}
-		if next.Progress < d.Progress {
-			// Recorded, but only a higher mark resets the stall timer.
-			next.Progress = d.Progress
 		}
 		if next.StartedAt == nil && next.State == "downloading" {
 			next.StartedAt = &now

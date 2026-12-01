@@ -462,6 +462,7 @@
   "discover.titlePage.movie": "Film",
   "discover.titlePage.winsCount": "{n} seire",
   "discover.titlePage.alreadyInLibrary": "{name} er allerede i Biblioteket ditt",
+	"discover.titlePage.alreadyOnServer": "{name} finnes allerede på {server}",
   "discover.titleLibrary.couldntUpdateSeason": "Kunne ikke oppdatere sesongen",
   "discover.titleLibrary.couldntUpdateEpisode": "Kunne ikke oppdatere episoden",
   "discover.titleLibrary.couldntStartSearch": "Kunne ikke starte søket",

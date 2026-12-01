@@ -462,6 +462,7 @@
 	"discover.titlePage.movie": "Filme",
 	"discover.titlePage.winsCount": "{n} prêmios",
 	"discover.titlePage.alreadyInLibrary": "{name} já está na sua Biblioteca",
+	"discover.titlePage.alreadyOnServer": "{name} já está no {server}",
 	"discover.titleLibrary.couldntUpdateSeason": "Não foi possível atualizar a temporada",
 	"discover.titleLibrary.couldntUpdateEpisode": "Não foi possível atualizar o episódio",
 	"discover.titleLibrary.couldntStartSearch": "Não foi possível iniciar a busca",

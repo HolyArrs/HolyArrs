@@ -2425,6 +2425,8 @@
 	"server.migrate.holyarrs-reads-tmdb-lists-and-public-3": "HolyArrs 只讀取 TMDB 清單和公開的 Trakt 清單；這個清單仍留在 Sonarr",
 	"server.migrate.holyarrs-reads-trakt-lists-and-watchlists-2": "HolyArrs 讀取 Trakt 清單和待看清單；已觀看或收藏的清單仍留在 Sonarr",
 	"server.mediaservers.send-keys-scan-true": "請傳送 {\"keys\": [\"...\"], \"scan\": true}",
+	"server.mediaservers.only-plex-jellyfin-and-emby-libraries": "只有 Plex、Jellyfin 和 Emby 的媒體庫可以算作已擁有",
+	"server.mediaservers.send-keys": "請傳送 {\"keys\": [\"...\"]}",
 	"server.plugins.language-packs-are-not-set-up": "此版本未設定語言套件",
 	"server.plugins.language-packs-can-t-be-installed": "無法安裝語言套件：此版本沒有簽署金鑰",
 	"server.plugins.no-pack-for-this-language-and": "沒有適用於此語言和應用程式版本的套件",
@@ -2473,5 +2475,8 @@
 	"server.library.emptied-from-in-the-holding-folder": "已從 {label} 的暫存資料夾中的 {name} 清空 {removed}",
 	"server.plugins.couldn-t-reach-the-plugin-site": "無法連線到外掛網站",
 	"server.library.files-of-linked-to-the-album": "{name}：已手動將 {folder} 中的 {linked} 個檔案連結到專輯",
-	"server.accounts.this-issuer-is-on-your-local": "此簽發者位於你的區域網路；設定 HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true 以允許它"
+	"server.accounts.this-issuer-is-on-your-local": "此簽發者位於你的區域網路；設定 HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true 以允許它",
+	"server.accounts.did-not-make-your-account-try": "{name} 未能建立你的帳號；請稍後再試，或詢問傳送連結的人",
+	"server.accounts.that-name-is-taken-on-pick": "此名稱在 {name} 上已被使用；請換一個",
+	"server.accounts.the-media-server-this-invite-makes": "此邀請用於建立帳號的媒體伺服器已不再連線；請詢問傳送連結的人"
 }

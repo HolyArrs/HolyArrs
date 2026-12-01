@@ -2425,6 +2425,8 @@
 	"server.migrate.holyarrs-reads-tmdb-lists-and-public-3": "a HolyArrs csak TMDB-listákat és nyilvános Trakt-listákat olvas; ez a lista a Sonarrban marad",
 	"server.migrate.holyarrs-reads-trakt-lists-and-watchlists-2": "a HolyArrs Trakt-listákat és figyelőlistákat olvas; a megnézett vagy gyűjtemény-lista a Sonarrban marad",
 	"server.mediaservers.send-keys-scan-true": "küldje: {\"keys\": [\"...\"], \"scan\": true}",
+	"server.mediaservers.only-plex-jellyfin-and-emby-libraries": "csak Plex, Jellyfin és Emby könyvtárak számíthatnak meglévőnek",
+	"server.mediaservers.send-keys": "küldje: {\"keys\": [\"...\"]}",
 	"server.plugins.language-packs-are-not-set-up": "a nyelvi csomagok nincsenek beállítva ebben a kiadásban",
 	"server.plugins.language-packs-can-t-be-installed": "nyelvi csomagok nem telepíthetők: ebből a kiadásból hiányzik az aláíró kulcs",
 	"server.plugins.no-pack-for-this-language-and": "nincs csomag ehhez a nyelvhez és alkalmazásverzióhoz",
@@ -2473,5 +2475,8 @@
 	"server.library.emptied-from-in-the-holding-folder": "{removed} kiürítve a(z) {name} mappából a(z) {label} megőrzési mappájában",
 	"server.plugins.couldn-t-reach-the-plugin-site": "A bővítményoldal nem érhető el",
 	"server.library.files-of-linked-to-the-album": "{name}: {linked} fájl a(z) {folder} mappából kézzel összekapcsolva az albummal",
-	"server.accounts.this-issuer-is-on-your-local": "ez a kibocsátó a helyi hálózatodon van; az engedélyezéshez állítsd be: HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true"
+	"server.accounts.this-issuer-is-on-your-local": "ez a kibocsátó a helyi hálózatodon van; az engedélyezéshez állítsd be: HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true",
+	"server.accounts.did-not-make-your-account-try": "A(z) {name} nem hozta létre a fiókodat; próbáld újra kicsit később, vagy kérdezd meg, aki a linket küldte",
+	"server.accounts.that-name-is-taken-on-pick": "ez a név már foglalt a(z) {name} szerveren; válassz másikat",
+	"server.accounts.the-media-server-this-invite-makes": "a médiaszerver, amelyen ez a meghívó fiókot hoz létre, már nincs csatlakoztatva; kérdezd meg, aki a linket küldte"
 }

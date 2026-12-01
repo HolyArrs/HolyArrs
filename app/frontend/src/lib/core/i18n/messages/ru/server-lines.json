@@ -2425,6 +2425,8 @@
 	"server.migrate.holyarrs-reads-tmdb-lists-and-public-3": "HolyArrs читает только списки TMDB и публичные списки Trakt; этот список остаётся в Sonarr",
 	"server.migrate.holyarrs-reads-trakt-lists-and-watchlists-2": "HolyArrs читает списки и списки к просмотру Trakt; список просмотренного или коллекции остаётся в Sonarr",
 	"server.mediaservers.send-keys-scan-true": "отправьте {\"keys\": [\"...\"], \"scan\": true}",
+	"server.mediaservers.only-plex-jellyfin-and-emby-libraries": "своими можно считать только библиотеки Plex, Jellyfin и Emby",
+	"server.mediaservers.send-keys": "отправьте {\"keys\": [\"...\"]}",
 	"server.plugins.language-packs-are-not-set-up": "языковые пакеты не настроены в этой сборке",
 	"server.plugins.language-packs-can-t-be-installed": "нельзя установить языковые пакеты: в этой сборке нет ключа подписи",
 	"server.plugins.no-pack-for-this-language-and": "нет пакета для этого языка и версии приложения",
@@ -2473,5 +2475,8 @@
 	"server.library.emptied-from-in-the-holding-folder": "Очищено {removed} из {name} в папке отложенных в {label}",
 	"server.plugins.couldn-t-reach-the-plugin-site": "Не удалось связаться с сайтом плагинов",
 	"server.library.files-of-linked-to-the-album": "{name}: файлы из {folder} вручную привязаны к альбому: {linked}",
-	"server.accounts.this-issuer-is-on-your-local": "этот издатель находится в вашей локальной сети; задайте HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true, чтобы разрешить его"
+	"server.accounts.this-issuer-is-on-your-local": "этот издатель находится в вашей локальной сети; задайте HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true, чтобы разрешить его",
+	"server.accounts.did-not-make-your-account-try": "{name} не создал твою учётную запись; попробуй ещё раз чуть позже или спроси того, кто прислал ссылку",
+	"server.accounts.that-name-is-taken-on-pick": "это имя уже занято на {name}; выбери другое",
+	"server.accounts.the-media-server-this-invite-makes": "медиасервер, на котором это приглашение создаёт учётную запись, больше не подключён; спроси того, кто прислал ссылку"
 }

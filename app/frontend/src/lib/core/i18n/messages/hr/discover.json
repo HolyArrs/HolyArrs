@@ -462,6 +462,7 @@
 	"discover.titlePage.movie": "Film",
 	"discover.titlePage.winsCount": "Pobjeda: {n}",
 	"discover.titlePage.alreadyInLibrary": "{name} je već u tvojoj biblioteci",
+	"discover.titlePage.alreadyOnServer": "{name} je već na {server}",
 	"discover.titleLibrary.couldntUpdateSeason": "Sezona se nije mogla ažurirati",
 	"discover.titleLibrary.couldntUpdateEpisode": "Epizoda se nije mogla ažurirati",
 	"discover.titleLibrary.couldntStartSearch": "Pretraga se nije mogla pokrenuti",

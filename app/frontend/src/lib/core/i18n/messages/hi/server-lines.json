@@ -2425,6 +2425,8 @@
 	"server.migrate.holyarrs-reads-tmdb-lists-and-public-3": "HolyArrs सिर्फ़ TMDB सूचियां और सार्वजनिक Trakt सूचियां पढ़ता है; यह सूची Sonarr में ही रहती है",
 	"server.migrate.holyarrs-reads-trakt-lists-and-watchlists-2": "HolyArrs Trakt सूचियां और वॉचलिस्ट पढ़ता है; देखी हुई या कलेक्शन सूची Sonarr में ही रहती है",
 	"server.mediaservers.send-keys-scan-true": "भेजें {\"keys\": [\"...\"], \"scan\": true}",
+	"server.mediaservers.only-plex-jellyfin-and-emby-libraries": "केवल Plex, Jellyfin और Emby लाइब्रेरी ही अपनी मानी जा सकती हैं",
+	"server.mediaservers.send-keys": "भेजें {\"keys\": [\"...\"]}",
 	"server.plugins.language-packs-are-not-set-up": "इस बिल्ड में भाषा पैक सेट नहीं हैं",
 	"server.plugins.language-packs-can-t-be-installed": "भाषा पैक इंस्टॉल नहीं हो सकते: इस बिल्ड में हस्ताक्षर कुंजी नहीं है",
 	"server.plugins.no-pack-for-this-language-and": "इस भाषा और ऐप संस्करण के लिए कोई पैक नहीं है",
@@ -2473,5 +2475,8 @@
 	"server.library.emptied-from-in-the-holding-folder": "{label} के होल्डिंग फ़ोल्डर में {name} से {removed} खाली किए गए",
 	"server.plugins.couldn-t-reach-the-plugin-site": "प्लगइन साइट तक नहीं पहुँच सके",
 	"server.library.files-of-linked-to-the-album": "{name}: {folder} की {linked} फ़ाइलें हाथ से एल्बम से जोड़ी गईं",
-	"server.accounts.this-issuer-is-on-your-local": "यह इश्यूअर आपके लोकल नेटवर्क पर है; अनुमति देने के लिए HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true सेट करें"
+	"server.accounts.this-issuer-is-on-your-local": "यह इश्यूअर आपके लोकल नेटवर्क पर है; अनुमति देने के लिए HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true सेट करें",
+	"server.accounts.did-not-make-your-account-try": "{name} ने आपका अकाउंट नहीं बनाया; थोड़ी देर में फिर कोशिश करें या लिंक भेजने वाले से पूछें",
+	"server.accounts.that-name-is-taken-on-pick": "यह नाम {name} पर पहले से लिया गया है; कोई दूसरा चुनें",
+	"server.accounts.the-media-server-this-invite-makes": "जिस मीडिया सर्वर पर यह इनवाइट अकाउंट बनाता है, वह अब जुड़ा नहीं है; लिंक भेजने वाले से पूछें"
 }

@@ -381,6 +381,7 @@
   "accounts.invite.goSignIn": "Prejsť na prihlásenie",
   "accounts.invite.signedInAs": "Ste prihlásený ako {name}. Odhláste sa, aby ste sa mohli pripojiť s touto pozvánkou.",
   "accounts.invite.goHome": "Prejsť domov",
+	"accounts.invite.mediaNote": "Tým sa vytvorí aj tvoj účet {server}, s rovnakým menom a heslom.",
   "accounts.invite.signOutJoin": "Odhlásiť sa a pripojiť",
   "accounts.invite.yourNamePw": "Vaše meno a heslo v {way}.",
   "accounts.invite.wayName": "Meno v {way}",

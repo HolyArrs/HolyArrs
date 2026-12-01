@@ -462,6 +462,7 @@
 	"discover.titlePage.movie": "Phim",
 	"discover.titlePage.winsCount": "{n} giải thắng",
 	"discover.titlePage.alreadyInLibrary": "{name} đã có trong Thư viện của bạn",
+	"discover.titlePage.alreadyOnServer": "{name} đã có trên {server}",
 	"discover.titleLibrary.couldntUpdateSeason": "Không thể cập nhật mùa",
 	"discover.titleLibrary.couldntUpdateEpisode": "Không thể cập nhật tập",
 	"discover.titleLibrary.couldntStartSearch": "Không thể bắt đầu tìm kiếm",

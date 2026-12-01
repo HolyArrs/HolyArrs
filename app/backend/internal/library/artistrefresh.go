@@ -65,9 +65,12 @@ func (s *Service) RefreshArtist(ctx context.Context, titleID int64, by domain.Ac
 	if errors.Is(err, metadata.ErrArtistNotFound) {
 		out.Dropped = true
 		first := t.DroppedAt == nil
+		// "Not found": no details were fetched, so the fetch time is left
+		// as it was (same as RefreshTitle, #1013). An artist never fetched
+		// stays "never fetched" and is asked again on the next run.
 		err := s.Store.Write(ctx, func(tx *sql.Tx) error {
-			_, err := tx.Exec("UPDATE titles SET dropped_at = COALESCE(dropped_at, ?), refreshed_at = ?, updated_at = ?, updated_by = ? WHERE id = ?",
-				database.FormatTime(now), database.FormatTime(now), database.FormatTime(now), ActorText(by), titleID)
+			_, err := tx.Exec("UPDATE titles SET dropped_at = COALESCE(dropped_at, ?), updated_at = ?, updated_by = ? WHERE id = ?",
+				database.FormatTime(now), database.FormatTime(now), ActorText(by), titleID)
 			return err
 		})
 		if err == nil && first {
@@ -349,17 +352,7 @@ func (s *Service) SetAlbum(ctx context.Context, partID int64, keep *bool, pressi
 				return err
 			}
 			if !pr.Chosen || pr.ChosenBy != "person" {
-				if _, err := tx.Exec("UPDATE pressings SET chosen = 0 WHERE part_id = ?", p.ID); err != nil {
-					return err
-				}
-				if _, err := tx.Exec("UPDATE pressings SET chosen = 1, chosen_by = 'person', updated_at = ?, updated_by = ? WHERE id = ?",
-					database.FormatTime(now), ActorText(by), pr.ID); err != nil {
-					return err
-				}
-				if _, err := syncTracksTx(ctx, tx, t.ID, p, pr.Tracks, now, by); err != nil {
-					return err
-				}
-				if _, _, err := trackGatesTx(ctx, tx, t.ID, now, by); err != nil {
+				if err := s.choosePressingTx(ctx, tx, p, pr, "person", by); err != nil {
 					return err
 				}
 				changed = append(changed, "Pressing "+pressingLabel(pr))
@@ -380,6 +373,24 @@ func (s *Service) SetAlbum(ctx context.Context, partID int64, keep *bool, pressi
 		s.rematchArtist(ctx, t.ID, by)
 	}
 	return p, nil
+}
+
+// choosePressingTx makes pr the album's chosen Pressing (chosenBy: person
+// or auto) and moves the tracks to it.
+func (s *Service) choosePressingTx(ctx context.Context, tx *sql.Tx, p mediafiles.Part, pr domain.AlbumPressing, chosenBy string, by domain.Actor) error {
+	now := s.now()
+	if _, err := tx.Exec("UPDATE pressings SET chosen = 0 WHERE part_id = ?", p.ID); err != nil {
+		return err
+	}
+	if _, err := tx.Exec("UPDATE pressings SET chosen = 1, chosen_by = ?, updated_at = ?, updated_by = ? WHERE id = ?",
+		chosenBy, database.FormatTime(now), ActorText(by), pr.ID); err != nil {
+		return err
+	}
+	if _, err := syncTracksTx(ctx, tx, p.TitleID, p, pr.Tracks, now, by); err != nil {
+		return err
+	}
+	_, _, err := trackGatesTx(ctx, tx, p.TitleID, now, by)
+	return err
 }
 
 // pressingLabel names a Pressing for people: "First Light (2020, XW, Digital Media, 2 tracks)".

@@ -462,6 +462,7 @@
 	"discover.titlePage.movie": "Pel·lícula",
 	"discover.titlePage.winsCount": "{n} victòries",
 	"discover.titlePage.alreadyInLibrary": "{name} ja és a la teva Biblioteca",
+	"discover.titlePage.alreadyOnServer": "{name} ja és a {server}",
 	"discover.titleLibrary.couldntUpdateSeason": "No s'ha pogut actualitzar la temporada",
 	"discover.titleLibrary.couldntUpdateEpisode": "No s'ha pogut actualitzar l'episodi",
 	"discover.titleLibrary.couldntStartSearch": "No s'ha pogut iniciar la cerca",
