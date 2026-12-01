@@ -43,21 +43,21 @@ func torrentFileList(b []byte) ([]ReleaseFile, error) {
 	if err != nil || v.kind != 'd' || end > len(b) {
 		return nil, errNotTorrent
 	}
-	info, ok := dictGet(v, "info")
+	info, ok := dictLookup(v, "info")
 	if !ok || info.kind != 'd' {
 		return nil, errNotTorrent
 	}
 	var out []ReleaseFile
-	if files, ok := dictGet(info, "files"); ok && files.kind == 'l' {
+	if files, ok := dictLookup(info, "files"); ok && files.kind == 'l' {
 		for _, f := range files.l {
 			// BEP 47 padding files are filler, not part of the release.
-			if a, ok := dictGet(f, "attr"); ok && a.kind == 's' && strings.ContainsRune(string(a.s), 'p') {
+			if a, ok := dictLookup(f, "attr"); ok && a.kind == 's' && strings.ContainsRune(string(a.s), 'p') {
 				continue
 			}
-			n, _ := dictGet(f, "length")
-			p, ok := dictGet(f, "path.utf-8")
+			n, _ := dictLookup(f, "length")
+			p, ok := dictLookup(f, "path.utf-8")
 			if !ok {
-				p, _ = dictGet(f, "path")
+				p, _ = dictLookup(f, "path")
 			}
 			var parts []string
 			for _, x := range p.l {
@@ -70,12 +70,12 @@ func torrentFileList(b []byte) ([]ReleaseFile, error) {
 			}
 			out = append(out, ReleaseFile{Path: cleanFilePath(strings.Join(parts, "/")), Size: n.i})
 		}
-	} else if tree, ok := dictGet(info, "file tree"); ok && tree.kind == 'd' {
+	} else if tree, ok := dictLookup(info, "file tree"); ok && tree.kind == 'd' {
 		walkFileTree(tree, "", 0, &out)
-	} else if n, ok := dictGet(info, "length"); ok && n.kind == 'i' && n.i >= 0 {
-		name, _ := dictGet(info, "name.utf-8")
+	} else if n, ok := dictLookup(info, "length"); ok && n.kind == 'i' && n.i >= 0 {
+		name, _ := dictLookup(info, "name.utf-8")
 		if name.kind != 's' {
-			name, _ = dictGet(info, "name")
+			name, _ = dictLookup(info, "name")
 		}
 		out = append(out, ReleaseFile{Path: cleanFilePath(string(name.s)), Size: n.i})
 	}
@@ -98,7 +98,7 @@ func walkFileTree(v bval, dir string, depth int, out *[]ReleaseFile) {
 		}
 		name := string(kv.key)
 		if name == "" {
-			if n, ok := dictGet(kv.val, "length"); ok && n.kind == 'i' && n.i >= 0 && dir != "" {
+			if n, ok := dictLookup(kv.val, "length"); ok && n.kind == 'i' && n.i >= 0 && dir != "" {
 				*out = append(*out, ReleaseFile{Path: cleanFilePath(dir), Size: n.i})
 			}
 			continue
@@ -111,7 +111,7 @@ func walkFileTree(v bval, dir string, depth int, out *[]ReleaseFile) {
 	}
 }
 
-func dictGet(v bval, key string) (bval, bool) {
+func dictLookup(v bval, key string) (bval, bool) {
 	for _, kv := range v.d {
 		if string(kv.key) == key {
 			return kv.val, true

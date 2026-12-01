@@ -987,6 +987,7 @@
 	"downloads.pr.traits.ddp_audio": "Dolby Digital Plus -ääni",
 	"downloads.pr.traits.deluxe": "Deluxe-painos",
 	"downloads.pr.traits.disc_image": "Kokonainen levykuva",
+	"downloads.pr.traits.packed": "Pakattu arkistoon (RAR, ZIP, 7z)",
 	"downloads.pr.traits.dts_audio": "DTS-ääni",
 	"downloads.pr.traits.dubbed_only": "Dubattu, ilman alkuperäistä ääntä",
 	"downloads.pr.traits.dv": "Dolby Vision",

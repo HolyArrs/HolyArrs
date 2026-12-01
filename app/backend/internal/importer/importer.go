@@ -59,7 +59,7 @@ func (t Target) fileName(p releasename.Result, source string) string {
 		return EditionFileName(mediafiles.CleanWith(ns, strings.TrimSuffix(filepath.Base(source), ext))+strings.ToLower(ext), t.Edition)
 	}
 	release, p := t.movieName(source, p)
-	facts := mediafiles.FactsFrom(t.TitleName, t.Year, t.IDs, p, release, ext)
+	facts := mediafiles.FactsFrom(t.TitleName, t.Year, t.IDs, p, release, ext).WithTorrent(t.ReleaseName)
 	if facts.FrenchVersion == "" && mediafiles.UsesWord(ns.FilePattern, "french_version") {
 		facts.AddFrenchVersion(FrenchVersionOf(source))
 	}
@@ -713,6 +713,10 @@ type Importer struct {
 	// already cleared the Slot's active download.
 	OnDownloadRejected func(ctx context.Context, downloadID int64)
 	OnImported         func(ctx context.Context, downloadID int64)
+	// OnReplaced runs once an upgrade replaced a Library file: root is its
+	// Library folder and rel its path there before, so the torrent that gave
+	// it can move to its category for replaced torrents.
+	OnReplaced func(ctx context.Context, root, rel string)
 	// OnFilesGone runs when a finished download's files were all taken by
 	// another app before the import, so a rescan can link the copy that app
 	// placed in the Title's folder.

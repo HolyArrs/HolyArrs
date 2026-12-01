@@ -2477,5 +2477,8 @@
 	"server.library.files-of-linked-to-the-album": "{name}: {folder} の {linked} ファイルを手動でアルバムにリンクしました",
 	"server.accounts.did-not-make-your-account-try": "{name} でアカウントを作成できませんでした。少し待ってからもう一度試すか、リンクを送った人に確認してください",
 	"server.accounts.that-name-is-taken-on-pick": "その名前は {name} ですでに使われています。別の名前を選んでください",
-	"server.accounts.the-media-server-this-invite-makes": "この招待がアカウントを作成するメディアサーバーは接続されていません。リンクを送った人に確認してください"
+	"server.accounts.the-media-server-this-invite-makes": "この招待がアカウントを作成するメディアサーバーは接続されていません。リンクを送った人に確認してください",
+	"server.downloads.could-not-move-the-replaced-download": "置き換えられたダウンロードを {name} の {cat} に移動できませんでした: {error}。次のアップグレード時に HolyArrs が再試行します",
+	"server.downloads.moved-to-after-its-file-was": "ファイルが置き換えられたため {cat} に移動しました",
+	"server.music.words-are-for-movies-and-shows": "言葉は映画と番組用です。アルバムはアーティストとアルバムで検索します"
 }

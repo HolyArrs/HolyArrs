@@ -2477,5 +2477,8 @@
 	"server.library.files-of-linked-to-the-album": "{name}: {linked} bestanden uit {folder} met de hand aan het album gekoppeld",
 	"server.accounts.did-not-make-your-account-try": "{name} heeft je account niet aangemaakt; probeer het zo opnieuw of vraag het aan wie je de link stuurde",
 	"server.accounts.that-name-is-taken-on-pick": "die naam is al in gebruik op {name}; kies een andere",
-	"server.accounts.the-media-server-this-invite-makes": "de mediaserver waarop deze uitnodiging een account aanmaakt is niet meer verbonden; vraag het aan wie je de link stuurde"
+	"server.accounts.the-media-server-this-invite-makes": "de mediaserver waarop deze uitnodiging een account aanmaakt is niet meer verbonden; vraag het aan wie je de link stuurde",
+	"server.downloads.could-not-move-the-replaced-download": "Kon de vervangen download niet naar {cat} in {name} verplaatsen: {error}; HolyArrs probeert het opnieuw bij de volgende upgrade",
+	"server.downloads.moved-to-after-its-file-was": "Naar {cat} verplaatst nadat het bestand werd vervangen",
+	"server.music.words-are-for-movies-and-shows": "woorden zijn voor films en series; een album wordt gezocht op artiest en album"
 }

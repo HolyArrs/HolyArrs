@@ -2480,5 +2480,8 @@
 	"server.accounts.the-media-server-this-invite-makes": "the media server this invite makes an account on is not connected any more; ask whoever sent the link",
 	"server.accounts.pick-home-explore-popular-or-library": "pick home, explore, popular or library",
 	"server.importer.the-downloaded-file-is-a-link": "the downloaded file is a link to a file that is not there; check that the drive it points to is mounted in HolyArrs, then import again",
-	"server.library.a-library-file-was-saved-to": "A Library file was saved to a device"
+	"server.library.a-library-file-was-saved-to": "A Library file was saved to a device",
+	"server.downloads.could-not-move-the-replaced-download": "Could not move the replaced download to {cat} in {name}: {error}; HolyArrs tries again on the next upgrade",
+	"server.downloads.moved-to-after-its-file-was": "Moved to {cat} after its file was replaced",
+	"server.music.words-are-for-movies-and-shows": "words are for movies and shows; an album is searched by artist and album"
 }

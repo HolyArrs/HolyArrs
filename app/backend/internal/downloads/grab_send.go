@@ -176,6 +176,10 @@ func (m *Manager) send(ctx context.Context, d domain.Downloader, rel domain.Rele
 			hash = linkHash(link)
 		}
 	}
+	if file != nil && d.Protocol == "torrent" && packedOnly(torrentFileNames(file)) && m.neverPacked(ctx, []int64{slotID}) {
+		// Known from the .torrent before anything downloads (#959).
+		return "", false, releaseRefused{PackedReason}
+	}
 	if d.Adapter == "qbittorrent" && file != nil {
 		// Some trackers print a newline after the file; qBittorrent reads past it.
 		file = bytes.TrimRight(file, " \t\r\n")

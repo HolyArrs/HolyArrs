@@ -1018,6 +1018,7 @@
 	"downloads.pr.traits.ddp_audio": "Dolby Digital Plus 사운드",
 	"downloads.pr.traits.deluxe": "디럭스 에디션",
 	"downloads.pr.traits.disc_image": "디스크 이미지 전체",
+	"downloads.pr.traits.packed": "압축 파일로 묶임 (RAR, ZIP, 7z)",
 	"downloads.pr.traits.dts_audio": "DTS 음성",
 	"downloads.pr.traits.dubbed_only": "더빙만 있고 원음 없음",
 	"downloads.pr.traits.dv": "Dolby Vision",

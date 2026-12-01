@@ -2477,5 +2477,8 @@
 	"server.library.files-of-linked-to-the-album": "{name}: {folder}의 파일 {linked}개를 앨범에 직접 연결했습니다",
 	"server.accounts.did-not-make-your-account-try": "{name}에서 계정을 만들지 못했습니다. 잠시 후 다시 시도하거나 링크를 보낸 사람에게 문의하세요",
 	"server.accounts.that-name-is-taken-on-pick": "이 이름은 {name}에서 이미 사용 중입니다. 다른 이름을 고르세요",
-	"server.accounts.the-media-server-this-invite-makes": "이 초대가 계정을 만드는 미디어 서버가 더 이상 연결되어 있지 않습니다. 링크를 보낸 사람에게 문의하세요"
+	"server.accounts.the-media-server-this-invite-makes": "이 초대가 계정을 만드는 미디어 서버가 더 이상 연결되어 있지 않습니다. 링크를 보낸 사람에게 문의하세요",
+	"server.downloads.could-not-move-the-replaced-download": "교체된 다운로드를 {name}의 {cat}(으)로 옮기지 못했습니다: {error}. 다음 업그레이드 때 HolyArrs가 다시 시도합니다",
+	"server.downloads.moved-to-after-its-file-was": "파일이 교체되어 {cat}(으)로 옮겼습니다",
+	"server.music.words-are-for-movies-and-shows": "단어는 영화와 쇼용입니다. 앨범은 아티스트와 앨범으로 검색합니다"
 }

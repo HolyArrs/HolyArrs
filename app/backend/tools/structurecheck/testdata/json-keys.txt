@@ -1092,6 +1092,7 @@ local_recent
 locked
 locked_note
 log
+log_level
 login_expiry
 login_qr
 login_url

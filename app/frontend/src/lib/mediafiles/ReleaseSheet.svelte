@@ -17,7 +17,8 @@
 	import type { Snippet } from 'svelte';
 
 	// check: releases of a movie not in the Library yet; it loads, searches and picks in place of the title's own list, and head holds its choices.
-	let { open = $bindable(false), titleId, name, scope = null, show = false, onchosen, check, head }: { open?: boolean; titleId: number; name: string; scope?: { label: string; query: string; body: Record<string, unknown> } | null; show?: boolean; onchosen?: () => void; check?: ReleaseCheck; head?: Snippet } = $props();
+	// words: offer searching for other words (movies and shows; an album is searched by artist and album).
+	let { open = $bindable(false), titleId, name, scope = null, show = false, words: wordsOn = true, onchosen, check, head }: { open?: boolean; titleId: number; name: string; scope?: { label: string; query: string; body: Record<string, unknown> } | null; show?: boolean; words?: boolean; onchosen?: () => void; check?: ReleaseCheck; head?: Snippet } = $props();
 	// A show is searched by season or episode: the whole-show sheet lists what was found and says where to search.
 	const partOnly = $derived(show && !scope);
 
@@ -54,6 +55,11 @@
 			fileLists[r.id] = 'failed';
 		}
 	}
+	// Words typed to search for instead of the name (#795): kept while the sheet is open, never saved.
+	let wordsOpen = $state(false);
+	let words = $state('');
+	const typed = $derived(words.trim().replace(/\s+/g, ' '));
+	const wordsOk = $derived([...typed].filter((c) => /[\p{L}\p{N}]/u.test(c)).length >= 3 && [...typed].length <= 120);
 	function remembered(): ReleaseSort {
 		try {
 			const v = localStorage.getItem(sortKey) as ReleaseSort | null;
@@ -125,7 +131,8 @@
 	async function search() {
 		try {
 			searches++;
-			const ids = check ? await check.search() : (await api.post<{ job_ids: number[] }>(`/titles/${titleId}/search`, { ...(scope?.body ?? {}), choose: false })).job_ids;
+			const w = wordsOn && wordsOpen && wordsOk && typed !== name ? { words: typed } : {};
+			const ids = check ? await check.search() : (await api.post<{ job_ids: number[] }>(`/titles/${titleId}/search`, { ...(scope?.body ?? {}), choose: false, ...w })).job_ids;
 			running = [...new Set([...running, ...ids])];
 		} catch (e) {
 			toasts.push(t('mediafiles.title.startFailed'), 'fail', { body: message(e) });
@@ -227,8 +234,21 @@
 				<button type="button" role="tab" class:on={filter === 'good'} aria-selected={filter === 'good'} onclick={() => (filter = 'good')}>{t('mediafiles.releaseSheet.good')}</button>
 				<button type="button" role="tab" class:on={filter === 'all'} aria-selected={filter === 'all'} onclick={() => (filter = 'all')}>{t('mediafiles.releaseSheet.all')} {total || ''}</button>
 			</div>
-			{#if !partOnly}<button type="button" class="rs-search" disabled={running.length > 0} onclick={search}><Icon name="search" size={15} />{running.length ? t('mediafiles.releaseSheet.searchingDots') : t('mediafiles.releaseSheet.searchAgain')}</button>{/if}
+			{#if !partOnly}
+				<div class="rs-acts">
+					{#if wordsOn && !check && !wordsOpen}<button type="button" class="rs-link rs-words-open" onclick={() => ((words = words || name), (wordsOpen = true))} data-testid="release-words-open">{t('mediafiles.releaseSheet.otherWords')}</button>{/if}
+					<button type="button" class="rs-search" disabled={running.length > 0 || (wordsOpen && !wordsOk)} onclick={search}><Icon name="search" size={15} />{running.length ? t('mediafiles.releaseSheet.searchingDots') : t('mediafiles.releaseSheet.searchAgain')}</button>
+				</div>
+			{/if}
 		</div>
+		{#if wordsOn && wordsOpen && !partOnly && !check}
+			<form class="rs-words" onsubmit={(e) => (e.preventDefault(), wordsOk && !running.length && search())}>
+				<Icon name="search" size={15} />
+				<!-- svelte-ignore a11y_autofocus -->
+				<input class="rs-wq" type="text" enterkeyhint="search" bind:value={words} maxlength="120" autofocus aria-label={t('mediafiles.releaseSheet.wordsLabel')} placeholder={t('mediafiles.releaseSheet.wordsLabel')} data-testid="release-words" />
+				<button type="button" class="rs-x" aria-label={t('mediafiles.releaseSheet.wordsClose')} title={t('mediafiles.releaseSheet.wordsClose')} onclick={() => ((wordsOpen = false), (words = ''))}><Icon name="x" size={14} /></button>
+			</form>
+		{/if}
 		{#if releases.length}
 			<div class="rs-tools">
 				<label class="rs-sort"><span>{t('mediafiles.releaseSheet.sortLabel')}</span>
@@ -395,6 +415,11 @@
 	.rs-warn { color: var(--wait-text); font: 600 12.5px/1.35 var(--font-ui); }
 	.rs-whybtn { justify-self: start; font: 600 12.5px/1.35 var(--font-ui); }
 	.rs-more { justify-self: center; }
+	.rs-acts { display: inline-flex; align-items: center; gap: 12px; }
+	.rs-words-open { font: 600 13px/1 var(--font-ui); }
+	.rs-words { display: flex; align-items: center; gap: 8px; height: 42px; padding: 0 4px 0 14px; border-radius: 999px; background: color-mix(in srgb, var(--text) 7%, transparent); color: var(--text-muted); }
+	.rs-words:focus-within { box-shadow: var(--focus-ring); }
+	.rs-wq { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; background: none; color: var(--text); font: 600 14px/1 var(--font-ui); outline: none; }
 	@media (pointer: coarse) { .rs-x { width: 44px; height: 44px; } .rs-choose, .rs-sort select, .rs-q { height: 44px; } .rs-chips button { height: 40px; } }
 	.rs-facts { display: flex; flex-wrap: wrap; gap: 4px 12px; color: var(--text-muted); font: 500 12.5px/1.2 var(--font-ui); }
 	.rs-facts .low { color: var(--wait-text); }

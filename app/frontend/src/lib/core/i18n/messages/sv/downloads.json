@@ -987,6 +987,7 @@
 	"downloads.pr.traits.ddp_audio": "Dolby Digital Plus-ljud",
 	"downloads.pr.traits.deluxe": "Deluxe-utgåva",
 	"downloads.pr.traits.disc_image": "En hel skivavbild",
+	"downloads.pr.traits.packed": "Packad i ett arkiv (RAR, ZIP, 7z)",
 	"downloads.pr.traits.dts_audio": "DTS-ljud",
 	"downloads.pr.traits.dubbed_only": "Dubbad, utan originalljudet",
 	"downloads.pr.traits.dv": "Dolby Vision",
