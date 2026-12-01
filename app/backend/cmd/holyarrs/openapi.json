@@ -4567,6 +4567,10 @@
             "description": "Shows: the episodes it holds or was picked for (S01E02, S01E01, S01E02, or S01 (10 episodes)).",
             "type": "string"
           },
+          "files": {
+            "description": "Torrents: how many files the Source says it holds.",
+            "type": "integer"
+          },
           "found_by": {
             "enum": [
               "feed",

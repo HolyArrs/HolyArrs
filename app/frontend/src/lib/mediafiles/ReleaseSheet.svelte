@@ -8,7 +8,7 @@
 	import { api, message, ApiError } from '#lib/core/api.ts';
 	import { bytes, agoLong } from '#lib/core/format.ts';
 	import type { Choice, LastSearch, ReleasePage, ReleaseView } from '#lib/core/types.ts';
-	import { t } from '#lib/core/i18n/i18n.svelte.ts';
+	import { t, tn } from '#lib/core/i18n/i18n.svelte.ts';
 	import { serverWords } from '#lib/core/i18n/server-words.ts';
 	import { chosenToast } from './chosen-toast.ts';
 	import { releasePage } from './release-link.ts';
@@ -289,6 +289,7 @@
 							<p class="rs-facts">
 								<span>{bytes(r.size)}</span>
 								{#if r.seeders != null}<span class:low={r.seeders < 5}>{t('mediafiles.release.seeders', { n: r.seeders })}</span>{/if}
+								{#if r.files}<span data-testid="release-files">{tn('mediafiles.unit.file', r.files)}</span>{/if}
 								<span>{r.source_name}</span>
 								<span>{r.protocol === 'usenet' ? 'Usenet' : 'Torrent'}</span>
 								{#if r.passed || r.points}<span data-testid="release-points">{t('mediafiles.release.points', { n: r.points })}</span>{/if}
