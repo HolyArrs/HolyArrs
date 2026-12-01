@@ -80,7 +80,7 @@
 		error = '';
 		try {
 			const r = await api.post<{ artists: number }>('/settings/music/apply', { monitor: monitorNew });
-			toasts.push(t('settings.music.applied', { n: r.artists }), 'ok');
+			toasts.push(r.artists === 1 ? t('settings.music.appliedOne') : t('settings.music.applied', { n: r.artists }), 'ok');
 		} catch (err) {
 			error = message(err);
 		} finally {
@@ -145,9 +145,11 @@
 			{/snippet}
 		</SettingsCard>
 		<SettingsCard id="existing-artists" title={t('settings.music.existing')} description={t('settings.music.existingDesc')}>
-			<label class="box"><input type="checkbox" bind:checked={monitorNew} /> {t('settings.music.existingMonitor')}</label>
-			<div><Button type="button" onclick={apply} disabled={dirty || !!emptyKinds || applying} aria-busy={applying}>{t('settings.music.existingApply')}</Button></div>
-			{#if dirty}<span class="hint">{t('settings.music.existingSave')}</span>{/if}
+			<div class="apply">
+				<label class="box"><input type="checkbox" bind:checked={monitorNew} /> {t('settings.music.existingMonitor')}</label>
+				<Button type="button" onclick={apply} disabled={dirty || !!emptyKinds || applying} aria-busy={applying}>{t('settings.music.existingApply')}</Button>
+				{#if dirty}<span class="hint">{t('settings.music.existingSave')}</span>{/if}
+			</div>
 		</SettingsCard>
 		<SettingsCard id="musicbrainz" title="MusicBrainz" description={t('settings.music.mbDesc')}>
 			{#snippet advanced()}
@@ -168,6 +170,12 @@
 {/if}
 
 <style>
+	.apply {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 12px;
+	}
 	.narrow {
 		max-width: 160px;
 	}

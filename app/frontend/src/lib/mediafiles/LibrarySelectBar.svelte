@@ -19,6 +19,7 @@
 		phoneActs: MenuItem[];
 		moveItems: MenuItem[];
 		rulesItems: MenuItem[];
+		musicItems?: MenuItem[];
 		pickAll: () => void;
 		setKeep: (ids: number[], keep: boolean) => void;
 		searchTitles: (ids: number[]) => void;
@@ -26,7 +27,7 @@
 		askDelete: (ids: number[]) => void;
 		stopSelecting: () => void;
 	};
-	let { selecting, phone, kind, busy, pickedCount, pickedIds, shownCount, allPicked, copyPicksCount, phoneActs, moveItems, rulesItems, pickAll, setKeep, searchTitles, reviewCopies, askDelete, stopSelecting }: Props = $props();
+	let { selecting, phone, kind, busy, pickedCount, pickedIds, shownCount, allPicked, copyPicksCount, phoneActs, moveItems, rulesItems, musicItems = [], pickAll, setKeep, searchTitles, reviewCopies, askDelete, stopSelecting }: Props = $props();
 </script>
 
 {#if selecting}
@@ -40,6 +41,7 @@
 			<Button size="md" icon="bellOn" disabled={busy || !pickedCount} onclick={() => setKeep(pickedIds, true)}>{t('mediafiles.select.keep')}</Button>
 			<Button size="md" icon="bell" disabled={busy || !pickedCount} onclick={() => setKeep(pickedIds, false)}>{t('mediafiles.select.stopKeeping')}</Button>
 			{#if moveItems.length > 1}<Menu label={t('mediafiles.select.moveLabel')} variant="button" text={t('mediafiles.select.move')} icon="folder" items={moveItems} width={260} placement="above" />{/if}
+			{#if kind === 'artist' && musicItems.length}<Menu label={t('mediafiles.select.musicDefaults')} variant="button" text={t('mediafiles.select.musicDefaults')} icon="music" items={musicItems} width={300} placement="above" />{/if}
 			{#if rulesItems.length}<Menu label={t('mediafiles.select.qualityLabel')} variant="button" text={t('mediafiles.select.quality')} icon="star" items={rulesItems} width={220} placement="above" />{/if}
 			<Button size="md" icon="search" disabled={busy || !pickedCount} onclick={() => searchTitles(pickedIds)}>{t('mediafiles.select.searchNow')}</Button>
 			{#if kind === 'movie'}<Button size="md" icon="copy" disabled={busy || !copyPicksCount} onclick={reviewCopies} data-testid="select-find-copy">{t('mediafiles.select.findCopy')}</Button>{/if}

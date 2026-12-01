@@ -191,9 +191,6 @@ func (s *Service) handleRefreshTitle(ctx context.Context, r *jobs.Run) error {
 	if isNew, _ := r.Job.Params["new"].(bool); isNew {
 		ctx = useCache(ctx) // an artist just added: its answers are fresh in the cache
 	}
-	if quiet, _ := r.Job.Params["unmonitored"].(bool); quiet {
-		ctx = Unmonitored(ctx)
-	}
 	out, err := s.RefreshTitle(ctx, titleID, JobActor(r), &r.Job.ID)
 	if err != nil {
 		return fmt.Errorf("refresh: %w", err)

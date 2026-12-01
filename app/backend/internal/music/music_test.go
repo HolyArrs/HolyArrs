@@ -395,11 +395,20 @@ func TestApplyMusicSettings(t *testing.T) {
 	var res struct {
 		Artists int `json:"artists"`
 	}
-	_ = json.Unmarshal(do(t, "POST", u+"/settings/music/apply", `{"monitor":false}`, 200), &res)
+	_ = json.Unmarshal(do(t, "POST", u+"/settings/music/apply", `{"monitor":false,"title_ids":[999999]}`, 200), &res)
+	if res.Artists != 0 || find(apiLive).Included {
+		t.Fatalf("an artist not picked changed %d", res.Artists)
+	}
+	do(t, "POST", u+"/settings/music/apply", `{"monitor":"yes"}`, 400)
+	_ = json.Unmarshal(do(t, "POST", u+"/settings/music/apply", fmt.Sprintf(`{"monitor":false,"title_ids":[%d]}`, id), 200), &res)
+	// Included at once, before the refresh runs, so a refresh already queued cannot want it.
+	if l := find(apiLive); !l.Included || l.KeepUpToDate {
+		t.Fatalf("live album right after apply %+v", l)
+	}
 	if res.Artists != 1 {
 		t.Fatalf("artists changed %d", res.Artists)
 	}
-	if _, err := lib.RefreshArtist(library.Unmonitored(ctx), id, domain.System, nil); err != nil {
+	if _, err := lib.RefreshArtist(ctx, id, domain.System, nil); err != nil {
 		t.Fatal(err)
 	}
 	if l := find(apiLive); !l.Included {

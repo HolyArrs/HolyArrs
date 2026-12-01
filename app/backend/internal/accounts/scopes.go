@@ -365,7 +365,7 @@ var RoutePerms = map[string]webserver.Perm{
 	"PUT /api/v1/albums/{id}":           webserver.PermManageLibrary,
 	"GET /api/v1/settings/music":        webserver.PermManageLibrary,
 	"PUT /api/v1/settings/music":        webserver.PermSettings,
-	"POST /api/v1/settings/music/apply": webserver.PermSettings,
+	"POST /api/v1/settings/music/apply": webserver.PermManageLibrary,
 	// Organise.
 	"GET /api/v1/titles/{id}/rename":              webserver.PermManageLibrary,
 	"GET /api/v1/titles/{id}/episode-groups":      webserver.PermManageLibrary,

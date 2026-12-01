@@ -258,15 +258,16 @@ func (h LibraryHandlers) PutSettings(w http.ResponseWriter, r *http.Request) {
 }
 
 // ApplySettings answers POST /api/v1/settings/music/apply: the saved music
-// defaults go to every artist already in the Library.
+// defaults go to the artists already in the Library (all, or title_ids).
 func (h LibraryHandlers) ApplySettings(w http.ResponseWriter, r *http.Request) {
 	body := struct {
-		Monitor *bool `json:"monitor"`
+		Monitor  *bool   `json:"monitor"`
+		TitleIDs []int64 `json:"title_ids"`
 	}{}
-	if !webserver.Decode(w, r, &body, "send {\"monitor\": true} to want the albums the new kinds bring in, false to only include them") {
+	if !webserver.Decode(w, r, &body, "send {\"monitor\": true} to want the albums the new kinds bring in, false to only include them; title_ids limits it to those artists") {
 		return
 	}
-	n, err := h.Library.ApplyMusicDefaults(r.Context(), body.Monitor == nil || *body.Monitor, h.Actor(r))
+	n, err := h.Library.ApplyMusicDefaults(r.Context(), body.TitleIDs, body.Monitor == nil || *body.Monitor, h.Actor(r))
 	if err != nil {
 		h.fail(w, err)
 		return

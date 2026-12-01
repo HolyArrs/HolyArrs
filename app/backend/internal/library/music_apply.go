@@ -10,20 +10,13 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
-// unmonitoredKey marks a refresh that includes albums without wanting them.
-type unmonitoredKey struct{}
-
-// Unmonitored marks a refresh so the albums it newly includes are not wanted.
-func Unmonitored(ctx context.Context) context.Context {
-	return context.WithValue(ctx, unmonitoredKey{}, true)
-}
-
-// ApplyMusicDefaults gives every artist already in the Library the music
-// defaults (new albums, album kinds, extra kinds, Pressing statuses), then
-// queues each artist's refresh. Albums an artist already includes keep their
-// monitoring and chosen Pressing; with monitor false the albums the new kinds
-// bring in are included but not wanted. It answers how many artists changed.
-func (s *Service) ApplyMusicDefaults(ctx context.Context, monitor bool, by domain.Actor) (int, error) {
+// ApplyMusicDefaults gives artists already in the Library the music defaults
+// (new albums, album kinds, extra kinds, Pressing statuses), then queues each
+// artist's refresh: every artist, or only ids when ids is not empty. Albums an
+// artist already includes keep their monitoring and chosen Pressing; with
+// monitor false the albums the new kinds bring in are included but not
+// wanted. It answers how many artists changed.
+func (s *Service) ApplyMusicDefaults(ctx context.Context, ids []int64, monitor bool, by domain.Actor) (int, error) {
 	d, err := ReadMusicDefaults(ctx, s.Store.Read())
 	if err != nil {
 		return 0, err
@@ -33,8 +26,15 @@ func (s *Service) ApplyMusicDefaults(ctx context.Context, monitor bool, by domai
 		return 0, err
 	}
 	c := ArtistChoices{NewAlbums: &d.NewAlbums, AlbumTypes: d.AlbumTypes, SecondaryTypes: d.SecondaryTypes, ReleaseStatuses: d.ReleaseStatuses}
+	pick := map[int64]bool{}
+	for _, id := range ids {
+		pick[id] = true
+	}
 	n := 0
 	for _, t := range ts {
+		if len(ids) > 0 && !pick[t.ID] {
+			continue
+		}
 		if _, _, err := s.setArtistChoices(ctx, t.ID, c, !monitor, by); err != nil {
 			return n, err
 		}
@@ -82,7 +82,13 @@ func (s *Service) setArtistChoices(ctx context.Context, titleID int64, c ArtistC
 				return ErrBadStatuses
 			}
 		}
-		return database.Update(tx, "titles", &t, by)
+		if err := database.Update(tx, "titles", &t, by); err != nil {
+			return err
+		}
+		if unmonitored {
+			return includeUnwantedTx(ctx, tx, t, by)
+		}
+		return nil
 	})
 	if err != nil {
 		return t, 0, err
@@ -90,11 +96,36 @@ func (s *Service) setArtistChoices(ctx context.Context, titleID int64, c ArtistC
 	s.Emit(ctx, &domain.Event{Actor: by, Kind: domain.EventArtistChanged, TitleID: &t.ID, Summary: t.Name + ": album choices changed",
 		Data: map[string]any{"new_albums": NewAlbumsOf(t.NewPartsPolicy), "album_types": t.MusicTypes, "secondary_types": t.MusicSecondary,
 			"release_statuses": t.MusicStatuses}, GroupKey: GroupKey(t.ID)})
-	params := map[string]any{"new": true}
-	if unmonitored {
-		params["unmonitored"] = true
-	}
-	jobID, _, err := s.Queue.Enqueue(ctx, KindRefreshTitle, &domain.Subject{Type: "title", ID: t.ID}, params,
+	jobID, _, err := s.Queue.Enqueue(ctx, KindRefreshTitle, &domain.Subject{Type: "title", ID: t.ID}, map[string]any{"new": true},
 		fmt.Sprintf("refresh_title:%d", t.ID), by)
 	return t, jobID, err
+}
+
+// includeUnwantedTx includes the albums the artist's kinds now take in, with
+// Keep up to date off, so the refresh that follows leaves them unwanted.
+func includeUnwantedTx(ctx context.Context, tx *sql.Tx, t mediafiles.Title, by domain.Actor) error {
+	ps, err := database.Select[mediafiles.Part](ctx, tx, "parts", "title_id = ? AND kind = 'album' AND included = 0 AND dropped_at IS NULL", t.ID)
+	if err != nil {
+		return err
+	}
+	for _, p := range ps {
+		typ := ""
+		if p.ReleaseType != nil {
+			typ = *p.ReleaseType
+		}
+		if !AlbumKindsOK(t, typ, p.SecondaryTypes) {
+			continue
+		}
+		if ok, err := statusOK(tx, t, p.ID); err != nil || !ok {
+			if err != nil {
+				return err
+			}
+			continue
+		}
+		p.Included, p.KeepUpToDate = true, false
+		if err := database.Update(tx, "parts", &p, by); err != nil {
+			return err
+		}
+	}
+	return nil
 }

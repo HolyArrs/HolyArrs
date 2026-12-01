@@ -29187,7 +29187,7 @@
     },
     "/api/v1/settings/music/apply": {
       "post": {
-        "description": "Gives every artist already in the Library the music defaults: new albums, album kinds, extra kinds and Pressing statuses. Albums an artist already includes keep their monitoring and chosen Pressing. With monitor false the albums the new kinds bring in are included but not wanted.",
+        "description": "Gives the artists already in the Library (all, or title_ids) the music defaults: new albums, album kinds, extra kinds and Pressing statuses. Albums an artist already includes keep their monitoring and chosen Pressing. With monitor false the albums the new kinds bring in are included but not wanted.",
         "operationId": "applyMusicSettings",
         "requestBody": {
           "content": {
@@ -29197,6 +29197,13 @@
                   "monitor": {
                     "description": "Want the albums the new kinds bring in (default true).",
                     "type": "boolean"
+                  },
+                  "title_ids": {
+                    "description": "Only these artists; left out, every artist.",
+                    "items": {
+                      "type": "integer"
+                    },
+                    "type": "array"
                   }
                 },
                 "type": "object"
@@ -29227,7 +29234,7 @@
           "Settings"
         ],
         "x-holyarrs-part": "music",
-        "x-holyarrs-permission": "settings",
+        "x-holyarrs-permission": "manage_library",
         "x-holyarrs-scope": "write"
       }
     },
