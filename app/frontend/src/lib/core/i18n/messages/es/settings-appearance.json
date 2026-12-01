@@ -63,5 +63,6 @@
 	"settings.appearance.row.mood": "Por estado de ánimo",
 	"settings.appearance.row.hero": "Banner superior",
 	"settings.appearance.motion": "Movimiento",
-	"settings.appearance.motionNote": "Sigue el ajuste Reducir movimiento de tu dispositivo"
+	"settings.appearance.motionNote": "Sigue el ajuste Reducir movimiento de tu dispositivo",
+	"settings.appearance.motionReduce": "Reducido"
 }

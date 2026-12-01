@@ -63,5 +63,6 @@
 	"settings.appearance.row.mood": "Nach Stimmung",
 	"settings.appearance.row.hero": "Oberes Banner",
 	"settings.appearance.motion": "Bewegung",
-	"settings.appearance.motionNote": "Folgt der Einstellung deines Geräts für reduzierte Bewegung"
+	"settings.appearance.motionNote": "Folgt der Einstellung deines Geräts für reduzierte Bewegung",
+	"settings.appearance.motionReduce": "Reduziert"
 }

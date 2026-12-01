@@ -63,5 +63,6 @@
 	"settings.appearance.row.mood": "Efter stemning",
 	"settings.appearance.row.hero": "Topbanner",
 	"settings.appearance.motion": "Bevægelse",
-	"settings.appearance.motionNote": "Følger din enheds indstilling Reducer bevægelse"
+	"settings.appearance.motionNote": "Følger din enheds indstilling Reducer bevægelse",
+	"settings.appearance.motionReduce": "Reduceret"
 }

@@ -63,5 +63,6 @@
 	"settings.appearance.row.mood": "Eftir stemningu",
 	"settings.appearance.row.hero": "Efsti borði",
 	"settings.appearance.motion": "Hreyfing",
-	"settings.appearance.motionNote": "Fylgir stillingunni Draga úr hreyfingu í tækinu þínu"
+	"settings.appearance.motionNote": "Fylgir stillingunni Draga úr hreyfingu í tækinu þínu",
+	"settings.appearance.motionReduce": "Minnkað"
 }

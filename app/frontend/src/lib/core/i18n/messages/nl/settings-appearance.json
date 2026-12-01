@@ -63,5 +63,6 @@
 	"settings.appearance.row.mood": "Per stemming",
 	"settings.appearance.row.hero": "Bovenste banner",
 	"settings.appearance.motion": "Beweging",
-	"settings.appearance.motionNote": "Volgt de instelling Beweging beperken van je apparaat"
+	"settings.appearance.motionNote": "Volgt de instelling Beweging beperken van je apparaat",
+	"settings.appearance.motionReduce": "Beperkt"
 }

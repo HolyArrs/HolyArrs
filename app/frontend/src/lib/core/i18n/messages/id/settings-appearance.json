@@ -63,5 +63,6 @@
 	"settings.appearance.row.mood": "Menurut suasana",
 	"settings.appearance.row.hero": "Banner atas",
 	"settings.appearance.motion": "Gerakan",
-	"settings.appearance.motionNote": "Mengikuti pengaturan Kurangi gerakan di perangkatmu"
+	"settings.appearance.motionNote": "Mengikuti pengaturan Kurangi gerakan di perangkatmu",
+	"settings.appearance.motionReduce": "Dikurangi"
 }

@@ -63,5 +63,6 @@
 	"settings.appearance.row.mood": "Por clima",
 	"settings.appearance.row.hero": "Banner do topo",
 	"settings.appearance.motion": "Movimento",
-	"settings.appearance.motionNote": "Segue a configuração Reduzir movimento do seu dispositivo"
+	"settings.appearance.motionNote": "Segue a configuração Reduzir movimento do seu dispositivo",
+	"settings.appearance.motionReduce": "Reduzido"
 }

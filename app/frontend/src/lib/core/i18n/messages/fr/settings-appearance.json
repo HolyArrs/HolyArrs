@@ -63,5 +63,6 @@
 	"settings.appearance.row.mood": "Par humeur",
 	"settings.appearance.row.hero": "Bannière du haut",
 	"settings.appearance.motion": "Animations",
-	"settings.appearance.motionNote": "Suit le réglage Réduire les animations de votre appareil"
+	"settings.appearance.motionNote": "Suit le réglage Réduire les animations de votre appareil",
+	"settings.appearance.motionReduce": "Réduit"
 }

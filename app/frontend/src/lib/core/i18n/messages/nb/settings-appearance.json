@@ -63,5 +63,6 @@
 	"settings.appearance.row.mood": "Etter stemning",
 	"settings.appearance.row.hero": "Toppbanner",
 	"settings.appearance.motion": "Bevegelse",
-	"settings.appearance.motionNote": "Følger Reduser bevegelse-innstillingen på enheten din"
+	"settings.appearance.motionNote": "Følger Reduser bevegelse-innstillingen på enheten din",
+	"settings.appearance.motionReduce": "Redusert"
 }

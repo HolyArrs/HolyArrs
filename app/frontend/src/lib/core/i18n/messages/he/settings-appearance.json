@@ -63,5 +63,6 @@
 	"settings.appearance.row.mood": "לפי מצב רוח",
 	"settings.appearance.row.hero": "באנר עליון",
 	"settings.appearance.motion": "תנועה",
-	"settings.appearance.motionNote": "עוקב אחר הגדרת הפחתת התנועה של המכשיר שלך"
+	"settings.appearance.motionNote": "עוקב אחר הגדרת הפחתת התנועה של המכשיר שלך",
+	"settings.appearance.motionReduce": "מופחת"
 }

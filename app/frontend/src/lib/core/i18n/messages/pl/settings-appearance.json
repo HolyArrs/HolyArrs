@@ -63,5 +63,6 @@
 	"settings.appearance.row.mood": "Wg nastroju",
 	"settings.appearance.row.hero": "Górny baner",
 	"settings.appearance.motion": "Ruch",
-	"settings.appearance.motionNote": "Zgodnie z ustawieniem Ogranicz ruch na twoim urządzeniu"
+	"settings.appearance.motionNote": "Zgodnie z ustawieniem Ogranicz ruch na twoim urządzeniu",
+	"settings.appearance.motionReduce": "Ograniczony"
 }

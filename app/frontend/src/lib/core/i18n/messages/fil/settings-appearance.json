@@ -63,5 +63,6 @@
 	"settings.appearance.row.mood": "Ayon sa mood",
 	"settings.appearance.row.hero": "Banner sa itaas",
 	"settings.appearance.motion": "Galaw",
-	"settings.appearance.motionNote": "Sumusunod sa setting na Reduce motion ng device mo"
+	"settings.appearance.motionNote": "Sumusunod sa setting na Reduce motion ng device mo",
+	"settings.appearance.motionReduce": "Binawasan"
 }

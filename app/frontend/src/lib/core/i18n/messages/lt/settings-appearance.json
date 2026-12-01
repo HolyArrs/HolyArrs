@@ -63,5 +63,6 @@
 	"settings.appearance.row.mood": "Pagal nuotaiką",
 	"settings.appearance.row.hero": "Viršutinė juosta",
 	"settings.appearance.motion": "Judesys",
-	"settings.appearance.motionNote": "Atitinka jūsų įrenginio nustatymą Sumažinti judesį"
+	"settings.appearance.motionNote": "Atitinka jūsų įrenginio nustatymą Sumažinti judesį",
+	"settings.appearance.motionReduce": "Sumažinta"
 }
