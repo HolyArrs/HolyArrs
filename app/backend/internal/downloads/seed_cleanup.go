@@ -126,11 +126,7 @@ func (m *Manager) cleanSeeded(ctx context.Context) {
 			if !hasSeedGoal(dr, g) && dr.Adapter == "qbittorrent" && clientStopped(dr.Adapter, j) {
 				if !globalRead {
 					globalRead = true
-					if q, ok := e.(*Qbittorrent); ok {
-						if gl, err := q.globalShareLimits(ctx); err == nil {
-							global = &gl
-						}
-					}
+					global = m.globalLimitsOf(ctx, dr)
 				}
 				if met, known := qbitLimitMet(j, global, m.now()); known && !met {
 					continue

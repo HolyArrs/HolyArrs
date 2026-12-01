@@ -64,8 +64,8 @@ func TestGoalOfPicksPackMinutes(t *testing.T) {
 
 func TestReleaseIsPack(t *testing.T) {
 	cases := map[string]bool{
-		"Show.Name.S01.1080p.WEB-DL-GRP":            true,
-		"Show.Name.S01E02.1080p.WEB-DL-GRP":         false,
+		"Show.Name.S01.1080p.WEB-DL-GRP":             true,
+		"Show.Name.S01E02.1080p.WEB-DL-GRP":          false,
 		"Dune.Part.Two.2024.1080p.WEB.H264-HOLYARRS": false,
 	}
 	for name, want := range cases {
@@ -83,10 +83,10 @@ func TestQbitLimitMet(t *testing.T) {
 	now := time.Unix(10_000, 0)
 	off := &qbitGlobalLimits{-1, -1, -1}
 	cases := []struct {
-		name          string
-		j             Job
-		g             *qbitGlobalLimits
-		met, known    bool
+		name       string
+		j          Job
+		g          *qbitGlobalLimits
+		met, known bool
 	}{
 		{"paused by hand, no limits anywhere", Job{Ratio: 0.4, Limits: &ShareLimits{-2, -2, -2, ""}}, off, false, true},
 		{"own ratio met", Job{Ratio: 2, Limits: &ShareLimits{2, -2, -2, ""}}, off, true, true},
@@ -138,5 +138,40 @@ func TestPushSeedGoalToQbittorrent(t *testing.T) {
 	m.pushSeedGoal(context.Background(), dr, d)
 	if len(le.set) != 1 {
 		t.Fatal("only qBittorrent takes the goal")
+	}
+}
+
+// globalEngine is a qBittorrent stand-in that reports its own share limits.
+type globalEngine struct {
+	*seedEngine
+	g qbitGlobalLimits
+}
+
+func (g *globalEngine) globalShareLimits(context.Context) (qbitGlobalLimits, error) { return g.g, nil }
+
+// A torrent paused by hand, with no goal anywhere, stays; one stopped by a
+// qBittorrent share limit goes.
+func TestSeedCleanupHandPauseStays(t *testing.T) {
+	cases := []struct {
+		name    string
+		j       Job
+		g       qbitGlobalLimits
+		removed bool
+	}{
+		{"paused by hand", Job{Detail: "stoppedUP", Ratio: 0.4, Limits: &ShareLimits{-2, -2, -2, ""}}, qbitGlobalLimits{-1, -1, -1}, false},
+		{"stopped at qBittorrent's ratio", Job{Detail: "stoppedUP", Ratio: 2, Limits: &ShareLimits{-2, -2, -2, ""}}, qbitGlobalLimits{2, -1, -1}, true},
+		{"stopped at its own time limit", Job{Detail: "pausedUP", SeedingTime: 7200, Limits: &ShareLimits{-2, 120, -2, ""}}, qbitGlobalLimits{-1, -1, -1}, true},
+		{"limits not reported keeps the old rule", Job{Detail: "stoppedUP"}, qbitGlobalLimits{-1, -1, -1}, true},
+	}
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			w, m, id, eng := seededDownload(t, "qbittorrent", `{}`, c.j)
+			m.Engine = func(domain.Downloader) (Engine, error) { return &globalEngine{eng, c.g}, nil }
+			m.Forget(w.download(t, id).DownloaderID)
+			m.cleanSeeded(context.Background())
+			if (len(eng.removed) == 1) != c.removed {
+				t.Fatalf("removed %v, want removed=%v", eng.removed, c.removed)
+			}
+		})
 	}
 }

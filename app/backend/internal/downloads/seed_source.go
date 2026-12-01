@@ -66,14 +66,6 @@ func (m *Manager) pushSeedGoal(ctx context.Context, dr domain.Downloader, d doma
 	if g == nil {
 		return
 	}
-	e, err := m.engine(ctx, dr)
-	if err != nil {
-		return
-	}
-	sl, ok := e.(ShareLimiter)
-	if !ok {
-		return
-	}
 	l := ShareLimits{Ratio: -2, SeedingMinutes: -2, InactiveMinutes: -2}
 	if g.Ratio != nil {
 		l.Ratio = *g.Ratio
@@ -81,9 +73,40 @@ func (m *Manager) pushSeedGoal(ctx context.Context, dr domain.Downloader, d doma
 	if g.Minutes != nil {
 		l.SeedingMinutes = int64(*g.Minutes)
 	}
-	if err := sl.SetShareLimits(ctx, []string{d.ExternalID}, l); err != nil {
+	// ControlEngine reaches the client itself under the outbound guard, as
+	// the share-limits route does; the guard alone has no SetShareLimits.
+	err := m.ControlEngine(ctx, dr, func(e Engine) error {
+		sl, ok := e.(ShareLimiter)
+		if !ok {
+			return nil
+		}
+		return sl.SetShareLimits(ctx, []string{d.ExternalID}, l)
+	})
+	if err != nil {
 		m.event(ctx, &d, "download_seed_goal", "Could not set the Source's seed goal in "+dr.Name+": "+firstLine(err.Error()))
 	}
+}
+
+// globalShareReader reads a client's own share limits (qBittorrent).
+type globalShareReader interface {
+	globalShareLimits(ctx context.Context) (qbitGlobalLimits, error)
+}
+
+// globalLimitsOf reads dr's own share limits, nil when they cannot be read.
+func (m *Manager) globalLimitsOf(ctx context.Context, dr domain.Downloader) *qbitGlobalLimits {
+	var out *qbitGlobalLimits
+	_ = m.ControlEngine(ctx, dr, func(e Engine) error {
+		r, ok := e.(globalShareReader)
+		if !ok {
+			return nil
+		}
+		g, err := r.globalShareLimits(ctx)
+		if err == nil {
+			out = &g
+		}
+		return err
+	})
+	return out
 }
 
 // qbitGlobalLimits are qBittorrent's own share limits; -1 means off.
@@ -155,3 +178,9 @@ func qbitLimitMet(j Job, g *qbitGlobalLimits, now time.Time) (met, ok bool) {
 	}
 	return false, true
 }
+
+// The real qBittorrent client takes the goal and reports its own limits.
+var (
+	_ ShareLimiter      = (*Qbittorrent)(nil)
+	_ globalShareReader = (*Qbittorrent)(nil)
+)
