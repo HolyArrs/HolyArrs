@@ -3,6 +3,8 @@ package downloads
 import (
 	"context"
 	"strings"
+
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
 // PackedReason is why a torrent was dropped by the Pick rules' "packed"
@@ -12,17 +14,7 @@ const PackedReason = "skipped: the video is packed in a RAR, ZIP or 7z archive, 
 // neverPacked reports whether the Pick rules of any of the Slots hold the
 // "packed" never-trait.
 func (m *Manager) neverPacked(ctx context.Context, slotIDs []int64) bool {
-	if len(slotIDs) == 0 {
-		return false
-	}
-	q := `SELECT 1 FROM slots s JOIN versions v ON v.id = s.version_id JOIN pick_rules p ON p.id = v.pick_rules_id
-		WHERE s.id IN (?` + strings.Repeat(",?", len(slotIDs)-1) + `) AND EXISTS (SELECT 1 FROM json_each(p.body, '$.never') WHERE value = 'packed') LIMIT 1`
-	args := make([]any, len(slotIDs))
-	for i, id := range slotIDs {
-		args[i] = id
-	}
-	var one int
-	return m.Store.Read().QueryRowContext(ctx, q, args...).Scan(&one) == nil
+	return mediafiles.SlotsNeverPacked(ctx, m.Store.Read(), slotIDs)
 }
 
 // packedOnly reports whether a torrent's files hold an archive and no media

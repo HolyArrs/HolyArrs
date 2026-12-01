@@ -2,8 +2,6 @@ package library
 
 import (
 	"context"
-	"database/sql"
-	"encoding/json"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -11,6 +9,7 @@ import (
 
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
 // DeleteHeld removes the chosen deleted Files from their holding folders
@@ -66,11 +65,11 @@ func (s *Service) DeleteHeld(ctx context.Context, ids []int64, by domain.Actor) 
 // deleteHeldOne removes one held File from the disk and names its day
 // folder; a non-empty why says why it stayed.
 func (s *Service) deleteHeldOne(ctx context.Context, by domain.Actor, h *heldRow) (why, day string, err error) {
-	var protected int
-	if err := s.Store.Read().QueryRowContext(ctx, "SELECT protected FROM files WHERE id = ?", h.ID).Scan(&protected); err != nil {
+	protected, err := mediafiles.FileProtected(ctx, s.Store.Read(), h.ID)
+	if err != nil {
 		return "", "", err
 	}
-	if protected == 1 {
+	if protected {
 		return "a protected copy is kept", "", nil
 	}
 	day, _, ok := strings.Cut(strings.TrimPrefix(h.HeldPath, importer.HoldingDir+"/"), "/")
@@ -88,14 +87,7 @@ func (s *Service) deleteHeldOne(ctx context.Context, by domain.Actor, h *heldRow
 		return "", "", err
 	}
 	// The subtitles held with it (its file_held event names them) go too.
-	var raw sql.NullString
-	_ = s.Store.ReadEvents().QueryRowContext(ctx, `SELECT json_extract(data, '$.subtitles') FROM events
-		WHERE kind = ? AND json_extract(data, '$.file_id') = ? AND json_extract(data, '$.to') = ? ORDER BY id DESC LIMIT 1`,
-		domain.EventFileHeld, h.ID, h.HeldPath).Scan(&raw)
-	var subs []string
-	if raw.Valid {
-		_ = json.Unmarshal([]byte(raw.String), &subs)
-	}
+	subs := s.Store.HeldSubtitles(ctx, h.ID, h.HeldPath)
 	for _, sub := range subs {
 		sp := filepath.Join(h.root, filepath.FromSlash(sub))
 		if !strings.HasPrefix(sub, prefix) || !filepath.IsLocal(filepath.FromSlash(sub)) || !importer.InsideReal(stop, filepath.Dir(sp)) {

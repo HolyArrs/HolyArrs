@@ -6,6 +6,7 @@ import (
 	"path"
 	"strconv"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
@@ -20,11 +21,23 @@ func (s *Service) FollowFolderAfterImport(ctx context.Context, downloadID int64)
 	if s.Queue == nil {
 		return
 	}
+	var d domain.Download
+	if database.Get(ctx, s.Store.Read(), "downloads", downloadID, &d) != nil {
+		return
+	}
 	var titleID int64
 	var kind string
-	if s.Store.Read().QueryRowContext(ctx, `SELECT t.id, t.kind FROM downloads d, json_each(d.slot_ids) j
-		JOIN slots sl ON sl.id = j.value JOIN items i ON i.id = sl.item_id JOIN titles t ON t.id = i.title_id
-		WHERE d.id = ? LIMIT 1`, downloadID).Scan(&titleID, &kind) != nil || kind != "movie" {
+	for _, sid := range d.SlotIDs {
+		k, err := mediafiles.SlotKind(ctx, s.Store.Read(), sid)
+		if err != nil {
+			continue
+		}
+		if titleID, err = mediafiles.SlotTitleID(ctx, s.Store.Read(), sid); err == nil {
+			kind = k
+			break
+		}
+	}
+	if kind != "movie" {
 		return
 	}
 	ns, err := mediafiles.ReadNaming(ctx, s.Store.Read())

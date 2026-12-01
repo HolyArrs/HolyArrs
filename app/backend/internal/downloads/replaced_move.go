@@ -2,7 +2,6 @@ package downloads
 
 import (
 	"context"
-	"database/sql"
 	"errors"
 	"fmt"
 	"path/filepath"
@@ -10,13 +9,8 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
-
-// placedBy names the imports that placed a file at a path, newest first.
-const placedBy = `SELECT i.id, i.download_id FROM imports i
-	WHERE i.download_id IS NOT NULL AND i.state IN ('done', 'partly_done')
-	AND EXISTS (SELECT 1 FROM json_each(i.plan) s WHERE json_extract(s.value, '$.target_path') IN (?, ?))
-	ORDER BY i.id DESC LIMIT 1`
 
 // MoveReplaced moves the torrent that gave a replaced Library file to its
 // Downloader's category for replaced torrents, once. root is the Library
@@ -40,8 +34,7 @@ func (m *Manager) MoveReplaced(ctx context.Context, root, rel string) {
 	if database.Get(ctx, m.Store.Read(), "downloads", dlID, &d) != nil || d.ExternalID == "" {
 		return
 	}
-	var at sql.NullString
-	if m.Store.Read().QueryRowContext(ctx, "SELECT replaced_moved_at FROM downloads WHERE id = ?", d.ID).Scan(&at) != nil || at.Valid {
+	if moved, err := m.replacedMoved(ctx, d.ID); err != nil || moved {
 		return
 	}
 	var dr domain.Downloader
@@ -79,11 +72,7 @@ func (m *Manager) MoveReplaced(ctx context.Context, root, rel string) {
 
 // placedAt returns the newest import that placed a file at path, and its download.
 func (m *Manager) placedAt(ctx context.Context, path string) (importID, downloadID int64, err error) {
-	err = m.Store.Read().QueryRowContext(ctx, placedBy, path, filepath.ToSlash(path)).Scan(&importID, &downloadID)
-	if errors.Is(err, sql.ErrNoRows) {
-		return 0, 0, nil
-	}
-	return importID, downloadID, err
+	return mediafiles.ImportPlacedAt(ctx, m.Store.Read(), path)
 }
 
 // stillGives reports whether download id still gives a present Library file
@@ -91,24 +80,8 @@ func (m *Manager) placedAt(ctx context.Context, path string) (importID, download
 // placed again, holding a present file. A path outside root cannot be
 // checked and counts as given, so nothing moves too early.
 func (m *Manager) stillGives(ctx context.Context, id int64, root, skip string) (bool, error) {
-	rows, err := m.Store.Read().QueryContext(ctx, `SELECT DISTINCT json_extract(s.value, '$.target_path') FROM imports i, json_each(i.plan) s
-		WHERE i.download_id = ? AND i.state IN ('done', 'partly_done')`, id)
+	paths, err := mediafiles.ImportTargets(ctx, m.Store.Read(), id)
 	if err != nil {
-		return false, err
-	}
-	var paths []string
-	for rows.Next() {
-		var p sql.NullString
-		if err := rows.Scan(&p); err != nil {
-			rows.Close()
-			return false, err
-		}
-		if p.Valid && p.String != "" {
-			paths = append(paths, p.String)
-		}
-	}
-	rows.Close()
-	if err := rows.Err(); err != nil {
 		return false, err
 	}
 	for _, p := range paths {
@@ -125,21 +98,9 @@ func (m *Manager) stillGives(ctx context.Context, id int64, root, skip string) (
 		if err != nil || strings.HasPrefix(filepath.ToSlash(rel), "..") {
 			return true, nil
 		}
-		var n int
-		if err := m.Store.Read().QueryRowContext(ctx, "SELECT count(*) FROM files WHERE relative_path = ? AND state = 'present'", filepath.ToSlash(rel)).Scan(&n); err != nil {
-			return false, err
-		}
-		if n > 0 {
-			return true, nil
+		if present, err := mediafiles.PresentFileAt(ctx, m.Store.Read(), filepath.ToSlash(rel)); err != nil || present {
+			return present, err
 		}
 	}
 	return false, nil
-}
-
-// markReplacedMoved records that the download was moved after its files were replaced.
-func (m *Manager) markReplacedMoved(ctx context.Context, id int64) error {
-	return m.Store.Write(ctx, func(tx *sql.Tx) error {
-		_, err := tx.Exec("UPDATE downloads SET replaced_moved_at = ? WHERE id = ? AND replaced_moved_at IS NULL", database.FormatTime(m.now()), id)
-		return err
-	})
 }
