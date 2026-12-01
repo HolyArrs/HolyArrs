@@ -35489,6 +35489,33 @@
         "x-holyarrs-scope": "write"
       }
     },
+    "/api/v1/titles/{id}/versions/{vid}/relink": {
+      "post": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "vid",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {},
+        "summary": "",
+        "x-holyarrs-part": "title",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "write"
+      }
+    },
     "/api/v1/trailer/batch": {
       "get": {
         "description": "The trailers of the cards on screen at once (?ids=kind:tmdb_id,..., at most 40). streams holds the ones the trailer pass already looked up (memory or SQLite); a title not looked up yet is left out and no lookup starts. Artists' music videos (artist:mbid) not yet known are looked up ahead of time and named in pending. Kid accounts are refused.",

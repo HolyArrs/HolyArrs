@@ -77,6 +77,7 @@ var RoutePerms = map[string]webserver.Perm{
 	"POST /api/v1/data-packs/{id}/apply":                webserver.NeedOwner,
 	"GET /api/v1/titles/{id}/copies":                    webserver.PermManageLibrary,
 	"POST /api/v1/titles/{id}/versions/{vid}/adopt":     webserver.PermManageLibrary,
+	"POST /api/v1/titles/{id}/versions/{vid}/relink":    webserver.PermManageLibrary,
 	"GET /api/v1/people/search":                         webserver.NeedSignedIn,
 	"GET /api/v1/people/popular":                        webserver.NeedSignedIn,
 	"GET /api/v1/people/shelves":                        webserver.NeedSignedIn,
