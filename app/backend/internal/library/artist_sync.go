@@ -69,7 +69,7 @@ func syncAlbumsTx(ctx context.Context, tx *sql.Tx, t mediafiles.Title, a metadat
 			if err != nil {
 				return out, err
 			}
-			included := (kinds || p.KeepUpToDate) && ok
+			included := !p.UserRemoved && (kinds || p.KeepUpToDate) && ok
 			dateMoved := !EqTime(p.ReleaseDate, date)
 			changed := p.Name != al.Name || !EqStr(p.ReleaseType, str(typ)) || !slices.Equal(p.SecondaryTypes, sec) || dateMoved ||
 				!EqStr(p.ReleaseDatePrecision, prec) ||

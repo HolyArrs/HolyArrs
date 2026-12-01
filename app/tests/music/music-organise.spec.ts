@@ -235,6 +235,12 @@ test('delete an album from the Library list without opening its page', async () 
 	await dialog.getByRole('button', { name: 'Delete Low Orbit', exact: true }).click();
 	await expect(dialog).toBeHidden();
 	await expect(page).toHaveURL(url);
+	await expect(album).toHaveCount(0);
+	await page.reload();
+	await page.getByTestId('artist-tabs').getByRole('tab', { name: 'Library' }).click();
+	await expect(page.getByTestId('artist-library')).toBeVisible();
+	await expect(album).toHaveCount(0);
+	await page.getByRole('group', { name: 'Releases shown' }).getByRole('button', { name: /^All/ }).click();
 	await expect(album.getByRole('button', { name: 'Keep Low Orbit up to date', exact: true })).toHaveAttribute('aria-pressed', 'false');
 	expect(existsSync(wrenFiles.one)).toBe(true);
 	// A successful response can still retain files; keep its reasons visible.

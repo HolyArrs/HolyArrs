@@ -18,6 +18,7 @@
 	import { to } from '#lib/core/paths.ts';
 	import ArtistUnmatched from './ArtistUnmatched.svelte';
 	import AlbumFolderLink from './AlbumFolderLink.svelte';
+	import { refreshArtist } from './refresh.ts';
 
 	// This sits on the artist page's dark panel in both themes, so status text uses the *-on-art colours.
 
@@ -141,7 +142,12 @@
 			},
 			title?.keep_up_to_date ? t('music.stoppedUpdatingArtist') : t('music.keepingArtistUpTo')
 		);
-	const refresh = () => run('refresh', () => api.post(`/titles/${titleId}/refresh`), t('music.refreshingArtist'));
+	const refresh = () => run('refresh', async () => {
+		await refreshArtist(titleId);
+		tracks = {};
+		open.clear();
+		await load();
+	});
 	const albumPage = (a: AlbumSummary) => to(`/library/${titleId}/albums/${a.id}`);
 
 	// Album kinds: what counts for this artist, and what happens to albums MusicBrainz lists later. Saving brings the newly included albums in.
@@ -304,6 +310,7 @@
 								</button>
 								{#if manage}
 									<span class="al-acts">
+										{#if !a.tracks && a.included}<button type="button" class="al-ico" title={t('music.refreshDetails')} aria-label={t('library.page.refreshing', { name: a.name })} disabled={busy === 'refresh'} onclick={refresh} data-testid="album-refresh"><Icon name="refresh" size={15} /></button>{/if}
 										<button type="button" class="al-ico" title={t('music.getTheMissingTracks')} aria-label={t('music.getTheMissingTracks2', { name: a.name })} disabled={!a.missing || busy === `a${a.id}`} onclick={() => search({ album_id: a.id }, `a${a.id}`, t('music.searchingFor', { name: a.name }))}><Icon name="search" size={15} /></button>
 										<button type="button" class="al-ico" title={t('music.chooseARelease')} aria-label={t('music.chooseAReleaseFor', { name: a.name })} onclick={() => pick({ label: a.name, query: `album_id=${a.id}`, body: { album_id: a.id } })}><Icon name="grid" size={15} /></button>
 										<button type="button" class="al-ico" title={t('music.linkAFolder')} aria-label={t('music.linkAFolderFor', { name: a.name })} data-testid="album-link-folder" onclick={() => (linkAlbum = { id: a.id, name: a.name })}><Icon name="folder" size={15} /></button>

@@ -153,6 +153,7 @@ type Part struct {
 	// the artist's album kinds, and the note telling same-named albums apart.
 	SecondaryTypes []string `db:"secondary_types,json"`
 	Included       bool     `db:"included"`
+	UserRemoved    bool     `db:"user_removed"`
 	Disambiguation *string  `db:"disambiguation"`
 }
 
