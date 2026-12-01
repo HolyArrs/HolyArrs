@@ -93,3 +93,12 @@ func TestParseItemsReadsFileCount(t *testing.T) {
 		t.Errorf("files = %d, %d, want 14, 0", items[0].Files, items[1].Files)
 	}
 }
+
+func TestReleaseViewCarriesFileCount(t *testing.T) {
+	if v := releaseView(domain.Release{Name: "x", Parsed: map[string]any{fileCountKey: float64(9)}}); v.Files != 9 {
+		t.Errorf("files = %d, want 9", v.Files)
+	}
+	if v := releaseView(domain.Release{Name: "x"}); v.Files != 0 {
+		t.Errorf("files = %d, want 0 when the source gave none", v.Files)
+	}
+}
