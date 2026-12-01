@@ -1,6 +1,6 @@
 {
-	"shows.seasonChoice.pilot": "Pilot only (S01E01)",
-	"shows.seasonChoice.pilotHelp": "Only the first episode of season 1. New seasons stay off; turn more episodes on later.",
+	"shows.seasonChoice.pilot": "Само пилот епизода (S01E01)",
+	"shows.seasonChoice.pilotHelp": "Само прва епизода 1. сезоне. Нове сезоне остају искључене; касније можете укључити још епизода.",
 	"shows.seasonChoice.all": "Све сезоне",
 	"shows.seasonChoice.allHelp": "Свака епизода сваке сезоне (специјали остају искључени).",
 	"shows.seasonChoice.future": "Само будуће сезоне",
