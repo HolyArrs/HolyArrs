@@ -1302,6 +1302,7 @@ next_run
 next_search
 next_try
 next_try_at
+no_caps
 no_downloader
 no_file_lock
 no_file_lock_asked
