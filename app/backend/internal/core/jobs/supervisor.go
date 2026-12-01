@@ -39,6 +39,9 @@ type Status struct {
 	EverySeconds int        `json:"every_s,omitempty"`
 	LastPass     *time.Time `json:"last_pass,omitempty"`
 	NextPass     *time.Time `json:"next_pass,omitempty"`
+	// LastTookSeconds is how long the last pass ran (Sonarr's "last
+	// duration"), so a busy loop shows on the Schedules page's data.
+	LastTookSeconds int `json:"last_took_s,omitempty"`
 }
 
 // Registry holds the states and runs the supervised loops.
@@ -318,11 +321,11 @@ func (r *Registry) long(ctx context.Context, key string, l Loop) {
 	}
 }
 
+// slowPass is how long one pass may take before the log names it.
+var slowPass = 20 * time.Second
+
 // stuckGrace is how long after its deadline a pass may take to return
 // (tidying up after its context ended) before it shows as stuck.
-// slowPass is how long one pass may take before the log names it.
-const slowPass = 20 * time.Second
-
 func stuckGrace(deadline time.Duration) time.Duration { return min(deadline, 10*time.Second) }
 
 func (r *Registry) periodic(ctx context.Context, key string, l Loop) {
@@ -353,7 +356,8 @@ func (r *Registry) periodic(ctx context.Context, key string, l Loop) {
 		}
 		// A pass that keeps the machine busy for long is named in the log, so a
 		// report of CPU spikes shows which loop it was.
-		if took := time.Since(began); took >= slowPass {
+		took := time.Since(began)
+		if took >= slowPass {
 			r.logf("supervisor: %s pass took %s", l.Name, took.Round(time.Second))
 		}
 		wait := l.Every
@@ -376,7 +380,10 @@ func (r *Registry) periodic(ctx context.Context, key string, l Loop) {
 			r.Set(key, "stage", l.Label, Retrying, reason)
 		}
 		ended, next := time.Now().UTC(), time.Now().UTC().Add(wait)
-		r.update(key, func(s *Status) { s.EverySeconds, s.LastPass, s.NextPass = int(l.Every.Seconds()), &ended, &next })
+		r.update(key, func(s *Status) {
+			s.EverySeconds, s.LastPass, s.NextPass = int(l.Every.Seconds()), &ended, &next
+			s.LastTookSeconds = int(took.Seconds())
+		})
 		if !sleep(ctx, wait) {
 			return
 		}
