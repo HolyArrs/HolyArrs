@@ -112,9 +112,10 @@ func (s *Service) RelinkCandidates(ctx context.Context, titleID, versionID int64
 	}
 	// Each missing file's path under the old folder.
 	var rest []string
+	pre := v.FolderName + "/"
 	for _, p := range missing {
-		if r, ok := strings.CutPrefix(p, v.FolderName+"/"); ok {
-			rest = append(rest, r)
+		if len(p) > len(pre) && strings.EqualFold(p[:len(pre)], pre) {
+			rest = append(rest, p[len(pre):])
 		}
 	}
 	parent := path.Dir(v.FolderName)
@@ -123,21 +124,31 @@ func (s *Service) RelinkCandidates(ctx context.Context, titleID, versionID int64
 		return out, len(rest), nil
 	}
 	want := nameWords(t.Name)
-	for i, e := range entries {
-		if i >= 5000 {
-			break
-		}
+	seen := 0
+	for _, e := range entries {
 		if !e.IsDir() || strings.HasPrefix(e.Name(), ".") {
 			continue
+		}
+		if seen++; seen > 20000 {
+			break
 		}
 		cand := path.Join(parent, e.Name())
 		if cand == v.FolderName {
 			continue
 		}
 		dir := filepath.Join(lf.Path, filepath.FromSlash(cand))
+		// One missing file must be there before the rest are counted: a big
+		// Library folder costs one look per folder.
+		has := func(r string) bool {
+			fi, err := os.Stat(filepath.Join(dir, filepath.FromSlash(r)))
+			return err == nil && !fi.IsDir()
+		}
 		found := 0
+		if len(rest) > 0 && !has(rest[0]) && (len(rest) < 2 || !has(rest[len(rest)-1])) {
+			continue
+		}
 		for _, r := range rest {
-			if fi, err := os.Stat(filepath.Join(dir, filepath.FromSlash(r))); err == nil && !fi.IsDir() {
+			if has(r) {
 				found++
 			}
 		}
@@ -168,7 +179,8 @@ func (s *Service) RelinkCandidates(ctx context.Context, titleID, versionID int64
 	if len(out) > 10 {
 		out = out[:10]
 	}
-	return out, len(rest), nil
+	n, err := mediafiles.VersionMissingCount(ctx, s.Store.Read(), v.ID)
+	return out, n, err
 }
 
 // nameWords is a name in lower case with only its letters and digits, one

@@ -40,6 +40,13 @@ func VersionMissingPaths(ctx context.Context, q database.Lister, versionID int64
 	return out, rows.Err()
 }
 
+// VersionMissingCount counts a Version's files that are gone from disk.
+func VersionMissingCount(ctx context.Context, q database.Querier, versionID int64) (int, error) {
+	var n int
+	err := q.QueryRowContext(ctx, "SELECT COUNT(*) FROM files WHERE version_id = ? AND state = 'missing'", versionID).Scan(&n)
+	return n, err
+}
+
 // VersionFolderNested says a Version of another title still in the Library
 // has its folder inside folder, or folder lies inside its folder: a
 // Version pointed there would take that title's files.
