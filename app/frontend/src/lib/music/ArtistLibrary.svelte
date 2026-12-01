@@ -7,7 +7,7 @@
 	import Button from '#lib/ui/Button.svelte';
 	import type { TrackView } from './types.ts';
 	import { albumCover, albumStateOf, extraKinds, mainKinds, newAlbumChoices, pressingStatuses, toggle as toggleKind } from './labels.ts';
-	import { ReleaseSheet, DeleteSheet, splitSteps, type RenameStep, RenamePreview } from '#lib/mediafiles/index.ts';
+	import { ReleaseSheet, DeleteSheet, ShowDeleteDialog, splitSteps, type RenameStep, RenamePreview } from '#lib/mediafiles/index.ts';
 	import { HistoryLine as CompactRow, isRoutine, groupDownloads, NoDownloaderNote } from '#lib/downloads/index.ts';
 	import { goto } from '$app/navigation';
 	import { SvelteSet } from 'svelte/reactivity';
@@ -35,6 +35,12 @@
 	let allEvents = $state(false);
 	const open = new SvelteSet<number>();
 	let tracks = $state<Record<number, TrackView[]>>({});
+	let albumDeleter: ReturnType<typeof ShowDeleteDialog> | undefined = $state();
+	async function afterAlbumDelete() {
+		tracks = {};
+		open.clear();
+		await load();
+	}
 
 	async function load() {
 		try {
@@ -301,6 +307,7 @@
 										<button type="button" class="al-ico" title={t('music.getTheMissingTracks')} aria-label={t('music.getTheMissingTracks2', { name: a.name })} disabled={!a.missing || busy === `a${a.id}`} onclick={() => search({ album_id: a.id }, `a${a.id}`, t('music.searchingFor', { name: a.name }))}><Icon name="search" size={15} /></button>
 										<button type="button" class="al-ico" title={t('music.chooseARelease')} aria-label={t('music.chooseAReleaseFor', { name: a.name })} onclick={() => pick({ label: a.name, query: `album_id=${a.id}`, body: { album_id: a.id } })}><Icon name="grid" size={15} /></button>
 										<button type="button" class="al-ico" title={t('music.linkAFolder')} aria-label={t('music.linkAFolderFor', { name: a.name })} data-testid="album-link-folder" onclick={() => (linkAlbum = { id: a.id, name: a.name })}><Icon name="folder" size={15} /></button>
+										<button type="button" class="al-ico" title={t('library.album.deleteAlbum')} aria-label={t('mediafiles.showDelete.deleteLabel', { what: a.name })} data-testid="album-delete" onclick={() => albumDeleter?.open({ albumId: a.id, label: a.name })}><Icon name="trash" size={15} /></button>
 									</span>
 								{/if}
 							</div>
@@ -394,6 +401,7 @@
 			</div>
 		</Sheet>
 		<DeleteSheet bind:open={deleteOpen} {titleId} name={ti.name} kind="artist" ondone={() => ondeleted?.()} />
+		<ShowDeleteDialog bind:this={albumDeleter} {titleId} name={ti.name} kind="artist" ondone={afterAlbumDelete} />
 		<Sheet bind:open={renameOpen} title={t('music.renameFiles')} description={ti.name} size="md">
 			{#if renameOpen}<RenamePreview {titleId} onDone={() => { renameOpen = false; void load(); }} />{/if}
 		</Sheet>
