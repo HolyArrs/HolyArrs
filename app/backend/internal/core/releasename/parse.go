@@ -111,6 +111,10 @@ var moreLangWords = map[string]string{
 	"estonian": "et", "serbian": "sr", "croatian": "hr", "slovenian": "sl", "indonesian": "id", "malay": "ms",
 	"albanian": "sq", "afrikaans": "af", "marathi": "mr", "tagalog": "tl", "filipino": "tl", "macedonian": "mk",
 	"bosnian": "bs", "punjabi": "pa", "gujarati": "gu",
+	// The rest of Radarr's list, with its scene words.
+	"romansh": "rm", "romansch": "rm", "rumantsch": "rm", "mongolian": "mn", "khalkha": "mn",
+	"geo": "ka", "kat": "ka", "catalán": "ca", "català": "ca",
+	"jap": "ja", "tel": "te",
 }
 
 // upperLangCodes count only when written in upper case ("CZ", not "cz"), so

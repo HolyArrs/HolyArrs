@@ -175,3 +175,32 @@ func TestBranchMigrationNumbersUpgrade(t *testing.T) {
 		})
 	}
 }
+
+func TestBranchRemovedAlbumsNumberUpgrade(t *testing.T) {
+	dir := t.TempDir()
+	s, err := Open(dir, Options{MainMigrations: mainUpTo(t, 169, nil)})
+	if err != nil {
+		t.Fatal(err)
+	}
+	// What a deployed branch build left: its column change recorded as 170
+	// (the 169 open already added the column through the branch suffix).
+	if err := s.Write(context.Background(), func(tx *sql.Tx) error {
+		_, err := tx.Exec("INSERT INTO schema_migrations(version,name,applied_at) VALUES(170,'0170_removed_albums.sql','t')")
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	s.Close()
+	s, err = Open(dir, Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer s.Close()
+	var name, parts string
+	if err := s.Read().QueryRow("SELECT name FROM schema_migrations WHERE version=170").Scan(&name); err != nil || name != "0170_close_removed_downloader_downloads.sql" {
+		t.Fatalf("migration 170: %q %v", name, err)
+	}
+	if err := s.Read().QueryRow("SELECT sql FROM sqlite_master WHERE name='parts'").Scan(&parts); err != nil || strings.Count(parts, "user_removed") != 1 {
+		t.Fatalf("parts.user_removed: %q %v", parts, err)
+	}
+}

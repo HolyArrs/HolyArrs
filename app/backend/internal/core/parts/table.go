@@ -575,6 +575,7 @@ var routeOwners = map[string]Owner{
 	"POST /api/v1/needs-decision/{id}/decide":     Media,
 	"GET /api/v1/rename":                          Media,
 	"POST /api/v1/rename":                         Media,
+	"POST /api/v1/rename/preview":                 Media,
 	"GET /api/v1/settings/naming":                 Media,
 	"PUT /api/v1/settings/naming":                 Media,
 	"POST /api/v1/settings/naming/example":        Media,

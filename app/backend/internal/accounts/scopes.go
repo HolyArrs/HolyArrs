@@ -377,6 +377,7 @@ var RoutePerms = map[string]webserver.Perm{
 	"POST /api/v1/titles/{id}/rescan":             webserver.PermManageLibrary,
 	"GET /api/v1/rename":                          webserver.PermManageLibrary,
 	"POST /api/v1/rename":                         webserver.PermManageLibrary,
+	"POST /api/v1/rename/preview":                 webserver.PermManageLibrary,
 	"GET /api/v1/jobs/{id}":                       webserver.PermManageLibrary,
 	"GET /api/v1/jobs/active":                     webserver.PermManageLibrary,
 	"GET /api/v1/settings/naming":                 webserver.PermManageLibrary,
