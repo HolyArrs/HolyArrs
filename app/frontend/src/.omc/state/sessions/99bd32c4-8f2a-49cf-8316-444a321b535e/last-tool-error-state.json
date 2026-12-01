@@ -1,7 +1,0 @@
-{
-  "tool_name": "Bash",
-  "tool_input_preview": "{\"command\":\"cd /c/HolyForge/coderluii/cl/holyarrs/app/worktrees/983-per-user-folder/app/frontend/src\\ncat > lib/requests/PersonFolders.svelte <<'EOF'\\n<script lang=\\\"ts\\\">\\n\\t// The Library folders on...",
-  "error": "Exit code 1\n807 routes/settings/users/+page.svelte\nperson_folders.go:22:4: expected declaration, found ON\nperson_folders.go:22:124: raw string literal not terminated\nstore_settings.go:21:24: raw string literal not terminated\n# github.com/HolyArrs/holyarrs/app/backend/internal/requests\n.\\person_folders.go:22:4: syntax error: non-declaration statement outside function body\n.\\person_folders.go:22:124: string not terminated\n.\\store_settings.go:21:24: string not terminated",
-  "timestamp": "2026-12-01T09:44:54.484Z",
-  "retry_count": 1
-}
