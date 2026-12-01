@@ -2489,5 +2489,7 @@
 	"server.accounts.pick-home-explore-popular-or-library": "முகப்பு, ஆராய், பிரபலம் அல்லது நூலகத்தைத் தேர்ந்தெடுக்கவும்",
 	"server.importer.the-downloaded-file-is-a-link": "பதிவிறக்கிய கோப்பு இல்லாத ஒரு கோப்புக்கான இணைப்பு; அது சுட்டும் டிரைவ் HolyArrs-இல் மவுண்ட் செய்யப்பட்டுள்ளதா எனப் பார்த்து, மீண்டும் இறக்குமதி செய்யவும்",
 	"server.library.a-library-file-was-saved-to": "ஒரு நூலகக் கோப்பு சாதனத்தில் சேமிக்கப்பட்டது",
-	"server.library.library-folder-of-files-are-gone-2": "நூலகக் கோப்புறை {label}: {known} கோப்புகளில் {gone} ஒரே நேரத்தில் போய்விட்டன; ஒரு இயக்கி அல்லது பகிர்வு இணைக்கப்படவில்லையா? எந்தக் கோப்பும் காணவில்லை எனக் குறிக்கப்படவில்லை"
+	"server.library.library-folder-of-files-are-gone-2": "நூலகக் கோப்புறை {label}: {known} கோப்புகளில் {gone} ஒரே நேரத்தில் போய்விட்டன; ஒரு இயக்கி அல்லது பகிர்வு இணைக்கப்படவில்லையா? எந்தக் கோப்பும் காணவில்லை எனக் குறிக்கப்படவில்லை",
+	"server.health.only-the-owner-may-change-the-2": "உரிமையாளர் மட்டுமே பதிவு நிலையை மாற்ற முடியும்",
+	"server.library.emptied-from-in-the-holding-folder-2": "{folder} இன் ஒதுக்கீட்டுக் கோப்புறையில் {day} இலிருந்து {k} காலி செய்யப்பட்டது"
 }

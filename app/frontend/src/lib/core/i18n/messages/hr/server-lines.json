@@ -2489,5 +2489,7 @@
 	"server.accounts.pick-home-explore-popular-or-library": "odaberite početnu, istraživanje, popularno ili biblioteku",
 	"server.importer.the-downloaded-file-is-a-link": "preuzeta datoteka je veza na datoteku koje nema; provjerite je li disk na koji upućuje montiran u HolyArrs i uvezite ponovno",
 	"server.library.a-library-file-was-saved-to": "Datoteka iz biblioteke spremljena je na uređaj",
-	"server.library.library-folder-of-files-are-gone-2": "Mapa biblioteke {label}: odjednom je nestalo datoteka {gone} od {known}; nije li disk ili dijeljeni resurs nepovezan? Nijedna datoteka nije označena kao nestala"
+	"server.library.library-folder-of-files-are-gone-2": "Mapa biblioteke {label}: odjednom je nestalo datoteka {gone} od {known}; nije li disk ili dijeljeni resurs nepovezan? Nijedna datoteka nije označena kao nestala",
+	"server.health.only-the-owner-may-change-the-2": "samo vlasnik može promijeniti razinu zapisnika",
+	"server.library.emptied-from-in-the-holding-folder-2": "Ispražnjeno: {k} iz {day} u mapi za zadržavanje ({folder})"
 }

@@ -2489,5 +2489,7 @@
 	"server.accounts.pick-home-explore-popular-or-library": "välj hem, utforska, populärt eller bibliotek",
 	"server.importer.the-downloaded-file-is-a-link": "den nedladdade filen är en länk till en fil som inte finns; kontrollera att enheten den pekar på är monterad i HolyArrs och importera igen",
 	"server.library.a-library-file-was-saved-to": "En biblioteksfil sparades på en enhet",
-	"server.library.library-folder-of-files-are-gone-2": "Biblioteksmappen {label}: {gone} av {known} filer är borta på en gång; är en disk eller delning inte monterad? Ingen fil markerades som saknad"
+	"server.library.library-folder-of-files-are-gone-2": "Biblioteksmappen {label}: {gone} av {known} filer är borta på en gång; är en disk eller delning inte monterad? Ingen fil markerades som saknad",
+	"server.health.only-the-owner-may-change-the-2": "bara ägaren får ändra loggnivån",
+	"server.library.emptied-from-in-the-holding-folder-2": "Tömde {k} från {day} i väntemappen för {folder}"
 }

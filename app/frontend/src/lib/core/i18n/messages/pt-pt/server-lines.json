@@ -2489,5 +2489,7 @@
 	"server.accounts.pick-home-explore-popular-or-library": "escolha início, explorar, popular ou biblioteca",
 	"server.importer.the-downloaded-file-is-a-link": "o ficheiro transferido é uma ligação para um ficheiro que não existe; verifique se a unidade para a qual aponta está montada no HolyArrs e importe de novo",
 	"server.library.a-library-file-was-saved-to": "Um ficheiro da Biblioteca foi guardado num dispositivo",
-	"server.library.library-folder-of-files-are-gone-2": "Pasta da Biblioteca {label}: {gone} de {known} ficheiros desapareceram de uma vez; um disco ou partilhamento não está montado? Nenhum ficheiro foi marcado como em falta"
+	"server.library.library-folder-of-files-are-gone-2": "Pasta da Biblioteca {label}: {gone} de {known} ficheiros desapareceram de uma vez; um disco ou partilhamento não está montado? Nenhum ficheiro foi marcado como em falta",
+	"server.health.only-the-owner-may-change-the-2": "só o proprietário pode alterar o nível do registo",
+	"server.library.emptied-from-in-the-holding-folder-2": "{k} esvaziado(s) de {day} na pasta de retenção de {folder}"
 }

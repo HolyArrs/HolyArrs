@@ -2489,5 +2489,7 @@
 	"server.accounts.pick-home-explore-popular-or-library": "בחרו בית, גילוי, פופולרי או ספרייה",
 	"server.importer.the-downloaded-file-is-a-link": "הקובץ שהורד הוא קישור לקובץ שלא קיים; בדקו שהכונן שאליו הוא מצביע מחובר ב-HolyArrs, ואז ייבאו שוב",
 	"server.library.a-library-file-was-saved-to": "קובץ מהספרייה נשמר במכשיר",
-	"server.library.library-folder-of-files-are-gone-2": "תיקיית הספרייה {label}: {gone} מתוך {known} קבצים נעלמו בבת אחת; האם כונן או שיתוף לא מחובר? אף קובץ לא סומן כחסר"
+	"server.library.library-folder-of-files-are-gone-2": "תיקיית הספרייה {label}: {gone} מתוך {known} קבצים נעלמו בבת אחת; האם כונן או שיתוף לא מחובר? אף קובץ לא סומן כחסר",
+	"server.health.only-the-owner-may-change-the-2": "רק הבעלים יכול לשנות את רמת היומן",
+	"server.library.emptied-from-in-the-holding-folder-2": "{k} רוקנו מ־{day} בתיקיית ההמתנה של {folder}"
 }

@@ -2489,5 +2489,7 @@
 	"server.accounts.pick-home-explore-popular-or-library": "válaszd a kezdőlapot, a felfedezést, a népszerűt vagy a médiatárat",
 	"server.importer.the-downloaded-file-is-a-link": "a letöltött fájl egy nem létező fájlra mutató hivatkozás; ellenőrizd, hogy a meghajtó, amelyre mutat, csatolva van-e a HolyArrsban, majd importálj újra",
 	"server.library.a-library-file-was-saved-to": "Egy médiatár-fájl mentve lett egy eszközre",
-	"server.library.library-folder-of-files-are-gone-2": "A(z) {label} Médiatár-mappa: {known} fájlból {gone} egyszerre eltűnt; nincs csatolva egy meghajtó vagy megosztás? Egyetlen fájl sem lett hiányzónak jelölve"
+	"server.library.library-folder-of-files-are-gone-2": "A(z) {label} Médiatár-mappa: {known} fájlból {gone} egyszerre eltűnt; nincs csatolva egy meghajtó vagy megosztás? Egyetlen fájl sem lett hiányzónak jelölve",
+	"server.health.only-the-owner-may-change-the-2": "csak a tulajdonos módosíthatja a naplószintet",
+	"server.library.emptied-from-in-the-holding-folder-2": "{k} kiürítve a(z) {day} mappából a(z) {folder} megőrzési mappájában"
 }

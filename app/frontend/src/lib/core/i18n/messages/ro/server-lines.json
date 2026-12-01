@@ -2489,5 +2489,7 @@
 	"server.accounts.pick-home-explore-popular-or-library": "alege acasă, explorează, populare sau biblioteca",
 	"server.importer.the-downloaded-file-is-a-link": "fișierul descărcat este un link către un fișier care nu există; verifică dacă unitatea spre care indică este montată în HolyArrs, apoi importă din nou",
 	"server.library.a-library-file-was-saved-to": "Un fișier din Bibliotecă a fost salvat pe un dispozitiv",
-	"server.library.library-folder-of-files-are-gone-2": "Dosarul Bibliotecii {label}: {gone} din {known} fișiere au dispărut dintr-odată; nu e montat un disc sau o partajare? Niciun fișier nu a fost marcat ca lipsă"
+	"server.library.library-folder-of-files-are-gone-2": "Dosarul Bibliotecii {label}: {gone} din {known} fișiere au dispărut dintr-odată; nu e montat un disc sau o partajare? Niciun fișier nu a fost marcat ca lipsă",
+	"server.health.only-the-owner-may-change-the-2": "doar proprietarul poate schimba nivelul jurnalului",
+	"server.library.emptied-from-in-the-holding-folder-2": "{k} golite din {day} în dosarul de păstrare al {folder}"
 }

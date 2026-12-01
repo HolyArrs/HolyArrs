@@ -2489,5 +2489,7 @@
 	"server.accounts.pick-home-explore-popular-or-library": "изаберите почетну, истраживање, популарно или библиотеку",
 	"server.importer.the-downloaded-file-is-a-link": "преузета датотека је веза до датотеке која не постоји; проверите да ли је диск на који показује монтиран у HolyArrs и увезите поново",
 	"server.library.a-library-file-was-saved-to": "Датотека из библиотеке сачувана је на уређају",
-	"server.library.library-folder-of-files-are-gone-2": "Фасцикла библиотеке {label}: {gone} од {known} датотека је нестало одједном; да ли диск или дељење није монтирано? Ниједна датотека није означена као недостајућа"
+	"server.library.library-folder-of-files-are-gone-2": "Фасцикла библиотеке {label}: {gone} од {known} датотека је нестало одједном; да ли диск или дељење није монтирано? Ниједна датотека није означена као недостајућа",
+	"server.health.only-the-owner-may-change-the-2": "само власник може да промени ниво дневника",
+	"server.library.emptied-from-in-the-holding-folder-2": "Испражњено {k} из {day} у фасцикли за задржавање у {folder}"
 }

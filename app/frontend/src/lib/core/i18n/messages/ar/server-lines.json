@@ -2489,5 +2489,7 @@
 	"server.accounts.pick-home-explore-popular-or-library": "اختر الرئيسية أو استكشف أو الشائع أو المكتبة",
 	"server.importer.the-downloaded-file-is-a-link": "الملف الذي تم تنزيله رابط إلى ملف غير موجود؛ تأكد من أن القرص الذي يشير إليه مثبّت في HolyArrs، ثم استورد مرة أخرى",
 	"server.library.a-library-file-was-saved-to": "تم حفظ ملف من المكتبة على جهاز",
-	"server.library.library-folder-of-files-are-gone-2": "مجلد المكتبة {label}: اختفى {gone} من {known} ملفات دفعة واحدة؛ هل قرص أو مشاركة غير مركّبة؟ لم يُعلَّم أي ملف بأنه ناقص"
+	"server.library.library-folder-of-files-are-gone-2": "مجلد المكتبة {label}: اختفى {gone} من {known} ملفات دفعة واحدة؛ هل قرص أو مشاركة غير مركّبة؟ لم يُعلَّم أي ملف بأنه ناقص",
+	"server.health.only-the-owner-may-change-the-2": "المالك وحده يمكنه تغيير مستوى السجل",
+	"server.library.emptied-from-in-the-holding-folder-2": "أُفرغ {k} من {day} في مجلد الاحتفاظ لـ {folder}"
 }

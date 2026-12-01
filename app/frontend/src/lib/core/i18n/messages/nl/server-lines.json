@@ -2489,5 +2489,7 @@
 	"server.accounts.pick-home-explore-popular-or-library": "kies start, ontdekken, populair of bibliotheek",
 	"server.importer.the-downloaded-file-is-a-link": "het gedownloade bestand is een link naar een bestand dat er niet is; controleer of de schijf waarnaar het wijst in HolyArrs is gekoppeld en importeer opnieuw",
 	"server.library.a-library-file-was-saved-to": "Een bibliotheekbestand is op een apparaat opgeslagen",
-	"server.library.library-folder-of-files-are-gone-2": "Bibliotheekmap {label}: {gone} van {known} bestanden zijn ineens weg; is een schijf of share niet gemount? Er is geen bestand als ontbrekend gemarkeerd"
+	"server.library.library-folder-of-files-are-gone-2": "Bibliotheekmap {label}: {gone} van {known} bestanden zijn ineens weg; is een schijf of share niet gemount? Er is geen bestand als ontbrekend gemarkeerd",
+	"server.health.only-the-owner-may-change-the-2": "alleen de eigenaar mag het logniveau wijzigen",
+	"server.library.emptied-from-in-the-holding-folder-2": "{k} geleegd uit {day} in de map voor vastgehouden bestanden van {folder}"
 }

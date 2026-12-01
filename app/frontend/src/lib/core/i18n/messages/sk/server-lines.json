@@ -2489,5 +2489,7 @@
 	"server.accounts.pick-home-explore-popular-or-library": "vyberte domov, objavovať, obľúbené alebo knižnicu",
 	"server.importer.the-downloaded-file-is-a-link": "stiahnutý súbor je odkaz na súbor, ktorý neexistuje; skontrolujte, či je disk, na ktorý odkazuje, pripojený v HolyArrs, a importujte znova",
 	"server.library.a-library-file-was-saved-to": "Súbor z Knižnice bol uložený do zariadenia",
-	"server.library.library-folder-of-files-are-gone-2": "Priečinok Knižnice {label}: {gone} z {known} súborov zmizlo naraz; nie je odpojený disk alebo zdieľanie? Žiadny súbor sa neoznačil ako chýbajúci"
+	"server.library.library-folder-of-files-are-gone-2": "Priečinok Knižnice {label}: {gone} z {known} súborov zmizlo naraz; nie je odpojený disk alebo zdieľanie? Žiadny súbor sa neoznačil ako chýbajúci",
+	"server.health.only-the-owner-may-change-the-2": "úroveň logu môže zmeniť iba vlastník",
+	"server.library.emptied-from-in-the-holding-folder-2": "Vyprázdnené: {k} z {day} v priečinku na uchovanie ({folder})"
 }
