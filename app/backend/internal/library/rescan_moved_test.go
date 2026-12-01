@@ -75,7 +75,7 @@ func TestRescanMovedInTitleFolderMarksMissingFirstPass(t *testing.T) {
 	}
 }
 
-// #705: a rescan from one title's page weighs "most files gone" against the
+// A rescan from one title's page weighs "most files gone" against the
 // whole Library folder. Taking one title's files off the disk by hand is a
 // delete, so they show as missing at once; the same loss across the whole
 // folder still trips the dropped-mount guard.

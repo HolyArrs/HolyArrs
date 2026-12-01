@@ -28,7 +28,6 @@
 	import { EpisodeOrder } from './episode-order.svelte.ts';
 	import { belowGoodEnough, pointsOf, shownEpisodes } from './episode-points.ts';
 	import { deriveSeasonPick, type SeasonPick } from './season-pick.ts';
-
 	let { own, folders, rules }: { own: OwnedTitle; folders: LibraryFolder[]; rules: PickRulesView[] } = $props();
 	const manage = $derived(own.manage);
 	const owned = $derived(own.owned);

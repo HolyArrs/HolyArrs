@@ -36,7 +36,7 @@ describe('motion', () => {
 		expect(canViewTransition({}, false)).toBe(false);
 		expect(canViewTransition({ startViewTransition: () => undefined }, true)).toBe(false);
 		expect(canViewTransition({ startViewTransition: () => undefined }, false)).toBe(true);
-		// #818: Firefox changes pages without the fade.
+		// Firefox changes pages without the fade.
 		expect(canViewTransition({ startViewTransition: () => undefined }, false, true)).toBe(false);
 		expect(canViewTransition({ startViewTransition: () => undefined }, false, false)).toBe(true);
 	});

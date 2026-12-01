@@ -35,7 +35,6 @@
 	import { autoplayHere, loadUISettings, trailerSources, type TrailerSource } from '#lib/core/trailer/autoplay.svelte.ts';
 	import { HERO_DELAY } from '#lib/core/trailer/trailer.ts';
 	import { fromHandoff, openTheater } from '#lib/core/trailer/theater.svelte.ts';
-
 	const id = page.params.id ?? '';
 	const SORT_KEY = 'holyarrs.people.sort';
 	const savedSort = peopleSort;

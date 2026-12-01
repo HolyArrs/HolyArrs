@@ -1032,6 +1032,7 @@ last_skip
 last_success
 last_sync
 last_synced_at
+last_took_s
 last_tried_at
 last_updated
 last_used_at
