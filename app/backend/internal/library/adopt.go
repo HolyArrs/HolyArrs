@@ -568,6 +568,8 @@ type AdoptResult struct {
 	TitleID int64  `json:"title_id,omitempty"`
 	File    string `json:"file,omitempty"`
 	Error   string `json:"error,omitempty"`
+	// Waitable: the metadata server kept the folder out; a later try can bring it in.
+	Waitable bool `json:"-"`
 	// A show folder: the episodes its files filled and the files left alone.
 	Episodes int      `json:"episodes,omitempty"`
 	Unknown  []string `json:"unknown,omitempty"`
@@ -594,6 +596,7 @@ func (s *Service) Adopt(ctx context.Context, folderID int64, choices []AdoptChoi
 	for i, err := range errs {
 		if err != nil {
 			s.adoptFailed(ctx, lf, &out[i], err)
+			out[i].Waitable = out[i].TitleID == 0 && adoptWaitable(err)
 		}
 	}
 	return out, nil
