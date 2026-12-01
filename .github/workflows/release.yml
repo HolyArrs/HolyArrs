@@ -62,6 +62,10 @@ jobs:
           file="$(tr -d '[:space:]' < VERSION)"
           [ "$file" = "$VERSION" ] || { echo "::error::VERSION says $file, not $VERSION."; exit 1; }
 
+      # Packs for this version must be in the signed list before the image ships (issue 1125).
+      - name: Check the language packs are published
+        run: python3 deploy/check_pack_list.py "$VERSION"
+
       - name: Set up QEMU
         uses: docker/setup-qemu-action@c7c53464625b32c7a7e944ae62b3e17d2b600130 # v3.7.0
 

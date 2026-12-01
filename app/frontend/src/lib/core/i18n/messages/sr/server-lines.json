@@ -2478,10 +2478,12 @@
 	"server.library.emptied-from-in-the-holding-folder": "Испражњено {removed} из {name} у фасцикли за задржавање у {label}",
 	"server.plugins.couldn-t-reach-the-plugin-site": "Сајт са додацима није доступан",
 	"server.library.files-of-linked-to-the-album": "{name}: датотеке из {folder} ручно повезане са албумом: {linked}",
+	"server.accounts.this-issuer-is-on-your-local": "овај издавалац је на вашој локалној мрежи; поставите HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true да бисте га дозволили",
 	"server.accounts.did-not-make-your-account-try": "{name} није направио твој налог; покушај поново за тренутак или питај онога ко је послао везу",
 	"server.accounts.that-name-is-taken-on-pick": "то име је заузето на {name}; изабери друго",
 	"server.accounts.the-media-server-this-invite-makes": "медијски сервер на коме ова позивница прави налог више није повезан; питај онога ко је послао везу",
 	"server.accounts.pick-home-explore-popular-or-library": "изаберите почетну, истраживање, популарно или библиотеку",
 	"server.importer.the-downloaded-file-is-a-link": "преузета датотека је веза до датотеке која не постоји; проверите да ли је диск на који показује монтиран у HolyArrs и увезите поново",
-	"server.library.a-library-file-was-saved-to": "Датотека из библиотеке сачувана је на уређају"
+	"server.library.a-library-file-was-saved-to": "Датотека из библиотеке сачувана је на уређају",
+	"server.library.library-folder-of-files-are-gone-2": "Фасцикла библиотеке {label}: {gone} од {known} датотека је нестало одједном; да ли диск или дељење није монтирано? Ниједна датотека није означена као недостајућа"
 }

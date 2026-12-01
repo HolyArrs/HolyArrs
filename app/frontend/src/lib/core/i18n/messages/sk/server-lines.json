@@ -2478,10 +2478,12 @@
 	"server.library.emptied-from-in-the-holding-folder": "Vyprázdnené: {removed} z {name} v priečinku na uchovanie ({label})",
 	"server.plugins.couldn-t-reach-the-plugin-site": "Stránka s pluginmi nie je dostupná",
 	"server.library.files-of-linked-to-the-album": "{name}: súbory z {folder} ručne prepojené s albumom: {linked}",
+	"server.accounts.this-issuer-is-on-your-local": "tento vydavateľ je vo vašej miestnej sieti; povolíte ho nastavením HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true",
 	"server.accounts.did-not-make-your-account-try": "{name} nevytvoril tvoj účet; skús to o chvíľu znova alebo sa spýtaj toho, kto poslal odkaz",
 	"server.accounts.that-name-is-taken-on-pick": "to meno je na {name} obsadené; vyber iné",
 	"server.accounts.the-media-server-this-invite-makes": "mediálny server, na ktorom táto pozvánka vytvára účet, už nie je pripojený; spýtaj sa toho, kto poslal odkaz",
 	"server.accounts.pick-home-explore-popular-or-library": "vyberte domov, objavovať, obľúbené alebo knižnicu",
 	"server.importer.the-downloaded-file-is-a-link": "stiahnutý súbor je odkaz na súbor, ktorý neexistuje; skontrolujte, či je disk, na ktorý odkazuje, pripojený v HolyArrs, a importujte znova",
-	"server.library.a-library-file-was-saved-to": "Súbor z Knižnice bol uložený do zariadenia"
+	"server.library.a-library-file-was-saved-to": "Súbor z Knižnice bol uložený do zariadenia",
+	"server.library.library-folder-of-files-are-gone-2": "Priečinok Knižnice {label}: {gone} z {known} súborov zmizlo naraz; nie je odpojený disk alebo zdieľanie? Žiadny súbor sa neoznačil ako chýbajúci"
 }

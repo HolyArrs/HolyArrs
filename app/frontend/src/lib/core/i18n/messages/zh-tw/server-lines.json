@@ -2478,10 +2478,12 @@
 	"server.library.emptied-from-in-the-holding-folder": "已從 {label} 的暫存資料夾中的 {name} 清空 {removed}",
 	"server.plugins.couldn-t-reach-the-plugin-site": "無法連線到外掛網站",
 	"server.library.files-of-linked-to-the-album": "{name}：已手動將 {folder} 中的 {linked} 個檔案連結到專輯",
+	"server.accounts.this-issuer-is-on-your-local": "此簽發者位於你的區域網路；設定 HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true 以允許它",
 	"server.accounts.did-not-make-your-account-try": "{name} 未能建立你的帳號；請稍後再試，或詢問傳送連結的人",
 	"server.accounts.that-name-is-taken-on-pick": "此名稱在 {name} 上已被使用；請換一個",
 	"server.accounts.the-media-server-this-invite-makes": "此邀請用於建立帳號的媒體伺服器已不再連線；請詢問傳送連結的人",
 	"server.accounts.pick-home-explore-popular-or-library": "選擇首頁、探索、熱門或媒體庫",
 	"server.importer.the-downloaded-file-is-a-link": "下載的檔案是指向不存在檔案的連結；請檢查它指向的磁碟是否已掛載到 HolyArrs，然後重新匯入",
-	"server.library.a-library-file-was-saved-to": "媒體庫檔案已儲存到裝置"
+	"server.library.a-library-file-was-saved-to": "媒體庫檔案已儲存到裝置",
+	"server.library.library-folder-of-files-are-gone-2": "媒體庫資料夾 {label}：{known} 個檔案中有 {gone} 個同時消失了；是不是有驅動器或共享目錄沒有掛載？沒有檔案被標記為缺少"
 }

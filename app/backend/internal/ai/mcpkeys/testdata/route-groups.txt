@@ -578,6 +578,7 @@ POST /api/v1/releases/name-check control
 POST /api/v1/releases/{id}/choose control
 POST /api/v1/releases/{id}/turn-down control
 POST /api/v1/rename control
+POST /api/v1/rename/preview control
 POST /api/v1/reports add
 POST /api/v1/reports/{id}/fix add
 POST /api/v1/reports/{id}/reopen add

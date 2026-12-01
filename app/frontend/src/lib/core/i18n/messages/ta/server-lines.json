@@ -2478,10 +2478,12 @@
 	"server.library.emptied-from-in-the-holding-folder": "{label} இன் ஒதுக்கீட்டுக் கோப்புறையில் {name} இலிருந்து {removed} காலி செய்யப்பட்டது",
 	"server.plugins.couldn-t-reach-the-plugin-site": "செருகுநிரல் தளத்தை அடைய முடியவில்லை",
 	"server.library.files-of-linked-to-the-album": "{name}: {folder} இன் {linked} கோப்புகள் கையால் ஆல்பத்துடன் இணைக்கப்பட்டன",
+	"server.accounts.this-issuer-is-on-your-local": "இந்த வழங்குநர் உங்கள் உள்ளூர் நெட்வொர்க்கில் உள்ளது; அனுமதிக்க HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true அமைக்கவும்",
 	"server.accounts.did-not-make-your-account-try": "{name} உங்கள் கணக்கை உருவாக்கவில்லை; சிறிது நேரத்தில் மீண்டும் முயலவும் அல்லது இணைப்பை அனுப்பியவரிடம் கேட்கவும்",
 	"server.accounts.that-name-is-taken-on-pick": "இந்தப் பெயர் {name} இல் ஏற்கனவே உள்ளது; வேறு ஒன்றைத் தேர்வு செய்யவும்",
 	"server.accounts.the-media-server-this-invite-makes": "இந்த அழைப்பு கணக்கை உருவாக்கும் மீடியா சர்வர் இனி இணைக்கப்படவில்லை; இணைப்பை அனுப்பியவரிடம் கேட்கவும்",
 	"server.accounts.pick-home-explore-popular-or-library": "முகப்பு, ஆராய், பிரபலம் அல்லது நூலகத்தைத் தேர்ந்தெடுக்கவும்",
 	"server.importer.the-downloaded-file-is-a-link": "பதிவிறக்கிய கோப்பு இல்லாத ஒரு கோப்புக்கான இணைப்பு; அது சுட்டும் டிரைவ் HolyArrs-இல் மவுண்ட் செய்யப்பட்டுள்ளதா எனப் பார்த்து, மீண்டும் இறக்குமதி செய்யவும்",
-	"server.library.a-library-file-was-saved-to": "ஒரு நூலகக் கோப்பு சாதனத்தில் சேமிக்கப்பட்டது"
+	"server.library.a-library-file-was-saved-to": "ஒரு நூலகக் கோப்பு சாதனத்தில் சேமிக்கப்பட்டது",
+	"server.library.library-folder-of-files-are-gone-2": "நூலகக் கோப்புறை {label}: {known} கோப்புகளில் {gone} ஒரே நேரத்தில் போய்விட்டன; ஒரு இயக்கி அல்லது பகிர்வு இணைக்கப்படவில்லையா? எந்தக் கோப்பும் காணவில்லை எனக் குறிக்கப்படவில்லை"
 }

@@ -2478,10 +2478,12 @@
 	"server.library.emptied-from-in-the-holding-folder": "{removed} aus {name} im Ordner für Zurückgehaltenes von {label} geleert",
 	"server.plugins.couldn-t-reach-the-plugin-site": "Plugin-Seite nicht erreichbar",
 	"server.library.files-of-linked-to-the-album": "{name}: {linked} Dateien aus {folder} von Hand mit dem Album verknüpft",
+	"server.accounts.this-issuer-is-on-your-local": "dieser Aussteller liegt in deinem lokalen Netzwerk; setze HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true, um ihn zu erlauben",
 	"server.accounts.did-not-make-your-account-try": "{name} hat dein Konto nicht angelegt; versuche es gleich noch einmal oder frag, wer dir den Link geschickt hat",
 	"server.accounts.that-name-is-taken-on-pick": "dieser Name ist auf {name} vergeben; wähle einen anderen",
 	"server.accounts.the-media-server-this-invite-makes": "der Medienserver, auf dem diese Einladung ein Konto anlegt, ist nicht mehr verbunden; frag, wer dir den Link geschickt hat",
 	"server.accounts.pick-home-explore-popular-or-library": "wähle Start, Entdecken, Beliebt oder Bibliothek",
 	"server.importer.the-downloaded-file-is-a-link": "die heruntergeladene Datei ist ein Link auf eine Datei, die nicht existiert; prüfe, ob das Laufwerk, auf das er zeigt, in HolyArrs eingebunden ist, und importiere dann erneut",
-	"server.library.a-library-file-was-saved-to": "Eine Bibliotheksdatei wurde auf einem Gerät gespeichert"
+	"server.library.a-library-file-was-saved-to": "Eine Bibliotheksdatei wurde auf einem Gerät gespeichert",
+	"server.library.library-folder-of-files-are-gone-2": "Bibliotheksordner {label}: {gone} von {known} Dateien sind auf einmal weg; ist ein Laufwerk oder eine Freigabe nicht eingebunden? Keine Datei wurde als fehlend markiert"
 }

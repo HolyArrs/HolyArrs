@@ -3,8 +3,29 @@
 All notable changes to HolyArrs are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+
+## [1.3.15] - 2026-12-01
 ### Added
+- Rename the movies you tick from one dialog. ([#1132](https://github.com/HolyArrs/HolyArrs/issues/1132))
+- A Reduce motion switch turns animations down. ([#727](https://github.com/HolyArrs/HolyArrs/issues/727))
+- Language packs from older versions still translate. ([#1125](https://github.com/HolyArrs/HolyArrs/issues/1125))
+- Allow a title on the Never-add list again from its page. ([#791](https://github.com/HolyArrs/HolyArrs/issues/791))
+- Settings: the trailer autoplay hint names every place trailers play. ([#778](https://github.com/HolyArrs/HolyArrs/issues/778))
+- Plugins stop with a warning; the log says when limits are off. ([#1072](https://github.com/HolyArrs/HolyArrs/issues/1072))
+- The Unraid template starts with one shared /data folder. ([#776](https://github.com/HolyArrs/HolyArrs/issues/776))
+- Followed shows not yet in the Library show on the Calendar. ([#1106](https://github.com/HolyArrs/HolyArrs/issues/1106))
+- Check releases works on shows too. ([#934](https://github.com/HolyArrs/HolyArrs/issues/934))
 - Plugins has a Refresh button that checks for new plugins right away.
+### Fixed
+- Moving a title moves its whole folder, rescan-found files too. ([#1079](https://github.com/HolyArrs/HolyArrs/issues/1079))
+- Rescanning one title marks its deleted files missing. ([#705](https://github.com/HolyArrs/HolyArrs/issues/705))
+- Single sign-on says why the provider could not be reached. ([#1047](https://github.com/HolyArrs/HolyArrs/issues/1047))
+- Hands-off mode no longer asks for a Library folder. ([#710](https://github.com/HolyArrs/HolyArrs/issues/710))
+- Choosing an episode order rescans the show's folder. ([#1082](https://github.com/HolyArrs/HolyArrs/issues/1082))
+- Movie folder patterns refuse words only a file can fill. ([#1077](https://github.com/HolyArrs/HolyArrs/issues/1077))
+- Pages change without the fade in Firefox. ([#818](https://github.com/HolyArrs/HolyArrs/issues/818))
+### Docs
+- Keep a 3D copy of a movie as a second Version. ([#751](https://github.com/HolyArrs/HolyArrs/issues/751))
 
 ## [1.3.14] - 2026-12-01
 ### Added

@@ -2478,10 +2478,12 @@
 	"server.library.emptied-from-in-the-holding-folder": "{removed} dikosongkan dari {name} di folder penampungan {label}",
 	"server.plugins.couldn-t-reach-the-plugin-site": "Tidak dapat menjangkau situs plugin",
 	"server.library.files-of-linked-to-the-album": "{name}: {linked} file dari {folder} ditautkan ke album secara manual",
+	"server.accounts.this-issuer-is-on-your-local": "penerbit ini ada di jaringan lokal Anda; setel HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true untuk mengizinkannya",
 	"server.accounts.did-not-make-your-account-try": "{name} tidak membuat akun Anda; coba lagi sebentar lagi atau tanyakan kepada pengirim tautan",
 	"server.accounts.that-name-is-taken-on-pick": "nama itu sudah dipakai di {name}; pilih yang lain",
 	"server.accounts.the-media-server-this-invite-makes": "server media tempat undangan ini membuat akun sudah tidak terhubung; tanyakan kepada pengirim tautan",
 	"server.accounts.pick-home-explore-popular-or-library": "pilih beranda, jelajahi, populer, atau pustaka",
 	"server.importer.the-downloaded-file-is-a-link": "file yang diunduh adalah tautan ke file yang tidak ada; pastikan drive yang ditujunya terpasang di HolyArrs, lalu impor lagi",
-	"server.library.a-library-file-was-saved-to": "Sebuah file pustaka disimpan ke perangkat"
+	"server.library.a-library-file-was-saved-to": "Sebuah file pustaka disimpan ke perangkat",
+	"server.library.library-folder-of-files-are-gone-2": "Folder pustaka {label}: {gone} dari {known} file hilang sekaligus; apakah drive atau share belum terpasang? Tidak ada file yang ditandai hilang"
 }

@@ -2478,10 +2478,12 @@
 	"server.library.emptied-from-in-the-holding-folder": "Ištuštinta {removed} iš {name} {label} laikymo aplanke",
 	"server.plugins.couldn-t-reach-the-plugin-site": "Nepavyko pasiekti papildinių svetainės",
 	"server.library.files-of-linked-to-the-album": "{name}: {folder} failai rankiniu būdu susieti su albumu: {linked}",
+	"server.accounts.this-issuer-is-on-your-local": "šis išdavėjas yra jūsų vietiniame tinkle; norėdami leisti, nustatykite HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true",
 	"server.accounts.did-not-make-your-account-try": "{name} nesukūrė tavo paskyros; bandyk dar kartą po akimirkos arba paklausk nuorodos siuntėjo",
 	"server.accounts.that-name-is-taken-on-pick": "šis vardas serveryje {name} jau užimtas; pasirink kitą",
 	"server.accounts.the-media-server-this-invite-makes": "medijos serveris, kuriame šis kvietimas kuria paskyrą, nebeprijungtas; paklausk nuorodos siuntėjo",
 	"server.accounts.pick-home-explore-popular-or-library": "pasirinkite pagrindinį, naršyti, populiaru arba biblioteką",
 	"server.importer.the-downloaded-file-is-a-link": "atsisiųstas failas yra nuoroda į neegzistuojantį failą; patikrinkite, ar diskas, į kurį jis rodo, prijungtas HolyArrs, ir importuokite iš naujo",
-	"server.library.a-library-file-was-saved-to": "Bibliotekos failas buvo išsaugotas įrenginyje"
+	"server.library.a-library-file-was-saved-to": "Bibliotekos failas buvo išsaugotas įrenginyje",
+	"server.library.library-folder-of-files-are-gone-2": "Bibliotekos aplankas {label}: dingo {gone} iš {known} failų iš karto; ar neprijungtas diskas ar bendrinamas aplankas? Joks failas nepažymėtas kaip trūkstamas"
 }

@@ -2478,10 +2478,12 @@
 	"server.library.emptied-from-in-the-holding-folder": "{removed} dikosongkan daripada {name} dalam folder penahan {label}",
 	"server.plugins.couldn-t-reach-the-plugin-site": "Tidak dapat mencapai laman pemalam",
 	"server.library.files-of-linked-to-the-album": "{name}: {linked} fail daripada {folder} dipautkan kepada album secara manual",
+	"server.accounts.this-issuer-is-on-your-local": "pengeluar ini berada di rangkaian setempat anda; tetapkan HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true untuk membenarkannya",
 	"server.accounts.did-not-make-your-account-try": "{name} tidak mencipta akaun anda; cuba lagi sebentar lagi atau tanya penghantar pautan",
 	"server.accounts.that-name-is-taken-on-pick": "nama itu sudah digunakan di {name}; pilih yang lain",
 	"server.accounts.the-media-server-this-invite-makes": "pelayan media tempat jemputan ini mencipta akaun sudah tidak disambungkan; tanya penghantar pautan",
 	"server.accounts.pick-home-explore-popular-or-library": "pilih laman utama, terokai, popular atau pustaka",
 	"server.importer.the-downloaded-file-is-a-link": "fail yang dimuat turun ialah pautan ke fail yang tiada; semak sama ada pemacu yang ditujunya dilekapkan dalam HolyArrs, kemudian import semula",
-	"server.library.a-library-file-was-saved-to": "Fail pustaka telah disimpan ke peranti"
+	"server.library.a-library-file-was-saved-to": "Fail pustaka telah disimpan ke peranti",
+	"server.library.library-folder-of-files-are-gone-2": "Folder pustaka {label}: {gone} daripada {known} fail hilang serta-merta; adakah pemacu atau kongsi tidak dipasang? Tiada fail ditandakan hilang"
 }

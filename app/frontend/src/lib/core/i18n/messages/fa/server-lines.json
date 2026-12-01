@@ -2478,10 +2478,12 @@
 	"server.library.emptied-from-in-the-holding-folder": "{removed} از {name} در پوشه نگه‌داری {label} خالی شد",
 	"server.plugins.couldn-t-reach-the-plugin-site": "دسترسی به سایت افزونه‌ها ممکن نشد",
 	"server.library.files-of-linked-to-the-album": "{name}: {linked} فایل از {folder} به‌صورت دستی به آلبوم پیوند خورد",
+	"server.accounts.this-issuer-is-on-your-local": "این صادرکننده در شبکهٔ محلی شماست؛ برای اجازه دادن HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true را تنظیم کنید",
 	"server.accounts.did-not-make-your-account-try": "{name} حساب شما را نساخت؛ کمی بعد دوباره امتحان کنید یا از فرستندهٔ پیوند بپرسید",
 	"server.accounts.that-name-is-taken-on-pick": "این نام در {name} گرفته شده است؛ نام دیگری انتخاب کنید",
 	"server.accounts.the-media-server-this-invite-makes": "سرور رسانه‌ای که این دعوت روی آن حساب می‌سازد دیگر وصل نیست؛ از فرستندهٔ پیوند بپرسید",
 	"server.accounts.pick-home-explore-popular-or-library": "خانه، کاوش، محبوب یا کتابخانه را انتخاب کنید",
 	"server.importer.the-downloaded-file-is-a-link": "فایل دانلودشده پیوندی به فایلی است که وجود ندارد؛ بررسی کنید درایوی که به آن اشاره می‌کند در HolyArrs متصل شده باشد، سپس دوباره درون‌ریزی کنید",
-	"server.library.a-library-file-was-saved-to": "یک فایل کتابخانه روی یک دستگاه ذخیره شد"
+	"server.library.a-library-file-was-saved-to": "یک فایل کتابخانه روی یک دستگاه ذخیره شد",
+	"server.library.library-folder-of-files-are-gone-2": "پوشه کتابخانه {label}: {gone} از {known} فایل یک‌جا رفته‌اند؛ شاید یک درایو یا اشتراک نصب نشده؟ هیچ فایلی کم‌شده علامت نخورد"
 }

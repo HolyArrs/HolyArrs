@@ -2478,10 +2478,12 @@
 	"server.library.emptied-from-in-the-holding-folder": "{removed}, {label} bekletme klasöründeki {name} içinden boşaltıldı",
 	"server.plugins.couldn-t-reach-the-plugin-site": "Eklenti sitesine ulaşılamadı",
 	"server.library.files-of-linked-to-the-album": "{name}: {folder} içindeki {linked} dosya albüme elle bağlandı",
+	"server.accounts.this-issuer-is-on-your-local": "bu yayıncı yerel ağınızda; izin vermek için HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true ayarlayın",
 	"server.accounts.did-not-make-your-account-try": "{name} hesabını oluşturmadı; biraz sonra yeniden dene veya bağlantıyı gönderene sor",
 	"server.accounts.that-name-is-taken-on-pick": "bu ad {name} üzerinde alınmış; başka bir ad seç",
 	"server.accounts.the-media-server-this-invite-makes": "bu davetin hesap oluşturduğu medya sunucusu artık bağlı değil; bağlantıyı gönderene sor",
 	"server.accounts.pick-home-explore-popular-or-library": "ana sayfa, keşfet, popüler ya da kütüphane seçin",
 	"server.importer.the-downloaded-file-is-a-link": "indirilen dosya, var olmayan bir dosyaya bağlantı; işaret ettiği sürücünün HolyArrs içinde bağlı olduğunu kontrol edin, sonra yeniden içe aktarın",
-	"server.library.a-library-file-was-saved-to": "Bir kütüphane dosyası bir cihaza kaydedildi"
+	"server.library.a-library-file-was-saved-to": "Bir kütüphane dosyası bir cihaza kaydedildi",
+	"server.library.library-folder-of-files-are-gone-2": "{label} Kütüphane klasörü: {known} dosyanın {gone} tanesi bir anda gitti; bir sürücü ya da paylaşım bağlanmamış olabilir mi? Hiçbir dosya eksik olarak işaretlenmedi"
 }

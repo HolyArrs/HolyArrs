@@ -2478,10 +2478,12 @@
 	"server.library.emptied-from-in-the-holding-folder": "أُفرغ {removed} من {name} في مجلد الاحتفاظ لـ {label}",
 	"server.plugins.couldn-t-reach-the-plugin-site": "تعذّر الوصول إلى موقع الإضافات",
 	"server.library.files-of-linked-to-the-album": "{name}: رُبط {linked} من ملفات {folder} بالألبوم يدويًا",
+	"server.accounts.this-issuer-is-on-your-local": "هذا المُصدِر على شبكتك المحلية؛ اضبط HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true للسماح به",
 	"server.accounts.did-not-make-your-account-try": "لم ينشئ {name} حسابك؛ حاول مرة أخرى بعد قليل أو اسأل من أرسل الرابط",
 	"server.accounts.that-name-is-taken-on-pick": "هذا الاسم مستخدم على {name}؛ اختر اسمًا آخر",
 	"server.accounts.the-media-server-this-invite-makes": "خادم الوسائط الذي تنشئ عليه هذه الدعوة حسابًا لم يعد متصلًا؛ اسأل من أرسل الرابط",
 	"server.accounts.pick-home-explore-popular-or-library": "اختر الرئيسية أو استكشف أو الشائع أو المكتبة",
 	"server.importer.the-downloaded-file-is-a-link": "الملف الذي تم تنزيله رابط إلى ملف غير موجود؛ تأكد من أن القرص الذي يشير إليه مثبّت في HolyArrs، ثم استورد مرة أخرى",
-	"server.library.a-library-file-was-saved-to": "تم حفظ ملف من المكتبة على جهاز"
+	"server.library.a-library-file-was-saved-to": "تم حفظ ملف من المكتبة على جهاز",
+	"server.library.library-folder-of-files-are-gone-2": "مجلد المكتبة {label}: اختفى {gone} من {known} ملفات دفعة واحدة؛ هل قرص أو مشاركة غير مركّبة؟ لم يُعلَّم أي ملف بأنه ناقص"
 }

@@ -2478,10 +2478,12 @@
 	"server.library.emptied-from-in-the-holding-folder": "Tömde {removed} från {name} i väntemappen för {label}",
 	"server.plugins.couldn-t-reach-the-plugin-site": "Kunde inte nå plugin-webbplatsen",
 	"server.library.files-of-linked-to-the-album": "{name}: {linked} filer i {folder} länkade till albumet för hand",
+	"server.accounts.this-issuer-is-on-your-local": "den här utfärdaren finns på ditt lokala nätverk; ställ in HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true för att tillåta den",
 	"server.accounts.did-not-make-your-account-try": "{name} skapade inte ditt konto; försök igen om en stund eller fråga den som skickade länken",
 	"server.accounts.that-name-is-taken-on-pick": "det namnet är upptaget på {name}; välj ett annat",
 	"server.accounts.the-media-server-this-invite-makes": "mediaservern som den här inbjudan skapar ett konto på är inte längre ansluten; fråga den som skickade länken",
 	"server.accounts.pick-home-explore-popular-or-library": "välj hem, utforska, populärt eller bibliotek",
 	"server.importer.the-downloaded-file-is-a-link": "den nedladdade filen är en länk till en fil som inte finns; kontrollera att enheten den pekar på är monterad i HolyArrs och importera igen",
-	"server.library.a-library-file-was-saved-to": "En biblioteksfil sparades på en enhet"
+	"server.library.a-library-file-was-saved-to": "En biblioteksfil sparades på en enhet",
+	"server.library.library-folder-of-files-are-gone-2": "Biblioteksmappen {label}: {gone} av {known} filer är borta på en gång; är en disk eller delning inte monterad? Ingen fil markerades som saknad"
 }

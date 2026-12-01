@@ -2478,10 +2478,12 @@
 	"server.library.emptied-from-in-the-holding-folder": "Изпразнени {removed} от {name} в папката за задържане на {label}",
 	"server.plugins.couldn-t-reach-the-plugin-site": "Сайтът с добавки не е достъпен",
 	"server.library.files-of-linked-to-the-album": "{name}: {linked} файла от {folder} свързани ръчно с албума",
+	"server.accounts.this-issuer-is-on-your-local": "този издател е в локалната ви мрежа; задайте HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true, за да го разрешите",
 	"server.accounts.did-not-make-your-account-try": "{name} не създаде акаунта ти; опитай отново след малко или попитай този, който изпрати връзката",
 	"server.accounts.that-name-is-taken-on-pick": "това име е заето в {name}; избери друго",
 	"server.accounts.the-media-server-this-invite-makes": "медийният сървър, на който тази покана създава акаунт, вече не е свързан; попитай този, който изпрати връзката",
 	"server.accounts.pick-home-explore-popular-or-library": "изберете начало, разглеждане, популярни или библиотека",
 	"server.importer.the-downloaded-file-is-a-link": "изтегленият файл е връзка към файл, който не съществува; проверете дали устройството, към което сочи, е монтирано в HolyArrs, и импортирайте отново",
-	"server.library.a-library-file-was-saved-to": "Файл от библиотеката е запазен на устройство"
+	"server.library.a-library-file-was-saved-to": "Файл от библиотеката е запазен на устройство",
+	"server.library.library-folder-of-files-are-gone-2": "Папка на библиотеката {label}: {gone} от {known} файла са изчезнали наведнъж; не е ли монтиран диск или споделена папка? Никой файл не е отбелязан като липсващ"
 }

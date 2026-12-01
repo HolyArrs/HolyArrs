@@ -2478,10 +2478,12 @@
 	"server.library.emptied-from-in-the-holding-folder": "Tæmdi {removed} úr {name} í biðmöppu {label}",
 	"server.plugins.couldn-t-reach-the-plugin-site": "Náðist ekki í viðbótavefinn",
 	"server.library.files-of-linked-to-the-album": "{name}: {linked} skrár úr {folder} tengdar plötunni handvirkt",
+	"server.accounts.this-issuer-is-on-your-local": "þessi útgefandi er á staðarnetinu þínu; stilltu HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true til að leyfa hann",
 	"server.accounts.did-not-make-your-account-try": "{name} stofnaði ekki aðganginn þinn; reyndu aftur eftir smá stund eða spurðu þann sem sendi tengilinn",
 	"server.accounts.that-name-is-taken-on-pick": "það nafn er frátekið á {name}; veldu annað",
 	"server.accounts.the-media-server-this-invite-makes": "miðlaraþjónninn sem þetta boð stofnar aðgang á er ekki lengur tengdur; spurðu þann sem sendi tengilinn",
 	"server.accounts.pick-home-explore-popular-or-library": "veldu heim, skoða, vinsælt eða safn",
 	"server.importer.the-downloaded-file-is-a-link": "niðurhalaða skráin er tengill á skrá sem er ekki til; athugaðu hvort drifið sem hún vísar á sé tengt í HolyArrs og fluttu svo inn aftur",
-	"server.library.a-library-file-was-saved-to": "Skrá úr safninu var vistuð á tæki"
+	"server.library.a-library-file-was-saved-to": "Skrá úr safninu var vistuð á tæki",
+	"server.library.library-folder-of-files-are-gone-2": "Safnmappa {label}: {gone} af {known} skrám eru horfnar í einu; er diskur eða sameign ekki tengd? Engin skrá var merkt sem vantandi"
 }

@@ -2478,10 +2478,12 @@
 	"server.library.emptied-from-in-the-holding-folder": "{removed} iztukšoti no {name} aizturēšanas mapē: {label}",
 	"server.plugins.couldn-t-reach-the-plugin-site": "Neizdevās sasniegt spraudņu vietni",
 	"server.library.files-of-linked-to-the-album": "{name}: faili no {folder} manuāli saistīti ar albumu: {linked}",
+	"server.accounts.this-issuer-is-on-your-local": "šis izdevējs ir jūsu lokālajā tīklā; lai to atļautu, iestatiet HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true",
 	"server.accounts.did-not-make-your-account-try": "{name} neizveidoja tavu kontu; mēģini vēlreiz pēc brīža vai pajautā saites sūtītājam",
 	"server.accounts.that-name-is-taken-on-pick": "šis vārds serverī {name} jau ir aizņemts; izvēlies citu",
 	"server.accounts.the-media-server-this-invite-makes": "multivides serveris, kurā šis ielūgums izveido kontu, vairs nav pievienots; pajautā saites sūtītājam",
 	"server.accounts.pick-home-explore-popular-or-library": "izvēlieties sākumu, izpēti, populāro vai bibliotēku",
 	"server.importer.the-downloaded-file-is-a-link": "lejupielādētais fails ir saite uz failu, kura nav; pārbaudiet, vai disks, uz kuru tā norāda, ir pievienots HolyArrs, un importējiet vēlreiz",
-	"server.library.a-library-file-was-saved-to": "Bibliotēkas fails tika saglabāts ierīcē"
+	"server.library.a-library-file-was-saved-to": "Bibliotēkas fails tika saglabāts ierīcē",
+	"server.library.library-folder-of-files-are-gone-2": "Bibliotēkas mape {label}: uzreiz pazuduši {gone} no {known} failiem; vai disks vai koplietojums nav pievienots? Neviens fails netika atzīmēts kā trūkstošs"
 }

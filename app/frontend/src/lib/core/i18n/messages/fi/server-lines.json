@@ -2478,10 +2478,12 @@
 	"server.library.emptied-from-in-the-holding-folder": "Tyhjennetty {removed} kohteesta {name} kansion {label} säilytyskansiossa",
 	"server.plugins.couldn-t-reach-the-plugin-site": "Laajennussivustoon ei saatu yhteyttä",
 	"server.library.files-of-linked-to-the-album": "{name}: {linked} tiedostoa kansiosta {folder} linkitetty albumiin käsin",
+	"server.accounts.this-issuer-is-on-your-local": "tämä myöntäjä on lähiverkossasi; salli se asettamalla HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true",
 	"server.accounts.did-not-make-your-account-try": "{name} ei luonut tiliäsi; yritä hetken päästä uudelleen tai kysy linkin lähettäjältä",
 	"server.accounts.that-name-is-taken-on-pick": "nimi on jo käytössä palvelimella {name}; valitse toinen",
 	"server.accounts.the-media-server-this-invite-makes": "mediapalvelin, jolle tämä kutsu luo tilin, ei ole enää yhdistetty; kysy linkin lähettäjältä",
 	"server.accounts.pick-home-explore-popular-or-library": "valitse koti, tutki, suositut tai kirjasto",
 	"server.importer.the-downloaded-file-is-a-link": "ladattu tiedosto on linkki tiedostoon, jota ei ole; tarkista, että asema, johon se osoittaa, on liitetty HolyArrsiin, ja tuo uudelleen",
-	"server.library.a-library-file-was-saved-to": "Kirjaston tiedosto tallennettiin laitteelle"
+	"server.library.a-library-file-was-saved-to": "Kirjaston tiedosto tallennettiin laitteelle",
+	"server.library.library-folder-of-files-are-gone-2": "Kirjastokansio {label}: {gone}/{known} tiedostoa on poissa kerralla; onko asema tai jako liittämättä? Tiedostoa ei merkitty puuttuvaksi"
 }

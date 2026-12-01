@@ -2478,10 +2478,12 @@
 	"server.library.emptied-from-in-the-holding-folder": "Đã dọn {removed} khỏi {name} trong thư mục lưu giữ của {label}",
 	"server.plugins.couldn-t-reach-the-plugin-site": "Không thể kết nối tới trang plugin",
 	"server.library.files-of-linked-to-the-album": "{name}: {linked} tệp trong {folder} được liên kết thủ công với album",
+	"server.accounts.this-issuer-is-on-your-local": "bên phát hành này nằm trong mạng cục bộ của bạn; đặt HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true để cho phép",
 	"server.accounts.did-not-make-your-account-try": "{name} chưa tạo tài khoản của bạn; hãy thử lại sau ít phút hoặc hỏi người đã gửi liên kết",
 	"server.accounts.that-name-is-taken-on-pick": "tên này đã được dùng trên {name}; hãy chọn tên khác",
 	"server.accounts.the-media-server-this-invite-makes": "máy chủ media mà lời mời này tạo tài khoản không còn được kết nối; hãy hỏi người đã gửi liên kết",
 	"server.accounts.pick-home-explore-popular-or-library": "chọn trang chủ, khám phá, phổ biến hoặc thư viện",
 	"server.importer.the-downloaded-file-is-a-link": "tệp đã tải là liên kết tới một tệp không tồn tại; hãy kiểm tra ổ đĩa mà nó trỏ tới đã được gắn trong HolyArrs chưa, rồi nhập lại",
-	"server.library.a-library-file-was-saved-to": "Một tệp thư viện đã được lưu vào thiết bị"
+	"server.library.a-library-file-was-saved-to": "Một tệp thư viện đã được lưu vào thiết bị",
+	"server.library.library-folder-of-files-are-gone-2": "Thư mục thư viện {label}: {gone} trên {known} tệp biến mất cùng lúc; có ổ đĩa hay thư mục chia sẻ nào chưa được gắn không? Không có tệp nào bị đánh dấu thiếu"
 }
