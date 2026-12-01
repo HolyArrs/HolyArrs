@@ -59,7 +59,7 @@ func (t Target) fileName(p releasename.Result, source string) string {
 		return EditionFileName(mediafiles.CleanWith(ns, strings.TrimSuffix(filepath.Base(source), ext))+strings.ToLower(ext), t.Edition)
 	}
 	release, p := t.movieName(source, p)
-	facts := mediafiles.FactsFrom(t.TitleName, t.Year, t.IDs, p, release, ext)
+	facts := mediafiles.FactsFrom(t.TitleName, t.Year, t.IDs, p, release, ext).WithTorrent(t.ReleaseName)
 	if facts.FrenchVersion == "" && mediafiles.UsesWord(ns.FilePattern, "french_version") {
 		facts.AddFrenchVersion(FrenchVersionOf(source))
 	}

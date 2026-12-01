@@ -207,6 +207,9 @@ func addMediaLabels(f mediafiles.File, fa *mediafiles.NameFacts) {
 	if v, ok := f.MediaInfo["french_version"].(string); ok {
 		fa.AddFrenchVersion(v)
 	}
+	if tn, ok := f.MediaInfo["torrent_name"].(string); ok {
+		fa.Torrent = tn // the name of the download the file came in ({release_torrent})
+	}
 }
 
 // fileFacts are the naming facts for a File already in the Library: the
