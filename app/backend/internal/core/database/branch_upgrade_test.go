@@ -39,7 +39,8 @@ func TestBranchMigrationNumbersUpgrade(t *testing.T) {
 				delete(legacy, "0160_plugin_download_types.sql")
 				legacy["0160_downloader_import_categories.sql"] = &fstest.MapFile{Data: []byte("-- Legacy branch used this number for imported categories.\n")}
 			}
-			current := migrationsUpTo(t, 166)
+			latest, _ := SchemaVersions()
+			current := migrationsUpTo(t, latest)
 			for old, name := range map[string]string{
 				"0163_after_import_type_categories.sql": "0164_after_import_type_categories.sql",
 				"0164_show_pilot.sql":                   "0167_show_pilot.sql",
@@ -160,7 +161,7 @@ func TestBranchMigrationNumbersUpgrade(t *testing.T) {
 				t.Fatalf("reopen: %v", err)
 			}
 			s.Close()
-			future := mainUpTo(t, 166, fstest.MapFS{"0167_upstream_next.sql": &fstest.MapFile{Data: []byte("CREATE TABLE upstream_next(id INTEGER PRIMARY KEY);")}})
+			future := mainUpTo(t, latest, fstest.MapFS{fmt.Sprintf("%04d_upstream_next.sql", latest+1): &fstest.MapFile{Data: []byte("CREATE TABLE upstream_next(id INTEGER PRIMARY KEY);")}})
 			s, err = Open(dir, Options{MainMigrations: future})
 			if err != nil {
 				t.Fatalf("future upstream upgrade: %v", err)
