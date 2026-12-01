@@ -494,6 +494,19 @@
 			searchingAll = false;
 		}
 	}
+	// Better copy list: one search for every title of this kind below Good enough.
+	const betterCount = $derived(titles.filter((t) => ofKind(t, kind) && passes(t, { ...noFilter, status: 'better' }, ctx)).length);
+	async function searchAllBetter() {
+		searchingAll = true;
+		try {
+			await api.post('/search/better', kind === 'all' ? undefined : { kind });
+			toasts.push(tr('library.page.searchingCopyMany', { n: betterCount.toLocaleString(appLocale()) }), 'info');
+		} catch (e) {
+			toasts.push(tr('mediafiles.title.startFailed'), 'fail', { body: plainReason(message(e)).text });
+		} finally {
+			searchingAll = false;
+		}
+	}
 	// Rename files for the ticked titles: a preview in a dialog, like Find another copy.
 	let renameDialog = $state<HTMLDialogElement | null>(null);
 	let renameIds = $state<number[]>([]);
@@ -723,6 +736,7 @@
 			<Button variant="plain" size="md" onclick={clearFilters}>{tr('library.page.clear')}</Button>
 			{#if canManage && filter.subs && shown.length}<span class="t-miss"><Button size="md" icon="search" busy={subsSearching} onclick={searchMissingSubs} data-testid="search-missing-subtitles">{tr('library.page.searchSubs')}</Button></span>{/if}
 			{#if canManage && filter.status === 'missing' && missingCount}<span class="t-miss"><Button size="md" icon="search" disabled={searchingAll} onclick={() => missingDialog?.showModal()} data-testid="search-all-missing">{missingWhat}</Button></span>{/if}
+			{#if canManage && filter.status === 'better' && betterCount}<span class="t-miss"><Button size="md" icon="search" busy={searchingAll} onclick={searchAllBetter} data-testid="search-all-better">{tr('shows.search.better')}</Button></span>{/if}
 		</div>
 	{/if}
 	{#if canManage && (kind === 'artist' || kind === 'all') && !partOff('music')}<UnmatchedMusicNote />{/if}
