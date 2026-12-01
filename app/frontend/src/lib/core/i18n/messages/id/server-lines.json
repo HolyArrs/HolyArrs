@@ -2480,5 +2480,6 @@
 	"server.accounts.the-media-server-this-invite-makes": "server media tempat undangan ini membuat akun sudah tidak terhubung; tanyakan kepada pengirim tautan",
 	"server.downloads.could-not-move-the-replaced-download": "Tidak dapat memindahkan unduhan yang diganti ke {cat} di {name}: {error}; HolyArrs akan mencoba lagi pada peningkatan berikutnya",
 	"server.downloads.moved-to-after-its-file-was": "Dipindahkan ke {cat} setelah file-nya diganti",
-	"server.music.words-are-for-movies-and-shows": "kata hanya untuk film dan acara; album dicari berdasarkan artis dan album"
+	"server.music.words-are-for-movies-and-shows": "kata hanya untuk film dan acara; album dicari berdasarkan artis dan album",
+	"server.downloads.could-not-set-the-source-s": "Tidak bisa memasang target seeding Source di {name}: {error}"
 }

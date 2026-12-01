@@ -2480,5 +2480,6 @@
 	"server.accounts.the-media-server-this-invite-makes": "el servidor multimèdia on aquesta invitació crea un compte ja no està connectat; pregunta a qui t’ha enviat l’enllaç",
 	"server.downloads.could-not-move-the-replaced-download": "No s’ha pogut moure la baixada substituïda a {cat} a {name}: {error}; HolyArrs ho tornarà a provar a la propera millora",
 	"server.downloads.moved-to-after-its-file-was": "Mogut a {cat} després que se’n substituís el fitxer",
-	"server.music.words-are-for-movies-and-shows": "les paraules són per a pel·lícules i sèries; un àlbum es cerca per artista i àlbum"
+	"server.music.words-are-for-movies-and-shows": "les paraules són per a pel·lícules i sèries; un àlbum es cerca per artista i àlbum",
+	"server.downloads.could-not-set-the-source-s": "No s'ha pogut posar l'objectiu de compartició de la font a {name}: {error}"
 }

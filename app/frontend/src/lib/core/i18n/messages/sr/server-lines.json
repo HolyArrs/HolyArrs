@@ -2480,5 +2480,6 @@
 	"server.accounts.the-media-server-this-invite-makes": "медијски сервер на коме ова позивница прави налог више није повезан; питај онога ко је послао везу",
 	"server.downloads.could-not-move-the-replaced-download": "Замењено преузимање није могло да се премести у {cat} у {name}: {error}; HolyArrs ће покушати поново при следећој надоградњи",
 	"server.downloads.moved-to-after-its-file-was": "Премештено у {cat} након замене датотеке",
-	"server.music.words-are-for-movies-and-shows": "речи су за филмове и серије; албум се тражи по извођачу и албуму"
+	"server.music.words-are-for-movies-and-shows": "речи су за филмове и серије; албум се тражи по извођачу и албуму",
+	"server.downloads.could-not-set-the-source-s": "Циљ дељења извора није могао да се постави у {name}: {error}"
 }

@@ -2480,5 +2480,6 @@
 	"server.accounts.the-media-server-this-invite-makes": "เซิร์ฟเวอร์สื่อที่คำเชิญนี้สร้างบัญชีไม่ได้เชื่อมต่ออยู่แล้ว โปรดถามผู้ที่ส่งลิงก์",
 	"server.downloads.could-not-move-the-replaced-download": "ย้ายดาวน์โหลดที่ถูกแทนที่ไปที่ {cat} ใน {name} ไม่ได้: {error} HolyArrs จะลองอีกครั้งในการอัปเกรดครั้งถัดไป",
 	"server.downloads.moved-to-after-its-file-was": "ย้ายไปที่ {cat} หลังจากไฟล์ถูกแทนที่",
-	"server.music.words-are-for-movies-and-shows": "คำใช้กับภาพยนตร์และรายการ อัลบั้มค้นหาด้วยศิลปินและอัลบั้ม"
+	"server.music.words-are-for-movies-and-shows": "คำใช้กับภาพยนตร์และรายการ อัลบั้มค้นหาด้วยศิลปินและอัลบั้ม",
+	"server.downloads.could-not-set-the-source-s": "ตั้งเป้าหมายการซีดของแหล่งใน {name} ไม่ได้: {error}"
 }

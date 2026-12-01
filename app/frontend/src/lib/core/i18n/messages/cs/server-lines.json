@@ -2480,5 +2480,6 @@
 	"server.accounts.the-media-server-this-invite-makes": "mediální server, na kterém tato pozvánka vytváří účet, už není připojený; zeptej se toho, kdo poslal odkaz",
 	"server.downloads.could-not-move-the-replaced-download": "Nahrazené stahování se nepodařilo přesunout do {cat} v {name}: {error}; HolyArrs to zkusí znovu při dalším upgradu",
 	"server.downloads.moved-to-after-its-file-was": "Přesunuto do {cat} po nahrazení jeho souboru",
-	"server.music.words-are-for-movies-and-shows": "slova jsou pro filmy a seriály; album se hledá podle interpreta a alba"
+	"server.music.words-are-for-movies-and-shows": "slova jsou pro filmy a seriály; album se hledá podle interpreta a alba",
+	"server.downloads.could-not-set-the-source-s": "Cíl sdílení zdroje se nepodařilo nastavit v {name}: {error}"
 }

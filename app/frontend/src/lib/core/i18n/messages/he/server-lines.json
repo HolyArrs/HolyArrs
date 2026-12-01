@@ -2480,5 +2480,6 @@
 	"server.accounts.the-media-server-this-invite-makes": "שרת המדיה שבו ההזמנה הזו יוצרת חשבון כבר לא מחובר; שאל את מי ששלח את הקישור",
 	"server.downloads.could-not-move-the-replaced-download": "לא ניתן להעביר את ההורדה שהוחלפה אל {cat} ב־{name}: {error}; HolyArrs ינסה שוב בשדרוג הבא",
 	"server.downloads.moved-to-after-its-file-was": "הועבר אל {cat} אחרי שהקובץ שלו הוחלף",
-	"server.music.words-are-for-movies-and-shows": "המילים מיועדות לסרטים ולסדרות; אלבום מחפשים לפי אמן ואלבום"
+	"server.music.words-are-for-movies-and-shows": "המילים מיועדות לסרטים ולסדרות; אלבום מחפשים לפי אמן ואלבום",
+	"server.downloads.could-not-set-the-source-s": "לא ניתן להגדיר את יעד השיתוף של המקור ב-{name}: {error}"
 }

@@ -2480,5 +2480,6 @@
 	"server.accounts.the-media-server-this-invite-makes": "медиасервер, на котором это приглашение создаёт учётную запись, больше не подключён; спроси того, кто прислал ссылку",
 	"server.downloads.could-not-move-the-replaced-download": "Не удалось перенести заменённую загрузку в {cat} в {name}: {error}; HolyArrs попробует снова при следующем обновлении",
 	"server.downloads.moved-to-after-its-file-was": "Перенесено в {cat} после замены файла",
-	"server.music.words-are-for-movies-and-shows": "слова только для фильмов и сериалов; альбом ищется по исполнителю и альбому"
+	"server.music.words-are-for-movies-and-shows": "слова только для фильмов и сериалов; альбом ищется по исполнителю и альбому",
+	"server.downloads.could-not-set-the-source-s": "Не удалось задать цель раздачи источника в {name}: {error}"
 }

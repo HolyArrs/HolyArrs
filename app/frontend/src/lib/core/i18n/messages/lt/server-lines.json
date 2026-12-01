@@ -2480,5 +2480,6 @@
 	"server.accounts.the-media-server-this-invite-makes": "medijos serveris, kuriame šis kvietimas kuria paskyrą, nebeprijungtas; paklausk nuorodos siuntėjo",
 	"server.downloads.could-not-move-the-replaced-download": "Nepavyko perkelti pakeisto atsisiuntimo į {cat} kliente {name}: {error}; HolyArrs bandys dar kartą per kitą atnaujinimą",
 	"server.downloads.moved-to-after-its-file-was": "Perkelta į {cat}, kai buvo pakeistas jo failas",
-	"server.music.words-are-for-movies-and-shows": "žodžiai skirti filmams ir serialams; albumas ieškomas pagal atlikėją ir albumą"
+	"server.music.words-are-for-movies-and-shows": "žodžiai skirti filmams ir serialams; albumas ieškomas pagal atlikėją ir albumą",
+	"server.downloads.could-not-set-the-source-s": "Nepavyko nustatyti šaltinio dalijimosi tikslo {name}: {error}"
 }

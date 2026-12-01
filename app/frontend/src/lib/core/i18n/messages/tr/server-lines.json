@@ -2480,5 +2480,6 @@
 	"server.accounts.the-media-server-this-invite-makes": "bu davetin hesap oluşturduğu medya sunucusu artık bağlı değil; bağlantıyı gönderene sor",
 	"server.downloads.could-not-move-the-replaced-download": "Değiştirilen indirme {name} içinde {cat} kategorisine taşınamadı: {error}; HolyArrs bir sonraki yükseltmede yeniden deneyecek",
 	"server.downloads.moved-to-after-its-file-was": "Dosyası değiştirildikten sonra {cat} kategorisine taşındı",
-	"server.music.words-are-for-movies-and-shows": "kelimeler filmler ve diziler içindir; albüm sanatçı ve albüme göre aranır"
+	"server.music.words-are-for-movies-and-shows": "kelimeler filmler ve diziler içindir; albüm sanatçı ve albüme göre aranır",
+	"server.downloads.could-not-set-the-source-s": "Kaynağın paylaşım hedefi {name} içinde ayarlanamadı: {error}"
 }

@@ -2480,5 +2480,6 @@
 	"server.accounts.the-media-server-this-invite-makes": "o servidor multimédia em que este convite cria uma conta já não está ligado; pergunte a quem enviou a ligação",
 	"server.downloads.could-not-move-the-replaced-download": "Não foi possível mover a transferência substituída para {cat} em {name}: {error}; o HolyArrs tentará de novo na próxima melhoria",
 	"server.downloads.moved-to-after-its-file-was": "Movido para {cat} depois de o ficheiro ter sido substituído",
-	"server.music.words-are-for-movies-and-shows": "as palavras são para filmes e séries; um álbum é procurado por artista e álbum"
+	"server.music.words-are-for-movies-and-shows": "as palavras são para filmes e séries; um álbum é procurado por artista e álbum",
+	"server.downloads.could-not-set-the-source-s": "Não foi possível definir o objetivo de partilha da fonte em {name}: {error}"
 }
