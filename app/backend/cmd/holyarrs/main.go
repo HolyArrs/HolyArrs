@@ -777,6 +777,16 @@ func main() {
 		log.Printf("holyarrs: %v", err)
 		os.Exit(1)
 	}
+	// HOLYARRS__SERVER__PORT and the other names in the old apps' shape,
+	// after FILE__ so FILE__HOLYARRS__AUTH__APIKEY works too.
+	notes, err := startup.ApplyArrNames(os.Environ(), os.Getenv, os.Setenv)
+	for _, n := range notes {
+		log.Printf("holyarrs: %s", n)
+	}
+	if err != nil {
+		log.Printf("holyarrs: %v", err)
+		os.Exit(1)
+	}
 	if code, ok := subcommand(os.Args[1:]); ok {
 		os.Exit(code)
 	}
