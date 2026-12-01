@@ -45,6 +45,14 @@ func TestWantedNames(t *testing.T) {
 		}
 	}
 	// No TMDB id: no kept names.
+	// A romaji-named show: its English name is asked first.
+	mediafiles.TitleNamer = func(kind, tmdbID, lang string) string {
+		return map[string]string{"en": "Star of Heaven", "fr": "Tengoku no Hoshi"}[lang]
+	}
+	romaji := mediafiles.Title{Kind: "show", Name: "Tengoku no Hoshi", SourceIDs: map[string]string{"tmdb": "4242"}}
+	if got := wantedNames(romaji, []string{"ja"}, ""); !slices.Equal(got, []string{"Star of Heaven"}) {
+		t.Errorf("romaji show: %q, want [Star of Heaven]", got)
+	}
 	if got := wantedNames(mediafiles.Title{Kind: "movie", Name: "X"}, []string{"fr"}, ""); got != nil {
 		t.Errorf("no id: %q", got)
 	}

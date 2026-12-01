@@ -66,16 +66,20 @@ type nameAsk struct {
 	shared func(ctx context.Context, name string) (shared, sameYear bool)
 }
 
-// wantedNames are the title's kept names in the Version's wanted audio
-// languages and the title language set in naming, other than English, as
-// the older movie app adds the translations of a profile's wanted languages
-// to every search: a French copy is released under the French name.
+// wantedNames are the title's English name (when it differs from its own
+// name), then its kept names in the Version's wanted audio languages and the
+// title language set in naming. The older movie app adds the translations of
+// a profile's wanted languages to every search: a French copy is released
+// under the French name.
 func wantedNames(ti mediafiles.Title, langs []string, titleLang string) []string {
 	tmdb := ti.SourceIDs["tmdb"]
 	if mediafiles.TitleNamer == nil || tmdb == "" || (ti.Kind != "movie" && ti.Kind != "show") {
 		return nil
 	}
-	var codes []string
+	// The English name first: for a show TMDB names in romaji ("Tengoku no
+	// Hoshi") it is what English releases carry ("Star of Heaven"); when it is
+	// the title's own name, seen below drops it.
+	codes := []string{"en"}
 	for _, l := range append(append([]string{}, langs...), titleLang) {
 		switch l = strings.ToLower(strings.TrimSpace(l)); l {
 		case "", "en", "und":
