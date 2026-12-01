@@ -131,26 +131,34 @@ func TestOwnerLinksSomeone(t *testing.T) {
 	}
 }
 
-// A person linked to Jellyfin is not shown the owner's Emby server; the owner,
-// admins and people with no link yet see every one.
+// A person linked to Jellyfin is not shown the owner's Emby server, a Plex
+// person sees neither; the owner, admins and password-only people see all.
 func TestMayListServer(t *testing.T) {
 	jf := []LinkView{{Provider: "jellyfin", Name: "Mum"}}
+	both := append([]LinkView{{Provider: "emby", Name: "Mum"}}, jf...)
 	for _, c := range []struct {
 		name  string
 		role  string
 		links []LinkView
+		plex  bool
 		kind  string
 		want  bool
 	}{
-		{"jellyfin person, jellyfin server", "member", jf, "jellyfin", true},
-		{"jellyfin person, emby server", "member", jf, "emby", false},
-		{"no link yet sees emby", "member", nil, "emby", true},
-		{"no link yet sees jellyfin", "member", nil, "jellyfin", true},
-		{"admin sees emby", "admin", jf, "emby", true},
-		{"owner sees emby", "owner", jf, "emby", true},
-		{"both links see both", "member", append(jf, LinkView{Provider: "emby"}), "emby", true},
+		{"jellyfin person, jellyfin server", "member", jf, false, "jellyfin", true},
+		{"jellyfin person, emby server", "member", jf, false, "emby", false},
+		{"jellyfin and plex person, emby server", "member", jf, true, "emby", false},
+		{"emby person, jellyfin server", "member", []LinkView{{Provider: "emby"}}, false, "jellyfin", false},
+		{"plex person, jellyfin server", "member", nil, true, "jellyfin", false},
+		{"plex person, emby server", "member", nil, true, "emby", false},
+		{"password only sees emby", "member", nil, false, "emby", true},
+		{"password only sees jellyfin", "member", nil, false, "jellyfin", true},
+		{"admin sees emby", "admin", jf, false, "emby", true},
+		{"plex admin sees jellyfin", "admin", nil, true, "jellyfin", true},
+		{"owner sees emby", "owner", jf, true, "emby", true},
+		{"both links see both", "member", both, false, "emby", true},
+		{"unknown role is not an admin", "", jf, false, "emby", false},
 	} {
-		if got := mayListServer(c.role, c.links, c.kind); got != c.want {
+		if got := mayListServer(c.role, c.links, c.plex, c.kind); got != c.want {
 			t.Errorf("%s: got %v", c.name, got)
 		}
 	}
