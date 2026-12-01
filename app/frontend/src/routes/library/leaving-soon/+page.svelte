@@ -66,7 +66,7 @@
 				<li class="row-item" data-testid="leaving-title">
 					<span class="tp-art" style="--poster-ratio: 2 / 3"><Poster src={art.get(x.id)} name={x.name} /></span>
 					<div class="grow">
-						<a class="name" href={to(`/library/${x.id}`)}>{x.name}</a>{#if x.year}<span class="muted"> ({x.year})</span>{/if}
+						<span><a class="name" href={to(`/library/${x.id}`)}>{x.name}</a>{#if x.year}<span class="muted">{` (${x.year})`}</span>{/if}</span>
 						<span class="tp-sub">{t('mediafiles.cleanup.leavesOn', { date: date(x.leaves_at) })} · {bytes(x.bytes)}</span>
 						{#if canKeep}<span class="tp-sub">{whyWords(x.why)}</span>{/if}
 					</div>

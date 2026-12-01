@@ -41,7 +41,8 @@
 
 	function openNew() {
 		editing = null;
-		draft = emptyDraft();
+		// Without watch history the Finished condition can't be unticked, so it starts off.
+		draft = { ...emptyDraft(), finished: !!list?.watch_history };
 		editOpen = true;
 	}
 
@@ -101,7 +102,10 @@
 	async function keep(id: number) {
 		try {
 			await api.put(`/titles/${id}/keep`, { keep: true });
-			if (preview) preview = { ...preview, matches: preview.matches.filter((m) => m.title_id !== id) };
+			if (preview) {
+				const gone = preview.matches.find((m) => m.title_id === id)?.bytes ?? 0;
+				preview = { ...preview, matches: preview.matches.filter((m) => m.title_id !== id), bytes: Math.max(0, preview.bytes - gone) };
+			}
 			toasts.push(t('mediafiles.cleanup.kept'), 'ok');
 		} catch (e) {
 			toasts.push(t('mediafiles.cleanup.saveFailed'), 'fail', { body: message(e) });
@@ -208,13 +212,13 @@
 		<ul class="found">
 			{#each preview.matches as m (m.title_id)}
 				<li data-testid="cleanup-match">
-					<span class="what"><a href={to(`/library/${m.title_id}`)}><b>{m.name}</b></a>{#if m.year}<span class="muted"> ({m.year})</span>{/if}<br /><span class="xs muted">{whyWords(m.why)} · {bytes(m.bytes)}</span></span>
+					<span class="what"><a href={to(`/library/${m.title_id}`)}><b>{m.name}</b></a>{#if m.year}<span class="muted">{` (${m.year})`}</span>{/if}<br /><span class="xs muted">{whyWords(m.why)} · {bytes(m.bytes)}</span></span>
 					<Button size="sm" onclick={() => keep(m.title_id)}>{t('mediafiles.cleanup.keep')}</Button>
 				</li>
 			{/each}
 			{#each preview.skipped as m (m.title_id)}
 				<li class="skipped" data-testid="cleanup-skipped">
-					<span class="what"><b>{m.name}</b>{#if m.year}<span class="muted"> ({m.year})</span>{/if}<br /><span class="xs muted">{skipWords(m.skip)}</span></span>
+					<span class="what"><b>{m.name}</b>{#if m.year}<span class="muted">{` (${m.year})`}</span>{/if}<br /><span class="xs muted">{skipWords(m.skip)}</span></span>
 				</li>
 			{/each}
 		</ul>
@@ -222,7 +226,8 @@
 </Sheet>
 
 <style>
-	.cleanup { display: grid; gap: var(--s-3); min-width: 0; }
+	/* Settings cards give their rows side padding only; the top line would touch the card's edge. */
+	.cleanup { display: grid; gap: var(--s-3); min-width: 0; padding-block: 14px; }
 	.rules, .found { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-2); min-width: 0; }
 	.rule { border: 1px solid var(--line); border-radius: var(--r-2, 10px); padding: var(--s-3); display: grid; gap: var(--s-2); min-width: 0; }
 	.head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); min-width: 0; }
