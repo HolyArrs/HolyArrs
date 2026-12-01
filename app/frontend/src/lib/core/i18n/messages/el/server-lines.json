@@ -2480,5 +2480,6 @@
 	"server.accounts.the-media-server-this-invite-makes": "ο διακομιστής πολυμέσων όπου αυτή η πρόσκληση δημιουργεί λογαριασμό δεν είναι πια συνδεδεμένος· ρώτα όποιον έστειλε τον σύνδεσμο",
 	"server.downloads.could-not-move-the-replaced-download": "Η λήψη που αντικαταστάθηκε δεν μετακινήθηκε στο {cat} στο {name}: {error}· το HolyArrs θα ξαναδοκιμάσει στην επόμενη αναβάθμιση",
 	"server.downloads.moved-to-after-its-file-was": "Μετακινήθηκε στο {cat} αφού αντικαταστάθηκε το αρχείο του",
+	"server.music.words-are-for-movies-and-shows": "οι λέξεις είναι για ταινίες και σειρές· ένα άλμπουμ αναζητείται με καλλιτέχνη και άλμπουμ",
 	"server.downloads.could-not-set-the-source-s": "Δεν ήταν δυνατό να οριστεί ο στόχος διαμοιρασμού της πηγής στο {name}: {error}"
 }

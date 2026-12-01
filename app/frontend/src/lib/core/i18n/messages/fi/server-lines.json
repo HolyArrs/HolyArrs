@@ -2480,5 +2480,6 @@
 	"server.accounts.the-media-server-this-invite-makes": "mediapalvelin, jolle tämä kutsu luo tilin, ei ole enää yhdistetty; kysy linkin lähettäjältä",
 	"server.downloads.could-not-move-the-replaced-download": "Korvattua latausta ei voitu siirtää luokkaan {cat} kohteessa {name}: {error}; HolyArrs yrittää uudelleen seuraavassa päivityksessä",
 	"server.downloads.moved-to-after-its-file-was": "Siirretty luokkaan {cat}, kun sen tiedosto korvattiin",
+	"server.music.words-are-for-movies-and-shows": "sanat ovat elokuville ja sarjoille; albumia haetaan esittäjän ja albumin mukaan",
 	"server.downloads.could-not-set-the-source-s": "Lähteen jakotavoitetta ei voitu asettaa kohteeseen {name}: {error}"
 }

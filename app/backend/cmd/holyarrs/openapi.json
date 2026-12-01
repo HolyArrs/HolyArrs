@@ -34878,6 +34878,11 @@
                     "description": "Shows and artists: only this Version.",
                     "format": "int64",
                     "type": "integer"
+                  },
+                  "words": {
+                    "description": "Movies and shows, with choose false: search for these words instead of the name (3 to 120 characters). The words also count as a name of the title for this search only; nothing is saved.",
+                    "maxLength": 120,
+                    "type": "string"
                   }
                 },
                 "type": "object"

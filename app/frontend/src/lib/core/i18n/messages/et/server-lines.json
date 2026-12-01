@@ -2480,5 +2480,6 @@
 	"server.accounts.the-media-server-this-invite-makes": "meediaserver, kuhu see kutse konto loob, pole enam ühendatud; küsi lingi saatjalt",
 	"server.downloads.could-not-move-the-replaced-download": "Asendatud allalaadimist ei saanud {name} kategooriasse {cat} viia: {error}; HolyArrs proovib järgmisel uuendusel uuesti",
 	"server.downloads.moved-to-after-its-file-was": "Viidud kategooriasse {cat} pärast faili asendamist",
+	"server.music.words-are-for-movies-and-shows": "sõnad on filmide ja sarjade jaoks; albumit otsitakse esitaja ja albumi järgi",
 	"server.downloads.could-not-set-the-source-s": "Allika jagamise eesmärki ei saanud {name} jaoks seada: {error}"
 }

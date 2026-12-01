@@ -2480,5 +2480,6 @@
 	"server.accounts.the-media-server-this-invite-makes": "जिस मीडिया सर्वर पर यह इनवाइट अकाउंट बनाता है, वह अब जुड़ा नहीं है; लिंक भेजने वाले से पूछें",
 	"server.downloads.could-not-move-the-replaced-download": "बदले गए डाउनलोड को {name} में {cat} में नहीं ले जाया जा सका: {error}; HolyArrs अगले अपग्रेड पर फिर कोशिश करेगा",
 	"server.downloads.moved-to-after-its-file-was": "फ़ाइल बदले जाने के बाद {cat} में ले जाया गया",
+	"server.music.words-are-for-movies-and-shows": "शब्द फ़िल्मों और शो के लिए हैं; एल्बम कलाकार और एल्बम से खोजा जाता है",
 	"server.downloads.could-not-set-the-source-s": "{name} में सोर्स का सीडिंग लक्ष्य सेट नहीं हो सका: {error}"
 }
