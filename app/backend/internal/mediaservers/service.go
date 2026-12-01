@@ -299,9 +299,6 @@ type Linker struct {
 	stopLabel context.CancelFunc
 	// stopScanLabel ends the tries LabelAfterScan is waiting on.
 	stopScanLabel context.CancelFunc
-	// labelDelays are the waits before each label try after a scan (nil
-	// uses defaultLabelDelays); a test shortens them.
-	labelDelays []time.Duration
 	// Langs reads language codes for default tracks.
 	Langs TrackLanguages
 	// tracking lets one default track pass run at a time; stopTracks ends

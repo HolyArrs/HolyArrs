@@ -25,6 +25,7 @@ type plexLabelServer struct {
 	hidden map[string]bool     // ratingKey not scanned yet
 	fourK  bool                // a second movie section holds the movie too (key 51)
 	puts   []url.Values
+	lists  []string // "full" or "newest" for each read of the TV library
 }
 
 func newPlexLabelServer(t *testing.T) *plexLabelServer {
@@ -54,6 +55,11 @@ func newPlexLabelServer(t *testing.T) *plexLabelServer {
 		case r.Method == http.MethodGet && r.URL.Path == "/library/sections/1/all":
 			_, _ = w.Write([]byte(`<MediaContainer>` + item("Video", "50", "tmdb://603") + `</MediaContainer>`))
 		case r.Method == http.MethodGet && r.URL.Path == "/library/sections/2/all":
+			how := "full"
+			if r.URL.Query().Get("sort") == "addedAt:desc" && r.URL.Query().Get("X-Plex-Container-Size") == "50" {
+				how = "newest"
+			}
+			p.lists = append(p.lists, how)
 			_, _ = w.Write([]byte(`<MediaContainer>` + item("Directory", "7", "tvdb://100") + `</MediaContainer>`))
 		case r.Method == http.MethodGet && strings.HasPrefix(r.URL.Path, "/library/metadata/"):
 			rk := strings.TrimPrefix(r.URL.Path, "/library/metadata/")
@@ -270,12 +276,17 @@ func TestPlexLabelRoutes(t *testing.T) {
 	l.Wait()
 }
 
-// A new title sent to Plex is labelled by itself once Plex has it: the first
-// try finds it not scanned yet, a later one labels it; no 15-minute wait.
-func TestPlexLabelsAfterScanOfNewTitle(t *testing.T) {
-	w, p, l, _ := labelWorld(t)
+// shortTries makes the tries after a scan quick for a test.
+func shortTries(t *testing.T, tries int) {
+	f, e, n := labelFirst, labelEvery, labelTries
+	labelFirst, labelEvery, labelTries = 10*time.Millisecond, 300*time.Millisecond, tries
+	t.Cleanup(func() { labelFirst, labelEvery, labelTries = f, e, n })
+}
+
+// scanNew sends Plex a scan of one new folder.
+func scanNew(t *testing.T, w *world, l *Linker) {
+	t.Helper()
 	ctx := context.Background()
-	labelsOn(t, w, LabelSettings{Enabled: true, Label: "holyarrs"})
 	if err := w.s.Write(ctx, func(tx *sql.Tx) error {
 		_, err := tx.ExecContext(ctx, "UPDATE media_servers SET on_import = 1")
 		return err
@@ -283,18 +294,71 @@ func TestPlexLabelsAfterScanOfNewTitle(t *testing.T) {
 		t.Fatal(err)
 	}
 	l.Delay = time.Millisecond
-	l.labelDelays = []time.Duration{10 * time.Millisecond, 400 * time.Millisecond}
+	l.Queue(ctx, "/media/TV/Show", Created)
+	l.Flush(ctx)
+}
+
+// A new title is labelled by itself once Plex has it: the first try (whole
+// library) finds the show not scanned yet, the next one (newest items only,
+// one call) labels it; no 15-minute wait.
+func TestPlexLabelsAfterScanOfNewTitle(t *testing.T) {
+	w, p, l, _ := labelWorld(t)
+	labelsOn(t, w, LabelSettings{Enabled: true, Label: "holyarrs"})
+	shortTries(t, 3)
 	p.mu.Lock()
 	p.hidden["7"] = true
 	p.mu.Unlock()
-	l.Queue(ctx, "/media/Movies/Matrix", Created)
-	l.Flush(ctx)
-	time.Sleep(150 * time.Millisecond) // the first try: the show is not in Plex yet
+	scanNew(t, w, l)
+	time.Sleep(150 * time.Millisecond) // after try 1
 	p.mu.Lock()
 	p.hidden["7"] = false
 	p.mu.Unlock()
 	l.Wait()
-	if got, _ := p.state(); !slices.Equal(got["7"], []string{"holyarrs"}) || !slices.Equal(got["50"], []string{"Favs", "holyarrs"}) {
+	got, _ := p.state()
+	if !slices.Equal(got["7"], []string{"holyarrs"}) || !slices.Equal(got["50"], []string{"Favs", "holyarrs"}) {
 		t.Fatalf("labels %v", got)
+	}
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	if !slices.Equal(p.lists, []string{"full", "newest"}) {
+		t.Fatalf("TV library reads %v, want a whole read then one newest read and nothing after", p.lists)
+	}
+}
+
+// A title Plex never shows: the first and last tries read the whole library,
+// those between only the newest page, and then the tries stop.
+func TestPlexLabelsAfterScanGiveUpToTheLoop(t *testing.T) {
+	w, p, l, _ := labelWorld(t)
+	labelsOn(t, w, LabelSettings{Enabled: true, Label: "holyarrs"})
+	shortTries(t, 4)
+	p.mu.Lock()
+	p.hidden["7"] = true
+	p.mu.Unlock()
+	scanNew(t, w, l)
+	l.Wait()
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	if !slices.Equal(p.lists, []string{"full", "newest", "newest", "full"}) {
+		t.Fatalf("TV library reads %v", p.lists)
+	}
+	if len(p.labels["7"]) != 0 {
+		t.Fatalf("labels %v", p.labels["7"])
+	}
+}
+
+// Labels off, or HolyArrs in safe mode: a scan starts no tries.
+func TestPlexLabelsAfterScanOffOrPaused(t *testing.T) {
+	for _, paused := range []bool{false, true} {
+		w, p, l, _ := labelWorld(t)
+		if paused {
+			labelsOn(t, w, LabelSettings{Enabled: true, Label: "holyarrs"})
+			l.Paused = true
+		}
+		shortTries(t, 2)
+		scanNew(t, w, l)
+		l.Wait()
+		if _, puts := p.state(); puts != 0 || len(p.lists) != 0 {
+			t.Fatalf("paused %v: puts %d reads %v", paused, puts, p.lists)
+		}
 	}
 }
