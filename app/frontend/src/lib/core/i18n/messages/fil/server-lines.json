@@ -2477,5 +2477,6 @@
 	"server.library.files-of-linked-to-the-album": "{name}: {linked} file ng {folder} na manu-manong na-link sa album",
 	"server.accounts.did-not-make-your-account-try": "Hindi ginawa ng {name} ang iyong account; subukang muli mamaya o tanungin ang nagpadala ng link",
 	"server.accounts.that-name-is-taken-on-pick": "may gumagamit na ng pangalang iyan sa {name}; pumili ng iba",
-	"server.accounts.the-media-server-this-invite-makes": "hindi na nakakonekta ang media server kung saan gumagawa ng account ang imbitasyong ito; tanungin ang nagpadala ng link"
+	"server.accounts.the-media-server-this-invite-makes": "hindi na nakakonekta ang media server kung saan gumagawa ng account ang imbitasyong ito; tanungin ang nagpadala ng link",
+	"server.downloads.could-not-set-the-source-s": "Hindi maitakda ang layunin sa pag-seed ng Source sa {name}: {error}"
 }

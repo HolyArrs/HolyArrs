@@ -2477,5 +2477,6 @@
 	"server.library.files-of-linked-to-the-album": "{name}: {linked} tệp trong {folder} được liên kết thủ công với album",
 	"server.accounts.did-not-make-your-account-try": "{name} chưa tạo tài khoản của bạn; hãy thử lại sau ít phút hoặc hỏi người đã gửi liên kết",
 	"server.accounts.that-name-is-taken-on-pick": "tên này đã được dùng trên {name}; hãy chọn tên khác",
-	"server.accounts.the-media-server-this-invite-makes": "máy chủ media mà lời mời này tạo tài khoản không còn được kết nối; hãy hỏi người đã gửi liên kết"
+	"server.accounts.the-media-server-this-invite-makes": "máy chủ media mà lời mời này tạo tài khoản không còn được kết nối; hãy hỏi người đã gửi liên kết",
+	"server.downloads.could-not-set-the-source-s": "Không thể đặt mục tiêu seed của nguồn trong {name}: {error}"
 }

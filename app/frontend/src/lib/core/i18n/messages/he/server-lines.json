@@ -2477,5 +2477,6 @@
 	"server.library.files-of-linked-to-the-album": "{name}: {linked} קבצים מ-{folder} קושרו לאלבום ידנית",
 	"server.accounts.did-not-make-your-account-try": "{name} לא יצר את החשבון שלך; נסה שוב בעוד רגע או שאל את מי ששלח את הקישור",
 	"server.accounts.that-name-is-taken-on-pick": "השם הזה תפוס ב־{name}; בחר שם אחר",
-	"server.accounts.the-media-server-this-invite-makes": "שרת המדיה שבו ההזמנה הזו יוצרת חשבון כבר לא מחובר; שאל את מי ששלח את הקישור"
+	"server.accounts.the-media-server-this-invite-makes": "שרת המדיה שבו ההזמנה הזו יוצרת חשבון כבר לא מחובר; שאל את מי ששלח את הקישור",
+	"server.downloads.could-not-set-the-source-s": "לא ניתן להגדיר את יעד השיתוף של המקור ב-{name}: {error}"
 }

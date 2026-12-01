@@ -70,6 +70,16 @@ type SourceLimits struct {
 	WindowSeconds     int `json:"window_seconds,omitempty"`
 	GapMS             int `json:"gap_ms,omitempty"`
 	TimeoutMS         int `json:"timeout_ms,omitempty"`
+	// SeedGoal is when a torrent from this Source has seeded enough; nil uses the Downloader's goal.
+	SeedGoal *SourceSeedGoal `json:"seed_goal,omitempty"`
+}
+
+// SourceSeedGoal is a Source's seeding goal: a ratio and/or minutes, and the
+// minutes for a whole-season or discography pack (nil uses Minutes).
+type SourceSeedGoal struct {
+	Ratio       *float64 `json:"ratio,omitempty"`
+	Minutes     *int     `json:"minutes,omitempty"`
+	PackMinutes *int     `json:"pack_minutes,omitempty"`
 }
 
 // Source is a place HolyArrs searches for Releases.

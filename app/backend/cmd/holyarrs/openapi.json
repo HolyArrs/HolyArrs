@@ -5725,6 +5725,29 @@
                 "minimum": 0,
                 "type": "integer"
               },
+              "seed_goal": {
+                "description": "Torrents only: when a torrent from this Source has seeded enough. Missing keeps the stored goal; an empty object clears it. Without one, the Downloader's goal applies.",
+                "nullable": true,
+                "properties": {
+                  "minutes": {
+                    "maximum": 525600,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  "pack_minutes": {
+                    "description": "Whole seasons and discographies; missing uses minutes.",
+                    "maximum": 525600,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  "ratio": {
+                    "exclusiveMinimum": 0,
+                    "maximum": 1000,
+                    "type": "number"
+                  }
+                },
+                "type": "object"
+              },
               "timeout_ms": {
                 "minimum": 0,
                 "type": "integer"
@@ -5961,6 +5984,29 @@
               "searches_per_window": {
                 "minimum": 0,
                 "type": "integer"
+              },
+              "seed_goal": {
+                "description": "Torrents only: when a torrent from this Source has seeded enough. Missing keeps the stored goal; an empty object clears it. Without one, the Downloader's goal applies.",
+                "nullable": true,
+                "properties": {
+                  "minutes": {
+                    "maximum": 525600,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  "pack_minutes": {
+                    "description": "Whole seasons and discographies; missing uses minutes.",
+                    "maximum": 525600,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  "ratio": {
+                    "exclusiveMinimum": 0,
+                    "maximum": 1000,
+                    "type": "number"
+                  }
+                },
+                "type": "object"
               },
               "timeout_ms": {
                 "minimum": 0,

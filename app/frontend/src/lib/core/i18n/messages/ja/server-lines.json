@@ -2477,5 +2477,6 @@
 	"server.library.files-of-linked-to-the-album": "{name}: {folder} の {linked} ファイルを手動でアルバムにリンクしました",
 	"server.accounts.did-not-make-your-account-try": "{name} でアカウントを作成できませんでした。少し待ってからもう一度試すか、リンクを送った人に確認してください",
 	"server.accounts.that-name-is-taken-on-pick": "その名前は {name} ですでに使われています。別の名前を選んでください",
-	"server.accounts.the-media-server-this-invite-makes": "この招待がアカウントを作成するメディアサーバーは接続されていません。リンクを送った人に確認してください"
+	"server.accounts.the-media-server-this-invite-makes": "この招待がアカウントを作成するメディアサーバーは接続されていません。リンクを送った人に確認してください",
+	"server.downloads.could-not-set-the-source-s": "{name} にソースのシード目標を設定できませんでした: {error}"
 }

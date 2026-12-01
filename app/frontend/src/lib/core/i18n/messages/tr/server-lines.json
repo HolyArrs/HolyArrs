@@ -2477,5 +2477,6 @@
 	"server.library.files-of-linked-to-the-album": "{name}: {folder} içindeki {linked} dosya albüme elle bağlandı",
 	"server.accounts.did-not-make-your-account-try": "{name} hesabını oluşturmadı; biraz sonra yeniden dene veya bağlantıyı gönderene sor",
 	"server.accounts.that-name-is-taken-on-pick": "bu ad {name} üzerinde alınmış; başka bir ad seç",
-	"server.accounts.the-media-server-this-invite-makes": "bu davetin hesap oluşturduğu medya sunucusu artık bağlı değil; bağlantıyı gönderene sor"
+	"server.accounts.the-media-server-this-invite-makes": "bu davetin hesap oluşturduğu medya sunucusu artık bağlı değil; bağlantıyı gönderene sor",
+	"server.downloads.could-not-set-the-source-s": "Kaynağın paylaşım hedefi {name} içinde ayarlanamadı: {error}"
 }

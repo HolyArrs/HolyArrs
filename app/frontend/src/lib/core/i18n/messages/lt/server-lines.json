@@ -2477,5 +2477,6 @@
 	"server.library.files-of-linked-to-the-album": "{name}: {folder} failai rankiniu būdu susieti su albumu: {linked}",
 	"server.accounts.did-not-make-your-account-try": "{name} nesukūrė tavo paskyros; bandyk dar kartą po akimirkos arba paklausk nuorodos siuntėjo",
 	"server.accounts.that-name-is-taken-on-pick": "šis vardas serveryje {name} jau užimtas; pasirink kitą",
-	"server.accounts.the-media-server-this-invite-makes": "medijos serveris, kuriame šis kvietimas kuria paskyrą, nebeprijungtas; paklausk nuorodos siuntėjo"
+	"server.accounts.the-media-server-this-invite-makes": "medijos serveris, kuriame šis kvietimas kuria paskyrą, nebeprijungtas; paklausk nuorodos siuntėjo",
+	"server.downloads.could-not-set-the-source-s": "Nepavyko nustatyti šaltinio dalijimosi tikslo {name}: {error}"
 }

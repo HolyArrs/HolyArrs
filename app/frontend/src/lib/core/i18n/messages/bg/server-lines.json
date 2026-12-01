@@ -2477,5 +2477,6 @@
 	"server.library.files-of-linked-to-the-album": "{name}: {linked} файла от {folder} свързани ръчно с албума",
 	"server.accounts.did-not-make-your-account-try": "{name} не създаде акаунта ти; опитай отново след малко или попитай този, който изпрати връзката",
 	"server.accounts.that-name-is-taken-on-pick": "това име е заето в {name}; избери друго",
-	"server.accounts.the-media-server-this-invite-makes": "медийният сървър, на който тази покана създава акаунт, вече не е свързан; попитай този, който изпрати връзката"
+	"server.accounts.the-media-server-this-invite-makes": "медийният сървър, на който тази покана създава акаунт, вече не е свързан; попитай този, който изпрати връзката",
+	"server.downloads.could-not-set-the-source-s": "Целта за споделяне на източника не можа да се зададе в {name}: {error}"
 }

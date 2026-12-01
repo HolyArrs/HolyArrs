@@ -2477,5 +2477,6 @@
 	"server.library.files-of-linked-to-the-album": "{name} : {linked} fichiers de {folder} liés à l'album à la main",
 	"server.accounts.did-not-make-your-account-try": "{name} n’a pas créé votre compte ; réessayez dans un instant ou demandez à la personne qui a envoyé le lien",
 	"server.accounts.that-name-is-taken-on-pick": "ce nom est déjà pris sur {name} ; choisissez-en un autre",
-	"server.accounts.the-media-server-this-invite-makes": "le serveur multimédia sur lequel cette invitation crée un compte n’est plus connecté ; demandez à la personne qui a envoyé le lien"
+	"server.accounts.the-media-server-this-invite-makes": "le serveur multimédia sur lequel cette invitation crée un compte n’est plus connecté ; demandez à la personne qui a envoyé le lien",
+	"server.downloads.could-not-set-the-source-s": "Impossible de définir l'objectif de partage de la source dans {name} : {error}"
 }

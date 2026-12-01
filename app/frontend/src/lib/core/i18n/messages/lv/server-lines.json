@@ -2477,5 +2477,6 @@
 	"server.library.files-of-linked-to-the-album": "{name}: faili no {folder} manuāli saistīti ar albumu: {linked}",
 	"server.accounts.did-not-make-your-account-try": "{name} neizveidoja tavu kontu; mēģini vēlreiz pēc brīža vai pajautā saites sūtītājam",
 	"server.accounts.that-name-is-taken-on-pick": "šis vārds serverī {name} jau ir aizņemts; izvēlies citu",
-	"server.accounts.the-media-server-this-invite-makes": "multivides serveris, kurā šis ielūgums izveido kontu, vairs nav pievienots; pajautā saites sūtītājam"
+	"server.accounts.the-media-server-this-invite-makes": "multivides serveris, kurā šis ielūgums izveido kontu, vairs nav pievienots; pajautā saites sūtītājam",
+	"server.downloads.could-not-set-the-source-s": "Neizdevās iestatīt avota koplietošanas mērķi {name}: {error}"
 }

@@ -2477,5 +2477,6 @@
 	"server.library.files-of-linked-to-the-album": "{name}：已手动将 {folder} 中的 {linked} 个文件关联到专辑",
 	"server.accounts.did-not-make-your-account-try": "{name} 未能创建你的账号；请稍后重试，或询问发送链接的人",
 	"server.accounts.that-name-is-taken-on-pick": "该名称在 {name} 上已被使用；请换一个",
-	"server.accounts.the-media-server-this-invite-makes": "此邀请用于创建账号的媒体服务器已不再连接；请询问发送链接的人"
+	"server.accounts.the-media-server-this-invite-makes": "此邀请用于创建账号的媒体服务器已不再连接；请询问发送链接的人",
+	"server.downloads.could-not-set-the-source-s": "无法在 {name} 中设置来源的做种目标：{error}"
 }

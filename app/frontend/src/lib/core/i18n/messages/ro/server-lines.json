@@ -2477,5 +2477,6 @@
 	"server.library.files-of-linked-to-the-album": "{name}: {linked} fișiere din {folder} legate manual de album",
 	"server.accounts.did-not-make-your-account-try": "{name} nu ți-a creat contul; încearcă din nou peste puțin timp sau întreabă pe cine ți-a trimis linkul",
 	"server.accounts.that-name-is-taken-on-pick": "numele acesta e deja folosit pe {name}; alege altul",
-	"server.accounts.the-media-server-this-invite-makes": "serverul media pe care această invitație creează un cont nu mai e conectat; întreabă pe cine ți-a trimis linkul"
+	"server.accounts.the-media-server-this-invite-makes": "serverul media pe care această invitație creează un cont nu mai e conectat; întreabă pe cine ți-a trimis linkul",
+	"server.downloads.could-not-set-the-source-s": "Nu s-a putut seta obiectivul de seeding al sursei în {name}: {error}"
 }

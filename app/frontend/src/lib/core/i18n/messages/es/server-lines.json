@@ -2477,5 +2477,6 @@
 	"server.library.files-of-linked-to-the-album": "{name}: {linked} archivos de {folder} vinculados al álbum a mano",
 	"server.accounts.did-not-make-your-account-try": "{name} no creó tu cuenta; inténtalo de nuevo en un momento o pregunta a quien te envió el enlace",
 	"server.accounts.that-name-is-taken-on-pick": "ese nombre ya está en uso en {name}; elige otro",
-	"server.accounts.the-media-server-this-invite-makes": "el servidor multimedia en el que esta invitación crea una cuenta ya no está conectado; pregunta a quien te envió el enlace"
+	"server.accounts.the-media-server-this-invite-makes": "el servidor multimedia en el que esta invitación crea una cuenta ya no está conectado; pregunta a quien te envió el enlace",
+	"server.downloads.could-not-set-the-source-s": "No se pudo poner el objetivo de siembra de la fuente en {name}: {error}"
 }

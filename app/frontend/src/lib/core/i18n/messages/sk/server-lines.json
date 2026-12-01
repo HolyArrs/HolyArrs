@@ -2477,5 +2477,6 @@
 	"server.library.files-of-linked-to-the-album": "{name}: súbory z {folder} ručne prepojené s albumom: {linked}",
 	"server.accounts.did-not-make-your-account-try": "{name} nevytvoril tvoj účet; skús to o chvíľu znova alebo sa spýtaj toho, kto poslal odkaz",
 	"server.accounts.that-name-is-taken-on-pick": "to meno je na {name} obsadené; vyber iné",
-	"server.accounts.the-media-server-this-invite-makes": "mediálny server, na ktorom táto pozvánka vytvára účet, už nie je pripojený; spýtaj sa toho, kto poslal odkaz"
+	"server.accounts.the-media-server-this-invite-makes": "mediálny server, na ktorom táto pozvánka vytvára účet, už nie je pripojený; spýtaj sa toho, kto poslal odkaz",
+	"server.downloads.could-not-set-the-source-s": "Cieľ zdieľania zdroja sa nepodarilo nastaviť v {name}: {error}"
 }

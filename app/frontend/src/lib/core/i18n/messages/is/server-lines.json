@@ -2477,5 +2477,6 @@
 	"server.library.files-of-linked-to-the-album": "{name}: {linked} skrár úr {folder} tengdar plötunni handvirkt",
 	"server.accounts.did-not-make-your-account-try": "{name} stofnaði ekki aðganginn þinn; reyndu aftur eftir smá stund eða spurðu þann sem sendi tengilinn",
 	"server.accounts.that-name-is-taken-on-pick": "það nafn er frátekið á {name}; veldu annað",
-	"server.accounts.the-media-server-this-invite-makes": "miðlaraþjónninn sem þetta boð stofnar aðgang á er ekki lengur tengdur; spurðu þann sem sendi tengilinn"
+	"server.accounts.the-media-server-this-invite-makes": "miðlaraþjónninn sem þetta boð stofnar aðgang á er ekki lengur tengdur; spurðu þann sem sendi tengilinn",
+	"server.downloads.could-not-set-the-source-s": "Ekki tókst að setja deilimarkmið uppsprettunnar í {name}: {error}"
 }

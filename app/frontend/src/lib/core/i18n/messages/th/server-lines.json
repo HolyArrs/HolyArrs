@@ -2477,5 +2477,6 @@
 	"server.library.files-of-linked-to-the-album": "{name}: ลิงก์ {linked} ไฟล์จาก {folder} กับอัลบั้มด้วยตนเอง",
 	"server.accounts.did-not-make-your-account-try": "{name} ไม่ได้สร้างบัญชีของคุณ ลองใหม่อีกครั้งในอีกสักครู่ หรือถามผู้ที่ส่งลิงก์",
 	"server.accounts.that-name-is-taken-on-pick": "ชื่อนี้ถูกใช้แล้วบน {name} โปรดเลือกชื่ออื่น",
-	"server.accounts.the-media-server-this-invite-makes": "เซิร์ฟเวอร์สื่อที่คำเชิญนี้สร้างบัญชีไม่ได้เชื่อมต่ออยู่แล้ว โปรดถามผู้ที่ส่งลิงก์"
+	"server.accounts.the-media-server-this-invite-makes": "เซิร์ฟเวอร์สื่อที่คำเชิญนี้สร้างบัญชีไม่ได้เชื่อมต่ออยู่แล้ว โปรดถามผู้ที่ส่งลิงก์",
+	"server.downloads.could-not-set-the-source-s": "ตั้งเป้าหมายการซีดของแหล่งใน {name} ไม่ได้: {error}"
 }
