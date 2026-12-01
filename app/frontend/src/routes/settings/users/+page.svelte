@@ -71,6 +71,7 @@
 		used: Record<LimitKind, number>;
 		no_limit: boolean;
 		qualities?: PersonQualities;
+		folders?: { movie: number; show: number };
 	}
 	const limitFields = $derived([
 		{ kind: 'movies', key: 'movies_per_week', label: t('settings.users.movieReq') },
@@ -81,6 +82,9 @@
 	// Every line of what people can ask for, and the edited person's own choice of them.
 	let qualityLines = $state<{ movie: QualityLine[]; show: QualityLine[] } | null>(null);
 	let editQualities = $state<PersonQualities>({ movie: null, show: null });
+	// Library folders to pick for the edited person's own requests (none: the Request settings' folder).
+	let libFolders = $state<{ id: number; kind: string; label: string; path: string }[]>([]);
+	let editFolders = $state({ movie: 0, show: 0 });
 	let defaultsPerWeek = $state<Partial<Record<LimitKind, number>>>({});
 	let editLimits = $state<Record<LimitKind, string>>({ movies: '', shows: '', music: '' });
 
@@ -309,6 +313,8 @@
 			music: l?.music_per_week == null ? '' : String(l.music_per_week)
 		};
 		editQualities = { movie: l?.qualities?.movie ?? null, show: l?.qualities?.show ?? null };
+		editFolders = { movie: l?.folders?.movie ?? 0, show: l?.folders?.show ?? 0 };
+		if (l && !libFolders.length) api.get<{ library_folders: typeof libFolders }>('/library-folders').then((r) => (libFolders = r.library_folders)).catch(() => {});
 		dialog?.showModal();
 	}
 
@@ -337,8 +343,8 @@
 		if (row) {
 			// People who approve have no weekly limit to edit: their stored values go back as they are, beside the qualities.
 			const own = row.no_limit
-				? { movies_per_week: row.movies_per_week, shows_per_week: row.shows_per_week, music_per_week: row.music_per_week, qualities: editQualities }
-				: { movies_per_week: limitValue(editLimits.movies), shows_per_week: limitValue(editLimits.shows), music_per_week: limitValue(editLimits.music), qualities: editQualities };
+				? { movies_per_week: row.movies_per_week, shows_per_week: row.shows_per_week, music_per_week: row.music_per_week, qualities: editQualities, folders: editFolders }
+				: { movies_per_week: limitValue(editLimits.movies), shows_per_week: limitValue(editLimits.shows), music_per_week: limitValue(editLimits.music), qualities: editQualities, folders: editFolders };
 			if (Object.values(own).includes(undefined)) {
 				toasts.push(t('settings.users.limitInvalid'), 'fail', { body: t('settings.users.limitInvalidBody') });
 				return;
@@ -632,6 +638,30 @@
 				</fieldset>
 			{:else if limits[editing.id]?.no_limit}
 				<p class="hint">{t('settings.users.noWeeklyLimit', { name: editing.name })}</p>
+			{/if}
+			{#if limits[editing.id] && libFolders.some((f) => f.kind === 'movie' || f.kind === 'show')}
+				<fieldset class="field" aria-describedby="folders-hint">
+					<legend class="label">{t('settings.users.folders')}</legend>
+					<div class="limit-row">
+						<Field id="person-movie-folder" label={t('settings.users.movieFolder')}>
+							<select id="person-movie-folder" class="input" bind:value={editFolders.movie}>
+								<option value={0}>{t('settings.users.sameAsSettings')}</option>
+								{#each libFolders.filter((f) => f.kind === 'movie') as f (f.id)}
+									<option value={f.id}>{f.label || f.path}</option>
+								{/each}
+							</select>
+						</Field>
+						<Field id="person-show-folder" label={t('settings.users.showFolder')}>
+							<select id="person-show-folder" class="input" bind:value={editFolders.show}>
+								<option value={0}>{t('settings.users.sameAsSettings')}</option>
+								{#each libFolders.filter((f) => f.kind === 'show') as f (f.id)}
+									<option value={f.id}>{f.label || f.path}</option>
+								{/each}
+							</select>
+						</Field>
+					</div>
+					<span id="folders-hint" class="hint">{t('settings.users.foldersHint')}</span>
+				</fieldset>
 			{/if}
 			{#if limits[editing.id] && qualityLines}
 				<QualityPicker lines={qualityLines} bind:value={editQualities} />

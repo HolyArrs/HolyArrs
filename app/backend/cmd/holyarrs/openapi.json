@@ -8836,6 +8836,10 @@
             "application/json": {
               "schema": {
                 "properties": {
+                  "folders": {
+                    "description": "The Library folders this person's approved requests land in: {\"movie\": id, \"show\": id}, 0 for the Request settings' folder.",
+                    "type": "object"
+                  },
                   "movies_per_week": {
                     "maximum": 1000,
                     "minimum": 0,

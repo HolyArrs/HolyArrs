@@ -351,7 +351,9 @@ func (s *Service) addForAsk(ctx context.Context, a domain.Ask, set Settings, opt
 	if err != nil {
 		return 0, false, err
 	}
-	if set, err = s.animePlace(ctx, a, set, opt, tid != 0); err != nil {
+	if mine, ok := s.personPlace(ctx, a, set); ok {
+		set = mine
+	} else if set, err = s.animePlace(ctx, a, set, opt, tid != 0); err != nil {
 		return 0, false, err
 	}
 	if err := askedRules(ctx, db, a, &opt, set.FourKLibraryFolderID, set.FourKPickRulesID, set.LibraryFolderID); err != nil {
