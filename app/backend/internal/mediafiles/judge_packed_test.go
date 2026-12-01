@@ -22,6 +22,8 @@ func TestPackedNever(t *testing.T) {
 		{"on, name says 7z", true, plain + ".7z", nil, true},
 		{"on, only rar parts", true, plain, []string{"x/a.rar", "x/a.r00", "x/a.r01"}, true},
 		{"on, name says zip only in a title", true, "Zip.2013.1080p.WEB-DL.DDP5.1.H.264-GRP", nil, false},
+		{"on, title word Rar", true, "Rar.2020.1080p.WEB-DL.DDP5.1.H.264-GRP", nil, false},
+		{"on, music tracks beside scans.zip", true, plain, []string{"a/01.flac", "a/scans.zip"}, false},
 		{"on, only a zip", true, plain, []string{"a.zip", "a.nfo"}, true},
 		{"on, video beside archive", true, plain, []string{"a.mkv", "extras.rar"}, false},
 		{"on, video only", true, plain, []string{"a.MKV"}, false},

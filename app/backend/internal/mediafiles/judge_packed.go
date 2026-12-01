@@ -13,7 +13,8 @@ func packedFiles(files []string) bool {
 	for _, f := range files {
 		ext := strings.ToLower(path.Ext(f))
 		switch ext {
-		case ".mkv", ".mp4", ".avi", ".m4v", ".mov", ".wmv", ".ts", ".m2ts", ".mpg", ".mpeg", ".webm", ".iso":
+		case ".mkv", ".mp4", ".avi", ".m4v", ".mov", ".wmv", ".ts", ".m2ts", ".mpg", ".mpeg", ".webm", ".iso", ".vob", ".flv", ".mts",
+			".flac", ".mp3", ".m4a", ".aac", ".ogg", ".opus", ".wav", ".wma", ".ape", ".wv", ".dsf", ".aiff":
 			return false
 		case ".rar", ".zip", ".7z":
 			archive = true
