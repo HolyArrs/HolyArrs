@@ -2427,6 +2427,8 @@
 	"server.migrate.holyarrs-reads-tmdb-lists-and-public-3": "HolyArrs čita samo TMDB popise i javne Trakt popise; ovaj popis ostaje u Sonarru",
 	"server.migrate.holyarrs-reads-trakt-lists-and-watchlists-2": "HolyArrs čita Trakt popise i popise za gledanje; popis pogledanog ili zbirke ostaje u Sonarru",
 	"server.mediaservers.send-keys-scan-true": "pošalji {\"keys\": [\"...\"], \"scan\": true}",
+	"server.mediaservers.only-plex-jellyfin-and-emby-libraries": "kao svoje se mogu računati samo Plex, Jellyfin i Emby knjižnice",
+	"server.mediaservers.send-keys": "pošalji {\"keys\": [\"...\"]}",
 	"server.plugins.language-packs-are-not-set-up": "jezični paketi nisu postavljeni u ovoj verziji",
 	"server.plugins.language-packs-can-t-be-installed": "jezični paketi ne mogu se instalirati: ovoj verziji nedostaje ključ za potpis",
 	"server.plugins.no-pack-for-this-language-and": "nema paketa za ovaj jezik i verziju aplikacije",
@@ -2474,5 +2476,8 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "njegova mapa {dir} pripada drugom filmu u Knjižnici",
 	"server.library.emptied-from-in-the-holding-folder": "Ispražnjeno: {removed} iz {name} u mapi za zadržavanje ({label})",
 	"server.plugins.couldn-t-reach-the-plugin-site": "Stranica dodataka nije dostupna",
-	"server.library.files-of-linked-to-the-album": "{name}: datoteke iz {folder} ručno povezane s albumom: {linked}"
+	"server.library.files-of-linked-to-the-album": "{name}: datoteke iz {folder} ručno povezane s albumom: {linked}",
+	"server.accounts.did-not-make-your-account-try": "{name} nije napravio tvoj račun; pokušaj ponovno za trenutak ili pitaj onoga tko je poslao poveznicu",
+	"server.accounts.that-name-is-taken-on-pick": "to ime je zauzeto na {name}; odaberi drugo",
+	"server.accounts.the-media-server-this-invite-makes": "medijski poslužitelj na kojem ova pozivnica pravi račun više nije povezan; pitaj onoga tko je poslao poveznicu"
 }

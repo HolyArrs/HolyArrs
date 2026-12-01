@@ -16,6 +16,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediaservers"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/requests"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/shows"
@@ -233,6 +234,8 @@ type LookupView struct {
 	metadata.Movie
 	TitleID  int64 `json:"title_id,omitempty"` // set when already in the Library
 	NeverAdd bool  `json:"never_add"`
+	// OwnedOn names the media servers holding it in a library counted as owned.
+	OwnedOn []string `json:"owned_on,omitempty"`
 	// Ask is the open request for it, if someone asked.
 	Ask *requests.AskBrief `json:"ask,omitempty"`
 	// Ask4K is the open request for a 4K copy, if someone asked.
@@ -288,6 +291,10 @@ func (h *TitleHandlers) lookupTitles(w http.ResponseWriter, r *http.Request) {
 			v.Hidden = hidden
 			var err error
 			if v.TitleID, err = library.TitleByTMDB(r.Context(), db, id); err != nil {
+				webserver.Internal(w, "api", err)
+				return
+			}
+			if v.OwnedOn, err = mediaservers.OwnedOn(r.Context(), db, "movie", m.IDs); err != nil {
 				webserver.Internal(w, "api", err)
 				return
 			}

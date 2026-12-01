@@ -2427,6 +2427,8 @@
 	"server.migrate.holyarrs-reads-tmdb-lists-and-public-3": "HolyArrs อ่านเฉพาะรายการ TMDB และรายการ Trakt สาธารณะ รายการนี้ยังอยู่ใน Sonarr",
 	"server.migrate.holyarrs-reads-trakt-lists-and-watchlists-2": "HolyArrs อ่านรายการ Trakt และรายการที่ต้องการดู รายการที่ดูแล้วหรือคอลเลกชันยังอยู่ใน Sonarr",
 	"server.mediaservers.send-keys-scan-true": "ส่ง {\"keys\": [\"...\"], \"scan\": true}",
+	"server.mediaservers.only-plex-jellyfin-and-emby-libraries": "นับเป็นของที่มีได้เฉพาะคลังของ Plex, Jellyfin และ Emby",
+	"server.mediaservers.send-keys": "ส่ง {\"keys\": [\"...\"]}",
 	"server.plugins.language-packs-are-not-set-up": "บิลด์นี้ไม่ได้ตั้งค่าแพ็กภาษา",
 	"server.plugins.language-packs-can-t-be-installed": "ติดตั้งแพ็กภาษาไม่ได้: บิลด์นี้ไม่มีคีย์ลายเซ็น",
 	"server.plugins.no-pack-for-this-language-and": "ไม่มีแพ็กสำหรับภาษาและเวอร์ชันแอปนี้",
@@ -2474,5 +2476,8 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "โฟลเดอร์ {dir} เป็นของภาพยนตร์เรื่องอื่นในคลัง",
 	"server.library.emptied-from-in-the-holding-folder": "ล้าง {removed} จาก {name} ในโฟลเดอร์พักไว้ของ {label} แล้ว",
 	"server.plugins.couldn-t-reach-the-plugin-site": "เข้าถึงเว็บไซต์ปลั๊กอินไม่ได้",
-	"server.library.files-of-linked-to-the-album": "{name}: ลิงก์ {linked} ไฟล์จาก {folder} กับอัลบั้มด้วยตนเอง"
+	"server.library.files-of-linked-to-the-album": "{name}: ลิงก์ {linked} ไฟล์จาก {folder} กับอัลบั้มด้วยตนเอง",
+	"server.accounts.did-not-make-your-account-try": "{name} ไม่ได้สร้างบัญชีของคุณ ลองใหม่อีกครั้งในอีกสักครู่ หรือถามผู้ที่ส่งลิงก์",
+	"server.accounts.that-name-is-taken-on-pick": "ชื่อนี้ถูกใช้แล้วบน {name} โปรดเลือกชื่ออื่น",
+	"server.accounts.the-media-server-this-invite-makes": "เซิร์ฟเวอร์สื่อที่คำเชิญนี้สร้างบัญชีไม่ได้เชื่อมต่ออยู่แล้ว โปรดถามผู้ที่ส่งลิงก์"
 }

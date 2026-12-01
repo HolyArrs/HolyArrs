@@ -460,6 +460,7 @@
 	"discover.titlePage.movie": "फ़िल्म",
 	"discover.titlePage.winsCount": "{n} जीत",
 	"discover.titlePage.alreadyInLibrary": "{name} आपकी लाइब्रेरी में पहले से है",
+	"discover.titlePage.alreadyOnServer": "{name} पहले से {server} पर है",
 	"discover.titleLibrary.couldntUpdateSeason": "सीज़न अपडेट नहीं हो सका",
 	"discover.titleLibrary.couldntUpdateEpisode": "एपिसोड अपडेट नहीं हो सका",
 	"discover.titleLibrary.couldntStartSearch": "खोज शुरू नहीं हो सकी",

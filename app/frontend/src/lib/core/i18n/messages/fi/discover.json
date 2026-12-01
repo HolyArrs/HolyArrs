@@ -460,6 +460,7 @@
 	"discover.titlePage.movie": "Elokuva",
 	"discover.titlePage.winsCount": "{n} voittoa",
 	"discover.titlePage.alreadyInLibrary": "{name} on jo Kirjastossasi",
+	"discover.titlePage.alreadyOnServer": "{name} on jo palvelimella {server}",
 	"discover.titleLibrary.couldntUpdateSeason": "Kauden päivitys epäonnistui",
 	"discover.titleLibrary.couldntUpdateEpisode": "Jakson päivitys epäonnistui",
 	"discover.titleLibrary.couldntStartSearch": "Haun aloitus epäonnistui",

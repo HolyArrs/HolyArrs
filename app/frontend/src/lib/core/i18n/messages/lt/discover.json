@@ -460,6 +460,7 @@
 	"discover.titlePage.movie": "Filmas",
 	"discover.titlePage.winsCount": "Laimėjimų: {n}",
 	"discover.titlePage.alreadyInLibrary": "{name} jau yra jūsų Bibliotekoje",
+	"discover.titlePage.alreadyOnServer": "{name} jau yra serveryje {server}",
 	"discover.titleLibrary.couldntUpdateSeason": "Nepavyko atnaujinti sezono",
 	"discover.titleLibrary.couldntUpdateEpisode": "Nepavyko atnaujinti epizodo",
 	"discover.titleLibrary.couldntStartSearch": "Nepavyko paleisti paieškos",

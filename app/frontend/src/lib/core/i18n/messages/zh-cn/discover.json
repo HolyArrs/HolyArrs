@@ -460,6 +460,7 @@
 	"discover.titlePage.movie": "电影",
 	"discover.titlePage.winsCount": "获奖 {n} 项",
 	"discover.titlePage.alreadyInLibrary": "{name} 已在你的媒体库中",
+	"discover.titlePage.alreadyOnServer": "{name} 已在 {server} 上",
 	"discover.titleLibrary.couldntUpdateSeason": "无法更新这一季",
 	"discover.titleLibrary.couldntUpdateEpisode": "无法更新这一集",
 	"discover.titleLibrary.couldntStartSearch": "无法开始搜索",

@@ -2427,6 +2427,8 @@
 	"server.migrate.holyarrs-reads-tmdb-lists-and-public-3": "HolyArrs קורא רק רשימות TMDB ורשימות Trakt ציבוריות; הרשימה הזו נשארת ב־Sonarr",
 	"server.migrate.holyarrs-reads-trakt-lists-and-watchlists-2": "HolyArrs קורא רשימות ורשימות צפייה של Trakt; רשימת נצפה או קולקציה נשארת ב־Sonarr",
 	"server.mediaservers.send-keys-scan-true": "שלח {\"keys\": [\"...\"], \"scan\": true}",
+	"server.mediaservers.only-plex-jellyfin-and-emby-libraries": "רק ספריות Plex, Jellyfin ו-Emby יכולות להיחשב בבעלותך",
+	"server.mediaservers.send-keys": "שלח {\"keys\": [\"...\"]}",
 	"server.plugins.language-packs-are-not-set-up": "חבילות שפה לא הוגדרו בגרסה זו",
 	"server.plugins.language-packs-can-t-be-installed": "לא ניתן להתקין חבילות שפה: לגרסה זו אין מפתח חתימה",
 	"server.plugins.no-pack-for-this-language-and": "אין חבילה לשפה ולגרסת האפליקציה האלה",
@@ -2474,5 +2476,8 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "התיקייה שלו {dir} שייכת לסרט אחר בספרייה",
 	"server.library.emptied-from-in-the-holding-folder": "{removed} רוקנו מ־{name} בתיקיית ההמתנה של {label}",
 	"server.plugins.couldn-t-reach-the-plugin-site": "לא ניתן להגיע לאתר התוספים",
-	"server.library.files-of-linked-to-the-album": "{name}: {linked} קבצים מ-{folder} קושרו לאלבום ידנית"
+	"server.library.files-of-linked-to-the-album": "{name}: {linked} קבצים מ-{folder} קושרו לאלבום ידנית",
+	"server.accounts.did-not-make-your-account-try": "{name} לא יצר את החשבון שלך; נסה שוב בעוד רגע או שאל את מי ששלח את הקישור",
+	"server.accounts.that-name-is-taken-on-pick": "השם הזה תפוס ב־{name}; בחר שם אחר",
+	"server.accounts.the-media-server-this-invite-makes": "שרת המדיה שבו ההזמנה הזו יוצרת חשבון כבר לא מחובר; שאל את מי ששלח את הקישור"
 }

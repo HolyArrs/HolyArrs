@@ -114,6 +114,7 @@ age
 ageHours
 ageMinutes
 age_seconds
+agree
 ai
 ai_translated
 airDate
@@ -364,6 +365,7 @@ characters
 chart_rank
 chart_region
 chat_id
+check
 check_on
 checked
 checked_at
@@ -526,6 +528,7 @@ digital_date
 dir
 directors
 disabled_reason
+disagree
 disambiguation
 disc
 disc_count
@@ -807,6 +810,7 @@ good_enough_points
 good_enough_to
 grab_spacing_seconds
 grabs
+grabs_30d
 grabs_per_window
 grant_types
 grants
@@ -883,6 +887,7 @@ i
 icon
 icon_url
 id
+id_files
 ids
 ignore_picture_tracks
 illegal
@@ -1008,6 +1013,7 @@ last_checked
 last_error
 last_failure
 last_good
+last_grab
 last_history_update
 last_job
 last_job_ended
@@ -1048,6 +1054,7 @@ length_min
 length_ms
 level
 lib
+libraries
 library
 library_folder_id
 library_folders
@@ -1135,7 +1142,9 @@ me
 media
 mediaInfo
 mediaServerType
+media_libraries
 media_server
+media_server_name
 media_type
 mediatype
 meets_version
@@ -1398,6 +1407,7 @@ overviewTranslations
 own_keys_note
 own_only
 owned
+owned_on
 owned_titles
 owner
 owner_active
@@ -1779,6 +1789,7 @@ season_count
 season_folder_pattern
 season_folders
 season_number
+season_numbers
 season_pack_prefer
 season_pack_upgrade
 season_title

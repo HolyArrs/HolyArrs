@@ -460,6 +460,7 @@
 	"discover.titlePage.movie": "Pelikula",
 	"discover.titlePage.winsCount": "{n} panalo",
 	"discover.titlePage.alreadyInLibrary": "Nasa Library mo na ang {name}",
+	"discover.titlePage.alreadyOnServer": "Nasa {server} na ang {name}",
 	"discover.titleLibrary.couldntUpdateSeason": "Hindi na-update ang season",
 	"discover.titleLibrary.couldntUpdateEpisode": "Hindi na-update ang episode",
 	"discover.titleLibrary.couldntStartSearch": "Hindi masimulan ang paghahanap",

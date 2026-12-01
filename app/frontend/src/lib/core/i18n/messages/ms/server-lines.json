@@ -2427,6 +2427,8 @@
 	"server.migrate.holyarrs-reads-tmdb-lists-and-public-3": "HolyArrs hanya membaca senarai TMDB dan senarai Trakt awam; senarai ini kekal dalam Sonarr",
 	"server.migrate.holyarrs-reads-trakt-lists-and-watchlists-2": "HolyArrs membaca senarai dan senarai tontonan Trakt; senarai ditonton atau koleksi kekal dalam Sonarr",
 	"server.mediaservers.send-keys-scan-true": "hantar {\"keys\": [\"...\"], \"scan\": true}",
+	"server.mediaservers.only-plex-jellyfin-and-emby-libraries": "hanya pustaka Plex, Jellyfin dan Emby boleh dikira sebagai milik",
+	"server.mediaservers.send-keys": "hantar {\"keys\": [\"...\"]}",
 	"server.plugins.language-packs-are-not-set-up": "pek bahasa tidak disediakan dalam binaan ini",
 	"server.plugins.language-packs-can-t-be-installed": "pek bahasa tidak boleh dipasang: binaan ini tiada kunci tandatangan",
 	"server.plugins.no-pack-for-this-language-and": "tiada pek untuk bahasa dan versi aplikasi ini",
@@ -2474,5 +2476,8 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "foldernya {dir} milik filem lain dalam Pustaka",
 	"server.library.emptied-from-in-the-holding-folder": "{removed} dikosongkan daripada {name} dalam folder penahan {label}",
 	"server.plugins.couldn-t-reach-the-plugin-site": "Tidak dapat mencapai laman pemalam",
-	"server.library.files-of-linked-to-the-album": "{name}: {linked} fail daripada {folder} dipautkan kepada album secara manual"
+	"server.library.files-of-linked-to-the-album": "{name}: {linked} fail daripada {folder} dipautkan kepada album secara manual",
+	"server.accounts.did-not-make-your-account-try": "{name} tidak mencipta akaun anda; cuba lagi sebentar lagi atau tanya penghantar pautan",
+	"server.accounts.that-name-is-taken-on-pick": "nama itu sudah digunakan di {name}; pilih yang lain",
+	"server.accounts.the-media-server-this-invite-makes": "pelayan media tempat jemputan ini mencipta akaun sudah tidak disambungkan; tanya penghantar pautan"
 }

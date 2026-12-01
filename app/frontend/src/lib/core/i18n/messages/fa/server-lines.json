@@ -2427,6 +2427,8 @@
 	"server.migrate.holyarrs-reads-tmdb-lists-and-public-3": "HolyArrs فقط فهرست‌های TMDB و فهرست‌های عمومی Trakt را می‌خواند؛ این فهرست در Sonarr می‌ماند",
 	"server.migrate.holyarrs-reads-trakt-lists-and-watchlists-2": "HolyArrs فهرست‌ها و فهرست‌های تماشای Trakt را می‌خواند؛ فهرست دیده‌شده یا مجموعه در Sonarr می‌ماند",
 	"server.mediaservers.send-keys-scan-true": "بفرست {\"keys\": [\"...\"], \"scan\": true}",
+	"server.mediaservers.only-plex-jellyfin-and-emby-libraries": "فقط کتابخانه‌های Plex، Jellyfin و Emby می‌توانند موجود حساب شوند",
+	"server.mediaservers.send-keys": "بفرست {\"keys\": [\"...\"]}",
 	"server.plugins.language-packs-are-not-set-up": "بسته‌های زبان در این نسخه راه‌اندازی نشده‌اند",
 	"server.plugins.language-packs-can-t-be-installed": "بسته‌های زبان نصب نمی‌شوند: این نسخه کلید امضا ندارد",
 	"server.plugins.no-pack-for-this-language-and": "برای این زبان و نسخه برنامه بسته‌ای نیست",
@@ -2474,5 +2476,8 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "پوشهٔ آن {dir} متعلق به فیلم دیگری در کتابخانه است",
 	"server.library.emptied-from-in-the-holding-folder": "{removed} از {name} در پوشه نگه‌داری {label} خالی شد",
 	"server.plugins.couldn-t-reach-the-plugin-site": "دسترسی به سایت افزونه‌ها ممکن نشد",
-	"server.library.files-of-linked-to-the-album": "{name}: {linked} فایل از {folder} به‌صورت دستی به آلبوم پیوند خورد"
+	"server.library.files-of-linked-to-the-album": "{name}: {linked} فایل از {folder} به‌صورت دستی به آلبوم پیوند خورد",
+	"server.accounts.did-not-make-your-account-try": "{name} حساب شما را نساخت؛ کمی بعد دوباره امتحان کنید یا از فرستندهٔ پیوند بپرسید",
+	"server.accounts.that-name-is-taken-on-pick": "این نام در {name} گرفته شده است؛ نام دیگری انتخاب کنید",
+	"server.accounts.the-media-server-this-invite-makes": "سرور رسانه‌ای که این دعوت روی آن حساب می‌سازد دیگر وصل نیست؛ از فرستندهٔ پیوند بپرسید"
 }

@@ -2427,6 +2427,8 @@
 	"server.migrate.holyarrs-reads-tmdb-lists-and-public-3": "HolyArrs leest alleen TMDB-lijsten en openbare Trakt-lijsten; deze lijst blijft in Sonarr",
 	"server.migrate.holyarrs-reads-trakt-lists-and-watchlists-2": "HolyArrs leest Trakt-lijsten en kijklijsten; een lijst met bekeken titels of een collectielijst blijft in Sonarr",
 	"server.mediaservers.send-keys-scan-true": "stuur {\"keys\": [\"...\"], \"scan\": true}",
+	"server.mediaservers.only-plex-jellyfin-and-emby-libraries": "alleen bibliotheken van Plex, Jellyfin en Emby kunnen als in bezit tellen",
+	"server.mediaservers.send-keys": "stuur {\"keys\": [\"...\"]}",
 	"server.plugins.language-packs-are-not-set-up": "taalpakketten zijn in deze build niet ingesteld",
 	"server.plugins.language-packs-can-t-be-installed": "taalpakketten kunnen niet worden geïnstalleerd: deze build heeft geen ondertekeningssleutel",
 	"server.plugins.no-pack-for-this-language-and": "geen pakket voor deze taal en app-versie",
@@ -2474,5 +2476,8 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "de map {dir} hoort bij een andere film in de Bibliotheek",
 	"server.library.emptied-from-in-the-holding-folder": "{removed} geleegd uit {name} in de map voor vastgehouden bestanden van {label}",
 	"server.plugins.couldn-t-reach-the-plugin-site": "Kan de pluginsite niet bereiken",
-	"server.library.files-of-linked-to-the-album": "{name}: {linked} bestanden uit {folder} met de hand aan het album gekoppeld"
+	"server.library.files-of-linked-to-the-album": "{name}: {linked} bestanden uit {folder} met de hand aan het album gekoppeld",
+	"server.accounts.did-not-make-your-account-try": "{name} heeft je account niet aangemaakt; probeer het zo opnieuw of vraag het aan wie je de link stuurde",
+	"server.accounts.that-name-is-taken-on-pick": "die naam is al in gebruik op {name}; kies een andere",
+	"server.accounts.the-media-server-this-invite-makes": "de mediaserver waarop deze uitnodiging een account aanmaakt is niet meer verbonden; vraag het aan wie je de link stuurde"
 }
