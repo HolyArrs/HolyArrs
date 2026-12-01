@@ -25,6 +25,7 @@ export { default as PlexFriends } from './PlexFriends.svelte';
 export { default as StreamingServices } from './StreamingServices.svelte';
 export { approveRows, approveChanges, type ApproveRow, type ApproveUser } from './auto-approve.ts';
 export { default as QualityLines } from './QualityLines.svelte';
+export { default as PersonFolders } from './PersonFolders.svelte';
 export { default as QualityPicker } from './QualityPicker.svelte';
 export { default as ReportSheet } from './ReportSheet.svelte';
 export { default as ReportsList } from './ReportsList.svelte';

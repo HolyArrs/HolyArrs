@@ -223,6 +223,9 @@ func (s *Service) decideAsk(ctx context.Context, id int64, by Person, opt Approv
 	case "show":
 		tid, kept, err = s.addShowForAsk(ctx, a, set, opt, by)
 	case "artist":
+		if mine, ok := s.personPlace(ctx, a, set); ok {
+			set = mine
+		}
 		tid, err = s.addArtistForAsk(ctx, a, set, opt, by)
 	default:
 		tid, kept, err = s.addForAsk(ctx, a, set, opt, by)
@@ -352,7 +355,9 @@ func (s *Service) addForAsk(ctx context.Context, a domain.Ask, set Settings, opt
 		return 0, false, err
 	}
 	lineFolder(ctx, db, a, set, &opt)
-	if set, err = s.animePlace(ctx, a, set, opt, tid != 0); err != nil {
+	if mine, ok := s.personPlace(ctx, a, set); ok {
+		set = mine
+	} else if set, err = s.animePlace(ctx, a, set, opt, tid != 0); err != nil {
 		return 0, false, err
 	}
 	if err := askedRules(ctx, db, a, &opt, set.FourKLibraryFolderID, set.FourKPickRulesID, set.LibraryFolderID); err != nil {

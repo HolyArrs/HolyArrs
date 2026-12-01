@@ -129,3 +129,12 @@ export interface PersonQualities {
 	movie: string[] | null;
 	show: string[] | null;
 }
+
+/** One person's row of weekly limits, their quality choice and their folders, as the person editor reads it. */
+export interface LimitRow extends PersonLimit {
+	user_id: number;
+	used: Record<LimitKind, number>;
+	no_limit: boolean;
+	qualities?: PersonQualities;
+	folders?: { movie: number; show: number; music: number };
+}
