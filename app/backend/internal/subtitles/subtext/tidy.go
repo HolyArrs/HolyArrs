@@ -115,7 +115,7 @@ var (
 	beforePFr = regexp.MustCompile(` +([,.])`) // French keeps its space before ? ! : ;
 	commaGlue = regexp.MustCompile(`(\p{Ll}),(\p{L})`)
 	stopGlue  = regexp.MustCompile(`(\p{Ll}{2})\.(\p{Lu})`)
-	dashLead  = regexp.MustCompile(`^[-–—]\s*`)
+	dashLead  = regexp.MustCompile(`^[-–—]\s*([^\s\d]|$)`) // not "-5 degrees"
 	notNames  = map[string]bool{"OK": true, "NO": true, "YES": true, "OH": true, "HEY": true, "NOTE": true, "PS": true}
 )
 
@@ -160,8 +160,27 @@ func isMidAd(text, lang string) bool {
 			return true
 		}
 	}
-	return urlRe.MatchString(low) && isAd(text, lang)
+	if !urlRe.MatchString(low) {
+		return false
+	}
+	for _, w := range midVerbs {
+		if strings.Contains(low, w) {
+			return true
+		}
+	}
+	for _, l := range []string{"", baseLang(lang)} {
+		for _, w := range adWords[l] {
+			if strings.Contains(low, w) {
+				return true
+			}
+		}
+	}
+	return false
 }
+
+// midVerbs are the calls that make a web address an ad mid-file. Softer words
+// such as "get" stay dialogue there.
+var midVerbs = []string{"visit", "download", "subscribe"}
 
 func isEmoji(r rune) bool {
 	return r >= 0x1F000 && r <= 0x1FAFF || r >= 0x2600 && r <= 0x27BF && r != 0x266A && r != 0x266B || r == 0xFE0F || r == 0x200D
@@ -261,7 +280,7 @@ func dashLines(lines []string) []string {
 	for i, l := range lines {
 		if dashLead.MatchString(l) {
 			any = true
-			lines[i] = "- " + dashLead.ReplaceAllString(l, "")
+			lines[i] = "- " + dashLead.ReplaceAllString(l, "$1")
 		}
 	}
 	if any && !strings.HasPrefix(lines[0], "- ") {
