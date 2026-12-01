@@ -2478,5 +2478,9 @@
 	"server.accounts.this-issuer-is-on-your-local": "este emissor está na sua rede local; defina HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true para permiti-lo",
 	"server.accounts.did-not-make-your-account-try": "{name} não criou sua conta; tente de novo daqui a pouco ou pergunte a quem enviou o link",
 	"server.accounts.that-name-is-taken-on-pick": "esse nome já está em uso em {name}; escolha outro",
-	"server.accounts.the-media-server-this-invite-makes": "o servidor de mídia em que este convite cria uma conta não está mais conectado; pergunte a quem enviou o link"
+	"server.accounts.the-media-server-this-invite-makes": "o servidor de mídia em que este convite cria uma conta não está mais conectado; pergunte a quem enviou o link",
+	"server.accounts.pick-home-explore-popular-or-library": "escolha início, explorar, populares ou Biblioteca",
+	"server.importer.the-downloaded-file-is-a-link": "o arquivo baixado é um link para um arquivo que não existe; confira se o disco para onde ele aponta está montado no HolyArrs e importe de novo",
+	"server.library.a-library-file-was-saved-to": "Um arquivo da Biblioteca foi salvo em um dispositivo",
+	"server.library.library-folder-of-files-are-gone-2": "Pasta da Biblioteca {label}: {gone} de {known} arquivos sumiram de uma vez; um disco ou compartilhamento não está montado? Nenhum arquivo foi marcado como faltando"
 }

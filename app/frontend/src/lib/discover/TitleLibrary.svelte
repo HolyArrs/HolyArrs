@@ -4,7 +4,6 @@
 	import { t, appLocale } from '#lib/core/i18n/i18n.svelte.ts';
 	import TitleSection from '#lib/ui/TitleSection.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
-	import { partlyKept } from '#lib/mediafiles/library-state.ts';
 	import Menu, { type MenuItem } from '#lib/ui/Menu.svelte';
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import TitleTags from './TitleTags.svelte';
@@ -12,7 +11,7 @@
 	import { addedOn, airWords, epFile, fileLangs as langs, pathEnd, epQuality, epTone, getAllMissingShown, nothingQueuedKey, searchQueued, showOffHint, qOrder, qHints, subsCodes } from './title-library-words.ts'; import SeasonPacksRow from './SeasonPacksRow.svelte'; import TitleLeftovers from './TitleLeftovers.svelte';
 	import { ShowVersions, SeasonToolsSheet, EpisodeSheet, chosenWhy, type SheetEpisode } from '#lib/shows/index.ts';
 	import { HistoryLine as CompactRow, isRoutine, groupDownloads, downloadTone, FilePoints } from '#lib/downloads/index.ts';
-	import { leftInDownloader, qualityBadges, saveHref, ShowDeleteDialog, standInFolder, splitSteps, TitleHeldCopies, followJob, type JobView, type RenameStep } from '#lib/mediafiles/index.ts';
+	import { leftInDownloader, partlyKept, qualityBadges, saveHref, ShowDeleteDialog, standInFolder, splitSteps, TitleHeldCopies, followJob, type JobView, type RenameStep } from '#lib/mediafiles/index.ts';
 	import { copyBadges, MovieVersions } from '#lib/movies/index.ts';
 	import { SubtitlePanel, type TitleSubtitles } from '#lib/subtitles/index.ts';
 	import { goto } from '$app/navigation';

@@ -2478,5 +2478,9 @@
 	"server.accounts.this-issuer-is-on-your-local": "ten wystawca jest w Twojej sieci lokalnej; ustaw HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true, aby go zezwolić",
 	"server.accounts.did-not-make-your-account-try": "{name} nie utworzył Twojego konta; spróbuj ponownie za chwilę lub zapytaj osobę, która wysłała link",
 	"server.accounts.that-name-is-taken-on-pick": "ta nazwa jest zajęta na {name}; wybierz inną",
-	"server.accounts.the-media-server-this-invite-makes": "serwer multimediów, na którym to zaproszenie tworzy konto, nie jest już połączony; zapytaj osobę, która wysłała link"
+	"server.accounts.the-media-server-this-invite-makes": "serwer multimediów, na którym to zaproszenie tworzy konto, nie jest już połączony; zapytaj osobę, która wysłała link",
+	"server.accounts.pick-home-explore-popular-or-library": "wybierz start, odkrywaj, popularne lub bibliotekę",
+	"server.importer.the-downloaded-file-is-a-link": "pobrany plik to link do pliku, którego nie ma; sprawdź, czy dysk, na który wskazuje, jest zamontowany w HolyArrs, i zaimportuj ponownie",
+	"server.library.a-library-file-was-saved-to": "Plik z biblioteki został zapisany na urządzeniu",
+	"server.library.library-folder-of-files-are-gone-2": "Folder biblioteki {label}: {gone} z {known} plików zniknęło naraz; czy dysk lub udział nie jest zamontowany? Żaden plik nie został oznaczony jako brakujący"
 }

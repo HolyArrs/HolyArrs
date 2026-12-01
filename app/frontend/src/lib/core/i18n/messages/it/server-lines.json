@@ -2478,5 +2478,9 @@
 	"server.accounts.this-issuer-is-on-your-local": "questo emittente è sulla tua rete locale; imposta HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true per consentirlo",
 	"server.accounts.did-not-make-your-account-try": "{name} non ha creato il tuo account; riprova tra poco o chiedi a chi ti ha mandato il link",
 	"server.accounts.that-name-is-taken-on-pick": "quel nome è già usato su {name}; scegline un altro",
-	"server.accounts.the-media-server-this-invite-makes": "il server multimediale su cui questo invito crea un account non è più collegato; chiedi a chi ti ha mandato il link"
+	"server.accounts.the-media-server-this-invite-makes": "il server multimediale su cui questo invito crea un account non è più collegato; chiedi a chi ti ha mandato il link",
+	"server.accounts.pick-home-explore-popular-or-library": "scegli home, esplora, popolari o Libreria",
+	"server.importer.the-downloaded-file-is-a-link": "il file scaricato è un collegamento a un file che non c'è; controlla che il disco a cui punta sia montato in HolyArrs, poi importa di nuovo",
+	"server.library.a-library-file-was-saved-to": "Un file della Libreria è stato salvato su un dispositivo",
+	"server.library.library-folder-of-files-are-gone-2": "Cartella della Libreria {label}: {gone} file su {known} sono spariti tutti insieme; un disco o una condivisione non è montato? Nessun file è stato segnato come mancante"
 }

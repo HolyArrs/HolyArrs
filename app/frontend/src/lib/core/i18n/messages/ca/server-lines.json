@@ -2478,5 +2478,9 @@
 	"server.accounts.this-issuer-is-on-your-local": "aquest emissor és a la vostra xarxa local; definiu HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true per permetre'l",
 	"server.accounts.did-not-make-your-account-try": "{name} no ha creat el teu compte; torna-ho a provar d’aquí a una estona o pregunta a qui t’ha enviat l’enllaç",
 	"server.accounts.that-name-is-taken-on-pick": "aquest nom ja s’utilitza a {name}; tria’n un altre",
-	"server.accounts.the-media-server-this-invite-makes": "el servidor multimèdia on aquesta invitació crea un compte ja no està connectat; pregunta a qui t’ha enviat l’enllaç"
+	"server.accounts.the-media-server-this-invite-makes": "el servidor multimèdia on aquesta invitació crea un compte ja no està connectat; pregunta a qui t’ha enviat l’enllaç",
+	"server.accounts.pick-home-explore-popular-or-library": "tria inici, explora, populars o biblioteca",
+	"server.importer.the-downloaded-file-is-a-link": "el fitxer baixat és un enllaç a un fitxer que no hi és; comprova que la unitat a què apunta estigui muntada a HolyArrs i torna a importar",
+	"server.library.a-library-file-was-saved-to": "Un fitxer de la Biblioteca s'ha desat en un dispositiu",
+	"server.library.library-folder-of-files-are-gone-2": "Carpeta de la Biblioteca {label}: {gone} de {known} fitxers han desaparegut alhora; hi ha una unitat o recurs compartit sense muntar? No s'ha marcat cap fitxer com a absent"
 }

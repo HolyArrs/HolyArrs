@@ -2478,5 +2478,9 @@
 	"server.accounts.this-issuer-is-on-your-local": "cet émetteur est sur votre réseau local ; définissez HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true pour l'autoriser",
 	"server.accounts.did-not-make-your-account-try": "{name} n’a pas créé votre compte ; réessayez dans un instant ou demandez à la personne qui a envoyé le lien",
 	"server.accounts.that-name-is-taken-on-pick": "ce nom est déjà pris sur {name} ; choisissez-en un autre",
-	"server.accounts.the-media-server-this-invite-makes": "le serveur multimédia sur lequel cette invitation crée un compte n’est plus connecté ; demandez à la personne qui a envoyé le lien"
+	"server.accounts.the-media-server-this-invite-makes": "le serveur multimédia sur lequel cette invitation crée un compte n’est plus connecté ; demandez à la personne qui a envoyé le lien",
+	"server.accounts.pick-home-explore-popular-or-library": "choisissez accueil, explorer, populaire ou bibliothèque",
+	"server.importer.the-downloaded-file-is-a-link": "le fichier téléchargé est un lien vers un fichier absent ; vérifiez que le disque visé est monté dans HolyArrs, puis importez à nouveau",
+	"server.library.a-library-file-was-saved-to": "Un fichier de la bibliothèque a été enregistré sur un appareil",
+	"server.library.library-folder-of-files-are-gone-2": "Dossier de bibliothèque {label} : {gone} fichiers sur {known} ont disparu d'un coup ; un disque ou un partage n'est-il pas monté ? Aucun fichier n'a été marqué manquant"
 }

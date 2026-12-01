@@ -2478,5 +2478,9 @@
 	"server.accounts.this-issuer-is-on-your-local": "bu yayıncı yerel ağınızda; izin vermek için HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true ayarlayın",
 	"server.accounts.did-not-make-your-account-try": "{name} hesabını oluşturmadı; biraz sonra yeniden dene veya bağlantıyı gönderene sor",
 	"server.accounts.that-name-is-taken-on-pick": "bu ad {name} üzerinde alınmış; başka bir ad seç",
-	"server.accounts.the-media-server-this-invite-makes": "bu davetin hesap oluşturduğu medya sunucusu artık bağlı değil; bağlantıyı gönderene sor"
+	"server.accounts.the-media-server-this-invite-makes": "bu davetin hesap oluşturduğu medya sunucusu artık bağlı değil; bağlantıyı gönderene sor",
+	"server.accounts.pick-home-explore-popular-or-library": "ana sayfa, keşfet, popüler ya da Kütüphane seçin",
+	"server.importer.the-downloaded-file-is-a-link": "indirilen dosya, var olmayan bir dosyaya giden bir bağlantı; gösterdiği sürücünün HolyArrs içinde bağlı olduğunu kontrol edin, sonra yeniden içe aktarın",
+	"server.library.a-library-file-was-saved-to": "Bir Kütüphane dosyası bir cihaza kaydedildi",
+	"server.library.library-folder-of-files-are-gone-2": "{label} Kütüphane klasörü: {known} dosyanın {gone} tanesi bir anda gitti; bir sürücü ya da paylaşım bağlanmamış olabilir mi? Hiçbir dosya eksik olarak işaretlenmedi"
 }

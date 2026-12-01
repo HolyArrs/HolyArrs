@@ -2478,5 +2478,9 @@
 	"server.accounts.this-issuer-is-on-your-local": "ez a kibocsátó a helyi hálózatodon van; az engedélyezéshez állítsd be: HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true",
 	"server.accounts.did-not-make-your-account-try": "A(z) {name} nem hozta létre a fiókodat; próbáld újra kicsit később, vagy kérdezd meg, aki a linket küldte",
 	"server.accounts.that-name-is-taken-on-pick": "ez a név már foglalt a(z) {name} szerveren; válassz másikat",
-	"server.accounts.the-media-server-this-invite-makes": "a médiaszerver, amelyen ez a meghívó fiókot hoz létre, már nincs csatlakoztatva; kérdezd meg, aki a linket küldte"
+	"server.accounts.the-media-server-this-invite-makes": "a médiaszerver, amelyen ez a meghívó fiókot hoz létre, már nincs csatlakoztatva; kérdezd meg, aki a linket küldte",
+	"server.accounts.pick-home-explore-popular-or-library": "válassz kezdőlapot, felfedezést, népszerűt vagy Médiatárat",
+	"server.importer.the-downloaded-file-is-a-link": "a letöltött fájl egy nem létező fájlra mutató hivatkozás; ellenőrizd, hogy a meghajtó, amelyre mutat, csatolva van-e a HolyArrsban, majd importáld újra",
+	"server.library.a-library-file-was-saved-to": "Egy Médiatár-fájl mentve lett egy eszközre",
+	"server.library.library-folder-of-files-are-gone-2": "A(z) {label} Médiatár-mappa: {known} fájlból {gone} egyszerre eltűnt; nincs csatolva egy meghajtó vagy megosztás? Egyetlen fájl sem lett hiányzónak jelölve"
 }

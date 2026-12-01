@@ -2478,5 +2478,9 @@
 	"server.accounts.this-issuer-is-on-your-local": "nasa lokal na network mo ang issuer na ito; itakda ang HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true para payagan ito",
 	"server.accounts.did-not-make-your-account-try": "Hindi ginawa ng {name} ang iyong account; subukang muli mamaya o tanungin ang nagpadala ng link",
 	"server.accounts.that-name-is-taken-on-pick": "may gumagamit na ng pangalang iyan sa {name}; pumili ng iba",
-	"server.accounts.the-media-server-this-invite-makes": "hindi na nakakonekta ang media server kung saan gumagawa ng account ang imbitasyong ito; tanungin ang nagpadala ng link"
+	"server.accounts.the-media-server-this-invite-makes": "hindi na nakakonekta ang media server kung saan gumagawa ng account ang imbitasyong ito; tanungin ang nagpadala ng link",
+	"server.accounts.pick-home-explore-popular-or-library": "piliin ang home, explore, popular o library",
+	"server.importer.the-downloaded-file-is-a-link": "ang na-download na file ay link sa file na wala; tingnan kung naka-mount sa HolyArrs ang drive na tinuturo nito, saka mag-import ulit",
+	"server.library.a-library-file-was-saved-to": "May file mula sa Library na na-save sa isang device",
+	"server.library.library-folder-of-files-are-gone-2": "Library folder {label}: {gone} sa {known} file ang sabay-sabay na nawala; hindi ba naka-mount ang drive o share? Walang file na namarkahang nawawala"
 }

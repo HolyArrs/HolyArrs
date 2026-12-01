@@ -2478,5 +2478,9 @@
 	"server.accounts.this-issuer-is-on-your-local": "এই ইস্যুয়ার আপনার লোকাল নেটওয়ার্কে আছে; অনুমতি দিতে HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true সেট করুন",
 	"server.accounts.did-not-make-your-account-try": "{name} আপনার অ্যাকাউন্ট তৈরি করেনি; একটু পরে আবার চেষ্টা করুন বা যিনি লিংক পাঠিয়েছেন তাঁকে জিজ্ঞাসা করুন",
 	"server.accounts.that-name-is-taken-on-pick": "এই নামটি {name}-এ আগেই নেওয়া; অন্য একটি বেছে নিন",
-	"server.accounts.the-media-server-this-invite-makes": "যে মিডিয়া সার্ভারে এই আমন্ত্রণ অ্যাকাউন্ট তৈরি করে, সেটি আর যুক্ত নেই; যিনি লিংক পাঠিয়েছেন তাঁকে জিজ্ঞাসা করুন"
+	"server.accounts.the-media-server-this-invite-makes": "যে মিডিয়া সার্ভারে এই আমন্ত্রণ অ্যাকাউন্ট তৈরি করে, সেটি আর যুক্ত নেই; যিনি লিংক পাঠিয়েছেন তাঁকে জিজ্ঞাসা করুন",
+	"server.accounts.pick-home-explore-popular-or-library": "হোম, এক্সপ্লোর, জনপ্রিয় বা লাইব্রেরি বেছে নিন",
+	"server.importer.the-downloaded-file-is-a-link": "ডাউনলোড করা ফাইলটি এমন একটি ফাইলের লিংক যা নেই; এটি যে ড্রাইভ দেখায় তা HolyArrs-এ মাউন্ট করা আছে কিনা দেখুন, তারপর আবার ইমপোর্ট করুন",
+	"server.library.a-library-file-was-saved-to": "লাইব্রেরির একটি ফাইল একটি ডিভাইসে সেভ হয়েছে",
+	"server.library.library-folder-of-files-are-gone-2": "লাইব্রেরি ফোল্ডার {label}: {known}টি ফাইলের মধ্যে {gone}টি একসঙ্গে নেই; কোনো ড্রাইভ বা শেয়ার মাউন্ট করা নেই কি? কোনো ফাইল নেই বলে চিহ্নিত হয়নি"
 }

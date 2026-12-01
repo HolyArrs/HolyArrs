@@ -2478,5 +2478,9 @@
 	"server.accounts.this-issuer-is-on-your-local": "यह इश्यूअर आपके लोकल नेटवर्क पर है; अनुमति देने के लिए HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true सेट करें",
 	"server.accounts.did-not-make-your-account-try": "{name} ने आपका अकाउंट नहीं बनाया; थोड़ी देर में फिर कोशिश करें या लिंक भेजने वाले से पूछें",
 	"server.accounts.that-name-is-taken-on-pick": "यह नाम {name} पर पहले से लिया गया है; कोई दूसरा चुनें",
-	"server.accounts.the-media-server-this-invite-makes": "जिस मीडिया सर्वर पर यह इनवाइट अकाउंट बनाता है, वह अब जुड़ा नहीं है; लिंक भेजने वाले से पूछें"
+	"server.accounts.the-media-server-this-invite-makes": "जिस मीडिया सर्वर पर यह इनवाइट अकाउंट बनाता है, वह अब जुड़ा नहीं है; लिंक भेजने वाले से पूछें",
+	"server.accounts.pick-home-explore-popular-or-library": "होम, एक्सप्लोर, लोकप्रिय या लाइब्रेरी चुनें",
+	"server.importer.the-downloaded-file-is-a-link": "डाउनलोड की गई फ़ाइल ऐसी फ़ाइल का लिंक है जो मौजूद नहीं है; जाँचें कि जिस ड्राइव की ओर यह इशारा करती है वह HolyArrs में माउंट है, फिर दोबारा इम्पोर्ट करें",
+	"server.library.a-library-file-was-saved-to": "लाइब्रेरी की एक फ़ाइल किसी डिवाइस पर सेव हुई",
+	"server.library.library-folder-of-files-are-gone-2": "लाइब्रेरी फ़ोल्डर {label}: {known} में से {gone} फ़ाइलें एक साथ गायब हैं; कहीं कोई ड्राइव या शेयर माउंट तो नहीं है? कोई फ़ाइल गुम नहीं मानी गई"
 }

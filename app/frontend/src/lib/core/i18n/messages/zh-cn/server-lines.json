@@ -2478,5 +2478,9 @@
 	"server.accounts.this-issuer-is-on-your-local": "此签发方位于你的本地网络；设置 HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true 以允许它",
 	"server.accounts.did-not-make-your-account-try": "{name} 未能创建你的账号；请稍后重试，或询问发送链接的人",
 	"server.accounts.that-name-is-taken-on-pick": "该名称在 {name} 上已被使用；请换一个",
-	"server.accounts.the-media-server-this-invite-makes": "此邀请用于创建账号的媒体服务器已不再连接；请询问发送链接的人"
+	"server.accounts.the-media-server-this-invite-makes": "此邀请用于创建账号的媒体服务器已不再连接；请询问发送链接的人",
+	"server.accounts.pick-home-explore-popular-or-library": "请选择首页、探索、热门或媒体库",
+	"server.importer.the-downloaded-file-is-a-link": "下载的文件是指向一个不存在文件的链接；请检查它指向的驱动器是否已挂载到 HolyArrs，然后重新导入",
+	"server.library.a-library-file-was-saved-to": "一个媒体库文件已保存到设备",
+	"server.library.library-folder-of-files-are-gone-2": "媒体库文件夹 {label}：{known} 个文件中有 {gone} 个同时消失了；是不是有驱动器或共享目录没有挂载？没有文件被标记为缺失"
 }

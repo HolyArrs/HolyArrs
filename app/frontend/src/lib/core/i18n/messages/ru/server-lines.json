@@ -2478,5 +2478,9 @@
 	"server.accounts.this-issuer-is-on-your-local": "этот издатель находится в вашей локальной сети; задайте HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true, чтобы разрешить его",
 	"server.accounts.did-not-make-your-account-try": "{name} не создал твою учётную запись; попробуй ещё раз чуть позже или спроси того, кто прислал ссылку",
 	"server.accounts.that-name-is-taken-on-pick": "это имя уже занято на {name}; выбери другое",
-	"server.accounts.the-media-server-this-invite-makes": "медиасервер, на котором это приглашение создаёт учётную запись, больше не подключён; спроси того, кто прислал ссылку"
+	"server.accounts.the-media-server-this-invite-makes": "медиасервер, на котором это приглашение создаёт учётную запись, больше не подключён; спроси того, кто прислал ссылку",
+	"server.accounts.pick-home-explore-popular-or-library": "выберите главную, обзор, популярное или Медиатеку",
+	"server.importer.the-downloaded-file-is-a-link": "скачанный файл это ссылка на файл, которого нет; проверьте, что диск, на который она указывает, смонтирован в HolyArrs, и импортируйте снова",
+	"server.library.a-library-file-was-saved-to": "Файл из Медиатеки сохранён на устройство",
+	"server.library.library-folder-of-files-are-gone-2": "Папка Медиатеки {label}: сразу пропало {gone} из {known} файлов; не смонтирован ли диск или общий ресурс? Ни один файл не помечен пропавшим"
 }

@@ -2478,5 +2478,9 @@
 	"server.accounts.this-issuer-is-on-your-local": "המנפיק הזה נמצא ברשת המקומית שלך; הגדר HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true כדי לאפשר אותו",
 	"server.accounts.did-not-make-your-account-try": "{name} לא יצר את החשבון שלך; נסה שוב בעוד רגע או שאל את מי ששלח את הקישור",
 	"server.accounts.that-name-is-taken-on-pick": "השם הזה תפוס ב־{name}; בחר שם אחר",
-	"server.accounts.the-media-server-this-invite-makes": "שרת המדיה שבו ההזמנה הזו יוצרת חשבון כבר לא מחובר; שאל את מי ששלח את הקישור"
+	"server.accounts.the-media-server-this-invite-makes": "שרת המדיה שבו ההזמנה הזו יוצרת חשבון כבר לא מחובר; שאל את מי ששלח את הקישור",
+	"server.accounts.pick-home-explore-popular-or-library": "בחרו בית, גילוי, פופולרי או ספרייה",
+	"server.importer.the-downloaded-file-is-a-link": "הקובץ שהורד הוא קישור לקובץ שלא קיים; בדקו שהכונן שהוא מצביע אליו מחובר ב-HolyArrs, ואז ייבאו שוב",
+	"server.library.a-library-file-was-saved-to": "קובץ מהספרייה נשמר במכשיר",
+	"server.library.library-folder-of-files-are-gone-2": "תיקיית הספרייה {label}: {gone} מתוך {known} קבצים נעלמו בבת אחת; האם כונן או שיתוף לא מחובר? אף קובץ לא סומן כחסר"
 }

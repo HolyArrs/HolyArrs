@@ -2478,5 +2478,9 @@
 	"server.accounts.this-issuer-is-on-your-local": "see väljastaja on sinu kohtvõrgus; lubamiseks määra HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true",
 	"server.accounts.did-not-make-your-account-try": "{name} ei loonud sinu kontot; proovi hetke pärast uuesti või küsi lingi saatjalt",
 	"server.accounts.that-name-is-taken-on-pick": "see nimi on serveris {name} juba kasutusel; vali teine",
-	"server.accounts.the-media-server-this-invite-makes": "meediaserver, kuhu see kutse konto loob, pole enam ühendatud; küsi lingi saatjalt"
+	"server.accounts.the-media-server-this-invite-makes": "meediaserver, kuhu see kutse konto loob, pole enam ühendatud; küsi lingi saatjalt",
+	"server.accounts.pick-home-explore-popular-or-library": "vali avaleht, avasta, populaarne või meediakogu",
+	"server.importer.the-downloaded-file-is-a-link": "allalaaditud fail on link failile, mida pole olemas; kontrolli, et ketas, millele see viitab, on HolyArrsis ühendatud, ja impordi uuesti",
+	"server.library.a-library-file-was-saved-to": "Meediakogu fail salvestati seadmesse",
+	"server.library.library-folder-of-files-are-gone-2": "Meediakogu kaust {label}: {gone} / {known} faili on korraga kadunud; kas ketas või jagatud kaust on ühendamata? Ühtegi faili ei märgitud puuduvaks"
 }

@@ -2478,5 +2478,9 @@
 	"server.accounts.this-issuer-is-on-your-local": "denne udsteder er på dit lokale netværk; sæt HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true for at tillade den",
 	"server.accounts.did-not-make-your-account-try": "{name} oprettede ikke din konto; prøv igen om lidt, eller spørg den, der sendte linket",
 	"server.accounts.that-name-is-taken-on-pick": "det navn er taget på {name}; vælg et andet",
-	"server.accounts.the-media-server-this-invite-makes": "medieserveren, som denne invitation opretter en konto på, er ikke længere forbundet; spørg den, der sendte linket"
+	"server.accounts.the-media-server-this-invite-makes": "medieserveren, som denne invitation opretter en konto på, er ikke længere forbundet; spørg den, der sendte linket",
+	"server.accounts.pick-home-explore-popular-or-library": "vælg forside, udforsk, populært eller bibliotek",
+	"server.importer.the-downloaded-file-is-a-link": "den hentede fil er et link til en fil, der ikke findes; tjek at drevet, den peger på, er monteret i HolyArrs, og importér igen",
+	"server.library.a-library-file-was-saved-to": "En fil fra biblioteket blev gemt på en enhed",
+	"server.library.library-folder-of-files-are-gone-2": "Biblioteksmappen {label}: {gone} af {known} filer er væk på én gang. Er et drev eller en deling ikke monteret? Ingen fil blev markeret som manglende"
 }
