@@ -2485,5 +2485,8 @@
 	"server.accounts.pick-home-explore-popular-or-library": "خانه، کاوش، محبوب یا کتابخانه را انتخاب کنید",
 	"server.importer.the-downloaded-file-is-a-link": "فایل دانلودشده پیوندی به فایلی است که وجود ندارد؛ بررسی کنید درایوی که به آن اشاره می‌کند در HolyArrs متصل شده باشد، سپس دوباره درون‌ریزی کنید",
 	"server.library.a-library-file-was-saved-to": "یک فایل کتابخانه روی یک دستگاه ذخیره شد",
-	"server.library.library-folder-of-files-are-gone-2": "پوشه کتابخانه {label}: {gone} از {known} فایل یک‌جا رفته‌اند؛ شاید یک درایو یا اشتراک نصب نشده؟ هیچ فایلی کم‌شده علامت نخورد"
+	"server.library.library-folder-of-files-are-gone-2": "پوشه کتابخانه {label}: {gone} از {known} فایل یک‌جا رفته‌اند؛ شاید یک درایو یا اشتراک نصب نشده؟ هیچ فایلی کم‌شده علامت نخورد",
+	"server.mediaservers.clean-up-rules-are-not-running": "قوانین پاک‌سازی اجرا نمی‌شوند",
+	"server.mediaservers.send-keep-true-or-keep-false": "بفرست {\"keep\": true} یا {\"keep\": false}",
+	"server.mediaservers.the-rule-could-not-be-read": "قانون خوانده نشد"
 }

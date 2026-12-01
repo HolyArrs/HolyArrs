@@ -2485,5 +2485,8 @@
 	"server.accounts.pick-home-explore-popular-or-library": "válaszd a kezdőlapot, a felfedezést, a népszerűt vagy a médiatárat",
 	"server.importer.the-downloaded-file-is-a-link": "a letöltött fájl egy nem létező fájlra mutató hivatkozás; ellenőrizd, hogy a meghajtó, amelyre mutat, csatolva van-e a HolyArrsban, majd importálj újra",
 	"server.library.a-library-file-was-saved-to": "Egy médiatár-fájl mentve lett egy eszközre",
-	"server.library.library-folder-of-files-are-gone-2": "A(z) {label} Médiatár-mappa: {known} fájlból {gone} egyszerre eltűnt; nincs csatolva egy meghajtó vagy megosztás? Egyetlen fájl sem lett hiányzónak jelölve"
+	"server.library.library-folder-of-files-are-gone-2": "A(z) {label} Médiatár-mappa: {known} fájlból {gone} egyszerre eltűnt; nincs csatolva egy meghajtó vagy megosztás? Egyetlen fájl sem lett hiányzónak jelölve",
+	"server.mediaservers.clean-up-rules-are-not-running": "a takarítási szabályok nem futnak",
+	"server.mediaservers.send-keep-true-or-keep-false": "küldje: {\"keep\": true} vagy {\"keep\": false}",
+	"server.mediaservers.the-rule-could-not-be-read": "a szabályt nem sikerült beolvasni"
 }

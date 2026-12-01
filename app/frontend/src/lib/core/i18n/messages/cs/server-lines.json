@@ -2485,5 +2485,8 @@
 	"server.accounts.pick-home-explore-popular-or-library": "vyberte domů, objevit, oblíbené nebo knihovnu",
 	"server.importer.the-downloaded-file-is-a-link": "stažený soubor je odkaz na soubor, který neexistuje; zkontrolujte, že disk, na který odkazuje, je v HolyArrs připojený, a importujte znovu",
 	"server.library.a-library-file-was-saved-to": "Soubor z knihovny byl uložen do zařízení",
-	"server.library.library-folder-of-files-are-gone-2": "Složka knihovny {label}: najednou zmizelo {gone} z {known} souborů; není nepřipojený disk nebo sdílená složka? Žádný soubor nebyl označen jako chybějící"
+	"server.library.library-folder-of-files-are-gone-2": "Složka knihovny {label}: najednou zmizelo {gone} z {known} souborů; není nepřipojený disk nebo sdílená složka? Žádný soubor nebyl označen jako chybějící",
+	"server.mediaservers.clean-up-rules-are-not-running": "pravidla úklidu neběží",
+	"server.mediaservers.send-keep-true-or-keep-false": "pošlete {\"keep\": true} nebo {\"keep\": false}",
+	"server.mediaservers.the-rule-could-not-be-read": "pravidlo se nepodařilo přečíst"
 }

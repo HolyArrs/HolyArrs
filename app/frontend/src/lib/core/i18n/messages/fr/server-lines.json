@@ -2485,5 +2485,8 @@
 	"server.accounts.pick-home-explore-popular-or-library": "choisissez accueil, explorer, populaire ou bibliothèque",
 	"server.importer.the-downloaded-file-is-a-link": "le fichier téléchargé est un lien vers un fichier qui n’existe pas ; vérifiez que le disque vers lequel il pointe est monté dans HolyArrs, puis importez à nouveau",
 	"server.library.a-library-file-was-saved-to": "Un fichier de la bibliothèque a été enregistré sur un appareil",
-	"server.library.library-folder-of-files-are-gone-2": "Dossier de bibliothèque {label} : {gone} fichiers sur {known} ont disparu d'un coup ; un disque ou un partage n'est-il pas monté ? Aucun fichier n'a été marqué manquant"
+	"server.library.library-folder-of-files-are-gone-2": "Dossier de bibliothèque {label} : {gone} fichiers sur {known} ont disparu d'un coup ; un disque ou un partage n'est-il pas monté ? Aucun fichier n'a été marqué manquant",
+	"server.mediaservers.clean-up-rules-are-not-running": "les règles de nettoyage ne tournent pas",
+	"server.mediaservers.send-keep-true-or-keep-false": "envoyez {\"keep\": true} ou {\"keep\": false}",
+	"server.mediaservers.the-rule-could-not-be-read": "la règle n'a pas pu être lue"
 }

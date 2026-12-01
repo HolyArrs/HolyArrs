@@ -2485,5 +2485,8 @@
 	"server.accounts.pick-home-explore-popular-or-library": "tria inici, explora, popular o biblioteca",
 	"server.importer.the-downloaded-file-is-a-link": "el fitxer baixat és un enllaç a un fitxer que no hi és; comprova que la unitat a la qual apunta estigui muntada a HolyArrs i torna a importar",
 	"server.library.a-library-file-was-saved-to": "S’ha desat un fitxer de la Biblioteca en un dispositiu",
-	"server.library.library-folder-of-files-are-gone-2": "Carpeta de la Biblioteca {label}: {gone} de {known} fitxers han desaparegut alhora; hi ha una unitat o recurs compartit sense muntar? No s'ha marcat cap fitxer com a absent"
+	"server.library.library-folder-of-files-are-gone-2": "Carpeta de la Biblioteca {label}: {gone} de {known} fitxers han desaparegut alhora; hi ha una unitat o recurs compartit sense muntar? No s'ha marcat cap fitxer com a absent",
+	"server.mediaservers.clean-up-rules-are-not-running": "les regles de neteja no estan en marxa",
+	"server.mediaservers.send-keep-true-or-keep-false": "envia {\"keep\": true} o {\"keep\": false}",
+	"server.mediaservers.the-rule-could-not-be-read": "no s'ha pogut llegir la regla"
 }
