@@ -19668,6 +19668,86 @@
         "x-holyarrs-scope": "write"
       }
     },
+    "/api/v1/library/cleanup-rules": {
+      "get": {
+        "responses": {},
+        "summary": "",
+        "x-holyarrs-part": "media",
+        "x-holyarrs-permission": "users",
+        "x-holyarrs-scope": "admin"
+      },
+      "post": {
+        "responses": {},
+        "summary": "",
+        "x-holyarrs-part": "media",
+        "x-holyarrs-permission": "users",
+        "x-holyarrs-scope": "admin"
+      }
+    },
+    "/api/v1/library/cleanup-rules/preview": {
+      "post": {
+        "responses": {},
+        "summary": "",
+        "x-holyarrs-part": "media",
+        "x-holyarrs-permission": "users",
+        "x-holyarrs-scope": "admin"
+      }
+    },
+    "/api/v1/library/cleanup-rules/{id}": {
+      "delete": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {},
+        "summary": "",
+        "x-holyarrs-part": "media",
+        "x-holyarrs-permission": "users",
+        "x-holyarrs-scope": "admin"
+      },
+      "put": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {},
+        "summary": "",
+        "x-holyarrs-part": "media",
+        "x-holyarrs-permission": "users",
+        "x-holyarrs-scope": "admin"
+      }
+    },
+    "/api/v1/library/cleanup-rules/{id}/preview": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {},
+        "summary": "",
+        "x-holyarrs-part": "media",
+        "x-holyarrs-permission": "users",
+        "x-holyarrs-scope": "admin"
+      }
+    },
     "/api/v1/library/copies": {
       "get": {
         "description": "Lists movie Files with their detected video codec and audio-track count for choosing copies that need another search.",
@@ -19793,6 +19873,15 @@
         "x-holyarrs-part": "movies",
         "x-holyarrs-permission": "manage_library",
         "x-holyarrs-scope": "write"
+      }
+    },
+    "/api/v1/library/leaving-soon": {
+      "get": {
+        "responses": {},
+        "summary": "",
+        "x-holyarrs-part": "media",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "admin"
       }
     },
     "/api/v1/library/search": {
@@ -33984,6 +34073,42 @@
         "x-holyarrs-part": "wishlist",
         "x-holyarrs-permission": "signed_in",
         "x-holyarrs-scope": "write"
+      }
+    },
+    "/api/v1/titles/{id}/keep": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {},
+        "summary": "",
+        "x-holyarrs-part": "title",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "admin"
+      },
+      "put": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {},
+        "summary": "",
+        "x-holyarrs-part": "title",
+        "x-holyarrs-permission": "users",
+        "x-holyarrs-scope": "admin"
       }
     },
     "/api/v1/titles/{id}/leftovers": {

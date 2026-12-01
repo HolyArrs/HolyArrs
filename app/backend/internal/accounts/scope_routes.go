@@ -56,6 +56,8 @@ var RouteScopes = map[string]string{
 	"GET /api/v1/library/stats/watched":                          webserver.ScopeAdmin,
 	"GET /api/v1/library/watched-by-anyone":                      webserver.ScopeAdmin,
 	"GET /api/v1/library/watched-cleanup":                        webserver.ScopeAdmin,
+	"GET /api/v1/library/cleanup-rules":                          webserver.ScopeAdmin,
+	"GET /api/v1/library/cleanup-rules/{id}/preview":             webserver.ScopeAdmin,
 	"GET /api/v1/settings/watch-history":                         webserver.ScopeAdmin,
 	"GET /api/v1/settings/hands-off":                             webserver.ScopeAdmin,
 	"GET /api/v1/settings/plex-labels":                           webserver.ScopeAdmin,
