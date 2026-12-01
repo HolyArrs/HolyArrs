@@ -987,6 +987,7 @@
 	"downloads.pr.traits.ddp_audio": "Dolby Digital Plus звук",
 	"downloads.pr.traits.deluxe": "Deluxe издање",
 	"downloads.pr.traits.disc_image": "Цео имиџ диска",
+	"downloads.pr.traits.packed": "Спаковано у архиву (RAR, ZIP, 7z)",
 	"downloads.pr.traits.dts_audio": "DTS zvuk",
 	"downloads.pr.traits.dubbed_only": "Синхронизовано, без изворног звука",
 	"downloads.pr.traits.dv": "Dolby Vision",

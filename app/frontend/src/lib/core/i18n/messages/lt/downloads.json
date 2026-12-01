@@ -987,6 +987,7 @@
 	"downloads.pr.traits.ddp_audio": "Dolby Digital Plus garsas",
 	"downloads.pr.traits.deluxe": "Deluxe leidimas",
 	"downloads.pr.traits.disc_image": "Visas disko vaizdas",
+	"downloads.pr.traits.packed": "Supakuota į archyvą (RAR, ZIP, 7z)",
 	"downloads.pr.traits.dts_audio": "DTS garsas",
 	"downloads.pr.traits.dubbed_only": "Dubliuota, be originalaus garso",
 	"downloads.pr.traits.dv": "Dolby Vision",
