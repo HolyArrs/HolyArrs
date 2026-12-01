@@ -293,6 +293,6 @@
 	"health.kind.sameDownloader": "Nedladdare tillagd två gånger",
 	"health.kind.peopleCheck": "Personkontroll",
 	"health.check.peopleCheck": "Personkontroll",
-	"health.kind.pluginImportCheck": "Plugin import check",
-	"health.check.pluginImportCheck": "Plugin import check"
+	"health.kind.pluginImportCheck": "Importkontroll från plugin",
+	"health.check.pluginImportCheck": "Importkontroll från plugin"
 }

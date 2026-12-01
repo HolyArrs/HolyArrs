@@ -18,7 +18,7 @@
 	"home.gettingOld": "börjar bli gammal",
 	"home.holyarrsUpdate": "HolyArrs-uppdatering",
 	"home.holyarrsUpdates": "HolyArrs-uppdateringar",
-	"home.checkFailed": "kontrollen misslyckades",
+	"home.checkFailed": "kunde inte kontrollera en nedladdning",
 	"home.waiting": "väntar",
 	"home.configFolder": "Konfigurationsmapp",
 	"home.almostOutOfSpace": "har nästan slut på utrymme",
@@ -293,5 +293,5 @@
 	"home.joined.explore": "Öppna {explore}",
 	"home.joined.watch": "Titta på {server}: logga in som {account}.",
 	"home.joined.open": "Öppna {server}",
-	"home.pluginImportCheck": "Plugin import check"
+	"home.pluginImportCheck": "Importkontroll från plugin"
 }

@@ -293,6 +293,6 @@
 	"health.kind.sameDownloader": "下载器重复添加",
 	"health.kind.peopleCheck": "人员检查",
 	"health.check.peopleCheck": "人员检查",
-	"health.kind.pluginImportCheck": "Plugin import check",
-	"health.check.pluginImportCheck": "Plugin import check"
+	"health.kind.pluginImportCheck": "插件导入检查",
+	"health.check.pluginImportCheck": "插件导入检查"
 }

@@ -18,7 +18,7 @@
 	"home.gettingOld": "sudah lama",
 	"home.holyarrsUpdate": "Kemas kini HolyArrs",
 	"home.holyarrsUpdates": "Kemas kini HolyArrs",
-	"home.checkFailed": "semakan gagal",
+	"home.checkFailed": "tidak dapat menyemak muat turun",
 	"home.waiting": "menunggu",
 	"home.configFolder": "Folder config",
 	"home.almostOutOfSpace": "hampir kehabisan ruang",
@@ -293,5 +293,5 @@
 	"home.joined.explore": "Buka {explore}",
 	"home.joined.watch": "Tonton di {server}: log masuk sebagai {account}.",
 	"home.joined.open": "Buka {server}",
-	"home.pluginImportCheck": "Plugin import check"
+	"home.pluginImportCheck": "Semakan import plugin"
 }

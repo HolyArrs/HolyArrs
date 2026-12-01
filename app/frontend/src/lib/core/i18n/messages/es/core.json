@@ -157,5 +157,5 @@
 	"core.plain.deletedName": "{name} (eliminado)",
 	"core.api.handsOffFiles": "El modo sin intervención está activado, así que HolyArrs no toca los archivos descargados. Desactívalo en Ajustes para importar, renombrar, mover o escanear archivos.",
 	"core.api.handsOffSubtitles": "El modo sin intervención está activado, así que HolyArrs nunca abre los archivos descargados. Desactívalo en Ajustes para usar subtítulos.",
-	"core.plain.pluginImportCheck": "A plugin could not check a finished download, so it was imported unchecked."
+	"core.plain.pluginImportCheck": "Un plugin no pudo revisar una descarga terminada, así que se importó sin revisar."
 }

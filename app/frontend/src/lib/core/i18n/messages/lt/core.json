@@ -157,5 +157,5 @@
 	"core.plain.deletedName": "{name} (ištrintas)",
 	"core.api.handsOffFiles": "Nesikišimo režimas įjungtas, todėl HolyArrs neliečia atsisiųstų failų. Išjunkite jį nustatymuose, kad galėtumėte importuoti, pervadinti, perkelti ar nuskaityti failus.",
 	"core.api.handsOffSubtitles": "Nesikišimo režimas įjungtas, todėl HolyArrs niekada neatidaro atsisiųstų failų. Išjunkite jį nustatymuose, kad galėtumėte naudoti subtitrus.",
-	"core.plain.pluginImportCheck": "A plugin could not check a finished download, so it was imported unchecked."
+	"core.plain.pluginImportCheck": "Papildinys negalėjo patikrinti baigto atsisiuntimo, todėl jis importuotas be patikros."
 }

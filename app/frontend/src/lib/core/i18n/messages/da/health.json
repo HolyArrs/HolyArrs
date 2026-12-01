@@ -293,6 +293,6 @@
 	"health.kind.sameDownloader": "Downloader tilføjet to gange",
 	"health.kind.peopleCheck": "Personkontrol",
 	"health.check.peopleCheck": "Personkontrol",
-	"health.kind.pluginImportCheck": "Plugin import check",
-	"health.check.pluginImportCheck": "Plugin import check"
+	"health.kind.pluginImportCheck": "Plugin-importtjek",
+	"health.check.pluginImportCheck": "Plugin-importtjek"
 }

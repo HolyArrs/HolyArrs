@@ -293,6 +293,6 @@
 	"health.kind.sameDownloader": "İki kez eklenmiş indirici",
 	"health.kind.peopleCheck": "Kişi denetimi",
 	"health.check.peopleCheck": "Kişi denetimi",
-	"health.kind.pluginImportCheck": "Plugin import check",
-	"health.check.pluginImportCheck": "Plugin import check"
+	"health.kind.pluginImportCheck": "Eklenti içe aktarma denetimi",
+	"health.check.pluginImportCheck": "Eklenti içe aktarma denetimi"
 }

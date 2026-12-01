@@ -18,7 +18,7 @@
 	"home.gettingOld": "eskiyor",
 	"home.holyarrsUpdate": "HolyArrs güncellemesi",
 	"home.holyarrsUpdates": "HolyArrs güncellemeleri",
-	"home.checkFailed": "denetim başarısız",
+	"home.checkFailed": "bir indirmeyi denetleyemedi",
 	"home.waiting": "bekliyor",
 	"home.configFolder": "Yapılandırma klasörü",
 	"home.almostOutOfSpace": "alanı neredeyse bitti",
@@ -293,5 +293,5 @@
 	"home.joined.explore": "{explore} aç",
 	"home.joined.watch": "{server} üzerinde izle: {account} olarak oturum aç.",
 	"home.joined.open": "{server} aç",
-	"home.pluginImportCheck": "Plugin import check"
+	"home.pluginImportCheck": "Eklenti içe aktarma denetimi"
 }

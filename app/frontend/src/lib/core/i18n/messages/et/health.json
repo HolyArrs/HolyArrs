@@ -293,6 +293,6 @@
 	"health.kind.sameDownloader": "Allalaadija lisatud kaks korda",
 	"health.kind.peopleCheck": "Inimeste kontroll",
 	"health.check.peopleCheck": "Inimeste kontroll",
-	"health.kind.pluginImportCheck": "Plugin import check",
-	"health.check.pluginImportCheck": "Plugin import check"
+	"health.kind.pluginImportCheck": "Plugina impordikontroll",
+	"health.check.pluginImportCheck": "Plugina impordikontroll"
 }

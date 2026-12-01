@@ -374,5 +374,7 @@
 	"plugins.testOnToast": "{name} отримуватиме тестові версії",
 	"plugins.testOffToast": "{name} отримуватиме звичайні версії",
 	"plugins.testFailed": "Не вдалося змінити тестові версії",
-	"plugins.warn.import-check": "Can stop imports: it can hold a finished download or turn it down"
+	"plugins.warn.import-check": "Може зупиняти імпорт: може затримати завершене завантаження або відхилити його",
+	"plugins.importCheckHold": "Затримувати завантаження, якщо не може їх перевірити",
+	"plugins.importCheckHoldHelp": "Якщо він зупинений або не відповів за 10 хвилин, завантаження чекає в «Перегляді», а не потрапляє без перевірки."
 }

@@ -293,6 +293,6 @@
 	"health.kind.sameDownloader": "Preuzimatelj dodan dvaput",
 	"health.kind.peopleCheck": "Provjera osoba",
 	"health.check.peopleCheck": "Provjera osoba",
-	"health.kind.pluginImportCheck": "Plugin import check",
-	"health.check.pluginImportCheck": "Plugin import check"
+	"health.kind.pluginImportCheck": "Provjera uvoza dodatkom",
+	"health.check.pluginImportCheck": "Provjera uvoza dodatkom"
 }

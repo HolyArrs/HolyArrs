@@ -293,6 +293,6 @@
 	"health.kind.sameDownloader": "Πρόγραμμα λήψης προστέθηκε δύο φορές",
 	"health.kind.peopleCheck": "Έλεγχος ατόμων",
 	"health.check.peopleCheck": "Έλεγχος ατόμων",
-	"health.kind.pluginImportCheck": "Plugin import check",
-	"health.check.pluginImportCheck": "Plugin import check"
+	"health.kind.pluginImportCheck": "Έλεγχος εισαγωγής από πρόσθετο",
+	"health.check.pluginImportCheck": "Έλεγχος εισαγωγής από πρόσθετο"
 }

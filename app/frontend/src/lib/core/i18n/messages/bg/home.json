@@ -18,7 +18,7 @@
 	"home.gettingOld": "остаряват",
 	"home.holyarrsUpdate": "Актуализация на HolyArrs",
 	"home.holyarrsUpdates": "Актуализации на HolyArrs",
-	"home.checkFailed": "проверката не успя",
+	"home.checkFailed": "не успя да провери изтегляне",
 	"home.waiting": "чака",
 	"home.configFolder": "Папка config",
 	"home.almostOutOfSpace": "почти няма място",
@@ -293,5 +293,5 @@
 	"home.joined.explore": "Отвори {explore}",
 	"home.joined.watch": "Гледай в {server}: влез като {account}.",
 	"home.joined.open": "Отвори {server}",
-	"home.pluginImportCheck": "Plugin import check"
+	"home.pluginImportCheck": "Проверка при внасяне от плъгин"
 }

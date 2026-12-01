@@ -157,5 +157,5 @@
 	"core.plain.deletedName": "{name} (izbrisan)",
 	"core.api.handsOffFiles": "Način bez diranja je uključen pa HolyArrs ne dira preuzete datoteke. Isključite ga u Postavkama za uvoz, preimenovanje, premještanje ili skeniranje datoteka.",
 	"core.api.handsOffSubtitles": "Način bez diranja je uključen pa HolyArrs nikad ne otvara preuzete datoteke. Isključite ga u Postavkama za korištenje titlova.",
-	"core.plain.pluginImportCheck": "A plugin could not check a finished download, so it was imported unchecked."
+	"core.plain.pluginImportCheck": "Dodatak nije mogao provjeriti dovršeno preuzimanje pa je uvezeno bez provjere."
 }

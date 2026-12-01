@@ -293,6 +293,6 @@
 	"health.kind.sameDownloader": "Downloader dodany dwa razy",
 	"health.kind.peopleCheck": "Sprawdzanie osób",
 	"health.check.peopleCheck": "Sprawdzanie osób",
-	"health.kind.pluginImportCheck": "Plugin import check",
-	"health.check.pluginImportCheck": "Plugin import check"
+	"health.kind.pluginImportCheck": "Sprawdzanie importu przez wtyczkę",
+	"health.check.pluginImportCheck": "Sprawdzanie importu przez wtyczkę"
 }

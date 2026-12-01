@@ -293,6 +293,6 @@
 	"health.kind.sameDownloader": "डाउनलोडर दो बार जोड़ा गया",
 	"health.kind.peopleCheck": "लोगों की जाँच",
 	"health.check.peopleCheck": "लोगों की जाँच",
-	"health.kind.pluginImportCheck": "Plugin import check",
-	"health.check.pluginImportCheck": "Plugin import check"
+	"health.kind.pluginImportCheck": "प्लगइन इंपोर्ट जाँच",
+	"health.check.pluginImportCheck": "प्लगइन इंपोर्ट जाँच"
 }

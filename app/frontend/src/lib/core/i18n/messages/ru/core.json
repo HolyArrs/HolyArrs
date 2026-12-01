@@ -157,5 +157,5 @@
 	"core.plain.deletedName": "{name} (удалён)",
 	"core.api.handsOffFiles": "Режим «без вмешательства» включён, поэтому HolyArrs не трогает загруженные файлы. Выключите его в Настройках, чтобы импортировать, переименовывать, перемещать или сканировать файлы.",
 	"core.api.handsOffSubtitles": "Режим «без вмешательства» включён, поэтому HolyArrs никогда не открывает загруженные файлы. Выключите его в Настройках, чтобы пользоваться субтитрами.",
-	"core.plain.pluginImportCheck": "A plugin could not check a finished download, so it was imported unchecked."
+	"core.plain.pluginImportCheck": "Плагин не смог проверить завершённую загрузку, поэтому она импортирована без проверки."
 }

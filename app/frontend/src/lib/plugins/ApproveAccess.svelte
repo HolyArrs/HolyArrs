@@ -17,6 +17,9 @@
 	const needs = $derived(p.needs_approval ?? []);
 	const warns = $derived(scopeWarnings(p.scope_groups));
 	const ownHosts = $derived(takesOwnerHosts(p));
+	// An import-check plugin (#995): the owner chooses what happens when it cannot answer.
+	const checksImports = $derived(!!p.access?.actions?.includes('sources.import-check'));
+	let hold = $state(false);
 	// The select's answer for each folder: a Library path, an empty choice, or the typed path; the typed boxes live apart.
 	const other = '#other';
 	let picks = $state<Record<string, string>>({});
@@ -54,6 +57,7 @@
 		picks = next;
 		typed = boxes;
 		hosts = (p.owner_hosts ?? []).join(', ');
+		hold = !!p.import_check_hold;
 		limits = Object.fromEntries(limitKeys.map(([k]) => [k, String(p.owner_limits?.[k] ?? '')]));
 	});
 	const value = (name: string) => (picks[name] === other ? (typed[name] ?? '') : (picks[name] ?? ''));
@@ -72,7 +76,8 @@
 		try {
 			// Every folder is sent, so a cleared one is cleared on the server rather than left as it was.
 			const chosen = Object.fromEntries(folders.map((f) => [f.name, value(f.name)]));
-			const body: { folders: Record<string, string>; owner_hosts?: string[]; limits?: PluginResources } = { folders: chosen };
+			const body: { folders: Record<string, string>; owner_hosts?: string[]; limits?: PluginResources; import_check_hold?: boolean } = { folders: chosen };
+			if (checksImports) body.import_check_hold = hold;
 			if (ownHosts) body.owner_hosts = hosts.split(/[\s,]+/).filter(Boolean);
 			const own: PluginResources = {};
 			for (const [k] of limitKeys) {
@@ -132,6 +137,13 @@
 			</label>
 		{/if}
 		</div>{/if}
+		{#if checksImports}
+			<label class="switch" data-testid="plugin-import-check-hold">
+				<input type="checkbox" bind:checked={hold} />
+				<span class="sw" aria-hidden="true"></span>
+				<span class="hold"><span class="small">{t('plugins.importCheckHold')}</span><span class="xs muted">{t('plugins.importCheckHoldHelp')}</span></span>
+			</label>
+		{/if}
 		<fieldset class="limits boxes">
 			<legend class="small lab">{t('plugins.limitsTitle')}</legend>
 			{#each limitKeys as [k, label] (k)}
@@ -188,4 +200,6 @@
 	.head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; min-width: 0; }
 	.warn { display: flex; gap: var(--s-2); align-items: flex-start; margin: 0; color: var(--fail-text, var(--fail)); }
 	.warn :global(svg) { flex: none; margin-top: 2px; }
+	/* The hold switch: its name, and under it what it does. */
+	.hold { display: grid; gap: 2px; min-width: 0; }
 </style>

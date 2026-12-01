@@ -18,7 +18,7 @@
 	"home.gettingOld": "ficando velho",
 	"home.holyarrsUpdate": "Atualização do HolyArrs",
 	"home.holyarrsUpdates": "Atualizações do HolyArrs",
-	"home.checkFailed": "a verificação falhou",
+	"home.checkFailed": "não conseguiu verificar um download",
 	"home.waiting": "esperando",
 	"home.configFolder": "Pasta config",
 	"home.almostOutOfSpace": "quase sem espaço",
@@ -293,5 +293,5 @@
 	"home.joined.explore": "Abrir {explore}",
 	"home.joined.watch": "Assista no {server}: entre como {account}.",
 	"home.joined.open": "Abrir {server}",
-	"home.pluginImportCheck": "Plugin import check"
+	"home.pluginImportCheck": "Verificação de importação do plugin"
 }

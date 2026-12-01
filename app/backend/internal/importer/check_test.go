@@ -81,28 +81,158 @@ func TestPluginCheckBeforeImport(t *testing.T) {
 	}
 }
 
-// A person who imports a held download again has decided: the plugin is not
-// asked a second time; a job still asks.
-func TestPluginCheckSkippedWhenPersonRetriesHeld(t *testing.T) {
-	for _, tc := range []struct {
-		by    domain.Actor
-		asked int
-	}{{domain.Actor{Kind: "user", ID: 1}, 0}, {domain.Actor{Kind: "job", ID: 2}, 1}} {
-		t.Run(tc.by.Kind, func(t *testing.T) {
+// Import again on a held download's card is the person deciding: that
+// import (a job, woken with the held reason kept) skips the check, and the
+// card offers Import again for it. Any other reason still asks.
+func TestPluginCheckSkippedOnImportAgainOfHeld(t *testing.T) {
+	if !CanImportAgain(ReviewHeldPrefix + ": fp: short") {
+		t.Fatal("a held download's card offers no Import again")
+	}
+	for _, c := range []struct {
+		reason string
+		asked  int
+	}{{ReviewHeldPrefix + ": fp: short", 0}, {"importing", 1}} {
+		t.Run(c.reason, func(t *testing.T) {
 			w := setup(t)
 			ctx := context.Background()
 			asks := 0
-			im := &Importer{Store: w.s, Check: func(context.Context, CheckAsk) CheckAnswer { asks++; return CheckAnswer{Answer: CheckReview} }}
+			im := &Importer{Store: w.s, Check: func(context.Context, CheckAsk) CheckAnswer { asks++; return CheckAnswer{Answer: CheckPass} }}
 			if err := w.s.Write(ctx, func(tx *sql.Tx) error {
-				_, err := tx.Exec("UPDATE slots SET last_reason = ? WHERE id = ?", reviewHeldPrefix+": fp", w.slotID)
+				_, err := tx.Exec("UPDATE slots SET last_reason = ? WHERE id = ?", c.reason, w.slotID)
 				return err
 			}); err != nil {
 				t.Fatal(err)
 			}
-			_, _ = im.Import(ctx, w.dlID, false, tc.by)
-			if asks != tc.asked {
-				t.Fatalf("plugin asked %d times, want %d", asks, tc.asked)
+			if _, err := im.Import(ctx, w.dlID, false, domain.Actor{Kind: "job", ID: 2}); err != nil {
+				t.Fatal(err)
+			}
+			if asks != c.asked {
+				t.Fatalf("plugin asked %d times, want %d", asks, c.asked)
 			}
 		})
+	}
+}
+
+// A stop while a plugin looks is not an answer: the import ends with the
+// stop and nothing is held or placed.
+func TestPluginCheckStopping(t *testing.T) {
+	w := setup(t)
+	ctx, cancel := context.WithCancel(context.Background())
+	im := &Importer{Store: w.s, Check: func(context.Context, CheckAsk) CheckAnswer { cancel(); return CheckAnswer{Answer: CheckPass} }}
+	if _, err := im.Import(ctx, w.dlID, false, domain.Actor{Kind: "job", ID: 3}); err == nil {
+		t.Fatal("import went on after the stop")
+	}
+	if entries, _ := os.ReadDir(w.lib); len(entries) > 0 {
+		t.Fatal("placed after the stop")
+	}
+}
+
+// A panic in the check must not unlock the files twice (a fatal error that
+// takes the app down): it reaches the caller as a panic, and the next
+// import still gets the lock.
+func TestPluginCheckPanicKeepsLock(t *testing.T) {
+	w := setup(t)
+	ctx := context.Background()
+	im := &Importer{Store: w.s, Check: func(context.Context, CheckAsk) CheckAnswer { panic("plugin bug") }}
+	func() {
+		defer func() {
+			if recover() == nil {
+				t.Fatal("no panic")
+			}
+		}()
+		_, _ = im.Import(ctx, w.dlID, false, domain.Actor{Kind: "job", ID: 4})
+	}()
+	unlock := w.s.LockFiles()
+	unlock()
+}
+
+// An album download (#995): the plugin gets the album, its tracks in disc
+// and track order with their lengths, and every file; review holds every
+// track and reject turns the Release down for every track. The check still
+// runs when the first track is no longer waiting but others are.
+func TestPluginCheckAlbum(t *testing.T) {
+	files := []string{"01 - Dawn.flac", "02 - Glass River.flac", "03 - Night Train.flac"}
+	for _, c := range []struct {
+		name      string
+		answer    string
+		firstDone bool
+		want      mediafiles.SlotState
+		placed    bool
+	}{
+		{"pass", CheckPass, false, mediafiles.SlotInLibrary, true},
+		{"review holds every track", CheckReview, false, mediafiles.SlotNeedsADecision, false},
+		{"reject turns every track down", CheckReject, false, mediafiles.SlotRejected, false},
+		{"first track already done", CheckReview, true, mediafiles.SlotNeedsADecision, false},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			defer func(old bool) { canImportAlbums = old }(canImportAlbums)
+			canImportAlbums = true
+			w := albumSetup(t, 1, files...)
+			ctx := context.Background()
+			if err := w.s.Write(ctx, func(tx *sql.Tx) error {
+				if _, err := tx.Exec("UPDATE items SET length_ms = 183400 WHERE id = ?", w.tracks[0]); err != nil {
+					return err
+				}
+				if c.firstDone {
+					_, err := tx.Exec("UPDATE slots SET state = 'in_library', active_download_id = NULL WHERE id = ?", w.slots[0])
+					return err
+				}
+				return nil
+			}); err != nil {
+				t.Fatal(err)
+			}
+			var asked CheckAsk
+			im := &Importer{Store: w.s, Check: func(_ context.Context, a CheckAsk) CheckAnswer {
+				asked = a
+				return CheckAnswer{Answer: c.answer, Reason: "fp: short"}
+			}}
+			if _, err := im.Import(ctx, w.dlID, false, domain.Actor{Kind: "job", ID: 1}); err != nil {
+				t.Fatal(err)
+			}
+			if asked.Kind != "album" || asked.Album != "First Light" || asked.Title != "Lab Band" || len(asked.Files) != 3 || len(asked.Tracks) != 3 ||
+				asked.Tracks[0] != (CheckTrack{Disc: 1, Number: 1, Title: "Dawn", Seconds: 183}) || asked.Tracks[2].Title != "Night Train" {
+				t.Fatalf("plugin was asked %+v", asked)
+			}
+			from := 0
+			if c.firstDone {
+				from = 1
+			}
+			for i := from; i < len(w.slots); i++ {
+				if st := w.state(t, i); st != c.want {
+					t.Fatalf("track %d: %s, want %s", i+1, st, c.want)
+				}
+			}
+			if got := exists(filepath.Join(w.lib, "Lab Band", "First Light (2020)", files[1])); got != c.placed {
+				t.Fatalf("placed %v", got)
+			}
+			if c.answer == CheckReject {
+				var state string
+				_ = w.s.Read().QueryRow("SELECT state FROM releases WHERE id = ?", w.relID).Scan(&state)
+				if state != "turned_down" {
+					t.Fatalf("release %q", state)
+				}
+			}
+		})
+	}
+}
+
+// The files are free while a plugin looks: a download removed meanwhile
+// stops the import instead of placing from a stale read.
+func TestPluginCheckDownloadChangedMeanwhile(t *testing.T) {
+	w := setup(t)
+	ctx := context.Background()
+	im := &Importer{Store: w.s}
+	im.Check = func(context.Context, CheckAsk) CheckAnswer {
+		_ = w.s.Write(ctx, func(tx *sql.Tx) error {
+			_, err := tx.Exec("UPDATE downloads SET state = 'vanished' WHERE id = ?", w.dlID)
+			return err
+		})
+		return CheckAnswer{Answer: CheckPass}
+	}
+	if _, err := im.Import(ctx, w.dlID, false, domain.Actor{Kind: "job", ID: 1}); err == nil || !strings.Contains(err.Error(), "changed while a plugin checked") {
+		t.Fatalf("err %v", err)
+	}
+	if entries, _ := os.ReadDir(w.lib); len(entries) > 0 {
+		t.Fatal("placed after the download changed")
 	}
 }

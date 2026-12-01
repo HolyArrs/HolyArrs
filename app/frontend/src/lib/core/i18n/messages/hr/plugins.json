@@ -374,5 +374,7 @@
 	"plugins.testOnToast": "{name} će primati probne verzije",
 	"plugins.testOffToast": "{name} će primati uobičajene verzije",
 	"plugins.testFailed": "Nije moguće promijeniti probne verzije",
-	"plugins.warn.import-check": "Can stop imports: it can hold a finished download or turn it down"
+	"plugins.warn.import-check": "Može zaustaviti uvoze: može zadržati dovršeno preuzimanje ili ga odbiti",
+	"plugins.importCheckHold": "Zadrži preuzimanja kad ih ne može provjeriti",
+	"plugins.importCheckHoldHelp": "Ako je zaustavljen ili ne odgovori u 10 minuta, preuzimanje čeka u Pregledu umjesto da uđe neprovjereno."
 }

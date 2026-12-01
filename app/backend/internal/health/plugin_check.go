@@ -6,7 +6,7 @@ import (
 )
 
 // pluginChecks is one warning per plugin whose import check (#995) failed
-// last time: imports go on without it until it answers again.
+// last time, until it answers again.
 func (e *Engine) pluginChecks(ctx context.Context) ([]Result, error) {
 	if e.PluginTrouble == nil {
 		return nil, nil
@@ -20,7 +20,7 @@ func (e *Engine) pluginChecks(ctx context.Context) ([]Result, error) {
 	var out []Result
 	for _, id := range ids {
 		out = append(out, Result{Key: "plugin_import_check:" + id, Kind: "plugin_import_check", Subject: id, State: Warning,
-			Message: "the plugin could not check a download, so it was imported unchecked: " + trouble[id]})
+			Message: "could not check the last download (" + trouble[id] + "); it went in unchecked, or waits in Review when you chose to hold"})
 	}
 	return out, nil
 }

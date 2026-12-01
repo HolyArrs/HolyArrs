@@ -32,6 +32,8 @@ const (
 
 // ImportCheckTrack is one track of a music download.
 type ImportCheckTrack struct {
+	Disc    int    `json:"disc,omitempty"`
+	Number  int    `json:"number,omitempty"`
 	Title   string `json:"title"`
 	Seconds int    `json:"seconds,omitempty"`
 }
@@ -51,6 +53,7 @@ type ImportCheckJob struct {
 	Kind       string             `json:"kind"`
 	Title      string             `json:"title"`
 	Artist     string             `json:"artist,omitempty"`
+	Album      string             `json:"album,omitempty"`
 	Tracks     []ImportCheckTrack `json:"tracks,omitempty"`
 	Files      []ImportCheckFile  `json:"files,omitempty"`
 }

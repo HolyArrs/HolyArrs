@@ -293,6 +293,6 @@
 	"health.kind.sameDownloader": "Trình tải được thêm hai lần",
 	"health.kind.peopleCheck": "Kiểm tra người dùng",
 	"health.check.peopleCheck": "Kiểm tra người dùng",
-	"health.kind.pluginImportCheck": "Plugin import check",
-	"health.check.pluginImportCheck": "Plugin import check"
+	"health.kind.pluginImportCheck": "Kiểm tra nhập của plugin",
+	"health.check.pluginImportCheck": "Kiểm tra nhập của plugin"
 }

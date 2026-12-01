@@ -18,7 +18,7 @@
 	"home.gettingOld": "đã cũ dần",
 	"home.holyarrsUpdate": "Cập nhật HolyArrs",
 	"home.holyarrsUpdates": "Cập nhật HolyArrs",
-	"home.checkFailed": "kiểm tra thất bại",
+	"home.checkFailed": "không kiểm tra được một bản tải",
 	"home.waiting": "đang chờ",
 	"home.configFolder": "Thư mục config",
 	"home.almostOutOfSpace": "gần hết dung lượng",
@@ -293,5 +293,5 @@
 	"home.joined.explore": "Mở {explore}",
 	"home.joined.watch": "Xem trên {server}: đăng nhập với tên {account}.",
 	"home.joined.open": "Mở {server}",
-	"home.pluginImportCheck": "Plugin import check"
+	"home.pluginImportCheck": "Kiểm tra nhập của plugin"
 }

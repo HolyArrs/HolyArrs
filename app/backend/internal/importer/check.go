@@ -7,6 +7,7 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
@@ -18,8 +19,9 @@ const (
 	CheckReject = "reject"
 )
 
-// reviewHeldPrefix starts the reason of a Slot a check held in Review.
-const reviewHeldPrefix = "held for review by a plugin"
+// ReviewHeldPrefix starts the reason of a Slot a check held in Review. Import
+// again on its card is the person deciding: that import skips the check.
+const ReviewHeldPrefix = "held for review by a plugin"
 
 // CheckAsk is one finished download put to the plugins that check imports.
 type CheckAsk struct {
@@ -29,6 +31,17 @@ type CheckAsk struct {
 	Title    string
 	Root     string   // the download's folder on this machine
 	Files    []string // full paths of its files
+	// Album and Tracks: an album download's album name and the tracks
+	// HolyArrs expects, in disc and track order.
+	Album  string
+	Tracks []CheckTrack
+}
+
+// CheckTrack is one track an album download should hold.
+type CheckTrack struct {
+	Disc, Number int
+	Title        string
+	Seconds      int
 }
 
 // CheckAnswer is the strictest answer of the plugins asked; Reason says why.
@@ -42,15 +55,19 @@ type CheckAnswer struct {
 // plugin is down or its answer is unusable: that is the plugin's problem,
 // raised elsewhere, never a reason to lose the download.
 func (im *Importer) askCheck(ctx context.Context, sl mediafiles.Slot, d domain.Download, dr domain.Downloader, kind, title, root string, by domain.Actor) CheckAnswer {
-	if im.Check == nil || (by.Kind != "job" && sl.LastReason != nil && strings.HasPrefix(*sl.LastReason, reviewHeldPrefix)) {
-		// A person who imports a held download again has decided.
+	if im.Check == nil || (sl.LastReason != nil && strings.HasPrefix(*sl.LastReason, ReviewHeldPrefix)) {
+		// A person pressed Import again on a held download: they have decided.
 		return CheckAnswer{Answer: CheckPass}
 	}
 	var files []string
 	for _, f := range d.FilesSeen {
 		files = append(files, filepath.Join(root, filepath.FromSlash(strings.ReplaceAll(f.Name, `\`, "/"))))
 	}
-	return im.Check(ctx, CheckAsk{Download: d, Protocol: dr.Protocol, Kind: kind, Title: title, Root: root, Files: files})
+	ask := CheckAsk{Download: d, Protocol: dr.Protocol, Kind: kind, Title: title, Root: root, Files: files}
+	if kind == "album" {
+		ask.Album, ask.Tracks = albumTracks(ctx, im.Store.Read(), sl.ItemID)
+	}
+	return im.Check(ctx, ask)
 }
 
 // checkBeforeImport runs the plugin check for a download about to be
@@ -79,7 +96,7 @@ func (im *Importer) checkBeforeImport(ctx context.Context, d domain.Download, dr
 	ans := im.askCheck(ctx, sl, d, dr, kind, title, root, by)
 	switch ans.Answer {
 	case CheckReview:
-		why := reviewHeldPrefix
+		why := ReviewHeldPrefix
 		if ans.Reason != "" {
 			why += ": " + ans.Reason
 		}
@@ -147,4 +164,37 @@ func (im *Importer) checkBeforeImport(ctx context.Context, d domain.Download, dr
 		return imp, true, nil
 	}
 	return nil, false, nil
+}
+
+// albumTracks is the album of the track item and the tracks it should hold,
+// with their lengths when known. A read error leaves them out: the plugin
+// still gets the files.
+func albumTracks(ctx context.Context, db *sql.DB, itemID int64) (string, []CheckTrack) {
+	var partID int64
+	var album string
+	if db.QueryRowContext(ctx, "SELECT p.id, p.name FROM items i JOIN parts p ON p.id = i.part_id WHERE i.id = ?", itemID).Scan(&partID, &album) != nil {
+		return "", nil
+	}
+	items, err := database.Select[mediafiles.Item](ctx, db, "items", "part_id = ? AND kind = 'track' AND dropped_at IS NULL ORDER BY COALESCE(json_extract(numbers, '$.disc'), 1), COALESCE(json_extract(numbers, '$.track'), 0), id", partID)
+	if err != nil {
+		return album, nil
+	}
+	out := make([]CheckTrack, 0, len(items))
+	for _, it := range items {
+		t := CheckTrack{Disc: 1}
+		if it.Numbers.Disc != nil {
+			t.Disc = *it.Numbers.Disc
+		}
+		if it.Numbers.Track != nil {
+			t.Number = *it.Numbers.Track
+		}
+		if it.Name != nil {
+			t.Title = *it.Name
+		}
+		if it.LengthMS != nil {
+			t.Seconds = (*it.LengthMS + 500) / 1000
+		}
+		out = append(out, t)
+	}
+	return album, out
 }

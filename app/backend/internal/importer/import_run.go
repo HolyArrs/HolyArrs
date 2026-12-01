@@ -64,10 +64,14 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 		}
 		// A check can take minutes: other imports must not wait behind it.
 		unlock()
+		unlock = func() {} // a panic in the check must not unlock twice
 		imp, handled, err := im.checkBeforeImport(ctx, d, dr, sl, checkKind, titleName, by)
 		unlock = im.Store.LockFiles()
 		if handled || err != nil {
 			return imp, err
+		}
+		if err := ctx.Err(); err != nil {
+			return nil, err // stopping: the Slots stay for the next start
 		}
 		// The files were free while the plugin looked: the download and its Slot
 		// may have changed. Stop and let the next attempt start from what is there.

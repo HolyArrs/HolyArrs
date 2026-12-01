@@ -144,12 +144,12 @@ A plugin can look at a finished download before it is imported and say pass, rev
 The plugin asks for the `sources.import-check` action. The Plugins page shows it with the "Can stop imports" warning. It works for every download, including ones another plugin brought.
 
 - `GET /api/v1/plugin-hooks/import-check` waits up to 25 seconds and answers `200` with a job, or `204` when none came. Ask again.
-- The job's `payload` has `download_id`, `release_id`, `protocol`, `kind` (`movie`, `show` or `album`), `title`, `artist` and `tracks` (`title`, for an album), and `files`: each file as `folder` and `path`, only where it sits in a folder the owner gave this plugin (the `access.folders` setting). A file outside every approved folder is not listed.
+- The job's `payload` has `download_id`, `release_id`, `protocol`, `kind` (`movie`, `show` or `album`), `title`; for an album also `artist`, `album` and `tracks` (`disc`, `number`, `title`, `seconds` when known, in order); and `files`: each file as `folder` and `path`, only where it sits in a folder the owner gave this plugin (the `access.folders` setting). A file outside every approved folder is not listed.
 - `POST /api/v1/plugin-hooks/import-check` with `{"job": "<id>", "data": {"answer": "pass" | "review" | "reject", "reason": "<short why>"}}`, or `{"job": "<id>", "error": "<why>"}`.
 
 `pass` imports as usual. `review` leaves the files where they are and puts the download in Review with the reason; a person importing it again skips the check. `reject` turns the Release down and searches again, like any other rejected import, and the reason names the plugin. With several plugins the strictest answer wins (reject, then review, then pass).
 
-An import waits up to 10 minutes for the answer. When a plugin is stopped, too slow or answers with an error or anything else, the import goes on unchecked and Health shows a warning for that plugin until its next good answer.
+Every plugin is asked at once, and an import waits up to 10 minutes for the answers. When a plugin is stopped, too slow, or answers with an error or anything else, Health shows a warning for that plugin until its next good answer, and the import goes on unchecked. The owner can turn on **Hold downloads when it can't check them** for the plugin on the Plugins page; the download then waits in Review instead.
 
 ## Subtitle site hook
 

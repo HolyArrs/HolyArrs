@@ -374,5 +374,7 @@
 	"plugins.testOnToast": "{name} riceverà le versioni di prova",
 	"plugins.testOffToast": "{name} riceverà le versioni normali",
 	"plugins.testFailed": "Impossibile cambiare le versioni di prova",
-	"plugins.warn.import-check": "Can stop imports: it can hold a finished download or turn it down"
+	"plugins.warn.import-check": "Può fermare le importazioni: può trattenere un download finito o rifiutarlo",
+	"plugins.importCheckHold": "Trattieni i download quando non può controllarli",
+	"plugins.importCheckHoldHelp": "Se è fermo o non risponde entro 10 minuti, il download aspetta in Da rivedere invece di entrare senza controllo."
 }

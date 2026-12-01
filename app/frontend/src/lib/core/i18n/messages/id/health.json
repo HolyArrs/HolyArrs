@@ -293,6 +293,6 @@
 	"health.kind.sameDownloader": "Pengunduh ditambahkan dua kali",
 	"health.kind.peopleCheck": "Pemeriksaan orang",
 	"health.check.peopleCheck": "Pemeriksaan orang",
-	"health.kind.pluginImportCheck": "Plugin import check",
-	"health.check.pluginImportCheck": "Plugin import check"
+	"health.kind.pluginImportCheck": "Pemeriksaan impor plugin",
+	"health.check.pluginImportCheck": "Pemeriksaan impor plugin"
 }

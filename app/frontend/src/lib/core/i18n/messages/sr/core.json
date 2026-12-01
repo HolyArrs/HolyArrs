@@ -157,5 +157,5 @@
 	"core.plain.deletedName": "{name} (obrisan)",
 	"core.api.handsOffFiles": "Режим без мешања је укључен, па HolyArrs не дира преузете датотеке. Искључите га у Подешавањима да бисте увозили, преименовали, премештали или скенирали датотеке.",
 	"core.api.handsOffSubtitles": "Режим без мешања је укључен, па HolyArrs никад не отвара преузете датотеке. Искључите га у Подешавањима да бисте користили титлове.",
-	"core.plain.pluginImportCheck": "A plugin could not check a finished download, so it was imported unchecked."
+	"core.plain.pluginImportCheck": "Додатак није могао да провери завршено преузимање, па је увезено без провере."
 }

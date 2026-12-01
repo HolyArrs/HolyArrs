@@ -270,6 +270,8 @@
 	"plugins.folderAdd": "Add folder",
 	"plugins.ownerHosts": "Also allow your own server",
 	"plugins.ownerHostsHelp": "Up to 100, as name or name:port. These may reach devices on your network.",
+	"plugins.importCheckHold": "Hold downloads when it can't check them",
+	"plugins.importCheckHoldHelp": "If it is stopped or doesn't answer in 10 minutes, the download waits in Review instead of going in unchecked.",
 	"plugins.blockedCount": "{n} blocked connections",
 	"plugins.languages": "Languages",
 	"plugins.languagesReach": "Downloads its language files from plugins.holyarrs.com, and nothing else",

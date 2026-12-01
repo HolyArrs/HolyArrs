@@ -293,6 +293,6 @@
 	"health.kind.sameDownloader": "Преузимач додат двапут",
 	"health.kind.peopleCheck": "Провера особа",
 	"health.check.peopleCheck": "Провера особа",
-	"health.kind.pluginImportCheck": "Plugin import check",
-	"health.check.pluginImportCheck": "Plugin import check"
+	"health.kind.pluginImportCheck": "Провера увоза додатком",
+	"health.check.pluginImportCheck": "Провера увоза додатком"
 }

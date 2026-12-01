@@ -293,6 +293,6 @@
 	"health.kind.sameDownloader": "Niðurhalara bætt við tvisvar",
 	"health.kind.peopleCheck": "Athugun á fólki",
 	"health.check.peopleCheck": "Athugun á fólki",
-	"health.kind.pluginImportCheck": "Plugin import check",
-	"health.check.pluginImportCheck": "Plugin import check"
+	"health.kind.pluginImportCheck": "Innflutningsathugun viðbótar",
+	"health.check.pluginImportCheck": "Innflutningsathugun viðbótar"
 }

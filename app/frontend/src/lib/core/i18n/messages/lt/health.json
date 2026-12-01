@@ -293,6 +293,6 @@
 	"health.kind.sameDownloader": "Atsisiuntėjas pridėtas du kartus",
 	"health.kind.peopleCheck": "Žmonių patikra",
 	"health.check.peopleCheck": "Žmonių patikra",
-	"health.kind.pluginImportCheck": "Plugin import check",
-	"health.check.pluginImportCheck": "Plugin import check"
+	"health.kind.pluginImportCheck": "Papildinio importo patikra",
+	"health.check.pluginImportCheck": "Papildinio importo patikra"
 }

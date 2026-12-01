@@ -374,5 +374,7 @@
 	"plugins.testOnToast": "{name} vai receber versões de teste",
 	"plugins.testOffToast": "{name} vai receber versões normais",
 	"plugins.testFailed": "Não foi possível alterar as versões de teste",
-	"plugins.warn.import-check": "Can stop imports: it can hold a finished download or turn it down"
+	"plugins.warn.import-check": "Pode travar importações: pode reter uma transferência concluída ou recusá-la",
+	"plugins.importCheckHold": "Reter transferências quando não as conseguir verificar",
+	"plugins.importCheckHoldHelp": "Se estiver parado ou não responder em 10 minutos, a transferência fica à espera em Revisar em vez de entrar sem verificação."
 }
