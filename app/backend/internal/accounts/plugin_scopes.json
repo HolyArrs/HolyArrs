@@ -198,6 +198,7 @@
   "GET /api/v1/plugin-hooks/tools": "assistant.tools",
   "GET /api/v1/plugin-hooks/users": "requests.users.read",
   "GET /api/v1/releases/check/{id}": "downloads.releases.read",
+  "GET /api/v1/release-files/{id}": "downloads.releases.change",
   "GET /api/v1/rename": "files.rename.read",
   "GET /api/v1/reports": "alerts.reports.read",
   "GET /api/v1/schedules": "system.schedules.read",

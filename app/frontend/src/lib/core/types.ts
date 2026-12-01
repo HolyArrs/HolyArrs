@@ -414,7 +414,6 @@ export interface ReleaseView {
 	size: number;
 	seeders?: number;
 	peers?: number;
-	files?: number;
 	protocol: string;
 	state: string;
 	found_by: string;

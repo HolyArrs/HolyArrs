@@ -555,6 +555,7 @@ var routeOwners = map[string]Owner{
 	"POST /api/v1/outside-lists/{id}/sync":        Media,
 	"POST /api/v1/releases/{id}/choose":           Media,
 	"POST /api/v1/releases/{id}/turn-down":        Media,
+	"GET /api/v1/release-files/{id}":              Media,
 	"POST /api/v1/releases/name-check":            Media,
 	"POST /api/v1/releases/check":                 movies,
 	"GET /api/v1/releases/check/{id}":             movies,

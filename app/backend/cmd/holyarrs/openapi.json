@@ -27010,6 +27010,35 @@
         "x-holyarrs-scope": "admin"
       }
     },
+    "/api/v1/release-files/{id}": {
+      "get": {
+        "description": "Reads a torrent release's .torrent from its Source, the way a pick fetches it, and lists its files biggest first: files (at most 500, each path and size), total, or reason when there is no list (usenet, magnet, grab_limit, key_changed, unreadable, not_torrent). Nothing is sent to a Downloader or stored. A Source with a grab limit is never read.",
+        "parameters": [
+          {
+            "description": "The release id.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The files, or the reason there is no list."
+          },
+          "404": {
+            "description": "No such release."
+          }
+        },
+        "summary": "The files inside a torrent release",
+        "x-holyarrs-part": "media",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "write"
+      }
+    },
     "/api/v1/releases/check": {
       "post": {
         "description": "Queues a release check: the Sources are asked for the movie (tmdb, name, optional imdb, year, original_language) and every result is judged with pick_rules_id. Nothing is stored and no Slot moves. Checks for the same movie and Pick rules share one Job while it runs.",

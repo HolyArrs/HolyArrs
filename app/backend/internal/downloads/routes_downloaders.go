@@ -34,6 +34,7 @@ func (a *Web) Routes(m *http.ServeMux) {
 	m.HandleFunc("GET /api/v1/downloaders/{id}/attempts", a.listDownloaderAttempts)
 	m.HandleFunc("POST /api/v1/downloaders/{id}/attempts/{attemptID}/abandon", a.abandonDownloaderAttempt)
 	m.HandleFunc("POST /api/v1/downloads/{id}/mark-failed", a.markFailed)
+	m.HandleFunc("GET /api/v1/release-files/{id}", a.releaseFiles)
 	m.HandleFunc("GET /api/v1/settings/downloaders", a.getDownloaderSettings)
 	m.HandleFunc("PUT /api/v1/settings/downloaders", a.putDownloaderSettings)
 	a.downloadsRoutes(m)

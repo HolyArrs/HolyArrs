@@ -239,6 +239,7 @@ GET /api/v1/plugins/{id}/settings admin
 GET /api/v1/public/languages see
 GET /api/v1/public/signin-art see
 GET /api/v1/public/signin-pic/t/p/{size}/{file} see
+GET /api/v1/release-files/{id} control
 GET /api/v1/releases/check/{id} see
 GET /api/v1/rename see
 GET /api/v1/reports see
