@@ -2479,5 +2479,6 @@
 	"server.accounts.that-name-is-taken-on-pick": "numele acesta e deja folosit pe {name}; alege altul",
 	"server.accounts.the-media-server-this-invite-makes": "serverul media pe care această invitație creează un cont nu mai e conectat; întreabă pe cine ți-a trimis linkul",
 	"server.downloads.could-not-move-the-replaced-download": "Descărcarea înlocuită nu a putut fi mutată în {cat} în {name}: {error}; HolyArrs încearcă din nou la următoarea îmbunătățire",
-	"server.downloads.moved-to-after-its-file-was": "Mutat în {cat} după ce fișierul său a fost înlocuit"
+	"server.downloads.moved-to-after-its-file-was": "Mutat în {cat} după ce fișierul său a fost înlocuit",
+	"server.music.words-are-for-movies-and-shows": "cuvintele sunt pentru filme și seriale; un album se caută după artist și album"
 }

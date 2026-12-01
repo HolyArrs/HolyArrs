@@ -2479,5 +2479,6 @@
 	"server.accounts.that-name-is-taken-on-pick": "nama itu sudah digunakan di {name}; pilih yang lain",
 	"server.accounts.the-media-server-this-invite-makes": "pelayan media tempat jemputan ini mencipta akaun sudah tidak disambungkan; tanya penghantar pautan",
 	"server.downloads.could-not-move-the-replaced-download": "Tidak dapat memindahkan muat turun yang diganti ke {cat} dalam {name}: {error}; HolyArrs akan cuba lagi pada naik taraf seterusnya",
-	"server.downloads.moved-to-after-its-file-was": "Dipindahkan ke {cat} selepas failnya diganti"
+	"server.downloads.moved-to-after-its-file-was": "Dipindahkan ke {cat} selepas failnya diganti",
+	"server.music.words-are-for-movies-and-shows": "perkataan untuk filem dan rancangan; album dicari mengikut artis dan album"
 }

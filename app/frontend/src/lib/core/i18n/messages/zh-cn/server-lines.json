@@ -2479,5 +2479,6 @@
 	"server.accounts.that-name-is-taken-on-pick": "该名称在 {name} 上已被使用；请换一个",
 	"server.accounts.the-media-server-this-invite-makes": "此邀请用于创建账号的媒体服务器已不再连接；请询问发送链接的人",
 	"server.downloads.could-not-move-the-replaced-download": "无法在 {name} 中把被替换的下载移到 {cat}：{error}；HolyArrs 会在下次升级时重试",
-	"server.downloads.moved-to-after-its-file-was": "文件被替换后已移到 {cat}"
+	"server.downloads.moved-to-after-its-file-was": "文件被替换后已移到 {cat}",
+	"server.music.words-are-for-movies-and-shows": "文字仅用于电影和剧集；专辑按艺人和专辑搜索"
 }

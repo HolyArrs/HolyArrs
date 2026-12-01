@@ -2479,5 +2479,6 @@
 	"server.accounts.that-name-is-taken-on-pick": "това име е заето в {name}; избери друго",
 	"server.accounts.the-media-server-this-invite-makes": "медийният сървър, на който тази покана създава акаунт, вече не е свързан; попитай този, който изпрати връзката",
 	"server.downloads.could-not-move-the-replaced-download": "Заменената сваляне не можа да се премести в {cat} в {name}: {error}; HolyArrs ще опита отново при следващото надграждане",
-	"server.downloads.moved-to-after-its-file-was": "Преместено в {cat}, след като файлът му беше заменен"
+	"server.downloads.moved-to-after-its-file-was": "Преместено в {cat}, след като файлът му беше заменен",
+	"server.music.words-are-for-movies-and-shows": "думите са за филми и сериали; албум се търси по изпълнител и албум"
 }
