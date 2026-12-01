@@ -464,23 +464,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	}
 	lib.Artists, lib.DownloadRunning, lib.UnlinkDownloads = artistMD, downloads.RunningTx, downloads.UnlinkTitleTx
 	lib.Register(q)
-	// Once per install: grey stand-ins stored before they were refused are
-	// removed, so the picture run below fetches the real ones.
-	if n, err := lib.HealServerPlaceholders(ctx); err != nil || n > 0 {
-		log.Printf("artwork: %d placeholder pictures removed, error %v", n, err)
-	}
-	// Once per install, in the background: files moved over from the old apps
-	// get their quality read again, so good copies stop asking for a better one.
-	go func() {
-		if _, err := lib.RejudgeAdopted(ctx); err != nil {
-			log.Printf("library: reading moved-over quality again: %v", err)
-		}
-	}()
-	// Artists still without a picture get one soon after start, apart from
-	// the slower MusicBrainz refresh.
-	if _, _, err := q.Enqueue(ctx, library.KindArtistPictures, nil, map[string]any{"startup": true}, library.KindArtistPictures, domain.System); err != nil {
-		log.Printf("queue %s: %v", library.KindArtistPictures, err)
-	}
+	startLibraryChores(ctx, lib, q)
 	// Moves from the old apps: each part that is off is left out, and safe
 	// mode refuses moves at the API.
 	mover := &migrate.Mover{Store: s, Library: lib, Queue: q, Secrets: vault, PartOn: func(p string) bool { return !c.SafeMode && pc.On(parts.Part(p)) }}
