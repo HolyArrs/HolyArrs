@@ -566,7 +566,14 @@ func (s *Searcher) recovered(ctx context.Context, src domain.Source) {
 	if need, err := sourceNeedsRecovery(ctx, s.Store.Read(), src.ID); err != nil || !need {
 		return
 	}
-	_ = s.Store.Write(ctx, func(tx *sql.Tx) error { return recoverSourceTx(tx, ctx, src.ID) })
+	if s.Store.Write(ctx, func(tx *sql.Tx) error { return recoverSourceTx(tx, ctx, src.ID) }) != nil {
+		return
+	}
+	// An open Sources page turns green without a reload, as it turns red on a pause.
+	var x domain.Source
+	if database.Get(ctx, s.Store.Read(), "sources", src.ID, &x) == nil {
+		s.publish("source", map[string]any{"id": x.ID, "health": HealthOf(x)})
+	}
 }
 
 // SweepSearching puts Slots left searching longer than olderThan back to

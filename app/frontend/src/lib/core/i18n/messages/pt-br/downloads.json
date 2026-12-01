@@ -975,6 +975,8 @@
 	"downloads.pr.lang.bs": "Bósnio",
 	"downloads.pr.lang.pa": "Panjabi",
 	"downloads.pr.lang.gu": "Guzerate",
+	"downloads.pr.lang.rm": "romanche",
+	"downloads.pr.lang.mn": "mongol",
 	"downloads.pr.notUsed": "Ainda não usado",
 	"downloads.pr.order.points_then_quality.desc": "Os pontos sempre vencem; a etapa decide quando os pontos são iguais.",
 	"downloads.pr.order.points_then_quality.label": "Mais pontos primeiro, depois a etapa",

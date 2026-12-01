@@ -975,6 +975,8 @@
 	"downloads.pr.lang.bs": "Боснійська",
 	"downloads.pr.lang.pa": "Панджабі",
 	"downloads.pr.lang.gu": "Гуджараті",
+	"downloads.pr.lang.rm": "ретороманська",
+	"downloads.pr.lang.mn": "монгольська",
 	"downloads.pr.notUsed": "Ще не використовується",
 	"downloads.pr.order.points_then_quality.desc": "Перемагають бали; коли бали рівні, вирішує крок.",
 	"downloads.pr.order.points_then_quality.label": "Спершу найбільше балів, потім крок",

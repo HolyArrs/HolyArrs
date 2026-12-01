@@ -975,6 +975,8 @@
 	"downloads.pr.lang.bs": "Bosniaque",
 	"downloads.pr.lang.pa": "Pendjabi",
 	"downloads.pr.lang.gu": "Goudjarati",
+	"downloads.pr.lang.rm": "romanche",
+	"downloads.pr.lang.mn": "mongol",
 	"downloads.pr.notUsed": "Pas encore utilisé",
 	"downloads.pr.order.points_then_quality.desc": "Les points l'emportent toujours ; le palier décide à égalité de points.",
 	"downloads.pr.order.points_then_quality.label": "Le plus de points d'abord, puis le palier",

@@ -24,10 +24,11 @@
 		setKeep: (ids: number[], keep: boolean) => void;
 		searchTitles: (ids: number[]) => void;
 		reviewCopies: () => void;
+		renameTitles: (ids: number[]) => void;
 		askDelete: (ids: number[]) => void;
 		stopSelecting: () => void;
 	};
-	let { selecting, phone, kind, busy, pickedCount, pickedIds, shownCount, allPicked, copyPicksCount, phoneActs, moveItems, rulesItems, musicItems = [], pickAll, setKeep, searchTitles, reviewCopies, askDelete, stopSelecting }: Props = $props();
+	let { selecting, phone, kind, busy, pickedCount, pickedIds, shownCount, allPicked, copyPicksCount, phoneActs, moveItems, rulesItems, musicItems = [], pickAll, setKeep, searchTitles, reviewCopies, renameTitles, askDelete, stopSelecting }: Props = $props();
 </script>
 
 {#if selecting}
@@ -44,6 +45,7 @@
 			{#if kind === 'artist' && musicItems.length}<Menu label={t('mediafiles.select.musicDefaults')} variant="button" text={t('mediafiles.select.musicDefaults')} icon="music" items={musicItems} width={300} placement="above" />{/if}
 			{#if rulesItems.length}<Menu label={t('mediafiles.select.qualityLabel')} variant="button" text={t('mediafiles.select.quality')} icon="star" items={rulesItems} width={220} placement="above" />{/if}
 			<Button size="md" icon="search" disabled={busy || !pickedCount} onclick={() => searchTitles(pickedIds)}>{t('mediafiles.select.searchNow')}</Button>
+			<Button size="md" icon="pencil" disabled={busy || !pickedCount} onclick={() => renameTitles(pickedIds)} data-testid="select-rename">{t('library.rename.title')}</Button>
 			{#if kind === 'movie'}<Button size="md" icon="copy" disabled={busy || !copyPicksCount} onclick={reviewCopies} data-testid="select-find-copy">{t('mediafiles.select.findCopy')}</Button>{/if}
 		{/if}
 		<Button variant="destructive" size="md" icon="trash" disabled={busy || !pickedCount} onclick={() => askDelete(pickedIds)} data-testid="select-delete">{t('mediafiles.select.remove')} {pickedCount || ''}</Button>

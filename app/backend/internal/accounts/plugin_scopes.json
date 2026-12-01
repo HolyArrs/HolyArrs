@@ -307,6 +307,7 @@
   "POST /api/v1/releases/{id}/choose": "downloads.releases.change",
   "POST /api/v1/releases/{id}/turn-down": "downloads.releases.change",
   "POST /api/v1/rename": "files.rename.change",
+  "POST /api/v1/rename/preview": "files.rename.read",
   "POST /api/v1/reports": "alerts.reports.change",
   "POST /api/v1/reports/{id}/fix": "alerts.reports.change",
   "POST /api/v1/reports/{id}/reopen": "alerts.reports.change",

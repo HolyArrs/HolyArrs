@@ -991,6 +991,8 @@
 	"downloads.pr.lang.bs": "Bosniaco",
 	"downloads.pr.lang.pa": "Punjabi",
 	"downloads.pr.lang.gu": "Gujarati",
+	"downloads.pr.lang.rm": "romancio",
+	"downloads.pr.lang.mn": "mongolo",
 	"downloads.pr.notUsed": "Non ancora usate",
 	"downloads.pr.order.points_then_quality.desc": "Vincono sempre i punti; la fase decide a parità di punti.",
 	"downloads.pr.order.points_then_quality.label": "Prima più punti, poi la fase",

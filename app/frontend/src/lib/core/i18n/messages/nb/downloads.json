@@ -1300,6 +1300,8 @@
 	"downloads.pr.lang.bs": "Bosnisk",
 	"downloads.pr.lang.pa": "Panjabi",
 	"downloads.pr.lang.gu": "Gujarati",
+	"downloads.pr.lang.rm": "retoromansk",
+	"downloads.pr.lang.mn": "mongolsk",
 	"downloads.row.imported": "Importert",
 	"downloads.row.stillIn": "Fortsatt i {app}",
 	"downloads.dp.openDownloaders": "Åpne Nedlastere",

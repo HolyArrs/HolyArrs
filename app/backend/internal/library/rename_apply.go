@@ -2,12 +2,15 @@ package library
 
 import (
 	"context"
+	"crypto/sha256"
 	"database/sql"
+	"encoding/hex"
 	"errors"
 	"fmt"
 	"os"
 	"path"
 	"path/filepath"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -479,12 +482,28 @@ func (s *Service) Rename(ctx context.Context, titleIDs, fileIDs []int64, planHas
 	for _, id := range fileIDs {
 		fs = append(fs, id)
 	}
-	key := "rename_files"
-	if len(titleIDs) == 1 {
-		key += ":" + strconv.FormatInt(titleIDs[0], 10)
-	}
-	id, _, err := s.Queue.Enqueue(ctx, KindRename, nil, map[string]any{"title_ids": ts, "file_ids": fs, "plan_hash": planHash}, key, by)
+	id, _, err := s.Queue.Enqueue(ctx, KindRename, nil, map[string]any{"title_ids": ts, "file_ids": fs, "plan_hash": planHash}, renameKey(titleIDs), by)
 	return id, err
+}
+
+// renameKey is the Job's dedupe key: the whole Library, one Title, or one
+// set of Titles. A set never shares a key with another set or the whole
+// Library, so a rename is never folded into a Job for other files.
+func renameKey(titleIDs []int64) string {
+	ids := slices.Clone(titleIDs)
+	slices.Sort(ids)
+	ids = slices.Compact(ids)
+	switch len(ids) {
+	case 0:
+		return "rename_files"
+	case 1:
+		return "rename_files:" + strconv.FormatInt(ids[0], 10)
+	}
+	h := sha256.New()
+	for _, id := range ids {
+		fmt.Fprintf(h, "%d,", id)
+	}
+	return "rename_files:set:" + hex.EncodeToString(h.Sum(nil))[:16]
 }
 
 func idsParam(v any) []int64 {

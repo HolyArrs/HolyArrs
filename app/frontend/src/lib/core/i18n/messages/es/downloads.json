@@ -975,6 +975,8 @@
 	"downloads.pr.lang.bs": "Bosnio",
 	"downloads.pr.lang.pa": "Punyabí",
 	"downloads.pr.lang.gu": "Guyaratí",
+	"downloads.pr.lang.rm": "romanche",
+	"downloads.pr.lang.mn": "mongol",
 	"downloads.pr.notUsed": "Aún sin usar",
 	"downloads.pr.order.points_then_quality.desc": "Los puntos siempre ganan; el paso decide cuando los puntos son iguales.",
 	"downloads.pr.order.points_then_quality.label": "Primero los puntos, luego el paso",
