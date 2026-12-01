@@ -1,0 +1,60 @@
+package library
+
+import (
+	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
+)
+
+// summarise builds one album's summary from its pressings and track states.
+func summarise(p mediafiles.Part, ps []domain.AlbumPressing, ts []trackState) AlbumSummary {
+	a := AlbumSummary{ID: p.ID, MBID: p.SourceIDs["musicbrainz"], Name: p.Name, SecondaryTypes: p.SecondaryTypes, ReleaseDate: p.ReleaseDate,
+		Included: p.Included, KeepUpToDate: p.KeepUpToDate, Dropped: p.DroppedAt != nil}
+	if p.ReleaseType != nil {
+		a.Type = *p.ReleaseType
+	}
+	if p.Disambiguation != nil {
+		a.Disambiguation = *p.Disambiguation
+	}
+	if a.SecondaryTypes == nil {
+		a.SecondaryTypes = []string{}
+	}
+	a.Pressings = len(ps)
+	for _, pr := range ps {
+		if pr.Chosen {
+			a.Pressing, a.PressingID = pressingLabel(pr), pr.ID
+		}
+	}
+	for _, t := range ts {
+		a.Tracks++
+		switch mediafiles.SlotState(t.state) {
+		case mediafiles.SlotInLibrary:
+			a.InLibrary++
+		case mediafiles.SlotBetterWanted:
+			a.InLibrary++
+			a.BetterWanted++
+		case mediafiles.SlotNotOutYet:
+			a.NotOutYet++
+		case mediafiles.SlotWanted:
+			if t.keep {
+				a.Missing++
+			}
+		}
+	}
+	switch {
+	case !a.Included:
+		a.State = "not_included"
+	case a.Tracks == 0:
+		a.State = "no_tracks"
+	case a.InLibrary == a.Tracks:
+		a.State = "complete"
+	case a.NotOutYet == a.Tracks:
+		a.State = "not_out_yet"
+	case !a.KeepUpToDate && a.InLibrary == 0:
+		a.State = "not_kept"
+	case a.InLibrary > 0:
+		a.State = "partial"
+	default:
+		a.State = "missing"
+	}
+	return a
+}
