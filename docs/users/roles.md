@@ -35,6 +35,20 @@ Take the link back with **Revoke** when you no longer want it used. It stops wor
 Anyone who has a shared link can make an account until you revoke it. Share it only where you trust everyone who can see it.
 :::
 
+### Make their Jellyfin or Emby account too
+
+The owner can have a member link make each person's account on a connected Jellyfin or Emby server, so they can watch straight away.
+
+1. Connect the server under **Settings > Media servers** with an API key, and switch it on.
+2. Start a **Member** invite and open **More options**.
+3. Under **Make a media server account**, pick the server.
+4. Untick any libraries the account should not see. With all of them ticked, the account also sees libraries you add later.
+5. Make the link.
+
+Whoever joins with a name and password gets an account on that server with the same name and password, linked to their HolyArrs account so their watched marks show. If that server is also the one people sign in with, **Sign in with Jellyfin** (or Emby) works for them too. When the server has a web address set, their welcome card on the home page offers a button to open it.
+
+If the server already has an account with that name, the person is asked to pick another, and nothing is made. If the server cannot be reached, nothing is made either and the link stays open. People who join with an existing Plex, Jellyfin or Emby account instead get no new account. Deleting someone in HolyArrs leaves their account on the server; remove it there yourself.
+
 For a child with an age limit, see [Kid accounts](kids.md).
 
 ## Roles and permissions
@@ -48,6 +62,7 @@ For a child with an age limit, see [Kid accounts](kids.md).
 | Permission | What it allows | New admin | New member |
 | --- | --- | --- | --- |
 | Request titles | Make requests | Yes | Yes |
+| Request 4K | Pick the 4K quality when asking | Yes | No, unless [new people start with it](#choose-what-new-people-start-with) |
 | Requests approved without waiting | Requests skip approval | Yes | No, unless [new people start with it](#choose-what-new-people-start-with) |
 | Approve or turn down requests | Decide other people's requests | Yes | No |
 | Run the Library | Search, organise and manage Library work | Yes | No |
@@ -62,12 +77,14 @@ Who can grant what:
 
 ## Choose what new people start with
 
-By default a new member can only ask. The owner can change that under **Settings > Users and roles > New people**. Tick any of **Request titles**, **Requests approved without waiting** and **4K requests approved without waiting** (4K needs the one before it), then select **Save**.
+By default a new member can only ask. The owner can change that under **Settings > Users and roles > New people**. Tick any of **Request titles**, **Request 4K**, **Requests approved without waiting** and **4K requests approved without waiting** (that last one needs both **Request 4K** and **Requests approved without waiting**), then select **Save**.
 
 The list applies to everyone made from then on:
 
 - People who join by signing in with Plex, Jellyfin or Emby, single sign-on or trusted proxy sign-in, and people you import from a media server.
 - Invite links that do not pick permissions of their own. The invite form starts with the same ticks, and anything you tick there wins. A link keeps the list from the day it was made, and an admin's link gives only what that admin holds.
+
+Without **Request 4K** a person does not see the 4K quality when asking, and HolyArrs refuses a 4K request from them. People who could already ask before **Request 4K** existed were given it on upgrade, so nobody loses 4K; everyone made afterwards starts without it unless you tick it here or on their invite. With **Request 4K** but not **4K requests approved without waiting**, their 4K requests wait for approval.
 
 It never applies to Kids, who stay ask-only, or to admins. Approving, running the Library and changing settings are never on the list; give those one person at a time.
 

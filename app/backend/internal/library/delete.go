@@ -415,6 +415,7 @@ func (s *Service) removeEmptyFolders(ctx context.Context, titleID int64, held []
 			}
 		}
 		if showFolder {
+			removeIDFiles(dir)
 			_ = os.Remove(dir) // only an empty one goes
 		}
 	}

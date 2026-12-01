@@ -314,6 +314,7 @@ GET /api/v1/trailer/{kind}/{tmdb_id} see
 GET /api/v1/trash/profiles see
 GET /api/v1/turned-down see
 GET /api/v1/users admin
+GET /api/v1/users/invite-media admin
 GET /api/v1/users/invites admin
 GET /api/v1/users/media-accounts admin
 GET /api/v1/users/{id}/avatar admin
@@ -675,6 +676,7 @@ PUT /api/v1/library-folders/{id} settings
 PUT /api/v1/library-folders/{id}/path settings
 PUT /api/v1/media-servers/{id} settings
 PUT /api/v1/media-servers/{id}/libraries settings
+PUT /api/v1/media-servers/{id}/owned settings
 PUT /api/v1/metadata/album/{mbid}/follow add
 PUT /api/v1/metadata/movie/{tmdb_id}/follow add
 PUT /api/v1/metadata/show/{tmdb_id}/follow add

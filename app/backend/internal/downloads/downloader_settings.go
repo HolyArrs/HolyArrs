@@ -28,7 +28,7 @@ var (
 	ErrDelugeLabel = errors.New("Deluge labels use only lowercase letters, digits, _ - and .")
 	ErrAria2Folder = errors.New("aria2 keeps each category in a folder, so the category must be a plain folder name")
 	ErrPriority    = errors.New("priority must be 1 to 50 (1 is used first)")
-	ErrPathMap     = errors.New("each path map needs both paths, each starting with / or a drive letter")
+	ErrPathMap     = errors.New("each path map needs both paths, each starting with /, a drive letter or \\\\server\\share")
 	ErrUsername    = errors.New("the sign-in name must be at most 100 characters")
 	ErrKeyNeed     = errors.New("SABnzbd needs its API key (SABnzbd: Config > General)")
 	ErrQbitKey     = errors.New("qBittorrent needs an API key (qBittorrent 5.2 or newer: Options > Web UI > API key) or a user name and password")
@@ -214,7 +214,17 @@ func Remove(ctx context.Context, s *database.Store, id int64, by domain.Actor) e
 		}
 		d.Removed, d.State = true, "disabled"
 		d.Name = d.Name + " (removed " + strconv.FormatInt(id, 10) + ")"
-		return database.Update(tx, "downloaders", &d, by)
+		if err := database.Update(tx, "downloaders", &d, by); err != nil {
+			return err
+		}
+		// A failed or vanished download has nothing left to change in a removed
+		// Downloader and no button could end it, so it is closed with it. A download
+		// that failed for dangerous files keeps its reason: Sources still blocks it by that.
+		_, err = tx.Exec(`UPDATE downloads SET state = 'cleaned', cleaned_at = ?, updated_at = ?,
+			state_reason = CASE WHEN state_reason LIKE 'dangerous files%' THEN state_reason ELSE 'the Downloader was removed' END
+			WHERE downloader_id = ? AND state IN ('failed', 'vanished')`,
+			database.FormatTime(time.Now()), database.FormatTime(time.Now()), id)
+		return err
 	})
 }
 
@@ -276,7 +286,7 @@ func hostOf(raw string) string {
 }
 
 func absPath(p string) bool {
-	return strings.HasPrefix(p, "/") || len(p) >= 3 && p[1] == ':' && (p[2] == '\\' || p[2] == '/')
+	return strings.HasPrefix(p, "/") || strings.HasPrefix(p, `\\`) || len(p) >= 3 && p[1] == ':' && (p[2] == '\\' || p[2] == '/')
 }
 
 func fill(in Input, d *domain.Downloader, isNew bool) error {

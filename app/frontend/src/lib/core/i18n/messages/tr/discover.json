@@ -460,6 +460,7 @@
 	"discover.titlePage.movie": "Film",
 	"discover.titlePage.winsCount": "{n} ödül",
 	"discover.titlePage.alreadyInLibrary": "{name} zaten Kütüphanende",
+	"discover.titlePage.alreadyOnServer": "{name} zaten {server} üzerinde",
 	"discover.titleLibrary.couldntUpdateSeason": "Sezon güncellenemedi",
 	"discover.titleLibrary.couldntUpdateEpisode": "Bölüm güncellenemedi",
 	"discover.titleLibrary.couldntStartSearch": "Arama başlatılamadı",

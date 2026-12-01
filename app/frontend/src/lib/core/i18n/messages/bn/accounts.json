@@ -381,6 +381,7 @@
 	"accounts.invite.goSignIn": "সাইন ইনে যান",
 	"accounts.invite.signedInAs": "আপনি {name} হিসেবে সাইন ইন করা আছেন। এই আমন্ত্রণে যোগ দিতে সাইন আউট করুন।",
 	"accounts.invite.goHome": "হোমে যান",
+	"accounts.invite.mediaNote": "এতে একই নাম ও পাসওয়ার্ডে আপনার {server} অ্যাকাউন্টও তৈরি হবে।",
 	"accounts.invite.signOutJoin": "সাইন আউট করে যোগ দিন",
 	"accounts.invite.yourNamePw": "আপনার {way} নাম ও পাসওয়ার্ড।",
 	"accounts.invite.wayName": "{way} নাম",

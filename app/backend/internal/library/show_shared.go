@@ -257,6 +257,14 @@ type AdoptEpisodeFile struct {
 	Episodes []string `json:"episodes"` // S01E02, ...
 	Why      string   `json:"why,omitempty"`
 	Keys     [][2]int `json:"-"` // season, episode
+	// Check says how the episodes were found: agree (the episode name in
+	// the file name, or its running number, agrees with them, the same
+	// or close enough to confirm them), number (by the numbers alone),
+	// by_name (the numbers give another episode; the name placed it) or
+	// disagree (names or running number and numbers do not fit: left
+	// alone, or on TheTVDB kept by its numbers when the name is no
+	// episode's).
+	Check string `json:"check,omitempty"`
 }
 
 // StepSearchShow is the chain step after a new show's scan when it was
@@ -313,3 +321,13 @@ func (noShows) RecordFound(context.Context, mediafiles.LibraryFolder, mediafiles
 func (noShows) OpenEpisodeGates(context.Context) (int, error)         { return 0, nil }
 func (noShows) SearchShow(context.Context, int64, domain.Actor) error { return ErrNoShows }
 func (noShows) RegisterJobs(*jobs.Queue)                              {}
+
+// EpisodeChecks counts, in a show folder's adopt plan, the files whose
+// episode name (or, with none, running number) agrees with the episodes
+// their numbers give, and the files whose numbers and episode name do not
+// fit, whether the name placed them, TheTVDB's numbers kept them or they
+// are left alone. AdoptCandidate.Unknown counts every file left alone.
+type EpisodeChecks struct {
+	Agree    int `json:"agree,omitempty"`
+	Disagree int `json:"disagree,omitempty"`
+}
