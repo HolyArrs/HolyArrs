@@ -16,7 +16,7 @@ func neverPackedOn(t *testing.T, m *Manager) {
 	}
 }
 
-// TestPackedTorrentDropped (#959): with "packed" in Never, a torrent whose
+// TestPackedTorrentDropped: with "packed" in Never, a torrent whose
 // file list shows the video only inside an archive fails before it downloads,
 // is turned down and the Slot searches again.
 func TestPackedTorrentDropped(t *testing.T) {

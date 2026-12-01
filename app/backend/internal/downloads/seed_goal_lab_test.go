@@ -8,7 +8,7 @@ import (
 )
 
 // TestLabSeedGoalPush hands the lab qBittorrent a Source's goal and reads it
-// back, with qBittorrent's own share limits (#948).
+// back, with qBittorrent's own share limits.
 func TestLabSeedGoalPush(t *testing.T) {
 	key := os.Getenv("HOLYARRS_LAB_QBIT_KEY")
 	if key == "" {

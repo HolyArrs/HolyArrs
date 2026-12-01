@@ -193,7 +193,7 @@ func (m *Manager) send(ctx context.Context, d domain.Downloader, rel domain.Rele
 		}
 	}
 	if file != nil && d.Protocol == "torrent" && packedOnly(torrentFileNames(file)) && m.neverPacked(ctx, []int64{slotID}) {
-		// Known from the .torrent before anything downloads (#959).
+		// Known from the .torrent before anything downloads.
 		return "", false, releaseRefused{PackedReason}
 	}
 	if d.Adapter == "qbittorrent" && file != nil {

@@ -10,7 +10,7 @@ import (
 )
 
 // wordsParam is the job param that holds the words a person typed for one
-// hand search (#795).
+// hand search.
 const wordsParam = "words"
 
 // CleanSearchWords trims typed search words and says whether they can be

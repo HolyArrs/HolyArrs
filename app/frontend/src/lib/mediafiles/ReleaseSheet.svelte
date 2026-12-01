@@ -55,7 +55,7 @@
 			fileLists[r.id] = 'failed';
 		}
 	}
-	// Words typed to search for instead of the name (#795): kept while the sheet is open, never saved.
+	// Words typed to search for instead of the name: kept while the sheet is open, never saved.
 	let wordsOpen = $state(false);
 	let words = $state('');
 	const typed = $derived(words.trim().replace(/\s+/g, ' '));

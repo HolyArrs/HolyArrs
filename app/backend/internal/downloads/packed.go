@@ -10,7 +10,7 @@ import (
 const PackedReason = "skipped: the video is packed in a RAR, ZIP or 7z archive, and the Pick rules say never packed"
 
 // neverPacked reports whether the Pick rules of any of the Slots hold the
-// "packed" never-trait (#959).
+// "packed" never-trait.
 func (m *Manager) neverPacked(ctx context.Context, slotIDs []int64) bool {
 	if len(slotIDs) == 0 {
 		return false

@@ -21,7 +21,7 @@ type TitleSearchIn struct {
 	Season    *int   `json:"season"`
 	VersionID *int64 `json:"version_id"`
 	AlbumID   *int64 `json:"album_id"` // artists: one album
-	// Words, when set, are searched instead of the title (#795): a list-only
+	// Words, when set, are searched instead of the title: a list-only
 	// search (choose false) of a movie or show.
 	Words *string `json:"words"`
 }

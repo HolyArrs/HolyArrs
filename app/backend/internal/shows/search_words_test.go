@@ -11,7 +11,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/sources"
 )
 
-// Typed words (#795) reach the season and episode jobs of a list-only
+// Typed words reach the season and episode jobs of a list-only
 // search, a search for other words is queued apart, and a search that picks
 // by itself refuses them.
 func TestSearchTypedWords(t *testing.T) {

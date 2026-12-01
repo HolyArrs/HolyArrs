@@ -346,7 +346,7 @@ func (m *Manager) applyPaused(ctx context.Context, dr domain.Downloader, d domai
 		next.StateReason = &failReason
 	case dr.Protocol == "torrent" && len(d.FilesSeen) == 0 && j.State != StateFailed && j.State != StateFinished && len(j.Files) > 0 && packedOnly(j.Files) && m.neverPacked(ctx, d.SlotIDs):
 		// The Pick rules say never packed: dropped as soon as the file list shows the
-		// video is only inside an archive, before it downloads (#959).
+		// video is only inside an archive, before it downloads.
 		next.State = "failed"
 		failReason = PackedReason
 		next.StateReason = &failReason

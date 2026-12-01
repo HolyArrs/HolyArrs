@@ -11,7 +11,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 )
 
-// Seed goals per Source (#948): a torrent seeds to the goal of the Source its
+// Seed goals per Source: a torrent seeds to the goal of the Source its
 // Release came from, as the arr apps do with an indexer's seed ratio and time.
 // A Source with no goal leaves the Downloader's goal, then the client's stop.
 
