@@ -130,3 +130,28 @@ func TestOwnerLinksSomeone(t *testing.T) {
 		t.Fatalf("owner unlink: %d", resp.StatusCode)
 	}
 }
+
+// A person linked to Jellyfin is not shown the owner's Emby server; the owner,
+// admins and people with no link yet see every one.
+func TestMayListServer(t *testing.T) {
+	jf := []LinkView{{Provider: "jellyfin", Name: "Mum"}}
+	for _, c := range []struct {
+		name  string
+		role  string
+		links []LinkView
+		kind  string
+		want  bool
+	}{
+		{"jellyfin person, jellyfin server", "member", jf, "jellyfin", true},
+		{"jellyfin person, emby server", "member", jf, "emby", false},
+		{"no link yet sees emby", "member", nil, "emby", true},
+		{"no link yet sees jellyfin", "member", nil, "jellyfin", true},
+		{"admin sees emby", "admin", jf, "emby", true},
+		{"owner sees emby", "owner", jf, "emby", true},
+		{"both links see both", "member", append(jf, LinkView{Provider: "emby"}), "emby", true},
+	} {
+		if got := mayListServer(c.role, c.links, c.kind); got != c.want {
+			t.Errorf("%s: got %v", c.name, got)
+		}
+	}
+}
