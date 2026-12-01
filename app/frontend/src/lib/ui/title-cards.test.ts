@@ -56,3 +56,15 @@ describe('owned on a media server', () => {
 		expect(cardAction(c, { manage: false, ask: true })).toBe('ask');
 	});
 });
+
+describe('card subtitle genres', () => {
+	const item = (extra: Partial<ProviderItem> = {}): ProviderItem => ({ tmdb_id: '1', kind: 'show', name: 'X', in_library: false, ...extra });
+	it('adds at most two genres after the year', () => {
+		expect(discoverCard(item({ year: 2026, genres: ['Comedy', 'Romance', 'Drama'] }), 'row').subtitle).toBe('2026 · Comedy · Romance');
+	});
+	it('works with no year or no genres', () => {
+		expect(discoverCard(item({ genres: ['Drama'] }), 'row').subtitle).toBe('Drama');
+		expect(discoverCard(item({ year: 2026 }), 'row').subtitle).toBe('2026');
+		expect(discoverCard(item(), 'row').subtitle).toBeUndefined();
+	});
+});
