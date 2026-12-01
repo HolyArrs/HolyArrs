@@ -9,6 +9,8 @@ import (
 	"sync"
 	"sync/atomic"
 	"time"
+
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/logs"
 )
 
 const (
@@ -331,6 +333,7 @@ func (r *Registry) periodic(ctx context.Context, key string, l Loop) {
 	for ctx.Err() == nil {
 		pctx, cancel := context.WithTimeout(ctx, deadline)
 		done := make(chan error, 1)
+		began := time.Now()
 		go func() { done <- call(pctx, l.Run) }()
 		var err error
 		select {
@@ -347,6 +350,7 @@ func (r *Registry) periodic(ctx context.Context, key string, l Loop) {
 		if ctx.Err() != nil {
 			return
 		}
+		logs.Verbosef("job %s: pass finished in %s (ok %t)", l.Name, time.Since(began).Round(time.Millisecond), err == nil)
 		wait := l.Every
 		switch e := err.(type) {
 		case nil:
