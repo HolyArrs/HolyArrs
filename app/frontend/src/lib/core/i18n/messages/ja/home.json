@@ -292,5 +292,6 @@
 	"home.joined.gotIt": "OK",
 	"home.joined.explore": "{explore} を開く",
 	"home.joined.watch": "{server} で見る：{account} としてサインインしてください。",
-	"home.joined.open": "{server} を開く"
+	"home.joined.open": "{server} を開く",
+	"home.pluginImportCheck": "Plugin import check"
 }

@@ -292,5 +292,6 @@
 	"home.joined.gotIt": "Entesos",
 	"home.joined.explore": "Obre {explore}",
 	"home.joined.watch": "Mira-ho a {server}: inicia la sessió com a {account}.",
-	"home.joined.open": "Obre {server}"
+	"home.joined.open": "Obre {server}",
+	"home.pluginImportCheck": "Plugin import check"
 }

@@ -373,5 +373,6 @@
 	"plugins.testBadge": "Versi ujian",
 	"plugins.testOnToast": "{name} akan mendapat versi ujian",
 	"plugins.testOffToast": "{name} akan mendapat versi biasa",
-	"plugins.testFailed": "Tidak dapat menukar versi ujian"
+	"plugins.testFailed": "Tidak dapat menukar versi ujian",
+	"plugins.warn.import-check": "Can stop imports: it can hold a finished download or turn it down"
 }

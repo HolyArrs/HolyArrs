@@ -292,5 +292,6 @@
 	"home.joined.gotIt": "הבנתי",
 	"home.joined.explore": "פתיחת {explore}",
 	"home.joined.watch": "לצפייה ב־{server}: התחבר בתור {account}.",
-	"home.joined.open": "פתיחת {server}"
+	"home.joined.open": "פתיחת {server}",
+	"home.pluginImportCheck": "Plugin import check"
 }

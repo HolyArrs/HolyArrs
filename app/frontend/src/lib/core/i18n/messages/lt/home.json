@@ -292,5 +292,6 @@
 	"home.joined.gotIt": "Supratau",
 	"home.joined.explore": "Atidaryti {explore}",
 	"home.joined.watch": "Žiūrėk serveryje {server}: prisijunk kaip {account}.",
-	"home.joined.open": "Atidaryti {server}"
+	"home.joined.open": "Atidaryti {server}",
+	"home.pluginImportCheck": "Plugin import check"
 }

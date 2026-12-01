@@ -292,5 +292,6 @@
 	"home.joined.gotIt": "知道了",
 	"home.joined.explore": "打开{explore}",
 	"home.joined.watch": "在 {server} 上观看：以 {account} 登录。",
-	"home.joined.open": "打开 {server}"
+	"home.joined.open": "打开 {server}",
+	"home.pluginImportCheck": "Plugin import check"
 }

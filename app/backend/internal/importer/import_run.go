@@ -23,7 +23,7 @@ import (
 // Import places one download into the library, or only plans it when dryRun is set.
 func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, by domain.Actor) (*mediafiles.Import, error) {
 	unlock := im.Store.LockFiles()
-	defer unlock()
+	defer func() { unlock() }()
 	db := im.Store.Read()
 	var d domain.Download
 	if err := database.Get(ctx, db, "downloads", downloadID, &d); err != nil {
@@ -50,12 +50,25 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 	if err := database.Get(ctx, db, "slots", d.SlotIDs[0], &sl); err != nil {
 		return nil, err
 	}
-	var kind, titleState string
-	if err := db.QueryRowContext(ctx, "SELECT t.kind, t.state FROM items i JOIN titles t ON t.id = i.title_id WHERE i.id = ?", sl.ItemID).Scan(&kind, &titleState); err != nil {
+	var kind, titleState, titleName string
+	if err := db.QueryRowContext(ctx, "SELECT t.kind, t.state, t.name FROM items i JOIN titles t ON t.id = i.title_id WHERE i.id = ?", sl.ItemID).Scan(&kind, &titleState, &titleName); err != nil {
 		return nil, err
 	}
 	if titleState == "removed" || sl.State == mediafiles.SlotRemoved {
 		return nil, errors.New("the title or item was removed; import stopped")
+	}
+	if !dryRun && im.Check != nil {
+		checkKind := map[string]string{"artist": "album", "show": "show"}[kind]
+		if checkKind == "" {
+			checkKind = "movie"
+		}
+		// A check can take minutes: other imports must not wait behind it.
+		unlock()
+		imp, handled, err := im.checkBeforeImport(ctx, d, dr, sl, checkKind, titleName, by)
+		unlock = im.Store.LockFiles()
+		if handled || err != nil {
+			return imp, err
+		}
 	}
 	if kind == "artist" {
 		if !canImportAlbums {

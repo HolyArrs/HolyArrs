@@ -292,5 +292,6 @@
 	"home.joined.gotIt": "Đã hiểu",
 	"home.joined.explore": "Mở {explore}",
 	"home.joined.watch": "Xem trên {server}: đăng nhập với tên {account}.",
-	"home.joined.open": "Mở {server}"
+	"home.joined.open": "Mở {server}",
+	"home.pluginImportCheck": "Plugin import check"
 }

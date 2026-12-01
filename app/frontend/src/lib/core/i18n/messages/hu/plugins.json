@@ -373,5 +373,6 @@
 	"plugins.testBadge": "Tesztverzió",
 	"plugins.testOnToast": "{name} tesztverziókat kap",
 	"plugins.testOffToast": "{name} normál verziókat kap",
-	"plugins.testFailed": "Nem sikerült módosítani a tesztverziókat"
+	"plugins.testFailed": "Nem sikerült módosítani a tesztverziókat",
+	"plugins.warn.import-check": "Can stop imports: it can hold a finished download or turn it down"
 }

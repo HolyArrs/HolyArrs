@@ -292,5 +292,6 @@
 	"home.joined.gotIt": "Selvä",
 	"home.joined.explore": "Avaa {explore}",
 	"home.joined.watch": "Katso palvelimella {server}: kirjaudu käyttäjänä {account}.",
-	"home.joined.open": "Avaa {server}"
+	"home.joined.open": "Avaa {server}",
+	"home.pluginImportCheck": "Plugin import check"
 }

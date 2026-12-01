@@ -292,5 +292,7 @@
 	"health.check.keyKitRecommendedOthers": "推奨: オーナーにキーキットを依頼してください",
 	"health.kind.sameDownloader": "二重に追加されたダウンローダー",
 	"health.kind.peopleCheck": "利用者チェック",
-	"health.check.peopleCheck": "利用者チェック"
+	"health.check.peopleCheck": "利用者チェック",
+	"health.kind.pluginImportCheck": "Plugin import check",
+	"health.check.pluginImportCheck": "Plugin import check"
 }

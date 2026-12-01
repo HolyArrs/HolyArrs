@@ -292,5 +292,6 @@
 	"home.joined.gotIt": "புரிந்தது",
 	"home.joined.explore": "{explore} திற",
 	"home.joined.watch": "{server} இல் பாருங்கள்: {account} ஆக உள்நுழையவும்.",
-	"home.joined.open": "{server} ஐத் திற"
+	"home.joined.open": "{server} ஐத் திற",
+	"home.pluginImportCheck": "Plugin import check"
 }

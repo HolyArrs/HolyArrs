@@ -713,6 +713,9 @@ type Importer struct {
 	// already cleared the Slot's active download.
 	OnDownloadRejected func(ctx context.Context, downloadID int64)
 	OnImported         func(ctx context.Context, downloadID int64)
+	// Check asks the plugins that check finished downloads (#995) before an
+	// import places anything; nil asks none.
+	Check func(ctx context.Context, ask CheckAsk) CheckAnswer
 	// OnFilesGone runs when a finished download's files were all taken by
 	// another app before the import, so a rescan can link the copy that app
 	// placed in the Title's folder.

@@ -373,5 +373,6 @@
 	"plugins.testBadge": "测试版本",
 	"plugins.testOnToast": "{name} 将获取测试版本",
 	"plugins.testOffToast": "{name} 将获取正式版本",
-	"plugins.testFailed": "无法更改测试版本"
+	"plugins.testFailed": "无法更改测试版本",
+	"plugins.warn.import-check": "Can stop imports: it can hold a finished download or turn it down"
 }

@@ -292,5 +292,6 @@
 	"home.joined.gotIt": "확인",
 	"home.joined.explore": "{explore} 열기",
 	"home.joined.watch": "{server}에서 보기: {account}(으)로 로그인하세요.",
-	"home.joined.open": "{server} 열기"
+	"home.joined.open": "{server} 열기",
+	"home.pluginImportCheck": "Plugin import check"
 }

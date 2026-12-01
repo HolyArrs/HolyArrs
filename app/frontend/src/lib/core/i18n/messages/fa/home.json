@@ -292,5 +292,6 @@
 	"home.joined.gotIt": "فهمیدم",
 	"home.joined.explore": "باز کردن {explore}",
 	"home.joined.watch": "در {server} تماشا کنید: با {account} وارد شوید.",
-	"home.joined.open": "باز کردن {server}"
+	"home.joined.open": "باز کردن {server}",
+	"home.pluginImportCheck": "Plugin import check"
 }

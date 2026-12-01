@@ -292,5 +292,6 @@
 	"home.joined.gotIt": "Rozumiem",
 	"home.joined.explore": "Otvoriť {explore}",
 	"home.joined.watch": "Pozeraj na {server}: prihlás sa ako {account}.",
-	"home.joined.open": "Otvoriť {server}"
+	"home.joined.open": "Otvoriť {server}",
+	"home.pluginImportCheck": "Plugin import check"
 }

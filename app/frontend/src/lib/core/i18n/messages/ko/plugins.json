@@ -373,5 +373,6 @@
 	"plugins.testBadge": "테스트 버전",
 	"plugins.testOnToast": "{name}은(는) 테스트 버전을 받습니다",
 	"plugins.testOffToast": "{name}은(는) 일반 버전을 받습니다",
-	"plugins.testFailed": "테스트 버전을 바꿀 수 없습니다"
+	"plugins.testFailed": "테스트 버전을 바꿀 수 없습니다",
+	"plugins.warn.import-check": "Can stop imports: it can hold a finished download or turn it down"
 }

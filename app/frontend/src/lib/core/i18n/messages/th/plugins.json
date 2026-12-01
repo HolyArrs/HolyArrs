@@ -373,5 +373,6 @@
 	"plugins.testBadge": "เวอร์ชันทดสอบ",
 	"plugins.testOnToast": "{name} จะได้รับเวอร์ชันทดสอบ",
 	"plugins.testOffToast": "{name} จะได้รับเวอร์ชันปกติ",
-	"plugins.testFailed": "เปลี่ยนเวอร์ชันทดสอบไม่ได้"
+	"plugins.testFailed": "เปลี่ยนเวอร์ชันทดสอบไม่ได้",
+	"plugins.warn.import-check": "Can stop imports: it can hold a finished download or turn it down"
 }

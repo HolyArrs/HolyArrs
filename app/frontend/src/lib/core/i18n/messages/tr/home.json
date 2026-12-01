@@ -292,5 +292,6 @@
 	"home.joined.gotIt": "Anladım",
 	"home.joined.explore": "{explore} aç",
 	"home.joined.watch": "{server} üzerinde izle: {account} olarak oturum aç.",
-	"home.joined.open": "{server} aç"
+	"home.joined.open": "{server} aç",
+	"home.pluginImportCheck": "Plugin import check"
 }

@@ -292,5 +292,6 @@
 	"home.joined.gotIt": "เข้าใจแล้ว",
 	"home.joined.explore": "เปิด {explore}",
 	"home.joined.watch": "ดูบน {server}: ลงชื่อเข้าใช้เป็น {account}",
-	"home.joined.open": "เปิด {server}"
+	"home.joined.open": "เปิด {server}",
+	"home.pluginImportCheck": "Plugin import check"
 }

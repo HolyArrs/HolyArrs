@@ -292,5 +292,6 @@
 	"home.joined.gotIt": "Разумем",
 	"home.joined.explore": "Отвори {explore}",
 	"home.joined.watch": "Гледај на {server}: пријави се као {account}.",
-	"home.joined.open": "Отвори {server}"
+	"home.joined.open": "Отвори {server}",
+	"home.pluginImportCheck": "Plugin import check"
 }

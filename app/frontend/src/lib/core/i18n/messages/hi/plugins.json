@@ -373,5 +373,6 @@
 	"plugins.testBadge": "टेस्ट वर्ज़न",
 	"plugins.testOnToast": "{name} को टेस्ट वर्ज़न मिलेंगे",
 	"plugins.testOffToast": "{name} को सामान्य वर्ज़न मिलेंगे",
-	"plugins.testFailed": "टेस्ट वर्ज़न बदले नहीं जा सके"
+	"plugins.testFailed": "टेस्ट वर्ज़न बदले नहीं जा सके",
+	"plugins.warn.import-check": "Can stop imports: it can hold a finished download or turn it down"
 }

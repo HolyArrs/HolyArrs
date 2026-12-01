@@ -373,5 +373,6 @@
 	"plugins.testBadge": "Testiversio",
 	"plugins.testOnToast": "{name} saa testiversioita",
 	"plugins.testOffToast": "{name} saa tavalliset versiot",
-	"plugins.testFailed": "Testiversioita ei voitu muuttaa"
+	"plugins.testFailed": "Testiversioita ei voitu muuttaa",
+	"plugins.warn.import-check": "Can stop imports: it can hold a finished download or turn it down"
 }

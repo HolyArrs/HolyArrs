@@ -25859,6 +25859,30 @@
         "x-holyarrs-scope": "admin"
       }
     },
+    "/api/v1/plugin-hooks/import-check": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "A job (check one finished download), or 204 when none came"
+          }
+        },
+        "summary": "Next import-check job for a plugin",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "owner",
+        "x-holyarrs-scope": "admin"
+      },
+      "post": {
+        "responses": {
+          "200": {
+            "description": "Answer taken"
+          }
+        },
+        "summary": "Answer an import-check job with pass, review or reject",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "owner",
+        "x-holyarrs-scope": "admin"
+      }
+    },
     "/api/v1/plugin-hooks/link": {
       "post": {
         "responses": {

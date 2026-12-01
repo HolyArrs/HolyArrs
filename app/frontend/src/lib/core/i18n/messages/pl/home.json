@@ -292,5 +292,6 @@
 	"home.joined.gotIt": "Rozumiem",
 	"home.joined.explore": "Otwórz {explore}",
 	"home.joined.watch": "Oglądaj na {server}: zaloguj się jako {account}.",
-	"home.joined.open": "Otwórz {server}"
+	"home.joined.open": "Otwórz {server}",
+	"home.pluginImportCheck": "Plugin import check"
 }

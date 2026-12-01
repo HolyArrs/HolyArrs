@@ -3,6 +3,7 @@
 	"plugins.warn.notify": "Can send you messages through your alerts",
 	"plugins.warn.ratings": "Adds ratings shown on title pages",
 	"plugins.warn.subtitles": "Adds subtitles it makes beside your videos",
+	"plugins.warn.import-check": "Can stop imports: it can hold a finished download or turn it down",
 	"plugins.recentCalls": "Recent calls: {refused} refused, {limited} over the limit",
 	"plugins.callAllowed": "allowed",
 	"plugins.callRefused": "refused",

@@ -292,5 +292,6 @@
 	"home.joined.gotIt": "Skilið",
 	"home.joined.explore": "Opna {explore}",
 	"home.joined.watch": "Horfðu á {server}: skráðu þig inn sem {account}.",
-	"home.joined.open": "Opna {server}"
+	"home.joined.open": "Opna {server}",
+	"home.pluginImportCheck": "Plugin import check"
 }

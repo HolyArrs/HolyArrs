@@ -373,5 +373,6 @@
 	"plugins.testBadge": "Versión de prueba",
 	"plugins.testOnToast": "{name} recibirá versiones de prueba",
 	"plugins.testOffToast": "{name} recibirá versiones normales",
-	"plugins.testFailed": "No se pudieron cambiar las versiones de prueba"
+	"plugins.testFailed": "No se pudieron cambiar las versiones de prueba",
+	"plugins.warn.import-check": "Can stop imports: it can hold a finished download or turn it down"
 }

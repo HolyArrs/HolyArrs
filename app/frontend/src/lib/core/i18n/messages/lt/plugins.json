@@ -373,5 +373,6 @@
 	"plugins.testBadge": "Bandomoji versija",
 	"plugins.testOnToast": "{name} gaus bandomąsias versijas",
 	"plugins.testOffToast": "{name} gaus įprastas versijas",
-	"plugins.testFailed": "Nepavyko pakeisti bandomųjų versijų"
+	"plugins.testFailed": "Nepavyko pakeisti bandomųjų versijų",
+	"plugins.warn.import-check": "Can stop imports: it can hold a finished download or turn it down"
 }

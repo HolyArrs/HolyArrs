@@ -292,5 +292,7 @@
 	"health.check.keyKitRecommendedOthers": "Προτείνεται: ζητήστε το σετ κλειδιών από τον ιδιοκτήτη",
 	"health.kind.sameDownloader": "Πρόγραμμα λήψης προστέθηκε δύο φορές",
 	"health.kind.peopleCheck": "Έλεγχος ατόμων",
-	"health.check.peopleCheck": "Έλεγχος ατόμων"
+	"health.check.peopleCheck": "Έλεγχος ατόμων",
+	"health.kind.pluginImportCheck": "Plugin import check",
+	"health.check.pluginImportCheck": "Plugin import check"
 }
