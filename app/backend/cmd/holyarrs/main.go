@@ -440,6 +440,12 @@ func serve(ctx context.Context, c config, o runOpts) error {
 		ImageServer: hosted.Service.Base() + "/v1/img",
 		Artwork: &library.ArtworkCache{Dir: filepath.Join(c.ConfigDir, "artwork"), Allowed: library.PictureSources(hosted.Service.Base()),
 			HTTP: artworkHTTP, Fallback: library.TMDBPassThrough(hosted.Service.Base())}}
+	// An upgrade whose folder pattern holds file words renames its folder.
+	cleared := im.OnImported
+	im.OnImported = func(ctx context.Context, downloadID int64) {
+		cleared(ctx, downloadID)
+		lib.FollowFolderAfterImport(ctx, downloadID)
+	}
 	// TMDB copies are kept at most six months (TMDB's rule).
 	go lib.Artwork.KeepTMDBFresh(ctx)
 	lib.Shows = showMD
