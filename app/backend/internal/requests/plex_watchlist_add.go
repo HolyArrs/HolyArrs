@@ -183,7 +183,11 @@ func (w *Watchlists) findKey(ctx context.Context, tok, kind, name string, year i
 	if len(ids) == 0 || strings.TrimSpace(name) == "" {
 		return "", nil
 	}
-	q := url.Values{"query": {name}, "limit": {"10"}, "searchTypes": {"movies,tv"}, "includeGuids": {"1"}}
+	// Plex's search answers only with searchProviders=discover and
+	// includeMetadata=1 (as python-plexapi's searchDiscover sends them).
+	types := map[string]string{"movie": "movies", "show": "tv"}[kind]
+	q := url.Values{"query": {name}, "limit": {"10"}, "searchTypes": {types},
+		"searchProviders": {"discover"}, "includeMetadata": {"1"}, "includeGuids": {"1"}}
 	var got struct {
 		MediaContainer struct {
 			Metadata      []plexMeta `json:"Metadata"`

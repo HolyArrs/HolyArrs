@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"sync"
 	"testing"
 
@@ -17,6 +18,8 @@ type fakeDiscover struct {
 	mu      sync.Mutex
 	onList  map[string]map[string]bool // token -> ratingKey -> on the watchlist
 	puts    []string
+	// bareSearch leaves ids out of search hits, so each needs its own page.
+	bareSearch bool
 	catalog []map[string]any
 }
 
@@ -32,7 +35,27 @@ func newFakeDiscover(t *testing.T, catalog ...map[string]any) (*fakeDiscover, *h
 		var out []map[string]any
 		switch r.URL.Path {
 		case "/library/search":
-			out = f.catalog
+			// Real Plex: results sit in SearchResults[id=external].SearchResult[].Metadata,
+			// and only when searchProviders=discover and includeMetadata=1 are sent.
+			q := r.URL.Query()
+			var hits []map[string]any
+			if q.Get("searchProviders") == "discover" && q.Get("includeMetadata") == "1" {
+				for _, m := range f.catalog {
+					if f.bareSearch { // Plex often leaves the ids out of search hits
+						c := map[string]any{}
+						for k, v := range m {
+							if k != "Guid" {
+								c[k] = v
+							}
+						}
+						m = c
+					}
+					hits = append(hits, map[string]any{"Metadata": m})
+				}
+			}
+			_ = json.NewEncoder(w).Encode(map[string]any{"MediaContainer": map[string]any{
+				"SearchResults": []map[string]any{{"id": "external", "SearchResult": hits}}}})
+			return
 		case "/library/sections/watchlist/all":
 			for _, m := range f.catalog {
 				if f.onList[tok][m["ratingKey"].(string)] {
@@ -47,6 +70,14 @@ func newFakeDiscover(t *testing.T, catalog ...map[string]any) (*fakeDiscover, *h
 			f.puts = append(f.puts, r.URL.Path+" "+tok+" "+r.URL.Query().Get("ratingKey"))
 			f.onList[tok][r.URL.Query().Get("ratingKey")] = r.URL.Path == "/actions/addToWatchlist"
 		default:
+			if k, ok := strings.CutPrefix(r.URL.Path, "/library/metadata/"); ok {
+				for _, m := range f.catalog {
+					if m["ratingKey"] == k {
+						out = append(out, m)
+					}
+				}
+				break
+			}
 			http.NotFound(w, r)
 			return
 		}
@@ -203,5 +234,27 @@ func TestWatchlistAddRemovedRequestTakesOffForEveryone(t *testing.T) {
 	defer f.mu.Unlock()
 	if f.onList["tok-ana"]["k-dune"] || f.onList["tok-bo"]["k-dune"] {
 		t.Fatalf("still on a list: %v", f.onList)
+	}
+}
+
+// A show whose search hit carries no ids: HolyArrs reads its own page and
+// matches on the TVDB id; a same-named movie is never picked.
+func TestWatchlistAddShowWithoutIdsInSearch(t *testing.T) {
+	r, f, _ := addRig(t)
+	show := plexMovie("k-show", "Lab Show", 2025, "tvdb://200")
+	show["type"] = "show"
+	f.mu.Lock()
+	f.catalog = append([]map[string]any{plexMovie("k-decoy", "Lab Show", 2025, "tmdb://100"), show}, f.catalog...)
+	f.bareSearch = true
+	f.mu.Unlock()
+	ctx := context.Background()
+	ownerAdd(t, r, true)
+	personAdd(t, r, r.ana.UserID, true)
+	if _, err := r.svc.AskShow(ctx, r.ana, "tvdb:200", []int{1}); err != nil {
+		t.Fatal(err)
+	}
+	r.svc.sending.Wait()
+	if got := f.putList(); len(got) != 1 || got[0] != "/actions/addToWatchlist tok-ana k-show" {
+		t.Fatalf("puts %v", got)
 	}
 }
