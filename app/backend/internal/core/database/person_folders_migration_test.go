@@ -38,7 +38,7 @@ func TestPersonFoldersMigration(t *testing.T) {
 	defer s.Close()
 	var movies sql.NullInt64
 	var email string
-	if err := s.Read().QueryRow("SELECT movies_per_week, email FROM user_ask_settings WHERE user_id = 1 AND movie_folder_id IS NULL AND show_folder_id IS NULL").Scan(&movies, &email); err != nil || movies.Int64 != 3 || email != "maria@example.test" {
+	if err := s.Read().QueryRow("SELECT movies_per_week, email FROM user_ask_settings WHERE user_id = 1 AND movie_folder_id IS NULL AND show_folder_id IS NULL AND music_folder_id IS NULL").Scan(&movies, &email); err != nil || movies.Int64 != 3 || email != "maria@example.test" {
 		t.Fatalf("row changed: %v %v %v", movies, email, err)
 	}
 }

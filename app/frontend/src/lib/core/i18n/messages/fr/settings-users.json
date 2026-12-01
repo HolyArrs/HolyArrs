@@ -134,6 +134,7 @@
 	"settings.users.folders": "Dossiers",
 	"settings.users.movieFolder": "Dossier des films",
 	"settings.users.showFolder": "Dossier des séries",
-	"settings.users.sameAsSettings": "Comme dans les réglages des demandes",
-	"settings.users.foldersHint": "Où sont enregistrées les demandes approuvées de cette personne. Elle ne le voit jamais."
+	"settings.users.musicFolder": "Dossier de musique",
+	"settings.users.sameAsSettings": "Par défaut",
+	"settings.users.foldersHint": "Où sont enregistrées les demandes approuvées de cette personne. Elle ne le voit jamais. Par défaut : suit les règles de demande."
 }

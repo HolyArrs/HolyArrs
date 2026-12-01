@@ -134,6 +134,7 @@
 	"settings.users.folders": "Aplankai",
 	"settings.users.movieFolder": "Filmų aplankas",
 	"settings.users.showFolder": "Serialų aplankas",
-	"settings.users.sameAsSettings": "Kaip užklausų nustatymuose",
-	"settings.users.foldersHint": "Kur saugomos patvirtintos šio žmogaus užklausos. Jis to niekada nemato."
+	"settings.users.musicFolder": "Muzikos aplankas",
+	"settings.users.sameAsSettings": "Numatytasis",
+	"settings.users.foldersHint": "Kur saugomos patvirtintos šio žmogaus užklausos. Jis to niekada nemato. Numatytasis naudoja Užsakymų taisykles."
 }

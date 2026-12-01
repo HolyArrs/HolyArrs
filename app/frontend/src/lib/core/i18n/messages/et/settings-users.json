@@ -134,6 +134,7 @@
 	"settings.users.folders": "Kaustad",
 	"settings.users.movieFolder": "Filmide kaust",
 	"settings.users.showFolder": "Sarjade kaust",
-	"settings.users.sameAsSettings": "Sama mis päringute seadetes",
-	"settings.users.foldersHint": "Kuhu selle inimese kinnitatud päringud salvestatakse. Ta ei näe seda kunagi."
+	"settings.users.musicFolder": "Muusika kaust",
+	"settings.users.sameAsSettings": "Vaikimisi",
+	"settings.users.foldersHint": "Kuhu selle inimese kinnitatud päringud salvestatakse. Ta ei näe seda kunagi. Vaikimisi kasutab taotluste reegleid."
 }

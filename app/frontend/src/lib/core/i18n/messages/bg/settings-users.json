@@ -134,6 +134,7 @@
 	"settings.users.folders": "Папки",
 	"settings.users.movieFolder": "Папка за филми",
 	"settings.users.showFolder": "Папка за сериали",
-	"settings.users.sameAsSettings": "Като в настройките за заявки",
-	"settings.users.foldersHint": "Къде се запазват одобрените заявки на този човек. Той никога не го вижда."
+	"settings.users.musicFolder": "Папка за музика",
+	"settings.users.sameAsSettings": "По подразбиране",
+	"settings.users.foldersHint": "Къде се запазват одобрените заявки на този човек. Той никога не го вижда. По подразбиране ползва правилата за заявки."
 }

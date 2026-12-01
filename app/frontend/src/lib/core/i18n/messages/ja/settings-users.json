@@ -134,6 +134,7 @@
 	"settings.users.folders": "フォルダー",
 	"settings.users.movieFolder": "映画フォルダー",
 	"settings.users.showFolder": "番組フォルダー",
-	"settings.users.sameAsSettings": "リクエスト設定と同じ",
-	"settings.users.foldersHint": "この人の承認されたリクエストの保存先です。本人には表示されません。"
+	"settings.users.musicFolder": "音楽フォルダー",
+	"settings.users.sameAsSettings": "初期値",
+	"settings.users.foldersHint": "この人の承認されたリクエストの保存先です。本人には表示されません。初期値はリクエストのルールに従います。"
 }

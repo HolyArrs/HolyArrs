@@ -223,6 +223,9 @@ func (s *Service) decideAsk(ctx context.Context, id int64, by Person, opt Approv
 	case "show":
 		tid, kept, err = s.addShowForAsk(ctx, a, set, opt, by)
 	case "artist":
+		if mine, ok := s.personPlace(ctx, a, set); ok {
+			set = mine
+		}
 		tid, err = s.addArtistForAsk(ctx, a, set, opt, by)
 	default:
 		tid, kept, err = s.addForAsk(ctx, a, set, opt, by)

@@ -134,6 +134,7 @@
 	"settings.users.folders": "Dosare",
 	"settings.users.movieFolder": "Dosar filme",
 	"settings.users.showFolder": "Dosar seriale",
-	"settings.users.sameAsSettings": "La fel ca în setările cererilor",
-	"settings.users.foldersHint": "Unde se salvează cererile aprobate ale acestei persoane. Nu vede niciodată asta."
+	"settings.users.musicFolder": "Dosar muzică",
+	"settings.users.sameAsSettings": "Implicit",
+	"settings.users.foldersHint": "Unde se salvează cererile aprobate ale acestei persoane. Nu vede niciodată asta. Implicit folosește Regulile pentru cereri."
 }

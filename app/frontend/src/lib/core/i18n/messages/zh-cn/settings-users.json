@@ -134,6 +134,7 @@
 	"settings.users.folders": "文件夹",
 	"settings.users.movieFolder": "电影文件夹",
 	"settings.users.showFolder": "剧集文件夹",
-	"settings.users.sameAsSettings": "与请求设置相同",
-	"settings.users.foldersHint": "此人获批请求的保存位置。对方永远看不到。"
+	"settings.users.musicFolder": "音乐文件夹",
+	"settings.users.sameAsSettings": "默认",
+	"settings.users.foldersHint": "此人获批请求的保存位置。对方永远看不到。默认使用请求规则。"
 }

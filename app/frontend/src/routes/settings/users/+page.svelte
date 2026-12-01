@@ -75,7 +75,7 @@
 	// Every line of what people can ask for, and the edited person's own choice of them.
 	let qualityLines = $state<{ movie: QualityLine[]; show: QualityLine[] } | null>(null);
 	let editQualities = $state<PersonQualities>({ movie: null, show: null });
-	let editFolders = $state({ movie: 0, show: 0 });
+	let editFolders = $state({ movie: 0, show: 0, music: 0 });
 	let defaultsPerWeek = $state<Partial<Record<LimitKind, number>>>({});
 	let editLimits = $state<Record<LimitKind, string>>({ movies: '', shows: '', music: '' });
 
@@ -304,7 +304,7 @@
 			music: l?.music_per_week == null ? '' : String(l.music_per_week)
 		};
 		editQualities = { movie: l?.qualities?.movie ?? null, show: l?.qualities?.show ?? null };
-		editFolders = { movie: l?.folders?.movie ?? 0, show: l?.folders?.show ?? 0 };
+		editFolders = { movie: l?.folders?.movie ?? 0, show: l?.folders?.show ?? 0, music: l?.folders?.music ?? 0 };
 		dialog?.showModal();
 	}
 

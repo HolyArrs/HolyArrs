@@ -134,6 +134,7 @@
 	"settings.users.folders": "Klasörler",
 	"settings.users.movieFolder": "Film klasörü",
 	"settings.users.showFolder": "Dizi klasörü",
-	"settings.users.sameAsSettings": "İstek ayarlarıyla aynı",
-	"settings.users.foldersHint": "Bu kişinin onaylanan isteklerinin kaydedildiği yer. Bunu hiç görmez."
+	"settings.users.musicFolder": "Müzik klasörü",
+	"settings.users.sameAsSettings": "Varsayılan",
+	"settings.users.foldersHint": "Bu kişinin onaylanan isteklerinin kaydedildiği yer. Bunu hiç görmez. Varsayılan, İstek kurallarını kullanır."
 }

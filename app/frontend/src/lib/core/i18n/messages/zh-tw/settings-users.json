@@ -134,6 +134,7 @@
 	"settings.users.folders": "資料夾",
 	"settings.users.movieFolder": "電影資料夾",
 	"settings.users.showFolder": "影集資料夾",
-	"settings.users.sameAsSettings": "與請求設定相同",
-	"settings.users.foldersHint": "此人獲准請求的儲存位置。對方永遠看不到。"
+	"settings.users.musicFolder": "音樂資料夾",
+	"settings.users.sameAsSettings": "預設",
+	"settings.users.foldersHint": "此人獲准請求的儲存位置。對方永遠看不到。預設使用請求規則。"
 }

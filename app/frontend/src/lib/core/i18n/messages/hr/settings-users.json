@@ -134,6 +134,7 @@
 	"settings.users.folders": "Mape",
 	"settings.users.movieFolder": "Mapa filmova",
 	"settings.users.showFolder": "Mapa serija",
-	"settings.users.sameAsSettings": "Isto kao u postavkama zahtjeva",
-	"settings.users.foldersHint": "Gdje se spremaju odobreni zahtjevi ove osobe. Nikad to ne vidi."
+	"settings.users.musicFolder": "Mapa glazbe",
+	"settings.users.sameAsSettings": "Zadano",
+	"settings.users.foldersHint": "Gdje se spremaju odobreni zahtjevi ove osobe. Nikad to ne vidi. Zadano koristi pravila zahtjeva."
 }

@@ -134,6 +134,7 @@
 	"settings.users.folders": "المجلدات",
 	"settings.users.movieFolder": "مجلد الأفلام",
 	"settings.users.showFolder": "مجلد المسلسلات",
-	"settings.users.sameAsSettings": "مثل إعدادات الطلبات",
-	"settings.users.foldersHint": "مكان حفظ الطلبات المقبولة لهذا الشخص. لا يراه أبدًا."
+	"settings.users.musicFolder": "مجلد الموسيقى",
+	"settings.users.sameAsSettings": "الافتراضي",
+	"settings.users.foldersHint": "مكان حفظ الطلبات المقبولة لهذا الشخص. لا يراه أبدًا. الافتراضي يستخدم قواعد الطلبات."
 }

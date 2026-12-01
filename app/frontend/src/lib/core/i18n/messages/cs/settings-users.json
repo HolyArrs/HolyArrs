@@ -134,6 +134,7 @@
 	"settings.users.folders": "Složky",
 	"settings.users.movieFolder": "Složka filmů",
 	"settings.users.showFolder": "Složka seriálů",
-	"settings.users.sameAsSettings": "Stejně jako v nastavení žádostí",
-	"settings.users.foldersHint": "Kam se ukládají schválené žádosti této osoby. Nikdy to nevidí."
+	"settings.users.musicFolder": "Složka hudby",
+	"settings.users.sameAsSettings": "Výchozí",
+	"settings.users.foldersHint": "Kam se ukládají schválené žádosti této osoby. Nikdy to nevidí. Výchozí použije Pravidla žádostí."
 }

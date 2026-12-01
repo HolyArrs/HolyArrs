@@ -134,6 +134,7 @@
 	"settings.users.folders": "Mapper",
 	"settings.users.movieFolder": "Filmmappe",
 	"settings.users.showFolder": "Seriemappe",
-	"settings.users.sameAsSettings": "Som i anmodningsindstillinger",
-	"settings.users.foldersHint": "Hvor denne persons godkendte anmodninger gemmes. De ser det aldrig."
+	"settings.users.musicFolder": "Musikmappe",
+	"settings.users.sameAsSettings": "Standard",
+	"settings.users.foldersHint": "Hvor denne persons godkendte anmodninger gemmes. De ser det aldrig. Standard bruger Anmodningsregler."
 }

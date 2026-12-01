@@ -134,6 +134,7 @@
 	"settings.users.folders": "Foldery",
 	"settings.users.movieFolder": "Folder filmów",
 	"settings.users.showFolder": "Folder seriali",
-	"settings.users.sameAsSettings": "Tak jak w ustawieniach próśb",
-	"settings.users.foldersHint": "Gdzie zapisywane są zatwierdzone prośby tej osoby. Nigdy tego nie widzi."
+	"settings.users.musicFolder": "Folder muzyki",
+	"settings.users.sameAsSettings": "Domyślny",
+	"settings.users.foldersHint": "Gdzie zapisywane są zatwierdzone prośby tej osoby. Nigdy tego nie widzi. Domyślny używa Reguł próśb."
 }

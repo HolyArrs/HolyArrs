@@ -134,5 +134,5 @@ export interface LimitRow extends PersonLimit {
 	used: Record<LimitKind, number>;
 	no_limit: boolean;
 	qualities?: PersonQualities;
-	folders?: { movie: number; show: number };
+	folders?: { movie: number; show: number; music: number };
 }

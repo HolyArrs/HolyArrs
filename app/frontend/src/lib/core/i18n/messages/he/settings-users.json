@@ -134,6 +134,7 @@
 	"settings.users.folders": "תיקיות",
 	"settings.users.movieFolder": "תיקיית סרטים",
 	"settings.users.showFolder": "תיקיית סדרות",
-	"settings.users.sameAsSettings": "כמו בהגדרות הבקשות",
-	"settings.users.foldersHint": "היכן נשמרות הבקשות המאושרות של אדם זה. הוא אף פעם לא רואה זאת."
+	"settings.users.musicFolder": "תיקיית מוזיקה",
+	"settings.users.sameAsSettings": "ברירת מחדל",
+	"settings.users.foldersHint": "היכן נשמרות הבקשות המאושרות של אדם זה. הוא אף פעם לא רואה זאת. ברירת מחדל משתמשת בכללי הבקשות."
 }

@@ -134,6 +134,7 @@
 	"settings.users.folders": "Папки",
 	"settings.users.movieFolder": "Папка фільмів",
 	"settings.users.showFolder": "Папка серіалів",
-	"settings.users.sameAsSettings": "Як у налаштуваннях запитів",
-	"settings.users.foldersHint": "Куди зберігаються схвалені запити цієї людини. Вона цього ніколи не бачить."
+	"settings.users.musicFolder": "Папка музики",
+	"settings.users.sameAsSettings": "Типово",
+	"settings.users.foldersHint": "Куди зберігаються схвалені запити цієї людини. Вона цього ніколи не бачить. Типово — за правилами запитів."
 }

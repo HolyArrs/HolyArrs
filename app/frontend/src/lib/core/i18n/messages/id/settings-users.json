@@ -134,6 +134,7 @@
 	"settings.users.folders": "Folder",
 	"settings.users.movieFolder": "Folder film",
 	"settings.users.showFolder": "Folder acara",
-	"settings.users.sameAsSettings": "Sama seperti pengaturan permintaan",
-	"settings.users.foldersHint": "Tempat permintaan yang disetujui orang ini disimpan. Mereka tidak pernah melihatnya."
+	"settings.users.musicFolder": "Folder musik",
+	"settings.users.sameAsSettings": "Bawaan",
+	"settings.users.foldersHint": "Tempat permintaan yang disetujui orang ini disimpan. Mereka tidak pernah melihatnya. Bawaan memakai Aturan permintaan."
 }

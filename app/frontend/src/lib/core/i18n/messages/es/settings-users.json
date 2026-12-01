@@ -134,6 +134,7 @@
 	"settings.users.folders": "Carpetas",
 	"settings.users.movieFolder": "Carpeta de películas",
 	"settings.users.showFolder": "Carpeta de series",
-	"settings.users.sameAsSettings": "Igual que en los ajustes de solicitudes",
-	"settings.users.foldersHint": "Dónde se guardan las solicitudes aprobadas de esta persona. Nunca lo ve."
+	"settings.users.musicFolder": "Carpeta de música",
+	"settings.users.sameAsSettings": "Por defecto",
+	"settings.users.foldersHint": "Dónde se guardan las solicitudes aprobadas de esta persona. Nunca lo ve. Por defecto usa las Reglas de solicitudes."
 }

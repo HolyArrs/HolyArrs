@@ -134,6 +134,7 @@
 	"settings.users.folders": "Folder",
 	"settings.users.movieFolder": "Folder filem",
 	"settings.users.showFolder": "Folder rancangan",
-	"settings.users.sameAsSettings": "Sama seperti tetapan permintaan",
-	"settings.users.foldersHint": "Tempat permintaan diluluskan orang ini disimpan. Mereka tidak pernah melihatnya."
+	"settings.users.musicFolder": "Folder muzik",
+	"settings.users.sameAsSettings": "Lalai",
+	"settings.users.foldersHint": "Tempat permintaan diluluskan orang ini disimpan. Mereka tidak pernah melihatnya. Lalai menggunakan Peraturan permintaan."
 }

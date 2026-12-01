@@ -134,6 +134,7 @@
 	"settings.users.folders": "Mga folder",
 	"settings.users.movieFolder": "Folder ng pelikula",
 	"settings.users.showFolder": "Folder ng palabas",
-	"settings.users.sameAsSettings": "Kapareho ng mga setting ng request",
-	"settings.users.foldersHint": "Kung saan sine-save ang mga naaprubahang request ng taong ito. Hindi nila ito nakikita."
+	"settings.users.musicFolder": "Folder ng musika",
+	"settings.users.sameAsSettings": "Default",
+	"settings.users.foldersHint": "Kung saan sine-save ang mga naaprubahang request ng taong ito. Hindi nila ito nakikita. Ang Default ay gagamit ng Mga panuntunan sa request."
 }

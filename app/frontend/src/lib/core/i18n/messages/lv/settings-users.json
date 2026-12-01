@@ -134,6 +134,7 @@
 	"settings.users.folders": "Mapes",
 	"settings.users.movieFolder": "Filmu mape",
 	"settings.users.showFolder": "Seriālu mape",
-	"settings.users.sameAsSettings": "Tāpat kā pieprasījumu iestatījumos",
-	"settings.users.foldersHint": "Kur tiek saglabāti šīs personas apstiprinātie pieprasījumi. Viņš to nekad neredz."
+	"settings.users.musicFolder": "Mūzikas mape",
+	"settings.users.sameAsSettings": "Noklusējums",
+	"settings.users.foldersHint": "Kur tiek saglabāti šīs personas apstiprinātie pieprasījumi. Viņš to nekad neredz. Noklusējums izmanto Pieprasījumu noteikumus."
 }

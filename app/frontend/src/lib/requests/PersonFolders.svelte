@@ -1,25 +1,36 @@
 <script lang="ts">
-	// The Library folders one person's approved requests land in, per kind, in the person editor (Settings > Users).
+	// The Library folders one person's approved requests land in, per kind (movies, shows, music), in the person editor (Settings > Users).
 	// 0 is the Request settings' folder. The person never sees it.
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { api } from '#lib/core/api.ts';
 	import Field from '#lib/ui/Field.svelte';
 
-	let { value = $bindable() }: { value: { movie: number; show: number } } = $props();
+	let { value = $bindable() }: { value: { movie: number; show: number; music: number } } = $props();
 	let folders = $state<{ id: number; kind: string; label: string; path: string }[]>([]);
 	$effect(() => {
 		api
 			.get<{ library_folders: typeof folders }>('/library-folders')
-			.then((r) => (folders = r.library_folders))
+			.then((r) => {
+				folders = r.library_folders;
+				// A chosen folder that was removed is skipped when used; show it as the default.
+				for (const k of ['movie', 'show', 'music'] as const)
+					if (value[k] && !folders.some((f) => f.id === value[k] && f.kind === k)) value[k] = 0;
+			})
 			.catch(() => {});
 	});
-	const kinds = $derived([
-		{ kind: 'movie', label: t('settings.users.movieFolder') },
-		{ kind: 'show', label: t('settings.users.showFolder') }
-	] as const);
+	// Only kinds with a Library folder get a picker.
+	const kinds = $derived(
+		(
+			[
+				{ kind: 'movie', label: t('settings.users.movieFolder') },
+				{ kind: 'show', label: t('settings.users.showFolder') },
+				{ kind: 'music', label: t('settings.users.musicFolder') }
+			] as const
+		).filter((k) => folders.some((f) => f.kind === k.kind))
+	);
 </script>
 
-{#if folders.some((f) => f.kind === 'movie' || f.kind === 'show')}
+{#if kinds.length}
 	<fieldset class="field" aria-describedby="folders-hint">
 		<legend class="label">{t('settings.users.folders')}</legend>
 		<div class="row">
@@ -43,7 +54,8 @@
 	legend { padding: 0; }
 	.row {
 		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		align-items: end;
 		gap: var(--s-2);
 		margin-bottom: var(--s-2);
 	}

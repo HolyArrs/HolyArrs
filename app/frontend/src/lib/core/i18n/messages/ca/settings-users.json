@@ -134,6 +134,7 @@
 	"settings.users.folders": "Carpetes",
 	"settings.users.movieFolder": "Carpeta de pel·lícules",
 	"settings.users.showFolder": "Carpeta de sèries",
-	"settings.users.sameAsSettings": "Igual que a la configuració de sol·licituds",
-	"settings.users.foldersHint": "On es desen les sol·licituds aprovades d'aquesta persona. Mai no ho veu."
+	"settings.users.musicFolder": "Carpeta de música",
+	"settings.users.sameAsSettings": "Per defecte",
+	"settings.users.foldersHint": "On es desen les sol·licituds aprovades d'aquesta persona. Mai no ho veu. Per defecte fa servir les Regles de sol·licitud."
 }

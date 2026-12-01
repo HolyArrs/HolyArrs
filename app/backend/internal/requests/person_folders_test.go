@@ -99,3 +99,30 @@ func TestPersonFoldersTakeTheirAsks(t *testing.T) {
 		t.Fatal("a removed folder was used")
 	}
 }
+
+// A person's music folder takes their approved artist asks; a movie folder is
+// refused as their music folder.
+func TestPersonMusicFolderTakesTheirArtists(t *testing.T) {
+	r := musicRig(t)
+	ctx := context.Background()
+	mine := personFolder(t, r, "music", "Ana music")
+	if err := SetPersonFolders(ctx, r.st, r.ana.UserID, PersonFolders{Music: personFolder(t, r, "movie", "Movies")}); !errors.Is(err, library.ErrNotMusicFolder) {
+		t.Fatalf("movie folder for music: %v", err)
+	}
+	if err := SetPersonFolders(ctx, r.st, r.ana.UserID, PersonFolders{Music: mine}); err != nil {
+		t.Fatal(err)
+	}
+	res, err := r.svc.AskArtist(ctx, r.ana, "mbid:"+mArtist, []string{mLive})
+	if err != nil {
+		t.Fatal(err)
+	}
+	a := res.Ask
+	if a.State == domain.AskAsked {
+		if a, err = r.svc.Approve(ctx, a.ID, r.luis, ApproveOptions{}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if f := copies(t, r, *a.TitleID)[0].folder; f != mine {
+		t.Fatalf("Ana's artist in folder %d, want %d", f, mine)
+	}
+}

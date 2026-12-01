@@ -134,6 +134,7 @@
 	"settings.users.folders": "Mapper",
 	"settings.users.movieFolder": "Filmmappe",
 	"settings.users.showFolder": "Seriemappe",
-	"settings.users.sameAsSettings": "Som i forespørselsinnstillinger",
-	"settings.users.foldersHint": "Hvor denne personens godkjente forespørsler lagres. De ser det aldri."
+	"settings.users.musicFolder": "Musikkmappe",
+	"settings.users.sameAsSettings": "Standard",
+	"settings.users.foldersHint": "Hvor denne personens godkjente forespørsler lagres. De ser det aldri. Standard bruker Forespørselsregler."
 }

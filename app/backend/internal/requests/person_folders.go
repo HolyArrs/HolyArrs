@@ -17,16 +17,17 @@ import (
 type PersonFolders struct {
 	Movie int64 `json:"movie"`
 	Show  int64 `json:"show"`
+	Music int64 `json:"music"`
 }
 
 // ReadPersonFolders reads one person's folders (0 for none).
 func ReadPersonFolders(ctx context.Context, db database.Querier, userID int64) (PersonFolders, error) {
-	var m, s sql.NullInt64
-	err := db.QueryRowContext(ctx, personFoldersSQL, userID).Scan(&m, &s)
+	var m, s, mu sql.NullInt64
+	err := db.QueryRowContext(ctx, personFoldersSQL, userID).Scan(&m, &s, &mu)
 	if errors.Is(err, sql.ErrNoRows) {
 		return PersonFolders{}, nil
 	}
-	return PersonFolders{Movie: m.Int64, Show: s.Int64}, err
+	return PersonFolders{Movie: m.Int64, Show: s.Int64, Music: mu.Int64}, err
 }
 
 // SetPersonFolders saves one person's folders; a folder must be there and
@@ -36,7 +37,7 @@ func SetPersonFolders(ctx context.Context, st *database.Store, userID int64, f P
 		id   int64
 		kind string
 		bad  error
-	}{{f.Movie, "movie", library.ErrNotMovieFolder}, {f.Show, "show", library.ErrNotShowFolder}} {
+	}{{f.Movie, "movie", library.ErrNotMovieFolder}, {f.Show, "show", library.ErrNotShowFolder}, {f.Music, "music", library.ErrNotMusicFolder}} {
 		if x.id == 0 {
 			continue
 		}
@@ -58,7 +59,7 @@ func SetPersonFolders(ctx context.Context, st *database.Store, userID int64, f P
 		if n == 0 {
 			return database.ErrNotFound
 		}
-		_, err := tx.Exec(setPersonFoldersSQL, userID, nilZero(f.Movie), nilZero(f.Show))
+		_, err := tx.Exec(setPersonFoldersSQL, userID, nilZero(f.Movie), nilZero(f.Show), nilZero(f.Music))
 		return err
 	})
 }
@@ -76,25 +77,31 @@ func nilZero(id int64) any {
 // approver picked still wins later. A folder that is gone, or a read that
 // fails, is skipped so an approval never waits on it.
 func (s *Service) personPlace(ctx context.Context, a domain.Ask, set Settings) (Settings, bool) {
-	if a.AskedBy == 0 || (a.Kind != "movie" && a.Kind != "show") {
+	if a.AskedBy == 0 {
 		return set, false
 	}
 	f, err := ReadPersonFolders(ctx, s.Store.Read(), a.AskedBy)
-	id := f.Movie
-	if a.Kind == "show" {
-		id = f.Show
+	if err != nil {
+		return set, false
 	}
-	if err != nil || id == 0 {
+	var id int64
+	var to *int64
+	kind := a.Kind
+	switch a.Kind {
+	case "movie":
+		id, to = f.Movie, &set.LibraryFolderID
+	case "show":
+		id, to = f.Show, &set.ShowLibraryFolderID
+	case "artist":
+		id, to, kind = f.Music, &set.MusicLibraryFolderID, "music"
+	}
+	if id == 0 {
 		return set, false
 	}
 	var lf mediafiles.LibraryFolder
-	if database.Get(ctx, s.Store.Read(), "library_folders", id, &lf) != nil || lf.Kind != a.Kind {
+	if database.Get(ctx, s.Store.Read(), "library_folders", id, &lf) != nil || lf.Kind != kind {
 		return set, false
 	}
-	if a.Kind == "show" {
-		set.ShowLibraryFolderID = id
-	} else {
-		set.LibraryFolderID = id
-	}
+	*to = id
 	return set, true
 }

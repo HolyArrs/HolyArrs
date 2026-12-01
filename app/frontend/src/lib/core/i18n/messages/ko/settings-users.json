@@ -134,6 +134,7 @@
 	"settings.users.folders": "폴더",
 	"settings.users.movieFolder": "영화 폴더",
 	"settings.users.showFolder": "쇼 폴더",
-	"settings.users.sameAsSettings": "요청 설정과 동일",
-	"settings.users.foldersHint": "이 사람의 승인된 요청이 저장되는 곳입니다. 본인에게는 보이지 않습니다."
+	"settings.users.musicFolder": "음악 폴더",
+	"settings.users.sameAsSettings": "기본값",
+	"settings.users.foldersHint": "이 사람의 승인된 요청이 저장되는 곳입니다. 본인에게는 보이지 않습니다. 기본값은 요청 규칙을 따릅니다."
 }

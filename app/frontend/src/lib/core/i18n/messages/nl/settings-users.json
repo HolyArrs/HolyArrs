@@ -134,6 +134,7 @@
 	"settings.users.folders": "Mappen",
 	"settings.users.movieFolder": "Filmmap",
 	"settings.users.showFolder": "Seriemap",
-	"settings.users.sameAsSettings": "Zoals in de verzoekinstellingen",
-	"settings.users.foldersHint": "Waar de goedgekeurde verzoeken van deze persoon worden opgeslagen. Die ziet dit nooit."
+	"settings.users.musicFolder": "Muziekmap",
+	"settings.users.sameAsSettings": "Standaard",
+	"settings.users.foldersHint": "Waar de goedgekeurde verzoeken van deze persoon worden opgeslagen. Die ziet dit nooit. Standaard gebruikt de Aanvraagregels."
 }

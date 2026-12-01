@@ -134,6 +134,7 @@
 	"settings.users.folders": "Фасцикле",
 	"settings.users.movieFolder": "Фасцикла филмова",
 	"settings.users.showFolder": "Фасцикла серија",
-	"settings.users.sameAsSettings": "Исто као у подешавањима захтева",
-	"settings.users.foldersHint": "Где се чувају одобрени захтеви ове особе. Никад то не види."
+	"settings.users.musicFolder": "Фасцикла музике",
+	"settings.users.sameAsSettings": "Подразумевано",
+	"settings.users.foldersHint": "Где се чувају одобрени захтеви ове особе. Никад то не види. Подразумевано користи Правила захтева."
 }

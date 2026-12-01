@@ -134,6 +134,7 @@
 	"settings.users.folders": "โฟลเดอร์",
 	"settings.users.movieFolder": "โฟลเดอร์ภาพยนตร์",
 	"settings.users.showFolder": "โฟลเดอร์รายการ",
-	"settings.users.sameAsSettings": "เหมือนการตั้งค่าคำขอ",
-	"settings.users.foldersHint": "ที่บันทึกคำขอที่อนุมัติของบุคคลนี้ เขาจะไม่เห็นส่วนนี้"
+	"settings.users.musicFolder": "โฟลเดอร์เพลง",
+	"settings.users.sameAsSettings": "ค่าเริ่มต้น",
+	"settings.users.foldersHint": "ที่บันทึกคำขอที่อนุมัติของบุคคลนี้ เขาจะไม่เห็นส่วนนี้ ค่าเริ่มต้นใช้กฎการขอ"
 }

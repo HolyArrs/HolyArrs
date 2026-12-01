@@ -134,6 +134,7 @@
 	"settings.users.folders": "Папки",
 	"settings.users.movieFolder": "Папка фильмов",
 	"settings.users.showFolder": "Папка сериалов",
-	"settings.users.sameAsSettings": "Как в настройках запросов",
-	"settings.users.foldersHint": "Куда сохраняются одобренные запросы этого человека. Он этого никогда не видит."
+	"settings.users.musicFolder": "Папка музыки",
+	"settings.users.sameAsSettings": "По умолчанию",
+	"settings.users.foldersHint": "Куда сохраняются одобренные запросы этого человека. Он этого никогда не видит. По умолчанию действуют правила запросов."
 }

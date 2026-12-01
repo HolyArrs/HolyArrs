@@ -134,6 +134,7 @@
 	"settings.users.folders": "Mappar",
 	"settings.users.movieFolder": "Filmmapp",
 	"settings.users.showFolder": "Seriemapp",
-	"settings.users.sameAsSettings": "Samma som i förfrågningsinställningar",
-	"settings.users.foldersHint": "Var den här personens godkända förfrågningar sparas. Hen ser det aldrig."
+	"settings.users.musicFolder": "Musikmapp",
+	"settings.users.sameAsSettings": "Standard",
+	"settings.users.foldersHint": "Var den här personens godkända förfrågningar sparas. Hen ser det aldrig. Standard använder Förfrågningsregler."
 }

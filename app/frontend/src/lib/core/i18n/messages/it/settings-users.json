@@ -134,6 +134,7 @@
 	"settings.users.folders": "Cartelle",
 	"settings.users.movieFolder": "Cartella film",
 	"settings.users.showFolder": "Cartella serie",
-	"settings.users.sameAsSettings": "Come nelle impostazioni richieste",
-	"settings.users.foldersHint": "Dove vengono salvate le richieste approvate di questa persona. Non lo vede mai."
+	"settings.users.musicFolder": "Cartella musica",
+	"settings.users.sameAsSettings": "Predefinito",
+	"settings.users.foldersHint": "Dove vengono salvate le richieste approvate di questa persona. Non lo vede mai. Predefinito usa le Regole delle richieste."
 }

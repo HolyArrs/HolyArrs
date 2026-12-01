@@ -134,6 +134,7 @@
 	"settings.users.folders": "Thư mục",
 	"settings.users.movieFolder": "Thư mục phim",
 	"settings.users.showFolder": "Thư mục chương trình",
-	"settings.users.sameAsSettings": "Giống cài đặt yêu cầu",
-	"settings.users.foldersHint": "Nơi lưu các yêu cầu đã duyệt của người này. Họ không bao giờ thấy mục này."
+	"settings.users.musicFolder": "Thư mục nhạc",
+	"settings.users.sameAsSettings": "Mặc định",
+	"settings.users.foldersHint": "Nơi lưu các yêu cầu đã duyệt của người này. Họ không bao giờ thấy mục này. Mặc định dùng Quy tắc yêu cầu."
 }

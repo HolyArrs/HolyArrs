@@ -134,6 +134,7 @@
 	"settings.users.folders": "Ordner",
 	"settings.users.movieFolder": "Filmordner",
 	"settings.users.showFolder": "Serienordner",
-	"settings.users.sameAsSettings": "Wie in den Anfrage-Einstellungen",
-	"settings.users.foldersHint": "Wo die genehmigten Anfragen dieser Person gespeichert werden. Sie sieht das nie."
+	"settings.users.musicFolder": "Musikordner",
+	"settings.users.sameAsSettings": "Standard",
+	"settings.users.foldersHint": "Wo die genehmigten Anfragen dieser Person gespeichert werden. Sie sieht das nie. Standard nutzt die Anfrageregeln."
 }

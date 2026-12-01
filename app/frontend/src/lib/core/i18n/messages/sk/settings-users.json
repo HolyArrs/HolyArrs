@@ -134,6 +134,7 @@
 	"settings.users.folders": "Priečinky",
 	"settings.users.movieFolder": "Priečinok filmov",
 	"settings.users.showFolder": "Priečinok seriálov",
-	"settings.users.sameAsSettings": "Rovnako ako v nastaveniach žiadostí",
-	"settings.users.foldersHint": "Kam sa ukladajú schválené žiadosti tejto osoby. Nikdy to nevidí."
+	"settings.users.musicFolder": "Priečinok hudby",
+	"settings.users.sameAsSettings": "Predvolené",
+	"settings.users.foldersHint": "Kam sa ukladajú schválené žiadosti tejto osoby. Nikdy to nevidí. Predvolené použije Pravidlá žiadostí."
 }

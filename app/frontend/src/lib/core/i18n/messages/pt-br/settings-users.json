@@ -134,6 +134,7 @@
 	"settings.users.folders": "Pastas",
 	"settings.users.movieFolder": "Pasta de filmes",
 	"settings.users.showFolder": "Pasta de séries",
-	"settings.users.sameAsSettings": "Igual às configurações de pedidos",
-	"settings.users.foldersHint": "Onde os pedidos aprovados desta pessoa são salvos. Ela nunca vê isso."
+	"settings.users.musicFolder": "Pasta de músicas",
+	"settings.users.sameAsSettings": "Padrão",
+	"settings.users.foldersHint": "Onde os pedidos aprovados desta pessoa são salvos. Ela nunca vê isso. Padrão usa as Regras de pedidos."
 }

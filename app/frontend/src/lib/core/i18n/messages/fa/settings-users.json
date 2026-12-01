@@ -134,6 +134,7 @@
 	"settings.users.folders": "پوشه‌ها",
 	"settings.users.movieFolder": "پوشهٔ فیلم",
 	"settings.users.showFolder": "پوشهٔ سریال",
-	"settings.users.sameAsSettings": "مانند تنظیمات درخواست‌ها",
-	"settings.users.foldersHint": "جایی که درخواست‌های تأییدشدهٔ این شخص ذخیره می‌شوند. او هرگز آن را نمی‌بیند."
+	"settings.users.musicFolder": "پوشهٔ موسیقی",
+	"settings.users.sameAsSettings": "پیش‌فرض",
+	"settings.users.foldersHint": "جایی که درخواست‌های تأییدشدهٔ این شخص ذخیره می‌شوند. او هرگز آن را نمی‌بیند. پیش‌فرض از قوانین درخواست پیروی می‌کند."
 }

@@ -134,6 +134,7 @@
 	"settings.users.folders": "फ़ोल्डर",
 	"settings.users.movieFolder": "फ़िल्म फ़ोल्डर",
 	"settings.users.showFolder": "शो फ़ोल्डर",
-	"settings.users.sameAsSettings": "अनुरोध सेटिंग जैसा",
-	"settings.users.foldersHint": "इस व्यक्ति के स्वीकृत अनुरोध कहाँ सहेजे जाते हैं। वे इसे कभी नहीं देखते।"
+	"settings.users.musicFolder": "संगीत फ़ोल्डर",
+	"settings.users.sameAsSettings": "डिफ़ॉल्ट",
+	"settings.users.foldersHint": "इस व्यक्ति के स्वीकृत अनुरोध कहाँ सहेजे जाते हैं। वे इसे कभी नहीं देखते। डिफ़ॉल्ट रिक्वेस्ट नियमों का पालन करता है।"
 }
