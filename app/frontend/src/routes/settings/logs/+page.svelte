@@ -14,6 +14,7 @@
 	import { plainMessage as message } from '#lib/core/settings.ts';
 	import { dateTime } from '#lib/core/format.ts';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
+	import { session } from '#lib/core/session.svelte.ts';
 
 	let filter = $state<LogFilter>(emptyFilter());
 	let result = $state<LogPage | null>(null);
@@ -59,6 +60,7 @@
 	// What gets written to the log (not what the viewer shows): error, warn, info or verbose.
 	let writeLevel = $state('info');
 	let levelBusy = $state(false);
+	const isOwner = $derived(session.s.role === 'owner');
 
 	async function loadLevel() {
 		try {
@@ -99,13 +101,14 @@
 <SettingsCard title={t('settings.logs.writeTitle')}>
 	<div class="field">
 		<label for="lg-write">{t('settings.logs.writeLevel')}</label>
-		<select id="lg-write" class="input" value={writeLevel} disabled={levelBusy} onchange={(e) => saveLevel(e.currentTarget)}>
+		<select id="lg-write" class="input" value={writeLevel} disabled={levelBusy || !isOwner} onchange={(e) => saveLevel(e.currentTarget)}>
 			<option value="error">{t('settings.logs.lvError')}</option>
 			<option value="warn">{t('settings.logs.lvWarn')}</option>
 			<option value="info">{t('settings.logs.lvInfo')}</option>
 			<option value="verbose">{t('settings.logs.lvVerbose')}</option>
 		</select>
 		<p class="small muted">{t('settings.logs.writeHint')}</p>
+		{#if !isOwner}<p class="small muted">{t('settings.logs.ownerOnly')}</p>{/if}
 	</div>
 </SettingsCard>
 

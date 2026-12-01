@@ -740,7 +740,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	// before the app opens, so people keep seeing their language.
 	keepLanguages(ctx, langs, func() []string { return accounts.AccountLanguages(ctx, s.Read()) })
 	swap.set(routes(a, c))
-	log.Printf("holyarrs %s: config %s, listening on %s%s", version, c.ConfigDir, ln.Addr(), c.URLBase)
+	logs.Alwaysf("holyarrs %s: config %s, listening on %s%s", version, c.ConfigDir, ln.Addr(), c.URLBase)
 	if o.ready != nil {
 		o.ready(reg, ln.Addr().String())
 	}

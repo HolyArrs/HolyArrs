@@ -1,6 +1,7 @@
 package logs
 
 import (
+	"fmt"
 	"log"
 	"strings"
 	"sync/atomic"
@@ -54,6 +55,19 @@ func CurrentLevel() string {
 	return [...]string{LevelError, LevelWarn, LevelInfo, LevelVerbose}[writeLevel.Load()]
 }
 
+// always counts Alwaysf calls in progress; while one runs, every line is
+// written (another goroutine's line may slip through too, never one fewer).
+var always atomic.Int32
+
+// Alwaysf logs a line that is written at every level, for the few lines an
+// owner needs even at Error: the startup line with the address, and a change
+// of the level itself.
+func Alwaysf(format string, args ...any) {
+	always.Add(1)
+	defer always.Add(-1)
+	_ = log.Output(2, fmt.Sprintf(format, args...))
+}
+
 // Verbosef logs a detail line (such as a file a job handles) when the level
 // is Verbose, and does nothing otherwise.
 func Verbosef(format string, args ...any) {
@@ -68,7 +82,7 @@ func Verbosef(format string, args ...any) {
 func allowed(raw string) bool {
 	// An owner reset code is how a locked-out owner gets back in: it is
 	// always written, whatever the level.
-	if strings.Contains(raw, "OWNER RESET CODE") {
+	if always.Load() > 0 || strings.Contains(raw, "OWNER RESET CODE") {
 		return true
 	}
 	switch writeLevel.Load() {

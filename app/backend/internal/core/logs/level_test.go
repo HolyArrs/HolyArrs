@@ -84,3 +84,35 @@ func TestResetCodeAlwaysWritten(t *testing.T) {
 		}
 	}
 }
+
+// An Alwaysf line (the startup address, a level change) is written at every
+// level, while a plain info line at Error is not.
+func TestAlwaysfWrittenAtEveryLevel(t *testing.T) {
+	defer SetLevel(LevelInfo)
+	for _, lv := range []string{LevelError, LevelWarn, LevelInfo, LevelVerbose} {
+		SetLevel(lv)
+		var buf strings.Builder
+		prev, flags := log.Writer(), log.Flags()
+		log.SetOutput(gateWriter{&buf})
+		Alwaysf("holyarrs 1.3.16: config /config, listening on [::]:6262")
+		log.Printf("plain info line")
+		log.SetOutput(prev)
+		log.SetFlags(flags)
+		if !strings.Contains(buf.String(), "listening on") {
+			t.Errorf("%s: startup line not written: %q", lv, buf.String())
+		}
+		if lv == LevelError && strings.Contains(buf.String(), "plain info line") {
+			t.Errorf("error: info line written: %q", buf.String())
+		}
+	}
+}
+
+// gateWriter applies the write gate the way the log file and docker output do.
+type gateWriter struct{ w *strings.Builder }
+
+func (g gateWriter) Write(p []byte) (int, error) {
+	if allowed(strings.TrimSuffix(string(p), "\n")) {
+		g.w.Write(p)
+	}
+	return len(p), nil
+}

@@ -173,6 +173,7 @@ func (h *UIHandlers) put(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		h.ApplyLogLevel(r.Context())
+		logs.Alwaysf("settings: log level set to %s", logs.CurrentLevel())
 	}
 	if in.ArtworkCacheGB != nil {
 		if !artworkCacheSizes[*in.ArtworkCacheGB] {
