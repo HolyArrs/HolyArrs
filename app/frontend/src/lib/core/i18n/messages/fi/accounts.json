@@ -381,6 +381,7 @@
 	"accounts.invite.goSignIn": "Siirry kirjautumiseen",
 	"accounts.invite.signedInAs": "Olet kirjautunut nimellä {name}. Kirjaudu ulos liittyäksesi tällä kutsulla.",
 	"accounts.invite.goHome": "Siirry etusivulle",
+	"accounts.invite.mediaNote": "Tämä luo myös tilisi palvelimelle {server} samalla nimellä ja salasanalla.",
 	"accounts.invite.signOutJoin": "Kirjaudu ulos ja liity",
 	"accounts.invite.yourNamePw": "Sinun {way}-nimesi ja salasanasi.",
 	"accounts.invite.wayName": "{way}-nimi",

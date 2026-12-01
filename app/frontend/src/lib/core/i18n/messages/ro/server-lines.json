@@ -2425,6 +2425,8 @@
 	"server.migrate.holyarrs-reads-tmdb-lists-and-public-3": "HolyArrs citește doar listele TMDB și listele Trakt publice; această listă rămâne în Sonarr",
 	"server.migrate.holyarrs-reads-trakt-lists-and-watchlists-2": "HolyArrs citește listele și listele de urmărire Trakt; o listă de vizionate sau de colecție rămâne în Sonarr",
 	"server.mediaservers.send-keys-scan-true": "trimite {\"keys\": [\"...\"], \"scan\": true}",
+	"server.mediaservers.only-plex-jellyfin-and-emby-libraries": "doar bibliotecile Plex, Jellyfin și Emby pot conta ca deținute",
+	"server.mediaservers.send-keys": "trimite {\"keys\": [\"...\"]}",
 	"server.plugins.language-packs-are-not-set-up": "pachetele de limbă nu sunt configurate în această versiune",
 	"server.plugins.language-packs-can-t-be-installed": "pachetele de limbă nu pot fi instalate: versiunii îi lipsește cheia de semnare",
 	"server.plugins.no-pack-for-this-language-and": "nu există pachet pentru această limbă și versiune a aplicației",
@@ -2472,5 +2474,8 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "folderul său {dir} aparține altui film din Bibliotecă",
 	"server.library.emptied-from-in-the-holding-folder": "{removed} golite din {name} în dosarul de păstrare al {label}",
 	"server.plugins.couldn-t-reach-the-plugin-site": "Site-ul de pluginuri nu a putut fi accesat",
-	"server.library.files-of-linked-to-the-album": "{name}: {linked} fișiere din {folder} legate manual de album"
+	"server.library.files-of-linked-to-the-album": "{name}: {linked} fișiere din {folder} legate manual de album",
+	"server.accounts.did-not-make-your-account-try": "{name} nu ți-a creat contul; încearcă din nou peste puțin timp sau întreabă pe cine ți-a trimis linkul",
+	"server.accounts.that-name-is-taken-on-pick": "numele acesta e deja folosit pe {name}; alege altul",
+	"server.accounts.the-media-server-this-invite-makes": "serverul media pe care această invitație creează un cont nu mai e conectat; întreabă pe cine ți-a trimis linkul"
 }

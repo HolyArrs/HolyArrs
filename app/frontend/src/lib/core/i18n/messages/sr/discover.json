@@ -460,6 +460,7 @@
 	"discover.titlePage.movie": "Филм",
 	"discover.titlePage.winsCount": "{n} победа",
 	"discover.titlePage.alreadyInLibrary": "{name} је већ у твојој Библиотеци",
+	"discover.titlePage.alreadyOnServer": "{name} је већ на {server}",
 	"discover.titleLibrary.couldntUpdateSeason": "Сезона није ажурирана",
 	"discover.titleLibrary.couldntUpdateEpisode": "Епизода није ажурирана",
 	"discover.titleLibrary.couldntStartSearch": "Претрага није покренута",

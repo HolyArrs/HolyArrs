@@ -14,6 +14,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediaservers"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/shows"
 )
@@ -83,6 +84,9 @@ func fits(o domain.Ask, want []int, wantEps []domain.AskEpisodes, futureOnly boo
 func (s *Service) askShow(ctx context.Context, p Person, id string, seasons []int, asked []domain.AskEpisodes, futureOnly bool, q QualityLine, retried bool) (Result, error) {
 	db := s.Store.Read()
 	fourK := q.ID == QualityFourK
+	if fourK && p.NoFourK {
+		return Result{}, ErrQualityNotOffered
+	}
 	defs, err := library.ReadShowDefaults(ctx, db)
 	if err != nil {
 		return Result{}, err
@@ -174,6 +178,14 @@ func (s *Service) askShow(ctx context.Context, p Person, id string, seasons []in
 			return Result{}, &InLibraryError{TitleID: tid, Ready: ready, Show: true}
 		}
 		want, eps = missing, missingEps
+	} else if !fourK && !futureOnly && len(want) == 0 && len(eps) == 0 {
+		// The whole show, held in a library counted as owned. Picked
+		// seasons still go through: the server may lack them.
+		if on, err := mediaservers.OwnedOn(ctx, db, "show", sh.IDs); err != nil {
+			return Result{}, err
+		} else if len(on) > 0 {
+			return Result{}, &InLibraryError{TitleID: tid, Ready: true, Show: true, Server: on[0]}
+		}
 	}
 	if never, err := library.ShowOnNeverAdd(ctx, db, sh.IDs); err != nil {
 		return Result{}, err

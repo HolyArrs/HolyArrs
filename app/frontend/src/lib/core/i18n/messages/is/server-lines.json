@@ -2425,6 +2425,8 @@
 	"server.migrate.holyarrs-reads-tmdb-lists-and-public-3": "HolyArrs les aðeins TMDB-lista og opinbera Trakt-lista; þessi listi verður eftir í Sonarr",
 	"server.migrate.holyarrs-reads-trakt-lists-and-watchlists-2": "HolyArrs les Trakt-lista og áhorfslista; lista yfir séð eða safn verður eftir í Sonarr",
 	"server.mediaservers.send-keys-scan-true": "sendu {\"keys\": [\"...\"], \"scan\": true}",
+	"server.mediaservers.only-plex-jellyfin-and-emby-libraries": "aðeins söfn í Plex, Jellyfin og Emby geta talist í eigu",
+	"server.mediaservers.send-keys": "sendu {\"keys\": [\"...\"]}",
 	"server.plugins.language-packs-are-not-set-up": "tungumálapakkar eru ekki settir upp í þessari útgáfu",
 	"server.plugins.language-packs-can-t-be-installed": "ekki er hægt að setja upp tungumálapakka: undirritunarlykil vantar í þessa útgáfu",
 	"server.plugins.no-pack-for-this-language-and": "enginn pakki fyrir þetta tungumál og þessa útgáfu forritsins",
@@ -2472,5 +2474,8 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "mappan {dir} tilheyrir annarri mynd í Safninu",
 	"server.library.emptied-from-in-the-holding-folder": "Tæmdi {removed} úr {name} í biðmöppu {label}",
 	"server.plugins.couldn-t-reach-the-plugin-site": "Náðist ekki í viðbótavefinn",
-	"server.library.files-of-linked-to-the-album": "{name}: {linked} skrár úr {folder} tengdar plötunni handvirkt"
+	"server.library.files-of-linked-to-the-album": "{name}: {linked} skrár úr {folder} tengdar plötunni handvirkt",
+	"server.accounts.did-not-make-your-account-try": "{name} stofnaði ekki aðganginn þinn; reyndu aftur eftir smá stund eða spurðu þann sem sendi tengilinn",
+	"server.accounts.that-name-is-taken-on-pick": "það nafn er frátekið á {name}; veldu annað",
+	"server.accounts.the-media-server-this-invite-makes": "miðlaraþjónninn sem þetta boð stofnar aðgang á er ekki lengur tengdur; spurðu þann sem sendi tengilinn"
 }

@@ -17,7 +17,11 @@ type Perm string
 
 // Permissions a person can be given.
 const (
-	PermAsk         Perm = "ask"          // ask for titles
+	PermAsk Perm = "ask" // ask for titles
+	// PermAskFourK: they may ask for 4K copies. New members start without
+	// it; the owner grants it per person, on an invite or in the New people
+	// defaults.
+	PermAskFourK    Perm = "ask_four_k"
 	PermAutoApprove Perm = "auto_approve" // their asks are approved without waiting
 	// PermAutoApproveFourK: their 4K asks are approved without waiting too
 	// (with PermAutoApprove).
@@ -44,7 +48,7 @@ const (
 )
 
 // AllPerms lists the permissions in the order screens show them.
-var AllPerms = []Perm{PermAsk, PermAutoApprove, PermAutoApproveFourK, PermApprove, PermManageLibrary, PermSettings, PermSaveFiles}
+var AllPerms = []Perm{PermAsk, PermAskFourK, PermAutoApprove, PermAutoApproveFourK, PermApprove, PermManageLibrary, PermSettings, PermSaveFiles}
 
 // Authenticator turns a request into its Caller. Accounts implements it, so
 // no module has to import accounts to ask who is calling.
@@ -56,7 +60,7 @@ type Authenticator interface {
 func DefaultPerms(role string) []Perm {
 	switch role {
 	case RoleAdmin:
-		return []Perm{PermAsk, PermAutoApprove, PermApprove, PermManageLibrary}
+		return []Perm{PermAsk, PermAskFourK, PermAutoApprove, PermApprove, PermManageLibrary}
 	case RoleMember:
 		return []Perm{PermAsk}
 	}

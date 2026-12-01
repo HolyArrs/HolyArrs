@@ -460,6 +460,7 @@
 	"discover.titlePage.movie": "סרט",
 	"discover.titlePage.winsCount": "{n} זכיות",
 	"discover.titlePage.alreadyInLibrary": "{name} כבר בספרייה שלך",
+	"discover.titlePage.alreadyOnServer": "{name} כבר נמצא ב-{server}",
 	"discover.titleLibrary.couldntUpdateSeason": "לא ניתן לעדכן את העונה",
 	"discover.titleLibrary.couldntUpdateEpisode": "לא ניתן לעדכן את הפרק",
 	"discover.titleLibrary.couldntStartSearch": "לא ניתן להתחיל חיפוש",

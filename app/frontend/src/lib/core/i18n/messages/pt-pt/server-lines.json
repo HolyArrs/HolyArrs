@@ -2425,6 +2425,8 @@
 	"server.migrate.holyarrs-reads-tmdb-lists-and-public-3": "o HolyArrs lê só listas do TMDB e listas públicas do Trakt; esta lista fica no Sonarr",
 	"server.migrate.holyarrs-reads-trakt-lists-and-watchlists-2": "o HolyArrs lê listas e watchlists do Trakt; uma lista de assistidos ou de coleção fica no Sonarr",
 	"server.mediaservers.send-keys-scan-true": "send {\"keys\": [\"...\"], \"scan\": true}",
+	"server.mediaservers.only-plex-jellyfin-and-emby-libraries": "só as bibliotecas do Plex, Jellyfin e Emby podem contar como suas",
+	"server.mediaservers.send-keys": "send {\"keys\": [\"...\"]}",
 	"server.plugins.language-packs-are-not-set-up": "os pacotes de idioma não estão disponíveis nesta versão",
 	"server.plugins.language-packs-can-t-be-installed": "não é possível instalar pacotes de idioma: esta versão não tem a chave de assinatura",
 	"server.plugins.no-pack-for-this-language-and": "não há pacote para este idioma e versão da app",
@@ -2472,5 +2474,8 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "a pasta {dir} pertence a outro filme na Biblioteca",
 	"server.library.emptied-from-in-the-holding-folder": "{removed} esvaziado(s) de {name} na pasta de retenção de {label}",
 	"server.plugins.couldn-t-reach-the-plugin-site": "Não foi possível aceder ao site de plugins",
-	"server.library.files-of-linked-to-the-album": "{name}: {linked} ficheiros de {folder} associados ao álbum à mão"
+	"server.library.files-of-linked-to-the-album": "{name}: {linked} ficheiros de {folder} associados ao álbum à mão",
+	"server.accounts.did-not-make-your-account-try": "{name} não criou a sua conta; tente novamente daqui a pouco ou pergunte a quem enviou a ligação",
+	"server.accounts.that-name-is-taken-on-pick": "esse nome já está em uso em {name}; escolha outro",
+	"server.accounts.the-media-server-this-invite-makes": "o servidor multimédia em que este convite cria uma conta já não está ligado; pergunte a quem enviou a ligação"
 }

@@ -460,6 +460,7 @@
 	"discover.titlePage.movie": "Фильм",
 	"discover.titlePage.winsCount": "Побед: {n}",
 	"discover.titlePage.alreadyInLibrary": "{name} уже в вашей Медиатеке",
+	"discover.titlePage.alreadyOnServer": "{name} уже есть на {server}",
 	"discover.titleLibrary.couldntUpdateSeason": "Не удалось обновить сезон",
 	"discover.titleLibrary.couldntUpdateEpisode": "Не удалось обновить серию",
 	"discover.titleLibrary.couldntStartSearch": "Не удалось начать поиск",

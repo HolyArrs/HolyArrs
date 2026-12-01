@@ -460,6 +460,7 @@
 	"discover.titlePage.movie": "Filma",
 	"discover.titlePage.winsCount": "Uzvaras: {n}",
 	"discover.titlePage.alreadyInLibrary": "{name} jau ir tavā Bibliotēkā",
+	"discover.titlePage.alreadyOnServer": "{name} jau ir serverī {server}",
 	"discover.titleLibrary.couldntUpdateSeason": "Neizdevās atjaunināt sezonu",
 	"discover.titleLibrary.couldntUpdateEpisode": "Neizdevās atjaunināt epizodi",
 	"discover.titleLibrary.couldntStartSearch": "Neizdevās sākt meklēšanu",

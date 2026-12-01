@@ -460,6 +460,7 @@
 	"discover.titlePage.movie": "فیلم",
 	"discover.titlePage.winsCount": "{n} برد",
 	"discover.titlePage.alreadyInLibrary": "{name} از قبل در کتابخانه‌ات است",
+	"discover.titlePage.alreadyOnServer": "{name} از قبل در {server} هست",
 	"discover.titleLibrary.couldntUpdateSeason": "فصل به‌روز نشد",
 	"discover.titleLibrary.couldntUpdateEpisode": "قسمت به‌روز نشد",
 	"discover.titleLibrary.couldntStartSearch": "جستجو شروع نشد",

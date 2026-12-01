@@ -2425,6 +2425,8 @@
 	"server.migrate.holyarrs-reads-tmdb-lists-and-public-3": "HolyArrs només llegeix llistes de TMDB i llistes públiques de Trakt; aquesta llista es queda a Sonarr",
 	"server.migrate.holyarrs-reads-trakt-lists-and-watchlists-2": "HolyArrs llegeix llistes i llistes de seguiment de Trakt; una llista de vistos o de col·lecció es queda a Sonarr",
 	"server.mediaservers.send-keys-scan-true": "envia {\"keys\": [\"...\"], \"scan\": true}",
+	"server.mediaservers.only-plex-jellyfin-and-emby-libraries": "només les biblioteques de Plex, Jellyfin i Emby poden comptar com a pròpies",
+	"server.mediaservers.send-keys": "envia {\"keys\": [\"...\"]}",
 	"server.plugins.language-packs-are-not-set-up": "els paquets d'idioma no estan configurats en aquesta versió",
 	"server.plugins.language-packs-can-t-be-installed": "no es poden instal·lar paquets d'idioma: aquesta versió no té la clau de signatura",
 	"server.plugins.no-pack-for-this-language-and": "no hi ha cap paquet per a aquest idioma i versió de l'app",
@@ -2472,5 +2474,8 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "la seva carpeta {dir} pertany a una altra pel·lícula de la Biblioteca",
 	"server.library.emptied-from-in-the-holding-folder": "S'han buidat {removed} de {name} a la carpeta de retenció de {label}",
 	"server.plugins.couldn-t-reach-the-plugin-site": "No s'ha pogut accedir al lloc de connectors",
-	"server.library.files-of-linked-to-the-album": "{name}: {linked} fitxers de {folder} enllaçats a l'àlbum a mà"
+	"server.library.files-of-linked-to-the-album": "{name}: {linked} fitxers de {folder} enllaçats a l'àlbum a mà",
+	"server.accounts.did-not-make-your-account-try": "{name} no ha creat el teu compte; torna-ho a provar d’aquí a una estona o pregunta a qui t’ha enviat l’enllaç",
+	"server.accounts.that-name-is-taken-on-pick": "aquest nom ja s’utilitza a {name}; tria’n un altre",
+	"server.accounts.the-media-server-this-invite-makes": "el servidor multimèdia on aquesta invitació crea un compte ja no està connectat; pregunta a qui t’ha enviat l’enllaç"
 }
