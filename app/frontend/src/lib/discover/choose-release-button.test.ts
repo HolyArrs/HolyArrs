@@ -34,4 +34,23 @@ describe('Check releases on the title page', () => {
 		expect(reset).toContain('untrack(');
 		expect(reset.slice(0, reset.indexOf('untrack('))).not.toContain('rulesId');
 	});
+	it('gives shows Check releases too: add without searching, then their seasons to choose from (#934)', () => {
+		const line = src.split('\n').find((l) => l.includes('data-testid="hero-choose-release-show"')) ?? '';
+		expect(line).toContain('addShow?.open(d.show as LookupShow, { choose: true })');
+		expect(line).not.toContain('disabled');
+		expect(src).toContain('onadded={(_s, t, choose) => void added(t, choose)}');
+		// A show is chosen by season or episode: land on its seasons and queue no whole-show search.
+		const added = src.slice(src.indexOf('async function added('), src.indexOf('function ownAdded('));
+		const showLine = added.indexOf("choose && title.kind === 'show'");
+		expect(showLine).toBeGreaterThan(-1);
+		expect(showLine).toBeLessThan(added.lastIndexOf('/titles/${title.id}/search'));
+		expect(added).toContain('?tab=library');
+	});
+	it('adds a show in choose mode with nothing searched and the search choice left as saved', () => {
+		const dlg = readFileSync(new URL('../requests/AddShowDialog.svelte', import.meta.url), 'utf8');
+		expect(dlg).toContain('search_on_add: choose ? false : searchOnAdd');
+		expect(dlg).toContain("if (!choose) void saveSearchChoice('show', searchOnAdd)");
+		expect(dlg).toContain("choose ? t('requests.add.submitChoose') : t('requests.add.submit')");
+		expect(dlg).toContain('onadded(picked, r.title, choose)');
+	});
 });
