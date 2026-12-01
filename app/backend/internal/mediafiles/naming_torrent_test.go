@@ -13,6 +13,11 @@ func TestReleaseTorrentWord1069(t *testing.T) {
 	if got := FileName(s, NameFacts{Title: "Dune", Release: "abc123", Torrent: "Dune.2021.MULTi.1080p.BluRay-TEAM", Ext: ".mkv"}); got != "Dune.2021.MULTi.1080p.BluRay-TEAM.mkv" {
 		t.Fatalf("movie = %q", got)
 	}
+	f := NamingDefaults()
+	f.FolderPattern = "{release_torrent}"
+	if f.Validate() == nil {
+		t.Fatal("a folder pattern without the title must not save")
+	}
 	// Not a download of its own: the release name stands in.
 	if got := FileName(s, NameFacts{Title: "Dune", Release: "Dune.2021.1080p-GRP", Ext: ".mkv"}); got != "Dune.2021.1080p-GRP.mkv" {
 		t.Fatalf("no torrent = %q", got)
