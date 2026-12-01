@@ -66,6 +66,11 @@ func Verbosef(format string, args ...any) {
 // prefix) is written at the level in force. Levels are guessed from the
 // words, as the viewer does.
 func allowed(raw string) bool {
+	// An owner reset code is how a locked-out owner gets back in: it is
+	// always written, whatever the level.
+	if strings.Contains(raw, "OWNER RESET CODE") {
+		return true
+	}
 	switch writeLevel.Load() {
 	case 0:
 		return rank(parse(raw).Level) >= 2

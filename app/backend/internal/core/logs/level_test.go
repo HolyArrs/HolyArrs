@@ -70,3 +70,17 @@ func TestSetLevelUnknownMeansInfo(t *testing.T) {
 		t.Fatalf("level %s", CurrentLevel())
 	}
 }
+
+// The owner reset code line reaches the container output at every level.
+func TestResetCodeAlwaysWritten(t *testing.T) {
+	defer SetLevel("info")
+	for _, lv := range []string{"error", "warn"} {
+		SetLevel(lv)
+		if !allowed("2026/12/01 01:00:00 OWNER RESET CODE: ABCD-EFGH (works once, for 15 minutes)") {
+			t.Fatalf("%s drops the reset code line", lv)
+		}
+		if allowed("2026/12/01 01:00:00 feed checked ok") {
+			t.Fatalf("%s writes an ordinary line", lv)
+		}
+	}
+}
