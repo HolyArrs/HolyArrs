@@ -2477,5 +2477,7 @@
 	"server.library.files-of-linked-to-the-album": "{name}: {linked} fájl a(z) {folder} mappából kézzel összekapcsolva az albummal",
 	"server.accounts.did-not-make-your-account-try": "A(z) {name} nem hozta létre a fiókodat; próbáld újra kicsit később, vagy kérdezd meg, aki a linket küldte",
 	"server.accounts.that-name-is-taken-on-pick": "ez a név már foglalt a(z) {name} szerveren; válassz másikat",
-	"server.accounts.the-media-server-this-invite-makes": "a médiaszerver, amelyen ez a meghívó fiókot hoz létre, már nincs csatlakoztatva; kérdezd meg, aki a linket küldte"
+	"server.accounts.the-media-server-this-invite-makes": "a médiaszerver, amelyen ez a meghívó fiókot hoz létre, már nincs csatlakoztatva; kérdezd meg, aki a linket küldte",
+	"server.downloads.could-not-move-the-replaced-download": "A lecserélt letöltést nem sikerült áthelyezni ide: {cat} ({name}): {error}; a HolyArrs a következő frissítéskor újra próbálja",
+	"server.downloads.moved-to-after-its-file-was": "Áthelyezve ide: {cat}, miután a fájlját lecserélték"
 }

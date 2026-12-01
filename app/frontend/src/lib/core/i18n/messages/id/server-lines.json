@@ -2477,5 +2477,7 @@
 	"server.library.files-of-linked-to-the-album": "{name}: {linked} file dari {folder} ditautkan ke album secara manual",
 	"server.accounts.did-not-make-your-account-try": "{name} tidak membuat akun Anda; coba lagi sebentar lagi atau tanyakan kepada pengirim tautan",
 	"server.accounts.that-name-is-taken-on-pick": "nama itu sudah dipakai di {name}; pilih yang lain",
-	"server.accounts.the-media-server-this-invite-makes": "server media tempat undangan ini membuat akun sudah tidak terhubung; tanyakan kepada pengirim tautan"
+	"server.accounts.the-media-server-this-invite-makes": "server media tempat undangan ini membuat akun sudah tidak terhubung; tanyakan kepada pengirim tautan",
+	"server.downloads.could-not-move-the-replaced-download": "Tidak dapat memindahkan unduhan yang diganti ke {cat} di {name}: {error}; HolyArrs akan mencoba lagi pada peningkatan berikutnya",
+	"server.downloads.moved-to-after-its-file-was": "Dipindahkan ke {cat} setelah file-nya diganti"
 }

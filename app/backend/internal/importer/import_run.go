@@ -501,6 +501,9 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 		if im.Store.AddEvent(ctx, e) == nil {
 			im.publish("event", e)
 		}
+		if !dryRun && im.OnReplaced != nil {
+			im.OnReplaced(ctx, lf.Path, oldRel)
+		}
 	}
 	im.publish("import", imp)
 	if imp.State == "done" && !dryRun && im.OnImported != nil {

@@ -2477,5 +2477,7 @@
 	"server.library.files-of-linked-to-the-album": "{name}: {folder}-এর {linked}টি ফাইল হাতে অ্যালবামে যুক্ত হয়েছে",
 	"server.accounts.did-not-make-your-account-try": "{name} আপনার অ্যাকাউন্ট তৈরি করেনি; একটু পরে আবার চেষ্টা করুন বা যিনি লিংক পাঠিয়েছেন তাঁকে জিজ্ঞাসা করুন",
 	"server.accounts.that-name-is-taken-on-pick": "এই নামটি {name}-এ আগেই নেওয়া; অন্য একটি বেছে নিন",
-	"server.accounts.the-media-server-this-invite-makes": "যে মিডিয়া সার্ভারে এই আমন্ত্রণ অ্যাকাউন্ট তৈরি করে, সেটি আর যুক্ত নেই; যিনি লিংক পাঠিয়েছেন তাঁকে জিজ্ঞাসা করুন"
+	"server.accounts.the-media-server-this-invite-makes": "যে মিডিয়া সার্ভারে এই আমন্ত্রণ অ্যাকাউন্ট তৈরি করে, সেটি আর যুক্ত নেই; যিনি লিংক পাঠিয়েছেন তাঁকে জিজ্ঞাসা করুন",
+	"server.downloads.could-not-move-the-replaced-download": "প্রতিস্থাপিত ডাউনলোডটি {name}-এ {cat}-এ সরানো যায়নি: {error}; পরের আপগ্রেডে HolyArrs আবার চেষ্টা করবে",
+	"server.downloads.moved-to-after-its-file-was": "ফাইল প্রতিস্থাপিত হওয়ার পর {cat}-এ সরানো হয়েছে"
 }

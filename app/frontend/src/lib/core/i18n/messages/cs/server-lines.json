@@ -2477,5 +2477,7 @@
 	"server.library.files-of-linked-to-the-album": "{name}: soubory z {folder} ručně propojené s albem: {linked}",
 	"server.accounts.did-not-make-your-account-try": "{name} nevytvořil tvůj účet; zkus to za chvíli znovu nebo se zeptej toho, kdo poslal odkaz",
 	"server.accounts.that-name-is-taken-on-pick": "to jméno je na {name} obsazené; vyber jiné",
-	"server.accounts.the-media-server-this-invite-makes": "mediální server, na kterém tato pozvánka vytváří účet, už není připojený; zeptej se toho, kdo poslal odkaz"
+	"server.accounts.the-media-server-this-invite-makes": "mediální server, na kterém tato pozvánka vytváří účet, už není připojený; zeptej se toho, kdo poslal odkaz",
+	"server.downloads.could-not-move-the-replaced-download": "Nahrazené stahování se nepodařilo přesunout do {cat} v {name}: {error}; HolyArrs to zkusí znovu při dalším upgradu",
+	"server.downloads.moved-to-after-its-file-was": "Přesunuto do {cat} po nahrazení jeho souboru"
 }

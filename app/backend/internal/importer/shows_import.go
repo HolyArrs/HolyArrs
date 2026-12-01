@@ -766,6 +766,9 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 		if im.Store.AddEvent(ctx, e) == nil {
 			im.publish("event", e)
 		}
+		if !dryRun && im.OnReplaced != nil {
+			im.OnReplaced(ctx, lf.Path, oldRels[oldID])
+		}
 	}
 	im.publish("import", imp)
 	if len(waiting) > 0 {
