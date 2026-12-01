@@ -192,8 +192,11 @@ export const viewTransitionName: Action<HTMLElement, string | undefined | null> 
 	return { update: set, destroy: () => set(null) };
 };
 
-export function canViewTransition(doc: TransitionDoc | undefined = defaultDoc(), reduce = reducedMotion()): boolean {
-	return !reduce && typeof doc?.startViewTransition === 'function';
+// Firefox on Windows draws the page-change snapshots far too large for a moment (#818), so it changes pages without the fade.
+const firefoxUA = () => typeof navigator !== 'undefined' && /\bFirefox\//.test(navigator.userAgent);
+
+export function canViewTransition(doc: TransitionDoc | undefined = defaultDoc(), reduce = reducedMotion(), firefox = firefoxUA()): boolean {
+	return !reduce && !firefox && typeof doc?.startViewTransition === 'function';
 }
 
 // Skips same-page and settings tab moves, where a page-wide transition would feel wrong.

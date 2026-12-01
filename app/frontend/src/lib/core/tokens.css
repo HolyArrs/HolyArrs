@@ -264,10 +264,6 @@
 ::view-transition-old(page) { animation: vt-out var(--dur-fast) var(--ease-in) both; }
 ::view-transition-new(page) { animation: vt-in var(--dur-page) var(--ease-out) both; }
 ::view-transition-group(*) { animation-duration: var(--dur-page); animation-timing-function: var(--ease-out); }
-/* The page group never morphs its size: when the old and new page differ in height, Firefox
-   (at a scaled display) stretched the snapshots for a moment. Both just fade in place. */
-::view-transition-group(page) { animation: none; }
-::view-transition-old(page), ::view-transition-new(page) { height: auto; inset-block-start: 0; }
 @keyframes vt-out { to { opacity: 0; } }
 @keyframes vt-in { from { opacity: 0; transform: translateY(var(--rise)); } }
 
