@@ -704,16 +704,17 @@ var routeOwners = map[string]Owner{
 	"PUT /api/v1/episodes/{id}":                           shows,
 
 	// Music.
-	"POST /api/v1/artists":           music,
-	"GET /api/v1/artists/lookup":     music,
-	"GET /api/v1/settings/music":     music,
-	"PUT /api/v1/settings/music":     music,
-	"GET /api/v1/titles/{id}/albums": music,
-	"PUT /api/v1/titles/{id}/artist": music,
-	"GET /api/v1/albums/{id}":        music,
-	"GET /api/v1/albums/{id}/tracks": music,
-	"GET /api/v1/albums/{id}/cover":  music,
-	"PUT /api/v1/albums/{id}":        music,
+	"POST /api/v1/artists":              music,
+	"GET /api/v1/artists/lookup":        music,
+	"GET /api/v1/settings/music":        music,
+	"PUT /api/v1/settings/music":        music,
+	"POST /api/v1/settings/music/apply": music,
+	"GET /api/v1/titles/{id}/albums":    music,
+	"PUT /api/v1/titles/{id}/artist":    music,
+	"GET /api/v1/albums/{id}":           music,
+	"GET /api/v1/albums/{id}/tracks":    music,
+	"GET /api/v1/albums/{id}/cover":     music,
+	"PUT /api/v1/albums/{id}":           music,
 
 	// Subtitles (4.16).
 	"GET /api/v1/settings/subtitles":            subtitles,
