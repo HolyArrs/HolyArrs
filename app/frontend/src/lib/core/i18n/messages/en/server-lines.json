@@ -2475,5 +2475,6 @@
 	"server.library.files-of-linked-to-the-album": "{name}: {linked} files of {folder} linked to the album by hand",
 	"server.accounts.pick-home-explore-popular-or-library": "pick home, explore, popular or library",
 	"server.importer.the-downloaded-file-is-a-link": "the downloaded file is a link to a file that is not there; check that the drive it points to is mounted in HolyArrs, then import again",
-	"server.library.a-library-file-was-saved-to": "A Library file was saved to a device"
+	"server.library.a-library-file-was-saved-to": "A Library file was saved to a device",
+	"server.accounts.this-issuer-is-on-your-local": "this issuer is on your local network; set HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true to allow it"
 }

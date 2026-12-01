@@ -2472,5 +2472,6 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "foldernya {dir} milik filem lain dalam Pustaka",
 	"server.library.emptied-from-in-the-holding-folder": "{removed} dikosongkan daripada {name} dalam folder penahan {label}",
 	"server.plugins.couldn-t-reach-the-plugin-site": "Tidak dapat mencapai laman pemalam",
-	"server.library.files-of-linked-to-the-album": "{name}: {linked} fail daripada {folder} dipautkan kepada album secara manual"
+	"server.library.files-of-linked-to-the-album": "{name}: {linked} fail daripada {folder} dipautkan kepada album secara manual",
+	"server.accounts.this-issuer-is-on-your-local": "pengeluar ini berada di rangkaian setempat anda; tetapkan HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true untuk membenarkannya"
 }
