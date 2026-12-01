@@ -88,7 +88,9 @@ export const languages: [string, string][] = [
 	tup<[string, string]>('mk', () => say('downloads.pr.lang.mk')),
 	tup<[string, string]>('bs', () => say('downloads.pr.lang.bs')),
 	tup<[string, string]>('pa', () => say('downloads.pr.lang.pa')),
-	tup<[string, string]>('gu', () => say('downloads.pr.lang.gu'))
+	tup<[string, string]>('gu', () => say('downloads.pr.lang.gu')),
+	tup<[string, string]>('rm', () => say('downloads.pr.lang.rm')),
+	tup<[string, string]>('mn', () => say('downloads.pr.lang.mn'))
 ];
 
 export const kindChoices: [RulesKind, string][] = [
@@ -456,6 +458,13 @@ function listProblem(values: string[], allowed: string[], what: string): string 
 	if (bad === undefined) return undefined;
 	if (safetyTraits.includes(bad)) return say('downloads.pr.err.cannotBe', { trait: traitLabel(bad), what });
 	return isOwnTrait(bad) ? say('downloads.pr.err.ownRemoved') : say('downloads.pr.err.notTrait', { bad });
+}
+
+/** Adds a trait to Must have or Never and takes it out of the other list, so a set never asks for and blocks the same trait (it would then match nothing). */
+export function moveTrait(lists: { must_have: string[]; never: string[] }, to: 'must_have' | 'never', trait: string): { must_have: string[]; never: string[] } {
+	if (!trait || lists[to].includes(trait)) return lists;
+	const other = to === 'must_have' ? 'never' : 'must_have';
+	return { ...lists, [to]: [...lists[to], trait], [other]: lists[other].filter((x) => x !== trait) } as { must_have: string[]; never: string[] };
 }
 
 /** Adds a typed release group unless it is empty or already listed in any case. */

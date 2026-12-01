@@ -975,6 +975,8 @@
 	"downloads.pr.lang.bs": "ボスニア語",
 	"downloads.pr.lang.pa": "パンジャブ語",
 	"downloads.pr.lang.gu": "グジャラート語",
+	"downloads.pr.lang.rm": "ロマンシュ語",
+	"downloads.pr.lang.mn": "モンゴル語",
 	"downloads.pr.notUsed": "まだ使われていません",
 	"downloads.pr.order.points_then_quality.desc": "常にポイントが優先され、ポイントが同じときはステップで決まります。",
 	"downloads.pr.order.points_then_quality.label": "ポイントが多い順、次にステップ",

@@ -975,6 +975,8 @@
 	"downloads.pr.lang.bs": "Боснийский",
 	"downloads.pr.lang.pa": "Панджаби",
 	"downloads.pr.lang.gu": "Гуджарати",
+	"downloads.pr.lang.rm": "романшский",
+	"downloads.pr.lang.mn": "монгольский",
 	"downloads.pr.notUsed": "Пока не используется",
 	"downloads.pr.order.points_then_quality.desc": "Баллы всегда побеждают; при равных баллах решает ступень.",
 	"downloads.pr.order.points_then_quality.label": "Сначала больше баллов, затем ступень",
