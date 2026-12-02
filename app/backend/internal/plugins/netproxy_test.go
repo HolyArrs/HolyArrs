@@ -293,3 +293,153 @@ func TestOwnerHostsKeepEveryPort(t *testing.T) {
 		}
 	}
 }
+
+// rawTarget makes every dial of r land on a bare listener run by serve.
+func rawTarget(t *testing.T, r *proxyRig, serve func(net.Conn)) {
+	t.Helper()
+	ln, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { ln.Close() })
+	go func() {
+		for {
+			c, err := ln.Accept()
+			if err != nil {
+				return
+			}
+			go func() {
+				defer c.Close()
+				c.SetDeadline(time.Now().Add(10 * time.Second))
+				serve(c)
+			}()
+		}
+	}()
+	r.p.Dial = func(ctx context.Context, network, _ string) (net.Conn, error) {
+		var d net.Dialer
+		return d.DialContext(ctx, network, ln.Addr().String())
+	}
+}
+
+// openTunnel sends a CONNECT with the token and returns the open connection.
+func openTunnel(t *testing.T, r *proxyRig, target string) (net.Conn, *bufio.Reader) {
+	t.Helper()
+	c, err := net.Dial("tcp", r.h.Addr().String())
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { c.Close() })
+	c.SetDeadline(time.Now().Add(5 * time.Second))
+	auth := base64.StdEncoding.EncodeToString([]byte("p:" + r.h.token))
+	fmt.Fprintf(c, "CONNECT %s HTTP/1.1\r\nHost: %s\r\nProxy-Authorization: Basic %s\r\n\r\n", target, target, auth)
+	br := bufio.NewReader(c)
+	resp, err := http.ReadResponse(br, nil)
+	if err != nil || resp.StatusCode != 200 {
+		t.Fatalf("CONNECT %s: %v %v", target, resp, err)
+	}
+	return c, br
+}
+
+// A CONNECT to port 80 carries plain HTTP; its requests must name a listed host.
+func TestProxyConnectPlainHTTPChecksHost(t *testing.T) {
+	r := newProxyRig(t, []string{"listed.example.com"}, nil)
+	r.answer["listed.example.com"] = []netip.Addr{netip.MustParseAddr("93.184.216.34")}
+	for _, c := range []struct {
+		host string
+		ok   bool
+	}{{"listed.example.com", true}, {"other.example.net", false}, {"93.184.216.34", false}} {
+		conn, br := openTunnel(t, r, "listed.example.com:80")
+		fmt.Fprintf(conn, "GET / HTTP/1.1\r\nHost: %s\r\n\r\nGET / HTTP/1.1\r\nHost: evil2.example.net\r\n\r\n", c.host)
+		b, _ := io.ReadAll(br)
+		got := string(b)
+		if c.ok != strings.Contains(got, "ok "+c.host) {
+			t.Errorf("Host %s in a :80 tunnel: %q", c.host, got)
+		}
+		if strings.Contains(got, "evil2") {
+			t.Errorf("Host %s: a second request rode the tunnel: %q", c.host, got)
+		}
+	}
+}
+
+// A websocket ask that the far side answers with 200, not 101, stays one request.
+func TestProxyUpgradeNeeds101(t *testing.T) {
+	r := newProxyRig(t, []string{"listed.example.com"}, nil)
+	r.answer["listed.example.com"] = []netip.Addr{netip.MustParseAddr("93.184.216.34")}
+	auth := base64.StdEncoding.EncodeToString([]byte("p:" + r.h.token))
+	c, err := net.Dial("tcp", r.h.Addr().String())
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer c.Close()
+	c.SetDeadline(time.Now().Add(5 * time.Second))
+	fmt.Fprintf(c, "GET http://listed.example.com/ HTTP/1.1\r\nHost: listed.example.com\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nProxy-Authorization: Basic %s\r\n\r\nGET / HTTP/1.1\r\nHost: evil2.example.net\r\nConnection: close\r\n\r\n", auth)
+	b, _ := io.ReadAll(bufio.NewReader(c))
+	if !strings.Contains(string(b), "ok listed.example.com") || strings.Contains(string(b), "evil2") {
+		t.Errorf("upgrade answered 200: %q", b)
+	}
+}
+
+// A real 101 still becomes a raw two-way pipe, bytes sent with it included.
+func TestProxyUpgrade101Pipes(t *testing.T) {
+	r := newProxyRig(t, []string{"listed.example.com"}, nil)
+	r.answer["listed.example.com"] = []netip.Addr{netip.MustParseAddr("93.184.216.34")}
+	rawTarget(t, r, func(c net.Conn) {
+		br := bufio.NewReader(c)
+		if _, err := http.ReadRequest(br); err != nil {
+			return
+		}
+		io.WriteString(c, "HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n\r\nhello ")
+		line, _ := br.ReadString('\n')
+		io.WriteString(c, "echo "+line)
+	})
+	auth := base64.StdEncoding.EncodeToString([]byte("p:" + r.h.token))
+	c, err := net.Dial("tcp", r.h.Addr().String())
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer c.Close()
+	c.SetDeadline(time.Now().Add(5 * time.Second))
+	fmt.Fprintf(c, "GET http://listed.example.com/ws HTTP/1.1\r\nHost: listed.example.com\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nProxy-Authorization: Basic %s\r\n\r\n", auth)
+	br := bufio.NewReader(c)
+	resp, err := http.ReadResponse(br, nil)
+	if err != nil || resp.StatusCode != 101 {
+		t.Fatalf("upgrade: %v %v", resp, err)
+	}
+	io.WriteString(c, "ping\n")
+	b, _ := io.ReadAll(br)
+	if string(b) != "hello echo ping\n" {
+		t.Errorf("after 101: %q", b)
+	}
+}
+
+// Inside a CONNECT tunnel the TLS server name must be on the list too.
+func TestProxyConnectChecksSNI(t *testing.T) {
+	r := newProxyRig(t, []string{"listed.example.com", "*.wild.example.com"}, nil)
+	r.answer["listed.example.com"] = []netip.Addr{netip.MustParseAddr("93.184.216.34")}
+	got := make(chan byte, 8)
+	rawTarget(t, r, func(c net.Conn) {
+		b := make([]byte, 1)
+		if n, _ := c.Read(b); n == 1 {
+			got <- b[0]
+		}
+	})
+	for _, c := range []struct {
+		sni string
+		ok  bool
+	}{{"listed.example.com", true}, {"a.wild.example.com", true}, {"unlisted.example.net", false}, {"", false}} {
+		conn, _ := openTunnel(t, r, "listed.example.com:443")
+		cfg := &tls.Config{ServerName: c.sni, InsecureSkipVerify: true}
+		go tls.Client(conn, cfg).Handshake()
+		select {
+		case <-got:
+			if !c.ok {
+				t.Errorf("SNI %q reached the far side", c.sni)
+			}
+		case <-time.After(time.Second):
+			if c.ok {
+				t.Errorf("SNI %q did not reach the far side", c.sni)
+			}
+		}
+		conn.Close()
+	}
+}
