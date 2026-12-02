@@ -31,7 +31,8 @@ var (
 	ErrPathMap     = errors.New("each path map needs both paths, each starting with /, a drive letter or \\\\server\\share")
 	ErrUsername    = errors.New("the sign-in name must be at most 100 characters")
 	ErrKeyNeed     = errors.New("SABnzbd needs its API key (SABnzbd: Config > General)")
-	ErrQbitKey     = errors.New("qBittorrent needs an API key (qBittorrent 5.2 or newer: Options > Web UI > API key) or a user name and password")
+	ErrQbitKey     = errors.New("switching qBittorrent between an API key and a user name needs the new key or password typed, so a password is never sent as a key")
+	ErrQbitPass    = errors.New("a qBittorrent user name needs its password; leave both empty when qBittorrent lets HolyArrs in without signing in")
 	ErrKeyAgain    = errors.New("the address changed to another host; type the key or password again so it is never sent to a new host by itself")
 	ErrNoVault     = errors.New("keys cannot be stored: the secrets vault is not open")
 	// ErrAfterImportCategory means a category after import was asked of a
@@ -96,8 +97,11 @@ func Add(ctx context.Context, s *database.Store, v *secrets.Vault, in Input, by 
 	if d.Adapter == "sabnzbd" && in.Secret == "" {
 		return d, ErrKeyNeed
 	}
-	if d.Adapter == "qbittorrent" && in.Secret == "" {
-		return d, ErrQbitKey
+	// qBittorrent needs no key or password when it trusts HolyArrs' address
+	// (Bypass authentication for whitelisted subnets or localhost); the
+	// engine then sends none, and Health says so if the client does ask.
+	if d.Adapter == "qbittorrent" && d.Username != "" && in.Secret == "" {
+		return d, ErrQbitPass
 	}
 	err := s.Write(ctx, func(tx *sql.Tx) error {
 		if err := nameUsed(tx, d.Name, 0); err != nil {
@@ -156,15 +160,17 @@ func Change(ctx context.Context, s *database.Store, v *secrets.Vault, id int64, 
 			if d.Adapter == "sabnzbd" && in.Secret == "" {
 				return ErrKeyNeed
 			}
-			if d.Adapter == "qbittorrent" && in.Secret == "" {
-				return ErrQbitKey
-			}
 			if err := dropSecret(tx, &d); err != nil {
 				return err
 			}
 		}
-		if d.Adapter == "qbittorrent" && (d.Username != "") != oldLogin && in.Secret == "" {
+		// Switching between key and user name keeps no stored secret, so a
+		// password is never sent as a key; clearing it means no sign-in.
+		if d.Adapter == "qbittorrent" && (d.Username != "") != oldLogin && in.Secret == "" && !in.ClearSecret {
 			return ErrQbitKey
+		}
+		if d.Adapter == "qbittorrent" && d.Username != "" && d.SecretRef == nil && in.Secret == "" {
+			return ErrQbitPass
 		}
 		if hostOf(d.URL) != oldHost && d.SecretRef != nil && in.Secret == "" {
 			return ErrKeyAgain
