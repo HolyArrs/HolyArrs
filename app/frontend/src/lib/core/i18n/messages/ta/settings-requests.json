@@ -81,5 +81,7 @@
 	"settings.requests.cleanupNothing": "கோப்புகள் கொண்ட உங்கள் {total} தலைப்புகளில் எதுவும் உங்கள் சேவைகளில் இல்லை.",
 	"settings.requests.cleanupFailed": "{n} சரிபார்க்க முடியவில்லை; பிறகு முயலவும்.",
 	"settings.requests.cleanupOn": "{service} இல் · {size}",
-	"settings.requests.cleanupRemove": "நீக்கு"
+	"settings.requests.cleanupRemove": "நீக்கு",
+	"settings.requests.plexAdd": "கோரப்பட்ட தலைப்புகளை Plex பார்வைப்பட்டியல்களில் சேர்",
+	"settings.requests.plexAddHint": "ஒவ்வொருவரும் எனது கணக்கில் தங்களுக்கென இதை இயக்குவார்கள். தாங்களே சேர்த்த தலைப்பு ஒருபோதும் நீக்கப்படாது."
 }

@@ -16,7 +16,7 @@ import (
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 )
 
-// Adding to the Plex watchlist (issue #774): what a person asks for (or joins)
+// Adding to the Plex watchlist: what a person asks for (or joins)
 // goes onto their Plex watchlist, once the owner allows it in Request rules and
 // the person turned it on. A turned-down or taken-back ask takes it off again,
 // but only when HolyArrs put it there (plex_watchlist_added). The watchlist

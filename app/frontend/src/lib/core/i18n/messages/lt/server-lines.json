@@ -2492,5 +2492,6 @@
 	"server.library.a-library-file-was-saved-to": "Bibliotekos failas buvo išsaugotas įrenginyje",
 	"server.library.library-folder-of-files-are-gone-2": "Bibliotekos aplankas {label}: dingo {gone} iš {known} failų iš karto; ar neprijungtas diskas ar bendrinamas aplankas? Joks failas nepažymėtas kaip trūkstamas",
 	"server.health.only-the-owner-may-change-the-2": "tik savininkas gali keisti žurnalo lygį",
-	"server.library.emptied-from-in-the-holding-folder-2": "Ištuštinta {k} iš {day} {folder} laikymo aplanke"
+	"server.library.emptied-from-in-the-holding-folder-2": "Ištuštinta {k} iš {day} {folder} laikymo aplanke",
+	"server.requests.the-owner-has-not-turned-on-2": "savininkas Užsakymų taisyklėse neįjungė pridėjimo į Plex stebėjimo sąrašus"
 }

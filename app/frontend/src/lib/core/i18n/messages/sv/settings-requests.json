@@ -81,5 +81,7 @@
 	"settings.requests.cleanupNothing": "Ingen av dina {total} titlar med filer finns på dina tjänster.",
 	"settings.requests.cleanupFailed": "Kunde inte kontrollera {n}; försök igen senare.",
 	"settings.requests.cleanupOn": "På {service} · {size}",
-	"settings.requests.cleanupRemove": "Ta bort"
+	"settings.requests.cleanupRemove": "Ta bort",
+	"settings.requests.plexAdd": "Lägg till efterfrågade titlar i Plex-bevakningslistor",
+	"settings.requests.plexAddHint": "Var och en slår på det för sig själv under Mitt konto. En titel som någon lagt till själv tas aldrig bort."
 }

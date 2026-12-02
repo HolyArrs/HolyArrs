@@ -2492,5 +2492,6 @@
 	"server.library.a-library-file-was-saved-to": "یک فایل کتابخانه روی یک دستگاه ذخیره شد",
 	"server.library.library-folder-of-files-are-gone-2": "پوشه کتابخانه {label}: {gone} از {known} فایل یک‌جا رفته‌اند؛ شاید یک درایو یا اشتراک نصب نشده؟ هیچ فایلی کم‌شده علامت نخورد",
 	"server.health.only-the-owner-may-change-the-2": "فقط مالک می‌تواند سطح لاگ را تغییر دهد",
-	"server.library.emptied-from-in-the-holding-folder-2": "{k} از {day} در پوشه نگه‌داری {folder} خالی شد"
+	"server.library.emptied-from-in-the-holding-folder-2": "{k} از {day} در پوشه نگه‌داری {folder} خالی شد",
+	"server.requests.the-owner-has-not-turned-on-2": "مالک افزودن به فهرست‌های تماشای Plex را در قوانین درخواست روشن نکرده"
 }

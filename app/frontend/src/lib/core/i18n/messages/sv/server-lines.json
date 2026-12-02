@@ -2492,5 +2492,6 @@
 	"server.library.a-library-file-was-saved-to": "En biblioteksfil sparades på en enhet",
 	"server.library.library-folder-of-files-are-gone-2": "Biblioteksmappen {label}: {gone} av {known} filer är borta på en gång; är en disk eller delning inte monterad? Ingen fil markerades som saknad",
 	"server.health.only-the-owner-may-change-the-2": "bara ägaren får ändra loggnivån",
-	"server.library.emptied-from-in-the-holding-folder-2": "Tömde {k} från {day} i väntemappen för {folder}"
+	"server.library.emptied-from-in-the-holding-folder-2": "Tömde {k} från {day} i väntemappen för {folder}",
+	"server.requests.the-owner-has-not-turned-on-2": "ägaren har inte slagit på tillägg i Plex-bevakningslistor under Förfrågningsregler"
 }

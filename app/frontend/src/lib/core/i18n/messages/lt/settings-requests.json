@@ -81,5 +81,7 @@
 	"settings.requests.cleanupNothing": "Nė vienas iš tavo {total} pavadinimų su failais nėra tavo paslaugose.",
 	"settings.requests.cleanupFailed": "Nepavyko patikrinti: {n}; bandyk vėliau.",
 	"settings.requests.cleanupOn": "{service} · {size}",
-	"settings.requests.cleanupRemove": "Pašalinti"
+	"settings.requests.cleanupRemove": "Pašalinti",
+	"settings.requests.plexAdd": "Pridėti užsakytus pavadinimus į Plex stebėjimo sąrašus",
+	"settings.requests.plexAddHint": "Kiekvienas tai įsijungia sau skiltyje Mano paskyra. Rankiniu būdu pridėtas pavadinimas niekada nepašalinamas."
 }

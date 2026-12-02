@@ -2492,5 +2492,6 @@
 	"server.library.a-library-file-was-saved-to": "Файл от библиотеката е запазен на устройство",
 	"server.library.library-folder-of-files-are-gone-2": "Папка на библиотеката {label}: {gone} от {known} файла са изчезнали наведнъж; не е ли монтиран диск или споделена папка? Никой файл не е отбелязан като липсващ",
 	"server.health.only-the-owner-may-change-the-2": "само собственикът може да променя нивото на дневника",
-	"server.library.emptied-from-in-the-holding-folder-2": "Изпразнени {k} от {day} в папката за задържане на {folder}"
+	"server.library.emptied-from-in-the-holding-folder-2": "Изпразнени {k} от {day} в папката за задържане на {folder}",
+	"server.requests.the-owner-has-not-turned-on-2": "собственикът не е включил добавянето в списъците за гледане в Plex в „Правила за заявки“"
 }

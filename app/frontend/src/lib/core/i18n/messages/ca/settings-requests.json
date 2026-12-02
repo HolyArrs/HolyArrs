@@ -81,5 +81,7 @@
 	"settings.requests.cleanupNothing": "Cap dels teus {total} títols amb fitxers és als teus serveis.",
 	"settings.requests.cleanupFailed": "No s'han pogut revisar {n}; torna-ho a provar més tard.",
 	"settings.requests.cleanupOn": "A {service} · {size}",
-	"settings.requests.cleanupRemove": "Elimina"
+	"settings.requests.cleanupRemove": "Elimina",
+	"settings.requests.plexAdd": "Afegeix els títols sol·licitats a les llistes de seguiment de Plex",
+	"settings.requests.plexAddHint": "Cadascú ho activa per a si mateix a El meu compte. Un títol afegit a mà no es treu mai."
 }

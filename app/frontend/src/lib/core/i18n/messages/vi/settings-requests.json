@@ -81,5 +81,7 @@
 	"settings.requests.cleanupNothing": "Không mục nào trong {total} mục có tệp của bạn có trên dịch vụ của bạn.",
 	"settings.requests.cleanupFailed": "Không kiểm tra được {n}; thử lại sau.",
 	"settings.requests.cleanupOn": "Trên {service} · {size}",
-	"settings.requests.cleanupRemove": "Xóa"
+	"settings.requests.cleanupRemove": "Xóa",
+	"settings.requests.plexAdd": "Thêm các tựa được yêu cầu vào danh sách xem Plex",
+	"settings.requests.plexAddHint": "Mỗi người tự bật cho mình trong Tài khoản của tôi. Tựa họ tự thêm sẽ không bao giờ bị gỡ."
 }

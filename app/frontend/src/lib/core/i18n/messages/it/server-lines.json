@@ -2492,5 +2492,6 @@
 	"server.library.a-library-file-was-saved-to": "Un file della Libreria è stato salvato su un dispositivo",
 	"server.library.library-folder-of-files-are-gone-2": "Cartella della Libreria {label}: {gone} file su {known} sono spariti tutti insieme; un disco o una condivisione non è montato? Nessun file è stato segnato come mancante",
 	"server.health.only-the-owner-may-change-the-2": "solo il proprietario può cambiare il livello del log",
-	"server.library.emptied-from-in-the-holding-folder-2": "{k} svuotati da {day} nella cartella di attesa di {folder}"
+	"server.library.emptied-from-in-the-holding-folder-2": "{k} svuotati da {day} nella cartella di attesa di {folder}",
+	"server.requests.the-owner-has-not-turned-on-2": "il proprietario non ha attivato l'aggiunta alle watchlist di Plex nelle Regole delle richieste"
 }

@@ -234,7 +234,7 @@
 		}
 	}
 
-	// People who are not the owner or an admin get the extras (Alerts and what they follow, devices, plugin links) folded under Advanced, so the page stays plain (#694). The fold remembers each person's choice.
+	// People who are not the owner or an admin get the extras (Alerts and what they follow, devices, plugin links) folded under Advanced, so the page stays plain. The fold remembers each person's choice.
 	const plain = $derived(session.s.role !== 'owner' && session.s.role !== 'admin');
 
 	let pref = $state<AutoplayPref>(autoplayPref());

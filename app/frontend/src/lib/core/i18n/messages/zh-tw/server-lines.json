@@ -2492,5 +2492,6 @@
 	"server.library.a-library-file-was-saved-to": "媒體庫檔案已儲存到裝置",
 	"server.library.library-folder-of-files-are-gone-2": "媒體庫資料夾 {label}：{known} 個檔案中有 {gone} 個同時消失了；是不是有驅動器或共享目錄沒有掛載？沒有檔案被標記為缺少",
 	"server.health.only-the-owner-may-change-the-2": "只有擁有者可以變更日誌級別",
-	"server.library.emptied-from-in-the-holding-folder-2": "已從 {folder} 的暫存資料夾中的 {day} 清空 {k}"
+	"server.library.emptied-from-in-the-holding-folder-2": "已從 {folder} 的暫存資料夾中的 {day} 清空 {k}",
+	"server.requests.the-owner-has-not-turned-on-2": "擁有者沒有在請求規則中開啟加入 Plex 想看清單"
 }

@@ -431,5 +431,7 @@
 	"accounts.language.stale": "Pachetul {language} este pentru o versiune mai veche de HolyArrs, așa că HolyArrs apare în engleză. Cel nou nu a apărut încă.",
 	"accounts.language.failed": "Limba ta nu a putut fi descărcată, așa că HolyArrs apare în engleză. Va încerca din nou automat.",
 	"accounts.language.retry": "Încearcă din nou",
-	"accounts.language.dismiss": "Închide"
+	"accounts.language.dismiss": "Închide",
+	"accounts.account.watchAdd": "Adaugă ce cer în lista mea de urmărit Plex",
+	"accounts.account.watchAddHint": "Se scoate din nou dacă cererea e respinsă sau retrasă."
 }

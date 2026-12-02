@@ -81,5 +81,7 @@
 	"settings.requests.cleanupNothing": "Neviens no taviem {total} nosaukumiem ar failiem nav tavos pakalpojumos.",
 	"settings.requests.cleanupFailed": "Neizdevās pārbaudīt: {n}; mēģini vēlāk.",
 	"settings.requests.cleanupOn": "{service} · {size}",
-	"settings.requests.cleanupRemove": "Noņemt"
+	"settings.requests.cleanupRemove": "Noņemt",
+	"settings.requests.plexAdd": "Pievienot pieprasītos nosaukumus Plex vēlmju sarakstiem",
+	"settings.requests.plexAddHint": "Katrs to ieslēdz sev sadaļā Mans konts. Paša pievienots nosaukums nekad netiek noņemts."
 }

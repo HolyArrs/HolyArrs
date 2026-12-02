@@ -81,5 +81,7 @@
 	"settings.requests.cleanupNothing": "फ़ाइलों वाले आपके {total} शीर्षकों में से कोई भी आपकी सेवाओं पर नहीं है।",
 	"settings.requests.cleanupFailed": "{n} जाँचे नहीं जा सके; बाद में फिर कोशिश करें।",
 	"settings.requests.cleanupOn": "{service} पर · {size}",
-	"settings.requests.cleanupRemove": "हटाएँ"
+	"settings.requests.cleanupRemove": "हटाएँ",
+	"settings.requests.plexAdd": "रिक्वेस्ट किए गए टाइटल Plex वॉचलिस्ट में जोड़ें",
+	"settings.requests.plexAddHint": "हर व्यक्ति इसे मेरा अकाउंट में अपने लिए चालू करता है। खुद जोड़ा गया टाइटल कभी नहीं हटाया जाता।"
 }

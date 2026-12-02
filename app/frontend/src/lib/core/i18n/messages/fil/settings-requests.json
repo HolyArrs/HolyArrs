@@ -81,5 +81,7 @@
 	"settings.requests.cleanupNothing": "Wala sa {total} title mong may file ang nasa mga service mo.",
 	"settings.requests.cleanupFailed": "Hindi nasuri ang {n}; subukan ulit mamaya.",
 	"settings.requests.cleanupOn": "Nasa {service} · {size}",
-	"settings.requests.cleanupRemove": "Tanggalin"
+	"settings.requests.cleanupRemove": "Tanggalin",
+	"settings.requests.plexAdd": "Idagdag ang mga ni-request na title sa mga Plex watchlist",
+	"settings.requests.plexAddHint": "Bawat tao ang mag-o-on nito para sa sarili sa Ang account ko. Hindi kailanman tinatanggal ang title na sila mismo ang nagdagdag."
 }

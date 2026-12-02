@@ -431,5 +431,7 @@
 	"accounts.language.stale": "Pek {language} adalah untuk versi HolyArrs yang lebih lama, jadi HolyArrs dipaparkan dalam bahasa Inggeris. Pek baharu belum dikeluarkan.",
 	"accounts.language.failed": "Bahasa anda tidak dapat dimuat turun, jadi HolyArrs dipaparkan dalam bahasa Inggeris. Ia akan cuba lagi secara automatik.",
 	"accounts.language.retry": "Cuba lagi",
-	"accounts.language.dismiss": "Tutup"
+	"accounts.language.dismiss": "Tutup",
+	"accounts.account.watchAdd": "Tambah apa yang saya minta ke senarai tontonan Plex saya",
+	"accounts.account.watchAddHint": "Dibuang semula jika permintaan ditolak atau ditarik balik."
 }

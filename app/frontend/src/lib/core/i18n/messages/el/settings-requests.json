@@ -81,5 +81,7 @@
 	"settings.requests.cleanupNothing": "Κανένας από τους {total} τίτλους σου με αρχεία δεν είναι στις υπηρεσίες σου.",
 	"settings.requests.cleanupFailed": "Δεν ελέγχθηκαν {n}· δοκίμασε αργότερα.",
 	"settings.requests.cleanupOn": "Στο {service} · {size}",
-	"settings.requests.cleanupRemove": "Αφαίρεση"
+	"settings.requests.cleanupRemove": "Αφαίρεση",
+	"settings.requests.plexAdd": "Προσθήκη ζητούμενων τίτλων στις λίστες παρακολούθησης Plex",
+	"settings.requests.plexAddHint": "Ο καθένας το ενεργοποιεί για τον εαυτό του στο Ο λογαριασμός μου. Ένας τίτλος που πρόσθεσε μόνος του δεν αφαιρείται ποτέ."
 }

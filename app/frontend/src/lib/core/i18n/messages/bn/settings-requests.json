@@ -81,5 +81,7 @@
 	"settings.requests.cleanupNothing": "ফাইলসহ আপনার {total}টি শিরোনামের কোনোটিই আপনার সেবায় নেই।",
 	"settings.requests.cleanupFailed": "{n}টি দেখা যায়নি; পরে আবার চেষ্টা করুন।",
 	"settings.requests.cleanupOn": "{service}-এ · {size}",
-	"settings.requests.cleanupRemove": "সরান"
+	"settings.requests.cleanupRemove": "সরান",
+	"settings.requests.plexAdd": "রিকোয়েস্ট করা টাইটেল Plex ওয়াচলিস্টে যোগ করুন",
+	"settings.requests.plexAddHint": "প্রত্যেকে আমার অ্যাকাউন্টে নিজের জন্য এটি চালু করেন। নিজে হাতে যোগ করা টাইটেল কখনো সরানো হয় না।"
 }

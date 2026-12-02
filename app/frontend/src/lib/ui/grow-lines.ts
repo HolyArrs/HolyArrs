@@ -71,7 +71,7 @@ export function growFacts(f: FactsIn): Fact[] {
 	return out;
 }
 
-// One mood, then up to two genres, so a genre always shows when there is one (#847). No genres: up to two moods. Plain genres get no moods.
+// One mood, then up to two genres, so a genre always shows when there is one. No genres: up to two moods. Plain genres get no moods.
 export function fitTags(moods: readonly string[] | undefined, genres: readonly string[] | undefined, max = 3): string[] {
 	const g = genres ?? [];
 	const plain = g.some((x) => PLAIN.has(x));

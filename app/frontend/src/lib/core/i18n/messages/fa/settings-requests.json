@@ -81,5 +81,7 @@
 	"settings.requests.cleanupNothing": "هیچ‌کدام از {total} عنوان دارای فایل تو در سرویس‌هایت نیست.",
 	"settings.requests.cleanupFailed": "{n} بررسی نشد؛ بعداً دوباره امتحان کن.",
 	"settings.requests.cleanupOn": "در {service} · {size}",
-	"settings.requests.cleanupRemove": "حذف"
+	"settings.requests.cleanupRemove": "حذف",
+	"settings.requests.plexAdd": "عنوان‌های درخواست‌شده را به فهرست‌های تماشای Plex اضافه کن",
+	"settings.requests.plexAddHint": "هر کس آن را برای خودش در حساب من روشن می‌کند. عنوانی که خودش دستی اضافه کرده هرگز برداشته نمی‌شود."
 }

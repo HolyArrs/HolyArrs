@@ -81,5 +81,7 @@
 	"settings.requests.cleanupNothing": "Нито едно от твоите {total} заглавия с файлове не е в твоите услуги.",
 	"settings.requests.cleanupFailed": "{n} не можаха да се проверят; опитай по-късно.",
 	"settings.requests.cleanupOn": "В {service} · {size}",
-	"settings.requests.cleanupRemove": "Премахни"
+	"settings.requests.cleanupRemove": "Премахни",
+	"settings.requests.plexAdd": "Добавяй заявените заглавия в списъците за гледане в Plex",
+	"settings.requests.plexAddHint": "Всеки го включва за себе си в „Моят акаунт“. Заглавие, добавено ръчно, никога не се премахва."
 }

@@ -431,5 +431,7 @@
 	"accounts.language.stale": "{language} 팩은 이전 버전의 HolyArrs용이라 HolyArrs가 영어로 표시됩니다. 새 팩은 아직 나오지 않았습니다.",
 	"accounts.language.failed": "언어를 다운로드하지 못해 HolyArrs가 영어로 표시됩니다. 자동으로 다시 시도합니다.",
 	"accounts.language.retry": "다시 시도",
-	"accounts.language.dismiss": "닫기"
+	"accounts.language.dismiss": "닫기",
+	"accounts.account.watchAdd": "내가 요청한 항목을 내 Plex 워치리스트에 추가",
+	"accounts.account.watchAddHint": "요청이 거절되거나 취소되면 다시 빠집니다."
 }

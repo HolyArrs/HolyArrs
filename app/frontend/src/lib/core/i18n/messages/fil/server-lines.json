@@ -2492,5 +2492,6 @@
 	"server.library.a-library-file-was-saved-to": "May Library file na na-save sa isang device",
 	"server.library.library-folder-of-files-are-gone-2": "Library folder {label}: {gone} sa {known} file ang sabay-sabay na nawala; hindi ba naka-mount ang drive o share? Walang file na namarkahang nawawala",
 	"server.health.only-the-owner-may-change-the-2": "ang may-ari lang ang puwedeng magpalit ng antas ng log",
-	"server.library.emptied-from-in-the-holding-folder-2": "Inalis ang {k} mula sa {day} sa holding folder ng {folder}"
+	"server.library.emptied-from-in-the-holding-folder-2": "Inalis ang {k} mula sa {day} sa holding folder ng {folder}",
+	"server.requests.the-owner-has-not-turned-on-2": "hindi in-on ng owner ang pagdagdag sa mga Plex watchlist sa Mga panuntunan sa request"
 }

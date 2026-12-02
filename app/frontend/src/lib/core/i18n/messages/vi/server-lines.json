@@ -2492,5 +2492,6 @@
 	"server.library.a-library-file-was-saved-to": "Một tệp thư viện đã được lưu vào thiết bị",
 	"server.library.library-folder-of-files-are-gone-2": "Thư mục thư viện {label}: {gone} trên {known} tệp biến mất cùng lúc; có ổ đĩa hay thư mục chia sẻ nào chưa được gắn không? Không có tệp nào bị đánh dấu thiếu",
 	"server.health.only-the-owner-may-change-the-2": "chỉ chủ sở hữu mới được đổi mức nhật ký",
-	"server.library.emptied-from-in-the-holding-folder-2": "Đã dọn {k} khỏi {day} trong thư mục lưu giữ của {folder}"
+	"server.library.emptied-from-in-the-holding-folder-2": "Đã dọn {k} khỏi {day} trong thư mục lưu giữ của {folder}",
+	"server.requests.the-owner-has-not-turned-on-2": "chủ sở hữu chưa bật thêm vào danh sách xem Plex trong Quy tắc yêu cầu"
 }

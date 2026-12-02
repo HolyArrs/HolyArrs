@@ -81,5 +81,7 @@
 	"settings.requests.cleanupNothing": "Žádný z tvých {total} titulů se soubory není na tvých službách.",
 	"settings.requests.cleanupFailed": "Nepodařilo se zkontrolovat: {n}; zkus to později.",
 	"settings.requests.cleanupOn": "Na {service} · {size}",
-	"settings.requests.cleanupRemove": "Odstranit"
+	"settings.requests.cleanupRemove": "Odstranit",
+	"settings.requests.plexAdd": "Přidávat požadované tituly do seznamů Plex",
+	"settings.requests.plexAddHint": "Každý si to zapne sám v Můj účet. Titul přidaný ručně se nikdy neodebere."
 }

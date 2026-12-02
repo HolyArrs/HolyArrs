@@ -2492,5 +2492,6 @@
 	"server.library.a-library-file-was-saved-to": "บันทึกไฟล์ไลบรารีลงในอุปกรณ์แล้ว",
 	"server.library.library-folder-of-files-are-gone-2": "โฟลเดอร์ไลบรารี {label}: ไฟล์หายไป {gone} จาก {known} ไฟล์พร้อมกัน ไดรฟ์หรือแชร์ไม่ได้เมานต์หรือเปล่า ไม่มีไฟล์ถูกทำเครื่องหมายว่าหาย",
 	"server.health.only-the-owner-may-change-the-2": "เฉพาะเจ้าของเท่านั้นที่เปลี่ยนระดับบันทึกได้",
-	"server.library.emptied-from-in-the-holding-folder-2": "ล้าง {k} จาก {day} ในโฟลเดอร์พักไว้ของ {folder} แล้ว"
+	"server.library.emptied-from-in-the-holding-folder-2": "ล้าง {k} จาก {day} ในโฟลเดอร์พักไว้ของ {folder} แล้ว",
+	"server.requests.the-owner-has-not-turned-on-2": "เจ้าของยังไม่ได้เปิดการเพิ่มลงในรายการที่ต้องการดูของ Plex ในกฎการขอ"
 }

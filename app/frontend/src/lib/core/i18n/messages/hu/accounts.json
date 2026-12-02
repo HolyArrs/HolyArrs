@@ -431,5 +431,7 @@
 	"accounts.language.stale": "A(z) {language} csomag a HolyArrs egy régebbi verziójához készült, ezért a HolyArrs angolul jelenik meg. Az újat még nem adták ki.",
 	"accounts.language.failed": "A nyelvedet nem sikerült letölteni, ezért a HolyArrs angolul jelenik meg. Automatikusan újra megpróbálja.",
 	"accounts.language.retry": "Újra",
-	"accounts.language.dismiss": "Bezárás"
+	"accounts.language.dismiss": "Bezárás",
+	"accounts.account.watchAdd": "Amit kérek, kerüljön a Plex-figyelőlistámra",
+	"accounts.account.watchAddHint": "Újra lekerül, ha a kérést elutasítják vagy visszavonják."
 }

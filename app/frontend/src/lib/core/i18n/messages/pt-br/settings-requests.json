@@ -81,5 +81,7 @@
 	"settings.requests.cleanupNothing": "Nenhum dos seus {total} títulos com arquivos está nos seus serviços.",
 	"settings.requests.cleanupFailed": "Não foi possível verificar {n}; tente mais tarde.",
 	"settings.requests.cleanupOn": "No {service} · {size}",
-	"settings.requests.cleanupRemove": "Remover"
+	"settings.requests.cleanupRemove": "Remover",
+	"settings.requests.plexAdd": "Adicionar títulos pedidos às watchlists do Plex",
+	"settings.requests.plexAddHint": "Cada pessoa ativa para si em Minha conta. Um título que ela adicionou à mão nunca é removido."
 }

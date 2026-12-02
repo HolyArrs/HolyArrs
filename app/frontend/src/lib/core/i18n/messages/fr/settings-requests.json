@@ -81,5 +81,7 @@
 	"settings.requests.cleanupNothing": "Aucun de vos {total} titres avec fichiers n'est sur vos services.",
 	"settings.requests.cleanupFailed": "{n} n'ont pas pu être vérifiés ; réessayez plus tard.",
 	"settings.requests.cleanupOn": "Sur {service} · {size}",
-	"settings.requests.cleanupRemove": "Supprimer"
+	"settings.requests.cleanupRemove": "Supprimer",
+	"settings.requests.plexAdd": "Ajouter les titres demandés aux listes à voir Plex",
+	"settings.requests.plexAddHint": "Chacun l'active pour lui-même dans Mon compte. Un titre ajouté à la main n'est jamais retiré."
 }

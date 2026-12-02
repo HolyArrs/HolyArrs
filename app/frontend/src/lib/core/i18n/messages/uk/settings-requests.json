@@ -81,5 +81,7 @@
 	"settings.requests.cleanupNothing": "Жодна з ваших {total} назв із файлами не є у ваших сервісах.",
 	"settings.requests.cleanupFailed": "Не вдалося перевірити: {n}; спробуйте пізніше.",
 	"settings.requests.cleanupOn": "У {service} · {size}",
-	"settings.requests.cleanupRemove": "Видалити"
+	"settings.requests.cleanupRemove": "Видалити",
+	"settings.requests.plexAdd": "Додавати запитані тайтли до списків перегляду Plex",
+	"settings.requests.plexAddHint": "Кожен вмикає це для себе в розділі «Мій обліковий запис». Тайтл, доданий вручну, ніколи не прибирається."
 }

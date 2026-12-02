@@ -81,5 +81,7 @@
 	"settings.requests.cleanupNothing": "ไม่มีเรื่องใดใน {total} เรื่องที่มีไฟล์อยู่ในบริการของคุณ",
 	"settings.requests.cleanupFailed": "ตรวจไม่ได้ {n} เรื่อง ลองใหม่ภายหลัง",
 	"settings.requests.cleanupOn": "บน {service} · {size}",
-	"settings.requests.cleanupRemove": "ลบ"
+	"settings.requests.cleanupRemove": "ลบ",
+	"settings.requests.plexAdd": "เพิ่มเรื่องที่ถูกขอลงในรายการที่ต้องการดูของ Plex",
+	"settings.requests.plexAddHint": "แต่ละคนเปิดเองได้ในบัญชีของฉัน เรื่องที่เพิ่มเองจะไม่ถูกนำออก"
 }

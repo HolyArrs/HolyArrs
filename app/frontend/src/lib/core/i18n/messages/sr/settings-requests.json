@@ -81,5 +81,7 @@
 	"settings.requests.cleanupNothing": "Ниједан од твојих {total} наслова са фајловима није на твојим сервисима.",
 	"settings.requests.cleanupFailed": "Није могло да се провери: {n}; покушај касније.",
 	"settings.requests.cleanupOn": "На {service} · {size}",
-	"settings.requests.cleanupRemove": "Уклони"
+	"settings.requests.cleanupRemove": "Уклони",
+	"settings.requests.plexAdd": "Додај захтеване наслове на Plex листе за гледање",
+	"settings.requests.plexAddHint": "Свако то укључује за себе у Мој налог. Наслов који је неко сам додао никад се не уклања."
 }

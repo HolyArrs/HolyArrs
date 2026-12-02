@@ -2492,5 +2492,6 @@
 	"server.library.a-library-file-was-saved-to": "קובץ מהספרייה נשמר במכשיר",
 	"server.library.library-folder-of-files-are-gone-2": "תיקיית הספרייה {label}: {gone} מתוך {known} קבצים נעלמו בבת אחת; האם כונן או שיתוף לא מחובר? אף קובץ לא סומן כחסר",
 	"server.health.only-the-owner-may-change-the-2": "רק הבעלים יכול לשנות את רמת היומן",
-	"server.library.emptied-from-in-the-holding-folder-2": "{k} רוקנו מ־{day} בתיקיית ההמתנה של {folder}"
+	"server.library.emptied-from-in-the-holding-folder-2": "{k} רוקנו מ־{day} בתיקיית ההמתנה של {folder}",
+	"server.requests.the-owner-has-not-turned-on-2": "הבעלים לא הפעיל הוספה לרשימות צפייה של Plex בכללי בקשות"
 }

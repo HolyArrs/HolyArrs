@@ -33,7 +33,7 @@ describe('fitTags', () => {
 	it('keeps one mood, then up to two genres', () => {
 		expect(fitTags(['Suspenseful', 'Dark'], ['Thriller'])).toEqual(['Suspenseful', 'Thriller']);
 		expect(fitTags(['Scary'], ['Horror', 'Mystery'])).toEqual(['Scary', 'Horror', 'Mystery']);
-		// #847: The Simpsons showed "Witty · Feel-good" and no genre.
+		// The Simpsons showed "Witty · Feel-good" and no genre.
 		expect(fitTags(['Witty', 'Feel-good'], ['Animation', 'Comedy'])).toEqual(['Witty', 'Animation', 'Comedy']);
 		expect(fitTags(['Witty', 'Dark'], [])).toEqual(['Witty', 'Dark']);
 		expect(fitTags([], ['Drama', 'Comedy', 'Crime', 'War'])).toEqual(['Drama', 'Comedy']);

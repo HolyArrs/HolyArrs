@@ -81,5 +81,7 @@
 	"settings.requests.cleanupNothing": "Keiner deiner {total} Titel mit Dateien läuft bei deinen Diensten.",
 	"settings.requests.cleanupFailed": "{n} konnten nicht geprüft werden; versuche es später erneut.",
 	"settings.requests.cleanupOn": "Bei {service} · {size}",
-	"settings.requests.cleanupRemove": "Entfernen"
+	"settings.requests.cleanupRemove": "Entfernen",
+	"settings.requests.plexAdd": "Angefragte Titel zu Plex-Merklisten hinzufügen",
+	"settings.requests.plexAddHint": "Jede Person schaltet es unter Mein Konto für sich selbst ein. Ein selbst hinzugefügter Titel wird nie entfernt."
 }

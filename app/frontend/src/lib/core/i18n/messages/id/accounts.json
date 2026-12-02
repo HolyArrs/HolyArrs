@@ -431,5 +431,7 @@
 	"accounts.language.stale": "Paket {language} untuk versi HolyArrs yang lebih lama, jadi HolyArrs tampil dalam bahasa Inggris. Paket barunya belum dirilis.",
 	"accounts.language.failed": "Bahasa Anda tidak bisa diunduh, jadi HolyArrs tampil dalam bahasa Inggris. Akan dicoba lagi secara otomatis.",
 	"accounts.language.retry": "Coba lagi",
-	"accounts.language.dismiss": "Tutup"
+	"accounts.language.dismiss": "Tutup",
+	"accounts.account.watchAdd": "Tambahkan yang saya minta ke watchlist Plex saya",
+	"accounts.account.watchAddHint": "Dihapus lagi jika permintaan ditolak atau ditarik."
 }

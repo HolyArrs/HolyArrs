@@ -2492,5 +2492,6 @@
 	"server.library.a-library-file-was-saved-to": "Meediakogu fail salvestati seadmesse",
 	"server.library.library-folder-of-files-are-gone-2": "Meediakogu kaust {label}: {gone} / {known} faili on korraga kadunud; kas ketas või jagatud kaust on ühendamata? Ühtegi faili ei märgitud puuduvaks",
 	"server.health.only-the-owner-may-change-the-2": "ainult omanik saab logi taset muuta",
-	"server.library.emptied-from-in-the-holding-folder-2": "{k} tühjendati kaustast {day} kausta {folder} ooteruumis"
+	"server.library.emptied-from-in-the-holding-folder-2": "{k} tühjendati kaustast {day} kausta {folder} ooteruumis",
+	"server.requests.the-owner-has-not-turned-on-2": "omanik pole taotluste reeglites Plexi vaatamisnimekirjadesse lisamist sisse lülitanud"
 }

@@ -81,5 +81,7 @@
 	"settings.requests.cleanupNothing": "ファイルのある {total} 件の作品はどれも配信サービスにありません。",
 	"settings.requests.cleanupFailed": "{n} 件を確認できませんでした。後でもう一度お試しください。",
 	"settings.requests.cleanupOn": "{service} · {size}",
-	"settings.requests.cleanupRemove": "削除"
+	"settings.requests.cleanupRemove": "削除",
+	"settings.requests.plexAdd": "リクエストされたタイトルを Plex ウォッチリストに追加",
+	"settings.requests.plexAddHint": "各自がマイアカウントで自分用にオンにします。自分で追加したタイトルが外されることはありません。"
 }

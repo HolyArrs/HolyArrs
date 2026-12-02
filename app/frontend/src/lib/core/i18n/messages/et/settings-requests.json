@@ -81,5 +81,7 @@
 	"settings.requests.cleanupNothing": "Ükski sinu {total} failidega pealkirjast pole sinu teenustes.",
 	"settings.requests.cleanupFailed": "{n} ei õnnestunud kontrollida; proovi hiljem uuesti.",
 	"settings.requests.cleanupOn": "Teenuses {service} · {size}",
-	"settings.requests.cleanupRemove": "Eemalda"
+	"settings.requests.cleanupRemove": "Eemalda",
+	"settings.requests.plexAdd": "Lisa taotletud pealkirjad Plexi vaatamisnimekirjadesse",
+	"settings.requests.plexAddHint": "Igaüks lülitab selle enda jaoks sisse lehel Minu konto. Käsitsi lisatud pealkirja ei eemaldata kunagi."
 }
