@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "eieren kan ikke slettes",
 	"server.accounts.you-cannot-delete-yourself": "du kan ikke slette deg selv",
 	"server.requests.give-every-quality-you-added-a": "gi hver kvalitet du har lagt til, et navn",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "filmer og serier kan ha høyst 8 kvaliteter hver",
 	"server.requests.leave-at-least-one-quality-this": "la minst én kvalitet denne personen kan velge, stå for filmer og én for serier",
 	"server.discover.added-d-ago": "Lagt til for {n} d siden",
@@ -2491,5 +2492,6 @@
 	"server.library.a-library-file-was-saved-to": "En bibliotekfil ble lagret på en enhet",
 	"server.library.library-folder-of-files-are-gone-2": "Bibliotekmappen {label}: {gone} av {known} filer er borte på en gang. Er en stasjon eller deling ikke montert? Ingen fil ble markert som manglende",
 	"server.health.only-the-owner-may-change-the-2": "bare eieren kan endre loggnivået",
-	"server.library.emptied-from-in-the-holding-folder-2": "Tømte {k} fra {day} i oppbevaringsmappen til {folder}"
+	"server.library.emptied-from-in-the-holding-folder-2": "Tømte {k} fra {day} i oppbevaringsmappen til {folder}",
+	"server.requests.the-owner-has-not-turned-on-2": "eieren har ikke slått på å legge til i Plex-ønskelister i Forespørselsregler"
 }

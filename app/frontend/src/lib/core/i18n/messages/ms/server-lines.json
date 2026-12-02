@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "pemilik tidak boleh dipadam",
 	"server.accounts.you-cannot-delete-yourself": "anda tidak boleh memadam diri sendiri",
 	"server.requests.give-every-quality-you-added-a": "berikan nama kepada setiap kualiti yang anda tambah",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "filem dan rancangan masing-masing boleh mempunyai paling banyak 8 kualiti",
 	"server.requests.leave-at-least-one-quality-this": "tinggalkan sekurang-kurangnya satu kualiti yang boleh dipilih oleh orang ini untuk filem dan satu untuk rancangan",
 	"server.discover.added-d-ago": "Ditambah {n} hari lalu",
@@ -2491,5 +2492,6 @@
 	"server.library.a-library-file-was-saved-to": "Fail pustaka telah disimpan ke peranti",
 	"server.library.library-folder-of-files-are-gone-2": "Folder pustaka {label}: {gone} daripada {known} fail hilang serta-merta; adakah pemacu atau kongsi tidak dipasang? Tiada fail ditandakan hilang",
 	"server.health.only-the-owner-may-change-the-2": "hanya pemilik boleh menukar tahap log",
-	"server.library.emptied-from-in-the-holding-folder-2": "{k} dikosongkan daripada {day} dalam folder penahan {folder}"
+	"server.library.emptied-from-in-the-holding-folder-2": "{k} dikosongkan daripada {day} dalam folder penahan {folder}",
+	"server.requests.the-owner-has-not-turned-on-2": "pemilik belum menghidupkan penambahan ke senarai tontonan Plex dalam Peraturan permintaan"
 }

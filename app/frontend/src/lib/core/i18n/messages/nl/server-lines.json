@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "de eigenaar kan niet worden verwijderd",
 	"server.accounts.you-cannot-delete-yourself": "je kunt jezelf niet verwijderen",
 	"server.requests.give-every-quality-you-added-a": "geef elke toegevoegde kwaliteit een naam",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "films en series kunnen elk hoogstens 8 kwaliteiten hebben",
 	"server.requests.leave-at-least-one-quality-this": "laat minstens één kwaliteit die deze persoon kan kiezen voor films en één voor series",
 	"server.discover.added-d-ago": "{n} d geleden toegevoegd",
@@ -2491,5 +2492,6 @@
 	"server.library.a-library-file-was-saved-to": "Een bibliotheekbestand is op een apparaat opgeslagen",
 	"server.library.library-folder-of-files-are-gone-2": "Bibliotheekmap {label}: {gone} van {known} bestanden zijn ineens weg; is een schijf of share niet gemount? Er is geen bestand als ontbrekend gemarkeerd",
 	"server.health.only-the-owner-may-change-the-2": "alleen de eigenaar mag het logniveau wijzigen",
-	"server.library.emptied-from-in-the-holding-folder-2": "{k} geleegd uit {day} in de map voor vastgehouden bestanden van {folder}"
+	"server.library.emptied-from-in-the-holding-folder-2": "{k} geleegd uit {day} in de map voor vastgehouden bestanden van {folder}",
+	"server.requests.the-owner-has-not-turned-on-2": "de eigenaar heeft toevoegen aan Plex-watchlists niet aangezet in Aanvraagregels"
 }

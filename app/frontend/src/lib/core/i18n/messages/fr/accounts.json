@@ -431,5 +431,7 @@
 	"accounts.language.stale": "Le pack {language} est prévu pour une version plus ancienne de HolyArrs, HolyArrs s'affiche donc en anglais. Le nouveau n'est pas encore sorti.",
 	"accounts.language.failed": "Votre langue n'a pas pu être téléchargée, HolyArrs s'affiche donc en anglais. Il réessaiera automatiquement.",
 	"accounts.language.retry": "Réessayer",
-	"accounts.language.dismiss": "Fermer"
+	"accounts.language.dismiss": "Fermer",
+	"accounts.account.watchAdd": "Ajouter ce que je demande à ma liste à voir Plex",
+	"accounts.account.watchAddHint": "Retiré à nouveau si la demande est refusée ou annulée."
 }

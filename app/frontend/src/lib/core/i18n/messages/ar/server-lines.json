@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "لا يمكن حذف المالك",
 	"server.accounts.you-cannot-delete-yourself": "لا يمكنك حذف نفسك",
 	"server.requests.give-every-quality-you-added-a": "أعطِ كل جودة أضفتها اسمًا",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "يمكن أن يكون للأفلام وللمسلسلات 8 جودات على الأكثر لكل منهما",
 	"server.requests.leave-at-least-one-quality-this": "اترك جودة واحدة على الأقل يمكن لهذا الشخص اختيارها للأفلام وواحدة للمسلسلات",
 	"server.discover.added-d-ago": "أُضيف قبل {n} يوم",
@@ -2491,5 +2492,6 @@
 	"server.library.a-library-file-was-saved-to": "تم حفظ ملف من المكتبة على جهاز",
 	"server.library.library-folder-of-files-are-gone-2": "مجلد المكتبة {label}: اختفى {gone} من {known} ملفات دفعة واحدة؛ هل قرص أو مشاركة غير مركّبة؟ لم يُعلَّم أي ملف بأنه ناقص",
 	"server.health.only-the-owner-may-change-the-2": "المالك وحده يمكنه تغيير مستوى السجل",
-	"server.library.emptied-from-in-the-holding-folder-2": "أُفرغ {k} من {day} في مجلد الاحتفاظ لـ {folder}"
+	"server.library.emptied-from-in-the-holding-folder-2": "أُفرغ {k} من {day} في مجلد الاحتفاظ لـ {folder}",
+	"server.requests.the-owner-has-not-turned-on-2": "لم يفعّل المالك الإضافة إلى قوائم مشاهدة Plex في قواعد الطلبات"
 }
