@@ -13,6 +13,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/alerts"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/downloads"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediaservers"
 
@@ -163,13 +164,7 @@ func trim(s string) string { return strings.TrimSpace(s) }
 
 func cleanURL(s string) string { return strings.TrimRight(trim(s), "/") }
 
-func hostOf(raw string) string {
-	u, err := url.Parse(trim(raw))
-	if err != nil {
-		return ""
-	}
-	return strings.ToLower(u.Scheme + "://" + u.Host)
-}
+func hostOf(raw string) string { return outbound.Origin(trim(raw)) }
 
 // secretIs says whether the vault secret at ref holds plain.
 func (r *run) secretIs(ref *int64, plain string) bool {

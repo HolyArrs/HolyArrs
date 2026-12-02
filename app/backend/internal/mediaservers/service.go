@@ -96,7 +96,7 @@ func orKeep(p *bool, keep bool) bool {
 
 func checkURL(raw string) error {
 	u, err := url.Parse(strings.TrimSpace(raw))
-	if err != nil || u.Host == "" || u.User != nil || (u.Scheme != "http" && u.Scheme != "https") {
+	if err != nil || u.Host == "" || u.User != nil || (u.Scheme != "http" && u.Scheme != "https") || !outbound.ASCIIHost(u.Host) {
 		return ErrURL
 	}
 	return nil
@@ -260,13 +260,7 @@ func forgetPeopleCheck(ctx context.Context, s *database.Store, kind string) {
 	}
 }
 
-func originOf(raw string) string {
-	u, err := url.Parse(raw)
-	if err != nil {
-		return ""
-	}
-	return strings.ToLower(u.Scheme + "://" + u.Host)
-}
+func originOf(raw string) string { return outbound.Origin(raw) }
 
 // Linker tells media servers about changed movie, show and music folders.
 type Linker struct {

@@ -4,12 +4,12 @@ import (
 	"context"
 	"database/sql"
 	"errors"
-	"net/url"
 	"slices"
 	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/secrets"
 )
 
@@ -336,13 +336,7 @@ func Remove(ctx context.Context, s *database.Store, id int64) error {
 
 // originOf is a link's scheme, host and port, lower case: a secret
 // stays only while all three stay (no move to plain http).
-func originOf(raw string) string {
-	u, err := url.Parse(strings.TrimSpace(raw))
-	if err != nil {
-		return ""
-	}
-	return strings.ToLower(u.Scheme + "://" + u.Host)
-}
+func originOf(raw string) string { return outbound.Origin(strings.TrimSpace(raw)) }
 
 // IsInputError says err is a refusal of what was sent.
 func IsInputError(err error) bool {
