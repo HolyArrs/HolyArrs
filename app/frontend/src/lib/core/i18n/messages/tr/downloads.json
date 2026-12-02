@@ -1036,6 +1036,7 @@
 	"downloads.pr.traits.ddp_audio": "Dolby Digital Plus ses",
 	"downloads.pr.traits.deluxe": "Deluxe baskı",
 	"downloads.pr.traits.disc_image": "Bütün bir disk imajı",
+	"downloads.pr.traits.packed": "Bir arşive paketlenmiş (RAR, ZIP, 7z)",
 	"downloads.pr.traits.dts_audio": "DTS ses",
 	"downloads.pr.traits.dubbed_only": "Dublajlı, özgün ses olmadan",
 	"downloads.pr.traits.dv": "Dolby Vision",

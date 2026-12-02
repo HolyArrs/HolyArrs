@@ -1036,6 +1036,7 @@
 	"downloads.pr.traits.ddp_audio": "Dolby Digital Plus-geluid",
 	"downloads.pr.traits.deluxe": "Deluxe-editie",
 	"downloads.pr.traits.disc_image": "Een complete schijfkopie",
+	"downloads.pr.traits.packed": "Verpakt in een archief (RAR, ZIP, 7z)",
 	"downloads.pr.traits.dts_audio": "DTS-geluid",
 	"downloads.pr.traits.dubbed_only": "Nagesynchroniseerd, zonder het originele geluid",
 	"downloads.pr.traits.dv": "Dolby Vision",

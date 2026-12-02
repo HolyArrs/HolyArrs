@@ -987,6 +987,7 @@
 	"downloads.pr.traits.ddp_audio": "Dolby Digital Plus hljóð",
 	"downloads.pr.traits.deluxe": "Deluxe-útgáfa",
 	"downloads.pr.traits.disc_image": "Heil diskmynd",
+	"downloads.pr.traits.packed": "Pakkað í safnskrá (RAR, ZIP, 7z)",
 	"downloads.pr.traits.dts_audio": "DTS hljóð",
 	"downloads.pr.traits.dubbed_only": "Talsett, án upprunalega hljóðsins",
 	"downloads.pr.traits.dv": "Dolby Vision",

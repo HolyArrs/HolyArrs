@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "sahip silinemez",
 	"server.accounts.you-cannot-delete-yourself": "kendinizi silemezsiniz",
 	"server.requests.give-every-quality-you-added-a": "eklediğiniz her kaliteye bir ad verin",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "filmlerin ve dizilerin her birinde en fazla 8 kalite olabilir",
 	"server.requests.leave-at-least-one-quality-this": "bu kişinin filmler için seçebileceği en az bir kalite ve diziler için bir kalite bırak",
 	"server.discover.added-d-ago": "{n} gün önce eklendi",
@@ -2482,8 +2483,15 @@
 	"server.accounts.did-not-make-your-account-try": "{name} hesabını oluşturmadı; biraz sonra yeniden dene veya bağlantıyı gönderene sor",
 	"server.accounts.that-name-is-taken-on-pick": "bu ad {name} üzerinde alınmış; başka bir ad seç",
 	"server.accounts.the-media-server-this-invite-makes": "bu davetin hesap oluşturduğu medya sunucusu artık bağlı değil; bağlantıyı gönderene sor",
+	"server.downloads.could-not-move-the-replaced-download": "Değiştirilen indirme {name} içinde {cat} kategorisine taşınamadı: {error}; HolyArrs bir sonraki yükseltmede yeniden deneyecek",
+	"server.downloads.moved-to-after-its-file-was": "Dosyası değiştirildikten sonra {cat} kategorisine taşındı",
+	"server.music.words-are-for-movies-and-shows": "kelimeler filmler ve diziler içindir; albüm sanatçı ve albüme göre aranır",
+	"server.downloads.could-not-set-the-source-s": "Kaynağın paylaşım hedefi {name} içinde ayarlanamadı: {error}",
 	"server.accounts.pick-home-explore-popular-or-library": "ana sayfa, keşfet, popüler ya da kütüphane seçin",
 	"server.importer.the-downloaded-file-is-a-link": "indirilen dosya, var olmayan bir dosyaya bağlantı; işaret ettiği sürücünün HolyArrs içinde bağlı olduğunu kontrol edin, sonra yeniden içe aktarın",
 	"server.library.a-library-file-was-saved-to": "Bir kütüphane dosyası bir cihaza kaydedildi",
-	"server.library.library-folder-of-files-are-gone-2": "{label} Kütüphane klasörü: {known} dosyanın {gone} tanesi bir anda gitti; bir sürücü ya da paylaşım bağlanmamış olabilir mi? Hiçbir dosya eksik olarak işaretlenmedi"
+	"server.library.library-folder-of-files-are-gone-2": "{label} Kütüphane klasörü: {known} dosyanın {gone} tanesi bir anda gitti; bir sürücü ya da paylaşım bağlanmamış olabilir mi? Hiçbir dosya eksik olarak işaretlenmedi",
+	"server.health.only-the-owner-may-change-the-2": "günlük düzeyini yalnızca sahip değiştirebilir",
+	"server.library.emptied-from-in-the-holding-folder-2": "{k}, {folder} bekletme klasöründeki {day} içinden boşaltıldı",
+	"server.requests.the-owner-has-not-turned-on-2": "sahip İstek kurallarında Plex izleme listelerine eklemeyi açmamış"
 }

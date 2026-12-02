@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "オーナーは削除できません",
 	"server.accounts.you-cannot-delete-yourself": "自分自身は削除できません",
 	"server.requests.give-every-quality-you-added-a": "追加した品質すべてに名前を付けてください",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "映画とシリーズの品質はそれぞれ 8 つまでです",
 	"server.requests.leave-at-least-one-quality-this": "この人が選べる画質を映画と番組でそれぞれ少なくとも1つ残してください",
 	"server.discover.added-d-ago": "{n}日前に追加",
@@ -2482,8 +2483,15 @@
 	"server.accounts.did-not-make-your-account-try": "{name} でアカウントを作成できませんでした。少し待ってからもう一度試すか、リンクを送った人に確認してください",
 	"server.accounts.that-name-is-taken-on-pick": "その名前は {name} ですでに使われています。別の名前を選んでください",
 	"server.accounts.the-media-server-this-invite-makes": "この招待がアカウントを作成するメディアサーバーは接続されていません。リンクを送った人に確認してください",
+	"server.downloads.could-not-move-the-replaced-download": "置き換えられたダウンロードを {name} の {cat} に移動できませんでした: {error}。次のアップグレード時に HolyArrs が再試行します",
+	"server.downloads.moved-to-after-its-file-was": "ファイルが置き換えられたため {cat} に移動しました",
+	"server.music.words-are-for-movies-and-shows": "言葉は映画と番組用です。アルバムはアーティストとアルバムで検索します",
+	"server.downloads.could-not-set-the-source-s": "{name} にソースのシード目標を設定できませんでした: {error}",
 	"server.accounts.pick-home-explore-popular-or-library": "ホーム、探す、人気、ライブラリから選んでください",
 	"server.importer.the-downloaded-file-is-a-link": "ダウンロードしたファイルは存在しないファイルへのリンクです。リンク先のドライブが HolyArrs にマウントされているか確認してから、もう一度インポートしてください",
 	"server.library.a-library-file-was-saved-to": "ライブラリのファイルをデバイスに保存しました",
-	"server.library.library-folder-of-files-are-gone-2": "ライブラリフォルダー {label}: {known} 件のファイルのうち {gone} 件が一度になくなりました。ドライブや共有がマウントされていませんか?ファイルは不足としてマークされていません"
+	"server.library.library-folder-of-files-are-gone-2": "ライブラリフォルダー {label}: {known} 件のファイルのうち {gone} 件が一度になくなりました。ドライブや共有がマウントされていませんか?ファイルは不足としてマークされていません",
+	"server.health.only-the-owner-may-change-the-2": "ログレベルを変更できるのはオーナーだけです",
+	"server.library.emptied-from-in-the-holding-folder-2": "{folder} の保留フォルダー内の {day} から {k} を空にしました",
+	"server.requests.the-owner-has-not-turned-on-2": "リクエストのルールで、オーナーが Plex ウォッチリストへの追加をオンにしていません"
 }

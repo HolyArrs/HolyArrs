@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "собственикът не може да бъде изтрит",
 	"server.accounts.you-cannot-delete-yourself": "не можете да изтриете себе си",
 	"server.requests.give-every-quality-you-added-a": "дайте име на всяко добавено качество",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "филмите и сериалите могат да имат най-много по 8 качества",
 	"server.requests.leave-at-least-one-quality-this": "остави поне едно качество, което този човек може да избере за филми, и едно за сериали",
 	"server.discover.added-d-ago": "Добавено преди {n} д.",
@@ -2482,8 +2483,15 @@
 	"server.accounts.did-not-make-your-account-try": "{name} не създаде акаунта ти; опитай отново след малко или попитай този, който изпрати връзката",
 	"server.accounts.that-name-is-taken-on-pick": "това име е заето в {name}; избери друго",
 	"server.accounts.the-media-server-this-invite-makes": "медийният сървър, на който тази покана създава акаунт, вече не е свързан; попитай този, който изпрати връзката",
+	"server.downloads.could-not-move-the-replaced-download": "Заменената сваляне не можа да се премести в {cat} в {name}: {error}; HolyArrs ще опита отново при следващото надграждане",
+	"server.downloads.moved-to-after-its-file-was": "Преместено в {cat}, след като файлът му беше заменен",
+	"server.music.words-are-for-movies-and-shows": "думите са за филми и сериали; албум се търси по изпълнител и албум",
+	"server.downloads.could-not-set-the-source-s": "Целта за споделяне на източника не можа да се зададе в {name}: {error}",
 	"server.accounts.pick-home-explore-popular-or-library": "изберете начало, разглеждане, популярни или библиотека",
 	"server.importer.the-downloaded-file-is-a-link": "изтегленият файл е връзка към файл, който не съществува; проверете дали устройството, към което сочи, е монтирано в HolyArrs, и импортирайте отново",
 	"server.library.a-library-file-was-saved-to": "Файл от библиотеката е запазен на устройство",
-	"server.library.library-folder-of-files-are-gone-2": "Папка на библиотеката {label}: {gone} от {known} файла са изчезнали наведнъж; не е ли монтиран диск или споделена папка? Никой файл не е отбелязан като липсващ"
+	"server.library.library-folder-of-files-are-gone-2": "Папка на библиотеката {label}: {gone} от {known} файла са изчезнали наведнъж; не е ли монтиран диск или споделена папка? Никой файл не е отбелязан като липсващ",
+	"server.health.only-the-owner-may-change-the-2": "само собственикът може да променя нивото на дневника",
+	"server.library.emptied-from-in-the-holding-folder-2": "Изпразнени {k} от {day} в папката за задържане на {folder}",
+	"server.requests.the-owner-has-not-turned-on-2": "собственикът не е включил добавянето в списъците за гледане в Plex в „Правила за заявки“"
 }

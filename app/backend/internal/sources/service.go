@@ -47,6 +47,7 @@ var (
 	ErrKeyAgainProxy = errors.New("the proxy changed and the Source address is plain http, so the new proxy would see the key; type the key again")
 	ErrNoVault       = errors.New("keys cannot be stored: the secrets vault is not open")
 	ErrSeeders       = errors.New("min_seeders must be 0 or more")
+	ErrSeedGoal      = errors.New("seed_goal is a torrent Source's ratio above 0 and up to 1000, and minutes from 1 to 1 year")
 	ErrSiteUser      = errors.New("site_user is your user id on the site: digits only")
 	ErrSiteLogin     = errors.New("site_login is passkey or cookie, and site_agent is one line of up to 500 characters")
 )
@@ -585,6 +586,15 @@ func fill(in Input, src *domain.Source, isNew bool) (key, proxyPass string, err 
 			l.WindowSeconds < 0 || l.WindowSeconds > 7*86400 || l.GapMS < 0 || l.GapMS > 600000 || l.TimeoutMS < 0 || l.TimeoutMS > 300000 {
 			return "", "", ErrLimits
 		}
+		// A body without seed_goal keeps the stored one; an empty one clears it.
+		if l.SeedGoal == nil {
+			l.SeedGoal = src.Limits.SeedGoal
+		} else if l.SeedGoal = CleanSeedGoal(*l.SeedGoal); l.SeedGoal != nil && !validSeedGoal(*l.SeedGoal) {
+			return "", "", ErrSeedGoal
+		}
+		if l.SeedGoal != nil && src.Protocol != "torrent" {
+			return "", "", ErrSeedGoal
+		}
 		src.Limits = l
 	}
 	if in.Tags != nil || isNew || src.Tags == nil {
@@ -696,3 +706,25 @@ func (queryErr) Error() string {
 }
 
 func (queryErr) Is(t error) bool { return t == ErrURL }
+
+// CleanSeedGoal drops unset parts (nil or 0 and below) and returns nil when nothing is left.
+func CleanSeedGoal(g domain.SourceSeedGoal) *domain.SourceSeedGoal {
+	if g.Ratio != nil && *g.Ratio <= 0 {
+		g.Ratio = nil
+	}
+	if g.Minutes != nil && *g.Minutes <= 0 {
+		g.Minutes = nil
+	}
+	if g.PackMinutes != nil && *g.PackMinutes <= 0 {
+		g.PackMinutes = nil
+	}
+	if g.Ratio == nil && g.Minutes == nil && g.PackMinutes == nil {
+		return nil
+	}
+	return &g
+}
+
+func validSeedGoal(g domain.SourceSeedGoal) bool {
+	okMin := func(m *int) bool { return m == nil || *m <= 525600 }
+	return (g.Ratio == nil || *g.Ratio <= 1000) && okMin(g.Minutes) && okMin(g.PackMinutes)
+}

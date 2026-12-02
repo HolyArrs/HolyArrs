@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "владельца удалить нельзя",
 	"server.accounts.you-cannot-delete-yourself": "нельзя удалить себя",
 	"server.requests.give-every-quality-you-added-a": "дайте название каждому добавленному качеству",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "у фильмов и у сериалов может быть не больше 8 качеств",
 	"server.requests.leave-at-least-one-quality-this": "оставьте хотя бы одно качество, которое этот человек может выбрать для фильмов, и одно для сериалов",
 	"server.discover.added-d-ago": "Добавлено {n} дн. назад",
@@ -2482,8 +2483,15 @@
 	"server.accounts.did-not-make-your-account-try": "{name} не создал твою учётную запись; попробуй ещё раз чуть позже или спроси того, кто прислал ссылку",
 	"server.accounts.that-name-is-taken-on-pick": "это имя уже занято на {name}; выбери другое",
 	"server.accounts.the-media-server-this-invite-makes": "медиасервер, на котором это приглашение создаёт учётную запись, больше не подключён; спроси того, кто прислал ссылку",
+	"server.downloads.could-not-move-the-replaced-download": "Не удалось перенести заменённую загрузку в {cat} в {name}: {error}; HolyArrs попробует снова при следующем обновлении",
+	"server.downloads.moved-to-after-its-file-was": "Перенесено в {cat} после замены файла",
+	"server.music.words-are-for-movies-and-shows": "слова только для фильмов и сериалов; альбом ищется по исполнителю и альбому",
+	"server.downloads.could-not-set-the-source-s": "Не удалось задать цель раздачи источника в {name}: {error}",
 	"server.accounts.pick-home-explore-popular-or-library": "выберите главную, обзор, популярное или медиатеку",
 	"server.importer.the-downloaded-file-is-a-link": "скачанный файл — это ссылка на несуществующий файл; проверьте, что диск, на который она указывает, подключён в HolyArrs, и импортируйте снова",
 	"server.library.a-library-file-was-saved-to": "Файл Медиатеки сохранён на устройстве",
-	"server.library.library-folder-of-files-are-gone-2": "Папка Медиатеки {label}: сразу пропало {gone} из {known} файлов; не смонтирован ли диск или общий ресурс? Ни один файл не помечен пропавшим"
+	"server.library.library-folder-of-files-are-gone-2": "Папка Медиатеки {label}: сразу пропало {gone} из {known} файлов; не смонтирован ли диск или общий ресурс? Ни один файл не помечен пропавшим",
+	"server.health.only-the-owner-may-change-the-2": "только владелец может изменить уровень журнала",
+	"server.library.emptied-from-in-the-holding-folder-2": "Очищено {k} из {day} в папке отложенных в {folder}",
+	"server.requests.the-owner-has-not-turned-on-2": "владелец не включил добавление в списки «Смотреть позже» в Plex в правилах запросов"
 }

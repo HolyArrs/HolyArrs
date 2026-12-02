@@ -431,5 +431,7 @@
 	"accounts.language.stale": "Το πακέτο {language} είναι για παλαιότερη έκδοση του HolyArrs, γι' αυτό το HolyArrs εμφανίζεται στα αγγλικά. Το νέο δεν έχει κυκλοφορήσει ακόμη.",
 	"accounts.language.failed": "Η γλώσσα σας δεν ήταν δυνατό να ληφθεί, οπότε το HolyArrs εμφανίζεται στα αγγλικά. Θα ξαναδοκιμάσει αυτόματα.",
 	"accounts.language.retry": "Δοκιμάστε ξανά",
-	"accounts.language.dismiss": "Κλείσιμο"
+	"accounts.language.dismiss": "Κλείσιμο",
+	"accounts.account.watchAdd": "Προσθήκη όσων ζητάω στη λίστα παρακολούθησης Plex μου",
+	"accounts.account.watchAddHint": "Αφαιρείται ξανά αν το αίτημα απορριφθεί ή ανακληθεί."
 }

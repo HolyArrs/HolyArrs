@@ -177,6 +177,7 @@ var tableOwner = map[string]string{
 	"album_follows":         "requests",
 	"new_album_notices":     "requests",
 	"new_episode_notices":   "requests",
+	"plex_watchlist_added":  "requests",
 	"plex_watchlist_items":  "requests",
 	"plex_watchlist_people": "requests",
 	"outside_lists":         "requests",

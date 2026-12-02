@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "مالک قابل حذف نیست",
 	"server.accounts.you-cannot-delete-yourself": "نمی‌توانید خودتان را حذف کنید",
 	"server.requests.give-every-quality-you-added-a": "به هر کیفیتی که افزوده‌اید نام بدهید",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "فیلم‌ها و سریال‌ها هرکدام حداکثر 8 کیفیت می‌توانند داشته باشند",
 	"server.requests.leave-at-least-one-quality-this": "دست‌کم یک کیفیت که این فرد بتواند برای فیلم‌ها انتخاب کند و یکی برای سریال‌ها باقی بگذارید",
 	"server.discover.added-d-ago": "{n} روز پیش اضافه شد",
@@ -2482,8 +2483,15 @@
 	"server.accounts.did-not-make-your-account-try": "{name} حساب شما را نساخت؛ کمی بعد دوباره امتحان کنید یا از فرستندهٔ پیوند بپرسید",
 	"server.accounts.that-name-is-taken-on-pick": "این نام در {name} گرفته شده است؛ نام دیگری انتخاب کنید",
 	"server.accounts.the-media-server-this-invite-makes": "سرور رسانه‌ای که این دعوت روی آن حساب می‌سازد دیگر وصل نیست؛ از فرستندهٔ پیوند بپرسید",
+	"server.downloads.could-not-move-the-replaced-download": "دانلود جایگزین‌شده در {name} به {cat} منتقل نشد: {error}؛ HolyArrs در ارتقای بعدی دوباره تلاش می‌کند",
+	"server.downloads.moved-to-after-its-file-was": "پس از جایگزینی فایلش به {cat} منتقل شد",
+	"server.music.words-are-for-movies-and-shows": "کلمات برای فیلم و سریال است؛ آلبوم با هنرمند و آلبوم جستجو می‌شود",
+	"server.downloads.could-not-set-the-source-s": "تنظیم هدف اشتراک‌گذاری منبع در {name} ممکن نشد: {error}",
 	"server.accounts.pick-home-explore-popular-or-library": "خانه، کاوش، محبوب یا کتابخانه را انتخاب کنید",
 	"server.importer.the-downloaded-file-is-a-link": "فایل دانلودشده پیوندی به فایلی است که وجود ندارد؛ بررسی کنید درایوی که به آن اشاره می‌کند در HolyArrs متصل شده باشد، سپس دوباره درون‌ریزی کنید",
 	"server.library.a-library-file-was-saved-to": "یک فایل کتابخانه روی یک دستگاه ذخیره شد",
-	"server.library.library-folder-of-files-are-gone-2": "پوشه کتابخانه {label}: {gone} از {known} فایل یک‌جا رفته‌اند؛ شاید یک درایو یا اشتراک نصب نشده؟ هیچ فایلی کم‌شده علامت نخورد"
+	"server.library.library-folder-of-files-are-gone-2": "پوشه کتابخانه {label}: {gone} از {known} فایل یک‌جا رفته‌اند؛ شاید یک درایو یا اشتراک نصب نشده؟ هیچ فایلی کم‌شده علامت نخورد",
+	"server.health.only-the-owner-may-change-the-2": "فقط مالک می‌تواند سطح لاگ را تغییر دهد",
+	"server.library.emptied-from-in-the-holding-folder-2": "{k} از {day} در پوشه نگه‌داری {folder} خالی شد",
+	"server.requests.the-owner-has-not-turned-on-2": "مالک افزودن به فهرست‌های تماشای Plex را در قوانین درخواست روشن نکرده"
 }

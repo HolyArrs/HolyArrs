@@ -431,5 +431,7 @@
 	"accounts.language.stale": "{language} 语言包适用于较旧版本的 HolyArrs，所以 HolyArrs 显示英文。新的语言包尚未发布。",
 	"accounts.language.failed": "无法下载你的语言，因此 HolyArrs 显示英文。它会自动重试。",
 	"accounts.language.retry": "重试",
-	"accounts.language.dismiss": "关闭"
+	"accounts.language.dismiss": "关闭",
+	"accounts.account.watchAdd": "把我请求的内容加入我的 Plex 想看清单",
+	"accounts.account.watchAddHint": "如果请求被拒绝或撤回，会再次移除。"
 }

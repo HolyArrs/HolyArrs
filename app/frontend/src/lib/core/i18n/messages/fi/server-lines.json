@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "omistajaa ei voi poistaa",
 	"server.accounts.you-cannot-delete-yourself": "et voi poistaa itseäsi",
 	"server.requests.give-every-quality-you-added-a": "anna jokaiselle lisäämällesi laadulle nimi",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "elokuvilla ja sarjoilla voi kummallakin olla enintään 8 laatua",
 	"server.requests.leave-at-least-one-quality-this": "jätä vähintään yksi laatu, jonka tämä henkilö voi valita elokuville, ja yksi sarjoille",
 	"server.discover.added-d-ago": "Lisätty {n} pv sitten",
@@ -2482,8 +2483,15 @@
 	"server.accounts.did-not-make-your-account-try": "{name} ei luonut tiliäsi; yritä hetken päästä uudelleen tai kysy linkin lähettäjältä",
 	"server.accounts.that-name-is-taken-on-pick": "nimi on jo käytössä palvelimella {name}; valitse toinen",
 	"server.accounts.the-media-server-this-invite-makes": "mediapalvelin, jolle tämä kutsu luo tilin, ei ole enää yhdistetty; kysy linkin lähettäjältä",
+	"server.downloads.could-not-move-the-replaced-download": "Korvattua latausta ei voitu siirtää luokkaan {cat} kohteessa {name}: {error}; HolyArrs yrittää uudelleen seuraavassa päivityksessä",
+	"server.downloads.moved-to-after-its-file-was": "Siirretty luokkaan {cat}, kun sen tiedosto korvattiin",
+	"server.music.words-are-for-movies-and-shows": "sanat ovat elokuville ja sarjoille; albumia haetaan esittäjän ja albumin mukaan",
+	"server.downloads.could-not-set-the-source-s": "Lähteen jakotavoitetta ei voitu asettaa kohteeseen {name}: {error}",
 	"server.accounts.pick-home-explore-popular-or-library": "valitse koti, tutki, suositut tai kirjasto",
 	"server.importer.the-downloaded-file-is-a-link": "ladattu tiedosto on linkki tiedostoon, jota ei ole; tarkista, että asema, johon se osoittaa, on liitetty HolyArrsiin, ja tuo uudelleen",
 	"server.library.a-library-file-was-saved-to": "Kirjaston tiedosto tallennettiin laitteelle",
-	"server.library.library-folder-of-files-are-gone-2": "Kirjastokansio {label}: {gone}/{known} tiedostoa on poissa kerralla; onko asema tai jako liittämättä? Tiedostoa ei merkitty puuttuvaksi"
+	"server.library.library-folder-of-files-are-gone-2": "Kirjastokansio {label}: {gone}/{known} tiedostoa on poissa kerralla; onko asema tai jako liittämättä? Tiedostoa ei merkitty puuttuvaksi",
+	"server.health.only-the-owner-may-change-the-2": "vain omistaja voi muuttaa lokin tasoa",
+	"server.library.emptied-from-in-the-holding-folder-2": "Tyhjennetty {k} kohteesta {day} kansion {folder} säilytyskansiossa",
+	"server.requests.the-owner-has-not-turned-on-2": "omistaja ei ole ottanut Plex-katselulistoille lisäämistä käyttöön Pyyntösäännöissä"
 }

@@ -388,7 +388,7 @@
 
 	{#if manage}
 		{#if linkAlbum}<AlbumFolderLink albumId={linkAlbum.id} name={linkAlbum.name} ondone={load} onclose={() => (linkAlbum = null)} />{/if}
-		<ReleaseSheet bind:open={pickOpen} {titleId} name={ti.name} scope={pickScope} onchosen={load} />
+		<ReleaseSheet bind:open={pickOpen} {titleId} name={ti.name} scope={pickScope} words={false} onchosen={load} />
 		<Sheet open={!!moveTo} onclose={() => (moveTo = null)} title={t('music.moveTo', { name: moveTo?.label ?? '' })} description={t('music.itsFilesMoveTo')} size="sm">
 			<p class="al-move-path">{moveTo?.path}</p>
 			<div class="al-move-actions">
