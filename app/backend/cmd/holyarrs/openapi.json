@@ -21234,7 +21234,7 @@
     },
     "/api/v1/metadata/health": {
       "get": {
-        "description": "A cheap check of the HolyArrs metadata server, cached about a minute. While it is down, searches and new artwork wait; message is the notice to show.",
+        "description": "A cheap check of the HolyArrs metadata server, cached about a minute. While it is down, searches and new artwork wait; message is the notice to show. tmdb_own_key is true while it is down when movie and show lookups go on with your own TMDB key.",
         "operationId": "getMetadataHealth",
         "responses": {
           "200": {
@@ -21244,6 +21244,9 @@
                   "properties": {
                     "message": {
                       "type": "string"
+                    },
+                    "tmdb_own_key": {
+                      "type": "boolean"
                     },
                     "up": {
                       "type": "boolean"

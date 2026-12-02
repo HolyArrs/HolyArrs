@@ -59,12 +59,12 @@ It acts as the person who connected it, with their permissions, request limit an
 
 | Tool | Does | Shown when |
 |---|---|---|
-| `search_titles` | Finds movies and shows from plain words | Movies, TV shows or Music is on |
+| `search_titles` | Finds movies and shows from plain words, in the Library and outside it. When titles outside the Library can't be looked up (the metadata server is down, say), it answers with an error saying so, or with `metadata_unavailable` set when other titles were still found | Movies, TV shows or Music is on |
 | `library_lookup` | Checks if a title is in the Library | Movies, TV shows or Music is on |
 | `calendar` | What comes out in 1 to 60 days (default 14) | Movies, TV shows or Music is on |
 | `downloads` | What is downloading and how far | Always |
 | `my_asks` | Your requests and how many more you may make | Requests is on |
-| `health` | Whether HolyArrs and its apps work | The person may manage the Library |
+| `health` | Whether HolyArrs and its apps work, and whether the metadata server answers (`metadata_server`) | The person may manage the Library |
 | `ask_for_title` | Requests a movie or show, after you agree | Requests is on and the person may request |
 
 Only `ask_for_title` changes anything. It counts as your own request. An app can't approve requests, change settings, people or keys, see others' requests, or delete or move files.
