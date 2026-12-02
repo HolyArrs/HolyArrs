@@ -38,6 +38,7 @@
 		<div class="txt"><label for="move-backup">{t('migrate.backupPath')}</label><span class="hint">{t('migrate.backupPathHint')}</span></div>
 		<div class="ctl"><input id="move-backup" class="input mono" type="text" bind:value={backupPath} oninput={onchange} placeholder="/config/import/radarr.zip" autocomplete="off" spellcheck="false" disabled={busy || !!backupFile} /></div>
 	</div>
+{/if}
 
 <style>
 	/* The file picker looks like a small button (as Restore from a file does on Backups). */
