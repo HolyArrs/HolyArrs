@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "உரிமையாளரை நீக்க முடியாது",
 	"server.accounts.you-cannot-delete-yourself": "உங்களை நீங்களே நீக்க முடியாது",
 	"server.requests.give-every-quality-you-added-a": "நீங்கள் சேர்த்த ஒவ்வொரு தரத்திற்கும் ஒரு பெயர் கொடுக்கவும்",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "திரைப்படங்களுக்கும் தொடர்களுக்கும் தலா அதிகபட்சம் 8 தரங்கள் இருக்கலாம்",
 	"server.requests.leave-at-least-one-quality-this": "இந்த நபர் திரைப்படங்களுக்குத் தேர்வு செய்யக்கூடிய ஒரு தரத்தையும் தொடர்களுக்கு ஒன்றையும் விட்டு வையுங்கள்",
 	"server.discover.added-d-ago": "{n} நாள் முன் சேர்க்கப்பட்டது",
@@ -2497,5 +2498,6 @@
 	"server.mediaservers.send-keep-true-or-keep-false": "{\"keep\": true} அல்லது {\"keep\": false} அனுப்புங்கள்",
 	"server.mediaservers.the-rule-could-not-be-read": "விதியைப் படிக்க முடியவில்லை",
 	"server.health.only-the-owner-may-change-the-2": "உரிமையாளர் மட்டுமே பதிவு நிலையை மாற்ற முடியும்",
-	"server.library.emptied-from-in-the-holding-folder-2": "{folder} இன் ஒதுக்கீட்டுக் கோப்புறையில் {day} இலிருந்து {k} காலி செய்யப்பட்டது"
+	"server.library.emptied-from-in-the-holding-folder-2": "{folder} இன் ஒதுக்கீட்டுக் கோப்புறையில் {day} இலிருந்து {k} காலி செய்யப்பட்டது",
+	"server.requests.the-owner-has-not-turned-on-2": "உரிமையாளர் கோரிக்கை விதிகளில் Plex பார்வைப்பட்டியல்களில் சேர்ப்பதை இயக்கவில்லை"
 }

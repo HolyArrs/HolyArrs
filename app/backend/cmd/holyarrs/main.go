@@ -668,6 +668,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 		Token: au.PlexToken, ClientID: au.PlexClientID, Owner: au.PlexOwnerLink,
 		PlexTV: env(accounts.EnvPlexURL, requests.DefaultPlexTV), Community: env("HOLYARRS_PLEX_COMMUNITY_URL", requests.DefaultPlexCommunity)}
 	watchlists.Store(plexWatch)
+	requestsSvc.WatchAdd = plexWatch.Push
 	go requestsSvc.BackfillParts(context.Background())
 	requestsSvc.WatchEpisodes()
 	requestsSvc.WatchTMDBFollows()
@@ -771,6 +772,8 @@ func main() {
 		log.Printf("holyarrs: %v", err)
 		os.Exit(1)
 	}
+	// After FILE__ so FILE__HOLYARRS__AUTH__APIKEY works too.
+	applyArrNames()
 	if code, ok := subcommand(os.Args[1:]); ok {
 		os.Exit(code)
 	}

@@ -434,5 +434,7 @@
 	"accounts.language.stale": "Pakiet {language} jest dla starszej wersji HolyArrs, więc HolyArrs jest po angielsku. Nowy jeszcze nie wyszedł.",
 	"accounts.language.failed": "Nie udało się pobrać Twojego języka, więc HolyArrs jest po angielsku. Spróbuje ponownie automatycznie.",
 	"accounts.language.retry": "Spróbuj ponownie",
-	"accounts.language.dismiss": "Zamknij"
+	"accounts.language.dismiss": "Zamknij",
+	"accounts.account.watchAdd": "Dodawaj to, o co proszę, do mojej listy obserwowanych w Plex",
+	"accounts.account.watchAddHint": "Zostaje usunięte, jeśli prośba zostanie odrzucona lub wycofana."
 }

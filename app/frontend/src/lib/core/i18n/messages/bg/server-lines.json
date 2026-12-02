@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "собственикът не може да бъде изтрит",
 	"server.accounts.you-cannot-delete-yourself": "не можете да изтриете себе си",
 	"server.requests.give-every-quality-you-added-a": "дайте име на всяко добавено качество",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "филмите и сериалите могат да имат най-много по 8 качества",
 	"server.requests.leave-at-least-one-quality-this": "остави поне едно качество, което този човек може да избере за филми, и едно за сериали",
 	"server.discover.added-d-ago": "Добавено преди {n} д.",
@@ -2497,5 +2498,6 @@
 	"server.mediaservers.send-keep-true-or-keep-false": "изпратете {\"keep\": true} или {\"keep\": false}",
 	"server.mediaservers.the-rule-could-not-be-read": "правилото не можа да се прочете",
 	"server.health.only-the-owner-may-change-the-2": "само собственикът може да променя нивото на дневника",
-	"server.library.emptied-from-in-the-holding-folder-2": "Изпразнени {k} от {day} в папката за задържане на {folder}"
+	"server.library.emptied-from-in-the-holding-folder-2": "Изпразнени {k} от {day} в папката за задържане на {folder}",
+	"server.requests.the-owner-has-not-turned-on-2": "собственикът не е включил добавянето в списъците за гледане в Plex в „Правила за заявки“"
 }

@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "o dono não pode ser excluído",
 	"server.accounts.you-cannot-delete-yourself": "você não pode excluir a si mesmo",
 	"server.requests.give-every-quality-you-added-a": "dê um nome a cada qualidade que você adicionou",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "filmes e séries podem ter no máximo 8 qualidades cada",
 	"server.requests.leave-at-least-one-quality-this": "deixe pelo menos uma qualidade que essa pessoa possa escolher para filmes e uma para séries",
 	"server.discover.added-d-ago": "Adicionado há {n} d",
@@ -2497,5 +2498,6 @@
 	"server.mediaservers.send-keep-true-or-keep-false": "send {\"keep\": true} ou {\"keep\": false}",
 	"server.mediaservers.the-rule-could-not-be-read": "não foi possível ler a regra",
 	"server.health.only-the-owner-may-change-the-2": "só o dono pode alterar o nível do log",
-	"server.library.emptied-from-in-the-holding-folder-2": "{k} esvaziado(s) de {day} na pasta de retenção de {folder}"
+	"server.library.emptied-from-in-the-holding-folder-2": "{k} esvaziado(s) de {day} na pasta de retenção de {folder}",
+	"server.requests.the-owner-has-not-turned-on-2": "o dono não ativou a adição às watchlists do Plex em Regras de pedidos"
 }

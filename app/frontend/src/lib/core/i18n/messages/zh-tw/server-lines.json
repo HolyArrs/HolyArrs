@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "無法刪除擁有者",
 	"server.accounts.you-cannot-delete-yourself": "無法刪除自己",
 	"server.requests.give-every-quality-you-added-a": "請為新增的每個畫質命名",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "電影和影集各自最多可有 8 個畫質",
 	"server.requests.leave-at-least-one-quality-this": "請為此人至少保留一個可選的電影畫質和一個影集畫質",
 	"server.discover.added-d-ago": "{n} 天前加入",
@@ -2497,5 +2498,6 @@
 	"server.mediaservers.send-keep-true-or-keep-false": "請傳送 {\"keep\": true} 或 {\"keep\": false}",
 	"server.mediaservers.the-rule-could-not-be-read": "無法讀取該規則",
 	"server.health.only-the-owner-may-change-the-2": "只有擁有者可以變更日誌級別",
-	"server.library.emptied-from-in-the-holding-folder-2": "已從 {folder} 的暫存資料夾中的 {day} 清空 {k}"
+	"server.library.emptied-from-in-the-holding-folder-2": "已從 {folder} 的暫存資料夾中的 {day} 清空 {k}",
+	"server.requests.the-owner-has-not-turned-on-2": "擁有者沒有在請求規則中開啟加入 Plex 想看清單"
 }

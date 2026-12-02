@@ -434,5 +434,7 @@
 	"accounts.language.stale": "{language} প্যাকটি HolyArrs-এর পুরোনো সংস্করণের জন্য, তাই HolyArrs ইংরেজি দেখাচ্ছে। নতুনটি এখনও প্রকাশিত হয়নি।",
 	"accounts.language.failed": "আপনার ভাষা ডাউনলোড করা যায়নি, তাই HolyArrs ইংরেজিতে দেখাচ্ছে। এটি নিজে থেকে আবার চেষ্টা করবে।",
 	"accounts.language.retry": "আবার চেষ্টা করুন",
-	"accounts.language.dismiss": "বন্ধ করুন"
+	"accounts.language.dismiss": "বন্ধ করুন",
+	"accounts.account.watchAdd": "আমি যা রিকোয়েস্ট করি তা আমার Plex ওয়াচলিস্টে যোগ করুন",
+	"accounts.account.watchAddHint": "রিকোয়েস্ট বাতিল বা ফিরিয়ে নেওয়া হলে আবার সরিয়ে দেওয়া হয়।"
 }

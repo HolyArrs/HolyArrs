@@ -160,6 +160,12 @@ func buildHandlers(s services) *handlers {
 			}
 			return b, nil
 		},
+		Copies: func(ctx context.Context, titleID int64) ([]string, error) {
+			if a.s.Asks == nil {
+				return nil, nil
+			}
+			return requests.CopiesOf(ctx, s.Store.Read(), titleID, "show")
+		},
 		Follow: func(r *http.Request, titleID int64) error {
 			if a.s.Asks == nil {
 				return nil

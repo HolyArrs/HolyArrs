@@ -434,5 +434,7 @@
 	"accounts.language.stale": "{language} pakotne ir paredzēta vecākai HolyArrs versijai, tāpēc HolyArrs tiek rādīts angliski. Jaunā vēl nav izdota.",
 	"accounts.language.failed": "Jūsu valodu neizdevās lejupielādēt, tāpēc HolyArrs rāda angliski. Tas mēģinās vēlreiz automātiski.",
 	"accounts.language.retry": "Mēģināt vēlreiz",
-	"accounts.language.dismiss": "Aizvērt"
+	"accounts.language.dismiss": "Aizvērt",
+	"accounts.account.watchAdd": "Pievienot manus pieprasījumus manam Plex vēlmju sarakstam",
+	"accounts.account.watchAddHint": "Tiek atkal noņemts, ja pieprasījums tiek noraidīts vai atsaukts."
 }

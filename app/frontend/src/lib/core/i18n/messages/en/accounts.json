@@ -336,6 +336,8 @@
 	"accounts.account.shows": "Shows",
 	"accounts.account.wholeShow": "Requests the whole show",
 	"accounts.account.reqShows": "Request shows on my Plex watchlist",
+	"accounts.account.watchAdd": "Add what I request to my Plex watchlist",
+	"accounts.account.watchAddHint": "Taken off again if the request is turned down or taken back.",
 	"accounts.account.lastRead": "Last read",
 	"accounts.account.notYet": "Not yet",
 	"accounts.account.plexName": "Plex: {name}",

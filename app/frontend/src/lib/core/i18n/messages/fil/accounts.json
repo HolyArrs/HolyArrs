@@ -434,5 +434,7 @@
 	"accounts.language.stale": "Ang {language} pack ay para sa mas lumang bersyon ng HolyArrs, kaya Ingles ang ipinapakita ng HolyArrs. Hindi pa lumalabas ang bago.",
 	"accounts.language.failed": "Hindi ma-download ang wika mo, kaya Ingles ang ipinapakita ng HolyArrs. Susubukan ulit ito nang awtomatiko.",
 	"accounts.language.retry": "Subukan ulit",
-	"accounts.language.dismiss": "Isara"
+	"accounts.language.dismiss": "Isara",
+	"accounts.account.watchAdd": "Idagdag ang mga nire-request ko sa aking Plex watchlist",
+	"accounts.account.watchAddHint": "Tatanggalin ulit kapag tinanggihan o binawi ang request."
 }

@@ -434,5 +434,7 @@
 	"accounts.language.stale": "{language} paketi HolyArrs'ın daha eski bir sürümü için, bu yüzden HolyArrs İngilizce gösteriliyor. Yenisi henüz çıkmadı.",
 	"accounts.language.failed": "Diliniz indirilemedi, bu yüzden HolyArrs İngilizce gösteriliyor. Otomatik olarak yeniden denenecek.",
 	"accounts.language.retry": "Yeniden dene",
-	"accounts.language.dismiss": "Kapat"
+	"accounts.language.dismiss": "Kapat",
+	"accounts.account.watchAdd": "İstediklerimi Plex izleme listeme ekle",
+	"accounts.account.watchAddHint": "İstek reddedilir ya da geri çekilirse yeniden kaldırılır."
 }

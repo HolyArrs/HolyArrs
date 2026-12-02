@@ -434,5 +434,7 @@
 	"accounts.language.stale": "Kielipaketti {language} on HolyArrsin vanhemmalle versiolle, joten HolyArrs näkyy englanniksi. Uutta ei ole vielä julkaistu.",
 	"accounts.language.failed": "Kieltäsi ei voitu ladata, joten HolyArrs näkyy englanniksi. Se yrittää uudelleen automaattisesti.",
 	"accounts.language.retry": "Yritä uudelleen",
-	"accounts.language.dismiss": "Sulje"
+	"accounts.language.dismiss": "Sulje",
+	"accounts.account.watchAdd": "Lisää pyytämäni Plex-katselulistalleni",
+	"accounts.account.watchAddHint": "Poistetaan taas, jos pyyntö hylätään tai perutaan."
 }

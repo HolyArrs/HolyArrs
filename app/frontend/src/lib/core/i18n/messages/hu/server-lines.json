@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "a tulajdonos nem törölhető",
 	"server.accounts.you-cannot-delete-yourself": "saját magadat nem törölheted",
 	"server.requests.give-every-quality-you-added-a": "adjon nevet minden hozzáadott minőségnek",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "a filmekhez és a sorozatokhoz egyenként legfeljebb 8 minőség tartozhat",
 	"server.requests.leave-at-least-one-quality-this": "hagyj legalább egy minőséget, amelyet ez a személy választhat filmekhez, és egyet sorozatokhoz",
 	"server.discover.added-d-ago": "{n} napja hozzáadva",
@@ -2497,5 +2498,6 @@
 	"server.mediaservers.send-keep-true-or-keep-false": "küldje: {\"keep\": true} vagy {\"keep\": false}",
 	"server.mediaservers.the-rule-could-not-be-read": "a szabályt nem sikerült beolvasni",
 	"server.health.only-the-owner-may-change-the-2": "csak a tulajdonos módosíthatja a naplószintet",
-	"server.library.emptied-from-in-the-holding-folder-2": "{k} kiürítve a(z) {day} mappából a(z) {folder} megőrzési mappájában"
+	"server.library.emptied-from-in-the-holding-folder-2": "{k} kiürítve a(z) {day} mappából a(z) {folder} megőrzési mappájában",
+	"server.requests.the-owner-has-not-turned-on-2": "a tulajdonos nem kapcsolta be a Plex-figyelőlistákra való felvételt a Kérési szabályokban"
 }
