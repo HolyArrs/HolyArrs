@@ -94,6 +94,11 @@ func (im *Importer) checkBeforeImport(ctx context.Context, d domain.Download, dr
 		return nil, false, nil
 	}
 	ans := im.askCheck(ctx, sl, d, dr, kind, title, root, by)
+	if ans.Answer == CheckReview || ans.Answer == CheckReject {
+		// Hold or refuse under the files lock, so no other import of this
+		// download places files between the Slot reads below and the writes.
+		defer im.Store.LockFiles()()
+	}
 	switch ans.Answer {
 	case CheckReview:
 		why := ReviewHeldPrefix
