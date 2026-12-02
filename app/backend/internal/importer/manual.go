@@ -779,6 +779,9 @@ func (im *Importer) recordByHand(ctx context.Context, r *ByHandResult, src, targ
 		if im.Store.AddEvent(ctx, replaced) == nil {
 			im.publish("event", replaced)
 		}
+		if im.OnReplaced != nil {
+			im.OnReplaced(ctx, lf.Path, rec.old.RelativePath)
+		}
 		if rec.held != "" {
 			held := &domain.Event{Actor: by, Kind: domain.EventFileHeld, TitleID: &titleID, Summary: "Moved " + path + " to the holding folder",
 				Data: map[string]any{"file_id": rec.old.ID, "from": rec.old.RelativePath, "to": heldRel}, GroupKey: "title:" + strconv.FormatInt(titleID, 10)}

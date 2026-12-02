@@ -245,13 +245,22 @@ func (r *run) title(it Item) (string, string) {
 				c.ID, c.SeasonsDiffer, other = sid, o != "", o
 			}
 			var e error
-			res, e = r.m.Library.Adopt(r.ctx, lfID, []library.AdoptChoice{c}, r.by)
+			actx := r.ctx
+			if r.noWait {
+				actx = library.WithoutAdoptWait(actx)
+			}
+			res, e = r.m.Library.Adopt(actx, lfID, []library.AdoptChoice{c}, r.by)
+			// The last try decides: a show tried under another id after a
+			// refusal waits only when that try was kept out too.
+			r.deferred = len(res) == 1 && res[0].Waitable
 			if e == nil && len(res) == 1 && res[0].Error != "" {
 				e = errors.New(res[0].Error)
 			}
 			return e
 		})
-		if err != nil && usedHere != "" {
+		// A title the metadata server kept out is tried again later with its
+		// files, so it does not fall back to wanted with none.
+		if err != nil && usedHere != "" && !r.deferred {
 			// It comes over as wanted, as it would have without that folder.
 			noFiles, dir, fallback = true, wantedDir, filepath.ToSlash(usedHere)
 			r.attn, r.attnFolder = AttnUnreachable, filepath.ToSlash(filepath.Clean(wantedLib))
@@ -752,8 +761,7 @@ func (r *run) applyMusicPolicyTx(tx *sql.Tx, titleID int64, p *MusicPolicyPlan) 
 	return nil
 }
 
-// fourKOnlyKept says on a title's line that keepForFourK kept it up to
-// date for its 4K copy alone.
+// fourKOnlyKept marks a title kept up to date for its 4K copy alone.
 const fourKOnlyKept = "; Keep up to date on for its 4K copy only"
 
 // keepForFourK keeps a merged movie's 4K copy searchable when the 4K app
@@ -763,10 +771,9 @@ const fourKOnlyKept = "; Keep up to date on for its 4K copy only"
 // up to date, the title is kept up to date too, with its main copy
 // switched off, so the 4K copy can still be upgraded. Only a 4K Version
 // that came over and was saved kept up to date counts; otherwise the
-// title stays as the 1080p app had it. Running it again changes nothing.
-// The run that makes the title calls it, so undoing that run takes the
-// change back with the title. It returns what to add to the line, and
-// whether it kept the title up to date for its 4K copy alone.
+// title stays as the 1080p app had it. It is safe to run again, and undoing
+// the run that made the title takes it back. It returns what to add to the
+// line, and whether it kept the title up to date for its 4K copy alone.
 func (r *run) keepForFourK(id int64, t *TitlePlan, fk *FourKPlan, other string) (string, bool) {
 	if fk == nil || !fk.KeepUpToDate || other != "" {
 		return "", false
