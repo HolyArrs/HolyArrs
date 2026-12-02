@@ -153,6 +153,8 @@ func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 	if part.Number != nil {
 		season = *part.Number
 	}
+	words := searchWords(r)
+	withWords(&ti, words)
 	set, err := s.loadShow(ctx, ti, ver)
 	if err != nil {
 		return err
@@ -274,6 +276,7 @@ func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 	sq := showQuery(ti, season, nil)
 	sq.other = s.nameAsk(ctx, ti, hand)
 	withWanted(&sq, wantedNames(ti, ver.AudioLanguages, s.titleLanguage(ctx)))
+	pinWords(&sq, words)
 	found, failures, answered, skipped, note, err := s.askAll(ctx, r, sq, hand, true, ti, ver.ID, set.pr.Body.Tags)
 	if err != nil {
 		return err
@@ -298,7 +301,9 @@ func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 			continue
 		}
 		asked[named] = true
-		more, _, n, _, _, err := s.askAll(ctx, r, showQuery(ti, named, nil), hand, true, ti, ver.ID, set.pr.Body.Tags)
+		oq := showQuery(ti, named, nil)
+		pinWords(&oq, words)
+		more, _, n, _, _, err := s.askAll(ctx, r, oq, hand, true, ti, ver.ID, set.pr.Body.Tags)
 		if err != nil {
 			return err
 		}

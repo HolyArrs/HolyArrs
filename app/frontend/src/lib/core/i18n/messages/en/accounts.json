@@ -333,6 +333,8 @@
 	"accounts.account.shows": "Shows",
 	"accounts.account.wholeShow": "Requests the whole show",
 	"accounts.account.reqShows": "Request shows on my Plex watchlist",
+	"accounts.account.watchAdd": "Add what I request to my Plex watchlist",
+	"accounts.account.watchAddHint": "Taken off again if the request is turned down or taken back.",
 	"accounts.account.lastRead": "Last read",
 	"accounts.account.notYet": "Not yet",
 	"accounts.account.plexName": "Plex: {name}",
@@ -428,6 +430,7 @@
 	"accounts.language.offer": "Use HolyArrs in {language}?",
 	"accounts.language.offerInstall": "Install",
 	"accounts.language.offerKeep": "Keep English",
+	"accounts.language.stale": "The {language} pack is for an older version of HolyArrs, so HolyArrs is showing English. The new one is not out yet.",
 	"accounts.language.failed": "Your language couldn't be downloaded, so HolyArrs is showing English. It will try again automatically.",
 	"accounts.language.retry": "Try again",
 	"accounts.language.dismiss": "Dismiss"

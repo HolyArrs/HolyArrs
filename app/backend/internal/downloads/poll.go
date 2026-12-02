@@ -64,6 +64,12 @@ func (m *Manager) SyncOnce(ctx context.Context) (int, error) {
 			errs = append(errs, err)
 			continue
 		}
+		if dr.BackoffUntil != nil && dr.BackoffUntil.After(m.now()) {
+			// A resting Downloader is not asked again each tick (one log line and one
+			// error per tick). Its rows stay as they are; the health check ends the rest.
+			active += len(list)
+			continue
+		}
 		e, err := m.engine(ctx, dr)
 		if err != nil {
 			errs = append(errs, err)
@@ -167,7 +173,7 @@ func (m *Manager) SyncOnce(ctx context.Context) (int, error) {
 				if len(j.Files) == 0 {
 					j.SavePath, j.Files = readFinished(j, dr.PathMap, mapLocal(m.SavePath, dr.PathMap))
 				}
-			} else if ok && st.failDangerous && dr.Protocol == "torrent" && len(d.FilesSeen) == 0 && j.State != StateFailed {
+			} else if ok && dr.Protocol == "torrent" && len(d.FilesSeen) == 0 && j.State != StateFailed && st.failDangerous {
 				// Read the file list once, as soon as the torrent has it, so a fake fails
 				// before it downloads.
 				if full, err := e.Get(ctx, d.ExternalID); err == nil && len(full.Files) > 0 {
@@ -337,6 +343,12 @@ func (m *Manager) applyPaused(ctx context.Context, dr domain.Downloader, d domai
 		// to the end.
 		next.State = "failed"
 		failReason = fakeReason(j.Files, dr.Protocol)
+		next.StateReason = &failReason
+	case dr.Protocol == "torrent" && len(d.FilesSeen) == 0 && j.State != StateFailed && j.State != StateFinished && len(j.Files) > 0 && packedOnly(j.Files) && m.neverPacked(ctx, d.SlotIDs):
+		// The Pick rules say never packed: dropped as soon as the file list shows the
+		// video is only inside an archive, before it downloads.
+		next.State = "failed"
+		failReason = PackedReason
 		next.StateReason = &failReason
 	case j.State == StateFinished:
 		next.State, next.Progress = "finished", 1

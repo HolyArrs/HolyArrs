@@ -29,7 +29,7 @@
 	import { WatchLinks } from '#lib/mediaservers/index.ts';
 	import TitleLibrary from './TitleLibrary.svelte';
 	import TitleOwnedSheets from './TitleOwnedSheets.svelte';
-	import { SearchOutcomeLine, keptSeasons, completeSeasons, seasonsToAsk, QuickAsk, AddMovieDialog, AddShowDialog, AskShowDialog, AskMovieDialog, fourKReady } from '#lib/requests/index.ts';
+	import { type NeverAddEntry, SearchOutcomeLine, keptSeasons, completeSeasons, seasonsToAsk, QuickAsk, AddMovieDialog, AddShowDialog, AskShowDialog, AskMovieDialog, fourKReady, askQualities, copyMissing } from '#lib/requests/index.ts';
 	import { seasonWords, SeasonFolds } from '#lib/shows/index.ts';
 	import { detailPath, fourKOffer, isDetailKind, loadDetails, remembered, type TitleDetails } from '#lib/metadata/index.ts';
 	import type { GateDefaults } from '#lib/mediafiles/index.ts';
@@ -135,8 +135,20 @@
 	const askable = $derived(owned ? seasonsToAsk(details?.show?.seasons, [...kept, ...complete]) : []);
 	// The 4K request button shows only when 4K quality is set up for movies.
 	let fourKMovies = $state(false);
+	// The movie lines I may ask for. When one of them is a quality the owner keeps as its own copy (a dub beside the original), one
+	// Request button covers every quality, 4K included, and the separate 4K button stays away; a movie in the Library takes it
+	// while a copy is missing. Without such a line the page keeps its Request 4K button.
+	let movieLines = $state<{ id: string; extra: boolean }[]>([]);
+	const oneButton = $derived(movieLines.some((l) => l.extra && l.id !== '4k'));
+	// The show lines I may ask for that are kept as their own copy: a show in the Library can still be asked for in one it lacks.
+	let showCopyLines = $state<{ id: string; extra: boolean }[]>([]);
 	$effect(() => {
-		if (mayAsk) void fourKReady().then((r) => (fourKMovies = r.movie));
+		if (!mayAsk) return;
+		void fourKReady().then((r) => (fourKMovies = r.movie));
+		void askQualities().then((q) => {
+			movieLines = q.movie.map((l) => ({ id: l.id, extra: l.extra }));
+			showCopyLines = q.show.filter((l) => l.extra).map((l) => ({ id: l.id, extra: true }));
+		});
 	});
 	// Phones share one row between the 4K, Follow and Trailer buttons: the 4K caption shortens to "4K" so it is never cut to "Req…".
 	// Choose a release does the same: a pill reading "Releases" on phones, where a round icon has no hover label.
@@ -260,9 +272,26 @@
 				return void goto(to(`/library/${title.id}?pick`));
 			}
 		}
+		// A show is searched by season or episode: open its seasons, each with Choose a release, and search nothing yet.
+		if (choose && title.kind === 'show') return void goto(to(`/library/${title.id}?tab=library`));
 		// Choose a release: start the pick-it-yourself search, then open the release list on the Library page.
 		if (choose) await api.post(`/titles/${title.id}/search`, { choose: false }).catch((e) => toasts.push(t('mediafiles.title.startFailed'), 'fail', { body: message(e) }));
 		void goto(to(`/library/${title.id}${choose ? '?pick' : ''}`));
+	}
+	/** Takes this title off the Never-add list, so it can be added, requested and listed again. */
+	let allowing = $state(false);
+	async function allowAgain(d: TitleDetails) {
+		allowing = true;
+		try {
+			const { never_add } = await api.get<{ never_add: NeverAddEntry[] }>('/never-add');
+			for (const n of never_add.filter((x) => (x.kind || 'movie') === d.kind && x.ids.tmdb === d.tmdb)) await api.del(`/never-add/${n.id}`);
+			if (details) details = { ...details, neverAdd: false };
+			toasts.push(t('settings.outsideLists.allowedAgain', { name: d.name }), 'ok');
+		} catch (err) {
+			toasts.push(t('settings.outsideLists.updateFailed'), 'fail', { body: message(err) });
+		} finally {
+			allowing = false;
+		}
 	}
 	/** Add all put this page's own movie in the Library: the page shows it as owned, without leaving. */
 	function ownAdded(id: number) {
@@ -479,8 +508,8 @@
 					<ActionButton icon={ownState.kind === 'have' ? 'check' : ownState.kind === 'failed' ? 'refresh' : ownState.kind === 'downloading' ? 'download' : 'search'} label={ownState.label} caption={ownState.kind === 'failed' && manage ? t('discover.titlePage.retry') : ownState.kind === 'missing' && manage ? t('discover.titlePage.searchNow') : ownState.label} primary onclick={() => (manage && (ownState.kind === 'failed' || ownState.kind === 'missing') ? own.ownRun('search') : own.setTab('library'))} data-testid="hero-library" />
 					{#if manage && ownState.kind !== 'missing'}<WatchLinks titleId={owned.id} />{/if}
 					{#if manage || mayReport || mayHide}<ActionMenu label={t('discover.titlePage.moreActions')} caption={t('discover.titlePage.more')} icon="more" items={titleMenu} />{/if}
-					{#if mayAsk}{@render ask4kButton(d)}{/if}
-					{#if mayAsk && d.kind === 'show' && d.show && !d.neverAdd && askable.length > 0}
+					{#if mayAsk}{#if oneButton}{@render askCopyButton(d)}{:else}{@render ask4kButton(d)}{/if}{/if}
+					{#if mayAsk && d.kind === 'show' && d.show && !d.neverAdd && (askable.length > 0 || copyMissing(showCopyLines, d.copies ?? []))}
 						<ActionButton icon="wish" pill label={t('discover.titlePage.askFor', { name: d.name })} caption={t('discover.titlePage.request')} onclick={() => askShow?.open(d.show as LookupShow, kept, complete)} data-testid="hero-ask-seasons" />
 					{/if}
 				{:else if manage && !d.neverAdd}
@@ -489,11 +518,14 @@
 						<ActionButton icon="grid" pill={phone} label={t('discover.titleOwned.checkReleases')} caption={phone ? t('library.title.releases') : t('discover.titleOwned.checkReleases')} onclick={() => (checkOpen = true)} data-testid="hero-choose-release" />
 					{:else if d.kind === 'show' && d.show}
 						<ActionButton icon="plus" label={t('discover.titlePage.addToTheLibrary', { name: d.name })} caption={t('discover.titlePage.addToLibrary')} primary onclick={() => addShow?.open(d.show as LookupShow)} />
+						<ActionButton icon="grid" pill={phone} label={t('discover.titleOwned.checkReleases')} caption={phone ? t('library.title.releases') : t('discover.titleOwned.checkReleases')} onclick={() => addShow?.open(d.show as LookupShow, { choose: true })} data-testid="hero-choose-release-show" />
 					{/if}
+				{:else if manage && d.neverAdd && (d.kind === 'movie' || d.kind === 'show')}
+					<ActionButton icon="check" label={t('discover.titlePage.allowAgainLabel', { name: d.name })} caption={t('discover.titlePage.allowAgain')} primary disabled={allowing} onclick={() => allowAgain(d)} data-testid="hero-allow-again" />
 				{:else if mayAsk && !d.neverAdd && !(ownedOn && d.kind === 'movie')}
 					{#if d.kind === 'movie'}
-						<ActionButton icon="wish" label={d.ask ? t('discover.titlePage.askForToo', { name: d.name }) : t('discover.titlePage.askFor', { name: d.name })} caption={d.ask?.mine ? t('discover.titlePage.requestedCaption') : d.ask ? t('discover.titlePage.requestToo') : t('discover.titlePage.request')} primary disabled={!!d.ask?.mine} onclick={() => askMovieDialog?.open({ tmdb: d.tmdb, name: d.name, year: d.year, ask: d.ask, ask4k: d.ask4k, has4k: d.has4k })} />
-						{@render ask4kButton(d)}
+						<ActionButton icon="wish" label={d.ask ? t('discover.titlePage.askForToo', { name: d.name }) : t('discover.titlePage.askFor', { name: d.name })} caption={d.ask?.mine ? t('discover.titlePage.requestedCaption') : d.ask ? t('discover.titlePage.requestToo') : t('discover.titlePage.request')} primary disabled={!!d.ask?.mine} onclick={() => askMovieDialog?.open({ tmdb: d.tmdb, name: d.name, year: d.year, ask: d.ask, ask4k: d.ask4k, has4k: d.has4k, copies: d.copies, lineAsks: d.lineAsks })} />
+						{#if !oneButton}{@render ask4kButton(d)}{/if}
 					{:else if d.show}
 						<ActionButton icon="wish" label={d.ask ? t('discover.titlePage.askForToo', { name: d.name }) : t('discover.titlePage.askFor', { name: d.name })} caption={d.ask ? t('discover.titlePage.requestToo') : t('discover.titlePage.request')} primary onclick={() => askShow?.open(d.show as LookupShow)} />
 					{/if}
@@ -503,10 +535,15 @@
 			{/snippet}
 		</TitleHero>
 
+		{#snippet askCopyButton(td: TitleDetails)}
+			{#if td.kind === 'movie' && !td.neverAdd && (td.titleId ?? owned?.id) && td.copies && copyMissing(movieLines, td.copies)}
+				<ActionButton icon="wish" pill label={t('discover.titlePage.askFor', { name: td.name })} caption={t('discover.titlePage.request')} onclick={() => askMovieDialog?.open({ tmdb: td.tmdb, name: td.name, year: td.year, ask: td.ask, ask4k: td.ask4k, inLibrary: true, has4k: td.has4k, copies: td.copies, lineAsks: td.lineAsks })} data-testid="hero-ask-copy" />
+			{/if}
+		{/snippet}
 		{#snippet ask4kButton(td: TitleDetails)}
 			{@const offer = fourKMovies ? fourKOffer({ ...td, titleId: td.titleId ?? owned?.id }) : null}
 			{#if offer}
-				<ActionButton icon="wish" pill label={offer === 'asked' ? t('discover.titlePage.askedFor4k', { name: td.name }) : t('discover.titlePage.askFor4k', { name: td.name })} caption={phone ? '4K' : offer === 'asked' ? t('discover.titlePage.requested4kCaption') : t('discover.titlePage.request4k')} disabled={offer === 'asked'} onclick={() => askMovieDialog?.open({ tmdb: td.tmdb, name: td.name, year: td.year, ask: td.ask, ask4k: td.ask4k, fourKOnly: true, inLibrary: !!(td.titleId ?? owned?.id), has4k: td.has4k })} data-testid="hero-ask-4k" />
+				<ActionButton icon="wish" pill label={offer === 'asked' ? t('discover.titlePage.askedFor4k', { name: td.name }) : t('discover.titlePage.askFor4k', { name: td.name })} caption={phone ? '4K' : offer === 'asked' ? t('discover.titlePage.requested4kCaption') : t('discover.titlePage.request4k')} disabled={offer === 'asked'} onclick={() => askMovieDialog?.open({ tmdb: td.tmdb, name: td.name, year: td.year, ask: td.ask, ask4k: td.ask4k, fourKOnly: true, inLibrary: !!(td.titleId ?? owned?.id), has4k: td.has4k, copies: td.copies, lineAsks: td.lineAsks })} data-testid="hero-ask-4k" />
 			{/if}
 		{/snippet}
 		{#snippet castRow()}
@@ -636,7 +673,7 @@
 {#if manage}
 	{#if details?.movie}<CheckReleasesSheet bind:open={checkOpen} movie={details.movie} {folders} {rules} onpick={checkPicked} />{/if}
 	<AddMovieDialog bind:this={addMovie} {folders} {rules} {gateDefault} loaded={choicesLoaded} failed={choicesFailed} onretry={loadAddChoices} onadded={(_m, t, choose) => void added(t, choose)} />
-	<AddShowDialog bind:this={addShow} {folders} {rules} defaults={showDefaults} loaded={choicesLoaded} failed={choicesFailed} onretry={loadAddChoices} onadded={(_s, t) => added(t)} />
+	<AddShowDialog bind:this={addShow} {folders} {rules} defaults={showDefaults} loaded={choicesLoaded} failed={choicesFailed} onretry={loadAddChoices} onadded={(_s, t, choose) => void added(t, choose)} />
 {/if}
 {#if mayAsk}
 	<AskMovieDialog bind:this={askMovieDialog} onasked={(_m, r) => movieAsked(r)} onrefused={(_m, body) => { if (typeof body.server === 'string' && body.server) toasts.push(t('discover.titlePage.alreadyOnServer', { name: details?.name ?? kindWord, server: body.server }), 'info'); else if (typeof body.title_id === 'number') { toasts.push(t('discover.titlePage.alreadyInLibrary', { name: details?.name ?? kindWord }), 'info'); void goto(to(`/library/${body.title_id}`)); } }} />

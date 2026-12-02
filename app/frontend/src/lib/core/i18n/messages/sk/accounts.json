@@ -428,7 +428,10 @@
 	"accounts.language.offer": "Používať HolyArrs v jazyku {language}?",
 	"accounts.language.offerInstall": "Nainštalovať",
 	"accounts.language.offerKeep": "Ponechať angličtinu",
+	"accounts.language.stale": "Balík {language} je pre staršiu verziu HolyArrs, preto HolyArrs zobrazuje angličtinu. Nový ešte nevyšiel.",
 	"accounts.language.failed": "Váš jazyk sa nepodarilo stiahnuť, preto je HolyArrs v angličtine. Skúsi to znova automaticky.",
 	"accounts.language.retry": "Skúsiť znova",
-	"accounts.language.dismiss": "Zavrieť"
+	"accounts.language.dismiss": "Zavrieť",
+	"accounts.account.watchAdd": "Pridávať, o čo žiadam, do môjho zoznamu Plex na pozeranie",
+	"accounts.account.watchAddHint": "Znova sa odstráni, ak je žiadosť zamietnutá alebo stiahnutá."
 }
