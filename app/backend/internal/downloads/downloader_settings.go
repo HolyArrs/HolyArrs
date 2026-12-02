@@ -93,6 +93,10 @@ func Add(ctx context.Context, s *database.Store, v *secrets.Vault, in Input, by 
 	if err := fill(in, &d, true); err != nil {
 		return d, err
 	}
+	// A key is trimmed, a password never is: only these two adapters keep a key here.
+	if d.Adapter == "sabnzbd" || d.Adapter == "aria2" {
+		in.Secret = strings.TrimSpace(in.Secret)
+	}
 	if d.Adapter == "sabnzbd" && in.Secret == "" {
 		return d, ErrKeyNeed
 	}
@@ -139,6 +143,9 @@ func Change(ctx context.Context, s *database.Store, v *secrets.Vault, id int64, 
 		oldLogin := d.Username != ""
 		if err := fill(in, &d, false); err != nil {
 			return err
+		}
+		if d.Adapter == "sabnzbd" || d.Adapter == "aria2" {
+			in.Secret = strings.TrimSpace(in.Secret)
 		}
 		if hostOf(d.URL) != oldHost || !sameCategory(strings.Join(mainCategories(d), "/"), oldCat) {
 			n, err := activeCount(tx, id)

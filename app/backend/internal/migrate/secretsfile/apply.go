@@ -493,6 +493,9 @@ func (r *run) downloaders() {
 
 func (r *run) downloaderItem(item, adapter, name, addr, user, secret string, local, hasUser bool) {
 	addr, user = cleanURL(addr), trim(user)
+	if !hasUser {
+		secret = trim(secret)
+	}
 	if empty(addr, user, secret) {
 		r.add(item, Empty)
 		return
