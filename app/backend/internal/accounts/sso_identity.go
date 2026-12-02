@@ -137,14 +137,14 @@ func (a *Auth) ssoIdentityWith(ctx context.Context, kind, issuer, subject, displ
 				return err
 			}
 			if have > 0 {
-				log.Printf("auth: proxy name %q presented the jellyfin id of user %d, who already has a proxy link; refused", display, mid.id)
+				log.Printf("auth: a new proxy name presented the jellyfin id of user %d, who already has a proxy link; refused", mid.id)
 				return errNotAllowed
 			}
 			id, name, state = mid.id, mid.name, mid.state
 			if note, ok := ctx.Value(mediaNoteKey{}).(*mediaNote); ok {
 				*note = mediaNote{id, "proxy name " + outsideName(display) + " attached to " + name + " by their Jellyfin id", "sign_in_linked"}
 			}
-			log.Printf("auth: proxy name %q attached to user %d by their jellyfin id", display, id)
+			log.Printf("auth: a new proxy name was attached to user %d by their jellyfin id", id)
 		} else {
 			if !join {
 				return errNotAllowed
