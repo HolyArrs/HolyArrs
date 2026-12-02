@@ -162,21 +162,28 @@ func sourceLocalHost(sourceURL string, allowLocal bool) string {
 // prefetchTorrent reads a torrent link without following a magnet redirect. It
 // returns the magnet, or the link with the file, or the link alone if the read fails.
 func prefetchTorrent(ctx context.Context, link string, allowLocal bool, localHost string) (string, []byte) {
-	return prefetchTorrentHeader(ctx, link, allowLocal, localHost, nil)
+	link, file, _ := prefetchTorrentHeader(ctx, link, allowLocal, localHost, nil)
+	return link, file
 }
 
-func prefetchTorrentHeader(ctx context.Context, link string, allowLocal bool, localHost string, hdr http.Header) (string, []byte) {
+// prefetchTorrentHeader also returns the refusal when the link leads to an
+// address the Source may not reach, so the link is not handed on to be read
+// with the Source's local network access.
+func prefetchTorrentHeader(ctx context.Context, link string, allowLocal bool, localHost string, hdr http.Header) (string, []byte, error) {
 	file, magnet, err := fetchGrabLinkHeader(ctx, link, torrentFetchMax, nil, localHost, hdr)
+	if err == errLinkOtherLocal || err == errLinkLocal || err == errMetadataLink {
+		return link, nil, err
+	}
 	if err != nil {
-		return link, nil
+		return link, nil, nil
 	}
 	if magnet != "" {
 		if clean, _, err := safeMagnet(magnet, allowLocal); err == nil {
-			return clean, nil
+			return clean, nil, nil
 		}
-		return link, nil
+		return link, nil, nil
 	}
-	return link, file
+	return link, file, nil
 }
 
 // torrentFetchMax caps a .torrent read for Transmission, Deluge, rTorrent and aria2.
