@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "власника не можна видалити",
 	"server.accounts.you-cannot-delete-yourself": "не можна видалити себе",
 	"server.requests.give-every-quality-you-added-a": "дайте назву кожній доданій якості",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "у фільмів і в серіалів може бути щонайбільше по 8 якостей",
 	"server.requests.leave-at-least-one-quality-this": "залиште хоча б одну якість, яку ця людина може вибрати для фільмів, і одну для серіалів",
 	"server.discover.added-d-ago": "Додано {n} дн. тому",
@@ -2492,6 +2493,7 @@
 	"server.library.library-folder-of-files-are-gone-2": "Тека бібліотеки {label}: зникло {gone} із {known} файлів одразу; можливо, диск чи ресурс не змонтовано? Жодного файлу не позначено відсутнім",
 	"server.health.only-the-owner-may-change-the-2": "лише власник може змінити рівень журналу",
 	"server.library.emptied-from-in-the-holding-folder-2": "Очищено {k} з {day} у теці очікування: {folder}",
+	"server.requests.the-owner-has-not-turned-on-2": "власник не ввімкнув додавання до списків перегляду Plex у правилах запитів",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} відмовився прибрати завантаження: {why}. HolyArrs більше не просить: видаліть його знову, зберігши файли, або скасуйте видалення",
 	"server.downloads.removal-cancelled-the-download-stays-in": "Видалення скасовано; завантаження залишається в {name}"
 }

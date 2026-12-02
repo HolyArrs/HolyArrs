@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "īpašnieku nevar izdzēst",
 	"server.accounts.you-cannot-delete-yourself": "jūs nevarat izdzēst sevi",
 	"server.requests.give-every-quality-you-added-a": "piešķir nosaukumu katrai pievienotajai kvalitātei",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "filmām un seriāliem katram var būt ne vairāk kā 8 kvalitātes",
 	"server.requests.leave-at-least-one-quality-this": "atstāj vismaz vienu kvalitāti, ko šī persona var izvēlēties filmām, un vienu seriāliem",
 	"server.discover.added-d-ago": "Pievienots pirms {n} d.",
@@ -2492,6 +2493,7 @@
 	"server.library.library-folder-of-files-are-gone-2": "Bibliotēkas mape {label}: uzreiz pazuduši {gone} no {known} failiem; vai disks vai koplietojums nav pievienots? Neviens fails netika atzīmēts kā trūkstošs",
 	"server.health.only-the-owner-may-change-the-2": "tikai īpašnieks var mainīt žurnāla līmeni",
 	"server.library.emptied-from-in-the-holding-folder-2": "{k} iztukšoti no {day} aizturēšanas mapē: {folder}",
+	"server.requests.the-owner-has-not-turned-on-2": "īpašnieks nav ieslēdzis pievienošanu Plex vēlmju sarakstiem sadaļā Pieprasījumu noteikumi",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} atteicās noņemt lejupielādi: {why}. HolyArrs vairs nelūdz: noņemiet to vēlreiz, paturot failus, vai atceliet noņemšanu",
 	"server.downloads.removal-cancelled-the-download-stays-in": "Noņemšana atcelta; lejupielāde paliek {name}"
 }

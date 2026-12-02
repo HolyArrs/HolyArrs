@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "không thể xóa chủ sở hữu",
 	"server.accounts.you-cannot-delete-yourself": "bạn không thể tự xóa mình",
 	"server.requests.give-every-quality-you-added-a": "hãy đặt tên cho mỗi chất lượng bạn đã thêm",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "phim lẻ và phim bộ mỗi loại có tối đa 8 chất lượng",
 	"server.requests.leave-at-least-one-quality-this": "hãy để lại ít nhất một chất lượng người này có thể chọn cho phim và một cho chương trình",
 	"server.discover.added-d-ago": "Đã thêm {n} ngày trước",
@@ -2492,6 +2493,7 @@
 	"server.library.library-folder-of-files-are-gone-2": "Thư mục thư viện {label}: {gone} trên {known} tệp biến mất cùng lúc; có ổ đĩa hay thư mục chia sẻ nào chưa được gắn không? Không có tệp nào bị đánh dấu thiếu",
 	"server.health.only-the-owner-may-change-the-2": "chỉ chủ sở hữu mới được đổi mức nhật ký",
 	"server.library.emptied-from-in-the-holding-folder-2": "Đã dọn {k} khỏi {day} trong thư mục lưu giữ của {folder}",
+	"server.requests.the-owner-has-not-turned-on-2": "chủ sở hữu chưa bật thêm vào danh sách xem Plex trong Quy tắc yêu cầu",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} đã từ chối xóa lượt tải: {why}. HolyArrs ngừng yêu cầu: hãy xóa lại và giữ tệp, hoặc hủy việc xóa",
 	"server.downloads.removal-cancelled-the-download-stays-in": "Đã hủy việc xóa; lượt tải vẫn ở trong {name}"
 }

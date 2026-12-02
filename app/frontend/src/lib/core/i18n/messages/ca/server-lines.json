@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "el propietari no es pot suprimir",
 	"server.accounts.you-cannot-delete-yourself": "no et pots suprimir a tu mateix",
 	"server.requests.give-every-quality-you-added-a": "posa un nom a cada qualitat que has afegit",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "les pel·lícules i les sèries poden tenir com a màxim 8 qualitats cadascuna",
 	"server.requests.leave-at-least-one-quality-this": "deixa almenys una qualitat que aquesta persona pugui triar per a pel·lícules i una per a sèries",
 	"server.discover.added-d-ago": "Afegit fa {n} d",
@@ -2492,6 +2493,7 @@
 	"server.library.library-folder-of-files-are-gone-2": "Carpeta de la Biblioteca {label}: {gone} de {known} fitxers han desaparegut alhora; hi ha una unitat o recurs compartit sense muntar? No s'ha marcat cap fitxer com a absent",
 	"server.health.only-the-owner-may-change-the-2": "només el propietari pot canviar el nivell del registre",
 	"server.library.emptied-from-in-the-holding-folder-2": "S'han buidat {k} de {day} a la carpeta de retenció de {folder}",
+	"server.requests.the-owner-has-not-turned-on-2": "el propietari no ha activat afegir a les llistes de seguiment de Plex a les Regles de sol·licitud",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} s'ha negat a eliminar la baixada: {why}. HolyArrs deixa de demanar-ho: torna-la a eliminar conservant-ne els fitxers, o cancel·la l'eliminació",
 	"server.downloads.removal-cancelled-the-download-stays-in": "S'ha cancel·lat l'eliminació; la baixada es queda a {name}"
 }

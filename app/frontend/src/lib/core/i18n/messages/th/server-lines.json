@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "ลบเจ้าของไม่ได้",
 	"server.accounts.you-cannot-delete-yourself": "คุณลบตัวเองไม่ได้",
 	"server.requests.give-every-quality-you-added-a": "ตั้งชื่อให้ทุกคุณภาพที่คุณเพิ่ม",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "ภาพยนตร์และซีรีส์มีคุณภาพได้อย่างละไม่เกิน 8 แบบ",
 	"server.requests.leave-at-least-one-quality-this": "เหลือคุณภาพที่คนนี้เลือกได้อย่างน้อยหนึ่งอย่างสำหรับภาพยนตร์ และหนึ่งอย่างสำหรับซีรีส์",
 	"server.discover.added-d-ago": "เพิ่มเมื่อ {n} วันก่อน",
@@ -2492,6 +2493,7 @@
 	"server.library.library-folder-of-files-are-gone-2": "โฟลเดอร์ไลบรารี {label}: ไฟล์หายไป {gone} จาก {known} ไฟล์พร้อมกัน ไดรฟ์หรือแชร์ไม่ได้เมานต์หรือเปล่า ไม่มีไฟล์ถูกทำเครื่องหมายว่าหาย",
 	"server.health.only-the-owner-may-change-the-2": "เฉพาะเจ้าของเท่านั้นที่เปลี่ยนระดับบันทึกได้",
 	"server.library.emptied-from-in-the-holding-folder-2": "ล้าง {k} จาก {day} ในโฟลเดอร์พักไว้ของ {folder} แล้ว",
+	"server.requests.the-owner-has-not-turned-on-2": "เจ้าของยังไม่ได้เปิดการเพิ่มลงในรายการที่ต้องการดูของ Plex ในกฎการขอ",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} ปฏิเสธการลบการดาวน์โหลด: {why} HolyArrs จะหยุดขอ: ลบอีกครั้งโดยเก็บไฟล์ไว้ หรือยกเลิกการลบ",
 	"server.downloads.removal-cancelled-the-download-stays-in": "ยกเลิกการลบแล้ว การดาวน์โหลดยังอยู่ใน {name}"
 }

@@ -128,7 +128,7 @@
 		{#if ownHosts}
 			<label class="row wide">
 				<span class="small lab">{t('plugins.ownerHosts')}<span class="xs muted"> · {t('plugins.ownerHostsHelp')}</span></span>
-				<input class="input" type="text" dir="ltr" spellcheck="false" autocomplete="off" placeholder={p.id === 'tailscale' ? 'headscale.example.com:8080' : p.access?.actions?.includes('sources.subtitles') ? 'whisper:9000' : 'flaresolverr:8191'} bind:value={hosts} data-testid="plugin-owner-hosts" />
+				<input class="input" type="text" dir="ltr" spellcheck="false" autocomplete="off" placeholder={p.id === 'tailscale' ? 'headscale.example.com:8080' : p.access?.actions?.includes('sources.subtitles') ? 'whisper:9000' : p.access?.actions?.includes('sources.botcheck') ? 'flaresolverr:8191' : 'server:port'} bind:value={hosts} data-testid="plugin-owner-hosts" />
 			</label>
 		{/if}
 		</div>{/if}

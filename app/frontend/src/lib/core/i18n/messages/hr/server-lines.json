@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "vlasnik se ne može izbrisati",
 	"server.accounts.you-cannot-delete-yourself": "ne možete izbrisati sebe",
 	"server.requests.give-every-quality-you-added-a": "daj naziv svakoj kvaliteti koju si dodao",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "filmovi i serije mogu imati najviše po 8 kvaliteta",
 	"server.requests.leave-at-least-one-quality-this": "ostavi barem jednu kvalitetu koju ova osoba može odabrati za filmove i jednu za serije",
 	"server.discover.added-d-ago": "Dodano prije {n} d",
@@ -2492,6 +2493,7 @@
 	"server.library.library-folder-of-files-are-gone-2": "Mapa biblioteke {label}: odjednom je nestalo datoteka {gone} od {known}; nije li disk ili dijeljeni resurs nepovezan? Nijedna datoteka nije označena kao nestala",
 	"server.health.only-the-owner-may-change-the-2": "samo vlasnik može promijeniti razinu zapisnika",
 	"server.library.emptied-from-in-the-holding-folder-2": "Ispražnjeno: {k} iz {day} u mapi za zadržavanje ({folder})",
+	"server.requests.the-owner-has-not-turned-on-2": "vlasnik nije uključio dodavanje na Plex popise za gledanje u Pravilima zahtjeva",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} je odbio ukloniti preuzimanje: {why}. HolyArrs prestaje tražiti: ponovno ga uklonite i zadržite datoteke ili otkažite uklanjanje",
 	"server.downloads.removal-cancelled-the-download-stays-in": "Uklanjanje otkazano; preuzimanje ostaje u {name}"
 }

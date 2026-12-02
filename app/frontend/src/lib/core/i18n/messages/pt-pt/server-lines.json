@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "o proprietário não pode ser eliminado",
 	"server.accounts.you-cannot-delete-yourself": "não se pode eliminar a si próprio",
 	"server.requests.give-every-quality-you-added-a": "dê um nome a cada qualidade que adicionou",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "os filmes e as séries podem ter no máximo 8 qualidades cada",
 	"server.requests.leave-at-least-one-quality-this": "deixa pelo menos uma qualidade que esta pessoa possa escolher para filmes e uma para séries",
 	"server.discover.added-d-ago": "Adicionado há {n} d",
@@ -2492,6 +2493,7 @@
 	"server.library.library-folder-of-files-are-gone-2": "Pasta da Biblioteca {label}: {gone} de {known} ficheiros desapareceram de uma vez; um disco ou partilhamento não está montado? Nenhum ficheiro foi marcado como em falta",
 	"server.health.only-the-owner-may-change-the-2": "só o proprietário pode alterar o nível do registo",
 	"server.library.emptied-from-in-the-holding-folder-2": "{k} esvaziado(s) de {day} na pasta de retenção de {folder}",
+	"server.requests.the-owner-has-not-turned-on-2": "o proprietário não ativou a adição às watchlists do Plex em Regras de pedidos",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} recusou-se a remover o download: {why}. O HolyArrs deixa de pedir: remova-o novamente mantendo os ficheiros, ou cancele a remoção",
 	"server.downloads.removal-cancelled-the-download-stays-in": "Remoção cancelada; o download continua em {name}"
 }

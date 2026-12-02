@@ -50,6 +50,8 @@ RemainingSizeHi
 RemainingSizeLo
 Response
 ScriptStatus
+SearchResult
+SearchResults
 SeriesId
 ServerName
 Source
@@ -93,6 +95,7 @@ addImportListExclusion
 addOptions
 add_cgnat
 add_home_ranges
+add_on
 added
 added_at
 added_names
@@ -743,6 +746,7 @@ flatrate
 folder
 folderName
 folderPath
+folder_id
 folder_moved
 folder_name
 folder_path
@@ -1071,6 +1075,7 @@ limit_down
 limit_up
 limits
 line
+line_asks
 lines
 link
 linked
@@ -1414,6 +1419,7 @@ outside_recent
 overlap
 overview
 overviewTranslations
+own_copy
 own_keys_note
 own_only
 owned
@@ -1527,6 +1533,7 @@ plex
 plex_available
 plex_friends
 plex_name
+plex_watchlist_add
 plex_watchlists
 plex_watchlists_everyone
 plugin
