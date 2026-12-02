@@ -2491,5 +2491,7 @@
 	"server.library.a-library-file-was-saved-to": "Meediakogu fail salvestati seadmesse",
 	"server.library.library-folder-of-files-are-gone-2": "Meediakogu kaust {label}: {gone} / {known} faili on korraga kadunud; kas ketas või jagatud kaust on ühendamata? Ühtegi faili ei märgitud puuduvaks",
 	"server.health.only-the-owner-may-change-the-2": "ainult omanik saab logi taset muuta",
-	"server.library.emptied-from-in-the-holding-folder-2": "{k} tühjendati kaustast {day} kausta {folder} ooteruumis"
+	"server.library.emptied-from-in-the-holding-folder-2": "{k} tühjendati kaustast {day} kausta {folder} ooteruumis",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "Allalaadija {name} keeldus allalaadimist eemaldamast: {why}. HolyArrs lõpetab küsimise: eemalda see uuesti faile alles jättes või tühista eemaldamine",
+	"server.downloads.removal-cancelled-the-download-stays-in": "Eemaldamine tühistati; allalaadimine jääb allalaadijasse {name}"
 }

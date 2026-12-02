@@ -24,6 +24,7 @@ func (a *Web) downloadsRoutes(m *http.ServeMux) {
 	m.HandleFunc("POST /api/v1/downloads/{id}/remove", a.removeDownload)
 	m.HandleFunc("POST /api/v1/downloads/{id}/import", a.importDownload)
 	m.HandleFunc("POST /api/v1/downloads/clear-now", a.clearNow)
+	m.HandleFunc("POST /api/v1/downloads/{id}/cancel-removal", a.cancelRemoval)
 	m.HandleFunc("GET /api/v1/needs-decision", a.needsDecision)
 	a.downloadControlRoutes(m)
 	a.clientMatchRoutes(m)

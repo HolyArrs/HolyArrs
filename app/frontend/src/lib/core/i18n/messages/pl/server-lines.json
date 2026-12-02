@@ -2491,5 +2491,7 @@
 	"server.library.a-library-file-was-saved-to": "Plik z biblioteki został zapisany na urządzeniu",
 	"server.library.library-folder-of-files-are-gone-2": "Folder biblioteki {label}: {gone} z {known} plików zniknęło naraz; czy dysk lub udział nie jest zamontowany? Żaden plik nie został oznaczony jako brakujący",
 	"server.health.only-the-owner-may-change-the-2": "tylko właściciel może zmienić poziom dziennika",
-	"server.library.emptied-from-in-the-holding-folder-2": "Opróżniono {k} z {day} w folderze przechowywania: {folder}"
+	"server.library.emptied-from-in-the-holding-folder-2": "Opróżniono {k} z {day} w folderze przechowywania: {folder}",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} odmówił usunięcia pobierania: {why}. HolyArrs przestaje prosić: usuń je ponownie, zachowując pliki, albo anuluj usuwanie",
+	"server.downloads.removal-cancelled-the-download-stays-in": "Usuwanie anulowane; pobieranie zostaje w {name}"
 }

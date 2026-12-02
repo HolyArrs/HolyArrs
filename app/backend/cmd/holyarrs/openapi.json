@@ -16507,6 +16507,56 @@
         "x-holyarrs-scope": "read"
       }
     },
+    "/api/v1/downloads/{id}/cancel-removal": {
+      "post": {
+        "description": "Drops a removal from the Downloader that is still waiting, such as one the Downloader refused: HolyArrs stops asking, and the job stays in the Downloader, where it shows as the Downloader's own again.",
+        "operationId": "cancelDownloadRemoval",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "cancelled": {
+                      "type": "boolean"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Cancelled."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No removal from the Downloader is waiting for this download."
+          }
+        },
+        "summary": "Cancel a waiting removal",
+        "tags": [
+          "Downloaders"
+        ],
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "write"
+      }
+    },
     "/api/v1/downloads/{id}/detail": {
       "get": {
         "description": "What HolyArrs knows about the download, its own log lines, and the torrent client's detail while the download is active.",
@@ -16942,7 +16992,7 @@
     },
     "/api/v1/downloads/{id}/remove": {
       "post": {
-        "description": "Takes a Download away by hand, an active one or a finished (seeding) one on a Downloader HolyArrs may change: removed from the Downloader (with its files when delete_files), the Release turned down when turn_down, and the movie searched again when turn_down and search_again; otherwise it goes back to wanted. Missing choices come from Settings > Downloaders.",
+        "description": "Takes a Download away by hand, an active one or a finished (seeding) one on a Downloader HolyArrs may change: removed from the Downloader (with its files when delete_files), the Release turned down when turn_down, and the movie searched again when turn_down and search_again; otherwise it goes back to wanted. Missing choices come from Settings > Downloaders. On a Download already removed whose removal from the Downloader still waits (one the Downloader refused, say), it asks the Downloader again at once with delete_files as now given; client_note says if it failed again.",
         "operationId": "removeDownload",
         "parameters": [
           {

@@ -2491,5 +2491,7 @@
 	"server.library.a-library-file-was-saved-to": "Datoteka iz biblioteke spremljena je na uređaj",
 	"server.library.library-folder-of-files-are-gone-2": "Mapa biblioteke {label}: odjednom je nestalo datoteka {gone} od {known}; nije li disk ili dijeljeni resurs nepovezan? Nijedna datoteka nije označena kao nestala",
 	"server.health.only-the-owner-may-change-the-2": "samo vlasnik može promijeniti razinu zapisnika",
-	"server.library.emptied-from-in-the-holding-folder-2": "Ispražnjeno: {k} iz {day} u mapi za zadržavanje ({folder})"
+	"server.library.emptied-from-in-the-holding-folder-2": "Ispražnjeno: {k} iz {day} u mapi za zadržavanje ({folder})",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} je odbio ukloniti preuzimanje: {why}. HolyArrs prestaje tražiti: ponovno ga uklonite i zadržite datoteke ili otkažite uklanjanje",
+	"server.downloads.removal-cancelled-the-download-stays-in": "Uklanjanje otkazano; preuzimanje ostaje u {name}"
 }

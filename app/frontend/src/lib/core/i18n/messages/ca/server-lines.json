@@ -2491,5 +2491,7 @@
 	"server.library.a-library-file-was-saved-to": "S’ha desat un fitxer de la Biblioteca en un dispositiu",
 	"server.library.library-folder-of-files-are-gone-2": "Carpeta de la Biblioteca {label}: {gone} de {known} fitxers han desaparegut alhora; hi ha una unitat o recurs compartit sense muntar? No s'ha marcat cap fitxer com a absent",
 	"server.health.only-the-owner-may-change-the-2": "només el propietari pot canviar el nivell del registre",
-	"server.library.emptied-from-in-the-holding-folder-2": "S'han buidat {k} de {day} a la carpeta de retenció de {folder}"
+	"server.library.emptied-from-in-the-holding-folder-2": "S'han buidat {k} de {day} a la carpeta de retenció de {folder}",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} s'ha negat a eliminar la baixada: {why}. HolyArrs deixa de demanar-ho: torna-la a eliminar conservant-ne els fitxers, o cancel·la l'eliminació",
+	"server.downloads.removal-cancelled-the-download-stays-in": "S'ha cancel·lat l'eliminació; la baixada es queda a {name}"
 }

@@ -2491,5 +2491,7 @@
 	"server.library.a-library-file-was-saved-to": "En bibliotekfil ble lagret på en enhet",
 	"server.library.library-folder-of-files-are-gone-2": "Bibliotekmappen {label}: {gone} av {known} filer er borte på en gang. Er en stasjon eller deling ikke montert? Ingen fil ble markert som manglende",
 	"server.health.only-the-owner-may-change-the-2": "bare eieren kan endre loggnivået",
-	"server.library.emptied-from-in-the-holding-folder-2": "Tømte {k} fra {day} i oppbevaringsmappen til {folder}"
+	"server.library.emptied-from-in-the-holding-folder-2": "Tømte {k} fra {day} i oppbevaringsmappen til {folder}",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} nektet å fjerne nedlastingen: {why}. HolyArrs slutter å spørre: fjern den igjen og behold filene, eller avbryt fjerningen",
+	"server.downloads.removal-cancelled-the-download-stays-in": "Fjerningen er avbrutt; nedlastingen blir værende i {name}"
 }

@@ -2491,5 +2491,7 @@
 	"server.library.a-library-file-was-saved-to": "একটি লাইব্রেরি ফাইল একটি ডিভাইসে সংরক্ষণ করা হয়েছে",
 	"server.library.library-folder-of-files-are-gone-2": "লাইব্রেরি ফোল্ডার {label}: {known}টি ফাইলের মধ্যে {gone}টি একসঙ্গে নেই; কোনো ড্রাইভ বা শেয়ার মাউন্ট করা নেই কি? কোনো ফাইল নেই বলে চিহ্নিত হয়নি",
 	"server.health.only-the-owner-may-change-the-2": "শুধু মালিক লগ লেভেল বদলাতে পারেন",
-	"server.library.emptied-from-in-the-holding-folder-2": "{folder}-এর হোল্ডিং ফোল্ডারে {day} থেকে {k}টি খালি করা হয়েছে"
+	"server.library.emptied-from-in-the-holding-folder-2": "{folder}-এর হোল্ডিং ফোল্ডারে {day} থেকে {k}টি খালি করা হয়েছে",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} ডাউনলোড সরাতে অস্বীকার করেছে: {why}। HolyArrs আর চাইবে না: ফাইল রেখে আবার সরান, অথবা সরানো বাতিল করুন",
+	"server.downloads.removal-cancelled-the-download-stays-in": "সরানো বাতিল হয়েছে; ডাউনলোডটি {name}-এ থাকছে"
 }

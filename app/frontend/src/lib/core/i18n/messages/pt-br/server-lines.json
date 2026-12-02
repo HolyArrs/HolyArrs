@@ -2491,5 +2491,7 @@
 	"server.library.a-library-file-was-saved-to": "Um arquivo da Biblioteca foi salvo em um dispositivo",
 	"server.library.library-folder-of-files-are-gone-2": "Pasta da Biblioteca {label}: {gone} de {known} arquivos sumiram de uma vez; um disco ou compartilhamento não está montado? Nenhum arquivo foi marcado como faltando",
 	"server.health.only-the-owner-may-change-the-2": "só o dono pode alterar o nível do log",
-	"server.library.emptied-from-in-the-holding-folder-2": "{k} esvaziado(s) de {day} na pasta de retenção de {folder}"
+	"server.library.emptied-from-in-the-holding-folder-2": "{k} esvaziado(s) de {day} na pasta de retenção de {folder}",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} se recusou a remover o download: {why}. O HolyArrs para de pedir: remova de novo mantendo os arquivos, ou cancele a remoção",
+	"server.downloads.removal-cancelled-the-download-stays-in": "Remoção cancelada; o download continua em {name}"
 }

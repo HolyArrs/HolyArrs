@@ -2491,5 +2491,7 @@
 	"server.library.a-library-file-was-saved-to": "Sebuah file pustaka disimpan ke perangkat",
 	"server.library.library-folder-of-files-are-gone-2": "Folder pustaka {label}: {gone} dari {known} file hilang sekaligus; apakah drive atau share belum terpasang? Tidak ada file yang ditandai hilang",
 	"server.health.only-the-owner-may-change-the-2": "hanya pemilik yang boleh mengubah tingkat log",
-	"server.library.emptied-from-in-the-holding-folder-2": "{k} dikosongkan dari {day} di folder penampungan {folder}"
+	"server.library.emptied-from-in-the-holding-folder-2": "{k} dikosongkan dari {day} di folder penampungan {folder}",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} menolak menghapus unduhan: {why}. HolyArrs berhenti meminta: hapus lagi dengan menyimpan filenya, atau batalkan penghapusan",
+	"server.downloads.removal-cancelled-the-download-stays-in": "Penghapusan dibatalkan; unduhan tetap ada di {name}"
 }

@@ -2491,5 +2491,7 @@
 	"server.library.a-library-file-was-saved-to": "Un fichier de la bibliothèque a été enregistré sur un appareil",
 	"server.library.library-folder-of-files-are-gone-2": "Dossier de bibliothèque {label} : {gone} fichiers sur {known} ont disparu d'un coup ; un disque ou un partage n'est-il pas monté ? Aucun fichier n'a été marqué manquant",
 	"server.health.only-the-owner-may-change-the-2": "seul le propriétaire peut modifier le niveau du journal",
-	"server.library.emptied-from-in-the-holding-folder-2": "{k} vidé(s) de {day} dans le dossier de rétention de {folder}"
+	"server.library.emptied-from-in-the-holding-folder-2": "{k} vidé(s) de {day} dans le dossier de rétention de {folder}",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} a refusé de retirer le téléchargement : {why}. HolyArrs arrête de le demander : retirez-le à nouveau en gardant ses fichiers, ou annulez le retrait",
+	"server.downloads.removal-cancelled-the-download-stays-in": "Retrait annulé ; le téléchargement reste dans {name}"
 }

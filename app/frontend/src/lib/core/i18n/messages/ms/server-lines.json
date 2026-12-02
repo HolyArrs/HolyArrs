@@ -2491,5 +2491,7 @@
 	"server.library.a-library-file-was-saved-to": "Fail pustaka telah disimpan ke peranti",
 	"server.library.library-folder-of-files-are-gone-2": "Folder pustaka {label}: {gone} daripada {known} fail hilang serta-merta; adakah pemacu atau kongsi tidak dipasang? Tiada fail ditandakan hilang",
 	"server.health.only-the-owner-may-change-the-2": "hanya pemilik boleh menukar tahap log",
-	"server.library.emptied-from-in-the-holding-folder-2": "{k} dikosongkan daripada {day} dalam folder penahan {folder}"
+	"server.library.emptied-from-in-the-holding-folder-2": "{k} dikosongkan daripada {day} dalam folder penahan {folder}",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} enggan membuang muat turun: {why}. HolyArrs berhenti meminta: buang semula dengan mengekalkan failnya, atau batalkan pembuangan",
+	"server.downloads.removal-cancelled-the-download-stays-in": "Pembuangan dibatalkan; muat turun kekal dalam {name}"
 }

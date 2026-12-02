@@ -2491,5 +2491,7 @@
 	"server.library.a-library-file-was-saved-to": "ライブラリのファイルをデバイスに保存しました",
 	"server.library.library-folder-of-files-are-gone-2": "ライブラリフォルダー {label}: {known} 件のファイルのうち {gone} 件が一度になくなりました。ドライブや共有がマウントされていませんか?ファイルは不足としてマークされていません",
 	"server.health.only-the-owner-may-change-the-2": "ログレベルを変更できるのはオーナーだけです",
-	"server.library.emptied-from-in-the-holding-folder-2": "{folder} の保留フォルダー内の {day} から {k} を空にしました"
+	"server.library.emptied-from-in-the-holding-folder-2": "{folder} の保留フォルダー内の {day} から {k} を空にしました",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} がダウンロードの削除を拒否しました：{why}。HolyArrs は依頼をやめます。ファイルを残して削除し直すか、削除を取り消してください",
+	"server.downloads.removal-cancelled-the-download-stays-in": "削除を取り消しました。ダウンロードは {name} に残ります"
 }
