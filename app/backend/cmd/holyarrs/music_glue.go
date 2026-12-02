@@ -93,6 +93,9 @@ func (a *handlers) trackSlots(ctx context.Context, db *sql.DB, p mediafiles.Part
 
 // pluginFolderOf is the plugins' FolderOf, nil before they are set up.
 func (a *handlers) pluginFolderOf() discover.FolderOf {
+	if a.s.PluginFolderOf != nil {
+		return a.s.PluginFolderOf
+	}
 	if a.s.Plugins == nil {
 		return nil
 	}
