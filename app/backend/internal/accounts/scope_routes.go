@@ -263,6 +263,8 @@ func init() {
 		"GET /api/v1/collections",
 		"GET /api/v1/collections/{id}",
 		"GET /api/v1/library/copies",
+		"GET /api/v1/library/leaving-soon",
+		"GET /api/v1/titles/{id}/keep",
 		"GET /api/v1/reports",
 		// The Allow page reads what is asking; allowing it needs a fresh password.
 		"GET /api/v1/auth/ai-connect",
