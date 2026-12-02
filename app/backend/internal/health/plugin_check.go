@@ -5,7 +5,7 @@ import (
 	"slices"
 )
 
-// pluginChecks is one warning per plugin whose import check (#995) failed
+// pluginChecks is one warning per plugin whose import check failed
 // last time, until it answers again.
 func (e *Engine) pluginChecks(ctx context.Context) ([]Result, error) {
 	if e.PluginTrouble == nil {

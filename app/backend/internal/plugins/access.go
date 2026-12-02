@@ -52,7 +52,7 @@ type Approval struct {
 	Events []string `json:"events,omitempty"`
 	// ImportCheckHold: when this import-check plugin cannot answer (stopped,
 	// too slow, a bad answer), hold the download in Review instead of
-	// importing it unchecked (#995).
+	// importing it unchecked.
 	ImportCheckHold bool `json:"import_check_hold,omitempty"`
 }
 
@@ -639,7 +639,7 @@ func (e *Engine) GrantedFolders(id string) []string {
 }
 
 // ImportCheckHolders are the plugins that may check imports and whose owner
-// chose to hold a download in Review when they cannot answer (#995): turned
+// chose to hold a download in Review when they cannot answer: turned
 // on, approved, and granted sources.import-check.
 func (e *Engine) ImportCheckHolders() []string {
 	if e.init() != nil {

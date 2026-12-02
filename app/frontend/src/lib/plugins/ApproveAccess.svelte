@@ -17,7 +17,7 @@
 	const needs = $derived(p.needs_approval ?? []);
 	const warns = $derived(scopeWarnings(p.scope_groups));
 	const ownHosts = $derived(takesOwnerHosts(p));
-	// An import-check plugin (#995): the owner chooses what happens when it cannot answer.
+	// An import-check plugin: the owner chooses what happens when it cannot answer.
 	const checksImports = $derived(!!p.access?.actions?.includes('sources.import-check'));
 	let hold = $state(false);
 	// The select's answer for each folder: a Library path, an empty choice, or the typed path; the typed boxes live apart.

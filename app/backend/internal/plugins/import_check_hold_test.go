@@ -6,7 +6,7 @@ import (
 	"testing"
 )
 
-// The owner's "hold downloads when it can't check them" choice (#995) is
+// The owner's "hold downloads when it can't check them" choice is
 // saved with the approval, kept when a later approval leaves it out, and
 // only an enabled plugin granted sources.import-check counts as a holder.
 func TestImportCheckHoldChoice(t *testing.T) {

@@ -50,8 +50,8 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 	if err := database.Get(ctx, db, "slots", d.SlotIDs[0], &sl); err != nil {
 		return nil, err
 	}
-	var kind, titleState, titleName string
-	if err := db.QueryRowContext(ctx, "SELECT t.kind, t.state, t.name FROM items i JOIN titles t ON t.id = i.title_id WHERE i.id = ?", sl.ItemID).Scan(&kind, &titleState, &titleName); err != nil {
+	var kind, titleState string
+	if err := db.QueryRowContext(ctx, "SELECT t.kind, t.state FROM items i JOIN titles t ON t.id = i.title_id WHERE i.id = ?", sl.ItemID).Scan(&kind, &titleState); err != nil {
 		return nil, err
 	}
 	if titleState == "removed" || sl.State == mediafiles.SlotRemoved {
@@ -65,7 +65,7 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 		// A check can take minutes: other imports must not wait behind it.
 		unlock()
 		unlock = func() {} // a panic in the check must not unlock twice
-		imp, handled, err := im.checkBeforeImport(ctx, d, dr, sl, checkKind, titleName, by)
+		imp, handled, err := im.checkBeforeImport(ctx, d, dr, sl, checkKind, by)
 		unlock = im.Store.LockFiles()
 		if handled || err != nil {
 			return imp, err

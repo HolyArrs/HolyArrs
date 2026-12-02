@@ -530,7 +530,7 @@ test('plugins: approving sends every folder it asked for', async ({ browser }) =
 	await page.context().close();
 });
 
-// An import-check plugin (#995): the red "Can stop imports" warning shows where access is approved, with the
+// An import-check plugin: the red "Can stop imports" warning shows where access is approved, with the
 // switch to hold downloads when it can't check them; it reads the saved choice and sends the new one.
 // Other plugins show neither. Checked at 1280 and on a phone.
 test('plugins: import check warning and hold switch', async ({ browser }) => {

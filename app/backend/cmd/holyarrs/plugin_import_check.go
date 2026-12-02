@@ -6,6 +6,7 @@ import (
 	"slices"
 	"sync"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/health"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/plugins"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/plugins/hooks"
@@ -50,7 +51,9 @@ func (t *importCheckTrouble) Now() map[string]string {
 // answer wins (reject, then review, then pass). A plugin that is down, too
 // slow or answers badly shows in Health until it answers again; the import
 // goes on, or waits in Review when the owner chose that for the plugin.
-func wireImportCheck(im *importer.Importer, b *hooks.Broker, engine func() *plugins.Engine, trouble *importCheckTrouble) {
+func wireImportCheck(im *importer.Importer, b *hooks.Broker, engine func() *plugins.Engine, he *health.Engine) *importCheckTrouble {
+	trouble := &importCheckTrouble{}
+	he.PluginTrouble = trouble.Now
 	im.Check = func(ctx context.Context, ask importer.CheckAsk) importer.CheckAnswer {
 		var holders []string
 		if e := engine(); e != nil {
@@ -58,6 +61,7 @@ func wireImportCheck(im *importer.Importer, b *hooks.Broker, engine func() *plug
 		}
 		return checkAll(ctx, b, holders, func(id string) hooks.ImportCheckJob { return importCheckJob(ask, engine(), id) }, trouble)
 	}
+	return trouble
 }
 
 // checkAll asks every live import-check plugin about one download and

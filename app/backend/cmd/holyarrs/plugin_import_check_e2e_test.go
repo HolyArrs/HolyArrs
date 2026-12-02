@@ -13,13 +13,14 @@ import (
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/secrets"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/health"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/plugins"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/plugins/hooks"
 )
 
-// TestPluginImportCheckEndToEnd (#995): a fake checker plugin, polling over
+// TestPluginImportCheckEndToEnd: a fake checker plugin, polling over
 // HTTP with its token, gets the album job (tracks with lengths) and its
 // reject comes back to the importer with the plugin named. A plugin
 // without sources.import-check gets 403 and is never asked.
@@ -58,8 +59,7 @@ func TestPluginImportCheckEndToEnd(t *testing.T) {
 	waitProvider(t, reg, hooks.ImportCheck, "fp")
 
 	im := &importer.Importer{}
-	var tr importCheckTrouble
-	wireImportCheck(im, reg.Broker, func() *plugins.Engine { return nil }, &tr)
+	tr := wireImportCheck(im, reg.Broker, func() *plugins.Engine { return nil }, &health.Engine{})
 	rel := int64(9)
 	ans := im.Check(ctx, importer.CheckAsk{Download: domain.Download{Meta: database.Meta{ID: 5}, ReleaseID: &rel}, Protocol: "torrent", Kind: "album", Title: "Lab Band",
 		Album: "First Light", Tracks: []importer.CheckTrack{{Disc: 1, Number: 1, Title: "Dawn", Seconds: 183}}, Files: []string{"/downloads/x/01.flac"}})

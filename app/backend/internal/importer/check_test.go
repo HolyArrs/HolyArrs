@@ -12,7 +12,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
-// A plugin that checks finished downloads (#995) decides before anything is
+// A plugin that checks finished downloads decides before anything is
 // placed: pass imports as usual, review holds the download in Review with
 // its files untouched, reject turns the Release down and searches again, and
 // no plugin (or nil Check) changes nothing.
@@ -146,7 +146,7 @@ func TestPluginCheckPanicKeepsLock(t *testing.T) {
 	unlock()
 }
 
-// An album download (#995): the plugin gets the album, its tracks in disc
+// An album download: the plugin gets the album, its tracks in disc
 // and track order with their lengths, and every file; review holds every
 // track and reject turns the Release down for every track. The check still
 // runs when the first track is no longer waiting but others are.
