@@ -31,7 +31,7 @@ func pressingOf(t *testing.T, s *database.Store, partID int64, mbid string) doma
 	return ps[0]
 }
 
-// TestKeepEdition (#737): keeping the deluxe edition of Old Days next to the
+// TestKeepEdition: keeping the deluxe edition of Old Days next to the
 // US CD gives it its own album row with its own four tracks and Slots; the
 // album keeps its three. Both survive a refresh, the extra row keeps the
 // deluxe, and the album's rule never picks the kept deluxe again.

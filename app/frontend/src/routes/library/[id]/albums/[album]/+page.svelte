@@ -235,7 +235,7 @@
 			busy = '';
 		}
 	}
-	// Keep both (#737): the picked edition becomes its own album, with its own tracks and folder; this album stays as it is.
+	// Keep both: the picked edition becomes its own album, with its own tracks and folder; this album stays as it is.
 	async function keepBoth() {
 		editionOpen = false;
 		busy = 'pressing';

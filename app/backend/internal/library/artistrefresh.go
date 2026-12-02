@@ -447,7 +447,7 @@ type AlbumSummary struct {
 	Pressings      int        `json:"pressings"`
 	Pressing       string     `json:"pressing,omitempty"` // the chosen Pressing, named
 	PressingID     int64      `json:"pressing_id,omitempty"`
-	Edition        bool       `json:"edition,omitempty"` // an extra edition kept as its own album (#737)
+	Edition        bool       `json:"edition,omitempty"` // an extra edition kept as its own album
 	Tracks         int        `json:"tracks"`
 	InLibrary      int        `json:"in_library"`    // tracks with a file in the main Version
 	Missing        int        `json:"missing"`       // out, kept up to date, no file yet

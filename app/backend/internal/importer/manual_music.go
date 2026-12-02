@@ -390,7 +390,7 @@ func (ml *musicLibrary) guessMusicByHand(ctx context.Context, f *ByHandFile) err
 
 // album finds the album by its MusicBrainz ids, then by the album tag, then by the folder name.
 func (a *musicArtist) album(tg tags.Tags, dirAlbum string, dirYear int) (*musicAlbum, string, bool) {
-	// An edition kept as its own album row (#737) wins its release id.
+	// An edition kept as its own album row wins its release id.
 	for _, al := range a.albums {
 		if ed := al.part.Edition(); ed != "" && tg.ReleaseID != "" && strings.EqualFold(ed, tg.ReleaseID) {
 			return al, "", false

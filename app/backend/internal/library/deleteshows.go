@@ -375,7 +375,7 @@ func (s *Service) RemoveEpisodes(ctx context.Context, titleID int64, sc RemoveSc
 				return err
 			}
 		}
-		// A kept extra edition (#737) with no file left goes entirely, so
+		// A kept extra edition with no file left goes entirely, so
 		// it is not listed again; the album itself always stays.
 		if sc.AlbumID != nil {
 			var ed sql.NullString

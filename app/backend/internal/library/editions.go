@@ -23,7 +23,7 @@ var (
 // KeepEdition keeps one more edition (a Pressing) of an album as its own
 // album row: its own tracks, folder, searching and completion, next to the
 // album. The new row follows the album on every refresh and keeps that
-// edition (#737).
+// edition.
 func (s *Service) KeepEdition(ctx context.Context, partID, pressingID int64, by domain.Actor) (mediafiles.Part, error) {
 	var e mediafiles.Part
 	var t mediafiles.Title

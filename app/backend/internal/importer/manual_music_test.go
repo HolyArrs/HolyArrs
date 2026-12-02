@@ -623,7 +623,7 @@ func TestSameSongAndEdition(t *testing.T) {
 	}
 }
 
-// An edition kept as its own album row (#737) takes the files tagged with
+// An edition kept as its own album row takes the files tagged with
 // its release id; files tagged only with the album's id stay with the album.
 func TestByHandMusicKeptEdition(t *testing.T) {
 	w := musicSetup(t)

@@ -13,7 +13,7 @@ import (
 // route: PUT /api/v1/albums/{id}
 //
 // {"keep_edition": <pressing>} keeps the deluxe of First Light as its own
-// album (#737): 201 with the new album, listed next to the album; keeping
+// album: 201 with the new album, listed next to the album; keeping
 // it twice, the album's own edition, or mixing fields is refused.
 func TestKeepEditionRoute(t *testing.T) {
 	t.Parallel()
