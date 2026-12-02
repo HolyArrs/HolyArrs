@@ -405,5 +405,16 @@
     "signed_at": "2026-12-02T10:15:59Z",
     "cla_version": "1.0",
     "cla_sha": "4309bdf4bf980395b9a4152b55d579ab4a4f07dc"
+  },
+  {
+    "id": 50399426,
+    "login": "baptiste-gislot",
+    "pull_request": 1300,
+    "comment": "https://github.com/HolyArrs/HolyArrs/pull/1300#issuecomment-7346197668",
+    "comment_id": 7346197668,
+    "text": "I have read the CLA and I agree to it.",
+    "signed_at": "2026-12-02T12:59:56Z",
+    "cla_version": "1.0",
+    "cla_sha": "4309bdf4bf980395b9a4152b55d579ab4a4f07dc"
   }
 ]
