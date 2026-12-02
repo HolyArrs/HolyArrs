@@ -388,15 +388,32 @@ test("variants: qBittorrent sign-in, backup file, Stop reading and Forget", asyn
   // A file picked in the browser is sent as is, named in the address; the path box locks while one is picked.
   await sheet.getByLabel("Path on the server", { exact: true }).fill("");
   sent = null;
-  await sheet.getByTestId("backup-file").setInputFiles({ name: "qBittorrent.conf", mimeType: "text/plain", buffer: Buffer.from("[Preferences]") });
+  await sheet.getByTestId("backup-file").setInputFiles({ name: "qBittorrent.conf", mimeType: "text/plain", buffer: Buffer.from("[Preferences]\nWebUI\\Port=8081\n") });
   await expect(sheet.getByText("qBittorrent.conf", { exact: true })).toBeVisible();
   await expect(sheet.getByLabel("Path on the server", { exact: true })).toBeDisabled();
   await sheet.getByRole("button", { name: "Add qBittorrent" }).click();
   await expect.poll(() => sent?.url ?? "").toContain("/api/v1/migrate/read?kind=qbittorrent&name=qBittorrent.conf");
   expect(sent!.type).toBe("application/octet-stream");
-  expect(sent!.body).toBe("[Preferences]");
+  expect(sent!.body).toBe("[Preferences]\nWebUI\\Port=8081\n");
   await page.unroute("**/api/v1/migrate/read**");
-  await sheet.getByLabel("Read from", { exact: true }).selectOption("api");
+
+  // For real: the picked file reaches the server, is read as a backup and keeps no key;
+  // Edit on that read opens on the backup again (no Read from choice), then it is forgotten.
+  await sheet.getByRole("button", { name: "Add qBittorrent" }).click();
+  await expect(sheet).toBeHidden();
+  await expect(page.getByTestId("read-row")).toHaveCount(before + 1);
+  await page.getByRole("button", { name: /^Edit qBittorrent/ }).first().click();
+  const edit = readSheet(page);
+  await expect(edit.getByText("Choose file", { exact: true })).toBeVisible();
+  await expect(edit.getByLabel("Path on the server", { exact: true })).toBeVisible();
+  await expect(edit.getByLabel("Read from", { exact: true })).toHaveCount(0);
+  await expect(edit.getByLabel("API key", { exact: true })).toHaveCount(0);
+  await edit.getByRole("button", { name: "Cancel" }).click();
+  await expect(edit).toBeHidden();
+  await page.getByRole("button", { name: /^Forget the qBittorrent read from/ }).first().click();
+  await page.getByRole("dialog", { name: /^Forget this .+ read\?$/ }).getByRole("button", { name: "Remove", exact: true }).click();
+  await expect(page.getByTestId("read-row")).toHaveCount(before);
+  await page.getByRole("button", { name: "Add an app" }).first().click();
 
   await sheet.getByLabel("App", { exact: true }).selectOption("radarr");
   await noSidewaysScroll(page);

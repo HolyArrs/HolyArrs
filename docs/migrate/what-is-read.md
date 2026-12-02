@@ -31,7 +31,7 @@ Old apps usually live on your home network, so turn on the local network switch 
 
 ### From a backup
 
-In the Add an app sheet, pick **From a backup** under **Read from**. Then either choose the backup file on your computer (**Choose file**: it is sent to HolyArrs, read, and deleted straight after), or type its full path on the HolyArrs server under **Path on the server**. A config folder can only be read by its path. Through the API, send `path` instead of `url` and `key`, or send the file itself (see **API** below). Either way, one of these:
+In the Add an app sheet, pick **From a backup** under **Read from**. Then either choose the backup file on your computer (**Choose file**: it is sent to HolyArrs, read, and deleted straight after), or type its full path on the HolyArrs server under **Path on the server**. To send a config folder from your computer, zip it first: a zip of the folder reads the same as the folder. Through the API, send `path` instead of `url` and `key`, or send the file itself (see **API** below). Either way, one of these:
 
 - a backup zip from Radarr, Sonarr, Lidarr, Prowlarr or Bazarr,
 - the config folder of Seerr, Overseerr, qBittorrent or SABnzbd,

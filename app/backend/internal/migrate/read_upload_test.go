@@ -56,6 +56,20 @@ func TestReadUpload(t *testing.T) {
 	if rec.Code != http.StatusCreated {
 		t.Fatalf("db upload: %d %s", rec.Code, rec.Body.String())
 	}
+	// A zip of a config folder covers the folder apps too (Seerr here), and a
+	// download client's one settings file reads on its own.
+	seerrZip := filepath.Join(t.TempDir(), "seerr-config.zip")
+	makeZip(t, seerrZip, map[string][]byte{"config/db/db.sqlite3": dbBytes(t, seerrDB(true)...), "config/settings.json": []byte(`{"main":{"apiKey":"S3CR3T_MAIN"}}`)})
+	seerrBytes, err := os.ReadFile(seerrZip)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if rec := send("?kind=seerr&name=seerr-config.zip", seerrBytes); rec.Code != http.StatusCreated || strings.Contains(rec.Body.String(), "S3CR3T") {
+		t.Fatalf("seerr config zip upload: %d %s", rec.Code, rec.Body.String())
+	}
+	if rec := send("?kind=sabnzbd&name=sabnzbd.ini", []byte("[misc]\nport = 8085\napi_key = S3CR3T_SAB\n")); rec.Code != http.StatusCreated || strings.Contains(rec.Body.String(), "S3CR3T") {
+		t.Fatalf("sabnzbd.ini upload: %d %s", rec.Code, rec.Body.String())
+	}
 	for _, c := range []struct {
 		name, query string
 		body        []byte

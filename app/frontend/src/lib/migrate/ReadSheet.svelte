@@ -569,7 +569,7 @@ import BringsPanel from './BringsPanel.svelte';
 			</div>
 			<div class="srow">
 				<div class="txt"><label for="move-backup">{t('migrate.backupPath')}</label><span class="hint">{t('migrate.backupPathHint')}</span></div>
-				<div class="ctl"><input id="move-backup" class="input mono" type="text" bind:value={backupPath} oninput={changed} placeholder="/config/import/seerr" autocomplete="off" spellcheck="false" disabled={busy || !!backupFile} /></div>
+				<div class="ctl"><input id="move-backup" class="input mono" type="text" bind:value={backupPath} oninput={changed} placeholder="/config/import/radarr.zip" autocomplete="off" spellcheck="false" disabled={busy || !!backupFile} /></div>
 			</div>
 		{:else}
 			{#if savedKey && !keptAgain}
