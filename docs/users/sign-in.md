@@ -115,7 +115,15 @@ If a reverse proxy already signs people in, HolyArrs accepts the name it passes.
 - The proxy strips incoming `Remote-User` and `Remote-Name` and sets its own after sign-in.
 - `Remote-User`: one stable name, at most 255 bytes. `Remote-Name`: optional display name, at most 200 bytes.
 - Repeated, comma-joined or control-character values are refused. Role headers are ignored.
-- Optional: if the proxy also knows each person's Jellyfin user id, name the header that carries it in `HOLYARRS_FORWARD_AUTH_MEDIA_ID_HEADER` (for example `Remote-Jellyfin-Id`). The proxy must strip that header from incoming requests and set its own after sign-in, the same as `Remote-User`; a person who could send it themselves could take over another person's account. HolyArrs only reads it from the trusted proxy addresses. Then one person is one account however they come in: a proxy sign-in joins the person's Jellyfin account if it is already linked, a new proxy person is linked to their Jellyfin id, and a renamed Jellyfin name keeps the same account. Left empty, the header is ignored. If the id is already linked to a different person, HolyArrs changes nothing for either.
+- Optional: if the proxy also knows each person's Jellyfin user id, name the header that carries it in `HOLYARRS_FORWARD_AUTH_MEDIA_ID_HEADER` (for example `Remote-Jellyfin-Id`).
+  - The proxy must fill this header only from the person's own signed-in session, never from anything the person can edit or send. It must strip the header from incoming requests and set its own, the same as `Remote-User`. Someone who can choose the id can sign in as another person.
+  - The id is the 32-character Jellyfin user id (letters a to f and digits; capitals and dashes are accepted and cleaned up). Any other value is ignored and the person signs in by name, as if no header were sent.
+  - The id only links accounts when `HOLYARRS_FORWARD_AUTH_ALLOW_JOIN` is on. With joining off, an unknown proxy name is refused whatever id it sends.
+  - With joining on, a new proxy name whose id belongs to a person who has no proxy link yet (for example someone who so far signed in on the Jellyfin page) joins that person's account instead of making a second one. The change is recorded on the Events page and in the log.
+  - A person who already has a proxy link keeps it. A different proxy name that presents their id is refused, so a renamed proxy name does not move the account. The person can link the new name themselves from **My account > Link trusted proxy sign-in**.
+  - A new proxy person is linked to their Jellyfin id. A person who joined through the proxy before the header was set gets the id added the next time they sign in.
+  - A member an import brought over who has not signed in yet is not turned on by the proxy; a new proxy name gets its own account, as without the header. That member is turned on by their first Jellyfin sign-in.
+  - Left empty, the header is ignored. If the id is already linked to a different person, HolyArrs changes nothing for either.
 
 Keep HolyArrs reachable only through that proxy. Trusting a proxy address means trusting every name it sends. Link it to an account from **My account > Link trusted proxy sign-in**.
 
@@ -140,7 +148,7 @@ Set these before start. Both methods are off unless turned on. A bad setup stops
 | `HOLYARRS_FORWARD_AUTH_ENABLED` | Turn on trusted proxy sign-in | `false` |
 | `HOLYARRS_FORWARD_AUTH_ISSUER` | Stable HTTPS name for this proxy. A new value counts as a new source | none |
 | `HOLYARRS_FORWARD_AUTH_TRUSTED_PEERS` | Comma-separated proxy addresses or ranges. Required. An all-address range is refused | none |
-| `HOLYARRS_FORWARD_AUTH_MEDIA_ID_HEADER` | Name of a proxy header carrying the person's Jellyfin user id, to keep one account per person. Empty ignores it | none |
+| `HOLYARRS_FORWARD_AUTH_MEDIA_ID_HEADER` | Name of a proxy header carrying the person's Jellyfin user id, to keep one account per person. 32 hex characters, used only when joining is on. Empty ignores it | none |
 | `HOLYARRS_FORWARD_AUTH_ALLOW_JOIN` | New proxy names join as members with [what new people start with](roles.md#choose-what-new-people-start-with), only asking unless changed | `false` |
 
 The two `ALLOW_LOCAL_NETWORK` and `ALLOW_LOOPBACK_HTTP` settings also apply to single sign-on set up in Settings.

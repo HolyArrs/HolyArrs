@@ -23,6 +23,17 @@ type ssoProofKey struct{}
 // the same write that finds or makes the person can tie it to them.
 type mediaIDKey struct{}
 
+// mediaNoteKey carries a *mediaNote the sign-in fills when it ties a proxy
+// name to a Jellyfin id, so the caller can put it on the audit trail.
+type mediaNoteKey struct{}
+
+// mediaNote says which person a sign-in tied a Jellyfin id or a proxy name to.
+type mediaNote struct {
+	userID  int64
+	summary string
+	action  string
+}
+
 type ssoLinkProof struct {
 	hash, family string
 	userID       int64
@@ -90,8 +101,12 @@ func (a *Auth) ssoIdentityWith(ctx context.Context, kind, issuer, subject, displ
 				return errDisabled
 			}
 			if mediaID != "" {
-				if err := a.backfillMediaLinkTx(ctx, tx, id, mediaID, display); err != nil {
+				linked, err := a.backfillMediaLinkTx(ctx, tx, id, mediaID, display)
+				if err != nil {
 					return err
+				}
+				if note, ok := ctx.Value(mediaNoteKey{}).(*mediaNote); ok && linked {
+					*note = mediaNote{id, "Jellyfin id added to " + name + " from the proxy sign-in", "jellyfin_id_added"}
 				}
 			}
 			if groupRole != "" {
@@ -110,18 +125,26 @@ func (a *Auth) ssoIdentityWith(ctx context.Context, kind, issuer, subject, displ
 			if state != "active" {
 				return errDisabled
 			}
-		} else if mid, ok := a.mediaLinkedTx(ctx, tx, mediaID); ok {
+		} else if mid, ok := a.mediaLinkedTx(ctx, tx, mediaID); ok && join && mid.state == "active" {
 			// The proxy name is new (a rename, or a first visit by the proxy)
 			// but this Jellyfin account already belongs to a person: same
-			// person, so they get no second account. A person has one proxy
-			// link per proxy, so an old name's link moves to the new name.
-			id, name, state = mid.id, mid.name, mid.state
-			if state != "active" {
-				return errDisabled
-			}
-			if _, err := tx.ExecContext(ctx, "DELETE FROM sso_links WHERE user_id = ? AND kind = ? AND issuer = ?", id, kind, issuer); err != nil {
+			// person, so they get no second account. Only when joining is on,
+			// and only for a person with no proxy link yet: one who already
+			// has a proxy link keeps it, so a proxy name that presents their
+			// id cannot take the account over or lock them out.
+			var have int
+			if err := tx.QueryRowContext(ctx, "SELECT count(*) FROM sso_links WHERE user_id = ? AND kind = ? AND issuer = ?", mid.id, kind, issuer).Scan(&have); err != nil {
 				return err
 			}
+			if have > 0 {
+				log.Printf("auth: proxy name %q presented the jellyfin id of user %d, who already has a proxy link; refused", display, mid.id)
+				return errNotAllowed
+			}
+			id, name, state = mid.id, mid.name, mid.state
+			if note, ok := ctx.Value(mediaNoteKey{}).(*mediaNote); ok {
+				*note = mediaNote{id, "proxy name " + outsideName(display) + " attached to " + name + " by their Jellyfin id", "sign_in_linked"}
+			}
+			log.Printf("auth: proxy name %q attached to user %d by their jellyfin id", display, id)
 		} else {
 			if !join {
 				return errNotAllowed
@@ -152,7 +175,10 @@ func (a *Auth) ssoIdentityWith(ctx context.Context, kind, issuer, subject, displ
 			if err != nil {
 				return err
 			}
-			if mediaID != "" {
+			// An id that belongs to a person who is not signed in yet (an
+			// import still waiting) is not used: the proxy name gets its own
+			// account, as it would without the header.
+			if _, _, _, err := linkedUserRow(ctx, tx, ProviderJellyfin, mediaID); mediaID != "" && errors.Is(err, sql.ErrNoRows) {
 				if err := insertUserLink(ctx, tx, id, ProviderJellyfin, mediaID, truncate(display, 200), database.FormatTime(a.now())); err != nil {
 					return err
 				}
@@ -255,18 +281,38 @@ func (a *Auth) mediaLinkedTx(ctx context.Context, tx *sql.Tx, mediaID string) (m
 // backfillMediaLinkTx ties a Jellyfin user id to a person who came in through
 // the proxy before the id was sent, unless they already have a Jellyfin link
 // or the id belongs to someone else; then both are left alone and it is logged.
-func (a *Auth) backfillMediaLinkTx(ctx context.Context, tx *sql.Tx, userID int64, mediaID, display string) error {
+// It says whether a link was made.
+func (a *Auth) backfillMediaLinkTx(ctx context.Context, tx *sql.Tx, userID int64, mediaID, display string) (bool, error) {
 	if owner, _, _, err := linkedUserRow(ctx, tx, ProviderJellyfin, mediaID); err == nil {
 		if owner != userID {
 			log.Printf("auth: jellyfin id of proxy sign-in for user %d is already linked to user %d; left alone", userID, owner)
 		}
-		return nil
+		return false, nil
 	} else if !errors.Is(err, sql.ErrNoRows) {
-		return err
+		return false, err
 	}
 	var has int
 	if err := tx.QueryRowContext(ctx, "SELECT count(*) FROM user_links WHERE user_id = ? AND provider = ?", userID, ProviderJellyfin).Scan(&has); err != nil || has > 0 {
-		return err
+		return false, err
 	}
-	return insertUserLink(ctx, tx, userID, ProviderJellyfin, mediaID, truncate(display, 200), database.FormatTime(a.now()))
+	if err := insertUserLink(ctx, tx, userID, ProviderJellyfin, mediaID, truncate(display, 200), database.FormatTime(a.now())); err != nil {
+		return false, err
+	}
+	log.Printf("auth: jellyfin id added to user %d from the proxy sign-in", userID)
+	return true, nil
+}
+
+// normalJellyfinID is a Jellyfin user id as Jellyfin stores it: 32 lowercase
+// hex characters, no dashes. ok is false for anything that cannot be one.
+func normalJellyfinID(s string) (string, bool) {
+	s = strings.ReplaceAll(strings.ToLower(s), "-", "")
+	if len(s) != 32 {
+		return "", false
+	}
+	for _, c := range s {
+		if !(c >= '0' && c <= '9' || c >= 'a' && c <= 'f') {
+			return "", false
+		}
+	}
+	return s, true
 }
