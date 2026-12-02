@@ -135,7 +135,7 @@ Feed check interval and the nightly search count are shared with movies, see [Se
 | A running number, for anime | `[Group] Starfall Kitchen - 112 [1080p]` |
 | A special | `S00E03`, `S04E00` or `OVA 02` |
 
-HolyArrs matches the release to the show by its name or another name the show is known by. It then matches episodes by season and episode, air date or running number. Show releases never match movies, and movie releases never match shows. A season pack goes to your Downloader once, as one download.
+HolyArrs searches by the show's name and, on sites that search by words, by a few of its other names. When the show's name differs from its English name, as with anime listed in romaji, the English name is always one of them, since English releases carry it. HolyArrs matches the release to the show by its name or another name the show is known by. It then matches episodes by season and episode, air date or running number. Show releases never match movies, and movie releases never match shows. A season pack goes to your Downloader once, as one download.
 
 </details>
 
