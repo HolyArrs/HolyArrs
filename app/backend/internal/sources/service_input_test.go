@@ -1,6 +1,7 @@
 package sources
 
 import (
+	"context"
 	"errors"
 	"strings"
 	"testing"
@@ -39,5 +40,26 @@ func TestIndexerAddress_WithQueryRefused(t *testing.T) {
 	var rss domain.Source
 	if _, _, err := fill(Input{Name: "r", Format: "rss", URL: "https://t.example/rss?passkey=abcd"}, &rss, true); err != nil {
 		t.Fatalf("rss with query: %v", err)
+	}
+}
+
+// keyVault is a SecretReader holding one stored key.
+type keyVault string
+
+func (k keyVault) Get(context.Context, int64) (string, error) { return string(k), nil }
+
+// TestSourceKey_SpacesTrimmed checks that a key pasted with spaces around it
+// is saved without them, as the address is, and that a key stored with them
+// before (an indexer echoes it into its download links) is read trimmed.
+func TestSourceKey_SpacesTrimmed(t *testing.T) {
+	var src domain.Source
+	key, _, err := fill(Input{Name: "n", Format: "newznab", URL: "https://api.example/api", APIKey: " abc123 \n"}, &src, true)
+	if err != nil || key != "abc123" {
+		t.Fatalf("saved key %q, err %v", key, err)
+	}
+	ref := int64(1)
+	cfg, err := ConfigFor(context.Background(), domain.Source{URL: "https://api.example/api", Format: "newznab", SecretRef: &ref}, keyVault("abc123 "))
+	if err != nil || cfg.APIKey != "abc123" {
+		t.Fatalf("read key %q, err %v", cfg.APIKey, err)
 	}
 }

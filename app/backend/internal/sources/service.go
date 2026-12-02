@@ -320,6 +320,8 @@ func ConfigFor(ctx context.Context, src domain.Source, sec SecretReader) (Config
 	if cfg.APIKey, err = open(src.SecretRef); err != nil {
 		return cfg, fmt.Errorf("reading the Source key: %w", err)
 	}
+	// Keys saved before they were trimmed on save may still carry spaces.
+	cfg.APIKey = strings.TrimSpace(cfg.APIKey)
 	if strings.Contains(src.URL, pathMark) {
 		plain, err := open(src.PathSecretRef)
 		if err != nil {
@@ -520,7 +522,9 @@ func fill(in Input, src *domain.Source, isNew bool) (key, proxyPass string, err 
 		}
 		src.Protocol = proto
 	}
-	key = in.APIKey
+	// Trimmed like the address: a pasted space would reach the indexer in
+	// the download links it echoes the key into, and fail every grab.
+	key = strings.TrimSpace(in.APIKey)
 	if raw := strings.TrimSpace(in.URL); raw != "" || isNew {
 		// A typed address must never hold a real path marker, or a stored passkey would be filled into it.
 		raw = strings.ReplaceAll(raw, pathMark, "HOLYARRS-PATHKEY")
