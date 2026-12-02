@@ -123,7 +123,8 @@ If a reverse proxy already signs people in, HolyArrs accepts the name it passes.
   - A person who already has a proxy link keeps it. A different proxy name that presents their id is refused, so a renamed proxy name does not move the account. The person can link the new name themselves from **My account > Link trusted proxy sign-in**.
   - A new proxy person is linked to their Jellyfin id. A person who joined through the proxy before the header was set gets the id added the next time they sign in.
   - A member an import brought over who has not signed in yet is not turned on by the proxy; a new proxy name gets its own account, as without the header. That member is turned on by their first Jellyfin sign-in.
-  - Left empty, the header is ignored. If the id is already linked to a different person, HolyArrs changes nothing for either.
+  - A proxy name that already has a link must arrive with its own Jellyfin id. If the id belongs to a different person, or the person is linked to a different Jellyfin id, the sign-in is refused and nothing changes for either. This stops a Jellyfin user who later carries someone's old name from getting their account.
+  - Left empty, the header is ignored.
 
 Keep HolyArrs reachable only through that proxy. Trusting a proxy address means trusting every name it sends. Link it to an account from **My account > Link trusted proxy sign-in**.
 

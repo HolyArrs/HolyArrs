@@ -158,14 +158,14 @@ func TestForwardAuthMediaID(t *testing.T) {
 		}
 	})
 
-	t.Run("id already linked to someone else: both left alone", func(t *testing.T) {
+	t.Run("id already linked to someone else: refused, both left alone", func(t *testing.T) {
 		f := gated(t, forwardMediaOptions(mediaIDHeader))
 		ownerOf(t, f)
 		forwardAs(t, f, "Mum", mumID)
 		forwardAs(t, f, "Dad", "")
 		mum, dad := forwardLinkUser(t, f, "Mum"), forwardLinkUser(t, f, "Dad")
-		if code, _ := forwardAs(t, f, "Dad", mumID); code != 200 {
-			t.Fatal("sign-in refused")
+		if code, _ := forwardAs(t, f, "Dad", mumID); code != 403 {
+			t.Fatalf("Dad's name with Mum's id: %d, want 403", code)
 		}
 		if jellyfinLinkUser(t, f, mumID) != mum || forwardLinkUser(t, f, "Dad") != dad || users(f) != 3 {
 			t.Fatal("conflicting id moved or merged people")
@@ -251,6 +251,24 @@ func TestForwardAuthMediaIDSafety(t *testing.T) {
 		}
 		if forwardLinkUser(t, f, "Mallory") != 0 || forwardLinkUser(t, f, "Mum") != mum || jellyfinLinkUser(t, f, mumID) != mum || users(f) != before {
 			t.Fatal("Mum's links or the user list changed")
+		}
+		if code, _ := forwardAs(t, f, "Mum", mumID); code != 200 {
+			t.Fatalf("Mum can no longer sign in: %d", code)
+		}
+	})
+
+	t.Run("a known name with a different Jellyfin id: refused", func(t *testing.T) {
+		f := gated(t, forwardMediaOptions(mediaIDHeader))
+		ownerOf(t, f)
+		// Mum signs in with her id; later another Jellyfin user carries the
+		// name "Mum" (a rename freed it) and comes through the proxy.
+		forwardAs(t, f, "Mum", mumID)
+		mum := forwardLinkUser(t, f, "Mum")
+		if code, _ := forwardAs(t, f, "Mum", dadID); code != 403 {
+			t.Fatalf("name Mum with another id: %d, want 403", code)
+		}
+		if jellyfinLinkUser(t, f, mumID) != mum || jellyfinLinkUser(t, f, dadID) != 0 {
+			t.Fatal("links changed")
 		}
 		if code, _ := forwardAs(t, f, "Mum", mumID); code != 200 {
 			t.Fatalf("Mum can no longer sign in: %d", code)

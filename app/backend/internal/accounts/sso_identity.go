@@ -101,6 +101,15 @@ func (a *Auth) ssoIdentityWith(ctx context.Context, kind, issuer, subject, displ
 				return errDisabled
 			}
 			if mediaID != "" {
+				// The name is known, but the Jellyfin id must fit it too: a
+				// different Jellyfin user who now carries this name (after a
+				// rename freed it) must not get the person's account.
+				if ok, err := mediaIDFitsTx(ctx, tx, id, mediaID); err != nil {
+					return err
+				} else if !ok {
+					log.Printf("auth: proxy sign-in for user %d sent a jellyfin id that belongs to someone else; refused", id)
+					return errNotAllowed
+				}
 				linked, err := a.backfillMediaLinkTx(ctx, tx, id, mediaID, display)
 				if err != nil {
 					return err
@@ -300,6 +309,20 @@ func (a *Auth) backfillMediaLinkTx(ctx context.Context, tx *sql.Tx, userID int64
 	}
 	log.Printf("auth: jellyfin id added to user %d from the proxy sign-in", userID)
 	return true, nil
+}
+
+// mediaIDFitsTx says whether a Jellyfin id can belong to this person: it is
+// not linked to anyone else, and the person has no Jellyfin link with a
+// different id.
+func mediaIDFitsTx(ctx context.Context, tx *sql.Tx, userID int64, mediaID string) (bool, error) {
+	if owner, _, _, err := linkedUserRow(ctx, tx, ProviderJellyfin, mediaID); err == nil {
+		return owner == userID, nil
+	} else if !errors.Is(err, sql.ErrNoRows) {
+		return false, err
+	}
+	var other int
+	err := tx.QueryRowContext(ctx, "SELECT count(*) FROM user_links WHERE user_id = ? AND provider = ? AND external_id <> ?", userID, ProviderJellyfin, mediaID).Scan(&other)
+	return other == 0, err
 }
 
 // normalJellyfinID is a Jellyfin user id as Jellyfin stores it: 32 lowercase
