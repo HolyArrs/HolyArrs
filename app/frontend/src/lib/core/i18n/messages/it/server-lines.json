@@ -2486,6 +2486,7 @@
 	"server.importer.the-downloaded-file-is-a-link": "il file scaricato è un collegamento a un file che non esiste; controlla che l’unità a cui punta sia montata in HolyArrs, poi importa di nuovo",
 	"server.library.a-library-file-was-saved-to": "Un file della Libreria è stato salvato su un dispositivo",
 	"server.library.library-folder-of-files-are-gone-2": "Cartella della Libreria {label}: {gone} file su {known} sono spariti tutti insieme; un disco o una condivisione non è montato? Nessun file è stato segnato come mancante",
+	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: Edizione tenuta come album a sé",
 	"server.mediaservers.clean-up-rules-are-not-running": "le regole di pulizia non sono in funzione",
 	"server.mediaservers.send-keep-true-or-keep-false": "send {\"keep\": true} o {\"keep\": false}",
 	"server.mediaservers.the-rule-could-not-be-read": "non è stato possibile leggere la regola"

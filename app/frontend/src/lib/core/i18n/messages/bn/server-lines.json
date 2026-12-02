@@ -2486,6 +2486,7 @@
 	"server.importer.the-downloaded-file-is-a-link": "ডাউনলোড করা ফাইলটি এমন একটি ফাইলের লিংক যা নেই; এটি যে ড্রাইভকে নির্দেশ করে সেটি HolyArrs-এ মাউন্ট করা আছে কিনা দেখুন, তারপর আবার ইমপোর্ট করুন",
 	"server.library.a-library-file-was-saved-to": "একটি লাইব্রেরি ফাইল একটি ডিভাইসে সংরক্ষণ করা হয়েছে",
 	"server.library.library-folder-of-files-are-gone-2": "লাইব্রেরি ফোল্ডার {label}: {known}টি ফাইলের মধ্যে {gone}টি একসঙ্গে নেই; কোনো ড্রাইভ বা শেয়ার মাউন্ট করা নেই কি? কোনো ফাইল নেই বলে চিহ্নিত হয়নি",
+	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: সংস্করণটি আলাদা অ্যালবাম হিসেবে রাখা হয়েছে",
 	"server.mediaservers.clean-up-rules-are-not-running": "পরিষ্কারের নিয়ম চলছে না",
 	"server.mediaservers.send-keep-true-or-keep-false": "পাঠান {\"keep\": true} অথবা {\"keep\": false}",
 	"server.mediaservers.the-rule-could-not-be-read": "নিয়মটি পড়া গেল না"

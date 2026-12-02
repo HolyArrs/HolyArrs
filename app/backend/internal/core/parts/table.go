@@ -118,6 +118,7 @@ var routeOwners = map[string]Owner{
 	"DELETE /api/v1/plugin-hooks/links/{user}":          Core,
 	"GET /api/v1/my/plugin-links":                       Core,
 	"POST /api/v1/my/plugin-links":                      Core,
+	"GET /api/v1/my/plugin-links/code/{code}":           Core,
 	"DELETE /api/v1/my/plugin-links/{plugin}":           Core,
 	"GET /api/v1/plugin-hooks/downloader":               Core,
 	"POST /api/v1/plugin-hooks/downloader":              Core,
