@@ -2485,5 +2485,6 @@
 	"server.accounts.pick-home-explore-popular-or-library": "επιλέξτε αρχική, εξερεύνηση, δημοφιλή ή βιβλιοθήκη",
 	"server.importer.the-downloaded-file-is-a-link": "το αρχείο που κατέβηκε είναι σύνδεσμος προς αρχείο που δεν υπάρχει· ελέγξτε ότι ο δίσκος στον οποίο δείχνει είναι προσαρτημένος στο HolyArrs και εισαγάγετε ξανά",
 	"server.library.a-library-file-was-saved-to": "Ένα αρχείο της βιβλιοθήκης αποθηκεύτηκε σε συσκευή",
-	"server.library.library-folder-of-files-are-gone-2": "Φάκελος βιβλιοθήκης {label}: {gone} από {known} αρχεία χάθηκαν ταυτόχρονα· δεν είναι προσαρτημένος κάποιος δίσκος ή κοινόχρηστος φάκελος; Κανένα αρχείο δεν σημάνθηκε ως χαμένο"
+	"server.library.library-folder-of-files-are-gone-2": "Φάκελος βιβλιοθήκης {label}: {gone} από {known} αρχεία χάθηκαν ταυτόχρονα· δεν είναι προσαρτημένος κάποιος δίσκος ή κοινόχρηστος φάκελος; Κανένα αρχείο δεν σημάνθηκε ως χαμένο",
+	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: Η έκδοση κρατήθηκε ως ξεχωριστό άλμπουμ"
 }

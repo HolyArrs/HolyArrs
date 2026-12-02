@@ -2485,5 +2485,6 @@
 	"server.accounts.pick-home-explore-popular-or-library": "elige inicio, explorar, popular o biblioteca",
 	"server.importer.the-downloaded-file-is-a-link": "el archivo descargado es un enlace a un archivo que no existe; comprueba que la unidad a la que apunta esté montada en HolyArrs y vuelve a importar",
 	"server.library.a-library-file-was-saved-to": "Un archivo de la Biblioteca se guardó en un dispositivo",
-	"server.library.library-folder-of-files-are-gone-2": "Carpeta de la Biblioteca {label}: {gone} de {known} archivos han desaparecido a la vez; ¿falta montar una unidad o recurso compartido? No se marcó ningún archivo como faltante"
+	"server.library.library-folder-of-files-are-gone-2": "Carpeta de la Biblioteca {label}: {gone} de {known} archivos han desaparecido a la vez; ¿falta montar una unidad o recurso compartido? No se marcó ningún archivo como faltante",
+	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: Edición conservada como álbum propio"
 }

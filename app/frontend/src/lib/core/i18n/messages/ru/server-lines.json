@@ -2485,5 +2485,6 @@
 	"server.accounts.pick-home-explore-popular-or-library": "выберите главную, обзор, популярное или медиатеку",
 	"server.importer.the-downloaded-file-is-a-link": "скачанный файл — это ссылка на несуществующий файл; проверьте, что диск, на который она указывает, подключён в HolyArrs, и импортируйте снова",
 	"server.library.a-library-file-was-saved-to": "Файл Медиатеки сохранён на устройстве",
-	"server.library.library-folder-of-files-are-gone-2": "Папка Медиатеки {label}: сразу пропало {gone} из {known} файлов; не смонтирован ли диск или общий ресурс? Ни один файл не помечен пропавшим"
+	"server.library.library-folder-of-files-are-gone-2": "Папка Медиатеки {label}: сразу пропало {gone} из {known} файлов; не смонтирован ли диск или общий ресурс? Ни один файл не помечен пропавшим",
+	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: Издание сохранено как отдельный альбом"
 }

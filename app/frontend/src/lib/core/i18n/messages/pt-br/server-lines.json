@@ -2485,5 +2485,6 @@
 	"server.accounts.pick-home-explore-popular-or-library": "escolha início, explorar, popular ou biblioteca",
 	"server.importer.the-downloaded-file-is-a-link": "o arquivo baixado é um link para um arquivo que não existe; confira se a unidade para a qual ele aponta está montada no HolyArrs e importe de novo",
 	"server.library.a-library-file-was-saved-to": "Um arquivo da Biblioteca foi salvo em um dispositivo",
-	"server.library.library-folder-of-files-are-gone-2": "Pasta da Biblioteca {label}: {gone} de {known} arquivos sumiram de uma vez; um disco ou compartilhamento não está montado? Nenhum arquivo foi marcado como faltando"
+	"server.library.library-folder-of-files-are-gone-2": "Pasta da Biblioteca {label}: {gone} de {known} arquivos sumiram de uma vez; um disco ou compartilhamento não está montado? Nenhum arquivo foi marcado como faltando",
+	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: Edição mantida como álbum próprio"
 }
