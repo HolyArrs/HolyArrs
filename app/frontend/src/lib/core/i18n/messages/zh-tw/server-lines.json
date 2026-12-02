@@ -2482,6 +2482,10 @@
 	"server.accounts.did-not-make-your-account-try": "{name} 未能建立你的帳號；請稍後再試，或詢問傳送連結的人",
 	"server.accounts.that-name-is-taken-on-pick": "此名稱在 {name} 上已被使用；請換一個",
 	"server.accounts.the-media-server-this-invite-makes": "此邀請用於建立帳號的媒體伺服器已不再連線；請詢問傳送連結的人",
+	"server.downloads.could-not-move-the-replaced-download": "無法在 {name} 中把被取代的下載移到 {cat}：{error}；HolyArrs 會在下次升級時重試",
+	"server.downloads.moved-to-after-its-file-was": "檔案被取代後已移到 {cat}",
+	"server.music.words-are-for-movies-and-shows": "文字僅用於電影和影集；專輯按藝人和專輯搜尋",
+	"server.downloads.could-not-set-the-source-s": "無法在 {name} 中設定來源的做種目標：{error}",
 	"server.accounts.pick-home-explore-popular-or-library": "選擇首頁、探索、熱門或媒體庫",
 	"server.importer.the-downloaded-file-is-a-link": "下載的檔案是指向不存在檔案的連結；請檢查它指向的磁碟是否已掛載到 HolyArrs，然後重新匯入",
 	"server.library.a-library-file-was-saved-to": "媒體庫檔案已儲存到裝置",
@@ -2491,5 +2495,7 @@
 	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: 已將此版本作為獨立專輯保留",
 	"server.mediaservers.clean-up-rules-are-not-running": "清理規則沒有執行",
 	"server.mediaservers.send-keep-true-or-keep-false": "請傳送 {\"keep\": true} 或 {\"keep\": false}",
-	"server.mediaservers.the-rule-could-not-be-read": "無法讀取該規則"
+	"server.mediaservers.the-rule-could-not-be-read": "無法讀取該規則",
+	"server.health.only-the-owner-may-change-the-2": "只有擁有者可以變更日誌級別",
+	"server.library.emptied-from-in-the-holding-folder-2": "已從 {folder} 的暫存資料夾中的 {day} 清空 {k}"
 }

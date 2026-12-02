@@ -2482,6 +2482,10 @@
 	"server.accounts.did-not-make-your-account-try": "{name} non ha creato il tuo account; riprova tra poco o chiedi a chi ti ha mandato il link",
 	"server.accounts.that-name-is-taken-on-pick": "quel nome è già usato su {name}; scegline un altro",
 	"server.accounts.the-media-server-this-invite-makes": "il server multimediale su cui questo invito crea un account non è più collegato; chiedi a chi ti ha mandato il link",
+	"server.downloads.could-not-move-the-replaced-download": "Impossibile spostare il download sostituito in {cat} su {name}: {error}; HolyArrs riproverà al prossimo miglioramento",
+	"server.downloads.moved-to-after-its-file-was": "Spostato in {cat} dopo la sostituzione del suo file",
+	"server.music.words-are-for-movies-and-shows": "le parole sono per film e serie; un album si cerca per artista e album",
+	"server.downloads.could-not-set-the-source-s": "Impossibile impostare l'obiettivo di seeding della fonte in {name}: {error}",
 	"server.accounts.pick-home-explore-popular-or-library": "scegli home, esplora, popolari o libreria",
 	"server.importer.the-downloaded-file-is-a-link": "il file scaricato è un collegamento a un file che non esiste; controlla che l’unità a cui punta sia montata in HolyArrs, poi importa di nuovo",
 	"server.library.a-library-file-was-saved-to": "Un file della Libreria è stato salvato su un dispositivo",
@@ -2491,5 +2495,7 @@
 	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: Edizione tenuta come album a sé",
 	"server.mediaservers.clean-up-rules-are-not-running": "le regole di pulizia non sono in funzione",
 	"server.mediaservers.send-keep-true-or-keep-false": "send {\"keep\": true} o {\"keep\": false}",
-	"server.mediaservers.the-rule-could-not-be-read": "non è stato possibile leggere la regola"
+	"server.mediaservers.the-rule-could-not-be-read": "non è stato possibile leggere la regola",
+	"server.health.only-the-owner-may-change-the-2": "solo il proprietario può cambiare il livello del log",
+	"server.library.emptied-from-in-the-holding-folder-2": "{k} svuotati da {day} nella cartella di attesa di {folder}"
 }

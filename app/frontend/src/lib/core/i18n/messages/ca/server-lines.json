@@ -2482,6 +2482,10 @@
 	"server.accounts.did-not-make-your-account-try": "{name} no ha creat el teu compte; torna-ho a provar d’aquí a una estona o pregunta a qui t’ha enviat l’enllaç",
 	"server.accounts.that-name-is-taken-on-pick": "aquest nom ja s’utilitza a {name}; tria’n un altre",
 	"server.accounts.the-media-server-this-invite-makes": "el servidor multimèdia on aquesta invitació crea un compte ja no està connectat; pregunta a qui t’ha enviat l’enllaç",
+	"server.downloads.could-not-move-the-replaced-download": "No s’ha pogut moure la baixada substituïda a {cat} a {name}: {error}; HolyArrs ho tornarà a provar a la propera millora",
+	"server.downloads.moved-to-after-its-file-was": "Mogut a {cat} després que se’n substituís el fitxer",
+	"server.music.words-are-for-movies-and-shows": "les paraules són per a pel·lícules i sèries; un àlbum es cerca per artista i àlbum",
+	"server.downloads.could-not-set-the-source-s": "No s'ha pogut posar l'objectiu de compartició de la font a {name}: {error}",
 	"server.accounts.pick-home-explore-popular-or-library": "tria inici, explora, popular o biblioteca",
 	"server.importer.the-downloaded-file-is-a-link": "el fitxer baixat és un enllaç a un fitxer que no hi és; comprova que la unitat a la qual apunta estigui muntada a HolyArrs i torna a importar",
 	"server.library.a-library-file-was-saved-to": "S’ha desat un fitxer de la Biblioteca en un dispositiu",
@@ -2491,5 +2495,7 @@
 	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: Edició conservada com a àlbum propi",
 	"server.mediaservers.clean-up-rules-are-not-running": "les regles de neteja no estan en marxa",
 	"server.mediaservers.send-keep-true-or-keep-false": "envia {\"keep\": true} o {\"keep\": false}",
-	"server.mediaservers.the-rule-could-not-be-read": "no s'ha pogut llegir la regla"
+	"server.mediaservers.the-rule-could-not-be-read": "no s'ha pogut llegir la regla",
+	"server.health.only-the-owner-may-change-the-2": "només el propietari pot canviar el nivell del registre",
+	"server.library.emptied-from-in-the-holding-folder-2": "S'han buidat {k} de {day} a la carpeta de retenció de {folder}"
 }

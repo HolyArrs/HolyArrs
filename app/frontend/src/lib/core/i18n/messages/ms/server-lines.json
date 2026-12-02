@@ -2482,6 +2482,10 @@
 	"server.accounts.did-not-make-your-account-try": "{name} tidak mencipta akaun anda; cuba lagi sebentar lagi atau tanya penghantar pautan",
 	"server.accounts.that-name-is-taken-on-pick": "nama itu sudah digunakan di {name}; pilih yang lain",
 	"server.accounts.the-media-server-this-invite-makes": "pelayan media tempat jemputan ini mencipta akaun sudah tidak disambungkan; tanya penghantar pautan",
+	"server.downloads.could-not-move-the-replaced-download": "Tidak dapat memindahkan muat turun yang diganti ke {cat} dalam {name}: {error}; HolyArrs akan cuba lagi pada naik taraf seterusnya",
+	"server.downloads.moved-to-after-its-file-was": "Dipindahkan ke {cat} selepas failnya diganti",
+	"server.music.words-are-for-movies-and-shows": "perkataan untuk filem dan rancangan; album dicari mengikut artis dan album",
+	"server.downloads.could-not-set-the-source-s": "Tidak dapat menetapkan sasaran seeding Sumber dalam {name}: {error}",
 	"server.accounts.pick-home-explore-popular-or-library": "pilih laman utama, terokai, popular atau pustaka",
 	"server.importer.the-downloaded-file-is-a-link": "fail yang dimuat turun ialah pautan ke fail yang tiada; semak sama ada pemacu yang ditujunya dilekapkan dalam HolyArrs, kemudian import semula",
 	"server.library.a-library-file-was-saved-to": "Fail pustaka telah disimpan ke peranti",
@@ -2491,5 +2495,7 @@
 	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: Edisi disimpan sebagai album sendiri",
 	"server.mediaservers.clean-up-rules-are-not-running": "peraturan pembersihan tidak berjalan",
 	"server.mediaservers.send-keep-true-or-keep-false": "hantar {\"keep\": true} atau {\"keep\": false}",
-	"server.mediaservers.the-rule-could-not-be-read": "peraturan tidak dapat dibaca"
+	"server.mediaservers.the-rule-could-not-be-read": "peraturan tidak dapat dibaca",
+	"server.health.only-the-owner-may-change-the-2": "hanya pemilik boleh menukar tahap log",
+	"server.library.emptied-from-in-the-holding-folder-2": "{k} dikosongkan daripada {day} dalam folder penahan {folder}"
 }

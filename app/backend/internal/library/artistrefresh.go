@@ -432,52 +432,6 @@ type ArtistChoices struct {
 	ReleaseStatuses []string `json:"release_statuses"`
 }
 
-// SetArtistChoices changes an artist's new-album choice and album kinds,
-// then queues a details refresh so albums now included get their Pressings
-// and tracks (and albums no longer included lose theirs).
-func (s *Service) SetArtistChoices(ctx context.Context, titleID int64, c ArtistChoices, by domain.Actor) (mediafiles.Title, int64, error) {
-	var t mediafiles.Title
-	err := s.Store.Write(ctx, func(tx *sql.Tx) error {
-		if err := database.Get(ctx, tx, "titles", titleID, &t); err != nil {
-			return err
-		}
-		if t.Kind != "artist" {
-			return ErrNotArtist
-		}
-		var ok bool
-		if c.NewAlbums != nil {
-			if t.NewPartsPolicy, ok = newAlbumsPolicy(*c.NewAlbums); !ok {
-				return ErrBadNewAlbums
-			}
-		}
-		if c.AlbumTypes != nil {
-			if t.MusicTypes, ok = cleanList(c.AlbumTypes, MainAlbumKinds); !ok {
-				return ErrBadAlbumKinds
-			}
-		}
-		if c.SecondaryTypes != nil {
-			if t.MusicSecondary, ok = cleanList(c.SecondaryTypes, ExtraAlbumKinds); !ok {
-				return ErrBadExtraKinds
-			}
-		}
-		if c.ReleaseStatuses != nil {
-			if t.MusicStatuses, ok = cleanList(c.ReleaseStatuses, PressingStatuses); !ok {
-				return ErrBadStatuses
-			}
-		}
-		return database.Update(tx, "titles", &t, by)
-	})
-	if err != nil {
-		return t, 0, err
-	}
-	s.Emit(ctx, &domain.Event{Actor: by, Kind: domain.EventArtistChanged, TitleID: &t.ID, Summary: t.Name + ": album choices changed",
-		Data: map[string]any{"new_albums": NewAlbumsOf(t.NewPartsPolicy), "album_types": t.MusicTypes, "secondary_types": t.MusicSecondary,
-			"release_statuses": t.MusicStatuses}, GroupKey: GroupKey(t.ID)})
-	jobID, _, err := s.Queue.Enqueue(ctx, KindRefreshTitle, &domain.Subject{Type: "title", ID: t.ID}, map[string]any{"new": true},
-		fmt.Sprintf("refresh_title:%d", t.ID), by)
-	return t, jobID, err
-}
-
 // AlbumSummary is one album of an artist with its track counts.
 type AlbumSummary struct {
 	ID             int64      `json:"id"`

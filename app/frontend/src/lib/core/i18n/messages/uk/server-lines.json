@@ -2482,6 +2482,10 @@
 	"server.accounts.did-not-make-your-account-try": "{name} не створив твій обліковий запис; спробуй ще раз трохи згодом або запитай того, хто надіслав посилання",
 	"server.accounts.that-name-is-taken-on-pick": "це ім’я вже зайняте на {name}; вибери інше",
 	"server.accounts.the-media-server-this-invite-makes": "медіасервер, на якому це запрошення створює обліковий запис, більше не під’єднано; запитай того, хто надіслав посилання",
+	"server.downloads.could-not-move-the-replaced-download": "Не вдалося перенести замінене завантаження до {cat} у {name}: {error}; HolyArrs спробує знову під час наступного оновлення",
+	"server.downloads.moved-to-after-its-file-was": "Перенесено до {cat} після заміни файлу",
+	"server.music.words-are-for-movies-and-shows": "слова лише для фільмів і серіалів; альбом шукають за виконавцем і альбомом",
+	"server.downloads.could-not-set-the-source-s": "Не вдалося задати мету роздачі джерела в {name}: {error}",
 	"server.accounts.pick-home-explore-popular-or-library": "виберіть головну, огляд, популярне або бібліотеку",
 	"server.importer.the-downloaded-file-is-a-link": "завантажений файл — це посилання на неіснуючий файл; перевірте, що диск, на який воно вказує, підключено в HolyArrs, і імпортуйте знову",
 	"server.library.a-library-file-was-saved-to": "Файл бібліотеки збережено на пристрої",
@@ -2491,5 +2495,7 @@
 	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: Видання збережено як окремий альбом",
 	"server.mediaservers.clean-up-rules-are-not-running": "правила очищення не запущені",
 	"server.mediaservers.send-keep-true-or-keep-false": "надішли {\"keep\": true} або {\"keep\": false}",
-	"server.mediaservers.the-rule-could-not-be-read": "не вдалося прочитати правило"
+	"server.mediaservers.the-rule-could-not-be-read": "не вдалося прочитати правило",
+	"server.health.only-the-owner-may-change-the-2": "лише власник може змінити рівень журналу",
+	"server.library.emptied-from-in-the-holding-folder-2": "Очищено {k} з {day} у теці очікування: {folder}"
 }

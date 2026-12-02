@@ -2482,6 +2482,10 @@
 	"server.accounts.did-not-make-your-account-try": "{name} no creó tu cuenta; inténtalo de nuevo en un momento o pregunta a quien te envió el enlace",
 	"server.accounts.that-name-is-taken-on-pick": "ese nombre ya está en uso en {name}; elige otro",
 	"server.accounts.the-media-server-this-invite-makes": "el servidor multimedia en el que esta invitación crea una cuenta ya no está conectado; pregunta a quien te envió el enlace",
+	"server.downloads.could-not-move-the-replaced-download": "No se pudo mover la descarga reemplazada a {cat} en {name}: {error}; HolyArrs lo intentará de nuevo en la próxima mejora",
+	"server.downloads.moved-to-after-its-file-was": "Movido a {cat} después de reemplazar su archivo",
+	"server.music.words-are-for-movies-and-shows": "las palabras son para películas y series; un álbum se busca por artista y álbum",
+	"server.downloads.could-not-set-the-source-s": "No se pudo poner el objetivo de siembra de la fuente en {name}: {error}",
 	"server.accounts.pick-home-explore-popular-or-library": "elige inicio, explorar, popular o biblioteca",
 	"server.importer.the-downloaded-file-is-a-link": "el archivo descargado es un enlace a un archivo que no existe; comprueba que la unidad a la que apunta esté montada en HolyArrs y vuelve a importar",
 	"server.library.a-library-file-was-saved-to": "Un archivo de la Biblioteca se guardó en un dispositivo",
@@ -2491,5 +2495,7 @@
 	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: Edición conservada como álbum propio",
 	"server.mediaservers.clean-up-rules-are-not-running": "las reglas de limpieza no están en marcha",
 	"server.mediaservers.send-keep-true-or-keep-false": "envía {\"keep\": true} o {\"keep\": false}",
-	"server.mediaservers.the-rule-could-not-be-read": "no se pudo leer la regla"
+	"server.mediaservers.the-rule-could-not-be-read": "no se pudo leer la regla",
+	"server.health.only-the-owner-may-change-the-2": "solo el propietario puede cambiar el nivel del registro",
+	"server.library.emptied-from-in-the-holding-folder-2": "Vaciados {k} de {day} en la carpeta de espera de {folder}"
 }

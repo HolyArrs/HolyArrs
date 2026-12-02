@@ -2482,6 +2482,10 @@
 	"server.accounts.did-not-make-your-account-try": "{name} でアカウントを作成できませんでした。少し待ってからもう一度試すか、リンクを送った人に確認してください",
 	"server.accounts.that-name-is-taken-on-pick": "その名前は {name} ですでに使われています。別の名前を選んでください",
 	"server.accounts.the-media-server-this-invite-makes": "この招待がアカウントを作成するメディアサーバーは接続されていません。リンクを送った人に確認してください",
+	"server.downloads.could-not-move-the-replaced-download": "置き換えられたダウンロードを {name} の {cat} に移動できませんでした: {error}。次のアップグレード時に HolyArrs が再試行します",
+	"server.downloads.moved-to-after-its-file-was": "ファイルが置き換えられたため {cat} に移動しました",
+	"server.music.words-are-for-movies-and-shows": "言葉は映画と番組用です。アルバムはアーティストとアルバムで検索します",
+	"server.downloads.could-not-set-the-source-s": "{name} にソースのシード目標を設定できませんでした: {error}",
 	"server.accounts.pick-home-explore-popular-or-library": "ホーム、探す、人気、ライブラリから選んでください",
 	"server.importer.the-downloaded-file-is-a-link": "ダウンロードしたファイルは存在しないファイルへのリンクです。リンク先のドライブが HolyArrs にマウントされているか確認してから、もう一度インポートしてください",
 	"server.library.a-library-file-was-saved-to": "ライブラリのファイルをデバイスに保存しました",
@@ -2491,5 +2495,7 @@
 	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: エディションを別のアルバムとして保持しました",
 	"server.mediaservers.clean-up-rules-are-not-running": "整理ルールが動いていません",
 	"server.mediaservers.send-keep-true-or-keep-false": "{\"keep\": true} または {\"keep\": false} を送信してください",
-	"server.mediaservers.the-rule-could-not-be-read": "ルールを読み取れませんでした"
+	"server.mediaservers.the-rule-could-not-be-read": "ルールを読み取れませんでした",
+	"server.health.only-the-owner-may-change-the-2": "ログレベルを変更できるのはオーナーだけです",
+	"server.library.emptied-from-in-the-holding-folder-2": "{folder} の保留フォルダー内の {day} から {k} を空にしました"
 }

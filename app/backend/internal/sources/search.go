@@ -312,6 +312,8 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 	}
 
 	now := time.Now().UTC()
+	words := searchWords(r)
+	withWords(&c.ti, words)
 	ti := c.ti
 	q := Query{Title: ti.Name, IMDb: ti.SourceIDs["imdb"], Aliases: ti.Aliases}
 	if ti.Year != nil {
@@ -337,6 +339,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 	}
 	q.other = s.nameAsk(ctx, ti, handSearch)
 	withWanted(&q, wantedNames(ti, c.ver.AudioLanguages, s.titleLanguage(ctx)))
+	pinWords(&q, words)
 	q.drops = &dropTally{}
 	jobID := r.Job.ID
 	var rels []mediafiles.ReleaseFacts
@@ -386,7 +389,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 		}
 		// Absolute order also searches by title and running number; a Source
 		// that failed or was skipped is said once.
-		if aq, ok := absoluteQuery(ti, ep); isShow && ok {
+		if aq, ok := absoluteQuery(ti, ep); isShow && ok && words == "" {
 			aq.drops = q.drops
 			more, _, n, _, _, err := s.askAll(ctx, r, aq, handSearch, true, ti, c.ver.ID, c.pr.Body.Tags)
 			if err != nil {

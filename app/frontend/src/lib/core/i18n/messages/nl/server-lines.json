@@ -2482,6 +2482,10 @@
 	"server.accounts.did-not-make-your-account-try": "{name} heeft je account niet aangemaakt; probeer het zo opnieuw of vraag het aan wie je de link stuurde",
 	"server.accounts.that-name-is-taken-on-pick": "die naam is al in gebruik op {name}; kies een andere",
 	"server.accounts.the-media-server-this-invite-makes": "de mediaserver waarop deze uitnodiging een account aanmaakt is niet meer verbonden; vraag het aan wie je de link stuurde",
+	"server.downloads.could-not-move-the-replaced-download": "Kon de vervangen download niet naar {cat} in {name} verplaatsen: {error}; HolyArrs probeert het opnieuw bij de volgende upgrade",
+	"server.downloads.moved-to-after-its-file-was": "Naar {cat} verplaatst nadat het bestand werd vervangen",
+	"server.music.words-are-for-movies-and-shows": "woorden zijn voor films en series; een album wordt gezocht op artiest en album",
+	"server.downloads.could-not-set-the-source-s": "Kon het seeddoel van de bron niet instellen in {name}: {error}",
 	"server.accounts.pick-home-explore-popular-or-library": "kies start, ontdekken, populair of bibliotheek",
 	"server.importer.the-downloaded-file-is-a-link": "het gedownloade bestand is een link naar een bestand dat er niet is; controleer of de schijf waarnaar het wijst in HolyArrs is gekoppeld en importeer opnieuw",
 	"server.library.a-library-file-was-saved-to": "Een bibliotheekbestand is op een apparaat opgeslagen",
@@ -2491,5 +2495,7 @@
 	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: Editie bewaard als eigen album",
 	"server.mediaservers.clean-up-rules-are-not-running": "opruimregels draaien niet",
 	"server.mediaservers.send-keep-true-or-keep-false": "stuur {\"keep\": true} of {\"keep\": false}",
-	"server.mediaservers.the-rule-could-not-be-read": "de regel kon niet worden gelezen"
+	"server.mediaservers.the-rule-could-not-be-read": "de regel kon niet worden gelezen",
+	"server.health.only-the-owner-may-change-the-2": "alleen de eigenaar mag het logniveau wijzigen",
+	"server.library.emptied-from-in-the-holding-folder-2": "{k} geleegd uit {day} in de map voor vastgehouden bestanden van {folder}"
 }

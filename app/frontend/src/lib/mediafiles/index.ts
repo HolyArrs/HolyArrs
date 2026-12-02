@@ -38,6 +38,7 @@ export { daysLeftWords } from './holding.ts';
 export { default as BannerArt } from './BannerArt.svelte';
 export { default as ColumnChooser } from './ColumnChooser.svelte';
 export { default as CopyControls } from './CopyControls.svelte';
+export { default as RelinkFolder } from './RelinkFolder.svelte';
 export { default as DeleteSheet } from './DeleteSheet.svelte';
 export { default as WatchedCleanup } from './WatchedCleanup.svelte';
 export { default as CleanupRules } from './CleanupRules.svelte';

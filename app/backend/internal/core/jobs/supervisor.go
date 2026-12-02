@@ -9,6 +9,8 @@ import (
 	"sync"
 	"sync/atomic"
 	"time"
+
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/logs"
 )
 
 const (
@@ -354,6 +356,7 @@ func (r *Registry) periodic(ctx context.Context, key string, l Loop) {
 		if ctx.Err() != nil {
 			return
 		}
+		logs.Verbosef("job %s: pass finished in %s (ok %t)", l.Name, time.Since(began).Round(time.Millisecond), err == nil)
 		// A pass that keeps the machine busy for long is named in the log, so a
 		// report of CPU spikes shows which loop it was.
 		took := time.Since(began)

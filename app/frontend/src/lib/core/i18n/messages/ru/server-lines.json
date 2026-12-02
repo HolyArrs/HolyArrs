@@ -2482,6 +2482,10 @@
 	"server.accounts.did-not-make-your-account-try": "{name} не создал твою учётную запись; попробуй ещё раз чуть позже или спроси того, кто прислал ссылку",
 	"server.accounts.that-name-is-taken-on-pick": "это имя уже занято на {name}; выбери другое",
 	"server.accounts.the-media-server-this-invite-makes": "медиасервер, на котором это приглашение создаёт учётную запись, больше не подключён; спроси того, кто прислал ссылку",
+	"server.downloads.could-not-move-the-replaced-download": "Не удалось перенести заменённую загрузку в {cat} в {name}: {error}; HolyArrs попробует снова при следующем обновлении",
+	"server.downloads.moved-to-after-its-file-was": "Перенесено в {cat} после замены файла",
+	"server.music.words-are-for-movies-and-shows": "слова только для фильмов и сериалов; альбом ищется по исполнителю и альбому",
+	"server.downloads.could-not-set-the-source-s": "Не удалось задать цель раздачи источника в {name}: {error}",
 	"server.accounts.pick-home-explore-popular-or-library": "выберите главную, обзор, популярное или медиатеку",
 	"server.importer.the-downloaded-file-is-a-link": "скачанный файл — это ссылка на несуществующий файл; проверьте, что диск, на который она указывает, подключён в HolyArrs, и импортируйте снова",
 	"server.library.a-library-file-was-saved-to": "Файл Медиатеки сохранён на устройстве",
@@ -2491,5 +2495,7 @@
 	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: Издание сохранено как отдельный альбом",
 	"server.mediaservers.clean-up-rules-are-not-running": "правила очистки не запущены",
 	"server.mediaservers.send-keep-true-or-keep-false": "отправьте {\"keep\": true} или {\"keep\": false}",
-	"server.mediaservers.the-rule-could-not-be-read": "не удалось прочитать правило"
+	"server.mediaservers.the-rule-could-not-be-read": "не удалось прочитать правило",
+	"server.health.only-the-owner-may-change-the-2": "только владелец может изменить уровень журнала",
+	"server.library.emptied-from-in-the-holding-folder-2": "Очищено {k} из {day} в папке отложенных в {folder}"
 }

@@ -776,6 +776,7 @@ func readTags(r *Result, tags []string, flags map[string]bool, h Hints) {
 	set("hardcoded_subs", "hc", "hardsub", "hardcoded", "korsub")
 	set("sample", "sample")
 	set("password_hint", "passworded", "password")
+	set("packed", "rar", "rar5", "7z")
 	set("extras", "featurette", "featurettes", "extras", "trailer")
 	set("upscaled", "upscaled", "upscale", "aius", "uprez", "upsuhd", "upscaleduhd", "regrade", "regraded", "re-graded",
 		"aienhanced", "aienhance", "aiupscaled", "aiupscale", "ai-enhanced", "ai-enhance", "ai-upscaled", "ai-upscale", "theupscaler")

@@ -128,7 +128,7 @@ func (s *Service) applyRenameLocked(ctx context.Context, plan []RenameStep, jobI
 	}
 	done, failed := 0, 0
 	var firstErr error
-	emptied := map[[2]string]bool{} // root and old path of each moved file
+	emptied := map[[2]string]string{} // root and old path of each moved file -> its new path
 	for i, r := range rows {
 		if progress != nil && i > 0 {
 			progress(i, len(rows))
@@ -155,7 +155,7 @@ func (s *Service) applyRenameLocked(ctx context.Context, plan []RenameStep, jobI
 		}
 		plan[idx[r.st.FileID]].Result = "renamed"
 		done++
-		emptied[[2]string{r.st.root, r.st.From}] = true
+		emptied[[2]string{r.st.root, r.st.From}] = r.st.To
 		step := &plan[idx[r.st.FileID]]
 		k := 0
 		for i, m := range step.Subtitles {
@@ -194,15 +194,30 @@ func (s *Service) applyRenameLocked(ctx context.Context, plan []RenameStep, jobI
 	if progress != nil && len(rows) > 0 {
 		progress(len(rows), len(rows))
 	}
-	for k := range emptied {
-		removeEmptiedFolders(k[0], k[1])
-		// A movie folder Group by genre moved away from, now empty.
-		if top, _, _ := strings.Cut(k[1], "/"); top != k[1] && path.Dir(k[1]) == top {
-			if d := filepath.Join(k[0], top); importer.InsideReal(k[0], d) && isPlainDir(d) {
-				removeIDFiles(d)
-				_ = os.Remove(d) // only when empty
+	for k, to := range emptied {
+		root, od := k[0], path.Dir(k[1])
+		nd := filepath.Join(root, filepath.FromSlash(path.Dir(to)))
+		removeEmptiedFolders(root, k[1])
+		// A movie folder that moved as a whole (Group by genre, or a new
+		// name from the pattern), now holding only HolyArrs' own ID files
+		// (written again in the new folder). The same folder under another
+		// case (a case-only rename) is the live one and stays.
+		if od == "." || od == path.Dir(to) {
+			continue
+		}
+		var moved int
+		_ = s.Store.Read().QueryRowContext(ctx, "SELECT COUNT(*) FROM versions v JOIN files f ON f.version_id = v.id WHERE f.relative_path = ? AND v.folder_name = ?", to, path.Dir(to)).Scan(&moved)
+		d := filepath.Join(root, filepath.FromSlash(od))
+		if moved == 0 || !importer.InsideReal(root, d) || !isPlainDir(d) {
+			continue
+		}
+		if a, err := os.Stat(d); err == nil {
+			if b, err := os.Stat(nd); err == nil && os.SameFile(a, b) {
+				continue
 			}
 		}
+		removeIDFiles(d)
+		_ = os.Remove(d) // only when empty
 	}
 	if failed > 0 {
 		return done, fmt.Errorf("%d of %d renames failed; the first: %w", failed, len(rows), firstErr)
@@ -345,9 +360,9 @@ func (s *Service) finishRename(ctx context.Context, stepID, fileID int64, from, 
 			toRel, database.FormatTime(s.now()), ActorText(by), fileID); err != nil {
 			return err
 		}
-		// Group by genre moved the movie's whole folder: the Version's
-		// folder follows it.
-		if od, nd := path.Dir(f.RelativePath), path.Dir(toRel); od != nd && path.Base(od) == path.Base(nd) {
+		// The movie's whole folder moved (Group by genre, or a new folder
+		// name from the pattern): the Version's folder follows it.
+		if od, nd := path.Dir(f.RelativePath), path.Dir(toRel); od != nd && (path.Base(od) == path.Base(nd) || path.Dir(od) == path.Dir(nd)) {
 			if _, err := tx.Exec("UPDATE versions SET folder_name = ? WHERE id = ? AND folder_name = ?", nd, f.VersionID, od); err != nil {
 				return err
 			}

@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.3.15: Rename the movies you tick from one dialog, a Reduce motion switch, and language packs from older versions still translate.** Also followed shows on the Calendar, Check releases on shows and many Library fixes. [See what's new](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.3.16: Seed goals per Source, packed releases can be skipped, a Delete now button and a Log level setting.** Also a file list in Choose a release, folder relink and more. [See what's new](https://holyarrs.com/whats-new/)
 
 > Every poster, trailer and score in your HolyArrs comes from a server I run and pay for myself, so it stays free for everyone. If HolyArrs made movie night a little better, a sponsor keeps the lights on for all of us 💛
 >

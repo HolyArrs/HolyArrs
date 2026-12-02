@@ -2482,6 +2482,10 @@
 	"server.accounts.did-not-make-your-account-try": "{name} ने आपका अकाउंट नहीं बनाया; थोड़ी देर में फिर कोशिश करें या लिंक भेजने वाले से पूछें",
 	"server.accounts.that-name-is-taken-on-pick": "यह नाम {name} पर पहले से लिया गया है; कोई दूसरा चुनें",
 	"server.accounts.the-media-server-this-invite-makes": "जिस मीडिया सर्वर पर यह इनवाइट अकाउंट बनाता है, वह अब जुड़ा नहीं है; लिंक भेजने वाले से पूछें",
+	"server.downloads.could-not-move-the-replaced-download": "बदले गए डाउनलोड को {name} में {cat} में नहीं ले जाया जा सका: {error}; HolyArrs अगले अपग्रेड पर फिर कोशिश करेगा",
+	"server.downloads.moved-to-after-its-file-was": "फ़ाइल बदले जाने के बाद {cat} में ले जाया गया",
+	"server.music.words-are-for-movies-and-shows": "शब्द फ़िल्मों और शो के लिए हैं; एल्बम कलाकार और एल्बम से खोजा जाता है",
+	"server.downloads.could-not-set-the-source-s": "{name} में सोर्स का सीडिंग लक्ष्य सेट नहीं हो सका: {error}",
 	"server.accounts.pick-home-explore-popular-or-library": "होम, एक्सप्लोर, पॉपुलर या लाइब्रेरी चुनें",
 	"server.importer.the-downloaded-file-is-a-link": "डाउनलोड की गई फ़ाइल ऐसी फ़ाइल का लिंक है जो मौजूद नहीं है; जाँचें कि वह जिस ड्राइव की ओर इशारा करती है वह HolyArrs में माउंट है, फिर दोबारा इंपोर्ट करें",
 	"server.library.a-library-file-was-saved-to": "एक लाइब्रेरी फ़ाइल डिवाइस पर सहेजी गई",
@@ -2491,5 +2495,7 @@
 	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: संस्करण अलग एल्बम के रूप में रखा गया",
 	"server.mediaservers.clean-up-rules-are-not-running": "सफ़ाई नियम नहीं चल रहे हैं",
 	"server.mediaservers.send-keep-true-or-keep-false": "भेजें {\"keep\": true} या {\"keep\": false}",
-	"server.mediaservers.the-rule-could-not-be-read": "नियम पढ़ा नहीं जा सका"
+	"server.mediaservers.the-rule-could-not-be-read": "नियम पढ़ा नहीं जा सका",
+	"server.health.only-the-owner-may-change-the-2": "केवल मालिक लॉग स्तर बदल सकता है",
+	"server.library.emptied-from-in-the-holding-folder-2": "{folder} के होल्डिंग फ़ोल्डर में {day} से {k} खाली किए गए"
 }

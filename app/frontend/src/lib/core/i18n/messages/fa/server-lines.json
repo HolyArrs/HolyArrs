@@ -2482,6 +2482,10 @@
 	"server.accounts.did-not-make-your-account-try": "{name} حساب شما را نساخت؛ کمی بعد دوباره امتحان کنید یا از فرستندهٔ پیوند بپرسید",
 	"server.accounts.that-name-is-taken-on-pick": "این نام در {name} گرفته شده است؛ نام دیگری انتخاب کنید",
 	"server.accounts.the-media-server-this-invite-makes": "سرور رسانه‌ای که این دعوت روی آن حساب می‌سازد دیگر وصل نیست؛ از فرستندهٔ پیوند بپرسید",
+	"server.downloads.could-not-move-the-replaced-download": "دانلود جایگزین‌شده در {name} به {cat} منتقل نشد: {error}؛ HolyArrs در ارتقای بعدی دوباره تلاش می‌کند",
+	"server.downloads.moved-to-after-its-file-was": "پس از جایگزینی فایلش به {cat} منتقل شد",
+	"server.music.words-are-for-movies-and-shows": "کلمات برای فیلم و سریال است؛ آلبوم با هنرمند و آلبوم جستجو می‌شود",
+	"server.downloads.could-not-set-the-source-s": "تنظیم هدف اشتراک‌گذاری منبع در {name} ممکن نشد: {error}",
 	"server.accounts.pick-home-explore-popular-or-library": "خانه، کاوش، محبوب یا کتابخانه را انتخاب کنید",
 	"server.importer.the-downloaded-file-is-a-link": "فایل دانلودشده پیوندی به فایلی است که وجود ندارد؛ بررسی کنید درایوی که به آن اشاره می‌کند در HolyArrs متصل شده باشد، سپس دوباره درون‌ریزی کنید",
 	"server.library.a-library-file-was-saved-to": "یک فایل کتابخانه روی یک دستگاه ذخیره شد",
@@ -2491,5 +2495,7 @@
 	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: نسخه به‌عنوان آلبوم جدا نگه داشته شد",
 	"server.mediaservers.clean-up-rules-are-not-running": "قوانین پاک‌سازی اجرا نمی‌شوند",
 	"server.mediaservers.send-keep-true-or-keep-false": "بفرست {\"keep\": true} یا {\"keep\": false}",
-	"server.mediaservers.the-rule-could-not-be-read": "قانون خوانده نشد"
+	"server.mediaservers.the-rule-could-not-be-read": "قانون خوانده نشد",
+	"server.health.only-the-owner-may-change-the-2": "فقط مالک می‌تواند سطح لاگ را تغییر دهد",
+	"server.library.emptied-from-in-the-holding-folder-2": "{k} از {day} در پوشه نگه‌داری {folder} خالی شد"
 }

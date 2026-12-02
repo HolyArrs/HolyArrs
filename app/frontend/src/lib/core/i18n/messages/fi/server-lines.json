@@ -2482,6 +2482,10 @@
 	"server.accounts.did-not-make-your-account-try": "{name} ei luonut tiliäsi; yritä hetken päästä uudelleen tai kysy linkin lähettäjältä",
 	"server.accounts.that-name-is-taken-on-pick": "nimi on jo käytössä palvelimella {name}; valitse toinen",
 	"server.accounts.the-media-server-this-invite-makes": "mediapalvelin, jolle tämä kutsu luo tilin, ei ole enää yhdistetty; kysy linkin lähettäjältä",
+	"server.downloads.could-not-move-the-replaced-download": "Korvattua latausta ei voitu siirtää luokkaan {cat} kohteessa {name}: {error}; HolyArrs yrittää uudelleen seuraavassa päivityksessä",
+	"server.downloads.moved-to-after-its-file-was": "Siirretty luokkaan {cat}, kun sen tiedosto korvattiin",
+	"server.music.words-are-for-movies-and-shows": "sanat ovat elokuville ja sarjoille; albumia haetaan esittäjän ja albumin mukaan",
+	"server.downloads.could-not-set-the-source-s": "Lähteen jakotavoitetta ei voitu asettaa kohteeseen {name}: {error}",
 	"server.accounts.pick-home-explore-popular-or-library": "valitse koti, tutki, suositut tai kirjasto",
 	"server.importer.the-downloaded-file-is-a-link": "ladattu tiedosto on linkki tiedostoon, jota ei ole; tarkista, että asema, johon se osoittaa, on liitetty HolyArrsiin, ja tuo uudelleen",
 	"server.library.a-library-file-was-saved-to": "Kirjaston tiedosto tallennettiin laitteelle",
@@ -2491,5 +2495,7 @@
 	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: Painos pidetty omana albuminaan",
 	"server.mediaservers.clean-up-rules-are-not-running": "siivoussäännöt eivät ole käynnissä",
 	"server.mediaservers.send-keep-true-or-keep-false": "lähetä {\"keep\": true} tai {\"keep\": false}",
-	"server.mediaservers.the-rule-could-not-be-read": "sääntöä ei voitu lukea"
+	"server.mediaservers.the-rule-could-not-be-read": "sääntöä ei voitu lukea",
+	"server.health.only-the-owner-may-change-the-2": "vain omistaja voi muuttaa lokin tasoa",
+	"server.library.emptied-from-in-the-holding-folder-2": "Tyhjennetty {k} kohteesta {day} kansion {folder} säilytyskansiossa"
 }

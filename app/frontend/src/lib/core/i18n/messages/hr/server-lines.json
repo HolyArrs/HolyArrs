@@ -2482,6 +2482,10 @@
 	"server.accounts.did-not-make-your-account-try": "{name} nije napravio tvoj račun; pokušaj ponovno za trenutak ili pitaj onoga tko je poslao poveznicu",
 	"server.accounts.that-name-is-taken-on-pick": "to ime je zauzeto na {name}; odaberi drugo",
 	"server.accounts.the-media-server-this-invite-makes": "medijski poslužitelj na kojem ova pozivnica pravi račun više nije povezan; pitaj onoga tko je poslao poveznicu",
+	"server.downloads.could-not-move-the-replaced-download": "Zamijenjeno preuzimanje nije moguće premjestiti u {cat} u {name}: {error}; HolyArrs će pokušati ponovno pri sljedećoj nadogradnji",
+	"server.downloads.moved-to-after-its-file-was": "Premješteno u {cat} nakon zamjene datoteke",
+	"server.music.words-are-for-movies-and-shows": "riječi su za filmove i serije; album se traži po izvođaču i albumu",
+	"server.downloads.could-not-set-the-source-s": "Cilj dijeljenja izvora nije se mogao postaviti u {name}: {error}",
 	"server.accounts.pick-home-explore-popular-or-library": "odaberite početnu, istraživanje, popularno ili biblioteku",
 	"server.importer.the-downloaded-file-is-a-link": "preuzeta datoteka je veza na datoteku koje nema; provjerite je li disk na koji upućuje montiran u HolyArrs i uvezite ponovno",
 	"server.library.a-library-file-was-saved-to": "Datoteka iz biblioteke spremljena je na uređaj",
@@ -2491,5 +2495,7 @@
 	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: Izdanje zadržano kao zaseban album",
 	"server.mediaservers.clean-up-rules-are-not-running": "pravila čišćenja ne rade",
 	"server.mediaservers.send-keep-true-or-keep-false": "pošalji {\"keep\": true} ili {\"keep\": false}",
-	"server.mediaservers.the-rule-could-not-be-read": "pravilo nije moguće pročitati"
+	"server.mediaservers.the-rule-could-not-be-read": "pravilo nije moguće pročitati",
+	"server.health.only-the-owner-may-change-the-2": "samo vlasnik može promijeniti razinu zapisnika",
+	"server.library.emptied-from-in-the-holding-folder-2": "Ispražnjeno: {k} iz {day} u mapi za zadržavanje ({folder})"
 }

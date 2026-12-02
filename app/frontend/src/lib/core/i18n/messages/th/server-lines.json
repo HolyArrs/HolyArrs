@@ -2482,6 +2482,10 @@
 	"server.accounts.did-not-make-your-account-try": "{name} ไม่ได้สร้างบัญชีของคุณ ลองใหม่อีกครั้งในอีกสักครู่ หรือถามผู้ที่ส่งลิงก์",
 	"server.accounts.that-name-is-taken-on-pick": "ชื่อนี้ถูกใช้แล้วบน {name} โปรดเลือกชื่ออื่น",
 	"server.accounts.the-media-server-this-invite-makes": "เซิร์ฟเวอร์สื่อที่คำเชิญนี้สร้างบัญชีไม่ได้เชื่อมต่ออยู่แล้ว โปรดถามผู้ที่ส่งลิงก์",
+	"server.downloads.could-not-move-the-replaced-download": "ย้ายดาวน์โหลดที่ถูกแทนที่ไปที่ {cat} ใน {name} ไม่ได้: {error} HolyArrs จะลองอีกครั้งในการอัปเกรดครั้งถัดไป",
+	"server.downloads.moved-to-after-its-file-was": "ย้ายไปที่ {cat} หลังจากไฟล์ถูกแทนที่",
+	"server.music.words-are-for-movies-and-shows": "คำใช้กับภาพยนตร์และรายการ อัลบั้มค้นหาด้วยศิลปินและอัลบั้ม",
+	"server.downloads.could-not-set-the-source-s": "ตั้งเป้าหมายการซีดของแหล่งใน {name} ไม่ได้: {error}",
 	"server.accounts.pick-home-explore-popular-or-library": "เลือกหน้าหลัก สำรวจ ยอดนิยม หรือไลบรารี",
 	"server.importer.the-downloaded-file-is-a-link": "ไฟล์ที่ดาวน์โหลดเป็นลิงก์ไปยังไฟล์ที่ไม่มีอยู่ ตรวจสอบว่าไดรฟ์ที่ชี้ไปถูกเมาท์ใน HolyArrs แล้ว จากนั้นนำเข้าอีกครั้ง",
 	"server.library.a-library-file-was-saved-to": "บันทึกไฟล์ไลบรารีลงในอุปกรณ์แล้ว",
@@ -2491,5 +2495,7 @@
 	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: เก็บรุ่นนี้เป็นอัลบั้มแยกแล้ว",
 	"server.mediaservers.clean-up-rules-are-not-running": "กฎการล้างไม่ได้ทำงาน",
 	"server.mediaservers.send-keep-true-or-keep-false": "ส่ง {\"keep\": true} หรือ {\"keep\": false}",
-	"server.mediaservers.the-rule-could-not-be-read": "อ่านกฎไม่ได้"
+	"server.mediaservers.the-rule-could-not-be-read": "อ่านกฎไม่ได้",
+	"server.health.only-the-owner-may-change-the-2": "เฉพาะเจ้าของเท่านั้นที่เปลี่ยนระดับบันทึกได้",
+	"server.library.emptied-from-in-the-holding-folder-2": "ล้าง {k} จาก {day} ในโฟลเดอร์พักไว้ของ {folder} แล้ว"
 }
