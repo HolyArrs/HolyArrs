@@ -70,11 +70,11 @@ type nameAsk struct {
 // name), then its kept names in the Version's wanted audio languages and the
 // title language set in naming. The older movie app adds the translations of
 // a profile's wanted languages to every search: a French copy is released
-// under the French name.
-func wantedNames(ti mediafiles.Title, langs []string, titleLang string) []string {
+// under the French name. english says the list starts with the English name.
+func wantedNames(ti mediafiles.Title, langs []string, titleLang string) (names []string, english bool) {
 	tmdb := ti.SourceIDs["tmdb"]
 	if mediafiles.TitleNamer == nil || tmdb == "" || (ti.Kind != "movie" && ti.Kind != "show") {
-		return nil
+		return nil, false
 	}
 	// The English name first: for a show TMDB names in romaji ("Tengoku no
 	// Hoshi") it is what English releases carry ("Star of Heaven"); when it is
@@ -93,15 +93,15 @@ func wantedNames(ti mediafiles.Title, langs []string, titleLang string) []string
 			codes = append(codes, l)
 		}
 	}
-	var out []string
 	seen := map[string]bool{strings.ToLower(ti.Name): true}
-	for _, c := range codes {
+	for i, c := range codes {
 		if n := strings.TrimSpace(mediafiles.TitleNamer(ti.Kind, tmdb, c)); n != "" && !seen[strings.ToLower(n)] {
 			seen[strings.ToLower(n)] = true
-			out = append(out, n)
+			names = append(names, n)
+			english = english || i == 0
 		}
 	}
-	return out
+	return names, english
 }
 
 // titleLanguage is the title language set in naming ("" when unset or
@@ -118,8 +118,10 @@ func (s *Searcher) titleLanguage(ctx context.Context) string {
 }
 
 // withWanted puts the wanted-language names first in q's other names and
-// makes sure each is asked, up to maxNameSearches.
-func withWanted(q *Query, wanted []string) {
+// makes sure each is asked, up to maxNameSearches. When english says the
+// first is the English name, it is asked on top of the other names the
+// search would ask anyway: it takes none of their places.
+func withWanted(q *Query, wanted []string, english bool) {
 	if len(wanted) == 0 {
 		return
 	}
@@ -130,6 +132,10 @@ func withWanted(q *Query, wanted []string) {
 	q.other.script = map[string]bool{}
 	for _, n := range wanted {
 		q.other.script[strings.ToLower(n)] = true
+	}
+	if english {
+		q.other.n = max(q.other.n, q.other.wanted-1) + 1
+		return
 	}
 	q.other.n = max(q.other.n, q.other.wanted)
 }
