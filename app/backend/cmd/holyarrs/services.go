@@ -146,6 +146,8 @@ type services struct {
 	// Media tells media servers about changed folders; New makes one when
 	// Secrets is set.
 	Media *mediaservers.Linker
+	// Cleanup runs the clean-up rules (mediaservers).
+	Cleanup *mediaservers.Cleanup
 	// Subtitles runs subtitle work; New makes one when nil.
 	Subtitles *subtitles.Service
 	// States holds the state of every supervised stage (may be nil).

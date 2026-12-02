@@ -93,7 +93,10 @@ func buildHandlers(s services) *handlers {
 	a := &handlers{s: s, media: &mediaservers.Handlers{Store: s.Store, Vault: s.Secrets, Linker: s.Media,
 		AskedBy: func(ctx context.Context) (map[int64][]int64, error) {
 			return requests.AskersByTitle(ctx, s.Store.Read())
-		}}}
+		}, Cleanup: s.Cleanup}}
+	if s.Cleanup != nil && s.Media != nil {
+		s.Cleanup.SetLinker(s.Media)
+	}
 	if s.Auth != nil {
 		a.media.PlexServerToken = s.Auth.PlexServerToken
 		a.media.MediaSignInKey = s.Auth.MediaSignInKey

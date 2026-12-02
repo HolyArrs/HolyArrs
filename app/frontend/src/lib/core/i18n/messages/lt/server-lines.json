@@ -2488,5 +2488,8 @@
 	"server.library.library-folder-of-files-are-gone-2": "Bibliotekos aplankas {label}: dingo {gone} iš {known} failų iš karto; ar neprijungtas diskas ar bendrinamas aplankas? Joks failas nepažymėtas kaip trūkstamas",
 	"server.migrate.send-the-app-as-kind-and": "siųskite programą kaip ?kind= ir atsarginės kopijos failo pavadinimą kaip ?name=",
 	"server.migrate.the-backup-upload-did-not-finish": "atsarginės kopijos įkėlimas nebaigtas",
-	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: Leidimas paliktas kaip atskiras albumas"
+	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: Leidimas paliktas kaip atskiras albumas",
+	"server.mediaservers.clean-up-rules-are-not-running": "valymo taisyklės neveikia",
+	"server.mediaservers.send-keep-true-or-keep-false": "siųskite {\"keep\": true} arba {\"keep\": false}",
+	"server.mediaservers.the-rule-could-not-be-read": "taisyklės nepavyko perskaityti"
 }

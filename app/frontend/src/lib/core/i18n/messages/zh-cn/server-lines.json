@@ -2488,5 +2488,8 @@
 	"server.library.library-folder-of-files-are-gone-2": "媒体库文件夹 {label}：{known} 个文件中有 {gone} 个同时消失了；是不是有驱动器或共享目录没有挂载？没有文件被标记为缺失",
 	"server.migrate.send-the-app-as-kind-and": "请用 ?kind= 指定应用，用 ?name= 指定备份文件名",
 	"server.migrate.the-backup-upload-did-not-finish": "备份上传未完成",
-	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: 已将此版本作为单独专辑保留"
+	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: 已将此版本作为单独专辑保留",
+	"server.mediaservers.clean-up-rules-are-not-running": "清理规则没有运行",
+	"server.mediaservers.send-keep-true-or-keep-false": "请发送 {\"keep\": true} 或 {\"keep\": false}",
+	"server.mediaservers.the-rule-could-not-be-read": "无法读取该规则"
 }

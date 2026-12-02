@@ -2488,5 +2488,8 @@
 	"server.library.library-folder-of-files-are-gone-2": "Тека бібліотеки {label}: зникло {gone} із {known} файлів одразу; можливо, диск чи ресурс не змонтовано? Жодного файлу не позначено відсутнім",
 	"server.migrate.send-the-app-as-kind-and": "надішліть застосунок як ?kind= та назву файлу резервної копії як ?name=",
 	"server.migrate.the-backup-upload-did-not-finish": "завантаження резервної копії не завершилося",
-	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: Видання збережено як окремий альбом"
+	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: Видання збережено як окремий альбом",
+	"server.mediaservers.clean-up-rules-are-not-running": "правила очищення не запущені",
+	"server.mediaservers.send-keep-true-or-keep-false": "надішли {\"keep\": true} або {\"keep\": false}",
+	"server.mediaservers.the-rule-could-not-be-read": "не вдалося прочитати правило"
 }

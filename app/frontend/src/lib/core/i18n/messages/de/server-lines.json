@@ -2488,5 +2488,8 @@
 	"server.library.library-folder-of-files-are-gone-2": "Bibliotheksordner {label}: {gone} von {known} Dateien sind auf einmal weg; ist ein Laufwerk oder eine Freigabe nicht eingebunden? Keine Datei wurde als fehlend markiert",
 	"server.migrate.send-the-app-as-kind-and": "sende die App als ?kind= und den Namen der Backup-Datei als ?name=",
 	"server.migrate.the-backup-upload-did-not-finish": "der Upload des Backups wurde nicht fertig",
-	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: Ausgabe als eigenes Album behalten"
+	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: Ausgabe als eigenes Album behalten",
+	"server.mediaservers.clean-up-rules-are-not-running": "Aufräumregeln laufen nicht",
+	"server.mediaservers.send-keep-true-or-keep-false": "sende {\"keep\": true} oder {\"keep\": false}",
+	"server.mediaservers.the-rule-could-not-be-read": "die Regel konnte nicht gelesen werden"
 }
