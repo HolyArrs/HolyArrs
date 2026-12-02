@@ -179,6 +179,7 @@ anilist
 anime
 anime_library_folder_id
 anime_pattern
+answer
 answered
 answers
 apiKey
@@ -910,6 +911,7 @@ imdb_id
 imdb_rating
 imdb_votes
 implementation
+import_check_hold
 import_file
 import_folder
 import_lists
@@ -979,6 +981,7 @@ k
 kbpersec
 kdf
 keep
+keep_edition
 keep_specials
 keep_up_to_date
 kept
@@ -1540,6 +1543,7 @@ plex_name
 plex_watchlists
 plex_watchlists_everyone
 plugin
+plugin_file
 plugins
 points
 pop
@@ -1822,6 +1826,7 @@ seasons_off
 secondary-types
 secondaryYearSourceId
 secondary_types
+seconds
 secret
 secret_set
 secrets_set

@@ -204,6 +204,7 @@ GET /api/v1/my/alerts auth=signed_in scope=read assurance=false part=core
 GET /api/v1/my/follows auth=signed_in scope=read assurance=false part=wishlist
 GET /api/v1/my/plex-watchlist auth=signed_in scope=read assurance=false part=wishlist
 GET /api/v1/my/plugin-links auth=self scope=admin assurance=false part=core
+GET /api/v1/my/plugin-links/code/{code} auth=self scope=admin assurance=false part=core
 GET /api/v1/my/profile auth=signed_in scope=read assurance=false part=core
 GET /api/v1/my/views auth=signed_in scope=read assurance=false part=core
 GET /api/v1/my/watched auth=signed_in scope=read assurance=false part=media
@@ -223,6 +224,7 @@ GET /api/v1/pick-rules/{id} auth=manage_library scope=read assurance=false part=
 GET /api/v1/plugin-hooks/botcheck auth=owner scope=admin assurance=false part=core
 GET /api/v1/plugin-hooks/downloader auth=owner scope=admin assurance=false part=core
 GET /api/v1/plugin-hooks/events auth=owner scope=admin assurance=false part=core
+GET /api/v1/plugin-hooks/import-check auth=owner scope=admin assurance=false part=core
 GET /api/v1/plugin-hooks/links auth=owner scope=admin assurance=false part=core
 GET /api/v1/plugin-hooks/metadata auth=owner scope=admin assurance=false part=core
 GET /api/v1/plugin-hooks/pages auth=owner scope=admin assurance=false part=core
@@ -561,6 +563,7 @@ POST /api/v1/pick-rules/{id}/trash auth=settings scope=write assurance=false par
 POST /api/v1/plugin-hooks/artwork auth=owner scope=admin assurance=false part=core
 POST /api/v1/plugin-hooks/botcheck auth=owner scope=admin assurance=false part=core
 POST /api/v1/plugin-hooks/downloader auth=owner scope=admin assurance=false part=core
+POST /api/v1/plugin-hooks/import-check auth=owner scope=admin assurance=false part=core
 POST /api/v1/plugin-hooks/link auth=owner scope=admin assurance=false part=core
 POST /api/v1/plugin-hooks/metadata auth=owner scope=admin assurance=false part=core
 POST /api/v1/plugin-hooks/notify auth=owner scope=admin assurance=false part=core
