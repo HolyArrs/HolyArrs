@@ -323,6 +323,7 @@ func (m *Manager) downloaderOK(ctx context.Context, d domain.Downloader) {
 		return err
 	})
 	m.publish("downloader", map[string]any{"id": d.ID, "state": "ok"})
+	m.wantResend(d.ID)
 }
 
 func (m *Manager) settings(ctx context.Context) settings {

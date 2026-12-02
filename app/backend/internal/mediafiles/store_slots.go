@@ -134,3 +134,31 @@ func SlotsOnDownload(ctx context.Context, db *sql.DB, state SlotState) (map[int6
 	}
 	return out, rows.Err()
 }
+
+// NotSentSlot is a wanted Slot whose Release never reached a Downloader, with
+// the reason and the Download it is still tied to, if any.
+type NotSentSlot struct {
+	ID         int64
+	Reason     string
+	DownloadID sql.NullInt64
+}
+
+// NotSentSlots lists the wanted Slots whose last reason says the send failed,
+// lowest id first.
+func NotSentSlots(ctx context.Context, q database.Lister) ([]NotSentSlot, error) {
+	rows, err := q.QueryContext(ctx, `SELECT id, last_reason, active_download_id FROM slots
+		WHERE state = 'wanted' AND last_reason LIKE 'not sent:%' ORDER BY id`)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var out []NotSentSlot
+	for rows.Next() {
+		var s NotSentSlot
+		if err := rows.Scan(&s.ID, &s.Reason, &s.DownloadID); err != nil {
+			return nil, err
+		}
+		out = append(out, s)
+	}
+	return out, rows.Err()
+}
