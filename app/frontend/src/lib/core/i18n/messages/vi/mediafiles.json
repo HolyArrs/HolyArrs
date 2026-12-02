@@ -584,6 +584,7 @@
 	"mediafiles.watched.part": "Đã xem {seen} / {of}",
 	"mediafiles.watched.partly": "Đã xem một phần",
 	"mediafiles.adopt.not_looked_up": "Chưa tra cứu",
+	"mediafiles.adopt.version": "Phiên bản khác",
 	"mediafiles.releaseSheet.showPickPart": "Để tìm kiếm, hãy dùng {choose} ở một mùa hoặc một tập.",
 	"mediafiles.held.one": "1 bản trước đó đang ở Đã xóa gần đây",
 	"mediafiles.held.many": "{n} bản trước đó đang ở Đã xóa gần đây",

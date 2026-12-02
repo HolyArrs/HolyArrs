@@ -584,6 +584,7 @@
 	"mediafiles.watched.part": "{seen} از {of} دیده شده",
 	"mediafiles.watched.partly": "تا حدی دیده‌شده",
 	"mediafiles.adopt.not_looked_up": "جست‌وجو نشد",
+	"mediafiles.adopt.version": "نسخهٔ دیگر",
 	"mediafiles.releaseSheet.showPickPart": "برای جست‌وجو، از {choose} روی یک فصل یا قسمت استفاده کنید.",
 	"mediafiles.held.one": "۱ نسخهٔ قبلی در اخیراً حذف‌شده است",
 	"mediafiles.held.many": "{n} نسخهٔ قبلی در اخیراً حذف‌شده هستند",

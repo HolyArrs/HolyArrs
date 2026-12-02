@@ -584,6 +584,7 @@
 	"mediafiles.watched.part": "Одгледано {seen} од {of}",
 	"mediafiles.watched.partly": "Делимично одгледано",
 	"mediafiles.adopt.not_looked_up": "Није потражено",
+	"mediafiles.adopt.version": "Још једна Верзија",
 	"mediafiles.releaseSheet.showPickPart": "За претрагу користите {choose} на сезони или епизоди.",
 	"mediafiles.held.one": "1 ранија копија је у Недавно обрисано",
 	"mediafiles.held.many": "{n} ранијих копија је у Недавно обрисано",

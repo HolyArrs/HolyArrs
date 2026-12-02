@@ -584,6 +584,7 @@
 	"mediafiles.watched.part": "Sett {seen} av {of}",
 	"mediafiles.watched.partly": "Delvis sett",
 	"mediafiles.adopt.not_looked_up": "Ikke slått opp",
+	"mediafiles.adopt.version": "En versjon til",
 	"mediafiles.releaseSheet.showPickPart": "For å søke, bruk {choose} på en sesong eller episode.",
 	"mediafiles.held.one": "1 tidligere kopi er i Nylig slettet",
 	"mediafiles.held.many": "{n} tidligere kopier er i Nylig slettet",

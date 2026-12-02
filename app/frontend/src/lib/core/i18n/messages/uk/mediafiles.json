@@ -584,6 +584,7 @@
 	"mediafiles.watched.part": "Переглянуто {seen} із {of}",
 	"mediafiles.watched.partly": "Переглянуто частково",
 	"mediafiles.adopt.not_looked_up": "Не перевірено",
+	"mediafiles.adopt.version": "Ще один Варіант",
 	"mediafiles.releaseSheet.showPickPart": "Щоб шукати, використайте «{choose}» біля сезону чи серії.",
 	"mediafiles.held.one": "1 попередня копія в розділі Нещодавно видалені",
 	"mediafiles.held.many": "{n} попередніх копій у розділі Нещодавно видалені",

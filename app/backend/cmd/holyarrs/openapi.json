@@ -290,7 +290,7 @@
         "type": "object"
       },
       "AdoptCandidate": {
-        "description": "One folder in the Library folder. status: matched (score 0.9 or more, no close runner-up), unsure, unmatched, not_looked_up (the metadata server did not answer for it), no_video, in_library, never_add.",
+        "description": "One folder in the Library folder. status: matched (score 0.9 or more, no close runner-up), unsure, unmatched, not_looked_up (the metadata server did not answer for it), no_video, in_library, version (in the Library from another Library folder; adopting adds this folder as another Version), never_add.",
         "properties": {
           "albums": {
             "description": "An artist folder: each album folder, the album and Pressing it fits, and the track each file holds.",
@@ -396,7 +396,7 @@
             "type": "integer"
           },
           "status": {
-            "description": "matched, unsure, unmatched, not_looked_up (the metadata server did not answer for it), no_video (no video or audio file), in_library or never_add.",
+            "description": "matched, unsure, unmatched, not_looked_up (the metadata server did not answer for it), no_video (no video or audio file), in_library, version or never_add.",
             "type": "string"
           },
           "title_id": {
@@ -410,6 +410,10 @@
           "unknown": {
             "description": "A show folder: files that give no episode.",
             "type": "integer"
+          },
+          "version": {
+            "description": "status version: the label the folder's Version gets (4K on 4K Pick rules, else the Library folder's label).",
+            "type": "string"
           },
           "videos": {
             "items": {

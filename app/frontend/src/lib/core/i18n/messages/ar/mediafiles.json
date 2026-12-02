@@ -584,6 +584,7 @@
 	"mediafiles.watched.part": "تمت مشاهدة {seen} من {of}",
 	"mediafiles.watched.partly": "مشاهدة جزئية",
 	"mediafiles.adopt.not_looked_up": "لم يُبحث عنه",
+	"mediafiles.adopt.version": "نسخة أخرى",
 	"mediafiles.releaseSheet.showPickPart": "للبحث، استخدم {choose} على موسم أو حلقة.",
 	"mediafiles.held.one": "نسخة سابقة واحدة في المحذوف حديثًا",
 	"mediafiles.held.many": "{n} نسخ سابقة في المحذوف حديثًا",

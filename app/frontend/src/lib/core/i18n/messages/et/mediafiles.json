@@ -584,6 +584,7 @@
 	"mediafiles.watched.part": "Vaadatud {seen} / {of}",
 	"mediafiles.watched.partly": "Osaliselt vaadatud",
 	"mediafiles.adopt.not_looked_up": "Otsimata",
+	"mediafiles.adopt.version": "Veel üks versioon",
 	"mediafiles.releaseSheet.showPickPart": "Otsimiseks kasuta hooaja või osa juures {choose}.",
 	"mediafiles.held.one": "1 varasem koopia on kaustas Hiljuti kustutatud",
 	"mediafiles.held.many": "{n} varasemat koopiat on kaustas Hiljuti kustutatud",

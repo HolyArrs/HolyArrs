@@ -584,6 +584,7 @@
 	"mediafiles.watched.part": "Προβλήθηκαν {seen} από {of}",
 	"mediafiles.watched.partly": "Προβλήθηκε εν μέρει",
 	"mediafiles.adopt.not_looked_up": "Δεν αναζητήθηκε",
+	"mediafiles.adopt.version": "Άλλη παραλλαγή",
 	"mediafiles.releaseSheet.showPickPart": "Για αναζήτηση, χρησιμοποίησε το {choose} σε μια σεζόν ή ένα επεισόδιο.",
 	"mediafiles.held.one": "1 παλαιότερο αντίγραφο είναι στα Πρόσφατα διαγραμμένα",
 	"mediafiles.held.many": "{n} παλαιότερα αντίγραφα είναι στα Πρόσφατα διαγραμμένα",

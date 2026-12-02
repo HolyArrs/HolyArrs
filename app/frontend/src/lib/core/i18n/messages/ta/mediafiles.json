@@ -584,6 +584,7 @@
 	"mediafiles.watched.part": "{of} இல் {seen} பார்க்கப்பட்டது",
 	"mediafiles.watched.partly": "பகுதியளவு பார்க்கப்பட்டது",
 	"mediafiles.adopt.not_looked_up": "தேடப்படவில்லை",
+	"mediafiles.adopt.version": "மற்றொரு பதிப்பு",
 	"mediafiles.releaseSheet.showPickPart": "தேட, ஒரு சீசன் அல்லது எபிசோடில் {choose} பயன்படுத்துங்கள்.",
 	"mediafiles.held.one": "1 முந்தைய நகல் சமீபத்தில் நீக்கியவை-இல் உள்ளது",
 	"mediafiles.held.many": "{n} முந்தைய நகல்கள் சமீபத்தில் நீக்கியவை-இல் உள்ளன",

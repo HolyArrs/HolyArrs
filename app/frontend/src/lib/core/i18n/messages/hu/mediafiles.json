@@ -584,6 +584,7 @@
 	"mediafiles.watched.part": "{seen} / {of} megnézve",
 	"mediafiles.watched.partly": "Részben megnézve",
 	"mediafiles.adopt.not_looked_up": "Nincs kikeresve",
+	"mediafiles.adopt.version": "Újabb változat",
 	"mediafiles.releaseSheet.showPickPart": "Kereséshez egy évadnál vagy epizódnál használd ezt: {choose}.",
 	"mediafiles.held.one": "1 korábbi példány van itt: Nemrég törölt",
 	"mediafiles.held.many": "{n} korábbi példány van itt: Nemrég törölt",

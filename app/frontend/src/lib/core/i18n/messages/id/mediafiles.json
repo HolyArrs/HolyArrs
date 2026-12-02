@@ -584,6 +584,7 @@
 	"mediafiles.watched.part": "{seen} dari {of} ditonton",
 	"mediafiles.watched.partly": "Ditonton sebagian",
 	"mediafiles.adopt.not_looked_up": "Belum dicari",
+	"mediafiles.adopt.version": "Versi lain",
 	"mediafiles.releaseSheet.showPickPart": "Untuk mencari, gunakan {choose} pada musim atau episode.",
 	"mediafiles.held.one": "1 salinan sebelumnya ada di Baru dihapus",
 	"mediafiles.held.many": "{n} salinan sebelumnya ada di Baru dihapus",

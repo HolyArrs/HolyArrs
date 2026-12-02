@@ -584,6 +584,7 @@
 	"mediafiles.watched.part": "ดูแล้ว {seen} จาก {of}",
 	"mediafiles.watched.partly": "ดูแล้วบางส่วน",
 	"mediafiles.adopt.not_looked_up": "ยังไม่ได้ค้นหา",
+	"mediafiles.adopt.version": "อีกเวอร์ชัน",
 	"mediafiles.releaseSheet.showPickPart": "หากต้องการค้นหา ให้ใช้ {choose} ที่ซีซันหรือตอน",
 	"mediafiles.held.one": "สำเนาก่อนหน้า 1 รายการอยู่ใน ลบล่าสุด",
 	"mediafiles.held.many": "สำเนาก่อนหน้า {n} รายการอยู่ใน ลบล่าสุด",

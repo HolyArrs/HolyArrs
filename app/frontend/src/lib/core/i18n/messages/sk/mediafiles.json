@@ -584,6 +584,7 @@
 	"mediafiles.watched.part": "Pozreté {seen} z {of}",
 	"mediafiles.watched.partly": "Čiastočne pozreté",
 	"mediafiles.adopt.not_looked_up": "Nevyhľadané",
+	"mediafiles.adopt.version": "Ďalšia Verzia",
 	"mediafiles.releaseSheet.showPickPart": "Ak chcete hľadať, použite {choose} pri sérii alebo epizóde.",
 	"mediafiles.held.one": "1 staršia kópia je v Nedávno odstránené",
 	"mediafiles.held.many": "{n} starších kópií je v Nedávno odstránené",

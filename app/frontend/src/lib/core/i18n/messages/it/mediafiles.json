@@ -584,6 +584,7 @@
 	"mediafiles.watched.part": "Visti {seen} di {of}",
 	"mediafiles.watched.partly": "Visto in parte",
 	"mediafiles.adopt.not_looked_up": "Non cercato",
+	"mediafiles.adopt.version": "Un'altra Versione",
 	"mediafiles.releaseSheet.showPickPart": "Per cercare, usa {choose} su una stagione o un episodio.",
 	"mediafiles.held.one": "1 copia precedente è in Eliminati di recente",
 	"mediafiles.held.many": "{n} copie precedenti sono in Eliminati di recente",

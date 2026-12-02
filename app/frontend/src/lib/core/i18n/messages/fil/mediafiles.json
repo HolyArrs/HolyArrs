@@ -584,6 +584,7 @@
 	"mediafiles.watched.part": "Napanood ang {seen} sa {of}",
 	"mediafiles.watched.partly": "Bahagyang napanood",
 	"mediafiles.adopt.not_looked_up": "Hindi nahanap",
+	"mediafiles.adopt.version": "Isa pang Bersyon",
 	"mediafiles.releaseSheet.showPickPart": "Para maghanap, gamitin ang {choose} sa isang season o episode.",
 	"mediafiles.held.one": "1 naunang kopya ang nasa Kamakailang na-delete",
 	"mediafiles.held.many": "{n} naunang kopya ang nasa Kamakailang na-delete",

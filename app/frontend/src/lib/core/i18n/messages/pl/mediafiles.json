@@ -584,6 +584,7 @@
 	"mediafiles.watched.part": "Obejrzano {seen} z {of}",
 	"mediafiles.watched.partly": "Częściowo obejrzane",
 	"mediafiles.adopt.not_looked_up": "Nie wyszukano",
+	"mediafiles.adopt.version": "Kolejna Odmiana",
 	"mediafiles.releaseSheet.showPickPart": "Aby wyszukać, użyj {choose} przy sezonie lub odcinku.",
 	"mediafiles.held.one": "1 wcześniejsza kopia jest w Ostatnio usunięte",
 	"mediafiles.held.many": "{n} wcześniejszych kopii jest w Ostatnio usunięte",
