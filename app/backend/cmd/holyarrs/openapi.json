@@ -23996,6 +23996,29 @@
         "x-holyarrs-scope": "write"
       }
     },
+    "/api/v1/my/plugin-links/code/{code}": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "code",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The plugin and outside account a link code belongs to, without using the code"
+          }
+        },
+        "summary": "See who a plugin link code is for",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "self",
+        "x-holyarrs-scope": "admin"
+      }
+    },
     "/api/v1/my/plugin-links/{plugin}": {
       "delete": {
         "parameters": [
@@ -25863,7 +25886,7 @@
       "post": {
         "responses": {
           "200": {
-            "description": "A short code the person types in My account to link the plugin to themselves"
+            "description": "A short code the person types in My account, and link_path: My account with the code filled in, for a button"
           }
         },
         "summary": "Link code for a plugin",

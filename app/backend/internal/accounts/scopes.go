@@ -30,6 +30,7 @@ var RoutePerms = map[string]webserver.Perm{
 	"DELETE /api/v1/plugin-hooks/links/{user}":          webserver.NeedOwner, // a plugin token only; the handler refuses people
 	"GET /api/v1/my/plugin-links":                       webserver.NeedSelf,
 	"POST /api/v1/my/plugin-links":                      webserver.NeedSelf,
+	"GET /api/v1/my/plugin-links/code/{code}":           webserver.NeedSelf,
 	"DELETE /api/v1/my/plugin-links/{plugin}":           webserver.NeedSelf,
 	"GET /api/v1/plugin-widgets":                        webserver.NeedSignedIn,
 	"GET /api/v1/titles/{id}/plugin-sections":           webserver.NeedSignedIn,

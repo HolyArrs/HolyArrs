@@ -438,6 +438,7 @@
   "GET /api/v1/my/follows",
   "GET /api/v1/my/plex-watchlist",
   "GET /api/v1/my/plugin-links",
+  "GET /api/v1/my/plugin-links/code/{code}",
   "GET /api/v1/my/profile",
   "GET /api/v1/my/views",
   "GET /api/v1/my/watched",

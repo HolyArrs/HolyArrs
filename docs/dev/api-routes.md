@@ -575,6 +575,7 @@ The Auth column is the permission a caller needs, as pinned in the snapshot. The
 | POST | `/api/v1/my/plex-watchlist/check` | signed_in |  |
 | GET | `/api/v1/my/plugin-links` | self |  |
 | POST | `/api/v1/my/plugin-links` | self |  |
+| GET | `/api/v1/my/plugin-links/code/{code}` | self |  |
 | DELETE | `/api/v1/my/plugin-links/{plugin}` | self |  |
 | GET | `/api/v1/my/profile` | signed_in |  |
 | PUT | `/api/v1/my/profile` | signed_in |  |
