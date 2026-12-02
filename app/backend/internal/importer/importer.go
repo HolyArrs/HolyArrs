@@ -695,11 +695,6 @@ func candidates(root string, files []domain.SeenFile) ([]Candidate, []mediafiles
 	return cands, bad
 }
 
-// Publisher announces import events.
-type Publisher interface {
-	Publish(topic string, data any) uint64
-}
-
 // Importer places finished downloads into the library.
 type Importer struct {
 	Store      *database.Store
@@ -713,6 +708,9 @@ type Importer struct {
 	// already cleared the Slot's active download.
 	OnDownloadRejected func(ctx context.Context, downloadID int64)
 	OnImported         func(ctx context.Context, downloadID int64)
+	// Check asks the plugins that check finished downloads before an
+	// import places anything; nil asks none.
+	Check func(ctx context.Context, ask CheckAsk) CheckAnswer
 	// OnFilesGone runs when a finished download's files were all taken by
 	// another app before the import, so a rescan can link the copy that app
 	// placed in the Title's folder.
