@@ -4,10 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"path/filepath"
-	"strconv"
-	"strings"
 
-	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/shows"
@@ -27,11 +24,11 @@ func AddPluginFiles(ctx context.Context, db *sql.DB, slots map[int64][]shows.Epi
 	if !ok || who.Via != "plugin" || who.PluginID == "" || folderOf == nil {
 		return
 	}
-	var ids []string
+	var ids []int64
 	for _, sl := range slots {
 		for _, s := range sl {
 			if s.FileID != nil {
-				ids = append(ids, strconv.FormatInt(*s.FileID, 10))
+				ids = append(ids, *s.FileID)
 			}
 		}
 	}
@@ -43,25 +40,10 @@ func AddPluginFiles(ctx context.Context, db *sql.DB, slots map[int64][]shows.Epi
 		pf   *shows.PluginFile
 	}
 	got := map[int64]found{}
-	in := strings.Join(ids, ",")
-	fs, err := database.Select[mediafiles.File](ctx, db, "files", "state = 'present' AND id IN ("+in+")")
+	fs, roots, err := mediafiles.PresentFilesWithRoots(ctx, db, ids)
 	if err != nil {
 		return
 	}
-	roots := map[int64]string{}
-	rows, err := db.QueryContext(ctx, `SELECT v.id, lf.path FROM versions v JOIN library_folders lf ON lf.id = v.library_folder_id
-		WHERE v.id IN (SELECT version_id FROM files WHERE id IN (`+in+`))`)
-	if err != nil {
-		return
-	}
-	for rows.Next() {
-		var id int64
-		var root string
-		if rows.Scan(&id, &root) == nil {
-			roots[id] = root
-		}
-	}
-	_ = rows.Close()
 	for _, f := range fs {
 		root, ok := roots[f.VersionID]
 		if !ok {
