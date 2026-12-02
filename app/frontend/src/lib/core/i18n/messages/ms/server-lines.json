@@ -2486,5 +2486,7 @@
 	"server.importer.the-downloaded-file-is-a-link": "fail yang dimuat turun ialah pautan ke fail yang tiada; semak sama ada pemacu yang ditujunya dilekapkan dalam HolyArrs, kemudian import semula",
 	"server.library.a-library-file-was-saved-to": "Fail pustaka telah disimpan ke peranti",
 	"server.library.library-folder-of-files-are-gone-2": "Folder pustaka {label}: {gone} daripada {known} fail hilang serta-merta; adakah pemacu atau kongsi tidak dipasang? Tiada fail ditandakan hilang",
+	"server.migrate.send-the-app-as-kind-and": "hantar apl sebagai ?kind= dan nama fail sandaran sebagai ?name=",
+	"server.migrate.the-backup-upload-did-not-finish": "muat naik sandaran tidak selesai",
 	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: Edisi disimpan sebagai album sendiri"
 }

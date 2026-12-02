@@ -2486,5 +2486,7 @@
 	"server.importer.the-downloaded-file-is-a-link": "ang na-download na file ay link sa file na wala roon; tingnan kung naka-mount sa HolyArrs ang drive na tinuturo nito, tapos mag-import ulit",
 	"server.library.a-library-file-was-saved-to": "May Library file na na-save sa isang device",
 	"server.library.library-folder-of-files-are-gone-2": "Library folder {label}: {gone} sa {known} file ang sabay-sabay na nawala; hindi ba naka-mount ang drive o share? Walang file na namarkahang nawawala",
+	"server.migrate.send-the-app-as-kind-and": "ipadala ang app bilang ?kind= at ang pangalan ng backup file bilang ?name=",
+	"server.migrate.the-backup-upload-did-not-finish": "hindi natapos ang pag-upload ng backup",
 	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: Pinanatili ang edisyon bilang sariling album"
 }

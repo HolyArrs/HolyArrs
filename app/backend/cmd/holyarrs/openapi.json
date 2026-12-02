@@ -22286,7 +22286,7 @@
                 }
               }
             },
-            "description": "The body is not a known app with an address or a full backup path."
+            "description": "The body is not a known app with an address or a full backup path, an upload lacks ?kind= or ?name=, or it did not finish."
           },
           "403": {
             "content": {
@@ -23001,13 +23001,37 @@
     },
     "/api/v1/migrate/read": {
       "post": {
-        "description": "Reads the whole setup into a snapshot kept for the move, with every secret left out and named in needs_reentry. The 50 newest snapshots are kept.",
+        "description": "Reads the whole setup into a snapshot kept for the move, with every secret left out and named in needs_reentry. The 50 newest snapshots are kept. A backup file can also be sent as the raw body (application/octet-stream) with ?kind= and ?name=; it is read like a backup path and deleted afterwards.",
         "operationId": "readOldApp",
+        "parameters": [
+          {
+            "description": "With an uploaded backup file (application/octet-stream body): the app it comes from.",
+            "in": "query",
+            "name": "kind",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "With an uploaded backup file: the file's own name, which says what a single database or settings file is.",
+            "in": "query",
+            "name": "name",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/MigrateSourceInput"
+              }
+            },
+            "application/octet-stream": {
+              "schema": {
+                "format": "binary",
+                "type": "string"
               }
             }
           },
