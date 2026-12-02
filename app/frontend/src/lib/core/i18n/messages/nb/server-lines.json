@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "eieren kan ikke slettes",
 	"server.accounts.you-cannot-delete-yourself": "du kan ikke slette deg selv",
 	"server.requests.give-every-quality-you-added-a": "gi hver kvalitet du har lagt til, et navn",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "filmer og serier kan ha høyst 8 kvaliteter hver",
 	"server.requests.leave-at-least-one-quality-this": "la minst én kvalitet denne personen kan velge, stå for filmer og én for serier",
 	"server.discover.added-d-ago": "Lagt til for {n} d siden",

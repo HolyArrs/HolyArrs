@@ -48,6 +48,7 @@
 	"settings.requests.choices": "மக்கள் கோரக்கூடியவை",
 	"settings.requests.choicesDesc": "கோரிக்கைத் தாள்களில் உள்ள தரப் பொத்தான்கள், இந்த வரிசையில். இங்கே அவற்றின் பெயரை மாற்றலாம் அல்லது மறைக்கலாம்; சிறுவர்களுக்கு முதலில் தெரியும் பொத்தான் கிடைக்கும்.",
 	"settings.requests.choiceShown": "மக்களுக்குக் காட்டு",
+	"settings.requests.choiceOwnCopy": "Keep as its own copy",
 	"settings.requests.choiceMain": "{rules} · தலைப்பின் முதன்மைப் பிரதி",
 	"settings.requests.choiceOwn": "{rules} · தனிப் பிரதியாக வைக்கப்படும்",
 	"settings.requests.choiceNotReady": "மேலே 4K தரம் அமைக்கப்பட்டதும் வழங்கப்படும்",

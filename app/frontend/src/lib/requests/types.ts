@@ -43,6 +43,10 @@ export interface QualityLine extends QualityChoice {
 	library_folder_id: number;
 	/** It can be asked for now (the 4K line needs 4K quality set up). */
 	ready: boolean;
+	/** A line the owner added: its own Library folder (0: the request folder). */
+	folder_id: number;
+	/** A line the owner added: kept as its own copy beside the main one, as 4K is. */
+	own_copy: boolean;
 }
 
 /** A person's own weekly limit per kind; null takes that kind's default. */

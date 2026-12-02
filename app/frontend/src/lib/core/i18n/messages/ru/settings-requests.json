@@ -48,6 +48,7 @@
 	"settings.requests.choices": "Что можно запросить",
 	"settings.requests.choicesDesc": "Кнопки качества в окнах запроса, в этом порядке. Здесь их можно переименовать или скрыть; дети получают первую видимую.",
 	"settings.requests.choiceShown": "Показывать людям",
+	"settings.requests.choiceOwnCopy": "Keep as its own copy",
 	"settings.requests.choiceMain": "{rules} · основная копия тайтла",
 	"settings.requests.choiceOwn": "{rules} · хранится как отдельная копия",
 	"settings.requests.choiceNotReady": "Станет доступно, когда выше будет задано качество 4K",

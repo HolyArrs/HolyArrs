@@ -38,6 +38,8 @@ type ShowAddOptions struct {
 	Tags []string `json:"tags"`
 	// MainFourK adds the main copy as the 4K copy, labelled 4K (a 4K ask).
 	MainFourK bool `json:"-"`
+	// MainLine and MainLabel: as library.AddOptions.
+	MainLine, MainLabel string `json:"-"`
 	// WhyAdded records why the show was added (by_hand when empty).
 	WhyAdded string `json:"-"`
 	// ListName is the Outside list that added the show, kept in its History line.
@@ -337,7 +339,7 @@ func (s *Service) AddShow(ctx context.Context, id string, opt ShowAddOptions, by
 			}
 			folder = library.FindFolder(lf.Path, folder, library.TitleFacts(&t, year), func(d string) bool { return taken[library.FolderKey(d, fold)] })
 		}
-		v := &mediafiles.Version{TitleID: t.ID, Label: library.MainLabel(opt.MainFourK), PickRulesID: prID, LibraryFolderID: lf.ID, FolderName: folder, KeepUpToDate: keep, IsMain: true, FourK: opt.MainFourK, AudioLanguages: library.NewTitleAudio(&lf, opt.Adopt != nil)}
+		v := &mediafiles.Version{TitleID: t.ID, Label: library.MainLabelFor(opt.MainFourK, opt.MainLabel), PickRulesID: prID, LibraryFolderID: lf.ID, FolderName: folder, KeepUpToDate: keep, IsMain: true, FourK: opt.MainFourK, AskLine: opt.MainLine, AudioLanguages: library.NewTitleAudio(&lf, opt.Adopt != nil)}
 		if _, err := database.Insert(tx, "versions", v, by); err != nil {
 			return err
 		}

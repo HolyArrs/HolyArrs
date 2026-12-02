@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "sahip silinemez",
 	"server.accounts.you-cannot-delete-yourself": "kendinizi silemezsiniz",
 	"server.requests.give-every-quality-you-added-a": "eklediğiniz her kaliteye bir ad verin",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "filmlerin ve dizilerin her birinde en fazla 8 kalite olabilir",
 	"server.requests.leave-at-least-one-quality-this": "bu kişinin filmler için seçebileceği en az bir kalite ve diziler için bir kalite bırak",
 	"server.discover.added-d-ago": "{n} gün önce eklendi",

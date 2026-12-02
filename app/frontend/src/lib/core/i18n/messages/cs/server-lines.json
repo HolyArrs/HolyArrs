@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "vlastníka nelze smazat",
 	"server.accounts.you-cannot-delete-yourself": "sami sebe smazat nemůžete",
 	"server.requests.give-every-quality-you-added-a": "pojmenujte každou přidanou kvalitu",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "filmy i seriály mohou mít nejvýše 8 kvalit",
 	"server.requests.leave-at-least-one-quality-this": "nech aspoň jednu kvalitu, kterou si tento člověk může vybrat pro filmy, a jednu pro seriály",
 	"server.discover.added-d-ago": "Přidáno před {n} d",

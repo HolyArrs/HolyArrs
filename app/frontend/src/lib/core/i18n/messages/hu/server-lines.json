@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "a tulajdonos nem törölhető",
 	"server.accounts.you-cannot-delete-yourself": "saját magadat nem törölheted",
 	"server.requests.give-every-quality-you-added-a": "adjon nevet minden hozzáadott minőségnek",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "a filmekhez és a sorozatokhoz egyenként legfeljebb 8 minőség tartozhat",
 	"server.requests.leave-at-least-one-quality-this": "hagyj legalább egy minőséget, amelyet ez a személy választhat filmekhez, és egyet sorozatokhoz",
 	"server.discover.added-d-ago": "{n} napja hozzáadva",

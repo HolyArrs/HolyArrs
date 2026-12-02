@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "omistajaa ei voi poistaa",
 	"server.accounts.you-cannot-delete-yourself": "et voi poistaa itseäsi",
 	"server.requests.give-every-quality-you-added-a": "anna jokaiselle lisäämällesi laadulle nimi",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "elokuvilla ja sarjoilla voi kummallakin olla enintään 8 laatua",
 	"server.requests.leave-at-least-one-quality-this": "jätä vähintään yksi laatu, jonka tämä henkilö voi valita elokuville, ja yksi sarjoille",
 	"server.discover.added-d-ago": "Lisätty {n} pv sitten",

@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "אי אפשר למחוק את הבעלים",
 	"server.accounts.you-cannot-delete-yourself": "אי אפשר למחוק את עצמך",
 	"server.requests.give-every-quality-you-added-a": "תן שם לכל איכות שהוספת",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "לסרטים ולסדרות יכולות להיות עד 8 איכויות לכל אחד",
 	"server.requests.leave-at-least-one-quality-this": "השאר לפחות איכות אחת שהאדם הזה יכול לבחור לסרטים ואחת לסדרות",
 	"server.discover.added-d-ago": "נוסף לפני {n} ימים",

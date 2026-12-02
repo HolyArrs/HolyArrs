@@ -48,6 +48,7 @@
 	"settings.requests.choices": "Hvað fólk getur beðið um",
 	"settings.requests.choicesDesc": "Gæðahnapparnir á beiðnablöðunum, í þessari röð. Endurnefndu þá eða feldu hér; börn fá þann fyrsta sem sést.",
 	"settings.requests.choiceShown": "Sýna fólki",
+	"settings.requests.choiceOwnCopy": "Keep as its own copy",
 	"settings.requests.choiceMain": "{rules} · aðaleintak titilsins",
 	"settings.requests.choiceOwn": "{rules} · geymt sem sérstakt eintak",
 	"settings.requests.choiceNotReady": "Boðið þegar 4K-gæði hafa verið stillt hér að ofan",

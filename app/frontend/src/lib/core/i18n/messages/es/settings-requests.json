@@ -48,6 +48,7 @@
 	"settings.requests.choices": "Qué puede pedir la gente",
 	"settings.requests.choicesDesc": "Los botones de calidad de las hojas de pedido, en este orden. Cámbiales el nombre u ocúltalos aquí; los niños reciben el primero visible.",
 	"settings.requests.choiceShown": "Mostrar a la gente",
+	"settings.requests.choiceOwnCopy": "Keep as its own copy",
 	"settings.requests.choiceMain": "{rules} · la copia principal del título",
 	"settings.requests.choiceOwn": "{rules} · se guarda como copia propia",
 	"settings.requests.choiceNotReady": "Se ofrece cuando haya una calidad 4K configurada arriba",

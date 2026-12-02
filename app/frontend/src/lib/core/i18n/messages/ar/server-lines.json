@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "لا يمكن حذف المالك",
 	"server.accounts.you-cannot-delete-yourself": "لا يمكنك حذف نفسك",
 	"server.requests.give-every-quality-you-added-a": "أعطِ كل جودة أضفتها اسمًا",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "يمكن أن يكون للأفلام وللمسلسلات 8 جودات على الأكثر لكل منهما",
 	"server.requests.leave-at-least-one-quality-this": "اترك جودة واحدة على الأقل يمكن لهذا الشخص اختيارها للأفلام وواحدة للمسلسلات",
 	"server.discover.added-d-ago": "أُضيف قبل {n} يوم",

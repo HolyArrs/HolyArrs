@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "मालिक को हटाया नहीं जा सकता",
 	"server.accounts.you-cannot-delete-yourself": "आप खुद को नहीं हटा सकते",
 	"server.requests.give-every-quality-you-added-a": "अपनी जोड़ी हर क्वालिटी को एक नाम दें",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "फ़िल्मों और सीरीज़ में से हर एक की ज़्यादा से ज़्यादा 8 क्वालिटी हो सकती हैं",
 	"server.requests.leave-at-least-one-quality-this": "फ़िल्मों के लिए कम से कम एक और शो के लिए एक क्वालिटी रखें जिसे यह व्यक्ति चुन सके",
 	"server.discover.added-d-ago": "{n} दिन पहले जोड़ा गया",

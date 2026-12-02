@@ -48,6 +48,7 @@
 	"settings.requests.choices": "O co mohou lidé žádat",
 	"settings.requests.choicesDesc": "Tlačítka kvality v okně žádosti, v tomto pořadí. Tady je přejmenujte nebo skryjte; děti dostanou první zobrazené.",
 	"settings.requests.choiceShown": "Zobrazit lidem",
+	"settings.requests.choiceOwnCopy": "Keep as its own copy",
 	"settings.requests.choiceMain": "{rules} · hlavní kopie titulu",
 	"settings.requests.choiceOwn": "{rules} · vedená jako samostatná kopie",
 	"settings.requests.choiceNotReady": "Nabídne se, až bude výše nastavena kvalita 4K",

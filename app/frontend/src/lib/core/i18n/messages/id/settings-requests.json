@@ -48,6 +48,7 @@
 	"settings.requests.choices": "Yang bisa diminta orang",
 	"settings.requests.choicesDesc": "Tombol Kualitas di lembar permintaan, dengan urutan ini. Ganti nama atau sembunyikan di sini; anak-anak mendapat yang pertama tampil.",
 	"settings.requests.choiceShown": "Tampilkan ke orang",
+	"settings.requests.choiceOwnCopy": "Keep as its own copy",
 	"settings.requests.choiceMain": "{rules} · salinan utama judul",
 	"settings.requests.choiceOwn": "{rules} · disimpan sebagai salinan sendiri",
 	"settings.requests.choiceNotReady": "Ditawarkan setelah kualitas 4K diatur di atas",

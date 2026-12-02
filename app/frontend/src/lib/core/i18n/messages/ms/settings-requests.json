@@ -48,6 +48,7 @@
 	"settings.requests.choices": "Apa yang boleh diminta orang",
 	"settings.requests.choicesDesc": "Butang Kualiti pada helaian permintaan, mengikut susunan ini. Namakan semula atau sembunyikan di sini; kanak-kanak mendapat yang pertama dipaparkan.",
 	"settings.requests.choiceShown": "Tunjukkan kepada orang",
+	"settings.requests.choiceOwnCopy": "Keep as its own copy",
 	"settings.requests.choiceMain": "{rules} · salinan utama tajuk",
 	"settings.requests.choiceOwn": "{rules} · disimpan sebagai salinan sendiri",
 	"settings.requests.choiceNotReady": "Ditawarkan apabila kualiti 4K disediakan di atas",
