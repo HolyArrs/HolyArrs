@@ -236,8 +236,7 @@ export interface LookupMovie extends Movie, ServerOwned {
 	ask?: AskBrief;
 	ask_4k?: AskBrief;
 	has_4k?: boolean;
-	/** Hidden from browsing; managers still find it to add it. */
-	hidden?: boolean;
+	hidden?: boolean; // hidden from browsing; managers still find it to add it
 }
 
 export type AskState = 'asked' | 'approved' | 'turned_down' | 'available';
@@ -763,8 +762,7 @@ export interface LookupShow extends ServerOwned {
 	title_id?: number;
 	never_add?: boolean;
 	ask?: AskBrief;
-	/** Hidden from browsing; managers still find it to add it. */
-	hidden?: boolean;
+	hidden?: boolean; // hidden from browsing; managers still find it to add it
 }
 
 export interface ApiKey {

@@ -1,6 +1,7 @@
 <script lang="ts" module>
 	import { t, appLocale } from '#lib/core/i18n/i18n.svelte.ts';
 import BringsPanel from './BringsPanel.svelte';
+import ReadWay from './ReadWay.svelte';
 	export interface SavedKey {
 		kind: string;
 		address: string;
@@ -26,8 +27,7 @@ import BringsPanel from './BringsPanel.svelte';
 		notes?: string[];
 		// Older reads of the same app at another address (same key): the server forgot them, so the app counts once.
 		replaced?: number[];
-		// What the read found, zeros included (the setup tiles).
-		counts?: Record<string, number>;
+		counts?: Record<string, number>; // what the read found, zeros included (the setup tiles)
 		// Overseerr and Seerr: the Sonarr and Radarr they keep, read along.
 		linked?: { kind: import('./move.ts').AppKind; snapshot: import('./move.ts').Snapshot; replaced?: number[] }[];
 		unread?: /* not reached at the address Seerr keeps (often a Docker name) */ { kind: import('./move.ts').AppKind; address: string }[]; skipped?: /* read before: counted, not read again */ { kind: import('./move.ts').AppKind; address: string }[];
@@ -88,9 +88,7 @@ import BringsPanel from './BringsPanel.svelte';
 	let username = $state('');
 	let signWord = $state('');
 	let backupPath = $state('');
-	// From a backup: a file picked in the browser is sent as is (the server
-	// reads it like a typed path and deletes it); a typed path is for a
-	// config folder already on the server.
+	// From a backup: a picked file is sent as is (the server reads and deletes it).
 	let backupFile = $state<File | null>(null);
 	let local = $state(true);
 	let useSaved = $state(true);
@@ -231,8 +229,7 @@ import BringsPanel from './BringsPanel.svelte';
 		finding = true;
 		error = '';
 		try {
-			// In Docker the server only sees its bridge network; the address the browser used and the apps
-			// already typed say which home network to search.
+			// In Docker the server only sees its bridge network; the address the browser used and the apps already typed say which home network to search.
 			const ask = () => api.post<{ found: FoundApp[]; searched?: string[] }>('/migrate/find', {
 				host: location.hostname,
 				addresses: [address, ...known, ...saved.map((x) => x.address)].filter(Boolean),
@@ -333,8 +330,7 @@ import BringsPanel from './BringsPanel.svelte';
 		}
 		return !!form && !form.reportValidity();
 	}
-	// Setup, Radarr/Sonarr/Lidarr/Prowlarr with no key typed: ask the app for its key
-	// (answered only when its sign-in is off). Any failure leaves the box empty.
+	// Setup, Radarr/Sonarr/Lidarr/Prowlarr with no key typed: ask the app for its key (answered only when its sign-in is off). Any failure leaves the box empty.
 	type Lookup = { key?: string; need_login?: boolean; plex_available?: boolean; problem?: string; media_server?: string };
 	async function lookupKey(login?: { username?: string; password?: string; use_plex?: boolean; use_media_server?: boolean }): Promise<Lookup> {
 		if (!inline || again || way !== 'api' || withSaved || key || !host.trim()) return {};
@@ -351,9 +347,8 @@ import BringsPanel from './BringsPanel.svelte';
 			return { problem: 'unreachable' };
 		}
 	}
-	// Fetch key: ask the app for its key now and fill the box; says so when the app won't hand it out.
 	const brings = $derived(BRINGS[kind] ?? []);
-	// With a login (from KeyLogin) it signs in first; the login is sent once and never kept.
+	// Fetch key: ask the app for its key now and fill the box; says so when the app won't hand it out. With a login (from KeyLogin) it signs in first; the login is sent once and never kept.
 	async function fetchKey(login?: { username?: string; password?: string; use_plex?: boolean; use_media_server?: boolean }): Promise<Lookup> {
 		if (fetching) return {};
 		fetching = true;
@@ -546,32 +541,8 @@ import BringsPanel from './BringsPanel.svelte';
 				</select>
 			</div>
 		</div>
-		{#if !again}
-			<div class="srow">
-				<div class="txt"><label for="move-way">{t('migrate.readFrom')}</label></div>
-				<div class="ctl">
-					<select id="move-way" class="input" bind:value={way} onchange={changed} disabled={busy} data-testid="read-way">
-						<option value="api">{t('migrate.wayApi')}</option>
-						<option value="backup">{t('migrate.wayBackup')}</option>
-					</select>
-				</div>
-			</div>
-		{/if}
-		{#if way === 'backup'}
-			<div class="srow">
-				<div class="txt"><span class="label">{t('migrate.backupFile')}</span><span class="hint">{backupFile ? backupFile.name : t('migrate.backupFileHint')}</span></div>
-				<div class="ctl">
-					<label class="pick" aria-disabled={busy || !!backupPath.trim()}>
-						{t('migrate.chooseFile')}
-						<input id="move-backup-file" class="sr-only" type="file" accept=".zip,.db,.json,.xml,.conf,.ini,application/zip" disabled={busy || !!backupPath.trim()} onchange={(e) => { backupFile = e.currentTarget.files?.[0] ?? null; changed(); }} data-testid="backup-file" />
-					</label>
-				</div>
-			</div>
-			<div class="srow">
-				<div class="txt"><label for="move-backup">{t('migrate.backupPath')}</label><span class="hint">{t('migrate.backupPathHint')}</span></div>
-				<div class="ctl"><input id="move-backup" class="input mono" type="text" bind:value={backupPath} oninput={changed} placeholder="/config/import/radarr.zip" autocomplete="off" spellcheck="false" disabled={busy || !!backupFile} /></div>
-			</div>
-		{:else}
+		<ReadWay bind:way bind:backupFile bind:backupPath {busy} {again} onchange={changed} />
+		{#if way !== 'backup'}
 			{#if savedKey && !keptAgain}
 				<div class="srow" data-testid="use-saved-key">
 					<div class="txt"><label for="move-saved">{t('migrate.useTheSavedKey')}</label><span class="hint">{t('migrate.sentOnlyTo', { address: savedKey.address })}</span></div>
@@ -783,10 +754,6 @@ import BringsPanel from './BringsPanel.svelte';
 {/if}
 
 <style>
-	/* From a backup: the file picker looks like a small button (as Restore from a file does on Backups). */
-	.pick { display: inline-flex; align-items: center; min-height: 36px; padding: 0 16px; border-radius: var(--r-btn); background: var(--surface-2); color: var(--text); font: var(--t-headline); font-size: 15px; cursor: pointer; white-space: nowrap; transition: background var(--dur-fast) var(--ease-out); }
-	.pick:hover { background: var(--surface-3); } .pick:has(input:focus-visible) { box-shadow: var(--focus-ring); } .pick[aria-disabled='true'] { opacity: .5; cursor: default; }
-	@media (pointer: coarse) { .pick { min-height: 44px; } }
 	.srow { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 16px; min-height: 52px; padding: 7px 0; border-top: 1px solid var(--line); }
 	.srow:first-child { border-top: 0; } .srow > .txt { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
 	.srow > .txt > :is(.label, label) { font: var(--t-callout); color: var(--text); } .srow > .txt > .hint { color: var(--text-muted); font: var(--t-footnote); }

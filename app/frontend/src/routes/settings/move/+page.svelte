@@ -126,8 +126,7 @@
 	let confirmUndo = $state(false);
 	let undoing = $state(false);
 
-	// The one list sheet every "Show" opens.
-	let listOpen = $state(false);
+	let listOpen = $state(false); // the one list sheet every "Show" opens
 	let listTitle = $state('');
 	let listItems = $state.raw<readonly unknown[]>([]);
 	let listRow = $state.raw<(t: unknown, i: number) => SheetRow>(() => ({ key: '', name: '' }));
