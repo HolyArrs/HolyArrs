@@ -2486,6 +2486,8 @@
 	"server.importer.the-downloaded-file-is-a-link": "下載的檔案是指向不存在檔案的連結；請檢查它指向的磁碟是否已掛載到 HolyArrs，然後重新匯入",
 	"server.library.a-library-file-was-saved-to": "媒體庫檔案已儲存到裝置",
 	"server.library.library-folder-of-files-are-gone-2": "媒體庫資料夾 {label}：{known} 個檔案中有 {gone} 個同時消失了；是不是有驅動器或共享目錄沒有掛載？沒有檔案被標記為缺少",
+	"server.migrate.send-the-app-as-kind-and": "請用 ?kind= 指定應用程式，用 ?name= 指定備份檔名",
+	"server.migrate.the-backup-upload-did-not-finish": "備份上傳未完成",
 	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: 已將此版本作為獨立專輯保留",
 	"server.mediaservers.clean-up-rules-are-not-running": "清理規則沒有執行",
 	"server.mediaservers.send-keep-true-or-keep-false": "請傳送 {\"keep\": true} 或 {\"keep\": false}",
