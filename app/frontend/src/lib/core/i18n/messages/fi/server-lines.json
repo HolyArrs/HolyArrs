@@ -2487,5 +2487,6 @@
 	"server.library.a-library-file-was-saved-to": "Kirjaston tiedosto tallennettiin laitteelle",
 	"server.library.library-folder-of-files-are-gone-2": "Kirjastokansio {label}: {gone}/{known} tiedostoa on poissa kerralla; onko asema tai jako liittämättä? Tiedostoa ei merkitty puuttuvaksi",
 	"server.migrate.send-the-app-as-kind-and": "lähetä sovellus muodossa ?kind= ja varmuuskopiotiedoston nimi muodossa ?name=",
-	"server.migrate.the-backup-upload-did-not-finish": "varmuuskopion lähetys ei valmistunut"
+	"server.migrate.the-backup-upload-did-not-finish": "varmuuskopion lähetys ei valmistunut",
+	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: Painos pidetty omana albuminaan"
 }

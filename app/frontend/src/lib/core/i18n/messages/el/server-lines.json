@@ -2487,5 +2487,6 @@
 	"server.library.a-library-file-was-saved-to": "Ένα αρχείο της βιβλιοθήκης αποθηκεύτηκε σε συσκευή",
 	"server.library.library-folder-of-files-are-gone-2": "Φάκελος βιβλιοθήκης {label}: {gone} από {known} αρχεία χάθηκαν ταυτόχρονα· δεν είναι προσαρτημένος κάποιος δίσκος ή κοινόχρηστος φάκελος; Κανένα αρχείο δεν σημάνθηκε ως χαμένο",
 	"server.migrate.send-the-app-as-kind-and": "στείλτε την εφαρμογή ως ?kind= και το όνομα του αρχείου αντιγράφου ως ?name=",
-	"server.migrate.the-backup-upload-did-not-finish": "η αποστολή του αντιγράφου ασφαλείας δεν ολοκληρώθηκε"
+	"server.migrate.the-backup-upload-did-not-finish": "η αποστολή του αντιγράφου ασφαλείας δεν ολοκληρώθηκε",
+	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: Η έκδοση κρατήθηκε ως ξεχωριστό άλμπουμ"
 }

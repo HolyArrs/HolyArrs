@@ -2487,5 +2487,6 @@
 	"server.library.a-library-file-was-saved-to": "บันทึกไฟล์ไลบรารีลงในอุปกรณ์แล้ว",
 	"server.library.library-folder-of-files-are-gone-2": "โฟลเดอร์ไลบรารี {label}: ไฟล์หายไป {gone} จาก {known} ไฟล์พร้อมกัน ไดรฟ์หรือแชร์ไม่ได้เมานต์หรือเปล่า ไม่มีไฟล์ถูกทำเครื่องหมายว่าหาย",
 	"server.migrate.send-the-app-as-kind-and": "ส่งแอปเป็น ?kind= และชื่อไฟล์ข้อมูลสำรองเป็น ?name=",
-	"server.migrate.the-backup-upload-did-not-finish": "การอัปโหลดข้อมูลสำรองไม่เสร็จ"
+	"server.migrate.the-backup-upload-did-not-finish": "การอัปโหลดข้อมูลสำรองไม่เสร็จ",
+	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: เก็บรุ่นนี้เป็นอัลบั้มแยกแล้ว"
 }

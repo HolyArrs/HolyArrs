@@ -2487,5 +2487,6 @@
 	"server.library.a-library-file-was-saved-to": "Skrá úr safninu var vistuð á tæki",
 	"server.library.library-folder-of-files-are-gone-2": "Safnmappa {label}: {gone} af {known} skrám eru horfnar í einu; er diskur eða sameign ekki tengd? Engin skrá var merkt sem vantandi",
 	"server.migrate.send-the-app-as-kind-and": "sendu forritið sem ?kind= og heiti afritsskrárinnar sem ?name=",
-	"server.migrate.the-backup-upload-did-not-finish": "upphleðsla afritsins kláraðist ekki"
+	"server.migrate.the-backup-upload-did-not-finish": "upphleðsla afritsins kláraðist ekki",
+	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: Útgáfunni haldið sem sér plötu"
 }

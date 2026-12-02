@@ -2487,5 +2487,6 @@
 	"server.library.a-library-file-was-saved-to": "Bibliotēkas fails tika saglabāts ierīcē",
 	"server.library.library-folder-of-files-are-gone-2": "Bibliotēkas mape {label}: uzreiz pazuduši {gone} no {known} failiem; vai disks vai koplietojums nav pievienots? Neviens fails netika atzīmēts kā trūkstošs",
 	"server.migrate.send-the-app-as-kind-and": "nosūtiet lietotni kā ?kind= un dublējuma faila nosaukumu kā ?name=",
-	"server.migrate.the-backup-upload-did-not-finish": "dublējuma augšupielāde netika pabeigta"
+	"server.migrate.the-backup-upload-did-not-finish": "dublējuma augšupielāde netika pabeigta",
+	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: Izdevums paturēts kā atsevišķs albums"
 }

@@ -2487,5 +2487,6 @@
 	"server.library.a-library-file-was-saved-to": "Un archivo de la Biblioteca se guardó en un dispositivo",
 	"server.library.library-folder-of-files-are-gone-2": "Carpeta de la Biblioteca {label}: {gone} de {known} archivos han desaparecido a la vez; ¿falta montar una unidad o recurso compartido? No se marcó ningún archivo como faltante",
 	"server.migrate.send-the-app-as-kind-and": "envía la app como ?kind= y el nombre del archivo de copia como ?name=",
-	"server.migrate.the-backup-upload-did-not-finish": "la subida de la copia de seguridad no terminó"
+	"server.migrate.the-backup-upload-did-not-finish": "la subida de la copia de seguridad no terminó",
+	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: Edición conservada como álbum propio"
 }

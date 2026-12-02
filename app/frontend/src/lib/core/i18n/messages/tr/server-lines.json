@@ -2487,5 +2487,6 @@
 	"server.library.a-library-file-was-saved-to": "Bir kütüphane dosyası bir cihaza kaydedildi",
 	"server.library.library-folder-of-files-are-gone-2": "{label} Kütüphane klasörü: {known} dosyanın {gone} tanesi bir anda gitti; bir sürücü ya da paylaşım bağlanmamış olabilir mi? Hiçbir dosya eksik olarak işaretlenmedi",
 	"server.migrate.send-the-app-as-kind-and": "uygulamayı ?kind= ve yedek dosyasının adını ?name= olarak gönderin",
-	"server.migrate.the-backup-upload-did-not-finish": "yedeğin yüklenmesi bitmedi"
+	"server.migrate.the-backup-upload-did-not-finish": "yedeğin yüklenmesi bitmedi",
+	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: Baskı ayrı albüm olarak tutuldu"
 }

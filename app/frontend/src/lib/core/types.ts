@@ -105,6 +105,7 @@ export interface AlbumSummary {
 	disambiguation?: string;
 	release_date?: string;
 	included: boolean;
+	edition?: boolean; // an extra edition kept as its own album
 	keep_up_to_date: boolean;
 	dropped?: boolean;
 	pressings: number;

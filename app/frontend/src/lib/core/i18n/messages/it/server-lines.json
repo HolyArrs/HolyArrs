@@ -2487,5 +2487,6 @@
 	"server.library.a-library-file-was-saved-to": "Un file della Libreria è stato salvato su un dispositivo",
 	"server.library.library-folder-of-files-are-gone-2": "Cartella della Libreria {label}: {gone} file su {known} sono spariti tutti insieme; un disco o una condivisione non è montato? Nessun file è stato segnato come mancante",
 	"server.migrate.send-the-app-as-kind-and": "invia l'app come ?kind= e il nome del file di backup come ?name=",
-	"server.migrate.the-backup-upload-did-not-finish": "il caricamento del backup non è terminato"
+	"server.migrate.the-backup-upload-did-not-finish": "il caricamento del backup non è terminato",
+	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: Edizione tenuta come album a sé"
 }

@@ -2487,5 +2487,6 @@
 	"server.library.a-library-file-was-saved-to": "Egy médiatár-fájl mentve lett egy eszközre",
 	"server.library.library-folder-of-files-are-gone-2": "A(z) {label} Médiatár-mappa: {known} fájlból {gone} egyszerre eltűnt; nincs csatolva egy meghajtó vagy megosztás? Egyetlen fájl sem lett hiányzónak jelölve",
 	"server.migrate.send-the-app-as-kind-and": "küldje az alkalmazást ?kind= alakban, a mentésfájl nevét ?name= alakban",
-	"server.migrate.the-backup-upload-did-not-finish": "a mentés feltöltése nem fejeződött be"
+	"server.migrate.the-backup-upload-did-not-finish": "a mentés feltöltése nem fejeződött be",
+	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: A kiadás külön albumként megtartva"
 }

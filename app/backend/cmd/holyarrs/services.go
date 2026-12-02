@@ -49,6 +49,9 @@ type services struct {
 	// PluginStreamFile replaces the check of a plugin's granted folders in
 	// tests that have no installed plugin; nil in the real program.
 	PluginStreamFile func(ctx context.Context, plugin string, fileID int64) (string, error)
+	// PluginFolderOf replaces Plugins.FolderOf in tests that have no
+	// installed plugin; nil in the real program.
+	PluginFolderOf func(plugin, file string) (name, rel string, ok bool)
 	// Languages keeps the language packs; nil answers that they are not set up.
 	Languages *plugins.Languages
 	// DLSync is the background download reader (downloads.sync = on); nil

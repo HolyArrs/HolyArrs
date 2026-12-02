@@ -2487,5 +2487,6 @@
 	"server.library.a-library-file-was-saved-to": "Een bibliotheekbestand is op een apparaat opgeslagen",
 	"server.library.library-folder-of-files-are-gone-2": "Bibliotheekmap {label}: {gone} van {known} bestanden zijn ineens weg; is een schijf of share niet gemount? Er is geen bestand als ontbrekend gemarkeerd",
 	"server.migrate.send-the-app-as-kind-and": "stuur de app als ?kind= en de naam van het back-upbestand als ?name=",
-	"server.migrate.the-backup-upload-did-not-finish": "het uploaden van de back-up is niet afgerond"
+	"server.migrate.the-backup-upload-did-not-finish": "het uploaden van de back-up is niet afgerond",
+	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: Editie bewaard als eigen album"
 }

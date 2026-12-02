@@ -2487,5 +2487,6 @@
 	"server.library.a-library-file-was-saved-to": "Un fișier din Bibliotecă a fost salvat pe un dispozitiv",
 	"server.library.library-folder-of-files-are-gone-2": "Dosarul Bibliotecii {label}: {gone} din {known} fișiere au dispărut dintr-odată; nu e montat un disc sau o partajare? Niciun fișier nu a fost marcat ca lipsă",
 	"server.migrate.send-the-app-as-kind-and": "trimite aplicația ca ?kind= și numele fișierului de rezervă ca ?name=",
-	"server.migrate.the-backup-upload-did-not-finish": "încărcarea copiei de rezervă nu s-a terminat"
+	"server.migrate.the-backup-upload-did-not-finish": "încărcarea copiei de rezervă nu s-a terminat",
+	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: Ediția a fost păstrată ca album separat"
 }

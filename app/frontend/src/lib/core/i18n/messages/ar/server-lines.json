@@ -2487,5 +2487,6 @@
 	"server.library.a-library-file-was-saved-to": "تم حفظ ملف من المكتبة على جهاز",
 	"server.library.library-folder-of-files-are-gone-2": "مجلد المكتبة {label}: اختفى {gone} من {known} ملفات دفعة واحدة؛ هل قرص أو مشاركة غير مركّبة؟ لم يُعلَّم أي ملف بأنه ناقص",
 	"server.migrate.send-the-app-as-kind-and": "أرسل التطبيق في ?kind= واسم ملف النسخة الاحتياطية في ?name=",
-	"server.migrate.the-backup-upload-did-not-finish": "لم يكتمل رفع النسخة الاحتياطية"
+	"server.migrate.the-backup-upload-did-not-finish": "لم يكتمل رفع النسخة الاحتياطية",
+	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: تم حفظ الإصدار كألبوم مستقل"
 }
