@@ -352,6 +352,15 @@ func (s *Service) SetAlbum(ctx context.Context, partID int64, keep *bool, pressi
 			} else if err != nil {
 				return err
 			}
+			if ed := p.Edition(); ed != "" && pr.MBID != ed {
+				return ErrEditionPinned
+			} else if ed == "" {
+				if kept, err := keptEditionsTx(tx, p); err != nil {
+					return err
+				} else if kept[pr.MBID] {
+					return ErrEditionKept
+				}
+			}
 			chosenTracks = pr.Tracks
 			if !pr.Chosen || pr.ChosenBy != "person" {
 				if err := s.choosePressingTx(ctx, tx, p, pr, "person", by); err != nil {
@@ -464,6 +473,7 @@ type AlbumSummary struct {
 	Pressings      int        `json:"pressings"`
 	Pressing       string     `json:"pressing,omitempty"` // the chosen Pressing, named
 	PressingID     int64      `json:"pressing_id,omitempty"`
+	Edition        bool       `json:"edition,omitempty"` // an extra edition kept as its own album
 	Tracks         int        `json:"tracks"`
 	InLibrary      int        `json:"in_library"`    // tracks with a file in the main Version
 	Missing        int        `json:"missing"`       // out, kept up to date, no file yet

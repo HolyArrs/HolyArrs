@@ -160,6 +160,8 @@ var tableOwner = map[string]string{
 	"media_tracks":       "mediaservers",
 	"trakt_watch_state":  "mediaservers",
 	"media_server_owned": "mediaservers",
+	"cleanup_rules":      "mediaservers",
+	"cleanup_marks":      "mediaservers",
 
 	// alerts
 	"alerts": "alerts",

@@ -135,6 +135,10 @@ type NeverAdd struct {
 }
 
 // Part is a season of a show or an album of an artist.
+// Edition is the MusicBrainz release id of the edition an extra album row
+// keeps ("" for the album itself): source_ids.edition.
+func (p Part) Edition() string { return p.SourceIDs["edition"] }
+
 type Part struct {
 	database.Meta
 	TitleID     int64      `db:"title_id"`

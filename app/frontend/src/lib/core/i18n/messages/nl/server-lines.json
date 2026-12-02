@@ -2491,6 +2491,12 @@
 	"server.importer.the-downloaded-file-is-a-link": "het gedownloade bestand is een link naar een bestand dat er niet is; controleer of de schijf waarnaar het wijst in HolyArrs is gekoppeld en importeer opnieuw",
 	"server.library.a-library-file-was-saved-to": "Een bibliotheekbestand is op een apparaat opgeslagen",
 	"server.library.library-folder-of-files-are-gone-2": "Bibliotheekmap {label}: {gone} van {known} bestanden zijn ineens weg; is een schijf of share niet gemount? Er is geen bestand als ontbrekend gemarkeerd",
+	"server.migrate.send-the-app-as-kind-and": "stuur de app als ?kind= en de naam van het back-upbestand als ?name=",
+	"server.migrate.the-backup-upload-did-not-finish": "het uploaden van de back-up is niet afgerond",
+	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: Editie bewaard als eigen album",
+	"server.mediaservers.clean-up-rules-are-not-running": "opruimregels draaien niet",
+	"server.mediaservers.send-keep-true-or-keep-false": "stuur {\"keep\": true} of {\"keep\": false}",
+	"server.mediaservers.the-rule-could-not-be-read": "de regel kon niet worden gelezen",
 	"server.health.only-the-owner-may-change-the-2": "alleen de eigenaar mag het logniveau wijzigen",
 	"server.library.emptied-from-in-the-holding-folder-2": "{k} geleegd uit {day} in de map voor vastgehouden bestanden van {folder}",
 	"server.requests.the-owner-has-not-turned-on-2": "de eigenaar heeft toevoegen aan Plex-watchlists niet aangezet in Aanvraagregels"
