@@ -138,7 +138,7 @@ func (in *SiteInput) check() (sites.Kind, error) {
 	if k.Later {
 		return k, fmt.Errorf("%s is planned for later and cannot be added yet", k.Name)
 	}
-	for _, f := range []*string{&in.Username, &in.APIKey} {
+	for _, f := range []*string{&in.URL, &in.Username, &in.APIKey} {
 		*f = strings.TrimSpace(*f)
 	}
 	if !k.NeedsAccount && !in.account().empty() {
@@ -447,7 +447,7 @@ func (s *Service) client(ctx context.Context, r SiteRow) (sites.Site, error) {
 	if c, ok := s.clients[r.ID]; ok && c.key == key {
 		return c.site, nil
 	}
-	cfg := sites.Config{Name: r.Name, URL: r.URL, GapMS: r.Limits.GapMS, PerWindow: r.Limits.PerWindow,
+	cfg := sites.Config{Name: r.Name, URL: strings.TrimSpace(r.URL), GapMS: r.Limits.GapMS, PerWindow: r.Limits.PerWindow,
 		Window: time.Duration(r.Limits.WindowSeconds) * time.Second, AllowLocal: r.AllowLocalNetwork, HTTP: s.HTTP}
 	if k, _ := sites.KindOf(r.Kind); k.NeedsAccount {
 		a, err := s.account(ctx, r)
