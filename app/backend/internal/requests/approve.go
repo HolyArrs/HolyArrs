@@ -566,7 +566,7 @@ func (s *Service) addCopy(ctx context.Context, tid int64, a domain.Ask, opt Appr
 		switch {
 		case line != "":
 			in.Label, in.AskLine = a.QualityName, line
-		case a.QualityName != "" && a.QualityName != shownName(QualityLine{ID: QualityStandard}):
+		case a.QualityName != "":
 			// A plain copy beside a line's own copy (the original beside a
 			// dub) goes by the name people asked for it by; beside a 4K main
 			// copy it stays Main HD.

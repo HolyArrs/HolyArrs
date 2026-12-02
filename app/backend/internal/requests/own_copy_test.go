@@ -458,3 +458,35 @@ func TestPlainCopyBesideFourKKeepsMainHD(t *testing.T) {
 		t.Fatalf("copies %+v", cs)
 	}
 }
+
+// A Standard copy added beside a line's own main copy is called Standard
+// when the owner kept the built-in name, not Main HD (which reads as the main copy).
+func TestPlainCopyBesideOwnMainIsCalledStandard(t *testing.T) {
+	o := newOwnCopyRig(t, false, true)
+	ctx := context.Background()
+	saveQualities(t, o.rig, func(q *QualityLists) {
+		for i := range q.Movie {
+			if q.Movie[i].ID == QualityStandard {
+				q.Movie[i].Name = ""
+			}
+		}
+	})
+	orig, err := o.svc.AskQuality(ctx, o.ana, "900002", QualityStandard)
+	if err != nil {
+		t.Fatal(err)
+	}
+	dub, err := o.svc.AskQuality(ctx, o.ana, "900002", "own-dub")
+	if err != nil {
+		t.Fatal(err)
+	}
+	got, err := o.svc.Approve(ctx, dub.Ask.ID, o.luis, ApproveOptions{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := o.svc.Approve(ctx, orig.Ask.ID, o.luis, ApproveOptions{}); err != nil {
+		t.Fatal(err)
+	}
+	if cs := copies(t, o.rig, *got.TitleID); len(cs) != 2 || cs[1].main || cs[1].label != "Standard" {
+		t.Fatalf("copies %+v", cs)
+	}
+}
