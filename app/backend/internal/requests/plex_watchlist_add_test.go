@@ -15,12 +15,12 @@ import (
 // fakeDiscover is Plex's discover service for adding: a search, a watchlist
 // per token and the add and remove actions.
 type fakeDiscover struct {
-	mu      sync.Mutex
-	onList  map[string]map[string]bool // token -> ratingKey -> on the watchlist
-	puts    []string
+	mu     sync.Mutex
+	onList map[string]map[string]bool // token -> ratingKey -> on the watchlist
+	puts   []string
 	// bareSearch leaves ids out of search hits, so each needs its own page.
 	bareSearch bool
-	catalog []map[string]any
+	catalog    []map[string]any
 }
 
 func newFakeDiscover(t *testing.T, catalog ...map[string]any) (*fakeDiscover, *httptest.Server) {
