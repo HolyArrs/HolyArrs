@@ -315,20 +315,34 @@ func (a *Auth) backfillMediaLinkTx(ctx context.Context, tx *sql.Tx, userID int64
 // not linked to anyone else, and the person has no Jellyfin link with a
 // different id.
 func mediaIDFitsTx(ctx context.Context, tx *sql.Tx, userID int64, mediaID string) (bool, error) {
-	if owner, _, _, err := linkedUserRow(ctx, tx, ProviderJellyfin, mediaID); err == nil {
+	// Compared without capitals or dashes, so a link stored in another
+	// form by an older version still counts as the same id.
+	const norm = "lower(replace(external_id, '-', ''))"
+	var owner int64
+	err := tx.QueryRowContext(ctx, "SELECT user_id FROM user_links WHERE provider = ? AND "+norm+" = ? LIMIT 1", ProviderJellyfin, mediaID).Scan(&owner)
+	if err == nil {
 		return owner == userID, nil
 	} else if !errors.Is(err, sql.ErrNoRows) {
 		return false, err
 	}
 	var other int
-	err := tx.QueryRowContext(ctx, "SELECT count(*) FROM user_links WHERE user_id = ? AND provider = ? AND external_id <> ?", userID, ProviderJellyfin, mediaID).Scan(&other)
+	err = tx.QueryRowContext(ctx, "SELECT count(*) FROM user_links WHERE user_id = ? AND provider = ? AND "+norm+" <> ?", userID, ProviderJellyfin, mediaID).Scan(&other)
 	return other == 0, err
 }
 
 // normalJellyfinID is a Jellyfin user id as Jellyfin stores it: 32 lowercase
 // hex characters, no dashes. ok is false for anything that cannot be one.
 func normalJellyfinID(s string) (string, bool) {
-	s = strings.ReplaceAll(strings.ToLower(s), "-", "")
+	s = strings.ToLower(s)
+	// Dashes only where a UUID has them: 8-4-4-4-12.
+	if len(s) == 36 {
+		for i, c := range s {
+			if (i == 8 || i == 13 || i == 18 || i == 23) != (c == '-') {
+				return "", false
+			}
+		}
+		s = strings.ReplaceAll(s, "-", "")
+	}
 	if len(s) != 32 {
 		return "", false
 	}

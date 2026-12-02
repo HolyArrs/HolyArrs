@@ -84,16 +84,22 @@ func validHeaderName(h string) bool {
 // sent twice or is not a Jellyfin id (32 hex characters, dashes and capitals
 // allowed) is ignored (the sign-in still goes by name), never trusted. The
 // id is returned lowercase without dashes, as Jellyfin stores it.
-func forwardMediaID(r *http.Request, fwd *forwardRuntime) string {
+func forwardMediaID(r *http.Request, fwd *forwardRuntime) (id string, bad bool) {
 	if fwd.opt.MediaIDHeader == "" {
-		return ""
+		return "", false
 	}
 	v := r.Header.Values(fwd.opt.MediaIDHeader)
-	if len(v) != 1 || !ssoText(v[0], 100) {
-		return ""
+	if len(v) == 0 || len(v) == 1 && v[0] == "" {
+		return "", false
 	}
-	id, _ := normalJellyfinID(v[0])
-	return id
+	// A header sent twice or holding something other than a Jellyfin id is
+	// refused: a proxy that appends instead of replacing would otherwise let
+	// a client skip the id check by sending a second copy.
+	if len(v) != 1 || !ssoText(v[0], 100) {
+		return "", true
+	}
+	id, ok := normalJellyfinID(v[0])
+	return id, !ok
 }
 
 func (a *Auth) forwardIdentity(r *http.Request, fwd *forwardRuntime) (string, string, bool) {
@@ -195,7 +201,13 @@ func (a *Auth) forwardLogin(w http.ResponseWriter, r *http.Request) {
 	}
 	ctx := r.Context()
 	note := &mediaNote{}
-	if mid := forwardMediaID(r, fwd); mid != "" {
+	mid, bad := forwardMediaID(r, fwd)
+	if bad {
+		a.failedEvent(r, outsideName(display), "the Jellyfin id header was repeated or not a Jellyfin id")
+		fail(w, http.StatusForbidden, "this identity is not allowed to sign in")
+		return
+	}
+	if mid != "" {
 		ctx = context.WithValue(context.WithValue(ctx, mediaIDKey{}, mid), mediaNoteKey{}, note)
 	}
 	id, name, err := a.ssoIdentity(ctx, "forward_auth", fwd.opt.Issuer, subject, display, fwd.opt.AllowJoin, 0)

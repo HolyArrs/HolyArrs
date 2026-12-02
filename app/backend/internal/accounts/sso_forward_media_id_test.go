@@ -198,14 +198,16 @@ func TestForwardAuthMediaID(t *testing.T) {
 		ownerOf(t, f)
 		forwardAs(t, f, "Mum", "")
 		u := forwardLinkUser(t, f, "Mum")
-		for _, bad := range []string{"a,b", strings.Repeat("x", 101), "junk", "abc123", strings.Repeat("g", 32), mumID + "0"} {
-			forwardAs(t, f, "Mum", bad)
+		for _, bad := range []string{"a,b", strings.Repeat("x", 101), "junk", "abc123", strings.Repeat("g", 32), mumID + "0", "ab-" + mumID[2:]} {
+			if code, _ := forwardAs(t, f, "Mum", bad); code == 200 { // 403, or 429 once refusals pile up
+				t.Fatalf("%q: let in", bad)
+			}
 		}
 		if countAny(t, f, "SELECT count(*) FROM user_links") != 0 || forwardLinkUser(t, f, "Mum") != u {
 			t.Fatal("malformed id was used")
 		}
 		f.a.ssoNow().forward.peers = nil
-		if code, _ := forwardAs(t, f, "Mum", mumID); code != 403 || countAny(t, f, "SELECT count(*) FROM user_links") != 0 {
+		if code, _ := forwardAs(t, f, "Mum", mumID); code == 200 || countAny(t, f, "SELECT count(*) FROM user_links") != 0 {
 			t.Fatal("untrusted peer's id was used")
 		}
 	})
@@ -339,16 +341,32 @@ func TestForwardAuthMediaIDSafety(t *testing.T) {
 		}
 	})
 
-	t.Run("junk id: by-name sign-in, no Jellyfin link", func(t *testing.T) {
+	t.Run("junk id: refused, nothing made", func(t *testing.T) {
 		f := gated(t, forwardMediaOptions(mediaIDHeader))
 		ownerOf(t, f)
 		for _, bad := range []string{"junk", "abc123", strings.Repeat("z", 32)} {
-			if code, _ := forwardAs(t, f, "Mum", bad); code != 200 {
-				t.Fatalf("%q: sign-in refused", bad)
+			if code, _ := forwardAs(t, f, "Mum", bad); code != 403 {
+				t.Fatalf("%q: %d, want 403", bad, code)
 			}
 		}
-		if countAny(t, f, "SELECT count(*) FROM user_links") != 0 {
-			t.Fatal("junk id was linked")
+		if countAny(t, f, "SELECT count(*) FROM user_links") != 0 || countAny(t, f, "SELECT count(*) FROM sso_links") != 0 {
+			t.Fatal("junk id made a link")
+		}
+	})
+
+	t.Run("id stored in another form by an older version still fits", func(t *testing.T) {
+		f := gated(t, forwardMediaOptions(mediaIDHeader))
+		ownerOf(t, f)
+		forwardAs(t, f, "Mum", mumID)
+		dashed := strings.ToUpper(mumID[:8] + "-" + mumID[8:12] + "-" + mumID[12:16] + "-" + mumID[16:20] + "-" + mumID[20:])
+		if err := f.s.WriteCore(context.Background(), func(tx *sql.Tx) error {
+			_, err := tx.Exec("UPDATE user_links SET external_id = ? WHERE external_id = ?", dashed, mumID)
+			return err
+		}); err != nil {
+			t.Fatal(err)
+		}
+		if code, _ := forwardAs(t, f, "Mum", mumID); code != 200 {
+			t.Fatalf("Mum locked out by an old-form id: %d", code)
 		}
 	})
 
