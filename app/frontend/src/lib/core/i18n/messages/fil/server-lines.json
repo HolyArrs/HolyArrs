@@ -2491,6 +2491,12 @@
 	"server.importer.the-downloaded-file-is-a-link": "ang na-download na file ay link sa file na wala roon; tingnan kung naka-mount sa HolyArrs ang drive na tinuturo nito, tapos mag-import ulit",
 	"server.library.a-library-file-was-saved-to": "May Library file na na-save sa isang device",
 	"server.library.library-folder-of-files-are-gone-2": "Library folder {label}: {gone} sa {known} file ang sabay-sabay na nawala; hindi ba naka-mount ang drive o share? Walang file na namarkahang nawawala",
+	"server.migrate.send-the-app-as-kind-and": "ipadala ang app bilang ?kind= at ang pangalan ng backup file bilang ?name=",
+	"server.migrate.the-backup-upload-did-not-finish": "hindi natapos ang pag-upload ng backup",
+	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: Pinanatili ang edisyon bilang sariling album",
+	"server.mediaservers.clean-up-rules-are-not-running": "hindi tumatakbo ang mga panuntunan sa paglilinis",
+	"server.mediaservers.send-keep-true-or-keep-false": "ipadala ang {\"keep\": true} o {\"keep\": false}",
+	"server.mediaservers.the-rule-could-not-be-read": "hindi mabasa ang panuntunan",
 	"server.health.only-the-owner-may-change-the-2": "ang may-ari lang ang puwedeng magpalit ng antas ng log",
 	"server.library.emptied-from-in-the-holding-folder-2": "Inalis ang {k} mula sa {day} sa holding folder ng {folder}",
 	"server.requests.the-owner-has-not-turned-on-2": "hindi in-on ng owner ang pagdagdag sa mga Plex watchlist sa Mga panuntunan sa request"

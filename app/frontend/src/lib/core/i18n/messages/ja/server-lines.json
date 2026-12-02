@@ -2491,6 +2491,12 @@
 	"server.importer.the-downloaded-file-is-a-link": "ダウンロードしたファイルは存在しないファイルへのリンクです。リンク先のドライブが HolyArrs にマウントされているか確認してから、もう一度インポートしてください",
 	"server.library.a-library-file-was-saved-to": "ライブラリのファイルをデバイスに保存しました",
 	"server.library.library-folder-of-files-are-gone-2": "ライブラリフォルダー {label}: {known} 件のファイルのうち {gone} 件が一度になくなりました。ドライブや共有がマウントされていませんか?ファイルは不足としてマークされていません",
+	"server.migrate.send-the-app-as-kind-and": "アプリを ?kind= で、バックアップファイル名を ?name= で送ってください",
+	"server.migrate.the-backup-upload-did-not-finish": "バックアップのアップロードが完了しませんでした",
+	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: エディションを別のアルバムとして保持しました",
+	"server.mediaservers.clean-up-rules-are-not-running": "整理ルールが動いていません",
+	"server.mediaservers.send-keep-true-or-keep-false": "{\"keep\": true} または {\"keep\": false} を送信してください",
+	"server.mediaservers.the-rule-could-not-be-read": "ルールを読み取れませんでした",
 	"server.health.only-the-owner-may-change-the-2": "ログレベルを変更できるのはオーナーだけです",
 	"server.library.emptied-from-in-the-holding-folder-2": "{folder} の保留フォルダー内の {day} から {k} を空にしました",
 	"server.requests.the-owner-has-not-turned-on-2": "リクエストのルールで、オーナーが Plex ウォッチリストへの追加をオンにしていません"
