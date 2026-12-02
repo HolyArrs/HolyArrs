@@ -708,10 +708,10 @@ func (s *Service) IncludeAlbumsThen(ctx context.Context, titleID int64, partIDs 
 			if p.TitleID != t.ID || p.Kind != "album" {
 				return ErrNotAlbum
 			}
-			if !p.Included || !p.KeepUpToDate {
+			if !p.Included || !p.KeepUpToDate || !p.UserIncluded {
 				// Kept up to date in the same write, so a refresh queued
 				// below can't drop the asked album before it is kept.
-				p.Included, p.KeepUpToDate = true, true
+				p.Included, p.KeepUpToDate, p.UserRemoved, p.UserIncluded = true, true, false, true
 				if err := database.Update(tx, "parts", &p, by); err != nil {
 					return err
 				}

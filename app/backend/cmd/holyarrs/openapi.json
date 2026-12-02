@@ -7603,7 +7603,7 @@
         "x-holyarrs-scope": "read"
       },
       "put": {
-        "description": "Switches Keep up to date for the album and its tracks, and/or chooses its Pressing; the tracks follow the Pressing at once (tracks on both keep their rows, Slots and files) and a chosen Pressing is kept across refreshes while MusicBrainz lists it.",
+        "description": "Include this album with include=true without changing the artist's album kinds; restores a removed album, keeps it up to date and queues a details refresh. Also switches Keep up to date for the album and its tracks, and/or chooses its Pressing; the tracks follow the Pressing at once (tracks on both keep their rows, Slots and files) and a chosen Pressing is kept across refreshes while MusicBrainz lists it.",
         "operationId": "setAlbum",
         "parameters": [
           {
@@ -7622,6 +7622,9 @@
             "application/json": {
               "schema": {
                 "properties": {
+                  "include": {
+                    "type": "boolean"
+                  },
                   "keep_up_to_date": {
                     "type": "boolean"
                   },
