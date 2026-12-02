@@ -251,7 +251,7 @@ func Change(ctx context.Context, s *database.Store, v *secrets.Vault, id int64, 
 		return old, ErrPasswordAgain
 	}
 	// Likewise a webhook secret never goes to another host or scheme (never down to plain http).
-	if a.Kind == "webhook" && a.PasswordSecretID != nil && in.Secret == "" && in.URL != "" && a.URLSecretID != nil {
+	if a.Kind == "webhook" && a.PasswordSecretID != nil && strings.TrimSpace(in.Secret) == "" && in.URL != "" && a.URLSecretID != nil {
 		was, err := v.Get(ctx, *a.URLSecretID)
 		if err != nil {
 			return old, err
@@ -307,7 +307,7 @@ func Change(ctx context.Context, s *database.Store, v *secrets.Vault, id int64, 
 func secretFor(kind string, in Input) (string, string) {
 	switch kind {
 	case "webhook":
-		return in.Secret, "alert_webhook_secret"
+		return strings.TrimSpace(in.Secret), "alert_webhook_secret"
 	case "telegram":
 		return strings.TrimSpace(in.BotToken), "alert_telegram_token"
 	case "ntfy", "gotify", "pushover":
