@@ -113,7 +113,7 @@ var moreLangWords = map[string]string{
 	// The rest of Radarr's list, with its scene words.
 	"romansh": "rm", "romansch": "rm", "rumantsch": "rm", "mongolian": "mn", "khalkha": "mn",
 	"geo": "ka", "kat": "ka", "catalán": "ca", "català": "ca",
-	"jap": "ja", "tel": "te",
+	"tel": "te",
 }
 
 // upperLangCodes count only when written in upper case ("CZ", not "cz"), so
