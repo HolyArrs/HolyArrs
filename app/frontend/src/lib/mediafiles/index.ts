@@ -109,7 +109,7 @@ export { loadPosterDetail } from './poster.ts';
 export { loadPosterDates } from './poster.ts';
 export { posterNote } from './poster.ts';
 export { posterYear } from './poster.ts';
-export { loadSaved } from './table.ts';
+export { loadSaved, loadSort, saveSort } from './table.ts';
 export { matchesTitleQuery } from './library.ts';
 export { matchKey } from './organise.ts';
 export { pickedOf } from './import-view.ts';

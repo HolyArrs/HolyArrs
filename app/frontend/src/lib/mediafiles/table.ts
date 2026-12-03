@@ -66,6 +66,8 @@ export interface FilterCounts {
 export interface SavedFilter {
 	name: string;
 	filter: FilterState;
+	// The sort saved with the filter; older saves have none and leave the sort as it is.
+	sort?: { key: SortKey; dir: SortDir };
 }
 
 // Each label reads its words when used, so it follows the language.
@@ -326,9 +328,27 @@ export function savedKey(member: number | undefined, kind: string): string {
 export function loadSaved(member: number | undefined, kind: string, store: Pick<Storage, 'getItem'> | undefined = globalThis.localStorage): SavedFilter[] {
 	try {
 		const v = JSON.parse(store?.getItem(savedKey(member, kind)) ?? '[]');
-		return Array.isArray(v) ? v.filter((s) => s && typeof s.name === 'string' && s.filter).map((s) => ({ name: s.name.slice(0, 60), filter: { ...noFilter, ...s.filter } })) : [];
+		return Array.isArray(v) ? v.filter((s) => s && typeof s.name === 'string' && s.filter).map((s) => ({ name: s.name.slice(0, 60), filter: { ...noFilter, ...s.filter }, ...(s.sort && typeof s.sort.key === 'string' && (s.sort.dir === 'asc' || s.sort.dir === 'desc') ? { sort: { key: s.sort.key, dir: s.sort.dir } } : {}) })) : [];
 	} catch {
 		return [];
+	}
+}
+
+// The sort last picked in each library, kept in this browser so a reload, a closed tab or a change of page opens on it (the address still wins when it names a sort).
+export function loadSort(kind: string, store: Pick<Storage, 'getItem'> | undefined = globalThis.localStorage): { key: string; dir: string } | null {
+	try {
+		const v = JSON.parse(store?.getItem(`holyarrs.library-sort.${kind}`) ?? 'null');
+		return v && typeof v.key === 'string' ? { key: v.key, dir: v.dir } : null;
+	} catch {
+		return null;
+	}
+}
+
+export function saveSort(kind: string, sort: { key: string; dir: string }, store: Pick<Storage, 'setItem'> | undefined = globalThis.localStorage) {
+	try {
+		store?.setItem(`holyarrs.library-sort.${kind}`, JSON.stringify({ key: sort.key, dir: sort.dir }));
+	} catch {
+		// Storage can be blocked or full; the sort just will not be remembered.
 	}
 }
 

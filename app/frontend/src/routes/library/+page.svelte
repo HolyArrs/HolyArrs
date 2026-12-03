@@ -8,7 +8,7 @@
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import { audienceOf } from '#lib/ui/title-status.ts';
 	import { densityLabels, loadDensity, loadPosterSize, posterLabels, saveDensity, savePosterSize, type Density, type PosterSize } from '#lib/ui/library-art.ts';
-	import { libraryGrid, filters, kinds, matchesTitleQuery, ofKind, titleQuery, type Filter, type Kind, activeCount, filterCounts, loadColumns, loadSaved, passes, saveColumns, saveSaved, sortTitles, sortsFor, startDir, chosenColumns, columnsFor, defaultSort, type Column, type FilterContext, type FilterState, type Kept, type LibKind, type SavedFilter, type SortDir, type SortKey, detailLabels, flipFrom, loadPosterDetail, savePosterDetail, loadPosterDates, savePosterDates, type PosterDetail, rememberLibraryKind, partsNow, codecLabel, copyCodecs, type CopySearchPreview, type CopySearchResult, deleteBody } from '#lib/mediafiles/index.ts';
+	import { libraryGrid, filters, kinds, matchesTitleQuery, ofKind, titleQuery, type Filter, type Kind, activeCount, filterCounts, loadColumns, loadSaved, loadSort, saveSort, passes, saveColumns, saveSaved, sortTitles, sortsFor, startDir, chosenColumns, columnsFor, defaultSort, type Column, type FilterContext, type FilterState, type Kept, type LibKind, type SavedFilter, type SortDir, type SortKey, detailLabels, flipFrom, loadPosterDetail, savePosterDetail, loadPosterDates, savePosterDates, type PosterDetail, rememberLibraryKind, partsNow, codecLabel, copyCodecs, type CopySearchPreview, type CopySearchResult, deleteBody } from '#lib/mediafiles/index.ts';
 	import { episodeLabel, showProgress } from '#lib/shows/index.ts';
 	import { artistProgress, artistHref, UnmatchedMusicNote } from '#lib/music/index.ts';
 	import { DlFind, searchShortcut, dlTop } from '#lib/downloads/index.ts';
@@ -69,10 +69,12 @@
 		};
 	}
 	function readSort(p: Pick<URLSearchParams, 'get'>, k: Kind): { key: SortKey; dir: SortDir } {
-		const key = p.get('sort') as SortKey;
+		// With no sort in the address, the sort picked last in this library is used.
+		const mine = p.get('sort') ? null : loadSort(k);
+		const key = (p.get('sort') ?? mine?.key) as SortKey;
 		const d = defaultSort(k === 'all' ? 'all' : k);
 		const ok = sortsFor(k === 'all' ? 'all' : k).includes(key) ? key : d.key;
-		const dir = p.get('dir');
+		const dir = p.get('sort') ? p.get('dir') : mine?.dir;
 		return { key: ok, dir: dir === 'asc' || dir === 'desc' ? dir : ok === d.key ? d.dir : startDir(ok) };
 	}
 	let kind = $state<Kind>(readKind(page.url.searchParams.get('kind')));
@@ -306,6 +308,7 @@
 	}
 	function setSort(key: SortKey, dir?: SortDir) {
 		sort = { key, dir: dir ?? (sort.key === key ? (sort.dir === 'asc' ? 'desc' : 'asc') : startDir(key)) };
+		saveSort(kind, sort);
 		syncUrl();
 	}
 
@@ -319,10 +322,18 @@
 	function saveCurrent() {
 		const name = saveName.trim().slice(0, 60);
 		if (!name) return;
-		saved = [...saved.filter((s) => s.name !== name), { name, filter: { ...filter } }];
+		saved = [...saved.filter((s) => s.name !== name), { name, filter: { ...filter }, sort: { ...sort } }];
 		saveSaved(myId, kind, saved);
 		saveDialog?.close();
 		toasts.push(tr('mediafiles.title.saved', { name }), 'ok');
+	}
+	// A saved filter brings its sort back with it; older saves have none and leave the sort as it is.
+	function applySaved(sv: SavedFilter) {
+		if (sv.sort && sortsFor(kind === 'all' ? 'all' : kind).includes(sv.sort.key)) {
+			sort = { ...sv.sort };
+			saveSort(kind, sort);
+		}
+		setFilter(sv.filter);
 	}
 	function forget(name: string) {
 		saved = saved.filter((s) => s.name !== name);
@@ -769,7 +780,7 @@
 {#snippet panelFoot()}{@render savedFilters(false)}{/snippet}
 
 {#snippet savedFilters(sheet: boolean)}
-	<LibrarySavedFilters {sheet} {saved} {filter} {filtersOn} {setFilter} {forget} {clearFilters} openSave={() => { sortOpen = false; saveName = ''; saveDialog?.showModal(); }} />
+	<LibrarySavedFilters {sheet} {saved} {filter} {filtersOn} canSave={filtersOn > 0 || sort.key !== defaultSort(kind === 'all' ? 'all' : kind).key || sort.dir !== defaultSort(kind === 'all' ? 'all' : kind).dir} {applySaved} {forget} {clearFilters} openSave={() => { sortOpen = false; saveName = ''; saveDialog?.showModal(); }} />
 {/snippet}
 
 <style>
