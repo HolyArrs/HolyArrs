@@ -95,3 +95,11 @@ func TestSeasonNamesOf(t *testing.T) {
 		t.Errorf("got %v", got)
 	}
 }
+
+func TestParseForLibraryBackwardsRangeLeftAlone(t *testing.T) {
+	lib := []TitleRef{{ID: 1, Name: "Some Show", Kind: "show", SeasonNames: map[int]string{2: "Rising"}}}
+	p := ParseForLibrary("Some Show Rising 6-1 1080p", releasename.Hints{Show: true}, lib)
+	if p.Show != nil && slices.Equal(p.Show.Seasons, []int{2}) {
+		t.Fatalf("a backwards range was read as season 2: %+v", p.Show)
+	}
+}

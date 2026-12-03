@@ -142,6 +142,9 @@ func seasonNameRewritten(name string, ns namedSeason) string {
 		switch {
 		case to == 0:
 			return fmt.Sprintf("%sS%02dE%02d %s", head, ns.season, from, tail)
+		case to < from:
+			// A backwards range ("6-1") is not read as anything.
+			return name
 		case to > from:
 			return fmt.Sprintf("%sS%02dE%02d-E%02d %s", head, ns.season, from, to, tail)
 		}
