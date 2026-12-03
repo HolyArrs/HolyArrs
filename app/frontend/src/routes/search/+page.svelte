@@ -717,7 +717,7 @@
 			{#each order as t (t)}
 				{@const g = wider[t]}
 				{#if g?.length}
-					<Shelf title={labels[t]} item={t === 'people' ? 'calc(var(--title-item) * 0.75)' : 'var(--title-item)'} placeholder={t === 'people' ? 'poster' : 'wide'} lines={1} onseeall={() => setScope(t)}>
+					<Shelf title={labels[t]} item={t === 'people' ? 'calc(var(--title-item) * 0.42 + 34px)' : 'var(--title-item)'} placeholder={t === 'people' ? 'poster' : 'wide'} lines={1} onseeall={() => setScope(t)}>
 						{#each g as c (c.key)}{@render card(c)}{/each}
 					</Shelf>
 				{/if}

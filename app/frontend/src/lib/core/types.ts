@@ -764,6 +764,7 @@ export interface LookupShow extends ServerOwned {
 	runtime?: number;
 	ids: Record<string, string>;
 	poster?: string;
+	logo?: string;
 	backdrop?: string;
 	seasons?: { number: number; name?: string }[];
 	title_id?: number;
