@@ -144,11 +144,6 @@
 			await api.post('/auth/setup/done?skipped=1');
 			session.s.setupOpen = false;
 			session.s.setupSkipped = true;
-			try {
-				sessionStorage.removeItem(DONE_KEY);
-			} catch {
-				// No storage: the skipped check above still holds.
-			}
 			await goto(to('/'), { replace: true });
 		} catch {
 			error = t('welcome.couldnTFinishSetup');
