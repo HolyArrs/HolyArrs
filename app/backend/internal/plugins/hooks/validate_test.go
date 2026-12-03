@@ -33,6 +33,7 @@ func TestCheckCardTable(t *testing.T) {
 		{"value too long", `{"title":"x","rows":[{"value":"` + strings.Repeat("9", 13) + `","text":"a"}]}`, false},
 		{"value with markup", `{"title":"x","rows":[{"value":"<b>1</b>","text":"a"}]}`, false},
 		{"value on two lines", `{"title":"x","rows":[{"value":"1\n2","text":"a"}]}`, false},
+		{"value only spaces", `{"title":"x","rows":[{"value":"   ","text":"a"}]}`, false},
 		{"value without text", `{"title":"x","rows":[{"value":"1"}]}`, false},
 	} {
 		_, err := CheckCard([]byte(c.in))

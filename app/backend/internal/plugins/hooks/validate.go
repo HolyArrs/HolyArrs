@@ -108,7 +108,7 @@ func CheckCard(b []byte) (Card, error) {
 		if err := plainText(r.Value, false); err != nil {
 			return Card{}, fmt.Errorf("row %d: value: %w", i+1, err)
 		}
-		if utf8.RuneCountInString(r.Value) > valueMax || strings.ContainsAny(r.Value, "\n\r\t") {
+		if (r.Value != "" && strings.TrimSpace(r.Value) == "") || utf8.RuneCountInString(r.Value) > valueMax || strings.ContainsAny(r.Value, "\n\r\t") {
 			return Card{}, fmt.Errorf("row %d: value is over %d characters or not one line", i+1, valueMax)
 		}
 		if r.Link != "" && (!linkRe.MatchString(r.Link) || strings.Contains(r.Link, "..") || r.Link == "/api" || strings.HasPrefix(r.Link, "/api/")) {
