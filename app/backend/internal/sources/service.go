@@ -320,6 +320,8 @@ func ConfigFor(ctx context.Context, src domain.Source, sec SecretReader) (Config
 	if cfg.APIKey, err = open(src.SecretRef); err != nil {
 		return cfg, fmt.Errorf("reading the Source key: %w", err)
 	}
+	// A key stored by an older version may still carry whitespace around it.
+	cfg.APIKey = strings.TrimSpace(cfg.APIKey)
 	if strings.Contains(src.URL, pathMark) {
 		plain, err := open(src.PathSecretRef)
 		if err != nil {
@@ -459,6 +461,9 @@ func checkURL(raw string) (*url.URL, error) {
 	if err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Host == "" || u.User != nil {
 		return nil, ErrURL
 	}
+	if err := outbound.HostErr(u.Host, ErrURL); err != nil {
+		return nil, err
+	}
 	return u, nil
 }
 
@@ -520,7 +525,8 @@ func fill(in Input, src *domain.Source, isNew bool) (key, proxyPass string, err 
 		}
 		src.Protocol = proto
 	}
-	key = in.APIKey
+	// A key pasted with a space around it can come back in an indexer's download links, so a grab would send r=KEY%20 and fail.
+	key = strings.TrimSpace(in.APIKey)
 	if raw := strings.TrimSpace(in.URL); raw != "" || isNew {
 		// A typed address must never hold a real path marker, or a stored passkey would be filled into it.
 		raw = strings.ReplaceAll(raw, pathMark, "HOLYARRS-PATHKEY")

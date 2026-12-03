@@ -2499,5 +2499,7 @@
 	"server.mediaservers.the-rule-could-not-be-read": "reglen kunne ikke læses",
 	"server.health.only-the-owner-may-change-the-2": "kun ejeren må ændre logniveauet",
 	"server.library.emptied-from-in-the-holding-folder-2": "Tømte {k} fra {day} i holdemappen for {folder}",
-	"server.requests.the-owner-has-not-turned-on-2": "ejeren har ikke slået tilføjelse til Plex-ønskelister til under Anmodningsregler"
+	"server.requests.the-owner-has-not-turned-on-2": "ejeren har ikke slået tilføjelse til Plex-ønskelister til under Anmodningsregler",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} afviste at fjerne downloaden: {why}. HolyArrs holder op med at spørge: fjern den igen og behold filerne, eller annuller fjernelsen",
+	"server.downloads.removal-cancelled-the-download-stays-in": "Fjernelsen er annulleret; downloaden bliver i {name}"
 }
