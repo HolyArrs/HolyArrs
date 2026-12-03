@@ -175,7 +175,7 @@ Open **Settings > Import from other apps**, add each old app's address and API k
 
 HolyArrs only reads your old apps and changes nothing in them, so you can run both side by side until you trust it.
 
-Keys and passwords stay behind; you type them in again or import them from a file. Custom formats, tags and history don't come over. Media files never move. Step by step: [Import from other apps](https://docs.HolyArrs.com/migrate/).
+Keys and passwords stay behind; you type them in again or import them from a file. Custom formats come over as traits of the Pick rules that score them; tags and history don't. Media files never move. Step by step: [Import from other apps](https://docs.HolyArrs.com/migrate/).
 
 ## 🧭 What it doesn't do yet
 
