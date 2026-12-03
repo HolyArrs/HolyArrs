@@ -348,7 +348,7 @@
 	"library.album.theArtist": "de artiest",
 	"library.album.tracksHere": "{have} van {total} nummers hier",
 	"library.album.followEdition": "Deze editie volgen?",
-	"library.album.followNote": "Nummers die hij niet heeft, verdwijnen tenzij een bestand ze bevat.",
+	"library.album.followNote": "Nummers die ontbreken in deze editie worden verwijderd. Hun beheerde bestanden gaan naar de bewaarmap.",
 	"library.album.useEdition": "Deze editie gebruiken",
 	"library.stats.title": "Bibliotheekstatistieken",
 	"library.stats.files": "Je bestanden",

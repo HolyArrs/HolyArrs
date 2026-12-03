@@ -348,7 +348,7 @@
 	"library.album.theArtist": "கலைஞர்",
 	"library.album.tracksHere": "இங்கே {total} டிராக்குகளில் {have}",
 	"library.album.followEdition": "இந்த வெளியீட்டு வடிவத்தைப் பின்பற்றவா?",
-	"library.album.followNote": "அதில் இல்லாத டிராக்குகள், ஒரு கோப்பு அவற்றைக் கொண்டிருந்தால் தவிர, நீங்கிவிடும்.",
+	"library.album.followNote": "இந்தப் பதிப்பில் இல்லாத பாடல்கள் அகற்றப்படும். அவற்றின் நிர்வகிக்கப்படும் கோப்புகள் தற்காலிகச் சேமிப்புக் கோப்புறைக்கு நகர்த்தப்படும்.",
 	"library.album.useEdition": "இந்த வெளியீட்டு வடிவத்தைப் பயன்படுத்து",
 	"library.stats.title": "நூலகப் புள்ளிவிவரங்கள்",
 	"library.stats.files": "உங்கள் கோப்புகள்",

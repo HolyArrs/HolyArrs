@@ -348,7 +348,7 @@
 	"library.album.theArtist": "the artist",
 	"library.album.tracksHere": "{have} of {total} tracks here",
 	"library.album.followEdition": "Follow this edition?",
-	"library.album.followNote": "Tracks it doesn’t have go unless a file holds them.",
+	"library.album.followNote": "Tracks absent from this edition are removed. Their managed files move to the holding folder.",
 	"library.album.useEdition": "Use this edition",
 	"library.stats.title": "Library stats",
 	"library.stats.files": "Your files",

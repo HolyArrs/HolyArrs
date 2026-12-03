@@ -348,7 +348,7 @@
 	"library.album.theArtist": "ศิลปิน",
 	"library.album.tracksHere": "มีที่นี่ {have} จาก {total} แทร็ก",
 	"library.album.followEdition": "ติดตามเอดิชันนี้ไหม",
-	"library.album.followNote": "แทร็กที่ไม่มีจะหายไปเว้นแต่มีไฟล์เก็บไว้",
+	"library.album.followNote": "แทร็กที่ไม่มีในฉบับนี้จะถูกนำออก ไฟล์ที่จัดการของแทร็กเหล่านั้นจะถูกย้ายไปยังโฟลเดอร์พักไฟล์",
 	"library.album.useEdition": "ใช้เอดิชันนี้",
 	"library.stats.title": "สถิติไลบรารี",
 	"library.stats.files": "ไฟล์ของคุณ",

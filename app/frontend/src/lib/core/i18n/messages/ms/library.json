@@ -348,7 +348,7 @@
 	"library.album.theArtist": "artis",
 	"library.album.tracksHere": "{have} daripada {total} lagu di sini",
 	"library.album.followEdition": "Ikut edisi ini?",
-	"library.album.followNote": "Lagu yang tiada padanya dibuang melainkan fail memegangnya.",
+	"library.album.followNote": "Trek yang tiada dalam edisi ini dialih keluar. Fail terurusnya dipindahkan ke folder simpanan.",
 	"library.album.useEdition": "Guna edisi ini",
 	"library.stats.title": "Statistik Pustaka",
 	"library.stats.files": "Fail anda",

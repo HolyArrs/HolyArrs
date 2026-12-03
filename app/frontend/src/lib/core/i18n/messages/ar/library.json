@@ -348,7 +348,7 @@
 	"library.album.theArtist": "الفنان",
 	"library.album.tracksHere": "{have} من {total} مقاطع هنا",
 	"library.album.followEdition": "اتباع هذا الإصدار؟",
-	"library.album.followNote": "المقاطع التي ليست فيه تزول ما لم يحتوها ملف.",
+	"library.album.followNote": "تُزال المقاطع غير الموجودة في هذا الإصدار. وتُنقل ملفاتها المُدارة إلى مجلد الاحتفاظ.",
 	"library.album.useEdition": "استخدم هذا الإصدار",
 	"library.stats.title": "إحصاءات المكتبة",
 	"library.stats.files": "ملفاتك",

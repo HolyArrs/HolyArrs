@@ -348,7 +348,7 @@
 	"library.album.theArtist": "atlikėjas",
 	"library.album.tracksHere": "Čia {have} iš {total} takelių",
 	"library.album.followEdition": "Sekti šią laidą?",
-	"library.album.followNote": "Takeliai, kurių jis neturi, dingsta, nebent juos laiko failas.",
+	"library.album.followNote": "Šiame leidime nesantys kūriniai pašalinami. Jų valdomi failai perkeliami į saugojimo aplanką.",
 	"library.album.useEdition": "Naudoti šią laidą",
 	"library.stats.title": "Bibliotekos statistika",
 	"library.stats.files": "Jūsų failai",

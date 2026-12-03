@@ -348,7 +348,7 @@
 	"library.album.theArtist": "interpreta",
 	"library.album.tracksHere": "{have} z {total} skladieb je tu",
 	"library.album.followEdition": "Sledovať túto edíciu?",
-	"library.album.followNote": "Skladby, ktoré nemá, zmiznú, pokiaľ ich nemá nejaký súbor.",
+	"library.album.followNote": "Skladby, ktoré v tomto vydaní chýbajú, sa odstránia. Ich spravované súbory sa presunú do záchytného priečinka.",
 	"library.album.useEdition": "Použiť túto edíciu",
 	"library.stats.title": "Štatistiky Knižnice",
 	"library.stats.files": "Vaše súbory",

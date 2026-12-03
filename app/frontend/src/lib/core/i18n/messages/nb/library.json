@@ -348,7 +348,7 @@
 	"library.album.theArtist": "artisten",
 	"library.album.tracksHere": "{have} av {total} spor her",
 	"library.album.followEdition": "Følge denne utgaven?",
-	"library.album.followNote": "Spor den ikke har, forsvinner med mindre en fil har dem.",
+	"library.album.followNote": "Spor som mangler i denne utgaven fjernes. De administrerte filene deres flyttes til oppbevaringsmappen.",
 	"library.album.useEdition": "Bruk denne utgaven",
 	"library.stats.title": "Bibliotekstatistikk",
 	"library.stats.files": "Filene dine",

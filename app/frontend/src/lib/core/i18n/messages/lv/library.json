@@ -348,7 +348,7 @@
 	"library.album.theArtist": "izpildītājs",
 	"library.album.tracksHere": "Ieraksti šeit: {have} no {total}",
 	"library.album.followEdition": "Sekot šim izdevumam?",
-	"library.album.followNote": "Ieraksti, kuru tam nav, paliek prom, ja vien kāds fails tos neietver.",
+	"library.album.followNote": "Šajā izdevumā neiekļautie ieraksti tiek noņemti. To pārvaldītie faili tiek pārvietoti uz glabāšanas mapi.",
 	"library.album.useEdition": "Izmantot šo izdevumu",
 	"library.stats.title": "Bibliotēkas statistika",
 	"library.stats.files": "Jūsu faili",

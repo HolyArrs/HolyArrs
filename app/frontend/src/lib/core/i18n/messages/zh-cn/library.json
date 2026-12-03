@@ -348,7 +348,7 @@
 	"library.album.theArtist": "该艺人",
 	"library.album.tracksHere": "这里有 {total} 首曲目中的 {have} 首",
 	"library.album.followEdition": "跟随这个版次？",
-	"library.album.followNote": "它没有的曲目会被移除，除非有文件包含它们。",
+	"library.album.followNote": "此版本中没有的曲目将被移除。其受管理的文件将移至暂存文件夹。",
 	"library.album.useEdition": "使用这个版次",
 	"library.stats.title": "媒体库统计",
 	"library.stats.files": "你的文件",

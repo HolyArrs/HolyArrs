@@ -348,7 +348,7 @@
 	"library.album.theArtist": "artistul",
 	"library.album.tracksHere": "{have} din {total} piese sunt aici",
 	"library.album.followEdition": "Urmărești această ediție?",
-	"library.album.followNote": "Piesele pe care nu le are dispar, cu excepția cazului în care un fișier le conține.",
+	"library.album.followNote": "Piesele absente din această ediție sunt eliminate. Fișierele lor gestionate sunt mutate în dosarul de păstrare.",
 	"library.album.useEdition": "Folosește această ediție",
 	"library.stats.title": "Statistici Bibliotecă",
 	"library.stats.files": "Fișierele tale",

@@ -348,7 +348,7 @@
 	"library.album.theArtist": "der Künstler",
 	"library.album.tracksHere": "{have} von {total} Tracks hier",
 	"library.album.followEdition": "Dieser Edition folgen?",
-	"library.album.followNote": "Tracks, die sie nicht hat, entfallen, außer eine Datei enthält sie.",
+	"library.album.followNote": "Titel, die in dieser Ausgabe fehlen, werden entfernt. Ihre verwalteten Dateien werden in den Aufbewahrungsordner verschoben.",
 	"library.album.useEdition": "Diese Edition nutzen",
 	"library.stats.title": "Bibliotheksstatistik",
 	"library.stats.files": "Deine Dateien",

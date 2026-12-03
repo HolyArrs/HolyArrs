@@ -348,7 +348,7 @@
 	"library.album.theArtist": "l'artista",
 	"library.album.tracksHere": "{have} de {total} pistes aquí",
 	"library.album.followEdition": "Seguir aquesta edició?",
-	"library.album.followNote": "Les pistes que no té se'n van tret que un fitxer les contingui.",
+	"library.album.followNote": "Les pistes absents d’aquesta edició s’eliminen. Els seus fitxers gestionats es mouen a la carpeta de retenció.",
 	"library.album.useEdition": "Fes servir aquesta edició",
 	"library.stats.title": "Estadístiques de la Biblioteca",
 	"library.stats.files": "Els teus fitxers",

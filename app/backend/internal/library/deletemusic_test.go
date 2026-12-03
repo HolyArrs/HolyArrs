@@ -2,6 +2,7 @@ package library
 
 import (
 	"context"
+	"database/sql"
 	"errors"
 	"fmt"
 	"os"
@@ -12,6 +13,70 @@ import (
 
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 )
+
+func TestSetAlbumSmallerPressingDeletesExtraFiles(t *testing.T) {
+	for _, protected := range []bool{false, true} {
+		t.Run(fmt.Sprintf("protected=%v", protected), func(t *testing.T) {
+			svc, lf, id := adoptedLabBand(t)
+			ctx := context.Background()
+			album := partOf(t, svc, id, rgOld)
+			var pressing, fileID int64
+			var extraPath string
+			if err := svc.Store.Read().QueryRow("SELECT id FROM pressings WHERE part_id = ? AND mbid != ? ORDER BY id LIMIT 1", album, relOldDx).Scan(&pressing); err != nil {
+				t.Fatal(err)
+			}
+			if err := svc.Store.Read().QueryRow(`SELECT f.id, f.relative_path FROM files f JOIN slots s ON s.file_id = f.id
+				JOIN items i ON i.id = s.item_id WHERE i.part_id = ? AND json_extract(i.numbers, '$.disc') = 2`, album).Scan(&fileID, &extraPath); err != nil {
+				t.Fatal(err)
+			}
+			setProtection := func(value bool) {
+				t.Helper()
+				if err := svc.Store.Write(ctx, func(tx *sql.Tx) error {
+					_, err := tx.Exec("UPDATE files SET protected = ? WHERE id = ?", value, fileID)
+					return err
+				}); err != nil {
+					t.Fatal(err)
+				}
+			}
+			setProtection(protected)
+			_, err := svc.SetAlbum(ctx, album, nil, pressing, domain.System)
+			if protected {
+				if !errors.Is(err, ErrProtectedCopy) {
+					t.Fatalf("protected extra file: %v", err)
+				}
+				if _, err := os.Stat(filepath.Join(lf.Path, extraPath)); err != nil {
+					t.Fatal(err)
+				}
+				setProtection(false)
+				_, err = svc.SetAlbum(ctx, album, nil, pressing, domain.System)
+			}
+			if err != nil {
+				t.Fatal(err)
+			}
+			if got := tracksOf(t, svc.Store, album); len(got) != 3 {
+				t.Fatalf("smaller pressing tracks: %+v", got)
+			}
+			if _, err := os.Stat(filepath.Join(lf.Path, extraPath)); !errors.Is(err, os.ErrNotExist) {
+				t.Fatalf("extra file remains: %v", err)
+			}
+			var heldPath, state string
+			if err := svc.Store.Read().QueryRow("SELECT relative_path, state FROM files WHERE id = ?", fileID).Scan(&heldPath, &state); err != nil {
+				t.Fatal(err)
+			}
+			if state != "gone" {
+				t.Fatalf("extra file state: %s", state)
+			}
+			if _, err := os.Stat(filepath.Join(lf.Path, heldPath)); err != nil {
+				t.Fatal(err)
+			}
+			for _, tr := range tracksOf(t, svc.Store, album) {
+				if tr.State != mediafiles.SlotInLibrary {
+					t.Fatalf("retained track lost file: %+v", tr)
+				}
+			}
+		})
+	}
+}
 
 // adoptedLabBand adopts the lab music folder and adds a found file and an
 // imported file, returning the artist.

@@ -348,7 +348,7 @@
 	"library.album.theArtist": "nghệ sĩ",
 	"library.album.tracksHere": "{have} trên {total} bài ở đây",
 	"library.album.followEdition": "Theo ấn bản này?",
-	"library.album.followNote": "Các bài nó không có sẽ biến mất trừ khi có tệp chứa chúng.",
+	"library.album.followNote": "Các bản nhạc không có trong phiên bản này sẽ bị xóa. Các tệp được quản lý của chúng được chuyển vào thư mục lưu giữ.",
 	"library.album.useEdition": "Dùng ấn bản này",
 	"library.stats.title": "Thống kê Thư viện",
 	"library.stats.files": "Tệp của bạn",

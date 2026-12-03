@@ -348,7 +348,7 @@
 	"library.album.theArtist": "아티스트",
 	"library.album.tracksHere": "트랙 {total}개 중 {have}개 있음",
 	"library.album.followEdition": "이 에디션을 따를까요?",
-	"library.album.followNote": "이 에디션에 없는 트랙은 파일이 있지 않은 한 빠집니다.",
+	"library.album.followNote": "이 에디션에 없는 트랙은 제거됩니다. 관리되는 파일은 보관 폴더로 이동됩니다.",
 	"library.album.useEdition": "이 에디션 사용",
 	"library.stats.title": "라이브러리 통계",
 	"library.stats.files": "내 파일",

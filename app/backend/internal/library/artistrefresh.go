@@ -319,6 +319,7 @@ func (s *Service) SetAlbum(ctx context.Context, partID int64, keep *bool, pressi
 	var p mediafiles.Part
 	var t mediafiles.Title
 	var changed []string
+	var chosenTracks []domain.PressingTrack
 	err := s.Store.Write(ctx, func(tx *sql.Tx) error {
 		if err := database.Get(ctx, tx, "parts", partID, &p); err != nil {
 			return err
@@ -351,6 +352,7 @@ func (s *Service) SetAlbum(ctx context.Context, partID int64, keep *bool, pressi
 			} else if err != nil {
 				return err
 			}
+			chosenTracks = pr.Tracks
 			if !pr.Chosen || pr.ChosenBy != "person" {
 				if err := s.choosePressingTx(ctx, tx, p, pr, "person", by); err != nil {
 					return err
@@ -360,7 +362,31 @@ func (s *Service) SetAlbum(ctx context.Context, partID int64, keep *bool, pressi
 		}
 		return nil
 	})
-	if err != nil || len(changed) == 0 {
+	if err != nil {
+		return p, err
+	}
+	if pressingID != 0 && len(chosenTracks) > 0 {
+		dropped, err := database.Select[mediafiles.Item](ctx, s.Store.Read(), "items", "part_id = ? AND kind = 'track' AND dropped_at IS NOT NULL", p.ID)
+		if err != nil {
+			return p, err
+		}
+		if len(dropped) > 0 {
+			ids := make([]int64, 0, len(dropped))
+			for _, it := range dropped {
+				ids = append(ids, it.ID)
+			}
+			if _, err := s.RemoveEpisodes(ctx, t.ID, RemoveScope{TrackIDs: ids}, RemoveChoice{DeleteFiles: true}, true, by); err != nil {
+				return p, err
+			}
+			if err := s.Store.Write(ctx, func(tx *sql.Tx) error {
+				_, err := syncTracksTx(ctx, tx, t.ID, p, chosenTracks, s.now(), by)
+				return err
+			}); err != nil {
+				return p, err
+			}
+		}
+	}
+	if len(changed) == 0 {
 		return p, err
 	}
 	data := map[string]any{"part_id": p.ID, "keep_up_to_date": p.KeepUpToDate}

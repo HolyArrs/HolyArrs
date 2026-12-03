@@ -348,7 +348,7 @@
 	"library.album.theArtist": "izvođač",
 	"library.album.tracksHere": "Ovdje je {have} od {total} pjesama",
 	"library.album.followEdition": "Pratiti ovo izdanje?",
-	"library.album.followNote": "Pjesme koje nema idu osim ako ih neka datoteka sadrži.",
+	"library.album.followNote": "Pjesme koje nedostaju u ovom izdanju uklanjaju se. Njihove upravljane datoteke premještaju se u mapu za čuvanje.",
 	"library.album.useEdition": "Koristi ovo izdanje",
 	"library.stats.title": "Statistika Biblioteke",
 	"library.stats.files": "Vaše datoteke",
