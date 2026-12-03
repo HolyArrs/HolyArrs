@@ -22,7 +22,11 @@ describe('review rows', () => {
 		expect(['done', 'failed', 'importing'].map((p) => showsReview(row({ phase: p }), true))).toEqual([true, true, true]);
 	});
 	it('keeps a download that waits for its files as waiting', () => {
-		expect(showsReview(row({ phase: 'waiting_to_import' }), true)).toBe(false);
+		const text = 'Waiting for the files to arrive; HolyArrs will check again automatically.';
+		expect(showsReview(row({ phase: 'waiting_to_import', text }), true)).toBe(false);
+	});
+	it('still shows Review on a waiting pack whose decision is not about files', () => {
+		expect(showsReview(row({ phase: 'waiting_to_import', text: 'The Downloader is done; HolyArrs will import it next.' }), true)).toBe(true);
 	});
 	it('leaves rows without a decision, still moving, or already Review alone', () => {
 		expect(showsReview(row({ phase: 'done' }), false)).toBe(false);
