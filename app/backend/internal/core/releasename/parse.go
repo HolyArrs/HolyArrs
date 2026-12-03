@@ -647,7 +647,7 @@ func readTags(r *Result, tags []string, flags map[string]bool, h Hints) {
 	}
 	isSub := func(t string) bool {
 		t = strings.ToLower(t)
-		return t == "sub" || t == "subs" || t == "subtitle" || t == "subtitles"
+		return t == "sub" || t == "subs" || t == "subbed" || t == "subtitle" || t == "subtitles" || t == "subtitled"
 	}
 	var langToks []string // original case: upper-case-only codes need it
 	for i, t := range words {
@@ -699,6 +699,11 @@ func readTags(r *Result, tags []string, flags map[string]bool, h Hints) {
 		if ok {
 			addLang(code)
 		}
+	}
+	// OmU (original with subtitles): German names it for the original audio,
+	// so German there is the subtitle, not the audio.
+	if has("omu") {
+		r.Languages = slices.DeleteFunc(r.Languages, func(c string) bool { return c == "de" })
 	}
 	// ORIG / ORIGINAL: the original language is in the Release too.
 	if has("orig", "original") {
