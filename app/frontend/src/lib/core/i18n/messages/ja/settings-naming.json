@@ -25,7 +25,7 @@
 	"settings.naming.filePattern": "ファイル名のパターン",
 	"settings.naming.filePatternHint": "{Words} は映画ごとに入ります。空のものは省かれます",
 	"settings.naming.folderPattern": "フォルダー名のパターン",
-	"settings.naming.folderPatternHint": "新しい映画のみ。既存のフォルダーは名前を保ちます",
+	"settings.naming.folderPatternHint": "{quality} などのファイルの語は取り込み時に入ります。「ファイル名を変更」で既存のフォルダーも更新されます",
 	"settings.naming.example": "例",
 	"settings.naming.words": "使える語",
 	"settings.naming.addToFile": "{word} をファイル名のパターンに追加",

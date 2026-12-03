@@ -25,7 +25,7 @@
 	"settings.naming.filePattern": "Шаблон за имена на файлове",
 	"settings.naming.filePatternHint": "{Words} се попълват за всеки филм; празните отпадат",
 	"settings.naming.folderPattern": "Шаблон за имена на папки",
-	"settings.naming.folderPatternHint": "Само за нови филми; съществуващите папки запазват имената си",
+	"settings.naming.folderPatternHint": "Думи от файла като {quality} се попълват при внасяне. „Преименуване на файловете“ обновява съществуващите папки",
 	"settings.naming.example": "Пример",
 	"settings.naming.words": "Думи, които можете да ползвате",
 	"settings.naming.addToFile": "Добавяне на {word} към шаблона за имена на файлове",

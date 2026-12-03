@@ -25,7 +25,7 @@
 	"settings.naming.filePattern": "Pattern ng pangalan ng file",
 	"settings.naming.filePatternHint": "Pinupunan ng {Words} kada pelikula; nawawala ang mga walang laman",
 	"settings.naming.folderPattern": "Pattern ng pangalan ng folder",
-	"settings.naming.folderPatternHint": "Para lang sa mga bagong pelikula; pinananatili ng mga umiiral na folder ang pangalan nila",
+	"settings.naming.folderPatternHint": "Pinupunan sa pag-import ang mga salita ng file gaya ng {quality}. Ina-update ng “Palitan ang pangalan ng mga file” ang mga umiiral na folder",
 	"settings.naming.example": "Halimbawa",
 	"settings.naming.words": "Mga salitang magagamit mo",
 	"settings.naming.addToFile": "Idagdag ang {word} sa pattern ng pangalan ng file",

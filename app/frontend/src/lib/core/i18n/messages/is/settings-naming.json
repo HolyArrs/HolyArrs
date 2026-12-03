@@ -25,7 +25,7 @@
 	"settings.naming.filePattern": "Skráarnafnamynstur",
 	"settings.naming.filePatternHint": "{Words} fylla inn fyrir hverja kvikmynd; tóm falla út",
 	"settings.naming.folderPattern": "Möppunafnamynstur",
-	"settings.naming.folderPatternHint": "Aðeins nýjar kvikmyndir; núverandi möppur halda nöfnum sínum",
+	"settings.naming.folderPatternHint": "Skráarorð eins og {quality} fyllast inn við innflutning. „Endurnefna skrár“ uppfærir núverandi möppur",
 	"settings.naming.example": "Dæmi",
 	"settings.naming.words": "Orð sem þú getur notað",
 	"settings.naming.addToFile": "Bæta {word} við skráarnafnamynstrið",

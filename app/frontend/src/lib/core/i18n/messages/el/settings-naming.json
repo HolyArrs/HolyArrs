@@ -25,7 +25,7 @@
 	"settings.naming.filePattern": "Μοτίβο ονόματος αρχείου",
 	"settings.naming.filePatternHint": "Οι {Words} συμπληρώνονται ανά ταινία· όσες είναι κενές παραλείπονται",
 	"settings.naming.folderPattern": "Μοτίβο ονόματος φακέλου",
-	"settings.naming.folderPatternHint": "Μόνο για νέες ταινίες· οι υπάρχοντες φάκελοι κρατούν τα ονόματά τους",
+	"settings.naming.folderPatternHint": "Λέξεις αρχείου όπως {quality} συμπληρώνονται κατά την εισαγωγή. Η «Μετονομασία αρχείων» ενημερώνει τους υπάρχοντες φακέλους",
 	"settings.naming.example": "Παράδειγμα",
 	"settings.naming.words": "Λέξεις που μπορείτε να χρησιμοποιήσετε",
 	"settings.naming.addToFile": "Προσθήκη του {word} στο μοτίβο ονόματος αρχείου",

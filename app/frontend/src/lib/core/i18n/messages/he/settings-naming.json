@@ -25,7 +25,7 @@
 	"settings.naming.filePattern": "תבנית שם קובץ",
 	"settings.naming.filePatternHint": "{Words} מתמלאות לכל סרט; ריקות נושרות",
 	"settings.naming.folderPattern": "תבנית שם תיקייה",
-	"settings.naming.folderPatternHint": "סרטים חדשים בלבד; תיקיות קיימות שומרות על שמותיהן",
+	"settings.naming.folderPatternHint": "מילות קובץ כמו {quality} מתמלאות בייבוא. „שינוי שמות קבצים” מעדכן גם תיקיות קיימות",
 	"settings.naming.example": "דוגמה",
 	"settings.naming.words": "מילים שאפשר להשתמש בהן",
 	"settings.naming.addToFile": "הוספת {word} לתבנית שם הקובץ",

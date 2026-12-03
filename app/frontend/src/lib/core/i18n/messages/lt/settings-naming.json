@@ -25,7 +25,7 @@
 	"settings.naming.filePattern": "Failo pavadinimo šablonas",
 	"settings.naming.filePatternHint": "{Words} užpildomi kiekvienam filmui; tušti iškrenta",
 	"settings.naming.folderPattern": "Aplanko pavadinimo šablonas",
-	"settings.naming.folderPatternHint": "Tik naujiems filmams; esami aplankai išlaiko pavadinimus",
+	"settings.naming.folderPatternHint": "Failo žodžiai, pvz., {quality}, užpildomi importuojant. „Pervardyti failus“ atnaujina esamus aplankus",
 	"settings.naming.example": "Pavyzdys",
 	"settings.naming.words": "Žodžiai, kuriuos galite naudoti",
 	"settings.naming.addToFile": "Pridėti {word} į failo pavadinimo šabloną",

@@ -25,7 +25,7 @@
 	"settings.naming.filePattern": "รูปแบบชื่อไฟล์",
 	"settings.naming.filePatternHint": "{Words} จะเติมตามแต่ละเรื่อง ส่วนที่ว่างจะถูกตัดออก",
 	"settings.naming.folderPattern": "รูปแบบชื่อโฟลเดอร์",
-	"settings.naming.folderPatternHint": "เฉพาะภาพยนตร์ใหม่ โฟลเดอร์ที่มีอยู่ยังใช้ชื่อเดิม",
+	"settings.naming.folderPatternHint": "คำจากไฟล์ เช่น {quality} จะเติมตอนนำเข้า “เปลี่ยนชื่อไฟล์” จะอัปเดตโฟลเดอร์ที่มีอยู่ด้วย",
 	"settings.naming.example": "ตัวอย่าง",
 	"settings.naming.words": "คำที่ใช้ได้",
 	"settings.naming.addToFile": "เพิ่ม {word} ในรูปแบบชื่อไฟล์",

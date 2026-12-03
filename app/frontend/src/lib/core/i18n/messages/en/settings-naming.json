@@ -25,7 +25,7 @@
 	"settings.naming.filePattern": "File name pattern",
 	"settings.naming.filePatternHint": "{Words} fill in per movie; empty ones drop out",
 	"settings.naming.folderPattern": "Folder name pattern",
-	"settings.naming.folderPatternHint": "New movies only; existing folders keep their names",
+	"settings.naming.folderPatternHint": "File words like {quality} fill in at import. “Rename files” updates existing folders",
 	"settings.naming.example": "Example",
 	"settings.naming.words": "Words you can use",
 	"settings.naming.addToFile": "Add {word} to the file name pattern",

@@ -556,12 +556,6 @@ func (b *builder) naming(s *Snapshot) {
 				b.not(GroupNaming, from, k, why)
 				continue
 			}
-			if ours == "folder_pattern" {
-				if err := (mediafiles.NamingSettings{FolderPattern: pat}).CheckMovieFolder(); err != nil {
-					b.not(GroupNaming, from, k, err.Error())
-					continue
-				}
-			}
 			out[ours] = pat
 		}
 		froms = append(froms, k)

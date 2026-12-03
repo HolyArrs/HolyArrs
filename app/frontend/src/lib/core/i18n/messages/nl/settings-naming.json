@@ -25,7 +25,7 @@
 	"settings.naming.filePattern": "Patroon voor bestandsnamen",
 	"settings.naming.filePatternHint": "{Words} worden per film ingevuld; lege vallen weg",
 	"settings.naming.folderPattern": "Patroon voor mapnamen",
-	"settings.naming.folderPatternHint": "Alleen nieuwe films; bestaande mappen houden hun naam",
+	"settings.naming.folderPatternHint": "Bestandswoorden zoals {quality} worden bij import ingevuld. ‘Bestanden hernoemen’ werkt bestaande mappen bij",
 	"settings.naming.example": "Voorbeeld",
 	"settings.naming.words": "Woorden die je kunt gebruiken",
 	"settings.naming.addToFile": "{word} toevoegen aan het patroon voor bestandsnamen",

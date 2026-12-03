@@ -25,7 +25,7 @@
 	"settings.naming.filePattern": "Uzorak naziva datoteke",
 	"settings.naming.filePatternHint": "{Words} se popunjavaju po filmu; prazni ispadaju",
 	"settings.naming.folderPattern": "Uzorak naziva mape",
-	"settings.naming.folderPatternHint": "Samo novi filmovi; postojeće mape zadržavaju nazive",
+	"settings.naming.folderPatternHint": "Riječi iz datoteke poput {quality} popunjavaju se pri uvozu. „Preimenuj datoteke” ažurira postojeće mape",
 	"settings.naming.example": "Primjer",
 	"settings.naming.words": "Riječi koje možeš koristiti",
 	"settings.naming.addToFile": "Dodaj {word} u uzorak naziva datoteke",
