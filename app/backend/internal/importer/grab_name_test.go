@@ -110,3 +110,23 @@ func TestImportGrabbedMovieFileInAnotherAlphabet(t *testing.T) {
 		t.Fatalf("import: %v %+v", err, imp)
 	}
 }
+
+// A double-episode release picked by hand for one episode of another order
+// imports into that episode; more picked episodes than the name holds do not.
+func TestPlanGrabbedDoubleForOneEpisode(t *testing.T) {
+	rel := "Some.Show.S02E40-E41.1080p.WEB-DL.x264-GRP"
+	tgt := ShowTarget{LibraryPath: "/lib", FolderName: "Some Show (2000)", Show: mediafiles.TitleRef{Name: "Some Show", Year: 2000},
+		Order: mediafiles.OrderAired, ReleaseName: rel,
+		Episodes: []Episode{{Ref: mediafiles.EpisodeRef{ItemID: 47, Season: 3, Episode: 47}, SlotID: 47, Wanted: true}}}
+	file := "/dl/" + rel + "/" + rel + ".mkv"
+	s := PlanEpisodes([]Candidate{{Path: file, Size: 1}}, tgt)[0]
+	if s.Method != "hardlink" || len(s.TargetSlotIDs) != 1 || s.TargetSlotIDs[0] != 47 {
+		t.Fatalf("one picked: %s %v", s.Method, s.Why)
+	}
+	tgt.Episodes = append(tgt.Episodes,
+		Episode{Ref: mediafiles.EpisodeRef{ItemID: 48, Season: 3, Episode: 48}, SlotID: 48, Wanted: true},
+		Episode{Ref: mediafiles.EpisodeRef{ItemID: 49, Season: 3, Episode: 49}, SlotID: 49, Wanted: true})
+	if s := PlanEpisodes([]Candidate{{Path: file, Size: 1}}, tgt)[0]; s.Method == "hardlink" {
+		t.Fatalf("three picked for two: %+v", s)
+	}
+}
