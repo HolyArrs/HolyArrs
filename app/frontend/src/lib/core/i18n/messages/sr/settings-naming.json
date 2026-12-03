@@ -25,7 +25,7 @@
 	"settings.naming.filePattern": "Образац назива датотеке",
 	"settings.naming.filePatternHint": "{Words} се попуњавају за сваки филм; празне отпадају",
 	"settings.naming.folderPattern": "Образац назива фасцикле",
-	"settings.naming.folderPatternHint": "Само нови филмови; постојеће фасцикле задржавају називе",
+	"settings.naming.folderPatternHint": "Речи из датотеке као {quality} попуњавају се при увозу. „Преименуј датотеке” ажурира постојеће фасцикле",
 	"settings.naming.example": "Пример",
 	"settings.naming.words": "Речи које можеш користити",
 	"settings.naming.addToFile": "Додај {word} у образац назива датотеке",

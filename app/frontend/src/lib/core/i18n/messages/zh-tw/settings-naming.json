@@ -25,7 +25,7 @@
 	"settings.naming.filePattern": "檔名格式",
 	"settings.naming.filePatternHint": "{Words} 會按每部電影填入；為空的會被省略",
 	"settings.naming.folderPattern": "資料夾名格式",
-	"settings.naming.folderPatternHint": "僅用於新電影；已有資料夾保持原名",
+	"settings.naming.folderPatternHint": "{quality} 等檔案字詞在匯入時填入。「重新命名檔案」會更新已有資料夾",
 	"settings.naming.example": "範例",
 	"settings.naming.words": "可用的變數",
 	"settings.naming.addToFile": "把 {word} 加入檔名格式",

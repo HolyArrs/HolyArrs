@@ -25,7 +25,7 @@
 	"settings.naming.filePattern": "Patró del nom de fitxer",
 	"settings.naming.filePatternHint": "{Words} s'omplen per pel·lícula; els buits desapareixen",
 	"settings.naming.folderPattern": "Patró del nom de carpeta",
-	"settings.naming.folderPatternHint": "Només per a pel·lícules noves; les carpetes existents conserven el nom",
+	"settings.naming.folderPatternHint": "Les paraules del fitxer com {quality} s’omplen en importar. «Canvia el nom dels fitxers» actualitza les carpetes existents",
 	"settings.naming.example": "Exemple",
 	"settings.naming.words": "Paraules que pots fer servir",
 	"settings.naming.addToFile": "Afegeix {word} al patró del nom de fitxer",

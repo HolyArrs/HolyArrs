@@ -25,7 +25,7 @@
 	"settings.naming.filePattern": "Шаблон имени файла",
 	"settings.naming.filePatternHint": "{Words} подставляются для каждого фильма; пустые пропускаются",
 	"settings.naming.folderPattern": "Шаблон имени папки",
-	"settings.naming.folderPatternHint": "Только для новых фильмов; у существующих папок имена остаются",
+	"settings.naming.folderPatternHint": "Слова из файла, например {quality}, подставляются при импорте. «Переименовать файлы» обновляет и существующие папки",
 	"settings.naming.example": "Пример",
 	"settings.naming.words": "Доступные слова",
 	"settings.naming.addToFile": "Добавить {word} в шаблон имени файла",

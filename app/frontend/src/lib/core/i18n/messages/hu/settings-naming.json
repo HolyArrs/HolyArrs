@@ -25,7 +25,7 @@
 	"settings.naming.filePattern": "Fájlnév-minta",
 	"settings.naming.filePatternHint": "A {Words} filmenként kitöltődik; az üresek kimaradnak",
 	"settings.naming.folderPattern": "Mappanév-minta",
-	"settings.naming.folderPatternHint": "Csak új filmekre; a meglévő mappák megtartják a nevüket",
+	"settings.naming.folderPatternHint": "A fájlból jövő szavak, mint a {quality}, importáláskor töltődnek ki. A „Fájlok átnevezése” a meglévő mappákat is frissíti",
 	"settings.naming.example": "Példa",
 	"settings.naming.words": "Használható szavak",
 	"settings.naming.addToFile": "{word} hozzáadása a fájlnév-mintához",

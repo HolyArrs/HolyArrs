@@ -25,7 +25,7 @@
 	"settings.naming.filePattern": "Dosya adı kalıbı",
 	"settings.naming.filePatternHint": "{Words} her film için dolar; boş olanlar düşer",
 	"settings.naming.folderPattern": "Klasör adı kalıbı",
-	"settings.naming.folderPatternHint": "Yalnızca yeni filmler; mevcut klasörler adlarını korur",
+	"settings.naming.folderPatternHint": "{quality} gibi dosya sözcükleri içe aktarmada doldurulur. “Dosyaları yeniden adlandır” mevcut klasörleri de günceller",
 	"settings.naming.example": "Örnek",
 	"settings.naming.words": "Kullanabileceğin kelimeler",
 	"settings.naming.addToFile": "Dosya adı kalıbına {word} ekle",

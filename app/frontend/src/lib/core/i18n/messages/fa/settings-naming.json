@@ -25,7 +25,7 @@
 	"settings.naming.filePattern": "الگوی نام فایل",
 	"settings.naming.filePatternHint": "{Words} برای هر فیلم پر می‌شوند؛ خالی‌ها حذف می‌شوند",
 	"settings.naming.folderPattern": "الگوی نام پوشه",
-	"settings.naming.folderPatternHint": "فقط فیلم‌های جدید؛ پوشه‌های موجود نامشان را نگه می‌دارند",
+	"settings.naming.folderPatternHint": "واژه‌های فایل مانند {quality} هنگام وارد کردن پر می‌شوند. «تغییر نام فایل‌ها» پوشه‌های موجود را هم به‌روز می‌کند",
 	"settings.naming.example": "نمونه",
 	"settings.naming.words": "کلماتی که می‌توانی استفاده کنی",
 	"settings.naming.addToFile": "افزودن {word} به الگوی نام فایل",

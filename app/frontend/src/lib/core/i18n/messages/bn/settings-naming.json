@@ -25,7 +25,7 @@
 	"settings.naming.filePattern": "ফাইলের নামের প্যাটার্ন",
 	"settings.naming.filePatternHint": "{Words} প্রতিটি সিনেমা অনুযায়ী বসে; খালি থাকলে বাদ পড়ে",
 	"settings.naming.folderPattern": "ফোল্ডারের নামের প্যাটার্ন",
-	"settings.naming.folderPatternHint": "শুধু নতুন সিনেমার জন্য; বিদ্যমান ফোল্ডার নিজেদের নাম রাখে",
+	"settings.naming.folderPatternHint": "{quality}-এর মতো ফাইলের শব্দ ইমপোর্টের সময় বসে যায়। „ফাইলের নাম বদলান“ বিদ্যমান ফোল্ডারও হালনাগাদ করে",
 	"settings.naming.example": "উদাহরণ",
 	"settings.naming.words": "যে শব্দগুলো ব্যবহার করতে পারেন",
 	"settings.naming.addToFile": "ফাইলের নামের প্যাটার্নে {word} যোগ করুন",

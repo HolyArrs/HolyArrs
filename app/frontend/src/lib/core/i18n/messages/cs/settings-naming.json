@@ -25,7 +25,7 @@
 	"settings.naming.filePattern": "Vzor názvu souboru",
 	"settings.naming.filePatternHint": "{Words} se doplní u každého filmu; prázdná vypadnou",
 	"settings.naming.folderPattern": "Vzor názvu složky",
-	"settings.naming.folderPatternHint": "Jen nové filmy; stávající složky si názvy ponechají",
+	"settings.naming.folderPatternHint": "Slova ze souboru jako {quality} se doplní při importu. „Přejmenovat soubory“ upraví i stávající složky",
 	"settings.naming.example": "Příklad",
 	"settings.naming.words": "Slova, která můžete použít",
 	"settings.naming.addToFile": "Přidat {word} do vzoru názvu souboru",

@@ -332,9 +332,12 @@ func episodeExamples(ns mediafiles.NamingSettings) map[string]string {
 // namingExamples names one sample movie by the settings, so the screen can
 // show what a pattern gives.
 func namingExamples(ns mediafiles.NamingSettings) (file, folder string) {
-	file = mediafiles.FileName(ns, mediafiles.NameFacts{Title: "Dune: Part Two", Year: 2024, Step: "1080p_bluray", Group: "HOLYARRS", TMDB: "693134", Channels: "7.1", VideoCodec: "x264", Edition: "IMAX",
-		IMDB: "tt15239678", Audio: "EAC3", Release: "Dune.Part.Two.2024.1080p.BluRay.x264-HOLYARRS", FrenchVersion: "VFQ", Ext: ".mkv"})
-	folder = mediafiles.MovieFolder(ns, mediafiles.NameFacts{Title: "Dune: Part Two", Year: 2024, TMDB: "693134", IMDB: "tt15239678", Genre: "Science Fiction"})
+	facts := mediafiles.NameFacts{Title: "Dune: Part Two", Year: 2024, Step: "1080p_bluray", Group: "HOLYARRS", TMDB: "693134", Channels: "7.1", VideoCodec: "x264", Edition: "IMAX",
+		IMDB: "tt15239678", Audio: "EAC3", Release: "Dune.Part.Two.2024.1080p.BluRay.x264-HOLYARRS", FrenchVersion: "VFQ", Ext: ".mkv"}
+	file = mediafiles.FileName(ns, facts)
+	// The folder fills in file words too: it is renamed to match after import (#1254).
+	facts.Genre = "Science Fiction"
+	folder = mediafiles.MovieFolder(ns, facts)
 	return file, folder
 }
 

@@ -27,3 +27,20 @@ func TestPutNamingAcceptsFileWordsInFolderPattern(t *testing.T) {
 		t.Fatalf("saved %q, %v", ns.FolderPattern, err)
 	}
 }
+
+// The Settings preview fills file words into the folder example too, so a
+// pattern like chesh's shows what the folder becomes after import (#1254).
+func TestNamingExampleFolderFillsFileWords(t *testing.T) {
+	ns := mediafiles.NamingDefaults()
+	ns.FolderPattern = "{title} ({year}) {edition} {quality} {group} {video_codec}"
+	_, folder := namingExamples(ns)
+	for _, w := range []string{"IMAX", "1080p", "HOLYARRS", "x264"} {
+		if !strings.Contains(folder, w) {
+			t.Errorf("folder example %q misses %s", folder, w)
+		}
+	}
+	ns.FolderPattern = "{title} ({year})"
+	if _, folder = namingExamples(ns); folder != "Dune - Part Two (2024)" {
+		t.Errorf("plain folder example %q", folder)
+	}
+}

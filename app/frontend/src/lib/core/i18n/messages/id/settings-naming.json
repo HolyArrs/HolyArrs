@@ -25,7 +25,7 @@
 	"settings.naming.filePattern": "Pola nama file",
 	"settings.naming.filePatternHint": "{Words} terisi per film; yang kosong dihilangkan",
 	"settings.naming.folderPattern": "Pola nama folder",
-	"settings.naming.folderPatternHint": "Hanya film baru; folder yang ada tetap bernama sama",
+	"settings.naming.folderPatternHint": "Kata dari file seperti {quality} terisi saat impor. “Ganti nama file” memperbarui folder yang ada",
 	"settings.naming.example": "Contoh",
 	"settings.naming.words": "Kata yang bisa dipakai",
 	"settings.naming.addToFile": "Tambahkan {word} ke pola nama file",
