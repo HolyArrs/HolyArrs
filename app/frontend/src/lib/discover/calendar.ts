@@ -33,8 +33,9 @@ export interface MovieFacts {
 	have: boolean;
 }
 
-/** Which dates the calendar shows. Following a title puts its dates on your calendar (asking for a title follows it too). mine: what you follow (the default). everyone: what anyone on this server follows, each row saying who. all: the whole Library. */
-export type Follows = 'mine' | 'everyone' | 'library';
+/** Which dates the calendar shows. Following a title puts its dates on your calendar (asking for a title follows it too). mine: what you follow (the default). everyone: what anyone on this server follows, each row saying who. library: the whole Library. kept: the Library's titles kept up to date. */
+export type Follows = 'mine' | 'everyone' | 'library' | 'kept';
+const isFollows = (v: unknown): v is Follows => v === 'mine' || v === 'everyone' || v === 'library' || v === 'kept';
 
 /** The List view's banner: the server's banner and logo (stored picks only), when sent. */
 export type BannerEntry = CalendarEntry & { banner?: string; logo?: string };
@@ -299,8 +300,9 @@ export function followedByAnyone(e: Pick<CalendarEntry, 'following' | 'followers
 }
 
 /** Whether an entry shows for the Follows choice. */
-export function followsOk(e: Pick<CalendarEntry, 'following' | 'followers' | 'followers_hidden'>, f: Follows): boolean {
+export function followsOk(e: Pick<CalendarEntry, 'following' | 'followers' | 'followers_hidden' | 'keep_up_to_date'>, f: Follows): boolean {
 	if (f === 'library') return true;
+	if (f === 'kept') return !!e.keep_up_to_date;
 	if (f === 'mine') return !!e.following;
 	return followedByAnyone(e);
 }
@@ -326,10 +328,10 @@ const followsKey = 'holyarrs.calendar-follows';
 
 /** The Follows choice picked earlier: the one saved to the account, else this tab's, if any. */
 export function readFollows(store: Pick<Storage, 'getItem'> | undefined = globalThis.sessionStorage, saved: unknown = views.get('calendar.follows')): Follows | null {
-	if (saved === 'mine' || saved === 'everyone' || saved === 'library') return saved;
+	if (isFollows(saved)) return saved;
 	try {
 		const v = store?.getItem(followsKey);
-		return v === 'mine' || v === 'everyone' || v === 'library' ? v : null;
+		return isFollows(v) ? v : null;
 	} catch {
 		return null;
 	}

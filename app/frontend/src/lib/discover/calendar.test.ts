@@ -144,11 +144,12 @@ describe('follows', () => {
 	const mineE = ep(1, { following: true, followers: [{ id: 1, name: 'luis', me: true }] });
 	const anaE = ep(2, { followers: [{ id: 2, name: 'Ana' }] });
 	const hiddenE = ep(3, { followers_hidden: 2 });
-	const noneE = ep(4);
-	it('shows what I follow, what anyone follows, or the whole Library', () => {
+	const noneE = ep(4, { keep_up_to_date: true });
+	it('shows what I follow, what anyone follows, the whole Library, or what it keeps up to date', () => {
 		expect([mineE, anaE, hiddenE, noneE].filter((e) => followsOk(e, 'mine')).map((e) => e.title_id)).toEqual([1]);
 		expect([mineE, anaE, hiddenE, noneE].filter((e) => followsOk(e, 'everyone')).map((e) => e.title_id)).toEqual([1, 2, 3]);
 		expect([mineE, anaE, hiddenE, noneE].filter((e) => followsOk(e, 'library')).map((e) => e.title_id)).toEqual([1, 2, 3, 4]);
+		expect([mineE, anaE, hiddenE, noneE].filter((e) => followsOk(e, 'kept')).map((e) => e.title_id)).toEqual([4]);
 	});
 	it('says who follows', () => {
 		expect(followerNames(mineE)).toBe('You');
