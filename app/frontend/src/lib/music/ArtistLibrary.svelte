@@ -152,6 +152,15 @@
 		open.clear();
 		await load();
 	});
+	// On a phone the album row's buttons fold into one menu, so the album name keeps its room.
+	const albumMenu = (a: AlbumSummary): MenuItem[] => [
+		...(!a.included ? [{ label: t('music.include'), icon: 'plus' as const, onselect: () => includeAlbum(a) }] : []),
+		...(!a.tracks && a.included ? [{ label: t('music.refreshDetails'), icon: 'refresh' as const, disabled: busy === 'refresh', onselect: refresh }] : []),
+		{ label: t('music.getTheMissingTracks'), icon: 'search', disabled: !a.missing, onselect: () => search({ album_id: a.id }, `a${a.id}`, t('music.searchingFor', { name: a.name })) },
+		{ label: t('music.chooseARelease'), icon: 'grid', onselect: () => pick({ label: a.name, query: `album_id=${a.id}`, body: { album_id: a.id } }) },
+		{ label: t('music.linkAFolder'), icon: 'folder', onselect: () => (linkAlbum = { id: a.id, name: a.name }) },
+		{ label: t('library.album.deleteAlbum'), icon: 'trash', onselect: () => albumDeleter?.open({ albumId: a.id, label: a.name }) }
+	];
 	const albumPage = (a: AlbumSummary) => to(`/library/${titleId}/albums/${a.id}`);
 
 	// Album kinds: what counts for this artist, and what happens to albums MusicBrainz lists later. Saving brings the newly included albums in.
@@ -324,6 +333,7 @@
 										<button type="button" class="al-ico" title={t('music.linkAFolder')} aria-label={t('music.linkAFolderFor', { name: a.name })} data-testid="album-link-folder" onclick={() => (linkAlbum = { id: a.id, name: a.name })}><Icon name="folder" size={15} /></button>
 										<button type="button" class="al-ico" title={t('library.album.deleteAlbum')} aria-label={t('mediafiles.showDelete.deleteLabel', { what: a.name })} data-testid="album-delete" onclick={() => albumDeleter?.open({ albumId: a.id, label: a.name })}><Icon name="trash" size={15} /></button>
 									</span>
+									<span class="al-more"><Menu label={t('music.moreFor2', { name: a.name })} items={albumMenu(a)} /></span>
 								{/if}
 							</div>
 							{#if isOpen}
@@ -519,6 +529,8 @@
 	.al-chev { margin-left: auto; display: grid; color: var(--text-muted); transition: transform var(--dur-fast) var(--ease-out); }
 	.al-row.open .al-chev { transform: rotate(180deg); }
 	.al-acts { display: flex; gap: 2px; }
+	.al-more { display: none; }
+	@media (max-width: 767px) { .al-acts { display: none; } .al-more { display: contents; } }
 	.al-ico { display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 99px; background: none; color: var(--text-muted); cursor: pointer; }
 	.al-ico:hover:not(:disabled) { background: color-mix(in srgb, var(--text) 9%, transparent); color: var(--text); }
 	.al-ico:disabled { opacity: .3; cursor: default; }
