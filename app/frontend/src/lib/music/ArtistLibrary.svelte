@@ -89,6 +89,8 @@
 	const have = $derived(kept.reduce((n, a) => n + a.in_library, 0));
 	const total = $derived(kept.reduce((n, a) => n + a.tracks, 0));
 	const missing = $derived(kept.reduce((n, a) => n + a.missing, 0));
+	// Kept albums with tracks below Good enough: the artist search looks for better copies of these too.
+	const betterAlbums = $derived(kept.filter((a) => a.better_wanted > 0).length);
 	const fullAlbums = $derived(kept.filter((a) => a.tracks > 0 && a.in_library >= a.tracks).length);
 	const facts = $derived.by(() => {
 		const ti = title;
@@ -281,7 +283,8 @@
 					<p class="al-facts">{#each facts as f (f.k)}<span class="al-fact" title={f.title ?? f.v}><Icon name={f.icon} size={13} />{f.v}</span>{/each}</p>
 				</div>
 				{#if manage}
-					{#if missing}<button type="button" class="al-btn primary" disabled={busy === 'all'} onclick={() => search({}, 'all', t('music.searchingForAllMissing'))}><Icon name="search" size={16} />{t('music.getAllMissing')}</button>{/if}
+					{#if missing}<button type="button" class="al-btn primary" disabled={busy === 'all'} onclick={() => search({}, 'all', t('music.searchingForAllMissing'))}><Icon name="search" size={16} />{t('music.getAllMissing')}</button>
+					{:else if betterAlbums}<button type="button" class="al-btn primary" disabled={busy === 'all'} data-testid="artist-find-better" onclick={() => search({}, 'all', t(betterAlbums === 1 ? 'library.page.searchingCopyOne' : 'library.page.searchingCopyMany', { n: betterAlbums }))}><Icon name="search" size={16} />{t('shows.search.better')}</button>{/if}
 				{/if}
 			</section>
 			{#if manage}<ArtistUnmatched {titleId} {albums} onchange={load} />{/if}
@@ -319,7 +322,8 @@
 									<span class="al-acts">
 										{#if !a.included}<Button size="sm" icon="plus" disabled={busy === `i${a.id}`} busy={busy === `i${a.id}`} aria-label={`${t('music.include')} ${a.name}`} onclick={() => includeAlbum(a)} data-testid="album-include">{t('music.include')}</Button>{/if}
 										{#if !a.tracks && a.included}<button type="button" class="al-ico" title={t('music.refreshDetails')} aria-label={t('library.page.refreshing', { name: a.name })} disabled={busy === 'refresh'} onclick={refresh} data-testid="album-refresh"><Icon name="refresh" size={15} /></button>{/if}
-										<button type="button" class="al-ico" title={t('music.getTheMissingTracks')} aria-label={t('music.getTheMissingTracks2', { name: a.name })} disabled={!a.missing || busy === `a${a.id}`} onclick={() => search({ album_id: a.id }, `a${a.id}`, t('music.searchingFor', { name: a.name }))}><Icon name="search" size={15} /></button>
+										{#if !a.missing && a.better_wanted}<button type="button" class="al-ico" title={t('shows.search.better')} aria-label={t('requests.reports.findBetter', { name: a.name })} data-testid="album-find-better" disabled={busy === `a${a.id}`} onclick={() => search({ album_id: a.id }, `a${a.id}`, t('music.searchingFor', { name: a.name }))}><Icon name="search" size={15} /></button>
+										{:else}<button type="button" class="al-ico" title={t('music.getTheMissingTracks')} aria-label={t('music.getTheMissingTracks2', { name: a.name })} disabled={!a.missing || busy === `a${a.id}`} onclick={() => search({ album_id: a.id }, `a${a.id}`, t('music.searchingFor', { name: a.name }))}><Icon name="search" size={15} /></button>{/if}
 										<button type="button" class="al-ico" title={t('music.chooseARelease')} aria-label={t('music.chooseAReleaseFor', { name: a.name })} onclick={() => pick({ label: a.name, query: `album_id=${a.id}`, body: { album_id: a.id } })}><Icon name="grid" size={15} /></button>
 										<button type="button" class="al-ico" title={t('music.linkAFolder')} aria-label={t('music.linkAFolderFor', { name: a.name })} data-testid="album-link-folder" onclick={() => (linkAlbum = { id: a.id, name: a.name })}><Icon name="folder" size={15} /></button>
 										<button type="button" class="al-ico" title={t('library.album.deleteAlbum')} aria-label={t('mediafiles.showDelete.deleteLabel', { what: a.name })} data-testid="album-delete" onclick={() => albumDeleter?.open({ albumId: a.id, label: a.name })}><Icon name="trash" size={15} /></button>

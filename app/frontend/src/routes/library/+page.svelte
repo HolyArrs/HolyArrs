@@ -756,9 +756,10 @@
 			<Button variant="plain" size="md" onclick={clearFilters}>{tr('library.page.clear')}</Button>
 			{#if canManage && filter.subs && shown.length}<span class="t-miss"><Button size="md" icon="search" busy={subsSearching} onclick={searchMissingSubs} data-testid="search-missing-subtitles">{tr('library.page.searchSubs')}</Button></span>{/if}
 			{#if canManage && filter.status === 'missing' && missingCount}<span class="t-miss"><Button size="md" icon="search" disabled={searchingAll} onclick={() => missingDialog?.showModal()} data-testid="search-all-missing">{missingWhat}</Button></span>{/if}
-			{#if canManage && filter.status === 'better' && betterCount}<span class="t-miss"><Button size="md" icon="search" busy={searchingAll} onclick={() => searchAll('better')} data-testid="search-all-better">{tr('shows.search.better')}</Button></span>{/if}
+			{#if canManage && (filter.status === 'better' || kind === 'artist') && betterCount}<span class="t-miss"><Button size="md" icon="search" busy={searchingAll} onclick={() => searchAll('better')} data-testid="search-all-better">{tr('shows.search.better')}</Button></span>{/if}
 		</div>
 	{/if}
+	{#if canManage && kind === 'artist' && betterCount && !(filtersOn || q || grouped)}<div class="chips"><span class="t-miss"><Button size="md" icon="search" busy={searchingAll} onclick={() => searchAll('better')} data-testid="search-all-better">{tr('shows.search.better')}</Button></span></div>{/if}
 	{#if canManage && (kind === 'artist' || kind === 'all') && !partOff('music')}<UnmatchedMusicNote />{/if}
 	{#if searchError && !error}<p class="search-error" role="alert"><Icon name="alert" size={16} />{plainReason(searchError).text}</p>{/if}
 
