@@ -333,7 +333,7 @@
 										<button type="button" class="al-ico" title={t('music.linkAFolder')} aria-label={t('music.linkAFolderFor', { name: a.name })} data-testid="album-link-folder" onclick={() => (linkAlbum = { id: a.id, name: a.name })}><Icon name="folder" size={15} /></button>
 										<button type="button" class="al-ico" title={t('library.album.deleteAlbum')} aria-label={t('mediafiles.showDelete.deleteLabel', { what: a.name })} data-testid="album-delete" onclick={() => albumDeleter?.open({ albumId: a.id, label: a.name })}><Icon name="trash" size={15} /></button>
 									</span>
-									<span class="al-more"><Menu label={t('music.moreFor2', { name: a.name })} items={albumMenu(a)} /></span>
+									<span class="al-rowmenu"><Menu label={t('music.moreFor2', { name: a.name })} items={albumMenu(a)} /></span>
 								{/if}
 							</div>
 							{#if isOpen}
@@ -529,8 +529,8 @@
 	.al-chev { margin-left: auto; display: grid; color: var(--text-muted); transition: transform var(--dur-fast) var(--ease-out); }
 	.al-row.open .al-chev { transform: rotate(180deg); }
 	.al-acts { display: flex; gap: 2px; }
-	.al-more { display: none; }
-	@media (max-width: 767px) { .al-acts { display: none; } .al-more { display: contents; } }
+	.al-rowmenu { display: none; }
+	@media (max-width: 767px) { .al-acts { display: none; } .al-rowmenu { display: contents; } }
 	.al-ico { display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 99px; background: none; color: var(--text-muted); cursor: pointer; }
 	.al-ico:hover:not(:disabled) { background: color-mix(in srgb, var(--text) 9%, transparent); color: var(--text); }
 	.al-ico:disabled { opacity: .3; cursor: default; }
