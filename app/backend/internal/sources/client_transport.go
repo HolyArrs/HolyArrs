@@ -69,7 +69,7 @@ func transport(cfg Config) *http.Transport {
 		if port == "" {
 			port = map[string]string{"http": "80", "https": "443"}[strings.ToLower(u.Scheme)]
 		}
-		own = net.JoinHostPort(strings.TrimSuffix(strings.ToLower(u.Hostname()), "."), port)
+		own = net.JoinHostPort(strings.TrimSuffix(outbound.LowerASCII(u.Hostname()), "."), port)
 	}
 	target := func(ctx context.Context, addr string) (string, error) {
 		host, port, err := net.SplitHostPort(addr)

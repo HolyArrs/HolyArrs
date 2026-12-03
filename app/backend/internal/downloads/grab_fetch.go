@@ -156,7 +156,7 @@ func sourceLocalHost(sourceURL string, allowLocal bool) string {
 	if port == "" {
 		port = map[string]string{"http": "80", "https": "443"}[strings.ToLower(su.Scheme)]
 	}
-	return net.JoinHostPort(strings.TrimSuffix(strings.ToLower(su.Hostname()), "."), port)
+	return net.JoinHostPort(strings.TrimSuffix(outbound.LowerASCII(su.Hostname()), "."), port)
 }
 
 // prefetchTorrent reads a torrent link without following a magnet redirect. It
