@@ -47,6 +47,14 @@ func rank(rels []ReleaseFacts, vs []Verdict, rules PickRulesBody, packsFirst boo
 		}
 		keys = append([]key{{"season pack", pack, pack, true}}, keys...)
 	}
+	// Normal audio beats Audio Description; only a wanted language ranks higher.
+	normal := func(i int) int {
+		if rels[i].Parse.Has("audio_description") {
+			return 0
+		}
+		return 1
+	}
+	keys = append([]key{{"normal audio", normal, normal, true}}, keys...)
 	if rules.Language.WaitDays > 0 {
 		// With a language wait, a wanted language wins over the original.
 		lang := func(i int) int {
@@ -60,14 +68,11 @@ func rank(rels []ReleaseFacts, vs []Verdict, rules PickRulesBody, packsFirst boo
 	middle := func(i int) int { return -int(vs[i].sizeOff >> 20) }
 	cmp := func(a, b int) (int, string) {
 		pa, pb := rels[a].Parse, rels[b].Parse
-		if pa.Has("audio_description") != pb.Has("audio_description") {
-			if pa.Has("audio_description") {
-				return 1, "on audio description (normal audio preferred)"
-			}
-			return -1, "on audio description (normal audio preferred)"
-		}
 		for _, k := range keys {
 			if x, y := k.a(a), k.a(b); x != y {
+				if k.name == "normal audio" {
+					return y - x, "on audio description (normal audio preferred)"
+				}
 				if x > y {
 					return -1, fmt.Sprintf("on %s (%d vs %d)", k.name, y, x)
 				}
