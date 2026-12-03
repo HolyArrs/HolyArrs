@@ -6,6 +6,7 @@ import (
 	"errors"
 	"io"
 	"os"
+	"path/filepath"
 	"strconv"
 	"strings"
 	"unicode/utf16"
@@ -49,9 +50,14 @@ var ErrNotRegular = errors.New("not a regular file")
 
 // ReadFile reads the tags of an MP3, FLAC or MP4 (.m4a) file.
 // Anything but a regular file (a folder, a link, a device or pipe) is
-// refused before it is opened.
+// refused before it is opened. A path with a ".." part is refused, and the
+// rest must be absolute (it starts at its volume's root).
 func ReadFile(path string) (Tags, error) {
 	if hasDotDot(path) {
+		return Tags{}, ErrNotRegular
+	}
+	path = filepath.Clean(path)
+	if !strings.HasPrefix(path, filepath.VolumeName(path)+string(filepath.Separator)) {
 		return Tags{}, ErrNotRegular
 	}
 	fi, err := os.Lstat(path)

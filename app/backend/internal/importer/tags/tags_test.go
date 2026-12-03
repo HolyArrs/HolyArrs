@@ -238,4 +238,11 @@ func TestReadFileRefusesDotDot(t *testing.T) {
 	if _, err := ReadFile(dir + "/sub/../a.mp3"); err != ErrNotRegular {
 		t.Fatalf("err = %v, want ErrNotRegular", err)
 	}
+	// A path that is not absolute is refused too.
+	t.Chdir(dir)
+	for _, p := range []string{"a.mp3", "./a.mp3", "", ".", "sub/../a.mp3"} {
+		if _, err := ReadFile(p); err != ErrNotRegular {
+			t.Fatalf("ReadFile(%q): err = %v, want ErrNotRegular", p, err)
+		}
+	}
 }
