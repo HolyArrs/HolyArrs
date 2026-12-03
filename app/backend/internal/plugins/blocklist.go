@@ -282,6 +282,9 @@ func listsReason(r string) bool {
 // parkForLists turns off the enabled plugins with the plain reason; they
 // start again by startAfterCheck.
 func (e *Engine) parkForLists() {
+	if e.Runner == nil {
+		return // nothing starts here anyway; leave the flags as they are
+	}
 	st, err := e.store.Load()
 	if err != nil {
 		return
