@@ -152,6 +152,50 @@ func TestRemoveAlbum(t *testing.T) {
 	}
 }
 
+func TestRemovedAlbumStaysExcludedUntilAddedAgain(t *testing.T) {
+	ctx := context.Background()
+	for _, files := range []bool{false, true} {
+		t.Run(fmt.Sprint("delete_files=", files), func(t *testing.T) {
+			svc, lf, id := adoptedLabBand(t)
+			album := partOf(t, svc, id, rgOld)
+			check := func(included, keep bool) {
+				t.Helper()
+				got := albumsOf(t, svc.Store, id)[rgOld]
+				if got.Included != included || got.Keep != keep {
+					t.Fatalf("album %+v, want included=%v keep=%v", got, included, keep)
+				}
+			}
+			if _, err := svc.RemoveEpisodes(ctx, id, RemoveScope{AlbumID: &album}, RemoveChoice{DeleteFiles: files}, false, domain.System); err != nil {
+				t.Fatal(err)
+			}
+			check(true, true)
+			if _, err := svc.RemoveEpisodes(ctx, id, RemoveScope{AlbumID: &album}, RemoveChoice{DeleteFiles: files}, true, domain.System); err != nil {
+				t.Fatal(err)
+			}
+			check(false, false)
+			if !files {
+				if _, err := os.Stat(filepath.Join(lf.Path, "Lab Band", "Old Days (2010)", "CD1", "01 - Song 1.flac")); err != nil {
+					t.Fatal(err)
+				}
+			}
+			if _, err := svc.RefreshArtist(ctx, id, domain.System, nil); err != nil {
+				t.Fatal(err)
+			}
+			if _, err := svc.Rescan(ctx, domain.System); err != nil {
+				t.Fatal(err)
+			}
+			check(false, false)
+			if err := svc.IncludeAlbums(ctx, id, []int64{album}, domain.System); err != nil {
+				t.Fatal(err)
+			}
+			if _, err := svc.RefreshArtist(ctx, id, domain.System, nil); err != nil {
+				t.Fatal(err)
+			}
+			check(true, true)
+		})
+	}
+}
+
 // Deleting some tracks takes only those; Never-add is for whole artists;
 // a track of another artist is refused; a scope of a show is refused.
 func TestRemoveTracksAndRefusals(t *testing.T) {
