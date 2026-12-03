@@ -71,3 +71,38 @@ func TestFileReplacedInPlace(t *testing.T) {
 		}
 	}
 }
+
+// Name facts that name another resolution than the header mark a stuck
+// swapped file; a file's own name, or matching facts, do not.
+func TestNamesOtherResolution(t *testing.T) {
+	rel := "Show/Season 1/Show - S01E02.mkv"
+	cases := []struct {
+		release, recorded, header string
+		want                      bool
+	}{
+		{"Show.S01E02.1080p.WEB-DL-GRP", "WEBDL-1080p", "2160p", true},
+		{"Show.S01E02.1080p.WEB-DL-GRP", "", "2160p", true},
+		{"Show - S01E02", "WEBDL-1080p", "2160p", true},
+		{"Show.S01E02.1080p.WEB-DL-GRP", "WEBDL-1080p", "1080p", false},
+		{"Show - S01E02", "", "2160p", false},
+		{"Show.S01E02.WEB-DL-GRP", "WEBDL", "2160p", false},
+		{"Show.S01E02.1080p.WEB-DL-GRP", "WEBDL-1080p", "", false},
+	}
+	for _, c := range cases {
+		release := c.release
+		f := mediafiles.File{RelativePath: rel, ReleaseName: &release}
+		info := map[string]any{}
+		if c.recorded != "" {
+			info[mediafiles.RecordedQualityKey] = c.recorded
+		}
+		if c.header != "" {
+			info["resolution"] = c.header
+		}
+		if got := namesOtherResolution(f, info); got != c.want {
+			t.Errorf("%+v: got %v", c, got)
+		}
+		if *f.ReleaseName != c.release || len(info) == 0 && c.recorded != "" {
+			t.Errorf("%+v: inputs were changed", c)
+		}
+	}
+}

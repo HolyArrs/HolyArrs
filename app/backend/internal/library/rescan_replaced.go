@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"fmt"
+	"maps"
 	"path"
 	"strconv"
 	"strings"
@@ -124,6 +125,17 @@ func dropStaleRelease(f *mediafiles.File, info map[string]any) {
 			f.Group = &g
 		}
 	}
+}
+
+// namesOtherResolution says the File's name facts from before (the old
+// app's quality or a release name other than its own name) name another
+// resolution than the file's header: a file swapped in place whose first
+// read after the swap kept them. A rescan then judges it as the new file,
+// even when its stamps no longer change.
+func namesOtherResolution(f mediafiles.File, info map[string]any) bool {
+	g, facts := f, maps.Clone(info)
+	dropStaleRelease(&g, facts)
+	return len(facts) != len(info) || g.ReleaseName != f.ReleaseName
 }
 
 // resolutionClass puts the SD sizes (480p, 576p) together: an old app's
