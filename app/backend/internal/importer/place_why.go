@@ -142,6 +142,19 @@ func episodeNotPlacedWhy(root string, s mediafiles.PlanStep, r mediafiles.PlaceR
 	return couldNotPlace(r.Error)
 }
 
+// biggerTrackWhy and biggerEpisodeWhy mark a copy set aside because a bigger
+// file in the same download holds the same track or episode.
+const (
+	biggerTrackWhy   = "a bigger file in the same download holds the same track"
+	biggerEpisodeWhy = "a bigger file in the same download holds the same episode"
+)
+
+// setAside says the step is a copy set aside for a bigger one: its why says
+// nothing of why the track or episode was not placed.
+func setAside(why []string) bool {
+	return slices.Contains(why, biggerTrackWhy) || slices.Contains(why, biggerEpisodeWhy)
+}
+
 // episodeRefusedWhy is the reason of an episode or track file the plan
 // refused for why: the path pair and the mount to check when the file was not
 // found and the download folder root is not there either. A file that was
