@@ -132,9 +132,11 @@ func (f nameForm) agrees(e nameForm) bool {
 }
 
 // same says two names are one name: equal, or one name with the same part
-// number written two ways. Placing a file by its name alone needs this.
+// number written two ways. Placing a file by its name alone needs this. A
+// name cut short counts only against a name cut the same way ("Until We
+// Meet Again..." for an episode really called that), never as a prefix.
 func (f nameForm) same(e nameForm) bool {
-	return f.plain != "" && !f.cut && (f.plain == e.plain || f.part > 0 && f.part == e.part && f.base != "" && f.base == e.base)
+	return f.plain != "" && (f.cut && e.cut && f.plain == e.plain || !f.cut && (f.plain == e.plain || f.part > 0 && f.part == e.part && f.base != "" && f.base == e.base))
 }
 
 // sameAcrossSeasons says a file numbered in season, which its name put on
