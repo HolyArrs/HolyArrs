@@ -34,7 +34,7 @@
 	"settings.naming.illegal": "Citas rakstzīmes, ko disks nevar saturēt",
 	"settings.naming.illegalHint": "Priekš ? * un līdzīgām",
 	"settings.naming.titleLanguage": "Nosaukuma valoda",
-	"settings.naming.titleLanguageHint": "Filmu un seriālu nosaukumi jaunās mapēs un failos; esošie mainās tikai pārdēvējot",
+	"settings.naming.titleLanguageHint": "Filmu, seriālu un sēriju nosaukumi jaunās mapēs un failos; esošie mainās tikai pārdēvējot",
 	"settings.naming.titleLanguageDefault": "Angļu (noklusējums)",
 	"settings.naming.showNames": "Seriālu nosaukumi",
 	"settings.naming.showFolder": "Seriāla mapes shēma",

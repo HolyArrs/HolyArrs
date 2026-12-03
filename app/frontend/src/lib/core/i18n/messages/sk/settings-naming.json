@@ -34,7 +34,7 @@
 	"settings.naming.illegal": "Ďalšie znaky, ktoré disk neudrží",
 	"settings.naming.illegalHint": "Pre ? * a podobné",
 	"settings.naming.titleLanguage": "Jazyk názvu",
-	"settings.naming.titleLanguageHint": "Názvy filmov a seriálov v nových priečinkoch a súboroch; existujúce sa menia len pri premenovaní",
+	"settings.naming.titleLanguageHint": "Názvy filmov, seriálov a epizód v nových priečinkoch a súboroch; existujúce sa menia len pri premenovaní",
 	"settings.naming.titleLanguageDefault": "Angličtina (predvolené)",
 	"settings.naming.showNames": "Názvy seriálov",
 	"settings.naming.showFolder": "Vzor priečinka seriálu",

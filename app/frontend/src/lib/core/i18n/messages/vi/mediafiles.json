@@ -511,6 +511,7 @@
 	"mediafiles.rename.skippedWhy": "Đã bỏ qua: {why}",
 	"mediafiles.rename.alreadyRight": "{n} đã đúng.",
 	"mediafiles.rename.alreadyNamed": "{n} đã được đặt tên đúng.",
+	"mediafiles.rename.nameLanguage": "Tên đang là tiếng Anh. Chọn tên {lang} trong cài đặt đặt tên",
 	"mediafiles.rename.buttonOne": "Đổi tên 1 tệp",
 	"mediafiles.rename.buttonMany": "Đổi tên {n} tệp",
 	"mediafiles.rename.everyMatches": "Mọi tên đều khớp.",

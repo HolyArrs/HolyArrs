@@ -34,7 +34,7 @@
 	"settings.naming.illegal": "Άλλοι χαρακτήρες που ένας δίσκος δεν μπορεί να κρατήσει",
 	"settings.naming.illegalHint": "Για ? * και παρόμοιους",
 	"settings.naming.titleLanguage": "Γλώσσα ονόματος",
-	"settings.naming.titleLanguageHint": "Ονόματα ταινιών και σειρών σε νέους φακέλους και αρχεία· τα υπάρχοντα αλλάζουν μόνο με μετονομασία",
+	"settings.naming.titleLanguageHint": "Ονόματα ταινιών, σειρών και επεισοδίων σε νέους φακέλους και αρχεία· τα υπάρχοντα αλλάζουν μόνο με μετονομασία",
 	"settings.naming.titleLanguageDefault": "Αγγλικά (προεπιλογή)",
 	"settings.naming.showNames": "Ονόματα σειρών",
 	"settings.naming.showFolder": "Μοτίβο φακέλου σειράς",

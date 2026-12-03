@@ -34,7 +34,7 @@
 	"settings.naming.illegal": "Bir diskin tutamadığı diğer karakterler",
 	"settings.naming.illegalHint": "? * ve benzerleri için",
 	"settings.naming.titleLanguage": "Ad dili",
-	"settings.naming.titleLanguageHint": "Yeni klasör ve dosyalarda film ve dizi adları; mevcut olanlar yalnızca yeniden adlandırılınca değişir",
+	"settings.naming.titleLanguageHint": "Yeni klasör ve dosyalarda film, dizi ve bölüm adları; mevcut olanlar yalnızca yeniden adlandırılınca değişir",
 	"settings.naming.titleLanguageDefault": "İngilizce (varsayılan)",
 	"settings.naming.showNames": "Dizi adları",
 	"settings.naming.showFolder": "Dizi klasörü kalıbı",

@@ -507,6 +507,7 @@
   "mediafiles.rename.skippedWhy": "Sleppt: {why}",
   "mediafiles.rename.alreadyRight": "{n} þegar rétt.",
   "mediafiles.rename.alreadyNamed": "{n} þegar rétt nefndar.",
+  "mediafiles.rename.nameLanguage": "Nöfnin eru á ensku. Veldu nöfn á {lang} í nafnastillingum",
   "mediafiles.rename.buttonOne": "Endurnefna 1 skrá",
   "mediafiles.rename.buttonMany": "Endurnefna {n} skrár",
   "mediafiles.rename.everyMatches": "Öll nöfn passa.",

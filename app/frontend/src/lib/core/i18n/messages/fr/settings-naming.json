@@ -34,7 +34,7 @@
 	"settings.naming.illegal": "Autres caractères qu'un disque ne peut pas contenir",
 	"settings.naming.illegalHint": "Pour ? * et similaires",
 	"settings.naming.titleLanguage": "Langue du nom",
-	"settings.naming.titleLanguageHint": "Noms des films et séries dans les nouveaux dossiers et fichiers ; les existants ne changent qu'au renommage",
+	"settings.naming.titleLanguageHint": "Noms des films, séries et épisodes dans les nouveaux dossiers et fichiers ; les existants ne changent qu'au renommage",
 	"settings.naming.titleLanguageDefault": "Anglais (par défaut)",
 	"settings.naming.showNames": "Noms des séries",
 	"settings.naming.showFolder": "Modèle de dossier de série",

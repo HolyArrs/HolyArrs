@@ -34,7 +34,7 @@
 	"settings.naming.illegal": "Andere Zeichen, die ein Datenträger nicht speichern kann",
 	"settings.naming.illegalHint": "Für ? * und Ähnliches",
 	"settings.naming.titleLanguage": "Sprache der Namen",
-	"settings.naming.titleLanguageHint": "Film- und Seriennamen in neuen Ordnern und Dateien; vorhandene ändern sich nur beim Umbenennen",
+	"settings.naming.titleLanguageHint": "Film-, Serien- und Episodennamen in neuen Ordnern und Dateien; vorhandene ändern sich nur beim Umbenennen",
 	"settings.naming.titleLanguageDefault": "Englisch (Standard)",
 	"settings.naming.showNames": "Serienamen",
 	"settings.naming.showFolder": "Muster für Serienordner",

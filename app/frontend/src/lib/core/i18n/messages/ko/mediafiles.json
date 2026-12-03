@@ -512,6 +512,7 @@
 	"mediafiles.rename.skippedWhy": "건너뜀: {why}",
 	"mediafiles.rename.alreadyRight": "{n}개는 이미 올바릅니다.",
 	"mediafiles.rename.alreadyNamed": "{n}개는 이미 올바른 이름입니다.",
+	"mediafiles.rename.nameLanguage": "이름이 영어입니다. 이름 설정에서 {lang} 이름을 고르세요",
 	"mediafiles.rename.buttonOne": "파일 1개 이름 변경",
 	"mediafiles.rename.buttonMany": "파일 {n}개 이름 변경",
 	"mediafiles.rename.everyMatches": "모든 이름이 일치합니다.",

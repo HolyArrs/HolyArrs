@@ -512,6 +512,7 @@
 	"mediafiles.rename.skippedWhy": "スキップ: {why}",
 	"mediafiles.rename.alreadyRight": "{n} 件はすでに正しい名前です。",
 	"mediafiles.rename.alreadyNamed": "{n} 件はすでに正しい名前です。",
+	"mediafiles.rename.nameLanguage": "名前は英語です。命名設定で{lang}の名前を選べます",
 	"mediafiles.rename.buttonOne": "1 件のファイル名を変更",
 	"mediafiles.rename.buttonMany": "{n} 件のファイル名を変更",
 	"mediafiles.rename.everyMatches": "すべての名前が一致しています。",

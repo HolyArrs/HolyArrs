@@ -34,7 +34,7 @@
 	"settings.naming.illegal": "Egyéb karakterek, amelyeket a lemez nem tud tárolni",
 	"settings.naming.illegalHint": "A ? * és hasonlókhoz",
 	"settings.naming.titleLanguage": "Név nyelve",
-	"settings.naming.titleLanguageHint": "Film- és sorozatnevek új mappákban és fájlokban; a meglévők csak átnevezéskor változnak",
+	"settings.naming.titleLanguageHint": "Film-, sorozat- és epizódnevek új mappákban és fájlokban; a meglévők csak átnevezéskor változnak",
 	"settings.naming.titleLanguageDefault": "Angol (alapértelmezett)",
 	"settings.naming.showNames": "Sorozatnevek",
 	"settings.naming.showFolder": "Sorozatmappa-minta",

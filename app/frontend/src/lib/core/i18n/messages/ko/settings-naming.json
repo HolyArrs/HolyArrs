@@ -34,7 +34,7 @@
 	"settings.naming.illegal": "디스크에 저장할 수 없는 그 밖의 문자",
 	"settings.naming.illegalHint": "? * 등",
 	"settings.naming.titleLanguage": "이름 언어",
-	"settings.naming.titleLanguageHint": "새 폴더와 파일의 영화·시리즈 이름. 기존 이름은 이름을 바꿀 때만 바뀝니다",
+	"settings.naming.titleLanguageHint": "새 폴더와 파일의 영화·시리즈·에피소드 이름. 기존 이름은 이름을 바꿀 때만 바뀝니다",
 	"settings.naming.titleLanguageDefault": "영어(기본값)",
 	"settings.naming.showNames": "TV 시리즈 이름",
 	"settings.naming.showFolder": "TV 시리즈 폴더 패턴",

@@ -34,7 +34,7 @@
 	"settings.naming.illegal": "Další znaky, které disk neuloží",
 	"settings.naming.illegalHint": "Pro ? * a podobné",
 	"settings.naming.titleLanguage": "Jazyk názvu",
-	"settings.naming.titleLanguageHint": "Názvy filmů a seriálů v nových složkách a souborech; stávající se mění jen při přejmenování",
+	"settings.naming.titleLanguageHint": "Názvy filmů, seriálů a epizod v nových složkách a souborech; stávající se mění jen při přejmenování",
 	"settings.naming.titleLanguageDefault": "Angličtina (výchozí)",
 	"settings.naming.showNames": "Názvy seriálů",
 	"settings.naming.showFolder": "Vzor složky seriálu",

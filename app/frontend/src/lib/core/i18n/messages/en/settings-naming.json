@@ -34,7 +34,7 @@
 	"settings.naming.illegal": "Other characters a disk cannot hold",
 	"settings.naming.illegalHint": "For ? * and similar",
 	"settings.naming.titleLanguage": "Name language",
-	"settings.naming.titleLanguageHint": "Movie and show names in new folders and files; existing ones change only when renamed",
+	"settings.naming.titleLanguageHint": "Movie, show and episode names in new folders and files; existing ones change only when renamed",
 	"settings.naming.titleLanguageDefault": "English (default)",
 	"settings.naming.showNames": "Show names",
 	"settings.naming.showFolder": "Show folder pattern",

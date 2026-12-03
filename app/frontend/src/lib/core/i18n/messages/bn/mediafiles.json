@@ -511,6 +511,7 @@
 	"mediafiles.rename.skippedWhy": "বাদ দেওয়া হয়েছে: {why}",
 	"mediafiles.rename.alreadyRight": "{n}টি আগেই ঠিক আছে।",
 	"mediafiles.rename.alreadyNamed": "{n}টির নাম আগেই ঠিক আছে।",
+	"mediafiles.rename.nameLanguage": "নামগুলো ইংরেজিতে। নামকরণ সেটিংসে {lang} নাম বেছে নিন",
 	"mediafiles.rename.buttonOne": "১টি ফাইলের নাম বদলান",
 	"mediafiles.rename.buttonMany": "{n}টি ফাইলের নাম বদলান",
 	"mediafiles.rename.everyMatches": "প্রতিটি নাম মিলে যায়।",

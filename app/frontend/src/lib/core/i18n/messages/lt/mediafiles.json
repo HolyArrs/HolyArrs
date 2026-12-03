@@ -511,6 +511,7 @@
 	"mediafiles.rename.skippedWhy": "Praleista: {why}",
 	"mediafiles.rename.alreadyRight": "Jau teisingų: {n}.",
 	"mediafiles.rename.alreadyNamed": "Jau teisingai pavadintų: {n}.",
+	"mediafiles.rename.nameLanguage": "Pavadinimai angliški. Pasirinkite pavadinimus kalba {lang} pavadinimų nustatymuose",
 	"mediafiles.rename.buttonOne": "Pervardyti 1 failą",
 	"mediafiles.rename.buttonMany": "Pervardyti failus: {n}",
 	"mediafiles.rename.everyMatches": "Visi pavadinimai atitinka.",

@@ -34,7 +34,7 @@
 	"settings.naming.illegal": "Muut merkit, joita levy ei voi sisältää",
 	"settings.naming.illegalHint": "Merkeille ? * ja vastaaville",
 	"settings.naming.titleLanguage": "Nimen kieli",
-	"settings.naming.titleLanguageHint": "Elokuvien ja sarjojen nimet uusissa kansioissa ja tiedostoissa; vanhat muuttuvat vain uudelleennimettäessä",
+	"settings.naming.titleLanguageHint": "Elokuvien, sarjojen ja jaksojen nimet uusissa kansioissa ja tiedostoissa; vanhat muuttuvat vain uudelleennimettäessä",
 	"settings.naming.titleLanguageDefault": "Englanti (oletus)",
 	"settings.naming.showNames": "Sarjojen nimet",
 	"settings.naming.showFolder": "Sarjakansion malli",

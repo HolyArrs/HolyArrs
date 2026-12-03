@@ -511,6 +511,7 @@
 	"mediafiles.rename.skippedWhy": "דולג: {why}",
 	"mediafiles.rename.alreadyRight": "{n} כבר נכון.",
 	"mediafiles.rename.alreadyNamed": "{n} כבר בשם הנכון.",
+	"mediafiles.rename.nameLanguage": "השמות באנגלית. בחרו שמות ב{lang} בהגדרות השמות",
 	"mediafiles.rename.buttonOne": "שינוי שם של קובץ אחד",
 	"mediafiles.rename.buttonMany": "שינוי שמות של {n} קבצים",
 	"mediafiles.rename.everyMatches": "כל השמות תואמים.",

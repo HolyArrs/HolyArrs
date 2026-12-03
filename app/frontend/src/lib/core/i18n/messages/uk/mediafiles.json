@@ -512,6 +512,7 @@
 	"mediafiles.rename.skippedWhy": "Пропущено: {why}",
 	"mediafiles.rename.alreadyRight": "Уже правильно: {n}.",
 	"mediafiles.rename.alreadyNamed": "Уже правильно названо: {n}.",
+	"mediafiles.rename.nameLanguage": "Назви англійською. Оберіть назви мовою {lang} у налаштуваннях назв",
 	"mediafiles.rename.buttonOne": "Перейменувати 1 файл",
 	"mediafiles.rename.buttonMany": "Перейменувати файли ({n})",
 	"mediafiles.rename.everyMatches": "Усі назви збігаються.",

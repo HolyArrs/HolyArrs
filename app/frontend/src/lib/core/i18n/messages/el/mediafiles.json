@@ -511,6 +511,7 @@
 	"mediafiles.rename.skippedWhy": "Παραλείφθηκε: {why}",
 	"mediafiles.rename.alreadyRight": "{n} είναι ήδη σωστά.",
 	"mediafiles.rename.alreadyNamed": "{n} έχουν ήδη σωστό όνομα.",
+	"mediafiles.rename.nameLanguage": "Τα ονόματα είναι στα αγγλικά. Επιλέξτε ονόματα στα {lang} στις ρυθμίσεις ονομασίας",
 	"mediafiles.rename.buttonOne": "Μετονομασία 1 αρχείου",
 	"mediafiles.rename.buttonMany": "Μετονομασία {n} αρχείων",
 	"mediafiles.rename.everyMatches": "Όλα τα ονόματα ταιριάζουν.",

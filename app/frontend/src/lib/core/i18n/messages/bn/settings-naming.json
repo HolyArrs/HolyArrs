@@ -34,7 +34,7 @@
 	"settings.naming.illegal": "ডিস্ক যে অন্য অক্ষর রাখতে পারে না",
 	"settings.naming.illegalHint": "? * ও এমন অক্ষরের জন্য",
 	"settings.naming.titleLanguage": "নামের ভাষা",
-	"settings.naming.titleLanguageHint": "নতুন ফোল্ডার ও ফাইলে সিনেমা ও শো-এর নাম; পুরোনোগুলো শুধু নাম বদলালে বদলায়",
+	"settings.naming.titleLanguageHint": "নতুন ফোল্ডার ও ফাইলে সিনেমা, শো ও পর্বের নাম; পুরোনোগুলো শুধু নাম বদলালে বদলায়",
 	"settings.naming.titleLanguageDefault": "ইংরেজি (ডিফল্ট)",
 	"settings.naming.showNames": "শোয়ের নাম",
 	"settings.naming.showFolder": "শোয়ের ফোল্ডারের প্যাটার্ন",

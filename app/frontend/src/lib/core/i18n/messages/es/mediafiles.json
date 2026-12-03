@@ -512,6 +512,7 @@
 	"mediafiles.rename.skippedWhy": "Omitido: {why}",
 	"mediafiles.rename.alreadyRight": "{n} ya están bien.",
 	"mediafiles.rename.alreadyNamed": "{n} ya tienen el nombre correcto.",
+	"mediafiles.rename.nameLanguage": "Los nombres están en inglés. Elige nombres en {lang} en los ajustes de nombres",
 	"mediafiles.rename.buttonOne": "Renombrar 1 archivo",
 	"mediafiles.rename.buttonMany": "Renombrar {n} archivos",
 	"mediafiles.rename.everyMatches": "Todos los nombres coinciden.",

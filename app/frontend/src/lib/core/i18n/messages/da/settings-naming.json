@@ -34,7 +34,7 @@
 	"settings.naming.illegal": "Andre tegn, en disk ikke kan rumme",
 	"settings.naming.illegalHint": "Til ? * og lignende",
 	"settings.naming.titleLanguage": "Navnesprog",
-	"settings.naming.titleLanguageHint": "Film- og serienavne i nye mapper og filer; eksisterende ændres kun ved omdøbning",
+	"settings.naming.titleLanguageHint": "Film-, serie- og afsnitsnavne i nye mapper og filer; eksisterende ændres kun ved omdøbning",
 	"settings.naming.titleLanguageDefault": "Engelsk (standard)",
 	"settings.naming.showNames": "Serienavne",
 	"settings.naming.showFolder": "Mønster for seriemapper",

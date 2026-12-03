@@ -34,7 +34,7 @@
 	"settings.naming.illegal": "Outros caracteres que um disco não aceita",
 	"settings.naming.illegalHint": "Para ? * e semelhantes",
 	"settings.naming.titleLanguage": "Idioma do nome",
-	"settings.naming.titleLanguageHint": "Nomes de filmes e séries em novas pastas e ficheiros; os existentes só mudam ao mudar o nome",
+	"settings.naming.titleLanguageHint": "Nomes de filmes, séries e episódios em novas pastas e ficheiros; os existentes só mudam ao mudar o nome",
 	"settings.naming.titleLanguageDefault": "Inglês (predefinido)",
 	"settings.naming.showNames": "Nomes de séries",
 	"settings.naming.showFolder": "Padrão da pasta da série",

@@ -511,6 +511,7 @@
 	"mediafiles.rename.skippedWhy": "ข้าม: {why}",
 	"mediafiles.rename.alreadyRight": "ถูกต้องแล้ว {n}",
 	"mediafiles.rename.alreadyNamed": "ตั้งชื่อถูกต้องแล้ว {n}",
+	"mediafiles.rename.nameLanguage": "ชื่อเป็นภาษาอังกฤษ เลือกชื่อภาษา{lang}ได้ในการตั้งค่าการตั้งชื่อ",
 	"mediafiles.rename.buttonOne": "เปลี่ยนชื่อ 1 ไฟล์",
 	"mediafiles.rename.buttonMany": "เปลี่ยนชื่อ {n} ไฟล์",
 	"mediafiles.rename.everyMatches": "ทุกชื่อตรงกัน",

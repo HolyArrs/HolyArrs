@@ -34,7 +34,7 @@
 	"settings.naming.illegal": "磁盘无法保存的其他字符",
 	"settings.naming.illegalHint": "例如 ? * 及类似字符",
 	"settings.naming.titleLanguage": "名称语言",
-	"settings.naming.titleLanguageHint": "新文件夹和文件中的电影与剧集名称；已有的仅在重命名时更改",
+	"settings.naming.titleLanguageHint": "新文件夹和文件中的电影、剧集与单集名称；已有的仅在重命名时更改",
 	"settings.naming.titleLanguageDefault": "英语（默认）",
 	"settings.naming.showNames": "剧集命名",
 	"settings.naming.showFolder": "剧集文件夹格式",

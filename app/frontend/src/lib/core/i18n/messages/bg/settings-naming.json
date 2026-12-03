@@ -34,7 +34,7 @@
 	"settings.naming.illegal": "Други знаци, които дискът не може да побере",
 	"settings.naming.illegalHint": "За ? * и подобни",
 	"settings.naming.titleLanguage": "Език на името",
-	"settings.naming.titleLanguageHint": "Имена на филми и сериали в нови папки и файлове; старите се сменят само при преименуване",
+	"settings.naming.titleLanguageHint": "Имена на филми, сериали и епизоди в нови папки и файлове; старите се сменят само при преименуване",
 	"settings.naming.titleLanguageDefault": "Английски (по подразбиране)",
 	"settings.naming.showNames": "Имена на сериалите",
 	"settings.naming.showFolder": "Шаблон за папка на сериал",
