@@ -131,15 +131,15 @@ func stepOf(ctx context.Context, db *sql.DB, v View) (Step, bool) {
 	}
 	// Nothing kept is left to get, but some of what was asked is missing
 	// and switched off: nobody looks for it, so it would never come.
-	if notKept(ctx, db, v, part, args) {
+	if partNotKept(ctx, db, v, part, args) {
 		return Step{Kind: "not_kept"}, true
 	}
 	return Step{}, false
 }
 
-// notKept says some of the ask's own part is missing and not kept up to
+// partNotKept says some of the ask's own part is missing and not kept up to
 // date. A whole-show ask covers the regular seasons, not the specials.
-func notKept(ctx context.Context, db *sql.DB, v View, part string, args []any) bool {
+func partNotKept(ctx context.Context, db *sql.DB, v View, part string, args []any) bool {
 	q := stepNotKeptSQL + part
 	if v.Kind == "show" && len(v.Seasons) == 0 && len(v.Episodes) == 0 {
 		q += " AND p.number > 0"
