@@ -195,7 +195,10 @@ func (s *Service) handleRefreshTitle(ctx context.Context, r *jobs.Run) error {
 	if err != nil {
 		// The title already has its data from the add, so when the last try
 		// fails the chain (scan, search) still runs instead of being dropped.
-		if r.Job.Attempt >= r.Job.MaxAttempts {
+		// Not when the job was cancelled or the title is gone.
+		var fe interface{ Final() bool }
+		lastTry := r.Job.Attempt >= r.Job.MaxAttempts || (errors.As(err, &fe) && fe.Final())
+		if lastTry && ctx.Err() == nil && !errors.Is(err, database.ErrNotFound) {
 			if nerr := s.RunNextStep(ctx, r, titleID); nerr != nil {
 				log.Printf("library: next step after failed refresh of title %d: %v", titleID, nerr)
 			}
