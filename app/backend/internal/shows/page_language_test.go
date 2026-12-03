@@ -5,7 +5,9 @@ import (
 	"errors"
 	"net/http"
 	"net/http/httptest"
+	"sync"
 	"testing"
+	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 )
@@ -84,4 +86,88 @@ func TestLocalizeTitles(t *testing.T) {
 		t.Fatalf("%+v", p.titles)
 	}
 	p.localizeTitles(context.Background(), nil, "de")
+}
+
+// slowText answers season 2 only after the page stopped waiting.
+type slowText struct{ germanText }
+
+func (s *slowText) SeasonText(ctx context.Context, id string, season int, lang string) (map[int]metadata.TitleText, error) {
+	if season == 2 {
+		time.Sleep(200 * time.Millisecond)
+	}
+	return s.germanText.SeasonText(ctx, id, season, lang)
+}
+
+func TestLocalizeEpisodesWholeShowWaitsOnce(t *testing.T) {
+	old := seasonWait
+	seasonWait = 50 * time.Millisecond
+	defer func() { seasonWait = old }()
+	r := httptest.NewRequest(http.MethodGet, "/", nil)
+	r.Header.Set("X-HolyArrs-Language", "de")
+	v := []EpisodeView{{Season: 1, Episode: 1, Name: "One"}, {Season: 2, Episode: 1, Name: "Late"}}
+	start := time.Now()
+	localizeEpisodes(context.Background(), &slowText{}, r, "100", v)
+	if time.Since(start) > 150*time.Millisecond {
+		t.Fatal("waited for the slow season")
+	}
+	if v[0].Name != "Folge eins" || v[1].Name != "Late" {
+		t.Fatalf("%+v", v)
+	}
+}
+
+func TestLocalizeHistoryEpisodes(t *testing.T) {
+	p := &EventPage{
+		titles: map[int64]pageTitle{
+			1: {name: "The Series", kind: "show", tmdb: "100", source: "tmdb"},
+			3: {name: "Untrusted", kind: "show", tmdb: "100", source: "tvdb"},
+		},
+		slots: map[int64]pageSlot{
+			10: {title: 1, line: downloadsLine(1, 2, "Two")},
+			11: {title: 3, line: downloadsLine(1, 2, "Two")},
+			12: {title: 1, isTrack: true, line: downloadsLine(1, 1, "Track")},
+		},
+		items:     map[int64]downloadsLineT{20: downloadsLine(1, 1, "One")},
+		itemTitle: map[int64]int64{20: 1},
+	}
+	p.localizeTitles(context.Background(), &germanText{}, "en")
+	if p.slots[10].line.Name != "Two" {
+		t.Fatal("english changed")
+	}
+	p.localizeTitles(context.Background(), &germanText{}, "de")
+	if p.slots[10].line.Name != "Folge zwei" || p.slots[11].line.Name != "Two" || p.slots[12].line.Name != "Track" || p.items[20].Name != "Folge eins" {
+		t.Fatalf("%+v %+v", p.slots, p.items)
+	}
+}
+
+// countText counts season asks.
+type countText struct {
+	germanText
+	mu sync.Mutex
+	n  int
+}
+
+func (c *countText) SeasonText(ctx context.Context, id string, season int, lang string) (map[int]metadata.TitleText, error) {
+	c.mu.Lock()
+	c.n++
+	c.mu.Unlock()
+	time.Sleep(50 * time.Millisecond)
+	return c.germanText.SeasonText(ctx, id, season, lang)
+}
+
+func TestSeasonAsksJoinInflight(t *testing.T) {
+	c := &countText{}
+	var wg sync.WaitGroup
+	for range 5 {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			if n := seasonNames(context.Background(), c, "100", "de", []int{1}); n[[2]int{1, 1}] != "Folge eins" {
+				t.Error("missing name")
+			}
+		}()
+	}
+	wg.Wait()
+	if c.n != 1 {
+		t.Fatalf("asked %d times, want 1", c.n)
+	}
 }
