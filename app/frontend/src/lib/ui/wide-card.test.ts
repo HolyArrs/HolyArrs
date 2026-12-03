@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { render } from 'svelte/server';
 import WideCard from './WideCard.svelte';
@@ -20,5 +21,13 @@ describe('WideCard title card name', () => {
 	it('keeps the strip when there is no line', () => {
 		const { body } = render(WideCard, { props: { cover: true, title: 'Driftwood Moon', kind: 'movie', href: '/library/3', fresh: { kind: 'coming', text: 'Coming Friday' } } });
 		expect(label(body)).toBe('Driftwood Moon, Coming Friday');
+	});
+});
+
+describe('WideCard portrait art', () => {
+	const src = readFileSync(new URL('./WideCard.svelte', import.meta.url), 'utf8');
+	it('shows a portrait image whole instead of cropping it to a strip', () => {
+		expect(src).toMatch(/\.art img\.tall:not\(\.fill\) \{[^}]*object-fit: contain/);
+		expect(src).toMatch(/\{#if tall\}<img src=\{art\} class="fill"/);
 	});
 });
