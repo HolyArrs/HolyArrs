@@ -152,6 +152,25 @@ func (q *Qbittorrent) Health(ctx context.Context) (Health, error) {
 // Add sends a torrent file or link and returns its info hash when known, else empty. The category is created first; a 409 means it exists.
 // The reply is checked for the plain text failure word since older clients answer 200 for it.
 func (q *Qbittorrent) Add(ctx context.Context, r AddRequest) (string, error) {
+	hash := strings.ToLower(r.InfoHash)
+	if r.ReconcileOnly {
+		// Without a hash the torrent cannot be looked up, but sending again is safe:
+		// a send first looks for the torrent by the hash in its file.
+		if !releasename.ValidInfoHash(hash) {
+			return "", errors.Join(ErrUncertain, ErrNotArrived)
+		}
+		if r.Skip[hash] {
+			return "", ErrUncertain
+		}
+		j, err := q.Get(ctx, hash)
+		if errors.Is(err, ErrNotFound) {
+			return "", errors.Join(ErrUncertain, ErrNotArrived)
+		}
+		if err != nil || !sameCategory(j.Category, r.Category) || r.Skip[j.ID] {
+			return "", errors.Join(ErrUncertain, err)
+		}
+		return j.ID, nil
+	}
 	if r.Category != "" {
 		if _, err := q.call(ctx, http.MethodPost, "torrents/createCategory", url.Values{"category": {r.Category}}, http.StatusConflict); err != nil {
 			return "", err
@@ -196,13 +215,22 @@ func (q *Qbittorrent) Add(ctx context.Context, r AddRequest) (string, error) {
 		b, err = q.call(ctx, http.MethodPost, "torrents/add", f)
 	}
 	if err != nil {
-		return "", err
+		if !releasename.ValidInfoHash(hash) || errors.Is(err, ErrAuth) {
+			return "", err
+		}
+		// qBittorrent may have taken the torrent and lost the answer (a timeout, or a
+		// stand-in that errors while its provider is busy), so look before failing.
+		j, getErr := q.Get(ctx, hash)
+		if getErr == nil && sameCategory(j.Category, r.Category) && !r.Skip[j.ID] {
+			return j.ID, nil
+		}
+		return "", errors.Join(ErrUncertain, err, getErr)
 	}
 	if strings.TrimSpace(string(b)) == "Fails." {
 		return "", errors.New("qbittorrent refused the torrent")
 	}
-	if h := strings.ToLower(r.InfoHash); releasename.ValidInfoHash(h) {
-		return h, nil
+	if releasename.ValidInfoHash(hash) {
+		return hash, nil
 	}
 	return "", nil
 }
