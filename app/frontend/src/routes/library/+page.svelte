@@ -495,25 +495,16 @@
 	let searchingAll = $state(false);
 	const missingCount = $derived(statusCount(titles, kind, 'missing', ctx));
 	const missingWhat = $derived(tr(`library.page.searchAllMissing.${kind}`));
-	async function searchAllMissing() {
-		searchingAll = true;
-		try {
-			await api.post('/search/missing', bulkSearchBody(kind));
-			toasts.push(tr(missingCount === 1 ? 'library.page.searchingMissingOne' : 'library.page.searchingMissingMany', { n: missingCount.toLocaleString(appLocale()) }), 'info');
-			missingDialog?.close();
-		} catch (e) {
-			toasts.push(tr('mediafiles.title.startFailed'), 'fail', { body: plainReason(message(e)).text });
-		} finally {
-			searchingAll = false;
-		}
-	}
 	// Better copy list: one search for every title of this kind below Good enough.
 	const betterCount = $derived(statusCount(titles, kind, 'better', ctx));
-	async function searchAllBetter() {
+	// One search for the Missing or Better copy list, whichever is shown.
+	async function searchAll() {
+		const better = filter.status === 'better', n = better ? betterCount : missingCount;
+		const key = better ? (n === 1 ? 'library.page.searchingCopyOne' : 'library.page.searchingCopyMany') : n === 1 ? 'library.page.searchingMissingOne' : 'library.page.searchingMissingMany';
 		searchingAll = true;
 		try {
-			await api.post('/search/better', bulkSearchBody(kind));
-			toasts.push(tr(betterCount === 1 ? 'library.page.searchingCopyOne' : 'library.page.searchingCopyMany', { n: betterCount.toLocaleString(appLocale()) }), 'info');
+			await api.post(better ? '/search/better' : '/search/missing', bulkSearchBody(kind));
+			toasts.push(tr(key, { n: n.toLocaleString(appLocale()) }), 'info');
 			missingDialog?.close();
 		} catch (e) {
 			toasts.push(tr('mediafiles.title.startFailed'), 'fail', { body: plainReason(message(e)).text });
@@ -777,7 +768,7 @@
 </div>
 
 <LibraryTagsDialog bind:this={tagsDialog} titles={pickedShown} bind:busy ondone={(_m, failed, total) => { report('tags', failed, total); void load(); }} />
-<LibraryDialogs bind:deleteDialog bind:copyDialog bind:missingDialog bind:saveDialog bind:copyPreview bind:saveName {deleteIds} {deleteWord} {busy} better={filter.status === 'better'} missingCount={filter.status === 'better' ? betterCount : missingCount} {searchingAll} {confirmDelete} {findCopies} searchAllMissing={filter.status === 'better' ? searchAllBetter : searchAllMissing} {saveCurrent} bind:renameDialog bind:renameIds {renamed} bind:audioDialog bind:audioCodes audioCount={audioIds.length} {setAudio} />
+<LibraryDialogs bind:deleteDialog bind:copyDialog bind:missingDialog bind:saveDialog bind:copyPreview bind:saveName {deleteIds} {deleteWord} {busy} better={filter.status === 'better'} missingCount={filter.status === 'better' ? betterCount : missingCount} {searchingAll} {confirmDelete} {findCopies} searchAllMissing={searchAll} {saveCurrent} bind:renameDialog bind:renameIds {renamed} bind:audioDialog bind:audioCodes audioCount={audioIds.length} {setAudio} />
 
 {#snippet sortFilter()}
 	<LibrarySortFilter {kind} {sort} {filter} {counts} {askers} {series} {subsTitles} {anyoneWatched} {loaded} {myId} {canManage} anyPart={!partOff('movies') || !partOff('shows') || !partOff('music')} {deletedCount} bind:groupSets {phone} {view} {sizeItems} foot={panelFoot} {setSort} {setFilter} {syncUrl} onclose={() => (sortOpen = false)} />
