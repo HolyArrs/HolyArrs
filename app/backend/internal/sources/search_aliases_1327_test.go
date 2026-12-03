@@ -70,7 +70,7 @@ func TestIDAnswerAlsoAsksWantedNames(t *testing.T) {
 			}))
 			c := New(Config{URL: srv.URL, Protocol: "usenet", AllowLocal: true})
 			q := tc.q
-			withWanted(&q, tc.wanted)
+			withWanted(&q, tc.wanted, false)
 			items, slowed, err := c.searchNamed(context.Background(), q, maxNameSearches)
 			if err != nil {
 				t.Fatal(err)
