@@ -412,10 +412,12 @@ func TestProxyUpgrade101Pipes(t *testing.T) {
 	}
 }
 
-// Inside a CONNECT tunnel the TLS server name must be on the list too.
+// Inside a CONNECT tunnel the TLS server name must be the host asked for,
+// not another listed one and not a name off the list.
 func TestProxyConnectChecksSNI(t *testing.T) {
 	r := newProxyRig(t, []string{"listed.example.com", "*.wild.example.com"}, nil)
 	r.answer["listed.example.com"] = []netip.Addr{netip.MustParseAddr("93.184.216.34")}
+	r.answer["a.wild.example.com"] = []netip.Addr{netip.MustParseAddr("93.184.216.34")}
 	got := make(chan byte, 8)
 	rawTarget(t, r, func(c net.Conn) {
 		b := make([]byte, 1)
@@ -424,22 +426,107 @@ func TestProxyConnectChecksSNI(t *testing.T) {
 		}
 	})
 	for _, c := range []struct {
-		sni string
-		ok  bool
-	}{{"listed.example.com", true}, {"a.wild.example.com", true}, {"unlisted.example.net", false}, {"", false}} {
-		conn, _ := openTunnel(t, r, "listed.example.com:443")
+		target, sni string
+		ok          bool
+	}{
+		{"listed.example.com:443", "listed.example.com", true},
+		{"listed.example.com:443", "LISTED.example.com.", true},
+		{"a.wild.example.com:443", "a.wild.example.com", true},
+		{"listed.example.com:443", "a.wild.example.com", false},
+		{"listed.example.com:443", "unlisted.example.net", false},
+		{"listed.example.com:443", "", false},
+	} {
+		conn, _ := openTunnel(t, r, c.target)
 		cfg := &tls.Config{ServerName: c.sni, InsecureSkipVerify: true}
 		go tls.Client(conn, cfg).Handshake()
 		select {
 		case <-got:
 			if !c.ok {
-				t.Errorf("SNI %q reached the far side", c.sni)
+				t.Errorf("%s with SNI %q reached the far side", c.target, c.sni)
 			}
 		case <-time.After(time.Second):
 			if c.ok {
-				t.Errorf("SNI %q did not reach the far side", c.sni)
+				t.Errorf("%s with SNI %q did not reach the far side", c.target, c.sni)
 			}
 		}
 		conn.Close()
+	}
+}
+
+// recordTarget answers the first request on each connection with a short 200
+// and reports that request's headers plus anything the plugin sent after it.
+func recordTarget(t *testing.T, r *proxyRig) chan string {
+	t.Helper()
+	seen := make(chan string, 8)
+	rawTarget(t, r, func(c net.Conn) {
+		br := bufio.NewReader(c)
+		req, err := http.ReadRequest(br)
+		if err != nil {
+			return
+		}
+		var head strings.Builder
+		req.Header.Write(&head)
+		io.WriteString(c, "HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\nok")
+		c.SetReadDeadline(time.Now().Add(500 * time.Millisecond))
+		rest, _ := io.ReadAll(br)
+		seen <- head.String() + "\n--\n" + string(rest)
+	})
+	return seen
+}
+
+// After one plain request nothing more from the plugin reaches the far side,
+// even where the far side would read on.
+func TestProxyPlainRequestSendsNothingAfter(t *testing.T) {
+	r := newProxyRig(t, []string{"listed.example.com"}, nil)
+	r.answer["listed.example.com"] = []netip.Addr{netip.MustParseAddr("93.184.216.34")}
+	seen := recordTarget(t, r)
+	auth := base64.StdEncoding.EncodeToString([]byte("p:" + r.h.token))
+	second := "GET / HTTP/1.1\r\nHost: evil2.example.net\r\n\r\n"
+	send := map[string]func() (net.Conn, *bufio.Reader){
+		"absolute": func() (net.Conn, *bufio.Reader) {
+			c, err := net.Dial("tcp", r.h.Addr().String())
+			if err != nil {
+				t.Fatal(err)
+			}
+			c.SetDeadline(time.Now().Add(5 * time.Second))
+			fmt.Fprintf(c, "GET http://listed.example.com/ HTTP/1.1\r\nHost: listed.example.com\r\nProxy-Authorization: Basic %s\r\n\r\n%s", auth, second)
+			return c, bufio.NewReader(c)
+		},
+		"tunnel": func() (net.Conn, *bufio.Reader) {
+			c, br := openTunnel(t, r, "listed.example.com:80")
+			io.WriteString(c, "GET / HTTP/1.1\r\nHost: listed.example.com\r\n\r\n"+second)
+			return c, br
+		},
+	}
+	for name, f := range send {
+		c, br := f()
+		b, _ := io.ReadAll(br)
+		c.Close()
+		if !strings.Contains(string(b), "ok") {
+			t.Errorf("%s: no answer: %q", name, b)
+		}
+		if got := <-seen; strings.Contains(got, "evil2") {
+			t.Errorf("%s: the far side got a second request: %q", name, got)
+		}
+	}
+}
+
+// An Upgrade the proxy does not allow (h2c) is taken off the request.
+func TestProxyStripsUnknownUpgrade(t *testing.T) {
+	r := newProxyRig(t, []string{"listed.example.com"}, nil)
+	r.answer["listed.example.com"] = []netip.Addr{netip.MustParseAddr("93.184.216.34")}
+	seen := recordTarget(t, r)
+	auth := base64.StdEncoding.EncodeToString([]byte("p:" + r.h.token))
+	c, err := net.Dial("tcp", r.h.Addr().String())
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer c.Close()
+	c.SetDeadline(time.Now().Add(5 * time.Second))
+	fmt.Fprintf(c, "GET http://listed.example.com/ HTTP/1.1\r\nHost: listed.example.com\r\nUpgrade: h2c\r\nConnection: Upgrade, HTTP2-Settings\r\nHTTP2-Settings: AAMAAABkAAQAoAAAAAIAAAAA\r\nProxy-Authorization: Basic %s\r\n\r\n", auth)
+	io.ReadAll(c)
+	got := strings.ToLower(<-seen)
+	if strings.Contains(got, "upgrade") || strings.Contains(got, "http2-settings") {
+		t.Errorf("h2c upgrade reached the far side: %q", got)
 	}
 }
