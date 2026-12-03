@@ -53,6 +53,11 @@ export function barTone(r: Bits): BarTone {
 const left = (r: Pick<DownloadRow, 'size' | 'progress'>) => Math.max(0, (r.size || 0) * (1 - Math.max(0, Math.min(1, r.progress || 0))));
 
 /** A row taking in data right now. A queued, paused, stalled or finished row has no speed of its own, whatever the Downloader last said. */
+// A download with an open decision reads as Review, unless it is still moving, already Review, or waiting for its files to arrive.
+export function showsReview(r: Pick<DownloadRow, 'phase' | 'active'>, hasDecision: boolean): boolean {
+	return hasDecision && !r.active && r.phase !== 'needs_a_decision' && r.phase !== 'waiting_to_import';
+}
+
 export function moving(r: Pick<DownloadRow, 'phase' | 'state' | 'progress' | 'speed' | 'active'>): boolean {
 	return r.active && r.speed > 0 && stageOf(r) === 'downloading';
 }
