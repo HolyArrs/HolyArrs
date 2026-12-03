@@ -31,3 +31,20 @@ describe('WideCard portrait art', () => {
 		expect(src).toMatch(/\{#if tall\}<img src=\{art\} class="fill"/);
 	});
 });
+
+describe('WideCard art order', () => {
+	const pages = ['../../routes/(home)/+page.svelte', '../../routes/explore/+page.svelte', '../../routes/people/[id]/+page.svelte', '../../routes/search/+page.svelte', '../../routes/popular/+page.svelte', './TitleRows.svelte'];
+	it('passes the poster as the last resort, so picked wide art wins over it', () => {
+		for (const p of pages) {
+			const page = readFileSync(new URL(p, import.meta.url), 'utf8');
+			for (const card of page.match(/<WideCard cover[^\n]*/g) ?? []) {
+				const image = card.match(/ image=\{([^}]*)\}/)?.[1] ?? '';
+				expect(image, `${p}: ${image}`).not.toMatch(/poster|\?\? c\.image|artwork/);
+			}
+		}
+	});
+	it('falls back to the poster once when the wide picture is broken', () => {
+		const src = readFileSync(new URL('./WideCard.svelte', import.meta.url), 'utf8');
+		expect(src).toMatch(/!wideFailed && poster && src !== poster/);
+	});
+});
