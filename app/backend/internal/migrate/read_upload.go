@@ -40,7 +40,12 @@ func (h *Handlers) readUpload(w http.ResponseWriter, r *http.Request) {
 	}
 	defer os.RemoveAll(dir)
 	p := filepath.Join(dir, name)
+	// The file must sit directly in the private folder.
 	if filepath.Dir(p) != filepath.Clean(dir) {
+		webserver.Fail(w, http.StatusBadRequest, "send the app as ?kind= and the backup file's name as ?name=")
+		return
+	}
+	if !strings.HasPrefix(p, filepath.Clean(dir)+string(filepath.Separator)) {
 		webserver.Fail(w, http.StatusBadRequest, "send the app as ?kind= and the backup file's name as ?name=")
 		return
 	}
