@@ -3,6 +3,7 @@ package importer
 import (
 	"context"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 
@@ -111,22 +112,43 @@ func TestImportGrabbedMovieFileInAnotherAlphabet(t *testing.T) {
 	}
 }
 
-// A double-episode release picked by hand for one episode of another order
-// imports into that episode; more picked episodes than the name holds do not.
+// A release grabbed for episodes its name numbers differently (another
+// episode order) imports into the picked episodes when it holds at least as
+// many as were picked, never when more were picked than it holds.
 func TestPlanGrabbedDoubleForOneEpisode(t *testing.T) {
-	rel := "Some.Show.S02E40-E41.1080p.WEB-DL.x264-GRP"
-	tgt := ShowTarget{LibraryPath: "/lib", FolderName: "Some Show (2000)", Show: mediafiles.TitleRef{Name: "Some Show", Year: 2000},
-		Order: mediafiles.OrderAired, ReleaseName: rel,
-		Episodes: []Episode{{Ref: mediafiles.EpisodeRef{ItemID: 47, Season: 3, Episode: 47}, SlotID: 47, Wanted: true}}}
-	file := "/dl/" + rel + "/" + rel + ".mkv"
-	s := PlanEpisodes([]Candidate{{Path: file, Size: 1}}, tgt)[0]
-	if s.Method != "hardlink" || len(s.TargetSlotIDs) != 1 || s.TargetSlotIDs[0] != 47 {
-		t.Fatalf("one picked: %s %v", s.Method, s.Why)
+	ep := func(n int) Episode {
+		return Episode{Ref: mediafiles.EpisodeRef{ItemID: int64(n), Season: 3, Episode: n, Absolute: 100 + n}, SlotID: int64(n), Wanted: true}
 	}
-	tgt.Episodes = append(tgt.Episodes,
-		Episode{Ref: mediafiles.EpisodeRef{ItemID: 48, Season: 3, Episode: 48}, SlotID: 48, Wanted: true},
-		Episode{Ref: mediafiles.EpisodeRef{ItemID: 49, Season: 3, Episode: 49}, SlotID: 49, Wanted: true})
-	if s := PlanEpisodes([]Candidate{{Path: file, Size: 1}}, tgt)[0]; s.Method == "hardlink" {
-		t.Fatalf("three picked for two: %+v", s)
+	for _, c := range []struct {
+		name, rel string
+		picked    []int
+		want      []int64
+	}{
+		{"double for one (#1247)", "Some.Show.S02E40-E41.1080p.WEB-DL.x264-GRP", []int{47}, []int64{47}},
+		{"double for two", "Some.Show.S02E40-E41.1080p.WEB-DL.x264-GRP", []int{47, 48}, []int64{47, 48}},
+		{"double for three", "Some.Show.S02E40-E41.1080p.WEB-DL.x264-GRP", []int{47, 48, 49}, nil},
+		{"single for one", "Some.Show.S02E40.1080p.WEB-DL.x264-GRP", []int{47}, []int64{47}},
+		{"single for two", "Some.Show.S02E40.1080p.WEB-DL.x264-GRP", []int{47, 48}, nil},
+		{"running-number double for one", "[GRP] Some Show - 40-41 [1080p]", []int{47}, []int64{47}},
+	} {
+		tgt := ShowTarget{LibraryPath: "/lib", FolderName: "Some Show (2000)", Show: mediafiles.TitleRef{Name: "Some Show", Year: 2000},
+			Order: mediafiles.OrderAired, ReleaseName: c.rel}
+		for _, n := range c.picked {
+			tgt.Episodes = append(tgt.Episodes, ep(n))
+		}
+		// An episode not grabbed for stays out of the import.
+		other := ep(60)
+		other.Wanted = false
+		tgt.Episodes = append(tgt.Episodes, other)
+		s := PlanEpisodes([]Candidate{{Path: "/dl/" + c.rel + "/" + c.rel + ".mkv", Size: 1}}, tgt)[0]
+		if c.want == nil {
+			if s.Method == "hardlink" {
+				t.Errorf("%s: placed %+v", c.name, s)
+			}
+			continue
+		}
+		if s.Method != "hardlink" || !slices.Equal(s.TargetSlotIDs, c.want) {
+			t.Errorf("%s: %s %v %v", c.name, s.Method, s.TargetSlotIDs, s.Why)
+		}
 	}
 }
