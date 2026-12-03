@@ -268,3 +268,41 @@ func TestNZBGetSpeedGoesOnlyToJobsStillDownloading(t *testing.T) {
 		})
 	}
 }
+
+// The reporter's case through List, the path Home reads (#1204): two jobs
+// downloading and several being repaired, unpacked or moved. The speed is
+// NZBGet's own rate split over the two, and the post-processing jobs read as
+// all bytes in with no speed.
+func TestNZBGetListUnpackingJobsAddNoSpeed(t *testing.T) {
+	marker := func(n int) []map[string]any {
+		return []map[string]any{{"Name": nzbgetMarker, "Value": "nzbget-" + strings.Repeat(itoaInt(n%10), 64)}}
+	}
+	f := &nzbAll{rate: 42 << 20, history: []map[string]any{{"NZBID": 99, "NZBName": "Old", "Category": "tv", "Status": "SUCCESS/ALL"}}}
+	f.groups = []map[string]any{
+		{"NZBID": 1, "NZBName": "A", "Category": "movies", "FileSizeLo": 100, "RemainingSizeLo": 60, "Status": "DOWNLOADING", "Parameters": marker(1)},
+		{"NZBID": 2, "NZBName": "B", "Category": "movies", "FileSizeLo": 100, "RemainingSizeLo": 10, "Status": "DOWNLOADING", "Parameters": marker(2)},
+	}
+	for i, st := range []string{"UNPACKING", "REPAIRING", "MOVING", "VERIFYING_SOURCES", "PP_FINISHED"} {
+		f.groups = append(f.groups, map[string]any{"NZBID": 10 + i, "NZBName": st, "Category": "movies", "FileSizeLo": 100, "RemainingSizeLo": 30, "Status": st, "Parameters": marker(3 + i)})
+	}
+	s := httptest.NewServer(f)
+	defer s.Close()
+	jobs, err := NewNZBGet(s.URL, "", "", nil).List(context.Background(), "movies")
+	if err != nil || len(jobs) != 7 {
+		t.Fatalf("list %v %d", err, len(jobs))
+	}
+	var total int64
+	for _, j := range jobs {
+		total += j.Speed
+		post := j.Name != "A" && j.Name != "B"
+		if post && (j.Speed != 0 || j.Progress != 1) {
+			t.Fatalf("%s: speed %d progress %v", j.Name, j.Speed, j.Progress)
+		}
+		if !post && j.Speed != 21<<20 {
+			t.Fatalf("%s: speed %d", j.Name, j.Speed)
+		}
+	}
+	if total != 42<<20 {
+		t.Fatalf("total %d, want NZBGet's own 42 MiB/s", total)
+	}
+}
