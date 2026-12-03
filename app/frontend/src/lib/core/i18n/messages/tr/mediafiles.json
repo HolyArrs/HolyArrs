@@ -512,6 +512,7 @@
 	"mediafiles.rename.skippedWhy": "Atlandı: {why}",
 	"mediafiles.rename.alreadyRight": "{n} zaten doğru.",
 	"mediafiles.rename.alreadyNamed": "{n} zaten doğru adlandırılmış.",
+	"mediafiles.rename.nameLanguage": "Adlar İngilizce. Adlandırma ayarlarından {lang} adları seçin",
 	"mediafiles.rename.buttonOne": "1 dosyayı yeniden adlandır",
 	"mediafiles.rename.buttonMany": "{n} dosyayı yeniden adlandır",
 	"mediafiles.rename.everyMatches": "Her ad eşleşiyor.",

@@ -511,6 +511,7 @@
 	"mediafiles.rename.skippedWhy": "Preskočené: {why}",
 	"mediafiles.rename.alreadyRight": "Už správne: {n}.",
 	"mediafiles.rename.alreadyNamed": "Už správne pomenované: {n}.",
+	"mediafiles.rename.nameLanguage": "Názvy sú po anglicky. Zvoľte názvy v jazyku {lang} v nastaveniach pomenovania",
 	"mediafiles.rename.buttonOne": "Premenovať 1 súbor",
 	"mediafiles.rename.buttonMany": "Premenovať súbory: {n}",
 	"mediafiles.rename.everyMatches": "Každý názov sedí.",

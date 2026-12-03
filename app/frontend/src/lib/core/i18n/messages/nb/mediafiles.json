@@ -511,6 +511,7 @@
 	"mediafiles.rename.skippedWhy": "Hoppet over: {why}",
 	"mediafiles.rename.alreadyRight": "{n} er allerede riktig.",
 	"mediafiles.rename.alreadyNamed": "{n} har allerede riktig navn.",
+	"mediafiles.rename.nameLanguage": "Navnene er på engelsk. Velg navn på {lang} under navngivning",
 	"mediafiles.rename.buttonOne": "Gi 1 fil nytt navn",
 	"mediafiles.rename.buttonMany": "Gi {n} filer nytt navn",
 	"mediafiles.rename.everyMatches": "Alle navn stemmer.",

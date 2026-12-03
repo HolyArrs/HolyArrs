@@ -34,7 +34,7 @@
 	"settings.naming.illegal": "ディスクで使えないその他の文字",
 	"settings.naming.illegalHint": "? * などの文字用",
 	"settings.naming.titleLanguage": "名前の言語",
-	"settings.naming.titleLanguageHint": "新しいフォルダーとファイルの映画・番組名。既存のものは名前を変更したときだけ変わります",
+	"settings.naming.titleLanguageHint": "新しいフォルダーとファイルの映画・番組・エピソード名。既存のものは名前を変更したときだけ変わります",
 	"settings.naming.titleLanguageDefault": "英語（既定）",
 	"settings.naming.showNames": "番組の名前",
 	"settings.naming.showFolder": "番組フォルダーのパターン",

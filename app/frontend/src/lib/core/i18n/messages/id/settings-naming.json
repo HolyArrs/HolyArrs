@@ -34,7 +34,7 @@
 	"settings.naming.illegal": "Karakter lain yang tidak bisa dimuat disk",
 	"settings.naming.illegalHint": "Untuk ? * dan sejenisnya",
 	"settings.naming.titleLanguage": "Bahasa nama",
-	"settings.naming.titleLanguageHint": "Nama film dan serial di folder dan file baru; yang sudah ada hanya berubah saat diganti nama",
+	"settings.naming.titleLanguageHint": "Nama film, serial, dan episode di folder dan file baru; yang sudah ada hanya berubah saat diganti nama",
 	"settings.naming.titleLanguageDefault": "Inggris (bawaan)",
 	"settings.naming.showNames": "Nama serial",
 	"settings.naming.showFolder": "Pola folder serial",

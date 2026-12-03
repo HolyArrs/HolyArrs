@@ -512,6 +512,7 @@
 	"mediafiles.rename.skippedWhy": "已跳过：{why}",
 	"mediafiles.rename.alreadyRight": "{n} 个已经正确。",
 	"mediafiles.rename.alreadyNamed": "{n} 个命名已经正确。",
+	"mediafiles.rename.nameLanguage": "名称为英文。可在命名设置中选择{lang}名称",
 	"mediafiles.rename.buttonOne": "重命名 1 个文件",
 	"mediafiles.rename.buttonMany": "重命名 {n} 个文件",
 	"mediafiles.rename.everyMatches": "所有名称都已匹配。",

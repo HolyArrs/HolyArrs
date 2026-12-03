@@ -34,7 +34,7 @@
 	"settings.naming.illegal": "Muud märgid, mida ketas ei suuda hoida",
 	"settings.naming.illegalHint": "Märkidele ? * ja sarnastele",
 	"settings.naming.titleLanguage": "Nime keel",
-	"settings.naming.titleLanguageHint": "Filmide ja sarjade nimed uutes kaustades ja failides; olemasolevad muutuvad ainult ümbernimetamisel",
+	"settings.naming.titleLanguageHint": "Filmide, sarjade ja osade nimed uutes kaustades ja failides; olemasolevad muutuvad ainult ümbernimetamisel",
 	"settings.naming.titleLanguageDefault": "Inglise (vaikimisi)",
 	"settings.naming.showNames": "Sarjade nimed",
 	"settings.naming.showFolder": "Sarja kausta muster",

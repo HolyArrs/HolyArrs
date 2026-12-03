@@ -34,7 +34,7 @@
 	"settings.naming.illegal": "תווים אחרים שדיסק לא יכול להחזיק",
 	"settings.naming.illegalHint": "עבור ? * ודומיהם",
 	"settings.naming.titleLanguage": "שפת השם",
-	"settings.naming.titleLanguageHint": "שמות סרטים וסדרות בתיקיות וקבצים חדשים; קיימים משתנים רק בשינוי שם",
+	"settings.naming.titleLanguageHint": "שמות סרטים, סדרות ופרקים בתיקיות וקבצים חדשים; קיימים משתנים רק בשינוי שם",
 	"settings.naming.titleLanguageDefault": "אנגלית (ברירת מחדל)",
 	"settings.naming.showNames": "שמות סדרות",
 	"settings.naming.showFolder": "תבנית תיקיית סדרה",

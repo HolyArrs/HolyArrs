@@ -512,6 +512,7 @@
 	"mediafiles.rename.skippedWhy": "छोड़ा गया: {why}",
 	"mediafiles.rename.alreadyRight": "{n} पहले से सही।",
 	"mediafiles.rename.alreadyNamed": "{n} के नाम पहले से सही हैं।",
+	"mediafiles.rename.nameLanguage": "नाम अंग्रेज़ी में हैं। नामकरण सेटिंग में {lang} नाम चुनें",
 	"mediafiles.rename.buttonOne": "1 फ़ाइल का नाम बदलें",
 	"mediafiles.rename.buttonMany": "{n} फ़ाइलों के नाम बदलें",
 	"mediafiles.rename.everyMatches": "हर नाम मेल खाता है।",

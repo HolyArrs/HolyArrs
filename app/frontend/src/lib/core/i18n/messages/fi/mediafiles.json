@@ -511,6 +511,7 @@
 	"mediafiles.rename.skippedWhy": "Ohitettu: {why}",
 	"mediafiles.rename.alreadyRight": "{n} jo oikein.",
 	"mediafiles.rename.alreadyNamed": "{n} jo oikein nimetty.",
+	"mediafiles.rename.nameLanguage": "Nimet ovat englanniksi. Valitse nimet kielellä {lang} nimeämisasetuksista",
 	"mediafiles.rename.buttonOne": "Nimeä uudelleen 1 tiedosto",
 	"mediafiles.rename.buttonMany": "Nimeä uudelleen {n} tiedostoa",
 	"mediafiles.rename.everyMatches": "Jokainen nimi täsmää.",

@@ -34,7 +34,7 @@
 	"settings.naming.illegal": "Iba pang karakter na hindi kayang hawakan ng disk",
 	"settings.naming.illegalHint": "Para sa ? * at mga katulad nito",
 	"settings.naming.titleLanguage": "Wika ng pangalan",
-	"settings.naming.titleLanguageHint": "Pangalan ng pelikula at palabas sa mga bagong folder at file; ang dati ay nagbabago lang kapag pinalitan ang pangalan",
+	"settings.naming.titleLanguageHint": "Pangalan ng pelikula, palabas at episode sa mga bagong folder at file; ang dati ay nagbabago lang kapag pinalitan ang pangalan",
 	"settings.naming.titleLanguageDefault": "Ingles (default)",
 	"settings.naming.showNames": "Mga pangalan ng show",
 	"settings.naming.showFolder": "Pattern ng folder ng show",

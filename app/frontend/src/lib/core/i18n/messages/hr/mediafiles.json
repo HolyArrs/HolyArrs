@@ -511,6 +511,7 @@
 	"mediafiles.rename.skippedWhy": "Preskočeno: {why}",
 	"mediafiles.rename.alreadyRight": "Već ispravno: {n}.",
 	"mediafiles.rename.alreadyNamed": "Već ispravno imenovano: {n}.",
+	"mediafiles.rename.nameLanguage": "Nazivi su na engleskom. Odaberite nazive na jeziku {lang} u postavkama imenovanja",
 	"mediafiles.rename.buttonOne": "Preimenuj 1 datoteku",
 	"mediafiles.rename.buttonMany": "Preimenuj datoteke: {n}",
 	"mediafiles.rename.everyMatches": "Svaki naziv se podudara.",

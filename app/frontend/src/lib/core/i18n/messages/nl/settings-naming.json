@@ -34,7 +34,7 @@
 	"settings.naming.illegal": "Andere tekens die een schijf niet kan bevatten",
 	"settings.naming.illegalHint": "Voor ? * en dergelijke",
 	"settings.naming.titleLanguage": "Taal van de naam",
-	"settings.naming.titleLanguageHint": "Film- en serienamen in nieuwe mappen en bestanden; bestaande veranderen alleen bij hernoemen",
+	"settings.naming.titleLanguageHint": "Film-, serie- en afleveringsnamen in nieuwe mappen en bestanden; bestaande veranderen alleen bij hernoemen",
 	"settings.naming.titleLanguageDefault": "Engels (standaard)",
 	"settings.naming.showNames": "Serienamen",
 	"settings.naming.showFolder": "Patroon voor seriemappen",

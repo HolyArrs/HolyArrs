@@ -34,7 +34,7 @@
 	"settings.naming.illegal": "أحرف أخرى لا يقبلها القرص",
 	"settings.naming.illegalHint": "مثل ? * وما شابهها",
 	"settings.naming.titleLanguage": "لغة الاسم",
-	"settings.naming.titleLanguageHint": "أسماء الأفلام والمسلسلات في المجلدات والملفات الجديدة؛ القديمة تتغير فقط عند إعادة التسمية",
+	"settings.naming.titleLanguageHint": "أسماء الأفلام والمسلسلات والحلقات في المجلدات والملفات الجديدة؛ القديمة تتغير فقط عند إعادة التسمية",
 	"settings.naming.titleLanguageDefault": "الإنجليزية (افتراضي)",
 	"settings.naming.showNames": "أسماء المسلسلات",
 	"settings.naming.showFolder": "نمط مجلد المسلسل",

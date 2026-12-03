@@ -34,7 +34,7 @@
 	"settings.naming.illegal": "Kiti simboliai, kurių diskas negali laikyti",
 	"settings.naming.illegalHint": "Pvz., ? * ir panašiems",
 	"settings.naming.titleLanguage": "Pavadinimo kalba",
-	"settings.naming.titleLanguageHint": "Filmų ir serialų pavadinimai naujuose aplankuose ir failuose; esami keičiasi tik pervadinus",
+	"settings.naming.titleLanguageHint": "Filmų, serialų ir serijų pavadinimai naujuose aplankuose ir failuose; esami keičiasi tik pervadinus",
 	"settings.naming.titleLanguageDefault": "Anglų (numatytoji)",
 	"settings.naming.showNames": "Serialų pavadinimai",
 	"settings.naming.showFolder": "Serialo aplanko šablonas",

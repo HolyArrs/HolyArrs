@@ -511,6 +511,7 @@
 	"mediafiles.rename.skippedWhy": "Dilangkau: {why}",
 	"mediafiles.rename.alreadyRight": "{n} sudah betul.",
 	"mediafiles.rename.alreadyNamed": "{n} sudah dinamakan dengan betul.",
+	"mediafiles.rename.nameLanguage": "Nama dalam bahasa Inggeris. Pilih nama {lang} dalam tetapan penamaan",
 	"mediafiles.rename.buttonOne": "Namakan semula 1 fail",
 	"mediafiles.rename.buttonMany": "Namakan semula {n} fail",
 	"mediafiles.rename.everyMatches": "Setiap nama sepadan.",

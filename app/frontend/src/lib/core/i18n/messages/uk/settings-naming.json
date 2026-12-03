@@ -34,7 +34,7 @@
 	"settings.naming.illegal": "Інші символи, які диск не може зберегти",
 	"settings.naming.illegalHint": "Для ? * та подібних",
 	"settings.naming.titleLanguage": "Мова назви",
-	"settings.naming.titleLanguageHint": "Назви фільмів і серіалів у нових теках і файлах; наявні змінюються лише під час перейменування",
+	"settings.naming.titleLanguageHint": "Назви фільмів, серіалів і серій у нових теках і файлах; наявні змінюються лише під час перейменування",
 	"settings.naming.titleLanguageDefault": "Англійська (типово)",
 	"settings.naming.showNames": "Назви серіалів",
 	"settings.naming.showFolder": "Шаблон теки серіалу",

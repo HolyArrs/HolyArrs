@@ -511,6 +511,7 @@
 	"mediafiles.rename.skippedWhy": "Omis: {why}",
 	"mediafiles.rename.alreadyRight": "{n} deja corecte.",
 	"mediafiles.rename.alreadyNamed": "{n} deja denumite corect.",
+	"mediafiles.rename.nameLanguage": "Numele sunt în engleză. Alege nume în {lang} în setările de denumire",
 	"mediafiles.rename.buttonOne": "Redenumește 1 fișier",
 	"mediafiles.rename.buttonMany": "Redenumește {n} fișiere",
 	"mediafiles.rename.everyMatches": "Toate numele se potrivesc.",

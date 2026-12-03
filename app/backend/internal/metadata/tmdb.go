@@ -482,7 +482,7 @@ func (t *TMDB) Movie(ctx context.Context, id string) (Movie, error) {
 			return Movie{}, fmt.Errorf("TMDB: odd answer: %w", err)
 		}
 		if m.Translations != nil {
-			t.keepTexts(ctx, "movie", strconv.FormatInt(n, 10), titleTexts(m.Translations.List))
+			t.keepTexts(ctx, "movie", strconv.FormatInt(n, 10), withOriginal(titleTexts(m.Translations.List), m.OriginalLanguage, m.OriginalTitle))
 		}
 		return m.movieWithCollection(t.images(), true), nil
 	}

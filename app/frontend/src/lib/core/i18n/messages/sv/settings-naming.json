@@ -34,7 +34,7 @@
 	"settings.naming.illegal": "Andra tecken som en disk inte kan hantera",
 	"settings.naming.illegalHint": "För ? * och liknande",
 	"settings.naming.titleLanguage": "Namnspråk",
-	"settings.naming.titleLanguageHint": "Film- och serienamn i nya mappar och filer; befintliga ändras bara vid namnbyte",
+	"settings.naming.titleLanguageHint": "Film-, serie- och avsnittsnamn i nya mappar och filer; befintliga ändras bara vid namnbyte",
 	"settings.naming.titleLanguageDefault": "Engelska (standard)",
 	"settings.naming.showNames": "Serienamn",
 	"settings.naming.showFolder": "Mönster för seriemapp",
