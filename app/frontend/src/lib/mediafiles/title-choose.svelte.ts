@@ -15,7 +15,9 @@ export function createTitleChoose(ctx: { slotPick: number; title: TitleView | nu
 	let choosing = $state(false);
 	let turnReason = $state('');
 	// The Slot a choice goes to: the picked Version, the one the Release matched, or the only one the movie has.
-	const targetSlotId = $derived(ctx.slotPick || target?.slot_id || (ctx.title?.slots.length === 1 ? ctx.title.slots[0].id : 0));
+	// A Release that matched several Versions names none, so the server sends it to one that still wants a copy (#1241).
+	const manyMatched = $derived(!ctx.slotPick && ctx.title?.kind === 'movie' && (target?.slot_ids?.length ?? 0) > 1);
+	const targetSlotId = $derived(ctx.slotPick || (manyMatched ? 0 : target?.slot_id) || (ctx.title?.slots.length === 1 ? ctx.title.slots[0].id : 0));
 	const targetSlot = $derived(ctx.title?.slots.find((s) => s.id === targetSlotId));
 	const warnings = $derived(target ? chooseWarnings(target, targetSlot?.state) : []);
 	const needsForce = $derived(!!target && (target.needs_force || forceReasons.length > 0));
