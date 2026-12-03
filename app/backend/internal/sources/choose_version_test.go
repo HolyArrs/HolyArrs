@@ -126,3 +126,54 @@ func TestChooseByHand_GoesToTheVersionItFits(t *testing.T) {
 		t.Fatalf("the 1080p Version has no file: %+v %v", s2, err)
 	}
 }
+
+// TestChooseByHand_PrefersTheVersionStillWanting checks that a 2160p Remux that fits both the satisfied 4K Version and the empty Remux Version goes to the empty one.
+func TestChooseByHand_PrefersTheVersionStillWanting(t *testing.T) {
+	f := seed(t, "http://127.0.0.1:1/api")
+	ctx := context.Background()
+	const name = "Dune.Part.Two.2024.2160p.UHD.BluRay.REMUX.HDR.HEVC-HOLYARRS"
+	var remuxSlot, relID int64
+	if err := f.s.Write(ctx, func(tx *sql.Tx) error {
+		var main mediafiles.Version
+		if err := tx.QueryRow("SELECT v.id, v.title_id, v.library_folder_id, v.folder_name FROM versions v JOIN slots s ON s.version_id = v.id WHERE s.id = ?", f.slotID).
+			Scan(&main.ID, &main.TitleID, &main.LibraryFolderID, &main.FolderName); err != nil {
+			return err
+		}
+		var fourK int64
+		if err := tx.QueryRow("SELECT id FROM pick_rules WHERE name = ?", mediafiles.FourKName).Scan(&fourK); err != nil {
+			return err
+		}
+		if _, err := tx.Exec("UPDATE versions SET label = '4K', pick_rules_id = ? WHERE id = ?", fourK, main.ID); err != nil {
+			return err
+		}
+		if _, err := tx.Exec("UPDATE slots SET state = 'in_library' WHERE id = ?", f.slotID); err != nil {
+			return err
+		}
+		v := &mediafiles.Version{TitleID: main.TitleID, Label: "Remux", PickRulesID: fourK, LibraryFolderID: main.LibraryFolderID,
+			FolderName: main.FolderName + " [Remux]", KeepUpToDate: true, AudioLanguages: []string{}}
+		if _, err := database.Insert(tx, "versions", v, domain.System); err != nil {
+			return err
+		}
+		var itemID int64
+		if err := tx.QueryRow("SELECT item_id FROM slots WHERE id = ?", f.slotID).Scan(&itemID); err != nil {
+			return err
+		}
+		var err error
+		if remuxSlot, err = database.Insert(tx, "slots", &mediafiles.Slot{ItemID: itemID, VersionID: v.ID, State: mediafiles.SlotWanted}, domain.System); err != nil {
+			return err
+		}
+		r := &domain.Release{SourceID: f.srcID, Name: name, LinkRef: "http://x/2.torrent", Protocol: "torrent", Flags: []string{}, Parsed: map[string]any{},
+			MatchedSlotIDs: []int64{f.slotID, remuxSlot}, FoundBy: "hand_search", State: "judged", Verdict: map[string]any{"outcome": "passed", "passed": true}}
+		relID, err = database.Insert(tx, "releases", r, domain.System)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	ch, err := (&Searcher{Store: f.s}).Choose(ctx, relID, 0, true, domain.System)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if ch.SlotID != remuxSlot {
+		t.Fatalf("the Remux went to Slot %d, want the empty Remux Version's Slot %d", ch.SlotID, remuxSlot)
+	}
+}
