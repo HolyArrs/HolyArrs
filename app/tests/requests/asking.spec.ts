@@ -15,9 +15,15 @@ let kim: Page;
 const kimPw = `e2e-${Math.random().toString(36).slice(2)}-kim`;
 const kimDiscord = '123456789012345678';
 
+// Each post as one line: the mentions (content), then the embed's title in
+// bold and its text, as Discord shows them.
 async function posts(): Promise<string[]> {
 	const r = await fetch(`http://127.0.0.1:${discordPort}/posts`);
-	return ((await r.json()) as { content: string }[]).map((p) => p.content);
+	type Post = { content?: string; embeds?: { title?: string; description?: string }[] };
+	return ((await r.json()) as Post[]).map((p) => {
+		const e = p.embeds?.[0];
+		return [p.content, e?.title ? `**${e.title}**` : '', e?.description].filter(Boolean).join(' ');
+	});
 }
 
 test.beforeAll(async ({ browser }) => {
