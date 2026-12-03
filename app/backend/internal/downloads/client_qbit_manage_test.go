@@ -158,15 +158,16 @@ func TestQbitAddFetchesLinksItself(t *testing.T) {
 		}
 	}))
 	t.Cleanup(src.Close)
+	own := map[string]bool{strings.TrimPrefix(src.URL, "http://"): true}
 	f := &manageFake{answers: map[string]string{"torrents/info": `[]`, "torrents/add": "Ok."}}
 	q := NewQbittorrent(f.start(t), nil)
 	ctx := context.Background()
-	out, err := q.AddTorrents(ctx, AddBatch{Links: []string{src.URL + "/a.torrent?key=secret"}, AllowLocal: true})
+	out, err := q.AddTorrents(ctx, AddBatch{Links: []string{src.URL + "/a.torrent?key=secret"}, AllowLocal: true, LocalHosts: own})
 	if err != nil || out.Added != 1 || !strings.Contains(f.last("torrents/add"), "file=a.torrent:d") || strings.Contains(f.last("torrents/add"), "urls=") {
 		t.Fatalf("fetched %+v %v %q", out, err, f.last("torrents/add"))
 	}
 	for _, bad := range []string{"/big.torrent", "/away", "/text"} {
-		out, err = q.AddTorrents(ctx, AddBatch{Links: []string{src.URL + bad}, AllowLocal: true})
+		out, err = q.AddTorrents(ctx, AddBatch{Links: []string{src.URL + bad}, AllowLocal: true, LocalHosts: own})
 		if err != nil || out.Failed != 1 || len(out.Bad) != 1 || strings.Contains(out.Bad[0], "key=") {
 			t.Fatalf("%s: %+v %v", bad, out, err)
 		}

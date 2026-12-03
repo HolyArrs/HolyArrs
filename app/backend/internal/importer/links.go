@@ -36,6 +36,13 @@ func LinkedFile(p string) (os.FileInfo, bool) {
 	if err != nil || !fi.Mode().IsRegular() {
 		return nil, false
 	}
+	// A link into the data folder (database, keys) or straight into a
+	// filesystem root is never a media file, nor is one whose target is
+	// another kind of file than its name says (a .mkv link to a database).
+	if real, err := filepath.EvalSymlinks(p); err != nil || UnsafeFolder(filepath.Dir(real), dataDir()) ||
+		!strings.EqualFold(filepath.Ext(real), filepath.Ext(p)) {
+		return nil, false
+	}
 	return fi, true
 }
 
@@ -47,6 +54,17 @@ func hasDotDot(p string) bool {
 		}
 	}
 	return false
+}
+
+var linkDataDir atomic.Value
+
+// SetDataDir tells the importer where HolyArrs keeps its own data, so a link
+// into it is not taken for a media file.
+func SetDataDir(dir string) { linkDataDir.Store(dir) }
+
+func dataDir() string {
+	d, _ := linkDataDir.Load().(string)
+	return d
 }
 
 // DeadLink says whether p is a symlink whose target is not there, while

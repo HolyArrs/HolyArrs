@@ -330,6 +330,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	// "downloads" loop; the Manager and the Downloads view read its snapshots.
 	dls := &downloads.Sync{Store: &downloads.Store{}, DB: s, Manager: dm, Lines: downloads.TorrentLines}
 	dm.Sync = dls
+	importer.SetDataDir(s.Dir())
 	im := &importer.Importer{Store: s, Live: hub, SavePath: c.SavePath}
 	// Links placed by a path pair stay Library files after a restart.
 	if drs, err := database.Select[domain.Downloader](ctx, s.Read(), "downloaders", "1 = 1"); err == nil {
