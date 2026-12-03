@@ -204,3 +204,66 @@ func TestBranchRemovedAlbumsNumberUpgrade(t *testing.T) {
 		t.Fatalf("parts.user_removed: %q %v", parts, err)
 	}
 }
+
+// A database the branch gave pilot and the album choice columns (as at
+// upstream 177) takes upstream's 0179 and 0180 without a duplicate column,
+// keeps every removed and included album, and leaves no hand-over table.
+func TestBranchAlbumChoicesHandOverToUpstream(t *testing.T) {
+	dir := t.TempDir()
+	s, err := Open(dir, Options{MainMigrations: mainUpTo(t, 177, nil)})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := s.Write(context.Background(), func(tx *sql.Tx) error {
+		if _, err := tx.Exec(`INSERT INTO titles (id, created_at, created_by, updated_at, updated_by, kind, name, sort_name, metadata_source, why_added, season_choice) VALUES (1, 't', '{}', 't', '{}', 'show', 'Show', 'show', 'tmdb', 'by_hand', 'pilot'), (2, 't', '{}', 't', '{}', 'artist', 'Band', 'band', 'musicbrainz', 'by_hand', NULL)`); err != nil {
+			return err
+		}
+		for id, choice := range map[int]string{1: "user_removed = 1", 2: "user_included = 1", 3: "user_removed = 0"} {
+			if _, err := tx.Exec(fmt.Sprintf(`INSERT INTO parts (id, created_at, created_by, updated_at, updated_by, title_id, kind, name) VALUES (%d, 't', '{}', 't', '{}', 2, 'album', 'Album %d')`, id, id)); err != nil {
+				return err
+			}
+			if _, err := tx.Exec("UPDATE parts SET "+choice+" WHERE id = ?", id); err != nil {
+				return err
+			}
+		}
+		return nil
+	}); err != nil {
+		t.Fatal(err)
+	}
+	s.Close()
+	s, err = Open(dir, Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer s.Close()
+	var top, held int
+	var parts, pilot string
+	if err := s.Read().QueryRow("SELECT max(version) FROM schema_migrations").Scan(&top); err != nil || top < 180 {
+		t.Fatalf("schema at %d: %v", top, err)
+	}
+	if err := s.Read().QueryRow("SELECT sql FROM sqlite_master WHERE name='parts'").Scan(&parts); err != nil || strings.Count(parts, "user_removed") != 1 || strings.Count(parts, "user_included") != 1 {
+		t.Fatalf("parts: %q %v", parts, err)
+	}
+	if err := s.Read().QueryRow("SELECT count(*) FROM sqlite_master WHERE name='branch_album_choices'").Scan(&held); err != nil || held != 0 {
+		t.Fatalf("hand-over table left: %d %v", held, err)
+	}
+	if err := s.Read().QueryRow("SELECT season_choice FROM titles WHERE id = 1").Scan(&pilot); err != nil || pilot != "pilot" {
+		t.Fatalf("pilot choice: %q %v", pilot, err)
+	}
+	got := map[int][2]int{}
+	rows, err := s.Read().Query("SELECT id, user_removed, user_included FROM parts ORDER BY id")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var id, r, i int
+		if err := rows.Scan(&id, &r, &i); err != nil {
+			t.Fatal(err)
+		}
+		got[id] = [2]int{r, i}
+	}
+	if want := map[int][2]int{1: {1, 0}, 2: {0, 1}, 3: {0, 0}}; fmt.Sprint(got) != fmt.Sprint(want) {
+		t.Fatalf("album choices %v, want %v", got, want)
+	}
+}

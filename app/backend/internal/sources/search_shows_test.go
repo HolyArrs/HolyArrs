@@ -888,4 +888,15 @@ func TestPilotOnlyRejectsPacksAndMultipleEpisodes(t *testing.T) {
 	if st := f.state(t, "S01E02"); st == mediafiles.SlotChosen {
 		t.Fatal("second episode chosen")
 	}
+
+	if err := f.s.Write(context.Background(), func(tx *sql.Tx) error {
+		_, err := tx.Exec("UPDATE items SET keep_up_to_date = 1 WHERE title_id = ? AND id = ?", f.titleID, f.items["S01E02"])
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	runKind(t, f.fixture, &Searcher{Store: f.s}, jobs.KindFeedCheck, nil, nil)
+	if r := relByName(t, f.fixture, "Copper.Valley.S01E01E02.1080p.WEB-DL.H.264-QUILL"); hasCode(r, "match.pilot_only") {
+		t.Errorf("double episode still refused after S01E02 was turned on: %v", reasonCodes(r))
+	}
 }

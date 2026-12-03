@@ -573,8 +573,10 @@ func searchValues(q Query, caps Caps, withIDs bool) (url.Values, bool, error) {
 	switch {
 	case q.Music && caps.MusicSearch:
 		v.Set("t", "music")
-		if q.Year > 0 && caps.Supports("music", "year") {
+		// Like an id: a reissue tagged another year misses it, so the retry by words drops it.
+		if withIDs && q.Year > 0 && caps.Supports("music", "year") {
 			v.Set("year", strconv.Itoa(q.Year))
+			ids = true
 		}
 		named := false
 		if caps.Supports("music", "artist") {

@@ -506,6 +506,7 @@ var RoutePerms = map[string]webserver.Perm{
 	"POST /api/v1/downloads/{id}/remove":                         webserver.PermManageLibrary,
 	"POST /api/v1/downloads/{id}/import":                         webserver.PermManageLibrary,
 	"POST /api/v1/downloads/clear-now":                           webserver.PermManageLibrary,
+	"POST /api/v1/downloads/{id}/cancel-removal":                 webserver.PermManageLibrary,
 	"POST /api/v1/downloads/{id}/pause":                          webserver.PermManageLibrary,
 	"POST /api/v1/downloads/{id}/resume":                         webserver.PermManageLibrary,
 	"POST /api/v1/downloads/{id}/top":                            webserver.PermManageLibrary,

@@ -370,6 +370,7 @@ var routeOwners = map[string]Owner{
 	"POST /api/v1/downloads/{id}/remove":                         Core,
 	"POST /api/v1/downloads/{id}/import":                         Core,
 	"POST /api/v1/downloads/clear-now":                           Core,
+	"POST /api/v1/downloads/{id}/cancel-removal":                 Core,
 	"POST /api/v1/downloads/{id}/pause":                          Core,
 	"POST /api/v1/downloads/{id}/resume":                         Core,
 	"POST /api/v1/downloads/{id}/top":                            Core,

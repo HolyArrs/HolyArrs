@@ -24,6 +24,12 @@ var branchSaveCategoriesSQL string
 //go:embed branch_restore_categories.sql
 var branchRestoreCategoriesSQL string
 
+//go:embed branch_hand_over_albums.sql
+var branchHandOverAlbumsSQL string
+
+//go:embed branch_restore_albums.sql
+var branchRestoreAlbumsSQL string
+
 func branchUpgrade(db *sql.DB, ms []migration, cur, know int) (prefix, suffix []migration, pendingFrom int, err error) {
 	pendingFrom = cur
 	hasUpstream := false
@@ -108,18 +114,55 @@ func branchUpgrade(db *sql.DB, ms []migration, cur, know int) (prefix, suffix []
 	if err != nil {
 		return
 	}
-	repair = ""
-	if !strings.Contains(titles, "'pilot'") {
-		repair = branchPilotSQL
+	// Upstream now brings these as numbered migrations: pilot (0179) and the
+	// album choices (0180). A database the branch already gave them hands
+	// them over (see handOverAlbumChoices); the branch adds them itself only
+	// for an upstream that lacks them.
+	pilotMig, choicesMig := migrationNamed(ms, "0179_show_pilot.sql"), migrationNamed(ms, "0180_album_user_choices.sql")
+	hasRemoved, hasIncluded := strings.Contains(parts, "user_removed"), strings.Contains(parts, "user_included")
+	var held int
+	err = db.QueryRow("SELECT count(*) FROM sqlite_master WHERE type='table' AND name='branch_album_choices'").Scan(&held)
+	if err != nil {
+		return
 	}
-	if !strings.Contains(parts, "user_removed") {
+	repair = ""
+	if choicesMig != nil && choicesMig.version > pendingFrom && (hasRemoved || hasIncluded) && held == 0 {
+		// A branch database with one column gets the other first, so both are handed over.
+		handOver := branchHandOverAlbumsSQL
+		if !hasRemoved {
+			handOver = branchRemovedAlbumsSQL + "\n" + handOver
+		}
+		if !hasIncluded {
+			handOver = branchUserIncludedSQL + "\n" + handOver
+		}
+		prefix = append(prefix, migration{version: know, name: "branch album choices hand-over", sql: handOver, unrecorded: true})
+		held = 1
+	}
+	if held == 1 {
+		// Put the person's choices back once upstream's migration made the columns (also after a cut-off update).
+		repair += branchRestoreAlbumsSQL
+	}
+	if pilotMig == nil && !strings.Contains(titles, "'pilot'") {
+		repair += "\n" + branchPilotSQL
+	}
+	if choicesMig == nil && !hasRemoved {
 		repair += "\n" + branchRemovedAlbumsSQL
 	}
-	if !strings.Contains(parts, "user_included") {
+	if choicesMig == nil && !hasIncluded {
 		repair += "\n" + branchUserIncludedSQL
 	}
 	if repair != "" {
 		suffix = []migration{{version: know, name: "branch schema compatibility", sql: repair, unrecorded: true}}
 	}
 	return
+}
+
+// migrationNamed is the migration with that file name, nil when there is none.
+func migrationNamed(ms []migration, name string) *migration {
+	for i := range ms {
+		if ms[i].name == name {
+			return &ms[i]
+		}
+	}
+	return nil
 }

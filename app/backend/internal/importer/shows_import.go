@@ -7,7 +7,6 @@ import (
 	"log"
 	"os"
 	"path/filepath"
-	"slices"
 	"strconv"
 	"strings"
 	"sync"
@@ -527,15 +526,8 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			ss.reason = episodeNotPlacedWhy(root, plan[ss.step], imp.Result[ss.step])
 		case matched:
 			ss.outcome, ss.reason = "missing", "the download did not hold "+refLabel(ss.it)
-			// A copy set aside for a bigger one only gives its reason when no
-			// other file was meant for this Slot: the bigger copy's reason (a
-			// file not there yet, which is tried again) is the real one.
-			aside := true
-			for i, st := range plan {
-				if slices.Contains(st.TargetSlotIDs, ss.sl.ID) && (aside || !setAside(st.Why)) {
-					ss.outcome, ss.reason = "stuck", episodeRefusedWhy(root, refLabel(ss.it), plan[i].Why)
-					aside = setAside(st.Why)
-				}
+			if why, ok := slotRefusedWhy(root, refLabel(ss.it), plan, ss.sl.ID); ok {
+				ss.outcome, ss.reason = "stuck", why
 			}
 		default:
 			ss.outcome, ss.reason = "stuck", waitForFiles(d, im.nothingMatchedIn(dr, files, music, root, rootOK, plan, len(cands) == 0), time.Now())

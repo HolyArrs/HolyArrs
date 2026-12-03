@@ -290,7 +290,7 @@
         "type": "object"
       },
       "AdoptCandidate": {
-        "description": "One folder in the Library folder. status: matched (score 0.9 or more, no close runner-up), unsure, unmatched, not_looked_up (the metadata server did not answer for it), no_video, in_library, never_add.",
+        "description": "One folder in the Library folder. status: matched (score 0.9 or more, no close runner-up), unsure, unmatched, not_looked_up (the metadata server did not answer for it), no_video, in_library, version (in the Library from another Library folder; adopting adds this folder as another Version), never_add.",
         "properties": {
           "albums": {
             "description": "An artist folder: each album folder, the album and Pressing it fits, and the track each file holds.",
@@ -396,7 +396,7 @@
             "type": "integer"
           },
           "status": {
-            "description": "matched, unsure, unmatched, not_looked_up (the metadata server did not answer for it), no_video (no video or audio file), in_library or never_add.",
+            "description": "matched, unsure, unmatched, not_looked_up (the metadata server did not answer for it), no_video (no video or audio file), in_library, version or never_add.",
             "type": "string"
           },
           "title_id": {
@@ -410,6 +410,10 @@
           "unknown": {
             "description": "A show folder: files that give no episode.",
             "type": "integer"
+          },
+          "version": {
+            "description": "status version: the label the folder's Version gets (4K on 4K Pick rules, else the Library folder's label).",
+            "type": "string"
           },
           "videos": {
             "items": {
@@ -16514,6 +16518,56 @@
         "x-holyarrs-scope": "read"
       }
     },
+    "/api/v1/downloads/{id}/cancel-removal": {
+      "post": {
+        "description": "Drops a removal from the Downloader that is still waiting, such as one the Downloader refused: HolyArrs stops asking, and the job stays in the Downloader, where it shows as the Downloader's own again.",
+        "operationId": "cancelDownloadRemoval",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "cancelled": {
+                      "type": "boolean"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Cancelled."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No removal from the Downloader is waiting for this download."
+          }
+        },
+        "summary": "Cancel a waiting removal",
+        "tags": [
+          "Downloaders"
+        ],
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "write"
+      }
+    },
     "/api/v1/downloads/{id}/detail": {
       "get": {
         "description": "What HolyArrs knows about the download, its own log lines, and the torrent client's detail while the download is active.",
@@ -16949,7 +17003,7 @@
     },
     "/api/v1/downloads/{id}/remove": {
       "post": {
-        "description": "Takes a Download away by hand, an active one or a finished (seeding) one on a Downloader HolyArrs may change: removed from the Downloader (with its files when delete_files), the Release turned down when turn_down, and the movie searched again when turn_down and search_again; otherwise it goes back to wanted. Missing choices come from Settings > Downloaders.",
+        "description": "Takes a Download away by hand, an active one or a finished (seeding) one on a Downloader HolyArrs may change: removed from the Downloader (with its files when delete_files), the Release turned down when turn_down, and the movie searched again when turn_down and search_again; otherwise it goes back to wanted. Missing choices come from Settings > Downloaders. On a Download already removed whose removal from the Downloader still waits (one the Downloader refused, say), it asks the Downloader again at once with delete_files as now given; client_note says if it failed again.",
         "operationId": "removeDownload",
         "parameters": [
           {
@@ -20037,7 +20091,7 @@
         "summary": "Leaving soon",
         "x-holyarrs-part": "media",
         "x-holyarrs-permission": "signed_in",
-        "x-holyarrs-scope": "admin"
+        "x-holyarrs-scope": "read"
       }
     },
     "/api/v1/library/search": {
@@ -21365,7 +21419,7 @@
     },
     "/api/v1/metadata/health": {
       "get": {
-        "description": "A cheap check of the HolyArrs metadata server, cached about a minute. While it is down, searches and new artwork wait; message is the notice to show.",
+        "description": "A cheap check of the HolyArrs metadata server, cached about a minute. While it is down, searches and new artwork wait; message is the notice to show. tmdb_own_key is true while it is down when movie and show lookups go on with your own TMDB key.",
         "operationId": "getMetadataHealth",
         "responses": {
           "200": {
@@ -21375,6 +21429,9 @@
                   "properties": {
                     "message": {
                       "type": "string"
+                    },
+                    "tmdb_own_key": {
+                      "type": "boolean"
                     },
                     "up": {
                       "type": "boolean"
@@ -34434,7 +34491,7 @@
         "summary": "A title's Keep mark",
         "x-holyarrs-part": "title",
         "x-holyarrs-permission": "signed_in",
-        "x-holyarrs-scope": "admin"
+        "x-holyarrs-scope": "read"
       },
       "put": {
         "description": "{\"keep\": true} keeps every clean-up rule away from the title and takes it off Leaving soon; false lets rules pick it again. Needs the owner or an admin.",
