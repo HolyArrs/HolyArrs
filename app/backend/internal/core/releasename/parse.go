@@ -647,9 +647,10 @@ func readTags(r *Result, tags []string, flags map[string]bool, h Hints) {
 	}
 	isSub := func(t string) bool {
 		t = strings.ToLower(t)
-		return t == "sub" || t == "subs" || t == "subtitle" || t == "subtitles"
+		return t == "sub" || t == "subs" || t == "subbed" || t == "subtitle" || t == "subtitles" || t == "subtitled"
 	}
 	var langToks []string // original case: upper-case-only codes need it
+	var subLangs []string // languages the name gives as subtitles
 	for i, t := range words {
 		if isSub(t) {
 			if i > 0 && words[i-1] == "|" {
@@ -658,6 +659,12 @@ func readTags(r *Result, tags []string, flags map[string]bool, h Hints) {
 			// "ENG.SUBS", "Kor.Eng.Sub": the languages right before are
 			// subtitles. Reading goes on after the sub word, like Sonarr.
 			for len(langToks) > 0 && isLangWord(langToks[len(langToks)-1]) {
+				lt := strings.ToLower(langToks[len(langToks)-1])
+				if c, ok := langWords[lt]; ok {
+					subLangs = append(subLangs, c)
+				} else if c, ok := moreLangWords[lt]; ok {
+					subLangs = append(subLangs, c)
+				}
 				langToks = langToks[:len(langToks)-1]
 			}
 			langToks = append(langToks, t) // keeps "Thai Sub 1080p" a note too
@@ -700,6 +707,13 @@ func readTags(r *Result, tags []string, flags map[string]bool, h Hints) {
 			addLang(code)
 		}
 	}
+	// OmU / OmdU / OmeU (original with subtitles): the audio is the original
+	// language, so German there is the subtitle, not the audio.
+	if has("omu", "omdu", "omeu") {
+		flags["original"] = true
+		r.Languages = slices.DeleteFunc(r.Languages, func(c string) bool { return c == "de" })
+		subLangs = append(subLangs, "de")
+	}
 	// ORIG / ORIGINAL: the original language is in the Release too.
 	if has("orig", "original") {
 		flags["original"] = true
@@ -734,6 +748,9 @@ func readTags(r *Result, tags []string, flags map[string]bool, h Hints) {
 	// release there has (before the original-language fallback).
 	if len(r.Languages) == 0 {
 		for _, code := range h.NoLanguage {
+			if slices.Contains(subLangs, code) {
+				continue // "German.Subbed" on a German Source is not German audio
+			}
 			addLang(code)
 		}
 	}
