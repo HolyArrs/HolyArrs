@@ -244,39 +244,39 @@ func (e *Engine) startInput() (StartInput, error) {
 	return StartInput{PublicKey: key, List: list, Blocklist: block, TestList: test}, nil
 }
 
-// cacheFetchWait is how long start-up waits for a fresh list when the
-// cached ones fail their check (a key change, a missing or damaged file).
-const cacheFetchWait = 10 * time.Second
-
-// reasonListsUnreachable is the plain reason shown when the cached lists are
-// bad and the fresh ones could not be fetched yet.
+// reasonListsUnreachable is the plain reason shown while the cached lists
+// fail their check (an older signing key, a missing or damaged file) and the
+// fresh ones have not been fetched yet.
 const reasonListsUnreachable = "Couldn't check the plugin list. Plugins start again once plugins.holyarrs.com can be reached."
 
-// refreshBadCache fetches the lists once when the cached ones fail their
-// check, so a start after an update or a key change sees good lists. If the
-// fetch fails too, the plugins that would start stay off with a plain reason
-// and the normal check starts them later.
-func (e *Engine) refreshBadCache() bool {
+// cacheOK says whether the cached lists pass their check. When they do not,
+// the enabled plugins wait with the plain reason instead of failing on the
+// old lists, and the first check in Run (seconds later, in the background)
+// starts them; start-up itself never waits on the network.
+func (e *Engine) cacheOK() bool {
 	e.mu.Lock()
-	_, err := e.startInput()
+	in, err := e.startInput()
 	e.mu.Unlock()
+	if err == nil {
+		// startInput lets a bad plugin list through for CheckStart to refuse;
+		// here it counts as a bad cache too.
+		var st *State
+		if st, err = e.store.Load(); err == nil {
+			_, _, err = e.verify(in.List, KindPlugins, st.ListCounter)
+		}
+	}
 	if err == nil {
 		return true
 	}
-	ctx, cancel := context.WithTimeout(context.Background(), cacheFetchWait)
-	defer cancel()
-	if cerr := e.CheckBlocklist(ctx); cerr != nil {
-		log.Printf("plugins: lists not refreshed at start: %v", cerr)
-		e.parkForLists()
-		return false
-	}
-	return true
+	log.Printf("plugins: cached lists not usable, waiting for a fresh check: %v", err)
+	e.parkForLists()
+	return false
 }
 
 // listsReason says whether a plugin was turned off only because the lists
 // could not be read or checked (never one the owner stopped).
 func listsReason(r string) bool {
-	return r == reasonListsUnreachable || strings.HasPrefix(r, "cached blocklist:") || strings.HasPrefix(r, "cached plugin lists:")
+	return r == reasonListsUnreachable || strings.HasPrefix(r, "cached blocklist:") || strings.HasPrefix(r, "cached plugin lists:") || strings.HasPrefix(r, "plugin list:")
 }
 
 // parkForLists turns off the enabled plugins with the plain reason; they

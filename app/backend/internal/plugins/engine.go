@@ -761,7 +761,7 @@ func (e *Engine) StartEnabled() {
 		log.Printf("plugins: %v", err)
 		return
 	}
-	cacheOK := e.refreshBadCache()
+	cacheOK := e.cacheOK()
 	st, err := e.store.Load()
 	if err != nil {
 		log.Printf("plugins: %v", err)
