@@ -584,6 +584,7 @@
 	"mediafiles.watched.part": "{seen} de {of} assistidos",
 	"mediafiles.watched.partly": "Assistido em parte",
 	"mediafiles.adopt.not_looked_up": "Não buscado",
+	"mediafiles.adopt.version": "Outra Versão",
 	"mediafiles.releaseSheet.showPickPart": "Para buscar, use {choose} em uma temporada ou episódio.",
 	"mediafiles.held.one": "1 cópia anterior está em Apagados recentemente",
 	"mediafiles.held.many": "{n} cópias anteriores estão em Apagados recentemente",

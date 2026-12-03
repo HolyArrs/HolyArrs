@@ -584,6 +584,7 @@
 	"mediafiles.watched.part": "Katsottu {seen} / {of}",
 	"mediafiles.watched.partly": "Osittain katsottu",
 	"mediafiles.adopt.not_looked_up": "Ei haettu",
+	"mediafiles.adopt.version": "Toinen versio",
 	"mediafiles.releaseSheet.showPickPart": "Hae käyttämällä toimintoa {choose} kaudella tai jaksolla.",
 	"mediafiles.held.one": "1 aiempi kopio on kohteessa Äskettäin poistetut",
 	"mediafiles.held.many": "{n} aiempaa kopiota on kohteessa Äskettäin poistetut",

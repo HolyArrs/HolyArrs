@@ -584,6 +584,7 @@
 	"mediafiles.watched.part": "נצפו {seen} מתוך {of}",
 	"mediafiles.watched.partly": "נצפה חלקית",
 	"mediafiles.adopt.not_looked_up": "לא נבדק",
+	"mediafiles.adopt.version": "גרסה נוספת",
 	"mediafiles.releaseSheet.showPickPart": "כדי לחפש, השתמש ב-{choose} בעונה או בפרק.",
 	"mediafiles.held.one": "עותק קודם אחד נמצא בנמחקו לאחרונה",
 	"mediafiles.held.many": "{n} עותקים קודמים נמצאים בנמחקו לאחרונה",

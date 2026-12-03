@@ -584,6 +584,7 @@
 	"mediafiles.watched.part": "Set {seen} af {of}",
 	"mediafiles.watched.partly": "Delvist set",
 	"mediafiles.adopt.not_looked_up": "Ikke slået op",
+	"mediafiles.adopt.version": "Endnu en Version",
 	"mediafiles.releaseSheet.showPickPart": "For at søge skal du bruge {choose} på en sæson eller et afsnit.",
 	"mediafiles.held.one": "1 tidligere kopi er i Slettet for nylig",
 	"mediafiles.held.many": "{n} tidligere kopier er i Slettet for nylig",

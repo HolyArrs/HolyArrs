@@ -584,6 +584,7 @@
 	"mediafiles.watched.part": "Noskatīts {seen} no {of}",
 	"mediafiles.watched.partly": "Daļēji noskatīts",
 	"mediafiles.adopt.not_looked_up": "Nav meklēts",
+	"mediafiles.adopt.version": "Vēl viena Versija",
 	"mediafiles.releaseSheet.showPickPart": "Lai meklētu, izmantojiet {choose} pie sezonas vai sērijas.",
 	"mediafiles.held.one": "1 iepriekšēja kopija ir sadaļā Nesen dzēstie",
 	"mediafiles.held.many": "{n} iepriekšējas kopijas ir sadaļā Nesen dzēstie",

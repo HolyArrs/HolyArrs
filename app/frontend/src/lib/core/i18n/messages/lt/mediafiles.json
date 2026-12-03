@@ -584,6 +584,7 @@
 	"mediafiles.watched.part": "Žiūrėta {seen} iš {of}",
 	"mediafiles.watched.partly": "Iš dalies žiūrėta",
 	"mediafiles.adopt.not_looked_up": "Neieškota",
+	"mediafiles.adopt.version": "Kita Versija",
 	"mediafiles.releaseSheet.showPickPart": "Norėdami ieškoti, naudokite {choose} prie sezono ar epizodo.",
 	"mediafiles.held.one": "1 ankstesnė kopija yra skiltyje Neseniai ištrinta",
 	"mediafiles.held.many": "{n} ankstesnės kopijos yra skiltyje Neseniai ištrinta",
