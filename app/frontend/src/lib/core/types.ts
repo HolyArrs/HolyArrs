@@ -225,12 +225,16 @@ export interface Movie {
 	runtime?: number;
 	ids: Record<string, string>;
 	poster?: string;
+	backdrop?: string;
+	logo?: string;
 	cinema_date?: string;
 	digital_date?: string;
 	physical_date?: string;
 }
 
 export interface LookupMovie extends Movie, ServerOwned {
+	/** Picked wide card art and logo, as Explore's cards have. */
+	card?: { card_art?: string; card_logo?: string; art_has_title?: boolean };
 	title_id?: number;
 	never_add: boolean;
 	ask?: AskBrief;
@@ -749,6 +753,8 @@ export interface SearchView {
 }
 
 export interface LookupShow extends ServerOwned {
+	/** Picked wide card art and logo, as Explore's cards have. */
+	card?: { card_art?: string; card_logo?: string; art_has_title?: boolean };
 	source: string;
 	name: string;
 	year?: number;
@@ -758,6 +764,7 @@ export interface LookupShow extends ServerOwned {
 	runtime?: number;
 	ids: Record<string, string>;
 	poster?: string;
+	backdrop?: string;
 	seasons?: { number: number; name?: string }[];
 	title_id?: number;
 	never_add?: boolean;

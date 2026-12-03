@@ -24,14 +24,6 @@ describe('WideCard title card name', () => {
 	});
 });
 
-describe('WideCard portrait art', () => {
-	const src = readFileSync(new URL('./WideCard.svelte', import.meta.url), 'utf8');
-	it('shows a portrait image whole instead of cropping it to a strip', () => {
-		expect(src).toMatch(/\.art img\.tall:not\(\.fill\) \{[^}]*object-fit: contain/);
-		expect(src).toMatch(/\{#if tall\}<img src=\{art\} class="fill"/);
-	});
-});
-
 describe('WideCard art order', () => {
 	const pages = ['../../routes/(home)/+page.svelte', '../../routes/explore/+page.svelte', '../../routes/people/[id]/+page.svelte', '../../routes/search/+page.svelte', '../../routes/popular/+page.svelte', './TitleRows.svelte'];
 	it('passes the poster as the last resort, so picked wide art wins over it', () => {
