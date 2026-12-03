@@ -38,6 +38,8 @@
 	"mediafiles.dialogs.search": "Tìm",
 	"mediafiles.dialogs.missingOne": "Tìm {n} tựa còn thiếu?",
 	"mediafiles.dialogs.missingMany": "Tìm {n} tựa còn thiếu?",
+	"mediafiles.dialogs.betterOne": "Tìm bản sao tốt hơn cho {n} tựa?",
+	"mediafiles.dialogs.betterMany": "Tìm bản sao tốt hơn cho {n} tựa?",
 	"mediafiles.dialogs.missingNote": "Chỉ các tựa được giữ, mỗi lần một ít. Tiến độ ở Trang chủ.",
 	"mediafiles.dialogs.saveFilter": "Lưu bộ lọc này",
 	"mediafiles.dialogs.name": "Tên",

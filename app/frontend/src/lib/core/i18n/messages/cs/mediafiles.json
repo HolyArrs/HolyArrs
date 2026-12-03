@@ -38,6 +38,8 @@
 	"mediafiles.dialogs.search": "Hledat",
 	"mediafiles.dialogs.missingOne": "Hledat {n} chybějící titul?",
 	"mediafiles.dialogs.missingMany": "Hledat chybějící tituly: {n}?",
+	"mediafiles.dialogs.betterOne": "Hledat lepší kopii {n} titulu?",
+	"mediafiles.dialogs.betterMany": "Hledat lepší kopie titulů: {n}?",
 	"mediafiles.dialogs.missingNote": "Jen udržované tituly, po několika. Průběh na Domů.",
 	"mediafiles.dialogs.saveFilter": "Uložit tento filtr",
 	"mediafiles.dialogs.name": "Název",

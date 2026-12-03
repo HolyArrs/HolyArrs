@@ -38,6 +38,8 @@
 	"mediafiles.dialogs.search": "ค้นหา",
 	"mediafiles.dialogs.missingOne": "ค้นหา {n} เรื่องที่ขาดไหม",
 	"mediafiles.dialogs.missingMany": "ค้นหา {n} เรื่องที่ขาดไหม",
+	"mediafiles.dialogs.betterOne": "ค้นหาสำเนาที่ดีกว่าของ {n} เรื่องไหม",
+	"mediafiles.dialogs.betterMany": "ค้นหาสำเนาที่ดีกว่าของ {n} เรื่องไหม",
 	"mediafiles.dialogs.missingNote": "เฉพาะเรื่องที่เก็บไว้ ทีละไม่กี่เรื่อง ดูความคืบหน้าในหน้าหลัก",
 	"mediafiles.dialogs.saveFilter": "บันทึกตัวกรองนี้",
 	"mediafiles.dialogs.name": "ชื่อ",

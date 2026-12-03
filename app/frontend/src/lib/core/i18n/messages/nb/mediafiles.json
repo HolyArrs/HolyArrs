@@ -38,6 +38,8 @@
 	"mediafiles.dialogs.search": "Søk",
 	"mediafiles.dialogs.missingOne": "Søke etter {n} manglende tittel?",
 	"mediafiles.dialogs.missingMany": "Søke etter {n} manglende titler?",
+	"mediafiles.dialogs.betterOne": "Søke etter en bedre kopi av {n} tittel?",
+	"mediafiles.dialogs.betterMany": "Søke etter bedre kopier av {n} titler?",
 	"mediafiles.dialogs.missingNote": "Bare titler som holdes oppdatert, noen få om gangen. Fremdrift på Hjem.",
 	"mediafiles.dialogs.saveFilter": "Lagre dette filteret",
 	"mediafiles.dialogs.name": "Navn",

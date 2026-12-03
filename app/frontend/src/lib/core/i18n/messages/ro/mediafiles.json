@@ -38,6 +38,8 @@
 	"mediafiles.dialogs.search": "Caută",
 	"mediafiles.dialogs.missingOne": "Cauți {n} titlu lipsă?",
 	"mediafiles.dialogs.missingMany": "Cauți {n} titluri lipsă?",
+	"mediafiles.dialogs.betterOne": "Cauți o copie mai bună pentru {n} titlu?",
+	"mediafiles.dialogs.betterMany": "Cauți copii mai bune pentru {n} titluri?",
 	"mediafiles.dialogs.missingNote": "Doar titlurile păstrate, câteva odată. Progresul în Acasă.",
 	"mediafiles.dialogs.saveFilter": "Salvează acest filtru",
 	"mediafiles.dialogs.name": "Nume",
