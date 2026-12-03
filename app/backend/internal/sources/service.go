@@ -11,8 +11,10 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
+	"math"
 	"net/url"
 	"slices"
+	"strconv"
 	"strings"
 	"time"
 
@@ -391,6 +393,11 @@ func CauseAt(err error, rawURL string, dial doctor.Dial) doctor.Cause {
 	if err == nil {
 		return doctor.Unknown
 	}
+	// A slow-down answer came over the scheme that was used: the address is
+	// right, so there is nothing for a second look to find.
+	if se := (*Error)(nil); errors.As(err, &se) && se.Kind == KindRateLimited {
+		return doctor.Unknown
+	}
 	return doctor.At(CauseOf(err), err.Error(), rawURL, dial)
 }
 
@@ -431,7 +438,7 @@ func Explain(err error) string {
 	}
 	switch se.Kind {
 	case KindRateLimited:
-		return "The Source asked HolyArrs to slow down. Try again later."
+		return slowLine(se)
 	case KindBlocked:
 		return "HolyArrs could not look up the Source's name, so it cannot check where it leads; the proxy was not asked."
 	case KindBroken:
@@ -727,4 +734,17 @@ func CleanSeedGoal(g domain.SourceSeedGoal) *domain.SourceSeedGoal {
 func validSeedGoal(g domain.SourceSeedGoal) bool {
 	okMin := func(m *int) bool { return m == nil || *m <= 525600 }
 	return (g.Ratio == nil || *g.Ratio <= 1000) && okMin(g.Minutes) && okMin(g.PackMinutes)
+}
+
+// slowLine is the test line for a slow-down answer: the Source's own reason
+// when it gave one, and how long to wait when it said.
+func slowLine(se *Error) string {
+	line := "The Source asked HolyArrs to slow down"
+	if se.reason != "" {
+		line += ": " + se.reason
+	}
+	if !se.waitSaid {
+		return line + ". Try again later."
+	}
+	return line + ". Try again in " + strconv.Itoa(int(math.Ceil(se.RetryAfter.Minutes()))) + " min."
 }
