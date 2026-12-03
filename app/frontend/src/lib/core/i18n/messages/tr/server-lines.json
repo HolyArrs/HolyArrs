@@ -2499,5 +2499,7 @@
 	"server.mediaservers.the-rule-could-not-be-read": "kural okunamadı",
 	"server.health.only-the-owner-may-change-the-2": "günlük düzeyini yalnızca sahip değiştirebilir",
 	"server.library.emptied-from-in-the-holding-folder-2": "{k}, {folder} bekletme klasöründeki {day} içinden boşaltıldı",
-	"server.requests.the-owner-has-not-turned-on-2": "sahip İstek kurallarında Plex izleme listelerine eklemeyi açmamış"
+	"server.requests.the-owner-has-not-turned-on-2": "sahip İstek kurallarında Plex izleme listelerine eklemeyi açmamış",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} indirmeyi kaldırmayı reddetti: {why}. HolyArrs istemeyi bırakıyor: dosyaları tutarak yeniden kaldırın ya da kaldırmayı iptal edin",
+	"server.downloads.removal-cancelled-the-download-stays-in": "Kaldırma iptal edildi; indirme {name} içinde kalıyor"
 }

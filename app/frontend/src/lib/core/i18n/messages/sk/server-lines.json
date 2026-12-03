@@ -2499,5 +2499,7 @@
 	"server.mediaservers.the-rule-could-not-be-read": "pravidlo sa nepodarilo prečítať",
 	"server.health.only-the-owner-may-change-the-2": "úroveň logu môže zmeniť iba vlastník",
 	"server.library.emptied-from-in-the-holding-folder-2": "Vyprázdnené: {k} z {day} v priečinku na uchovanie ({folder})",
-	"server.requests.the-owner-has-not-turned-on-2": "vlastník nezapol pridávanie do zoznamov Plex na pozeranie v Pravidlách žiadostí"
+	"server.requests.the-owner-has-not-turned-on-2": "vlastník nezapol pridávanie do zoznamov Plex na pozeranie v Pravidlách žiadostí",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} odmietol sťahovanie odstrániť: {why}. HolyArrs sa prestane pýtať: odstráňte ho znova a súbory ponechajte, alebo odstránenie zrušte",
+	"server.downloads.removal-cancelled-the-download-stays-in": "Odstránenie zrušené; sťahovanie zostáva v {name}"
 }

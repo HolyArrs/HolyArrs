@@ -50,6 +50,8 @@ var languageCorpus = []struct {
 	{"Show.Name.S01E01.1080p.WEB.h264-GRP", "", ""},
 	{"Show.Name.S01E01.1080p.WEB.h264.Hebrew.Subs-GRP", "", ""},
 	{"[SubsPlease] Show Name - 01 (1080p) [ABCDEF12]", "", ""},
+	{"Show.Name.S01E01.1080p.WEB.H264.ITA.JAP-GRP", "it ja", ""},
+	{"Show Name - S01E01 [1080p] [JAP]", "ja", ""},
 	{"Show.Name.S01E01.JAPANESE.1080p.WEB.h264-GRP", "ja", ""},
 	{"Show.Name.S01.1080p.NF.WEB-DL.DDP5.1.KOREAN-GRP", "ko", ""},
 	{"Show.Name.S01E01.1080p.WEB.h264.KOR.ENG.SUB-GRP", "", ""},
