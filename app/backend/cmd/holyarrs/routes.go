@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"time"
 
 	setupmod "github.com/HolyArrs/holyarrs/app/backend/internal/setup"
 
@@ -117,6 +118,23 @@ func buildHandlers(s services) *handlers {
 			return t.Name
 		}
 		return ""
+	}
+	mediafiles.EpisodeNamer = func(tmdbID string, season int, lang string) map[int]string {
+		st, ok := metadata.SeasonTexterFor(context.Background(), md)
+		if md == nil || !ok {
+			return nil
+		}
+		ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+		defer cancel()
+		texts, err := st.SeasonText(ctx, tmdbID, season, lang)
+		if err != nil {
+			return nil
+		}
+		out := make(map[int]string, len(texts))
+		for n, x := range texts {
+			out[n] = x.Name
+		}
+		return out
 	}
 	a.mf.AlbumNames = a.albumNames
 	a.mf.TitleView = func(ctx context.Context, t mediafiles.Title) (any, error) { return a.titleView(ctx, t) }
