@@ -1563,6 +1563,7 @@
             "type": "integer"
           },
           "keep_up_to_date": {
+            "description": "The title is kept up to date (for an episode or album, it too). Left out when not, and for a followed show not in the Library yet.",
             "type": "boolean"
           },
           "kind": {
