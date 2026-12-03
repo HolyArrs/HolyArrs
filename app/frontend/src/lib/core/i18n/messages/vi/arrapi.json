@@ -87,6 +87,7 @@
 	"arrapi.aiApprove.noneBody": "Khi một ứng dụng AI muốn làm gì đó cho bạn, nó sẽ hiện ở đây.",
 	"arrapi.aiApprove.askMovie": "Yêu cầu phim {name}",
 	"arrapi.aiApprove.askShow": "Yêu cầu chương trình {name}",
+	"arrapi.aiApprove.pluginTool": "Dùng công cụ plugin {tool}",
 	"arrapi.aiApprove.via": "Từ {client}",
 	"arrapi.aiApprove.anApp": "một ứng dụng AI",
 	"arrapi.aiApprove.waits": "Chờ thêm {min} phút",

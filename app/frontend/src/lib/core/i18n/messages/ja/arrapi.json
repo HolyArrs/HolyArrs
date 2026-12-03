@@ -87,6 +87,7 @@
 	"arrapi.aiApprove.noneBody": "AI アプリがあなたの代わりに何かをしようとすると、ここに表示されます。",
 	"arrapi.aiApprove.askMovie": "映画「{name}」をリクエスト",
 	"arrapi.aiApprove.askShow": "番組「{name}」をリクエスト",
+	"arrapi.aiApprove.pluginTool": "プラグインのツール {tool} を使う",
 	"arrapi.aiApprove.via": "{client} から",
 	"arrapi.aiApprove.anApp": "AI アプリ",
 	"arrapi.aiApprove.waits": "あと {min} 分待機",

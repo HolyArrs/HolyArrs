@@ -87,6 +87,7 @@
 	"arrapi.aiApprove.noneBody": "Ha egy MI-alkalmazás valamit kér a nevedben, itt jelenik meg.",
 	"arrapi.aiApprove.askMovie": "A(z) {name} film kérése",
 	"arrapi.aiApprove.askShow": "A(z) {name} sorozat kérése",
+	"arrapi.aiApprove.pluginTool": "A(z) {tool} bővítményeszköz használata",
 	"arrapi.aiApprove.via": "Feladó: {client}",
 	"arrapi.aiApprove.anApp": "egy MI-alkalmazás",
 	"arrapi.aiApprove.waits": "Még {min} percig vár",

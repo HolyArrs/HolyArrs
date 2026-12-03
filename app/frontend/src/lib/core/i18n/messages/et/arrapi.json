@@ -87,6 +87,7 @@
 	"arrapi.aiApprove.noneBody": "Kui tehisaru rakendus palub sinu eest midagi teha, näed seda siin.",
 	"arrapi.aiApprove.askMovie": "Küsi filmi {name}",
 	"arrapi.aiApprove.askShow": "Küsi sarja {name}",
+	"arrapi.aiApprove.pluginTool": "Kasuta pistikprogrammi tööriista {tool}",
 	"arrapi.aiApprove.via": "Rakenduselt {client}",
 	"arrapi.aiApprove.anApp": "tehisaru rakendus",
 	"arrapi.aiApprove.waits": "Ootab veel {min} min",

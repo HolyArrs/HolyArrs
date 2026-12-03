@@ -66,6 +66,9 @@ type Handlers struct {
 type PluginTools interface {
 	List(who webserver.Caller) []map[string]any
 	Call(r *http.Request, who webserver.Caller, name string, args map[string]any) (any, error)
+	// Changes says whether a tool may change things (a scope beyond
+	// reading); those wait for the person's OK. Unknown tools change.
+	Changes(name string) bool
 }
 
 // SetClock replaces the clock the limits use; tests move time with it.

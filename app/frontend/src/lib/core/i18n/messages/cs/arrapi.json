@@ -87,6 +87,7 @@
 	"arrapi.aiApprove.noneBody": "Když aplikace AI požádá, aby za vás něco udělala, zobrazí se to tady.",
 	"arrapi.aiApprove.askMovie": "Požádat o film {name}",
 	"arrapi.aiApprove.askShow": "Požádat o seriál {name}",
+	"arrapi.aiApprove.pluginTool": "Použít nástroj pluginu {tool}",
 	"arrapi.aiApprove.via": "Od {client}",
 	"arrapi.aiApprove.anApp": "aplikace AI",
 	"arrapi.aiApprove.waits": "Čeká ještě {min} min",

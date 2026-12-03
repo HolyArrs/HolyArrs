@@ -87,6 +87,7 @@
 	"arrapi.aiApprove.noneBody": "Kun tekoälysovellus pyytää tekemään jotain puolestasi, se näkyy tässä.",
 	"arrapi.aiApprove.askMovie": "Pyydä elokuvaa {name}",
 	"arrapi.aiApprove.askShow": "Pyydä sarjaa {name}",
+	"arrapi.aiApprove.pluginTool": "Käytä laajennuksen työkalua {tool}",
 	"arrapi.aiApprove.via": "Lähettäjä {client}",
 	"arrapi.aiApprove.anApp": "tekoälysovellus",
 	"arrapi.aiApprove.waits": "Odottaa vielä {min} min",

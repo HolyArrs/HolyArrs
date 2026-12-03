@@ -87,6 +87,7 @@
 	"arrapi.aiApprove.noneBody": "Quand une app d'IA demande à faire quelque chose pour vous, cela s'affiche ici.",
 	"arrapi.aiApprove.askMovie": "Demander le film {name}",
 	"arrapi.aiApprove.askShow": "Demander la série {name}",
+	"arrapi.aiApprove.pluginTool": "Utiliser l'outil du plugin {tool}",
 	"arrapi.aiApprove.via": "De {client}",
 	"arrapi.aiApprove.anApp": "une app d'IA",
 	"arrapi.aiApprove.waits": "Attend encore {min} min",

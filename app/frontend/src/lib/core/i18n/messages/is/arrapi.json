@@ -87,6 +87,7 @@
 	"arrapi.aiApprove.noneBody": "Þegar gervigreindarforrit biður um að gera eitthvað fyrir þig birtist það hér.",
 	"arrapi.aiApprove.askMovie": "Biðja um myndina {name}",
 	"arrapi.aiApprove.askShow": "Biðja um þáttaröðina {name}",
+	"arrapi.aiApprove.pluginTool": "Nota viðbótartólið {tool}",
 	"arrapi.aiApprove.via": "Frá {client}",
 	"arrapi.aiApprove.anApp": "gervigreindarforrit",
 	"arrapi.aiApprove.waits": "Bíður í {min} mín. í viðbót",

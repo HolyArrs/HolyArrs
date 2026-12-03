@@ -3,6 +3,7 @@ package ai
 import (
 	"bytes"
 	"crypto/rand"
+	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
 	"errors"
@@ -15,6 +16,7 @@ import (
 	"strconv"
 	"strings"
 	"time"
+	"unicode"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/ai/mcpkeys"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
@@ -109,18 +111,7 @@ func (h *Handlers) tools() []toolSpec {
 // callTool runs one tool; wait is set when the key is over its action limit.
 func (h *Handlers) callTool(r *http.Request, who webserver.Caller, name string, args map[string]any) (map[string]any, time.Duration) {
 	if strings.HasPrefix(name, "plugin.") {
-		if !h.pluginToolsOn(who) {
-			return toolError("this tool is not available: plugin tools are off for this key."), 0
-		}
-		if ok, wait := h.Allow(&h.Acts, who.KeyID, ActsPerHour, time.Hour); !ok {
-			return nil, wait
-		}
-		out, err := h.PluginTools.Call(r, who, name, args)
-		if err != nil {
-			return toolError(clean(err.Error(), TextMax)), 0
-		}
-		text, _ := json.Marshal(out)
-		return map[string]any{"content": []any{map[string]any{"type": "text", "text": string(text)}}, "isError": false}, 0
+		return h.callPluginTool(r, who, name, args)
 	}
 	i := slices.IndexFunc(h.tools(), func(t toolSpec) bool { return t.name == name })
 	if i < 0 {
@@ -154,8 +145,89 @@ func (h *Handlers) callTool(r *http.Request, who webserver.Caller, name string, 
 	if !ok {
 		m = map[string]any{"items": data}
 	}
+	return structured(m), 0
+}
+
+func structured(m map[string]any) map[string]any {
 	text, _ := json.Marshal(m)
-	return map[string]any{"content": []any{map[string]any{"type": "text", "text": string(text)}}, "structuredContent": m, "isError": false}, 0
+	return map[string]any{"content": []any{map[string]any{"type": "text", "text": string(text)}}, "structuredContent": m, "isError": false}
+}
+
+// callPluginTool runs one plugin tool. A tool that may change things (it
+// uses a plugin scope beyond reading) waits for the person's OK on the
+// approve page, the same two calls as ask_for_title; reading tools run
+// straight away.
+func (h *Handlers) callPluginTool(r *http.Request, who webserver.Caller, name string, args map[string]any) (map[string]any, time.Duration) {
+	if !h.pluginToolsOn(who) {
+		return toolError("this tool is not available: plugin tools are off for this key."), 0
+	}
+	if h.PluginTools.Changes(name) {
+		tok := str(args, "confirm_token")
+		if tok != "" && h.approvedFor(who, tok) {
+			if ok, wait := h.Allow(&h.Acts, who.KeyID, ActsPerHour, time.Hour); !ok {
+				return nil, wait
+			}
+		} else if tok != "" {
+			if wait := h.Full(&h.Acts, who.KeyID, ActsPerHour, time.Hour); wait > 0 {
+				return nil, wait
+			}
+		}
+		plain := pluginArgs(args)
+		shown, _ := json.Marshal(plain)
+		if len(shown) > pluginArgsMax {
+			return toolError(fmt.Sprintf("the arguments are too long to show the person for approval; keep them under %d characters", pluginArgsMax)), 0
+		}
+		summary := map[string]any{"plugin_tool": name, "args": visible(string(shown))}
+		out, goAhead, err := h.confirmStep(r, who, name, args, summary)
+		if err != nil {
+			var f failure
+			if errors.As(err, &f) {
+				return toolError(f.msg), 0
+			}
+			return toolError("something went wrong; see the HolyArrs log"), 0
+		}
+		if !goAhead {
+			return structured(out), 0
+		}
+		args = plain
+	} else if ok, wait := h.Allow(&h.Acts, who.KeyID, ActsPerHour, time.Hour); !ok {
+		return nil, wait
+	}
+	out, err := h.PluginTools.Call(r, who, name, args)
+	if err != nil {
+		return toolError(clean(err.Error(), TextMax)), 0
+	}
+	text, _ := json.Marshal(out)
+	return map[string]any{"content": []any{map[string]any{"type": "text", "text": string(text)}}, "isError": false}, 0
+}
+
+// visible writes invisible format characters (bidi marks, zero-width
+// spaces) as \uXXXX, so the approve page shows the arguments as they are.
+func visible(s string) string {
+	var b strings.Builder
+	for _, c := range s {
+		if unicode.Is(unicode.Cf, c) {
+			fmt.Fprintf(&b, `\u%04x`, c)
+		} else {
+			b.WriteRune(c)
+		}
+	}
+	return b.String()
+}
+
+// pluginArgsMax caps a plugin tool's arguments that wait for approval, so
+// the person sees all of them.
+const pluginArgsMax = 2000
+
+// pluginArgs is a plugin tool's arguments without the confirm_token.
+func pluginArgs(args map[string]any) map[string]any {
+	out := make(map[string]any, len(args))
+	for k, v := range args {
+		if k != "confirm_token" {
+			out[k] = v
+		}
+	}
+	return out
 }
 
 // pluginToolsOn says whether who's key has the Plugin tools box ticked.
@@ -310,6 +382,13 @@ func toolHealth(h *Handlers, r *http.Request, who webserver.Caller, _ map[string
 // ahead: the AI app holding the token cannot approve its own action.
 func (h *Handlers) confirmStep(r *http.Request, who webserver.Caller, tool string, args map[string]any, summary map[string]any) (map[string]any, bool, error) {
 	key := tool + "|" + str(args, "tmdb_id") + "|" + str(args, "kind") + "|" + str(args, "ask_id") + "|" + str(args, "note")
+	if strings.HasPrefix(tool, "plugin.") {
+		// A plugin tool's arguments are its own: the token binds all of
+		// them (encoding/json sorts the keys).
+		b, _ := json.Marshal(pluginArgs(args))
+		sum := sha256.Sum256(b)
+		key = tool + "|" + hex.EncodeToString(sum[:])
+	}
 	now := h.clock()
 	h.mu.Lock()
 	defer h.mu.Unlock()

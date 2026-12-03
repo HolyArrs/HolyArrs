@@ -87,6 +87,7 @@
 	"arrapi.aiApprove.noneBody": "Når en AI-app beder om at gøre noget for dig, vises det her.",
 	"arrapi.aiApprove.askMovie": "Anmod om filmen {name}",
 	"arrapi.aiApprove.askShow": "Anmod om serien {name}",
+	"arrapi.aiApprove.pluginTool": "Brug plugin-værktøjet {tool}",
 	"arrapi.aiApprove.via": "Fra {client}",
 	"arrapi.aiApprove.anApp": "en AI-app",
 	"arrapi.aiApprove.waits": "Venter {min} min mere",

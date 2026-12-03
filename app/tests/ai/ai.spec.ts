@@ -184,6 +184,20 @@ test('an AI action waits for the person to approve it in the browser', async () 
 	expect(JSON.stringify((await ask({ kind: 'show', confirm_token: next })).result)).toContain('denied');
 });
 
+test('a plugin tool that changes things shows its name and arguments to approve', async () => {
+	// The lab runs no plugins, so the list is stubbed; the backend tests cover the plugin call itself.
+	const item = { token: 'p1', tool: 'plugin.ren.rename', client: 'Claude Desktop', approved: false, expires_in_s: 600, made: '2026-12-03T12:00:00Z', plugin_tool: 'plugin.ren.rename', args: '{"path":"/media/a.mkv","to":"b.mkv"}' };
+	await page.route('**/api/v1/ai/approvals', (r) => r.fulfill({ json: { enabled: true, approvals: [item] } }));
+	await page.route('**/api/v1/ai/approvals/p1', (r) => r.fulfill({ json: { approved: true, expires_in_s: 600 } }));
+	await page.goto('/ai/approve');
+	const card = page.getByTestId('ai-approve-item');
+	await expect(card.getByRole('heading')).toHaveText('Use the plugin tool plugin.ren.rename');
+	await expect(card.getByTestId('ai-approve-args')).toHaveText('{"path":"/media/a.mkv","to":"b.mkv"}');
+	await card.getByRole('button', { name: 'Approve' }).click();
+	await expect(card.getByTestId('ai-approve-done')).toContainText('Approved');
+	await page.unrouteAll();
+});
+
 test('search in plain words shows what it understood', async () => {
 	await page.goto('/search?q=' + encodeURIComponent('driftwood moon movie'));
 	const plain = page.getByTestId('search-plain');

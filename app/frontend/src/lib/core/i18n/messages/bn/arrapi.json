@@ -87,6 +87,7 @@
 	"arrapi.aiApprove.noneBody": "কোনো এআই অ্যাপ আপনার জন্য কিছু করতে চাইলে তা এখানে দেখা যাবে।",
 	"arrapi.aiApprove.askMovie": "{name} সিনেমাটি চাওয়া",
 	"arrapi.aiApprove.askShow": "{name} শোটি চাওয়া",
+	"arrapi.aiApprove.pluginTool": "প্লাগইন টুল {tool} ব্যবহার করা",
 	"arrapi.aiApprove.via": "{client} থেকে",
 	"arrapi.aiApprove.anApp": "একটি এআই অ্যাপ",
 	"arrapi.aiApprove.waits": "আরও {min} মিনিট অপেক্ষা করবে",

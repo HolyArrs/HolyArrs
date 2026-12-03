@@ -87,6 +87,7 @@
 	"arrapi.aiApprove.noneBody": "Коли застосунок ШІ попросить щось зробити за вас, це з’явиться тут.",
 	"arrapi.aiApprove.askMovie": "Запросити фільм {name}",
 	"arrapi.aiApprove.askShow": "Запросити серіал {name}",
+	"arrapi.aiApprove.pluginTool": "Використати інструмент плагіна {tool}",
 	"arrapi.aiApprove.via": "Від {client}",
 	"arrapi.aiApprove.anApp": "застосунок ШІ",
 	"arrapi.aiApprove.waits": "Чекає ще {min} хв",

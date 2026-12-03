@@ -87,6 +87,7 @@
 	"arrapi.aiApprove.noneBody": "Bir yapay zekâ uygulaması senin için bir şey yapmak istediğinde burada görünür.",
 	"arrapi.aiApprove.askMovie": "{name} filmini iste",
 	"arrapi.aiApprove.askShow": "{name} dizisini iste",
+	"arrapi.aiApprove.pluginTool": "{tool} eklenti aracını kullan",
 	"arrapi.aiApprove.via": "Gönderen: {client}",
 	"arrapi.aiApprove.anApp": "bir yapay zekâ uygulaması",
 	"arrapi.aiApprove.waits": "{min} dk daha bekler",

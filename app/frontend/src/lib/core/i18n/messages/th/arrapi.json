@@ -87,6 +87,7 @@
 	"arrapi.aiApprove.noneBody": "เมื่อแอป AI ขอทำบางอย่างแทนคุณ จะแสดงที่นี่",
 	"arrapi.aiApprove.askMovie": "ขอภาพยนตร์ {name}",
 	"arrapi.aiApprove.askShow": "ขอซีรีส์ {name}",
+	"arrapi.aiApprove.pluginTool": "ใช้เครื่องมือปลั๊กอิน {tool}",
 	"arrapi.aiApprove.via": "จาก {client}",
 	"arrapi.aiApprove.anApp": "แอป AI",
 	"arrapi.aiApprove.waits": "รออีก {min} นาที",

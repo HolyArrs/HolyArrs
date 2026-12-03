@@ -87,6 +87,7 @@
 	"arrapi.aiApprove.noneBody": "Når en KI-app ber om å gjøre noe for deg, vises det her.",
 	"arrapi.aiApprove.askMovie": "Be om filmen {name}",
 	"arrapi.aiApprove.askShow": "Be om serien {name}",
+	"arrapi.aiApprove.pluginTool": "Bruk programtilleggsverktøyet {tool}",
 	"arrapi.aiApprove.via": "Fra {client}",
 	"arrapi.aiApprove.anApp": "en KI-app",
 	"arrapi.aiApprove.waits": "Venter {min} min til",
