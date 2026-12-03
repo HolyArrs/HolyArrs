@@ -92,7 +92,8 @@
 	const DONE_KEY = 'holyarrs.welcome.done';
 	function wizardDone(): boolean {
 		try {
-			return !session.s.setupOpen && sessionStorage.getItem(DONE_KEY) === '1';
+			// A skipped setup is not a finished one: Finish setup must open the wizard even when this tab still holds the flag of an earlier run.
+			return !session.s.setupOpen && !session.s.setupSkipped && sessionStorage.getItem(DONE_KEY) === '1';
 		} catch {
 			return false;
 		}
@@ -143,6 +144,11 @@
 			await api.post('/auth/setup/done?skipped=1');
 			session.s.setupOpen = false;
 			session.s.setupSkipped = true;
+			try {
+				sessionStorage.removeItem(DONE_KEY);
+			} catch {
+				// No storage: the skipped check above still holds.
+			}
 			await goto(to('/'), { replace: true });
 		} catch {
 			error = t('welcome.couldnTFinishSetup');
@@ -160,6 +166,7 @@
 		try {
 			await api.post('/auth/setup/done');
 			session.s.setupOpen = false;
+			session.s.setupSkipped = false;
 		} catch {
 			leaving = false;
 			homing = busy = false;
