@@ -122,6 +122,16 @@ func (q *Qbittorrent) AddTorrents(ctx context.Context, b AddBatch) (AddOutcome, 
 			continue
 		}
 		seen[h] = true
+		// Uploaded and fetched files get the same address clean-up as grabs.
+		if !b.AllowLocal {
+			clean, err := safeTorrent(f.Data)
+			if err != nil {
+				out.Bad = append(out.Bad, f.Name)
+				out.Failed++
+				continue
+			}
+			f.Data = clean
+		}
 		files = append(files, f)
 	}
 	n := len(links) + len(files)
