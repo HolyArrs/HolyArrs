@@ -264,7 +264,7 @@ func (s *Searcher) fittingVersion(ctx context.Context, rel domain.Release, slotI
 		return slotID
 	}
 	for _, sl := range slots {
-		if sl.ID != slotID && sl.State != mediafiles.SlotInLibrary && fits(sl.ID) {
+		if sl.ID != slotID && sl.State != mediafiles.SlotInLibrary && slices.Contains(rel.MatchedSlotIDs, sl.ID) && fits(sl.ID) {
 			return sl.ID
 		}
 	}

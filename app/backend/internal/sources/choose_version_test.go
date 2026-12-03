@@ -131,11 +131,13 @@ func TestChooseByHand_GoesToTheVersionItFits(t *testing.T) {
 // and stays on the first Version when both already have a copy.
 func TestChooseByHand_PrefersTheVersionStillWanting(t *testing.T) {
 	for _, remuxState := range []mediafiles.SlotState{mediafiles.SlotWanted, mediafiles.SlotInLibrary} {
-		t.Run(string(remuxState), func(t *testing.T) { chooseRemux(t, remuxState) })
+		t.Run(string(remuxState), func(t *testing.T) { chooseRemux(t, remuxState, true) })
 	}
+	// A wanted Version the Release never matched is not picked: it stays on the Version it matched.
+	t.Run("not_matched", func(t *testing.T) { chooseRemux(t, mediafiles.SlotWanted, false) })
 }
 
-func chooseRemux(t *testing.T, remuxState mediafiles.SlotState) {
+func chooseRemux(t *testing.T, remuxState mediafiles.SlotState, remuxMatched bool) {
 	f := seed(t, "http://127.0.0.1:1/api")
 	ctx := context.Background()
 	const name = "Dune.Part.Two.2024.2160p.UHD.BluRay.REMUX.HDR.HEVC-HOLYARRS"
@@ -169,8 +171,12 @@ func chooseRemux(t *testing.T, remuxState mediafiles.SlotState) {
 		if remuxSlot, err = database.Insert(tx, "slots", &mediafiles.Slot{ItemID: itemID, VersionID: v.ID, State: remuxState}, domain.System); err != nil {
 			return err
 		}
+		matched := []int64{f.slotID}
+		if remuxMatched {
+			matched = append(matched, remuxSlot)
+		}
 		r := &domain.Release{SourceID: f.srcID, Name: name, LinkRef: "http://x/2.torrent", Protocol: "torrent", Flags: []string{}, Parsed: map[string]any{},
-			MatchedSlotIDs: []int64{f.slotID, remuxSlot}, FoundBy: "hand_search", State: "judged", Verdict: map[string]any{"outcome": "passed", "passed": true}}
+			MatchedSlotIDs: matched, FoundBy: "hand_search", State: "judged", Verdict: map[string]any{"outcome": "passed", "passed": true}}
 		relID, err = database.Insert(tx, "releases", r, domain.System)
 		return err
 	}); err != nil {
@@ -181,7 +187,7 @@ func chooseRemux(t *testing.T, remuxState mediafiles.SlotState) {
 		t.Fatal(err)
 	}
 	want := remuxSlot
-	if remuxState == mediafiles.SlotInLibrary {
+	if remuxState == mediafiles.SlotInLibrary || !remuxMatched {
 		want = f.slotID
 	}
 	if ch.SlotID != want {

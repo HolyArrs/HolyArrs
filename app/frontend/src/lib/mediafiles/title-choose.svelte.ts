@@ -19,7 +19,9 @@ export function createTitleChoose(ctx: { slotPick: number; title: TitleView | nu
 	const manyMatched = $derived(!ctx.slotPick && ctx.title?.kind === 'movie' && (target?.slot_ids?.length ?? 0) > 1);
 	const targetSlotId = $derived(ctx.slotPick || (manyMatched ? 0 : target?.slot_id) || (ctx.title?.slots.length === 1 ? ctx.title.slots[0].id : 0));
 	const targetSlot = $derived(ctx.title?.slots.find((s) => s.id === targetSlotId));
-	const warnings = $derived(target ? chooseWarnings(target, targetSlot?.state) : []);
+	// When every matched Version already has a copy, the server replaces the first one, so the dialog warns as it would for that Version.
+	const allHave = $derived(manyMatched && (target?.slot_ids ?? []).every((id) => ctx.title?.slots.find((s) => s.id === id)?.state === 'in_library'));
+	const warnings = $derived(target ? chooseWarnings(target, allHave ? 'in_library' : targetSlot?.state) : []);
 	const needsForce = $derived(!!target && (target.needs_force || forceReasons.length > 0));
 
 	function askChoose(r: ReleaseView) {
@@ -38,7 +40,8 @@ export function createTitleChoose(ctx: { slotPick: number; title: TitleView | nu
 			if (targetSlotId) body.slot_id = targetSlotId;
 			const ch = await api.post<Choice>(`/releases/${target.id}/choose`, body);
 			chooseDialog?.close();
-			chosenToast(ch);
+			// The server picked the Version, so the toast names it.
+			chosenToast(ch, manyMatched ? ctx.title?.slots.find((s) => s.id === ch.slot_id)?.version : undefined);
 			await ctx.load();
 		} catch (e) {
 			if (e instanceof ApiError && e.status === 409 && e.body.needs_force) {
