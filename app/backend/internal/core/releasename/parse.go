@@ -707,9 +707,10 @@ func readTags(r *Result, tags []string, flags map[string]bool, h Hints) {
 			addLang(code)
 		}
 	}
-	// OmU (original with subtitles): German names it for the original audio,
-	// so German there is the subtitle, not the audio.
-	if has("omu") {
+	// OmU / OmdU / OmeU (original with subtitles): the audio is the original
+	// language, so German there is the subtitle, not the audio.
+	if has("omu", "omdu", "omeu") {
+		flags["original"] = true
 		r.Languages = slices.DeleteFunc(r.Languages, func(c string) bool { return c == "de" })
 		subLangs = append(subLangs, "de")
 	}
