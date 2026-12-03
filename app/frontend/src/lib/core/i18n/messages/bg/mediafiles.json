@@ -38,6 +38,8 @@
 	"mediafiles.dialogs.search": "Търсене",
 	"mediafiles.dialogs.missingOne": "Да се потърси ли {n} липсващо заглавие?",
 	"mediafiles.dialogs.missingMany": "Да се потърсят ли {n} липсващи заглавия?",
+	"mediafiles.dialogs.betterOne": "Да се потърси ли по-добро копие за {n} заглавие?",
+	"mediafiles.dialogs.betterMany": "Да се потърсят ли по-добри копия за {n} заглавия?",
 	"mediafiles.dialogs.missingNote": "Само следените заглавия, по няколко наведнъж. Напредъкът е в „Начало“.",
 	"mediafiles.dialogs.saveFilter": "Запазване на този филтър",
 	"mediafiles.dialogs.name": "Име",

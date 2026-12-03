@@ -38,6 +38,8 @@
 	"mediafiles.dialogs.search": "Procurar",
 	"mediafiles.dialogs.missingOne": "Procurar {n} título que falta?",
 	"mediafiles.dialogs.missingMany": "Procurar {n} títulos que faltam?",
+	"mediafiles.dialogs.betterOne": "Procurar uma cópia melhor de {n} título?",
+	"mediafiles.dialogs.betterMany": "Procurar cópias melhores de {n} títulos?",
 	"mediafiles.dialogs.missingNote": "Só títulos mantidos em dia, alguns de cada vez. O progresso fica no Início.",
 	"mediafiles.dialogs.saveFilter": "Guardar este filtro",
 	"mediafiles.dialogs.name": "Nome",

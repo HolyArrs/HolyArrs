@@ -38,6 +38,8 @@
 	"mediafiles.dialogs.search": "Cerca",
 	"mediafiles.dialogs.missingOne": "Cercar {n} títol que falta?",
 	"mediafiles.dialogs.missingMany": "Cercar {n} títols que falten?",
+	"mediafiles.dialogs.betterOne": "Cercar una còpia millor de {n} títol?",
+	"mediafiles.dialogs.betterMany": "Cercar còpies millors de {n} títols?",
 	"mediafiles.dialogs.missingNote": "Només els títols mantinguts, uns quants cada vegada. El progrés és a Inici.",
 	"mediafiles.dialogs.saveFilter": "Desa aquest filtre",
 	"mediafiles.dialogs.name": "Nom",

@@ -38,6 +38,8 @@
 	"mediafiles.dialogs.search": "Sök",
 	"mediafiles.dialogs.missingOne": "Söka efter {n} saknad titel?",
 	"mediafiles.dialogs.missingMany": "Söka efter {n} saknade titlar?",
+	"mediafiles.dialogs.betterOne": "Söka efter en bättre kopia av {n} titel?",
+	"mediafiles.dialogs.betterMany": "Söka efter bättre kopior av {n} titlar?",
 	"mediafiles.dialogs.missingNote": "Bara titlar som hålls uppdaterade, några åt gången. Förloppet visas på Hem.",
 	"mediafiles.dialogs.saveFilter": "Spara det här filtret",
 	"mediafiles.dialogs.name": "Namn",

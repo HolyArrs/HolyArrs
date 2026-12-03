@@ -38,6 +38,8 @@
 	"mediafiles.dialogs.search": "Traži",
 	"mediafiles.dialogs.missingOne": "Tražiti {n} naslov koji nedostaje?",
 	"mediafiles.dialogs.missingMany": "Tražiti naslove koji nedostaju: {n}?",
+	"mediafiles.dialogs.betterOne": "Tražiti bolju kopiju {n} naslova?",
+	"mediafiles.dialogs.betterMany": "Tražiti bolje kopije naslova: {n}?",
 	"mediafiles.dialogs.missingNote": "Samo naslovi koji se drže ažurnima, po nekoliko odjednom. Napredak na Početnoj.",
 	"mediafiles.dialogs.saveFilter": "Spremi ovaj filtar",
 	"mediafiles.dialogs.name": "Naziv",

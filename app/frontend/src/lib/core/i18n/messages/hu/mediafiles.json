@@ -38,6 +38,8 @@
 	"mediafiles.dialogs.search": "Keresés",
 	"mediafiles.dialogs.missingOne": "Keres {n} hiányzó címet?",
 	"mediafiles.dialogs.missingMany": "Keres {n} hiányzó címet?",
+	"mediafiles.dialogs.betterOne": "Keres jobb másolatot {n} címhez?",
+	"mediafiles.dialogs.betterMany": "Keres jobb másolatokat {n} címhez?",
 	"mediafiles.dialogs.missingNote": "Csak a naprakészen tartott címek, egyszerre néhány. Az előrehaladás a Kezdőlapon.",
 	"mediafiles.dialogs.saveFilter": "Szűrő mentése",
 	"mediafiles.dialogs.name": "Név",

@@ -38,6 +38,8 @@
 	"mediafiles.dialogs.search": "Meklēt",
 	"mediafiles.dialogs.missingOne": "Meklēt trūkstošo nosaukumu: {n}?",
 	"mediafiles.dialogs.missingMany": "Meklēt trūkstošos nosaukumus: {n}?",
+	"mediafiles.dialogs.betterOne": "Meklēt labāku kopiju nosaukumam: {n}?",
+	"mediafiles.dialogs.betterMany": "Meklēt labākas kopijas nosaukumiem: {n}?",
 	"mediafiles.dialogs.missingNote": "Tikai uzturētie nosaukumi, pa dažiem vienlaikus. Progress sadaļā Sākums.",
 	"mediafiles.dialogs.saveFilter": "Saglabāt šo filtru",
 	"mediafiles.dialogs.name": "Nosaukums",

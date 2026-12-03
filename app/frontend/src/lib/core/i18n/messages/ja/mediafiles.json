@@ -38,6 +38,8 @@
 	"mediafiles.dialogs.search": "検索",
 	"mediafiles.dialogs.missingOne": "不足している {n} 作品を検索しますか?",
 	"mediafiles.dialogs.missingMany": "不足している {n} 作品を検索しますか?",
+	"mediafiles.dialogs.betterOne": "{n} 作品のより良いコピーを検索しますか?",
+	"mediafiles.dialogs.betterMany": "{n} 作品のより良いコピーを検索しますか?",
 	"mediafiles.dialogs.missingNote": "最新に保つ作品のみ、少しずつ検索します。進捗はホームに表示されます。",
 	"mediafiles.dialogs.saveFilter": "この絞り込みを保存",
 	"mediafiles.dialogs.name": "名前",

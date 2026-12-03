@@ -38,6 +38,8 @@
 	"mediafiles.dialogs.search": "ابحث",
 	"mediafiles.dialogs.missingOne": "البحث عن {n} عمل ناقص؟",
 	"mediafiles.dialogs.missingMany": "البحث عن {n} أعمال ناقصة؟",
+	"mediafiles.dialogs.betterOne": "البحث عن نسخة أفضل لـ {n} عمل؟",
+	"mediafiles.dialogs.betterMany": "البحث عن نسخ أفضل لـ {n} أعمال؟",
 	"mediafiles.dialogs.missingNote": "الأعمال المواكَبة فقط، قليلًا في كل مرة. التقدّم في الرئيسية.",
 	"mediafiles.dialogs.saveFilter": "احفظ هذا المرشّح",
 	"mediafiles.dialogs.name": "الاسم",

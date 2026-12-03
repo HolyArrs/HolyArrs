@@ -38,6 +38,8 @@
 	"mediafiles.dialogs.search": "Otsi",
 	"mediafiles.dialogs.missingOne": "Kas otsida {n} puuduvat pealkirja?",
 	"mediafiles.dialogs.missingMany": "Kas otsida {n} puuduvat pealkirja?",
+	"mediafiles.dialogs.betterOne": "Kas otsida {n} pealkirjale parem koopia?",
+	"mediafiles.dialogs.betterMany": "Kas otsida {n} pealkirjale paremad koopiad?",
 	"mediafiles.dialogs.missingNote": "Ainult hoitavaid pealkirju, paar korraga. Edenemine avalehel.",
 	"mediafiles.dialogs.saveFilter": "Salvesta see filter",
 	"mediafiles.dialogs.name": "Nimi",

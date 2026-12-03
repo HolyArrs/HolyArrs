@@ -38,6 +38,8 @@
 	"mediafiles.dialogs.search": "Maghanap",
 	"mediafiles.dialogs.missingOne": "Maghanap ng {n} nawawalang title?",
 	"mediafiles.dialogs.missingMany": "Maghanap ng {n} nawawalang title?",
+	"mediafiles.dialogs.betterOne": "Maghanap ng mas magandang kopya ng {n} title?",
+	"mediafiles.dialogs.betterMany": "Maghanap ng mas magandang kopya ng {n} title?",
 	"mediafiles.dialogs.missingNote": "Mga pinananatiling title lang, ilan-ilan sa bawat pagkakataon. Progress sa Home.",
 	"mediafiles.dialogs.saveFilter": "I-save ang filter na ito",
 	"mediafiles.dialogs.name": "Pangalan",

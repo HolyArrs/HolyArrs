@@ -38,6 +38,8 @@
 	"mediafiles.dialogs.search": "Search",
 	"mediafiles.dialogs.missingOne": "Search for {n} missing title?",
 	"mediafiles.dialogs.missingMany": "Search for {n} missing titles?",
+	"mediafiles.dialogs.betterOne": "Search for a better copy of {n} title?",
+	"mediafiles.dialogs.betterMany": "Search for better copies of {n} titles?",
 	"mediafiles.dialogs.missingNote": "Kept titles only, a few at a time. Progress on Home.",
 	"mediafiles.dialogs.saveFilter": "Save this filter",
 	"mediafiles.dialogs.name": "Name",
