@@ -8,7 +8,7 @@
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import { audienceOf } from '#lib/ui/title-status.ts';
 	import { densityLabels, loadDensity, loadPosterSize, posterLabels, saveDensity, savePosterSize, type Density, type PosterSize } from '#lib/ui/library-art.ts';
-	import { libraryGrid, filters, kinds, matchesTitleQuery, ofKind, titleQuery, type Filter, type Kind, activeCount, filterCounts, loadColumns, loadSaved, passes, saveColumns, saveSaved, sortTitles, sortsFor, startDir, chosenColumns, columnsFor, defaultSort, type Column, type FilterContext, type FilterState, type Kept, type LibKind, type SavedFilter, type SortDir, type SortKey, detailLabels, flipFrom, loadPosterDetail, savePosterDetail, loadPosterDates, savePosterDates, type PosterDetail, rememberLibraryKind, partsNow, codecLabel, copyCodecs, type CopySearchPreview, type CopySearchResult, deleteBody } from '#lib/mediafiles/index.ts';
+	import { libraryGrid, filters, kinds, matchesTitleQuery, ofKind, titleQuery, type Filter, type Kind, activeCount, filterCounts, loadColumns, loadSaved, passes, saveColumns, saveSaved, sortTitles, sortsFor, startDir, chosenColumns, columnsFor, defaultSort, type Column, type FilterContext, type FilterState, type Kept, type LibKind, type SavedFilter, type SortDir, type SortKey, detailLabels, flipFrom, loadPosterDetail, savePosterDetail, loadPosterDates, savePosterDates, type PosterDetail, rememberLibraryKind, partsNow, codecLabel, copyCodecs, type CopySearchPreview, type CopySearchResult, deleteBody, statusCount, bulkSearchBody } from '#lib/mediafiles/index.ts';
 	import { episodeLabel, showProgress } from '#lib/shows/index.ts';
 	import { artistProgress, artistHref, UnmatchedMusicNote } from '#lib/music/index.ts';
 	import { DlFind, searchShortcut, dlTop } from '#lib/downloads/index.ts';
@@ -493,14 +493,27 @@
 	// Missing list: one search for every missing title of this kind, after a confirm.
 	let missingDialog = $state<HTMLDialogElement | null>(null);
 	let searchingAll = $state(false);
-	const missingCount = $derived(titles.filter((t) => ofKind(t, kind) && passes(t, { ...noFilter, status: 'missing' }, ctx)).length);
+	const missingCount = $derived(statusCount(titles, kind, 'missing', ctx));
 	const missingWhat = $derived(tr(`library.page.searchAllMissing.${kind}`));
 	async function searchAllMissing() {
 		searchingAll = true;
 		try {
-			await api.post('/search/missing', kind === 'all' ? undefined : { kind });
+			await api.post('/search/missing', bulkSearchBody(kind));
 			toasts.push(tr(missingCount === 1 ? 'library.page.searchingMissingOne' : 'library.page.searchingMissingMany', { n: missingCount.toLocaleString(appLocale()) }), 'info');
 			missingDialog?.close();
+		} catch (e) {
+			toasts.push(tr('mediafiles.title.startFailed'), 'fail', { body: plainReason(message(e)).text });
+		} finally {
+			searchingAll = false;
+		}
+	}
+	// Better copy list: one search for every title of this kind below Good enough.
+	const betterCount = $derived(statusCount(titles, kind, 'better', ctx));
+	async function searchAllBetter() {
+		searchingAll = true;
+		try {
+			await api.post('/search/better', bulkSearchBody(kind));
+			toasts.push(tr(betterCount === 1 ? 'library.page.searchingCopyOne' : 'library.page.searchingCopyMany', { n: betterCount.toLocaleString(appLocale()) }), 'info');
 		} catch (e) {
 			toasts.push(tr('mediafiles.title.startFailed'), 'fail', { body: plainReason(message(e)).text });
 		} finally {
@@ -751,6 +764,7 @@
 			<Button variant="plain" size="md" onclick={clearFilters}>{tr('library.page.clear')}</Button>
 			{#if canManage && filter.subs && shown.length}<span class="t-miss"><Button size="md" icon="search" busy={subsSearching} onclick={searchMissingSubs} data-testid="search-missing-subtitles">{tr('library.page.searchSubs')}</Button></span>{/if}
 			{#if canManage && filter.status === 'missing' && missingCount}<span class="t-miss"><Button size="md" icon="search" disabled={searchingAll} onclick={() => missingDialog?.showModal()} data-testid="search-all-missing">{missingWhat}</Button></span>{/if}
+			{#if canManage && filter.status === 'better' && betterCount}<span class="t-miss"><Button size="md" icon="search" busy={searchingAll} onclick={searchAllBetter} data-testid="search-all-better">{tr('shows.search.better')}</Button></span>{/if}
 		</div>
 	{/if}
 	{#if canManage && (kind === 'artist' || kind === 'all') && !partOff('music')}<UnmatchedMusicNote />{/if}
