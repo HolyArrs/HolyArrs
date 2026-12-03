@@ -14,6 +14,9 @@ const markFor = (state: string, percent?: number) => {
 describe('stubTitle', () => {
 	it('gives the same marks the full title would', () => {
 		expect(markFor('available')?.state).toBe('available');
+		// The server's own word for a title with every file.
+		expect(markFor('owned')).toEqual({ state: 'available', label: 'In your library' });
+		expect(markFor('wanted')?.label).toBe('Waiting for a copy');
 		expect(markFor('partial')?.state).toBe('partial');
 		expect(markFor('downloading', 42)).toEqual({ state: 'downloading', label: 'Downloading 42%' });
 		expect(markFor('requested')?.state).toBe('requested');
