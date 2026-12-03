@@ -459,10 +459,7 @@ func Parse(name string, h Hints) Result {
 			}
 		}
 	}
-	if yearAt < 0 {
-		toks = yearAfterLanguage(&r, toks, first)
-	}
-	end := first
+	end, toks := first, yearAfterLanguage(&r, toks, first, yearAt)
 	if yearAt >= 0 {
 		end = yearAt
 		y, _ := strconv.Atoi(toks[yearAt])
@@ -511,10 +508,6 @@ func sitePrefixLen(s string) int {
 	}
 	return m[1]
 }
-
-func sure[T any](v T) Field[T] { return Field[T]{v, Sure} }
-
-func likely[T any](v T) Field[T] { return Field[T]{v, Likely} }
 
 func setOf(words ...string) map[string]bool {
 	m := make(map[string]bool, len(words))
