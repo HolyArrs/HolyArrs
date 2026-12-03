@@ -9,15 +9,18 @@ import (
 // AI limits per key: reads a minute, actions an hour, and how long a
 // confirm token lives.
 const (
-	ReadsPerMin  = 60
-	ActsPerHour  = 5
-	confirmFor   = 10 * time.Minute
-	TextMax      = 300
-	listMax      = 25
-	bodyMax      = 64 << 10
-	clientsMax   = 1000
-	tokensMax    = 1000
-	argsLogLimit = 500
+	ReadsPerMin = 60
+	ActsPerHour = 5
+	confirmFor  = 10 * time.Minute
+	TextMax     = 300
+	listMax     = 25
+	bodyMax     = 64 << 10
+	clientsMax  = 1000
+	tokensMax   = 1000
+	// waitingPerKey is how many actions one key may have waiting for the
+	// person at once.
+	waitingPerKey = 5
+	argsLogLimit  = 500
 )
 
 // Limits is what AI connections keep in memory: use counts per key, the

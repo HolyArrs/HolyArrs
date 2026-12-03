@@ -320,6 +320,17 @@ func (h *Handlers) confirmStep(r *http.Request, who webserver.Caller, tool strin
 		if len(h.tokens) >= tokensMax {
 			return nil, false, failure{"too many actions are waiting; try again in a few minutes"}
 		}
+		// One key can't crowd out everyone else, or bury the person's
+		// approve page.
+		waiting := 0
+		for _, t := range h.tokens {
+			if t.key == who.KeyID && !t.approved {
+				waiting++
+			}
+		}
+		if waiting >= waitingPerKey {
+			return nil, false, failure{"too many actions from this key are waiting; the person approves or denies them in HolyArrs first"}
+		}
 		b := make([]byte, 16)
 		_, _ = rand.Read(b)
 		tok = hex.EncodeToString(b)

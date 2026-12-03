@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -154,5 +155,22 @@ func TestApprovalBoundAndDenyAndExpiry(t *testing.T) {
 	}
 	if g.asked != 0 {
 		t.Fatalf("asked=%d", g.asked)
+	}
+}
+
+// One key can only have a few actions waiting, so it can't fill the store
+// for everyone or bury the approve page.
+func TestWaitingActionsCappedPerKey(t *testing.T) {
+	g := newRig(t)
+	for i := 0; i < waitingPerKey; i++ {
+		g.firstStep(t, map[string]any{"tmdb_id": strconv.Itoa(100 + i), "kind": "movie"})
+	}
+	if _, text, isErr := g.tool("ask_for_title", map[string]any{"tmdb_id": "999", "kind": "movie"}); !isErr || !strings.Contains(text, "too many actions from this key") {
+		t.Fatalf("over the cap: %v %q", isErr, text)
+	}
+	other := g.who
+	other.KeyID = 4
+	if res, _ := g.h.callTool(g.request(), other, "ask_for_title", map[string]any{"tmdb_id": "999", "kind": "movie"}); res["isError"] == true {
+		t.Fatal("another key was blocked by this one")
 	}
 }
