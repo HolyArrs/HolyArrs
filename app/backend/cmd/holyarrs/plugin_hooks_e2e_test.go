@@ -220,10 +220,11 @@ func TestPluginHooksEndToEnd(t *testing.T) {
 	if b := owner.call("GET", "/api/v1/titles/4/plugin-sections", "", 200); !strings.Contains(string(b), "Watched twice") {
 		t.Errorf("sections %s", b)
 	}
-	if code, _ := p.do("PUT", "/api/v1/plugin-hooks/home-widget", hooks.Card{Title: "Now watching", Rows: []hooks.CardRow{}}); code != 204 {
+	// A figure row (value) reaches Home as sent.
+	if code, _ := p.do("PUT", "/api/v1/plugin-hooks/home-widget", hooks.Card{Title: "Now watching", Rows: []hooks.CardRow{{Value: "12", Text: "playing now"}}}); code != 204 {
 		t.Fatal("widget refused")
 	}
-	if b := owner.call("GET", "/api/v1/plugin-widgets", "", 200); !strings.Contains(string(b), "Now watching") {
+	if b := owner.call("GET", "/api/v1/plugin-widgets", "", 200); !strings.Contains(string(b), "Now watching") || !strings.Contains(string(b), `"value":"12"`) {
 		t.Errorf("widgets %s", b)
 	}
 
