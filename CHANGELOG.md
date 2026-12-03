@@ -4,6 +4,30 @@ All notable changes to HolyArrs are listed here. The format follows [Keep a Chan
 
 ## [Unreleased]
 
+## [1.3.21] - 2026-12-03
+### Fixed
+- Import accepts grabs with umlauts, a German subtitle or a year one off. ([#1175](https://github.com/HolyArrs/HolyArrs/issues/1175))
+- A new folder pattern now applies to titles already in the Library. ([#1178](https://github.com/HolyArrs/HolyArrs/issues/1178))
+- Followed links are counted, Review accepts them and import by hand reads their size. ([#1182](https://github.com/HolyArrs/HolyArrs/issues/1182))
+- Rescan updates the quality of a file swapped in place before 1.3.11. ([#1184](https://github.com/HolyArrs/HolyArrs/issues/1184))
+- A show the details source no longer finds keeps its fetch time. ([#1187](https://github.com/HolyArrs/HolyArrs/issues/1187))
+- The red dot on your own Metadata keys clears. ([#1192](https://github.com/HolyArrs/HolyArrs/issues/1192))
+- The Source test reports the real error when a Newznab Source answers 429. ([#1201](https://github.com/HolyArrs/HolyArrs/issues/1201))
+- With your own keys, new albums show up and artists get a fresh music package. ([#1218](https://github.com/HolyArrs/HolyArrs/issues/1218))
+- German "Subbed" and "OmU" releases are no longer read as German audio. ([#1242](https://github.com/HolyArrs/HolyArrs/issues/1242))
+- A double-episode release picked by hand for one episode imports. ([#1247](https://github.com/HolyArrs/HolyArrs/issues/1247))
+- Single sign-on keeps your issuer exactly as typed, so Authelia works. ([#1260](https://github.com/HolyArrs/HolyArrs/issues/1260))
+- The Library sort order is kept and saves with a custom filter. ([#1294](https://github.com/HolyArrs/HolyArrs/issues/1294))
+- Review no longer holds a release when the wanted language is on another audio track. ([#1314](https://github.com/HolyArrs/HolyArrs/issues/1314))
+- "Search when added" still runs if the metadata refresh fails. ([#1315](https://github.com/HolyArrs/HolyArrs/issues/1315))
+- Search by ID also tries wanted-language names. ([#1327](https://github.com/HolyArrs/HolyArrs/issues/1327))
+
+### Plugins
+- Whisper Subtitles 1.0.1, Fidelity 1.0.0, Jemplex 1.6.0 and Discord 1.1.0 are in the plugin list.
+
+### Thanks
+Thanks to @AlbertFlindt, @Sekaiji, @ArBohe, @badgumby, @ahatzz11, @mrjano, @redzacmx3, @s17t, @kabatp and @Patonon for the reports, and to @mandopatriot (Whisper Subtitles), @atocqueville (Fidelity), @jwiese997 (Jemplex) and @NotCavnfox (Discord) for their plugins.
+
 ## [1.3.20] - 2026-12-03
 ### Security fixes
 - Sign-in: the "skip local login" setting no longer trusts the Docker bridge gateway on its own. (GHSA-g93v-885m-26cr)
