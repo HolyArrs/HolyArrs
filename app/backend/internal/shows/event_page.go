@@ -25,8 +25,9 @@ type EventPage struct {
 }
 
 type pageTitle struct {
-	name, kind string
-	versions   int
+	name, kind   string
+	tmdb, source string // the title's TMDB id and where its details come from
+	versions     int
 }
 
 type pageSlot struct {
@@ -133,10 +134,10 @@ func LoadEventPage(ctx context.Context, db Queryer, es []domain.Event) (*EventPa
 			add("v", &versions, int64(f))
 		}
 	}
-	err := eachIn(ctx, db, `SELECT t.id, t.name, t.kind, (SELECT count(*) FROM versions v WHERE v.title_id = t.id) FROM titles t WHERE t.id IN (%s)`, titles, func(r *sql.Rows) error {
+	err := eachIn(ctx, db, `SELECT t.id, t.name, t.kind, (SELECT count(*) FROM versions v WHERE v.title_id = t.id), COALESCE(CAST(json_extract(t.source_ids, '$.tmdb') AS TEXT), ''), COALESCE(t.metadata_source, '') FROM titles t WHERE t.id IN (%s)`, titles, func(r *sql.Rows) error {
 		var id int64
 		var t pageTitle
-		if err := r.Scan(&id, &t.name, &t.kind, &t.versions); err != nil {
+		if err := r.Scan(&id, &t.name, &t.kind, &t.versions, &t.tmdb, &t.source); err != nil {
 			return err
 		}
 		p.titles[id] = t
