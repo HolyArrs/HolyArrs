@@ -102,7 +102,7 @@ var moreLangWords = map[string]string{
 	"fre": "fr", "fra": "fr", "swissgerman": "de", "videomann": "de", "castellano": "es", "espanol": "es",
 	"español": "es", "esp": "es", "latino": "es", "brazilian": "pt", "dublado": "pt", "pt-br": "pt", "por": "pt",
 	"pldub": "pl", "pl-dub": "pl", "dub-pl": "pl", "lektor": "pl", "lek-pl": "pl", "pl-lek": "pl",
-	"hundub": "hu", "hebdub": "he", "cantonese": "zh", "vie": "vi",
+	"hundub": "hu", "hebdub": "he", "cantonese": "zh", "vie": "vi", "jap": "ja",
 	// More languages, by full name and a few unmistakable scene words.
 	"bulgarian": "bg", "bgaudio": "bg", "romanian": "ro", "rodubbed": "ro", "catalan": "ca", "latvian": "lv", "lav": "lv",
 	"lithuanian": "lt", "slovak": "sk", "icelandic": "is", "persian": "fa", "farsi": "fa", "bengali": "bn",
