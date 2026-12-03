@@ -242,8 +242,15 @@ func TestSubtitleRoutes(t *testing.T) {
 		Sync map[string]any `json:"sync"`
 	}
 	decodeJSON(t, do(t, "POST", u+"/subtitles/"+itoa(nr.ID)+"/sync", `{"offset_ms": 500, "breaks": [{"from_ms": 60000, "offset_ms": 2500}]}`, 200), &nb)
-	if bs, _ := nb.Sync["breaks"].([]any); len(bs) != 2 || nb.Sync["offset_ms"] != 500.0 {
+	bs, _ := nb.Sync["breaks"].([]any)
+	if len(bs) != 2 || nb.Sync["offset_ms"] != 500.0 {
 		t.Fatalf("breaks: %+v", nb.Sync)
+	}
+	for i, want := range [][2]float64{{0, 500}, {60000, 2500}} {
+		b, _ := bs[i].(map[string]any)
+		if b["from_ms"] != want[0] || b["offset_ms"] != want[1] || b["dropped"] != 0.0 || b["trimmed"] != 0.0 {
+			t.Fatalf("break %d: %+v", i, b)
+		}
 	}
 	nr.ID = nb.ID
 	do(t, "POST", u+"/subtitles/9999/sync", `{"offset_ms": 1000}`, 404)

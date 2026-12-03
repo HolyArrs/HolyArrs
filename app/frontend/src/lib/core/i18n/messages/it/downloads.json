@@ -545,7 +545,7 @@
 	"downloads.hp.subCleaned": "{ads} righe pubblicitarie rimosse, {changed} righe sistemate",
 	"downloads.hp.subSteps": "Passaggi: {list}",
 	"downloads.hp.subSkipped": "Saltati: {list}",
-	"downloads.hp.subShiftFrom": "{shift} da {at}",
+	"downloads.hp.subShiftFrom": "Da {at}: {shift}",
 	"downloads.hp.subDropped.one": "{count} riga omessa",
 	"downloads.hp.subDropped.other": "{count} righe omesse",
 	"downloads.hp.subTrimmed.one": "{count} riga accorciata",

@@ -165,9 +165,9 @@ Every subtitle route is in `http://your-server:6262/api/v1/openapi.json`, under 
 - `offset_ms` is the shift from 0. Each break's `offset_ms` is the whole shift from its `from_ms` on, not added to the one before.
 - `from_ms` is a time in the subtitle as it is now, before any change. The frame-rate change, if any, is applied first.
 - A line moves with the break its start falls in, and is never split.
-- Where the shift grows, a gap opens and nothing else changes. Where it shrinks, the subtitle has a part the video does not: lines before the break that would start at or after the first line after it are left out, and a line that would run into it is cut short, keeping 84 ms between them. The lines after a break always stay.
-- Limits: up to 50 breaks, rising `from_ms`, a shift at 0 and each jump of at most 10 minutes, and at most an hour in all. A break at 0 can't be sent with a top-level `offset_ms`. A break with the same shift as the one before is merged into it. Anything else out of range is refused with `409`.
-- The saved subtitle's `sync` keeps `offset_ms` as the shift at 0, and adds `breaks` when there is more than one, with the lines left out and cut short at each. History lists every break.
+- Where the shift grows, a gap opens and nothing else changes. Where it shrinks, the subtitle has a part the video does not: lines before the break that would start at or after 84 ms before the first line after it are left out, and a line that starts earlier but would run past that point is cut short, so 84 ms stay between them. The lines after a break always stay.
+- Limits: up to 50 breaks, rising `from_ms`, a shift at 0 and each jump of at most 10 minutes, and at most an hour in all. A break at 0 can't be sent with a non-zero top-level `offset_ms`. A break with the same shift as the one before is merged into it. Anything else out of range is refused with `409`.
+- The saved subtitle's `sync` keeps `offset_ms` as the shift at 0, and adds `breaks` when there is more than one: each holds `from_ms`, `offset_ms`, and `dropped` and `trimmed`, the number of lines left out and cut short there. History lists every break.
 
 </details>
 

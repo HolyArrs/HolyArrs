@@ -313,16 +313,18 @@ func TestService_SyncAndTurnDown(t *testing.T) {
 		t.Fatalf("%+v", nr.Sync)
 	}
 	// Breaks: the shift at 0 stays as offset_ms, and each break is recorded.
+	// The one cue now starts at 3 s, past the break at 2 s, so it takes that
+	// break's shift and not the one at 0.
 	old := nr
-	nr, err = s.Sync(ctx, old.ID, subtext.Fix{OffsetMS: 500, Breaks: []subtext.Break{{FromMS: 10000, OffsetMS: 1000}}}, domain.System)
+	nr, err = s.Sync(ctx, old.ID, subtext.Fix{OffsetMS: 500, Breaks: []subtext.Break{{FromMS: 2000, OffsetMS: 1000}}}, domain.System)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if b, _ = os.ReadFile(f.abs(rel)); !strings.Contains(string(b), "00:00:03,500 --> 00:00:05,000") {
+	if b, _ = os.ReadFile(f.abs(rel)); !strings.Contains(string(b), "00:00:04,000 --> 00:00:05,500") {
 		t.Fatalf("breaks not applied: %q", b)
 	}
 	br, _ := nr.Sync["breaks"].([]subtext.BreakResult)
-	if nr.Sync["offset_ms"] != int64(500) || len(br) != 2 || br[1].FromMS != 10000 || br[1].OffsetMS != 1000 {
+	if nr.Sync["offset_ms"] != int64(500) || len(br) != 2 || br[1].FromMS != 2000 || br[1].OffsetMS != 1000 {
 		t.Fatalf("%#v", nr.Sync)
 	}
 	evs := eventsOf(t, f.st, EventSynced)
