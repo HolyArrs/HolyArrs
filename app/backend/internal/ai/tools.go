@@ -49,7 +49,7 @@ func object(props map[string]any, required ...string) map[string]any {
 var (
 	strProp = func(about string) map[string]any { return map[string]any{"type": "string", "description": about} }
 	intProp = func(about string) map[string]any { return map[string]any{"type": "integer", "description": about} }
-	tokProp = strProp("Leave out on the first call. Send the confirm_token from the first answer after the person agreed.")
+	tokProp = strProp("Leave out on the first call. Send the confirm_token from the first answer after the person approved it at the approve_at link.")
 )
 
 // Who may see a tool.
@@ -100,7 +100,7 @@ func (h *Handlers) tools() []toolSpec {
 		{name: "health", title: "Health", about: "Whether HolyArrs and the apps it uses are working.",
 			schema: object(map[string]any{}), off: needPerm(webserver.PermManageLibrary, always), run: toolHealth},
 		{name: "ask_for_title", title: "Ask for a title", action: true,
-			about:  "Ask for a movie or show by its TMDB id. The first call returns a summary and a confirm_token; call again with the token after the person agrees.",
+			about:  "Ask for a movie or show by its TMDB id. The first call returns a summary and a confirm_token; call again with the token after the person approves it at the approve_at link.",
 			schema: object(map[string]any{"tmdb_id": strProp("The TMDB id, like 693134."), "kind": map[string]any{"type": "string", "enum": []string{"movie", "show"}}, "confirm_token": tokProp}, "tmdb_id"),
 			off:    needPerm(webserver.PermAsk, asksOff), run: toolAsk},
 	}
@@ -130,8 +130,14 @@ func (h *Handlers) callTool(r *http.Request, who webserver.Caller, name string, 
 	if why := t.off(h, who); why != "" {
 		return toolError("this tool is not available: " + why + "."), 0
 	}
-	if t.action && str(args, "confirm_token") != "" {
-		if ok, wait := h.Allow(&h.Acts, who.KeyID, ActsPerHour, time.Hour); !ok {
+	if tok := str(args, "confirm_token"); t.action && tok != "" {
+		// Only an approved action counts; asking whether it is approved yet
+		// costs nothing, but a key at its limit still waits.
+		if h.approvedFor(who, tok) {
+			if ok, wait := h.Allow(&h.Acts, who.KeyID, ActsPerHour, time.Hour); !ok {
+				return nil, wait
+			}
+		} else if wait := h.Full(&h.Acts, who.KeyID, ActsPerHour, time.Hour); wait > 0 {
 			return nil, wait
 		}
 	}
@@ -298,42 +304,57 @@ func toolHealth(h *Handlers, r *http.Request, who webserver.Caller, _ map[string
 	return h.read(r, who, "/api/v1/health/states")
 }
 
-// confirmStep is the first or second call of an action. On the first it
-// returns a token to hand back; on the second it checks the token and
-// says to go ahead.
-func (h *Handlers) confirmStep(who webserver.Caller, tool string, args map[string]any, summary map[string]any) (map[string]any, bool, error) {
+// confirmStep is the first or second call of an action. The first returns
+// a token and a link; the person opens the link while signed in to
+// HolyArrs and approves. Only then does a second call with the token go
+// ahead: the AI app holding the token cannot approve its own action.
+func (h *Handlers) confirmStep(r *http.Request, who webserver.Caller, tool string, args map[string]any, summary map[string]any) (map[string]any, bool, error) {
 	key := tool + "|" + str(args, "tmdb_id") + "|" + str(args, "kind") + "|" + str(args, "ask_id") + "|" + str(args, "note")
 	now := h.clock()
 	h.mu.Lock()
 	defer h.mu.Unlock()
-	if h.tokens == nil {
-		h.tokens = map[string]token{}
-	}
-	for k, t := range h.tokens {
-		if now.After(t.until) {
-			delete(h.tokens, k)
-		}
-	}
+	h.dropExpired(now)
+	link := approveURL(r)
 	tok := str(args, "confirm_token")
 	if tok == "" {
 		if len(h.tokens) >= tokensMax {
 			return nil, false, failure{"too many actions are waiting; try again in a few minutes"}
 		}
+		// One key can't crowd out everyone else, or bury the person's
+		// approve page.
+		waiting := 0
+		for _, t := range h.tokens {
+			if t.key == who.KeyID && !t.approved {
+				waiting++
+			}
+		}
+		if waiting >= waitingPerKey {
+			return nil, false, failure{"too many actions from this key are waiting; the person approves or denies them in HolyArrs first"}
+		}
 		b := make([]byte, 16)
 		_, _ = rand.Read(b)
 		tok = hex.EncodeToString(b)
-		h.tokens[tok] = token{user: who.UserID, key: who.KeyID, tool: tool, args: key, until: now.Add(confirmFor)}
+		shown := map[string]any{}
+		for k, v := range summary {
+			shown[k] = v
+		}
+		h.tokens[tok] = token{user: who.UserID, key: who.KeyID, tool: tool, args: key, until: now.Add(confirmFor),
+			shown: shown, client: keyName(who, h.clients[who.KeyID]), made: now}
 		summary["confirm_token"] = tok
 		summary["expires_in_s"] = int(confirmFor.Seconds())
-		summary["next"] = "Show this to the person. If they agree, call " + tool + " again with the same arguments and this confirm_token."
+		summary["approve_at"] = link
+		summary["next"] = "Show this to the person and give them the approve_at link to approve it in HolyArrs; after they have, call " + tool + " again with the same arguments and this confirm_token."
 		return summary, false, nil
 	}
 	t, ok := h.tokens[tok]
 	if !ok || t.user != who.UserID || t.key != who.KeyID {
-		return nil, false, failure{"that confirm_token is unknown, used or expired; call again without it to get a new one"}
+		return nil, false, failure{"that confirm_token is unknown, used, denied or expired; call again without it to get a new one"}
 	}
 	if t.tool != tool || t.args != key {
 		return nil, false, failure{"that confirm_token was given for something else; call again without it"}
+	}
+	if !t.approved {
+		return nil, false, failure{"the person has not approved this yet; ask them to open " + link + " while signed in to HolyArrs and approve it, then call again with the same confirm_token"}
 	}
 	delete(h.tokens, tok)
 	return nil, true, nil
@@ -381,7 +402,7 @@ func toolAsk(h *Handlers, r *http.Request, who webserver.Caller, args map[string
 		}
 		summary["will_do"] = "Ask for this " + kind + " as " + who.Name + "."
 	}
-	out, goAhead, err := h.confirmStep(who, "ask_for_title", args, summary)
+	out, goAhead, err := h.confirmStep(r, who, "ask_for_title", args, summary)
 	if err != nil || !goAhead {
 		return out, err
 	}

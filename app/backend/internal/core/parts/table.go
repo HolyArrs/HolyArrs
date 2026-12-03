@@ -46,12 +46,14 @@ var (
 // whose route is gone.
 var routeOwners = map[string]Owner{
 	// AI connections: core; each tool checks the parts it needs.
-	"POST /api/v1/mcp":        Core,
-	"GET /api/v1/mcp":         Core,
-	"POST /mcp":               Core,
-	"GET /mcp":                Core,
-	"GET /api/v1/settings/ai": Core,
-	"PUT /api/v1/settings/ai": Core,
+	"POST /api/v1/mcp":                                    Core,
+	"GET /api/v1/mcp":                                     Core,
+	"POST /mcp":                                           Core,
+	"GET /mcp":                                            Core,
+	"GET /api/v1/settings/ai":                             Core,
+	"PUT /api/v1/settings/ai":                             Core,
+	"GET /api/v1/ai/approvals":                            Core,
+	"POST /api/v1/ai/approvals/{token}":                   Core,
 	"GET /.well-known/oauth-protected-resource":           Core,
 	"GET /.well-known/oauth-protected-resource/{path...}": Core,
 	"GET /.well-known/oauth-authorization-server":         Core,

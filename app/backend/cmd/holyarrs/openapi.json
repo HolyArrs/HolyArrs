@@ -7541,6 +7541,53 @@
         "x-holyarrs-scope": "write"
       }
     },
+    "/api/v1/ai/approvals": {
+      "get": {
+        "description": "The signed-in person's own AI app actions waiting for them to approve or deny. Browser sign-in only.",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "403": {
+            "description": "Not a browser sign-in"
+          }
+        },
+        "summary": "AI actions waiting for approval",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "admin"
+      }
+    },
+    "/api/v1/ai/approvals/{token}": {
+      "post": {
+        "description": "Send {\"allow\": true} to let the AI app make its second call, or {\"allow\": false} to drop it. Browser sign-in of the same person only.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "403": {
+            "description": "Not a browser sign-in, or AI connections are off"
+          },
+          "404": {
+            "description": "Not waiting: used, denied, timed out or another person's"
+          }
+        },
+        "summary": "Approve or deny an AI action",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "admin"
+      }
+    },
     "/api/v1/albums/{id}": {
       "get": {
         "description": "The album summary and every Pressing (chosen first) with status, country, date, formats and track list.",
@@ -20034,7 +20081,7 @@
         "summary": "Leaving soon",
         "x-holyarrs-part": "media",
         "x-holyarrs-permission": "signed_in",
-        "x-holyarrs-scope": "admin"
+        "x-holyarrs-scope": "read"
       }
     },
     "/api/v1/library/search": {
@@ -34420,7 +34467,7 @@
         "summary": "A title's Keep mark",
         "x-holyarrs-part": "title",
         "x-holyarrs-permission": "signed_in",
-        "x-holyarrs-scope": "admin"
+        "x-holyarrs-scope": "read"
       },
       "put": {
         "description": "{\"keep\": true} keeps every clean-up rule away from the title and takes it off Leaving soon; false lets rules pick it again. Needs the owner or an admin.",
