@@ -500,8 +500,8 @@
 		{#if noNetCard}<NoNetLockCard {ov} reload={load} />{/if}
 		{#if all.length > 0 || lang}
 				<div class="ptools" class:phone role="toolbar" aria-label={t('plugins.toolsLabel')}>
-					{#if vw < 768}{@render addBtn()}{/if}
 					<span class="pfind"><DlFind bind:term={pluginScope.term} shown={shown.length} total={all.length} searchKey="" placeholder={t('plugins.search')} testid="plugins-find" /></span>
+					{#if vw < 768}{@render addBtn()}{/if}
 					{#if vw < 768}{@render pageTools()}{/if}
 				</div>
 				<div class="tabs" role="group" aria-label={t('plugins.tabsLabel')} data-testid="plugins-tabs" use:wheelSideways>
@@ -588,7 +588,9 @@
 	/* The toolbar row: the same search well and glass capsule as the Library's toolbar. */
 	.ptools { position: relative; z-index: 2; grid-column: 1 / -1; display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; }
 	.ptools :global(.dlfind) { flex: 1 1 260px; min-width: 0; }
-	.ptools.phone :global(.dlfind) { flex: 1 1 0; }
+	/* Phones put the search on its own line with the tools under it, as the Import toolbar does: four tools beside it left the words no room. */
+	.ptools.phone { flex-wrap: wrap; }
+	.ptools.phone :global(.dlfind) { flex: 1 1 100%; }
 	/* From 768px the app's top search box searches plugins, so the page's own box steps out. */
 	.pfind { display: contents; }
 	@media (min-width: 768px) { .ptools { display: none; } }
