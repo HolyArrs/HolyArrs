@@ -7,7 +7,7 @@
 	import Button from '#lib/ui/Button.svelte';
 	import type { TrackView } from './types.ts';
 	import { albumCover, albumStateOf, extraKinds, mainKinds, newAlbumChoices, pressingStatuses, toggle as toggleKind } from './labels.ts';
-	import { ReleaseSheet, DeleteSheet, splitSteps, type RenameStep, RenamePreview, followJob, type JobView } from '#lib/mediafiles/index.ts';
+	import { ReleaseSheet, DeleteSheet, ShowDeleteDialog, splitSteps, type RenameStep, RenamePreview, followJob, type JobView } from '#lib/mediafiles/index.ts';
 	import { HistoryLine as CompactRow, isRoutine, groupDownloads, NoDownloaderNote } from '#lib/downloads/index.ts';
 	import { goto } from '$app/navigation';
 	import { SvelteSet } from 'svelte/reactivity';
@@ -18,6 +18,7 @@
 	import { to } from '#lib/core/paths.ts';
 	import ArtistUnmatched from './ArtistUnmatched.svelte';
 	import AlbumFolderLink from './AlbumFolderLink.svelte';
+	import { refreshArtist } from './refresh.ts';
 
 	// This sits on the artist page's dark panel in both themes, so status text uses the *-on-art colours.
 
@@ -35,6 +36,12 @@
 	let allEvents = $state(false);
 	const open = new SvelteSet<number>();
 	let tracks = $state<Record<number, TrackView[]>>({});
+	let albumDeleter: ReturnType<typeof ShowDeleteDialog> | undefined = $state();
+	async function afterAlbumDelete() {
+		tracks = {};
+		open.clear();
+		await load();
+	}
 
 	async function load() {
 		try {
@@ -125,6 +132,10 @@
 			},
 			a.keep_up_to_date ? t('music.stoppedUpdating', { name: a.name }) : t('music.keepingUpToDate', { name: a.name })
 		);
+	const includeAlbum = (a: AlbumSummary) => run(`i${a.id}`, async () => {
+		await api.put(`/albums/${a.id}`, { include: true });
+		await load();
+	});
 	const keepTitle = () =>
 		run(
 			'keep',
@@ -135,7 +146,12 @@
 			},
 			title?.keep_up_to_date ? t('music.stoppedUpdatingArtist') : t('music.keepingArtistUpTo')
 		);
-	const refresh = () => run('refresh', () => api.post(`/titles/${titleId}/refresh`), t('music.refreshingArtist'));
+	const refresh = () => run('refresh', async () => {
+		await refreshArtist(titleId);
+		tracks = {};
+		open.clear();
+		await load();
+	});
 	const albumPage = (a: AlbumSummary) => to(`/library/${titleId}/albums/${a.id}`);
 
 	// Album kinds: what counts for this artist, and what happens to albums MusicBrainz lists later. Saving brings the newly included albums in.
@@ -301,9 +317,12 @@
 								</button>
 								{#if manage}
 									<span class="al-acts">
+										{#if !a.included}<Button size="sm" icon="plus" disabled={busy === `i${a.id}`} busy={busy === `i${a.id}`} aria-label={`${t('music.include')} ${a.name}`} onclick={() => includeAlbum(a)} data-testid="album-include">{t('music.include')}</Button>{/if}
+										{#if !a.tracks && a.included}<button type="button" class="al-ico" title={t('music.refreshDetails')} aria-label={t('library.page.refreshing', { name: a.name })} disabled={busy === 'refresh'} onclick={refresh} data-testid="album-refresh"><Icon name="refresh" size={15} /></button>{/if}
 										<button type="button" class="al-ico" title={t('music.getTheMissingTracks')} aria-label={t('music.getTheMissingTracks2', { name: a.name })} disabled={!a.missing || busy === `a${a.id}`} onclick={() => search({ album_id: a.id }, `a${a.id}`, t('music.searchingFor', { name: a.name }))}><Icon name="search" size={15} /></button>
 										<button type="button" class="al-ico" title={t('music.chooseARelease')} aria-label={t('music.chooseAReleaseFor', { name: a.name })} onclick={() => pick({ label: a.name, query: `album_id=${a.id}`, body: { album_id: a.id } })}><Icon name="grid" size={15} /></button>
 										<button type="button" class="al-ico" title={t('music.linkAFolder')} aria-label={t('music.linkAFolderFor', { name: a.name })} data-testid="album-link-folder" onclick={() => (linkAlbum = { id: a.id, name: a.name })}><Icon name="folder" size={15} /></button>
+										<button type="button" class="al-ico" title={t('library.album.deleteAlbum')} aria-label={t('mediafiles.showDelete.deleteLabel', { what: a.name })} data-testid="album-delete" onclick={() => albumDeleter?.open({ albumId: a.id, label: a.name })}><Icon name="trash" size={15} /></button>
 									</span>
 								{/if}
 							</div>
@@ -397,6 +416,7 @@
 			</div>
 		</Sheet>
 		<DeleteSheet bind:open={deleteOpen} {titleId} name={ti.name} kind="artist" ondone={() => ondeleted?.()} />
+		<ShowDeleteDialog bind:this={albumDeleter} {titleId} name={ti.name} kind="artist" ondone={afterAlbumDelete} />
 		<Sheet bind:open={renameOpen} title={t('music.renameFiles')} description={ti.name} size="md">
 			{#if renameOpen}<RenamePreview {titleId} onDone={() => { renameOpen = false; void load(); }} />{/if}
 		</Sheet>
