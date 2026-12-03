@@ -38,6 +38,8 @@
 	"mediafiles.dialogs.search": "Chercher",
 	"mediafiles.dialogs.missingOne": "Chercher {n} titre manquant ?",
 	"mediafiles.dialogs.missingMany": "Chercher {n} titres manquants ?",
+	"mediafiles.dialogs.betterOne": "Chercher une meilleure copie pour {n} titre ?",
+	"mediafiles.dialogs.betterMany": "Chercher de meilleures copies pour {n} titres ?",
 	"mediafiles.dialogs.missingNote": "Titres tenus à jour seulement, quelques-uns à la fois. Progression sur Accueil.",
 	"mediafiles.dialogs.saveFilter": "Enregistrer ce filtre",
 	"mediafiles.dialogs.name": "Nom",

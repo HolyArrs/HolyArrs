@@ -38,6 +38,8 @@
 	"mediafiles.dialogs.search": "Тражи",
 	"mediafiles.dialogs.missingOne": "Тражити {n} наслов који недостаје?",
 	"mediafiles.dialogs.missingMany": "Тражити наслове који недостају: {n}?",
+	"mediafiles.dialogs.betterOne": "Тражити бољу копију {n} наслова?",
+	"mediafiles.dialogs.betterMany": "Тражити боље копије наслова: {n}?",
 	"mediafiles.dialogs.missingNote": "Само наслови који се одржавају, по неколико одједном. Напредак на Почетној.",
 	"mediafiles.dialogs.saveFilter": "Сачувај овај филтер",
 	"mediafiles.dialogs.name": "Назив",

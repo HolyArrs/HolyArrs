@@ -38,6 +38,8 @@
   "mediafiles.dialogs.search": "Leita",
   "mediafiles.dialogs.missingOne": "Leita að {n} vantandi titli?",
   "mediafiles.dialogs.missingMany": "Leita að {n} vantandi titlum?",
+  "mediafiles.dialogs.betterOne": "Leita að betra eintaki af {n} titli?",
+  "mediafiles.dialogs.betterMany": "Leita að betri eintökum af {n} titlum?",
   "mediafiles.dialogs.missingNote": "Aðeins titlar sem haldið er uppfærðum, nokkrir í einu. Framvinda á Heim.",
   "mediafiles.dialogs.saveFilter": "Vista þessa síu",
   "mediafiles.dialogs.name": "Nafn",

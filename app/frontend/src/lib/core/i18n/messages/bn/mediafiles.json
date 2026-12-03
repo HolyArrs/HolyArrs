@@ -38,6 +38,8 @@
 	"mediafiles.dialogs.search": "সার্চ",
 	"mediafiles.dialogs.missingOne": "{n}টি নেই এমন টাইটেল খুঁজবেন?",
 	"mediafiles.dialogs.missingMany": "{n}টি নেই এমন টাইটেল খুঁজবেন?",
+	"mediafiles.dialogs.betterOne": "{n}টি টাইটেলের ভালো কপি খুঁজবেন?",
+	"mediafiles.dialogs.betterMany": "{n}টি টাইটেলের ভালো কপি খুঁজবেন?",
 	"mediafiles.dialogs.missingNote": "শুধু রাখা টাইটেল, একবারে কয়েকটি। অগ্রগতি হোমে।",
 	"mediafiles.dialogs.saveFilter": "এই ফিল্টার সেভ করুন",
 	"mediafiles.dialogs.name": "নাম",

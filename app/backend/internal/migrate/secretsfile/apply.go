@@ -488,6 +488,9 @@ func (r *run) downloaders() {
 
 func (r *run) downloaderItem(item, adapter, name, addr, user, secret string, local, hasUser bool) {
 	addr, user = cleanURL(addr), trim(user)
+	if !hasUser {
+		secret = trim(secret)
+	}
 	if empty(addr, user, secret) {
 		r.add(item, Empty)
 		return
@@ -678,13 +681,14 @@ func (r *run) alertItems() {
 		r.add("webhook", "skipped (no url yet; a signing secret alone makes no Alert)")
 		return
 	}
-	in := alerts.Input{Name: "Webhook", Kind: "webhook", URL: trim(w.URL), Secret: w.SigningSecret, WebhookAuth: "sign", AllowLocal: &w.AllowLocalNetwork}
-	if w.SigningSecret == "" {
+	sec := trim(w.SigningSecret)
+	in := alerts.Input{Name: "Webhook", Kind: "webhook", URL: trim(w.URL), Secret: sec, WebhookAuth: "sign", AllowLocal: &w.AllowLocalNetwork}
+	if sec == "" {
 		in.WebhookAuth = "none"
 	}
 	r.alert("webhook", in, func(a domain.Alert) bool {
 		return a.AllowLocal == w.AllowLocalNetwork && a.WebhookAuth == in.WebhookAuth && r.secretIs(a.URLSecretID, in.URL) &&
-			(w.SigningSecret == "" || r.secretIs(a.PasswordSecretID, w.SigningSecret))
+			(sec == "" || r.secretIs(a.PasswordSecretID, sec))
 	})
 }
 

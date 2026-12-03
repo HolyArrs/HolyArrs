@@ -38,6 +38,8 @@
 	"mediafiles.dialogs.search": "Hľadať",
 	"mediafiles.dialogs.missingOne": "Hľadať {n} chýbajúci titul?",
 	"mediafiles.dialogs.missingMany": "Hľadať chýbajúce tituly: {n}?",
+	"mediafiles.dialogs.betterOne": "Hľadať lepšiu kópiu {n} titulu?",
+	"mediafiles.dialogs.betterMany": "Hľadať lepšie kópie titulov: {n}?",
 	"mediafiles.dialogs.missingNote": "Iba udržiavané tituly, niekoľko naraz. Priebeh na Domove.",
 	"mediafiles.dialogs.saveFilter": "Uložiť tento filter",
 	"mediafiles.dialogs.name": "Názov",

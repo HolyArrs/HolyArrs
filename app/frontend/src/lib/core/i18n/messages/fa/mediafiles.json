@@ -38,6 +38,8 @@
 	"mediafiles.dialogs.search": "جستجو",
 	"mediafiles.dialogs.missingOne": "جستجوی {n} عنوان کم‌شده؟",
 	"mediafiles.dialogs.missingMany": "جستجوی {n} عنوان کم‌شده؟",
+	"mediafiles.dialogs.betterOne": "جستجوی نسخه بهتر برای {n} عنوان؟",
+	"mediafiles.dialogs.betterMany": "جستجوی نسخه بهتر برای {n} عنوان؟",
 	"mediafiles.dialogs.missingNote": "فقط عنوان‌های نگه‌داری‌شده، چندتا چندتا. پیشرفت در خانه.",
 	"mediafiles.dialogs.saveFilter": "ذخیره این فیلتر",
 	"mediafiles.dialogs.name": "نام",

@@ -38,6 +38,8 @@
 	"mediafiles.dialogs.search": "Шукати",
 	"mediafiles.dialogs.missingOne": "Шукати {n} відсутній тайтл?",
 	"mediafiles.dialogs.missingMany": "Шукати відсутні тайтли ({n})?",
+	"mediafiles.dialogs.betterOne": "Шукати кращу копію {n} тайтлу?",
+	"mediafiles.dialogs.betterMany": "Шукати кращі копії тайтлів ({n})?",
 	"mediafiles.dialogs.missingNote": "Лише тайтли, за якими стежимо за оновленнями, по кілька за раз. Перебіг — на Головній.",
 	"mediafiles.dialogs.saveFilter": "Зберегти цей фільтр",
 	"mediafiles.dialogs.name": "Назва",

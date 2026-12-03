@@ -38,6 +38,8 @@
 	"mediafiles.dialogs.search": "Ieškoti",
 	"mediafiles.dialogs.missingOne": "Ieškoti {n} trūkstamo kūrinio?",
 	"mediafiles.dialogs.missingMany": "Ieškoti trūkstamų kūrinių ({n})?",
+	"mediafiles.dialogs.betterOne": "Ieškoti geresnės kopijos {n} kūriniui?",
+	"mediafiles.dialogs.betterMany": "Ieškoti geresnių kopijų kūriniams ({n})?",
 	"mediafiles.dialogs.missingNote": "Tik laikomi kūriniai, po kelis. Eiga Pradžioje.",
 	"mediafiles.dialogs.saveFilter": "Išsaugoti šį filtrą",
 	"mediafiles.dialogs.name": "Pavadinimas",

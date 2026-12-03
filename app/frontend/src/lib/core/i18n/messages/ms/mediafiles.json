@@ -38,6 +38,8 @@
 	"mediafiles.dialogs.search": "Cari",
 	"mediafiles.dialogs.missingOne": "Cari {n} tajuk yang hilang?",
 	"mediafiles.dialogs.missingMany": "Cari {n} tajuk yang hilang?",
+	"mediafiles.dialogs.betterOne": "Cari salinan lebih baik untuk {n} tajuk?",
+	"mediafiles.dialogs.betterMany": "Cari salinan lebih baik untuk {n} tajuk?",
 	"mediafiles.dialogs.missingNote": "Tajuk yang dikekalkan sahaja, beberapa pada satu masa. Kemajuan di Utama.",
 	"mediafiles.dialogs.saveFilter": "Simpan penapis ini",
 	"mediafiles.dialogs.name": "Nama",

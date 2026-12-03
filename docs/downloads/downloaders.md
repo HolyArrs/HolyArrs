@@ -39,7 +39,7 @@ If HolyArrs and the Downloader run in separate containers and see the download f
 
 | App | What to enter | Where to find it |
 |---|---|---|
-| qBittorrent | **API key** (qBittorrent 5.2 or newer) or **Username and password** | Options > Web UI |
+| qBittorrent | **API key** (qBittorrent 5.2 or newer) or **Username and password**. Leave both empty when qBittorrent lets HolyArrs in without signing in (Bypass authentication for clients on localhost or in whitelisted IP subnets) | Options > Web UI |
 | Transmission | Username and password, empty if it asks for none | Transmission settings |
 | Deluge | Web UI password, no username | Deluge Web UI |
 | rTorrent | Username and password of the web server in front of rTorrent, empty if it asks for none | Your web server or seedbox settings |

@@ -71,6 +71,8 @@ func (h *Handlers) sourceFrom(w http.ResponseWriter, r *http.Request, in *Migrat
 		webserver.Fail(w, http.StatusBadRequest, "the body must be JSON naming the app and an address or a backup path")
 		return Source{}, secretsfile.MoveCredentialVersion{}, false
 	}
+	in.Key = strings.TrimSpace(in.Key)
+	in.Username = strings.TrimSpace(in.Username)
 	if !ValidKind(in.Kind) {
 		webserver.Fail(w, http.StatusBadRequest, "unknown app; pick one of radarr, sonarr, lidarr, prowlarr, bazarr, seerr, overseerr, qbittorrent, sabnzbd")
 		return Source{}, secretsfile.MoveCredentialVersion{}, false
@@ -96,7 +98,7 @@ func (h *Handlers) sourceFrom(w http.ResponseWriter, r *http.Request, in *Migrat
 			webserver.Fail(w, http.StatusBadRequest, "there is no saved key for this app at this address; type its key")
 			return Source{}, secretsfile.MoveCredentialVersion{}, false
 		}
-		in.URL, in.Key, in.Username, in.Password, in.AllowLocal, savedID = c.Address, c.APIKey, c.Username, c.Password, c.AllowLocalNetwork, id
+		in.URL, in.Key, in.Username, in.Password, in.AllowLocal, savedID = c.Address, strings.TrimSpace(c.APIKey), strings.TrimSpace(c.Username), c.Password, c.AllowLocalNetwork, id
 	}
 	if in.LinkedFrom != nil && in.Key == "" && in.Path == "" && !in.UseSavedKey {
 		if !h.linkedKey(w, r, in) {

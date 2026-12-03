@@ -38,6 +38,8 @@
 	"mediafiles.dialogs.search": "Hae",
 	"mediafiles.dialogs.missingOne": "Haetaanko {n} puuttuvaa nimikettä?",
 	"mediafiles.dialogs.missingMany": "Haetaanko {n} puuttuvaa nimikettä?",
+	"mediafiles.dialogs.betterOne": "Haetaanko parempi kopio {n} nimikkeelle?",
+	"mediafiles.dialogs.betterMany": "Haetaanko paremmat kopiot {n} nimikkeelle?",
 	"mediafiles.dialogs.missingNote": "Vain ajan tasalla pidettävät nimikkeet, muutama kerrallaan. Edistyminen Kodissa.",
 	"mediafiles.dialogs.saveFilter": "Tallenna tämä suodatin",
 	"mediafiles.dialogs.name": "Nimi",

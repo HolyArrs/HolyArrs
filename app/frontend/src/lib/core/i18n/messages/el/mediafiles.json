@@ -38,6 +38,8 @@
 	"mediafiles.dialogs.search": "Αναζήτηση",
 	"mediafiles.dialogs.missingOne": "Αναζήτηση για {n} τίτλο που λείπει;",
 	"mediafiles.dialogs.missingMany": "Αναζήτηση για {n} τίτλους που λείπουν;",
+	"mediafiles.dialogs.betterOne": "Αναζήτηση για καλύτερο αντίγραφο {n} τίτλου;",
+	"mediafiles.dialogs.betterMany": "Αναζήτηση για καλύτερα αντίγραφα {n} τίτλων;",
 	"mediafiles.dialogs.missingNote": "Μόνο οι τίτλοι που διατηρούνται, λίγοι κάθε φορά. Η πρόοδος στην Αρχική.",
 	"mediafiles.dialogs.saveFilter": "Αποθήκευση αυτού του φίλτρου",
 	"mediafiles.dialogs.name": "Όνομα",

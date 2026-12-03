@@ -38,6 +38,8 @@
 	"mediafiles.dialogs.search": "Ara",
 	"mediafiles.dialogs.missingOne": "{n} eksik başlık aransın mı?",
 	"mediafiles.dialogs.missingMany": "{n} eksik başlık aransın mı?",
+	"mediafiles.dialogs.betterOne": "{n} başlık için daha iyi kopya aransın mı?",
+	"mediafiles.dialogs.betterMany": "{n} başlık için daha iyi kopya aransın mı?",
 	"mediafiles.dialogs.missingNote": "Yalnızca güncel tutulan başlıklar, birkaçı birden. İlerleme Ana sayfada.",
 	"mediafiles.dialogs.saveFilter": "Bu filtreyi kaydet",
 	"mediafiles.dialogs.name": "Ad",
