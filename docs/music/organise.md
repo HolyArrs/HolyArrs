@@ -118,6 +118,8 @@ Artists land in one of 6 groups: Matched, Unsure, Not matched, Already in the Li
 
 </details>
 
+To include one album or EP without changing the artist's album kinds, open the artist's **Library** tab, choose **Not included**, and press **Include** on that release. This also restores an album you previously removed. HolyArrs keeps it up to date and refreshes its tracks; other excluded releases stay excluded. The album's own Library page has the same **Include** button.
+
 ## Related
 
 - [Music naming reference](naming-reference.md)
