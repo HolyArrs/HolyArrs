@@ -522,3 +522,18 @@ func pointer[T any](v T) *T { return &v }
 func errorsIs(err, target error) bool {
 	return err != nil && (err == target || strings.Contains(fmt.Sprint(err), target.Error()))
 }
+
+// A saved issuer that differs from the provider's only by a trailing slash still signs in (#1260).
+func TestOIDCDiscoveryAcceptsTrailingSlashDifference(t *testing.T) {
+	provider := newFakeOIDC(t)
+	opt := provider.options()
+	opt.Issuer += "/"
+	r, err := newOIDCRuntime(opt)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer r.close()
+	if _, _, err := r.begin(context.Background(), time.Now(), "ip:test", 0, "", false); err != nil {
+		t.Fatalf("issuer with extra slash: %v", err)
+	}
+}

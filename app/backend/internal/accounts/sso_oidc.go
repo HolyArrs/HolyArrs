@@ -152,7 +152,18 @@ func (r *oidcRuntime) discoverProvider(done chan struct{}) {
 		return
 	}
 	discoveryCtx = oidc.ClientContext(discoveryCtx, r.client)
-	provider, err := oidc.NewProvider(discoveryCtx, r.opt.Issuer)
+	issuerNow := r.opt.Issuer
+	provider, err := oidc.NewProvider(discoveryCtx, issuerNow)
+	// Providers differ on a trailing slash (Authelia has none, Authentik has one); accept the other form when only that differs.
+	if err != nil && strings.Contains(err.Error(), "did not match the issuer URL returned") {
+		alt := strings.TrimSuffix(issuerNow, "/")
+		if alt == issuerNow {
+			alt += "/"
+		}
+		if p2, err2 := oidc.NewProvider(discoveryCtx, alt); err2 == nil {
+			provider, err, issuerNow = p2, nil, alt
+		}
+	}
 	if err != nil {
 		logOIDCDiscoveryFailure(time.Now(), err)
 		r.mu.Lock()
@@ -168,7 +179,7 @@ func (r *oidcRuntime) discoverProvider(done chan struct{}) {
 		JWKSURI               string `json:"jwks_uri"`
 		UserInfo              string `json:"userinfo_endpoint"`
 	}
-	if provider.Claims(&metadata) != nil || metadata.Issuer != r.opt.Issuer ||
+	if provider.Claims(&metadata) != nil || metadata.Issuer != issuerNow ||
 		!oidcEndpointAllowed(r.issuer, metadata.AuthorizationEndpoint) ||
 		!oidcEndpointAllowed(r.issuer, metadata.TokenEndpoint) ||
 		!oidcEndpointAllowed(r.issuer, metadata.JWKSURI) {
