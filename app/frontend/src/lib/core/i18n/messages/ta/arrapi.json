@@ -87,6 +87,7 @@
 	"arrapi.aiApprove.noneBody": "AI செயலி உங்களுக்காக ஏதாவது செய்யக் கேட்டால், அது இங்கே தோன்றும்.",
 	"arrapi.aiApprove.askMovie": "{name} திரைப்படத்தைக் கோரு",
 	"arrapi.aiApprove.askShow": "{name} தொடரைக் கோரு",
+	"arrapi.aiApprove.pluginTool": "செருகுநிரல் கருவி {tool} ஐப் பயன்படுத்து",
 	"arrapi.aiApprove.via": "{client} இலிருந்து",
 	"arrapi.aiApprove.anApp": "ஒரு AI செயலி",
 	"arrapi.aiApprove.waits": "இன்னும் {min} நிமி. காத்திருக்கும்",

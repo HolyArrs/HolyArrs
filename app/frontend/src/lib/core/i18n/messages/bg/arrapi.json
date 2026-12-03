@@ -87,6 +87,7 @@
 	"arrapi.aiApprove.noneBody": "Когато ИИ приложение поиска да направи нещо за вас, то се показва тук.",
 	"arrapi.aiApprove.askMovie": "Заявка за филма {name}",
 	"arrapi.aiApprove.askShow": "Заявка за сериала {name}",
+	"arrapi.aiApprove.pluginTool": "Използване на инструмента на добавката {tool}",
 	"arrapi.aiApprove.via": "От {client}",
 	"arrapi.aiApprove.anApp": "ИИ приложение",
 	"arrapi.aiApprove.waits": "Чака още {min} мин",

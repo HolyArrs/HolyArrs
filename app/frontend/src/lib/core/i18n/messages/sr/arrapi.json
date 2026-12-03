@@ -87,6 +87,7 @@
 	"arrapi.aiApprove.noneBody": "Када апликација вештачке интелигенције затражи да нешто уради за вас, појавиће се овде.",
 	"arrapi.aiApprove.askMovie": "Затражи филм {name}",
 	"arrapi.aiApprove.askShow": "Затражи серију {name}",
+	"arrapi.aiApprove.pluginTool": "Користи алат додатка {tool}",
 	"arrapi.aiApprove.via": "Од {client}",
 	"arrapi.aiApprove.anApp": "апликација вештачке интелигенције",
 	"arrapi.aiApprove.waits": "Чека још {min} мин",

@@ -7,7 +7,7 @@
 	import { api, message } from '#lib/core/api.ts';
 
 	// An AI app asked to do something as this person; it waits here until they approve or deny it.
-	type Item = { token: string; tool: string; client: string; approved: boolean; expires_in_s: number; tmdb_id?: string; kind?: string; name?: string; year?: number };
+	type Item = { token: string; tool: string; client: string; approved: boolean; expires_in_s: number; tmdb_id?: string; kind?: string; name?: string; year?: number; plugin_tool?: string; args?: string };
 
 	let items = $state<Item[] | null>(null);
 	let error = $state('');
@@ -38,6 +38,7 @@
 	}
 
 	const label = (it: Item) => {
+		if (it.plugin_tool) return t('arrapi.aiApprove.pluginTool', { tool: it.plugin_tool });
 		const name = it.name ? (it.year ? `${it.name} (${it.year})` : it.name) : `TMDB ${it.tmdb_id ?? ''}`;
 		return it.kind === 'show' ? t('arrapi.aiApprove.askShow', { name }) : t('arrapi.aiApprove.askMovie', { name });
 	};
@@ -58,6 +59,7 @@
 		{#each items as it (it.token)}
 			<div class="card" data-testid="ai-approve-item">
 				<h2>{label(it)}</h2>
+				{#if it.plugin_tool && it.args && it.args !== '{}'}<pre class="args" data-testid="ai-approve-args">{it.args}</pre>{/if}
 				<p class="small muted">
 					{t('arrapi.aiApprove.via', { client: it.client || t('arrapi.aiApprove.anApp') })} · {t('arrapi.aiApprove.waits', { min: Math.max(1, Math.ceil(it.expires_in_s / 60)) })}
 				</p>
@@ -93,6 +95,17 @@
 		font-weight: 500;
 		margin: 0 0 var(--s-2);
 		overflow-wrap: anywhere;
+	}
+	.args {
+		margin: 0 0 var(--s-2);
+		padding: var(--s-2) var(--s-3);
+		border-radius: var(--r-sm, 6px);
+		background: var(--surface-2, rgba(255, 255, 255, 0.05));
+		font-size: var(--text-sm, 13px);
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+		max-height: 240px;
+		overflow: auto;
 	}
 	.row {
 		display: flex;

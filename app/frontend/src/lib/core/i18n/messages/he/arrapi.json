@@ -87,6 +87,7 @@
 	"arrapi.aiApprove.noneBody": "כשאפליקציית בינה מלאכותית תבקש לעשות משהו בשבילך, זה יופיע כאן.",
 	"arrapi.aiApprove.askMovie": "בקשת הסרט {name}",
 	"arrapi.aiApprove.askShow": "בקשת הסדרה {name}",
+	"arrapi.aiApprove.pluginTool": "שימוש בכלי התוסף {tool}",
 	"arrapi.aiApprove.via": "מאת {client}",
 	"arrapi.aiApprove.anApp": "אפליקציית בינה מלאכותית",
 	"arrapi.aiApprove.waits": "ממתין עוד {min} דק׳",

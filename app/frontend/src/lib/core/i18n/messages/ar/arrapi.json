@@ -87,6 +87,7 @@
 	"arrapi.aiApprove.noneBody": "عندما يطلب تطبيق ذكاء اصطناعي فعل شيء نيابةً عنك، يظهر هنا.",
 	"arrapi.aiApprove.askMovie": "طلب الفيلم {name}",
 	"arrapi.aiApprove.askShow": "طلب المسلسل {name}",
+	"arrapi.aiApprove.pluginTool": "استخدام أداة الإضافة {tool}",
 	"arrapi.aiApprove.via": "من {client}",
 	"arrapi.aiApprove.anApp": "تطبيق ذكاء اصطناعي",
 	"arrapi.aiApprove.waits": "ينتظر {min} دقيقة أخرى",

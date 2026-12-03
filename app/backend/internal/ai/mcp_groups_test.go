@@ -150,6 +150,7 @@ func TestPluginToolsNeedTheirBox(t *testing.T) {
 type fakePluginTools struct{}
 
 func (fakePluginTools) List(webserver.Caller) []map[string]any { return nil }
+func (fakePluginTools) Changes(string) bool                    { return false }
 func (fakePluginTools) Call(*http.Request, webserver.Caller, string, map[string]any) (any, error) {
 	return nil, nil
 }

@@ -87,6 +87,7 @@
 	"arrapi.aiApprove.noneBody": "Saat aplikasi AI meminta melakukan sesuatu untuk Anda, akan muncul di sini.",
 	"arrapi.aiApprove.askMovie": "Minta film {name}",
 	"arrapi.aiApprove.askShow": "Minta serial {name}",
+	"arrapi.aiApprove.pluginTool": "Gunakan alat plugin {tool}",
 	"arrapi.aiApprove.via": "Dari {client}",
 	"arrapi.aiApprove.anApp": "aplikasi AI",
 	"arrapi.aiApprove.waits": "Menunggu {min} menit lagi",

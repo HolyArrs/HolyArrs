@@ -87,6 +87,7 @@
 	"arrapi.aiApprove.noneBody": "وقتی یک برنامهٔ هوش مصنوعی بخواهد کاری برای شما انجام دهد، اینجا نشان داده می‌شود.",
 	"arrapi.aiApprove.askMovie": "درخواست فیلم {name}",
 	"arrapi.aiApprove.askShow": "درخواست سریال {name}",
+	"arrapi.aiApprove.pluginTool": "استفاده از ابزار افزونه {tool}",
 	"arrapi.aiApprove.via": "از {client}",
 	"arrapi.aiApprove.anApp": "یک برنامهٔ هوش مصنوعی",
 	"arrapi.aiApprove.waits": "{min} دقیقهٔ دیگر منتظر می‌ماند",

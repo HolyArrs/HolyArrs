@@ -87,6 +87,7 @@
 	"arrapi.aiApprove.noneBody": "Când o aplicație AI cere să facă ceva pentru tine, apare aici.",
 	"arrapi.aiApprove.askMovie": "Cere filmul {name}",
 	"arrapi.aiApprove.askShow": "Cere serialul {name}",
+	"arrapi.aiApprove.pluginTool": "Folosește instrumentul pluginului {tool}",
 	"arrapi.aiApprove.via": "De la {client}",
 	"arrapi.aiApprove.anApp": "o aplicație AI",
 	"arrapi.aiApprove.waits": "Mai așteaptă {min} min",

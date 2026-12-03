@@ -87,6 +87,7 @@
 	"arrapi.aiApprove.noneBody": "Kai DI programa paprašys ką nors padaryti už jus, tai bus rodoma čia.",
 	"arrapi.aiApprove.askMovie": "Prašyti filmo {name}",
 	"arrapi.aiApprove.askShow": "Prašyti serialo {name}",
+	"arrapi.aiApprove.pluginTool": "Naudoti papildinio įrankį {tool}",
 	"arrapi.aiApprove.via": "Nuo {client}",
 	"arrapi.aiApprove.anApp": "DI programa",
 	"arrapi.aiApprove.waits": "Lauks dar {min} min.",
