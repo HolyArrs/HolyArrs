@@ -466,7 +466,7 @@ func Parse(name string, h Hints) Result {
 			}
 		}
 	}
-	end := first
+	end, toks := first, yearAfterLanguage(&r, toks, first, yearAt)
 	if yearAt >= 0 {
 		end = yearAt
 		// "Title - 2003": the dash only sets the year apart.
@@ -475,7 +475,7 @@ func Parse(name string, h Hints) Result {
 		}
 		y, _ := strconv.Atoi(toks[yearAt])
 		r.Year = sure(y)
-	} else {
+	} else if r.Year.Value == 0 {
 		r.Year.Conf = Unknown
 	}
 	r.KanaTitle = kanaReading(toks[:end])
@@ -484,7 +484,7 @@ func Parse(name string, h Hints) Result {
 		title = m[2] + " " + m[1]
 	}
 	r.Title = sure(title)
-	if yearAt < 0 && end == 1 && reNumber(toks[0]) {
+	if r.Year.Value == 0 && end == 1 && reNumber(toks[0]) {
 		// "1871.1080p": the number is the title, the year is open.
 		r.Year.Conf = Guess
 		r.Title.Conf = Likely
@@ -520,50 +520,12 @@ func sitePrefixLen(s string) int {
 	return m[1]
 }
 
-func sure[T any](v T) Field[T] { return Field[T]{v, Sure} }
-
-func likely[T any](v T) Field[T] { return Field[T]{v, Likely} }
-
 func setOf(words ...string) map[string]bool {
 	m := make(map[string]bool, len(words))
 	for _, w := range words {
 		m[w] = true
 	}
 	return m
-}
-
-// splitTagPairs splits a word like "WEBDL-1080p" or "Bluray-720p" (the
-// old apps' quality word) into its two tags; other words stay as they are.
-func splitTagPairs(toks []string) []string {
-	out := make([]string, 0, len(toks))
-	for _, t := range toks {
-		if a, b, ok := strings.Cut(t, "-"); ok && a != "" && b != "" && !tagWords[strings.ToLower(t)] && (isTag(a) || isOldAppSource(a) || strings.EqualFold(a, "hybrid")) && tagRun(b) {
-			out = append(out, a)
-			out = append(out, strings.Split(b, "-")...)
-			continue
-		}
-		out = append(out, t)
-	}
-	return out
-}
-
-// tagRun says every dash-joined part of s is a tag ("Remux-2160p").
-func tagRun(s string) bool {
-	for p := range strings.SplitSeq(s, "-") {
-		if p == "" || !isTag(p) && !isOldAppSource(p) {
-			return false
-		}
-	}
-	return true
-}
-
-// isOldAppSource is a source word only the old apps' quality names use.
-func isOldAppSource(tok string) bool {
-	switch strings.ToLower(tok) {
-	case "webdl", "bluray", "remux", "hdtv", "sdtv", "webrip":
-		return true
-	}
-	return false
 }
 
 func isTag(tok string) bool {
@@ -646,9 +608,10 @@ func readTags(r *Result, tags []string, flags map[string]bool, h Hints) {
 	}
 	isSub := func(t string) bool {
 		t = strings.ToLower(t)
-		return t == "sub" || t == "subs" || t == "subtitle" || t == "subtitles"
+		return t == "sub" || t == "subs" || t == "subbed" || t == "subtitle" || t == "subtitles" || t == "subtitled"
 	}
 	var langToks []string // original case: upper-case-only codes need it
+	var subLangs []string // languages the name gives as subtitles
 	for i, t := range words {
 		if isSub(t) {
 			if i > 0 && words[i-1] == "|" {
@@ -657,6 +620,12 @@ func readTags(r *Result, tags []string, flags map[string]bool, h Hints) {
 			// "ENG.SUBS", "Kor.Eng.Sub": the languages right before are
 			// subtitles. Reading goes on after the sub word, like Sonarr.
 			for len(langToks) > 0 && isLangWord(langToks[len(langToks)-1]) {
+				lt := strings.ToLower(langToks[len(langToks)-1])
+				if c, ok := langWords[lt]; ok {
+					subLangs = append(subLangs, c)
+				} else if c, ok := moreLangWords[lt]; ok {
+					subLangs = append(subLangs, c)
+				}
 				langToks = langToks[:len(langToks)-1]
 			}
 			langToks = append(langToks, t) // keeps "Thai Sub 1080p" a note too
@@ -699,6 +668,13 @@ func readTags(r *Result, tags []string, flags map[string]bool, h Hints) {
 			addLang(code)
 		}
 	}
+	// OmU / OmdU / OmeU (original with subtitles): the audio is the original
+	// language, so German there is the subtitle, not the audio.
+	if has("omu", "omdu", "omeu") {
+		flags["original"] = true
+		r.Languages = slices.DeleteFunc(r.Languages, func(c string) bool { return c == "de" })
+		subLangs = append(subLangs, "de")
+	}
 	// ORIG / ORIGINAL: the original language is in the Release too.
 	if has("orig", "original") {
 		flags["original"] = true
@@ -733,6 +709,9 @@ func readTags(r *Result, tags []string, flags map[string]bool, h Hints) {
 	// release there has (before the original-language fallback).
 	if len(r.Languages) == 0 {
 		for _, code := range h.NoLanguage {
+			if slices.Contains(subLangs, code) {
+				continue // "German.Subbed" on a German Source is not German audio
+			}
 			addLang(code)
 		}
 	}

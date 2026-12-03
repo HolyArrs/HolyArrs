@@ -406,6 +406,8 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	if err := metadata.TrailerStandIns(); err != nil {
 		return err
 	}
+	// Your own keys: the kept music packages stop syncing, so MusicBrainz answers.
+	hosted.Service.PackagesOff = hosted.Modes.Direct
 	hosted.Disk = metadata.LookupCache{Store: s}
 	hosted.Modes.LoadMode(ctx, s.Read())
 	// "Count this install" is set before the Job queue starts: a Job's
