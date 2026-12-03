@@ -68,6 +68,8 @@ test('a member asks for a movie from a phone and sees it on the Requests page', 
 	await expect(kim).toHaveURL(/\/$/);
 
 	await kim.goto('/account');
+	// A member's Alerts card keeps its fields under Advanced.
+	await kim.locator('#alerts-me').getByTestId('advanced').locator('summary').click();
 	await kim.getByLabel('Discord user ID').fill(kimDiscord);
 	await kim.getByTestId('savebar').getByRole('button', { name: 'Save' }).click();
 	await expect(kim.getByText('Alert settings saved')).toBeVisible();
