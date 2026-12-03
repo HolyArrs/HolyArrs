@@ -36,3 +36,38 @@ func TestDropStaleRelease(t *testing.T) {
 		}
 	}
 }
+
+// Which reads count as a file replaced in place (#1184).
+func TestFileReplacedInPlace(t *testing.T) {
+	stamp := func(size int64, mod string, res string) map[string]any {
+		m := map[string]any{"inspection_size": size, "inspection_modified": mod}
+		if res != "" {
+			m["resolution"] = res
+		}
+		return m
+	}
+	cases := []struct {
+		name    string
+		old     map[string]any
+		quality int
+		fresh   map[string]any
+		want    bool
+	}{
+		{"stamped, same file", stamp(10, "1", "1080p"), 1080, stamp(10, "1", "1080p"), false},
+		{"stamped, new size", stamp(10, "1", "1080p"), 1080, stamp(20, "1", "1080p"), true},
+		{"stamped, new time", stamp(10, "1", "1080p"), 1080, stamp(10, "2", "1080p"), true},
+		{"no stamp, header 1080p to 2160p", map[string]any{"resolution": "1080p"}, 1080, stamp(20, "2", "2160p"), true},
+		{"no stamp, same resolution", map[string]any{"resolution": "1080p"}, 1080, stamp(20, "2", "1080p"), false},
+		{"no stamp, no header, quality 1080 to 2160p", map[string]any{}, 1080, stamp(20, "2", "2160p"), true},
+		{"no stamp, no header, unknown quality", map[string]any{}, 0, stamp(20, "2", "2160p"), false},
+		{"no stamp, SD 576 vs 480p", map[string]any{"resolution": "576p"}, 576, stamp(20, "2", "480p"), false},
+		{"no stamp, new read has no header", map[string]any{"resolution": "1080p"}, 1080, stamp(20, "2", ""), false},
+		{"nil facts", nil, 1080, stamp(20, "2", "2160p"), true},
+	}
+	for _, c := range cases {
+		f := mediafiles.File{MediaInfo: c.old, Quality: mediafiles.Quality{Resolution: c.quality}}
+		if got := fileReplacedInPlace(f, c.fresh); got != c.want {
+			t.Errorf("%s: got %v, want %v", c.name, got, c.want)
+		}
+	}
+}

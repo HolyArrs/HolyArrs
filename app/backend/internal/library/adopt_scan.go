@@ -229,7 +229,7 @@ func (s *Service) rescanFolder(ctx context.Context, lf mediafiles.LibraryFolder,
 			backfill := *backfillLeft > 0 && importer.NeedsFacts(f.MediaInfo)
 			if info, changed := InspectLibraryVideo(lf.Path, f.RelativePath, f.MediaInfo, backfill); changed {
 				update := s.updateFileInspection
-				if fileReplacedInPlace(f.MediaInfo, info) {
+				if fileReplacedInPlace(f, info) {
 					update = s.updateReplacedFile
 				}
 				if err := update(ctx, f.ID, info, by); err != nil {

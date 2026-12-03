@@ -163,3 +163,30 @@ func TestRescanKeepsFactsOfSameQualityFile(t *testing.T) {
 		}
 	}
 }
+
+// A file adopted before facts carried a size and time stamp, then replaced
+// by a 2160p one: its first stamped read still judges it as the new file,
+// and the next rescan has nothing left to fix (#1184).
+func TestRescanRereadsReplacedFileWithoutStamp(t *testing.T) {
+	svc, s, full, fid, slotID := replacedEpisode(t)
+	err := s.Write(context.Background(), func(tx *sql.Tx) error {
+		_, err := tx.Exec(`UPDATE files SET media_info = json_remove(media_info, '$.inspection_size', '$.inspection_modified') WHERE id = ?`, fid)
+		return err
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	writeSizedMP4(t, full, 3840, 2160, 500, now.Add(-time.Hour))
+	for i := 0; i < 2; i++ {
+		if _, err := svc.Rescan(context.Background(), domain.System); err != nil {
+			t.Fatal(err)
+		}
+		f := fileRow(t, s, fid)
+		if f.Quality.Resolution != 2160 || f.MediaInfo["resolution"] != "2160p" {
+			t.Fatalf("rescan %d: quality %+v, resolution %v", i+1, f.Quality, f.MediaInfo["resolution"])
+		}
+		if sl := slotRow(t, s, slotID); !sl.GoodEnough {
+			t.Fatalf("rescan %d: slot %+v", i+1, sl)
+		}
+	}
+}
