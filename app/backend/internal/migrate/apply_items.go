@@ -737,7 +737,7 @@ func (r *run) downloaderKey(d *DownloaderPlan) (secretsfile.MoveCredential, stri
 	if kind == QBittorrent {
 		return c, c.Password
 	}
-	return c, c.APIKey
+	return c, strings.TrimSpace(c.APIKey)
 }
 
 // originOf is scheme://host:port in lower case (A-Z only, see outbound.Origin),
