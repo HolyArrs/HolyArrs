@@ -2499,5 +2499,7 @@
 	"server.mediaservers.the-rule-could-not-be-read": "regula nu a putut fi citită",
 	"server.health.only-the-owner-may-change-the-2": "doar proprietarul poate schimba nivelul jurnalului",
 	"server.library.emptied-from-in-the-holding-folder-2": "{k} golite din {day} în dosarul de păstrare al {folder}",
-	"server.requests.the-owner-has-not-turned-on-2": "proprietarul nu a pornit adăugarea în listele de urmărire Plex în Regulile pentru cereri"
+	"server.requests.the-owner-has-not-turned-on-2": "proprietarul nu a pornit adăugarea în listele de urmărire Plex în Regulile pentru cereri",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} a refuzat să elimine descărcarea: {why}. HolyArrs nu mai cere: elimin-o din nou păstrând fișierele sau anulează eliminarea",
+	"server.downloads.removal-cancelled-the-download-stays-in": "Eliminare anulată; descărcarea rămâne în {name}"
 }

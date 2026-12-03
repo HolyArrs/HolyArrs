@@ -579,6 +579,7 @@ func (s *Searcher) wantedTitleRefs(ctx context.Context) ([]mediafiles.TitleRef, 
 	}
 	copies := map[int64]copySources{}
 	refs := titleRefs(titles)
+	s.withSeasonNames(ctx, refs)
 	for i := range refs {
 		refs[i].RuleTags = ruleTags[refs[i].ID]
 		kind := titles[i].Kind
@@ -614,6 +615,7 @@ func (s *Searcher) dropUnmatched(ctx context.Context, fs []found, drops *feedDro
 		return err
 	}
 	refs := titleRefs(titles)
+	s.withSeasonNames(ctx, refs)
 	hasShow := slices.ContainsFunc(refs, func(r mediafiles.TitleRef) bool { return r.Kind == "show" })
 	hasArtist := slices.ContainsFunc(refs, func(r mediafiles.TitleRef) bool { return r.Kind == "artist" })
 	for _, f := range fs {

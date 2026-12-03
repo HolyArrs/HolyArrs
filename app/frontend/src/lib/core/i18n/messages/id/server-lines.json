@@ -2499,5 +2499,7 @@
 	"server.mediaservers.the-rule-could-not-be-read": "aturan tidak bisa dibaca",
 	"server.health.only-the-owner-may-change-the-2": "hanya pemilik yang boleh mengubah tingkat log",
 	"server.library.emptied-from-in-the-holding-folder-2": "{k} dikosongkan dari {day} di folder penampungan {folder}",
-	"server.requests.the-owner-has-not-turned-on-2": "pemilik belum menyalakan penambahan ke watchlist Plex di Aturan permintaan"
+	"server.requests.the-owner-has-not-turned-on-2": "pemilik belum menyalakan penambahan ke watchlist Plex di Aturan permintaan",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} menolak menghapus unduhan: {why}. HolyArrs berhenti meminta: hapus lagi dengan menyimpan filenya, atau batalkan penghapusan",
+	"server.downloads.removal-cancelled-the-download-stays-in": "Penghapusan dibatalkan; unduhan tetap ada di {name}"
 }
