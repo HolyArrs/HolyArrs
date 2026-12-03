@@ -8,6 +8,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"log"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
@@ -241,12 +242,55 @@ func num(args map[string]any, k string) int64 {
 	return n
 }
 
+// toolSearch is the plain-words search. A plain name is looked up outside
+// the Library the way the Search page does, as movies and shows. When an
+// outside lookup fails (the metadata server down, say) and nothing else
+// was found, that is an error, so an empty list never reads as "no such
+// title"; whatever was found still comes back, with metadata_unavailable
+// set.
 func toolSearch(h *Handlers, r *http.Request, who webserver.Caller, args map[string]any) (any, error) {
-	q := str(args, "query")
+	q := clean(str(args, "query"), 200)
 	if q == "" {
 		return nil, failure{"send a query"}
 	}
-	return h.read(r, who, "/api/v1/search?q="+url.QueryEscape(clean(q, 200)))
+	v, err := h.read(r, who, "/api/v1/search?q="+url.QueryEscape(q))
+	out, ok := v.(map[string]any)
+	if err != nil || !ok {
+		return v, err
+	}
+	why, _ := out["note"].(string)
+	titles, _ := out["titles"].([]any)
+	found := len(titles) > 0
+	if query, _ := out["query"].(map[string]any); query["plain"] == true {
+		for _, l := range []struct {
+			part      parts.Part
+			path, key string
+		}{{parts.Movies, "/api/v1/titles/lookup?term=", "movies"}, {parts.Shows, "/api/v1/shows/lookup?term=", "shows"}} {
+			if !h.partOn(l.part) {
+				continue
+			}
+			v, err := h.read(r, who, l.path+url.QueryEscape(q))
+			m, _ := v.(map[string]any)
+			switch {
+			case err != nil:
+				why = err.Error()
+			case m["source_off"] == true: // lookups are off on this install
+				why, _ = m["note"].(string)
+			default:
+				out["more_"+l.key] = m[l.key]
+				found = true
+			}
+		}
+	}
+	if why == "" {
+		return out, nil
+	}
+	log.Printf("ai: search_titles could not look outside the Library: %s", why)
+	if !found {
+		return nil, failure{why}
+	}
+	out["metadata_unavailable"], out["note"] = true, why
+	return out, nil
 }
 
 func toolLibrary(h *Handlers, r *http.Request, who webserver.Caller, args map[string]any) (any, error) {
@@ -294,8 +338,17 @@ func toolMyAsks(h *Handlers, r *http.Request, who webserver.Caller, _ map[string
 	return out, nil
 }
 
+// toolHealth is the parts' states, with the metadata server's.
 func toolHealth(h *Handlers, r *http.Request, who webserver.Caller, _ map[string]any) (any, error) {
-	return h.read(r, who, "/api/v1/health/states")
+	v, err := h.read(r, who, "/api/v1/health/states")
+	out, ok := v.(map[string]any)
+	if err != nil || !ok {
+		return v, err
+	}
+	if m, err := h.read(r, who, "/api/v1/metadata/health"); err == nil {
+		out["metadata_server"] = m
+	}
+	return out, nil
 }
 
 // confirmStep is the first or second call of an action. On the first it

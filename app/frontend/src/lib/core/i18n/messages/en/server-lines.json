@@ -2493,5 +2493,7 @@
 	"server.accounts.this-issuer-is-on-your-local": "this issuer is on your local network; set HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true to allow it",
 	"server.library.library-folder-of-files-are-gone-2": "Library folder {label}: {gone} of {known} files are gone at once; is a drive or share not mounted? No file was marked missing",
 	"server.health.only-the-owner-may-change-the-2": "only the owner may change the log level",
-	"server.library.emptied-from-in-the-holding-folder-2": "Emptied {k} from {day} in the holding folder of {folder}"
+	"server.library.emptied-from-in-the-holding-folder-2": "Emptied {k} from {day} in the holding folder of {folder}",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} refused to remove the download: {why}. HolyArrs stops asking: remove it again keeping its files, or cancel the removal",
+	"server.downloads.removal-cancelled-the-download-stays-in": "Removal cancelled; the download stays in {name}"
 }

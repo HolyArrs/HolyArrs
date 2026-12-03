@@ -2493,5 +2493,7 @@
 	"server.library.library-folder-of-files-are-gone-2": "Library folder {label}: {gone} sa {known} file ang sabay-sabay na nawala; hindi ba naka-mount ang drive o share? Walang file na namarkahang nawawala",
 	"server.health.only-the-owner-may-change-the-2": "ang may-ari lang ang puwedeng magpalit ng antas ng log",
 	"server.library.emptied-from-in-the-holding-folder-2": "Inalis ang {k} mula sa {day} sa holding folder ng {folder}",
-	"server.requests.the-owner-has-not-turned-on-2": "hindi in-on ng owner ang pagdagdag sa mga Plex watchlist sa Mga panuntunan sa request"
+	"server.requests.the-owner-has-not-turned-on-2": "hindi in-on ng owner ang pagdagdag sa mga Plex watchlist sa Mga panuntunan sa request",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "Tumanggi ang {name} na alisin ang download: {why}. Hihinto na ang HolyArrs sa paghiling: alisin ito ulit nang pinapanatili ang mga file, o kanselahin ang pag-alis",
+	"server.downloads.removal-cancelled-the-download-stays-in": "Kinansela ang pag-alis; mananatili ang download sa {name}"
 }

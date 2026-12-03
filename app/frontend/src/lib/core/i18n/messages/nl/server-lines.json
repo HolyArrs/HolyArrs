@@ -2493,5 +2493,7 @@
 	"server.library.library-folder-of-files-are-gone-2": "Bibliotheekmap {label}: {gone} van {known} bestanden zijn ineens weg; is een schijf of share niet gemount? Er is geen bestand als ontbrekend gemarkeerd",
 	"server.health.only-the-owner-may-change-the-2": "alleen de eigenaar mag het logniveau wijzigen",
 	"server.library.emptied-from-in-the-holding-folder-2": "{k} geleegd uit {day} in de map voor vastgehouden bestanden van {folder}",
-	"server.requests.the-owner-has-not-turned-on-2": "de eigenaar heeft toevoegen aan Plex-watchlists niet aangezet in Aanvraagregels"
+	"server.requests.the-owner-has-not-turned-on-2": "de eigenaar heeft toevoegen aan Plex-watchlists niet aangezet in Aanvraagregels",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} weigerde de download te verwijderen: {why}. HolyArrs vraagt het niet meer: verwijder hem opnieuw en houd de bestanden, of annuleer het verwijderen",
+	"server.downloads.removal-cancelled-the-download-stays-in": "Verwijderen geannuleerd; de download blijft in {name}"
 }

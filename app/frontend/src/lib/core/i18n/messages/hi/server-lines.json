@@ -2493,5 +2493,7 @@
 	"server.library.library-folder-of-files-are-gone-2": "लाइब्रेरी फ़ोल्डर {label}: {known} में से {gone} फ़ाइलें एक साथ गायब हैं; कहीं कोई ड्राइव या शेयर माउंट तो नहीं है? कोई फ़ाइल गुम नहीं मानी गई",
 	"server.health.only-the-owner-may-change-the-2": "केवल मालिक लॉग स्तर बदल सकता है",
 	"server.library.emptied-from-in-the-holding-folder-2": "{folder} के होल्डिंग फ़ोल्डर में {day} से {k} खाली किए गए",
-	"server.requests.the-owner-has-not-turned-on-2": "ओनर ने रिक्वेस्ट के नियमों में Plex वॉचलिस्ट में जोड़ना चालू नहीं किया है"
+	"server.requests.the-owner-has-not-turned-on-2": "ओनर ने रिक्वेस्ट के नियमों में Plex वॉचलिस्ट में जोड़ना चालू नहीं किया है",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} ने डाउनलोड हटाने से मना कर दिया: {why}। HolyArrs अब नहीं पूछेगा: फ़ाइलें रखते हुए इसे फिर से हटाएं, या हटाना रद्द करें",
+	"server.downloads.removal-cancelled-the-download-stays-in": "हटाना रद्द किया गया; डाउनलोड {name} में ही रहेगा"
 }

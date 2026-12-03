@@ -2493,5 +2493,7 @@
 	"server.library.library-folder-of-files-are-gone-2": "Φάκελος βιβλιοθήκης {label}: {gone} από {known} αρχεία χάθηκαν ταυτόχρονα· δεν είναι προσαρτημένος κάποιος δίσκος ή κοινόχρηστος φάκελος; Κανένα αρχείο δεν σημάνθηκε ως χαμένο",
 	"server.health.only-the-owner-may-change-the-2": "μόνο ο κάτοχος μπορεί να αλλάξει το επίπεδο καταγραφής",
 	"server.library.emptied-from-in-the-holding-folder-2": "Αδειάστηκαν {k} από {day} στον φάκελο αναμονής του {folder}",
-	"server.requests.the-owner-has-not-turned-on-2": "ο ιδιοκτήτης δεν έχει ενεργοποιήσει την προσθήκη στις λίστες παρακολούθησης Plex στους Κανόνες αιτημάτων"
+	"server.requests.the-owner-has-not-turned-on-2": "ο ιδιοκτήτης δεν έχει ενεργοποιήσει την προσθήκη στις λίστες παρακολούθησης Plex στους Κανόνες αιτημάτων",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "Το «{name}» αρνήθηκε να αφαιρέσει τη λήψη: {why}. Το HolyArrs σταματά να ζητά: αφαιρέστε την ξανά διατηρώντας τα αρχεία της ή ακυρώστε την αφαίρεση",
+	"server.downloads.removal-cancelled-the-download-stays-in": "Η αφαίρεση ακυρώθηκε· η λήψη μένει στο «{name}»"
 }

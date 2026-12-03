@@ -2493,5 +2493,7 @@
 	"server.library.library-folder-of-files-are-gone-2": "مجلد المكتبة {label}: اختفى {gone} من {known} ملفات دفعة واحدة؛ هل قرص أو مشاركة غير مركّبة؟ لم يُعلَّم أي ملف بأنه ناقص",
 	"server.health.only-the-owner-may-change-the-2": "المالك وحده يمكنه تغيير مستوى السجل",
 	"server.library.emptied-from-in-the-holding-folder-2": "أُفرغ {k} من {day} في مجلد الاحتفاظ لـ {folder}",
-	"server.requests.the-owner-has-not-turned-on-2": "لم يفعّل المالك الإضافة إلى قوائم مشاهدة Plex في قواعد الطلبات"
+	"server.requests.the-owner-has-not-turned-on-2": "لم يفعّل المالك الإضافة إلى قوائم مشاهدة Plex في قواعد الطلبات",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "رفض {name} إزالة التنزيل: {why}. يتوقف HolyArrs عن الطلب: أزِله مجددًا مع إبقاء ملفاته، أو ألغِ الإزالة",
+	"server.downloads.removal-cancelled-the-download-stays-in": "أُلغيت الإزالة؛ يبقى التنزيل في {name}"
 }

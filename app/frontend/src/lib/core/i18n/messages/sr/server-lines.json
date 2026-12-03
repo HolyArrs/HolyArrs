@@ -2493,5 +2493,7 @@
 	"server.library.library-folder-of-files-are-gone-2": "Фасцикла библиотеке {label}: {gone} од {known} датотека је нестало одједном; да ли диск или дељење није монтирано? Ниједна датотека није означена као недостајућа",
 	"server.health.only-the-owner-may-change-the-2": "само власник може да промени ниво дневника",
 	"server.library.emptied-from-in-the-holding-folder-2": "Испражњено {k} из {day} у фасцикли за задржавање у {folder}",
-	"server.requests.the-owner-has-not-turned-on-2": "власник није укључио додавање на Plex листе за гледање у Правилима захтева"
+	"server.requests.the-owner-has-not-turned-on-2": "власник није укључио додавање на Plex листе за гледање у Правилима захтева",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} је одбио да уклони преузимање: {why}. HolyArrs престаје да тражи: поново га уклоните и задржите датотеке или откажите уклањање",
+	"server.downloads.removal-cancelled-the-download-stays-in": "Уклањање отказано; преузимање остаје у {name}"
 }

@@ -2493,5 +2493,7 @@
 	"server.library.library-folder-of-files-are-gone-2": "A(z) {label} Médiatár-mappa: {known} fájlból {gone} egyszerre eltűnt; nincs csatolva egy meghajtó vagy megosztás? Egyetlen fájl sem lett hiányzónak jelölve",
 	"server.health.only-the-owner-may-change-the-2": "csak a tulajdonos módosíthatja a naplószintet",
 	"server.library.emptied-from-in-the-holding-folder-2": "{k} kiürítve a(z) {day} mappából a(z) {folder} megőrzési mappájában",
-	"server.requests.the-owner-has-not-turned-on-2": "a tulajdonos nem kapcsolta be a Plex-figyelőlistákra való felvételt a Kérési szabályokban"
+	"server.requests.the-owner-has-not-turned-on-2": "a tulajdonos nem kapcsolta be a Plex-figyelőlistákra való felvételt a Kérési szabályokban",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "A(z) {name} nem volt hajlandó eltávolítani a letöltést: {why}. A HolyArrs nem kéri többet: távolítsa el újra a fájlok megtartásával, vagy vonja vissza az eltávolítást",
+	"server.downloads.removal-cancelled-the-download-stays-in": "Eltávolítás visszavonva; a letöltés a(z) {name} alkalmazásban marad"
 }

@@ -2493,5 +2493,7 @@
 	"server.library.library-folder-of-files-are-gone-2": "Kirjastokansio {label}: {gone}/{known} tiedostoa on poissa kerralla; onko asema tai jako liittämättä? Tiedostoa ei merkitty puuttuvaksi",
 	"server.health.only-the-owner-may-change-the-2": "vain omistaja voi muuttaa lokin tasoa",
 	"server.library.emptied-from-in-the-holding-folder-2": "Tyhjennetty {k} kohteesta {day} kansion {folder} säilytyskansiossa",
-	"server.requests.the-owner-has-not-turned-on-2": "omistaja ei ole ottanut Plex-katselulistoille lisäämistä käyttöön Pyyntösäännöissä"
+	"server.requests.the-owner-has-not-turned-on-2": "omistaja ei ole ottanut Plex-katselulistoille lisäämistä käyttöön Pyyntösäännöissä",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} kieltäytyi poistamasta latausta: {why}. HolyArrs lakkaa pyytämästä: poista se uudelleen ja säilytä tiedostot, tai peru poisto",
+	"server.downloads.removal-cancelled-the-download-stays-in": "Poisto peruttiin; lataus jää kohteeseen {name}"
 }

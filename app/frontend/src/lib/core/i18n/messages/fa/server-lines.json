@@ -2493,5 +2493,7 @@
 	"server.library.library-folder-of-files-are-gone-2": "پوشه کتابخانه {label}: {gone} از {known} فایل یک‌جا رفته‌اند؛ شاید یک درایو یا اشتراک نصب نشده؟ هیچ فایلی کم‌شده علامت نخورد",
 	"server.health.only-the-owner-may-change-the-2": "فقط مالک می‌تواند سطح لاگ را تغییر دهد",
 	"server.library.emptied-from-in-the-holding-folder-2": "{k} از {day} در پوشه نگه‌داری {folder} خالی شد",
-	"server.requests.the-owner-has-not-turned-on-2": "مالک افزودن به فهرست‌های تماشای Plex را در قوانین درخواست روشن نکرده"
+	"server.requests.the-owner-has-not-turned-on-2": "مالک افزودن به فهرست‌های تماشای Plex را در قوانین درخواست روشن نکرده",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} حذف دانلود را نپذیرفت: {why}. HolyArrs دیگر درخواست نمی‌کند: آن را دوباره با نگه داشتن فایل‌ها حذف کنید، یا حذف را لغو کنید",
+	"server.downloads.removal-cancelled-the-download-stays-in": "حذف لغو شد؛ دانلود در {name} می‌ماند"
 }

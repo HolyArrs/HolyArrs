@@ -2493,5 +2493,7 @@
 	"server.library.library-folder-of-files-are-gone-2": "Složka knihovny {label}: najednou zmizelo {gone} z {known} souborů; není nepřipojený disk nebo sdílená složka? Žádný soubor nebyl označen jako chybějící",
 	"server.health.only-the-owner-may-change-the-2": "úroveň logu může změnit jen vlastník",
 	"server.library.emptied-from-in-the-holding-folder-2": "Vyprázdněno: {k} z {day} v odkládací složce {folder}",
-	"server.requests.the-owner-has-not-turned-on-2": "vlastník nezapnul přidávání do seznamů Plex v Pravidlech žádostí"
+	"server.requests.the-owner-has-not-turned-on-2": "vlastník nezapnul přidávání do seznamů Plex v Pravidlech žádostí",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} odmítl stahování odebrat: {why}. HolyArrs se přestane ptát: odeberte ho znovu a soubory ponechte, nebo odebrání zrušte",
+	"server.downloads.removal-cancelled-the-download-stays-in": "Odebrání zrušeno; stahování zůstává v {name}"
 }

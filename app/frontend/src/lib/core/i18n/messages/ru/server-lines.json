@@ -2493,5 +2493,7 @@
 	"server.library.library-folder-of-files-are-gone-2": "Папка Медиатеки {label}: сразу пропало {gone} из {known} файлов; не смонтирован ли диск или общий ресурс? Ни один файл не помечен пропавшим",
 	"server.health.only-the-owner-may-change-the-2": "только владелец может изменить уровень журнала",
 	"server.library.emptied-from-in-the-holding-folder-2": "Очищено {k} из {day} в папке отложенных в {folder}",
-	"server.requests.the-owner-has-not-turned-on-2": "владелец не включил добавление в списки «Смотреть позже» в Plex в правилах запросов"
+	"server.requests.the-owner-has-not-turned-on-2": "владелец не включил добавление в списки «Смотреть позже» в Plex в правилах запросов",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} отказался убрать загрузку: {why}. HolyArrs больше не просит: удалите её снова, сохранив файлы, или отмените удаление",
+	"server.downloads.removal-cancelled-the-download-stays-in": "Удаление отменено; загрузка остаётся в {name}"
 }

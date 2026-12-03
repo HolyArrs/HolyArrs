@@ -2493,5 +2493,7 @@
 	"server.library.library-folder-of-files-are-gone-2": "媒体库文件夹 {label}：{known} 个文件中有 {gone} 个同时消失了；是不是有驱动器或共享目录没有挂载？没有文件被标记为缺失",
 	"server.health.only-the-owner-may-change-the-2": "只有所有者可以更改日志级别",
 	"server.library.emptied-from-in-the-holding-folder-2": "已从 {folder} 的暂存文件夹中的 {day} 清空 {k}",
-	"server.requests.the-owner-has-not-turned-on-2": "所有者没有在请求规则中开启加入 Plex 想看清单"
+	"server.requests.the-owner-has-not-turned-on-2": "所有者没有在请求规则中开启加入 Plex 想看清单",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} 拒绝移除该下载：{why}。HolyArrs 不再请求：请保留文件后再次移除，或取消移除",
+	"server.downloads.removal-cancelled-the-download-stays-in": "已取消移除；下载保留在 {name} 中"
 }
