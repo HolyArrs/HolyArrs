@@ -5,6 +5,7 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"strings"
 	"sync/atomic"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
@@ -25,7 +26,7 @@ func LinksFollowed() bool { return FollowLinks || linkPairsOn.Load() }
 // LinkedFile returns the target's info when p is a symlink to a plain file
 // and links are followed.
 func LinkedFile(p string) (os.FileInfo, bool) {
-	if !LinksFollowed() {
+	if !LinksFollowed() || hasDotDot(p) {
 		return nil, false
 	}
 	if fi, err := os.Lstat(p); err != nil || fi.Mode()&os.ModeSymlink == 0 {
@@ -36,6 +37,16 @@ func LinkedFile(p string) (os.FileInfo, bool) {
 		return nil, false
 	}
 	return fi, true
+}
+
+// hasDotDot says whether a path has a ".." part (with either separator).
+func hasDotDot(p string) bool {
+	for _, part := range strings.FieldsFunc(p, func(r rune) bool { return r == '/' || r == 0x5c }) {
+		if part == ".." {
+			return true
+		}
+	}
+	return false
 }
 
 // DeadLink says whether p is a symlink whose target is not there, while
