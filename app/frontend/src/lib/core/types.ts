@@ -258,7 +258,7 @@ export interface Who {
 }
 
 export interface AskStep {
-	kind: 'searching' | 'downloading' | 'importing' | 'waiting_on_admin' | 'waiting' | 'not_out';
+	kind: 'searching' | 'downloading' | 'importing' | 'waiting_on_admin' | 'waiting' | 'not_out' | 'not_kept';
 	text?: string;
 	searched_at?: string;
 	next_search?: string;
