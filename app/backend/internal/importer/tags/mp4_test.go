@@ -35,7 +35,7 @@ func freeform(name, v string) []byte {
 func m4a(movieFirst bool, items ...[]byte) []byte {
 	ilst := box("ilst", items...)
 	meta := box("meta", []byte{0, 0, 0, 0}, box("hdlr", make([]byte, 24)), ilst, box("free", make([]byte, 40)))
-	moov := box("moov", box("mvhd", make([]byte, 100)), box("udta", meta))
+	moov := box("moov", mvhd(0, 44100, 44100*215), box("udta", meta))
 	mdat := box("mdat", make([]byte, 5000))
 	ftyp := box("ftyp", []byte("M4A \x00\x00\x00\x00M4A mp42isom"))
 	if movieFirst {
@@ -67,6 +67,73 @@ func TestMP4(t *testing.T) {
 			ReleaseGroupID: "8a2ccd1c-1c6c-4f6e-8d8f-2a1a1b1c1d1e"}
 		if got != want {
 			t.Errorf("movieFirst=%v:\n got %+v\nwant %+v", first, got, want)
+		}
+	}
+}
+
+// mvhd builds a movie header of version ver: timescale ticks a second, dur ticks long.
+func mvhd(ver byte, scale uint32, dur uint64) []byte {
+	b := make([]byte, 100)
+	b[0] = ver
+	if ver == 1 {
+		b = make([]byte, 112)
+		b[0] = 1
+		binary.BigEndian.PutUint32(b[20:], scale)
+		binary.BigEndian.PutUint64(b[24:], dur)
+	} else {
+		binary.BigEndian.PutUint32(b[12:], scale)
+		binary.BigEndian.PutUint32(b[16:], uint32(dur))
+	}
+	return box("mvhd", b)
+}
+
+// m4aKeys builds a QuickTime-style file: a keys box names each ilst item,
+// which is numbered from 1; values are UTF-8 text. The meta box has no
+// version and flags, as some QuickTime writers leave them out.
+func m4aKeys(names []string, values ...string) []byte {
+	var kb [][]byte
+	kb = append(kb, []byte{0, 0, 0, 0, 0, 0, 0, byte(len(names))})
+	var items [][]byte
+	for i, n := range names {
+		kb = append(kb, box("mdta", []byte(n)))
+		items = append(items, box(string([]byte{0, 0, 0, byte(i + 1)}), dataBox(1, []byte(values[i]))))
+	}
+	meta := box("meta", box("hdlr", make([]byte, 24)), box("keys", kb...), box("ilst", items...))
+	return bytes.Join([][]byte{box("ftyp", []byte("qt  \x00\x00\x00\x00")), box("moov", mvhd(0, 600, 600*61), meta), box("mdat", make([]byte, 100))}, nil)
+}
+
+func TestMP4Keys(t *testing.T) {
+	got, err := Read(bytes.NewReader(m4aKeys(
+		[]string{"com.apple.quicktime.title", "artist", "album", "album_artist", "track", "disc", "MusicBrainz Album Id", "MusicBrainz Track Id", "comment"},
+		"Young Black Male", "2Pac", "2Pacalypse Now", "2Pac", "1/13", "2", "CE37F6B9-FA75-4E59-950F-716EC7E91637", "cf3de2a9-4080-4f02-9008-62a646f0e22d", "x")))
+	want := Tags{Title: "Young Black Male", Artist: "2Pac", Album: "2Pacalypse Now", AlbumArtist: "2Pac", Track: 1, Disc: 2,
+		ReleaseID: "ce37f6b9-fa75-4e59-950f-716ec7e91637", RecordingID: "cf3de2a9-4080-4f02-9008-62a646f0e22d"}
+	if err != nil || got != want {
+		t.Errorf("got %+v, %v\nwant %+v", got, err, want)
+	}
+}
+
+func TestMP4Length(t *testing.T) {
+	ftyp := box("ftyp", []byte("M4A \x00\x00\x00\x00"))
+	file := func(h []byte) []byte {
+		return bytes.Join([][]byte{ftyp, box("mdat", make([]byte, 64)), box("moov", h)}, nil)
+	}
+	for name, c := range map[string]struct {
+		b    []byte
+		want int
+	}{
+		"tagged file":    {m4a(false, textItem("©alb", "a")), 215000},
+		"version 0":      {file(mvhd(0, 1000, 61500)), 61500},
+		"version 1":      {file(mvhd(1, 48000, 48000*3600)), 3600000},
+		"keys file":      {m4aKeys([]string{"title"}, "a"), 61000},
+		"no scale":       {file(mvhd(0, 0, 100)), 0},
+		"unknown length": {file(mvhd(0, 1000, 0xFFFFFFFF)), 0},
+		"over a day":     {file(mvhd(1, 1, 200000)), 0},
+		"short header":   {file(box("mvhd", make([]byte, 10))), 0},
+		"no movie":       {bytes.Join([][]byte{ftyp, box("mdat", make([]byte, 64))}, nil), 0},
+	} {
+		if got := Length(bytes.NewReader(c.b), int64(len(c.b))); got != c.want {
+			t.Errorf("%s: got %d, want %d", name, got, c.want)
 		}
 	}
 }
