@@ -29,11 +29,13 @@
 		if (!chosen.length) return;
 		busy = true;
 		let failed = 0;
+		api.forget();
 		for (const ti of titles) {
-			const was = ti.tags ?? [];
-			const next = retag(was, chosen, mode);
-			if (sameTags(was, next)) continue;
 			try {
+				// The title's tags as saved now, not as the list last loaded them.
+				const was = (await api.get<{ tags?: string[] }>(`/titles/${ti.id}`)).tags ?? ti.tags ?? [];
+				const next = retag(was, chosen, mode);
+				if (sameTags(was, next)) continue;
 				await api.put(`/titles/${ti.id}`, { tags: next });
 			} catch {
 				failed++;
