@@ -384,7 +384,7 @@ func (r *oidcRuntime) exchange(ctx context.Context, code string, tx oidcTransact
 		return oidcClaims{}, errOIDCProvider
 	}
 	id, err := r.verifier.Verify(ctx, raw)
-	if err != nil || id.Issuer != r.opt.Issuer || len(id.Audience) == 0 ||
+	if err != nil || !sameIssuer(id.Issuer, r.opt.Issuer) || len(id.Audience) == 0 ||
 		id.Subject == "" || !ssoText(id.Subject, 255) || subtle.ConstantTimeCompare([]byte(id.Nonce), []byte(tx.nonce)) != 1 {
 		return oidcClaims{}, errOIDCProvider
 	}
