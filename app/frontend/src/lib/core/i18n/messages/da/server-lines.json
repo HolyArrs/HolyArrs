@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "ejeren kan ikke slettes",
 	"server.accounts.you-cannot-delete-yourself": "du kan ikke slette dig selv",
 	"server.requests.give-every-quality-you-added-a": "giv hver kvalitet, du har tilføjet, et navn",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "film og serier kan højst have 8 kvaliteter hver",
 	"server.requests.leave-at-least-one-quality-this": "lad mindst én kvalitet, som denne person kan vælge, stå for film og én for serier",
 	"server.discover.added-d-ago": "Tilføjet for {n} d. siden",
@@ -2482,8 +2483,17 @@
 	"server.accounts.did-not-make-your-account-try": "{name} oprettede ikke din konto; prøv igen om lidt, eller spørg den, der sendte linket",
 	"server.accounts.that-name-is-taken-on-pick": "det navn er taget på {name}; vælg et andet",
 	"server.accounts.the-media-server-this-invite-makes": "medieserveren, som denne invitation opretter en konto på, er ikke længere forbundet; spørg den, der sendte linket",
+	"server.downloads.could-not-move-the-replaced-download": "Kunne ikke flytte den erstattede download til {cat} i {name}: {error}; HolyArrs prøver igen ved næste opgradering",
+	"server.downloads.moved-to-after-its-file-was": "Flyttet til {cat}, efter at filen blev erstattet",
+	"server.music.words-are-for-movies-and-shows": "ord er til film og serier; et album søges efter kunstner og album",
+	"server.downloads.could-not-set-the-source-s": "Kunne ikke sætte kildens seedingmål i {name}: {error}",
 	"server.accounts.pick-home-explore-popular-or-library": "vælg hjem, udforsk, populært eller bibliotek",
 	"server.importer.the-downloaded-file-is-a-link": "den downloadede fil er et link til en fil, der ikke findes; tjek at det drev, den peger på, er monteret i HolyArrs, og importer igen",
 	"server.library.a-library-file-was-saved-to": "En biblioteksfil blev gemt på en enhed",
-	"server.library.library-folder-of-files-are-gone-2": "Biblioteksmappen {label}: {gone} af {known} filer er væk på én gang. Er et drev eller en deling ikke monteret? Ingen fil blev markeret som manglende"
+	"server.library.library-folder-of-files-are-gone-2": "Biblioteksmappen {label}: {gone} af {known} filer er væk på én gang. Er et drev eller en deling ikke monteret? Ingen fil blev markeret som manglende",
+	"server.health.only-the-owner-may-change-the-2": "kun ejeren må ændre logniveauet",
+	"server.library.emptied-from-in-the-holding-folder-2": "Tømte {k} fra {day} i holdemappen for {folder}",
+	"server.requests.the-owner-has-not-turned-on-2": "ejeren har ikke slået tilføjelse til Plex-ønskelister til under Anmodningsregler",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} afviste at fjerne downloaden: {why}. HolyArrs holder op med at spørge: fjern den igen og behold filerne, eller annuller fjernelsen",
+	"server.downloads.removal-cancelled-the-download-stays-in": "Fjernelsen er annulleret; downloaden bliver i {name}"
 }

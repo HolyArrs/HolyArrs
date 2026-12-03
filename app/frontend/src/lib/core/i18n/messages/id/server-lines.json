@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "pemilik tidak bisa dihapus",
 	"server.accounts.you-cannot-delete-yourself": "Anda tidak bisa menghapus diri sendiri",
 	"server.requests.give-every-quality-you-added-a": "beri nama setiap kualitas yang Anda tambahkan",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "film dan serial masing-masing paling banyak punya 8 kualitas",
 	"server.requests.leave-at-least-one-quality-this": "sisakan setidaknya satu kualitas yang bisa dipilih orang ini untuk film dan satu untuk serial",
 	"server.discover.added-d-ago": "Ditambahkan {n} hr lalu",
@@ -2482,8 +2483,17 @@
 	"server.accounts.did-not-make-your-account-try": "{name} tidak membuat akun Anda; coba lagi sebentar lagi atau tanyakan kepada pengirim tautan",
 	"server.accounts.that-name-is-taken-on-pick": "nama itu sudah dipakai di {name}; pilih yang lain",
 	"server.accounts.the-media-server-this-invite-makes": "server media tempat undangan ini membuat akun sudah tidak terhubung; tanyakan kepada pengirim tautan",
+	"server.downloads.could-not-move-the-replaced-download": "Tidak dapat memindahkan unduhan yang diganti ke {cat} di {name}: {error}; HolyArrs akan mencoba lagi pada peningkatan berikutnya",
+	"server.downloads.moved-to-after-its-file-was": "Dipindahkan ke {cat} setelah file-nya diganti",
+	"server.music.words-are-for-movies-and-shows": "kata hanya untuk film dan acara; album dicari berdasarkan artis dan album",
+	"server.downloads.could-not-set-the-source-s": "Tidak bisa memasang target seeding Source di {name}: {error}",
 	"server.accounts.pick-home-explore-popular-or-library": "pilih beranda, jelajahi, populer, atau pustaka",
 	"server.importer.the-downloaded-file-is-a-link": "file yang diunduh adalah tautan ke file yang tidak ada; pastikan drive yang ditujunya terpasang di HolyArrs, lalu impor lagi",
 	"server.library.a-library-file-was-saved-to": "Sebuah file pustaka disimpan ke perangkat",
-	"server.library.library-folder-of-files-are-gone-2": "Folder pustaka {label}: {gone} dari {known} file hilang sekaligus; apakah drive atau share belum terpasang? Tidak ada file yang ditandai hilang"
+	"server.library.library-folder-of-files-are-gone-2": "Folder pustaka {label}: {gone} dari {known} file hilang sekaligus; apakah drive atau share belum terpasang? Tidak ada file yang ditandai hilang",
+	"server.health.only-the-owner-may-change-the-2": "hanya pemilik yang boleh mengubah tingkat log",
+	"server.library.emptied-from-in-the-holding-folder-2": "{k} dikosongkan dari {day} di folder penampungan {folder}",
+	"server.requests.the-owner-has-not-turned-on-2": "pemilik belum menyalakan penambahan ke watchlist Plex di Aturan permintaan",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} menolak menghapus unduhan: {why}. HolyArrs berhenti meminta: hapus lagi dengan menyimpan filenya, atau batalkan penghapusan",
+	"server.downloads.removal-cancelled-the-download-stays-in": "Penghapusan dibatalkan; unduhan tetap ada di {name}"
 }

@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "a tulajdonos nem törölhető",
 	"server.accounts.you-cannot-delete-yourself": "saját magadat nem törölheted",
 	"server.requests.give-every-quality-you-added-a": "adjon nevet minden hozzáadott minőségnek",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "a filmekhez és a sorozatokhoz egyenként legfeljebb 8 minőség tartozhat",
 	"server.requests.leave-at-least-one-quality-this": "hagyj legalább egy minőséget, amelyet ez a személy választhat filmekhez, és egyet sorozatokhoz",
 	"server.discover.added-d-ago": "{n} napja hozzáadva",
@@ -2482,8 +2483,17 @@
 	"server.accounts.did-not-make-your-account-try": "A(z) {name} nem hozta létre a fiókodat; próbáld újra kicsit később, vagy kérdezd meg, aki a linket küldte",
 	"server.accounts.that-name-is-taken-on-pick": "ez a név már foglalt a(z) {name} szerveren; válassz másikat",
 	"server.accounts.the-media-server-this-invite-makes": "a médiaszerver, amelyen ez a meghívó fiókot hoz létre, már nincs csatlakoztatva; kérdezd meg, aki a linket küldte",
+	"server.downloads.could-not-move-the-replaced-download": "A lecserélt letöltést nem sikerült áthelyezni ide: {cat} ({name}): {error}; a HolyArrs a következő frissítéskor újra próbálja",
+	"server.downloads.moved-to-after-its-file-was": "Áthelyezve ide: {cat}, miután a fájlját lecserélték",
+	"server.music.words-are-for-movies-and-shows": "a szavak filmekhez és sorozatokhoz valók; albumot előadó és album alapján keresünk",
+	"server.downloads.could-not-set-the-source-s": "A forrás megosztási célját nem sikerült beállítani itt: {name}: {error}",
 	"server.accounts.pick-home-explore-popular-or-library": "válaszd a kezdőlapot, a felfedezést, a népszerűt vagy a médiatárat",
 	"server.importer.the-downloaded-file-is-a-link": "a letöltött fájl egy nem létező fájlra mutató hivatkozás; ellenőrizd, hogy a meghajtó, amelyre mutat, csatolva van-e a HolyArrsban, majd importálj újra",
 	"server.library.a-library-file-was-saved-to": "Egy médiatár-fájl mentve lett egy eszközre",
-	"server.library.library-folder-of-files-are-gone-2": "A(z) {label} Médiatár-mappa: {known} fájlból {gone} egyszerre eltűnt; nincs csatolva egy meghajtó vagy megosztás? Egyetlen fájl sem lett hiányzónak jelölve"
+	"server.library.library-folder-of-files-are-gone-2": "A(z) {label} Médiatár-mappa: {known} fájlból {gone} egyszerre eltűnt; nincs csatolva egy meghajtó vagy megosztás? Egyetlen fájl sem lett hiányzónak jelölve",
+	"server.health.only-the-owner-may-change-the-2": "csak a tulajdonos módosíthatja a naplószintet",
+	"server.library.emptied-from-in-the-holding-folder-2": "{k} kiürítve a(z) {day} mappából a(z) {folder} megőrzési mappájában",
+	"server.requests.the-owner-has-not-turned-on-2": "a tulajdonos nem kapcsolta be a Plex-figyelőlistákra való felvételt a Kérési szabályokban",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "A(z) {name} nem volt hajlandó eltávolítani a letöltést: {why}. A HolyArrs nem kéri többet: távolítsa el újra a fájlok megtartásával, vagy vonja vissza az eltávolítást",
+	"server.downloads.removal-cancelled-the-download-stays-in": "Eltávolítás visszavonva; a letöltés a(z) {name} alkalmazásban marad"
 }

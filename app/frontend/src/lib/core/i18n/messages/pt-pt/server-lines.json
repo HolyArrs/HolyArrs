@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "o proprietário não pode ser eliminado",
 	"server.accounts.you-cannot-delete-yourself": "não se pode eliminar a si próprio",
 	"server.requests.give-every-quality-you-added-a": "dê um nome a cada qualidade que adicionou",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "os filmes e as séries podem ter no máximo 8 qualidades cada",
 	"server.requests.leave-at-least-one-quality-this": "deixa pelo menos uma qualidade que esta pessoa possa escolher para filmes e uma para séries",
 	"server.discover.added-d-ago": "Adicionado há {n} d",
@@ -2482,8 +2483,17 @@
 	"server.accounts.did-not-make-your-account-try": "{name} não criou a sua conta; tente novamente daqui a pouco ou pergunte a quem enviou a ligação",
 	"server.accounts.that-name-is-taken-on-pick": "esse nome já está em uso em {name}; escolha outro",
 	"server.accounts.the-media-server-this-invite-makes": "o servidor multimédia em que este convite cria uma conta já não está ligado; pergunte a quem enviou a ligação",
+	"server.downloads.could-not-move-the-replaced-download": "Não foi possível mover a transferência substituída para {cat} em {name}: {error}; o HolyArrs tentará de novo na próxima melhoria",
+	"server.downloads.moved-to-after-its-file-was": "Movido para {cat} depois de o ficheiro ter sido substituído",
+	"server.music.words-are-for-movies-and-shows": "as palavras são para filmes e séries; um álbum é procurado por artista e álbum",
+	"server.downloads.could-not-set-the-source-s": "Não foi possível definir o objetivo de partilha da fonte em {name}: {error}",
 	"server.accounts.pick-home-explore-popular-or-library": "escolha início, explorar, popular ou biblioteca",
 	"server.importer.the-downloaded-file-is-a-link": "o ficheiro transferido é uma ligação para um ficheiro que não existe; verifique se a unidade para a qual aponta está montada no HolyArrs e importe de novo",
 	"server.library.a-library-file-was-saved-to": "Um ficheiro da Biblioteca foi guardado num dispositivo",
-	"server.library.library-folder-of-files-are-gone-2": "Pasta da Biblioteca {label}: {gone} de {known} ficheiros desapareceram de uma vez; um disco ou partilhamento não está montado? Nenhum ficheiro foi marcado como em falta"
+	"server.library.library-folder-of-files-are-gone-2": "Pasta da Biblioteca {label}: {gone} de {known} ficheiros desapareceram de uma vez; um disco ou partilhamento não está montado? Nenhum ficheiro foi marcado como em falta",
+	"server.health.only-the-owner-may-change-the-2": "só o proprietário pode alterar o nível do registo",
+	"server.library.emptied-from-in-the-holding-folder-2": "{k} esvaziado(s) de {day} na pasta de retenção de {folder}",
+	"server.requests.the-owner-has-not-turned-on-2": "o proprietário não ativou a adição às watchlists do Plex em Regras de pedidos",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} recusou-se a remover o download: {why}. O HolyArrs deixa de pedir: remova-o novamente mantendo os ficheiros, ou cancele a remoção",
+	"server.downloads.removal-cancelled-the-download-stays-in": "Remoção cancelada; o download continua em {name}"
 }

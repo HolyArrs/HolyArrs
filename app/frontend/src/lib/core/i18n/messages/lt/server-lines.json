@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "savininko ištrinti negalima",
 	"server.accounts.you-cannot-delete-yourself": "savęs ištrinti negalite",
 	"server.requests.give-every-quality-you-added-a": "suteikite pavadinimą kiekvienai pridėtai kokybei",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "filmai ir serialai gali turėti ne daugiau kaip po 8 kokybes",
 	"server.requests.leave-at-least-one-quality-this": "palik bent vieną kokybę, kurią šis žmogus gali rinktis filmams, ir vieną serialams",
 	"server.discover.added-d-ago": "Pridėta prieš {n} d.",
@@ -2482,8 +2483,17 @@
 	"server.accounts.did-not-make-your-account-try": "{name} nesukūrė tavo paskyros; bandyk dar kartą po akimirkos arba paklausk nuorodos siuntėjo",
 	"server.accounts.that-name-is-taken-on-pick": "šis vardas serveryje {name} jau užimtas; pasirink kitą",
 	"server.accounts.the-media-server-this-invite-makes": "medijos serveris, kuriame šis kvietimas kuria paskyrą, nebeprijungtas; paklausk nuorodos siuntėjo",
+	"server.downloads.could-not-move-the-replaced-download": "Nepavyko perkelti pakeisto atsisiuntimo į {cat} kliente {name}: {error}; HolyArrs bandys dar kartą per kitą atnaujinimą",
+	"server.downloads.moved-to-after-its-file-was": "Perkelta į {cat}, kai buvo pakeistas jo failas",
+	"server.music.words-are-for-movies-and-shows": "žodžiai skirti filmams ir serialams; albumas ieškomas pagal atlikėją ir albumą",
+	"server.downloads.could-not-set-the-source-s": "Nepavyko nustatyti šaltinio dalijimosi tikslo {name}: {error}",
 	"server.accounts.pick-home-explore-popular-or-library": "pasirinkite pagrindinį, naršyti, populiaru arba biblioteką",
 	"server.importer.the-downloaded-file-is-a-link": "atsisiųstas failas yra nuoroda į neegzistuojantį failą; patikrinkite, ar diskas, į kurį jis rodo, prijungtas HolyArrs, ir importuokite iš naujo",
 	"server.library.a-library-file-was-saved-to": "Bibliotekos failas buvo išsaugotas įrenginyje",
-	"server.library.library-folder-of-files-are-gone-2": "Bibliotekos aplankas {label}: dingo {gone} iš {known} failų iš karto; ar neprijungtas diskas ar bendrinamas aplankas? Joks failas nepažymėtas kaip trūkstamas"
+	"server.library.library-folder-of-files-are-gone-2": "Bibliotekos aplankas {label}: dingo {gone} iš {known} failų iš karto; ar neprijungtas diskas ar bendrinamas aplankas? Joks failas nepažymėtas kaip trūkstamas",
+	"server.health.only-the-owner-may-change-the-2": "tik savininkas gali keisti žurnalo lygį",
+	"server.library.emptied-from-in-the-holding-folder-2": "Ištuštinta {k} iš {day} {folder} laikymo aplanke",
+	"server.requests.the-owner-has-not-turned-on-2": "savininkas Užsakymų taisyklėse neįjungė pridėjimo į Plex stebėjimo sąrašus",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} atsisakė pašalinti atsisiuntimą: {why}. HolyArrs nebeprašo: pašalinkite jį dar kartą palikdami failus arba atšaukite šalinimą",
+	"server.downloads.removal-cancelled-the-download-stays-in": "Šalinimas atšauktas; atsisiuntimas lieka {name}"
 }

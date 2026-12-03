@@ -209,6 +209,9 @@ type Version struct {
 	AudioLanguages  []string `db:"audio_languages,json"`
 	// FourK marks the title's 4K copy (at most one a title).
 	FourK bool `db:"four_k"`
+	// AskLine is the request line kept as its own copy that added this
+	// Version (an owner-added line's id), empty for any other copy.
+	AskLine string `db:"ask_line"`
 	// SharedFolder adopts only reviewed files, never the folder's other videos.
 	SharedFolder bool `db:"shared_folder"`
 }

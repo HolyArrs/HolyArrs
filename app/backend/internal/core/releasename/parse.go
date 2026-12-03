@@ -63,7 +63,7 @@ var exeExt = setOf("exe", "scr", "bat", "cmd", "msi", "msp", "lnk", "js", "jse",
 // Tag words: a token that is one of these (or matches a tag pattern) ends the title.
 var tagWords = setOf(
 	"bluray", "blu-ray", "bdrip", "brrip", "bd", "remux", "bdremux", "uhdremux", "uhd", "4k",
-	"web", "web-dl", "webdl", "webrip", "web-rip", "webhd", "web-hd", "hdtv", "pdtv", "dvdrip", "dvd", "hdcam", "cam", "camrip",
+	"web", "web-dl", "webdl", "webrip", "web-rip", "webhd", "web-hd", "hdtv", "pdtv", "dvdrip", "dvdip", "dvd", "hdcam", "cam", "camrip",
 	"hdts", "ts", "telesync", "complete", "iso", "bdmv",
 	"x264", "x265", "h264", "h265", "hevc", "avc", "av1", "xvid", "vc1", "vc-1", "mpeg2", "10bit", "8bit",
 	"dv", "dovi", "hdr", "hdr10", "hdr10plus", "hdr10+", "hlg",
@@ -440,7 +440,9 @@ func Parse(name string, h Hints) Result {
 	// ("Charlotte's Web (1973) Bluray-1080p"), ends the title, so title
 	// words before it are never read as tags.
 	titleUpTo := 0
+	parenYear := false
 	if m := reParenYear.FindStringIndex(s); m != nil {
+		parenYear = true
 		pre := reSeparators.Split(strings.TrimSpace(s[:m[0]]), -1)
 		titleUpTo = len(slices.DeleteFunc(pre, func(t string) bool { return t == "" }))
 	}
@@ -453,7 +455,11 @@ func Parse(name string, h Hints) Result {
 	}
 	yearAt := -1
 	for i := 1; i < first; i++ {
-		if reYear.MatchString(toks[i]) && i+1 < len(toks) {
+		// A year that ends the name is read as part of the title
+		// ("Show Name 1984"), unless brackets ("Show Name (2003).avi") or a
+		// dash ("Title - 2003.avi") set it apart.
+		last := i+1 == len(toks)
+		if reYear.MatchString(toks[i]) && (!last || parenYear && i == titleUpTo || toks[i-1] == "-") {
 			if y, _ := strconv.Atoi(toks[i]); y <= nextYear {
 				yearAt = i
 			}
@@ -462,6 +468,10 @@ func Parse(name string, h Hints) Result {
 	end := first
 	if yearAt >= 0 {
 		end = yearAt
+		// "Title - 2003": the dash only sets the year apart.
+		for end > 1 && toks[end-1] == "-" {
+			end--
+		}
 		y, _ := strconv.Atoi(toks[yearAt])
 		r.Year = sure(y)
 	} else {
@@ -481,7 +491,7 @@ func Parse(name string, h Hints) Result {
 
 	tags := toks[end:]
 	if yearAt >= 0 {
-		tags = slices.Delete(slices.Clone(tags), 0, 1)
+		tags = toks[yearAt+1:]
 	}
 	readTags(&r, tags, flags, h)
 	// MULTi.CA names a Québec French dub, so French is one of its languages.
@@ -776,6 +786,7 @@ func readTags(r *Result, tags []string, flags map[string]bool, h Hints) {
 	set("hardcoded_subs", "hc", "hardsub", "hardcoded", "korsub")
 	set("sample", "sample")
 	set("password_hint", "passworded", "password")
+	set("packed", "rar", "rar5", "7z")
 	set("extras", "featurette", "featurettes", "extras", "trailer")
 	set("upscaled", "upscaled", "upscale", "aius", "uprez", "upsuhd", "upscaleduhd", "regrade", "regraded", "re-graded",
 		"aienhanced", "aienhance", "aiupscaled", "aiupscale", "ai-enhanced", "ai-enhance", "ai-upscaled", "ai-upscale", "theupscaler")

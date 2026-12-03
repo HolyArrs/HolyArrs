@@ -23,6 +23,9 @@
 	"settings.users.selectInstead": "סמן אותו במקום",
 	"settings.users.takenBack": "ההזמנה בוטלה",
 	"settings.users.takeBackFailed": "לא ניתן לבטל את ההזמנה",
+	"settings.users.removeInvite": "הסרה",
+	"settings.users.inviteRemoved": "קישור ההזמנה הוסר",
+	"settings.users.removeInviteFailed": "לא ניתן להסיר את קישור ההזמנה",
 	"settings.users.passwordSet": "הסיסמה הוגדרה עבור {name}",
 	"settings.users.signedOutEverywhere": "נותק מכל המקומות",
 	"settings.users.passwordFailed": "לא ניתן להגדיר סיסמה",
@@ -130,5 +133,11 @@
 	"settings.users.couldntDelete": "המחיקה נכשלה",
 	"settings.users.confirmDeleteKeys": "מפתחות Seerr שיצר יפסיקו לעבוד לכולם עד שייווצר מפתח חדש.",
 	"settings.users.qualities": "איכויות",
-	"settings.users.qualitiesHint": "אפשר לבחור רק את המופעלות. כשכולן מופעלות, גם חדשות מוצעות."
+	"settings.users.qualitiesHint": "אפשר לבחור רק את המופעלות. כשכולן מופעלות, גם חדשות מוצעות.",
+	"settings.users.folders": "תיקיות",
+	"settings.users.movieFolder": "תיקיית סרטים",
+	"settings.users.showFolder": "תיקיית סדרות",
+	"settings.users.musicFolder": "תיקיית מוזיקה",
+	"settings.users.sameAsSettings": "ברירת מחדל",
+	"settings.users.foldersHint": "היכן נשמרות הבקשות המאושרות של אדם זה. הוא אף פעם לא רואה זאת. ברירת מחדל משתמשת בכללי הבקשות."
 }

@@ -23,6 +23,9 @@
 	"settings.users.selectInstead": "Marker den i stedet",
 	"settings.users.takenBack": "Invitasjon trukket tilbake",
 	"settings.users.takeBackFailed": "Kunne ikke trekke tilbake invitasjonen",
+	"settings.users.removeInvite": "Fjern",
+	"settings.users.inviteRemoved": "Invitasjonslenken er fjernet",
+	"settings.users.removeInviteFailed": "Kunne ikke fjerne invitasjonslenken",
 	"settings.users.passwordSet": "Passord satt for {name}",
 	"settings.users.signedOutEverywhere": "Logget ut overalt",
 	"settings.users.passwordFailed": "Kunne ikke sette passord",
@@ -130,5 +133,11 @@
 	"settings.users.couldntDelete": "Kunne ikke slette",
 	"settings.users.confirmDeleteKeys": "Seerr-nøkler personen har laget slutter å virke for alle til en ny lages.",
 	"settings.users.qualities": "Kvaliteter",
-	"settings.users.qualitiesHint": "De kan bare velge de som er på. Er alle på, tilbys nye også."
+	"settings.users.qualitiesHint": "De kan bare velge de som er på. Er alle på, tilbys nye også.",
+	"settings.users.folders": "Mapper",
+	"settings.users.movieFolder": "Filmmappe",
+	"settings.users.showFolder": "Seriemappe",
+	"settings.users.musicFolder": "Musikkmappe",
+	"settings.users.sameAsSettings": "Standard",
+	"settings.users.foldersHint": "Hvor denne personens godkjente forespørsler lagres. De ser det aldri. Standard bruker Forespørselsregler."
 }

@@ -23,6 +23,9 @@
 	"settings.users.selectInstead": "Valitse se sen sijaan",
 	"settings.users.takenBack": "Kutsu peruttu",
 	"settings.users.takeBackFailed": "Kutsun peruutus ei onnistunut",
+	"settings.users.removeInvite": "Poista",
+	"settings.users.inviteRemoved": "Kutsulinkki poistettiin",
+	"settings.users.removeInviteFailed": "Kutsulinkkiä ei voitu poistaa",
 	"settings.users.passwordSet": "Salasana asetettu käyttäjälle {name}",
 	"settings.users.signedOutEverywhere": "Kirjauduttu ulos kaikkialta",
 	"settings.users.passwordFailed": "Salasanan asettaminen ei onnistunut",
@@ -130,5 +133,11 @@
 	"settings.users.couldntDelete": "Poistaminen epäonnistui",
 	"settings.users.confirmDeleteKeys": "Hänen tekemänsä Seerr-avaimet lakkaavat toimimasta kaikilta, kunnes uusi tehdään.",
 	"settings.users.qualities": "Laadut",
-	"settings.users.qualitiesHint": "He voivat valita vain päällä olevat. Kun kaikki ovat päällä, myös uudet tarjotaan."
+	"settings.users.qualitiesHint": "He voivat valita vain päällä olevat. Kun kaikki ovat päällä, myös uudet tarjotaan.",
+	"settings.users.folders": "Kansiot",
+	"settings.users.movieFolder": "Elokuvakansio",
+	"settings.users.showFolder": "Sarjakansio",
+	"settings.users.musicFolder": "Musiikkikansio",
+	"settings.users.sameAsSettings": "Oletus",
+	"settings.users.foldersHint": "Minne tämän henkilön hyväksytyt pyynnöt tallennetaan. Hän ei koskaan näe sitä. Oletus käyttää pyyntösääntöjä."
 }

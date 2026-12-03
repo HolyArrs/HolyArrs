@@ -8,7 +8,7 @@ import (
 
 func TestPilotMigrationPreservesSeasonChoices(t *testing.T) {
 	dir := t.TempDir()
-	s, err := Open(dir, Options{MainMigrations: migrationsUpTo(t, 171)})
+	s, err := Open(dir, Options{MainMigrations: migrationsUpTo(t, 178)})
 	if err != nil {
 		t.Fatal(err)
 	}

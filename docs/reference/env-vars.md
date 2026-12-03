@@ -23,6 +23,21 @@ Every variable the HolyArrs container reads. Most installs set only `PUID`, `PGI
 | `HOLYARRS_UPDATE_CHECK` | `off` starts with **Tell me about new versions** off: no update request at all. For installs updated by Watchtower or similar. Changing the switch later wins. | on | `off` |
 | `HOLYARRS_MASTER_KEY_FILE` | Read the vault's master key from its own file. The `PUID` user must be able to read it. | `/config/holyarrs.key` | `/keys/holyarrs.key` |
 
+### Names in the Sonarr and Radarr shape
+
+HolyArrs also reads the names Sonarr, Radarr, Lidarr and Prowlarr use, with `HOLYARRS` in front, in any case. Copy a setup from those apps and swap the app name. If both shapes are set to different values, HolyArrs stops and names both.
+
+| Variable | Same as | Example |
+| --- | --- | --- |
+| `HOLYARRS__SERVER__PORT` | `HOLYARRS_PORT` | `8080` |
+| `HOLYARRS__SERVER__BINDADDRESS` | The host part of `HOLYARRS_ADDR`. `*` means every address. | `0.0.0.0` |
+| `HOLYARRS__SERVER__URLBASE` | `HOLYARRS_URL_BASE` | `/holyarrs` |
+| `HOLYARRS__AUTH__INITIALUSERNAME` | `HOLYARRS_OWNER_NAME`. `admin` when only the password is set. | `admin` |
+| `HOLYARRS__AUTH__INITIALPASSWORD` | `HOLYARRS_OWNER_PASSWORD_FILE`, with the password itself as the value. | none |
+| `HOLYARRS__AUTH__APIKEY` | `HOLYARRS_API_KEY_FILE`, with the key itself as the value. It must be a HolyArrs key (`hak_` and 43 characters), not one copied from Sonarr. | none |
+
+A value in a variable shows in `docker inspect`. For the password and the key, prefer a file: `FILE__HOLYARRS__AUTH__APIKEY=/run/secrets/holyarrs_api_key` reads the value from that file. Other names in this shape are ignored with a line in the log.
+
 ## Tracker checks
 
 | Variable | What it does | Default | Example |
@@ -89,6 +104,7 @@ Set these before start. If `HOLYARRS_OIDC_ENABLED` is present at all, even as `f
 | `HOLYARRS_FORWARD_AUTH_ENABLED` | Turn on trusted proxy sign-in. | `false` |
 | `HOLYARRS_FORWARD_AUTH_ISSUER` | Stable HTTPS name for the proxy. | none |
 | `HOLYARRS_FORWARD_AUTH_TRUSTED_PEERS` | Proxy addresses or ranges allowed to send identity headers, comma separated. | none |
+| `HOLYARRS_FORWARD_AUTH_MEDIA_ID_HEADER` | Name of a proxy header carrying the person's Jellyfin user id, so one person stays one account. The proxy must fill it only from the person's own signed-in session and strip it from incoming requests. It must be a Jellyfin user id (32 hex characters); a repeated or malformed value refuses the sign-in. Joining must be on to attach a new proxy name to an existing person. Empty ignores it. | none |
 | `HOLYARRS_FORWARD_AUTH_ALLOW_JOIN` | New proxy names join as members with what [new people start with](../users/roles.md#choose-what-new-people-start-with), only asking unless changed. | `false` |
 
 A bad setup stops HolyArrs from starting. Steps are in [Sign-in and passwords](../users/sign-in.md).

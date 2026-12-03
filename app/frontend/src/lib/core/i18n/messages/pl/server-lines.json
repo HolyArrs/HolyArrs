@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "właściciela nie można usunąć",
 	"server.accounts.you-cannot-delete-yourself": "nie możesz usunąć siebie",
 	"server.requests.give-every-quality-you-added-a": "nadaj nazwę każdej dodanej jakości",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "filmy i seriale mogą mieć najwyżej po 8 jakości",
 	"server.requests.leave-at-least-one-quality-this": "zostaw co najmniej jedną jakość, którą ta osoba może wybrać dla filmów, i jedną dla seriali",
 	"server.discover.added-d-ago": "Dodano {n} d. temu",
@@ -2482,8 +2483,17 @@
 	"server.accounts.did-not-make-your-account-try": "{name} nie utworzył Twojego konta; spróbuj ponownie za chwilę lub zapytaj osobę, która wysłała link",
 	"server.accounts.that-name-is-taken-on-pick": "ta nazwa jest zajęta na {name}; wybierz inną",
 	"server.accounts.the-media-server-this-invite-makes": "serwer multimediów, na którym to zaproszenie tworzy konto, nie jest już połączony; zapytaj osobę, która wysłała link",
+	"server.downloads.could-not-move-the-replaced-download": "Nie udało się przenieść zastąpionego pobierania do {cat} w {name}: {error}; HolyArrs spróbuje ponownie przy następnym ulepszeniu",
+	"server.downloads.moved-to-after-its-file-was": "Przeniesiono do {cat} po zastąpieniu pliku",
+	"server.music.words-are-for-movies-and-shows": "słowa są dla filmów i seriali; album wyszukuje się po wykonawcy i albumie",
+	"server.downloads.could-not-set-the-source-s": "Nie udało się ustawić celu seedowania źródła w {name}: {error}",
 	"server.accounts.pick-home-explore-popular-or-library": "wybierz stronę główną, odkrywanie, popularne lub bibliotekę",
 	"server.importer.the-downloaded-file-is-a-link": "pobrany plik jest odnośnikiem do pliku, którego nie ma; sprawdź, czy dysk, na który wskazuje, jest zamontowany w HolyArrs, i zaimportuj ponownie",
 	"server.library.a-library-file-was-saved-to": "Plik z biblioteki został zapisany na urządzeniu",
-	"server.library.library-folder-of-files-are-gone-2": "Folder biblioteki {label}: {gone} z {known} plików zniknęło naraz; czy dysk lub udział nie jest zamontowany? Żaden plik nie został oznaczony jako brakujący"
+	"server.library.library-folder-of-files-are-gone-2": "Folder biblioteki {label}: {gone} z {known} plików zniknęło naraz; czy dysk lub udział nie jest zamontowany? Żaden plik nie został oznaczony jako brakujący",
+	"server.health.only-the-owner-may-change-the-2": "tylko właściciel może zmienić poziom dziennika",
+	"server.library.emptied-from-in-the-holding-folder-2": "Opróżniono {k} z {day} w folderze przechowywania: {folder}",
+	"server.requests.the-owner-has-not-turned-on-2": "właściciel nie włączył dodawania do list obserwowanych w Plex w Regułach próśb",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} odmówił usunięcia pobierania: {why}. HolyArrs przestaje prosić: usuń je ponownie, zachowując pliki, albo anuluj usuwanie",
+	"server.downloads.removal-cancelled-the-download-stays-in": "Usuwanie anulowane; pobieranie zostaje w {name}"
 }

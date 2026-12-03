@@ -50,6 +50,8 @@ RemainingSizeHi
 RemainingSizeLo
 Response
 ScriptStatus
+SearchResult
+SearchResults
 SeriesId
 ServerName
 Source
@@ -93,6 +95,7 @@ addImportListExclusion
 addOptions
 add_cgnat
 add_home_ranges
+add_on
 added
 added_at
 added_names
@@ -349,6 +352,7 @@ category_after_import
 category_after_import_movies
 category_after_import_music
 category_after_import_shows
+category_after_replace
 category_movies
 category_music
 category_shows
@@ -742,6 +746,7 @@ flatrate
 folder
 folderName
 folderPath
+folder_id
 folder_moved
 folder_name
 folder_path
@@ -1070,6 +1075,7 @@ limit_down
 limit_up
 limits
 line
+line_asks
 lines
 link
 linked
@@ -1093,6 +1099,7 @@ local_recent
 locked
 locked_note
 log
+log_level
 login_expiry
 login_qr
 login_url
@@ -1130,9 +1137,15 @@ matched_by_id
 matchingSubtitles
 max
 max_age_days
+max_inactive_seeding_time
+max_inactive_seeding_time_enabled
 max_rating
+max_ratio
+max_ratio_enabled
 max_rps
 max_s
+max_seeding_time
+max_seeding_time_enabled
 max_uses
 may_ask
 mb
@@ -1406,6 +1419,7 @@ outside_recent
 overlap
 overview
 overviewTranslations
+own_copy
 own_keys_note
 own_only
 owned
@@ -1425,6 +1439,7 @@ pack
 pack_alerts
 pack_digest
 pack_id
+pack_minutes
 pack_slot_ids
 pack_window
 packages
@@ -1518,6 +1533,7 @@ plex
 plex_available
 plex_friends
 plex_name
+plex_watchlist_add
 plex_watchlists
 plex_watchlists_everyone
 plugin
@@ -1809,6 +1825,7 @@ section
 secure_url
 security
 seed
+seed_goal
 seed_name
 seed_weight
 seeder

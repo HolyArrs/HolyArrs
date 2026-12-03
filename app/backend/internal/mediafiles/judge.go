@@ -45,6 +45,10 @@ type TitleRef struct {
 	TagsOnly bool
 	// RuleTags are the tags of the Pick rules its looking Slots use; a tagged Source sharing one also serves the title.
 	RuleTags []string
+	// SeasonNames are the names of the show's seasons that are real names
+	// ("Rising"), by season number; "Season 2" and "Specials" are left out.
+	// Releases may name a season this way instead of "S02".
+	SeasonNames map[int]string
 }
 
 // Match is the result of matching a parse to the library.
@@ -295,7 +299,7 @@ var leadTags = map[string]bool{"ita": true, "eng": true, "multi": true, "fre": t
 	"rus": true, "pol": true, "sub": true, "subita": true}
 
 // safetyTraits are checked by the safety step, so the never step leaves them out.
-var safetyTraits = map[string]bool{"sample": true, "executable": true, "password_protected": true, "disc_image": true}
+var safetyTraits = map[string]bool{"sample": true, "executable": true, "password_protected": true, "disc_image": true, "packed": true}
 
 // traitMatches says whether a named Trait matches. Points Traits need a sure
 // field (a "likely" web_dl from a bare "WEB" earns nothing).

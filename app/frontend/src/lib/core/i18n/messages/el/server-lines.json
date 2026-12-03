@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "ο κάτοχος δεν μπορεί να διαγραφεί",
 	"server.accounts.you-cannot-delete-yourself": "δεν μπορείτε να διαγράψετε τον εαυτό σας",
 	"server.requests.give-every-quality-you-added-a": "δώστε όνομα σε κάθε ποιότητα που προσθέσατε",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "οι ταινίες και οι σειρές μπορούν να έχουν έως 8 ποιότητες η καθεμία",
 	"server.requests.leave-at-least-one-quality-this": "άφησε τουλάχιστον μία ποιότητα που μπορεί να διαλέξει αυτό το άτομο για ταινίες και μία για σειρές",
 	"server.discover.added-d-ago": "Προστέθηκε πριν από {n} ημ.",
@@ -2482,8 +2483,17 @@
 	"server.accounts.did-not-make-your-account-try": "Το {name} δεν δημιούργησε τον λογαριασμό σου· δοκίμασε ξανά σε λίγο ή ρώτα όποιον έστειλε τον σύνδεσμο",
 	"server.accounts.that-name-is-taken-on-pick": "αυτό το όνομα χρησιμοποιείται ήδη στο {name}· διάλεξε άλλο",
 	"server.accounts.the-media-server-this-invite-makes": "ο διακομιστής πολυμέσων όπου αυτή η πρόσκληση δημιουργεί λογαριασμό δεν είναι πια συνδεδεμένος· ρώτα όποιον έστειλε τον σύνδεσμο",
+	"server.downloads.could-not-move-the-replaced-download": "Η λήψη που αντικαταστάθηκε δεν μετακινήθηκε στο {cat} στο {name}: {error}· το HolyArrs θα ξαναδοκιμάσει στην επόμενη αναβάθμιση",
+	"server.downloads.moved-to-after-its-file-was": "Μετακινήθηκε στο {cat} αφού αντικαταστάθηκε το αρχείο του",
+	"server.music.words-are-for-movies-and-shows": "οι λέξεις είναι για ταινίες και σειρές· ένα άλμπουμ αναζητείται με καλλιτέχνη και άλμπουμ",
+	"server.downloads.could-not-set-the-source-s": "Δεν ήταν δυνατό να οριστεί ο στόχος διαμοιρασμού της πηγής στο {name}: {error}",
 	"server.accounts.pick-home-explore-popular-or-library": "επιλέξτε αρχική, εξερεύνηση, δημοφιλή ή βιβλιοθήκη",
 	"server.importer.the-downloaded-file-is-a-link": "το αρχείο που κατέβηκε είναι σύνδεσμος προς αρχείο που δεν υπάρχει· ελέγξτε ότι ο δίσκος στον οποίο δείχνει είναι προσαρτημένος στο HolyArrs και εισαγάγετε ξανά",
 	"server.library.a-library-file-was-saved-to": "Ένα αρχείο της βιβλιοθήκης αποθηκεύτηκε σε συσκευή",
-	"server.library.library-folder-of-files-are-gone-2": "Φάκελος βιβλιοθήκης {label}: {gone} από {known} αρχεία χάθηκαν ταυτόχρονα· δεν είναι προσαρτημένος κάποιος δίσκος ή κοινόχρηστος φάκελος; Κανένα αρχείο δεν σημάνθηκε ως χαμένο"
+	"server.library.library-folder-of-files-are-gone-2": "Φάκελος βιβλιοθήκης {label}: {gone} από {known} αρχεία χάθηκαν ταυτόχρονα· δεν είναι προσαρτημένος κάποιος δίσκος ή κοινόχρηστος φάκελος; Κανένα αρχείο δεν σημάνθηκε ως χαμένο",
+	"server.health.only-the-owner-may-change-the-2": "μόνο ο κάτοχος μπορεί να αλλάξει το επίπεδο καταγραφής",
+	"server.library.emptied-from-in-the-holding-folder-2": "Αδειάστηκαν {k} από {day} στον φάκελο αναμονής του {folder}",
+	"server.requests.the-owner-has-not-turned-on-2": "ο ιδιοκτήτης δεν έχει ενεργοποιήσει την προσθήκη στις λίστες παρακολούθησης Plex στους Κανόνες αιτημάτων",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "Το «{name}» αρνήθηκε να αφαιρέσει τη λήψη: {why}. Το HolyArrs σταματά να ζητά: αφαιρέστε την ξανά διατηρώντας τα αρχεία της ή ακυρώστε την αφαίρεση",
+	"server.downloads.removal-cancelled-the-download-stays-in": "Η αφαίρεση ακυρώθηκε· η λήψη μένει στο «{name}»"
 }

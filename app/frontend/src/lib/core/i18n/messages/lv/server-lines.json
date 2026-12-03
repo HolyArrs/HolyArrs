@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "īpašnieku nevar izdzēst",
 	"server.accounts.you-cannot-delete-yourself": "jūs nevarat izdzēst sevi",
 	"server.requests.give-every-quality-you-added-a": "piešķir nosaukumu katrai pievienotajai kvalitātei",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "filmām un seriāliem katram var būt ne vairāk kā 8 kvalitātes",
 	"server.requests.leave-at-least-one-quality-this": "atstāj vismaz vienu kvalitāti, ko šī persona var izvēlēties filmām, un vienu seriāliem",
 	"server.discover.added-d-ago": "Pievienots pirms {n} d.",
@@ -2482,8 +2483,17 @@
 	"server.accounts.did-not-make-your-account-try": "{name} neizveidoja tavu kontu; mēģini vēlreiz pēc brīža vai pajautā saites sūtītājam",
 	"server.accounts.that-name-is-taken-on-pick": "šis vārds serverī {name} jau ir aizņemts; izvēlies citu",
 	"server.accounts.the-media-server-this-invite-makes": "multivides serveris, kurā šis ielūgums izveido kontu, vairs nav pievienots; pajautā saites sūtītājam",
+	"server.downloads.could-not-move-the-replaced-download": "Aizstāto lejupielādi neizdevās pārvietot uz {cat} klientā {name}: {error}; HolyArrs mēģinās vēlreiz nākamajā jauninājumā",
+	"server.downloads.moved-to-after-its-file-was": "Pārvietots uz {cat} pēc faila aizstāšanas",
+	"server.music.words-are-for-movies-and-shows": "vārdi ir filmām un seriāliem; albumu meklē pēc izpildītāja un albuma",
+	"server.downloads.could-not-set-the-source-s": "Neizdevās iestatīt avota koplietošanas mērķi {name}: {error}",
 	"server.accounts.pick-home-explore-popular-or-library": "izvēlieties sākumu, izpēti, populāro vai bibliotēku",
 	"server.importer.the-downloaded-file-is-a-link": "lejupielādētais fails ir saite uz failu, kura nav; pārbaudiet, vai disks, uz kuru tā norāda, ir pievienots HolyArrs, un importējiet vēlreiz",
 	"server.library.a-library-file-was-saved-to": "Bibliotēkas fails tika saglabāts ierīcē",
-	"server.library.library-folder-of-files-are-gone-2": "Bibliotēkas mape {label}: uzreiz pazuduši {gone} no {known} failiem; vai disks vai koplietojums nav pievienots? Neviens fails netika atzīmēts kā trūkstošs"
+	"server.library.library-folder-of-files-are-gone-2": "Bibliotēkas mape {label}: uzreiz pazuduši {gone} no {known} failiem; vai disks vai koplietojums nav pievienots? Neviens fails netika atzīmēts kā trūkstošs",
+	"server.health.only-the-owner-may-change-the-2": "tikai īpašnieks var mainīt žurnāla līmeni",
+	"server.library.emptied-from-in-the-holding-folder-2": "{k} iztukšoti no {day} aizturēšanas mapē: {folder}",
+	"server.requests.the-owner-has-not-turned-on-2": "īpašnieks nav ieslēdzis pievienošanu Plex vēlmju sarakstiem sadaļā Pieprasījumu noteikumi",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} atteicās noņemt lejupielādi: {why}. HolyArrs vairs nelūdz: noņemiet to vēlreiz, paturot failus, vai atceliet noņemšanu",
+	"server.downloads.removal-cancelled-the-download-stays-in": "Noņemšana atcelta; lejupielāde paliek {name}"
 }

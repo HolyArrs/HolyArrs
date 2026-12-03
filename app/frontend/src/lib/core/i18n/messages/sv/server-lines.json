@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "ägaren kan inte tas bort",
 	"server.accounts.you-cannot-delete-yourself": "du kan inte ta bort dig själv",
 	"server.requests.give-every-quality-you-added-a": "ge varje kvalitet du har lagt till ett namn",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "filmer och serier kan ha högst 8 kvaliteter var",
 	"server.requests.leave-at-least-one-quality-this": "lämna minst en kvalitet som den här personen kan välja för filmer och en för serier",
 	"server.discover.added-d-ago": "Tillagd för {n} d sedan",
@@ -2482,8 +2483,17 @@
 	"server.accounts.did-not-make-your-account-try": "{name} skapade inte ditt konto; försök igen om en stund eller fråga den som skickade länken",
 	"server.accounts.that-name-is-taken-on-pick": "det namnet är upptaget på {name}; välj ett annat",
 	"server.accounts.the-media-server-this-invite-makes": "mediaservern som den här inbjudan skapar ett konto på är inte längre ansluten; fråga den som skickade länken",
+	"server.downloads.could-not-move-the-replaced-download": "Kunde inte flytta den ersatta nedladdningen till {cat} i {name}: {error}; HolyArrs försöker igen vid nästa uppgradering",
+	"server.downloads.moved-to-after-its-file-was": "Flyttad till {cat} efter att filen ersattes",
+	"server.music.words-are-for-movies-and-shows": "ord är för filmer och serier; ett album söks efter artist och album",
+	"server.downloads.could-not-set-the-source-s": "Kunde inte ställa in källans seedmål i {name}: {error}",
 	"server.accounts.pick-home-explore-popular-or-library": "välj hem, utforska, populärt eller bibliotek",
 	"server.importer.the-downloaded-file-is-a-link": "den nedladdade filen är en länk till en fil som inte finns; kontrollera att enheten den pekar på är monterad i HolyArrs och importera igen",
 	"server.library.a-library-file-was-saved-to": "En biblioteksfil sparades på en enhet",
-	"server.library.library-folder-of-files-are-gone-2": "Biblioteksmappen {label}: {gone} av {known} filer är borta på en gång; är en disk eller delning inte monterad? Ingen fil markerades som saknad"
+	"server.library.library-folder-of-files-are-gone-2": "Biblioteksmappen {label}: {gone} av {known} filer är borta på en gång; är en disk eller delning inte monterad? Ingen fil markerades som saknad",
+	"server.health.only-the-owner-may-change-the-2": "bara ägaren får ändra loggnivån",
+	"server.library.emptied-from-in-the-holding-folder-2": "Tömde {k} från {day} i väntemappen för {folder}",
+	"server.requests.the-owner-has-not-turned-on-2": "ägaren har inte slagit på tillägg i Plex-bevakningslistor under Förfrågningsregler",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} vägrade ta bort nedladdningen: {why}. HolyArrs slutar fråga: ta bort den igen och behåll filerna, eller avbryt borttagningen",
+	"server.downloads.removal-cancelled-the-download-stays-in": "Borttagningen avbröts; nedladdningen stannar i {name}"
 }

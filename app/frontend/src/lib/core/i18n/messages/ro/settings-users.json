@@ -23,6 +23,9 @@
 	"settings.users.selectInstead": "Selectează-l în schimb",
 	"settings.users.takenBack": "Invitația a fost retrasă",
 	"settings.users.takeBackFailed": "Nu s-a putut retrage invitația",
+	"settings.users.removeInvite": "Elimină",
+	"settings.users.inviteRemoved": "Linkul de invitație a fost eliminat",
+	"settings.users.removeInviteFailed": "Linkul de invitație nu a putut fi eliminat",
 	"settings.users.passwordSet": "Parolă setată pentru {name}",
 	"settings.users.signedOutEverywhere": "Deconectat peste tot",
 	"settings.users.passwordFailed": "Nu s-a putut seta parola",
@@ -130,5 +133,11 @@
 	"settings.users.couldntDelete": "Nu s-a putut șterge",
 	"settings.users.confirmDeleteKeys": "Cheile Seerr create de el nu mai funcționează pentru nimeni până nu se creează una nouă.",
 	"settings.users.qualities": "Calități",
-	"settings.users.qualitiesHint": "Pot alege doar pe cele pornite. Cu toate pornite, se oferă și cele noi."
+	"settings.users.qualitiesHint": "Pot alege doar pe cele pornite. Cu toate pornite, se oferă și cele noi.",
+	"settings.users.folders": "Dosare",
+	"settings.users.movieFolder": "Dosar filme",
+	"settings.users.showFolder": "Dosar seriale",
+	"settings.users.musicFolder": "Dosar muzică",
+	"settings.users.sameAsSettings": "Implicit",
+	"settings.users.foldersHint": "Unde se salvează cererile aprobate ale acestei persoane. Nu vede niciodată asta. Implicit folosește Regulile pentru cereri."
 }

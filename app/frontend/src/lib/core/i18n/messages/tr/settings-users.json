@@ -23,6 +23,9 @@
 	"settings.users.selectInstead": "Bunun yerine seç",
 	"settings.users.takenBack": "Davet geri çekildi",
 	"settings.users.takeBackFailed": "Davet geri çekilemedi",
+	"settings.users.removeInvite": "Kaldır",
+	"settings.users.inviteRemoved": "Davet bağlantısı kaldırıldı",
+	"settings.users.removeInviteFailed": "Davet bağlantısı kaldırılamadı",
 	"settings.users.passwordSet": "{name} için parola belirlendi",
 	"settings.users.signedOutEverywhere": "Her yerden çıkış yapıldı",
 	"settings.users.passwordFailed": "Parola belirlenemedi",
@@ -130,5 +133,11 @@
 	"settings.users.couldntDelete": "Silinemedi",
 	"settings.users.confirmDeleteKeys": "Oluşturduğu Seerr anahtarları, yenisi oluşturulana kadar herkes için çalışmaz.",
 	"settings.users.qualities": "Kaliteler",
-	"settings.users.qualitiesHint": "Yalnızca açık olanları seçebilirler. Hepsi açıksa yeniler de sunulur."
+	"settings.users.qualitiesHint": "Yalnızca açık olanları seçebilirler. Hepsi açıksa yeniler de sunulur.",
+	"settings.users.folders": "Klasörler",
+	"settings.users.movieFolder": "Film klasörü",
+	"settings.users.showFolder": "Dizi klasörü",
+	"settings.users.musicFolder": "Müzik klasörü",
+	"settings.users.sameAsSettings": "Varsayılan",
+	"settings.users.foldersHint": "Bu kişinin onaylanan isteklerinin kaydedildiği yer. Bunu hiç görmez. Varsayılan, İstek kurallarını kullanır."
 }
