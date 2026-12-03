@@ -1,9 +1,11 @@
 package arrapi
 
 import (
+	"database/sql"
 	"net/http"
 	"slices"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
@@ -355,7 +357,9 @@ func (h *handler) putNaming(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 	}
-	if err := mediafiles.PutNamingSettings(ctx, h.Store, n, actor(r)); err != nil {
+	if err := mediafiles.PutNamingSettings(ctx, h.Store, n, actor(r), func(tx *sql.Tx) error {
+		return library.RepointMissingFolders(ctx, tx, n)
+	}); err != nil {
 		internalError(w, err)
 		return
 	}

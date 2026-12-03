@@ -536,7 +536,7 @@ func (im *Importer) importOneByHand(ctx context.Context, db *sql.DB, ns mediafil
 			return refuse(err.Error())
 		}
 	case "movie":
-		folder = movieFolder(ver, lf, ti.Name, year)
+		folder = movieFolder(ns, ver, lf, ti.Name, year)
 		t := Target{TitleName: ti.Name, Year: year, IDs: ti.SourceIDs, Naming: &ns, Edition: ver.Edition}
 		target = filepath.Join(lf.Path, folder, t.fileName(p, src))
 	default:
