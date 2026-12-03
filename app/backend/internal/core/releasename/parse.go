@@ -459,12 +459,15 @@ func Parse(name string, h Hints) Result {
 			}
 		}
 	}
+	if yearAt < 0 {
+		toks = yearAfterLanguage(&r, toks, first)
+	}
 	end := first
 	if yearAt >= 0 {
 		end = yearAt
 		y, _ := strconv.Atoi(toks[yearAt])
 		r.Year = sure(y)
-	} else {
+	} else if r.Year.Value == 0 {
 		r.Year.Conf = Unknown
 	}
 	r.KanaTitle = kanaReading(toks[:end])
@@ -473,7 +476,7 @@ func Parse(name string, h Hints) Result {
 		title = m[2] + " " + m[1]
 	}
 	r.Title = sure(title)
-	if yearAt < 0 && end == 1 && reNumber(toks[0]) {
+	if r.Year.Value == 0 && end == 1 && reNumber(toks[0]) {
 		// "1871.1080p": the number is the title, the year is open.
 		r.Year.Conf = Guess
 		r.Title.Conf = Likely
