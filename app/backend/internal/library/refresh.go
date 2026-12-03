@@ -193,6 +193,13 @@ func (s *Service) handleRefreshTitle(ctx context.Context, r *jobs.Run) error {
 	}
 	out, err := s.RefreshTitle(ctx, titleID, JobActor(r), &r.Job.ID)
 	if err != nil {
+		// The title already has its data from the add, so when the last try
+		// fails the chain (scan, search) still runs instead of being dropped.
+		if r.Job.Attempt >= r.Job.MaxAttempts {
+			if nerr := s.RunNextStep(ctx, r, titleID); nerr != nil {
+				log.Printf("library: next step after failed refresh of title %d: %v", titleID, nerr)
+			}
+		}
 		return fmt.Errorf("refresh: %w", err)
 	}
 	r.SetResult(map[string]any{"dropped": out.Dropped, "gate_driver": out.GateDriver, "gate_opens_at": out.GateOpensAt,
