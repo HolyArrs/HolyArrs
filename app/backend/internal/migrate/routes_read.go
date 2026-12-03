@@ -11,6 +11,7 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/migrate/secretsfile"
 )
@@ -397,7 +398,7 @@ func sameAddress(raw string) string {
 	if err != nil || u.Host == "" {
 		return ""
 	}
-	return strings.ToLower(u.Scheme) + "://" + strings.ToLower(u.Host) + strings.TrimRight(u.EscapedPath(), "/") + "?" + u.RawQuery
+	return outbound.LowerASCII(u.Scheme) + "://" + outbound.LowerASCII(u.Host) + strings.TrimRight(u.EscapedPath(), "/") + "?" + u.RawQuery
 }
 
 // InstanceAddress is the plain base address a read came from: scheme and
@@ -408,7 +409,7 @@ func InstanceAddress(raw string) string {
 	if err != nil || u.Host == "" {
 		return ""
 	}
-	u.Scheme, u.Host = strings.ToLower(u.Scheme), strings.ToLower(u.Host)
+	u.Scheme, u.Host = outbound.LowerASCII(u.Scheme), outbound.LowerASCII(u.Host)
 	u.User, u.RawQuery, u.ForceQuery, u.Fragment = nil, "", false, ""
 	return strings.TrimRight(u.String(), "/")
 }

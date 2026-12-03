@@ -15,3 +15,17 @@ func TestOriginNonASCIIHost(t *testing.T) {
 		t.Fatal("plain addresses changed")
 	}
 }
+
+func TestAddressKeysNonASCIIHost(t *testing.T) {
+	if sameAddress("http://qbİt:8080") == sameAddress("http://qbit:8080") {
+		t.Fatal("sameAddress matched a non-ASCII host")
+	}
+	if InstanceAddress("http://qbİt:8080") == InstanceAddress("http://qbit:8080") {
+		t.Fatal("InstanceAddress matched a non-ASCII host")
+	}
+	a, _ := serverRoot("http://plİx:32400")
+	b, _ := serverRoot("http://plix:32400")
+	if a == b {
+		t.Fatal("serverRoot matched a non-ASCII host")
+	}
+}

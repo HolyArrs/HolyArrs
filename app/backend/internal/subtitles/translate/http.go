@@ -48,10 +48,10 @@ func sameHost(req *http.Request, via []*http.Request) error {
 // name, and not too long.
 func CheckAddress(raw string) error {
 	u, err := url.Parse(strings.TrimSpace(raw))
-	if err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Host == "" || u.User != nil || len(raw) > 500 || !outbound.ASCIIHost(u.Host) {
+	if err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Host == "" || u.User != nil || len(raw) > 500 {
 		return errors.New("the translator address must be an http or https address without a user name")
 	}
-	return nil
+	return outbound.HostErr(u.Host, errors.New("the translator address must be an http or https address"))
 }
 
 // endpoint joins a base address and a path.

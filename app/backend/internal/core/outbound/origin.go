@@ -1,6 +1,9 @@
 package outbound
 
-import "net/url"
+import (
+	"fmt"
+	"net/url"
+)
 
 // Origin is a link's scheme://host[:port] for telling whether two links reach
 // the same server, or "" when it cannot be read. Only A-Z are lower-cased:
@@ -34,4 +37,13 @@ func ASCIIHost(host string) bool {
 		}
 	}
 	return true
+}
+
+// HostErr is nil for a plain ASCII host, else base with a note to give the
+// name in its xn-- form.
+func HostErr(host string, base error) error {
+	if ASCIIHost(host) {
+		return nil
+	}
+	return fmt.Errorf("%w (the server name has letters outside a-z: give its xn-- form)", base)
 }

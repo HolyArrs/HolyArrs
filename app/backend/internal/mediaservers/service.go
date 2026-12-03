@@ -96,10 +96,10 @@ func orKeep(p *bool, keep bool) bool {
 
 func checkURL(raw string) error {
 	u, err := url.Parse(strings.TrimSpace(raw))
-	if err != nil || u.Host == "" || u.User != nil || (u.Scheme != "http" && u.Scheme != "https") || !outbound.ASCIIHost(u.Host) {
+	if err != nil || u.Host == "" || u.User != nil || (u.Scheme != "http" && u.Scheme != "https") {
 		return ErrURL
 	}
-	return nil
+	return outbound.HostErr(u.Host, ErrURL)
 }
 
 func fill(in Input, m *domain.MediaServer, isNew bool) error {
@@ -115,8 +115,8 @@ func fill(in Input, m *domain.MediaServer, isNew bool) error {
 		m.Enabled, m.OnImport, m.OnRename, m.OnDelete, m.AllowLocal = true, true, true, true, true
 	}
 	if isNew || in.URL != "" {
-		if checkURL(in.URL) != nil {
-			return ErrURL
+		if err := checkURL(in.URL); err != nil {
+			return err
 		}
 		m.URL = strings.TrimRight(strings.TrimSpace(in.URL), "/")
 	}

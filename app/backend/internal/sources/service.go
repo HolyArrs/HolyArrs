@@ -456,8 +456,11 @@ func checkURL(raw string) (*url.URL, error) {
 		}
 		return u, nil
 	}
-	if err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Host == "" || u.User != nil || !outbound.ASCIIHost(u.Host) {
+	if err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Host == "" || u.User != nil {
 		return nil, ErrURL
+	}
+	if err := outbound.HostErr(u.Host, ErrURL); err != nil {
+		return nil, err
 	}
 	return u, nil
 }

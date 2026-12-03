@@ -1,10 +1,13 @@
 package translate
 
-import "testing"
+import (
+	"strings"
+	"testing"
+)
 
 func TestCheckAddressNonASCIIHost(t *testing.T) {
-	if CheckAddress("http://deeplİ:8080") == nil {
-		t.Fatal("a non-ASCII host was accepted")
+	if err := CheckAddress("http://deeplİ:8080"); err == nil || !strings.Contains(err.Error(), "xn--") {
+		t.Fatalf("got %v", err)
 	}
 	if CheckAddress("http://deepl:8080") != nil {
 		t.Fatal("plain address refused")

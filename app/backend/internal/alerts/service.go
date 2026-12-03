@@ -94,8 +94,10 @@ func fill(in Input, a *domain.Alert, isNew bool) error {
 			}
 			a.WebhookAuth = in.WebhookAuth
 		}
-		if in.URL != "" && CheckWebhookURL(in.URL, a.AllowLocal) != nil {
-			return ErrHook
+		if in.URL != "" {
+			if err := CheckWebhookURL(in.URL, a.AllowLocal); err != nil {
+				return err
+			}
 		}
 		if isNew && in.URL == "" {
 			return ErrHook
@@ -126,8 +128,10 @@ func fill(in Input, a *domain.Alert, isNew bool) error {
 		if a.SMTPSecurity == "" {
 			a.SMTPSecurity, a.SMTPPort = "starttls", 587
 		}
-		if in.URL != "" && CheckDiscordURL(in.URL, a.AllowLocal) != nil {
-			return ErrURL
+		if in.URL != "" {
+			if err := CheckDiscordURL(in.URL, a.AllowLocal); err != nil {
+				return err
+			}
 		}
 		if isNew && in.URL == "" {
 			return ErrURL

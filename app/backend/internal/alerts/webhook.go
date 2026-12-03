@@ -68,8 +68,11 @@ func Sign(secret string, ts int64, delivery string, body []byte) string {
 // refused here; names are checked again after DNS when sending.
 func CheckWebhookURL(raw string, allowLocal bool) error {
 	u, err := url.Parse(strings.TrimSpace(raw))
-	if err != nil || u.Host == "" || u.User != nil || (u.Scheme != "https" && u.Scheme != "http") || !outbound.ASCIIHost(u.Host) {
+	if err != nil || u.Host == "" || u.User != nil || (u.Scheme != "https" && u.Scheme != "http") {
 		return ErrHook
+	}
+	if err := outbound.HostErr(u.Host, ErrHook); err != nil {
+		return err
 	}
 	if allowLocal {
 		return nil
