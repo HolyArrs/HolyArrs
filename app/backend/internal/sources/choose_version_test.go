@@ -127,8 +127,15 @@ func TestChooseByHand_GoesToTheVersionItFits(t *testing.T) {
 	}
 }
 
-// TestChooseByHand_PrefersTheVersionStillWanting checks that a 2160p Remux that fits both the satisfied 4K Version and the empty Remux Version goes to the empty one.
+// TestChooseByHand_PrefersTheVersionStillWanting checks that a 2160p Remux that fits both the satisfied 4K Version and the empty Remux Version goes to the empty one,
+// and stays on the first Version when both already have a copy.
 func TestChooseByHand_PrefersTheVersionStillWanting(t *testing.T) {
+	for _, remuxState := range []mediafiles.SlotState{mediafiles.SlotWanted, mediafiles.SlotInLibrary} {
+		t.Run(string(remuxState), func(t *testing.T) { chooseRemux(t, remuxState) })
+	}
+}
+
+func chooseRemux(t *testing.T, remuxState mediafiles.SlotState) {
 	f := seed(t, "http://127.0.0.1:1/api")
 	ctx := context.Background()
 	const name = "Dune.Part.Two.2024.2160p.UHD.BluRay.REMUX.HDR.HEVC-HOLYARRS"
@@ -159,7 +166,7 @@ func TestChooseByHand_PrefersTheVersionStillWanting(t *testing.T) {
 			return err
 		}
 		var err error
-		if remuxSlot, err = database.Insert(tx, "slots", &mediafiles.Slot{ItemID: itemID, VersionID: v.ID, State: mediafiles.SlotWanted}, domain.System); err != nil {
+		if remuxSlot, err = database.Insert(tx, "slots", &mediafiles.Slot{ItemID: itemID, VersionID: v.ID, State: remuxState}, domain.System); err != nil {
 			return err
 		}
 		r := &domain.Release{SourceID: f.srcID, Name: name, LinkRef: "http://x/2.torrent", Protocol: "torrent", Flags: []string{}, Parsed: map[string]any{},
@@ -173,7 +180,11 @@ func TestChooseByHand_PrefersTheVersionStillWanting(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if ch.SlotID != remuxSlot {
-		t.Fatalf("the Remux went to Slot %d, want the empty Remux Version's Slot %d", ch.SlotID, remuxSlot)
+	want := remuxSlot
+	if remuxState == mediafiles.SlotInLibrary {
+		want = f.slotID
+	}
+	if ch.SlotID != want {
+		t.Fatalf("the Remux went to Slot %d, want Slot %d", ch.SlotID, want)
 	}
 }
