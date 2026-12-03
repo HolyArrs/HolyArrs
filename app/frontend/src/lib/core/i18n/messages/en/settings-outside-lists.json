@@ -98,6 +98,6 @@
 	"settings.outsideLists.traktSignOut": "Sign out of Trakt",
 	"settings.outsideLists.traktSignedIn": "Signed in to Trakt",
 	"settings.outsideLists.traktSignedOut": "Signed out of Trakt",
-	"settings.outsideLists.traktClientSecretLabel": "Client secret (needed to sign in with Trakt)",
+	"settings.outsideLists.traktClientSecretLabel": "Client secret (only if your Trakt app has one)",
 	"settings.outsideLists.traktSecretFirst": "Save your Trakt app's client secret first; Trakt needs it to keep you signed in."
 }

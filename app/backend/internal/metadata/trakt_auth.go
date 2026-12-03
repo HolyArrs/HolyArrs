@@ -42,7 +42,6 @@ const traktRedirect = "urn:ietf:wg:oauth:2.0:oob"
 // Errors of the Trakt sign-in.
 var (
 	ErrTraktNoApp     = errors.New("add your Trakt app's client id first")
-	ErrTraktNoSecret  = errors.New("Add your Trakt app's client secret in Settings first; Trakt needs it to keep you signed in.")
 	ErrTraktNoSignIn  = errors.New("start the Trakt sign-in first")
 	ErrTraktSignedOut = errors.New("Trakt ended the sign-in; sign in with Trakt again under Settings > Outside lists")
 )
@@ -179,12 +178,9 @@ func (a *TraktAuth) Person(ctx context.Context) int64 {
 
 // StartSignIn asks Trakt for a device code. person is who signs in here.
 func (a *TraktAuth) StartSignIn(ctx context.Context, person int64, by database.Actor) (TraktDeviceCode, error) {
-	id, secret := a.app(ctx)
+	id := a.setting(ctx, TraktKeyName)
 	if id == "" {
 		return TraktDeviceCode{}, ErrTraktNoApp
-	}
-	if secret == "" {
-		return TraktDeviceCode{}, ErrTraktNoSecret
 	}
 	var out struct {
 		DeviceCode string `json:"device_code"`

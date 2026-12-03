@@ -338,10 +338,9 @@ func TestTraktRatingsClientIDOnly(t *testing.T) {
 	}
 }
 
-// TestTraktSignInNeedsSecret: Trakt needs the client secret to finish and
-// to refresh a sign-in, so a sign-in only starts once both are saved, and
-// Trakt is not asked before that.
-func TestTraktSignInNeedsSecret(t *testing.T) {
+// TestTraktSignInSecretOptional: a sign-in needs the client id; the client
+// secret is optional because new Trakt apps have none.
+func TestTraktSignInSecretOptional(t *testing.T) {
 	cases := []struct {
 		name, id, secret string
 		want             error
@@ -349,7 +348,7 @@ func TestTraktSignInNeedsSecret(t *testing.T) {
 	}{
 		{"nothing saved", "", "", ErrTraktNoApp, 0},
 		{"secret only", "", "csecret", ErrTraktNoApp, 0},
-		{"client id only", "cid", "", ErrTraktNoSecret, 0},
+		{"client id only", "cid", "", nil, 1},
 		{"both saved", "cid", "csecret", nil, 1},
 	}
 	for _, c := range cases {

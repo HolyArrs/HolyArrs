@@ -36,6 +36,9 @@ type ReviewHandlers struct {
 	Provider  Provider
 	Secrets   *secrets.Vault
 	TraktBase string
+	// Trakt is the owner's Trakt sign-in; its token is used when no VIP
+	// token was saved by hand. May be nil.
+	Trakt *TraktAuth
 	// TraktOn says the Trakt feature is switched on.
 	TraktOn func() bool
 	// PartOn says the part for a title kind (movie, show) is on.
@@ -102,6 +105,12 @@ func (h *ReviewHandlers) traktKeys(ctx context.Context) (string, string) {
 	token, err := h.Secrets.Setting(ctx, TraktKeyGroup, traktTokenName)
 	if err != nil {
 		return "", ""
+	}
+	if token == "" && h.Trakt != nil {
+		// No saved token: use the Trakt sign-in (a VIP account opens the tab).
+		if _, access, err := h.Trakt.Access(ctx); err == nil {
+			token = access
+		}
 	}
 	return id, token
 }
@@ -218,7 +227,12 @@ func (h *ReviewHandlers) metadataReviews(w http.ResponseWriter, r *http.Request)
 			h.Cache.PutReviews(key, rp)
 		case cached && errors.Is(err, ErrRateLimited):
 		case src == "trakt" && errors.Is(err, ErrTraktLocked):
-			webserver.Fail(w, http.StatusBadGateway, "Trakt refused the key; check the client id and VIP token in Settings")
+			if saved, _ := h.Secrets.Setting(r.Context(), TraktKeyGroup, traktTokenName); saved == "" && h.Trakt != nil {
+				// The sign-in's token was refused (not VIP, or ended): forget it.
+				_, access, _ := h.Trakt.Access(r.Context())
+				h.Trakt.Refused(r.Context(), access)
+			}
+			webserver.Fail(w, http.StatusBadGateway, "Trakt refused the key; the Trakt tab needs a Trakt VIP account signed in under Settings > Outside lists")
 			return
 		default:
 			h.Fail(w, err)
