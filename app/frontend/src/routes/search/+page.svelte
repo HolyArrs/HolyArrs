@@ -433,7 +433,10 @@
 
 {#snippet card(c: Card)}
 	{@const a = c.artist}
-	{#if a && !a.title_id && !a.never_add && (manage || (session.can('ask') && !a.ask?.mine))}
+	{#if c.type === 'people'}
+		<!-- People look the same as in People browse: a tall photo with the name on it. -->
+		<BrowseTile name={c.name} note={c.subtitle} href={c.href} image={c.image ?? ''} hue="#555b66" plain />
+	{:else if a && !a.title_id && !a.never_add && (manage || (session.can('ask') && !a.ask?.mine))}
 		<WideCard cover title={c.name} image={c.image} kind="artist" subtitle={c.subtitle} owned={c.owned} typed={scope === 'all'}>
 			{#snippet action()}
 				{#if manage}<Button variant="primary" icon="plus" onclick={() => addArtist?.open(a)}>{t('discover.search.add')}</Button>
@@ -443,7 +446,7 @@
 	{:else}
 		{@const e = c.ec && flow ? flow.live(c.ec) : c.ec}
 		{@const act = e ? (flow?.action(e) ?? null) : null}
-		<WideCard cover title={c.name} href={c.href || undefined} image={c.image} kind={c.type === 'music' ? 'artist' : c.type === 'people' ? undefined : c.type} subtitle={c.subtitle} owned={e && e !== c.ec ? ownedMark(e, undefined, who) : c.owned} typed={scope === 'all'} preview={c.preview} followTmdb={!!e && followsByTmdb(e)}>
+		<WideCard cover title={c.name} href={c.href || undefined} image={c.type === 'movie' || c.type === 'show' ? c.wide : c.image} poster={c.type === 'movie' || c.type === 'show' ? c.image : null} logo={c.logo} art={c.art} kind={c.type === 'music' ? 'artist' : c.type} subtitle={c.subtitle} owned={e && e !== c.ec ? ownedMark(e, undefined, who) : c.owned} typed={scope === 'all'} preview={c.preview} followTmdb={!!e && followsByTmdb(e)}>
 			{#snippet growAction()}{#if e && act}{@render plus(e, act)}{/if}{/snippet}
 		</WideCard>
 	{/if}
@@ -500,7 +503,7 @@
 				{#if plainAns.titles.length}
 					<Shelf title={t('discover.search.inYourLibrary')} item="var(--title-item)" placeholder="wide" lines={1}>
 						{#each plainAns.titles as t (t.id)}
-							<WideCard cover title={t.name} href={to(`/library/${t.id}`)} image={t.backdrop ?? t.artwork[0]} kind={t.kind === 'artist' ? 'artist' : t.kind === 'show' ? 'show' : 'movie'} subtitle={t.year ? String(t.year) : undefined} owned={inLibrary} />
+							<WideCard cover title={t.name} href={to(`/library/${t.id}`)} image={t.backdrop} poster={t.artwork[0]} kind={t.kind === 'artist' ? 'artist' : t.kind === 'show' ? 'show' : 'movie'} subtitle={t.year ? String(t.year) : undefined} owned={inLibrary} />
 						{/each}
 					</Shelf>
 				{/if}
@@ -714,7 +717,7 @@
 			{#each order as t (t)}
 				{@const g = wider[t]}
 				{#if g?.length}
-					<Shelf title={labels[t]} item="var(--title-item)" placeholder="wide" lines={1} onseeall={() => setScope(t)}>
+					<Shelf title={labels[t]} item={t === 'people' ? 'calc(var(--title-item) * 0.42 + 34px)' : 'var(--title-item)'} placeholder={t === 'people' ? 'poster' : 'wide'} lines={1} onseeall={() => setScope(t)}>
 						{#each g as c (c.key)}{@render card(c)}{/each}
 					</Shelf>
 				{/if}
@@ -724,7 +727,7 @@
 			{@render libraryRow()}
 			{#if g.length}
 				<h2 class="sec">{labels[scope]}</h2>
-				<ul class="grid">
+				<ul class={scope === 'people' ? 'tiles' : 'grid'}>
 					{#each g as c (c.key)}<li>{@render card(c)}</li>{/each}
 				</ul>
 			{/if}
