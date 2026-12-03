@@ -276,3 +276,42 @@ func TestIndexerWriteTellsTheApp(t *testing.T) {
 		t.Fatalf("delete: %d %s removed %v", rec.Code, rec.Body, removed)
 	}
 }
+
+// Prowlarr sends a disabled indexer with all three switches off. It lands
+// on, used for nothing, as in Sonarr and Radarr, and is never searched.
+func TestIndexerAdd_AllSwitchesOff(t *testing.T) {
+	st := settingsStore(t)
+	v, err := secrets.Open(context.Background(), st, make([]byte, secrets.KeySize))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, side := range []string{"sonarr", "radarr"} {
+		var srv = Sonarr(Deps{Store: st, Secrets: v})
+		if side == "radarr" {
+			srv = Radarr(Deps{Store: st, Secrets: v})
+		}
+		ctx := webserver.ContextWith(context.Background(), webserver.Caller{UserID: 1, Via: "api_key", Role: webserver.RoleOwner,
+			Perms: webserver.DefaultPerms(webserver.RoleOwner), Scopes: []string{webserver.ScopeCompat}})
+		body := prowlarrBody(&handler{side: side}, "newznab", nil)
+		body["name"] = "Off " + side
+		body["enableRss"], body["enableAutomaticSearch"], body["enableInteractiveSearch"] = false, false, false
+		b, _ := json.Marshal(body)
+		rec := httptest.NewRecorder()
+		srv.ServeHTTP(rec, httptest.NewRequest("POST", "/"+side+"/api/v3/indexer?forceSave=true", bytes.NewReader(b)).WithContext(ctx))
+		var made struct {
+			ID                    int64 `json:"id"`
+			EnableRss             bool  `json:"enableRss"`
+			EnableAutomaticSearch bool  `json:"enableAutomaticSearch"`
+		}
+		if err := json.Unmarshal(rec.Body.Bytes(), &made); err != nil || rec.Code != 201 || made.EnableRss || made.EnableAutomaticSearch {
+			t.Fatalf("%s: %d %s", side, rec.Code, rec.Body)
+		}
+		var src domain.Source
+		if err := database.Get(context.Background(), st.Read(), "sources", made.ID, &src); err != nil {
+			t.Fatal(err)
+		}
+		if src.State != "enabled" || src.UseFor != (domain.SourceUse{}) {
+			t.Errorf("%s: state %q use %+v", side, src.State, src.UseFor)
+		}
+	}
+}
