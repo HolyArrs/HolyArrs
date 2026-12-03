@@ -473,6 +473,8 @@
   "GET /api/v1/public/signin-art",
   "GET /api/v1/public/signin-pic/t/p/{size}/{file}",
   "GET /api/v1/settings/ai",
+  "GET /api/v1/ai/approvals",
+  "POST /api/v1/ai/approvals/{token}",
   "GET /api/v1/settings/alerts",
   "GET /api/v1/settings/asks",
   "GET /api/v1/settings/asks/plex-friends",

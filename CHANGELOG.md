@@ -4,6 +4,21 @@ All notable changes to HolyArrs are listed here. The format follows [Keep a Chan
 
 ## [Unreleased]
 
+## [1.3.20] - 2026-12-03
+### Security fixes
+- Sign-in: the "skip local login" setting no longer trusts the Docker bridge gateway on its own. (GHSA-g93v-885m-26cr)
+- An API key can no longer set up or turn on two-factor sign-in. (GHSA-jrcp-34mp-h878)
+- AI apps now wait for your OK on the Approve page before actions run, including plugin tools that change things. (GHSA-q9fp-4hmv-gcv7)
+- Downloads and imports check where a link points before following it. (GHSA-pvv8-4fhc-7p2p, GHSA-x98g-gcc2-6xfq, GHSA-9wpw-4xvw-fpww)
+- Files added to a downloader by hand follow the same tracker filter. (GHSA-4v3r-3g24-qg37)
+- Extra path checks when reading imports, tag files and the plugin manifest cache.
+- Also fixed in 1.3.19: GHSA-4wvj-6j5f-pxqv, GHSA-5g2f-xq98-wmqm, GHSA-xrhm-798p-7rgm.
+### Changed
+- Contributor docs: the pull request template and CONTRIBUTING.md now say the same thing about issues first.
+
+### Thanks
+Thanks to @lml20000827, @get-fooby, @Sekaiji and @NurstarK for reporting security issues privately, and @wai-lau for the contributor-docs catch.
+
 ## [1.3.19] - 2026-12-03
 ### Added
 - Keep, delete or add single albums from the Library, on phones too. ([#1335](https://github.com/HolyArrs/HolyArrs/issues/1335))
