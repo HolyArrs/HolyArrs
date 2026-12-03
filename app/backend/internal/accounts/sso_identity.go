@@ -141,8 +141,8 @@ func (a *Auth) ssoIdentityWith(ctx context.Context, kind, issuer, subject, displ
 			// and only for a person with no proxy link yet: one who already
 			// has a proxy link keeps it, so a proxy name that presents their
 			// id cannot take the account over or lock them out.
-			var have int
-			if err := tx.QueryRowContext(ctx, "SELECT count(*) FROM sso_links WHERE user_id = ? AND kind = ? AND issuer = ?", mid.id, kind, issuer).Scan(&have); err != nil {
+			have, err := countSSOLinks(ctx, tx, mid.id, kind, issuer)
+			if err != nil {
 				return err
 			}
 			if have > 0 {
@@ -300,8 +300,7 @@ func (a *Auth) backfillMediaLinkTx(ctx context.Context, tx *sql.Tx, userID int64
 	} else if !errors.Is(err, sql.ErrNoRows) {
 		return false, err
 	}
-	var has int
-	if err := tx.QueryRowContext(ctx, "SELECT count(*) FROM user_links WHERE user_id = ? AND provider = ?", userID, ProviderJellyfin).Scan(&has); err != nil || has > 0 {
+	if has, err := countUserLinksOf(ctx, tx, userID, ProviderJellyfin); err != nil || has > 0 {
 		return false, err
 	}
 	if err := insertUserLink(ctx, tx, userID, ProviderJellyfin, mediaID, truncate(display, 200), database.FormatTime(a.now())); err != nil {
@@ -315,18 +314,13 @@ func (a *Auth) backfillMediaLinkTx(ctx context.Context, tx *sql.Tx, userID int64
 // not linked to anyone else, and the person has no Jellyfin link with a
 // different id.
 func mediaIDFitsTx(ctx context.Context, tx *sql.Tx, userID int64, mediaID string) (bool, error) {
-	// Compared without capitals or dashes, so a link stored in another
-	// form by an older version still counts as the same id.
-	const norm = "lower(replace(external_id, '-', ''))"
-	var owner int64
-	err := tx.QueryRowContext(ctx, "SELECT user_id FROM user_links WHERE provider = ? AND "+norm+" = ? LIMIT 1", ProviderJellyfin, mediaID).Scan(&owner)
+	owner, err := userOfNormalLink(ctx, tx, ProviderJellyfin, mediaID)
 	if err == nil {
 		return owner == userID, nil
 	} else if !errors.Is(err, sql.ErrNoRows) {
 		return false, err
 	}
-	var other int
-	err = tx.QueryRowContext(ctx, "SELECT count(*) FROM user_links WHERE user_id = ? AND provider = ? AND "+norm+" <> ?", userID, ProviderJellyfin, mediaID).Scan(&other)
+	other, err := countOtherNormalLinks(ctx, tx, userID, ProviderJellyfin, mediaID)
 	return other == 0, err
 }
 
