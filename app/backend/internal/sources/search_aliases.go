@@ -285,7 +285,9 @@ func (c *Client) searchNamed(ctx context.Context, q Query, max int) (items []Ite
 		if q.other.wanted <= 0 {
 			return items, nil, nil
 		}
-		more, slowed := searchOtherNames(ctx, c, q, nil, min(max, q.other.wanted))
+		wq := q
+		wq.Aliases = q.Aliases[:min(q.other.wanted, len(q.Aliases))] // withWanted puts them first
+		more, slowed := searchOtherNames(ctx, c, wq, nil, min(max, q.other.wanted))
 		have := map[string]bool{}
 		for _, it := range items {
 			have[it.GUID] = true
