@@ -87,3 +87,19 @@ func TestLieOfRanksEqualSteps(t *testing.T) {
 		}
 	}
 }
+
+// A release named remux whose file name only says BluRay is still the remux the pick chose: it must not be refused as lower than a 4K web copy under rules that rank 1080p remux above it.
+func TestLieOfUsesReleaseNameStep(t *testing.T) {
+	rules := mediafiles.GoodEveryday()
+	facts := map[string]any{"width": 1920, "height": 1080}
+	file := "Harbor.of.Glass.2018.1080p.BluRay.x264-GRP"
+	rel := "Harbor.of.Glass.2018.1080p.BluRay.REMUX.AVC-GRP"
+	old := "Harbor.of.Glass.2018.2160p.WEB-DL.x265-GRP"
+	rules.EqualSteps = [][]string{{"2160p_web", "1080p_remux"}}
+	if why := lieOf(file, rel, true, old, rules, facts); strings.Contains(why, "lower than the copy in place") {
+		t.Errorf("remux release refused: %q", why)
+	}
+	if why := lieOf(file, file, true, old, rules, facts); !strings.Contains(why, "lower than the copy in place") {
+		t.Errorf("plain bluray file not refused: %q", why)
+	}
+}

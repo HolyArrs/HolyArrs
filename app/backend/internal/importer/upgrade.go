@@ -170,6 +170,12 @@ func lieOf(name, relName string, hasOld bool, oldName string, rules mediafiles.P
 	}
 	sure := releasename.Parse(name, releasename.Hints{}).Source.Conf == releasename.Sure
 	if fIdx >= 0 && sure && hasOld {
+		// The release name can carry a step the file name leaves out (REMUX in the release, BluRay in the file); the better of the two counts, as the pick ranked it.
+		if relName != "" {
+			if rStep, rIdx := mediafiles.StepOf(relName, rules); rIdx >= 0 && mediafiles.RankStep(rules, rIdx) > mediafiles.RankStep(rules, fIdx) {
+				fStep, fIdx = rStep, rIdx
+			}
+		}
 		if oStep, oIdx := mediafiles.StepOf(oldName, rules); mediafiles.RankStep(rules, oIdx) > mediafiles.RankStep(rules, fIdx) {
 			return fmt.Sprintf("file is %s, lower than the copy in place (%s)", plainStep(fStep), plainStep(oStep))
 		}
