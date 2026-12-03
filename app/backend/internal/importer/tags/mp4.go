@@ -3,7 +3,9 @@ package tags
 import (
 	"encoding/binary"
 	"io"
+	"strconv"
 	"strings"
+	"unicode/utf16"
 )
 
 // maxBoxes is the most MP4 boxes looked at in one file.
@@ -198,38 +200,75 @@ func (m *mp4) ilst(t *Tags, keys []string, body, end int64) {
 		if !ok {
 			key = strings.ToUpper(name) // MusicBrainz free-form names set knows
 		}
-		if typ == 1 || typ == 0 { // UTF-8 text, or untyped
+		switch typ {
+		case 0, 1: // untyped, or UTF-8 text
 			t.set(key, string(value))
+		case 2: // UTF-16 text, big-endian
+			u := make([]uint16, len(value)/2)
+			for i := range u {
+				u[i] = binary.BigEndian.Uint16(value[2*i:])
+			}
+			t.set(key, string(utf16.Decode(u)))
+		case 21, 22: // a signed or unsigned big-endian integer, as a keys-style track
+			if len(value) >= 1 && len(value) <= 4 {
+				n := 0
+				for _, c := range value {
+					n = n<<8 | int(c)
+				}
+				t.set(key, strconv.Itoa(n))
+			}
 		}
 		return false
 	})
 }
 
 // mp4Length is the play length in milliseconds from the movie header
-// (mvhd); 0 when it cannot be told.
+// (mvhd), or for a fragmented file from its movie extends header (mehd);
+// 0 when it cannot be told.
 func mp4Length(r io.ReadSeeker) int {
 	m := &mp4{r: r}
-	ms := 0
+	var scale, dur, frag uint64
+	// duration reads a version 0 (32-bit) or 1 (64-bit) duration at off0 or off1.
+	duration := func(b []byte, off0, off1 int) uint64 {
+		switch {
+		case len(b) > 0 && b[0] == 1 && len(b) >= off1+8:
+			return binary.BigEndian.Uint64(b[off1:])
+		case len(b) > 0 && b[0] == 0 && len(b) >= off0+4:
+			if d := binary.BigEndian.Uint32(b[off0:]); d != 1<<32-1 {
+				return uint64(d)
+			}
+		}
+		return 0
+	}
 	m.movie(func(kind string, body, end int64) {
-		if kind != "mvhd" || ms != 0 {
-			return
-		}
-		b, ok := m.raw(body, min(end, body+32))
-		if !ok || len(b) < 20 {
-			return
-		}
-		var scale, dur uint64
-		if b[0] == 1 && len(b) >= 32 {
-			scale, dur = uint64(binary.BigEndian.Uint32(b[20:24])), binary.BigEndian.Uint64(b[24:32])
-		} else {
-			scale, dur = uint64(binary.BigEndian.Uint32(b[12:16])), uint64(binary.BigEndian.Uint32(b[16:20]))
-		}
-		if scale == 0 || dur == 0 || dur == 1<<64-1 || dur == 1<<32-1 && b[0] == 0 {
-			return
-		}
-		if l := dur * 1000 / scale; l < 24*3600*1000 {
-			ms = int(l)
+		switch kind {
+		case "mvhd":
+			if b, ok := m.raw(body, min(end, body+32)); ok && len(b) >= 20 {
+				if b[0] == 1 && len(b) >= 24 {
+					scale = uint64(binary.BigEndian.Uint32(b[20:24]))
+				} else {
+					scale = uint64(binary.BigEndian.Uint32(b[12:16]))
+				}
+				dur = duration(b, 16, 24)
+			}
+		case "mvex":
+			m.walk(body, end, func(k string, b, e int64) bool {
+				if k == "mehd" {
+					v, _ := m.raw(b, min(e, b+12))
+					frag = duration(v, 4, 4)
+				}
+				return k == "mehd"
+			})
 		}
 	})
-	return ms
+	if dur == 0 || dur == 1<<64-1 {
+		dur = frag
+	}
+	if scale == 0 || dur == 0 || dur > (1<<64-1)/1000 {
+		return 0
+	}
+	if l := dur * 1000 / scale; l < 24*3600*1000 {
+		return int(l)
+	}
+	return 0
 }

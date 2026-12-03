@@ -169,3 +169,49 @@ func TestMP4Hostile(t *testing.T) {
 	}
 	_, _ = Read(bytes.NewReader(loop))
 }
+
+// Values a keys-style file may hold: an integer track (type 21) and UTF-16 text (type 2).
+func TestMP4ValueTypes(t *testing.T) {
+	keys := box("keys", []byte{0, 0, 0, 0, 0, 0, 0, 3}, box("mdta", []byte("track")), box("mdta", []byte("disc")), box("mdta", []byte("title")))
+	ilst := box("ilst",
+		box("\x00\x00\x00\x01", dataBox(21, []byte{0, 7})),
+		box("\x00\x00\x00\x02", dataBox(22, []byte{2})),
+		box("\x00\x00\x00\x03", dataBox(2, []byte{0, 'Y', 0, 'o', 0xD8, 0x3C, 0xDF, 0xB5})))
+	b := bytes.Join([][]byte{box("ftyp", []byte("qt  \x00\x00\x00\x00")), box("moov", box("meta", []byte{0, 0, 0, 0}, box("hdlr", make([]byte, 24)), keys, ilst))}, nil)
+	got, err := Read(bytes.NewReader(b))
+	if want := (Tags{Title: "Yo\U0001F3B5", Track: 7, Disc: 2}); err != nil || got != want {
+		t.Errorf("got %+v, %v; want %+v", got, err, want)
+	}
+}
+
+// A fragmented file keeps its length in mvex > mehd; a hostile 64-bit
+// duration that would wrap gives no length.
+func TestMP4LengthFragmentedAndOverflow(t *testing.T) {
+	ftyp := box("ftyp", []byte("iso6\x00\x00\x00\x00"))
+	mehd := func(ver byte, d uint64) []byte {
+		if ver == 1 {
+			b := make([]byte, 12)
+			b[0] = 1
+			binary.BigEndian.PutUint64(b[4:], d)
+			return box("mehd", b)
+		}
+		b := make([]byte, 8)
+		binary.BigEndian.PutUint32(b[4:], uint32(d))
+		return box("mehd", b)
+	}
+	for name, c := range map[string]struct {
+		moov []byte
+		want int
+	}{
+		"mehd v0":   {box("moov", mvhd(0, 1000, 0), box("mvex", mehd(0, 90500))), 90500},
+		"mehd v1":   {box("moov", mvhd(1, 48000, 0), box("mvex", box("trex", make([]byte, 24)), mehd(1, 48000*30))), 30000},
+		"mvhd wins": {box("moov", mvhd(0, 1000, 5000), box("mvex", mehd(0, 9000))), 5000},
+		"wraps":     {box("moov", mvhd(1, 1, 1<<62)), 0},
+		"no mehd":   {box("moov", mvhd(0, 1000, 0), box("mvex", box("trex", make([]byte, 24)))), 0},
+	} {
+		b := bytes.Join([][]byte{ftyp, c.moov, box("moof", make([]byte, 16)), box("mdat", make([]byte, 64))}, nil)
+		if got := Length(bytes.NewReader(b), int64(len(b))); got != c.want {
+			t.Errorf("%s: got %d, want %d", name, got, c.want)
+		}
+	}
+}
