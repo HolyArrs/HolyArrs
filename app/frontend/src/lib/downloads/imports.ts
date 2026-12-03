@@ -39,6 +39,27 @@ export function folder(path: string | undefined): string {
 	return parts.length > 1 ? parts[parts.length - 2] : '';
 }
 
+/**
+ * Where an import puts its files: the one file's path, or for several files
+ * (an album's tracks, a season's episodes) the folder they share, so an album
+ * never reads as its first track. '' when no file has a target.
+ */
+export function placedPath(im: ImportRecord | undefined): string {
+	const paths = [...new Set((im?.Plan ?? []).map((p) => p.target_path).filter((p): p is string => !!p))];
+	if (paths.length < 2) return paths[0] ?? '';
+	return commonFolder(paths);
+}
+
+/** The folder every path sits in (with its separator style), '' when none is shared. */
+export function commonFolder(paths: string[]): string {
+	const sep = paths[0].includes('\\') && !paths[0].includes('/') ? '\\' : '/';
+	const split = paths.map((p) => p.split(/[\\/]/).slice(0, -1));
+	const out: string[] = [];
+	for (let i = 0; split.every((parts) => i < parts.length && parts[i] === split[0][i]); i++) out.push(split[0][i]);
+	const joined = out.join(sep);
+	return joined || (out.length ? sep : '');
+}
+
 /** How and where an import put the files; null when nothing was placed. */
 export function placed(im: ImportRecord | undefined): ImportFacts | null {
 	const res = im?.Result ?? [];
