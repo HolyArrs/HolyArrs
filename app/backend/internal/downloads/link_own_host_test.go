@@ -2,6 +2,7 @@ package downloads
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"testing"
@@ -95,4 +96,69 @@ func TestLocalSourceOwnLinkStillSends(t *testing.T) {
 			t.Fatalf("qBittorrent on loopback got %d adds", len(w.fake.added))
 		}
 	})
+}
+
+// qBittorrent and SABnzbd fetch a link themselves when the Source may reach the
+// local network. A link on another local address is read here first instead,
+// under the own-address rule, and so is refused; the Source's own link still
+// goes through.
+func TestLocalSourceLinkElsewhereIsReadHereFirst(t *testing.T) {
+	for _, adapter := range []string{"qbittorrent", "sabnzbd"} {
+		for _, own := range []bool{false, true} {
+			t.Run(fmt.Sprintf("%s own=%v", adapter, own), func(t *testing.T) {
+				w, m := setup(t)
+				srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { _, _ = w.Write(grabPayload) }))
+				t.Cleanup(srv.Close)
+				srcURL := "http://192.168.1.10:9696"
+				if own {
+					srcURL = srv.URL
+				}
+				proto := map[string]string{"qbittorrent": "torrent", "sabnzbd": "usenet"}[adapter]
+				for _, q := range []string{
+					"UPDATE sources SET allow_local_network = 1, protocol = '" + proto + "', url = '" + srcURL + "'",
+					"UPDATE releases SET protocol = '" + proto + "', info_hash = NULL, link_ref = '" + srv.URL + "/x'",
+					"UPDATE downloaders SET adapter = '" + adapter + "', protocol = '" + proto + "'",
+				} {
+					if err := execSQL(w, q); err != nil {
+						t.Fatal(err)
+					}
+				}
+				spy := &addSpy{seedEngine: &seedEngine{}}
+				m.Engine = func(domain.Downloader) (Engine, error) { return spy, nil }
+				run := &jobs.Run{Job: domain.Job{Subject: &domain.Subject{Type: "slot", ID: w.slotID}, Params: map[string]any{"release_id": float64(w.relID)}, Attempt: 1, MaxAttempts: 5}}
+				_ = m.HandleGrab(context.Background(), run)
+				if own && len(spy.adds) != 1 {
+					t.Fatalf("the Source's own link was not sent: %d adds", len(spy.adds))
+				}
+				if !own && len(spy.adds) != 0 {
+					t.Fatalf("a link on another local address went to %s: %+v", adapter, spy.adds[0].URL)
+				}
+			})
+		}
+	}
+}
+
+// A link off the Source's own address that could not be read here (a server
+// error, a timeout) is not handed to the Downloader to read with local access.
+func TestLocalSourceUnreadableLinkElsewhereIsNotHandedOn(t *testing.T) {
+	w, m := setup(t)
+	broken := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { w.WriteHeader(http.StatusInternalServerError) }))
+	t.Cleanup(broken.Close)
+	fakeDNS(t, map[string]string{"pub.example": hostPort(t, broken)}, true)
+	for _, q := range []string{
+		"UPDATE sources SET allow_local_network = 1, url = 'http://192.168.1.10:9696'",
+		"UPDATE releases SET link_ref = 'http://pub.example:" + portOf(t, broken) + "/x.torrent'",
+		"UPDATE downloaders SET adapter = 'transmission'",
+	} {
+		if err := execSQL(w, q); err != nil {
+			t.Fatal(err)
+		}
+	}
+	spy := &addSpy{seedEngine: &seedEngine{}}
+	m.Engine = func(domain.Downloader) (Engine, error) { return spy, nil }
+	run := &jobs.Run{Job: domain.Job{Subject: &domain.Subject{Type: "slot", ID: w.slotID}, Params: map[string]any{"release_id": float64(w.relID)}, Attempt: 1, MaxAttempts: 5}}
+	_ = m.HandleGrab(context.Background(), run)
+	if len(spy.adds) != 0 {
+		t.Fatalf("an unreadable link elsewhere was handed on: %+v", spy.adds[0].URL)
+	}
 }

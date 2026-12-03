@@ -18,7 +18,7 @@ var errLinkLocal = releaseRefused{`the Release link leads to a local or blocked 
 
 // errLinkOtherLocal is the refusal when the Source may already reach the local
 // network: the link went to another local address than the Source's own.
-var errLinkOtherLocal = releaseRefused{"the Release link went to a different address on your home network, which is not allowed: only the Source's own address may be reached there"}
+var errLinkOtherLocal = releaseRefused{"the Release link went to a different address on your home network, which is not allowed: only the Source's own address may be reached there. If it is the Source's own server, save the Source with the same address its links use"}
 var errMetadataLink = releaseRefused{"the address is a cloud metadata address, which HolyArrs never connects to"}
 
 var sabMaxNZB int64 = 128 << 20
@@ -171,7 +171,9 @@ func prefetchTorrent(ctx context.Context, link string, allowLocal bool, localHos
 // with the Source's local network access.
 func prefetchTorrentHeader(ctx context.Context, link string, allowLocal bool, localHost string, hdr http.Header) (string, []byte, error) {
 	file, magnet, err := fetchGrabLinkHeader(ctx, link, torrentFetchMax, nil, localHost, hdr)
-	if err == errLinkOtherLocal || err == errLinkLocal || err == errMetadataLink {
+	// A link off the Source's own address that could not be read is not handed
+	// on either: the Downloader would read it with the Source's local access.
+	if err == errLinkOtherLocal || err == errLinkLocal || err == errMetadataLink || err != nil && localHost != "" && sourceLocalHost(link, true) != localHost {
 		return link, nil, err
 	}
 	if err != nil {
