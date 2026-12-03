@@ -36,6 +36,9 @@ func TestHeldWhy(t *testing.T) {
 		{"Korean audio first on an English film", f("runtime_seconds", 125*60, "first_audio_language", "ko"), 124, "en", nil, true},
 		{"original language first", f("runtime_seconds", 125*60, "first_audio_language", "ko"), 124, "ko", nil, false},
 		{"wanted dub first", f("runtime_seconds", 125*60, "first_audio_language", "de"), 124, "en", []string{"de"}, false},
+		{"Italian first, English second on an English film (#1314)", f("first_audio_language", "it", "audio_languages", []string{"it", "en"}), 124, "en", nil, false},
+		{"Italian only on an English film (#1314)", f("first_audio_language", "it", "audio_languages", []string{"it"}), 124, "en", nil, true},
+		{"Italian and French, no English (#1314)", f("first_audio_language", "it", "audio_languages", []string{"it", "fr"}), 124, "en", nil, true},
 		{"untagged first audio", f("runtime_seconds", 125*60), 124, "en", nil, false},
 		{"title language unknown", f("first_audio_language", "ko"), 124, "", nil, false},
 	}
