@@ -65,6 +65,7 @@ GET / see
 GET /.well-known/oauth-authorization-server admin
 GET /.well-known/oauth-protected-resource admin
 GET /.well-known/oauth-protected-resource/{path...} admin
+GET /api/v1/ai/approvals see
 GET /api/v1/albums/{id} see
 GET /api/v1/albums/{id}/cover see
 GET /api/v1/albums/{id}/tracks see
@@ -399,6 +400,7 @@ GET /update see
 GET /wanted/cutoff see
 GET /wanted/missing see
 POST / add
+POST /api/v1/ai/approvals/{token} add
 POST /api/v1/alerts settings
 POST /api/v1/alerts/{id}/test settings
 POST /api/v1/app/restart admin

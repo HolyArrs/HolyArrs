@@ -65,6 +65,7 @@ GET / auth=self scope=read assurance=false part=core
 GET /.well-known/oauth-authorization-server auth=public scope=admin assurance=false part=core
 GET /.well-known/oauth-protected-resource auth=public scope=admin assurance=false part=core
 GET /.well-known/oauth-protected-resource/{path...} auth=public scope=admin assurance=false part=core
+GET /api/v1/ai/approvals auth=signed_in scope=admin assurance=false part=core
 GET /api/v1/albums/{id} auth=signed_in scope=read assurance=false part=music
 GET /api/v1/albums/{id}/cover auth=signed_in scope=read assurance=false part=music
 GET /api/v1/albums/{id}/tracks auth=signed_in scope=read assurance=false part=music
@@ -399,6 +400,7 @@ GET /update auth=unlisted scope=admin assurance=false part=-
 GET /wanted/cutoff auth=unlisted scope=admin assurance=false part=-
 GET /wanted/missing auth=unlisted scope=admin assurance=false part=-
 POST / auth=unlisted scope=admin assurance=false part=-
+POST /api/v1/ai/approvals/{token} auth=signed_in scope=admin assurance=false part=core
 POST /api/v1/alerts auth=settings scope=write assurance=false part=core
 POST /api/v1/alerts/{id}/test auth=settings scope=write assurance=false part=core
 POST /api/v1/app/restart auth=users scope=control assurance=false part=core
