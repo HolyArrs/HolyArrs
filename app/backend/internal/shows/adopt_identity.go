@@ -479,16 +479,14 @@ func runningLabel(nums []int) string {
 
 // byTitle finds the episodes a file's episode name places it on when its
 // numbers do not: each name must be exactly one episode's name (a part
-// number may be written another way), with no cut-short name or missing
-// part number read leniently, and the file must not get more episodes
+// number may be written another way; a cut-short name only when the
+// episode name is cut the same way), with no missing part number read
+// leniently, and the file must not get more episodes
 // than it holds. many says a name is several episodes'.
 func (x *episodeIndex) byTitle(names fileNames, k int) ([]int, bool) {
 	try := func(titles []nameForm) ([]int, bool) {
 		var out []int
 		for _, t := range titles {
-			if t.cut {
-				return nil, false
-			}
 			var hits []int
 			for i := range x.names {
 				if t.same(x.names[i]) {
