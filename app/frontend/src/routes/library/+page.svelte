@@ -70,7 +70,7 @@
 	}
 	function readSort(p: Pick<URLSearchParams, 'get'>, k: Kind): { key: SortKey; dir: SortDir } {
 		// With no sort in the address, the sort picked last in this library is used.
-		const mine = p.get('sort') ? null : loadSort(k);
+		const mine = p.get('sort') ? null : loadSort(session.s?.id, k);
 		const key = (p.get('sort') ?? mine?.key) as SortKey;
 		const d = defaultSort(k === 'all' ? 'all' : k);
 		const ok = sortsFor(k === 'all' ? 'all' : k).includes(key) ? key : d.key;
@@ -308,7 +308,7 @@
 	}
 	function setSort(key: SortKey, dir?: SortDir) {
 		sort = { key, dir: dir ?? (sort.key === key ? (sort.dir === 'asc' ? 'desc' : 'asc') : startDir(key)) };
-		saveSort(kind, sort);
+		saveSort(myId ?? session.s?.id, kind, sort);
 		syncUrl();
 	}
 
@@ -331,7 +331,7 @@
 	function applySaved(sv: SavedFilter) {
 		if (sv.sort && sortsFor(kind === 'all' ? 'all' : kind).includes(sv.sort.key)) {
 			sort = { ...sv.sort };
-			saveSort(kind, sort);
+			saveSort(myId ?? session.s?.id, kind, sort);
 		}
 		setFilter(sv.filter);
 	}

@@ -9,15 +9,23 @@ function store() {
 describe('library sort memory', () => {
 	it('keeps the sort per library', () => {
 		const s = store();
-		saveSort('movie', { key: 'added', dir: 'desc' }, s);
-		saveSort('show', { key: 'name', dir: 'asc' }, s);
-		expect(loadSort('movie', s)).toEqual({ key: 'added', dir: 'desc' });
-		expect(loadSort('show', s)).toEqual({ key: 'name', dir: 'asc' });
-		expect(loadSort('artist', s)).toBeNull();
+		saveSort(1, 'movie', { key: 'added', dir: 'desc' }, s);
+		saveSort(1, 'show', { key: 'name', dir: 'asc' }, s);
+		expect(loadSort(1, 'movie', s)).toEqual({ key: 'added', dir: 'desc' });
+		expect(loadSort(1, 'show', s)).toEqual({ key: 'name', dir: 'asc' });
+		expect(loadSort(1, 'artist', s)).toBeNull();
+	});
+	it('keeps each member apart on a shared browser', () => {
+		const s = store();
+		saveSort(1, 'movie', { key: 'name', dir: 'asc' }, s);
+		saveSort(2, 'movie', { key: 'size', dir: 'desc' }, s);
+		expect(loadSort(1, 'movie', s)).toEqual({ key: 'name', dir: 'asc' });
+		expect(loadSort(2, 'movie', s)).toEqual({ key: 'size', dir: 'desc' });
+		expect(loadSort(3, 'movie', s)).toBeNull();
 	});
 	it('survives bad storage', () => {
-		expect(loadSort('movie', { getItem: () => '{oops' })).toBeNull();
-		expect(loadSort('movie', { getItem: () => { throw new Error('blocked'); } })).toBeNull();
+		expect(loadSort(1, 'movie', { getItem: () => '{oops' })).toBeNull();
+		expect(loadSort(1, 'movie', { getItem: () => { throw new Error('blocked'); } })).toBeNull();
 	});
 	it('saves the sort with a custom filter and drops a bad one', () => {
 		const s = store();

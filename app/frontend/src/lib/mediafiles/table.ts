@@ -334,19 +334,23 @@ export function loadSaved(member: number | undefined, kind: string, store: Pick<
 	}
 }
 
-// The sort last picked in each library, kept in this browser so a reload, a closed tab or a change of page opens on it (the address still wins when it names a sort).
-export function loadSort(kind: string, store: Pick<Storage, 'getItem'> | undefined = globalThis.localStorage): { key: string; dir: string } | null {
+// The sort last picked in each library, per member and kept in this browser, so a reload, a closed tab or a change of page opens on it (the address still wins when it names a sort).
+export function sortKey(member: number | undefined, kind: string): string {
+	return `holyarrs.library-sort.${member ?? 'me'}.${kind}`;
+}
+
+export function loadSort(member: number | undefined, kind: string, store: Pick<Storage, 'getItem'> | undefined = globalThis.localStorage): { key: string; dir: string } | null {
 	try {
-		const v = JSON.parse(store?.getItem(`holyarrs.library-sort.${kind}`) ?? 'null');
+		const v = JSON.parse(store?.getItem(sortKey(member, kind)) ?? 'null');
 		return v && typeof v.key === 'string' ? { key: v.key, dir: v.dir } : null;
 	} catch {
 		return null;
 	}
 }
 
-export function saveSort(kind: string, sort: { key: string; dir: string }, store: Pick<Storage, 'setItem'> | undefined = globalThis.localStorage) {
+export function saveSort(member: number | undefined, kind: string, sort: { key: string; dir: string }, store: Pick<Storage, 'setItem'> | undefined = globalThis.localStorage) {
 	try {
-		store?.setItem(`holyarrs.library-sort.${kind}`, JSON.stringify({ key: sort.key, dir: sort.dir }));
+		store?.setItem(sortKey(member, kind), JSON.stringify({ key: sort.key, dir: sort.dir }));
 	} catch {
 		// Storage can be blocked or full; the sort just will not be remembered.
 	}
