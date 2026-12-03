@@ -8,7 +8,7 @@
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import { audienceOf } from '#lib/ui/title-status.ts';
 	import { densityLabels, loadDensity, loadPosterSize, posterLabels, saveDensity, savePosterSize, type Density, type PosterSize } from '#lib/ui/library-art.ts';
-	import { libraryGrid, filters, kinds, matchesTitleQuery, ofKind, titleQuery, type Filter, type Kind, activeCount, filterCounts, loadColumns, loadSaved, loadSort, saveSort, passes, saveColumns, saveSaved, sortTitles, sortsFor, startDir, chosenColumns, columnsFor, defaultSort, type Column, type FilterContext, type FilterState, type Kept, type LibKind, type SavedFilter, type SortDir, type SortKey, detailLabels, flipFrom, loadPosterDetail, savePosterDetail, loadPosterDates, savePosterDates, type PosterDetail, rememberLibraryKind, partsNow, codecLabel, copyCodecs, type CopySearchPreview, type CopySearchResult, deleteBody, statusCount, bulkSearchBody } from '#lib/mediafiles/index.ts';
+	import { libraryGrid, filters, kinds, matchesTitleQuery, ofKind, titleQuery, type Kind, readFilter, activeCount, filterCounts, loadColumns, loadSaved, loadSort, saveSort, passes, saveColumns, saveSaved, sortTitles, sortsFor, startDir, chosenColumns, columnsFor, defaultSort, type Column, type FilterContext, type FilterState, type LibKind, type SavedFilter, type SortDir, type SortKey, detailLabels, flipFrom, loadPosterDetail, savePosterDetail, loadPosterDates, savePosterDates, type PosterDetail, rememberLibraryKind, partsNow, codecLabel, type CopySearchPreview, type CopySearchResult, deleteBody, statusCount, bulkSearchBody } from '#lib/mediafiles/index.ts';
 	import { episodeLabel, showProgress } from '#lib/shows/index.ts';
 	import { artistProgress, artistHref, UnmatchedMusicNote } from '#lib/music/index.ts';
 	import { DlFind, searchShortcut, dlTop } from '#lib/downloads/index.ts';
@@ -49,24 +49,6 @@
 	}
 	function readKind(v: string | null): Kind {
 		return kinds.some(([k]) => k === v) ? (v as Kind) : 'all';
-	}
-	function readFilter(p: Pick<URLSearchParams, 'get'>): FilterState {
-		const status = p.get('show') as Filter;
-		const kept = p.get('kept') as Kept;
-		const asker = p.get('requester');
-		const series = Number(p.get('series'));
-		// Codecs are known for movies only; subtitles for movies and TV shows (never Music).
-		const k = p.get('kind');
-		const codec = p.get('codec') ?? '';
-		return {
-			codec: k === 'movie' && codec !== 'all' && (copyCodecs as readonly string[]).includes(codec) ? codec : '',
-			subs: (k === 'movie' || k === 'show') && p.get('subs') === 'missing',
-			watched: k !== 'artist' && p.get('watched') === 'anyone',
-			status: filters.some(([f]) => f === status) ? status : 'all',
-			kept: kept === 'on' || kept === 'off' ? kept : 'any',
-			asker: asker === 'me' || (asker && /^[1-9]\d*$/.test(asker)) ? asker : 'anyone',
-			series: Number.isSafeInteger(series) && series > 0 ? series : 0
-		};
 	}
 	function readSort(p: Pick<URLSearchParams, 'get'>, k: Kind): { key: SortKey; dir: SortDir } {
 		// With no sort in the address, the sort picked last in this library is used.

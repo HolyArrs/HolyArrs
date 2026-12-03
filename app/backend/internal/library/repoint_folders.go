@@ -6,7 +6,6 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
@@ -17,11 +16,7 @@ import (
 // keep their names, so nothing is moved. Run it in the transaction that
 // saves the naming settings.
 func RepointMissingFolders(ctx context.Context, tx *sql.Tx, ns mediafiles.NamingSettings) error {
-	vs, err := database.Select[mediafiles.Version](ctx, tx, "versions",
-		`folder_name != '' AND shared_folder = 0
-		 AND library_folder_id IN (SELECT id FROM library_folders WHERE kind IN ('movie', 'show') AND flat = 0)
-		 AND title_id IN (SELECT id FROM titles WHERE state != 'removed')
-		 AND NOT EXISTS (SELECT 1 FROM files WHERE files.version_id = versions.id) ORDER BY id`)
+	vs, err := mediafiles.FolderlessVersions(ctx, tx)
 	if err != nil {
 		return err
 	}
@@ -29,7 +24,7 @@ func RepointMissingFolders(ctx context.Context, tx *sql.Tx, ns mediafiles.Naming
 	for _, v := range vs {
 		var lf mediafiles.LibraryFolder
 		var t mediafiles.Title
-		if err := database.Get(ctx, tx, "library_folders", v.LibraryFolderID, &lf); err != nil {
+		if err := mediafiles.LoadLibraryFolder(ctx, tx, v.LibraryFolderID, &lf); err != nil {
 			return err
 		}
 		if st, err := os.Stat(lf.Path); err != nil || !st.IsDir() {
@@ -38,7 +33,7 @@ func RepointMissingFolders(ctx context.Context, tx *sql.Tx, ns mediafiles.Naming
 		if _, err := os.Stat(filepath.Join(lf.Path, filepath.FromSlash(v.FolderName))); err == nil {
 			continue
 		}
-		if err := database.Get(ctx, tx, "titles", v.TitleID, &t); err != nil {
+		if err := mediafiles.LoadTitle(ctx, tx, v.TitleID, &t); err != nil {
 			return err
 		}
 		year := 0
@@ -56,17 +51,13 @@ func RepointMissingFolders(ctx context.Context, tx *sql.Tx, ns mediafiles.Naming
 			// Read once per Library folder: a save with thousands of
 			// wanted titles stays one pass, not one query a title.
 			taken = map[string]bool{}
-			rows, err := tx.QueryContext(ctx, "SELECT folder_name FROM versions WHERE library_folder_id = ?", lf.ID)
+			names, err := mediafiles.VersionFolderNames(ctx, tx, lf.ID)
 			if err != nil {
 				return err
 			}
-			for rows.Next() {
-				var n string
-				if rows.Scan(&n) == nil {
-					taken[FolderKey(n, fold)] = true
-				}
+			for _, n := range names {
+				taken[FolderKey(n, fold)] = true
 			}
-			rows.Close()
 			takenBy[lf.ID] = taken
 		}
 		delete(taken, FolderKey(v.FolderName, fold))
@@ -75,7 +66,7 @@ func RepointMissingFolders(ctx context.Context, tx *sql.Tx, ns mediafiles.Naming
 			taken[FolderKey(v.FolderName, fold)] = true
 			continue
 		}
-		if _, err := tx.ExecContext(ctx, "UPDATE versions SET folder_name = ? WHERE id = ?", to, v.ID); err != nil {
+		if err := mediafiles.SetVersionFolderName(ctx, tx, v.ID, to); err != nil {
 			return err
 		}
 		taken[FolderKey(to, fold)] = true
