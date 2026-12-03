@@ -172,13 +172,14 @@ func Change(ctx context.Context, s *database.Store, v *secrets.Vault, id int64, 
 				return err
 			}
 		}
+		// A user name needs its password, also when none was stored before.
+		if d.Adapter == "qbittorrent" && d.Username != "" && d.SecretRef == nil && in.Secret == "" {
+			return ErrQbitPass
+		}
 		// Switching between key and user name keeps no stored secret, so a
 		// password is never sent as a key; clearing it means no sign-in.
 		if d.Adapter == "qbittorrent" && (d.Username != "") != oldLogin && in.Secret == "" && !in.ClearSecret {
 			return ErrQbitKey
-		}
-		if d.Adapter == "qbittorrent" && d.Username != "" && d.SecretRef == nil && in.Secret == "" {
-			return ErrQbitPass
 		}
 		if hostOf(d.URL) != oldHost && d.SecretRef != nil && in.Secret == "" {
 			return ErrKeyAgain
