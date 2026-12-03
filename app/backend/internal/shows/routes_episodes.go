@@ -225,7 +225,9 @@ func (h *EpisodeHandlers) listEpisodes(w http.ResponseWriter, r *http.Request) {
 		}
 		out = append(out, v)
 	}
-	if t.MetadataSource == "tmdb" {
+	// One season (the title page): names in the page language. A whole-show
+	// list keeps the record, so a long show never waits on one TMDB ask per season.
+	if season != nil && t.MetadataSource == "tmdb" {
 		localizeEpisodes(r.Context(), h.Metadata, r, t.SourceIDs["tmdb"], out)
 	}
 	webserver.WriteJSON(w, http.StatusOK, map[string]any{"episodes": out, "episode_order": t.EpisodeOrder})
