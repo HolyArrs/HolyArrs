@@ -178,6 +178,13 @@ func TestPluginHooksEndToEnd(t *testing.T) {
 	if l := pt.List(ownerWho); len(l) != 1 || l[0]["name"] != "plugin.stub.lyrics" {
 		t.Fatalf("tool list %v", l)
 	}
+	if l := pt.List(ownerWho); l[0]["annotations"].(map[string]any)["readOnlyHint"] != true || pt.Changes("plugin.stub.lyrics") || !pt.Changes("plugin.stub.nope") {
+		t.Errorf("a reading tool is marked as changing: %v", l[0])
+	}
+	in := withConfirmToken(map[string]any{"type": "object", "additionalProperties": false, "properties": map[string]any{"q": map[string]any{"type": "string"}}})
+	if props := in["properties"].(map[string]any); props["q"] == nil || props["confirm_token"] == nil || in["additionalProperties"] != false {
+		t.Errorf("changing tool schema %v", in)
+	}
 	if l := pt.List(webserver.Caller{Role: "member"}); len(l) != 0 {
 		t.Errorf("a member without every library.read right saw the tool: %v", l)
 	}
