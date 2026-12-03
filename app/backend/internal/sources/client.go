@@ -44,6 +44,10 @@ type Error struct {
 	// mainApp names Prowlarr or Jackett when its own main page answered an
 	// address with no site in it.
 	mainApp string
+	// reason is the Source's own words for a slow-down answer, and waitSaid
+	// whether it named the wait (Retry-After); the test line shows both.
+	reason   string
+	waitSaid bool
 }
 
 // Error describes the failure without the URL.
@@ -347,9 +351,9 @@ func (c *Client) judge(req *http.Request, resp *http.Response, body []byte) ([]b
 	}
 	switch {
 	case resp.StatusCode == http.StatusTooManyRequests:
-		e := &Error{Kind: KindRateLimited, Msg: "the Source asked us to slow down", RetryAfter: Backoff(1)}
-		if s, err := strconv.ParseInt(strings.TrimSpace(resp.Header.Get("Retry-After")), 10, 64); err == nil && s > 0 {
-			e.RetryAfter = time.Duration(min(s, maxRetryAfter)) * time.Second
+		e := &Error{Kind: KindRateLimited, Msg: "the Source asked us to slow down", RetryAfter: Backoff(1), reason: slowReason(body)}
+		if d := retryAfter(resp.Header.Get("Retry-After"), time.Now()); d > 0 {
+			e.RetryAfter, e.waitSaid = d, true
 		}
 		return nil, e
 	case (resp.StatusCode == http.StatusUnauthorized || resp.StatusCode == http.StatusForbidden) && siteFeedPath(req.URL.Path):
@@ -792,4 +796,39 @@ func parseItems(body []byte, protocol string) ([]Item, error) {
 		out = append(out, i)
 	}
 	return out, nil
+}
+
+// retryAfter reads a Retry-After header, in seconds or as a date, capped at a
+// day; 0 when it is missing, odd or already past.
+func retryAfter(v string, now time.Time) time.Duration {
+	v = strings.TrimSpace(v)
+	if s, err := strconv.ParseInt(v, 10, 64); err == nil {
+		if s <= 0 {
+			return 0
+		}
+		return time.Duration(min(s, maxRetryAfter)) * time.Second
+	}
+	if t, err := http.ParseTime(v); err == nil && t.After(now) {
+		return min(t.Sub(now).Round(time.Second), maxRetryAfter*time.Second)
+	}
+	return 0
+}
+
+// slowReason is the description of a Newznab or Torznab error answer
+// (<error code="429" description="..."/>), kept short and on one line; ""
+// when the body is not one.
+func slowReason(body []byte) string {
+	var x struct {
+		XMLName     xml.Name
+		Description string `xml:"description,attr"`
+	}
+	if xml.Unmarshal(body, &x) != nil || !strings.EqualFold(x.XMLName.Local, "error") {
+		return ""
+	}
+	d := strings.Join(strings.FieldsFunc(x.Description, func(r rune) bool { return r < ' ' || r == ' ' || r == 0x7f }), " ")
+	d = strings.TrimRight(d, ". ")
+	if r := []rune(d); len(r) > 160 {
+		d = strings.TrimSpace(string(r[:160])) + "…"
+	}
+	return d
 }
