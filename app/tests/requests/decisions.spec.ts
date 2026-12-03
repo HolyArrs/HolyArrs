@@ -737,6 +737,8 @@ test('an approved ask whose season is switched off says it is not kept up to dat
 	await ines.getByRole('button', { name: /^Approved/ }).click();
 	const mine = ines.getByTestId('ask').filter({ hasText: show });
 	await expect(mine.getByTestId('ask-step')).toHaveText('Not kept up to date', slow);
+	// The card does not also promise that HolyArrs keeps it up to date and looks.
+	await expect(mine.getByTestId('ask-approved-line')).toHaveCount(0);
 	await noSidewaysScroll(ines);
 
 	await own.goto(`/requests?ask=${id}`);

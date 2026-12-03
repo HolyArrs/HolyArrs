@@ -144,6 +144,11 @@ func partNotKept(ctx context.Context, db *sql.DB, v View, part string, args []an
 	if v.Kind == "show" && len(v.Seasons) == 0 && len(v.Episodes) == 0 {
 		q += " AND p.number > 0"
 	}
+	// A whole-artist ask covers the albums the artist includes; an album
+	// the ask names counts even when it was left out later.
+	if v.Kind == "artist" && !strings.Contains(part, "musicbrainz") {
+		q += " AND p.included = 1"
+	}
 	var n int
 	if err := db.QueryRowContext(ctx, q, args...).Scan(&n); err != nil {
 		return false
