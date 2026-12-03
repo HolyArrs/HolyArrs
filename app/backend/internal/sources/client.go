@@ -573,6 +573,9 @@ func searchValues(q Query, caps Caps, withIDs bool) (url.Values, bool, error) {
 	switch {
 	case q.Music && caps.MusicSearch:
 		v.Set("t", "music")
+		if q.Year > 0 && caps.Supports("music", "year") {
+			v.Set("year", strconv.Itoa(q.Year))
+		}
 		named := false
 		if caps.Supports("music", "artist") {
 			v.Set("artist", q.Artist)
