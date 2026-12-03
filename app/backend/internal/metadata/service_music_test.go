@@ -550,3 +550,47 @@ func TestServiceArtistLongListWithDirectOffKeepsServerList(t *testing.T) {
 		t.Fatalf("long list, direct off: %d albums, partial %v, %v", len(got.Albums), got.Partial, err)
 	}
 }
+
+// A search the server answers with a stale or expired stored copy is asked
+// of MusicBrainz directly; without a direct source it stays refused.
+func TestServiceMusicSearchStaleFallsBackToDirect(t *testing.T) {
+	for _, change := range []string{"stale", "expired"} {
+		s := testService(t, func(w http.ResponseWriter, r *http.Request) {
+			w.Header().Set("Retry-After", "1")
+			expires := time.Now().Add(time.Hour)
+			if change == "expired" {
+				expires = time.Now().Add(-time.Hour)
+			}
+			_ = json.NewEncoder(w).Encode(map[string]any{"schema_version": 1, "source": "musicbrainz", "source_id": "",
+				"fetched_at": time.Now().Add(-48 * time.Hour), "expires_at": expires, "stale": change == "stale", "completeness": "complete",
+				"data": map[string]any{"items": []any{}, "pagination": map[string]any{"page": 1, "limit": serviceMusicSearchLimit, "offset": 0, "total_results": 0}}})
+		})
+		direct := &serviceDirectMusic{search: []Artist{{MBID: serviceArtistID, Name: "Direct Artist"}}}
+		got, err := s.Artists(direct).SearchArtists(context.Background(), "Direct Artist")
+		if err != nil || len(got) != 1 || got[0].Name != "Direct Artist" || direct.searchHits.Load() != 1 {
+			t.Fatalf("%s: %#v, %v, direct hits %d", change, got, err, direct.searchHits.Load())
+		}
+		if _, err := s.Artists(nil).SearchArtists(context.Background(), "Direct Artist"); !errors.Is(err, ErrServiceStale) || !errors.Is(err, ErrServiceInvalid) {
+			t.Fatalf("%s without direct: %v", change, err)
+		}
+	}
+}
+
+// The server refreshes a stale copy once asked: the search asks again and
+// uses the fresh answer, without the direct source.
+func TestServiceMusicSearchStaleAsksAgain(t *testing.T) {
+	var calls atomic.Int32
+	s := testService(t, func(w http.ResponseWriter, r *http.Request) {
+		stale := calls.Add(1) == 1
+		w.Header().Set("Retry-After", "1")
+		_ = json.NewEncoder(w).Encode(map[string]any{"schema_version": 1, "source": "musicbrainz", "source_id": "",
+			"fetched_at": time.Now().Add(-time.Second), "expires_at": time.Now().Add(time.Hour), "stale": stale, "completeness": "complete",
+			"data": map[string]any{"items": []any{musicItem(serviceArtistID, "artist", "Fresh Artist", map[string]any{"id": serviceArtistID, "name": "Fresh Artist", "score": 100})},
+				"pagination": map[string]any{"page": 1, "limit": serviceMusicSearchLimit, "offset": 0, "total_results": 1}}})
+	})
+	direct := &serviceDirectMusic{}
+	got, err := s.Artists(direct).SearchArtists(context.Background(), "Fresh Artist")
+	if err != nil || len(got) != 1 || got[0].Name != "Fresh Artist" || calls.Load() != 2 || direct.searchHits.Load() != 0 {
+		t.Fatalf("got %#v, %v, server calls %d, direct hits %d", got, err, calls.Load(), direct.searchHits.Load())
+	}
+}
