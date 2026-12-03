@@ -271,12 +271,34 @@ const searchShare = 0.3
 
 // searchNamed is Search plus what the Source holds under the title's other
 // names, up to max of them. A Source asked by an id names the title however a
-// release is named, also when it holds nothing, so only a word search asks
-// the other names.
+// release is tagged, so only a word search asks the other names, except the
+// wanted-language names, which are asked after an id answer too.
 func (c *Client) searchNamed(ctx context.Context, q Query, max int) (items []Item, slowed, err error) {
 	items, byID, err := c.search(ctx, q)
-	if err != nil || byID {
+	if err != nil {
 		return items, nil, err
+	}
+	if byID {
+		// An id answer holds only releases the Source tagged with the id; a
+		// dubbed release is often not tagged. So the wanted-language names
+		// are also asked by words, and what is new is added.
+		if q.other.wanted <= 0 {
+			return items, nil, nil
+		}
+		wq := q
+		wq.Aliases = q.Aliases[:min(q.other.wanted, len(q.Aliases))] // withWanted puts them first
+		more, slowed := searchOtherNames(ctx, c, wq, nil, min(max, q.other.wanted))
+		have := map[string]bool{}
+		for _, it := range items {
+			have[it.GUID] = true
+		}
+		for _, it := range more {
+			if it.GUID == "" || !have[it.GUID] {
+				have[it.GUID] = true
+				items = append(items, it)
+			}
+		}
+		return items, slowed, nil
 	}
 	items, slowed = searchOtherNames(ctx, c, q, items, max)
 	return items, slowed, nil
