@@ -3,6 +3,7 @@ package arrapi
 import (
 	"bytes"
 	"context"
+	"database/sql"
 	"encoding/json"
 	"io"
 	"net/http/httptest"
@@ -13,6 +14,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/secrets"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
@@ -234,8 +236,37 @@ func TestIndexerWriteTellsTheApp(t *testing.T) {
 		t.Fatalf("id: %v %s saved %v", err, rec.Body, saved)
 	}
 	id := strconv.FormatInt(made.ID, 10)
+	// A pushed Source arrives on, with the flags Prowlarr sent, and a move
+	// of its address leaves it on. A person's pause stays.
+	stateOf := func() domain.Source {
+		var src domain.Source
+		if err := database.Get(context.Background(), st.Read(), "sources", made.ID, &src); err != nil {
+			t.Fatal(err)
+		}
+		return src
+	}
+	if src := stateOf(); src.State != "enabled" || !src.UseFor.Feed || !src.UseFor.AutoSearch || !src.UseFor.HandSearch {
+		t.Fatalf("added Source: state %q use %+v", src.State, src.UseFor)
+	}
+	fieldRows(body)[0]["value"] = "http://prowlarr:9696/4/"
+	if rec = send("PUT", "/sonarr/api/v3/indexer/"+id+"?forceSave=true", body); rec.Code != 202 || stateOf().State != "enabled" {
+		t.Fatalf("moved: %d %s state %q", rec.Code, rec.Body, stateOf().State)
+	}
+	if err := st.Write(context.Background(), func(tx *sql.Tx) error {
+		_, err := tx.Exec("UPDATE sources SET state = 'disabled' WHERE id = ?", made.ID)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	fieldRows(body)[0]["value"] = "http://prowlarr:9696/5/"
+	if rec = send("PUT", "/sonarr/api/v3/indexer/"+id+"?forceSave=true", body); rec.Code != 202 || stateOf().State != "disabled" {
+		t.Fatalf("paused: %d %s state %q", rec.Code, rec.Body, stateOf().State)
+	}
+	if rec = send("PUT", "/sonarr/api/v3/indexer/"+id+"?forceSave=true", body); rec.Code != 202 || len(saved) != 3 {
+		t.Fatalf("same: %d %s saved %v", rec.Code, rec.Body, saved)
+	}
 	body["name"] = "Lab Tracker renamed"
-	if rec = send("PUT", "/sonarr/api/v3/indexer/"+id+"?forceSave=true", body); rec.Code != 202 || len(saved) != 2 {
+	if rec = send("PUT", "/sonarr/api/v3/indexer/"+id+"?forceSave=true", body); rec.Code != 202 || len(saved) != 4 {
 		t.Fatalf("put: %d %s saved %v", rec.Code, rec.Body, saved)
 	}
 	if len(removed) != 0 {
