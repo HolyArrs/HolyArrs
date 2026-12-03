@@ -182,6 +182,7 @@ test('Tags: two ticked movies get tags added and taken off, keeping their other 
 	await input.press('Enter');
 	await input.fill('toloka,');
 	await dialog.getByTestId('bulk-tags-confirm').click();
+	await expect(dialog).toBeHidden();
 	await expect(page.getByRole('status').filter({ hasText: 'Tags changed on 2 titles' })).toBeVisible();
 	expect((await titleOf(call, titles[0].id)).tags).toEqual(['kids', 'toloka', 'ua-dub']);
 	expect((await titleOf(call, titles[1].id)).tags).toEqual(['toloka', 'ua-dub']);
@@ -191,6 +192,7 @@ test('Tags: two ticked movies get tags added and taken off, keeping their other 
 	await page.getByRole('menu', { name: 'Quality for the selected titles' }).getByRole('menuitem', { name: 'Remove tags', exact: true }).click();
 	await input.fill('toloka,');
 	await dialog.getByTestId('bulk-tags-confirm').click();
+	await expect(dialog).toBeHidden();
 	await expect(page.getByRole('status').filter({ hasText: 'Tags changed on 2 titles' })).toBeVisible();
 	expect((await titleOf(call, titles[0].id)).tags).toEqual(['kids', 'ua-dub']);
 	expect((await titleOf(call, titles[1].id)).tags).toEqual(['ua-dub']);
