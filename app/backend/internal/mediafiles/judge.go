@@ -65,6 +65,9 @@ type Current struct {
 	Group      string
 	Fix        int
 	ImportedAt time.Time
+	// Download is the name of the download the file came from ("": not
+	// known); a Release of the same name is never better (sameRelease).
+	Download string
 	// parse is the file's name as read, kept so Judge can score it again
 	// once it knows the title (its original language and year).
 	parse *releasename.Result

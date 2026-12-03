@@ -53,7 +53,7 @@ An episode is looked for only when **Keep up to date** is on for the show, its s
 | --- | --- |
 | Feed check | Reads the TV categories of your Sources. A new release that fits a missing episode, or is a better copy, is judged by the show's Pick rules. |
 | Each night | Several missing episodes of one season get one season search. A single missing episode gets its own search. Unaired episodes are never searched. |
-| Always | A copy below **Good enough** keeps looking. |
+| Always | A copy below **Good enough** keeps looking. The release your copy came from, found again on another Source or over Usenet instead of torrent, never counts as better. |
 
 ## Choices
 
