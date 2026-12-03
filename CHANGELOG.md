@@ -23,10 +23,10 @@ All notable changes to HolyArrs are listed here. The format follows [Keep a Chan
 - Search by ID also tries wanted-language names. ([#1327](https://github.com/HolyArrs/HolyArrs/issues/1327))
 
 ### Plugins
-- Whisper Subtitles 1.0.1, Fidelity 1.0.0, Jemplex 1.6.0 and Discord 1.1.0 are in the plugin list.
+- Whisper Subtitles 1.0.1, Fidelity 1.0.0, Jemplex 1.6.0, Discord 1.1.0 and Soulseek (slskd) 0.2.2 are in the plugin list. Soulseek needs 1.3.17 or newer.
 
 ### Thanks
-Thanks to @AlbertFlindt, @Sekaiji, @ArBohe, @badgumby, @ahatzz11, @mrjano, @redzacmx3, @s17t, @kabatp and @Patonon for the reports, and to @mandopatriot (Whisper Subtitles), @atocqueville (Fidelity), @jwiese997 (Jemplex) and @NotCavnfox (Discord) for their plugins.
+Thanks to @AlbertFlindt, @Sekaiji, @ArBohe, @badgumby, @ahatzz11, @mrjano, @redzacmx3, @s17t, @kabatp and @Patonon for the reports, and to @mandopatriot (Whisper Subtitles), @atocqueville (Fidelity), @jwiese997 (Jemplex), @NotCavnfox (Discord) and @mbartsch (Soulseek) for their plugins.
 
 ## [1.3.20] - 2026-12-03
 ### Security fixes
