@@ -10,6 +10,7 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 )
 
 const (
@@ -101,5 +102,16 @@ func TestLieOfUsesReleaseNameStep(t *testing.T) {
 	}
 	if why := lieOf(file, file, true, old, rules, facts); !strings.Contains(why, "lower than the copy in place") {
 		t.Errorf("plain bluray file not refused: %q", why)
+	}
+}
+
+// The stored quality of a BluRay-named file from a remux release is the remux.
+func TestReleaseQualityKeepsRemux(t *testing.T) {
+	file := releasename.Parse("Harbor.of.Glass.2018.1080p.BluRay.x264-GRP", releasename.Hints{})
+	if p := withReleaseQuality(file, releasename.Parse("Harbor.of.Glass.2018.1080p.BluRay.REMUX.AVC-GRP", releasename.Hints{})); mediafiles.StepFor(p) != "1080p_remux" {
+		t.Errorf("remux release: step %q", mediafiles.StepFor(p))
+	}
+	if p := withReleaseQuality(file, releasename.Parse("Harbor.of.Glass.2018.2160p.BluRay.REMUX-GRP", releasename.Hints{})); mediafiles.StepFor(p) != "1080p_bluray" {
+		t.Errorf("4K remux release over 1080p file: step %q", mediafiles.StepFor(p))
 	}
 }
