@@ -728,7 +728,7 @@ test('an approved ask whose season is switched off says it is not kept up to dat
 	let titleId = 0;
 	await expect
 		.poll(async () => {
-			titleId = ((await (await call('GET', `/asks/${id}`)).json()) as { ask: { title_id?: number } }).ask.title_id ?? 0;
+			titleId = ((await (await call('GET', `/asks/${id}`)).json()) as { title_id?: number }).title_id ?? 0;
 			return titleId ? (await call('PUT', `/titles/${titleId}/seasons/1`, { keep_up_to_date: false })).status() : 0;
 		}, slow)
 		.toBe(200);
