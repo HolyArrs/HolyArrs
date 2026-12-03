@@ -679,6 +679,10 @@
             "description": "Addresses (comma separated) for the ask_waiting moment.",
             "type": "string"
           },
+          "thread_id": {
+            "description": "Optional topic a telegram Alert posts into, in a group with Topics on: its number. Empty posts to the General topic.",
+            "type": "string"
+          },
           "topic": {
             "description": "ntfy topic an ntfy Alert posts to: 1 to 64 letters, digits, - or _.",
             "type": "string"
@@ -805,6 +809,10 @@
           },
           "staff_to": {
             "description": "Addresses (comma separated) for the ask_waiting moment.",
+            "type": "string"
+          },
+          "thread_id": {
+            "description": "Optional topic a telegram Alert posts into, in a group with Topics on: its number. Empty posts to the General topic.",
             "type": "string"
           },
           "topic": {
