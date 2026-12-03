@@ -240,3 +240,31 @@ func nzbAllRig(t *testing.T) (*nzbAll, *NZBGet) {
 }
 
 func itoaInt(n int) string { b, _ := json.Marshal(n); return string(b) }
+
+// A job NZBGet is unpacking keeps the downloading state but has all its
+// bytes: it gets no speed and takes no share of the rate (#1204).
+func TestNZBGetSpeedGoesOnlyToJobsStillDownloading(t *testing.T) {
+	cases := []struct {
+		name string
+		jobs []Job
+		want []int64
+	}{
+		{"two downloading, many unpacking", []Job{{State: StateDownloading, Progress: 0.4}, {State: StateDownloading, Progress: 1}, {State: StateDownloading, Progress: 1}, {State: StateDownloading, Progress: 0.7}, {State: StateDownloading, Progress: 1}}, []int64{20, 0, 0, 20, 0}},
+		{"only unpacking", []Job{{State: StateDownloading, Progress: 1}, {State: StateDownloading, Progress: 1}}, []int64{0, 0}},
+		{"one downloading, one queued", []Job{{State: StateDownloading, Progress: 0.1}, {State: StateQueued}}, []int64{40, 0}},
+	}
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			f := &nzbAll{rate: 40}
+			s := httptest.NewServer(f)
+			defer s.Close()
+			n := NewNZBGet(s.URL, "", "", nil)
+			n.applyStatus(context.Background(), c.jobs)
+			for i, j := range c.jobs {
+				if j.Speed != c.want[i] {
+					t.Fatalf("job %d speed %d, want %d", i, j.Speed, c.want[i])
+				}
+			}
+		})
+	}
+}
