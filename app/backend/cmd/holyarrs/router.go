@@ -85,7 +85,7 @@ func (a *handlers) Routes(rt *webserver.Router) {
 	(&sources.TitleSearchHandlers{Store: a.s.Store, Queue: a.s.Queue, RetryImport: retry, Show: (&shows.SearchHandlers{Store: a.s.Store, Queue: a.s.Queue, RetryImport: retry}).Search, Artist: a.mh().SearchArtist}).Routes(m)
 	m.HandleFunc("GET /api/v1/downloads", downloads.ListDownloads(a.s.Store))
 	m.HandleFunc("GET /api/v1/imports", mediafiles.ListImports(a.s.Store))
-	m.HandleFunc("GET /api/v1/events", shows.ListEvents(a.s.Store))
+	m.HandleFunc("GET /api/v1/events", shows.ListEvents(a.s.Store, a.s.Metadata))
 	m.HandleFunc("GET /api/v1/jobs", a.listJobs)
 	a.disc.PeopleRoutes(m)
 	a.dlh.CopyRoutes(m)
