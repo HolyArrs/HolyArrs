@@ -728,7 +728,7 @@
 	.fl-group h3 .cnt { padding: 3px 8px; border-radius: var(--r-pill); background: var(--surface-2); font-size: 11px; font-variant-numeric: tabular-nums; }
 	.kind { display: none; }
 
-	@container settings (max-width: 1100px) {
+	@container settings (max-width: 820px) {
 		.folder { grid-template-columns: 40px minmax(0, 1fr) auto; grid-template-areas: 'ic grow grow' 'ic st st' 'ic q q' 'ic free acts' 'ic nt nt' 'ic na na' 'ic lo lo' 'ic flt flt'; row-gap: 6px; }
 		.folder .nt { grid-area: nt; grid-template-columns: minmax(0, 1fr); }
 		.folder .nt.na { grid-area: na; }
@@ -749,9 +749,14 @@
 	}
 
 	/* The folder mark: a plain line icon, no tile. */
-	.fl .folder { grid-template-columns: 24px minmax(160px, 1fr) auto auto auto auto; }
+	/* Wide rows: the state sits under the name, so a long state in any language never squeezes the name or pushes the buttons off. */
+	@container settings (min-width: 821px) {
+		.fl .folder { grid-template-columns: 24px minmax(0, 1fr) auto auto auto; grid-template-areas: 'ic grow free q acts' 'ic st free q acts'; }
+		.fl .folder > .ic { grid-area: ic; } .fl .folder > .grow { grid-area: grow; align-self: end; } .fl .folder > .st { grid-area: st; justify-self: start; align-self: start; max-width: none; }
+		.fl .folder > .free { grid-area: free; } .fl .folder > .qpick { grid-area: q; } .fl .folder > .acts { grid-area: acts; }
+	}
 	.ic, .k-show .ic, .k-music .ic { width: 24px; height: 24px; background: none; box-shadow: none; border-radius: 0; color: color-mix(in srgb, var(--text) 55%, transparent); }
-	@container settings (max-width: 1100px) { .fl .folder { grid-template-columns: 24px minmax(0, 1fr) auto; } }
+	@container settings (max-width: 820px) { .fl .folder { grid-template-columns: 24px minmax(0, 1fr) auto; } }
 	/* Phones: the buttons take their own line at the row's end (change path, then remove, last), so a long Rename label cannot squeeze the name. */
 	/* The state takes its own line too, so a long state never squeezes the name. */
 	@container settings (max-width: 440px) {
