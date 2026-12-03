@@ -20165,9 +20165,64 @@
     "/api/v1/library/stats": {
       "get": {
         "description": "Counts present main files per kind (movies, shows, music; only kinds whose part is on): titles, files and bytes split by video codec, resolution, HDR, container, audio codec and audio channels. Values outside the known list come back as \"other\", files not read yet as \"unchecked\", files that could not be read as \"unknown\". Music has no video facts.",
+        "parameters": [
+          {
+            "description": "File ID from the previous page's next field. Omit for the first page.",
+            "in": "query",
+            "name": "after",
+            "schema": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "List files for this bucket. Requires kind and fact.",
+            "in": "query",
+            "name": "bucket",
+            "schema": {
+              "enum": [
+                "unknown",
+                "unchecked"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Fact whose bucket to list.",
+            "in": "query",
+            "name": "fact",
+            "schema": {
+              "enum": [
+                "video_codec",
+                "resolution",
+                "hdr",
+                "container",
+                "audio_codec",
+                "audio_channels"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Library kind whose bucket to list.",
+            "in": "query",
+            "name": "kind",
+            "schema": {
+              "enum": [
+                "movies",
+                "shows",
+                "music"
+              ],
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
-            "description": "The counts per kind and fact."
+            "description": "Counts per kind and fact, or a page of matching files with title and path when a bucket is requested. The next field is supplied when more files remain."
+          },
+          "400": {
+            "description": "The file list filter is invalid or unavailable."
           }
         },
         "summary": "Library files by fact",

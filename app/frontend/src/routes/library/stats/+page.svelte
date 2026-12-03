@@ -3,6 +3,7 @@
 	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import LoadError from '#lib/ui/LoadError.svelte';
 	import SegmentedControl from '#lib/ui/SegmentedControl.svelte';
+	import Sheet from '#lib/ui/Sheet.svelte';
 	import Popover from '#lib/ui/Popover.svelte';
 	import { onMount } from 'svelte';
 	import { to } from '#lib/core/paths.ts';
@@ -28,9 +29,52 @@
 		if (!shown) return [];
 		const all = factOrder.filter((f) => shown.facts[f]?.length);
 		const real = all.filter((f) => shown.facts[f].some((b) => b.value !== 'unknown' && b.value !== 'unchecked' && b.value !== 'unsupported'));
+		// Keep a way into each problem list even when the other facts have real values.
+		for (const value of ['unknown', 'unchecked']) {
+			if (!real.some((f) => shown.facts[f].some((b) => b.value === value))) {
+				const fact = all.find((f) => shown.facts[f].some((b) => b.value === value));
+				if (fact) real.push(fact);
+			}
+		}
 		return real.length ? real : all.slice(0, 1);
 	});
-	const unchecked = $derived(shown?.facts.resolution?.find((b) => b.value === 'unchecked')?.files ?? shown?.facts.container?.find((b) => b.value === 'unchecked')?.files ?? 0);
+	type FileBucket = 'unknown' | 'unchecked';
+	type StatFile = { id: number; title: string; path: string };
+	const uncheckedFact = $derived(shown?.facts.resolution?.some((b) => b.value === 'unchecked') ? 'resolution' : 'container');
+	const unchecked = $derived(shown?.facts[uncheckedFact]?.find((b) => b.value === 'unchecked')?.files ?? 0);
+
+	let filesOpen = $state(false);
+	let fileFilter = $state.raw<{ kind: string; fact: string; bucket: FileBucket }>();
+	let fileRows = $state<StatFile[]>([]);
+	let nextFile = $state(0);
+	let filesPending = $state(false);
+	let filesError = $state('');
+
+	function openFiles(kind: string, fact: string, bucket: FileBucket) {
+		fileFilter = { kind, fact, bucket };
+		fileRows = [];
+		nextFile = 0;
+		filesOpen = true;
+		void loadFiles();
+	}
+
+	async function loadFiles() {
+		const filter = fileFilter;
+		if (!filter) return;
+		filesPending = true;
+		filesError = '';
+		try {
+			const query = new URLSearchParams({ ...filter, after: String(nextFile) });
+			const page = await api.get<{ files: StatFile[]; next?: number }>(`/library/stats?${query}`);
+			if (filter !== fileFilter) return;
+			fileRows = [...fileRows, ...page.files];
+			nextFile = page.next ?? 0;
+		} catch (e) {
+			if (filter === fileFilter) filesError = message(e);
+		} finally {
+			if (filter === fileFilter) filesPending = false;
+		}
+	}
 
 	async function load() {
 		try {
@@ -92,7 +136,7 @@
 			<div class="tp-sheet tile"><span class="lab">{t('library.stats.titles')}</span><b>{shown.titles.toLocaleString()}</b></div>
 			<div class="tp-sheet tile"><span class="lab">{t('library.stats.fileCount')}</span><b>{shown.files.toLocaleString()}</b></div>
 			<div class="tp-sheet tile"><span class="lab">{t('library.stats.onDisk')}</span><b>{bytes(shown.bytes)}</b></div>
-			<div class="tp-sheet tile"><span class="lab">{t('library.stats.value.unchecked')}</span><b>{unchecked.toLocaleString()}</b></div>
+			<div class="tp-sheet tile"><span class="lab">{t('library.stats.value.unchecked')}</span>{#if unchecked}<button type="button" class="file-link" onclick={() => openFiles(shown.kind, uncheckedFact, 'unchecked')}><b>{unchecked.toLocaleString()}</b><span>{t('library.stats.viewFiles')}</span></button>{:else}<b>0</b>{/if}</div>
 		</div>
 		<div class="grid">
 			{#each shownFacts as f (f)}
@@ -107,7 +151,13 @@
 									<span class="nm">{valueLabel(f, b.value, t)}</span>
 								{/if}
 								<span class="bar" aria-hidden="true"><i style="transform: scaleX({shown.files ? b.files / shown.files : 0})"></i></span>
-								<span class="num">{b.files.toLocaleString()} · {bytes(b.bytes)}</span>
+								<span class="num">
+									{b.files.toLocaleString()} · {bytes(b.bytes)}
+									{#if b.value === 'unknown' || b.value === 'unchecked'}
+										{@const bucket = b.value}
+										<button type="button" class="file-link" onclick={() => openFiles(shown.kind, f, bucket)} aria-label={`${t('library.stats.viewFiles')} · ${valueLabel(f, bucket, t)} · ${t('library.stats.fact.' + f)}`}>{t('library.stats.viewFiles')}</button>
+									{/if}
+								</span>
 							</li>
 						{/each}
 					</ul>
@@ -158,6 +208,25 @@
 {/if}
 </LibraryToolPage>
 
+<Sheet bind:open={filesOpen} size="lg" title={fileFilter ? valueLabel(fileFilter.fact, fileFilter.bucket, t) : ''} description={fileFilter ? t('library.stats.kind.' + fileFilter.kind) + ' · ' + t('library.stats.fact.' + fileFilter.fact) : undefined}>
+	{#if fileRows.length}
+		<ul class="stat-files">
+			{#each fileRows as file (file.id)}
+				<li><strong>{file.title}</strong><code dir="auto">{file.path}</code></li>
+			{/each}
+		</ul>
+	{/if}
+	{#if filesError}
+		<LoadError hasData={fileRows.length > 0} message={plainReason(filesError).text} onretry={loadFiles} />
+	{:else if filesPending}
+		<p role="status">{t('library.stats.loading')}</p>
+	{:else if !fileRows.length}
+		<p>{t('library.stats.noMatchingFiles')}</p>
+	{:else if nextFile}
+		<button type="button" class="file-link" onclick={loadFiles}>{t('library.stats.moreFiles')}</button>
+	{/if}
+</Sheet>
+
 <style>
 	.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 	.tile { display: flex; flex-direction: column; gap: 6px; padding: 16px 20px; }
@@ -185,6 +254,11 @@
 	:global([dir='rtl']) .bar i { transform-origin: right; }
 	.num { justify-self: end; color: var(--text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 	.num, .tile b { direction: ltr; unicode-bidi: isolate; }
+	.file-link { display: block; color: var(--accent); background: none; border: 0; padding: 2px 0; font: inherit; text-align: start; text-decoration: underline; cursor: pointer; }
+	.num .file-link { margin-inline-start: auto; }
+	.stat-files { display: grid; gap: 12px; list-style: none; padding: 0; }
+	.stat-files li { display: grid; gap: 4px; overflow-wrap: anywhere; }
+	.stat-files code { color: var(--text-muted); user-select: all; }
 	.help { margin: 0; color: var(--text-muted); font: var(--t-callout); max-width: 70ch; }
 	.person { display: flex; align-items: center; gap: 12px; }
 	.av { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--surface-2); font-weight: 600; }

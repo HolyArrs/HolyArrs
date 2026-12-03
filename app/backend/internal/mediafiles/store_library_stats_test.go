@@ -3,6 +3,7 @@ package mediafiles
 import (
 	"context"
 	"database/sql"
+	"path/filepath"
 	"strconv"
 	"testing"
 	"time"
@@ -230,5 +231,45 @@ func TestLibraryStatsBigLibrary(t *testing.T) {
 	}
 	if mu := kindOf(t, st, "music"); mu.Titles != 500 || mu.Files != 3000 || bucket(t, mu, "container", "flac").Titles != 500 {
 		t.Fatalf("music %+v", mu)
+	}
+}
+
+func TestLibraryStatFilesMatchBuckets(t *testing.T) {
+	s, _ := openTest(t, database.Options{})
+	ctx := context.Background()
+	infos := make([]map[string]any, 54)
+	for i := range infos[:51] {
+		infos[i] = map[string]any{"inspection_status": "error"}
+	}
+	infos[51] = map[string]any{}
+	infos[52] = map[string]any{"inspection_status": "unsupported"}
+	infos[53] = map[string]any{"inspection_status": "complete", "container": "matroska"}
+	statsFile(t, s, "movie", "Movie", Quality{}, infos...)
+	statsFile(t, s, "artist", "Artist", Quality{Source: "flac"}, map[string]any{})
+
+	st, err := LibraryStatsOf(ctx, s, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	fact := statFacts[3] // container
+	first, err := libraryStatFiles(ctx, s, "movie", fact, "unknown", 0)
+	if err != nil || len(first.Files) != 50 || first.Next == 0 {
+		t.Fatalf("first page has %d files, next %d, error %v", len(first.Files), first.Next, err)
+	}
+	last, err := libraryStatFiles(ctx, s, "movie", fact, "unknown", first.Next)
+	want := bucket(t, kindOf(t, st, "movies"), fact.key, "unknown").Files
+	if err != nil || len(last.Files)+len(first.Files) != want || last.Next != 0 {
+		t.Fatalf("last page has %d files, next %d, error %v", len(last.Files), last.Next, err)
+	}
+	if len(last.Files) != 1 || last.Files[0].ID <= first.Next {
+		t.Fatalf("last page should contain only the remaining file: %+v", last)
+	}
+	unchecked, err := libraryStatFiles(ctx, s, "movie", fact, "unchecked", 0)
+	if err != nil || len(unchecked.Files) != 1 || filepath.Base(unchecked.Files[0].Path) != "Movie51" || !filepath.IsAbs(unchecked.Files[0].Path) {
+		t.Fatalf("unchecked movie files: %+v, %v", unchecked, err)
+	}
+	music, err := libraryStatFiles(ctx, s, "artist", fact, "unchecked", 0)
+	if err != nil || len(music.Files) != 0 {
+		t.Fatalf("music with an extension-based container: %+v, %v", music, err)
 	}
 }
