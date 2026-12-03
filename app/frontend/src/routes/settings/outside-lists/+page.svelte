@@ -473,6 +473,7 @@
 			<section class="trakt-signin" data-testid="trakt-signin">
 				<h3>{t('settings.outsideLists.traktSignInTitle')}</h3>
 				<p class="small muted">{t('settings.outsideLists.traktSignInInfo')}</p>
+				<p class="small muted" data-testid="trakt-vip-note">{t('settings.outsideLists.traktSignInVip')}</p>
 				<p class="small">
 					{trakt.signed_in ? t('settings.outsideLists.traktSignedInAs', { name: trakt.username || 'Trakt' }) : t('settings.outsideLists.traktNotSignedIn')}
 				</p>

@@ -13,10 +13,13 @@ import (
 func TestTraktKeysUseSignIn(t *testing.T) {
 	cases := []struct {
 		name, saved, access, want string
+		notVIP                    bool
 	}{
-		{"saved token wins", "saved", "signin", "saved"},
-		{"sign-in used", "", "signin", "signin"},
-		{"nothing", "", "", ""},
+		{"saved token wins", "saved", "signin", "saved", false},
+		{"sign-in used", "", "signin", "signin", false},
+		{"nothing", "", "", "", false},
+		{"sign-in refused as not VIP", "", "signin", "", true},
+		{"saved token wins even when sign-in is not VIP", "saved", "signin", "saved", true},
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
@@ -36,6 +39,9 @@ func TestTraktKeysUseSignIn(t *testing.T) {
 			set(traktTokenName, c.saved)
 			set(traktAccessName, c.access)
 			set(traktExpiresName, now.Add(24*time.Hour).Format(time.RFC3339))
+			if c.notVIP {
+				a.NotVIP(c.access)
+			}
 			h := &ReviewHandlers{Secrets: a.Secrets, Trakt: a}
 			id, tok := h.traktKeys(ctx)
 			if id != "cid" || tok != c.want {

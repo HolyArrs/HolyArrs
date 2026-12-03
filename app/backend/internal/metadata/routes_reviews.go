@@ -108,7 +108,8 @@ func (h *ReviewHandlers) traktKeys(ctx context.Context) (string, string) {
 	}
 	if token == "" && h.Trakt != nil {
 		// No saved token: use the Trakt sign-in (a VIP account opens the tab).
-		if _, access, err := h.Trakt.Access(ctx); err == nil {
+		// A token Trakt already refused (not VIP) keeps the tab hidden.
+		if _, access, err := h.Trakt.Access(ctx); err == nil && !h.Trakt.IsNotVIP(access) {
 			token = access
 		}
 	}
@@ -227,6 +228,12 @@ func (h *ReviewHandlers) metadataReviews(w http.ResponseWriter, r *http.Request)
 			h.Cache.PutReviews(key, rp)
 		case cached && errors.Is(err, ErrRateLimited):
 		case src == "trakt" && errors.Is(err, ErrTraktLocked):
+			if t, ok := chosen.(*Trakt); ok && h.Trakt != nil {
+				// Only a sign-in token is remembered; a hand-saved one is the owner's to fix.
+				if saved, _ := h.Secrets.Setting(r.Context(), TraktKeyGroup, traktTokenName); saved == "" {
+					h.Trakt.NotVIP(t.Token)
+				}
+			}
 			webserver.Fail(w, http.StatusBadGateway, "Trakt refused the key; the Trakt tab needs a Trakt VIP account signed in under Settings > Outside lists")
 			return
 		default:
