@@ -2499,5 +2499,7 @@
 	"server.mediaservers.the-rule-could-not-be-read": "nie udało się odczytać reguły",
 	"server.health.only-the-owner-may-change-the-2": "tylko właściciel może zmienić poziom dziennika",
 	"server.library.emptied-from-in-the-holding-folder-2": "Opróżniono {k} z {day} w folderze przechowywania: {folder}",
-	"server.requests.the-owner-has-not-turned-on-2": "właściciel nie włączył dodawania do list obserwowanych w Plex w Regułach próśb"
+	"server.requests.the-owner-has-not-turned-on-2": "właściciel nie włączył dodawania do list obserwowanych w Plex w Regułach próśb",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} odmówił usunięcia pobierania: {why}. HolyArrs przestaje prosić: usuń je ponownie, zachowując pliki, albo anuluj usuwanie",
+	"server.downloads.removal-cancelled-the-download-stays-in": "Usuwanie anulowane; pobieranie zostaje w {name}"
 }

@@ -1,6 +1,6 @@
 // Library table: column layout, sorting, filtering and saved views.
 import type { ShowInfo, TitleView } from '../core/types.ts';
-import { matches, type Filter } from './library.ts';
+import { matches, ofKind, type Filter, type Kind } from './library.ts';
 import { libraryState } from './library-state.ts';
 import { shownScore } from '../core/rating.ts';
 import { t as tr } from '../core/i18n/i18n.svelte.ts';
@@ -283,6 +283,16 @@ export function passes(t: TitleView, f: FilterState, ctx: FilterContext, skip?: 
 	if (skip !== 'subs' && f.subs && !ctx.subsMissing?.(t)) return false;
 	if (skip !== 'watched' && f.watched && ctx.watchedAnyone && !ctx.watchedAnyone(t)) return false;
 	return true;
+}
+
+// How many titles of the kind shown have a status: what Search all missing and Search for better copies would search.
+export function statusCount(ts: TitleView[], kind: Kind, status: Filter, ctx: FilterContext): number {
+	return ts.filter((t) => ofKind(t, kind) && passes(t, { ...noFilter, status }, ctx)).length;
+}
+
+// The body of POST /search/missing and /search/better: nothing searches every kind.
+export function bulkSearchBody(kind: Kind): { kind: LibKind } | undefined {
+	return kind === 'all' ? undefined : { kind };
 }
 
 export function filterCounts(ts: TitleView[], f: FilterState, ctx: FilterContext): FilterCounts {
