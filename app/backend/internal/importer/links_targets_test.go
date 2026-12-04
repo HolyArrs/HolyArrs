@@ -1,8 +1,11 @@
 package importer
 
 import (
+	"bytes"
+	"log"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 )
 
@@ -57,5 +60,28 @@ func TestLinkedFileLinkTargets(t *testing.T) {
 	}
 	if !InsideRealFile(filepath.Join(root, "library", "tv"), placed) {
 		t.Fatal("a Library link into a LinkTargets folder was taken as outside the Library")
+	}
+}
+
+// A link refused for its target's name is logged once, naming the setting.
+func TestLinkedFileLogsRefusalOnce(t *testing.T) {
+	old, oldTargets := FollowLinks, LinkTargets
+	FollowLinks, LinkTargets = true, nil
+	defer func() { FollowLinks, LinkTargets = old, oldTargets }()
+	root := t.TempDir()
+	target, link := filepath.Join(root, "8f2c-uuid"), filepath.Join(root, "Show.S01E01.mkv")
+	if err := os.WriteFile(target, []byte("x"), 0o666); err != nil {
+		t.Fatal(err)
+	}
+	if os.Symlink(target, link) != nil {
+		t.Skip("links not available here")
+	}
+	var buf bytes.Buffer
+	log.SetOutput(&buf)
+	defer log.SetOutput(os.Stderr)
+	LinkedFile(link)
+	LinkedFile(link)
+	if n := strings.Count(buf.String(), "HOLYARRS_LINK_TARGETS"); n != 1 {
+		t.Fatalf("logged %d times, want 1: %q", n, buf.String())
 	}
 }
