@@ -33071,7 +33071,7 @@
     },
     "/api/v1/subtitles/{id}/sync": {
       "post": {
-        "description": "Moves every cue by offset_ms (up to 600000 either way) and/or scales times by from_fps/to_fps (1 to 120); SRT, VTT, ASS and SSA. The old text goes to the holding folder.",
+        "description": "Moves every cue by offset_ms (up to 600000 either way), or by breaks when the shift changes partway (up to 50, rising from_ms on the subtitle's own clock, each offset_ms the whole shift from there on, each jump up to 600000, an hour in all), and/or scales times by from_fps/to_fps (1 to 120); SRT, VTT, ASS and SSA. A cue moves with the break its start falls in; where the shift shrinks, cues the video does not have are left out and an end that runs into the next part is cut. The old text goes to the holding folder.",
         "operationId": "syncSubtitle",
         "parameters": [
           {
@@ -33088,6 +33088,20 @@
             "application/json": {
               "schema": {
                 "properties": {
+                  "breaks": {
+                    "items": {
+                      "properties": {
+                        "from_ms": {
+                          "type": "integer"
+                        },
+                        "offset_ms": {
+                          "type": "integer"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "type": "array"
+                  },
                   "from_fps": {
                     "type": "number"
                   },
