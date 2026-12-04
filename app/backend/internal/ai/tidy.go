@@ -14,7 +14,10 @@ var drop = []string{"poster", "backdrop", "artwork", "art", "logo", "still", "ph
 
 // Tidy keeps an answer small and safe to hand an AI: no picture or link
 // fields, short lists, short text without control or invisible characters.
-func Tidy(v any, depth int) any {
+func Tidy(v any, depth int) any { return tidy(v, depth, listMax) }
+
+// tidy is Tidy with lists of up to most items.
+func tidy(v any, depth, most int) any {
 	if depth > 6 {
 		return nil
 	}
@@ -26,7 +29,7 @@ func Tidy(v any, depth int) any {
 			if slices.ContainsFunc(drop, func(d string) bool { return strings.Contains(lk, d) }) {
 				continue
 			}
-			if t := Tidy(val, depth+1); t != nil {
+			if t := tidy(val, depth+1, most); t != nil {
 				out[clean(k, 64)] = t
 			}
 		}
@@ -34,10 +37,10 @@ func Tidy(v any, depth int) any {
 	case []any:
 		out := []any{}
 		for _, val := range x {
-			if len(out) == listMax {
+			if len(out) == most {
 				break
 			}
-			if t := Tidy(val, depth+1); t != nil {
+			if t := tidy(val, depth+1, most); t != nil {
 				out = append(out, t)
 			}
 		}
