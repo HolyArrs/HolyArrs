@@ -39,19 +39,21 @@
 		}
 		return real.length ? real : all.slice(0, 1);
 	});
-	type StatFile = { id: number; title: string; path: string };
+	type StatFile = { id: number; title_id: number; title: string; path: string; size: number };
 	const uncheckedFact = $derived(shown?.facts.resolution?.some((b) => b.value === 'unchecked') ? 'resolution' : 'container');
 	const unchecked = $derived(shown?.facts[uncheckedFact]?.find((b) => b.value === 'unchecked')?.files ?? 0);
 
 	let filesOpen = $state(false);
 	let fileFilter = $state.raw<{ kind: string; fact: string; bucket: string }>();
+	let fileTotal = $state(0);
 	let fileRows = $state<StatFile[]>([]);
 	let nextFile = $state(0);
 	let filesPending = $state(false);
 	let filesError = $state('');
 
-	function openFiles(kind: string, fact: string, bucket: string) {
+	function openFiles(kind: string, fact: string, bucket: string, total: number) {
 		fileFilter = { kind, fact, bucket };
+		fileTotal = total;
 		fileRows = [];
 		nextFile = 0;
 		filesOpen = true;
@@ -136,7 +138,7 @@
 			<div class="tp-sheet tile"><span class="lab">{t('library.stats.titles')}</span><b>{shown.titles.toLocaleString()}</b></div>
 			<div class="tp-sheet tile"><span class="lab">{t('library.stats.fileCount')}</span><b>{shown.files.toLocaleString()}</b></div>
 			<div class="tp-sheet tile"><span class="lab">{t('library.stats.onDisk')}</span><b>{bytes(shown.bytes)}</b></div>
-			<div class="tp-sheet tile"><span class="lab">{t('library.stats.value.unchecked')}</span><span class="with-list"><b>{unchecked.toLocaleString()}</b>{#if unchecked}<IconButton icon="list" size="sm" tipSide="below-end" label={`${t('library.stats.fileCount')} · ${t('library.stats.value.unchecked')}`} onclick={() => openFiles(shown.kind, uncheckedFact, 'unchecked')} />{/if}</span></div>
+			<div class="tp-sheet tile"><span class="lab">{t('library.stats.value.unchecked')}</span><span class="with-list"><b>{unchecked.toLocaleString()}</b>{#if unchecked}<IconButton icon="list" size="sm" tipSide="below-end" label={`${t('library.stats.fileCount')} · ${t('library.stats.value.unchecked')}`} onclick={() => openFiles(shown.kind, uncheckedFact, 'unchecked', unchecked)} />{/if}</span></div>
 		</div>
 		<div class="grid">
 			{#each shownFacts as f (f)}
@@ -153,7 +155,7 @@
 								<span class="bar" aria-hidden="true"><i style="transform: scaleX({shown.files ? b.files / shown.files : 0})"></i></span>
 								<span class="num with-list">
 									{b.files.toLocaleString()} · {bytes(b.bytes)}
-									<IconButton icon="list" size="sm" tipSide="below-end" label={`${t('library.stats.fileCount')} · ${valueLabel(f, b.value, t)} · ${t('library.stats.fact.' + f)}`} onclick={() => openFiles(shown.kind, f, b.value)} data-testid="stats-files" />
+									<IconButton icon="list" size="sm" tipSide="below-end" label={`${t('library.stats.fileCount')} · ${valueLabel(f, b.value, t)} · ${t('library.stats.fact.' + f)}`} onclick={() => openFiles(shown.kind, f, b.value, b.files)} data-testid="stats-files" />
 								</span>
 							</li>
 						{/each}
@@ -205,11 +207,11 @@
 {/if}
 </LibraryToolPage>
 
-<Sheet bind:open={filesOpen} size="lg" title={fileFilter ? valueLabel(fileFilter.fact, fileFilter.bucket, t) : ''} description={fileFilter ? t('library.stats.kind.' + fileFilter.kind) + ' · ' + t('library.stats.fact.' + fileFilter.fact) : undefined}>
+<Sheet bind:open={filesOpen} size="lg" title={fileFilter ? valueLabel(fileFilter.fact, fileFilter.bucket, t) : ''} description={fileFilter ? t('library.stats.kind.' + fileFilter.kind) + ' · ' + t('library.stats.fact.' + fileFilter.fact) + ' · ' + t('library.stats.fileCount') + ' ' + fileTotal.toLocaleString() : undefined}>
 	{#if fileRows.length}
 		<ul class="stat-files">
 			{#each fileRows as file (file.id)}
-				<li><strong>{file.title}</strong><code dir="auto">{file.path}</code></li>
+				<li><span class="file-head"><a href={to(`/library/${file.title_id}`)}>{file.title}</a><span class="num">{bytes(file.size)}</span></span><code dir="auto">{file.path}</code></li>
 			{/each}
 		</ul>
 	{/if}
@@ -258,6 +260,9 @@
 	.with-list :global(.ui-ibtn) { margin-block: -8px; }
 	.stat-files { display: grid; gap: 12px; list-style: none; padding: 0; }
 	.stat-files li { display: grid; gap: 4px; overflow-wrap: anywhere; }
+	.file-head { display: flex; justify-content: space-between; gap: 12px; font-weight: 600; }
+	.file-head a { color: inherit; text-decoration: none; }
+	.file-head a:hover { text-decoration: underline; }
 	.stat-files code { color: var(--text-muted); user-select: all; }
 	.help { margin: 0; color: var(--text-muted); font: var(--t-callout); max-width: 70ch; }
 	.person { display: flex; align-items: center; gap: 12px; }

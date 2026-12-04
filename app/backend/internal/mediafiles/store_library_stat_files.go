@@ -8,9 +8,11 @@ import (
 )
 
 type libraryStatFile struct {
-	ID    int64  `json:"id"`
-	Title string `json:"title"`
-	Path  string `json:"path"`
+	ID      int64  `json:"id"`
+	TitleID int64  `json:"title_id"`
+	Title   string `json:"title"`
+	Path    string `json:"path"`
+	Size    int64  `json:"size"`
 }
 
 type libraryStatFilePage struct {
@@ -21,7 +23,7 @@ type libraryStatFilePage struct {
 func libraryStatFiles(ctx context.Context, s *database.Store, kind string, fact statFact, value string, after int64) (libraryStatFilePage, error) {
 	const pageSize = 50
 	page := libraryStatFilePage{Files: []libraryStatFile{}}
-	rows, err := s.Read().QueryContext(ctx, `SELECT f.id, t.name, lf.path, f.relative_path,
+	rows, err := s.Read().QueryContext(ctx, `SELECT f.id, t.id, t.name, f.size, lf.path, f.relative_path,
 		coalesce(json_extract(f.media_info, '$.inspection_status', ?), '[]'),
 		coalesce(json_extract(f.quality, '$.source'), '')`+statsFrom+`
 		JOIN library_folders lf ON lf.id = v.library_folder_id`+statsWhere+`
@@ -34,7 +36,7 @@ func libraryStatFiles(ctx context.Context, s *database.Store, kind string, fact 
 	for rows.Next() {
 		var file libraryStatFile
 		var root, rel, raw, ext string
-		if err := rows.Scan(&file.ID, &file.Title, &root, &rel, &raw, &ext); err != nil {
+		if err := rows.Scan(&file.ID, &file.TitleID, &file.Title, &file.Size, &root, &rel, &raw, &ext); err != nil {
 			return page, err
 		}
 		facts := decodeStatFacts(raw, 2)

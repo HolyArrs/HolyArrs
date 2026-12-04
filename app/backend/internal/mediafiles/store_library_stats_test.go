@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"path/filepath"
+	"slices"
 	"strconv"
 	"testing"
 	"time"
@@ -232,6 +233,18 @@ func TestLibraryStatsBigLibrary(t *testing.T) {
 	if mu := kindOf(t, st, "music"); mu.Titles != 500 || mu.Files != 3000 || bucket(t, mu, "container", "flac").Titles != 500 {
 		t.Fatalf("music %+v", mu)
 	}
+	// Worst case for a list: a bucket with no files reads every show file.
+	for _, b := range []string{"hevc", "h264"} {
+		start := time.Now()
+		page, err := libraryStatFiles(context.Background(), s, "show", statFacts[slices.IndexFunc(statFacts, func(f statFact) bool { return f.key == "video_codec" })], b, 0)
+		if err != nil {
+			t.Fatal(err)
+		}
+		t.Logf("list %s: %d files in %v", b, len(page.Files), time.Since(start))
+		if took := time.Since(start); took > time.Second {
+			t.Fatalf("list %s took %v", b, took)
+		}
+	}
 }
 
 func TestLibraryStatFilesMatchBuckets(t *testing.T) {
@@ -265,7 +278,7 @@ func TestLibraryStatFilesMatchBuckets(t *testing.T) {
 		t.Fatalf("last page should contain only the remaining file: %+v", last)
 	}
 	unchecked, err := libraryStatFiles(ctx, s, "movie", fact, "unchecked", 0)
-	if err != nil || len(unchecked.Files) != 1 || filepath.Base(unchecked.Files[0].Path) != "Movie51" || !filepath.IsAbs(unchecked.Files[0].Path) {
+	if err != nil || len(unchecked.Files) != 1 || unchecked.Files[0].TitleID == 0 || filepath.Base(unchecked.Files[0].Path) != "Movie51" || !filepath.IsAbs(unchecked.Files[0].Path) {
 		t.Fatalf("unchecked movie files: %+v, %v", unchecked, err)
 	}
 	music, err := libraryStatFiles(ctx, s, "artist", fact, "unchecked", 0)

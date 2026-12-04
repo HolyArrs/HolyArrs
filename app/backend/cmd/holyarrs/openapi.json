@@ -20225,7 +20225,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Counts per kind and fact, or a page of matching files with title and path when a bucket is requested. The next field is supplied when more files remain."
+            "description": "Counts per kind and fact, or a page of matching files with title, title ID, path and size when a bucket is requested. The next field is supplied when more files remain."
           },
           "400": {
             "description": "The file list filter is invalid or unavailable."
