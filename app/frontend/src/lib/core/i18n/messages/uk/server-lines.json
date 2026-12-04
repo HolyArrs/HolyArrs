@@ -2501,5 +2501,6 @@
 	"server.library.emptied-from-in-the-holding-folder-2": "Очищено {k} з {day} у теці очікування: {folder}",
 	"server.requests.the-owner-has-not-turned-on-2": "власник не ввімкнув додавання до списків перегляду Plex у правилах запитів",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} відмовився прибрати завантаження: {why}. HolyArrs більше не просить: видаліть його знову, зберігши файли, або скасуйте видалення",
-	"server.downloads.removal-cancelled-the-download-stays-in": "Видалення скасовано; завантаження залишається в {name}"
+	"server.downloads.removal-cancelled-the-download-stays-in": "Видалення скасовано; завантаження залишається в {name}",
+	"server.migrate.kept-the-other-choices-not-in": "решту виборів збережено; {skipped} немає в наших даних, тому їх пропущено: {list}"
 }

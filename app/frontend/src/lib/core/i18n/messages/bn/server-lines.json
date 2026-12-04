@@ -2501,5 +2501,6 @@
 	"server.library.emptied-from-in-the-holding-folder-2": "{folder}-এর হোল্ডিং ফোল্ডারে {day} থেকে {k}টি খালি করা হয়েছে",
 	"server.requests.the-owner-has-not-turned-on-2": "ওনার রিকোয়েস্টের নিয়মে Plex ওয়াচলিস্টে যোগ করা চালু করেননি",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} ডাউনলোড সরাতে অস্বীকার করেছে: {why}। HolyArrs আর চাইবে না: ফাইল রেখে আবার সরান, অথবা সরানো বাতিল করুন",
-	"server.downloads.removal-cancelled-the-download-stays-in": "সরানো বাতিল হয়েছে; ডাউনলোডটি {name}-এ থাকছে"
+	"server.downloads.removal-cancelled-the-download-stays-in": "সরানো বাতিল হয়েছে; ডাউনলোডটি {name}-এ থাকছে",
+	"server.migrate.kept-the-other-choices-not-in": "বাকি পছন্দগুলো রাখা হয়েছে; {skipped}টি আমাদের ডেটায় নেই, তাই বাদ দেওয়া হয়েছে: {list}"
 }

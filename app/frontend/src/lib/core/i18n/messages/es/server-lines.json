@@ -2501,5 +2501,6 @@
 	"server.library.emptied-from-in-the-holding-folder-2": "Vaciados {k} de {day} en la carpeta de espera de {folder}",
 	"server.requests.the-owner-has-not-turned-on-2": "el propietario no activó añadir a las listas de seguimiento de Plex en Reglas de solicitudes",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} se negó a quitar la descarga: {why}. HolyArrs deja de pedirlo: quítala de nuevo conservando sus archivos, o cancela la eliminación",
-	"server.downloads.removal-cancelled-the-download-stays-in": "Eliminación cancelada; la descarga sigue en {name}"
+	"server.downloads.removal-cancelled-the-download-stays-in": "Eliminación cancelada; la descarga sigue en {name}",
+	"server.migrate.kept-the-other-choices-not-in": "se mantuvieron las demás opciones; {skipped} no están en nuestros datos y se omitieron: {list}"
 }

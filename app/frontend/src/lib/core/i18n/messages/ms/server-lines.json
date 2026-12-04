@@ -2501,5 +2501,6 @@
 	"server.library.emptied-from-in-the-holding-folder-2": "{k} dikosongkan daripada {day} dalam folder penahan {folder}",
 	"server.requests.the-owner-has-not-turned-on-2": "pemilik belum menghidupkan penambahan ke senarai tontonan Plex dalam Peraturan permintaan",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} enggan membuang muat turun: {why}. HolyArrs berhenti meminta: buang semula dengan mengekalkan failnya, atau batalkan pembuangan",
-	"server.downloads.removal-cancelled-the-download-stays-in": "Pembuangan dibatalkan; muat turun kekal dalam {name}"
+	"server.downloads.removal-cancelled-the-download-stays-in": "Pembuangan dibatalkan; muat turun kekal dalam {name}",
+	"server.migrate.kept-the-other-choices-not-in": "pilihan lain dikekalkan; {skipped} tiada dalam data kami jadi dilangkau: {list}"
 }

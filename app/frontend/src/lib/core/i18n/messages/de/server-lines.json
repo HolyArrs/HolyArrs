@@ -2501,5 +2501,6 @@
 	"server.library.emptied-from-in-the-holding-folder-2": "{k} aus {day} im Ordner für Zurückgehaltenes von {folder} geleert",
 	"server.requests.the-owner-has-not-turned-on-2": "der Besitzer hat das Hinzufügen zu Plex-Merklisten in den Anfrageregeln nicht eingeschaltet",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} hat das Entfernen des Downloads abgelehnt: {why}. HolyArrs fragt nicht mehr nach: Entferne ihn erneut und behalte die Dateien, oder brich das Entfernen ab",
-	"server.downloads.removal-cancelled-the-download-stays-in": "Entfernen abgebrochen; der Download bleibt in {name}"
+	"server.downloads.removal-cancelled-the-download-stays-in": "Entfernen abgebrochen; der Download bleibt in {name}",
+	"server.migrate.kept-the-other-choices-not-in": "die anderen Auswahlen wurden behalten; {skipped} nicht in unseren Daten, daher übersprungen: {list}"
 }

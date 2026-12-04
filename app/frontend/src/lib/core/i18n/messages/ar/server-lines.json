@@ -2501,5 +2501,6 @@
 	"server.library.emptied-from-in-the-holding-folder-2": "أُفرغ {k} من {day} في مجلد الاحتفاظ لـ {folder}",
 	"server.requests.the-owner-has-not-turned-on-2": "لم يفعّل المالك الإضافة إلى قوائم مشاهدة Plex في قواعد الطلبات",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "رفض {name} إزالة التنزيل: {why}. يتوقف HolyArrs عن الطلب: أزِله مجددًا مع إبقاء ملفاته، أو ألغِ الإزالة",
-	"server.downloads.removal-cancelled-the-download-stays-in": "أُلغيت الإزالة؛ يبقى التنزيل في {name}"
+	"server.downloads.removal-cancelled-the-download-stays-in": "أُلغيت الإزالة؛ يبقى التنزيل في {name}",
+	"server.migrate.kept-the-other-choices-not-in": "تم الاحتفاظ بباقي الخيارات؛ {skipped} غير موجودة في بياناتنا فتم تخطيها: {list}"
 }

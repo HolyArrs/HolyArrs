@@ -13,7 +13,9 @@ const lists: Record<string, string> = {
 	'server.downloads.no-downloader-can-take-it-now': 'skipped',
 	'server.sources.this-folder-only-takes-sources-tagged': 'sources',
 	// An imported Alert's settings HolyArrs has no place for (migrate alertLeft).
-	'server.migrate.holyarrs-has-no-place-for': 'left'
+	'server.migrate.holyarrs-has-no-place-for': 'left',
+	// Choices an import could not match (migrate skippedLine): their ids, shown as written.
+	'server.migrate.kept-the-other-choices-not-in': 'list'
 };
 const items = new Set([
 	'server.sources.it-is-paused',

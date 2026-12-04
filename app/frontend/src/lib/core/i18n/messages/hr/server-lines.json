@@ -2501,5 +2501,6 @@
 	"server.library.emptied-from-in-the-holding-folder-2": "Ispražnjeno: {k} iz {day} u mapi za zadržavanje ({folder})",
 	"server.requests.the-owner-has-not-turned-on-2": "vlasnik nije uključio dodavanje na Plex popise za gledanje u Pravilima zahtjeva",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} je odbio ukloniti preuzimanje: {why}. HolyArrs prestaje tražiti: ponovno ga uklonite i zadržite datoteke ili otkažite uklanjanje",
-	"server.downloads.removal-cancelled-the-download-stays-in": "Uklanjanje otkazano; preuzimanje ostaje u {name}"
+	"server.downloads.removal-cancelled-the-download-stays-in": "Uklanjanje otkazano; preuzimanje ostaje u {name}",
+	"server.migrate.kept-the-other-choices-not-in": "ostali odabiri su zadržani; {skipped} nema u našim podacima pa su preskočeni: {list}"
 }

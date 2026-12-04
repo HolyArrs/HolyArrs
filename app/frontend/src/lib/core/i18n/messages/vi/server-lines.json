@@ -2501,5 +2501,6 @@
 	"server.library.emptied-from-in-the-holding-folder-2": "Đã dọn {k} khỏi {day} trong thư mục lưu giữ của {folder}",
 	"server.requests.the-owner-has-not-turned-on-2": "chủ sở hữu chưa bật thêm vào danh sách xem Plex trong Quy tắc yêu cầu",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} đã từ chối xóa lượt tải: {why}. HolyArrs ngừng yêu cầu: hãy xóa lại và giữ tệp, hoặc hủy việc xóa",
-	"server.downloads.removal-cancelled-the-download-stays-in": "Đã hủy việc xóa; lượt tải vẫn ở trong {name}"
+	"server.downloads.removal-cancelled-the-download-stays-in": "Đã hủy việc xóa; lượt tải vẫn ở trong {name}",
+	"server.migrate.kept-the-other-choices-not-in": "đã giữ các lựa chọn khác; {skipped} mục không có trong dữ liệu của chúng tôi nên bị bỏ qua: {list}"
 }

@@ -2501,5 +2501,6 @@
 	"server.library.emptied-from-in-the-holding-folder-2": "{k} esvaziado(s) de {day} na pasta de retenção de {folder}",
 	"server.requests.the-owner-has-not-turned-on-2": "o proprietário não ativou a adição às watchlists do Plex em Regras de pedidos",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} recusou-se a remover o download: {why}. O HolyArrs deixa de pedir: remova-o novamente mantendo os ficheiros, ou cancele a remoção",
-	"server.downloads.removal-cancelled-the-download-stays-in": "Remoção cancelada; o download continua em {name}"
+	"server.downloads.removal-cancelled-the-download-stays-in": "Remoção cancelada; o download continua em {name}",
+	"server.migrate.kept-the-other-choices-not-in": "as outras escolhas foram mantidas; {skipped} não estão nos nossos dados e foram ignoradas: {list}"
 }

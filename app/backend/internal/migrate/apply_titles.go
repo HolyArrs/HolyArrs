@@ -95,7 +95,10 @@ func (r *run) title(it Item) (string, string) {
 			aj, _ := json.Marshal(after)
 			return r.markTx(tx, it.Key, "music_policy", id, string(bj), string(aj))
 		})
-		return result(err, ResChanged, "kept imported artist and album choices"+skippedNote(skipped))
+		if err == nil && len(skipped) > 0 {
+			return ResChanged, skippedLine(skipped)
+		}
+		return result(err, ResChanged, "kept imported artist and album choices")
 	}
 	lib := filepath.FromSlash(t.Library)
 	dir := filepath.Join(lib, t.Folder)
@@ -392,7 +395,10 @@ func (r *run) title(it Item) (string, string) {
 			d = fmt.Sprintf("%s. %d of its files were placed, since their air day and name match an episode here", d, placed)
 		}
 	}
-	d += fourKNote + skippedNote(musicSkipped)
+	d += fourKNote
+	if len(musicSkipped) > 0 {
+		d += "; " + skippedLine(musicSkipped)
+	}
 	if noFiles {
 		return ResCreated, d
 	}
@@ -558,7 +564,7 @@ func (r *run) applyMusicPolicyTx(tx *sql.Tx, titleID int64, p *MusicPolicyPlan) 
 		var partID int64
 		if err := tx.QueryRow(`SELECT id FROM parts WHERE title_id = ? AND kind = 'album' AND json_extract(source_ids, '$.musicbrainz') = ? AND dropped_at IS NULL`,
 			titleID, album.MBID).Scan(&partID); errors.Is(err, sql.ErrNoRows) {
-			skipped = append(skipped, "album "+album.MBID+" is not in our data")
+			skipped = append(skipped, album.MBID)
 			continue
 		} else if err != nil {
 			return nil, err
@@ -574,7 +580,7 @@ func (r *run) applyMusicPolicyTx(tx *sql.Tx, titleID int64, p *MusicPolicyPlan) 
 		}
 		var pressingID int64
 		if err := tx.QueryRow("SELECT id FROM pressings WHERE part_id = ? AND mbid = ? AND dropped_at IS NULL", partID, album.PressingMBID).Scan(&pressingID); errors.Is(err, sql.ErrNoRows) {
-			skipped = append(skipped, "album "+album.MBID+": its pressing isn't in our data; the album's own choice was kept")
+			skipped = append(skipped, album.PressingMBID)
 			continue
 		} else if err != nil {
 			return nil, err
@@ -589,22 +595,18 @@ func (r *run) applyMusicPolicyTx(tx *sql.Tx, titleID int64, p *MusicPolicyPlan) 
 	return skipped, nil
 }
 
-// skippedNote names the choices an import could not match, a few by name
-// and the rest by count, so a big discography keeps one short line.
-func skippedNote(skipped []string) string {
-	if len(skipped) == 0 {
-		return ""
-	}
-	const show = 3
+// skippedLine is the report line for choices an import could not match:
+// the count, and the first few MusicBrainz ids by name, so a big discography
+// keeps one short line. An album with no match is named by its own id; a
+// pressing with no match by its id, and the album's own choice is kept.
+func skippedLine(skipped []string) string {
+	const show = 5
 	list := skipped
 	if len(list) > show {
 		list = list[:show]
 	}
-	n := fmt.Sprintf("; kept the other choices, %d skipped: %s", len(skipped), strings.Join(list, "; "))
-	if len(skipped) > show {
-		n += fmt.Sprintf("; and %d more", len(skipped)-show)
-	}
-	return n
+	d := fmt.Sprintf("kept the other choices; %d not in our data, so skipped: %s", len(skipped), strings.Join(list, "; "))
+	return d
 }
 
 // fourKOnlyKept marks a title kept up to date for its 4K copy alone.

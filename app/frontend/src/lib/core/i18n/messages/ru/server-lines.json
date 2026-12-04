@@ -2501,5 +2501,6 @@
 	"server.library.emptied-from-in-the-holding-folder-2": "Очищено {k} из {day} в папке отложенных в {folder}",
 	"server.requests.the-owner-has-not-turned-on-2": "владелец не включил добавление в списки «Смотреть позже» в Plex в правилах запросов",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} отказался убрать загрузку: {why}. HolyArrs больше не просит: удалите её снова, сохранив файлы, или отмените удаление",
-	"server.downloads.removal-cancelled-the-download-stays-in": "Удаление отменено; загрузка остаётся в {name}"
+	"server.downloads.removal-cancelled-the-download-stays-in": "Удаление отменено; загрузка остаётся в {name}",
+	"server.migrate.kept-the-other-choices-not-in": "остальные выборы сохранены; {skipped} нет в наших данных, поэтому они пропущены: {list}"
 }

@@ -18,6 +18,12 @@ function speak(words: Record<string, string>) {
 }
 
 describe('serverWords', () => {
+	it('shows the import line for choices it could not match in the picked language, ids as written (#1354)', () => {
+		const de = Object.assign({}, ...Object.values(import.meta.glob<{ default: Record<string, string> }>('./messages/de/*.json', { eager: true })).map((f) => f.default));
+		speak(de);
+		expect(serverWords('kept the other choices; 2 not in our data, so skipped: 9999aaaa-0000-0000-0000-000000000001; 5555bbbb-0000-0000-0000-000000000002')).toBe('die anderen Auswahlen wurden behalten; 2 nicht in unseren Daten, daher übersprungen: 9999aaaa-0000-0000-0000-000000000001; 5555bbbb-0000-0000-0000-000000000002');
+	});
+
 	it('knows every card line and badge the server sends', async () => {
 		const it_ = Object.assign({}, ...Object.values(import.meta.glob<{ default: Record<string, string> }>('./messages/it/*.json', { eager: true })).map((f) => f.default));
 		speak(it_);

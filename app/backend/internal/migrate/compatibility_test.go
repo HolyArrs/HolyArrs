@@ -1844,7 +1844,7 @@ func TestCompatibilityMusicPolicyKeepsChoicesAroundMissingAlbum(t *testing.T) {
 	if res != ResChanged {
 		t.Fatalf("partial policy: %s %s", res, detail)
 	}
-	if !strings.Contains(detail, "2 skipped") || !strings.Contains(detail, goneMBID) {
+	if !strings.Contains(detail, "2 not in our data") || !strings.Contains(detail, goneMBID) || !strings.Contains(detail, "55555555-5555-5555-5555-555555555555") {
 		t.Fatalf("report does not name the skipped choices: %s", detail)
 	}
 	if n := l.count(t, "SELECT count(*) FROM pressings WHERE id = ? AND chosen = 1", wanted); n != 1 {
