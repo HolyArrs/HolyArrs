@@ -832,6 +832,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "HolyArrs नहीं बता सकता कि यह वही व्यक्ति है या नहीं। \"वही व्यक्ति\" या \"छोड़ दें\" चुनें।",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "HolyArrs नहीं बता सकता कि यह रिक्वेस्ट किसने की। उस व्यक्ति के लिए \"वही व्यक्ति\" या \"छोड़ दें\" चुनें, फिर दोबारा इंपोर्ट करें।",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "HolyArrs में अभी इस प्रकार की सबटाइटल साइट नहीं है",
+	"server.migrate.holyarrs-has-this-site-but-it": "HolyArrs में यह साइट है, पर इसके लिए आपका अपना अकाउंट चाहिए, जो इम्पोर्ट से नहीं आता; इसे सेटिंग > सबटाइटल में जोड़ें",
 	"server.migrate.holyarrs-has-no-tags": "इंपोर्ट टैग साथ नहीं लाता",
 	"server.migrate.holyarrs-has-no-tags-check-it": "इंपोर्ट टैग साथ नहीं लाता; दोबारा चालू करने से पहले इसे जांचें",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "इंपोर्ट टैग साथ नहीं लाता; चालू करने से पहले इसे जांचें",

@@ -832,6 +832,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "HolyArrs nie wie, czy to ta sama osoba. Wybierz Ta sama osoba albo Pomiń.",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "HolyArrs nie wie, kto o to poprosił. Wybierz dla tej osoby Ta sama osoba albo Pomiń, potem zaimportuj ponownie.",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "HolyArrs nie ma jeszcze serwisu z napisami tego rodzaju",
+	"server.migrate.holyarrs-has-this-site-but-it": "HolyArrs ma tę stronę, ale potrzebuje ona Twojego konta, którego import nie przenosi; dodaj ją w Ustawienia > Napisy",
 	"server.migrate.holyarrs-has-no-tags": "import nie przenosi tagów",
 	"server.migrate.holyarrs-has-no-tags-check-it": "import nie przenosi tagów; sprawdź je, zanim wznowisz",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "import nie przenosi tagów; sprawdź je, zanim włączysz",

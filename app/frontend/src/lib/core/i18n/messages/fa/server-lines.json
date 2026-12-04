@@ -828,6 +828,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "HolyArrs نمی‌تواند بفهمد این همان فرد است یا نه. «همان فرد» یا «کنار بگذار» را انتخاب کن.",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "HolyArrs نمی‌تواند بفهمد چه کسی این را درخواست کرده. برای آن فرد «همان فرد» یا «کنار بگذار» را انتخاب کن، بعد دوباره وارد کن.",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "HolyArrs هنوز سایت زیرنویسی از این نوع ندارد",
+	"server.migrate.holyarrs-has-this-site-but-it": "HolyArrs این سایت را دارد، اما به حساب خودت نیاز دارد که درون‌ریزی آن را نمی‌آورد؛ آن را زیر تنظیمات > زیرنویس اضافه کن",
 	"server.migrate.holyarrs-has-no-tags": "وارد کردن برچسب‌ها را منتقل نمی‌کند",
 	"server.migrate.holyarrs-has-no-tags-check-it": "وارد کردن برچسب‌ها را منتقل نمی‌کند؛ پیش از ادامه دادنش بررسی‌اش کن",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "وارد کردن برچسب‌ها را منتقل نمی‌کند؛ پیش از روشن کردنش بررسی‌اش کن",

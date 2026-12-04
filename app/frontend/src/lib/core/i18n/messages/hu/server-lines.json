@@ -828,6 +828,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "A HolyArrs nem tudja eldönteni, hogy ugyanaz a személy-e. Válassza az Ugyanaz a személy vagy a Kihagyás lehetőséget.",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "A HolyArrs nem tudja, ki kérte ezt. Válassza az Ugyanaz a személy vagy a Kihagyás lehetőséget annál a személynél, majd importáljon újra.",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "a HolyArrsnak még nincs ilyen fajtájú felirat-oldala",
+	"server.migrate.holyarrs-has-this-site-but-it": "a HolyArrs ismeri ezt az oldalt, de a saját fiókja kell hozzá, amit az importálás nem hoz át; adja hozzá a Beállítások > Feliratok alatt",
 	"server.migrate.holyarrs-has-no-tags": "az importálás nem hozza át a címkéket",
 	"server.migrate.holyarrs-has-no-tags-check-it": "az importálás nem hozza át a címkéket; a folytatás előtt ellenőrizze",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "az importálás nem hozza át a címkéket; a bekapcsolás előtt ellenőrizze",

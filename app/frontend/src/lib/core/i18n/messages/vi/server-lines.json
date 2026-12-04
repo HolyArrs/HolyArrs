@@ -828,6 +828,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "HolyArrs không biết đây có phải cùng một người không. Hãy chọn Cùng một người hoặc Bỏ qua.",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "HolyArrs không biết ai đã yêu cầu mục này. Hãy chọn Cùng một người hoặc Bỏ qua cho người đó, rồi nhập lại.",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "HolyArrs chưa có trang phụ đề loại này",
+	"server.migrate.holyarrs-has-this-site-but-it": "HolyArrs có trang này, nhưng cần tài khoản riêng của bạn, mà việc nhập không mang theo; hãy thêm trong Cài đặt > Phụ đề",
 	"server.migrate.holyarrs-has-no-tags": "việc nhập không mang thẻ theo",
 	"server.migrate.holyarrs-has-no-tags-check-it": "việc nhập không mang thẻ theo; hãy kiểm tra nó trước khi tiếp tục",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "việc nhập không mang thẻ theo; hãy kiểm tra nó trước khi bật",

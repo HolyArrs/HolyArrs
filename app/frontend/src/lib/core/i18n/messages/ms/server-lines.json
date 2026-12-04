@@ -828,6 +828,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "HolyArrs tidak dapat memastikan sama ada ini orang yang sama. Pilih Orang yang sama atau Tinggalkan.",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "HolyArrs tidak dapat memastikan siapa yang meminta ini. Pilih Orang yang sama atau Tinggalkan untuk orang itu, kemudian import semula.",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "HolyArrs belum mempunyai laman sari kata jenis ini",
+	"server.migrate.holyarrs-has-this-site-but-it": "HolyArrs ada laman ini, tetapi ia memerlukan akaun anda sendiri, yang tidak dibawa oleh import; tambahkannya di bawah Tetapan > Sari kata",
 	"server.migrate.holyarrs-has-no-tags": "import tidak membawa tag",
 	"server.migrate.holyarrs-has-no-tags-check-it": "import tidak membawa tag; semaknya sebelum anda menyambungnya semula",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "import tidak membawa tag; semaknya sebelum anda menghidupkannya",

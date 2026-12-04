@@ -832,6 +832,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "HolyArrs kan niet zien of dit dezelfde persoon is. Kies Dezelfde persoon of Weglaten.",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "HolyArrs kan niet zien wie dit heeft aangevraagd. Kies Dezelfde persoon of Weglaten voor die persoon en importeer dan opnieuw.",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "HolyArrs heeft nog geen ondertitelsite van dit soort",
+	"server.migrate.holyarrs-has-this-site-but-it": "HolyArrs heeft deze site, maar die heeft je eigen account nodig, dat een import niet meeneemt; voeg hem toe onder Instellingen > Ondertitels",
 	"server.migrate.holyarrs-has-no-tags": "de import neemt geen tags mee",
 	"server.migrate.holyarrs-has-no-tags-check-it": "de import neemt geen tags mee; controleer het voordat je het hervat",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "de import neemt geen tags mee; controleer het voordat je het aanzet",

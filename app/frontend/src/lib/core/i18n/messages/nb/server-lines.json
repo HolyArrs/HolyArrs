@@ -828,6 +828,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "HolyArrs kan ikke avgjøre om dette er den samme personen. Velg Samme person eller Utelat.",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "HolyArrs kan ikke se hvem som ba om dette. Velg Samme person eller Utelat for den personen, og importer så igjen.",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "HolyArrs har ingen undertekstside av denne typen ennå",
+	"server.migrate.holyarrs-has-this-site-but-it": "HolyArrs har dette nettstedet, men det trenger din egen konto, som en import ikke tar med. Legg det til under Innstillinger > Undertekster",
 	"server.migrate.holyarrs-has-no-tags": "importen tar ikke med merker",
 	"server.migrate.holyarrs-has-no-tags-check-it": "importen tar ikke med merker. Sjekk den før du gjenopptar den",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "importen tar ikke med merker. Sjekk den før du slår den på",

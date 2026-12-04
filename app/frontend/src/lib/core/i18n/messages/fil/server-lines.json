@@ -828,6 +828,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "Hindi matukoy ng HolyArrs kung iisang tao ito. Piliin ang Iisang tao o Huwag isama.",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "Hindi matukoy ng HolyArrs kung sino ang humiling nito. Piliin ang Iisang tao o Huwag isama para sa taong iyon, pagkatapos mag-import ulit.",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "wala pang subtitle site ang HolyArrs na ganitong uri",
+	"server.migrate.holyarrs-has-this-site-but-it": "May ganitong site ang HolyArrs, pero kailangan nito ang sarili mong account, na hindi dinadala ng import; idagdag ito sa Settings > Mga Subtitle",
 	"server.migrate.holyarrs-has-no-tags": "hindi dinadala ng import ang mga tag",
 	"server.migrate.holyarrs-has-no-tags-check-it": "hindi dinadala ng import ang mga tag; suriin ito bago mo ituloy",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "hindi dinadala ng import ang mga tag; suriin ito bago mo i-on",

@@ -828,6 +828,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "HolyArrs no pot saber si és la mateixa persona. Tria Mateixa persona o Deixa-ho fora.",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "HolyArrs no pot saber qui ho ha sol·licitat. Tria Mateixa persona o Deixa-ho fora per a aquella persona, i torna a importar.",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "HolyArrs encara no té cap lloc de subtítols d'aquest tipus",
+	"server.migrate.holyarrs-has-this-site-but-it": "HolyArrs té aquest lloc, però necessita el teu propi compte, que una importació no porta; afegeix-lo a Configuració > Subtítols",
 	"server.migrate.holyarrs-has-no-tags": "la importació no porta les etiquetes",
 	"server.migrate.holyarrs-has-no-tags-check-it": "la importació no porta les etiquetes; comprova-ho abans de reprendre-ho",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "la importació no porta les etiquetes; comprova-ho abans d'activar-ho",

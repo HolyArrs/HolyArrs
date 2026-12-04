@@ -828,6 +828,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "HolyArrs tidak bisa memastikan apakah ini orang yang sama. Pilih Orang yang sama atau Lewatkan.",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "HolyArrs tidak bisa tahu siapa yang meminta ini. Pilih Orang yang sama atau Lewatkan untuk orang itu, lalu impor lagi.",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "HolyArrs belum punya situs subtitel jenis ini",
+	"server.migrate.holyarrs-has-this-site-but-it": "HolyArrs punya situs ini, tetapi butuh akun Anda sendiri, yang tidak ikut terbawa saat impor; tambahkan di Pengaturan > Subtitel",
 	"server.migrate.holyarrs-has-no-tags": "impor tidak membawa tag",
 	"server.migrate.holyarrs-has-no-tags-check-it": "impor tidak membawa tag; periksa sebelum melanjutkannya",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "impor tidak membawa tag; periksa sebelum menyalakannya",
