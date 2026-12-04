@@ -750,6 +750,12 @@ func (r *run) one(group string, it Item) (string, string) {
 		if it.Title != nil && it.Title.Music == nil && (!r.dry || it.Title.FourK != nil) {
 			return ResAlready, "imported before" + r.finishMovedTitle(id, it.Key, it.Title)
 		}
+		// An artist imported before takes its album choices again, so the
+		// ones an earlier import skipped (an album not here yet) are used
+		// once the artist has refreshed (#1354).
+		if it.Title != nil && it.Title.Music != nil && !r.dry {
+			return r.title(it)
+		}
 		if it.Downloader != nil {
 			if added := r.downloaderAgain(it, id); added != "" {
 				return ResAlready, "imported before; " + added

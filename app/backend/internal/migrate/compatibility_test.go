@@ -1864,8 +1864,22 @@ func TestCompatibilityMusicPolicyKeepsChoicesAroundMissingAlbum(t *testing.T) {
 	}); err != nil {
 		t.Fatal(err)
 	}
-	if res, detail = r.title(item); res != ResChanged || !strings.Contains(detail, "skipped 1 album choices") || strings.Contains(detail, "Gone Album") {
+	// A later import (a new run, so the artist counts as imported before).
+	if err := l.st.Write(ctx, func(tx *sql.Tx) error {
+		res, e := tx.Exec("INSERT INTO moves (created_at, owner_id, state) VALUES (?,1,'running')", database.FormatTime(time.Now().UTC()))
+		if e == nil {
+			r.move, e = res.LastInsertId()
+		}
+		return e
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if res, detail = r.one(GroupTitles, item); res != ResChanged || !strings.Contains(detail, "skipped 1 album choices") || strings.Contains(detail, "Gone Album") {
 		t.Fatalf("rerun: %s %s", res, detail)
+	}
+	// Nothing new: the run changes nothing and says so.
+	if res, detail = r.one(GroupTitles, item); res != ResAlready || !strings.HasPrefix(detail, "already in the Library; skipped 1 album choices") {
+		t.Fatalf("second rerun: %s %s", res, detail)
 	}
 	if n := l.count(t, "SELECT count(*) FROM parts WHERE id = ? AND keep_up_to_date = 0", gonePart); n != 1 {
 		t.Fatal("rerun did not use the choice of the album that arrived")

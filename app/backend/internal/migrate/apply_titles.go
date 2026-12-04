@@ -76,6 +76,7 @@ func (r *run) title(it Item) (string, string) {
 			return ResChange, "keeps its imported artist and album choices"
 		}
 		var skipped []string
+		same := false
 		err := r.m.Store.Write(r.ctx, func(tx *sql.Tx) error {
 			before, err := captureMusicState(tx, id, t.Music)
 			if err != nil {
@@ -93,8 +94,15 @@ func (r *run) title(it Item) (string, string) {
 			}
 			bj, _ := json.Marshal(before)
 			aj, _ := json.Marshal(after)
+			// Nothing changed (an import run again): no undo mark is needed.
+			if same = string(bj) == string(aj); same {
+				return nil
+			}
 			return r.markTx(tx, it.Key, "music_policy", id, string(bj), string(aj))
 		})
+		if err == nil && same {
+			return ResAlready, skippedNote("already in the Library", skipped)
+		}
 		return result(err, ResChanged, skippedNote("kept imported artist and album choices", skipped))
 	}
 	lib := filepath.FromSlash(t.Library)
