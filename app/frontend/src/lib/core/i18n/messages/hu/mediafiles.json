@@ -513,6 +513,7 @@
 	"mediafiles.rename.skippedWhy": "Kihagyva: {why}",
 	"mediafiles.rename.alreadyRight": "{n} már rendben van.",
 	"mediafiles.rename.alreadyNamed": "{n} már jól van elnevezve.",
+	"mediafiles.rename.nameLanguage": "A nevek angolul vannak. Válassz {lang} neveket az elnevezési beállításokban",
 	"mediafiles.rename.buttonOne": "1 fájl átnevezése",
 	"mediafiles.rename.buttonMany": "{n} fájl átnevezése",
 	"mediafiles.rename.everyMatches": "Minden név egyezik.",

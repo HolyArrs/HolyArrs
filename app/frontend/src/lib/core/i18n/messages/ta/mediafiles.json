@@ -513,6 +513,7 @@
 	"mediafiles.rename.skippedWhy": "தவிர்க்கப்பட்டது: {why}",
 	"mediafiles.rename.alreadyRight": "{n} ஏற்கெனவே சரியாக உள்ளன.",
 	"mediafiles.rename.alreadyNamed": "{n} ஏற்கெனவே சரியாகப் பெயரிடப்பட்டுள்ளன.",
+	"mediafiles.rename.nameLanguage": "பெயர்கள் ஆங்கிலத்தில் உள்ளன. பெயரிடல் அமைப்புகளில் {lang} பெயர்களைத் தேர்ந்தெடுக்கவும்",
 	"mediafiles.rename.buttonOne": "1 கோப்பை மறுபெயரிடு",
 	"mediafiles.rename.buttonMany": "{n} கோப்புகளை மறுபெயரிடு",
 	"mediafiles.rename.everyMatches": "ஒவ்வொரு பெயரும் பொருந்துகிறது.",

@@ -513,6 +513,7 @@
 	"mediafiles.rename.skippedWhy": "Пропуснато: {why}",
 	"mediafiles.rename.alreadyRight": "{n} вече са правилни.",
 	"mediafiles.rename.alreadyNamed": "{n} вече са правилно именувани.",
+	"mediafiles.rename.nameLanguage": "Имената са на английски. Изберете имена на {lang} в настройките за именуване",
 	"mediafiles.rename.buttonOne": "Преименуване на 1 файл",
 	"mediafiles.rename.buttonMany": "Преименуване на {n} файла",
 	"mediafiles.rename.everyMatches": "Всяко име съвпада.",

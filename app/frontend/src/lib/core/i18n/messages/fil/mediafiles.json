@@ -513,6 +513,7 @@
 	"mediafiles.rename.skippedWhy": "Nilaktawan: {why}",
 	"mediafiles.rename.alreadyRight": "{n} ang tama na.",
 	"mediafiles.rename.alreadyNamed": "{n} ang tama na ang pangalan.",
+	"mediafiles.rename.nameLanguage": "Nasa Ingles ang mga pangalan. Pumili ng pangalang {lang} sa Naming settings",
 	"mediafiles.rename.buttonOne": "Palitan ang pangalan ng 1 file",
 	"mediafiles.rename.buttonMany": "Palitan ang pangalan ng {n} file",
 	"mediafiles.rename.everyMatches": "Tugma ang bawat pangalan.",

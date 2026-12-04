@@ -514,6 +514,7 @@
 	"mediafiles.rename.skippedWhy": "Overgeslagen: {why}",
 	"mediafiles.rename.alreadyRight": "{n} al goed.",
 	"mediafiles.rename.alreadyNamed": "{n} al goed benoemd.",
+	"mediafiles.rename.nameLanguage": "Namen zijn in het Engels. Kies namen in het {lang} bij de naaminstellingen",
 	"mediafiles.rename.buttonOne": "1 bestand hernoemen",
 	"mediafiles.rename.buttonMany": "{n} bestanden hernoemen",
 	"mediafiles.rename.everyMatches": "Elke naam klopt.",

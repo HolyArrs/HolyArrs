@@ -514,6 +514,7 @@
 	"mediafiles.rename.skippedWhy": "Ignoré : {why}",
 	"mediafiles.rename.alreadyRight": "{n} déjà corrects.",
 	"mediafiles.rename.alreadyNamed": "{n} déjà bien nommés.",
+	"mediafiles.rename.nameLanguage": "Les noms sont en anglais. Choisissez des noms en {lang} dans les réglages de nommage",
 	"mediafiles.rename.buttonOne": "Renommer 1 fichier",
 	"mediafiles.rename.buttonMany": "Renommer {n} fichiers",
 	"mediafiles.rename.everyMatches": "Tous les noms correspondent.",

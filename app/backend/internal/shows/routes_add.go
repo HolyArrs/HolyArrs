@@ -21,10 +21,10 @@ import (
 type ShowResult struct {
 	metadata.Show
 	// Card is the picked wide card art and logo, as Explore's cards have.
-	Card *metadata.CardArt `json:"card,omitempty"`
-	TitleID  int64 `json:"title_id,omitempty"` // set when already in the Library
-	NeverAdd bool  `json:"never_add,omitempty"`
-	Ask      any   `json:"ask,omitempty"` // the open ask for it, if any
+	Card     *metadata.CardArt `json:"card,omitempty"`
+	TitleID  int64             `json:"title_id,omitempty"` // set when already in the Library
+	NeverAdd bool              `json:"never_add,omitempty"`
+	Ask      any               `json:"ask,omitempty"` // the open ask for it, if any
 	// OwnedOn names the media servers holding it in a library counted as owned.
 	OwnedOn []string `json:"owned_on,omitempty"`
 	// Hidden: hidden from browsing; managers still find it here to add it.

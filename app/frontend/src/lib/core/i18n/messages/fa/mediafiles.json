@@ -513,6 +513,7 @@
 	"mediafiles.rename.skippedWhy": "رد شد: {why}",
 	"mediafiles.rename.alreadyRight": "{n} از قبل درست است.",
 	"mediafiles.rename.alreadyNamed": "{n} از قبل درست نام‌گذاری شده.",
+	"mediafiles.rename.nameLanguage": "نام‌ها انگلیسی هستند. نام‌های {lang} را در تنظیمات نام‌گذاری انتخاب کنید",
 	"mediafiles.rename.buttonOne": "تغییر نام 1 فایل",
 	"mediafiles.rename.buttonMany": "تغییر نام {n} فایل",
 	"mediafiles.rename.everyMatches": "همه نام‌ها می‌خوانند.",
