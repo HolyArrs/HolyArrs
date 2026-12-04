@@ -174,6 +174,15 @@ func MatchTitle(p releasename.Result, lib []TitleRef) Match {
 	if p.IsMusic() {
 		return matchArtist(p, lib)
 	}
+	if p.WideTitle != "" {
+		// "The.Italian.Job.2003": the language word inside the title ended it
+		// early; try the title read through to the year first.
+		w := p
+		w.Title, w.Year, w.WideTitle = releasename.Field[string]{Value: p.WideTitle, Conf: releasename.Sure}, releasename.Field[int]{Value: p.WideYear, Conf: releasename.Sure}, ""
+		if m := MatchTitle(w, lib); m.Title != nil {
+			return m
+		}
+	}
 	name := releasename.CleanName(p.Title.Value)
 	// "Local title / Original title" (RuTracker): either side may be the name.
 	var sides []string
