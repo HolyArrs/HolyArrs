@@ -184,6 +184,7 @@
 	"library.import.notThis": "ไม่ใช่เรื่องนี้ใช่ไหม ค้นหา",
 	"library.import.follow": "ติดตาม",
 	"library.import.followHint": "แสดงในปฏิทินของฉัน",
+	"library.import.seasons": "ซีซันที่อัปเดตอยู่เสมอ",
 	"library.import.adoptOne": "รับ {word} 1 รายการมาดูแล",
 	"library.import.adoptMany": "รับ {words} {n} รายการมาดูแล",
 	"library.import.searchFolders": "ค้นหาโฟลเดอร์",

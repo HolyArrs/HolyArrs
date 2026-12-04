@@ -184,6 +184,7 @@
 	"library.import.notThis": "Nem ez az? Keresés",
 	"library.import.follow": "Követés",
 	"library.import.followHint": "Megjelenítés a naptáramon.",
+	"library.import.seasons": "Naprakészen tartott évadok",
 	"library.import.adoptOne": "1 {word} átvétele",
 	"library.import.adoptMany": "{n} {words} átvétele",
 	"library.import.searchFolders": "Keresés a mappákban",

@@ -184,6 +184,7 @@
 	"library.import.notThis": "Није овај? Потражи",
 	"library.import.follow": "Прати",
 	"library.import.followHint": "Прикажи их на мом календару.",
+	"library.import.seasons": "Сезоне које се ажурирају",
 	"library.import.adoptOne": "Усвој 1 ({word})",
 	"library.import.adoptMany": "Усвој {n} ({words})",
 	"library.import.searchFolders": "Претражи фасцикле",

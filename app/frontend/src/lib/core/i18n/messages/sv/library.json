@@ -184,6 +184,7 @@
 	"library.import.notThis": "Inte den här? Slå upp",
 	"library.import.follow": "Följ",
 	"library.import.followHint": "Visa dem i min kalender.",
+	"library.import.seasons": "Säsonger som hålls uppdaterade",
 	"library.import.adoptOne": "Överta 1 {word}",
 	"library.import.adoptMany": "Överta {n} {words}",
 	"library.import.searchFolders": "Sök i mappar",

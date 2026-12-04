@@ -184,6 +184,7 @@
 	"library.import.notThis": "Ne šitas? Ieškokite",
 	"library.import.follow": "Sekti",
 	"library.import.followHint": "Rodyti juos mano kalendoriuje.",
+	"library.import.seasons": "Atnaujinami sezonai",
 	"library.import.adoptOne": "Perimti 1 {word}",
 	"library.import.adoptMany": "Perimti: {n} {words}",
 	"library.import.searchFolders": "Ieškoti aplankuose",

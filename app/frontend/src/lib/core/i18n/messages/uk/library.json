@@ -184,6 +184,7 @@
 	"library.import.notThis": "Не той? Знайти",
 	"library.import.follow": "Стежити",
 	"library.import.followHint": "Показувати їх у моєму календарі.",
+	"library.import.seasons": "Сезони, що оновлюються",
 	"library.import.adoptOne": "Прийняти 1, {word}",
 	"library.import.adoptMany": "Прийняти: {n}, {words}",
 	"library.import.searchFolders": "Пошук у теках",

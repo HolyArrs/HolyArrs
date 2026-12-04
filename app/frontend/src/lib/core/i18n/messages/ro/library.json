@@ -184,6 +184,7 @@
 	"library.import.notThis": "Nu e acesta? Caută",
 	"library.import.follow": "Urmărește",
 	"library.import.followHint": "Arată-le în calendarul meu.",
+	"library.import.seasons": "Sezoane ținute la zi",
 	"library.import.adoptOne": "Preia 1 {word}",
 	"library.import.adoptMany": "Preia {n} {words}",
 	"library.import.searchFolders": "Caută în dosare",

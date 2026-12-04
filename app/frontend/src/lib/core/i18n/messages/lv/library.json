@@ -184,6 +184,7 @@
 	"library.import.notThis": "Nav šis? Meklēt",
 	"library.import.follow": "Sekot",
 	"library.import.followHint": "Rādīt tos manā kalendārā.",
+	"library.import.seasons": "Atjauninātās sezonas",
 	"library.import.adoptOne": "Pārņemt 1: {word}",
 	"library.import.adoptMany": "Pārņemt: {n} {words}",
 	"library.import.searchFolders": "Meklēt mapēs",

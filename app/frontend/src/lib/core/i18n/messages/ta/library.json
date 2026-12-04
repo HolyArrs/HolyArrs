@@ -184,6 +184,7 @@
 	"library.import.notThis": "இது இல்லையா? தேடு",
 	"library.import.follow": "பின்தொடர்",
 	"library.import.followHint": "என் நாட்காட்டியில் காட்டு.",
+	"library.import.seasons": "புதுப்பித்து வைக்கப்படும் சீசன்கள்",
 	"library.import.adoptOne": "1 {word} ஐ எடுத்துக்கொள்",
 	"library.import.adoptMany": "{n} {words} ஐ எடுத்துக்கொள்",
 	"library.import.searchFolders": "கோப்புறைகளில் தேடு",

@@ -184,6 +184,7 @@
 	"library.import.notThis": "不是這個？去尋找",
 	"library.import.follow": "追蹤",
 	"library.import.followHint": "顯示在我的日曆上。",
+	"library.import.seasons": "保持更新的季",
 	"library.import.adoptOne": "接管 1 個{word}",
 	"library.import.adoptMany": "接管 {n} 個{words}",
 	"library.import.searchFolders": "搜尋資料夾",

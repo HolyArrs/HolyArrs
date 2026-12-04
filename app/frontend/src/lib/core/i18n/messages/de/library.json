@@ -184,6 +184,7 @@
 	"library.import.notThis": "Nicht dieser? Nachschlagen",
 	"library.import.follow": "Folgen",
 	"library.import.followHint": "In meinem Kalender anzeigen.",
+	"library.import.seasons": "Aktuell gehaltene Staffeln",
 	"library.import.adoptOne": "1 {word} übernehmen",
 	"library.import.adoptMany": "{n} {words} übernehmen",
 	"library.import.searchFolders": "Ordner durchsuchen",

@@ -184,6 +184,7 @@
 	"library.import.notThis": "Ikke denne? Slå op",
 	"library.import.follow": "Følg",
 	"library.import.followHint": "Vis dem i min kalender.",
+	"library.import.seasons": "Sæsoner der holdes opdateret",
 	"library.import.adoptOne": "Overtag 1 {word}",
 	"library.import.adoptMany": "Overtag {n} {words}",
 	"library.import.searchFolders": "Søg i mapper",

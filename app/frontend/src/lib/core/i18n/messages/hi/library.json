@@ -184,6 +184,7 @@
 	"library.import.notThis": "यह नहीं? खोजें",
 	"library.import.follow": "फ़ॉलो करें",
 	"library.import.followHint": "इन्हें मेरे कैलेंडर में दिखाएं।",
+	"library.import.seasons": "अपडेट रखे जाने वाले सीज़न",
 	"library.import.adoptOne": "1 {word} अपनाएं",
 	"library.import.adoptMany": "{n} {words} अपनाएं",
 	"library.import.searchFolders": "फ़ोल्डर खोजें",

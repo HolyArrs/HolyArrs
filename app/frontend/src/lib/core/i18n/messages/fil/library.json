@@ -184,6 +184,7 @@
 	"library.import.notThis": "Hindi ito? Hanapin",
 	"library.import.follow": "I-follow",
 	"library.import.followHint": "Ipakita sila sa kalendaryo ko.",
+	"library.import.seasons": "Mga season na pinapanatiling updated",
 	"library.import.adoptOne": "Isama ang 1 {word}",
 	"library.import.adoptMany": "Isama ang {n} {words}",
 	"library.import.searchFolders": "Maghanap sa mga folder",

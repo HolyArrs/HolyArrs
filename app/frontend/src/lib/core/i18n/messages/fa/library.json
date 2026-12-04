@@ -184,6 +184,7 @@
 	"library.import.notThis": "این نیست؟ جستجو کن",
 	"library.import.follow": "دنبال کردن",
 	"library.import.followHint": "در تقویمم نشانشان بده.",
+	"library.import.seasons": "فصل‌هایی که به‌روز نگه داشته می‌شوند",
 	"library.import.adoptOne": "در اختیار گرفتن 1 {word}",
 	"library.import.adoptMany": "در اختیار گرفتن {n} {words}",
 	"library.import.searchFolders": "جستجو در پوشه‌ها",

@@ -184,6 +184,7 @@
 	"library.import.notThis": "Not this one? Look up",
 	"library.import.follow": "Follow",
 	"library.import.followHint": "Show them on my calendar.",
+	"library.import.seasons": "Seasons kept up to date",
 	"library.import.adoptOne": "Adopt 1 {word}",
 	"library.import.adoptMany": "Adopt {n} {words}",
 	"library.import.searchFolders": "Search folders",

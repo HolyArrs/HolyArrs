@@ -26,6 +26,7 @@
 	import { unit } from '#lib/mediafiles/index.ts';
 	import type { LookupShow } from '#lib/core/types.ts';
 	import { appLocale, ltr, t } from '#lib/core/i18n/i18n.svelte.ts';
+	import { seasonChoices } from '#lib/shows/index.ts';
 	import { serverWords } from '#lib/core/i18n/server-words.ts';
 
 	let folders = $state<LibraryFolder[]>([]);
@@ -44,6 +45,8 @@
 	let adopting = $state(false);
 	// Follow what is brought in: it goes on my calendar (ticked by default).
 	let followAll = $state(true);
+	// The episodes a show brought in searches while missing: by default only what airs from now on.
+	let seasonsAll = $state('future');
 	let results = $state<PartResult[] | null>(null);
 	// A large selection goes in parts: how many folders are through so far.
 	let sent = $state<{ done: number; total: number } | null>(null);
@@ -469,7 +472,7 @@
 			const all = await adoptInParts(
 				picks,
 				async (part) => {
-					const r = await answered(api.post<{ job_id: number }>(`/library-folders/${lf}/adopt`, { folders: part, follow: followAll }));
+					const r = await answered(api.post<{ job_id: number }>(`/library-folders/${lf}/adopt`, { folders: kind === 'show' ? part.map((c) => ({ ...c, seasons: seasonsAll })) : part, follow: followAll }));
 					if (track) noteCut({ ...track, jobs: [...track.jobs, r.job_id] }, track.why === 'closed');
 					// The server took the part: from here a lost answer means "not known", never "not sent".
 					return async () => {
@@ -645,6 +648,15 @@
 				</div>
 			{/if}
 			<div class="row end">
+				{#if kind === 'show'}
+					<div class="field import-seasons" data-testid="import-seasons">
+						<label for="import-seasons">{t('library.import.seasons')}</label>
+						<select id="import-seasons" class="input" bind:value={seasonsAll} disabled={adopting}>
+							{#each seasonChoices as [v, l] (v)}<option value={v}>{l}</option>{/each}
+						</select>
+						<span class="hint">{seasonChoices.find(([v]) => v === seasonsAll)?.[2]}</span>
+					</div>
+				{/if}
 				<label class="checkline follow-all" data-testid="follow-box">
 					<input type="checkbox" bind:checked={followAll} disabled={adopting} />
 					<span><b>{t('library.import.follow')}</b><br /><span class="hint">{t('library.import.followHint')}</span></span>

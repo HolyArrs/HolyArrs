@@ -184,6 +184,7 @@
 	"library.import.notThis": "এটি নয়? খুঁজুন",
 	"library.import.follow": "ফলো করুন",
 	"library.import.followHint": "আমার ক্যালেন্ডারে দেখান।",
+	"library.import.seasons": "হালনাগাদ রাখা সিজন",
 	"library.import.adoptOne": "১টি {word} গ্রহণ করুন",
 	"library.import.adoptMany": "{n}টি {words} গ্রহণ করুন",
 	"library.import.searchFolders": "ফোল্ডার খুঁজুন",

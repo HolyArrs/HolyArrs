@@ -184,6 +184,7 @@
 	"library.import.notThis": "Pole see? Otsi",
 	"library.import.follow": "Jälgi",
 	"library.import.followHint": "Näita neid minu kalendris.",
+	"library.import.seasons": "Ajakohasena hoitavad hooajad",
 	"library.import.adoptOne": "Võta üle 1 ({word})",
 	"library.import.adoptMany": "Võta üle {n} ({words})",
 	"library.import.searchFolders": "Otsi kaustu",

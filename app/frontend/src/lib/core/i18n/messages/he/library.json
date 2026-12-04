@@ -184,6 +184,7 @@
 	"library.import.notThis": "לא זה? חיפוש",
 	"library.import.follow": "מעקב",
 	"library.import.followHint": "הצגתם בלוח השנה שלי.",
+	"library.import.seasons": "עונות שנשמרות מעודכנות",
 	"library.import.adoptOne": "קליטת {word} אחד",
 	"library.import.adoptMany": "קליטת {n} {words}",
 	"library.import.searchFolders": "חיפוש בתיקיות",

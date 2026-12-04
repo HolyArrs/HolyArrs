@@ -184,6 +184,7 @@
 	"library.import.notThis": "Δεν είναι αυτό; Αναζήτηση",
 	"library.import.follow": "Παρακολούθηση",
 	"library.import.followHint": "Εμφάνιση στο ημερολόγιό μου.",
+	"library.import.seasons": "Σεζόν που ενημερώνονται",
 	"library.import.adoptOne": "Υιοθέτηση 1 ({word})",
 	"library.import.adoptMany": "Υιοθέτηση {n} ({words})",
 	"library.import.searchFolders": "Αναζήτηση φακέλων",

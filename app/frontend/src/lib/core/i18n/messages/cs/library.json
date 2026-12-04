@@ -184,6 +184,7 @@
 	"library.import.notThis": "Není to ono? Vyhledat",
 	"library.import.follow": "Sledovat",
 	"library.import.followHint": "Zobrazit je v mém kalendáři.",
+	"library.import.seasons": "Aktualizované řady",
 	"library.import.adoptOne": "Převzít 1 {word}",
 	"library.import.adoptMany": "Převzít {n} {words}",
 	"library.import.searchFolders": "Hledat ve složkách",
