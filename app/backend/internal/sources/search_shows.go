@@ -191,6 +191,10 @@ func (s *Searcher) loadShow(ctx context.Context, ti mediafiles.Title, ver mediaf
 	for i := range slots {
 		byItem[slots[i].ItemID] = &slots[i]
 	}
+	leftover, err := mediafiles.LeftoverEpisodes(ctx, db, ver.ID)
+	if err != nil {
+		return set, err
+	}
 	soon := time.Now().Add(24 * time.Hour)
 	for _, it := range its {
 		e := epSlot{it: it, sl: byItem[it.ID]}
@@ -218,6 +222,11 @@ func (s *Searcher) loadShow(ctx context.Context, ti mediafiles.Title, ver mediaf
 		e.kept = ti.KeepUpToDate && itemKept && ver.KeepUpToDate
 		if e.sl != nil {
 			e.kept = ti.KeepUpToDate && (it.PartID == nil || partLive[*it.PartID]) && mediafiles.SlotKept(*e.sl, itemKept, ver.KeepUpToDate)
+			// A leftover file in the folder may be this episode: no copy is
+			// looked for beside it until a person matches or dismisses it.
+			if e.sl.FileID == nil && leftover[[2]int{e.ref.Season, e.ref.Episode}] {
+				e.kept = false
+			}
 		}
 		if e.sl != nil {
 			e.cur = currentOf(ctx, db, ti, *e.sl, set.pr)
