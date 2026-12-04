@@ -1844,7 +1844,7 @@ func TestCompatibilityMusicPolicyKeepsChoicesAroundMissingAlbum(t *testing.T) {
 	if res != ResChanged {
 		t.Fatalf("partial policy: %s %s", res, detail)
 	}
-	if detail != "kept imported artist and album choices; skipped 2 album choices that are not here yet: Gone Album; "+bMBID+". Import again after the artist refreshes to use them" {
+	if detail != "kept imported artist and album choices; skipped 2 album choices that are not here yet: Gone Album; "+bMBID+". Once they appear, set them on the artist page" {
 		t.Fatalf("report does not name the skipped choices: %s", detail)
 	}
 	if n := l.count(t, "SELECT count(*) FROM pressings WHERE id = ? AND chosen = 1", wanted); n != 1 {
@@ -1853,19 +1853,16 @@ func TestCompatibilityMusicPolicyKeepsChoicesAroundMissingAlbum(t *testing.T) {
 	if n := l.count(t, "SELECT count(*) FROM parts WHERE id IN (?, ?) AND keep_up_to_date = 0", partA, partB); n != 2 {
 		t.Fatal("matching album choices were dropped, or the album with a missing pressing lost its own choice")
 	}
-	// Once the missing album arrives (a later refresh), importing again
-	// uses its choice; the pressing still missing stays named.
-	var gonePart int64
-	if err := l.st.Write(ctx, func(tx *sql.Tx) error {
-		var e error
-		gonePart, e = database.Insert(tx, "parts", &mediafiles.Part{TitleID: titleID, Kind: "album", Name: "Gone Album", KeepUpToDate: true,
-			SourceIDs: map[string]string{"musicbrainz": goneMBID}, Pressings: []mediafiles.Pressing{}, SecondaryTypes: []string{}, Included: true}, domain.System)
-		return e
-	}); err != nil {
-		t.Fatal(err)
+	// Running the same import again changes nothing and still names them.
+	if res, detail = r.title(item); res != ResAlready || !strings.HasPrefix(detail, "already in the Library; skipped 2 album choices") {
+		t.Fatalf("rerun: %s %s", res, detail)
 	}
-	// A later import (a new run, so the artist counts as imported before).
+	// A later import leaves an artist it brought, and what the owner changed
+	// since, alone.
 	if err := l.st.Write(ctx, func(tx *sql.Tx) error {
+		if _, e := tx.Exec("UPDATE parts SET keep_up_to_date = 1 WHERE id = ?", partA); e != nil {
+			return e
+		}
 		res, e := tx.Exec("INSERT INTO moves (created_at, owner_id, state) VALUES (?,1,'running')", database.FormatTime(time.Now().UTC()))
 		if e == nil {
 			r.move, e = res.LastInsertId()
@@ -1874,21 +1871,17 @@ func TestCompatibilityMusicPolicyKeepsChoicesAroundMissingAlbum(t *testing.T) {
 	}); err != nil {
 		t.Fatal(err)
 	}
-	if res, detail = r.one(GroupTitles, item); res != ResChanged || !strings.Contains(detail, "skipped 1 album choices") || strings.Contains(detail, "Gone Album") {
-		t.Fatalf("rerun: %s %s", res, detail)
+	if res, detail = r.one(GroupTitles, item); res != ResAlready {
+		t.Fatalf("later import: %s %s", res, detail)
 	}
-	// Nothing new: the run changes nothing and says so.
-	if res, detail = r.one(GroupTitles, item); res != ResAlready || !strings.HasPrefix(detail, "already in the Library; skipped 1 album choices") {
-		t.Fatalf("second rerun: %s %s", res, detail)
-	}
-	if n := l.count(t, "SELECT count(*) FROM parts WHERE id = ? AND keep_up_to_date = 0", gonePart); n != 1 {
-		t.Fatal("rerun did not use the choice of the album that arrived")
+	if n := l.count(t, "SELECT count(*) FROM parts WHERE id = ? AND keep_up_to_date = 1", partA); n != 1 {
+		t.Fatal("a later import undid the owner's album choice")
 	}
 	many := make([]string, 7)
 	for i := range many {
 		many[i] = "Album " + strconv.Itoa(i)
 	}
-	if got := skippedNote("x", many); got != "x; skipped 7 album choices that are not here yet: Album 0; Album 1; Album 2; Album 3; Album 4. Import again after the artist refreshes to use them" {
+	if got := skippedNote("x", many); got != "x; skipped 7 album choices that are not here yet: Album 0; Album 1; Album 2; Album 3; Album 4. Once they appear, set them on the artist page" {
 		t.Fatalf("long list: %s", got)
 	}
 	if got := skippedNote("x", nil); got != "x" {

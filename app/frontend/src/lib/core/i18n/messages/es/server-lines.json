@@ -2502,5 +2502,5 @@
 	"server.requests.the-owner-has-not-turned-on-2": "el propietario no activó añadir a las listas de seguimiento de Plex en Reglas de solicitudes",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} se negó a quitar la descarga: {why}. HolyArrs deja de pedirlo: quítala de nuevo conservando sus archivos, o cancela la eliminación",
 	"server.downloads.removal-cancelled-the-download-stays-in": "Eliminación cancelada; la descarga sigue en {name}",
-	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} opciones de álbum aún no están aquí, así que se omitieron: {names}. Vuelve a importar cuando el artista se actualice para aplicarlas"
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} opciones de álbum aún no están aquí, así que se omitieron: {names}. Cuando aparezcan, configúralas en la página del artista"
 }

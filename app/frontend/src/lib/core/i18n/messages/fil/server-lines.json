@@ -2502,5 +2502,5 @@
 	"server.requests.the-owner-has-not-turned-on-2": "hindi in-on ng owner ang pagdagdag sa mga Plex watchlist sa Mga panuntunan sa request",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "Tumanggi ang {name} na alisin ang download: {why}. Hihinto na ang HolyArrs sa paghiling: alisin ito ulit nang pinapanatili ang mga file, o kanselahin ang pag-alis",
 	"server.downloads.removal-cancelled-the-download-stays-in": "Kinansela ang pag-alis; mananatili ang download sa {name}",
-	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} pinili sa album ang wala pa rito, kaya nilaktawan: {names}. Mag-import ulit pagkatapos ma-refresh ang artist para magamit ang mga ito"
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} pinili sa album ang wala pa rito, kaya nilaktawan: {names}. Kapag lumabas na ang mga ito, itakda sa pahina ng artist"
 }

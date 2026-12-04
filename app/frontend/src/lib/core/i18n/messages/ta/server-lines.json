@@ -2502,5 +2502,5 @@
 	"server.requests.the-owner-has-not-turned-on-2": "உரிமையாளர் கோரிக்கை விதிகளில் Plex பார்வைப்பட்டியல்களில் சேர்ப்பதை இயக்கவில்லை",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} பதிவிறக்கத்தை நீக்க மறுத்தது: {why}. HolyArrs இனி கேட்காது: கோப்புகளை வைத்து மீண்டும் நீக்கவும், அல்லது நீக்கத்தை ரத்து செய்யவும்",
 	"server.downloads.removal-cancelled-the-download-stays-in": "நீக்கம் ரத்து செய்யப்பட்டது; பதிவிறக்கம் {name} இல் இருக்கும்",
-	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} ஆல்பம் தேர்வுகள் இன்னும் இங்கே இல்லை, எனவே தவிர்க்கப்பட்டன: {names}. கலைஞர் புதுப்பிக்கப்பட்ட பிறகு மீண்டும் இறக்குமதி செய்தால் அவை பயன்படும்"
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} ஆல்பம் தேர்வுகள் இன்னும் இங்கே இல்லை, எனவே தவிர்க்கப்பட்டன: {names}. அவை தோன்றியதும், கலைஞர் பக்கத்தில் அமைக்கவும்"
 }

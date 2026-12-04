@@ -75,35 +75,7 @@ func (r *run) title(it Item) (string, string) {
 		if r.dry {
 			return ResChange, "keeps its imported artist and album choices"
 		}
-		var skipped []string
-		same := false
-		err := r.m.Store.Write(r.ctx, func(tx *sql.Tx) error {
-			before, err := captureMusicState(tx, id, t.Music)
-			if err != nil {
-				return err
-			}
-			if _, err = tx.Exec("UPDATE titles SET keep_up_to_date = ? WHERE id = ?", t.KeepUpToDate, id); err != nil {
-				return err
-			}
-			if skipped, err = r.applyMusicPolicyTx(tx, id, t.Music); err != nil {
-				return err
-			}
-			after, err := captureMusicState(tx, id, t.Music)
-			if err != nil {
-				return err
-			}
-			bj, _ := json.Marshal(before)
-			aj, _ := json.Marshal(after)
-			// Nothing changed (an import run again): no undo mark is needed.
-			if same = string(bj) == string(aj); same {
-				return nil
-			}
-			return r.markTx(tx, it.Key, "music_policy", id, string(bj), string(aj))
-		})
-		if err == nil && same {
-			return ResAlready, skippedNote("already in the Library", skipped)
-		}
-		return result(err, ResChanged, skippedNote("kept imported artist and album choices", skipped))
+		return r.keepMusic(it, id)
 	}
 	lib := filepath.FromSlash(t.Library)
 	dir := filepath.Join(lib, t.Folder)
@@ -542,6 +514,40 @@ func undoAskSettingsTx(ctx context.Context, tx *sql.Tx, old, moved askSettingsMa
 	return nil
 }
 
+// keepMusic applies an artist's imported choices to an artist already here.
+func (r *run) keepMusic(it Item, id int64) (string, string) {
+	t := it.Title
+	var skipped []string
+	same := false
+	err := r.m.Store.Write(r.ctx, func(tx *sql.Tx) error {
+		before, err := captureMusicState(tx, id, t.Music)
+		if err != nil {
+			return err
+		}
+		if _, err = tx.Exec("UPDATE titles SET keep_up_to_date = ? WHERE id = ?", t.KeepUpToDate, id); err != nil {
+			return err
+		}
+		if skipped, err = r.applyMusicPolicyTx(tx, id, t.Music); err != nil {
+			return err
+		}
+		after, err := captureMusicState(tx, id, t.Music)
+		if err != nil {
+			return err
+		}
+		bj, _ := json.Marshal(before)
+		aj, _ := json.Marshal(after)
+		// Nothing changed (an import run again): no undo mark is needed.
+		if same = string(bj) == string(aj); same {
+			return nil
+		}
+		return r.markTx(tx, it.Key, "music_policy", id, string(bj), string(aj))
+	})
+	if err == nil && same {
+		return ResAlready, skippedNote("already in the Library", skipped)
+	}
+	return result(err, ResChanged, skippedNote("kept imported artist and album choices", skipped))
+}
+
 func (r *run) applyMusicPolicyTx(tx *sql.Tx, titleID int64, p *MusicPolicyPlan) ([]string, error) {
 	types, _ := json.Marshal(p.AlbumTypes)
 	secondary, _ := json.Marshal(p.SecondaryTypes)
@@ -601,9 +607,9 @@ func (r *run) applyMusicPolicyTx(tx *sql.Tx, titleID int64, p *MusicPolicyPlan) 
 // skippedNote adds to a report line the album choices an import could not
 // use because the album, or the pressing chosen for it, is not here yet: a
 // metadata lookup that timed out, or a release the old app knows and our
-// data does not. They are named by album (the first five), and importing
-// again after the artist refreshes uses them, since a rerun applies every
-// choice again. Other choices are kept either way.
+// data does not. They are named by album (the first five) so the owner can
+// set them by hand; an album that arrives later follows the artist's
+// imported rule for new albums, as in Lidarr. Other choices are kept.
 func skippedNote(d string, skipped []string) string {
 	if len(skipped) == 0 {
 		return d
@@ -613,7 +619,7 @@ func skippedNote(d string, skipped []string) string {
 	if len(names) > 5 {
 		names = names[:5]
 	}
-	d = fmt.Sprintf("%s; skipped %d album choices that are not here yet: %s. Import again after the artist refreshes to use them", d, n, strings.Join(names, "; "))
+	d = fmt.Sprintf("%s; skipped %d album choices that are not here yet: %s. Once they appear, set them on the artist page", d, n, strings.Join(names, "; "))
 	return d
 }
 
