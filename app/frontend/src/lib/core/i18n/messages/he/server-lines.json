@@ -2502,5 +2502,5 @@
 	"server.requests.the-owner-has-not-turned-on-2": "הבעלים לא הפעיל הוספה לרשימות צפייה של Plex בכללי בקשות",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} סירב להסיר את ההורדה: {why}. HolyArrs מפסיק לבקש: הסירו אותה שוב תוך שמירת הקבצים, או בטלו את ההסרה",
 	"server.downloads.removal-cancelled-the-download-stays-in": "ההסרה בוטלה; ההורדה נשארת ב־{name}",
-	"server.migrate.kept-the-other-choices-not-in": "שאר הבחירות נשמרו; {skipped} לא נמצאים בנתונים שלנו ולכן דולגו: {list}"
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} בחירות אלבום עדיין לא כאן, ולכן דולגו: {names}. ייבא שוב אחרי שהאמן מתרענן כדי להחיל אותן"
 }

@@ -2502,5 +2502,5 @@
 	"server.requests.the-owner-has-not-turned-on-2": "vlastník nezapnul přidávání do seznamů Plex v Pravidlech žádostí",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} odmítl stahování odebrat: {why}. HolyArrs se přestane ptát: odeberte ho znovu a soubory ponechte, nebo odebrání zrušte",
 	"server.downloads.removal-cancelled-the-download-stays-in": "Odebrání zrušeno; stahování zůstává v {name}",
-	"server.migrate.kept-the-other-choices-not-in": "ostatní volby zůstaly; {skipped} nemáme v datech, proto byly přeskočeny: {list}"
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} voleb alb tu zatím není, proto byly přeskočeny: {names}. Po obnovení interpreta importuj znovu a použijí se"
 }

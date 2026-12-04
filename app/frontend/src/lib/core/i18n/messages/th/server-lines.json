@@ -2502,5 +2502,5 @@
 	"server.requests.the-owner-has-not-turned-on-2": "เจ้าของยังไม่ได้เปิดการเพิ่มลงในรายการที่ต้องการดูของ Plex ในกฎการขอ",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} ปฏิเสธการลบการดาวน์โหลด: {why} HolyArrs จะหยุดขอ: ลบอีกครั้งโดยเก็บไฟล์ไว้ หรือยกเลิกการลบ",
 	"server.downloads.removal-cancelled-the-download-stays-in": "ยกเลิกการลบแล้ว การดาวน์โหลดยังอยู่ใน {name}",
-	"server.migrate.kept-the-other-choices-not-in": "เก็บตัวเลือกอื่นไว้แล้ว; {skipped} รายการไม่อยู่ในข้อมูลของเรา จึงข้ามไป: {list}"
+	"server.migrate.album-choices-are-not-here-yet": "{d}; ตัวเลือกอัลบั้ม {n} รายการยังไม่อยู่ที่นี่ จึงข้ามไป: {names} นำเข้าอีกครั้งหลังจากรีเฟรชศิลปินเพื่อใช้ตัวเลือกเหล่านี้"
 }

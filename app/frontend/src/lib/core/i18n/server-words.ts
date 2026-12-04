@@ -13,9 +13,7 @@ const lists: Record<string, string> = {
 	'server.downloads.no-downloader-can-take-it-now': 'skipped',
 	'server.sources.this-folder-only-takes-sources-tagged': 'sources',
 	// An imported Alert's settings HolyArrs has no place for (migrate alertLeft).
-	'server.migrate.holyarrs-has-no-place-for': 'left',
-	// Choices an import could not match (migrate skippedLine): their ids, shown as written.
-	'server.migrate.kept-the-other-choices-not-in': 'list'
+	'server.migrate.holyarrs-has-no-place-for': 'left'
 };
 const items = new Set([
 	'server.sources.it-is-paused',
@@ -147,7 +145,8 @@ function look(text: string, depth: number): string {
 		tp.slots.forEach((s, i) => {
 			const v = m[i + 1];
 			const step = /^step\d?$/.test(s) ? steps.get(v) : undefined;
-			vars[s] = step ? t(step) : isPath(v) ? ltr(v) : look(v, depth + 1);
+			// A {d} gap is a whole earlier line ("{d}; ..." notes added to it), so it is read like a line of its own: it is always shorter, so this ends.
+			vars[s] = step ? t(step) : isPath(v) ? ltr(v) : look(v, s === 'd' ? depth : depth + 1);
 		});
 		return t(tp.key, vars);
 	}

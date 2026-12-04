@@ -2502,5 +2502,5 @@
 	"server.requests.the-owner-has-not-turned-on-2": "مالک افزودن به فهرست‌های تماشای Plex را در قوانین درخواست روشن نکرده",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} حذف دانلود را نپذیرفت: {why}. HolyArrs دیگر درخواست نمی‌کند: آن را دوباره با نگه داشتن فایل‌ها حذف کنید، یا حذف را لغو کنید",
 	"server.downloads.removal-cancelled-the-download-stays-in": "حذف لغو شد؛ دانلود در {name} می‌ماند",
-	"server.migrate.kept-the-other-choices-not-in": "بقیهٔ انتخاب‌ها نگه داشته شد؛ {skipped} مورد در داده‌های ما نیست و رد شد: {list}"
+	"server.migrate.album-choices-are-not-here-yet": "{d}؛ {n} انتخاب آلبوم هنوز اینجا نیست، پس رد شد: {names}. پس از به‌روزرسانی هنرمند دوباره وارد کن تا اعمال شوند"
 }

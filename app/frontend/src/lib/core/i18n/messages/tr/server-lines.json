@@ -2502,5 +2502,5 @@
 	"server.requests.the-owner-has-not-turned-on-2": "sahip İstek kurallarında Plex izleme listelerine eklemeyi açmamış",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} indirmeyi kaldırmayı reddetti: {why}. HolyArrs istemeyi bırakıyor: dosyaları tutarak yeniden kaldırın ya da kaldırmayı iptal edin",
 	"server.downloads.removal-cancelled-the-download-stays-in": "Kaldırma iptal edildi; indirme {name} içinde kalıyor",
-	"server.migrate.kept-the-other-choices-not-in": "diğer seçimler korundu; {skipped} verimizde yok, bu yüzden atlandı: {list}"
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} albüm seçimi henüz burada değil, bu yüzden atlandı: {names}. Sanatçı yenilendikten sonra uygulamak için yeniden içe aktar"
 }

@@ -95,10 +95,7 @@ func (r *run) title(it Item) (string, string) {
 			aj, _ := json.Marshal(after)
 			return r.markTx(tx, it.Key, "music_policy", id, string(bj), string(aj))
 		})
-		if err == nil && len(skipped) > 0 {
-			return ResChanged, skippedLine(skipped)
-		}
-		return result(err, ResChanged, "kept imported artist and album choices")
+		return result(err, ResChanged, skippedNote("kept imported artist and album choices", skipped))
 	}
 	lib := filepath.FromSlash(t.Library)
 	dir := filepath.Join(lib, t.Folder)
@@ -396,9 +393,7 @@ func (r *run) title(it Item) (string, string) {
 		}
 	}
 	d += fourKNote
-	if len(musicSkipped) > 0 {
-		d += "; " + skippedLine(musicSkipped)
-	}
+	d = skippedNote(d, musicSkipped)
 	if noFiles {
 		return ResCreated, d
 	}
@@ -564,7 +559,7 @@ func (r *run) applyMusicPolicyTx(tx *sql.Tx, titleID int64, p *MusicPolicyPlan) 
 		var partID int64
 		if err := tx.QueryRow(`SELECT id FROM parts WHERE title_id = ? AND kind = 'album' AND json_extract(source_ids, '$.musicbrainz') = ? AND dropped_at IS NULL`,
 			titleID, album.MBID).Scan(&partID); errors.Is(err, sql.ErrNoRows) {
-			skipped = append(skipped, album.MBID)
+			skipped = append(skipped, album.label())
 			continue
 		} else if err != nil {
 			return nil, err
@@ -580,7 +575,7 @@ func (r *run) applyMusicPolicyTx(tx *sql.Tx, titleID int64, p *MusicPolicyPlan) 
 		}
 		var pressingID int64
 		if err := tx.QueryRow("SELECT id FROM pressings WHERE part_id = ? AND mbid = ? AND dropped_at IS NULL", partID, album.PressingMBID).Scan(&pressingID); errors.Is(err, sql.ErrNoRows) {
-			skipped = append(skipped, album.PressingMBID)
+			skipped = append(skipped, album.label())
 			continue
 		} else if err != nil {
 			return nil, err
@@ -595,17 +590,22 @@ func (r *run) applyMusicPolicyTx(tx *sql.Tx, titleID int64, p *MusicPolicyPlan) 
 	return skipped, nil
 }
 
-// skippedLine is the report line for choices an import could not match:
-// the count, and the first few MusicBrainz ids by name, so a big discography
-// keeps one short line. An album with no match is named by its own id; a
-// pressing with no match by its id, and the album's own choice is kept.
-func skippedLine(skipped []string) string {
-	const show = 5
-	list := skipped
-	if len(list) > show {
-		list = list[:show]
+// skippedNote adds to a report line the album choices an import could not
+// use because the album, or the pressing chosen for it, is not here yet: a
+// metadata lookup that timed out, or a release the old app knows and our
+// data does not. They are named by album (the first five), and importing
+// again after the artist refreshes uses them, since a rerun applies every
+// choice again. Other choices are kept either way.
+func skippedNote(d string, skipped []string) string {
+	if len(skipped) == 0 {
+		return d
 	}
-	d := fmt.Sprintf("kept the other choices; %d not in our data, so skipped: %s", len(skipped), strings.Join(list, "; "))
+	n := len(skipped)
+	names := skipped
+	if len(names) > 5 {
+		names = names[:5]
+	}
+	d = fmt.Sprintf("%s; skipped %d album choices that are not here yet: %s. Import again after the artist refreshes to use them", d, n, strings.Join(names, "; "))
 	return d
 }
 

@@ -2503,5 +2503,5 @@
 	"server.library.emptied-from-in-the-holding-folder-2": "Emptied {k} from {day} in the holding folder of {folder}",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} refused to remove the download: {why}. HolyArrs stops asking: remove it again keeping its files, or cancel the removal",
 	"server.downloads.removal-cancelled-the-download-stays-in": "Removal cancelled; the download stays in {name}",
-	"server.migrate.kept-the-other-choices-not-in": "kept the other choices; {skipped} not in our data, so skipped: {list}"
+	"server.migrate.album-choices-are-not-here-yet": "{d}; skipped {n} album choices that are not here yet: {names}. Import again after the artist refreshes to use them"
 }

@@ -2502,5 +2502,5 @@
 	"server.requests.the-owner-has-not-turned-on-2": "владелец не включил добавление в списки «Смотреть позже» в Plex в правилах запросов",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} отказался убрать загрузку: {why}. HolyArrs больше не просит: удалите её снова, сохранив файлы, или отмените удаление",
 	"server.downloads.removal-cancelled-the-download-stays-in": "Удаление отменено; загрузка остаётся в {name}",
-	"server.migrate.kept-the-other-choices-not-in": "остальные выборы сохранены; {skipped} нет в наших данных, поэтому они пропущены: {list}"
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} выборов альбомов здесь пока нет, поэтому они пропущены: {names}. Импортируйте снова после обновления исполнителя, чтобы применить их"
 }

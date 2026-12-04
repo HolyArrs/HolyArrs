@@ -2502,5 +2502,5 @@
 	"server.requests.the-owner-has-not-turned-on-2": "ओनर ने रिक्वेस्ट के नियमों में Plex वॉचलिस्ट में जोड़ना चालू नहीं किया है",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} ने डाउनलोड हटाने से मना कर दिया: {why}। HolyArrs अब नहीं पूछेगा: फ़ाइलें रखते हुए इसे फिर से हटाएं, या हटाना रद्द करें",
 	"server.downloads.removal-cancelled-the-download-stays-in": "हटाना रद्द किया गया; डाउनलोड {name} में ही रहेगा",
-	"server.migrate.kept-the-other-choices-not-in": "बाकी विकल्प रखे गए; {skipped} हमारे डेटा में नहीं हैं, इसलिए छोड़े गए: {list}"
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} एल्बम विकल्प अभी यहाँ नहीं हैं, इसलिए छोड़े गए: {names}। कलाकार के रीफ़्रेश होने के बाद फिर से इंपोर्ट करें ताकि वे लागू हों"
 }

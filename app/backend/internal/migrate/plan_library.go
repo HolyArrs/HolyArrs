@@ -512,7 +512,7 @@ func musicPolicy(s *Snapshot, t Title) (*MusicPolicyPlan, []musicIssue) {
 			issues = append(issues, musicIssue{fmt.Sprintf("music_albums[%d].mbid", i), a.MBID, "the album id is invalid, so its monitoring choice is left unchanged"})
 			continue
 		}
-		ap := MusicAlbumPlan{MBID: strings.ToLower(a.MBID), KeepUpToDate: a.Monitored}
+		ap := MusicAlbumPlan{MBID: strings.ToLower(a.MBID), KeepUpToDate: a.Monitored, Name: a.Name}
 		if isMBID(a.WatchedEdition) {
 			ap.PressingMBID = strings.ToLower(a.WatchedEdition)
 		} else if a.WatchedEdition != "" {

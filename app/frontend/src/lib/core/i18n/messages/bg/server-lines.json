@@ -2502,5 +2502,5 @@
 	"server.requests.the-owner-has-not-turned-on-2": "собственикът не е включил добавянето в списъците за гледане в Plex в „Правила за заявки“",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} отказа да премахне изтеглянето: {why}. HolyArrs спира да пита: премахнете го пак, като запазите файловете, или отменете премахването",
 	"server.downloads.removal-cancelled-the-download-stays-in": "Премахването е отменено; изтеглянето остава в {name}",
-	"server.migrate.kept-the-other-choices-not-in": "останалите избори са запазени; {skipped} липсват в нашите данни и са пропуснати: {list}"
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} избора за албуми още ги няма тук, затова са пропуснати: {names}. Импортирай отново, след като изпълнителят се опресни, за да се приложат"
 }

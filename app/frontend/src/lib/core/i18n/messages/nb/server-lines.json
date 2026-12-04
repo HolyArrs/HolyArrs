@@ -2502,5 +2502,5 @@
 	"server.requests.the-owner-has-not-turned-on-2": "eieren har ikke slått på å legge til i Plex-ønskelister i Forespørselsregler",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} nektet å fjerne nedlastingen: {why}. HolyArrs slutter å spørre: fjern den igjen og behold filene, eller avbryt fjerningen",
 	"server.downloads.removal-cancelled-the-download-stays-in": "Fjerningen er avbrutt; nedlastingen blir værende i {name}",
-	"server.migrate.kept-the-other-choices-not-in": "de andre valgene er beholdt; {skipped} finnes ikke i dataene våre og ble hoppet over: {list}"
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} albumvalg er ikke her ennå, så de ble hoppet over: {names}. Importer igjen etter at artisten er oppdatert for å bruke dem"
 }
