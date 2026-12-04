@@ -202,6 +202,21 @@ describe('owned on a media server', () => {
 			expect(d).toMatchObject({ name: 'Ember Road', titleId: 7, partial: true });
 		});
 
+		it('opens a show from its stored record too', async () => {
+			const get = async <T,>(path: string): Promise<T> => {
+				if (path === '/titles/160') return { id: 160, kind: 'show', name: 'Fargo', year: 2014, artwork: [], genres: [] } as T;
+				throw new ApiError('down', 503);
+			};
+			expect(await loadDetails(get, 'show', '60622', undefined, undefined, 1, 160)).toMatchObject({ kind: 'show', name: 'Fargo', titleId: 160, poster: null, partial: true });
+		});
+
+		it('an aborted page never falls back', async () => {
+			const stop = new AbortController();
+			stop.abort();
+			const { get } = down(503);
+			await expect(loadDetails(get, 'movie', '900006', stop.signal, undefined, 1, 7)).rejects.toBeDefined();
+		});
+
 		it('still throws when the title is not in the Library', async () => {
 			const { get } = down(503);
 			await expect(loadDetails(get, 'movie', '900006', undefined, undefined, 1)).rejects.toMatchObject({ status: 503 });

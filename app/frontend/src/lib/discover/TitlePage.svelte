@@ -31,7 +31,7 @@
 	import TitleOwnedSheets from './TitleOwnedSheets.svelte';
 	import { type NeverAddEntry, SearchOutcomeLine, keptSeasons, completeSeasons, seasonsToAsk, QuickAsk, AddMovieDialog, AddShowDialog, AskShowDialog, AskMovieDialog, fourKReady, askQualities, copyMissing } from '#lib/requests/index.ts';
 	import { seasonWords, SeasonFolds } from '#lib/shows/index.ts';
-	import { detailPath, fourKOffer, isDetailKind, loadDetails, remembered, type TitleDetails } from '#lib/metadata/index.ts';
+	import { detailPath, fourKOffer, isDetailKind, loadDetails, metadataDownText, metadataDownTitle, metadataHealth, remembered, type TitleDetails } from '#lib/metadata/index.ts';
 	import type { GateDefaults } from '#lib/mediafiles/index.ts';
 	import type { ShowSettings } from '#lib/shows/index.ts';
 	import { savedDefaults } from '#lib/mediafiles/index.ts';
@@ -220,12 +220,18 @@
 			loading = false;
 		}
 	}
-	// A Library page built without the metadata server asks again now and then, and fills in cast, similar titles and scores once it answers.
+	// A Library page built without the metadata server fills in cast, similar titles and scores after the app's own health check (every 10 s while down) finds it back. No timer of its own.
+	// Only a new check counts, so a title the server still cannot answer is asked once per check, never in a loop.
+	let refillAt = 0;
 	$effect(() => {
-		if (!details?.partial) return;
+		const at = metadataHealth.checked;
+		if (!at || at === refillAt || !metadataHealth.up) return;
 		const k = sameKind, id = sameTmdb;
-		const timer = setInterval(() => void load(k, id, true), 30_000);
-		return () => clearInterval(timer);
+		untrack(() => {
+			if (!details?.partial) return;
+			refillAt = at;
+			void load(k, id, true);
+		});
 	});
 	// Load only when the title itself changes. A live update hands over the same kind and TMDB id, and reloading then would drop open sheets and scroll.
 	let loadedKey = '';
@@ -604,7 +610,7 @@
 				{/each}
 			</div>
 		{/snippet}
-		{#if d.partial}<p class="details-offline" data-testid="details-offline" role="status">{t('metadata.health.downTitle')}</p>{/if}
+		{#if d.partial}<p class="details-offline" data-testid="details-offline" role="status"><strong>{metadataDownTitle()}</strong> {metadataDownText()}</p>{/if}
 		{#if !owned && ownedFailed && libraryId}
 			<LoadError hasData={false} message={t('discover.titlePage.couldNotLoadThis2')} onretry={() => libraryId && void own.loadOwned(libraryId)} />
 		{/if}
@@ -716,7 +722,8 @@
 	
 	.own-badge { margin-left: 6px; display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: var(--fail); color: #fff; font-size: 11px; }
 	/* Every separator is one fixed 21px lead before its item, and the row is pulled 21px left and clipped there, so a line that wraps never starts with a lone dot. */
-	.details-offline { margin: 0 0 12px; color: var(--text-faint); font-size: 0.875rem; }
+	.details-offline { max-width: 72ch; margin: 0 0 12px; font: 400 14px/1.45 var(--font-ui); color: var(--text-muted); }
+	.details-offline strong { color: var(--text); font-weight: 600; }
 	.calm-meta .sep { flex: none; width: 21px; text-align: center; color: var(--text-faint); }
 	.calm-meta { margin: 0; margin-inline-start: -21px; clip-path: inset(-8px -8px -8px 21px); }
 	.calm-meta > :first-child { margin-inline-start: 21px; }
