@@ -97,9 +97,9 @@ func (s *Sender) telegram(ctx context.Context, a domain.Alert, m Message) error 
 	}
 	text := cutRunes(strings.TrimSpace(m.Subject+"\n"+m.Text), telegramMax)
 	msg := map[string]any{"chat_id": strings.TrimSpace(a.ChatID), "text": text, "disable_web_page_preview": true}
-	// Telegram refuses a topic in a chat without Topics, so none is sent
-	// unless one is set.
-	if n, err := strconv.ParseInt(strings.TrimSpace(a.ThreadID), 10, 64); err == nil {
+	// Telegram refuses a topic in a chat without Topics, and refuses the
+	// General topic's own number (1), so only a real topic is sent.
+	if n, err := strconv.ParseInt(strings.TrimSpace(a.ThreadID), 10, 64); err == nil && n > 1 {
 		msg["message_thread_id"] = n
 	}
 	body, _ := json.Marshal(msg)

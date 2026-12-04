@@ -116,6 +116,27 @@ func TestTelegramPostsToTopic(t *testing.T) {
 	}
 }
 
+// Topic 1 is General: Telegram refuses it as a thread id, so it is not sent.
+func TestTelegramGeneralTopicNotSent(t *testing.T) {
+	s, v := open(t)
+	ctx := context.Background()
+	got := fakeTelegram(t, func(int) (int, string) { return 200, `{"ok":true,"result":{}}` })
+	snd := &Sender{Store: s, Vault: v, Backoff: []time.Duration{}}
+	for i, id := range []string{"0", "1", "007"} {
+		a, err := Add(ctx, s, v, Input{Name: "TG" + id, Kind: "telegram", BotToken: tgToken, ChatID: "-1001234567890", ThreadID: id, AllowLocal: &yes}, domain.System)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := snd.SendOne(ctx, a, Message{Moment: MomentReady, Subject: "Dune is ready"}); err != nil {
+			t.Fatal(err)
+		}
+		b := got()[i].body
+		if want, sent := id == "007", b["message_thread_id"] != nil; want != sent || want && b["message_thread_id"] != float64(7) {
+			t.Fatalf("%s: body %v", id, b)
+		}
+	}
+}
+
 func TestTelegramRefusals(t *testing.T) {
 	cases := []struct {
 		name, body, want string

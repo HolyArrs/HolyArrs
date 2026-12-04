@@ -348,8 +348,7 @@ export interface AlertView {
 	moments: Moment[];
 	secret?: string;
 	bot_token?: string;
-	chat_id?: string;
-	thread_id?: string;
+	chat_id?: string; thread_id?: string;
 	server_url?: string;
 	topic?: string;
 	user_key?: string;
