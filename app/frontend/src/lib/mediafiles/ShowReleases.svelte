@@ -176,7 +176,7 @@
 	{#if sources.length > 1}
 		<label class="rel-source">
 			<span class="sr-only">{t('mediafiles.releaseSheet.sourceLabel')}</span>
-			<select class="input" value={source} onchange={(e) => pickSource(Number(e.currentTarget.value))} data-testid="release-source">
+			<select value={source} onchange={(e) => pickSource(Number(e.currentTarget.value))} data-testid="release-source">
 				<option value={0}>{t('mediafiles.releaseSheet.anySource')}</option>
 				{#each sources as s (s.id)}<option value={s.id}>{s.name}</option>{/each}
 			</select>
@@ -285,7 +285,10 @@
 		gap: var(--s-3);
 		flex-wrap: wrap;
 	}
-	.rel-source { display: block; max-width: 260px; margin-block: var(--s-2); }
+	/* Same look as the Source filter in Choose a release. */
+	.rel-source { display: block; margin-block: var(--s-2); }
+	.rel-source select { max-width: 260px; height: 34px; padding: 0 12px; border: 0; border-radius: 999px; background: color-mix(in srgb, var(--text) 7%, transparent); color: var(--text); font: 600 13px/1 var(--font-ui); }
+	@media (pointer: coarse) { .rel-source select { height: 44px; } }
 	.rels {
 		margin-top: var(--s-3);
 	}
