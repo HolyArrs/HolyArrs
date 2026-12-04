@@ -256,18 +256,16 @@ func (r arrReader) fromAPI(ctx context.Context, src Source) (*arrRows, error) {
 			}
 			continue
 		}
-		for _, p := range s.api {
-			used = p
-			lastErr = c.getJSON(ctx, r.apiBase()+p, nil, &got)
-			if lastErr == nil || !errors.Is(lastErr, ErrBadAnswer) {
-				break
+		if s.name == "albums" {
+			got, lastErr = r.albums(ctx, c, out)
+		} else {
+			for _, p := range s.api {
+				used = p
+				lastErr = c.getJSON(ctx, r.apiBase()+p, nil, &got)
+				if lastErr == nil || !errors.Is(lastErr, ErrBadAnswer) {
+					break
+				}
 			}
-		}
-		// A large Lidarr answers its whole album list in one piece; read it artist by artist instead.
-		if s.name == "albums" && errors.Is(lastErr, ErrTooBig) {
-			var artists []map[string]any
-			out.eachTitle(func(m map[string]any) { artists = append(artists, map[string]any{"id": m["id"]}) })
-			got, lastErr = r.albumsByArtist(ctx, c, artists)
 		}
 		if lastErr != nil {
 			if s.needed || !s.soft && !errors.Is(lastErr, ErrBadAnswer) {
@@ -475,6 +473,26 @@ func first(m map[string]any, keys ...string) any {
 		}
 	}
 	return nil
+}
+
+// albums reads Lidarr's whole album list entry by entry in one call. A large
+// Lidarr can take longer than Timeout to start that answer, or pass MaxList:
+// then it is read artist by artist, as Lidarr's own artist pages do.
+func (r arrReader) albums(ctx context.Context, c *apiClient, out *arrRows) (any, error) {
+	rows, err := c.getList(ctx, r.apiBase()+"/album", nil, keepAlbum)
+	if err == nil {
+		all := make([]any, 0, len(rows))
+		for _, m := range rows {
+			all = append(all, m)
+		}
+		return all, nil
+	}
+	if ctx.Err() != nil || !errors.Is(err, ErrTooBig) && !errors.Is(err, ErrUnreachable) {
+		return nil, err
+	}
+	var artists []map[string]any
+	out.eachTitle(func(m map[string]any) { artists = append(artists, map[string]any{"id": m["id"]}) })
+	return r.albumsByArtist(ctx, c, artists)
 }
 
 // albumsByArtist reads Lidarr's albums one artist at a time. Each album
