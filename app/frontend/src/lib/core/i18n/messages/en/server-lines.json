@@ -828,6 +828,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "HolyArrs can't tell if this is the same person. Choose Same person or Leave out.",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "HolyArrs can't tell who asked for this. Choose Same person or Leave out for that person, then import again.",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "HolyArrs has no subtitle site of this kind yet",
+	"server.migrate.holyarrs-has-this-site-but-it": "HolyArrs has this site, but it needs your own account, which an import does not bring; add it under Settings > Subtitles",
 	"server.migrate.holyarrs-has-no-tags": "the import does not bring tags over",
 	"server.migrate.holyarrs-has-no-tags-check-it": "the import does not bring tags over; check it before you resume it",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "the import does not bring tags over; check it before you turn it on",

@@ -829,6 +829,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "HolyArrs ne može utvrditi je li ovo ista osoba. Odaberi Ista osoba ili Izostavi.",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "HolyArrs ne može utvrditi tko je ovo zatražio. Za tu osobu odaberi Ista osoba ili Izostavi, pa ponovno uvezi.",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "HolyArrs još nema stranicu titlova ove vrste",
+	"server.migrate.holyarrs-has-this-site-but-it": "HolyArrs ima ovu stranicu, ali treba tvoj vlastiti račun, koji uvoz ne prenosi; dodaj je u Postavke > Titlovi",
 	"server.migrate.holyarrs-has-no-tags": "uvoz ne prenosi oznake",
 	"server.migrate.holyarrs-has-no-tags-check-it": "uvoz ne prenosi oznake; provjeri ga prije nego ga nastaviš",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "uvoz ne prenosi oznake; provjeri ga prije nego ga uključiš",

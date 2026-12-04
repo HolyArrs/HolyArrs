@@ -833,6 +833,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "HolyArrs bunun aynı kişi olup olmadığını anlayamıyor. Aynı kişi ya da Dışarıda bırak seç.",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "HolyArrs bunu kimin istediğini anlayamıyor. O kişi için Aynı kişi ya da Dışarıda bırak seç, sonra yeniden içe aktar.",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "HolyArrs'ta henüz bu türde bir altyazı sitesi yok",
+	"server.migrate.holyarrs-has-this-site-but-it": "HolyArrs bu siteye sahip, ancak içe aktarmanın getirmediği kendi hesabın gerekir; Ayarlar > Altyazı altına ekle",
 	"server.migrate.holyarrs-has-no-tags": "içe aktarma etiketleri getirmez",
 	"server.migrate.holyarrs-has-no-tags-check-it": "içe aktarma etiketleri getirmez; devam ettirmeden önce denetle",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "içe aktarma etiketleri getirmez; açmadan önce denetle",

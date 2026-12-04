@@ -829,6 +829,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "HolyArrs не може да познае дали това е същият човек. Изберете „Същият човек“ или „Пропускане“.",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "HolyArrs не може да познае кой е заявил това. Изберете „Същият човек“ или „Пропускане“ за този човек, после импортирайте отново.",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "HolyArrs още няма сайт за субтитри от този вид",
+	"server.migrate.holyarrs-has-this-site-but-it": "HolyArrs има този сайт, но той изисква ваш собствен акаунт, който импортирането не пренася; добавете го в Настройки > Субтитри",
 	"server.migrate.holyarrs-has-no-tags": "импортът не пренася таговете",
 	"server.migrate.holyarrs-has-no-tags-check-it": "импортът не пренася таговете; проверете го, преди да го продължите",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "импортът не пренася таговете; проверете го, преди да го включите",

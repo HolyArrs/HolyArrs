@@ -829,6 +829,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "HolyArrs nu poate spune dacă e aceeași persoană. Alege Aceeași persoană sau Lasă deoparte.",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "HolyArrs nu poate spune cine a cerut asta. Alege Aceeași persoană sau Lasă deoparte pentru acea persoană, apoi importă din nou.",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "HolyArrs nu are încă un site de subtitrări de acest fel",
+	"server.migrate.holyarrs-has-this-site-but-it": "HolyArrs are acest site, dar are nevoie de contul tău, pe care importul nu îl aduce; adaugă-l în Setări > Subtitrări",
 	"server.migrate.holyarrs-has-no-tags": "importul nu aduce etichetele",
 	"server.migrate.holyarrs-has-no-tags-check-it": "importul nu aduce etichetele; verifică-l înainte să-l reiei",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "importul nu aduce etichetele; verifică-l înainte să-l pornești",

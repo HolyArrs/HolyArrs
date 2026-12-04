@@ -829,6 +829,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "HolyArrs บอกไม่ได้ว่าเป็นคนเดียวกันหรือไม่ เลือกคนเดียวกันหรือข้ามไว้",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "HolyArrs บอกไม่ได้ว่าใครขอเรื่องนี้ เลือกคนเดียวกันหรือข้ามไว้สำหรับคนนั้น แล้วนำเข้าอีกครั้ง",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "HolyArrs ยังไม่มีเว็บไซต์คำบรรยายชนิดนี้",
+	"server.migrate.holyarrs-has-this-site-but-it": "HolyArrs มีเว็บไซต์นี้ แต่ต้องใช้บัญชีของคุณเอง ซึ่งการนำเข้าไม่ได้นำมาด้วย เพิ่มได้ในการตั้งค่า > คำบรรยาย",
 	"server.migrate.holyarrs-has-no-tags": "การนำเข้าไม่ได้นำแท็กมาด้วย",
 	"server.migrate.holyarrs-has-no-tags-check-it": "การนำเข้าไม่ได้นำแท็กมาด้วย ตรวจก่อนทำต่อ",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "การนำเข้าไม่ได้นำแท็กมาด้วย ตรวจก่อนเปิด",

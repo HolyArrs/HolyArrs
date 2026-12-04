@@ -829,6 +829,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "HolyArrs ei osaa sanoa, onko tämä sama henkilö. Valitse Sama henkilö tai Jätä pois.",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "HolyArrs ei osaa sanoa, kuka tätä pyysi. Valitse Sama henkilö tai Jätä pois kyseiselle henkilölle ja tuo sitten uudelleen.",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "HolyArrsissa ei ole vielä tämän tyyppistä tekstityssivustoa",
+	"server.migrate.holyarrs-has-this-site-but-it": "HolyArrsissa on tämä sivusto, mutta se tarvitsee oman tilisi, jota tuonti ei tuo mukanaan; lisää se kohdassa Asetukset > Tekstitykset",
 	"server.migrate.holyarrs-has-no-tags": "tuonti ei tuo tunnisteita mukanaan",
 	"server.migrate.holyarrs-has-no-tags-check-it": "tuonti ei tuo tunnisteita mukanaan; tarkista se ennen jatkamista",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "tuonti ei tuo tunnisteita mukanaan; tarkista se ennen käyttöönottoa",

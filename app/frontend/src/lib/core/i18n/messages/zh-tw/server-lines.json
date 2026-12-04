@@ -829,6 +829,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "HolyArrs 無法判斷這是不是同一個人。請選擇「是同一個人」或「排除」。",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "HolyArrs 無法判斷是誰提出了這個請求。請為該成員選擇「是同一個人」或「排除」，然後再次匯入。",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "HolyArrs 暫時還沒有這種字幕站",
+	"server.migrate.holyarrs-has-this-site-but-it": "HolyArrs 有這個網站，但需要你自己的帳號，匯入不會帶過來；請在 設定 > 字幕 中新增",
 	"server.migrate.holyarrs-has-no-tags": "匯入不會帶過來標籤",
 	"server.migrate.holyarrs-has-no-tags-check-it": "匯入不會帶過來標籤；請先檢查它，再還原",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "匯入不會帶過來標籤；請先檢查它，再開啟",

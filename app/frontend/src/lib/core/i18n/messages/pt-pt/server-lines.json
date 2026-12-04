@@ -829,6 +829,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "O HolyArrs não sabe dizer se é a mesma pessoa. Escolha Mesma pessoa ou Deixar de fora.",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "O HolyArrs não sabe dizer quem fez este pedido. Escolha Mesma pessoa ou Deixar de fora para essa pessoa e importe novamente.",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "o HolyArrs ainda não tem um site de legendas deste tipo",
+	"server.migrate.holyarrs-has-this-site-but-it": "o HolyArrs tem este site, mas precisa da sua própria conta, que a importação não traz; adicione-o em Definições > Legendas",
 	"server.migrate.holyarrs-has-no-tags": "a importação não traz as tags",
 	"server.migrate.holyarrs-has-no-tags-check-it": "a importação não traz as tags; veja antes de retomar",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "a importação não traz as tags; veja antes de ativar",

@@ -833,6 +833,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "HolyArrs не может определить, тот ли это человек. Выберите «Тот же человек» или «Исключить».",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "HolyArrs не может определить, кто это запросил. Выберите для этого человека «Тот же человек» или «Исключить», затем импортируйте снова.",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "в HolyArrs пока нет сайта субтитров такого вида",
+	"server.migrate.holyarrs-has-this-site-but-it": "В HolyArrs есть этот сайт, но ему нужна ваша учётная запись, которую импорт не переносит; добавьте его в разделе «Настройки > Субтитры»",
 	"server.migrate.holyarrs-has-no-tags": "импорт не переносит теги",
 	"server.migrate.holyarrs-has-no-tags-check-it": "импорт не переносит теги; проверьте его, прежде чем возобновлять",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "импорт не переносит теги; проверьте его, прежде чем включать",

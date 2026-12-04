@@ -829,6 +829,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "HolyArrs negali pasakyti, ar tai tas pats žmogus. Pasirinkite Tas pats žmogus arba Praleisti.",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "HolyArrs negali pasakyti, kas tai užsakė. To žmogaus atžvilgiu pasirinkite Tas pats žmogus arba Praleisti, tada importuokite dar kartą.",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "HolyArrs dar neturi tokios rūšies subtitrų svetainės",
+	"server.migrate.holyarrs-has-this-site-but-it": "HolyArrs turi šią svetainę, bet jai reikia jūsų paskyros, kurios importas neperkelia; pridėkite ją skiltyje Nustatymai > Subtitrai",
 	"server.migrate.holyarrs-has-no-tags": "importas neperkelia žymų",
 	"server.migrate.holyarrs-has-no-tags-check-it": "importas neperkelia žymų; patikrinkite prieš tęsdami",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "importas neperkelia žymų; patikrinkite prieš įjungdami",

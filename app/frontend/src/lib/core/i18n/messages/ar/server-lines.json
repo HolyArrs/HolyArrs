@@ -833,6 +833,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "لا يستطيع HolyArrs معرفة ما إذا كان هذا الشخص نفسه. اختر الشخص نفسه أو استبعد.",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "لا يستطيع HolyArrs معرفة من طلب هذا. اختر الشخص نفسه أو استبعد لهذا الشخص، ثم استورد من جديد.",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "لا يملك HolyArrs موقع ترجمات من هذا النوع بعد",
+	"server.migrate.holyarrs-has-this-site-but-it": "لدى HolyArrs هذا الموقع، لكنه يحتاج إلى حسابك الخاص، والاستيراد لا ينقله؛ أضفه في الإعدادات > الترجمات",
 	"server.migrate.holyarrs-has-no-tags": "الاستيراد لا ينقل الوسوم",
 	"server.migrate.holyarrs-has-no-tags-check-it": "الاستيراد لا ينقل الوسوم؛ تحقق منه قبل استئنافه",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "الاستيراد لا ينقل الوسوم؛ تحقق منه قبل تفعيله",

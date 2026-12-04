@@ -829,6 +829,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "இது அதே நபரா என HolyArrs ஆல் சொல்ல முடியாது. அதே நபர் அல்லது விடு என்பதைத் தேர்ந்தெடுங்கள்.",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "இதை யார் கோரினார் என HolyArrs ஆல் சொல்ல முடியாது. அந்த நபருக்கு அதே நபர் அல்லது விடு என்பதைத் தேர்ந்தெடுத்து, மீண்டும் இறக்குமதி செய்யுங்கள்.",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "இந்த வகையின் வசனத் தளம் HolyArrs இல் இன்னும் இல்லை",
+	"server.migrate.holyarrs-has-this-site-but-it": "HolyArrs இல் இந்தத் தளம் உள்ளது, ஆனால் இதற்கு உங்கள் சொந்தக் கணக்கு தேவை, அதை இறக்குமதி கொண்டுவராது; அமைப்புகள் > வசனங்கள் இல் இதைச் சேருங்கள்",
 	"server.migrate.holyarrs-has-no-tags": "இறக்குமதி குறிச்சொற்களைக் கொண்டு வருவதில்லை",
 	"server.migrate.holyarrs-has-no-tags-check-it": "இறக்குமதி குறிச்சொற்களைக் கொண்டு வருவதில்லை; தொடரும் முன் சோதியுங்கள்",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "இறக்குமதி குறிச்சொற்களைக் கொண்டு வருவதில்லை; இயக்கும் முன் சோதியுங்கள்",

@@ -829,6 +829,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "HolyArrs nevie určiť, či ide o tú istú osobu. Vyberte Tá istá osoba alebo Vynechať.",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "HolyArrs nevie určiť, kto o toto požiadal. Pre túto osobu vyberte Tá istá osoba alebo Vynechať a potom importujte znova.",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "HolyArrs zatiaľ nemá web titulkov tohto druhu",
+	"server.migrate.holyarrs-has-this-site-but-it": "HolyArrs túto stránku má, ale potrebuje váš vlastný účet, ktorý import neprenesie; pridajte ju v Nastavenia > Titulky",
 	"server.migrate.holyarrs-has-no-tags": "import štítky neprenáša",
 	"server.migrate.holyarrs-has-no-tags-check-it": "import štítky neprenáša; skontrolujte to, kým ho obnovíte",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "import štítky neprenáša; skontrolujte to, kým ho zapnete",

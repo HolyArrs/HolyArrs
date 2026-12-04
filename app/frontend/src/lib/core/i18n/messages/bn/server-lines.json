@@ -829,6 +829,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "HolyArrs বলতে পারছে না এটি একই ব্যক্তি কি না। একই ব্যক্তি বা বাদ দিন বাছুন।",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "HolyArrs বলতে পারছে না এটি কে রিকোয়েস্ট করেছে। ওই ব্যক্তির জন্য একই ব্যক্তি বা বাদ দিন বাছুন, তারপর আবার ইমপোর্ট করুন।",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "HolyArrs-এর এই ধরনের কোনো সাবটাইটেল সাইট এখনো নেই",
+	"server.migrate.holyarrs-has-this-site-but-it": "HolyArrs-এ এই সাইটটি আছে, তবে এর জন্য আপনার নিজের অ্যাকাউন্ট লাগে, যা ইমপোর্টে আসে না; সেটিংস > সাবটাইটেলে এটি যোগ করুন",
 	"server.migrate.holyarrs-has-no-tags": "ইমপোর্ট ট্যাগ নিয়ে আসে না",
 	"server.migrate.holyarrs-has-no-tags-check-it": "ইমপোর্ট ট্যাগ নিয়ে আসে না; আবার চালু করার আগে এটি দেখে নিন",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "ইমপোর্ট ট্যাগ নিয়ে আসে না; চালু করার আগে এটি দেখে নিন",

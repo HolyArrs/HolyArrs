@@ -833,6 +833,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "HolyArrs ne peut pas savoir si c'est la même personne. Choisissez Même personne ou Laisser de côté.",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "HolyArrs ne peut pas savoir qui a fait cette demande. Choisissez Même personne ou Laisser de côté pour cette personne, puis importez de nouveau.",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "HolyArrs n'a pas encore de site de sous-titres de ce type",
+	"server.migrate.holyarrs-has-this-site-but-it": "HolyArrs a ce site, mais il faut votre propre compte, qu'une importation n'apporte pas ; ajoutez-le dans Paramètres > Sous-titres",
 	"server.migrate.holyarrs-has-no-tags": "l'import ne reprend pas les étiquettes",
 	"server.migrate.holyarrs-has-no-tags-check-it": "l'import ne reprend pas les étiquettes ; vérifiez-le avant de le reprendre",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "l'import ne reprend pas les étiquettes ; vérifiez-le avant de l'activer",

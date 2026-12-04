@@ -829,6 +829,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "HolyArrs kan inte avgöra om det här är samma person. Välj Samma person eller Utelämna.",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "HolyArrs kan inte avgöra vem som efterfrågade det här. Välj Samma person eller Utelämna för den personen och importera sedan igen.",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "HolyArrs har ännu ingen undertextsajt av den här typen",
+	"server.migrate.holyarrs-has-this-site-but-it": "HolyArrs har den här webbplatsen, men den behöver ditt eget konto, som en import inte tar med; lägg till den under Inställningar > Undertexter",
 	"server.migrate.holyarrs-has-no-tags": "importen tar inte med taggar",
 	"server.migrate.holyarrs-has-no-tags-check-it": "importen tar inte med taggar; kontrollera den innan du återupptar den",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "importen tar inte med taggar; kontrollera den innan du slår på den",

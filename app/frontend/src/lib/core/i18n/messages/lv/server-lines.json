@@ -829,6 +829,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "HolyArrs nevar noteikt, vai tas ir tas pats cilvēks. Izvēlies Tas pats cilvēks vai Izlaist.",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "HolyArrs nevar noteikt, kas to pieprasīja. Šim cilvēkam izvēlies Tas pats cilvēks vai Izlaist, tad importē vēlreiz.",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "HolyArrs vēl nav šāda veida subtitru vietnes",
+	"server.migrate.holyarrs-has-this-site-but-it": "HolyArrs ir šī vietne, bet tai vajag tavu kontu, ko imports nepārnes; pievieno to sadaļā Iestatījumi > Subtitri",
 	"server.migrate.holyarrs-has-no-tags": "imports birkas nepārnes",
 	"server.migrate.holyarrs-has-no-tags-check-it": "imports birkas nepārnes; pārbaudi to, pirms atsāc",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "imports birkas nepārnes; pārbaudi to, pirms ieslēdz",

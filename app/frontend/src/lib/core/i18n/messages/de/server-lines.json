@@ -833,6 +833,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "HolyArrs kann nicht erkennen, ob das dieselbe Person ist. Wähle Dieselbe Person oder Auslassen.",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "HolyArrs kann nicht erkennen, wer das angefragt hat. Wähle für diese Person Dieselbe Person oder Auslassen und importiere dann noch einmal.",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "HolyArrs hat noch keine Untertitel-Seite dieser Art",
+	"server.migrate.holyarrs-has-this-site-but-it": "HolyArrs hat diese Seite, sie braucht aber dein eigenes Konto, das ein Import nicht mitbringt; füge sie unter Einstellungen > Untertitel hinzu",
 	"server.migrate.holyarrs-has-no-tags": "der Import übernimmt keine Tags",
 	"server.migrate.holyarrs-has-no-tags-check-it": "der Import übernimmt keine Tags; prüfe es, bevor du es fortsetzt",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "der Import übernimmt keine Tags; prüfe es, bevor du es einschaltest",
