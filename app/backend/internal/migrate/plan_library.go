@@ -664,6 +664,27 @@ func (b *builder) titleList(s *Snapshot) {
 				}
 			}
 		}
+		if kind == "show" {
+			for _, f := range []struct {
+				key  string
+				in   map[string]string
+				into *string
+			}{{"show_type", showOrders, &tp.EpisodeOrder}, {"new_seasons", newSeasonChoices, &tp.NewSeasons}} {
+				if v := str(anyKey(t.Extra, f.key)); v != "" {
+					if c, ok := f.in[strings.ToLower(v)]; ok {
+						*f.into = c
+					} else {
+						b.not(GroupTitles, from+"."+f.key, clip(name, 140)+": "+f.key+" "+clip(v, 40), "unknown value "+clip(v, 40)+"; the show takes this server's default")
+					}
+				}
+			}
+			if tp.EpisodeOrder == library.OrderAbsolute || tp.EpisodeOrder == library.OrderDaily {
+				gateNote += "; episode order: " + tp.EpisodeOrder
+			}
+			if tp.NewSeasons == "none" {
+				gateNote += "; new seasons: none"
+			}
+		}
 		tp.Library, tp.Folder, tp.Unresolved = b.place(t)
 		b.titles[kind+":"+id] = name
 		for _, v := range t.IDs {
@@ -739,7 +760,8 @@ func (b *builder) titleList(s *Snapshot) {
 			}
 		}
 		for k := range t.Extra {
-			if s.Kind == Lidarr && (k == "new_albums" || k == "metadata_profile_id") || s.Kind == Radarr && k == "minimum_availability" {
+			if s.Kind == Lidarr && (k == "new_albums" || k == "metadata_profile_id") || s.Kind == Radarr && k == "minimum_availability" ||
+				s.Kind == Sonarr && (k == "show_type" || k == "new_seasons") {
 				continue
 			}
 			extras[k]++

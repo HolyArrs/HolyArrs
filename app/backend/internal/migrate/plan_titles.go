@@ -42,6 +42,15 @@ func (b *builder) place(t Title) (lib, folder, why string) {
 var releaseGates = map[string]string{"tba": "announced", "0": "announced", "announced": "announced", "1": "announced",
 	"incinemas": "in_cinemas", "2": "in_cinemas", "released": "released", "3": "released"}
 
+// showOrders are Sonarr's series types (words or the backup's numbers) as
+// episode orders, as the old-app API adds them (arrapi episodeOrder).
+var showOrders = map[string]string{"standard": library.OrderAired, "0": library.OrderAired, "daily": library.OrderDaily, "1": library.OrderDaily,
+	"anime": library.OrderAbsolute, "2": library.OrderAbsolute}
+
+// newSeasonChoices are Sonarr's choices for seasons it has not seen yet
+// (words or the backup's numbers).
+var newSeasonChoices = map[string]string{"all": "all", "0": "all", "none": "none", "1": "none"}
+
 // gateWords say a Release gate choice in the plan's details.
 var gateWords = map[string]string{"announced": "announced", "in_cinemas": "in cinemas", "released": "released", "": "this server's default"}
 

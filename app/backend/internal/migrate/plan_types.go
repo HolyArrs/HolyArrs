@@ -284,6 +284,11 @@ type TitlePlan struct {
 	// server's defaults).
 	ReleaseGate   string `json:"release_gate,omitempty"`
 	GateDelayDays *int   `json:"gate_delay_days,omitempty"`
+	// EpisodeOrder and NewSeasons are a show's episode order and new
+	// seasons choice from Sonarr's series type and new items choice (""
+	// is this server's default).
+	EpisodeOrder string `json:"episode_order,omitempty"`
+	NewSeasons   string `json:"new_seasons,omitempty"`
 	// Qualities is the quality the old app recorded for each file, by the
 	// file's base name ("WEBDL-1080p").
 	Qualities map[string]string `json:"qualities,omitempty"`
