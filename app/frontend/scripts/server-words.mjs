@@ -37,7 +37,12 @@ const notWords = new Set(['dash', 'each', 'range', 'smart', 'remove', 'normal', 
 	// migrate errNotChecked: a dry run's own marker, never shown (the page says how many shows are still being checked).
 	'still being checked',
 	// startup/arrnames.go: environment variable names, kept as typed.
-	'HOLYARRS_OWNER_NAME', 'HOLYARRS_PORT', 'HOLYARRS_URL_BASE']);
+	'HOLYARRS_OWNER_NAME', 'HOLYARRS_PORT', 'HOLYARRS_URL_BASE',
+	// Answers only a program reads (an API key or an AI agent's request), never a person in the app.
+	'turn on two-factor sign-in in the browser, not with an API key', 'approve AI actions from your browser, signed in to HolyArrs',
+	'send {"allow": true} or {"allow": false}',
+	// Audio tag names the importer reads from a file: names, never shown.
+	'ALBUM', 'ALBUMARTIST', 'ARTIST', 'DISCNUMBER', 'MUSICBRAINZ_TRACKID', 'TITLE', 'TRACKNUMBER', 'this AI action is not waiting any more; it was used, denied or timed out']);
 // Lines the scan cannot put together: a control's Event starts with the person's name (setup ControlEvent)
 // and takes its verb from a map; a removal's reason may name who removed it.
 const handLines = { 'Because you have {name}': 'suggest', 
@@ -62,8 +67,8 @@ const handLines = { 'Because you have {name}': 'suggest',
 	"No Source this search can use has this folder's tags, so Sources without tags were asked too.": 'sources', 'No Downloader has confirmed this Release yet. You can choose another one.': 'sources', 'Deleted by hand': 'downloads', 'Marked bad': 'downloads',
 	'{name} paused the stage {stage}': 'accounts', '{name} resumed the stage {stage}': 'accounts',
 	'{name} restarted the stage {stage}': 'accounts', 'Download removed': 'downloads', 'Download removed by {name}': 'downloads',
-	// metadata ErrTraktNoSecret: sent through traktFail as err.Error(), so the scan cannot see it.
-	"Add your Trakt app's client secret in Settings first; Trakt needs it to keep you signed in.": 'metadata',
+	// metadata ErrTraktWantsSecret: sent through traktFail as err.Error(), so the scan cannot see it.
+	"Trakt wants this app's client secret; save it under Settings > Outside lists and sign in again": 'metadata',
 	// outbound.FakeIPMessage: a name that resolved to 198.18.x.x (Clash or Surge fake-IP mode).
 	'Your router or VPN is sending HolyArrs to a fake address (198.18.x.x). This usually comes from Clash or Surge. Add {host} to its direct list.': 'metadata',
 	// A finished download removed by hand: the files it kept, and why a remove is refused (downloads remove_done.go).

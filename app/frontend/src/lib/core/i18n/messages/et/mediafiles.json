@@ -513,6 +513,7 @@
 	"mediafiles.rename.skippedWhy": "Vahele jäetud: {why}",
 	"mediafiles.rename.alreadyRight": "{n} juba õige.",
 	"mediafiles.rename.alreadyNamed": "{n} juba õigesti nimetatud.",
+	"mediafiles.rename.nameLanguage": "Nimed on inglise keeles. Vali nimetamise seadetes nimed keeles {lang}",
 	"mediafiles.rename.buttonOne": "Nimeta ümber 1 fail",
 	"mediafiles.rename.buttonMany": "Nimeta ümber {n} faili",
 	"mediafiles.rename.everyMatches": "Iga nimi sobib.",

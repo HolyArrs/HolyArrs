@@ -488,7 +488,7 @@
 	"server.metadata.trailer-segment-too-large": "segmento de trailer grande demais",
 	"server.metadata.trailers-are-turned-off": "os trailers estão desativados",
 	"server.metadata.trailers-do-not-play-for-kid": "os trailers não tocam em contas de Criança",
-	"server.metadata.trakt-refused-the-key-check-the": "O Trakt recusou a chave; confira o client ID e o token VIP em Configurações",
+	"server.metadata.trakt-refused-the-key-check-the": "O Trakt recusou a chave; a aba Trakt precisa de uma conta Trakt VIP conectada em Configurações > Listas externas",
 	"server.metadata.true-crime": "Crimes reais",
 	"server.metadata.unknown-source": "fonte desconhecida",
 	"server.metadata.unknown-title": "título desconhecido",
@@ -804,6 +804,7 @@
 	"server.migrate.announced": "anunciado",
 	"server.migrate.another-app-sends-this-client-folder": "outro app envia esta pasta do cliente para outro lugar; nenhuma das duas é importada, adicione a certa você mesmo",
 	"server.migrate.another-backup-is-being-read-try": "outro backup está sendo lido; tente de novo quando terminar",
+	"server.migrate.not-enough-free-space-in-the-temp": "não há espaço livre suficiente na pasta temporária para copiar o banco de dados",
 	"server.migrate.app-wide-settings-of-the-old": "as configurações gerais do app antigo não são importadas; defina os padrões de pedidos em Configurações > Regras de pedidos",
 	"server.migrate.applied-only-to-titles-tagged-holyarrs": "valia só para títulos com as tags {tags}; a importação não traz as tags, então as esperas dele ({values}) não foram importadas; defina-as em uma cópia das Regras de escolha se esses títulos precisarem",
 	"server.migrate.artist-and-album-choices-restored": "escolhas de artista e álbum restauradas",
@@ -2438,7 +2439,7 @@
 	"server.plugins.the-language-pack-failed-its-safety": "o pacote de idioma falhou na verificação de segurança e não foi instalado",
 	"server.plugins.this-language-is-not-installed": "este idioma não está instalado",
 	"server.setup.send-on-true-or-on-false": "send {\"on\": true} ou {\"on\": false}",
-	"server.metadata.add-your-trakt-app-s-client": "Adicione primeiro o client secret do seu app do Trakt em Configurações; o Trakt precisa dele para manter você conectado.",
+	"server.metadata.add-your-trakt-app-s-client": "O Trakt pede o client secret deste app; salve-o em Configurações > Listas externas e entre de novo",
 	"server.accounts.changed-their-account-during-setup": "{name} alterou a própria conta durante a configuração",
 	"server.accounts.linked-the-account": "{name} vinculou a conta {kind} {name2}",
 	"server.accounts.an-outside-address-needs-https-like": "um endereço externo do {word} precisa de https, como https://{word2}.example.com",
@@ -2501,5 +2502,6 @@
 	"server.library.emptied-from-in-the-holding-folder-2": "{k} esvaziado(s) de {day} na pasta de retenção de {folder}",
 	"server.requests.the-owner-has-not-turned-on-2": "o dono não ativou a adição às watchlists do Plex em Regras de pedidos",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} se recusou a remover o download: {why}. O HolyArrs para de pedir: remova de novo mantendo os arquivos, ou cancele a remoção",
-	"server.downloads.removal-cancelled-the-download-stays-in": "Remoção cancelada; o download continua em {name}"
+	"server.downloads.removal-cancelled-the-download-stays-in": "Remoção cancelada; o download continua em {name}",
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} escolhas de álbum ainda não estão aqui, então foram ignoradas: {names}. Quando aparecerem, defina-as na página do artista"
 }

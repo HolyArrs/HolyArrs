@@ -117,6 +117,8 @@ for (const width of [1366, 375]) {
 			await expect(find).toBeFocused();
 		}
 		await find.fill('two lines');
+		// The words stay readable once typed: the clear button never squeezes the field shut.
+		expect((await find.boundingBox())!.width).toBeGreaterThan(120);
 		await expect(rows).toHaveCount(1);
 		await find.fill('nothing like this');
 		await expect(rows).toHaveCount(0);
@@ -184,8 +186,12 @@ for (const width of [1366, 375]) {
 		await page.keyboard.press('ArrowRight');
 		await expect(row('old-thing').getByRole('button', { name: 'Open Old thing' })).toBeFocused();
 
-		// Install from the card: the button shows the steps, then Running.
+		// Install from the card opens the details first (#1425): nothing installs until Install there.
 		await row('a-plugin-with-a-really-quite-long-name-to-wrap').getByTestId('plugin-card-install').click();
+		await expect(page.getByTestId('plugin-detail').getByTestId('plugin-reach')).toBeVisible();
+		expect(calls.filter((c) => c.endsWith('/install'))).toEqual([]);
+		await page.getByTestId('plugin-detail').getByTestId('plugin-main-install').click();
+		await page.keyboard.press('Escape');
 		await expect.poll(() => calls).toContain('POST /api/v1/plugins/a-plugin-with-a-really-quite-long-name-to-wrap/install');
 		await expect(row('a-plugin-with-a-really-quite-long-name-to-wrap').getByTestId('plugin-step')).toHaveText('Running');
 
@@ -301,11 +307,14 @@ for (const [width, height] of [[1366, 768], [1280, 800], [375, 844]]) {
 		const row = (id: string) => page.locator(`[data-testid="plugin-row"][data-id="${id}"]`);
 		const id = 'tailscale';
 		await row(id).getByTestId('plugin-card-install').click();
+		await page.getByTestId('plugin-detail').getByTestId('plugin-main-install').click();
 		await expect.poll(() => calls).toContain(`POST /api/v1/plugins/${id}/install`);
-		await expect(page.getByTestId('plugin-detail')).toHaveCount(0);
+		await expect(page.getByTestId('plugin-detail').getByTestId('plugin-main-install')).toHaveCount(0);
+		await page.keyboard.press('Escape');
+		await expect(page.getByTestId('plugin-detail')).toBeHidden();
 		await row(id).getByTestId('plugin-card-stop').click();
 		await expect.poll(() => calls).toContain(`POST /api/v1/plugins/${id}/stop`);
-		await expect(page.getByTestId('plugin-detail')).toHaveCount(0);
+		await expect(page.getByTestId('plugin-detail')).toBeHidden();
 		await row(id).getByTestId('plugin-card-start').click();
 		await expect.poll(() => calls).toContain(`POST /api/v1/plugins/${id}/start`);
 		await expect(row(id).getByTestId('plugin-card-stop')).toBeVisible();
@@ -342,17 +351,24 @@ for (const [width, height] of [[1366, 768], [1280, 800], [375, 844]]) {
 		await expect(row('mcp-server').getByTestId('plugin-new')).toHaveCount(0);
 		await expect(row('old-thing').getByTestId('plugin-downloads')).toHaveCount(0);
 		await expect(row('old-thing').getByTestId('plugin-trending')).toHaveCount(0);
-		// One toolbar row: Add first, then the search box, Filter and Update 1.
+		// One tools row: Add first, then Filter and Update 1. From 768px the search box sits in that row;
+		// on a phone it gets its own full-width line above the tools, so typed words have room.
+		const search = width >= 768 ? page.getByTestId('search-box') : page.locator('.ptools .dlfind');
 		const parts = width >= 768
-			? [page.getByTestId('plugins-add'), page.getByTestId('search-box'), page.getByTestId('plugins-filter'), page.getByTestId('plugins-update-all')]
-			: [page.getByTestId('plugins-add'), page.locator('.ptools .dlfind'), page.getByTestId('plugins-filter'), page.getByTestId('plugins-update-all')];
+			? [page.getByTestId('plugins-add'), search, page.getByTestId('plugins-filter'), page.getByTestId('plugins-update-all')]
+			: [page.getByTestId('plugins-add'), page.getByTestId('plugins-filter'), page.getByTestId('plugins-update-all')];
 		const boxes = [];
 		for (const x of parts) boxes.push((await x.boundingBox())!);
+		const sb = (await search.boundingBox())!;
 		for (let i = 1; i < boxes.length; i++) {
 			expect(boxes[i].x).toBeGreaterThan(boxes[i - 1].x);
 			expect(Math.abs(boxes[i].y + boxes[i].height / 2 - (boxes[0].y + boxes[0].height / 2))).toBeLessThan(8);
 			// Every tool is as tall as the search box.
-			expect(Math.abs(boxes[i].height - boxes[1].height)).toBeLessThanOrEqual(1);
+			expect(Math.abs(boxes[i].height - sb.height)).toBeLessThanOrEqual(1);
+		}
+		if (width < 768) {
+			expect(sb.y + sb.height).toBeLessThanOrEqual(boxes[0].y);
+			expect(sb.width).toBeGreaterThan(width - 80);
 		}
 		await expect(page.getByTestId('plugins-view')).toHaveCount(0);
 		await pick(page, 'Trending');
@@ -541,7 +557,7 @@ test('plugins: import check warning and hold switch', async ({ browser }) => {
 		const checker = {
 			id: 'fingerprint', name: 'Album fingerprint check', version: '1.0.0', installed: true, installed_version: '1.0.0', running: true, enabled: true,
 			access: { hosts: ['api.acoustid.org'], folders: [{ name: 'music', mode: 'read', required: true }], actions: ['sources.import-check'] },
-			scope_groups: [{ id: 'network', change: true, scopes: ['sources.import-check'], warnings: ['import-check'] }],
+			scope_groups: [{ id: 'sources', change: true, scopes: ['sources.import-check'], warnings: ['import-check'] }],
 			grants: { music: { path: '/data/music', mode: 'read' } }
 		};
 		const other = { id: 'reader', version: '1.0.0', installed: true, installed_version: '1.0.0', running: true, enabled: true, access: { hosts: [], folders: [], actions: ['library.read'] } };
@@ -1192,6 +1208,7 @@ for (const [width, height] of [[1280, 800], [390, 844]]) {
 		});
 		await page.goto('/plugins');
 		await page.locator('[data-testid="plugin-row"][data-id="subtitle-log"]').getByTestId('plugin-card-install').click();
+		await page.getByTestId('plugin-detail').getByTestId('plugin-main-install').click();
 		await expect.poll(() => calls).toContain('POST /api/v1/plugins/subtitle-log/dev-install');
 		expect(calls).not.toContain('POST /api/v1/plugins/subtitle-log/install');
 		// One whose files can't be read can't be installed from the card either.

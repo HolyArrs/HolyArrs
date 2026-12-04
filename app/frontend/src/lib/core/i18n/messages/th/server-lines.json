@@ -488,7 +488,7 @@
 	"server.metadata.trailer-segment-too-large": "ช่วงตัวอย่างหนังใหญ่เกินไป",
 	"server.metadata.trailers-are-turned-off": "ตัวอย่างหนังปิดอยู่",
 	"server.metadata.trailers-do-not-play-for-kid": "ตัวอย่างหนังไม่เล่นสำหรับบัญชีเด็ก",
-	"server.metadata.trakt-refused-the-key-check-the": "Trakt ปฏิเสธคีย์ ตรวจ client id และโทเคน VIP ในการตั้งค่า",
+	"server.metadata.trakt-refused-the-key-check-the": "Trakt ปฏิเสธคีย์ แท็บ Trakt ต้องใช้บัญชี Trakt VIP ที่ลงชื่อเข้าใช้ใน การตั้งค่า > รายการภายนอก",
 	"server.metadata.true-crime": "เรื่องจริงอาชญากรรม",
 	"server.metadata.unknown-source": "ไม่รู้จักแหล่ง",
 	"server.metadata.unknown-title": "ไม่รู้จักเรื่อง",
@@ -800,6 +800,7 @@
 	"server.migrate.announced": "ประกาศแล้ว",
 	"server.migrate.another-app-sends-this-client-folder": "แอปอื่นส่งโฟลเดอร์ไคลเอนต์นี้ไปที่อื่น ไม่นำเข้าทั้งสอง เพิ่มอันที่ถูกเอง",
 	"server.migrate.another-backup-is-being-read-try": "กำลังอ่านข้อมูลสำรองอื่นอยู่ ลองอีกครั้งเมื่อเสร็จ",
+	"server.migrate.not-enough-free-space-in-the-temp": "พื้นที่ว่างในโฟลเดอร์ชั่วคราวไม่พอสำหรับคัดลอกฐานข้อมูล",
 	"server.migrate.app-wide-settings-of-the-old": "ไม่นำเข้าการตั้งค่าทั้งแอปของแอปเก่า ตั้งค่าเริ่มต้นการขอในการตั้งค่า > กฎการขอ",
 	"server.migrate.applied-only-to-titles-tagged-holyarrs": "ใช้เฉพาะกับเรื่องที่ติดแท็ก {tags} การนำเข้าไม่ได้นำแท็กมาด้วย จึงไม่ได้นำเข้าการรอของมัน ({values}) ตั้งไว้ที่สำเนากฎการเลือกถ้าเรื่องเหล่านั้นต้องการ",
 	"server.migrate.artist-and-album-choices-restored": "คืนค่าตัวเลือกศิลปินและอัลบั้มแล้ว",
@@ -2438,7 +2439,7 @@
 	"server.plugins.the-language-pack-failed-its-safety": "แพ็กภาษาไม่ผ่านการตรวจความปลอดภัย จึงไม่ได้ติดตั้ง",
 	"server.plugins.this-language-is-not-installed": "ยังไม่ได้ติดตั้งภาษานี้",
 	"server.setup.send-on-true-or-on-false": "ส่ง {\"on\": true} หรือ {\"on\": false}",
-	"server.metadata.add-your-trakt-app-s-client": "เพิ่ม client secret ของแอป Trakt ในการตั้งค่าก่อน Trakt ต้องใช้เพื่อให้คุณยังลงชื่อเข้าใช้อยู่",
+	"server.metadata.add-your-trakt-app-s-client": "Trakt ต้องการ client secret ของแอปนี้ บันทึกไว้ใน การตั้งค่า > รายการภายนอก แล้วลงชื่อเข้าใช้อีกครั้ง",
 	"server.accounts.changed-their-account-during-setup": "{name} เปลี่ยนบัญชีของตนระหว่างการตั้งค่า",
 	"server.accounts.linked-the-account": "{name} เชื่อมบัญชี {kind} {name2}",
 	"server.accounts.an-outside-address-needs-https-like": "ที่อยู่ {word} จากภายนอกต้องใช้ https เช่น https://{word2}.example.com",
@@ -2501,5 +2502,6 @@
 	"server.library.emptied-from-in-the-holding-folder-2": "ล้าง {k} จาก {day} ในโฟลเดอร์พักไว้ของ {folder} แล้ว",
 	"server.requests.the-owner-has-not-turned-on-2": "เจ้าของยังไม่ได้เปิดการเพิ่มลงในรายการที่ต้องการดูของ Plex ในกฎการขอ",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} ปฏิเสธการลบการดาวน์โหลด: {why} HolyArrs จะหยุดขอ: ลบอีกครั้งโดยเก็บไฟล์ไว้ หรือยกเลิกการลบ",
-	"server.downloads.removal-cancelled-the-download-stays-in": "ยกเลิกการลบแล้ว การดาวน์โหลดยังอยู่ใน {name}"
+	"server.downloads.removal-cancelled-the-download-stays-in": "ยกเลิกการลบแล้ว การดาวน์โหลดยังอยู่ใน {name}",
+	"server.migrate.album-choices-are-not-here-yet": "{d}; ตัวเลือกอัลบั้ม {n} รายการยังไม่อยู่ที่นี่ จึงข้ามไป: {names} เมื่อปรากฏแล้ว ให้ตั้งค่าในหน้าศิลปิน"
 }

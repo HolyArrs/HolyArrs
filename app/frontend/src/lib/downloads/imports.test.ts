@@ -1,5 +1,5 @@
 import type { ImportRecord } from './types.ts';
-import { byDownload, commonFolder, failReason, folder, placed, placedPath, statusDetail } from './imports.ts';
+import { byDownload, commonFolder, failReason, folder, placed, placedFolder, placedPath, statusDetail } from './imports.ts';
 import { describe, expect, it } from 'vitest';
 
 const im = (ID: number, DownloadID: number | null, State: string, more: Partial<ImportRecord> = {}): ImportRecord => ({ ID, DownloadID, State, CreatedAt: '2026-10-27T10:00:00Z', ...more });
@@ -83,5 +83,19 @@ describe('placedPath', () => {
 	it('keeps Windows paths in their own style', () => {
 		expect(commonFolder(['D:\\Music\\A\\01.flac', 'D:\\Music\\A\\02.flac'])).toBe('D:\\Music\\A');
 		expect(commonFolder(['/a/x.flac'])).toBe('/a');
+	});
+	it('never offers a bare root as the shared folder', () => {
+		expect(placedPath(plan('/music/a.flac', '/movies/b.mkv'))).toBe('');
+		expect(commonFolder(['C:\\a\\1.flac', 'D:\\b\\2.flac'])).toBe('');
+		expect(commonFolder(['C:\\Movies\\X\\x.mkv', 'C:\\TV\\Y\\e1.mkv'])).toBe('');
+		expect(commonFolder(['\\\\nas\\music\\A\\1.flac', '\\\\nas\\tv\\S\\e.mkv'])).toBe('');
+		expect(commonFolder(['C:\\Music\\A\\1.flac', 'C:\\Music\\A\\2.flac'])).toBe('C:\\Music\\A');
+		expect(commonFolder(['\\\\nas\\m\\A\\1.flac', '\\\\nas\\m\\A\\2.flac'])).toBe('\\\\nas\\m\\A');
+		expect(placedPath(plan('/music/Al/01.flac', '/music/Album2/01.flac'))).toBe('/music');
+	});
+	it('placedFolder gives a single file its own folder', () => {
+		expect(placedFolder(plan('/movies/Se7en (1995)/Se7en (1995).mkv'))).toBe('/movies/Se7en (1995)');
+		expect(placedFolder(plan('/tv/S/Season 1/e1.mkv', '/tv/S/Season 1/e2.mkv'))).toBe('/tv/S/Season 1');
+		expect(placedFolder(undefined)).toBe('');
 	});
 });

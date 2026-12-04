@@ -488,7 +488,7 @@
 	"server.metadata.trailer-segment-too-large": "بخش تریلر خیلی بزرگ است",
 	"server.metadata.trailers-are-turned-off": "تریلرها خاموش‌اند",
 	"server.metadata.trailers-do-not-play-for-kid": "تریلرها برای حساب‌های کودک پخش نمی‌شوند",
-	"server.metadata.trakt-refused-the-key-check-the": "Trakt کلید را رد کرد؛ client id و توکن VIP را در تنظیمات بررسی کن",
+	"server.metadata.trakt-refused-the-key-check-the": "Trakt کلید را رد کرد؛ زبانه Trakt به یک حساب Trakt VIP واردشده در تنظیمات > فهرست‌های بیرونی نیاز دارد",
 	"server.metadata.true-crime": "جنایت واقعی",
 	"server.metadata.unknown-source": "منبع ناشناخته",
 	"server.metadata.unknown-title": "عنوان ناشناخته",
@@ -800,6 +800,7 @@
 	"server.migrate.announced": "اعلام‌شده",
 	"server.migrate.another-app-sends-this-client-folder": "برنامه دیگری این پوشه کلاینت را جای دیگری می‌فرستد؛ هیچ‌کدام وارد نمی‌شود، درستش را خودت اضافه کن",
 	"server.migrate.another-backup-is-being-read-try": "پشتیبان دیگری در حال خواندن است؛ وقتی تمام شد دوباره امتحان کن",
+	"server.migrate.not-enough-free-space-in-the-temp": "فضای خالی کافی در پوشه موقت برای کپی کردن پایگاه داده وجود ندارد",
 	"server.migrate.app-wide-settings-of-the-old": "تنظیمات سراسری برنامه قدیمی وارد نمی‌شوند؛ پیش‌فرض‌های درخواست را زیر تنظیمات > قوانین درخواست تنظیم کن",
 	"server.migrate.applied-only-to-titles-tagged-holyarrs": "فقط برای عنوان‌های دارای برچسب {tags} اعمال می‌شد؛ وارد کردن برچسب‌ها را منتقل نمی‌کند، پس انتظارهایش ({values}) وارد نشد؛ اگر آن عنوان‌ها لازم دارند، روی یک کپی از قوانین انتخاب تنظیم‌شان کن",
 	"server.migrate.artist-and-album-choices-restored": "انتخاب‌های هنرمند و آلبوم بازیابی شد",
@@ -2438,7 +2439,7 @@
 	"server.plugins.the-language-pack-failed-its-safety": "بسته زبان از بررسی ایمنی رد شد و نصب نشد",
 	"server.plugins.this-language-is-not-installed": "این زبان نصب نشده است",
 	"server.setup.send-on-true-or-on-false": "بفرست {\"on\": true} یا {\"on\": false}",
-	"server.metadata.add-your-trakt-app-s-client": "اول client secret برنامه Trakt خود را در تنظیمات اضافه کنید؛ Trakt برای وارد نگه داشتن شما به آن نیاز دارد.",
+	"server.metadata.add-your-trakt-app-s-client": "Trakt کلید client secret این برنامه را می‌خواهد؛ آن را در تنظیمات > فهرست‌های بیرونی ذخیره کن و دوباره وارد شو",
 	"server.accounts.changed-their-account-during-setup": "{name} حساب خود را هنگام راه‌اندازی تغییر داد",
 	"server.accounts.linked-the-account": "{name} حساب {kind} ‏{name2} را پیوند داد",
 	"server.accounts.an-outside-address-needs-https-like": "نشانی بیرونی {word} به https نیاز دارد، مثل https://{word2}.example.com",
@@ -2501,5 +2502,6 @@
 	"server.library.emptied-from-in-the-holding-folder-2": "{k} از {day} در پوشه نگه‌داری {folder} خالی شد",
 	"server.requests.the-owner-has-not-turned-on-2": "مالک افزودن به فهرست‌های تماشای Plex را در قوانین درخواست روشن نکرده",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} حذف دانلود را نپذیرفت: {why}. HolyArrs دیگر درخواست نمی‌کند: آن را دوباره با نگه داشتن فایل‌ها حذف کنید، یا حذف را لغو کنید",
-	"server.downloads.removal-cancelled-the-download-stays-in": "حذف لغو شد؛ دانلود در {name} می‌ماند"
+	"server.downloads.removal-cancelled-the-download-stays-in": "حذف لغو شد؛ دانلود در {name} می‌ماند",
+	"server.migrate.album-choices-are-not-here-yet": "{d}؛ {n} انتخاب آلبوم هنوز اینجا نیست، پس رد شد: {names}. وقتی ظاهر شدند، آن‌ها را در صفحهٔ هنرمند تنظیم کن"
 }

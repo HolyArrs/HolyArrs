@@ -488,7 +488,7 @@
 	"server.metadata.trailer-segment-too-large": "segmen treler terlalu besar",
 	"server.metadata.trailers-are-turned-off": "treler dimatikan",
 	"server.metadata.trailers-do-not-play-for-kid": "treler tidak dimainkan untuk akaun Kanak-kanak",
-	"server.metadata.trakt-refused-the-key-check-the": "Trakt menolak kunci; semak client id dan token VIP dalam Tetapan",
+	"server.metadata.trakt-refused-the-key-check-the": "Trakt menolak kunci; tab Trakt perlukan akaun Trakt VIP yang log masuk di bawah Tetapan > Senarai luar",
 	"server.metadata.true-crime": "Jenayah benar",
 	"server.metadata.unknown-source": "sumber tidak diketahui",
 	"server.metadata.unknown-title": "tajuk tidak diketahui",
@@ -800,6 +800,7 @@
 	"server.migrate.announced": "diumumkan",
 	"server.migrate.another-app-sends-this-client-folder": "apl lain menghantar folder klien ini ke tempat lain; kedua-duanya tidak diimport, tambah yang betul sendiri",
 	"server.migrate.another-backup-is-being-read-try": "sandaran lain sedang dibaca; cuba lagi apabila ia selesai",
+	"server.migrate.not-enough-free-space-in-the-temp": "ruang kosong dalam folder sementara tidak mencukupi untuk menyalin pangkalan data",
 	"server.migrate.app-wide-settings-of-the-old": "tetapan seluruh apl bagi apl lama tidak diimport; tetapkan lalai Permintaan di bawah Tetapan > Peraturan permintaan",
 	"server.migrate.applied-only-to-titles-tagged-holyarrs": "hanya digunakan pada tajuk yang bertag {tags}; import tidak membawa tag, jadi menunggunya ({values}) tidak diimport; tetapkan pada salinan Peraturan pilihan jika tajuk itu memerlukannya",
 	"server.migrate.artist-and-album-choices-restored": "pilihan artis dan album dipulihkan",
@@ -2438,7 +2439,7 @@
 	"server.plugins.the-language-pack-failed-its-safety": "pek bahasa gagal semakan keselamatan, jadi ia tidak dipasang",
 	"server.plugins.this-language-is-not-installed": "bahasa ini tidak dipasang",
 	"server.setup.send-on-true-or-on-false": "hantar {\"on\": true} atau {\"on\": false}",
-	"server.metadata.add-your-trakt-app-s-client": "Tambah client secret apl Trakt anda dalam Tetapan dahulu; Trakt memerlukannya supaya anda kekal log masuk.",
+	"server.metadata.add-your-trakt-app-s-client": "Trakt mahu client secret apl ini; simpan di bawah Tetapan > Senarai luar dan log masuk semula",
 	"server.accounts.changed-their-account-during-setup": "{name} menukar akaunnya semasa persediaan",
 	"server.accounts.linked-the-account": "{name} memautkan akaun {kind} {name2}",
 	"server.accounts.an-outside-address-needs-https-like": "alamat luar {word} perlukan https, contohnya https://{word2}.example.com",
@@ -2501,5 +2502,6 @@
 	"server.library.emptied-from-in-the-holding-folder-2": "{k} dikosongkan daripada {day} dalam folder penahan {folder}",
 	"server.requests.the-owner-has-not-turned-on-2": "pemilik belum menghidupkan penambahan ke senarai tontonan Plex dalam Peraturan permintaan",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} enggan membuang muat turun: {why}. HolyArrs berhenti meminta: buang semula dengan mengekalkan failnya, atau batalkan pembuangan",
-	"server.downloads.removal-cancelled-the-download-stays-in": "Pembuangan dibatalkan; muat turun kekal dalam {name}"
+	"server.downloads.removal-cancelled-the-download-stays-in": "Pembuangan dibatalkan; muat turun kekal dalam {name}",
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} pilihan album belum ada di sini, jadi dilangkau: {names}. Apabila ia muncul, tetapkannya di halaman artis"
 }

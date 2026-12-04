@@ -38,17 +38,6 @@ type serviceSlow struct{}
 func (serviceSlow) Error() string   { return Slow }
 func (serviceSlow) Is(t error) bool { return t == ErrServiceUnavailable }
 
-// ErrServiceStale means the server kept answering with a stored copy that
-// is marked stale or is past its expiry: it is up but behind. errors.Is(err,
-// ErrServiceInvalid) holds for it too, so the answer is still refused, but
-// callers with a direct source ask that instead (serviceFallback).
-var ErrServiceStale error = serviceStale{}
-
-type serviceStale struct{}
-
-func (serviceStale) Error() string   { return ErrServiceInvalid.Error() }
-func (serviceStale) Is(t error) bool { return t == ErrServiceInvalid }
-
 // PendingError is ErrServicePending with what the server said about the wait:
 // state ("fetching" or "queued"), the place in line and the words to show.
 // errors.Is(err, ErrServicePending) holds for it.
@@ -144,7 +133,7 @@ func serviceContext(ctx context.Context) (context.Context, context.CancelFunc) {
 }
 
 func serviceFallback(ctx context.Context, err error) bool {
-	return ctx.Err() == nil && (errors.Is(err, ErrServiceUnavailable) || errors.Is(err, ErrServiceBusy) || errors.Is(err, ErrServicePending) || errors.Is(err, ErrServiceIncomplete) || errors.Is(err, ErrServiceStale) || errors.Is(err, outbound.ErrSuppressed) || errors.Is(err, ErrSourceOff))
+	return ctx.Err() == nil && (errors.Is(err, ErrServiceUnavailable) || errors.Is(err, ErrServiceBusy) || errors.Is(err, ErrServicePending) || errors.Is(err, ErrServiceIncomplete) || errors.Is(err, outbound.ErrSuppressed) || errors.Is(err, ErrSourceOff))
 }
 
 type serviceEnvelope struct {
@@ -355,7 +344,7 @@ func (s *Service) get(ctx context.Context, path, provider, id string, q url.Valu
 			result = outbound.Success
 		case errors.Is(err, context.Canceled), errors.Is(err, context.DeadlineExceeded):
 			result = outbound.Canceled
-		case errors.Is(err, ErrServiceBusy), errors.Is(err, ErrSourceOff), errors.Is(err, ErrServiceSlow), errors.Is(err, ErrServiceStale):
+		case errors.Is(err, ErrServiceBusy), errors.Is(err, ErrSourceOff), errors.Is(err, ErrServiceSlow):
 			// "Slow down" (from the server or our own pacing), or a slow answer, says nothing about the server being down.
 			result = outbound.Canceled
 		case errors.Is(err, ErrServiceUnavailable):
@@ -417,21 +406,9 @@ func (s *Service) get(ctx context.Context, path, provider, id string, q url.Valu
 			if out.SchemaVersion != 1 || out.Source != provider || out.SourceID != id || out.Completeness != "complete" || out.Stale == nil || out.FetchedAt == nil || out.FetchedAt.IsZero() || out.ExpiresAt == nil || out.FetchedAt.After(now.Add(time.Minute)) || !out.FetchedAt.Before(*out.ExpiresAt) || len(out.Data) == 0 || out.Data[0] != '{' || path != "/v1/search" && out.NextCursor != "" {
 				return out, ErrServiceInvalid
 			}
-			// A well-formed copy the server marks stale, or that has expired:
-			// the server refreshes it once asked, so it is asked again after
-			// a short wait, like a 202. Still stale after that: refused, but
-			// the server is only behind (ErrServiceStale).
-			if *out.Stale || !now.Before(*out.ExpiresAt) {
-				if pending >= pendingTries {
-					return out, ErrServiceStale
-				}
-				pending++
-				attempt--
-				if !pendingSleep(ctx, resp.Header.Get("Retry-After")) {
-					return out, ctx.Err()
-				}
-				continue
-			}
+			// A stale or expired copy is still a whole answer: the server serves
+			// its stored copy and refreshes it in the background (stale while
+			// revalidate), so it is used, like a kept answer.
 			return out, nil
 		case http.StatusAccepted:
 			if pending >= pendingTries {

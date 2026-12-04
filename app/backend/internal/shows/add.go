@@ -9,11 +9,12 @@ import (
 	"strings"
 	"time"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
+
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
-	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
-	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 )
 
@@ -153,9 +154,6 @@ func (s *Service) AddShow(ctx context.Context, id string, opt ShowAddOptions, by
 		opt.NewSeasons = "none"
 	} else if opt.NewSeasons == "" {
 		opt.NewSeasons = defs.NewSeasons
-	}
-	if opt.Seasons == library.SeasonsPilot {
-		opt.NewSeasons = "none"
 	}
 	if opt.EpisodeOrder == "" {
 		opt.EpisodeOrder = defs.EpisodeOrder

@@ -483,7 +483,7 @@
 	"server.metadata.trailer-segment-too-large": "trailer segment too large",
 	"server.metadata.trailers-are-turned-off": "trailers are turned off",
 	"server.metadata.trailers-do-not-play-for-kid": "trailers do not play for Kid accounts",
-	"server.metadata.trakt-refused-the-key-check-the": "Trakt refused the key; check the client id and VIP token in Settings",
+	"server.metadata.trakt-refused-the-key-check-the": "Trakt refused the key; the Trakt tab needs a Trakt VIP account signed in under Settings > Outside lists",
 	"server.metadata.true-crime": "True crime",
 	"server.metadata.unknown-source": "unknown source",
 	"server.metadata.unknown-title": "unknown title",
@@ -799,6 +799,7 @@
 	"server.migrate.announced": "announced",
 	"server.migrate.another-app-sends-this-client-folder": "another app sends this client folder somewhere else; neither is imported, add the right one yourself",
 	"server.migrate.another-backup-is-being-read-try": "another backup is being read; try again when it is done",
+	"server.migrate.not-enough-free-space-in-the-temp": "not enough free space in the temp folder to copy the database",
 	"server.migrate.app-wide-settings-of-the-old": "app-wide settings of the old app are not imported; set the Request defaults under Settings > Request rules",
 	"server.migrate.applied-only-to-titles-tagged-holyarrs": "applied only to titles tagged {tags}; the import does not bring tags over, so its waits ({values}) were not imported; set them on a copy of the Pick rules if those titles need them",
 	"server.migrate.artist-and-album-choices-restored": "artist and album choices restored",
@@ -2427,7 +2428,7 @@
 	"server.plugins.the-language-pack-failed-its-safety": "the language pack failed its safety check, so it wasn't installed",
 	"server.plugins.this-language-is-not-installed": "this language is not installed",
 	"server.setup.send-on-true-or-on-false": "send {\"on\": true} or {\"on\": false}",
-	"server.metadata.add-your-trakt-app-s-client": "Add your Trakt app's client secret in Settings first; Trakt needs it to keep you signed in.",
+	"server.metadata.add-your-trakt-app-s-client": "Trakt wants this app's client secret; save it under Settings > Outside lists and sign in again",
 	"server.accounts.changed-their-account-during-setup": "{name} changed their account during setup",
 	"server.accounts.linked-the-account": "{name} linked the {kind} account {name2}",
 	"server.accounts.an-outside-address-needs-https-like": "an outside {word} address needs https, like https://{word2}.example.com",
@@ -2502,5 +2503,6 @@
 	"server.health.only-the-owner-may-change-the-2": "only the owner may change the log level",
 	"server.library.emptied-from-in-the-holding-folder-2": "Emptied {k} from {day} in the holding folder of {folder}",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} refused to remove the download: {why}. HolyArrs stops asking: remove it again keeping its files, or cancel the removal",
-	"server.downloads.removal-cancelled-the-download-stays-in": "Removal cancelled; the download stays in {name}"
+	"server.downloads.removal-cancelled-the-download-stays-in": "Removal cancelled; the download stays in {name}",
+	"server.migrate.album-choices-are-not-here-yet": "{d}; skipped {n} album choices that are not here yet: {names}. Once they appear, set them on the artist page"
 }

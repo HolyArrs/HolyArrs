@@ -34,6 +34,7 @@ type ShowTarget struct {
 	Order       string
 	Episodes    []Episode
 	ReleaseName string
+	Protocol    string // the Downloader's protocol, stored on the File
 	Naming      *mediafiles.NamingSettings
 	// ByOrder names files by the show's chosen episode order.
 	ByOrder bool

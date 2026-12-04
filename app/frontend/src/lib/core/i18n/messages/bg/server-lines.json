@@ -488,7 +488,7 @@
 	"server.metadata.trailer-segment-too-large": "сегментът на трейлъра е твърде голям",
 	"server.metadata.trailers-are-turned-off": "трейлърите са изключени",
 	"server.metadata.trailers-do-not-play-for-kid": "трейлърите не се пускат за акаунти за деца",
-	"server.metadata.trakt-refused-the-key-check-the": "Trakt отказа ключа; проверете client id и VIP токена в „Настройки“",
+	"server.metadata.trakt-refused-the-key-check-the": "Trakt отказа ключа; разделът Trakt изисква влязъл Trakt VIP акаунт в Настройки > Външни списъци",
 	"server.metadata.true-crime": "Истинска престъпност",
 	"server.metadata.unknown-source": "непознат източник",
 	"server.metadata.unknown-title": "непознато заглавие",
@@ -800,6 +800,7 @@
 	"server.migrate.announced": "обявен",
 	"server.migrate.another-app-sends-this-client-folder": "друго приложение праща тази папка на клиента другаде; нито една не е импортирана, добавете правилната сами",
 	"server.migrate.another-backup-is-being-read-try": "друго резервно копие се чете; опитайте пак, когато приключи",
+	"server.migrate.not-enough-free-space-in-the-temp": "няма достатъчно свободно място във временната папка за копиране на базата данни",
 	"server.migrate.app-wide-settings-of-the-old": "настройките на цялото старо приложение не се импортират; задайте стойностите по подразбиране за заявки в Настройки > Правила за заявки",
 	"server.migrate.applied-only-to-titles-tagged-holyarrs": "прилага се само за заглавия с тагове {tags}; импортът не пренася таговете, затова чаканията му ({values}) не бяха импортирани; задайте ги в копие на правилата за избор, ако тези заглавия ги изискват",
 	"server.migrate.artist-and-album-choices-restored": "изборите за изпълнител и албум са възстановени",
@@ -2438,7 +2439,7 @@
 	"server.plugins.the-language-pack-failed-its-safety": "езиковият пакет не мина проверката за сигурност и не беше инсталиран",
 	"server.plugins.this-language-is-not-installed": "този език не е инсталиран",
 	"server.setup.send-on-true-or-on-false": "изпратете {\"on\": true} или {\"on\": false}",
-	"server.metadata.add-your-trakt-app-s-client": "Първо добавете client secret на приложението си в Trakt в Настройки; Trakt има нужда от него, за да ви държи влезли.",
+	"server.metadata.add-your-trakt-app-s-client": "Trakt иска client secret на това приложение; запазете го в Настройки > Външни списъци и влезте отново",
 	"server.accounts.changed-their-account-during-setup": "{name} промени акаунта си по време на настройката",
 	"server.accounts.linked-the-account": "{name} свърза акаунта {kind} {name2}",
 	"server.accounts.an-outside-address-needs-https-like": "външен адрес на {word} изисква https, например https://{word2}.example.com",
@@ -2501,5 +2502,6 @@
 	"server.library.emptied-from-in-the-holding-folder-2": "Изпразнени {k} от {day} в папката за задържане на {folder}",
 	"server.requests.the-owner-has-not-turned-on-2": "собственикът не е включил добавянето в списъците за гледане в Plex в „Правила за заявки“",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} отказа да премахне изтеглянето: {why}. HolyArrs спира да пита: премахнете го пак, като запазите файловете, или отменете премахването",
-	"server.downloads.removal-cancelled-the-download-stays-in": "Премахването е отменено; изтеглянето остава в {name}"
+	"server.downloads.removal-cancelled-the-download-stays-in": "Премахването е отменено; изтеглянето остава в {name}",
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} избора за албуми още ги няма тук, затова са пропуснати: {names}. Когато се появят, задай ги от страницата на изпълнителя"
 }

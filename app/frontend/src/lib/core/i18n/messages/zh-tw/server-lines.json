@@ -488,7 +488,7 @@
 	"server.metadata.trailer-segment-too-large": "預告片分段太大",
 	"server.metadata.trailers-are-turned-off": "預告片已關閉",
 	"server.metadata.trailers-do-not-play-for-kid": "兒童帳號不播放預告片",
-	"server.metadata.trakt-refused-the-key-check-the": "Trakt 拒絕了該金鑰；請在設定中檢查 Client ID 和 VIP 權杖",
+	"server.metadata.trakt-refused-the-key-check-the": "Trakt 拒絕了該金鑰；Trakt 分頁需要在 設定 > 外部清單 中登入 Trakt VIP 帳號",
 	"server.metadata.true-crime": "真實犯罪",
 	"server.metadata.unknown-source": "未知來源",
 	"server.metadata.unknown-title": "未知項目",
@@ -800,6 +800,7 @@
 	"server.migrate.announced": "已公布",
 	"server.migrate.another-app-sends-this-client-folder": "另一個應用程式把這個下載用戶端的資料夾送到了別處；兩者都不會匯入，請自己新增正確的那個",
 	"server.migrate.another-backup-is-being-read-try": "另一個備份正在讀取；請等它完成後再試",
+	"server.migrate.not-enough-free-space-in-the-temp": "暫存資料夾的可用空間不足，無法複製資料庫",
 	"server.migrate.app-wide-settings-of-the-old": "舊應用程式的全域設定不會匯入；請在 設定 > 請求規則 中設定請求預設值",
 	"server.migrate.applied-only-to-titles-tagged-holyarrs": "只適用於帶有 {tags} 標籤的項目；匯入不會帶過來標籤，所以它的等待時間（{values}）沒有匯入；如果這些項目需要，請在挑選規則的副本上設定",
 	"server.migrate.artist-and-album-choices-restored": "藝人和專輯的選擇已還原",
@@ -2438,7 +2439,7 @@
 	"server.plugins.the-language-pack-failed-its-safety": "語言套件未通過安全檢查，因此未安裝",
 	"server.plugins.this-language-is-not-installed": "此語言未安裝",
 	"server.setup.send-on-true-or-on-false": "請傳送 {\"on\": true} 或 {\"on\": false}",
-	"server.metadata.add-your-trakt-app-s-client": "請先在設定中新增你的 Trakt 應用程式的 client secret；Trakt 需要它來保持你的登入狀態。",
+	"server.metadata.add-your-trakt-app-s-client": "Trakt 需要此應用程式的 client secret；請在 設定 > 外部清單 中儲存後重新登入",
 	"server.accounts.changed-their-account-during-setup": "{name} 在設定期間變更了自己的帳號",
 	"server.accounts.linked-the-account": "{name} 連結了 {kind} 帳號 {name2}",
 	"server.accounts.an-outside-address-needs-https-like": "外部 {word} 位址需要 https，例如 https://{word2}.example.com",
@@ -2501,5 +2502,6 @@
 	"server.library.emptied-from-in-the-holding-folder-2": "已從 {folder} 的暫存資料夾中的 {day} 清空 {k}",
 	"server.requests.the-owner-has-not-turned-on-2": "擁有者沒有在請求規則中開啟加入 Plex 想看清單",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} 拒絕移除該下載：{why}。HolyArrs 不再請求：請保留檔案後再次移除，或取消移除",
-	"server.downloads.removal-cancelled-the-download-stays-in": "已取消移除；下載保留在 {name} 中"
+	"server.downloads.removal-cancelled-the-download-stays-in": "已取消移除；下載保留在 {name} 中",
+	"server.migrate.album-choices-are-not-here-yet": "{d}；有 {n} 個專輯選擇暫時不在這裡，已略過：{names}。出現後，請在藝人頁面設定"
 }

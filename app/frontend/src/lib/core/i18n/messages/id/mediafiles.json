@@ -513,6 +513,7 @@
 	"mediafiles.rename.skippedWhy": "Dilewati: {why}",
 	"mediafiles.rename.alreadyRight": "{n} sudah benar.",
 	"mediafiles.rename.alreadyNamed": "{n} sudah bernama benar.",
+	"mediafiles.rename.nameLanguage": "Nama dalam bahasa Inggris. Pilih nama {lang} di pengaturan penamaan",
 	"mediafiles.rename.buttonOne": "Ganti nama 1 file",
 	"mediafiles.rename.buttonMany": "Ganti nama {n} file",
 	"mediafiles.rename.everyMatches": "Semua nama sudah cocok.",

@@ -551,46 +551,31 @@ func TestServiceArtistLongListWithDirectOffKeepsServerList(t *testing.T) {
 	}
 }
 
-// A search the server answers with a stale or expired stored copy is asked
-// of MusicBrainz directly; without a direct source it stays refused.
-func TestServiceMusicSearchStaleFallsBackToDirect(t *testing.T) {
-	for _, change := range []string{"stale", "expired"} {
+// A search the server answers with its stored copy, marked stale or past its
+// expiry, uses that copy at once (the server refreshes it in the background):
+// one call, no wait, the direct source not asked.
+func TestServiceMusicSearchStaleCopyUsed(t *testing.T) {
+	for _, change := range []string{"stale", "expired", "both"} {
+		var calls atomic.Int32
 		s := testService(t, func(w http.ResponseWriter, r *http.Request) {
-			w.Header().Set("Retry-After", "1")
+			calls.Add(1)
 			expires := time.Now().Add(time.Hour)
-			if change == "expired" {
-				expires = time.Now().Add(-time.Hour)
+			if change != "stale" {
+				expires = time.Now().Add(-7 * 24 * time.Hour)
 			}
 			_ = json.NewEncoder(w).Encode(map[string]any{"schema_version": 1, "source": "musicbrainz", "source_id": "",
-				"fetched_at": time.Now().Add(-48 * time.Hour), "expires_at": expires, "stale": change == "stale", "completeness": "complete",
-				"data": map[string]any{"items": []any{}, "pagination": map[string]any{"page": 1, "limit": serviceMusicSearchLimit, "offset": 0, "total_results": 0}}})
+				"fetched_at": time.Now().Add(-30 * 24 * time.Hour), "expires_at": expires, "stale": change != "expired", "completeness": "complete",
+				"data": map[string]any{"items": []any{musicItem(serviceArtistID, "artist", "Stored Artist", map[string]any{"id": serviceArtistID, "name": "Stored Artist", "score": 100})},
+					"pagination": map[string]any{"page": 1, "limit": serviceMusicSearchLimit, "offset": 0, "total_results": 1}}})
 		})
 		direct := &serviceDirectMusic{search: []Artist{{MBID: serviceArtistID, Name: "Direct Artist"}}}
-		got, err := s.Artists(direct).SearchArtists(context.Background(), "Direct Artist")
-		if err != nil || len(got) != 1 || got[0].Name != "Direct Artist" || direct.searchHits.Load() != 1 {
-			t.Fatalf("%s: %#v, %v, direct hits %d", change, got, err, direct.searchHits.Load())
+		start := time.Now()
+		got, err := s.Artists(direct).SearchArtists(context.Background(), "Stored Artist")
+		if err != nil || len(got) != 1 || got[0].Name != "Stored Artist" || calls.Load() != 1 || direct.searchHits.Load() != 0 || time.Since(start) > time.Second {
+			t.Fatalf("%s: %#v, %v, server calls %d, direct hits %d, took %v", change, got, err, calls.Load(), direct.searchHits.Load(), time.Since(start))
 		}
-		if _, err := s.Artists(nil).SearchArtists(context.Background(), "Direct Artist"); !errors.Is(err, ErrServiceStale) || !errors.Is(err, ErrServiceInvalid) {
-			t.Fatalf("%s without direct: %v", change, err)
+		if got, err := s.Artists(nil).SearchArtists(context.Background(), "Stored Artist"); err != nil || len(got) != 1 {
+			t.Fatalf("%s without direct: %#v, %v", change, got, err)
 		}
-	}
-}
-
-// The server refreshes a stale copy once asked: the search asks again and
-// uses the fresh answer, without the direct source.
-func TestServiceMusicSearchStaleAsksAgain(t *testing.T) {
-	var calls atomic.Int32
-	s := testService(t, func(w http.ResponseWriter, r *http.Request) {
-		stale := calls.Add(1) == 1
-		w.Header().Set("Retry-After", "1")
-		_ = json.NewEncoder(w).Encode(map[string]any{"schema_version": 1, "source": "musicbrainz", "source_id": "",
-			"fetched_at": time.Now().Add(-time.Second), "expires_at": time.Now().Add(time.Hour), "stale": stale, "completeness": "complete",
-			"data": map[string]any{"items": []any{musicItem(serviceArtistID, "artist", "Fresh Artist", map[string]any{"id": serviceArtistID, "name": "Fresh Artist", "score": 100})},
-				"pagination": map[string]any{"page": 1, "limit": serviceMusicSearchLimit, "offset": 0, "total_results": 1}}})
-	})
-	direct := &serviceDirectMusic{}
-	got, err := s.Artists(direct).SearchArtists(context.Background(), "Fresh Artist")
-	if err != nil || len(got) != 1 || got[0].Name != "Fresh Artist" || calls.Load() != 2 || direct.searchHits.Load() != 0 {
-		t.Fatalf("got %#v, %v, server calls %d, direct hits %d", got, err, calls.Load(), direct.searchHits.Load())
 	}
 }

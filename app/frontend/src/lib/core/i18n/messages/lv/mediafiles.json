@@ -513,6 +513,7 @@
 	"mediafiles.rename.skippedWhy": "Izlaists: {why}",
 	"mediafiles.rename.alreadyRight": "Jau pareizi: {n}.",
 	"mediafiles.rename.alreadyNamed": "Jau pareizi nosaukti: {n}.",
+	"mediafiles.rename.nameLanguage": "Nosaukumi ir angļu valodā. Izvēlies nosaukumus valodā {lang} nosaukumu iestatījumos",
 	"mediafiles.rename.buttonOne": "Pārdēvēt 1 failu",
 	"mediafiles.rename.buttonMany": "Pārdēvēt failus: {n}",
 	"mediafiles.rename.everyMatches": "Katrs nosaukums atbilst.",
