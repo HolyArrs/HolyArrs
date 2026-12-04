@@ -49,7 +49,14 @@ func (h *Handlers) readUpload(w http.ResponseWriter, r *http.Request) {
 		webserver.Internal(w, "migrate", err)
 		return
 	}
-	most := h.Limits.orDefault().MaxFile
+	lim := h.Limits.orDefault()
+	// The upload may be a database, the biggest file a backup holds; every
+	// file inside it is capped again when it is copied out.
+	most := max(lim.MaxFile, lim.MaxDB)
+	if free := freeSpace(dir); r.ContentLength > 0 && free >= 0 && free < r.ContentLength+freeMargin {
+		webserver.Fail(w, http.StatusInsufficientStorage, ErrNoSpace.Error())
+		return
+	}
 	body := &slowRead{r: http.MaxBytesReader(w, r.Body, most), rc: http.NewResponseController(w)}
 	_, err = io.Copy(f, body)
 	if cerr := f.Close(); err == nil {
