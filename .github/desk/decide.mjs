@@ -34,7 +34,7 @@ export const isUs = (c) => !!c && (c.isBot || c.author === OWNER_LOGIN || isBotL
 
 // Row 17: a short comment that only says thanks. Anything doubtful is not.
 const THANKS = /(\bthanks?\b|\bthank you\b|\bthx\b|\bty\b|\bworks now\b|\bworking\b|\bfixed\b|\bawesome\b|\bperfect\b|🙏|❤️|❤)/iu;
-const PROBLEM = /(\?|\bstill\b|\bsame\b|\bbut\b|\bnot\b|\bno luck\b|\bbroken\b|\bcrash\w*|\berror\w*|\bfail\w*|\bhappen\w*|\bagain\b|\bdidn'?t\b|\bdoesn'?t\b|\bisn'?t\b|\bwon'?t\b|\bcan'?t\b|\bnothing\b|\bwrong\b|\bbugs?\b|\bissues?\b)/iu;
+const PROBLEM = /(\?|\bstill\b|\bsame\b|\bbut\b|\bnot\b|\bno luck\b|\bbroken\b|\bcrash\w*|\berror\w*|\bfail\w*|\bhappen\w*|\bagain\b|\bdidn'?t\b|\bdoesn'?t\b|\bisn'?t\b|\bwon'?t\b|\bcan'?t\b|\bnothing\b|\bwrong\b|\bbugs?\b|\bissues?\b|\bany\b|\bwhen\b|\bhow\b|\beta\b|\balso\b|\bcould\b|\bcan you\b|\bplease\b)/iu;
 const EXTRA = /(https?:\/\/|www\.|`|!\[|<img|\n.*\n)/iu;
 
 export function isThanksOnly(body, hasMedia) {
@@ -57,7 +57,7 @@ function someoneElseWaiting(issue) {
 // Rows 13 and 15: the stage labels an open issue should end with.
 function openStageLabels(issue) {
   let stages = issue.labels.filter((l) => STAGES.has(l));
-  if (issue.stateReason === 'REOPENED' && stages.includes(DONE)) {
+  if (issue.justReopened && stages.includes(DONE)) { // only on the issues.reopened event
     stages = stages.filter((l) => l !== DONE);
     if (!stages.length) stages = [CONFIRMED];
   }
@@ -84,6 +84,8 @@ function openDesk(issue, labels) {
 export function decide(issue, now = new Date()) {
   const out = { desk: undefined, add: [], remove: [] };
   if (issue.isPR || issue.gone) return out; // rows 1, 23
+  // Row 21 first: a Desk value we don't know is never overwritten, whatever else applies.
+  const unknown = issue.currentDesk && !(issue.currentDesk in DESK_OPTIONS);
 
   const have = issue.labels.filter((l) => STAGES.has(l));
   let want;
@@ -91,25 +93,26 @@ export function decide(issue, now = new Date()) {
     const c = issue.lastComment;
     const afterClose = !!c && !!issue.closedAt && c.createdAt > issue.closedAt;
     const fresh = afterClose && now.getTime() - Date.parse(c.createdAt) <= 30 * DAY;
-    if (afterClose && !fresh) { out.desk = null; return out; } // row 12
     want = issue.stateReason === 'COMPLETED' ? [DONE] : []; // rows 9, 10, 24
+    if (afterClose && !fresh) want = have; // row 12: cleared, labels untouched
     // Row 12 also covers labels: issues closed more than 30 days ago keep theirs,
     // so the sweep never relabels old history in bulk.
     if (now.getTime() - Date.parse(issue.closedAt) > 30 * DAY) want = have;
-    out.desk = fresh && someoneElseWaiting(issue) ? 'Reply' : null; // row 11
+    out.desk = fresh && someoneElseWaiting(issue) ? 'Reply' : null; // rows 11, 12
   } else {
     want = openStageLabels(issue);
     const labels = issue.labels.filter((l) => !STAGES.has(l)).concat(want);
     out.desk = openDesk(issue, labels);
     // Row 18: CoderLuii moved the card after the last comment; keep it.
     const last = issue.lastComment?.createdAt;
-    if (issue.lastManualDeskAt && (!last || issue.lastManualDeskAt > last)) out.desk = undefined;
+    // A linked PR opening (force) still moves it.
+    if (!issue.force && issue.lastManualDeskAt && (!last || issue.lastManualDeskAt > last)) out.desk = undefined;
   }
   out.add = want.filter((l) => !have.includes(l));
   out.remove = have.filter((l) => !want.includes(l));
 
   // Row 21: a Desk value we don't know is never overwritten.
-  if (issue.currentDesk && !(issue.currentDesk in DESK_OPTIONS)) {
+  if (unknown) {
     out.desk = undefined;
     out.warn = `unknown Desk value "${issue.currentDesk}"`;
   }

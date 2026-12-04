@@ -90,7 +90,7 @@ test('test_row_12 closed long ago keeps its labels', () =>
   check(closed('COMPLETED', { closedAt: daysAgo(45), labels: ['🔧 Fixing'], lastComment: null }), { desk: null, add: [], remove: [] }));
 
 test('test_row_13 reopened: Done becomes Confirmed', () =>
-  check(base({ stateReason: 'REOPENED', labels: ['✅ Done'] }), { desk: 'Bugs', add: ['👍 Confirmed'], remove: ['✅ Done'] }));
+  check(base({ stateReason: 'REOPENED', justReopened: true, labels: ['✅ Done'] }), { desk: 'Bugs', add: ['👍 Confirmed'], remove: ['✅ Done'] }));
 
 test('test_row_14 comment edited: recomputed from the real last comment', () =>
   check(base({ lastComment: them('edited: actually it still fails') }), { desk: 'Reply', add: [], remove: [] }));
@@ -184,4 +184,22 @@ test('test_works_now_is_thanks', () => {
   assert.equal(isThanksOnly('thanks `x`', false), false);
   assert.equal(isThanksOnly('it didn’t work, thanks', false), false);
   assert.equal(isThanksOnly('ok', false), false);
+});
+
+// Review fixes, round 1
+test('test_row_21_before_row_12 unknown Desk on an old closed reply stays', () => {
+  const got = decide(closed('COMPLETED', { closedAt: daysAgo(40), labels: ['✅ Done'], currentDesk: 'Someday', lastComment: them('Still happens', daysAgo(35)) }), NOW);
+  assert.equal(got.desk, undefined);
+  assert.match(got.warn, /Someday/);
+});
+test('test_row_13_only_on_reopen_event', () =>
+  // stateReason REOPENED without the reopened event (e.g. the sweep): Done stays, row 22.
+  check(base({ stateReason: 'REOPENED', labels: ['✅ Done'] }), { desk: 'Fixing', add: [], remove: [] }));
+test('test_force_ignores_manual_desk', () =>
+  check(base({ labels: ['🔧 Fixing'], currentDesk: 'Planned', lastComment: { author: 'CoderLuii', isBot: false, createdAt: daysAgo(3), body: 'On it.', hasMedia: false }, lastManualDeskAt: daysAgo(2), force: true }),
+    { desk: 'Fixing', add: [], remove: [] }));
+test('test_thanks_with_question_words_is_reply', () => {
+  assert.equal(isThanksOnly('thanks! any eta for the arm image', false), false);
+  for (const w of ['any', 'when', 'how', 'eta', 'also', 'could', 'can you', 'please']) assert.equal(isThanksOnly(`thanks ${w} x`, false), false, w);
+  assert.equal(isThanksOnly('thanks, works now', false), true);
 });

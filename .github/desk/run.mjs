@@ -49,13 +49,20 @@ async function reactedByUs(github, commentId) {
 }
 
 // Row 18: the newest Desk move CoderLuii made by hand (not through an app).
-async function lastManualDeskAt(github, owner, repo, number) {
+export async function lastManualDeskAt(github, owner, repo, number) {
   const url = `GET /repos/{owner}/{repo}/issues/{number}/timeline`;
   let res = await github.request(url, { owner, repo, number, per_page: 100 });
   const last = /<[^>]*[?&]page=(\d+)[^>]*>;\s*rel="last"/.exec(res.headers?.link ?? '');
-  if (last) res = await github.request(url, { owner, repo, number, per_page: 100, page: Number(last[1]) });
+  const events = [];
+  if (last) {
+    const n = Number(last[1]);
+    res = await github.request(url, { owner, repo, number, per_page: 100, page: n });
+    events.push(...res.data);
+    // A short last page may hold only the newest few events: read the one before too.
+    if (res.data.length < 20 && n > 1) events.push(...(await github.request(url, { owner, repo, number, per_page: 100, page: n - 1 })).data);
+  } else events.push(...res.data);
   let at = null;
-  for (const e of res.data) {
+  for (const e of events) {
     if ((e.event === 'issue_field_added' || e.event === 'issue_field_changed') && e.actor?.login === OWNER_LOGIN && !e.performed_via_github_app) {
       if (!at || e.created_at > at) at = e.created_at;
     }
@@ -63,7 +70,7 @@ async function lastManualDeskAt(github, owner, repo, number) {
   return at;
 }
 
-function toIssue(node, comment) {
+function toIssue(node, comment, opts = {}) {
   const desk = node.issueFieldValues.nodes.find((v) => v?.field?.id === DESK_FIELD);
   return {
     isPR: false,
@@ -80,21 +87,23 @@ function toIssue(node, comment) {
     lastComment: comment && { author: comment.author?.login ?? null, isBot: false, createdAt: comment.createdAt, body: comment.body, hasMedia: hasMedia(comment.body) },
     lastManualDeskAt: null,
     lastCommentReactedByUs: false,
+    justReopened: opts.action === 'reopened',
+    force: !!opts.force,
   };
 }
 
 const deskChanges = (issue, d) => d.desk !== undefined && (d.desk ?? null) !== (issue.currentDesk ?? null);
 
 // Decide for one fetched issue node, fetching reactions and the timeline only when they could matter.
-async function decideNode(github, owner, repo, node, now) {
+async function decideNode(github, owner, repo, node, now, opts = {}) {
   const comment = await newestHumanComment(github, node);
-  const issue = toIssue(node, comment);
+  const issue = toIssue(node, comment, opts);
   let d = decide(issue, now);
   if (d.desk === 'Reply' && comment) {
     issue.lastCommentReactedByUs = await reactedByUs(github, comment.id);
     if (issue.lastCommentReactedByUs) d = decide(issue, now);
   }
-  if (issue.state === 'OPEN' && deskChanges(issue, d)) {
+  if (issue.state === 'OPEN' && !issue.force && deskChanges(issue, d)) {
     issue.lastManualDeskAt = await lastManualDeskAt(github, owner, repo, node.number);
     if (issue.lastManualDeskAt) d = decide(issue, now);
   }
@@ -132,7 +141,8 @@ async function apply(github, owner, repo, node, issue, d, dry, log) {
   return true;
 }
 
-export async function syncIssue(github, owner, repo, number, { dry = false, log = console.log, now = new Date() } = {}) {
+// action: the issues event that started this run (row 13); force: a PR opened, so row 18 doesn't hold the card.
+export async function syncIssue(github, owner, repo, number, { dry = false, log = console.log, now = new Date(), action = null, force = false } = {}) {
   let node;
   try {
     node = (await github.graphql(ONE, { owner, repo, number })).repository.issueOrPullRequest;
@@ -144,7 +154,7 @@ export async function syncIssue(github, owner, repo, number, { dry = false, log 
     log(`#${number}: not an issue here any more (pull request, transferred or deleted); left alone`); // rows 1, 23
     return { changed: false, gone: true };
   }
-  const { issue, d } = await decideNode(github, owner, repo, node, now);
+  const { issue, d } = await decideNode(github, owner, repo, node, now, { action, force });
   if (d.warn) log(`#${number}: ${d.warn}`);
   const changed = await apply(github, owner, repo, node, issue, d, dry, log);
   return { changed, desk: d.desk === undefined ? issue.currentDesk : d.desk, warn: d.warn };

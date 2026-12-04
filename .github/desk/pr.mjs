@@ -8,6 +8,22 @@ import { syncIssue } from './run.mjs';
 const NOT_AREA = new Set([...STAGES, '⚠️ Breaking', '⛔ Blocked', '🧩 Upstream', 'dependencies', 'javascript']);
 const AHEAD = new Set([TESTING, BUILDING, DONE]); // P10: never move these back
 const uniq = (a) => [...new Set(a)];
+// Only people with a role on the repo may move linked issues (security: anyone can write "Closes #n").
+const TRUSTED = new Set(['OWNER', 'MEMBER', 'COLLABORATOR']);
+
+// P8: issue numbers a PR body closed with a keyword. Used only on the previous
+// body from the edited event, to find links the edit dropped; the text is matched, never run.
+export function closingRefs(body, owner, repo) {
+  const here = `${owner}/${repo}`.toLowerCase();
+  const re = /\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\b:?\s+(?:https:\/\/github\.com\/([\w.-]+\/[\w.-]+)\/issues\/|([\w.-]+\/[\w.-]+)?#)(\d+)/gi;
+  const out = [];
+  for (const m of String(body ?? '').matchAll(re)) {
+    const where = (m[1] ?? m[2])?.toLowerCase();
+    if (where && where !== here) continue;
+    out.push(Number(m[3]));
+  }
+  return uniq(out);
+}
 
 /**
  * @param pr {action, state, merged, baseRef, headRef, author, authorIsBot, assignees, labels, milestone}
@@ -19,16 +35,17 @@ const uniq = (a) => [...new Set(a)];
 export function decidePR(pr, linked = [], dropped = []) {
   if (pr.headRef?.startsWith('release/') || pr.authorIsBot || isBotLogin(pr.author)) return null;
   const out = { pr: { assign: [], add: [], remove: [], milestone: undefined }, issues: [] };
-  const valid = (list) => list.filter((i) => i.open !== false && !i.isPR); // P9
+  // P9 skips closed issues and PRs; outside authors never move linked issues.
+  const valid = (list) => (TRUSTED.has(pr.authorAssociation) ? list : []).filter((i) => i.open !== false && !i.isPR);
 
   const start = () => { // P1, P2, P6, P8
     if (!pr.assignees.includes(OWNER_LOGIN)) out.pr.assign.push(OWNER_LOGIN);
-    const links = valid(linked);
+    const links = linked.filter((i) => i.open !== false && !i.isPR);
     const want = uniq([TESTING, ...links.flatMap((i) => i.labels.filter((l) => !NOT_AREA.has(l)))]);
     out.pr.add = want.filter((l) => !pr.labels.includes(l));
     const ms = uniq(links.map((i) => i.milestone ?? null));
     if (!pr.milestone && ms.length === 1 && ms[0]) out.pr.milestone = ms[0];
-    for (const i of links) {
+    for (const i of valid(linked)) {
       const stages = i.labels.filter((l) => STAGES.has(l));
       if (stages.some((l) => AHEAD.has(l))) continue; // P10
       const remove = stages.filter((l) => l !== FIXING);
@@ -57,17 +74,10 @@ export function decidePR(pr, linked = [], dropped = []) {
 }
 
 const PR_QUERY = `query($owner:String!,$repo:String!,$number:Int!){ repository(owner:$owner,name:$repo){ pullRequest(number:$number){
-  number state merged baseRefName headRefName author { login __typename }
+  number state merged baseRefName headRefName authorAssociation author { login __typename }
   assignees(first:10){ nodes { login } } labels(first:30){ nodes { name } } milestone { title }
   closingIssuesReferences(first:20){ nodes { number state repository { nameWithOwner } labels(first:30){ nodes { name } } milestone { title number }
     closedByPullRequestsReferences(first:10, includeClosedPrs:false){ nodes { number } } } } } } }`;
-// P8: open Fixing issues this PR mentioned but no longer closes.
-const DROPPED_QUERY = `query($q:String!){ search(query:$q, type:ISSUE, first:50){ nodes { ... on Issue {
-  number state repository { nameWithOwner } labels(first:30){ nodes { name } } milestone { title number }
-  closedByPullRequestsReferences(first:10, includeClosedPrs:false){ nodes { number } }
-  timelineItems(itemTypes:[CROSS_REFERENCED_EVENT, CONNECTED_EVENT], last:50){ nodes {
-    ... on CrossReferencedEvent { source { ... on PullRequest { number } } }
-    ... on ConnectedEvent { subject { ... on PullRequest { number } } } } } } } } }`;
 
 function toLinked(n, prNumber, here) {
   return {
@@ -81,23 +91,26 @@ function toLinked(n, prNumber, here) {
   };
 }
 
-export async function syncPR(github, owner, repo, number, action, { dry = false, log = console.log } = {}) {
+const ISSUE_QUERY = `query($owner:String!,$repo:String!,$number:Int!){ repository(owner:$owner,name:$repo){ issue(number:$number){
+  number state repository { nameWithOwner } labels(first:30){ nodes { name } } milestone { title number }
+  closedByPullRequestsReferences(first:10, includeClosedPrs:false){ nodes { number } } } } }`;
+
+// previousBody: github.event.changes.body.from on an edited event (read from context.payload).
+export async function syncPR(github, owner, repo, number, action, { dry = false, log = console.log, previousBody = null } = {}) {
   const here = `${owner}/${repo}`.toLowerCase();
   const p = (await github.graphql(PR_QUERY, { owner, repo, number })).repository.pullRequest;
   if (!p) { log(`PR #${number}: not found; left alone`); return; }
   const linked = p.closingIssuesReferences.nodes.map((n) => toLinked(n, number, here));
   let dropped = [];
-  if (action === 'edited') {
-    const q = `repo:${owner}/${repo} is:issue is:open label:"${FIXING}"`;
-    const nodes = (await github.graphql(DROPPED_QUERY, { q })).search.nodes;
-    dropped = nodes
-      .filter((n) => !linked.some((l) => l.number === n.number))
-      .filter((n) => n.timelineItems.nodes.some((e) => (e.source?.number ?? e.subject?.number) === number))
-      .map((n) => toLinked(n, number, here));
+  if (action === 'edited' && previousBody != null) {
+    for (const n of closingRefs(previousBody, owner, repo).filter((n) => !linked.some((l) => l.number === n))) {
+      const issue = (await github.graphql(ISSUE_QUERY, { owner, repo, number: n }).catch(() => null))?.repository?.issue;
+      if (issue) dropped.push(toLinked(issue, number, here));
+    }
   }
   const d = decidePR({
     action, state: p.state, merged: p.merged, baseRef: p.baseRefName, headRef: p.headRefName,
-    author: p.author?.login ?? null, authorIsBot: p.author?.__typename === 'Bot',
+    authorAssociation: p.authorAssociation, author: p.author?.login ?? null, authorIsBot: p.author?.__typename === 'Bot',
     assignees: p.assignees.nodes.map((a) => a.login), labels: p.labels.nodes.map((l) => l.name), milestone: p.milestone?.title ?? null,
   }, linked, dropped);
   if (!d) { log(`PR #${number}: nothing to do (${action})`); return d; }
@@ -120,8 +133,9 @@ export async function syncPR(github, owner, repo, number, action, { dry = false,
     const r = (extra) => ({ owner, repo, number: i.number, ...extra });
     if (i.add.length) await github.request('POST /repos/{owner}/{repo}/issues/{number}/labels', r({ labels: i.add }));
     for (const name of i.remove) await github.request('DELETE /repos/{owner}/{repo}/issues/{number}/labels/{name}', r({ name })).catch((e) => { if (e.status !== 404) throw e; });
-    // The bot's own label edits start no run, so recompute the Desk here.
-    await syncIssue(github, owner, repo, i.number, { log });
+    // The bot's own label edits start no run, so recompute the Desk here. Opening a
+    // PR moves the card to Fixing even after a hand move (force); a close recomputes normally.
+    await syncIssue(github, owner, repo, i.number, { log, force: i.desk === 'Fixing' });
   }
   return d;
 }

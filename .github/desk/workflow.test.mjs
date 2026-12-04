@@ -35,7 +35,8 @@ test('test_no_event_values_in_scripts', () => {
 
 test('test_bot_sender_skipped', () => {
   const issue = job('issue');
-  assert.match(issue, /github\.event\.sender\.type == 'Bot'/);
+  assert.match(issue, /github\.event\.sender\.login == 'holyarrs-bot\[bot\]'/);
+  assert.doesNotMatch(yml, /sender\.type == 'Bot'/);
   assert.match(issue, /\["labeled","unlabeled","milestoned","demilestoned"\]/);
   assert.match(issue, /github\.event\.comment\.user\.type == 'Bot'/);
 });
@@ -55,4 +56,9 @@ test('test_token_scoped_and_pinned', () => {
   assert.match(yml, /create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510/);
   for (const m of yml.matchAll(/uses: ([^\s]+)/g)) assert.match(m[1], /@[0-9a-f]{40}$/, `${m[1]} is pinned`);
   assert.doesNotMatch(yml, /permission-contents|permission-administration|permission-organization/);
+});
+
+test('test_event_action_and_old_body_reach_the_scripts', () => {
+  assert.match(job('issue'), /action: context\.payload\.action/);
+  assert.match(job('pr'), /previousBody: context\.payload\.changes\?\.body\?\.from/);
 });

@@ -33,7 +33,7 @@ permissions: {}
 concurrency:
   group: >-
     ${{ (
-      (github.event_name == 'issues' && contains(fromJSON('["labeled","unlabeled","milestoned","demilestoned"]'), github.event.action) && github.event.sender.type == 'Bot') ||
+      (github.event_name == 'issues' && contains(fromJSON('["labeled","unlabeled","milestoned","demilestoned"]'), github.event.action) && github.event.sender.login == 'holyarrs-bot[bot]') ||
       (github.event_name == 'issue_comment' && (github.event.comment.user.type == 'Bot' || github.event.issue.pull_request)) ||
       (github.event_name == 'pull_request_target' && github.event.action == 'synchronize')
     ) && format('desk-skip-{0}', github.run_id)
@@ -45,12 +45,12 @@ jobs:
   issue:
     name: Desk for issues
     runs-on: ubuntu-latest
-    # Pull request comments are not issues. The bot's own label and milestone
-    # edits, and bot comments, start nothing.
+    # Pull request comments are not issues. HolyArrs Bot's own label and milestone
+    # edits (other bots' edits still count), and bot comments, start nothing.
     if: >-
       github.event_name != 'pull_request_target' &&
       !github.event.issue.pull_request &&
-      !(github.event_name == 'issues' && contains(fromJSON('["labeled","unlabeled","milestoned","demilestoned"]'), github.event.action) && github.event.sender.type == 'Bot') &&
+      !(github.event_name == 'issues' && contains(fromJSON('["labeled","unlabeled","milestoned","demilestoned"]'), github.event.action) && github.event.sender.login == 'holyarrs-bot[bot]') &&
       !(github.event_name == 'issue_comment' && github.event.comment.user.type == 'Bot')
     permissions:
       contents: read
@@ -91,7 +91,7 @@ jobs:
             const input = String(context.payload.inputs?.issue ?? '').trim();
             const number = context.payload.issue?.number ?? (/^\d+$/.test(input) ? Number(input) : null);
             if (number) {
-              const r = await syncIssue(github, owner, repo, number, { log });
+              const r = await syncIssue(github, owner, repo, number, { log, action: context.payload.action });
               if (!r.changed && !r.gone) log(`#${number}: already right`);
               if (r.warn) core.warning(`#${number}: ${r.warn}`);
             } else {
@@ -146,5 +146,5 @@ jobs:
             const { owner, repo } = context.repo;
             const lines = [];
             const log = (s) => { core.info(s); lines.push(s); };
-            await syncPR(github, owner, repo, context.payload.pull_request.number, context.payload.action, { log });
+            await syncPR(github, owner, repo, context.payload.pull_request.number, context.payload.action, { log, previousBody: context.payload.changes?.body?.from ?? null });
             await core.summary.addHeading('Desk', 3).addCodeBlock(lines.join('\n') || 'nothing to do').write();

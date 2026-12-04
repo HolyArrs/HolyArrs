@@ -115,3 +115,28 @@ test('sweep stops red when the rate limit runs low', async () => {
   const gh = { async graphql() { return { rateLimit: { remaining: 100 }, repository: { issues: { pageInfo: { hasNextPage: false }, nodes: [] } } }; } };
   await assert.rejects(syncAll(gh, 'HolyArrs', 'HolyArrs', { log: quiet, now: NOW }), /Rate limit low/);
 });
+
+test('manual-move check reads the page before a short last page', async () => {
+  const { lastManualDeskAt } = await import('./run.mjs');
+  const pages = [];
+  const gh = {
+    async request(route, p) {
+      pages.push(p.page ?? 1);
+      if (!p.page) return { data: [], headers: { link: '<https://api.github.com/x?page=3>; rel="last"' } };
+      if (p.page === 3) return { data: [{ event: 'commented', created_at: '2026-12-03T00:00:00Z' }], headers: {} };
+      return { data: [{ event: 'issue_field_changed', actor: { login: 'CoderLuii' }, performed_via_github_app: null, created_at: '2026-12-02T00:00:00Z' }], headers: {} };
+    },
+  };
+  assert.equal(await lastManualDeskAt(gh, 'HolyArrs', 'HolyArrs', 7), '2026-12-02T00:00:00Z');
+  assert.deepEqual(pages, [1, 3, 2]);
+});
+
+test('reopened event swaps Done for Confirmed, the sweep does not', async () => {
+  const n = node({ state: 'OPEN', stateReason: 'REOPENED', closedAt: null, labels: { nodes: [{ name: '✅ Done' }] }, issueFieldValues: { nodes: [] } });
+  const a = fake(n);
+  await syncIssue(a, 'HolyArrs', 'HolyArrs', 7, { log: quiet, now: NOW, action: 'reopened' });
+  assert.ok(a.calls.some((c) => c[0] === 'POST' && c[1].includes('👍 Confirmed')));
+  const b = fake(n);
+  await syncIssue(b, 'HolyArrs', 'HolyArrs', 7, { log: quiet, now: NOW, action: 'labeled' });
+  assert.ok(!b.calls.some((c) => c[0] === 'POST'));
+});
