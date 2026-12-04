@@ -477,19 +477,37 @@ func first(m map[string]any, keys ...string) any {
 	return nil
 }
 
-// albumsByArtist reads Lidarr's albums one artist at a time.
+// albumsByArtist reads Lidarr's albums one artist at a time. Each album
+// lists every release, so one big discography can itself pass MaxAnswer:
+// an artist's list is read entry by entry, keeping only what the import uses.
 func (r arrReader) albumsByArtist(ctx context.Context, c *apiClient, artists []map[string]any) (any, error) {
 	all := []any{}
 	for _, a := range artists {
-		var got []any
 		q := url.Values{"artistId": {strconv.FormatInt(num(a["id"]), 10)}}
-		if err := c.getJSON(ctx, r.apiBase()+"/album", q, &got); err != nil {
+		got, err := c.getList(ctx, r.apiBase()+"/album", q, keepAlbum)
+		if err != nil {
 			return nil, err
 		}
-		all = append(all, got...)
+		for _, m := range got {
+			all = append(all, m)
+		}
 		if len(all) > c.lim.MaxRows {
 			return nil, ErrTooBig
 		}
 	}
 	return all, nil
+}
+
+// keepAlbum is the slim row of a Lidarr album (arr_build.go): its releases
+// cut to the monitored ones' ids.
+func keepAlbum(m map[string]any) map[string]any {
+	k := pick(m, []string{"id", "artistid", "artistmetadataid", "foreignalbumid", "monitored"})
+	var rels []any
+	for _, raw := range list(m["releases"]) {
+		if rel := lower(obj(raw)); boolean(rel["monitored"]) {
+			rels = append(rels, pick(rel, []string{"monitored", "foreignreleaseid"}))
+		}
+	}
+	k["releases"] = rels
+	return k
 }
