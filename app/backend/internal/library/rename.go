@@ -189,14 +189,20 @@ func planSubtitles(root, from, to string, taken map[string]bool) []SubtitleMove 
 // "after_move") as if the process died there.
 var renameCrash func(stage string) error
 
-// addMediaLabels fills an audio codec or HDR kind the release name left out
-// from what the media inspection read: a hash-named file says nothing in its
-// name, and the inspection still knows. A label the release name gave stays,
-// as it is the finer of the two (DTS-HD MA against the inspection's DTS).
+// addMediaLabels fills an audio codec, channel count or HDR kind the release
+// name left out from what the media inspection read: a hash-named file says
+// nothing in its name, and a mono release rarely writes 1.0, while the
+// inspection still knows. A label the release name gave stays, as it is the
+// finer of the two (DTS-HD MA against the inspection's DTS).
 func addMediaLabels(f mediafiles.File, fa *mediafiles.NameFacts) {
 	if fa.Audio == "" {
 		if ac, ok := f.MediaInfo["audio_codec"].(string); ok && ac != "" {
 			fa.Audio = mediafiles.AudioLabel(ac)
+		}
+	}
+	if fa.Channels == "" {
+		if ch, ok := f.MediaInfo["audio_channels"].(string); ok {
+			fa.Channels = ch
 		}
 	}
 	if fa.HDR == "" {
@@ -214,8 +220,8 @@ func addMediaLabels(f mediafiles.File, fa *mediafiles.NameFacts) {
 
 // fileFacts are the naming facts for a File already in the Library: the
 // same ones its import used (the release name and its quality step), except
-// an audio codec or HDR kind the release name left out, which the
-// inspection fills (see addMediaLabels).
+// an audio codec, channel count or HDR kind the release name left out, which
+// the inspection fills (see addMediaLabels).
 func fileFacts(t mediafiles.Title, f mediafiles.File) mediafiles.NameFacts {
 	release := ""
 	if f.ReleaseName != nil {
