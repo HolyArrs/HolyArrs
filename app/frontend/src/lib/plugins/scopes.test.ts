@@ -12,6 +12,8 @@ describe('plugin permissions on the install screen', () => {
 		[{ id: 'requests', change: true, scopes: ['requests.change'] }, 'Can make requests for people on this server'],
 		[{ id: 'network', change: true, scopes: ['network.forward'] }, 'Can make HolyArrs reachable from outside your home network'],
 		[{ id: 'pages', change: true, scopes: ['pages.add', 'pages.home-widget'] }, 'Can add pages and tools'],
+		[{ id: 'sources', change: true, scopes: ['sources.metadata'] }, 'Can work as a source for ratings, releases, subtitles and downloads'],
+		[{ id: 'system', change: false, scopes: ['system.logs.read'] }, 'Can see health, jobs, logs and languages'],
 	])('says group %o in plain words', (g, want) => {
 		expect(groupLine(g)).toBe(want);
 	});

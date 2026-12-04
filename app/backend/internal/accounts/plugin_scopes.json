@@ -52,11 +52,21 @@
    ]
   },
   {
+   "id": "sources",
+   "areas": [
+    "sources"
+   ]
+  },
+  {
+   "id": "system",
+   "areas": [
+    "system"
+   ]
+  },
+  {
    "id": "network",
    "areas": [
-    "network",
-    "sources",
-    "system"
+    "network"
    ]
   }
  ],
