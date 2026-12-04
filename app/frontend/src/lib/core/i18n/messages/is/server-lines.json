@@ -800,6 +800,7 @@
 	"server.migrate.announced": "tilkynnt",
 	"server.migrate.another-app-sends-this-client-folder": "annað forrit sendir þessa forritsmöppu annað; hvorug er flutt inn, bættu réttri við sjálf(ur)",
 	"server.migrate.another-backup-is-being-read-try": "annað afrit er verið að lesa; reyndu aftur þegar því er lokið",
+	"server.migrate.not-enough-free-space-in-the-temp": "ekki nóg laust pláss í tímabundnu möppunni til að afrita gagnagrunninn",
 	"server.migrate.app-wide-settings-of-the-old": "stillingar gamla forritsins sem ná yfir allt forritið eru ekki fluttar inn; stilltu sjálfgildi beiðna undir Stillingar > Beiðnareglur",
 	"server.migrate.applied-only-to-titles-tagged-holyarrs": "gilti aðeins um titla með merkið {tags}; innflutningurinn flytur ekki merki, svo biðir þess ({values}) voru ekki fluttar inn; stilltu þær á afriti af valreglunum ef þeir titlar þurfa þær",
 	"server.migrate.artist-and-album-choices-restored": "val listamanna og platna endurheimt",

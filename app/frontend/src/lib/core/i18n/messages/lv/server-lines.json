@@ -800,6 +800,7 @@
 	"server.migrate.announced": "paziņots",
 	"server.migrate.another-app-sends-this-client-folder": "cita lietotne sūta šī klienta mapi citur; neviena netiek importēta, pievieno pareizo pats",
 	"server.migrate.another-backup-is-being-read-try": "tiek lasīts cits dublējums; mēģini vēlreiz, kad tas beigsies",
+	"server.migrate.not-enough-free-space-in-the-temp": "pagaidu mapē nav pietiekami daudz brīvas vietas datu bāzes kopēšanai",
 	"server.migrate.app-wide-settings-of-the-old": "vecās lietotnes visas lietotnes iestatījumi netiek importēti; iestati Pieprasījumu noklusējumus sadaļā Iestatījumi > Pieprasījumu noteikumi",
 	"server.migrate.applied-only-to-titles-tagged-holyarrs": "attiecināts tikai uz nosaukumiem ar birkām {tags}; imports birkas nepārnes, tāpēc tā gaidīšanas ({values}) netika importētas; iestati tās Izvēles noteikumu kopijai, ja šiem nosaukumiem tās vajag",
 	"server.migrate.artist-and-album-choices-restored": "izpildītāju un albumu izvēles atjaunotas",

@@ -472,6 +472,8 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	// mode refuses moves at the API.
 	mover := &migrate.Mover{Store: s, Library: lib, Queue: q, Secrets: vault, PartOn: func(p string) bool { return !c.SafeMode && pc.On(parts.Part(p)) }}
 	mover.Register(q)
+	// Backup copies a stop cut off (up to a whole database each) are removed.
+	go migrate.SweepTemp(os.TempDir(), time.Now())
 	// A move or undo whose Job a crash left behind is failed, so it never
 	// blocks the next one; one whose Job is still there resumes.
 	if err := mover.Recover(ctx); err != nil {

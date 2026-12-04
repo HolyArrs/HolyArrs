@@ -800,6 +800,7 @@
 	"server.migrate.announced": "anunciado",
 	"server.migrate.another-app-sends-this-client-folder": "outra app envia esta pasta do cliente para outro lugar; nenhuma das duas é importada, adicione a certa mesmo",
 	"server.migrate.another-backup-is-being-read-try": "outro backup está a ser lido; tente novamente quando terminar",
+	"server.migrate.not-enough-free-space-in-the-temp": "não há espaço livre suficiente na pasta temporária para copiar a base de dados",
 	"server.migrate.app-wide-settings-of-the-old": "as definições gerais da app antiga não são importadas; defina os padrões de pedidos em Definições > Regras de pedidos",
 	"server.migrate.applied-only-to-titles-tagged-holyarrs": "valia só para títulos com as tags {tags}; a importação não traz as tags, então as esperas dele ({values}) não foram importadas; defina-as em uma cópia das Regras de escolha se esses títulos precisarem",
 	"server.migrate.artist-and-album-choices-restored": "escolhas de artista e álbum restauradas",

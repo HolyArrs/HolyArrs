@@ -804,6 +804,7 @@
 	"server.migrate.announced": "анонсовано",
 	"server.migrate.another-app-sends-this-client-folder": "інший застосунок спрямовує цю теку клієнта в інше місце; жодну не імпортовано, додай потрібну сам",
 	"server.migrate.another-backup-is-being-read-try": "зараз зчитується інша резервна копія; спробуй ще раз, коли завершиться",
+	"server.migrate.not-enough-free-space-in-the-temp": "у тимчасовій папці недостатньо вільного місця для копіювання бази даних",
 	"server.migrate.app-wide-settings-of-the-old": "загальні налаштування старого застосунку не імпортуються; задай типові для запитів у Налаштування > Правила запитів",
 	"server.migrate.applied-only-to-titles-tagged-holyarrs": "діяло лише для тайтлів із тегами {tags}; імпорт не переносить теги, тому очікування ({values}) не імпортовано; задай їх у копії правил вибору, якщо ці тайтли потребують",
 	"server.migrate.artist-and-album-choices-restored": "вибір виконавців і альбомів відновлено",

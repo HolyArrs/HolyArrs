@@ -800,6 +800,7 @@
 	"server.migrate.announced": "обявен",
 	"server.migrate.another-app-sends-this-client-folder": "друго приложение праща тази папка на клиента другаде; нито една не е импортирана, добавете правилната сами",
 	"server.migrate.another-backup-is-being-read-try": "друго резервно копие се чете; опитайте пак, когато приключи",
+	"server.migrate.not-enough-free-space-in-the-temp": "няма достатъчно свободно място във временната папка за копиране на базата данни",
 	"server.migrate.app-wide-settings-of-the-old": "настройките на цялото старо приложение не се импортират; задайте стойностите по подразбиране за заявки в Настройки > Правила за заявки",
 	"server.migrate.applied-only-to-titles-tagged-holyarrs": "прилага се само за заглавия с тагове {tags}; импортът не пренася таговете, затова чаканията му ({values}) не бяха импортирани; задайте ги в копие на правилата за избор, ако тези заглавия ги изискват",
 	"server.migrate.artist-and-album-choices-restored": "изборите за изпълнител и албум са възстановени",

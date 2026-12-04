@@ -800,6 +800,7 @@
 	"server.migrate.announced": "oznámeno",
 	"server.migrate.another-app-sends-this-client-folder": "jiná aplikace posílá složku tohoto klienta jinam; neimportuje se ani jedno, správnou přidejte sami",
 	"server.migrate.another-backup-is-being-read-try": "čte se jiná záloha; zkuste to znovu, až skončí",
+	"server.migrate.not-enough-free-space-in-the-temp": "v dočasné složce není dost volného místa pro zkopírování databáze",
 	"server.migrate.app-wide-settings-of-the-old": "celoaplikační nastavení staré aplikace se neimportují; výchozí hodnoty žádostí nastavte v Nastavení > Pravidla žádostí",
 	"server.migrate.applied-only-to-titles-tagged-holyarrs": "použito jen u titulů se štítky {tags}; import štítky nepřenáší, proto se jeho čekání ({values}) neimportovala; nastavte je na kopii Pravidel výběru, pokud je tyto tituly potřebují",
 	"server.migrate.artist-and-album-choices-restored": "volby interpreta a alba obnoveny",

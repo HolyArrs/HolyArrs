@@ -800,6 +800,7 @@
 	"server.migrate.announced": "najavljeno",
 	"server.migrate.another-app-sends-this-client-folder": "druga aplikacija šalje ovu mapu klijenta negdje drugdje; ništa se ne uvozi, sam dodaj pravu",
 	"server.migrate.another-backup-is-being-read-try": "čita se druga sigurnosna kopija; pokušaj ponovno kad završi",
+	"server.migrate.not-enough-free-space-in-the-temp": "u privremenoj mapi nema dovoljno slobodnog prostora za kopiranje baze podataka",
 	"server.migrate.app-wide-settings-of-the-old": "postavke stare aplikacije za cijelu aplikaciju ne uvoze se; postavi zadane postavke zahtjeva u Postavke > Pravila zahtjeva",
 	"server.migrate.applied-only-to-titles-tagged-holyarrs": "primijenjeno samo na naslove s oznakom {tags}; uvoz ne prenosi oznake pa se njegova čekanja ({values}) nisu uvezla; postavi ih na kopiji pravila odabira ako ih ti naslovi trebaju",
 	"server.migrate.artist-and-album-choices-restored": "odabiri izvođača i albuma vraćeni",

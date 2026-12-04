@@ -800,6 +800,7 @@
 	"server.migrate.announced": "הוכרז",
 	"server.migrate.another-app-sends-this-client-folder": "אפליקציה אחרת שולחת את תיקיית הלקוח הזו למקום אחר; אף אחת מהן לא מיובאת, הוסף את הנכונה בעצמך",
 	"server.migrate.another-backup-is-being-read-try": "גיבוי אחר נקרא כרגע; נסה שוב כשיסתיים",
+	"server.migrate.not-enough-free-space-in-the-temp": "אין מספיק מקום פנוי בתיקייה הזמנית כדי להעתיק את מסד הנתונים",
 	"server.migrate.app-wide-settings-of-the-old": "הגדרות כלליות של האפליקציה הישנה לא מיובאות; הגדר את ברירות המחדל של הבקשות תחת הגדרות > כללי בקשות",
 	"server.migrate.applied-only-to-titles-tagged-holyarrs": "חל רק על כותרים עם התגיות {tags}; הייבוא לא מעביר תגיות, ולכן ההמתנות שלו ({values}) לא יובאו; הגדר אותן בעותק של כללי הבחירה אם הכותרים האלה צריכים אותן",
 	"server.migrate.artist-and-album-choices-restored": "בחירות האמן והאלבום שוחזרו",
