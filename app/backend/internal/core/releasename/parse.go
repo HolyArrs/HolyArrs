@@ -183,11 +183,7 @@ type Result struct {
 	// KanaTitle is the title read a second way, with the kana of words that
 	// mix Latin letters and kana spelled out ("Re:ゼロ" as "Re:zero"). Empty
 	// when no word is like that.
-	KanaTitle string `json:"-"`
-	// WideTitle and WideYear are the title read through a language word that
-	// sits inside it ("The Italian Job"); empty when the name holds none.
-	WideTitle  string          `json:"-"`
-	WideYear   int             `json:"-"`
+	KanaTitle  string          `json:"-"`
 	Year       Field[int]      `json:"year"`
 	Resolution Field[int]      `json:"resolution"`
 	Source     Field[string]   `json:"source"`
@@ -453,7 +449,7 @@ func Parse(name string, h Hints) Result {
 	}
 	first := len(toks)
 	for i, t := range toks {
-		if i > titleUpTo && isTag(t) && !titleTag(toks, i) {
+		if i > titleUpTo && isTag(t) && !titleTag(toks, i) && !langInTitle(toks, i) {
 			first = i
 			break
 		}
@@ -488,9 +484,6 @@ func Parse(name string, h Hints) Result {
 		title = m[2] + " " + m[1]
 	}
 	r.Title = sure(title)
-	if r.Year.Value == 0 {
-		r.WideTitle, r.WideYear = wideTitle(toks, first)
-	}
 	if r.Year.Value == 0 && end == 1 && reNumber(toks[0]) {
 		// "1871.1080p": the number is the title, the year is open.
 		r.Year.Conf = Guess
