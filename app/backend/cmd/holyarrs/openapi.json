@@ -21552,7 +21552,7 @@
         "tags": [
           "Requests"
         ],
-        "x-holyarrs-part": "wishlist",
+        "x-holyarrs-part": "movies",
         "x-holyarrs-permission": "signed_in",
         "x-holyarrs-scope": "write"
       },
@@ -21595,7 +21595,7 @@
         "tags": [
           "Requests"
         ],
-        "x-holyarrs-part": "wishlist",
+        "x-holyarrs-part": "movies",
         "x-holyarrs-permission": "signed_in",
         "x-holyarrs-scope": "read"
       },
@@ -21644,7 +21644,7 @@
         "tags": [
           "Requests"
         ],
-        "x-holyarrs-part": "wishlist",
+        "x-holyarrs-part": "movies",
         "x-holyarrs-permission": "signed_in",
         "x-holyarrs-scope": "write"
       }
@@ -21760,7 +21760,7 @@
         "tags": [
           "Requests"
         ],
-        "x-holyarrs-part": "wishlist",
+        "x-holyarrs-part": "shows",
         "x-holyarrs-permission": "signed_in",
         "x-holyarrs-scope": "write"
       },
@@ -21806,7 +21806,7 @@
         "tags": [
           "Requests"
         ],
-        "x-holyarrs-part": "wishlist",
+        "x-holyarrs-part": "shows",
         "x-holyarrs-permission": "signed_in",
         "x-holyarrs-scope": "read"
       },
@@ -21855,7 +21855,7 @@
         "tags": [
           "Requests"
         ],
-        "x-holyarrs-part": "wishlist",
+        "x-holyarrs-part": "shows",
         "x-holyarrs-permission": "signed_in",
         "x-holyarrs-scope": "write"
       }
@@ -24123,7 +24123,7 @@
         "tags": [
           "Requests"
         ],
-        "x-holyarrs-part": "wishlist",
+        "x-holyarrs-part": "media",
         "x-holyarrs-permission": "signed_in",
         "x-holyarrs-scope": "read"
       }
@@ -34446,7 +34446,7 @@
         "tags": [
           "Requests"
         ],
-        "x-holyarrs-part": "wishlist",
+        "x-holyarrs-part": "title",
         "x-holyarrs-permission": "signed_in",
         "x-holyarrs-scope": "write"
       },
@@ -34482,7 +34482,7 @@
         "tags": [
           "Requests"
         ],
-        "x-holyarrs-part": "wishlist",
+        "x-holyarrs-part": "title",
         "x-holyarrs-permission": "signed_in",
         "x-holyarrs-scope": "read"
       },
@@ -34524,7 +34524,7 @@
         "tags": [
           "Requests"
         ],
-        "x-holyarrs-part": "wishlist",
+        "x-holyarrs-part": "title",
         "x-holyarrs-permission": "signed_in",
         "x-holyarrs-scope": "write"
       }
