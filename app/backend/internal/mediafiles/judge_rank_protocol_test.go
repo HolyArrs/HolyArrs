@@ -35,3 +35,23 @@ func TestRankNonPreferredProtocolsTie(t *testing.T) {
 		t.Errorf("preferred protocol lost: %+v", vs)
 	}
 }
+
+// With Protocol first, a Usenet Release beats a torrent with more points
+// and a higher step; without it, points and quality decide as before.
+func TestRankProtocolFirst(t *testing.T) {
+	b := GoodEveryday()
+	b.Protocol.Prefer = "usenet"
+	rels := []ReleaseFacts{{Name: "torrent", Protocol: "torrent"}, {Name: "usenet", Protocol: "usenet"}}
+	for _, first := range []bool{false, true} {
+		b.Protocol.First = first
+		vs := []Verdict{{Passed: true, Step: &StepRef{Index: 1}, Points: 500}, {Passed: true, Step: &StepRef{Index: 0}, Points: 10}}
+		Rank(rels, vs, b)
+		winner := 0
+		if first {
+			winner = 1
+		}
+		if vs[winner].Rank != 1 {
+			t.Errorf("first=%v: %s did not win: %+v", first, rels[winner].Name, vs)
+		}
+	}
+}
