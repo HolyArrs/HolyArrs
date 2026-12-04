@@ -9,7 +9,7 @@
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import TitleTags from './TitleTags.svelte';
 	import type { OwnedTitle } from './title-owned.svelte.ts';
-	import { addedOn, airWords, epFile, fileLangs as langs, pathEnd, epQuality, epTone, getAllMissingShown, nothingQueuedKey, searchQueued, showOffHint, qOrder, qHints, subsCodes } from './title-library-words.ts'; import SeasonPacksRow from './SeasonPacksRow.svelte'; import TitleLeftovers from './TitleLeftovers.svelte';
+	import { addedOn, airWords, epFile, fileLangs as langs, pathEnd, epQuality, epTone, getAllMissingShown, nothingQueuedKey, searchQueued, showOffHint, qOrder, qHints, subsCodes } from './title-library-words.ts'; import SeasonPacksRow from './SeasonPacksRow.svelte'; import TitleLeftovers from './TitleLeftovers.svelte'; import { seasonMarks, staleSeasons } from './season-marks.ts';
 	import { ShowVersions, SeasonToolsSheet, EpisodeSheet, chosenWhy, type SheetEpisode } from '#lib/shows/index.ts';
 	import { HistoryLine as CompactRow, isRoutine, groupDownloads, downloadTone, FilePoints } from '#lib/downloads/index.ts';
 	import { leftInDownloader, partlyKept, qualityBadges, saveHref, ShowDeleteDialog, standInFolder, splitSteps, TitleHeldCopies, followJob, type JobView, type RenameStep } from '#lib/mediafiles/index.ts';
@@ -186,7 +186,7 @@
 			moveTo = null;
 			// Wait for the move itself, so a failure is shown and the page shows the new folder.
 			const end = await followJob((id) => api.get<JobView>(`/jobs/${id}`), r.job_id, () => {});
-			void own.loadOwned(o.id);
+			void own.loadOwned(o.id, true);
 			if (end.State !== 'done') throw new Error(end.Error?.message || t('discover.titleLibrary.couldntMoveFiles'));
 		} catch (e) {
 			toasts.push(t('discover.titleLibrary.couldntMoveFiles'), 'fail', { body: message(e) });
@@ -243,15 +243,24 @@
 	const chosenGroup = $derived(owned?.show?.episode_group ?? null);
 	const eo = new EpisodeOrder(() => ({ id: owned?.id, show: !!owned?.show, manage, order: owned?.show?.episode_order ?? 'aired', chosen: chosenGroup, orders }), (body) => void putTitle(body, 'order'));
 
-	// Files matched, undone, rescanned or renamed elsewhere on the page: drop what is cached and reload the open seasons.
-	let seenRev = 0;
+	// Keeps open seasons in step with the title record: files matched, undone, rescanned, renamed, imported or removed,
+	// from this page or anywhere else. Open seasons reload in place; closed ones load fresh when opened.
+	let marksBefore = new Map<number, string>();
+	let marksFor = 0;
 	$effect(() => {
-		const rev = own.episodesRev;
-		if (rev === seenRev) return;
-		seenRev = rev;
-		const id = untrack(() => owned?.id);
-		seasonEps = {};
-		if (id) for (const n of untrack(() => [...openSeasons])) void loadSeason(id, n);
+		const marks = seasonMarks(owned?.show?.seasons, own.episodesRev);
+		const id = owned?.id;
+		untrack(() => {
+			// Another title: nothing of the old one carries over.
+			const stale = marksFor === id ? staleSeasons(marksBefore, marks) : [];
+			marksBefore = marks;
+			marksFor = id ?? 0;
+			if (!id || !stale.length) return;
+			const keep = { ...seasonEps };
+			for (const n of stale) if (!openSeasons.has(n)) delete keep[n];
+			seasonEps = keep;
+			for (const n of stale) if (openSeasons.has(n)) void loadSeason(id, n);
+		});
 	});
 
 	// A new order renumbers the seasons, so loaded episodes are dropped; the rename preview is offered, never run.
@@ -613,7 +622,7 @@
 						</ul>
 					</TitleSection>
 				{/if}
-				{#if o.kind === 'show'}<ShowVersions bind:this={own.showVersions} title={o} staff onchange={() => own.loadOwned(o.id)} />
+				{#if o.kind === 'show'}<ShowVersions bind:this={own.showVersions} title={o} staff onchange={() => own.loadOwned(o.id, true)} />
 				{:else}<MovieVersions bind:this={own.movieVersions} list={false} title={o} onchange={() => own.loadOwned(o.id)} />{/if}
 			</div>
 		{/if}
