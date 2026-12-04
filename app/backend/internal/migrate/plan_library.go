@@ -674,6 +674,9 @@ func (b *builder) titleList(s *Snapshot) {
 				}
 			}
 		}
+		if kind == "show" {
+			gateNote += b.showSettings(tp, t.Extra, from, name)
+		}
 		tp.Library, tp.Folder, tp.Unresolved = b.place(t)
 		b.titles[kind+":"+id] = name
 		for _, v := range t.IDs {
@@ -749,7 +752,8 @@ func (b *builder) titleList(s *Snapshot) {
 			}
 		}
 		for k := range t.Extra {
-			if s.Kind == Lidarr && (k == "new_albums" || k == "metadata_profile_id") || s.Kind == Radarr && k == "minimum_availability" {
+			if s.Kind == Lidarr && (k == "new_albums" || k == "metadata_profile_id") || s.Kind == Radarr && k == "minimum_availability" ||
+				s.Kind == Sonarr && (k == "show_type" || k == "new_seasons") {
 				continue
 			}
 			extras[k]++
