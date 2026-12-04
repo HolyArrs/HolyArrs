@@ -297,3 +297,75 @@ func TestRestoreNeverSwapsAnotherTitlesFile(t *testing.T) {
 		t.Fatalf("both %+v %v", res, err)
 	}
 }
+
+// Delete now leaves the badge at what is still held: a new replaced file
+// on the same day recreates the day folder, and the emptied rows stay out.
+func TestHeldCountAfterDeleteNow(t *testing.T) {
+	svc, s, lf, id, fs := deleteWorld(t)
+	ctx := context.Background()
+	day := svc.now().Format("2006-01-02")
+	hold := func(f *mediafiles.File, name string) string {
+		h := importer.HoldingDir + "/" + day + "/" + name
+		writeFile(t, filepath.Join(lf.Path, filepath.FromSlash(h)), "x")
+		if err := s.Write(ctx, func(tx *sql.Tx) error {
+			_, err := tx.Exec("UPDATE files SET state = 'replaced', relative_path = ? WHERE id = ?", h, f.ID)
+			return err
+		}); err != nil {
+			t.Fatal(err)
+		}
+		return h
+	}
+	h0 := hold(&fs[0], "a.mkv")
+	hold(&fs[1], "b.mkv")
+	if n, _ := svc.HeldCount(ctx, 0); n != 2 {
+		t.Fatalf("before %d", n)
+	}
+	res, err := svc.DeleteHeld(ctx, []int64{fs[0].ID, fs[1].ID}, domain.System)
+	if err != nil || res[0].Result != "deleted" || res[1].Result != "deleted" {
+		t.Fatalf("delete %+v %v", res, err)
+	}
+	if n, _ := svc.HeldCount(ctx, 0); n != 0 {
+		t.Fatalf("after delete %d", n)
+	}
+	// A new file held the same day, even under the same name, counts once.
+	writeFile(t, filepath.Join(lf.Path, filepath.FromSlash(h0)), "y")
+	if err := s.Write(ctx, func(tx *sql.Tx) error {
+		_, err := tx.Exec("UPDATE files SET state = 'present' WHERE id = ?", fs[0].ID)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if n, _ := svc.HeldCount(ctx, 0); n != 0 {
+		t.Fatalf("same folder again %d", n)
+	}
+	_ = id
+}
+
+// Rows an older version left as held after Delete now are put right when
+// the list is read.
+func TestHeldListHealsEmptiedRows(t *testing.T) {
+	svc, s, lf, _, fs := deleteWorld(t)
+	ctx := context.Background()
+	day := svc.now().Format("2006-01-02")
+	for i, name := range []string{"a.mkv", "b.mkv"} {
+		h := importer.HoldingDir + "/" + day + "/" + name
+		if i == 1 {
+			writeFile(t, filepath.Join(lf.Path, filepath.FromSlash(h)), "x")
+		}
+		if err := s.Write(ctx, func(tx *sql.Tx) error {
+			_, err := tx.Exec("UPDATE files SET state = 'gone', relative_path = ? WHERE id = ?", h, fs[i].ID)
+			return err
+		}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if n, _ := svc.HeldCount(ctx, 0); n != 2 {
+		t.Fatalf("stale count %d", n)
+	}
+	if l, _ := svc.HeldFiles(ctx, 0); len(l) != 1 {
+		t.Fatalf("list %+v", l)
+	}
+	if n, _ := svc.HeldCount(ctx, 0); n != 1 {
+		t.Fatalf("healed count %d", n)
+	}
+}
