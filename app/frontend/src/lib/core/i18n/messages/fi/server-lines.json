@@ -2502,5 +2502,6 @@
 	"server.library.emptied-from-in-the-holding-folder-2": "Tyhjennetty {k} kohteesta {day} kansion {folder} säilytyskansiossa",
 	"server.requests.the-owner-has-not-turned-on-2": "omistaja ei ole ottanut Plex-katselulistoille lisäämistä käyttöön Pyyntösäännöissä",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} kieltäytyi poistamasta latausta: {why}. HolyArrs lakkaa pyytämästä: poista se uudelleen ja säilytä tiedostot, tai peru poisto",
-	"server.downloads.removal-cancelled-the-download-stays-in": "Poisto peruttiin; lataus jää kohteeseen {name}"
+	"server.downloads.removal-cancelled-the-download-stays-in": "Poisto peruttiin; lataus jää kohteeseen {name}",
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} albumivalintaa ei ole vielä täällä, joten ne ohitettiin: {names}. Kun ne ilmestyvät, aseta ne artistin sivulla"
 }

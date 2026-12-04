@@ -2502,5 +2502,6 @@
 	"server.library.emptied-from-in-the-holding-folder-2": "{folder}의 보관 폴더에 있는 {day}에서 {k}을(를) 비웠습니다",
 	"server.requests.the-owner-has-not-turned-on-2": "소유자가 요청 규칙에서 Plex 워치리스트에 추가를 켜지 않았습니다",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name}이(가) 다운로드 제거를 거부했습니다: {why}. HolyArrs는 더 이상 요청하지 않습니다. 파일을 유지한 채 다시 제거하거나 제거를 취소하세요",
-	"server.downloads.removal-cancelled-the-download-stays-in": "제거가 취소되었습니다. 다운로드는 {name}에 남습니다"
+	"server.downloads.removal-cancelled-the-download-stays-in": "제거가 취소되었습니다. 다운로드는 {name}에 남습니다",
+	"server.migrate.album-choices-are-not-here-yet": "{d}; 앨범 선택 {n}개가 아직 여기에 없어 건너뛰었습니다: {names}. 나타나면 아티스트 페이지에서 설정하세요"
 }

@@ -2502,5 +2502,6 @@
 	"server.library.emptied-from-in-the-holding-folder-2": "Αδειάστηκαν {k} από {day} στον φάκελο αναμονής του {folder}",
 	"server.requests.the-owner-has-not-turned-on-2": "ο ιδιοκτήτης δεν έχει ενεργοποιήσει την προσθήκη στις λίστες παρακολούθησης Plex στους Κανόνες αιτημάτων",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "Το «{name}» αρνήθηκε να αφαιρέσει τη λήψη: {why}. Το HolyArrs σταματά να ζητά: αφαιρέστε την ξανά διατηρώντας τα αρχεία της ή ακυρώστε την αφαίρεση",
-	"server.downloads.removal-cancelled-the-download-stays-in": "Η αφαίρεση ακυρώθηκε· η λήψη μένει στο «{name}»"
+	"server.downloads.removal-cancelled-the-download-stays-in": "Η αφαίρεση ακυρώθηκε· η λήψη μένει στο «{name}»",
+	"server.migrate.album-choices-are-not-here-yet": "{d}· {n} επιλογές άλμπουμ δεν υπάρχουν ακόμα εδώ, οπότε παραλείφθηκαν: {names}. Μόλις εμφανιστούν, όρισέ τες στη σελίδα του καλλιτέχνη"
 }

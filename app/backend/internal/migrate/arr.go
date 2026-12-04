@@ -516,10 +516,11 @@ func (r arrReader) albumsByArtist(ctx context.Context, c *apiClient, artists []m
 	return all, nil
 }
 
-// keepAlbum is the slim row of a Lidarr album (arr_build.go): its releases
+// keepAlbum is the slim row of a Lidarr album (arr_build.go), its title kept
+// to name a skipped choice (#1354), and its releases
 // cut to the monitored ones' ids.
 func keepAlbum(m map[string]any) map[string]any {
-	k := pick(m, []string{"id", "artistid", "artistmetadataid", "foreignalbumid", "monitored"})
+	k := pick(m, []string{"id", "artistid", "artistmetadataid", "foreignalbumid", "monitored", "title"})
 	var rels []any
 	for _, raw := range list(m["releases"]) {
 		if rel := lower(obj(raw)); boolean(rel["monitored"]) {

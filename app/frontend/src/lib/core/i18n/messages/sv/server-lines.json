@@ -2502,5 +2502,6 @@
 	"server.library.emptied-from-in-the-holding-folder-2": "Tömde {k} från {day} i väntemappen för {folder}",
 	"server.requests.the-owner-has-not-turned-on-2": "ägaren har inte slagit på tillägg i Plex-bevakningslistor under Förfrågningsregler",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} vägrade ta bort nedladdningen: {why}. HolyArrs slutar fråga: ta bort den igen och behåll filerna, eller avbryt borttagningen",
-	"server.downloads.removal-cancelled-the-download-stays-in": "Borttagningen avbröts; nedladdningen stannar i {name}"
+	"server.downloads.removal-cancelled-the-download-stays-in": "Borttagningen avbröts; nedladdningen stannar i {name}",
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} albumval finns inte här än, så de hoppades över: {names}. När de dyker upp kan du ställa in dem på artistsidan"
 }

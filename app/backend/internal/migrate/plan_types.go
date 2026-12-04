@@ -347,6 +347,16 @@ type MusicAlbumPlan struct {
 	MBID         string `json:"mbid"`
 	KeepUpToDate bool   `json:"keep_up_to_date"`
 	PressingMBID string `json:"pressing_mbid,omitempty"`
+	// Name is the old app's album title, used only to name a skipped choice.
+	Name string `json:"name,omitempty"`
+}
+
+// label names an album in the report: its title, or its id without one.
+func (a MusicAlbumPlan) label() string {
+	if a.Name != "" {
+		return a.Name
+	}
+	return a.MBID
 }
 
 // FileRulesPlan is an old app's "unmonitor deleted" switch: whether a
