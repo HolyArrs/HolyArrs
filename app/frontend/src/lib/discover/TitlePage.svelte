@@ -169,7 +169,7 @@
 	let allCast = $state(false);
 	let askMovieDialog: ReturnType<typeof AskMovieDialog> | undefined = $state();
 	let loadedSettings = false;
-	async function load(k: string, id: string) {
+	async function load(k: string, id: string, quiet = false) {
 		if (!isDetailKind(k) || !id) {
 			missing = true;
 			loading = false;
@@ -178,20 +178,22 @@
 		const first = remembered(k, id);
 		// The hero backdrop starts loading before the details answer arrives.
 		preloadHero(first?.backdrop);
-		details = first ? { kind: k, tmdb: id, name: '', genres: [], cast: [], similar: [], ...first } : null;
-		loading = true;
-		error = '';
-		missing = false;
-		blocked = false;
+		if (!quiet) {
+			details = first ? { kind: k, tmdb: id, name: '', genres: [], cast: [], similar: [], ...first } : null;
+			loading = true;
+			error = '';
+			missing = false;
+			blocked = false;
+		}
 		// Opened from the Library: its record loads beside the details, not after them.
 		if (libraryId && own.ownedFor !== libraryId) void own.loadOwned(libraryId);
 		try {
 			// The metadata answer draws the hero at once; the Library and ask facts follow.
-			const d = await loadDetails(api.get, k, id, undefined, (m) => {
+			const d = await loadDetails(api.get, k, id, undefined, quiet ? undefined : (m) => {
 				if (k !== kind || id !== tmdb) return;
 				preloadHero(m.backdrop);
 				details = { ...m, titleId: m.titleId ?? details?.titleId };
-			});
+			}, undefined, libraryId);
 			if (k !== kind || id !== tmdb) return;
 			preloadHero(d?.backdrop);
 			if (!d) {
@@ -208,6 +210,8 @@
 				void own.loadOwned(ownId);
 			}
 		} catch (e) {
+			// A quiet retry that fails keeps the page as it is.
+			if (quiet) return;
 			if (e instanceof ApiError && e.status === 403) {
 				blocked = true;
 				details = null;
@@ -216,6 +220,13 @@
 			loading = false;
 		}
 	}
+	// A Library page built without the metadata server asks again now and then, and fills in cast, similar titles and scores once it answers.
+	$effect(() => {
+		if (!details?.partial) return;
+		const k = sameKind, id = sameTmdb;
+		const timer = setInterval(() => void load(k, id, true), 30_000);
+		return () => clearInterval(timer);
+	});
 	// Load only when the title itself changes. A live update hands over the same kind and TMDB id, and reloading then would drop open sheets and scroll.
 	let loadedKey = '';
 	$effect(() => {
@@ -593,6 +604,7 @@
 				{/each}
 			</div>
 		{/snippet}
+		{#if d.partial}<p class="details-offline" data-testid="details-offline" role="status">{t('metadata.health.downTitle')}</p>{/if}
 		{#if !owned && ownedFailed && libraryId}
 			<LoadError hasData={false} message={t('discover.titlePage.couldNotLoadThis2')} onretry={() => libraryId && void own.loadOwned(libraryId)} />
 		{/if}
@@ -704,6 +716,7 @@
 	
 	.own-badge { margin-left: 6px; display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: var(--fail); color: #fff; font-size: 11px; }
 	/* Every separator is one fixed 21px lead before its item, and the row is pulled 21px left and clipped there, so a line that wraps never starts with a lone dot. */
+	.details-offline { margin: 0 0 12px; color: var(--text-faint); font-size: 0.875rem; }
 	.calm-meta .sep { flex: none; width: 21px; text-align: center; color: var(--text-faint); }
 	.calm-meta { margin: 0; margin-inline-start: -21px; clip-path: inset(-8px -8px -8px 21px); }
 	.calm-meta > :first-child { margin-inline-start: 21px; }
