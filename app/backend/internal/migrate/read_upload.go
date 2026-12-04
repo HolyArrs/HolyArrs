@@ -40,6 +40,7 @@ func (h *Handlers) readUpload(w http.ResponseWriter, r *http.Request) {
 	}
 	defer os.RemoveAll(dir)
 	p := filepath.Join(dir, name)
+	// The file must sit directly in the private folder.
 	if filepath.Dir(p) != filepath.Clean(dir) {
 		webserver.Fail(w, http.StatusBadRequest, "send the app as ?kind= and the backup file's name as ?name=")
 		return
@@ -55,6 +56,10 @@ func (h *Handlers) readUpload(w http.ResponseWriter, r *http.Request) {
 	}
 	if free := freeSpace(dir); r.ContentLength > 0 && free >= 0 && free < r.ContentLength+freeMargin {
 		webserver.Fail(w, http.StatusInsufficientStorage, ErrNoSpace.Error())
+		return
+	}
+	if !strings.HasPrefix(p, filepath.Clean(dir)+string(filepath.Separator)) {
+		webserver.Fail(w, http.StatusBadRequest, "send the app as ?kind= and the backup file's name as ?name=")
 		return
 	}
 	f, err := os.OpenFile(p, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o600)

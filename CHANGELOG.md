@@ -21,6 +21,32 @@ All notable changes to HolyArrs are listed here. The format follows [Keep a Chan
 ### Thanks
 Thanks to @NotCavnfox for three fixes, to AlmostEpic89, steprog, GreyJoshy94, Sekaiji and misterdohl for the reports, and to numbleski and u/flippage on the forum and Reddit.
 
+## [1.3.23] - 2026-12-04
+### Added
+- Find better music copies from an artist's page and from Library > Music. ([#1405](https://github.com/HolyArrs/HolyArrs/issues/1405))
+- Calendar can hide shows you stopped keeping up to date. ([#1088](https://github.com/HolyArrs/HolyArrs/issues/1088))
+- Telegram alerts can post to a topic. ([#1035](https://github.com/HolyArrs/HolyArrs/issues/1035))
+- Subtitle sync keeps breaks in a video in step. ([#1420](https://github.com/HolyArrs/HolyArrs/pull/1420))
+### Fixed
+- Search shows movies, shows and people like Explore, with whole covers. ([#1174](https://github.com/HolyArrs/HolyArrs/issues/1174))
+- A release picked by hand goes to the Version that still wants a copy. ([#1241](https://github.com/HolyArrs/HolyArrs/issues/1241))
+- Tagged .m4a files are matched after a rescan. ([#1316](https://github.com/HolyArrs/HolyArrs/issues/1316))
+- Scheduled jobs that run long are named in the log. ([#917](https://github.com/HolyArrs/HolyArrs/issues/917))
+- Explore shows titles you own as in your library. ([#1396](https://github.com/HolyArrs/HolyArrs/issues/1396))
+- Approved asks no longer spin on Processing forever. ([#1398](https://github.com/HolyArrs/HolyArrs/issues/1398))
+- A track with two copies in one download is no longer left out. ([#1401](https://github.com/HolyArrs/HolyArrs/issues/1401))
+- A stale answer from the metadata server no longer fails a search. ([#1402](https://github.com/HolyArrs/HolyArrs/issues/1402))
+- Downloads shows an album's folder as its path. ([#1403](https://github.com/HolyArrs/HolyArrs/issues/1403))
+- The image keeps /tmp writable whatever the build tools. ([#1404](https://github.com/HolyArrs/HolyArrs/issues/1404))
+- qBittorrent sends are looked up again after an error, never sent twice. ([#1177](https://github.com/HolyArrs/HolyArrs/issues/1177))
+### Changed
+- Single sign-on takes your join name from your email first. ([#1343](https://github.com/HolyArrs/HolyArrs/issues/1343))
+### Security
+- Imports check every file path stays inside your library folders.
+
+### Thanks
+Thanks to @mbartsch, @NotCavnfox, @alexneo2003 and @mandopatriot for the code, and to @JulianAtkins, @IonBazan, @miket0813, @albertojimenezgil, @samAnnisBrown, @LegendaryDrogan, @jordanhinks and @Sekaiji for the reports.
+
 ## [1.3.22] - 2026-12-03
 ### Fixed
 - Library episode lists and History show episode and show names in your language. ([#1251](https://github.com/HolyArrs/HolyArrs/issues/1251))
