@@ -557,6 +557,11 @@ func (s *Service) holdFiles(ctx context.Context, p *RemovePlan, titleID int64, b
 func (s *Service) CleanHolding(ctx context.Context, by domain.Actor) (int, error) {
 	unlock := s.Store.LockFiles()
 	defer unlock()
+	// Reading the held list moves rows whose file is already gone out of
+	// the holding folder, so the badge heals even if the page is never opened.
+	if _, err := s.heldFiles(ctx, 0, 0); err != nil {
+		return 0, err
+	}
 	db := s.Store.Read()
 	rules, err := importer.ReadFileRules(ctx, db)
 	if err != nil || rules.HoldingDays == 0 {

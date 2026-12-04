@@ -327,18 +327,74 @@ func TestHeldCountAfterDeleteNow(t *testing.T) {
 	if n, _ := svc.HeldCount(ctx, 0); n != 0 {
 		t.Fatalf("after delete %d", n)
 	}
-	// A new file held the same day, even under the same name, counts once.
-	writeFile(t, filepath.Join(lf.Path, filepath.FromSlash(h0)), "y")
+	// A new file held the same day recreates the day folder: only it counts.
+	h2 := hold(&fs[2], "a.mkv") // even under a name a deleted row had
+	if n, _ := svc.HeldCount(ctx, 0); n != 1 {
+		t.Fatalf("new file same day %d", n)
+	}
+	if l, _ := svc.HeldFiles(ctx, 0); len(l) != 1 || l[0].ID != fs[2].ID {
+		t.Fatalf("list %+v", l)
+	}
+	// Deleting it too does not clash with the earlier row of that name.
+	if res, err := svc.DeleteHeld(ctx, []int64{fs[2].ID}, domain.System); err != nil || res[0].Result != "deleted" {
+		t.Fatalf("delete again %+v %v", res, err)
+	}
+	if n, _ := svc.HeldCount(ctx, 0); n != 0 || h0 != h2 {
+		t.Fatalf("after second delete %d", n)
+	}
+	// Nothing is left to restore once deleted for good.
+	if res, _, _ := svc.RestoreHeld(ctx, []int64{fs[0].ID}, "", domain.System); res[0].Result != "not in a holding folder" {
+		t.Fatalf("restore deleted %+v", res)
+	}
+	_ = id
+}
+
+// The scheduled clean heals rows an older version left behind, even when
+// files are kept forever, so the badge is right without opening the page.
+func TestCleanHoldingHealsEmptiedRows(t *testing.T) {
+	svc, s, lf, _, fs := deleteWorld(t)
+	ctx := context.Background()
+	h := importer.HoldingDir + "/" + svc.now().Format("2006-01-02") + "/a.mkv"
+	writeFile(t, filepath.Join(lf.Path, filepath.FromSlash(importer.HoldingDir), "keep.txt"), "x")
+	writeFile(t, filepath.Join(lf.Path, filepath.FromSlash(h))+".other", "x") // the day folder exists
 	if err := s.Write(ctx, func(tx *sql.Tx) error {
-		_, err := tx.Exec("UPDATE files SET state = 'present' WHERE id = ?", fs[0].ID)
+		_, err := tx.Exec("UPDATE files SET state = 'gone', relative_path = ? WHERE id = ?", h, fs[0].ID)
 		return err
 	}); err != nil {
 		t.Fatal(err)
 	}
-	if n, _ := svc.HeldCount(ctx, 0); n != 0 {
-		t.Fatalf("same folder again %d", n)
+	if n, _ := svc.HeldCount(ctx, 0); n != 1 {
+		t.Fatalf("stale %d", n)
 	}
-	_ = id
+	if _, err := svc.CleanHolding(ctx, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	if n, _ := svc.HeldCount(ctx, 0); n != 0 {
+		t.Fatalf("after clean %d", n)
+	}
+}
+
+// A Library folder whose disk is not there (an unplugged drive) keeps its
+// held rows: only a missing file on a present folder counts as emptied.
+func TestHeldListKeepsRowsOfMissingFolder(t *testing.T) {
+	svc, s, lf, _, fs := deleteWorld(t)
+	ctx := context.Background()
+	h := importer.HoldingDir + "/" + svc.now().Format("2006-01-02") + "/a.mkv"
+	if err := s.Write(ctx, func(tx *sql.Tx) error {
+		_, err := tx.Exec("UPDATE files SET state = 'replaced', relative_path = ? WHERE id = ?", h, fs[0].ID)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.RemoveAll(lf.Path); err != nil {
+		t.Fatal(err)
+	}
+	_, _ = svc.HeldFiles(ctx, 0)
+	var rel string
+	_ = s.Read().QueryRowContext(ctx, "SELECT relative_path FROM files WHERE id = ?", fs[0].ID).Scan(&rel)
+	if rel != h {
+		t.Fatalf("row moved while the folder was missing: %s", rel)
+	}
 }
 
 // Rows an older version left as held after Delete now are put right when
