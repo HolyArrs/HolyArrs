@@ -542,7 +542,13 @@ func syncShowTx(ctx context.Context, tx *sql.Tx, t mediafiles.Title, sh metadata
 		}
 		for _, v := range versions {
 			r := reason
-			if _, err := database.Insert(tx, "slots", &mediafiles.Slot{ItemID: it.ID, VersionID: v.ID, State: state, LastReason: &r}, by); err != nil {
+			sl := &mediafiles.Slot{ItemID: it.ID, VersionID: v.ID, State: state, LastReason: &r}
+			// A Version's own choice for later episodes is the new Slot's.
+			if v.NewEpisodes != nil {
+				want := *v.NewEpisodes == library.NewEpisodesWant
+				sl.KeepUpToDate = &want
+			}
+			if _, err := database.Insert(tx, "slots", sl, by); err != nil {
 				return out, err
 			}
 		}

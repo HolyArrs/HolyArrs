@@ -30,6 +30,15 @@ var (
 	// ErrFourKTaken says the title already has its 4K copy.
 	ErrFourKTaken    = errors.New("this title already has a 4K Version")
 	ErrVersionFolder = errors.New("another title in that Library folder already uses the folder this Version would get; choose another label or Library folder")
+	// ErrNewEpisodes says new_episodes is not one of its three choices.
+	ErrNewEpisodes = errors.New("new_episodes is follow, want or skip")
+)
+
+// What a Version does with an episode the show lists later.
+const (
+	NewEpisodesFollow = "follow" // as the episode and its season say
+	NewEpisodesWant   = "want"   // wanted in this Version
+	NewEpisodesSkip   = "skip"   // left out of this Version
 )
 
 // VersionInput is one more wanted copy of a title, such as "4K". Zero
@@ -61,6 +70,8 @@ type VersionChange struct {
 	KeepUpToDate   *bool     `json:"keep_up_to_date"`
 	Edition        *string   `json:"edition"`
 	AudioLanguages *[]string `json:"audio_languages"`
+	// NewEpisodes is "follow", "want" or "skip": see mediafiles.Version.
+	NewEpisodes *string `json:"new_episodes"`
 }
 
 // cleanLabel checks a Version label, which also names a folder ("<show>
@@ -345,6 +356,17 @@ func EditVersion(ctx context.Context, s *database.Store, titleID, versionID int6
 		}
 		if c.KeepUpToDate != nil {
 			v.KeepUpToDate = *c.KeepUpToDate
+		}
+		if c.NewEpisodes != nil {
+			switch *c.NewEpisodes {
+			case NewEpisodesFollow:
+				v.NewEpisodes = nil
+			case NewEpisodesWant, NewEpisodesSkip:
+				choice := *c.NewEpisodes
+				v.NewEpisodes = &choice
+			default:
+				return ErrNewEpisodes
+			}
 		}
 		if c.Edition != nil || c.AudioLanguages != nil {
 			edition, audio := v.Edition, v.AudioLanguages
