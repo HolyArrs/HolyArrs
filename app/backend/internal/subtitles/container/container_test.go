@@ -2,6 +2,7 @@ package container
 
 import (
 	"bytes"
+	"context"
 	"encoding/binary"
 	"errors"
 	"os"
@@ -136,8 +137,17 @@ func TestFollowedLink(t *testing.T) {
 		t.Error("a link was followed with links off")
 	}
 	importer.FollowLinks = true
-	if got, err := Probe(link); err != nil || len(got) != 3 {
-		t.Errorf("followed link: %d tracks, %v", len(got), err)
+	got, err := Probe(link)
+	if err != nil || len(got) != 3 {
+		t.Fatalf("followed link: %d tracks, %v", len(got), err)
+	}
+	// Translating from a built-in track reads the same followed link.
+	if cues, err := ExtractText(context.Background(), link, got[0].Index); err != nil || len(cues) == 0 {
+		t.Errorf("followed link text: %d cues, %v", len(cues), err)
+	}
+	importer.FollowLinks = false
+	if _, err := ExtractText(context.Background(), link, got[0].Index); err == nil {
+		t.Error("text read through a link with links off")
 	}
 }
 

@@ -38,6 +38,21 @@ var (
 // It opens regular files only, so folders, devices and links are refused,
 // except a link to a plain file while links are followed.
 func Probe(path string) ([]Track, error) {
+	fi, err := videoInfo(path)
+	if err != nil {
+		return nil, err
+	}
+	f, err := os.Open(path)
+	if err != nil {
+		return nil, err
+	}
+	defer f.Close()
+	return Read(f, fi.Size())
+}
+
+// videoInfo returns the info of the video at path: a regular file, or a link
+// to one while links are followed. Folders, devices and other links are refused.
+func videoInfo(path string) (os.FileInfo, error) {
 	fi, err := os.Lstat(path)
 	if err != nil {
 		return nil, err
@@ -48,12 +63,7 @@ func Probe(path string) ([]Track, error) {
 	if !fi.Mode().IsRegular() {
 		return nil, fmt.Errorf("%s: not a regular file", path)
 	}
-	f, err := os.Open(path)
-	if err != nil {
-		return nil, err
-	}
-	defer f.Close()
-	return Read(f, fi.Size())
+	return fi, nil
 }
 
 // Read lists the subtitle tracks of a video that is size bytes long.
