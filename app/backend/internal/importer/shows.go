@@ -350,7 +350,7 @@ func PlanEpisodes(cands []Candidate, t ShowTarget) []mediafiles.PlanStep {
 		}
 		if clash {
 			steps[i].Method, steps[i].TargetPath = "skip", ""
-			steps[i].Why = append(steps[i].Why, "a bigger file in the same download holds the same episode")
+			steps[i].Why = append(steps[i].Why, biggerEpisodeWhy)
 			continue
 		}
 		for _, id := range steps[i].TargetSlotIDs {

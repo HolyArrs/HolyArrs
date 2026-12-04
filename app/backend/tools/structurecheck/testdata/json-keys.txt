@@ -312,6 +312,7 @@ boot
 born
 bot_token
 both
+breaks
 budget
 built
 built_at
@@ -343,6 +344,7 @@ candidate
 candidates
 cap
 caps
+card
 card_art
 card_logo
 cards
@@ -786,6 +788,7 @@ from
 fromRev
 from_folder
 from_fps
+from_ms
 from_trusted
 from_version
 from_watchlist
@@ -2086,6 +2089,7 @@ text
 theaters
 theirs
 thetvdb
+thread_id
 through
 thumb
 ticket

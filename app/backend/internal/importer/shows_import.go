@@ -7,7 +7,6 @@ import (
 	"log"
 	"os"
 	"path/filepath"
-	"slices"
 	"strconv"
 	"strings"
 	"sync"
@@ -527,10 +526,8 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			ss.reason = episodeNotPlacedWhy(root, plan[ss.step], imp.Result[ss.step])
 		case matched:
 			ss.outcome, ss.reason = "missing", "the download did not hold "+refLabel(ss.it)
-			for i, st := range plan {
-				if slices.Contains(st.TargetSlotIDs, ss.sl.ID) {
-					ss.outcome, ss.reason = "stuck", episodeRefusedWhy(root, refLabel(ss.it), plan[i].Why)
-				}
+			if why, ok := slotRefusedWhy(root, refLabel(ss.it), plan, ss.sl.ID); ok {
+				ss.outcome, ss.reason = "stuck", why
 			}
 		default:
 			ss.outcome, ss.reason = "stuck", waitForFiles(d, im.nothingMatchedIn(dr, files, music, root, rootOK, plan, len(cands) == 0), time.Now())

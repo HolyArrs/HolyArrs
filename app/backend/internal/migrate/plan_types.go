@@ -501,7 +501,8 @@ type AlertPlan struct {
 	SMTPFrom     string `json:"smtp_from,omitempty"`
 	SMTPUser     string `json:"smtp_user,omitempty"`
 	StaffTo      string `json:"staff_to,omitempty"`
-	ChatID       string `json:"chat_id,omitempty"` // telegram
+	ChatID       string `json:"chat_id,omitempty"`   // telegram
+	ThreadID     string `json:"thread_id,omitempty"` // telegram topic
 	// ServerURL is an ntfy or Gotify server, scheme and host only.
 	ServerURL string `json:"server_url,omitempty"`
 	// AllowLocal is set when that server is on the local network.
