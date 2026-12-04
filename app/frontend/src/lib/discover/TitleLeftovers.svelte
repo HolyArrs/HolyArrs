@@ -77,6 +77,7 @@
 			const end = await followJob((id) => api.get<JobView>(`/jobs/${id}`), r.job_id, () => {});
 			if (end.State !== 'done') throw new Error(end.Error?.message || t('discover.leftovers.rescanFailed'));
 			await Promise.all([load(x.id), own.loadOwned(x.id)]);
+			own.episodesChanged();
 			episodes = [];
 			const n = Number(end.Result?.leftovers ?? 0);
 			toasts.push(t('discover.leftovers.rescanDone'), 'ok', { body: n ? t(n === 1 ? 'discover.leftovers.countOne' : 'discover.leftovers.countOther', { n }) : t('discover.leftovers.none') });
@@ -100,6 +101,7 @@
 			const refused = r.results.length - linked.length;
 			matchOpen = previewOpen = false;
 			await Promise.all([load(x.id), own.loadOwned(x.id)]);
+			own.episodesChanged();
 			episodes = [];
 			if (o?.kind === 'show') await loadEpisodes();
 			if (linked.length) {
@@ -124,6 +126,7 @@
 		try {
 			await api.post(`/titles/${x.id}/leftovers/unmatch`, { file_ids: ids });
 			await Promise.all([load(x.id), own.loadOwned(x.id)]);
+			own.episodesChanged();
 			episodes = [];
 		} catch (e) {
 			toasts.push(t('discover.leftovers.matchFailed'), 'fail', { body: message(e) });

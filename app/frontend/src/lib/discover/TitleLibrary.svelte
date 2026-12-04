@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { untrack } from 'svelte';
 	import { ask } from '#lib/ui/ask.svelte.ts';
 	import { serverWords } from '#lib/core/i18n/server-words.ts';
 	import { t, appLocale } from '#lib/core/i18n/i18n.svelte.ts';
@@ -241,6 +242,17 @@
 
 	const chosenGroup = $derived(owned?.show?.episode_group ?? null);
 	const eo = new EpisodeOrder(() => ({ id: owned?.id, show: !!owned?.show, manage, order: owned?.show?.episode_order ?? 'aired', chosen: chosenGroup, orders }), (body) => void putTitle(body, 'order'));
+
+	// Files matched, undone, rescanned or renamed elsewhere on the page: drop what is cached and reload the open seasons.
+	let seenRev = 0;
+	$effect(() => {
+		const rev = own.episodesRev;
+		if (rev === seenRev) return;
+		seenRev = rev;
+		const id = untrack(() => owned?.id);
+		seasonEps = {};
+		if (id) for (const n of untrack(() => [...openSeasons])) void loadSeason(id, n);
+	});
 
 	// A new order renumbers the seasons, so loaded episodes are dropped; the rename preview is offered, never run.
 	function afterGroupChange(id: number, rename: boolean) {

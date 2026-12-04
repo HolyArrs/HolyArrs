@@ -22,6 +22,8 @@ export function createOwnedTitle() {
 		let owned = $state<TitleView | null>(null);
 		let ownedEvents = $state<EventRecord[]>([]);
 		let ownedFor = 0;
+		// Bumped when files were matched, undone, rescanned or renamed, so the Library tab reloads its open seasons.
+		let episodesRev = $state(0);
 		async function loadOwned(id: number) {
 			ownedFor = id;
 			try {
@@ -270,6 +272,12 @@ export function createOwnedTitle() {
 		},
 		get moreMenu() {
 			return moreMenu;
+		},
+		get episodesRev() {
+			return episodesRev;
+		},
+		episodesChanged() {
+			episodesRev++;
 		},
 		loadOwned,
 		setTab,
