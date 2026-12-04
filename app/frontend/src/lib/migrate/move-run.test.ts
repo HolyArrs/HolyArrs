@@ -50,4 +50,13 @@ describe('moveNow on a stale plan', () => {
 		expect(ctx.actionError).toBe('boom');
 		expect(ctx.confirmMove).toBe(false);
 	});
+	it('stays quiet when the new plan marked a folder or failed (that shows its own message)', async () => {
+		for (const over of [{ ruleErrors: 1 }, { planError: 'bad' }]) {
+			const ctx = ctxOf({ planning: true, ...over });
+			setTimeout(() => (ctx.planning = false), 100);
+			await createMoveRun(ctx).moveNow();
+			expect(ctx.confirmMove).toBe(false);
+			expect(ctx.actionError).toBe('');
+		}
+	});
 });

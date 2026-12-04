@@ -32,7 +32,8 @@ export function createMoveRun(ctx: { moves: Move[]; picked: number[]; [key: stri
 				if (ctx.destroyed || ctx.tryFailed || ctx.gone) return;
 			}
 			await settled();
-			if (ctx.destroyed || ctx.step !== 'choose') return;
+			// A failed plan or a folder the new plan marked shows its own message.
+			if (ctx.destroyed || ctx.step !== 'choose' || ctx.planError || ctx.ruleErrors > 0) return;
 			if (!ctx.dry || ctx.stale) {
 				ctx.actionError = t('migrate.stillBeingPlanned');
 				return;
