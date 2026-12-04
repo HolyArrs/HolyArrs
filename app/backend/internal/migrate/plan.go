@@ -50,6 +50,10 @@ type builder struct {
 	label string
 	paths []pathRow // usable path rewrites from every app, placed by pathMaps
 	srcs  []srcSeen // Sources planned, to find the same one from another app
+	// outsideAdded counts folders planned for titles outside root folders.
+	outsideAdded int
+	roots        []FolderPlan // every app's root folders (OldPath, Kind)
+	parents      []string     // the current app's outside parent folders (old paths)
 }
 
 // waitFrom is one app's untagged default wait rule as Pick rules waits.
@@ -199,6 +203,11 @@ func BuildPlan(in []Input, ch Choices) *Plan {
 	copies := map[Kind]map[string]bool{}
 	for _, x := range sorted {
 		if x.Snap != nil {
+			for _, f := range x.Snap.Folders {
+				if op := oldPath(f.Path); op != "" {
+					b.roots = append(b.roots, FolderPlan{OldPath: op, Kind: libraryKind(x.Snap.Kind)})
+				}
+			}
 			if copies[x.Snap.Kind] == nil {
 				copies[x.Snap.Kind] = map[string]bool{}
 			}
