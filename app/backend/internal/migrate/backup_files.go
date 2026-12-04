@@ -14,6 +14,7 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
 
@@ -214,6 +215,27 @@ func (b *backup) hasRoom(size int64) error {
 		return ErrNoSpace
 	}
 	return nil
+}
+
+// tempLeftAfter is how old a backup or upload copy in the temp folder must
+// be before SweepTemp removes it: past the longest upload (slowRead's two
+// hours) and read, so a read still running in another HolyArrs is spared.
+const tempLeftAfter = 6 * time.Hour
+
+// SweepTemp removes the backup and upload copies a stop left in dir
+// (holyarrs-move-*, holyarrs-upload-*). Each can hold a whole database, and
+// a container restart keeps its temp folder.
+func SweepTemp(dir string, now time.Time) {
+	for _, pat := range []string{"holyarrs-move-*", "holyarrs-upload-*"} {
+		found, _ := filepath.Glob(filepath.Join(dir, pat))
+		for _, p := range found {
+			fi, err := os.Lstat(p)
+			if err != nil || !fi.IsDir() || now.Sub(fi.ModTime()) < tempLeftAfter {
+				continue
+			}
+			_ = os.RemoveAll(p)
+		}
+	}
 }
 
 // freeSpace is swapped in tests.

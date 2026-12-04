@@ -7,6 +7,7 @@ import (
 	"os"
 	"path/filepath"
 	"testing"
+	"time"
 )
 
 // TestBigDatabaseCap: a database may be bigger than the cap for other files
@@ -74,5 +75,36 @@ func TestBigDatabaseNeedsRoom(t *testing.T) {
 	freeSpace = func(string) int64 { return -1 } // unknown: carry on
 	if _, err := Read(context.Background(), file(Radarr, p)); err != nil {
 		t.Fatalf("unknown free space: %v", err)
+	}
+}
+
+// TestSweepTemp: copies a stop left behind are removed once old; fresh ones
+// (a read still running) and other folders stay.
+func TestSweepTemp(t *testing.T) {
+	dir := t.TempDir()
+	now := time.Now()
+	mk := func(name string, age time.Duration) string {
+		p := filepath.Join(dir, name)
+		if err := os.MkdirAll(p, 0o700); err != nil {
+			t.Fatal(err)
+		}
+		_ = os.WriteFile(filepath.Join(p, "radarr.db"), []byte("x"), 0o600)
+		if err := os.Chtimes(p, now.Add(-age), now.Add(-age)); err != nil {
+			t.Fatal(err)
+		}
+		return p
+	}
+	oldMove, oldUp := mk("holyarrs-move-1", 7*time.Hour), mk("holyarrs-upload-2", 7*time.Hour)
+	fresh, other := mk("holyarrs-move-3", time.Minute), mk("someone-else", 9*time.Hour)
+	SweepTemp(dir, now)
+	for _, p := range []string{oldMove, oldUp} {
+		if _, err := os.Stat(p); !os.IsNotExist(err) {
+			t.Errorf("%s left", p)
+		}
+	}
+	for _, p := range []string{fresh, other} {
+		if _, err := os.Stat(p); err != nil {
+			t.Errorf("%s removed", p)
+		}
 	}
 }
