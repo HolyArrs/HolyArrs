@@ -195,21 +195,7 @@ var renameCrash func(stage string) error
 // inspection still knows. A label the release name gave stays, as it is the
 // finer of the two (DTS-HD MA against the inspection's DTS).
 func addMediaLabels(f mediafiles.File, fa *mediafiles.NameFacts) {
-	if fa.Audio == "" {
-		if ac, ok := f.MediaInfo["audio_codec"].(string); ok && ac != "" {
-			fa.Audio = mediafiles.AudioLabel(ac)
-		}
-	}
-	if fa.Channels == "" {
-		if ch, ok := f.MediaInfo["audio_channels"].(string); ok {
-			fa.Channels = ch
-		}
-	}
-	if fa.HDR == "" {
-		if h, ok := f.MediaInfo["hdr"].(string); ok && h != "" {
-			fa.HDR = mediafiles.HDRLabel(h)
-		}
-	}
+	fa.AddMedia(f.MediaInfo)
 	if v, ok := f.MediaInfo["french_version"].(string); ok {
 		fa.AddFrenchVersion(v)
 	}
