@@ -35125,6 +35125,15 @@
             "schema": {
               "type": "integer"
             }
+          },
+          {
+            "description": "Only the Releases of this Source.",
+            "in": "query",
+            "name": "source_id",
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
           }
         ],
         "responses": {
@@ -35142,6 +35151,22 @@
                           "items": {
                             "format": "int64",
                             "type": "integer"
+                          },
+                          "type": "array"
+                        },
+                        "sources": {
+                          "description": "The Sources of all the Releases listed, whatever the page or source_id.",
+                          "items": {
+                            "properties": {
+                              "id": {
+                                "format": "int64",
+                                "type": "integer"
+                              },
+                              "name": {
+                                "type": "string"
+                              }
+                            },
+                            "type": "object"
                           },
                           "type": "array"
                         }
@@ -35162,7 +35187,7 @@
                 }
               }
             },
-            "description": "Bad slot_id, item_id, season or version_id."
+            "description": "Bad slot_id, item_id, season, version_id or source_id."
           },
           "404": {
             "content": {
