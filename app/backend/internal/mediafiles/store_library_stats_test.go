@@ -272,4 +272,25 @@ func TestLibraryStatFilesMatchBuckets(t *testing.T) {
 	if err != nil || len(music.Files) != 0 {
 		t.Fatalf("music with an extension-based container: %+v, %v", music, err)
 	}
+	// Every bucket lists as many files as it counts.
+	for _, k := range statKinds {
+		for _, f := range statFacts {
+			for _, b := range kindOf(t, st, k.name).Facts[f.key] {
+				n, after := 0, int64(0)
+				for {
+					page, err := libraryStatFiles(ctx, s, k.title, f, b.Value, after)
+					if err != nil {
+						t.Fatal(err)
+					}
+					n += len(page.Files)
+					if after = page.Next; after == 0 {
+						break
+					}
+				}
+				if n != b.Files {
+					t.Errorf("%s %s %s lists %d files, counts %d", k.name, f.key, b.Value, n, b.Files)
+				}
+			}
+		}
+	}
 }

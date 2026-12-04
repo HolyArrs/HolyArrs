@@ -40,19 +40,18 @@
 		}
 		return real.length ? real : all.slice(0, 1);
 	});
-	type FileBucket = 'unknown' | 'unchecked';
 	type StatFile = { id: number; title: string; path: string };
 	const uncheckedFact = $derived(shown?.facts.resolution?.some((b) => b.value === 'unchecked') ? 'resolution' : 'container');
 	const unchecked = $derived(shown?.facts[uncheckedFact]?.find((b) => b.value === 'unchecked')?.files ?? 0);
 
 	let filesOpen = $state(false);
-	let fileFilter = $state.raw<{ kind: string; fact: string; bucket: FileBucket }>();
+	let fileFilter = $state.raw<{ kind: string; fact: string; bucket: string }>();
 	let fileRows = $state<StatFile[]>([]);
 	let nextFile = $state(0);
 	let filesPending = $state(false);
 	let filesError = $state('');
 
-	function openFiles(kind: string, fact: string, bucket: FileBucket) {
+	function openFiles(kind: string, fact: string, bucket: string) {
 		fileFilter = { kind, fact, bucket };
 		fileRows = [];
 		results = [];
@@ -190,11 +189,7 @@
 								{/if}
 								<span class="bar" aria-hidden="true"><i style="transform: scaleX({shown.files ? b.files / shown.files : 0})"></i></span>
 								<span class="num">
-									{b.files.toLocaleString()} · {bytes(b.bytes)}
-									{#if b.value === 'unknown' || b.value === 'unchecked'}
-										{@const bucket = b.value}
-										<button type="button" class="file-link" onclick={() => openFiles(shown.kind, f, bucket)} aria-label={`${t('library.stats.viewFiles')} · ${valueLabel(f, bucket, t)} · ${t('library.stats.fact.' + f)}`}>{t('library.stats.viewFiles')}</button>
-									{/if}
+									<button type="button" class="file-link" onclick={() => openFiles(shown.kind, f, b.value)} title={t('library.stats.viewFiles')} aria-label={`${t('library.stats.viewFiles')} · ${valueLabel(f, b.value, t)} · ${t('library.stats.fact.' + f)} · ${b.files.toLocaleString()}`}>{b.files.toLocaleString()} · {bytes(b.bytes)}</button>
 								</span>
 							</li>
 						{/each}

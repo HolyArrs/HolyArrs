@@ -20185,14 +20185,11 @@
             }
           },
           {
-            "description": "List files for this bucket. Requires kind and fact.",
+            "description": "List the files of this bucket: any value the stats give for the fact, such as flac or 1.0. Requires kind and fact.",
             "in": "query",
             "name": "bucket",
             "schema": {
-              "enum": [
-                "unknown",
-                "unchecked"
-              ],
+              "pattern": "^[a-z0-9.+]+$",
               "type": "string"
             }
           },

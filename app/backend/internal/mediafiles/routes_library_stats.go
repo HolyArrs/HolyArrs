@@ -27,7 +27,7 @@ func (h *Handlers) libraryStatFiles(w http.ResponseWriter, r *http.Request) {
 	kindIndex := slices.IndexFunc(statKinds, func(k struct{ title, name string }) bool { return k.name == kindName })
 	factIndex := slices.IndexFunc(statFacts, func(f statFact) bool { return f.key == factKey })
 	after, err := libraryCopyInt(r, "after", 0)
-	if err != nil || kindIndex < 0 || factIndex < 0 || (value != "unknown" && value != "unchecked") {
+	if err != nil || kindIndex < 0 || factIndex < 0 || !statValue.MatchString(value) {
 		webserver.Fail(w, http.StatusBadRequest, "invalid Library stats file filter")
 		return
 	}
