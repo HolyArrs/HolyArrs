@@ -1787,3 +1787,74 @@ func TestUndoReportDoesNotCountRequestsTheImportOnlyFound(t *testing.T) {
 		t.Fatal("the request the first import made is gone")
 	}
 }
+
+// One album or pressing we cannot match must not drop the artist's other
+// choices (#1354); it is skipped and named, and a rerun changes nothing more.
+func TestCompatibilityMusicPolicyKeepsChoicesAroundMissingAlbum(t *testing.T) {
+	l := newMoveLab(t)
+	ctx := context.Background()
+	const aMBID, bMBID, goneMBID = "11111111-1111-1111-1111-111111111111", "44444444-4444-4444-4444-444444444444", "99999999-9999-9999-9999-999999999999"
+	var titleID, partA, partB, wanted int64
+	err := l.st.Write(ctx, func(tx *sql.Tx) error {
+		var err error
+		titleID, err = database.Insert(tx, "titles", &mediafiles.Title{Kind: "artist", Name: "Artist", SortName: "artist", Aliases: []string{},
+			SourceIDs: map[string]string{"musicbrainz": "056e4f3e-d505-4dad-8ec1-d04f521cbb56"}, MetadataSource: "musicbrainz",
+			KeepUpToDate: true, NewPartsPolicy: "all", ReleaseGate: "released", MusicTypes: []string{"album"}, WhyAdded: "migration",
+			Artwork: []string{}, Status: "running", State: "active", GateDriver: "none", MusicSecondary: []string{"studio"}, MusicStatuses: []string{"official"}}, domain.System)
+		if err != nil {
+			return err
+		}
+		for i, mb := range []string{aMBID, bMBID} {
+			id, e := database.Insert(tx, "parts", &mediafiles.Part{TitleID: titleID, Kind: "album", Name: "Album", KeepUpToDate: true,
+				SourceIDs: map[string]string{"musicbrainz": mb}, Pressings: []mediafiles.Pressing{}, SecondaryTypes: []string{}, Included: true}, domain.System)
+			if e != nil {
+				return e
+			}
+			if i == 0 {
+				partA = id
+				if wanted, e = database.Insert(tx, "pressings", &domain.AlbumPressing{PartID: id, MBID: "22222222-2222-2222-2222-222222222222", Name: "Wanted", Formats: []string{}, Tracks: []domain.PressingTrack{}, ChosenBy: "auto"}, domain.System); e != nil {
+					return e
+				}
+			} else {
+				partB = id
+			}
+		}
+		return nil
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	var moveID int64
+	if err := l.st.Write(ctx, func(tx *sql.Tx) error {
+		res, e := tx.Exec("INSERT INTO moves (created_at, owner_id, state) VALUES (?,1,'running')", database.FormatTime(time.Now().UTC()))
+		if e == nil {
+			moveID, e = res.LastInsertId()
+		}
+		return e
+	}); err != nil {
+		t.Fatal(err)
+	}
+	r := &run{m: l.mv, ctx: ctx, by: domain.Actor{Kind: "user", ID: 1}, move: moveID}
+	item := Item{Key: "title:artist:partial", Title: &TitlePlan{Kind: "artist", ID: "mbid:056e4f3e-d505-4dad-8ec1-d04f521cbb56", Music: &MusicPolicyPlan{Albums: []MusicAlbumPlan{
+		{MBID: goneMBID, KeepUpToDate: false},
+		{MBID: aMBID, KeepUpToDate: false, PressingMBID: "22222222-2222-2222-2222-222222222222"},
+		{MBID: bMBID, KeepUpToDate: false, PressingMBID: "55555555-5555-5555-5555-555555555555"},
+	}}}}
+	res, detail := r.title(item)
+	if res != ResChanged {
+		t.Fatalf("partial policy: %s %s", res, detail)
+	}
+	if !strings.Contains(detail, "2 skipped") || !strings.Contains(detail, goneMBID) {
+		t.Fatalf("report does not name the skipped choices: %s", detail)
+	}
+	if n := l.count(t, "SELECT count(*) FROM pressings WHERE id = ? AND chosen = 1", wanted); n != 1 {
+		t.Fatal("matching pressing choice was dropped")
+	}
+	if n := l.count(t, "SELECT count(*) FROM parts WHERE id IN (?, ?) AND keep_up_to_date = 0", partA, partB); n != 2 {
+		t.Fatal("matching album choices were dropped, or the album with a missing pressing lost its own choice")
+	}
+	// A rerun is harmless.
+	if res, detail = r.title(item); res != ResChanged && res != ResAlready {
+		t.Fatalf("rerun: %s %s", res, detail)
+	}
+}

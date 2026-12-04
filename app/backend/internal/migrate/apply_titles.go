@@ -75,6 +75,7 @@ func (r *run) title(it Item) (string, string) {
 		if r.dry {
 			return ResChange, "keeps its imported artist and album choices"
 		}
+		var skipped []string
 		err := r.m.Store.Write(r.ctx, func(tx *sql.Tx) error {
 			before, err := captureMusicState(tx, id, t.Music)
 			if err != nil {
@@ -83,7 +84,7 @@ func (r *run) title(it Item) (string, string) {
 			if _, err = tx.Exec("UPDATE titles SET keep_up_to_date = ? WHERE id = ?", t.KeepUpToDate, id); err != nil {
 				return err
 			}
-			if err = r.applyMusicPolicyTx(tx, id, t.Music); err != nil {
+			if skipped, err = r.applyMusicPolicyTx(tx, id, t.Music); err != nil {
 				return err
 			}
 			after, err := captureMusicState(tx, id, t.Music)
@@ -94,7 +95,7 @@ func (r *run) title(it Item) (string, string) {
 			aj, _ := json.Marshal(after)
 			return r.markTx(tx, it.Key, "music_policy", id, string(bj), string(aj))
 		})
-		return result(err, ResChanged, "kept imported artist and album choices")
+		return result(err, ResChanged, "kept imported artist and album choices"+skippedNote(skipped))
 	}
 	lib := filepath.FromSlash(t.Library)
 	dir := filepath.Join(lib, t.Folder)
@@ -302,6 +303,7 @@ func (r *run) title(it Item) (string, string) {
 	// keeps what was read from its name and the file.
 	_ = r.recordQualities(id, t)
 	pr := r.presetID(t.Preset, t.Kind)
+	var musicSkipped []string
 	err = r.m.Store.Write(r.ctx, func(tx *sql.Tx) error {
 		// A show whose seasons differ stays not kept up to date until the
 		// owner places its files and turns it on.
@@ -309,7 +311,8 @@ func (r *run) title(it Item) (string, string) {
 			return err
 		}
 		if t.Music != nil {
-			if err := r.applyMusicPolicyTx(tx, id, t.Music); err != nil {
+			var err error
+			if musicSkipped, err = r.applyMusicPolicyTx(tx, id, t.Music); err != nil {
 				return err
 			}
 		}
@@ -389,7 +392,7 @@ func (r *run) title(it Item) (string, string) {
 			d = fmt.Sprintf("%s. %d of its files were placed, since their air day and name match an episode here", d, placed)
 		}
 	}
-	d += fourKNote
+	d += fourKNote + skippedNote(musicSkipped)
 	if noFiles {
 		return ResCreated, d
 	}
@@ -530,7 +533,7 @@ func undoAskSettingsTx(ctx context.Context, tx *sql.Tx, old, moved askSettingsMa
 	return nil
 }
 
-func (r *run) applyMusicPolicyTx(tx *sql.Tx, titleID int64, p *MusicPolicyPlan) error {
+func (r *run) applyMusicPolicyTx(tx *sql.Tx, titleID int64, p *MusicPolicyPlan) ([]string, error) {
 	types, _ := json.Marshal(p.AlbumTypes)
 	secondary, _ := json.Marshal(p.SecondaryTypes)
 	statuses, _ := json.Marshal(p.ReleaseStatuses)
@@ -546,39 +549,62 @@ func (r *run) applyMusicPolicyTx(tx *sql.Tx, titleID int64, p *MusicPolicyPlan) 
 		music_statuses = CASE WHEN json_array_length(?) > 0 THEN ? ELSE music_statuses END,
 		updated_at = ?, updated_by = ? WHERE id = ? AND kind = 'artist'`,
 		newAlbums, string(types), string(types), string(secondary), string(secondary), string(statuses), string(statuses), now, string(who), titleID); err != nil {
-		return err
+		return nil, err
 	}
+	// One album or pressing we cannot match must not undo the rest: it is
+	// skipped, named, and every other choice is kept.
+	var skipped []string
 	for _, album := range p.Albums {
 		var partID int64
 		if err := tx.QueryRow(`SELECT id FROM parts WHERE title_id = ? AND kind = 'album' AND json_extract(source_ids, '$.musicbrainz') = ? AND dropped_at IS NULL`,
 			titleID, album.MBID).Scan(&partID); errors.Is(err, sql.ErrNoRows) {
-			return fmt.Errorf("album %s is not in the adopted artist; its monitoring choice was not applied", album.MBID)
+			skipped = append(skipped, "album "+album.MBID+" is not in our data")
+			continue
 		} else if err != nil {
-			return err
+			return nil, err
 		}
 		if _, err := tx.Exec("UPDATE parts SET keep_up_to_date = ?, updated_at = ?, updated_by = ? WHERE id = ?", album.KeepUpToDate, now, string(who), partID); err != nil {
-			return err
+			return nil, err
 		}
 		if _, err := tx.Exec("UPDATE items SET keep_up_to_date = ?, updated_at = ?, updated_by = ? WHERE part_id = ?", album.KeepUpToDate, now, string(who), partID); err != nil {
-			return err
+			return nil, err
 		}
 		if album.PressingMBID == "" {
 			continue
 		}
 		var pressingID int64
 		if err := tx.QueryRow("SELECT id FROM pressings WHERE part_id = ? AND mbid = ? AND dropped_at IS NULL", partID, album.PressingMBID).Scan(&pressingID); errors.Is(err, sql.ErrNoRows) {
-			return fmt.Errorf("pressing %s is not in album %s; its watched choice was not applied", album.PressingMBID, album.MBID)
+			skipped = append(skipped, "album "+album.MBID+": its pressing isn't in our data; the album's own choice was kept")
+			continue
 		} else if err != nil {
-			return err
+			return nil, err
 		}
 		if _, err := tx.Exec("UPDATE pressings SET chosen = 0, updated_at = ?, updated_by = ? WHERE part_id = ? AND chosen = 1", now, string(who), partID); err != nil {
-			return err
+			return nil, err
 		}
 		if _, err := tx.Exec("UPDATE pressings SET chosen = 1, chosen_by = 'person', updated_at = ?, updated_by = ? WHERE id = ?", now, string(who), pressingID); err != nil {
-			return err
+			return nil, err
 		}
 	}
-	return nil
+	return skipped, nil
+}
+
+// skippedNote names the choices an import could not match, a few by name
+// and the rest by count, so a big discography keeps one short line.
+func skippedNote(skipped []string) string {
+	if len(skipped) == 0 {
+		return ""
+	}
+	const show = 3
+	list := skipped
+	if len(list) > show {
+		list = list[:show]
+	}
+	n := fmt.Sprintf("; kept the other choices, %d skipped: %s", len(skipped), strings.Join(list, "; "))
+	if len(skipped) > show {
+		n += fmt.Sprintf("; and %d more", len(skipped)-show)
+	}
+	return n
 }
 
 // fourKOnlyKept marks a title kept up to date for its 4K copy alone.
