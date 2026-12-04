@@ -250,4 +250,9 @@ describe('approveSnapshot', () => {
 		expect(snap({ hold: true })).not.toBe(snap());
 		expect(snap({ l: ['512', '2', '', ''] })).not.toBe(snap());
 	});
+	it('reads a limit typed in a number box, which comes back as a number or null', () => {
+		const typed = approveSnapshot(['/data/movies', ''], 'whisper:9000', false, [null, 2, undefined, '']);
+		expect(typed).toBe(snap());
+		expect(approveSnapshot(['/data/movies', ''], 'whisper:9000', false, [512, 2, null, null])).not.toBe(snap());
+	});
 });
