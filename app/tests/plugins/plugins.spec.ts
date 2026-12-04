@@ -485,7 +485,7 @@ for (const [width, height] of [[1366, 768], [1280, 800], [375, 844]]) {
 		await expect(panel).toHaveAttribute('data-id', 'failed-start');
 		await expect(panel.getByTestId('plugin-main-start')).toBeEnabled();
 		await expect(panel.getByTestId('plugin-hint')).toContainText('stopped on its own');
-		await expect(panel.getByTestId('plugin-hint').getByRole('link', { name: 'Logs' })).toHaveAttribute('href', '/settings/logs?q=plugin%20failed-start%3A');
+		await expect(panel.getByRole('link', { name: 'Logs' })).toHaveAttribute('href', '/settings/logs?q=plugin%20failed-start%3A');
 		await noSidewaysScroll(page);
 		await page.screenshot({ path: test.info().outputPath(`states-dialog-${width}.png`) });
 		// Folders: Start waits for the required one, which offers the Library's folders, and the why sits on its own line.

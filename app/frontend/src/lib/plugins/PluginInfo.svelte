@@ -3,7 +3,6 @@
 	// One dialog (P6b): a header band with logo, name, developers and buttons, then detail chips, About and Can access; it fits 1366 x 768 without scrolling.
 	import type { Snippet } from 'svelte';
 	import { t, appLocale } from '#lib/core/i18n/i18n.svelte.ts';
-	import { to } from '#lib/core/paths.ts';
 	import { bytes, date } from '#lib/core/format.ts';
 	import Icon from '#lib/ui/Icon.svelte';
 	import IconButton from '#lib/ui/IconButton.svelte';
@@ -12,7 +11,7 @@
 	import ScopeDetails from './ScopeDetails.svelte';
 	import PluginPagesLinks from './PluginPagesLinks.svelte';
 	import PluginActivity from './PluginActivity.svelte';
-	import { abilities, categoryLabel, categoryOf, developers, pluginAbout, pluginState, exitedOnItsOwn, offReason, safeLink, noLockNotice, shownName, shownVersion, freshUpdate, shortCount, shortDate, pluginIcon, devPicture, devLink, isProject, brokenPics as broken, showsSigned } from './view.ts';
+	import { abilities, categoryLabel, categoryOf, developers, pluginAbout, pluginState, offReason, safeLink, noLockNotice, shownName, shownVersion, freshUpdate, shortCount, shortDate, pluginIcon, devPicture, devLink, isProject, brokenPics as broken, showsSigned } from './view.ts';
 	import Avatar from '#lib/ui/Avatar.svelte';
 	import ClampText from './ClampText.svelte';
 	import type { Plugin, PluginOverview } from './types.ts';
@@ -97,17 +96,7 @@
 			<div class="xs muted meta">
 				<span class="ccat">{categoryLabel(categoryOf(p))}</span>
 				{#if showsSigned(p)}<span class="signed" title={t('plugins.signedHint')} data-testid="plugin-signed"><Icon name="shield" size={13} />{t('plugins.signed')}</span>{/if}
-				{#if pluginState(p) === 'off' && p.disabled_reason}
-					<span class="schip" data-testid="plugin-hint">
-						<Icon name="pause" size={12} />
-						<span>{offReason(p.disabled_reason)}</span>
-						{#if exitedOnItsOwn(p.disabled_reason)}
-							<a href={to(`/settings/logs?q=${encodeURIComponent(`plugin ${p.id}:`)}`)}>{t('settings.logs.title')}</a>
-						{/if}
-					</span>
-				{:else if badge}
-					<Badge label={badge} />
-				{/if}
+				{#if pluginState(p) === 'off' && p.disabled_reason}<span class="schip" data-testid="plugin-hint"><Icon name="pause" size={12} /><span>{offReason(p.disabled_reason)}</span></span>{:else if badge}<Badge label={badge} />{/if}
 			</div>
 		</div>
 	</header>
