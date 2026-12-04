@@ -148,7 +148,8 @@ func TestService_UndoSyncRefuses(t *testing.T) {
 	// A folder in the holding folder that links back into the Library is not
 	// the holding folder: the file it points at is neither read nor removed.
 	other := f.abs("The Lantern (2010)/other.en.srt")
-	if err := os.WriteFile(other, []byte("1\n00:00:01,000 --> 00:00:02,000\nother\n"), 0o644); err != nil {
+	const otherText = "1\n00:00:01,000 --> 00:00:02,000\nother\n"
+	if err := os.WriteFile(other, []byte(otherText), 0o644); err != nil {
 		t.Fatal(err)
 	}
 	link := f.abs(importer.HoldingDir + "/link")
@@ -167,8 +168,8 @@ func TestService_UndoSyncRefuses(t *testing.T) {
 	if _, err := s.UndoSync(ctx, s1.ID, domain.System); !errors.Is(err, ErrNoUndo) {
 		t.Fatalf("through a link: %v", err)
 	}
-	if _, err := os.Lstat(other); err != nil || readText(t, f.abs(rel)) != synced {
-		t.Fatalf("the linked file was touched: %v", err)
+	if readText(t, other) != otherText || readText(t, f.abs(rel)) != synced {
+		t.Fatal("the linked file or the subtitle was touched")
 	}
 
 	// A noted place outside the holding folder is never read.
