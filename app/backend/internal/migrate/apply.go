@@ -180,6 +180,15 @@ func LoadPlan(ctx context.Context, st *database.Store, ids []int64, ch Choices) 
 		}
 		in = append(in, Input{ID: id, Snap: s})
 	}
+	if rows, err := st.Read().QueryContext(ctx, "SELECT path, kind FROM library_folders ORDER BY id"); err == nil {
+		for rows.Next() {
+			var f FolderPlan
+			if rows.Scan(&f.Path, &f.Kind) == nil {
+				ch.Libraries = append(ch.Libraries, f)
+			}
+		}
+		rows.Close()
+	}
 	return BuildPlan(in, ch), nil
 }
 
