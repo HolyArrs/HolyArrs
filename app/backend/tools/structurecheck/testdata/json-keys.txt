@@ -344,6 +344,7 @@ candidate
 candidates
 cap
 caps
+card
 card_art
 card_logo
 cards

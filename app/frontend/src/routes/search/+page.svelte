@@ -759,8 +759,7 @@
 	.results-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; margin-bottom: -12px; }
 	.results-head .count { margin: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.results-head :global(.ui-seg) { flex: none; }
-	.results { display: flex; flex-direction: column; gap: 32px; min-width: 0; transition: opacity var(--dur-fast) var(--ease-out); }
-	.results.holding { opacity: 0.6; }
+	.results { display: flex; flex-direction: column; gap: 32px; min-width: 0; transition: opacity var(--dur-fast) var(--ease-out); } .results.holding { opacity: 0.6; }
 	.h2 { margin: 0; font: var(--t-title3); }
 	.sec { margin: 0; font: var(--t-title2); letter-spacing: var(--t-title2-track); }
 	.h1 { margin: 0; font: var(--t-title1); letter-spacing: -0.02em; }
@@ -772,23 +771,20 @@
 	@media (max-width: 899px) { .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; } }
 	@media (max-width: 599px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
 	.browse-section { display: flex; flex-direction: column; gap: 16px; margin-top: 16px; }
-	.browse-section:first-of-type { margin-top: 0; }
-	.browse-section h3 { margin: 0; }
+	.browse-section:first-of-type { margin-top: 0; } .browse-section h3 { margin: 0; }
 	/* Ghost tiles use the shared skeleton shimmer (tokens.css .sk), sized like BrowseTile. */
 	.ghost { aspect-ratio: 3 / 4; border-radius: 16px; }
 	.more .tiles { width: 100%; }
 	.grid-sk { min-width: 0; }
 	.results-sk { display: flex; flex-direction: column; gap: 32px; min-width: 0; }
-	.mood-head { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin-bottom: 8px; }
-	.mood-head p { margin: 0; }
+	.mood-head { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin-bottom: 8px; } .mood-head p { margin: 0; }
 	.mood { display: flex; flex-direction: column; gap: 16px; }
 	.muted { color: var(--text-muted); }
 	.recent { display: flex; flex-direction: column; gap: 12px; }
 	/* The same head as a Shelf row: the name at the left, its action at the right edge like See all. */
 	.recent-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 	.clear-all { display: inline-flex; align-items: center; min-height: 44px; flex: none; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--accent-text); font: var(--t-callout); font-weight: 500; cursor: pointer; }
-	.clear-all:hover { text-decoration: underline; text-underline-offset: 3px; }
-	.clear-all:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+	.clear-all:hover { text-decoration: underline; text-underline-offset: 3px; } .clear-all:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 	.chips { display: flex; flex-wrap: wrap; gap: 8px; }
 	.people-chips { margin: 0 0 16px; }
 	.more { min-height: 40px; display: grid; place-items: center; padding: 16px 0; }
