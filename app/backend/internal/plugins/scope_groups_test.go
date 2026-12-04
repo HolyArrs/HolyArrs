@@ -25,7 +25,9 @@ func TestScopeGroups(t *testing.T) {
 		{"botcheck", []string{"sources.botcheck"}, []ScopeGroup{{ID: "network", Change: true, Scopes: []string{"sources.botcheck"}, Warnings: []string{"forward"}}}},
 		{"ratings", []string{"sources.metadata"}, []ScopeGroup{{ID: "network", Change: true, Scopes: []string{"sources.metadata"}, Warnings: []string{"ratings"}}}},
 		{"subtitle site", []string{"sources.subtitles"}, []ScopeGroup{{ID: "network", Change: true, Scopes: []string{"sources.subtitles"}, Warnings: []string{"subtitles"}}}},
-		{"title sections", []string{"pages.title-section"}, []ScopeGroup{{ID: "network", Change: true, Scopes: []string{"pages.title-section"}, Warnings: []string{"sections"}}}},
+		{"pages only, no outside access words (#1425)", []string{"pages.add", "pages.home-widget"}, []ScopeGroup{{ID: "pages", Change: true, Scopes: []string{"pages.add", "pages.home-widget"}}}},
+		{"assistant tools", []string{"assistant.tools"}, []ScopeGroup{{ID: "pages", Change: true, Scopes: []string{"assistant.tools"}}}},
+		{"title sections", []string{"pages.title-section"}, []ScopeGroup{{ID: "pages", Change: true, Scopes: []string{"pages.title-section"}, Warnings: []string{"sections"}}}},
 		{"downloader", []string{"sources.downloader"}, []ScopeGroup{{ID: "network", Change: true, Scopes: []string{"sources.downloader"}, Warnings: []string{"downloader"}}}},
 	} {
 		if got := scopeGroups(&Access{Actions: c.actions}); !reflect.DeepEqual(got, c.want) {
