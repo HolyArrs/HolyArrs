@@ -44,19 +44,35 @@ func (h *Handlers) readUpload(w http.ResponseWriter, r *http.Request) {
 		webserver.Fail(w, http.StatusBadRequest, "send the app as ?kind= and the backup file's name as ?name=")
 		return
 	}
+	// A database, or a backup zip holding one, may be as big as a database;
+	// every other file keeps the small cap. Each file inside a zip is capped
+	// again when it is copied out.
+	lim := h.Limits.orDefault()
+	most := lim.MaxFile
+	switch strings.ToLower(filepath.Ext(name)) {
+	case ".db", ".sqlite", ".sqlite3", ".zip":
+		most = lim.MaxDB
+	}
+	if free := freeSpace(dir); r.ContentLength > 0 && free >= 0 && free < r.ContentLength+freeMargin {
+		webserver.Fail(w, http.StatusInsufficientStorage, ErrNoSpace.Error())
+		return
+	}
 	f, err := os.OpenFile(p, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o600)
 	if err != nil {
 		webserver.Internal(w, "migrate", err)
 		return
 	}
-	most := h.Limits.orDefault().MaxFile
 	body := &slowRead{r: http.MaxBytesReader(w, r.Body, most), rc: http.NewResponseController(w)}
-	_, err = io.Copy(f, body)
+	// A body without a length is checked against the free space as it comes.
+	_, err = io.Copy(&roomWriter{w: f, dir: dir}, body)
 	if cerr := f.Close(); err == nil {
 		err = cerr
 	}
 	var big *http.MaxBytesError
 	switch {
+	case errors.Is(err, ErrNoSpace):
+		webserver.Fail(w, http.StatusInsufficientStorage, ErrNoSpace.Error())
+		return
 	case errors.As(err, &big):
 		webserver.Fail(w, http.StatusRequestEntityTooLarge, ErrTooBig.Error())
 		return
@@ -100,4 +116,25 @@ func (d *slowRead) Read(p []byte) (int, error) {
 	}
 	_ = d.rc.SetReadDeadline(until)
 	return d.r.Read(p)
+}
+
+// roomWriter fails with ErrNoSpace once the folder dir has less than
+// freeMargin free, checked every roomEvery bytes written.
+type roomWriter struct {
+	w    io.Writer
+	dir  string
+	sent int64
+}
+
+const roomEvery = 256 << 20
+
+func (r *roomWriter) Write(p []byte) (int, error) {
+	if r.sent/roomEvery != (r.sent+int64(len(p)))/roomEvery {
+		if free := freeSpace(r.dir); free >= 0 && free < freeMargin {
+			return 0, ErrNoSpace
+		}
+	}
+	n, err := r.w.Write(p)
+	r.sent += int64(n)
+	return n, err
 }

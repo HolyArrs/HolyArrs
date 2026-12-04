@@ -804,6 +804,7 @@
 	"server.migrate.announced": "معلن",
 	"server.migrate.another-app-sends-this-client-folder": "تطبيق آخر يرسل مجلد هذا العميل إلى مكان آخر؛ لا يُستورد أي منهما، أضف الصحيح بنفسك",
 	"server.migrate.another-backup-is-being-read-try": "تتم قراءة نسخة احتياطية أخرى؛ حاول مرة أخرى عند انتهائها",
+	"server.migrate.not-enough-free-space-in-the-temp": "لا توجد مساحة فارغة كافية في المجلد المؤقت لنسخ قاعدة البيانات",
 	"server.migrate.app-wide-settings-of-the-old": "إعدادات التطبيق القديم العامة لا تُستورد؛ اضبط افتراضيات الطلبات في الإعدادات > قواعد الطلبات",
 	"server.migrate.applied-only-to-titles-tagged-holyarrs": "تُطبَّق فقط على الأعمال الموسومة {tags}؛ الاستيراد لا ينقل الوسوم، لذا لم تُستورد أوقات انتظارها ({values})؛ اضبطها على نسخة من قواعد الاختيار إن احتاجتها تلك الأعمال",
 	"server.migrate.artist-and-album-choices-restored": "أُعيدت اختيارات الفنان والألبوم",

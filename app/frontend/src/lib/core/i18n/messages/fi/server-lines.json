@@ -800,6 +800,7 @@
 	"server.migrate.announced": "julkistettu",
 	"server.migrate.another-app-sends-this-client-folder": "toinen sovellus lähettää tämän asiakkaan kansion muualle; kumpaakaan ei tuoda, lisää oikea itse",
 	"server.migrate.another-backup-is-being-read-try": "toista varmuuskopiota luetaan; yritä uudelleen, kun se on valmis",
+	"server.migrate.not-enough-free-space-in-the-temp": "väliaikaisessa kansiossa ei ole tarpeeksi vapaata tilaa tietokannan kopioimiseen",
 	"server.migrate.app-wide-settings-of-the-old": "vanhan sovelluksen koko sovelluksen asetuksia ei tuoda; aseta Pyyntöjen oletukset kohdassa Asetukset > Pyyntösäännöt",
 	"server.migrate.applied-only-to-titles-tagged-holyarrs": "sovellettu vain nimikkeisiin, joilla on tunniste {tags}; tuonti ei tuo tunnisteita mukanaan, joten sen odotuksia ({values}) ei tuotu; aseta ne valintasääntöjen kopiolle, jos nuo nimikkeet tarvitsevat niitä",
 	"server.migrate.artist-and-album-choices-restored": "artistin ja albumin valinnat palautettu",

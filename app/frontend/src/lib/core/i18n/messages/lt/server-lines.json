@@ -800,6 +800,7 @@
 	"server.migrate.announced": "paskelbta",
 	"server.migrate.another-app-sends-this-client-folder": "kita programa siunčia šį kliento aplanką kitur; nė vienas neimportuotas, pridėkite tinkamą patys",
 	"server.migrate.another-backup-is-being-read-try": "skaitoma kita atsarginė kopija; bandykite dar kartą, kai ji baigsis",
+	"server.migrate.not-enough-free-space-in-the-temp": "laikinajame aplanke nepakanka laisvos vietos duomenų bazei nukopijuoti",
 	"server.migrate.app-wide-settings-of-the-old": "visos senosios programos nustatymai neimportuojami; Užsakymų numatytuosius nustatykite skiltyje Nustatymai > Užsakymų taisyklės",
 	"server.migrate.applied-only-to-titles-tagged-holyarrs": "taikoma tik kūriniams su žymomis {tags}; importas neperkelia žymų, todėl jos laukimai ({values}) neimportuoti; jei šiems kūriniams reikia, nustatykite juos Pasirinkimo taisyklių kopijoje",
 	"server.migrate.artist-and-album-choices-restored": "atlikėjų ir albumų pasirinkimai atkurti",

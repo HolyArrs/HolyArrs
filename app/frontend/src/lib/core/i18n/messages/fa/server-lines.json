@@ -800,6 +800,7 @@
 	"server.migrate.announced": "اعلام‌شده",
 	"server.migrate.another-app-sends-this-client-folder": "برنامه دیگری این پوشه کلاینت را جای دیگری می‌فرستد؛ هیچ‌کدام وارد نمی‌شود، درستش را خودت اضافه کن",
 	"server.migrate.another-backup-is-being-read-try": "پشتیبان دیگری در حال خواندن است؛ وقتی تمام شد دوباره امتحان کن",
+	"server.migrate.not-enough-free-space-in-the-temp": "فضای خالی کافی در پوشه موقت برای کپی کردن پایگاه داده وجود ندارد",
 	"server.migrate.app-wide-settings-of-the-old": "تنظیمات سراسری برنامه قدیمی وارد نمی‌شوند؛ پیش‌فرض‌های درخواست را زیر تنظیمات > قوانین درخواست تنظیم کن",
 	"server.migrate.applied-only-to-titles-tagged-holyarrs": "فقط برای عنوان‌های دارای برچسب {tags} اعمال می‌شد؛ وارد کردن برچسب‌ها را منتقل نمی‌کند، پس انتظارهایش ({values}) وارد نشد؛ اگر آن عنوان‌ها لازم دارند، روی یک کپی از قوانین انتخاب تنظیم‌شان کن",
 	"server.migrate.artist-and-album-choices-restored": "انتخاب‌های هنرمند و آلبوم بازیابی شد",
