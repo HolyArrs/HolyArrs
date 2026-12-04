@@ -224,6 +224,9 @@ func groupOfRead(dir, name string, depth int, read func(string) ([]os.DirEntry, 
 	if looseMovies(ents) >= 2 {
 		return ents, true
 	}
+	if letterGroupName(name) && letterGroupHolds(ents) {
+		return ents, true
+	}
 	for _, e := range ents {
 		if !e.IsDir() && videoExt[strings.ToLower(filepath.Ext(e.Name()))] {
 			return nil, false
@@ -252,6 +255,30 @@ func groupOfRead(dir, name string, depth int, read func(string) ([]os.DirEntry, 
 		}
 	}
 	return ents, withVideo >= 2
+}
+
+// letterGroupName says a folder is named like a letter group: one letter,
+// digit or "#" ("A", "7", "#"). A movie with a one-letter title keeps its year
+// in the name, so it never gets here.
+func letterGroupName(name string) bool {
+	r := []rune(name)
+	return len(r) == 1 && (r[0] == '#' || r[0] >= '0' && r[0] <= '9' || r[0] >= 'a' && r[0] <= 'z' || r[0] >= 'A' && r[0] <= 'Z')
+}
+
+// letterGroupHolds says a letter folder holds a movie to look inside for:
+// a folder that is not a disc or extras folder, or a loose movie file with a
+// year. It groups even when it holds a single movie or the movie folders have
+// no year in the name.
+func letterGroupHolds(ents []os.DirEntry) bool {
+	if looseMovies(ents) >= 1 {
+		return true
+	}
+	for _, e := range ents {
+		if e.IsDir() && ScanWants(e, "") && !partFolder(e.Name()) {
+			return true
+		}
+	}
+	return false
 }
 
 // A year range on a collection describes its contents, not one movie.
