@@ -4,6 +4,23 @@ All notable changes to HolyArrs are listed here. The format follows [Keep a Chan
 
 ## [Unreleased]
 
+## [1.3.24] - 2026-12-04
+### Changed
+- Pick rules: Preferred protocol first now wins over points, keeps its pick when a file arrives, and stops a second download of the same file on the other protocol. ([#1318](https://github.com/HolyArrs/HolyArrs/issues/1318))
+
+### Fixed
+- Importing a large Lidarr library no longer fails as too big, and an answer Lidarr cuts off now stops the import instead of skipping every album. ([#188](https://github.com/HolyArrs/HolyArrs/issues/188))
+- A Sonarr or Lidarr database over 1 GB can be imported, and a full temp folder gives a plain message. ([#1352](https://github.com/HolyArrs/HolyArrs/issues/1352))
+- The first click on Import starts the import, even right after you change a folder. ([#1353](https://github.com/HolyArrs/HolyArrs/issues/1353))
+- Lidarr import: one missing album or pressing no longer drops the artist's other choices, and the skipped ones are named. ([#1354](https://github.com/HolyArrs/HolyArrs/issues/1354))
+- Sonarr import: shows outside Sonarr's root folders come over in the Library folder that holds their parent folder. ([#1355](https://github.com/HolyArrs/HolyArrs/issues/1355))
+- A language word in a movie title, like "The Italian Job", no longer cuts the title and year. ([#1313](https://github.com/HolyArrs/HolyArrs/issues/1313))
+- Subtitles: built-in tracks of linked videos are read, and you can translate from them. ([#1429](https://github.com/HolyArrs/HolyArrs/issues/1429))
+- Plugins: one that only adds pages no longer says it can open HolyArrs to the internet, and Install opens the details first. ([#1425](https://github.com/HolyArrs/HolyArrs/issues/1425))
+
+### Thanks
+Thanks to @NotCavnfox for three fixes, to AlmostEpic89, steprog, GreyJoshy94, Sekaiji and misterdohl for the reports, and to numbleski and u/flippage on the forum and Reddit.
+
 ## [1.3.22] - 2026-12-03
 ### Fixed
 - Library episode lists and History show episode and show names in your language. ([#1251](https://github.com/HolyArrs/HolyArrs/issues/1251))
