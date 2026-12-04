@@ -86,6 +86,9 @@ test('test_row_12 closed, comment older than 30 days', () =>
   check(closed('COMPLETED', { closedAt: daysAgo(40), labels: ['✅ Done'], lastComment: them('Still happens', daysAgo(35)) }),
     { desk: null, add: [], remove: [] }));
 
+test('test_row_12 closed long ago keeps its labels', () =>
+  check(closed('COMPLETED', { closedAt: daysAgo(45), labels: ['🔧 Fixing'], lastComment: null }), { desk: null, add: [], remove: [] }));
+
 test('test_row_13 reopened: Done becomes Confirmed', () =>
   check(base({ stateReason: 'REOPENED', labels: ['✅ Done'] }), { desk: 'Bugs', add: ['👍 Confirmed'], remove: ['✅ Done'] }));
 

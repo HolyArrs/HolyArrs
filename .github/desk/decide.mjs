@@ -93,6 +93,9 @@ export function decide(issue, now = new Date()) {
     const fresh = afterClose && now.getTime() - Date.parse(c.createdAt) <= 30 * DAY;
     if (afterClose && !fresh) { out.desk = null; return out; } // row 12
     want = issue.stateReason === 'COMPLETED' ? [DONE] : []; // rows 9, 10, 24
+    // Row 12 also covers labels: issues closed more than 30 days ago keep theirs,
+    // so the sweep never relabels old history in bulk.
+    if (now.getTime() - Date.parse(issue.closedAt) > 30 * DAY) want = have;
     out.desk = fresh && someoneElseWaiting(issue) ? 'Reply' : null; // row 11
   } else {
     want = openStageLabels(issue);
