@@ -665,25 +665,7 @@ func (b *builder) titleList(s *Snapshot) {
 			}
 		}
 		if kind == "show" {
-			for _, f := range []struct {
-				key  string
-				in   map[string]string
-				into *string
-			}{{"show_type", showOrders, &tp.EpisodeOrder}, {"new_seasons", newSeasonChoices, &tp.NewSeasons}} {
-				if v := str(anyKey(t.Extra, f.key)); v != "" {
-					if c, ok := f.in[strings.ToLower(v)]; ok {
-						*f.into = c
-					} else {
-						b.not(GroupTitles, from+"."+f.key, clip(name, 140)+": "+f.key+" "+clip(v, 40), "unknown value "+clip(v, 40)+"; the show takes this server's default")
-					}
-				}
-			}
-			if tp.EpisodeOrder == library.OrderAbsolute || tp.EpisodeOrder == library.OrderDaily {
-				gateNote += "; episode order: " + tp.EpisodeOrder
-			}
-			if tp.NewSeasons == "none" {
-				gateNote += "; new seasons: none"
-			}
+			gateNote += b.showSettings(tp, t.Extra, from, name)
 		}
 		tp.Library, tp.Folder, tp.Unresolved = b.place(t)
 		b.titles[kind+":"+id] = name
