@@ -21,6 +21,10 @@ export function pluginState(p: Plugin): PluginState {
 	return p.running ? 'running' : 'stopped';
 }
 
+export function exitedOnItsOwn(reason: string): boolean {
+	return reason === 'stopped on its own' || reason.startsWith('stopped on its own (');
+}
+
 /** Why a plugin is off, in plain words: the backend's lock errors name kernel features, so they get the app's own wording. */
 export function offReason(reason: string): string {
 	if (reason.includes('(seccomp user-notify)')) return t('plugins.noNetCardTitle');

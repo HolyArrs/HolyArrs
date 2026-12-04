@@ -430,8 +430,7 @@ for (const [width, height] of [[1366, 768], [1280, 800], [375, 844]]) {
 			await expect(row('needs-newer').getByTestId('plugin-card-update')).toHaveCount(0);
 			await expect(row('needs-newer').getByTestId('plugin-card-stop')).toBeVisible();
 			await expect(row('not-yet')).toContainText('Needs HolyArrs 9.9.0 or newer');
-			await expect(row('failed-start').getByTestId('plugin-card-start')).toBeDisabled();
-			await expect(row('failed-start').getByTestId('plugin-card-start')).toHaveAttribute('title', /stopped on its own/);
+			await expect(row('failed-start').getByTestId('plugin-card-start')).toBeEnabled();
 			await expect(row('stopped').getByTestId('plugin-card-start')).toBeEnabled();
 			// Just installed, its required folder not chosen: the server refuses to start it, so Start says why.
 			await expect(row('needs-folder').getByTestId('plugin-card-start')).toBeDisabled();
@@ -484,8 +483,9 @@ for (const [width, height] of [[1366, 768], [1280, 800], [375, 844]]) {
 		await expect(panel.getByTestId('plugin-main-update')).toBeEnabled();
 		await page.evaluate(() => (location.hash = 'failed-start'));
 		await expect(panel).toHaveAttribute('data-id', 'failed-start');
-		await expect(panel.getByTestId('plugin-main-start')).toBeDisabled();
+		await expect(panel.getByTestId('plugin-main-start')).toBeEnabled();
 		await expect(panel.getByTestId('plugin-hint')).toContainText('stopped on its own');
+		await expect(panel.getByTestId('plugin-hint').getByRole('link', { name: 'Logs' })).toHaveAttribute('href', '/settings/logs?q=plugin%20failed-start%3A');
 		await noSidewaysScroll(page);
 		await page.screenshot({ path: test.info().outputPath(`states-dialog-${width}.png`) });
 		// Folders: Start waits for the required one, which offers the Library's folders, and the why sits on its own line.
