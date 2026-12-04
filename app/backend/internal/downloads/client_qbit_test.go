@@ -414,3 +414,40 @@ func startFake(t *testing.T) (*fakeQbit, string) {
 	t.Cleanup(s.Close)
 	return f, s.URL
 }
+
+// A client that errors on an add it took anyway (a timeout, or a stand-in whose
+// provider is busy) is looked up by hash, now and on a later recovery.
+func TestQbitAddLooksAgainAfterAnError(t *testing.T) {
+	f := newFake()
+	keep, adds := true, 0
+	s := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/api/v2/torrents/add" {
+			adds++
+			if keep {
+				f.set(hash, map[string]any{"name": "Dune", "category": "holyarrs", "state": "downloading"})
+			}
+			w.WriteHeader(http.StatusInternalServerError)
+			return
+		}
+		f.ServeHTTP(w, r)
+	}))
+	t.Cleanup(s.Close)
+	q, ctx := NewQbittorrent(s.URL, nil), context.Background()
+	req := AddRequest{URL: "magnet:?xt=urn:btih:" + hash, Category: "holyarrs", InfoHash: hash}
+	if id, err := q.Add(ctx, req); err != nil || id != hash {
+		t.Fatalf("taken despite the error: %q %v", id, err)
+	}
+	f.drop(hash)
+	keep = false
+	if _, err := q.Add(ctx, req); !errors.Is(err, ErrUncertain) {
+		t.Fatalf("missing after an error should be unknown, got %v", err)
+	}
+	req.ReconcileOnly = true
+	if _, err := q.Add(ctx, req); !errors.Is(err, ErrUncertain) || !errors.Is(err, ErrNotArrived) {
+		t.Fatalf("recovery of a missing torrent: %v", err)
+	}
+	f.set(hash, map[string]any{"name": "Dune", "category": "holyarrs", "state": "downloading"})
+	if id, err := q.Add(ctx, req); err != nil || id != hash || adds != 2 {
+		t.Fatalf("recovery %q %v, adds %d", id, err, adds)
+	}
+}
