@@ -5,6 +5,7 @@
 	import SegmentedControl from '#lib/ui/SegmentedControl.svelte';
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import Button from '#lib/ui/Button.svelte';
+	import IconButton from '#lib/ui/IconButton.svelte';
 	import Popover from '#lib/ui/Popover.svelte';
 	import { onMount } from 'svelte';
 	import { to } from '#lib/core/paths.ts';
@@ -173,7 +174,7 @@
 			<div class="tp-sheet tile"><span class="lab">{t('library.stats.titles')}</span><b>{shown.titles.toLocaleString()}</b></div>
 			<div class="tp-sheet tile"><span class="lab">{t('library.stats.fileCount')}</span><b>{shown.files.toLocaleString()}</b></div>
 			<div class="tp-sheet tile"><span class="lab">{t('library.stats.onDisk')}</span><b>{bytes(shown.bytes)}</b></div>
-			<div class="tp-sheet tile"><span class="lab">{t('library.stats.value.unchecked')}</span>{#if unchecked}<button type="button" class="file-link" onclick={() => openFiles(shown.kind, uncheckedFact, 'unchecked')}><b>{unchecked.toLocaleString()}</b><span>{t('library.stats.viewFiles')}</span></button>{:else}<b>0</b>{/if}</div>
+			<div class="tp-sheet tile"><span class="lab">{t('library.stats.value.unchecked')}</span><span class="with-list"><b>{unchecked.toLocaleString()}</b>{#if unchecked}<IconButton icon="list" size="sm" tipSide="below-end" label={`${t('library.stats.viewFiles')} · ${t('library.stats.value.unchecked')}`} onclick={() => openFiles(shown.kind, uncheckedFact, 'unchecked')} />{/if}</span></div>
 		</div>
 		<div class="grid">
 			{#each shownFacts as f (f)}
@@ -188,8 +189,9 @@
 									<span class="nm">{valueLabel(f, b.value, t)}</span>
 								{/if}
 								<span class="bar" aria-hidden="true"><i style="transform: scaleX({shown.files ? b.files / shown.files : 0})"></i></span>
-								<span class="num">
-									<button type="button" class="file-link" onclick={() => openFiles(shown.kind, f, b.value)} title={t('library.stats.viewFiles')} aria-label={`${t('library.stats.viewFiles')} · ${valueLabel(f, b.value, t)} · ${t('library.stats.fact.' + f)} · ${b.files.toLocaleString()}`}>{b.files.toLocaleString()} · {bytes(b.bytes)}</button>
+								<span class="num with-list">
+									{b.files.toLocaleString()} · {bytes(b.bytes)}
+									<IconButton icon="list" size="sm" tipSide="below-end" label={`${t('library.stats.viewFiles')} · ${valueLabel(f, b.value, t)} · ${t('library.stats.fact.' + f)}`} onclick={() => openFiles(shown.kind, f, b.value)} data-testid="stats-files" />
 								</span>
 							</li>
 						{/each}
@@ -306,7 +308,10 @@
 	.num { justify-self: end; color: var(--text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 	.num, .tile b { direction: ltr; unicode-bidi: isolate; }
 	.file-link { display: block; color: var(--accent); background: none; border: 0; padding: 2px 0; font: inherit; text-align: start; text-decoration: underline; cursor: pointer; }
-	.num .file-link { margin-inline-start: auto; }
+	.with-list { display: flex; align-items: center; gap: 4px; }
+	.tile .with-list { justify-content: space-between; }
+	/* The list button keeps its tap area without making its row taller. */
+	.with-list :global(.ui-ibtn) { margin-block: -8px; }
 	.check { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 16px; color: var(--text-muted); font: var(--t-callout); }
 	.result { margin-bottom: 24px; }
 	.result h3 { margin: 0 0 8px; font: var(--t-headline); }
