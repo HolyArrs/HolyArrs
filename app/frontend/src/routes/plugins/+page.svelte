@@ -235,8 +235,7 @@
 		!p.disabled_reason || p.disabled_reason === 'stopped by the owner' || p.disabled_reason === 'signed out by the owner' || (!!ov?.allow_no_file_lock && p.disabled_reason.includes('(Landlock)')) || (!!ov?.allow_no_net_lock && p.disabled_reason.includes('(seccomp user-notify)'));
 	const path = (p: Plugin) => `/plugins/${encodeURIComponent(p.id)}`;
 	// Install or update with the steps on the button: the list is read again while the engine works.
-	// An update that asks for more than the installed version asks first. A first install from a card opens
-	// the details first, so the access list is seen before anything runs (#1425).
+	// An update that asks for more than the installed version asks first; a first install opens the details first (#1425).
 	function install(p: Plugin) {
 		const adds = newAbilities(p);
 		if (adds.length) askAccess = { list: [p], adds };
