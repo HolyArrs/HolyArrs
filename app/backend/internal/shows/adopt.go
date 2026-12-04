@@ -741,12 +741,18 @@ func leftoverReason(af library.AdoptEpisodeFile, slots int) string {
 		return "episode_has_file"
 	case len(af.Keys) > 0:
 		return "episode_not_listed"
+	case strings.Contains(af.Why, "the numbers follow another layout") || strings.Contains(af.Why, "this file's numbers alone place nothing"):
+		// Other files of its season are numbered another way (outvoted, shaky).
+		return "season_numbered_otherwise"
 	case strings.Contains(af.Why, "no episode numbers"):
 		return "no_episode_numbers"
 	case strings.Contains(af.Why, "whole seasons"):
 		return "whole_season"
 	case strings.Contains(af.Why, "bigger file"):
 		return "bigger_file_same_episode"
+	case af.Check == checkDisagree && !strings.Contains(af.Why, "claims"):
+		// Its episode name is another episode's, or close to one.
+		return "name_disagrees"
 	}
 	return "episode_not_listed"
 }
