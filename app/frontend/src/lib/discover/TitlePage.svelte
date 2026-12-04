@@ -52,7 +52,7 @@
 	import type { MenuItem } from '#lib/ui/Menu.svelte';
 	import HideSheet from './HideSheet.svelte';
 	import CheckReleasesSheet from './CheckReleasesSheet.svelte';
-	import { chosenToast } from '#lib/mediafiles/index.ts';
+	import { chosenToast, LeavingBadge } from '#lib/mediafiles/index.ts';
 	import type { Choice, ReleaseView } from '#lib/core/types.ts';
 	import { hiddenPill, type Hide } from './hidden.ts';
 
@@ -507,7 +507,7 @@
 			statusLabel={hiddenShown(d) ? hiddenPill(d.hides ?? [], people) : ownedOn ? ownedOnWords(ownedOn) : d.neverAdd || d.ask ? heroPill(d).label : undefined}
 			vtName={tmdbArtName(d.kind, d.tmdb)}
 		>
-			{#snippet byline()}{#if owned}<AskedByLine {askers} />{#if ownState.kind !== 'have' && ownState.kind !== 'downloading'}<SearchOutcomeLine titleId={owned.id} />{/if}{/if}{/snippet}
+			{#snippet byline()}{#if owned}<AskedByLine {askers} /><LeavingBadge titleId={owned.id} />{#if ownState.kind !== 'have' && ownState.kind !== 'downloading'}<SearchOutcomeLine titleId={owned.id} />{/if}{/if}{/snippet}
 			{#snippet actions()}
 				{#if owned}
 					<ActionButton icon={ownState.kind === 'have' ? 'check' : ownState.kind === 'failed' ? 'refresh' : ownState.kind === 'downloading' ? 'download' : 'search'} label={ownState.label} caption={ownState.kind === 'failed' && manage ? t('discover.titlePage.retry') : ownState.kind === 'missing' && manage ? t('discover.titlePage.searchNow') : ownState.label} primary onclick={() => (manage && (ownState.kind === 'failed' || ownState.kind === 'missing') ? own.ownRun('search') : own.setTab('library'))} data-testid="hero-library" />
