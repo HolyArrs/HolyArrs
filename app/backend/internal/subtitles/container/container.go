@@ -11,6 +11,7 @@ import (
 	"os"
 	"strings"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
@@ -34,11 +35,15 @@ var (
 )
 
 // Probe lists the subtitle tracks of the file at path.
-// It opens regular files only, so links, folders and devices are refused.
+// It opens regular files only, so folders, devices and links are refused,
+// except a link to a plain file while links are followed.
 func Probe(path string) ([]Track, error) {
 	fi, err := os.Lstat(path)
 	if err != nil {
 		return nil, err
+	}
+	if linked, ok := importer.LinkedFile(path); ok {
+		fi = linked
 	}
 	if !fi.Mode().IsRegular() {
 		return nil, fmt.Errorf("%s: not a regular file", path)
