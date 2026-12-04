@@ -230,12 +230,24 @@ func SweepTemp(dir string, now time.Time) {
 		found, _ := filepath.Glob(filepath.Join(dir, pat))
 		for _, p := range found {
 			fi, err := os.Lstat(p)
-			if err != nil || !fi.IsDir() || now.Sub(fi.ModTime()) < tempLeftAfter {
+			if err != nil || !fi.IsDir() || now.Sub(newest(p, fi.ModTime())) < tempLeftAfter {
 				continue
 			}
 			_ = os.RemoveAll(p)
 		}
 	}
+}
+
+// newest is the latest change time of the folder p or any file in it
+// (a file still being written keeps its folder young).
+func newest(p string, t time.Time) time.Time {
+	entries, _ := os.ReadDir(p)
+	for _, e := range entries {
+		if fi, err := e.Info(); err == nil && fi.ModTime().After(t) {
+			t = fi.ModTime()
+		}
+	}
+	return t
 }
 
 // freeSpace is swapped in tests.

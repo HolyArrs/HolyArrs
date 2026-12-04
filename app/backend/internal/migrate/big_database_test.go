@@ -89,6 +89,7 @@ func TestSweepTemp(t *testing.T) {
 			t.Fatal(err)
 		}
 		_ = os.WriteFile(filepath.Join(p, "radarr.db"), []byte("x"), 0o600)
+		_ = os.Chtimes(filepath.Join(p, "radarr.db"), now.Add(-age), now.Add(-age))
 		if err := os.Chtimes(p, now.Add(-age), now.Add(-age)); err != nil {
 			t.Fatal(err)
 		}
@@ -96,13 +97,16 @@ func TestSweepTemp(t *testing.T) {
 	}
 	oldMove, oldUp := mk("holyarrs-move-1", 7*time.Hour), mk("holyarrs-upload-2", 7*time.Hour)
 	fresh, other := mk("holyarrs-move-3", time.Minute), mk("someone-else", 9*time.Hour)
+	// An old folder whose file is still being written stays.
+	busy := mk("holyarrs-upload-4", 8*time.Hour)
+	_ = os.Chtimes(filepath.Join(busy, "radarr.db"), now, now)
 	SweepTemp(dir, now)
 	for _, p := range []string{oldMove, oldUp} {
 		if _, err := os.Stat(p); !os.IsNotExist(err) {
 			t.Errorf("%s left", p)
 		}
 	}
-	for _, p := range []string{fresh, other} {
+	for _, p := range []string{fresh, other, busy} {
 		if _, err := os.Stat(p); err != nil {
 			t.Errorf("%s removed", p)
 		}
