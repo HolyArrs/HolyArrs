@@ -800,6 +800,7 @@
 	"server.migrate.announced": "tillkännagiven",
 	"server.migrate.another-app-sends-this-client-folder": "en annan app skickar den här klientmappen någon annanstans; ingen av dem importeras, lägg själv till rätt",
 	"server.migrate.another-backup-is-being-read-try": "en annan säkerhetskopia läses; försök igen när den är klar",
+	"server.migrate.not-enough-free-space-in-the-temp": "det finns inte tillräckligt med ledigt utrymme i den tillfälliga mappen för att kopiera databasen",
 	"server.migrate.app-wide-settings-of-the-old": "appövergripande inställningar i den gamla appen importeras inte; ange standardvalen för förfrågningar under Inställningar > Förfrågningsregler",
 	"server.migrate.applied-only-to-titles-tagged-holyarrs": "gäller bara titlar taggade {tags}; importen tar inte med taggar, så dess väntetider ({values}) importerades inte; ange dem på en kopia av valreglerna om de titlarna behöver dem",
 	"server.migrate.artist-and-album-choices-restored": "artist- och albumval återställdes",
