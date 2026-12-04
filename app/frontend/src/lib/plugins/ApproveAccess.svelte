@@ -79,6 +79,8 @@
 	async function save() {
 		if (busy || missing) return;
 		busy = true;
+		// What this save sends; a box changed while it is on the way stays unsaved.
+		const sent = snapshot();
 		try {
 			// Every folder is sent, so a cleared one is cleared on the server rather than left as it was.
 			const chosen = Object.fromEntries(folders.map((f) => [f.name, value(f.name)]));
@@ -92,7 +94,7 @@
 			}
 			body.limits = own;
 			await api.post(`/plugins/${encodeURIComponent(p.id)}/approve`, body);
-			saved = snapshot();
+			saved = sent;
 			toasts.push(t('plugins.accessSaved'), 'ok');
 		} catch (e) {
 			toasts.push(t('plugins.accessFailed'), 'fail', { body: message(e) });

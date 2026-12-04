@@ -62,6 +62,9 @@ type Service struct {
 
 	mu      sync.Mutex
 	clients map[int64]cached
+	// makeMu keeps the make cap's count and the enqueue together, so two
+	// searches at once can't both take the last place.
+	makeMu sync.Mutex
 }
 
 func (s *Service) event(ctx context.Context, e *domain.Event) {

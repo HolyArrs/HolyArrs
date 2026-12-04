@@ -146,7 +146,7 @@ func (s *Service) UndoSync(ctx context.Context, id int64, by domain.Actor) (Subt
 	}
 	held := filepath.Join(fc.lib, filepath.FromSlash(orig))
 	holding := filepath.Join(fc.lib, importer.HoldingDir)
-	if !strings.HasPrefix(filepath.Clean(held), holding+string(filepath.Separator)) || !importer.InsideReal(fc.lib, filepath.Dir(held)) {
+	if !strings.HasPrefix(filepath.Clean(held), holding+string(filepath.Separator)) || !importer.InsideReal(holding, filepath.Dir(held)) {
 		return row, ErrNoUndo
 	}
 	fi, err := os.Lstat(held)

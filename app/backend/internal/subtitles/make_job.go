@@ -86,41 +86,43 @@ func (s *Service) QueueMake(ctx context.Context, fileID int64, req MakeRequest) 
 		return errors.New("no job queue")
 	}
 	key := makeKey(fileID, req.Want)
-	if !req.ByHand {
-		live, err := jobs.LiveOf(ctx, s.Store.Read(), KindMake)
-		if err != nil {
-			return err
+	s.makeMu.Lock()
+	defer s.makeMu.Unlock()
+	live, err := jobs.LiveOf(ctx, s.Store.Read(), KindMake)
+	if err != nil {
+		return err
+	}
+	n := 0
+	for _, j := range live {
+		// Already live, under either of its two keys: the queue keeps the
+		// one there is, and a second would make the same subtitle twice.
+		if j.DedupeKey == key || j.DedupeKey == key+":wait" {
+			return nil
 		}
-		n := 0
-		for _, j := range live {
-			if j.DedupeKey == key || j.DedupeKey == key+":wait" {
-				n = -1 // already live: the queue keeps the one there is
-				break
-			}
-			if by, _ := j.Params["by_hand"].(bool); !by {
-				n++
-			}
+		if by, _ := j.Params["by_hand"].(bool); !by {
+			n++
 		}
-		if n >= makeCap {
-			return &errMakesFull{live: n}
-		}
+	}
+	if !req.ByHand && n >= makeCap {
+		return &errMakesFull{live: n}
 	}
 	return s.Enqueue(ctx, KindMake, &domain.Subject{Type: "file", ID: fileID}, makeParams(req), key)
 }
 
 // sweepRunning reports whether the scheduled search for missing subtitles is
 // running: its own Job, or a File search it queued, is still live.
-func (s *Service) sweepRunning(ctx context.Context) bool {
-	if own, err := jobs.LiveOf(ctx, s.Store.Read(), KindMissing); err != nil || len(own) > 0 {
-		return err == nil
+func (s *Service) sweepRunning(ctx context.Context) (bool, error) {
+	own, err := jobs.LiveOf(ctx, s.Store.Read(), KindMissing)
+	if err != nil || len(own) > 0 {
+		return len(own) > 0, err
 	}
-	searches, _ := jobs.LiveOf(ctx, s.Store.Read(), KindSearch)
+	searches, err := jobs.LiveOf(ctx, s.Store.Read(), KindSearch)
 	for _, j := range searches {
 		if sweep, _ := j.Params["sweep"].(bool); sweep {
-			return true
+			return true, nil
 		}
 	}
-	return false
+	return false, err
 }
 
 func makeKey(fileID int64, w Want) string {
@@ -146,8 +148,14 @@ func (s *Service) handleMake(ctx context.Context, r *jobs.Run) error {
 	fileID, by := r.Job.Subject.ID, jobActor(r)
 	// A make a search asked for waits while the scheduled search runs, and
 	// starts once it is done. A person's pick never waits.
-	if !req.ByHand && s.sweepRunning(ctx) {
-		return s.makeLater(ctx, r, req, "the scheduled subtitle search is running")
+	if !req.ByHand {
+		on, err := s.sweepRunning(ctx)
+		if err != nil {
+			return err // the queue tries this Job again
+		}
+		if on {
+			return s.makeLater(ctx, r, req, "the scheduled subtitle search is running")
+		}
 	}
 	res, err := s.Make(ctx, fileID, req, by)
 	if errors.Is(err, ErrNotFound) || errors.Is(err, ErrNotMain) || errors.Is(err, ErrMusic) || errors.Is(err, mediafiles.ErrLookOnly) {

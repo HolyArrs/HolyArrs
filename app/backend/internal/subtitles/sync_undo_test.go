@@ -145,6 +145,32 @@ func TestService_UndoSyncRefuses(t *testing.T) {
 		t.Fatal("a refused undo changed something")
 	}
 
+	// A folder in the holding folder that links back into the Library is not
+	// the holding folder: the file it points at is neither read nor removed.
+	other := f.abs("The Lantern (2010)/other.en.srt")
+	if err := os.WriteFile(other, []byte("1\n00:00:01,000 --> 00:00:02,000\nother\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	link := f.abs(importer.HoldingDir + "/link")
+	if err := os.MkdirAll(f.abs(importer.HoldingDir), 0o777); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Symlink(f.abs("The Lantern (2010)"), link); err != nil {
+		t.Fatal(err)
+	}
+	if err := f.st.Write(ctx, func(tx *sql.Tx) error {
+		_, err := tx.ExecContext(ctx, `UPDATE subtitles SET sync = json_set(sync, '$.original', ?) WHERE id = ?`, importer.HoldingDir+"/link/other.en.srt", s1.ID)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := s.UndoSync(ctx, s1.ID, domain.System); !errors.Is(err, ErrNoUndo) {
+		t.Fatalf("through a link: %v", err)
+	}
+	if _, err := os.Lstat(other); err != nil || readText(t, f.abs(rel)) != synced {
+		t.Fatalf("the linked file was touched: %v", err)
+	}
+
 	// A noted place outside the holding folder is never read.
 	for _, bad := range []string{"The Lantern (2010)/other.srt", "../outside.srt", importer.HoldingDir + "/../x.srt"} {
 		if err := f.st.Write(ctx, func(tx *sql.Tx) error {

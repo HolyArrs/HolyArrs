@@ -2,7 +2,6 @@ package subtitles
 
 import (
 	"context"
-	"errors"
 	"strings"
 	"testing"
 
@@ -74,10 +73,17 @@ func TestMakeCap_SearchWaitsPastTheCap(t *testing.T) {
 		t.Fatalf("next try %q %v", next, err)
 	}
 
-	// A make that is already live for this File and language is no new one,
-	// so a search may ask for it again at the cap.
-	if err := s.QueueMake(ctx, 9000, MakeRequest{Want: Want{Language: "de"}, SiteID: 1, SiteKey: "k"}); err != nil || len(*q) != 1 {
+	// A make that is already live for this File and language is no new one:
+	// asking again at the cap is no error, and queues nothing more.
+	if err := s.QueueMake(ctx, 9000, MakeRequest{Want: Want{Language: "de"}, SiteID: 1, SiteKey: "k"}); err != nil || len(*q) != 0 {
 		t.Fatalf("the live make itself: %v %+v", err, *q)
+	}
+	// Nor while it waits a minute under its second key: no second make.
+	*q = nil
+	waitReq := MakeRequest{Want: Want{Language: "fr"}, SiteID: 1, SiteKey: "audio-1"}
+	live.add(KindMake, f.ep1File, makeParams(waitReq), makeKey(f.ep1File, waitReq.Want)+":wait")
+	if err := s.QueueMake(ctx, f.ep1File, waitReq); err != nil || len(*q) != 0 {
+		t.Fatalf("queued beside its waiting make: %v %+v", err, *q)
 	}
 	// A person's pick is never held back by the cap.
 	*q = nil
@@ -99,8 +105,7 @@ func TestMakeCap_BelowTheCapQueues(t *testing.T) {
 	if err != nil || res.Outcomes[0].Result != "making" || len(*q) != 1 || (*q)[0].kind != KindMake {
 		t.Fatalf("%+v %v %+v", res, err, *q)
 	}
-	var full *errMakesFull
-	if err := s.QueueMake(ctx, 1, MakeRequest{Want: Want{Language: "es"}}); errors.As(err, &full) {
+	if err := s.QueueMake(ctx, 1, MakeRequest{Want: Want{Language: "es"}}); err != nil {
 		t.Fatalf("below the cap: %v", err)
 	}
 }
@@ -188,12 +193,12 @@ func TestMakePause_SweepMarksItsSearches(t *testing.T) {
 	}
 	// The real queue keeps the mark where sweepRunning reads it.
 	live := newLiveJobs(t, f)
-	if s.sweepRunning(ctx) {
-		t.Fatal("running with nothing queued")
+	if on, err := s.sweepRunning(ctx); on || err != nil {
+		t.Fatalf("running with nothing queued: %v", err)
 	}
 	live.add(KindSearch, f.movieFile, (*q)[0].params, "s")
-	if !s.sweepRunning(ctx) {
-		t.Fatal("the sweep's search not seen")
+	if on, err := s.sweepRunning(ctx); !on || err != nil {
+		t.Fatalf("the sweep's search not seen: %v", err)
 	}
 }
 

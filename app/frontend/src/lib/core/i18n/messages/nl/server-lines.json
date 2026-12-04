@@ -2504,5 +2504,5 @@
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} weigerde de download te verwijderen: {why}. HolyArrs vraagt het niet meer: verwijder hem opnieuw en houd de bestanden, of annuleer het verwijderen",
 	"server.downloads.removal-cancelled-the-download-stays-in": "Verwijderen geannuleerd; de download blijft in {name}",
 	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} albumkeuzes zijn hier nog niet, dus ze zijn overgeslagen: {names}. Zodra ze verschijnen, stel ze in op de artiestpagina",
-	"server.subtitles.put-back-the-timing-of-from": "De timing van {rel} teruggezet naar vóór het herstellen van de synchronisatie"
+	"server.subtitles.put-back-the-timing-of-from": "De timing van {rel} teruggezet naar die van vóór de synchronisatiecorrectie"
 }
