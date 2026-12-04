@@ -45,10 +45,35 @@ func LinkedFile(p string) (os.FileInfo, bool) {
 	// filesystem root is never a media file, nor is one whose target is
 	// another kind of file than its name says (a .mkv link to a database).
 	if real, err := filepath.EvalSymlinks(p); err != nil || UnsafeFolder(filepath.Dir(real), dataDir()) ||
-		!strings.EqualFold(filepath.Ext(real), filepath.Ext(p)) {
+		!strings.EqualFold(filepath.Ext(real), filepath.Ext(p)) && !inLinkTargets(real) {
 		return nil, false
 	}
 	return fi, true
+}
+
+// LinkTargets are folders a followed link may point into whatever its
+// target's name: streaming mounts (infinidysk, rclone-style stores) name
+// their files by id, with no extension. HOLYARRS_LINK_TARGETS lists them,
+// separated like PATH.
+var LinkTargets = filepath.SplitList(os.Getenv("HOLYARRS_LINK_TARGETS"))
+
+// inLinkTargets says whether real, a resolved path, is inside one of the
+// LinkTargets. A filesystem root or a folder overlapping the data folder is
+// never trusted, nor is a relative or missing one.
+func inLinkTargets(real string) bool {
+	for _, dir := range LinkTargets {
+		if !filepath.IsAbs(dir) {
+			continue
+		}
+		r, err := filepath.EvalSymlinks(dir)
+		if err != nil || UnsafeFolder(r, dataDir()) {
+			continue
+		}
+		if under(r, real) {
+			return true
+		}
+	}
+	return false
 }
 
 // hasDotDot says whether a path has a ".." part (with either separator).
