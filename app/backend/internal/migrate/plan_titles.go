@@ -3,6 +3,7 @@ package migrate
 import (
 	"fmt"
 	"path"
+	"path/filepath"
 	"slices"
 	"strconv"
 	"strings"
@@ -24,6 +25,16 @@ func (b *builder) place(t Title) (lib, folder, why string) {
 		}
 	}
 	if best < 0 {
+		// A series can live outside every root folder the old app lists
+		// (it keeps each one's full path). Its parent folder, seen through
+		// the path rules, may already be a Library folder here.
+		if parent, ok := MapPath(b.rules, path.Dir(op)); ok && parent != "/" && path.Base(op) != "" && !strings.HasPrefix(path.Base(op), ".") {
+			for _, l := range b.here {
+				if l.Kind == libraryKind(b.app) && path.Clean(filepath.ToSlash(l.Path)) == parent {
+					return filepath.ToSlash(l.Path), path.Base(op), ""
+				}
+			}
+		}
 		return "", "", "its folder " + op + " is in none of the library folders read"
 	}
 	f := b.folders[best]

@@ -1028,3 +1028,31 @@ func TestPlanTagsLeftBehindReason(t *testing.T) {
 		}
 	}
 }
+
+// A show outside every old root folder goes to the Library folder here that
+// holds its parent folder, through the path rules; otherwise it still asks.
+func TestPlanPlacesTitleOutsideRootFolders(t *testing.T) {
+	snap := func() []Input {
+		return []Input{{ID: 1, Snap: &Snapshot{Kind: Sonarr, Folders: []Folder{{Path: "/tv"}},
+			Titles: []Title{
+				{SourceID: 1, Kind: "show", Name: "Lost", IDs: map[string]string{"tvdb": "73739"}, Path: "/anime/Lost"},
+				{SourceID: 2, Kind: "show", Name: "Deep", IDs: map[string]string{"tvdb": "2"}, Path: "/anime/a/Deep"},
+				{SourceID: 3, Kind: "show", Name: "Far", IDs: map[string]string{"tvdb": "3"}, Path: "/other/Far"},
+			}}}}
+	}
+	libs := []FolderPlan{{Path: "/data/anime", Kind: "show"}, {Path: "/anime", Kind: "movie"}}
+	p := BuildPlan(snap(), Choices{Libraries: libs, PathRules: []PathRule{{From: "/anime", To: "/data/anime"}}})
+	if s := item(t, p, GroupTitles, "title:show:tvdb:73739").Title; s.Library != "/data/anime" || s.Folder != "Lost" {
+		t.Fatalf("placed %+v", s)
+	}
+	for _, from := range []string{"sonarr titles[1]", "sonarr titles[2]"} {
+		if n, ok := notMoved(p, from); !ok || !strings.Contains(n.Why, "none of the library folders") {
+			t.Fatalf("%s should still ask: %+v", from, n)
+		}
+	}
+	// Without the rule the parent is a movie folder here, not a show one.
+	p = BuildPlan(snap(), Choices{Libraries: libs})
+	if _, ok := notMoved(p, "sonarr titles[0]"); !ok {
+		t.Fatal("a folder of another kind must not take the show")
+	}
+}

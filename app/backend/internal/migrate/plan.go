@@ -18,6 +18,7 @@ type builder struct {
 	items    map[string]*Group
 	keys     map[string]bool
 	folders  []FolderPlan      // every folder planned (for title placement)
+	here     []FolderPlan      // Library folders already on this server (Path, Kind)
 	presets  map[string]string // app + profile id -> preset
 	imported map[string]bool   // Pick rules names made from a profile, not ready-made
 	// fourK says, per app profile, whether its cutoff aims for 2160p;
@@ -170,6 +171,7 @@ func BuildPlan(in []Input, ch Choices) *Plan {
 	for _, s := range ch.Skip {
 		b.skip[s] = true
 	}
+	b.here = ch.Libraries
 	b.leave = map[string]bool{}
 	for _, f := range ch.LeaveFolders {
 		if op := oldPath(f); op != "" {
