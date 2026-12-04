@@ -4,6 +4,18 @@ All notable changes to HolyArrs are listed here. The format follows [Keep a Chan
 
 ## [Unreleased]
 
+## [1.3.25] - 2026-12-04
+### Fixed
+- Library title pages open from the stored record while the metadata server is down, and fill in again without a reload. ([#1319](https://github.com/HolyArrs/HolyArrs/issues/1319))
+- The episode list updates after matching leftover files, undoing, renaming or moving a folder, without reloading the page. ([#1323](https://github.com/HolyArrs/HolyArrs/issues/1323))
+- Recently deleted: the badge counts only files still held, not ones already deleted with Delete now. ([#1348](https://github.com/HolyArrs/HolyArrs/issues/1348))
+- Title page: the Keep switch sits under the banner. ([#1349](https://github.com/HolyArrs/HolyArrs/issues/1349))
+- Sign-in keeps the session behind a proxy that always says https (such as Apache at /holyarrs), explains a dropped cookie, and the docs gain an Apache example. ([#1350](https://github.com/HolyArrs/HolyArrs/issues/1350))
+- A Library scan looks inside letter folders (A, B, ...) instead of matching them as movies. ([#1351](https://github.com/HolyArrs/HolyArrs/issues/1351))
+
+### Thanks
+Thanks to almostepic89, purewasabi, auskento and huuva on the forum for the reports.
+
 ## [1.3.24] - 2026-12-04
 ### Changed
 - Pick rules: Preferred protocol first now wins over points, keeps its pick when a file arrives, and stops a second download of the same file on the other protocol. ([#1318](https://github.com/HolyArrs/HolyArrs/issues/1318))
