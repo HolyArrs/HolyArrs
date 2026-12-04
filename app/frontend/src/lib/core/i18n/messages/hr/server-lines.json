@@ -2503,5 +2503,6 @@
 	"server.requests.the-owner-has-not-turned-on-2": "vlasnik nije uključio dodavanje na Plex popise za gledanje u Pravilima zahtjeva",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} je odbio ukloniti preuzimanje: {why}. HolyArrs prestaje tražiti: ponovno ga uklonite i zadržite datoteke ili otkažite uklanjanje",
 	"server.downloads.removal-cancelled-the-download-stays-in": "Uklanjanje otkazano; preuzimanje ostaje u {name}",
-	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} odabira albuma još nema ovdje pa su preskočeni: {names}. Kad se pojave, postavi ih na stranici izvođača"
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} odabira albuma još nema ovdje pa su preskočeni: {names}. Kad se pojave, postavi ih na stranici izvođača",
+	"server.subtitles.put-back-the-timing-of-from": "Vraćeno je vrijeme titla od prije ispravka sinkronizacije: {rel}"
 }

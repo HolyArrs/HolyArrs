@@ -2503,5 +2503,6 @@
 	"server.requests.the-owner-has-not-turned-on-2": "el propietari no ha activat afegir a les llistes de seguiment de Plex a les Regles de sol·licitud",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} s'ha negat a eliminar la baixada: {why}. HolyArrs deixa de demanar-ho: torna-la a eliminar conservant-ne els fitxers, o cancel·la l'eliminació",
 	"server.downloads.removal-cancelled-the-download-stays-in": "S'ha cancel·lat l'eliminació; la baixada es queda a {name}",
-	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} opcions d'àlbum encara no són aquí, així que s'han omès: {names}. Quan apareguin, configura-les a la pàgina de l'artista"
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} opcions d'àlbum encara no són aquí, així que s'han omès: {names}. Quan apareguin, configura-les a la pàgina de l'artista",
+	"server.subtitles.put-back-the-timing-of-from": "S'ha restablert el temps de {rel} d'abans de la correcció de sincronia"
 }

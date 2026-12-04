@@ -2503,5 +2503,6 @@
 	"server.requests.the-owner-has-not-turned-on-2": "เจ้าของยังไม่ได้เปิดการเพิ่มลงในรายการที่ต้องการดูของ Plex ในกฎการขอ",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} ปฏิเสธการลบการดาวน์โหลด: {why} HolyArrs จะหยุดขอ: ลบอีกครั้งโดยเก็บไฟล์ไว้ หรือยกเลิกการลบ",
 	"server.downloads.removal-cancelled-the-download-stays-in": "ยกเลิกการลบแล้ว การดาวน์โหลดยังอยู่ใน {name}",
-	"server.migrate.album-choices-are-not-here-yet": "{d}; ตัวเลือกอัลบั้ม {n} รายการยังไม่อยู่ที่นี่ จึงข้ามไป: {names} เมื่อปรากฏแล้ว ให้ตั้งค่าในหน้าศิลปิน"
+	"server.migrate.album-choices-are-not-here-yet": "{d}; ตัวเลือกอัลบั้ม {n} รายการยังไม่อยู่ที่นี่ จึงข้ามไป: {names} เมื่อปรากฏแล้ว ให้ตั้งค่าในหน้าศิลปิน",
+	"server.subtitles.put-back-the-timing-of-from": "คืนเวลาของ {rel} กลับไปเป็นก่อนการแก้การซิงก์แล้ว"
 }

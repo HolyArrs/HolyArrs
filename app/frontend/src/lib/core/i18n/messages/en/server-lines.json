@@ -2504,5 +2504,6 @@
 	"server.library.emptied-from-in-the-holding-folder-2": "Emptied {k} from {day} in the holding folder of {folder}",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} refused to remove the download: {why}. HolyArrs stops asking: remove it again keeping its files, or cancel the removal",
 	"server.downloads.removal-cancelled-the-download-stays-in": "Removal cancelled; the download stays in {name}",
-	"server.migrate.album-choices-are-not-here-yet": "{d}; skipped {n} album choices that are not here yet: {names}. Once they appear, set them on the artist page"
+	"server.migrate.album-choices-are-not-here-yet": "{d}; skipped {n} album choices that are not here yet: {names}. Once they appear, set them on the artist page",
+	"server.subtitles.put-back-the-timing-of-from": "Put back the timing of {rel} from before the Sync fix"
 }

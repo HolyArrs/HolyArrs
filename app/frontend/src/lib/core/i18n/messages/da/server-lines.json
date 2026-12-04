@@ -2503,5 +2503,6 @@
 	"server.requests.the-owner-has-not-turned-on-2": "ejeren har ikke slået tilføjelse til Plex-ønskelister til under Anmodningsregler",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} afviste at fjerne downloaden: {why}. HolyArrs holder op med at spørge: fjern den igen og behold filerne, eller annuller fjernelsen",
 	"server.downloads.removal-cancelled-the-download-stays-in": "Fjernelsen er annulleret; downloaden bliver i {name}",
-	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} albumvalg er her ikke endnu, så de blev sprunget over: {names}. Når de dukker op, så indstil dem på kunstnerens side"
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} albumvalg er her ikke endnu, så de blev sprunget over: {names}. Når de dukker op, så indstil dem på kunstnerens side",
+	"server.subtitles.put-back-the-timing-of-from": "Satte timingen for {rel} tilbage til før synkroniseringsrettelsen"
 }

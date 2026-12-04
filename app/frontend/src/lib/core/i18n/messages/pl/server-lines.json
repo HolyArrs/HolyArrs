@@ -2503,5 +2503,6 @@
 	"server.requests.the-owner-has-not-turned-on-2": "właściciel nie włączył dodawania do list obserwowanych w Plex w Regułach próśb",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} odmówił usunięcia pobierania: {why}. HolyArrs przestaje prosić: usuń je ponownie, zachowując pliki, albo anuluj usuwanie",
 	"server.downloads.removal-cancelled-the-download-stays-in": "Usuwanie anulowane; pobieranie zostaje w {name}",
-	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} wyborów albumów jeszcze tu nie ma, więc je pominięto: {names}. Gdy się pojawią, ustaw je na stronie wykonawcy"
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} wyborów albumów jeszcze tu nie ma, więc je pominięto: {names}. Gdy się pojawią, ustaw je na stronie wykonawcy",
+	"server.subtitles.put-back-the-timing-of-from": "Przywrócono czas sprzed korekty synchronizacji w: {rel}"
 }

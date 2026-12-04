@@ -33159,6 +33159,61 @@
         "x-holyarrs-scope": "write"
       }
     },
+    "/api/v1/subtitles/{id}/sync/undo": {
+      "post": {
+        "description": "Puts back the text a Sync fix replaced, from the holding folder, under the same name. The synced text goes to the holding folder in its place, and the row from before the fix comes back with its own sync, so an earlier fix can be undone in turn. Only a subtitle whose sync notes an original can be undone; subtitles synced before this route existed cannot.",
+        "operationId": "undoSyncSubtitle",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Subtitle"
+                }
+              }
+            },
+            "description": "The subtitle row as it was before the Sync fix, now present again."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No such subtitle."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not a subtitle file beside the video, no Sync fix to undo, or the text from before is no longer in the holding folder."
+          }
+        },
+        "summary": "Undo a subtitle timing fix",
+        "tags": [
+          "Subtitles"
+        ],
+        "x-holyarrs-part": "subtitles",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "write"
+      }
+    },
     "/api/v1/subtitles/{id}/turn-down": {
       "post": {
         "description": "Moves a fetched subtitle to the holding folder, never takes it again for this File, and queues a new search.",

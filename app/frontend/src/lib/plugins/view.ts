@@ -409,3 +409,9 @@ export function pluginBadge(p: Plugin): string {
 
 /** The Signed chip: plugins from the signed list only. A developer-folder plugin is unsigned and shows its Unsigned chip instead. */
 export const showsSigned = (p: Pick<Plugin, 'dev'>): boolean => !p.dev;
+
+// What the Your choices card would save, as one string, so the card can tell when something changed since it was loaded or saved.
+// Spaces around a folder and how the hosts are split don't count as changes; neither does an empty limit box versus one never filled.
+export function approveSnapshot(folders: string[], hosts: string, hold: boolean, limits: string[]): string {
+	return JSON.stringify({ f: folders.map((x) => x.trim()), h: hosts.split(/[\s,]+/).filter(Boolean), hold, l: limits.map((x) => x.trim()) });
+}

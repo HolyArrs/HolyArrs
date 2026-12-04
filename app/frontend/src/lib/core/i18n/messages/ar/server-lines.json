@@ -2503,5 +2503,6 @@
 	"server.requests.the-owner-has-not-turned-on-2": "لم يفعّل المالك الإضافة إلى قوائم مشاهدة Plex في قواعد الطلبات",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "رفض {name} إزالة التنزيل: {why}. يتوقف HolyArrs عن الطلب: أزِله مجددًا مع إبقاء ملفاته، أو ألغِ الإزالة",
 	"server.downloads.removal-cancelled-the-download-stays-in": "أُلغيت الإزالة؛ يبقى التنزيل في {name}",
-	"server.migrate.album-choices-are-not-here-yet": "{d}؛ {n} من اختيارات الألبومات غير موجودة هنا بعد، لذا تم تخطيها: {names}. عندما تظهر، اضبطها من صفحة الفنان"
+	"server.migrate.album-choices-are-not-here-yet": "{d}؛ {n} من اختيارات الألبومات غير موجودة هنا بعد، لذا تم تخطيها: {names}. عندما تظهر، اضبطها من صفحة الفنان",
+	"server.subtitles.put-back-the-timing-of-from": "أُعيد توقيت {rel} إلى ما كان عليه قبل إصلاح التزامن"
 }

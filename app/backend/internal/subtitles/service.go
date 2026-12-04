@@ -34,6 +34,7 @@ const (
 	EventFailed        = "subtitle_failed"
 	EventSitePaused    = "subtitle_site_paused"
 	EventSynced        = "subtitle_synced"
+	EventSyncUndone    = "subtitle_sync_undone"
 	EventTurnedDown    = "subtitle_turned_down"
 	EventHeldWithVideo = "subtitle_held"
 )
