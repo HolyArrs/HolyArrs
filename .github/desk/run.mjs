@@ -1,11 +1,11 @@
 // Reads issues from GitHub, asks decide() where each belongs, and writes only
-// what differs: the Desk field first, then stage labels. Used by desk.yml
+// what differs: the Desk and public Roadmap fields first, then stage labels. Used by desk.yml
 // (with the github-script client) and locally for a dry check:
 //   GH_TOKEN=$(gh auth token) node .github/desk/run.mjs --dry --all
 //   GH_TOKEN=$(gh auth token) node .github/desk/run.mjs --dry --issue 123
 // Issue and comment text is only compared, never executed.
 import { pathToFileURL } from 'node:url';
-import { decide, isBotLogin, DESK_FIELD, DESK_OPTIONS, OWNER_LOGIN } from './decide.mjs';
+import { decide, isBotLogin, DESK_FIELD, DESK_OPTIONS, ROADMAP_FIELD, ROADMAP_OPTIONS, OWNER_LOGIN } from './decide.mjs';
 
 export const PERMISSION_HINT = 'HolyArrs Bot needs org permission: Issue fields (write)';
 const DAY = 86400000;
@@ -63,7 +63,10 @@ export async function lastManualDeskAt(github, owner, repo, number) {
   } else events.push(...res.data);
   let at = null;
   for (const e of events) {
-    if ((e.event === 'issue_field_added' || e.event === 'issue_field_changed') && e.actor?.login === OWNER_LOGIN && !e.performed_via_github_app) {
+    // Roadmap moves never count. The timeline doesn't always say which field changed; when it
+    // does and it's Roadmap, skip it. Roadmap writes by the bot carry performed_via_github_app anyway.
+    const roadmapEvent = /IFSS_kgDOAwfbSA|"Roadmap"/.test(JSON.stringify(e.issue_field ?? e.field ?? e.issue_field_value ?? ''));
+    if ((e.event === 'issue_field_added' || e.event === 'issue_field_changed') && !roadmapEvent && e.actor?.login === OWNER_LOGIN && !e.performed_via_github_app) {
       if (!at || e.created_at > at) at = e.created_at;
     }
   }
@@ -72,6 +75,7 @@ export async function lastManualDeskAt(github, owner, repo, number) {
 
 function toIssue(node, comment, opts = {}) {
   const desk = node.issueFieldValues.nodes.find((v) => v?.field?.id === DESK_FIELD);
+  const roadmap = node.issueFieldValues.nodes.find((v) => v?.field?.id === ROADMAP_FIELD);
   return {
     isPR: false,
     gone: false,
@@ -84,6 +88,7 @@ function toIssue(node, comment, opts = {}) {
     labels: node.labels.nodes.map((l) => l.name),
     milestone: node.milestone?.title ?? null,
     currentDesk: desk?.name ?? null,
+    currentRoadmap: roadmap?.name ?? null,
     lastComment: comment && { author: comment.author?.login ?? null, isBot: false, createdAt: comment.createdAt, body: comment.body, hasMedia: hasMedia(comment.body) },
     lastManualDeskAt: null,
     lastCommentReactedByUs: false,
@@ -93,6 +98,7 @@ function toIssue(node, comment, opts = {}) {
 }
 
 const deskChanges = (issue, d) => d.desk !== undefined && (d.desk ?? null) !== (issue.currentDesk ?? null);
+const roadmapChanges = (issue, d) => d.roadmap !== undefined && (d.roadmap ?? null) !== (issue.currentRoadmap ?? null);
 
 // Decide for one fetched issue node, fetching reactions and the timeline only when they could matter.
 async function decideNode(github, owner, repo, node, now, opts = {}) {
@@ -112,16 +118,20 @@ async function decideNode(github, owner, repo, node, now, opts = {}) {
 
 async function apply(github, owner, repo, node, issue, d, dry, log) {
   const deskMove = deskChanges(issue, d);
-  if (!deskMove && !d.add.length && !d.remove.length) return false;
+  const roadmapMove = roadmapChanges(issue, d);
+  if (!deskMove && !roadmapMove && !d.add.length && !d.remove.length) return false;
   const parts = [];
   if (deskMove) parts.push(`${issue.currentDesk} -> ${d.desk}`);
+  if (roadmapMove) parts.push(`Roadmap ${issue.currentRoadmap} -> ${d.roadmap}`);
   if (d.add.length) parts.push(`+${d.add.join(', +')}`);
   if (d.remove.length) parts.push(`-${d.remove.join(', -')}`);
   log(`#${node.number}: ${parts.join(' | ')}`);
   if (dry) return true;
-  // Desk first, then labels: a cancelled run leaves a state the next run repairs.
-  if (deskMove) {
-    const fields = [d.desk === null ? { fieldId: DESK_FIELD, delete: true } : { fieldId: DESK_FIELD, singleSelectOptionId: DESK_OPTIONS[d.desk] }];
+  // Fields first (Desk and Roadmap in one mutation), then labels: a cancelled run leaves a state the next run repairs.
+  if (deskMove || roadmapMove) {
+    const fields = [];
+    if (deskMove) fields.push(d.desk === null ? { fieldId: DESK_FIELD, delete: true } : { fieldId: DESK_FIELD, singleSelectOptionId: DESK_OPTIONS[d.desk] });
+    if (roadmapMove) fields.push(d.roadmap === null ? { fieldId: ROADMAP_FIELD, delete: true } : { fieldId: ROADMAP_FIELD, singleSelectOptionId: ROADMAP_OPTIONS[d.roadmap] });
     try {
       await github.graphql(SET_FIELD, { issue: node.id, fields });
     } catch (e) {
@@ -178,7 +188,7 @@ export async function syncAll(github, owner, repo, { dry = false, log = console.
   const since = new Date(now.getTime() - 31 * DAY).toISOString();
   const nodes = [...(await listIssues(github, owner, repo, ['OPEN'], null)), ...(await listIssues(github, owner, repo, ['CLOSED'], since))];
   let changed = 0, unknown = 0, closedLabels = 0;
-  const counts = {};
+  const counts = {}, roadmapCounts = {};
   for (const node of nodes) {
     const { issue, d } = await decideNode(github, owner, repo, node, now);
     // Closed issues get their stage label when they close (the issue event).
@@ -187,13 +197,16 @@ export async function syncAll(github, owner, repo, { dry = false, log = console.
     if (issue.state === 'CLOSED' && (d.add.length || d.remove.length)) { closedLabels++; d.add = []; d.remove = []; }
     const final = d.desk === undefined ? issue.currentDesk : d.desk;
     if (final) counts[final] = (counts[final] ?? 0) + 1;
+    const rm = d.roadmap === undefined ? issue.currentRoadmap : d.roadmap;
+    if (rm) roadmapCounts[rm] = (roadmapCounts[rm] ?? 0) + 1;
     if (d.warn) { unknown++; log(`#${node.number}: ${d.warn}`); }
     if (await apply(github, owner, repo, node, issue, d, dry, log)) changed++;
   }
   const summary = `checked ${nodes.length}, changed ${changed}, unknown ${unknown}, closed with old stage labels ${closedLabels}` + (changed > 5 ? ' (more than 5 changes: events were missed)' : '');
   log(summary);
-  log(Object.keys(counts).sort().map((k) => `${k}: ${counts[k]}`).join(', '));
-  return { checked: nodes.length, changed, unknown, closedLabels, counts, summary };
+  log('Desk: ' + Object.keys(counts).sort().map((k) => `${k}: ${counts[k]}`).join(', '));
+  log('Roadmap: ' + Object.keys(roadmapCounts).sort().map((k) => `${k}: ${roadmapCounts[k]}`).join(', '));
+  return { checked: nodes.length, changed, unknown, closedLabels, counts, roadmapCounts, summary };
 }
 
 // A small client for local runs. In dry mode it refuses anything but reads.

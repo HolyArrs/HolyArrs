@@ -140,3 +140,33 @@ test('reopened event swaps Done for Confirmed, the sweep does not', async () => 
   await syncIssue(b, 'HolyArrs', 'HolyArrs', 7, { log: quiet, now: NOW, action: 'labeled' });
   assert.ok(!b.calls.some((c) => c[0] === 'POST'));
 });
+
+test('Desk and Roadmap go in one mutation, only when they differ', async () => {
+  const { ROADMAP_FIELD } = await import('./decide.mjs');
+  const n = node({ state: 'OPEN', stateReason: null, closedAt: null, milestone: { title: '1.3.30' },
+    issueFieldValues: { nodes: [{ name: 'Bugs', field: { id: DESK_FIELD } }, { name: 'Bugs', field: { id: ROADMAP_FIELD } }] } });
+  const gh = fake(n);
+  await syncIssue(gh, 'HolyArrs', 'HolyArrs', 7, { log: quiet, now: NOW });
+  assert.deepEqual(gh.calls, [['field', [{ fieldId: DESK_FIELD, singleSelectOptionId: 'IFSSO_kgDOBU5jQg' }, { fieldId: ROADMAP_FIELD, singleSelectOptionId: 'IFSSO_kgDOBU6cng' }]]]);
+  const n2 = node({ state: 'OPEN', stateReason: null, closedAt: null, milestone: { title: '1.3.30' },
+    issueFieldValues: { nodes: [{ name: 'Fixing', field: { id: DESK_FIELD } }, { name: 'Fixing', field: { id: ROADMAP_FIELD } }] } });
+  const gh2 = fake(n2);
+  assert.equal((await syncIssue(gh2, 'HolyArrs', 'HolyArrs', 7, { log: quiet, now: NOW })).changed, false);
+  assert.deepEqual(gh2.calls, []);
+});
+
+test('closed issue clears Roadmap', async () => {
+  const { ROADMAP_FIELD } = await import('./decide.mjs');
+  const gh = fake(node({ labels: { nodes: [{ name: '✅ Done' }] }, issueFieldValues: { nodes: [{ name: 'Fixing', field: { id: ROADMAP_FIELD } }] } }));
+  await syncIssue(gh, 'HolyArrs', 'HolyArrs', 7, { log: quiet, now: NOW });
+  assert.deepEqual(gh.calls, [['field', [{ fieldId: ROADMAP_FIELD, delete: true }]]]);
+});
+
+test('a Roadmap field event never counts as a hand move of Desk', async () => {
+  const { lastManualDeskAt } = await import('./run.mjs');
+  const ev = (extra) => ({ event: 'issue_field_changed', actor: { login: 'CoderLuii' }, performed_via_github_app: null, created_at: '2026-12-02T00:00:00Z', ...extra });
+  const gh = (data) => ({ async request() { return { data, headers: {} }; } });
+  assert.equal(await lastManualDeskAt(gh([ev({ issue_field: { id: 'IFSS_kgDOAwfbSA', name: 'Roadmap' } })]), 'HolyArrs', 'HolyArrs', 7), null);
+  assert.equal(await lastManualDeskAt(gh([ev({ performed_via_github_app: { slug: 'holyarrs-bot' } })]), 'HolyArrs', 'HolyArrs', 7), null);
+  assert.equal(await lastManualDeskAt(gh([ev({})]), 'HolyArrs', 'HolyArrs', 7), '2026-12-02T00:00:00Z');
+});

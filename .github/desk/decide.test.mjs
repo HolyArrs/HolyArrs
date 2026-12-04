@@ -203,3 +203,49 @@ test('test_thanks_with_question_words_is_reply', () => {
   for (const w of ['any', 'when', 'how', 'eta', 'also', 'could', 'can you', 'please']) assert.equal(isThanksOnly(`thanks ${w} x`, false), false, w);
   assert.equal(isThanksOnly('thanks, works now', false), true);
 });
+
+// Roadmap field (public): the stage without the "who answers next" layers.
+const roadmap = (issue) => decide(issue, NOW).roadmap;
+test('test_roadmap_options_match', async () => {
+  const { ROADMAP_OPTIONS, ROADMAP_FIELD } = await import('./decide.mjs');
+  assert.equal(ROADMAP_FIELD, 'IFSS_kgDOAwfbSA');
+  assert.deepEqual(ROADMAP_OPTIONS, { Fixing: 'IFSSO_kgDOBU6cng', Bugs: 'IFSSO_kgDOBU6cnw', Planned: 'IFSSO_kgDOBU6coA', Voting: 'IFSSO_kgDOBU6coQ' });
+});
+test('test_roadmap_reply_on_release_milestone_is_fixing', () => {
+  const d = decide(base({ milestone: '1.3.30', lastComment: them() }), NOW);
+  assert.equal(d.desk, 'Reply');
+  assert.equal(d.roadmap, 'Fixing');
+});
+test('test_roadmap_new_without_type_is_planned', () => {
+  const d = decide(base({ type: null }), NOW);
+  assert.equal(d.desk, 'New');
+  assert.equal(d.roadmap, 'Planned');
+});
+test('test_roadmap_needs_info_bug_is_bugs', () => {
+  const d = decide(base({ labels: ['❓ Needs info'] }), NOW);
+  assert.equal(d.desk, 'Waiting');
+  assert.equal(d.roadmap, 'Bugs');
+});
+test('test_roadmap_voting_and_planned', () => {
+  assert.equal(roadmap(base({ type: 'Feature', labels: ['🗳 Voting'] })), 'Voting');
+  assert.equal(roadmap(base({ type: 'Feature', labels: ['🗓 Planned'] })), 'Planned');
+  assert.equal(roadmap(base({ labels: ['🔨 Building'] })), 'Fixing');
+});
+test('test_roadmap_closed_is_cleared', () => {
+  assert.equal(roadmap(closed('COMPLETED', { currentRoadmap: 'Fixing' })), null);
+  assert.equal(roadmap(closed('NOT_PLANNED', { closedAt: daysAgo(40), lastComment: them('x', daysAgo(35)) })), null);
+});
+test('test_roadmap_not_frozen_by_hand_moved_desk', () => {
+  const d = decide(base({ labels: ['🔧 Fixing'], currentDesk: 'Planned', currentRoadmap: 'Planned', lastComment: them('ok', daysAgo(3)), lastManualDeskAt: daysAgo(2) }), NOW);
+  assert.equal(d.desk, undefined);
+  assert.equal(d.roadmap, 'Fixing');
+});
+test('test_roadmap_unknown_value_untouched', () => {
+  const d = decide(base({ currentRoadmap: 'Someday' }), NOW);
+  assert.equal(d.roadmap, undefined);
+  assert.match(d.warn, /Roadmap/);
+  assert.equal(d.desk, 'Bugs');
+});
+test('test_roadmap_pr_untouched', () => assert.equal(roadmap(base({ isPR: true })), undefined));
+test('test_roadmap_reopened_done_becomes_confirmed_bug', () =>
+  assert.equal(roadmap(base({ justReopened: true, labels: ['✅ Done'] })), 'Bugs'));
