@@ -329,7 +329,7 @@
 		}
 	}
 
-	const dotWord = $derived({ have: t('discover.calendar.inTheLibrary'), missing: t('discover.calendar.missing'), getting: t('discover.calendar.downloading'), problem: t('discover.calendar.needsAttention'), upcoming: t('discover.calendar.comingUp') });
+	const dotWord = $derived({ have: t('discover.calendar.inTheLibrary'), missing: t('discover.calendar.missing'), getting: t('discover.calendar.downloading'), problem: t('discover.calendar.needsAttention'), upcoming: t('discover.calendar.comingUp'), notkept: t('discover.titleLibrary.notKeptUpToDate') });
 
 	onMount(() => {
 		const mq = matchMedia('(max-width: 1023px)');

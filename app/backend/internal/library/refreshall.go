@@ -306,9 +306,10 @@ type CalendarEntry struct {
 	Runtime int    `json:"runtime,omitempty"` // minutes
 	Network string `json:"network,omitempty"`
 	// State is the main Version's Slot state of the episode. KeepUpToDate
-	// says the title is kept up to date, and an episode or album too.
+	// says the title is kept up to date, and an episode or album too; it is
+	// always sent, so a Library date not kept reads apart from a missing one.
 	State        string `json:"state,omitempty"`
-	KeepUpToDate bool   `json:"keep_up_to_date,omitempty"`
+	KeepUpToDate bool   `json:"keep_up_to_date"`
 	// Versions are every Version's Slot state of the episode (main first),
 	// only when the show has more than one Version.
 	Versions []VersionState `json:"versions,omitempty"`

@@ -18,8 +18,8 @@ export interface GridDay {
 /** Big picture cards day by day, or a compact list. */
 export type CalendarView = 'cards' | 'list';
 
-/** The status dot on a calendar item: in the Library, on its way (searching, downloading, bringing in), stuck (failed or waiting on a choice), missing (its day has passed), or still to come. */
-export type ItemDot = 'have' | 'getting' | 'problem' | 'missing' | 'upcoming';
+/** The status dot on a calendar item: in the Library, on its way (searching, downloading, bringing in), stuck (failed or waiting on a choice), missing (its day has passed), still to come, or not kept up to date (a Library title someone stopped keeping: never missing, never searched for in bulk, as the old apps leave unmonitored dates). */
+export type ItemDot = 'have' | 'getting' | 'problem' | 'missing' | 'upcoming' | 'notkept';
 
 // Slot states read as on the way or stuck; any other state falls to missing or still to come by its day.
 const gettingStates = new Set(['searching', 'chosen', 'downloading', 'importing', 'held']);
@@ -228,6 +228,7 @@ export function itemDot(e: CalendarEntry, today = ymd(new Date())): ItemDot {
 	const states = [e.state, ...(e.versions?.map((v) => v.state) ?? [])].filter((x): x is string => !!x);
 	if (states.some((x) => gettingStates.has(x))) return 'getting';
 	if (states.some((x) => problemStates.has(x))) return 'problem';
+	if (e.title_id && e.keep_up_to_date === false) return 'notkept';
 	return entryDay(e) < today ? 'missing' : 'upcoming';
 }
 

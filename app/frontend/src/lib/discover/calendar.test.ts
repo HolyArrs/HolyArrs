@@ -110,6 +110,23 @@ describe('status and filters', () => {
 		expect(got.map((e) => e.kind)).toEqual(['episode', 'digital']);
 		expect(missingToSearch([], '2026-10-21')).toEqual([]);
 	});
+	it('reads a Library date not kept up to date apart from missing, and leaves it out of the one search (#1088)', () => {
+		const off = (date: string, state?: string, kind = 'episode') => ({ ...ep(date, state), kind, keep_up_to_date: false }) as CalendarEntry;
+		expect(itemDot(off('2026-10-20', 'wanted'), '2026-10-21')).toBe('notkept');
+		expect(itemDot(off('2026-10-22', 'not_out_yet'), '2026-10-21')).toBe('notkept');
+		expect(itemDot(off('2026-10-20', 'missing', 'album'), '2026-10-21')).toBe('notkept');
+		expect(itemDot(off('2026-10-20', 'wanted', 'digital'), '2026-10-21')).toBe('notkept');
+		// What it has, what is on its way and what is stuck still say so.
+		expect(itemDot(off('2026-10-20', 'in_library'), '2026-10-21')).toBe('have');
+		expect(itemDot(off('2026-10-20', 'downloading'), '2026-10-21')).toBe('getting');
+		expect(itemDot(off('2026-10-20', 'failed'), '2026-10-21')).toBe('problem');
+		// Kept, or a followed show not in the Library yet (no title id, no flag), stays missing.
+		expect(itemDot({ ...ep('2026-10-20', 'wanted'), keep_up_to_date: true }, '2026-10-21')).toBe('missing');
+		expect(itemDot({ name: 'W', kind: 'episode', date: '2026-10-20', keep_up_to_date: false } as CalendarEntry, '2026-10-21')).toBe('missing');
+		expect(missingToSearch([off('2026-10-20', 'wanted'), { ...ep('2026-10-20', 'wanted'), item_id: 2, keep_up_to_date: true }], '2026-10-21').map((e) => e.keep_up_to_date)).toEqual([true]);
+		// One date can still be searched by hand, as in the old apps.
+		expect(canSearch(off('2026-10-20', 'wanted'), '2026-10-21')).toBe(true);
+	});
 	it('searches one date from the window', () => {
 		expect(canSearch(ep('2026-10-22'), '2026-10-21')).toBe(true);
 		expect(canSearch(ep('2026-10-20', 'in_library'), '2026-10-21')).toBe(false);
