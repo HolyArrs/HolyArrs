@@ -229,16 +229,32 @@ func firstEpisode(p releasename.Result) int {
 // place under the rules (pick-rules.md section 4); no File in place is
 // always a gain. Used per episode for season packs.
 func Gains(rel ReleaseFacts, rules PickRulesBody, cur *Current) bool {
+	gains, _ := GainsWithPolicy(rel, rules, cur)
+	return gains
+}
+
+// GainsWithPolicy is Gains that also says whether the gain exists only
+// because the release's PolicyUpgrade was applied (the stock check refused).
+// A candidate-level PolicyReject is Judge's to handle, not a slot gain.
+func GainsWithPolicy(rel ReleaseFacts, rules PickRulesBody, cur *Current) (gains bool, usedPolicy bool) {
 	if cur == nil {
-		return true
+		return true, false
 	}
 	idx := stepIndex(rules, StepFor(rel.Parse))
 	if idx < 0 || !rules.Steps[idx].Allowed {
-		return false
+		return false, false
 	}
 	var v Verdict
 	v.better(rel, rules, cur, idx, sumPoints(rel.Parse, rules), 0)
-	return !v.failed()
+	if v.failed() {
+		return false, false
+	}
+	for _, r := range v.Reasons {
+		if r.Code() == "better.policy_upgrade" {
+			return true, true
+		}
+	}
+	return true, false
 }
 
 // taggedShows finds shows whose name, or an alias, matches once a trailing

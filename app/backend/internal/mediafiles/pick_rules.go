@@ -97,6 +97,9 @@ type PickRulesBody struct {
 	// a Release with a format one of them can't play directly gets fewer
 	// points, never refused.
 	Devices []string `json:"devices,omitempty"`
+	// ReleasePolicy is the plugin ID of the release policy these rules
+	// consult (empty: none).
+	ReleasePolicy string `json:"release_policy,omitempty"`
 }
 
 // rankStep is the place of step idx when steps are compared: a step in one

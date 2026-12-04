@@ -476,6 +476,7 @@ created_unix
 credits
 crew
 current
+current_name
 cursor
 customFormatScore
 customFormats
@@ -804,6 +805,7 @@ g
 gain
 gap
 gap_ms
+gate
 gate_closed_slots
 gate_delay_days
 gate_driver
@@ -1562,6 +1564,8 @@ plugin
 plugin_file
 plugins
 points
+policy_badge
+policy_provider
 pop
 popularity
 port
@@ -1717,6 +1721,7 @@ release_groups_complete
 release_id
 release_name
 release_names
+release_policy
 release_profiles
 release_statuses
 release_tests
@@ -1957,6 +1962,7 @@ skip_login_local_network
 skip_on_services
 skip_wait_at_good_enough
 skipped
+slot
 slot_changes
 slot_count
 slot_id
@@ -2271,6 +2277,7 @@ updated_at
 upgradeAllowed
 upgrade_allowed
 upgrade_min_points
+upgrades
 uploadLength
 uploadSpeed
 upload_payload_rate

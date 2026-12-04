@@ -72,6 +72,8 @@ var routeOwners = map[string]Owner{
 	"POST /api/v1/plugin-hooks/subtitles":               Core,
 	"GET /api/v1/plugin-hooks/metadata":                 Core,
 	"POST /api/v1/plugin-hooks/metadata":                Core,
+	"GET /api/v1/plugin-hooks/release-policy":           Core,
+	"POST /api/v1/plugin-hooks/release-policy":          Core,
 	"GET /api/v1/plugins/{id}/activity":                 Core,
 	"GET /api/v1/plugins/{id}/remote/status":            Core,
 	"POST /api/v1/plugins/{id}/remote/signout":          Core,

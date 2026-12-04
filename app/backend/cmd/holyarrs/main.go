@@ -530,6 +530,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	var pluginEvents atomic.Pointer[plugins.Engine] // set once the plugins start below; their sites are wired before any Job runs
 	wireSourcePlugins(phooks.Broker, pluginEvents.Load, s.Read())
 	wireImportCheck(im, phooks.Broker, pluginEvents.Load, he)
+	wireReleasePolicy(sr, phooks, pluginEvents.Load, optional)
 	if err := q.Start(ctx); err != nil {
 		return err
 	}

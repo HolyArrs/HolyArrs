@@ -26572,6 +26572,32 @@
         "x-holyarrs-scope": "admin"
       }
     },
+    "/api/v1/plugin-hooks/release-policy": {
+      "get": {
+        "description": "Needs the sources.release-policy scope: the plugin is sent release names and can affect automatic selection (prefer, reject, hold or upgrade).",
+        "responses": {
+          "200": {
+            "description": "A job, or 204 when none came"
+          }
+        },
+        "summary": "Next release-policy batch for a plugin to judge",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "owner",
+        "x-holyarrs-scope": "admin"
+      },
+      "post": {
+        "description": "Needs the sources.release-policy scope: the plugin is sent release names and can affect automatic selection (prefer, reject, hold or upgrade).",
+        "responses": {
+          "200": {
+            "description": "Answer taken"
+          }
+        },
+        "summary": "Answer a release-policy batch",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "owner",
+        "x-holyarrs-scope": "admin"
+      }
+    },
     "/api/v1/plugin-hooks/releases": {
       "get": {
         "responses": {

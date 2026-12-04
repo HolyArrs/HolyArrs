@@ -158,6 +158,11 @@ func (s *Searcher) Choose(ctx context.Context, releaseID, slotID int64, force bo
 		overridden = append(overridden, dangerousWhy)
 	}
 
+	if why := policyRefusedFor(rel.Verdict, slotID); why != "" {
+		refused = true
+		overridden = append(overridden, why)
+	}
+
 	// A music Slot that already has a copy as good is treated as refused, not silently replaced.
 	if c.cur != nil && mediafiles.IsMusicRules(c.pr.Body) {
 		jr := mediafiles.ReleaseFacts{Name: rel.Name, Parse: releasename.Parse(rel.Name, releasename.Hints{Size: rel.Size, Music: true}), Size: rel.Size, Protocol: rel.Protocol}
@@ -526,6 +531,7 @@ func (s *Searcher) packSlots(ctx context.Context, rel domain.Release) (out []int
 		return nil, nil, kind
 	}
 	jr := mediafiles.ReleaseFacts{Name: rel.Name, Parse: releasename.Parse(rel.Name, releasename.Hints{Size: rel.Size, Show: kind == "show", Music: kind == "artist"}), Size: rel.Size, Protocol: rel.Protocol}
+	ups := s.policyUpgrades(ctx, rel.Name, rel.MatchedSlotIDs)
 	for _, id := range rel.MatchedSlotIDs {
 		if !s.takesPick(ctx, id) || turnedDownFor(rel, id) {
 			continue
@@ -540,7 +546,7 @@ func (s *Searcher) packSlots(ctx context.Context, rel domain.Release) (out []int
 			}
 			continue
 		}
-		if c, err := s.loadSlot(ctx, id); err == nil && c.cur != nil && !mediafiles.Gains(jr, c.pr.Body, c.cur) {
+		if c, err := s.loadSlot(ctx, id); err == nil && c.cur != nil && !gainsAdvised(jr, c, ups[id]) {
 			what := episodeLabel(c.it)
 			if kind == "artist" {
 				what = trackName(c.it)

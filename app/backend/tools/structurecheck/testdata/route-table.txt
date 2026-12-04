@@ -229,6 +229,7 @@ GET /api/v1/plugin-hooks/import-check auth=owner scope=admin assurance=false par
 GET /api/v1/plugin-hooks/links auth=owner scope=admin assurance=false part=core
 GET /api/v1/plugin-hooks/metadata auth=owner scope=admin assurance=false part=core
 GET /api/v1/plugin-hooks/pages auth=owner scope=admin assurance=false part=core
+GET /api/v1/plugin-hooks/release-policy auth=owner scope=admin assurance=false part=core
 GET /api/v1/plugin-hooks/releases auth=owner scope=admin assurance=false part=core
 GET /api/v1/plugin-hooks/sections auth=owner scope=admin assurance=false part=core
 GET /api/v1/plugin-hooks/subtitles auth=owner scope=admin assurance=false part=core
@@ -572,6 +573,7 @@ POST /api/v1/plugin-hooks/link auth=owner scope=admin assurance=false part=core
 POST /api/v1/plugin-hooks/metadata auth=owner scope=admin assurance=false part=core
 POST /api/v1/plugin-hooks/notify auth=owner scope=admin assurance=false part=core
 POST /api/v1/plugin-hooks/pages auth=owner scope=admin assurance=false part=core
+POST /api/v1/plugin-hooks/release-policy auth=owner scope=admin assurance=false part=core
 POST /api/v1/plugin-hooks/releases auth=owner scope=admin assurance=false part=core
 POST /api/v1/plugin-hooks/sections auth=owner scope=admin assurance=false part=core
 POST /api/v1/plugin-hooks/stream auth=owner scope=admin assurance=false part=core

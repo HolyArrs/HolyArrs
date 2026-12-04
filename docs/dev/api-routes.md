@@ -693,6 +693,8 @@ The Auth column is the permission a caller needs, as pinned in the snapshot. The
 | GET | `/api/v1/plugin-hooks/pages` | owner |  |
 | POST | `/api/v1/plugin-hooks/pages` | owner |  |
 | PUT | `/api/v1/plugin-hooks/pages` | owner |  |
+| GET | `/api/v1/plugin-hooks/release-policy` | owner |  |
+| POST | `/api/v1/plugin-hooks/release-policy` | owner |  |
 | GET | `/api/v1/plugin-hooks/releases` | owner |  |
 | POST | `/api/v1/plugin-hooks/releases` | owner |  |
 | GET | `/api/v1/plugin-hooks/sections` | owner |  |
