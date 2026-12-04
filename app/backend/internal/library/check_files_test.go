@@ -77,3 +77,43 @@ func TestLibraryFile_StaysInside(t *testing.T) {
 		}
 	}
 }
+
+// A music file's codec and channels are read and stored, or why not.
+func TestInspectMusic(t *testing.T) {
+	ctx := context.Background()
+	s := open(t)
+	addFolder(t, s)
+	id, err := AddMovie(ctx, s, dune, AddOptions{}, nil, now, domain.System)
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, _, f := currentCriteriaCopy(t, s, id, map[string]any{}, false)
+	svc := &Service{Store: s, Now: func() time.Time { return now }}
+	flac := append([]byte("fLaC\x00\x00\x00\x22"), make([]byte, 34)...)
+	flac[20] = 1 << 1 // two channels
+	for name, c := range map[string]struct {
+		b                               []byte
+		status, codec, channels, reason string
+	}{
+		"a.flac": {flac, "complete", "flac", "2.0", ""},
+		"b.flac": {[]byte("fLaC"), "error", "", "", "no audio header found"},
+		"c.wma":  {[]byte("0000"), "unsupported", "", "", ""},
+	} {
+		full := filepath.Join(t.TempDir(), name)
+		if err := os.WriteFile(full, c.b, 0o600); err != nil {
+			t.Fatal(err)
+		}
+		f.MediaInfo = nil
+		_, reason, err := svc.inspectMusic(ctx, full, f, domain.System)
+		if err != nil || reason != c.reason {
+			t.Errorf("%s: %q %v", name, reason, err)
+		}
+		if err := database.Get(ctx, s.Read(), "files", f.ID, &f); err != nil {
+			t.Fatal(err)
+		}
+		str := func(k string) string { v, _ := f.MediaInfo[k].(string); return v }
+		if str("inspection_status") != c.status || str("audio_codec") != c.codec || str("audio_channels") != c.channels {
+			t.Errorf("%s: stored %v", name, f.MediaInfo)
+		}
+	}
+}

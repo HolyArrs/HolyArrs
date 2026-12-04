@@ -30,8 +30,11 @@ func Format(path string) (codec string, channels int, err error) {
 	}
 	if len(b) >= 10 && string(b[:3]) == "ID3" {
 		// The tag (with a cover) can be bigger than what is read: go on after it.
-		skip := int64(b[6]&0x7F)<<21 | int64(b[7]&0x7F)<<14 | int64(b[8]&0x7F)<<7 | int64(b[9]&0x7F)
-		if b, err = head(f, skip+10); err != nil {
+		skip, ok := syncsafe(b[6:10])
+		if !ok {
+			return "", 0, ErrNoAudio
+		}
+		if b, err = head(f, int64(skip)+10); err != nil {
 			return "", 0, err
 		}
 	}

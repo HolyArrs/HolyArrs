@@ -53,71 +53,78 @@ func (s *Service) CheckFiles(ctx context.Context, ids []int64, by domain.Actor) 
 	unlock := s.Store.LockFiles()
 	defer unlock()
 	out := []CheckedFile{}
-	db := s.Store.Read()
 	for _, id := range ids {
-		var f mediafiles.File
-		var v mediafiles.Version
-		var lf mediafiles.LibraryFolder
-		var ti mediafiles.Title
-		err := database.Get(ctx, db, "files", id, &f)
-		if err == nil {
-			err = database.Get(ctx, db, "versions", f.VersionID, &v)
-		}
-		if err == nil {
-			err = database.Get(ctx, db, "library_folders", v.LibraryFolderID, &lf)
-		}
-		if err == nil {
-			err = database.Get(ctx, db, "titles", v.TitleID, &ti)
-		}
+		c, err := s.checkFile(ctx, id, by)
 		if errors.Is(err, database.ErrNotFound) {
 			continue // gone since it was listed
 		}
 		if err != nil {
 			return out, err
 		}
-		if f.State != "present" || f.Role != "main" {
-			continue
-		}
-		c := CheckedFile{ID: id, Title: ti.Name, Path: filepath.Join(lf.Path, filepath.FromSlash(f.RelativePath)), Facts: []string{}}
-		if _, err := os.Stat(c.Path); errors.Is(err, os.ErrNotExist) {
-			c.Result = "missing"
-			out = append(out, c)
-			continue
-		}
-		var info map[string]any
-		if _, fi := libraryFile(lf.Path, f.RelativePath); fi == nil {
-			c.Result, c.Reason = "failed", notInside
-			out = append(out, c)
-			continue
-		}
-		if lf.Kind == "music" {
-			info, c.Reason, err = s.inspectMusic(ctx, c.Path, f, by)
-		} else if info, _, err = s.inspectFile(ctx, lf, f, true, by); err == nil {
-			c.Reason = videoReason(info, c.Path)
-		}
-		if err != nil {
-			return out, err
-		}
-		switch info["inspection_status"] {
-		case "complete", "partial":
-			c.Result = "read"
-			for _, k := range []string{"resolution", "video_codec", "audio_codec", "audio_channels"} {
-				if x, _ := info[k].(string); x != "" {
-					c.Facts = append(c.Facts, x)
-				}
-			}
-		case "unsupported":
-			c.Result = "unsupported"
-		default:
-			c.Result = "failed"
-		}
-		if c.Reason != "" {
-			c.Result = "failed"
-		}
 		out = append(out, c)
 	}
 	return out, nil
 }
+
+func (s *Service) checkFile(ctx context.Context, id int64, by domain.Actor) (CheckedFile, error) {
+	c := CheckedFile{ID: id, Facts: []string{}}
+	var f mediafiles.File
+	var v mediafiles.Version
+	var lf mediafiles.LibraryFolder
+	var ti mediafiles.Title
+	db := s.Store.Read()
+	if err := database.Get(ctx, db, "files", id, &f); err != nil {
+		return c, err
+	}
+	if f.State != "present" || f.Role != "main" {
+		return c, database.ErrNotFound
+	}
+	if err := database.Get(ctx, db, "versions", f.VersionID, &v); err != nil {
+		return c, err
+	}
+	if err := database.Get(ctx, db, "library_folders", v.LibraryFolderID, &lf); err != nil {
+		return c, err
+	}
+	if err := database.Get(ctx, db, "titles", v.TitleID, &ti); err != nil {
+		return c, err
+	}
+	c.Title, c.Path = ti.Name, filepath.Join(lf.Path, filepath.FromSlash(f.RelativePath))
+	if _, err := os.Stat(c.Path); errors.Is(err, os.ErrNotExist) {
+		c.Result = "missing"
+		return c, nil
+	}
+	if _, fi := libraryFile(lf.Path, f.RelativePath); fi == nil {
+		c.Result, c.Reason = "failed", "not a regular file inside its library folder"
+		return c, nil
+	}
+	var info map[string]any
+	var err error
+	if lf.Kind == "music" {
+		info, c.Reason, err = s.inspectMusic(ctx, c.Path, f, by)
+	} else if info, _, err = s.inspectFile(ctx, lf, f, true, by); err == nil {
+		c.Reason = videoReason(info, c.Path)
+	}
+	if err != nil {
+		return c, err
+	}
+	for _, k := range factKeys {
+		if x, _ := info[k].(string); x != "" {
+			c.Facts = append(c.Facts, x)
+		}
+	}
+	switch {
+	case c.Reason != "":
+		c.Result = "failed"
+	case info["inspection_status"] == "unsupported":
+		c.Result = "unsupported"
+	default:
+		c.Result = "read"
+	}
+	return c, nil
+}
+
+// factKeys are the details a check reports.
+var factKeys = []string{"resolution", "video_codec", "audio_codec", "audio_channels"}
 
 // inspectMusic reads a music file's codec and channels and stores them, with why a read failed.
 func (s *Service) inspectMusic(ctx context.Context, full string, f mediafiles.File, by domain.Actor) (map[string]any, string, error) {
@@ -125,50 +132,33 @@ func (s *Service) inspectMusic(ctx context.Context, full string, f mediafiles.Fi
 	if info == nil {
 		info = map[string]any{}
 	}
-	ext := strings.ToLower(strings.TrimPrefix(filepath.Ext(full), "."))
-	codec, channels, why := "", 0, error(nil)
-	if ext == "m4a" || ext == "m4b" || ext == "mp4" {
-		var i mediafiles.Info
-		if i, why = mediafiles.Inspect(full); why == nil && len(i.AudioCodecs) > 0 {
-			codec = i.AudioCodecs[0]
-			if len(i.AudioChannels) > 0 {
-				channels = i.AudioChannels[0]
-			}
-		} else if why == nil {
-			why = importer.ErrNoAudio
-		}
-	} else {
-		codec, channels, why = importer.AudioFormat(full)
-	}
+	delete(info, "audio_codec")
+	delete(info, "audio_channels")
 	reason := ""
+	codec, channels, err := importer.AudioFormat(full)
 	switch {
-	case why == nil:
-		info["inspection_status"], info["container"], info["audio_codec"] = "complete", ext, codec
-		delete(info, "audio_channels")
-		if w := channelNames[channels]; w != "" {
-			info["audio_channels"] = w
-		} else {
-			reason = "not recognised: audio channels"
-		}
-		if ext == "m4b" {
+	case err == nil:
+		info["inspection_status"], info["audio_codec"] = "complete", codec
+		info["container"] = strings.ToLower(strings.TrimPrefix(filepath.Ext(full), "."))
+		if info["container"] == "m4b" {
 			info["container"] = "m4a"
 		}
-	case errors.Is(why, importer.ErrNoFormat):
+		if channels == "" {
+			reason = "not recognised: audio channels"
+		} else {
+			info["audio_channels"] = channels
+		}
+	case errors.Is(err, importer.ErrNoFormat):
 		info["inspection_status"] = "unsupported"
 	default:
-		info["inspection_status"], reason = "error", readReason(why)
+		info["inspection_status"], reason = "error", readReason(err)
 	}
 	f.MediaInfo = info
 	return info, reason, s.Store.Write(ctx, func(tx *sql.Tx) error { return mediafiles.SetFileFactsTx(ctx, tx, f, s.now(), by) })
 }
 
-const notInside = "not a regular file inside its library folder"
-
 // videoReason is why a video's details are not all known after a read; "" when they are.
 func videoReason(info map[string]any, full string) string {
-	if info == nil {
-		return notInside
-	}
 	i, err := mediafiles.Inspect(full)
 	if err != nil {
 		return readReason(err)
@@ -176,8 +166,8 @@ func videoReason(info map[string]any, full string) string {
 	if i.Status == "unsupported" {
 		return ""
 	}
-	var missing []string
-	for _, k := range []string{"video_codec", "resolution", "audio_codec", "audio_channels"} {
+	var missing, codecs []string
+	for _, k := range factKeys {
 		if x, _ := info[k].(string); x == "" {
 			missing = append(missing, strings.ReplaceAll(k, "_", " "))
 		}
@@ -185,7 +175,6 @@ func videoReason(info map[string]any, full string) string {
 	if missing == nil {
 		return ""
 	}
-	var codecs []string
 	for _, t := range i.Tracks {
 		if t.Kind != "subtitle" {
 			codecs = append(codecs, t.Codec)
@@ -193,9 +182,6 @@ func videoReason(info map[string]any, full string) string {
 	}
 	return "not recognised: " + strings.Join(missing, ", ") + " (tracks: " + strings.Join(codecs, ", ") + ")"
 }
-
-// channelNames are the channel layouts the Library stats count.
-var channelNames = map[int]string{1: "1.0", 2: "2.0", 3: "3.0", 4: "4.0", 5: "5.0", 6: "5.1", 7: "6.1", 8: "7.1"}
 
 // readReason is why a file could not be read, without its path (shown beside it).
 func readReason(err error) string {
