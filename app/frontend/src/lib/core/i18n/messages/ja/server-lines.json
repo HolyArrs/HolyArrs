@@ -2504,5 +2504,6 @@
 	"server.requests.the-owner-has-not-turned-on-2": "リクエストのルールで、オーナーが Plex ウォッチリストへの追加をオンにしていません",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} がダウンロードの削除を拒否しました：{why}。HolyArrs は依頼をやめます。ファイルを残して削除し直すか、削除を取り消してください",
 	"server.downloads.removal-cancelled-the-download-stays-in": "削除を取り消しました。ダウンロードは {name} に残ります",
-	"server.migrate.album-choices-are-not-here-yet": "{d}。アルバムの選択 {n} 件はまだここにないためスキップしました: {names}。表示されたら、アーティストのページで設定してください"
+	"server.migrate.album-choices-are-not-here-yet": "{d}。アルバムの選択 {n} 件はまだここにないためスキップしました: {names}。表示されたら、アーティストのページで設定してください",
+	"server.subtitles.put-back-the-timing-of-from": "{rel} のタイミングを同期の修正前に戻しました"
 }

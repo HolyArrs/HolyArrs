@@ -89,8 +89,9 @@ func (s *Service) handleMissing(ctx context.Context, r *jobs.Run) error {
 	if err != nil {
 		return err
 	}
+	// Its searches are marked, so a make waits while they run (sweepRunning).
 	for _, id := range ids {
-		if err := s.Queue(ctx, id, nil); err != nil {
+		if err := s.Queue(ctx, id, map[string]any{"sweep": true}); err != nil {
 			return err
 		}
 	}

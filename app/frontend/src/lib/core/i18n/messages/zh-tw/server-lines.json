@@ -2504,5 +2504,6 @@
 	"server.requests.the-owner-has-not-turned-on-2": "擁有者沒有在請求規則中開啟加入 Plex 想看清單",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} 拒絕移除該下載：{why}。HolyArrs 不再請求：請保留檔案後再次移除，或取消移除",
 	"server.downloads.removal-cancelled-the-download-stays-in": "已取消移除；下載保留在 {name} 中",
-	"server.migrate.album-choices-are-not-here-yet": "{d}；有 {n} 個專輯選擇暫時不在這裡，已略過：{names}。出現後，請在藝人頁面設定"
+	"server.migrate.album-choices-are-not-here-yet": "{d}；有 {n} 個專輯選擇暫時不在這裡，已略過：{names}。出現後，請在藝人頁面設定",
+	"server.subtitles.put-back-the-timing-of-from": "已將 {rel} 的時間軸恢復為同步修正之前"
 }
