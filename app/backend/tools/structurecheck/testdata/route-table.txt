@@ -529,6 +529,7 @@ POST /api/v1/library/cleanup-rules auth=users scope=admin assurance=false part=m
 POST /api/v1/library/cleanup-rules/preview auth=users scope=admin assurance=false part=media
 POST /api/v1/library/copies/search auth=manage_library scope=write assurance=false part=movies
 POST /api/v1/library/copies/search/preview auth=manage_library scope=write assurance=false part=movies
+POST /api/v1/library/stats/check auth=manage_library scope=write assurance=false part=media
 POST /api/v1/links/{kind}/{id}/restart auth=users scope=control assurance=false part=core
 POST /api/v1/live/interest auth=signed_in scope=write assurance=false part=core
 POST /api/v1/manual-import auth=settings scope=write assurance=false part=media
