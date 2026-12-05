@@ -231,6 +231,11 @@
 			(tile ?? document.getElementById('h-plugins'))?.focus();
 		}
 	}
+	// Approving starts the plugin on the server, so its pages may appear in the sidebar too.
+	async function afterApprove() {
+		await load();
+		pluginPagesChanged();
+	}
 	const startable = (p: Plugin) => canStart(p, ov);
 	const path = (p: Plugin) => `/plugins/${encodeURIComponent(p.id)}`;
 	// Install or update with the steps on the button: the list is read again while the engine works.
@@ -441,7 +446,7 @@
 	{#if editing === p.id}<PluginSettings {p} onback={() => (editing = '')} />{:else}
 	<PluginInfo {p} badge={badge(p)} {noLockTag} noCaps={!!ov?.no_caps} noLockReason={ov?.file_lock_reason} onclose={close}>
 		{#snippet actions()}{@render acts(p)}{/snippet}
-		{#snippet extra()}<ApproveAccess {p} reload={load} />{/snippet}
+		{#snippet extra()}<ApproveAccess {p} reload={afterApprove} />{/snippet}
 	</PluginInfo>{/if}
 {/snippet}
 

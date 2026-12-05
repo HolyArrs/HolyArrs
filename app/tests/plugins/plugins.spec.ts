@@ -535,7 +535,11 @@ test('plugins: approving sends every folder it asked for', async ({ browser }) =
 		return route.fulfill({ json: { ...fake, plugins: [one] } });
 	});
 	await page.route('**/api/v1/library-folders', (route) => route.fulfill({ json: { library_folders: [{ label: 'Movies', path: '/data/movies' }] } }));
+	// #1453: approving starts the plugin, so its page shows in the sidebar without a reload.
+	await page.route('**/api/v1/plugin-pages', (route) => route.fulfill({ json: { pages: sent ? [{ plugin: 'folders', id: 'main', title: 'Main' }] : [] } }));
 	await page.goto('/plugins#folders');
+	const link = page.locator('[aria-label="Sidebar"] a[href$="/plugins/folders/main"]');
+	await expect(link).toHaveCount(0);
 	const panel = page.getByTestId('plugin-detail');
 	await panel.getByTestId('plugin-folder-media').selectOption('/data/movies');
 	// A grant from outside the Library already shows as itself.
@@ -543,6 +547,7 @@ test('plugins: approving sends every folder it asked for', async ({ browser }) =
 	await panel.getByTestId('plugin-approve-save').click();
 	await expect.poll(() => sent).not.toBe('');
 	expect(JSON.parse(sent).folders).toEqual({ media: '/data/movies', cache: '/data/shared', extra: '' });
+	await expect(link).toHaveCount(1);
 	await page.context().close();
 });
 
