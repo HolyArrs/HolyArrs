@@ -222,3 +222,26 @@ func TestDecideStraightCountsAgainstActsPerHour(t *testing.T) {
 		t.Fatalf("route calls: %d, want %d", len(g.decided), ActsPerHour)
 	}
 }
+
+// An import that replaces the title's file deletes the old one, so it
+// waits for the person like stopping does; a plain import goes straight on.
+func TestDecideImportReplaceWaitsForThePerson(t *testing.T) {
+	g := newRig(t)
+	m, _, isErr := g.tool("decide", map[string]any{"slot_id": 5.0, "action": "import", "replace": true})
+	if isErr || m["done"] != nil || m["confirm_token"] == nil {
+		t.Fatalf("replace went ahead without the person: %v %v", m, isErr)
+	}
+	if len(g.decided) != 0 {
+		t.Fatalf("route reached before approval: %v", g.decided)
+	}
+	// replace on a choice that is not import is not sent to the route.
+	if m, _, isErr = g.tool("decide", map[string]any{"slot_id": 5.0, "action": "search", "replace": true}); isErr || m["done"] != true {
+		t.Fatalf("search with replace: %v %v", m, isErr)
+	}
+	if len(g.decided) != 1 || g.decided[0]["replace"] == true {
+		t.Fatalf("route calls: %v", g.decided)
+	}
+	if m, _, isErr = g.tool("decide", map[string]any{"slot_id": 5.0, "action": "import"}); isErr || m["done"] != true {
+		t.Fatalf("plain import: %v %v", m, isErr)
+	}
+}

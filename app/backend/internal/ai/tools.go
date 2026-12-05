@@ -34,10 +34,12 @@ type toolSpec struct {
 	schema             map[string]any
 	off                func(h *Handlers, who webserver.Caller) string
 	run                func(h *Handlers, r *http.Request, who webserver.Caller, args map[string]any) (any, error)
-	// direct says a call acts straight away, without the person's OK: it
-	// counts against the key's actions an hour like an approved one.
-	direct func(args map[string]any) bool
 }
+
+// overLimit is a tool's answer when the key is at its actions an hour.
+type overLimit struct{ wait time.Duration }
+
+func (overLimit) Error() string { return "over the actions limit" }
 
 // failure is a tool error said to the AI in plain words.
 type failure struct{ msg string }
@@ -113,13 +115,12 @@ func (h *Handlers) tools() []toolSpec {
 			schema: object(map[string]any{"tmdb_id": strProp("The TMDB id, like 693134."), "kind": map[string]any{"type": "string", "enum": []string{"movie", "show"}}, "confirm_token": tokProp}, "tmdb_id"),
 			off:    needPerm(webserver.PermAsk, asksOff), run: toolAsk},
 		{name: "decide", title: "Decide", action: true,
-			about: "Decide what happens to a slot from needs_decision: search again, turn the release down and search again, import the finished file, or stop looking. Stopping asks the person to approve first (two calls, like ask_for_title).",
+			about: "Decide what happens to a slot from needs_decision: search again, turn the release down and search again, import the finished file, or stop looking. Stopping, and an import that replaces the file the title has, ask the person to approve first (two calls, like ask_for_title).",
 			schema: object(map[string]any{"slot_id": intProp("The slot_id from needs_decision."), "action": map[string]any{"type": "string", "enum": []string{"search", "turn_down", "stop", "import"}},
 				"pack":          map[string]any{"type": "boolean", "description": "For an episode in a pack: do it for every episode of the same download."},
-				"replace":       map[string]any{"type": "boolean", "description": "Import only: put the file in place of the one the movie already has."},
+				"replace":       map[string]any{"type": "boolean", "description": "Import only: put the file in place of the one the title already has, deleting the old one. Asks the person first."},
 				"confirm_token": tokProp}, "slot_id", "action"),
-			off: needPerm(webserver.PermManageLibrary, always), run: toolDecide,
-			direct: func(args map[string]any) bool { return str(args, "action") != "stop" }},
+			off: needPerm(webserver.PermManageLibrary, always), run: toolDecide},
 	}, listTools()...)
 }
 
@@ -147,16 +148,10 @@ func (h *Handlers) callTool(r *http.Request, who webserver.Caller, name string, 
 			return nil, wait
 		}
 	}
-	direct := t.direct != nil && t.direct(args)
-	if direct {
-		if wait := h.Full(&h.Acts, who.KeyID, ActsPerHour, time.Hour); wait > 0 {
-			return nil, wait
-		}
-	}
 	out, err := t.run(h, r, who, args)
-	if direct && err == nil {
-		// Only a call that ran counts; bad input costs nothing.
-		h.Allow(&h.Acts, who.KeyID, ActsPerHour, time.Hour)
+	var over overLimit
+	if errors.As(err, &over) {
+		return nil, over.wait
 	}
 	if err != nil {
 		var f failure
@@ -589,6 +584,14 @@ func toolAsk(h *Handlers, r *http.Request, who webserver.Caller, args map[string
 
 var decideActions = []string{"search", "turn_down", "stop", "import"}
 
+// decideNeedsOK says a choice waits for the person: stopping, and an
+// import that replaces the file the title already has (the old file is
+// deleted).
+func decideNeedsOK(args map[string]any) bool {
+	a := str(args, "action")
+	return a == "stop" || (a == "import" && args["replace"] == true)
+}
+
 // toolDecide runs a choice for a slot from needs_decision. Stopping asks
 // the person first, the same two calls as ask_for_title; the other choices
 // run straight away, behind the key's Control box.
@@ -601,8 +604,9 @@ func toolDecide(h *Handlers, r *http.Request, who webserver.Caller, args map[str
 	if !slices.Contains(decideActions, action) {
 		return nil, failure{"action is search, turn_down, stop or import"}
 	}
-	if tok := str(args, "confirm_token"); tok != "" && action != "stop" {
-		return nil, failure{"only stopping waits for the person's OK; call again without the token"}
+	needOK := decideNeedsOK(args)
+	if tok := str(args, "confirm_token"); tok != "" && !needOK {
+		return nil, failure{"only stopping, or an import that replaces a file, waits for the person's OK; call again without the token"}
 	}
 	// The slot first, so the approve page and History name the title.
 	v, err := h.read(r, who, "/api/v1/needs-decision")
@@ -618,17 +622,28 @@ func toolDecide(h *Handlers, r *http.Request, who webserver.Caller, args map[str
 		title = "a title"
 	}
 	args["title"] = title
-	if action == "stop" {
-		summary := map[string]any{"slot_id": id, "action": action, "title": title, "why": slot["why"],
-			"will_do": "Stop looking for " + title + "."}
+	if needOK {
+		will := "Stop looking for " + title + "."
+		if action == "import" {
+			will = "Import the finished file for " + title + " and delete the file it has now."
+		}
+		summary := map[string]any{"slot_id": id, "action": action, "title": title, "why": slot["why"], "will_do": will}
 		out, goAhead, err := h.confirmStep(r, who, "decide", args, summary)
 		if err != nil || !goAhead {
 			return out, err
 		}
 	}
+	if !needOK {
+		// A choice that runs straight away counts toward the key's actions
+		// an hour, the same as an approved one (that one counted on its
+		// approved call). Taken here, once the input is good, in one step.
+		if ok, wait := h.Allow(&h.Acts, who.KeyID, ActsPerHour, time.Hour); !ok {
+			return nil, overLimit{wait}
+		}
+	}
 	code, v := h.call(r, who, webserver.ScopeWrite, http.MethodPost,
 		fmt.Sprintf("/api/v1/needs-decision/%d/decide", id),
-		map[string]any{"action": action, "pack": args["pack"] == true, "replace": args["replace"] == true})
+		map[string]any{"action": action, "pack": args["pack"] == true, "replace": action == "import" && args["replace"] == true})
 	return h.acted(r, who, "decide", args, "ai_decide_made", "decided on", code, v)
 }
 
