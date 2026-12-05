@@ -90,7 +90,7 @@ func (h *OrganiseHandlers) adoptFolders(w http.ResponseWriter, r *http.Request) 
 		Folders []AdoptChoice `json:"folders"`
 		Follow  *bool         `json:"follow"` // the importer follows what is brought in (default true)
 	}
-	if !webserver.Decode(w, r, &body, `send {"folders": [{"folder": "<folder name>", "tmdb_id": "<id>"}, ...]}, or "id": "<source>:<id>" for a show folder, with "seasons": "future" (all, latest, pilot, none) for the episodes it searches`) {
+	if !webserver.Decode(w, r, &body, `send {"folders": [{"folder": "<folder name>", "tmdb_id": "<id>"}, ...]}, or "id": "<source>:<id>" for a show folder, with "seasons": "future" (all, have, latest, pilot, none) for the episodes it searches`) {
 		return
 	}
 	if len(body.Folders) == 0 || len(body.Folders) > 5000 {
@@ -102,7 +102,7 @@ func (h *OrganiseHandlers) adoptFolders(w http.ResponseWriter, r *http.Request) 
 			webserver.Fail(w, http.StatusBadRequest, "every folder needs its folder name and tmdb_id (a movie) or id (a show, such as tvdb:81189, or an artist, such as mbid:<id>)")
 			return
 		}
-		if c.Seasons != "" && !ValidSeasonChoice(c.Seasons) {
+		if c.Seasons != "" && c.Seasons != SeasonsHave && !ValidSeasonChoice(c.Seasons) {
 			webserver.Fail(w, http.StatusBadRequest, ErrBadSeasonChoice.Error())
 			return
 		}
