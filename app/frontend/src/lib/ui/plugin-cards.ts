@@ -21,10 +21,33 @@ export interface PluginPageEntry {
 	title: string;
 }
 
-// A row's link goes only to a page inside HolyArrs: one leading slash, no scheme, no host, no climbing.
-export function cardLink(link: string | undefined): string | undefined {
-	if (!link || !/^\/[a-z0-9][a-z0-9/_\-?=&.]*$/.test(link) || link.includes('..') || link.startsWith('//') || link.startsWith('/api/') || link === '/api') return undefined;
-	return link;
+// A row's link: a page inside HolyArrs, or a website the owner approved for the plugin.
+export interface CardLink {
+	href: string;
+	/** True when the link leaves HolyArrs. */
+	external: boolean;
+	/** The website's name, for external links. */
+	host?: string;
+}
+
+// Internal links keep today's rules: one leading slash, no scheme, no host, no climbing.
+// External links: the server already checked the host against the websites the owner approved
+// for the plugin; this is defense in depth, so it checks the shape only — a plain http(s)
+// address with no username or password.
+export function cardLink(link: string | undefined): CardLink | undefined {
+	if (!link) return undefined;
+	if (/^\/[a-z0-9][a-z0-9/_\-?=&.]*$/.test(link) && !link.includes('..') && !link.startsWith('//') && !link.startsWith('/api/') && link !== '/api') {
+		return { href: link, external: false };
+	}
+	if (!/^https?:\/\//i.test(link)) return undefined;
+	let u: URL;
+	try {
+		u = new URL(link);
+	} catch {
+		return undefined;
+	}
+	if (u.username || u.password) return undefined;
+	return { href: link, external: true, host: u.hostname };
 }
 
 export async function homeCards(): Promise<PluginCard[]> {

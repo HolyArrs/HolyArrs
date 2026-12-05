@@ -37,6 +37,10 @@ type Handlers struct {
 	// plugin holds its scope and who holds its own permission; nil refuses
 	// every bridge call.
 	BridgeAllowed func(plugin string, who webserver.Caller, r *http.Request) error
+	// HostOK says whether plugin may link a widget row to host (its port,
+	// when the URL has one); nil means widget links go to HolyArrs pages
+	// only.
+	HostOK func(plugin, host string) bool
 
 	// SetArtwork stores a plugin's picture as a title's poster or backdrop;
 	// nil answers 503.
@@ -177,7 +181,8 @@ func readBody(w http.ResponseWriter, r *http.Request) ([]byte, bool) {
 }
 
 // declare reads a plugin's declaration with check and keeps it with set.
-func (h *Handlers) declare(w http.ResponseWriter, r *http.Request, scope string, read func([]byte) error, set func(string)) {
+// check gets the calling plugin's id, so it can check per-plugin rules.
+func (h *Handlers) declare(w http.ResponseWriter, r *http.Request, scope string, read func(id string, b []byte) error, set func(string)) {
 	id, ok := h.pluginWith(w, r, scope)
 	if !ok {
 		return
@@ -186,7 +191,7 @@ func (h *Handlers) declare(w http.ResponseWriter, r *http.Request, scope string,
 	if !ok {
 		return
 	}
-	if err := read(b); err != nil {
+	if err := read(id, b); err != nil {
 		webserver.Fail(w, http.StatusBadRequest, err.Error())
 		return
 	}
@@ -196,20 +201,22 @@ func (h *Handlers) declare(w http.ResponseWriter, r *http.Request, scope string,
 
 func (h *Handlers) declareTools(w http.ResponseWriter, r *http.Request) {
 	var v []Tool
-	h.declare(w, r, Scopes[Tools], func(b []byte) (err error) { v, err = CheckTools(b, h.ValidScope); return },
+	h.declare(w, r, Scopes[Tools], func(id string, b []byte) (err error) { v, err = CheckTools(b, h.ValidScope); return },
 		func(id string) { h.Reg.setTools(id, v) })
 }
 
 func (h *Handlers) declarePages(w http.ResponseWriter, r *http.Request) {
 	var v []Page
-	h.declare(w, r, Scopes[Pages], func(b []byte) (err error) { v, err = CheckPages(b); return },
+	h.declare(w, r, Scopes[Pages], func(id string, b []byte) (err error) { v, err = CheckPages(b); return },
 		func(id string) { h.Reg.setPages(id, v) })
 }
 
 func (h *Handlers) declareWidget(w http.ResponseWriter, r *http.Request) {
 	var v Card
-	h.declare(w, r, "pages.home-widget", func(b []byte) (err error) { v, err = CheckCard(b); return },
-		func(id string) { h.Reg.setWidget(id, v) })
+	h.declare(w, r, "pages.home-widget", func(id string, b []byte) (err error) {
+		v, err = CheckCardHost(b, func(host string) bool { return h.HostOK != nil && h.HostOK(id, host) })
+		return
+	}, func(id string) { h.Reg.setWidget(id, v) })
 }
 
 func (h *Handlers) users(w http.ResponseWriter, r *http.Request) {
@@ -307,7 +314,7 @@ func (h *Handlers) sections(w http.ResponseWriter, r *http.Request) {
 		if err != nil || len(raw) == 0 || string(raw) == "null" {
 			continue
 		}
-		if c, err := CheckCard(raw); err == nil {
+		if c, err := CheckCardHost(raw, func(host string) bool { return h.HostOK != nil && h.HostOK(p, host) }); err == nil {
 			out = append(out, Widget{Plugin: p, Card: c})
 		}
 	}
