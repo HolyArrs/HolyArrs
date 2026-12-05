@@ -655,7 +655,14 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	readyCheck.Store(requestsSvc)
 	optional(jobs.Loop{Name: "wishlist", Label: "Requests ready check", Every: 30 * time.Second, Run: func(ctx context.Context) error {
 		requestsSvc.FillAskDetailsLater() // imported asks' names, until found
-		if _, err := requestsSvc.CheckReady(ctx); err != nil {
+		_, err := requestsSvc.CheckReady(ctx)
+		return err
+	}})
+	// Follows go with the title's part, so their notices run on their own and
+	// keep going while the Requests are off. A followed movie may also be told
+	// by the ready check above; each follower still hears it once.
+	optional(jobs.Loop{Name: "follow_notices", Label: "Follow notices", Every: 30 * time.Second, Run: func(ctx context.Context) error {
+		if _, err := requestsSvc.TellMovieFollows(ctx); err != nil {
 			return err
 		}
 		if _, err := requestsSvc.SendEpisodeNotices(ctx); err != nil {
