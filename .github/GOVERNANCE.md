@@ -29,7 +29,6 @@ A contributor who keeps sending good work can be asked to become a maintainer wi
 If the lead maintainer can't carry on, the project can still be kept alive:
 
 - The code, issues, releases and history live on GitHub and are open to everyone under the AGPL-3.0, so anyone can fork and continue.
-- LUIS-TO-CONFIRM: where org owner access, the Docker Hub account, the holyarrs.com domain and the signing keys are kept, and who can hand them over (and how fast) if the maintainer can't.
 - Release signing uses GitHub's keyless build attestations, so a new maintainer with org access can sign builds right away.
 
 ## Bus factor
