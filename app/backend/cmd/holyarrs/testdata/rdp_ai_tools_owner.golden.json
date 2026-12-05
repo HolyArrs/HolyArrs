@@ -86,6 +86,19 @@
       "annotations": {
         "readOnlyHint": true
       },
+      "description": "Movies, episodes and tracks waiting for a person to decide, and why. Read only.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      },
+      "name": "needs_decision",
+      "title": "Needs a decision"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
       "description": "The person's own requests and their state, and how many more they may ask for.",
       "inputSchema": {
         "additionalProperties": false,
@@ -139,6 +152,49 @@
       },
       "name": "ask_for_title",
       "title": "Ask for a title"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": false
+      },
+      "description": "Decide what happens to a slot from needs_decision: search again, turn the release down and search again, import the finished file, or stop looking. Stopping, and an import that replaces the file the title has, ask the person to approve first (two calls, like ask_for_title).",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "search",
+              "turn_down",
+              "stop",
+              "import"
+            ],
+            "type": "string"
+          },
+          "confirm_token": {
+            "description": "Leave out on the first call. Send the confirm_token from the first answer after the person approved it at the approve_at link.",
+            "type": "string"
+          },
+          "pack": {
+            "description": "For an episode in a pack: do it for every episode of the same download.",
+            "type": "boolean"
+          },
+          "replace": {
+            "description": "Import only: put the file in place of the one the title already has, deleting the old one. Asks the person first.",
+            "type": "boolean"
+          },
+          "slot_id": {
+            "description": "The slot_id from needs_decision.",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "slot_id",
+          "action"
+        ],
+        "type": "object"
+      },
+      "name": "decide",
+      "title": "Decide"
     },
     {
       "annotations": {
