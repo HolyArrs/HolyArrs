@@ -733,7 +733,8 @@ func TestHandleSeason_AsksReleaseSeasons(t *testing.T) {
 			}
 			continue
 		}
-		if !slices.Equal(seasons, []string{"1", "1", "3"}) {
+		// Season 3's id answer is topped up by words: a person's search (#715).
+		if !slices.Equal(seasons, []string{"1", "1", "3", "3"}) {
 			t.Fatalf("seasons asked %v", seasons)
 		}
 		r := relByName(t, f.fixture, "Copper.Valley.S03.1080p.WEB-DL.H.264-QUILL")
