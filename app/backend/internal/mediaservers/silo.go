@@ -73,9 +73,10 @@ func (l *Linker) siloTell(ctx context.Context, m domain.MediaServer, us []Update
 	for _, u := range us {
 		p := u.Path
 		if u.Change == Deleted {
-			p = path.Dir(strings.ReplaceAll(p, `\`, "/"))
+			p = path.Dir(strings.TrimRight(strings.ReplaceAll(p, `\`, "/"), "/"))
 		}
-		if p == "" || p == "." || p == "/" || seen[p] {
+		// A bare drive ("D:") or the root would scan everything.
+		if p == "" || p == "." || p == "/" || (len(p) == 2 && p[1] == ':') || seen[p] {
 			continue
 		}
 		seen[p] = true
@@ -148,7 +149,11 @@ type siloAccount struct {
 func (l *Linker) siloAccounts(ctx context.Context, m domain.MediaServer) ([]siloAccount, error) {
 	var out []siloAccount
 	cursor := ""
-	for {
+	for pages := 0; ; pages++ {
+		// A server that keeps saying "more" without moving on stops here.
+		if pages > maxUsers/200+1 {
+			return nil, errors.New("the server listed too many people to check")
+		}
 		q := url.Values{"limit": {"200"}}
 		if cursor != "" {
 			q.Set("cursor", cursor)

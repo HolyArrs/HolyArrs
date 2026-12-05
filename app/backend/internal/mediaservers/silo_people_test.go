@@ -4,7 +4,9 @@ import (
 	"context"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
+	"time"
 )
 
 // siloUsersServer lists Silo's accounts on two pages, the way Silo pages
@@ -78,5 +80,26 @@ func TestSiloRemovedPeopleBadList(t *testing.T) {
 		if got, _ := stateOf(t, w, "gone"); got != "active" {
 			t.Fatalf("%s: turned someone off", body)
 		}
+	}
+}
+
+// A server that keeps saying "more" while handing back the same two
+// cursors and no people is given up on, not read forever.
+func TestSiloAccountsCursorLoop(t *testing.T) {
+	w := newWorld(t)
+	srv := siloUsersServer(t,
+		`{"items":[],"page":{"next_cursor":"p2","has_more":true}}`,
+		`{"items":[],"page":{"next_cursor":"p1","has_more":true}}`)
+	connected(t, w, "silo", srv.URL)
+	l := &Linker{Store: w.s, Vault: w.v}
+	ls, err := l.LinkServers(context.Background())
+	if err != nil || len(ls) != 1 {
+		t.Fatalf("link servers %+v %v", ls, err)
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	defer cancel()
+	_, err = l.ServerAccounts(ctx, ls[0].ID)
+	if err == nil || !strings.Contains(err.Error(), "too many") {
+		t.Fatalf("loop not stopped by the page cap: %v", err)
 	}
 }

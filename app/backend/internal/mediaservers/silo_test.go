@@ -177,3 +177,18 @@ func TestSiloIsVideoOnly(t *testing.T) {
 		t.Fatal("video-only kinds")
 	}
 }
+
+// A deleted folder ending in a slash still scans its parent, and a deleted
+// folder at the top of a drive never asks Silo to scan the whole drive.
+func TestSiloTellDeletedEdges(t *testing.T) {
+	w := newWorld(t)
+	srv, calls := fakeServer(t, "silo", "")
+	l, m := addSilo(t, w, srv.URL, tok)
+	_ = l.Tell(context.Background(), m, []Update{
+		{Path: `D:\Movies`, Change: Deleted},
+		{Path: "/data/movies/Heat (1995)/", Change: Deleted},
+	})
+	if got := scanPaths(t, calls()); !reflect.DeepEqual(got, []string{"/data/movies"}) {
+		t.Fatalf("scans %v", got)
+	}
+}
