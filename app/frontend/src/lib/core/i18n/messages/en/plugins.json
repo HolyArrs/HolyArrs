@@ -120,6 +120,7 @@
 	"plugins.tabInstalled": "Installed",
 	"plugins.noneInTab": "No plugins in this group yet.",
 	"plugins.openDetails": "Open {name}",
+	"plugins.openPage": "Open",
 	"plugins.by": "By",
 	"plugins.secAbout": "About",
 	"plugins.secDetails": "Details",

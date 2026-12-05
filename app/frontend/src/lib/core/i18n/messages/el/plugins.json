@@ -115,6 +115,7 @@
 	"plugins.tabInstalled": "Εγκατεστημένα",
 	"plugins.noneInTab": "Δεν υπάρχουν ακόμη πρόσθετα σε αυτή την ομάδα.",
 	"plugins.openDetails": "Άνοιγμα {name}",
+	"plugins.openPage": "Άνοιγμα",
 	"plugins.by": "Από",
 	"plugins.secAbout": "Σχετικά",
 	"plugins.secDetails": "Λεπτομέρειες",

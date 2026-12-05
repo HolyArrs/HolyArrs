@@ -4,7 +4,6 @@
 	import { t, appLocale } from '#lib/core/i18n/i18n.svelte.ts';
 	import { SkSettings } from '#lib/ui/sk/index.ts';
 	import Button from '#lib/ui/Button.svelte';
-	import { pluginPagesChanged } from '#lib/ui/plugin-cards.ts';
 	import IconButton from '#lib/ui/IconButton.svelte';
 	import Chip from '#lib/ui/Chip.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
@@ -17,6 +16,7 @@
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import { session } from '#lib/core/session.svelte.ts';
 	import { to } from '#lib/core/paths.ts';
+	import { pluginPages, type PluginPageEntry } from '#lib/ui/plugin-cards.ts';
 	import '../(frame)/settings-content.css';
 	import { date } from '#lib/core/format.ts';
 	import { PluginInfo, PluginSettings, AddSheet, DevActions, NoLockCard, NoNetLockCard, ApproveAccess, wheelSideways, fitChips, tagRoom, arrowKeys, tint, LanguagesSection, RefreshButton, languageCard, LANGUAGE_PACKS_VERSION, LANGUAGE_PACKS_ICON } from '#lib/plugins/index.ts';
@@ -30,6 +30,10 @@
 
 	const owner = $derived(session.s.role === 'owner');
 	let ov = $state<PluginOverview | null>(null);
+	// Running plugins' own pages: each opens from its card, never from the sidebar (#1453).
+	let pages = $state<PluginPageEntry[]>([]);
+	const firstPage = (p: Plugin) => pages.find((x) => x.plugin === p.id);
+	const pageHref = (pg: PluginPageEntry) => to(`/plugins/${encodeURIComponent(pg.plugin)}/${encodeURIComponent(pg.id)}`);
 	let loaded = $state(false);
 	let error = $state('');
 	let missing = $state(false);
@@ -142,7 +146,7 @@
 	let linked = false;
 	async function load() {
 		try {
-			ov = await api.get<PluginOverview>('/plugins');
+			[ov, pages] = await Promise.all([api.get<PluginOverview>('/plugins'), pluginPages()]);
 			error = '';
 			// A link to /plugins#<id> opens that plugin's dialog once.
 			if (!linked) {
@@ -220,7 +224,6 @@
 			toasts.push(t(fail, { name }), 'fail', { body: message(e) });
 		} finally {
 			await load();
-			pluginPagesChanged();
 			busy = '';
 			removing = null;
 		}
@@ -230,11 +233,6 @@
 			const tile = document.querySelector<HTMLElement>(`[data-testid="plugin-row"][data-id="${CSS.escape(p.id)}"] .open`);
 			(tile ?? document.getElementById('h-plugins'))?.focus();
 		}
-	}
-	// Approving starts the plugin on the server, so its pages may appear in the sidebar too.
-	async function afterApprove() {
-		await load();
-		pluginPagesChanged();
 	}
 	const startable = (p: Plugin) => canStart(p, ov);
 	const path = (p: Plugin) => `/plugins/${encodeURIComponent(p.id)}`;
@@ -261,7 +259,6 @@
 		} finally {
 			clearInterval(poll);
 			await load();
-			pluginPagesChanged();
 			busy = installing = '';
 		}
 		if (ok) {
@@ -394,7 +391,7 @@
 	{:else if p.install_error && !p.installed}<button type="button" class="get" aria-label={t('plugins.retryName', { name })} disabled={!canInstall || !!busy} onclick={() => install(p)} data-testid="plugin-card-retry"><Icon name="refresh" size={14} />{t('plugins.retry')}</button>
 	{:else if !p.installed}<button type="button" class="get" aria-label={t('plugins.installName', { name })} disabled={!canInstall || !!busy || (!!p.dev && (!ov?.dev_mode || !!p.dev_error))} onclick={() => show(p)} data-testid="plugin-card-install"><Icon name="plus" size={14} />{t('plugins.install')}</button>
 	{:else if hasUpdate(p) && !p.needs_app}<button type="button" class="get" aria-label={t('plugins.updateName', { name })} disabled={!canInstall || !!busy} onclick={() => install(p)} data-testid="plugin-card-update"><Icon name="download" size={14} />{t('plugins.update')}</button>
-	{:else if s === 'running'}<button type="button" class="get" aria-label={t('plugins.stopName', { name })} disabled={!!busy} onclick={() => act(p, () => api.post(`${path(p)}/stop`), 'plugins.stopped', 'plugins.stopFailed')} data-testid="plugin-card-stop">{#if busy === p.id}<span class="spin" aria-hidden="true"></span>{:else}<Icon name="pause" size={14} />{/if}{t('plugins.stop')}</button>
+	{:else if s === 'running'}{@const pg = firstPage(p)}{#if pg}<a class="get open-pg" href={pageHref(pg)} aria-label={t('plugins.openDetails', { name: `${name} · ${pg.title}` })} data-testid="plugin-card-open"><Icon name="arrowUpRight" size={14} />{t('plugins.openPage')}</a>{/if}<button type="button" class="get" aria-label={t('plugins.stopName', { name })} disabled={!!busy} onclick={() => act(p, () => api.post(`${path(p)}/stop`), 'plugins.stopped', 'plugins.stopFailed')} data-testid="plugin-card-stop">{#if busy === p.id}<span class="spin" aria-hidden="true"></span>{:else}<Icon name="pause" size={14} />{/if}{t('plugins.stop')}</button>
 	{:else}<button type="button" class="get" aria-label={t('plugins.startName', { name })} title={foldersMissing(p) ? t('plugins.chooseFolders') : s === 'off' && !startable(p) ? stateLabel(p) : undefined} disabled={!ov?.can_run || !!busy || foldersMissing(p) || (s === 'off' && !startable(p))} onclick={() => act(p, () => api.post(`${path(p)}/start`), 'plugins.started', 'plugins.startFailed')} data-testid="plugin-card-start">{#if busy === p.id}<span class="spin" aria-hidden="true"></span>{:else}<Icon name="play" size={14} />{/if}{t('plugins.start')}</button>{/if}
 {/snippet}
 
@@ -446,7 +443,7 @@
 	{#if editing === p.id}<PluginSettings {p} onback={() => (editing = '')} />{:else}
 	<PluginInfo {p} badge={badge(p)} {noLockTag} noCaps={!!ov?.no_caps} noLockReason={ov?.file_lock_reason} onclose={close}>
 		{#snippet actions()}{@render acts(p)}{/snippet}
-		{#snippet extra()}<ApproveAccess {p} reload={afterApprove} />{/snippet}
+		{#snippet extra()}<ApproveAccess {p} reload={load} />{/snippet}
 	</PluginInfo>{/if}
 {/snippet}
 
@@ -707,6 +704,8 @@
 	.ver { color: var(--text-muted); font-variant-numeric: tabular-nums; }
 	.get { display: inline-flex; align-items: center; justify-content: center; gap: 5px; height: 32px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--surface-2); box-shadow: 0 0 0 1px var(--line); color: var(--text); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
 	.get:hover { background: var(--surface-3, var(--line)); }
+	a.get { text-decoration: none; }
+	.st:has(.open-pg) { gap: 6px; }
 	.card .nolock { grid-column: 1 / -1; }
 	/* C9 big logo: a tall logo column, the words beside it. */
 	.c9 { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--s-3); grid-template-areas: 'lg ct' 'lg nm' 'lg ds' 'lg by' 'ft ft'; } .c9 .lg { align-self: start; } .c9 .st { justify-self: end; } .c9 .ver { justify-self: start; align-self: center; } .card.c9 .ft { grid-area: ft; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; } .card .ft .ver { flex: none; white-space: nowrap; } .card .ft .st { flex: none; }

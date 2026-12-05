@@ -115,6 +115,7 @@
 	"plugins.tabInstalled": "Инсталирани",
 	"plugins.noneInTab": "В тази група още няма добавки.",
 	"plugins.openDetails": "Отвори {name}",
+	"plugins.openPage": "Отвори",
 	"plugins.by": "От",
 	"plugins.secAbout": "Описание",
 	"plugins.secDetails": "Подробности",

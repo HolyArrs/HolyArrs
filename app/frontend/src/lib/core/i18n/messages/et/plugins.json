@@ -115,6 +115,7 @@
 	"plugins.tabInstalled": "Paigaldatud",
 	"plugins.noneInTab": "Selles rühmas pole veel pistikprogramme.",
 	"plugins.openDetails": "Ava {name}",
+	"plugins.openPage": "Ava",
 	"plugins.by": "Autor",
 	"plugins.secAbout": "Teave",
 	"plugins.secDetails": "Üksikasjad",

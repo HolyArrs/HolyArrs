@@ -115,6 +115,7 @@
 	"plugins.tabInstalled": "Установленные",
 	"plugins.noneInTab": "В этой группе пока нет плагинов.",
 	"plugins.openDetails": "Открыть {name}",
+	"plugins.openPage": "Открыть",
 	"plugins.by": "Автор",
 	"plugins.secAbout": "Описание",
 	"plugins.secDetails": "Подробности",

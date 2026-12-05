@@ -115,6 +115,7 @@
 	"plugins.tabInstalled": "Uppsettar",
 	"plugins.noneInTab": "Engar viðbætur í þessum hópi enn.",
 	"plugins.openDetails": "Opna {name}",
+	"plugins.openPage": "Opna",
 	"plugins.by": "Eftir",
 	"plugins.secAbout": "Um",
 	"plugins.secDetails": "Nánar",

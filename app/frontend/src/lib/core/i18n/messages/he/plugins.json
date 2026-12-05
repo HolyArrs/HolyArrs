@@ -115,6 +115,7 @@
 	"plugins.tabInstalled": "מותקנים",
 	"plugins.noneInTab": "אין עדיין תוספים בקבוצה הזו.",
 	"plugins.openDetails": "פתיחת {name}",
+	"plugins.openPage": "פתיחה",
 	"plugins.by": "מאת",
 	"plugins.secAbout": "אודות",
 	"plugins.secDetails": "פרטים",

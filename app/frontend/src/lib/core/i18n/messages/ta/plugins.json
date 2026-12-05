@@ -115,6 +115,7 @@
 	"plugins.tabInstalled": "நிறுவியவை",
 	"plugins.noneInTab": "இந்தக் குழுவில் இன்னும் செருகுநிரல்கள் இல்லை.",
 	"plugins.openDetails": "{name} திற",
+	"plugins.openPage": "திற",
 	"plugins.by": "உருவாக்கியவர்",
 	"plugins.secAbout": "பற்றி",
 	"plugins.secDetails": "விவரங்கள்",

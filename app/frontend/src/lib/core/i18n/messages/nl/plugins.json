@@ -115,6 +115,7 @@
 	"plugins.tabInstalled": "Geïnstalleerd",
 	"plugins.noneInTab": "Nog geen plugins in deze groep.",
 	"plugins.openDetails": "{name} openen",
+	"plugins.openPage": "Openen",
 	"plugins.by": "Door",
 	"plugins.secAbout": "Over",
 	"plugins.secDetails": "Details",

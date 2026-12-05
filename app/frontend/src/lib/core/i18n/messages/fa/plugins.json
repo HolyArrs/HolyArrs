@@ -115,6 +115,7 @@
 	"plugins.tabInstalled": "نصب‌شده",
 	"plugins.noneInTab": "هنوز افزونه‌ای در این گروه نیست.",
 	"plugins.openDetails": "باز کردن {name}",
+	"plugins.openPage": "باز کردن",
 	"plugins.by": "از",
 	"plugins.secAbout": "درباره",
 	"plugins.secDetails": "جزئیات",

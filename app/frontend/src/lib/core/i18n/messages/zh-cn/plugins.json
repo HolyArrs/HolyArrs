@@ -115,6 +115,7 @@
 	"plugins.tabInstalled": "已安装",
 	"plugins.noneInTab": "这个分组里还没有插件。",
 	"plugins.openDetails": "打开{name}",
+	"plugins.openPage": "打开",
 	"plugins.by": "作者",
 	"plugins.secAbout": "简介",
 	"plugins.secDetails": "详细信息",

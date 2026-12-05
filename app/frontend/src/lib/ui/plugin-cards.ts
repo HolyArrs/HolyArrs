@@ -65,30 +65,6 @@ export function bridgeCall(e: { source: unknown; origin: string; data: unknown }
 	return { id: d.id, method: d.method as BridgeCall['method'], path: d.path, body: d.body };
 }
 
-export interface SidebarPluginPage {
-	plugin: string;
-	name: string;
-	id: string;
-	title: string;
-}
-
-// The sidebar listens here: the Plugins page calls pluginPagesChanged after an install, start, stop or removal (#1453).
-const pageListeners = new Set<() => void>();
-export function onPluginPagesChanged(fn: () => void): () => void {
-	pageListeners.add(fn);
-	return () => pageListeners.delete(fn);
-}
-export function pluginPagesChanged(): void {
-	for (const fn of pageListeners) fn();
-}
-
-/** The plugin pages for the sidebar, each with its plugin's shown name (owner only). */
-export async function sidebarPluginPages(): Promise<SidebarPluginPage[]> {
-	const [pages, ov] = await Promise.all([pluginPages(), api.get<{ plugins?: { id: string; name?: string }[] }>('/plugins').catch(() => null)]);
-	const names = new Map((ov?.plugins ?? []).map((p) => [p.id, p.name || p.id]));
-	return pages.map((p) => ({ plugin: p.plugin, name: names.get(p.plugin) ?? p.plugin, id: p.id, title: p.title }));
-}
-
 // One message a page may send to the app's player: play a file by id, pause, resume, seek or close.
 // The page never gets a stream address; the app shows the video itself and sends back events.
 export interface PlayerCall {

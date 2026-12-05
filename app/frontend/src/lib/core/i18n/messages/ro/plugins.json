@@ -115,6 +115,7 @@
 	"plugins.tabInstalled": "Instalate",
 	"plugins.noneInTab": "Încă nu există pluginuri în acest grup.",
 	"plugins.openDetails": "Deschide {name}",
+	"plugins.openPage": "Deschide",
 	"plugins.by": "De",
 	"plugins.secAbout": "Despre",
 	"plugins.secDetails": "Detalii",

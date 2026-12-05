@@ -115,6 +115,7 @@
 	"plugins.tabInstalled": "Asennetut",
 	"plugins.noneInTab": "Tässä ryhmässä ei ole vielä liitännäisiä.",
 	"plugins.openDetails": "Avaa {name}",
+	"plugins.openPage": "Avaa",
 	"plugins.by": "Tekijä",
 	"plugins.secAbout": "Tietoja",
 	"plugins.secDetails": "Tiedot",

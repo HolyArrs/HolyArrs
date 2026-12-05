@@ -115,6 +115,7 @@
 	"plugins.tabInstalled": "ติดตั้งแล้ว",
 	"plugins.noneInTab": "ยังไม่มีปลั๊กอินในกลุ่มนี้",
 	"plugins.openDetails": "เปิด {name}",
+	"plugins.openPage": "เปิด",
 	"plugins.by": "โดย",
 	"plugins.secAbout": "เกี่ยวกับ",
 	"plugins.secDetails": "รายละเอียด",

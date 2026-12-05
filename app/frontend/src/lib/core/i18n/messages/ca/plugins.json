@@ -115,6 +115,7 @@
 	"plugins.tabInstalled": "Instal·lats",
 	"plugins.noneInTab": "Encara no hi ha connectors en aquest grup.",
 	"plugins.openDetails": "Obre {name}",
+	"plugins.openPage": "Obre",
 	"plugins.by": "De",
 	"plugins.secAbout": "Informació",
 	"plugins.secDetails": "Detalls",

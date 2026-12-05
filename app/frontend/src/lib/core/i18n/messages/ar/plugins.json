@@ -115,6 +115,7 @@
 	"plugins.tabInstalled": "المثبتة",
 	"plugins.noneInTab": "لا توجد إضافات في هذه المجموعة بعد.",
 	"plugins.openDetails": "فتح {name}",
+	"plugins.openPage": "فتح",
 	"plugins.by": "من",
 	"plugins.secAbout": "نبذة",
 	"plugins.secDetails": "التفاصيل",

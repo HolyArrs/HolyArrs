@@ -115,6 +115,7 @@
 	"plugins.tabInstalled": "Đã cài",
 	"plugins.noneInTab": "Chưa có plugin nào trong nhóm này.",
 	"plugins.openDetails": "Mở {name}",
+	"plugins.openPage": "Mở",
 	"plugins.by": "Của",
 	"plugins.secAbout": "Giới thiệu",
 	"plugins.secDetails": "Chi tiết",

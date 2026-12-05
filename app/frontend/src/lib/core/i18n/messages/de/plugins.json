@@ -115,6 +115,7 @@
 	"plugins.tabInstalled": "Installiert",
 	"plugins.noneInTab": "In dieser Gruppe gibt es noch keine Plugins.",
 	"plugins.openDetails": "{name} öffnen",
+	"plugins.openPage": "Öffnen",
 	"plugins.by": "Von",
 	"plugins.secAbout": "Info",
 	"plugins.secDetails": "Details",

@@ -115,6 +115,7 @@
 	"plugins.tabInstalled": "설치됨",
 	"plugins.noneInTab": "이 그룹에는 아직 플러그인이 없습니다.",
 	"plugins.openDetails": "{name} 열기",
+	"plugins.openPage": "열기",
 	"plugins.by": "만든 사람",
 	"plugins.secAbout": "소개",
 	"plugins.secDetails": "세부 정보",

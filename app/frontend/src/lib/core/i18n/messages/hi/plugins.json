@@ -115,6 +115,7 @@
 	"plugins.tabInstalled": "इंस्टॉल किए गए",
 	"plugins.noneInTab": "इस समूह में अभी कोई प्लगइन नहीं है।",
 	"plugins.openDetails": "{name} खोलें",
+	"plugins.openPage": "खोलें",
 	"plugins.by": "द्वारा",
 	"plugins.secAbout": "परिचय",
 	"plugins.secDetails": "विवरण",

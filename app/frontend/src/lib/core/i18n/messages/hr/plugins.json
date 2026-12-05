@@ -115,6 +115,7 @@
 	"plugins.tabInstalled": "Instalirani",
 	"plugins.noneInTab": "U ovoj grupi još nema dodataka.",
 	"plugins.openDetails": "Otvori {name}",
+	"plugins.openPage": "Otvori",
 	"plugins.by": "Autor",
 	"plugins.secAbout": "Opis",
 	"plugins.secDetails": "Pojedinosti",

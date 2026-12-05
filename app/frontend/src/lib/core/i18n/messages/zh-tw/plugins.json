@@ -115,6 +115,7 @@
 	"plugins.tabInstalled": "已安裝",
 	"plugins.noneInTab": "這個群組裡還沒有外掛程式。",
 	"plugins.openDetails": "開啟{name}",
+	"plugins.openPage": "開啟",
 	"plugins.by": "作者",
 	"plugins.secAbout": "簡介",
 	"plugins.secDetails": "詳細資訊",

@@ -115,6 +115,7 @@
 	"plugins.tabInstalled": "Nainštalované",
 	"plugins.noneInTab": "V tejto skupine zatiaľ nie sú žiadne pluginy.",
 	"plugins.openDetails": "Otvoriť {name}",
+	"plugins.openPage": "Otvoriť",
 	"plugins.by": "Od",
 	"plugins.secAbout": "O plugine",
 	"plugins.secDetails": "Podrobnosti",

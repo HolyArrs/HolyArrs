@@ -535,11 +535,7 @@ test('plugins: approving sends every folder it asked for', async ({ browser }) =
 		return route.fulfill({ json: { ...fake, plugins: [one] } });
 	});
 	await page.route('**/api/v1/library-folders', (route) => route.fulfill({ json: { library_folders: [{ label: 'Movies', path: '/data/movies' }] } }));
-	// #1453: approving starts the plugin, so its page shows in the sidebar without a reload.
-	await page.route('**/api/v1/plugin-pages', (route) => route.fulfill({ json: { pages: sent ? [{ plugin: 'folders', id: 'main', title: 'Main' }] : [] } }));
 	await page.goto('/plugins#folders');
-	const link = page.locator('[aria-label="Sidebar"] a[href$="/plugins/folders/main"]');
-	await expect(link).toHaveCount(0);
 	const panel = page.getByTestId('plugin-detail');
 	await panel.getByTestId('plugin-folder-media').selectOption('/data/movies');
 	// A grant from outside the Library already shows as itself.
@@ -547,7 +543,6 @@ test('plugins: approving sends every folder it asked for', async ({ browser }) =
 	await panel.getByTestId('plugin-approve-save').click();
 	await expect.poll(() => sent).not.toBe('');
 	expect(JSON.parse(sent).folders).toEqual({ media: '/data/movies', cache: '/data/shared', extra: '' });
-	await expect(link).toHaveCount(1);
 	await page.context().close();
 });
 
@@ -1235,9 +1230,10 @@ for (const [width, height] of [[1280, 800], [390, 844]]) {
 	});
 }
 
-// #1453: a plugin's page shows in the sidebar as soon as the plugin runs, and goes when it stops, without a reload.
+// #1453: a running plugin's page opens from its card (the sidebar never lists plugin pages), and the
+// button follows install, stop and start without a reload.
 for (const [width, height] of [[1280, 800], [390, 844]]) {
-	test(`plugins: sidebar pages follow install, stop and start at ${width}`, async ({ browser }) => {
+	test(`plugins: a running plugin's page opens from its card at ${width}`, async ({ browser }) => {
 		test.setTimeout(120_000);
 		const page = await (await browser.newContext({ viewport: { width, height } })).newPage();
 		await signIn(page, owner());
@@ -1252,17 +1248,30 @@ for (const [width, height] of [[1280, 800], [390, 844]]) {
 		});
 		await page.route('**/api/v1/plugin-pages', (route) => route.fulfill({ json: { pages: running ? [{ plugin: 'tailscale', id: 'status', title: 'Status' }] : [] } }));
 		await page.goto('/plugins');
-		const link = page.locator('[aria-label="Sidebar"] a[href$="/plugins/tailscale/status"]');
-		await expect(link).toHaveCount(0);
 		const row = page.locator('[data-testid="plugin-row"][data-id="tailscale"]');
+		const open = row.getByTestId('plugin-card-open');
+		await expect(open).toHaveCount(0);
 		await row.getByTestId('plugin-card-install').click();
 		await page.getByTestId('plugin-detail').getByTestId('plugin-main-install').click();
-		await expect(link).toHaveCount(1);
+		await expect(open).toBeVisible();
 		await page.keyboard.press('Escape');
+		await expect(page.getByTestId('plugin-detail')).toBeHidden();
+		// Open and Stop sit side by side in the card's corner, inside the card.
+		const [o, st, c] = await Promise.all([open.boundingBox(), row.getByTestId('plugin-card-stop').boundingBox(), row.boundingBox()]);
+		expect(Math.abs(o!.y - st!.y)).toBeLessThanOrEqual(1);
+		expect(o!.x).toBeGreaterThanOrEqual(c!.x);
+		await noSidewaysScroll(page);
+		await page.screenshot({ path: test.info().outputPath(`open-${width}.png`) });
 		await row.getByTestId('plugin-card-stop').click();
-		await expect(link).toHaveCount(0);
+		await expect(open).toHaveCount(0);
 		await row.getByTestId('plugin-card-start').click();
-		await expect(link).toHaveCount(1);
+		await expect(open).toBeVisible();
+		// The sidebar never gets the page.
+		await expect(page.locator('a[href$="/plugins/tailscale/status"]').and(page.locator('[aria-label="Sidebar"] a'))).toHaveCount(0);
+		await open.click();
+		await expect(page).toHaveURL(/\/plugins\/tailscale\/status$/);
+		await expect(page.getByTestId('plugin-page')).toBeVisible();
+		await page.screenshot({ path: test.info().outputPath(`page-${width}.png`) });
 		await page.context().close();
 	});
 }
