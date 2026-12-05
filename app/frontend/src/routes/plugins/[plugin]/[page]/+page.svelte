@@ -141,8 +141,8 @@
 	.box { width: min(100%, 960px); display: flex; flex-direction: column; gap: 8px; }
 	.bar { display: flex; justify-content: flex-end; }
 	video { width: 100%; max-height: calc(100dvh - 96px); border-radius: 12px; background: #000; }
-	/* Phones have no top bar (it is hidden under 767 px), only the tab bar over the bottom (its height plus 4 px padding and a 1 px border). */
+	/* Phones have no top bar (it is hidden under 767 px), only the tab bar over the bottom: its buttons, padding and 1px border. */
 	@media (max-width: 767px) {
-		.wrap { height: max(320px, calc(100dvh - var(--tabbar) - 5px - env(safe-area-inset-bottom))); }
+		.wrap { height: max(320px, calc(100dvh - var(--tabbar) - var(--tabbar-pad) - 1px - env(safe-area-inset-bottom))); }
 	}
 </style>
