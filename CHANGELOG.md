@@ -9,6 +9,7 @@ All notable changes to HolyArrs are listed here. The format follows [Keep a Chan
 
 ### Added
 - AI apps can list and resolve stuck imports through MCP. ([#1522](https://github.com/HolyArrs/HolyArrs/pull/1522))
+- AI apps can fetch playable trailer links through MCP. ([#1521](https://github.com/HolyArrs/HolyArrs/pull/1521))
 
 ## [1.3.27] - 2026-12-04
 ### Added
