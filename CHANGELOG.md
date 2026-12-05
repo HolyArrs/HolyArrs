@@ -4,6 +4,9 @@ All notable changes to HolyArrs are listed here. The format follows [Keep a Chan
 
 ## [Unreleased]
 
+### Added
+- AI apps can list and resolve stuck imports through MCP. ([#1522](https://github.com/HolyArrs/HolyArrs/pull/1522))
+
 ## [1.3.27] - 2026-12-04
 ### Added
 - Library stats lists the files behind every count, with sizes and links to each title. ([#1478](https://github.com/HolyArrs/HolyArrs/issues/1478))
