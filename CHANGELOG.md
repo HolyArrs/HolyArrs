@@ -6,6 +6,7 @@ All notable changes to HolyArrs are listed here. The format follows [Keep a Chan
 ### Added
 - Silo can be added as a media server, as a preview: HolyArrs tells it about new, renamed and deleted folders. ([#1202](https://github.com/HolyArrs/HolyArrs/issues/1202))
 - Sign in with Silo, and link people to their Silo accounts; people whose Silo account was deleted are turned off. ([#1202](https://github.com/HolyArrs/HolyArrs/issues/1202))
+- Silo: an **Open in Silo** button on title pages, owned libraries, and watched state from the plays Silo saw finished. ([#1202](https://github.com/HolyArrs/HolyArrs/issues/1202))
 
 ## [1.3.27] - 2026-12-04
 ### Added

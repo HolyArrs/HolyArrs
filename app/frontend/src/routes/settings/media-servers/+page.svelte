@@ -341,7 +341,7 @@
 					<span><b>{t('settings.mediaServers.plain')}</b><br /><span class="hint">{t('settings.mediaServers.plainHint')}</span></span>
 				</label>
 			{/if}
-			{#if form.kind !== 'plex' && form.kind !== 'subsonic' && form.kind !== 'kodi' && form.kind !== 'silo'}
+			{#if form.kind !== 'plex' && form.kind !== 'subsonic' && form.kind !== 'kodi'}
 				<Field id="ms-web" label={t('settings.mediaServers.webUrl')}>
 					<input id="ms-web" class="input mono" type="url" bind:value={form.web_url} autocomplete="off" spellcheck="false" placeholder="https://jellyfin.example.com" />
 					<span class="hint">{t('settings.mediaServers.webUrlHint')}</span>

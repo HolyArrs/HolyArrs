@@ -444,6 +444,7 @@ connection_status
 connections
 container
 content
+content_id
 content_notes
 content_path
 content_ratings
@@ -1175,6 +1176,7 @@ me
 media
 mediaInfo
 mediaServerType
+media_item_id
 media_libraries
 media_server
 media_server_name
@@ -1872,6 +1874,7 @@ series
 seriesId
 seriesIds
 seriesType
+series_id
 server
 serverAbrStreamingUrl
 serverVersion

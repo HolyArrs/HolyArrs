@@ -19,11 +19,8 @@ import (
 // removed ones; it never reads people, watch state or labels from Kodi.
 
 // refreshOnly says m is only told about changed folders: never asked for
-// people, watch state, labels or tracks. Silo is, until HolyArrs reads its
-// own watch-state API: its Jellyfin-style routes are on another port.
-func refreshOnly(m domain.MediaServer) bool {
-	return m.Kind == "subsonic" || m.Kind == "kodi" || m.Kind == "silo"
-}
+// people, watch state, labels or tracks.
+func refreshOnly(m domain.MediaServer) bool { return m.Kind == "subsonic" || m.Kind == "kodi" }
 
 // kodiCall sends one JSON-RPC call and returns its result. A refusal from
 // Kodi itself comes back in Kodi's words.
