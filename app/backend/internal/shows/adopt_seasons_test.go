@@ -19,9 +19,11 @@ func TestAdoptShowWithASeasonChoice(t *testing.T) {
 		seasons string
 		choice  string
 		kept    bool
+		have    bool // the aired episodes with a file are kept up to date
 	}{
-		{library.SeasonsFuture, library.SeasonsFuture, false},
-		{"", library.SeasonsAll, true},
+		{library.SeasonsFuture, library.SeasonsFuture, false, false},
+		{library.SeasonsHave, library.SeasonsFuture, false, true},
+		{"", library.SeasonsAll, true, true},
 	} {
 		t.Run("seasons="+tc.seasons, func(t *testing.T) {
 			svc, s, _, _ := addShowService(t)
@@ -55,6 +57,14 @@ func TestAdoptShowWithASeasonChoice(t *testing.T) {
 			}
 			if want := map[bool]int{true: missing, false: 0}[tc.kept]; kept != want {
 				t.Fatalf("%d of %d missing aired episodes kept up to date, want %d", kept, missing, want)
+			}
+			var held, heldKept int
+			if err := s.Read().QueryRow(`SELECT count(*), COALESCE(sum(i.keep_up_to_date), 0) FROM items i JOIN slots sl ON sl.item_id = i.id
+				WHERE i.title_id = ? AND i.kind = 'episode' AND sl.file_id IS NOT NULL AND i.air_date IS NOT NULL AND i.air_date <= ?`, id, database.FormatTime(svc.Clock())).Scan(&held, &heldKept); err != nil || held == 0 {
+				t.Fatalf("%d aired episodes with a file (%v)", held, err)
+			}
+			if want := map[bool]int{true: held, false: 0}[tc.have]; heldKept != want {
+				t.Fatalf("%d of %d aired episodes with a file kept up to date, want %d", heldKept, held, want)
 			}
 			// The adopted episodes keep their files either way.
 			if eps := episodes(t, s, id); eps["S01E01"].SlotID == 0 || eps["S01E01"].State == "wanted" {

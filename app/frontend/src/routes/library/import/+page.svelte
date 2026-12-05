@@ -153,6 +153,10 @@
 
 	/** The kind of the picked Library folder: movies, shows or music. */
 	const kind = $derived<'movie' | 'show' | 'music'>(plan?.kind ?? folderKind(folders.find((f) => f.id === folderId)?.kind));
+	// The import page adds one choice of its own after Future: the episodes on disk keep getting better copies too.
+	const importSeasons: [string, string, string][] = $derived(
+		seasonChoices.flatMap((c) => (c[0] === 'future' ? [c, ['have', t('library.import.seasonsHave'), t('library.import.seasonsHaveHelp')] as [string, string, string]] : [c]))
+	);
 	// A look-only folder is never searched, so it has no season choice to make.
 	const lookOnly = $derived(!!folders.find((f) => f.id === (plan?.library_folder_id ?? folderId))?.look_only);
 	const word = $derived(kind === 'show' ? 'show' : kind === 'music' ? 'artist' : 'movie');
@@ -652,9 +656,9 @@
 			{/if}
 			<div class="row end">
 				{#if kind === 'show' && !lookOnly}
-					<Field id="import-seasons" label={t('requests.addShow.seasons')} hint={seasonChoices.find(([v]) => v === seasonsAll)?.[2]}>
+					<Field id="import-seasons" label={t('requests.addShow.seasons')} hint={importSeasons.find(([v]) => v === seasonsAll)?.[2]}>
 						<select id="import-seasons" class="input" bind:value={seasonsAll} disabled={adopting} aria-describedby="import-seasons-hint" data-testid="import-seasons">
-							{#each seasonChoices as [v, l] (v)}<option value={v}>{l}</option>{/each}
+							{#each importSeasons as [v, l] (v)}<option value={v}>{l}</option>{/each}
 						</select>
 					</Field>
 				{/if}

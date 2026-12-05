@@ -346,7 +346,13 @@ func (s *Service) AddShow(ctx context.Context, id string, opt ShowAddOptions, by
 		if opt.Adopt == nil {
 			return nil
 		}
-		return adoptEpisodesTx(ctx, tx, t.ID, v.ID, prID, keep, adoptFiles, opt.Adopt, now, by)
+		if err := adoptEpisodesTx(ctx, tx, t.ID, v.ID, prID, keep, adoptFiles, opt.Adopt, now, by); err != nil || !opt.KeepHave || !keep {
+			return err
+		}
+		// The episodes a file was adopted for stay kept up to date, so they get better copies.
+		_, err = tx.Exec(`UPDATE items SET keep_up_to_date = 1, updated_at = ?, updated_by = ? WHERE title_id = ? AND kind = 'episode' AND keep_up_to_date = 0
+			AND id IN (SELECT item_id FROM slots WHERE version_id = ? AND file_id IS NOT NULL)`, database.FormatTime(now), library.ActorText(by), t.ID, v.ID)
+		return err
 	})
 	if err != nil {
 		return 0, 0, err
