@@ -7365,6 +7365,15 @@
             "format": "int64",
             "type": "integer"
           },
+          "new_episodes": {
+            "description": "What this Version does with episodes the show lists later: follow (the episode and its season decide, the default), want, or skip. Shows only.",
+            "enum": [
+              "follow",
+              "want",
+              "skip"
+            ],
+            "type": "string"
+          },
           "pick_rules_id": {
             "format": "int64",
             "type": "integer"
@@ -7405,6 +7414,15 @@
           },
           "main": {
             "type": "boolean"
+          },
+          "new_episodes": {
+            "description": "What this Version does with episodes the show lists later: follow (the episode and its season decide, the default), want, or skip. Shows only.",
+            "enum": [
+              "follow",
+              "want",
+              "skip"
+            ],
+            "type": "string"
           },
           "pick_rules_id": {
             "format": "int64",
@@ -36164,6 +36182,15 @@
                     "type": "boolean"
                   },
                   "label": {
+                    "type": "string"
+                  },
+                  "new_episodes": {
+                    "description": "What this Version does with episodes the show lists later: follow (the episode and its season decide, the default), want, or skip. Shows only.",
+                    "enum": [
+                      "follow",
+                      "want",
+                      "skip"
+                    ],
                     "type": "string"
                   },
                   "pick_rules_id": {

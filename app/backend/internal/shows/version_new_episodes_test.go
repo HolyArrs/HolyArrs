@@ -78,3 +78,54 @@ func TestVersionChoosesForEpisodesListedLater(t *testing.T) {
 }
 
 func ptrBool(b bool) *bool { return &b }
+
+// A Version chosen when it is added keeps its choice. A special listed later
+// stays as the specials setting says even in a Version that wants new
+// episodes, and a look-only Version never wants them.
+func TestVersionLaterChoiceSpecialsAndLookOnly(t *testing.T) {
+	svc, s, tmdb, _ := addShowService(t)
+	ctx := context.Background()
+	lf := addShowFolder(t, s)
+	id, _, err := svc.AddShow(ctx, "tmdb:100", ShowAddOptions{Seasons: "all", NewSeasons: "all"}, domain.System)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := library.AddVersion(ctx, s, id, library.VersionInput{Label: "bad", LibraryFolderID: lf.ID, NewEpisodes: "sometimes"}, nil, now, domain.System); !errors.Is(err, library.ErrNewEpisodes) {
+		t.Fatalf("a fourth choice on add: %v", err)
+	}
+	es, err := library.AddVersion(ctx, s, id, library.VersionInput{Label: "es", LibraryFolderID: lf.ID, NewEpisodes: library.NewEpisodesWant}, nil, now, domain.System)
+	if err != nil || es.NewEpisodes == nil || *es.NewEpisodes != "want" {
+		t.Fatalf("add with want: %+v %v", es.NewEpisodes, err)
+	}
+	look, err := library.AddFolder(ctx, s, library.FolderInput{Path: t.TempDir(), Kind: "show", Label: "Look", LookOnly: true}, nil, domain.System)
+	if err != nil {
+		t.Fatal(err)
+	}
+	ro, err := library.AddVersion(ctx, s, id, library.VersionInput{Label: "ro", LibraryFolderID: look.ID, NewEpisodes: library.NewEpisodesWant}, nil, now, domain.System)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	sh := labShow("tmdb", "100")
+	sh.Episodes = append(sh.Episodes,
+		metadata.Episode{Season: 0, Number: 9, Name: "Special", AirDate: tm("2026-11-02T02:00:00Z"), AirDay: "2026-11-01", ID: "tmdb-009"},
+		metadata.Episode{Season: 2, Number: 4, Name: "Later", AirDate: tm("2026-11-02T02:00:00Z"), AirDay: "2026-11-01", ID: "tmdb-204"})
+	tmdb.set(sh, "tmdb:100")
+	if out, err := svc.RefreshShow(ctx, id, domain.System, nil); err != nil || out.EpisodesAdded != 2 {
+		t.Fatalf("refresh %+v %v", out, err)
+	}
+	eps := episodes(t, s, id)
+	for _, c := range []struct {
+		ep      string
+		version int64
+		want    *bool
+	}{{"S02E04", es.ID, ptrBool(true)}, {"S00E09", es.ID, nil}, {"S02E04", ro.ID, nil}} {
+		got, err := database.Select[mediafiles.Slot](ctx, s.Read(), "slots", "item_id = ? AND version_id = ?", eps[c.ep].ItemID, c.version)
+		if err != nil || len(got) != 1 {
+			t.Fatalf("slots %+v %v", got, err)
+		}
+		if k := got[0].KeepUpToDate; (k == nil) != (c.want == nil) || k != nil && *k != *c.want {
+			t.Errorf("%s in Version %d: slot choice %v, want %v", c.ep, c.version, k, c.want)
+		}
+	}
+}
