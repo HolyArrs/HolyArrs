@@ -275,6 +275,13 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 		show = true
 	}
 	from := c.sl.State
+	if held, err := s.leftoverHolds(ctx, c); err != nil {
+		return err
+	} else if held != "" && !handSearch && !show {
+		s.touchSearched(ctx, c.it.ID)
+		r.SetResult(map[string]any{"skipped": held})
+		return nil
+	}
 	switch {
 	case show:
 	case from == mediafiles.SlotNotOutYet && (handSearch || skipGate),
@@ -627,4 +634,19 @@ func refusedData(found int, blocked string) map[string]any {
 		return nil
 	}
 	return map[string]any{"found": found}
+}
+
+// leftoverHolds says, for an episode with no file, that a leftover file in
+// its Version's folder names it ("" when none does): an automatic search
+// then leaves it alone, so no second copy lands beside a file that may be
+// that episode. A person's own search still runs.
+func (s *Searcher) leftoverHolds(ctx context.Context, c slotCtx) (string, error) {
+	if c.ti.Kind != "show" || c.it.Kind != "episode" || c.sl.FileID != nil || c.it.Numbers.Season == nil || c.it.Numbers.Episode == nil {
+		return "", nil
+	}
+	held, err := mediafiles.LeftoverEpisodes(ctx, s.Store.Read(), c.ver.ID)
+	if err != nil || !held[[2]int{*c.it.Numbers.Season, *c.it.Numbers.Episode}] {
+		return "", err
+	}
+	return fmt.Sprintf("a leftover file in the folder names S%02dE%02d: match it to the episode or dismiss it first", *c.it.Numbers.Season, *c.it.Numbers.Episode), nil
 }
