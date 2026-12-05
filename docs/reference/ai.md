@@ -73,7 +73,7 @@ It acts as the person who connected it, with their permissions, request limit an
 | `ask_for_title` | Requests a movie or show, after you agree | Requests is on and the person may request |
 | `decide` | For a slot from `needs_decision`: search again, turn the release down and search again, import the finished file, or stop looking. Stopping waits for your OK, the same way as `ask_for_title` | The person may manage the Library |
 
-Only `ask_for_title` and `decide` change anything, plus plugin tools that change things, and those wait for your OK: `ask_for_title` always, `decide` when it stops looking. `ask_for_title` counts as your own request. An app can't approve requests, change settings, people or keys, see others' requests, or delete or move files.
+Only `ask_for_title` and `decide` change anything, plus plugin tools that change things, and those wait for your OK: `ask_for_title` always, `decide` when it stops looking. `ask_for_title` counts as your own request. Each request or decision counts toward the key's 5 actions an hour. An app can't approve requests, change settings, people or keys, see others' requests, or delete or move files.
 
 ### What each AI key may do
 
@@ -168,7 +168,7 @@ Send `Authorization: Bearer <key>` or `X-Api-Key: <key>`.
 | Key without `mcp` scope | 403 |
 | AI apps off, valid AI key | 404 |
 | `Origin` naming another host | 403 |
-| Over 60 calls a minute or 5 requests an hour per key | 429 with `Retry-After`, JSON-RPC error `-32000` |
+| Over 60 calls a minute or 5 actions an hour per key (requests, decisions and plugin actions) | 429 with `Retry-After`, JSON-RPC error `-32000` |
 
 - Registration is open: `client_name` and 1 to 10 `redirect_uris`, each `https`, `http` on loopback, or the app's own scheme. Apps are public, with no client secret.
 - Authorization code with PKCE `S256` (required). The only scope is `mcp`. The person clicks **Allow** on `/ai`.

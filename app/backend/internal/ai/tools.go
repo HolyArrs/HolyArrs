@@ -34,6 +34,9 @@ type toolSpec struct {
 	schema             map[string]any
 	off                func(h *Handlers, who webserver.Caller) string
 	run                func(h *Handlers, r *http.Request, who webserver.Caller, args map[string]any) (any, error)
+	// direct says a call acts straight away, without the person's OK: it
+	// counts against the key's actions an hour like an approved one.
+	direct func(args map[string]any) bool
 }
 
 // failure is a tool error said to the AI in plain words.
@@ -115,7 +118,8 @@ func (h *Handlers) tools() []toolSpec {
 				"pack":          map[string]any{"type": "boolean", "description": "For an episode in a pack: do it for every episode of the same download."},
 				"replace":       map[string]any{"type": "boolean", "description": "Import only: put the file in place of the one the movie already has."},
 				"confirm_token": tokProp}, "slot_id", "action"),
-			off: needPerm(webserver.PermManageLibrary, always), run: toolDecide},
+			off: needPerm(webserver.PermManageLibrary, always), run: toolDecide,
+			direct: func(args map[string]any) bool { return str(args, "action") != "stop" }},
 	}, listTools()...)
 }
 
@@ -143,7 +147,17 @@ func (h *Handlers) callTool(r *http.Request, who webserver.Caller, name string, 
 			return nil, wait
 		}
 	}
+	direct := t.direct != nil && t.direct(args)
+	if direct {
+		if wait := h.Full(&h.Acts, who.KeyID, ActsPerHour, time.Hour); wait > 0 {
+			return nil, wait
+		}
+	}
 	out, err := t.run(h, r, who, args)
+	if direct && err == nil {
+		// Only a call that ran counts; bad input costs nothing.
+		h.Allow(&h.Acts, who.KeyID, ActsPerHour, time.Hour)
+	}
 	if err != nil {
 		var f failure
 		if errors.As(err, &f) {

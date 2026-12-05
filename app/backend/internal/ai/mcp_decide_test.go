@@ -2,6 +2,7 @@ package ai
 
 import (
 	"context"
+	"net/http/httptest"
 	"strings"
 	"testing"
 
@@ -188,5 +189,36 @@ func TestDecideRefusedForMemberEvenWithAllBoxes(t *testing.T) {
 	}
 	if len(g.decided) != 0 {
 		t.Fatalf("route reached: %v", g.decided)
+	}
+}
+
+// Decisions that run straight away count against the key's actions an
+// hour, so an AI app can't loop searches or imports; bad input and the
+// first call of a stop (it only asks) cost nothing.
+func TestDecideStraightCountsAgainstActsPerHour(t *testing.T) {
+	g := newRig(t)
+	r := httptest.NewRequest("POST", "/mcp", nil)
+	r = r.WithContext(webserver.ContextWith(r.Context(), g.who))
+	call := func(args map[string]any) (bool, bool) {
+		res, wait := g.h.callTool(r, g.who, "decide", args)
+		isErr, _ := res["isError"].(bool)
+		return wait > 0, isErr
+	}
+	if waited, isErr := call(map[string]any{"slot_id": 999.0, "action": "search"}); waited || !isErr {
+		t.Fatalf("unknown slot: waited=%v isErr=%v", waited, isErr)
+	}
+	if waited, _ := call(map[string]any{"slot_id": 5.0, "action": "stop"}); waited {
+		t.Fatal("stop's first call waited")
+	}
+	for i := range ActsPerHour {
+		if waited, isErr := call(map[string]any{"slot_id": 5.0, "action": "search"}); waited || isErr {
+			t.Fatalf("search %d: waited=%v isErr=%v", i+1, waited, isErr)
+		}
+	}
+	if waited, _ := call(map[string]any{"slot_id": 5.0, "action": "import"}); !waited {
+		t.Fatalf("call %d went ahead past the limit", ActsPerHour+1)
+	}
+	if len(g.decided) != ActsPerHour {
+		t.Fatalf("route calls: %d, want %d", len(g.decided), ActsPerHour)
 	}
 }
