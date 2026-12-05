@@ -20225,7 +20225,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Counts per kind and fact, or a page of matching files with title and path when a bucket is requested. The next field is supplied when more files remain."
+            "description": "Counts per kind and fact, or a page of matching files with title, title ID, path and size when a bucket is requested. The next field is supplied when more files remain."
           },
           "400": {
             "description": "The file list filter is invalid or unavailable."
@@ -33304,6 +33304,61 @@
         "x-holyarrs-scope": "write"
       }
     },
+    "/api/v1/subtitles/{id}/sync/undo": {
+      "post": {
+        "description": "Puts back the text a Sync fix replaced, from the holding folder, under the same name. The synced text goes to the holding folder in its place, and the row from before the fix comes back with its own sync, so an earlier fix can be undone in turn. Only a subtitle whose sync notes an original can be undone; subtitles synced before this route existed cannot.",
+        "operationId": "undoSyncSubtitle",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Subtitle"
+                }
+              }
+            },
+            "description": "The subtitle row as it was before the Sync fix, now present again."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No such subtitle."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not a subtitle file beside the video, no Sync fix to undo, or the text from before is no longer in the holding folder."
+          }
+        },
+        "summary": "Undo a subtitle timing fix",
+        "tags": [
+          "Subtitles"
+        ],
+        "x-holyarrs-part": "subtitles",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "write"
+      }
+    },
     "/api/v1/subtitles/{id}/turn-down": {
       "post": {
         "description": "Moves a fetched subtitle to the holding folder, never takes it again for this File, and queues a new search.",
@@ -33381,17 +33436,6 @@
       "get": {
         "description": "A zip to attach to a bug report: log.txt (the newest log, masked like the download and then masked again for keys, tokens, passwords and Authorization headers), about.json (the About view), doctor.txt (the same report as holyarrs doctor) and health.json (the health data). Owner and admins only.",
         "operationId": "downloadSupportBundle",
-        "parameters": [
-          {
-            "description": "Set true to export only runtime details, schema version and doctor result counts; excludes logs and all free-text reports.",
-            "in": "query",
-            "name": "privacy",
-            "schema": {
-              "default": false,
-              "type": "boolean"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {

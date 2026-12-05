@@ -446,7 +446,7 @@
 	{@const name = shownName(sel)}
 	{#if settingsPage(sel)}<Button href={to(settingsPage(sel))} icon="sliders" aria-label={t('plugins.settingsName', { name })} data-testid="plugin-settings">{t('plugins.settings')}</Button>
 	{:else if sel.settings?.length}<Button icon="sliders" aria-label={t('plugins.settingsName', { name })} onclick={() => (editing = sel.id)} data-testid="plugin-settings">{t('plugins.settings')}</Button>{/if}
-	<Button href={to(`/settings/logs?q=${encodeURIComponent(`plugin ${sel.id}:`)}`)} icon="list" aria-label="{t('settings.logs.title')}: {name}">{t('settings.logs.title')}</Button>
+	<Button href={to(`/settings/logs?q=${encodeURIComponent(sel.id)}`)} icon="list" aria-label="{t('settings.logs.title')}: {name}" data-testid="plugin-logs">{t('settings.logs.title')}</Button>
 {/snippet}
 
 {#snippet acts(sel: Plugin)}

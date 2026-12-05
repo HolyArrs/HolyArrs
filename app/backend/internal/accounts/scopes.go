@@ -127,7 +127,6 @@ var RoutePerms = map[string]webserver.Perm{
 	"POST /api/v1/settings/plex-labels/run":             webserver.NeedOwner,
 	"GET /api/v1/settings/default-tracks":               webserver.NeedOwner,
 	"PUT /api/v1/settings/default-tracks":               webserver.NeedOwner,
-
 	// The app's pages and files; the pages themselves ask the API.
 	"GET /":          webserver.NeedSelf,
 	"GET /login":     webserver.NeedSelf,
@@ -338,6 +337,7 @@ var RoutePerms = map[string]webserver.Perm{
 	"POST /api/v1/files/{id}/subtitles/choices":      webserver.PermManageLibrary,
 	"POST /api/v1/files/{id}/subtitles/choose":       webserver.PermManageLibrary,
 	"POST /api/v1/subtitles/{id}/sync":               webserver.PermManageLibrary,
+	"POST /api/v1/subtitles/{id}/sync/undo":          webserver.PermManageLibrary,
 	"POST /api/v1/subtitles/{id}/turn-down":          webserver.PermManageLibrary,
 	"POST /api/v1/subtitles/{id}/clean":              webserver.PermManageLibrary,
 	"POST /api/v1/titles/{id}/subtitles/clean":       webserver.PermManageLibrary,

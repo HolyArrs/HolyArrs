@@ -28,12 +28,12 @@ func (h *Handlers) libraryStatFiles(w http.ResponseWriter, r *http.Request) {
 	factIndex := slices.IndexFunc(statFacts, func(f statFact) bool { return f.key == factKey })
 	after, err := libraryCopyInt(r, "after", 0)
 	if err != nil || kindIndex < 0 || factIndex < 0 || !statValue.MatchString(value) {
-		webserver.Fail(w, http.StatusBadRequest, "invalid Library stats file filter")
+		webserver.Fail(w, http.StatusBadRequest, "no such page")
 		return
 	}
 	kind, fact := statKinds[kindIndex].title, statFacts[factIndex]
 	if (h.KindShown != nil && !h.KindShown(kind)) || (fact.video && kind == "artist") {
-		webserver.Fail(w, http.StatusBadRequest, "Library stats fact is not available for this kind")
+		webserver.Fail(w, http.StatusBadRequest, "that part is off")
 		return
 	}
 	page, err := libraryStatFiles(r.Context(), h.Store, kind, fact, value, int64(after))
