@@ -7,6 +7,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/parts"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 )
 
@@ -161,5 +162,27 @@ func TestMCPTrailersURLSurvivesTidy(t *testing.T) {
 	}
 	if p, _ := e["proxy_url"].(string); !strings.Contains(p, "/api/v1/trailer/stream/xyz/manifest.m3u8") {
 		t.Fatalf("the proxy url is not in the tool result as sent to the AI; got: %v", e)
+	}
+}
+
+// Trailers are hidden where every call would be refused: only Music on
+// (it has no trailers) and Kid accounts; one of Movies or TV shows is enough.
+func TestMCPTrailersShownWhenTheyCanPlay(t *testing.T) {
+	g := newRig(t)
+	g.partsOff[parts.Movies], g.partsOff[parts.Shows] = true, true
+	if has(g.toolNames(), "trailers") {
+		t.Fatal("shown with only Music on")
+	}
+	g.partsOff[parts.Shows] = false
+	if !has(g.toolNames(), "trailers") {
+		t.Fatal("hidden with TV shows on")
+	}
+	g.who.Role = webserver.RoleMember
+	g.who.MaxRating = "PG"
+	if has(g.toolNames(), "trailers") {
+		t.Fatal("shown to a Kid account")
+	}
+	if _, text, isErr := g.tool("trailers", map[string]any{"titles": []any{map[string]any{"kind": "movie", "tmdb_id": "603"}}}); !isErr || !strings.Contains(text, "Kid") {
+		t.Fatalf("Kid call: %v %q", isErr, text)
 	}
 }

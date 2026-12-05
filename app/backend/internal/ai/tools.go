@@ -74,6 +74,18 @@ func mediaOff(h *Handlers, _ webserver.Caller) string {
 	return "Movies, TV shows and Music are off"
 }
 
+// trailersOff hides trailers where the route would refuse every call:
+// Movies and TV shows both off (Music has none), or a Kid account.
+func trailersOff(h *Handlers, who webserver.Caller) string {
+	if !h.partOn(parts.Movies) && !h.partOn(parts.Shows) {
+		return "Movies and TV shows are off"
+	}
+	if who.MaxRating != "" {
+		return "trailers do not play for Kid accounts"
+	}
+	return ""
+}
+
 func asksOff(h *Handlers, who webserver.Caller) string {
 	if !h.partOn(parts.Wishlist) {
 		return "Requests is off"
@@ -110,7 +122,7 @@ func (h *Handlers) tools() []toolSpec {
 					"kind":    map[string]any{"type": "string", "enum": []string{"movie", "show"}},
 					"tmdb_id": strProp("The TMDB id, like 693134."),
 				}, "kind", "tmdb_id"),
-			}}, "titles"), off: mediaOff, run: toolTrailers, keep: []string{"trailers", "url", "mp4_url", "proxy_url"}},
+			}}, "titles"), off: trailersOff, run: toolTrailers, keep: []string{"trailers", "url", "mp4_url", "proxy_url"}},
 		{name: "calendar", title: "Calendar", about: "What comes out in the next days: movies and episodes of shows in the Library.",
 			schema: object(map[string]any{"days": intProp("How many days ahead, 1 to 60 (default 14).")}), off: mediaOff, run: toolCalendar},
 		{name: "downloads", title: "Downloads", about: "What is downloading now and how far along it is. Read only.",
