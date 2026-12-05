@@ -428,9 +428,9 @@ func planRename(ctx context.Context, db Reader, ns mediafiles.NamingSettings, ti
 			st := RenameStep{FileID: f.ID, TitleID: t.ID, TitleName: t.Name, VersionID: v.ID, LibraryFolderID: lf.ID, Origin: f.Origin,
 				From: f.RelativePath, root: lf.Path}
 			facts := fileFacts(t, f)
-			to := path.Join(path.Dir(f.RelativePath), importer.EditionFileName(mediafiles.FileName(ns, facts), facts.Edition))
+			to := path.Join(path.Dir(f.RelativePath), importer.NameWithEdition(ns, mediafiles.FileName(ns, facts), facts.Edition))
 			if path.Dir(f.RelativePath) == "." {
-				to = path.Join(v.FolderName, importer.EditionFileName(mediafiles.FileName(ns, facts), facts.Edition))
+				to = path.Join(v.FolderName, importer.NameWithEdition(ns, mediafiles.FileName(ns, facts), facts.Edition))
 			}
 			if t.Kind == "movie" {
 				if moved := movieFolderMove(ns, t, v, lf.Path, f.RelativePath, to, facts); moved != to {
