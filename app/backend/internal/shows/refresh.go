@@ -66,6 +66,12 @@ func (s *Service) refreshShow(ctx context.Context, titleID int64, switchTo strin
 	}
 	now := s.Clock()
 	sh, err := s.lookupKnown(metadata.NoCache(ctx), p, source, t.Name, t.SourceIDs)
+	if err == nil && source == "tvdb" && sh.Source != "" && sh.Source != "tvdb" {
+		// TVDB has no working key and TMDB answered for it (TVDBOrTMDB):
+		// a show kept on TVDB stays as it was instead of taking TMDB's
+		// seasons, as before #989.
+		return out, metadata.ErrNoTVDBKey
+	}
 	if errors.Is(err, metadata.ErrShowNotFound) {
 		if switchTo != "" && switchTo != t.MetadataSource {
 			return out, fmt.Errorf("%s does not know this show: %w", sourceName(switchTo), err)

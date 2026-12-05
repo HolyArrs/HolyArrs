@@ -2,7 +2,6 @@ package discover
 
 import (
 	"context"
-	"errors"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/requests"
 	"net/http"
@@ -501,13 +500,26 @@ func (h *Suggest) suggestShows(ctx context.Context, r *http.Request, q string) [
 	if err != nil {
 		return nil
 	}
-	_, _, byID := mediafiles.IDTerm(q)
-	found, err := h.findShows(ctx, q, d.Source)
-	if errors.Is(err, metadata.ErrNoTVDBKey) { // a TVDB default with no key: search TMDB (#989)
-		found, err = h.findShows(ctx, q, "tmdb")
-	}
+	p, err := h.ShowSource(d.Source)
 	if err != nil {
 		return nil
+	}
+	var found []metadata.Show
+	kind, id, byID := mediafiles.IDTerm(q)
+	if byID {
+		if h.LookupShow == nil {
+			return nil
+		}
+		sh, err := h.LookupShow(ctx, kind+":"+id, d.Source)
+		if err != nil {
+			return nil
+		}
+		found = []metadata.Show{sh}
+	} else {
+		if found, err = p.SearchShows(ctx, q); err != nil {
+			return nil
+		}
+		found = shows.WithYear(ctx, p.SearchShows, q, found)
 	}
 	if len(found) > suggestFromEach {
 		found = found[:suggestFromEach]
@@ -535,29 +547,6 @@ func (h *Suggest) suggestShows(ctx context.Context, r *http.Request, q string) [
 		out = append(out, row)
 	}
 	return out
-}
-
-// findShows looks a name or an id up in one show source.
-func (h *Suggest) findShows(ctx context.Context, q, source string) ([]metadata.Show, error) {
-	if kind, id, byID := mediafiles.IDTerm(q); byID {
-		if h.LookupShow == nil {
-			return nil, errors.New("no show lookup")
-		}
-		sh, err := h.LookupShow(ctx, kind+":"+id, source)
-		if err != nil {
-			return nil, err
-		}
-		return []metadata.Show{sh}, nil
-	}
-	p, err := h.ShowSource(source)
-	if err != nil {
-		return nil, err
-	}
-	found, err := p.SearchShows(ctx, q)
-	if err != nil {
-		return nil, err
-	}
-	return shows.WithYear(ctx, p.SearchShows, q, found), nil
 }
 
 func (h *Suggest) suggestPeople(ctx context.Context, q string) []SuggestRow {

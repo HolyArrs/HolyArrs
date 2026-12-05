@@ -94,17 +94,28 @@ func (h *AddHandlers) lookupShows(w http.ResponseWriter, r *http.Request) {
 	if h.KidLimited(w, r) {
 		return
 	}
-	_, _, byID := mediafiles.IDTerm(term)
-	list, err := h.findShows(r.Context(), term, source)
-	// A saved TVDB default with no TVDB key would hide every show from
-	// search (#989); search TMDB then. An asked-for ?source=tvdb still fails.
-	if errors.Is(err, metadata.ErrNoTVDBKey) && q.Get("source") == "" {
-		source = "tmdb"
-		list, err = h.findShows(r.Context(), term, source)
-	}
-	if err != nil {
-		h.Fail(w, err)
-		return
+	var list []metadata.Show
+	k, v, byID := mediafiles.IDTerm(term)
+	if byID {
+		sh, err := New(h.Lib).LookupShow(r.Context(), k+":"+v, source)
+		if err != nil && (!errors.Is(err, metadata.ErrShowNotFound) || errors.Is(err, ErrTVDBIDNeedsKey)) {
+			h.Fail(w, err)
+			return
+		}
+		if err == nil {
+			list = []metadata.Show{sh}
+		}
+	} else {
+		p, err := Source(h.Lib, source)
+		if err != nil {
+			h.Fail(w, err)
+			return
+		}
+		if list, err = p.SearchShows(r.Context(), term); err != nil {
+			h.Fail(w, err)
+			return
+		}
+		list = WithYear(r.Context(), p.SearchShows, term, list)
 	}
 	fillTMDBIDs(r.Context(), h.finderFor(source), list)
 	out := []ShowResult{}
@@ -165,29 +176,6 @@ func (h *AddHandlers) lookupShows(w http.ResponseWriter, r *http.Request) {
 }
 
 // Source is the named show details source.
-// findShows looks a term (a name or an id) up in one show source.
-func (h *AddHandlers) findShows(ctx context.Context, term, source string) ([]metadata.Show, error) {
-	if k, v, byID := mediafiles.IDTerm(term); byID {
-		sh, err := New(h.Lib).LookupShow(ctx, k+":"+v, source)
-		if err != nil && (!errors.Is(err, metadata.ErrShowNotFound) || errors.Is(err, ErrTVDBIDNeedsKey)) {
-			return nil, err
-		}
-		if err != nil {
-			return nil, nil
-		}
-		return []metadata.Show{sh}, nil
-	}
-	p, err := Source(h.Lib, source)
-	if err != nil {
-		return nil, err
-	}
-	list, err := p.SearchShows(ctx, term)
-	if err != nil {
-		return nil, err
-	}
-	return WithYear(ctx, p.SearchShows, term, list), nil
-}
-
 func Source(lib *library.Service, name string) (metadata.ShowProvider, error) {
 	if lib.Shows == nil {
 		return nil, library.ErrNoShowSources
