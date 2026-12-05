@@ -329,6 +329,12 @@ func inLanguage(s NamingSettings, kind string, f NameFacts) NameFacts {
 	return f
 }
 
+// TitleIn is f's title as names show it: its name in s's title language
+// when set and kept, so a letter folder matches the folder name (#1483).
+func TitleIn(s NamingSettings, kind string, f NameFacts) string {
+	return inLanguage(s, kind, f).Title
+}
+
 // MaxPattern is the longest pattern: room for the TRaSH guides' longest
 // (about 330 characters); the name it gives is still cut to MaxComponent.
 const MaxPattern = 600
@@ -363,7 +369,7 @@ func Folder(s NamingSettings, f NameFacts) string {
 // MovieFolder is the folder of a movie inside its Library folder: Folder,
 // under a folder of its first letter or genre when that grouping is on.
 func MovieFolder(s NamingSettings, f NameFacts) string {
-	if g := MovieGroupFolder(s, f.Title, f.Genre); g != "" {
+	if g := MovieGroupFolder(s, TitleIn(s, "movie", f), f.Genre); g != "" {
 		return g + "/" + Folder(s, f)
 	}
 	return Folder(s, f)
@@ -388,7 +394,7 @@ func LetterFolder(title string) string {
 // ShowFolderIn is a show's folder inside its Library folder: ShowFolder,
 // under the first letter when ShowGroupByLetter is on.
 func ShowFolderIn(s NamingSettings, f NameFacts) string {
-	if l := LetterFolder(f.Title); s.ShowGroupByLetter && l != "" {
+	if l := LetterFolder(TitleIn(s, "show", f)); s.ShowGroupByLetter && l != "" {
 		return l + "/" + ShowFolder(s, f)
 	}
 	return ShowFolder(s, f)

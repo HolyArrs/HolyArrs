@@ -534,7 +534,7 @@ func movieFolderMove(ns mediafiles.NamingSettings, t mediafiles.Title, v mediafi
 		base = nb // the pattern holds words from the file
 	}
 	if parent == "." {
-		if g := mediafiles.MovieGroupFolder(ns, t.Name, facts.Genre); g != "" {
+		if g := mediafiles.MovieGroupFolder(ns, mediafiles.TitleIn(ns, "movie", facts), facts.Genre); g != "" {
 			parent = g
 		}
 	}
