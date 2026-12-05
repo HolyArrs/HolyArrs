@@ -17,6 +17,9 @@ func TestPartsOnPage(t *testing.T) {
 		items = append(items, engine.Item{Kind: "movie", TMDBID: id}, engine.Item{Kind: "show", TMDBID: id}, engine.Item{Kind: "artist", TMDBID: id})
 	}
 	pg := engine.Page{Head: []engine.Row{{ID: "trending", Type: engine.TypeTrending, Items: items}}, Tail: []engine.Row{{ID: "t", Type: engine.TypeTrending, Items: items}}}
+	// The Trending on streaming row comes empty and fills later; it stays.
+	withTop := pg
+	withTop.Head = append(append([]engine.Row{}, pg.Head...), engine.Row{ID: "top", Type: engine.TypeTopServices})
 	count := func(pg engine.Page) map[string]int {
 		n := map[string]int{}
 		for _, rows := range [][]engine.Row{pg.Head, pg.Tail} {
@@ -37,7 +40,11 @@ func TestPartsOnPage(t *testing.T) {
 		{parts.Movies, map[string]int{"show": 24, "artist": 24}},
 	} {
 		h := &Handlers{Deps: Deps{PartOn: func(p parts.Part) bool { return p != c.off }}}
-		got := count(h.partsOnPage(pg))
+		out := h.partsOnPage(withTop)
+		if len(out.Head) != 2 || out.Head[1].Type != engine.TypeTopServices {
+			t.Errorf("%q off: the empty Trending on streaming row went: %v", c.off, out.Head)
+		}
+		got := count(out)
 		if len(got) != len(c.want) || got["movie"] != c.want["movie"] || got["show"] != c.want["show"] || got["artist"] != c.want["artist"] {
 			t.Errorf("%q off: %v, want %v", c.off, got, c.want)
 		}

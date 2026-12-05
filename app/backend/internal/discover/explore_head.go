@@ -103,12 +103,29 @@ func (h *Handlers) kindShown(it engine.Item) bool {
 	return (it.Kind != "movie" && it.Kind != "show") || len(h.KindsOn(it.Kind)) > 0
 }
 
-// partsOnPage drops the titles of a part that is off.
+// partsOnPage drops the titles of a part that is off. Rows stay (the
+// empty Trending on streaming row fills later); ExploreViews drops rows
+// under their minimum.
 func (h *Handlers) partsOnPage(pg engine.Page) engine.Page {
 	if len(h.KindsOn("")) == 2 {
 		return pg
 	}
-	return pg.Filter(h.kindShown)
+	keep := func(rows []engine.Row) []engine.Row {
+		out := make([]engine.Row, len(rows))
+		for i, r := range rows {
+			items := []engine.Item{}
+			for _, it := range r.Items {
+				if h.kindShown(it) {
+					items = append(items, it)
+				}
+			}
+			r.Items = items
+			out[i] = r
+		}
+		return out
+	}
+	pg.Head, pg.Tail = keep(pg.Head), keep(pg.Tail)
+	return pg
 }
 
 // poolPage assembles the member's page from a pool for a moment, with no
