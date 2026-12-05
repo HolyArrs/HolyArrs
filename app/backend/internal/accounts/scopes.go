@@ -104,6 +104,7 @@ var RoutePerms = map[string]webserver.Perm{
 	"GET /api/v1/library/stats":                         webserver.PermManageLibrary,
 	"GET /api/v1/library/unmatched-music":               webserver.PermManageLibrary,
 	"GET /api/v1/library/stats/watched":                 webserver.PermManageLibrary,
+	"POST /api/v1/library/stats/check":                  webserver.PermManageLibrary,
 	"GET /api/v1/media-servers/watch-links":             webserver.PermManageLibrary,
 	"GET /api/v1/my/watched":                            webserver.NeedSignedIn,
 	"GET /api/v1/library/watched-by-anyone":             webserver.NeedUsers,
