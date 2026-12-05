@@ -79,3 +79,45 @@ func TestAdoptShowWithASeasonChoice(t *testing.T) {
 		})
 	}
 }
+
+// The old apps' season pass choice "existing" keeps exactly the episodes
+// with a file and their seasons; missing episodes, coming ones, seasons
+// without files and Specials are switched off. Twice changes nothing.
+func TestKeepOnlyHave(t *testing.T) {
+	svc, s, _, _ := addShowService(t)
+	ctx := context.Background()
+	lf := addShowFolder(t, s)
+	showTree(t, lf.Path)
+	for _, f := range []string{"Lab Show - S01E02 - Second.mkv", "S01E02.small.mkv"} {
+		if err := os.Remove(filepath.Join(lf.Path, "Lab Show (2025)", "Season 1", f)); err != nil {
+			t.Fatal(err)
+		}
+	}
+	res, err := svc.Adopt(ctx, lf.ID, []library.AdoptChoice{{Folder: "Lab Show (2025)", ID: "tmdb:100", Seasons: library.SeasonsAll}}, domain.System)
+	if err != nil || len(res) != 1 || res[0].Error != "" {
+		t.Fatalf("%+v %v", res, err)
+	}
+	id := res[0].TitleID
+	for range 2 {
+		if err := svc.KeepOnlyHave(ctx, id, domain.System); err != nil {
+			t.Fatal(err)
+		}
+		var wrong int
+		if err := s.Read().QueryRow(`SELECT count(*) FROM items i JOIN parts p ON p.id = i.part_id WHERE i.title_id = ? AND i.kind = 'episode'
+			AND i.keep_up_to_date != (p.number > 0 AND EXISTS (SELECT 1 FROM slots sl WHERE sl.item_id = i.id AND sl.file_id IS NOT NULL))`, id).Scan(&wrong); err != nil || wrong != 0 {
+			t.Fatalf("%d episodes with the wrong switch (%v)", wrong, err)
+		}
+		var seasons int
+		if err := s.Read().QueryRow(`SELECT count(*) FROM parts p WHERE p.title_id = ? AND p.kind = 'season'
+			AND p.keep_up_to_date != EXISTS (SELECT 1 FROM items i WHERE i.part_id = p.id AND i.keep_up_to_date = 1)`, id).Scan(&seasons); err != nil || seasons != 0 {
+			t.Fatalf("%d seasons with the wrong switch (%v)", seasons, err)
+		}
+		var kept int
+		if err := s.Read().QueryRow(`SELECT count(*) FROM items WHERE title_id = ? AND kind = 'episode' AND keep_up_to_date = 1`, id).Scan(&kept); err != nil || kept == 0 {
+			t.Fatalf("%d kept (%v)", kept, err)
+		}
+	}
+	if err := svc.KeepOnlyHave(ctx, 999999, domain.System); err == nil {
+		t.Fatal("an unknown title was accepted")
+	}
+}

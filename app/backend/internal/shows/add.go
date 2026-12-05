@@ -352,14 +352,7 @@ func (s *Service) AddShow(ctx context.Context, id string, opt ShowAddOptions, by
 		// The episodes a file was adopted for stay kept up to date, so they
 		// get better copies, and so do their seasons (Future turns off a
 		// season with nothing left to air); the other episodes stay off.
-		ts, who := database.FormatTime(now), library.ActorText(by)
-		if _, err := tx.Exec(`UPDATE items SET keep_up_to_date = 1, updated_at = ?, updated_by = ? WHERE title_id = ? AND kind = 'episode' AND keep_up_to_date = 0
-			AND id IN (SELECT item_id FROM slots WHERE version_id = ? AND file_id IS NOT NULL)`, ts, who, t.ID, v.ID); err != nil {
-			return err
-		}
-		_, err = tx.Exec(`UPDATE parts SET keep_up_to_date = 1, updated_at = ?, updated_by = ? WHERE title_id = ? AND kind = 'season' AND keep_up_to_date = 0
-			AND id IN (SELECT i.part_id FROM items i JOIN slots s ON s.item_id = i.id WHERE s.version_id = ? AND s.file_id IS NOT NULL)`, ts, who, t.ID, v.ID)
-		return err
+		return keepHaveTx(tx, t.ID, v.ID, false, database.FormatTime(now), library.ActorText(by))
 	})
 	if err != nil {
 		return 0, 0, err
@@ -459,6 +452,58 @@ func (s *Service) SetSeason(ctx context.Context, titleID int64, number int, keep
 	word := map[bool]string{true: "on", false: "off"}[keep]
 	s.Emit(ctx, &domain.Event{Actor: by, Kind: domain.EventSeasonChanged, TitleID: &titleID,
 		Summary: fmt.Sprintf("%s season %d: Keep up to date %s", t.Name, number, word), Data: map[string]any{"season": number, "keep_up_to_date": keep},
+		GroupKey: library.GroupKey(titleID)})
+	return nil
+}
+
+// keepHaveTx keeps the episodes that have a file up to date, with their
+// seasons. versionID 0 counts a file in any Version. With only set, every
+// other episode and season is switched off and Specials stay off, as the
+// old apps' "existing" choice does.
+func keepHaveTx(tx *sql.Tx, titleID, versionID int64, only bool, ts, who string) error {
+	has := "SELECT item_id FROM slots WHERE file_id IS NOT NULL AND (? = 0 OR version_id = ?)"
+	if only {
+		if _, err := tx.Exec(`UPDATE slots SET keep_up_to_date = NULL WHERE keep_up_to_date IS NOT NULL
+			AND item_id IN (SELECT id FROM items WHERE title_id = ? AND kind = 'episode')`, titleID); err != nil {
+			return err
+		}
+		if _, err := tx.Exec(`UPDATE items SET keep_up_to_date = CASE WHEN id IN (`+has+`)
+			AND part_id IN (SELECT id FROM parts WHERE title_id = ? AND kind = 'season' AND number > 0) THEN 1 ELSE 0 END, updated_at = ?, updated_by = ?
+			WHERE title_id = ? AND kind = 'episode'`, versionID, versionID, titleID, ts, who, titleID); err != nil {
+			return err
+		}
+		_, err := tx.Exec(`UPDATE parts SET keep_up_to_date = CASE WHEN id IN (SELECT part_id FROM items WHERE title_id = ? AND kind = 'episode' AND keep_up_to_date = 1) THEN 1 ELSE 0 END,
+			updated_at = ?, updated_by = ? WHERE title_id = ? AND kind = 'season'`, titleID, ts, who, titleID)
+		return err
+	}
+	if _, err := tx.Exec(`UPDATE items SET keep_up_to_date = 1, updated_at = ?, updated_by = ? WHERE title_id = ? AND kind = 'episode' AND keep_up_to_date = 0
+		AND id IN (`+has+`) AND part_id IN (SELECT id FROM parts WHERE title_id = ? AND kind = 'season' AND number > 0)`, ts, who, titleID, versionID, versionID, titleID); err != nil {
+		return err
+	}
+	_, err := tx.Exec(`UPDATE parts SET keep_up_to_date = 1, updated_at = ?, updated_by = ? WHERE title_id = ? AND kind = 'season' AND keep_up_to_date = 0 AND number > 0
+		AND id IN (SELECT part_id FROM items WHERE id IN (`+has+`))`, ts, who, titleID, versionID, versionID)
+	return err
+}
+
+// KeepOnlyHave keeps exactly the episodes that have a file up to date,
+// and their seasons; everything else, Specials included, is switched off.
+// It is the old apps' season pass choice "existing".
+func (s *Service) KeepOnlyHave(ctx context.Context, titleID int64, by domain.Actor) error {
+	var t mediafiles.Title
+	err := s.Store.Write(ctx, func(tx *sql.Tx) error {
+		if err := database.Get(ctx, tx, "titles", titleID, &t); err != nil {
+			return err
+		}
+		if t.Kind != "show" {
+			return library.ErrNotShow
+		}
+		return keepHaveTx(tx, titleID, 0, true, database.FormatTime(s.Clock()), library.ActorText(by))
+	})
+	if err != nil {
+		return err
+	}
+	s.Emit(ctx, &domain.Event{Actor: by, Kind: domain.EventSeasonChanged, TitleID: &titleID,
+		Summary: t.Name + ": Keep up to date only episodes you have", Data: map[string]any{"keep_up_to_date": "existing"},
 		GroupKey: library.GroupKey(titleID)})
 	return nil
 }
