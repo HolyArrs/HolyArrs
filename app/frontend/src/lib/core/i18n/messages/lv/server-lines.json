@@ -1058,6 +1058,7 @@
 	"server.migrate.trakt-list": "Trakt saraksts",
 	"server.migrate.type-the-keys-and-passwords-listed": "Ieraksti atslēgas un paroles, kas uzskaitītas sadaļā \"needs your input\": Avoti, Lejupielādētāji, paziņojumi un subtitru vietnes paliek apturēti līdz tam.",
 	"server.migrate.unknown-release-stage-the-title-takes": "nezināms izlaiduma posms {v}; nosaukums ņem šī servera noklusējumu",
+	"server.migrate.unknown-value-the-show-takes-this": "nezināma vērtība {v}; seriāls ņem šī servera noklusējumu",
 	"server.migrate.usenet-and-torrent-off": "Usenet un torrents izslēgti",
 	"server.migrate.usenet-off": "Usenet izslēgts",
 	"server.migrate.usenet-servers-stay-set-up-in": "usenet serveri paliek iestatīti SABnzbd",

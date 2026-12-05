@@ -1056,6 +1056,7 @@
 	"server.migrate.trakt-list": "Trakt list",
 	"server.migrate.type-the-keys-and-passwords-listed": "Type the keys and passwords listed under \"needs your input\": Sources, Downloaders, Alerts and subtitle sites stay paused until then.",
 	"server.migrate.unknown-release-stage-the-title-takes": "unknown release stage {v}; the title takes this server's default",
+	"server.migrate.unknown-value-the-show-takes-this": "unknown value {v}; the show takes this server's default",
 	"server.migrate.usenet-and-torrent-off": "Usenet and torrent off",
 	"server.migrate.usenet-off": "Usenet off",
 	"server.migrate.usenet-servers-stay-set-up-in": "usenet servers stay set up in SABnzbd",

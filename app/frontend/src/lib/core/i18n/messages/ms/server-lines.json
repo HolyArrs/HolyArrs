@@ -1058,6 +1058,7 @@
 	"server.migrate.trakt-list": "Senarai Trakt",
 	"server.migrate.type-the-keys-and-passwords-listed": "Taip kunci dan kata laluan yang disenaraikan di bawah \"memerlukan input anda\": Sumber, Pemuat turun, Makluman dan laman sari kata kekal dijeda sehingga itu.",
 	"server.migrate.unknown-release-stage-the-title-takes": "peringkat keluaran tidak diketahui {v}; tajuk mengambil lalai pelayan ini",
+	"server.migrate.unknown-value-the-show-takes-this": "nilai tidak diketahui {v}; rancangan mengambil lalai pelayan ini",
 	"server.migrate.usenet-and-torrent-off": "Usenet dan torrent dimatikan",
 	"server.migrate.usenet-off": "Usenet dimatikan",
 	"server.migrate.usenet-servers-stay-set-up-in": "pelayan usenet kekal disediakan dalam SABnzbd",

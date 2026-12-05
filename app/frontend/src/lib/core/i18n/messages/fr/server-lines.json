@@ -1062,6 +1062,7 @@
 	"server.migrate.trakt-list": "liste Trakt",
 	"server.migrate.type-the-keys-and-passwords-listed": "Saisissez les clés et mots de passe listés sous « Vous êtes attendu » : les sources, clients de téléchargement, alertes et sites de sous-titres restent en pause jusque-là.",
 	"server.migrate.unknown-release-stage-the-title-takes": "étape de sortie inconnue {v} ; le titre prend la valeur par défaut de ce serveur",
+	"server.migrate.unknown-value-the-show-takes-this": "valeur inconnue {v} ; la série prend la valeur par défaut de ce serveur",
 	"server.migrate.usenet-and-torrent-off": "Usenet et torrent désactivés",
 	"server.migrate.usenet-off": "Usenet désactivé",
 	"server.migrate.usenet-servers-stay-set-up-in": "les serveurs Usenet restent configurés dans SABnzbd",

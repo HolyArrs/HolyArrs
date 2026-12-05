@@ -1058,6 +1058,7 @@
 	"server.migrate.trakt-list": "רשימת Trakt",
 	"server.migrate.type-the-keys-and-passwords-listed": "הקלד את המפתחות והסיסמאות שברשימה תחת \"צריך את הקלט שלך\": מקורות, מורידים, התראות ואתרי כתוביות נשארים מושהים עד אז.",
 	"server.migrate.unknown-release-stage-the-title-takes": "שלב יציאה לא מוכר {v}; הכותר לוקח את ברירת המחדל של השרת הזה",
+	"server.migrate.unknown-value-the-show-takes-this": "ערך לא מוכר {v}; הסדרה לוקחת את ברירת המחדל של השרת הזה",
 	"server.migrate.usenet-and-torrent-off": "Usenet וטורנט כבויים",
 	"server.migrate.usenet-off": "Usenet כבוי",
 	"server.migrate.usenet-servers-stay-set-up-in": "שרתי Usenet נשארים מוגדרים ב־SABnzbd",

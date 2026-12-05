@@ -1058,6 +1058,7 @@
 	"server.migrate.trakt-list": "Trakt তালিকা",
 	"server.migrate.type-the-keys-and-passwords-listed": "“আপনার ইনপুট দরকার”-এ তালিকাভুক্ত কী ও পাসওয়ার্ড লিখুন: তার আগ পর্যন্ত সোর্স, ডাউনলোডার, অ্যালার্ট ও সাবটাইটেল সাইট থামানো থাকে।",
 	"server.migrate.unknown-release-stage-the-title-takes": "অজানা রিলিজ ধাপ {v}; টাইটেল এই সার্ভারের ডিফল্ট নেয়",
+	"server.migrate.unknown-value-the-show-takes-this": "অজানা মান {v}; শো এই সার্ভারের ডিফল্ট নেয়",
 	"server.migrate.usenet-and-torrent-off": "ইউজনেট ও টরেন্ট বন্ধ",
 	"server.migrate.usenet-off": "ইউজনেট বন্ধ",
 	"server.migrate.usenet-servers-stay-set-up-in": "ইউজনেট সার্ভার SABnzbd-এ সেট করাই থাকে",

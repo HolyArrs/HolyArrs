@@ -1062,6 +1062,7 @@
 	"server.migrate.trakt-list": "Trakt のリスト",
 	"server.migrate.type-the-keys-and-passwords-listed": "「対応が必要」に表示されているキーとパスワードを入力してください。それまで、ソース、ダウンローダー、通知、字幕サイトは一時停止のままです。",
 	"server.migrate.unknown-release-stage-the-title-takes": "不明な公開段階 {v}。作品にはこのサーバーの初期値が使われます",
+	"server.migrate.unknown-value-the-show-takes-this": "不明な値 {v}。番組にはこのサーバーの初期値が使われます",
 	"server.migrate.usenet-and-torrent-off": "Usenet と torrent オフ",
 	"server.migrate.usenet-off": "Usenet オフ",
 	"server.migrate.usenet-servers-stay-set-up-in": "Usenet サーバーは SABnzbd に設定したまま残ります",

@@ -1058,6 +1058,7 @@
 	"server.migrate.trakt-list": "listă Trakt",
 	"server.migrate.type-the-keys-and-passwords-listed": "Scrie cheile și parolele listate la „are nevoie de datele tale”: Sursele, Programele de descărcare, Alertele și site-urile de subtitrări rămân pe pauză până atunci.",
 	"server.migrate.unknown-release-stage-the-title-takes": "etapă de lansare necunoscută {v}; titlul primește valoarea implicită a acestui server",
+	"server.migrate.unknown-value-the-show-takes-this": "valoare necunoscută {v}; serialul primește valoarea implicită a acestui server",
 	"server.migrate.usenet-and-torrent-off": "Usenet și torrent oprite",
 	"server.migrate.usenet-off": "Usenet oprit",
 	"server.migrate.usenet-servers-stay-set-up-in": "serverele Usenet rămân configurate în SABnzbd",

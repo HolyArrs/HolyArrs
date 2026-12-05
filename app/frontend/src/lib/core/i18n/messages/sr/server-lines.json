@@ -1058,6 +1058,7 @@
 	"server.migrate.trakt-list": "Trakt листа",
 	"server.migrate.type-the-keys-and-passwords-listed": "Унеси кључеве и лозинке наведене под „треба твој унос“: Извори, Преузимачи, Обавештења и сајтови титлова остају паузирани до тада.",
 	"server.migrate.unknown-release-stage-the-title-takes": "непозната етапа издања {v}; наслов узима подразумевано овог сервера",
+	"server.migrate.unknown-value-the-show-takes-this": "непозната вредност {v}; серија узима подразумевано овог сервера",
 	"server.migrate.usenet-and-torrent-off": "Usenet и торент искључени",
 	"server.migrate.usenet-off": "Usenet искључен",
 	"server.migrate.usenet-servers-stay-set-up-in": "usenet сервери остају подешени у SABnzbd-у",

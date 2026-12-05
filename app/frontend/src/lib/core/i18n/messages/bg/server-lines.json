@@ -1058,6 +1058,7 @@
 	"server.migrate.trakt-list": "Списък от Trakt",
 	"server.migrate.type-the-keys-and-passwords-listed": "Въведете ключовете и паролите, изброени под „изисква вашето въвеждане“: източниците, програмите за изтегляне, известията и сайтовете за субтитри остават на пауза дотогава.",
 	"server.migrate.unknown-release-stage-the-title-takes": "непознат етап на излизане {v}; заглавието взема стойността по подразбиране на този сървър",
+	"server.migrate.unknown-value-the-show-takes-this": "непозната стойност {v}; сериалът взема стойността по подразбиране на този сървър",
 	"server.migrate.usenet-and-torrent-off": "Usenet и торент са изключени",
 	"server.migrate.usenet-off": "Usenet е изключен",
 	"server.migrate.usenet-servers-stay-set-up-in": "usenet сървърите остават настроени в SABnzbd",

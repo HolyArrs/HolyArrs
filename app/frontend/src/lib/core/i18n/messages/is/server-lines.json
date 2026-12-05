@@ -1058,6 +1058,7 @@
 	"server.migrate.trakt-list": "Trakt-listi",
 	"server.migrate.type-the-keys-and-passwords-listed": "Sláðu inn lyklana og lykilorðin sem eru talin upp undir „þarfnast inntaks frá þér“: heimildir, niðurhalarar, tilkynningar og skjátextasíður haldast í bið þar til þá.",
 	"server.migrate.unknown-release-stage-the-title-takes": "óþekkt útgáfustig {v}; titillinn tekur sjálfgefið gildi þessa þjóns",
+	"server.migrate.unknown-value-the-show-takes-this": "óþekkt gildi {v}; þáttaröðin tekur sjálfgefið gildi þessa þjóns",
 	"server.migrate.usenet-and-torrent-off": "Usenet og torrent af",
 	"server.migrate.usenet-off": "Usenet af",
 	"server.migrate.usenet-servers-stay-set-up-in": "Usenet-þjónar haldast uppsettir í SABnzbd",

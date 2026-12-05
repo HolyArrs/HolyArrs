@@ -1062,6 +1062,7 @@
 	"server.migrate.trakt-list": "lista de Trakt",
 	"server.migrate.type-the-keys-and-passwords-listed": "Escribe las claves y contraseñas de la lista \"necesita tu intervención\": las Fuentes, los gestores de descargas, los Avisos y los sitios de subtítulos siguen en pausa hasta entonces.",
 	"server.migrate.unknown-release-stage-the-title-takes": "etapa de lanzamiento desconocida {v}; el título usa el valor por defecto de este servidor",
+	"server.migrate.unknown-value-the-show-takes-this": "valor desconocido {v}; la serie usa el valor por defecto de este servidor",
 	"server.migrate.usenet-and-torrent-off": "Usenet y torrents desactivados",
 	"server.migrate.usenet-off": "Usenet desactivado",
 	"server.migrate.usenet-servers-stay-set-up-in": "los servidores de Usenet siguen configurados en SABnzbd",

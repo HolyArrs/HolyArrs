@@ -1062,6 +1062,7 @@
 	"server.migrate.trakt-list": "lista Trakt",
 	"server.migrate.type-the-keys-and-passwords-listed": "Wpisz klucze i hasła wymienione w „Wymaga ciebie”: Źródła, Downloadery, Powiadomienia i serwisy z napisami zostają wstrzymane do tego czasu.",
 	"server.migrate.unknown-release-stage-the-title-takes": "nieznany etap wydania {v}; tytuł bierze domyślne tego serwera",
+	"server.migrate.unknown-value-the-show-takes-this": "nieznana wartość {v}; serial bierze domyślne tego serwera",
 	"server.migrate.usenet-and-torrent-off": "Usenet i torrent wyłączone",
 	"server.migrate.usenet-off": "Usenet wyłączony",
 	"server.migrate.usenet-servers-stay-set-up-in": "serwery Usenet zostają skonfigurowane w SABnzbd",

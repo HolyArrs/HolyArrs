@@ -1058,6 +1058,7 @@
 	"server.migrate.trakt-list": "zoznam Trakt",
 	"server.migrate.type-the-keys-and-passwords-listed": "Zadajte kľúče a heslá uvedené v časti „vyžaduje váš vstup“: Zdroje, Sťahovače, Upozornenia a weby titulkov zostanú dovtedy pozastavené.",
 	"server.migrate.unknown-release-stage-the-title-takes": "neznáma fáza vydania {v}; titul berie predvolené tohto servera",
+	"server.migrate.unknown-value-the-show-takes-this": "neznáma hodnota {v}; seriál berie predvolené tohto servera",
 	"server.migrate.usenet-and-torrent-off": "Usenet a torrent vypnuté",
 	"server.migrate.usenet-off": "Usenet vypnutý",
 	"server.migrate.usenet-servers-stay-set-up-in": "servery usenet zostávajú nastavené v SABnzbd",

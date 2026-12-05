@@ -1062,6 +1062,7 @@
 	"server.migrate.trakt-list": "Trakt-Liste",
 	"server.migrate.type-the-keys-and-passwords-listed": "Gib die Schlüssel und Passwörter ein, die unter „braucht deine Eingabe“ stehen: Quellen, Downloader, Hinweise und Untertitel-Seiten bleiben bis dahin pausiert.",
 	"server.migrate.unknown-release-stage-the-title-takes": "unbekannte Veröffentlichungsstufe {v}; der Titel nimmt den Standard dieses Servers",
+	"server.migrate.unknown-value-the-show-takes-this": "unbekannter Wert {v}; die Serie nimmt den Standard dieses Servers",
 	"server.migrate.usenet-and-torrent-off": "Usenet und Torrent aus",
 	"server.migrate.usenet-off": "Usenet aus",
 	"server.migrate.usenet-servers-stay-set-up-in": "Usenet-Server bleiben in SABnzbd eingerichtet",

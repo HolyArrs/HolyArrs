@@ -1058,6 +1058,7 @@
 	"server.migrate.trakt-list": "Trakt-lista",
 	"server.migrate.type-the-keys-and-passwords-listed": "Kirjoita avaimet ja salasanat, jotka on listattu kohdassa \"tarvitsee syötteesi\": lähteet, lataajat, ilmoitukset ja tekstityssivustot pysyvät keskeytettyinä siihen asti.",
 	"server.migrate.unknown-release-stage-the-title-takes": "tuntematon julkaisuvaihe {v}; nimike ottaa tämän palvelimen oletuksen",
+	"server.migrate.unknown-value-the-show-takes-this": "tuntematon arvo {v}; sarja ottaa tämän palvelimen oletuksen",
 	"server.migrate.usenet-and-torrent-off": "Usenet ja torrent pois",
 	"server.migrate.usenet-off": "Usenet pois",
 	"server.migrate.usenet-servers-stay-set-up-in": "usenet-palvelimet pysyvät määritettyinä SABnzbd:ssä",

@@ -1062,6 +1062,7 @@
 	"server.migrate.trakt-list": "Trakt 列表",
 	"server.migrate.type-the-keys-and-passwords-listed": "请输入“需要你处理”下列出的密钥和密码：在此之前，来源、下载器、通知和字幕站会保持暂停。",
 	"server.migrate.unknown-release-stage-the-title-takes": "未知的发行阶段 {v}；该条目沿用这台服务器的默认值",
+	"server.migrate.unknown-value-the-show-takes-this": "未知的值 {v}；该剧集沿用这台服务器的默认值",
 	"server.migrate.usenet-and-torrent-off": "Usenet 和种子已关闭",
 	"server.migrate.usenet-off": "Usenet 已关闭",
 	"server.migrate.usenet-servers-stay-set-up-in": "Usenet 服务器仍在 SABnzbd 中设置",

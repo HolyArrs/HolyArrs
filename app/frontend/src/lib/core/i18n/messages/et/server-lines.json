@@ -1058,6 +1058,7 @@
 	"server.migrate.trakt-list": "Trakti nimekiri",
 	"server.migrate.type-the-keys-and-passwords-listed": "Sisesta võtmed ja paroolid, mis on loetletud jaotises „vajab sinu sisendit“: allikad, allalaadijad, teavitused ja subtiitrisaidid jäävad seni peatatuks.",
 	"server.migrate.unknown-release-stage-the-title-takes": "tundmatu väljalaske etapp {v}; pealkiri saab selle serveri vaikeväärtuse",
+	"server.migrate.unknown-value-the-show-takes-this": "tundmatu väärtus {v}; sari saab selle serveri vaikeväärtuse",
 	"server.migrate.usenet-and-torrent-off": "Usenet ja torrent väljas",
 	"server.migrate.usenet-off": "Usenet väljas",
 	"server.migrate.usenet-servers-stay-set-up-in": "Usenet-serverid jäävad SABnzbdis seadistatuks",

@@ -1058,6 +1058,7 @@
 	"server.migrate.trakt-list": "Trakt popis",
 	"server.migrate.type-the-keys-and-passwords-listed": "Upiši ključeve i lozinke navedene pod \"traži tvoj unos\": izvori, preuzimatelji, obavijesti i stranice titlova ostaju pauzirani do tada.",
 	"server.migrate.unknown-release-stage-the-title-takes": "nepoznata faza izdanja {v}; naslov uzima zadano ovog poslužitelja",
+	"server.migrate.unknown-value-the-show-takes-this": "nepoznata vrijednost {v}; serija uzima zadano ovog poslužitelja",
 	"server.migrate.usenet-and-torrent-off": "Usenet i torrent isključeni",
 	"server.migrate.usenet-off": "Usenet isključen",
 	"server.migrate.usenet-servers-stay-set-up-in": "Usenet poslužitelji ostaju postavljeni u SABnzbd-u",

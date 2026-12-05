@@ -1058,6 +1058,7 @@
 	"server.migrate.trakt-list": "Daftar Trakt",
 	"server.migrate.type-the-keys-and-passwords-listed": "Ketik kunci dan kata sandi yang tercantum di bawah \"butuh masukanmu\": Sumber, Pengunduh, Peringatan, dan situs subtitel tetap dijeda sampai itu.",
 	"server.migrate.unknown-release-stage-the-title-takes": "tahap rilis tidak dikenal {v}; judul memakai bawaan server ini",
+	"server.migrate.unknown-value-the-show-takes-this": "nilai tidak dikenal {v}; serial memakai bawaan server ini",
 	"server.migrate.usenet-and-torrent-off": "Usenet dan torrent mati",
 	"server.migrate.usenet-off": "Usenet mati",
 	"server.migrate.usenet-servers-stay-set-up-in": "server usenet tetap diatur di SABnzbd",

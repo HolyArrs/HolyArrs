@@ -1062,6 +1062,7 @@
 	"server.migrate.trakt-list": "список Trakt",
 	"server.migrate.type-the-keys-and-passwords-listed": "Введи ключі й паролі зі списку «потребує твого введення»: джерела, завантажувачі, сповіщення та сайти субтитрів лишаються на паузі до того часу.",
 	"server.migrate.unknown-release-stage-the-title-takes": "невідома стадія випуску {v}; тайтл бере типове значення цього сервера",
+	"server.migrate.unknown-value-the-show-takes-this": "невідоме значення {v}; серіал бере типове значення цього сервера",
 	"server.migrate.usenet-and-torrent-off": "Usenet і торент вимкнено",
 	"server.migrate.usenet-off": "Usenet вимкнено",
 	"server.migrate.usenet-servers-stay-set-up-in": "сервери Usenet лишаються налаштованими в SABnzbd",

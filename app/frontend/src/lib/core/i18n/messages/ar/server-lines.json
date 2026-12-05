@@ -1062,6 +1062,7 @@
 	"server.migrate.trakt-list": "قائمة Trakt",
 	"server.migrate.type-the-keys-and-passwords-listed": "اكتب المفاتيح وكلمات المرور المدرجة تحت \"يحتاج إلى إدخالك\": تبقى المصادر وبرامج التنزيل والتنبيهات ومواقع الترجمات متوقفة حتى ذلك الحين.",
 	"server.migrate.unknown-release-stage-the-title-takes": "مرحلة إصدار غير معروفة {v}؛ يأخذ العمل الافتراضي في هذا الخادم",
+	"server.migrate.unknown-value-the-show-takes-this": "قيمة غير معروفة {v}؛ يأخذ المسلسل الافتراضي في هذا الخادم",
 	"server.migrate.usenet-and-torrent-off": "Usenet والتورنت متوقفان",
 	"server.migrate.usenet-off": "Usenet متوقف",
 	"server.migrate.usenet-servers-stay-set-up-in": "تبقى خوادم Usenet معدّة في SABnzbd",

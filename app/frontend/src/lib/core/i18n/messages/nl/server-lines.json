@@ -1062,6 +1062,7 @@
 	"server.migrate.trakt-list": "Trakt-lijst",
 	"server.migrate.type-the-keys-and-passwords-listed": "Typ de sleutels en wachtwoorden onder \"Heeft jou nodig\": Bronnen, Downloaders, Meldingen en ondertitelsites blijven tot dan gepauzeerd.",
 	"server.migrate.unknown-release-stage-the-title-takes": "onbekende uitbrengfase {v}; de titel neemt de standaard van deze server",
+	"server.migrate.unknown-value-the-show-takes-this": "onbekende waarde {v}; de serie neemt de standaard van deze server",
 	"server.migrate.usenet-and-torrent-off": "Usenet en torrent uit",
 	"server.migrate.usenet-off": "Usenet uit",
 	"server.migrate.usenet-servers-stay-set-up-in": "Usenet-servers blijven ingesteld in SABnzbd",

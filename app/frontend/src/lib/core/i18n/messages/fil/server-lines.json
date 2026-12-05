@@ -1058,6 +1058,7 @@
 	"server.migrate.trakt-list": "Listahan ng Trakt",
 	"server.migrate.type-the-keys-and-passwords-listed": "I-type ang mga key at password na nakalista sa \"kailangan ng input mo\": mananatiling naka-pause ang mga Source, Downloader, Alerto at subtitle site hanggang doon.",
 	"server.migrate.unknown-release-stage-the-title-takes": "hindi kilalang release stage {v}; kinukuha ng title ang default ng server na ito",
+	"server.migrate.unknown-value-the-show-takes-this": "hindi kilalang value {v}; kinukuha ng palabas ang default ng server na ito",
 	"server.migrate.usenet-and-torrent-off": "naka-off ang Usenet at torrent",
 	"server.migrate.usenet-off": "naka-off ang Usenet",
 	"server.migrate.usenet-servers-stay-set-up-in": "nananatiling naka-set up sa SABnzbd ang mga usenet server",

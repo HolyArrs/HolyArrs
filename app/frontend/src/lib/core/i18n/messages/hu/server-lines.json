@@ -1058,6 +1058,7 @@
 	"server.migrate.trakt-list": "Trakt-lista",
 	"server.migrate.type-the-keys-and-passwords-listed": "Írja be a „az Ön közreműködése szükséges” alatt felsorolt kulcsokat és jelszavakat: a Források, Letöltők, Értesítések és felirat-oldalak addig szüneteltetve maradnak.",
 	"server.migrate.unknown-release-stage-the-title-takes": "ismeretlen megjelenési szakasz: {v}; a cím ennek a szervernek az alapértékét veszi át",
+	"server.migrate.unknown-value-the-show-takes-this": "ismeretlen érték: {v}; a sorozat ennek a szervernek az alapértékét veszi át",
 	"server.migrate.usenet-and-torrent-off": "Usenet és torrent ki",
 	"server.migrate.usenet-off": "Usenet ki",
 	"server.migrate.usenet-servers-stay-set-up-in": "a usenet-szerverek a SABnzbdban maradnak beállítva",

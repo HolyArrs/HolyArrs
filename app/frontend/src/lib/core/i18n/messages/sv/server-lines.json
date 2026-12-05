@@ -1058,6 +1058,7 @@
 	"server.migrate.trakt-list": "Trakt-lista",
 	"server.migrate.type-the-keys-and-passwords-listed": "Skriv in nycklarna och lösenorden som listas under \"behöver din inmatning\": källor, nedladdare, aviseringar och undertextsajter förblir pausade tills dess.",
 	"server.migrate.unknown-release-stage-the-title-takes": "okänt utgivningssteg {v}; titeln får den här serverns standard",
+	"server.migrate.unknown-value-the-show-takes-this": "okänt värde {v}; serien får den här serverns standard",
 	"server.migrate.usenet-and-torrent-off": "Usenet och torrent av",
 	"server.migrate.usenet-off": "Usenet av",
 	"server.migrate.usenet-servers-stay-set-up-in": "usenet-servrar förblir konfigurerade i SABnzbd",

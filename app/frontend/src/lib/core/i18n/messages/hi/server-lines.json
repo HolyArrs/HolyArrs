@@ -1062,6 +1062,7 @@
 	"server.migrate.trakt-list": "Trakt सूची",
 	"server.migrate.type-the-keys-and-passwords-listed": "\"आपकी ज़रूरत है\" के नीचे लिखी कुंजियां और पासवर्ड भरें: तब तक सोर्स, डाउनलोडर, अलर्ट और सबटाइटल साइट रुके रहते हैं।",
 	"server.migrate.unknown-release-stage-the-title-takes": "रिलीज़ का चरण {v} पता नहीं; टाइटल इस सर्वर का डिफ़ॉल्ट लेता है",
+	"server.migrate.unknown-value-the-show-takes-this": "मान {v} पता नहीं; शो इस सर्वर का डिफ़ॉल्ट लेता है",
 	"server.migrate.usenet-and-torrent-off": "Usenet और टोरेंट बंद",
 	"server.migrate.usenet-off": "Usenet बंद",
 	"server.migrate.usenet-servers-stay-set-up-in": "Usenet सर्वर SABnzbd में ही सेट रहते हैं",

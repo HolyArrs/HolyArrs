@@ -1058,6 +1058,7 @@
 	"server.migrate.trakt-list": "Trakt sąrašas",
 	"server.migrate.type-the-keys-and-passwords-listed": "Įveskite raktus ir slaptažodžius, išvardytus skiltyje „reikia jūsų įvesties“: Šaltiniai, Atsisiuntėjai, Pranešimai ir subtitrų svetainės lieka pristabdyti iki tol.",
 	"server.migrate.unknown-release-stage-the-title-takes": "nežinomas leidimo etapas {v}; kūrinys naudoja šio serverio numatytąjį",
+	"server.migrate.unknown-value-the-show-takes-this": "nežinoma reikšmė {v}; serialas naudoja šio serverio numatytąją",
 	"server.migrate.usenet-and-torrent-off": "Usenet ir torentai išjungti",
 	"server.migrate.usenet-off": "Usenet išjungtas",
 	"server.migrate.usenet-servers-stay-set-up-in": "usenet serveriai lieka nustatyti SABnzbd",

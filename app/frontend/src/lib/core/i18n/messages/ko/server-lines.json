@@ -1062,6 +1062,7 @@
 	"server.migrate.trakt-list": "Trakt 목록",
 	"server.migrate.type-the-keys-and-passwords-listed": "\"확인 필요\" 아래에 나온 키와 비밀번호를 입력하세요. 그때까지 소스, 다운로더, 알림, 자막 사이트는 일시 중지 상태로 있습니다.",
 	"server.migrate.unknown-release-stage-the-title-takes": "알 수 없는 발매 단계 {v}. 작품은 이 서버의 기본값을 따릅니다",
+	"server.migrate.unknown-value-the-show-takes-this": "알 수 없는 값 {v}. 시리즈는 이 서버의 기본값을 따릅니다",
 	"server.migrate.usenet-and-torrent-off": "Usenet과 토렌트 끔",
 	"server.migrate.usenet-off": "Usenet 끔",
 	"server.migrate.usenet-servers-stay-set-up-in": "Usenet 서버는 SABnzbd에 설정된 채로 남습니다",

@@ -1058,6 +1058,7 @@
 	"server.migrate.trakt-list": "Trakt-liste",
 	"server.migrate.type-the-keys-and-passwords-listed": "Skriv inn nøklene og passordene som er listet under «trenger din input»: kilder, nedlastere, varsler og undertekstsider forblir på pause til da.",
 	"server.migrate.unknown-release-stage-the-title-takes": "ukjent utgivelsesstadium {v}. Tittelen tar denne serverens standard",
+	"server.migrate.unknown-value-the-show-takes-this": "ukjent verdi {v}. Serien tar denne serverens standard",
 	"server.migrate.usenet-and-torrent-off": "Usenet og torrent av",
 	"server.migrate.usenet-off": "Usenet av",
 	"server.migrate.usenet-servers-stay-set-up-in": "Usenet-servere blir satt opp i SABnzbd",

@@ -1058,6 +1058,7 @@
 	"server.migrate.trakt-list": "Trakt பட்டியல்",
 	"server.migrate.type-the-keys-and-passwords-listed": "\"உங்கள் உள்ளீடு தேவை\" என்பதன் கீழ் பட்டியலிடப்பட்ட விசைகளையும் கடவுச்சொற்களையும் உள்ளிடுங்கள்: அதுவரை மூலங்கள், பதிவிறக்கிகள், அறிவிப்புகள், வசனத் தளங்கள் இடைநிறுத்தத்திலேயே இருக்கும்.",
 	"server.migrate.unknown-release-stage-the-title-takes": "தெரியாத வெளியீட்டு நிலை {v}; தலைப்பு இந்தச் சேவையகத்தின் இயல்புநிலையை எடுக்கும்",
+	"server.migrate.unknown-value-the-show-takes-this": "தெரியாத மதிப்பு {v}; தொடர் இந்தச் சேவையகத்தின் இயல்புநிலையை எடுக்கும்",
 	"server.migrate.usenet-and-torrent-off": "Usenet, டொரண்ட் அணைப்பு",
 	"server.migrate.usenet-off": "Usenet அணைப்பு",
 	"server.migrate.usenet-servers-stay-set-up-in": "Usenet சேவையகங்கள் SABnzbd இலேயே அமைக்கப்பட்டிருக்கும்",
