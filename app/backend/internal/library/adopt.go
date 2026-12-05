@@ -556,6 +556,12 @@ type AdoptChoice struct {
 	ReleaseGate              string `json:"release_gate,omitempty"`
 	GateDelayDays            *int   `json:"gate_delay_days,omitempty"`
 	EpisodeOrder, NewSeasons string `json:"-"` // a show's, from Sonarr by the move ("": this server's defaults)
+	// Seasons is the season choice a show folder is added with: which of
+	// its episodes are kept up to date, so searched while missing ("" is
+	// the show settings' choice). The import page sends future by default:
+	// a show brought in from disk wants what airs from now on, not every
+	// past episode it lacks.
+	Seasons string `json:"seasons,omitempty"`
 	// SeasonsDiffer leaves every file of a show folder for the person to
 	// place: the old app numbers the show's seasons differently.
 	SeasonsDiffer bool `json:"-"`
@@ -772,7 +778,7 @@ func (s *Service) AdoptLater(ctx context.Context, folderID int64, choices []Adop
 	}
 	raw := make([]any, 0, len(choices))
 	for _, c := range choices {
-		raw = append(raw, map[string]any{"folder": c.Folder, "tmdb_id": c.TMDB, "id": c.ID})
+		raw = append(raw, map[string]any{"folder": c.Folder, "tmdb_id": c.TMDB, "id": c.ID, "seasons": c.Seasons})
 	}
 	id, _, err := s.Queue.Enqueue(ctx, KindAdopt, &domain.Subject{Type: "library_folder", ID: folderID}, map[string]any{"choices": raw, "follow": follow}, "", by)
 	return id, err

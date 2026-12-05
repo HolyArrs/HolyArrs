@@ -1,0 +1,65 @@
+package shows
+
+import (
+	"context"
+	"os"
+	"path/filepath"
+	"testing"
+
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
+)
+
+// A show folder adopted with a season choice is added with it: with
+// future, the past episodes it lacks are not kept up to date, so nothing
+// searches for them; without one it takes the show settings' choice.
+func TestAdoptShowWithASeasonChoice(t *testing.T) {
+	for _, tc := range []struct {
+		seasons string
+		choice  string
+		kept    bool
+	}{
+		{library.SeasonsFuture, library.SeasonsFuture, false},
+		{"", library.SeasonsAll, true},
+	} {
+		t.Run("seasons="+tc.seasons, func(t *testing.T) {
+			svc, s, _, _ := addShowService(t)
+			ctx := context.Background()
+			lf := addShowFolder(t, s)
+			showTree(t, lf.Path)
+			// S01E02 aired long ago and has no file here.
+			for _, f := range []string{"Lab Show - S01E02 - Second.mkv", "S01E02.small.mkv"} {
+				if err := os.Remove(filepath.Join(lf.Path, "Lab Show (2025)", "Season 1", f)); err != nil {
+					t.Fatal(err)
+				}
+			}
+			res, err := svc.Adopt(ctx, lf.ID, []library.AdoptChoice{{Folder: "Lab Show (2025)", ID: "tmdb:100", Seasons: tc.seasons}}, domain.System)
+			if err != nil || len(res) != 1 || res[0].Error != "" {
+				t.Fatalf("%+v %v", res, err)
+			}
+			id := res[0].TitleID
+			var choice string
+			if err := s.Read().QueryRow("SELECT season_choice FROM titles WHERE id = ?", id).Scan(&choice); err != nil || choice != tc.choice {
+				t.Fatalf("season choice %q, want %q (%v)", choice, tc.choice, err)
+			}
+			// The aired episodes with no file, out of Specials: S01E02.
+			var missing, kept int
+			if err := s.Read().QueryRow(`SELECT count(*), COALESCE(sum(i.keep_up_to_date), 0) FROM items i JOIN slots sl ON sl.item_id = i.id JOIN parts p ON p.id = i.part_id AND p.number > 0
+				WHERE i.title_id = ? AND i.kind = 'episode' AND sl.file_id IS NULL AND i.air_date IS NOT NULL AND i.air_date <= ?`,
+				id, database.FormatTime(svc.Clock())).Scan(&missing, &kept); err != nil {
+				t.Fatal(err)
+			}
+			if missing == 0 {
+				t.Fatal("the lab show has no aired episode without a file")
+			}
+			if want := map[bool]int{true: missing, false: 0}[tc.kept]; kept != want {
+				t.Fatalf("%d of %d missing aired episodes kept up to date, want %d", kept, missing, want)
+			}
+			// The adopted episodes keep their files either way.
+			if eps := episodes(t, s, id); eps["S01E01"].SlotID == 0 || eps["S01E01"].State == "wanted" {
+				t.Fatalf("S01E01 %+v", eps["S01E01"])
+			}
+		})
+	}
+}

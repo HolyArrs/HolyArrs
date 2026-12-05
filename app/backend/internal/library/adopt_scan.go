@@ -106,7 +106,8 @@ func (s *Service) handleAdopt(ctx context.Context, r *jobs.Run) error {
 		f, _ := m["folder"].(string)
 		t, _ := m["tmdb_id"].(string)
 		id, _ := m["id"].(string)
-		cs = append(cs, AdoptChoice{Folder: f, TMDB: t, ID: id})
+		seasons, _ := m["seasons"].(string)
+		cs = append(cs, AdoptChoice{Folder: f, TMDB: t, ID: id, Seasons: seasons})
 	}
 	// The page shows how many folders of this part are done, as a scan's.
 	// While the metadata server keeps folders out, the part waits and tries
