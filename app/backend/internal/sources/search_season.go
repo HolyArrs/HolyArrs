@@ -465,8 +465,8 @@ func (s *Searcher) queueEpisodes(ctx context.Context, eps []*epSlot, hand, skipG
 
 // yearQuery is the extra search for a show whose name is one short word
 // ("You"): name-only Sources answer "You S01" with every show that has "you"
-// in its name, so the show is also asked for with its year ("You 2018 S01"),
-// as the older apps do for a name that needs its year to stand apart. Ids
+// in its name, so the show is also asked for with its year ("You 2018 S01"):
+// releases of such shows often carry the year to stand apart. Ids
 // are left out: a Source that takes them has already found the show.
 func yearQuery(ti mediafiles.Title, q Query) (Query, bool) {
 	words := splitWords(ti.Name)
