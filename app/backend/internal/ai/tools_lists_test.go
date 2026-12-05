@@ -68,6 +68,9 @@ func TestListTools(t *testing.T) {
 	if _, got := list("list_library", map[string]any{"kind": "movie", "page": 3.0}); len(got) != 51 {
 		t.Errorf("last page has %d movies", len(got))
 	}
+	if _, got := list("list_library", map[string]any{"kind": "movie", "page": 1e12}); len(got) != 51 {
+		t.Errorf("a huge page should give the last page, got %d movies", len(got))
+	}
 	if _, got := list("list_albums", map[string]any{"artist_id": 1.0}); len(got) != 1 || first(got)["name"] != "First" {
 		t.Errorf("albums %v", got)
 	}

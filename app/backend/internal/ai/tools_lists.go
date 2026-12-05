@@ -160,7 +160,8 @@ func addItem(out []any, item map[string]any, have bool, args map[string]any) []a
 
 func paged(all []any, args map[string]any) map[string]any {
 	pages := max(1, (len(all)+listPage-1)/listPage)
-	page := min(max(1, int(num(args, "page"))), pages)
+	// Clamped as int64 first, so a huge page number cannot wrap on 32-bit builds.
+	page := int(min(max(1, num(args, "page")), int64(pages)))
 	from := (page - 1) * listPage
 	return map[string]any{"items": all[from:min(len(all), from+listPage)], "total": len(all), "page": page, "pages": pages}
 }
