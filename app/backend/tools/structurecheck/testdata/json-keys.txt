@@ -188,6 +188,7 @@ answers
 apiKey
 api_compat
 api_key
+api_major
 app
 appName
 app_links
@@ -754,6 +755,7 @@ folder
 folderName
 folderPath
 folder_id
+folder_kept
 folder_moved
 folder_name
 folder_path
@@ -1078,6 +1080,7 @@ libraries
 library
 library_folder_id
 library_folders
+library_id
 licence
 license
 license_url
@@ -1877,6 +1880,7 @@ server_id
 server_kind
 server_state
 server_url
+server_version
 servers
 service
 services
