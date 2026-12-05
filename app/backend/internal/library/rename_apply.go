@@ -7,6 +7,7 @@ import (
 	"encoding/hex"
 	"errors"
 	"fmt"
+	"log"
 	"os"
 	"path"
 	"path/filepath"
@@ -216,6 +217,7 @@ func (s *Service) applyRenameLocked(ctx context.Context, plan []RenameStep, jobI
 				continue
 			}
 		}
+		moveSidecars(d, nd)
 		removeIDFiles(d)
 		_ = os.Remove(d) // only when empty
 	}
@@ -567,4 +569,28 @@ func nullID(id int64) any {
 func isPlainDir(d string) bool {
 	fi, err := os.Lstat(d)
 	return err == nil && fi.IsDir()
+}
+
+// moveSidecars carries the known extras of a movie folder (.nfo, artwork,
+// subtitles, an Extras folder, a sample; see isMovieSidecar) from its old
+// folder to the new one after the video moved (#1502). Anything else, and
+// anything whose name is already taken in the new folder, stays, so the old
+// folder is then kept.
+func moveSidecars(from, to string) {
+	ents, err := os.ReadDir(from)
+	if err != nil {
+		return
+	}
+	for _, e := range ents {
+		if !isMovieSidecar(e.Name(), e.IsDir(), e.Type().IsRegular()) || isOwnIDFile(filepath.Join(from, e.Name())) {
+			continue
+		}
+		dst := filepath.Join(to, e.Name())
+		if _, err := os.Lstat(dst); err == nil {
+			continue
+		}
+		if err := os.Rename(filepath.Join(from, e.Name()), dst); err != nil {
+			log.Printf("rename: %s stays in %s: %v", e.Name(), from, err)
+		}
+	}
 }

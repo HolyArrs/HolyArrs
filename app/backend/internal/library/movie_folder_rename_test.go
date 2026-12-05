@@ -6,6 +6,7 @@ import (
 	"errors"
 	"path/filepath"
 	"strconv"
+	"strings"
 	"testing"
 	"time"
 
@@ -70,21 +71,26 @@ func TestRenameMovieFolderFollowsQualityWords(t *testing.T) {
 
 // The folder stays when the pattern holds no file words (an adopted folder
 // keeps its own name), when the new name is already taken, when the folder
-// holds extras, and in a look-only folder.
+// holds something that is not a known extra, and in a look-only folder.
+// Each kept folder says why (#1502).
 func TestRenameMovieFolderStays(t *testing.T) {
 	cases := []struct {
 		name    string
 		pattern string
 		folder  string
 		prep    func(t *testing.T, root string)
+		why     string
 	}{
-		{"no file words", "{title} ({year})", "My own Dune folder", nil},
+		{"no file words", "{title} ({year})", "My own Dune folder", nil, ""},
 		{"name taken", "{title} ({year}) {quality}", "Dune - Part Two (2024)", func(t *testing.T, root string) {
 			writeFile(t, filepath.Join(root, "Dune - Part Two (2024) 2160p BluRay", "other.mkv"), "x")
-		}},
-		{"extras", "{title} ({year}) {quality}", "Dune - Part Two (2024)", func(t *testing.T, root string) {
-			writeFile(t, filepath.Join(root, "Dune - Part Two (2024)", "Extras", "making of.mkv"), "x")
-		}},
+		}, "is already there"},
+		{"unknown file", "{title} ({year}) {quality}", "Dune - Part Two (2024)", func(t *testing.T, root string) {
+			writeFile(t, filepath.Join(root, "Dune - Part Two (2024)", "notes.txt"), "x")
+		}, "notes.txt"},
+		{"another video", "{title} ({year}) {quality}", "Dune - Part Two (2024)", func(t *testing.T, root string) {
+			writeFile(t, filepath.Join(root, "Dune - Part Two (2024)", "Dune.Part.Two.2024.1080p.mkv"), "x")
+		}, "Dune.Part.Two.2024.1080p.mkv"},
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
@@ -111,6 +117,9 @@ func TestRenameMovieFolderStays(t *testing.T) {
 				if d := filepath.ToSlash(filepath.Dir(st.To)); st.To != "" && d != c.folder {
 					t.Fatalf("folder moved to %q", d)
 				}
+			}
+			if c.why != "" && (len(plan) != 1 || !strings.Contains(plan[0].FolderKept, c.why)) {
+				t.Fatalf("no reason with %q: %+v", c.why, plan)
 			}
 		})
 	}
@@ -275,6 +284,46 @@ func TestRenameGroupedMovieFolderLeavesNothing(t *testing.T) {
 		t.Fatal(err)
 	}
 	if exists(filepath.Join(lf.Path, filepath.FromSlash(old))) {
+		t.Fatal("old folder left behind")
+	}
+}
+
+// #1502: a movie folder with the usual extras (.nfo, artwork, an Extras
+// folder, a sample, a subtitle under another name) moves with them all, and
+// the old folder is gone.
+func TestRenameMovieFolderTakesItsExtras(t *testing.T) {
+	s := open(t)
+	lf := addFolder(t, s)
+	ctx := context.Background()
+	id, err := AddMovie(ctx, s, dune, AddOptions{}, nil, now, domain.System)
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := &Service{Store: s, Now: func() time.Time { return now }}
+	setFolderPattern(t, s, "{title} ({year}) {quality}")
+	old := "Dune - Part Two (2024)"
+	putFile(t, s, lf, id, old+"/Dune.Part.Two.2024.2160p.BluRay.x265-HOLYARRS.mkv", "Dune.Part.Two.2024.2160p.BluRay.x265-HOLYARRS", "imported")
+	extras := []string{"movie.nfo", "poster.jpg", "fanart.jpg", "Extras/making of.mkv", "Featurettes/cast.mkv", "sample.mkv", "Dune.Part.Two.2024.English.srt", ".DS_Store"}
+	for _, e := range extras {
+		writeFile(t, filepath.Join(lf.Path, old, filepath.FromSlash(e)), "x")
+	}
+	plan, err := PlanRename(ctx, s.Read(), []int64{id})
+	if err != nil || len(plan) != 1 || plan[0].FolderKept != "" {
+		t.Fatalf("%+v %v", plan, err)
+	}
+	want := "Dune - Part Two (2024) 2160p BluRay"
+	if d := filepath.ToSlash(filepath.Dir(plan[0].To)); d != want {
+		t.Fatalf("folder %q, want %q", d, want)
+	}
+	if n, err := svc.ApplyRename(ctx, plan, 0, domain.System); err != nil || n != 1 {
+		t.Fatalf("%d %v", n, err)
+	}
+	for _, e := range extras {
+		if !exists(filepath.Join(lf.Path, want, filepath.FromSlash(e))) {
+			t.Fatalf("%s did not follow", e)
+		}
+	}
+	if exists(filepath.Join(lf.Path, old)) {
 		t.Fatal("old folder left behind")
 	}
 }

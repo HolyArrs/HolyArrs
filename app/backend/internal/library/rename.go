@@ -52,7 +52,10 @@ type RenameStep struct {
 	// Subtitles are the subtitle files beside the video
 	// (name.lang[.hi|.forced].ext); they follow it to its new name.
 	Subtitles []SubtitleMove `json:"subtitles,omitempty"`
-	root      string
+	// FolderKept says why a movie folder the naming pattern would rename
+	// keeps its old name (#1502); the file itself may still be renamed.
+	FolderKept string `json:"folder_kept,omitempty"`
+	root       string
 }
 
 // SubtitleMove is one subtitle file that follows its video in a rename.
@@ -433,7 +436,9 @@ func planRename(ctx context.Context, db Reader, ns mediafiles.NamingSettings, ti
 				to = path.Join(v.FolderName, importer.EditionFileName(mediafiles.FileName(ns, facts), facts.Edition))
 			}
 			if t.Kind == "movie" {
-				if moved := movieFolderMove(ns, t, v, lf.Path, f.RelativePath, to, facts); moved != to {
+				moved, why := movieFolderMove(ns, t, v, lf.Path, f.RelativePath, to, facts)
+				st.FolderKept = why
+				if moved != to {
 					// Two Versions never move into one new folder.
 					k := strings.ToLower(lf.Path + "|" + path.Dir(moved))
 					if other, ok := claimed[k]; !ok || other == v.ID {
@@ -470,8 +475,10 @@ func planRename(ctx context.Context, db Reader, ns mediafiles.NamingSettings, ti
 			fromAbs := filepath.Join(lf.Path, filepath.FromSlash(f.RelativePath))
 			toAbs := filepath.Join(lf.Path, filepath.FromSlash(to))
 			switch {
-			case to == f.RelativePath:
+			case to == f.RelativePath && st.FolderKept == "":
 				continue
+			case to == f.RelativePath:
+				st.Skip = st.FolderKept // only the folder would change, and it cannot
 			case f.Origin != "imported" && f.Origin != "adopted":
 				st.Skip = "found on disk, not imported or adopted; HolyArrs never renames it"
 			case !filepath.IsLocal(filepath.FromSlash(to)) || !filepath.IsLocal(filepath.FromSlash(f.RelativePath)):
@@ -518,15 +525,17 @@ func (s *Service) ApplyRename(ctx context.Context, plan []RenameStep, jobID int6
 // movieFolderMove is where a movie's file goes when its folder moves: into
 // the Group by genre / first letter folder, or to the folder name the
 // folder pattern gives now that the file is known (the pattern holds words
-// from the file, such as {quality}). Only a movie folder that holds nothing
-// but this video, its subtitles and HolyArrs' own ID files moves, so no
-// extra is left behind; a folder name already taken, or any other file in
-// the folder, keeps the name to. A pattern with no file words never renames
-// a folder (an adopted folder keeps its own name).
-func movieFolderMove(ns mediafiles.NamingSettings, t mediafiles.Title, v mediafiles.Version, root, from, to string, facts mediafiles.NameFacts) string {
+// from the file, such as {quality}). The folder moves with this video, its
+// subtitles, HolyArrs' own ID files and the usual extras beside a movie
+// (.nfo, artwork, an Extras folder, a sample; see isMovieSidecar). When it
+// cannot move (a folder with that name is already there, or the folder
+// holds something else), it returns to and why, so the preview and the log
+// can say it. A pattern with no file words never renames a folder (an
+// adopted folder keeps its own name).
+func movieFolderMove(ns mediafiles.NamingSettings, t mediafiles.Title, v mediafiles.Version, root, from, to string, facts mediafiles.NameFacts) (string, string) {
 	dir := v.FolderName
-	if dir == "" || path.Dir(from) != dir || path.Dir(to) != dir {
-		return to
+	if dir == "" {
+		return to, ""
 	}
 	parent, base := path.Dir(dir), path.Base(dir)
 	facts.Genre = firstGenre(t.Genres)
@@ -540,16 +549,20 @@ func movieFolderMove(ns mediafiles.NamingSettings, t mediafiles.Title, v mediafi
 	}
 	nd := path.Join(parent, base)
 	if nd == dir {
-		return to
+		return to, ""
+	}
+	keep := "the folder keeps its name " + path.Base(dir) + ": "
+	if path.Dir(from) != dir || path.Dir(to) != dir {
+		return to, keep + "the file is not straight inside its movie folder"
 	}
 	if other, err := os.Stat(filepath.Join(root, filepath.FromSlash(nd))); err == nil {
 		if self, _ := os.Stat(filepath.Join(root, filepath.FromSlash(dir))); !os.SameFile(self, other) {
-			return to // that folder is already there
+			return to, keep + "a folder named " + path.Base(nd) + " is already there"
 		}
 	}
 	ents, err := os.ReadDir(filepath.Join(root, filepath.FromSlash(dir)))
 	if err != nil {
-		return to
+		return to, keep + "the folder cannot be read"
 	}
 	stem := strings.TrimSuffix(path.Base(from), path.Ext(from))
 	for _, e := range ents {
@@ -557,7 +570,46 @@ func movieFolderMove(ns mediafiles.NamingSettings, t mediafiles.Title, v mediafi
 		if n == path.Base(from) || e.Type().IsRegular() && (subtitleNames().IsBeside(stem, n) || isOwnIDFile(filepath.Join(root, filepath.FromSlash(dir), n))) {
 			continue
 		}
-		return to
+		if isMovieSidecar(n, e.IsDir(), e.Type().IsRegular()) {
+			continue
+		}
+		return to, keep + "it also holds " + n + ", which is not a known extra"
 	}
-	return path.Join(nd, path.Base(to))
+	return path.Join(nd, path.Base(to)), ""
+}
+
+// sidecarExts are the files that sit beside a movie and belong to it:
+// media-server info, artwork and subtitles under any name.
+var sidecarExts = map[string]bool{
+	".nfo": true, ".jpg": true, ".jpeg": true, ".png": true, ".webp": true, ".gif": true, ".tbn": true, ".bmp": true,
+	".srt": true, ".ass": true, ".ssa": true, ".sub": true, ".idx": true, ".vtt": true, ".sup": true, ".smi": true,
+}
+
+// sidecarDirs are the extras folders media servers know beside a movie.
+var sidecarDirs = map[string]bool{
+	"extras": true, "featurettes": true, "behind the scenes": true, "deleted scenes": true, "interviews": true,
+	"scenes": true, "shorts": true, "trailers": true, "other": true, "sample": true, "samples": true,
+	"subs": true, "subtitles": true, "extrafanart": true, "extrathumbs": true, ".actors": true,
+}
+
+// isMovieSidecar reports whether a folder entry beside a movie's video is
+// a known extra that moves with the folder: .nfo, artwork, subtitles, an
+// extras folder, a sample video, or system clutter (.DS_Store, Thumbs.db).
+func isMovieSidecar(name string, isDir, regular bool) bool {
+	l := strings.ToLower(name)
+	if isDir {
+		return sidecarDirs[l]
+	}
+	if !regular {
+		return false
+	}
+	switch l {
+	case ".ds_store", "thumbs.db", "desktop.ini":
+		return true
+	}
+	if sidecarExts[path.Ext(l)] {
+		return true
+	}
+	stem := strings.TrimSuffix(l, path.Ext(l))
+	return importer.IsVideo(path.Ext(l)) && (stem == "sample" || strings.HasSuffix(stem, "-sample") || strings.HasSuffix(stem, ".sample") || strings.HasSuffix(stem, "-trailer"))
 }
