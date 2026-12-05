@@ -184,7 +184,6 @@
 	"library.import.notThis": "Nije ovo? Potraži",
 	"library.import.follow": "Prati",
 	"library.import.followHint": "Prikaži ih u mom kalendaru.",
-	"library.import.seasons": "Sezone koje se ažuriraju",
 	"library.import.adoptOne": "Usvoji 1 ({word})",
 	"library.import.adoptMany": "Usvoji {n} ({words})",
 	"library.import.searchFolders": "Pretraži mape",

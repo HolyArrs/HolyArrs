@@ -103,7 +103,7 @@ func (h *OrganiseHandlers) adoptFolders(w http.ResponseWriter, r *http.Request) 
 			return
 		}
 		if c.Seasons != "" && !ValidSeasonChoice(c.Seasons) {
-			webserver.Fail(w, http.StatusBadRequest, "seasons is all, future, latest, pilot or none")
+			webserver.Fail(w, http.StatusBadRequest, ErrBadSeasonChoice.Error())
 			return
 		}
 	}

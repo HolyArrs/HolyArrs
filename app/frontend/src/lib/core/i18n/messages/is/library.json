@@ -184,7 +184,6 @@
 	"library.import.notThis": "Ekki þessi? Fletta upp",
 	"library.import.follow": "Fylgja",
 	"library.import.followHint": "Sýna þau á dagatalinu mínu.",
-	"library.import.seasons": "Þáttaraðir haldnar uppfærðar",
 	"library.import.adoptOne": "Taka upp 1 {word}",
 	"library.import.adoptMany": "Taka upp {n} {words}",
 	"library.import.searchFolders": "Leita í möppum",

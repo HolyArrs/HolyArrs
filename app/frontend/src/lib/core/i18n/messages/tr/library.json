@@ -184,7 +184,6 @@
 	"library.import.notThis": "Bu değil mi? Ara",
 	"library.import.follow": "Takip et",
 	"library.import.followHint": "Takvimimde göster.",
-	"library.import.seasons": "Güncel tutulan sezonlar",
 	"library.import.adoptOne": "1 {word} sahiplen",
 	"library.import.adoptMany": "{n} {words} sahiplen",
 	"library.import.searchFolders": "Klasörlerde ara",

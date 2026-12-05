@@ -8,6 +8,7 @@
 	import ProgressBar from '#lib/ui/ProgressBar.svelte';
 	import LoadError from '#lib/ui/LoadError.svelte';
 	import Sheet from '#lib/ui/Sheet.svelte';
+	import Field from '#lib/ui/Field.svelte';
 	import type { MenuItem } from '#lib/ui/Menu.svelte';
 	import { densityLabels, loadDensity, loadPosterSize, posterLabels, saveDensity, savePosterSize, type Density, type PosterSize } from '#lib/ui/library-art.ts';
 	import { reaskWhileFilling } from '#lib/music/index.ts';
@@ -152,6 +153,8 @@
 
 	/** The kind of the picked Library folder: movies, shows or music. */
 	const kind = $derived<'movie' | 'show' | 'music'>(plan?.kind ?? folderKind(folders.find((f) => f.id === folderId)?.kind));
+	// A look-only folder is never searched, so it has no season choice to make.
+	const lookOnly = $derived(!!folders.find((f) => f.id === (plan?.library_folder_id ?? folderId))?.look_only);
 	const word = $derived(kind === 'show' ? 'show' : kind === 'music' ? 'artist' : 'movie');
 	/** The picked Library folder keeps movies as files right in it. */
 	const flat = $derived(plan ? itemsAreFiles(plan) : kind === 'movie' && !!folders.find((f) => f.id === folderId)?.flat);
@@ -472,7 +475,7 @@
 			const all = await adoptInParts(
 				picks,
 				async (part) => {
-					const r = await answered(api.post<{ job_id: number }>(`/library-folders/${lf}/adopt`, { folders: kind === 'show' ? part.map((c) => ({ ...c, seasons: seasonsAll })) : part, follow: followAll }));
+					const r = await answered(api.post<{ job_id: number }>(`/library-folders/${lf}/adopt`, { folders: kind === 'show' && !lookOnly ? part.map((c) => ({ ...c, seasons: seasonsAll })) : part, follow: followAll }));
 					if (track) noteCut({ ...track, jobs: [...track.jobs, r.job_id] }, track.why === 'closed');
 					// The server took the part: from here a lost answer means "not known", never "not sent".
 					return async () => {
@@ -648,14 +651,12 @@
 				</div>
 			{/if}
 			<div class="row end">
-				{#if kind === 'show'}
-					<div class="field import-seasons" data-testid="import-seasons">
-						<label for="import-seasons">{t('library.import.seasons')}</label>
-						<select id="import-seasons" class="input" bind:value={seasonsAll} disabled={adopting}>
+				{#if kind === 'show' && !lookOnly}
+					<Field id="import-seasons" label={t('requests.addShow.seasons')} hint={seasonChoices.find(([v]) => v === seasonsAll)?.[2]}>
+						<select id="import-seasons" class="input" bind:value={seasonsAll} disabled={adopting} aria-describedby="import-seasons-hint" data-testid="import-seasons">
 							{#each seasonChoices as [v, l] (v)}<option value={v}>{l}</option>{/each}
 						</select>
-						<span class="hint">{seasonChoices.find(([v]) => v === seasonsAll)?.[2]}</span>
-					</div>
+					</Field>
 				{/if}
 				<label class="checkline follow-all" data-testid="follow-box">
 					<input type="checkbox" bind:checked={followAll} disabled={adopting} />

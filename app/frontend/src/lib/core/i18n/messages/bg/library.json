@@ -184,7 +184,6 @@
 	"library.import.notThis": "Не е този? Потърсете",
 	"library.import.follow": "Следване",
 	"library.import.followHint": "Показване в моя календар.",
-	"library.import.seasons": "Сезони, поддържани актуални",
 	"library.import.adoptOne": "Поемане на 1 {word}",
 	"library.import.adoptMany": "Поемане на {n} {words}",
 	"library.import.searchFolders": "Търсене в папките",

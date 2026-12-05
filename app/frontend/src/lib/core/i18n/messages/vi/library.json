@@ -184,7 +184,6 @@
 	"library.import.notThis": "Không phải cái này? Tra cứu",
 	"library.import.follow": "Theo dõi",
 	"library.import.followHint": "Hiện chúng trên lịch của tôi.",
-	"library.import.seasons": "Các mùa được cập nhật",
 	"library.import.adoptOne": "Tiếp nhận 1 {word}",
 	"library.import.adoptMany": "Tiếp nhận {n} {words}",
 	"library.import.searchFolders": "Tìm thư mục",

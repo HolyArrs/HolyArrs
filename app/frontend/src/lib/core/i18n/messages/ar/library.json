@@ -184,7 +184,6 @@
 	"library.import.notThis": "ليس هذا؟ ابحث",
 	"library.import.follow": "متابعة",
 	"library.import.followHint": "اعرضها في تقويمي.",
-	"library.import.seasons": "المواسم التي تبقى محدَّثة",
 	"library.import.adoptOne": "ضمّ {word} واحد",
 	"library.import.adoptMany": "ضمّ {n} من {words}",
 	"library.import.searchFolders": "ابحث في المجلدات",

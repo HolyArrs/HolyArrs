@@ -184,7 +184,6 @@
 	"library.import.notThis": "違いますか?探す",
 	"library.import.follow": "フォロー",
 	"library.import.followHint": "自分のカレンダーに表示します。",
-	"library.import.seasons": "最新に保つシーズン",
 	"library.import.adoptOne": "1 件の{word}を管理対象に追加",
 	"library.import.adoptMany": "{n} 件の{words}を管理対象に追加",
 	"library.import.searchFolders": "フォルダーを検索",

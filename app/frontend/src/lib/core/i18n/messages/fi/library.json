@@ -184,7 +184,6 @@
 	"library.import.notThis": "Eikö tämä? Hae",
 	"library.import.follow": "Seuraa",
 	"library.import.followHint": "Näytä ne kalenterissani.",
-	"library.import.seasons": "Ajan tasalla pidettävät kaudet",
 	"library.import.adoptOne": "Ota haltuun 1 {word}",
 	"library.import.adoptMany": "Ota haltuun {n} {words}",
 	"library.import.searchFolders": "Hae kansioista",

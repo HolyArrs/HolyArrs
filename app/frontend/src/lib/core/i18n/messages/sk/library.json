@@ -184,7 +184,6 @@
 	"library.import.notThis": "Nie tento? Vyhľadať",
 	"library.import.follow": "Sledovať",
 	"library.import.followHint": "Zobraziť ich v mojom kalendári.",
-	"library.import.seasons": "Aktualizované série",
 	"library.import.adoptOne": "Prevziať 1 prvok ({word})",
 	"library.import.adoptMany": "Prevziať ({words}): {n}",
 	"library.import.searchFolders": "Hľadať v priečinkoch",

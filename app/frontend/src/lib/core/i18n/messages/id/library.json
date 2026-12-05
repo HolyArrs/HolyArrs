@@ -184,7 +184,6 @@
 	"library.import.notThis": "Bukan yang ini? Cari",
 	"library.import.follow": "Ikuti",
 	"library.import.followHint": "Tampilkan di kalenderku.",
-	"library.import.seasons": "Musim yang selalu diperbarui",
 	"library.import.adoptOne": "Ambil alih 1 {word}",
 	"library.import.adoptMany": "Ambil alih {n} {words}",
 	"library.import.searchFolders": "Cari folder",

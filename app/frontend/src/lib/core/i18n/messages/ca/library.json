@@ -184,7 +184,6 @@
 	"library.import.notThis": "No és aquest? Cerca",
 	"library.import.follow": "Segueix",
 	"library.import.followHint": "Mostra-les al meu calendari.",
-	"library.import.seasons": "Temporades al dia",
 	"library.import.adoptOne": "Adopta 1 {word}",
 	"library.import.adoptMany": "Adopta {n} {words}",
 	"library.import.searchFolders": "Cerca carpetes",

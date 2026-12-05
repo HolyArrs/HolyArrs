@@ -184,7 +184,6 @@
 	"library.import.notThis": "이게 아닌가요? 찾아보기",
 	"library.import.follow": "팔로우",
 	"library.import.followHint": "내 캘린더에 표시합니다.",
-	"library.import.seasons": "최신으로 유지할 시즌",
 	"library.import.adoptOne": "{word} 1개 편입",
 	"library.import.adoptMany": "{words} {n}개 편입",
 	"library.import.searchFolders": "폴더 검색",

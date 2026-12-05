@@ -184,7 +184,6 @@
 	"library.import.notThis": "Não é este? Procure",
 	"library.import.follow": "Seguir",
 	"library.import.followHint": "Mostrar no meu calendário.",
-	"library.import.seasons": "Temporadas mantidas em dia",
 	"library.import.adoptOne": "Adotar 1 {word}",
 	"library.import.adoptMany": "Adotar {n} {words}",
 	"library.import.searchFolders": "Procurar pastas",
