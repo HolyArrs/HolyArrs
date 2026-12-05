@@ -170,3 +170,23 @@ func TestDecideBadArguments(t *testing.T) {
 		t.Fatalf("route calls: %v", g.decided)
 	}
 }
+
+// Review check: a member key (a Kid account is a member without
+// ManageLibrary) with every box ticked still cannot decide by calling the
+// tool by name, and nothing reaches the route.
+func TestDecideRefusedForMemberEvenWithAllBoxes(t *testing.T) {
+	g := newRig(t)
+	g.who.Role = webserver.RoleMember
+	g.who.Perms = []webserver.Perm{webserver.PermAsk}
+	for _, action := range []string{"search", "turn_down", "import", "stop"} {
+		if _, _, isErr := g.tool("decide", map[string]any{"slot_id": 5.0, "action": action}); !isErr {
+			t.Fatalf("%s: member was allowed", action)
+		}
+	}
+	if _, _, isErr := g.tool("needs_decision", nil); !isErr {
+		t.Fatal("needs_decision: member was allowed")
+	}
+	if len(g.decided) != 0 {
+		t.Fatalf("route reached: %v", g.decided)
+	}
+}
