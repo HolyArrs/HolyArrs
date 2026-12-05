@@ -177,3 +177,76 @@ func TestExploreGenreAllOnePartOff(t *testing.T) {
 	a.disc.PartOn = func(p parts.Part) bool { return p != parts.Shows }
 	getJSON(t, srv.URL+"/api/v1/explore/genre?type=shows&genre=10759", 404)
 }
+
+// #713: the "Trending <genre>" row on an All genre page asks for the
+// genre per kind (Action for movies, Action & Adventure for shows), and
+// only for the kinds that are on.
+func TestExploreTopAllGenre(t *testing.T) {
+	t.Parallel()
+	a, _, f := exploreRig(t)
+	srv := httptest.NewServer(a.Handler())
+	defer srv.Close()
+	base := srv.URL + "/api/v1/explore/top?type=all&chip=8&services=8&region=US&genre="
+	getJSON(t, base+"28", 200)
+	if f.asked("discover/movie?") == 0 || f.asked("with_genres=28") == 0 || f.asked("with_genres=10759") == 0 {
+		t.Fatalf("genre per kind not asked: %v", f.urls)
+	}
+	a.disc.PartOn = func(p parts.Part) bool { return p != parts.Shows }
+	tv := f.asked("with_genres=10765")
+	getJSON(t, base+"878", 200)
+	if f.asked("with_genres=878") == 0 || f.asked("with_genres=10765") != tv {
+		t.Fatalf("shows off still asked TV: %v", f.urls)
+	}
+	getJSON(t, base+"53", 400)
+}
+
+// #713: with TV shows off, Explore shows no shows (their title pages are
+// off too): not in the head, the hero or the Browse by genre cards.
+func TestExploreHidesKindThatIsOff(t *testing.T) {
+	t.Parallel()
+	a, _, _ := exploreRig(t)
+	srv := httptest.NewServer(a.Handler())
+	defer srv.Close()
+	shows := func(v any) int {
+		n := 0
+		var walk func(any)
+		walk = func(v any) {
+			switch x := v.(type) {
+			case map[string]any:
+				if x["kind"] == "show" {
+					n++
+				}
+				for _, c := range x {
+					walk(c)
+				}
+			case []any:
+				for _, c := range x {
+					walk(c)
+				}
+			}
+		}
+		walk(v)
+		return n
+	}
+	if err := a.explore.BuildPool(context.Background(), 1, "all"); err != nil {
+		t.Fatal(err)
+	}
+	head := srv.URL + "/api/v1/explore/head?type=all&region=US"
+	h0 := getJSON(t, head, 200)
+	if shows(h0) == 0 {
+		t.Fatal("rig has no shows to hide")
+	}
+	a.disc.PartOn = func(p parts.Part) bool { return p != parts.Shows }
+	// Twice each: the second answer comes from the page kept in memory.
+	for i := 0; i < 2; i++ {
+		if n := shows(getJSON(t, head, 200)); n != 0 {
+			t.Fatalf("shows off, ask %d: %d shows in the head", i, n)
+		}
+		if n := shows(getJSON(t, srv.URL+"/api/v1/explore/genre-row?type=all", 200)); n != 0 {
+			t.Fatalf("shows off, ask %d: %d show genre cards", i, n)
+		}
+		if n := shows(getJSON(t, srv.URL+"/api/v1/explore/browse?type=all", 200)); n != 0 {
+			t.Fatalf("shows off, ask %d: %d show genre tiles", i, n)
+		}
+	}
+}
