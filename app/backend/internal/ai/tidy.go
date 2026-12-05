@@ -12,9 +12,21 @@ import (
 var drop = []string{"poster", "backdrop", "artwork", "art", "logo", "still", "photo", "picture", "image", "thumb", "avatar",
 	"url", "path", "hash", "cover", "trailer", "color", "colour", "client_item", "streaming", "fresh", "swarm", "files", "links", "blur"}
 
+// keepTextMax is the cap for text inside a kept answer: a link may be
+// long, but it is the answer, not bulk.
+const keepTextMax = 8192
+
 // Tidy keeps an answer small and safe to hand an AI: no picture or link
 // fields, short lists, short text without control or invisible characters.
 func Tidy(v any, depth int) any {
+	return tidyKeep(v, depth, nil, false)
+}
+
+// tidyKeep is Tidy with a per-tool keep list: keys named in keep pass
+// through even when they hold a drop word, and a kept subtree gets a
+// generous text cap and no list cap, because for that tool it is the
+// answer, not bulk. A nil keep list is plain Tidy.
+func tidyKeep(v any, depth int, keep map[string]bool, kept bool) any {
 	if depth > 6 {
 		return nil
 	}
@@ -23,10 +35,11 @@ func Tidy(v any, depth int) any {
 		out := map[string]any{}
 		for k, val := range x {
 			lk := strings.ToLower(k)
-			if slices.ContainsFunc(drop, func(d string) bool { return strings.Contains(lk, d) }) {
+			inKeep := keep[lk]
+			if !inKeep && slices.ContainsFunc(drop, func(d string) bool { return strings.Contains(lk, d) }) {
 				continue
 			}
-			if t := Tidy(val, depth+1); t != nil {
+			if t := tidyKeep(val, depth+1, keep, kept || inKeep); t != nil {
 				out[clean(k, 64)] = t
 			}
 		}
@@ -34,15 +47,18 @@ func Tidy(v any, depth int) any {
 	case []any:
 		out := []any{}
 		for _, val := range x {
-			if len(out) == listMax {
+			if !kept && len(out) == listMax {
 				break
 			}
-			if t := Tidy(val, depth+1); t != nil {
+			if t := tidyKeep(val, depth+1, keep, kept); t != nil {
 				out = append(out, t)
 			}
 		}
 		return out
 	case string:
+		if kept {
+			return clean(x, keepTextMax)
+		}
 		return clean(x, TextMax)
 	}
 	return v

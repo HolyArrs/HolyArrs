@@ -61,6 +61,7 @@ It acts as the person who connected it, with their permissions, request limit an
 |---|---|---|
 | `search_titles` | Finds movies and shows from plain words, in the Library and outside it. When titles outside the Library can't be looked up (the metadata server is down, say), it answers with an error saying so, or with `metadata_unavailable` set when other titles were still found | Movies, TV shows or Music is on |
 | `library_lookup` | Checks if a title is in the Library | Movies, TV shows or Music is on |
+| `trailers` | Playable trailer links for movies and shows, by TMDB id (1 to 40 at once). The links expire; ask again for fresh ones | Movies, TV shows or Music is on |
 | `calendar` | What comes out in 1 to 60 days (default 14) | Movies, TV shows or Music is on |
 | `downloads` | What is downloading and how far | Always |
 | `my_asks` | Your requests and how many more you may make | Requests is on |
