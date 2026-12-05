@@ -3,6 +3,8 @@
 All notable changes to HolyArrs are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+### Added
+- Silo can be added as a media server, as a preview: HolyArrs tells it about new, renamed and deleted folders. ([#1202](https://github.com/HolyArrs/HolyArrs/issues/1202))
 
 ## [1.3.27] - 2026-12-04
 ### Added
