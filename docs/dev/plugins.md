@@ -211,7 +211,7 @@ To line up a saved subtitle with the audio, a plugin with `files.subtitles.chang
 
 ## Plugin pages
 
-A plugin with the `pages.add` scope can add its own pages; each shows in the sidebar and opens in a sandboxed frame. The frame fills the whole area under the top bar, edge to edge, and on phones it runs down to the tab bar. HolyArrs adds no padding around it, so give your page its own padding, and let the page itself scroll when its content is taller than the window.
+A plugin with the `pages.add` scope can add its own pages; each opens in a sandboxed frame. The frame fills the whole area under the top bar, edge to edge, and on phones it runs down to the tab bar. HolyArrs adds no padding around it, so give your page its own padding, and let the page itself scroll when its content is taller than the window.
 
 ## The sandbox
 
