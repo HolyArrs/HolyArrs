@@ -24,8 +24,8 @@
 	import { session } from '#lib/core/session.svelte.ts';
 
 	type Kind = MediaServerView['kind'];
-	const kindWord: Record<Kind, string> = { plex: 'Plex', jellyfin: 'Jellyfin', emby: 'Emby', subsonic: 'Navidrome / Subsonic', kodi: 'Kodi' };
-	const portHint: Record<Kind, string> = { plex: 'http://192.168.1.10:32400', jellyfin: 'http://192.168.1.10:8096', emby: 'http://192.168.1.10:8096', subsonic: 'http://192.168.1.10:4533', kodi: 'http://192.168.1.10:8080' };
+	const kindWord: Record<Kind, string> = { plex: 'Plex', jellyfin: 'Jellyfin', emby: 'Emby', subsonic: 'Navidrome / Subsonic', kodi: 'Kodi', silo: 'Silo' };
+	const portHint: Record<Kind, string> = { plex: 'http://192.168.1.10:32400', jellyfin: 'http://192.168.1.10:8096', emby: 'http://192.168.1.10:8096', subsonic: 'http://192.168.1.10:4533', kodi: 'http://192.168.1.10:8080', silo: 'http://192.168.1.10:8090' };
 
 	let servers = $state<MediaServerView[]>([]);
 	let loaded = $state(false);
@@ -301,6 +301,7 @@
 						<option value="emby">Emby</option>
 						<option value="subsonic">Navidrome / Subsonic</option>
 						<option value="kodi">Kodi</option>
+						<option value="silo">Silo</option>
 					</select>
 				</Field>
 			{/if}
@@ -328,7 +329,9 @@
 							? t('settings.mediaServers.subsonicHint')
 							: form.kind === 'kodi'
 								? t('settings.mediaServers.kodiHint')
-								: t('settings.mediaServers.apiKeyHint')}
+								: form.kind === 'silo'
+									? t('settings.mediaServers.siloHint')
+									: t('settings.mediaServers.apiKeyHint')}
 				</span>
 			</Field>
 			{/if}
@@ -338,7 +341,7 @@
 					<span><b>{t('settings.mediaServers.plain')}</b><br /><span class="hint">{t('settings.mediaServers.plainHint')}</span></span>
 				</label>
 			{/if}
-			{#if form.kind !== 'plex' && form.kind !== 'subsonic' && form.kind !== 'kodi'}
+			{#if form.kind !== 'plex' && form.kind !== 'subsonic' && form.kind !== 'kodi' && form.kind !== 'silo'}
 				<Field id="ms-web" label={t('settings.mediaServers.webUrl')}>
 					<input id="ms-web" class="input mono" type="url" bind:value={form.web_url} autocomplete="off" spellcheck="false" placeholder="https://jellyfin.example.com" />
 					<span class="hint">{t('settings.mediaServers.webUrlHint')}</span>
