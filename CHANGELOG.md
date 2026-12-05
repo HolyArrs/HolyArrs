@@ -4,6 +4,25 @@ All notable changes to HolyArrs are listed here. The format follows [Keep a Chan
 
 ## [Unreleased]
 
+## [1.3.27] - 2026-12-04
+### Added
+- Library stats lists the files behind every count, with sizes and links to each title. ([#1478](https://github.com/HolyArrs/HolyArrs/issues/1478))
+- Subtitles: undo a Sync fix, and plugin subtitle jobs can be capped and paused. ([#1484](https://github.com/HolyArrs/HolyArrs/pull/1484))
+
+### Fixed
+- A plugin that stopped on its own can be started again, and Logs shows why it stopped. ([#1473](https://github.com/HolyArrs/HolyArrs/issues/1473))
+- Choose a release filters by source across every page, for albums and episodes too. ([#1476](https://github.com/HolyArrs/HolyArrs/issues/1476))
+- Downloads from streaming mounts import again; HOLYARRS_LINK_TARGETS trusts the folders links point into. ([#1471](https://github.com/HolyArrs/HolyArrs/issues/1471))
+- A video with an embedded cover no longer shows as unreadable. ([#1467](https://github.com/HolyArrs/HolyArrs/issues/1467))
+- Mono audio shows in file names, and the bracket around it stays closed. ([#1455](https://github.com/HolyArrs/HolyArrs/issues/1455))
+- Import keeps both HDR kinds from the release name, like [DV HDR10Plus]. ([#1451](https://github.com/HolyArrs/HolyArrs/issues/1451))
+
+### Plugins
+- Whisper Subtitles 1.2.0, Jemplex 1.6.1 and Soulseek (slskd) 0.2.3 are in the plugin list.
+
+### Thanks
+Thanks to @mbartsch, @maaximal, @NotCavnfox, @mandopatriot, @KasperHonore and @jwiese997 for the fixes, plugins and reports.
+
 ## [1.3.26] - 2026-12-04
 ### Fixed
 - Import from Bazarr says why OpenSubtitles.com and other sites that need an account stay behind. ([#1457](https://github.com/HolyArrs/HolyArrs/issues/1457))
