@@ -71,7 +71,8 @@ func TestRenameMovieFolderFollowsQualityWords(t *testing.T) {
 
 // The folder stays when the pattern holds no file words (an adopted folder
 // keeps its own name), when the new name is already taken, when the folder
-// holds something that is not a known extra, and in a look-only folder.
+// holds another video (also inside a folder that is not an extras folder),
+// and in a look-only folder.
 // Each kept folder says why (#1502).
 func TestRenameMovieFolderStays(t *testing.T) {
 	cases := []struct {
@@ -85,9 +86,9 @@ func TestRenameMovieFolderStays(t *testing.T) {
 		{"name taken", "{title} ({year}) {quality}", "Dune - Part Two (2024)", func(t *testing.T, root string) {
 			writeFile(t, filepath.Join(root, "Dune - Part Two (2024) 2160p BluRay", "other.mkv"), "x")
 		}, "is already there"},
-		{"unknown file", "{title} ({year}) {quality}", "Dune - Part Two (2024)", func(t *testing.T, root string) {
-			writeFile(t, filepath.Join(root, "Dune - Part Two (2024)", "notes.txt"), "x")
-		}, "notes.txt"},
+		{"video in an unknown folder", "{title} ({year}) {quality}", "Dune - Part Two (2024)", func(t *testing.T, root string) {
+			writeFile(t, filepath.Join(root, "Dune - Part Two (2024)", "Old", "Dune.2021.mkv"), "x")
+		}, "Old/Dune.2021.mkv"},
 		{"another video", "{title} ({year}) {quality}", "Dune - Part Two (2024)", func(t *testing.T, root string) {
 			writeFile(t, filepath.Join(root, "Dune - Part Two (2024)", "Dune.Part.Two.2024.1080p.mkv"), "x")
 		}, "Dune.Part.Two.2024.1080p.mkv"},
@@ -303,7 +304,8 @@ func TestRenameMovieFolderTakesItsExtras(t *testing.T) {
 	setFolderPattern(t, s, "{title} ({year}) {quality}")
 	old := "Dune - Part Two (2024)"
 	putFile(t, s, lf, id, old+"/Dune.Part.Two.2024.2160p.BluRay.x265-HOLYARRS.mkv", "Dune.Part.Two.2024.2160p.BluRay.x265-HOLYARRS", "imported")
-	extras := []string{"movie.nfo", "poster.jpg", "fanart.jpg", "Extras/making of.mkv", "Featurettes/cast.mkv", "sample.mkv", "Dune.Part.Two.2024.English.srt", ".DS_Store"}
+	extras := []string{"movie.nfo", "poster.jpg", "fanart.jpg", "Extras/making of.mkv", "Featurettes/cast.mkv", "sample.mkv", "Dune.Part.Two.2024.English.srt", ".DS_Store",
+		"notes.txt", "MOVIE.NFO.bak", "Dune-trailer.mp4", "Notes/readme.txt", "theme.mp3"}
 	for _, e := range extras {
 		writeFile(t, filepath.Join(lf.Path, old, filepath.FromSlash(e)), "x")
 	}
@@ -325,5 +327,61 @@ func TestRenameMovieFolderTakesItsExtras(t *testing.T) {
 	}
 	if exists(filepath.Join(lf.Path, old)) {
 		t.Fatal("old folder left behind")
+	}
+}
+
+// The app stops after the video moved but before the rest of its old
+// folder followed: the next rename (or start) moves the leftovers and
+// removes the old folder. A folder holding a video again is left alone.
+func TestRenameMovieFolderCatchesUpAfterCut(t *testing.T) {
+	for _, c := range []struct {
+		name           string
+		video, tracked bool
+	}{{"leftovers follow", false, false}, {"a video keeps it", true, false}, {"a listed file stays", false, true}} {
+		t.Run(c.name, func(t *testing.T) {
+			s := open(t)
+			lf := addFolder(t, s)
+			ctx := context.Background()
+			id, _ := AddMovie(ctx, s, dune, AddOptions{}, nil, now, domain.System)
+			svc := &Service{Store: s, Now: func() time.Time { return now }}
+			setFolderPattern(t, s, "{title} ({year}) {quality}")
+			old, want := "Dune - Part Two (2024)", "Dune - Part Two (2024) 2160p BluRay"
+			putFile(t, s, lf, id, old+"/Dune.Part.Two.2024.2160p.BluRay.x265-HOLYARRS.mkv", "Dune.Part.Two.2024.2160p.BluRay.x265-HOLYARRS", "imported")
+			plan, _ := PlanRename(ctx, s.Read(), []int64{id})
+			if _, err := svc.ApplyRename(ctx, plan, 0, domain.System); err != nil {
+				t.Fatal(err)
+			}
+			// As if the app had stopped before the extras moved.
+			writeFile(t, filepath.Join(lf.Path, old, "movie.nfo"), "x")
+			writeFile(t, filepath.Join(lf.Path, old, "Extras", "making of.mkv"), "x")
+			if c.video {
+				writeFile(t, filepath.Join(lf.Path, old, "Another.Movie.2020.mkv"), "x")
+			}
+			if c.tracked {
+				// A subtitle whose own rename failed: its row still points here.
+				sub := putFile(t, s, lf, id, old+"/Dune.Part.Two.2024.en.srt", "Dune.Part.Two.2024", "imported")
+				if err := s.Write(ctx, func(tx *sql.Tx) error {
+					_, err := tx.Exec("UPDATE files SET role = 'subtitle' WHERE relative_path = ?", sub.RelativePath)
+					return err
+				}); err != nil {
+					t.Fatal(err)
+				}
+			}
+			if _, err := svc.RecoverRenames(ctx, domain.System); err != nil {
+				t.Fatal(err)
+			}
+			if c.tracked {
+				if !exists(filepath.Join(lf.Path, old, "Dune.Part.Two.2024.en.srt")) || !exists(filepath.Join(lf.Path, want, "movie.nfo")) {
+					t.Fatal("the listed subtitle moved, or the rest did not")
+				}
+				return
+			}
+			if got := exists(filepath.Join(lf.Path, want, "movie.nfo")); got == c.video {
+				t.Fatalf("movie.nfo moved: %v", got)
+			}
+			if got := exists(filepath.Join(lf.Path, old)); got != c.video {
+				t.Fatalf("old folder there: %v", got)
+			}
+		})
 	}
 }

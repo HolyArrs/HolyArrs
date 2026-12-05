@@ -4,9 +4,10 @@ import { join } from 'node:path';
 import { owner, signIn, libraryTool } from '../helpers/helpers.ts';
 import { tmp } from '../helpers/data-folder.ts';
 
-// #1502: an imported movie folder with the usual extras (.nfo, artwork, an
-// Extras folder) follows a folder pattern with file words; a folder holding
-// an unknown file keeps its name and the Rename files preview says why.
+// #1502: an imported movie folder follows a folder pattern with file words
+// together with everything in it (.nfo, artwork, an Extras folder, notes); a
+// folder that also holds another video keeps its name and the Rename files
+// preview says why.
 test.describe.configure({ mode: 'serial' });
 
 const lib = join(tmp, 'extras-library');
@@ -23,8 +24,9 @@ test.beforeAll(async ({ browser }) => {
 	put('Marble Comet (2014)', 'movie.nfo');
 	put('Marble Comet (2014)', 'poster.jpg');
 	put('Marble Comet (2014)', 'Extras/making of.mkv');
+	put('Marble Comet (2014)', 'notes.txt');
 	put('Cinder Waltz (2012)', 'Cinder.Waltz.2012.720p.BluRay.x264-OLD.mkv');
-	put('Cinder Waltz (2012)', 'notes.txt');
+	put('Cinder Waltz (2012)', 'Old copy/Cinder.Waltz.2012.480p.DVDRip.mkv');
 	page = await (await browser.newContext({ viewport: { width: 1280, height: 900 } })).newPage();
 	await signIn(page, owner());
 	await page.goto('/settings/library-folders');
@@ -54,7 +56,7 @@ test('import the folders, then the folder pattern with {quality} moves the folde
 	await page.goto('/library/rename');
 	const marble = page.getByTestId('rename-step').filter({ hasText: 'Marble Comet' });
 	await expect(marble.locator('.new')).toContainText('Marble Comet (2014) 1080p WEB/');
-	await expect(page.getByTestId('rename-folder-kept').or(page.getByTestId('rename-skip')).filter({ hasText: 'notes.txt' })).toBeVisible();
+	await expect(page.getByTestId('rename-folder-kept').or(page.getByTestId('rename-skip')).filter({ hasText: 'another video' })).toBeVisible();
 	await page.screenshot({ path: join(tmp, '1502-preview.png'), fullPage: true });
 
 	const n = await page.getByTestId('rename-step').count();
@@ -63,15 +65,16 @@ test('import the folders, then the folder pattern with {quality} moves the folde
 	await expect.poll(() => existsSync(join(lib, 'Marble Comet (2014) 1080p WEB', 'movie.nfo')), { timeout: 30_000 }).toBe(true);
 	expect(existsSync(join(lib, 'Marble Comet (2014) 1080p WEB', 'poster.jpg'))).toBe(true);
 	expect(existsSync(join(lib, 'Marble Comet (2014) 1080p WEB', 'Extras', 'making of.mkv'))).toBe(true);
+	expect(existsSync(join(lib, 'Marble Comet (2014) 1080p WEB', 'notes.txt'))).toBe(true);
 	expect(existsSync(join(lib, 'Marble Comet (2014)'))).toBe(false);
-	expect(existsSync(join(lib, 'Cinder Waltz (2012)', 'notes.txt'))).toBe(true);
+	expect(existsSync(join(lib, 'Cinder Waltz (2012)', 'Old copy', 'Cinder.Waltz.2012.480p.DVDRip.mkv'))).toBe(true);
 });
 
 test('phone: the kept-folder reason fits at 390 wide', async ({ browser }) => {
 	const ph = await (await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true })).newPage();
 	await signIn(ph, owner());
 	await ph.goto('/library/rename');
-	const why = ph.getByTestId('rename-skip').or(ph.getByTestId('rename-folder-kept')).filter({ hasText: 'notes.txt' });
+	const why = ph.getByTestId('rename-skip').or(ph.getByTestId('rename-folder-kept')).filter({ hasText: 'another video' });
 	await why.first().scrollIntoViewIfNeeded().catch(() => {});
 	await ph.locator('details:has([data-testid="rename-skip"])').first().evaluate((d) => ((d as HTMLDetailsElement).open = true));
 	await expect(why.first()).toBeVisible();

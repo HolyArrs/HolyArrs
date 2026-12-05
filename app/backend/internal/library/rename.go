@@ -526,10 +526,10 @@ func (s *Service) ApplyRename(ctx context.Context, plan []RenameStep, jobID int6
 // the Group by genre / first letter folder, or to the folder name the
 // folder pattern gives now that the file is known (the pattern holds words
 // from the file, such as {quality}). The folder moves with this video, its
-// subtitles, HolyArrs' own ID files and the usual extras beside a movie
-// (.nfo, artwork, an Extras folder, a sample; see isMovieSidecar). When it
-// cannot move (a folder with that name is already there, or the folder
-// holds something else), it returns to and why, so the preview and the log
+// subtitles, HolyArrs' own ID files and everything else in it (.nfo,
+// artwork, an Extras folder, notes; see movesWithMovie). When it cannot
+// move (a folder with that name is already there, or the folder holds
+// another video or a link), it returns to and why, so the preview and the log
 // can say it. A pattern with no file words never renames a folder (an
 // adopted folder keeps its own name).
 func movieFolderMove(ns mediafiles.NamingSettings, t mediafiles.Title, v mediafiles.Version, root, from, to string, facts mediafiles.NameFacts) (string, string) {
@@ -570,46 +570,81 @@ func movieFolderMove(ns mediafiles.NamingSettings, t mediafiles.Title, v mediafi
 		if n == path.Base(from) || e.Type().IsRegular() && (subtitleNames().IsBeside(stem, n) || isOwnIDFile(filepath.Join(root, filepath.FromSlash(dir), n))) {
 			continue
 		}
-		if isMovieSidecar(n, e.IsDir(), e.Type().IsRegular()) {
-			continue
+		if ok, why := movesWithMovie(filepath.Join(root, filepath.FromSlash(dir)), e); !ok {
+			return to, keep + why
 		}
-		return to, keep + "it also holds " + n + ", which is not a known extra"
 	}
 	return path.Join(nd, path.Base(to)), ""
 }
 
-// sidecarExts are the files that sit beside a movie and belong to it:
-// media-server info, artwork and subtitles under any name.
-var sidecarExts = map[string]bool{
-	".nfo": true, ".jpg": true, ".jpeg": true, ".png": true, ".webp": true, ".gif": true, ".tbn": true, ".bmp": true,
-	".srt": true, ".ass": true, ".ssa": true, ".sub": true, ".idx": true, ".vtt": true, ".sup": true, ".smi": true,
-}
-
-// sidecarDirs are the extras folders media servers know beside a movie.
-var sidecarDirs = map[string]bool{
+// extraVideoDirs are the extras folders media servers (Plex, Jellyfin,
+// Emby, Kodi) know beside a movie: videos inside them are extras.
+var extraVideoDirs = map[string]bool{
 	"extras": true, "featurettes": true, "behind the scenes": true, "deleted scenes": true, "interviews": true,
-	"scenes": true, "shorts": true, "trailers": true, "other": true, "sample": true, "samples": true,
-	"subs": true, "subtitles": true, "extrafanart": true, "extrathumbs": true, ".actors": true,
+	"scenes": true, "shorts": true, "trailers": true, "other": true, "clips": true, "sample": true, "samples": true,
+	"backdrops": true, "theme-music": true, "extrafanart": true, "extrathumbs": true, ".actors": true,
 }
 
-// isMovieSidecar reports whether a folder entry beside a movie's video is
-// a known extra that moves with the folder: .nfo, artwork, subtitles, an
-// extras folder, a sample video, or system clutter (.DS_Store, Thumbs.db).
-func isMovieSidecar(name string, isDir, regular bool) bool {
-	l := strings.ToLower(name)
-	if isDir {
-		return sidecarDirs[l]
-	}
-	if !regular {
-		return false
-	}
-	switch l {
-	case ".ds_store", "thumbs.db", "desktop.ini":
+// extraVideoEnds are the name endings media servers read as an extra video
+// beside a movie (Jellyfin and Emby's -trailer, -sample...).
+var extraVideoEnds = []string{"-trailer", ".trailer", "-sample", ".sample", "-scene", "-clip", "-interview",
+	"-behindthescenes", "-deleted", "-deletedscene", "-featurette", "-short", "-other", "-extra"}
+
+// isExtraVideo says a video file's name marks it as an extra of the movie.
+func isExtraVideo(name string) bool {
+	stem := strings.ToLower(strings.TrimSuffix(name, path.Ext(name)))
+	if stem == "sample" || stem == "trailer" {
 		return true
 	}
-	if sidecarExts[path.Ext(l)] {
-		return true
+	for _, e := range extraVideoEnds {
+		if strings.HasSuffix(stem, e) {
+			return true
+		}
 	}
-	stem := strings.TrimSuffix(l, path.Ext(l))
-	return importer.IsVideo(path.Ext(l)) && (stem == "sample" || strings.HasSuffix(stem, "-sample") || strings.HasSuffix(stem, ".sample") || strings.HasSuffix(stem, "-trailer"))
+	return false
+}
+
+// movesWithMovie says whether an entry of a movie folder moves with the
+// folder (#1502), the way Radarr moves the whole folder: every file and
+// folder does, except another video (a second movie or version that is
+// not named as an extra), a folder holding one outside the known extras
+// folders, and links (they may point anywhere). dir is the folder's path.
+// It returns the reason when the entry keeps the folder where it is.
+func movesWithMovie(dir string, e os.DirEntry) (bool, string) {
+	n := e.Name()
+	switch {
+	case e.Type()&os.ModeSymlink != 0 || !e.IsDir() && !e.Type().IsRegular():
+		return false, "it also holds " + n + ", a link"
+	case e.IsDir():
+		if extraVideoDirs[strings.ToLower(n)] {
+			return true, ""
+		}
+		if v := firstVideo(filepath.Join(dir, n)); v != "" {
+			return false, "it also holds " + path.Join(n, v) + ", another video"
+		}
+		return true, ""
+	case importer.IsVideo(path.Ext(n)) && !isExtraVideo(n):
+		return false, "it also holds " + n + ", another video"
+	}
+	return true, ""
+}
+
+// firstVideo returns the first video (or link) found under d, relative to
+// it, or "" when there is none. It stops after a few thousand entries and
+// then answers as if one was found, so a huge folder stays put.
+func firstVideo(d string) string {
+	found, seen := "", 0
+	_ = filepath.WalkDir(d, func(p string, e os.DirEntry, err error) error {
+		if seen++; err != nil || seen > 5000 {
+			found = "a folder too large to check"
+			return filepath.SkipAll
+		}
+		if p != d && (e.Type()&os.ModeSymlink != 0 || !e.IsDir() && importer.IsVideo(path.Ext(e.Name()))) {
+			found, _ = filepath.Rel(d, p)
+			found = filepath.ToSlash(found)
+			return filepath.SkipAll
+		}
+		return nil
+	})
+	return found
 }
