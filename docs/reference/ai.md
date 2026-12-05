@@ -65,6 +65,7 @@ It acts as the person who connected it, with their permissions, request limit an
 | `list_albums` | Lists an artist's albums | Music is on |
 | `list_tracks` | Lists an album's tracks | Music is on |
 | `list_episodes` | Lists a show's episodes, of every season or one | TV shows is on |
+| `trailers` | Playable trailer links for movies and shows, by TMDB id (1 to 40 at once). The links expire; ask again for fresh ones | Movies, TV shows or Music is on |
 | `calendar` | What comes out in 1 to 60 days (default 14) | Movies, TV shows or Music is on |
 | `downloads` | What is downloading and how far | Always |
 | `needs_decision` | Movies, episodes and tracks waiting for a person to decide, and why | The person may manage the Library |

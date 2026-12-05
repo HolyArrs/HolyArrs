@@ -34,6 +34,9 @@ type toolSpec struct {
 	schema             map[string]any
 	off                func(h *Handlers, who webserver.Caller) string
 	run                func(h *Handlers, r *http.Request, who webserver.Caller, args map[string]any) (any, error)
+	// keep names answer fields this tool keeps through Tidy (a trailer
+	// link is the answer, not bulk).
+	keep []string
 }
 
 // overLimit is a tool's answer when the key is at its actions an hour.
@@ -100,6 +103,14 @@ func (h *Handlers) tools() []toolSpec {
 		{name: "library_lookup", title: "Look in the Library", about: "Check whether a movie, show or artist is in the Library, by name.",
 			schema: object(map[string]any{"name": strProp("The name to look for."), "kind": map[string]any{"type": "string", "enum": []string{"all", "movie", "show", "music"}}}, "name"),
 			off:    mediaOff, run: toolLibrary},
+		{name: "trailers", title: "Trailers", about: "Playable trailer links for movies and shows, by TMDB id. Links expire; ask again for fresh ones.",
+			schema: object(map[string]any{"titles": map[string]any{
+				"type": "array", "description": "The titles to look up, 1 to 40, answered in this order.", "minItems": 1, "maxItems": 40,
+				"items": object(map[string]any{
+					"kind":    map[string]any{"type": "string", "enum": []string{"movie", "show"}},
+					"tmdb_id": strProp("The TMDB id, like 693134."),
+				}, "kind", "tmdb_id"),
+			}}, "titles"), off: mediaOff, run: toolTrailers, keep: []string{"trailers", "url", "mp4_url", "proxy_url"}},
 		{name: "calendar", title: "Calendar", about: "What comes out in the next days: movies and episodes of shows in the Library.",
 			schema: object(map[string]any{"days": intProp("How many days ahead, 1 to 60 (default 14).")}), off: mediaOff, run: toolCalendar},
 		{name: "downloads", title: "Downloads", about: "What is downloading now and how far along it is. Read only.",
@@ -164,7 +175,7 @@ func (h *Handlers) callTool(r *http.Request, who webserver.Caller, name string, 
 	if t.long {
 		most = listPage
 	}
-	data := tidy(out, 0, most)
+	data := tidyKeep(out, 0, most, keepSet(t.keep), false)
 	m, ok := data.(map[string]any)
 	if !ok {
 		m = map[string]any{"items": data}
@@ -175,6 +186,18 @@ func (h *Handlers) callTool(r *http.Request, who webserver.Caller, name string, 
 func structured(m map[string]any) map[string]any {
 	text, _ := json.Marshal(m)
 	return map[string]any{"content": []any{map[string]any{"type": "text", "text": string(text)}}, "structuredContent": m, "isError": false}
+}
+
+// keepSet is a tool's keep list as a lookup (lowercase key names).
+func keepSet(keep []string) map[string]bool {
+	if len(keep) == 0 {
+		return nil
+	}
+	set := make(map[string]bool, len(keep))
+	for _, k := range keep {
+		set[strings.ToLower(k)] = true
+	}
+	return set
 }
 
 // callPluginTool runs one plugin tool. A tool that may change things (it
@@ -412,6 +435,68 @@ func toolLibrary(h *Handlers, r *http.Request, who webserver.Caller, args map[st
 		kind = "all"
 	}
 	return h.read(r, who, "/api/v1/library/search?q="+url.QueryEscape(clean(n, 200))+"&kind="+url.QueryEscape(kind))
+}
+
+// toolTrailers is playable trailer links for a batch of titles, from what
+// the trailer pass kept. A title without a kept stream is left out of the
+// batch answer (the route noted it for the next pass), so its entry says
+// so instead of starting a lookup.
+func toolTrailers(h *Handlers, r *http.Request, who webserver.Caller, args map[string]any) (any, error) {
+	raw, ok := args["titles"].([]any)
+	if !ok || len(raw) == 0 || len(raw) > 40 {
+		return nil, failure{"send titles as a list of 1 to 40 titles"}
+	}
+	var ids []string
+	seen := map[string]bool{}
+	for _, item := range raw {
+		m, ok := item.(map[string]any)
+		if !ok {
+			return nil, failure{"each title needs a kind and a tmdb_id"}
+		}
+		kind := str(m, "kind")
+		id := str(m, "tmdb_id")
+		if (kind != "movie" && kind != "show") || id == "" || len(id) > 12 || strings.Trim(id, "0123456789") != "" {
+			return nil, failure{"send each title as a kind (movie or show) and a tmdb_id of digits, like 693134"}
+		}
+		k := kind + ":" + id
+		if !seen[k] {
+			seen[k] = true
+			ids = append(ids, k)
+		}
+	}
+	v, err := h.read(r, who, "/api/v1/trailer/batch?ids="+strings.Join(ids, ","))
+	out, ok := v.(map[string]any)
+	if err != nil || !ok {
+		return v, err
+	}
+	streams, _ := out["streams"].(map[string]any)
+	entries := make([]any, 0, len(ids))
+	for _, k := range ids {
+		kind, id, _ := strings.Cut(k, ":")
+		entry := map[string]any{"kind": kind, "tmdb_id": id}
+		if s, ok := streams[k].(map[string]any); ok {
+			entry["found"] = true
+			for _, f := range []string{"type", "url", "mp4_url", "mp4_audio", "width", "height", "audio", "key", "proxy_url", "duration", "peak", "expires_at"} {
+				if s[f] != nil {
+					entry[f] = s[f]
+				}
+			}
+			// The relay address is a path the app cannot reach; give the
+			// full link, at the address the app itself used.
+			if p, _ := s["proxy_url"].(string); p != "" {
+				scheme := "http"
+				if r.TLS != nil || strings.EqualFold(r.Header.Get("X-Forwarded-Proto"), "https") {
+					scheme = "https"
+				}
+				entry["proxy_url"] = scheme + "://" + r.Host + p
+			}
+		} else {
+			entry["found"] = false
+			entry["error"] = "no trailer kept yet; it is noted for the next trailer pass"
+		}
+		entries = append(entries, entry)
+	}
+	return map[string]any{"trailers": entries}, nil
 }
 
 func toolCalendar(h *Handlers, r *http.Request, who webserver.Caller, args map[string]any) (any, error) {
