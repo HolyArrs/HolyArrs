@@ -35,8 +35,8 @@ func TestAutomaticSearchLeavesAnEpisodeALeftoverNames(t *testing.T) {
 	}
 	addLeftover(false)
 
-	held, err := mediafiles.LeftoverEpisodes(ctx, f.s.Read(), f.verID)
-	if err != nil || len(held) != 1 || !held[[2]int{1, 2}] {
+	held, err := leftoverHeld(t, f)
+	if err != nil || len(held) != 1 || !held[f.items["S01E02"]] {
 		t.Fatalf("leftover episodes %v %v", held, err)
 	}
 
@@ -78,7 +78,93 @@ func TestAutomaticSearchLeavesAnEpisodeALeftoverNames(t *testing.T) {
 
 	// Dismissed, the file no longer holds the episode back.
 	exec(t, f.fixture, "UPDATE files SET leftover_dismissed = 1 WHERE version_id = ?", f.verID)
-	if held, _ := mediafiles.LeftoverEpisodes(ctx, f.s.Read(), f.verID); len(held) != 0 {
+	if held, _ := leftoverHeld(t, f); len(held) != 0 {
 		t.Fatalf("a dismissed leftover still holds %v", held)
+	}
+}
+
+func leftoverHeld(t *testing.T, f showFix) (map[int64]bool, error) {
+	t.Helper()
+	ctx := context.Background()
+	var ti mediafiles.Title
+	if err := database.Get(ctx, f.s.Read(), "titles", f.titleID, &ti); err != nil {
+		t.Fatal(err)
+	}
+	its, err := mediafiles.EpisodesOfTitle(ctx, f.s.Read(), f.titleID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	refs := make([]mediafiles.EpisodeRef, len(its))
+	for i, it := range its {
+		refs[i] = mediafiles.RefOf(it)
+	}
+	return mediafiles.LeftoverEpisodes(ctx, f.s.Read(), f.verID, *ti.EpisodeOrder, func() ([]mediafiles.EpisodeRef, error) { return refs, nil })
+}
+
+func addLeftoverFile(t *testing.T, f showFix, release string) {
+	t.Helper()
+	reason := "name_disagrees"
+	err := f.s.Write(context.Background(), func(tx *sql.Tx) error {
+		_, err := database.Insert(tx, "files", &mediafiles.File{SlotIDs: []int64{}, VersionID: f.verID, RelativePath: "Copper Valley/" + release + ".mkv",
+			Size: 1 << 30, AddedAt: time.Now().UTC(), Languages: []string{}, MediaInfo: map[string]any{}, ReleaseName: &release, Origin: "found",
+			PlacedBy: "none", Role: "main", State: "present", LeftoverReason: &reason}, domain.System)
+		return err
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+}
+
+// A leftover is read the way import and adoption read names: in the show's
+// chosen episode order, by running number, by air day; a name that only
+// guesses or names a whole season holds nothing.
+func TestLeftoverHoldReadsNamesLikeImport(t *testing.T) {
+	cases := []struct {
+		name, file string
+		setup      func(t *testing.T, f showFix)
+		want       []string
+	}{
+		{"chosen order: the file's S01E03 is stored S01E02", "Copper Valley - S01E03 - Nom 1080p", func(t *testing.T, f showFix) {
+			exec(t, f.fixture, `UPDATE items SET numbers = json_set(numbers, '$.alt_season', 1, '$.alt_episode', 3) WHERE id = ?`, f.items["S01E02"])
+			exec(t, f.fixture, `UPDATE items SET numbers = json_set(numbers, '$.alt_season', 1, '$.alt_episode', 2) WHERE id = ?`, f.items["S01E03"])
+		}, []string{"S01E02"}},
+		{"running number in absolute order", "[Group] Copper Valley - 05 [1080p]", func(t *testing.T, f showFix) {
+			exec(t, f.fixture, `UPDATE titles SET episode_order = 'absolute' WHERE id = ?`, f.titleID)
+			exec(t, f.fixture, `UPDATE items SET numbers = json_set(numbers, '$.absolute', 5) WHERE id = ?`, f.items["S02E01"])
+		}, []string{"S02E01"}},
+		{"air day", "", nil, []string{"S01E01"}},
+		{"double episode", "Copper Valley S01E02E03 1080p", nil, []string{"S01E02", "S01E03"}},
+		{"whole season name holds nothing", "Copper Valley S01 1080p WEB", nil, nil},
+		{"no numbers holds nothing", "Copper Valley behind the scenes", nil, nil},
+		{"an episode the show lacks holds nothing", "Copper Valley S09E01 1080p", nil, nil},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			f := seedShow(t, "http://127.0.0.1:1/api", nil)
+			if tc.setup != nil {
+				tc.setup(t, f)
+			}
+			file := tc.file
+			if file == "" {
+				var day string
+				if err := f.s.Read().QueryRow("SELECT air_day FROM items WHERE id = ?", f.items["S01E01"]).Scan(&day); err != nil {
+					t.Fatal(err)
+				}
+				file = "Copper Valley " + day + " 1080p"
+			}
+			addLeftoverFile(t, f, file)
+			held, err := leftoverHeld(t, f)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if len(held) != len(tc.want) {
+				t.Fatalf("held %v, want %v", held, tc.want)
+			}
+			for _, w := range tc.want {
+				if !held[f.items[w]] {
+					t.Fatalf("held %v, want %v", held, tc.want)
+				}
+			}
+		})
 	}
 }
