@@ -167,6 +167,11 @@ func TestExploreGenreAllOnePartOff(t *testing.T) {
 	if g := pg["genre"].(map[string]any); g["name"] != "Sci-Fi & Fantasy" || g["kind"] != "show" {
 		t.Fatalf("movies off: genre %v", g)
 	}
+	pg = getJSON(t, srv.URL+"/api/v1/explore/genre?type=all&genre=10752", 200)
+	if g := pg["genre"].(map[string]any); g["name"] != "War & Politics" || g["kind"] != "show" {
+		t.Fatalf("movies off, war: genre %v", g)
+	}
+	getJSON(t, srv.URL+"/api/v1/explore/genre?type=all&genre=53", 400)
 	a.disc.PartOn = func(p parts.Part) bool { return p != parts.Movies && p != parts.Shows }
 	getJSON(t, srv.URL+"/api/v1/explore/genre?type=all&genre=28", 404)
 	a.disc.PartOn = func(p parts.Part) bool { return p != parts.Shows }
