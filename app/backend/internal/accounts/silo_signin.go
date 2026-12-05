@@ -106,6 +106,9 @@ func (a *Auth) setupSiloSignIn(w http.ResponseWriter, r *http.Request, addr, nam
 	case code == http.StatusNotFound || code == http.StatusMethodNotAllowed || code == http.StatusForbidden || code/100 == 3:
 		fail(w, http.StatusBadGateway, notServer)
 		return serverUser{}, false
+	case code/100 == 4 && !a.siloAt(ctx, addr, refusal):
+		fail(w, http.StatusBadGateway, notServer)
+		return serverUser{}, false
 	case code/100 == 4:
 		log.Printf("auth: failed %s first-run sign-in from %s", ProviderSilo, r.RemoteAddr)
 		fail(w, http.StatusUnauthorized, "wrong name or password")
@@ -144,4 +147,18 @@ func (a *Auth) makeSiloSetupKey(ctx context.Context, addr string, bearer map[str
 		return
 	}
 	a.holdSetupKey(ProviderSilo, addr, made.Key)
+}
+
+// siloAt says the address is a Silo: its refusal is Silo's own, or its
+// public info says so. Another app's 401 on the wrong port is not read as
+// a wrong password.
+func (a *Auth) siloAt(ctx context.Context, addr string, refusal []byte) bool {
+	if _, _, ok := siloProblem(refusal); ok {
+		return true
+	}
+	var si struct {
+		APIMajor int `json:"api_major"`
+	}
+	code, err := a.call(ctx, a.tester, http.MethodGet, addr+"/api/v2/system/info", nil, nil, &si)
+	return err == nil && code/100 == 2 && si.APIMajor == 2
 }

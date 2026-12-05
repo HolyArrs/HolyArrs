@@ -148,6 +148,9 @@ func TestSetupLinkSilo(t *testing.T) {
 			_, _ = w.Write([]byte(`{"access_token":"jwt-u","user":{"id":"2","username":"Kid","role":"user"}}`))
 		}
 	})
+	m.HandleFunc("GET /api/v2/system/info", func(w http.ResponseWriter, r *http.Request) {
+		_, _ = w.Write([]byte(`{"server_version":"test","api_major":2}`))
+	})
 	m.HandleFunc("POST /api/v2/api-keys", func(w http.ResponseWriter, r *http.Request) {
 		var b struct {
 			Label  string   `json:"label"`
@@ -197,5 +200,21 @@ func TestSetupLinkSilo(t *testing.T) {
 	}
 	if logouts.Load() != 2 {
 		t.Fatalf("Silo sessions ended: %d", logouts.Load())
+	}
+}
+
+// Another app on the address (here one that answers 401 to everything) is
+// named as not Silo, not as a wrong password.
+func TestSetupLinkSiloOtherApp(t *testing.T) {
+	other := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(401)
+	}))
+	t.Cleanup(other.Close)
+	f := gated(t, Options{})
+	own := ownerOf(t, f)
+	b, _ := json.Marshal(map[string]string{"url": other.URL, "name": "boss", "password": "right"})
+	resp, out := own.do(t, f, "POST", "/api/v1/auth/setup/link/silo", string(b))
+	if resp.StatusCode != http.StatusBadGateway || !strings.Contains(out, "did not answer like Silo") {
+		t.Fatalf("other app: %d %s", resp.StatusCode, out)
 	}
 }
