@@ -20330,7 +20330,6 @@
         "x-holyarrs-scope": "write"
       }
     },
-
     "/api/v1/library/stats/watched": {
       "get": {
         "description": "Watched movies, shows and episodes per account on each Plex, Jellyfin or Emby server, from the last watch history read. An account linked to a person here carries that person; any other is shown by its media-server name with linked false. Empty while watch history is off.",
