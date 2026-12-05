@@ -1,7 +1,7 @@
 export interface MediaServerView {
 	id: number;
 	name: string;
-	kind: 'plex' | 'jellyfin' | 'emby' | 'subsonic' | 'kodi';
+	kind: 'plex' | 'jellyfin' | 'emby' | 'subsonic' | 'kodi' | 'silo';
 	url: string;
 	token: string;
 	// Sign-in name of a Subsonic-style music server or Kodi; only sent, never shown.
