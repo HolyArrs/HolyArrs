@@ -32,7 +32,7 @@ export interface CardLink {
 
 // Internal links keep today's rules: one leading slash, no scheme, no host, no climbing.
 // External links: the server already checked the host against the websites the owner approved
-// for the plugin; this is defense in depth, so it checks the shape only — a plain http(s)
+// for the plugin; this is defense in depth, so it checks the shape only: a plain http(s)
 // address with no username or password.
 export function cardLink(link: string | undefined): CardLink | undefined {
 	if (!link) return undefined;

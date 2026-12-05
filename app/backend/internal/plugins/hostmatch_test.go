@@ -153,7 +153,7 @@ func TestOwnerContainerNameDial(t *testing.T) {
 
 // TestLinkHostOK: a widget row may link to a manifest host on 80 or 443 (or
 // with no port), and to an owner host on the port the owner wrote, or with
-// no port when they wrote none — the proxy's own rules.
+// no port when they wrote none: the proxy's own rules.
 func TestLinkHostOK(t *testing.T) {
 	manifest := []string{"*.media.example.com", "api.example.org"}
 	owner := []string{"fs.home.arpa:8191", "nas.lan"}
