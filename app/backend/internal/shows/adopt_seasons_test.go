@@ -66,6 +66,12 @@ func TestAdoptShowWithASeasonChoice(t *testing.T) {
 			if want := map[bool]int{true: held, false: 0}[tc.have]; heldKept != want {
 				t.Fatalf("%d of %d aired episodes with a file kept up to date, want %d", heldKept, held, want)
 			}
+			// Their seasons are kept up to date too, or nothing would search them.
+			var seasonsOff int
+			if err := s.Read().QueryRow(`SELECT count(DISTINCT p.id) FROM parts p JOIN items i ON i.part_id = p.id JOIN slots sl ON sl.item_id = i.id
+				WHERE p.title_id = ? AND p.keep_up_to_date = 0 AND i.keep_up_to_date = 1 AND sl.file_id IS NOT NULL`, id).Scan(&seasonsOff); err != nil || seasonsOff != 0 {
+				t.Fatalf("%d seasons off that hold kept episodes with files (%v)", seasonsOff, err)
+			}
 			// The adopted episodes keep their files either way.
 			if eps := episodes(t, s, id); eps["S01E01"].SlotID == 0 || eps["S01E01"].State == "wanted" {
 				t.Fatalf("S01E01 %+v", eps["S01E01"])

@@ -656,7 +656,7 @@
 			{/if}
 			<div class="row end">
 				{#if kind === 'show' && !lookOnly}
-					<Field id="import-seasons" label={t('requests.addShow.seasons')} hint={importSeasons.find(([v]) => v === seasonsAll)?.[2]}>
+					<Field id="import-seasons" style="flex: 1 1 100%" label={t('requests.addShow.seasons')} hint={importSeasons.find(([v]) => v === seasonsAll)?.[2]}>
 						<select id="import-seasons" class="input" bind:value={seasonsAll} disabled={adopting} aria-describedby="import-seasons-hint" data-testid="import-seasons">
 							{#each importSeasons as [v, l] (v)}<option value={v}>{l}</option>{/each}
 						</select>
