@@ -115,6 +115,7 @@
 	"plugins.tabInstalled": "インストール済み",
 	"plugins.noneInTab": "このグループにはまだプラグインがありません。",
 	"plugins.openDetails": "{name}を開く",
+	"plugins.openPage": "開く",
 	"plugins.by": "作成者",
 	"plugins.secAbout": "概要",
 	"plugins.secDetails": "詳細",

@@ -115,6 +115,7 @@
 	"plugins.tabInstalled": "Įdiegti",
 	"plugins.noneInTab": "Šioje grupėje dar nėra papildinių.",
 	"plugins.openDetails": "Atidaryti {name}",
+	"plugins.openPage": "Atidaryti",
 	"plugins.by": "Autorius",
 	"plugins.secAbout": "Apie",
 	"plugins.secDetails": "Išsamiau",

@@ -31,7 +31,6 @@
 	import { installPersonPrefetch, installHeroAhead, checkHero, installScrollBar, showBar, arrived, leaving } from '#lib/discover/index.ts';
 	import { forgetMusicPrefetch, installMusicPrefetch, prefetchMusicOnScreen, installArtistVideoPrefetch } from '#lib/music/index.ts';
 	import { installHeroPrefetch } from '#lib/metadata/index.ts';
-	import { sidebarPluginPages, type SidebarPluginPage } from '#lib/ui/plugin-cards.ts';
 	import { idlePages, installRowAhead } from '#lib/core/smart-preload.ts';
 	import { preloadHero } from '#lib/core/tmdb-image.ts';
 	import { minimalLook } from '#lib/core/look.svelte.ts';
@@ -106,15 +105,6 @@
 			.filter(([, part]) => partsNow.answer?.parts.find((p) => p.part === part)?.on !== false)
 			.map(([k]) => k)
 	);
-	// Pages running plugins add, listed under Plugins for the owner (the only one who may open them).
-	let pluginPages = $state<SidebarPluginPage[]>([]);
-	$effect(() => {
-		if (session.s.role !== 'owner') {
-			pluginPages = [];
-			return;
-		}
-		void sidebarPluginPages().then((p) => (pluginPages = p));
-	});
 	const sections = $derived(
 		buildNav({
 			allowed: (n) => allowed(n),
@@ -125,8 +115,7 @@
 			active: activeDownloads,
 			unread: inbox.unread,
 			kid: session.kid,
-			settingsAttention,
-			pluginPages
+			settingsAttention
 		})
 	);
 	const allItems = $derived(sections.flatMap((s) => s.items));

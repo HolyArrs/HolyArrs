@@ -115,6 +115,7 @@
 	"plugins.tabInstalled": "Instalētie",
 	"plugins.noneInTab": "Šajā grupā vēl nav spraudņu.",
 	"plugins.openDetails": "Atvērt {name}",
+	"plugins.openPage": "Atvērt",
 	"plugins.by": "Autors",
 	"plugins.secAbout": "Par",
 	"plugins.secDetails": "Sīkāk",

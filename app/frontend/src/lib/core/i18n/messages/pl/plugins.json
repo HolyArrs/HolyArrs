@@ -115,6 +115,7 @@
 	"plugins.tabInstalled": "Zainstalowane",
 	"plugins.noneInTab": "W tej grupie nie ma jeszcze wtyczek.",
 	"plugins.openDetails": "Otwórz {name}",
+	"plugins.openPage": "Otwórz",
 	"plugins.by": "Autor",
 	"plugins.secAbout": "Opis",
 	"plugins.secDetails": "Szczegóły",

@@ -115,6 +115,7 @@
 	"plugins.tabInstalled": "Yüklü",
 	"plugins.noneInTab": "Bu grupta henüz eklenti yok.",
 	"plugins.openDetails": "{name} aç",
+	"plugins.openPage": "Aç",
 	"plugins.by": "Geliştiren",
 	"plugins.secAbout": "Hakkında",
 	"plugins.secDetails": "Ayrıntılar",

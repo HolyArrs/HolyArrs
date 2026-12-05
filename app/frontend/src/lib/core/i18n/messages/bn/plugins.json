@@ -115,6 +115,7 @@
 	"plugins.tabInstalled": "ইনস্টল করা",
 	"plugins.noneInTab": "এই গ্রুপে এখনো কোনো প্লাগইন নেই।",
 	"plugins.openDetails": "{name} খুলুন",
+	"plugins.openPage": "খুলুন",
 	"plugins.by": "নির্মাতা",
 	"plugins.secAbout": "পরিচিতি",
 	"plugins.secDetails": "বিস্তারিত",

@@ -115,6 +115,7 @@
 	"plugins.tabInstalled": "Naka-install",
 	"plugins.noneInTab": "Wala pang plugin sa grupong ito.",
 	"plugins.openDetails": "Buksan ang {name}",
+	"plugins.openPage": "Buksan",
 	"plugins.by": "Gawa ni",
 	"plugins.secAbout": "Tungkol dito",
 	"plugins.secDetails": "Mga detalye",

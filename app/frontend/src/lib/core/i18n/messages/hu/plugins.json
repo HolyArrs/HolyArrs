@@ -115,6 +115,7 @@
 	"plugins.tabInstalled": "Telepítve",
 	"plugins.noneInTab": "Ebben a csoportban még nincs bővítmény.",
 	"plugins.openDetails": "{name} megnyitása",
+	"plugins.openPage": "Megnyitás",
 	"plugins.by": "Készítette",
 	"plugins.secAbout": "Leírás",
 	"plugins.secDetails": "Részletek",
