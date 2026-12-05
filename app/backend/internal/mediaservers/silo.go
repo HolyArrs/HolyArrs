@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"net/http"
+	"net/url"
 	"path"
 	"strings"
 
@@ -133,4 +134,54 @@ func (l *Linker) siloScan(ctx context.Context, m domain.MediaServer, keys []stri
 		}
 	}
 	return nil
+}
+
+// siloAccount is one Silo account, as its admin list gives it.
+type siloAccount struct {
+	ID       string `json:"id"`
+	Username string `json:"username"`
+	Enabled  bool   `json:"enabled"`
+}
+
+// siloAccounts reads every account on Silo, a page of 200 at a time. An
+// empty list is an error: Silo always has at least its admin.
+func (l *Linker) siloAccounts(ctx context.Context, m domain.MediaServer) ([]siloAccount, error) {
+	var out []siloAccount
+	cursor := ""
+	for {
+		q := url.Values{"limit": {"200"}}
+		if cursor != "" {
+			q.Set("cursor", cursor)
+		}
+		b, err := l.do(ctx, m, http.MethodGet, "/api/v2/admin/users?"+q.Encode(), nil)
+		if err != nil {
+			return nil, err
+		}
+		var page struct {
+			Items []siloAccount `json:"items"`
+			Page  *struct {
+				NextCursor string `json:"next_cursor"`
+				HasMore    bool   `json:"has_more"`
+			} `json:"page"`
+		}
+		if json.Unmarshal(b, &page) != nil || page.Items == nil {
+			return nil, errors.New("the server's answer was not a user list")
+		}
+		for _, a := range page.Items {
+			if a.ID != "" {
+				out = append(out, a)
+			}
+		}
+		if len(out) > maxUsers {
+			return nil, errors.New("the server listed too many people to check")
+		}
+		if page.Page == nil || !page.Page.HasMore || page.Page.NextCursor == "" || page.Page.NextCursor == cursor {
+			break
+		}
+		cursor = page.Page.NextCursor
+	}
+	if len(out) == 0 {
+		return nil, errors.New("the server listed nobody")
+	}
+	return out, nil
 }

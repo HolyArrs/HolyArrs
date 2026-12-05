@@ -33,12 +33,12 @@ If the server sees your files under another path, for example in another contain
 Silo is still before its first stable release, so its API may change. HolyArrs marks it as a preview: a Silo update can stop updates from working until HolyArrs catches up.
 
 - **Address**: the one you open Silo's web app at (port `8090` in Silo's Docker file). Not its Jellyfin-compatible port (`8096`): that port is optional, and HolyArrs does not use it.
-- **API key**: make a key in Silo with full access, with no scopes. HolyArrs starts scans, and Silo has no scope for that yet, so a scoped key is turned down.
+- **API key**: make a key in Silo with full access, with no scopes. HolyArrs starts scans, and Silo has no scope for that yet, so a scoped key is turned down. In the first-run wizard you can sign in with a Silo admin account instead: HolyArrs then makes a key named HolyArrs on Silo. A Silo profile with a PIN stops that; paste a key then.
 - **Movies and shows only**: Silo has no music, so music folders are never sent.
 - **Libraries**: movie and TV libraries can be picked and scanned. Mixed libraries are not listed, but their folders still get updates.
 - **Docker and Unraid**: Silo's Unraid template mounts your media under its own path. Set the [path pair](#paths) to match.
 
-Silo does not have an **Open in** button, owned libraries, watch state or sign-in in HolyArrs yet.
+People can [sign in with Silo](../users/sign-in.md#sign-in-with-silo-preview), and be linked to their Silo account. Silo does not have an **Open in** button, owned libraries or watch state in HolyArrs yet.
 
 ## Choices
 

@@ -252,7 +252,7 @@ func RemoveKind(ctx context.Context, s *database.Store, v *secrets.Vault, kind s
 // again for a Jellyfin or Emby server that went or moved. The change itself
 // already went through, so a failure here is only logged.
 func forgetPeopleCheck(ctx context.Context, s *database.Store, kind string) {
-	if kind != "jellyfin" && kind != "emby" {
+	if kind != "jellyfin" && kind != "emby" && kind != "silo" {
 		return
 	}
 	if err := accounts.ForgetUserListRead(ctx, s, kind); err != nil {
