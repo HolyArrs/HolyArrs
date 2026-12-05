@@ -9,11 +9,11 @@ import (
 
 type fakeFinder struct{ ids map[string]string }
 
-func (f fakeFinder) ShowTMDBID(_ context.Context, id string) (string, error) {
+func (f fakeFinder) ShowTMDBMatch(_ context.Context, id string) (string, string, error) {
 	if v, ok := f.ids[id]; ok {
-		return v, nil
+		return v, "https://img/w1280/" + v + ".jpg", nil
 	}
-	return "", metadata.ErrShowNotFound
+	return "", "", metadata.ErrShowNotFound
 }
 
 // TVMaze results get their tmdb id so search can offer Add and details.
@@ -30,6 +30,32 @@ func TestFillTMDBIDs(t *testing.T) {
 		if got := list[i].IDs["tmdb"]; got != w {
 			t.Errorf("%s: tmdb %q, want %q", list[i].Name, got, w)
 		}
+	}
+	// The found show's wide picture comes along, so its search card is not a cut poster (#1174).
+	wantBack := []string{"https://img/w1280/100.jpg", "https://img/w1280/101.jpg", "", ""}
+	for i, w := range wantBack {
+		if got := list[i].Backdrop; got != w {
+			t.Errorf("%s: backdrop %q, want %q", list[i].Name, got, w)
+		}
+	}
+}
+
+// A wide picture the show already has is kept.
+func TestFillTMDBIDsKeepsBackdrop(t *testing.T) {
+	list := []metadata.Show{{IDs: map[string]string{"tvdb": "200"}, Backdrop: "own"}}
+	fillTMDBIDs(context.Background(), fakeFinder{ids: map[string]string{"tvdb:200": "100"}}, list)
+	if list[0].IDs["tmdb"] != "100" || list[0].Backdrop != "own" {
+		t.Fatalf("got %v %q", list[0].IDs, list[0].Backdrop)
+	}
+}
+
+// The TMDB show source the app wires (wrapped for anime numbers) still
+// finds TMDB ids, or TVmaze and TVDB results lose their TMDB id and
+// card art (#1174).
+func TestWiredTMDBSourceFinds(t *testing.T) {
+	src := (&metadata.Service{}).AnimeShows(&metadata.TMDB{})
+	if _, ok := src.(tmdbFinder); !ok {
+		t.Fatal("the wired TMDB show source does not find TMDB ids")
 	}
 }
 

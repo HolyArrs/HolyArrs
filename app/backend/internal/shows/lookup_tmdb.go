@@ -10,14 +10,16 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 )
 
-// tmdbFinder finds a show's tmdb id from its tvdb or imdb id.
+// tmdbFinder finds a show's tmdb id and wide picture from its tvdb or
+// imdb id.
 type tmdbFinder interface {
-	ShowTMDBID(ctx context.Context, id string) (string, error)
+	ShowTMDBMatch(ctx context.Context, id string) (tmdbID, backdrop string, err error)
 }
 
 // fillTMDBIDs gives results from another details source (TVMaze) their
 // tmdb id when TMDB knows the show, so search can offer Add and the
-// details page. Misses are left as they are.
+// details page, and TMDB's wide picture when they have none, so the card
+// is not a cut poster. Misses are left as they are.
 func fillTMDBIDs(ctx context.Context, f tmdbFinder, list []metadata.Show) {
 	if f == nil {
 		return
@@ -48,9 +50,12 @@ func fillTMDBIDs(ctx context.Context, f tmdbFinder, list []metadata.Show) {
 			sem <- struct{}{}
 			defer func() { <-sem }()
 			for _, id := range try {
-				if v, err := f.ShowTMDBID(ctx, id); err == nil && v != "" {
+				if v, back, err := f.ShowTMDBMatch(ctx, id); err == nil && v != "" {
 					mu.Lock()
 					list[i].IDs["tmdb"] = v
+					if list[i].Backdrop == "" {
+						list[i].Backdrop = back
+					}
 					mu.Unlock()
 					return
 				}
