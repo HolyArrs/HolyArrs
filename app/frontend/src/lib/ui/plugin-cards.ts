@@ -72,6 +72,16 @@ export interface SidebarPluginPage {
 	title: string;
 }
 
+// The sidebar listens here: the Plugins page calls pluginPagesChanged after an install, start, stop or removal (#1453).
+const pageListeners = new Set<() => void>();
+export function onPluginPagesChanged(fn: () => void): () => void {
+	pageListeners.add(fn);
+	return () => pageListeners.delete(fn);
+}
+export function pluginPagesChanged(): void {
+	for (const fn of pageListeners) fn();
+}
+
 /** The plugin pages for the sidebar, each with its plugin's shown name (owner only). */
 export async function sidebarPluginPages(): Promise<SidebarPluginPage[]> {
 	const [pages, ov] = await Promise.all([pluginPages(), api.get<{ plugins?: { id: string; name?: string }[] }>('/plugins').catch(() => null)]);

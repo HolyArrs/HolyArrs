@@ -1229,3 +1229,35 @@ for (const [width, height] of [[1280, 800], [390, 844]]) {
 		await page.context().close();
 	});
 }
+
+// #1453: a plugin's page shows in the sidebar as soon as the plugin runs, and goes when it stops, without a reload.
+for (const [width, height] of [[1280, 800], [390, 844]]) {
+	test(`plugins: sidebar pages follow install, stop and start at ${width}`, async ({ browser }) => {
+		test.setTimeout(120_000);
+		const page = await (await browser.newContext({ viewport: { width, height } })).newPage();
+		await signIn(page, owner());
+		const calls: string[] = [];
+		await withFake(page, calls);
+		let running = false;
+		page.on('request', (r) => {
+			const u = new URL(r.url()).pathname;
+			if (r.method() === 'POST' && u.endsWith('/tailscale/install')) running = true;
+			if (r.method() === 'POST' && u.endsWith('/tailscale/stop')) running = false;
+			if (r.method() === 'POST' && u.endsWith('/tailscale/start')) running = true;
+		});
+		await page.route('**/api/v1/plugin-pages', (route) => route.fulfill({ json: { pages: running ? [{ plugin: 'tailscale', id: 'status', title: 'Status' }] : [] } }));
+		await page.goto('/plugins');
+		const link = page.locator('[aria-label="Sidebar"] a[href$="/plugins/tailscale/status"]');
+		await expect(link).toHaveCount(0);
+		const row = page.locator('[data-testid="plugin-row"][data-id="tailscale"]');
+		await row.getByTestId('plugin-card-install').click();
+		await page.getByTestId('plugin-detail').getByTestId('plugin-main-install').click();
+		await expect(link).toHaveCount(1);
+		await page.keyboard.press('Escape');
+		await row.getByTestId('plugin-card-stop').click();
+		await expect(link).toHaveCount(0);
+		await row.getByTestId('plugin-card-start').click();
+		await expect(link).toHaveCount(1);
+		await page.context().close();
+	});
+}

@@ -31,7 +31,7 @@
 	import { installPersonPrefetch, installHeroAhead, checkHero, installScrollBar, showBar, arrived, leaving } from '#lib/discover/index.ts';
 	import { forgetMusicPrefetch, installMusicPrefetch, prefetchMusicOnScreen, installArtistVideoPrefetch } from '#lib/music/index.ts';
 	import { installHeroPrefetch } from '#lib/metadata/index.ts';
-	import { sidebarPluginPages, type SidebarPluginPage } from '#lib/ui/plugin-cards.ts';
+	import { sidebarPluginPages, onPluginPagesChanged, type SidebarPluginPage } from '#lib/ui/plugin-cards.ts';
 	import { idlePages, installRowAhead } from '#lib/core/smart-preload.ts';
 	import { preloadHero } from '#lib/core/tmdb-image.ts';
 	import { minimalLook } from '#lib/core/look.svelte.ts';
@@ -113,7 +113,9 @@
 			pluginPages = [];
 			return;
 		}
-		void sidebarPluginPages().then((p) => (pluginPages = p));
+		const read = () => void sidebarPluginPages().then((p) => (pluginPages = p));
+		read();
+		return onPluginPagesChanged(read);
 	});
 	const sections = $derived(
 		buildNav({

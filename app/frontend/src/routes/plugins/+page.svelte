@@ -4,6 +4,7 @@
 	import { t, appLocale } from '#lib/core/i18n/i18n.svelte.ts';
 	import { SkSettings } from '#lib/ui/sk/index.ts';
 	import Button from '#lib/ui/Button.svelte';
+	import { pluginPagesChanged } from '#lib/ui/plugin-cards.ts';
 	import IconButton from '#lib/ui/IconButton.svelte';
 	import Chip from '#lib/ui/Chip.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
@@ -219,6 +220,7 @@
 			toasts.push(t(fail, { name }), 'fail', { body: message(e) });
 		} finally {
 			await load();
+			pluginPagesChanged();
 			busy = '';
 			removing = null;
 		}
@@ -254,6 +256,7 @@
 		} finally {
 			clearInterval(poll);
 			await load();
+			pluginPagesChanged();
 			busy = installing = '';
 		}
 		if (ok) {
