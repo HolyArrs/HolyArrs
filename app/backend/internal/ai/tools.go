@@ -30,6 +30,7 @@ import (
 type toolSpec struct {
 	name, title, about string
 	action             bool
+	long               bool // a list tool: its answer may hold listPage items
 	schema             map[string]any
 	off                func(h *Handlers, who webserver.Caller) string
 	run                func(h *Handlers, r *http.Request, who webserver.Caller, args map[string]any) (any, error)
@@ -88,7 +89,7 @@ func always(*Handlers, webserver.Caller) string { return "" }
 
 // tools lists the tools in a fixed order.
 func (h *Handlers) tools() []toolSpec {
-	return []toolSpec{
+	return append([]toolSpec{
 		{name: "search_titles", title: "Search titles", about: "Find movies and shows in plain words, like \"funny 90s movies\" or \"space movie from 2014\". Returns Library titles and titles that could be asked for.",
 			schema: object(map[string]any{"query": strProp("What to look for, in plain words.")}, "query"), off: mediaOff, run: toolSearch},
 		{name: "library_lookup", title: "Look in the Library", about: "Check whether a movie, show or artist is in the Library, by name.",
@@ -106,7 +107,7 @@ func (h *Handlers) tools() []toolSpec {
 			about:  "Ask for a movie or show by its TMDB id. The first call returns a summary and a confirm_token; call again with the token after the person approves it at the approve_at link.",
 			schema: object(map[string]any{"tmdb_id": strProp("The TMDB id, like 693134."), "kind": map[string]any{"type": "string", "enum": []string{"movie", "show"}}, "confirm_token": tokProp}, "tmdb_id"),
 			off:    needPerm(webserver.PermAsk, asksOff), run: toolAsk},
-	}
+	}, listTools()...)
 }
 
 // callTool runs one tool; wait is set when the key is over its action limit.
@@ -141,7 +142,11 @@ func (h *Handlers) callTool(r *http.Request, who webserver.Caller, name string, 
 		}
 		return toolError("something went wrong; see the HolyArrs log"), 0
 	}
-	data := Tidy(out, 0)
+	most := listMax
+	if t.long {
+		most = listPage
+	}
+	data := tidy(out, 0, most)
 	m, ok := data.(map[string]any)
 	if !ok {
 		m = map[string]any{"items": data}
