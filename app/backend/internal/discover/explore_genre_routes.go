@@ -144,11 +144,21 @@ func (h *Handlers) exploreGenre(w http.ResponseWriter, r *http.Request) {
 		webserver.Fail(w, http.StatusBadRequest, "genre must be a TMDB genre id of that type")
 		return
 	}
+	// Under All with one part off, the page holds the kind that is on
+	// (#713: Shows off made Action, Adventure, Fantasy and Sci-Fi fail).
+	var kinds []string
 	for _, k := range engine.Kinds(sw) {
-		if len(h.KindsOn(k)) == 0 {
-			webserver.Fail(w, http.StatusNotFound, "that part is off")
-			return
+		if len(h.KindsOn(k)) > 0 {
+			kinds = append(kinds, k)
 		}
+	}
+	if len(kinds) == 0 || (sw != "all" && len(kinds) < len(engine.Kinds(sw))) {
+		webserver.Fail(w, http.StatusNotFound, "that part is off")
+		return
+	}
+	both := sw == "all" && len(kinds) == 2
+	if sw == "all" && kinds[0] == "show" {
+		kind, genre = "show", engine.ShowGenreFor(genre)
 	}
 	if !h.Cache.Allow(h.UserID(r), time.Now()) {
 		w.Header().Set("Retry-After", "60")
@@ -158,7 +168,7 @@ func (h *Handlers) exploreGenre(w http.ResponseWriter, r *http.Request) {
 	st := webserver.NewServerTiming()
 	ctx := r.Context()
 	rows, partial := h.genreBuild(ctx, r, kind, genre)
-	if sw == "all" {
+	if both {
 		more, p2 := h.genreBuild(ctx, r, "show", engine.ShowGenreFor(genre))
 		rows, partial = MergeGenreRows(rows, more), partial || p2
 	}

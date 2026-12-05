@@ -8,6 +8,8 @@ import (
 	"net/http/httptest"
 	"strings"
 	"testing"
+
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/parts"
 )
 
 func getJSON(t *testing.T, url string, want int) map[string]any {
@@ -142,4 +144,31 @@ func TestExploreGenrePage(t *testing.T) {
 	for _, bad := range []string{"?type=all&genre=18", "?type=movies", "?type=movies&genre=10759", "?type=shows&genre=x"} {
 		getJSON(t, srv.URL+"/api/v1/explore/genre"+bad, 400)
 	}
+}
+
+// #713: under All, Action, Adventure, Fantasy and Sci-Fi open a page of
+// movies and shows. With one part off it holds the kind that is on
+// instead of failing.
+func TestExploreGenreAllOnePartOff(t *testing.T) {
+	t.Parallel()
+	a, _, f := exploreRig(t)
+	srv := httptest.NewServer(a.Handler())
+	defer srv.Close()
+	a.disc.PartOn = func(p parts.Part) bool { return p != parts.Shows }
+	pg := getJSON(t, srv.URL+"/api/v1/explore/genre?type=all&genre=28", 200)
+	if g := pg["genre"].(map[string]any); g["name"] != "Action" || g["kind"] != "movie" {
+		t.Fatalf("shows off: genre %v", g)
+	}
+	if f.asked("/discover/tv") != 0 {
+		t.Fatalf("shows off asked TV lists: %v", f.urls)
+	}
+	a.disc.PartOn = func(p parts.Part) bool { return p != parts.Movies }
+	pg = getJSON(t, srv.URL+"/api/v1/explore/genre?type=all&genre=878", 200)
+	if g := pg["genre"].(map[string]any); g["name"] != "Sci-Fi & Fantasy" || g["kind"] != "show" {
+		t.Fatalf("movies off: genre %v", g)
+	}
+	a.disc.PartOn = func(p parts.Part) bool { return p != parts.Movies && p != parts.Shows }
+	getJSON(t, srv.URL+"/api/v1/explore/genre?type=all&genre=28", 404)
+	a.disc.PartOn = func(p parts.Part) bool { return p != parts.Shows }
+	getJSON(t, srv.URL+"/api/v1/explore/genre?type=shows&genre=10759", 404)
 }
