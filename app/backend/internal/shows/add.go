@@ -213,7 +213,9 @@ func (s *Service) AddShow(ctx context.Context, id string, opt ShowAddOptions, by
 		opt.Source = sh.Source
 	}
 	s.addAirTimes(ctx, &sh)
+	refused := copiedTMDB(sh.IDs)
 	s.fixCopiedTMDB(ctx, &sh)
+	s.fillFromTMDB(ctx, &sh, refused)
 	aliases := s.AnimeAliases(ctx, "show", sh.IDs["tmdb"], sh.Name)
 	ns, err := mediafiles.ReadNaming(ctx, db)
 	if err != nil {

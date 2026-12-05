@@ -66,3 +66,19 @@ func TestFillTMDBIDsNoFinder(t *testing.T) {
 		t.Fatal("no finder, no change")
 	}
 }
+
+// A result that already has a TMDB id but no wide picture gets the picture
+// only when the find names that same show; its own id is never replaced.
+func TestFillTMDBIDsPictureOnlyForSameShow(t *testing.T) {
+	list := []metadata.Show{
+		{Name: "same", IDs: map[string]string{"tvdb": "200", "tmdb": "100"}},
+		{Name: "other", IDs: map[string]string{"tvdb": "201", "tmdb": "55"}},
+	}
+	fillTMDBIDs(context.Background(), fakeFinder{ids: map[string]string{"tvdb:200": "100", "tvdb:201": "101"}}, list)
+	if list[0].IDs["tmdb"] != "100" || list[0].Backdrop != "https://img/w1280/100.jpg" {
+		t.Errorf("same: %v %q", list[0].IDs, list[0].Backdrop)
+	}
+	if list[1].IDs["tmdb"] != "55" || list[1].Backdrop != "" {
+		t.Errorf("other: %v %q", list[1].IDs, list[1].Backdrop)
+	}
+}

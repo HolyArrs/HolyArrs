@@ -31,7 +31,7 @@ func fillTMDBIDs(ctx context.Context, f tmdbFinder, list []metadata.Show) {
 	sem := make(chan struct{}, 4)
 	for i := range list {
 		ids := list[i].IDs
-		if ids == nil || ids["tmdb"] != "" {
+		if ids == nil || (ids["tmdb"] != "" && list[i].Backdrop != "") {
 			continue
 		}
 		var try []string
@@ -52,11 +52,16 @@ func fillTMDBIDs(ctx context.Context, f tmdbFinder, list []metadata.Show) {
 			for _, id := range try {
 				if v, back, err := f.ShowTMDBMatch(ctx, id); err == nil && v != "" {
 					mu.Lock()
+					defer mu.Unlock()
+					// A TMDB id the show already has is kept; the wide
+					// picture is taken only from that same show.
+					if had := list[i].IDs["tmdb"]; had != "" && had != v {
+						return
+					}
 					list[i].IDs["tmdb"] = v
 					if list[i].Backdrop == "" {
 						list[i].Backdrop = back
 					}
-					mu.Unlock()
 					return
 				}
 			}
@@ -70,6 +75,28 @@ func fillTMDBIDs(ctx context.Context, f tmdbFinder, list []metadata.Show) {
 func copiedTMDB(ids map[string]string) bool {
 	v := ids["tmdb"]
 	return v != "" && (v == ids["tvdb"] || v == ids["tvmaze"])
+}
+
+// fillFromTMDB gives a show from TVmaze or TVDB its TMDB id and TMDB's
+// wide picture when it has none, before it is stored on add or refresh,
+// so library cards show the wide art and not a cut poster (#1174).
+// A show whose copied TMDB id was just refused (fixCopiedTMDB found no
+// same show) is left without one: TMDB's find named another show.
+func (s *Service) fillFromTMDB(ctx context.Context, sh *metadata.Show, refused bool) {
+	if sh.Source == "tmdb" || (refused && sh.IDs["tmdb"] == "") {
+		return
+	}
+	p, err := s.showSource("tmdb")
+	if err != nil {
+		return
+	}
+	f, ok := p.(tmdbFinder)
+	if !ok {
+		return
+	}
+	list := []metadata.Show{*sh}
+	fillTMDBIDs(ctx, f, list)
+	*sh = list[0]
 }
 
 // fixCopiedTMDB drops such an id from an answer of another source and
