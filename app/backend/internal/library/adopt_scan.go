@@ -228,19 +228,12 @@ func (s *Service) rescanFolder(ctx context.Context, lf mediafiles.LibraryFolder,
 		_, statErr := os.Stat(filepath.Join(lf.Path, filepath.FromSlash(f.RelativePath)))
 		if lf.Kind != "music" && f.Role == "main" && statErr == nil {
 			backfill := *backfillLeft > 0 && importer.NeedsFacts(f.MediaInfo)
-			info, changed := InspectLibraryVideo(lf.Path, f.RelativePath, f.MediaInfo, backfill)
-			replaced := changed && fileReplacedInPlace(f, info) || info != nil && namesOtherResolution(f, info)
-			if changed || replaced {
-				update := s.updateFileInspection
-				if replaced {
-					update = s.updateReplacedFile
-				}
-				if err := update(ctx, f.ID, info, by); err != nil {
-					return err
-				}
-				if backfill {
-					(*backfillLeft)--
-				}
+			_, stored, err := s.inspectFile(ctx, lf, f, backfill, by)
+			if err != nil {
+				return err
+			}
+			if stored && backfill {
+				(*backfillLeft)--
 			}
 		}
 		if f.State == "present" {
@@ -328,15 +321,12 @@ func inspectionSize(v any) (int64, bool) {
 // rest follow on later rescans.
 const backfillPerRescan = 300
 
-// inspectLibraryVideo reads a regular movie/show file only when its real path
-// remains inside the Library folder. Existing non-inspection facts, including a
-// confirmed edition, are retained. An unchanged file is read again only when
-// backfill is set, and a failed read of it (a network share timing out)
-// keeps the old facts so a later rescan tries again.
-func InspectLibraryVideo(root, relative string, old map[string]any, backfill bool) (map[string]any, bool) {
+// libraryFile is the full path and details of a regular file that really is
+// inside its Library folder; nil details when it is not one.
+func libraryFile(root, relative string) (string, os.FileInfo) {
 	rel := filepath.FromSlash(relative)
 	if !filepath.IsLocal(rel) {
-		return nil, false
+		return "", nil
 	}
 	full := filepath.Join(root, rel)
 	fi, err := os.Lstat(full)
@@ -344,6 +334,19 @@ func InspectLibraryVideo(root, relative string, old map[string]any, backfill boo
 		fi = linked
 	}
 	if err != nil || !fi.Mode().IsRegular() || !importer.InsideRealFile(root, full) {
+		return "", nil
+	}
+	return full, fi
+}
+
+// inspectLibraryVideo reads a regular movie/show file only when its real path
+// remains inside the Library folder. Existing non-inspection facts, including a
+// confirmed edition, are retained. An unchanged file is read again only when
+// backfill is set, and a failed read of it (a network share timing out)
+// keeps the old facts so a later rescan tries again.
+func InspectLibraryVideo(root, relative string, old map[string]any, backfill bool) (map[string]any, bool) {
+	full, fi := libraryFile(root, relative)
+	if fi == nil {
 		return nil, false
 	}
 	size, ok := inspectionSize(old["inspection_size"])
