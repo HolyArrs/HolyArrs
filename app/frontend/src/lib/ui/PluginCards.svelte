@@ -1,6 +1,8 @@
 <script lang="ts">
 	// Cards from plugins (Home widgets, title page sections), drawn by HolyArrs from plain data.
-	import { cardLink, type PluginCard } from './plugin-cards.ts';
+	import { cardLink, cardSite, type PluginCard } from './plugin-cards.ts';
+	import { t } from '#lib/core/i18n/i18n.svelte.ts';
+	import Icon from './Icon.svelte';
 
 	let { cards, testid = 'plugin-cards' }: { cards: PluginCard[]; testid?: string } = $props();
 </script>
@@ -14,11 +16,15 @@
 					<ul>
 						{#each c.rows as r, i (i)}
 							{@const href = cardLink(r.link)}
+							{@const site = href ? undefined : cardSite(r.link)}
 							{#if r.value}
 								<!-- A figure row reads like a Home tile: the value large, the text beside it at caption size. -->
 								<li class="stat">
 									{#if href}
 										<a class="fig" {href}><span class="num" dir="auto">{r.value}</span> <span class="what" dir="auto">{r.text}</span></a>
+									{:else if site}
+										<!-- A website opens in a new tab, marked the way the app marks every link that leaves it. -->
+										<a class="fig" href={site.href} target="_blank" rel="noopener noreferrer" aria-label={t('plugins.cardOpensSite', { text: r.text, host: site.host })}><span class="num" dir="auto">{r.value}</span> <span class="what" dir="auto">{r.text}</span><Icon name="arrowUpRight" size={13} /></a>
 									{:else}
 										<span class="fig"><span class="num" dir="auto">{r.value}</span> <span class="what" dir="auto">{r.text}</span></span>
 									{/if}
@@ -26,7 +32,7 @@
 								</li>
 							{:else}
 								<li>
-									{#if href}<a {href} dir="auto">{r.text}</a>{:else}<span dir="auto">{r.text}</span>{/if}
+									{#if href}<a {href} dir="auto">{r.text}</a>{:else if site}<a href={site.href} target="_blank" rel="noopener noreferrer" aria-label={t('plugins.cardOpensSite', { text: r.text, host: site.host })} dir="auto">{r.text}<Icon name="arrowUpRight" size={13} /></a>{:else}<span dir="auto">{r.text}</span>{/if}
 									{#if r.sub}<span class="sub" dir="auto">{r.sub}</span>{/if}
 								</li>
 							{/if}

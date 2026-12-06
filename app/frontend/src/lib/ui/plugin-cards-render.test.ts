@@ -32,9 +32,33 @@ describe('plugin card rows', () => {
 		expect(body).not.toContain('<b>1</b>');
 	});
 
-	it('drops a link that leaves the app, keeping the figure', () => {
-		const { body } = render(PluginCards, { props: { cards: card([{ value: '1', text: 'x', link: 'https://evil.example' }]) } });
-		expect(body).not.toContain('evil.example');
-		expect(body).toMatch(/<span class="fig[^"]*">/);
+	it('opens a website the server sent in a new tab, marked and labelled', () => {
+		const { body } = render(PluginCards, { props: { cards: card([{ value: '3', text: 'Now playing', link: 'https://media.example.com/now' }]) } });
+		expect(body).toMatch(/<a class="fig[^"]*" href="https:\/\/media\.example\.com\/now" target="_blank" rel="noopener noreferrer" aria-label="Now playing \(opens media\.example\.com outside HolyArrs\)"/);
+		expect(body).toContain('<svg');
+	});
+
+	it('marks a plain row website link the same way', () => {
+		const { body } = render(PluginCards, { props: { cards: card([{ text: 'Open the server', link: 'http://fs.home.arpa:8191/' }]) } });
+		expect(body).toMatch(/<a href="http:\/\/fs\.home\.arpa:8191\/" target="_blank" rel="noopener noreferrer" aria-label="Open the server \(opens fs\.home\.arpa outside HolyArrs\)" dir="auto"[^>]*>Open the server<svg/);
+	});
+
+	it('keeps a page link in the same tab, unmarked', () => {
+		const { body } = render(PluginCards, { props: { cards: card([{ text: 'Movies', link: '/library/movies' }]) } });
+		expect(body).not.toContain('target=');
+		expect(body).not.toContain('<svg');
+	});
+
+	it('drops a link that is neither a page nor a website, keeping the figure', () => {
+		for (const link of ['javascript:alert(1)', 'https://u:p@media.example.com/', '//evil.example', 'data:text/html,x']) {
+			const { body } = render(PluginCards, { props: { cards: card([{ value: '1', text: 'x', link }]) } });
+			expect(body).not.toContain('<a');
+			expect(body).toMatch(/<span class="fig[^"]*">/);
+		}
+	});
+
+	it('never lets row text fill the label twice', () => {
+		const { body } = render(PluginCards, { props: { cards: card([{ text: '{host}', link: 'https://media.example.com/' }]) } });
+		expect(body).toContain('aria-label="{host} (opens media.example.com outside HolyArrs)"');
 	});
 });

@@ -383,5 +383,6 @@
 	"plugins.testFailed": "Kunde inte ändra testversioner",
 	"plugins.warn.import-check": "Kan stoppa importer: kan hålla kvar en färdig nedladdning eller avvisa den",
 	"plugins.importCheckHold": "Håll kvar nedladdningar när den inte kan kontrollera dem",
-	"plugins.importCheckHoldHelp": "Om den är stoppad eller inte svarar inom 10 minuter väntar nedladdningen i Granska i stället för att komma in okontrollerad."
+	"plugins.importCheckHoldHelp": "Om den är stoppad eller inte svarar inom 10 minuter väntar nedladdningen i Granska i stället för att komma in okontrollerad.",
+	"plugins.cardOpensSite": "{text} (öppnar {host} utanför HolyArrs)"
 }

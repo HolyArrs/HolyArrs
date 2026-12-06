@@ -383,5 +383,6 @@
 	"plugins.testFailed": "Tidak bisa mengubah versi uji",
 	"plugins.warn.import-check": "Bisa menghentikan impor: bisa menahan unduhan yang selesai atau menolaknya",
 	"plugins.importCheckHold": "Tahan unduhan saat tidak bisa memeriksanya",
-	"plugins.importCheckHoldHelp": "Jika plugin berhenti atau tidak menjawab dalam 10 menit, unduhan menunggu di Tinjau alih-alih masuk tanpa diperiksa."
+	"plugins.importCheckHoldHelp": "Jika plugin berhenti atau tidak menjawab dalam 10 menit, unduhan menunggu di Tinjau alih-alih masuk tanpa diperiksa.",
+	"plugins.cardOpensSite": "{text} (membuka {host} di luar HolyArrs)"
 }

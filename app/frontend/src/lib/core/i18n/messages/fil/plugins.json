@@ -383,5 +383,6 @@
 	"plugins.testFailed": "Hindi mapalitan ang mga test version",
 	"plugins.warn.import-check": "Kayang pigilan ang pag-import: kaya nitong i-hold o tanggihan ang tapos nang download",
 	"plugins.importCheckHold": "I-hold ang mga download kapag hindi nito masuri",
-	"plugins.importCheckHoldHelp": "Kung nakahinto ito o hindi sumagot sa loob ng 10 minuto, maghihintay ang download sa Suriin sa halip na pumasok nang hindi nasusuri."
+	"plugins.importCheckHoldHelp": "Kung nakahinto ito o hindi sumagot sa loob ng 10 minuto, maghihintay ang download sa Suriin sa halip na pumasok nang hindi nasusuri.",
+	"plugins.cardOpensSite": "{text} (binubuksan ang {host} sa labas ng HolyArrs)"
 }

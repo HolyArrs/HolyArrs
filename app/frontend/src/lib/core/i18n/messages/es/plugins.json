@@ -383,5 +383,6 @@
 	"plugins.testFailed": "No se pudieron cambiar las versiones de prueba",
 	"plugins.warn.import-check": "Puede detener importaciones: puede retener una descarga terminada o rechazarla",
 	"plugins.importCheckHold": "Retener descargas cuando no pueda revisarlas",
-	"plugins.importCheckHoldHelp": "Si está detenido o no responde en 10 minutos, la descarga espera en Revisar en lugar de entrar sin revisar."
+	"plugins.importCheckHoldHelp": "Si está detenido o no responde en 10 minutos, la descarga espera en Revisar en lugar de entrar sin revisar.",
+	"plugins.cardOpensSite": "{text} (abre {host} fuera de HolyArrs)"
 }

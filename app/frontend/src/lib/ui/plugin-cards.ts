@@ -27,6 +27,19 @@ export function cardLink(link: string | undefined): string | undefined {
 	return link;
 }
 
+// A row's website link: http(s) with a host and no user or password. The server only sends
+// websites the owner allowed for the plugin; this checks the shape again before drawing it.
+export function cardSite(link: string | undefined): { href: string; host: string } | undefined {
+	if (!link || !/^https?:\/\/[^/?#]/i.test(link)) return undefined;
+	try {
+		const u = new URL(link);
+		if (u.username || u.password || !u.hostname) return undefined;
+		return { href: u.href, host: u.hostname };
+	} catch {
+		return undefined;
+	}
+}
+
 export async function homeCards(): Promise<PluginCard[]> {
 	const r = await api.get<{ widgets?: PluginCard[] }>('/plugin-widgets').catch(() => null);
 	return r?.widgets ?? [];

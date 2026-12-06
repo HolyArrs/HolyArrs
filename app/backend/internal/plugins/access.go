@@ -579,6 +579,28 @@ func (e *Engine) GrantedScopes(id string) []string {
 	return out
 }
 
+// SiteAllowed says whether id's cards may link to host on port: a website
+// its proxy would let it reach, while the owner's approval covers what the
+// installed version asks for. A plugin held for new access links nowhere.
+func (e *Engine) SiteAllowed(id, host string, port int) bool {
+	if e.init() != nil {
+		return false
+	}
+	p, err := e.installed(id)
+	if err != nil {
+		return false
+	}
+	m := e.readManifest(id)
+	if m == nil || m.Version != p.Version {
+		return false
+	}
+	a := approvalFor(p, m)
+	if len(accessDiff(m, a)) > 0 {
+		return false
+	}
+	return siteAllowed(m.Access.Hosts, ownerPorts(a.OwnerHosts), host, port)
+}
+
 // DownloadTypes are the download types the installed version of id brings; none
 // when it is not installed.
 func (e *Engine) DownloadTypes(id string) []string {

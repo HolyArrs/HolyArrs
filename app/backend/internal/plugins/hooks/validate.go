@@ -5,8 +5,10 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"net/url"
 	"path"
 	"regexp"
+	"strconv"
 	"strings"
 	"unicode/utf8"
 )
@@ -18,7 +20,9 @@ type Card struct {
 	Rows  []CardRow `json:"rows"`
 }
 
-// CardRow is one line of a Card. Link is a page inside HolyArrs only.
+// CardRow is one line of a Card. Link is a page inside HolyArrs, or an
+// http(s) address on a website the owner allowed for the plugin; the
+// handlers check that per plugin, and again each time the card is shown.
 // Value, when set, is a short figure ("233", "12 TB", "98%") HolyArrs
 // draws large in front of Text, the way its own Home tiles show a number,
 // so a widget can read like them without sending any markup.
@@ -111,8 +115,10 @@ func CheckCard(b []byte) (Card, error) {
 		if (r.Value != "" && strings.TrimSpace(r.Value) == "") || utf8.RuneCountInString(r.Value) > valueMax || strings.ContainsAny(r.Value, "\n\r\t") {
 			return Card{}, fmt.Errorf("row %d: value is over %d characters or not one line", i+1, valueMax)
 		}
-		if r.Link != "" && (!linkRe.MatchString(r.Link) || strings.Contains(r.Link, "..") || r.Link == "/api" || strings.HasPrefix(r.Link, "/api/")) {
-			return Card{}, fmt.Errorf("row %d: links go to a HolyArrs page only", i+1)
+		if r.Link != "" && !pageLink(r.Link) {
+			if _, _, ok := WebLink(r.Link); !ok {
+				return Card{}, fmt.Errorf("row %d: links go to a HolyArrs page or an http(s) website", i+1)
+			}
 		}
 		if r.TitleID < 0 {
 			return Card{}, fmt.Errorf("row %d: bad title id", i+1)
@@ -187,4 +193,44 @@ func safeFile(f string) bool {
 	}
 	c := path.Clean(f)
 	return c == f && c != "." && !strings.HasPrefix(c, "../") && c != ".."
+}
+
+// pageLink says whether link is a page inside HolyArrs: one leading slash,
+// no scheme, no host, no climbing, never the API.
+func pageLink(link string) bool {
+	return linkRe.MatchString(link) && !strings.Contains(link, "..") && link != "/api" && !strings.HasPrefix(link, "/api/")
+}
+
+// webLinkMax caps a website link's length.
+const webLinkMax = 500
+
+// WebLink reads link as a website address: http or https, a host name, no
+// user or password. host is as written (the caller checks it against the
+// plugin's websites) and port is the one written, or the scheme's own.
+func WebLink(link string) (host string, port int, ok bool) {
+	if len(link) > webLinkMax {
+		return "", 0, false
+	}
+	u, err := url.Parse(link)
+	if err != nil || u.Opaque != "" || u.User != nil || u.Hostname() == "" {
+		return "", 0, false
+	}
+	switch u.Scheme {
+	case "http":
+		port = 80
+	case "https":
+		port = 443
+	default:
+		return "", 0, false
+	}
+	if p := u.Port(); p != "" {
+		n, err := strconv.Atoi(p)
+		if err != nil || n <= 0 || n > 65535 {
+			return "", 0, false
+		}
+		port = n
+	} else if strings.HasSuffix(u.Host, ":") {
+		return "", 0, false
+	}
+	return u.Hostname(), port, true
 }

@@ -91,21 +91,12 @@ func (p *Proxy) Register(id string, hosts, owner []string) (*ProxyHandle, error)
 		ln.Close()
 		return nil, err
 	}
-	h := &ProxyHandle{p: p, id: id, token: hex.EncodeToString(b), ln: ln, owner: map[string]map[int]bool{},
+	h := &ProxyHandle{p: p, id: id, token: hex.EncodeToString(b), ln: ln,
 		routes: map[int]int{}, changed: make(chan struct{}), logged: map[string]time.Time{}}
 	for _, x := range hosts {
 		h.hosts = append(h.hosts, strings.ToLower(x))
 	}
-	for _, o := range owner {
-		if n, port, ok := ParseOwnerHost(o); ok {
-			if h.owner[n] == nil {
-				h.owner[n] = map[int]bool{}
-			}
-			if port != 0 {
-				h.owner[n][port] = true
-			}
-		}
-	}
+	h.owner = ownerPorts(owner)
 	p.mu.Lock()
 	if p.plugins == nil {
 		p.plugins = map[string]*ProxyHandle{}
@@ -700,4 +691,41 @@ func parseSNI(b []byte) (string, error) {
 		}
 	}
 	return "", nil
+}
+
+// ownerPorts reads the owner-added hosts into name -> extra ports.
+func ownerPorts(owner []string) map[string]map[int]bool {
+	out := map[string]map[int]bool{}
+	for _, o := range owner {
+		if n, port, ok := ParseOwnerHost(o); ok {
+			if out[n] == nil {
+				out[n] = map[int]bool{}
+			}
+			if port != 0 {
+				out[n][port] = true
+			}
+		}
+	}
+	return out
+}
+
+// siteAllowed is the proxy's own rule for host on port: never an address;
+// an owner host on 80, 443 or a port the owner saved with it; a manifest
+// host on 80 or 443.
+func siteAllowed(hosts []string, owner map[string]map[int]bool, host string, port int) bool {
+	if isIPLiteral(host) {
+		return false
+	}
+	name := normalizeHost(host)
+	if name == "" {
+		return false
+	}
+	if ports, ok := owner[name]; ok {
+		return port == 80 || port == 443 || ports[port]
+	}
+	lower := make([]string, len(hosts))
+	for i, x := range hosts {
+		lower[i] = strings.ToLower(x)
+	}
+	return matchHost(lower, name) && (port == 80 || port == 443)
 }

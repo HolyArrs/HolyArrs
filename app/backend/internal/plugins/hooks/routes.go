@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"io"
 	"net/http"
 	"strconv"
@@ -37,6 +38,10 @@ type Handlers struct {
 	// plugin holds its scope and who holds its own permission; nil refuses
 	// every bridge call.
 	BridgeAllowed func(plugin string, who webserver.Caller, r *http.Request) error
+	// SiteOK says whether plugin's cards may link to host on port: a
+	// website the owner allowed for it. nil allows none, so cards link to
+	// HolyArrs pages only.
+	SiteOK func(plugin, host string, port int) bool
 
 	// SetArtwork stores a plugin's picture as a title's poster or backdrop;
 	// nil answers 503.
@@ -177,10 +182,14 @@ func readBody(w http.ResponseWriter, r *http.Request) ([]byte, bool) {
 }
 
 // declare reads a plugin's declaration with check and keeps it with set.
-func (h *Handlers) declare(w http.ResponseWriter, r *http.Request, scope string, read func([]byte) error, set func(string)) {
+// who, when set, gets the plugin's id before read runs.
+func (h *Handlers) declare(w http.ResponseWriter, r *http.Request, scope string, read func([]byte) error, set func(string), who ...*string) {
 	id, ok := h.pluginWith(w, r, scope)
 	if !ok {
 		return
+	}
+	for _, p := range who {
+		*p = id
 	}
 	b, ok := readBody(w, r)
 	if !ok {
@@ -208,8 +217,18 @@ func (h *Handlers) declarePages(w http.ResponseWriter, r *http.Request) {
 
 func (h *Handlers) declareWidget(w http.ResponseWriter, r *http.Request) {
 	var v Card
-	h.declare(w, r, "pages.home-widget", func(b []byte) (err error) { v, err = CheckCard(b); return },
-		func(id string) { h.Reg.setWidget(id, v) })
+	var id string
+	h.declare(w, r, "pages.home-widget", func(b []byte) error {
+		c, err := CheckCard(b)
+		if err != nil {
+			return err
+		}
+		if _, bad := h.siteLinks(id, c); bad > 0 {
+			return fmt.Errorf("row %d: the owner has not allowed that website for this plugin", bad)
+		}
+		v = c
+		return nil
+	}, func(string) { h.Reg.setWidget(id, v) }, &id)
 }
 
 func (h *Handlers) users(w http.ResponseWriter, r *http.Request) {
@@ -290,6 +309,11 @@ func (h *Handlers) widgets(w http.ResponseWriter, r *http.Request) {
 	if ws == nil {
 		ws = []Widget{}
 	}
+	// Websites are checked on every read: the owner may have taken one
+	// away, or an update may wait for approval, since the card was sent.
+	for i := range ws {
+		ws[i].Card, _ = h.siteLinks(ws[i].Plugin, ws[i].Card)
+	}
 	webserver.WriteJSONNoStore(w, http.StatusOK, map[string]any{"widgets": ws})
 }
 
@@ -308,6 +332,7 @@ func (h *Handlers) sections(w http.ResponseWriter, r *http.Request) {
 			continue
 		}
 		if c, err := CheckCard(raw); err == nil {
+			c, _ = h.siteLinks(p, c)
 			out = append(out, Widget{Plugin: p, Card: c})
 		}
 	}
@@ -354,4 +379,30 @@ func (s *stoppable) Write(b []byte) (int, error) {
 		return 0, err
 	}
 	return s.ResponseWriter.Write(b)
+}
+
+// siteLinks is c with every website link plugin may not use taken out (the
+// row stays), and the number of the first such row, 0 when none. The rows
+// are copied: the card the plugin sent is left as it was.
+func (h *Handlers) siteLinks(plugin string, c Card) (Card, int) {
+	rows := append([]CardRow(nil), c.Rows...)
+	first := 0
+	for i, r := range rows {
+		if r.Link == "" || pageLink(r.Link) {
+			continue
+		}
+		host, port, ok := WebLink(r.Link)
+		if ok && h.SiteOK != nil && h.SiteOK(plugin, host, port) {
+			continue
+		}
+		rows[i].Link = ""
+		if first == 0 {
+			first = i + 1
+		}
+	}
+	if rows == nil {
+		rows = []CardRow{}
+	}
+	c.Rows = rows
+	return c, first
 }

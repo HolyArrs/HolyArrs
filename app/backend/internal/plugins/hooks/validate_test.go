@@ -18,7 +18,10 @@ func TestCheckCardTable(t *testing.T) {
 		{"no rows", `{"title":"x","rows":[]}`, true},
 		{"markup in text", `{"title":"x","rows":[{"text":"<img src=x onerror=alert(1)>"}]}`, false},
 		{"markup in title", `{"title":"<b>x</b>","rows":[]}`, false},
-		{"outside link", `{"title":"x","rows":[{"text":"a","link":"https://evil.example"}]}`, false},
+		// A website's shape passes here; whether the plugin may use it is the handlers' check (TestCardWebsiteLinks).
+		{"website link, shape only", `{"title":"x","rows":[{"text":"a","link":"https://evil.example"}]}`, true},
+		{"website link with a password", `{"title":"x","rows":[{"text":"a","link":"https://u:p@evil.example"}]}`, false},
+		{"ftp link", `{"title":"x","rows":[{"text":"a","link":"ftp://evil.example"}]}`, false},
 		{"protocol-relative link", `{"title":"x","rows":[{"text":"a","link":"//evil.example"}]}`, false},
 		{"script link", `{"title":"x","rows":[{"text":"a","link":"javascript:alert(1)"}]}`, false},
 		{"backslash link", `{"title":"x","rows":[{"text":"a","link":"/\evil.example"}]}`, false},

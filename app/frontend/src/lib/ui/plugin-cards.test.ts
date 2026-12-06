@@ -1,7 +1,23 @@
 import { describe, expect, it } from 'vitest';
-import { bridgeCall, cardLink, playerCall } from './plugin-cards.ts';
+import { bridgeCall, cardLink, cardSite, playerCall } from './plugin-cards.ts';
 
 describe('plugin cards', () => {
+	it.each([
+		['https://media.example.com/now', { href: 'https://media.example.com/now', host: 'media.example.com' }],
+		['HTTP://Fs.Home.Arpa:8191', { href: 'http://fs.home.arpa:8191/', host: 'fs.home.arpa' }],
+		['https://u:p@media.example.com/', undefined],
+		['https://:p@media.example.com/', undefined],
+		['//media.example.com/', undefined],
+		['ftp://media.example.com/', undefined],
+		['javascript:alert(1)', undefined],
+		['http://', undefined],
+		['https:media.example.com', undefined],
+		['/library/movies', undefined],
+		[undefined, undefined]
+	])('website %s', (link, want) => {
+		expect(cardSite(link)).toEqual(want);
+	});
+
 	it.each([
 		['/library/movies', '/library/movies'],
 		['/title/movie/12', '/title/movie/12'],
