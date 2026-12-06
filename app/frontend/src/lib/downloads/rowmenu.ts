@@ -54,6 +54,9 @@ export const mayRemove = (r: { can_act?: boolean; client_locked?: boolean; downl
 /** Whether the ⋯ menu opens with "HolyArrs cannot change this one": nothing in it changes the row's Downloader (read only, or no import or by-hand way on), so say why Pause and Remove are missing. */
 export const saysCannotChange = (r: { can_act?: boolean; client_locked?: boolean; can_import?: boolean; import_folder?: string }) => (!r.can_act || !!r.client_locked) && !r.can_import && !r.import_folder;
 
+/** Whether a locked row offers "Open Downloaders": the Downloader is still there and the person may change settings, where the "HolyArrs can change this Downloader" switch lives. */
+export const opensDownloaders = (r: { client_locked?: boolean; downloader_gone?: boolean }, settings: boolean) => settings && !!r.client_locked && !r.downloader_gone;
+
 export function rowItems(r: RowBits): RowItem[] {
 	const out: RowItem[] = [];
 	const lib = !!r.title_id && (!!r.linked || !r.outside);
