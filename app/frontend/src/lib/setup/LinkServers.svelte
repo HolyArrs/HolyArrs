@@ -317,5 +317,7 @@
 	.lpills .pb { min-height: 40px; height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--g-line-hover, var(--line-strong)); background: none; color: var(--ink, var(--text)); font: 600 14px/1 var(--font-ui); white-space: nowrap; cursor: pointer; }
 	.lpills .pb:disabled { opacity: 0.5; cursor: not-allowed; }
 	@media (hover: hover) { .lpills .pb:hover:not(:disabled) { background: rgb(var(--ink-rgb, 255 255 255) / 0.12); } }
+	/* Four servers sit two by two on wide screens, so the step fits without scrolling. */
+	@media (min-width: 900px) { .lrows { grid-template-columns: 1fr 1fr; } }
 	@media (max-width: 640px) { .lrow { flex-wrap: wrap; gap: 8px 12px; padding: 10px 14px; min-height: 60px; } .llogo, .llogo svg, .llogo img { width: 32px; height: 32px; } .lwords .lname { font-size: 16px; } .lpills { width: 100%; } }
 </style>

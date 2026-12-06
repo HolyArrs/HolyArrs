@@ -324,7 +324,7 @@
 	{/snippet}
 	{#if kind !== 'plex'}
 		<div class="server">
-			{#if signReady}<SigninServerForm {kind} bind:address={signAddr} bind:name={signName} bind:pw={signPw} bind:showPw={signShow} foundHere={found} {looking} onrefresh={kind === 'silo' ? undefined : lookAround} error={signErr} waiting={0} {busy} failN={signFail} {wayWord} submitServer={signIn} focusStep={() => {}} submitLabel={t('welcome.server.signInConnect')} pair done={checked?.ok && info ? summary : undefined} />{/if}
+			{#if signReady}<SigninServerForm {kind} bind:address={signAddr} bind:name={signName} bind:pw={signPw} bind:showPw={signShow} foundHere={found} {looking} onrefresh={lookAround} error={signErr} waiting={0} {busy} failN={signFail} {wayWord} submitServer={signIn} focusStep={() => {}} submitLabel={t('welcome.server.signInConnect')} pair done={checked?.ok && info ? summary : undefined} />{/if}
 			{#if askKey}
 				<form onsubmit={check} class="keyform">
 					<div class="field">
