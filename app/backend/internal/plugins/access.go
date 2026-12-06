@@ -623,15 +623,19 @@ func linkHostOK(manifest, owner []string, host string) bool {
 	if name == "" {
 		return false
 	}
+	owned := false // the owner may save one name with several ports: any of them counts
 	for _, o := range owner {
 		on, op, ok := ParseOwnerHost(o)
 		if !ok || on != name {
 			continue
 		}
-		if op == 0 {
-			return port == 0 || port == 80 || port == 443
+		owned = true
+		if op == 0 && (port == 0 || port == 80 || port == 443) || op != 0 && port == op {
+			return true
 		}
-		return port == op
+	}
+	if owned {
+		return false
 	}
 	if !matchHost(manifest, name) {
 		return false
