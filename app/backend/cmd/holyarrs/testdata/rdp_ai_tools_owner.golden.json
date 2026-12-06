@@ -55,6 +55,50 @@
       "annotations": {
         "readOnlyHint": true
       },
+      "description": "Playable trailer links for movies and shows, by TMDB id. Links expire; ask again for fresh ones.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "titles": {
+            "description": "The titles to look up, 1 to 40, answered in this order.",
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "movie",
+                    "show"
+                  ],
+                  "type": "string"
+                },
+                "tmdb_id": {
+                  "description": "The TMDB id, like 693134.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "kind",
+                "tmdb_id"
+              ],
+              "type": "object"
+            },
+            "maxItems": 40,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "titles"
+        ],
+        "type": "object"
+      },
+      "name": "trailers",
+      "title": "Trailers"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
       "description": "What comes out in the next days: movies and episodes of shows in the Library.",
       "inputSchema": {
         "additionalProperties": false,
