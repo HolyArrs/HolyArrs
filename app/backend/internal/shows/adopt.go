@@ -489,12 +489,16 @@ func (s *Service) adoptShowOne(ctx context.Context, lf mediafiles.LibraryFolder,
 		r.TitleID = id
 		return r, err
 	}
+	keep, err := library.AdoptKeep(ctx, s.Store.Read(), "show", c)
+	if err != nil {
+		return r, err
+	}
 	a := &ShowAdoption{FolderName: c.Folder, LibraryPath: lf.Path}
 	seasons, keepHave := c.Seasons, c.Seasons == library.SeasonsHave
 	if keepHave {
 		seasons = library.SeasonsFuture
 	}
-	id, _, err := s.AddShow(ctx, c.ID, ShowAddOptions{LibraryFolderID: lf.ID, WhyAdded: "import", Adopt: a, SeasonsDiffer: c.SeasonsDiffer,
+	id, _, err := s.AddShow(ctx, c.ID, ShowAddOptions{LibraryFolderID: lf.ID, WhyAdded: "import", Adopt: a, KeepUpToDate: keep, SeasonsDiffer: c.SeasonsDiffer,
 		EpisodeOrder: c.EpisodeOrder, NewSeasons: c.NewSeasons, Seasons: seasons, KeepHave: keepHave}, by)
 	if dup := (*ShowAlreadyAddedError)(nil); errors.As(err, &dup) {
 		// In the Library from another Library folder: this one is another Version.
