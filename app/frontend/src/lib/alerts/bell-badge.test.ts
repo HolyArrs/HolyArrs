@@ -16,8 +16,9 @@ const backupNote: Attention = { text: 'Backups: No backup in the last 7 days', h
 const rows = (a: StatusAnswer | null, maySee: boolean, before: PinnedAlert[] = [], after: PinnedAlert[] = []) => alertFixes(alertItems(a, maySee), pages, before, after);
 
 describe('alertItems', () => {
-	it('keeps a note, which the panel lists', () => {
-		expect(alertItems(answer([updateNote]), true)).toHaveLength(1);
+	it('leaves out an info note, which needs no attention (#1536)', () => {
+		const ownKeys: Attention = { text: 'Details come from your own keys; some rows are off on this install', href: '/settings/tmdb', group: 'library', severity: 'info' };
+		expect(alertItems(answer([updateNote, ownKeys, backupNote]), true)).toEqual([backupNote]);
 	});
 	it('lists nothing without the Settings right', () => {
 		expect(alertItems(answer([backupNote]), false)).toEqual([]);

@@ -36,12 +36,12 @@ export function alertFixes(items: Attention[], pages: { href: string; label: str
 }
 
 /**
- * The Settings rows alerts show: every item for people who may open Settings, notes included.
- * The bell and the panel both take them from here, so a note the panel lists also counts on the bell;
- * the menu dot keeps its own gate, which lights for warnings and errors only.
+ * The Settings rows alerts show: warnings and errors for people who may open Settings.
+ * The bell and the panel both take them from here, so the count and the list agree. An info note
+ * (like "Details come from your own keys") needs no attention and stays on its own page (#1536).
  */
 export function alertItems(answer: StatusAnswer | null, maySee: boolean): Attention[] {
-	return maySee ? (answer?.items ?? []) : [];
+	return maySee ? (answer?.items ?? []).filter((i) => i.severity !== 'info') : [];
 }
 
 /** The number on the bell: the pinned rows the panel shows, plus unread recent alerts. */
