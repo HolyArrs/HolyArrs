@@ -299,8 +299,25 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 			return nil
 		}
 	}
+	// A person's search for a copy whose file is gone from disk looks for a
+	// new one; searches HolyArrs runs on its own still leave it alone. A
+	// protected copy is skipped: no Release may replace it.
+	gone := false
+	if handSearch && !show && from == mediafiles.SlotInLibrary {
+		var protected bool
+		gone, protected = s.copyGone(ctx, c.sl)
+		if gone && protected {
+			r.SetResult(map[string]any{"skipped": "the copy in this Slot is protected"})
+			return nil
+		}
+	}
 	switch {
 	case show:
+	case gone:
+		if err := mediafiles.MoveSlot(ctx, s.Store, slotID, mediafiles.SlotSearching, "searching by hand: its file is gone from disk", by); err != nil {
+			return err
+		}
+		s.publish("slot", map[string]any{"id": slotID, "state": mediafiles.SlotSearching})
 	case from == mediafiles.SlotNotOutYet && (handSearch || skipGate),
 		from == mediafiles.SlotWanted, from == mediafiles.SlotBetterWanted, from == mediafiles.SlotStalled, from == mediafiles.SlotFailed, from == mediafiles.SlotRejected:
 		if err := mediafiles.MoveSlot(ctx, s.Store, slotID, mediafiles.SlotSearching, "searching", by); err != nil {
@@ -557,6 +574,19 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 		r.SetResult(result)
 	}
 	return nil
+}
+
+// copyGone reports whether the Slot's File is marked missing from disk, and
+// whether that copy is protected.
+func (s *Searcher) copyGone(ctx context.Context, sl mediafiles.Slot) (gone, protected bool) {
+	if sl.FileID == nil {
+		return false, false
+	}
+	var f mediafiles.File
+	if err := mediafiles.LoadFile(ctx, s.Store.Read(), *sl.FileID, &f); err != nil {
+		return false, false
+	}
+	return f.State == "missing", f.Protected
 }
 
 func jobActor(r *jobs.Run) domain.Actor { return domain.Actor{Kind: "job", ID: r.Job.ID} }
