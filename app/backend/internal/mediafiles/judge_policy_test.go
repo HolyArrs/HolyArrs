@@ -194,7 +194,7 @@ func TestPolicyUpgradeNoHiddenDowngradeUnderEqualSteps(t *testing.T) {
 
 func TestCheckPickRulesReleasePolicy(t *testing.T) {
 	b := GoodEveryday()
-	for id, ok := range map[string]bool{"": true, "pre-db": true, "a1": true, "Bad": false, "-x": false, "a b": false, strings.Repeat("a", 65): false} {
+	for id, ok := range map[string]bool{"": true, "review-policy": true, "a1": true, "Bad": false, "-x": false, "a b": false, strings.Repeat("a", 65): false} {
 		b.ReleasePolicy = id
 		err := CheckPickRules("n", []string{"movie"}, b)
 		if (err == nil) != ok {

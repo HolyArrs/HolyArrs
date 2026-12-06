@@ -552,7 +552,7 @@ func TestPackRefusesReleasePolicy(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	p.PickRules[0].Rules.ReleasePolicy = "predb"
+	p.PickRules[0].Rules.ReleasePolicy = "review-policy"
 	if err := p.Validate(); err == nil {
 		t.Fatal("validate accepted a release policy")
 	}
@@ -563,7 +563,7 @@ func TestPackRefusesReleasePolicy(t *testing.T) {
 	if err := json.Unmarshal(fixture(t), &doc); err != nil {
 		t.Fatal(err)
 	}
-	doc["pick_rules"].([]any)[0].(map[string]any)["rules"].(map[string]any)["release_policy"] = "predb"
+	doc["pick_rules"].([]any)[0].(map[string]any)["rules"].(map[string]any)["release_policy"] = "review-policy"
 	raw, err := json.Marshal(doc)
 	if err != nil {
 		t.Fatal(err)

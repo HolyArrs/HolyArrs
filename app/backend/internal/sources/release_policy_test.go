@@ -80,7 +80,7 @@ func policySlotRow(t *testing.T, f showFix) (held *int64, next *string, owners s
 // The unheld release takes the Slot; the policy-held one is passed over, not grabbed.
 func TestReleasePolicy_NormalWinnerBeforeHeld(t *testing.T) {
 	f := seedShow(t, policyServer(t, policyHeldName, policyNormalName), nil)
-	selectPolicy(t, f, "predb")
+	selectPolicy(t, f, "review-policy")
 	pol := &policyBy{hold: map[string]bool{policyHeldName: true}}
 	var grabbed []int64
 	sr := &Searcher{Store: f.s, ReleasePolicy: pol.ask, OnChosen: func(_ context.Context, _, rel int64) { grabbed = append(grabbed, rel) }}
@@ -99,19 +99,19 @@ func TestReleasePolicy_NormalWinnerBeforeHeld(t *testing.T) {
 // A policy-held release alone waits with no end, names its provider, and keeps that through a feed rejudge.
 func TestReleasePolicy_IndefiniteHoldOwnerSurvivesRejudge(t *testing.T) {
 	f := seedShow(t, policyServer(t, policyHeldName), nil)
-	selectPolicy(t, f, "predb")
+	selectPolicy(t, f, "review-policy")
 	pol := &policyBy{hold: map[string]bool{policyHeldName: true}}
 	grabs := 0
 	sr := &Searcher{Store: f.s, ReleasePolicy: pol.ask, OnChosen: func(context.Context, int64, int64) { grabs++ }}
 	runKind(t, f.fixture, sr, jobs.KindSearchSlot, &domain.Subject{Type: "slot", ID: f.slots["S01E01"]}, nil)
 	held, next, owners := policySlotRow(t, f)
-	if f.state(t, "S01E01") != mediafiles.SlotHeld || held == nil || next != nil || !strings.Contains(owners, `"predb"`) {
-		t.Fatalf("held=%v next=%v owners=%q, want an indefinite hold owned by predb", held, next, owners)
+	if f.state(t, "S01E01") != mediafiles.SlotHeld || held == nil || next != nil || !strings.Contains(owners, `"review-policy"`) {
+		t.Fatalf("held=%v next=%v owners=%q, want an indefinite hold owned by review-policy", held, next, owners)
 	}
 	runKind(t, f.fixture, sr, jobs.KindFeedCheck, nil, nil)
 	runKind(t, f.fixture, sr, jobs.KindGrabHeld, nil, nil)
 	held, next, owners = policySlotRow(t, f)
-	if f.state(t, "S01E01") != mediafiles.SlotHeld || next != nil || !strings.Contains(owners, `"predb"`) || grabs != 0 {
+	if f.state(t, "S01E01") != mediafiles.SlotHeld || next != nil || !strings.Contains(owners, `"review-policy"`) || grabs != 0 {
 		t.Fatalf("after feed and grab: held=%v next=%v owners=%q grabs=%d", held, next, owners, grabs)
 	}
 }
@@ -127,12 +127,12 @@ func TestReleasePolicy_DueTimedHoldBecomesPolicyHold(t *testing.T) {
 	if _, next, _ := policySlotRow(t, f); f.state(t, "S01E01") != mediafiles.SlotHeld || next == nil {
 		t.Fatalf("want a timed hold first")
 	}
-	selectPolicy(t, f, "predb")
+	selectPolicy(t, f, "review-policy")
 	sr.ReleasePolicy = pol.ask
 	waitOver(t, f.fixture)
 	runKind(t, f.fixture, sr, jobs.KindGrabHeld, nil, nil)
 	_, next, owners := policySlotRow(t, f)
-	if f.state(t, "S01E01") != mediafiles.SlotHeld || next != nil || !strings.Contains(owners, `"predb"`) || grabs != 0 {
+	if f.state(t, "S01E01") != mediafiles.SlotHeld || next != nil || !strings.Contains(owners, `"review-policy"`) || grabs != 0 {
 		t.Fatalf("state %s next=%v owners=%q grabs=%d, want a policy hold and no grab", f.state(t, "S01E01"), next, owners, grabs)
 	}
 }
@@ -140,7 +140,7 @@ func TestReleasePolicy_DueTimedHoldBecomesPolicyHold(t *testing.T) {
 // A provider removed while its answer was in flight has no effect: no advice from it is used, the stock picker runs.
 func TestReleasePolicy_ProviderGoneDuringAskIsStock(t *testing.T) {
 	f := seedShow(t, policyServer(t, policyHeldName), nil)
-	selectPolicy(t, f, "predb")
+	selectPolicy(t, f, "review-policy")
 	pol := &policyBy{hold: map[string]bool{policyHeldName: true}}
 	live := true
 	sr := &Searcher{Store: f.s, ReleasePolicy: func(ctx context.Context, p string, r releasepolicy.Request, act func() bool) (releasepolicy.Answer, error) {
@@ -157,7 +157,7 @@ func TestReleasePolicy_ProviderGoneDuringAskIsStock(t *testing.T) {
 // A profile replaced while the answer was in flight: none of the old provider's advice is used.
 func TestReleasePolicy_ProfileReplacedDuringAskIsStock(t *testing.T) {
 	f := seedShow(t, policyServer(t, policyHeldName), nil)
-	selectPolicy(t, f, "predb")
+	selectPolicy(t, f, "review-policy")
 	pol := &policyBy{hold: map[string]bool{policyHeldName: true}}
 	sr := &Searcher{Store: f.s, ReleasePolicy: func(ctx context.Context, p string, r releasepolicy.Request, act func() bool) (releasepolicy.Answer, error) {
 		a, err := pol.ask(ctx, p, r, act)
@@ -173,7 +173,7 @@ func TestReleasePolicy_ProfileReplacedDuringAskIsStock(t *testing.T) {
 // A profile replaced between the answer and the settling write leaves the pick unsettled.
 func TestReleasePolicy_ProfileReplacedBeforeSettleWriteDoesNotSettle(t *testing.T) {
 	f := seedShow(t, policyServer(t, policyNormalName), nil)
-	selectPolicy(t, f, "predb")
+	selectPolicy(t, f, "review-policy")
 	preferAll := func(_ context.Context, _ string, r releasepolicy.Request, _ func() bool) (releasepolicy.Answer, error) {
 		var a releasepolicy.Answer
 		for _, c := range r.Candidates {
@@ -205,7 +205,7 @@ func TestReleasePolicy_NoProviderIsStock(t *testing.T) {
 // A held candidate no Downloader can take reserves nothing: the Slot is not held for it.
 func TestReleasePolicy_UngrabbableHeldCandidateReservesNothing(t *testing.T) {
 	f := seedShow(t, policyServer(t, policyHeldName), nil)
-	selectPolicy(t, f, "predb")
+	selectPolicy(t, f, "review-policy")
 	pol := &policyBy{hold: map[string]bool{policyHeldName: true}}
 	sr := &Searcher{Store: f.s, ReleasePolicy: pol.ask, HasDownloader: func(context.Context, string) bool { return false }}
 	runKind(t, f.fixture, sr, jobs.KindSearchSlot, &domain.Subject{Type: "slot", ID: f.slots["S01E01"]}, nil)
@@ -220,9 +220,9 @@ func TestReleasePolicy_DueHoldRejectedNeedsForce(t *testing.T) {
 	waitMinutes(t, f.fixture, 60)
 	sr := &Searcher{Store: f.s}
 	runKind(t, f.fixture, sr, jobs.KindSearchSlot, &domain.Subject{Type: "slot", ID: f.slots["S01E01"]}, nil)
-	selectPolicy(t, f, "predb")
+	selectPolicy(t, f, "review-policy")
 	sr.ReleasePolicy = func(_ context.Context, _ string, r releasepolicy.Request, _ func() bool) (releasepolicy.Answer, error) {
-		return releasepolicy.Answer{Candidates: []releasepolicy.Advice{{ID: r.Candidates[0].ID, Gate: releasepolicy.GateReject, Reason: "nuked"}}}, nil
+		return releasepolicy.Answer{Candidates: []releasepolicy.Advice{{ID: r.Candidates[0].ID, Gate: releasepolicy.GateReject, Reason: "blocked by policy"}}}, nil
 	}
 	waitOver(t, f.fixture)
 	runKind(t, f.fixture, sr, jobs.KindGrabHeld, nil, nil)
@@ -232,7 +232,7 @@ func TestReleasePolicy_DueHoldRejectedNeedsForce(t *testing.T) {
 	rel := relByName(t, f.fixture, policyHeldName)
 	_, err := sr.Choose(context.Background(), rel.ID, f.slots["S01E01"], false, domain.System)
 	var nf *NeedsForceError
-	if !errors.As(err, &nf) || !strings.Contains(strings.Join(nf.Reasons, ";"), "nuked") {
+	if !errors.As(err, &nf) || !strings.Contains(strings.Join(nf.Reasons, ";"), "blocked by policy") {
 		t.Fatalf("Choose without force: %v, want a force request naming the refusal", err)
 	}
 }
@@ -240,12 +240,12 @@ func TestReleasePolicy_DueHoldRejectedNeedsForce(t *testing.T) {
 // The old provider rejects the stock winner A and says nothing of B; B depends on the same batch, so it does not settle once the provider is replaced.
 func TestReleasePolicy_SilentRivalOfRejectedWinnerIsGuarded(t *testing.T) {
 	f := seedShow(t, policyServer(t, policyHeldName, policyNormalName), nil)
-	selectPolicy(t, f, "predb")
+	selectPolicy(t, f, "review-policy")
 	rejectA := func(_ context.Context, _ string, r releasepolicy.Request, _ func() bool) (releasepolicy.Answer, error) {
 		var a releasepolicy.Answer
 		for _, c := range r.Candidates {
 			if c.Name == policyHeldName {
-				a.Candidates = append(a.Candidates, releasepolicy.Advice{ID: c.ID, Gate: releasepolicy.GateReject, Reason: "nuked"})
+				a.Candidates = append(a.Candidates, releasepolicy.Advice{ID: c.ID, Gate: releasepolicy.GateReject, Reason: "blocked by policy"})
 			}
 		}
 		return a, nil
@@ -272,7 +272,7 @@ func TestReleasePolicy_DueWriteRechecksTimerAndRelease(t *testing.T) {
 			grabs := 0
 			sr := &Searcher{Store: f.s, OnChosen: func(context.Context, int64, int64) { grabs++ }}
 			runKind(t, f.fixture, sr, jobs.KindSearchSlot, &domain.Subject{Type: "slot", ID: f.slots["S01E01"]}, nil)
-			selectPolicy(t, f, "predb")
+			selectPolicy(t, f, "review-policy")
 			sr.ReleasePolicy = func(_ context.Context, _ string, r releasepolicy.Request, _ func() bool) (releasepolicy.Answer, error) {
 				exec(t, f.fixture, `UPDATE slots SET next_try_at = NULL`) // another hold took the Slot while we asked
 				var a releasepolicy.Answer

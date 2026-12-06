@@ -30,7 +30,7 @@ func evalWith(t *testing.T, req releasepolicy.Request, reply string) (releasepol
 }
 
 func TestEvaluateReleasePolicyAnswers(t *testing.T) {
-	ok := `{"candidates":[{"id":1,"prefer":true,"badge":"SCENE"},{"id":2,"gate":"hold_auto","reason":"Waiting for a verified scene release"}],"upgrades":[{"candidate":1,"slot":1,"reason":"Verified scene copy"}]}`
+	ok := `{"candidates":[{"id":1,"prefer":true,"badge":"APPROVED"},{"id":2,"gate":"hold_auto","reason":"Waiting for review"}],"upgrades":[{"candidate":1,"slot":1,"reason":"Approved replacement"}]}`
 	a, err := evalWith(t, policyReq(), ok)
 	if err != nil || len(a.Candidates) != 2 || !a.Candidates[0].Prefer || a.Candidates[1].Gate != releasepolicy.GateHoldAuto || len(a.Upgrades) != 1 {
 		t.Fatalf("got %+v, %v", a, err)
@@ -150,8 +150,8 @@ func TestEvaluateReleasePolicyProviderFailures(t *testing.T) {
 	}
 	// A plugin that reports an error.
 	b := newTestBroker(map[string][]string{"pre": {"sources.release-policy"}})
-	stub(t, b, "pre", ReleasePolicy, func(Job) Answer { return Answer{Error: "predb down"} })
-	if _, err := EvaluateReleasePolicy(context.Background(), b, "pre", policyReq()); err == nil || err.Error() != "predb down" {
+	stub(t, b, "pre", ReleasePolicy, func(Job) Answer { return Answer{Error: "review-policy down"} })
+	if _, err := EvaluateReleasePolicy(context.Background(), b, "pre", policyReq()); err == nil || err.Error() != "review-policy down" {
 		t.Errorf("plugin error: %v", err)
 	}
 }

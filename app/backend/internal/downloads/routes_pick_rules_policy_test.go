@@ -119,18 +119,18 @@ func TestPickRulesReleasePolicyAuthorization(t *testing.T) {
 
 	// A member and a plugin cannot choose a provider on create or edit.
 	for _, who := range []string{"member", "plugin", "plugin-owner", "owner-key-write", "owner-local", "none"} {
-		send(t, who, "PUT", url, rulesPUT(t, srv, strconv.FormatInt(id, 10), str("predb")), 403)
+		send(t, who, "PUT", url, rulesPUT(t, srv, strconv.FormatInt(id, 10), str("review-policy")), 403)
 		if got := storedPolicy(t, s, id); got != "" {
 			t.Fatalf("%s set policy %q", who, got)
 		}
-		in := rulesPUT(t, srv, strconv.FormatInt(id, 10), str("predb"))
+		in := rulesPUT(t, srv, strconv.FormatInt(id, 10), str("review-policy"))
 		in = strings.Replace(in, `"name":"`+first["name"].(string)+`"`, `"name":"new `+who+`"`, 1)
 		send(t, who, "POST", srv.URL+"/api/v1/pick-rules", in, 403)
 	}
 
 	// The owner may.
-	send(t, "owner", "PUT", url, rulesPUT(t, srv, strconv.FormatInt(id, 10), str("predb")), 200)
-	if got := storedPolicy(t, s, id); got != "predb" {
+	send(t, "owner", "PUT", url, rulesPUT(t, srv, strconv.FormatInt(id, 10), str("review-policy")), 200)
+	if got := storedPolicy(t, s, id); got != "review-policy" {
 		t.Fatalf("owner policy = %q", got)
 	}
 
@@ -144,8 +144,8 @@ func TestPickRulesReleasePolicyAuthorization(t *testing.T) {
 	if _, err := library.UpdatePickRules(context.Background(), s, id, library.PickRulesInput{Name: cur.Name, Kinds: cur.Kinds, Body: cur.Body}, database.System); err != nil {
 		t.Fatal(err)
 	}
-	if got := storedPolicy(t, s, id); got != "predb" {
-		t.Fatalf("library update left %q, want predb", got)
+	if got := storedPolicy(t, s, id); got != "review-policy" {
+		t.Fatalf("library update left %q, want review-policy", got)
 	}
 	cur.Body.ReleasePolicy = "sneaky"
 	if _, err := library.CreatePickRules(context.Background(), s, library.PickRulesInput{Name: "fresh", Kinds: cur.Kinds, Body: cur.Body}, database.System); err != nil {
@@ -155,22 +155,22 @@ func TestPickRulesReleasePolicyAuthorization(t *testing.T) {
 		t.Fatalf("library create kept an unapproved provider")
 	}
 
-	send(t, "owner-key-admin", "PUT", url, rulesPUT(t, srv, strconv.FormatInt(id, 10), str("predb")), 200)
+	send(t, "owner-key-admin", "PUT", url, rulesPUT(t, srv, strconv.FormatInt(id, 10), str("review-policy")), 200)
 
 	// Omitted keeps it, for anyone; so does sending the same value back.
 	for _, who := range []string{"member", "plugin", "owner"} {
 		send(t, who, "PUT", url, rulesPUT(t, srv, strconv.FormatInt(id, 10), nil), 200)
-		if got := storedPolicy(t, s, id); got != "predb" {
-			t.Fatalf("%s omit left %q, want predb", who, got)
+		if got := storedPolicy(t, s, id); got != "review-policy" {
+			t.Fatalf("%s omit left %q, want review-policy", who, got)
 		}
 	}
-	send(t, "member", "PUT", url, rulesPUT(t, srv, strconv.FormatInt(id, 10), str("predb")), 200)
+	send(t, "member", "PUT", url, rulesPUT(t, srv, strconv.FormatInt(id, 10), str("review-policy")), 200)
 
 	// Nobody but the owner changes or clears it.
 	for _, who := range []string{"member", "plugin", "plugin-owner", "owner-key-write", "owner-local"} {
 		send(t, who, "PUT", url, rulesPUT(t, srv, strconv.FormatInt(id, 10), str("")), 403)
 		send(t, who, "PUT", url, rulesPUT(t, srv, strconv.FormatInt(id, 10), str("other")), 403)
-		if got := storedPolicy(t, s, id); got != "predb" {
+		if got := storedPolicy(t, s, id); got != "review-policy" {
 			t.Fatalf("%s changed policy to %q", who, got)
 		}
 	}
