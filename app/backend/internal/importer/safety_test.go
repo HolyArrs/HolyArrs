@@ -9,6 +9,20 @@ import (
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 )
 
+// rdt-client names a single file without its same-named torrent folder (#1544).
+func TestCandidatesFileInsideSameNamedFolder(t *testing.T) {
+	root := t.TempDir()
+	in := filepath.Join(root, relName+".mkv", relName+".mkv")
+	if err := os.MkdirAll(filepath.Dir(in), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	write(t, in, 10)
+	cands, bad := candidates(root, []domain.SeenFile{{Name: relName + ".mkv", Size: 10}})
+	if len(bad) != 0 || len(cands) != 1 || cands[0].Path != in {
+		t.Fatalf("cands %+v bad %+v", cands, bad)
+	}
+}
+
 func TestCandidatesRefuseNamesOutsideTheDownload(t *testing.T) {
 	root := t.TempDir()
 	write(t, filepath.Join(root, relName+".mkv"), 10)
