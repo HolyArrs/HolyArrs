@@ -159,19 +159,6 @@ func TestSiloLibrariesAndScan(t *testing.T) {
 	}
 }
 
-// Watch state is not read from Silo yet: no Jellyfin-style call is made.
-func TestSiloWatchHistoryNotRead(t *testing.T) {
-	w := newWorld(t)
-	srv, calls := fakeServer(t, "silo", "")
-	l, _ := addSilo(t, w, srv.URL, tok)
-	if err := l.ReadWatchHistory(context.Background()); err != nil {
-		t.Fatal(err)
-	}
-	if cs := calls(); len(cs) != 0 {
-		t.Fatalf("calls %+v", cs)
-	}
-}
-
 func TestSiloIsVideoOnly(t *testing.T) {
 	if !isVideoOnly(domain.MediaServer{Kind: "silo"}) || isVideoOnly(domain.MediaServer{Kind: "jellyfin"}) {
 		t.Fatal("video-only kinds")

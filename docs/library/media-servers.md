@@ -38,7 +38,9 @@ Silo is still before its first stable release, so its API may change. HolyArrs m
 - **Libraries**: movie and TV libraries can be picked and scanned. Mixed libraries are not listed, but their folders still get updates.
 - **Docker and Unraid**: Silo's Unraid template mounts your media under its own path. Set the [path pair](#paths) to match.
 
-People can [sign in with Silo](../users/sign-in.md#sign-in-with-silo-preview), and be linked to their Silo account. Silo does not have an **Open in** button, owned libraries or watch state in HolyArrs yet.
+People can [sign in with Silo](../users/sign-in.md#sign-in-with-silo-preview), and be linked to their Silo account. Silo also gets the [Open in Silo](#address-for-browsers) button and can [count libraries as owned](#count-libraries-as-owned).
+
+- **Watched**: Silo's API has no list of what each account marked as watched, so HolyArrs counts the plays Silo recorded as finished. A title marked as watched by hand in Silo, without playing it to the end, does not count.
 
 ## Choices
 
@@ -52,7 +54,7 @@ Fill **HolyArrs path** and **Same folder on the server** only when the two see f
 
 ### Address for browsers
 
-Jellyfin and Emby only. Enter the address people open the server at on their phone or computer, like `https://jellyfin.example.com`. Library title pages the server has then show an **Open in Jellyfin** (or **Open in Emby**) button that opens the title in the server's web app, in a new tab. Only people who manage the Library see the button. Leave it empty for no button. Plex has no button.
+Jellyfin, Emby and Silo only. Enter the address people open the server at on their phone or computer, like `https://jellyfin.example.com`. Library title pages the server has then show an **Open in Jellyfin** (or **Open in Emby**, **Open in Silo**) button that opens the title in the server's web app, in a new tab. Only people who manage the Library see the button. Leave it empty for no button. Plex has no button.
 
 ### Plex labels
 
@@ -66,7 +68,7 @@ Labels already on a title in Plex stay.
 
 ### Count libraries as owned
 
-Plex, Jellyfin and Emby, all three the same way. On the server's card, select **Count libraries as owned**, switch on the movie and TV libraries to count, and select **Save**. Use it for libraries HolyArrs cannot manage: a debrid mount (zurg, Decypharr, rclone), `.strm` files, or a server on another machine.
+Plex, Jellyfin, Emby and Silo, all the same way. On the server's card, select **Count libraries as owned**, switch on the movie and TV libraries to count, and select **Save**. Use it for libraries HolyArrs cannot manage: a debrid mount (zurg, Decypharr, rclone), `.strm` files, or a server on another machine.
 
 HolyArrs reads every movie and show in those libraries, by the TMDB, TVDB and IMDb ids the server matched them to, right after you save and then every 30 minutes. HolyArrs does not need the files. Each title then:
 
@@ -119,7 +121,7 @@ The card shows the last check or the last error. Each update also lands in [Hist
 | "the browser address must be an http or https link with a host" | Enter the full address with `http://` or `https://` |
 | No Open in button on a title page | The server lacks that title, or its address for browsers is empty, or the server did not answer |
 | A title on the server does not show as owned | The server has no TMDB, TVDB or IMDb id for it (fix the match on the server), or its library is not counted as owned, or the next read has not run yet |
-| "only Plex, Jellyfin and Emby libraries can count as owned" | Kodi, Navidrome and Silo servers are only told to look again; they cannot count as owned |
+| "only Plex, Jellyfin, Emby and Silo libraries can count as owned" | Kodi and Navidrome servers are only told to look again; they cannot count as owned |
 | The server scans, but nothing new shows | The paths differ. Set the path pair |
 | "Another app answered" when testing Silo | The address points at Silo's Jellyfin-compatible port. Use the port of Silo's web app |
 | "Key or password refused" when testing Silo | The key is scoped or not an admin's. Make a full-access key |
@@ -149,6 +151,7 @@ The **Owned titles read** job runs every 30 minutes, one whole pass per server. 
 |---|---|
 | Plex | `/library/sections/{id}/all?includeGuids=1`, a page of 500 at a time, with the ids in each item's Guid tags (and an old agent's guid) |
 | Jellyfin, Emby | `/Items?ParentId={library}&Recursive=true&Fields=ProviderIds`, a page of 500 at a time |
+| Silo | `/api/v2/admin/catalog/items?library_id={library}&type=movie` (or `series`), a page of 200 at a time |
 
 Only the ids are kept, never titles or files. Titles matched by an agent without TMDB, TVDB or IMDb ids (such as AniDB-only anime agents) do not count.
 
