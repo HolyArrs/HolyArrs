@@ -78,3 +78,6 @@ export function moveId(ids: number[], id: number, by: -1 | 1): number[] {
 }
 
 export const strategyWord = (s: Strategy) => t(`mediafiles.storage.strategy.${s}`);
+
+/** What the strategy does, shown under the choice. */
+export const strategyHint = (s: Strategy) => t(`mediafiles.storage.strategyHint.${s}`);

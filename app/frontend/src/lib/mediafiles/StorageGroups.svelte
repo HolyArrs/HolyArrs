@@ -10,7 +10,7 @@
 	import IconButton from '#lib/ui/IconButton.svelte';
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import { ask } from '#lib/ui/ask.svelte.ts';
-	import { draftOfGroup, emptyGroup, groupBody, moveId, otherGroupOf, strategies, strategyWord, type GroupDraft, type PlaceView, type StorageGroup, type StorageGroupList } from './storage-groups.ts';
+	import { draftOfGroup, emptyGroup, groupBody, moveId, otherGroupOf, strategies, strategyHint, strategyWord, type GroupDraft, type PlaceView, type StorageGroup, type StorageGroupList } from './storage-groups.ts';
 
 	type Folder = { id: number; kind: string; label: string; path: string; look_only?: boolean };
 	let { folders = [], canEdit = false }: { folders?: Folder[]; canEdit?: boolean } = $props();
@@ -214,9 +214,11 @@
 			<select class="input" bind:value={draft.strategy} data-testid="storage-strategy">
 				{#each strategies as s (s)}<option value={s}>{strategyWord(s)}</option>{/each}
 			</select>
+			<span class="xs muted" data-testid="storage-strategy-hint">{strategyHint(draft.strategy)}</span>
 		</label>
 		<label class="row-f">{t('mediafiles.storage.minFree')}
 			<input class="input num" type="number" min="0" step="0.1" inputmode="decimal" bind:value={draft.minFreeGB} data-testid="storage-min-free" />
+			<span class="xs muted">{t('mediafiles.storage.minFreeHint')}</span>
 		</label>
 		<label class="cond"><input type="checkbox" bind:checked={draft.enabled} /> {t('mediafiles.storage.enabled')}</label>
 		<fieldset>

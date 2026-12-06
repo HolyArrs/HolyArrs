@@ -80,6 +80,8 @@ Storage groups put Library folders on different drives together, so new titles f
 
 A new group is tried after the others. The chip on each group shows its priority: groups are tried from 1 up. Use **Up** and **Down** on a group to change its place. No two groups share a priority.
 
+While a group holds a folder of a kind, the default folder in **Settings > Title defaults** and **Settings > Requests** reads **Automatic (storage groups)** instead of the first folder: new titles and approved requests with no folder of their own are placed by the groups.
+
 Under the groups, **Where a new title goes now** names the folder the next movie, show or artist would get.
 
 For example, **Main storage** with priority 1 holds `H:` and `I:` with **Most free space**, and **Secondary storage** with priority 2 holds `K:` and `E:` with **Manual: you pick**. New movies go to `H:` or `I:`, whichever has more room. Once neither keeps enough free space, HolyArrs asks you to pick `K:` or `E:`.
