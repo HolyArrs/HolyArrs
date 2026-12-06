@@ -8,6 +8,7 @@ import (
 	"net/http/httptest"
 	"net/url"
 	"slices"
+	"strconv"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -83,7 +84,8 @@ func siloCatalogServer(t *testing.T, gone *atomic.Bool) (*httptest.Server, func(
 			}
 			if q.Get("series_id") == "series-s1" {
 				_, _ = rw.Write([]byte(page("", play("1", "ana", "e-1", "episode", "2025-01-02T03:04:05.000Z", "1", "1"),
-					play("2", "kid", "e-2", "episode", "2025-01-02T03:04:05.000Z", "1", "2"))))
+					play("2", "kid", "e-2", "episode", "2025-01-02T03:04:05.000Z", "1", "2"),
+					play("3", "", "e-3", "episode", "2025-01-02T03:04:05.000Z", "1", "3"))))
 				return
 			}
 			if q.Get("cursor") == "" {
@@ -94,7 +96,7 @@ func siloCatalogServer(t *testing.T, gone *atomic.Bool) (*httptest.Server, func(
 			}
 			_, _ = rw.Write([]byte(page("", play("2", "kid", "e-3", "episode", "2025-01-01T00:00:00.000Z", "1", "3"),
 				play("2", "kid", "e-9", "episode", "2025-01-01T00:00:00.000Z", "1", "1"),
-				play("3", "", "movie-tmdb-1", "movie", "2025-01-01T00:00:00.000Z", "null", "null"))))
+				play("3", "", "movie-tmdb-603", "movie", "2025-01-01T00:00:00.000Z", "null", "null"))))
 		default:
 			rw.WriteHeader(http.StatusNotFound)
 		}
@@ -105,7 +107,7 @@ func siloCatalogServer(t *testing.T, gone *atomic.Bool) (*httptest.Server, func(
 
 // Silo's finished plays are the watch history: a movie played twice counts
 // twice, episodes find their show through the catalog, and plays of titles
-// not in the Library are left out.
+// not in the Library, or by accounts deleted on Silo, are left out.
 func TestSiloWatchHistory(t *testing.T) {
 	w := newWorld(t)
 	ctx := context.Background()
@@ -124,7 +126,8 @@ func TestSiloWatchHistory(t *testing.T) {
 	}
 }
 
-// A show's season pack counts the episodes anyone on Silo finished.
+// A show's season pack counts the episodes anyone on Silo finished, but not
+// plays by an account deleted on Silo.
 func TestSiloAdvancePacks(t *testing.T) {
 	w := newWorld(t)
 	ctx := context.Background()
@@ -197,5 +200,34 @@ func TestSiloPagedCursorLoop(t *testing.T) {
 	err := l.siloPaged(context.Background(), m, "/api/v2/admin/catalog/items", url.Values{}, func(json.RawMessage) error { return nil })
 	if err == nil || !strings.Contains(err.Error(), "same pages") || calls.Load() != 3 {
 		t.Fatalf("err %v after %d calls", err, calls.Load())
+	}
+}
+
+// Episode lookups send at most siloIDsPerCall ids per call, so the URL stays
+// short enough for a reverse proxy in front of Silo.
+func TestSiloSeriesOfBatches(t *testing.T) {
+	w := newWorld(t)
+	var mu sync.Mutex
+	var sizes []int
+	srv := httptest.NewServer(http.HandlerFunc(func(rw http.ResponseWriter, r *http.Request) {
+		ids := r.URL.Query()["content_ids"]
+		mu.Lock()
+		sizes = append(sizes, len(ids))
+		mu.Unlock()
+		items := make([]string, len(ids))
+		for i, id := range ids {
+			items[i] = `{"content_id":"` + id + `","type":"episode","series_id":"s"}`
+		}
+		_, _ = rw.Write([]byte(`{"items":[` + strings.Join(items, ",") + `],"page":{"has_more":false}}`))
+	}))
+	t.Cleanup(srv.Close)
+	l, m := addSilo(t, w, srv.URL, tok)
+	var eps []string
+	for i := range 250 {
+		eps = append(eps, "episode-tvdb-"+strconv.Itoa(10000000+i))
+	}
+	got, err := l.siloSeriesOf(context.Background(), m, eps)
+	if err != nil || len(got) != 250 || !slices.Equal(sizes, []int{100, 100, 50}) {
+		t.Fatalf("got %d, err %v, calls %v", len(got), err, sizes)
 	}
 }

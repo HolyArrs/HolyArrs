@@ -115,13 +115,18 @@ func (l *Linker) siloItems(ctx context.Context, m domain.MediaServer, typ string
 	return out, err
 }
 
-// siloSeriesOf maps episode content ids to their series' content ids, 200
-// at a time.
+// siloIDsPerCall is how many episode ids one catalog lookup sends. Silo takes
+// 200, but 200 ids make a URL near the 8 KB a reverse proxy in front of it
+// often allows; 100 stays well under.
+const siloIDsPerCall = 100
+
+// siloSeriesOf maps episode content ids to their series' content ids,
+// siloIDsPerCall at a time.
 func (l *Linker) siloSeriesOf(ctx context.Context, m domain.MediaServer, episodes []string) (map[string]string, error) {
 	out := map[string]string{}
-	for start := 0; start < len(episodes); start += siloPage {
+	for start := 0; start < len(episodes); start += siloIDsPerCall {
 		q := url.Values{"type": {"episode"}}
-		for _, e := range episodes[start:min(start+siloPage, len(episodes))] {
+		for _, e := range episodes[start:min(start+siloIDsPerCall, len(episodes))] {
 			q.Add("content_ids", e)
 		}
 		err := l.siloPaged(ctx, m, "/api/v2/admin/catalog/items", q, func(raw json.RawMessage) error {
@@ -153,7 +158,8 @@ type siloPlay struct {
 }
 
 // siloPlays reads Silo's completed plays, of one series (series; "" for
-// every title).
+// every title). Plays by an account deleted on Silo, which come with no
+// username, are left out, as a deleted Jellyfin or Emby user drops out.
 func (l *Linker) siloPlays(ctx context.Context, m domain.MediaServer, series string, fn func(siloPlay)) error {
 	q := url.Values{"completed": {"true"}}
 	if series != "" {
@@ -165,7 +171,7 @@ func (l *Linker) siloPlays(ctx context.Context, m domain.MediaServer, series str
 			return errors.New("the server's answer was not a play list")
 		}
 		for _, p := range plays {
-			if p.UserID != "" && p.MediaItemID != "" {
+			if p.UserID != "" && p.Username != "" && p.MediaItemID != "" {
 				fn(p)
 			}
 		}
@@ -194,9 +200,7 @@ func (l *Linker) siloWatchPass(ctx context.Context, m domain.MediaServer, keys m
 	p := newWatchPass()
 	var episodes []siloPlay
 	err := l.siloPlays(ctx, m, "", func(pl siloPlay) {
-		if pl.Username != "" {
-			p.names[pl.UserID] = pl.Username
-		}
+		p.names[pl.UserID] = pl.Username
 		at := pl.EndedAt.UTC()
 		switch pl.MediaType {
 		case "movie":
