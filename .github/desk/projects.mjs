@@ -17,9 +17,8 @@ export const isRelease = (m) => !!m && m.state === 'OPEN' && /^\d+\.\d+\.\d+$/.t
 
 // Issues in this repo carry the Desk and Roadmap issue fields, and the boards
 // group them by those fields. The bot never writes a board Status for them, so
-// a move shows as one line on the issue, not two. They stay off the Dashboard
-// (the repo's Issues views show them) and go on the Roadmap only with a Roadmap
-// value. Pull requests and issues in the other repos have no fields: they live
+// a move shows as one line on the issue, not two. They are on the Dashboard
+// (its Issues view groups by Desk) and on the Roadmap only with a Roadmap value. Pull requests and issues in the other repos have no fields: they live
 // on the Dashboard by Status as before.
 export const MAIN_REPO = `${ORG}/HolyArrs`;
 
@@ -31,7 +30,7 @@ export function place(item) {
     const release = isRelease(item.milestone);
     return { dashboard: release ? 'Fixing' : 'New', roadmap: null, fieldOnly: false };
   }
-  if (item.repo === MAIN_REPO) return { dashboard: null, roadmap: item.roadmap ?? null, fieldOnly: true };
+  if (item.repo === MAIN_REPO) return { dashboard: item.desk ?? 'New', roadmap: item.roadmap ?? null, fieldOnly: true };
   return { dashboard: item.desk ?? 'New', roadmap: item.roadmap ?? null, fieldOnly: false };
 }
 
@@ -45,8 +44,6 @@ export function plan(openItems, current, which) {
     const want = where[which];
     const have = byContent.get(it.id);
     if (!have) { if (want) add.push({ contentId: it.id, status: where.fieldOnly ? null : want, label: it.label }); continue; }
-    // A field-only issue left on the Dashboard from before: archive the card (no timeline line).
-    if (which === 'dashboard' && where.fieldOnly) { archive.push({ itemId: have.itemId, label: it.label }); continue; }
     if (where.fieldOnly) continue;
     // An issue with no Roadmap value keeps whatever the Roadmap shows.
     if (want && have.status !== want) move.push({ itemId: have.itemId, status: want, from: have.status, label: it.label });
@@ -67,6 +64,7 @@ const PROJECT = `query($org:String!,$n:Int!,$cursor:String){ organization(login:
     content{ __typename ... on Issue { id number state repository{nameWithOwner} } ... on PullRequest { id number state repository{nameWithOwner} } } } } } } }`;
 const ADD = `mutation($p:ID!,$c:ID!){ addProjectV2ItemById(input:{projectId:$p,contentId:$c}){ item{ id } } }`;
 const SET = `mutation($p:ID!,$i:ID!,$f:ID!,$o:String!){ updateProjectV2ItemFieldValue(input:{projectId:$p,itemId:$i,fieldId:$f,value:{singleSelectOptionId:$o}}){ projectV2Item{ id } } }`;
+const UNARCHIVE = `mutation($p:ID!,$i:ID!){ unarchiveProjectV2Item(input:{projectId:$p,itemId:$i}){ item{ id } } }`;
 const ARCHIVE = `mutation($p:ID!,$i:ID!){ archiveProjectV2Item(input:{projectId:$p,itemId:$i}){ item{ id } } }`;
 
 const labelOf = (n) => `${n.repository?.nameWithOwner?.split('/')[1] ?? '?'}#${n.number}`;
@@ -132,6 +130,8 @@ export async function syncProjects(github, { dry = false, log = console.log } = 
       log(`${name}: add ${a.label}${a.status ? ` as ${a.status}` : ''}`);
       if (dry) continue;
       const itemId = (await write(github, ADD, { p: proj.id, c: a.contentId })).addProjectV2ItemById.item.id;
+      // A card archived earlier comes back from ADD still archived; bring it back. No-op otherwise.
+      if (a.status === null) await write(github, UNARCHIVE, { p: proj.id, i: itemId }).catch(() => {});
       if (a.status) await write(github, SET, { p: proj.id, i: itemId, f: proj.fieldId, o: option(a.status) });
     }
     for (const m of p.move) {

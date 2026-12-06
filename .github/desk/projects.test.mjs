@@ -21,9 +21,9 @@ test('test_pr_is_on_dashboard_only', () => {
   assert.deepEqual(place({ isPR: true, milestone: rel }), { dashboard: 'Fixing', roadmap: null, fieldOnly: false });
 });
 
-test('test_main_repo_issue_is_field_only_and_off_dashboard', () => {
-  assert.deepEqual(place({ isPR: false, repo: MAIN, desk: 'Reply', roadmap: 'Bugs' }), { dashboard: null, roadmap: 'Bugs', fieldOnly: true });
-  assert.deepEqual(place({ isPR: false, repo: MAIN, desk: null, roadmap: null }), { dashboard: null, roadmap: null, fieldOnly: true });
+test('test_main_repo_issue_is_field_only_on_dashboard', () => {
+  assert.deepEqual(place({ isPR: false, repo: MAIN, desk: 'Reply', roadmap: 'Bugs' }), { dashboard: 'Reply', roadmap: 'Bugs', fieldOnly: true });
+  assert.deepEqual(place({ isPR: false, repo: MAIN, desk: null, roadmap: null }), { dashboard: 'New', roadmap: null, fieldOnly: true });
 });
 
 test('test_other_repo_issue_follows_fields_by_status', () => {
@@ -50,7 +50,7 @@ test('test_roadmap_adds_main_issue_without_status_and_never_moves_it', () => {
   assert.deepEqual(p.archive.map((x) => x.itemId), ['iX']); // unreadable content is left alone
 });
 
-test('test_dashboard_archives_main_issue_cards_and_moves_the_rest', () => {
+test('test_dashboard_adds_main_issue_without_status_and_never_moves_it', () => {
   const open = [
     { id: 'M', isPR: false, repo: MAIN, desk: 'Reply', label: 'm' },
     { id: 'N', isPR: false, repo: MAIN, desk: 'New', label: 'n' },
@@ -62,9 +62,9 @@ test('test_dashboard_archives_main_issue_cards_and_moves_the_rest', () => {
     { itemId: 'iB', contentId: 'B', open: true, status: 'New' },
   ];
   const p = plan(open, current, 'dashboard');
-  assert.deepEqual(p.add.map((x) => [x.contentId, x.status]), [['O', 'Reply']]); // N is not added
-  assert.deepEqual(p.move.map((x) => [x.itemId, x.status]), [['iB', 'Fixing']]);
-  assert.deepEqual(p.archive.map((x) => x.itemId), ['iM']);
+  assert.deepEqual(p.add.map((x) => [x.contentId, x.status]), [['N', null], ['O', 'Reply']]);
+  assert.deepEqual(p.move.map((x) => [x.itemId, x.status]), [['iB', 'Fixing']]); // M keeps its card, Status untouched
+  assert.deepEqual(p.archive, []);
 });
 
 function fake({ deny = false } = {}) {
@@ -98,8 +98,9 @@ function fake({ deny = false } = {}) {
 test('test_sync_writes_both_projects', async () => {
   const gh = fake();
   const r = await syncProjects(gh, { log: () => {} });
-  // Dashboard: only the PR (main-repo issue stays off). Roadmap: only the issue, with no Status write.
-  assert.deepEqual(r, { Dashboard: { added: 1, moved: 0, archived: 1 }, Roadmap: { added: 1, moved: 0, archived: 1 } });
+  // Dashboard: the PR and the issue. Roadmap: only the issue. No Status write for the issue anywhere.
+  assert.deepEqual(r, { Dashboard: { added: 2, moved: 0, archived: 1 }, Roadmap: { added: 1, moved: 0, archived: 1 } });
+  assert.ok(!gh.writes.some((w) => w[0] === 'updateProjectV2ItemFieldValue' && /Reply|Bugs/.test(w[2])));
   assert.ok(gh.writes.some((w) => w[0] === 'updateProjectV2ItemFieldValue' && w[2] === '1-New'));
   assert.ok(!gh.writes.some((w) => w[0] === 'updateProjectV2ItemFieldValue' && w[1] === 'P2'));
   assert.ok(gh.writes.some((w) => w[0] === 'addProjectV2ItemById' && w[1] === 'P2' && w[2] === 'I1'));
