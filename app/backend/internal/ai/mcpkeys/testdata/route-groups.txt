@@ -358,6 +358,7 @@ GET /importlistexclusion/paged see
 GET /indexer see
 GET /indexer/schema see
 GET /indexer/{id} see
+GET /language see
 GET /languageprofile see
 GET /lidarr/ see
 GET /live see
@@ -378,6 +379,7 @@ GET /plex-done admin
 GET /qualitydefinition see
 GET /qualitydefinition/{id} see
 GET /qualityprofile see
+GET /qualityprofile/schema see
 GET /qualityprofile/{id} see
 GET /queue see
 GET /queue/details see
