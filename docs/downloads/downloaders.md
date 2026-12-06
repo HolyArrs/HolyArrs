@@ -247,6 +247,7 @@ More in [Troubleshooting](../../help/troubleshooting/).
 - Torrent Releases go to torrent Downloaders, Usenet Releases to Usenet.
 - Lowest priority number first. Equal numbers take turns.
 - Paused and resting Downloaders are skipped.
+- If every Downloader that could take a Release is resting, the send is not given up. It waits and is tried again once the first one is back.
 - If one refuses a Release, the next of the same kind is tried (**Try the next Downloader**).
 - Sends to one Downloader are spaced 2 s apart by default.
 - Tags must match. Untagged titles go to untagged Downloaders.
