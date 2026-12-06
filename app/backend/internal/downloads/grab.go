@@ -473,7 +473,9 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 // giveUp frees a Slot whose grab ended without a send: back to wanted, so a
 // search can choose again. turnDown also turns the Release down, since it can
 // never be sent, and searches the Slot again at once. A Slot that moved on
-// meanwhile is left as it is.
+// meanwhile is left as it is. Without turnDown the Release is passed over once
+// no Slot is chosen for it and no Download came of it, so it no longer reads as
+// sent and a search can pick it again.
 func (m *Manager) giveUp(ctx context.Context, slotID, releaseID int64, reason string, turnDown bool, by domain.Actor) {
 	m.giveUpOne(ctx, slotID, releaseID, reason, turnDown, by)
 	// A season pack is one grab for many Slots: the others chosen for the same
@@ -515,6 +517,12 @@ func (m *Manager) giveUpOne(ctx context.Context, slotID, releaseID int64, reason
 				"could not be sent: "+reason, database.FormatTime(m.now()), releaseID); err != nil {
 				return err
 			}
+		} else if _, err := tx.ExecContext(ctx, `UPDATE releases SET state = 'passed_over', hold_until = NULL, updated_at = ?, updated_by = ?
+			WHERE id = ? AND state = 'chosen'
+			AND NOT EXISTS (SELECT 1 FROM slots WHERE chosen_release_id = releases.id)
+			AND NOT EXISTS (SELECT 1 FROM downloads WHERE release_id = releases.id)`,
+			database.FormatTime(m.now()), actorJSONText(by), releaseID); err != nil {
+			return err
 		}
 		freed = true
 		return mediafiles.MoveSlotTx(tx, slotID, mediafiles.SlotWanted, "not sent: "+reason, by)
