@@ -2493,6 +2493,14 @@
             ],
             "type": "string"
           },
+          "look_again_deleted_episodes": {
+            "description": "Make an episode whose file a rescan finds deleted from disk wanted again. Not with unkeep_deleted_episodes.",
+            "type": "boolean"
+          },
+          "look_again_deleted_movies": {
+            "description": "Make a movie whose file a rescan finds deleted from disk wanted again. Not with unkeep_deleted_movies.",
+            "type": "boolean"
+          },
           "min_free_mb": {
             "description": "Free space an import must leave on the disk.",
             "minimum": 100,
