@@ -383,5 +383,6 @@
 	"plugins.testBadge": "Test version",
 	"plugins.testOnToast": "{name} will get test versions",
 	"plugins.testOffToast": "{name} will get normal versions",
-	"plugins.testFailed": "Couldn't change test versions"
+	"plugins.testFailed": "Couldn't change test versions",
+	"plugins.opensOutside": "(opens {host} outside HolyArrs)"
 }
