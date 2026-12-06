@@ -7336,6 +7336,10 @@
           "autoplay_trailers": {
             "description": "Heroes and hover cards play a muted trailer by themselves. Default true. Never for Kid accounts or with Reduce motion.",
             "type": "boolean"
+          },
+          "discreet_signin": {
+            "description": "Show a plain sign-in page and hide artwork, the logo and remembered accounts. Default false.",
+            "type": "boolean"
           }
         },
         "type": "object"
@@ -13105,7 +13109,7 @@
     },
     "/api/v1/auth/state": {
       "get": {
-        "description": "Whether the owner exists yet, which sign-in ways are on and min_password_length (the shortest new password allowed); open to everyone.",
+        "description": "Whether the owner exists, which sign-in ways are enabled, the minimum password length and whether discreet sign-in is enabled. Open to everyone.",
         "operationId": "authState",
         "responses": {
           "200": {
@@ -31462,7 +31466,7 @@
     },
     "/api/v1/settings/ui": {
       "get": {
-        "description": "App-wide settings every browser reads, today whether trailers play by themselves.",
+        "description": "App-wide appearance settings, including trailer autoplay and discreet sign-in.",
         "operationId": "getUISettings",
         "responses": {
           "200": {

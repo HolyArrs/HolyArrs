@@ -547,6 +547,7 @@ disc_folder_pattern
 disc_folders
 discord
 discord_id
+discreet_signin
 discs
 diskspace1
 diskspace2

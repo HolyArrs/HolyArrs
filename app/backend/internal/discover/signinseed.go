@@ -57,6 +57,9 @@ type signinSeedState struct {
 // art or its thumbnails are not ready yet (then their build starts in the
 // background and the page is served without waiting).
 func (s *Signin) signinSeedJSON(ctx context.Context) []byte {
+	if s.discreet(ctx) {
+		return []byte(`{"discreet":true}`)
+	}
 	if s.Store == nil {
 		return nil
 	}
