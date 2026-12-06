@@ -358,6 +358,7 @@ GET /importlistexclusion/paged auth=unlisted scope=admin assurance=false part=-
 GET /indexer auth=unlisted scope=admin assurance=false part=-
 GET /indexer/schema auth=unlisted scope=admin assurance=false part=-
 GET /indexer/{id} auth=unlisted scope=admin assurance=false part=-
+GET /language auth=unlisted scope=admin assurance=false part=-
 GET /languageprofile auth=unlisted scope=admin assurance=false part=-
 GET /lidarr/ auth=manage_library scope=compat assurance=false part=music
 GET /live auth=signed_in scope=read assurance=false part=core
@@ -378,6 +379,7 @@ GET /plex-done auth=self scope=read assurance=false part=core
 GET /qualitydefinition auth=unlisted scope=admin assurance=false part=-
 GET /qualitydefinition/{id} auth=unlisted scope=admin assurance=false part=-
 GET /qualityprofile auth=unlisted scope=admin assurance=false part=-
+GET /qualityprofile/schema auth=unlisted scope=admin assurance=false part=-
 GET /qualityprofile/{id} auth=unlisted scope=admin assurance=false part=-
 GET /queue auth=unlisted scope=admin assurance=false part=-
 GET /queue/details auth=unlisted scope=admin assurance=false part=-

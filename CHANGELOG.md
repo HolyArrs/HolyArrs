@@ -3,6 +3,8 @@
 All notable changes to HolyArrs are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+### Fixed
+- Recyclarr can sync formats and profiles through the old-app API: it gets the profile template and the language list it reads first. ([#1563](https://github.com/HolyArrs/HolyArrs/issues/1563)) [@ahatzz11]
 
 ## [1.3.28] - 2026-12-05
 ### Added
