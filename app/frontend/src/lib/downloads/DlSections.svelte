@@ -5,7 +5,7 @@
 	import Icon from '#lib/ui/Icon.svelte';
 	import Menu, { type MenuItem } from '#lib/ui/Menu.svelte';
 	import { COL, MAX_W, MIN_W, move, quality, sortRows, visible, type ColId } from './columns.ts';
-	import { PRIORITIES, byHandPath, clientOk, mayRemove, paneExtras, rowItems, usenetQueued, type Priority, type RowItem } from './rowmenu.ts';
+	import { PRIORITIES, byHandPath, clientOk, mayRemove, paneExtras, rowItems, saysCannotChange, usenetQueued, type Priority, type RowItem } from './rowmenu.ts';
 	import DlBar from './DlBar.svelte';
 	import DlStatus from './DlStatus.svelte';
 	import DlMorePop from './DlMorePop.svelte';
@@ -302,7 +302,7 @@
 	}
 	function rowMenu(r: DownloadRow): MenuItem[] {
 		const items = menuItems(r, rowItems(r).filter((k) => k !== 'retry' || mayEdit(r)));
-		if (!r.can_act && !r.can_import && !r.import_folder) items.unshift({ kind: 'heading', label: t('downloads.act.cannotChange') });
+		if (saysCannotChange(r)) items.unshift({ kind: 'heading', label: t('downloads.act.cannotChange') });
 		return items;
 	}
 	// The pane menu is the row's list minus what the pane shows as buttons, plus a torrent's checks, force start, sheets and Mark failed.
