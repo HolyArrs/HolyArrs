@@ -7,6 +7,9 @@ All notable changes to HolyArrs are listed here. The format follows [Keep a Chan
 - Silo can be added as a media server, as a preview: HolyArrs tells it about new, renamed and deleted folders. ([#1202](https://github.com/HolyArrs/HolyArrs/issues/1202))
 - Sign in with Silo, and link people to their Silo accounts; people whose Silo account was deleted are turned off. ([#1202](https://github.com/HolyArrs/HolyArrs/issues/1202))
 
+### Added
+- AI apps can list and resolve stuck imports through MCP. ([#1522](https://github.com/HolyArrs/HolyArrs/pull/1522))
+
 ## [1.3.27] - 2026-12-04
 ### Added
 - Library stats lists the files behind every count, with sizes and links to each title. ([#1478](https://github.com/HolyArrs/HolyArrs/issues/1478))
