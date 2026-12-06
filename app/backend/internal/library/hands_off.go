@@ -18,14 +18,24 @@ var folderErrs = map[string][2]error{
 }
 
 // TitleFolder picks the Library folder a new title of kind (movie, show or
-// music) goes into: id when given, else the first real folder of the kind.
-// In hands-off mode a title with no folder of its kind goes under the
-// stand-in folder, and hands is true: the folder is never checked on disk,
-// since nothing is written there.
-func TitleFolder(ctx context.Context, s *database.Store, id int64, kind string, by domain.Actor) (lf mediafiles.LibraryFolder, hands bool, err error) {
+// music) goes into: id when given (a pick by hand always wins), else the
+// storage groups' pick (see PlaceNewTitle), else the first real folder of
+// the kind when no storage group holds one. rules is the Pick rules the add
+// asked for (0: none), downloadPaths the Downloader folders; both only count
+// for the storage groups. In hands-off mode a title with no folder of its
+// kind goes under the stand-in folder, and hands is true: the folder is never
+// checked on disk, since nothing is written there. Hands-off mode places
+// nothing, so it leaves the storage groups out too.
+func TitleFolder(ctx context.Context, s *database.Store, id int64, kind string, rules int64, downloadPaths []string, by domain.Actor) (lf mediafiles.LibraryFolder, hands bool, err error) {
 	db := s.Read()
 	hands = parts.HandsOff(ctx, db)
 	errs := folderErrs[kind]
+	if id == 0 && !hands {
+		p, err := PlaceNewTitle(ctx, s, PlaceRequest{Kind: kind, PickRulesID: rules, DownloadPaths: downloadPaths}, false)
+		if err != nil || p.Used {
+			return p.Folder, false, err
+		}
+	}
 	if id == 0 {
 		lf, found, err := mediafiles.FirstRealFolder(ctx, db, kind)
 		if err != nil {

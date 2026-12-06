@@ -2507,5 +2507,6 @@
 	"server.downloads.removal-cancelled-the-download-stays-in": "Penghapusan dibatalkan; unduhan tetap ada di {name}",
 	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} pilihan album belum ada di sini, jadi dilewati: {names}. Setelah muncul, atur di halaman artis",
 	"server.subtitles.put-back-the-timing-of-from": "Waktu {rel} dikembalikan seperti sebelum perbaikan sinkron",
-	"server.shows.keep-up-to-date-only-episodes": "{name}: Jaga tetap mutakhir hanya episode yang Anda punya"
+	"server.shows.keep-up-to-date-only-episodes": "{name}: Jaga tetap mutakhir hanya episode yang Anda punya",
+	"server.library.send-kind-movie-show-or-music": "kirim ?kind=movie, show atau music"
 }

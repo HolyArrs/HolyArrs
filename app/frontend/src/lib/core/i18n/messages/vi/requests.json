@@ -626,5 +626,7 @@
 	"requests.addShow.selectAll": "Chọn tất cả",
 	"requests.addShow.clearAll": "Bỏ chọn tất cả",
 	"requests.addShow.asked": "Đã yêu cầu",
-	"requests.addShow.pickOne": "Chọn một phần"
+	"requests.addShow.pickOne": "Chọn một phần",
+	"requests.add.autoFolder": "Tự động (nhóm lưu trữ)",
+	"requests.add.mainFolder": "Cùng thư mục với bản chính"
 }

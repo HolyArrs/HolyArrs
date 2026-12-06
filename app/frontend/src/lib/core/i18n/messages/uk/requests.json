@@ -626,5 +626,7 @@
 	"requests.addShow.selectAll": "Вибрати всі",
 	"requests.addShow.clearAll": "Зняти всі",
 	"requests.addShow.asked": "Запитано",
-	"requests.addShow.pickOne": "Виберіть сезон"
+	"requests.addShow.pickOne": "Виберіть сезон",
+	"requests.add.autoFolder": "Автоматично (групи зберігання)",
+	"requests.add.mainFolder": "Та сама тека, що й для основної копії"
 }

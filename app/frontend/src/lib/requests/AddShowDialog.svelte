@@ -5,7 +5,7 @@
 	import Button from '#lib/ui/Button.svelte';
 	import TagInput from '#lib/ui/TagInput.svelte';
 	import { MetadataNotice } from '#lib/metadata/index.ts';
-	import { needsFolder, secondVersion, builtInDefaults, startChoices, savedDefaults, saveSearchChoice } from '../mediafiles/index.ts';
+	import { needsFolder, secondVersion, builtInDefaults, startChoices, savedDefaults, saveSearchChoice, autoFolder, grouped, folderToSend } from '../mediafiles/index.ts';
 	import { detailsSources, episodeOrders, seasonChoices, seasonName, seasonWords } from '../shows/index.ts';
 	import { seasonRows, selectAll } from './season-list.ts';
 	import { askInfo, wantDetails } from './details.svelte.ts';
@@ -154,7 +154,7 @@
 			const r = await api.post<{ title: TitleView }>('/shows', {
 				id: idOf(picked),
 				follow,
-				library_folder_id: folderId,
+				library_folder_id: folderToSend(folderId),
 				pick_rules_id: rulesId,
 				keep_up_to_date: keep,
 				search_on_add: choose ? false : searchOnAdd,
@@ -162,7 +162,7 @@
 				new_seasons: seasons === 'pilot' ? 'none' : seasons === 'future' ? 'all' : newSeasons,
 				episode_order: order,
 				details_source: source,
-				more_versions: more ? [{ label: moreLabel.trim(), pick_rules_id: moreRules, library_folder_id: moreFolder }] : [],
+				more_versions: more ? [{ label: moreLabel.trim(), pick_rules_id: moreRules, library_folder_id: folderToSend(moreFolder) }] : [],
 				tags
 			});
 			if (!choose) void saveSearchChoice('show', searchOnAdd);
@@ -195,6 +195,7 @@
 				{#if showFolders.length}<div class="field">
 					<label for="show-folder">{t('requests.add.folder')}</label>
 					<select id="show-folder" class="input" bind:value={folderId} onchange={() => chooseRules(folderId)}>
+						{#if grouped(folders, 'show')}<option value={autoFolder}>{t('requests.add.autoFolder')}</option>{/if}
 						{#each showFolders as f (f.id)}
 							<option value={f.id}>{f.label || f.path} ({f.path})</option>
 						{/each}
@@ -286,9 +287,10 @@
 						{#if showFolders.length}<div class="field">
 							<label for="show-more-folder">{t('requests.add.moreFolder')}</label>
 							<select id="show-more-folder" class="input" bind:value={moreFolder}>
+								{#if grouped(folders, 'show')}<option value={autoFolder}>{t('requests.add.mainFolder')}</option>{/if}
 								{#each showFolders as f (f.id)}<option value={f.id}>{f.label || f.path} ({f.path})</option>{/each}
 							</select>
-							{#if moreFolder === folderId}<span class="hint">{t('requests.addShow.sameFolder', { label: moreLabel.trim() || '4K' })}</span>{/if}
+							{#if moreFolder === folderId || moreFolder === autoFolder}<span class="hint">{t('requests.addShow.sameFolder', { label: moreLabel.trim() || '4K' })}</span>{/if}
 						</div>{/if}
 					</fieldset>
 				{/if}

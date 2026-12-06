@@ -626,5 +626,7 @@
 	"requests.addShow.selectAll": "Velg alle",
 	"requests.addShow.clearAll": "Fjern alle",
 	"requests.addShow.asked": "Forespurt",
-	"requests.addShow.pickOne": "Velg en sesong"
+	"requests.addShow.pickOne": "Velg en sesong",
+	"requests.add.autoFolder": "Automatisk (lagringsgrupper)",
+	"requests.add.mainFolder": "Samme mappe som hovedkopien"
 }

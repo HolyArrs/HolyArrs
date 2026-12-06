@@ -626,5 +626,7 @@
 	"requests.addShow.selectAll": "Seleziona tutto",
 	"requests.addShow.clearAll": "Deseleziona tutto",
 	"requests.addShow.asked": "Richiesta",
-	"requests.addShow.pickOne": "Scegli una stagione"
+	"requests.addShow.pickOne": "Scegli una stagione",
+	"requests.add.autoFolder": "Automatico (gruppi di archiviazione)",
+	"requests.add.mainFolder": "Stessa cartella della copia principale"
 }

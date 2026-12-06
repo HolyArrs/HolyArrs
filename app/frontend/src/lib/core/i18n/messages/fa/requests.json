@@ -626,5 +626,7 @@
 	"requests.addShow.selectAll": "انتخاب همه",
 	"requests.addShow.clearAll": "پاک کردن همه",
 	"requests.addShow.asked": "درخواست‌شده",
-	"requests.addShow.pickOne": "یک فصل انتخاب کنید"
+	"requests.addShow.pickOne": "یک فصل انتخاب کنید",
+	"requests.add.autoFolder": "خودکار (گروه‌های ذخیره‌سازی)",
+	"requests.add.mainFolder": "همان پوشهٔ نسخهٔ اصلی"
 }

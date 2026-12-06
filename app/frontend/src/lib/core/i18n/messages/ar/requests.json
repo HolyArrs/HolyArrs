@@ -626,5 +626,7 @@
 	"requests.addShow.selectAll": "تحديد الكل",
 	"requests.addShow.clearAll": "مسح الكل",
 	"requests.addShow.asked": "مطلوب",
-	"requests.addShow.pickOne": "اختر موسمًا"
+	"requests.addShow.pickOne": "اختر موسمًا",
+	"requests.add.autoFolder": "تلقائي (مجموعات التخزين)",
+	"requests.add.mainFolder": "نفس مجلد النسخة الرئيسية"
 }

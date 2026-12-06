@@ -626,5 +626,7 @@
 	"requests.addShow.selectAll": "すべて選択",
 	"requests.addShow.clearAll": "すべて解除",
 	"requests.addShow.asked": "リクエスト済み",
-	"requests.addShow.pickOne": "シーズンを選んでください"
+	"requests.addShow.pickOne": "シーズンを選んでください",
+	"requests.add.autoFolder": "自動（ストレージグループ）",
+	"requests.add.mainFolder": "メインのコピーと同じフォルダー"
 }

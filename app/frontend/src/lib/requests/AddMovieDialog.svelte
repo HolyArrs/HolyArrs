@@ -5,7 +5,7 @@
 	import Button from '#lib/ui/Button.svelte';
 	import TagInput from '#lib/ui/TagInput.svelte';
 	import { MetadataNotice } from '#lib/metadata/index.ts';
-	import { needsFolder, loadChoices, saveChoices, secondVersion, builtInDefaults, gateChoices as gates, startChoices, savedDefaults, saveSearchChoice } from '../mediafiles/index.ts';
+	import { needsFolder, loadChoices, saveChoices, secondVersion, builtInDefaults, gateChoices as gates, startChoices, savedDefaults, saveSearchChoice, autoFolder, grouped, folderToSend } from '../mediafiles/index.ts';
 	import type { TitleDefaults } from '../mediafiles/index.ts';
 	import { to } from '../core/paths.ts';
 	import { api, message } from '../core/api.ts';
@@ -122,12 +122,12 @@
 			const r = await api.post<{ title: TitleView }>('/titles', {
 				id: `tmdb:${picked.ids.tmdb}`,
 				follow,
-				library_folder_id: folderId,
+				library_folder_id: folderToSend(folderId),
 				pick_rules_id: rulesId,
 				release_gate: gate,
 				keep_up_to_date: keep,
 				search_on_add: choose ? false : searchOnAdd,
-				more_versions: more ? [{ label: moreLabel.trim(), pick_rules_id: moreRules, library_folder_id: moreFolder }] : [],
+				more_versions: more ? [{ label: moreLabel.trim(), pick_rules_id: moreRules, library_folder_id: folderToSend(moreFolder) }] : [],
 				tags
 			});
 			if (!choose) void saveSearchChoice('movie', searchOnAdd);
@@ -161,6 +161,7 @@
 				{#if movieFolders.length}<div class="field">
 					<label for="folder">{t('requests.add.folder')}</label>
 					<select id="folder" class="input" bind:value={folderId} onchange={() => chooseRulesFor(folderId)}>
+						{#if grouped(folders, 'movie')}<option value={autoFolder}>{t('requests.add.autoFolder')}</option>{/if}
 						{#each movieFolders as f (f.id)}
 							<option value={f.id}>{f.label || f.path} ({f.path})</option>
 						{/each}
@@ -218,11 +219,12 @@
 						{#if movieFolders.length}<div class="field">
 							<label for="more-folder">{t('requests.add.moreFolder')}</label>
 							<select id="more-folder" class="input" bind:value={moreFolder}>
+								{#if grouped(folders, 'movie')}<option value={autoFolder}>{t('requests.add.mainFolder')}</option>{/if}
 								{#each movieFolders as f (f.id)}
 									<option value={f.id}>{f.label || f.path} ({f.path})</option>
 								{/each}
 							</select>
-							{#if moreFolder === folderId}<span class="hint">{t('requests.addMovie.sameFolder', { label: moreLabel.trim() || '4K' })}</span>{/if}
+							{#if moreFolder === folderId || moreFolder === autoFolder}<span class="hint">{t('requests.addMovie.sameFolder', { label: moreLabel.trim() || '4K' })}</span>{/if}
 						</div>{/if}
 					</fieldset>
 				{/if}

@@ -1,0 +1,46 @@
+import { describe, expect, it } from 'vitest';
+import { autoFolder, folderToSend, grouped, startChoices } from './title-defaults.ts';
+import type { LibraryFolder } from '../core/types.ts';
+import { draftOfGroup, emptyGroup, groupBody, moveId, otherGroupOf, type StorageGroup } from './storage-groups.ts';
+
+const g = (id: number, priority: number, folders: number[]): StorageGroup => ({ id, name: `G${id}`, priority, strategy: 'most_free', min_free_space: 0, enabled: true, library_folder_ids: folders });
+
+describe('storage groups', () => {
+	it('sends the free space to keep in bytes and leaves the place in the order to the list', () => {
+		const body = groupBody({ ...emptyGroup(), name: '  Main  ', minFreeGB: 1.5, folders: [3, 1] });
+		expect(body).toEqual({ name: 'Main', strategy: 'most_free', min_free_space: 1.5 * 1024 ** 3, enabled: true, library_folder_ids: [3, 1] });
+		expect(groupBody({ ...emptyGroup(), minFreeGB: -2 })).toMatchObject({ min_free_space: 0 });
+	});
+
+	it('reads a saved group back into the form', () => {
+		const d = draftOfGroup({ ...g(1, 2, [4, 5]), min_free_space: 100 * 1024 ** 3, strategy: 'round_robin' });
+		expect(d).toEqual({ name: 'G1', strategy: 'round_robin', minFreeGB: 100, enabled: true, folders: [4, 5] });
+	});
+
+	it('names the other group a folder is in, but not the one being edited', () => {
+		const gs = [g(1, 1, [10]), g(2, 2, [20])];
+		expect(otherGroupOf(gs, 10, null)?.id).toBe(1);
+		expect(otherGroupOf(gs, 10, 1)).toBeUndefined();
+		expect(otherGroupOf(gs, 30, null)).toBeUndefined();
+	});
+
+	it('moves a folder or a group up or down and stops at the ends', () => {
+		expect(moveId([1, 2, 3], 2, -1)).toEqual([2, 1, 3]);
+		expect(moveId([1, 2, 3], 2, 1)).toEqual([1, 3, 2]);
+		expect(moveId([1, 2, 3], 1, -1)).toEqual([1, 2, 3]);
+		expect(moveId([1, 2, 3], 3, 1)).toEqual([1, 2, 3]);
+	});
+});
+
+describe('add boxes with storage groups', () => {
+	const f = (id: number, kind: string, storage_group = '') => ({ id, kind, path: `/m${id}`, label: '', health: 'ok', storage_group }) as unknown as LibraryFolder;
+	it('let the groups pick when one holds a folder of the kind and no folder is saved', () => {
+		expect(startChoices(null, [f(1, 'movie'), f(2, 'movie', 'Main')], [], 'movie').folderId).toBe(autoFolder);
+		expect(startChoices(null, [f(1, 'movie'), f(2, 'show', 'Main')], [], 'movie').folderId).toBe(1);
+		const saved = { movie: { library_folder_id: 1, pick_rules_id: 0, keep_up_to_date: true, search_on_add: true }, show: { library_folder_id: 0, pick_rules_id: 0, keep_up_to_date: true, search_on_add: false } };
+		expect(startChoices(saved, [f(1, 'movie'), f(2, 'movie', 'Main')], [], 'movie').folderId).toBe(1);
+		expect(folderToSend(autoFolder)).toBe(0);
+		expect(folderToSend(5)).toBe(5);
+		expect(grouped([f(1, 'music', 'Main')], 'music')).toBe(true);
+	});
+});

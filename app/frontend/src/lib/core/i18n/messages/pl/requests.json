@@ -626,5 +626,7 @@
 	"requests.addShow.selectAll": "Zaznacz wszystko",
 	"requests.addShow.clearAll": "Wyczyść wszystko",
 	"requests.addShow.asked": "Zgłoszono",
-	"requests.addShow.pickOne": "Wybierz sezon"
+	"requests.addShow.pickOne": "Wybierz sezon",
+	"requests.add.autoFolder": "Automatycznie (grupy przechowywania)",
+	"requests.add.mainFolder": "Ten sam folder co kopia główna"
 }

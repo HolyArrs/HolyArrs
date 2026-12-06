@@ -338,6 +338,12 @@ var routeOwners = map[string]Owner{
 	"DELETE /api/v1/library-folders/{id}":     Core,
 	"PUT /api/v1/library-folders/{id}/path":   Core,
 	"POST /api/v1/library-folders/{id}/check": Core,
+	"GET /api/v1/storage-groups":              Core,
+	"GET /api/v1/storage-groups/place":        Core,
+	"POST /api/v1/storage-groups":             Core,
+	"PUT /api/v1/storage-groups":              Core,
+	"PUT /api/v1/storage-groups/{id}":         Core,
+	"DELETE /api/v1/storage-groups/{id}":      Core,
 
 	// Sources, Downloaders and Downloads (linked apps are core).
 	"GET /api/v1/sources":                                        Core,

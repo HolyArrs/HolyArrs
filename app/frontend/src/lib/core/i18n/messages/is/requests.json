@@ -626,5 +626,7 @@
 	"requests.addShow.selectAll": "Velja allt",
 	"requests.addShow.clearAll": "Hreinsa allt",
 	"requests.addShow.asked": "Beðið um",
-	"requests.addShow.pickOne": "Veldu þáttaröð"
+	"requests.addShow.pickOne": "Veldu þáttaröð",
+	"requests.add.autoFolder": "Sjálfvirkt (geymsluhópar)",
+	"requests.add.mainFolder": "Sama mappa og aðalafritið"
 }

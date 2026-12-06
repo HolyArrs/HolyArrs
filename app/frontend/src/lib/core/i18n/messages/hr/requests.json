@@ -626,5 +626,7 @@
 	"requests.addShow.selectAll": "Odaberi sve",
 	"requests.addShow.clearAll": "Očisti sve",
 	"requests.addShow.asked": "Zatraženo",
-	"requests.addShow.pickOne": "Odaberi sezonu"
+	"requests.addShow.pickOne": "Odaberi sezonu",
+	"requests.add.autoFolder": "Automatski (grupe pohrane)",
+	"requests.add.mainFolder": "Ista mapa kao glavna kopija"
 }

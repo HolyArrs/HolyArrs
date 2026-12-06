@@ -626,5 +626,7 @@
 	"requests.addShow.selectAll": "בחר הכול",
 	"requests.addShow.clearAll": "נקה הכול",
 	"requests.addShow.asked": "התבקש",
-	"requests.addShow.pickOne": "בחר עונה"
+	"requests.addShow.pickOne": "בחר עונה",
+	"requests.add.autoFolder": "אוטומטי (קבוצות אחסון)",
+	"requests.add.mainFolder": "אותה תיקייה כמו העותק הראשי"
 }

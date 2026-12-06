@@ -626,5 +626,7 @@
 	"requests.addShow.selectAll": "Επιλογή όλων",
 	"requests.addShow.clearAll": "Εκκαθάριση όλων",
 	"requests.addShow.asked": "Ζητήθηκε",
-	"requests.addShow.pickOne": "Διάλεξε μια σεζόν"
+	"requests.addShow.pickOne": "Διάλεξε μια σεζόν",
+	"requests.add.autoFolder": "Αυτόματα (ομάδες αποθήκευσης)",
+	"requests.add.mainFolder": "Ίδιος φάκελος με το κύριο αντίγραφο"
 }

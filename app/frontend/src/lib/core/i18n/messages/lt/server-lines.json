@@ -2507,5 +2507,6 @@
 	"server.downloads.removal-cancelled-the-download-stays-in": "Šalinimas atšauktas; atsisiuntimas lieka {name}",
 	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} albumų pasirinkimų čia dar nėra, todėl jie praleisti: {names}. Kai jie atsiras, nustatyk juos atlikėjo puslapyje",
 	"server.subtitles.put-back-the-timing-of-from": "{rel} laikas grąžintas į buvusį prieš sinchronizavimo taisymą",
-	"server.shows.keep-up-to-date-only-episodes": "{name}: Laikyti naujausius tik turimus epizodus"
+	"server.shows.keep-up-to-date-only-episodes": "{name}: Laikyti naujausius tik turimus epizodus",
+	"server.library.send-kind-movie-show-or-music": "siųskite ?kind=movie, show arba music"
 }

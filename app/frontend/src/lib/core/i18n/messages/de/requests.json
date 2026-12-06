@@ -626,5 +626,7 @@
 	"requests.addShow.selectAll": "Alle wählen",
 	"requests.addShow.clearAll": "Alle abwählen",
 	"requests.addShow.asked": "Angefragt",
-	"requests.addShow.pickOne": "Wähle eine Staffel"
+	"requests.addShow.pickOne": "Wähle eine Staffel",
+	"requests.add.autoFolder": "Automatisch (Speichergruppen)",
+	"requests.add.mainFolder": "Gleicher Ordner wie die Hauptkopie"
 }

@@ -626,5 +626,7 @@
 	"requests.addShow.selectAll": "Atlasīt visu",
 	"requests.addShow.clearAll": "Notīrīt visu",
 	"requests.addShow.asked": "Pieprasīts",
-	"requests.addShow.pickOne": "Izvēlies sezonu"
+	"requests.addShow.pickOne": "Izvēlies sezonu",
+	"requests.add.autoFolder": "Automātiski (krātuves grupas)",
+	"requests.add.mainFolder": "Tā pati mape kā galvenajai kopijai"
 }

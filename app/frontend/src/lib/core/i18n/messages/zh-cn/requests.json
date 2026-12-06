@@ -626,5 +626,7 @@
 	"requests.addShow.selectAll": "全选",
 	"requests.addShow.clearAll": "全部清除",
 	"requests.addShow.asked": "已请求",
-	"requests.addShow.pickOne": "请选择一季"
+	"requests.addShow.pickOne": "请选择一季",
+	"requests.add.autoFolder": "自动（存储组）",
+	"requests.add.mainFolder": "与主副本相同的文件夹"
 }

@@ -4,7 +4,7 @@
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import { MetadataNotice } from '#lib/metadata/index.ts';
-	import { needsFolder, pickId } from '../mediafiles/index.ts';
+	import { needsFolder, pickId, autoFolder, grouped, folderToSend } from '../mediafiles/index.ts';
 	import { albumChoices, extraKinds, mainKinds, newAlbumChoices, pressingStatuses, toggle } from '../music/index.ts';
 	import type { LookupArtist, MusicSettings } from '../music/index.ts';
 	import { to } from '../core/paths.ts';
@@ -51,7 +51,8 @@
 		follow = true;
 		picked = a;
 		error = '';
-		folderId = musicFolders.find((f) => f.health === 'ok')?.id ?? musicFolders[0]?.id ?? 0;
+		// The storage groups pick when one holds a music folder; else a healthy folder.
+		folderId = grouped(musicFolders, 'music') ? autoFolder : (musicFolders.find((f) => f.health === 'ok')?.id ?? musicFolders[0]?.id ?? 0);
 		chooseRules(folderId);
 		albums = defaults?.album_choice ?? 'all';
 		newAlbums = defaults?.new_albums ?? 'all';
@@ -76,7 +77,7 @@
 			const r = await api.post<{ title: TitleView }>('/artists', {
 				id: `mbid:${picked.mbid}`,
 				follow,
-				library_folder_id: folderId,
+				library_folder_id: folderToSend(folderId),
 				pick_rules_id: rulesId,
 				keep_up_to_date: keep,
 				albums,
@@ -108,6 +109,7 @@
 				{#if musicFolders.length}<div class="field">
 					<label for="artist-folder">{t('requests.add.folder')}</label>
 					<select id="artist-folder" class="input" bind:value={folderId} onchange={() => chooseRules(folderId)}>
+						{#if grouped(folders, 'music')}<option value={autoFolder}>{t('requests.add.autoFolder')}</option>{/if}
 						{#each musicFolders as f (f.id)}
 							<option value={f.id}>{f.label || f.path} ({f.path})</option>
 						{/each}

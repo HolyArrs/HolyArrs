@@ -626,5 +626,7 @@
 	"requests.addShow.selectAll": "Избери всички",
 	"requests.addShow.clearAll": "Изчисти всички",
 	"requests.addShow.asked": "Поискан",
-	"requests.addShow.pickOne": "Избери сезон"
+	"requests.addShow.pickOne": "Избери сезон",
+	"requests.add.autoFolder": "Автоматично (групи за съхранение)",
+	"requests.add.mainFolder": "Същата папка като основното копие"
 }

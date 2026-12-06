@@ -626,5 +626,7 @@
 	"requests.addShow.selectAll": "সব বাছুন",
 	"requests.addShow.clearAll": "সব মুছুন",
 	"requests.addShow.asked": "অনুরোধ করা",
-	"requests.addShow.pickOne": "একটি সিজন বাছুন"
+	"requests.addShow.pickOne": "একটি সিজন বাছুন",
+	"requests.add.autoFolder": "স্বয়ংক্রিয় (স্টোরেজ গ্রুপ)",
+	"requests.add.mainFolder": "মূল কপির একই ফোল্ডার"
 }

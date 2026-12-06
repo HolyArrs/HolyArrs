@@ -183,7 +183,7 @@ func (s *Service) AddShow(ctx context.Context, id string, opt ShowAddOptions, by
 	// up to date: nothing is searched while its files wait to be placed.
 	keep := (opt.KeepUpToDate == nil || *opt.KeepUpToDate) && !opt.SeasonsDiffer
 
-	lf, hands, err := library.TitleFolder(ctx, s.Store, opt.LibraryFolderID, "show", by)
+	lf, hands, err := library.TitleFolder(ctx, s.Store, opt.LibraryFolderID, "show", opt.PickRulesID, s.DownloadFolders(ctx), by)
 	if err != nil {
 		return 0, 0, err
 	}

@@ -626,5 +626,7 @@
 	"requests.addShow.selectAll": "เลือกทั้งหมด",
 	"requests.addShow.clearAll": "ล้างทั้งหมด",
 	"requests.addShow.asked": "ขอแล้ว",
-	"requests.addShow.pickOne": "เลือกหนึ่งซีซัน"
+	"requests.addShow.pickOne": "เลือกหนึ่งซีซัน",
+	"requests.add.autoFolder": "อัตโนมัติ (กลุ่มพื้นที่เก็บ)",
+	"requests.add.mainFolder": "โฟลเดอร์เดียวกับสำเนาหลัก"
 }

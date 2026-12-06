@@ -626,5 +626,7 @@
 	"requests.addShow.selectAll": "सब चुनें",
 	"requests.addShow.clearAll": "सब हटाएँ",
 	"requests.addShow.asked": "माँगा गया",
-	"requests.addShow.pickOne": "एक सीज़न चुनें"
+	"requests.addShow.pickOne": "एक सीज़न चुनें",
+	"requests.add.autoFolder": "स्वचालित (स्टोरेज समूह)",
+	"requests.add.mainFolder": "मुख्य कॉपी वाला ही फ़ोल्डर"
 }

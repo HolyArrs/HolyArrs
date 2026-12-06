@@ -626,5 +626,7 @@
 	"requests.addShow.selectAll": "Pažymėti visus",
 	"requests.addShow.clearAll": "Išvalyti visus",
 	"requests.addShow.asked": "Paprašyta",
-	"requests.addShow.pickOne": "Pasirink sezoną"
+	"requests.addShow.pickOne": "Pasirink sezoną",
+	"requests.add.autoFolder": "Automatiškai (saugyklų grupės)",
+	"requests.add.mainFolder": "Tas pats aplankas kaip pagrindinės kopijos"
 }

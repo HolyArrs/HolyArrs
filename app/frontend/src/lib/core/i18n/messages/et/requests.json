@@ -626,5 +626,7 @@
 	"requests.addShow.selectAll": "Vali kõik",
 	"requests.addShow.clearAll": "Tühjenda kõik",
 	"requests.addShow.asked": "Soovitud",
-	"requests.addShow.pickOne": "Vali hooaeg"
+	"requests.addShow.pickOne": "Vali hooaeg",
+	"requests.add.autoFolder": "Automaatne (salvestusgrupid)",
+	"requests.add.mainFolder": "Sama kaust mis põhikoopial"
 }

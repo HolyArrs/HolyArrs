@@ -626,5 +626,7 @@
 	"requests.addShow.selectAll": "Vybrať všetko",
 	"requests.addShow.clearAll": "Zrušiť všetko",
 	"requests.addShow.asked": "Vyžiadané",
-	"requests.addShow.pickOne": "Vyber sériu"
+	"requests.addShow.pickOne": "Vyber sériu",
+	"requests.add.autoFolder": "Automaticky (skupiny úložísk)",
+	"requests.add.mainFolder": "Rovnaký priečinok ako hlavná kópia"
 }

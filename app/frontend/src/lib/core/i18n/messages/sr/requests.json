@@ -626,5 +626,7 @@
 	"requests.addShow.selectAll": "Изабери све",
 	"requests.addShow.clearAll": "Очисти све",
 	"requests.addShow.asked": "Затражено",
-	"requests.addShow.pickOne": "Изабери сезону"
+	"requests.addShow.pickOne": "Изабери сезону",
+	"requests.add.autoFolder": "Аутоматски (групе складишта)",
+	"requests.add.mainFolder": "Иста фасцикла као главна копија"
 }

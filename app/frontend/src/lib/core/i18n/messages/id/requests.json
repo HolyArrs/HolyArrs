@@ -626,5 +626,7 @@
 	"requests.addShow.selectAll": "Pilih semua",
 	"requests.addShow.clearAll": "Hapus semua",
 	"requests.addShow.asked": "Diminta",
-	"requests.addShow.pickOne": "Pilih satu musim"
+	"requests.addShow.pickOne": "Pilih satu musim",
+	"requests.add.autoFolder": "Otomatis (grup penyimpanan)",
+	"requests.add.mainFolder": "Folder yang sama dengan salinan utama"
 }

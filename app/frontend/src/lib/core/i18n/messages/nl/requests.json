@@ -626,5 +626,7 @@
 	"requests.addShow.selectAll": "Alles selecteren",
 	"requests.addShow.clearAll": "Alles wissen",
 	"requests.addShow.asked": "Aangevraagd",
-	"requests.addShow.pickOne": "Kies een seizoen"
+	"requests.addShow.pickOne": "Kies een seizoen",
+	"requests.add.autoFolder": "Automatisch (opslaggroepen)",
+	"requests.add.mainFolder": "Dezelfde map als de hoofdkopie"
 }

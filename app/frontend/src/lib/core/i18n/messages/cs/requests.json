@@ -626,5 +626,7 @@
 	"requests.addShow.selectAll": "Vybrat vše",
 	"requests.addShow.clearAll": "Zrušit vše",
 	"requests.addShow.asked": "Vyžádáno",
-	"requests.addShow.pickOne": "Vyber řadu"
+	"requests.addShow.pickOne": "Vyber řadu",
+	"requests.add.autoFolder": "Automaticky (skupiny úložišť)",
+	"requests.add.mainFolder": "Stejná složka jako hlavní kopie"
 }
