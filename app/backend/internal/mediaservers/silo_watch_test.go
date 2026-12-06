@@ -2,9 +2,11 @@ package mediaservers
 
 import (
 	"context"
+	"encoding/json"
 	"maps"
 	"net/http"
 	"net/http/httptest"
+	"net/url"
 	"slices"
 	"strings"
 	"sync"
@@ -172,4 +174,28 @@ func TestOwnedLibrariesSilo(t *testing.T) {
 	var gone atomic.Bool
 	srv, _ := siloCatalogServer(t, &gone)
 	testOwned(t, "silo", srv.URL, &gone)
+}
+
+// A server whose cursors go round in a circle stops with an error instead of
+// being asked forever.
+func TestSiloPagedCursorLoop(t *testing.T) {
+	w := newWorld(t)
+	var calls atomic.Int32
+	srv := httptest.NewServer(http.HandlerFunc(func(rw http.ResponseWriter, r *http.Request) {
+		if calls.Add(1) > 10 {
+			rw.WriteHeader(http.StatusTeapot)
+			return
+		}
+		next := "a"
+		if r.URL.Query().Get("cursor") == "a" {
+			next = "b"
+		}
+		_, _ = rw.Write([]byte(`{"items":[],"page":{"next_cursor":"` + next + `","has_more":true}}`))
+	}))
+	t.Cleanup(srv.Close)
+	l, m := addSilo(t, w, srv.URL, tok)
+	err := l.siloPaged(context.Background(), m, "/api/v2/admin/catalog/items", url.Values{}, func(json.RawMessage) error { return nil })
+	if err == nil || !strings.Contains(err.Error(), "same pages") || calls.Load() != 3 {
+		t.Fatalf("err %v after %d calls", err, calls.Load())
+	}
 }

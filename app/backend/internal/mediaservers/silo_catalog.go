@@ -46,7 +46,13 @@ func (it siloCatalogItem) ids() []string {
 func (l *Linker) siloPaged(ctx context.Context, m domain.MediaServer, path string, q url.Values, fn func(items json.RawMessage) error) error {
 	q.Set("limit", "200")
 	cursor := ""
+	seen := map[string]bool{}
 	for {
+		// A server that hands back a cursor it gave before would loop forever.
+		if seen[cursor] {
+			return errors.New("the server kept listing the same pages")
+		}
+		seen[cursor] = true
 		if cursor != "" {
 			q.Set("cursor", cursor)
 		}
@@ -67,7 +73,7 @@ func (l *Linker) siloPaged(ctx context.Context, m domain.MediaServer, path strin
 		if err := fn(page.Items); err != nil {
 			return err
 		}
-		if page.Page == nil || !page.Page.HasMore || page.Page.NextCursor == "" || page.Page.NextCursor == cursor {
+		if page.Page == nil || !page.Page.HasMore || page.Page.NextCursor == "" {
 			return nil
 		}
 		cursor = page.Page.NextCursor
