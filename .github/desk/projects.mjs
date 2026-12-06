@@ -1,6 +1,7 @@
 // Keeps the two org projects current for every open issue and pull request in
 // the HolyArrs org: HolyArrs Dashboard (private, number 1) and HolyArrs Roadmap
-// (public, number 2). Adds what is missing, moves Status where it differs and
+// (public, number 2). Adds what is missing, moves Status where it differs (pull
+// requests and other-repo issues only; see place) and
 // archives items that closed or merged. Writes only what differs. Used by
 // desk.yml and locally for a dry check:
 //   GH_TOKEN=$(gh auth token) node .github/desk/projects.mjs --dry
@@ -14,14 +15,24 @@ export const PERMISSION_HINT = 'HolyArrs Bot needs org permission: Projects (wri
 // A release milestone is an open one named like 1.3.26. "Later" is not a release.
 export const isRelease = (m) => !!m && m.state === 'OPEN' && /^\d+\.\d+\.\d+$/.test(m.title ?? '');
 
+// Issues in this repo carry the Desk and Roadmap issue fields, and the boards
+// group them by those fields. The bot never writes a board Status for them, so
+// a move shows as one line on the issue, not two. They stay off the Dashboard
+// (the repo's Issues views show them) and go on the Roadmap only with a Roadmap
+// value. Pull requests and issues in the other repos have no fields: they live
+// on the Dashboard by Status as before.
+export const MAIN_REPO = `${ORG}/HolyArrs`;
+
 // Where one open issue or pull request belongs. Pure.
-// Returns { dashboard, roadmap }; null roadmap = not on the public Roadmap.
+// Returns { dashboard, roadmap, fieldOnly }; null = not on that project.
+// fieldOnly: add the card but never set or move its Status.
 export function place(item) {
   if (item.isPR) {
     const release = isRelease(item.milestone);
-    return { dashboard: release ? 'Fixing' : 'New', roadmap: release ? 'Fixing' : 'In review' };
+    return { dashboard: release ? 'Fixing' : 'New', roadmap: null, fieldOnly: false };
   }
-  return { dashboard: item.desk ?? 'New', roadmap: item.roadmap ?? null };
+  if (item.repo === MAIN_REPO) return { dashboard: null, roadmap: item.roadmap ?? null, fieldOnly: true };
+  return { dashboard: item.desk ?? 'New', roadmap: item.roadmap ?? null, fieldOnly: false };
 }
 
 // What to do on one project, given the open items and the project's current items. Pure.
@@ -30,9 +41,13 @@ export function plan(openItems, current, which) {
   const byContent = new Map(current.map((c) => [c.contentId, c]));
   const add = [], move = [], archive = [];
   for (const it of openItems) {
-    const want = place(it)[which];
+    const where = place(it);
+    const want = where[which];
     const have = byContent.get(it.id);
-    if (!have) { if (want) add.push({ contentId: it.id, status: want, label: it.label }); continue; }
+    if (!have) { if (want) add.push({ contentId: it.id, status: where.fieldOnly ? null : want, label: it.label }); continue; }
+    // A field-only issue left on the Dashboard from before: archive the card (no timeline line).
+    if (which === 'dashboard' && where.fieldOnly) { archive.push({ itemId: have.itemId, label: it.label }); continue; }
+    if (where.fieldOnly) continue;
     // An issue with no Roadmap value keeps whatever the Roadmap shows.
     if (want && have.status !== want) move.push({ itemId: have.itemId, status: want, from: have.status, label: it.label });
   }
@@ -66,7 +81,7 @@ export async function listOpen(github) {
       if (!n?.id) continue;
       const vals = n.issueFieldValues?.nodes ?? [];
       out.push({
-        id: n.id, label: labelOf(n), isPR: n.__typename === 'PullRequest', milestone: n.milestone ?? null,
+        id: n.id, label: labelOf(n), repo: n.repository?.nameWithOwner ?? null, isPR: n.__typename === 'PullRequest', milestone: n.milestone ?? null,
         desk: vals.find((v) => v?.field?.id === DESK_FIELD)?.name ?? null,
         roadmap: vals.find((v) => v?.field?.id === ROADMAP_FIELD)?.name ?? null,
       });
@@ -114,17 +129,17 @@ export async function syncProjects(github, { dry = false, log = console.log } = 
       return id;
     };
     for (const a of p.add) {
-      log(`${name}: add ${a.label} as ${a.status}`);
+      log(`${name}: add ${a.label}${a.status ? ` as ${a.status}` : ''}`);
       if (dry) continue;
       const itemId = (await write(github, ADD, { p: proj.id, c: a.contentId })).addProjectV2ItemById.item.id;
-      await write(github, SET, { p: proj.id, i: itemId, f: proj.fieldId, o: option(a.status) });
+      if (a.status) await write(github, SET, { p: proj.id, i: itemId, f: proj.fieldId, o: option(a.status) });
     }
     for (const m of p.move) {
       log(`${name}: ${m.label} ${m.from} -> ${m.status}`);
       if (!dry) await write(github, SET, { p: proj.id, i: m.itemId, f: proj.fieldId, o: option(m.status) });
     }
     for (const a of p.archive) {
-      log(`${name}: archive ${a.label} (closed)`);
+      log(`${name}: archive ${a.label}`);
       if (!dry) await write(github, ARCHIVE, { p: proj.id, i: a.itemId });
     }
     result[name] = { added: p.add.length, moved: p.move.length, archived: p.archive.length };
