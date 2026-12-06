@@ -5,6 +5,7 @@
 	import { api, message } from '#lib/core/api.ts';
 	import { bytes } from '#lib/core/format.ts';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
+	import Badge from '#lib/ui/Badge.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import { ask } from '#lib/ui/ask.svelte.ts';
@@ -161,7 +162,8 @@
 					<li class="group" class:off={!g.enabled} data-testid="storage-group">
 						<div class="head">
 							<b class="name">{g.name}</b>
-							<span class="chip">{g.enabled ? t('mediafiles.storage.priority', { n: i + 1 }) : t('mediafiles.storage.off')}</span>
+							<!-- The place in the order is a plain label; a turned-off group shows the status pill. -->
+							{#if g.enabled}<Badge label={t('mediafiles.storage.priority', { n: i + 1 })} />{:else}<span class="chip">{t('mediafiles.storage.off')}</span>{/if}
 						</div>
 						<p class="xs muted">{strategyWord(g.strategy)}{#if g.min_free_space > 0}{' · '}{t('mediafiles.storage.keeps', { size: bytes(g.min_free_space) })}{/if}</p>
 						{#if g.library_folder_ids.length}
@@ -253,7 +255,6 @@
 	.group.off { opacity: 0.7; }
 	.head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); min-width: 0; }
 	.name { overflow-wrap: anywhere; min-width: 0; }
-	.chip { flex: none; font-size: 12px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); }
 	.members { margin: 0; padding-left: var(--s-4); display: grid; gap: 2px; min-width: 0; }
 	.members li { overflow-wrap: anywhere; }
 	.places { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
