@@ -7,6 +7,7 @@
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import Badge from '#lib/ui/Badge.svelte';
 	import Button from '#lib/ui/Button.svelte';
+	import IconButton from '#lib/ui/IconButton.svelte';
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import { ask } from '#lib/ui/ask.svelte.ts';
 	import { draftOfGroup, emptyGroup, groupBody, moveId, otherGroupOf, strategies, strategyWord, type GroupDraft, type PlaceView, type StorageGroup, type StorageGroupList } from './storage-groups.ts';
@@ -162,8 +163,14 @@
 					<li class="group" class:off={!g.enabled} data-testid="storage-group">
 						<div class="head">
 							<b class="name">{g.name}</b>
-							<!-- The place in the order is a plain label; a turned-off group shows the status pill. -->
-							{#if g.enabled}<Badge label={t('mediafiles.storage.priority', { n: i + 1 })} />{:else}<span class="chip">{t('mediafiles.storage.off')}</span>{/if}
+							<div class="place">
+								{#if canEdit && groups.length > 1}
+									<IconButton icon="chevronUp" size="sm" label={t('mediafiles.storage.up')} disabled={i === 0 || moving} onclick={() => move(g, -1)} data-testid="storage-group-up" />
+									<IconButton icon="chevronDown" size="sm" label={t('mediafiles.storage.down')} disabled={i === groups.length - 1 || moving} onclick={() => move(g, 1)} data-testid="storage-group-down" />
+								{/if}
+								<!-- The place in the order is a plain label; a turned-off group shows the status pill. -->
+								{#if g.enabled}<Badge label={t('mediafiles.storage.priority', { n: i + 1 })} />{:else}<span class="chip">{t('mediafiles.storage.off')}</span>{/if}
+							</div>
 						</div>
 						<p class="xs muted">{strategyWord(g.strategy)}{#if g.min_free_space > 0}{' · '}{t('mediafiles.storage.keeps', { size: bytes(g.min_free_space) })}{/if}</p>
 						{#if g.library_folder_ids.length}
@@ -175,10 +182,6 @@
 						{/if}
 						{#if canEdit}
 							<div class="acts">
-								{#if groups.length > 1}
-									<Button size="sm" disabled={i === 0 || moving} onclick={() => move(g, -1)} data-testid="storage-group-up">{t('mediafiles.storage.up')}</Button>
-									<Button size="sm" disabled={i === groups.length - 1 || moving} onclick={() => move(g, 1)} data-testid="storage-group-down">{t('mediafiles.storage.down')}</Button>
-								{/if}
 								<Button size="sm" icon="pencil" onclick={() => openEdit(g)}>{t('mediafiles.storage.edit')}</Button>
 								<Button size="sm" onclick={() => setOn(g, !g.enabled)}>{g.enabled ? t('mediafiles.cleanup.turnOff') : t('mediafiles.cleanup.turnOn')}</Button>
 								<Button size="sm" icon="trash" variant="destructive" onclick={() => remove(g)}>{t('mediafiles.storage.remove')}</Button>
@@ -234,8 +237,8 @@
 					{#each draft.folders as id, i (id)}
 						<li>
 							<span class="what">{folderName(id)}</span>
-							<Button size="sm" disabled={i === 0} onclick={() => (draft.folders = moveId(draft.folders, id, -1))}>{t('mediafiles.storage.up')}</Button>
-							<Button size="sm" disabled={i === draft.folders.length - 1} onclick={() => (draft.folders = moveId(draft.folders, id, 1))}>{t('mediafiles.storage.down')}</Button>
+							<IconButton icon="chevronUp" size="sm" label={t('mediafiles.storage.up')} disabled={i === 0} onclick={() => (draft.folders = moveId(draft.folders, id, -1))} />
+							<IconButton icon="chevronDown" size="sm" label={t('mediafiles.storage.down')} disabled={i === draft.folders.length - 1} onclick={() => (draft.folders = moveId(draft.folders, id, 1))} />
 						</li>
 					{/each}
 				</ol>
@@ -251,10 +254,11 @@
 	/* Settings cards give their rows side padding only; the top line would touch the card's edge. */
 	.groups { display: grid; gap: var(--s-3); min-width: 0; padding-block: 14px; }
 	.list { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-2); min-width: 0; }
-	.group { border: 1px solid var(--line); border-radius: var(--r-2, 10px); padding: var(--s-3); display: grid; gap: var(--s-2); min-width: 0; }
+	.group { border: 1px solid var(--line); border-radius: var(--r-2, 10px); padding: var(--s-4); display: grid; gap: var(--s-3); min-width: 0; }
 	.group.off { opacity: 0.7; }
 	.head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); min-width: 0; }
 	.name { overflow-wrap: anywhere; min-width: 0; }
+	.place { flex: none; display: flex; align-items: center; gap: var(--s-1); }
 	.members { margin: 0; padding-left: var(--s-4); display: grid; gap: 2px; min-width: 0; }
 	.members li { overflow-wrap: anywhere; }
 	.places { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
