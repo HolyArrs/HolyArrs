@@ -1,5 +1,6 @@
 <script lang="ts">
 	// Cards from plugins (Home widgets, title page sections), drawn by HolyArrs from plain data.
+	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { cardLink, type PluginCard } from './plugin-cards.ts';
 	import Icon from './Icon.svelte';
 
@@ -22,7 +23,7 @@
 									{#if href}
 										{#if link.external}
 											<!-- An external link leaves HolyArrs: it opens in a new tab, marked with the arrow-out icon and the site it opens. -->
-											<a class="fig" {href} target="_blank" rel="noopener noreferrer" aria-label="{r.text} (opens {link.host} outside HolyArrs)"><span class="num" dir="auto">{r.value}</span> <span class="what" dir="auto">{r.text}</span> <Icon name="arrowUpRight" size={13} /></a>
+											<a class="fig" {href} target="_blank" rel="noopener noreferrer" aria-label="{r.text} {t('plugins.opensOutside', { host: link.host ?? '' })}"><span class="num" dir="auto">{r.value}</span> <span class="what" dir="auto">{r.text}</span> <Icon name="arrowUpRight" size={13} /></a>
 										{:else}
 											<a class="fig" {href}><span class="num" dir="auto">{r.value}</span> <span class="what" dir="auto">{r.text}</span></a>
 										{/if}
@@ -34,7 +35,7 @@
 							{:else}
 								<li>
 									{#if link}
-										{#if link.external}<a {href} dir="auto" target="_blank" rel="noopener noreferrer" aria-label="{r.text} (opens {link.host} outside HolyArrs)">{r.text}<Icon name="arrowUpRight" size={13} /></a>{:else}<a {href} dir="auto">{r.text}</a>{/if}
+										{#if link.external}<a {href} dir="auto" target="_blank" rel="noopener noreferrer" aria-label="{r.text} {t('plugins.opensOutside', { host: link.host ?? '' })}">{r.text}<Icon name="arrowUpRight" size={13} /></a>{:else}<a {href} dir="auto">{r.text}</a>{/if}
 									{:else}<span dir="auto">{r.text}</span>{/if}
 									{#if r.sub}<span class="sub" dir="auto">{r.sub}</span>{/if}
 								</li>

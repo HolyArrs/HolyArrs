@@ -6,6 +6,7 @@ import (
 	"errors"
 	"io"
 	"net/http"
+	"net/url"
 	"strconv"
 	"strings"
 	"time"
@@ -292,12 +293,47 @@ func (h *Handlers) streamFile(w http.ResponseWriter, r *http.Request) {
 	serveMedia(&stoppable{ResponseWriter: w, ctx: ctx}, r.WithContext(ctx), p)
 }
 
+// widgets serves the Home cards, re-checking every row link against the
+// owner's current website list: a plugin's card is checked only when it
+// sends it, so a host the owner removes (or a plugin that waits on a new
+// host) must not keep its link on Home, the way title sections re-check
+// on every read.
 func (h *Handlers) widgets(w http.ResponseWriter, r *http.Request) {
 	ws := h.Reg.Widgets()
 	if ws == nil {
 		ws = []Widget{}
 	}
+	// Rows are copied before re-checking: blanking a stored link would lose it
+	// for good (the row should keep linking again if the owner approves the
+	// host later), and serves must not race on the stored card.
+	for i := range ws {
+		rows := make([]CardRow, len(ws[i].Rows))
+		copy(rows, ws[i].Rows)
+		for j := range rows {
+			rows[j].Link = h.serveLink(ws[i].Plugin, rows[j].Link)
+		}
+		ws[i].Rows = rows
+	}
 	webserver.WriteJSONNoStore(w, http.StatusOK, map[string]any{"widgets": ws})
+}
+
+// serveLink is one stored row link as served: a page inside HolyArrs
+// passes as stored, and an outside link passes only when the owner still
+// approves its host. Anything else is blanked, keeping the row: a link
+// that no longer parses as a website could not have passed the check at
+// declare. A nil HostOK leaves links as stored.
+func (h *Handlers) serveLink(plugin, link string) string {
+	if link == "" || strings.HasPrefix(link, "/") || h.HostOK == nil {
+		return link
+	}
+	u, err := url.Parse(link)
+	if err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.User != nil || u.Hostname() == "" {
+		return ""
+	}
+	if !h.HostOK(plugin, strings.ToLower(u.Host)) {
+		return ""
+	}
+	return link
 }
 
 // sections asks every section plugin about one title, briefly; a slow or
