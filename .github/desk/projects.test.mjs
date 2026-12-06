@@ -13,42 +13,58 @@ test('test_release_milestone_only_open_version_numbers', () => {
   assert.equal(isRelease(null), false);
 });
 
-test('test_pr_without_release_is_new_and_in_review', () => {
-  assert.deepEqual(place({ isPR: true, milestone: null }), { dashboard: 'New', roadmap: 'In review' });
-  assert.deepEqual(place({ isPR: true, milestone: { title: 'Later', state: 'OPEN' } }), { dashboard: 'New', roadmap: 'In review' });
+const MAIN = 'HolyArrs/HolyArrs';
+
+test('test_pr_is_on_dashboard_only', () => {
+  assert.deepEqual(place({ isPR: true, milestone: null }), { dashboard: 'New', roadmap: null, fieldOnly: false });
+  assert.deepEqual(place({ isPR: true, milestone: { title: 'Later', state: 'OPEN' } }), { dashboard: 'New', roadmap: null, fieldOnly: false });
+  assert.deepEqual(place({ isPR: true, milestone: rel }), { dashboard: 'Fixing', roadmap: null, fieldOnly: false });
 });
 
-test('test_pr_in_release_is_fixing', () => {
-  assert.deepEqual(place({ isPR: true, milestone: rel }), { dashboard: 'Fixing', roadmap: 'Fixing' });
+test('test_main_repo_issue_is_field_only_on_dashboard', () => {
+  assert.deepEqual(place({ isPR: false, repo: MAIN, desk: 'Reply', roadmap: 'Bugs' }), { dashboard: 'Reply', roadmap: 'Bugs', fieldOnly: true });
+  assert.deepEqual(place({ isPR: false, repo: MAIN, desk: null, roadmap: null }), { dashboard: 'New', roadmap: null, fieldOnly: true });
 });
 
-test('test_issue_follows_desk_and_roadmap_fields', () => {
-  assert.deepEqual(place({ isPR: false, desk: 'Reply', roadmap: 'Bugs' }), { dashboard: 'Reply', roadmap: 'Bugs' });
-  assert.deepEqual(place({ isPR: false, desk: null, roadmap: null }), { dashboard: 'New', roadmap: null });
+test('test_other_repo_issue_follows_fields_by_status', () => {
+  assert.deepEqual(place({ isPR: false, repo: 'HolyArrs/HolyArrs-Plugins', desk: 'Reply', roadmap: null }), { dashboard: 'Reply', roadmap: null, fieldOnly: false });
+  assert.deepEqual(place({ isPR: false, repo: 'HolyArrs/HolyArrs-Plugins', desk: null, roadmap: null }), { dashboard: 'New', roadmap: null, fieldOnly: false });
 });
 
-test('test_plan_adds_moves_archives_and_leaves_right_ones', () => {
+test('test_roadmap_adds_main_issue_without_status_and_never_moves_it', () => {
   const open = [
-    { id: 'A', isPR: false, desk: 'Bugs', roadmap: 'Bugs', label: 'a' },
+    { id: 'A', isPR: false, repo: MAIN, roadmap: 'Bugs', label: 'a' },
+    { id: 'C', isPR: false, repo: MAIN, roadmap: null, label: 'c' },
+    { id: 'D', isPR: false, repo: MAIN, roadmap: 'Voting', label: 'd' },
     { id: 'B', isPR: true, milestone: rel, label: 'b' },
-    { id: 'C', isPR: false, desk: 'New', roadmap: null, label: 'c' },
-    { id: 'D', isPR: false, desk: 'Voting', roadmap: 'Voting', label: 'd' },
   ];
   const current = [
+    { itemId: 'iD', contentId: 'D', open: true, status: 'Planned' },
     { itemId: 'iB', contentId: 'B', open: true, status: 'In review' },
-    { itemId: 'iD', contentId: 'D', open: true, status: 'Voting' },
     { itemId: 'iX', contentId: 'X', open: false, status: 'Fixing', label: 'x' },
     { itemId: 'iY', contentId: null, open: null, status: 'Planned' },
   ];
   const p = plan(open, current, 'roadmap');
-  assert.deepEqual(p.add.map((a) => [a.contentId, a.status]), [['A', 'Bugs']]); // C has no Roadmap value: not added
-  assert.deepEqual(p.move.map((m) => [m.itemId, m.status]), [['iB', 'Fixing']]);
-  assert.deepEqual(p.archive.map((a) => a.itemId), ['iX']); // unreadable content is left alone
+  assert.deepEqual(p.add.map((x) => [x.contentId, x.status]), [['A', null]]); // C has no Roadmap value: not added
+  assert.deepEqual(p.move, []); // D's Status is not touched; old PR card B is left until it closes
+  assert.deepEqual(p.archive.map((x) => x.itemId), ['iX']); // unreadable content is left alone
 });
 
-test('test_issue_without_roadmap_keeps_its_roadmap_card', () => {
-  const p = plan([{ id: 'C', isPR: false, desk: 'New', roadmap: null }], [{ itemId: 'iC', contentId: 'C', open: true, status: 'Planned' }], 'roadmap');
-  assert.deepEqual([p.add.length, p.move.length, p.archive.length], [0, 0, 0]);
+test('test_dashboard_adds_main_issue_without_status_and_never_moves_it', () => {
+  const open = [
+    { id: 'M', isPR: false, repo: MAIN, desk: 'Reply', label: 'm' },
+    { id: 'N', isPR: false, repo: MAIN, desk: 'New', label: 'n' },
+    { id: 'B', isPR: true, milestone: rel, label: 'b' },
+    { id: 'O', isPR: false, repo: 'HolyArrs/HolyArrs-Templates', desk: 'Reply', label: 'o' },
+  ];
+  const current = [
+    { itemId: 'iM', contentId: 'M', open: true, status: 'New' },
+    { itemId: 'iB', contentId: 'B', open: true, status: 'New' },
+  ];
+  const p = plan(open, current, 'dashboard');
+  assert.deepEqual(p.add.map((x) => [x.contentId, x.status]), [['N', null], ['O', 'Reply']]);
+  assert.deepEqual(p.move.map((x) => [x.itemId, x.status]), [['iB', 'Fixing']]); // M keeps its card, Status untouched
+  assert.deepEqual(p.archive, []);
 });
 
 function fake({ deny = false } = {}) {
@@ -82,9 +98,12 @@ function fake({ deny = false } = {}) {
 test('test_sync_writes_both_projects', async () => {
   const gh = fake();
   const r = await syncProjects(gh, { log: () => {} });
-  assert.deepEqual(r, { Dashboard: { added: 2, moved: 0, archived: 1 }, Roadmap: { added: 2, moved: 0, archived: 1 } });
-  assert.ok(gh.writes.some((w) => w[0] === 'updateProjectV2ItemFieldValue' && w[2] === '1-Reply'));
-  assert.ok(gh.writes.some((w) => w[0] === 'updateProjectV2ItemFieldValue' && w[2] === '2-In review'));
+  // Dashboard: the PR and the issue. Roadmap: only the issue. No Status write for the issue anywhere.
+  assert.deepEqual(r, { Dashboard: { added: 2, moved: 0, archived: 1 }, Roadmap: { added: 1, moved: 0, archived: 1 } });
+  assert.ok(!gh.writes.some((w) => w[0] === 'updateProjectV2ItemFieldValue' && /Reply|Bugs/.test(w[2])));
+  assert.ok(gh.writes.some((w) => w[0] === 'updateProjectV2ItemFieldValue' && w[2] === '1-New'));
+  assert.ok(!gh.writes.some((w) => w[0] === 'updateProjectV2ItemFieldValue' && w[1] === 'P2'));
+  assert.ok(gh.writes.some((w) => w[0] === 'addProjectV2ItemById' && w[1] === 'P2' && w[2] === 'I1'));
   assert.ok(gh.writes.some((w) => w[0] === 'archiveProjectV2Item' && w[2] === '1-old'));
 });
 

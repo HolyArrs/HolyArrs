@@ -174,7 +174,7 @@ test('test_bot_field_event_not_manual', () =>
   // A bot write leaves lastManualDeskAt null, so the value is recomputed.
   check(base({ currentDesk: 'Voting', lastComment: them('any update', daysAgo(2)), lastManualDeskAt: null }), { desk: 'Reply', add: [], remove: [] }));
 test('test_manual_then_close_clears', () =>
-  check(closed('COMPLETED', { currentDesk: 'Planned', lastManualDeskAt: daysAgo(4) }), { desk: null, add: ['✅ Done'], remove: ['👍 Confirmed'] }));
+  check(closed('COMPLETED', { currentDesk: 'Planned', lastManualDeskAt: daysAgo(6) }), { desk: null, add: ['✅ Done'], remove: ['👍 Confirmed'] }));
 test('test_works_now_is_thanks', () => {
   assert.equal(isThanksOnly('works now, thanks', false), true);
   assert.equal(isThanksOnly('no, thanks', false), true); // "no" alone is not a problem word
@@ -263,3 +263,8 @@ test('test_assign_still_new_without_type', () => {
   const d = decide(base({ assignees: [], type: null }), NOW);
   assert.deepEqual([d.assign, d.desk], [['CoderLuii'], 'New']);
 });
+
+test('test_row_18_closed hand Desk move after closing is kept', () =>
+  check(closed('COMPLETED', { labels: ['✅ Done'], currentDesk: 'Reply', lastComment: them('still broken', daysAgo(6)), lastManualDeskAt: daysAgo(1) }), { desk: undefined, add: [], remove: [] }));
+test('test_row_18_closed hand move before closing does not hold', () =>
+  check(closed('COMPLETED', { labels: ['✅ Done'], currentDesk: 'Reply', lastComment: them('still broken', daysAgo(6)), lastManualDeskAt: daysAgo(9) }), { desk: null, add: [], remove: [] }));

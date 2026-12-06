@@ -102,12 +102,13 @@ func (s *Searcher) Choose(ctx context.Context, releaseID, slotID int64, force bo
 		if len(rel.MatchedSlotIDs) == 0 {
 			// Picked from an album's Choose a release although its name matched no album: it goes to that album, with force.
 			// Tracks with a copy as good make it fail album_gain, which leaves it matching none: force replaces them too.
-			if ids, asGood, album := s.albumSearchSlots(ctx, rel); len(ids)+len(asGood) > 0 {
-				why := []string{"its name did not match " + album + "; it was found searching for it"}
-				if len(asGood) > 0 {
-					why = []string{fmt.Sprintf("%d tracks of %s already have a copy as good", len(asGood), album)}
+			if ids, asGood, kept, album := s.albumSearchSlots(ctx, rel); len(ids)+len(asGood) > 0 {
+				// With copies as good, its album_gain fail already says why it needs force.
+				var why []string
+				if len(asGood) == 0 {
+					why = []string{"its name did not match " + album + "; it was found searching for it"}
 				}
-				return s.chooseMany(ctx, rel, append(ids, asGood...), nil, true, force, why, by)
+				return s.chooseMany(ctx, rel, append(ids, asGood...), kept, true, force, why, by)
 			}
 			// Picked from a season's Choose a release although its year did not match the show, or its name is the show's plus a site's lead word, a release tag or its group: it goes to the episodes it names, with force.
 			// Nothing is sent when it holds another season or no episode would gain, even with force.
@@ -613,31 +614,37 @@ func (s *Searcher) unprotectedSlots(ctx context.Context, rel domain.Release) []i
 	return out
 }
 
-// albumSearchSlots returns the tracks of the album whose search found the Release that can take a pick, in the Version searched: those that would gain, those that already have a copy as good, and the album's name. Tracks with a protected copy are left out. Anything unclear returns none.
-func (s *Searcher) albumSearchSlots(ctx context.Context, rel domain.Release) (gain, asGood []int64, album string) {
+// albumSearchSlots returns the tracks of the album whose search found the Release that can take a pick, in the Version searched: those that would gain, those that already have a copy as good, the tracks left out for a protected copy, and the album's name. Anything unclear returns none.
+func (s *Searcher) albumSearchSlots(ctx context.Context, rel domain.Release) (gain, asGood []int64, kept []string, album string) {
 	if rel.JobID == nil {
-		return nil, nil, ""
+		return nil, nil, nil, ""
 	}
 	db := s.Store.Read()
 	var job domain.Job
 	if err := database.Get(ctx, db, "jobs", *rel.JobID, &job); err != nil || job.Kind != jobs.KindSearchAlbum || job.Subject == nil || job.Subject.Type != "part" {
-		return nil, nil, ""
+		return nil, nil, nil, ""
 	}
 	vid, _ := job.Params["version_id"].(float64)
 	var part mediafiles.Part
 	if err := mediafiles.LoadPart(ctx, db, job.Subject.ID, &part); err != nil {
-		return nil, nil, ""
+		return nil, nil, nil, ""
 	}
 	slots, err := mediafiles.VersionSlotsOfPart(ctx, db, int64(vid), part.ID)
 	if err != nil {
-		return nil, nil, ""
+		return nil, nil, nil, ""
 	}
 	jr := mediafiles.ReleaseFacts{Name: rel.Name, Parse: releasename.Parse(rel.Name, releasename.Hints{Size: rel.Size, Music: true}), Size: rel.Size, Protocol: rel.Protocol}
 	for _, sl := range slots {
-		if !canTakePick(sl.State) && !StuckChoice(sl, time.Now()) || turnedDownFor(rel, sl.ID) || slotHasProtectedCopy(ctx, db, sl.ID) {
+		if !canTakePick(sl.State) && !StuckChoice(sl, time.Now()) || turnedDownFor(rel, sl.ID) {
 			continue
 		}
 		c, err := s.loadSlot(ctx, sl.ID)
+		if slotHasProtectedCopy(ctx, db, sl.ID) {
+			if err == nil {
+				kept = append(kept, trackName(c.it)+" has a protected copy")
+			}
+			continue
+		}
 		switch {
 		case err != nil:
 		case c.cur != nil && !mediafiles.Gains(jr, c.pr.Body, c.cur):
@@ -646,7 +653,7 @@ func (s *Searcher) albumSearchSlots(ctx context.Context, rel domain.Release) (ga
 			gain = append(gain, sl.ID)
 		}
 	}
-	return gain, asGood, part.Name
+	return gain, asGood, kept, part.Name
 }
 
 // episodeLabel names an episode as S01E02 for messages.

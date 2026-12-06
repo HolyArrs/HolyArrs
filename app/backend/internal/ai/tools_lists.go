@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"net/http"
 	"net/url"
+	"strconv"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/parts"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
@@ -160,7 +161,9 @@ func addItem(out []any, item map[string]any, have bool, args map[string]any) []a
 
 func paged(all []any, args map[string]any) map[string]any {
 	pages := max(1, (len(all)+listPage-1)/listPage)
-	page := min(max(1, int(num(args, "page"))), pages)
+	// Atoi parses straight to int: a number past int's range gives its largest value (the last page), never a wrapped one.
+	page, _ := strconv.Atoi(str(args, "page"))
+	page = min(max(1, page), pages)
 	from := (page - 1) * listPage
 	return map[string]any{"items": all[from:min(len(all), from+listPage)], "total": len(all), "page": page, "pages": pages}
 }
