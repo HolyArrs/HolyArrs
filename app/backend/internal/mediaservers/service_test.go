@@ -193,8 +193,9 @@ func mustGet(t *testing.T, w *world, id int64) domain.MediaServer {
 }
 
 // Jellyfin and Emby get one media-updated call with the folder and change,
-// mapped to the server's own path. Jellyfin 12.2 also needs one full refresh
-// for the whole coalesced batch before new folders reliably appear.
+// mapped to the server's own path. Jellyfin then refreshes what changed; a
+// server that does not list its libraries gets one full refresh for the batch
+// (the targeted refresh is in jellyfin_refresh_test.go).
 func TestJellyfinAndEmbyMediaUpdated(t *testing.T) {
 	for _, kind := range []string{"jellyfin", "emby"} {
 		t.Run(kind, func(t *testing.T) {
@@ -218,13 +219,13 @@ func TestJellyfinAndEmbyMediaUpdated(t *testing.T) {
 			cs := calls()
 			wantCalls := 1
 			if kind == "jellyfin" {
-				wantCalls = 2
+				wantCalls = 3 // the path report, the library list (none here), one full refresh
 			}
 			if len(cs) != wantCalls || cs[0].method != "POST" || cs[0].path != "/Library/Media/Updated" || cs[0].token != tok {
 				t.Fatalf("calls %+v", cs)
 			}
-			if kind == "jellyfin" && (cs[1].method != "POST" || cs[1].path != "/Library/Refresh" || cs[1].body != "") {
-				t.Fatalf("Jellyfin batch refresh %+v", cs[1])
+			if kind == "jellyfin" && (cs[2].method != "POST" || cs[2].path != "/Library/Refresh" || cs[2].body != "") {
+				t.Fatalf("Jellyfin batch refresh %+v", cs[2])
 			}
 			var body struct {
 				Updates []struct{ Path, UpdateType string }

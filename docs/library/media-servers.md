@@ -135,7 +135,7 @@ HolyArrs waits 10 s and gathers every changed folder before it sends, so renamin
 | Server | What HolyArrs sends |
 |---|---|
 | Plex | Finds the movie, TV or music library that holds the folder and scans that folder only. If none holds it, scans every library of that type |
-| Jellyfin | The list of created, changed or deleted folders, then one library refresh |
+| Jellyfin | The list of created, changed or deleted folders, then a refresh of each movie or show in those folders. A new title, or a delete, refreshes only the library that holds the folder. A folder in no movie, TV or music library refreshes every library |
 | Emby | The list of created, changed or deleted folders |
 | Silo | One scan per changed folder. For a deleted folder, the folder that held it |
 

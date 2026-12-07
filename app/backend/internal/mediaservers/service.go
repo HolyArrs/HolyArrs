@@ -634,9 +634,9 @@ func (l *Linker) do(ctx context.Context, m domain.MediaServer, method, path stri
 // Tell asks the server to look at each folder again. Plex scans the movie,
 // TV or music library that holds the folder, only that folder; with no
 // library holding it, every library of the title's type is scanned. Jellyfin and Emby get one media
-// updated call with every folder and its change. Silo scans each folder. Jellyfin then gets one full
-// library refresh for the batch because Jellyfin 12.2 accepts the path report
-// without reliably indexing a newly created folder.
+// updated call with every folder and its change. Silo scans each folder. Jellyfin then refreshes the
+// title at each folder, or the library holding it (see jellyfinRefresh),
+// because it accepts the path report without reliably indexing new files.
 func (l *Linker) Tell(ctx context.Context, m domain.MediaServer, us []Update) error {
 	if len(us) == 0 {
 		return nil
@@ -698,8 +698,7 @@ func (l *Linker) Tell(ctx context.Context, m domain.MediaServer, us []Update) er
 		return err
 	}
 	if m.Kind == "jellyfin" {
-		_, err := l.do(ctx, m, http.MethodPost, "/Library/Refresh", nil)
-		return err
+		return l.jellyfinRefresh(ctx, m, us)
 	}
 	return nil
 }
