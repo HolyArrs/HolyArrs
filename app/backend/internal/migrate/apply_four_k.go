@@ -481,7 +481,17 @@ func (r *run) finishMovedTitle(id int64, key string, t *TitlePlan) string {
 	case fourK == 0:
 		d += r.addFourK(id, fk)
 	case fk.Unresolved == "" && !r.versionHasFile(fourK) && isDir(filepath.Join(lib, fk.Folder)):
-		d += r.linkFourK(id, fourK, lib, fk, false)
+		why := fourKLower(mediafiles.TitleKind(r.ctx, r.m.Store.Read(), id), lib, fk)
+		if why == "" {
+			d += r.linkFourK(id, fourK, lib, fk, false)
+			break
+		}
+		// Added before the restart: left empty, a rescan would link that
+		// smaller file to it.
+		if err := library.RemoveVersion(r.ctx, r.m.Store, id, fourK, r.by); err != nil {
+			why += "; the empty 4K Version stays: " + err.Error()
+		}
+		d += "; its 4K copy was not brought: " + why
 	}
 	note, kept := r.keepForFourK(id, t, fk, "")
 	if kept {
