@@ -45,7 +45,7 @@ export function plan(openItems, current, which) {
   const add = [], move = [], archive = [];
   for (const it of openItems) {
     const where = place(it);
-    const fieldOnly = where.fieldOnly && which !== 'dashboard';
+    const fieldOnly = false; // Status mirrors Desk/Roadmap on both projects (Luis 2026-12-06)
     const want = where[which];
     const have = byContent.get(it.id);
     if (!have) { if (want) add.push({ contentId: it.id, status: fieldOnly ? null : want, label: it.label }); continue; }

@@ -31,7 +31,7 @@ test('test_other_repo_issue_follows_fields_by_status', () => {
   assert.deepEqual(place({ isPR: false, repo: 'HolyArrs/HolyArrs-Plugins', desk: null, roadmap: null }), { dashboard: 'New', roadmap: null, fieldOnly: false });
 });
 
-test('test_roadmap_adds_main_issue_without_status_and_never_moves_it', () => {
+test('test_roadmap_status_mirrors_roadmap_field', () => {
   const open = [
     { id: 'A', isPR: false, repo: MAIN, roadmap: 'Bugs', label: 'a' },
     { id: 'C', isPR: false, repo: MAIN, roadmap: null, label: 'c' },
@@ -45,8 +45,8 @@ test('test_roadmap_adds_main_issue_without_status_and_never_moves_it', () => {
     { itemId: 'iY', contentId: null, open: null, status: 'Planned' },
   ];
   const p = plan(open, current, 'roadmap');
-  assert.deepEqual(p.add.map((x) => [x.contentId, x.status]), [['A', null]]); // C has no Roadmap value: not added
-  assert.deepEqual(p.move, []); // D's Status is not touched; old PR card B is left until it closes
+  assert.deepEqual(p.add.map((x) => [x.contentId, x.status]), [['A', 'Bugs']]); // C has no Roadmap value: not added
+  assert.deepEqual(p.move.map((x) => [x.itemId, x.status]), [['iD', 'Voting']]); // old PR card B is left until it closes
   assert.deepEqual(p.archive.map((x) => x.itemId), ['iX']); // unreadable content is left alone
 });
 
@@ -106,9 +106,9 @@ test('test_sync_writes_both_projects', async () => {
   // Dashboard: the PR and the issue; the closed issue still in Reply keeps its card, Status Reply. Roadmap: only the open issue.
   assert.deepEqual(r, { Dashboard: { added: 2, moved: 1, archived: 0 }, Roadmap: { added: 1, moved: 0, archived: 1 } });
   assert.ok(gh.writes.some((w) => w[0] === 'updateProjectV2ItemFieldValue' && w[2] === '1-Reply'));
-  assert.ok(!gh.writes.some((w) => w[0] === 'updateProjectV2ItemFieldValue' && /Bugs/.test(w[2])));
+  assert.ok(gh.writes.some((w) => w[0] === 'updateProjectV2ItemFieldValue' && /Bugs/.test(w[2])));
   assert.ok(gh.writes.some((w) => w[0] === 'updateProjectV2ItemFieldValue' && w[2] === '1-New'));
-  assert.ok(!gh.writes.some((w) => w[0] === 'updateProjectV2ItemFieldValue' && w[1] === 'P2'));
+  assert.ok(gh.writes.some((w) => w[0] === 'updateProjectV2ItemFieldValue' && w[1] === 'P2'));
   assert.ok(gh.writes.some((w) => w[0] === 'addProjectV2ItemById' && w[1] === 'P2' && w[2] === 'I1'));
   assert.ok(gh.writes.some((w) => w[0] === 'archiveProjectV2Item' && w[2] === '2-old'));
   assert.ok(!gh.writes.some((w) => w[0] === 'archiveProjectV2Item' && w[2] === '1-old'));
