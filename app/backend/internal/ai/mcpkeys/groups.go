@@ -250,9 +250,12 @@ func knownRoot(path string) bool {
 	return slices.Contains(roots, first)
 }
 
+// hasPrefix reports whether path is one of the prefixes or lies under one,
+// by whole path segments: /api/v1/storage covers /api/v1/storage/limits but
+// not /api/v1/storage-groups.
 func hasPrefix(path string, prefixes []string) bool {
 	for _, p := range prefixes {
-		if strings.HasPrefix(path, p) {
+		if rest, ok := strings.CutPrefix(path, p); ok && (rest == "" || strings.HasPrefix(rest, "/") || strings.HasSuffix(p, "/")) {
 			return true
 		}
 	}
