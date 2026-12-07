@@ -5,7 +5,7 @@
 	import Button from '#lib/ui/Button.svelte';
 	import TagInput from '#lib/ui/TagInput.svelte';
 	import { MetadataNotice } from '#lib/metadata/index.ts';
-	import { needsFolder, loadChoices, saveChoices, secondVersion, builtInDefaults, gateChoices as gates, startChoices, savedDefaults, saveSearchChoice, autoFolder, grouped, folderToSend } from '../mediafiles/index.ts';
+	import { needsFolder, loadChoices, saveChoices, secondVersion, builtInDefaults, gateChoices as gates, startChoices, savedDefaults, saveSearchChoice, autoFolder, folderToSend, grouped, offersAuto, placeFromConflict, placeOf, startFolder, PlaceNote, type PlaceView } from '../mediafiles/index.ts';
 	import type { TitleDefaults } from '../mediafiles/index.ts';
 	import { to } from '../core/paths.ts';
 	import { api, message } from '../core/api.ts';
@@ -40,6 +40,8 @@
 	// Follow puts it on my calendar (ticked by default).
 	let follow = $state(true);
 	let folderId = $state(0);
+	// Where the storage groups would put the movie: shown under the folder, and a manual group's folders to pick from.
+	let place = $state<PlaceView | null>(null);
 	let rulesId = $state(0);
 	let gate = $state('released');
 	let keep = $state(true);
@@ -77,6 +79,7 @@
 		tags = [];
 		picked = m;
 		addError = '';
+		place = null;
 		ready = false;
 		addOpen = true;
 		const d = await savedDefaults.load();
@@ -97,6 +100,20 @@
 		moreRules = sv.pick_rules_id;
 		moreFolder = sv.library_folder_id;
 		ready = true;
+		void loadPlace(mine);
+	}
+
+	// Asks the storage groups where the movie would go; a manual group starts the choice on its first folder.
+	async function loadPlace(mine: number) {
+		if (!grouped(folders, 'movie')) return;
+		const p = await placeOf('movie');
+		if (mine !== opens || !addOpen) return;
+		place = p;
+		const next = startFolder(p, folderId);
+		if (next !== folderId) {
+			folderId = next;
+			chooseRulesFor(next);
+		}
 	}
 
 	// Folders that answer after the sheet opened: start from the usual folder and Pick rules then.
@@ -135,7 +152,13 @@
 			addOpen = false;
 			onadded(picked, r.title, choose);
 		} catch (err) {
-			addError = message(err);
+			// A manual storage group leaves the pick to the person: show its folders instead of an error.
+			const p = placeFromConflict(err);
+			if (p) {
+				place = p;
+				folderId = p.choices[0].id;
+				chooseRulesFor(folderId);
+			} else addError = message(err);
 		} finally {
 			adding = false;
 		}
@@ -161,11 +184,12 @@
 				{#if movieFolders.length}<div class="field">
 					<label for="folder">{t('requests.add.folder')}</label>
 					<select id="folder" class="input" bind:value={folderId} onchange={() => chooseRulesFor(folderId)}>
-						{#if grouped(folders, 'movie')}<option value={autoFolder}>{t('requests.add.autoFolder')}</option>{/if}
+						{#if offersAuto(folders, 'movie', place)}<option value={autoFolder}>{t('requests.add.autoFolder')}</option>{/if}
 						{#each movieFolders as f (f.id)}
 							<option value={f.id}>{f.label || f.path} ({f.path})</option>
 						{/each}
 					</select>
+					<PlaceNote {place} {folderId} />
 				</div>{:else}<p class="hint" data-testid="hands-off-hint">{t('requests.add.handsOff')}</p>{/if}
 				<div class="field">
 					<label for="rules">{t('requests.add.rules')}</label>

@@ -628,5 +628,8 @@
 	"requests.addShow.asked": "התבקש",
 	"requests.addShow.pickOne": "בחר עונה",
 	"requests.add.autoFolder": "אוטומטי (קבוצות אחסון)",
-	"requests.add.mainFolder": "אותה תיקייה כמו העותק הראשי"
+	"requests.add.mainFolder": "אותה תיקייה כמו העותק הראשי",
+	"requests.add.pickInGroup": "קבוצת האחסון {group} מוגדרת לבחירה ידנית: בחרו אחת מהתיקיות שלה.",
+	"requests.add.autoGoes": "עובר אל {folder} ({group}).",
+	"requests.add.autoNone": "כרגע לאף קבוצת אחסון אין תיקייה עם מקום."
 }

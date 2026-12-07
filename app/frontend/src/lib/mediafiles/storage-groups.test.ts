@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { autoFolder, folderToSend, grouped, startChoices } from './title-defaults.ts';
 import type { LibraryFolder } from '../core/types.ts';
-import { draftOfGroup, emptyGroup, groupBody, moveId, otherGroupOf, type StorageGroup } from './storage-groups.ts';
+import { draftOfGroup, emptyGroup, groupBody, moveId, offersAuto, otherGroupOf, placeFromConflict, placeNote, startFolder, type PlaceView, type StorageGroup } from './storage-groups.ts';
+import { ApiError } from '../core/api.ts';
 
 const g = (id: number, priority: number, folders: number[]): StorageGroup => ({ id, name: `G${id}`, priority, strategy: 'most_free', min_free_space: 0, enabled: true, library_folder_ids: folders });
 
@@ -42,5 +43,39 @@ describe('add boxes with storage groups', () => {
 		expect(folderToSend(autoFolder)).toBe(0);
 		expect(folderToSend(5)).toBe(5);
 		expect(grouped([f(1, 'music', 'Main')], 'music')).toBe(true);
+	});
+});
+
+describe('add boxes and the place the groups would pick', () => {
+	const f = (id: number, kind: string, storage_group = '') => ({ id, kind, path: `/m${id}`, label: '', health: 'ok', storage_group }) as unknown as LibraryFolder;
+	const manual: PlaceView = { grouped: true, group: 'Archive', choices: [{ id: 7, path: '/m7', label: 'C', free_space: 1 }], passed: [] };
+	const auto: PlaceView = { grouped: true, group: 'Fast', library_folder: { id: 2, path: '/m2', label: 'Movies a' }, choices: [], passed: [] };
+
+	it('starts on a manual group\'s first folder and stops offering Automatic', () => {
+		expect(startFolder(manual, autoFolder)).toBe(7);
+		expect(startFolder(manual, 3)).toBe(3);
+		expect(startFolder(auto, autoFolder)).toBe(autoFolder);
+		expect(offersAuto([f(7, 'movie', 'Archive')], 'movie', manual)).toBe(false);
+		expect(offersAuto([f(2, 'movie', 'Fast')], 'movie', auto)).toBe(true);
+		expect(offersAuto([f(2, 'movie', 'Fast')], 'movie', null)).toBe(true);
+	});
+
+	it('says where Automatic goes, which group asks for a pick, or that none has room', () => {
+		expect(placeNote(auto, autoFolder)).toContain('Movies a');
+		expect(placeNote(auto, 2)).toBeNull();
+		expect(placeNote(manual, 7)).toContain('Archive');
+		expect(placeNote(manual, 3)).toBeNull();
+		expect(placeNote({ grouped: true, choices: [], passed: ['x'] }, autoFolder)).not.toBeNull();
+		expect(placeNote({ grouped: false, choices: [], passed: [] }, autoFolder)).toBeNull();
+		expect(placeNote(null, autoFolder)).toBeNull();
+	});
+
+	it('reads a manual group\'s folders from an add\'s 409, and nothing from other errors', () => {
+		const p = placeFromConflict(new ApiError('pick', 409, { storage_group: 'Archive', choices: [{ id: 7, path: '/m7', label: 'C', free_space: 1 }] }));
+		expect(p?.group).toBe('Archive');
+		expect(p?.choices.map((c) => c.id)).toEqual([7]);
+		expect(placeFromConflict(new ApiError('taken', 409, { title_id: 4 }))).toBeNull();
+		expect(placeFromConflict(new ApiError('bad', 400, { choices: [{ id: 1 }] }))).toBeNull();
+		expect(placeFromConflict(new Error('x'))).toBeNull();
 	});
 });

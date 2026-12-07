@@ -74,13 +74,15 @@ Storage groups put Library folders on different drives together, so new titles f
    - **Most free space**: the folder with the most free bytes.
    - **Highest free space percentage**: the folder whose drive is the least full.
    - **Round robin**: the folders in turn, in the group's **Order**.
-   - **Manual: you pick**: HolyArrs asks you to choose one of the group's folders.
+   - **Manual: you pick**: HolyArrs asks you to choose one of the group's folders. The add box then starts on the group's first folder and names the group under **Library folder**.
 6. Set **Free space to keep (GB)**. A folder whose drive would have less left is skipped.
 7. Tick the **Folders** that belong to the group, then select **Save**.
 
 A new group is tried after the others. The chip on each group shows its priority: groups are tried from 1 up. Use **Up** and **Down** on a group to change its place. No two groups share a priority.
 
 While a group holds a folder of a kind, the default folder in **Settings > Title defaults** and **Settings > Requests** reads **Automatic (storage groups)** instead of the first folder: new titles and approved requests with no folder of their own are placed by the groups.
+
+With **Automatic (storage groups)** picked, the add box shows under the folder where the title will go.
 
 Under the groups, **Where a new title goes now** names the folder the next movie, show or artist would get.
 

@@ -628,5 +628,8 @@
 	"requests.addShow.asked": "Запитано",
 	"requests.addShow.pickOne": "Виберіть сезон",
 	"requests.add.autoFolder": "Автоматично (групи зберігання)",
-	"requests.add.mainFolder": "Та сама тека, що й для основної копії"
+	"requests.add.mainFolder": "Та сама тека, що й для основної копії",
+	"requests.add.pickInGroup": "Групу сховищ {group} налаштовано на ручний вибір: оберіть одну з її тек.",
+	"requests.add.autoGoes": "Потрапить до {folder} ({group}).",
+	"requests.add.autoNone": "Зараз жодна група сховищ не має теки з місцем."
 }

@@ -1,6 +1,9 @@
 // Storage groups: Library folders put together so a new title with no folder of its own lands in the first group, by priority, with room.
 
 import { t } from '#lib/core/i18n/i18n.svelte.ts';
+import { ApiError, api } from '#lib/core/api.ts';
+import { autoFolder, grouped } from './title-defaults.ts';
+import type { LibraryFolder } from '../core/types.ts';
 
 export type Strategy = 'most_free' | 'most_free_percent' | 'round_robin' | 'manual';
 export const strategies: Strategy[] = ['most_free', 'most_free_percent', 'round_robin', 'manual'];
@@ -81,3 +84,33 @@ export const strategyWord = (s: Strategy) => t(`mediafiles.storage.strategy.${s}
 
 /** What the strategy does, shown under the choice. */
 export const strategyHint = (s: Strategy) => t(`mediafiles.storage.strategyHint.${s}`);
+
+/** Where a new title of the kind would go now, asked without moving a round robin on; null when it cannot be read. */
+export async function placeOf(kind: string): Promise<PlaceView | null> {
+	try {
+		return await api.get<PlaceView>(`/storage-groups/place?kind=${kind}`);
+	} catch {
+		return null;
+	}
+}
+
+/** The place in an add's 409 when a manual storage group leaves the folder to the person; null for any other error. */
+export function placeFromConflict(err: unknown): PlaceView | null {
+	if (!(err instanceof ApiError) || err.status !== 409 || !Array.isArray(err.body?.choices) || !err.body.choices.length) return null;
+	return { grouped: true, group: String(err.body.storage_group ?? ''), choices: err.body.choices as PlaceView['choices'], passed: [] };
+}
+
+/** A manual group would take the title: start on its first folder instead of letting the groups pick. */
+export const startFolder = (place: PlaceView | null, folderId: number) => (folderId === autoFolder && place?.choices.length ? place.choices[0].id : folderId);
+
+/** Whether the add boxes offer Automatic: a group holds a folder of the kind and does not leave the pick to the person. */
+export const offersAuto = (folders: LibraryFolder[], kind: string, place: PlaceView | null) => grouped(folders, kind) && !place?.choices.length;
+
+/** The line under the folder choice: where Automatic puts the title, or which group asks the person to pick. Null for nothing to say. */
+export function placeNote(place: PlaceView | null, folderId: number): string | null {
+	if (!place?.grouped) return null;
+	if (place.choices.length) return place.choices.some((c) => c.id === folderId) ? t('requests.add.pickInGroup', { group: place.group ?? '' }) : null;
+	if (folderId !== autoFolder) return null;
+	if (place.library_folder) return t('requests.add.autoGoes', { folder: place.library_folder.label || place.library_folder.path, group: place.group ?? '' });
+	return t('requests.add.autoNone');
+}
