@@ -54,9 +54,9 @@ func (t Target) fileName(p releasename.Result, source string) string {
 	if t.Naming != nil {
 		ns = *t.Naming
 	}
-	ext := filepath.Ext(source)
+	base, ext := libraryExt(source)
 	if !ns.RenameOnImport {
-		return EditionFileName(mediafiles.CleanWith(ns, strings.TrimSuffix(filepath.Base(source), ext))+strings.ToLower(ext), mediafiles.CleanWith(ns, t.Edition))
+		return EditionFileName(mediafiles.CleanWith(ns, base)+strings.ToLower(ext), mediafiles.CleanWith(ns, t.Edition))
 	}
 	release, p := t.movieName(source, p)
 	facts := mediafiles.FactsFrom(t.TitleName, t.Year, t.IDs, p, release, ext).WithTorrent(t.ReleaseName)
@@ -71,6 +71,27 @@ func (t Target) fileName(p releasename.Result, source string) string {
 	}
 	name := mediafiles.FileName(ns, facts)
 	return NameWithEdition(ns, name, t.Edition)
+}
+
+// libraryExt splits a video's file name into its name and the extension it
+// gets in the Library. A ".ts" or ".m2ts" ending on a file that is Matroska
+// or MP4 inside ("x.mkv.ts", #1615) takes the real extension, and an inner
+// extension that says the same is dropped from the name.
+func libraryExt(source string) (base, ext string) {
+	name := filepath.Base(source)
+	ext = filepath.Ext(name)
+	base = strings.TrimSuffix(name, ext)
+	if l := strings.ToLower(ext); l != ".ts" && l != ".m2ts" {
+		return base, ext
+	}
+	real := mediafiles.SniffedExt(source)
+	if real == "" {
+		return base, ext
+	}
+	if inner := filepath.Ext(base); strings.EqualFold(inner, real) {
+		return strings.TrimSuffix(base, inner), strings.ToLower(inner)
+	}
+	return base, real
 }
 
 var videoExt = map[string]bool{".mkv": true, ".mp4": true, ".avi": true, ".m4v": true, ".ts": true, ".m2ts": true, ".wmv": true,

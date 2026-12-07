@@ -260,7 +260,9 @@ export function rowStep(row: HistoryRow, fallback = ''): RowStep {
 	// Low space and a check's warning stay under the Filter's Failed but never take the fail tone.
 	// A paused subtitle site waits and comes back on its own.
 	if (bad === 'subtitle_site_paused' && row.steps.length === 0) return { label: W('Paused'), icon: 'alert', failed: false };
-	if (bad && row.steps.length === 0 && (bad === 'free_space_low' || (bad === 'health_broken' && row.head.Data?.state === 'warning'))) return { label: W('Failed'), icon: 'alert', failed: false };
+	// A check's warning ("HolyArrs 1.3.27 is out") is not a failure (#1554).
+	if (bad === 'health_broken' && row.steps.length === 0 && row.head.Data?.state === 'warning') return { label: W('Health'), icon: 'alert', failed: false };
+	if (bad === 'free_space_low' && row.steps.length === 0) return { label: W('Failed'), icon: 'alert', failed: false };
 	if (bad || row.steps.some((s) => s.state === 'failed')) return { label: bad === 'needs_decision' ? W('Needs you') : W('Failed'), icon: bad === 'needs_decision' ? 'alert' : 'x', failed: true };
 	const pick = row.steps.length ? (kinds.includes('file_replaced') ? 'file_replaced' : kinds.find((k) => /^import_/.test(k)) ?? kinds.find((k) => /^download_(finished|seeding)$/.test(k)) ?? row.head.Kind) : row.head.Kind;
 	const hit = kindStep.find(([re]) => re.test(pick));
