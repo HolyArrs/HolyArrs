@@ -1,7 +1,10 @@
 package importer
 
 import (
+	"path/filepath"
+	"regexp"
 	"slices"
+	"strconv"
 	"strings"
 	"unicode"
 
@@ -90,7 +93,11 @@ func grabbedMovie(c Candidate, p releasename.Result, m mediafiles.Match, t Targe
 	if rm, ok := grabbedSameName(p, t, ref, names); ok {
 		return rm
 	}
-	if own := strings.TrimSpace(p.Title.Value); own != "" && !gluedMovie(own, t.ReleaseName, names) && !otherScript(own, names) {
+	// "Local title (The Thing) (1982)": the Title's own name in brackets, with
+	// its year, names the movie as surely as the grab does.
+	bracketed := t.Year != 0 && bracketedName(c.Path, p.Title.Value, names) &&
+		slices.Contains(mediafiles.FoldWords(filepath.Base(c.Path)), strconv.Itoa(t.Year))
+	if own := strings.TrimSpace(p.Title.Value); !bracketed && own != "" && !gluedMovie(own, t.ReleaseName, names) && !otherScript(own, names) {
 		return m
 	}
 	if p.Year.Value != 0 && t.Year != 0 && p.Year.Value != t.Year {
@@ -106,6 +113,23 @@ func grabbedMovie(c Candidate, p releasename.Result, m mediafiles.Match, t Targe
 	}
 	rm.Detail = "the movie the download was grabbed for (" + rm.Detail + ")"
 	return rm
+}
+
+var reBracketed = regexp.MustCompile(`\(([^()]+)\)`)
+
+// bracketedName reports a file that sets one of the Title's names apart in
+// brackets inside the name it gives, as local releases write "La Cosa (The
+// Thing)". Brackets past the name (an episode's title, tags) do not count.
+func bracketedName(path, title string, names []string) bool {
+	own := " " + releasename.CleanName(title) + " "
+	for _, b := range reBracketed.FindAllStringSubmatch(filepath.Base(path), -1) {
+		in := releasename.CleanName(b[1])
+		if in != "" && strings.Contains(own, " "+in+" ") &&
+			slices.ContainsFunc(names, func(n string) bool { return releasename.SameName(n, in) }) {
+			return true
+		}
+	}
+	return false
 }
 
 // gluedMovie reports a movie file named with the movie's whole name glued

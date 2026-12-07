@@ -279,11 +279,13 @@ func PlanEpisodes(cands []Candidate, t ShowTarget) []mediafiles.PlanStep {
 					p, m = gp, gm
 				}
 			}
-			if m.Title == nil && t.ReleaseName != "" && shortNameOf(p.Title.Value, t) {
+			if m.Title == nil && t.ReleaseName != "" && (shortNameOf(p.Title.Value, t) ||
+				bracketedName(c.Path, p.Title.Value, append([]string{t.Show.Name}, t.Show.Aliases...))) {
 				// Grabbed for this show, and the group shortens its name on
 				// the files ("[Judas] Beerus - S01E05"): take the show
 				// from the grab and only the episode from the file, as Sonarr
-				// does. A file naming another show is still refused.
+				// does. So is a local name with the show's own in brackets. A
+				// file naming another show is still refused.
 				m = mediafiles.Match{Title: &lib[0], Conf: releasename.Likely, Detail: "the show the download was grabbed for"}
 			}
 			if m.Title == nil {
