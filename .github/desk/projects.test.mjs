@@ -84,6 +84,11 @@ function fake({ deny = false } = {}) {
         writes.push([q.match(/(\w+)\(input/)[1], v.p, v.o ?? v.c ?? v.i]);
         return { addProjectV2ItemById: { item: { id: 'new' } } };
       }
+      if (/search\(/.test(q) && /is:closed/.test(v.q)) return { rateLimit: { remaining: 5000 }, search: { pageInfo: { hasNextPage: false }, nodes: [
+        { __typename: 'Issue', id: 'OLD', number: 9, repository: { nameWithOwner: 'HolyArrs/HolyArrs' }, milestone: null,
+          issueFieldValues: { nodes: [{ name: 'Reply', field: { id: DESK_FIELD } }] } },
+        { __typename: 'Issue', id: 'DONE', number: 8, repository: { nameWithOwner: 'HolyArrs/HolyArrs' }, milestone: null, issueFieldValues: { nodes: [] } },
+      ] } };
       if (/search\(/.test(q)) return { rateLimit: { remaining: 5000 }, search: { pageInfo: { hasNextPage: false }, nodes: [
         { __typename: 'Issue', id: 'I1', number: 1, repository: { nameWithOwner: 'HolyArrs/HolyArrs' }, milestone: null,
           issueFieldValues: { nodes: [{ name: 'Reply', field: { id: DESK_FIELD } }, { name: 'Bugs', field: { id: ROADMAP_FIELD } }] } },
@@ -98,13 +103,15 @@ function fake({ deny = false } = {}) {
 test('test_sync_writes_both_projects', async () => {
   const gh = fake();
   const r = await syncProjects(gh, { log: () => {} });
-  // Dashboard: the PR and the issue. Roadmap: only the issue. No Status write for the issue anywhere.
-  assert.deepEqual(r, { Dashboard: { added: 2, moved: 0, archived: 1 }, Roadmap: { added: 1, moved: 0, archived: 1 } });
-  assert.ok(!gh.writes.some((w) => w[0] === 'updateProjectV2ItemFieldValue' && /Reply|Bugs/.test(w[2])));
+  // Dashboard: the PR and the issue; the closed issue still in Reply keeps its card, Status Reply. Roadmap: only the open issue.
+  assert.deepEqual(r, { Dashboard: { added: 2, moved: 1, archived: 0 }, Roadmap: { added: 1, moved: 0, archived: 1 } });
+  assert.ok(gh.writes.some((w) => w[0] === 'updateProjectV2ItemFieldValue' && w[2] === '1-Reply'));
+  assert.ok(!gh.writes.some((w) => w[0] === 'updateProjectV2ItemFieldValue' && /Bugs/.test(w[2])));
   assert.ok(gh.writes.some((w) => w[0] === 'updateProjectV2ItemFieldValue' && w[2] === '1-New'));
   assert.ok(!gh.writes.some((w) => w[0] === 'updateProjectV2ItemFieldValue' && w[1] === 'P2'));
   assert.ok(gh.writes.some((w) => w[0] === 'addProjectV2ItemById' && w[1] === 'P2' && w[2] === 'I1'));
-  assert.ok(gh.writes.some((w) => w[0] === 'archiveProjectV2Item' && w[2] === '1-old'));
+  assert.ok(gh.writes.some((w) => w[0] === 'archiveProjectV2Item' && w[2] === '2-old'));
+  assert.ok(!gh.writes.some((w) => w[0] === 'archiveProjectV2Item' && w[2] === '1-old'));
 });
 
 test('test_sync_dry_writes_nothing', async () => {
@@ -115,4 +122,14 @@ test('test_sync_dry_writes_nothing', async () => {
 
 test('test_sync_missing_permission_names_it', async () => {
   await assert.rejects(syncProjects(fake({ deny: true }), { log: () => {} }), /Projects \(write\)/);
+});
+
+test('test_closed_issue_in_reply_stays_on_dashboard_as_reply', () => {
+  const closed = { id: 'C', label: 'HolyArrs#5', repo: 'HolyArrs/HolyArrs', isPR: false, desk: 'Reply', closedReply: true };
+  assert.deepEqual(place(closed), { dashboard: 'Reply', roadmap: null, fieldOnly: false });
+  const dash = plan([closed], [{ itemId: 'iC', contentId: 'C', open: false, status: null }, { itemId: 'iX', contentId: 'X', open: false, status: 'New' }], 'dashboard');
+  assert.deepEqual(dash.move.map((m) => [m.itemId, m.status]), [['iC', 'Reply']]);
+  assert.deepEqual(dash.archive.map((a) => a.itemId), ['iX']);
+  const road = plan([closed], [{ itemId: 'rC', contentId: 'C', open: false, status: 'Bugs' }], 'roadmap');
+  assert.deepEqual(road.archive.map((a) => a.itemId), ['rC']);
 });

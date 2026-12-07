@@ -2,7 +2,7 @@
 // the HolyArrs org: HolyArrs Dashboard (private, number 1) and HolyArrs Roadmap
 // (public, number 2). Adds what is missing, moves Status where it differs (pull
 // requests and other-repo issues only; see place) and
-// archives items that closed or merged. Writes only what differs. Used by
+// archives items that closed or merged (closed issues still in Reply stay on the Dashboard). Writes only what differs. Used by
 // desk.yml and locally for a dry check:
 //   GH_TOKEN=$(gh auth token) node .github/desk/projects.mjs --dry
 import { DESK_FIELD, ROADMAP_FIELD } from './decide.mjs';
@@ -26,6 +26,9 @@ export const MAIN_REPO = `${ORG}/HolyArrs`;
 // Returns { dashboard, roadmap, fieldOnly }; null = not on that project.
 // fieldOnly: add the card but never set or move its Status.
 export function place(item) {
+  // A closed issue whose Desk is still Reply is waiting on an answer: it stays on
+  // the Dashboard with Status Reply, so the board can sort it to the top.
+  if (item.closedReply) return { dashboard: 'Reply', roadmap: null, fieldOnly: false };
   if (item.isPR) {
     const release = isRelease(item.milestone);
     return { dashboard: release ? 'Fixing' : 'New', roadmap: null, fieldOnly: false };
@@ -48,7 +51,8 @@ export function plan(openItems, current, which) {
     // An issue with no Roadmap value keeps whatever the Roadmap shows.
     if (want && have.status !== want) move.push({ itemId: have.itemId, status: want, from: have.status, label: it.label });
   }
-  for (const c of current) if (c.open === false) archive.push({ itemId: c.itemId, label: c.label });
+  const keep = new Set(openItems.filter((it) => place(it)[which]).map((it) => it.id));
+  for (const c of current) if (c.open === false && !keep.has(c.contentId)) archive.push({ itemId: c.itemId, label: c.label });
   return { add, move, archive };
 }
 
@@ -69,11 +73,20 @@ const ARCHIVE = `mutation($p:ID!,$i:ID!){ archiveProjectV2Item(input:{projectId:
 
 const labelOf = (n) => `${n.repository?.nameWithOwner?.split('/')[1] ?? '?'}#${n.number}`;
 
-export async function listOpen(github) {
+// Closed issues in this repo still in Reply. Search can't filter on Desk, so it
+// reads closed issues updated in the last 90 days (a pending answer means a
+// recent comment) and keeps the Reply ones.
+export async function listClosedReply(github, now = new Date()) {
+  const since = new Date(now.getTime() - 90 * 864e5).toISOString().slice(0, 10);
+  const rows = await listOpen(github, `repo:${MAIN_REPO} is:issue is:closed updated:>=${since}`);
+  return rows.filter((r) => r.desk === 'Reply').map((r) => ({ ...r, closedReply: true }));
+}
+
+export async function listOpen(github, q = `org:${ORG} is:open`) {
   const out = [];
   let cursor = null;
   for (;;) {
-    const d = await github.graphql(SEARCH, { q: `org:${ORG} is:open`, cursor });
+    const d = await github.graphql(SEARCH, { q, cursor });
     if (d.rateLimit && d.rateLimit.remaining < 300) throw new Error(`Rate limit low (${d.rateLimit.remaining} left); stopped early`);
     for (const n of d.search.nodes) {
       if (!n?.id) continue;
@@ -116,7 +129,7 @@ async function write(github, query, vars) {
 }
 
 export async function syncProjects(github, { dry = false, log = console.log } = {}) {
-  const open = await listOpen(github);
+  const open = [...await listOpen(github), ...await listClosedReply(github)];
   const result = {};
   for (const [name, number, which] of [['Dashboard', DASHBOARD, 'dashboard'], ['Roadmap', ROADMAP, 'roadmap']]) {
     const proj = await readProject(github, number);
@@ -131,7 +144,7 @@ export async function syncProjects(github, { dry = false, log = console.log } = 
       if (dry) continue;
       const itemId = (await write(github, ADD, { p: proj.id, c: a.contentId })).addProjectV2ItemById.item.id;
       // A card archived earlier comes back from ADD still archived; bring it back. No-op otherwise.
-      if (a.status === null) await write(github, UNARCHIVE, { p: proj.id, i: itemId }).catch(() => {});
+      await write(github, UNARCHIVE, { p: proj.id, i: itemId }).catch(() => {});
       if (a.status) await write(github, SET, { p: proj.id, i: itemId, f: proj.fieldId, o: option(a.status) });
     }
     for (const m of p.move) {
