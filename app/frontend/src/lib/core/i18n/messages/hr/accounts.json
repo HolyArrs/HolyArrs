@@ -347,7 +347,7 @@
 	"accounts.login.otherWays": "Drugi načini",
 	"accounts.login.backTo": "Natrag na: {name}",
 	"accounts.login.allAccounts": "Svi računi",
-	"accounts.login.ssoFailed": "Jedinstvena prijava nije završila. Pokušaj ponovno ili se prijavi drugim načinom.",
+	"accounts.login.ssoFailed": "Jedinstvena prijava nije završila. Pokušaj ponovno ili se prijavi drugim načinom. Razlog piše u zapisniku HolyArrsa.",
 	"accounts.login.ssoElsewhere": "Ta je prijava započeta u drugom pregledniku ili je trajala predugo. Pokušaj ponovno ovdje.",
 	"accounts.login.tooMany": "Previše neuspjelih prijava. Pričekaj malo i pokušaj ponovno.",
 	"accounts.login.cookieLost": "Prijava je uspjela, ali preglednik je nije zadržao. Ako je ispred HolyArrsa proxy, neka kolačiće prosljeđuje nepromijenjene.",

@@ -347,7 +347,7 @@
 	"accounts.login.otherWays": "Altri modi",
 	"accounts.login.backTo": "Torna a {name}",
 	"accounts.login.allAccounts": "Tutti gli account",
-	"accounts.login.ssoFailed": "L'accesso singolo non è finito. Riprova, oppure accedi in un altro modo.",
+	"accounts.login.ssoFailed": "L'accesso singolo non è finito. Riprova, oppure accedi in un altro modo. Il log di HolyArrs spiega il motivo.",
 	"accounts.login.ssoElsewhere": "Quell'accesso è stato avviato in un altro browser o ha richiesto troppo tempo. Riprova qui.",
 	"accounts.login.tooMany": "Troppi accessi non riusciti. Aspetta un po' e riprova.",
 	"accounts.login.cookieLost": "Accesso riuscito, ma il browser non l'ha mantenuto. Se c'è un proxy davanti a HolyArrs, fai in modo che passi i cookie senza modificarli.",

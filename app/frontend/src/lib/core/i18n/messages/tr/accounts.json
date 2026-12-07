@@ -347,7 +347,7 @@
 	"accounts.login.otherWays": "Diğer yollar",
 	"accounts.login.backTo": "{name} sayfasına dön",
 	"accounts.login.allAccounts": "Tüm hesaplar",
-	"accounts.login.ssoFailed": "Tek oturum açma bitmedi. Tekrar dene ya da başka bir yolla giriş yap.",
+	"accounts.login.ssoFailed": "Tek oturum açma bitmedi. Tekrar dene ya da başka bir yolla giriş yap. Nedeni HolyArrs günlüğünde yazıyor.",
 	"accounts.login.ssoElsewhere": "Bu giriş başka bir tarayıcıda başlatıldı ya da çok uzun sürdü. Burada tekrar dene.",
 	"accounts.login.tooMany": "Çok fazla başarısız giriş. Biraz bekle ve tekrar dene.",
 	"accounts.login.cookieLost": "Giriş yapıldı ama tarayıcınız girişi tutmadı. HolyArrs'ın önünde bir proxy varsa, çerezleri değiştirmeden iletmesini sağlayın.",

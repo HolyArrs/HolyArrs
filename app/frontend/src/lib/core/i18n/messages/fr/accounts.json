@@ -347,7 +347,7 @@
 	"accounts.login.otherWays": "Autres moyens",
 	"accounts.login.backTo": "Retour à {name}",
 	"accounts.login.allAccounts": "Tous les comptes",
-	"accounts.login.ssoFailed": "L'authentification unique n'a pas abouti. Réessayez, ou connectez-vous autrement.",
+	"accounts.login.ssoFailed": "L'authentification unique n'a pas abouti. Réessayez, ou connectez-vous autrement. Le journal de HolyArrs indique pourquoi.",
 	"accounts.login.ssoElsewhere": "Cette connexion a été lancée dans un autre navigateur ou a pris trop de temps. Réessayez ici.",
 	"accounts.login.tooMany": "Trop de connexions échouées. Patientez un peu et réessayez.",
 	"accounts.login.cookieLost": "Connexion réussie, mais votre navigateur ne l'a pas gardée. Si un proxy est devant HolyArrs, faites-lui transmettre les cookies sans les modifier.",

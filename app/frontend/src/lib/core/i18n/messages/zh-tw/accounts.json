@@ -347,7 +347,7 @@
 	"accounts.login.otherWays": "其他方式",
 	"accounts.login.backTo": "返回 {name}",
 	"accounts.login.allAccounts": "所有帳號",
-	"accounts.login.ssoFailed": "單一登入沒有完成。請重試，或用其他方式登入。",
+	"accounts.login.ssoFailed": "單一登入沒有完成。請重試，或用其他方式登入。原因請見 HolyArrs 記錄。",
 	"accounts.login.ssoElsewhere": "這次登入是在另一個瀏覽器中開始的，或花了太久。請在這裡重試。",
 	"accounts.login.tooMany": "登入失敗次數過多。請稍等片刻再試。",
 	"accounts.login.cookieLost": "已登入，但瀏覽器沒有保留登入狀態。如果 HolyArrs 前面有代理伺服器，請讓它原封不動地傳遞 Cookie。",

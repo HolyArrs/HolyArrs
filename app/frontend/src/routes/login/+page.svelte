@@ -460,6 +460,8 @@
 						<h1 class="title" class:sr-only={acctView === 'person'}>{acctView === 'list' ? t('accounts.login.who') : t('accounts.signin.signIn')}</h1>
 						{#if acctView === 'list'}
 							<SigninRecent {shown} {editing} {wayName} {dropPerson} {openPerson} {another} />
+							<!-- Single sign-on sent the browser back here (?sso=failed or elsewhere): say so on the list too. -->
+							{#if error}<p class="form-error" role="alert">{error}</p>{/if}
 							<button class="link" type="button" aria-pressed={editing} onclick={() => (editing = !editing)}>{editing ? t('accounts.login.done') : t('accounts.login.editList')}</button>
 						{:else if person}
 							<SigninPerson {person} {name} bind:pw bind:showPw {error} {waiting} {busy} {lastWay} {tileWay} {failN} {wayName} press={ways.press} {submit} />
