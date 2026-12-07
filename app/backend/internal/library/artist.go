@@ -391,11 +391,10 @@ func (s *Service) AddArtist(ctx context.Context, id string, opt ArtistAddOptions
 // artwork. Nothing found, or the picture source down, changes nothing and
 // fails nothing.
 func (s *Service) artistPicture(ctx context.Context, titleID int64, mbid string, by domain.Actor) {
-	if s.Artwork == nil || s.ImageServer == "" || !metadata.ValidMBID(mbid) {
+	if s.Artwork == nil || !metadata.ValidMBID(mbid) {
 		return
 	}
-	// Only the metadata server's stored photo (never Deezer or Wikidata).
-	if name := s.serverPicture(ctx, titleID, "artist", mbid, "500.webp"); name != "" {
+	if name := s.artistPoster(ctx, titleID, mbid); name != "" {
 		s.fillArt(ctx, titleID, name, by)
 	}
 }

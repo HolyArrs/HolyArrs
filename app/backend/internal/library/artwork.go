@@ -37,6 +37,8 @@ type ArtworkCache struct {
 	// Allowed lists URL prefixes pictures may come from (the TMDB image
 	// host); anything else is refused.
 	Allowed []string
+	// OwnMusic allows direct music artwork addresses while own keys mode is active.
+	OwnMusic func() bool
 	// HTTP is the client to fetch with (tests); nil means ArtworkClient.
 	// Redirects are checked against Allowed either way.
 	HTTP *http.Client
@@ -401,6 +403,9 @@ func (c *ArtworkCache) fallback(url string) string {
 // get asks url once. Every redirect must stay on an allowed place, and no
 // Referer is ever sent (TMDB's rule; Go adds one on a redirect).
 func (c *ArtworkCache) get(ctx context.Context, url, etag string, follow bool) (*http.Response, error) {
+	if !c.allowed(url) {
+		return nil, ErrArtworkURL
+	}
 	base := c.HTTP
 	if base == nil {
 		base = ArtworkClient()
@@ -657,6 +662,11 @@ func (c *ArtworkCache) allowed(url string) bool {
 		if strings.HasPrefix(url, p) || wildHost(url, p) {
 			return true
 		}
+	}
+	if c.OwnMusic != nil && c.OwnMusic() {
+		return strings.HasPrefix(url, metadata.DeezerImages+"/") ||
+			strings.HasPrefix(url, metadata.CoverArtArchive+"/release-group/") ||
+			strings.HasPrefix(url, metadata.ArchiveImages+"/download/") || archiveCoverHost(url)
 	}
 	return false
 }

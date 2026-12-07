@@ -1,0 +1,130 @@
+package music
+
+import (
+	"context"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"net/http"
+	"net/http/httptest"
+	"strings"
+	"testing"
+	"time"
+
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
+	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
+)
+
+type ownArtTransport func(*http.Request) (*http.Response, error)
+
+func (f ownArtTransport) RoundTrip(r *http.Request) (*http.Response, error) { return f(r) }
+
+func TestOwnKeysMusicArtwork(t *testing.T) {
+	t.Parallel()
+	ctx := context.Background()
+	db, err := database.Open(t.TempDir(), database.Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	q := jobs.New(db, jobs.Options{})
+
+	const (
+		deezerPhoto     = metadata.DeezerImages + "/images/artist/example.jpg"
+		albumCover      = metadata.CoverArtArchive + "/release-group/" + apiAlbum + "/front-500"
+		archiveDownload = "https://archive.org/download/mbid-example/front.jpg"
+		archiveJPEG     = "https://dn710801.ca.archive.org/0/items/cover/front.jpg"
+		photoBytes      = "\xff\xd8\xff artist"
+		coverBytes      = "\xff\xd8\xff album"
+	)
+	client := &http.Client{Transport: ownArtTransport(func(r *http.Request) (*http.Response, error) {
+		rec := httptest.NewRecorder()
+		switch r.URL.String() {
+		case "https://musicbrainz.org/ws/2/artist/" + apiArtist + "?fmt=json&inc=url-rels":
+			rec.Header().Set("Content-Type", "application/json")
+			_, _ = rec.WriteString(`{"relations":[{"url":{"resource":"https://www.deezer.com/artist/15884"}}]}`)
+		case metadata.DeezerBase + "/artist/15884":
+			rec.Header().Set("Content-Type", "application/json")
+			_, _ = fmt.Fprintf(rec, `{"id":15884,"picture_big":%q}`, deezerPhoto)
+		case deezerPhoto, archiveJPEG:
+			rec.Header().Set("Content-Type", "image/jpeg")
+			body := photoBytes
+			if r.URL.String() == archiveJPEG {
+				body = coverBytes
+			}
+			_, _ = rec.WriteString(body)
+		case albumCover:
+			rec.Header().Set("Location", archiveDownload)
+			rec.WriteHeader(http.StatusTemporaryRedirect)
+		case archiveDownload:
+			rec.Header().Set("Location", archiveJPEG)
+			rec.WriteHeader(http.StatusFound)
+		default:
+			t.Errorf("unexpected outgoing request %s", r.URL)
+			rec.WriteHeader(http.StatusNotFound)
+		}
+		return rec.Result(), nil
+	})}
+	modes := metadata.NewModes(func(string) string { return "" })
+	if err := modes.Set(metadata.ModeOwn); err != nil {
+		t.Fatal(err)
+	}
+	cache := &library.ArtworkCache{Dir: t.TempDir(), HTTP: client, OwnMusic: modes.Direct}
+	lib := &library.Service{Store: db, Queue: q, Artists: apiMusic(), Artwork: cache, OwnArt: library.OwnMusicArt{
+		Enabled: modes.Direct,
+		Artists: &metadata.MusicBrainz{HTTP: client, Cache: metadata.LookupCache{Store: db}},
+		Deezer:  &metadata.ArtistImages{HTTP: client, Gap: time.Millisecond},
+	}}
+	srv := httptest.NewServer(New(Server{Store: db, Queue: q, Library: lib, Metadata: &metadata.Static{}}).Handler())
+	defer srv.Close()
+	u := srv.URL + "/api/v1"
+	do(t, "POST", u+"/library-folders", fmt.Sprintf(`{"path":%q,"kind":"music","label":"Music"}`, t.TempDir()), 201)
+	var added struct {
+		Title mediafiles.Title `json:"title"`
+	}
+	if err := json.Unmarshal(do(t, "POST", u+"/artists", `{"id":"mbid:`+apiArtist+`","albums":"all"}`, 201), &added); err != nil {
+		t.Fatal(err)
+	}
+
+	if body := do(t, "GET", u+"/music-trending/art/artist/"+apiArtist, "", 200); string(body) != photoBytes {
+		t.Fatalf("artist photo body %q", body)
+	}
+	if _, err := lib.RefreshArtist(ctx, added.Title.ID, domain.System, nil); err != nil {
+		t.Fatal(err)
+	}
+	var title mediafiles.Title
+	if err := database.Get(ctx, db.Read(), "titles", added.Title.ID, &title); err != nil {
+		t.Fatal(err)
+	}
+	if len(title.Artwork) != 1 || title.Artwork[0] != "poster:"+library.ArtworkName(deezerPhoto) {
+		t.Fatalf("Library artist artwork %v", title.Artwork)
+	}
+
+	albums, err := library.Albums(ctx, db.Read(), title.ID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, a := range albums {
+		if !strings.EqualFold(a.MBID, apiAlbum) {
+			continue
+		}
+		if body := do(t, "GET", fmt.Sprintf("%s/albums/%d/cover", u, a.ID), "", 200); string(body) != coverBytes {
+			t.Fatalf("album cover body %q", body)
+		}
+		if _, ok := cache.Path(library.ArtworkName(albumCover)); !ok {
+			t.Fatal("album cover was not cached")
+		}
+		if err := modes.Set(metadata.ModeOff); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := cache.Fetch(ctx, albumCover); !errors.Is(err, library.ErrArtworkURL) {
+			t.Fatalf("direct artwork allowed with lookups off: %v", err)
+		}
+		return
+	}
+	t.Fatalf("no matching album among %v", albums)
+}
