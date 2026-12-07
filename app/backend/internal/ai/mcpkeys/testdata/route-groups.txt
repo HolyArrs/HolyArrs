@@ -331,6 +331,7 @@ GET /api/v1/users/{id}/avatar admin
 GET /api/v1/users/{id}/sessions admin
 GET /api/v1/watch-services see
 GET /api/v1/wiki/{kind}/{id} see
+GET /artist see
 GET /blocklist see
 GET /calendar see
 GET /command see

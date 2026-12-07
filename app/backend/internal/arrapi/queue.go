@@ -265,7 +265,9 @@ func (h *handler) queueRows(ctx context.Context, withEpisode bool) ([]queueRow, 
 		base := d.row
 		base.Protocol = arrProtocol(base.Protocol)
 		base.Sizeleft = int64(float64(base.Size) * (1 - min(max(base.progress, 0), 1)))
-		base.Languages, base.CustomFormats, base.Quality = []language{}, []any{}, qualityOfRelease(h.side, base.Title)
+		if h.side != "lidarr" {
+			base.Languages, base.CustomFormats, base.Quality = []language{}, []any{}, qualityOfRelease(h.side, base.Title)
+		}
 		base.StatusMessages = []statusMsg{}
 		blocked, importing := false, false
 		for _, id := range d.slots {
@@ -325,7 +327,11 @@ func (h *handler) queueRows(ctx context.Context, withEpisode bool) ([]queueRow, 
 				out = append(out, row)
 				continue
 			}
-			if q.itemKind == "movie" {
+			if h.side == "lidarr" && q.itemKind == "track" {
+				out = append(out, row)
+				break
+			}
+			if h.side == "radarr" && q.itemKind == "movie" {
 				row.MovieID = q.titleID
 				out = append(out, row)
 				break

@@ -331,6 +331,7 @@ GET /api/v1/users/{id}/avatar auth=signed_in scope=read assurance=false part=cor
 GET /api/v1/users/{id}/sessions auth=users scope=admin assurance=false part=core
 GET /api/v1/watch-services auth=signed_in scope=read assurance=false part=media
 GET /api/v1/wiki/{kind}/{id} auth=signed_in scope=read assurance=false part=movies
+GET /artist auth=unlisted scope=admin assurance=false part=-
 GET /blocklist auth=unlisted scope=admin assurance=false part=-
 GET /calendar auth=unlisted scope=admin assurance=false part=-
 GET /command auth=unlisted scope=admin assurance=false part=-
