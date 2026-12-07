@@ -1,8 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { modalOpen } from './trailer.ts';
 
-// A page whose only open dialog matches when `open` is true.
-const page = (open: boolean) => vi.stubGlobal('document', { querySelector: (s: string) => (open && s === 'dialog[open]' ? {} : null) });
+// A page with one open dialog holding `inside`, or none.
+const inside = {} as Node;
+const page = (open: boolean) => vi.stubGlobal('document', { querySelectorAll: (s: string) => (open && s === 'dialog[open]' ? [{ contains: (n: Node) => n === inside }] : []) });
 
 describe('modalOpen', () => {
 	afterEach(() => vi.unstubAllGlobals());
@@ -16,5 +17,11 @@ describe('modalOpen', () => {
 	it('is true while a dialog is open, so hover previews stay shut', () => {
 		page(true);
 		expect(modalOpen()).toBe(true);
+	});
+
+	it('lets a card inside the open dialog grow, but not one behind it (#756)', () => {
+		page(true);
+		expect(modalOpen(inside)).toBe(false);
+		expect(modalOpen({} as Node)).toBe(true);
 	});
 });
