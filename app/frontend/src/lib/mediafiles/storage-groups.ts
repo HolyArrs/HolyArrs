@@ -101,14 +101,32 @@ export function placeFromConflict(err: unknown): PlaceView | null {
 }
 
 /**
- * The folder choice after a new answer from the storage groups. A folder the person chose stays; Automatic, or a folder the
- * answer chose (byPlace), follows the answer: a manual group's first folder, else Automatic again. A null answer changes nothing.
+ * The folder choice after a new preview from the storage groups. A folder the person chose stays; Automatic, or a folder the
+ * preview chose (byPlace), follows the preview: a manual group's first folder, else Automatic again. A null preview changes nothing.
  */
 export function followPlace(place: PlaceView | null, folderId: number, byPlace: boolean): { folderId: number; byPlace: boolean } {
 	if (!place || (folderId !== autoFolder && !byPlace)) return { folderId, byPlace };
 	if (place.choices.length) return { folderId: place.choices[0].id, byPlace: true };
 	return { folderId: autoFolder, byPlace: false };
 }
+
+/**
+ * Sends an add with the folder choice. A folder only the preview chose goes as Automatic, so the storage groups judge again
+ * now; when a manual group still offers that same folder, the add goes again with it (the person saw it chosen and added).
+ * Any other answer, a 409 with other folders included, is thrown for the box to show.
+ */
+export async function sendPlaced<T>(send: (folderId: number) => Promise<T>, folderId: number, byPlace: boolean): Promise<T> {
+	if (!byPlace) return send(folderId);
+	try {
+		return await send(autoFolder);
+	} catch (err) {
+		if (placeFromConflict(err)?.choices.some((c) => c.id === folderId)) return send(folderId);
+		throw err;
+	}
+}
+
+/** The folder choice after an add's 409: the folder shown when the group still offers it, else the group's first; the person picks from here. */
+export const chooseAfterConflict = (place: PlaceView, folderId: number) => (place.choices.some((c) => c.id === folderId) ? folderId : place.choices[0].id);
 
 /** Whether the add boxes offer Automatic: a group holds a folder of the kind and does not leave the pick to the person. */
 export const offersAuto = (folders: LibraryFolder[], kind: string, place: PlaceView | null) => grouped(folders, kind) && !place?.choices.length;

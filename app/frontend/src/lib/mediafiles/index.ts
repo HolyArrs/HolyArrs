@@ -48,7 +48,7 @@ export { default as WatchedCleanup } from './WatchedCleanup.svelte';
 export { default as CleanupRules } from './CleanupRules.svelte';
 export { default as StorageGroups } from './StorageGroups.svelte';
 export { default as PlaceNote } from './PlaceNote.svelte';
-export { followPlace, offersAuto, placeFromConflict, placeOf } from './storage-groups.ts';
+export { chooseAfterConflict, followPlace, offersAuto, placeFromConflict, placeOf, sendPlaced } from './storage-groups.ts';
 export type { PlaceView } from './storage-groups.ts';
 export { default as LeavingBadge } from './LeavingBadge.svelte';
 export { default as StreamingCleanup } from './StreamingCleanup.svelte';

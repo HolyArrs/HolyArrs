@@ -5,7 +5,7 @@
 	import Button from '#lib/ui/Button.svelte';
 	import TagInput from '#lib/ui/TagInput.svelte';
 	import { MetadataNotice } from '#lib/metadata/index.ts';
-	import { needsFolder, loadChoices, saveChoices, secondVersion, builtInDefaults, gateChoices as gates, startChoices, savedDefaults, saveSearchChoice, autoFolder, folderToSend, grouped, offersAuto, placeFromConflict, placeOf, followPlace, PlaceNote, type PlaceView } from '../mediafiles/index.ts';
+	import { needsFolder, loadChoices, saveChoices, secondVersion, builtInDefaults, gateChoices as gates, startChoices, savedDefaults, saveSearchChoice, autoFolder, folderToSend, grouped, offersAuto, placeFromConflict, placeOf, followPlace, sendPlaced, chooseAfterConflict, PlaceNote, type PlaceView } from '../mediafiles/index.ts';
 	import type { TitleDefaults } from '../mediafiles/index.ts';
 	import { to } from '../core/paths.ts';
 	import { api, message } from '../core/api.ts';
@@ -149,18 +149,19 @@
 		if (!picked) return;
 		adding = true;
 		addError = '';
+		const id = `tmdb:${picked.ids.tmdb}`;
 		try {
-			const r = await api.post<{ title: TitleView }>('/titles', {
-				id: `tmdb:${picked.ids.tmdb}`,
+			const r = await sendPlaced((fid) => api.post<{ title: TitleView }>('/titles', {
+				id,
 				follow,
-				library_folder_id: folderToSend(folderId),
+				library_folder_id: folderToSend(fid),
 				pick_rules_id: rulesId,
 				release_gate: gate,
 				keep_up_to_date: keep,
 				search_on_add: choose ? false : searchOnAdd,
 				more_versions: more ? [{ label: moreLabel.trim(), pick_rules_id: moreRules, library_folder_id: folderToSend(moreFolder) }] : [],
 				tags
-			});
+			}), folderId, byPlace);
 			if (!choose) void saveSearchChoice('movie', searchOnAdd);
 			saveChoices({ release_gate: gate });
 			addOpen = false;
@@ -168,8 +169,12 @@
 		} catch (err) {
 			// A manual storage group leaves the pick to the person: show its folders instead of an error.
 			const p = placeFromConflict(err);
-			if (p) showPlace(p);
-			else addError = message(err);
+			if (p) {
+				// The groups answered now: show their folders and let the person pick and add again.
+				place = p;
+				folderId = chooseAfterConflict(p, folderId);
+				byPlace = false;
+			} else addError = message(err);
 		} finally {
 			adding = false;
 		}

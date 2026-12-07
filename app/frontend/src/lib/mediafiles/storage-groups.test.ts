@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { autoFolder, folderToSend, grouped, startChoices } from './title-defaults.ts';
 import type { LibraryFolder } from '../core/types.ts';
-import { draftOfGroup, emptyGroup, groupBody, moveId, offersAuto, otherGroupOf, placeFromConflict, followPlace, placeNote, type PlaceView, type StorageGroup } from './storage-groups.ts';
+import { draftOfGroup, emptyGroup, groupBody, moveId, offersAuto, otherGroupOf, placeFromConflict, followPlace, placeNote, sendPlaced, chooseAfterConflict, type PlaceView, type StorageGroup } from './storage-groups.ts';
 import { ApiError } from '../core/api.ts';
 
 const g = (id: number, priority: number, folders: number[]): StorageGroup => ({ id, name: `G${id}`, priority, strategy: 'most_free', min_free_space: 0, enabled: true, library_folder_ids: folders });
@@ -87,5 +87,49 @@ describe('add boxes and the place the groups would pick', () => {
 		expect(placeFromConflict(new ApiError('taken', 409, { title_id: 4 }))).toBeNull();
 		expect(placeFromConflict(new ApiError('bad', 400, { choices: [{ id: 1 }] }))).toBeNull();
 		expect(placeFromConflict(new Error('x'))).toBeNull();
+	});
+});
+
+describe('sending an add with a folder the preview chose', () => {
+	const conflict = (...ids: number[]) => new ApiError('pick', 409, { storage_group: 'Archive', choices: ids.map((id) => ({ id, path: `/m${id}`, label: '', free_space: 1 })) });
+	// A fake add: answers each folder sent from a table; an Error is thrown.
+	const server = (answers: Record<number, string | Error>) => {
+		const sent: number[] = [];
+		const send = async (fid: number) => {
+			sent.push(fid);
+			const a = answers[fid];
+			if (a instanceof Error) throw a;
+			return a;
+		};
+		return { sent, send };
+	};
+
+	it('sends a folder the person chose as it is', async () => {
+		const s = server({ 7: 'made' });
+		expect(await sendPlaced(s.send, 7, false)).toBe('made');
+		expect(s.sent).toEqual([7]);
+	});
+
+	it('lets the groups judge again when only the preview chose the folder', async () => {
+		// Since the preview a group of higher priority has room again: Automatic goes there, folder 7 is never sent.
+		const s = server({ [autoFolder]: 'made' });
+		expect(await sendPlaced(s.send, 7, true)).toBe('made');
+		expect(s.sent).toEqual([autoFolder]);
+	});
+
+	it('adds to the shown folder when the manual group still offers it', async () => {
+		const s = server({ [autoFolder]: conflict(7, 8), 7: 'made' });
+		expect(await sendPlaced(s.send, 7, true)).toBe('made');
+		expect(s.sent).toEqual([autoFolder, 7]);
+	});
+
+	it('stops for the person when the shown folder dropped out', async () => {
+		// Folder 7 filled past the free space to keep since the preview: the add stops on the group's current folders.
+		const s = server({ [autoFolder]: conflict(8) });
+		const err = await sendPlaced(s.send, 7, true).catch((e) => e);
+		expect(s.sent).toEqual([autoFolder]);
+		const p = placeFromConflict(err)!;
+		expect(chooseAfterConflict(p, 7)).toBe(8);
+		expect(chooseAfterConflict(p, 8)).toBe(8);
 	});
 });

@@ -53,47 +53,108 @@ var (
 // placeMu lets one new title at a time pick its folder, and guards turns.
 var placeMu sync.Mutex
 
-// turns holds the round robin pick of each add whose title is not made yet,
-// by group and kind. The next add goes on from it, so two adds at once never
-// take the same turn; it is saved only when the title is made (KeepTurn) and
-// dropped when the add fails (DropTurn), so a failed add moves nothing on.
-var turns = map[turnKey]int64{}
+// turns holds, by group and kind, the round robin picks of adds whose title
+// is not made yet. The next add goes on from the newest of them, so two adds
+// at once never take the same turn. A pick is saved only when its title is
+// made (KeepTurn) and dropped when the add fails (DropTurn), so a failed add
+// moves nothing on. Each pick has a number: a title made after a newer pick
+// was saved does not take the turn back, and letting go of a pick never lets
+// go of another add's pick of the same folder.
+var turns = map[turnKey]*turnLine{}
 
 type turnKey struct {
 	group int64
 	kind  string
 }
 
+type turnLine struct {
+	last    int64           // the number of the newest pick
+	saved   int64           // the number of the newest pick saved
+	pending map[int64]int64 // pick number -> folder, of adds not done yet
+}
+
+// next is the folder the next round robin pick goes on from: the newest pick
+// of an add not done yet when it is newer than the saved one, else saved.
+func (l *turnLine) next(saved int64) int64 {
+	if l == nil {
+		return saved
+	}
+	n := l.saved
+	for seq, folder := range l.pending {
+		if seq > n {
+			n, saved = seq, folder
+		}
+	}
+	return saved
+}
+
 // Turn is the round robin pick an add holds until its title is made.
 type Turn struct {
 	key    turnKey
+	seq    int64
 	folder int64
 	done   bool
 }
 
-// KeepTurn saves the round robin pick of an add whose title was made; nil
-// does nothing. A turn that cannot be saved only makes the next title go to
-// the same folder again.
-func KeepTurn(ctx context.Context, s *database.Store, t *Turn) {
-	if t == nil || t.done {
-		return
+// takeTurn holds a round robin pick; the caller holds placeMu.
+func takeTurn(key turnKey, folder int64) *Turn {
+	l := turns[key]
+	if l == nil {
+		l = &turnLine{pending: map[int64]int64{}}
+		turns[key] = l
 	}
-	if err := s.Write(ctx, func(tx *sql.Tx) error { return setStorageGroupPicked(ctx, tx, t.key.group, t.key.kind, t.folder) }); err != nil {
-		log.Printf("storage groups: saving the round robin turn: %v", err)
-	}
-	DropTurn(t)
+	l.last++
+	l.pending[l.last] = folder
+	return &Turn{key: key, seq: l.last, folder: folder}
 }
 
-// DropTurn lets go of an add's round robin pick; nil does nothing. When a
-// later add already went on from it, the later pick stays.
-func DropTurn(t *Turn) {
-	if t == nil || t.done {
+// KeepTurn saves the round robin pick of an add whose title was made, unless
+// a newer pick was saved first; nil does nothing. A turn that cannot be saved
+// only makes the next title go to the same folder again.
+func KeepTurn(ctx context.Context, s *database.Store, t *Turn) {
+	if t == nil {
 		return
 	}
 	placeMu.Lock()
 	defer placeMu.Unlock()
+	if t.done {
+		return
+	}
+	// Saved under the lock, so saves land in the order of the picks.
+	if l := turns[t.key]; l != nil && t.seq > l.saved {
+		if err := s.Write(ctx, func(tx *sql.Tx) error { return setStorageGroupPicked(ctx, tx, t.key.group, t.key.kind, t.folder) }); err != nil {
+			log.Printf("storage groups: saving the round robin turn: %v", err)
+		} else {
+			l.saved = t.seq
+		}
+	}
+	letGo(t)
+}
+
+// DropTurn lets go of an add's round robin pick; nil does nothing. The picks
+// of other adds stay.
+func DropTurn(t *Turn) {
+	if t == nil {
+		return
+	}
+	placeMu.Lock()
+	defer placeMu.Unlock()
+	letGo(t)
+}
+
+// letGo ends a pick; the caller holds placeMu. A line with no pick left is
+// forgotten: the saved turn is in the database.
+func letGo(t *Turn) {
+	if t.done {
+		return
+	}
 	t.done = true
-	if turns[t.key] == t.folder {
+	l := turns[t.key]
+	if l == nil {
+		return
+	}
+	delete(l.pending, t.seq)
+	if len(l.pending) == 0 {
 		delete(turns, t.key)
 	}
 }
@@ -228,14 +289,9 @@ func PlaceNewTitle(ctx context.Context, s *database.Store, req PlaceRequest, dry
 			return p, e
 		case StrategyRoundRobin:
 			key := turnKey{g.ID, req.Kind}
-			last, held := turns[key]
-			if !held {
-				last = g.LastPicked[req.Kind]
-			}
-			p.Folder = roundRobin(ok, g.FolderIDs, last)
+			p.Folder = roundRobin(ok, g.FolderIDs, turns[key].next(g.LastPicked[req.Kind]))
 			if !dry {
-				turns[key] = p.Folder.ID
-				p.Turn = &Turn{key: key, folder: p.Folder.ID}
+				p.Turn = takeTurn(key, p.Folder.ID)
 			}
 		case StrategyMostFreePercent:
 			p.Folder = best(ok, func(c placeCandidate) float64 {

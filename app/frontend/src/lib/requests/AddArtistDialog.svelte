@@ -4,7 +4,7 @@
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import { MetadataNotice } from '#lib/metadata/index.ts';
-	import { needsFolder, pickId, autoFolder, folderToSend, grouped, offersAuto, placeFromConflict, placeOf, followPlace, PlaceNote, type PlaceView } from '../mediafiles/index.ts';
+	import { needsFolder, pickId, autoFolder, folderToSend, grouped, offersAuto, placeFromConflict, placeOf, followPlace, sendPlaced, chooseAfterConflict, PlaceNote, type PlaceView } from '../mediafiles/index.ts';
 	import { albumChoices, extraKinds, mainKinds, newAlbumChoices, pressingStatuses, toggle } from '../music/index.ts';
 	import type { LookupArtist, MusicSettings } from '../music/index.ts';
 	import { to } from '../core/paths.ts';
@@ -103,11 +103,12 @@
 		if (!picked) return;
 		adding = true;
 		error = '';
+		const id = `mbid:${picked.mbid}`;
 		try {
-			const r = await api.post<{ title: TitleView }>('/artists', {
-				id: `mbid:${picked.mbid}`,
+			const r = await sendPlaced((fid) => api.post<{ title: TitleView }>('/artists', {
+				id,
 				follow,
-				library_folder_id: folderToSend(folderId),
+				library_folder_id: folderToSend(fid),
 				pick_rules_id: rulesId,
 				keep_up_to_date: keep,
 				albums,
@@ -115,14 +116,18 @@
 				album_types: types,
 				secondary_types: extras,
 				release_statuses: statuses
-			});
+			}), folderId, byPlace);
 			(sheetOpen = false);
 			onadded(picked, r.title);
 		} catch (err) {
 			// A manual storage group leaves the pick to the person: show its folders instead of an error.
 			const p = placeFromConflict(err);
-			if (p) showPlace(p);
-			else error = message(err);
+			if (p) {
+				// The groups answered now: show their folders and let the person pick and add again.
+				place = p;
+				folderId = chooseAfterConflict(p, folderId);
+				byPlace = false;
+			} else error = message(err);
 		} finally {
 			adding = false;
 		}
