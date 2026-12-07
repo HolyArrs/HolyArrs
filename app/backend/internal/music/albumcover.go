@@ -38,7 +38,7 @@ func (h *Handlers) albumCoverArt(w http.ResponseWriter, r *http.Request) {
 	}
 	size := CoverSize(r)
 	if lib.OwnArt.On() {
-		if f := ownMusicArtFile(r.Context(), lib, "album", mbid, size); f.ok {
+		if f := h.ownMusicArtFile(r.Context(), lib, "album", mbid, size); f.ok {
 			serveArtworkCached(w, r, f.name, f.path, "private, max-age=86400")
 			return
 		}

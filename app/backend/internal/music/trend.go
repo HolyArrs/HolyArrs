@@ -464,10 +464,29 @@ func (h *Handlers) artTemporary(err error) bool {
 	return true
 }
 
-func ownMusicArtFile(ctx context.Context, lib *library.Service, kind, mbid, size string) artFile {
+func (h *Handlers) ownMusicArtFile(ctx context.Context, lib *library.Service, kind, mbid, size string) artFile {
+	if !metadata.ValidMBID(mbid) {
+		return artFile{}
+	}
+	c := &h.music
+	key := "own|" + kind + "|" + mbid
+	c.mu.Lock()
+	miss, missed := c.artMiss[key]
+	c.mu.Unlock()
+	if missed && time.Since(miss.at) < artMissWait(miss.n) {
+		return artFile{}
+	}
 	name, err := lib.OwnMusicPicture(ctx, kind, mbid)
 	if err != nil {
+		if ctx.Err() == nil && (errors.Is(err, metadata.ErrArtistNotFound) || !h.artTemporary(err)) {
+			c.rememberArtMiss(key)
+		}
 		return artFile{}
+	}
+	if missed {
+		c.mu.Lock()
+		delete(c.artMiss, key)
+		c.mu.Unlock()
 	}
 	path, ok := lib.Artwork.Path(name)
 	if !ok {
@@ -510,7 +529,7 @@ func (h *Handlers) fetchMusicArt(ctx context.Context, kind, mbid, size, v string
 	}
 	if lib.OwnArt.On() {
 		if fetch && (kind == "artist" || kind == "album") {
-			if f := ownMusicArtFile(ctx, lib, kind, mbid, size); f.ok {
+			if f := h.ownMusicArtFile(ctx, lib, kind, mbid, size); f.ok {
 				return f
 			}
 		}
@@ -567,13 +586,16 @@ func (h *Handlers) fetchMusicArt(ctx context.Context, kind, mbid, size, v string
 		}
 	}
 	if fetch && ctx.Err() == nil && !temporary {
-		c.mu.Lock()
-		if c.artMiss == nil || len(c.artMiss) > 20000 {
-			c.artMiss = map[string]artMissAt{}
-		}
-		k := kind + "|" + mbid
-		c.artMiss[k] = artMissAt{at: time.Now(), n: c.artMiss[k].n + 1}
-		c.mu.Unlock()
+		c.rememberArtMiss(kind + "|" + mbid)
 	}
 	return artFile{}
+}
+
+func (c *musicTrendCache) rememberArtMiss(key string) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	if c.artMiss == nil || len(c.artMiss) > 20000 {
+		c.artMiss = map[string]artMissAt{}
+	}
+	c.artMiss[key] = artMissAt{at: time.Now(), n: c.artMiss[key].n + 1}
 }

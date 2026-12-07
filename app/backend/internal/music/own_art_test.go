@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"net/http"
 	"net/http/httptest"
-	"strings"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -36,11 +36,13 @@ func TestOwnKeysMusicArtwork(t *testing.T) {
 	const (
 		deezerPhoto     = metadata.DeezerImages + "/images/artist/example.jpg"
 		albumCover      = metadata.CoverArtArchive + "/release-group/" + apiAlbum + "/front-500"
+		missingCover    = metadata.CoverArtArchive + "/release-group/" + apiLive + "/front-500"
 		archiveDownload = "https://archive.org/download/mbid-example/front.jpg"
 		archiveJPEG     = "https://dn710801.ca.archive.org/0/items/cover/front.jpg"
 		photoBytes      = "\xff\xd8\xff artist"
 		coverBytes      = "\xff\xd8\xff album"
 	)
+	var missingRequests atomic.Int32
 	client := &http.Client{Transport: ownArtTransport(func(r *http.Request) (*http.Response, error) {
 		rec := httptest.NewRecorder()
 		switch r.URL.String() {
@@ -57,6 +59,9 @@ func TestOwnKeysMusicArtwork(t *testing.T) {
 				body = coverBytes
 			}
 			_, _ = rec.WriteString(body)
+		case missingCover:
+			missingRequests.Add(1)
+			rec.WriteHeader(http.StatusNotFound)
 		case albumCover:
 			rec.Header().Set("Location", archiveDownload)
 			rec.WriteHeader(http.StatusTemporaryRedirect)
@@ -108,23 +113,29 @@ func TestOwnKeysMusicArtwork(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	albumIDs := make(map[string]int64, len(albums))
 	for _, a := range albums {
-		if !strings.EqualFold(a.MBID, apiAlbum) {
-			continue
-		}
-		if body := do(t, "GET", fmt.Sprintf("%s/albums/%d/cover", u, a.ID), "", 200); string(body) != coverBytes {
-			t.Fatalf("album cover body %q", body)
-		}
-		if _, ok := cache.Path(library.ArtworkName(albumCover)); !ok {
-			t.Fatal("album cover was not cached")
-		}
-		if err := modes.Set(metadata.ModeOff); err != nil {
-			t.Fatal(err)
-		}
-		if _, err := cache.Fetch(ctx, albumCover); !errors.Is(err, library.ErrArtworkURL) {
-			t.Fatalf("direct artwork allowed with lookups off: %v", err)
-		}
-		return
+		albumIDs[a.MBID] = a.ID
 	}
-	t.Fatalf("no matching album among %v", albums)
+	if albumIDs[apiAlbum] == 0 || albumIDs[apiLive] == 0 {
+		t.Fatalf("want two known albums, got %v", albums)
+	}
+	if body := do(t, "GET", fmt.Sprintf("%s/albums/%d/cover", u, albumIDs[apiAlbum]), "", 200); string(body) != coverBytes {
+		t.Fatalf("album cover body %q", body)
+	}
+	if _, ok := cache.Path(library.ArtworkName(albumCover)); !ok {
+		t.Fatal("album cover was not cached")
+	}
+	path := fmt.Sprintf("%s/albums/%d/cover", u, albumIDs[apiLive])
+	do(t, "GET", path, "", 204)
+	do(t, "GET", path, "", 204)
+	if got := missingRequests.Load(); got != 1 {
+		t.Fatalf("Cover Art Archive received %d requests for a missing cover, want 1", got)
+	}
+	if err := modes.Set(metadata.ModeOff); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := cache.Fetch(ctx, albumCover); !errors.Is(err, library.ErrArtworkURL) {
+		t.Fatalf("direct artwork allowed with lookups off: %v", err)
+	}
 }
