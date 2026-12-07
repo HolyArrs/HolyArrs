@@ -139,7 +139,7 @@ func CheckPickRules(name string, kinds []string, b PickRulesBody) error {
 		field  string
 		values []string
 		safety bool
-	}{{"body.must_have", b.MustHave, false}, {"body.never", b.Never, true}} {
+	}{{"body.must_have", b.MustHave, false}, {"body.never", b.Never, true}, {"body.keep", b.Keep, false}} {
 		if len(l.values) > MaxTraits {
 			return fieldErr(l.field, "List at most 256 traits.")
 		}

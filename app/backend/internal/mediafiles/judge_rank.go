@@ -293,7 +293,7 @@ func currentWithTitle(cur *Current, rel releasename.Result, rules PickRulesBody)
 		p.TitleYear = rel.TitleYear
 	}
 	c := *cur
-	c.Points = sumPoints(p, rules)
+	c.Points, c.parse = sumPoints(p, rules), &p
 	return &c
 }
 

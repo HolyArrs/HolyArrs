@@ -4050,7 +4050,7 @@
             "type": "integer"
           },
           "key": {
-            "description": "own:<id>, the name Pick rules use (traits, must_have, never).",
+            "description": "own:<id>, the name Pick rules use (traits, must_have, never, keep).",
             "type": "string"
           },
           "match": {
@@ -4239,7 +4239,7 @@
       },
       "PickRulesBody": {
         "additionalProperties": true,
-        "description": "The rules: steps (quality, allowed) in ladder order, good_enough_at, traits (trait, points), must_have, never, min_points, good_enough_points, size_limits (by step or *: min, max, per_minute), protocol (prefer, wait_minutes_torrent, wait_minutes_usenet, skip_wait_at_good_enough, first: the preferred protocol ranks above quality and points), language (wanted, original_ok), order, upgrade_min_points, proper_policy (mode, max_age_days).",
+        "description": "The rules: steps (quality, allowed) in ladder order, good_enough_at, traits (trait, points), must_have, never, keep (traits a replacement may not lose), min_points, good_enough_points, size_limits (by step or *: min, max, per_minute), protocol (prefer, wait_minutes_torrent, wait_minutes_usenet, skip_wait_at_good_enough, first: the preferred protocol ranks above quality and points), language (wanted, original_ok), order, upgrade_min_points, proper_policy (mode, max_age_days).",
         "type": "object"
       },
       "PickRulesDetail": {
@@ -25397,7 +25397,7 @@
     },
     "/api/v1/own-traits/{id}": {
       "delete": {
-        "description": "Removes one of your own traits and takes it out of the traits, must_have and never lists of every Pick rule (each changed rule gets a new revision).",
+        "description": "Removes one of your own traits and takes it out of the traits, must_have, never and keep lists of every Pick rule (each changed rule gets a new revision).",
         "operationId": "deleteOwnTrait",
         "parameters": [
           {
