@@ -376,11 +376,12 @@ func fourKLower(kind, lib string, fk *FourKPlan) string {
 	return fmt.Sprintf("%s holds only %s, a %dp file the 4K app does not list; if its 4K file is in another folder, add that folder as a Library folder and scan it to add the file as another Version", path.Join(fk.Library, fk.Folder), path.Base(only[0].Path), res)
 }
 
-// smallerPicture is the resolution a file's name gives when it is under
-// 4K, else 0.
+// smallerPicture is the resolution written in a file's name when it is
+// under 4K, else 0. A size only guessed from the source ("Remux" alone)
+// says nothing.
 func smallerPicture(rel string) int {
-	if res := releasename.Parse(path.Base(rel), releasename.Hints{}).Resolution.Value; res < 2160 {
-		return res
+	if res := releasename.Parse(path.Base(rel), releasename.Hints{}).Resolution; res.Conf == releasename.Sure && res.Value < 2160 {
+		return res.Value
 	}
 	return 0
 }

@@ -38,16 +38,16 @@ func TestMoveFourKCopyNeverTakesALowerFile(t *testing.T) {
 }
 
 // TestMoveFourKFallbackTakesAnUnmarkedFile: a 4K file renamed since the
-// read, with no resolution in its name, still comes over.
+// read, with no size written in its name (a bare Remux), still comes over.
 func TestMoveFourKFallbackTakesAnUnmarkedFile(t *testing.T) {
 	l, fourKFile, _ := fourKLab(t, false)
-	if err := os.Rename(fourKFile, filepath.Join(filepath.Dir(fourKFile), "The Matrix.mkv")); err != nil {
+	if err := os.Rename(fourKFile, filepath.Join(filepath.Dir(fourKFile), "The.Matrix.1999.BluRay.REMUX.mkv")); err != nil {
 		t.Fatal(err)
 	}
 	if mv := l.move(t, Choices{}); mv.Report == nil {
 		t.Fatalf("move %+v", mv)
 	}
-	if got := versionFiles(t, l, true); len(got) != 1 || got[0] != "The Matrix (1999)/The Matrix.mkv" {
+	if got := versionFiles(t, l, true); len(got) != 1 || got[0] != "The Matrix (1999)/The.Matrix.1999.BluRay.REMUX.mkv" {
 		t.Fatalf("the 4K Version took %v", got)
 	}
 }
