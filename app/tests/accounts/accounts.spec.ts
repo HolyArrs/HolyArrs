@@ -420,6 +420,36 @@ async function confirmIfAsked(where: Locator) {
 	}
 }
 
+// A domain change: the saved callback is still the old address (faked here), and the owner moves it to this one.
+test('single sign-on offers this address when the saved callback is another one', async () => {
+	await own.route('**/api/v1/auth/sso', async (route) => {
+		if (route.request().method() !== 'GET') return route.fallback();
+		const response = await route.fetch();
+		return route.fulfill({ response, json: { ...(await response.json()), redirect_url: 'https://old.example.com/api/v1/auth/oidc/callback' } });
+	});
+	await own.goto('/settings/sign-in');
+	const card = own.locator('section', { has: own.getByRole('heading', { name: 'Single sign-on' }) });
+	await confirmIfAsked(card);
+	const form = card.getByTestId('sso-form');
+	const field = form.getByLabel('Callback address');
+	await expect(field).toHaveValue('https://old.example.com/api/v1/auth/oidc/callback');
+	const here = new URL('/api/v1/auth/oidc/callback', own.url()).href;
+	const moved = form.getByTestId('sso-callback-moved');
+	await expect(moved).toContainText(here);
+	await moved.getByRole('button', { name: 'Use this address' }).click();
+	await expect(field).toHaveValue(here);
+	await moved.getByRole('button', { name: 'Keep the saved one' }).click();
+	await expect(field).toHaveValue('https://old.example.com/api/v1/auth/oidc/callback');
+	await moved.getByRole('button', { name: 'Use this address' }).click();
+	await form.getByLabel('Your HolyArrs password').fill(owner().password);
+	const sent = own.waitForRequest((r) => r.method() === 'PUT' && r.url().endsWith('/api/v1/auth/sso'));
+	await form.getByRole('button', { name: 'Save', exact: true }).click();
+	expect((await sent).postDataJSON().redirect_url).toBe(here);
+	await expect(moved).toBeHidden();
+	await expect(field).toHaveValue(here);
+	await own.unroute('**/api/v1/auth/sso');
+});
+
 test('single sign-on links are undone: the owner unlinks a person, and the owner unlinks their own', async ({ browser }) => {
 	await own.goto('/settings/sign-in');
 	const card = own.locator('section', { has: own.getByRole('heading', { name: 'Single sign-on' }) });
