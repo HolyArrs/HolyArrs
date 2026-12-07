@@ -138,6 +138,7 @@
 		own.busyAction = busy;
 		try {
 			const r = await api.put<{ title: TitleView; rename_suggested?: boolean }>(`/titles/${o.id}`, body);
+			if (owned?.id !== o.id) return; // another title was opened meanwhile
 			own.owned = r.title;
 			if (done) toasts.push(done, 'ok');
 			if ('episode_group_id' in body) afterGroupChange(o.id, r.rename_suggested === true);
