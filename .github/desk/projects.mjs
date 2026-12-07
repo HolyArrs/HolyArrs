@@ -36,7 +36,7 @@ export function place(item) {
   }
   // The public Roadmap shows every open issue: untriaged ones under New (Luis 2026-12-06).
   // Private repos (security-advisory forks and the like) never reach the public Roadmap.
-  const roadmap = item.private ? null : item.roadmap ?? (!item.desk || item.desk === 'New' ? 'New' : null);
+  const roadmap = item.private ? null : item.roadmap ?? 'New';
   return { dashboard: item.desk ?? 'New', roadmap, fieldOnly: false };
 }
 
@@ -54,6 +54,14 @@ export function plan(openItems, current, which) {
     if (fieldOnly) continue;
     // An issue with no Roadmap value keeps whatever the Roadmap shows.
     if (want && have.status !== want) move.push({ itemId: have.itemId, status: want, from: have.status, label: it.label });
+  }
+  // The public Roadmap is fail-closed: an open card that no longer belongs there (its repo went private,
+  // or it was added by hand) comes off too. Draft cards (no content) are left alone.
+  if (which === 'roadmap') {
+    const known = new Set(openItems.map((it) => it.id));
+    for (const c of current) {
+      if (c.open && known.has(c.contentId) && !place(openItems.find((it) => it.id === c.contentId)).roadmap) archive.push({ itemId: c.itemId, label: c.label });
+    }
   }
   const keep = new Set(openItems.filter((it) => place(it)[which]).map((it) => it.id));
   for (const c of current) if (c.open === false && !keep.has(c.contentId)) archive.push({ itemId: c.itemId, label: c.label });
@@ -138,11 +146,12 @@ export async function syncProjects(github, { dry = false, log = console.log } = 
   for (const [name, number, which] of [['Dashboard', DASHBOARD, 'dashboard'], ['Roadmap', ROADMAP, 'roadmap']]) {
     const proj = await readProject(github, number);
     const p = plan(open, proj.items, which);
-    const option = (s) => {
-      const id = proj.options[s];
-      if (!id) throw new Error(`${name} has no Status option "${s}"`);
-      return id;
-    };
+    // A Status the project doesn't have (a hand-made Desk value, say) is skipped with a warning,
+    // so one odd item never stops the rest of the sync.
+    const missing = (x) => { if (!x.status || proj.options[x.status]) return false; log(`${name}: skip ${x.label}, no Status option "${x.status}"`); return true; };
+    p.add = p.add.filter((a) => !missing(a));
+    p.move = p.move.filter((m) => !missing(m));
+    const option = (s) => proj.options[s];
     for (const a of p.add) {
       log(`${name}: add ${a.label}${a.status ? ` as ${a.status}` : ''}`);
       if (dry) continue;

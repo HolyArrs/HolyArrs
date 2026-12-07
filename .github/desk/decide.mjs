@@ -126,12 +126,13 @@ export function decide(issue, now = new Date()) {
     }
     const labels = issue.labels.filter((l) => !STAGES.has(l)).concat(want);
     out.desk = openDesk(issue, labels);
-    // Not triaged yet: no public stage; the Roadmap shows it under New (Luis 2026-12-06).
-    out.roadmap = out.desk === 'New' ? null : stageColumn(issue, labels); // never held by a hand move
     // Row 18: CoderLuii moved the card after the last comment; keep it.
     const last = issue.lastComment?.createdAt;
     // A linked PR opening (force) still moves it.
     if (!issue.force && issue.lastManualDeskAt && (!last || issue.lastManualDeskAt > last)) out.desk = undefined;
+    // Not triaged yet: no public stage; the Roadmap shows it under New (Luis 2026-12-06).
+    // Judged on the Desk value that stays, so a hand move to or from New counts.
+    out.roadmap = (out.desk ?? issue.currentDesk) === 'New' ? null : stageColumn(issue, labels);
   }
   out.add = want.filter((l) => !have.includes(l));
   out.remove = have.filter((l) => !want.includes(l));

@@ -268,3 +268,14 @@ test('test_row_18_closed hand Desk move after closing is kept', () =>
   check(closed('COMPLETED', { labels: ['✅ Done'], currentDesk: 'Reply', lastComment: them('still broken', daysAgo(6)), lastManualDeskAt: daysAgo(1) }), { desk: undefined, add: [], remove: [] }));
 test('test_row_18_closed hand move before closing does not hold', () =>
   check(closed('COMPLETED', { labels: ['✅ Done'], currentDesk: 'Reply', lastComment: them('still broken', daysAgo(6)), lastManualDeskAt: daysAgo(9) }), { desk: null, add: [], remove: [] }));
+
+test('test_roadmap_follows_hand_held_desk', () => {
+  // Untriaged issue moved to Planned by hand: the held Desk counts, so it gets a public stage.
+  const up = decide(base({ type: null, labels: ['🗳 Voting'], currentDesk: 'Planned', lastComment: them('hi', daysAgo(3)), lastManualDeskAt: daysAgo(1) }), NOW);
+  assert.equal(up.desk, undefined);
+  assert.notEqual(up.roadmap, null);
+  // Triaged issue moved back to New by hand: no public stage.
+  const down = decide(base({ currentDesk: 'New', lastComment: them('hi', daysAgo(3)), lastManualDeskAt: daysAgo(1) }), NOW);
+  assert.equal(down.desk, undefined);
+  assert.equal(down.roadmap, null);
+});

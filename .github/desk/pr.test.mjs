@@ -123,7 +123,7 @@ test('test_pr_outsider_does_not_touch_issues', () => {
   for (const assoc of ['CONTRIBUTOR', 'FIRST_TIME_CONTRIBUTOR', 'NONE']) {
     const d = decidePR(pr({ authorAssociation: assoc }), [link()]);
     assert.deepEqual(d.issues, [], assoc);
-    assert.deepEqual(d.pr, { assign: ['CoderLuii'], add: ['🧪 Testing', '📺 Shows'], remove: [], milestone: '1.3.25' });
+    assert.deepEqual(d.pr, { assign: ['CoderLuii'], add: ['🧪 Testing', '📺 Shows'], remove: [], milestone: undefined }); // outside PRs never pick up a release milestone
     const c = decidePR(pr({ authorAssociation: assoc, action: 'closed', state: 'CLOSED', labels: ['🧪 Testing'] }), [link({ labels: ['🔧 Fixing'] })]);
     assert.deepEqual(c.issues, []);
     assert.deepEqual(c.pr.remove, ['🧪 Testing']);

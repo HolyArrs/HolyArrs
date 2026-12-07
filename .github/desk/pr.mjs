@@ -43,7 +43,8 @@ export function decidePR(pr, linked = [], dropped = []) {
     const links = linked.filter((i) => i.open !== false && !i.isPR);
     const want = uniq([TESTING, ...links.flatMap((i) => i.labels.filter((l) => !NOT_AREA.has(l)))]);
     out.pr.add = want.filter((l) => !pr.labels.includes(l));
-    const ms = uniq(links.map((i) => i.milestone ?? null));
+    // Only trusted authors pick up a linked issue's milestone (it would show the PR as Scheduled in public).
+    const ms = uniq(valid(links).map((i) => i.milestone ?? null));
     if (!pr.milestone && ms.length === 1 && ms[0]) out.pr.milestone = ms[0];
     for (const i of valid(linked)) {
       const stages = i.labels.filter((l) => STAGES.has(l));
