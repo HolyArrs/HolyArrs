@@ -347,7 +347,7 @@
 	"accounts.login.otherWays": "Jiné způsoby",
 	"accounts.login.backTo": "Zpět na {name}",
 	"accounts.login.allAccounts": "Všechny účty",
-	"accounts.login.ssoFailed": "Jednotné přihlášení se nedokončilo. Zkuste to znovu nebo se přihlaste jinak.",
+	"accounts.login.ssoFailed": "Jednotné přihlášení se nedokončilo. Zkuste to znovu nebo se přihlaste jinak. Důvod najdete v protokolu HolyArrs.",
 	"accounts.login.ssoElsewhere": "Toto přihlášení začalo v jiném prohlížeči nebo trvalo příliš dlouho. Zkuste to znovu tady.",
 	"accounts.login.tooMany": "Příliš mnoho neúspěšných přihlášení. Chvíli počkejte a zkuste to znovu.",
 	"accounts.login.cookieLost": "Přihlášení proběhlo, ale prohlížeč si ho nepodržel. Pokud je před HolyArrs proxy, ať předává cookies beze změny.",

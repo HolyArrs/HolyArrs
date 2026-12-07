@@ -347,7 +347,7 @@
   "accounts.login.otherWays": "Aðrar leiðir",
   "accounts.login.backTo": "Aftur í {name}",
   "accounts.login.allAccounts": "Allir aðgangar",
-  "accounts.login.ssoFailed": "Einskráningu lauk ekki. Reyndu aftur, eða skráðu þig inn á annan hátt.",
+  "accounts.login.ssoFailed": "Einskráningu lauk ekki. Reyndu aftur, eða skráðu þig inn á annan hátt. Annáll HolyArrs segir hvers vegna.",
   "accounts.login.ssoElsewhere": "Þessi innskráning hófst í öðrum vafra eða tók of langan tíma. Reyndu aftur hér.",
   "accounts.login.tooMany": "Of margar misheppnaðar innskráningar. Bíddu aðeins og reyndu aftur.",
 	"accounts.login.cookieLost": "Innskráning tókst en vafrinn hélt henni ekki. Ef proxy er fyrir framan HolyArrs, láttu hann skila vafrakökum óbreyttum.",

@@ -515,6 +515,10 @@ func restState(c slotCtx, from mediafiles.SlotState) mediafiles.SlotState {
 	switch {
 	case from == mediafiles.SlotNotOutYet:
 		return mediafiles.SlotNotOutYet
+	// A hand search for a copy gone from disk that chose nothing leaves it
+	// in the library, so automatic searches still do not take it up.
+	case from == mediafiles.SlotInLibrary:
+		return mediafiles.SlotInLibrary
 	case c.cur != nil || from == mediafiles.SlotBetterWanted:
 		return mediafiles.SlotBetterWanted
 	}

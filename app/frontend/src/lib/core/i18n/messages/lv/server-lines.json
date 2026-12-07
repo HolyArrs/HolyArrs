@@ -2507,5 +2507,6 @@
 	"server.downloads.removal-cancelled-the-download-stays-in": "Noņemšana atcelta; lejupielāde paliek {name}",
 	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} albumu izvēles šeit vēl nav, tāpēc tās izlaistas: {names}. Kad tās parādās, iestati tās izpildītāja lapā",
 	"server.subtitles.put-back-the-timing-of-from": "Atjaunots laiks pirms sinhronizācijas labojuma: {rel}",
-	"server.shows.keep-up-to-date-only-episodes": "{name}: Uzturēt aktuālas tikai epizodes, kas jums ir"
+	"server.shows.keep-up-to-date-only-episodes": "{name}: Uzturēt aktuālas tikai epizodes, kas jums ir",
+	"server.library.send-kind-movie-show-or-music": "sūtiet ?kind=movie, show vai music"
 }

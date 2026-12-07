@@ -3,6 +3,10 @@
 All notable changes to HolyArrs are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+### Added
+- Storage groups spread new titles over Library folders on several drives, by priority and free space; off until turned on in Settings > Library folders. ([#1535](https://github.com/HolyArrs/HolyArrs/issues/1535)) [@grtn91]
+### Fixed
+- Recyclarr can sync formats and profiles through the old-app API: it gets the profile template and the language list it reads first. ([#1563](https://github.com/HolyArrs/HolyArrs/issues/1563)) [@ahatzz11]
 
 ## [1.3.28] - 2026-12-05
 ### Added

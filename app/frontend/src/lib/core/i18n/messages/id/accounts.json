@@ -347,7 +347,7 @@
 	"accounts.login.otherWays": "Cara lain",
 	"accounts.login.backTo": "Kembali ke {name}",
 	"accounts.login.allAccounts": "Semua akun",
-	"accounts.login.ssoFailed": "Single sign-on tidak selesai. Coba lagi, atau masuk dengan cara lain.",
+	"accounts.login.ssoFailed": "Single sign-on tidak selesai. Coba lagi, atau masuk dengan cara lain. Log HolyArrs menjelaskan alasannya.",
 	"accounts.login.ssoElsewhere": "Proses masuk itu dimulai di browser lain atau terlalu lama. Coba lagi di sini.",
 	"accounts.login.tooMany": "Terlalu banyak percobaan masuk yang gagal. Tunggu sebentar lalu coba lagi.",
 	"accounts.login.cookieLost": "Berhasil masuk, tetapi browser tidak menyimpannya. Jika ada proxy di depan HolyArrs, buat agar meneruskan cookie tanpa diubah.",

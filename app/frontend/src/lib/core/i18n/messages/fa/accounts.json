@@ -347,7 +347,7 @@
 	"accounts.login.otherWays": "راه‌های دیگر",
 	"accounts.login.backTo": "بازگشت به {name}",
 	"accounts.login.allAccounts": "همه حساب‌ها",
-	"accounts.login.ssoFailed": "ورود یکپارچه تمام نشد. دوباره امتحان کن، یا از راه دیگری وارد شو.",
+	"accounts.login.ssoFailed": "ورود یکپارچه تمام نشد. دوباره امتحان کن، یا از راه دیگری وارد شو. دلیل آن در گزارش HolyArrs آمده است.",
 	"accounts.login.ssoElsewhere": "این ورود در مرورگر دیگری شروع شد یا خیلی طول کشید. همین‌جا دوباره امتحان کن.",
 	"accounts.login.tooMany": "ورودهای ناموفق زیادی بوده. کمی صبر کن و دوباره امتحان کن.",
 	"accounts.login.cookieLost": "وارد شدید، اما مرورگر ورود را نگه نداشت. اگر پراکسی جلوی HolyArrs است، کاری کنید کوکی‌ها را بدون تغییر عبور دهد.",

@@ -347,7 +347,7 @@
 	"accounts.login.otherWays": "Outras formas",
 	"accounts.login.backTo": "Voltar a {name}",
 	"accounts.login.allAccounts": "Todas as contas",
-	"accounts.login.ssoFailed": "O login único não terminou. Tente de novo, ou entre de outra forma.",
+	"accounts.login.ssoFailed": "O login único não terminou. Tente de novo, ou entre de outra forma. O log do HolyArrs diz o motivo.",
 	"accounts.login.ssoElsewhere": "Esse login foi iniciado em outro navegador ou demorou demais. Tente de novo aqui.",
 	"accounts.login.tooMany": "Muitas tentativas de login falhas. Espere um pouco e tente de novo.",
 	"accounts.login.cookieLost": "Você entrou, mas o navegador não manteve o login. Se houver um proxy na frente do HolyArrs, faça-o repassar os cookies sem alterações.",

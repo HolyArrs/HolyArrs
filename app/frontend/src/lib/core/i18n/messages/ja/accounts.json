@@ -347,7 +347,7 @@
 	"accounts.login.otherWays": "ほかの方法",
 	"accounts.login.backTo": "{name} に戻る",
 	"accounts.login.allAccounts": "すべてのアカウント",
-	"accounts.login.ssoFailed": "シングルサインオンが完了しませんでした。もう一度試すか、別の方法でサインインしてください。",
+	"accounts.login.ssoFailed": "シングルサインオンが完了しませんでした。もう一度試すか、別の方法でサインインしてください。理由は HolyArrs のログで確認できます。",
 	"accounts.login.ssoElsewhere": "このサインインは別のブラウザーで始めたか、時間がかかりすぎました。ここでもう一度試してください。",
 	"accounts.login.tooMany": "サインインの失敗が多すぎます。しばらく待ってから、もう一度お試しください。",
 	"accounts.login.cookieLost": "サインインしましたが、ブラウザーが保持しませんでした。HolyArrs の前にプロキシがある場合は、Cookie を変更せずに渡すよう設定してください。",

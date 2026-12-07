@@ -148,14 +148,15 @@ func Radarr(d Deps) http.Handler {
 	return h.serve(mux)
 }
 
-// Lidarr serves the Lidarr side, under /lidarr/, for Prowlarr only: its
-// status and the indexer calls, under /api/v1 as Lidarr has them. What
-// Prowlarr writes here becomes a music Source. Nothing else of
-// Lidarr is answered.
+// Lidarr serves the v1 indexer routes for Prowlarr and the read-only
+// Library and queue routes used by Homepage.
 func Lidarr(d Deps) http.Handler {
 	h := &handler{Deps: d, side: "lidarr", version: LidarrVersion}
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /system/status", h.status)
+	mux.HandleFunc("GET /artist", h.listArtists)
+	mux.HandleFunc("GET /wanted/missing", h.missingAlbums)
+	mux.HandleFunc("GET /queue/status", h.queueStatus)
 	mux.HandleFunc("GET /indexer", h.listIndexers)
 	mux.HandleFunc("GET /indexer/schema", h.indexerSchema)
 	mux.HandleFunc("GET /indexer/{id}", h.getIndexer)
@@ -172,10 +173,12 @@ func (h *handler) common(mux *http.ServeMux) {
 	mux.HandleFunc("GET /system/status", h.status)
 	mux.HandleFunc("GET /health", h.systemHealth)
 	mux.HandleFunc("GET /qualityprofile", h.qualityProfiles)
+	mux.HandleFunc("GET /qualityprofile/schema", h.profileSchema)
 	mux.HandleFunc("GET /qualityprofile/{id}", h.qualityProfile)
 	mux.HandleFunc("POST /qualityprofile", h.addProfile)
 	mux.HandleFunc("PUT /qualityprofile/{id}", h.putProfile)
 	mux.HandleFunc("DELETE /qualityprofile/{id}", h.deleteProfile)
+	mux.HandleFunc("GET /language", h.languages)
 	mux.HandleFunc("GET /customformat", h.listFormats)
 	mux.HandleFunc("GET /customformat/{id}", h.getFormat)
 	mux.HandleFunc("POST /customformat", h.addFormat)

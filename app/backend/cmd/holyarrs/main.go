@@ -394,15 +394,20 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	hosted.Gate.SetCountryCount(health.CountInstall(ctx, s.Read()))
 	var md metadata.Provider = hosted.TMDB()
 	showMD := showSources(vault, hosted)
-	var artistMD metadata.ArtistProvider = musicSource(s, version)
-	// Music lookups go through the metadata server only: an install never
-	// asks MusicBrainz itself. A MusicBrainz stand-in (tests) is asked
-	// directly; HOLYARRS_DIRECT_SOURCES=1 (developers only) keeps the real
-	// MusicBrainz behind the server for its fallbacks.
-	if os.Getenv("HOLYARRS_MUSICBRAINZ_URL") == "" {
-		artistMD = hosted.Service.Artists(ownMusic(s, version, hosted))
+	directMusic := ownMusic(s, version, hosted)
+	artistMD := hosted.Service.Artists(directMusic)
+	// Tests with a configured stand-in can use it in server mode as well.
+	if os.Getenv("HOLYARRS_MUSICBRAINZ_URL") != "" {
+		artistMD = musicSource(s, version)
 	}
 	pictures := artistImages()
+	// Own keys mode uses Deezer and Wikipedia directly. The developer
+	// stand-in also overrides the metadata server's profile lookups.
+	serverDeezer, serverDeezerAlbum, serverBio := hosted.Service.MusicDeezerArtist, hosted.Service.MusicDeezerAlbum, hosted.Service.MusicArtistBio
+	if pictures != nil {
+		serverDeezer, serverDeezerAlbum, serverBio = nil, nil, nil
+	}
+	musicSources := ownPictures(musicDeps(hosted.Service, serverDeezer, serverDeezerAlbum, serverBio), hosted, version)
 	// Pictures come from public addresses only; a picture stand-in named
 	// by HOLYARRS_DEEZER_URL (tests) may be on this machine.
 	artworkHTTP := library.ArtworkClient()
@@ -419,9 +424,10 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	sources.UserAgent = "HolyArrs/" + version
 	library.UseSubtitleNames(subtitles.Names{})
 	lib := &library.Service{Store: s, Queue: q, Metadata: md, Live: hub, SavePath: c.SavePath, ArtistImages: pictures,
+		OwnArt:      library.OwnMusicArt{Enabled: hosted.Modes.Direct, Artists: directMusic, Deezer: musicSources.OwnPictures},
 		ImageServer: hosted.Service.Base() + "/v1/img",
 		Artwork: &library.ArtworkCache{Dir: filepath.Join(c.ConfigDir, "artwork"), Allowed: library.PictureSources(hosted.Service.Base()),
-			HTTP: artworkHTTP, Fallback: library.TMDBPassThrough(hosted.Service.Base())}}
+			HTTP: artworkHTTP, OwnMusic: hosted.Modes.Direct, Fallback: library.TMDBPassThrough(hosted.Service.Base())}}
 	// An upgrade whose folder pattern holds file words renames its folder.
 	cleared := im.OnImported
 	im.OnImported = func(ctx context.Context, downloadID int64) {
@@ -445,6 +451,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 		return m.AltNames(name)
 	}
 	lib.Artists, lib.DownloadRunning, lib.UnlinkDownloads = artistMD, downloads.RunningTx, downloads.UnlinkTitleTx
+	library.SetPendingDownloads(downloads.PendingDownloads(s.Read())) // storage groups count what running downloads will take
 	lib.Register(q)
 	startLibraryChores(ctx, lib, q)
 	// Moves from the old apps: a part that is off is left out; safe mode refuses them at the API.
@@ -672,13 +679,6 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	}
 	reg.Set(jobs.StageKey("events"), "stage", "Event hooks", jobs.Running, "")
 	defer requestsSvc.Wait()
-	// Deezer marks and artist bios come from the metadata server; only the
-	// direct stand-in (a Deezer stand-in in tests, or
-	// HOLYARRS_DIRECT_SOURCES=1) is asked directly.
-	serverDeezer, serverDeezerAlbum, serverBio := hosted.Service.MusicDeezerArtist, hosted.Service.MusicDeezerAlbum, hosted.Service.MusicArtistBio
-	if pictures != nil {
-		serverDeezer, serverDeezerAlbum, serverBio = nil, nil, nil
-	}
 	// Artist packages are copied to disk on a schedule (no credential sent);
 	// the hosted music source answers from them first.
 	pkgs, own := &music.PackageSync{Store: s, Source: hosted.Service}, ownExtras(hosted)
@@ -694,7 +694,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 			t, err := hosted.Service.TrailerPick(ctx, kind, id, lang)
 			return t.Key, err
 		}, AnimeMap: hosted.Service.AnimeMap, ExtraArt: metadata.ModeArt(hosted.Modes, hosted.Service.Art, own.Art), ImageBase: hosted.Service.Base() + "/v1/img", MusicControl: hosted.Service.Control, ArtistVideos: hosted.Service.ArtistVideos, ExtraRatings: phooks.WithPluginRatings(metadata.ModeRatings(hosted.Modes, hosted.Service.Ratings, own.Ratings)), CountryCount: hosted.Gate.SetCountryCount, WikiTitle: hosted.Service.WikiTitle, WikiPerson: hosted.Service.WikiPerson, AwardWinners: hosted.Service.AwardWinners, Alerts: sender, Asks: requestsSvc, Watchlists: plexWatch, Search: sr, Downloads: dm, DLSync: dls, Health: he, Updates: uc, Media: media, Cleanup: cleanup, Subtitles: subs, States: reg, SafeMode: c.SafeMode, Parts: pc, ExitApp: exitApp, Mover: mover,
-		Log: applogs, ConfigDir: c.ConfigDir, SavePath: c.SavePath, URLBase: c.URLBase, Deps: ownPictures(musicDeps(hosted.Service, serverDeezer, serverDeezerAlbum, serverBio), hosted, version)})
+		Log: applogs, ConfigDir: c.ConfigDir, SavePath: c.SavePath, URLBase: c.URLBase, Deps: musicSources})
 	// "Count this install" rides on every request to the metadata server.
 	a.ApplyCountryCount(ctx)
 	// The arr API's webhook records hear of every import, as Alerts do.

@@ -511,5 +511,6 @@
 	"library.deleted.deletedMany": "{n} filer slettet",
 	"library.deleted.deleteFailed": "Kunne ikke slette filene",
 	"library.import.seasonsHave": "Episoder jeg har, pluss kommende",
-	"library.import.seasonsHaveHelp": "Episoder du allerede har, får fortsatt bedre kopier, pluss alt som sendes fra i dag. Manglende gamle episoder søkes ikke etter."
+	"library.import.seasonsHaveHelp": "Episoder du allerede har, får fortsatt bedre kopier, pluss alt som sendes fra i dag. Manglende gamle episoder søkes ikke etter.",
+	"library.import.keepOff": "De legges til med «Hold oppdatert» slått av, slik det er satt i <a>Standarder for film og TV</a>."
 }

@@ -2507,5 +2507,6 @@
 	"server.downloads.removal-cancelled-the-download-stays-in": "Odstránenie zrušené; sťahovanie zostáva v {name}",
 	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} volieb albumov tu zatiaľ nie je, preto boli preskočené: {names}. Keď sa objavia, nastav ich na stránke interpreta",
 	"server.subtitles.put-back-the-timing-of-from": "Vrátené časovanie pred opravou synchronizácie: {rel}",
-	"server.shows.keep-up-to-date-only-episodes": "{name}: Udržiavať aktuálne len epizódy, ktoré máte"
+	"server.shows.keep-up-to-date-only-episodes": "{name}: Udržiavať aktuálne len epizódy, ktoré máte",
+	"server.library.send-kind-movie-show-or-music": "pošli ?kind=movie, show alebo music"
 }

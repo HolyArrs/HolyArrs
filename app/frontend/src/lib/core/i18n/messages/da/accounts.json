@@ -347,7 +347,7 @@
 	"accounts.login.otherWays": "Andre måder",
 	"accounts.login.backTo": "Tilbage til {name}",
 	"accounts.login.allAccounts": "Alle konti",
-	"accounts.login.ssoFailed": "Single sign-on blev ikke færdig. Prøv igen, eller log ind på en anden måde.",
+	"accounts.login.ssoFailed": "Single sign-on blev ikke færdig. Prøv igen, eller log ind på en anden måde. HolyArrs-loggen fortæller hvorfor.",
 	"accounts.login.ssoElsewhere": "Det login blev startet i en anden browser eller tog for lang tid. Prøv igen her.",
 	"accounts.login.tooMany": "For mange mislykkede login. Vent lidt, og prøv igen.",
 	"accounts.login.cookieLost": "Du er logget ind, men din browser beholdt ikke login. Hvis der er en proxy foran HolyArrs, så lad den sende cookies uændret videre.",

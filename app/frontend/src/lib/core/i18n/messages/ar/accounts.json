@@ -347,7 +347,7 @@
 	"accounts.login.otherWays": "طرق أخرى",
 	"accounts.login.backTo": "العودة إلى {name}",
 	"accounts.login.allAccounts": "كل الحسابات",
-	"accounts.login.ssoFailed": "لم يكتمل تسجيل الدخول الموحّد. حاول مرة أخرى، أو سجّل الدخول بطريقة أخرى.",
+	"accounts.login.ssoFailed": "لم يكتمل تسجيل الدخول الموحّد. حاول مرة أخرى، أو سجّل الدخول بطريقة أخرى. يوضّح سجل HolyArrs السبب.",
 	"accounts.login.ssoElsewhere": "بدأ تسجيل الدخول هذا في متصفح آخر أو استغرق وقتًا طويلًا. حاول مرة أخرى من هنا.",
 	"accounts.login.tooMany": "محاولات تسجيل دخول فاشلة كثيرة. انتظر قليلًا ثم حاول مرة أخرى.",
 	"accounts.login.cookieLost": "تم تسجيل الدخول، لكن متصفحك لم يحتفظ به. إذا كان هناك وكيل أمام HolyArrs، فاجعله يمرر ملفات تعريف الارتباط دون تغيير.",

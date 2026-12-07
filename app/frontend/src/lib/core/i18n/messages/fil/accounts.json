@@ -347,7 +347,7 @@
 	"accounts.login.otherWays": "Iba pang paraan",
 	"accounts.login.backTo": "Bumalik sa {name}",
 	"accounts.login.allAccounts": "Lahat ng account",
-	"accounts.login.ssoFailed": "Hindi natapos ang single sign-on. Subukan ulit, o mag-sign in sa ibang paraan.",
+	"accounts.login.ssoFailed": "Hindi natapos ang single sign-on. Subukan ulit, o mag-sign in sa ibang paraan. Nasa log ng HolyArrs ang dahilan.",
 	"accounts.login.ssoElsewhere": "Sinimulan ang sign-in na iyon sa ibang browser o masyadong natagalan. Subukan ulit dito.",
 	"accounts.login.tooMany": "Masyadong maraming nabigong sign-in. Maghintay sandali at subukan ulit.",
 	"accounts.login.cookieLost": "Naka-sign in ka, pero hindi ito itinago ng browser mo. Kung may proxy sa harap ng HolyArrs, ipasa nito ang cookies nang walang binabago.",

@@ -134,6 +134,7 @@ airsTime
 airstamp
 airtime
 album
+albumId
 album_artist
 album_choice
 album_extra_files
@@ -215,6 +216,8 @@ articles_success
 articles_tried
 artist
 artist-credit
+artistId
+artistName
 artist_folder_pattern
 artist_id
 artist_image
@@ -777,6 +780,8 @@ following
 for_work
 force
 forced
+foreignAlbumId
+foreignArtistId
 foreign_parts_only
 forgotten
 format
@@ -844,6 +849,7 @@ group_by_genre
 group_by_letter
 group_count
 group_roles
+grouped
 groups
 groups_claim
 guess
@@ -1049,6 +1055,7 @@ last_job_note
 last_job_s
 last_ok_at
 last_pass
+last_picked
 last_release
 last_result
 last_run
@@ -1086,7 +1093,9 @@ level
 lib
 libraries
 library
+library_folder
 library_folder_id
+library_folder_ids
 library_folders
 library_id
 licence
@@ -1133,6 +1142,9 @@ logo_path
 logos
 logos_read
 long_description
+look_again
+look_again_deleted_episodes
+look_again_deleted_movies
 look_only
 looked
 loose
@@ -1213,6 +1225,7 @@ minUpgradeFormatScore
 min_app_version
 min_blocklist_counter
 min_free_mb
+min_free_space
 min_from
 min_password_length
 min_points
@@ -1993,6 +2006,7 @@ song
 songs
 songs_done
 sort-name
+sortName
 sortTitle
 sort_name
 source
@@ -2048,8 +2062,10 @@ still
 still_path
 stopped
 storage
+storage_group
 store_albums
 storyboards
+strategy
 streaming
 streamingData
 streaming_region

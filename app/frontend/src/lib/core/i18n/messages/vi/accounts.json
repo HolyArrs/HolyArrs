@@ -347,7 +347,7 @@
 	"accounts.login.otherWays": "Các cách khác",
 	"accounts.login.backTo": "Quay lại {name}",
 	"accounts.login.allAccounts": "Tất cả tài khoản",
-	"accounts.login.ssoFailed": "Đăng nhập một lần chưa hoàn tất. Hãy thử lại, hoặc đăng nhập bằng cách khác.",
+	"accounts.login.ssoFailed": "Đăng nhập một lần chưa hoàn tất. Hãy thử lại, hoặc đăng nhập bằng cách khác. Nhật ký HolyArrs cho biết lý do.",
 	"accounts.login.ssoElsewhere": "Lần đăng nhập đó được bắt đầu ở trình duyệt khác hoặc mất quá nhiều thời gian. Hãy thử lại tại đây.",
 	"accounts.login.tooMany": "Quá nhiều lần đăng nhập thất bại. Hãy đợi một lát rồi thử lại.",
 	"accounts.login.cookieLost": "Đã đăng nhập, nhưng trình duyệt không giữ lại. Nếu có proxy đứng trước HolyArrs, hãy để nó chuyển cookie mà không thay đổi.",

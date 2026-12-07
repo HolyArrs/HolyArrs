@@ -511,5 +511,6 @@
 	"library.deleted.deletedMany": "{n} arquivos excluídos",
 	"library.deleted.deleteFailed": "Não foi possível excluir os arquivos",
 	"library.import.seasonsHave": "Episódios que tenho, mais os futuros",
-	"library.import.seasonsHaveHelp": "Os episódios que você já tem continuam recebendo cópias melhores, mais tudo o que for ao ar a partir de hoje. Episódios antigos que faltam não são buscados."
+	"library.import.seasonsHaveHelp": "Os episódios que você já tem continuam recebendo cópias melhores, mais tudo o que for ao ar a partir de hoje. Episódios antigos que faltam não são buscados.",
+	"library.import.keepOff": "Eles entram com \"Manter em dia\" desligado, como definido em <a>Padrões de filmes e séries</a>."
 }

@@ -293,10 +293,11 @@ func (s *Service) AddArtist(ctx context.Context, id string, opt ArtistAddOptions
 	}
 	keep := opt.KeepUpToDate == nil || *opt.KeepUpToDate
 
-	lf, hands, err := TitleFolder(ctx, s.Store, opt.LibraryFolderID, "music", by)
+	lf, hands, turn, err := TitleFolder(ctx, s.Store, opt.LibraryFolderID, "music", opt.PickRulesID, s.DownloadFolders(ctx), opt.WhyAdded != "by_hand", by)
 	if err != nil {
 		return 0, 0, err
 	}
+	defer DropTurn(turn)
 	if h := CheckUse(lf, s.DownloadFolders(ctx)); !hands && !h.Usable() {
 		return 0, 0, &FolderError{Health: h}
 	}
@@ -366,6 +367,7 @@ func (s *Service) AddArtist(ctx context.Context, id string, opt ArtistAddOptions
 	if err != nil {
 		return 0, 0, err
 	}
+	KeepTurn(ctx, s.Store, turn)
 	s.Emit(ctx, &domain.Event{Actor: by, Kind: domain.EventTitleAdded, TitleID: &t.ID, Summary: "Added " + t.Name,
 		Data: map[string]any{"why_added": t.WhyAdded, "albums": opt.Albums, "new_albums": opt.NewAlbums, "album_types": opt.AlbumTypes,
 			"secondary_types": opt.SecondaryTypes, "release_statuses": opt.ReleaseStatuses, "albums_added": sync.AlbumsAdded},
@@ -389,11 +391,10 @@ func (s *Service) AddArtist(ctx context.Context, id string, opt ArtistAddOptions
 // artwork. Nothing found, or the picture source down, changes nothing and
 // fails nothing.
 func (s *Service) artistPicture(ctx context.Context, titleID int64, mbid string, by domain.Actor) {
-	if s.Artwork == nil || s.ImageServer == "" || !metadata.ValidMBID(mbid) {
+	if s.Artwork == nil || !metadata.ValidMBID(mbid) {
 		return
 	}
-	// Only the metadata server's stored photo (never Deezer or Wikidata).
-	if name := s.serverPicture(ctx, titleID, "artist", mbid, "500.webp"); name != "" {
+	if name := s.artistPoster(ctx, titleID, mbid); name != "" {
 		s.fillArt(ctx, titleID, name, by)
 	}
 }

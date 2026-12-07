@@ -347,9 +347,6 @@ func rootedFileNames(files []File, save, content string) []File {
 	for _, f := range files {
 		rooted = rooted || strings.HasPrefix(strings.ReplaceAll(f.Name, `\`, "/"), "/")
 	}
-	if !rooted && !folder {
-		return files
-	}
 	s, c := path.Clean(strings.ReplaceAll(save, `\`, "/")), path.Clean(raw)
 	prefix := ""
 	switch {
@@ -357,6 +354,19 @@ func rootedFileNames(files []File, save, content string) []File {
 	case strings.HasPrefix(c, strings.TrimSuffix(s, "/")+"/"):
 		prefix = strings.TrimPrefix(c, strings.TrimSuffix(s, "/")+"/")
 	default:
+		return files
+	}
+	// Several files below a content path that none of them starts with: that
+	// path is their folder even without a trailing separator (rdt-client, #1544).
+	if !rooted && !folder && len(files) > 1 && prefix != "" {
+		folder = true
+		for _, f := range files {
+			if strings.HasPrefix(strings.ReplaceAll(f.Name, `\`, "/"), prefix+"/") {
+				folder = false
+			}
+		}
+	}
+	if !rooted && !folder {
 		return files
 	}
 	if !folder {

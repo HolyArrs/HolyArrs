@@ -2507,5 +2507,6 @@
 	"server.downloads.removal-cancelled-the-download-stays-in": "Fjernelsen er annulleret; downloaden bliver i {name}",
 	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} albumvalg er her ikke endnu, så de blev sprunget over: {names}. Når de dukker op, så indstil dem på kunstnerens side",
 	"server.subtitles.put-back-the-timing-of-from": "Satte timingen for {rel} tilbage til før synkroniseringsrettelsen",
-	"server.shows.keep-up-to-date-only-episodes": "{name}: Hold opdateret kun de episoder, du har"
+	"server.shows.keep-up-to-date-only-episodes": "{name}: Hold opdateret kun de episoder, du har",
+	"server.library.send-kind-movie-show-or-music": "send ?kind=movie, show eller music"
 }

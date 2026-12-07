@@ -407,6 +407,29 @@ func TestOldAppPartOff(t *testing.T) {
 	f.arrOK(f.radarrKey, "GET", "/radarr/api/v3/movie", "", 200)
 }
 
+func TestOldAppLidarrHomepage(t *testing.T) {
+	t.Parallel()
+	f := newOldAppFix(t)
+	if err := f.pc.Set(context.Background(), parts.Music, true, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	f.turnOn()
+	st, body := f.session("POST", "/api/v1/settings/old-app-api/keys/lidarr", "")
+	if st != http.StatusCreated {
+		t.Fatalf("Lidarr key: %d %s", st, body)
+	}
+	key := aiField(body, "key")
+	for _, endpoint := range []string{"artist", "wanted/missing", "queue/status"} {
+		path := "/lidarr/api/v1/" + endpoint
+		if st, header, body := f.arr(key, "GET", path, ""); st != http.StatusOK || header.Get("X-Application-Version") != arrapi.LidarrVersion {
+			t.Errorf("%s: %d %s", path, st, body)
+		}
+		if st, _, body := f.arr(f.sonarrKey, "GET", path, ""); st != http.StatusUnauthorized && st != http.StatusForbidden {
+			t.Errorf("%s with Sonarr key: %d %s", path, st, body)
+		}
+	}
+}
+
 // The calls of the server test, field by field, and paths in any case.
 func TestOldAppServerTestFields(t *testing.T) {
 	t.Parallel()
