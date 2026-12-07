@@ -645,14 +645,16 @@ func (t qbitTorrent) avail() *float64 {
 	return &a
 }
 
-// problem names the tracker trouble, if any. An active torrent that has trackers but none answering counts as an announce problem.
+// problem names the tracker trouble, if any. An announce that failed on one address is no problem while another
+// tracker works (the client sets OtherErr when any address failed, and Tracker is its first working one). An active
+// torrent that has trackers but none answering counts as an announce problem.
 func (t qbitTorrent) problem() string {
 	switch {
 	case t.TrackerErr:
 		return "error"
 	case t.TrackerWarn:
 		return "warning"
-	case t.OtherErr:
+	case t.OtherErr && t.Tracker == "":
 		return "announce"
 	}
 	switch t.State {
