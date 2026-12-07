@@ -24,4 +24,11 @@ describe('modalOpen', () => {
 		expect(modalOpen(inside)).toBe(false);
 		expect(modalOpen({} as Node)).toBe(true);
 	});
+
+	it('keeps a card quiet while its own dialog closes or is closed (#756)', () => {
+		page(true);
+		const card = (open: boolean, closing: boolean) => ({ closest: () => ({ open, classList: { contains: () => closing } }) }) as unknown as Node;
+		expect(modalOpen(card(true, true))).toBe(true);
+		expect(modalOpen(card(false, false))).toBe(true);
+	});
 });

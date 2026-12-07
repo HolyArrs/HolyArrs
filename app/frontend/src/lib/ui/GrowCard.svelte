@@ -258,18 +258,19 @@
 	function portal(node: HTMLElement) {
 		const dialog = anchor.closest('dialog');
 		(dialog ?? document.body).appendChild(node);
-		if (dialog) {
+		if (dialog && typeof node.showPopover === 'function') {
 			node.popover = 'manual';
 			node.showPopover();
 		}
 		return { destroy: () => node.remove() };
 	}
 
-	// Escape closes the preview first; the dialog under it stays open.
+	// With focus in the preview, Escape closes only the preview. A resting pointer would regrow it, so then Escape closes the dialog too.
 	function escape(e: KeyboardEvent) {
 		if (e.key !== 'Escape') return;
-		if (anchor.closest('dialog')) e.preventDefault();
-		onclose(!!card?.contains(document.activeElement));
+		const inside = !!card?.contains(document.activeElement);
+		if (inside && anchor.closest('dialog')) e.preventDefault();
+		onclose(inside);
 	}
 </script>
 
