@@ -168,6 +168,35 @@ func MatchEpisodes(p releasename.Result, order string, eps []EpisodeRef) ([]Epis
 	return out, ""
 }
 
+// MatchRun is MatchEpisodes for a Release being chosen or imported. A run
+// of episodes may end one number past the last one of its season: releases
+// often split a finale that the show keeps as one episode. The episodes the
+// show has are returned and past names the one left out. A gap inside the
+// season, or more than one unknown number, is still refused. Files already
+// in a Library folder keep MatchEpisodes, so none is linked by half.
+func MatchRun(p releasename.Result, order string, eps []EpisodeRef) (found []EpisodeRef, past, why string) {
+	found, why = MatchEpisodes(p, order, eps)
+	if why == "" || p.Kind.Value != releasename.KindMultiEpisode || p.Show == nil || len(p.Show.Seasons) == 0 || len(p.Show.Episodes) < 2 {
+		return found, "", why
+	}
+	season, last := p.Show.Seasons[0], len(p.Show.Episodes)-1
+	n := p.Show.Episodes[last]
+	later := func(e EpisodeRef) bool {
+		s, x := e.Named()
+		return s == season && x >= n || e.Season == season && e.Episode >= n
+	}
+	if p.Show.Episodes[last-1] != n-1 || slices.ContainsFunc(eps, later) {
+		return nil, "", why
+	}
+	show := *p.Show
+	show.Episodes = show.Episodes[:last]
+	p.Show = &show
+	if found, w := MatchEpisodes(p, order, eps); w == "" {
+		return found, fmt.Sprintf("S%02dE%02d", season, n), ""
+	}
+	return nil, "", why
+}
+
 func seasonList(ns []int) string {
 	parts := make([]string, len(ns))
 	for i, n := range ns {

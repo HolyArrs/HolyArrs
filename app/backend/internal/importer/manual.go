@@ -360,7 +360,7 @@ func (im *Importer) guessByHand(ctx context.Context, db *sql.DB, cache map[int64
 			order = *bt.t.EpisodeOrder
 		}
 		sp := releasename.Parse(filepath.Base(f.Path), releasename.Hints{Size: f.Size, Show: true})
-		found, why := mediafiles.MatchEpisodes(sp, order, bt.refs)
+		found, _, why := mediafiles.MatchRun(sp, order, bt.refs)
 		if len(found) == 0 {
 			f.Guess.Detail = why
 			return nil
