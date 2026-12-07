@@ -251,7 +251,13 @@ func (h *Handlers) musicTrendArt(w http.ResponseWriter, r *http.Request) {
 	var f artFile
 	queued := false
 	if lib := h.lib(); lib != nil && lib.OwnArt.On() && (kind == "artist" || kind == "album") {
-		f = h.musicArt(r.Context(), kind, mbid, size, "")
+		// What is on disk answers now; anything else is fetched behind the
+		// answer, so a page never waits on MusicBrainz's one-a-second limit.
+		if name, ok := lib.StoredOwnMusicPicture(r.Context(), kind, mbid); ok {
+			f = ownArtFile(lib, name, size)
+		} else {
+			queued = h.queueMusicArt(kind, mbid, size, "")
+		}
 	} else {
 		// Metadata-server images that are not on disk are fetched in the background.
 		f = h.fetchMusicArt(r.Context(), kind, mbid, size, v, false)
@@ -469,7 +475,9 @@ func (h *Handlers) ownMusicArtFile(ctx context.Context, lib *library.Service, ki
 		return artFile{}
 	}
 	c := &h.music
-	key := "own|" + kind + "|" + mbid
+	// Same key as the server's misses (only one mode runs at a time), so
+	// queueMusicArt also skips a picture known to be missing.
+	key := kind + "|" + mbid
 	c.mu.Lock()
 	miss, missed := c.artMiss[key]
 	c.mu.Unlock()
@@ -488,6 +496,11 @@ func (h *Handlers) ownMusicArtFile(ctx context.Context, lib *library.Service, ki
 		delete(c.artMiss, key)
 		c.mu.Unlock()
 	}
+	return ownArtFile(lib, name, size)
+}
+
+// ownArtFile is a stored own-keys picture at the asked size (250 made from it).
+func ownArtFile(lib *library.Service, name, size string) artFile {
 	path, ok := lib.Artwork.Path(name)
 	if !ok {
 		return artFile{}

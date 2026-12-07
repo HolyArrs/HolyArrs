@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"sync/atomic"
@@ -95,7 +96,25 @@ func TestOwnKeysMusicArtwork(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	if body := do(t, "GET", u+"/music-trending/art/artist/"+apiArtist, "", 200); string(body) != photoBytes {
+	// The first ask is answered at once (204, fetched behind it); the photo answers once stored.
+	artistURL := u + "/music-trending/art/artist/" + apiArtist
+	var body []byte
+	for i := 0; i < 100; i++ {
+		res, err := http.Get(artistURL)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body, _ = io.ReadAll(res.Body)
+		res.Body.Close()
+		if res.StatusCode == 200 {
+			break
+		}
+		if res.StatusCode != 204 || res.Header.Get("Retry-After") == "" {
+			t.Fatalf("artist photo before it is stored: %d, Retry-After %q", res.StatusCode, res.Header.Get("Retry-After"))
+		}
+		time.Sleep(50 * time.Millisecond)
+	}
+	if string(body) != photoBytes {
 		t.Fatalf("artist photo body %q", body)
 	}
 	if _, err := lib.RefreshArtist(ctx, added.Title.ID, domain.System, nil); err != nil {

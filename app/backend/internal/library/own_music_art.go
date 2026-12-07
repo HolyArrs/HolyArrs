@@ -5,6 +5,7 @@ import (
 	"net/url"
 	"regexp"
 	"strings"
+	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 )
@@ -24,6 +25,9 @@ func (a OwnMusicArt) On() bool {
 func (s *Service) OwnMusicPicture(ctx context.Context, kind, mbid string) (string, error) {
 	if !s.OwnArt.On() || s.Artwork == nil || !metadata.ValidMBID(mbid) {
 		return "", ErrArtworkURL
+	}
+	if name, ok := s.StoredOwnMusicPicture(ctx, kind, mbid); ok && kind == "artist" {
+		return name, nil
 	}
 	var src string
 	switch kind {
@@ -46,11 +50,54 @@ func (s *Service) OwnMusicPicture(ctx context.Context, kind, mbid string) (strin
 			return "", ErrArtworkRejected
 		}
 	case "album":
-		src = metadata.CoverArtArchive + "/release-group/" + strings.ToLower(mbid) + "/front-500"
+		src = ownAlbumCover(mbid)
 	default:
 		return "", ErrArtworkURL
 	}
-	return s.Artwork.Fetch(ctx, src)
+	name, err := s.Artwork.Fetch(ctx, src)
+	if err == nil && kind == "artist" && s.Store != nil {
+		// Kept so the photo answers from disk after a restart or while Deezer is down.
+		now := time.Now()
+		_ = metadata.LookupCache{Store: s.Store}.Put(ctx, ownArtistKey(mbid), []byte(src), now, now.Add(ownArtistKeep))
+	}
+	return name, err
+}
+
+// ownArtistKeep is how long a found artist photo address is used before Deezer is asked again.
+const ownArtistKeep = 30 * 24 * time.Hour
+
+func ownArtistKey(mbid string) string { return "ownart|artist|" + strings.ToLower(mbid) }
+
+func ownAlbumCover(mbid string) string {
+	return metadata.CoverArtArchive + "/release-group/" + strings.ToLower(mbid) + "/front-500"
+}
+
+// StoredOwnMusicPicture answers a picture already on disk without asking any source.
+func (s *Service) StoredOwnMusicPicture(ctx context.Context, kind, mbid string) (string, bool) {
+	if !s.OwnArt.On() || s.Artwork == nil || !metadata.ValidMBID(mbid) {
+		return "", false
+	}
+	var src string
+	switch kind {
+	case "album":
+		src = ownAlbumCover(mbid)
+	case "artist":
+		if s.Store == nil {
+			return "", false
+		}
+		b, ok, err := metadata.LookupCache{Store: s.Store}.Get(ctx, ownArtistKey(mbid), time.Now())
+		if err != nil || !ok {
+			return "", false
+		}
+		src = string(b)
+	default:
+		return "", false
+	}
+	name := ArtworkName(src)
+	if _, ok := s.Artwork.Path(name); !ok {
+		return "", false
+	}
+	return name, true
 }
 
 var archiveCoverServer = regexp.MustCompile(`^(ia[0-9]+\.us|dn[0-9]+\.ca)\.archive\.org$`)
