@@ -1,6 +1,6 @@
 ---
 title: Old-app API clients
-description: Connect Seerr, Overseerr, Bazarr, Prowlarr, Unpackerr, Homepage and Helmarr to HolyArrs step by step.
+description: Connect Seerr, Overseerr, Agregarr, Bazarr, Prowlarr, Unpackerr, Homepage and Helmarr to HolyArrs step by step.
 level: Expert
 sidebar: { order: 2 }
 ---
@@ -51,6 +51,24 @@ If it does not work:
 | Open in Sonarr/Radarr | Opens the title in HolyArrs. |
 
 </details>
+
+## Agregarr
+
+Agregarr has the same server form as Seerr. It fills in Sonarr's and Radarr's own ports, so change **Port**.
+
+1. In Agregarr, open **Settings > Downloads**, add a Sonarr server and fill in the fields as in the [Seerr table](#seerr-or-overseerr). Use `/sonarr` as **URL Base**.
+2. Click **Test**, pick a root folder and quality profile, then save.
+3. Add a Radarr server with the Radarr-side key and `/radarr`.
+
+Through a reverse proxy or Cloudflare, use port `443` with **Use SSL** on.
+
+| Symptom | Fix |
+|---|---|
+| **Test** times out on port 7878 or 8989 | Change **Port** to `6262`, or `443` through a proxy. |
+| **Test** fails with 401 | **URL Base** is empty, or the key is the other side's. |
+| **Test** fails with 404 | The feature is off, or **URL Base** is wrong. |
+
+The calls Agregarr's test makes have been checked against HolyArrs. Agregarr itself has not been tried.
 
 ## Bazarr
 
