@@ -1126,6 +1126,7 @@ logo_path
 logos
 logos_read
 long_description
+look_again
 look_again_deleted_episodes
 look_again_deleted_movies
 look_only
