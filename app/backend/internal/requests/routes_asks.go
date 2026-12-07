@@ -161,7 +161,7 @@ func (h *AskHandlers) listAsks(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	// The totals of everything the person may see, whatever the list cuts to.
-	counts := map[string]int{"pending": 0, "processing": 0, "done": 0, "failed": 0}
+	counts := map[string]int{"pending": 0, "processing": 0, "done": 0, "failed": 0, "turned_down": 0}
 	for _, v := range vs {
 		switch v.State {
 		case domain.AskAsked:
@@ -173,6 +173,10 @@ func (h *AskHandlers) listAsks(w http.ResponseWriter, r *http.Request) {
 		}
 		if v.Failed() {
 			counts["failed"]++
+		}
+		// Counted in done too; Home says it apart.
+		if v.State == domain.AskTurnedDown {
+			counts["turned_down"]++
 		}
 	}
 	total := len(vs)
