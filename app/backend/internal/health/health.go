@@ -168,7 +168,7 @@ func (e *Engine) LowSpace(ctx context.Context, dir string, free, need int64) {
 	}()
 }
 
-// Wait waits for the runs LowSpace started.
+// Wait waits for the runs LowSpace and Recovered started.
 func (e *Engine) Wait() { e.wg.Wait() }
 
 func (e *Engine) setting(ctx context.Context, key string) string {

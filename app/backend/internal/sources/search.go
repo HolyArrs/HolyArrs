@@ -56,6 +56,9 @@ type Searcher struct {
 	// enabled. Checked just before a pick it shaped settles. Nil means yes.
 	ReleasePolicyLive func(provider string) bool
 
+	// OnRecovered is told when a failing Source answers again. Nil: no one.
+	OnRecovered func(ctx context.Context)
+
 	mu         sync.Mutex
 	clients    map[int64]*Client
 	onAsk      func(name string)
@@ -599,19 +602,14 @@ func (s *Searcher) turnedDown(ctx context.Context, slotID int64) ([]string, erro
 	return turnedDownNames(ctx, s.Store.Read(), slotID)
 }
 
-// pause puts a failing Source on a back-off pause. Only the health columns
-// change, read fresh in the same write, so a key or proxy edited meanwhile
-// stays and a Source the person turned off stays off.
-func (s *Searcher) pause(ctx context.Context, src domain.Source, cause error) {
-	kind, detail := KindDown, ""
+// pauseQuietly puts the Source on its back-off pause without a History line.
+func (s *Searcher) pauseQuietly(ctx context.Context, src domain.Source, cause error) (kind, detail string, n int, until time.Time, paused bool) {
+	kind = KindDown
 	var wait time.Duration
 	var se *Error
 	if errors.As(cause, &se) {
 		kind, wait, detail = se.Kind, se.RetryAfter, se.Detail
 	}
-	var n int
-	var until time.Time
-	paused := false
 	_ = s.Store.Write(ctx, func(tx *sql.Tx) error {
 		var err error
 		n, until, paused, err = pauseSourceTx(tx, ctx, src.ID, kind, detail, wait)
@@ -620,6 +618,14 @@ func (s *Searcher) pause(ctx context.Context, src domain.Source, cause error) {
 		}
 		return err
 	})
+	return kind, detail, n, until, paused
+}
+
+// pause puts a failing Source on a back-off pause. Only the health columns
+// change, read fresh in the same write, so a key or proxy edited meanwhile
+// stays and a Source the person turned off stays off.
+func (s *Searcher) pause(ctx context.Context, src domain.Source, cause error) {
+	kind, detail, n, until, paused := s.pauseQuietly(ctx, src, cause)
 	if !paused {
 		return
 	}
@@ -650,6 +656,9 @@ func (s *Searcher) recovered(ctx context.Context, src domain.Source) {
 	var x domain.Source
 	if database.Get(ctx, s.Store.Read(), "sources", src.ID, &x) == nil {
 		s.publish("source", map[string]any{"id": x.ID, "health": HealthOf(x)})
+	}
+	if s.OnRecovered != nil {
+		s.OnRecovered(ctx)
 	}
 }
 

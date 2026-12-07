@@ -478,6 +478,9 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	switching := wireInstaller(c, s, uc, stop)
 	WireUpdateChecks(he, uc)
 	he.Register(q)
+	// A Source or Downloader that answers again clears its Health row at once.
+	sr.OnRecovered = func(ctx context.Context) { he.Recovered(ctx, "source") }
+	dm.OnAnswering = func(ctx context.Context) { he.Recovered(ctx, "downloader") }
 	// History clean-up: once a day, old Events past their keep time.
 	q.Handle(database.KindCleanHistory, func(ctx context.Context, r *jobs.Run) error {
 		n, err := s.PruneEvents(ctx, database.ReadHistoryKeep(ctx, s.Read()), time.Now().UTC())
@@ -561,6 +564,8 @@ func serve(ctx context.Context, c config, o runOpts) error {
 		_, err := q.RunSchedules(ctx, time.Now().UTC())
 		return err
 	}})
+	// Right after start, a failing Source is tried again each minute.
+	optional(jobs.Loop{Name: "startup_retry", Label: "Source retries after start", Every: 15 * time.Second, Run: sr.RetryStartup})
 	optional(jobs.Loop{Name: "stranded_imports", Label: "Stranded imports", Every: 10 * time.Minute, Run: func(ctx context.Context) error {
 		n, err := im.RequeueStranded(ctx, func(ctx context.Context, id int64) {
 			enqueue(ctx, importer.KindImport, domain.Subject{Type: "download", ID: id}, nil, fmt.Sprintf("import:%d", id))
