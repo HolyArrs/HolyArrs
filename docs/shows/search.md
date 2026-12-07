@@ -15,7 +15,7 @@ A **release** is one copy offered by a Source, such as `Copper.Valley.S01E02.108
 
    | Where | Searches |
    | --- | --- |
-   | Top of the show | Every season that still needs episodes. |
+   | Top of the show | Every season that still needs episodes and has **Keep up to date** on. With the show off, it starts nothing. |
    | A season | A season pack if the whole season is missing, otherwise each missing episode. |
    | An episode | That episode. Says **Find a better copy** when your copy is below Good enough. |
 

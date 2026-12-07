@@ -65,6 +65,10 @@ export const searchQueued = (res: unknown) => {
 	return ids === undefined || (Array.isArray(ids) && ids.length > 0);
 };
 
+/** The words to show when a title's search started nothing, '' when a search or an import started. Only a show has the "turn it on" hint. */
+export const emptySearchKey = (res: unknown, title?: { kind: string; keep_up_to_date?: boolean }) =>
+	searchQueued(res) || (res as { imports_again?: number }).imports_again ? '' : nothingQueuedKey(title?.kind !== 'show' || !!title.keep_up_to_date);
+
 // Up to six language codes from a file's media info (a list or a slash-separated string).
 export const fileLangs = (v: unknown) => (Array.isArray(v) ? v : typeof v === 'string' && v ? v.split(/[\/,]/) : []).map((s) => String(s).trim().toUpperCase()).filter(Boolean).slice(0, 6);
 // The day a file was added: month and day this year, else with its year.
