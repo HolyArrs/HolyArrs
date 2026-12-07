@@ -114,8 +114,10 @@ export function decide(issue, now = new Date()) {
     // so the sweep never relabels old history in bulk.
     if (now.getTime() - Date.parse(issue.closedAt) > 30 * DAY) want = have;
     out.desk = fresh && someoneElseWaiting(issue) ? 'Reply' : null; // rows 11, 12
-    // Row 18 for closed issues: CoderLuii set the Desk by hand after closing; keep it.
-    if (issue.lastManualDeskAt && issue.closedAt && issue.lastManualDeskAt > issue.closedAt) out.desk = undefined;
+    // Row 18 for closed issues: CoderLuii set the Desk by hand after closing; keep it
+    // until the next comment (ours or theirs), same as open issues.
+    if (!issue.force && issue.lastManualDeskAt && issue.closedAt && issue.lastManualDeskAt > issue.closedAt
+      && (!c || issue.lastManualDeskAt > c.createdAt)) out.desk = undefined;
     out.roadmap = null;
   } else {
     want = openStageLabels(issue);
