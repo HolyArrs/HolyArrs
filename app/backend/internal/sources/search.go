@@ -251,6 +251,10 @@ type found struct {
 	byID bool
 }
 
+// searchingGone is the reason a Slot carries while a hand search for a copy
+// gone from disk runs; SweepSearching reads it after a restart.
+const searchingGone = "searching by hand: its file is gone from disk"
+
 // Handle searches every enabled Source for the job's Slot, judges each
 // release with the Version's pick rules, stores them with their verdicts and
 // moves the Slot to chosen, held or back to where it was.
@@ -314,7 +318,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 	switch {
 	case show:
 	case gone:
-		if err := mediafiles.MoveSlot(ctx, s.Store, slotID, mediafiles.SlotSearching, "searching by hand: its file is gone from disk", by); err != nil {
+		if err := mediafiles.MoveSlot(ctx, s.Store, slotID, mediafiles.SlotSearching, searchingGone, by); err != nil {
 			return err
 		}
 		s.publish("slot", map[string]any{"id": slotID, "state": mediafiles.SlotSearching})
@@ -663,8 +667,14 @@ func (s *Searcher) SweepSearching(ctx context.Context, olderThan time.Duration) 
 		if err != nil {
 			continue
 		}
-		to := restState(c, mediafiles.SlotSearching)
-		if mediafiles.MoveSlot(ctx, s.Store, sl.ID, to, "a search was cut off; looking again", domain.System) == nil {
+		from, why := mediafiles.SlotSearching, "a search was cut off; looking again"
+		// A cut-off hand search for a copy gone from disk goes back In library,
+		// so automatic searches still leave it alone.
+		if c.sl.LastReason != nil && *c.sl.LastReason == searchingGone {
+			from, why = mediafiles.SlotInLibrary, "a search was cut off; its file is still gone from disk"
+		}
+		to := restState(c, from)
+		if mediafiles.MoveSlot(ctx, s.Store, sl.ID, to, why, domain.System) == nil {
 			n++
 		}
 	}

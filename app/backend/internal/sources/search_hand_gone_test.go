@@ -96,3 +96,19 @@ func TestHandle_CopyGoneSkipped(t *testing.T) {
 		})
 	}
 }
+
+// A hand search for a copy gone from disk cut off by a restart goes back In
+// library, not Wanted, so automatic searches still leave it alone.
+func TestSweepSearching_HandSearchCopyGoneBackInLibrary(t *testing.T) {
+	lf := &liveFeed{}
+	lf.set(feedOf())
+	f := seed(t, lf.url(t))
+	libraryCopy(t, f, "missing", false)
+	if err := mediafiles.MoveSlot(context.Background(), f.s, f.slotID, mediafiles.SlotSearching, searchingGone, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	n, err := (&Searcher{Store: f.s}).SweepSearching(context.Background(), -time.Minute)
+	if err != nil || n != 1 || slotState(t, f).State != mediafiles.SlotInLibrary {
+		t.Fatalf("swept %d, err %v, slot %s", n, err, slotState(t, f).State)
+	}
+}
