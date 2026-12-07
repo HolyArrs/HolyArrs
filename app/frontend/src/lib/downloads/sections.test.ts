@@ -90,6 +90,15 @@ describe('history', () => {
 		expect(historyStatus(row({ phase: 'done' }), undefined)).toEqual({ text: 'Done', bad: false });
 		expect(historyStatus(row({ phase: 'vanished' }), undefined)).toEqual({ text: 'Failed: removed outside HolyArrs', bad: true });
 	});
+	it('keeps Failed on a replaced failure under Done, without the problem look', () => {
+		const failed = row({ phase: 'failed', replaced: true, progress: 0.34, size: 99, finished_at: new Date(2026, 9, 27).toISOString() });
+		expect(inHistory(failed)).toBe(true);
+		expect(historyStatus(failed, undefined)).toEqual({ text: 'Failed', bad: false, quiet: true });
+		expect(historyStatus(row({ phase: 'vanished', replaced: true }), undefined)).toEqual({ text: 'Failed: removed outside HolyArrs', bad: false, quiet: true });
+		expect(historyStatus(failed, { ID: 1, State: 'failed', CreatedAt: '', Result: [{ error: 'disk full' }] } as never).text).toBe('Failed: disk full');
+		// Nothing came in, so it does not count as finished today.
+		expect(historyTotals([failed], new Date(2026, 9, 27, 12))).toEqual({ today: 0, month: 0 });
+	});
 	it('says an imported download is still in its Downloader while its clear waits', () => {
 		const waiting = row({ phase: 'done', clear_waiting: { next_try: '2026-11-11T03:05:00Z', tries: 2, reason: 'busy' } });
 		expect(historyStatus(waiting, undefined)).toEqual({ text: 'Imported', bad: false, still: 'Still in SABnzbd' });

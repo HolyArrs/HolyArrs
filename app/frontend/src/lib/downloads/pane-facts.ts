@@ -10,10 +10,10 @@ import type { UsenetView } from './usenet.ts';
 import { ago, dateTime, duration, percent } from '../core/format.ts';
 import type { DownloadRow } from '../core/types.ts';
 import { historyStatus } from './sections.ts';
-import { stageOf } from './status-tabs.ts';
+import { didFail, stageOf } from './status-tabs.ts';
 
 // A failed download's whole reason: the row cuts it to fit and a tooltip is out of reach on touch.
-const failedFact = (r: DownloadRow, im: ImportRecord | undefined): Fact | null => (stageOf(r) === 'failed' ? { k: say('downloads.fact.status'), v: historyStatus(r, im).text, tid: 'dl-info-status', wrap: true } : null);
+const failedFact = (r: DownloadRow, im: ImportRecord | undefined): Fact | null => (stageOf(r) === 'failed' || didFail(r) ? { k: say('downloads.fact.status'), v: historyStatus(r, im).text, tid: 'dl-info-status', wrap: true } : null);
 
 export type PaneTab = (typeof TORRENT_TABS)[number] | (typeof USENET_TABS)[number];
 
