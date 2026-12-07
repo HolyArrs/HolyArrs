@@ -3,6 +3,7 @@ package storage
 import (
 	"bytes"
 	"context"
+	"database/sql"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
@@ -170,5 +171,32 @@ func TestRoutes(t *testing.T) {
 		if rec := do(c.method, c.path, c.body); rec.Code != c.want {
 			t.Errorf("%s %s %s = %d, want %d (%s)", c.method, c.path, c.body, rec.Code, c.want, rec.Body)
 		}
+	}
+}
+
+func TestEnforceShrinksTheFileWhenMuchIsFree(t *testing.T) {
+	old := autoShrinkMin
+	autoShrinkMin = 1 << 20
+	t.Cleanup(func() { autoShrinkMin = old })
+	s, _ := newService(t)
+	ctx := context.Background()
+	fill(t, s, 600, time.Now())
+	if err := s.Store.Write(ctx, func(tx *sql.Tx) error {
+		// Plain rows like those stored before packing existed.
+		_, err := tx.Exec("UPDATE lookup_cache SET body = body || zeroblob(20000)")
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	before, _ := s.Store.FileBytes()
+	if _, err := s.Clear(ctx, PartMetadata, 0); err != nil {
+		t.Fatal(err)
+	}
+	if _, _, err := s.Enforce(ctx); err != nil {
+		t.Fatal(err)
+	}
+	after, _ := s.Store.FileBytes()
+	if after >= before/2 {
+		t.Fatalf("the daily pass left the database at %d of %d bytes", after, before)
 	}
 }

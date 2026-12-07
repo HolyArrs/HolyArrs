@@ -211,9 +211,13 @@ func (s *Service) Compact(ctx context.Context) error {
 	return s.Store.Compact(ctx, true)
 }
 
+// autoShrinkMin is the free space inside the main database that makes the
+// daily pass shrink it (and at least a quarter of the file).
+var autoShrinkMin int64 = 64 << 20
+
 // Enforce is the daily pass: pack answers stored before packing existed,
-// then drop the oldest ones over the limit. It never touches the person's
-// own data.
+// drop the oldest ones over the limit, and give the space back to the disk
+// when a lot of it is free. It never touches the person's own data.
 func (s *Service) Enforce(ctx context.Context) (packed int, dropped int64, err error) {
 	for ctx.Err() == nil {
 		n, e := s.cache().PackOld(ctx, 500)
@@ -226,7 +230,20 @@ func (s *Service) Enforce(ctx context.Context) (packed int, dropped int64, err e
 		}
 	}
 	dropped, err = s.cache().CapTo(ctx, int64(s.MetadataMB(ctx))<<20)
+	if err != nil {
+		return packed, dropped, err
+	}
+	if free, size := s.freePages(ctx), s.mainBytes(); free >= autoShrinkMin && free*4 >= size {
+		if e := s.Compact(ctx); e != nil && !errors.Is(e, ErrNoRoom) {
+			err = e
+		}
+	}
 	return packed, dropped, err
+}
+
+func (s *Service) mainBytes() int64 {
+	m, _ := s.Store.FileBytes()
+	return m
 }
 
 func (s *Service) freePages(ctx context.Context) int64 {

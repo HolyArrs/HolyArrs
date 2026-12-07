@@ -487,5 +487,7 @@ func (s *Store) Compact(ctx context.Context, events bool) error {
 	if _, err := w.db.ExecContext(ctx, "VACUUM"); err != nil {
 		return fmt.Errorf("compact: %w", err)
 	}
+	// VACUUM writes through the journal: fold it in so its copy leaves the disk.
+	_, _ = w.db.ExecContext(ctx, "PRAGMA wal_checkpoint(TRUNCATE)")
 	return nil
 }
