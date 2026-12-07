@@ -13,6 +13,12 @@ Every address below uses HTTPS on port 443. HolyArrs also needs DNS.
 
 HolyArrs connects to these directly. It ignores `HTTP_PROXY`, `HTTPS_PROXY` and `ALL_PROXY`. See [Proxy variables](../reference/env-vars.md#proxy-variables).
 
+## Fake-IP proxies
+
+Clash and Surge in fake-IP mode answer names with 198.18.x.x addresses. HolyArrs refuses those and tells you which address to put on the direct list.
+
+If an address only works through the proxy, set `HOLYARRS_ALLOW_FAKEIP=1` and restart. It covers the built-in detail, picture and update addresses on this page, on port 443. It does not cover trailers, Plex, Trakt, TRaSH Guides, MDBList public links or the services you add yourself.
+
 ## The metadata server
 
 | Address | `api.holyarrs.com` |
