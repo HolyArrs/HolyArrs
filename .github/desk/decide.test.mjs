@@ -216,10 +216,10 @@ test('test_roadmap_reply_on_release_milestone_is_fixing', () => {
   assert.equal(d.desk, 'Reply');
   assert.equal(d.roadmap, 'Fixing');
 });
-test('test_roadmap_new_without_type_is_planned', () => {
+test('test_roadmap_untriaged_has_no_public_stage', () => {
   const d = decide(base({ type: null }), NOW);
   assert.equal(d.desk, 'New');
-  assert.equal(d.roadmap, 'Planned');
+  assert.equal(d.roadmap, null);
 });
 test('test_roadmap_needs_info_bug_is_bugs', () => {
   const d = decide(base({ labels: ['❓ Needs info'] }), NOW);

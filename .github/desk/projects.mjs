@@ -32,10 +32,11 @@ export function place(item) {
   if (item.closedReply) return { dashboard: 'Reply', roadmap: null, fieldOnly: false };
   if (item.isPR) {
     const release = isRelease(item.milestone);
-    return { dashboard: release ? 'Fixing' : 'New', roadmap: null, fieldOnly: false };
+    return { dashboard: release ? 'Fixing' : 'New', roadmap: release ? 'Fixing' : 'In review', fieldOnly: false };
   }
-  if (item.repo === MAIN_REPO) return { dashboard: item.desk ?? 'New', roadmap: item.roadmap ?? null, fieldOnly: true };
-  return { dashboard: item.desk ?? 'New', roadmap: item.roadmap ?? null, fieldOnly: false };
+  // The public Roadmap shows every open issue: untriaged ones under New (Luis 2026-12-06).
+  const roadmap = item.roadmap ?? (!item.desk || item.desk === 'New' ? 'New' : null);
+  return { dashboard: item.desk ?? 'New', roadmap, fieldOnly: false };
 }
 
 // What to do on one project, given the open items and the project's current items. Pure.

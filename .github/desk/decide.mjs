@@ -126,7 +126,8 @@ export function decide(issue, now = new Date()) {
     }
     const labels = issue.labels.filter((l) => !STAGES.has(l)).concat(want);
     out.desk = openDesk(issue, labels);
-    out.roadmap = stageColumn(issue, labels); // never held by a hand move
+    // Not triaged yet: no public stage; the Roadmap shows it under New (Luis 2026-12-06).
+    out.roadmap = out.desk === 'New' ? null : stageColumn(issue, labels); // never held by a hand move
     // Row 18: CoderLuii moved the card after the last comment; keep it.
     const last = issue.lastComment?.createdAt;
     // A linked PR opening (force) still moves it.
