@@ -85,9 +85,12 @@ func switchGroups(t *testing.T, s *database.Store, on bool) {
 	}
 }
 
+// place picks the folder for a new title and keeps the round robin turn, as
+// a successful add does.
 func place(t *testing.T, s *database.Store, kind string) (mediafiles.LibraryFolder, error) {
 	t.Helper()
-	lf, _, err := TitleFolder(context.Background(), s, 0, kind, 0, nil, domain.System)
+	lf, _, turn, err := TitleFolder(context.Background(), s, 0, kind, 0, nil, domain.System)
+	KeepTurn(context.Background(), s, turn)
 	return lf, err
 }
 
@@ -145,7 +148,7 @@ func TestMostFreeThenFallBackToManual(t *testing.T) {
 		t.Fatalf("manual: %v", err)
 	}
 	// A pick by hand always wins, even a folder of a full group.
-	if lf, _, err := TitleFolder(ctx, s, h.ID, "movie", 0, nil, domain.System); err != nil || lf.ID != h.ID {
+	if lf, _, _, err := TitleFolder(ctx, s, h.ID, "movie", 0, nil, domain.System); err != nil || lf.ID != h.ID {
 		t.Fatalf("by hand: got %d err %v", lf.ID, err)
 	}
 	// Adding a movie with no folder says what to do.
@@ -256,31 +259,13 @@ func TestFolderPickRulesMustFit(t *testing.T) {
 	ctx := context.Background()
 	a, b := addFolder(t, s), addFolder(t, s)
 	fakeDisks(t, map[string]*fakeDisk{a.Path: {free: 900 * gib, size: 1000 * gib, disk: "a"}, b.Path: {free: 100 * gib, size: 1000 * gib, disk: "b"}}, nil, nil)
-	var ids []int64
-	rows, err := s.Read().QueryContext(ctx, "SELECT id FROM pick_rules ORDER BY id LIMIT 2")
-	if err != nil {
-		t.Fatal(err)
-	}
-	for rows.Next() {
-		var id int64
-		_ = rows.Scan(&id)
-		ids = append(ids, id)
-	}
-	rows.Close()
-	if len(ids) < 2 {
-		t.Skip("needs two Pick rules")
-	}
-	if err := s.Write(ctx, func(tx *sql.Tx) error {
-		_, err := tx.Exec("UPDATE library_folders SET default_pick_rules_id = ? WHERE id = ?", ids[0], a.ID)
-		return err
-	}); err != nil {
-		t.Fatal(err)
-	}
+	ids := twoPickRules(t, s)
+	setFolderRules(t, s, a.ID, ids[0])
 	group(t, s, "Main", 1, StrategyMostFree, 0, a.ID, b.ID)
-	if lf, _, err := TitleFolder(ctx, s, 0, "movie", ids[1], nil, domain.System); err != nil || lf.ID != b.ID {
+	if lf, _, _, err := TitleFolder(ctx, s, 0, "movie", ids[1], nil, domain.System); err != nil || lf.ID != b.ID {
 		t.Fatalf("other rules: got %d err %v, want %d", lf.ID, err, b.ID)
 	}
-	if lf, _, err := TitleFolder(ctx, s, 0, "movie", ids[0], nil, domain.System); err != nil || lf.ID != a.ID {
+	if lf, _, _, err := TitleFolder(ctx, s, 0, "movie", ids[0], nil, domain.System); err != nil || lf.ID != a.ID {
 		t.Fatalf("its rules: got %d err %v, want %d", lf.ID, err, a.ID)
 	}
 }
@@ -505,5 +490,83 @@ func TestStorageGroupOrder(t *testing.T) {
 	two := 2
 	if _, err := EditStorageGroup(ctx, s, ids[2], StorageGroupInput{Priority: &two}, domain.System); !errors.Is(err, ErrPriorityTaken) {
 		t.Fatalf("taken priority: %v", err)
+	}
+}
+
+func TestRoundRobinTurnMovesOnlyWhenTheTitleIsMade(t *testing.T) {
+	s := open(t)
+	ctx := context.Background()
+	a, b, c := addFolder(t, s), addFolder(t, s), addFolder(t, s)
+	fakeDisks(t, map[string]*fakeDisk{
+		a.Path: {free: 10 * gib, size: 100 * gib, disk: "a"},
+		b.Path: {free: 10 * gib, size: 100 * gib, disk: "b"},
+		c.Path: {free: 10 * gib, size: 100 * gib, disk: "c"},
+	}, nil, nil)
+	group(t, s, "Spread", 1, StrategyRoundRobin, 0, a.ID, b.ID, c.ID)
+	pick := func() (mediafiles.LibraryFolder, *Turn) {
+		t.Helper()
+		lf, _, turn, err := TitleFolder(ctx, s, 0, "movie", 0, nil, domain.System)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return lf, turn
+	}
+	// The first add is made: a. The second fails (a duplicate, say): its
+	// turn is dropped, so the next add that is made gets b, not c.
+	first, turn := pick()
+	KeepTurn(ctx, s, turn)
+	failed, turn := pick()
+	DropTurn(turn)
+	next, turn := pick()
+	KeepTurn(ctx, s, turn)
+	if first.ID != a.ID || failed.ID != b.ID || next.ID != b.ID {
+		t.Fatalf("made %d, failed %d, next %d; want a, b, b", first.ID, failed.ID, next.ID)
+	}
+	// Two adds at once take different turns; the later stays held when the
+	// earlier fails, and the one after goes on from it.
+	x, tx := pick()
+	y, ty := pick()
+	DropTurn(tx)
+	KeepTurn(ctx, s, ty)
+	z, tz := pick()
+	KeepTurn(ctx, s, tz)
+	if x.ID != c.ID || y.ID != a.ID || z.ID != b.ID {
+		t.Fatalf("at once: %d %d then %d; want c, a then b", x.ID, y.ID, z.ID)
+	}
+	// Keeping or dropping twice does nothing more.
+	KeepTurn(ctx, s, tz)
+	DropTurn(tz)
+	DropTurn(nil)
+	KeepTurn(ctx, s, nil)
+}
+
+// twoPickRules reads the ids of two Pick rules; the test is skipped without.
+func twoPickRules(t *testing.T, s *database.Store) []int64 {
+	t.Helper()
+	var ids []int64
+	rows, err := s.Read().QueryContext(context.Background(), "SELECT id FROM pick_rules ORDER BY id LIMIT 2")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for rows.Next() {
+		var id int64
+		_ = rows.Scan(&id)
+		ids = append(ids, id)
+	}
+	rows.Close()
+	if len(ids) < 2 {
+		t.Skip("needs two Pick rules")
+	}
+	return ids
+}
+
+// setFolderRules gives a Library folder Pick rules of its own.
+func setFolderRules(t *testing.T, s *database.Store, folderID, rulesID int64) {
+	t.Helper()
+	if err := s.Write(context.Background(), func(tx *sql.Tx) error {
+		_, err := tx.Exec("UPDATE library_folders SET default_pick_rules_id = ? WHERE id = ?", rulesID, folderID)
+		return err
+	}); err != nil {
+		t.Fatal(err)
 	}
 }

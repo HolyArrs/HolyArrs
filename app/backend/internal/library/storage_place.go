@@ -50,9 +50,53 @@ var (
 	activeDownloadFolders = mediafiles.ActiveDownloadFolders
 )
 
-// placeMu lets one new title at a time pick its folder, from reading the
-// groups to saving the round robin turn.
+// placeMu lets one new title at a time pick its folder, and guards turns.
 var placeMu sync.Mutex
+
+// turns holds the round robin pick of each add whose title is not made yet,
+// by group and kind. The next add goes on from it, so two adds at once never
+// take the same turn; it is saved only when the title is made (KeepTurn) and
+// dropped when the add fails (DropTurn), so a failed add moves nothing on.
+var turns = map[turnKey]int64{}
+
+type turnKey struct {
+	group int64
+	kind  string
+}
+
+// Turn is the round robin pick an add holds until its title is made.
+type Turn struct {
+	key    turnKey
+	folder int64
+	done   bool
+}
+
+// KeepTurn saves the round robin pick of an add whose title was made; nil
+// does nothing. A turn that cannot be saved only makes the next title go to
+// the same folder again.
+func KeepTurn(ctx context.Context, s *database.Store, t *Turn) {
+	if t == nil || t.done {
+		return
+	}
+	if err := s.Write(ctx, func(tx *sql.Tx) error { return setStorageGroupPicked(ctx, tx, t.key.group, t.key.kind, t.folder) }); err != nil {
+		log.Printf("storage groups: saving the round robin turn: %v", err)
+	}
+	DropTurn(t)
+}
+
+// DropTurn lets go of an add's round robin pick; nil does nothing. When a
+// later add already went on from it, the later pick stays.
+func DropTurn(t *Turn) {
+	if t == nil || t.done {
+		return
+	}
+	placeMu.Lock()
+	defer placeMu.Unlock()
+	t.done = true
+	if turns[t.key] == t.folder {
+		delete(turns, t.key)
+	}
+}
 
 // FolderChoice is a folder a person can pick when a storage group leaves the
 // pick to them.
@@ -112,6 +156,8 @@ type Placement struct {
 	Group  string
 	// Passed are the folders passed over on the way, with why.
 	Passed []string
+	// Turn is the round robin pick to keep once the title is made.
+	Turn *Turn
 }
 
 type placeCandidate struct {
@@ -181,13 +227,15 @@ func PlaceNewTitle(ctx context.Context, s *database.Store, req PlaceRequest, dry
 			}
 			return p, e
 		case StrategyRoundRobin:
-			p.Folder = roundRobin(ok, g.FolderIDs, g.LastPicked[req.Kind])
+			key := turnKey{g.ID, req.Kind}
+			last, held := turns[key]
+			if !held {
+				last = g.LastPicked[req.Kind]
+			}
+			p.Folder = roundRobin(ok, g.FolderIDs, last)
 			if !dry {
-				// A turn that is not saved only makes the next title go to
-				// the same folder again; the title itself is placed fine.
-				if err := s.Write(ctx, func(tx *sql.Tx) error { return setStorageGroupPicked(ctx, tx, g.ID, req.Kind, p.Folder.ID) }); err != nil {
-					log.Printf("storage groups: saving the round robin turn of %s: %v", g.Name, err)
-				}
+				turns[key] = p.Folder.ID
+				p.Turn = &Turn{key: key, folder: p.Folder.ID}
 			}
 		case StrategyMostFreePercent:
 			p.Folder = best(ok, func(c placeCandidate) float64 {

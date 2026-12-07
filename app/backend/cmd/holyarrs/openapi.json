@@ -32906,6 +32906,15 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "description": "The Pick rules the title would be added with; leave it out to judge each folder by its own.",
+            "in": "query",
+            "name": "pick_rules_id",
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
           }
         ],
         "responses": {

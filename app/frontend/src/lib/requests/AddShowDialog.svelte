@@ -5,7 +5,7 @@
 	import Button from '#lib/ui/Button.svelte';
 	import TagInput from '#lib/ui/TagInput.svelte';
 	import { MetadataNotice } from '#lib/metadata/index.ts';
-	import { needsFolder, secondVersion, builtInDefaults, startChoices, savedDefaults, saveSearchChoice, autoFolder, folderToSend, grouped, offersAuto, placeFromConflict, placeOf, startFolder, PlaceNote, type PlaceView } from '../mediafiles/index.ts';
+	import { needsFolder, secondVersion, builtInDefaults, startChoices, savedDefaults, saveSearchChoice, autoFolder, folderToSend, grouped, offersAuto, placeFromConflict, placeOf, followPlace, PlaceNote, type PlaceView } from '../mediafiles/index.ts';
 	import { detailsSources, episodeOrders, seasonChoices, seasonName, seasonWords } from '../shows/index.ts';
 	import { seasonRows, selectAll } from './season-list.ts';
 	import { askInfo, wantDetails } from './details.svelte.ts';
@@ -47,6 +47,10 @@
 	let folderId = $state(0);
 	// Where the storage groups would put the show: shown under the folder, and a manual group's folders to pick from.
 	let place = $state<PlaceView | null>(null);
+	// True while the folder is one the storage groups chose (a manual group's first), so a new answer may change it.
+	let byPlace = false;
+	// Counts place questions, so only the newest answer counts.
+	let asks = 0;
 	let rulesId = $state(0);
 	let seasons = $state('all');
 	let newSeasons = $state('all');
@@ -99,6 +103,8 @@
 		picked = s;
 		error = '';
 		place = null;
+		byPlace = false;
+		asks++;
 		ready = false;
 		sheetOpen = true;
 		const d = await savedDefaults.load();
@@ -121,20 +127,28 @@
 		moreRules = sv.pick_rules_id;
 		moreFolder = sv.library_folder_id;
 		ready = true;
-		void loadPlace(mine);
+		void loadPlace();
 	}
 
-	// Asks the storage groups where the show would go; a manual group starts the choice on its first folder.
-	async function loadPlace(mine: number) {
+	// Asks the storage groups where the show would go under the chosen Pick rules; a manual group starts the choice on its
+	// first folder. Only the newest answer counts, and it never changes the Pick rules.
+	async function loadPlace() {
+		const mine = ++asks;
 		if (!grouped(folders, 'show')) return;
-		const p = await placeOf('show');
-		if (mine !== opens || !sheetOpen) return;
-		place = p;
-		const next = startFolder(p, folderId);
-		if (next !== folderId) {
-			folderId = next;
-			chooseRules(next);
-		}
+		const p = await placeOf('show', rulesId);
+		if (mine !== asks || !sheetOpen) return;
+		showPlace(p);
+	}
+
+	function showPlace(p: PlaceView | null) {
+		if (p) place = p;
+		({ folderId, byPlace } = followPlace(p, folderId, byPlace));
+	}
+
+	function chooseFolder() {
+		byPlace = false;
+		chooseRules(folderId);
+		void loadPlace();
 	}
 
 	// Folders that answer after the sheet opened: start from the usual folder and Pick rules then.
@@ -188,11 +202,8 @@
 		} catch (err) {
 			// A manual storage group leaves the pick to the person: show its folders instead of an error.
 			const p = placeFromConflict(err);
-			if (p) {
-				place = p;
-				folderId = p.choices[0].id;
-				chooseRules(folderId);
-			} else error = message(err);
+			if (p) showPlace(p);
+			else error = message(err);
 		} finally {
 			adding = false;
 		}
@@ -217,7 +228,7 @@
 			{:else}
 				{#if showFolders.length}<div class="field">
 					<label for="show-folder">{t('requests.add.folder')}</label>
-					<select id="show-folder" class="input" bind:value={folderId} onchange={() => chooseRules(folderId)}>
+					<select id="show-folder" class="input" bind:value={folderId} onchange={chooseFolder}>
 						{#if offersAuto(folders, 'show', place)}<option value={autoFolder}>{t('requests.add.autoFolder')}</option>{/if}
 						{#each showFolders as f (f.id)}
 							<option value={f.id}>{f.label || f.path} ({f.path})</option>
@@ -227,7 +238,7 @@
 				</div>{:else}<p class="hint" data-testid="hands-off-hint">{t('requests.add.handsOff')}</p>{/if}
 				<div class="field">
 					<label for="show-rules">{t('requests.add.rules')}</label>
-					<select id="show-rules" class="input" bind:value={rulesId}>
+					<select id="show-rules" class="input" bind:value={rulesId} onchange={() => void loadPlace()}>
 						{#each showRules as r (r.id)}
 							<option value={r.id}>{r.name}</option>
 						{/each}

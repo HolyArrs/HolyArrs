@@ -4,7 +4,7 @@
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import { MetadataNotice } from '#lib/metadata/index.ts';
-	import { needsFolder, pickId, autoFolder, folderToSend, grouped, offersAuto, placeFromConflict, placeOf, startFolder, PlaceNote, type PlaceView } from '../mediafiles/index.ts';
+	import { needsFolder, pickId, autoFolder, folderToSend, grouped, offersAuto, placeFromConflict, placeOf, followPlace, PlaceNote, type PlaceView } from '../mediafiles/index.ts';
 	import { albumChoices, extraKinds, mainKinds, newAlbumChoices, pressingStatuses, toggle } from '../music/index.ts';
 	import type { LookupArtist, MusicSettings } from '../music/index.ts';
 	import { to } from '../core/paths.ts';
@@ -33,7 +33,9 @@
 	let folderId = $state(0);
 	// Where the storage groups would put the artist: shown under the folder, and a manual group's folders to pick from.
 	let place = $state<PlaceView | null>(null);
-	let opens = 0;
+	// True while the folder is one the storage groups chose (a manual group's first), so a new answer may change it.
+	let byPlace = false;
+	let asks = 0;
 	let rulesId = $state(0);
 	let albums = $state('all');
 	let newAlbums = $state('all');
@@ -55,6 +57,8 @@
 		picked = a;
 		error = '';
 		place = null;
+		byPlace = false;
+		asks++;
 		// The storage groups pick when one holds a music folder; else a healthy folder.
 		folderId = grouped(musicFolders, 'music') ? autoFolder : (musicFolders.find((f) => f.health === 'ok')?.id ?? musicFolders[0]?.id ?? 0);
 		chooseRules(folderId);
@@ -65,20 +69,28 @@
 		statuses = [...(defaults?.release_statuses ?? ['official'])];
 		keep = true;
 		sheetOpen = true;
-		void loadPlace(++opens);
+		void loadPlace();
 	}
 
-	// Asks the storage groups where the artist would go; a manual group starts the choice on its first folder.
-	async function loadPlace(mine: number) {
+	// Asks the storage groups where the artist would go under the chosen Pick rules; a manual group starts the choice on its
+	// first folder. Only the newest answer counts, and it never changes the Pick rules.
+	async function loadPlace() {
+		const mine = ++asks;
 		if (!grouped(musicFolders, 'music')) return;
-		const p = await placeOf('music');
-		if (mine !== opens || !sheetOpen) return;
-		place = p;
-		const next = startFolder(p, folderId);
-		if (next !== folderId) {
-			folderId = next;
-			chooseRules(next);
-		}
+		const p = await placeOf('music', rulesId);
+		if (mine !== asks || !sheetOpen) return;
+		showPlace(p);
+	}
+
+	function showPlace(p: PlaceView | null) {
+		if (p) place = p;
+		({ folderId, byPlace } = followPlace(p, folderId, byPlace));
+	}
+
+	function chooseFolder() {
+		byPlace = false;
+		chooseRules(folderId);
+		void loadPlace();
 	}
 
 	function chooseRules(fid: number) {
@@ -109,11 +121,8 @@
 		} catch (err) {
 			// A manual storage group leaves the pick to the person: show its folders instead of an error.
 			const p = placeFromConflict(err);
-			if (p) {
-				place = p;
-				folderId = p.choices[0].id;
-				chooseRules(folderId);
-			} else error = message(err);
+			if (p) showPlace(p);
+			else error = message(err);
 		} finally {
 			adding = false;
 		}
@@ -132,7 +141,7 @@
 			{:else}
 				{#if musicFolders.length}<div class="field">
 					<label for="artist-folder">{t('requests.add.folder')}</label>
-					<select id="artist-folder" class="input" bind:value={folderId} onchange={() => chooseRules(folderId)}>
+					<select id="artist-folder" class="input" bind:value={folderId} onchange={chooseFolder}>
 						{#if offersAuto(folders, 'music', place)}<option value={autoFolder}>{t('requests.add.autoFolder')}</option>{/if}
 						{#each musicFolders as f (f.id)}
 							<option value={f.id}>{f.label || f.path} ({f.path})</option>
@@ -142,7 +151,7 @@
 				</div>{:else}<p class="hint" data-testid="hands-off-hint">{t('requests.add.handsOff')}</p>{/if}
 				<div class="field">
 					<label for="artist-rules">{t('requests.add.rules')}</label>
-					<select id="artist-rules" class="input" bind:value={rulesId}>
+					<select id="artist-rules" class="input" bind:value={rulesId} onchange={() => void loadPlace()}>
 						{#each musicRules as r (r.id)}
 							<option value={r.id}>{r.name}</option>
 						{/each}

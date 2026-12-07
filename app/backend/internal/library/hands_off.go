@@ -25,40 +25,41 @@ var folderErrs = map[string][2]error{
 // for the storage groups. In hands-off mode a title with no folder of its
 // kind goes under the stand-in folder, and hands is true: the folder is never
 // checked on disk, since nothing is written there. Hands-off mode places
-// nothing, so it leaves the storage groups out too.
-func TitleFolder(ctx context.Context, s *database.Store, id int64, kind string, rules int64, downloadPaths []string, by domain.Actor) (lf mediafiles.LibraryFolder, hands bool, err error) {
+// nothing, so it leaves the storage groups out too. turn is the round robin
+// pick the add holds: KeepTurn once the title is made, DropTurn otherwise.
+func TitleFolder(ctx context.Context, s *database.Store, id int64, kind string, rules int64, downloadPaths []string, by domain.Actor) (lf mediafiles.LibraryFolder, hands bool, turn *Turn, err error) {
 	db := s.Read()
 	hands = parts.HandsOff(ctx, db)
 	errs := folderErrs[kind]
 	if id == 0 && !hands {
 		p, err := PlaceNewTitle(ctx, s, PlaceRequest{Kind: kind, PickRulesID: rules, DownloadPaths: downloadPaths}, false)
 		if err != nil || p.Used {
-			return p.Folder, false, err
+			return p.Folder, false, p.Turn, err
 		}
 	}
 	if id == 0 {
 		lf, found, err := mediafiles.FirstRealFolder(ctx, db, kind)
 		if err != nil {
-			return lf, hands, err
+			return lf, hands, nil, err
 		}
 		if found {
-			return lf, hands, nil
+			return lf, hands, nil, nil
 		}
 		if !hands {
-			return lf, false, errs[0]
+			return lf, false, nil, errs[0]
 		}
 		lf, err = mediafiles.StandInFolder(ctx, s, kind, by)
-		return lf, true, err
+		return lf, true, nil, err
 	}
 	if err := database.Get(ctx, db, "library_folders", id, &lf); errors.Is(err, database.ErrNotFound) {
-		return lf, hands, errs[0]
+		return lf, hands, nil, errs[0]
 	} else if err != nil {
-		return lf, hands, err
+		return lf, hands, nil, err
 	}
 	if lf.Kind != kind {
-		return lf, hands, errs[1]
+		return lf, hands, nil, errs[1]
 	}
-	return lf, hands || lf.StandIn, nil
+	return lf, hands || lf.StandIn, nil, nil
 }
 
 // handsOffChoice keeps every file in hands-off mode: removing a title then

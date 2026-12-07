@@ -3,6 +3,7 @@ package library
 import (
 	"errors"
 	"net/http"
+	"strconv"
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
@@ -128,14 +129,26 @@ func (h *FolderHandlers) deleteStorageGroup(w http.ResponseWriter, r *http.Reque
 }
 
 // previewPlace says where a new title of ?kind= (movie, show or music) would
-// go now, without moving any round robin on.
+// go now, without moving any round robin on. ?pick_rules_id= is the Pick
+// rules the add would ask for: a folder with other rules of its own is passed
+// over, as the add itself does.
 func (h *FolderHandlers) previewPlace(w http.ResponseWriter, r *http.Request) {
-	kind := r.URL.Query().Get("kind")
+	q := r.URL.Query()
+	kind := q.Get("kind")
 	if _, ok := folderErrs[kind]; !ok {
 		webserver.Fail(w, http.StatusBadRequest, "send ?kind=movie, show or music")
 		return
 	}
-	p, err := PlaceNewTitle(r.Context(), h.Store, PlaceRequest{Kind: kind, DownloadPaths: h.DownloadPaths(r)}, true)
+	var rules int64
+	if v := q.Get("pick_rules_id"); v != "" {
+		n, err := strconv.ParseInt(v, 10, 64)
+		if err != nil || n < 0 {
+			webserver.Fail(w, http.StatusBadRequest, "the Pick rules id must be a number")
+			return
+		}
+		rules = n
+	}
+	p, err := PlaceNewTitle(r.Context(), h.Store, PlaceRequest{Kind: kind, PickRulesID: rules, DownloadPaths: h.DownloadPaths(r)}, true)
 	out := PlaceView{Grouped: p.Used, Group: p.Group, Choices: []FolderChoice{}, Passed: p.Passed}
 	if out.Passed == nil {
 		out.Passed = []string{}

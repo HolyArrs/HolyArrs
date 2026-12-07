@@ -85,10 +85,10 @@ export const strategyWord = (s: Strategy) => t(`mediafiles.storage.strategy.${s}
 /** What the strategy does, shown under the choice. */
 export const strategyHint = (s: Strategy) => t(`mediafiles.storage.strategyHint.${s}`);
 
-/** Where a new title of the kind would go now, asked without moving a round robin on; null when it cannot be read. */
-export async function placeOf(kind: string): Promise<PlaceView | null> {
+/** Where a new title of the kind would go now under the Pick rules (0 for each folder's own), asked without moving a round robin on; null when it cannot be read. */
+export async function placeOf(kind: string, rulesId = 0): Promise<PlaceView | null> {
 	try {
-		return await api.get<PlaceView>(`/storage-groups/place?kind=${kind}`);
+		return await api.get<PlaceView>(`/storage-groups/place?kind=${kind}${rulesId ? `&pick_rules_id=${rulesId}` : ''}`);
 	} catch {
 		return null;
 	}
@@ -100,8 +100,15 @@ export function placeFromConflict(err: unknown): PlaceView | null {
 	return { grouped: true, group: String(err.body.storage_group ?? ''), choices: err.body.choices as PlaceView['choices'], passed: [] };
 }
 
-/** A manual group would take the title: start on its first folder instead of letting the groups pick. */
-export const startFolder = (place: PlaceView | null, folderId: number) => (folderId === autoFolder && place?.choices.length ? place.choices[0].id : folderId);
+/**
+ * The folder choice after a new answer from the storage groups. A folder the person chose stays; Automatic, or a folder the
+ * answer chose (byPlace), follows the answer: a manual group's first folder, else Automatic again. A null answer changes nothing.
+ */
+export function followPlace(place: PlaceView | null, folderId: number, byPlace: boolean): { folderId: number; byPlace: boolean } {
+	if (!place || (folderId !== autoFolder && !byPlace)) return { folderId, byPlace };
+	if (place.choices.length) return { folderId: place.choices[0].id, byPlace: true };
+	return { folderId: autoFolder, byPlace: false };
+}
 
 /** Whether the add boxes offer Automatic: a group holds a folder of the kind and does not leave the pick to the person. */
 export const offersAuto = (folders: LibraryFolder[], kind: string, place: PlaceView | null) => grouped(folders, kind) && !place?.choices.length;

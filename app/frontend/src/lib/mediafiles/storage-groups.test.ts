@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { autoFolder, folderToSend, grouped, startChoices } from './title-defaults.ts';
 import type { LibraryFolder } from '../core/types.ts';
-import { draftOfGroup, emptyGroup, groupBody, moveId, offersAuto, otherGroupOf, placeFromConflict, placeNote, startFolder, type PlaceView, type StorageGroup } from './storage-groups.ts';
+import { draftOfGroup, emptyGroup, groupBody, moveId, offersAuto, otherGroupOf, placeFromConflict, followPlace, placeNote, type PlaceView, type StorageGroup } from './storage-groups.ts';
 import { ApiError } from '../core/api.ts';
 
 const g = (id: number, priority: number, folders: number[]): StorageGroup => ({ id, name: `G${id}`, priority, strategy: 'most_free', min_free_space: 0, enabled: true, library_folder_ids: folders });
@@ -52,12 +52,22 @@ describe('add boxes and the place the groups would pick', () => {
 	const auto: PlaceView = { grouped: true, group: 'Fast', library_folder: { id: 2, path: '/m2', label: 'Movies a' }, choices: [], passed: [] };
 
 	it('starts on a manual group\'s first folder and stops offering Automatic', () => {
-		expect(startFolder(manual, autoFolder)).toBe(7);
-		expect(startFolder(manual, 3)).toBe(3);
-		expect(startFolder(auto, autoFolder)).toBe(autoFolder);
+		expect(followPlace(manual, autoFolder, false)).toEqual({ folderId: 7, byPlace: true });
+		expect(followPlace(manual, 3, false)).toEqual({ folderId: 3, byPlace: false });
+		expect(followPlace(auto, autoFolder, false)).toEqual({ folderId: autoFolder, byPlace: false });
 		expect(offersAuto([f(7, 'movie', 'Archive')], 'movie', manual)).toBe(false);
 		expect(offersAuto([f(2, 'movie', 'Fast')], 'movie', auto)).toBe(true);
 		expect(offersAuto([f(2, 'movie', 'Fast')], 'movie', null)).toBe(true);
+	});
+
+	it('follows a new answer only while the folder is Automatic or was picked by the groups', () => {
+		// Other Pick rules move the title from the manual group to an automatic one: the folder the dialog chose goes back to Automatic.
+		expect(followPlace(auto, 7, true)).toEqual({ folderId: autoFolder, byPlace: false });
+		// A folder the person chose never moves.
+		expect(followPlace(auto, 7, false)).toEqual({ folderId: 7, byPlace: false });
+		// An answer that could not be read changes nothing.
+		expect(followPlace(null, 7, true)).toEqual({ folderId: 7, byPlace: true });
+		expect(followPlace(null, autoFolder, false)).toEqual({ folderId: autoFolder, byPlace: false });
 	});
 
 	it('says where Automatic goes, which group asks for a pick, or that none has room', () => {
