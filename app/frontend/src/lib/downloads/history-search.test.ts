@@ -73,6 +73,9 @@ describe('search look rows', () => {
 		expect(rowStep(dl(ev('download_downloading'), ev('download_sent'))).label).toBe('Downloading');
 		const f = rowStep(dl(ev('download_failed'), ev('download_sent')));
 		expect(f).toEqual({ label: 'Failed', icon: 'x', failed: true });
+		// #1554: a check's warning, such as a newer release being out, does not read Failed.
+		expect(rowStep(one(ev('health_broken', { Data: { state: 'warning', message: 'HolyArrs 1.3.27 is out (this is 1.3.23)' } })))).toEqual({ label: 'Health', icon: 'alert', failed: false });
+		expect(rowStep(one(ev('health_broken', { Data: { state: 'error' } }))).label).toBe('Failed');
 		expect(isProblem('library_folder_gone')).toBe(true);
 		expect(isProblem('import_done')).toBe(false);
 	});
