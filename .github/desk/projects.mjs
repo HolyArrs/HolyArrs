@@ -24,7 +24,8 @@ export const MAIN_REPO = `${ORG}/HolyArrs`;
 
 // Where one open issue or pull request belongs. Pure.
 // Returns { dashboard, roadmap, fieldOnly }; null = not on that project.
-// fieldOnly: add the card but never set or move its Status.
+// fieldOnly: on the Roadmap, add the card but never set or move its Status.
+// The Dashboard Status always mirrors Desk, so issues and PRs group together (Luis 2026-12-06).
 export function place(item) {
   // A closed issue whose Desk is still Reply is waiting on an answer: it stays on
   // the Dashboard with Status Reply, so the board can sort it to the top.
@@ -44,10 +45,11 @@ export function plan(openItems, current, which) {
   const add = [], move = [], archive = [];
   for (const it of openItems) {
     const where = place(it);
+    const fieldOnly = where.fieldOnly && which !== 'dashboard';
     const want = where[which];
     const have = byContent.get(it.id);
-    if (!have) { if (want) add.push({ contentId: it.id, status: where.fieldOnly ? null : want, label: it.label }); continue; }
-    if (where.fieldOnly) continue;
+    if (!have) { if (want) add.push({ contentId: it.id, status: fieldOnly ? null : want, label: it.label }); continue; }
+    if (fieldOnly) continue;
     // An issue with no Roadmap value keeps whatever the Roadmap shows.
     if (want && have.status !== want) move.push({ itemId: have.itemId, status: want, from: have.status, label: it.label });
   }

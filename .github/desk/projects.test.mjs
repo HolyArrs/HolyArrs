@@ -50,7 +50,7 @@ test('test_roadmap_adds_main_issue_without_status_and_never_moves_it', () => {
   assert.deepEqual(p.archive.map((x) => x.itemId), ['iX']); // unreadable content is left alone
 });
 
-test('test_dashboard_adds_main_issue_without_status_and_never_moves_it', () => {
+test('test_dashboard_status_mirrors_desk_for_every_issue', () => {
   const open = [
     { id: 'M', isPR: false, repo: MAIN, desk: 'Reply', label: 'm' },
     { id: 'N', isPR: false, repo: MAIN, desk: 'New', label: 'n' },
@@ -62,8 +62,8 @@ test('test_dashboard_adds_main_issue_without_status_and_never_moves_it', () => {
     { itemId: 'iB', contentId: 'B', open: true, status: 'New' },
   ];
   const p = plan(open, current, 'dashboard');
-  assert.deepEqual(p.add.map((x) => [x.contentId, x.status]), [['N', null], ['O', 'Reply']]);
-  assert.deepEqual(p.move.map((x) => [x.itemId, x.status]), [['iB', 'Fixing']]); // M keeps its card, Status untouched
+  assert.deepEqual(p.add.map((x) => [x.contentId, x.status]), [['N', 'New'], ['O', 'Reply']]);
+  assert.deepEqual(p.move.map((x) => [x.itemId, x.status]), [['iM', 'Reply'], ['iB', 'Fixing']]); // Status follows Desk
   assert.deepEqual(p.archive, []);
 });
 
