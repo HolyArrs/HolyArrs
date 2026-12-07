@@ -1351,6 +1351,7 @@ no_downloader
 no_file_lock
 no_file_lock_asked
 no_formats
+no_hardlink
 no_language_languages
 no_limit
 no_net_lock

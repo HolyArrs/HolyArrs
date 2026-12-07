@@ -5355,6 +5355,13 @@
             "description": "The metadata server answers.",
             "type": "boolean"
           },
+          "no_hardlink": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "description": "No-hardlink warnings: the item's text to its Library folder id.",
+            "type": "object"
+          },
           "unset": {
             "additionalProperties": {
               "items": {
