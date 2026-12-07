@@ -208,9 +208,9 @@ func (r *run) title(it Item) (string, string) {
 		})
 		res = []library.AdoptResult{{TitleID: id}}
 	} else {
-		c := library.AdoptChoice{Folder: t.Folder, ID: t.ID}
+		c := library.AdoptChoice{Folder: t.Folder, ID: t.ID, FromMove: true}
 		if t.Kind == "movie" {
-			c = library.AdoptChoice{Folder: t.Folder, TMDB: strings.TrimPrefix(t.ID, "tmdb:"), ReleaseGate: t.ReleaseGate, GateDelayDays: t.GateDelayDays}
+			c = library.AdoptChoice{Folder: t.Folder, FromMove: true, TMDB: strings.TrimPrefix(t.ID, "tmdb:"), ReleaseGate: t.ReleaseGate, GateDelayDays: t.GateDelayDays}
 			// A merged movie's main copy keeps the file its own app
 			// recorded: the folder may hold the 4K app's bigger file too.
 			if t.FourK != nil {

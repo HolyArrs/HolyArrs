@@ -161,6 +161,10 @@ func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 	if v, ok := r.Job.Params["choose"].(bool); ok && !v {
 		show = true
 	}
+	if !show && mediafiles.VersionLookOnly(ctx, db, ver.ID) {
+		r.SetResult(map[string]any{"skipped": mediafiles.ErrLookOnly.Error(), "version_id": ver.ID})
+		return nil
+	}
 	season := 0
 	if part.Number != nil {
 		season = *part.Number

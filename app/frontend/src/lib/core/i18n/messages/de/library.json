@@ -511,5 +511,6 @@
 	"library.deleted.deletedMany": "{n} Dateien gelöscht",
 	"library.deleted.deleteFailed": "Die Dateien konnten nicht gelöscht werden",
 	"library.import.seasonsHave": "Vorhandene Folgen, plus künftige",
-	"library.import.seasonsHaveHelp": "Folgen, die du schon hast, bekommen weiter bessere Kopien, dazu alles, was ab heute läuft. Fehlende ältere Folgen werden nicht gesucht."
+	"library.import.seasonsHaveHelp": "Folgen, die du schon hast, bekommen weiter bessere Kopien, dazu alles, was ab heute läuft. Fehlende ältere Folgen werden nicht gesucht.",
+	"library.import.keepOff": "Sie kommen mit „Aktuell halten“ aus herein, wie in <a>Standards für Filme und Serien</a> eingestellt."
 }

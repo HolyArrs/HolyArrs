@@ -2507,5 +2507,6 @@
 	"server.downloads.removal-cancelled-the-download-stays-in": "Eliminare anulată; descărcarea rămâne în {name}",
 	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} alegeri de album nu sunt încă aici, așa că au fost omise: {names}. Când apar, setează-le pe pagina artistului",
 	"server.subtitles.put-back-the-timing-of-from": "S-a readus sincronizarea pentru {rel} de dinainte de repararea sincronizării",
-	"server.shows.keep-up-to-date-only-episodes": "{name}: Ține la zi doar episoadele pe care le ai"
+	"server.shows.keep-up-to-date-only-episodes": "{name}: Ține la zi doar episoadele pe care le ai",
+	"server.library.send-kind-movie-show-or-music": "trimite ?kind=movie, show sau music"
 }

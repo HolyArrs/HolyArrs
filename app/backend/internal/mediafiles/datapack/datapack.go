@@ -227,6 +227,11 @@ func (r PickRule) validate() error {
 	if err := validID("pick rule", r.ID); err != nil {
 		return err
 	}
+	// A release policy names a plugin of this instance and is the owner's
+	// choice alone, so a portable pack never carries one.
+	if r.Rules.ReleasePolicy != "" {
+		return errors.New("rules.release_policy: a data pack cannot choose a release policy")
+	}
 	if err := mediafiles.CheckPickRules(r.Name, r.Kinds, r.Rules); err != nil {
 		var fe *mediafiles.FieldError
 		if errors.As(err, &fe) {

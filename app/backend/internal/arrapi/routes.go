@@ -148,14 +148,15 @@ func Radarr(d Deps) http.Handler {
 	return h.serve(mux)
 }
 
-// Lidarr serves the Lidarr side, under /lidarr/, for Prowlarr only: its
-// status and the indexer calls, under /api/v1 as Lidarr has them. What
-// Prowlarr writes here becomes a music Source. Nothing else of
-// Lidarr is answered.
+// Lidarr serves the v1 indexer routes for Prowlarr and the read-only
+// Library and queue routes used by Homepage.
 func Lidarr(d Deps) http.Handler {
 	h := &handler{Deps: d, side: "lidarr", version: LidarrVersion}
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /system/status", h.status)
+	mux.HandleFunc("GET /artist", h.listArtists)
+	mux.HandleFunc("GET /wanted/missing", h.missingAlbums)
+	mux.HandleFunc("GET /queue/status", h.queueStatus)
 	mux.HandleFunc("GET /indexer", h.listIndexers)
 	mux.HandleFunc("GET /indexer/schema", h.indexerSchema)
 	mux.HandleFunc("GET /indexer/{id}", h.getIndexer)

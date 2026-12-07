@@ -2507,5 +2507,6 @@
 	"server.downloads.removal-cancelled-the-download-stays-in": "ยกเลิกการลบแล้ว การดาวน์โหลดยังอยู่ใน {name}",
 	"server.migrate.album-choices-are-not-here-yet": "{d}; ตัวเลือกอัลบั้ม {n} รายการยังไม่อยู่ที่นี่ จึงข้ามไป: {names} เมื่อปรากฏแล้ว ให้ตั้งค่าในหน้าศิลปิน",
 	"server.subtitles.put-back-the-timing-of-from": "คืนเวลาของ {rel} กลับไปเป็นก่อนการแก้การซิงก์แล้ว",
-	"server.shows.keep-up-to-date-only-episodes": "{name}: อัปเดตให้ทันสมัยเฉพาะตอนที่คุณมี"
+	"server.shows.keep-up-to-date-only-episodes": "{name}: อัปเดตให้ทันสมัยเฉพาะตอนที่คุณมี",
+	"server.library.send-kind-movie-show-or-music": "ส่ง ?kind=movie, show หรือ music"
 }

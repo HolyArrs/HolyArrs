@@ -106,6 +106,13 @@ func (s *Searcher) showSearchSlots(ctx context.Context, rel domain.Release) (out
 	if slices.ContainsFunc(held, func(e mediafiles.EpisodeRef) bool { return e.Season != *part.Number }) {
 		return nil, nil, nil, slices.ContainsFunc(held, func(e mediafiles.EpisodeRef) bool { return e.Season == *part.Number })
 	}
+	var heldSlots []int64
+	for _, e := range held {
+		if sl := slots[e.ItemID]; sl != nil {
+			heldSlots = append(heldSlots, sl.ID)
+		}
+	}
+	ups := s.policyUpgrades(ctx, rel.Name, heldSlots)
 	for _, e := range held {
 		sl := slots[e.ItemID]
 		if sl == nil || !canTakePick(sl.State) && !StuckChoice(*sl, time.Now()) || turnedDownFor(rel, sl.ID) {
@@ -115,7 +122,7 @@ func (s *Searcher) showSearchSlots(ctx context.Context, rel domain.Release) (out
 			skipped = append(skipped, e.Label()+" has a protected copy")
 			continue
 		}
-		if c, err := s.loadSlot(ctx, sl.ID); err == nil && c.cur != nil && !mediafiles.Gains(jr, c.pr.Body, c.cur) {
+		if c, err := s.loadSlot(ctx, sl.ID); err == nil && c.cur != nil && !gainsAdvised(jr, c, ups[sl.ID]) {
 			skipped = append(skipped, e.Label()+" already has a copy as good")
 			continue
 		}

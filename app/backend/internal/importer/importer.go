@@ -600,6 +600,14 @@ func candidates(root string, files []domain.SeenFile) ([]Candidate, []mediafiles
 			}
 		}
 		cand := filepath.Join(root, filepath.FromSlash(name))
+		// rdt-client can name a file without the torrent folder that shares
+		// its name; the file is then inside that folder (#984, #1544).
+		if fi, err := os.Stat(cand); ok && err == nil && fi.IsDir() {
+			in := filepath.Join(cand, filepath.Base(cand))
+			if fi, err := os.Stat(in); err == nil && fi.Mode().IsRegular() {
+				cand = in
+			}
+		}
 		if ok {
 			ok = under(root, cand)
 		}

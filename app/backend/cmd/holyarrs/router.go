@@ -162,6 +162,9 @@ func (a *handlers) Routes(rt *webserver.Router) {
 	if a.s.Backups != nil {
 		a.s.Backups.Routes(m, a.s.Restart)
 	}
+	if a.s.Store != nil {
+		newStorage(a.s.Store, a.s.Library).Routes(m)
+	}
 	if a.s.Auth != nil {
 		a.s.Auth.Routes(m)
 	}

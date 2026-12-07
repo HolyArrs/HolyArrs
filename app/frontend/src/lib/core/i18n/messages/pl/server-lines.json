@@ -2507,5 +2507,6 @@
 	"server.downloads.removal-cancelled-the-download-stays-in": "Usuwanie anulowane; pobieranie zostaje w {name}",
 	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} wyborów albumów jeszcze tu nie ma, więc je pominięto: {names}. Gdy się pojawią, ustaw je na stronie wykonawcy",
 	"server.subtitles.put-back-the-timing-of-from": "Przywrócono czas sprzed korekty synchronizacji w: {rel}",
-	"server.shows.keep-up-to-date-only-episodes": "{name}: Śledzenie nowości tylko dla odcinków, które masz"
+	"server.shows.keep-up-to-date-only-episodes": "{name}: Śledzenie nowości tylko dla odcinków, które masz",
+	"server.library.send-kind-movie-show-or-music": "wyślij ?kind=movie, show lub music"
 }

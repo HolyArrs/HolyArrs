@@ -511,5 +511,6 @@
 	"library.deleted.deletedMany": "{n} fájl törölve",
 	"library.deleted.deleteFailed": "A fájlokat nem sikerült törölni",
 	"library.import.seasonsHave": "Meglévő epizódok, plusz a jövőbeliek",
-	"library.import.seasonsHaveHelp": "A már meglévő epizódok továbbra is jobb példányt kapnak, és minden, ami mától kerül adásba. A hiányzó régi epizódokat nem keresi."
+	"library.import.seasonsHaveHelp": "A már meglévő epizódok továbbra is jobb példányt kapnak, és minden, ami mától kerül adásba. A hiányzó régi epizódokat nem keresi.",
+	"library.import.keepOff": "„Naprakészen tartás” kikapcsolva kerülnek be, ahogy a <a>Filmek és sorozatok alapbeállításai</a> részben be van állítva."
 }

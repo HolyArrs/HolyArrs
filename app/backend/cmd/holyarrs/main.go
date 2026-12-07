@@ -445,6 +445,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 		return m.AltNames(name)
 	}
 	lib.Artists, lib.DownloadRunning, lib.UnlinkDownloads = artistMD, downloads.RunningTx, downloads.UnlinkTitleTx
+	library.SetPendingDownloads(downloads.PendingDownloads(s.Read())) // storage groups count what running downloads will take
 	lib.Register(q)
 	startLibraryChores(ctx, lib, q)
 	// Moves from the old apps: a part that is off is left out; safe mode refuses them at the API.
@@ -474,8 +475,10 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	// History clean-up: once a day, old Events past their keep time.
 	q.Handle(database.KindCleanHistory, func(ctx context.Context, r *jobs.Run) error {
 		n, err := s.PruneEvents(ctx, database.ReadHistoryKeep(ctx, s.Read()), time.Now().UTC())
-		r.SetResult(map[string]any{"removed": n})
-		return err
+		// The same daily pass keeps the stored answers packed and within their limit.
+		packed, dropped, serr := newStorage(s, lib).Enforce(ctx)
+		r.SetResult(map[string]any{"removed": n, "packed": packed, "dropped": dropped})
+		return errors.Join(err, serr)
 	})
 	cleanup := newCleanup(s, q, lib) // clean-up rules: their daily run
 	// Old search results: once a day, Releases nothing needs.
@@ -530,6 +533,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	var pluginEvents atomic.Pointer[plugins.Engine] // set once the plugins start below; their sites are wired before any Job runs
 	wireSourcePlugins(phooks.Broker, pluginEvents.Load, s.Read())
 	wireImportCheck(im, phooks.Broker, pluginEvents.Load, he)
+	wireReleasePolicy(sr, phooks, pluginEvents.Load, optional)
 	if err := q.Start(ctx); err != nil {
 		return err
 	}

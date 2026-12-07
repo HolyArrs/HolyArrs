@@ -511,5 +511,6 @@
 	"library.deleted.deletedMany": "{n} archivos eliminados",
 	"library.deleted.deleteFailed": "No se pudieron eliminar los archivos",
 	"library.import.seasonsHave": "Episodios que tengo, y los futuros",
-	"library.import.seasonsHaveHelp": "Los episodios que ya tienes siguen recibiendo copias mejores, y todo lo que se emita desde hoy. Los episodios pasados que faltan no se buscan."
+	"library.import.seasonsHaveHelp": "Los episodios que ya tienes siguen recibiendo copias mejores, y todo lo que se emita desde hoy. Los episodios pasados que faltan no se buscan.",
+	"library.import.keepOff": "Entran con «Mantener al día» desactivado, como se indica en <a>Valores de películas y series</a>."
 }

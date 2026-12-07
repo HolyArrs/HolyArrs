@@ -320,7 +320,7 @@ func (s *Searcher) HandleFeed(ctx context.Context, r *jobs.Run) error {
 			switch {
 			case w >= 0 && vs[w].Outcome == "chosen":
 				name := cands[w].item.Title
-				if err := s.settleChosen(ctx, c.sl.ID, ids[w], name, by); errors.Is(err, ErrBusy) {
+				if err := s.settleChosen(guarded(ctx, vs[w]), c.sl.ID, ids[w], name, by); errors.Is(err, ErrBusy) {
 					continue
 				} else if err != nil {
 					return err
@@ -331,9 +331,11 @@ func (s *Searcher) HandleFeed(ctx context.Context, r *jobs.Run) error {
 				if s.OnChosen != nil {
 					s.OnChosen(ctx, c.sl.ID, ids[w])
 				}
-			case w >= 0 && vs[w].Outcome == "held" && (c.sl.HeldReleaseID == nil || *c.sl.HeldReleaseID != ids[w]):
+			case w >= 0 && vs[w].Outcome == "held" && (c.sl.HeldReleaseID == nil || *c.sl.HeldReleaseID != ids[w] ||
+				// The Release already held for the Slot changes kind of hold: a timed wait becomes a policy hold, or the reverse.
+				vs[w].PolicyHold != (c.sl.NextTryAt == nil)):
 				name := cands[w].item.Title
-				if err := s.settleHeld(ctx, c.sl.ID, ids[w], name, *vs[w].HoldUntil, by); errors.Is(err, ErrBusy) {
+				if err := s.settleHeldFor(ctx, []int64{c.sl.ID}, ids[w], name, vs[w], by); errors.Is(err, ErrBusy) {
 					continue
 				} else if err != nil {
 					return err

@@ -511,5 +511,6 @@
 	"library.deleted.deletedMany": "Izbrisano datoteka: {n}",
 	"library.deleted.deleteFailed": "Datoteke nije bilo moguće izbrisati",
 	"library.import.seasonsHave": "Epizode koje imam, plus buduće",
-	"library.import.seasonsHaveHelp": "Epizode koje već imate i dalje dobivaju bolje kopije, plus sve što se emitira od danas. Nedostajuće starije epizode se ne traže."
+	"library.import.seasonsHaveHelp": "Epizode koje već imate i dalje dobivaju bolje kopije, plus sve što se emitira od danas. Nedostajuće starije epizode se ne traže.",
+	"library.import.keepOff": "Dodaju se s isključenim „Drži ažurnim“, kako je postavljeno u <a>Zadane postavke za filmove i serije</a>."
 }

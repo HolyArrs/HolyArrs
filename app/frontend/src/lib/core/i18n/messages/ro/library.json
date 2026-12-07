@@ -511,5 +511,6 @@
 	"library.deleted.deletedMany": "{n} fișiere șterse",
 	"library.deleted.deleteFailed": "Fișierele nu au putut fi șterse",
 	"library.import.seasonsHave": "Episoadele pe care le am, plus cele viitoare",
-	"library.import.seasonsHaveHelp": "Episoadele pe care le ai deja primesc în continuare copii mai bune, plus tot ce apare de azi încolo. Episoadele vechi lipsă nu sunt căutate."
+	"library.import.seasonsHaveHelp": "Episoadele pe care le ai deja primesc în continuare copii mai bune, plus tot ce apare de azi încolo. Episoadele vechi lipsă nu sunt căutate.",
+	"library.import.keepOff": "Intră cu „Menține la zi” oprit, așa cum este setat în <a>Valori implicite pentru filme și seriale</a>."
 }

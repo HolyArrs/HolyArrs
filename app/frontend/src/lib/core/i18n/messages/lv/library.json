@@ -511,5 +511,6 @@
 	"library.deleted.deletedMany": "Izdzēsti faili: {n}",
 	"library.deleted.deleteFailed": "Failus neizdevās izdzēst",
 	"library.import.seasonsHave": "Manas sērijas un nākamās",
-	"library.import.seasonsHaveHelp": "Jau esošās sērijas turpina saņemt labākas kopijas, kā arī viss, kas tiek rādīts no šodienas. Trūkstošās vecās sērijas netiek meklētas."
+	"library.import.seasonsHaveHelp": "Jau esošās sērijas turpina saņemt labākas kopijas, kā arī viss, kas tiek rādīts no šodienas. Trūkstošās vecās sērijas netiek meklētas.",
+	"library.import.keepOff": "Tie tiek pievienoti ar izslēgtu “Uzturēt aktuālu”, kā iestatīts sadaļā <a>Filmu un TV noklusējumi</a>."
 }

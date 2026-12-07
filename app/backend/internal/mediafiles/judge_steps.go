@@ -267,6 +267,44 @@ func (v *Verdict) better(rel ReleaseFacts, rules PickRulesBody, cur *Current, id
 		v.add("better", "same_release", "fail", "the same release as the current file", 0)
 		return
 	}
+	n := len(v.Reasons)
+	v.betterStock(rel, rules, cur, idx, points, runtime)
+	if rel.PolicyUpgrade == "" || rel.PolicyReject != "" || !v.failed() {
+		return
+	}
+	// Policy can relax the stock improvement threshold, not an earlier
+	// refusal or a veto on the candidate's language or protocol.
+	for _, r := range v.Reasons[:n] {
+		if r.Effect == "fail" {
+			return
+		}
+	}
+	for _, r := range v.Reasons[n:] {
+		if r.Effect == "fail" && (r.Rule == "french_version" || r.Rule == "preferred_protocol") {
+			return
+		}
+	}
+	curIdx := stepIndex(rules, cur.Step)
+	if curIdx < 0 || idx < 0 || idx < curIdx || ladderBelow(rules.Steps[idx].Quality, cur.Step) || rankStep(rules, idx) < rankStep(rules, curIdx) {
+		return
+	}
+	v.Reasons = append(v.Reasons[:n], Reason{Step: "better", Rule: "policy_upgrade", Effect: "pass", Detail: rel.PolicyUpgrade})
+}
+
+// ladderBelow reports whether it cannot be shown that step is at or above
+// cur on the canonical ladder: both must be known and on the same ladder,
+// whatever order the rules list their steps in.
+func ladderBelow(step, cur string) bool {
+	for _, l := range [][]string{Ladder, MusicLadder} {
+		a, b := slices.Index(l, step), slices.Index(l, cur)
+		if a >= 0 && b >= 0 {
+			return a < b
+		}
+	}
+	return true
+}
+
+func (v *Verdict) betterStock(rel ReleaseFacts, rules PickRulesBody, cur *Current, idx, points, runtime int) {
 	curIdx := stepIndex(rules, cur.Step)
 	if rankStep(rules, idx) >= rankStep(rules, curIdx) && cur.parse != nil && FileUnderMin(rules, cur.Step, cur.parse.Size, runtime) {
 		v.add("better", "under_min", "pass", "the current file is below the smallest size for "+StepWord(cur.Step), 0)

@@ -511,5 +511,6 @@
 	"library.deleted.deletedMany": "{n} ficheiros eliminados",
 	"library.deleted.deleteFailed": "Não foi possível eliminar os ficheiros",
 	"library.import.seasonsHave": "Episódios que tenho, mais os futuros",
-	"library.import.seasonsHaveHelp": "Os episódios que já tem continuam a receber cópias melhores, mais tudo o que estrear a partir de hoje. Os episódios antigos em falta não são procurados."
+	"library.import.seasonsHaveHelp": "Os episódios que já tem continuam a receber cópias melhores, mais tudo o que estrear a partir de hoje. Os episódios antigos em falta não são procurados.",
+	"library.import.keepOff": "Entram com «Manter em dia» desligado, como definido em <a>Padrões de filmes e séries</a>."
 }

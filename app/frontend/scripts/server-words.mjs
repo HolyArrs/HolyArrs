@@ -34,8 +34,11 @@ const notWords = new Set(['dash', 'each', 'range', 'smart', 'remove', 'normal', 
 	"a plugin acts for a person only on requests and follows", "only you can remove your plugin links", "only you can see your plugin links", "send {\"external\": \"<who this is in your service>\"}", "that person may not do this", "this acts for a person: send {pluginforuserheader} for someone who linked this plugin", "plugins may only use folders the owner gave them",
 	"this plugin has too many calls open; try again when one ends", "this plugin does not give remote access",
 	"send {\"subject\": \"...\", \"text\": \"...\"}: up to 100 and 1000 characters, no markup", "the message could not be sent", "this plugin sent too many messages this hour",
+	"send exactly one {\"job\": \"...\", \"data\": ...} or {\"job\": \"...\", \"error\": \"...\"}", "the answer is too large",
 	// migrate errNotChecked: a dry run's own marker, never shown (the page says how many shows are still being checked).
 	'still being checked',
+	// storage/routes.go: a guard for a bad body, the Storage page only sends the choices it offers.
+	'days is 0 (everything) or a whole number up to 3650',
 	// startup/arrnames.go: environment variable names, kept as typed.
 	'HOLYARRS_OWNER_NAME', 'HOLYARRS_PORT', 'HOLYARRS_URL_BASE',
 	// Answers only a program reads (an API key or an AI agent's request), never a person in the app.

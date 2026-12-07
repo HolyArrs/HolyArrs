@@ -11,7 +11,7 @@
 	import { size as bytes, protocolOf } from './size.ts';
 	import { packLine, statusWord } from './status-tabs.ts';
 	import { pausable, retryable } from './usenet.ts';
-	import { byHandPath, mayRemove } from './rowmenu.ts';
+	import { byHandPath, mayRemove, opensDownloaders } from './rowmenu.ts';
 	import { poster, who } from './row-art.ts';
 	import { problem } from './problem.ts';
 	import { barTone } from './sections.ts';
@@ -46,9 +46,11 @@
 		onremove: (r: DownloadRow, withFiles?: boolean) => void;
 		mayEdit: (r: DownloadRow) => boolean;
 		paneMenu: (r: DownloadRow) => MenuItem[];
+		/** The person may change settings (the Downloader switch). */
+		settings?: boolean;
 		maxPane: () => number;
 	};
-	let { r, paneOpen = $bindable(), openId = $bindable(), tab, ontab, pane, importOf, titles, titlesReady, watch, busy, decisionsOf, ondone, onsearch, onact, onretry, onremove, mayEdit, paneMenu, maxPane }: Props = $props();
+	let { r, paneOpen = $bindable(), openId = $bindable(), tab, ontab, pane, importOf, titles, titlesReady, watch, busy, decisionsOf, ondone, onsearch, onact, onretry, onremove, mayEdit, paneMenu, maxPane, settings = false }: Props = $props();
 
 	// The pane height is kept per browser.
 	const PANE_KEY = 'holyarrs.downloads.pane';
@@ -137,9 +139,11 @@
 	<div class="xbt" data-testid="dl-actions">
 		{#if !watch}
 			{#if retryable(r) && mayEdit(r)}<button type="button" class="xbn" disabled={!r.can_act || busy === r.id} onclick={() => (onretry ? onretry([r]) : onact?.(r, 'retry'))} data-testid="dl-panel-retry-job">{t('downloads.act.again')}</button>
+			{:else if pausable(r) && r.client_locked && !r.downloader_gone}<button type="button" class="xbn" disabled title={t('downloads.act.withWhy', { label: isPaused(r) ? t('downloads.act.start') : t('downloads.act.pause'), why: t('downloads.target.readOnly') })} data-testid="dl-panel-pause-locked">{isPaused(r) ? t('downloads.act.start') : t('downloads.act.pause')}</button>
 			{:else if pausable(r) && !r.client_locked}<button type="button" class="xbn" disabled={!r.can_act || busy === r.id} onclick={() => onact?.(r, isPaused(r) ? 'resume' : 'pause')} data-testid="dl-panel-pause">{isPaused(r) ? t('downloads.act.start') : t('downloads.act.pause')}</button>{/if}
 			{#if mayRemove(r) || !r.client_locked}<button type="button" class="xbn" disabled={!r.can_act || busy === r.id} title={r.can_act ? t('downloads.act.remove') : t('downloads.pane.cannotRemove')} onclick={() => onremove(r)} data-testid="dl-panel-remove">{t('downloads.act.remove')}</button>{/if}
 		{/if}
+		{#if !watch && opensDownloaders(r, settings)}<a class="xbn" href={to('/settings/downloaders')} data-testid="dl-open-downloaders">{t('downloads.dp.openDownloaders')}</a>{/if}
 		{#if r.import_folder && !watch}<a class="xbn" href={to(byHandPath(r.import_folder))} data-testid="dl-import-by-hand">{t('downloads.dp.importByHand')}</a>{/if}
 		{#if r.title_id && (r.linked || !r.outside)}<a class="xbn" href={to(`/library/${r.title_id}`)} data-testid="dl-open-title">{t('downloads.act.library')}</a>{/if}
 		{#if more.length}<span class="more" data-testid="dl-more"><Menu label={t('downloads.pane.moreActions')} items={more} width={220} /></span>{/if}
