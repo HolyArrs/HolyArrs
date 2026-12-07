@@ -2507,5 +2507,6 @@
 	"server.downloads.removal-cancelled-the-download-stays-in": "Borttagningen avbröts; nedladdningen stannar i {name}",
 	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} albumval finns inte här än, så de hoppades över: {names}. När de dyker upp kan du ställa in dem på artistsidan",
 	"server.subtitles.put-back-the-timing-of-from": "Återställde tajmingen för {rel} till före synkjusteringen",
-	"server.shows.keep-up-to-date-only-episodes": "{name}: Håll uppdaterad bara de avsnitt du har"
+	"server.shows.keep-up-to-date-only-episodes": "{name}: Håll uppdaterad bara de avsnitt du har",
+	"server.library.send-kind-movie-show-or-music": "skicka ?kind=movie, show eller music"
 }

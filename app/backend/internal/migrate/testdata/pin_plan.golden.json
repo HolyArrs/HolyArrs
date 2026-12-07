@@ -106,7 +106,8 @@
               ],
               "devices": [
                 ""
-              ]
+              ],
+              "release_policy": "s"
             },
             "traits": [
               {

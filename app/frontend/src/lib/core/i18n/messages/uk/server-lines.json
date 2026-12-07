@@ -2507,5 +2507,6 @@
 	"server.downloads.removal-cancelled-the-download-stays-in": "Видалення скасовано; завантаження залишається в {name}",
 	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} виборів альбомів тут ще немає, тому їх пропущено: {names}. Коли вони з'являться, задайте їх на сторінці виконавця",
 	"server.subtitles.put-back-the-timing-of-from": "Повернуто таймінг {rel} до виправлення синхронізації",
-	"server.shows.keep-up-to-date-only-episodes": "{name}: стежити за оновленнями лише для серій, які у вас є"
+	"server.shows.keep-up-to-date-only-episodes": "{name}: стежити за оновленнями лише для серій, які у вас є",
+	"server.library.send-kind-movie-show-or-music": "надішліть ?kind=movie, show або music"
 }

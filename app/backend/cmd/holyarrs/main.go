@@ -445,6 +445,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 		return m.AltNames(name)
 	}
 	lib.Artists, lib.DownloadRunning, lib.UnlinkDownloads = artistMD, downloads.RunningTx, downloads.UnlinkTitleTx
+	library.SetPendingDownloads(downloads.PendingDownloads(s.Read())) // storage groups count what running downloads will take
 	lib.Register(q)
 	startLibraryChores(ctx, lib, q)
 	// Moves from the old apps: a part that is off is left out; safe mode refuses them at the API.

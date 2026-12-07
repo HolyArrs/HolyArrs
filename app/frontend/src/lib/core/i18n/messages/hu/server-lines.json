@@ -2507,5 +2507,6 @@
 	"server.downloads.removal-cancelled-the-download-stays-in": "Eltávolítás visszavonva; a letöltés a(z) {name} alkalmazásban marad",
 	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} albumválasztás még nincs itt, ezért kimaradt: {names}. Amikor megjelennek, állítsd be őket az előadó oldalán",
 	"server.subtitles.put-back-the-timing-of-from": "A(z) {rel} időzítése visszaállítva a szinkronjavítás előttire",
-	"server.shows.keep-up-to-date-only-episodes": "{name}: Naprakészen tartás csak a meglévő epizódoknál"
+	"server.shows.keep-up-to-date-only-episodes": "{name}: Naprakészen tartás csak a meglévő epizódoknál",
+	"server.library.send-kind-movie-show-or-music": "küldd: ?kind=movie, show vagy music"
 }

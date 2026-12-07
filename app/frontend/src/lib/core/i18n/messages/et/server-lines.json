@@ -2507,5 +2507,6 @@
 	"server.downloads.removal-cancelled-the-download-stays-in": "Eemaldamine tühistati; allalaadimine jääb allalaadijasse {name}",
 	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} albumivalikut pole veel siin, seega jäeti need vahele: {names}. Kui need ilmuvad, määra need esitaja lehel",
 	"server.subtitles.put-back-the-timing-of-from": "Taastati ajastus enne sünkroonimise parandust: {rel}",
-	"server.shows.keep-up-to-date-only-episodes": "{name}: hoia ajakohasena ainult episoodid, mis sul on"
+	"server.shows.keep-up-to-date-only-episodes": "{name}: hoia ajakohasena ainult episoodid, mis sul on",
+	"server.library.send-kind-movie-show-or-music": "saada ?kind=movie, show või music"
 }

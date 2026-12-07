@@ -2552,6 +2552,10 @@
           },
           "path": {
             "type": "string"
+          },
+          "storage_group": {
+            "description": "The turned-on storage group the folder is in; empty for none.",
+            "type": "string"
           }
         },
         "type": "object"
@@ -32549,6 +32553,647 @@
         "x-holyarrs-part": "core",
         "x-holyarrs-permission": "owner",
         "x-holyarrs-scope": "admin"
+      }
+    },
+    "/api/v1/storage-groups": {
+      "get": {
+        "description": "Every storage group, the first tried first: by priority. Ids of folders that are gone are left out. on says whether storage groups are turned on.",
+        "operationId": "listStorageGroups",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "on": {
+                      "description": "Whether storage groups are turned on. Off (the start), new titles go to the first Library folder of their kind and the groups are kept.",
+                      "type": "boolean"
+                    },
+                    "storage_groups": {
+                      "items": {
+                        "properties": {
+                          "enabled": {
+                            "type": "boolean"
+                          },
+                          "id": {
+                            "format": "int64",
+                            "type": "integer"
+                          },
+                          "last_picked": {
+                            "additionalProperties": {
+                              "format": "int64",
+                              "type": "integer"
+                            },
+                            "description": "The folder the round robin picked last, by kind.",
+                            "type": "object"
+                          },
+                          "library_folder_ids": {
+                            "description": "The member folders, in the order the round robin takes them and ties are broken in.",
+                            "items": {
+                              "format": "int64",
+                              "type": "integer"
+                            },
+                            "type": "array"
+                          },
+                          "min_free_space": {
+                            "description": "Bytes a folder's disk keeps free, on top of what imports keep.",
+                            "format": "int64",
+                            "type": "integer"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "priority": {
+                            "type": "integer"
+                          },
+                          "strategy": {
+                            "enum": [
+                              "most_free",
+                              "most_free_percent",
+                              "round_robin",
+                              "manual"
+                            ],
+                            "type": "string"
+                          },
+                          "updated_at": {
+                            "format": "date-time",
+                            "type": "string"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "strategies": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Groups."
+          }
+        },
+        "summary": "Storage groups",
+        "tags": [
+          "Library folders"
+        ],
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "read"
+      },
+      "post": {
+        "description": "Adds a group of Library folders that new titles with no folder of their own are placed in. Left-out fields take their defaults: tried after every other group, most_free, nothing kept free on top, turned on, no folders.",
+        "operationId": "addStorageGroup",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "enabled": {
+                    "type": "boolean"
+                  },
+                  "library_folder_ids": {
+                    "items": {
+                      "format": "int64",
+                      "type": "integer"
+                    },
+                    "type": "array"
+                  },
+                  "min_free_space": {
+                    "format": "int64",
+                    "type": "integer"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "priority": {
+                    "description": "1 to 1000; lower is tried first. No two groups share one.",
+                    "type": "integer"
+                  },
+                  "strategy": {
+                    "enum": [
+                      "most_free",
+                      "most_free_percent",
+                      "round_robin",
+                      "manual"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "enabled": {
+                      "type": "boolean"
+                    },
+                    "id": {
+                      "format": "int64",
+                      "type": "integer"
+                    },
+                    "last_picked": {
+                      "additionalProperties": {
+                        "format": "int64",
+                        "type": "integer"
+                      },
+                      "description": "The folder the round robin picked last, by kind.",
+                      "type": "object"
+                    },
+                    "library_folder_ids": {
+                      "description": "The member folders, in the order the round robin takes them and ties are broken in.",
+                      "items": {
+                        "format": "int64",
+                        "type": "integer"
+                      },
+                      "type": "array"
+                    },
+                    "min_free_space": {
+                      "description": "Bytes a folder's disk keeps free, on top of what imports keep.",
+                      "format": "int64",
+                      "type": "integer"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "priority": {
+                      "type": "integer"
+                    },
+                    "strategy": {
+                      "enum": [
+                        "most_free",
+                        "most_free_percent",
+                        "round_robin",
+                        "manual"
+                      ],
+                      "type": "string"
+                    },
+                    "updated_at": {
+                      "format": "date-time",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Added."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Bad name, priority, strategy, free space or folder."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The name is taken or a folder is in another group."
+          }
+        },
+        "summary": "Add a storage group",
+        "tags": [
+          "Library folders"
+        ],
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "settings",
+        "x-holyarrs-scope": "write"
+      },
+      "put": {
+        "description": "Turns storage groups on or off, and sets the order the groups are tried in: order is every group's id once, the first tried first, and they get the priorities 1, 2, 3 and on. Left-out fields keep their value. Answers as the list does.",
+        "operationId": "changeStorageGroups",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "on": {
+                    "description": "Turn storage groups on (true) or off (false).",
+                    "type": "boolean"
+                  },
+                  "order": {
+                    "description": "Every storage group's id once, the first tried first.",
+                    "items": {
+                      "format": "int64",
+                      "type": "integer"
+                    },
+                    "type": "array"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "on": {
+                      "description": "Whether storage groups are turned on. Off (the start), new titles go to the first Library folder of their kind and the groups are kept.",
+                      "type": "boolean"
+                    },
+                    "storage_groups": {
+                      "items": {
+                        "properties": {
+                          "enabled": {
+                            "type": "boolean"
+                          },
+                          "id": {
+                            "format": "int64",
+                            "type": "integer"
+                          },
+                          "last_picked": {
+                            "additionalProperties": {
+                              "format": "int64",
+                              "type": "integer"
+                            },
+                            "description": "The folder the round robin picked last, by kind.",
+                            "type": "object"
+                          },
+                          "library_folder_ids": {
+                            "description": "The member folders, in the order the round robin takes them and ties are broken in.",
+                            "items": {
+                              "format": "int64",
+                              "type": "integer"
+                            },
+                            "type": "array"
+                          },
+                          "min_free_space": {
+                            "description": "Bytes a folder's disk keeps free, on top of what imports keep.",
+                            "format": "int64",
+                            "type": "integer"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "priority": {
+                            "type": "integer"
+                          },
+                          "strategy": {
+                            "enum": [
+                              "most_free",
+                              "most_free_percent",
+                              "round_robin",
+                              "manual"
+                            ],
+                            "type": "string"
+                          },
+                          "updated_at": {
+                            "format": "date-time",
+                            "type": "string"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "strategies": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The groups after the change."
+          },
+          "400": {
+            "description": "The order does not name every group once."
+          },
+          "403": {
+            "description": "Missing permission."
+          }
+        },
+        "summary": "Turn on and order storage groups",
+        "tags": [
+          "Library folders"
+        ],
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "settings",
+        "x-holyarrs-scope": "write"
+      }
+    },
+    "/api/v1/storage-groups/place": {
+      "get": {
+        "description": "Says which Library folder the storage groups would give a new title of the kind now, rechecking each folder, without taking a round robin turn.",
+        "operationId": "previewStoragePlace",
+        "parameters": [
+          {
+            "description": "movie, show or music.",
+            "in": "query",
+            "name": "kind",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The Pick rules the title would be added with; leave it out to judge each folder by its own.",
+            "in": "query",
+            "name": "pick_rules_id",
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "choices": {
+                      "items": {
+                        "properties": {
+                          "free_space": {
+                            "format": "int64",
+                            "type": "integer"
+                          },
+                          "id": {
+                            "format": "int64",
+                            "type": "integer"
+                          },
+                          "label": {
+                            "type": "string"
+                          },
+                          "path": {
+                            "type": "string"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "error": {
+                      "type": "string"
+                    },
+                    "group": {
+                      "type": "string"
+                    },
+                    "grouped": {
+                      "description": "False when no turned-on group holds a folder of the kind: new titles go to the first folder of the kind.",
+                      "type": "boolean"
+                    },
+                    "library_folder": {
+                      "$ref": "#/components/schemas/Folder"
+                    },
+                    "passed": {
+                      "description": "Folders passed over, with why.",
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Where it would go."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Bad kind."
+          }
+        },
+        "summary": "Where a new title goes",
+        "tags": [
+          "Library folders"
+        ],
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "read"
+      }
+    },
+    "/api/v1/storage-groups/{id}": {
+      "delete": {
+        "description": "Its folders and the titles in them stay; new titles no longer go there by the group.",
+        "operationId": "deleteStorageGroup",
+        "parameters": [
+          {
+            "description": "The record id.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Removed."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No such group."
+          }
+        },
+        "summary": "Remove a storage group",
+        "tags": [
+          "Library folders"
+        ],
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "settings",
+        "x-holyarrs-scope": "write"
+      },
+      "put": {
+        "description": "Changes the fields sent; the rest keep their value.",
+        "operationId": "editStorageGroup",
+        "parameters": [
+          {
+            "description": "The record id.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "enabled": {
+                    "type": "boolean"
+                  },
+                  "library_folder_ids": {
+                    "items": {
+                      "format": "int64",
+                      "type": "integer"
+                    },
+                    "type": "array"
+                  },
+                  "min_free_space": {
+                    "format": "int64",
+                    "type": "integer"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "priority": {
+                    "description": "1 to 1000; lower is tried first. No two groups share one.",
+                    "type": "integer"
+                  },
+                  "strategy": {
+                    "enum": [
+                      "most_free",
+                      "most_free_percent",
+                      "round_robin",
+                      "manual"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "enabled": {
+                      "type": "boolean"
+                    },
+                    "id": {
+                      "format": "int64",
+                      "type": "integer"
+                    },
+                    "last_picked": {
+                      "additionalProperties": {
+                        "format": "int64",
+                        "type": "integer"
+                      },
+                      "description": "The folder the round robin picked last, by kind.",
+                      "type": "object"
+                    },
+                    "library_folder_ids": {
+                      "description": "The member folders, in the order the round robin takes them and ties are broken in.",
+                      "items": {
+                        "format": "int64",
+                        "type": "integer"
+                      },
+                      "type": "array"
+                    },
+                    "min_free_space": {
+                      "description": "Bytes a folder's disk keeps free, on top of what imports keep.",
+                      "format": "int64",
+                      "type": "integer"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "priority": {
+                      "type": "integer"
+                    },
+                    "strategy": {
+                      "enum": [
+                        "most_free",
+                        "most_free_percent",
+                        "round_robin",
+                        "manual"
+                      ],
+                      "type": "string"
+                    },
+                    "updated_at": {
+                      "format": "date-time",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Changed."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Bad name, priority, strategy, free space or folder."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No such group."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The name is taken or a folder is in another group."
+          }
+        },
+        "summary": "Change a storage group",
+        "tags": [
+          "Library folders"
+        ],
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "settings",
+        "x-holyarrs-scope": "write"
       }
     },
     "/api/v1/storage/clear": {

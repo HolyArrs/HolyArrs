@@ -293,10 +293,11 @@ func (s *Service) AddArtist(ctx context.Context, id string, opt ArtistAddOptions
 	}
 	keep := opt.KeepUpToDate == nil || *opt.KeepUpToDate
 
-	lf, hands, err := TitleFolder(ctx, s.Store, opt.LibraryFolderID, "music", by)
+	lf, hands, turn, err := TitleFolder(ctx, s.Store, opt.LibraryFolderID, "music", opt.PickRulesID, s.DownloadFolders(ctx), by)
 	if err != nil {
 		return 0, 0, err
 	}
+	defer DropTurn(turn)
 	if h := CheckUse(lf, s.DownloadFolders(ctx)); !hands && !h.Usable() {
 		return 0, 0, &FolderError{Health: h}
 	}
@@ -366,6 +367,7 @@ func (s *Service) AddArtist(ctx context.Context, id string, opt ArtistAddOptions
 	if err != nil {
 		return 0, 0, err
 	}
+	KeepTurn(ctx, s.Store, turn)
 	s.Emit(ctx, &domain.Event{Actor: by, Kind: domain.EventTitleAdded, TitleID: &t.ID, Summary: "Added " + t.Name,
 		Data: map[string]any{"why_added": t.WhyAdded, "albums": opt.Albums, "new_albums": opt.NewAlbums, "album_types": opt.AlbumTypes,
 			"secondary_types": opt.SecondaryTypes, "release_statuses": opt.ReleaseStatuses, "albums_added": sync.AlbumsAdded},

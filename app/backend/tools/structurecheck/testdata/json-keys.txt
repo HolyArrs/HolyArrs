@@ -849,6 +849,7 @@ group_by_genre
 group_by_letter
 group_count
 group_roles
+grouped
 groups
 groups_claim
 guess
@@ -1054,6 +1055,7 @@ last_job_note
 last_job_s
 last_ok_at
 last_pass
+last_picked
 last_release
 last_result
 last_run
@@ -1091,7 +1093,9 @@ level
 lib
 libraries
 library
+library_folder
 library_folder_id
+library_folder_ids
 library_folders
 library_id
 licence
@@ -1221,6 +1225,7 @@ minUpgradeFormatScore
 min_app_version
 min_blocklist_counter
 min_free_mb
+min_free_space
 min_from
 min_password_length
 min_points
@@ -2057,8 +2062,10 @@ still
 still_path
 stopped
 storage
+storage_group
 store_albums
 storyboards
+strategy
 streaming
 streamingData
 streaming_region

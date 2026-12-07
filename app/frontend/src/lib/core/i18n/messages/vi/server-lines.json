@@ -2507,5 +2507,6 @@
 	"server.downloads.removal-cancelled-the-download-stays-in": "Đã hủy việc xóa; lượt tải vẫn ở trong {name}",
 	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} lựa chọn album chưa có ở đây nên đã bị bỏ qua: {names}. Khi chúng xuất hiện, hãy đặt chúng trên trang nghệ sĩ",
 	"server.subtitles.put-back-the-timing-of-from": "Đã trả thời gian của {rel} về như trước khi sửa đồng bộ",
-	"server.shows.keep-up-to-date-only-episodes": "{name}: Chỉ luôn cập nhật các tập bạn đã có"
+	"server.shows.keep-up-to-date-only-episodes": "{name}: Chỉ luôn cập nhật các tập bạn đã có",
+	"server.library.send-kind-movie-show-or-music": "gửi ?kind=movie, show hoặc music"
 }

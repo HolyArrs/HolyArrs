@@ -2507,5 +2507,6 @@
 	"server.downloads.removal-cancelled-the-download-stays-in": "Kinansela ang pag-alis; mananatili ang download sa {name}",
 	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} pinili sa album ang wala pa rito, kaya nilaktawan: {names}. Kapag lumabas na ang mga ito, itakda sa pahina ng artist",
 	"server.subtitles.put-back-the-timing-of-from": "Ibinalik ang timing ng {rel} mula bago ang ayos ng sync",
-	"server.shows.keep-up-to-date-only-episodes": "{name}: Panatilihing napapanahon lang ang mga episode na mayroon ka"
+	"server.shows.keep-up-to-date-only-episodes": "{name}: Panatilihing napapanahon lang ang mga episode na mayroon ka",
+	"server.library.send-kind-movie-show-or-music": "ipadala ang ?kind=movie, show o music"
 }

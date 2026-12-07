@@ -135,7 +135,7 @@ var controlPrefixes = []string{
 // settingsPrefixes cover how the app is set up and each person's own setup.
 var settingsPrefixes = []string{
 	"/api/v1/settings", "/api/v1/downloaders", "/api/v1/sources", "/api/v1/bridges", "/api/v1/media-servers",
-	"/api/v1/library-folders", "/api/v1/subtitle-sites", "/api/v1/pick-rules", "/api/v1/own-traits",
+	"/api/v1/library-folders", "/api/v1/storage-groups", "/api/v1/subtitle-sites", "/api/v1/pick-rules", "/api/v1/own-traits",
 	"/api/v1/schedules", "/api/v1/alerts", "/api/v1/ask-limits", "/api/v1/outside-lists", "/api/v1/my",
 	"/api/v1/account", "/api/v1/health/checks/run", "/api/v1/tags", "/api/v1/watch-services",
 	"/config", "/customformat", "/delayprofile", "/indexer", "/notification", "/qualitydefinition",
@@ -250,9 +250,12 @@ func knownRoot(path string) bool {
 	return slices.Contains(roots, first)
 }
 
+// hasPrefix reports whether path is one of the prefixes or lies under one,
+// by whole path segments: /api/v1/storage covers /api/v1/storage/limits but
+// not /api/v1/storage-groups.
 func hasPrefix(path string, prefixes []string) bool {
 	for _, p := range prefixes {
-		if strings.HasPrefix(path, p) {
+		if rest, ok := strings.CutPrefix(path, p); ok && (rest == "" || strings.HasPrefix(rest, "/") || strings.HasSuffix(p, "/")) {
 			return true
 		}
 	}

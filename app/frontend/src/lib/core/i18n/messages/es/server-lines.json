@@ -2507,5 +2507,6 @@
 	"server.downloads.removal-cancelled-the-download-stays-in": "Eliminación cancelada; la descarga sigue en {name}",
 	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} opciones de álbum aún no están aquí, así que se omitieron: {names}. Cuando aparezcan, configúralas en la página del artista",
 	"server.subtitles.put-back-the-timing-of-from": "Se restauró la sincronía de {rel} de antes de la corrección de sincronía",
-	"server.shows.keep-up-to-date-only-episodes": "{name}: Mantener al día solo los episodios que tienes"
+	"server.shows.keep-up-to-date-only-episodes": "{name}: Mantener al día solo los episodios que tienes",
+	"server.library.send-kind-movie-show-or-music": "envía ?kind=movie, show o music"
 }

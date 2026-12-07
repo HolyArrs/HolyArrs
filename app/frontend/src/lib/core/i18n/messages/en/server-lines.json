@@ -2508,5 +2508,6 @@
 	"server.downloads.removal-cancelled-the-download-stays-in": "Removal cancelled; the download stays in {name}",
 	"server.migrate.album-choices-are-not-here-yet": "{d}; skipped {n} album choices that are not here yet: {names}. Once they appear, set them on the artist page",
 	"server.subtitles.put-back-the-timing-of-from": "Put back the timing of {rel} from before the Sync fix",
-	"server.shows.keep-up-to-date-only-episodes": "{name}: Keep up to date only episodes you have"
+	"server.shows.keep-up-to-date-only-episodes": "{name}: Keep up to date only episodes you have",
+	"server.library.send-kind-movie-show-or-music": "send ?kind=movie, show or music"
 }
