@@ -702,6 +702,7 @@ fail_dangerous
 fail_message
 failed
 failed_downloads
+failed_nothing_passes
 failure_count
 failures
 failures_24h

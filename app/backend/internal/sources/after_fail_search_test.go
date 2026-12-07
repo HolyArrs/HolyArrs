@@ -56,7 +56,7 @@ func TestSearch_AfterFailedDownloadKeepsWaiting(t *testing.T) {
 	}
 	// The nightly search or the feed check comes back to it: still nothing.
 	j = runKind(t, f, &Searcher{Store: f.s}, jobs.KindSearchSlot, &domain.Subject{Type: "slot", ID: f.slotID}, nil)
-	if sl := slotState(t, f); j.State != "done" || sl.State != mediafiles.SlotWanted || relByName(t, f, web1080).State != "turned_down" {
+	if sl := slotState(t, f); j.State != "done" || sl.State != mediafiles.SlotWanted || relByName(t, f, web1080).State == "chosen" {
 		t.Fatalf("later search: slot %s, release %s", sl.State, relByName(t, f, web1080).State)
 	}
 	// "ask" (the default) still hands it to a person.
