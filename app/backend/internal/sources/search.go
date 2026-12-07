@@ -362,8 +362,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 		q = showQuery(ti, ep.ref.Season, ep)
 	}
 	q.other = s.nameAsk(ctx, ti, handSearch)
-	wanted, english := wantedNames(ti, c.ver.AudioLanguages, s.titleLanguage(ctx))
-	withWanted(&q, wanted, english)
+	s.addNames(ctx, &q, ti, c.ver.AudioLanguages)
 	pinWords(&q, words)
 	q.drops = &dropTally{}
 	jobID := r.Job.ID

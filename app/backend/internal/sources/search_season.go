@@ -291,8 +291,7 @@ func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 
 	sq := showQuery(ti, season, nil)
 	sq.other = s.nameAsk(ctx, ti, hand)
-	wanted, english := wantedNames(ti, ver.AudioLanguages, s.titleLanguage(ctx))
-	withWanted(&sq, wanted, english)
+	s.addNames(ctx, &sq, ti, ver.AudioLanguages)
 	pinWords(&sq, words)
 	found, failures, answered, skipped, note, err := s.askAll(ctx, r, sq, hand, true, ti, ver.ID, set.pr.Body.Tags)
 	if err != nil {
