@@ -54,6 +54,7 @@
 		replace_vanished: true,
 		grab_spacing_seconds: 2,
 		try_next_downloader: true,
+		failed_nothing_passes: 'ask',
 		remove_delete_files: true,
 		remove_turn_down: false,
 		remove_search_again: true,
@@ -565,6 +566,12 @@
 			<input id="remove-failed" type="checkbox" bind:checked={settings.remove_failed} />
 			<span><b>{t('settings.downloaders.removeFailedDl')}</b><br /><span class="hint">{t('settings.downloaders.removeFailedHint')}</span></span>
 		</label>
+		<Field id="failed-nothing" label={t('settings.downloaders.failedNothing')} hint={t('settings.downloaders.failedNothingHint')}>
+			<select id="failed-nothing" class="input" bind:value={settings.failed_nothing_passes}>
+				<option value="ask">{t('settings.downloaders.failedAsk')}</option>
+				<option value="wait">{t('settings.downloaders.failedWait')}</option>
+			</select>
+		</Field>
 		<label class="checkline">
 			<input id="auto-add" type="checkbox" bind:checked={settings.downloads_auto_add} />
 			<span><b>{t('settings.downloaders.autoAdd')}</b><br /><span class="hint">{t('settings.downloaders.autoAddHint')}</span></span>

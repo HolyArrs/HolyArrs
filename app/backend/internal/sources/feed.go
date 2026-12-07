@@ -50,6 +50,13 @@ const (
 
 	// SettingImportFloors turns the fixed least sizes at import off when set to "false".
 	SettingImportFloors = "import_size_floors"
+
+	// SettingFailedNothingPasses is what happens when a download fails, the
+	// search after it finds no other Release that passes and no copy is in
+	// place: "ask" (the default, also when unset) puts the Slot in Needs a
+	// decision; "wait" puts it back to wanted, so the feed check and the
+	// nightly search keep looking. It is shown on Settings > Downloaders.
+	SettingFailedNothingPasses = "failed_nothing_passes"
 	// Defaults and limits for the settings above.
 	DefaultEpisodeMinutes  = 20
 	DefaultEarlyGrace      = 24

@@ -2179,6 +2179,15 @@
             "default": true,
             "type": "boolean"
           },
+          "failed_nothing_passes": {
+            "default": "ask",
+            "description": "when a download fails and no other Release passes, with no copy in place: ask (Needs a decision) or wait (missing again: the feed check and the nightly search keep looking); left out of a save, it stays",
+            "enum": [
+              "ask",
+              "wait"
+            ],
+            "type": "string"
+          },
           "grab_spacing_seconds": {
             "default": 2,
             "maximum": 60,
