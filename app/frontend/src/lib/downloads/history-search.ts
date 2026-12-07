@@ -417,7 +417,7 @@ export function rowLinks(row: HistoryRow, titleHref?: string): GoLink[] {
 	}
 	if (titleHref) out.push({ key: 'title', get label() { return W('Title page'); }, href: titleHref });
 	// A copy that was replaced or deleted waits in Recently deleted, shown for its title.
-	const held = row.events.find((e) => e.Kind === 'file_replaced' || e.Kind === 'file_held');
+	const held = row.events.find((e) => (e.Kind === 'file_replaced' || e.Kind === 'file_held') && e.Data?.deleted !== true);
 	if (held) out.push({ key: 'deleted', get label() { return W('Recently deleted'); }, href: held.TitleID ? `/library/deleted?title=${held.TitleID}` : '/library/deleted' });
 	const dl = row.events.map((e) => e.DownloadID ?? (typeof e.Data?.download_id === 'number' ? e.Data.download_id : null)).find((v) => v != null);
 	// Only rows about a release or a download lead to Downloads; a sign-in does not.

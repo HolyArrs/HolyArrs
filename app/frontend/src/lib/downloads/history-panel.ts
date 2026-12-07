@@ -329,7 +329,7 @@ function lineOf(row: HistoryRow, ctx: PanelContext, failedAt: StepKey | '', fall
 			const w = rowText(row, ctx).line;
 			return { line: sub && w.startsWith(sub + ' · ') ? w.slice(sub.length + 3) : w, long: false };
 		}
-		case 'file_held': return { line: say('downloads.hp.fileAside'), long: false };
+		case 'file_held': return { line: say(d.deleted === true ? 'mediafiles.delete.goneForGood' : 'downloads.hp.fileAside'), long: false };
 		case 'holding_cleaned': return { line: '', long: false };
 		case 'import_failed':
 		case 'import_rejected': return { line: reason(d.reason) || say('downloads.hl.nothingPlaced'), long: false };

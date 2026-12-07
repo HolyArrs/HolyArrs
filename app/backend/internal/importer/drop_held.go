@@ -25,38 +25,41 @@ func DeletesAtOnce(ctx context.Context, db database.Lister) bool {
 	return err == nil && r.DeleteAtOnce
 }
 
-// heldFor is the holding path an upgrade's Event names: none when the old
-// copy is deleted at once, as the old apps name none without a recycle bin.
-func heldFor(ctx context.Context, s *database.Store, to string) string {
-	if DeletesAtOnce(ctx, s.Read()) {
-		return ""
+// dropReplaced deletes an upgrade's old copy at once when the owner chose
+// that, and then says so in the Event, which names no holding path (as the old
+// apps name none without a recycle bin).
+func dropReplaced(ctx context.Context, s *database.Store, fileID int64, data map[string]any, by domain.Actor) {
+	if DeletesAtOnce(ctx, s.Read()) && DropHeld(ctx, s, fileID, nil, by) {
+		data["moved_to"], data["deleted"] = "", true
 	}
-	return to
 }
 
-// heldSummary is the History line for the copy an import by hand set aside.
-func heldSummary(ctx context.Context, s *database.Store, name string) string {
-	if DeletesAtOnce(ctx, s.Read()) {
-		return "Deleted " + name + " for good"
+// noteAside records what became of the copy an import by hand set aside.
+func (im *Importer) noteAside(ctx context.Context, titleID, fileID int64, from, to string, deleted bool, by domain.Actor) {
+	path := filepath.Base(from)
+	e := &domain.Event{Actor: by, Kind: domain.EventFileHeld, TitleID: &titleID, Summary: "Moved " + path + " to the holding folder",
+		Data: map[string]any{"file_id": fileID, "from": from, "to": to}, GroupKey: "title:" + strconv.FormatInt(titleID, 10)}
+	if deleted {
+		e.Summary, e.Data["deleted"] = "Deleted "+path+" for good", true
 	}
-	return "Moved " + name + " to the holding folder"
+	if im.Store.AddEvent(ctx, e) == nil {
+		im.publish("event", e)
+	}
 }
 
 // DropHeld removes a File just moved to the holding folder, and the
-// subtitles held with it, when the owner deletes at once. Call it only after
-// the move is recorded. A File it cannot remove stays in Recently deleted.
-func DropHeld(ctx context.Context, s *database.Store, fileID int64, subs []string, by domain.Actor) {
-	if !DeletesAtOnce(ctx, s.Read()) {
-		return
-	}
+// subtitles held with it, for good. Call it only when the owner deletes at
+// once and the move is recorded. It reports whether the File is gone; one it
+// cannot remove stays in Recently deleted.
+func DropHeld(ctx context.Context, s *database.Store, fileID int64, subs []string, by domain.Actor) bool {
 	root, rel, err := mediafiles.UnprotectedHeld(ctx, s.Read(), fileID)
 	if err != nil {
-		return
+		return false
 	}
 	held, ok := strings.CutPrefix(rel, HoldingDir+"/")
 	day, _, deeper := strings.Cut(held, "/")
 	if !ok || !deeper {
-		return
+		return false
 	}
 	stop := filepath.Join(root, HoldingDir, day)
 	// A link goes as the link; the file it points at stays.
@@ -77,7 +80,7 @@ func DropHeld(ctx context.Context, s *database.Store, fileID int64, subs []strin
 		return true
 	}
 	if !remove(rel) {
-		return
+		return false
 	}
 	for _, sub := range subs {
 		remove(sub)
@@ -86,4 +89,5 @@ func DropHeld(ctx context.Context, s *database.Store, fileID int64, subs []strin
 	if err := s.Write(ctx, func(tx *sql.Tx) error { return mediafiles.MarkFileGoneTx(tx, fileID, gone, time.Now(), by) }); err != nil {
 		log.Printf("importer: noting %s as deleted: %v", rel, err)
 	}
+	return true
 }

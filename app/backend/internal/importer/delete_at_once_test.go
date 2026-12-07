@@ -27,6 +27,10 @@ func TestUpgradeDeletesOldCopyAtOnce(t *testing.T) {
 		if imp, err := (&Importer{Store: w.s}).Import(ctx, w.dlID, false, domain.System); err != nil || imp.State != "done" {
 			t.Fatalf("%v %+v", err, imp)
 		}
+		var said int
+		if err := w.s.ReadEvents().QueryRowContext(ctx, "SELECT count(*) FROM events WHERE kind = 'file_replaced' AND json_extract(data, '$.deleted') = 1").Scan(&said); err != nil || (said == 1) != on {
+			t.Fatalf("at once %v: Event says deleted %d times (%v)", on, said, err)
+		}
 		old := 0
 		_ = filepath.WalkDir(w.lib, func(p string, d fs.DirEntry, err error) error {
 			if err == nil && !d.IsDir() && d.Name() == "Dune.Part.Two.2024.720p.HDTV.x264-OTHER.mkv" {

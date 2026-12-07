@@ -451,6 +451,7 @@ func removeEmptyTree(dir string) {
 // row moves first: a stop between the two leaves the file where it was,
 // never lost. On a failure the rest stay and are listed as kept.
 func (s *Service) holdFiles(ctx context.Context, p *RemovePlan, titleID int64, by domain.Actor) error {
+	atOnce := p.DeleteAtOnce
 	for i, h := range p.Held {
 		err := s.Store.Write(ctx, func(tx *sql.Tx) error {
 			_, err := tx.Exec("UPDATE files SET state = 'gone', relative_path = ?, updated_at = ?, updated_by = ? WHERE id = ?",
@@ -549,13 +550,16 @@ func (s *Service) holdFiles(ctx context.Context, p *RemovePlan, titleID int64, b
 			}
 			return nil
 		})
-		summary := "Moved " + filepath.Base(h.Path) + " to the holding folder"
-		if p.DeleteAtOnce {
-			summary = "Deleted " + filepath.Base(h.Path) + " for good"
+		e := &domain.Event{Actor: by, Kind: domain.EventFileHeld, TitleID: &titleID, Summary: "Moved " + filepath.Base(h.Path) + " to the holding folder",
+			Data: map[string]any{"file_id": h.FileID, "from": h.Path, "to": h.To, "episodes": h.Episodes, "subtitles": subs}, GroupKey: GroupKey(titleID)}
+		switch {
+		case !atOnce:
+		case importer.DropHeld(ctx, s.Store, h.FileID, subs, by):
+			e.Summary, e.Data["deleted"] = "Deleted "+filepath.Base(h.Path)+" for good", true
+		default:
+			p.DeleteAtOnce = false // it waits in Recently deleted, so Undo is offered
 		}
-		s.Emit(ctx, &domain.Event{Actor: by, Kind: domain.EventFileHeld, TitleID: &titleID, Summary: summary,
-			Data: map[string]any{"file_id": h.FileID, "from": h.Path, "to": h.To, "episodes": h.Episodes, "subtitles": subs}, GroupKey: GroupKey(titleID)})
-		importer.DropHeld(ctx, s.Store, h.FileID, subs, by)
+		s.Emit(ctx, e)
 	}
 	return nil
 }
