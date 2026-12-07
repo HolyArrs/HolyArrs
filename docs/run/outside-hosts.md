@@ -59,7 +59,7 @@ When someone opens a show's season in a language other than English, the season 
 | Your own keys | Never the metadata server. `api.themoviedb.org` and `image.tmdb.org` (with a TMDB token), `api.tvmaze.com`, `static.tvmaze.com`, `musicbrainz.org`, `api.deezer.com`, `en.wikipedia.org`, `www.youtube.com`; `api.mdblist.com` and `webservice.fanart.tv`/`assets.fanart.tv` with those keys; TheTVDB and OMDb with their keys |
 | Off | None. Pictures and details already saved keep showing |
 
-Music charts, new music rows, streaming Top 10s, Wikipedia facts and anime maps come only from the metadata server, so they are off with your own keys.
+Artist pictures, album covers, music charts, new music rows, streaming Top 10s, Wikipedia facts and anime maps come only from the metadata server, so they are off with your own keys.
 
 ## Your own TMDB key and the metadata server
 
