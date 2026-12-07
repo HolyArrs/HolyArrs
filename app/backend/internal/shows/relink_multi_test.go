@@ -15,9 +15,9 @@ import (
 
 // A double file adopted before "1x01-02" was read as two episodes (#1605)
 // stays on its first episode through rescans; the one-time repair adds the
-// second, and leaves an episode that is downloading alone.
+// second, and leaves alone an episode that is downloading or has its own file.
 func TestRelinkMultiEpisode(t *testing.T) {
-	for _, busy := range []bool{false, true} {
+	for _, then := range []string{"empty", "downloading", "own file"} {
 		svc, s, _, _ := addShowService(t)
 		ctx := context.Background()
 		lf := addShowFolder(t, s)
@@ -40,10 +40,14 @@ func TestRelinkMultiEpisode(t *testing.T) {
 		if err := s.Write(ctx, execTx("UPDATE slots SET file_id = NULL, state = 'wanted', good_enough = 0 WHERE id = ?", second)); err != nil {
 			t.Fatal(err)
 		}
-		if busy {
+		if then == "downloading" {
 			if err := s.Write(ctx, execTx("UPDATE slots SET state = 'downloading' WHERE id = ?", second)); err != nil {
 				t.Fatal(err)
 			}
+		}
+		if then == "own file" {
+			// The second episode got a copy of its own since.
+			writeFile(t, filepath.Join(lf.Path, "Lab Show (2025)", "Season 1", "Lab Show - S01E02.mkv"), "b")
 		}
 		if _, err := svc.Rescan(ctx, domain.System); err != nil {
 			t.Fatal(err)
@@ -55,9 +59,14 @@ func TestRelinkMultiEpisode(t *testing.T) {
 		}
 		slots := fileRow(t, s, fid).SlotIDs
 		ep := episodes(t, s, id)["S01E02"]
-		if busy {
-			if n != 0 || !slices.Equal(slots, []int64{first}) || ep.State != mediafiles.SlotDownloading {
-				t.Fatalf("busy episode: n %d slots %v state %s", n, slots, ep.State)
+		if then != "empty" {
+			var other int64
+			if err := s.Read().QueryRow("SELECT coalesce(file_id, 0) FROM slots WHERE id = ?", second).Scan(&other); err != nil {
+				t.Fatal(err)
+			}
+			if n != 0 || !slices.Equal(slots, []int64{first}) || other == fid ||
+				then == "downloading" && ep.State != mediafiles.SlotDownloading || then == "own file" && other == 0 {
+				t.Fatalf("%s: n %d slots %v state %s file %d", then, n, slots, ep.State, other)
 			}
 			continue
 		}

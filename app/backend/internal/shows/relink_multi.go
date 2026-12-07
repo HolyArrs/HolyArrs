@@ -10,6 +10,7 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/downloads"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
@@ -73,6 +74,12 @@ func (s *Service) relinkVersion(ctx context.Context, v mediafiles.Version) (int,
 			names = append(names, *f.ReleaseName+path.Ext(f.RelativePath))
 		}
 		for _, name := range names {
+			// Only a name with more numbers than the file fills is matched:
+			// matching every file of a long show would be slow.
+			p := releasename.Parse(path.Base(name), releasename.Hints{Size: f.Size, Show: true})
+			if p.Show == nil || len(p.Show.Episodes) <= len(f.SlotIDs) {
+				continue
+			}
 			af := mapEpisodeFiles([]library.AdoptVideo{{Path: name, Size: f.Size}}, sh, order)[0]
 			if len(af.Keys) <= len(f.SlotIDs) {
 				continue
