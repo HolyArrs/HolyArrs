@@ -254,6 +254,8 @@ func Parse(name string, h Hints) Result {
 		switch {
 		case exeExt[ext]:
 			sawExe = true
+		case (ext == "ts" || ext == "m2ts") && videoExt[strings.ToLower(s[strings.LastIndexByte(s[:i], '.')+1:i])]:
+			// "x.mkv.ts" (#1615): the ".ts" is an extension, not telesync.
 		case videoExt[ext]:
 			if sawExe {
 				flags["double_extension"] = true

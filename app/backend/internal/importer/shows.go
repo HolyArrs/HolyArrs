@@ -48,8 +48,7 @@ func (t ShowTarget) episodePath(p releasename.Result, source string, eps []Episo
 		ns = *t.Naming
 	}
 	ns = ns.For(mediafiles.PartShows)
-	ext := filepath.Ext(source)
-	base := strings.TrimSuffix(filepath.Base(source), ext)
+	base, ext := libraryExt(source)
 	release, p := t.episodeName(source, p)
 	if t.ByOrder {
 		eps = NamedEpisodes(eps)
