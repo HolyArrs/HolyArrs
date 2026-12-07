@@ -16,7 +16,7 @@ export const DESK_OPTIONS = {
 // Public Roadmap field: the stage only, without who answers next.
 export const ROADMAP_FIELD = 'IFSS_kgDOAwfbSA';
 export const ROADMAP_OPTIONS = {
-  Fixing: 'IFSSO_kgDOBU6cng',
+  Scheduled: 'IFSSO_kgDOBU6cng',
   Bugs: 'IFSSO_kgDOBU6cnw',
   Planned: 'IFSSO_kgDOBU6coA',
   Voting: 'IFSSO_kgDOBU6coQ',
@@ -82,6 +82,9 @@ function openDesk(issue, labels) {
   return stageColumn(issue, labels);
 }
 
+// The public Roadmap says Scheduled where the Desk says Fixing: a release holds features too (Luis 2026-12-06).
+const publicStage = (s) => (s === 'Fixing' ? 'Scheduled' : s);
+
 // Rows 5-8 only: also the public Roadmap value of an open issue.
 function stageColumn(issue, labels) {
   const has = (l) => labels.includes(l);
@@ -127,7 +130,7 @@ export function decide(issue, now = new Date()) {
     const labels = issue.labels.filter((l) => !STAGES.has(l)).concat(want);
     out.desk = openDesk(issue, labels);
     // Not triaged yet: no public stage; the Roadmap shows it under New (Luis 2026-12-06).
-    out.roadmap = out.desk === 'New' ? null : stageColumn(issue, labels); // never held by a hand move
+    out.roadmap = out.desk === 'New' ? null : publicStage(stageColumn(issue, labels)); // never held by a hand move
     // Row 18: CoderLuii moved the card after the last comment; keep it.
     const last = issue.lastComment?.createdAt;
     // A linked PR opening (force) still moves it.

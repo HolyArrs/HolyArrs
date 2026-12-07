@@ -209,12 +209,12 @@ const roadmap = (issue) => decide(issue, NOW).roadmap;
 test('test_roadmap_options_match', async () => {
   const { ROADMAP_OPTIONS, ROADMAP_FIELD } = await import('./decide.mjs');
   assert.equal(ROADMAP_FIELD, 'IFSS_kgDOAwfbSA');
-  assert.deepEqual(ROADMAP_OPTIONS, { Fixing: 'IFSSO_kgDOBU6cng', Bugs: 'IFSSO_kgDOBU6cnw', Planned: 'IFSSO_kgDOBU6coA', Voting: 'IFSSO_kgDOBU6coQ' });
+  assert.deepEqual(ROADMAP_OPTIONS, { Scheduled: 'IFSSO_kgDOBU6cng', Bugs: 'IFSSO_kgDOBU6cnw', Planned: 'IFSSO_kgDOBU6coA', Voting: 'IFSSO_kgDOBU6coQ' });
 });
 test('test_roadmap_reply_on_release_milestone_is_fixing', () => {
   const d = decide(base({ milestone: '1.3.30', lastComment: them() }), NOW);
   assert.equal(d.desk, 'Reply');
-  assert.equal(d.roadmap, 'Fixing');
+  assert.equal(d.roadmap, 'Scheduled');
 });
 test('test_roadmap_untriaged_has_no_public_stage', () => {
   const d = decide(base({ type: null }), NOW);
@@ -229,16 +229,16 @@ test('test_roadmap_needs_info_bug_is_bugs', () => {
 test('test_roadmap_voting_and_planned', () => {
   assert.equal(roadmap(base({ type: 'Feature', labels: ['🗳 Voting'] })), 'Voting');
   assert.equal(roadmap(base({ type: 'Feature', labels: ['🗓 Planned'] })), 'Planned');
-  assert.equal(roadmap(base({ labels: ['🔨 Building'] })), 'Fixing');
+  assert.equal(roadmap(base({ labels: ['🔨 Building'] })), 'Scheduled');
 });
 test('test_roadmap_closed_is_cleared', () => {
-  assert.equal(roadmap(closed('COMPLETED', { currentRoadmap: 'Fixing' })), null);
+  assert.equal(roadmap(closed('COMPLETED', { currentRoadmap: 'Scheduled' })), null);
   assert.equal(roadmap(closed('NOT_PLANNED', { closedAt: daysAgo(40), lastComment: them('x', daysAgo(35)) })), null);
 });
 test('test_roadmap_not_frozen_by_hand_moved_desk', () => {
   const d = decide(base({ labels: ['🔧 Fixing'], currentDesk: 'Planned', currentRoadmap: 'Planned', lastComment: them('ok', daysAgo(3)), lastManualDeskAt: daysAgo(2) }), NOW);
   assert.equal(d.desk, undefined);
-  assert.equal(d.roadmap, 'Fixing');
+  assert.equal(d.roadmap, 'Scheduled');
 });
 test('test_roadmap_unknown_value_untouched', () => {
   const d = decide(base({ currentRoadmap: 'Someday' }), NOW);

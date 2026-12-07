@@ -32,10 +32,11 @@ export function place(item) {
   if (item.closedReply) return { dashboard: 'Reply', roadmap: null, fieldOnly: false };
   if (item.isPR) {
     const release = isRelease(item.milestone);
-    return { dashboard: release ? 'Fixing' : 'New', roadmap: release ? 'Fixing' : 'In review', fieldOnly: false };
+    return { dashboard: release ? 'Fixing' : 'New', roadmap: item.private ? null : release ? 'Scheduled' : 'New', fieldOnly: false };
   }
   // The public Roadmap shows every open issue: untriaged ones under New (Luis 2026-12-06).
-  const roadmap = item.roadmap ?? (!item.desk || item.desk === 'New' ? 'New' : null);
+  // Private repos (security-advisory forks and the like) never reach the public Roadmap.
+  const roadmap = item.private ? null : item.roadmap ?? (!item.desk || item.desk === 'New' ? 'New' : null);
   return { dashboard: item.desk ?? 'New', roadmap, fieldOnly: false };
 }
 
@@ -61,9 +62,9 @@ export function plan(openItems, current, which) {
 
 const SEARCH = `query($q:String!,$cursor:String){ rateLimit{remaining} search(type:ISSUE,query:$q,first:50,after:$cursor){ pageInfo{hasNextPage endCursor} nodes{
   __typename
-  ... on Issue { id number repository{nameWithOwner} milestone{title state}
+  ... on Issue { id number repository{nameWithOwner isPrivate} milestone{title state}
     issueFieldValues(first:10){ nodes{ ... on IssueFieldSingleSelectValue { name field { ... on IssueFieldSingleSelect { id } } } } } }
-  ... on PullRequest { id number repository{nameWithOwner} milestone{title state} } } } }`;
+  ... on PullRequest { id number repository{nameWithOwner isPrivate} milestone{title state} } } } }`;
 const PROJECT = `query($org:String!,$n:Int!,$cursor:String){ organization(login:$org){ projectV2(number:$n){ id
   field(name:"Status"){ ... on ProjectV2SingleSelectField { id options{ id name } } }
   items(first:100,after:$cursor){ pageInfo{hasNextPage endCursor} nodes{ id
@@ -95,7 +96,7 @@ export async function listOpen(github, q = `org:${ORG} is:open`) {
       if (!n?.id) continue;
       const vals = n.issueFieldValues?.nodes ?? [];
       out.push({
-        id: n.id, label: labelOf(n), repo: n.repository?.nameWithOwner ?? null, isPR: n.__typename === 'PullRequest', milestone: n.milestone ?? null,
+        id: n.id, label: labelOf(n), repo: n.repository?.nameWithOwner ?? null, private: n.repository?.isPrivate !== false, isPR: n.__typename === 'PullRequest', milestone: n.milestone ?? null,
         desk: vals.find((v) => v?.field?.id === DESK_FIELD)?.name ?? null,
         roadmap: vals.find((v) => v?.field?.id === ROADMAP_FIELD)?.name ?? null,
       });
