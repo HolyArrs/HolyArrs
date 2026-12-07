@@ -113,14 +113,14 @@ var roots = []string{
 	// the old-app API, below /sonarr/ and /radarr/
 	"calendar", "command", "config", "customformat", "delayprofile", "episode", "exclusions", "importlistexclusion",
 	"indexer", "languageprofile", "mediacover", "movie", "notification", "qualitydefinition", "qualityprofile",
-	"queue", "rootfolder", "series", "system", "tag", "wanted", "health", "history", "diskspace", "customfilter", "episodefile", "seasonpass",
+	"artist", "queue", "rootfolder", "series", "system", "tag", "wanted", "health", "history", "diskspace", "customfilter", "episodefile", "seasonpass",
 	"release", "blocklist", "log", "update", "moviefile",
 }
 
 // adminPrefixes cover sign-in, people, keys and the whole app.
 var adminPrefixes = []string{
 	"/api/v1/auth", "/api/v1/users", "/api/v1/backups", "/api/v1/app", "/api/v1/system", "/api/v1/data-packs", "/api/v1/plugins",
-	"/api/v1/plugin-images", "/api/v1/migrate", "/api/v1/logs", "/api/v1/support", "/api/v1/parts", "/api/v1/stages", "/api/v1/links",
+	"/api/v1/plugin-images", "/api/v1/migrate", "/api/v1/logs", "/api/v1/storage", "/api/v1/support", "/api/v1/parts", "/api/v1/stages", "/api/v1/links",
 	"/api/v1/settings/old-app-api/keys", "/api/v1/settings/import-secrets", "/api/v1/settings/url-base",
 	"/oauth", "/.well-known", "/invite", "/login", "/plex-done", "/system", "/health",
 }

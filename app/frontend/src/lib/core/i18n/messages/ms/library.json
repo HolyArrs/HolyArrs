@@ -511,5 +511,6 @@
 	"library.deleted.deletedMany": "{n} fail dipadam",
 	"library.deleted.deleteFailed": "Fail tidak dapat dipadam",
 	"library.import.seasonsHave": "Episod yang saya ada, serta yang akan datang",
-	"library.import.seasonsHaveHelp": "Episod yang anda sudah ada terus mendapat salinan lebih baik, serta semua yang ditayangkan mulai hari ini. Episod lama yang tiada tidak dicari."
+	"library.import.seasonsHaveHelp": "Episod yang anda sudah ada terus mendapat salinan lebih baik, serta semua yang ditayangkan mulai hari ini. Episod lama yang tiada tidak dicari.",
+	"library.import.keepOff": "Semuanya masuk dengan \"Kekalkan terkini\" dimatikan, seperti yang ditetapkan dalam <a>Lalai filem dan TV</a>."
 }

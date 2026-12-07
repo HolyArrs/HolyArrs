@@ -18,7 +18,7 @@ const MAIN = 'HolyArrs/HolyArrs';
 test('test_pr_shows_on_both_projects', () => {
   assert.deepEqual(place({ isPR: true, milestone: null }), { dashboard: 'New', roadmap: 'New', fieldOnly: false });
   assert.deepEqual(place({ isPR: true, milestone: { title: 'Later', state: 'OPEN' } }), { dashboard: 'New', roadmap: 'New', fieldOnly: false });
-  assert.deepEqual(place({ isPR: true, milestone: rel }), { dashboard: 'Fixing', roadmap: 'Scheduled', fieldOnly: false });
+  assert.deepEqual(place({ isPR: true, milestone: rel }), { dashboard: 'Scheduled', roadmap: 'Scheduled', fieldOnly: false });
 });
 
 test('test_main_repo_issue_mirrors_fields', () => {
@@ -27,7 +27,7 @@ test('test_main_repo_issue_mirrors_fields', () => {
 });
 
 test('test_other_repo_issue_follows_fields_by_status', () => {
-  assert.deepEqual(place({ isPR: false, repo: 'HolyArrs/HolyArrs-Plugins', desk: 'Reply', roadmap: null }), { dashboard: 'Reply', roadmap: null, fieldOnly: false });
+  assert.deepEqual(place({ isPR: false, repo: 'HolyArrs/HolyArrs-Plugins', desk: 'Reply', roadmap: null }), { dashboard: 'Reply', roadmap: 'New', fieldOnly: false }); // every open public issue shows on the Roadmap
   assert.deepEqual(place({ isPR: false, repo: 'HolyArrs/HolyArrs-Plugins', desk: null, roadmap: null }), { dashboard: 'New', roadmap: 'New', fieldOnly: false });
 });
 
@@ -41,7 +41,7 @@ test('test_roadmap_status_mirrors_roadmap_field', () => {
   const current = [
     { itemId: 'iD', contentId: 'D', open: true, status: 'Planned' },
     { itemId: 'iB', contentId: 'B', open: true, status: 'In review' },
-    { itemId: 'iX', contentId: 'X', open: false, status: 'Fixing', label: 'x' },
+    { itemId: 'iX', contentId: 'X', open: false, status: 'Scheduled', label: 'x' },
     { itemId: 'iY', contentId: null, open: null, status: 'Planned' },
   ];
   const p = plan(open, current, 'roadmap');
@@ -63,7 +63,7 @@ test('test_dashboard_status_mirrors_desk_for_every_issue', () => {
   ];
   const p = plan(open, current, 'dashboard');
   assert.deepEqual(p.add.map((x) => [x.contentId, x.status]), [['N', 'New'], ['O', 'Reply']]);
-  assert.deepEqual(p.move.map((x) => [x.itemId, x.status]), [['iM', 'Reply'], ['iB', 'Fixing']]); // Status follows Desk
+  assert.deepEqual(p.move.map((x) => [x.itemId, x.status]), [['iM', 'Reply'], ['iB', 'Scheduled']]); // Status follows Desk
   assert.deepEqual(p.archive, []);
 });
 
@@ -71,9 +71,9 @@ function fake({ deny = false } = {}) {
   const writes = [];
   const project = (n) => ({
     id: `P${n}`,
-    field: { id: `F${n}`, options: ['New', 'Reply', 'Waiting', 'Fixing', 'Bugs', 'Planned', 'Voting', 'In review', 'Scheduled'].map((name) => ({ id: `${n}-${name}`, name })) },
+    field: { id: `F${n}`, options: ['New', 'Reply', 'Waiting', 'Scheduled', 'Bugs', 'Planned', 'Voting', 'In review', 'Scheduled'].map((name) => ({ id: `${n}-${name}`, name })) },
     items: { pageInfo: { hasNextPage: false }, nodes: [
-      { id: `${n}-old`, fieldValueByName: { name: 'Fixing' }, content: { __typename: 'Issue', id: 'OLD', number: 9, state: 'CLOSED', repository: { nameWithOwner: 'HolyArrs/HolyArrs' } } },
+      { id: `${n}-old`, fieldValueByName: { name: 'Scheduled' }, content: { __typename: 'Issue', id: 'OLD', number: 9, state: 'CLOSED', repository: { nameWithOwner: 'HolyArrs/HolyArrs' } } },
     ] },
   });
   return {
@@ -138,4 +138,36 @@ test('test_private_repo_never_reaches_roadmap', () => {
   assert.equal(place({ isPR: false, repo: 'HolyArrs/secret', private: true, desk: 'New', roadmap: 'Planned' }).roadmap, null);
   assert.equal(place({ isPR: true, repo: 'HolyArrs/secret', private: true, milestone: rel }).roadmap, null);
   assert.equal(place({ isPR: false, repo: 'HolyArrs/secret', private: true, desk: 'Reply', roadmap: null }).dashboard, 'Reply');
+});
+
+test('test_roadmap_drops_open_card_that_no_longer_belongs', () => {
+  const open = [{ id: 'P', isPR: false, repo: 'HolyArrs/secret', private: true, desk: 'Bugs', roadmap: 'Bugs', label: 'p' }];
+  const current = [
+    { itemId: 'iP', contentId: 'P', open: true, status: 'Bugs', label: 'p' },
+    { itemId: 'iD', contentId: null, open: null, status: 'Planned' }, // draft card stays
+  ];
+  assert.deepEqual(plan(open, current, 'roadmap').archive.map((x) => x.itemId), ['iP']);
+  assert.deepEqual(plan(open, current, 'dashboard').archive, []);
+});
+
+test('test_public_issue_with_no_roadmap_value_shows_new', () => {
+  assert.equal(place({ isPR: false, repo: MAIN, desk: 'Planned', roadmap: null }).roadmap, 'New');
+  assert.equal(place({ isPR: false, repo: MAIN, desk: 'Waiting', roadmap: null }).roadmap, 'New');
+});
+
+test('test_unknown_status_skips_item_not_whole_sync', async () => {
+  const { syncProjects } = await import('./projects.mjs');
+  const opts = [{ id: 'oN', name: 'New' }, { id: 'oR', name: 'Reply' }];
+  const github = { graphql: async (q, v) => {
+    if (q.includes('search(')) return { rateLimit: { remaining: 5000 }, search: { pageInfo: { hasNextPage: false }, nodes: v.q.includes('is:closed') ? [] : [
+      { __typename: 'Issue', id: 'I1', number: 1, repository: { nameWithOwner: MAIN, isPrivate: false }, issueFieldValues: { nodes: [{ name: 'Later', field: { id: DESK_FIELD } }] } },
+      { __typename: 'Issue', id: 'I2', number: 2, repository: { nameWithOwner: MAIN, isPrivate: false }, issueFieldValues: { nodes: [] } },
+    ] } };
+    if (q.includes('projectV2(number')) return { organization: { projectV2: { id: 'P', field: { id: 'F', options: opts }, items: { pageInfo: { hasNextPage: false }, nodes: [] } } } };
+    throw new Error('dry run must not write');
+  } };
+  const logs = [];
+  const r = await syncProjects(github, { dry: true, log: (s) => logs.push(s) });
+  assert.equal(r.Dashboard.added, 1); // I2 added; I1 skipped
+  assert.ok(logs.some((l) => /skip .*#1, no Status option "Later"/.test(l)));
 });

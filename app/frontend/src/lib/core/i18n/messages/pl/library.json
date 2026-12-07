@@ -511,5 +511,6 @@
 	"library.deleted.deletedMany": "Usunięte pliki: {n}",
 	"library.deleted.deleteFailed": "Nie udało się usunąć plików",
 	"library.import.seasonsHave": "Odcinki, które mam, i przyszłe",
-	"library.import.seasonsHaveHelp": "Odcinki, które już masz, dalej dostają lepsze kopie, plus wszystko, co wychodzi od dziś. Brakujące starsze odcinki nie są wyszukiwane."
+	"library.import.seasonsHaveHelp": "Odcinki, które już masz, dalej dostają lepsze kopie, plus wszystko, co wychodzi od dziś. Brakujące starsze odcinki nie są wyszukiwane.",
+	"library.import.keepOff": "Trafiają z wyłączonym „Śledź nowości”, tak jak ustawiono w <a>Domyślne dla filmów i seriali</a>."
 }

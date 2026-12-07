@@ -263,6 +263,8 @@ export interface FileRules {
 	skip_free_space_check: boolean;
 	unkeep_deleted_movies: boolean;
 	unkeep_deleted_episodes: boolean;
+	look_again_deleted_movies: boolean;
+	look_again_deleted_episodes: boolean;
 	/** Which ID files each show and movie folder gets, so a media server matches it by id. */
 	id_files: 'off' | 'plex' | 'nfo' | 'both';
 }
@@ -304,6 +306,25 @@ export const illegalChoices: [string, string][] = [
 	pair('replace', 'mediafiles.naming.illegalReplace'),
 	pair('remove', 'mediafiles.naming.illegalRemove')
 ];
+
+/** What a rescan does with a movie or an episode whose file is gone from disk. */
+export type DeletedChoice = 'leave' | 'stop' | 'look_again';
+
+export const deletedChoices: [string, string][] = [
+	pair('leave', 'settings.naming.deletedLeave'),
+	pair('stop', 'settings.naming.deletedStop'),
+	pair('look_again', 'settings.naming.deletedLookAgain')
+];
+
+// The server keeps the choice as two switches per kind, never both on.
+export function deletedChoice(fr: FileRules, kind: 'movies' | 'episodes'): DeletedChoice {
+	if (fr[`unkeep_deleted_${kind}`]) return 'stop';
+	return fr[`look_again_deleted_${kind}`] ? 'look_again' : 'leave';
+}
+
+export function withDeletedChoice(fr: FileRules, kind: 'movies' | 'episodes', choice: DeletedChoice): FileRules {
+	return { ...fr, [`unkeep_deleted_${kind}`]: choice === 'stop', [`look_again_deleted_${kind}`]: choice === 'look_again' };
+}
 
 // Display order of adopt groups: the status, its label and a line explaining it ({word} is the shelf kind).
 const groupOrder: [AdoptStatus, string, string][] = [

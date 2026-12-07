@@ -138,6 +138,8 @@ Searching and adding titles, the calendar, the download list, History, episode f
 
 The Radarr side answers the same lists as the Sonarr side: movies with no file (`/wanted/missing`), movies by release date (`/calendar`), the download list (`/queue/details`), its counts (`/queue/status`) and what is wrong (`/health`). Lists show 10 per page. A movie that is not out yet is listed as missing too, as in Radarr. The Homepage Radarr widget asks for the movies and the download list and its counts each time it draws, and HolyArrs answers all of them. It has not been tried against HolyArrs itself yet.
 
+For the Lidarr widget, use `http://your-server:6262/lidarr` and the Lidarr-side key. The widget shows the Library artist count, wanted album count, and music download count.
+
 ### Monitoring
 
 - To see if HolyArrs is up, point Uptime Kuma or another monitor at `/healthz` on the main address. It answers without a key.

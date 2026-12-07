@@ -370,6 +370,7 @@ func (a MusicAlbumPlan) label() string {
 type FileRulesPlan struct {
 	Kind          string `json:"kind"` // movie or show
 	UnkeepDeleted bool   `json:"unkeep_deleted"`
+	LookAgain     bool   `json:"look_again,omitempty"` // only in what undo puts back
 }
 
 // TurnDownPlan is one release on the old app's blocklist, for the Turned

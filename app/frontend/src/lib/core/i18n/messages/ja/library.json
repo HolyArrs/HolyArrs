@@ -511,5 +511,6 @@
 	"library.deleted.deletedMany": "{n} 個のファイルを削除しました",
 	"library.deleted.deleteFailed": "ファイルを削除できませんでした",
 	"library.import.seasonsHave": "持っているエピソードとこれからのもの",
-	"library.import.seasonsHaveHelp": "手元のエピソードはより良いコピーに更新され続け、今日以降に放送されるものもすべて対象です。足りない過去のエピソードは検索しません。"
+	"library.import.seasonsHaveHelp": "手元のエピソードはより良いコピーに更新され続け、今日以降に放送されるものもすべて対象です。足りない過去のエピソードは検索しません。",
+	"library.import.keepOff": "<a>映画と TV の初期設定</a>の設定どおり、「最新に保つ」がオフの状態で追加されます。"
 }

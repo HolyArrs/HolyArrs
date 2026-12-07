@@ -511,5 +511,6 @@
 	"library.deleted.deletedMany": "Smazané soubory: {n}",
 	"library.deleted.deleteFailed": "Soubory se nepodařilo smazat",
 	"library.import.seasonsHave": "Díly, které mám, a budoucí",
-	"library.import.seasonsHaveHelp": "Díly, které už máte, dál dostávají lepší kopie, plus vše, co se vysílá od dneška. Chybějící starší díly se nehledají."
+	"library.import.seasonsHaveHelp": "Díly, které už máte, dál dostávají lepší kopie, plus vše, co se vysílá od dneška. Chybějící starší díly se nehledají.",
+	"library.import.keepOff": "Přidají se s vypnutým „Udržovat aktuální“, jak je nastaveno v <a>Výchozí nastavení filmů a seriálů</a>."
 }

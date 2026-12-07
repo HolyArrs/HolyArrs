@@ -66,11 +66,15 @@ type ArtworkCache struct {
 // come from TVmaze); matched as an exact https prefix.
 const TVMazeImages = "https://static.tvmaze.com/"
 
+// TVDBImages is TheTVDB's picture host (posters for shows whose details
+// come from TheTVDB, #1488); matched as an exact https prefix.
+const TVDBImages = "https://artworks.thetvdb.com/"
+
 // PictureSources is the app's ArtworkCache.Allowed list for the metadata
 // server at server: TMDB, the server's own pictures, its older picture
-// address and TVmaze.
+// address, TVmaze and TheTVDB.
 func PictureSources(server string) []string {
-	return []string{metadata.ImageBase + "/", server + "/v1/img/", metadata.OldPictures(server), TVMazeImages}
+	return []string{metadata.ImageBase + "/", server + "/v1/img/", metadata.OldPictures(server), TVMazeImages, TVDBImages}
 }
 
 // ErrArtworkURL means a picture URL is not from an allowed place.

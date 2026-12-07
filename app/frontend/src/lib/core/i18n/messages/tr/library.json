@@ -511,5 +511,6 @@
 	"library.deleted.deletedMany": "{n} dosya silindi",
 	"library.deleted.deleteFailed": "Dosyalar silinemedi",
 	"library.import.seasonsHave": "Elimdeki bölümler, artı gelecekler",
-	"library.import.seasonsHaveHelp": "Elinizdeki bölümler daha iyi kopyalar almaya devam eder, artı bugünden itibaren yayınlanan her şey. Eksik eski bölümler aranmaz."
+	"library.import.seasonsHaveHelp": "Elinizdeki bölümler daha iyi kopyalar almaya devam eder, artı bugünden itibaren yayınlanan her şey. Eksik eski bölümler aranmaz.",
+	"library.import.keepOff": "<a>Film ve dizi varsayılanları</a> ayarına göre “Güncel tut” kapalı olarak eklenirler."
 }

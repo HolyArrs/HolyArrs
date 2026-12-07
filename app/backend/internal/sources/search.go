@@ -16,6 +16,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasepolicy"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
@@ -47,6 +48,13 @@ type Searcher struct {
 	Scrape ScrapeFunc
 	// LinkHash reads a torrent link and says its info hash and whether it is private. It lets the seeder check learn the hash of a listing that gave none (sources cannot import the code that reads torrent links, so main sets it). Nil: such listings are not checked.
 	LinkHash func(ctx context.Context, link string, src domain.Source) (hash string, private bool, err error)
+	// ReleasePolicy asks a release-policy provider plugin (by plugin id) about one
+	// batch of candidates; active is asked right before each job goes out, and a false stops the lookup. Nil means no provider is wired: every profile
+	// follows the stock picker.
+	ReleasePolicy func(ctx context.Context, provider string, req releasepolicy.Request, active func() bool) (releasepolicy.Answer, error)
+	// ReleasePolicyLive says the provider is still installed, granted and
+	// enabled. Checked just before a pick it shaped settles. Nil means yes.
+	ReleasePolicyLive func(provider string) bool
 
 	mu         sync.Mutex
 	clients    map[int64]*Client
@@ -274,6 +282,11 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 	if v, ok := r.Job.Params["choose"].(bool); ok && !v {
 		show = true
 	}
+	// A look-only Library folder never takes a download: only a search that lists Releases runs for it.
+	if !show && mediafiles.SlotLookOnly(ctx, s.Store.Read(), slotID) {
+		r.SetResult(map[string]any{"skipped": mediafiles.ErrLookOnly.Error()})
+		return nil
+	}
 	from := c.sl.State
 	// Only an automatic search about to look for an empty episode is held.
 	if !handSearch && !show && (from == mediafiles.SlotWanted || from == mediafiles.SlotStalled || from == mediafiles.SlotFailed ||
@@ -485,7 +498,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 		r.SetResult(result)
 	case winner >= 0 && vs[winner].Outcome == "chosen":
 		name := all[winner].item.Title
-		if err := s.settleChosenMany(ctx, pickSlots, ids[winner], name, by); errors.Is(err, ErrBusy) {
+		if err := s.settleChosenMany(guarded(ctx, vs[winner]), pickSlots, ids[winner], name, by); errors.Is(err, ErrBusy) {
 			result["skipped"] = err.Error()
 			r.SetResult(result)
 			return nil
@@ -505,7 +518,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 		}
 	case winner >= 0 && vs[winner].Outcome == "held":
 		name := all[winner].item.Title
-		if err := s.settleHeldMany(ctx, pickSlots, ids[winner], name, *vs[winner].HoldUntil, by); errors.Is(err, ErrBusy) {
+		if err := s.settleHeldFor(ctx, pickSlots, ids[winner], name, vs[winner], by); errors.Is(err, ErrBusy) {
 			result["skipped"] = err.Error()
 			r.SetResult(result)
 			return nil

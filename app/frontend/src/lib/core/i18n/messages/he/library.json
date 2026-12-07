@@ -511,5 +511,6 @@
 	"library.deleted.deletedMany": "{n} קבצים נמחקו",
 	"library.deleted.deleteFailed": "לא ניתן היה למחוק את הקבצים",
 	"library.import.seasonsHave": "פרקים שיש לי, ועוד העתידיים",
-	"library.import.seasonsHaveHelp": "פרקים שכבר יש לך ממשיכים לקבל עותקים טובים יותר, ועוד כל מה שישודר מהיום. פרקים ישנים חסרים לא מחפשים."
+	"library.import.seasonsHaveHelp": "פרקים שכבר יש לך ממשיכים לקבל עותקים טובים יותר, ועוד כל מה שישודר מהיום. פרקים ישנים חסרים לא מחפשים.",
+	"library.import.keepOff": "הם נכנסים כש״שמור מעודכן״ כבוי, כפי שהוגדר ב<a>ברירות מחדל לסרטים וסדרות</a>."
 }

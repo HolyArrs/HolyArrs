@@ -25,18 +25,18 @@ export const MAIN_REPO = `${ORG}/HolyArrs`;
 // Where one open issue or pull request belongs. Pure.
 // Returns { dashboard, roadmap, fieldOnly }; null = not on that project.
 // fieldOnly: on the Roadmap, add the card but never set or move its Status.
-// The Dashboard Status always mirrors Desk, so issues and PRs group together (Luis 2026-12-06).
+// The Dashboard Status always mirrors Desk, so issues and PRs group together.
 export function place(item) {
   // A closed issue whose Desk is still Reply is waiting on an answer: it stays on
   // the Dashboard with Status Reply, so the board can sort it to the top.
   if (item.closedReply) return { dashboard: 'Reply', roadmap: null, fieldOnly: false };
   if (item.isPR) {
     const release = isRelease(item.milestone);
-    return { dashboard: release ? 'Fixing' : 'New', roadmap: item.private ? null : release ? 'Scheduled' : 'New', fieldOnly: false };
+    return { dashboard: release ? 'Scheduled' : 'New', roadmap: item.private ? null : release ? 'Scheduled' : 'New', fieldOnly: false };
   }
-  // The public Roadmap shows every open issue: untriaged ones under New (Luis 2026-12-06).
+  // The public Roadmap shows every open issue: untriaged ones under New.
   // Private repos (security-advisory forks and the like) never reach the public Roadmap.
-  const roadmap = item.private ? null : item.roadmap ?? (!item.desk || item.desk === 'New' ? 'New' : null);
+  const roadmap = item.private ? null : item.roadmap ?? 'New';
   return { dashboard: item.desk ?? 'New', roadmap, fieldOnly: false };
 }
 
@@ -47,13 +47,21 @@ export function plan(openItems, current, which) {
   const add = [], move = [], archive = [];
   for (const it of openItems) {
     const where = place(it);
-    const fieldOnly = false; // Status mirrors Desk/Roadmap on both projects (Luis 2026-12-06)
+    const fieldOnly = false; // Status mirrors Desk/Roadmap on both projects
     const want = where[which];
     const have = byContent.get(it.id);
     if (!have) { if (want) add.push({ contentId: it.id, status: fieldOnly ? null : want, label: it.label }); continue; }
     if (fieldOnly) continue;
     // An issue with no Roadmap value keeps whatever the Roadmap shows.
     if (want && have.status !== want) move.push({ itemId: have.itemId, status: want, from: have.status, label: it.label });
+  }
+  // The public Roadmap is fail-closed: an open card that no longer belongs there (its repo went private,
+  // or it was added by hand) comes off too. Draft cards (no content) are left alone.
+  if (which === 'roadmap') {
+    const known = new Set(openItems.map((it) => it.id));
+    for (const c of current) {
+      if (c.open && known.has(c.contentId) && !place(openItems.find((it) => it.id === c.contentId)).roadmap) archive.push({ itemId: c.itemId, label: c.label });
+    }
   }
   const keep = new Set(openItems.filter((it) => place(it)[which]).map((it) => it.id));
   for (const c of current) if (c.open === false && !keep.has(c.contentId)) archive.push({ itemId: c.itemId, label: c.label });
@@ -138,11 +146,12 @@ export async function syncProjects(github, { dry = false, log = console.log } = 
   for (const [name, number, which] of [['Dashboard', DASHBOARD, 'dashboard'], ['Roadmap', ROADMAP, 'roadmap']]) {
     const proj = await readProject(github, number);
     const p = plan(open, proj.items, which);
-    const option = (s) => {
-      const id = proj.options[s];
-      if (!id) throw new Error(`${name} has no Status option "${s}"`);
-      return id;
-    };
+    // A Status the project doesn't have (a hand-made Desk value, say) is skipped with a warning,
+    // so one odd item never stops the rest of the sync.
+    const missing = (x) => { if (!x.status || proj.options[x.status]) return false; log(`${name}: skip ${x.label}, no Status option "${x.status}"`); return true; };
+    p.add = p.add.filter((a) => !missing(a));
+    p.move = p.move.filter((m) => !missing(m));
+    const option = (s) => proj.options[s];
     for (const a of p.add) {
       log(`${name}: add ${a.label}${a.status ? ` as ${a.status}` : ''}`);
       if (dry) continue;

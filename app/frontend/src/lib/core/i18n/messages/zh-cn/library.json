@@ -511,5 +511,6 @@
 	"library.deleted.deletedMany": "已删除 {n} 个文件",
 	"library.deleted.deleteFailed": "无法删除这些文件",
 	"library.import.seasonsHave": "我已有的剧集，加上以后的",
-	"library.import.seasonsHaveHelp": "已有的剧集会继续获取更好的版本，再加上从今天起播出的全部内容。缺少的旧剧集不会搜索。"
+	"library.import.seasonsHaveHelp": "已有的剧集会继续获取更好的版本，再加上从今天起播出的全部内容。缺少的旧剧集不会搜索。",
+	"library.import.keepOff": "按照<a>电影和剧集默认设置</a>中的设置，它们加入时“持续追踪”为关闭。"
 }

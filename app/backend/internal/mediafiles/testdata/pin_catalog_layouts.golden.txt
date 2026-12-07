@@ -242,6 +242,7 @@ Tags []string `json:"tags,omitempty"`
 Synced *SyncedProfile `json:"synced,omitempty"`
 EqualSteps [][]string `json:"equal_steps,omitempty"`
 Devices []string `json:"devices,omitempty"`
+ReleasePolicy string `json:"release_policy,omitempty"`
 == OwnTrait
 Meta Meta ``
 Name string `db:"name"`
