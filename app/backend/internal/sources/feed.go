@@ -704,7 +704,9 @@ func (s *Searcher) RetryStartup(ctx context.Context) error {
 	}
 	var wg sync.WaitGroup
 	for _, src := range srcs {
-		if !resting(src) {
+		// Only one that could not be reached: asking again each minute after a
+		// refused sign-in or a block could get the account locked.
+		if !resting(src) || src.State == "paused" && (src.PauseReason == nil || *src.PauseReason != KindDown) {
 			continue
 		}
 		wg.Add(1)

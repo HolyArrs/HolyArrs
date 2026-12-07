@@ -51,6 +51,13 @@ func TestRetryStartup(t *testing.T) {
 	if calls.Load() != 0 {
 		t.Fatal("a Source still waiting was called")
 	}
+	exec(t, f, `UPDATE sources SET pause_reason = 'login_refused'`)
+	waitOver()
+	run()
+	if calls.Load() != 0 {
+		t.Fatal("a refused sign-in was tried again")
+	}
+	exec(t, f, `UPDATE sources SET pause_reason = 'down'`)
 	waitOver()
 	run()
 	if src := read(); calls.Load() == 0 || src.State != "paused" || !src.PausedUntil.After(time.Now()) {
