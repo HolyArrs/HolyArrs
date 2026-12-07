@@ -1,0 +1,81 @@
+package shows
+
+import (
+	"context"
+	"path/filepath"
+	"slices"
+	"strings"
+	"testing"
+
+	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
+)
+
+// A double file adopted before "1x01-02" was read as two episodes (#1605)
+// stays on its first episode through rescans; the one-time repair adds the
+// second, and leaves an episode that is downloading alone.
+func TestRelinkMultiEpisode(t *testing.T) {
+	for _, busy := range []bool{false, true} {
+		svc, s, _, _ := addShowService(t)
+		ctx := context.Background()
+		lf := addShowFolder(t, s)
+		writeFile(t, filepath.Join(lf.Path, "Lab Show (2025)", "Season 1", "Lab Show - 1x01-02 - WEBRip-2160p x265.mkv"), strings.Repeat("a", 300))
+		res, err := svc.Adopt(ctx, lf.ID, []library.AdoptChoice{{Folder: "Lab Show (2025)", ID: "tmdb:100"}}, domain.System)
+		if err != nil || res[0].Error != "" {
+			t.Fatalf("adopt: %+v %v", res, err)
+		}
+		id := res[0].TitleID
+		eps := episodes(t, s, id)
+		first, second := eps["S01E01"].SlotID, eps["S01E02"].SlotID
+		var fid int64
+		if err := s.Read().QueryRow("SELECT file_id FROM slots WHERE id = ?", first).Scan(&fid); err != nil {
+			t.Fatal(err)
+		}
+		// What the old reader left behind.
+		if err := s.Write(ctx, execTx("UPDATE files SET slot_ids = json_array(?) WHERE id = ?", first, fid)); err != nil {
+			t.Fatal(err)
+		}
+		if err := s.Write(ctx, execTx("UPDATE slots SET file_id = NULL, state = 'wanted', good_enough = 0 WHERE id = ?", second)); err != nil {
+			t.Fatal(err)
+		}
+		if busy {
+			if err := s.Write(ctx, execTx("UPDATE slots SET state = 'downloading' WHERE id = ?", second)); err != nil {
+				t.Fatal(err)
+			}
+		}
+		if _, err := svc.Rescan(ctx, domain.System); err != nil {
+			t.Fatal(err)
+		}
+
+		n, err := svc.RelinkMultiEpisode(ctx)
+		if err != nil {
+			t.Fatal(err)
+		}
+		slots := fileRow(t, s, fid).SlotIDs
+		ep := episodes(t, s, id)["S01E02"]
+		if busy {
+			if n != 0 || !slices.Equal(slots, []int64{first}) || ep.State != mediafiles.SlotDownloading {
+				t.Fatalf("busy episode: n %d slots %v state %s", n, slots, ep.State)
+			}
+			continue
+		}
+		if n != 1 || !slices.Equal(slots, []int64{first, second}) || ep.State != episodes(t, s, id)["S01E01"].State {
+			t.Fatalf("n %d slots %v state %s", n, slots, ep.State)
+		}
+		if n, err := svc.RelinkMultiEpisode(ctx); err != nil || n != 0 {
+			t.Fatalf("second run: %d %v", n, err)
+		}
+	}
+}
+
+// The reported name (#1605) gives both episodes, checked by their names.
+func TestMapReportedDoubleFile(t *testing.T) {
+	sh := metadata.Show{Source: "tmdb", Name: "The Expanse", Year: 2015, Episodes: []metadata.Episode{
+		{Season: 1, Number: 9, Name: "Critical Mass"}, {Season: 1, Number: 10, Name: "Leviathan Wakes"}}}
+	f := mapEpisodeFiles([]library.AdoptVideo{{Path: "Stagione 1/The Expanse - 1x09-10 - Critical Mass + Leviathan Wakes - WEBRip-2160p x265.mkv", Size: 1 << 30}}, sh, "aired")[0]
+	if !slices.Equal(f.Keys, [][2]int{{1, 9}, {1, 10}}) {
+		t.Fatalf("%v %s", f.Keys, f.Why)
+	}
+}

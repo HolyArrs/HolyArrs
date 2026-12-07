@@ -545,21 +545,12 @@ func (s *Service) noteLeftAlone(ctx context.Context, lf mediafiles.LibraryFolder
 	}
 }
 
-var errNotLinked = errors.New("not linked")
-
-// recordFoundEpisodes links unknown videos in a show's folder to the
-// episodes their names give while those are all still empty, the way
-// adopting does, and records the others as found Files: shown, never
-// renamed, moved or deleted, and never filling a Slot.
-func (s *Service) recordFoundEpisodes(ctx context.Context, lf mediafiles.LibraryFolder, v mediafiles.Version, known map[string]bool, by domain.Actor) (int, error) {
-	db := s.Store.Read()
-	var t mediafiles.Title
-	if err := database.Get(ctx, db, "titles", v.TitleID, &t); err != nil {
-		return 0, err
-	}
+// storedShow is the show as the Library holds it, for the file matcher: its
+// episodes, the item of each season and episode, and its episode order.
+func storedShow(ctx context.Context, db library.Reader, t mediafiles.Title) (metadata.Show, map[[2]int]int64, string, error) {
 	items, err := database.Select[mediafiles.Item](ctx, db, "items", "title_id = ? AND kind = 'episode' ORDER BY id", t.ID)
 	if err != nil {
-		return 0, err
+		return metadata.Show{}, nil, "", err
 	}
 	// The source says whether the stored running numbers are its own or
 	// counted by place, which the matcher does not trust.
@@ -591,6 +582,25 @@ func (s *Service) recordFoundEpisodes(ctx context.Context, lf mediafiles.Library
 	order := mediafiles.OrderAired
 	if t.EpisodeOrder != nil && *t.EpisodeOrder != "" {
 		order = *t.EpisodeOrder
+	}
+	return sh, byKey, order, nil
+}
+
+var errNotLinked = errors.New("not linked")
+
+// recordFoundEpisodes links unknown videos in a show's folder to the
+// episodes their names give while those are all still empty, the way
+// adopting does, and records the others as found Files: shown, never
+// renamed, moved or deleted, and never filling a Slot.
+func (s *Service) recordFoundEpisodes(ctx context.Context, lf mediafiles.LibraryFolder, v mediafiles.Version, known map[string]bool, by domain.Actor) (int, error) {
+	db := s.Store.Read()
+	var t mediafiles.Title
+	if err := database.Get(ctx, db, "titles", v.TitleID, &t); err != nil {
+		return 0, err
+	}
+	sh, byKey, order, err := storedShow(ctx, db, t)
+	if err != nil {
+		return 0, err
 	}
 	// Found notes of earlier rescans are looked at again, so one whose
 	// episodes are still empty gets linked.
