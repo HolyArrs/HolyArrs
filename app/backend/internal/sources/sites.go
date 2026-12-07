@@ -60,6 +60,7 @@ var Sites = []Site{
 	{ID: "knaben", Name: "Knaben", URL: "https://api.knaben.org", Kinds: []string{"movie", "tv", "music"}, GapMS: 2000, PerHour: 100, TimeoutMS: 20000},
 	{ID: "torrentscsv", Name: "TorrentsCSV", URL: "https://torrents-csv.com", Kinds: []string{"movie", "tv", "music"}, GapMS: 2000, PerHour: 100, TimeoutMS: 20000},
 	{ID: "subsplease", Name: "SubsPlease", URL: "https://subsplease.org", Kinds: []string{"tv"}, GapMS: 2000, PerHour: 100, TimeoutMS: 20000},
+	{ID: "nyaa", Name: "Nyaa", URL: "https://nyaa.si", Kinds: []string{"movie", "tv"}, GapMS: 5000, PerHour: 200, TimeoutMS: 20000},
 	{ID: "yts", Name: "YTS", URL: "https://movies-api.accel.li", Kinds: []string{"movie"}, GapMS: 2500, PerHour: 100, TimeoutMS: 20000},
 	{ID: "iptorrents", Name: "IPTorrents", URL: "https://iptorrents.com", Private: true, Kinds: []string{"movie", "tv", "music"}, GapMS: 3000, PerHour: 60, TimeoutMS: 30000},
 }
@@ -145,6 +146,8 @@ func (c *Client) siteCall(ctx context.Context, base, text string, q Query) ([]It
 	switch c.cfg.Site {
 	case "yts":
 		return c.ytsSearch(ctx, base, q)
+	case "nyaa":
+		return c.nyaaSearch(ctx, base, q)
 	case "knaben":
 		body := map[string]any{"search_type": "100%", "search_field": "title", "query": text, "size": 100,
 			"hide_unsafe": true, "hide_xxx": true, "order_by": "seeders", "order_direction": "desc"}

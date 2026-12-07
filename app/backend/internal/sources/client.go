@@ -108,6 +108,8 @@ type Client struct {
 	caps *Caps
 	// pass is, per host, what a bot-check solver's browser got past the check with.
 	pass map[string]*clearance
+	// nyaaLast is Nyaa's last answer to a search, used again for the same one.
+	nyaaLast *nyaaAnswer
 }
 
 // New makes a Client from cfg, filling in the defaults.
