@@ -1155,6 +1155,46 @@
           "decided_by": {
             "$ref": "#/components/schemas/Who"
           },
+          "download": {
+            "description": "Approved asks, for callers who may approve: the downloads on the way for the ask's own copy, seasons, episodes or albums, together. Left out when nothing is on the way. A season pack counts whole.",
+            "properties": {
+              "downloads": {
+                "type": "integer"
+              },
+              "eta": {
+                "description": "Seconds until the last one is downloaded; left out when one has no estimate.",
+                "type": "integer"
+              },
+              "phase": {
+                "enum": [
+                  "downloading",
+                  "stalled",
+                  "paused",
+                  "waiting",
+                  "importing",
+                  "waiting_to_import",
+                  "needs_a_decision",
+                  "import_refused"
+                ],
+                "type": "string"
+              },
+              "progress": {
+                "description": "From 0 to 1.",
+                "type": "number"
+              },
+              "size": {
+                "description": "Bytes; the three sizes are left out while one is not known.",
+                "type": "integer"
+              },
+              "size_done": {
+                "type": "integer"
+              },
+              "size_left": {
+                "type": "integer"
+              }
+            },
+            "type": "object"
+          },
           "episodes": {
             "description": "A show ask's single episodes, by season, in seasons not asked for whole. No seasons and no episodes is the whole show.",
             "items": {

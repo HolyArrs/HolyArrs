@@ -1948,6 +1948,8 @@ sites_asked
 size
 sizeOnDisk
 size_bytes
+size_done
+size_left
 size_limits
 sizeleft
 skip
