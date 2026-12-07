@@ -32,7 +32,7 @@ export function place(item) {
   if (item.closedReply) return { dashboard: 'Reply', roadmap: null, fieldOnly: false };
   if (item.isPR) {
     const release = isRelease(item.milestone);
-    return { dashboard: release ? 'Fixing' : 'New', roadmap: item.private ? null : release ? 'Scheduled' : 'New', fieldOnly: false };
+    return { dashboard: release ? 'Scheduled' : 'New', roadmap: item.private ? null : release ? 'Scheduled' : 'New', fieldOnly: false };
   }
   // The public Roadmap shows every open issue: untriaged ones under New (Luis 2026-12-06).
   // Private repos (security-advisory forks and the like) never reach the public Roadmap.

@@ -18,7 +18,7 @@ const MAIN = 'HolyArrs/HolyArrs';
 test('test_pr_shows_on_both_projects', () => {
   assert.deepEqual(place({ isPR: true, milestone: null }), { dashboard: 'New', roadmap: 'New', fieldOnly: false });
   assert.deepEqual(place({ isPR: true, milestone: { title: 'Later', state: 'OPEN' } }), { dashboard: 'New', roadmap: 'New', fieldOnly: false });
-  assert.deepEqual(place({ isPR: true, milestone: rel }), { dashboard: 'Fixing', roadmap: 'Scheduled', fieldOnly: false });
+  assert.deepEqual(place({ isPR: true, milestone: rel }), { dashboard: 'Scheduled', roadmap: 'Scheduled', fieldOnly: false });
 });
 
 test('test_main_repo_issue_mirrors_fields', () => {
@@ -41,7 +41,7 @@ test('test_roadmap_status_mirrors_roadmap_field', () => {
   const current = [
     { itemId: 'iD', contentId: 'D', open: true, status: 'Planned' },
     { itemId: 'iB', contentId: 'B', open: true, status: 'In review' },
-    { itemId: 'iX', contentId: 'X', open: false, status: 'Fixing', label: 'x' },
+    { itemId: 'iX', contentId: 'X', open: false, status: 'Scheduled', label: 'x' },
     { itemId: 'iY', contentId: null, open: null, status: 'Planned' },
   ];
   const p = plan(open, current, 'roadmap');
@@ -63,7 +63,7 @@ test('test_dashboard_status_mirrors_desk_for_every_issue', () => {
   ];
   const p = plan(open, current, 'dashboard');
   assert.deepEqual(p.add.map((x) => [x.contentId, x.status]), [['N', 'New'], ['O', 'Reply']]);
-  assert.deepEqual(p.move.map((x) => [x.itemId, x.status]), [['iM', 'Reply'], ['iB', 'Fixing']]); // Status follows Desk
+  assert.deepEqual(p.move.map((x) => [x.itemId, x.status]), [['iM', 'Reply'], ['iB', 'Scheduled']]); // Status follows Desk
   assert.deepEqual(p.archive, []);
 });
 
@@ -71,9 +71,9 @@ function fake({ deny = false } = {}) {
   const writes = [];
   const project = (n) => ({
     id: `P${n}`,
-    field: { id: `F${n}`, options: ['New', 'Reply', 'Waiting', 'Fixing', 'Bugs', 'Planned', 'Voting', 'In review', 'Scheduled'].map((name) => ({ id: `${n}-${name}`, name })) },
+    field: { id: `F${n}`, options: ['New', 'Reply', 'Waiting', 'Scheduled', 'Bugs', 'Planned', 'Voting', 'In review', 'Scheduled'].map((name) => ({ id: `${n}-${name}`, name })) },
     items: { pageInfo: { hasNextPage: false }, nodes: [
-      { id: `${n}-old`, fieldValueByName: { name: 'Fixing' }, content: { __typename: 'Issue', id: 'OLD', number: 9, state: 'CLOSED', repository: { nameWithOwner: 'HolyArrs/HolyArrs' } } },
+      { id: `${n}-old`, fieldValueByName: { name: 'Scheduled' }, content: { __typename: 'Issue', id: 'OLD', number: 9, state: 'CLOSED', repository: { nameWithOwner: 'HolyArrs/HolyArrs' } } },
     ] },
   });
   return {
