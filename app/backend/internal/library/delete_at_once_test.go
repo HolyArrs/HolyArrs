@@ -2,6 +2,7 @@ package library
 
 import (
 	"context"
+	"database/sql"
 	"os"
 	"path/filepath"
 	"testing"
@@ -53,5 +54,28 @@ func TestDeleteAtOnceSkipsHolding(t *testing.T) {
 	}
 	if n, err := svc.HeldCount(ctx, 0); err != nil || n != 0 {
 		t.Fatalf("count %d %v", n, err)
+	}
+}
+
+// An acknowledged protected copy goes too; one not acknowledged stays.
+func TestDeleteAtOnceKeepsProtectedUntilAcknowledged(t *testing.T) {
+	svc, s, lf, id, fs := deleteWorld(t)
+	ctx := context.Background()
+	rules := importer.DefaultFileRules()
+	rules.DeleteAtOnce = true
+	if err := importer.SaveFileRules(ctx, s, rules, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	if err := s.Write(ctx, func(tx *sql.Tx) error {
+		_, err := tx.Exec("UPDATE files SET protected = 1 WHERE id = ?", fs[0].ID)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := svc.Remove(ctx, id, RemoveChoice{DeleteFiles: true}, true, domain.System); err == nil || !onDisk(lf, fs[0].RelativePath) {
+		t.Fatalf("protected copy was not kept: %v", err)
+	}
+	if _, err := svc.Remove(ctx, id, RemoveChoice{DeleteFiles: true, AcknowledgeProtection: true}, true, domain.System); err != nil || onDisk(lf, fs[0].RelativePath) {
+		t.Fatalf("acknowledged copy stayed: %v", err)
 	}
 }
