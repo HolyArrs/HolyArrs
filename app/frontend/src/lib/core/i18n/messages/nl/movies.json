@@ -3,6 +3,7 @@
 	"movies.versions.removeFailed": "Variant verwijderen mislukt",
 	"movies.versions.deleteFile": "Bestand verwijderen",
 	"movies.versions.deleteFileConfirm": "{name} verwijderen? Het gaat naar Recent verwijderd, waar je het kunt terugzetten.",
+	"movies.versions.deleteForGoodConfirm": "{name} definitief verwijderen? Dit kun je niet ongedaan maken.",
 	"movies.versions.deleteFileFailed": "Kan het bestand niet verwijderen",
 	"movies.versions.title": "Varianten",
 	"movies.versions.showLess": "Minder tonen",

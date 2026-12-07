@@ -133,6 +133,8 @@
 	"mediafiles.delete.leaves": "Sale de tu Biblioteca. El historial se queda.",
 	"mediafiles.delete.heldDays": "{files} a la carpeta de espera durante {days}",
 	"mediafiles.delete.held": "{files} a la carpeta de espera",
+	"mediafiles.delete.forGood": "Se borran para siempre: {files}",
+	"mediafiles.delete.goneForGood": "Borrado para siempre, sin deshacer",
 	"mediafiles.delete.keptOne": "{n} archivo se queda en el disco",
 	"mediafiles.delete.keptOther": "{n} archivos se quedan en el disco",
 	"mediafiles.delete.noFiles": "Sin archivos en el disco",

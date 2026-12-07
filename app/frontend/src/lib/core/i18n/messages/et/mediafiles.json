@@ -133,6 +133,8 @@
 	"mediafiles.delete.leaves": "Lahkub sinu meediakogust. Ajalugu jääb.",
 	"mediafiles.delete.heldDays": "{files} ooteruumi {days} jaoks",
 	"mediafiles.delete.held": "{files} ooteruumi",
+	"mediafiles.delete.forGood": "Kustutatakse jäädavalt: {files}",
+	"mediafiles.delete.goneForGood": "Jäädavalt kustutatud, tagasi võtta ei saa",
 	"mediafiles.delete.keptOne": "{n} fail jääb kettale",
 	"mediafiles.delete.keptOther": "{n} faili jäävad kettale",
 	"mediafiles.delete.noFiles": "Kettal faile pole",

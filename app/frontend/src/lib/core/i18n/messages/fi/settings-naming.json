@@ -13,6 +13,8 @@
 	"settings.naming.holdingDays": "Säilytä poistetut tiedostot (päivää)",
 	"settings.naming.holdingTitle": "Poistetut ja korvatut tiedostot odottavat kansiossa .holyarrs-replaced kirjastokansionsa sisällä ja poistetaan sitten lopullisesti.",
 	"settings.naming.holdingHint": "Poistetut tiedostot odottavat ensin kansiossa .holyarrs-replaced; 0 säilyttää ne",
+	"settings.naming.deleteAtOnce": "Poista tiedostot heti",
+	"settings.naming.deleteAtOnceHint": "Poistetut ja korvatut tiedostot hävitetään pysyvästi, ilman säilytyskansiota ja kumoamista",
 	"settings.naming.scanLimit": "Kansioita luetaan kirjastoskannausta kohden",
 	"settings.naming.scanLimitHint": "Suuremmat kirjastot skannataan osissa",
 	"settings.naming.musicScanLimit": "Esittäjäkansioita luetaan musiikkiskannausta kohden",

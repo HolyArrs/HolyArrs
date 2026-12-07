@@ -133,6 +133,8 @@
 	"mediafiles.delete.leaves": "Напуска вашата библиотека. Историята остава.",
 	"mediafiles.delete.heldDays": "{files} в папката за задържане за {days}",
 	"mediafiles.delete.held": "{files} в папката за задържане",
+	"mediafiles.delete.forGood": "Изтриват се завинаги: {files}",
+	"mediafiles.delete.goneForGood": "Изтрито завинаги, без връщане",
 	"mediafiles.delete.keptOne": "{n} файл остава на диска",
 	"mediafiles.delete.keptOther": "{n} файла остават на диска",
 	"mediafiles.delete.noFiles": "Няма файлове на диска",

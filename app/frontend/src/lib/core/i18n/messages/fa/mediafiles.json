@@ -133,6 +133,8 @@
 	"mediafiles.delete.leaves": "از کتابخانه‌ات می‌رود. تاریخچه می‌ماند.",
 	"mediafiles.delete.heldDays": "{files} به پوشه نگه‌داری برای {days}",
 	"mediafiles.delete.held": "{files} به پوشه نگه‌داری",
+	"mediafiles.delete.forGood": "برای همیشه حذف می‌شود: {files}",
+	"mediafiles.delete.goneForGood": "برای همیشه حذف شد، بدون بازگردانی",
 	"mediafiles.delete.keptOne": "{n} فایل روی دیسک می‌ماند",
 	"mediafiles.delete.keptOther": "{n} فایل روی دیسک می‌ماند",
 	"mediafiles.delete.noFiles": "فایلی روی دیسک نیست",

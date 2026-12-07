@@ -2507,5 +2507,6 @@
 	"server.downloads.removal-cancelled-the-download-stays-in": "Hætt við að fjarlægja; niðurhalið verður áfram í {name}",
 	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} plötuval eru ekki komin hingað enn, svo þeim var sleppt: {names}. Þegar þau birtast skaltu stilla þau á síðu flytjandans",
 	"server.subtitles.put-back-the-timing-of-from": "Setti tímasetningu {rel} aftur eins og hún var fyrir samstillingarlagfæringuna",
-	"server.shows.keep-up-to-date-only-episodes": "{name}: Halda uppfærðu aðeins þáttum sem þú átt"
+	"server.shows.keep-up-to-date-only-episodes": "{name}: Halda uppfærðu aðeins þáttum sem þú átt",
+	"server.library.deleted-for-good": "{path} var eytt varanlega"
 }

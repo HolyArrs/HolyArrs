@@ -131,8 +131,10 @@ type RemovePlan struct {
 	Held        []RemoveFile `json:"held"`
 	Kept        []RemoveFile `json:"kept"`
 	HoldingDays int          `json:"holding_days"`
-	Protected   []RemoveFile `json:"protected"`
-	Skipped     bool         `json:"skipped"`
+	// DeleteAtOnce: the held Files are removed for good, with no restore.
+	DeleteAtOnce bool         `json:"delete_at_once"`
+	Protected    []RemoveFile `json:"protected"`
+	Skipped      bool         `json:"skipped"`
 	// Downloads still running for the movie are left in their Downloader.
 	ActiveDownloads int `json:"active_downloads"`
 	itemIDs         []int64
@@ -154,7 +156,7 @@ func planRemove(ctx context.Context, db Reader, titleID int64, c RemoveChoice, n
 	if err != nil {
 		return RemovePlan{}, t, err
 	}
-	p := RemovePlan{TitleID: t.ID, Name: t.Name, Scope: "title", Choice: c, Held: []RemoveFile{}, Kept: []RemoveFile{}, HoldingDays: rules.HoldingDays}
+	p := RemovePlan{TitleID: t.ID, Name: t.Name, Scope: "title", Choice: c, Held: []RemoveFile{}, Kept: []RemoveFile{}, HoldingDays: rules.HoldingDays, DeleteAtOnce: rules.DeleteAtOnce}
 	files, err := database.Select[mediafiles.File](ctx, db, "files",
 		"state IN ('present', 'missing') AND version_id IN (SELECT id FROM versions WHERE title_id = ?) ORDER BY id", t.ID)
 	if err != nil {
@@ -224,6 +226,9 @@ func planFile(ctx context.Context, db Reader, p *RemovePlan, t mediafiles.Title,
 		rf.Why = fmt.Sprintf("goes to the holding folder for %d days", holdingDays)
 		if holdingDays == 0 {
 			rf.Why = "goes to the holding folder until you empty it"
+		}
+		if p.DeleteAtOnce {
+			rf.Why = "is deleted for good"
 		}
 		if t.Kind != "artist" {
 			rf.Subtitles = holdSubtitles(lf.Path, f.RelativePath, now)
@@ -544,8 +549,13 @@ func (s *Service) holdFiles(ctx context.Context, p *RemovePlan, titleID int64, b
 			}
 			return nil
 		})
-		s.Emit(ctx, &domain.Event{Actor: by, Kind: domain.EventFileHeld, TitleID: &titleID, Summary: "Moved " + filepath.Base(h.Path) + " to the holding folder",
+		summary := "Moved " + filepath.Base(h.Path) + " to the holding folder"
+		if p.DeleteAtOnce {
+			summary = "Deleted " + filepath.Base(h.Path) + " for good"
+		}
+		s.Emit(ctx, &domain.Event{Actor: by, Kind: domain.EventFileHeld, TitleID: &titleID, Summary: summary,
 			Data: map[string]any{"file_id": h.FileID, "from": h.Path, "to": h.To, "episodes": h.Episodes, "subtitles": subs}, GroupKey: GroupKey(titleID)})
+		importer.DropHeld(ctx, s.Store, h.FileID, subs, by)
 	}
 	return nil
 }
@@ -709,10 +719,7 @@ func (s *Service) cleanHeldFiles(ctx context.Context, by domain.Actor, lf mediaf
 	return n, nil
 }
 
-// goneDir is where a held row's path moves once its file left the disk, so
-// nothing counts or lists it as held again, even when a new file recreates
-// the same day folder.
-const goneDir = importer.HoldingDir + "-gone"
+const goneDir = importer.GoneDir
 
 // markHeldGone marks the held rows under prefix (or the one row at exact)
 // gone once their file left the disk, and moves their path out of the

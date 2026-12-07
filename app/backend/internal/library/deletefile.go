@@ -56,7 +56,7 @@ func planRemoveFile(ctx context.Context, db Reader, titleID, fileID int64, c Rem
 	if err != nil {
 		return RemovePlan{}, t, f, err
 	}
-	p := RemovePlan{TitleID: t.ID, Name: t.Name, Scope: "file", Choice: c, Held: []RemoveFile{}, Kept: []RemoveFile{}, HoldingDays: rules.HoldingDays}
+	p := RemovePlan{TitleID: t.ID, Name: t.Name, Scope: "file", Choice: c, Held: []RemoveFile{}, Kept: []RemoveFile{}, HoldingDays: rules.HoldingDays, DeleteAtOnce: rules.DeleteAtOnce}
 	if err := planFile(ctx, db, &p, t, f, c, rules.HoldingDays, now); err != nil {
 		return p, t, f, err
 	}

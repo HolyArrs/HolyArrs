@@ -133,6 +133,8 @@
 	"mediafiles.delete.leaves": "Покидает вашу Медиатеку. История остаётся.",
 	"mediafiles.delete.heldDays": "{files} в папку отложенных на {days}",
 	"mediafiles.delete.held": "{files} в папку отложенных",
+	"mediafiles.delete.forGood": "Удаляются навсегда: {files}",
+	"mediafiles.delete.goneForGood": "Удалено навсегда, отменить нельзя",
 	"mediafiles.delete.keptOne": "{n} файл остаётся на диске",
 	"mediafiles.delete.keptOther": "Файлов остаётся на диске: {n}",
 	"mediafiles.delete.noFiles": "Файлов на диске нет",

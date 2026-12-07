@@ -2507,5 +2507,6 @@
 	"server.downloads.removal-cancelled-the-download-stays-in": "Odebrání zrušeno; stahování zůstává v {name}",
 	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} voleb alb tu zatím není, proto byly přeskočeny: {names}. Až se objeví, nastav je na stránce interpreta",
 	"server.subtitles.put-back-the-timing-of-from": "Vráceno časování z doby před opravou synchronizace: {rel}",
-	"server.shows.keep-up-to-date-only-episodes": "{name}: Udržovat aktuální jen epizody, které máte"
+	"server.shows.keep-up-to-date-only-episodes": "{name}: Udržovat aktuální jen epizody, které máte",
+	"server.library.deleted-for-good": "{path} bylo smazáno natrvalo"
 }

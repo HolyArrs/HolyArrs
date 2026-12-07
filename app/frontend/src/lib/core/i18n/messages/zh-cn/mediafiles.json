@@ -133,6 +133,8 @@
 	"mediafiles.delete.leaves": "会离开你的媒体库。历史记录保留。",
 	"mediafiles.delete.heldDays": "{files}移到暂存文件夹，保留{days}",
 	"mediafiles.delete.held": "{files}移到暂存文件夹",
+	"mediafiles.delete.forGood": "永久删除:{files}",
+	"mediafiles.delete.goneForGood": "已永久删除,无法撤销",
 	"mediafiles.delete.keptOne": "{n} 个文件保留在磁盘上",
 	"mediafiles.delete.keptOther": "{n} 个文件保留在磁盘上",
 	"mediafiles.delete.noFiles": "磁盘上没有文件",

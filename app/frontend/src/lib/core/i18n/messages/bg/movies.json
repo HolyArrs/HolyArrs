@@ -3,6 +3,7 @@
 	"movies.versions.removeFailed": "Вариантът не можа да се премахне",
 	"movies.versions.deleteFile": "Изтриване на файла",
 	"movies.versions.deleteFileConfirm": "Да се изтрие ли {name}? Отива в „Наскоро изтрити“, откъдето можете да го възстановите.",
+	"movies.versions.deleteForGoodConfirm": "Да се изтрие ли {name} завинаги? Това не може да се върне.",
 	"movies.versions.deleteFileFailed": "Файлът не можа да бъде изтрит",
 	"movies.versions.title": "Варианти",
 	"movies.versions.showLess": "Покажи по-малко",

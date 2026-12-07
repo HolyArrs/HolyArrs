@@ -3,6 +3,7 @@
 	"movies.versions.removeFailed": "Versiyon kaldırılamadı",
 	"movies.versions.deleteFile": "Dosyayı sil",
 	"movies.versions.deleteFileConfirm": "{name} silinsin mi? Son silinenler'e taşınır ve oradan geri yükleyebilirsiniz.",
+	"movies.versions.deleteForGoodConfirm": "{name} kalıcı olarak silinsin mi? Geri alınamaz.",
 	"movies.versions.deleteFileFailed": "Dosya silinemedi",
 	"movies.versions.title": "Versiyonlar",
 	"movies.versions.showLess": "Daha az göster",

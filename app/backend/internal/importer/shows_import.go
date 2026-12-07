@@ -757,7 +757,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			continue
 		}
 		e := &domain.Event{Actor: by, Kind: "file_replaced", TitleID: &titleID, SlotID: &firstSlot, DownloadID: &dlID,
-			Summary: "Replaced " + fileName(f) + " with a better copy", Data: map[string]any{"old_file_id": oldID, "new_file_id": newID, "moved_to": replacedTo[oldID], "from": oldRels[oldID]},
+			Summary: "Replaced " + fileName(f) + " with a better copy", Data: map[string]any{"old_file_id": oldID, "new_file_id": newID, "moved_to": heldFor(ctx, im.Store, replacedTo[oldID]), "from": oldRels[oldID]},
 			GroupKey: group}
 		im.upgradeFacts(ctx, e.Data, oldID, newID)
 		if im.Store.AddEvent(ctx, e) == nil {
@@ -766,6 +766,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 		if !dryRun && im.OnReplaced != nil {
 			im.OnReplaced(ctx, lf.Path, oldRels[oldID])
 		}
+		DropHeld(ctx, im.Store, oldID, nil, by)
 	}
 	im.publish("import", imp)
 	if len(waiting) > 0 {

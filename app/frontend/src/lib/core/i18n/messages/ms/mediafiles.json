@@ -133,6 +133,8 @@
 	"mediafiles.delete.leaves": "Keluar daripada Pustaka anda. Sejarah kekal.",
 	"mediafiles.delete.heldDays": "{files} ke folder penahan selama {days}",
 	"mediafiles.delete.held": "{files} ke folder penahan",
+	"mediafiles.delete.forGood": "Dipadam kekal: {files}",
+	"mediafiles.delete.goneForGood": "Dipadam kekal, tiada buat asal",
 	"mediafiles.delete.keptOne": "{n} fail kekal pada cakera",
 	"mediafiles.delete.keptOther": "{n} fail kekal pada cakera",
 	"mediafiles.delete.noFiles": "Tiada fail pada cakera",

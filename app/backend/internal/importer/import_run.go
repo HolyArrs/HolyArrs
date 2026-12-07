@@ -521,7 +521,7 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 	}
 	if up.old != nil && fileID > 0 {
 		e := &domain.Event{Actor: by, Kind: "file_replaced", TitleID: &titleID, SlotID: &slotID, DownloadID: &dlID,
-			Summary: "Replaced " + up.oldName + " with a better copy", Data: map[string]any{"old_file_id": up.old.ID, "new_file_id": fileID, "moved_to": replacedTo, "from": oldRel},
+			Summary: "Replaced " + up.oldName + " with a better copy", Data: map[string]any{"old_file_id": up.old.ID, "new_file_id": fileID, "moved_to": heldFor(ctx, im.Store, replacedTo), "from": oldRel},
 			GroupKey: "slot:" + strconv.FormatInt(slotID, 10)}
 		im.upgradeFacts(ctx, e.Data, up.old.ID, fileID)
 		if im.Store.AddEvent(ctx, e) == nil {
@@ -530,6 +530,7 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 		if !dryRun && im.OnReplaced != nil {
 			im.OnReplaced(ctx, lf.Path, oldRel)
 		}
+		DropHeld(ctx, im.Store, up.old.ID, nil, by)
 	}
 	im.publish("import", imp)
 	if imp.State == "done" && !dryRun && im.OnImported != nil {

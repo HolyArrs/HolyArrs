@@ -133,6 +133,8 @@
 	"mediafiles.delete.leaves": "Напушта твоју Библиотеку. Историја остаје.",
 	"mediafiles.delete.heldDays": "{files} у фасциклу за задржавање на {days}",
 	"mediafiles.delete.held": "{files} у фасциклу за задржавање",
+	"mediafiles.delete.forGood": "Трајно се бришу: {files}",
+	"mediafiles.delete.goneForGood": "Трајно обрисано, без опозива",
 	"mediafiles.delete.keptOne": "{n} датотека остаје на диску",
 	"mediafiles.delete.keptOther": "{n} датотека остаје на диску",
 	"mediafiles.delete.noFiles": "Нема датотека на диску",

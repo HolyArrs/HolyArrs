@@ -2507,5 +2507,6 @@
 	"server.downloads.removal-cancelled-the-download-stays-in": "제거가 취소되었습니다. 다운로드는 {name}에 남습니다",
 	"server.migrate.album-choices-are-not-here-yet": "{d}; 앨범 선택 {n}개가 아직 여기에 없어 건너뛰었습니다: {names}. 나타나면 아티스트 페이지에서 설정하세요",
 	"server.subtitles.put-back-the-timing-of-from": "{rel}의 타이밍을 싱크 보정 전으로 되돌렸습니다",
-	"server.shows.keep-up-to-date-only-episodes": "{name}: 가지고 있는 에피소드만 최신 상태 유지"
+	"server.shows.keep-up-to-date-only-episodes": "{name}: 가지고 있는 에피소드만 최신 상태 유지",
+	"server.library.deleted-for-good": "{path} 영구 삭제됨"
 }

@@ -133,6 +133,8 @@
 	"mediafiles.delete.leaves": "Залишає твою бібліотеку. Історія лишається.",
 	"mediafiles.delete.heldDays": "{files} до теки очікування на {days}",
 	"mediafiles.delete.held": "{files} до теки очікування",
+	"mediafiles.delete.forGood": "Видаляються назавжди: {files}",
+	"mediafiles.delete.goneForGood": "Видалено назавжди, скасувати не можна",
 	"mediafiles.delete.keptOne": "{n} файл лишається на диску",
 	"mediafiles.delete.keptOther": "Файлів, що лишаються на диску: {n}",
 	"mediafiles.delete.noFiles": "На диску немає файлів",

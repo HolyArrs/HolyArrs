@@ -2507,5 +2507,6 @@
 	"server.downloads.removal-cancelled-the-download-stays-in": "Uklanjanje otkazano; preuzimanje ostaje u {name}",
 	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} odabira albuma još nema ovdje pa su preskočeni: {names}. Kad se pojave, postavi ih na stranici izvođača",
 	"server.subtitles.put-back-the-timing-of-from": "Vraćeno je vrijeme titla od prije ispravka sinkronizacije: {rel}",
-	"server.shows.keep-up-to-date-only-episodes": "{name}: drži ažurnim samo epizode koje imate"
+	"server.shows.keep-up-to-date-only-episodes": "{name}: drži ažurnim samo epizode koje imate",
+	"server.library.deleted-for-good": "{path} je trajno obrisano"
 }

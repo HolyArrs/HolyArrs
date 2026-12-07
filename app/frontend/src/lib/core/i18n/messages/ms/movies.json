@@ -3,6 +3,7 @@
 	"movies.versions.removeFailed": "Tidak dapat membuang Versi",
 	"movies.versions.deleteFile": "Padam fail",
 	"movies.versions.deleteFileConfirm": "Padam {name}? Fail ini akan ke Dipadam baru-baru ini, di mana anda boleh memulihkannya.",
+	"movies.versions.deleteForGoodConfirm": "Padam {name} secara kekal? Ini tidak boleh dibuat asal.",
 	"movies.versions.deleteFileFailed": "Fail tidak dapat dipadam",
 	"movies.versions.title": "Versi",
 	"movies.versions.showLess": "Tunjuk kurang",

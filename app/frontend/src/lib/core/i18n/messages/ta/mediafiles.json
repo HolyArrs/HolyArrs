@@ -133,6 +133,8 @@
 	"mediafiles.delete.leaves": "உங்கள் நூலகத்தை விட்டு நீங்கும். வரலாறு இருக்கும்.",
 	"mediafiles.delete.heldDays": "{files} {days} நிறுத்தி வைக்கும் கோப்புறைக்கு",
 	"mediafiles.delete.held": "{files} நிறுத்தி வைக்கும் கோப்புறைக்கு",
+	"mediafiles.delete.forGood": "நிரந்தரமாக நீக்கப்படும்: {files}",
+	"mediafiles.delete.goneForGood": "நிரந்தரமாக நீக்கப்பட்டது, மீட்க முடியாது",
 	"mediafiles.delete.keptOne": "{n} கோப்பு வட்டிலேயே இருக்கும்",
 	"mediafiles.delete.keptOther": "{n} கோப்புகள் வட்டிலேயே இருக்கும்",
 	"mediafiles.delete.noFiles": "வட்டில் கோப்புகள் இல்லை",

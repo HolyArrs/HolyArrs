@@ -133,6 +133,8 @@
 	"mediafiles.delete.leaves": "Opuszcza twoją Bibliotekę. Historia zostaje.",
 	"mediafiles.delete.heldDays": "{files} do folderu przechowywania na {days}",
 	"mediafiles.delete.held": "{files} do folderu przechowywania",
+	"mediafiles.delete.forGood": "Usuwane na zawsze: {files}",
+	"mediafiles.delete.goneForGood": "Usunięto na zawsze, nie można cofnąć",
 	"mediafiles.delete.keptOne": "{n} plik zostaje na dysku",
 	"mediafiles.delete.keptOther": "Pliki zostające na dysku: {n}",
 	"mediafiles.delete.noFiles": "Brak plików na dysku",

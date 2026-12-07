@@ -13,6 +13,8 @@
 	"settings.naming.holdingDays": "已刪除檔案的保留天數",
 	"settings.naming.holdingTitle": "被刪除和被替換的檔案會先放在所在媒體庫資料夾內的 .holyarrs-replaced 中，之後徹底刪除。",
 	"settings.naming.holdingHint": "被刪除的檔案先放在 .holyarrs-replaced 中；0 表示一直保留",
+	"settings.naming.deleteAtOnce": "立即刪除檔案",
+	"settings.naming.deleteAtOnceHint": "刪除和被取代的檔案會永久移除,不經過暫存資料夾,也無法復原",
 	"settings.naming.scanLimit": "每次媒體庫掃描讀取的資料夾數",
 	"settings.naming.scanLimitHint": "較大的媒體庫會分批掃描",
 	"settings.naming.musicScanLimit": "每次音樂掃描讀取的藝人資料夾數",

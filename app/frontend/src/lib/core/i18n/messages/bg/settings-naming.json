@@ -13,6 +13,8 @@
 	"settings.naming.holdingDays": "Пазене на изтритите файлове за (дни)",
 	"settings.naming.holdingTitle": "Изтритите и заменените файлове чакат в .holyarrs-replaced във всяка папка на библиотеката, после се премахват окончателно.",
 	"settings.naming.holdingHint": "Изтритите файлове първо чакат в .holyarrs-replaced; 0 ги запазва",
+	"settings.naming.deleteAtOnce": "Изтриване на файловете веднага",
+	"settings.naming.deleteAtOnceHint": "Изтритите и заменените файлове се премахват завинаги, без задържаща папка и без връщане",
 	"settings.naming.scanLimit": "Папки, четени при всяко сканиране на библиотеката",
 	"settings.naming.scanLimitHint": "По-големите библиотеки се сканират на части",
 	"settings.naming.musicScanLimit": "Папки на изпълнители, четени при всяко музикално сканиране",

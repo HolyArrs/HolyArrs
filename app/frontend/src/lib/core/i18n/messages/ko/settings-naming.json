@@ -13,6 +13,8 @@
 	"settings.naming.holdingDays": "삭제된 파일 보관 기간 (일)",
 	"settings.naming.holdingTitle": "삭제되거나 교체된 파일은 라이브러리 폴더 안의 .holyarrs-replaced에서 대기하다가 완전히 삭제됩니다.",
 	"settings.naming.holdingHint": "삭제된 파일은 먼저 .holyarrs-replaced에서 대기하며, 0이면 계속 보관합니다",
+	"settings.naming.deleteAtOnce": "파일 바로 삭제",
+	"settings.naming.deleteAtOnceHint": "삭제하거나 교체한 파일은 보관 폴더 없이 영구 삭제되며 되돌릴 수 없습니다",
 	"settings.naming.scanLimit": "라이브러리 스캔당 읽는 폴더 수",
 	"settings.naming.scanLimitHint": "큰 라이브러리는 나누어 스캔합니다",
 	"settings.naming.musicScanLimit": "음악 스캔당 읽는 아티스트 폴더 수",

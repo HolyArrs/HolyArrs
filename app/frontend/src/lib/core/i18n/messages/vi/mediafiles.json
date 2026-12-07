@@ -133,6 +133,8 @@
 	"mediafiles.delete.leaves": "Rời khỏi Thư viện của bạn. Lịch sử vẫn còn.",
 	"mediafiles.delete.heldDays": "{files} vào thư mục lưu giữ trong {days}",
 	"mediafiles.delete.held": "{files} vào thư mục lưu giữ",
+	"mediafiles.delete.forGood": "Xóa vĩnh viễn: {files}",
+	"mediafiles.delete.goneForGood": "Đã xóa vĩnh viễn, không thể hoàn tác",
 	"mediafiles.delete.keptOne": "{n} tệp vẫn ở trên ổ đĩa",
 	"mediafiles.delete.keptOther": "{n} tệp vẫn ở trên ổ đĩa",
 	"mediafiles.delete.noFiles": "Không có tệp trên ổ đĩa",

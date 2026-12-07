@@ -3,6 +3,7 @@
 	"movies.versions.removeFailed": "Kunne ikke fjerne versjonen",
 	"movies.versions.deleteFile": "Slett fil",
 	"movies.versions.deleteFileConfirm": "Slette {name}? Den flyttes til Nylig slettet, der du kan gjenopprette den.",
+	"movies.versions.deleteForGoodConfirm": "Slette {name} permanent? Det kan ikke angres.",
 	"movies.versions.deleteFileFailed": "Kunne ikke slette filen",
 	"movies.versions.title": "Versjoner",
 	"movies.versions.showLess": "Vis færre",

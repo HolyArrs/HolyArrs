@@ -133,6 +133,8 @@
 	"mediafiles.delete.leaves": "ออกจากไลบรารีของคุณ ประวัติยังอยู่",
 	"mediafiles.delete.heldDays": "{files} ไปโฟลเดอร์พักไว้ {days}",
 	"mediafiles.delete.held": "{files} ไปโฟลเดอร์พักไว้",
+	"mediafiles.delete.forGood": "ลบถาวร: {files}",
+	"mediafiles.delete.goneForGood": "ลบถาวรแล้ว กู้คืนไม่ได้",
 	"mediafiles.delete.keptOne": "{n} ไฟล์ยังอยู่บนดิสก์",
 	"mediafiles.delete.keptOther": "{n} ไฟล์ยังอยู่บนดิสก์",
 	"mediafiles.delete.noFiles": "ไม่มีไฟล์บนดิสก์",

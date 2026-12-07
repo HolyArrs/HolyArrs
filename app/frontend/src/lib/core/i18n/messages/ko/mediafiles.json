@@ -133,6 +133,8 @@
 	"mediafiles.delete.leaves": "라이브러리에서 빠집니다. 기록은 남습니다.",
 	"mediafiles.delete.heldDays": "{files}을(를) 보관 폴더로, {days} 동안",
 	"mediafiles.delete.held": "{files}을(를) 보관 폴더로",
+	"mediafiles.delete.forGood": "영구 삭제: {files}",
+	"mediafiles.delete.goneForGood": "영구 삭제됨, 되돌릴 수 없음",
 	"mediafiles.delete.keptOne": "파일 {n}개는 디스크에 남음",
 	"mediafiles.delete.keptOther": "파일 {n}개는 디스크에 남음",
 	"mediafiles.delete.noFiles": "디스크에 파일 없음",

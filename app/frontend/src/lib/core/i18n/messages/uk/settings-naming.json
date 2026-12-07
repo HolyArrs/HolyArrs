@@ -13,6 +13,8 @@
 	"settings.naming.holdingDays": "Зберігати видалені файли (днів)",
 	"settings.naming.holdingTitle": "Видалені й замінені файли чекають у .holyarrs-replaced усередині своєї теки бібліотеки, а потім остаточно видаляються.",
 	"settings.naming.holdingHint": "Видалені файли спершу чекають у .holyarrs-replaced; 0 — зберігати їх",
+	"settings.naming.deleteAtOnce": "Видаляти файли одразу",
+	"settings.naming.deleteAtOnceHint": "Видалені та замінені файли стираються назавжди, без папки зберігання й без скасування",
 	"settings.naming.scanLimit": "Тек за одне сканування бібліотеки",
 	"settings.naming.scanLimitHint": "Більші бібліотеки скануються частинами",
 	"settings.naming.musicScanLimit": "Тек виконавців за одне сканування музики",

@@ -3,6 +3,7 @@
 	"movies.versions.removeFailed": "Neizdevās noņemt Versiju",
 	"movies.versions.deleteFile": "Dzēst failu",
 	"movies.versions.deleteFileConfirm": "Dzēst {name}? Tas tiks pārvietots uz Nesen dzēstie, no kurienes to var atjaunot.",
+	"movies.versions.deleteForGoodConfirm": "Dzēst {name} neatgriezeniski? To nevar atsaukt.",
 	"movies.versions.deleteFileFailed": "Neizdevās izdzēst failu",
 	"movies.versions.title": "Versijas",
 	"movies.versions.showLess": "Rādīt mazāk",

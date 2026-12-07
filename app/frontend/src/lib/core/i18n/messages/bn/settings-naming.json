@@ -13,6 +13,8 @@
 	"settings.naming.holdingDays": "মুছে ফেলা ফাইল রাখার সময় (দিন)",
 	"settings.naming.holdingTitle": "মুছে ফেলা ও বদলে দেওয়া ফাইল তাদের লাইব্রেরি ফোল্ডারের ভেতরে .holyarrs-replaced-এ অপেক্ষা করে, তারপর চিরতরে সরে যায়।",
 	"settings.naming.holdingHint": "মুছে ফেলা ফাইল আগে .holyarrs-replaced-এ অপেক্ষা করে; ০ দিলে রেখে দেয়",
+	"settings.naming.deleteAtOnce": "ফাইল সঙ্গে সঙ্গে মুছুন",
+	"settings.naming.deleteAtOnceHint": "মোছা ও প্রতিস্থাপিত ফাইল স্থায়ীভাবে সরানো হয়, কোনো হোল্ডিং ফোল্ডার বা ফেরানোর উপায় ছাড়া",
 	"settings.naming.scanLimit": "প্রতি লাইব্রেরি স্ক্যানে পড়া ফোল্ডার",
 	"settings.naming.scanLimitHint": "বড় লাইব্রেরি কয়েক অংশে স্ক্যান হয়",
 	"settings.naming.musicScanLimit": "প্রতি মিউজিক স্ক্যানে পড়া আর্টিস্ট ফোল্ডার",

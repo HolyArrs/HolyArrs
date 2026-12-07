@@ -13,6 +13,8 @@
 	"settings.naming.holdingDays": "Simpan file yang dihapus selama (hari)",
 	"settings.naming.holdingTitle": "File yang dihapus dan diganti menunggu di .holyarrs-replaced di dalam Folder pustakanya, lalu dihapus permanen.",
 	"settings.naming.holdingHint": "File yang dihapus menunggu dulu di .holyarrs-replaced; 0 menyimpannya",
+	"settings.naming.deleteAtOnce": "Hapus file langsung",
+	"settings.naming.deleteAtOnceHint": "File yang dihapus dan diganti dibuang permanen, tanpa folder penampung dan tanpa urungkan",
 	"settings.naming.scanLimit": "Folder dibaca per pemindaian pustaka",
 	"settings.naming.scanLimitHint": "Pustaka yang lebih besar dipindai bertahap",
 	"settings.naming.musicScanLimit": "Folder artis dibaca per pemindaian musik",

@@ -133,6 +133,8 @@
 	"mediafiles.delete.leaves": "आपकी लाइब्रेरी से हट जाएगा। हिस्ट्री रहेगी।",
 	"mediafiles.delete.heldDays": "{files} {days} के लिए होल्डिंग फ़ोल्डर में",
 	"mediafiles.delete.held": "{files} होल्डिंग फ़ोल्डर में",
+	"mediafiles.delete.forGood": "हमेशा के लिए मिटेंगी: {files}",
+	"mediafiles.delete.goneForGood": "हमेशा के लिए मिटाया गया, वापसी नहीं",
 	"mediafiles.delete.keptOne": "{n} फ़ाइल डिस्क पर रहेगी",
 	"mediafiles.delete.keptOther": "{n} फ़ाइलें डिस्क पर रहेंगी",
 	"mediafiles.delete.noFiles": "डिस्क पर कोई फ़ाइल नहीं",

@@ -13,6 +13,8 @@
 	"settings.naming.holdingDays": "Conserva els fitxers suprimits durant (dies)",
 	"settings.naming.holdingTitle": "Els fitxers suprimits i substituïts esperen a .holyarrs-replaced dins de la seva carpeta de la Biblioteca i després s'eliminen definitivament.",
 	"settings.naming.holdingHint": "Els fitxers suprimits esperen primer a .holyarrs-replaced; 0 els conserva",
+	"settings.naming.deleteAtOnce": "Suprimeix els fitxers a l'instant",
+	"settings.naming.deleteAtOnceHint": "Els fitxers suprimits i substituïts s'eliminen definitivament, sense carpeta d'espera ni desfer",
 	"settings.naming.scanLimit": "Carpetes llegides per escaneig de la biblioteca",
 	"settings.naming.scanLimitHint": "Les Biblioteques més grans s'escanegen per parts",
 	"settings.naming.musicScanLimit": "Carpetes d'artistes llegides per escaneig de música",

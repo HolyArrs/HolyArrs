@@ -133,6 +133,8 @@
 	"mediafiles.delete.leaves": "Quitte votre Bibliothèque. L'historique reste.",
 	"mediafiles.delete.heldDays": "{files} vers le dossier de rétention pour {days}",
 	"mediafiles.delete.held": "{files} vers le dossier de rétention",
+	"mediafiles.delete.forGood": "Supprimés définitivement : {files}",
+	"mediafiles.delete.goneForGood": "Supprimé définitivement, sans annulation",
 	"mediafiles.delete.keptOne": "{n} fichier reste sur le disque",
 	"mediafiles.delete.keptOther": "{n} fichiers restent sur le disque",
 	"mediafiles.delete.noFiles": "Aucun fichier sur le disque",

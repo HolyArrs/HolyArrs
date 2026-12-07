@@ -13,6 +13,8 @@
 	"settings.naming.holdingDays": "Itago ang mga na-delete na file nang (araw)",
 	"settings.naming.holdingTitle": "Naghihintay muna sa .holyarrs-replaced sa loob ng Library folder nila ang mga na-delete at napalitang file, bago tuluyang alisin.",
 	"settings.naming.holdingHint": "Naghihintay muna sa .holyarrs-replaced ang mga na-delete na file; ang 0 ay pinananatili ang mga ito",
+	"settings.naming.deleteAtOnce": "Burahin agad ang mga file",
+	"settings.naming.deleteAtOnceHint": "Tuluyang inaalis ang mga binura at pinalitang file, walang holding folder at walang undo",
 	"settings.naming.scanLimit": "Mga folder na binabasa kada library scan",
 	"settings.naming.scanLimitHint": "Hinahati ang pag-scan ng mas malalaking Library",
 	"settings.naming.musicScanLimit": "Mga folder ng artist na binabasa kada music scan",

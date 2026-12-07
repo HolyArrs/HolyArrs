@@ -133,6 +133,8 @@
 	"mediafiles.delete.leaves": "Leaves your Library. History stays.",
 	"mediafiles.delete.heldDays": "{files} to the holding folder for {days}",
 	"mediafiles.delete.held": "{files} to the holding folder",
+	"mediafiles.delete.forGood": "Deleted for good: {files}",
+	"mediafiles.delete.goneForGood": "Deleted for good, no undo",
 	"mediafiles.delete.keptOne": "{n} file stays on disk",
 	"mediafiles.delete.keptOther": "{n} files stay on disk",
 	"mediafiles.delete.noFiles": "No files on disk",

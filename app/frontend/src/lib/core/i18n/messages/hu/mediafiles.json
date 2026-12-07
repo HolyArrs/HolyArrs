@@ -133,6 +133,8 @@
 	"mediafiles.delete.leaves": "Kikerül a Médiatárból. Az előzmények megmaradnak.",
 	"mediafiles.delete.heldDays": "{files} a megőrzési mappába, {days} napra",
 	"mediafiles.delete.held": "{files} a megőrzési mappába",
+	"mediafiles.delete.forGood": "Végleg törlődik: {files}",
+	"mediafiles.delete.goneForGood": "Végleg törölve, nem vonható vissza",
 	"mediafiles.delete.keptOne": "{n} fájl a lemezen marad",
 	"mediafiles.delete.keptOther": "{n} fájl a lemezen marad",
 	"mediafiles.delete.noFiles": "Nincsenek fájlok a lemezen",

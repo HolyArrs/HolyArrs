@@ -13,6 +13,8 @@
 	"settings.naming.holdingDays": "Хранить удалённые файлы (дней)",
 	"settings.naming.holdingTitle": "Удалённые и замещённые файлы ждут в .holyarrs-replaced внутри своей папки Медиатеки, а затем удаляются навсегда.",
 	"settings.naming.holdingHint": "Удалённые файлы сначала ждут в .holyarrs-replaced; 0 оставляет их",
+	"settings.naming.deleteAtOnce": "Удалять файлы сразу",
+	"settings.naming.deleteAtOnceHint": "Удалённые и заменённые файлы стираются навсегда, без папки хранения и без отмены",
 	"settings.naming.scanLimit": "Папок за одно сканирование Медиатеки",
 	"settings.naming.scanLimitHint": "Большие Медиатеки сканируются по частям",
 	"settings.naming.musicScanLimit": "Папок исполнителей за одно сканирование музыки",

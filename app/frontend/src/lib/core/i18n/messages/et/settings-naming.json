@@ -13,6 +13,8 @@
 	"settings.naming.holdingDays": "Hoia kustutatud faile (päeva)",
 	"settings.naming.holdingTitle": "Kustutatud ja asendatud failid ootavad kaustas .holyarrs-replaced oma meediakogu kausta sees ning eemaldatakse seejärel jäädavalt.",
 	"settings.naming.holdingHint": "Kustutatud failid ootavad esmalt kaustas .holyarrs-replaced; 0 hoiab neid",
+	"settings.naming.deleteAtOnce": "Kustuta failid kohe",
+	"settings.naming.deleteAtOnceHint": "Kustutatud ja asendatud failid eemaldatakse jäädavalt, ilma hoiukausta ja tagasivõtmiseta",
 	"settings.naming.scanLimit": "Meediakogu skannimisel loetavad kaustad",
 	"settings.naming.scanLimitHint": "Suuremad meediakogud skannitakse osade kaupa",
 	"settings.naming.musicScanLimit": "Muusika skannimisel loetavad artistikaustad",

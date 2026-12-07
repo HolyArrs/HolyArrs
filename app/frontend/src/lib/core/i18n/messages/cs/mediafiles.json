@@ -133,6 +133,8 @@
 	"mediafiles.delete.leaves": "Opustí vaši knihovnu. Historie zůstane.",
 	"mediafiles.delete.heldDays": "{files} do odkládací složky na {days}",
 	"mediafiles.delete.held": "{files} do odkládací složky",
+	"mediafiles.delete.forGood": "Smaže se natrvalo: {files}",
+	"mediafiles.delete.goneForGood": "Smazáno natrvalo, nelze vrátit",
 	"mediafiles.delete.keptOne": "{n} soubor zůstane na disku",
 	"mediafiles.delete.keptOther": "Souborů zůstane na disku: {n}",
 	"mediafiles.delete.noFiles": "Žádné soubory na disku",

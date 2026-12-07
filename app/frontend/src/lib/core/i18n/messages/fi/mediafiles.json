@@ -133,6 +133,8 @@
 	"mediafiles.delete.leaves": "Poistuu Kirjastostasi. Historia säilyy.",
 	"mediafiles.delete.heldDays": "{files} säilytyskansioon {days} ajaksi",
 	"mediafiles.delete.held": "{files} säilytyskansioon",
+	"mediafiles.delete.forGood": "Poistetaan pysyvästi: {files}",
+	"mediafiles.delete.goneForGood": "Poistettu pysyvästi, ei voi kumota",
 	"mediafiles.delete.keptOne": "{n} tiedosto jää levylle",
 	"mediafiles.delete.keptOther": "{n} tiedostoa jää levylle",
 	"mediafiles.delete.noFiles": "Ei tiedostoja levyllä",

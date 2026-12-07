@@ -2507,5 +2507,6 @@
 	"server.downloads.removal-cancelled-the-download-stays-in": "Rimozione annullata; il download resta in {name}",
 	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} scelte di album non sono ancora qui, quindi sono state saltate: {names}. Quando compaiono, impostale nella pagina dell'artista",
 	"server.subtitles.put-back-the-timing-of-from": "Ripristinata la sincronia di {rel} da prima della correzione della sincronia",
-	"server.shows.keep-up-to-date-only-episodes": "{name}: Tieni aggiornato solo gli episodi che hai"
+	"server.shows.keep-up-to-date-only-episodes": "{name}: Tieni aggiornato solo gli episodi che hai",
+	"server.library.deleted-for-good": "{path} eliminato per sempre"
 }

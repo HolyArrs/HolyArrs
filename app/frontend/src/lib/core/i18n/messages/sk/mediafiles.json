@@ -133,6 +133,8 @@
 	"mediafiles.delete.leaves": "Opustí vašu Knižnicu. História zostane.",
 	"mediafiles.delete.heldDays": "{files} do priečinka na uchovanie na {days}",
 	"mediafiles.delete.held": "{files} do priečinka na uchovanie",
+	"mediafiles.delete.forGood": "Zmaže sa natrvalo: {files}",
+	"mediafiles.delete.goneForGood": "Zmazané natrvalo, nedá sa vrátiť",
 	"mediafiles.delete.keptOne": "{n} súbor zostane na disku",
 	"mediafiles.delete.keptOther": "Súbory, ktoré zostanú na disku: {n}",
 	"mediafiles.delete.noFiles": "Žiadne súbory na disku",

@@ -133,6 +133,8 @@
 	"mediafiles.delete.leaves": "Aalis sa Library mo. Mananatili ang history.",
 	"mediafiles.delete.heldDays": "{files} sa holding folder nang {days}",
 	"mediafiles.delete.held": "{files} sa holding folder",
+	"mediafiles.delete.forGood": "Tuluyang buburahin: {files}",
+	"mediafiles.delete.goneForGood": "Tuluyang binura, walang undo",
 	"mediafiles.delete.keptOne": "{n} file ang nananatili sa disk",
 	"mediafiles.delete.keptOther": "{n} file ang nananatili sa disk",
 	"mediafiles.delete.noFiles": "Walang file sa disk",

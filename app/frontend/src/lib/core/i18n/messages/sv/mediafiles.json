@@ -133,6 +133,8 @@
 	"mediafiles.delete.leaves": "Lämnar ditt Bibliotek. Historiken blir kvar.",
 	"mediafiles.delete.heldDays": "{files} till väntemappen i {days}",
 	"mediafiles.delete.held": "{files} till väntemappen",
+	"mediafiles.delete.forGood": "Raderas permanent: {files}",
+	"mediafiles.delete.goneForGood": "Raderat permanent, kan inte ångras",
 	"mediafiles.delete.keptOne": "{n} fil blir kvar på disken",
 	"mediafiles.delete.keptOther": "{n} filer blir kvar på disken",
 	"mediafiles.delete.noFiles": "Inga filer på disken",

@@ -133,6 +133,8 @@
 	"mediafiles.delete.leaves": "Forlater Biblioteket ditt. Historikken blir.",
 	"mediafiles.delete.heldDays": "{files} til oppbevaringsmappen i {days}",
 	"mediafiles.delete.held": "{files} til oppbevaringsmappen",
+	"mediafiles.delete.forGood": "Slettes permanent: {files}",
+	"mediafiles.delete.goneForGood": "Slettet permanent, kan ikke angres",
 	"mediafiles.delete.keptOne": "{n} fil blir på disken",
 	"mediafiles.delete.keptOther": "{n} filer blir på disken",
 	"mediafiles.delete.noFiles": "Ingen filer på disken",

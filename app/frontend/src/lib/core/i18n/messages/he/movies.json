@@ -3,6 +3,7 @@
 	"movies.versions.removeFailed": "לא ניתן להסיר את הגרסה",
 	"movies.versions.deleteFile": "מחיקת הקובץ",
 	"movies.versions.deleteFileConfirm": "למחוק את {name}? הקובץ יעבור אל נמחקו לאחרונה, ושם אפשר לשחזר אותו.",
+	"movies.versions.deleteForGoodConfirm": "למחוק את {name} לצמיתות? אי אפשר לבטל.",
 	"movies.versions.deleteFileFailed": "לא ניתן היה למחוק את הקובץ",
 	"movies.versions.title": "גרסאות",
 	"movies.versions.showLess": "הצג פחות",

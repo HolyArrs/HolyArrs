@@ -133,6 +133,8 @@
 	"mediafiles.delete.leaves": "Esce dalla tua Libreria. La cronologia resta.",
 	"mediafiles.delete.heldDays": "{files} nella cartella di attesa per {days}",
 	"mediafiles.delete.held": "{files} nella cartella di attesa",
+	"mediafiles.delete.forGood": "Eliminati per sempre: {files}",
+	"mediafiles.delete.goneForGood": "Eliminato per sempre, senza annulla",
 	"mediafiles.delete.keptOne": "{n} file resta su disco",
 	"mediafiles.delete.keptOther": "{n} file restano su disco",
 	"mediafiles.delete.noFiles": "Nessun file su disco",

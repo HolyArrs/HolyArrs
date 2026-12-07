@@ -133,6 +133,8 @@
 	"mediafiles.delete.leaves": "Napušta tvoju biblioteku. Povijest ostaje.",
 	"mediafiles.delete.heldDays": "{files} u mapu za zadržavanje na {days}",
 	"mediafiles.delete.held": "{files} u mapu za zadržavanje",
+	"mediafiles.delete.forGood": "Trajno se brišu: {files}",
+	"mediafiles.delete.goneForGood": "Trajno obrisano, bez poništavanja",
 	"mediafiles.delete.keptOne": "{n} datoteka ostaje na disku",
 	"mediafiles.delete.keptOther": "Datoteka koje ostaju na disku: {n}",
 	"mediafiles.delete.noFiles": "Nema datoteka na disku",

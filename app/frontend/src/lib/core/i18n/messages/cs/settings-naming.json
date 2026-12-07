@@ -13,6 +13,8 @@
 	"settings.naming.holdingDays": "Uchovávat smazané soubory (dnů)",
 	"settings.naming.holdingTitle": "Smazané a nahrazené soubory čekají v .holyarrs-replaced uvnitř své složky knihovny a pak se odstraní nadobro.",
 	"settings.naming.holdingHint": "Smazané soubory nejdřív čekají v .holyarrs-replaced; 0 je ponechá",
+	"settings.naming.deleteAtOnce": "Mazat soubory okamžitě",
+	"settings.naming.deleteAtOnceHint": "Smazané a nahrazené soubory se odstraní natrvalo, bez odkládací složky a bez možnosti vrácení",
 	"settings.naming.scanLimit": "Složek načtených při jednom skenu knihovny",
 	"settings.naming.scanLimitHint": "Větší Knihovny se skenují po částech",
 	"settings.naming.musicScanLimit": "Složek interpretů načtených při jednom skenu hudby",

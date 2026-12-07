@@ -2507,5 +2507,6 @@
 	"server.downloads.removal-cancelled-the-download-stays-in": "削除を取り消しました。ダウンロードは {name} に残ります",
 	"server.migrate.album-choices-are-not-here-yet": "{d}。アルバムの選択 {n} 件はまだここにないためスキップしました: {names}。表示されたら、アーティストのページで設定してください",
 	"server.subtitles.put-back-the-timing-of-from": "{rel} のタイミングを同期の修正前に戻しました",
-	"server.shows.keep-up-to-date-only-episodes": "{name}: 持っているエピソードだけ最新に保つ"
+	"server.shows.keep-up-to-date-only-episodes": "{name}: 持っているエピソードだけ最新に保つ",
+	"server.library.deleted-for-good": "{path} を完全に削除しました"
 }

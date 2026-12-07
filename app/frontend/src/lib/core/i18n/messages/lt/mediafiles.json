@@ -133,6 +133,8 @@
 	"mediafiles.delete.leaves": "Palieka jūsų Biblioteką. Istorija lieka.",
 	"mediafiles.delete.heldDays": "{files} į laikymo aplanką {days} d.",
 	"mediafiles.delete.held": "{files} į laikymo aplanką",
+	"mediafiles.delete.forGood": "Ištrinama visam laikui: {files}",
+	"mediafiles.delete.goneForGood": "Ištrinta visam laikui, atšaukti negalima",
 	"mediafiles.delete.keptOne": "{n} failas lieka diske",
 	"mediafiles.delete.keptOther": "Failų lieka diske: {n}",
 	"mediafiles.delete.noFiles": "Failų diske nėra",

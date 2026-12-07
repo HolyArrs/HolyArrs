@@ -13,6 +13,8 @@
 	"settings.naming.holdingDays": "Laikyti ištrintus failus (dienomis)",
 	"settings.naming.holdingTitle": "Ištrinti ir pakeisti failai laukia .holyarrs-replaced savo Bibliotekos aplanke, tada pašalinami visam laikui.",
 	"settings.naming.holdingHint": "Ištrinti failai pirmiausia laukia .holyarrs-replaced; 0 juos išlaiko",
+	"settings.naming.deleteAtOnce": "Trinti failus iškart",
+	"settings.naming.deleteAtOnceHint": "Ištrinti ir pakeisti failai pašalinami visam laikui, be laikymo aplanko ir be atšaukimo",
 	"settings.naming.scanLimit": "Aplankų, skaitomų per bibliotekos nuskaitymą",
 	"settings.naming.scanLimitHint": "Didesnės Bibliotekos nuskaitomos dalimis",
 	"settings.naming.musicScanLimit": "Atlikėjų aplankų, skaitomų per muzikos nuskaitymą",

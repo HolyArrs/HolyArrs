@@ -3,6 +3,7 @@
 	"movies.versions.removeFailed": "Δεν ήταν δυνατή η αφαίρεση της παραλλαγής",
 	"movies.versions.deleteFile": "Διαγραφή αρχείου",
 	"movies.versions.deleteFileConfirm": "Διαγραφή του {name}; Θα μεταφερθεί στα Πρόσφατα διαγραμμένα, από όπου μπορείτε να το επαναφέρετε.",
+	"movies.versions.deleteForGoodConfirm": "Οριστική διαγραφή του {name}; Δεν αναιρείται.",
 	"movies.versions.deleteFileFailed": "Δεν ήταν δυνατή η διαγραφή του αρχείου",
 	"movies.versions.title": "Παραλλαγές",
 	"movies.versions.showLess": "Λιγότερα",

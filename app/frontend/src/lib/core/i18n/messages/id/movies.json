@@ -3,6 +3,7 @@
 	"movies.versions.removeFailed": "Tidak bisa menghapus Versi",
 	"movies.versions.deleteFile": "Hapus file",
 	"movies.versions.deleteFileConfirm": "Hapus {name}? File akan masuk ke Baru dihapus, tempat Anda dapat memulihkannya.",
+	"movies.versions.deleteForGoodConfirm": "Hapus {name} secara permanen? Ini tidak bisa diurungkan.",
 	"movies.versions.deleteFileFailed": "File tidak dapat dihapus",
 	"movies.versions.title": "Versi",
 	"movies.versions.showLess": "Tampilkan lebih sedikit",

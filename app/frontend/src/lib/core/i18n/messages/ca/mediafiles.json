@@ -133,6 +133,8 @@
 	"mediafiles.delete.leaves": "Surt de la teva Biblioteca. L'historial es queda.",
 	"mediafiles.delete.heldDays": "{files} a la carpeta de retenció durant {days}",
 	"mediafiles.delete.held": "{files} a la carpeta de retenció",
+	"mediafiles.delete.forGood": "Se suprimeixen definitivament: {files}",
+	"mediafiles.delete.goneForGood": "Suprimit definitivament, sense desfer",
 	"mediafiles.delete.keptOne": "{n} fitxer es queda al disc",
 	"mediafiles.delete.keptOther": "{n} fitxers es queden al disc",
 	"mediafiles.delete.noFiles": "Cap fitxer al disc",

@@ -13,6 +13,8 @@
 	"settings.naming.holdingDays": "เก็บไฟล์ที่ลบไว้ (วัน)",
 	"settings.naming.holdingTitle": "ไฟล์ที่ลบและไฟล์ที่ถูกแทนที่จะรออยู่ใน .holyarrs-replaced ภายในโฟลเดอร์ไลบรารี แล้วจึงถูกลบถาวร",
 	"settings.naming.holdingHint": "ไฟล์ที่ลบจะรออยู่ใน .holyarrs-replaced ก่อน 0 คือเก็บไว้",
+	"settings.naming.deleteAtOnce": "ลบไฟล์ทันที",
+	"settings.naming.deleteAtOnceHint": "ไฟล์ที่ลบหรือถูกแทนที่จะถูกลบถาวร ไม่มีโฟลเดอร์พักไฟล์และกู้คืนไม่ได้",
 	"settings.naming.scanLimit": "จำนวนโฟลเดอร์ที่อ่านต่อการสแกนไลบรารี",
 	"settings.naming.scanLimitHint": "ไลบรารีขนาดใหญ่จะสแกนเป็นส่วนๆ",
 	"settings.naming.musicScanLimit": "จำนวนโฟลเดอร์ศิลปินที่อ่านต่อการสแกนเพลง",

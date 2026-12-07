@@ -133,6 +133,8 @@
 	"mediafiles.delete.leaves": "Keluar dari Pustakamu. Riwayat tetap ada.",
 	"mediafiles.delete.heldDays": "{files} ke folder penampungan selama {days}",
 	"mediafiles.delete.held": "{files} ke folder penampungan",
+	"mediafiles.delete.forGood": "Dihapus permanen: {files}",
+	"mediafiles.delete.goneForGood": "Dihapus permanen, tidak bisa diurungkan",
 	"mediafiles.delete.keptOne": "{n} file tetap ada di disk",
 	"mediafiles.delete.keptOther": "{n} file tetap ada di disk",
 	"mediafiles.delete.noFiles": "Tidak ada file di disk",

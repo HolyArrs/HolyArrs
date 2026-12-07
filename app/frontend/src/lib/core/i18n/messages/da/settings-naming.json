@@ -13,6 +13,8 @@
 	"settings.naming.holdingDays": "Gem slettede filer i (dage)",
 	"settings.naming.holdingTitle": "Slettede og erstattede filer venter i .holyarrs-replaced inde i deres Biblioteksmappe og fjernes derefter for altid.",
 	"settings.naming.holdingHint": "Slettede filer venter først i .holyarrs-replaced; 0 beholder dem",
+	"settings.naming.deleteAtOnce": "Slet filer med det samme",
+	"settings.naming.deleteAtOnceHint": "Slettede og erstattede filer fjernes permanent, uden opbevaringsmappe og uden fortryd",
 	"settings.naming.scanLimit": "Mapper, der læses pr. biblioteksscanning",
 	"settings.naming.scanLimitHint": "Større Biblioteker scannes i dele",
 	"settings.naming.musicScanLimit": "Kunstnermapper, der læses pr. musikscanning",

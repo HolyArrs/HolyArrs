@@ -3,6 +3,7 @@
 	"movies.versions.removeFailed": "Não foi possível remover a Versão",
 	"movies.versions.deleteFile": "Eliminar ficheiro",
 	"movies.versions.deleteFileConfirm": "Eliminar {name}? Vai para Eliminados recentemente, onde o pode restaurar.",
+	"movies.versions.deleteForGoodConfirm": "Eliminar {name} definitivamente? Não é possível anular.",
 	"movies.versions.deleteFileFailed": "Não foi possível eliminar o ficheiro",
 	"movies.versions.title": "Versões",
 	"movies.versions.showLess": "Mostrar menos",

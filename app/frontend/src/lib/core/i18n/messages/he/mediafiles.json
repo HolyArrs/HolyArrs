@@ -133,6 +133,8 @@
 	"mediafiles.delete.leaves": "עוזב את הספרייה שלך. ההיסטוריה נשארת.",
 	"mediafiles.delete.heldDays": "{files} לתיקיית ההמתנה למשך {days}",
 	"mediafiles.delete.held": "{files} לתיקיית ההמתנה",
+	"mediafiles.delete.forGood": "יימחקו לצמיתות: {files}",
+	"mediafiles.delete.goneForGood": "נמחק לצמיתות, בלי ביטול",
 	"mediafiles.delete.keptOne": "{n} קובץ נשאר בדיסק",
 	"mediafiles.delete.keptOther": "{n} קבצים נשארים בדיסק",
 	"mediafiles.delete.noFiles": "אין קבצים בדיסק",

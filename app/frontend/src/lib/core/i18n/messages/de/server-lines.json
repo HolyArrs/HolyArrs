@@ -2507,5 +2507,6 @@
 	"server.downloads.removal-cancelled-the-download-stays-in": "Entfernen abgebrochen; der Download bleibt in {name}",
 	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} Albumauswahlen sind noch nicht hier und wurden übersprungen: {names}. Sobald sie erscheinen, lege sie auf der Künstlerseite fest",
 	"server.subtitles.put-back-the-timing-of-from": "Timing von {rel} auf den Stand vor der Synchronisationskorrektur zurückgesetzt",
-	"server.shows.keep-up-to-date-only-episodes": "{name}: Aktuell halten nur für Folgen, die du hast"
+	"server.shows.keep-up-to-date-only-episodes": "{name}: Aktuell halten nur für Folgen, die du hast",
+	"server.library.deleted-for-good": "{path} endgültig gelöscht"
 }

@@ -13,6 +13,8 @@
 	"settings.naming.holdingDays": "Giữ tệp đã xóa trong (ngày)",
 	"settings.naming.holdingTitle": "Các tệp đã xóa và bị thay thế đợi trong .holyarrs-replaced bên trong Thư mục thư viện của chúng, rồi bị xóa vĩnh viễn.",
 	"settings.naming.holdingHint": "Các tệp đã xóa đợi trong .holyarrs-replaced trước; 0 là giữ mãi",
+	"settings.naming.deleteAtOnce": "Xóa tệp ngay",
+	"settings.naming.deleteAtOnceHint": "Tệp bị xóa hoặc thay thế sẽ bị gỡ vĩnh viễn, không có thư mục tạm giữ và không thể hoàn tác",
 	"settings.naming.scanLimit": "Số thư mục đọc mỗi lần quét thư viện",
 	"settings.naming.scanLimitHint": "Thư viện lớn hơn được quét theo từng phần",
 	"settings.naming.musicScanLimit": "Số thư mục nghệ sĩ đọc mỗi lần quét nhạc",

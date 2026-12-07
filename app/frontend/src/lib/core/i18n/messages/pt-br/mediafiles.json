@@ -133,6 +133,8 @@
 	"mediafiles.delete.leaves": "Sai da sua Biblioteca. O histórico fica.",
 	"mediafiles.delete.heldDays": "{files} para a pasta de retenção por {days}",
 	"mediafiles.delete.held": "{files} para a pasta de retenção",
+	"mediafiles.delete.forGood": "Excluídos de vez: {files}",
+	"mediafiles.delete.goneForGood": "Excluído de vez, sem desfazer",
 	"mediafiles.delete.keptOne": "{n} arquivo fica no disco",
 	"mediafiles.delete.keptOther": "{n} arquivos ficam no disco",
 	"mediafiles.delete.noFiles": "Sem arquivos no disco",

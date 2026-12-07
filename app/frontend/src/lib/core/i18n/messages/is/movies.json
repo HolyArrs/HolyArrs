@@ -3,6 +3,7 @@
 	"movies.versions.removeFailed": "Ekki tókst að fjarlægja afbrigði",
 	"movies.versions.deleteFile": "Eyða skrá",
 	"movies.versions.deleteFileConfirm": "Eyða {name}? Hún fer í Nýlega eytt, þar sem þú getur endurheimt hana.",
+	"movies.versions.deleteForGoodConfirm": "Eyða {name} varanlega? Það er ekki hægt að afturkalla.",
 	"movies.versions.deleteFileFailed": "Ekki tókst að eyða skránni",
 	"movies.versions.title": "Afbrigði",
 	"movies.versions.showLess": "Sýna minna",

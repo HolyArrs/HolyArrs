@@ -13,6 +13,8 @@
 	"settings.naming.holdingDays": "Glabāt dzēstos failus (dienas)",
 	"settings.naming.holdingTitle": "Dzēstie un aizstātie faili gaida mapē .holyarrs-replaced savā Bibliotēkas mapē, pēc tam tiek noņemti uz visiem laikiem.",
 	"settings.naming.holdingHint": "Dzēstie faili vispirms gaida mapē .holyarrs-replaced; 0 tos paturēt",
+	"settings.naming.deleteAtOnce": "Dzēst failus uzreiz",
+	"settings.naming.deleteAtOnceHint": "Dzēstie un aizstātie faili tiek noņemti neatgriezeniski, bez glabāšanas mapes un atsaukšanas",
 	"settings.naming.scanLimit": "Mapes, ko lasīt vienā bibliotēkas skenēšanā",
 	"settings.naming.scanLimitHint": "Lielākas Bibliotēkas tiek skenētas pa daļām",
 	"settings.naming.musicScanLimit": "Izpildītāju mapes, ko lasīt vienā mūzikas skenēšanā",

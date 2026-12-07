@@ -42,6 +42,8 @@ Only files HolyArrs imported or adopted are renamed. A file holding two episodes
 
 :::caution
 **Also delete the files** moves files to the holding folder. They are removed for good after the holding days (7 by default).
+
+With **Settings > Naming and files > Delete files at once** on, deleted and replaced files skip the holding folder and are removed for good, with no way to take them back. It is off by default.
 :::
 
 1. Open the show. Press **Delete show** for the whole show, **Delete Season 1** (or whichever season) on a season, or **Delete episode** on an episode.

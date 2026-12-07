@@ -133,6 +133,8 @@
 	"mediafiles.delete.leaves": "Iese din Biblioteca ta. Istoricul rămâne.",
 	"mediafiles.delete.heldDays": "{files} în dosarul de păstrare pentru {days}",
 	"mediafiles.delete.held": "{files} în dosarul de păstrare",
+	"mediafiles.delete.forGood": "Se șterg definitiv: {files}",
+	"mediafiles.delete.goneForGood": "Șters definitiv, fără anulare",
 	"mediafiles.delete.keptOne": "{n} fișier rămâne pe disc",
 	"mediafiles.delete.keptOther": "{n} fișiere rămân pe disc",
 	"mediafiles.delete.noFiles": "Niciun fișier pe disc",

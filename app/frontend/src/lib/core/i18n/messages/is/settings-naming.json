@@ -13,6 +13,8 @@
 	"settings.naming.holdingDays": "Geyma eyddar skrár í (daga)",
 	"settings.naming.holdingTitle": "Eyddar og leystar skrár bíða í .holyarrs-replaced inni í safnmöppu sinni og eru svo fjarlægðar fyrir fullt og allt.",
 	"settings.naming.holdingHint": "Eyddar skrár bíða fyrst í .holyarrs-replaced; 0 heldur þeim",
+	"settings.naming.deleteAtOnce": "Eyða skrám strax",
+	"settings.naming.deleteAtOnceHint": "Eyddum skrám og skrám sem skipt er út er eytt varanlega, án biðmöppu og án afturköllunar",
 	"settings.naming.scanLimit": "Möppur lesnar í hverri safnskönnun",
 	"settings.naming.scanLimitHint": "Stærri söfn eru skönnuð í hlutum",
 	"settings.naming.musicScanLimit": "Listamannamöppur lesnar í hverri tónlistarskönnun",

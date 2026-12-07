@@ -13,6 +13,8 @@
 	"settings.naming.holdingDays": "Silinen dosyaları şu kadar tut (gün)",
 	"settings.naming.holdingTitle": "Silinen ve değiştirilen dosyalar Kütüphane klasörlerinin içindeki .holyarrs-replaced klasöründe bekler, sonra kalıcı olarak silinir.",
 	"settings.naming.holdingHint": "Silinen dosyalar önce .holyarrs-replaced içinde bekler; 0 onları tutar",
+	"settings.naming.deleteAtOnce": "Dosyaları hemen sil",
+	"settings.naming.deleteAtOnceHint": "Silinen ve değiştirilen dosyalar bekleme klasörü ve geri alma olmadan kalıcı olarak kaldırılır",
 	"settings.naming.scanLimit": "Kütüphane taraması başına okunan klasör",
 	"settings.naming.scanLimitHint": "Büyük Kütüphaneler parça parça taranır",
 	"settings.naming.musicScanLimit": "Müzik taraması başına okunan sanatçı klasörü",

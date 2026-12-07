@@ -2507,5 +2507,6 @@
 	"server.downloads.removal-cancelled-the-download-stays-in": "Уклањање отказано; преузимање остаје у {name}",
 	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} избора албума још није овде, па су прескочени: {names}. Када се појаве, подеси их на страници извођача",
 	"server.subtitles.put-back-the-timing-of-from": "Враћено је време за {rel} од пре исправке синхронизације",
-	"server.shows.keep-up-to-date-only-episodes": "{name}: Одржавај ажурним само епизоде које имате"
+	"server.shows.keep-up-to-date-only-episodes": "{name}: Одржавај ажурним само епизоде које имате",
+	"server.library.deleted-for-good": "{path} је трајно обрисано"
 }

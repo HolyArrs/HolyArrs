@@ -3,6 +3,7 @@
 	"movies.versions.removeFailed": "無法移除版本",
 	"movies.versions.deleteFile": "刪除檔案",
 	"movies.versions.deleteFileConfirm": "刪除 {name}?它會移到「最近刪除」,你可以在那裡還原。",
+	"movies.versions.deleteForGoodConfirm": "永久刪除 {name}?此動作無法復原。",
 	"movies.versions.deleteFileFailed": "無法刪除檔案",
 	"movies.versions.title": "版本",
 	"movies.versions.showLess": "收起",

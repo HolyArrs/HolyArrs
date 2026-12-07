@@ -133,6 +133,8 @@
   "mediafiles.delete.leaves": "Fer úr safninu þínu. Ferillinn helst.",
   "mediafiles.delete.heldDays": "{files} í biðmöppuna í {days} daga",
   "mediafiles.delete.held": "{files} í biðmöppuna",
+	"mediafiles.delete.forGood": "Eytt varanlega: {files}",
+	"mediafiles.delete.goneForGood": "Eytt varanlega, ekki hægt að afturkalla",
   "mediafiles.delete.keptOne": "{n} skrá helst á diski",
   "mediafiles.delete.keptOther": "{n} skrár haldast á diski",
   "mediafiles.delete.noFiles": "Engar skrár á diski",

@@ -2507,5 +2507,6 @@
 	"server.downloads.removal-cancelled-the-download-stays-in": "Η αφαίρεση ακυρώθηκε· η λήψη μένει στο «{name}»",
 	"server.migrate.album-choices-are-not-here-yet": "{d}· {n} επιλογές άλμπουμ δεν υπάρχουν ακόμα εδώ, οπότε παραλείφθηκαν: {names}. Μόλις εμφανιστούν, όρισέ τες στη σελίδα του καλλιτέχνη",
 	"server.subtitles.put-back-the-timing-of-from": "Ο χρονισμός του {rel} επανήλθε όπως ήταν πριν από τη διόρθωση συγχρονισμού",
-	"server.shows.keep-up-to-date-only-episodes": "{name}: Διατήρηση ενημερωμένου μόνο για τα επεισόδια που έχετε"
+	"server.shows.keep-up-to-date-only-episodes": "{name}: Διατήρηση ενημερωμένου μόνο για τα επεισόδια που έχετε",
+	"server.library.deleted-for-good": "Το {path} διαγράφηκε οριστικά"
 }

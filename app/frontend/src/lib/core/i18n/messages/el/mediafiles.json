@@ -133,6 +133,8 @@
 	"mediafiles.delete.leaves": "Φεύγει από τη Βιβλιοθήκη σας. Το ιστορικό μένει.",
 	"mediafiles.delete.heldDays": "{files} στον φάκελο αναμονής για {days}",
 	"mediafiles.delete.held": "{files} στον φάκελο αναμονής",
+	"mediafiles.delete.forGood": "Διαγράφονται οριστικά: {files}",
+	"mediafiles.delete.goneForGood": "Διαγράφηκε οριστικά, χωρίς αναίρεση",
 	"mediafiles.delete.keptOne": "{n} αρχείο μένει στον δίσκο",
 	"mediafiles.delete.keptOther": "{n} αρχεία μένουν στον δίσκο",
 	"mediafiles.delete.noFiles": "Δεν υπάρχουν αρχεία στον δίσκο",

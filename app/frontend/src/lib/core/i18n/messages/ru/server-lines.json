@@ -2507,5 +2507,6 @@
 	"server.downloads.removal-cancelled-the-download-stays-in": "Удаление отменено; загрузка остаётся в {name}",
 	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} выборов альбомов здесь пока нет, поэтому они пропущены: {names}. Когда они появятся, задайте их на странице исполнителя",
 	"server.subtitles.put-back-the-timing-of-from": "Синхронизация возвращена к состоянию до исправления: {rel}",
-	"server.shows.keep-up-to-date-only-episodes": "{name}: «Держать актуальным» только для серий, которые у вас есть"
+	"server.shows.keep-up-to-date-only-episodes": "{name}: «Держать актуальным» только для серий, которые у вас есть",
+	"server.library.deleted-for-good": "{path} удалён навсегда"
 }

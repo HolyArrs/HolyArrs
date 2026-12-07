@@ -133,6 +133,8 @@
 	"mediafiles.delete.leaves": "會離開你的媒體庫。歷史紀錄保留。",
 	"mediafiles.delete.heldDays": "{files}移到暫存資料夾，保留{days}",
 	"mediafiles.delete.held": "{files}移到暫存資料夾",
+	"mediafiles.delete.forGood": "永久刪除:{files}",
+	"mediafiles.delete.goneForGood": "已永久刪除,無法復原",
 	"mediafiles.delete.keptOne": "{n} 個檔案保留在磁碟上",
 	"mediafiles.delete.keptOther": "{n} 個檔案保留在磁碟上",
 	"mediafiles.delete.noFiles": "磁碟上沒有檔案",

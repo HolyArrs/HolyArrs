@@ -2507,5 +2507,6 @@
 	"server.downloads.removal-cancelled-the-download-stays-in": "हटाना रद्द किया गया; डाउनलोड {name} में ही रहेगा",
 	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} एल्बम विकल्प अभी यहाँ नहीं हैं, इसलिए छोड़े गए: {names}। जब वे दिखें, उन्हें कलाकार के पेज पर सेट करें",
 	"server.subtitles.put-back-the-timing-of-from": "{rel} की टाइमिंग सिंक ठीक करने से पहले जैसी वापस की गई",
-	"server.shows.keep-up-to-date-only-episodes": "{name}: सिर्फ़ आपके पास मौजूद एपिसोड अप-टू-डेट रखें"
+	"server.shows.keep-up-to-date-only-episodes": "{name}: सिर्फ़ आपके पास मौजूद एपिसोड अप-टू-डेट रखें",
+	"server.library.deleted-for-good": "{path} हमेशा के लिए मिटाया गया"
 }
