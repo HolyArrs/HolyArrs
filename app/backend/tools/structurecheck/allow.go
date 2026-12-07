@@ -32,6 +32,7 @@ var layers = map[string]int{
 	"ai":           11,
 	"backups":      11,
 	"health":       10,
+	"storage":      11, // what the config folder holds, limits and clearing
 	"updates":      11,
 	"plugins":      11, // Plugin Engine: manifests, signed lists, install checks
 	"setup":        11,

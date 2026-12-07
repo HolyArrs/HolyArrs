@@ -78,6 +78,7 @@ func (h *UIHandlers) ApplyLogLevel(ctx context.Context) {
 }
 
 // settingArtworkCache is the picture cache size in GB; artworkCacheSizes the choices.
+const SettingArtworkCache = settingArtworkCache
 const settingArtworkCache = "artwork_cache_gb"
 
 var artworkCacheSizes = map[int]bool{1: true, 2: true, 5: true, 10: true, 20: true}
@@ -216,3 +217,6 @@ func AutoplayOn(ctx context.Context, st *database.Store) bool {
 func SigninLibraryArtOn(ctx context.Context, st *database.Store) bool {
 	return UISettingsOf(ctx, st).SigninLibraryArt
 }
+
+// ValidArtworkGB says gb is one of the picture cache sizes Settings offers.
+func ValidArtworkGB(gb int) bool { return artworkCacheSizes[gb] }

@@ -291,6 +291,7 @@ GET /api/v1/shows/lookup auth=signed_in scope=read assurance=false part=shows
 GET /api/v1/sources auth=manage_library scope=read assurance=false part=core
 GET /api/v1/sources/sites auth=manage_library scope=read assurance=false part=core
 GET /api/v1/sources/{id}/stats auth=manage_library scope=read assurance=false part=core
+GET /api/v1/storage auth=owner scope=admin assurance=false part=core
 GET /api/v1/subtitle-sites auth=manage_library scope=read assurance=false part=subtitles
 GET /api/v1/subtitle-sites/kinds auth=manage_library scope=read assurance=false part=subtitles
 GET /api/v1/subtitles/languages auth=manage_library scope=read assurance=false part=subtitles
@@ -625,6 +626,8 @@ POST /api/v1/sources/{id}/try auth=settings scope=write assurance=false part=cor
 POST /api/v1/stages/{name}/pause auth=users scope=control assurance=false part=core
 POST /api/v1/stages/{name}/restart auth=users scope=control assurance=false part=core
 POST /api/v1/stages/{name}/resume auth=users scope=control assurance=false part=core
+POST /api/v1/storage/clear auth=owner scope=admin assurance=false part=core
+POST /api/v1/storage/compact auth=owner scope=admin assurance=false part=core
 POST /api/v1/subtitle-sites auth=settings scope=write assurance=false part=subtitles
 POST /api/v1/subtitle-sites/{id}/test auth=settings scope=write assurance=false part=subtitles
 POST /api/v1/subtitles/clean auth=manage_library scope=write assurance=false part=subtitles
@@ -753,6 +756,7 @@ PUT /api/v1/settings/ui auth=settings scope=write assurance=false part=core
 PUT /api/v1/settings/url-base auth=settings scope=write assurance=false part=core
 PUT /api/v1/settings/watch-history auth=owner scope=admin assurance=false part=media
 PUT /api/v1/sources/{id} auth=settings scope=write assurance=false part=core
+PUT /api/v1/storage/limits auth=owner scope=admin assurance=false part=core
 PUT /api/v1/subtitle-sites/{id} auth=settings scope=write assurance=false part=subtitles
 PUT /api/v1/titles/{id} auth=manage_library scope=write assurance=false part=title
 PUT /api/v1/titles/{id}/artist auth=manage_library scope=write assurance=false part=music

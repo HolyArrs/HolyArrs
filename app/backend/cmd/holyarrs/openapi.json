@@ -32518,6 +32518,187 @@
         "x-holyarrs-scope": "control"
       }
     },
+    "/api/v1/storage": {
+      "get": {
+        "description": "What the config folder holds, part by part (stored details, Explore suggestions, pictures, History, backups, library data), each part's limit, what the disk has free and what deleted rows left free inside the database.",
+        "operationId": "getStorage",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Done."
+          }
+        },
+        "summary": "See what takes disk space",
+        "tags": [
+          "Storage"
+        ],
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "owner",
+        "x-holyarrs-scope": "admin"
+      }
+    },
+    "/api/v1/storage/clear": {
+      "post": {
+        "description": "Clears a part that is only a copy: metadata (stored details), explore, artwork or history (Routine Events only). days is 0 for the whole part, or how many of the latest days to clear (up to 3650). The part comes back as you use HolyArrs; the library, backups and audit records are never cleared here.",
+        "operationId": "postStorageClear",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "days": {
+                    "type": "integer"
+                  },
+                  "part": {
+                    "enum": [
+                      "metadata",
+                      "explore",
+                      "artwork",
+                      "history"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "part"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Done."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The request was not understood."
+          }
+        },
+        "summary": "Clear a part or its last few days",
+        "tags": [
+          "Storage"
+        ],
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "owner",
+        "x-holyarrs-scope": "admin"
+      }
+    },
+    "/api/v1/storage/compact": {
+      "post": {
+        "description": "Gives the space deleted rows left free inside the database files back to the disk (VACUUM). Needs free disk about the size of the database; answers 507 when there is not enough. Pauses saves while it runs.",
+        "operationId": "postStorageCompact",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Done."
+          },
+          "507": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The disk has no room to give space back."
+          }
+        },
+        "summary": "Shrink the database files",
+        "tags": [
+          "Storage"
+        ],
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "owner",
+        "x-holyarrs-scope": "admin"
+      }
+    },
+    "/api/v1/storage/limits": {
+      "put": {
+        "description": "Changes a limit; a left-out field stays as it is. artwork_gb is 1, 2, 5, 10 or 20; metadata_mb is 128, 256, 512, 1024, 2048, 4096 or 0 (no limit); history_routine_days and history_other_days are days to keep (0 keeps forever). Returns the same report as GET /api/v1/storage.",
+        "operationId": "putStorageLimits",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "artwork_gb": {
+                    "type": "integer"
+                  },
+                  "history_other_days": {
+                    "type": "integer"
+                  },
+                  "history_routine_days": {
+                    "type": "integer"
+                  },
+                  "metadata_mb": {
+                    "type": "integer"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Done."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The request was not understood."
+          }
+        },
+        "summary": "Set a storage limit",
+        "tags": [
+          "Storage"
+        ],
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "owner",
+        "x-holyarrs-scope": "admin"
+      }
+    },
     "/api/v1/subtitle-sites": {
       "get": {
         "description": "Every Subtitle site with its state, pause and limits.",

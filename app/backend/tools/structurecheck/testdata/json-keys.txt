@@ -226,6 +226,8 @@ artists
 arts
 artwork
 artwork_cache_gb
+artwork_gb
+artwork_gb_choices
 as_of
 ask
 ask_4k
@@ -397,6 +399,7 @@ clear_finished
 clear_key
 clear_secret
 clear_waiting
+clearable
 client
 clientIdentifier
 clientInfo
@@ -498,6 +501,7 @@ dates
 day
 day_down
 days
+days_kept
 dead_metadata_minutes
 death_place
 deathday
@@ -549,6 +553,7 @@ disc_folders
 discord
 discord_id
 discs
+disk_free
 diskspace1
 diskspace2
 dismissed
@@ -1192,6 +1197,8 @@ message
 messages
 metacritic
 metadata
+metadata_mb
+metadata_mb_choices
 metadata_percent_complete
 metadata_profiles
 metadata_up
@@ -1676,6 +1683,7 @@ reason
 reasons
 recent
 recheck_progress
+reclaimable
 recommendations
 recording
 recording_id

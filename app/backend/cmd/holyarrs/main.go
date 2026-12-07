@@ -474,8 +474,10 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	// History clean-up: once a day, old Events past their keep time.
 	q.Handle(database.KindCleanHistory, func(ctx context.Context, r *jobs.Run) error {
 		n, err := s.PruneEvents(ctx, database.ReadHistoryKeep(ctx, s.Read()), time.Now().UTC())
-		r.SetResult(map[string]any{"removed": n})
-		return err
+		// The same daily pass keeps the stored answers packed and within their limit.
+		packed, dropped, serr := newStorage(s, lib).Enforce(ctx)
+		r.SetResult(map[string]any{"removed": n, "packed": packed, "dropped": dropped})
+		return errors.Join(err, serr)
 	})
 	cleanup := newCleanup(s, q, lib) // clean-up rules: their daily run
 	// Old search results: once a day, Releases nothing needs.
