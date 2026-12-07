@@ -22,6 +22,8 @@ You need the **Change settings** permission. First-run setup adds one folder; ad
 5. Enter a **Name**, or leave it empty to use the last part of the path, such as `movies`.
 6. Select **Add**. You should see the folder in its group with free space and a health state.
 
+To manage which titles appear on **Leaving soon**, search Settings for **Leaving soon** and open **Clean-up rules**.
+
 :::tip
 For instant moves, keep downloads and media under one shared parent folder on one disk, such as `/data/downloads` and `/data/media/movies`. Separate `/movies`, `/tv`, `/music` and `/downloads` mounts make every import a full copy. The layout is in [Folders and hardlinks](../start/folders.md). To switch an existing setup, see [Move to one data folder](move-to-one-folder.md).
 :::
