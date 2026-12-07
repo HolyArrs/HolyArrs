@@ -14,6 +14,8 @@ describe('sections', () => {
 	});
 	it('colours bars by state', () => {
 		expect(['downloading', 'waiting', 'paused', 'stalled', 'needs_a_decision'].map((p) => barTone(row({ phase: p })))).toEqual(['go', 'queued', 'held', 'held', 'bad']);
+		// A finished row, seeding or not, never shares the colour of one still on its way.
+		expect([row({ phase: 'done', progress: 1 }), row({ phase: 'done', progress: 1, seeding: true }), row({ phase: 'seeding', progress: 1 }), row({ phase: 'importing', progress: 1 })].map((r) => barTone(r))).toEqual(['done', 'done', 'done', 'go']);
 	});
 });
 
