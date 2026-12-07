@@ -291,7 +291,8 @@ func (o *openSubtitles) signIn(ctx context.Context, fresh bool) (string, error) 
 	body, err := o.c.do(ctx, http.MethodPost, raw, b, nil, "application/json", maxSearchBody, false)
 	if err != nil {
 		var se *Error
-		if errors.As(err, &se) && se.Kind == KindLoginRefused {
+		// OpenSubtitles answers a wrong username or password with 400, not 401 (#1586).
+		if errors.As(err, &se) && (se.Kind == KindLoginRefused || se.Kind == KindUnreadable && strings.HasPrefix(se.Msg, "400 ")) {
 			return "", &Error{Kind: KindLoginRefused, Msg: "the site refused the username, password or API key"}
 		}
 		return "", err
