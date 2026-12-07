@@ -189,12 +189,12 @@ func (v *Verdict) language(p releasename.Result, rules PickRulesBody, t *TitleRe
 	}
 	if len(langs) == 0 {
 		// Read as the original language: turned away when only other languages are wanted.
-		if o := t.OriginalLanguage; o != "" && !rules.Language.OriginalOK && len(rules.Language.Wanted) > 0 && !slices.Contains(rules.Language.Wanted, o) {
+		if o := t.OriginalLanguage; o != "" && !rules.Language.OriginalOK && len(rules.Language.Wanted) > 0 && !containsLanguage(rules.Language.Wanted, o) {
 			v.add("hard", "language", "fail", "no language in the name; assumed the original language, "+LanguageName(o)+", not wanted", 0)
 			return
 		}
 		v.add("hard", "language", "warn", "no language in the name; assumed the original language", 0)
-		v.originalOnly = rules.Language.OriginalOK && len(rules.Language.Wanted) > 0 && !slices.Contains(rules.Language.Wanted, t.OriginalLanguage)
+		v.originalOnly = rules.Language.OriginalOK && len(rules.Language.Wanted) > 0 && !containsLanguage(rules.Language.Wanted, t.OriginalLanguage)
 		return
 	}
 	keepsOriginal := p.Has("dual") || p.Has("multi") || p.Has("original")
@@ -233,6 +233,11 @@ func sameLanguage(a, b string) bool {
 	}
 	chinese := func(c string) bool { return c == "zh" || c == "cn" || c == "yue" }
 	return chinese(a) && chinese(b)
+}
+
+// containsLanguage says whether list holds code, folding Chinese codes the way sameLanguage does.
+func containsLanguage(list []string, code string) bool {
+	return slices.ContainsFunc(list, func(l string) bool { return sameLanguage(l, code) })
 }
 
 // LanguageName is the English name of a language code, or the code when it is not known.
