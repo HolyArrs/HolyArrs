@@ -27,6 +27,10 @@ Lab Lanterns/Lab Lanterns - Night Ferry (2022)/01 - Fog.mp3
 5. Tick the artists you want and press **Adopt**.
    You should see each artist in your Library with its files filled in.
 
+With **Read music file tags to help match artists and tracks** enabled in **Settings > Naming and files > Music names**, the scan samples up to two audio files per artist folder. If their `MUSICBRAINZ_ARTISTID` tags identify one artist, it uses that ID before searching by folder name. This can tell artists with the same name apart, even when the folder name differs from the artist's name.
+
+Missing or malformed IDs and unreadable tags fall back to name matching. If sampled IDs conflict or still identify several artists, the folder stays under **Not matched** for you to look up by hand. A tagged ID that MusicBrainz cannot resolve also needs a manual choice; a temporary server failure asks you to scan again later. Hidden folders and links are not sampled, and files are never changed by reading tags. The sample does not check every file in the folder.
+
 Album folders named "Album (Year)", "Year - Album" and "Artist - Album (Year)" all match. HolyArrs picks the pressing whose track count matches your files. If that is not the usual pressing, the album's History says so.
 
 Choosing another edition on the album page removes tracks absent from that edition. Their imported or adopted audio files move to the holding folder, where the normal retention period applies. Protected files, look-only folders, files HolyArrs only found, and files shared with tracks that stay retain the usual deletion safeguards. Automatic metadata refreshes keep file-backed tracks instead of deleting their files.

@@ -407,7 +407,7 @@ func planMusicAdopt(ctx context.Context, db Reader, artists metadata.ArtistProvi
 		if saveErr != nil {
 			return p, saveErr
 		}
-		found, err := mbRetry(ctx, func(ctx context.Context) ([]metadata.Artist, error) { return artists.SearchArtists(ctx, e.Name()) })
+		found, tagged, err := musicArtistCandidates(ctx, artists, lf.Path, e.Name(), ns.MusicReadTags)
 		if err != nil {
 			if ctx.Err() != nil {
 				return p, ctx.Err()
@@ -421,7 +421,11 @@ func planMusicAdopt(ctx context.Context, db Reader, artists metadata.ArtistProvi
 		}
 		var ms []AdoptMatch
 		for _, a := range found {
-			ms = append(ms, AdoptMatch{ID: "mbid:" + a.MBID, Name: a.Name, Score: artistScore(e.Name(), a), Disambiguation: a.Disambiguation})
+			score := artistScore(e.Name(), a)
+			if tagged {
+				score = 1
+			}
+			ms = append(ms, AdoptMatch{ID: "mbid:" + a.MBID, Name: a.Name, Score: score, Disambiguation: a.Disambiguation})
 		}
 		sort.SliceStable(ms, func(i, j int) bool { return ms[i].Score > ms[j].Score })
 		if len(ms) > 4 {
@@ -439,7 +443,10 @@ func planMusicAdopt(ctx context.Context, db Reader, artists metadata.ArtistProvi
 			continue
 		}
 		mbid := strings.TrimPrefix(c.Match.ID, "mbid:")
-		a, err := mbRetry(ctx, func(ctx context.Context) (metadata.Artist, error) { return artists.Artist(ctx, mbid) })
+		a := found[0]
+		if !tagged {
+			a, err = mbRetry(ctx, func(ctx context.Context) (metadata.Artist, error) { return artists.Artist(ctx, mbid) })
+		}
 		if err != nil {
 			if ctx.Err() != nil {
 				return p, ctx.Err()

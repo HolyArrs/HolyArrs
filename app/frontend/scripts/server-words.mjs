@@ -204,6 +204,7 @@ const handLines = { 'Because you have {name}': 'suggest',
 	'The server HolyArrs gets details from is not answering. Scan again in a few minutes to bring this folder in.': 'library',
 	'The server HolyArrs gets details from is not answering, so some folders could not be looked up. Scan again in a few minutes.': 'library',
 	'{name} is already in the Library in another folder': 'library',
+	'the sampled audio files identify different artists; pick one by hand': 'library',
 	// updates: in-app update refusals and failures, shown in the Status block and in toasts.
 	...Object.fromEntries([
 		'the download link is not allowed', 'not enough free space in the config folder for the {size} MB download',
