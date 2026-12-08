@@ -1,0 +1,8 @@
+{
+	"metadata.details.tvShow": "TV-serija",
+	"metadata.details.movie": "Film",
+	"metadata.health.downTitle": "Metapodatki niso dosegljivi",
+	"metadata.health.down": "Iskanje in nove slike počakajo, dokler se ne vrne. Tvoja Knjižnica še vedno deluje.",
+	"metadata.health.back": "Metapodatki so spet dosegljivi",
+	"metadata.health.fakeIp": "Tvoj usmerjevalnik ali VPN pošilja HolyArrs na lažni naslov (198.18.x.x). To običajno povzroči Clash ali Surge. Dodaj {host} na njegov seznam neposrednih povezav."
+}
