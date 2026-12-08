@@ -110,9 +110,15 @@
 		dialog.style.transition = reducedMotion() ? 'none' : `transform ${DUR.base}ms ${EASE.out}`;
 		dialog.style.transform = '';
 	}
-	// A click on the dialog box itself means the backdrop was hit.
+	// A click on the dialog box itself means the backdrop was hit. The press has to start there too: selecting text in a field
+	// and letting go past the edge also ends as a click on the dialog box, and that must not close it.
+	let pressedBackdrop = false;
+	function press(e: PointerEvent) {
+		pressedBackdrop = e.target === dialog;
+	}
 	function backdrop(e: MouseEvent) {
-		if (e.target === dialog) open = false;
+		if (e.target === dialog && pressedBackdrop) open = false;
+		pressedBackdrop = false;
 	}
 </script>
 
@@ -125,6 +131,7 @@
 	aria-describedby={description ? `${id}-d` : undefined}
 	onclose={closed}
 	oncancel={cancel}
+	onpointerdown={press}
 	onclick={backdrop}
 >
 	<!-- The grab handle and title row are a drag surface for touch; Escape and the close button do the same from the keyboard. -->

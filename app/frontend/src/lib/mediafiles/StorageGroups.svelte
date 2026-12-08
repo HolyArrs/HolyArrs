@@ -8,9 +8,10 @@
 	import Badge from '#lib/ui/Badge.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import IconButton from '#lib/ui/IconButton.svelte';
+	import SegmentedControl from '#lib/ui/SegmentedControl.svelte';
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import { ask } from '#lib/ui/ask.svelte.ts';
-	import { draftOfGroup, emptyGroup, groupBody, moveId, otherGroupOf, strategies, strategyHint, strategyWord, type GroupDraft, type PlaceView, type StorageGroup, type StorageGroupList } from './storage-groups.ts';
+	import { draftOfGroup, emptyGroup, groupBody, moveId, moveWithin, otherGroupOf, strategies, strategyHint, strategyWord, type GroupDraft, type PlaceView, type StorageGroup, type StorageGroupList } from './storage-groups.ts';
 
 	type Folder = { id: number; kind: string; label: string; path: string; look_only?: boolean };
 	let { folders = [], canEdit = false }: { folders?: Folder[]; canEdit?: boolean } = $props();
@@ -26,12 +27,21 @@
 	let draft = $state<GroupDraft>(emptyGroup());
 	let open = $state(false);
 	let saving = $state(false);
+	// The kind whose folders the editor shows; each kind gets its own tab so a long list of drives stays short.
+	let tab = $state('movie');
 
 	const byID = $derived(new Map(folders.map((f) => [f.id, f])));
 	// Look-only folders never take a new title, so they cannot join a group.
 	const choosable = $derived(folders.filter((f) => !f.look_only));
 	const kinds = $derived(['movie', 'show', 'music'].filter((k) => folders.some((f) => f.kind === k && !f.look_only)));
 	const kindWord = (k: string) => (k === 'show' ? t('settings.libraryFolders.shows') : k === 'music' ? t('settings.libraryFolders.music') : t('settings.libraryFolders.movies'));
+	const kindOf = (id: number) => byID.get(id)?.kind ?? '';
+	const tabs = $derived(kinds.map((k) => {
+		const n = draft.folders.filter((id) => kindOf(id) === k).length;
+		return { value: k, label: n ? `${kindWord(k)} (${n})` : kindWord(k) };
+	}));
+	const tabFolders = $derived(choosable.filter((f) => f.kind === tab));
+	const tabOrder = $derived(draft.folders.filter((id) => kindOf(id) === tab));
 	const folderName = (id: number) => { const f = byID.get(id); return f ? f.label || f.path : `#${id}`; };
 
 	onMount(() => void load());
@@ -93,12 +103,14 @@
 	function openNew() {
 		editing = null;
 		draft = emptyGroup();
+		tab = kinds[0] ?? 'movie';
 		open = true;
 	}
 
 	function openEdit(g: StorageGroup) {
 		editing = g;
 		draft = draftOfGroup(g);
+		tab = kinds.find((k) => draft.folders.some((id) => kindOf(id) === k)) ?? kinds[0] ?? 'movie';
 		open = true;
 	}
 
@@ -223,24 +235,25 @@
 		<label class="cond"><input type="checkbox" bind:checked={draft.enabled} /> {t('mediafiles.storage.enabled')}</label>
 		<fieldset>
 			<legend>{t('mediafiles.storage.folders')}</legend>
-			{#each choosable as f (f.id)}
+			{#if tabs.length > 1}<SegmentedControl options={tabs} bind:value={tab} label={t('mediafiles.storage.folders')} size="sm" testid="storage-folder-kind" />{/if}
+			{#each tabFolders as f (f.id)}
 				{@const other = otherGroupOf(groups ?? [], f.id, editing?.id ?? null)}
 				<label class="cond" title={f.path}>
 					<input type="checkbox" checked={draft.folders.includes(f.id)} disabled={!!other} onchange={(e) => toggleFolder(f.id, e.currentTarget.checked)} data-testid="storage-folder" />
-					{f.label || f.path} <span class="xs muted">{kindWord(f.kind)}{#if other}{' · '}{t('mediafiles.storage.inOther', { group: other.name })}{/if}</span>
+					{f.label || f.path}{#if other}{' '}<span class="xs muted">{t('mediafiles.storage.inOther', { group: other.name })}</span>{/if}
 				</label>
 			{/each}
 		</fieldset>
-		{#if draft.folders.length > 1}
+		{#if tabOrder.length > 1}
 			<fieldset>
 				<legend>{t('mediafiles.storage.order')}</legend>
 				<span class="xs muted">{t('mediafiles.storage.orderHint')}</span>
 				<ol class="order">
-					{#each draft.folders as id, i (id)}
+					{#each tabOrder as id, i (id)}
 						<li>
 							<span class="what">{folderName(id)}</span>
-							<IconButton icon="chevronUp" size="sm" label={t('mediafiles.storage.up')} disabled={i === 0} onclick={() => (draft.folders = moveId(draft.folders, id, -1))} />
-							<IconButton icon="chevronDown" size="sm" label={t('mediafiles.storage.down')} disabled={i === draft.folders.length - 1} onclick={() => (draft.folders = moveId(draft.folders, id, 1))} />
+							<IconButton icon="chevronUp" size="sm" label={t('mediafiles.storage.up')} disabled={i === 0} onclick={() => (draft.folders = moveWithin(draft.folders, id, -1, (x) => kindOf(x) === tab))} />
+							<IconButton icon="chevronDown" size="sm" label={t('mediafiles.storage.down')} disabled={i === tabOrder.length - 1} onclick={() => (draft.folders = moveWithin(draft.folders, id, 1, (x) => kindOf(x) === tab))} />
 						</li>
 					{/each}
 				</ol>

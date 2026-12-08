@@ -80,6 +80,18 @@ export function moveId(ids: number[], id: number, by: -1 | 1): number[] {
 	return out;
 }
 
+/** Like moveId, but steps over ids the filter leaves out, so a folder moves past the next one of its own kind while the others keep their places. */
+export function moveWithin(ids: number[], id: number, by: -1 | 1, keep: (id: number) => boolean): number[] {
+	const i = ids.indexOf(id);
+	if (i < 0) return ids;
+	let j = i + by;
+	while (j >= 0 && j < ids.length && !keep(ids[j])) j += by;
+	if (j < 0 || j >= ids.length) return ids;
+	const out = [...ids];
+	[out[i], out[j]] = [out[j], out[i]];
+	return out;
+}
+
 export const strategyWord = (s: Strategy) => t(`mediafiles.storage.strategy.${s}`);
 
 /** What the strategy does, shown under the choice. */
