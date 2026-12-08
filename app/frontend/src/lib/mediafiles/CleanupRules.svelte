@@ -234,6 +234,8 @@
 	.name { overflow-wrap: anywhere; min-width: 0; }
 	.chip { flex: none; font-size: 12px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); }
 	.chip.on { border-color: var(--ok, currentColor); }
+	/* Settings drops the side padding of every chip; this one keeps its border, so it needs the space back or the border touches the dot and the word. */
+	.rule .head .chip { padding-inline: var(--s-2) !important; }
 	.acts { display: flex; flex-wrap: wrap; gap: var(--s-2); }
 	.editor { display: grid; gap: var(--s-3); min-width: 0; }
 	.row-f { display: grid; gap: 4px; min-width: 0; }
