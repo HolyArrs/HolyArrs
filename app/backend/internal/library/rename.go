@@ -223,7 +223,6 @@ func fileFacts(t mediafiles.Title, f mediafiles.File) mediafiles.NameFacts {
 	ext := path.Ext(f.RelativePath)
 	fa := mediafiles.FactsFrom(t.Name, year, t.SourceIDs, releasename.Parse(release, releasename.Hints{}), release, ext)
 	addMediaLabels(f, &fa)
-	// The stored group was settled at import or adoption; parsing the release name again can pick up an indexer suffix or stray mark instead.
 	if f.Group != nil && strings.TrimSpace(*f.Group) != "" {
 		fa.Group = strings.TrimSpace(*f.Group)
 	}

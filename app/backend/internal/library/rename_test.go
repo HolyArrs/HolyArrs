@@ -427,8 +427,6 @@ func TestFileFactsAudioAndHDR(t *testing.T) {
 	}
 }
 
-// The rename names the group stored on the File, not one parsed again from a
-// release name that ends in an indexer suffix or a stray mark.
 func TestFileFactsStoredGroup(t *testing.T) {
 	year := 2024
 	for _, c := range []struct{ release, group string }{
