@@ -34,6 +34,7 @@ func run(c config) error {
 	startup.UseMemoryMode()
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
+	defer startTelemetry()()
 	err := serve(ctx, c, runOpts{})
 	if err == nil && updateRun != nil {
 		updateRun.CleanStop()

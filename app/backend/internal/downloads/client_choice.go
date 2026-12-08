@@ -14,6 +14,7 @@ import (
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/telemetry"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/doctor"
@@ -73,7 +74,7 @@ func Client(base string, allowLocal bool) *http.Client {
 		host, scheme = u.Host, u.Scheme
 	}
 	dial := policyDial(allow)
-	return &http.Client{
+	return telemetry.HTTPClient(&http.Client{
 		Timeout:   clientTimeout,
 		Transport: &http.Transport{Proxy: nil, DialContext: dial, TLSHandshakeTimeout: tlsWait, MaxIdleConnsPerHost: 2},
 		CheckRedirect: func(r *http.Request, via []*http.Request) error {
@@ -82,7 +83,7 @@ func Client(base string, allowLocal bool) *http.Client {
 			}
 			return nil
 		},
-	}
+	})
 }
 
 // Check asks one Downloader for its version and records the answer.

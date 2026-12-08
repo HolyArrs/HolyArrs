@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/telemetry"
 	"io"
 	"net/http"
 	neturl "net/url"
@@ -661,9 +662,9 @@ func (c *ArtworkCache) trim() {
 // only, no proxy, HTTP/2 with connections kept between pictures (a row's
 // posters share one connection to TMDB's picture host).
 func ArtworkClient() *http.Client {
-	return &http.Client{Timeout: 20 * time.Second, Transport: &http.Transport{Proxy: nil, DialContext: outbound.BuiltinDialer(outbound.PublicOnly), ForceAttemptHTTP2: true,
+	return telemetry.HTTPClient(&http.Client{Timeout: 20 * time.Second, Transport: &http.Transport{Proxy: nil, DialContext: outbound.BuiltinDialer(outbound.PublicOnly), ForceAttemptHTTP2: true,
 		MaxIdleConns: 32, MaxIdleConnsPerHost: 8, IdleConnTimeout: 90 * time.Second,
-		TLSHandshakeTimeout: 10 * time.Second, ResponseHeaderTimeout: 20 * time.Second}}
+		TLSHandshakeTimeout: 10 * time.Second, ResponseHeaderTimeout: 20 * time.Second}})
 }
 
 // allowed says url is from an allowed place.

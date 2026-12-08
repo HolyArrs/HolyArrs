@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/telemetry"
 	"io"
 	"log"
 	"net/http"
@@ -77,7 +78,7 @@ func NewHosted(v *secrets.Vault) (*Hosted, error) {
 	tr := &Gate{Next: NewServerTransport(outbound.BuiltinDialer(allow)), Modes: modes}
 	// Every call has its own end, so a silent server never holds a caller
 	// that set no deadline (an import's show lookups) forever.
-	cl := &http.Client{Timeout: hostedCallTimeout, Transport: keyCheck{next: tr, refused: dropUnknownKey(v)}, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
+	cl := telemetry.HTTPClient(&http.Client{Timeout: hostedCallTimeout, Transport: keyCheck{next: tr, refused: dropUnknownKey(v)}, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }})
 	h := &Hosted{HTTP: cl, Transport: tr, Gate: tr, Modes: modes, Vault: v}
 	access := installationAccess(v, func(ctx context.Context) (string, error) { return h.Service.Register(ctx) })
 	service, err := NewService(ServiceOptions{URL: ServiceURL(), HTTP: cl, Access: access, AllowLocal: local})

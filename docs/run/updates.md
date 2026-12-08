@@ -105,6 +105,8 @@ Remove the name and restart to turn it off. Hidden settings come back when you t
 | `ai_apps` | Connect AI apps: **Settings > AI apps**, the `/ai` page and its routes |
 | `row_title_stats` | Explore row title statistics in Appearance |
 | `go_back` | The **Go back** panel on the Status page. The steps in [Go back](#go-back-to-the-older-version) work without it |
+| `otel` | **Experimental developer diagnostics.** A suggestion for contributors debugging requests and background Jobs. Set `OTEL_EXPORTER_OTLP_ENDPOINT`, or `OTEL_EXPORTER_OTLP_TRACES_ENDPOINT` and `OTEL_EXPORTER_OTLP_METRICS_ENDPOINT` for separate collectors. HTTP spans carry method and status; database spans omit SQL text. URLs, headers and bodies are off by default. This switch and its telemetry may change between releases |
+| `otel_sensitive_ok` | With `otel`, include outbound HTTP URLs, headers, and up to 16 KiB each of request and response bodies in spans. These can contain credentials and personal data; enable only if you accept sending them to your OTLP collector |
 
 Nothing changed after adding a switch? Check the spelling (lowercase, underscores) and restart the container, not only the page.
 

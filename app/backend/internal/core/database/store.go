@@ -17,6 +17,8 @@ import (
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/files"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/telemetry"
+	"github.com/XSAM/otelsql"
 
 	_ "modernc.org/sqlite" // pure Go SQLite driver
 )
@@ -408,7 +410,10 @@ func dsn(path string, cacheKiB int, readOnly, rollback bool) string {
 }
 
 func openPool(path string, cacheKiB int, readOnly bool, conns int, rollback bool) (*sql.DB, error) {
-	db, err := sql.Open("sqlite", dsn(path, cacheKiB, readOnly, rollback))
+	db, err := otelsql.Open("sqlite", dsn(path, cacheKiB, readOnly, rollback),
+		otelsql.WithSpanOptions(otelsql.SpanOptions{DisableQuery: true}),
+		otelsql.WithAttributes(telemetry.DatabaseRole(readOnly)),
+	)
 	if err != nil {
 		return nil, err
 	}

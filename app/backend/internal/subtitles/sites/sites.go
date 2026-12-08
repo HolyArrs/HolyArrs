@@ -17,6 +17,7 @@ import (
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/telemetry"
 )
 
 // Query is what a search asks a site for.
@@ -342,6 +343,7 @@ func newClient(cfg Config) (*client, error) {
 			return nil
 		}
 	}
+	h = telemetry.HTTPClient(h)
 	return &client{cfg: cfg, base: u, http: h, keyHeader: "X-Api-Key"}, nil
 }
 
