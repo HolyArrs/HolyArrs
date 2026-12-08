@@ -33,6 +33,7 @@ func TestWrongAudio_Movie(t *testing.T) {
 		down   bool
 	}{
 		{"another language", []string{"ja"}, true},
+		{"chosen by hand", []string{"ja"}, false},
 		{"an untagged track too", []string{"ja", ""}, false},
 	} {
 		t.Run(c.name, func(t *testing.T) {
@@ -40,6 +41,12 @@ func TestWrongAudio_Movie(t *testing.T) {
 			replaceDownloadWithAudioMP4(t, w, base, c.tracks...)
 			setVersionAudio(t, w, "en")
 			turnDownWrongAudio(t, w.s)
+			if c.name == "chosen by hand" {
+				if err := w.s.AddEvent(context.Background(), &domain.Event{Actor: domain.System, Kind: "release_chosen_by_hand", Summary: "Chosen by hand",
+					Data: map[string]any{"release_id": releaseID}}); err != nil {
+					t.Fatal(err)
+				}
+			}
 			var again []int64
 			var removed int
 			im := &Importer{Store: w.s, OnRejected: func(_ context.Context, id int64) { again = append(again, id) },
@@ -81,5 +88,25 @@ func TestWrongAudio_Episode(t *testing.T) {
 	}
 	if slot := w.slot(t, 1); imp.State != "rejected" || slot.State != mediafiles.SlotRejected || len(again) != 1 {
 		t.Fatalf("import %s slot %s again %v", imp.State, slot.State, again)
+	}
+}
+
+// An upgrade with the wrong audio leaves the copy in place untouched.
+func TestWrongAudio_UpgradeKeepsTheCopy(t *testing.T) {
+	const base = "Dune.Part.Two.2024.1080p.WEB.H264.MULTI-HOLYARRS"
+	w, _, oldID := upgradeWorld(t, base, base, "Dune.Part.Two.2024.720p.WEB.H264-HOLYARRS")
+	replaceDownloadWithAudioMP4(t, w, base, "ja")
+	setVersionAudio(t, w, "en")
+	turnDownWrongAudio(t, w.s)
+	if _, err := (&Importer{Store: w.s}).Import(context.Background(), w.dlID, false, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	var old mediafiles.File
+	if err := database.Get(context.Background(), w.s.Read(), "files", oldID, &old); err != nil {
+		t.Fatal(err)
+	}
+	if sl := slotOf(t, w); old.State != "present" || sl.FileID == nil || *sl.FileID != oldID ||
+		sl.State != mediafiles.SlotInLibrary && sl.State != mediafiles.SlotBetterWanted {
+		t.Fatalf("file %s slot %+v", old.State, sl)
 	}
 }

@@ -1,6 +1,7 @@
 package importer
 
 import (
+	"context"
 	"encoding/json"
 	"math"
 	"os"
@@ -13,6 +14,7 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 )
 
@@ -274,6 +276,17 @@ func audioForSure(file string) bool {
 // setting is on and the file itself shows the language is missing.
 func (fr fakeRules) provenWrongAudio(why, file string) bool {
 	return why == audioMissingWhy && fr.wrongAudio && audioForSure(file)
+}
+
+// sparingHandPicks leaves a Release a person chose to that person: its wrong
+// audio goes to Review, never turned down on its own.
+func (fr fakeRules) sparingHandPicks(ctx context.Context, s *database.Store, releaseID *int64) fakeRules {
+	if !fr.wrongAudio || releaseID == nil {
+		return fr
+	}
+	byHand, err := s.HasEventFor(ctx, "release_chosen_by_hand", *releaseID)
+	fr.wrongAudio = err == nil && !byHand
+	return fr
 }
 
 func copyRefusal(v mediafiles.Version, fileName, releaseName, confirmed string, facts map[string]any) string {

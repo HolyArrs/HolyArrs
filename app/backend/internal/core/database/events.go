@@ -314,3 +314,11 @@ func (s *Store) LastEventID(ctx context.Context) (int64, error) {
 	err := s.readEv.QueryRowContext(ctx, "SELECT max(id) FROM events").Scan(&id)
 	return id.Int64, err
 }
+
+// HasEventFor reports whether History holds an Event of the kind whose data
+// names this Release.
+func (s *Store) HasEventFor(ctx context.Context, kind string, releaseID int64) (bool, error) {
+	var n int
+	err := s.readEv.QueryRowContext(ctx, "SELECT count(*) FROM events WHERE kind = ? AND json_extract(data, '$.release_id') = ?", kind, releaseID).Scan(&n)
+	return n > 0, err
+}
