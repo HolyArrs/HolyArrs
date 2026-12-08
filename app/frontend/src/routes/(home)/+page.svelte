@@ -102,7 +102,7 @@
 		get waitingTotal() { return waitingTotal; },
 	};
 	const attentionView = createHomeAttention(attentionCtx);
-		const canAsk = $derived((session.can('ask') || approver) && !partOff('wishlist'));
+	const canAsk = $derived((session.can('ask') || approver) && !partOff('wishlist'));
 	// A person who joined sees how to find and ask until they close it; the owner has the setup steps instead.
 	const joinedOn = $derived(loaded && session.s.id !== undefined && showJoinedWelcome({ role: session.s.role, setupOpen: session.s.setupOpen, seen: views.get('welcome.seen') }));
 	const joinedKinds = $derived(askKinds(canAsk, (p) => partOff(p)));
@@ -194,7 +194,7 @@
 			// The checks need manage_library only; people without Settings get Status links instead of Fix.
 			manager ? api.get<HealthChecks>('/health/checks') : Promise.resolve(null),
 			canAsk ? api.get<{ asks: Ask[]; counts: Counts }>('/asks?mine=1') : Promise.resolve(null),
-			canAsk && approver ? api.get<{ asks: Ask[]; total: number }>('/asks?state=asked&limit=20') : Promise.resolve(null)
+			canAsk && approver && !session.kid ? api.get<{ asks: Ask[]; total: number }>('/asks?state=asked&limit=20') : Promise.resolve(null)
 		]);
 		if (fo.status === 'fulfilled' && fo.value) folders = fo.value.library_folders;
 		if (dl.status === 'fulfilled' && dl.value) downloads = dl.value.downloads ?? [];
