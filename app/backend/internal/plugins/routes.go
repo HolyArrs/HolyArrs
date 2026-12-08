@@ -91,15 +91,16 @@ func (h *Handlers) list(w http.ResponseWriter, r *http.Request) {
 
 // approveBody reads install's optional body, the folders the owner chose:
 // {"folders": {"music": "/data/music"}}. The Plugins page sends none, and a
-// proxy may pass that on chunked or with no length (ContentLength -1) rather
-// than as Content-Length: 0, so a body that reads as nothing is no body.
+// proxy may pass that on chunked, or over HTTP/2 with the stream left open
+// after the headers, so Go reports ContentLength -1 rather than 0; a body that
+// reads as nothing (io.EOF itself, never io.ErrUnexpectedEOF) is no body.
 // False means the 400 is already sent.
 func approveBody(w http.ResponseWriter, r *http.Request) (ApproveInput, bool) {
 	var body ApproveInput
 	if r.ContentLength == 0 {
 		return body, true
 	}
-	if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 16<<10)).Decode(&body); err != nil && !errors.Is(err, io.EOF) {
+	if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 16<<10)).Decode(&body); err != nil && err != io.EOF {
 		webserver.Fail(w, http.StatusBadRequest, `send {"folders": {"folder_name": "/path"}} or {}`)
 		return body, false
 	}
