@@ -2,7 +2,7 @@
 	// Sheet that lists the releases found for a title and lets the user pick or reject one.
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
-	import { keyReasons, verdict, verdictTone, sortReleases, releaseSorts, resolutionsOf, resolutionWord, nameMatches, sourcesOf, languagesOf, type ReleaseSort } from './releases.ts';
+	import { keyReasons, verdict, verdictTone, sortReleases, releaseSorts, resolutionsOf, resolutionWord, nameMatches, sourcesOf, languagesOf, releaseAge, type ReleaseSort } from './releases.ts';
 	import ReleaseTags from './ReleaseTags.svelte';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import { api, message, ApiError } from '#lib/core/api.ts';
@@ -223,12 +223,6 @@
 		return { releases, total: releases.length, limit: 60, offset: 0, running_job_ids: [] };
 	}
 
-	// Rough age words for a release row.
-	function age(iso: string): string {
-		const d = Math.max(0, (Date.now() - Date.parse(iso)) / 864e5);
-		return d < 1 ? t('mediafiles.releaseSheet.today') : d < 60 ? t('mediafiles.releaseSheet.days', { n: Math.round(d) }) : d < 365 ? t('mediafiles.releaseSheet.months', { n: Math.round(d / 30) }) : t('mediafiles.releaseSheet.years', { n: Math.round(d / 365) });
-	}
-
 	async function more() {
 		limit = Math.min(500, limit + 100);
 		await load();
@@ -343,7 +337,7 @@
 								<span>{r.source_name}</span>
 								<span>{r.protocol === 'usenet' ? 'Usenet' : 'Torrent'}</span>
 								{#if r.passed || r.points}<span data-testid="release-points">{t('mediafiles.release.points', { n: r.points })}</span>{/if}
-								{#if r.published_at}<span>{age(r.published_at)}</span>{/if}
+								{#if r.published_at}<span>{releaseAge(r.published_at)}</span>{/if}
 							</p>
 							{#if whyId === r.id || confirmId === r.id}
 								<ul class="rs-all" data-testid="release-reasons">{#each r.reasons as w, i (i)}<li class="rs-why {w.effect}">{serverWords(w.text)}</li>{/each}</ul>
