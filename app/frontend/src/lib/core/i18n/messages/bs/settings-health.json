@@ -4,7 +4,7 @@
 	"settings.health.title": "Provjere stanja",
 	"settings.health.checkAgain": "Provjeri ponovo",
 	"settings.health.results": "Rezultati",
-	"settings.health.resultsSub": "Upozorenja o stanju javljaju svaki kvar i popravak",
+	"settings.health.resultsSub": "Obavijesti o stanju javljaju svaki kvar i popravak",
 	"settings.health.tracking": "Praćenje preuzimanja",
 	"settings.health.readerDown": "Pozadinski čitač ne radi. Za sada se ovaj program za preuzimanje čita direktno.",
 	"settings.health.readStale": "Posljednje čitanje je prestaro; novo je na putu.",

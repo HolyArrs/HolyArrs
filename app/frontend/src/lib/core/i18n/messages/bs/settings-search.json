@@ -1,5 +1,5 @@
 {
-	"settings.search.feedRange": "Upiši od 10 do 120, ili 0 za isključeno",
+	"settings.search.feedRange": "Upiši od 10 do 120, ili 0 za isključivanje",
 	"settings.search.saved": "Postavke pretrage su sačuvane",
 	"settings.search.couldntStart": "Pretraga se nije mogla pokrenuti",
 	"settings.search.title": "Pretraga",

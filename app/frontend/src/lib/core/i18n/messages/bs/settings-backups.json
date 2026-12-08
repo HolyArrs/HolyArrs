@@ -7,7 +7,7 @@
 	"settings.backups.carefulAbout": "Svaki dan. Čuva svaku kopiju 30 dana.",
 	"settings.backups.offPlan": "Isključeno",
 	"settings.backups.offAbout": "Nema automatskih sigurnosnih kopija, ni prije ažuriranja. Kopije koje sam napraviš i dalje rade.",
-	"settings.backups.offKeeps": "Isključeno zadržava sigurnosne kopije koje već imaš.",
+	"settings.backups.offKeeps": "Isključivanje zadržava sigurnosne kopije koje već imaš.",
 	"settings.backups.requestFailed": "Zahtjev nije uspio ({status})",
 	"settings.backups.kitDownloaded": "Komplet ključeva je preuzet",
 	"settings.backups.kitApart": "Čuvaj ga odvojeno od sigurnosnih kopija",

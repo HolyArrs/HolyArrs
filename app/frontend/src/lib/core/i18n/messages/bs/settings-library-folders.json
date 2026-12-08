@@ -39,7 +39,7 @@
 	"settings.libraryFolders.watchHint": "Nove datoteke ovdje koje odgovaraju željenom naslovu bez datoteke premještaju se u biblioteku svakih nekoliko minuta. Ostale čekaju ručni uvoz.",
 	"settings.libraryFolders.ownerOnly": "Samo vlasnik i administratori",
 	"settings.libraryFolders.copiesExpected": "Kopiranje je očekivano",
-	"settings.libraryFolders.copiesExpectedState": "Kopije, kako se i očekuje",
+	"settings.libraryFolders.copiesExpectedState": "Pune kopije, kako si odabrao",
 	"settings.libraryFolders.whyCopies": "Zašto?",
 	"settings.libraryFolders.stateInstant": "Trenutno, bez dodatnog prostora",
 	"settings.libraryFolders.warnAgain": "Upozori ponovo",

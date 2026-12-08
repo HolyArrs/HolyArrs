@@ -116,7 +116,7 @@
 	"subtitles.part.sync": "naznaka brzine sličica",
 	"subtitles.part.trusted": "pouzdan uploader",
 	"subtitles.part.year": "godina",
-	"subtitles.pause.blocked": "njegova adresa je na lokalnoj mreži do koje ne smije",
+	"subtitles.pause.blocked": "njegova adresa je na lokalnoj mreži, kojoj ne smije pristupiti",
 	"subtitles.pause.down": "nije odgovorio",
 	"subtitles.pause.downloadLimit": "dostignuto je današnje ograničenje preuzimanja",
 	"subtitles.pause.failed": "nije uspio",

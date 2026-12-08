@@ -52,7 +52,7 @@
 	"settings.appearance.colOpens": "Odprtja",
 	"settings.appearance.colRequests": "Zahteve",
 	"settings.appearance.colRate": "Na vrsto",
-	"settings.appearance.noRows": "Nobena vrsta v Raziskuj še ni preštetih.",
+	"settings.appearance.noRows": "Nobena vrsta v Raziskuj še ni bila prešteta.",
 	"settings.appearance.rowStats": "Vrste v Raziskuj",
 	"settings.appearance.rowStatsDesc": "Odprtja in zahteve na vrsto v zadnjih 30 dneh, za vse skupaj. Šteje se samo na tem strežniku.",
 	"settings.appearance.colRow": "Vrsta",

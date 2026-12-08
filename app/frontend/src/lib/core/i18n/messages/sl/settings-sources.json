@@ -83,7 +83,7 @@
 	"settings.sources.siteLabel": "Stran",
 	"settings.sources.addressSite": "Lasten naslov strani. Spremeni ga samo, če se je stran preselila.",
 	"settings.sources.siteKeyLabel": "Passkey",
-	"settings.sources.siteKeyHint": "Prikazan na tvoji profilni strani na strani. Shranjen šifrirano.",
+	"settings.sources.siteKeyHint": "Prikazan na tvoji profilni strani na spletnem mestu. Shranjen šifrirano.",
 	"settings.sources.siteUserLabel": "ID uporabnika",
 	"settings.sources.siteUserHint": "Odpri svoj profil na strani. Tvoj ID uporabnika je številka v naslovu strani.",
 	"settings.sources.siteLoginLabel": "Prijava z",

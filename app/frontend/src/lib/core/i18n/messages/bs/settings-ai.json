@@ -65,6 +65,6 @@
 	"settings.ai.editName": "Promijeni šta {name} smije",
 	"settings.ai.editDesc": "Promjena vrijedi od sljedećeg poziva ključa.",
 	"settings.ai.saveGroups": "Sačuvaj",
-	"settings.ai.groupsSaved": "{name} ažuriran",
+	"settings.ai.groupsSaved": "{name} je ažuriran",
 	"settings.ai.groupsSaveFailed": "Nije moguće promijeniti {name}"
 }

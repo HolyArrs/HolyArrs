@@ -14,8 +14,8 @@
 	"setup.folders": "Folderi",
 	"setup.downloader": "Program za preuzimanje",
 	"setup.source": "Izvor",
-	"setup.alertsNeedKeyOne": "Upozorenja: 1 treba ključ",
-	"setup.alertsNeedKey": "Upozorenja koja trebaju ključ: {n}",
+	"setup.alertsNeedKeyOne": "Obavijesti: 1 treba ključ",
+	"setup.alertsNeedKey": "Obavijesti kojima treba ključ: {n}",
 	"setup.folderNoAccess": "HolyArrs ne može otvoriti ovaj folder. Provjeri njegove dozvole.",
 	"setup.folderCantUse": "HolyArrs ne može koristiti ovaj folder. Provjeri putanju."
 }

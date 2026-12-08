@@ -66,7 +66,7 @@
 	"arrapi.ai.says": "Pravi, da je {name}",
 	"arrapi.ai.notVerified": "ni preverjeno",
 	"arrapi.ai.can1": "Pregleduje tvojo knjižnico, koledar, prenose in tvoje zahteve.",
-	"arrapi.ai.can2": "Najde naslove in enega zahteva, potem ko najprej preveri s tabo.",
+	"arrapi.ai.can2": "Najde naslove in zahteva enega, a šele ko se prej posvetuje s tabo.",
 	"arrapi.ai.can3": "Ne more odobriti zahtev, spreminjati nastavitev ali videti zahtev drugih.",
 	"arrapi.ai.history": "Vsaka zahteva, ki jo pošlje, je vidna v Zgodovini.",
 	"arrapi.ai.localWarn": "Dovoli samo, če si to pravkar začel iz aplikacije UI na svoji napravi.",

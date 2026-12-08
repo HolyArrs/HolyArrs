@@ -12,7 +12,7 @@
 	"settings.signIn.noAnswer": "Ni odgovora.",
 	"settings.signIn.madeOne": "Ustvarjena {n} oseba",
 	"settings.signIn.madeOther": "Ustvarjene osebe: {n}",
-	"settings.signIn.nobodyNew": "Nikogar novega ni za ustvariti",
+	"settings.signIn.nobodyNew": "Ni novih oseb za ustvarjanje",
 	"settings.signIn.whoShared": "vsem, s katerimi je deljen tvoj strežnik Plex",
 	"settings.signIn.whoEvery": "vsakemu računu Plex",
 	"settings.signIn.whoServer": "vsem z računom na tvojem strežniku {app}",

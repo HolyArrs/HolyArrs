@@ -23,7 +23,7 @@
 	"settings.music.cache": "Čuvaj odgovore u kešu (sati)",
 	"settings.music.existing": "Izvođači koji su već u biblioteci",
 	"settings.music.existingDesc": "Daj im gornje postavke. Albumi i presovanja koje si ručno odabrao ostaju kakvi jesu.",
-	"settings.music.existingMonitor": "Želi i albume koje ovo dodaje",
+	"settings.music.existingMonitor": "Prati i albume koje ovo dodaje",
 	"settings.music.existingApply": "Primijeni na postojeće izvođače",
 	"settings.music.existingSave": "Prvo sačuvaj postavke.",
 	"settings.music.appliedOne": "Primijenjeno na 1 izvođača",

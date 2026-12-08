@@ -92,7 +92,7 @@
 	"settings.naming.serverStyleHint": "Nastavi imena filmov in serij tako, kot ta strežnik bere ID-je in edicije. Delujejo tudi besede, zapisane na način Sonarr in Radarr, npr. {Movie Title} ali {[Quality Full]}.",
 	"settings.naming.groupByGenre": "Združi po žanru",
 	"settings.naming.groupByGenreHint": "Vsako mapo filma postavi v mapo njegovega prvega žanra, npr. Drama/Heat (1995). Novi filmi in preimenovanja temu sledijo.",
-	"settings.naming.groupFlatNote": "Filmi v mapi, nastavljeni, da ostanejo datoteke, se nikoli ne združujejo.",
+	"settings.naming.groupFlatNote": "Filmi v mapi, ki jih hrani kot samostojne datoteke, se nikoli ne združujejo.",
 	"settings.naming.groupByLetter": "Združi po začetni črki",
 	"settings.naming.groupByLetterHint": "Vsako mapo filma postavi v mapo njegove začetne črke, npr. H/Heat (1995). Novi filmi in preimenovanja temu sledijo.",
 	"settings.naming.showGroupByLetterHint": "Vsako novo mapo serije postavi v mapo njene začetne črke, npr. O/The Office (2005).",

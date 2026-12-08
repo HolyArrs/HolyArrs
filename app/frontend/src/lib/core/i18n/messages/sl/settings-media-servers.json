@@ -36,7 +36,7 @@
 	"settings.mediaServers.webUrlHint": "Kjer ljudje odprejo strežnik na telefonu ali računalniku. Doda gumb Odpri v na strani naslovov, ki jih ima. Pusti prazno za uporabo zgornjega naslova, razen če ga lahko doseže samo HolyArrs (npr. http://jellyfin:8096).",
 	"settings.mediaServers.local": "Dostop do lokalnega omrežja",
 	"settings.mediaServers.plain": "Navadno geslo (za LDAP)",
-	"settings.mediaServers.plainHint": "Pošlje samo geslo namesto varnejše prijave s soljo. Vklopi samo, če strežnik preverja gesla z LDAP. Potreben je naslov https ali lokalni naslov.",
+	"settings.mediaServers.plainHint": "Pošlje geslo neposredno namesto varnejše prijave s soljo. Vklopi samo, če strežnik preverja gesla z LDAP. Potreben je naslov https ali lokalni naslov.",
 	"settings.mediaServers.send": "Pošiljaj posodobitve",
 	"settings.mediaServers.save": "Shrani",
 	"settings.mediaServers.cancel": "Prekliči",

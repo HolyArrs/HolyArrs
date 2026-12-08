@@ -1,7 +1,7 @@
 {
 	"settings.backups.balanced": "Uravnoteženo",
 	"settings.backups.balancedAbout": "Vsak dan. Hrani zadnjih 7 dni in 4 tedenske kopije.",
-	"settings.backups.light": "Lahko",
+	"settings.backups.light": "Varčno",
 	"settings.backups.lightAbout": "Enkrat na teden. Hrani 4 tedne. Porabi najmanj prostora.",
 	"settings.backups.careful": "Previdno",
 	"settings.backups.carefulAbout": "Vsak dan. Vsako kopijo hrani 30 dni.",

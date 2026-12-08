@@ -11,7 +11,7 @@
 	"settings.schedules.saved": "Raspored za {label} je sačuvan",
 	"settings.schedules.runs": "Pokreće se {every}",
 	"settings.schedules.title": "Rasporedi",
-	"settings.schedules.safeMode": "Siguran način je uključen. Većina rasporeda čeka običan početak rada.",
+	"settings.schedules.safeMode": "Siguran način je uključen. Većina rasporeda čeka normalno pokretanje.",
 	"settings.schedules.runningNow": "Trenutno radi",
 	"settings.schedules.name": "Naziv",
 	"settings.schedules.howOften": "Koliko često",
@@ -35,11 +35,11 @@
 	"settings.schedules.refreshOff": "Isključeno. Podaci o filmovima ostaju kakvi jesu dok ih ne osvježiš ručno.",
 	"settings.schedules.refreshTurnOff": "Isključi automatsko osvježavanje",
 	"settings.schedules.refreshTurnOn": "Uključi automatsko osvježavanje",
-	"settings.schedules.autoRescan": "Automatsko ponovno skeniranje",
+	"settings.schedules.autoRescan": "Automatsko skeniranje",
 	"settings.schedules.rescanOn": "Uključeno. Folderi biblioteke se ponovo popisuju po ovom rasporedu.",
 	"settings.schedules.rescanOff": "Isključeno. Ručne promjene se pronalaze samo uz Pokreni sada.",
-	"settings.schedules.rescanTurnOff": "Isključi automatsko ponovno skeniranje",
-	"settings.schedules.rescanTurnOn": "Uključi automatsko ponovno skeniranje",
+	"settings.schedules.rescanTurnOff": "Isključi automatsko skeniranje",
+	"settings.schedules.rescanTurnOn": "Uključi automatsko skeniranje",
 	"settings.schedules.settings": "Postavke",
 	"settings.schedules.save": "Sačuvaj",
 	"settings.schedules.cancel": "Otkaži",
@@ -52,7 +52,7 @@
 	"settings.schedules.skip.settingOff": "Isključeno: uključi ga u njegovim postavkama",
 	"settings.schedules.skip.starting": "Preskočeno: HolyArrs se još pokretao",
 	"settings.schedules.took": "Trajalo je {time}",
-	"settings.schedules.finished": "{label} je završeno",
+	"settings.schedules.finished": "Završeno: {label}",
 	"settings.schedules.nothingToDo": "{label}: nema se šta raditi",
-	"settings.schedules.runFailed": "{label} nije uspjelo"
+	"settings.schedules.runFailed": "Nije uspjelo: {label}"
 }

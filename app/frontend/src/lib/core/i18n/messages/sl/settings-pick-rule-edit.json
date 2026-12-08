@@ -10,7 +10,7 @@
 	"settings.pickRuleEdit.needsPermissionText": "Vidiš lahko, kateri nabori kakovosti obstajajo.",
 	"settings.pickRuleEdit.all": "Vsi nabori kakovosti",
 	"settings.pickRuleEdit.notFound": "Nabora kakovosti ni mogoče najti",
-	"settings.pickRuleEdit.notFoundText": "Morda so bili odstranjeni na drugi napravi.",
+	"settings.pickRuleEdit.notFoundText": "Morda je bil odstranjen na drugi napravi.",
 	"settings.pickRuleEdit.readOnly": "Samo ogled. Za spreminjanje je potrebno dovoljenje Nastavitve.",
 	"settings.pickRuleEdit.qualityReadOnly": "Kakovost, samo za branje",
 	"settings.pickRuleEdit.nameKinds": "Ime in vrste",

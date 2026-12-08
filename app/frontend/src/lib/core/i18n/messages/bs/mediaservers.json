@@ -6,5 +6,5 @@
 	"mediaservers.owned.notRead": "Još nije pročitano",
 	"mediaservers.owned.saved": "Sačuvano",
 	"mediaservers.owned.savedReading": "Sačuvano. Biblioteke se sada čitaju",
-	"mediaservers.owned.saveFailed": "Nije moguće sačuvati biblioteke"
+	"mediaservers.owned.saveFailed": "Nije moguće sačuvati biblioteke koje se računaju kao tvoje"
 }

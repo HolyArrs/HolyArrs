@@ -22,7 +22,7 @@
 	"sources.bridge.keepStop": "Zadrži izvore, prestani sinhronizovati",
 	"sources.bridge.keyAgain": "Upiši ga ponovo da sačuvaš.",
 	"sources.bridge.keyJackett": "Na glavnoj stranici Jacketta",
-	"sources.bridge.keyProwlarr": "Prowlarr › Postavke › Opće",
+	"sources.bridge.keyProwlarr": "Prowlarr › Settings › General",
 	"sources.bridge.link": "Poveži",
 	"sources.bridge.linkName": "Poveži {name}",
 	"sources.bridge.movieKey": "Ključ za filmove (Radarr strana)",

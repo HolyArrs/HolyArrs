@@ -1,5 +1,5 @@
 {
-	"settings.storage.title": "Prostor",
+	"settings.storage.title": "Pohrana",
 	"settings.storage.subtitle": "Koliko mjesta folder HolyArrs zauzima na disku, šta možeš ograničiti i šta možeš očistiti.",
 	"settings.storage.using": "Šta zauzima mjesto",
 	"settings.storage.chartLabel": "Grafikon sadržaja foldera HolyArrs, ukupno {total}",
