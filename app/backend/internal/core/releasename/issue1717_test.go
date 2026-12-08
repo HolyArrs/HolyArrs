@@ -23,6 +23,18 @@ func TestCzechSeasonNumberFirst(t *testing.T) {
 		{"Fallout 2. série S02E05 [1080p]", KindEpisode, "Fallout", []int{2}, []int{5}},
 		{"Fallout 2. série E05 [1080p]", KindEpisode, "Fallout", []int{2}, []int{5}},
 		{"The 100 3. série [1080p]", KindSeasonPack, "The 100", []int{3}, nil},
+		{"Fallout 2. série - 05 [1080p]", KindEpisode, "Fallout", []int{2}, []int{5}},
+		{"Fallout 2. série 05. díl [1080p]", KindEpisode, "Fallout", []int{2}, []int{5}},
+		{"Fallout 2. série díl 5 CZ", KindEpisode, "Fallout", []int{2}, []int{5}},
+		{"Fallout 2.séria 5.časť SK", KindEpisode, "Fallout", []int{2}, []int{5}},
+		{"Fallout 2. série 05 1080p", KindEpisode, "Fallout", []int{2}, []int{5}},
+		{"Fallout 2. série 5.1 CZ 1080p", KindSeasonPack, "Fallout", []int{2}, nil},
+		{"Fallout 2. série (1-8) 1080p", KindSeasonPack, "Fallout", []int{2}, nil},
+		{"Fallout II. série 1080p", KindSeasonPack, "Fallout", []int{2}, nil},
+		{"Ulice 3. řada 2024 CZ", KindSeasonPack, "Ulice", []int{3}, nil},
+		{"Fallout Série 2 1080p", KindSeasonPack, "Fallout", []int{2}, nil},
+		{"Fallout Sezóna 2 1080p", KindSeasonPack, "Fallout", []int{2}, nil},
+		{"Studio 54 Serie 2 1080p", KindSeasonPack, "Studio 54", []int{2}, nil},
 	}
 	for _, c := range cases {
 		for _, show := range []bool{true, false} {
@@ -36,9 +48,9 @@ func TestCzechSeasonNumberFirst(t *testing.T) {
 			}
 		}
 	}
-	// Italian football, and a number after the word, are not a season before it.
-	for _, n := range []string{"Calcio 5 Serie A 1080p", "Studio 54 Serie 2 1080p"} {
-		if p := Parse(n, Hints{Show: true}); p.Show != nil && (slices.Contains(p.Show.Seasons, 5) || slices.Contains(p.Show.Seasons, 54)) {
+	// Italian football and a bare Serie are no season.
+	for _, n := range []string{"Calcio 5 Serie A 1080p", "Calcio 5 Serie B 1080p", "La Casa de Papel Serie 1080p"} {
+		if p := Parse(n, Hints{Show: true}); p.Show != nil && len(p.Show.Seasons) > 0 {
 			t.Errorf("%q: wrongly read season %v", n, p.Show.Seasons)
 		}
 	}
