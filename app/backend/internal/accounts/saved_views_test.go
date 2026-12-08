@@ -60,6 +60,20 @@ func TestMyViewsComeWithTheSession(t *testing.T) {
 	}
 }
 
+func TestMyViewsKeepsLibraryOpening(t *testing.T) {
+	f := gated(t, Options{})
+	own := ownerOf(t, f)
+	for _, pick := range []string{"library", "overview"} {
+		resp, out := own.do(t, f, "PUT", "/api/v1/my/views", `{"library.title.open":"`+pick+`"}`)
+		if resp.StatusCode != 200 || myViews(t, f, own)["library.title.open"] != pick {
+			t.Fatalf("save %s: %d %s", pick, resp.StatusCode, out)
+		}
+		if _, out := own.do(t, f, "GET", "/api/v1/auth/me", ""); !strings.Contains(out, `"library.title.open":"`+pick+`"`) {
+			t.Fatalf("session after %s: %s", pick, out)
+		}
+	}
+}
+
 // Unknown keys and values that are too long are dropped quietly; the rest
 // of the body is still saved.
 func TestMyViewsIgnoresUnknownAndBad(t *testing.T) {
