@@ -172,8 +172,8 @@ test('Tags: two ticked movies get tags added and taken off, keeping their other 
 	expect(own.ok(), await own.text()).toBe(true);
 
 	const bar = await selectTitles(page, titles);
-	await bar.getByRole('button', { name: 'Quality', exact: true }).click();
-	await page.getByRole('menu', { name: 'Quality for the selected titles' }).getByRole('menuitem', { name: 'Add tags', exact: true }).click();
+	await bar.getByRole('button', { name: 'Tags', exact: true }).click();
+	await page.getByRole('menu', { name: 'Tags' }).getByRole('menuitem', { name: 'Add tags', exact: true }).click();
 	const dialog = page.getByTestId('bulk-tags');
 	await expect(dialog).toBeVisible();
 	await expect(dialog.getByTestId('bulk-tags-confirm')).toBeDisabled();
@@ -188,8 +188,8 @@ test('Tags: two ticked movies get tags added and taken off, keeping their other 
 	expect((await titleOf(call, titles[1].id)).tags).toEqual(['toloka', 'ua-dub']);
 
 	await expect(bar).toContainText('2 selected');
-	await bar.getByRole('button', { name: 'Quality', exact: true }).click();
-	await page.getByRole('menu', { name: 'Quality for the selected titles' }).getByRole('menuitem', { name: 'Remove tags', exact: true }).click();
+	await bar.getByRole('button', { name: 'Tags', exact: true }).click();
+	await page.getByRole('menu', { name: 'Tags' }).getByRole('menuitem', { name: 'Remove tags', exact: true }).click();
 	await input.fill('toloka,');
 	await dialog.getByTestId('bulk-tags-confirm').click();
 	await expect(dialog).toBeHidden();
