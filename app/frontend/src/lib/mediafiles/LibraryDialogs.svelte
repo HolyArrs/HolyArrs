@@ -2,6 +2,7 @@
 	import Button from '#lib/ui/Button.svelte';
 	import RenamePreview from './RenamePreview.svelte';
 	import { codecLabel, type CopySearchPreview } from './copies.ts';
+	import { unit } from './organise.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 
 	type Props = {
@@ -13,6 +14,12 @@
 		saveName: string;
 		deleteIds: number[];
 		deleteWord: string;
+		canDeleteFiles?: boolean;
+		deleteFiles?: boolean;
+		deleteFileCount?: { holding: number; now: number } | null;
+		planningDeleteFiles?: boolean;
+		deleteFilesError?: string;
+		deleteFilesChanged?: (enabled: boolean) => void;
 		busy: boolean;
 		missingCount: number;
 		better?: boolean;
@@ -29,15 +36,34 @@
 		audioCount: number;
 		setAudio: () => void;
 	};
-	let { deleteDialog = $bindable(), copyDialog = $bindable(), missingDialog = $bindable(), saveDialog = $bindable(), copyPreview = $bindable(), saveName = $bindable(), deleteIds, deleteWord, busy, missingCount, better = false, searchingAll, confirmDelete, findCopies, searchAllMissing, saveCurrent, renameDialog = $bindable(), renameIds = $bindable(), renamed, audioDialog = $bindable(), audioCodes = $bindable(), audioCount, setAudio }: Props = $props();
+	let { deleteDialog = $bindable(), copyDialog = $bindable(), missingDialog = $bindable(), saveDialog = $bindable(), copyPreview = $bindable(), saveName = $bindable(), deleteIds, deleteWord, canDeleteFiles = false, deleteFiles = $bindable(false), deleteFileCount = null, planningDeleteFiles = false, deleteFilesError = '', deleteFilesChanged, busy, missingCount, better = false, searchingAll, confirmDelete, findCopies, searchAllMissing, saveCurrent, renameDialog = $bindable(), renameIds = $bindable(), renamed, audioDialog = $bindable(), audioCodes = $bindable(), audioCount, setAudio }: Props = $props();
 </script>
 
-<dialog bind:this={deleteDialog} aria-labelledby="bulk-delete-title" class="modal" data-testid="bulk-delete">
+<dialog bind:this={deleteDialog} aria-labelledby="bulk-delete-title" class="modal" data-testid="bulk-delete" oncancel={(event) => { if (busy) event.preventDefault(); }}>
 	<h2 id="bulk-delete-title" class="h2">{t('mediafiles.dialogs.remove', { word: deleteWord })}</h2>
-	<p class="small muted">{deleteIds.length === 1 ? t('mediafiles.dialogs.leavesOne') : t('mediafiles.dialogs.leavesMany', { n: deleteIds.length })}</p>
+	{#if canDeleteFiles}
+		<label>
+			<input type="checkbox" bind:checked={deleteFiles} disabled={busy} onchange={(event) => deleteFilesChanged?.(event.currentTarget.checked)} aria-describedby="bulk-delete-files-hint" />
+			{t(deleteIds.length === 1 ? 'mediafiles.showDelete.alsoIts' : 'mediafiles.dialogs.alsoDeleteFiles')}
+		</label>
+		<p class="small muted hint" id="bulk-delete-files-hint">{t('library.title.deleteFilesHint')}</p>
+		{#if deleteFiles}
+			{#if planningDeleteFiles}
+				<p class="small muted" role="status">{t('mediafiles.dialogs.checkingDeleteFiles')}</p>
+			{:else if deleteFilesError}
+				<p class="small muted" role="alert">{deleteFilesError}</p>
+			{:else if deleteFileCount}
+				{#if deleteFileCount.holding}<p class="small muted">{t('mediafiles.dialogs.filesToHolding', { files: unit('file', deleteFileCount.holding) })}</p>{/if}
+				{#if deleteFileCount.now}<p class="small muted">{t('mediafiles.dialogs.filesDeleteNow', { files: unit('file', deleteFileCount.now) })}</p>{/if}
+				{#if !deleteFileCount.holding && !deleteFileCount.now}<p class="small muted">{t('mediafiles.dialogs.noFilesToMove')}</p>{/if}
+			{/if}
+		{/if}
+	{:else}
+		<p class="small muted">{deleteIds.length === 1 ? t('mediafiles.dialogs.leavesOne') : t('mediafiles.dialogs.leavesMany', { n: deleteIds.length })}</p>
+	{/if}
 	<div class="modal-actions">
 		<Button onclick={() => deleteDialog?.close()} disabled={busy}>{t('mediafiles.dialogs.cancel')}</Button>
-		<Button variant="destructive" icon="trash" disabled={busy} onclick={confirmDelete} data-testid="bulk-delete-confirm">{t(deleteIds.length === 1 ? 'mediafiles.dialogs.removeOne' : 'mediafiles.dialogs.removeMany', { n: deleteIds.length })}</Button>
+		<Button variant="destructive" icon="trash" {busy} disabled={busy || (deleteFiles && (planningDeleteFiles || !!deleteFilesError || !deleteFileCount))} onclick={confirmDelete} data-testid="bulk-delete-confirm">{t(deleteIds.length === 1 ? 'mediafiles.dialogs.removeOne' : 'mediafiles.dialogs.removeMany', { n: deleteIds.length })}</Button>
 	</div>
 </dialog>
 

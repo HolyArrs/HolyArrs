@@ -305,6 +305,24 @@ test('Remove: two ticked movies leave the Library and their files stay on disk',
 	const { files: held } = (await (await call('GET', '/holding')).json()) as { files: { title_id: number }[] };
 	expect(held.filter((h) => gone.some((t) => t.id === h.title_id))).toEqual([]);
 
+	// Removing a show from the select bar previews its episode files before confirming.
+	await page.goto('/library?kind=show&layout=rows&sort=added');
+	await page.getByTestId('library-select').click();
+	await (await inLibrary(page, '', `[data-testid="library-pick"][aria-label="Select ${show.name}"]`)).click();
+	const showBar = page.getByTestId('select-bar');
+	await showBar.getByTestId('select-delete').click();
+	const showDialog = page.getByRole('dialog', { name: `Remove ${show.name}?` });
+	const deleteFiles = showDialog.getByRole('checkbox', { name: 'Also delete its files' });
+	await expect(deleteFiles).not.toBeChecked();
+	await deleteFiles.check();
+	await expect(showDialog).toContainText('1 file will move to the holding folder.');
+	await expect(existsSync(files[2])).toBe(true);
+	await showDialog.getByTestId('bulk-delete-confirm').click();
+	await expect(showDialog).toBeHidden();
+	expect(existsSync(files[2])).toBe(false);
+	const { files: showHeld } = (await (await call('GET', '/holding')).json()) as { files: { title_id: number }[] };
+	expect(showHeld.some((f) => f.title_id === titles[2].id)).toBe(true);
+
 	// Clean up the kept files so the next run starts with empty folders.
-	for (const f of files) rmSync(dirname(f), { recursive: true, force: true });
+	for (const f of files.slice(0, 2)) rmSync(dirname(f), { recursive: true, force: true });
 });
