@@ -597,6 +597,8 @@
 	"mediafiles.select.tags": "תגיות",
 	"mediafiles.select.addTags": "הוספת תגיות",
 	"mediafiles.select.removeTags": "הסרת תגיות",
+	"mediafiles.select.replaceTags": "החלפת תגיות",
+	"mediafiles.select.replaceHint": "כל כותר ישמור רק את התגיות האלה. השאירו את השדה ריק כדי להסיר את כל התגיות.",
 	"mediafiles.dialogs.audioOne": "שפות שמע לכותר {n}",
 	"mediafiles.dialogs.audioMany": "שפות שמע ל־{n} כותרים",
 	"mediafiles.dialogs.audioCodes": "קודי שפה",

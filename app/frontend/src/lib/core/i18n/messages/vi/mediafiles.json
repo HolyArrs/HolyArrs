@@ -597,6 +597,8 @@
 	"mediafiles.select.tags": "Thẻ",
 	"mediafiles.select.addTags": "Thêm thẻ",
 	"mediafiles.select.removeTags": "Gỡ thẻ",
+	"mediafiles.select.replaceTags": "Thay thẻ",
+	"mediafiles.select.replaceHint": "Mỗi tựa chỉ giữ các thẻ này. Để trống ô để gỡ mọi thẻ.",
 	"mediafiles.dialogs.audioOne": "Ngôn ngữ âm thanh cho {n} tựa",
 	"mediafiles.dialogs.audioMany": "Ngôn ngữ âm thanh cho {n} tựa",
 	"mediafiles.dialogs.audioCodes": "Mã ngôn ngữ",

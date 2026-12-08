@@ -597,6 +597,8 @@
 	"mediafiles.select.tags": "Тагове",
 	"mediafiles.select.addTags": "Добавяне на тагове",
 	"mediafiles.select.removeTags": "Премахване на тагове",
+	"mediafiles.select.replaceTags": "Замяна на таговете",
+	"mediafiles.select.replaceHint": "Всяко заглавие запазва само тези тагове. Оставете полето празно, за да махнете всички тагове.",
 	"mediafiles.dialogs.audioOne": "Аудио езици за {n} заглавие",
 	"mediafiles.dialogs.audioMany": "Аудио езици за {n} заглавия",
 	"mediafiles.dialogs.audioCodes": "Кодове на езици",

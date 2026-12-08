@@ -196,6 +196,42 @@ test('Tags: two ticked movies get tags added and taken off, keeping their other 
 	await expect(page.getByRole('status').filter({ hasText: 'Tags changed on 2 titles' })).toBeVisible();
 	expect((await titleOf(call, titles[0].id)).tags).toEqual(['kids', 'ua-dub']);
 	expect((await titleOf(call, titles[1].id)).tags).toEqual(['ua-dub']);
+
+	// Replace sets the same tags on every ticked title, and an empty box takes them all off.
+	const replace = async (typed: string) => {
+		await bar.getByRole('button', { name: 'Tags', exact: true }).click();
+		await page.getByRole('menu', { name: 'Tags' }).getByRole('menuitem', { name: 'Replace tags', exact: true }).click();
+		await expect(dialog.getByTestId('bulk-tags-hint')).toBeVisible();
+		if (typed) await input.fill(typed);
+		await expect(dialog.getByTestId('bulk-tags-confirm')).toBeEnabled();
+		await dialog.getByTestId('bulk-tags-confirm').click();
+		await expect(dialog).toBeHidden();
+	};
+	await replace('anime,');
+	await expect.poll(async () => (await titleOf(call, titles[0].id)).tags).toEqual(['anime']);
+	expect((await titleOf(call, titles[1].id)).tags).toEqual(['anime']);
+	await replace('');
+	await expect.poll(async () => (await titleOf(call, titles[0].id)).tags ?? []).toEqual([]);
+	expect((await titleOf(call, titles[1].id)).tags ?? []).toEqual([]);
+});
+
+test('Tags on a phone: the actions menu draws above the tab bar, so its last entries can be tapped', async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await signIn(page, owner());
+	const call = await api(page);
+	const titles = (await freshSet(call, false)).slice(0, 2);
+	const bar = await selectTitles(page, titles);
+	await bar.getByRole('button', { name: 'Actions for the selected titles' }).click();
+	const menu = page.getByRole('menu', { name: 'Actions for the selected titles' });
+	const last = menu.getByRole('menuitem', { name: 'Replace tags', exact: true });
+	await last.scrollIntoViewIfNeeded();
+	await last.click({ timeout: 5_000 });
+	const dialog = page.getByTestId('bulk-tags');
+	await expect(dialog).toBeVisible();
+	await dialog.getByTestId('bulk-tags-box-input').fill('anime,');
+	await dialog.getByTestId('bulk-tags-confirm').click();
+	await expect(dialog).toBeHidden();
+	for (const t of titles) await expect.poll(async () => (await titleOf(call, t.id)).tags, { message: t.name }).toEqual(['anime']);
 });
 
 test('Search now: a search starts for each ticked movie, and History shows what it found', async ({ page }) => {

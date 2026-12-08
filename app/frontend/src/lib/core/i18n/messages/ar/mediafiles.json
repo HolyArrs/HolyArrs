@@ -597,6 +597,8 @@
 	"mediafiles.select.tags": "الوسوم",
 	"mediafiles.select.addTags": "إضافة وسوم",
 	"mediafiles.select.removeTags": "إزالة وسوم",
+	"mediafiles.select.replaceTags": "استبدال الوسوم",
+	"mediafiles.select.replaceHint": "يحتفظ كل عنوان بهذه الوسوم فقط. اترك الحقل فارغًا لإزالة كل الوسوم.",
 	"mediafiles.dialogs.audioOne": "لغات الصوت لـ {n} عنوان",
 	"mediafiles.dialogs.audioMany": "لغات الصوت لـ {n} عناوين",
 	"mediafiles.dialogs.audioCodes": "رموز اللغات",

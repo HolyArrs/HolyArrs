@@ -597,6 +597,8 @@
 	"mediafiles.select.tags": "Mga tag",
 	"mediafiles.select.addTags": "Magdagdag ng mga tag",
 	"mediafiles.select.removeTags": "Mag-alis ng mga tag",
+	"mediafiles.select.replaceTags": "Palitan ang mga tag",
+	"mediafiles.select.replaceHint": "Ang bawat pamagat ay magkakaroon lang ng mga tag na ito. Iwanang blangko para alisin ang lahat ng tag.",
 	"mediafiles.dialogs.audioOne": "Mga wika ng audio para sa {n} title",
 	"mediafiles.dialogs.audioMany": "Mga wika ng audio para sa {n} title",
 	"mediafiles.dialogs.audioCodes": "Mga code ng wika",

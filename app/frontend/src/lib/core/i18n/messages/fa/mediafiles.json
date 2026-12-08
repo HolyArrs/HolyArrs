@@ -597,6 +597,8 @@
 	"mediafiles.select.tags": "برچسب‌ها",
 	"mediafiles.select.addTags": "افزودن برچسب",
 	"mediafiles.select.removeTags": "حذف برچسب",
+	"mediafiles.select.replaceTags": "جایگزینی برچسب‌ها",
+	"mediafiles.select.replaceHint": "هر عنوان فقط همین برچسب‌ها را نگه می‌دارد. برای برداشتن همه برچسب‌ها کادر را خالی بگذارید.",
 	"mediafiles.dialogs.audioOne": "زبان‌های صدا برای {n} عنوان",
 	"mediafiles.dialogs.audioMany": "زبان‌های صدا برای {n} عنوان",
 	"mediafiles.dialogs.audioCodes": "کدهای زبان",

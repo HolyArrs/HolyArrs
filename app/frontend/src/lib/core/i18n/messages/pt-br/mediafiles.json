@@ -597,6 +597,8 @@
 	"mediafiles.select.tags": "Tags",
 	"mediafiles.select.addTags": "Adicionar tags",
 	"mediafiles.select.removeTags": "Remover tags",
+	"mediafiles.select.replaceTags": "Substituir tags",
+	"mediafiles.select.replaceHint": "Cada título fica só com estas tags. Deixe o campo vazio para tirar todas as tags.",
 	"mediafiles.dialogs.audioOne": "Idiomas de áudio para {n} título",
 	"mediafiles.dialogs.audioMany": "Idiomas de áudio para {n} títulos",
 	"mediafiles.dialogs.audioCodes": "Códigos de idioma",

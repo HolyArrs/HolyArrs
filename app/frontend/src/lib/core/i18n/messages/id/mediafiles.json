@@ -597,6 +597,8 @@
 	"mediafiles.select.tags": "Tag",
 	"mediafiles.select.addTags": "Tambah tag",
 	"mediafiles.select.removeTags": "Hapus tag",
+	"mediafiles.select.replaceTags": "Ganti tag",
+	"mediafiles.select.replaceHint": "Setiap judul hanya menyimpan tag ini. Biarkan kotak kosong untuk menghapus semua tag.",
 	"mediafiles.dialogs.audioOne": "Bahasa audio untuk {n} judul",
 	"mediafiles.dialogs.audioMany": "Bahasa audio untuk {n} judul",
 	"mediafiles.dialogs.audioCodes": "Kode bahasa",

@@ -597,6 +597,8 @@
 	"mediafiles.select.tags": "குறிச்சொற்கள்",
 	"mediafiles.select.addTags": "குறிச்சொற்களைச் சேர்",
 	"mediafiles.select.removeTags": "குறிச்சொற்களை நீக்கு",
+	"mediafiles.select.replaceTags": "குறிச்சொற்களை மாற்று",
+	"mediafiles.select.replaceHint": "ஒவ்வொரு தலைப்பிலும் இந்தக் குறிச்சொற்கள் மட்டுமே இருக்கும். எல்லா குறிச்சொற்களையும் நீக்க பெட்டியைக் காலியாக விடுங்கள்.",
 	"mediafiles.dialogs.audioOne": "{n} தலைப்புக்கான ஒலி மொழிகள்",
 	"mediafiles.dialogs.audioMany": "{n} தலைப்புகளுக்கான ஒலி மொழிகள்",
 	"mediafiles.dialogs.audioCodes": "மொழிக் குறியீடுகள்",

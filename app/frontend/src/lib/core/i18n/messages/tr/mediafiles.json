@@ -597,6 +597,8 @@
 	"mediafiles.select.tags": "Etiketler",
 	"mediafiles.select.addTags": "Etiket ekle",
 	"mediafiles.select.removeTags": "Etiket kaldır",
+	"mediafiles.select.replaceTags": "Etiketleri değiştir",
+	"mediafiles.select.replaceHint": "Her başlık yalnızca bu etiketleri tutar. Tüm etiketleri kaldırmak için kutuyu boş bırakın.",
 	"mediafiles.dialogs.audioOne": "{n} başlık için ses dilleri",
 	"mediafiles.dialogs.audioMany": "{n} başlık için ses dilleri",
 	"mediafiles.dialogs.audioCodes": "Dil kodları",

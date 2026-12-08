@@ -597,6 +597,8 @@
 	"mediafiles.select.tags": "Tunnisteet",
 	"mediafiles.select.addTags": "Lisää tunnisteita",
 	"mediafiles.select.removeTags": "Poista tunnisteita",
+	"mediafiles.select.replaceTags": "Korvaa tunnisteet",
+	"mediafiles.select.replaceHint": "Jokaiselle nimikkeelle jäävät vain nämä tunnisteet. Jätä kenttä tyhjäksi, niin kaikki tunnisteet poistetaan.",
 	"mediafiles.dialogs.audioOne": "Äänikielet {n} nimikkeelle",
 	"mediafiles.dialogs.audioMany": "Äänikielet {n} nimikkeelle",
 	"mediafiles.dialogs.audioCodes": "Kielikoodit",

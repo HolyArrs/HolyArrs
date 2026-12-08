@@ -597,6 +597,8 @@
 	"mediafiles.select.tags": "Étiquettes",
 	"mediafiles.select.addTags": "Ajouter des étiquettes",
 	"mediafiles.select.removeTags": "Retirer des étiquettes",
+	"mediafiles.select.replaceTags": "Remplacer les tags",
+	"mediafiles.select.replaceHint": "Chaque titre ne garde que ces tags. Laissez le champ vide pour retirer tous les tags.",
 	"mediafiles.dialogs.audioOne": "Langues audio pour {n} titre",
 	"mediafiles.dialogs.audioMany": "Langues audio pour {n} titres",
 	"mediafiles.dialogs.audioCodes": "Codes de langue",

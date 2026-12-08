@@ -597,6 +597,8 @@
 	"mediafiles.select.tags": "ট্যাগ",
 	"mediafiles.select.addTags": "ট্যাগ যোগ করুন",
 	"mediafiles.select.removeTags": "ট্যাগ সরান",
+	"mediafiles.select.replaceTags": "ট্যাগ বদলান",
+	"mediafiles.select.replaceHint": "প্রতিটি শিরোনামে শুধু এই ট্যাগগুলো থাকবে। সব ট্যাগ সরাতে ঘরটি খালি রাখুন।",
 	"mediafiles.dialogs.audioOne": "{n}টি টাইটেলের অডিও ভাষা",
 	"mediafiles.dialogs.audioMany": "{n}টি টাইটেলের অডিও ভাষা",
 	"mediafiles.dialogs.audioCodes": "ভাষার কোড",

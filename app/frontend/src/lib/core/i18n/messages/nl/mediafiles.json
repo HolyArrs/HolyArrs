@@ -597,6 +597,8 @@
 	"mediafiles.select.tags": "Tags",
 	"mediafiles.select.addTags": "Tags toevoegen",
 	"mediafiles.select.removeTags": "Tags verwijderen",
+	"mediafiles.select.replaceTags": "Tags vervangen",
+	"mediafiles.select.replaceHint": "Elke titel houdt alleen deze tags. Laat het veld leeg om alle tags te verwijderen.",
 	"mediafiles.dialogs.audioOne": "Audiotalen voor {n} titel",
 	"mediafiles.dialogs.audioMany": "Audiotalen voor {n} titels",
 	"mediafiles.dialogs.audioCodes": "Taalcodes",

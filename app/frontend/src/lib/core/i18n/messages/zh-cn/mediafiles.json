@@ -597,6 +597,8 @@
 	"mediafiles.select.tags": "标签",
 	"mediafiles.select.addTags": "添加标签",
 	"mediafiles.select.removeTags": "移除标签",
+	"mediafiles.select.replaceTags": "替换标签",
+	"mediafiles.select.replaceHint": "每个作品只保留这些标签。留空即可去掉所有标签。",
 	"mediafiles.dialogs.audioOne": "{n} 部作品的音轨语言",
 	"mediafiles.dialogs.audioMany": "{n} 部作品的音轨语言",
 	"mediafiles.dialogs.audioCodes": "语言代码",

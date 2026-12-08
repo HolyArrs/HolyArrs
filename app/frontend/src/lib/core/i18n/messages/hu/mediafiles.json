@@ -597,6 +597,8 @@
 	"mediafiles.select.tags": "Címkék",
 	"mediafiles.select.addTags": "Címkék hozzáadása",
 	"mediafiles.select.removeTags": "Címkék eltávolítása",
+	"mediafiles.select.replaceTags": "Címkék cseréje",
+	"mediafiles.select.replaceHint": "Minden cím csak ezeket a címkéket tartja meg. Hagyd üresen a mezőt az összes címke eltávolításához.",
 	"mediafiles.dialogs.audioOne": "Hangnyelvek {n} címhez",
 	"mediafiles.dialogs.audioMany": "Hangnyelvek {n} címhez",
 	"mediafiles.dialogs.audioCodes": "Nyelvkódok",

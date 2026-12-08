@@ -597,6 +597,8 @@
 	"mediafiles.select.tags": "Birkas",
 	"mediafiles.select.addTags": "Pievienot birkas",
 	"mediafiles.select.removeTags": "Noņemt birkas",
+	"mediafiles.select.replaceTags": "Aizstāt birkas",
+	"mediafiles.select.replaceHint": "Katrs nosaukums paturēs tikai šīs birkas. Atstājiet lauku tukšu, lai noņemtu visas birkas.",
 	"mediafiles.dialogs.audioOne": "Audio valodas {n} nosaukumam",
 	"mediafiles.dialogs.audioMany": "Audio valodas {n} nosaukumiem",
 	"mediafiles.dialogs.audioCodes": "Valodu kodi",

@@ -597,6 +597,8 @@
 	"mediafiles.select.tags": "Taggar",
 	"mediafiles.select.addTags": "Lägg till taggar",
 	"mediafiles.select.removeTags": "Ta bort taggar",
+	"mediafiles.select.replaceTags": "Ersätt taggar",
+	"mediafiles.select.replaceHint": "Varje titel behåller bara dessa taggar. Lämna fältet tomt för att ta bort alla taggar.",
 	"mediafiles.dialogs.audioOne": "Ljudspråk för {n} titel",
 	"mediafiles.dialogs.audioMany": "Ljudspråk för {n} titlar",
 	"mediafiles.dialogs.audioCodes": "Språkkoder",

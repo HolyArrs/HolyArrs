@@ -597,6 +597,8 @@
 	"mediafiles.select.tags": "Žymos",
 	"mediafiles.select.addTags": "Pridėti žymų",
 	"mediafiles.select.removeTags": "Pašalinti žymas",
+	"mediafiles.select.replaceTags": "Pakeisti žymes",
+	"mediafiles.select.replaceHint": "Kiekvienas pavadinimas pasiliks tik šias žymes. Palikite lauką tuščią, kad pašalintumėte visas žymes.",
 	"mediafiles.dialogs.audioOne": "Garso kalbos {n} kūriniui",
 	"mediafiles.dialogs.audioMany": "Garso kalbos {n} kūriniams",
 	"mediafiles.dialogs.audioCodes": "Kalbų kodai",

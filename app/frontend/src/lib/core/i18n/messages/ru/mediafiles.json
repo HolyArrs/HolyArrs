@@ -597,6 +597,8 @@
 	"mediafiles.select.tags": "Теги",
 	"mediafiles.select.addTags": "Добавить теги",
 	"mediafiles.select.removeTags": "Убрать теги",
+	"mediafiles.select.replaceTags": "Заменить теги",
+	"mediafiles.select.replaceHint": "У каждого тайтла останутся только эти теги. Оставьте поле пустым, чтобы убрать все теги.",
 	"mediafiles.dialogs.audioOne": "Языки аудио для {n} названия",
 	"mediafiles.dialogs.audioMany": "Языки аудио для {n} названий",
 	"mediafiles.dialogs.audioCodes": "Коды языков",

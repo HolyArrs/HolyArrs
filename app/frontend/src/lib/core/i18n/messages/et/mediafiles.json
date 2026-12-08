@@ -597,6 +597,8 @@
 	"mediafiles.select.tags": "Sildid",
 	"mediafiles.select.addTags": "Lisa silte",
 	"mediafiles.select.removeTags": "Eemalda silte",
+	"mediafiles.select.replaceTags": "Asenda sildid",
+	"mediafiles.select.replaceHint": "Iga pealkiri jätab alles ainult need sildid. Jäta väli tühjaks, et eemaldada kõik sildid.",
 	"mediafiles.dialogs.audioOne": "Helikeeled {n} pealkirjale",
 	"mediafiles.dialogs.audioMany": "Helikeeled {n} pealkirjale",
 	"mediafiles.dialogs.audioCodes": "Keelekoodid",

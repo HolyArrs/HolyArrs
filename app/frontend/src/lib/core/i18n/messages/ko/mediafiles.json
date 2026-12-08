@@ -597,6 +597,8 @@
 	"mediafiles.select.tags": "태그",
 	"mediafiles.select.addTags": "태그 추가",
 	"mediafiles.select.removeTags": "태그 제거",
+	"mediafiles.select.replaceTags": "태그 바꾸기",
+	"mediafiles.select.replaceHint": "각 작품에는 이 태그만 남습니다. 모든 태그를 빼려면 칸을 비워 두세요.",
 	"mediafiles.dialogs.audioOne": "작품 {n}개의 오디오 언어",
 	"mediafiles.dialogs.audioMany": "작품 {n}개의 오디오 언어",
 	"mediafiles.dialogs.audioCodes": "언어 코드",

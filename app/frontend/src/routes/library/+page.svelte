@@ -579,8 +579,8 @@
 		await load();
 	}
 	// Tags on every ticked title at once (LibraryTagsDialog saves them; each title keeps its other tags).
-	let tagsDialog = $state<{ open: (mode: 'add' | 'remove') => void } | null>(null);
-	const tagsItems = $derived<MenuItem[]>((['add', 'remove'] as const).map((m) => ({ label: tr(m === 'add' ? 'mediafiles.select.addTags' : 'mediafiles.select.removeTags'), icon: m === 'add' ? 'plus' : 'x', disabled: busy || !pickedShown.length, onselect: () => tagsDialog?.open(m) })));
+	let tagsDialog = $state<{ open: (mode: 'add' | 'remove' | 'replace') => void } | null>(null);
+	const tagsItems = $derived<MenuItem[]>((['add', 'remove', 'replace'] as const).map((m) => ({ label: tr(`mediafiles.select.${m}Tags`), icon: ({ add: 'plus', remove: 'x', replace: 'refresh' } as const)[m], disabled: busy || !pickedShown.length, onselect: () => tagsDialog?.open(m) })));
 	const audioItem = $derived<MenuItem>({ label: tr('mediafiles.select.audio'), icon: 'globe', disabled: busy || !audioIds.length, onselect: askAudio });
 	// Only rules that fit every ticked title (Music rules say "music", artist titles "artist").
 	const rulesItems = $derived.by<MenuItem[]>(() => {

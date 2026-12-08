@@ -597,6 +597,8 @@
 	"mediafiles.select.tags": "Etiquetes",
 	"mediafiles.select.addTags": "Afegeix etiquetes",
 	"mediafiles.select.removeTags": "Treu etiquetes",
+	"mediafiles.select.replaceTags": "Substitueix les etiquetes",
+	"mediafiles.select.replaceHint": "Cada títol es queda només amb aquestes etiquetes. Deixa el camp buit per treure totes les etiquetes.",
 	"mediafiles.dialogs.audioOne": "Idiomes d'àudio per a {n} títol",
 	"mediafiles.dialogs.audioMany": "Idiomes d'àudio per a {n} títols",
 	"mediafiles.dialogs.audioCodes": "Codis d'idioma",

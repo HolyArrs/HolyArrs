@@ -597,6 +597,8 @@
 	"mediafiles.select.tags": "Ετικέτες",
 	"mediafiles.select.addTags": "Προσθήκη ετικετών",
 	"mediafiles.select.removeTags": "Αφαίρεση ετικετών",
+	"mediafiles.select.replaceTags": "Αντικατάσταση ετικετών",
+	"mediafiles.select.replaceHint": "Κάθε τίτλος κρατά μόνο αυτές τις ετικέτες. Αφήστε το πεδίο κενό για να αφαιρεθούν όλες οι ετικέτες.",
 	"mediafiles.dialogs.audioOne": "Γλώσσες ήχου για {n} τίτλο",
 	"mediafiles.dialogs.audioMany": "Γλώσσες ήχου για {n} τίτλους",
 	"mediafiles.dialogs.audioCodes": "Κωδικοί γλωσσών",

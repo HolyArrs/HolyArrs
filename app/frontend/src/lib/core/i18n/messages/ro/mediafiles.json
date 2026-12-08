@@ -597,6 +597,8 @@
 	"mediafiles.select.tags": "Etichete",
 	"mediafiles.select.addTags": "Adaugă etichete",
 	"mediafiles.select.removeTags": "Elimină etichete",
+	"mediafiles.select.replaceTags": "Înlocuiește etichetele",
+	"mediafiles.select.replaceHint": "Fiecare titlu păstrează doar aceste etichete. Lasă câmpul gol pentru a scoate toate etichetele.",
 	"mediafiles.dialogs.audioOne": "Limbi audio pentru {n} titlu",
 	"mediafiles.dialogs.audioMany": "Limbi audio pentru {n} titluri",
 	"mediafiles.dialogs.audioCodes": "Coduri de limbă",

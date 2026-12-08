@@ -597,6 +597,8 @@
 	"mediafiles.select.tags": "टैग",
 	"mediafiles.select.addTags": "टैग जोड़ें",
 	"mediafiles.select.removeTags": "टैग हटाएं",
+	"mediafiles.select.replaceTags": "टैग बदलें",
+	"mediafiles.select.replaceHint": "हर शीर्षक पर सिर्फ़ ये टैग रहेंगे। सभी टैग हटाने के लिए बॉक्स खाली छोड़ें।",
 	"mediafiles.dialogs.audioOne": "{n} टाइटल के लिए ऑडियो भाषाएँ",
 	"mediafiles.dialogs.audioMany": "{n} टाइटल के लिए ऑडियो भाषाएँ",
 	"mediafiles.dialogs.audioCodes": "भाषा कोड",
