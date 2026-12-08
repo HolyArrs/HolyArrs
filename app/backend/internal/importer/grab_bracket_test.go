@@ -1,6 +1,11 @@
 package importer
 
 import (
+	"context"
+	"database/sql"
+
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"path/filepath"
 	"testing"
 
@@ -60,5 +65,64 @@ func TestPlanGrabbedShowNameInBrackets(t *testing.T) {
 	tgt.ReleaseName = ""
 	if s := plan(name, tgt); s.Method == "hardlink" {
 		t.Errorf("no grab: %+v", s)
+	}
+}
+
+// A local name with the movie's year is the grabbed movie, as in Radarr,
+// unless it is another movie in the library or another year.
+func TestPlanGrabbedMovieLocalNameOnly(t *testing.T) {
+	tg := target(t.TempDir())
+	tg.TitleName, tg.Aliases, tg.Year, tg.ReleaseName = "The Thing", nil, 1982, thingRel
+	plan := func(name string) mediafiles.PlanStep {
+		return Plan([]Candidate{{Path: filepath.Join("/dl", name), Size: 1000}}, tg)[0]
+	}
+	if s := plan("La Cosa (1982) 1080p.mkv"); s.Method != "hardlink" || s.Confidence != 0.7 {
+		t.Fatalf("local name: %s %v", s.Method, s.Why)
+	}
+	tg.Others = []mediafiles.TitleRef{{ID: 9, Name: "Blade Runner", Year: 1982}, {ID: 10, Name: "La Cosa", Year: 1982}}
+	for _, name := range []string{"Blade Runner (1982) 1080p.mkv", "La Cosa (1982) 1080p.mkv", "La Cosa (1983) 1080p.mkv"} {
+		if s := plan(name); s.Method == "hardlink" {
+			t.Errorf("%s was placed: %+v", name, s)
+		}
+	}
+	tg.Others = nil
+	two := []Candidate{{Path: "/dl/La Cosa (1982) 1080p.mkv", Size: 1000}, {Path: "/dl/La Cosa (1982) 720p.mkv", Size: 900}}
+	for _, s := range Plan(two, tg) {
+		if s.Method == "hardlink" {
+			t.Errorf("two videos: %+v", s)
+		}
+	}
+}
+
+// A bracketed name that is another show in the library is refused.
+func TestPlanGrabbedShowBracketNamesAnother(t *testing.T) {
+	tgt := dragonTarget()
+	tgt.Others = []mediafiles.TitleRef{{ID: 5, Name: "La Casa del Drago", Kind: "show"}}
+	if s := PlanEpisodes([]Candidate{{Path: "/dl/p/La Casa del Drago (House of the Dragon).S03E08.mkv", Size: 1}}, tgt)[0]; s.Method == "hardlink" {
+		t.Errorf("placed: %+v", s)
+	}
+}
+
+// The whole way through: a grabbed file under a local name is placed, and
+// stays for a hand match when that name is another movie in the library.
+func TestImportGrabbedMovieLocalName(t *testing.T) {
+	w, _, _ := upgradeWorld(t, "Duna.Parte.Due.2024.1080p.WEB.H264", relName, "")
+	imp, err := (&Importer{Store: w.s}).Import(context.Background(), w.dlID, true, domain.System)
+	if err != nil || len(imp.Plan) == 0 || imp.Plan[0].Method != "hardlink" {
+		t.Fatalf("local name: %v %+v", err, imp)
+	}
+	err = w.s.Write(context.Background(), func(tx *sql.Tx) error {
+		ti := &mediafiles.Title{Kind: "movie", GateDriver: "none", Name: "Duna Parte Due", SortName: "duna parte due", Year: ptr(2024), Aliases: []string{},
+			SourceIDs: map[string]string{}, MetadataSource: "local", NewPartsPolicy: "all", ReleaseGate: "released",
+			MusicTypes: []string{}, WhyAdded: "by_hand", Artwork: []string{}, Status: "released", State: "active"}
+		_, err := database.Insert(tx, "titles", ti, domain.System)
+		return err
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	imp, err = (&Importer{Store: w.s}).Import(context.Background(), w.dlID, true, domain.System)
+	if err != nil || len(imp.Plan) == 0 || imp.Plan[0].Method == "hardlink" {
+		t.Fatalf("another movie in the library: %v %+v", err, imp)
 	}
 }

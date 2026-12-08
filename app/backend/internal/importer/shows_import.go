@@ -136,6 +136,11 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 		t.Order = *ti.EpisodeOrder
 	}
 	t.FolderName = showFolder(ns, ver.FolderName, ti.Name, year, ti.SourceIDs)
+	if relName != "" && !music {
+		if t.Others, err = otherTitles(ctx, db, "show", ti.ID); err != nil {
+			return nil, err
+		}
+	}
 	for _, it := range items {
 		e := Episode{Ref: mediafiles.EpisodeRef{ItemID: it.ID}, SlotID: slotOf[it.ID]}
 		if it.Numbers.Season != nil {

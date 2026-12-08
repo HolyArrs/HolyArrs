@@ -40,6 +40,8 @@ type ShowTarget struct {
 	ByOrder bool
 	// oneVideo says the download holds a single video (episodeName).
 	oneVideo bool
+	// Others are the library's other shows (see Target.Others).
+	Others []mediafiles.TitleRef
 }
 
 func (t ShowTarget) episodePath(p releasename.Result, source string, eps []Episode) string {
@@ -279,7 +281,7 @@ func PlanEpisodes(cands []Candidate, t ShowTarget) []mediafiles.PlanStep {
 					p, m = gp, gm
 				}
 			}
-			if m.Title == nil && t.ReleaseName != "" && (shortNameOf(p.Title.Value, t) ||
+			if m.Title == nil && t.ReleaseName != "" && !namesOther(c.Path, p, t.Others) && (shortNameOf(p.Title.Value, t) ||
 				bracketedName(c.Path, p.Title.Value, append([]string{t.Show.Name}, t.Show.Aliases...))) {
 				// Grabbed for this show, and the group shortens its name on
 				// the files ("[Judas] Beerus - S01E05"): take the show

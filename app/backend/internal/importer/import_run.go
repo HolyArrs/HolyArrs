@@ -154,6 +154,11 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 	}
 	t := Target{LibraryPath: lf.Path, FolderName: folder, TitleID: ti.ID, TitleName: ti.Name, Aliases: OtherNames(ti), Year: year, SlotIDs: d.SlotIDs, IDs: ti.SourceIDs, Naming: &ns, Edition: ver.Edition,
 		ReleaseName: relName, Protocol: dr.Protocol, oneVideo: videoFiles(cands) == 1}
+	if relName != "" {
+		if t.Others, err = otherTitles(ctx, db, "movie", ti.ID); err != nil {
+			return nil, err
+		}
+	}
 	plan := append(Plan(cands, t), bad...)
 	if unpackWhy != "" {
 		plan = append(plan, unpackStep(root, unpackWhy))

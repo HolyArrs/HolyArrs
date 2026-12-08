@@ -47,6 +47,9 @@ type Target struct {
 	ReleaseName string // the grabbed release's name, when the download is a grab
 	Protocol    string // the Downloader's protocol, stored on the File
 	oneVideo    bool   // the download holds a single video (movieName)
+	// Others are the library's other movies: a grabbed file that names one
+	// of them is never placed on this movie.
+	Others []mediafiles.TitleRef
 }
 
 func (t Target) fileName(p releasename.Result, source string) string {

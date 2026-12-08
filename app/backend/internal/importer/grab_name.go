@@ -95,9 +95,18 @@ func grabbedMovie(c Candidate, p releasename.Result, m mediafiles.Match, t Targe
 	}
 	// "Local title (The Thing) (1982)": the Title's own name in brackets, with
 	// its year, names the movie as surely as the grab does.
-	bracketed := t.Year != 0 && bracketedName(c.Path, p.Title.Value, names) &&
+	own := strings.TrimSpace(p.Title.Value)
+	if own != "" && namesOther(c.Path, p, t.Others) {
+		return m // the file is another movie in the library
+	}
+	bracketed := t.Year != 0 && bracketedName(c.Path, own, names) &&
 		slices.Contains(mediafiles.FoldWords(filepath.Base(c.Path)), strconv.Itoa(t.Year))
-	if own := strings.TrimSpace(p.Title.Value); !bracketed && own != "" && !gluedMovie(own, t.ReleaseName, names) && !otherScript(own, names) {
+	// "La Cosa (1982)": a local name with the movie's own year, which no
+	// other movie in the library has, is the movie the grab was for, as
+	// Radarr takes the grab's movie for its files. A name in an alphabet the
+	// movie already has a name in was compared, so it names another movie.
+	local := t.Year != 0 && p.Year.Value == t.Year && !(nonLatin(own) && !otherScript(own, names)) && !longerName(own, names)
+	if own != "" && !bracketed && !local && !gluedMovie(own, t.ReleaseName, names) && !otherScript(own, names) {
 		return m
 	}
 	if p.Year.Value != 0 && t.Year != 0 && p.Year.Value != t.Year {
@@ -130,6 +139,39 @@ func bracketedName(path, title string, names []string) bool {
 		}
 	}
 	return false
+}
+
+// namesOther reports a file whose name, or its name without the parts in
+// brackets ("La Casa del Drago (House of the Dragon)"), matches another Title
+// of the library.
+func namesOther(path string, p releasename.Result, others []mediafiles.TitleRef) bool {
+	if len(others) == 0 {
+		return false
+	}
+	if mediafiles.MatchTitle(p, others).Title != nil {
+		return true
+	}
+	base := filepath.Base(path)
+	bare := reBracketed.ReplaceAllString(base, " ")
+	if bare == base {
+		return false
+	}
+	return mediafiles.MatchTitle(releasename.Parse(bare, releasename.Hints{Show: p.IsShow()}), others).Title != nil
+}
+
+// longerName reports a title that starts with one of the movie's names and
+// goes on: "The Thing Called Love" is another movie than "The Thing".
+func longerName(own string, names []string) bool {
+	w := mediafiles.FoldWords(own)
+	return slices.ContainsFunc(names, func(n string) bool {
+		nw := mediafiles.FoldWords(n)
+		return len(nw) > 0 && len(w) > len(nw) && slices.Equal(w[:len(nw)], nw)
+	})
+}
+
+// nonLatin reports a name with a letter outside the Latin alphabet.
+func nonLatin(s string) bool {
+	return strings.IndexFunc(s, func(r rune) bool { return unicode.IsLetter(r) && !unicode.Is(unicode.Latin, r) }) >= 0
 }
 
 // gluedMovie reports a movie file named with the movie's whole name glued
