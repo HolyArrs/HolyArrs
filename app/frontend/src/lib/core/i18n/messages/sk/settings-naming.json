@@ -13,6 +13,8 @@
 	"settings.naming.holdingDays": "Uchovať odstránené súbory (dní)",
 	"settings.naming.holdingTitle": "Odstránené a nahradené súbory čakajú v .holyarrs-replaced v ich priečinku Knižnice a potom sa navždy odstránia.",
 	"settings.naming.holdingHint": "Odstránené súbory najprv čakajú v .holyarrs-replaced; 0 ich uchová",
+	"settings.naming.deleteAtOnce": "Mazať súbory okamžite",
+	"settings.naming.deleteAtOnceHint": "Zmazané a nahradené súbory sa odstránia natrvalo, bez odkladacieho priečinka a bez možnosti vrátenia",
 	"settings.naming.scanLimit": "Priečinkov prečítaných pri skenovaní knižnice",
 	"settings.naming.scanLimitHint": "Väčšie Knižnice sa skenujú po častiach",
 	"settings.naming.musicScanLimit": "Priečinkov interpretov prečítaných pri skenovaní hudby",

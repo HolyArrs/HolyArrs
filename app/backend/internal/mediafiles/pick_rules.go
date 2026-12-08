@@ -72,6 +72,9 @@ type PickRulesBody struct {
 	Traits       []TraitPoints `json:"traits"`
 	MustHave     []string      `json:"must_have"`
 	Never        []string      `json:"never"`
+	// Keep are traits a replacement may not lose: a File that has one is only
+	// replaced by a Release that has it too.
+	Keep []string `json:"keep,omitempty"`
 	// BlockedGroups are release groups never picked, matched by whole name in any case.
 	BlockedGroups    []string             `json:"blocked_groups,omitempty"`
 	MinPoints        int                  `json:"min_points"`

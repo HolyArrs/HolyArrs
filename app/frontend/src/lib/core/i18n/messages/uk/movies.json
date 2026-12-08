@@ -3,6 +3,7 @@
 	"movies.versions.removeFailed": "Не вдалося видалити Варіант",
 	"movies.versions.deleteFile": "Видалити файл",
 	"movies.versions.deleteFileConfirm": "Видалити {name}? Файл потрапить до «Нещодавно видалених», звідки його можна відновити.",
+	"movies.versions.deleteForGoodConfirm": "Видалити {name} назавжди? Це не можна скасувати.",
 	"movies.versions.deleteFileFailed": "Не вдалося видалити файл",
 	"movies.versions.title": "Варіанти",
 	"movies.versions.showLess": "Показати менше",
@@ -42,5 +43,6 @@
 	"movies.versions.unprotectConfirm": "Зняти захист із {label}? Краща копія знову зможе його замінити.",
 	"movies.versions.editionChars": "Не можна використовувати:",
 	"movies.versions.editionInvalid": "Це видання використати не можна. Зробіть назву коротшою (літери з діакритикою та нелатинські літери займають більше місця), приберіть символи зі списку вище й не ставте крапку в кінці.",
-	"movies.versions.editionDevice": "Windows резервує ім'я {name} для пристроїв, тому його використати не можна. Введіть інше."
+	"movies.versions.editionDevice": "Windows резервує ім'я {name} для пристроїв, тому його використати не можна. Введіть інше.",
+	"movies.versions.becomesMain": "Основним стане Варіант {next}."
 }

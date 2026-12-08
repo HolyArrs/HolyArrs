@@ -13,6 +13,8 @@
 	"settings.naming.holdingDays": "Garder les fichiers supprimés (jours)",
 	"settings.naming.holdingTitle": "Les fichiers supprimés et remplacés attendent dans .holyarrs-replaced, dans leur dossier de bibliothèque, puis sont supprimés définitivement.",
 	"settings.naming.holdingHint": "Les fichiers supprimés attendent d'abord dans .holyarrs-replaced ; 0 les garde",
+	"settings.naming.deleteAtOnce": "Supprimer les fichiers tout de suite",
+	"settings.naming.deleteAtOnceHint": "Les fichiers supprimés et remplacés sont effacés définitivement, sans dossier d'attente ni annulation",
 	"settings.naming.scanLimit": "Dossiers lus par analyse de la bibliothèque",
 	"settings.naming.scanLimitHint": "Les grandes bibliothèques s'analysent par morceaux",
 	"settings.naming.musicScanLimit": "Dossiers d'artistes lus par analyse de musique",

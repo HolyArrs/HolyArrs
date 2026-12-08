@@ -66,7 +66,7 @@ Good to know:
 
 ## Settle episodes in Review
 
-An episode lands in **Review** (shown as Needs a decision in History) when HolyArrs ran out of releases, or a file it did not place already sits where the episode should go.
+An episode lands in **Review** (shown as Needs a decision in History) when HolyArrs ran out of releases, or a file it did not place already sits where the episode should go. After a failed download, **Keep waiting** under **When a download fails and nothing else passes** (Settings > Downloaders) keeps looking for the episode instead of sending it to Review.
 
 For one episode, pick one:
 

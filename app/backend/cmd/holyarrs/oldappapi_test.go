@@ -691,6 +691,15 @@ func TestOldAppSeerrFlow(t *testing.T) {
 		t.Fatalf("movie lookup: %v", ml)
 	}
 	arrList(t, "movie by name", f.arrOK(rad, "GET", r+"movie/lookup?term=dune", "", 200), 1)
+	// By id, Radarr answers one movie, not a list, and 404 for no match (#1585).
+	byID := fields(t, "lookup by tmdb", f.arrOK(rad, "GET", r+"movie/lookup/tmdb?tmdbId=693134", "", 200), []string{"title", "tmdbId"}, "id")
+	if num(byID["tmdbId"]) != 693134 {
+		t.Fatalf("lookup by tmdb: %v", byID)
+	}
+	fields(t, "lookup by imdb", f.arrOK(rad, "GET", r+"movie/lookup/imdb?imdbId=tt15239678", "", 200), []string{"title", "tmdbId"}, "id")
+	for _, q := range []string{"tmdb?tmdbId=999999", "tmdb?tmdbId=abc", "tmdb", "imdb?imdbId=tt0000000", "imdb?imdbId=", "imdb", "imdb?imdbId=abc", "imdb?imdbId=%20"} {
+		f.arrOK(rad, "GET", r+"movie/lookup/"+q, "", 404)
+	}
 	addMovie := fmt.Sprintf(`{"title":"Dune: Part Two","qualityProfileId":%d,"profileId":%d,"titleSlug":"693134","minimumAvailability":"released",
 		"tmdbId":693134,"year":2024,"rootFolderPath":%q,"monitored":true,"tags":[],"addOptions":{"searchForMovie":true}}`, profile, profile, f.movieDir)
 	st, hd, b = f.arr(rad, "POST", r+"movie", addMovie)
@@ -711,6 +720,8 @@ func TestOldAppSeerrFlow(t *testing.T) {
 	// In the Library, a lookup gives the id but no hasFile, like Radarr.
 	ml = fields(t, "movie lookup in library", arrList(t, "movie lookup", f.arrOK(rad, "GET", r+"movie/lookup?term=tmdb:693134", "", 200), 1)[0],
 		[]string{"id", "monitored", "qualityProfileId", "tags", "path"}, "hasFile", "statistics")
+	fields(t, "lookup by tmdb in library", f.arrOK(rad, "GET", r+"Movie/Lookup/Tmdb?tmdbid=693134", "", 200), []string{"id", "path"}, "hasFile")
+	fields(t, "lookup by imdb in library", f.arrOK(rad, "GET", r+"movie/lookup/imdb?imdbId=tt15239678", "", 200), []string{"id", "path"}, "hasFile")
 	ml["monitored"] = false
 	put, _ = json.Marshal(ml)
 	if a := f.arrOK(rad, "PUT", r+"movie", string(put), 202).(map[string]any); a["monitored"] != false {

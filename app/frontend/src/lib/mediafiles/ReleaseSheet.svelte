@@ -263,7 +263,9 @@
 					</select>
 				</label>
 				{#if resolutions.length > 1}
-					<div class="rs-chips" role="group" aria-label={t('mediafiles.releaseSheet.sort.quality')}>
+					<div class="rs-chips" role="group" aria-label={t('library.stats.fact.resolution')}>
+						<!-- Named on screen: unlabelled, a "4K" chip under Pick rules "4K" reads as the same choice twice. -->
+						<span aria-hidden="true">{t('library.stats.fact.resolution')}</span>
 						<button type="button" class:on={!res} aria-pressed={!res} onclick={() => (res = 0)}>{t('mediafiles.releaseSheet.anyQuality')}</button>
 						{#each resolutions as n (n)}<button type="button" class:on={res === n} aria-pressed={res === n} onclick={() => (res = res === n ? 0 : n)}>{resolutionWord(n)}</button>{/each}
 					</div>
@@ -414,7 +416,7 @@
 	.rs-sort { display: inline-flex; align-items: center; gap: 6px; color: var(--text-muted); font: 600 12.5px/1 var(--font-ui); }
 	.rs-sort select, .rs-q { height: 34px; padding: 0 12px; border: 0; border-radius: 999px; background: color-mix(in srgb, var(--text) 7%, transparent); color: var(--text); font: 600 13px/1 var(--font-ui); }
 	.rs-q { flex: 1 1 160px; min-width: 0; }
-	.rs-chips { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+	.rs-chips { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--text-muted); font: 600 12.5px/1 var(--font-ui); }
 	.rs-chips button { height: 30px; padding: 0 12px; border: 1px solid color-mix(in srgb, var(--text) 18%, transparent); border-radius: 999px; background: none; color: var(--text); font: 600 12.5px/1 var(--font-ui); cursor: pointer; }
 	.rs-chips button.on { background: var(--text); color: var(--bg); border-color: transparent; }
 	.rs-all { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }

@@ -12,6 +12,7 @@ import { toasts } from '#lib/core/toasts.svelte.ts';
 import type { EventRecord, TitleView } from '#lib/core/types.ts';
 import { live } from '#lib/core/live.svelte.ts';
 import { date } from '#lib/core/format.ts';
+import { emptySearchKey } from './title-library-words.ts';
 import { t } from '#lib/core/i18n/i18n.svelte.ts';
 
 export type OwnedTitle = ReturnType<typeof createOwnedTitle>;
@@ -95,8 +96,9 @@ export function createOwnedTitle() {
 			busyAction = what;
 			try {
 				if (what === 'search') {
-					await api.post(`/titles/${o.id}/search`, {});
-					toasts.push(t('discover.titleOwned.searchingFor', { name: o.name }), 'info', { href: `/library/${o.id}` });
+					const none = emptySearchKey(await api.post(`/titles/${o.id}/search`, {}), o);
+					if (none) toasts.push(t(none), 'info');
+					else toasts.push(t('discover.titleOwned.searchingFor', { name: o.name }), 'info', { href: `/library/${o.id}` });
 				} else if (what === 'refresh') {
 					await api.post(`/titles/${o.id}/refresh`);
 					toasts.push(t('discover.titleOwned.refreshing', { name: o.name }), 'info', { body: t('discover.titleOwned.refreshingBody'), href: `/library/${o.id}` });

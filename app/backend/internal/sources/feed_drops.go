@@ -18,7 +18,7 @@ const (
 	dropTitleNotLooking = "title_not_looking" // names a Title with nothing wanted (episode not listed yet, all held or not kept)
 	dropSourceTags      = "source_tags"       // the Source's tags do not serve that Title
 	dropNoSlot          = "no_slot_looking"   // the Title stopped looking during the check
-	dropNotKept         = "not_kept"          // a show whose looking episodes are not kept up to date in this Version
+	dropNotKept         = "not_kept"          // a show or movie whose looking Slots are not kept up to date
 )
 
 // dropExamples is how many names per reason the event keeps. Names that

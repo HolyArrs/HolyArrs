@@ -162,7 +162,7 @@ func (s *Signin) makeSigninThumb(original string, size int) (signinThumb, error)
 var smallClient = func() *http.Client {
 	t := http.DefaultTransport.(*http.Transport).Clone()
 	t.Proxy = nil
-	t.DialContext = outbound.PolicyDialer(outbound.PublicOnly).DialContext
+	t.DialContext = outbound.BuiltinDialer(outbound.PublicOnly)
 	return &http.Client{Transport: t}
 }()
 
