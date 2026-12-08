@@ -148,8 +148,35 @@ Fix: add it again. If you deleted its files, take them back from `.holyarrs-repl
 | `{quality}`, `{resolution}`, `{source}` | Resolution and source, or one of them | `2160p WEB`, `2160p`, `WEB` |
 | `{audio}` | The audio codec. Read from the file when the release name has none. | `EAC3`, `DTS-HD`, `TrueHD` |
 | `{hdr}` | The HDR kind. Empty for SDR. | `DolbyVision`, `HDR10+`, `DolbyVisionHDR10` |
-| `{edition}`, `{group}`, `{release}` | The edition, the release group, the whole release name | `Director's Cut`, `GRP` |
+| `{edition}`, `{group}` | The edition, the release group | `Director's Cut`, `GRP` |
+| `{release}`, `{release_torrent}` | The whole release name, or the name of the download. See below. | `Heat.1995.1080p.BluRay.x264-GRP` |
 | `{tmdb}`, `{imdb}` | The ids | `693134`, `tt15239678` |
+
+**`{release}` and `{release_torrent}`**
+
+For a download that holds one video, both give the download's name. The file inside can be called anything.
+
+| Pattern | Download | File inside | New name |
+| --- | --- | --- | --- |
+| `{release}` | `Heat.1995.1080p.BluRay.x264-GRP` | `heat.mkv` | `Heat.1995.1080p.BluRay.x264-GRP.mkv` |
+| `{title} ({year}) - {release_torrent}` | `Heat.1995.1080p.BluRay.x264-GRP` | `heat.mkv` | `Heat (1995) - Heat.1995.1080p.BluRay.x264-GRP.mkv` |
+
+They differ when a download holds several videos, such as a season pack. `{release}` gives each file's own name. `{release_torrent}` gives the download's name, with the episode number added:
+
+| Pattern | Download | File inside | New name |
+| --- | --- | --- | --- |
+| `{release}` | `Copper.Valley.S01.1080p.WEB-GRP` | `copper.valley.s01e02.mkv` | `copper.valley.s01e02.mkv` |
+| `{release_torrent}` | `Copper.Valley.S01.1080p.WEB-GRP` | `copper.valley.s01e02.mkv` | `Copper.Valley.S01E02.1080p.WEB-GRP.mkv` |
+
+When HolyArrs did not download the file, so there is no download name, both give the file's name.
+
+**Site names in front.** Both words copy the name as it is, so a site's tag stays:
+
+| Pattern | Download | New name |
+| --- | --- | --- |
+| `{release}` | `[www.UIndex.org] - Heat.1995.1080p.BluRay.x264-GRP` | `[www.UIndex.org] - Heat.1995.1080p.BluRay.x264-GRP.mkv` |
+
+HolyArrs skips the tag when it reads the title, year and quality. To keep it out of your file names, build the name from other words, such as `{title} ({year}) {quality}-{group}`, which gives `Heat (1995) 1080p BluRay-GRP.mkv`.
 
 A bracket whose words are all empty drops out: `[imdbid-{imdb}]` without an IMDb id leaves nothing.
 A bracket shared by two words, as in Radarr's `{[Mediainfo AudioCodec}{ Mediainfo AudioChannels]}`, stays closed when one is empty: `[FLAC]`. When the release name has no audio codec, channels or HDR kind, the import and **Rename files** read them from the file, so a mono file is named `[FLAC 1.0]`.
