@@ -53,6 +53,20 @@ For cloud apps or browser sign-in from another computer: a reverse proxy with a 
 Cloud apps need HolyArrs with no login screen in front, which puts your sign-in page on the internet. Use a strong password and two-factor sign-in.
 :::
 
+### Cloud apps with no open port (Tailscale plugin)
+
+With the Tailscale plugin (1.1.0 or newer), cloud apps such as Claude can connect without putting the rest of HolyArrs on the internet. In **Settings > Remote access**, turn on **Let AI apps connect from the internet**. It is off until you turn it on.
+
+From the internet, only the AI address and the routes an app calls to sign in answer: `/mcp`, `/api/v1/mcp`, `/.well-known/oauth-*`, `/oauth/register` and `/oauth/token`. Everything else, including the sign-in page and the page where you allow an app, answers "not found". So when you add HolyArrs in a cloud app, open the sign-in link on a phone or computer connected to your tailnet. From the internet, only AI keys work.
+
+One-time setup in Tailscale's admin page:
+
+1. In **DNS**, turn on MagicDNS and **HTTPS Certificates**.
+2. In **Access controls**, give the HolyArrs device the `funnel` node attribute, for example `"nodeAttrs": [{"target": ["autogroup:member"], "attr": ["funnel"]}]`.
+3. Reconnect in Remote access. The card shows the public AI address (`https://<name>.<tailnet>.ts.net/mcp`) to paste into the app. The first time, the address can take up to 10 minutes to work.
+
+If Tailscale refuses, the card says which step is missing and HolyArrs stays on your tailnet only. Self-hosted Headscale has no Funnel. Your device name shows up in public certificate logs once HTTPS is on.
+
 ### What an app can do
 
 It acts as the person who connected it, with their permissions, request limit and kid account limits.

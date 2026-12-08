@@ -519,10 +519,10 @@ default_pick_rules_id
 default_url
 defaults
 delay_profiles
-deleted
 deleteFiles
 delete_at_once
 delete_files
+deleted
 deleted_at
 delivery
 deluge
@@ -814,6 +814,9 @@ from_watchlist
 fullSeason
 full_season
 full_update
+funnel
+funnel_error
+funnel_wanted
 future_only
 g
 gain
@@ -917,6 +920,7 @@ how
 how_it_works
 href
 html_url
+https
 hue
 i
 icon
