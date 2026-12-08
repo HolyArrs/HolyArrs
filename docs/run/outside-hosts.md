@@ -21,7 +21,7 @@ If an address only works through the proxy, set `HOLYARRS_ALLOW_FAKEIP=1` and re
 
 Trailers, Trakt, TRaSH Guides, Plex sign-in, Plex watchlists and MDBList public links need no setting: they already accept fake addresses.
 
-If your proxy hands out another range, list it in `HOLYARRS_FAKEIP_RANGES` next to `HOLYARRS_ALLOW_FAKEIP=1`, for example `100.64.0.0/10`. Separate several with commas. Each one must sit inside `100.64.0.0/10`, `198.18.0.0/15`, `240.0.0.0/4` or `fc00::/7`. Anything else is left out, and the log says so.
+If your proxy hands out another range, set `HOLYARRS_FAKEIP_RANGES` to it instead, for example `100.64.0.0/10`, and restart. That turns the same exception on for your range and 198.18.x.x. Separate several with commas. Each one must be a network address (`100.64.0.0/10`, not `100.64.0.1/10`) inside `100.64.0.0/10`, `198.18.0.0/15`, `240.0.0.0/4` or `fc00::/7`. Anything else is left out, and the log says so at start.
 
 ## The metadata server
 
