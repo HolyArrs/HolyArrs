@@ -61,11 +61,51 @@ func IsFakeIP(ip net.IP) bool { return ip != nil && fakeRange.Contains(ip) }
 // their names resolve into 198.18.0.0/15.
 const EnvAllowFakeIP = "HOLYARRS_ALLOW_FAKEIP"
 
+// EnvFakeIPRanges adds the owner's own fake-IP ranges to 198.18.0.0/15,
+// for the same hosts, while EnvAllowFakeIP is on.
+const EnvFakeIPRanges = "HOLYARRS_FAKEIP_RANGES"
+
+// fakeParents are the blocks a custom range must sit inside: shared,
+// benchmarking and reserved IPv4, and unique local IPv6. None holds this
+// machine or an ordinary home network address (RFC 1918, link-local).
+var fakeParents = func() []*net.IPNet {
+	var out []*net.IPNet
+	for _, c := range []string{"100.64.0.0/10", "198.18.0.0/15", "240.0.0.0/4", "fc00::/7"} {
+		_, n, _ := net.ParseCIDR(c)
+		out = append(out, n)
+	}
+	return out
+}()
+
+// fakeIPRanges reads EnvFakeIPRanges: the ranges taken, and the entries
+// left out.
+func fakeIPRanges() (nets []*net.IPNet, bad []string) {
+	for _, e := range strings.FieldsFunc(os.Getenv(EnvFakeIPRanges), func(r rune) bool { return r == ',' || r == ';' || r == ' ' }) {
+		if _, n, err := net.ParseCIDR(e); err == nil && insideParent(n) {
+			nets = append(nets, n)
+		} else {
+			bad = append(bad, e)
+		}
+	}
+	return nets, bad
+}
+
+func insideParent(n *net.IPNet) bool {
+	ones, bits := n.Mask.Size()
+	for _, p := range fakeParents {
+		if po, pb := p.Mask.Size(); bits == pb && ones >= po && p.Contains(n.IP) {
+			return true
+		}
+	}
+	return false
+}
+
 var logFakeIPOnce sync.Once
 
 // BuiltinDialer is the dialer for HolyArrs's own calls to built-in hosts:
 // PolicyDialer(allow) watched by WatchFakeIP. With EnvAllowFakeIP on, a
-// fakeIPHosts name on port 443 may also resolve into 198.18.0.0/15; every
+// fakeIPHosts name on port 443 may also resolve into 198.18.0.0/15 or an
+// EnvFakeIPRanges range (never a cloud metadata address); every
 // other name, port and address is judged by allow alone. It is checked on
 // each dial, so a redirect to another host gets no exception.
 func BuiltinDialer(allow func(net.IP) bool) DialFunc {
@@ -73,10 +113,29 @@ func BuiltinDialer(allow func(net.IP) bool) DialFunc {
 	if !fakeIPOn() {
 		return WatchFakeIP(strict)
 	}
+	custom, bad := fakeIPRanges()
 	logFakeIPOnce.Do(func() {
-		log.Printf("network: %s is on: built-in detail, picture and update hosts may use 198.18.0.0/15", EnvAllowFakeIP)
+		ranges := "198.18.0.0/15"
+		for _, n := range custom {
+			ranges += ", " + n.String()
+		}
+		log.Printf("network: %s is on: built-in detail, picture and update hosts may use %s", EnvAllowFakeIP, ranges)
+		if len(bad) > 0 {
+			log.Printf("network: %s: left out %q: a range must be inside 100.64.0.0/10, 198.18.0.0/15, 240.0.0.0/4 or fc00::/7", EnvFakeIPRanges, bad)
+		}
 	})
-	fake := PolicyDialer(func(ip net.IP) bool { return IsFakeIP(ip) || allow(ip) }).DialContext
+	fake := PolicyDialer(func(ip net.IP) bool {
+		// The app proxy path asks only this, so metadata is refused here.
+		if MetadataIP(ip) {
+			return false
+		}
+		for _, n := range custom {
+			if n.Contains(ip) {
+				return true
+			}
+		}
+		return IsFakeIP(ip) || allow(ip)
+	}).DialContext
 	return WatchFakeIP(func(ctx context.Context, network, addr string) (net.Conn, error) {
 		if host, port, err := net.SplitHostPort(addr); err == nil && port == "443" && fakeIPHosts[strings.ToLower(host)] {
 			return fake(ctx, network, addr)
