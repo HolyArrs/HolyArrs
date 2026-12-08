@@ -204,13 +204,13 @@ func (v *Verdict) language(p releasename.Result, rules PickRulesBody, t *TitleRe
 		langs = append(slices.Clip(langs), t.OriginalLanguage)
 	}
 	for _, l := range langs {
-		if slices.Contains(rules.Language.Wanted, l) {
+		if containsLanguage(rules.Language.Wanted, l) {
 			v.add("hard", "language", "pass", LanguageName(l)+" is wanted", 0)
 			return
 		}
 	}
 	for _, l := range langs {
-		if rules.Language.OriginalOK && sameLanguage(l, t.OriginalLanguage) {
+		if rules.Language.OriginalOK && SameLanguage(l, t.OriginalLanguage) {
 			v.add("hard", "language", "pass", LanguageName(l)+" is the original language", 0)
 			v.originalOnly = len(rules.Language.Wanted) > 0
 			return
@@ -224,20 +224,16 @@ func (v *Verdict) language(p releasename.Result, rules PickRulesBody, t *TitleRe
 	v.add("hard", "language", "fail", "language "+LanguageName(langs[0])+" not wanted", 0)
 }
 
-// sameLanguage says whether two language codes name the same language for the original-language
-// check. TMDB writes Cantonese as "cn" (sometimes "yue"), while release names say "Chinese" or
-// "Cantonese", both read as "zh": a Hong Kong film's "Chinese" BluRay is its original Cantonese.
-func sameLanguage(a, b string) bool {
-	if a == b {
-		return true
-	}
-	chinese := func(c string) bool { return c == "zh" || c == "cn" || c == "yue" }
-	return chinese(a) && chinese(b)
+// SameLanguage says whether two language codes name one language. TMDB writes Cantonese as "cn",
+// release names read Chinese, Mandarin and Cantonese as "zh", and audio tracks say "yue" or "cmn".
+func SameLanguage(a, b string) bool {
+	chinese := func(c string) bool { return c == "zh" || c == "cn" || c == "yue" || c == "cmn" }
+	return strings.EqualFold(a, b) || chinese(a) && chinese(b)
 }
 
-// containsLanguage says whether list holds code, folding Chinese codes the way sameLanguage does.
+// containsLanguage says whether list holds code, folding Chinese codes the way SameLanguage does.
 func containsLanguage(list []string, code string) bool {
-	return slices.ContainsFunc(list, func(l string) bool { return sameLanguage(l, code) })
+	return slices.ContainsFunc(list, func(l string) bool { return SameLanguage(l, code) })
 }
 
 // LanguageName is the English name of a language code, or the code when it is not known.

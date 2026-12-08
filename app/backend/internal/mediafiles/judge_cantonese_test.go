@@ -15,8 +15,8 @@ func TestSameLanguageChinese(t *testing.T) {
 		{"zh", "cn", true}, {"zh", "yue", true}, {"cn", "zh", true}, {"ja", "ja", true},
 		{"zh", "ja", false}, {"en", "cn", false}, {"ko", "zh", false},
 	} {
-		if got := sameLanguage(c.a, c.b); got != c.want {
-			t.Errorf("sameLanguage(%q, %q) = %v, want %v", c.a, c.b, got, c.want)
+		if got := SameLanguage(c.a, c.b); got != c.want {
+			t.Errorf("SameLanguage(%q, %q) = %v, want %v", c.a, c.b, got, c.want)
 		}
 	}
 }
@@ -48,5 +48,35 @@ func TestBareNameOnCantoneseTitleIsChinese(t *testing.T) {
 	v.language(bare, b, cn)
 	if !v.failed() {
 		t.Fatal("bare name on a Cantonese title passed rules wanting English only")
+	}
+}
+
+// The same fold everywhere else a title's "cn" meets "zh": synced rules, own
+// language traits and the language upgrade.
+func TestCantoneseTitleOtherLanguageChecks(t *testing.T) {
+	zh := releasename.Parse("Some.Movie.2004.CHINESE.1080p.WEB-DL-GRP", releasename.Hints{})
+	zh.OriginalLanguage = "cn"
+	if hit, _ := (ownSpec{lang: "original"}).language(zh); !hit {
+		t.Error("Chinese release is not read as the original language")
+	}
+	if hit, _ := (ownSpec{lang: "original", except: true}).language(zh); hit {
+		t.Error("Chinese release read as other than the original language")
+	}
+
+	bare := releasename.Parse("Some.Movie.2004.1080p.BluRay.x264-GRP", releasename.Hints{})
+	bare.OriginalLanguage = "cn"
+	if hit, _ := (ownSpec{lang: "zh"}).language(bare); !hit {
+		t.Error("bare name on a Cantonese title does not fit a Chinese trait")
+	}
+	rules := PickRulesBody{Language: LanguageRule{Wanted: []string{"zh"}, OriginalOK: true, WaitDays: 5}}
+	if languageUpgrade(zh, rules, &Current{parse: &bare}) {
+		t.Error("a bare Cantonese file was replaced for a Chinese one")
+	}
+
+	synced := PickRulesBody{Language: LanguageRule{Wanted: []string{"zh"}}, Synced: &SyncedProfile{From: "import"}}
+	var v Verdict
+	v.language(releasename.Parse("Some.Movie.2004.1080p.BluRay.x264-GRP", releasename.Hints{}), synced, &TitleRef{OriginalLanguage: "cn"})
+	if v.failed() {
+		t.Errorf("synced rules wanting Chinese refused a bare name: %+v", v.Reasons)
 	}
 }
