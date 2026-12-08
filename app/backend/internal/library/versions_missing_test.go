@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"errors"
+	"fmt"
 	"os"
 	"path/filepath"
 	"testing"
@@ -73,6 +74,38 @@ func TestRemoveByHandWithFileGone(t *testing.T) {
 	// A Version that is not Main, with its file gone, goes the same way.
 	file(vs[1].ID, "Dune 4K/4k.mkv", "missing")
 	if err := RemoveVersionByHand(ctx, s, id, vs[1].ID, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	// Every missing file is checked, not only the first ones.
+	for i := 0; i < 250; i++ {
+		file(vs[2].ID, fmt.Sprintf("Dune FR/extra%03d.mkv", i), "missing")
+	}
+	back := filepath.Join(lf.Path, "Dune FR", "extra249.mkv")
+	if err := os.MkdirAll(filepath.Dir(back), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(back, []byte("x"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := s.Write(ctx, func(tx *sql.Tx) error {
+		_, err := tx.Exec("UPDATE versions SET is_main = 0 WHERE id = ?", vs[2].ID)
+		if err == nil {
+			_, err = tx.Exec("UPDATE files SET state = 'gone' WHERE version_id = ? AND state = 'present'", vs[2].ID)
+		}
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if err := RemoveVersionByHand(ctx, s, id, vs[2].ID, domain.System); !errors.Is(err, ErrFileBack) {
+		t.Fatalf("251st file back: %v", err)
+	}
+	if err := s.Write(ctx, func(tx *sql.Tx) error {
+		_, err := tx.Exec("UPDATE versions SET is_main = 1 WHERE id = ?", vs[2].ID)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Remove(back); err != nil {
 		t.Fatal(err)
 	}
 	// The last Version stays.

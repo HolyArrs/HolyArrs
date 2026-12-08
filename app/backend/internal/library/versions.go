@@ -436,7 +436,7 @@ func removeVersion(ctx context.Context, s *database.Store, titleID, versionID in
 		}
 		var gone []string
 		if byHand {
-			if gone, err = mediafiles.VersionMissingPaths(ctx, tx, v.ID); err != nil {
+			if gone, err = mediafiles.VersionAllMissingPaths(ctx, tx, v.ID); err != nil {
 				return err
 			}
 		}
