@@ -130,6 +130,9 @@ HolyArrs also keeps the folder while deleted files in it can still be restored f
 **Symptom:** cannot remove a folder.
 **Fix:** move its titles to another folder first. If it says deleted files can still be restored, wait until their holding days are over, or delete the folder's `.holyarrs-replaced` folder on disk. If an outside list adds to it, point that list at another folder.
 
+**Symptom:** a delete or upgrade reports "permission denied" for `.holyarrs-replaced`.
+**Fix:** check that the user running HolyArrs can read and write the Library folder and its `.holyarrs-replaced` holding folder, then try again.
+
 ## For experts
 
 <details class="ha-more"><summary>Folder rules</summary>
