@@ -39,3 +39,18 @@ func TestListedTwoLetterCodes1718(t *testing.T) {
 		}
 	}
 }
+
+// Picking cuts the matched title out of the name and reads it again; the
+// codes must still be there.
+func TestListedCodesSurviveTitleCut1718(t *testing.T) {
+	for _, name := range []string{
+		"How to Train Your Dragon (2025)(CZ/EN)[1080p][WEB-DL]",
+		"How.to.Train.Your.Dragon.2025.CZ.EN.1080p.WEB-DL",
+	} {
+		read := Parse(name, Hints{}).Languages
+		got := WithoutTitleWords(name, Hints{}, read, "How to Train Your Dragon")
+		if strings.Join(got, " ") != "cs en" {
+			t.Errorf("%s: got %v", name, got)
+		}
+	}
+}
