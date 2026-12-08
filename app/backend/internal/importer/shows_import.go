@@ -219,6 +219,9 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 		_ = db.QueryRowContext(ctx, "SELECT COALESCE(size, 0) FROM releases WHERE id = ?", *d.ReleaseID).Scan(&claimed)
 	}
 	mismatch := fakes.claimMismatch(claimed, claimSet(d, cands))
+	pack := !music && relName != "" && videoFiles(claimSet(d, cands)) > 1 &&
+		(len(d.SlotIDs) > 1 || mediafiles.IsPack(releasename.Parse(relName, releasename.Hints{Show: true})))
+	lower := map[int]int{} // plan step to the real size of a pack's lower file
 	for i := range plan {
 		if plan[i].Method != "hardlink" {
 			continue
@@ -299,6 +302,14 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			oldName = fileName(olds[i][0])
 		}
 		why = lieOf(name, relName, len(olds[i]) > 0, oldName, pr.Body, inspected[plan[i].SourceFile])
+		if why != "" && pack && len(olds[i]) == 0 {
+			_, p := t.episodeName(plan[i].SourceFile, releasename.Parse(filepath.Base(plan[i].SourceFile), releasename.Hints{Show: true}))
+			if real := packLower(p, pr.Body, inspected[plan[i].SourceFile]); real > 0 {
+				why, lower[i] = "", real
+				plan[i].TargetPath = sizedPath(plan[i].TargetPath, real)
+				plan[i].Why = append(plan[i].Why, fmt.Sprintf("imported as %dp, the pack's name says more", real))
+			}
+		}
 		if why == "" && music && len(olds[i]) > 0 {
 			why = lossyOverLossless(plan[i].SourceFile, relName, olds[i][0], filepath.Join(lf.Path, filepath.FromSlash(olds[i][0].RelativePath)), pr.Body)
 		}
@@ -614,6 +625,9 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			} else if !music {
 				name, p = t.episodeName(step.SourceFile, p)
 				p = withInspectedResolution(p, inspected[step.SourceFile])
+				if real := lower[i]; real > 0 {
+					name, p.Resolution.Value = sizedName(name, real), real
+				}
 			}
 			f := &mediafiles.File{SlotIDs: step.TargetSlotIDs, VersionID: ver.ID, RelativePath: filepath.ToSlash(rel), Size: size, AddedAt: now,
 				Quality:   mediafiles.Quality{Resolution: p.Resolution.Value, Source: p.Source.Value, Codec: p.Codec.Value, HDR: p.HDR.Value},
@@ -667,6 +681,12 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 						return err
 					}
 				}
+			}
+		}
+		var short []int64
+		for i, r := range imp.Result {
+			if lower[i] > 0 && r.Outcome == "placed" {
+				short = append(short, plan[i].TargetSlotIDs...)
 			}
 		}
 		var downFor []int64
@@ -724,6 +744,11 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 		}
 		if len(downFor) > 0 && d.ReleaseID != nil {
 			if err := turnDownForTx(tx, *d.ReleaseID, downFor, by); err != nil {
+				return err
+			}
+		}
+		if len(short) > 0 && d.ReleaseID != nil {
+			if err := notAgainForTx(tx, *d.ReleaseID, short); err != nil {
 				return err
 			}
 		}
