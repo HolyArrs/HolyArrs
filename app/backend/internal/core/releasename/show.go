@@ -61,7 +61,12 @@ var (
 	// "6 сезон" (Kinozal, NNM-Club, RuTor put the number first); checked
 	// before "Сезон: 1", which would take the episode range after the colon.
 	reSeasonCyrFirst = regexp.MustCompile(`(?i)(?:^|[\s._/(\[-])(\d{1,2})[\s._-]*сезон(?:[^\p{L}]|$)`)
-	rePart           = regexp.MustCompile(`(?i)\b(?:Part|Pt)` + sep + `?(\d{1,2}|[IVX]{1,5}|one|two|three|four|five|six|seven|eight|nine|ten)\b`)
+	// Czech and Slovak: "4 série", "2.séria", "1.-3. série".
+	reSeasonCzech = regexp.MustCompile(`(?i)(?:^|[\s._/(\[-])(\d{1,2})(?:\.?\s?-\s?(\d{1,2}))?[\s._]*(?:s[eé]ri[ea]|sez[oó]na)(?:[^\p{L}\d]|$)`)
+	// After it, these say it was no season: a number ("Studio 54 série 2",
+	// "série - 05") or Italian football's "Serie A".
+	reNotCzech = regexp.MustCompile(`^[\s._-]*(?:\d{1,2}(?:[\s._\[\]()]|$)|[AB]\b)`)
+	rePart     = regexp.MustCompile(`(?i)\b(?:Part|Pt)` + sep + `?(\d{1,2}|[IVX]{1,5}|one|two|three|four|five|six|seven|eight|nine|ten)\b`)
 )
 
 var roman = map[string]int{"ONE": 1, "TWO": 2, "THREE": 3, "FOUR": 4, "FIVE": 5, "SIX": 6, "SEVEN": 7, "EIGHT": 8, "NINE": 9, "TEN": 10, "I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6, "VII": 7, "VIII": 8, "IX": 9, "X": 10,
@@ -91,10 +96,33 @@ func span(a, b int) []int {
 	return out
 }
 
+// czechSeason finds a season written number first in Czech or Slovak.
+func czechSeason(s string) ([]int, int, int) {
+	m := reSeasonCzech.FindStringSubmatchIndex(s)
+	if m == nil || reNotCzech.MatchString(s[m[1]:]) {
+		return nil, 0, 0
+	}
+	a := atoi(s[m[2]:m[3]])
+	b := a
+	if m[4] >= 0 {
+		b = atoi(s[m[4]:m[5]])
+	}
+	return span(a, b), m[2], m[1]
+}
+
 // findShow looks for episode numbers in a name (group and extensions
 // already taken off). It returns where the numbers start and end. anime
 // says the name began with a [group]; show says it is judged for a show.
 func findShow(s string, anime, show bool) (showHit, int, int, bool) {
+	h, start, end, ok := findNumbers(s, anime, show)
+	// "2. série S02E05": the title ends before the Czech season.
+	if sp, from, _ := czechSeason(s); ok && sp != nil && from < start {
+		start = from
+	}
+	return h, start, end, ok
+}
+
+func findNumbers(s string, anime, show bool) (showHit, int, int, bool) {
 	if m := reMultiSeason.FindStringSubmatchIndex(s); m != nil {
 		a, b := atoi(s[m[2]:m[3]]), atoi(s[m[4]:m[5]])
 		if sp := span(a, b); sp != nil {
@@ -195,6 +223,16 @@ func findShow(s string, anime, show bool) (showHit, int, int, bool) {
 			}
 		}
 		return h, m[0], m[1], true
+	}
+	// Before the running number, which would take "- 4 série".
+	if sp, from, end := czechSeason(s); sp != nil {
+		if len(sp) > 1 {
+			return showHit{kind: KindMultiSeason, n: ShowNumbers{Seasons: sp}}, from, end, true
+		}
+		if m := reBareEp.FindStringSubmatchIndex(s[end:]); m != nil {
+			return episodeHit(sp[0], []int{atoi(s[end+m[2] : end+m[3]])}), from, end + m[1], true
+		}
+		return showHit{kind: KindSeasonPack, n: ShowNumbers{Seasons: sp, Special: sp[0] == 0}}, from, end, true
 	}
 	// A running number only for an anime name or a show search, never a year.
 	if m := reAbsolute.FindStringSubmatchIndex(s); m != nil && (anime || show) && !isYearNum(s[m[2]:m[3]]) {
