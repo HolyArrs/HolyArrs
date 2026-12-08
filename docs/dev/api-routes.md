@@ -756,6 +756,7 @@ The Auth column is the permission a caller needs, as pinned in the snapshot. The
 | POST | `/api/v1/plugins/{id}/dev-install` | owner |  |
 | POST | `/api/v1/plugins/{id}/install` | owner |  |
 | PUT | `/api/v1/plugins/{id}/owner-hosts` | owner |  |
+| POST | `/api/v1/plugins/{id}/remote/funnel` | owner |  |
 | POST | `/api/v1/plugins/{id}/remote/name` | owner |  |
 | POST | `/api/v1/plugins/{id}/remote/signout` | owner |  |
 | GET | `/api/v1/plugins/{id}/remote/status` | owner | Remote access for any plugin the owner granted network.forward. |

@@ -105,6 +105,8 @@ func (a *Auth) Middleware(next http.Handler) http.Handler {
 		}
 		if k != "" {
 			who, ok := a.checkKey(r.Context(), k)
+			// From the internet only an AI key works (#1604).
+			ok = ok && internetKeyOK(r, who)
 			if !ok {
 				if mcpPath(r.URL.Path) {
 					w.Header().Set("WWW-Authenticate", `Bearer error="invalid_token", resource_metadata="`+a.aiResourceMetadataURL(r)+`"`)
@@ -303,6 +305,11 @@ func (a *Auth) behindHTTPS(r *http.Request) bool {
 	// when a proxy claims https (#1350).
 	if o := r.Header.Get("Origin"); len(o) >= 7 && strings.EqualFold(o[:7], "http://") {
 		return false
+	}
+	// A forwarding plugin that took the visit over TLS (Tailscale on its
+	// ts.net name) says so; believed only with its live mark (#1604).
+	if pluginHTTPS(r) {
+		return true
 	}
 	if !strings.EqualFold(r.Header.Get("X-Forwarded-Proto"), "https") {
 		return false

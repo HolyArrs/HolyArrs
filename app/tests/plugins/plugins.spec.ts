@@ -900,6 +900,71 @@ for (const width of [1280, 375]) {
 	});
 }
 
+// Tailscale Funnel for cloud AI apps (#1604): off by default; turning on asks first;
+// Tailscale's refusal names the missing step; once on, the public AI address with Copy.
+for (const width of [1280, 390]) {
+	test(`plugins: AI apps from the internet at ${width}`, async ({ browser }) => {
+		const page = await (await browser.newContext({ viewport: { width, height: 844 } })).newPage();
+		await signIn(page, owner());
+		const ov = { ...fake, blocklist_stale: false, plugins: [{ ...fake.plugins[0], installed: true, installed_version: '1.2.0', running: true, enabled: true, access: { hosts: ['controlplane.tailscale.com'], folders: ['tailscale'], actions: ['network.forward'] } }] };
+		const base = { state: 'connected', tsnet_name: 'holyarrs.tail1234.ts.net', tailscale_version: '1.104.7', last_updated: new Date().toISOString(), connection: 'relayed', https: true };
+		let status: Record<string, unknown> = { ...base, funnel: 'off', funnel_wanted: false };
+		const sent: unknown[] = [];
+		await page.route('**/api/v1/settings/ai', (route) => route.fulfill({ json: { enabled: false } }));
+		await page.route('**/api/v1/plugins**', async (route) => {
+			const r = route.request();
+			const path = new URL(r.url()).pathname;
+			if (r.method() === 'GET') return route.fulfill({ json: path.endsWith('/tailscale/remote/status') ? status : ov });
+			if (path.endsWith('/remote/funnel')) {
+				const on = r.postDataJSON().on;
+				sent.push(on);
+				status = on ? { ...base, funnel: 'not_allowed', funnel_error: 'Funnel not available', funnel_wanted: true } : { ...base, funnel: 'off', funnel_wanted: false };
+				return route.fulfill({ json: { funnel_wanted: on } });
+			}
+			return route.fulfill({ json: { ok: true } });
+		});
+		await page.goto('/settings/remote-access');
+		const card = page.getByTestId('remote-access');
+		const sw = card.getByTestId('remote-funnel-switch');
+		await expect(card.getByTestId('remote-funnel')).toContainText('Let AI apps connect from the internet');
+		await expect(sw).not.toBeChecked();
+		await expect(card.getByTestId('remote-funnel-address')).toHaveCount(0);
+		await page.screenshot({ path: test.info().outputPath(`funnel-off-${width}.png`), fullPage: true });
+
+		// Turning on asks first; Cancel leaves it off.
+		await sw.click();
+		const ask = page.getByRole('dialog', { name: 'Let AI apps connect from the internet?' });
+		await expect(ask).toContainText('Anyone on the internet will be able to reach the AI connection');
+		await expect(sw).not.toBeChecked();
+		await page.screenshot({ path: test.info().outputPath(`funnel-confirm-${width}.png`) });
+		await ask.getByRole('button', { name: 'Cancel' }).click();
+		expect(sent).toEqual([]);
+		await sw.click();
+		await ask.getByRole('button', { name: 'Turn on' }).click();
+		await expect.poll(() => sent).toEqual([true]);
+		await expect(ask).toBeHidden();
+		// Tailscale refused: the missing step, and AI connections are off.
+		await expect(card.getByTestId('remote-funnel-why')).toContainText('add the "funnel" attribute');
+		await expect(card.getByTestId('remote-funnel-ai-off')).toContainText('AI connections are off');
+		await expect(sw).toBeChecked();
+		await noSidewaysScroll(page);
+		await page.screenshot({ path: test.info().outputPath(`funnel-refused-${width}.png`), fullPage: true });
+
+		// Allowed: the public AI address to paste into the app.
+		status = { ...base, funnel: 'on', funnel_wanted: true };
+		await expect(card.getByTestId('remote-funnel-address')).toHaveText('https://holyarrs.tail1234.ts.net/mcp', { timeout: 8000 });
+		await expect(card.getByRole('button', { name: 'Copy address' })).toBeVisible();
+		await noSidewaysScroll(page);
+		await page.screenshot({ path: test.info().outputPath(`funnel-on-${width}.png`), fullPage: true });
+
+		// Off needs no question.
+		await sw.click();
+		await expect.poll(() => sent).toEqual([true, false]);
+		await expect(card.getByTestId('remote-funnel-address')).toHaveCount(0);
+		await page.context().close();
+	});
+}
+
 // Settings > AI apps: an AI key's tick boxes (mocked keys API). The first four start ticked,
 // mcp_groups goes with the new key, and the list shows each key's boxes in short form.
 for (const width of [1280, 375]) {
