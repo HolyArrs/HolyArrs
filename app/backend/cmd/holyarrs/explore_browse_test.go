@@ -122,3 +122,41 @@ func TestSearchBrowseSectionBuilding(t *testing.T) {
 	}
 	t.Fatalf("still building: %v", out)
 }
+
+// route: GET /api/v1/search
+// Plain-words search cards outside the Library carry the title's logo, as
+// Explore's do (#1174).
+func TestPlainSearchMoreCarriesCardLogos(t *testing.T) {
+	a, s, _ := exploreRig(t)
+	srv := httptest.NewServer(a.Handler())
+	defer srv.Close()
+	more := func() []map[string]any {
+		resp, err := http.Get(srv.URL + "/api/v1/search?q=drama%20movies")
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer resp.Body.Close()
+		var out struct {
+			More []map[string]any `json:"more"`
+		}
+		if err := json.NewDecoder(resp.Body).Decode(&out); err != nil || len(out.More) == 0 {
+			t.Fatalf("more %v, %v", out.More, err)
+		}
+		return out.More
+	}
+	id := more()[0]["tmdb_id"]
+	// The first ask queued the art filler, which may overwrite the seeded row until it is done.
+	for deadline := time.Now().Add(30 * time.Second); ; time.Sleep(100 * time.Millisecond) {
+		if err := s.Write(context.Background(), func(tx *sql.Tx) error {
+			_, err := tx.Exec(`INSERT OR REPLACE INTO card_art (kind, tmdb_id, lang, art, logo, has_title, fetched_at) VALUES ('movie', ?, 'en', '', 'https://img/plain-logo.png', 0, ?)`, id, database.FormatTime(time.Now()))
+			return err
+		}); err != nil {
+			t.Fatal(err)
+		}
+		if got := more()[0]; got["card_logo"] == "https://img/plain-logo.png" {
+			return
+		} else if time.Now().After(deadline) {
+			t.Fatalf("plain search card %v has no logo", got)
+		}
+	}
+}

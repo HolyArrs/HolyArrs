@@ -47,7 +47,10 @@ func (h *Handlers) plainSearch(w http.ResponseWriter, r *http.Request) {
 	if !q.Plain && q.Kind != "music" {
 		more, note := h.plainMore(ctx, r, q)
 		// Library titles are already in titles.
-		out["more"] = slices.DeleteFunc(more, func(v ItemView) bool { return v.InLibrary })
+		more = slices.DeleteFunc(more, func(v ItemView) bool { return v.InLibrary })
+		// The wide cards get their logos, as on Explore (#1174).
+		h.rowCardArt(r, more)
+		out["more"] = more
 		if note != "" {
 			out["note"] = note
 		}
