@@ -324,5 +324,5 @@ test('Remove: two ticked movies leave the Library and their files stay on disk',
 	expect(showHeld.some((f) => f.title_id === titles[2].id)).toBe(true);
 
 	// Clean up the kept files so the next run starts with empty folders.
-	for (const f of files.slice(0, 2)) rmSync(dirname(f), { recursive: true, force: true });
+	for (const f of files) rmSync(dirname(f), { recursive: true, force: true });
 });
