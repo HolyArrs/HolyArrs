@@ -651,7 +651,7 @@
 	"mediafiles.cleanup.allMust": "நீங்கள் அமைக்கும் ஒவ்வொரு நிபந்தனையையும் தலைப்பு பூர்த்தி செய்ய வேண்டும்.",
 	"mediafiles.cleanup.grace": "நீக்குவதற்கு முன் \"விரைவில் வெளியேறும்\" பகுதியில் நாட்கள்",
 	"mediafiles.cleanup.neverAdd": "நீக்கிய தலைப்புகளை \"ஒருபோதும் சேர்க்காதே\" பட்டியலில் சேர்",
-	"mediafiles.cleanup.plexLabel": "Plex-இல் அவற்றுக்கு Leaving soon லேபிள் இடு",
+	"mediafiles.cleanup.serverMark": "Plex, Jellyfin, Emby-இல் அவற்றை Leaving soon எனக் காட்டு",
 	"mediafiles.cleanup.safety": "ஒருபோதும் தேர்ந்தெடுக்கப்படாதவை: \"வைத்திரு\" குறித்த தலைப்புகள், பாதுகாக்கப்பட்ட நகல்கள், இன்னும் பதிவிறக்கும் தலைப்புகள், இன்னும் கிடைக்காத கோரிக்கைகள், கடந்த ஒரு நாளில் சேர்த்த தலைப்புகள். ஒரு ஓட்டம் அதிகபட்சம் 50 தலைப்புகள் அல்லது 500 GB நீக்கும்.",
 	"mediafiles.cleanup.save": "சேமி",
 	"mediafiles.cleanup.keep": "வைத்திரு",

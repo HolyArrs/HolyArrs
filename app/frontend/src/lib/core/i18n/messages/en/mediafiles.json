@@ -651,7 +651,7 @@
 	"mediafiles.cleanup.allMust": "A title must meet every condition you set.",
 	"mediafiles.cleanup.grace": "Days on Leaving soon before it is deleted",
 	"mediafiles.cleanup.neverAdd": "Add deleted titles to Never add",
-	"mediafiles.cleanup.plexLabel": "Put a Leaving soon label on them in Plex",
+	"mediafiles.cleanup.serverMark": "Show them as Leaving soon in Plex, Jellyfin and Emby",
 	"mediafiles.cleanup.safety": "Never picked: titles marked Keep, protected copies, titles still downloading, asks not available yet and titles added in the last day. A run deletes at most 50 titles or 500 GB.",
 	"mediafiles.cleanup.save": "Save",
 	"mediafiles.cleanup.keep": "Keep",

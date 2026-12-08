@@ -651,7 +651,7 @@
 	"mediafiles.cleanup.allMust": "Un titlu trebuie să îndeplinească fiecare condiție setată.",
 	"mediafiles.cleanup.grace": "Zile la Pleacă în curând înainte de ștergere",
 	"mediafiles.cleanup.neverAdd": "Adaugă titlurile șterse la Nu adăuga niciodată",
-	"mediafiles.cleanup.plexLabel": "Pune eticheta Leaving soon pe ele în Plex",
+	"mediafiles.cleanup.serverMark": "Arată-le ca Leaving soon în Plex, Jellyfin și Emby",
 	"mediafiles.cleanup.safety": "Niciodată alese: titluri marcate Păstrează, copii protejate, titluri încă în descărcare, cereri încă indisponibile și titluri adăugate în ultima zi. O rulare șterge cel mult 50 de titluri sau 500 GB.",
 	"mediafiles.cleanup.save": "Salvează",
 	"mediafiles.cleanup.keep": "Păstrează",

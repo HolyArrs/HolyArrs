@@ -651,7 +651,7 @@
 	"mediafiles.cleanup.allMust": "Nosaukumam jāatbilst katram iestatītajam nosacījumam.",
 	"mediafiles.cleanup.grace": "Dienas sadaļā Drīz pazudīs pirms dzēšanas",
 	"mediafiles.cleanup.neverAdd": "Pievienot dzēstos nosaukumus sarakstam Nekad nepievienot",
-	"mediafiles.cleanup.plexLabel": "Plex pievienot tiem birku Leaving soon",
+	"mediafiles.cleanup.serverMark": "Rādīt tos kā Leaving soon Plex, Jellyfin un Emby",
 	"mediafiles.cleanup.safety": "Nekad netiek izvēlēti: nosaukumi ar atzīmi Paturēt, aizsargātas kopijas, vēl lejupielādējami nosaukumi, vēl nepieejami pieprasījumi un pēdējā dienā pievienotie. Palaišana dzēš ne vairāk kā 50 nosaukumus vai 500 GB.",
 	"mediafiles.cleanup.save": "Saglabāt",
 	"mediafiles.cleanup.keep": "Paturēt",

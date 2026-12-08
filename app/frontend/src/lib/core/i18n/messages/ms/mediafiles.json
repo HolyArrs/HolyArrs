@@ -651,7 +651,7 @@
 	"mediafiles.cleanup.allMust": "Tajuk mesti memenuhi setiap syarat yang anda tetapkan.",
 	"mediafiles.cleanup.grace": "Hari di Akan pergi sebelum dipadam",
 	"mediafiles.cleanup.neverAdd": "Tambah tajuk yang dipadam ke Jangan sekali-kali tambah",
-	"mediafiles.cleanup.plexLabel": "Letak label Leaving soon dalam Plex",
+	"mediafiles.cleanup.serverMark": "Paparkan sebagai Leaving soon dalam Plex, Jellyfin dan Emby",
 	"mediafiles.cleanup.safety": "Tidak pernah dipilih: tajuk bertanda Simpan, salinan dilindungi, tajuk yang masih dimuat turun, permintaan yang belum tersedia dan tajuk yang ditambah sehari lalu. Satu larian memadam paling banyak 50 tajuk atau 500 GB.",
 	"mediafiles.cleanup.save": "Simpan",
 	"mediafiles.cleanup.keep": "Simpan",

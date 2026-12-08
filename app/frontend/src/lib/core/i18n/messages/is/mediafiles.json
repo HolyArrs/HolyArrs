@@ -651,7 +651,7 @@
   "mediafiles.cleanup.allMust": "Titill þarf að uppfylla hvert skilyrði sem þú setur.",
   "mediafiles.cleanup.grace": "Dagar undir Fer brátt áður en honum er eytt",
   "mediafiles.cleanup.neverAdd": "Setja eydda titla á Aldrei bæta við",
-  "mediafiles.cleanup.plexLabel": "Setja merkið Leaving soon á þá í Plex",
+  "mediafiles.cleanup.serverMark": "Sýna þá sem Leaving soon í Plex, Jellyfin og Emby",
   "mediafiles.cleanup.safety": "Aldrei valið: titlar merktir Halda, varin afrit, titlar sem enn er verið að sækja, beiðnir sem eru ekki tilbúnar og titlar bættir við síðasta sólarhring. Keyrsla eyðir í mesta lagi 50 titlum eða 500 GB.",
   "mediafiles.cleanup.save": "Vista",
   "mediafiles.cleanup.keep": "Halda",

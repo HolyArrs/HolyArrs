@@ -651,7 +651,7 @@
 	"mediafiles.cleanup.allMust": "Pavadinimas turi atitikti kiekvieną nustatytą sąlygą.",
 	"mediafiles.cleanup.grace": "Dienos skiltyje Netrukus išeis prieš ištrinant",
 	"mediafiles.cleanup.neverAdd": "Ištrintus pavadinimus įtraukti į Niekada nepridėti",
-	"mediafiles.cleanup.plexLabel": "Plex uždėti jiems žymę Leaving soon",
+	"mediafiles.cleanup.serverMark": "Rodyti juos kaip Leaving soon programose Plex, Jellyfin ir Emby",
 	"mediafiles.cleanup.safety": "Niekada neparenkami: pavadinimai su žyme Palikti, apsaugotos kopijos, dar siunčiami pavadinimai, dar neprieinami prašymai ir per paskutinę dieną pridėti. Paleidimas ištrina daugiausia 50 pavadinimų arba 500 GB.",
 	"mediafiles.cleanup.save": "Išsaugoti",
 	"mediafiles.cleanup.keep": "Palikti",

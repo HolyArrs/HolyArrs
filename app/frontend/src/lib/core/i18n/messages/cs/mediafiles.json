@@ -651,7 +651,7 @@
 	"mediafiles.cleanup.allMust": "Titul musí splnit každou nastavenou podmínku.",
 	"mediafiles.cleanup.grace": "Dny v Brzy odejde před smazáním",
 	"mediafiles.cleanup.neverAdd": "Přidat smazané tituly do Nikdy nepřidávat",
-	"mediafiles.cleanup.plexLabel": "Dát jim v Plexu štítek Leaving soon",
+	"mediafiles.cleanup.serverMark": "Ukazovat je jako Leaving soon v Plexu, Jellyfinu a Emby",
 	"mediafiles.cleanup.safety": "Nikdy nevybráno: tituly označené Ponechat, chráněné kopie, tituly ve stahování, žádosti zatím nedostupné a tituly přidané za poslední den. Běh smaže nejvýš 50 titulů nebo 500 GB.",
 	"mediafiles.cleanup.save": "Uložit",
 	"mediafiles.cleanup.keep": "Ponechat",

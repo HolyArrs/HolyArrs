@@ -651,7 +651,7 @@
 	"mediafiles.cleanup.allMust": "Ein Titel muss jede gesetzte Bedingung erfüllen.",
 	"mediafiles.cleanup.grace": "Tage unter Verlässt bald, bevor er gelöscht wird",
 	"mediafiles.cleanup.neverAdd": "Gelöschte Titel zu Nie hinzufügen setzen",
-	"mediafiles.cleanup.plexLabel": "In Plex das Label Leaving soon setzen",
+	"mediafiles.cleanup.serverMark": "In Plex, Jellyfin und Emby als Leaving soon anzeigen",
 	"mediafiles.cleanup.safety": "Nie ausgewählt: Titel mit Behalten, geschützte Kopien, Titel, die noch laden, noch nicht verfügbare Anfragen und Titel vom letzten Tag. Ein Lauf löscht höchstens 50 Titel oder 500 GB.",
 	"mediafiles.cleanup.save": "Speichern",
 	"mediafiles.cleanup.keep": "Behalten",

@@ -651,7 +651,7 @@
 	"mediafiles.cleanup.allMust": "Bir yapım koyduğun her koşulu karşılamalı.",
 	"mediafiles.cleanup.grace": "Silinmeden önce Yakında gidiyor'da geçecek gün",
 	"mediafiles.cleanup.neverAdd": "Silinen yapımları Asla ekleme listesine ekle",
-	"mediafiles.cleanup.plexLabel": "Plex'te Leaving soon etiketini koy",
+	"mediafiles.cleanup.serverMark": "Plex, Jellyfin ve Emby'de Leaving soon olarak göster",
 	"mediafiles.cleanup.safety": "Asla seçilmez: Tut işaretli yapımlar, korunan kopyalar, hâlâ inen yapımlar, henüz hazır olmayan istekler ve son bir günde eklenenler. Bir çalışma en çok 50 yapım ya da 500 GB siler.",
 	"mediafiles.cleanup.save": "Kaydet",
 	"mediafiles.cleanup.keep": "Tut",

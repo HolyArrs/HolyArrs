@@ -651,7 +651,7 @@
 	"mediafiles.cleanup.allMust": "Một tựa phải thỏa mọi điều kiện bạn đặt.",
 	"mediafiles.cleanup.grace": "Số ngày ở Sắp rời đi trước khi xóa",
 	"mediafiles.cleanup.neverAdd": "Thêm tựa đã xóa vào Không bao giờ thêm",
-	"mediafiles.cleanup.plexLabel": "Gắn nhãn Leaving soon trong Plex",
+	"mediafiles.cleanup.serverMark": "Hiển thị là Leaving soon trong Plex, Jellyfin và Emby",
 	"mediafiles.cleanup.safety": "Không bao giờ chọn: tựa đánh dấu Giữ lại, bản sao được bảo vệ, tựa còn đang tải, yêu cầu chưa có sẵn và tựa thêm trong ngày qua. Mỗi lần chạy xóa tối đa 50 tựa hoặc 500 GB.",
 	"mediafiles.cleanup.save": "Lưu",
 	"mediafiles.cleanup.keep": "Giữ lại",

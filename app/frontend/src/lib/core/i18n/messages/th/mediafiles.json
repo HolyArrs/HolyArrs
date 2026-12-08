@@ -651,7 +651,7 @@
 	"mediafiles.cleanup.allMust": "เรื่องต้องตรงทุกเงื่อนไขที่ตั้ง",
 	"mediafiles.cleanup.grace": "จำนวนวันใน \"ใกล้ออก\" ก่อนลบ",
 	"mediafiles.cleanup.neverAdd": "ใส่เรื่องที่ลบไว้ใน \"ไม่ต้องเพิ่ม\"",
-	"mediafiles.cleanup.plexLabel": "ติดป้าย Leaving soon ใน Plex",
+	"mediafiles.cleanup.serverMark": "แสดงเป็น Leaving soon ใน Plex, Jellyfin และ Emby",
 	"mediafiles.cleanup.safety": "ไม่เลือกเด็ดขาด: เรื่องที่ทำเครื่องหมาย \"เก็บไว้\" สำเนาที่ป้องกัน เรื่องที่ยังดาวน์โหลดอยู่ คำขอที่ยังไม่พร้อม และเรื่องที่เพิ่มภายในหนึ่งวัน แต่ละรอบลบได้มากสุด 50 เรื่องหรือ 500 GB",
 	"mediafiles.cleanup.save": "บันทึก",
 	"mediafiles.cleanup.keep": "เก็บไว้",

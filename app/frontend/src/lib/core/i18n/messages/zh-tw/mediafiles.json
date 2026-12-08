@@ -651,7 +651,7 @@
 	"mediafiles.cleanup.allMust": "作品必須符合你設定的每個條件。",
 	"mediafiles.cleanup.grace": "刪除前在「即將離開」的天數",
 	"mediafiles.cleanup.neverAdd": "把刪除的作品加入「永不加入」",
-	"mediafiles.cleanup.plexLabel": "在 Plex 加上 Leaving soon 標籤",
+	"mediafiles.cleanup.serverMark": "在 Plex、Jellyfin 和 Emby 顯示為 Leaving soon",
 	"mediafiles.cleanup.safety": "永遠不會選中：標為「保留」的作品、受保護的副本、仍在下載的作品、尚未可看的請求，以及一天內加入的作品。每次執行最多刪除 50 部或 500 GB。",
 	"mediafiles.cleanup.save": "儲存",
 	"mediafiles.cleanup.keep": "保留",

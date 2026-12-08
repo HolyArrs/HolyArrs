@@ -651,7 +651,7 @@
 	"mediafiles.cleanup.allMust": "Ένας τίτλος πρέπει να πληροί κάθε συνθήκη που ορίζεις.",
 	"mediafiles.cleanup.grace": "Ημέρες στο Φεύγει σύντομα πριν διαγραφεί",
 	"mediafiles.cleanup.neverAdd": "Πρόσθεσε τους διαγραμμένους τίτλους στο Ποτέ προσθήκη",
-	"mediafiles.cleanup.plexLabel": "Βάλε την ετικέτα Leaving soon στο Plex",
+	"mediafiles.cleanup.serverMark": "Εμφάνισέ τα ως Leaving soon σε Plex, Jellyfin και Emby",
 	"mediafiles.cleanup.safety": "Δεν επιλέγονται ποτέ: τίτλοι με Κράτησε, προστατευμένα αντίγραφα, τίτλοι που ακόμη κατεβαίνουν, αιτήματα που δεν είναι ακόμη διαθέσιμα και τίτλοι της τελευταίας ημέρας. Κάθε εκτέλεση διαγράφει το πολύ 50 τίτλους ή 500 GB.",
 	"mediafiles.cleanup.save": "Αποθήκευση",
 	"mediafiles.cleanup.keep": "Κράτησε",

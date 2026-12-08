@@ -651,7 +651,7 @@
 	"mediafiles.cleanup.allMust": "Pealkiri peab täitma iga seatud tingimuse.",
 	"mediafiles.cleanup.grace": "Päevad jaotises Lahkub peagi enne kustutamist",
 	"mediafiles.cleanup.neverAdd": "Lisa kustutatud pealkirjad loendisse Ära kunagi lisa",
-	"mediafiles.cleanup.plexLabel": "Pane neile Plexis silt Leaving soon",
+	"mediafiles.cleanup.serverMark": "Näita neid Plexis, Jellyfinis ja Emby's nimega Leaving soon",
 	"mediafiles.cleanup.safety": "Kunagi ei valita: pealkirjad märkega Hoia, kaitstud koopiad, veel allalaaditavad pealkirjad, veel saadaval mitte olevad soovid ja viimase päeva jooksul lisatud. Käivitus kustutab kuni 50 pealkirja või 500 GB.",
 	"mediafiles.cleanup.save": "Salvesta",
 	"mediafiles.cleanup.keep": "Hoia",

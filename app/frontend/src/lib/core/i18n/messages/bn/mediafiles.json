@@ -651,7 +651,7 @@
 	"mediafiles.cleanup.allMust": "টাইটেলকে আপনার দেওয়া প্রতিটি শর্ত পূরণ করতে হবে।",
 	"mediafiles.cleanup.grace": "মোছার আগে \"শিগগির চলে যাবে\"-তে দিন",
 	"mediafiles.cleanup.neverAdd": "মোছা টাইটেল \"কখনও যোগ করবেন না\"-তে রাখুন",
-	"mediafiles.cleanup.plexLabel": "Plex-এ এগুলোতে Leaving soon লেবেল দিন",
+	"mediafiles.cleanup.serverMark": "Plex, Jellyfin ও Emby-তে এগুলোকে Leaving soon হিসেবে দেখান",
 	"mediafiles.cleanup.safety": "কখনও বাছা হয় না: \"রাখুন\" চিহ্নিত টাইটেল, সুরক্ষিত কপি, এখনও ডাউনলোড হচ্ছে এমন টাইটেল, এখনও না-পাওয়া অনুরোধ এবং গত এক দিনে যোগ করা টাইটেল। একটি রানে সর্বোচ্চ 50টি টাইটেল বা 500 GB মোছা হয়।",
 	"mediafiles.cleanup.save": "সংরক্ষণ",
 	"mediafiles.cleanup.keep": "রাখুন",

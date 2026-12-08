@@ -651,7 +651,7 @@
 	"mediafiles.cleanup.allMust": "Izenburu batek ezartzen dituzun baldintza guztiak bete behar ditu.",
 	"mediafiles.cleanup.grace": "Laster irtengo dira atalean egunak ezabatu aurretik",
 	"mediafiles.cleanup.neverAdd": "Gehitu ezabatutako izenburuak Inoiz ez gehitu zerrendara",
-	"mediafiles.cleanup.plexLabel": "Jarri Laster irtengo da etiketa Plex-en",
+	"mediafiles.cleanup.serverMark": "Erakutsi Leaving soon gisa Plex, Jellyfin eta Emby-n",
 	"mediafiles.cleanup.safety": "Inoiz ez dira aukeratzen: Mantendu markatutako izenburuak, kopia babestuak, oraindik deskargatzen ari diren izenburuak, oraindik eskuragarri ez dauden eskaerak eta azken egunean gehitutako izenburuak. Exekuzio batek gehienez 50 izenburu edo 500 GB ezabatzen ditu.",
 	"mediafiles.cleanup.save": "Gorde",
 	"mediafiles.cleanup.keep": "Mantendu",

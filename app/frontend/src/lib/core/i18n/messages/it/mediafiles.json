@@ -651,7 +651,7 @@
 	"mediafiles.cleanup.allMust": "Un titolo deve soddisfare ogni condizione impostata.",
 	"mediafiles.cleanup.grace": "Giorni in In uscita prima dell'eliminazione",
 	"mediafiles.cleanup.neverAdd": "Aggiungi i titoli eliminati a Non aggiungere mai",
-	"mediafiles.cleanup.plexLabel": "Metti l'etichetta Leaving soon in Plex",
+	"mediafiles.cleanup.serverMark": "Mostrali come Leaving soon in Plex, Jellyfin ed Emby",
 	"mediafiles.cleanup.safety": "Mai scelti: titoli segnati Tieni, copie protette, titoli ancora in download, richieste non ancora disponibili e titoli aggiunti nell'ultimo giorno. Ogni passaggio elimina al massimo 50 titoli o 500 GB.",
 	"mediafiles.cleanup.save": "Salva",
 	"mediafiles.cleanup.keep": "Tieni",

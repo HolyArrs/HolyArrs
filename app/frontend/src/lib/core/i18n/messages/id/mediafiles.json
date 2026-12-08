@@ -651,7 +651,7 @@
 	"mediafiles.cleanup.allMust": "Judul harus memenuhi setiap syarat yang kamu atur.",
 	"mediafiles.cleanup.grace": "Hari di Segera pergi sebelum dihapus",
 	"mediafiles.cleanup.neverAdd": "Tambahkan judul yang dihapus ke Jangan pernah tambahkan",
-	"mediafiles.cleanup.plexLabel": "Pasang label Leaving soon di Plex",
+	"mediafiles.cleanup.serverMark": "Tampilkan sebagai Leaving soon di Plex, Jellyfin, dan Emby",
 	"mediafiles.cleanup.safety": "Tidak pernah dipilih: judul bertanda Simpan, salinan terlindung, judul yang masih diunduh, permintaan yang belum tersedia, dan judul yang ditambahkan sehari terakhir. Satu jalan menghapus paling banyak 50 judul atau 500 GB.",
 	"mediafiles.cleanup.save": "Simpan",
 	"mediafiles.cleanup.keep": "Simpan",

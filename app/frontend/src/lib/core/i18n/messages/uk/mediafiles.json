@@ -651,7 +651,7 @@
 	"mediafiles.cleanup.allMust": "Тайтл має відповідати кожній заданій умові.",
 	"mediafiles.cleanup.grace": "Днів у Скоро піде до видалення",
 	"mediafiles.cleanup.neverAdd": "Додавати видалені тайтли до Ніколи не додавати",
-	"mediafiles.cleanup.plexLabel": "Ставити в Plex мітку Leaving soon",
+	"mediafiles.cleanup.serverMark": "Показувати їх як Leaving soon у Plex, Jellyfin та Emby",
 	"mediafiles.cleanup.safety": "Ніколи не вибираються: тайтли з позначкою Залишити, захищені копії, тайтли, що ще завантажуються, ще недоступні запити й тайтли, додані за останню добу. Запуск видаляє не більше 50 тайтлів або 500 ГБ.",
 	"mediafiles.cleanup.save": "Зберегти",
 	"mediafiles.cleanup.keep": "Залишити",

@@ -651,7 +651,7 @@
 	"mediafiles.cleanup.allMust": "Наслов мора да испуни сваки постављени услов.",
 	"mediafiles.cleanup.grace": "Дани у Ускоро одлази пре брисања",
 	"mediafiles.cleanup.neverAdd": "Додај обрисане наслове у Никад не додај",
-	"mediafiles.cleanup.plexLabel": "Стави им у Plex-у ознаку Leaving soon",
+	"mediafiles.cleanup.serverMark": "Прикажи их као Leaving soon у Plex-у, Jellyfin-у и Emby-ју",
 	"mediafiles.cleanup.safety": "Никад се не бирају: наслови означени Задржи, заштићене копије, наслови који се још преузимају, захтеви који још нису доступни и наслови додати у последњем дану. Покретање брише највише 50 наслова или 500 GB.",
 	"mediafiles.cleanup.save": "Сачувај",
 	"mediafiles.cleanup.keep": "Задржи",

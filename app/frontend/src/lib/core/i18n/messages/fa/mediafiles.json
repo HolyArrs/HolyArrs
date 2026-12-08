@@ -651,7 +651,7 @@
 	"mediafiles.cleanup.allMust": "عنوان باید همهٔ شرط‌هایی را که می‌گذارید داشته باشد.",
 	"mediafiles.cleanup.grace": "روزهای «به‌زودی می‌رود» پیش از حذف",
 	"mediafiles.cleanup.neverAdd": "عنوان‌های حذف‌شده به «هرگز نیفزا» افزوده شوند",
-	"mediafiles.cleanup.plexLabel": "برچسب Leaving soon در Plex روی آن‌ها بگذار",
+	"mediafiles.cleanup.serverMark": "در Plex، Jellyfin و Emby با عنوان Leaving soon نشان بده",
 	"mediafiles.cleanup.safety": "هرگز انتخاب نمی‌شوند: عنوان‌های «نگه دار»، نسخه‌های محافظت‌شده، عنوان‌هایی که هنوز دانلود می‌شوند، درخواست‌هایی که هنوز در دسترس نیستند و عنوان‌های افزوده‌شده در روز گذشته. هر اجرا حداکثر ۵۰ عنوان یا 500 GB حذف می‌کند.",
 	"mediafiles.cleanup.save": "ذخیره",
 	"mediafiles.cleanup.keep": "نگه دار",

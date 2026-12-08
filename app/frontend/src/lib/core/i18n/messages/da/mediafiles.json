@@ -651,7 +651,7 @@
 	"mediafiles.cleanup.allMust": "En titel skal opfylde hver betingelse, du sætter.",
 	"mediafiles.cleanup.grace": "Dage under Forsvinder snart, før den slettes",
 	"mediafiles.cleanup.neverAdd": "Føj slettede titler til Tilføj aldrig",
-	"mediafiles.cleanup.plexLabel": "Sæt mærket Leaving soon på dem i Plex",
+	"mediafiles.cleanup.serverMark": "Vis dem som Leaving soon i Plex, Jellyfin og Emby",
 	"mediafiles.cleanup.safety": "Vælges aldrig: titler markeret Behold, beskyttede kopier, titler der stadig downloades, ønsker der ikke er klar endnu og titler tilføjet det seneste døgn. En kørsel sletter højst 50 titler eller 500 GB.",
 	"mediafiles.cleanup.save": "Gem",
 	"mediafiles.cleanup.keep": "Behold",

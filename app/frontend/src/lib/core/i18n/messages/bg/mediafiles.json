@@ -651,7 +651,7 @@
 	"mediafiles.cleanup.allMust": "Заглавието трябва да отговаря на всяко зададено условие.",
 	"mediafiles.cleanup.grace": "Дни в Скоро излизат преди изтриване",
 	"mediafiles.cleanup.neverAdd": "Добавяй изтритите заглавия в Никога не добавяй",
-	"mediafiles.cleanup.plexLabel": "Слагай в Plex етикет Leaving soon",
+	"mediafiles.cleanup.serverMark": "Показвай ги като Leaving soon в Plex, Jellyfin и Emby",
 	"mediafiles.cleanup.safety": "Никога не се избират: заглавия с отметка Запази, защитени копия, заглавия, които още се свалят, още недостъпни искания и заглавия, добавени през последния ден. Едно пускане трие най-много 50 заглавия или 500 GB.",
 	"mediafiles.cleanup.save": "Запази",
 	"mediafiles.cleanup.keep": "Запази",

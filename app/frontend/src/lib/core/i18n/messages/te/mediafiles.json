@@ -651,7 +651,7 @@
 	"mediafiles.cleanup.allMust": "టైటిల్ మీరు పెట్టిన ప్రతి షరతును నెరవేర్చాలి.",
 	"mediafiles.cleanup.grace": "తొలగించే ముందు త్వరలో వెళ్తున్నవిలో రోజులు",
 	"mediafiles.cleanup.neverAdd": "తొలగించిన టైటిల్‌లను ఎప్పుడూ-జోడించవద్దుకు జోడించు",
-	"mediafiles.cleanup.plexLabel": "Plexలో వాటిపై త్వరలో వెళ్తున్నవి లేబుల్ పెట్టు",
+	"mediafiles.cleanup.serverMark": "Plex, Jellyfin, Embyలో వాటిని Leaving soon గా చూపించు",
 	"mediafiles.cleanup.safety": "ఎప్పుడూ ఎంచుకోబడనివి: ఉంచు అని గుర్తించిన టైటిల్‌లు, రక్షిత కాపీలు, ఇంకా డౌన్‌లోడ్ అవుతున్న టైటిల్‌లు, ఇంకా అందుబాటులో లేని అభ్యర్థనలు మరియు గత రోజులో జోడించిన టైటిల్‌లు. ఒక రన్ గరిష్టంగా 50 టైటిల్‌లు లేదా 500 GB తొలగిస్తుంది.",
 	"mediafiles.cleanup.save": "సేవ్ చేయండి",
 	"mediafiles.cleanup.keep": "ఉంచు",

@@ -651,7 +651,7 @@
 	"mediafiles.cleanup.allMust": "En titel måste uppfylla varje villkor du sätter.",
 	"mediafiles.cleanup.grace": "Dagar under Försvinner snart innan den raderas",
 	"mediafiles.cleanup.neverAdd": "Lägg raderade titlar i Lägg aldrig till",
-	"mediafiles.cleanup.plexLabel": "Sätt etiketten Leaving soon på dem i Plex",
+	"mediafiles.cleanup.serverMark": "Visa dem som Leaving soon i Plex, Jellyfin och Emby",
 	"mediafiles.cleanup.safety": "Väljs aldrig: titlar märkta Behåll, skyddade kopior, titlar som laddas ner, önskemål som inte är klara än och titlar tillagda senaste dygnet. En körning raderar högst 50 titlar eller 500 GB.",
 	"mediafiles.cleanup.save": "Spara",
 	"mediafiles.cleanup.keep": "Behåll",
