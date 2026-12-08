@@ -43,7 +43,7 @@
 	"settings.naming.showFolderHint": "Само за нови сериали; съществуващите папки запазват имената си",
 	"settings.naming.seasonFolders": "Папка за всеки сезон",
 	"settings.naming.seasonPattern": "Шаблон за папка на сезон",
-	"settings.naming.seasonPatternHint": "Трябва да съдържа {season} (Season 1) или {season_padded} (Season 01).",
+	"settings.naming.seasonPatternHint": "Трябва да съдържа {season} (Season 1) или {season_padded} (Season 01). {title} добавя името на сериала.",
 	"settings.naming.episodePattern": "Шаблон за име на файл на епизод",
 	"settings.naming.episodePatternHint": "{episode} дава S01E02 или S01E02-E03 за файл с два епизода.",
 	"settings.naming.examples": "Примери",

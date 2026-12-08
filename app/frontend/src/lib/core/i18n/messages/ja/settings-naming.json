@@ -43,7 +43,7 @@
 	"settings.naming.showFolderHint": "新しい番組のみ。既存のフォルダーは名前を保ちます",
 	"settings.naming.seasonFolders": "シーズンごとにフォルダーを作る",
 	"settings.naming.seasonPattern": "シーズンフォルダーのパターン",
-	"settings.naming.seasonPatternHint": "{season}(Season 1)または {season_padded}(Season 01)を含める必要があります。",
+	"settings.naming.seasonPatternHint": "{season}(Season 1)または {season_padded}(Season 01)を含める必要があります。{title} で番組名が入ります。",
 	"settings.naming.episodePattern": "エピソードのファイル名のパターン",
 	"settings.naming.episodePatternHint": "{episode} は S01E02 になり、2 話入りのファイルでは S01E02-E03 になります。",
 	"settings.naming.examples": "例",

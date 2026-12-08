@@ -43,7 +43,7 @@
 	"settings.naming.showFolderHint": "Para lang sa mga bagong show; pinananatili ng mga umiiral na folder ang pangalan nila",
 	"settings.naming.seasonFolders": "Isang folder kada season",
 	"settings.naming.seasonPattern": "Pattern ng folder ng season",
-	"settings.naming.seasonPatternHint": "Dapat may {season} (Season 1) o {season_padded} (Season 01).",
+	"settings.naming.seasonPatternHint": "Dapat may {season} (Season 1) o {season_padded} (Season 01). Idinadagdag ng {title} ang pangalan ng palabas.",
 	"settings.naming.episodePattern": "Pattern ng pangalan ng file ng episode",
 	"settings.naming.episodePatternHint": "Ang {episode} ay nagbibigay ng S01E02, o S01E02-E03 para sa file na may dalawang episode.",
 	"settings.naming.examples": "Mga halimbawa",

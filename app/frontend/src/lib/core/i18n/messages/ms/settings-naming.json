@@ -43,7 +43,7 @@
 	"settings.naming.showFolderHint": "Siri baharu sahaja; folder sedia ada mengekalkan namanya",
 	"settings.naming.seasonFolders": "Satu folder bagi setiap musim",
 	"settings.naming.seasonPattern": "Corak folder musim",
-	"settings.naming.seasonPatternHint": "Mesti mengandungi {season} (Season 1) atau {season_padded} (Season 01).",
+	"settings.naming.seasonPatternHint": "Mesti mengandungi {season} (Season 1) atau {season_padded} (Season 01). {title} menambah nama rancangan.",
 	"settings.naming.episodePattern": "Corak nama fail episod",
 	"settings.naming.episodePatternHint": "{episode} memberi S01E02, atau S01E02-E03 untuk fail yang mengandungi dua episod.",
 	"settings.naming.examples": "Contoh",

@@ -43,7 +43,7 @@
 	"settings.naming.showFolderHint": "Solo serie nuove; le cartelle esistenti tengono i loro nomi",
 	"settings.naming.seasonFolders": "Una cartella per ogni stagione",
 	"settings.naming.seasonPattern": "Modello della cartella della stagione",
-	"settings.naming.seasonPatternHint": "Deve contenere {season} (Season 1) o {season_padded} (Season 01).",
+	"settings.naming.seasonPatternHint": "Deve contenere {season} (Season 1) o {season_padded} (Season 01). {title} aggiunge il nome della serie.",
 	"settings.naming.episodePattern": "Modello del nome del file degli episodi",
 	"settings.naming.episodePatternHint": "{episode} dà S01E02, oppure S01E02-E03 per un file con due episodi.",
 	"settings.naming.examples": "Esempi",

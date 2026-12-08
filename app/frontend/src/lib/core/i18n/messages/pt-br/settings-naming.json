@@ -43,7 +43,7 @@
 	"settings.naming.showFolderHint": "Só séries novas; as pastas existentes mantêm os nomes",
 	"settings.naming.seasonFolders": "Uma pasta para cada temporada",
 	"settings.naming.seasonPattern": "Padrão da pasta da temporada",
-	"settings.naming.seasonPatternHint": "Precisa conter {season} (Temporada 1) ou {season_padded} (Temporada 01).",
+	"settings.naming.seasonPatternHint": "Precisa conter {season} (Temporada 1) ou {season_padded} (Temporada 01). {title} adiciona o nome da série.",
 	"settings.naming.episodePattern": "Padrão do nome do arquivo do episódio",
 	"settings.naming.episodePatternHint": "{episode} dá S01E02, ou S01E02-E03 para um arquivo com dois episódios.",
 	"settings.naming.examples": "Exemplos",

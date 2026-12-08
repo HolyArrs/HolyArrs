@@ -43,7 +43,7 @@
 	"settings.naming.showFolderHint": "కొత్త షోలకు మాత్రమే; ఉన్న ఫోల్డర్‌ల పేర్లు మారవు",
 	"settings.naming.seasonFolders": "ప్రతి సీజన్‌కు ఒక ఫోల్డర్",
 	"settings.naming.seasonPattern": "సీజన్ ఫోల్డర్ నమూనా",
-	"settings.naming.seasonPatternHint": "{season} (Season 1) లేదా {season_padded} (Season 01) తప్పనిసరిగా ఉండాలి.",
+	"settings.naming.seasonPatternHint": "{season} (Season 1) లేదా {season_padded} (Season 01) తప్పనిసరిగా ఉండాలి. {title} షో పేరును జోడిస్తుంది.",
 	"settings.naming.episodePattern": "ఎపిసోడ్ ఫైల్ పేరు నమూనా",
 	"settings.naming.episodePatternHint": "{episode} S01E02 ఇస్తుంది, రెండు ఎపిసోడ్‌లు ఉన్న ఫైల్‌కు S01E02-E03.",
 	"settings.naming.examples": "ఉదాహరణలు",

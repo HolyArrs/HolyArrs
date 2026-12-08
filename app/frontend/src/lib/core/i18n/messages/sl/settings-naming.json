@@ -43,7 +43,7 @@
 	"settings.naming.showFolderHint": "Samo nove serije; obstoječe mape obdržijo imena",
 	"settings.naming.seasonFolders": "Mapa za vsako sezono",
 	"settings.naming.seasonPattern": "Vzorec mape sezone",
-	"settings.naming.seasonPatternHint": "Mora vsebovati {season} (Season 1) ali {season_padded} (Season 01).",
+	"settings.naming.seasonPatternHint": "Mora vsebovati {season} (Season 1) ali {season_padded} (Season 01). {title} doda ime serije.",
 	"settings.naming.episodePattern": "Vzorec imena datoteke epizode",
 	"settings.naming.episodePatternHint": "{episode} da S01E02 ali S01E02-E03 za datoteko z dvema epizodama.",
 	"settings.naming.examples": "Primeri",

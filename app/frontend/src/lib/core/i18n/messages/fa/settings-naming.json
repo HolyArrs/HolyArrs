@@ -43,7 +43,7 @@
 	"settings.naming.showFolderHint": "فقط سریال‌های جدید؛ پوشه‌های موجود نامشان را نگه می‌دارند",
 	"settings.naming.seasonFolders": "یک پوشه برای هر فصل",
 	"settings.naming.seasonPattern": "الگوی پوشه فصل",
-	"settings.naming.seasonPatternHint": "باید {season} (Season 1) یا {season_padded} (Season 01) را داشته باشد.",
+	"settings.naming.seasonPatternHint": "باید {season} (Season 1) یا {season_padded} (Season 01) را داشته باشد. {title} نام سریال را اضافه می‌کند.",
 	"settings.naming.episodePattern": "الگوی نام فایل قسمت",
 	"settings.naming.episodePatternHint": "{episode} می‌شود S01E02، یا برای فایلی با دو قسمت S01E02-E03.",
 	"settings.naming.examples": "نمونه‌ها",

@@ -43,7 +43,7 @@
 	"settings.naming.showFolderHint": "Iba nové seriály; existujúce priečinky si ponechajú názvy",
 	"settings.naming.seasonFolders": "Priečinok pre každú sériu",
 	"settings.naming.seasonPattern": "Vzor priečinka série",
-	"settings.naming.seasonPatternHint": "Musí obsahovať {season} (Séria 1) alebo {season_padded} (Séria 01).",
+	"settings.naming.seasonPatternHint": "Musí obsahovať {season} (Séria 1) alebo {season_padded} (Séria 01). {title} pridá názov seriálu.",
 	"settings.naming.episodePattern": "Vzor názvu súboru epizódy",
 	"settings.naming.episodePatternHint": "{episode} dá S01E02, alebo S01E02-E03 pre súbor s dvoma epizódami.",
 	"settings.naming.examples": "Príklady",

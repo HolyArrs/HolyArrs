@@ -43,7 +43,7 @@
 	"settings.naming.showFolderHint": "סדרות חדשות בלבד; תיקיות קיימות שומרות על שמותיהן",
 	"settings.naming.seasonFolders": "תיקייה לכל עונה",
 	"settings.naming.seasonPattern": "תבנית תיקיית עונה",
-	"settings.naming.seasonPatternHint": "חייבת להכיל {season} (Season 1) או {season_padded} (Season 01).",
+	"settings.naming.seasonPatternHint": "חייבת להכיל {season} (Season 1) או {season_padded} (Season 01). {title} מוסיף את שם הסדרה.",
 	"settings.naming.episodePattern": "תבנית שם קובץ פרק",
 	"settings.naming.episodePatternHint": "{episode} נותן S01E02, או S01E02-E03 לקובץ שמכיל שני פרקים.",
 	"settings.naming.examples": "דוגמאות",

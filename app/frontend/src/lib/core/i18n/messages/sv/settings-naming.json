@@ -43,7 +43,7 @@
 	"settings.naming.showFolderHint": "Bara nya serier; befintliga mappar behåller sina namn",
 	"settings.naming.seasonFolders": "En mapp för varje säsong",
 	"settings.naming.seasonPattern": "Mönster för säsongsmapp",
-	"settings.naming.seasonPatternHint": "Måste innehålla {season} (Säsong 1) eller {season_padded} (Säsong 01).",
+	"settings.naming.seasonPatternHint": "Måste innehålla {season} (Säsong 1) eller {season_padded} (Säsong 01). {title} lägger till seriens namn.",
 	"settings.naming.episodePattern": "Mönster för avsnittsfilsnamn",
 	"settings.naming.episodePatternHint": "{episode} ger S01E02, eller S01E02-E03 för en fil med två avsnitt.",
 	"settings.naming.examples": "Exempel",
