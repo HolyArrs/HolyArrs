@@ -162,7 +162,7 @@
 		if (!r.copies || running.has(r.key)) return;
 		running.add(r.key);
 		try {
-			await markCopiesExpected(r.copies);
+			await markCopiesExpected(r.copies, () => load(true));
 			await settle(load(true));
 			checkRuns++;
 		} finally {
