@@ -261,6 +261,9 @@ func SaveSettings(ctx context.Context, st *database.Store, s Settings, by domain
 	vals["subtitle_clean"] = string(clean)
 	actor, _ := json.Marshal(by)
 	ts := database.FormatTime(time.Now())
+	// Only a switch turned off now clears its kind; saving other settings
+	// leaves the tables alone.
+	was := ReadSettings(ctx, st.Read())
 	return st.Write(ctx, func(tx *sql.Tx) error {
 		for _, k := range settingKeys {
 			if _, err := tx.ExecContext(ctx, `INSERT INTO settings (grp, key, value, created_at, created_by, updated_at, updated_by) VALUES ('what_to_pick', ?, ?, ?, ?, ?, ?)
@@ -283,8 +286,8 @@ func SaveSettings(ctx context.Context, st *database.Store, s Settings, by domain
 				return err
 			}
 		}
-		for kind, on := range map[string]bool{"movie": s.SearchMovies, "episode": s.SearchShows} {
-			if !on {
+		for kind, x := range map[string][2]bool{"movie": {was.SearchMovies, s.SearchMovies}, "episode": {was.SearchShows, s.SearchShows}} {
+			if x[0] && !x[1] {
 				if err := dropWanted(ctx, tx, kind); err != nil {
 					return err
 				}

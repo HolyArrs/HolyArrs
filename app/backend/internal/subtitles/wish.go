@@ -130,7 +130,7 @@ func WishFor(ctx context.Context, db *sql.DB, titleID, versionID, itemID int64) 
 		return Resolved{}, err
 	}
 	st := ReadSettings(ctx, db)
-	if (kind == "movie" && !st.SearchMovies) || (kind != "movie" && !st.SearchShows) {
+	if (kind == "movie" && !st.SearchMovies) || (kind == "show" && !st.SearchShows) {
 		return Resolved{Wants: []Want{}, From: FromOff}, nil
 	}
 	rows, err := database.Select[Wish](ctx, db, "subtitle_wishes", "title_id = ? AND (item_id = ? OR version_id = ? OR (item_id IS NULL AND version_id IS NULL))",

@@ -355,7 +355,7 @@
 			<div class="wish">
 				<p class="small" data-testid="subtitle-wish">
 					<b>{t('subtitles.panel.languages')}</b>
-					<span class="wish-v">{shown ? wishLine(shown.languages, langs) : '…'}{#if shown}{' · '}<span class="muted">{fromWords(shown.from, movie)}</span>{/if}</span>
+					<span class="wish-v">{shown ? wishLine(shown.languages, langs) : '…'}{#if shown}{' · '}{#if shown.from === 'off' && session.can('settings')}<a class="muted" href={to('/settings/subtitles')} data-testid="subtitle-off-link">{fromWords(shown.from, movie)}</a>{:else}<span class="muted">{fromWords(shown.from, movie)}</span>{/if}{/if}</span>
 				</p>
 				<Button variant="plain" size="sm" onclick={startWish} aria-label={t('subtitles.panel.changeLanguages')} data-testid="subtitle-wish-change">{t('subtitles.panel.change')}</Button>
 			</div>

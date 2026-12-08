@@ -317,6 +317,7 @@ test('search off for shows: the show wants nothing and leaves the missing list; 
 	};
 	await save(false);
 	await expect((await openShow()).getByTestId('subtitle-wish')).toContainText('None · search is off for shows');
+	await expect(page.getByTestId('subtitle-off-link')).toHaveAttribute('href', /\/settings\/subtitles$/);
 	await page.goto('/library/missing-subtitles');
 	await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 	await page.waitForLoadState('networkidle');
