@@ -191,8 +191,14 @@ func (s *Sync) beginRead(id int64) uint64 {
 }
 
 // noteRead records that read n of one client finished and wakes Refresh.
-func (s *Sync) noteRead(id int64, n uint64, held bool) {
+// A poller that was stopped meanwhile (its kick channel is no longer the
+// client's) records nothing.
+func (s *Sync) noteRead(id int64, kick chan struct{}, n uint64, held bool) {
 	s.mu.Lock()
+	if s.kicks[id] != kick {
+		s.mu.Unlock()
+		return
+	}
 	s.reads[id] = max(s.reads[id], n)
 	s.held[id] = held
 	s.wakeLocked()
@@ -535,7 +541,7 @@ func (s *Sync) poll(ctx context.Context, id int64, kick chan struct{}) {
 		num := s.beginRead(id)
 		err := s.read(ctx, d)
 		if ctx.Err() == nil {
-			s.noteRead(id, num, errors.Is(err, ErrAuth))
+			s.noteRead(id, kick, num, errors.Is(err, ErrAuth))
 		}
 		switch {
 		case err == nil:
@@ -556,7 +562,9 @@ func (s *Sync) poll(ctx context.Context, id int64, kick chan struct{}) {
 				}
 			}
 			s.mu.Lock()
-			s.held[id] = false
+			if s.kicks[id] == kick {
+				s.held[id] = false
+			}
 			s.mu.Unlock()
 			wait = 0
 			continue
