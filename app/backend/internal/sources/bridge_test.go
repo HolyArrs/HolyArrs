@@ -307,11 +307,11 @@ func TestProwlarrConnect_AddsOrUpdatesApp(t *testing.T) {
 		t.Fatalf("%q %v", v, err)
 	}
 	side := BridgeSide{Kind: "Sonarr", Name: "HolyArrs TV shows", Base: "http://10.0.0.5:18730/sonarr", Key: "k1"}
-	if err := p.Connect(ctx, side); err != nil {
+	if _, err := p.Connect(ctx, side); err != nil {
 		t.Fatal(err)
 	}
 	side.Key = "k2"
-	if err := p.Connect(ctx, side); err != nil {
+	if _, err := p.Connect(ctx, side); err != nil {
 		t.Fatal(err)
 	}
 	if len(f.apps) != 1 {
@@ -333,7 +333,7 @@ func TestProwlarrConnect_AddsOrUpdatesApp(t *testing.T) {
 		t.Fatalf("disconnect %d %v", len(f.apps), err)
 	}
 	f.refuse = "Unable to connect to HolyArrs"
-	if err := p.Connect(ctx, side); !strings.Contains(BridgeWords(err), "Unable to connect to HolyArrs") {
+	if _, err := p.Connect(ctx, side); !strings.Contains(BridgeWords(err), "Unable to connect to HolyArrs") {
 		t.Fatalf("refused: %v", err)
 	}
 	if _, err := NewBridgeProwlarr(f.srv.URL, "wrong").Status(ctx); !strings.Contains(BridgeWords(err), "turned down the key") {
