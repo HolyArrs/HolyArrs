@@ -33,7 +33,7 @@ describe('release name link in the release sheet', () => {
 	it('names the link for screen readers in every language', () => {
 		const dir = new URL('../core/i18n/messages/', import.meta.url);
 		const langs = readdirSync(dir).filter((d) => statSync(new URL(d, dir)).isDirectory());
-		expect(langs.length).toBe(48);
+		expect(langs.length).toBe(50);
 		for (const l of langs) {
 			const m = JSON.parse(readFileSync(new URL(`${l}/mediafiles.json`, dir), 'utf8'));
 			expect(m['mediafiles.releaseSheet.openPage'], l).toContain('{source}');

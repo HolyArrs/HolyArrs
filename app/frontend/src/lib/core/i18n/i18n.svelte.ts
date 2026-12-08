@@ -3,8 +3,8 @@
 import { to } from '#lib/core/paths.ts';
 
 export type Locale =
-	| 'en' | 'es' | 'pt-br' | 'pt-pt' | 'fr' | 'de' | 'it' | 'nl' | 'sv' | 'nb' | 'da' | 'fi' | 'ru' | 'uk' | 'pl' | 'cs' | 'hu' | 'ro' | 'el'
-	| 'sk' | 'bg' | 'sr' | 'hr' | 'bs' | 'sl' | 'ca' | 'lt' | 'lv' | 'et' | 'is'
+	| 'en' | 'es' | 'es-419' | 'pt-br' | 'pt-pt' | 'fr' | 'de' | 'it' | 'nl' | 'sv' | 'nb' | 'da' | 'fi' | 'ru' | 'uk' | 'pl' | 'cs' | 'hu' | 'ro' | 'el'
+	| 'sk' | 'bg' | 'sr' | 'hr' | 'bs' | 'sl' | 'ca' | 'eu' | 'lt' | 'lv' | 'et' | 'is'
 	| 'zh-cn' | 'zh-tw' | 'ja' | 'ko' | 'hi' | 'bn' | 'ta' | 'te' | 'ml' | 'id' | 'ms' | 'fil' | 'vi' | 'th' | 'tr' | 'he' | 'fa' | 'ar';
 export type LocaleChoice = Locale | 'auto';
 
@@ -12,6 +12,7 @@ export type LocaleChoice = Locale | 'auto';
 export const LOCALES: { code: Locale; name: string }[] = [
 	{ code: 'en', name: 'English' },
 	{ code: 'es', name: 'Español' },
+	{ code: 'es-419', name: 'Español (Latinoamérica)' },
 	{ code: 'pt-br', name: 'Português (Brasil)' },
 	{ code: 'pt-pt', name: 'Português (Portugal)' },
 	{ code: 'fr', name: 'Français' },
@@ -36,6 +37,7 @@ export const LOCALES: { code: Locale; name: string }[] = [
 	{ code: 'bs', name: 'Bosanski' },
 	{ code: 'sl', name: 'Slovenščina' },
 	{ code: 'ca', name: 'Català' },
+	{ code: 'eu', name: 'Euskara' },
 	{ code: 'lt', name: 'Lietuvių' },
 	{ code: 'lv', name: 'Latviešu' },
 	{ code: 'et', name: 'Eesti' },
@@ -150,6 +152,8 @@ export function browserLocale(asked: readonly string[] = typeof navigator === 'u
 		const exact = LOCALES.find((x) => x.code === l);
 		if (exact) return exact.code;
 		const [b, region = ''] = l.split('-');
+		// Spain keeps es; every other region's Spanish reads Latin American.
+		if (b === 'es') return ['', 'es', 'ea', 'ic', 'gq'].includes(region) ? 'es' : 'es-419';
 		if (b === 'pt') return ['br', ''].includes(region) ? 'pt-br' : 'pt-pt';
 		if (b === 'zh') return /^(tw|hk|mo|hant)/.test(l.slice(3)) ? 'zh-tw' : 'zh-cn';
 		if (b === 'no' || b === 'nn') return 'nb';
@@ -175,10 +179,15 @@ async function use(l: Locale): Promise<void> {
 	let words: Record<string, string> = en;
 	if (l !== 'en') {
 		let stale = false;
-		const got = await readPack(to(`/api/v1/languages/${l}/pack`), () => (stale = true));
+		let got = await readPack(to(`/api/v1/languages/${l}/pack`), () => (stale = true));
 		if (want !== l) return;
 		langPack.missing = got ? null : l;
 		langPack.stale = stale ? l : null;
+		// Until the Latin American pack is installed, Spanish readers keep Spanish, not English.
+		if (!got && l === 'es-419') {
+			got = await readPack(to('/api/v1/languages/es/pack'));
+			if (want !== l) return;
+		}
 		if (got) words = got;
 		else l = 'en';
 	} else {

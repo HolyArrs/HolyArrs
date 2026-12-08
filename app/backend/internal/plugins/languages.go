@@ -22,8 +22,8 @@ import (
 
 // LanguageCodes are the languages that come as signed packs. English is
 // built into the app and never is one.
-var LanguageCodes = []string{"es", "pt-br", "pt-pt", "fr", "de", "it", "nl", "sv", "nb", "da", "fi", "ru", "uk", "pl", "cs", "hu", "ro", "el",
-	"sk", "bg", "sr", "hr", "bs", "sl", "ca", "lt", "lv", "et", "is", "zh-cn", "zh-tw", "ja", "ko", "hi", "bn", "ta", "te", "ml", "id", "ms", "fil", "vi", "th", "tr", "he", "fa", "ar"}
+var LanguageCodes = []string{"es", "es-419", "pt-br", "pt-pt", "fr", "de", "it", "nl", "sv", "nb", "da", "fi", "ru", "uk", "pl", "cs", "hu", "ro", "el",
+	"sk", "bg", "sr", "hr", "bs", "sl", "ca", "eu", "lt", "lv", "et", "is", "zh-cn", "zh-tw", "ja", "ko", "hi", "bn", "ta", "te", "ml", "id", "ms", "fil", "vi", "th", "tr", "he", "fa", "ar"}
 
 // Size caps for a pack: packed as sent, and unpacked.
 const (
