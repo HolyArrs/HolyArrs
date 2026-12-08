@@ -589,6 +589,9 @@ type DownloaderSettings struct {
 	// FailedNothingPasses: "ask" (default) or "wait" when a failed download
 	// leaves nothing else that passes. Left out of a save, it stays as it is.
 	FailedNothingPasses *string `json:"failed_nothing_passes,omitempty"`
+	// AutoDownloads off stops HolyArrs choosing any Release on its own. On by
+	// default; left out of a save, it stays as it is.
+	AutoDownloads *bool `json:"auto_downloads,omitempty"`
 }
 
 func (a *Web) readDownloaderSettings(ctx context.Context) (DownloaderSettings, error) {
@@ -628,6 +631,9 @@ func (a *Web) readDownloaderSettings(ctx context.Context) (DownloaderSettings, e
 			st.TryNextDownloader = v != "false"
 		case "what_to_pick/" + sources.SettingFailedNothingPasses:
 			st.FailedNothingPasses = &v
+		case "what_to_pick/" + sources.SettingAutoDownloads:
+			on := v != "false"
+			st.AutoDownloads = &on
 		case "links/" + SettingSABOutside:
 			on := v != "false"
 			st.SABOutside = &on
@@ -656,6 +662,10 @@ func (a *Web) readDownloaderSettings(ctx context.Context) (DownloaderSettings, e
 	if st.FailedNothingPasses == nil || *st.FailedNothingPasses != "wait" {
 		ask := "ask"
 		st.FailedNothingPasses = &ask
+	}
+	if st.AutoDownloads == nil {
+		on := true
+		st.AutoDownloads = &on
 	}
 	if st.SABOutside == nil {
 		on := true // shown by default
@@ -718,6 +728,9 @@ func (a *Web) putDownloaderSettings(w http.ResponseWriter, r *http.Request) {
 	}
 	if in.FailedNothingPasses != nil {
 		vals = append(vals, struct{ grp, key, value string }{"what_to_pick", sources.SettingFailedNothingPasses, *in.FailedNothingPasses})
+	}
+	if in.AutoDownloads != nil {
+		vals = append(vals, struct{ grp, key, value string }{"what_to_pick", sources.SettingAutoDownloads, strconv.FormatBool(*in.AutoDownloads)})
 	}
 	if in.AutoAdd != nil {
 		vals = append(vals, struct{ grp, key, value string }{"links", settingAutoAdd, strconv.FormatBool(*in.AutoAdd)})

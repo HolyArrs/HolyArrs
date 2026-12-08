@@ -223,6 +223,8 @@
 	"settings.index.downloaders.remove-defaults.what-removing-a-download-does-by-default.words": "quitar eliminar archivos descartado buscar de nuevo",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.label": "Probar el siguiente gestor de descargas",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.words": "alternativa gestor de descargas",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.label": "Descargar por su cuenta",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.words": "detener descarga automática manual",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.label": "Segundos entre envíos a un gestor de descargas",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.words": "retraso segundos enviar",
 	"settings.index.pick-rules.pick-rules-card.quality.label": "Calidad",

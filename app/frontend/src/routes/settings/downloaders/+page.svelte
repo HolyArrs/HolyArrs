@@ -58,7 +58,8 @@
 		remove_turn_down: false,
 		remove_search_again: true,
 		downloads_auto_add: false,
-		downloads_sab_outside: true
+		downloads_sab_outside: true,
+		auto_downloads: true
 	});
 	// The dead torrent rule shows its numbers only while on; off saves zeros.
 	// Kept open while on, so typing a 0 into one box does not hide the boxes mid-edit.
@@ -560,6 +561,12 @@
 {:else}
 <form class="sc-form settings" id="wrong-form" onsubmit={saveSettings} aria-labelledby="h-wrong">
 	<span id="h-wrong" class="sr-only">{t('settings.downloaders.wrong')}</span>
+	<SettingsCard id="auto-card" title={t('settings.downloaders.auto')}>
+		<label class="checkline">
+			<input id="auto-downloads" type="checkbox" bind:checked={settings.auto_downloads} />
+			<span><b>{t('settings.downloaders.autoGrab')}</b><br /><span class="hint">{t('settings.downloaders.autoGrabHint')}</span></span>
+		</label>
+	</SettingsCard>
 	<SettingsCard id="wrong-card" title={t('settings.downloaders.wrong')}>
 		<label class="checkline">
 			<input id="remove-failed" type="checkbox" bind:checked={settings.remove_failed} />

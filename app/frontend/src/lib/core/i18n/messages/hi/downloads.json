@@ -1339,6 +1339,7 @@
 	"downloads.noDl.add": "डाउनलोडर जोड़ें",
 	"downloads.hl.noUsenetDl": "कोई Usenet डाउनलोडर सेट अप नहीं है",
 	"downloads.hl.noTorrentDl": "कोई टोरेंट डाउनलोडर सेट अप नहीं है",
+	"downloads.hl.autoOff": "स्वचालित डाउनलोड बंद हैं",
 	"downloads.problem.waitingForFiles": "फ़ाइलों की प्रतीक्षा में",
 	"downloads.problem.importBlocked": "इम्पोर्ट रुका हुआ",
 	"downloads.problem.missingArticles": "आर्टिकल गायब",

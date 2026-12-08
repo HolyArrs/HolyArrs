@@ -58,6 +58,12 @@ const (
 	// decision; "wait" puts it back to wanted, so the feed check and the
 	// nightly search keep looking. It is shown on Settings > Downloaders.
 	SettingFailedNothingPasses = "failed_nothing_passes"
+
+	// SettingAutoDownloads set to "false" stops HolyArrs choosing any Release
+	// on its own; searches still list them for a person to choose. It is
+	// shown on Settings > Downloaders.
+	SettingAutoDownloads = "auto_downloads"
+
 	// Defaults and limits for the settings above.
 	DefaultEpisodeMinutes  = 20
 	DefaultEarlyGrace      = 24
