@@ -794,6 +794,7 @@
 	"discover.popularRail.out": "Çıkıyor",
 	"discover.popularRail.comingDay": "Yakında",
 	"discover.titleLibrary.turnShowOnHint": "Aramaya başlamak için diziyi açın.",
+	"discover.titleLibrary.turnSeasonsOnHint": "Aramaya başlamak için istediğiniz sezonları açın.",
 	"discover.leftovers.reason.seasons_differ": "Yalnızca eski uygulamanın TMDB numarasıyla bulundu: aynı dizi olduğunu kontrol et, sonra dosyayı kendin eşleştir",
 	"discover.calListRows.downloading": "İniyor",
 	"discover.calListRows.needsAttention": "İlgi bekliyor",

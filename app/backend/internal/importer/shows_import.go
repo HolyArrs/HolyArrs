@@ -136,6 +136,11 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 		t.Order = *ti.EpisodeOrder
 	}
 	t.FolderName = showFolder(ns, ver.FolderName, ti.Name, year, ti.SourceIDs)
+	if relName != "" && !music {
+		if t.Others, err = otherTitles(ctx, db, "show", ti.ID); err != nil {
+			return nil, err
+		}
+	}
 	for _, it := range items {
 		e := Episode{Ref: mediafiles.EpisodeRef{ItemID: it.ID}, SlotID: slotOf[it.ID]}
 		if it.Numbers.Season != nil {
@@ -288,7 +293,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			plan[i].Why = append(plan[i].Why, why)
 			continue
 		}
-		name := strings.TrimSuffix(filepath.Base(plan[i].SourceFile), filepath.Ext(plan[i].SourceFile))
+		name := releaseStem(plan[i].SourceFile)
 		oldName := ""
 		if len(olds[i]) > 0 {
 			oldName = fileName(olds[i][0])

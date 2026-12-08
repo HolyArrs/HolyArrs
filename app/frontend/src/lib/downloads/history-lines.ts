@@ -72,6 +72,9 @@ const join = (...parts: (string | false | null | undefined)[]) => parts.filter(B
 /** Capitalises the first letter but leaves names like "qBittorrent" and "iPhone" alone. */
 export const cap = (s: string) => (s && !/^[a-z][A-Z]/.test(s) ? s[0].toUpperCase() + s.slice(1) : s);
 
+/** A health check's message. A newer release's drops "(this is 1.3.23)": the row's name already says this version, and phones cut the line before the news (#1554). */
+export const checkMessage = (d: Record<string, unknown>) => (d.check === 'update' ? str(d.message).replace(/\s*\([^)]*\)$/, '') : str(d.message));
+
 const problemWords: Record<string, string> = {
 	get picture() { return say('downloads.hl.problem.picture'); },
 	get sound() { return say('downloads.hl.problem.sound'); },
@@ -280,7 +283,7 @@ export function eventText(e: EventRecord, ctx: LineContext = {}): RowText {
 		case 'free_space_low': return t(TAG.warning, join(say('downloads.hl.lowSpace'), plainWhy(str(d.reason) || str(d.message)).replace(/\s*\([^)]*\)$/, '')));
 		case 'needs_decision': return t(TAG.needs, plainWhy(str(d.reason)));
 		case 'stopped_looking': return t(TAG.changed, join(say('downloads.hl.stoppedLooking'), plainWhy(str(d.reason))));
-		case 'health_broken': return t(str(d.state) === 'warning' ? TAG.warning : TAG.failed, plainWhy(str(d.message) || withoutTitle(e.Summary, name)));
+		case 'health_broken': return t(str(d.state) === 'warning' ? TAG.warning : TAG.failed, plainWhy(checkMessage(d) || withoutTitle(e.Summary, name)));
 		case 'health_recovered': return t(TAG.fixed, join(say('downloads.hl.workingAgain'), str(d.subject)));
 		// The tag says the step; the line keeps only who and what ("Maya · Every album").
 		case 'ask_made': return named(TAG.asked, who(e, ctx) || mine(e, str(d.asked_by)) || say('downloads.hl.aMember'), cap(str(d.albums) || str(d.seasons)));

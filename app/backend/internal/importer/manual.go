@@ -360,7 +360,7 @@ func (im *Importer) guessByHand(ctx context.Context, db *sql.DB, cache map[int64
 			order = *bt.t.EpisodeOrder
 		}
 		sp := releasename.Parse(filepath.Base(f.Path), releasename.Hints{Size: f.Size, Show: true})
-		found, why := mediafiles.MatchEpisodes(sp, order, bt.refs)
+		found, _, why := mediafiles.MatchRun(sp, order, bt.refs)
 		if len(found) == 0 {
 			f.Guess.Detail = why
 			return nil
@@ -666,7 +666,7 @@ func (im *Importer) recordByHand(ctx context.Context, r *ByHandResult, src, targ
 	for k, v := range facts {
 		info[k] = v
 	}
-	release := strings.TrimSuffix(filepath.Base(src), filepath.Ext(src))
+	release := releaseStem(src)
 	if item.Kind == "track" {
 		// A track's file name carries no format, so add it the way adopted music does.
 		ext := strings.ToLower(filepath.Ext(src))

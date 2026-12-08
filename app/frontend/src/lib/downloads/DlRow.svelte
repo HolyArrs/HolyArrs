@@ -75,11 +75,11 @@
 			{#if r.pack || subLine(r)}<span class="ep" data-testid="dl-epline">{r.pack ? packLine(r) : subLine(r)}</span>{/if}
 		</span>
 	{:else if id === 'progress'}
-			<!-- A finished row shows a full bar; nothing stops at 99. -->
+			<!-- A finished row shows a full bar; nothing stops at 99. A failed one, replaced or not, shows how far it got. -->
 			{@const hs = hist && stageOf(r) !== 'failed' ? historyStatus(r, importOf.get(r.id)) : null}
 			{@const raw = percent(r.progress)}
-			{@const pct = hs && !hs.bad ? 100 : raw}
-			{@const tone = hs ? (hs.bad ? 'bad' : hs.held ? 'held' : 'done') : stageOf(r) === 'paused' ? 'paused' : statusDetail(r, importOf.get(r.id)) === t('downloads.detail.filesGone') ? 'held' : barTone(r)}
+			{@const pct = hs && !hs.bad && !hs.quiet ? 100 : raw}
+			{@const tone = hs ? (hs.bad || hs.quiet ? 'bad' : hs.held ? 'held' : 'done') : stageOf(r) === 'paused' ? 'paused' : statusDetail(r, importOf.get(r.id)) === t('downloads.detail.filesGone') ? 'held' : barTone(r)}
 			{@const dn = (r.speed ?? 0) >= 1024}
 			{@const upOn = (r.up_speed ?? 0) >= 1024}
 			{@const eta = r.active && r.eta ? duration(r.eta) : ''}
@@ -89,7 +89,7 @@
 			{@const s = historyStatus(r, importOf.get(r.id))}
 			{@const cut = s.text.indexOf(': ')}
 			{@const reason = cut > 0 ? shortReason(s.text.slice(cut + 2)) : ''}
-			<span class="st" class:ph class:bad={s.bad} class:held={s.held} class:two={!!reason} data-col="status" title={s.text}><span class="dot" aria-hidden="true"></span><span class="tx"><span class="sw">{cut > 0 ? s.text.slice(0, cut) : s.text}</span>{#if reason}<span class="why" data-testid="dl-why">{serverWords(reason)}</span>{/if}</span></span>
+			<span class="st" class:ph class:bad={s.bad} class:paused={s.quiet} class:held={s.held} class:two={!!reason} data-col="status" title={s.text}><span class="dot" aria-hidden="true"></span><span class="tx"><span class="sw">{cut > 0 ? s.text.slice(0, cut) : s.text}</span>{#if reason}<span class="why" data-testid="dl-why">{serverWords(reason)}</span>{/if}</span></span>
 		{:else}
 			{@const detail = statusDetail(r, importOf.get(r.id))}
 			{@const tn = detail === t('downloads.detail.filesGone') ? 'held' : barTone(r)}
