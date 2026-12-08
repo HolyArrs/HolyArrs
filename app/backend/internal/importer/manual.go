@@ -218,6 +218,9 @@ func episodeRef(it mediafiles.Item) mediafiles.EpisodeRef {
 	if it.AirDay != nil {
 		r.AirDay = *it.AirDay
 	}
+	if it.Name != nil {
+		r.Name = *it.Name
+	}
 	return r
 }
 

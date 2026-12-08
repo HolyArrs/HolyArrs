@@ -106,6 +106,7 @@ func TestShowNames(t *testing.T) {
 				t.Errorf("numbers confidence %s, want %s", got.Conf, want.Conf)
 			}
 			got.Conf, want.Conf = "", ""
+			got.Name = "" // the episode name has its own test (episodename_1599_test.go)
 			if !reflect.DeepEqual(got, want) {
 				t.Errorf("numbers %+v, want %+v", got, want)
 			}

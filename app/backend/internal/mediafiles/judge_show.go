@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"slices"
 	"strings"
+	"sync"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 )
@@ -60,6 +61,10 @@ type EpisodeRef struct {
 	// when that differs (an anime part TMDB keeps inside one season); 0: none.
 	AltSeason  int
 	AltEpisode int
+	// Name is the episode's name from the details source; "" when unknown.
+	// A single-episode Release whose name is exactly another episode's goes
+	// to that one (see byName).
+	Name string
 }
 
 // Label names an episode the way people write it: S01E02.
@@ -161,11 +166,84 @@ func MatchEpisodes(p releasename.Result, order string, eps []EpisodeRef) ([]Epis
 		}
 		out = append(out, eps[i])
 	}
+	if p.Kind.Value == releasename.KindEpisode && sh.Name != "" {
+		var numbered *EpisodeRef
+		if len(out) == 1 {
+			numbered = &out[0]
+		}
+		if e, ok := byName(sh.Name, numbered, eps); ok {
+			return []EpisodeRef{e}, ""
+		}
+	}
 	if len(missing) > 0 {
 		return nil, "the show has no episode " + strings.Join(missing, ", ")
 	}
 	_ = order // every order keeps season and episode numbers; daily and absolute names are matched above
 	return out, ""
+}
+
+// byName is the episode a single-episode Release's name names when its
+// numbers give another, or none: shows that sources number apart ("The
+// Office" season 7, where TVDB counts a two-parter twice and TMDB once)
+// keep the right episode in the name, not the number (#1599). The name
+// must agree with exactly one episode's name, as the file matcher reads
+// names (case and punctuation aside; "Classy Christmas Part 2" agrees with
+// a "Classy Christmas" kept as one episode, never with "Part 1"), and not
+// with the numbered episode's. A name cut short with "..." moves nothing. In another season, when the numbers name an episode,
+// it needs the whole name, leading article kept. The numbers win when the
+// numbered episode's name is unknown or a stand-in ("TBA"), and when two
+// episodes share the name.
+func byName(name string, numbered *EpisodeRef, eps []EpisodeRef) (EpisodeRef, bool) {
+	f := releasename.FormOf(name)
+	if f.Plain == "" || f.Cut {
+		return EpisodeRef{}, false
+	}
+	if numbered != nil {
+		own := sourceForm(numbered.Name)
+		if own.Plain == "" || f.Agrees(own) {
+			return EpisodeRef{}, false
+		}
+	}
+	hit := -1
+	for i, e := range eps {
+		src := sourceForm(e.Name)
+		if !f.Agrees(src) || numbered != nil && e.Season != numbered.Season && f.Whole != src.Whole {
+			continue
+		}
+		if hit >= 0 {
+			return EpisodeRef{}, false
+		}
+		hit = i
+	}
+	if hit < 0 {
+		return EpisodeRef{}, false
+	}
+	return eps[hit], true
+}
+
+// sourceForms keeps each episode name's form once worked out: a search
+// sets every Release against the whole episode list, and a long show has
+// thousands of names. It holds one entry per distinct name seen.
+var sourceForms sync.Map
+
+func sourceForm(name string) releasename.NameForm {
+	if f, ok := sourceForms.Load(name); ok {
+		return f.(releasename.NameForm)
+	}
+	f := releasename.SourceForm(name)
+	sourceForms.Store(name, f)
+	return f
+}
+
+// ByName says a single-episode Release was put on episode e by its name
+// rather than its numbers (see byName).
+func ByName(p releasename.Result, e EpisodeRef) bool {
+	sh := p.Show
+	if sh == nil || sh.Name == "" || p.Kind.Value != releasename.KindEpisode || len(sh.Seasons) == 0 || len(sh.Episodes) != 1 {
+		return false
+	}
+	s, n := e.Named()
+	return !(s == sh.Seasons[0] && n == sh.Episodes[0]) && !(e.Season == sh.Seasons[0] && e.Episode == sh.Episodes[0])
 }
 
 func seasonList(ns []int) string {

@@ -261,7 +261,7 @@ func fileEpisodes(ctx context.Context, db Reader, f mediafiles.File) ([]importer
 			e.Ref.AirDay = *it.AirDay
 		}
 		if it.Name != nil {
-			e.Name = *it.Name
+			e.Name, e.Ref.Name = *it.Name, *it.Name
 		}
 		out = append(out, e)
 	}

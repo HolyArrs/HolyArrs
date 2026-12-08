@@ -154,7 +154,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			e.Ref.AirDay = *it.AirDay
 		}
 		if it.Name != nil {
-			e.Name = *it.Name
+			e.Name, e.Ref.Name = *it.Name, *it.Name
 		}
 		if ss := slots[e.SlotID]; ss != nil && (ss.live || dryRun) {
 			e.Wanted = true
