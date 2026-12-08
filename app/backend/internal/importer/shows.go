@@ -73,6 +73,12 @@ func (t ShowTarget) episodePath(p releasename.Result, source string, eps []Episo
 
 var seasonDirRe = regexp.MustCompile(`(?i)^season[ ._-]*0*(\d+)$`)
 
+// titledSeasonRe is what follows the show's name in a season folder such
+// as "Breaking Bad Season 01".
+var titledSeasonRe = regexp.MustCompile(`(?i)^[ ._-]+season[ ._-]*0*(\d+)$`)
+
+var showTagRe = regexp.MustCompile(` *[(\[{].*$`)
+
 // ExistingSeasonFolder returns the folder already in showDir that holds this
 // season ("Season 1", "Season 01", "season 001", "Specials" for 0, or the
 // configured name in any case), so an import never splits one season into two
@@ -86,6 +92,9 @@ func ExistingSeasonFolder(showDir string, season int, named string) string {
 		return named
 	}
 	var match string
+	// The show folder keeps its name when the show is renamed or the
+	// pattern changes, so a season folder starting with it is still found.
+	show := showTagRe.ReplaceAllString(filepath.Base(showDir), "")
 	for _, e := range ents {
 		if !e.IsDir() {
 			continue
@@ -101,6 +110,10 @@ func ExistingSeasonFolder(showDir string, season int, named string) string {
 			match = n
 		} else if m := seasonDirRe.FindStringSubmatch(n); m != nil && m[1] == strconv.Itoa(season) {
 			match = n
+		} else if show != "" && len(n) > len(show) && strings.EqualFold(n[:len(show)], show) {
+			if m := titledSeasonRe.FindStringSubmatch(n[len(show):]); m != nil && m[1] == strconv.Itoa(season) {
+				match = n
+			}
 		}
 	}
 	if match != "" {
