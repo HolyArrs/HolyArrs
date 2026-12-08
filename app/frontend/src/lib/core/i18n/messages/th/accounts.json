@@ -441,5 +441,8 @@
 	"accounts.language.retry": "ลองอีกครั้ง",
 	"accounts.language.dismiss": "ปิด",
 	"accounts.account.watchAdd": "เพิ่มสิ่งที่ฉันขอลงในรายการที่ต้องการดูของ Plex ของฉัน",
-	"accounts.account.watchAddHint": "จะถูกนำออกอีกครั้งถ้าคำขอถูกปฏิเสธหรือถูกถอน"
+	"accounts.account.watchAddHint": "จะถูกนำออกอีกครั้งถ้าคำขอถูกปฏิเสธหรือถูกถอน",
+	"accounts.account.favourites": "รายการโปรดใน {server}",
+	"accounts.account.favouriteAdd": "เพิ่มสิ่งที่ฉันขอเป็นรายการโปรด",
+	"accounts.account.favouriteAddHint": "เมื่อมาถึง และจะนำออกหากลบคำขอ"
 }

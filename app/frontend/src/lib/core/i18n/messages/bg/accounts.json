@@ -441,5 +441,8 @@
 	"accounts.language.retry": "Опитай отново",
 	"accounts.language.dismiss": "Затвори",
 	"accounts.account.watchAdd": "Добавяй заявеното от мен в списъка ми за гледане в Plex",
-	"accounts.account.watchAddHint": "Премахва се отново, ако заявката бъде отказана или оттеглена."
+	"accounts.account.watchAddHint": "Премахва се отново, ако заявката бъде отказана или оттеглена.",
+	"accounts.account.favourites": "Любими в {server}",
+	"accounts.account.favouriteAdd": "Отбелязвай заявеното от мен като любимо",
+	"accounts.account.favouriteAddHint": "Щом пристигне. Маха се, ако заявката бъде премахната."
 }

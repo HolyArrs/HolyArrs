@@ -2512,5 +2512,7 @@
 	"server.library.deleted-for-good": "{path} usunięto na zawsze",
 	"server.library.send-kind-movie-show-or-music": "wyślij ?kind=movie, show lub music",
 	"server.library.this-version-s-file-is-back": "plik tej Odmiany znów jest na dysku; najpierw przeskanuj tytuł ponownie",
-	"server.library.version-library-folder-unread": "nie można odczytać folderu biblioteki tej Odmiany albo jest on pusty; sprawdź, czy jego dysk jest podłączony"
+	"server.library.version-library-folder-unread": "nie można odczytać folderu biblioteki tej Odmiany albo jest on pusty; sprawdź, czy jego dysk jest podłączony",
+	"server.requests.the-owner-has-not-turned-on-favourites": "właściciel nie włączył ulubionych w Regułach próśb",
+	"server.requests.link-your-jellyfin-or-emby-account": "najpierw połącz swoje konto Jellyfin lub Emby"
 }

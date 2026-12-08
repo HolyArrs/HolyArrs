@@ -441,5 +441,8 @@
 	"accounts.language.retry": "Повторити",
 	"accounts.language.dismiss": "Закрити",
 	"accounts.account.watchAdd": "Додавати те, що я запитую, до мого списку перегляду Plex",
-	"accounts.account.watchAddHint": "Знову прибирається, якщо запит відхилено або відкликано."
+	"accounts.account.watchAddHint": "Знову прибирається, якщо запит відхилено або відкликано.",
+	"accounts.account.favourites": "Вибране в {server}",
+	"accounts.account.favouriteAdd": "Додавати те, що я запитую, до вибраного",
+	"accounts.account.favouriteAddHint": "Коли з'явиться. Прибирається, якщо запит видалено."
 }

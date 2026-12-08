@@ -441,5 +441,8 @@
 	"accounts.language.retry": "Försök igen",
 	"accounts.language.dismiss": "Stäng",
 	"accounts.account.watchAdd": "Lägg till det jag efterfrågar i min Plex-bevakningslista",
-	"accounts.account.watchAddHint": "Tas bort igen om förfrågan avslås eller dras tillbaka."
+	"accounts.account.watchAddHint": "Tas bort igen om förfrågan avslås eller dras tillbaka.",
+	"accounts.account.favourites": "Favoriter i {server}",
+	"accounts.account.favouriteAdd": "Markera det jag begär som favorit",
+	"accounts.account.favouriteAddHint": "När det kommit. Tas bort igen om förfrågan tas bort."
 }

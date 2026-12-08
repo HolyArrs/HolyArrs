@@ -114,6 +114,7 @@ var loopOwners = map[string]Owner{
 	"watch_history":    Media,
 	"owned_titles":     Media,
 	"plex_labels":      Media,
+	"media_favourites": Media,
 	"default_tracks":   Media,
 	"gates":            movies,
 	"omdb_scores":      Media,

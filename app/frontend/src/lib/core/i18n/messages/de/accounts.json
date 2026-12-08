@@ -441,5 +441,8 @@
 	"accounts.language.retry": "Erneut versuchen",
 	"accounts.language.dismiss": "Schließen",
 	"accounts.account.watchAdd": "Was ich anfrage, zu meiner Plex-Merkliste hinzufügen",
-	"accounts.account.watchAddHint": "Wird wieder entfernt, wenn die Anfrage abgelehnt oder zurückgezogen wird."
+	"accounts.account.watchAddHint": "Wird wieder entfernt, wenn die Anfrage abgelehnt oder zurückgezogen wird.",
+	"accounts.account.favourites": "{server}-Favoriten",
+	"accounts.account.favouriteAdd": "Was ich anfrage, als Favorit markieren",
+	"accounts.account.favouriteAddHint": "Sobald es da ist. Wird wieder entfernt, wenn die Anfrage entfernt wird."
 }

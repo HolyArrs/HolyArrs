@@ -2512,5 +2512,7 @@
 	"server.library.deleted-for-good": "{path} véglegesen törölve",
 	"server.library.send-kind-movie-show-or-music": "küldd: ?kind=movie, show vagy music",
 	"server.library.this-version-s-file-is-back": "ennek a Változatnak a fájlja újra a lemezen van; előbb olvasd be újra a címet",
-	"server.library.version-library-folder-unread": "ennek a Változatnak a könyvtármappája nem olvasható vagy üres; ellenőrizd, hogy a meghajtója csatlakoztatva van"
+	"server.library.version-library-folder-unread": "ennek a Változatnak a könyvtármappája nem olvasható vagy üres; ellenőrizd, hogy a meghajtója csatlakoztatva van",
+	"server.requests.the-owner-has-not-turned-on-favourites": "a tulajdonos nem kapcsolta be a kedvenceket a Kérési szabályokban",
+	"server.requests.link-your-jellyfin-or-emby-account": "először kapcsold össze a Jellyfin- vagy Emby-fiókodat"
 }

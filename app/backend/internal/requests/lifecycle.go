@@ -23,6 +23,7 @@ func (s *Service) event(ctx context.Context, e *domain.Event) {
 		return
 	}
 	s.watchlistPush(ctx, e)
+	s.favouriteBack(ctx, e)
 	if s.Live == nil {
 		return
 	}

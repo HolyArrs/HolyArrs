@@ -441,5 +441,8 @@
 	"accounts.language.retry": "আবার চেষ্টা করুন",
 	"accounts.language.dismiss": "বন্ধ করুন",
 	"accounts.account.watchAdd": "আমি যা রিকোয়েস্ট করি তা আমার Plex ওয়াচলিস্টে যোগ করুন",
-	"accounts.account.watchAddHint": "রিকোয়েস্ট বাতিল বা ফিরিয়ে নেওয়া হলে আবার সরিয়ে দেওয়া হয়।"
+	"accounts.account.watchAddHint": "রিকোয়েস্ট বাতিল বা ফিরিয়ে নেওয়া হলে আবার সরিয়ে দেওয়া হয়।",
+	"accounts.account.favourites": "{server} ফেভারিট",
+	"accounts.account.favouriteAdd": "আমি যা রিকোয়েস্ট করি তা ফেভারিট করুন",
+	"accounts.account.favouriteAddHint": "পৌঁছানোর পর। রিকোয়েস্ট সরানো হলে আবার তুলে নেওয়া হয়।"
 }

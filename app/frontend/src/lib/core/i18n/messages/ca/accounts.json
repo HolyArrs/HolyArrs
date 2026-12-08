@@ -441,5 +441,8 @@
 	"accounts.language.retry": "Torna-ho a provar",
 	"accounts.language.dismiss": "Descarta",
 	"accounts.account.watchAdd": "Afegeix el que sol·licito a la meva llista de seguiment de Plex",
-	"accounts.account.watchAddHint": "Es treu de nou si la sol·licitud es rebutja o es retira."
+	"accounts.account.watchAddHint": "Es treu de nou si la sol·licitud es rebutja o es retira.",
+	"accounts.account.favourites": "Preferits de {server}",
+	"accounts.account.favouriteAdd": "Marca com a preferit el que sol·licito",
+	"accounts.account.favouriteAddHint": "Quan arriba. Es treu si s'elimina la sol·licitud."
 }

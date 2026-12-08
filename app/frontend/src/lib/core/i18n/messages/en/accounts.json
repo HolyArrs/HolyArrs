@@ -441,5 +441,8 @@
 	"accounts.language.stale": "The {language} pack is for an older version of HolyArrs, so HolyArrs is showing English. The new one is not out yet.",
 	"accounts.language.failed": "Your language couldn't be downloaded, so HolyArrs is showing English. It will try again automatically.",
 	"accounts.language.retry": "Try again",
-	"accounts.language.dismiss": "Dismiss"
+	"accounts.language.dismiss": "Dismiss",
+	"accounts.account.favourites": "{server} favourites",
+	"accounts.account.favouriteAdd": "Mark what I request as a favourite",
+	"accounts.account.favouriteAddHint": "Once it arrives. Taken off again if the request is removed."
 }

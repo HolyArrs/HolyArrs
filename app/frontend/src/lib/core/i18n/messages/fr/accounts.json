@@ -441,5 +441,8 @@
 	"accounts.language.retry": "Réessayer",
 	"accounts.language.dismiss": "Fermer",
 	"accounts.account.watchAdd": "Ajouter ce que je demande à ma liste à voir Plex",
-	"accounts.account.watchAddHint": "Retiré à nouveau si la demande est refusée ou annulée."
+	"accounts.account.watchAddHint": "Retiré à nouveau si la demande est refusée ou annulée.",
+	"accounts.account.favourites": "Favoris {server}",
+	"accounts.account.favouriteAdd": "Mettre en favori ce que je demande",
+	"accounts.account.favouriteAddHint": "À son arrivée. Retiré si la demande est supprimée."
 }

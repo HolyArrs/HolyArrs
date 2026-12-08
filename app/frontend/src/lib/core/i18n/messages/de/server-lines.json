@@ -2512,5 +2512,7 @@
 	"server.library.deleted-for-good": "{path} endgültig gelöscht",
 	"server.library.send-kind-movie-show-or-music": "sende ?kind=movie, show oder music",
 	"server.library.this-version-s-file-is-back": "die Datei dieser Variante liegt wieder auf dem Datenträger; erst den Titel neu einlesen",
-	"server.library.version-library-folder-unread": "der Bibliotheksordner dieser Variante ist nicht lesbar oder leer; prüfe, ob sein Laufwerk verbunden ist"
+	"server.library.version-library-folder-unread": "der Bibliotheksordner dieser Variante ist nicht lesbar oder leer; prüfe, ob sein Laufwerk verbunden ist",
+	"server.requests.the-owner-has-not-turned-on-favourites": "der Besitzer hat Favoriten in den Anfrageregeln nicht eingeschaltet",
+	"server.requests.link-your-jellyfin-or-emby-account": "verknüpfe zuerst dein Jellyfin- oder Emby-Konto"
 }

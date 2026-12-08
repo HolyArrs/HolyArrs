@@ -441,5 +441,8 @@
 	"accounts.language.retry": "לנסות שוב",
 	"accounts.language.dismiss": "סגירה",
 	"accounts.account.watchAdd": "הוספת מה שאני מבקש לרשימת הצפייה שלי ב־Plex",
-	"accounts.account.watchAddHint": "יוסר שוב אם הבקשה תידחה או תבוטל."
+	"accounts.account.watchAddHint": "יוסר שוב אם הבקשה תידחה או תבוטל.",
+	"accounts.account.favourites": "מועדפים ב-{server}",
+	"accounts.account.favouriteAdd": "לסמן כמועדף את מה שאני מבקש",
+	"accounts.account.favouriteAddHint": "כשהוא מגיע. הסימון מוסר אם הבקשה נמחקת."
 }

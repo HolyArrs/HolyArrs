@@ -441,5 +441,8 @@
 	"accounts.language.retry": "Prøv igjen",
 	"accounts.language.dismiss": "Lukk",
 	"accounts.account.watchAdd": "Legg det jeg ber om til i Plex-ønskelisten min",
-	"accounts.account.watchAddHint": "Fjernes igjen hvis forespørselen blir avslått eller trukket tilbake."
+	"accounts.account.watchAddHint": "Fjernes igjen hvis forespørselen blir avslått eller trukket tilbake.",
+	"accounts.account.favourites": "Favoritter i {server}",
+	"accounts.account.favouriteAdd": "Merk det jeg ber om, som favoritt",
+	"accounts.account.favouriteAddHint": "Når det kommer. Fjernes igjen hvis forespørselen fjernes."
 }

@@ -441,5 +441,8 @@
 	"accounts.language.retry": "Δοκιμάστε ξανά",
 	"accounts.language.dismiss": "Κλείσιμο",
 	"accounts.account.watchAdd": "Προσθήκη όσων ζητάω στη λίστα παρακολούθησης Plex μου",
-	"accounts.account.watchAddHint": "Αφαιρείται ξανά αν το αίτημα απορριφθεί ή ανακληθεί."
+	"accounts.account.watchAddHint": "Αφαιρείται ξανά αν το αίτημα απορριφθεί ή ανακληθεί.",
+	"accounts.account.favourites": "Αγαπημένα {server}",
+	"accounts.account.favouriteAdd": "Σήμανε ως αγαπημένο ό,τι ζητάω",
+	"accounts.account.favouriteAddHint": "Μόλις φτάσει. Αφαιρείται αν καταργηθεί το αίτημα."
 }

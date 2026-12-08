@@ -441,5 +441,8 @@
 	"accounts.language.retry": "Újra",
 	"accounts.language.dismiss": "Bezárás",
 	"accounts.account.watchAdd": "Amit kérek, kerüljön a Plex-figyelőlistámra",
-	"accounts.account.watchAddHint": "Újra lekerül, ha a kérést elutasítják vagy visszavonják."
+	"accounts.account.watchAddHint": "Újra lekerül, ha a kérést elutasítják vagy visszavonják.",
+	"accounts.account.favourites": "{server}-kedvencek",
+	"accounts.account.favouriteAdd": "Amit kérek, legyen kedvenc",
+	"accounts.account.favouriteAddHint": "Amint megérkezik. Lekerül, ha a kérést eltávolítják."
 }

@@ -2512,5 +2512,7 @@
 	"server.library.deleted-for-good": "{path} definitief verwijderd",
 	"server.library.send-kind-movie-show-or-music": "stuur ?kind=movie, show of music",
 	"server.library.this-version-s-file-is-back": "het bestand van deze variant staat weer op schijf; scan eerst de titel opnieuw",
-	"server.library.version-library-folder-unread": "de bibliotheekmap van deze variant is niet leesbaar of leeg; controleer of de schijf is aangesloten"
+	"server.library.version-library-folder-unread": "de bibliotheekmap van deze variant is niet leesbaar of leeg; controleer of de schijf is aangesloten",
+	"server.requests.the-owner-has-not-turned-on-favourites": "de eigenaar heeft favorieten niet aangezet in Aanvraagregels",
+	"server.requests.link-your-jellyfin-or-emby-account": "koppel eerst je Jellyfin- of Emby-account"
 }

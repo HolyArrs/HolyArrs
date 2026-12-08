@@ -2512,5 +2512,7 @@
 	"server.library.deleted-for-good": "Το {path} διαγράφηκε οριστικά",
 	"server.library.send-kind-movie-show-or-music": "στείλε ?kind=movie, show ή music",
 	"server.library.this-version-s-file-is-back": "το αρχείο αυτής της παραλλαγής υπάρχει ξανά στον δίσκο· σαρώστε πρώτα ξανά τον τίτλο",
-	"server.library.version-library-folder-unread": "ο φάκελος βιβλιοθήκης αυτής της παραλλαγής δεν διαβάζεται ή είναι άδειος· ελέγξτε ότι ο δίσκος του είναι συνδεδεμένος"
+	"server.library.version-library-folder-unread": "ο φάκελος βιβλιοθήκης αυτής της παραλλαγής δεν διαβάζεται ή είναι άδειος· ελέγξτε ότι ο δίσκος του είναι συνδεδεμένος",
+	"server.requests.the-owner-has-not-turned-on-favourites": "ο ιδιοκτήτης δεν έχει ενεργοποιήσει τα αγαπημένα στους Κανόνες αιτημάτων",
+	"server.requests.link-your-jellyfin-or-emby-account": "συνδέστε πρώτα τον λογαριασμό σας Jellyfin ή Emby"
 }

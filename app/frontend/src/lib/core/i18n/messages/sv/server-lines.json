@@ -2512,5 +2512,7 @@
 	"server.library.deleted-for-good": "{path} raderades permanent",
 	"server.library.send-kind-movie-show-or-music": "skicka ?kind=movie, show eller music",
 	"server.library.this-version-s-file-is-back": "filen för den här Versionen finns på disken igen; skanna om titeln först",
-	"server.library.version-library-folder-unread": "biblioteksmappen för den här Versionen går inte att läsa eller är tom; kontrollera att enheten är ansluten"
+	"server.library.version-library-folder-unread": "biblioteksmappen för den här Versionen går inte att läsa eller är tom; kontrollera att enheten är ansluten",
+	"server.requests.the-owner-has-not-turned-on-favourites": "ägaren har inte slagit på favoriter under Förfrågningsregler",
+	"server.requests.link-your-jellyfin-or-emby-account": "länka ditt Jellyfin- eller Emby-konto först"
 }

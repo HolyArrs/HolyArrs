@@ -441,5 +441,8 @@
 	"accounts.language.retry": "Yeniden dene",
 	"accounts.language.dismiss": "Kapat",
 	"accounts.account.watchAdd": "İstediklerimi Plex izleme listeme ekle",
-	"accounts.account.watchAddHint": "İstek reddedilir ya da geri çekilirse yeniden kaldırılır."
+	"accounts.account.watchAddHint": "İstek reddedilir ya da geri çekilirse yeniden kaldırılır.",
+	"accounts.account.favourites": "{server} favorileri",
+	"accounts.account.favouriteAdd": "İstediklerimi favori olarak işaretle",
+	"accounts.account.favouriteAddHint": "Geldiğinde. İstek silinirse yeniden kaldırılır."
 }

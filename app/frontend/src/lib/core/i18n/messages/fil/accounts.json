@@ -441,5 +441,8 @@
 	"accounts.language.retry": "Subukan ulit",
 	"accounts.language.dismiss": "Isara",
 	"accounts.account.watchAdd": "Idagdag ang mga nire-request ko sa aking Plex watchlist",
-	"accounts.account.watchAddHint": "Tatanggalin ulit kapag tinanggihan o binawi ang request."
+	"accounts.account.watchAddHint": "Tatanggalin ulit kapag tinanggihan o binawi ang request.",
+	"accounts.account.favourites": "Mga paborito sa {server}",
+	"accounts.account.favouriteAdd": "Gawing paborito ang ni-request ko",
+	"accounts.account.favouriteAddHint": "Pagdating nito. Tatanggalin ulit kapag inalis ang request."
 }

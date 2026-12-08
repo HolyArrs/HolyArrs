@@ -83,5 +83,9 @@
 	"settings.requests.cleanupOn": "{service} இல் · {size}",
 	"settings.requests.cleanupRemove": "நீக்கு",
 	"settings.requests.plexAdd": "கோரப்பட்ட தலைப்புகளை Plex பார்வைப்பட்டியல்களில் சேர்",
-	"settings.requests.plexAddHint": "ஒவ்வொருவரும் எனது கணக்கில் தங்களுக்கென இதை இயக்குவார்கள். தாங்களே சேர்த்த தலைப்பு ஒருபோதும் நீக்கப்படாது."
+	"settings.requests.plexAddHint": "ஒவ்வொருவரும் எனது கணக்கில் தங்களுக்கென இதை இயக்குவார்கள். தாங்களே சேர்த்த தலைப்பு ஒருபோதும் நீக்கப்படாது.",
+	"settings.requests.favourites": "Jellyfin, Emby பிடித்தவை",
+	"settings.requests.favouritesDesc": "இவற்றில் பார்வைப்பட்டியல் இல்லை, எனவே தலைப்பு வந்தவுடன் குறிக்கப்படும்.",
+	"settings.requests.favouritesOn": "கோரிய தலைப்புகளைப் பிடித்தவையாகக் குறி",
+	"settings.requests.favouritesOnHint": "ஒவ்வொருவரும் எனது கணக்கில் தங்களுக்கென இதை இயக்குவார்கள். தாங்களே குறித்த பிடித்தவை ஒருபோதும் நீக்கப்படாது."
 }

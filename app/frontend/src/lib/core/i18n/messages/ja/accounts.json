@@ -441,5 +441,8 @@
 	"accounts.language.retry": "再試行",
 	"accounts.language.dismiss": "閉じる",
 	"accounts.account.watchAdd": "リクエストしたものを自分の Plex ウォッチリストに追加",
-	"accounts.account.watchAddHint": "リクエストが却下または取り下げられると、また外されます。"
+	"accounts.account.watchAddHint": "リクエストが却下または取り下げられると、また外されます。",
+	"accounts.account.favourites": "{server} のお気に入り",
+	"accounts.account.favouriteAdd": "リクエストしたものをお気に入りにする",
+	"accounts.account.favouriteAddHint": "届いたら登録します。リクエストを削除すると外されます。"
 }

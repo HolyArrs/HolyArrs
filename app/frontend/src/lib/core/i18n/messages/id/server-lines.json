@@ -2512,5 +2512,7 @@
 	"server.library.deleted-for-good": "{path} dihapus permanen",
 	"server.library.send-kind-movie-show-or-music": "kirim ?kind=movie, show atau music",
 	"server.library.this-version-s-file-is-back": "file Versi ini ada di disk lagi; pindai ulang judulnya dulu",
-	"server.library.version-library-folder-unread": "folder pustaka Versi ini tidak bisa dibaca atau kosong; pastikan drive-nya terhubung"
+	"server.library.version-library-folder-unread": "folder pustaka Versi ini tidak bisa dibaca atau kosong; pastikan drive-nya terhubung",
+	"server.requests.the-owner-has-not-turned-on-favourites": "pemilik belum menyalakan favorit di Aturan permintaan",
+	"server.requests.link-your-jellyfin-or-emby-account": "tautkan dulu akun Jellyfin atau Emby Anda"
 }

@@ -441,5 +441,8 @@
 	"accounts.language.retry": "Riprova",
 	"accounts.language.dismiss": "Chiudi",
 	"accounts.account.watchAdd": "Aggiungi ciò che richiedo alla mia watchlist di Plex",
-	"accounts.account.watchAddHint": "Viene tolto di nuovo se la richiesta viene rifiutata o ritirata."
+	"accounts.account.watchAddHint": "Viene tolto di nuovo se la richiesta viene rifiutata o ritirata.",
+	"accounts.account.favourites": "Preferiti di {server}",
+	"accounts.account.favouriteAdd": "Segna come preferito ciò che richiedo",
+	"accounts.account.favouriteAddHint": "Quando arriva. Viene tolto se la richiesta è rimossa."
 }

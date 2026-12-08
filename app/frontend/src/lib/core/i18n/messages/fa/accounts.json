@@ -441,5 +441,8 @@
 	"accounts.language.retry": "تلاش دوباره",
 	"accounts.language.dismiss": "بستن",
 	"accounts.account.watchAdd": "آنچه درخواست می‌کنم را به فهرست تماشای Plex من اضافه کن",
-	"accounts.account.watchAddHint": "اگر درخواست رد یا پس گرفته شود، دوباره برداشته می‌شود."
+	"accounts.account.watchAddHint": "اگر درخواست رد یا پس گرفته شود، دوباره برداشته می‌شود.",
+	"accounts.account.favourites": "علاقه‌مندی‌های {server}",
+	"accounts.account.favouriteAdd": "آنچه درخواست می‌کنم را به علاقه‌مندی‌ها اضافه کن",
+	"accounts.account.favouriteAddHint": "وقتی برسد. اگر درخواست حذف شود دوباره برداشته می‌شود."
 }

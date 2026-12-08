@@ -441,5 +441,8 @@
 	"accounts.language.retry": "Proovi uuesti",
 	"accounts.language.dismiss": "Sulge",
 	"accounts.account.watchAdd": "Lisa minu taotlused mu Plexi vaatamisnimekirja",
-	"accounts.account.watchAddHint": "Eemaldatakse uuesti, kui taotlus lükatakse tagasi või võetakse tagasi."
+	"accounts.account.watchAddHint": "Eemaldatakse uuesti, kui taotlus lükatakse tagasi või võetakse tagasi.",
+	"accounts.account.favourites": "{server} lemmikud",
+	"accounts.account.favouriteAdd": "Märgi minu taotletu lemmikuks",
+	"accounts.account.favouriteAddHint": "Kui see saabub. Eemaldatakse, kui taotlus kustutatakse."
 }

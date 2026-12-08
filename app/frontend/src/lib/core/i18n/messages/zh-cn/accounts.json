@@ -441,5 +441,8 @@
 	"accounts.language.retry": "重试",
 	"accounts.language.dismiss": "关闭",
 	"accounts.account.watchAdd": "把我请求的内容加入我的 Plex 想看清单",
-	"accounts.account.watchAddHint": "如果请求被拒绝或撤回，会再次移除。"
+	"accounts.account.watchAddHint": "如果请求被拒绝或撤回，会再次移除。",
+	"accounts.account.favourites": "{server} 收藏",
+	"accounts.account.favouriteAdd": "将我请求的内容加入收藏",
+	"accounts.account.favouriteAddHint": "到达后添加。请求被删除时会取消收藏。"
 }

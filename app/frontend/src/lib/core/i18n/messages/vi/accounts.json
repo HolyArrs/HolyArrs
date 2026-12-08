@@ -441,5 +441,8 @@
 	"accounts.language.retry": "Thử lại",
 	"accounts.language.dismiss": "Đóng",
 	"accounts.account.watchAdd": "Thêm những gì tôi yêu cầu vào danh sách xem Plex của tôi",
-	"accounts.account.watchAddHint": "Sẽ bị gỡ lại nếu yêu cầu bị từ chối hoặc rút lại."
+	"accounts.account.watchAddHint": "Sẽ bị gỡ lại nếu yêu cầu bị từ chối hoặc rút lại.",
+	"accounts.account.favourites": "Yêu thích trên {server}",
+	"accounts.account.favouriteAdd": "Đánh dấu yêu thích những gì tôi yêu cầu",
+	"accounts.account.favouriteAddHint": "Khi tựa về. Được gỡ nếu yêu cầu bị xóa."
 }

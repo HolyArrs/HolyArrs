@@ -2512,5 +2512,7 @@
 	"server.library.deleted-for-good": "{path} برای همیشه حذف شد",
 	"server.library.send-kind-movie-show-or-music": "?kind=movie، show یا music را بفرستید",
 	"server.library.this-version-s-file-is-back": "فایل این نسخه دوباره روی دیسک است؛ ابتدا عنوان را دوباره اسکن کنید",
-	"server.library.version-library-folder-unread": "پوشه کتابخانه این نسخه خوانده نمی‌شود یا خالی است؛ مطمئن شوید درایو آن وصل است"
+	"server.library.version-library-folder-unread": "پوشه کتابخانه این نسخه خوانده نمی‌شود یا خالی است؛ مطمئن شوید درایو آن وصل است",
+	"server.requests.the-owner-has-not-turned-on-favourites": "مالک علاقه‌مندی‌ها را در قوانین درخواست روشن نکرده",
+	"server.requests.link-your-jellyfin-or-emby-account": "ابتدا حساب Jellyfin یا Emby خود را متصل کنید"
 }

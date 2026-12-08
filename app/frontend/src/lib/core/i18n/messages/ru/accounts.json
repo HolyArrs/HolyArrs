@@ -441,5 +441,8 @@
 	"accounts.language.retry": "Повторить",
 	"accounts.language.dismiss": "Закрыть",
 	"accounts.account.watchAdd": "Добавлять запрошенное мной в мой список «Смотреть позже» в Plex",
-	"accounts.account.watchAddHint": "Убирается снова, если запрос отклонён или отозван."
+	"accounts.account.watchAddHint": "Убирается снова, если запрос отклонён или отозван.",
+	"accounts.account.favourites": "Избранное в {server}",
+	"accounts.account.favouriteAdd": "Добавлять то, что я запрашиваю, в избранное",
+	"accounts.account.favouriteAddHint": "Когда появится. Убирается, если запрос удалён."
 }

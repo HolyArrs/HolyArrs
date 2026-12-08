@@ -441,5 +441,8 @@
 	"accounts.language.retry": "Coba lagi",
 	"accounts.language.dismiss": "Tutup",
 	"accounts.account.watchAdd": "Tambahkan yang saya minta ke watchlist Plex saya",
-	"accounts.account.watchAddHint": "Dihapus lagi jika permintaan ditolak atau ditarik."
+	"accounts.account.watchAddHint": "Dihapus lagi jika permintaan ditolak atau ditarik.",
+	"accounts.account.favourites": "Favorit {server}",
+	"accounts.account.favouriteAdd": "Jadikan favorit apa yang saya minta",
+	"accounts.account.favouriteAddHint": "Begitu tiba. Dilepas lagi jika permintaan dihapus."
 }

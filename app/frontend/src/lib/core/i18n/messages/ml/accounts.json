@@ -441,5 +441,8 @@
 	"accounts.language.stale": "{language} പായ്ക്ക് HolyArrs-ന്റെ പഴയ പതിപ്പിനുള്ളതാണ്, അതിനാൽ HolyArrs English കാണിക്കുന്നു. പുതിയത് ഇതുവരെ പുറത്തിറങ്ങിയിട്ടില്ല.",
 	"accounts.language.failed": "നിങ്ങളുടെ ഭാഷ ഡൗൺലോഡ് ചെയ്യാനായില്ല, അതിനാൽ HolyArrs English കാണിക്കുന്നു. ഇത് സ്വയമേവ വീണ്ടും ശ്രമിക്കും.",
 	"accounts.language.retry": "വീണ്ടും ശ്രമിക്കുക",
-	"accounts.language.dismiss": "അവഗണിക്കുക"
+	"accounts.language.dismiss": "അവഗണിക്കുക",
+	"accounts.account.favourites": "{server} പ്രിയപ്പെട്ടവ",
+	"accounts.account.favouriteAdd": "ഞാൻ അഭ്യർത്ഥിക്കുന്നത് പ്രിയപ്പെട്ടതാക്കുക",
+	"accounts.account.favouriteAddHint": "എത്തിയാലുടൻ. അഭ്യർത്ഥന നീക്കിയാൽ ഇതും നീക്കും."
 }

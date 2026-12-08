@@ -2512,5 +2512,7 @@
 	"server.library.deleted-for-good": "{path} bylo smazáno natrvalo",
 	"server.library.send-kind-movie-show-or-music": "pošli ?kind=movie, show nebo music",
 	"server.library.this-version-s-file-is-back": "soubor této Verze je znovu na disku; nejdřív titul znovu prohledejte",
-	"server.library.version-library-folder-unread": "složku knihovny této Verze nelze přečíst nebo je prázdná; zkontrolujte, že je její disk připojený"
+	"server.library.version-library-folder-unread": "složku knihovny této Verze nelze přečíst nebo je prázdná; zkontrolujte, že je její disk připojený",
+	"server.requests.the-owner-has-not-turned-on-favourites": "vlastník nezapnul oblíbené v Pravidlech žádostí",
+	"server.requests.link-your-jellyfin-or-emby-account": "nejdřív propojte svůj účet Jellyfin nebo Emby"
 }

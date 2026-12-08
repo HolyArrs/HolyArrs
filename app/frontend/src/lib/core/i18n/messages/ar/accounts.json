@@ -441,5 +441,8 @@
 	"accounts.language.retry": "إعادة المحاولة",
 	"accounts.language.dismiss": "إغلاق",
 	"accounts.account.watchAdd": "أضف ما أطلبه إلى قائمة مشاهدة Plex الخاصة بي",
-	"accounts.account.watchAddHint": "يُزال مرة أخرى إذا رُفض الطلب أو سُحب."
+	"accounts.account.watchAddHint": "يُزال مرة أخرى إذا رُفض الطلب أو سُحب.",
+	"accounts.account.favourites": "مفضلات {server}",
+	"accounts.account.favouriteAdd": "أضِف ما أطلبه إلى المفضلة",
+	"accounts.account.favouriteAddHint": "عند وصوله. ويُزال إذا أُزيل الطلب."
 }

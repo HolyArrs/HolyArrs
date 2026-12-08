@@ -2512,5 +2512,7 @@
 	"server.library.deleted-for-good": "{path} ištrinta visam laikui",
 	"server.library.send-kind-movie-show-or-music": "siųskite ?kind=movie, show arba music",
 	"server.library.this-version-s-file-is-back": "šios Versijos failas vėl yra diske; pirmiausia iš naujo nuskaitykite pavadinimą",
-	"server.library.version-library-folder-unread": "šios Versijos bibliotekos aplanko nepavyksta perskaityti arba jis tuščias; patikrinkite, ar jo diskas prijungtas"
+	"server.library.version-library-folder-unread": "šios Versijos bibliotekos aplanko nepavyksta perskaityti arba jis tuščias; patikrinkite, ar jo diskas prijungtas",
+	"server.requests.the-owner-has-not-turned-on-favourites": "savininkas Užsakymų taisyklėse neįjungė mėgstamų",
+	"server.requests.link-your-jellyfin-or-emby-account": "pirmiausia susiekite savo Jellyfin arba Emby paskyrą"
 }

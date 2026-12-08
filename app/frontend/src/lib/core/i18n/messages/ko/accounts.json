@@ -441,5 +441,8 @@
 	"accounts.language.retry": "다시 시도",
 	"accounts.language.dismiss": "닫기",
 	"accounts.account.watchAdd": "내가 요청한 항목을 내 Plex 워치리스트에 추가",
-	"accounts.account.watchAddHint": "요청이 거절되거나 취소되면 다시 빠집니다."
+	"accounts.account.watchAddHint": "요청이 거절되거나 취소되면 다시 빠집니다.",
+	"accounts.account.favourites": "{server} 즐겨찾기",
+	"accounts.account.favouriteAdd": "내가 요청한 것을 즐겨찾기에 추가",
+	"accounts.account.favouriteAddHint": "도착하면 추가합니다. 요청이 삭제되면 다시 뺍니다."
 }

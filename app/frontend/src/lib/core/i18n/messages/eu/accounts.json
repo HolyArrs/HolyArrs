@@ -441,5 +441,8 @@
 	"accounts.language.stale": "{language} paketea HolyArrs-en bertsio zaharrago baterako da, beraz HolyArrs ingelesez ari da. Berria ez da oraindik argitaratu.",
 	"accounts.language.failed": "Ezin izan da zure hizkuntza deskargatu, beraz HolyArrs ingelesez ari da. Automatikoki saiatuko da berriro.",
 	"accounts.language.retry": "Saiatu berriro",
-	"accounts.language.dismiss": "Itxi"
+	"accounts.language.dismiss": "Itxi",
+	"accounts.account.favourites": "{server} gogokoak",
+	"accounts.account.favouriteAdd": "Markatu nik eskatutakoa gogoko gisa",
+	"accounts.account.favouriteAddHint": "Iristen denean. Eskaera kentzen bada, berriro kentzen da."
 }

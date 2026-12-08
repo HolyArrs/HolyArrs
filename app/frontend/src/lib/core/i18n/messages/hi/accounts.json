@@ -441,5 +441,8 @@
 	"accounts.language.retry": "फिर से कोशिश करें",
 	"accounts.language.dismiss": "बंद करें",
 	"accounts.account.watchAdd": "मैं जो रिक्वेस्ट करूँ उसे मेरी Plex वॉचलिस्ट में जोड़ें",
-	"accounts.account.watchAddHint": "रिक्वेस्ट ठुकराई या वापस ली जाए तो फिर से हटा दिया जाता है।"
+	"accounts.account.watchAddHint": "रिक्वेस्ट ठुकराई या वापस ली जाए तो फिर से हटा दिया जाता है।",
+	"accounts.account.favourites": "{server} पसंदीदा",
+	"accounts.account.favouriteAdd": "जो मैं रिक्वेस्ट करूँ उसे पसंदीदा बनाएँ",
+	"accounts.account.favouriteAddHint": "आ जाने पर। रिक्वेस्ट हटाने पर यह भी हट जाता है।"
 }

@@ -441,5 +441,8 @@
 	"accounts.language.retry": "Cuba lagi",
 	"accounts.language.dismiss": "Tutup",
 	"accounts.account.watchAdd": "Tambah apa yang saya minta ke senarai tontonan Plex saya",
-	"accounts.account.watchAddHint": "Dibuang semula jika permintaan ditolak atau ditarik balik."
+	"accounts.account.watchAddHint": "Dibuang semula jika permintaan ditolak atau ditarik balik.",
+	"accounts.account.favourites": "Kegemaran {server}",
+	"accounts.account.favouriteAdd": "Jadikan apa yang saya minta sebagai kegemaran",
+	"accounts.account.favouriteAddHint": "Apabila tiba. Dibuang semula jika permintaan dipadam."
 }

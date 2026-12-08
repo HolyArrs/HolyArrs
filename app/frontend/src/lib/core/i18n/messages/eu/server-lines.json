@@ -2513,5 +2513,7 @@
 	"server.library.deleted-for-good": "{path} betiko ezabatu da",
 	"server.library.send-kind-movie-show-or-music": "bidali ?kind=movie, show edo music",
 	"server.library.this-version-s-file-is-back": "bertsio honen fitxategia berriro diskoan dago; lehenik berreskaneatu titulua",
-	"server.library.version-library-folder-unread": "bertsio honen liburutegiko karpeta ezin da irakurri edo hutsik dago; egiaztatu bere unitatea konektatuta dagoela"
+	"server.library.version-library-folder-unread": "bertsio honen liburutegiko karpeta ezin da irakurri edo hutsik dago; egiaztatu bere unitatea konektatuta dagoela",
+	"server.requests.the-owner-has-not-turned-on-favourites": "jabeak ez ditu gogokoak aktibatu Eskaera-arauetan",
+	"server.requests.link-your-jellyfin-or-emby-account": "lotu lehenik zure Jellyfin edo Emby kontua"
 }

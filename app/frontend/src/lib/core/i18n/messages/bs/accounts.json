@@ -441,5 +441,8 @@
 	"accounts.language.stale": "Paket za {language} je za stariju verziju HolyArrsa, pa HolyArrs prikazuje engleski. Novi još nije izašao.",
 	"accounts.language.failed": "Tvoj jezik se nije mogao preuzeti, pa je HolyArrs na engleskom. Automatski će pokušati ponovo.",
 	"accounts.language.retry": "Pokušaj ponovo",
-	"accounts.language.dismiss": "Zatvori"
+	"accounts.language.dismiss": "Zatvori",
+	"accounts.account.favourites": "{server} omiljeni",
+	"accounts.account.favouriteAdd": "Označi ono što zatražim kao omiljeno",
+	"accounts.account.favouriteAddHint": "Kad stigne. Skida se ako se zahtjev ukloni."
 }

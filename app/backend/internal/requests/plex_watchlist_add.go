@@ -60,6 +60,31 @@ func (s *Service) watchlistPush(ctx context.Context, e *domain.Event) {
 	}()
 }
 
+// favouriteBack takes the Jellyfin or Emby favourite off again when an ask is
+// turned down or taken back. It never holds up the ask.
+func (s *Service) favouriteBack(ctx context.Context, e *domain.Event) {
+	var users []int64
+	switch e.Kind {
+	case domain.EventAskTurnedDown:
+		users, _ = e.Data["asked_by_ids"].([]int64)
+	case domain.EventAskWithdrawn:
+		users, _ = e.Data["gone_ids"].([]int64)
+	}
+	id, _ := e.Data["ask_id"].(int64)
+	if s.Unfavourite == nil || id == 0 || len(users) == 0 {
+		return
+	}
+	s.sending.Add(1)
+	go func() {
+		defer s.sending.Done()
+		jobs.Guard("media favourites", func() {
+			c, cancel := context.WithTimeout(context.WithoutCancel(ctx), 2*time.Minute)
+			defer cancel()
+			s.Unfavourite(c, id, users)
+		})
+	}()
+}
+
 // Push adds an ask's title to the Plex watchlist of each person, or takes it
 // off again. Nothing here may fail an ask: problems are only logged.
 func (w *Watchlists) Push(ctx context.Context, add bool, askID int64, users []int64) {

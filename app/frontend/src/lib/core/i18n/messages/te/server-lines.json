@@ -2512,5 +2512,7 @@
 	"server.library.deleted-for-good": "{path} శాశ్వతంగా తొలగించబడింది",
 	"server.library.send-kind-movie-show-or-music": "?kind=movie, show లేదా music పంపండి",
 	"server.library.this-version-s-file-is-back": "ఈ వెర్షన్ ఫైల్ మళ్లీ డిస్క్‌లో ఉంది; ముందుగా టైటిల్‌ను రీస్కాన్ చేయండి",
-	"server.library.version-library-folder-unread": "ఈ వెర్షన్ లైబ్రరీ ఫోల్డర్‌ను చదవలేకపోతున్నాం లేదా అది ఖాళీగా ఉంది; దాని డ్రైవ్ కనెక్ట్ అయిందో లేదో చూడండి"
+	"server.library.version-library-folder-unread": "ఈ వెర్షన్ లైబ్రరీ ఫోల్డర్‌ను చదవలేకపోతున్నాం లేదా అది ఖాళీగా ఉంది; దాని డ్రైవ్ కనెక్ట్ అయిందో లేదో చూడండి",
+	"server.requests.the-owner-has-not-turned-on-favourites": "యజమాని అభ్యర్థన నియమాలలో ఇష్టమైనవి ఆన్ చేయలేదు",
+	"server.requests.link-your-jellyfin-or-emby-account": "ముందుగా మీ Jellyfin లేదా Emby ఖాతాను లింక్ చేయండి"
 }

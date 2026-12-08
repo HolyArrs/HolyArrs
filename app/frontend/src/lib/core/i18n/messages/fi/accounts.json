@@ -441,5 +441,8 @@
 	"accounts.language.retry": "Yritä uudelleen",
 	"accounts.language.dismiss": "Sulje",
 	"accounts.account.watchAdd": "Lisää pyytämäni Plex-katselulistalleni",
-	"accounts.account.watchAddHint": "Poistetaan taas, jos pyyntö hylätään tai perutaan."
+	"accounts.account.watchAddHint": "Poistetaan taas, jos pyyntö hylätään tai perutaan.",
+	"accounts.account.favourites": "{server}-suosikit",
+	"accounts.account.favouriteAdd": "Merkitse pyytämäni suosikiksi",
+	"accounts.account.favouriteAddHint": "Kun se saapuu. Poistetaan, jos pyyntö poistetaan."
 }

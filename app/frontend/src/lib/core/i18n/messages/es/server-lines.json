@@ -2512,5 +2512,7 @@
 	"server.library.deleted-for-good": "{path} se borró para siempre",
 	"server.library.send-kind-movie-show-or-music": "envía ?kind=movie, show o music",
 	"server.library.this-version-s-file-is-back": "el archivo de esta Versión vuelve a estar en el disco; primero vuelve a escanear el título",
-	"server.library.version-library-folder-unread": "la carpeta de biblioteca de esta Versión no se puede leer o está vacía; comprueba que su unidad esté conectada"
+	"server.library.version-library-folder-unread": "la carpeta de biblioteca de esta Versión no se puede leer o está vacía; comprueba que su unidad esté conectada",
+	"server.requests.the-owner-has-not-turned-on-favourites": "el propietario no activó los favoritos en Reglas de solicitudes",
+	"server.requests.link-your-jellyfin-or-emby-account": "primero vincula tu cuenta de Jellyfin o Emby"
 }

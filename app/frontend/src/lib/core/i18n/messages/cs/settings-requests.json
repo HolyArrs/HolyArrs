@@ -83,5 +83,9 @@
 	"settings.requests.cleanupOn": "Na {service} · {size}",
 	"settings.requests.cleanupRemove": "Odstranit",
 	"settings.requests.plexAdd": "Přidávat požadované tituly do seznamů Plex",
-	"settings.requests.plexAddHint": "Každý si to zapne sám v Můj účet. Titul přidaný ručně se nikdy neodebere."
+	"settings.requests.plexAddHint": "Každý si to zapne sám v Můj účet. Titul přidaný ručně se nikdy neodebere.",
+	"settings.requests.favourites": "Oblíbené v Jellyfin a Emby",
+	"settings.requests.favouritesDesc": "Nemají seznam ke zhlédnutí, takže se titul označí, jakmile dorazí.",
+	"settings.requests.favouritesOn": "Označovat vyžádané tituly jako oblíbené",
+	"settings.requests.favouritesOnHint": "Každý si to zapne sám v Můj účet. Ručně označený oblíbený titul se nikdy neodznačí."
 }

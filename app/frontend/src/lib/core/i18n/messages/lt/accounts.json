@@ -441,5 +441,8 @@
 	"accounts.language.retry": "Bandyti dar kartą",
 	"accounts.language.dismiss": "Uždaryti",
 	"accounts.account.watchAdd": "Pridėti, ką užsakau, į mano Plex stebėjimo sąrašą",
-	"accounts.account.watchAddHint": "Vėl pašalinama, jei užsakymas atmetamas arba atšaukiamas."
+	"accounts.account.watchAddHint": "Vėl pašalinama, jei užsakymas atmetamas arba atšaukiamas.",
+	"accounts.account.favourites": "{server} mėgstami",
+	"accounts.account.favouriteAdd": "Pažymėti, ką užsakau, kaip mėgstamą",
+	"accounts.account.favouriteAddHint": "Kai atkeliauja. Nuimama, jei užsakymas pašalinamas."
 }

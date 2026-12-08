@@ -441,5 +441,8 @@
 	"accounts.language.retry": "Покушај поново",
 	"accounts.language.dismiss": "Затвори",
 	"accounts.account.watchAdd": "Додај оно што захтевам на моју Plex листу за гледање",
-	"accounts.account.watchAddHint": "Поново се уклања ако се захтев одбије или повуче."
+	"accounts.account.watchAddHint": "Поново се уклања ако се захтев одбије или повуче.",
+	"accounts.account.favourites": "{server} омиљени",
+	"accounts.account.favouriteAdd": "Означи оно што затражим као омиљено",
+	"accounts.account.favouriteAddHint": "Кад стигне. Скида се ако се захтев уклони."
 }

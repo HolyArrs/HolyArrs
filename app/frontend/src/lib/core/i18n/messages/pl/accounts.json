@@ -441,5 +441,8 @@
 	"accounts.language.retry": "Spróbuj ponownie",
 	"accounts.language.dismiss": "Zamknij",
 	"accounts.account.watchAdd": "Dodawaj to, o co proszę, do mojej listy obserwowanych w Plex",
-	"accounts.account.watchAddHint": "Zostaje usunięte, jeśli prośba zostanie odrzucona lub wycofana."
+	"accounts.account.watchAddHint": "Zostaje usunięte, jeśli prośba zostanie odrzucona lub wycofana.",
+	"accounts.account.favourites": "Ulubione w {server}",
+	"accounts.account.favouriteAdd": "Oznaczaj to, o co proszę, jako ulubione",
+	"accounts.account.favouriteAddHint": "Gdy dotrze. Oznaczenie znika po usunięciu prośby."
 }

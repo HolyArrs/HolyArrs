@@ -441,5 +441,8 @@
 	"accounts.language.retry": "Mēģināt vēlreiz",
 	"accounts.language.dismiss": "Aizvērt",
 	"accounts.account.watchAdd": "Pievienot manus pieprasījumus manam Plex vēlmju sarakstam",
-	"accounts.account.watchAddHint": "Tiek atkal noņemts, ja pieprasījums tiek noraidīts vai atsaukts."
+	"accounts.account.watchAddHint": "Tiek atkal noņemts, ja pieprasījums tiek noraidīts vai atsaukts.",
+	"accounts.account.favourites": "{server} izlase",
+	"accounts.account.favouriteAdd": "Pievienot izlasei to, ko pieprasu",
+	"accounts.account.favouriteAddHint": "Kad tas pienāk. Noņem, ja pieprasījumu dzēš."
 }

@@ -441,5 +441,8 @@
 	"accounts.language.stale": "{language} ప్యాక్ HolyArrs పాత వెర్షన్ కోసం, కాబట్టి HolyArrs ఇంగ్లీష్ చూపిస్తోంది. కొత్తది ఇంకా రాలేదు.",
 	"accounts.language.failed": "మీ భాషను డౌన్‌లోడ్ చేయలేకపోయాం, కాబట్టి HolyArrs ఇంగ్లీష్ చూపిస్తోంది. ఇది ఆటోమేటిక్‌గా మళ్లీ ప్రయత్నిస్తుంది.",
 	"accounts.language.retry": "మళ్లీ ప్రయత్నించండి",
-	"accounts.language.dismiss": "తీసివేయండి"
+	"accounts.language.dismiss": "తీసివేయండి",
+	"accounts.account.favourites": "{server} ఇష్టమైనవి",
+	"accounts.account.favouriteAdd": "నేను అభ్యర్థించినది ఇష్టమైనదిగా గుర్తించు",
+	"accounts.account.favouriteAddHint": "వచ్చిన తర్వాత. అభ్యర్థన తీసివేస్తే ఇదీ తీసివేయబడుతుంది."
 }

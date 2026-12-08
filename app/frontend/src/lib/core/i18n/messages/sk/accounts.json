@@ -441,5 +441,8 @@
 	"accounts.language.retry": "Skúsiť znova",
 	"accounts.language.dismiss": "Zavrieť",
 	"accounts.account.watchAdd": "Pridávať, o čo žiadam, do môjho zoznamu Plex na pozeranie",
-	"accounts.account.watchAddHint": "Znova sa odstráni, ak je žiadosť zamietnutá alebo stiahnutá."
+	"accounts.account.watchAddHint": "Znova sa odstráni, ak je žiadosť zamietnutá alebo stiahnutá.",
+	"accounts.account.favourites": "Obľúbené v {server}",
+	"accounts.account.favouriteAdd": "Označiť, čo si vyžiadam, ako obľúbené",
+	"accounts.account.favouriteAddHint": "Keď dorazí. Po odstránení žiadosti sa označenie zruší."
 }

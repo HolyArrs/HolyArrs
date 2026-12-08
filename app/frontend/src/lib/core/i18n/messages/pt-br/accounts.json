@@ -441,5 +441,8 @@
 	"accounts.language.retry": "Tentar de novo",
 	"accounts.language.dismiss": "Dispensar",
 	"accounts.account.watchAdd": "Adicionar o que eu peço à minha watchlist do Plex",
-	"accounts.account.watchAddHint": "Sai de novo se o pedido for recusado ou retirado."
+	"accounts.account.watchAddHint": "Sai de novo se o pedido for recusado ou retirado.",
+	"accounts.account.favourites": "Favoritos do {server}",
+	"accounts.account.favouriteAdd": "Marcar como favorito o que eu pedir",
+	"accounts.account.favouriteAddHint": "Quando chegar. É removido se o pedido for excluído."
 }

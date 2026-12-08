@@ -441,5 +441,8 @@
 	"accounts.language.retry": "Reyna aftur",
 	"accounts.language.dismiss": "Loka",
 	"accounts.account.watchAdd": "Bæta því sem ég bið um á Plex-áhorfslistann minn",
-	"accounts.account.watchAddHint": "Tekið af aftur ef beiðninni er hafnað eða hún dregin til baka."
+	"accounts.account.watchAddHint": "Tekið af aftur ef beiðninni er hafnað eða hún dregin til baka.",
+	"accounts.account.favourites": "Eftirlæti í {server}",
+	"accounts.account.favouriteAdd": "Merkja það sem ég bið um sem eftirlæti",
+	"accounts.account.favouriteAddHint": "Þegar það kemur. Tekið af aftur ef beiðnin er fjarlægð."
 }
