@@ -29,10 +29,10 @@ describe('Downloads while the first read is on its way', () => {
 });
 
 describe('the Refresh button in the Downloads toolbar', () => {
-	it('shows when the page can refresh, and says what it does', () => {
+	it('shows when the page can refresh', () => {
 		const body = render(DlSections, { props: { ...base, rows: [], onrefresh: () => {} } }).body;
 		expect(body).toContain('data-testid="tb-refresh-btn"');
-		expect(body).toContain('Read every Downloader now');
+		expect(body).toContain('Check again');
 	});
 	it('is left out when nothing can refresh', () => {
 		expect(render(DlSections, { props: { ...base, rows: [] } }).body).not.toContain('tb-refresh-btn');

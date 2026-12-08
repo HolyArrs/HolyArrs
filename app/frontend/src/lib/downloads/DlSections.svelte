@@ -355,7 +355,7 @@
 		{ key: 'start', icon: 'play' as const, label: countLabel(t('downloads.act.start'), startT.rows.length), hint: startT.why ? t('downloads.act.withWhy', { label: t('downloads.act.start'), why: startT.why }) : countLabel(t('downloads.act.start'), startT.rows.length), disabled: !startT.rows.length, run: () => runOn(startT, 'resume', 'start'), more: [{ label: t('downloads.all.startAll'), onselect: () => onall?.(false) }] },
 		{ key: 'pause', icon: 'pause' as const, label: countLabel(t('downloads.act.pause'), pauseT.rows.length), hint: pauseT.why ? t('downloads.act.withWhy', { label: t('downloads.act.pause'), why: pauseT.why }) : countLabel(t('downloads.act.pause'), pauseT.rows.length), disabled: !pauseT.rows.length, run: () => runOn(pauseT, 'pause', 'pause'), more: [{ label: t('downloads.all.pauseAll'), onselect: () => onall?.(true) }] },
 		{ key: 'remove', icon: 'trash' as const, label: countLabel(t('downloads.act.remove'), removeT.rows.length), hint: removeT.why ? t('downloads.act.withWhy', { label: t('downloads.act.remove'), why: removeT.why }) : countLabel(t('downloads.act.remove'), removeT.rows.length), disabled: !removeT.rows.length, run: () => (removeT.rows.length === 1 ? onremove(removeT.rows[0]) : onremovemany?.(removeT.rows)) },
-		...(onrefresh ? [{ key: 'refresh', icon: 'refresh' as const, label: t('downloads.bar.refresh'), hint: t('downloads.bar.refreshHint'), disabled: false, run: () => onrefresh?.() }] : []),
+		...(onrefresh ? [{ key: 'refresh', icon: 'refresh' as const, label: t('downloads.act.checkAgain'), hint: t('downloads.act.checkAgain'), disabled: false, run: () => onrefresh?.() }] : []),
 	]);
 	const focusedRow = () => {
 		const el = (document.activeElement as HTMLElement | null)?.closest<HTMLElement>('[data-dl-id]');

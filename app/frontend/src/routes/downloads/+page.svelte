@@ -529,7 +529,7 @@
 			await api.post('/downloads/refresh');
 			await load();
 		} catch (e) {
-			toasts.push(t('downloads.page.cantRefresh'), 'fail', { body: message(e) });
+			toasts.push(t('library.page.refreshFailed'), 'fail', { body: message(e) });
 		}
 	}
 
