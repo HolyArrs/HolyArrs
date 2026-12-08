@@ -258,6 +258,10 @@ func listEvents(store *database.Store, md metadata.Provider, w http.ResponseWrit
 			return
 		}
 		f.SourceReleaseIDs = ids
+		if f.SourceOldIDs, err = sources.FoldedIDs(r.Context(), store.Read(), f.SourceID); err != nil {
+			webserver.Internal(w, "api", err)
+			return
+		}
 	}
 	es, total, err := store.Events(r.Context(), f)
 	if err != nil {
