@@ -794,6 +794,7 @@
 	"discover.popularRail.out": "Izšlo",
 	"discover.popularRail.comingDay": "Prihaja",
 	"discover.titleLibrary.turnShowOnHint": "Vklopi serijo, da začne iskati.",
+	"discover.titleLibrary.turnSeasonsOnHint": "Vključite želene sezone, da se začne iskanje.",
 	"discover.leftovers.reason.seasons_differ": "Najdeno samo po številki TMDB iz stare aplikacije: preveri, da gre za isto serijo, nato datoteko poveži sam",
 	"discover.calListRows.downloading": "Prenašanje",
 	"discover.calListRows.needsAttention": "Potrebuje pozornost",

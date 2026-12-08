@@ -441,7 +441,7 @@ func matchFail(rule, detail string) mediafiles.Reason {
 func (set showSet) lines(ss *mediafiles.SlotSet, rel mediafiles.ReleaseFacts, refs []mediafiles.EpisodeRef, byItem map[int64]*epSlot, rules showRules,
 	turnedFor func(int64) []string) {
 	p := rel.Parse
-	found, why := mediafiles.MatchEpisodes(p, set.order(), refs)
+	found, past, why := mediafiles.MatchRun(p, set.order(), refs)
 	if why != "" {
 		ss.MatchReasons = append(ss.MatchReasons, matchFail("episode", why))
 		return
@@ -456,6 +456,10 @@ func (set showSet) lines(ss *mediafiles.SlotSet, rel mediafiles.ReleaseFacts, re
 		}
 	}
 	ss.MatchReasons = append(ss.MatchReasons, mediafiles.Reason{Step: "match", Rule: "episode", Effect: "pass", Detail: "holds " + coverLabel(covered)})
+	if past != "" {
+		ss.MatchReasons = append(ss.MatchReasons, mediafiles.Reason{Step: "match", Rule: "episode_past_end", Effect: "warn",
+			Detail: "the name also lists " + past + ", which the show does not have; the rest is matched"})
+	}
 	pack := mediafiles.IsPack(p)
 	if !set.listing && set.ti.SeasonChoice != nil && *set.ti.SeasonChoice == "pilot" && (pack || len(found) > 1) && !allKept(covered) {
 		ss.MatchReasons = append(ss.MatchReasons, matchFail("pilot_only", "only the pilot is selected; takes a single episode release"))

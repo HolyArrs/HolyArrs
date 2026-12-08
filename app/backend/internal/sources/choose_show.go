@@ -98,7 +98,7 @@ func (s *Searcher) showSearchSlots(ctx context.Context, rel domain.Release) (out
 		refs[i] = e.ref
 		slots[e.it.ID] = e.sl
 	}
-	held, miss := mediafiles.MatchEpisodes(p, set.order(), refs)
+	held, _, miss := mediafiles.MatchRun(p, set.order(), refs)
 	if miss != "" {
 		return nil, nil, nil, false
 	}

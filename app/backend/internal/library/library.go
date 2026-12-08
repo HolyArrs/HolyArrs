@@ -163,6 +163,16 @@ func TitleByTMDB(ctx context.Context, db database.Querier, tmdbID string) (int64
 	return id, err
 }
 
+// TitleByIMDB finds a movie Title by IMDb id; 0 when there is none.
+func TitleByIMDB(ctx context.Context, db database.Querier, imdbID string) (int64, error) {
+	var id int64
+	err := db.QueryRowContext(ctx, "SELECT id FROM titles WHERE kind = 'movie' AND state != 'removed' AND json_extract(source_ids, '$.imdb') = ?", imdbID).Scan(&id)
+	if errors.Is(err, sql.ErrNoRows) {
+		return 0, nil
+	}
+	return id, err
+}
+
 // OnNeverAdd reports whether a TMDB id is on the Never-add list.
 func OnNeverAdd(ctx context.Context, db database.Querier, tmdbID string) (bool, error) {
 	var n int

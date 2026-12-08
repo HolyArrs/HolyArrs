@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { emptySearchKey } from '#lib/discover/index.ts';
 	import { LibraryDialogs, LibraryList, LibrarySavedFilters, LibrarySelectBar, LibraryTagsDialog, LibrarySortFilter, LibraryToolbar, anchorOf, grow, lander, linkedPeople, listWaits, noFilter, partOff, placeGate, placeTop, reading, shrink, untilSettled, type Anchor, type View } from '#lib/mediafiles/index.ts';
 		import Icon from '#lib/ui/Icon.svelte';
 	import Chip from '#lib/ui/Chip.svelte';
@@ -421,9 +422,15 @@
 	}
 	async function searchTitles(ids: number[]) {
 		busy = true;
-		const failed = await eachTitle(ids, (id) => api.post(`/titles/${id}/search`, {}));
+		// A show that is off, or has nothing to look for, starts nothing: it is not counted as searching.
+		const none: string[] = [];
+		const failed = await eachTitle(ids, async (id) => {
+			const key = emptySearchKey(await api.post(`/titles/${id}/search`, {}), titles.find((x) => x.id === id));
+			if (key) none.push(key);
+		});
 		busy = false;
-		report('searching', failed, ids.length);
+		if (none.length === ids.length) toasts.push(tr(ids.length === 1 ? none[0] : 'shows.page.nothingToSearch'), 'info');
+		else report('searching', failed, ids.length - none.length);
 	}
 	// Find another copy (movies): the selected movies' main files, searched again at their Quality after a review. Protected files are left out.
 	const copyPicks = $derived(pickedShown.flatMap((t) => (t.copy && !t.copy.protected ? [{ file_id: t.copy.file_id, version_id: t.copy.version_id }] : [])));
