@@ -6,6 +6,7 @@ import (
 	"path/filepath"
 	"regexp"
 	"slices"
+	"strings"
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
@@ -42,7 +43,13 @@ var sizeWords = regexp.MustCompile(`(?i)(^|[^a-z0-9])(?:(?:2160|1440|1080|720)[p
 func sizedName(name string, real int) string {
 	to := fmt.Sprintf("${1}%dp${2}", real)
 	// Twice: two sizes side by side share the character between them.
-	return sizeWords.ReplaceAllString(sizeWords.ReplaceAllString(name, to), to)
+	name = sizeWords.ReplaceAllString(sizeWords.ReplaceAllString(name, to), to)
+	// "2160p.UHD" says one thing twice; keep one.
+	size := fmt.Sprintf("%dp", real)
+	for _, sep := range []string{".", " ", "_", "-"} {
+		name = strings.ReplaceAll(name, size+sep+size, size)
+	}
+	return name
 }
 
 func sizedPath(target string, real int) string {

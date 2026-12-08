@@ -109,7 +109,7 @@ func TestSizedName(t *testing.T) {
 	for in, want := range map[string]string{
 		"Show.S01E01.1080p.WEB":          "Show.S01E01.480p.WEB",
 		"Show - 001 [BD 1920x1080]":      "Show - 001 [BD 480p]",
-		"Show.S01E01.2160p.UHD.BluRay":   "Show.S01E01.480p.480p.BluRay",
+		"Show.S01E01.2160p.UHD.BluRay":   "Show.S01E01.480p.BluRay",
 		"Show 4kids S01E01":              "Show 4kids S01E01",
 		"Copper Valley - S01E01 - Flood": "Copper Valley - S01E01 - Flood",
 	} {
