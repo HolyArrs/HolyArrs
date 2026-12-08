@@ -26,6 +26,12 @@ func TestListedTwoLetterCodes1718(t *testing.T) {
 		{"Movie.Title.2019.CZ.EN.SUB.1080p.BluRay-GRP", "cs"},
 		{"Movie.Title.2019.Subs.CZ.EN.1080p.BluRay-GRP", ""},
 		{"Movie.Title.2019.CZ.Sub.EN.1080p.BluRay-GRP", ""},
+		{"Movie.Title.2019.CZ.EN.FR.SUBS.1080p.BluRay-GRP", "cs"},
+		{"Movie.Title.2019.Subs.PL.CZ.EN.1080p.BluRay-GRP", "cs"},
+		{"Movie.Title.2019.CZ.EN.FR.Titulky.1080p.BluRay-GRP", "cs"},
+		{"Movie.2019.Lektor.PL.EN.Napisy.1080p", "pl"},
+		{"Movie.Title.2019.CZ.EN.Forced.1080p.BluRay-GRP", "cs"},
+		{"Movie.Title.2019.CZ.DTS-ES.1080p.BluRay-GRP", "cs"},
 		{"IT.2017.1080p.BluRay-GRP", ""},
 	} {
 		if got := strings.Join(Parse(c.name, Hints{}).Languages, " "); got != c.langs {

@@ -688,7 +688,7 @@ func readTags(r *Result, tags []string, flags map[string]bool, h Hints) {
 	}
 	// Listed codes spread out from those, in both directions.
 	listed := func(i, from int) {
-		if code, ok := listedLangCodes[langToks[i]]; ok && audio[from] != "" && !bySub(i) {
+		if code, ok := listedLangCodes[langToks[i]]; ok && audio[from] != "" && !subList(langToks, i, isSub) {
 			audio[i] = code
 		}
 	}
