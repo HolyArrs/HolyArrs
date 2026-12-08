@@ -794,6 +794,7 @@
 	"discover.popularRail.out": "Apare",
 	"discover.popularRail.comingDay": "În curând",
 	"discover.titleLibrary.turnShowOnHint": "Activează serialul ca să înceapă căutarea.",
+	"discover.titleLibrary.turnSeasonsOnHint": "Activează sezoanele dorite ca să înceapă căutarea.",
 	"discover.leftovers.reason.seasons_differ": "Găsit doar după numărul TMDB din aplicația veche: verifică dacă este același serial, apoi potrivește singur fișierul",
 	"discover.calListRows.downloading": "Se descarcă",
 	"discover.calListRows.needsAttention": "Necesită atenție",

@@ -4,6 +4,27 @@ All notable changes to HolyArrs are listed here. The format follows [Keep a Chan
 
 ## [Unreleased]
 
+## [1.3.30] - 2026-12-08
+### Added
+- A show's settings let you change where its details come from. ([#1617](https://github.com/HolyArrs/HolyArrs/issues/1617)) [@tarasifua]
+### Fixed
+- Movie lookups by TMDB or IMDb id work in the arr API. ([#1585](https://github.com/HolyArrs/HolyArrs/issues/1585)) [@TechnicaVivunt, @Jaylouisw, @NotCavnfox]
+- Banners already seen come back at once. ([#1540](https://github.com/HolyArrs/HolyArrs/issues/1540)) [@bakman2]
+- A failed download that was replaced still reads Failed. ([#1591](https://github.com/HolyArrs/HolyArrs/issues/1591)) [@NotCavnfox]
+- Search now says when there was nothing to search for. ([#1592](https://github.com/HolyArrs/HolyArrs/issues/1592)) [@NotCavnfox]
+- Old double-episode files now count for both episodes. ([#1605](https://github.com/HolyArrs/HolyArrs/issues/1605)) [@golgoth85, @Jaylouisw]
+- Season packs with a split finale are no longer refused. ([#1616](https://github.com/HolyArrs/HolyArrs/issues/1616)) [@tarasifua]
+- Grabs under local names or year ranges leave Review. ([#1618](https://github.com/HolyArrs/HolyArrs/issues/1618)) [@golgoth85, @mbartsch, @Jaylouisw]
+- Files named .mkv.ts are imported as .mkv. ([#1615](https://github.com/HolyArrs/HolyArrs/issues/1615)) [@elminpl, @mbartsch]
+- Home counts all your requests, past the first 200. ([#1619](https://github.com/HolyArrs/HolyArrs/issues/1619)) [@almostepic89]
+- No tracker warning while one tracker still answers. ([#1643](https://github.com/HolyArrs/HolyArrs/issues/1643)) [@NotCavnfox]
+- Chinese and Cantonese releases match Chinese-language titles. ([#1675](https://github.com/HolyArrs/HolyArrs/issues/1675)) [@wai-lau, @Jaylouisw]
+- History shows warnings as Warning, not Failed. ([#1554](https://github.com/HolyArrs/HolyArrs/issues/1554)) [MJ-83, @mbartsch]
+- Settings search finds Clean-up rules and Leaving soon. ([#1555](https://github.com/HolyArrs/HolyArrs/issues/1555)) [@jcharette]
+- Library filter counts and title searches are faster. ([#1682](https://github.com/HolyArrs/HolyArrs/issues/1682), [#1683](https://github.com/HolyArrs/HolyArrs/issues/1683)) [@jcharette]
+### Thanks
+Thanks to [@NotCavnfox](https://github.com/NotCavnfox), [@mbartsch](https://github.com/mbartsch), [@jcharette](https://github.com/jcharette), [@golgoth85](https://github.com/golgoth85), [@tarasifua](https://github.com/tarasifua), [@Jaylouisw](https://github.com/Jaylouisw), [@wai-lau](https://github.com/wai-lau), [@TechnicaVivunt](https://github.com/TechnicaVivunt), [@bakman2](https://github.com/bakman2), [@elminpl](https://github.com/elminpl) and [@almostepic89](https://github.com/almostepic89), and MJ-83, for the fixes and reports.
+
 ## [1.3.29] - 2026-12-07
 ### Added
 - Storage groups spread new titles over Library folders on several drives. ([#1535](https://github.com/HolyArrs/HolyArrs/issues/1535)) [@grtn91]

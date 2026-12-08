@@ -794,6 +794,7 @@
 	"discover.popularRail.out": "Esce",
 	"discover.popularRail.comingDay": "In arrivo",
 	"discover.titleLibrary.turnShowOnHint": "Attiva la serie per iniziare a cercare.",
+	"discover.titleLibrary.turnSeasonsOnHint": "Attiva le stagioni che vuoi per iniziare a cercare.",
 	"discover.leftovers.reason.seasons_differ": "Trovata solo con il numero TMDB della vecchia app: controlla che sia la stessa serie, poi abbina il file tu stesso",
 	"discover.calListRows.downloading": "In download",
 	"discover.calListRows.needsAttention": "Richiedono attenzione",

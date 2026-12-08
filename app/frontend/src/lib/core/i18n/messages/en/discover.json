@@ -794,6 +794,7 @@
 	"discover.popularRail.out": "Out",
 	"discover.popularRail.comingDay": "Coming",
 	"discover.titleLibrary.turnShowOnHint": "Turn the show on to start looking.",
+	"discover.titleLibrary.turnSeasonsOnHint": "Turn on the seasons you want to start looking.",
 	"discover.leftovers.reason.seasons_differ": "Found only by the old app's TMDB number: check it is the same show, then match the file yourself",
 	"discover.calListRows.downloading": "Downloading",
 	"discover.calListRows.needsAttention": "Needs attention",

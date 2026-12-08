@@ -794,6 +794,7 @@
 	"discover.popularRail.out": "ഇറങ്ങി",
 	"discover.popularRail.comingDay": "വരുന്നു",
 	"discover.titleLibrary.turnShowOnHint": "തിരയൽ ആരംഭിക്കാൻ ഷോ ഓൺ ചെയ്യുക.",
+	"discover.titleLibrary.turnSeasonsOnHint": "തിരയൽ തുടങ്ങാൻ നിങ്ങൾക്ക് വേണ്ട സീസണുകൾ ഓണാക്കുക.",
 	"discover.leftovers.reason.seasons_differ": "പഴയ ആപ്പിന്റെ TMDB നമ്പർ വഴി മാത്രം കണ്ടെത്തി: ഇത് അതേ ഷോ ആണോ എന്ന് പരിശോധിച്ച് ഫയൽ നിങ്ങൾ തന്നെ പൊരുത്തപ്പെടുത്തുക",
 	"discover.calListRows.downloading": "ഡൗൺലോഡ് ചെയ്യുന്നു",
 	"discover.calListRows.needsAttention": "ശ്രദ്ധ വേണം",

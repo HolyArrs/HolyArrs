@@ -378,6 +378,8 @@ GET /mcp see
 GET /mediacover/{id}/{file} see
 GET /movie see
 GET /movie/lookup see
+GET /movie/lookup/imdb see
+GET /movie/lookup/tmdb see
 GET /movie/{id} see
 GET /moviefile see
 GET /moviefile/{id} see
