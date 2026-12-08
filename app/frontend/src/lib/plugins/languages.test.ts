@@ -25,8 +25,8 @@ describe('language pack cards', () => {
 
 describe('language packs card and focus', () => {
 	it('is one plugin card: counts packs and installed ones, English left out', () => {
-		expect(languageCard(new Set(['en', 'de', 'fr']), '', 'all', 'all')).toEqual({ n: 47, installed: 2 });
-		expect(languageCard(null, '', 'all', 'all')).toEqual({ n: 47, installed: 0 });
+		expect(languageCard(new Set(['en', 'de', 'fr']), '', 'all', 'all')).toEqual({ n: 49, installed: 2 });
+		expect(languageCard(null, '', 'all', 'all')).toEqual({ n: 49, installed: 0 });
 	});
 	it('shows the card when the search names a language or language packs, on the All tab only', () => {
 		expect(languageCard(null, 'GERM', 'all', 'all')).not.toBeNull();

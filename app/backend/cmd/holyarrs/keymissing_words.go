@@ -54,6 +54,8 @@ var keyNotInConfig = map[string]string{
 	"zh-tw":  "HolyArrs 在 /config 中找過，但沒有找到主金鑰。請檢查對應到 /config 的資料夾是否仍保存著 HolyArrs 的檔案，且沒有被移走。",
 	"bs":     "HolyArrs je tražio u /config i tamo nije pronašao glavni ključ. Provjeri da folder povezan na /config i dalje sadrži datoteke HolyArrsa i da nije premješten.",
 	"sl":     "HolyArrs je iskal v /config in tam ni našel glavnega ključa. Preveri, ali mapa, povezana na /config, še vedno vsebuje datoteke HolyArrs in ni bila premaknjena.",
+	"ml":     "HolyArrs /config-ൽ നോക്കിയെങ്കിലും അവിടെ മാസ്റ്റർ കീ കണ്ടെത്തിയില്ല. /config-ലേക്ക് മാപ്പ് ചെയ്ത ഫോൾഡറിൽ HolyArrs-ന്റെ ഫയലുകൾ ഇപ്പോഴും ഉണ്ടെന്നും അത് നീക്കിയിട്ടില്ലെന്നും പരിശോധിക്കുക.",
+	"te":     "HolyArrs /config‌లో వెతికింది, కానీ అక్కడ మాస్టర్ కీ కనబడలేదు. /config‌కు మ్యాప్ చేసిన ఫోల్డర్‌లో HolyArrs ఫైళ్లు ఇంకా ఉన్నాయని, దాన్ని వేరే చోటికి తరలించలేదని సరిచూడండి.",
 }
 
 // rightToLeft are the app languages written right to left.
