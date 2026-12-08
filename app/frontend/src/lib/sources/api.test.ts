@@ -176,3 +176,10 @@ describe('seed goal (#948)', () => {
 		expect((formBody(f).limits as { seed_goal: unknown }).seed_goal).toEqual({});
 	});
 });
+
+it('freeleech only is sent for torrent Torznab Sources and left out otherwise (#1289)', () => {
+	const on = { ...emptyForm(), freeleech_only: true };
+	expect((formBody(on).limits as { freeleech_only?: boolean }).freeleech_only).toBe(true);
+	expect(formBody({ ...on, protocol: 'usenet' as const }).limits).not.toHaveProperty('freeleech_only');
+	expect(formBody(emptyForm()).limits).not.toHaveProperty('freeleech_only');
+});

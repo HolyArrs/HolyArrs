@@ -33,6 +33,8 @@
 	"settings.sources.priority": "Prioritate",
 	"settings.sources.priorityHint": "1–50, cea mai mică merge prima și câștigă la egalitate",
 	"settings.sources.seeders": "Cei mai puțini seederi",
+	"settings.sources.freeleech": "Doar freeleech",
+	"settings.sources.freeleechHint": "Ia doar lansările pe care site-ul le marchează ca freeleech. Le poți alege în continuare manual pe celelalte.",
 	"settings.sources.tags": "Etichete",
 	"settings.sources.tagsHint": "O folosesc doar titlurile cu o etichetă potrivită",
 	"settings.sources.seedGoal": "Obiectiv de seeding",

@@ -514,9 +514,11 @@ type Item struct {
 	// ClaimedSeeders is the count the site gave, kept when trackers gave a different one (see realSeeders). nil: Seeders is still the site's.
 	ClaimedSeeders *int
 	Peers          *int
-	Published      time.Time
-	InfoHash       string
-	Files          int
+	// Freeleech: the site said the download does not count against the ratio.
+	Freeleech bool
+	Published time.Time
+	InfoHash  string
+	Files     int
 	// InfoURL is the release's own page on the Source; "" when it gives none.
 	InfoURL string
 	// TVDB, TMDb and IMDb are the ids the Source gives for the release's
@@ -759,6 +761,10 @@ func parseItems(body []byte, protocol string) ([]Item, error) {
 			case "peers":
 				if n, err := strconv.Atoi(a.Value); err == nil {
 					i.Peers = &n
+				}
+			case "downloadvolumefactor":
+				if f, err := strconv.ParseFloat(strings.TrimSpace(a.Value), 64); err == nil && f == 0 {
+					i.Freeleech = true
 				}
 			case "infohash":
 				if h := strings.ToLower(strings.TrimSpace(a.Value)); releasename.ValidInfoHash(h) {

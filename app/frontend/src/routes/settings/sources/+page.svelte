@@ -277,6 +277,10 @@
 					</Field>
 				{/if}
 			</div>
+			{#if form.protocol === 'torrent' && form.format === 'torznab'}
+				<label class="checkline"><input type="checkbox" bind:checked={form.freeleech_only} aria-describedby="so-free-hint" data-testid="so-freeleech" /><span>{t('settings.sources.freeleech')}</span></label>
+				<p class="hint" id="so-free-hint">{t('settings.sources.freeleechHint')}</p>
+			{/if}
 			<Field id="so-tags" label={t('settings.sources.tags')} hint={t('settings.sources.tagsHint')}>
 				<TagInput id="so-tags" bind:value={form.tags} describedby="so-tags-hint" testid="so-tags" />
 			</Field>

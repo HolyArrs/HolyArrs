@@ -33,6 +33,8 @@
 	"settings.sources.priority": "ลำดับความสำคัญ",
 	"settings.sources.priorityHint": "1–50 ค่าน้อยสุดมาก่อนและชนะเมื่อเสมอ",
 	"settings.sources.seeders": "ซีดน้อยสุด",
+	"settings.sources.freeleech": "เฉพาะ freeleech",
+	"settings.sources.freeleechHint": "รับเฉพาะรีลีสที่ไซต์ระบุว่าเป็น freeleech คุณยังเลือกรายการอื่นเองได้",
 	"settings.sources.tags": "แท็ก",
 	"settings.sources.tagsHint": "เฉพาะเรื่องที่มีแท็กตรงกันเท่านั้นที่ใช้",
 	"settings.sources.seedGoal": "เป้าหมายการซีด",

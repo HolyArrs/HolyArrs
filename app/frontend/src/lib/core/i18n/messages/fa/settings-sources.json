@@ -33,6 +33,8 @@
 	"settings.sources.priority": "اولویت",
 	"settings.sources.priorityHint": "1 تا 50، کمتر اول و در تساوی برنده است",
 	"settings.sources.seeders": "کمترین تعداد seeder",
+	"settings.sources.freeleech": "فقط freeleech",
+	"settings.sources.freeleechHint": "فقط انتشارهایی را می‌گیرد که سایت آن‌ها را freeleech علامت زده است. همچنان می‌توانید موارد دیگر را دستی انتخاب کنید.",
 	"settings.sources.tags": "برچسب‌ها",
 	"settings.sources.tagsHint": "فقط عنوان‌هایی با برچسب مطابق از آن استفاده می‌کنند",
 	"settings.sources.seedGoal": "هدف اشتراک‌گذاری",

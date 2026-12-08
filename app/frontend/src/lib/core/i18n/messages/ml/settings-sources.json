@@ -33,6 +33,8 @@
 	"settings.sources.priority": "മുൻഗണന",
 	"settings.sources.priorityHint": "1–50, കുറഞ്ഞത് ആദ്യം, സമനിലയിൽ ജയിക്കും",
 	"settings.sources.seeders": "കുറഞ്ഞ സീഡർമാർ",
+	"settings.sources.freeleech": "ഫ്രീലീച്ച് മാത്രം",
+	"settings.sources.freeleechHint": "സൈറ്റ് ഫ്രീലീച്ച് എന്ന് അടയാളപ്പെടുത്തുന്ന റിലീസുകൾ മാത്രം എടുക്കുന്നു. മറ്റുള്ളവ നിങ്ങൾക്ക് സ്വയം തിരഞ്ഞെടുക്കാം.",
 	"settings.sources.tags": "ടാഗുകൾ",
 	"settings.sources.tagsHint": "പൊരുത്തമുള്ള ടാഗുള്ള ടൈറ്റിലുകൾ മാത്രം ഇത് ഉപയോഗിക്കും",
 	"settings.sources.seedGoal": "സീഡിംഗ് ലക്ഷ്യം",

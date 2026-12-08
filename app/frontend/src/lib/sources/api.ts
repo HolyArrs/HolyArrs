@@ -21,6 +21,7 @@ export interface SourceForm {
 	hand_search: boolean;
 	kinds: string[];
 	min_seeders: number;
+	freeleech_only: boolean;
 	priority: number;
 	searches_per_window: number;
 	window_hours: number;
@@ -93,6 +94,7 @@ export function emptyForm(): SourceForm {
 		hand_search: true,
 		kinds: ['movie', 'tv', 'music'],
 		min_seeders: 1,
+		freeleech_only: false,
 		priority: 25,
 		searches_per_window: 0,
 		window_hours: 1,
@@ -130,6 +132,7 @@ export function formFrom(s: SourceView): SourceForm {
 		hand_search: s.use_for?.hand_search ?? false,
 		kinds: s.kinds ?? [],
 		min_seeders: s.min_seeders ?? 0,
+		freeleech_only: s.limits?.freeleech_only ?? false,
 		priority: s.priority,
 		searches_per_window: s.limits?.searches_per_window ?? 0,
 		window_hours: s.limits?.window_seconds ? s.limits.window_seconds / 3600 : 1,
@@ -210,6 +213,7 @@ export function formBody(f: SourceForm): Record<string, unknown> {
 			window_seconds: Math.round((Number(f.window_hours) || 0) * 3600),
 			gap_ms: Number(f.gap_ms) || 0,
 			timeout_ms: Math.round((Number(f.timeout_s) || 0) * 1000),
+			...(f.format === 'torznab' && f.protocol === 'torrent' && f.freeleech_only ? { freeleech_only: true } : {}),
 			seed_goal: f.protocol === 'torrent' || f.format === 'site' ? seedGoalOf(f) : {}
 		},
 		allow_local_network: f.allow_local_network,

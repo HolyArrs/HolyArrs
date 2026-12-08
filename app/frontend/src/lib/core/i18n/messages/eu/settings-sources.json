@@ -33,6 +33,8 @@
 	"settings.sources.priority": "Lehentasuna",
 	"settings.sources.priorityHint": "1–50, txikiena lehenik eta berdinketak irabazten ditu",
 	"settings.sources.seeders": "Gutxieneko emaileak (seeders)",
+	"settings.sources.freeleech": "Freeleech soilik",
+	"settings.sources.freeleechHint": "Guneak freeleech gisa markatzen dituen argitalpenak bakarrik hartzen ditu. Besteak eskuz aukera ditzakezu oraindik.",
 	"settings.sources.tags": "Etiketak",
 	"settings.sources.tagsHint": "Etiketa bat datorren izenburuek bakarrik erabiltzen dute",
 	"settings.sources.seedGoal": "Partekatze-helburua",
