@@ -18,13 +18,14 @@ func TestOneSourcePerSiteMigration(t *testing.T) {
 	}
 	body := func(name string) string { return fmt.Sprintf(`{\"name\":\"%s\"}`, name) }
 	err = old.Write(context.Background(), func(tx *sql.Tx) error {
+		prio := func(id int) int { return map[int]int{9: 10}[id] + 25 }
 		add := func(id int, name, url, side, sent, kinds, cats, limits, state string) error {
 			_, err := tx.Exec(`INSERT INTO sources(id,created_at,created_by,updated_at,updated_by,name,protocol,format,url,secret_ref,kinds,categories,limits,state,priority,extra)
-				VALUES(?,'t','{}','t','{}',?,'torrent','torznab',?,?,?,?,?,?,?,?)`, id, name, url, id, kinds, cats, limits, state, id,
+				VALUES(?,'t','{}','t','{}',?,'torrent','torznab',?,?,?,?,?,?,?,?)`, id, name, url, id, kinds, cats, limits, state, prio(id),
 				fmt.Sprintf(`{"old_app":"%s","old_app_indexer":"%s","old_app_name":"%s"}`, side, body(sent), name))
 			return err
 		}
-		for id := 1; id <= 7; id++ {
+		for id := 1; id <= 9; id++ {
 			if _, err := tx.Exec(`INSERT INTO secrets(id,created_at,created_by,updated_at,updated_by,kind,value) VALUES(?,'t','{}','t','{}','source_api_key','v1:synthetic')`, id); err != nil {
 				return err
 			}
@@ -38,6 +39,8 @@ func TestOneSourcePerSiteMigration(t *testing.T) {
 			add(5, "C (Prowlarr)", "http://p/3/api", "sonarr", "C (Prowlarr)", `["tv"]`, `{"tv":[5000]}`, `{}`, "enabled"),
 			add(6, "C (Prowlarr) (movies)", "http://p/3/api", "radarr", "C (Prowlarr)", `["movie"]`, `{"movie":[2000]}`, `{}`, "enabled"),
 			add(7, "C (Prowlarr) (music)", "http://p/3/api", "lidarr", "C (Prowlarr)", `["music"]`, `{"music":[3000]}`, `{}`, "enabled"),
+			add(8, "D (Prowlarr)", "http://p/4/api", "sonarr", "D (Prowlarr)", `["tv"]`, `{"tv":[5000]}`, `{}`, "enabled"),
+			add(9, "D (Prowlarr) (movies)", "http://p/4/api", "radarr", "D (Prowlarr)", `["movie"]`, `{"movie":[2000]}`, `{}`, "enabled"),
 		} {
 			if err != nil {
 				return err
@@ -80,16 +83,16 @@ func TestOneSourcePerSiteMigration(t *testing.T) {
 		return out
 	}
 	for _, c := range []struct{ query, want string }{
-		{"SELECT id||' '||name FROM sources ORDER BY id", "1 A (Prowlarr);3 B (Prowlarr);4 B (Prowlarr) (movies);5 C (Prowlarr);"},
+		{"SELECT id||' '||name FROM sources ORDER BY id", "1 A (Prowlarr);3 B (Prowlarr);4 B (Prowlarr) (movies);5 C (Prowlarr);8 D (Prowlarr);9 D (Prowlarr) (movies);"},
 		{"SELECT kinds||' '||categories||' '||limits||' '||priority||' '||state||' '||secret_ref FROM sources WHERE id = 1",
-			`["movie","tv"] {"movie":[2000],"tv":[5000]} {"seed_goal":{"minutes":60,"pack_minutes":240}} 1 enabled 1;`},
+			`["movie","tv"] {"movie":[2000],"tv":[5000]} {"seed_goal":{"minutes":60,"pack_minutes":240}} 25 enabled 1;`},
 		{"SELECT json_extract(extra,'$.old_app')||' '||json_extract(extra,'$.old_app_id_sonarr')||' '||json_extract(extra,'$.old_app_merged')||' '||json_extract(extra,'$.old_app_name')||' '||json_extract(json_extract(extra,'$.old_app_sonarr'),'$.name') FROM sources WHERE id = 1",
 			"radarr 2 2 A (Prowlarr) A (Prowlarr);"},
 		{"SELECT kinds||' '||json_extract(extra,'$.old_app_id_radarr')||' '||json_extract(extra,'$.old_app_id_lidarr')||' '||json_extract(extra,'$.old_app_merged') FROM sources WHERE id = 5",
 			`["movie","music","tv"] 6 7 6,7;`},
 		{"SELECT source_id FROM releases", "1;1;"},
 		{"SELECT source_id FROM source_calls", "1;1;"},
-		{"SELECT id FROM secrets ORDER BY id", "1;3;4;5;"},
+		{"SELECT id FROM secrets ORDER BY id", "1;3;4;5;8;9;"},
 		{"SELECT count(*) FROM sources WHERE json_extract(extra,'$.old_app_indexer') IS NOT NULL", "0;"},
 	} {
 		if got := rows(c.query); got != c.want {

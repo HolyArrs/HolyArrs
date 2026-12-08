@@ -3,8 +3,8 @@
 -- serves every kind (#1748). A Source now keeps each app's entry under
 -- old_app_<app>. A folded app keeps the id it knows under old_app_id_<app>,
 -- and the ids folded away stay under old_app_merged for History. A pair a
--- person set up differently (one paused by hand, other tags, Downloader,
--- proxy, languages or limits) is left as two.
+-- person set up differently (one paused by hand, other priority, use, least
+-- seeders, tags, Downloader, proxy, languages or limits) is left as two.
 
 UPDATE sources SET extra = json_remove(json_set(extra, '$.old_app_' || json_extract(extra, '$.old_app'),
         coalesce(json_extract(extra, '$.old_app_indexer'), 'null')), '$.old_app_indexer')
@@ -36,6 +36,7 @@ SELECT p.dup, p.keep, p.side, d.name, coalesce(json_extract(d.extra, '$.old_app_
 FROM pairs p JOIN sources d ON d.id = p.dup JOIN sources k ON k.id = p.keep
 WHERE p.dup <> p.keep
     AND (d.state = 'disabled') = (k.state = 'disabled')
+    AND d.priority = k.priority AND d.use_for = k.use_for AND d.min_seeders IS k.min_seeders
     AND d.tags = k.tags AND d.downloader_id IS k.downloader_id
     AND d.proxy_url = k.proxy_url AND d.proxy_allow_local_network = k.proxy_allow_local_network
     AND d.allow_local_network = k.allow_local_network
