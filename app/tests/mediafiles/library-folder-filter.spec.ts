@@ -5,14 +5,15 @@ const title = (id: number, kind: string, name: string, folders: number[]) => ({
 	stage: 'released', gate_open: true, gate_reason: '', artwork: [], slots: [],
 	versions: folders.map((folder, i) => ({ id: id * 10 + i, main: !i, label: `Version ${i + 1}`, library_folder_id: folder }))
 });
-const titles = [title(1, 'movie', 'Amber Harbour', [10, 10]), title(2, 'movie', 'Night Market', [20]), title(3, 'movie', 'Signal Hill', [10, 20]), title(4, 'movie', 'Unassigned', []), title(5, 'show', 'Cedar Park', [30]), title(6, 'show', 'Broad Street', [40]), title(7, 'artist', 'One Artist', [50])];
+const titles = [title(1, 'movie', 'Amber Harbour', [10, 10]), title(2, 'movie', 'Night Market', [20]), title(3, 'movie', 'Signal Hill', [10, 20]), title(4, 'movie', 'Unassigned', []), title(5, 'show', 'Cedar Park', [30]), title(6, 'show', 'Broad Street', [40]), title(7, 'artist', 'One Artist', [50]), title(8, 'artist', 'Two Artist', [60])];
 const folders = [
 	{ id: 10, kind: 'movie', label: 'Movies', path: '/movies' },
 	{ id: 20, kind: 'movie', label: 'Anime movies', path: '/anime-movies' },
 	{ id: 21, kind: 'movie', label: '', path: '/archive/' + 'a-very-long-library-folder-name-'.repeat(6) },
 	{ id: 30, kind: 'show', label: 'Shows', path: '/shows' },
 	{ id: 40, kind: 'show', label: 'Anime shows', path: '/anime-shows' },
-	{ id: 50, kind: 'artist', label: 'Music', path: '/music' }
+	{ id: 50, kind: 'music', label: 'Music', path: '/music' },
+	{ id: 60, kind: 'music', label: 'Lossless', path: '/lossless' }
 ];
 
 test('folder choices count titles and survive reload, saved filters and kind changes', async ({ page }) => {
@@ -80,7 +81,9 @@ test('folder choices count titles and survive reload, saved filters and kind cha
 	await expect(page.locator('.library [data-title-id="6"]')).toBeVisible();
 	await page.goto('/library?kind=artist');
 	await page.getByRole('button', { name: /Sort.*filter/i }).first().click();
-	await expect(group).toHaveCount(0);
+	await group.getByRole('button', { name: /^Lossless/ }).click();
+	await expect(cards).toHaveCount(1);
+	await expect(page.locator('.library [data-title-id="8"]')).toBeVisible();
 	await page.goto('/library?kind=movie&folder=999');
 	await expect(cards).toHaveCount(0);
 	await page.getByRole('button', { name: /Sort.*filter/i }).first().click();
@@ -88,7 +91,8 @@ test('folder choices count titles and survive reload, saved filters and kind cha
 	await expect(cards).toHaveCount(4);
 	role = 'member';
 	const before = folderReads;
-	await page.goto('/library?kind=movie');
+	// A manager's filtered link opens the whole shelf for someone who cannot manage the Library.
+	await page.goto('/library?kind=movie&folder=20');
 	await expect(cards).toHaveCount(4);
 	await page.getByRole('button', { name: /Sort.*filter/i }).first().click();
 	await expect(group).toHaveCount(0);

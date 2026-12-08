@@ -363,6 +363,8 @@
 	"mediafiles.copy.versionName": "Όνομα παραλλαγής",
 	"mediafiles.copy.pickRules": "Κανόνες επιλογής",
 	"mediafiles.copy.libraryFolder": "Φάκελος βιβλιοθήκης",
+	"mediafiles.sortFilter.anyFolder": "Οποιοσδήποτε φάκελος",
+	"mediafiles.sortFilter.folderId": "Φάκελος βιβλιοθήκης {id}",
 	"mediafiles.copy.editionWish": "Έκδοση που θέλετε",
 	"mediafiles.copy.optional": "(προαιρετικό)",
 	"mediafiles.copy.editionExample": "Theatrical",

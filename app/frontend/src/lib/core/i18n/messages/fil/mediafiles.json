@@ -363,6 +363,8 @@
 	"mediafiles.copy.versionName": "Pangalan ng Bersyon",
 	"mediafiles.copy.pickRules": "Mga panuntunan sa pagpili",
 	"mediafiles.copy.libraryFolder": "Library folder",
+	"mediafiles.sortFilter.anyFolder": "Kahit anong folder",
+	"mediafiles.sortFilter.folderId": "Library folder {id}",
 	"mediafiles.copy.editionWish": "Edisyong gusto",
 	"mediafiles.copy.optional": "(opsyonal)",
 	"mediafiles.copy.editionExample": "Theatrical",

@@ -37,7 +37,7 @@
 		onclose: () => void;
 	};
 	let { kind, sort, filter, counts, askers, series, folders, subsTitles, anyoneWatched, loaded, myId, canManage, anyPart, deletedCount, groupSets = $bindable(), phone, view, sizeItems, foot, setSort, setFilter, syncUrl, onclose }: Props = $props();
-	const folderChoices = $derived(folders.filter((f) => kind === 'all' || f.kind === kind).toSorted((a, b) => (a.label || a.path).localeCompare(b.label || b.path)));
+	const folderChoices = $derived(folders.filter((f) => kind === 'all' || f.kind === (kind === 'artist' ? 'music' : kind)).toSorted((a, b) => (a.label || a.path).localeCompare(b.label || b.path)));
 
 	// Counts stay blank until the Library has loaded, so a 0 only ever means 0.
 	const countHint = (n: number) => (loaded ? String(n) : undefined);

@@ -363,6 +363,8 @@
 	"mediafiles.copy.versionName": "Versjonsnavn",
 	"mediafiles.copy.pickRules": "Valgregler",
 	"mediafiles.copy.libraryFolder": "Bibliotekmappe",
+	"mediafiles.sortFilter.anyFolder": "Alle mapper",
+	"mediafiles.sortFilter.folderId": "Bibliotekmappe {id}",
 	"mediafiles.copy.editionWish": "Ønsket utgave",
 	"mediafiles.copy.optional": "(valgfritt)",
 	"mediafiles.copy.editionExample": "Kino",

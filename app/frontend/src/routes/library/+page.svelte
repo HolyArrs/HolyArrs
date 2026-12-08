@@ -67,7 +67,7 @@
 	$effect(() => {
 		const p = params();
 		kind = readKind(p.get('kind'));
-		filter = readFilter(p);
+		filter = canManage ? readFilter(p) : { ...readFilter(p), folder: 0 };
 		sort = readSort(p, kind);
 		q = p.get('q')?.slice(0, 256) ?? '';
 		groupSets = p.get('group') === 'series';

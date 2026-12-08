@@ -363,6 +363,8 @@
 	"mediafiles.copy.versionName": "版本名稱",
 	"mediafiles.copy.pickRules": "挑選規則",
 	"mediafiles.copy.libraryFolder": "媒體庫資料夾",
+	"mediafiles.sortFilter.anyFolder": "任何資料夾",
+	"mediafiles.sortFilter.folderId": "媒體庫資料夾 {id}",
 	"mediafiles.copy.editionWish": "想要的剪輯版",
 	"mediafiles.copy.optional": "（可選）",
 	"mediafiles.copy.editionExample": "Theatrical",
