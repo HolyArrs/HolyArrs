@@ -13,6 +13,8 @@
 	"settings.naming.holdingDays": "احتفظ بالملفات المحذوفة مدة (أيام)",
 	"settings.naming.holdingTitle": "الملفات المحذوفة والمستبدَلة تنتظر في .holyarrs-replaced داخل مجلد المكتبة الخاص بها، ثم تُزال نهائيًا.",
 	"settings.naming.holdingHint": "الملفات المحذوفة تنتظر أولًا في .holyarrs-replaced؛ والقيمة 0 تبقيها",
+	"settings.naming.deleteAtOnce": "حذف الملفات فورًا",
+	"settings.naming.deleteAtOnceHint": "تُزال الملفات المحذوفة والمستبدلة نهائيًا، بلا مجلد احتجاز ولا تراجع",
 	"settings.naming.scanLimit": "مجلدات تُقرأ في كل مسح للمكتبة",
 	"settings.naming.scanLimitHint": "المكتبات الكبيرة تُمسح على أجزاء",
 	"settings.naming.musicScanLimit": "مجلدات فنانين تُقرأ في كل مسح للموسيقى",

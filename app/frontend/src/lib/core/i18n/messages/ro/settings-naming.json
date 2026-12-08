@@ -13,6 +13,8 @@
 	"settings.naming.holdingDays": "Păstrează fișierele șterse (zile)",
 	"settings.naming.holdingTitle": "Fișierele șterse și înlocuite așteaptă în .holyarrs-replaced, în Dosarul lor de bibliotecă, apoi sunt eliminate definitiv.",
 	"settings.naming.holdingHint": "Fișierele șterse așteaptă mai întâi în .holyarrs-replaced; 0 le păstrează",
+	"settings.naming.deleteAtOnce": "Șterge fișierele imediat",
+	"settings.naming.deleteAtOnceHint": "Fișierele șterse și înlocuite sunt eliminate definitiv, fără dosar de așteptare și fără anulare",
 	"settings.naming.scanLimit": "Dosare citite la fiecare scanare a bibliotecii",
 	"settings.naming.scanLimitHint": "Bibliotecile mai mari se scanează pe părți",
 	"settings.naming.musicScanLimit": "Dosare de artiști citite la fiecare scanare de muzică",

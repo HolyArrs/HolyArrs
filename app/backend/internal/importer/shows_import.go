@@ -159,7 +159,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			e.Ref.AirDay = *it.AirDay
 		}
 		if it.Name != nil {
-			e.Name = *it.Name
+			e.Name, e.Ref.Name = *it.Name, *it.Name
 		}
 		if ss := slots[e.SlotID]; ss != nil && (ss.live || dryRun) {
 			e.Wanted = true
@@ -761,10 +761,10 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 		if database.Get(ctx, im.Store.Read(), "files", oldID, &f) != nil || f.State != "replaced" {
 			continue
 		}
-		e := &domain.Event{Actor: by, Kind: "file_replaced", TitleID: &titleID, SlotID: &firstSlot, DownloadID: &dlID,
-			Summary: "Replaced " + fileName(f) + " with a better copy", Data: map[string]any{"old_file_id": oldID, "new_file_id": newID, "moved_to": replacedTo[oldID], "from": oldRels[oldID]},
-			GroupKey: group}
+		e := &domain.Event{Actor: by, Kind: "file_replaced", TitleID: &titleID, SlotID: &firstSlot, DownloadID: &dlID, GroupKey: group,
+			Summary: "Replaced " + fileName(f) + " with a better copy", Data: map[string]any{"old_file_id": oldID, "new_file_id": newID, "moved_to": replacedTo[oldID], "from": oldRels[oldID]}}
 		im.upgradeFacts(ctx, e.Data, oldID, newID)
+		dropReplaced(ctx, im.Store, oldID, e.Data, by)
 		if im.Store.AddEvent(ctx, e) == nil {
 			im.publish("event", e)
 		}

@@ -123,7 +123,11 @@ func (s *Searcher) showSearchSlots(ctx context.Context, rel domain.Release) (out
 			continue
 		}
 		if c, err := s.loadSlot(ctx, sl.ID); err == nil && c.cur != nil && !gainsAdvised(jr, c, ups[sl.ID]) {
-			skipped = append(skipped, e.Label()+" already has a copy as good")
+			why := mediafiles.GainsWhy(jr, c.pr.Body, c.cur)
+			if why == "" {
+				why = "already has a copy as good"
+			}
+			skipped = append(skipped, e.Label()+" "+why)
 			continue
 		}
 		out = append(out, sl.ID)

@@ -11,7 +11,7 @@ import { dateTime } from '../core/format.ts';
 
 type Bits = Pick<DownloadRow, 'phase' | 'state' | 'progress'>;
 
-export type BarTone = 'go' | 'queued' | 'held' | 'bad';
+export type BarTone = 'go' | 'done' | 'queued' | 'held' | 'bad';
 
 export interface Totals {
 	/** Bytes per second across every download. */
@@ -35,7 +35,7 @@ export function inHistory(r: Bits): boolean {
 	return s === 'done' || s === 'seeding' || s === 'failed';
 }
 
-/** Colours a Queue bar: green taking in data or importing, blue queued, amber paused or stalled, red a problem. */
+/** Colours a row: blue taking in data, checking or importing, green done or seeding, grey queued, amber paused or stalled, red a problem. */
 export function barTone(r: Bits): BarTone {
 	switch (stageOf(r)) {
 		case 'queued':
@@ -46,6 +46,9 @@ export function barTone(r: Bits): BarTone {
 		case 'decide':
 		case 'failed':
 			return 'bad';
+		case 'done':
+		case 'seeding':
+			return 'done';
 	}
 	return 'go';
 }

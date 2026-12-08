@@ -4,7 +4,6 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
-	"encoding/xml"
 	"errors"
 	"fmt"
 	"io"
@@ -27,7 +26,6 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/doctor"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
-
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/secrets"
 )
 
@@ -736,7 +734,7 @@ func (l *Linker) Test(ctx context.Context, m domain.MediaServer) (string, error)
 					Name    string `xml:"friendlyName,attr"`
 					Version string `xml:"version,attr"`
 				}
-				if xml.Unmarshal(b, &root) == nil && root.Name != "" {
+				if outbound.UnmarshalXML(b, &root) == nil && root.Name != "" {
 					res = strings.TrimSpace(root.Name + " " + strings.SplitN(root.Version, "-", 2)[0])
 				}
 			}

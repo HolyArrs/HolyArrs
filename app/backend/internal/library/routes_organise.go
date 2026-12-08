@@ -403,7 +403,7 @@ func (h *OrganiseHandlers) putFileRules(w http.ResponseWriter, r *http.Request) 
 		return
 	}
 	was, saved := fr.IDFiles, fr
-	if !webserver.Decode(w, r, &fr, `send any of {"holding_days","min_free_mb","skip_free_space_check","unkeep_deleted_movies","unkeep_deleted_episodes","look_again_deleted_movies","look_again_deleted_episodes","id_files"}`) {
+	if !webserver.Decode(w, r, &fr, `send any of {"holding_days","delete_at_once","min_free_mb","skip_free_space_check","unkeep_deleted_movies","unkeep_deleted_episodes","look_again_deleted_movies","look_again_deleted_episodes","id_files"}`) {
 		return
 	}
 	// The two deleted-file switches of a kind are one choice: a caller that

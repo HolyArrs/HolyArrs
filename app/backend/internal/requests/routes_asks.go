@@ -1,6 +1,7 @@
 package requests
 
 import (
+	"context"
 	"errors"
 	"log"
 	"net/http"
@@ -29,6 +30,9 @@ type AskHandlers struct {
 	PartOff func(w http.ResponseWriter, kind string) bool
 	// SeenArtists lets the picture route serve the artists of listed asks.
 	SeenArtists func(vs []View)
+	// Progress adds up the downloads of these ids: approvers see it on every ask,
+	// the person who asked on their own.
+	Progress func(ctx context.Context, downloadIDs []int64) (*domain.DownloadProgress, error)
 	// MusicError and ShowError answer the music and show refusals.
 	MusicError, ShowError func(w http.ResponseWriter, err error)
 }
@@ -184,6 +188,8 @@ func (h *AskHandlers) listAsks(w http.ResponseWriter, r *http.Request) {
 	off, _ := strconv.Atoi(r.URL.Query().Get("offset"))
 	vs = vs[min(max(off, 0), len(vs)):]
 	vs = vs[:min(len(vs), askLimitParam(r, 200))]
+	// Only the page sent: approvers see progress on every ask, others on their own.
+	h.addDownloads(r.Context(), vs, mayApprove(r))
 	webserver.WriteJSON(w, http.StatusOK, map[string]any{"asks": vs, "counts": counts, "total": total})
 }
 
@@ -208,7 +214,9 @@ func (h *AskHandlers) askByID(w http.ResponseWriter, r *http.Request) (View, boo
 
 func (h *AskHandlers) getAsk(w http.ResponseWriter, r *http.Request) {
 	if v, ok := h.askByID(w, r); ok {
-		webserver.WriteJSON(w, http.StatusOK, v)
+		vs := []View{v}
+		h.addDownloads(r.Context(), vs, mayApprove(r))
+		webserver.WriteJSON(w, http.StatusOK, vs[0])
 	}
 }
 
