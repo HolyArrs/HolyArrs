@@ -167,7 +167,11 @@ func (e *NoDownloaderError) Error() string { return sources.NoDownloader(e.Proto
 type RestingError struct {
 	Msg   string
 	Until time.Time
+	err   error // the failed sends, when the rest started with this grab
 }
+
+// Unwrap keeps the failed sends readable to the checks that look for them.
+func (e *RestingError) Unwrap() error { return e.err }
 
 func (e *RestingError) Error() string { return e.Msg }
 

@@ -102,55 +102,6 @@ func (m *Manager) HandleGrab(ctx context.Context, r *jobs.Run) error {
 	return nil
 }
 
-// staleGrab is a grab whose choice is gone: the Slot is no longer chosen for
-// the Release. Retrying never helps.
-type staleGrab struct{ msg string }
-
-func (e staleGrab) Error() string { return e.msg }
-
-func (staleGrab) Final() bool { return true }
-
-func (e releaseRefused) Error() string { return e.msg }
-
-func (releaseRefused) Final() bool { return true }
-
-func (g grabFailed) Error() string {
-	s := make([]string, len(g))
-	for i, e := range g {
-		s[i] = e.Error()
-	}
-	return strings.Join(s, "; ")
-}
-
-// linkRefused finds a refusal of the Release link's address in err, also
-// inside the failures of several Downloaders.
-func linkRefused(err error) (releaseRefused, bool) {
-	var g grabFailed
-	if errors.As(err, &g) {
-		for _, e := range g {
-			if rr, ok := linkRefused(e); ok {
-				return rr, true
-			}
-		}
-		return releaseRefused{}, false
-	}
-	var rr releaseRefused
-	if errors.As(err, &rr) && (rr == errLinkLocal || rr == errLinkOtherLocal) {
-		return rr, true
-	}
-	return releaseRefused{}, false
-}
-
-func (g grabFailed) Final() bool {
-	for _, e := range g {
-		var rr releaseRefused
-		if !errors.As(e, &rr) {
-			return false
-		}
-	}
-	return len(g) > 0
-}
-
 // Grab sends a Release to a Downloader for its protocol (by priority, equal
 // ones in turn, resting ones skipped), records the Download and moves the Slot
 // to downloading.
@@ -318,6 +269,7 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 			tryNext = false
 		}
 		var fails []error
+		var failed []int64 // the Downloaders that did not answer
 		for i := 0; dl == nil && i < len(dls); i++ {
 			if i > 0 && !tryNext {
 				break
@@ -329,6 +281,9 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 					return 0, err
 				}
 				fails = append(fails, err)
+				if unreachable(err) {
+					failed = append(failed, d.ID)
+				}
 				continue
 			}
 			dl = &domain.Download{DownloaderID: d.ID, ReleaseID: &rel.ID, SlotIDs: []int64{slotID}, ExternalID: ext, State: "sent",
@@ -338,6 +293,12 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 			}
 		}
 		if dl == nil {
+			// None of them answered, so each started a rest: wait for the first one back.
+			if len(failed) == len(fails) {
+				if until := m.firstBackNow(ctx, failed, now); !until.IsZero() {
+					return 0, &RestingError{Msg: grabFailed(fails).Error(), Until: until, err: grabFailed(fails)}
+				}
+			}
 			return 0, grabFailed(fails)
 		}
 	}
@@ -798,16 +759,4 @@ func sourceDownloader(ctx context.Context, db database.Querier, rel domain.Relea
 		}
 	}
 	return nil
-}
-
-// firstBack is when the first resting Downloader of list takes sends again;
-// zero when none of them is resting.
-func firstBack(list []domain.Downloader, now time.Time) time.Time {
-	var first time.Time
-	for _, d := range list {
-		if d.BackoffUntil != nil && d.BackoffUntil.After(now) && (first.IsZero() || d.BackoffUntil.Before(first)) {
-			first = *d.BackoffUntil
-		}
-	}
-	return first
 }
