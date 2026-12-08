@@ -8,10 +8,12 @@ export function readFilter(p: Pick<URLSearchParams, 'get'>): FilterState {
 	const kept = p.get('kept') as Kept;
 	const asker = p.get('requester');
 	const series = Number(p.get('series'));
+	const folder = Number(/^[1-9]\d*$/.test(p.get('folder') ?? '') ? p.get('folder') : 0);
 	// Codecs are known for movies only; subtitles for movies and TV shows (never Music).
 	const k = p.get('kind');
 	const codec = p.get('codec') ?? '';
 	return {
+		folder: Number.isSafeInteger(folder) ? folder : 0,
 		codec: k === 'movie' && codec !== 'all' && (copyCodecs as readonly string[]).includes(codec) ? codec : '',
 		subs: (k === 'movie' || k === 'show') && p.get('subs') === 'missing',
 		watched: k !== 'artist' && p.get('watched') === 'anyone',

@@ -18,6 +18,7 @@
 		counts: ReturnType<typeof filterCounts>;
 		askers: { id: number; name: string }[];
 		series: MovieCollection[];
+		folders: { id: number; kind: string; label: string; path: string }[];
 		subsTitles: Set<number> | null;
 		anyoneWatched: Set<number> | null;
 		loaded: boolean;
@@ -35,7 +36,8 @@
 		syncUrl: () => void;
 		onclose: () => void;
 	};
-	let { kind, sort, filter, counts, askers, series, subsTitles, anyoneWatched, loaded, myId, canManage, anyPart, deletedCount, groupSets = $bindable(), phone, view, sizeItems, foot, setSort, setFilter, syncUrl, onclose }: Props = $props();
+	let { kind, sort, filter, counts, askers, series, folders, subsTitles, anyoneWatched, loaded, myId, canManage, anyPart, deletedCount, groupSets = $bindable(), phone, view, sizeItems, foot, setSort, setFilter, syncUrl, onclose }: Props = $props();
+	const folderChoices = $derived(folders.filter((f) => kind === 'all' || f.kind === kind).toSorted((a, b) => (a.label || a.path).localeCompare(b.label || b.path)));
 
 	// Counts stay blank until the Library has loaded, so a 0 only ever means 0.
 	const countHint = (n: number) => (loaded ? String(n) : undefined);
@@ -65,6 +67,14 @@
 		{/if}
 	</section>
 	<section class="sf-col sf-filter" aria-label={t('mediafiles.sortFilter.filter')}>
+		{#if canManage && (folderChoices.length > 1 || filter.folder)}
+			<h3 class="sf-h">{t('mediafiles.copy.libraryFolder')}</h3>
+			<div class="sf-chips sf-folders" role="group" aria-label={t('mediafiles.copy.libraryFolder')}>
+				<Chip label={t('mediafiles.sortFilter.anyFolder')} selected={!filter.folder} onclick={() => setFilter({ folder: 0 })} />
+				{#each folderChoices as f (f.id)}<Chip label={f.label || f.path} count={loaded ? (counts.folders.get(f.id) ?? 0) : undefined} selected={filter.folder === f.id} onclick={() => setFilter({ folder: filter.folder === f.id ? 0 : f.id })} />{/each}
+				{#if filter.folder && !folderChoices.some((f) => f.id === filter.folder)}<Chip label={t('mediafiles.sortFilter.folderId', { id: filter.folder })} count={loaded ? 0 : undefined} selected onclick={() => setFilter({ folder: 0 })} />{/if}
+			</div>
+		{/if}
 		<h3 class="sf-h">{t('mediafiles.col.status')}</h3>
 		<div class="sf-chips">
 			{#each filters.filter(([f]) => f !== 'file_missing' || counts.status[f] || filter.status === f) as [f, label] (f)}<span class="sf-chip t-{f}"><Chip {label} count={loaded ? counts.status[f] : undefined} selected={filter.status === f} onclick={() => setFilter({ status: f })} /></span>{/each}
@@ -146,6 +156,9 @@
 	.sf-dir { margin: 10px 8px 4px; }
 	.sf-dir :global(.ui-seg) { width: 100%; }
 	.sf-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+	.sf-folders :global(.ui-chip) { max-width: 100%; }
+	.sf-folders :global(.main) { min-width: 0; }
+	.sf-folders :global(bdi) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	/* A status chip carries its status colour as a dot, the same colours the rows use. */
 	.sf-chip { display: inline-flex; }
 	.sf-chip:not(.t-all) :global(.main)::before { content: ''; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--dot, var(--text-faint)); }

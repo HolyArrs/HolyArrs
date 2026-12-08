@@ -31,9 +31,10 @@ type gridTitle struct {
 }
 
 type gridVersion struct {
-	ID    int64  `json:"id"`
-	Label string `json:"label"`
-	Main  bool   `json:"main"`
+	ID              int64  `json:"id"`
+	Label           string `json:"label"`
+	Main            bool   `json:"main"`
+	LibraryFolderID int64  `json:"library_folder_id"`
 }
 
 type gridSlot struct {
@@ -69,7 +70,7 @@ type gridSeason struct {
 func gridOf(v discover.TitleView) gridTitle {
 	g := gridTitle{TitleView: v, Versions: make([]gridVersion, 0, len(v.Versions)), Slots: make([]gridSlot, 0, len(v.Slots))}
 	for _, x := range v.Versions {
-		g.Versions = append(g.Versions, gridVersion{ID: x.ID, Label: x.Label, Main: x.Main})
+		g.Versions = append(g.Versions, gridVersion{ID: x.ID, Label: x.Label, Main: x.Main, LibraryFolderID: x.LibraryFolderID})
 	}
 	for _, s := range v.Slots {
 		o := gridSlot{ID: s.ID, State: s.State, StateLabel: s.StateLabel, Reason: s.Reason, Download: s.Download}

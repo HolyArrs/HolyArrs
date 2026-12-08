@@ -797,6 +797,20 @@ func TestKidRatingLookupsAtMostFour(t *testing.T) {
 func TestFilteredTitleGridKeepsViewerLimits(t *testing.T) {
 	k := newKidRig(t)
 	path := "/api/v1/titles?grid=1&q=iron"
-	sameNames(t, "member search", namesIn(t, string(k.ana.call("GET", path, "", 200)), "titles"), "Iron Verdict")
+	member := k.ana.call("GET", path, "", 200)
+	sameNames(t, "member search", namesIn(t, string(member), "titles"), "Iron Verdict")
+	var rows struct {
+		Titles []TitleView `json:"titles"`
+	}
+	if err := json.Unmarshal(member, &rows); err != nil {
+		t.Fatal(err)
+	}
+	for _, title := range rows.Titles {
+		for _, version := range title.Versions {
+			if version.LibraryFolderID != 0 {
+				t.Fatalf("member received a Library folder ID: %d", version.LibraryFolderID)
+			}
+		}
+	}
 	sameNames(t, "kid search", namesIn(t, string(k.kai.call("GET", path, "", 200)), "titles"))
 }

@@ -44,7 +44,6 @@
 	let lastOpenedId = $state<number | null>(null);
 	let list = $state<ReturnType<typeof LibraryList>>();
 	let myId = $state<number | undefined>();
-
 	function params() {
 		return (page.shallow?.url ?? page.url).searchParams;
 	}
@@ -81,6 +80,7 @@
 		set('kept', filter.kept === 'any' ? null : filter.kept);
 		set('requester', filter.asker === 'anyone' ? null : filter.asker);
 		set('series', filter.series ? String(filter.series) : null);
+		set('folder', filter.folder ? String(filter.folder) : null);
 		set('codec', filter.codec || null);
 		set('subs', filter.subs ? 'missing' : null);
 		set('watched', filter.watched ? 'anyone' : null);
@@ -294,7 +294,6 @@
 		saveSort(myId ?? session.s?.id, kind, sort);
 		syncUrl();
 	}
-
 	// Saved filters, per member and library.
 	let saved = $state<SavedFilter[]>([]);
 	$effect(() => {
@@ -322,8 +321,7 @@
 		saved = saved.filter((s) => s.name !== name);
 		saveSaved(myId, kind, saved);
 	}
-	const sameFilter = (a: FilterState, b: FilterState) => a.status === b.status && a.kept === b.kept && a.asker === b.asker && a.series === b.series && (a.codec ?? '') === (b.codec ?? '') && !!a.subs === !!b.subs && !!a.watched === !!b.watched;
-
+	const sameFilter = (a: FilterState, b: FilterState) => a.status === b.status && a.kept === b.kept && a.asker === b.asker && a.series === b.series && (a.codec ?? '') === (b.codec ?? '') && !!a.subs === !!b.subs && !!a.watched === !!b.watched && (a.folder ?? 0) === (b.folder ?? 0);
 	// Counts stay blank until the Library has loaded, so a 0 only ever means 0.
 	const countHint = (n: number) => (loaded ? String(n) : undefined);
 	// Add only adds. Everything that looks after the Library is in Tools (people are found by the search, movie series by Group by series, and held files are on Downloads).
@@ -355,6 +353,7 @@
 	let deleteDialog = $state<HTMLDialogElement | null>(null);
 	let rules = $state<{ id: number; name: string; kinds: string[] }[]>([]);
 	let folders = $state<{ id: number; path: string; kind: string; label: string }[]>([]);
+	function loadFolders() { return api.get<{ library_folders: typeof folders }>('/library-folders').then((r) => (folders = r.library_folders)).catch(() => {}); }
 	const pickedShown = $derived(shown.filter((t) => picked.has(t.id)));
 	const allPicked = $derived(shown.length > 0 && pickedShown.length === shown.length);
 	const deleteWord = $derived(deleteIds.length === 1 ? (titles.find((t) => t.id === deleteIds[0])?.name ?? tr('library.page.oneTitle')) : tr('library.page.nTitles', { n: deleteIds.length.toLocaleString(appLocale()) }));
@@ -367,7 +366,7 @@
 	function startSelecting(id?: number) {
 		selecting = true;
 		picked = new Set(id === undefined ? [] : [id]);
-		if (!folders.length) void api.get<{ library_folders: typeof folders }>('/library-folders').then((r) => (folders = r.library_folders)).catch(() => {});
+		if (!folders.length) void loadFolders();
 		if (!rules.length) void api.get<{ pick_rules: { id: number; name: string; kinds: string[] }[] }>('/pick-rules').then((r) => (rules = r.pick_rules)).catch(() => {});
 	}
 	function stopSelecting() {
@@ -622,7 +621,6 @@
 	function selectKey(e: KeyboardEvent) {
 		if (selecting && e.key === 'Escape' && !deleteDialog?.open) stopSelecting();
 	}
-
 	function progressText(t: TitleView): string {
 		if (t.kind === 'show') return showProgress(t.show);
 		if (t.kind === 'artist') return artistProgress(t.artist);
@@ -713,6 +711,7 @@
 	}
 	onMount(() => {
 		mounted = true;
+		if (canManage) void loadFolders();
 		try {
 			const views = JSON.parse(sessionStorage.getItem('holyarrs.preview.library-views') ?? '{}');
 			const saved = views[kind] ?? JSON.parse(sessionStorage.getItem('holyarrs.preview.library-scroll') ?? 'null');
@@ -749,6 +748,7 @@
 
 	{#if filtersOn || q || grouped}
 		<div class="chips" role="group" aria-label={tr('library.page.activeFilters')} in:grow out:shrink>
+			{#if filter.folder}<Chip label={folders.find((f) => f.id === filter.folder)?.label || folders.find((f) => f.id === filter.folder)?.path || tr('mediafiles.sortFilter.folderId', { id: filter.folder })} selected onclick={() => setFilter({ folder: 0 })} onremove={() => setFilter({ folder: 0 })} />{/if}
 			{#if filter.status !== 'all'}<Chip label={filters.find(([f]) => f === filter.status)?.[1] ?? ''} selected onclick={() => setFilter({ status: 'all' })} onremove={() => setFilter({ status: 'all' })} />{/if}
 			{#if filter.kept !== 'any'}<Chip label={filter.kept === 'on' ? tr('mediafiles.sortFilter.kept') : tr('mediafiles.state.notKept')} selected onclick={() => setFilter({ kept: 'any' })} onremove={() => setFilter({ kept: 'any' })} />{/if}
 			{#if filter.asker !== 'anyone'}<Chip label={filter.asker === 'me' ? tr('library.page.askedByMe') : tr('library.page.askedBy', { name: askers.find((p) => String(p.id) === filter.asker)?.name ?? tr('library.page.someone') })} selected onclick={() => setFilter({ asker: 'anyone' })} onremove={() => setFilter({ asker: 'anyone' })} />{/if}
@@ -774,7 +774,7 @@
 <LibraryDialogs bind:deleteDialog bind:copyDialog bind:missingDialog bind:saveDialog bind:copyPreview bind:saveName {deleteIds} {deleteWord} {busy} better={filter.status === 'better'} missingCount={filter.status === 'better' ? betterCount : missingCount} {searchingAll} {confirmDelete} {findCopies} searchAllMissing={searchAll} {saveCurrent} bind:renameDialog bind:renameIds {renamed} bind:audioDialog bind:audioCodes audioCount={audioIds.length} {setAudio} />
 
 {#snippet sortFilter()}
-	<LibrarySortFilter {kind} {sort} {filter} {counts} {askers} {series} {subsTitles} {anyoneWatched} {loaded} {myId} {canManage} anyPart={!partOff('movies') || !partOff('shows') || !partOff('music')} {deletedCount} bind:groupSets {phone} {view} {sizeItems} foot={panelFoot} {setSort} {setFilter} {syncUrl} onclose={() => (sortOpen = false)} />
+	<LibrarySortFilter {kind} {sort} {filter} {counts} {askers} {series} {folders} {subsTitles} {anyoneWatched} {loaded} {myId} {canManage} anyPart={!partOff('movies') || !partOff('shows') || !partOff('music')} {deletedCount} bind:groupSets {phone} {view} {sizeItems} foot={panelFoot} {setSort} {setFilter} {syncUrl} onclose={() => (sortOpen = false)} />
 {/snippet}
 
 {#snippet panelFoot()}{@render savedFilters(false)}{/snippet}

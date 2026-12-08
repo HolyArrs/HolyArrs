@@ -35,6 +35,8 @@ export interface FilterState {
 	asker: string;
 	// Collection id, 0 for any.
 	series: number;
+	// Library folder assigned to any Version, 0 for any.
+	folder: number;
 	// Codec name, empty for any.
 	codec: string;
 	// Only titles that still miss subtitles.
@@ -58,6 +60,7 @@ export interface FilterCounts {
 	kept: Record<Kept, number>;
 	askers: Map<number, number>;
 	series: Map<number, number>;
+	folders: Map<number, number>;
 	codecs: Map<string, number>;
 	subs: number;
 	watched: number;
@@ -83,7 +86,7 @@ export const columnSort: Partial<Record<ColumnId, SortKey>> = {
 	release: 'release', runtime: 'runtime', network: 'network', rules: 'rules', latest: 'next', score: 'score'
 };
 
-export const noFilter: FilterState = { status: 'all', kept: 'any', asker: 'anyone', series: 0, codec: '', subs: false, watched: false };
+export const noFilter: FilterState = { status: 'all', kept: 'any', asker: 'anyone', series: 0, folder: 0, codec: '', subs: false, watched: false };
 
 // The label is the column's words in the current language at the time the columns are built.
 const col = (id: ColumnId, width: string, on: boolean, numeric = false): Column => ({ id, label: tr(`mediafiles.col.${id}`), width, on, numeric });
@@ -284,6 +287,7 @@ function passesOtherFilters(t: TitleView, f: FilterState, ctx: FilterContext, sk
 		if (id === undefined || !ctx.askers(t).includes(id)) return false;
 	}
 	if (skip !== 'series' && f.series && ctx.seriesOf(t) !== f.series) return false;
+	if (skip !== 'folder' && f.folder && !t.versions?.some((v) => v.library_folder_id === f.folder)) return false;
 	if (skip !== 'codec' && f.codec && t.copy?.codec !== f.codec) return false;
 	if (skip !== 'subs' && f.subs && !ctx.subsMissing?.(t)) return false;
 	if (skip !== 'watched' && f.watched && ctx.watchedAnyone && !ctx.watchedAnyone(t)) return false;
@@ -306,6 +310,7 @@ export function filterCounts(ts: TitleView[], f: FilterState, ctx: FilterContext
 		kept: { any: 0, on: 0, off: 0 },
 		askers: new Map(),
 		series: new Map(),
+		folders: new Map(),
 		codecs: new Map(),
 		subs: 0,
 		watched: 0
@@ -326,6 +331,7 @@ export function filterCounts(ts: TitleView[], f: FilterState, ctx: FilterContext
 			if (s) out.series.set(s, (out.series.get(s) ?? 0) + 1);
 		}
 		if (t.copy && passesOtherFilters(t, f, ctx, 'codec')) out.codecs.set(t.copy.codec, (out.codecs.get(t.copy.codec) ?? 0) + 1);
+		if (passesOtherFilters(t, f, ctx, 'folder')) for (const id of new Set((t.versions ?? []).map((v) => v.library_folder_id).filter((id) => Number.isSafeInteger(id) && id > 0))) out.folders.set(id, (out.folders.get(id) ?? 0) + 1);
 		if (passesOtherFilters(t, f, ctx, 'subs') && ctx.subsMissing?.(t)) out.subs++;
 		if (passesOtherFilters(t, f, ctx, 'watched') && ctx.watchedAnyone?.(t)) out.watched++;
 	}
@@ -333,7 +339,7 @@ export function filterCounts(ts: TitleView[], f: FilterState, ctx: FilterContext
 }
 
 export function activeCount(f: FilterState): number {
-	return Number(f.status !== 'all') + Number(f.kept !== 'any') + Number(f.asker !== 'anyone') + Number(!!f.series) + Number(!!f.codec) + Number(!!f.subs) + Number(!!f.watched);
+	return Number(f.status !== 'all') + Number(f.kept !== 'any') + Number(f.asker !== 'anyone') + Number(!!f.series) + Number(!!f.codec) + Number(!!f.subs) + Number(!!f.watched) + Number(!!f.folder);
 }
 
 export function savedKey(member: number | undefined, kind: string): string {
@@ -344,7 +350,7 @@ export function savedKey(member: number | undefined, kind: string): string {
 export function loadSaved(member: number | undefined, kind: string, store: Pick<Storage, 'getItem'> | undefined = globalThis.localStorage): SavedFilter[] {
 	try {
 		const v = JSON.parse(store?.getItem(savedKey(member, kind)) ?? '[]');
-		return Array.isArray(v) ? v.filter((s) => s && typeof s.name === 'string' && s.filter).map((s) => ({ name: s.name.slice(0, 60), filter: { ...noFilter, ...s.filter }, ...(s.sort && typeof s.sort.key === 'string' && (s.sort.dir === 'asc' || s.sort.dir === 'desc') ? { sort: { key: s.sort.key, dir: s.sort.dir } } : {}) })) : [];
+		return Array.isArray(v) ? v.filter((s) => s && typeof s.name === 'string' && s.filter).map((s) => ({ name: s.name.slice(0, 60), filter: { ...noFilter, ...s.filter, folder: Number.isSafeInteger(s.filter.folder) && s.filter.folder > 0 ? s.filter.folder : 0 }, ...(s.sort && typeof s.sort.key === 'string' && (s.sort.dir === 'asc' || s.sort.dir === 'desc') ? { sort: { key: s.sort.key, dir: s.sort.dir } } : {}) })) : [];
 	} catch {
 		return [];
 	}

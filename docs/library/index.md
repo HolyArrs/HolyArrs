@@ -25,6 +25,14 @@ Set up the folders, subtitles, audio and media server links that decide how your
 
 New install: start with [Library folders](folders.md). The shared-folder layout that keeps imports instant is in [Folders and hardlinks](../start/folders.md).
 
+## Filter by Library folder
+
+People who manage the Library can open **Sort & filter** and choose a **Library folder** when more than one folder exists for the shelf being shown. Folders use their label, or their path when no label is set.
+
+A title matches if any of its Versions is assigned to that folder, including Versions whose files have not arrived yet. A title with several Versions in the same folder counts once. The counts reflect your other filters.
+
+The choice stays in the page address after a reload and is included when you save a filter. Choose **Any folder**, select the chosen folder again, or remove its active filter to clear it. A saved choice for a folder that was removed can still be cleared this way.
+
 ## Sorting the Library
 
 Open **Sort & filter**, pick a sort under **Sort by**, then **Ascending** or **Descending** under **Order**. A title with no value for the sort stays at the bottom either way.
