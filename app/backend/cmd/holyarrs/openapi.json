@@ -17312,6 +17312,127 @@
         "x-holyarrs-scope": "write"
       }
     },
+    "/api/v1/downloads/{id}/piece-order": {
+      "get": {
+        "description": "Read live from the torrent Downloader: whether it fetches each file's first and last pieces first, and whether it downloads in order.",
+        "operationId": "downloadPieceOrder",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "first_last": {
+                      "description": "Each file's first and last pieces are fetched before the rest.",
+                      "type": "boolean"
+                    },
+                    "sequential": {
+                      "description": "The pieces are fetched in order, from start to end.",
+                      "type": "boolean"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "404": {
+            "description": "No such download, or the Downloader no longer has it."
+          },
+          "409": {
+            "description": "The download is not active, or its Downloader does not offer this control (only qBittorrent does)."
+          },
+          "502": {
+            "description": "The Downloader refused or could not be reached."
+          }
+        },
+        "summary": "A torrent's piece order",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "admin"
+      },
+      "put": {
+        "description": "Turns first and last pieces first and in-order download on or off. A field left out stays as it is. The call sets the state rather than flipping it, so sending the same body again changes nothing. Answers the order after the change.",
+        "operationId": "setDownloadPieceOrder",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "first_last": {
+                    "type": "boolean"
+                  },
+                  "sequential": {
+                    "type": "boolean"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "first_last": {
+                      "description": "Each file's first and last pieces are fetched before the rest.",
+                      "type": "boolean"
+                    },
+                    "sequential": {
+                      "description": "The pieces are fetched in order, from start to end.",
+                      "type": "boolean"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "description": "Neither first_last nor sequential given, or a value that is not true or false."
+          },
+          "404": {
+            "description": "No such download, or the Downloader no longer has it."
+          },
+          "409": {
+            "description": "The download is not active, or its Downloader does not offer this control (only qBittorrent does)."
+          },
+          "502": {
+            "description": "The Downloader refused or could not be reached."
+          }
+        },
+        "summary": "Set a torrent's piece order",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "admin"
+      }
+    },
     "/api/v1/downloads/{id}/reannounce": {
       "post": {
         "description": "Torrent Downloaders only: the client asks its trackers for peers now.",

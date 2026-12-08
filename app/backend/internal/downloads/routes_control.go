@@ -36,6 +36,8 @@ func (a *Web) downloadControlRoutes(m *http.ServeMux) {
 	m.HandleFunc("GET /api/v1/downloads/{id}/detail", a.downloadDetail)
 	m.HandleFunc("GET /api/v1/downloads/{id}/files", a.downloadFiles)
 	m.HandleFunc("PUT /api/v1/downloads/{id}/files", a.setDownloadFiles)
+	m.HandleFunc("GET /api/v1/downloads/{id}/piece-order", a.downloadPieceOrder)
+	m.HandleFunc("PUT /api/v1/downloads/{id}/piece-order", a.setDownloadPieceOrder)
 	m.HandleFunc("GET /api/v1/downloads/clients", a.downloadClients)
 	m.HandleFunc("POST /api/v1/downloads/pause-all", a.allAct(true))
 	m.HandleFunc("POST /api/v1/downloads/resume-all", a.allAct(false))
