@@ -1331,6 +1331,7 @@
 	"downloads.dp.noMatchTrack": "Ingen fil i nedladdningen matchade ett spår.",
 	"downloads.dp.askImport": "Importera {file} som {name}?",
 	"downloads.dp.askImportReplace": "Importera {file} som {name}? Den ersätter den nuvarande filen, som hamnar i Nyligen raderade.",
+	"downloads.dp.askImportReplaceForGood": "Importera {file} som {name}? Den ersätter den nuvarande filen, som raderas permanent och inte kan ångras.",
 	"downloads.dp.imported": "{name} importerades",
 	"downloads.dp.importFailed": "Det gick inte att importera filen",
 	"downloads.hl.notMoved": "Inte flyttad efter import",

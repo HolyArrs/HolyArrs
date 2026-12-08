@@ -414,6 +414,8 @@
 	"library.stats.unit.play.other": "{n} uppspelningar",
 	"library.byHand.askReplaceOne": "1 fil ersätter en fil som redan finns i Biblioteket. Den gamla filen hamnar i Nyligen raderade. Importera?",
 	"library.byHand.askReplaceMany": "{n} filer ersätter filer som redan finns i Biblioteket. De gamla filerna hamnar i Nyligen raderade. Importera?",
+	"library.byHand.askReplaceOneForGood": "1 fil ersätter en fil som redan finns i Biblioteket. Den gamla filen raderas permanent och kan inte ångras. Importera?",
+	"library.byHand.askReplaceManyForGood": "{n} filer ersätter filer som redan finns i Biblioteket. De gamla filerna raderas permanent och kan inte ångras. Importera?",
 	"library.import.interruptedLeft": "En import stannade vid {done} av {total} mappar eftersom du lämnade sidan. Skanna igen för att överta resten; mappar som redan är övertagna lämnas som de är.",
 	"library.import.interruptedSignedOut": "En import stannade vid {done} av {total} mappar eftersom din inloggning tog slut. Skanna igen för att överta resten; mappar som redan är övertagna lämnas som de är.",
 	"library.import.stillTrying": "HolyArrs svarar inte; försöker fortfarande.",

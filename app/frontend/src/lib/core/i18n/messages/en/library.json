@@ -414,6 +414,8 @@
 	"library.stats.unit.play.other": "{n} plays",
 	"library.byHand.askReplaceOne": "1 file replaces a file already in the Library. The old file goes to Recently deleted. Import?",
 	"library.byHand.askReplaceMany": "{n} files replace files already in the Library. The old files go to Recently deleted. Import?",
+	"library.byHand.askReplaceOneForGood": "1 file replaces a file already in the Library. The old file is deleted for good, with no undo. Import?",
+	"library.byHand.askReplaceManyForGood": "{n} files replace files already in the Library. The old files are deleted for good, with no undo. Import?",
 	"library.import.interruptedLeft": "An import stopped at {done} of {total} folders because you left its page. Scan again to bring in the rest; folders already adopted are left as they are.",
 	"library.import.interruptedSignedOut": "An import stopped at {done} of {total} folders because your sign-in ended. Scan again to bring in the rest; folders already adopted are left as they are.",
 	"library.import.stillTrying": "HolyArrs is not answering; still trying.",

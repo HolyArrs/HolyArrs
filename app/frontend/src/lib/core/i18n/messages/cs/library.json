@@ -414,6 +414,8 @@
 	"library.stats.unit.play.other": "{n} přehrání",
 	"library.byHand.askReplaceOne": "1 soubor nahradí soubor, který už je v Knihovně. Starý soubor půjde do sekce Nedávno smazané. Importovat?",
 	"library.byHand.askReplaceMany": "Soubory ({n}) nahradí soubory, které už jsou v Knihovně. Staré soubory půjdou do sekce Nedávno smazané. Importovat?",
+	"library.byHand.askReplaceOneForGood": "1 soubor nahradí soubor, který už je v Knihovně. Starý soubor se smaže natrvalo, nelze to vrátit. Importovat?",
+	"library.byHand.askReplaceManyForGood": "{n} souborů nahradí soubory, které už jsou v Knihovně. Staré soubory se smažou natrvalo, nelze to vrátit. Importovat?",
 	"library.import.interruptedLeft": "Import se zastavil na {done} z {total} složek, protože jste opustili jeho stránku. Prohledejte znovu a převezměte zbytek; už převzaté složky zůstanou, jak jsou.",
 	"library.import.interruptedSignedOut": "Import se zastavil na {done} z {total} složek, protože vaše přihlášení skončilo. Prohledejte znovu a převezměte zbytek; už převzaté složky zůstanou, jak jsou.",
 	"library.import.stillTrying": "HolyArrs neodpovídá; stále to zkouší.",

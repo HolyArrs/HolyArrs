@@ -1331,6 +1331,7 @@
 	"downloads.dp.noMatchTrack": "Tidak ada file di unduhan yang cocok dengan trek mana pun.",
 	"downloads.dp.askImport": "Impor {file} sebagai {name}?",
 	"downloads.dp.askImportReplace": "Impor {file} sebagai {name}? File ini menggantikan file saat ini, yang masuk ke Baru dihapus.",
+	"downloads.dp.askImportReplaceForGood": "Impor {file} sebagai {name}? File ini menggantikan file saat ini, yang dihapus permanen, tidak bisa diurungkan.",
 	"downloads.dp.imported": "{name} diimpor",
 	"downloads.dp.importFailed": "File tidak bisa diimpor",
 	"downloads.hl.notMoved": "Tidak dipindahkan setelah impor",

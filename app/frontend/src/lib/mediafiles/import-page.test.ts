@@ -308,3 +308,12 @@ describe('Import files by hand from the Library (#692)', () => {
 		expect(library).toMatch(/canManage \? \(\[\{ label: tr\('library\.page\.importFromFolder'\)[^\n]*\{ label: tr\('library\.byHand\.title'\), icon: 'folderMove', href: to\('\/library\/import-files'\) \}/);
 	});
 });
+
+describe('Import files by hand, replacing a file', () => {
+	it('says the old file is deleted for good when Delete files at once is on', () => {
+		const fn = byHand.split('async function doImport')[1]?.split('\n\t}\n')[0] ?? '';
+		expect(fn).toContain("api.get<{ delete_at_once: boolean }>('/settings/files')");
+		expect(fn).toContain("'library.byHand.askReplaceOneForGood' : 'library.byHand.askReplaceOne'");
+		expect(fn).toContain("'library.byHand.askReplaceManyForGood' : 'library.byHand.askReplaceMany'");
+	});
+});

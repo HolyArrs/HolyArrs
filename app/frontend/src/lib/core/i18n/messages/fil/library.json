@@ -414,6 +414,8 @@
 	"library.stats.unit.play.other": "{n} play",
 	"library.byHand.askReplaceOne": "Papalitan ng 1 file ang isang file na nasa Library na. Mapupunta ang lumang file sa Kamakailang na-delete. I-import?",
 	"library.byHand.askReplaceMany": "Papalitan ng {n} file ang mga file na nasa Library na. Mapupunta ang mga lumang file sa Kamakailang na-delete. I-import?",
+	"library.byHand.askReplaceOneForGood": "Papalitan ng 1 file ang isang file na nasa Library na. Tuluyang made-delete ang lumang file, walang undo. I-import?",
+	"library.byHand.askReplaceManyForGood": "Papalitan ng {n} file ang mga file na nasa Library na. Tuluyang made-delete ang mga lumang file, walang undo. I-import?",
 	"library.import.interruptedLeft": "Huminto ang isang import sa {done} sa {total} na folder dahil umalis ka sa pahina nito. Mag-scan ulit para maisama ang iba; ang mga folder na naisama na ay mananatiling gaya ng dati.",
 	"library.import.interruptedSignedOut": "Huminto ang isang import sa {done} sa {total} na folder dahil natapos ang pag-sign in mo. Mag-scan ulit para maisama ang iba; ang mga folder na naisama na ay mananatiling gaya ng dati.",
 	"library.import.stillTrying": "Hindi sumasagot ang HolyArrs; sinusubukan pa rin.",

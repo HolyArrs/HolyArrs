@@ -1331,6 +1331,7 @@
 	"downloads.dp.noMatchTrack": "Không tệp nào trong bản tải khớp với một bản nhạc.",
 	"downloads.dp.askImport": "Nhập {file} thành {name}?",
 	"downloads.dp.askImportReplace": "Nhập {file} thành {name}? Tệp này thay thế tệp hiện tại, tệp đó sẽ chuyển vào Đã xóa gần đây.",
+	"downloads.dp.askImportReplaceForGood": "Nhập {file} thành {name}? Tệp này thay thế tệp hiện tại, tệp đó sẽ bị xóa vĩnh viễn, không thể hoàn tác.",
 	"downloads.dp.imported": "Đã nhập {name}",
 	"downloads.dp.importFailed": "Không nhập được tệp",
 	"downloads.hl.notMoved": "Không chuyển được sau khi nhập",

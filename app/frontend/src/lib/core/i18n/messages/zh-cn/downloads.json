@@ -1331,6 +1331,7 @@
 	"downloads.dp.noMatchTrack": "下载里没有文件与任何曲目匹配。",
 	"downloads.dp.askImport": "将 {file} 导入为 {name}？",
 	"downloads.dp.askImportReplace": "将 {file} 导入为 {name}？它会替换当前文件，旧文件会移到“最近删除”。",
+	"downloads.dp.askImportReplaceForGood": "将 {file} 导入为 {name}？它会替换当前文件，旧文件会被永久删除，无法撤销。",
 	"downloads.dp.imported": "已导入 {name}",
 	"downloads.dp.importFailed": "无法导入该文件",
 	"downloads.hl.notMoved": "导入后未能移动",

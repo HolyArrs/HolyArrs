@@ -1331,6 +1331,7 @@
 	"downloads.dp.noMatchTrack": "Tiada fail dalam muat turun yang sepadan dengan trek.",
 	"downloads.dp.askImport": "Import {file} sebagai {name}?",
 	"downloads.dp.askImportReplace": "Import {file} sebagai {name}? Ia menggantikan fail semasa, yang pergi ke Baru dipadam.",
+	"downloads.dp.askImportReplaceForGood": "Import {file} sebagai {name}? Ia menggantikan fail semasa, yang dipadam kekal, tiada buat asal.",
 	"downloads.dp.imported": "{name} diimport",
 	"downloads.dp.importFailed": "Fail tidak dapat diimport",
 	"downloads.hl.notMoved": "Tidak dipindahkan selepas import",

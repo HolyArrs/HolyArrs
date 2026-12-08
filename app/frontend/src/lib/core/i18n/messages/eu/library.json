@@ -414,6 +414,8 @@
 	"library.stats.unit.play.other": "{n} erreprodukzio",
 	"library.byHand.askReplaceOne": "Fitxategi batek Liburutegian dagoen fitxategi bat ordezten du. Fitxategi zaharra Berriki ezabatuak atalera doa. Inportatu?",
 	"library.byHand.askReplaceMany": "{n} fitxategik Liburutegian dauden fitxategiak ordezten dituzte. Fitxategi zaharrak Berriki ezabatuak atalera doaz. Inportatu?",
+	"library.byHand.askReplaceOneForGood": "Fitxategi batek Liburutegian dagoen fitxategi bat ordezten du. Fitxategi zaharra betiko ezabatzen da, desegiterik gabe. Inportatu?",
+	"library.byHand.askReplaceManyForGood": "{n} fitxategik Liburutegian dauden fitxategiak ordezten dituzte. Fitxategi zaharrak betiko ezabatzen dira, desegiterik gabe. Inportatu?",
 	"library.import.interruptedLeft": "Inportazio bat {done}/{total} karpetetan gelditu zen bere orritik irten zinelako. Aztertu berriro gainerakoak ekartzeko; bereganatutako karpetak dauden bezala geratzen dira.",
 	"library.import.interruptedSignedOut": "Inportazio bat {done}/{total} karpetetan gelditu zen zure saioa amaitu zelako. Aztertu berriro gainerakoak ekartzeko; bereganatutako karpetak dauden bezala geratzen dira.",
 	"library.import.stillTrying": "HolyArrs-ek ez du erantzuten; saiatzen jarraitzen du.",

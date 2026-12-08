@@ -414,6 +414,8 @@
 	"library.stats.unit.play.other": "{n} 次播放",
 	"library.byHand.askReplaceOne": "1 个文件将替换媒体库中已有的文件。旧文件会移到“最近删除”。要导入吗？",
 	"library.byHand.askReplaceMany": "{n} 个文件将替换媒体库中已有的文件。旧文件会移到“最近删除”。要导入吗？",
+	"library.byHand.askReplaceOneForGood": "1 个文件将替换媒体库中已有的文件。旧文件会被永久删除，无法撤销。要导入吗？",
+	"library.byHand.askReplaceManyForGood": "{n} 个文件将替换媒体库中已有的文件。旧文件会被永久删除，无法撤销。要导入吗？",
 	"library.import.interruptedLeft": "你离开了页面，一项导入停在了 {total} 个文件夹中的第 {done} 个。请重新扫描以接管剩余部分；已接管的文件夹保持原样。",
 	"library.import.interruptedSignedOut": "你的登录已结束，一项导入停在了 {total} 个文件夹中的第 {done} 个。请重新扫描以接管剩余部分；已接管的文件夹保持原样。",
 	"library.import.stillTrying": "HolyArrs 没有响应；仍在重试。",

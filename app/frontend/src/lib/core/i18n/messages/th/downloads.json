@@ -1331,6 +1331,7 @@
 	"downloads.dp.noMatchTrack": "ไม่มีไฟล์ในดาวน์โหลดที่ตรงกับแทร็กใดเลย",
 	"downloads.dp.askImport": "นำเข้า {file} เป็น {name} ไหม?",
 	"downloads.dp.askImportReplace": "นำเข้า {file} เป็น {name} ไหม? ไฟล์นี้จะแทนที่ไฟล์ปัจจุบัน ซึ่งจะไปที่ ลบล่าสุด",
+	"downloads.dp.askImportReplaceForGood": "นำเข้า {file} เป็น {name} ไหม? ไฟล์นี้จะแทนที่ไฟล์ปัจจุบัน ซึ่งจะถูกลบถาวร กู้คืนไม่ได้",
 	"downloads.dp.imported": "นำเข้า {name} แล้ว",
 	"downloads.dp.importFailed": "นำเข้าไฟล์ไม่ได้",
 	"downloads.hl.notMoved": "ไม่ได้ย้ายหลังนำเข้า",

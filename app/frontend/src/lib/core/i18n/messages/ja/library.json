@@ -414,6 +414,8 @@
 	"library.stats.unit.play.other": "再生 {n}回",
 	"library.byHand.askReplaceOne": "1 件のファイルがライブラリにあるファイルを置き換えます。古いファイルは「最近削除したもの」に移ります。インポートしますか？",
 	"library.byHand.askReplaceMany": "{n} 件のファイルがライブラリにあるファイルを置き換えます。古いファイルは「最近削除したもの」に移ります。インポートしますか？",
+	"library.byHand.askReplaceOneForGood": "1 件のファイルがライブラリにあるファイルを置き換えます。古いファイルは完全に削除され、元に戻せません。インポートしますか？",
+	"library.byHand.askReplaceManyForGood": "{n} 件のファイルがライブラリにあるファイルを置き換えます。古いファイルは完全に削除され、元に戻せません。インポートしますか？",
 	"library.import.interruptedLeft": "ページを離れたため、インポートが {total} 個中 {done} 個のフォルダーで止まりました。もう一度スキャンして残りを追加してください。追加済みのフォルダーはそのまま残ります。",
 	"library.import.interruptedSignedOut": "サインインが切れたため、インポートが {total} 個中 {done} 個のフォルダーで止まりました。もう一度スキャンして残りを追加してください。追加済みのフォルダーはそのまま残ります。",
 	"library.import.stillTrying": "HolyArrs が応答していません。再試行しています。",

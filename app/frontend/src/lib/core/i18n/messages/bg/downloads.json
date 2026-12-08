@@ -1331,6 +1331,7 @@
 	"downloads.dp.noMatchTrack": "Нито един файл от изтеглянето не съвпадна с песен.",
 	"downloads.dp.askImport": "Да се импортира ли {file} като {name}?",
 	"downloads.dp.askImportReplace": "Да се импортира ли {file} като {name}? Той заменя текущия файл, който отива в „Наскоро изтрити“.",
+	"downloads.dp.askImportReplaceForGood": "Да се импортира ли {file} като {name}? Той заменя текущия файл, който се изтрива завинаги, без връщане.",
 	"downloads.dp.imported": "{name} е импортиран",
 	"downloads.dp.importFailed": "Файлът не можа да се импортира",
 	"downloads.hl.notMoved": "Не е преместено след импортиране",

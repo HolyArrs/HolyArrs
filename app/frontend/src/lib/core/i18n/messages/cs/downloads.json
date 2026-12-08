@@ -1331,6 +1331,7 @@
 	"downloads.dp.noMatchTrack": "Žádný soubor ze stahování neodpovídá žádné skladbě.",
 	"downloads.dp.askImport": "Importovat {file} jako {name}?",
 	"downloads.dp.askImportReplace": "Importovat {file} jako {name}? Nahradí současný soubor, který půjde do sekce Nedávno smazané.",
+	"downloads.dp.askImportReplaceForGood": "Importovat {file} jako {name}? Nahradí současný soubor, který se smaže natrvalo, nelze to vrátit.",
 	"downloads.dp.imported": "{name} importováno",
 	"downloads.dp.importFailed": "Soubor se nepodařilo importovat",
 	"downloads.hl.notMoved": "Po importu nepřesunuto",

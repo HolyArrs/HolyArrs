@@ -414,6 +414,8 @@
 	"library.stats.unit.play.other": "{n} peržiūros",
 	"library.byHand.askReplaceOne": "1 failas pakeičia failą, kuris jau yra Bibliotekoje. Senas failas keliauja į „Neseniai ištrinta“. Importuoti?",
 	"library.byHand.askReplaceMany": "Failai ({n}) pakeičia failus, kurie jau yra Bibliotekoje. Seni failai keliauja į „Neseniai ištrinta“. Importuoti?",
+	"library.byHand.askReplaceOneForGood": "1 failas pakeičia failą, kuris jau yra Bibliotekoje. Senas failas ištrinamas visam laikui, atšaukti negalima. Importuoti?",
+	"library.byHand.askReplaceManyForGood": "{n} failai pakeičia failus, kurie jau yra Bibliotekoje. Seni failai ištrinami visam laikui, atšaukti negalima. Importuoti?",
 	"library.import.interruptedLeft": "Importas sustojo ties {done} iš {total} aplankų, nes išėjote iš jo puslapio. Nuskaitykite dar kartą, kad perimtumėte likusius; jau perimti aplankai lieka tokie, kokie yra.",
 	"library.import.interruptedSignedOut": "Importas sustojo ties {done} iš {total} aplankų, nes baigėsi jūsų prisijungimas. Nuskaitykite dar kartą, kad perimtumėte likusius; jau perimti aplankai lieka tokie, kokie yra.",
 	"library.import.stillTrying": "HolyArrs neatsako; vis dar bando.",

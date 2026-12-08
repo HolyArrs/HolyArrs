@@ -1331,6 +1331,7 @@
 	"downloads.dp.noMatchTrack": "Ükski allalaadimise fail ei sobinud ühegi looga.",
 	"downloads.dp.askImport": "Kas importida {file} kui {name}?",
 	"downloads.dp.askImportReplace": "Kas importida {file} kui {name}? See asendab praeguse faili, mis läheb jaotisse „Hiljuti kustutatud“.",
+	"downloads.dp.askImportReplaceForGood": "Kas importida {file} kui {name}? See asendab praeguse faili, mis kustutatakse jäädavalt, tagasi võtta ei saa.",
 	"downloads.dp.imported": "{name} imporditud",
 	"downloads.dp.importFailed": "Faili ei õnnestunud importida",
 	"downloads.hl.notMoved": "Pärast importi ei teisaldatud",

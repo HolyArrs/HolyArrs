@@ -1331,6 +1331,7 @@
 	"downloads.dp.noMatchTrack": "Nė vienas atsisiuntimo failas neatitiko jokio takelio.",
 	"downloads.dp.askImport": "Importuoti {file} kaip {name}?",
 	"downloads.dp.askImportReplace": "Importuoti {file} kaip {name}? Jis pakeičia dabartinį failą, kuris keliauja į „Neseniai ištrinta“.",
+	"downloads.dp.askImportReplaceForGood": "Importuoti {file} kaip {name}? Jis pakeičia dabartinį failą, kuris ištrinamas visam laikui, atšaukti negalima.",
 	"downloads.dp.imported": "{name} importuota",
 	"downloads.dp.importFailed": "Failo importuoti nepavyko",
 	"downloads.hl.notMoved": "Po importo neperkelta",

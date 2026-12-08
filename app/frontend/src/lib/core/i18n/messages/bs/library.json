@@ -414,6 +414,8 @@
 	"library.stats.unit.play.other": "Reprodukcija: {n}",
 	"library.byHand.askReplaceOne": "1 datoteka zamjenjuje datoteku koja je već u Biblioteci. Stara datoteka ide u Nedavno obrisano. Uvesti?",
 	"library.byHand.askReplaceMany": "Datoteke ({n}) zamjenjuju datoteke koje su već u Biblioteci. Stare datoteke idu u Nedavno obrisano. Uvesti?",
+	"library.byHand.askReplaceOneForGood": "1 datoteka zamjenjuje datoteku koja je već u Biblioteci. Stara datoteka se trajno briše, bez poništavanja. Uvesti?",
+	"library.byHand.askReplaceManyForGood": "Datoteke ({n}) zamjenjuju datoteke koje su već u Biblioteci. Stare datoteke se trajno brišu, bez poništavanja. Uvesti?",
 	"library.import.interruptedLeft": "Uvoz se zaustavio na {done} od {total} foldera jer si napustio njegovu stranicu. Skeniraj ponovo da usvojiš ostalo; već usvojeni folderi ostaju kakvi jesu.",
 	"library.import.interruptedSignedOut": "Uvoz se zaustavio na {done} od {total} foldera jer ti je prijava istekla. Skeniraj ponovo da usvojiš ostalo; već usvojeni folderi ostaju kakvi jesu.",
 	"library.import.stillTrying": "HolyArrs ne odgovara; još pokušava.",

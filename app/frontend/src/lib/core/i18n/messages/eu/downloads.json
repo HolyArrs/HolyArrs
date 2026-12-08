@@ -1331,6 +1331,7 @@
 	"downloads.dp.noMatchTrack": "Deskargako fitxategi bat ere ez dator bat abesti batekin.",
 	"downloads.dp.askImport": "Inportatu {file} honela: {name}?",
 	"downloads.dp.askImportReplace": "Inportatu {file} honela: {name}? Uneko fitxategia ordezten du, eta hura Berriki ezabatuak atalera doa.",
+	"downloads.dp.askImportReplaceForGood": "Inportatu {file} honela: {name}? Uneko fitxategia ordezten du, eta hura betiko ezabatzen da, desegiterik gabe.",
 	"downloads.dp.imported": "Inportatuta: {name}",
 	"downloads.dp.importFailed": "Ezin izan da fitxategia inportatu",
 	"downloads.hl.notMoved": "Ez da mugitu inportatu ondoren",

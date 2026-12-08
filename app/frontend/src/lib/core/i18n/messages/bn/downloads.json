@@ -1331,6 +1331,7 @@
 	"downloads.dp.noMatchTrack": "ডাউনলোডের কোনো ফাইল কোনো ট্র্যাকের সাথে মেলেনি।",
 	"downloads.dp.askImport": "{file} কে {name} হিসেবে ইমপোর্ট করবেন?",
 	"downloads.dp.askImportReplace": "{file} কে {name} হিসেবে ইমপোর্ট করবেন? এটি বর্তমান ফাইলের জায়গা নেবে, যা সম্প্রতি মোছা-এ যাবে।",
+	"downloads.dp.askImportReplaceForGood": "{file} কে {name} হিসেবে ইমপোর্ট করবেন? এটি বর্তমান ফাইলের জায়গা নেবে, যা স্থায়ীভাবে মোছা হবে, ফেরানো যাবে না।",
 	"downloads.dp.imported": "{name} ইমপোর্ট হয়েছে",
 	"downloads.dp.importFailed": "ফাইলটি ইমপোর্ট করা যায়নি",
 	"downloads.hl.notMoved": "ইমপোর্টের পরে সরানো হয়নি",

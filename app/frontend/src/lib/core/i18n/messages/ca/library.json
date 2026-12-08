@@ -414,6 +414,8 @@
 	"library.stats.unit.play.other": "{n} reproduccions",
 	"library.byHand.askReplaceOne": "1 fitxer substitueix un fitxer que ja és a la Biblioteca. El fitxer antic va a Suprimits recentment. Vols importar?",
 	"library.byHand.askReplaceMany": "{n} fitxers substitueixen fitxers que ja són a la Biblioteca. Els fitxers antics van a Suprimits recentment. Vols importar?",
+	"library.byHand.askReplaceOneForGood": "1 fitxer substitueix un fitxer que ja és a la Biblioteca. El fitxer antic se suprimeix definitivament, sense desfer. Vols importar?",
+	"library.byHand.askReplaceManyForGood": "{n} fitxers substitueixen fitxers que ja són a la Biblioteca. Els fitxers antics se suprimeixen definitivament, sense desfer. Vols importar?",
 	"library.import.interruptedLeft": "Una importació s'ha aturat a {done} de {total} carpetes perquè has sortit de la seva pàgina. Torna a escanejar per adoptar la resta; les carpetes ja adoptades es queden tal com estan.",
 	"library.import.interruptedSignedOut": "Una importació s'ha aturat a {done} de {total} carpetes perquè la teva sessió ha acabat. Torna a escanejar per adoptar la resta; les carpetes ja adoptades es queden tal com estan.",
 	"library.import.stillTrying": "HolyArrs no respon; ho continua intentant.",

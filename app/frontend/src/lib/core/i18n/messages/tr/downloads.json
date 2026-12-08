@@ -1331,6 +1331,7 @@
 	"downloads.dp.noMatchTrack": "İndirmedeki hiçbir dosya bir parçayla eşleşmedi.",
 	"downloads.dp.askImport": "{file}, {name} olarak içe aktarılsın mı?",
 	"downloads.dp.askImportReplace": "{file}, {name} olarak içe aktarılsın mı? Mevcut dosyanın yerini alır; o dosya Yakında silinenler bölümüne gider.",
+	"downloads.dp.askImportReplaceForGood": "{file}, {name} olarak içe aktarılsın mı? Mevcut dosyanın yerini alır; o dosya kalıcı olarak silinir, geri alınamaz.",
 	"downloads.dp.imported": "{name} içe aktarıldı",
 	"downloads.dp.importFailed": "Dosya içe aktarılamadı",
 	"downloads.hl.notMoved": "İçe aktarmadan sonra taşınmadı",

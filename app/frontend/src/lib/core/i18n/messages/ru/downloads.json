@@ -1331,6 +1331,7 @@
 	"downloads.dp.noMatchTrack": "Ни один файл в загрузке не подошёл ни к одному треку.",
 	"downloads.dp.askImport": "Импортировать {file} как {name}?",
 	"downloads.dp.askImportReplace": "Импортировать {file} как {name}? Он заменит текущий файл, который попадёт в «Недавно удалённые».",
+	"downloads.dp.askImportReplaceForGood": "Импортировать {file} как {name}? Он заменит текущий файл, который будет удалён навсегда, отменить нельзя.",
 	"downloads.dp.imported": "{name} импортирован",
 	"downloads.dp.importFailed": "Не удалось импортировать файл",
 	"downloads.hl.notMoved": "Не перемещено после импорта",

@@ -414,6 +414,8 @@
 	"library.stats.unit.play.other": "{n} הפעלות",
 	"library.byHand.askReplaceOne": "קובץ אחד מחליף קובץ שכבר בספרייה. הקובץ הישן עובר אל „נמחקו לאחרונה”. לייבא?",
 	"library.byHand.askReplaceMany": "{n} קבצים מחליפים קבצים שכבר בספרייה. הקבצים הישנים עוברים אל „נמחקו לאחרונה”. לייבא?",
+	"library.byHand.askReplaceOneForGood": "קובץ אחד מחליף קובץ שכבר בספרייה. הקובץ הישן נמחק לצמיתות, בלי ביטול. לייבא?",
+	"library.byHand.askReplaceManyForGood": "{n} קבצים מחליפים קבצים שכבר בספרייה. הקבצים הישנים נמחקים לצמיתות, בלי ביטול. לייבא?",
 	"library.import.interruptedLeft": "ייבוא נעצר ב-{done} מתוך {total} תיקיות כי עזבת את הדף שלו. סרוק שוב כדי לקלוט את השאר; תיקיות שכבר נקלטו נשארות כמו שהן.",
 	"library.import.interruptedSignedOut": "ייבוא נעצר ב-{done} מתוך {total} תיקיות כי ההתחברות שלך הסתיימה. סרוק שוב כדי לקלוט את השאר; תיקיות שכבר נקלטו נשארות כמו שהן.",
 	"library.import.stillTrying": "HolyArrs לא עונה; עדיין מנסה.",

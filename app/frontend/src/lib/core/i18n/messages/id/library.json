@@ -414,6 +414,8 @@
 	"library.stats.unit.play.other": "{n} pemutaran",
 	"library.byHand.askReplaceOne": "1 file menggantikan file yang sudah ada di Pustaka. File lama masuk ke Baru dihapus. Impor?",
 	"library.byHand.askReplaceMany": "{n} file menggantikan file yang sudah ada di Pustaka. File lama masuk ke Baru dihapus. Impor?",
+	"library.byHand.askReplaceOneForGood": "1 file menggantikan file yang sudah ada di Pustaka. File lama dihapus permanen, tidak bisa diurungkan. Impor?",
+	"library.byHand.askReplaceManyForGood": "{n} file menggantikan file yang sudah ada di Pustaka. File lama dihapus permanen, tidak bisa diurungkan. Impor?",
 	"library.import.interruptedLeft": "Sebuah impor berhenti di {done} dari {total} folder karena Anda meninggalkan halamannya. Pindai lagi untuk mengambil alih sisanya; folder yang sudah diambil alih dibiarkan apa adanya.",
 	"library.import.interruptedSignedOut": "Sebuah impor berhenti di {done} dari {total} folder karena sesi masuk Anda berakhir. Pindai lagi untuk mengambil alih sisanya; folder yang sudah diambil alih dibiarkan apa adanya.",
 	"library.import.stillTrying": "HolyArrs tidak menjawab; masih mencoba.",

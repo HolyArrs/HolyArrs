@@ -1331,6 +1331,7 @@
 	"downloads.dp.noMatchTrack": "下載中沒有檔案與任何曲目相符。",
 	"downloads.dp.askImport": "將 {file} 匯入為 {name}？",
 	"downloads.dp.askImportReplace": "將 {file} 匯入為 {name}？它會取代目前的檔案，舊檔案會移到「最近刪除」。",
+	"downloads.dp.askImportReplaceForGood": "將 {file} 匯入為 {name}？它會取代目前的檔案，舊檔案會被永久刪除，無法復原。",
 	"downloads.dp.imported": "已匯入 {name}",
 	"downloads.dp.importFailed": "無法匯入該檔案",
 	"downloads.hl.notMoved": "匯入後未能移動",

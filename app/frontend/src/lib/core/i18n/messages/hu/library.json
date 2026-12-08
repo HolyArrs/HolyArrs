@@ -414,6 +414,8 @@
 	"library.stats.unit.play.other": "{n} lejátszás",
 	"library.byHand.askReplaceOne": "1 fájl lecserél egy fájlt, amely már a Könyvtárban van. A régi fájl ide kerül: Nemrég törölt. Importálja?",
 	"library.byHand.askReplaceMany": "{n} fájl lecserél fájlokat, amelyek már a Könyvtárban vannak. A régi fájlok ide kerülnek: Nemrég törölt. Importálja?",
+	"library.byHand.askReplaceOneForGood": "1 fájl lecserél egy fájlt, amely már a Könyvtárban van. A régi fájl véglegesen törlődik, nem vonható vissza. Importálja?",
+	"library.byHand.askReplaceManyForGood": "{n} fájl lecserél már a Könyvtárban lévő fájlokat. A régi fájlok véglegesen törlődnek, nem vonható vissza. Importálja?",
 	"library.import.interruptedLeft": "Egy import megállt {done} / {total} mappánál, mert elhagyta az oldalát. Olvassa be újra a többi átvételéhez; a már átvett mappák úgy maradnak, ahogy vannak.",
 	"library.import.interruptedSignedOut": "Egy import megállt {done} / {total} mappánál, mert lejárt a bejelentkezése. Olvassa be újra a többi átvételéhez; a már átvett mappák úgy maradnak, ahogy vannak.",
 	"library.import.stillTrying": "A HolyArrs nem válaszol; még próbálkozik.",
