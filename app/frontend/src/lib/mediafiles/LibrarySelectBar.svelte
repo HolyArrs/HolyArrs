@@ -2,6 +2,8 @@
 	import Button from '#lib/ui/Button.svelte';
 	import IconButton from '#lib/ui/IconButton.svelte';
 	import Menu, { type MenuItem } from '#lib/ui/Menu.svelte';
+	import Sheet from '#lib/ui/Sheet.svelte';
+	import Icon from '#lib/ui/Icon.svelte';
 	import { dropIn, dropOut } from '../core/transitions.ts';
 	import type { Kind } from './library.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
@@ -30,6 +32,26 @@
 		stopSelecting: () => void;
 	};
 	let { selecting, phone, kind, busy, pickedCount, pickedIds, shownCount, allPicked, copyPicksCount, phoneActs, moveItems, rulesItems, musicItems = [], tagsItems, pickAll, setKeep, searchTitles, reviewCopies, renameTitles, askDelete, stopSelecting }: Props = $props();
+	// Phones: the actions open as a bottom sheet with full-size rows, not a dropdown over the list and the tab bar.
+	let sheetOpen = $state(false);
+	type Act = Extract<MenuItem, { label: string; kind?: 'item' }>;
+	// Runs of entries without an icon (the quality rules) show as one wrapped group of choices.
+	const groups = $derived.by(() => {
+		const out: ({ kind: 'one'; item: MenuItem } | { kind: 'chips'; items: Act[] })[] = [];
+		for (const item of phoneActs) {
+			const plain = item.kind !== 'separator' && item.kind !== 'heading' && !item.icon;
+			const last = out[out.length - 1];
+			if (plain && last?.kind === 'chips') last.items.push(item as Act);
+			else if (plain) out.push({ kind: 'chips', items: [item as Act] });
+			else out.push({ kind: 'one', item });
+		}
+		return out;
+	});
+	function run(item: Extract<MenuItem, { label: string; kind?: 'item' }>) {
+		if (item.disabled) return;
+		sheetOpen = false;
+		item.onselect?.();
+	}
 </script>
 
 {#if selecting}
@@ -38,7 +60,7 @@
 		{#if !phone}<Button variant="plain" size="md" onclick={pickAll}>{allPicked ? t('mediafiles.select.none') : t('mediafiles.select.all', { n: shownCount })}</Button>{/if}
 		<span class="bar-gap"></span>
 		{#if phone}
-			<Menu label={t('mediafiles.select.actions')} icon="more" items={phoneActs} width={240} placement="above" align="end" portal />
+			<IconButton icon="more" variant="tinted" label={t('mediafiles.select.actions')} onclick={() => (sheetOpen = true)} data-testid="select-actions" />
 		{:else}
 			<Button size="md" icon="bellOn" disabled={busy || !pickedCount} onclick={() => setKeep(pickedIds, true)}>{t('mediafiles.select.keep')}</Button>
 			<Button size="md" icon="bell" disabled={busy || !pickedCount} onclick={() => setKeep(pickedIds, false)}>{t('mediafiles.select.stopKeeping')}</Button>
@@ -53,6 +75,31 @@
 		<Button variant="destructive" size="md" icon="trash" disabled={busy || !pickedCount} onclick={() => askDelete(pickedIds)} data-testid="select-delete">{t('mediafiles.select.remove')} {pickedCount || ''}</Button>
 		<IconButton icon="x" label={t('mediafiles.select.stop')} onclick={stopSelecting} />
 	</div>
+{/if}
+
+{#if phone}
+	<Sheet bind:open={sheetOpen} title={t('mediafiles.select.count', { n: pickedCount })} description={t('mediafiles.select.actions')} size="sm">
+		<div class="acts" data-testid="select-sheet">
+			{#each groups as g, i (i)}
+				{#if g.kind === 'chips'}
+					<div class="picks">
+						{#each g.items as item, j (j)}<button type="button" class="pick" disabled={item.disabled} onclick={() => run(item)}>{item.label}</button>{/each}
+					</div>
+				{:else}
+				{@const item = g.item}
+				{#if item.kind === 'separator'}
+					<div class="sep" role="separator"></div>
+				{:else if item.kind === 'heading'}
+					<div class="heading">{item.label}</div>
+				{:else}
+					<button type="button" class="act" class:danger={item.destructive} disabled={item.disabled} onclick={() => run(item)}>
+						<span class="ic">{#if item.icon}<Icon name={item.icon} size={20} />{/if}</span><span class="lbl">{item.label}</span>
+					</button>
+				{/if}
+				{/if}
+			{/each}
+		</div>
+	</Sheet>
 {/if}
 
 <style>
@@ -71,4 +118,20 @@
 	.select-bar :global(.ui-btn.plain) { padding-inline: 6px; }
 	.select-bar .count { padding: 0 8px; font: var(--t-subhead); font-weight: 600; font-variant-numeric: tabular-nums; }
 	.bar-gap { flex: 1 1 auto; }
+	/* Phone action sheet: 48px rows, icons in one column, headings lined up with the labels. */
+	.acts { display: flex; flex-direction: column; margin-inline: -10px; }
+	.act { display: flex; align-items: center; gap: 14px; min-height: 48px; padding-inline: 10px; border-radius: 12px; color: var(--text); font: var(--t-body); text-align: start; }
+	.act:active:not(:disabled) { background: var(--surface-3); }
+	.act:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--accent); }
+	.act:disabled { opacity: var(--disabled-opacity); }
+	.act.danger { color: var(--fail-text); }
+	.ic { width: 24px; flex: none; display: grid; place-items: center; color: var(--text-muted); }
+	.lbl { flex: 1; min-width: 0; padding-block: 12px; overflow-wrap: break-word; }
+	.sep { height: 1px; margin: 6px 10px; background: var(--line); }
+	.picks { display: flex; flex-wrap: wrap; gap: 8px; padding: 6px 10px 8px 48px; }
+	.pick { max-width: 100%; min-height: 44px; padding: 10px 16px; overflow-wrap: anywhere; text-align: start; border-radius: 999px; background: var(--surface-3); color: var(--text); font: var(--t-callout); font-weight: 600; }
+	.pick:active:not(:disabled) { background: var(--line-strong); }
+	.pick:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--accent); }
+	.pick:disabled { opacity: var(--disabled-opacity); }
+	.heading { padding: 12px 10px 4px 48px; color: var(--text-muted); font: var(--t-footnote); font-weight: 600; }
 </style>

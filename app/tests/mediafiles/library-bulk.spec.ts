@@ -215,17 +215,21 @@ test('Tags: two ticked movies get tags added and taken off, keeping their other 
 	expect((await titleOf(call, titles[1].id)).tags ?? []).toEqual([]);
 });
 
-test('Tags on a phone: the actions menu draws above the tab bar, so its last entries can be tapped', async ({ page }) => {
+test('Tags on a phone: the actions open as a bottom sheet, clear of the tab bar, and Replace tags works from it', async ({ page }) => {
 	await page.setViewportSize({ width: 390, height: 844 });
 	await signIn(page, owner());
 	const call = await api(page);
 	const titles = (await freshSet(call, false)).slice(0, 2);
 	const bar = await selectTitles(page, titles);
-	await bar.getByRole('button', { name: 'Actions for the selected titles' }).click();
-	const menu = page.getByRole('menu', { name: 'Actions for the selected titles' });
-	const last = menu.getByRole('menuitem', { name: 'Replace tags', exact: true });
+	await bar.getByTestId('select-actions').click();
+	const sheet = page.getByRole('dialog', { name: '2 selected' });
+	await expect(sheet).toBeVisible();
+	// Every row is a full touch target.
+	for (const box of await sheet.getByTestId('select-sheet').getByRole('button').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().height))) expect(box).toBeGreaterThanOrEqual(44);
+	const last = sheet.getByRole('button', { name: 'Replace tags', exact: true });
 	await last.scrollIntoViewIfNeeded();
 	await last.click({ timeout: 5_000 });
+	await expect(sheet).toBeHidden();
 	const dialog = page.getByTestId('bulk-tags');
 	await expect(dialog).toBeVisible();
 	await dialog.getByTestId('bulk-tags-box-input').fill('anime,');
