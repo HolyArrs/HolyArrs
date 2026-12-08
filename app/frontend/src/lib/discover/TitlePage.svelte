@@ -514,6 +514,7 @@
 	{@const d = details}
 	<article class="tp" data-testid="title-detail">
 		<TitleHero
+			trailerFirst={!owned && manage && !d.neverAdd}
 			title={d.name}
 			kind={d.kind}
 			tmdb={d.tmdb}
@@ -545,9 +546,9 @@
 					{/if}
 				{:else if manage && !d.neverAdd}
 					{#if d.kind === 'movie' && d.movie}
-						<ActionButton icon="plus" label={t('discover.titlePage.addToTheLibrary', { name: d.name })} caption={t('discover.titlePage.addToLibrary')} primary onclick={() => addMovie?.open(d.movie as LookupMovie)} />
+						<ActionButton icon="plus" label={t('discover.titlePage.addToTheLibrary', { name: d.name })} caption={t('discover.titlePage.addToLibrary')} onclick={() => addMovie?.open(d.movie as LookupMovie)} />
 					{:else if d.kind === 'show' && d.show}
-						<ActionButton icon="plus" label={t('discover.titlePage.addToTheLibrary', { name: d.name })} caption={t('discover.titlePage.addToLibrary')} primary onclick={() => addShow?.open(d.show as LookupShow)} />
+						<ActionButton icon="plus" label={t('discover.titlePage.addToTheLibrary', { name: d.name })} caption={t('discover.titlePage.addToLibrary')} onclick={() => addShow?.open(d.show as LookupShow)} />
 					{/if}
 				{:else if manage && d.neverAdd && (d.kind === 'movie' || d.kind === 'show')}
 					<ActionButton icon="check" label={t('discover.titlePage.allowAgainLabel', { name: d.name })} caption={t('discover.titlePage.allowAgain')} primary disabled={allowing} onclick={() => allowAgain(d)} data-testid="hero-allow-again" />
