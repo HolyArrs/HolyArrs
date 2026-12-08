@@ -1,6 +1,6 @@
 # HolyArrs in your language
 
-This README is available in 46 languages.
+This README is available in 48 languages.
 
 | Language | Code |
 | --- | --- |
@@ -50,3 +50,5 @@ This README is available in 46 languages.
 | [Íslenska](README.is.md) | is |
 | [தமிழ்](README.ta.md) | ta |
 | [Euskara](README.eu.md) | eu |
+| [Bosanski](README.bs.md) | bs |
+| [Slovenščina](README.sl.md) | sl |

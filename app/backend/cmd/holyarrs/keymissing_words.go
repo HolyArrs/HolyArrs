@@ -52,6 +52,8 @@ var keyNotInConfig = map[string]string{
 	"vi":     "HolyArrs đã tìm trong /config nhưng không thấy khóa chính nào. Hãy kiểm tra thư mục được gắn vào /config vẫn còn các tệp của HolyArrs và chưa bị di chuyển.",
 	"zh-cn":  "HolyArrs 在 /config 中查找过，但没有找到主密钥。请检查映射到 /config 的文件夹是否仍保存着 HolyArrs 的文件，且没有被移走。",
 	"zh-tw":  "HolyArrs 在 /config 中找過，但沒有找到主金鑰。請檢查對應到 /config 的資料夾是否仍保存著 HolyArrs 的檔案，且沒有被移走。",
+	"bs":     "HolyArrs je tražio u /config i tamo nije pronašao glavni ključ. Provjeri da folder povezan na /config i dalje sadrži datoteke HolyArrsa i da nije premješten.",
+	"sl":     "HolyArrs je iskal v /config in tam ni našel glavnega ključa. Preveri, ali mapa, povezana na /config, še vedno vsebuje datoteke HolyArrs in ni bila premaknjena.",
 }
 
 // rightToLeft are the app languages written right to left.

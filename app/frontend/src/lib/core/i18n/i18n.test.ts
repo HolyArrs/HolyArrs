@@ -104,6 +104,11 @@ describe('browserLocale', () => {
 		expect(browserLocale(['nl-BE'])).toBe('nl');
 		expect(browserLocale(['pl-PL'])).toBe('pl');
 		expect(browserLocale(['tr-TR'])).toBe('tr');
+		expect(browserLocale(['bs-Latn-BA'])).toBe('bs');
+		expect(browserLocale(['sl-SI'])).toBe('sl');
+		expect(browserLocale(['hr-BA'])).toBe('hr');
+		expect(browserLocale(['sr-Latn-BA'])).toBe('sr');
+		expect(browserLocale(['sh'])).toBe('sr');
 		expect(browserLocale(['xx'])).toBe('en');
 		expect(browserLocale(['xx', 'de-AT'])).toBe('de');
 	});
