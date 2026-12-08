@@ -16548,6 +16548,15 @@
         "x-holyarrs-scope": "write"
       }
     },
+    "/api/v1/downloads/refresh": {
+      "post": {
+        "responses": {},
+        "summary": "",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "write"
+      }
+    },
     "/api/v1/downloads/resume-all": {
       "post": {
         "description": "Each Downloader that offers controls starts all its downloads again.",

@@ -60,9 +60,7 @@
 		onremove,
 		ondone, onsearch,
 		onact,
-		onall,
-		onlimit,
-		onrefresh,
+		onall, onlimit, onrefresh,
 		onadd,
 		onremovemany,
 		onretry,
@@ -93,8 +91,7 @@
 		ondone: () => void; onsearch?: (slotID: number) => void;
 		onact?: (r: DownloadRow, action: ClientAction) => void;
 		onall?: (pause: boolean) => void;
-		onlimit?: () => void;
-		onrefresh?: () => void;
+		onlimit?: () => void; onrefresh?: () => void;
 		onadd?: () => void;
 		onremovemany?: (rows: DownloadRow[], withFiles?: boolean) => void;
 		onretry?: (rows: DownloadRow[]) => void;

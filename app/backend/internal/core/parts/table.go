@@ -396,6 +396,7 @@ var routeOwners = map[string]Owner{
 	"PUT /api/v1/downloads/{id}/files":                           Core,
 	"GET /api/v1/downloads/clients":                              Core,
 	"POST /api/v1/downloads/pause-all":                           Core,
+	"POST /api/v1/downloads/refresh":                             Core,
 	"POST /api/v1/downloads/resume-all":                          Core,
 	"PUT /api/v1/downloaders/{id}/speed-limit":                   Core,
 	"GET /api/v1/downloads/matches":                              Core,
