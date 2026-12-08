@@ -199,6 +199,9 @@ var renameCrash func(stage string) error
 // finer of the two (DTS-HD MA against the inspection's DTS).
 func addMediaLabels(f mediafiles.File, fa *mediafiles.NameFacts) {
 	fa.AddMedia(f.MediaInfo)
+	if f.Group != nil && strings.TrimSpace(*f.Group) != "" && !releasename.IsRepostMark(*f.Group) {
+		fa.Group = strings.TrimSpace(*f.Group)
+	}
 	if v, ok := f.MediaInfo["french_version"].(string); ok {
 		fa.AddFrenchVersion(v)
 	}
@@ -223,9 +226,6 @@ func fileFacts(t mediafiles.Title, f mediafiles.File) mediafiles.NameFacts {
 	ext := path.Ext(f.RelativePath)
 	fa := mediafiles.FactsFrom(t.Name, year, t.SourceIDs, releasename.Parse(release, releasename.Hints{}), release, ext)
 	addMediaLabels(f, &fa)
-	if f.Group != nil && strings.TrimSpace(*f.Group) != "" {
-		fa.Group = strings.TrimSpace(*f.Group)
-	}
 	if edition, ok := f.MediaInfo["edition"].(string); ok {
 		fa.Edition = edition
 	}

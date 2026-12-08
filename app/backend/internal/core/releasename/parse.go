@@ -53,9 +53,6 @@ var (
 	reDDP            = regexp.MustCompile(`^(ddpa|ddp|dd\+|eac3|ac3|dd|dts|aac|truehd|flac|opus|mp3|lpcm)(\d)?$`)
 )
 
-// repostMarks follow the group at the end of a reposted name.
-var repostMarks = setOf("xpost", "obfuscated", "scrambled")
-
 // siteTags are sites whose tag ends a name in brackets.
 var siteTags = setOf("rarbg", "eztv", "ettv", "tgx", "yts")
 
@@ -303,6 +300,8 @@ func Parse(name string, h Hints) Result {
 	// name on with "-xpost" after the release group. Drop it so the group
 	// before it is read, and cut a CRC that follows the marker.
 	// "-Obfuscated" and "-Scrambled" are posting tools' marks of the same kind.
+	// A stray mark after the group ("-playWEB;") is not part of it.
+	s = strings.TrimRight(s, ";,!")
 	repost := false
 	for {
 		i := strings.LastIndexByte(s, '-')
