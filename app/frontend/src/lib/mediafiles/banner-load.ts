@@ -16,16 +16,16 @@ export function bannerLoader(ask: Ask, atOnce = 4) {
 			const job = jobs.get(key)!;
 			job.stop = new AbortController();
 			running++;
-			// Failures give an empty banner so the fallback art shows instead.
+			// Failures give an empty banner so the fallback art shows instead, and are not kept: the next view asks again.
 			void ask(job.path, job.stop.signal)
-				.then((r) => r.banner ?? '')
-				.catch(() => '')
-				.then((banner) => {
+				.then((r) => ({ banner: r.banner ?? '', keep: true }))
+				.catch(() => ({ banner: '', keep: false }))
+				.then(({ banner, keep }) => {
 					// A dropped job already gave its place back.
 					if (jobs.get(key) !== job) return;
 					running--;
 					jobs.delete(key);
-					known.set(key, banner);
+					if (keep) known.set(key, banner);
 					job.wanted.forEach((got) => got(banner));
 					next();
 				});

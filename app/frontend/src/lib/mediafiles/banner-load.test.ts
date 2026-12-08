@@ -56,13 +56,15 @@ describe('bannerLoader', () => {
 		expect(asks).toHaveLength(8);
 	});
 
-	it('a failed ask shows the fallback and is not asked again', async () => {
+	it('a failed ask shows the fallback now and is asked again next view', async () => {
 		const { asks, load } = server();
 		const got: string[] = [];
 		load.want('movie', '1', (b) => got.push(b));
 		asks[0].fail();
 		await turn();
 		expect(got).toEqual(['']);
-		expect(load.peek('movie', '1')).toBe('');
+		expect(load.peek('movie', '1')).toBeNull();
+		load.want('movie', '1', (b) => got.push(b));
+		expect(asks).toHaveLength(2);
 	});
 });

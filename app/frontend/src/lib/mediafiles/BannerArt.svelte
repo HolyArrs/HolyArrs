@@ -2,15 +2,12 @@
 <script lang="ts" module>
 	import { api } from '../core/api.ts';
 	import { bannerLoader } from './banner-load.ts';
+	import { releaseImg as release } from '#lib/ui/lazy-art.ts';
 
 	// One request per title, shared by every banner that asks for it. Four at a time so a fast scroll does not flood the server.
 	const banners = bannerLoader((path, signal) => api.alone<{ banner?: string }>(path, signal));
 	// Pictures already shown on this page: a view switched back to draws them at once, with no shimmer or fade.
 	const shownBefore = new Set<string>();
-	// A picture still on its way is cancelled when its banner goes, so it does not hold up the next page's requests.
-	function release(img: HTMLImageElement) {
-		return { destroy: () => void (img.complete || img.removeAttribute('src')) };
-	}
 </script>
 
 <script lang="ts">
