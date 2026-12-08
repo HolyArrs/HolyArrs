@@ -27,11 +27,15 @@ func TestTextLanguage(t *testing.T) {
 		{"en", "de-DE,de;q=0.9", "en"},
 		// The header names what the page shows; an odd one falls back to the browser's.
 		{"xx", "fr-CA,fr;q=0.9", "fr"},
-		{"", "eu,es;q=0.9", "es"},
+		{"", "gl,es;q=0.9", "es"},
 		// Every app language has its texts, old tags included.
 		{"ca", "", "ca"},
 		{"fil", "", "fil"},
 		{"tl", "", "fil"},
+		{"es-MX", "", "es-419"},
+		{"es-419", "", "es-419"},
+		{"es-ES", "", "es"},
+		{"eu-ES", "", "eu"},
 		{"iw", "", "he"},
 		{"in", "", "id"},
 		{"sh", "", "sr"},
@@ -58,7 +62,7 @@ func TestTMDBLanguage(t *testing.T) {
 	for lang, want := range map[string]string{"en": "en-US", "es": "es-ES", "pt-br": "pt-BR", "pt-pt": "pt-PT", "zh-cn": "zh-CN", "zh-tw": "zh-TW",
 		"nb": "no-NO", "ar": "ar-SA", "ja": "ja-JP", "uk": "uk-UA", "he": "he-IL", "el": "el-GR", "cs": "cs-CZ", "da": "da-DK", "sv": "sv-SE",
 		"vi": "vi-VN", "hi": "hi-IN", "ko": "ko-KR", "fi": "fi-FI", "de": "de-DE",
-		"fil": "tl-PH", "ca": "ca-ES", "fa": "fa-IR", "bn": "bn-BD", "ta": "ta-IN", "ms": "ms-MY", "sr": "sr-RS", "et": "et-EE", "sk": "sk-SK", "is": "is-IS"} {
+		"fil": "tl-PH", "ca": "ca-ES", "fa": "fa-IR", "bn": "bn-BD", "ta": "ta-IN", "ms": "ms-MY", "sr": "sr-RS", "et": "et-EE", "sk": "sk-SK", "is": "is-IS", "es-419": "es-MX", "eu": "eu-ES"} {
 		if got := TMDBLanguage(lang); got != want {
 			t.Errorf("%s: %q, want %q", lang, got, want)
 		}

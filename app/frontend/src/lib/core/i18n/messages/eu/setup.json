@@ -1,0 +1,21 @@
+{
+	"setup.reconnect": "Konektatu berriro",
+	"setup.testNow": "Probatu orain",
+	"setup.movies": "Filmak",
+	"setup.tvShows": "Telesailak",
+	"setup.music": "Musika",
+	"setup.subtitles": "Azpitituluak",
+	"setup.fullPath": "Erabili karpetaren bide osoa, adibidez: {path}.",
+	"setup.folderUsed": "Karpeta hau erabilita dago jada, edo erabilitako baten barruan dago.",
+	"setup.folderMissing": "Karpeta hori ez dago. Egiaztatu bidea.",
+	"setup.addFolderOrOff": "Gehitu karpeta bat, edo sakatu Saltatu oraingoz.",
+	"setup.notAnswering": "HolyArrs-ek ez du erantzuten. Saiatu berriro laster.",
+	"setup.addUserPasswordHint": "Gehitu erabiltzaile-izena eta pasahitza.",
+	"setup.folders": "Karpetak",
+	"setup.downloader": "Deskarga-kudeatzailea",
+	"setup.source": "Iturria",
+	"setup.alertsNeedKeyOne": "Abisuak: 1ek gakoa behar du",
+	"setup.alertsNeedKey": "Abisuak: {n}k gakoa behar dute",
+	"setup.folderNoAccess": "HolyArrs-ek ezin du karpeta hau ireki. Egiaztatu baimenak.",
+	"setup.folderCantUse": "HolyArrs-ek ezin du karpeta hau erabili. Egiaztatu bidea."
+}

@@ -77,6 +77,13 @@ describe('message keys', () => {
 describe('browserLocale', () => {
 	it('maps browser languages to the closest one the app has', () => {
 		expect(browserLocale(['pt-PT'])).toBe('pt-pt');
+		expect(browserLocale(['es'])).toBe('es');
+		expect(browserLocale(['es-ES'])).toBe('es');
+		expect(browserLocale(['es-MX'])).toBe('es-419');
+		expect(browserLocale(['es-AR'])).toBe('es-419');
+		expect(browserLocale(['es-US'])).toBe('es-419');
+		expect(browserLocale(['es-419'])).toBe('es-419');
+		expect(browserLocale(['eu-ES'])).toBe('eu');
 		expect(browserLocale(['pt-BR'])).toBe('pt-br');
 		expect(browserLocale(['pt'])).toBe('pt-br');
 		expect(browserLocale(['zh-TW'])).toBe('zh-tw');

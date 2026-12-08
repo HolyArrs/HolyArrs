@@ -1,11 +1,12 @@
 # HolyArrs in your language
 
-This README is available in 44 languages.
+This README is available in 46 languages.
 
 | Language | Code |
 | --- | --- |
 | [English](../../README.md) | en |
 | [Español](README.es.md) | es |
+| [Español (Latinoamérica)](README.es-419.md) | es-419 |
 | [Português (Brasil)](README.pt-BR.md) | pt-BR |
 | [Português (Portugal)](README.pt-PT.md) | pt-PT |
 | [Français](README.fr.md) | fr |
@@ -48,3 +49,4 @@ This README is available in 44 languages.
 | [Latviešu](README.lv.md) | lv |
 | [Íslenska](README.is.md) | is |
 | [தமிழ்](README.ta.md) | ta |
+| [Euskara](README.eu.md) | eu |
