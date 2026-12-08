@@ -30,6 +30,11 @@ func TestResendChoosesTheEarlierReleaseAgain(t *testing.T) {
 		t.Fatalf("a chosen Slot: %v, picked %v", err, picked)
 	}
 	exec(t, f, "UPDATE slots SET state = 'wanted', chosen_release_id = NULL, last_reason = 'not sent: the Downloader did not answer'")
+	setSetting(t, f, SettingAutoDownloads, "false")
+	if err := sr.Resend(ctx, f.slotID, rel.ID, domain.System); !errors.Is(err, ErrBusy) || len(picked) != 0 {
+		t.Fatalf("with automatic downloads off: %v, picked %v", err, picked)
+	}
+	setSetting(t, f, SettingAutoDownloads, "true")
 	if err := sr.Resend(ctx, f.slotID, rel.ID, domain.System); err != nil {
 		t.Fatal(err)
 	}
