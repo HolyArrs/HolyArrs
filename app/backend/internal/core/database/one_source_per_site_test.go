@@ -85,7 +85,7 @@ func TestOneSourcePerSiteMigration(t *testing.T) {
 	for _, c := range []struct{ query, want string }{
 		{"SELECT id||' '||name FROM sources ORDER BY id", "1 A (Prowlarr);3 B (Prowlarr);4 B (Prowlarr) (movies);5 C (Prowlarr);8 D (Prowlarr);9 D (Prowlarr) (movies);"},
 		{"SELECT kinds||' '||categories||' '||limits||' '||priority||' '||state||' '||secret_ref FROM sources WHERE id = 1",
-			`["movie","tv"] {"movie":[2000],"tv":[5000]} {"seed_goal":{"minutes":60,"pack_minutes":240}} 25 enabled 1;`},
+			`["movie","tv"] {"movie":[2000],"tv":[5000]} {"seed_goal":{"minutes":60,"pack_minutes":240}} 25 paused 1;`},
 		{"SELECT json_extract(extra,'$.old_app')||' '||json_extract(extra,'$.old_app_id_sonarr')||' '||json_extract(extra,'$.old_app_merged')||' '||json_extract(extra,'$.old_app_name')||' '||json_extract(json_extract(extra,'$.old_app_sonarr'),'$.name') FROM sources WHERE id = 1",
 			"radarr 2 2 A (Prowlarr) A (Prowlarr);"},
 		{"SELECT kinds||' '||json_extract(extra,'$.old_app_id_radarr')||' '||json_extract(extra,'$.old_app_id_lidarr')||' '||json_extract(extra,'$.old_app_merged') FROM sources WHERE id = 5",

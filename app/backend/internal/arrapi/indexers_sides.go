@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"maps"
 	"net/http"
+	"net/url"
 	"slices"
 	"strconv"
 	"strings"
@@ -85,19 +86,40 @@ func (h *handler) ownSource(ctx context.Context, id int64) (domain.Source, error
 }
 
 // otherAppSource finds the Source another app made for the site pushed:
-// the same feed address, format and name.
+// the same format, name and feed address. Each app has its own "Prowlarr
+// Server" address, so one set by hand may name Prowlarr another way: the
+// same indexer path (/<id>/api) with the same Prowlarr key is the same site.
 func (h *handler) otherAppSource(ctx context.Context, p push) (domain.Source, bool, error) {
 	found, err := database.Select[domain.Source](ctx, h.Store.Read(), "sources",
-		"url = ? AND format = ? AND json_extract(extra, '$."+extraSide+"') IS NOT NULL AND json_extract(extra, '$."+bodyKey(h.side)+"') IS NULL ORDER BY id",
-		p.url, p.format)
-	for _, src := range found {
-		for _, s := range sidesOf(src.Extra) {
-			if strings.EqualFold(valueStringOf(src.Extra[bodyKey(s)], "name"), p.name) {
+		"format = ? AND json_extract(extra, '$."+extraSide+"') IS NOT NULL AND json_extract(extra, '$."+bodyKey(h.side)+"') IS NULL ORDER BY id",
+		p.format)
+	for _, same := range []bool{true, false} {
+		for _, src := range found {
+			if (src.URL == p.url) != same || !sentAs(src, p.name) {
+				continue
+			}
+			if same || feedPath(src.URL) == feedPath(p.url) && p.key != "" && h.keySame(ctx, src, p) {
 				return src, true, nil
 			}
 		}
 	}
 	return domain.Source{}, false, err
+}
+
+// sentAs reports whether an app sent this Source under name.
+func sentAs(src domain.Source, name string) bool {
+	return slices.ContainsFunc(sidesOf(src.Extra), func(s string) bool {
+		return strings.EqualFold(valueStringOf(src.Extra[bodyKey(s)], "name"), name)
+	})
+}
+
+// feedPath is the path of a feed address, "" when it has none to compare.
+func feedPath(raw string) string {
+	u, err := url.Parse(raw)
+	if err != nil || strings.Trim(u.Path, "/") == "" {
+		return ""
+	}
+	return strings.TrimRight(u.Path, "/")
 }
 
 // sent are the values one app's kept entry gave that the apps share.

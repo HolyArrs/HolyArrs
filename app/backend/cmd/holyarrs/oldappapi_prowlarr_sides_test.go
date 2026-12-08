@@ -3,6 +3,7 @@ package main
 import (
 	"database/sql"
 	"slices"
+	"strings"
 	"testing"
 )
 
@@ -135,5 +136,23 @@ func setField(m map[string]any, name string, v any) {
 		if f := x.(map[string]any); f["name"] == name {
 			f["value"] = v
 		}
+	}
+}
+
+// Another Prowlarr (another key) at the same indexer path is another site.
+func TestOldAppProwlarrOtherKeyStaysApart(t *testing.T) {
+	t.Parallel()
+	f := newOldAppFix(t)
+	f.turnOn()
+	feed := newProwlarrFeed(t)
+	tmpl := func(key, side string) any {
+		return arrList(t, "schema", f.arrOK(key, "GET", "/"+side+"/api/v3/indexer/schema", "", 200), 2)[1]
+	}
+	son := fillIndexer(t, tmpl(f.sonarrKey, "sonarr"), "Lab (Prowlarr)", feed.URL+"/1/", nil)
+	rad := fillIndexer(t, tmpl(f.radarrKey, "radarr"), "Lab (Prowlarr)", strings.Replace(feed.URL, "127.0.0.1", "localhost", 1)+"/1/", map[string]any{"apiKey": strings.Repeat("z", 32)})
+	a := num(f.arrOK(f.sonarrKey, "POST", "/sonarr/api/v3/indexer", jsonOf(son), 201).(map[string]any)["id"])
+	b := num(f.arrOK(f.radarrKey, "POST", "/radarr/api/v3/indexer?forceSave=true", jsonOf(rad), 201).(map[string]any)["id"])
+	if a == b {
+		t.Fatalf("a site with another key joined Source %d", a)
 	}
 }

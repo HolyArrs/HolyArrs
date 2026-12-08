@@ -285,7 +285,9 @@ func TestOldAppProwlarrRules(t *testing.T) {
 		return nil
 	}
 	son := fillIndexer(t, tmpl(f.sonarrKey, "sonarr", "Torznab"), "Both (Prowlarr)", feed.URL+"/5/", nil)
-	rad := fillIndexer(t, tmpl(f.radarrKey, "radarr", "Torznab"), "Both (Prowlarr)", feed.URL+"/5/", nil)
+	// The movies app was set by hand to reach Prowlarr at another address:
+	// the same indexer path and key still join.
+	rad := fillIndexer(t, tmpl(f.radarrKey, "radarr", "Torznab"), "Both (Prowlarr)", strings.Replace(feed.URL, "127.0.0.1", "localhost", 1)+"/5/", nil)
 	sid := num(f.arrOK(f.sonarrKey, "POST", "/sonarr/api/v3/indexer", jsonOf(son), 201).(map[string]any)["id"])
 	// The same indexer on the other side joins that Source (#1748).
 	got := f.arrOK(f.radarrKey, "POST", "/radarr/api/v3/indexer", jsonOf(rad), 201).(map[string]any)

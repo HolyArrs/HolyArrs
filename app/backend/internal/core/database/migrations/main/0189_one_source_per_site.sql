@@ -7,8 +7,8 @@
 -- seeders, tags, Downloader, proxy, languages or limits) is left as two.
 
 UPDATE sources SET extra = json_remove(json_set(extra, '$.old_app_' || json_extract(extra, '$.old_app'),
-        coalesce(json_extract(extra, '$.old_app_indexer'), 'null')), '$.old_app_indexer')
-WHERE json_extract(extra, '$.old_app') IN ('sonarr', 'radarr', 'lidarr');
+        json_extract(extra, '$.old_app_indexer')), '$.old_app_indexer')
+WHERE json_extract(extra, '$.old_app') IN ('sonarr', 'radarr', 'lidarr') AND json_extract(extra, '$.old_app_indexer') IS NOT NULL;
 
 CREATE TABLE source_merges (
     dup       INTEGER NOT NULL PRIMARY KEY,
@@ -55,7 +55,13 @@ UPDATE sources SET
         WHEN json_extract(d.limits, '$.seed_goal.pack_minutes') IS NOT NULL
             THEN json_set(sources.limits, '$.seed_goal.pack_minutes', json_extract(d.limits, '$.seed_goal.pack_minutes'))
         ELSE sources.limits END,
+    -- A copy resting after failures keeps the Source resting until it ends.
+    state = CASE WHEN sources.state = 'enabled' AND d.state = 'paused' THEN 'paused' ELSE sources.state END,
+    pause_reason = CASE WHEN sources.state = 'enabled' AND d.state = 'paused' THEN d.pause_reason ELSE sources.pause_reason END,
+    paused_until = CASE WHEN sources.state = 'enabled' AND d.state = 'paused' THEN d.paused_until
+        WHEN sources.state = 'paused' AND d.state = 'paused' THEN max(coalesce(sources.paused_until, ''), coalesce(d.paused_until, '')) ELSE sources.paused_until END,
     secret_ref = coalesce(sources.secret_ref, d.secret_ref),
+    path_secret_ref = coalesce(sources.path_secret_ref, d.path_secret_ref),
     proxy_secret_ref = coalesce(sources.proxy_secret_ref, d.proxy_secret_ref),
     extra = json_set(sources.extra,
         '$.old_app_sonarr', json_extract(d.extra, '$.old_app_sonarr'),
@@ -74,7 +80,13 @@ UPDATE sources SET
         WHEN json_extract(sources.limits, '$.seed_goal') IS NULL AND json_extract(d.limits, '$.seed_goal') IS NOT NULL
             THEN json_set(sources.limits, '$.seed_goal', json(json_extract(d.limits, '$.seed_goal')))
         ELSE sources.limits END,
+    -- A copy resting after failures keeps the Source resting until it ends.
+    state = CASE WHEN sources.state = 'enabled' AND d.state = 'paused' THEN 'paused' ELSE sources.state END,
+    pause_reason = CASE WHEN sources.state = 'enabled' AND d.state = 'paused' THEN d.pause_reason ELSE sources.pause_reason END,
+    paused_until = CASE WHEN sources.state = 'enabled' AND d.state = 'paused' THEN d.paused_until
+        WHEN sources.state = 'paused' AND d.state = 'paused' THEN max(coalesce(sources.paused_until, ''), coalesce(d.paused_until, '')) ELSE sources.paused_until END,
     secret_ref = coalesce(sources.secret_ref, d.secret_ref),
+    path_secret_ref = coalesce(sources.path_secret_ref, d.path_secret_ref),
     proxy_secret_ref = coalesce(sources.proxy_secret_ref, d.proxy_secret_ref),
     extra = json_set(sources.extra,
         '$.old_app_radarr', json_extract(d.extra, '$.old_app_radarr'),
@@ -93,7 +105,13 @@ UPDATE sources SET
         WHEN json_extract(sources.limits, '$.seed_goal') IS NULL AND json_extract(d.limits, '$.seed_goal') IS NOT NULL
             THEN json_set(sources.limits, '$.seed_goal', json(json_extract(d.limits, '$.seed_goal')))
         ELSE sources.limits END,
+    -- A copy resting after failures keeps the Source resting until it ends.
+    state = CASE WHEN sources.state = 'enabled' AND d.state = 'paused' THEN 'paused' ELSE sources.state END,
+    pause_reason = CASE WHEN sources.state = 'enabled' AND d.state = 'paused' THEN d.pause_reason ELSE sources.pause_reason END,
+    paused_until = CASE WHEN sources.state = 'enabled' AND d.state = 'paused' THEN d.paused_until
+        WHEN sources.state = 'paused' AND d.state = 'paused' THEN max(coalesce(sources.paused_until, ''), coalesce(d.paused_until, '')) ELSE sources.paused_until END,
     secret_ref = coalesce(sources.secret_ref, d.secret_ref),
+    path_secret_ref = coalesce(sources.path_secret_ref, d.path_secret_ref),
     proxy_secret_ref = coalesce(sources.proxy_secret_ref, d.proxy_secret_ref),
     extra = json_set(sources.extra,
         '$.old_app_lidarr', json_extract(d.extra, '$.old_app_lidarr'),
@@ -107,10 +125,12 @@ UPDATE source_calls SET source_id = (SELECT keep FROM source_merges WHERE dup = 
 
 DELETE FROM secrets WHERE id IN (
     SELECT secret_ref FROM sources WHERE id IN (SELECT dup FROM source_merges)
-    UNION SELECT proxy_secret_ref FROM sources WHERE id IN (SELECT dup FROM source_merges))
+    UNION SELECT proxy_secret_ref FROM sources WHERE id IN (SELECT dup FROM source_merges)
+    UNION SELECT path_secret_ref FROM sources WHERE id IN (SELECT dup FROM source_merges))
     AND id NOT IN (
     SELECT secret_ref FROM sources WHERE secret_ref IS NOT NULL AND id NOT IN (SELECT dup FROM source_merges)
-    UNION SELECT proxy_secret_ref FROM sources WHERE proxy_secret_ref IS NOT NULL AND id NOT IN (SELECT dup FROM source_merges));
+    UNION SELECT proxy_secret_ref FROM sources WHERE proxy_secret_ref IS NOT NULL AND id NOT IN (SELECT dup FROM source_merges)
+    UNION SELECT path_secret_ref FROM sources WHERE path_secret_ref IS NOT NULL AND id NOT IN (SELECT dup FROM source_merges));
 
 DELETE FROM sources WHERE id IN (SELECT dup FROM source_merges);
 
