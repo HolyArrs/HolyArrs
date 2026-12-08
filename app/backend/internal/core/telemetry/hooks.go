@@ -228,6 +228,14 @@ func (s *statusWriter) Write(b []byte) (int, error) {
 	return s.ResponseWriter.Write(b)
 }
 
+// ReadFrom keeps io.Copy's optimized path for large responses such as backups.
+func (s *statusWriter) ReadFrom(r io.Reader) (int64, error) {
+	if s.code == 0 {
+		s.code = http.StatusOK
+	}
+	return io.Copy(s.ResponseWriter, r)
+}
+
 func (s *statusWriter) Flush() { _ = http.NewResponseController(s.ResponseWriter).Flush() }
 
 func (s *statusWriter) Hijack() (net.Conn, *bufio.ReadWriter, error) {
