@@ -102,55 +102,6 @@ func (m *Manager) HandleGrab(ctx context.Context, r *jobs.Run) error {
 	return nil
 }
 
-// staleGrab is a grab whose choice is gone: the Slot is no longer chosen for
-// the Release. Retrying never helps.
-type staleGrab struct{ msg string }
-
-func (e staleGrab) Error() string { return e.msg }
-
-func (staleGrab) Final() bool { return true }
-
-func (e releaseRefused) Error() string { return e.msg }
-
-func (releaseRefused) Final() bool { return true }
-
-func (g grabFailed) Error() string {
-	s := make([]string, len(g))
-	for i, e := range g {
-		s[i] = e.Error()
-	}
-	return strings.Join(s, "; ")
-}
-
-// linkRefused finds a refusal of the Release link's address in err, also
-// inside the failures of several Downloaders.
-func linkRefused(err error) (releaseRefused, bool) {
-	var g grabFailed
-	if errors.As(err, &g) {
-		for _, e := range g {
-			if rr, ok := linkRefused(e); ok {
-				return rr, true
-			}
-		}
-		return releaseRefused{}, false
-	}
-	var rr releaseRefused
-	if errors.As(err, &rr) && (rr == errLinkLocal || rr == errLinkOtherLocal) {
-		return rr, true
-	}
-	return releaseRefused{}, false
-}
-
-func (g grabFailed) Final() bool {
-	for _, e := range g {
-		var rr releaseRefused
-		if !errors.As(e, &rr) {
-			return false
-		}
-	}
-	return len(g) > 0
-}
-
 // Grab sends a Release to a Downloader for its protocol (by priority, equal
 // ones in turn, resting ones skipped), records the Download and moves the Slot
 // to downloading.
@@ -254,6 +205,7 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 	} else {
 		var dls []domain.Downloader
 		var skipped []string
+		var cands []domain.Downloader // the Downloaders this send may use, resting ones included
 		tryOne := false
 		if attempt != nil {
 			window = 0
@@ -264,6 +216,7 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 
 			original.Category = attempt.category
 			dls = []domain.Downloader{original}
+			cands = dls
 		} else {
 			// Tags apply on a fresh pick only, since a send already on record keeps its
 			// Downloader: use the Downloaders sharing a tag with the title, else the
@@ -290,6 +243,7 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 			} else {
 				window = 0
 			}
+			cands = fit
 			dls, skipped = m.order(fit, now)
 			// Each Downloader sends with its category for the title's kind.
 			for i := range dls {
@@ -298,7 +252,11 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 		}
 		if len(dls) == 0 {
 			if len(skipped) > 0 {
-				return 0, fmt.Errorf("no %s Downloader can take it now: %s", rel.Protocol, strings.Join(skipped, "; "))
+				msg := fmt.Sprintf("no %s Downloader can take it now: %s", rel.Protocol, strings.Join(skipped, "; "))
+				if until := firstBack(cands, now); !until.IsZero() {
+					return 0, &RestingError{Msg: msg, Until: until}
+				}
+				return 0, errors.New(msg)
 			}
 			return 0, fmt.Errorf("no Downloader for %s", rel.Protocol)
 		}
@@ -311,6 +269,7 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 			tryNext = false
 		}
 		var fails []error
+		var failed []int64 // the Downloaders that did not answer
 		for i := 0; dl == nil && i < len(dls); i++ {
 			if i > 0 && !tryNext {
 				break
@@ -322,6 +281,9 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 					return 0, err
 				}
 				fails = append(fails, err)
+				if unreachable(err) {
+					failed = append(failed, d.ID)
+				}
 				continue
 			}
 			dl = &domain.Download{DownloaderID: d.ID, ReleaseID: &rel.ID, SlotIDs: []int64{slotID}, ExternalID: ext, State: "sent",
@@ -331,6 +293,12 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 			}
 		}
 		if dl == nil {
+			// None of them answered, so each started a rest: wait for the first one back.
+			if len(failed) == len(fails) {
+				if until := m.firstBackNow(ctx, failed, now); !until.IsZero() {
+					return 0, &RestingError{Msg: grabFailed(fails).Error(), Until: until, err: grabFailed(fails)}
+				}
+			}
 			return 0, grabFailed(fails)
 		}
 	}
