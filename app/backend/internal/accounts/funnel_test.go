@@ -11,7 +11,7 @@ import (
 
 // The plugin's https header turns AI sign-in addresses into https, but only
 // with the plugin's live mark (#1604). Before, every visit through the
-// Tailscale plugin got http:// addresses, which Claude refuses.
+// Tailscale plugin got http:// addresses, which cloud AI apps refuse.
 func TestPluginHTTPSOnlyWithMark(t *testing.T) {
 	mark := testMark(t)
 	a := &Auth{hosts: map[string]bool{"localhost": true}}
