@@ -6695,6 +6695,14 @@
             "minimum": 1,
             "type": "integer"
           },
+          "search_movies": {
+            "description": "Off stops subtitle search for every movie, whatever its own wish says.",
+            "type": "boolean"
+          },
+          "search_shows": {
+            "description": "Off stops subtitle search for every show, whatever its own wish says.",
+            "type": "boolean"
+          },
           "sync_from_fps": {
             "description": "The frame rate a Sync fix offers to change from first (25).",
             "maximum": 120,

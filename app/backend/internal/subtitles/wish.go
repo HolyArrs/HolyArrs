@@ -97,6 +97,7 @@ const (
 	FromVersion = "version"
 	FromTitle   = "title"
 	FromDefault = "default"
+	FromOff     = "off" // search is switched off for this kind of title
 )
 
 // Resolved is the wish that applies to one Item in one Version.
@@ -121,10 +122,16 @@ func titleKind(ctx context.Context, db database.Querier, titleID int64) (string,
 }
 
 // WishFor resolves the wish for an Item in a Version: the episode's own, else
-// the Version's, else the title's, else the default.
+// the Version's, else the title's, else the default. A kind switched off in
+// settings wants nothing.
 func WishFor(ctx context.Context, db *sql.DB, titleID, versionID, itemID int64) (Resolved, error) {
-	if _, err := titleKind(ctx, db, titleID); err != nil {
+	kind, err := titleKind(ctx, db, titleID)
+	if err != nil {
 		return Resolved{}, err
+	}
+	st := ReadSettings(ctx, db)
+	if (kind == "movie" && !st.SearchMovies) || (kind != "movie" && !st.SearchShows) {
+		return Resolved{Wants: []Want{}, From: FromOff}, nil
 	}
 	rows, err := database.Select[Wish](ctx, db, "subtitle_wishes", "title_id = ? AND (item_id = ? OR version_id = ? OR (item_id IS NULL AND version_id IS NULL))",
 		titleID, itemID, versionID)
@@ -151,7 +158,6 @@ func WishFor(ctx context.Context, db *sql.DB, titleID, versionID, itemID int64) 
 			return Resolved{Wants: nonNil(x.w.Languages), From: x.from}, nil
 		}
 	}
-	st := ReadSettings(ctx, db)
 	return Resolved{Wants: nonNil(st.Languages), From: FromDefault}, nil
 }
 

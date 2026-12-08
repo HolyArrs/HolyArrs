@@ -19,6 +19,10 @@ Only staff see subtitles. Changing settings needs the **Change settings** permis
 
 Files brought in with **Import a library** are read the same way.
 
+## Turn search off for movies or shows
+
+In **Settings > Subtitles**, untick **Search subtitles for movies** or **Search subtitles for shows**, then click **Save**. HolyArrs stops looking for that whole kind, including titles you add later and titles with languages of their own. They also leave **Library > Missing subtitles**. Subtitle files you already have stay where they are, and your per-title languages come back when you tick the box again.
+
 ## See what is missing
 
 Open **Library > Missing subtitles**. Each row is a movie or episode that lacks a subtitle, with the reason (not looked for yet, not found yet, or nothing over the Pass mark yet) and the next try. A title removed from the Library is left out, even when its files stay on disk.

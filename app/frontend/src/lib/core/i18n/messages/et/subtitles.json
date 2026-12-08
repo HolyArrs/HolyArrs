@@ -8,6 +8,8 @@
 	"subtitles.from.default": "vaikekeeled",
 	"subtitles.from.episode": "määratud sellele episoodile",
 	"subtitles.from.movie": "määratud sellele filmile",
+	"subtitles.from.offMovies": "otsing on filmidel välja lülitatud",
+	"subtitles.from.offShows": "otsing on sarjadel välja lülitatud",
 	"subtitles.from.show": "määratud sellele sarjale",
 	"subtitles.from.version": "määratud sellele versioonile",
 	"subtitles.hi.either": "Pole vahet",
