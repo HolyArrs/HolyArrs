@@ -400,7 +400,7 @@ var patternWords = [][2]string{
 	{"{Artist NameThe}", "{artist_sort}"}, {"{Artist Name}", "{artist}"}, {"{Artist CleanName}", "{artist}"},
 	{"{Album Title}", "{album}"}, {"{Album CleanTitle}", "{album}"}, {"{Album Type}", "{album_type}"}, {"{Album Disambiguation}", "{edition}"},
 	{"{Track Title}", "{track_title}"}, {"{Track CleanTitle}", "{track_title}"}, {"{Track ArtistName}", "{track_artist}"},
-	{"{track:00}", "{track}"}, {"{track:0}", "{track}"}, {"{medium:00}", "{disc}"}, {"{medium:0}", "{disc}"},
+	{"{track:00}", "{track}"}, {"{track:0}", "{track}"}, {"{medium:00}", "{disc}"}, {"{medium:0}", "{disc}"}, {"{Medium Format}", "{medium_format}"},
 	// MediaInfo words with one of ours that gives the same value, written both ways as TRaSH does. The rest stay
 	// unmatched, 3D too: " {[MediaInfo 3D]}{[Quality Full]}" with the brackets moved out loses its space when empty.
 	{"{MediaInfo AudioCodec}", "{audio}"}, {"{Mediainfo AudioCodec}", "{audio}"}, {"{MediaInfo AudioChannels}", "{audio_channels}"},
@@ -467,7 +467,7 @@ var ourWords = map[string]bool{"title": true, "sort_title": true, "year": true, 
 // there (such as {quality}) is listed as no match, not moved to fail the
 // whole Lidarr naming line.
 var musicOurWords = map[string]bool{"artist": true, "artist_sort": true, "album": true, "album_type": true, "disc": true, "track": true,
-	"track_title": true, "track_artist": true, "year": true, "edition": true}
+	"track_title": true, "track_artist": true, "year": true, "edition": true, "medium_format": true}
 
 // splitMusicPattern splits a Lidarr track pattern, which may hold the album
 // folder (and a disc folder) before its file name, into those parts.

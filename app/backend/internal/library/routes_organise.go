@@ -307,6 +307,7 @@ func musicExamples(ns mediafiles.NamingSettings) map[string]string {
 		Title: "Harbour Light", Ext: ".flac"}
 	two := one
 	two.Album, two.Edition, two.Disc, two.Discs, two.Track, two.Title = "Long Night", "deluxe", 2, 2, 4, "Second Wind"
+	two.DiscFormats = []string{"CD", "CD"}
 	va := mediafiles.TrackFacts{Artist: "Various Artists", Album: "Lab Mix: Volume 1", AlbumType: "album", Year: 2024, Disc: 1, Discs: 1, Track: 5,
 		Title: "Night", Ext: ".mp3"}
 	artist := mediafiles.ArtistFolder(ns, one)
