@@ -1389,7 +1389,7 @@
 	"server.accounts.api-key-changed": "A(z) {label} API-kulcs módosítva",
 	"server.accounts.only-the-owner-and-admins-may-2": "kulcsot csak a bejelentkezett tulajdonos és az adminok módosíthatnak",
 	"server.metadata.your-router-or-vpn-is-sending": "A routered vagy a VPN hamis címre (198.18.x.x) küldi a HolyArrst. Ez általában a Clash vagy a Surge miatt van. Add hozzá a(z) {host} címet a közvetlen listájához.",
-	"server.metadata.your-router-or-vpn-is-sending-2": "A routered vagy a VPN hamis címre (198.18.x.x) küldi a HolyArrst. Ez általában a Clash vagy a Surge miatt van. Add hozzá a(z) {host} címet a közvetlen listájához. Ha ez nem segít, állítsa be a HOLYARRS_ALLOW_FAKEIP=1 értéket, és indítsa újra a HolyArrs-t.",
+	"server.metadata.your-router-or-vpn-is-sending-2": "A routered vagy a VPN hamis címre (198.18.x.x) küldi a HolyArrst. Ez általában a Clash vagy a Surge miatt van. Add hozzá a(z) {host} címet a közvetlen listájához. Ha ez nem segít, állítsd be a HOLYARRS_ALLOW_FAKEIP=1 értéket, és indítsd újra a HolyArrs-t.",
 	"server.mediaservers.send-enabled-true-label-holyarrs-askers": "küldd ezt: {\"enabled\": true, \"label\": \"holyarrs\", \"askers\": false}",
 	"server.mediaservers.turn-on-label-requested-titles-first": "előbb kapcsold be a Kért címek felcímkézése opciót",
 	"server.mediaservers.a-label-needs-1-to-64": "a címke 1–64 karakter lehet",
