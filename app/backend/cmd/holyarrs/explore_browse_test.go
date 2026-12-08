@@ -1,12 +1,15 @@
 package main
 
 import (
+	"context"
+	"database/sql"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
 	"testing"
 	"time"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/discover"
 )
 
@@ -15,7 +18,7 @@ import (
 // Browse sections answer tile lists with unique backdrops, refuse unknown
 // sections, and a category view lists its titles.
 func TestSearchBrowseSectionsAndCategory(t *testing.T) {
-	a, _, _ := exploreRig(t)
+	a, s, _ := exploreRig(t)
 	srv := httptest.NewServer(a.Handler())
 	defer srv.Close()
 	get := func(path string, want int) map[string]any {
@@ -55,6 +58,18 @@ func TestSearchBrowseSectionsAndCategory(t *testing.T) {
 	c := get("/api/v1/explore/browse/category?type=movies&id=action", 200)
 	if _, ok := c["items"].([]any); !ok || c["name"] != "Action" {
 		t.Fatalf("category %v", c)
+	}
+	// Its cards carry the title's logo, as Explore's do (#1174).
+	first := c["items"].([]any)[0].(map[string]any)
+	if err := s.Write(context.Background(), func(tx *sql.Tx) error {
+		_, err := tx.Exec(`INSERT OR REPLACE INTO card_art (kind, tmdb_id, lang, art, logo, has_title, fetched_at) VALUES ('movie', ?, 'en', '', 'https://img/cat-logo.png', 0, ?)`, first["tmdb_id"], database.FormatTime(time.Now()))
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	again := get("/api/v1/explore/browse/category?type=movies&id=action", 200)
+	if got := again["items"].([]any)[0].(map[string]any); got["card_logo"] != "https://img/cat-logo.png" {
+		t.Fatalf("category card %v has no logo", got)
 	}
 	get("/api/v1/explore/browse/category?type=movies&id=limited", 404)
 	get("/api/v1/explore/browse/category?type=movies&id=nope", 404)
