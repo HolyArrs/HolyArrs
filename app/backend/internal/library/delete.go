@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"io/fs"
 	"os"
 	"path"
@@ -215,7 +216,7 @@ func planFile(ctx context.Context, db Reader, p *RemovePlan, t mediafiles.Title,
 		rf.Why = "kept: the Library folder is look-only; HolyArrs never deletes files there"
 	case f.Origin != "imported" && f.Origin != "adopted":
 		rf.Why = "kept: found on disk, not imported or adopted; HolyArrs never deletes it"
-	case f.State == "missing":
+	case f.State == "missing" || p.Scope == "title" && missingForRemoval(lf.Path, f.RelativePath):
 		rf.Why = "kept: the file is not on disk"
 	default:
 		to, err := importer.HoldPath(lf.Path, f.RelativePath, now)
@@ -240,6 +241,24 @@ func planFile(ctx context.Context, db Reader, p *RemovePlan, t mediafiles.Title,
 	}
 	p.Kept = append(p.Kept, rf)
 	return nil
+}
+
+// missingForRemoval distinguishes an absent file from an unreadable Library
+// folder. A delete can skip the former without inventing a restorable copy.
+func missingForRemoval(root, rel string) bool {
+	if !filepath.IsLocal(filepath.FromSlash(rel)) || !importer.InsideReal(root, filepath.Dir(filepath.Join(root, filepath.FromSlash(rel)))) {
+		return false
+	}
+	if _, err := os.Lstat(filepath.Join(root, filepath.FromSlash(rel))); !errors.Is(err, fs.ErrNotExist) {
+		return false
+	}
+	dir, err := os.Open(root)
+	if err != nil {
+		return false
+	}
+	defer dir.Close()
+	_, err = dir.Readdirnames(1)
+	return err == nil || errors.Is(err, io.EOF)
 }
 
 // Remove deletes a movie from the Library (apply false: only the plan).
