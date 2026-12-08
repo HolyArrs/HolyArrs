@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.3.29: storage groups over several drives, a Storage page, discreet sign-in, and 26 fixes.** 1.3.28 added Silo as a media server (preview) and a pick for which imported seasons stay up to date. [See what's new](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.3.32: a desktop Tags menu, 6 fixes and 3 security fixes.** 1.3.31 added Nyaa as a built-in site, Telegram poster photos, delete at once, and 7 more changes. [See what's new](https://holyarrs.com/whats-new/)
 
 > Every poster, trailer and score in your HolyArrs comes from a server I run and pay for myself, so it stays free for everyone. If HolyArrs made movie night a little better, a sponsor keeps the lights on for all of us 💛
 >

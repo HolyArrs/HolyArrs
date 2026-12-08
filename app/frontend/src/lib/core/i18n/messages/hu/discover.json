@@ -794,6 +794,7 @@
 	"discover.popularRail.out": "Megjelenik",
 	"discover.popularRail.comingDay": "Érkezik",
 	"discover.titleLibrary.turnShowOnHint": "Kapcsold be a sorozatot, hogy elinduljon a keresés.",
+	"discover.titleLibrary.turnSeasonsOnHint": "Kapcsold be a kívánt évadokat, hogy elinduljon a keresés.",
 	"discover.leftovers.reason.seasons_differ": "Csak a régi alkalmazás TMDB-száma alapján található meg: ellenőrizd, hogy ugyanaz a sorozat-e, majd párosítsd a fájlt magad",
 	"discover.calListRows.downloading": "Letöltés alatt",
 	"discover.calListRows.needsAttention": "Figyelmet igényel",

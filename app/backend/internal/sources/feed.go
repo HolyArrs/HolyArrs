@@ -51,6 +51,13 @@ const (
 
 	// SettingImportFloors turns the fixed least sizes at import off when set to "false".
 	SettingImportFloors = "import_size_floors"
+
+	// SettingFailedNothingPasses is what happens when a download fails, the
+	// search after it finds no other Release that passes and no copy is in
+	// place: "ask" (the default, also when unset) puts the Slot in Needs a
+	// decision; "wait" puts it back to wanted, so the feed check and the
+	// nightly search keep looking. It is shown on Settings > Downloaders.
+	SettingFailedNothingPasses = "failed_nothing_passes"
 	// Defaults and limits for the settings above.
 	DefaultEpisodeMinutes  = 20
 	DefaultEarlyGrace      = 24
@@ -283,7 +290,12 @@ func (s *Searcher) HandleFeed(ctx context.Context, r *jobs.Run) error {
 			chosen, held, stored = chosen+c1, held+h1, stored+n
 			continue
 		}
+		judgedMovie := false
 		for _, c := range ctxs[titleID] {
+			if !mediafiles.SlotKept(c.sl, c.it.KeepUpToDate, c.ver.KeepUpToDate) {
+				continue
+			}
+			judgedMovie = true
 			cands := copyTakes(c, fs)
 			for k := range cands {
 				if id := storedID[keyOf(cands[k])]; id > 0 {
@@ -344,6 +356,11 @@ func (s *Searcher) HandleFeed(ctx context.Context, r *jobs.Run) error {
 				held++
 				s.addEvent(ctx, by, &jobID, c.ti.ID, c.sl.ID, EventReleaseHeld, "Feed check holding "+name, noted(map[string]any{"release_id": ids[w]}, c.note))
 				s.publish("slot", map[string]any{"id": c.sl.ID, "state": mediafiles.SlotHeld, "reason": "holding " + name})
+			}
+		}
+		if !judgedMovie {
+			for _, f := range fs {
+				drops.add(f.src, f.item.Title, dropNotKept)
 			}
 		}
 	}

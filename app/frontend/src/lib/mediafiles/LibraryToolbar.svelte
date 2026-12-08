@@ -87,17 +87,17 @@
 		{/if}
 	</span>
 	{#if phone}
-		<span class="t-find"><IconButton icon="search" label={findWords} aria-pressed={findOpen || !!q} onclick={() => { findOpen = !findOpen || !!q; if (findOpen) void tick().then(() => document.getElementById('find')?.focus()); }} /></span>
+		<span class="t-find"><IconButton icon="search" tipSide="below-end" label={findWords} aria-pressed={findOpen || !!q} onclick={() => { findOpen = !findOpen || !!q; if (findOpen) void tick().then(() => document.getElementById('find')?.focus()); }} /></span>
 	{/if}
 	<span class="tool-gap"></span>
 	<span class="t-tools cap">
 	{#if view !== 'posters' && kind !== 'all'}<span class="t-cols"><ColumnChooser {columns} cut={cutIds} {phone} onchange={setColumns} onreset={() => setColumns(columnsFor(libKind))} /></span>{/if}
 	{#if canManage && shownCount}<span class="t-sel">{#if phone}<IconButton icon="check" variant={selecting ? 'filled' : 'tinted'} label={selecting ? t('mediafiles.toolbar.done') : t('mediafiles.toolbar.select')} onclick={() => (selecting ? stopSelecting() : startSelecting())} data-testid="library-select" />{:else}<Button variant={selecting ? 'primary' : 'secondary'} size="md" icon="check" onclick={() => (selecting ? stopSelecting() : startSelecting())} data-testid="library-select">{selecting ? t('mediafiles.toolbar.done') : t('mediafiles.toolbar.select')}</Button>{/if}</span>{/if}
 	{#if leavingCount}
-		<span class="t-del"><IconButton icon="clock" href={to('/library/leaving-soon')} badge={leavingCount} label={t('mediafiles.cleanup.leavingN', { n: leavingCount })} data-testid="library-leaving-top" /></span>
+		<span class="t-del"><IconButton icon="clock" href={to('/library/leaving-soon')} badge={leavingCount} label={t('mediafiles.cleanup.leavingN', { n: leavingCount })} tipSide="below-end" data-testid="library-leaving-top" /></span>
 	{/if}
 	{#if canManage && deletedCount !== null}
-		<span class="t-del"><IconButton icon="trash" href={to('/library/deleted')} badge={deletedCount} label={deletedCount ? t('mediafiles.toolbar.deletedN', { n: deletedCount }) : t('mediafiles.sortFilter.recentlyDeleted')} data-testid="library-deleted-top" /></span>
+		<span class="t-del"><IconButton icon="trash" href={to('/library/deleted')} badge={deletedCount} label={deletedCount ? t('mediafiles.toolbar.deletedN', { n: deletedCount }) : t('mediafiles.sortFilter.recentlyDeleted')} tipSide="below-end" data-testid="library-deleted-top" /></span>
 	{/if}
 	{#if canManage}
 		<span class="t-add"><Menu label={t('mediafiles.toolbar.addTo')} variant={phone ? 'icon' : 'button'} text={phone ? undefined : t('mediafiles.toolbar.add')} icon="plus" items={addItems} width={190} align="end" /></span>

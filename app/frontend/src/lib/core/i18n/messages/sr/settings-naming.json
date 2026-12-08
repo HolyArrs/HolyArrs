@@ -13,6 +13,8 @@
 	"settings.naming.holdingDays": "Чувај обрисане датотеке (дана)",
 	"settings.naming.holdingTitle": "Обрисане и замењене датотеке чекају у .holyarrs-replaced унутар своје фасцикле библиотеке, па се трајно уклањају.",
 	"settings.naming.holdingHint": "Обрисане датотеке прво чекају у .holyarrs-replaced; 0 их чува",
+	"settings.naming.deleteAtOnce": "Одмах бриши датотеке",
+	"settings.naming.deleteAtOnceHint": "Обрисане и замењене датотеке трајно се уклањају, без фасцикле за чекање и без опозива",
 	"settings.naming.scanLimit": "Фасцикли које се читају по скенирању библиотеке",
 	"settings.naming.scanLimitHint": "Веће Библиотеке се скенирају у деловима",
 	"settings.naming.musicScanLimit": "Фасцикли извођача које се читају по скенирању музике",

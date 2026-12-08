@@ -134,3 +134,56 @@ func SlotsOnDownload(ctx context.Context, db *sql.DB, state SlotState) (map[int6
 	}
 	return out, rows.Err()
 }
+
+// ShowVersions lists the Versions of the shows in the Library.
+func ShowVersions(ctx context.Context, q database.Lister) ([]Version, error) {
+	return database.Select[Version](ctx, q, "versions",
+		"title_id IN (SELECT id FROM titles WHERE kind = 'show' AND state != 'removed') ORDER BY title_id")
+}
+
+// ShareFileTx puts the File that from holds on the empty Slot slotID, in
+// the same state: one file holding both episodes.
+func ShareFileTx(tx *sql.Tx, slotID int64, from Slot) error {
+	state := SlotInLibrary
+	if from.State == SlotBetterWanted {
+		state = SlotBetterWanted
+	}
+	_, err := tx.Exec(`UPDATE slots SET file_id = ?, good_enough = ?, state = ?, last_reason = ?, held_release_id = NULL, active_download_id = NULL WHERE id = ?`,
+		from.FileID, from.GoodEnough, string(state), from.LastReason, slotID)
+	return err
+}
+
+// NotSentSlot is a wanted Slot whose Release never reached a Downloader, with
+// the reason and the Download it is still tied to, if any.
+type NotSentSlot struct {
+	ID         int64
+	Reason     string
+	DownloadID sql.NullInt64
+}
+
+// NotSentSlots lists the wanted Slots whose last reason says the send failed,
+// lowest id first.
+func NotSentSlots(ctx context.Context, q database.Lister) ([]NotSentSlot, error) {
+	rows, err := q.QueryContext(ctx, `SELECT id, last_reason, active_download_id FROM slots
+		WHERE state = 'wanted' AND last_reason LIKE 'not sent:%' ORDER BY id`)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var out []NotSentSlot
+	for rows.Next() {
+		var s NotSentSlot
+		if err := rows.Scan(&s.ID, &s.Reason, &s.DownloadID); err != nil {
+			return nil, err
+		}
+		out = append(out, s)
+	}
+	return out, rows.Err()
+}
+
+// SlotNotSent says the Slot is still wanted after a lost send: its last reason
+// starts with "not sent:".
+func SlotNotSent(ctx context.Context, q database.Querier, slotID int64) bool {
+	var n int
+	return q.QueryRowContext(ctx, "SELECT COUNT(*) FROM slots WHERE id = ? AND state = 'wanted' AND last_reason LIKE 'not sent:%'", slotID).Scan(&n) == nil && n > 0
+}

@@ -441,7 +441,7 @@ func matchFail(rule, detail string) mediafiles.Reason {
 func (set showSet) lines(ss *mediafiles.SlotSet, rel mediafiles.ReleaseFacts, refs []mediafiles.EpisodeRef, byItem map[int64]*epSlot, rules showRules,
 	turnedFor func(int64) []string) {
 	p := rel.Parse
-	found, why := mediafiles.MatchEpisodes(p, set.order(), refs)
+	found, past, why := mediafiles.MatchRun(p, set.order(), refs)
 	if why != "" {
 		ss.MatchReasons = append(ss.MatchReasons, matchFail("episode", why))
 		return
@@ -455,7 +455,15 @@ func (set showSet) lines(ss *mediafiles.SlotSet, rel mediafiles.ReleaseFacts, re
 			ss.EpisodeTitles = append(ss.EpisodeTitles, *e.it.Name)
 		}
 	}
-	ss.MatchReasons = append(ss.MatchReasons, mediafiles.Reason{Step: "match", Rule: "episode", Effect: "pass", Detail: "holds " + coverLabel(covered)})
+	held := "holds " + coverLabel(covered)
+	if len(found) == 1 && mediafiles.ByName(p, found[0]) {
+		held += fmt.Sprintf(" (its name says %s; its number says S%02dE%02d)", p.Show.Name, p.Show.Seasons[0], p.Show.Episodes[0])
+	}
+	ss.MatchReasons = append(ss.MatchReasons, mediafiles.Reason{Step: "match", Rule: "episode", Effect: "pass", Detail: held})
+	if past != "" {
+		ss.MatchReasons = append(ss.MatchReasons, mediafiles.Reason{Step: "match", Rule: "episode_past_end", Effect: "warn",
+			Detail: "the name also lists " + past + ", which the show does not have; the rest is matched"})
+	}
 	pack := mediafiles.IsPack(p)
 	if !set.listing && set.ti.SeasonChoice != nil && *set.ti.SeasonChoice == "pilot" && (pack || len(found) > 1) && !allKept(covered) {
 		ss.MatchReasons = append(ss.MatchReasons, matchFail("pilot_only", "only the pilot is selected; takes a single episode release"))
@@ -547,7 +555,7 @@ func (set showSet) lines(ss *mediafiles.SlotSet, rel mediafiles.ReleaseFacts, re
 		}
 		ok, used := set.gains(rel, e.sl.ID, e.cur)
 		if !ok {
-			noGain = append(noGain, e.ref.Label()+" already has a copy as good")
+			noGain = append(noGain, e.ref.Label()+" "+set.noGainWhy(rel, e.cur))
 			continue
 		}
 		if used {
@@ -591,6 +599,15 @@ func (set showSet) gains(rel mediafiles.ReleaseFacts, slotID int64, cur *mediafi
 	}
 	rel.PolicyUpgrade = up
 	return mediafiles.GainsWithPolicy(rel, withVersionAudio(set.pr.Body, set.ver.AudioLanguages), cur)
+}
+
+// noGainWhy says why a Release that does not gain was left out; a policy
+// refusal with no kept trait to name reads as a copy as good.
+func (set showSet) noGainWhy(rel mediafiles.ReleaseFacts, cur *mediafiles.Current) string {
+	if why := mediafiles.GainsWhy(rel, set.pr.Body, cur); why != "" {
+		return why
+	}
+	return "already has a copy as good"
 }
 
 // policySlots lists the Slots a show Release's episodes match that this search could fill: with several episodes, only those asked for or kept and looking. Advice never widens this set.
@@ -707,7 +724,7 @@ func (set showSet) windowLines(ss *mediafiles.SlotSet, rel mediafiles.ReleaseFac
 		labels[i] = e.ref.Label()
 		ok, used := set.gains(rel, e.sl.ID, e.cur)
 		if !ok {
-			ss.MatchReasons = append(ss.MatchReasons, matchFail("no_gain", e.ref.Label()+" already has a copy as good"))
+			ss.MatchReasons = append(ss.MatchReasons, matchFail("no_gain", e.ref.Label()+" "+set.noGainWhy(rel, e.cur)))
 		} else if used {
 			ss.MatchReasons = append(ss.MatchReasons, mediafiles.Reason{Step: "better", Rule: "policy_upgrade", Effect: "pass", Detail: e.ref.Label() + ": " + set.upgrades[e.sl.ID]})
 		}

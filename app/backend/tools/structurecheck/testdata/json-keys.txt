@@ -520,7 +520,9 @@ default_url
 defaults
 delay_profiles
 deleteFiles
+delete_at_once
 delete_files
+deleted
 deleted_at
 delivery
 deluge
@@ -712,6 +714,7 @@ fail_dangerous
 fail_message
 failed
 failed_downloads
+failed_nothing_passes
 failure_count
 failures
 failures_24h
@@ -811,6 +814,9 @@ from_watchlist
 fullSeason
 full_season
 full_update
+funnel
+funnel_error
+funnel_wanted
 future_only
 g
 gain
@@ -914,6 +920,7 @@ how
 how_it_works
 href
 html_url
+https
 hue
 i
 icon
@@ -1374,6 +1381,7 @@ no_downloader
 no_file_lock
 no_file_lock_asked
 no_formats
+no_hardlink
 no_language_languages
 no_limit
 no_net_lock
@@ -1975,6 +1983,8 @@ sites_asked
 size
 sizeOnDisk
 size_bytes
+size_done
+size_left
 size_limits
 sizeleft
 skip

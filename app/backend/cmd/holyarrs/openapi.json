@@ -1155,6 +1155,46 @@
           "decided_by": {
             "$ref": "#/components/schemas/Who"
           },
+          "download": {
+            "description": "Approved asks (every ask for callers who may approve, otherwise the caller's own): the downloads on the way for the ask's own copy, seasons, episodes or albums, together. Left out when nothing is on the way. A season pack counts whole.",
+            "properties": {
+              "downloads": {
+                "type": "integer"
+              },
+              "eta": {
+                "description": "Seconds until the last one is downloaded; left out when one has no estimate.",
+                "type": "integer"
+              },
+              "phase": {
+                "enum": [
+                  "downloading",
+                  "stalled",
+                  "paused",
+                  "waiting",
+                  "importing",
+                  "waiting_to_import",
+                  "needs_a_decision",
+                  "import_refused"
+                ],
+                "type": "string"
+              },
+              "progress": {
+                "description": "From 0 to 1.",
+                "type": "number"
+              },
+              "size": {
+                "description": "Bytes; the three sizes are left out while one is not known.",
+                "type": "integer"
+              },
+              "size_done": {
+                "type": "integer"
+              },
+              "size_left": {
+                "type": "integer"
+              }
+            },
+            "type": "object"
+          },
           "episodes": {
             "description": "A show ask's single episodes, by season, in seasons not asked for whole. No seasons and no episodes is the whole show.",
             "items": {
@@ -2178,6 +2218,15 @@
           "fail_dangerous": {
             "default": true,
             "type": "boolean"
+          },
+          "failed_nothing_passes": {
+            "default": "ask",
+            "description": "when a download fails and no other Release passes, with no copy in place: ask (Needs a decision) or wait (missing again: the feed check and the nightly search keep looking); left out of a save, it stays",
+            "enum": [
+              "ask",
+              "wait"
+            ],
+            "type": "string"
           },
           "grab_spacing_seconds": {
             "default": 2,
@@ -4062,7 +4111,7 @@
             "type": "integer"
           },
           "key": {
-            "description": "own:<id>, the name Pick rules use (traits, must_have, never).",
+            "description": "own:<id>, the name Pick rules use (traits, must_have, never, keep).",
             "type": "string"
           },
           "match": {
@@ -4251,7 +4300,7 @@
       },
       "PickRulesBody": {
         "additionalProperties": true,
-        "description": "The rules: steps (quality, allowed) in ladder order, good_enough_at, traits (trait, points), must_have, never, min_points, good_enough_points, size_limits (by step or *: min, max, per_minute), protocol (prefer, wait_minutes_torrent, wait_minutes_usenet, skip_wait_at_good_enough, first: the preferred protocol ranks above quality and points), language (wanted, original_ok), order, upgrade_min_points, proper_policy (mode, max_age_days).",
+        "description": "The rules: steps (quality, allowed) in ladder order, good_enough_at, traits (trait, points), must_have, never, keep (traits a replacement may not lose), min_points, good_enough_points, size_limits (by step or *: min, max, per_minute), protocol (prefer, wait_minutes_torrent, wait_minutes_usenet, skip_wait_at_good_enough, first: the preferred protocol ranks above quality and points), language (wanted, original_ok), order, upgrade_min_points, proper_policy (mode, max_age_days).",
         "type": "object"
       },
       "PickRulesDetail": {
@@ -5367,6 +5416,13 @@
             "description": "The metadata server answers.",
             "type": "boolean"
           },
+          "no_hardlink": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "description": "No-hardlink warnings: the item's text to its Library folder id.",
+            "type": "object"
+          },
           "unset": {
             "additionalProperties": {
               "items": {
@@ -5826,11 +5882,12 @@
             "type": "string"
           },
           "site": {
-            "description": "Built-in site for format site: knaben, torrentscsv, subsplease, yts or iptorrents. YTS searches movies from yts.pw through its JSON API.",
+            "description": "Built-in site for format site: knaben, torrentscsv, subsplease, nyaa, yts or iptorrents. Nyaa searches its anime categories through its RSS. YTS searches movies from yts.pw through its JSON API.",
             "enum": [
               "knaben",
               "torrentscsv",
               "subsplease",
+              "nyaa",
               "yts",
               "iptorrents"
             ],
@@ -6091,11 +6148,12 @@
             "type": "string"
           },
           "site": {
-            "description": "Built-in site for format site: knaben, torrentscsv, subsplease, yts or iptorrents. YTS searches movies from yts.pw through its JSON API.",
+            "description": "Built-in site for format site: knaben, torrentscsv, subsplease, nyaa, yts or iptorrents. Nyaa searches its anime categories through its RSS. YTS searches movies from yts.pw through its JSON API.",
             "enum": [
               "knaben",
               "torrentscsv",
               "subsplease",
+              "nyaa",
               "yts",
               "iptorrents"
             ],
@@ -9180,7 +9238,7 @@
     },
     "/api/v1/asks": {
       "get": {
-        "description": "People who may approve see everyone's asks; others see only their own. Waiting asks first, then newest. The list holds at most limit asks (200 unless limit says more); counts (pending, processing, done and failed) and total are of everything the person may see.",
+        "description": "People who may approve see everyone's asks; others see only their own. Waiting asks first, then newest. The list holds at most limit asks (200 unless limit says more); counts (pending, processing, done, failed and turned_down; done includes turned_down) and total are of everything the person may see.",
         "operationId": "listAsks",
         "parameters": [
           {
@@ -25460,7 +25518,7 @@
     },
     "/api/v1/own-traits/{id}": {
       "delete": {
-        "description": "Removes one of your own traits and takes it out of the traits, must_have and never lists of every Pick rule (each changed rule gets a new revision).",
+        "description": "Removes one of your own traits and takes it out of the traits, must_have, never and keep lists of every Pick rule (each changed rule gets a new revision).",
         "operationId": "deleteOwnTrait",
         "parameters": [
           {
@@ -27303,6 +27361,46 @@
           }
         },
         "summary": "Set a plugin's own extra hosts",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "owner",
+        "x-holyarrs-scope": "admin"
+      }
+    },
+    "/api/v1/plugins/{id}/remote/funnel": {
+      "post": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "on": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "on"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Saved; the plugin restarts with Funnel on or off"
+          }
+        },
+        "summary": "Let AI apps reach the AI connection from the internet (Tailscale Funnel)",
         "x-holyarrs-part": "core",
         "x-holyarrs-permission": "owner",
         "x-holyarrs-scope": "admin"

@@ -378,6 +378,8 @@ GET /mcp auth=signed_in scope=mcp assurance=false part=core
 GET /mediacover/{id}/{file} auth=unlisted scope=admin assurance=false part=-
 GET /movie auth=unlisted scope=admin assurance=false part=-
 GET /movie/lookup auth=unlisted scope=admin assurance=false part=-
+GET /movie/lookup/imdb auth=unlisted scope=admin assurance=false part=-
+GET /movie/lookup/tmdb auth=unlisted scope=admin assurance=false part=-
 GET /movie/{id} auth=unlisted scope=admin assurance=false part=-
 GET /moviefile auth=unlisted scope=admin assurance=false part=-
 GET /moviefile/{id} auth=unlisted scope=admin assurance=false part=-
@@ -598,6 +600,7 @@ POST /api/v1/plugins/refresh auth=owner scope=admin assurance=false part=core
 POST /api/v1/plugins/{id}/approve auth=owner scope=admin assurance=false part=core
 POST /api/v1/plugins/{id}/dev-install auth=owner scope=admin assurance=false part=core
 POST /api/v1/plugins/{id}/install auth=owner scope=admin assurance=false part=core
+POST /api/v1/plugins/{id}/remote/funnel auth=owner scope=admin assurance=true part=core
 POST /api/v1/plugins/{id}/remote/name auth=owner scope=admin assurance=false part=core
 POST /api/v1/plugins/{id}/remote/signout auth=owner scope=admin assurance=false part=core
 POST /api/v1/plugins/{id}/start auth=owner scope=admin assurance=false part=core

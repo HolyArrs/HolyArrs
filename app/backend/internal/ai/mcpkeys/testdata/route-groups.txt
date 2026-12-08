@@ -378,6 +378,8 @@ GET /mcp see
 GET /mediacover/{id}/{file} see
 GET /movie see
 GET /movie/lookup see
+GET /movie/lookup/imdb see
+GET /movie/lookup/tmdb see
 GET /movie/{id} see
 GET /moviefile see
 GET /moviefile/{id} see
@@ -598,6 +600,7 @@ POST /api/v1/plugins/refresh admin
 POST /api/v1/plugins/{id}/approve admin
 POST /api/v1/plugins/{id}/dev-install admin
 POST /api/v1/plugins/{id}/install admin
+POST /api/v1/plugins/{id}/remote/funnel admin
 POST /api/v1/plugins/{id}/remote/name admin
 POST /api/v1/plugins/{id}/remote/signout admin
 POST /api/v1/plugins/{id}/start admin

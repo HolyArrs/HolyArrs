@@ -794,6 +794,7 @@
 	"discover.popularRail.out": "יוצא",
 	"discover.popularRail.comingDay": "בקרוב",
 	"discover.titleLibrary.turnShowOnHint": "הפעילו את הסדרה כדי להתחיל לחפש.",
+	"discover.titleLibrary.turnSeasonsOnHint": "הפעילו את העונות הרצויות כדי להתחיל לחפש.",
 	"discover.leftovers.reason.seasons_differ": "נמצאה רק לפי מספר ה-TMDB מהאפליקציה הישנה: בדוק שזו אותה סדרה, ואז התאם את הקובץ בעצמך",
 	"discover.calListRows.downloading": "בהורדה",
 	"discover.calListRows.needsAttention": "דורש תשומת לב",

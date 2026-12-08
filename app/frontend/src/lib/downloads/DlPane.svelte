@@ -165,7 +165,7 @@
 	<section class="dpane" class:shut={!paneOpen} style={paneOpen ? (paneFit ? `max-height: ${maxPane()}px; --ph: ${maxPane()}px` : `height: ${paneH}px; --ph: ${paneH}px`) : ''} id="dlx-{r.id}" data-testid="dl-pane" aria-label={t('downloads.pane.detailsOf', { name: who(r) })}>
 		<div class="phd">
 			<button type="button" class="grab" aria-label={t('downloads.pane.close')} onpointerdown={(e) => (grabY = e.clientY)} onpointerup={(e) => { if (grabY != null && e.clientY - grabY > 40) openId = 0; grabY = null; }} onclick={() => (openId = 0)} data-testid="dl-pane-grab"><i></i></button>
-			<p class="xt pt"><b>{who(r)}</b><span class="hs"><i class="hdot {barTone(r)}" class:bad={problem(r)?.tone === 'fail' || r.phase === 'failed'} aria-hidden="true"></i><span data-testid="dl-health">{protocolOf(r) === 'torrent' || r.phase === 'import_refused' ? healthLine({ ...r, done_at: pane.det.id === r.id ? pane.det.detail?.torrent?.done_at ?? r.finished_at : r.finished_at, seeding_time: pane.det.id === r.id ? pane.det.detail?.torrent?.seeding_time : undefined, ratio: pane.det.id === r.id ? pane.det.detail?.torrent?.ratio ?? r.ratio : r.ratio }) : t('downloads.pane.line', { status: statusWord(r), pct: Math.floor(percent(r.progress)), size: sizeWord })}</span></span>{#if r.pack}<span data-testid="dl-pane-pack">{packLine(r)}</span>{/if}</p>
+			<p class="xt pt"><b>{who(r)}</b><span class="hs"><i class="hdot {r.replaced ? 'paused' : barTone(r)}" class:bad={problem(r)?.tone === 'fail' || (r.phase === 'failed' && !r.replaced)} aria-hidden="true"></i><span data-testid="dl-health">{protocolOf(r) === 'torrent' || r.phase === 'import_refused' ? healthLine({ ...r, done_at: pane.det.id === r.id ? pane.det.detail?.torrent?.done_at ?? r.finished_at : r.finished_at, seeding_time: pane.det.id === r.id ? pane.det.detail?.torrent?.seeding_time : undefined, ratio: pane.det.id === r.id ? pane.det.detail?.torrent?.ratio ?? r.ratio : r.ratio }) : t('downloads.pane.line', { status: statusWord(r), pct: Math.floor(percent(r.progress)), size: sizeWord })}</span></span>{#if r.pack}<span data-testid="dl-pane-pack">{packLine(r)}</span>{/if}</p>
 			{@render tabStrip(r)}
 			{#if paneOpen}
 			<div class="pact" data-testid="dl-pane-actions">
@@ -294,7 +294,8 @@
 	.hdot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
 	.hdot:global(.paused) { background: var(--text-muted); }
 	.hdot:global(.held) { background: var(--wait); }
-	.hdot:global(.queued) { background: var(--info); }
+	.hdot:global(.go) { background: var(--info); }
+	.hdot:global(.queued) { background: var(--text-muted); }
 	.hdot.bad { background: var(--fail); }
 	.pt { gap: 3px; padding: 8px 0; }
 	.pt b { font: 600 17px / 1.25 var(--font-ui); letter-spacing: -0.01em; }

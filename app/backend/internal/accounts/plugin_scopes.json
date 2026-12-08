@@ -663,6 +663,7 @@
   "POST /api/v1/plugins/{id}/approve",
   "POST /api/v1/plugins/refresh",
   "POST /api/v1/plugins/{id}/install",
+  "POST /api/v1/plugins/{id}/remote/funnel",
   "POST /api/v1/plugins/{id}/remote/name",
   "POST /api/v1/plugins/{id}/remote/signout",
   "POST /api/v1/plugins/{id}/start",

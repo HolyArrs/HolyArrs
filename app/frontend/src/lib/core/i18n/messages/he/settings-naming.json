@@ -13,6 +13,8 @@
 	"settings.naming.holdingDays": "שמירת קבצים שנמחקו (ימים)",
 	"settings.naming.holdingTitle": "קבצים שנמחקו או הוחלפו ממתינים ב־.holyarrs-replaced בתוך תיקיית הספרייה שלהם, ואז מוסרים סופית.",
 	"settings.naming.holdingHint": "קבצים שנמחקו ממתינים קודם ב־.holyarrs-replaced; 0 שומר אותם",
+	"settings.naming.deleteAtOnce": "מחיקת קבצים מיד",
+	"settings.naming.deleteAtOnceHint": "קבצים שנמחקו או הוחלפו מוסרים לצמיתות, בלי תיקיית המתנה ובלי ביטול",
 	"settings.naming.scanLimit": "תיקיות שנקראות בכל סריקת ספרייה",
 	"settings.naming.scanLimitHint": "ספריות גדולות יותר נסרקות בחלקים",
 	"settings.naming.musicScanLimit": "תיקיות אמנים שנקראות בכל סריקת מוזיקה",

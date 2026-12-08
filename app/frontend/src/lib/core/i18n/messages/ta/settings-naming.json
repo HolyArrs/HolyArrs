@@ -13,6 +13,8 @@
 	"settings.naming.holdingDays": "நீக்கிய கோப்புகளை வைத்திருக்கும் நாட்கள்",
 	"settings.naming.holdingTitle": "நீக்கிய, மாற்றிய கோப்புகள் அவற்றின் நூலகக் கோப்புறைக்குள் .holyarrs-replaced இல் காத்திருந்து, பின் முழுமையாக நீக்கப்படும்.",
 	"settings.naming.holdingHint": "நீக்கிய கோப்புகள் முதலில் .holyarrs-replaced இல் காத்திருக்கும்; 0 அவற்றை வைத்திருக்கும்",
+	"settings.naming.deleteAtOnce": "கோப்புகளை உடனே நீக்கு",
+	"settings.naming.deleteAtOnceHint": "நீக்கப்பட்ட மற்றும் மாற்றப்பட்ட கோப்புகள் நிரந்தரமாக அகற்றப்படும்; காத்திருப்புக் கோப்புறையும் மீட்டெடுப்பும் இல்லை",
 	"settings.naming.scanLimit": "ஒவ்வொரு நூலக ஸ்கேனிலும் படிக்கும் கோப்புறைகள்",
 	"settings.naming.scanLimitHint": "பெரிய நூலகங்கள் பகுதி பகுதியாக ஸ்கேன் ஆகும்",
 	"settings.naming.musicScanLimit": "ஒவ்வொரு இசை ஸ்கேனிலும் படிக்கும் கலைஞர் கோப்புறைகள்",

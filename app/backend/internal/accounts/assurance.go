@@ -77,6 +77,8 @@ var riskyRoutes = map[string]bool{
 	"DELETE /api/v1/backups/{name}": true,
 	"POST /api/v1/backups/restore":  true,
 	"POST /api/v1/system/key-kit":   true, // the master key itself
+	// Putting the AI connection on the internet (Tailscale Funnel, #1604).
+	"POST /api/v1/plugins/{id}/remote/funnel": true,
 	// Single sign-on, trusted proxy and Plex links.
 	"GET /api/v1/auth/sso":                  true,
 	"PUT /api/v1/auth/sso":                  true,
