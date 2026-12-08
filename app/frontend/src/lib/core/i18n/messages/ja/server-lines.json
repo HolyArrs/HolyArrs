@@ -1389,6 +1389,7 @@
 	"server.accounts.api-key-changed": "API キー {label} を変更しました",
 	"server.accounts.only-the-owner-and-admins-may-2": "キーを変更できるのは、サインイン中のオーナーと管理者だけです",
 	"server.metadata.your-router-or-vpn-is-sending": "ルーターまたは VPN が HolyArrs を偽のアドレス (198.18.x.x) に送っています。通常は Clash か Surge が原因です。{host} をその直接接続リストに追加してください。",
+	"server.metadata.your-router-or-vpn-is-sending-2": "ルーターまたは VPN が HolyArrs を偽のアドレス (198.18.x.x) に送っています。通常は Clash か Surge が原因です。{host} をその直接接続リストに追加してください。それで解決しない場合は、HOLYARRS_ALLOW_FAKEIP=1 を設定して HolyArrs を再起動してください。",
 	"server.mediaservers.send-enabled-true-label-holyarrs-askers": "{\"enabled\": true, \"label\": \"holyarrs\", \"askers\": false} を送信してください",
 	"server.mediaservers.turn-on-label-requested-titles-first": "先に「リクエストされた作品にラベルを付ける」をオンにしてください",
 	"server.mediaservers.a-label-needs-1-to-64": "ラベルは 1〜64 文字にしてください",

@@ -7,6 +7,7 @@ import (
 	"io"
 	"net"
 	"net/http"
+	"strings"
 	"testing"
 )
 
@@ -79,5 +80,27 @@ func TestBuiltinDialerAllowsFakeIPForBuiltinHostsOnly(t *testing.T) {
 	for _, ip := range []string{"127.0.0.1", "10.0.0.1", "192.168.1.1", "100.64.0.1", "169.254.169.254", "64:ff9b::c612:5"} {
 		answer = ip
 		refused("image.tmdb.org:443")
+	}
+}
+
+// The warning names HOLYARRS_ALLOW_FAKEIP only where turning it on helps: a
+// built-in host while it is off.
+func TestFakeIPMessageNamesTheSettingOnlyWhenItHelps(t *testing.T) {
+	const hint = "HOLYARRS_ALLOW_FAKEIP=1"
+	for _, c := range []struct {
+		env, host string
+		want      bool
+	}{
+		{"", "image.tmdb.org", true},
+		{"", "IMAGE.TMDB.ORG", true},
+		{"0", "api.holyarrs.com", true},
+		{"", "musicbrainz.example.net", false},
+		{"1", "image.tmdb.org", false},
+		{"on", "api.holyarrs.com", false},
+	} {
+		t.Setenv(EnvAllowFakeIP, c.env)
+		if got := strings.Contains(FakeIPMessage(c.host), hint); got != c.want {
+			t.Errorf("env %q host %q: names the setting = %v, want %v", c.env, c.host, got, c.want)
+		}
 	}
 }

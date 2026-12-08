@@ -1389,6 +1389,7 @@
 	"server.accounts.api-key-changed": "Chave de API {label} alterada",
 	"server.accounts.only-the-owner-and-admins-may-2": "só o dono e os administradores, com sessão iniciada, podem alterar uma chave",
 	"server.metadata.your-router-or-vpn-is-sending": "Seu roteador ou VPN está mandando o HolyArrs para um endereço falso (198.18.x.x). Isso costuma vir do Clash ou do Surge. Adicione {host} à lista direta dele.",
+	"server.metadata.your-router-or-vpn-is-sending-2": "Seu roteador ou VPN está mandando o HolyArrs para um endereço falso (198.18.x.x). Isso costuma vir do Clash ou do Surge. Adicione {host} à lista direta dele. Se isso não resolver, defina HOLYARRS_ALLOW_FAKEIP=1 e reinicie o HolyArrs.",
 	"server.mediaservers.send-enabled-true-label-holyarrs-askers": "envie {\"enabled\": true, \"label\": \"holyarrs\", \"askers\": false}",
 	"server.mediaservers.turn-on-label-requested-titles-first": "ative primeiro Etiquetar títulos pedidos",
 	"server.mediaservers.a-label-needs-1-to-64": "uma etiqueta precisa ter de 1 a 64 caracteres",

@@ -1389,6 +1389,7 @@
 	"server.accounts.api-key-changed": "Ключ API {label} изменён",
 	"server.accounts.only-the-owner-and-admins-may-2": "изменять ключ могут только владелец и администраторы после входа",
 	"server.metadata.your-router-or-vpn-is-sending": "Ваш роутер или VPN направляет HolyArrs на поддельный адрес (198.18.x.x). Обычно это делает Clash или Surge. Добавьте {host} в его список прямых подключений.",
+	"server.metadata.your-router-or-vpn-is-sending-2": "Ваш роутер или VPN направляет HolyArrs на поддельный адрес (198.18.x.x). Обычно это делает Clash или Surge. Добавьте {host} в его список прямых подключений. Если это не помогает, задайте HOLYARRS_ALLOW_FAKEIP=1 и перезапустите HolyArrs.",
 	"server.mediaservers.send-enabled-true-label-holyarrs-askers": "отправьте {\"enabled\": true, \"label\": \"holyarrs\", \"askers\": false}",
 	"server.mediaservers.turn-on-label-requested-titles-first": "сначала включите Добавлять метку запрошенным тайтлам",
 	"server.mediaservers.a-label-needs-1-to-64": "метка должна быть от 1 до 64 символов",

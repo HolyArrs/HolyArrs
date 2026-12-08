@@ -1389,6 +1389,7 @@
 	"server.accounts.api-key-changed": "Kunci API {label} diubah",
 	"server.accounts.only-the-owner-and-admins-may-2": "hanya pemilik dan admin yang sudah masuk yang boleh mengubah kunci",
 	"server.metadata.your-router-or-vpn-is-sending": "Router atau VPN kamu mengirim HolyArrs ke alamat palsu (198.18.x.x). Biasanya ini dari Clash atau Surge. Tambahkan {host} ke daftar direct-nya.",
+	"server.metadata.your-router-or-vpn-is-sending-2": "Router atau VPN kamu mengirim HolyArrs ke alamat palsu (198.18.x.x). Biasanya ini dari Clash atau Surge. Tambahkan {host} ke daftar direct-nya. Jika itu tidak membantu, atur HOLYARRS_ALLOW_FAKEIP=1 lalu mulai ulang HolyArrs.",
 	"server.mediaservers.send-enabled-true-label-holyarrs-askers": "kirim {\"enabled\": true, \"label\": \"holyarrs\", \"askers\": false}",
 	"server.mediaservers.turn-on-label-requested-titles-first": "nyalakan dulu Beri label pada judul yang diminta",
 	"server.mediaservers.a-label-needs-1-to-64": "label perlu 1 sampai 64 karakter",

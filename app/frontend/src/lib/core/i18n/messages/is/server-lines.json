@@ -1389,6 +1389,7 @@
 	"server.accounts.api-key-changed": "API-lyklinum {label} breytt",
 	"server.accounts.only-the-owner-and-admins-may-2": "aðeins innskráður eigandi og stjórnendur mega breyta lykli",
 	"server.metadata.your-router-or-vpn-is-sending": "Beinirinn eða VPN-ið þitt sendir HolyArrs á falskt vistfang (198.18.x.x). Þetta kemur oftast frá Clash eða Surge. Bættu {host} á beina listann þess.",
+	"server.metadata.your-router-or-vpn-is-sending-2": "Beinirinn eða VPN-ið þitt sendir HolyArrs á falskt vistfang (198.18.x.x). Þetta kemur oftast frá Clash eða Surge. Bættu {host} á beina listann þess. Ef það hjálpar ekki skaltu stilla HOLYARRS_ALLOW_FAKEIP=1 og endurræsa HolyArrs.",
 	"server.mediaservers.send-enabled-true-label-holyarrs-askers": "sendu {\"enabled\": true, \"label\": \"holyarrs\", \"askers\": false}",
 	"server.mediaservers.turn-on-label-requested-titles-first": "kveiktu fyrst á Merkja umbeðna titla",
 	"server.mediaservers.a-label-needs-1-to-64": "merki þarf 1 til 64 stafi",

@@ -1389,6 +1389,7 @@
 	"server.accounts.api-key-changed": "API võti {label} muudetud",
 	"server.accounts.only-the-owner-and-admins-may-2": "võtit tohivad muuta ainult sisse loginud omanik ja administraatorid",
 	"server.metadata.your-router-or-vpn-is-sending": "Sinu ruuter või VPN saadab HolyArrsi võltsaadressile (198.18.x.x). Tavaliselt tuleb see Clashist või Surge'ist. Lisa {host} selle otseühenduse loendisse.",
+	"server.metadata.your-router-or-vpn-is-sending-2": "Sinu ruuter või VPN saadab HolyArrsi võltsaadressile (198.18.x.x). Tavaliselt tuleb see Clashist või Surge'ist. Lisa {host} selle otseühenduse loendisse. Kui see ei aita, määra HOLYARRS_ALLOW_FAKEIP=1 ja käivita HolyArrs uuesti.",
 	"server.mediaservers.send-enabled-true-label-holyarrs-askers": "saada {\"enabled\": true, \"label\": \"holyarrs\", \"askers\": false}",
 	"server.mediaservers.turn-on-label-requested-titles-first": "lülita esmalt sisse Lisa soovitud pealkirjadele silt",
 	"server.mediaservers.a-label-needs-1-to-64": "silt peab olema 1 kuni 64 märki",

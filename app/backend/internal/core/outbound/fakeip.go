@@ -26,9 +26,21 @@ type FakeIPError struct{ Host string }
 func (e *FakeIPError) Error() string   { return FakeIPMessage(e.Host) }
 func (e *FakeIPError) Is(t error) bool { return t == ErrAddressRefused }
 
-// FakeIPMessage is the plain-words line for a fake-address refusal.
+// FakeIPMessage is the plain-words line for a fake-address refusal. For a
+// built-in host while EnvAllowFakeIP is off it also names that setting.
 func FakeIPMessage(host string) string {
+	if fakeIPHosts[strings.ToLower(host)] && !fakeIPOn() {
+		return "Your router or VPN is sending HolyArrs to a fake address (198.18.x.x). This usually comes from Clash or Surge. Add " + host + " to its direct list. If that doesn't help, set HOLYARRS_ALLOW_FAKEIP=1 and restart HolyArrs."
+	}
 	return "Your router or VPN is sending HolyArrs to a fake address (198.18.x.x). This usually comes from Clash or Surge. Add " + host + " to its direct list."
+}
+
+func fakeIPOn() bool {
+	switch strings.ToLower(strings.TrimSpace(os.Getenv(EnvAllowFakeIP))) {
+	case "1", "true", "yes", "on":
+		return true
+	}
+	return false
 }
 
 // errFakeIPAddr is what the policy dialer returns for an address in the
@@ -58,9 +70,7 @@ var logFakeIPOnce sync.Once
 // each dial, so a redirect to another host gets no exception.
 func BuiltinDialer(allow func(net.IP) bool) DialFunc {
 	strict := PolicyDialer(allow).DialContext
-	switch strings.ToLower(strings.TrimSpace(os.Getenv(EnvAllowFakeIP))) {
-	case "1", "true", "yes", "on":
-	default:
+	if !fakeIPOn() {
 		return WatchFakeIP(strict)
 	}
 	logFakeIPOnce.Do(func() {

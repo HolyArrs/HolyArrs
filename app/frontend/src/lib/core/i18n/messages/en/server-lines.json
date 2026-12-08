@@ -1382,6 +1382,7 @@
 	"server.accounts.api-key-changed": "API key {label} changed",
 	"server.accounts.only-the-owner-and-admins-may-2": "only the owner and admins may change a key, signed in",
 	"server.metadata.your-router-or-vpn-is-sending": "Your router or VPN is sending HolyArrs to a fake address (198.18.x.x). This usually comes from Clash or Surge. Add {host} to its direct list.",
+	"server.metadata.your-router-or-vpn-is-sending-2": "Your router or VPN is sending HolyArrs to a fake address (198.18.x.x). This usually comes from Clash or Surge. Add {host} to its direct list. If that doesn't help, set HOLYARRS_ALLOW_FAKEIP=1 and restart HolyArrs.",
 	"server.mediaservers.send-enabled-true-label-holyarrs-askers": "send {\"enabled\": true, \"label\": \"holyarrs\", \"askers\": false}",
 	"server.mediaservers.turn-on-label-requested-titles-first": "turn on Label requested titles first",
 	"server.mediaservers.a-label-needs-1-to-64": "a label needs 1 to 64 characters",
