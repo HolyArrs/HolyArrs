@@ -191,6 +191,7 @@ func TestRecoveryPassIsSpreadOut(t *testing.T) {
 	ctx := context.Background()
 	failSend(t, w, m)
 	extra := recoveryBatch + 4
+	var extraIDs []int64
 	if err := w.s.Write(ctx, func(tx *sql.Tx) error {
 		for i := 0; i < extra; i++ {
 			var it, ver int64
@@ -215,10 +216,15 @@ func TestRecoveryPassIsSpreadOut(t *testing.T) {
 				SELECT kind, state, json_object('type', 'slot', 'id', ?), params, attempt, max_attempts, run_after, asked_by, created_at, created_by, updated_at, updated_by FROM jobs WHERE json_extract(subject, '$.id') = ? LIMIT 1`, sid, w.slotID); err != nil {
 				return err
 			}
+			extraIDs = append(extraIDs, sid)
 		}
 		return nil
 	}); err != nil {
 		t.Fatal(err)
+	}
+	// Each lost the same send, so each has its own "not sent" line.
+	for _, sid := range extraIDs {
+		m.notSentEvent(ctx, sid, w.relID, "the Downloader did not answer", domain.System)
 	}
 	// Every extra Slot sends the world's Release, which the fake sends back as chosen.
 	w.advance(11 * time.Minute)

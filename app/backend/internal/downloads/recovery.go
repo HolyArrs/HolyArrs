@@ -3,15 +3,16 @@ package downloads
 import (
 	"context"
 	"database/sql"
+	"errors"
 	"fmt"
 	"log"
 	"strings"
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
-	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/sources"
 )
 
 // recoveryWindow is how long a Downloader waits after one re-send pass before
@@ -26,6 +27,11 @@ const recoveryBatch = 20
 // recoveryRepeat is how long a Release that was sent again counts as tried: if
 // it failed to send again within this time, the Slot picks again instead.
 const recoveryRepeat = 24 * time.Hour
+
+// recoveryMaxAge is how old a lost send may be and still be sent again. An
+// older one is left to the usual searches, as the old apps drop a Release held
+// for an unavailable Downloader after 14 days.
+const recoveryMaxAge = 14 * 24 * time.Hour
 
 // recoveryMark is where a Downloader stands: a pass is wanted, one is partway
 // through its Slots, and when the last one ended.
@@ -103,7 +109,7 @@ func (m *Manager) resendAfterRecovery(ctx context.Context) {
 // accepted (an uncertain send) never reaches here: its Slot stays chosen.
 func (m *Manager) resendPass(ctx context.Context, d domain.Downloader, handled map[int64]bool) bool {
 	m.untieEnded(ctx)
-	cands, err := m.failedSends(ctx, d)
+	cands, err := m.failedSends(ctx, d, handled)
 	if err != nil {
 		log.Printf("downloads: could not read Slots to send again: %v", err)
 		return false
@@ -156,24 +162,27 @@ func (m *Manager) untieEnded(ctx context.Context) {
 	}
 }
 
-// failedSends lists the wanted Slots whose last grab Job failed every try and
+// failedSends lists the wanted Slots whose send was lost in the last 14 days and
 // whose reason names d: the Slots a send to d lost. A Slot with a send still
 // open at a Downloader is left alone.
-func (m *Manager) failedSends(ctx context.Context, d domain.Downloader) ([]failedSend, error) {
+func (m *Manager) failedSends(ctx context.Context, d domain.Downloader, handled map[int64]bool) ([]failedSend, error) {
 	slots, err := mediafiles.NotSentSlots(ctx, m.Store.Read())
 	if err != nil {
 		return nil, err
 	}
 	var out []failedSend
 	for _, s := range slots {
-		if !strings.Contains(s.Reason, d.Name) {
+		if handled[s.ID] || !namesDownloader(s.Reason, d.Name) {
 			continue
 		}
-		state, rel, ok, err := jobs.LastRelease(ctx, m.Store.Read(), KindGrab, s.ID)
+		if len(out) > recoveryBatch {
+			break // enough for this minute and to know more are left
+		}
+		rel, ok, err := m.lostRelease(ctx, s.ID)
 		if err != nil {
 			return nil, err
 		}
-		if !ok || state != "failed" {
+		if !ok {
 			continue
 		}
 		if open, err := sendPending(ctx, m.Store.Read(), s.ID, rel); err != nil {
@@ -186,16 +195,39 @@ func (m *Manager) failedSends(ctx context.Context, d domain.Downloader) ([]faile
 	return out, nil
 }
 
+// lostRelease is the Release a Slot's last lost send was for, read from the
+// Slot's newest "not sent" History line, which every Slot of a season pack
+// gets. ok is false when that line is older than recoveryMaxAge or missing.
+func (m *Manager) lostRelease(ctx context.Context, slotID int64) (int64, bool, error) {
+	evs, _, err := m.Store.Events(ctx, database.EventFilter{SlotIDs: []int64{slotID}, Kinds: []string{"download_failed"}, Limit: 1})
+	if err != nil || len(evs) == 0 {
+		return 0, false, err
+	}
+	id, _ := evs[0].Data["release_id"].(float64)
+	if id <= 0 || m.now().Sub(evs[0].At) > recoveryMaxAge {
+		return 0, false, nil
+	}
+	return int64(id), true, nil
+}
+
 // resendOne sends a Slot's earlier Release again when it looks alive, else
 // searches the Slot again, and says which in History.
 func (m *Manager) resendOne(ctx context.Context, d domain.Downloader, c failedSend) {
+	// An earlier Slot of this pass may have taken this one along (a season pack
+	// sent again), or a person moved it: then there is nothing left to do.
+	if !mediafiles.SlotNotSent(ctx, m.Store.Read(), c.slotID) {
+		return
+	}
 	var rel domain.Release
 	alive := database.Get(ctx, m.Store.Read(), "releases", c.releaseID, &rel) == nil && m.looksAlive(ctx, rel, c.slotID)
 	by := domain.System
 	if alive && m.Resend != nil {
 		if err := m.Resend(ctx, c.slotID, c.releaseID); err != nil {
-			// The Slot moved on, or the Release was turned down meanwhile.
-			log.Printf("downloads: not sending Release %d again for Slot %d: %v", c.releaseID, c.slotID, err)
+			// The Slot moved on (or was chosen again with its season pack), or the
+			// Release was turned down meanwhile.
+			if !errors.Is(err, sources.ErrBusy) {
+				log.Printf("downloads: not sending Release %d again for Slot %d: %v", c.releaseID, c.slotID, err)
+			}
 			return
 		}
 		m.recoveryEvent(ctx, c.slotID, rel, "resent", fmt.Sprintf("Sent %s again after %s recovered", rel.Name, d.Name), d, by)
@@ -215,7 +247,8 @@ func (m *Manager) looksAlive(ctx context.Context, rel domain.Release, slotID int
 	if rel.State == "turned_down" || rel.Protocol == "torrent" && rel.Seeders != nil && *rel.Seeders == 0 {
 		return false
 	}
-	evs, _, err := m.Store.Events(ctx, database.EventFilter{SlotIDs: []int64{slotID}, Kinds: []string{recoveryEventKind}, From: m.now().Add(-recoveryRepeat), Limit: 50})
+	// Any Slot of a season pack counts: the pack was sent again for all of them.
+	evs, _, err := m.Store.Events(ctx, database.EventFilter{SlotIDs: append([]int64{slotID}, sources.PickSlots(rel)...), Kinds: []string{recoveryEventKind}, From: m.now().Add(-recoveryRepeat), Limit: 500})
 	if err != nil {
 		return true
 	}
@@ -225,6 +258,24 @@ func (m *Manager) looksAlive(ctx context.Context, rel domain.Release, slotID int
 		}
 	}
 	return true
+}
+
+// namesDownloader says the reason names the Downloader as a whole name, so
+// "qBit" never matches a reason about "qBit 2". Reasons write a Downloader
+// as "<name>: <error>" or "<name> is resting ...".
+func namesDownloader(reason, name string) bool {
+	for i := 0; name != ""; {
+		j := strings.Index(reason[i:], name)
+		if j < 0 {
+			return false
+		}
+		end := i + j + len(name)
+		if rest := reason[end:]; rest == "" || strings.HasPrefix(rest, ":") || strings.HasPrefix(rest, " is ") || strings.HasPrefix(rest, ";") {
+			return true
+		}
+		i = i + j + 1
+	}
+	return false
 }
 
 // recoveryEventKind is the History kind of a re-send or a new pick after a
