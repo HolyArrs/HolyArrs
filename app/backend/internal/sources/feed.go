@@ -285,7 +285,6 @@ func (s *Searcher) HandleFeed(ctx context.Context, r *jobs.Run) error {
 		}
 		judgedMovie := false
 		for _, c := range ctxs[titleID] {
-			// A movie copy not kept up to date is left to the person, as the missing search and the show and music feeds do.
 			if !mediafiles.SlotKept(c.sl, c.it.KeepUpToDate, c.ver.KeepUpToDate) {
 				continue
 			}

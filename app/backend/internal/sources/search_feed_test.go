@@ -159,7 +159,6 @@ func TestFeed_HitChooses(t *testing.T) {
 	}
 }
 
-// A movie copy not kept up to date is not grabbed from a feed.
 func TestFeed_SkipsMovieNotKept(t *testing.T) {
 	lf := &liveFeed{}
 	lf.set(feedOf(item(web1080, time.Now().Add(-2*time.Hour), 50, "")))
@@ -182,7 +181,6 @@ func TestFeed_SkipsMovieNotKept(t *testing.T) {
 	if data.Dropped[dropNotKept] != 1 {
 		t.Fatalf("dropped %v (%s)", data.Dropped, raw)
 	}
-	// The Slot's own switch wins over the Item's.
 	exec(t, f, "UPDATE slots SET keep_up_to_date = 1")
 	sr.OnChosen = nil
 	runKind(t, f, sr, jobs.KindFeedCheck, nil, nil)
