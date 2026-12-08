@@ -134,9 +134,12 @@ func (h *Handlers) tools() []toolSpec {
 		{name: "health", title: "Health", about: "Whether HolyArrs and the apps it uses are working.",
 			schema: object(map[string]any{}), off: needPerm(webserver.PermManageLibrary, always), run: toolHealth},
 		{name: "ask_for_title", title: "Ask for a title", action: true,
-			about:  "Ask for a movie or show by its TMDB id. The first call returns a summary and a confirm_token; call again with the token after the person approves it at the approve_at link.",
-			schema: object(map[string]any{"tmdb_id": strProp("The TMDB id, like 693134."), "kind": map[string]any{"type": "string", "enum": []string{"movie", "show"}}, "confirm_token": tokProp}, "tmdb_id"),
-			off:    needPerm(webserver.PermAsk, asksOff), run: toolAsk},
+			about: "Ask for a movie or show by its TMDB id. For a show you may choose seasons and episodes; with neither it is the whole show. The first call returns a summary and a confirm_token; call again with the token after the person approves it at the approve_at link.",
+			schema: object(map[string]any{"tmdb_id": strProp("The TMDB id, like 693134."), "kind": map[string]any{"type": "string", "enum": []string{"movie", "show"}},
+				"seasons":       map[string]any{"type": "array", "items": map[string]any{"type": "integer", "minimum": 0}, "maxItems": askPartsMax, "description": "Shows only: whole seasons to ask for, like [1, 2]. 0 is the specials."},
+				"episodes":      map[string]any{"type": "array", "items": map[string]any{"type": "string"}, "maxItems": askPartsMax, "description": "Shows only: single episodes to ask for, like [\"S01E01\"]."},
+				"confirm_token": tokProp}, "tmdb_id"),
+			off: needPerm(webserver.PermAsk, asksOff), run: toolAsk},
 		{name: "decide", title: "Decide", action: true,
 			about: "Decide what happens to a slot from needs_decision: search again, turn the release down and search again, import the finished file, or stop looking. Stopping, and an import that replaces the file the title has, ask the person to approve first (two calls, like ask_for_title).",
 			schema: object(map[string]any{"slot_id": intProp("The slot_id from needs_decision."), "action": map[string]any{"type": "string", "enum": []string{"search", "turn_down", "stop", "import"}},
@@ -509,6 +512,7 @@ func (h *Handlers) confirmStep(r *http.Request, who webserver.Caller, tool strin
 	key := strings.Join([]string{
 		tool, str(args, "tmdb_id"), str(args, "kind"), str(args, "ask_id"), str(args, "note"),
 		str(args, "slot_id"), str(args, "action"), flagArg(args, "pack"), flagArg(args, "replace"),
+		str(args, "choice"),
 	}, "|")
 	if strings.HasPrefix(tool, "plugin.") {
 		// A plugin tool's arguments are its own: the token binds all of
@@ -582,7 +586,20 @@ func toolAsk(h *Handlers, r *http.Request, who webserver.Caller, args map[string
 	if p, _ := parts.ForTitleKind(kind); !h.partOn(p) {
 		return nil, failure{p.Label() + " is off"}
 	}
+	seasons, episodes, err := askParts(args)
+	if err != nil {
+		return nil, err
+	}
+	choice := partCodes(seasons, episodes)
+	if kind == "movie" && choice != "" {
+		return nil, failure{"a movie has no seasons or episodes; send kind show"}
+	}
+	// Always set here, never taken from the app: the token binds it.
+	delete(args, "choice")
 	summary := map[string]any{"tmdb_id": id, "kind": kind}
+	if choice != "" {
+		args["choice"], summary["choice"] = choice, choice
+	}
 	if str(args, "confirm_token") == "" {
 		// The details page first, then the lookup the add screens use.
 		lookup := map[string]string{"movie": "/api/v1/titles/lookup?term=tmdb:", "show": "/api/v1/shows/lookup?term=tmdb:"}[kind]
@@ -607,13 +624,24 @@ func toolAsk(h *Handlers, r *http.Request, who webserver.Caller, args map[string
 		if summary["name"] == nil {
 			summary["note"] = "The name could not be looked up; check the TMDB id with the person."
 		}
-		summary["will_do"] = "Ask for this " + kind + " as " + who.Name + "."
+		what := "this " + kind
+		if choice != "" {
+			what = choice + " of this show"
+		}
+		summary["will_do"] = "Ask for " + what + " as " + who.Name + "."
 	}
 	out, goAhead, err := h.confirmStep(r, who, "ask_for_title", args, summary)
 	if err != nil || !goAhead {
 		return out, err
 	}
-	code, v := h.call(r, who, webserver.ScopeWrite, http.MethodPost, "/api/v1/asks", map[string]any{"id": "tmdb:" + id, "kind": kind})
+	body := map[string]any{"id": "tmdb:" + id, "kind": kind}
+	if len(seasons) > 0 {
+		body["seasons"] = seasons
+	}
+	if len(episodes) > 0 {
+		body["episodes"] = episodes
+	}
+	code, v := h.call(r, who, webserver.ScopeWrite, http.MethodPost, "/api/v1/asks", body)
 	return h.acted(r, who, "ask_for_title", args, "ai_ask_made", "asked for", code, v)
 }
 
