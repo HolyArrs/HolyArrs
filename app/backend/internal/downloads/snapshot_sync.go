@@ -64,9 +64,11 @@ type Sync struct {
 	kicks   map[int64]chan struct{}
 	pollers map[int64]context.CancelFunc
 	onNow   bool
-	// reads counts finished reads per client and readDone is closed after
-	// each one, so Refresh can wait for them. held marks a client stopped
-	// after a refused sign-in, which no kick reads.
+	// begun numbers each client's reads as they start and reads holds the
+	// number of the last one that finished; readDone is closed after each,
+	// so Refresh can wait for a read that started after the press. held
+	// marks a client stopped after a refused sign-in, which no kick reads.
+	begun    map[int64]uint64
 	reads    map[int64]uint64
 	readDone chan struct{}
 	held     map[int64]bool
@@ -153,7 +155,7 @@ func (s *Sync) Refresh(ctx context.Context) {
 	want := map[int64]uint64{}
 	for id := range s.kicks {
 		if !s.held[id] {
-			want[id] = s.reads[id]
+			want[id] = s.begun[id]
 		}
 	}
 	s.mu.Unlock()
@@ -162,7 +164,7 @@ func (s *Sync) Refresh(ctx context.Context) {
 		s.mu.Lock()
 		left := false
 		for id, n := range want {
-			if s.kicks[id] != nil && !s.held[id] && s.reads[id] == n {
+			if s.kicks[id] != nil && !s.held[id] && s.reads[id] <= n {
 				left = true
 				break
 			}
@@ -180,14 +182,35 @@ func (s *Sync) Refresh(ctx context.Context) {
 	}
 }
 
-// noteRead records that one client finished a read and wakes Refresh.
-func (s *Sync) noteRead(id int64, held bool) {
+// beginRead numbers a read of one client as it starts.
+func (s *Sync) beginRead(id int64) uint64 {
 	s.mu.Lock()
-	s.reads[id]++
+	defer s.mu.Unlock()
+	s.begun[id]++
+	return s.begun[id]
+}
+
+// noteRead records that read n of one client finished and wakes Refresh.
+func (s *Sync) noteRead(id int64, n uint64, held bool) {
+	s.mu.Lock()
+	s.reads[id] = max(s.reads[id], n)
 	s.held[id] = held
+	s.wakeLocked()
+	s.mu.Unlock()
+}
+
+// wakeLocked wakes every Refresh waiting; s.mu is held.
+func (s *Sync) wakeLocked() {
 	close(s.readDone)
 	s.readDone = make(chan struct{})
-	s.mu.Unlock()
+}
+
+// forgetLocked drops one client's reader state; s.mu is held.
+func (s *Sync) forgetLocked(id int64) {
+	delete(s.kicks, id)
+	delete(s.begun, id)
+	delete(s.reads, id)
+	delete(s.held, id)
 }
 
 // kickAll signals every poller, without blocking on a busy one.
@@ -330,7 +353,7 @@ func (s *Sync) init() {
 		s.pollers = map[int64]context.CancelFunc{}
 	}
 	if s.reads == nil {
-		s.reads, s.held, s.readDone = map[int64]uint64{}, map[int64]bool{}, make(chan struct{})
+		s.begun, s.reads, s.held, s.readDone = map[int64]uint64{}, map[int64]uint64{}, map[int64]bool{}, make(chan struct{})
 	}
 	if s.persist == nil {
 		s.persist = &persister{db: s.DB, lines: s.Lines, now: s.now}
@@ -397,6 +420,10 @@ func (s *Sync) stopPollers() {
 	for id, cancel := range s.pollers {
 		cancel()
 		delete(s.pollers, id)
+		s.forgetLocked(id)
+	}
+	if s.readDone != nil {
+		s.wakeLocked()
 	}
 }
 
@@ -432,7 +459,8 @@ func (s *Sync) ensurePollers(ctx context.Context, wg *sync.WaitGroup) {
 		if !live[id] {
 			cancel()
 			delete(s.pollers, id)
-			delete(s.kicks, id)
+			s.forgetLocked(id)
+			s.wakeLocked()
 			s.Store.Drop(id)
 		}
 	}
@@ -504,9 +532,10 @@ func (s *Sync) poll(ctx context.Context, id int64, kick chan struct{}) {
 		}
 		s.Store.SetFloor(id, every)
 		last = s.now()
+		num := s.beginRead(id)
 		err := s.read(ctx, d)
 		if ctx.Err() == nil {
-			s.noteRead(id, errors.Is(err, ErrAuth))
+			s.noteRead(id, num, errors.Is(err, ErrAuth))
 		}
 		switch {
 		case err == nil:

@@ -26,6 +26,7 @@ type fakeClient struct {
 	gets    int
 	panicN  int // how many of the next List calls panic
 	listErr error
+	delay   time.Duration // how long each List takes, after it is counted
 }
 
 func newFakeClient(js ...Job) *fakeClient {
@@ -44,8 +45,12 @@ func (f *fakeClient) Add(context.Context, AddRequest) (string, error) {
 }
 func (f *fakeClient) List(_ context.Context, category string) ([]Job, error) {
 	f.mu.Lock()
-	defer f.mu.Unlock()
 	f.lists++
+	delay := f.delay
+	f.mu.Unlock()
+	time.Sleep(delay)
+	f.mu.Lock()
+	defer f.mu.Unlock()
 	if f.panicN > 0 {
 		f.panicN--
 		panic("fake client fell over")
@@ -358,6 +363,65 @@ func TestSync_RefreshSkipsRefusedSignIn(t *testing.T) {
 	}
 	cancel2()
 	<-done2
+}
+
+// A read already running when Refresh is pressed does not end the wait: Refresh returns only after a read that started after the press.
+func TestSync_RefreshWaitsPastReadInFlight(t *testing.T) {
+	fastTimers(t)
+	r := newRig(t, own(0.2))
+	r.m.Active, r.m.Idle = time.Hour, time.Hour
+	r.client.mu.Lock()
+	r.client.delay = 400 * time.Millisecond
+	r.client.mu.Unlock()
+	ctx, cancel := context.WithCancel(context.Background())
+	done := make(chan struct{})
+	go func() { r.s.Around(ctx, func(ctx context.Context) { <-ctx.Done() }); close(done) }()
+	waitUntil(t, "a read in flight", func() bool { return r.client.listCount() >= 1 })
+	n := r.client.listCount()
+	rctx, rcancel := context.WithTimeout(context.Background(), 5*time.Second)
+	r.s.Refresh(rctx)
+	late := rctx.Err() != nil
+	rcancel()
+	if late || r.client.listCount() <= n {
+		t.Fatalf("Refresh returned on the read already in flight (reads %d, before %d, timed out %v)", r.client.listCount(), n, late)
+	}
+	cancel()
+	<-done
+}
+
+// A Downloader removed while the reader was stopped must not make later presses wait out the deadline.
+func TestSync_RefreshForgetsRemovedWhileStopped(t *testing.T) {
+	fastTimers(t)
+	r := newRig(t, own(0.2))
+	r.m.Active, r.m.Idle = time.Hour, time.Hour
+	run := func() (context.CancelFunc, chan struct{}) {
+		ctx, cancel := context.WithCancel(context.Background())
+		done := make(chan struct{})
+		go func() { r.s.Around(ctx, func(ctx context.Context) { <-ctx.Done() }); close(done) }()
+		return cancel, done
+	}
+	cancel, done := run()
+	waitUntil(t, "a first read", func() bool { return r.client.listCount() >= 1 })
+	cancel()
+	<-done
+	if err := r.db.Write(context.Background(), func(tx *sql.Tx) error {
+		_, err := tx.Exec("UPDATE downloaders SET removed = 1 WHERE id = ?", r.dlID)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	cancel, done = run()
+	waitUntil(t, "the reader running", r.s.On)
+	time.Sleep(100 * time.Millisecond)
+	start := time.Now()
+	rctx, rcancel := context.WithTimeout(context.Background(), 3*time.Second)
+	r.s.Refresh(rctx)
+	rcancel()
+	if took := time.Since(start); took > time.Second {
+		t.Fatalf("Refresh waited %v for a Downloader that is gone", took)
+	}
+	cancel()
+	<-done
 }
 
 // Safe mode never runs the loop, so the reader must make no call, Kick must do nothing, and the Manager must keep its own reads.
