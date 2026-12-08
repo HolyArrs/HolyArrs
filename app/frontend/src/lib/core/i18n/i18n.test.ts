@@ -77,6 +77,13 @@ describe('message keys', () => {
 describe('browserLocale', () => {
 	it('maps browser languages to the closest one the app has', () => {
 		expect(browserLocale(['pt-PT'])).toBe('pt-pt');
+		expect(browserLocale(['es'])).toBe('es');
+		expect(browserLocale(['es-ES'])).toBe('es');
+		expect(browserLocale(['es-MX'])).toBe('es-419');
+		expect(browserLocale(['es-AR'])).toBe('es-419');
+		expect(browserLocale(['es-US'])).toBe('es-419');
+		expect(browserLocale(['es-419'])).toBe('es-419');
+		expect(browserLocale(['eu-ES'])).toBe('eu');
 		expect(browserLocale(['pt-BR'])).toBe('pt-br');
 		expect(browserLocale(['pt'])).toBe('pt-br');
 		expect(browserLocale(['zh-TW'])).toBe('zh-tw');
@@ -97,6 +104,11 @@ describe('browserLocale', () => {
 		expect(browserLocale(['nl-BE'])).toBe('nl');
 		expect(browserLocale(['pl-PL'])).toBe('pl');
 		expect(browserLocale(['tr-TR'])).toBe('tr');
+		expect(browserLocale(['bs-Latn-BA'])).toBe('bs');
+		expect(browserLocale(['sl-SI'])).toBe('sl');
+		expect(browserLocale(['hr-BA'])).toBe('hr');
+		expect(browserLocale(['sr-Latn-BA'])).toBe('sr');
+		expect(browserLocale(['sh'])).toBe('sr');
 		expect(browserLocale(['xx'])).toBe('en');
 		expect(browserLocale(['xx', 'de-AT'])).toBe('de');
 	});

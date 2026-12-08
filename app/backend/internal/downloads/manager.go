@@ -80,6 +80,8 @@ type Manager struct {
 	// Resend chooses a Slot's earlier Release again after its send failed on a
 	// Downloader's side, and starts the grab. Unset, such a Slot is searched again.
 	Resend func(ctx context.Context, slotID, releaseID int64) error
+	// OnAnswering is told when a failing Downloader answers again. Nil: no one.
+	OnAnswering func(ctx context.Context)
 	// Link gives the link to send for a Release: its stored link with the Source's
 	// key put back from the vault. Nil sends the stored link.
 	Link func(ctx context.Context, rel domain.Release) (string, error)

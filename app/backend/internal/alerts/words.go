@@ -32,6 +32,19 @@ var words = map[string]map[string]string{
 		"tracks":        "{n} pistas",
 		"upgraded":      "Mejorado",
 	},
+	"eu": {
+		"plugin_from": "{plugin} pluginetik",
+		MomentArtwork: "Azala aldatu da", MomentGrab: "Deskargara bidalita", MomentImport: "Liburutegian", MomentRename: "Izena aldatuta", MomentAdd: "Gehituta",
+		MomentDelete: "Ezabatuta", MomentDecision: "Erabakia behar du", MomentSubtitle: "Azpititulua",
+		MomentDownloaded: "Deskargatuta", MomentDownloadFailed: "Deskargak huts egin du",
+		"health_fixed": "Egoera: konponduta", "health_look": "Egoera: zerbait begiratu behar da",
+		"in_library":    "{name} Liburutegian dago",
+		"more_episodes": "Pakete honetako beste {n} atal Liburutegian daude:",
+		"more_tracks":   "Albumaren deskarga honetako beste {n} pista Liburutegian daude:",
+		"episode_range": "{from} - {to} ({n} atal)",
+		"tracks":        "{n} pista",
+		"upgraded":      "Hobetuta",
+	},
 	"pt-br": {
 		"plugin_from": "De {plugin}",
 		MomentArtwork: "Capa alterada", MomentGrab: "Enviado para download", MomentImport: "Na Biblioteca", MomentRename: "Renomeado", MomentAdd: "Adicionado",
@@ -219,7 +232,11 @@ var words = map[string]map[string]string{
 // say is the line for key in lang (English when either is unknown), with
 // {name} slots filled from pairs: "name", value, ...
 func say(lang, key string, pairs ...string) string {
-	line, ok := words[strings.ToLower(lang)][key]
+	lang = strings.ToLower(lang)
+	if lang == "es-419" {
+		lang = "es" // the same few words read right in Latin America
+	}
+	line, ok := words[lang][key]
 	if !ok {
 		line = words["en"][key]
 	}
