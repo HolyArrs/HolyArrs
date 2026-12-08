@@ -36,10 +36,6 @@ Open **Sort & filter**, pick a sort under **Sort by**, then **Ascending** or **D
 | Music | Status, Name, Progress, Added, Size, Next release |
 | The whole Library | Name, Year, Score, Added, Size |
 
-### Filtering movies by resolution
-
-With movies showing, **Sort & filter** has a **Resolution** group next to **Codec**, such as 2160p, 1080p and 720p. It reads the resolution HolyArrs found when it inspected each movie's main file, and each chip shows how many movies match under your other filters. Files that were not inspected, or whose size is not one of the listed classes, count as unknown. The group appears when the movies have more than one resolution. TV shows have no per-title file in this list, so they have no Resolution filter.
-
 ### Score
 
 **Score** is the members' average out of 10, shown with a ★. Highest comes first.
@@ -49,6 +45,10 @@ With movies showing, **Sort & filter** has a **Resolution** group next to **Code
 - The Score column goes away when you pick another sort, unless you turned it on yourself.
 - Music has no score, so the Music sort list leaves it out. A show that has only ever taken its details from TVMaze has none either.
 - Titles already in your Library get their score over the next few scheduled refreshes, up to 300 movies and 300 shows each run. To fill every title now, open **Settings > Schedules** and select **Run now** on **Refresh movie details** and **Refresh show details**. With **Refresh movie details** turned off, movies fill only with **Run now**.
+
+## Filtering movies by resolution
+
+With movies showing, **Sort & filter** has a **Resolution** group next to **Codec**, such as 2160p, 1080p and 720p. It reads the resolution HolyArrs found when it inspected each movie's main file, and each chip shows how many movies match under your other filters. Files that were not inspected, could not be read, or are in a container HolyArrs does not read (such as WMV) count as unknown. The group appears when the movies have more than one resolution. TV shows have no per-title file in this list, so they have no Resolution filter.
 
 ## Related
 
