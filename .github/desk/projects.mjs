@@ -25,7 +25,7 @@ export const MAIN_REPO = `${ORG}/HolyArrs`;
 // Where one open issue or pull request belongs. Pure.
 // Returns { dashboard, roadmap, fieldOnly }; null = not on that project.
 // fieldOnly: on the Roadmap, add the card but never set or move its Status.
-// The Dashboard Status always mirrors Desk, so issues and PRs group together (Luis 2026-12-06).
+// The Dashboard Status always mirrors Desk, so issues and PRs group together.
 export function place(item) {
   // A closed issue whose Desk is still Reply is waiting on an answer: it stays on
   // the Dashboard with Status Reply, so the board can sort it to the top.
@@ -34,7 +34,7 @@ export function place(item) {
     const release = isRelease(item.milestone);
     return { dashboard: release ? 'Scheduled' : 'New', roadmap: item.private ? null : release ? 'Scheduled' : 'New', fieldOnly: false };
   }
-  // The public Roadmap shows every open issue: untriaged ones under New (Luis 2026-12-06).
+  // The public Roadmap shows every open issue: untriaged ones under New.
   // Private repos (security-advisory forks and the like) never reach the public Roadmap.
   const roadmap = item.private ? null : item.roadmap ?? 'New';
   return { dashboard: item.desk ?? 'New', roadmap, fieldOnly: false };
@@ -47,7 +47,7 @@ export function plan(openItems, current, which) {
   const add = [], move = [], archive = [];
   for (const it of openItems) {
     const where = place(it);
-    const fieldOnly = false; // Status mirrors Desk/Roadmap on both projects (Luis 2026-12-06)
+    const fieldOnly = false; // Status mirrors Desk/Roadmap on both projects
     const want = where[which];
     const have = byContent.get(it.id);
     if (!have) { if (want) add.push({ contentId: it.id, status: fieldOnly ? null : want, label: it.label }); continue; }
