@@ -117,7 +117,8 @@ func (a *Auth) Middleware(next http.Handler) http.Handler {
 			next.ServeHTTP(w, r.WithContext(webserver.ContextWith(r.Context(), who)))
 			return
 		}
-		if who, ok := a.session(w, r); ok {
+		if who, picked, ok := a.sessionPick(w, r); ok {
+			r = withPickedCookie(r, picked)
 			if unsafeMethod(r.Method) {
 				if a.refuse(w, r, true) {
 					return
