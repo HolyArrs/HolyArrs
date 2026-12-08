@@ -1,0 +1,21 @@
+{
+	"setup.reconnect": "വീണ്ടും കണക്റ്റ് ചെയ്യുക",
+	"setup.testNow": "ഇപ്പോൾ ടെസ്റ്റ് ചെയ്യുക",
+	"setup.movies": "സിനിമകൾ",
+	"setup.tvShows": "ടിവി ഷോകൾ",
+	"setup.music": "സംഗീതം",
+	"setup.subtitles": "സബ്ടൈറ്റിലുകൾ",
+	"setup.fullPath": "പൂർണ്ണ ഫോൾഡർ പാത്ത് ഉപയോഗിക്കുക, ഉദാ. {path}.",
+	"setup.folderUsed": "ഈ ഫോൾഡർ ഇതിനകം ഉപയോഗത്തിലാണ്, അല്ലെങ്കിൽ ഉപയോഗത്തിലുള്ള ഒന്നിനുള്ളിലാണ്.",
+	"setup.folderMissing": "ആ ഫോൾഡർ നിലവിലില്ല. പാത്ത് പരിശോധിക്കുക.",
+	"setup.addFolderOrOff": "ഒരു ഫോൾഡർ ചേർക്കുക, അല്ലെങ്കിൽ 'ഇപ്പോൾ ഒഴിവാക്കുക' അമർത്തുക.",
+	"setup.notAnswering": "HolyArrs മറുപടി നൽകുന്നില്ല. അൽപം കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക.",
+	"setup.addUserPasswordHint": "ഉപയോക്തൃനാമവും പാസ്‌വേഡും ചേർക്കുക.",
+	"setup.folders": "ഫോൾഡറുകൾ",
+	"setup.downloader": "ഡൗൺലോഡർ",
+	"setup.source": "ഉറവിടം",
+	"setup.alertsNeedKeyOne": "അലേർട്ടുകൾ: 1 എണ്ണത്തിന് കീ വേണം",
+	"setup.alertsNeedKey": "അലേർട്ടുകൾ: {n} എണ്ണത്തിന് കീ വേണം",
+	"setup.folderNoAccess": "HolyArrs-ന് ഈ ഫോൾഡർ തുറക്കാനാകില്ല. അതിന്റെ അനുമതികൾ പരിശോധിക്കുക.",
+	"setup.folderCantUse": "HolyArrs-ന് ഈ ഫോൾഡർ ഉപയോഗിക്കാനാകില്ല. പാത്ത് പരിശോധിക്കുക."
+}

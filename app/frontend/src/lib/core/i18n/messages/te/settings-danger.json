@@ -1,0 +1,16 @@
+{
+	"settings.danger.stopping": "HolyArrs ఆగిపోతోంది.",
+	"settings.danger.couldnt": "{action} చేయలేకపోయాం",
+	"settings.danger.title": "ప్రమాద జోన్",
+	"settings.danger.ownerOnly": "యజమాని, అడ్మిన్‌లు మాత్రమే",
+	"settings.danger.ask": "{label}?",
+	"settings.danger.yes": "అవును, {action}",
+	"settings.danger.cancel": "రద్దు చేయి",
+	"settings.danger.expires": "60 సెకన్లలో గడువు ముగుస్తుంది",
+	"settings.danger.wholeApp": "మొత్తం యాప్",
+	"settings.danger.intro": "ఇవి HolyArrsను ఆపుతాయి. Docker restart policy కొన్ని సెకన్లలో మళ్లీ ప్రారంభిస్తుంది, policy <code>no</code> అయితే తప్ప; అప్పుడు కంటైనర్‌ను మీరే ప్రారంభించండి. ప్రతి ఒక్కటి ముందుగా అడుగుతుంది.",
+	"settings.danger.restart": "HolyArrs రీస్టార్ట్",
+	"settings.danger.safe": "సేఫ్ మోడ్‌లో రీస్టార్ట్",
+	"settings.danger.shutdown": "షట్ డౌన్",
+	"settings.danger.safeNote": "సైన్-ఇన్, సెట్టింగ్‌లు, లైబ్రరీతో మాత్రమే ఒకసారి ప్రారంభమవుతుంది. ఒక భాగం ప్రారంభాన్ని అడ్డుకున్నప్పుడు వాడండి."
+}
