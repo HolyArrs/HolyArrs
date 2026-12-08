@@ -88,6 +88,85 @@ func TestTelegramKeepsTextWhenNoPhotoFits(t *testing.T) {
 	}
 }
 
+// buttons reads the link buttons under a Telegram message: label -> address.
+func buttons(b map[string]any) map[string]string {
+	out := map[string]string{}
+	rm, _ := b["reply_markup"].(map[string]any)
+	rows, _ := rm["inline_keyboard"].([]any)
+	for _, r := range rows {
+		cells, _ := r.([]any)
+		for _, c := range cells {
+			cell, _ := c.(map[string]any)
+			out[cell["text"].(string)], _ = cell["url"].(string)
+		}
+	}
+	return out
+}
+
+// Like Radarr's and Sonarr's metadata links, a message gets buttons to the
+// title's pages; odd ids get no button, so Telegram never refuses one.
+func TestTelegramLinkButtons(t *testing.T) {
+	yr := 2021
+	for _, c := range []struct {
+		m    Message
+		want map[string]string
+	}{
+		{Message{Movie: &Movie{Name: "Dune", Year: &yr, TMDB: "438631", IMDb: "tt1160419"}},
+			map[string]string{"TMDB": "https://www.themoviedb.org/movie/438631", "IMDb": "https://www.imdb.com/title/tt1160419/"}},
+		{Message{Show: &Show{Name: "Severance", TMDB: "95396", IMDb: "tt11280740"}},
+			map[string]string{"TMDB": "https://www.themoviedb.org/tv/95396", "IMDb": "https://www.imdb.com/title/tt11280740/"}},
+		{Message{Artist: &Artist{Name: "Ana", MusicBrainz: "5b11f4ce-a62d-471e-81fc-a69a8278c7da"}},
+			map[string]string{"MusicBrainz": "https://musicbrainz.org/artist/5b11f4ce-a62d-471e-81fc-a69a8278c7da"}},
+		{Message{AlbumMBID: "6b11f4ce-a62d-471e-81fc-a69a8278c7da", ArtistMBID: "5b11f4ce-a62d-471e-81fc-a69a8278c7da"},
+			map[string]string{"MusicBrainz": "https://musicbrainz.org/release-group/6b11f4ce-a62d-471e-81fc-a69a8278c7da"}},
+		{Message{Movie: &Movie{Name: "x", TMDB: "12a", IMDb: "nm<b>"}}, map[string]string{}},
+		{Message{}, map[string]string{}},
+	} {
+		c.m.Moment, c.m.Subject = MomentReady, "x"
+		calls, err := tgSend(t, tgOK, c.m)
+		if err != nil {
+			t.Fatal(err)
+		}
+		got := buttons(calls[0].body)
+		if len(got) != len(c.want) {
+			t.Fatalf("%+v: buttons %v", c.m, got)
+		}
+		for k, v := range c.want {
+			if got[k] != v {
+				t.Fatalf("%+v: buttons %v", c.m, got)
+			}
+		}
+		if len(c.want) == 0 && calls[0].body["reply_markup"] != nil {
+			t.Fatalf("empty markup sent: %v", calls[0].body)
+		}
+	}
+}
+
+// A request message names only its title; the buttons come from the Library.
+func TestTelegramLinkButtonsFromTitle(t *testing.T) {
+	s, v := open(t)
+	ctx := context.Background()
+	got := fakeTelegram(t, tgOK)
+	addTelegramVault(t, s, v)
+	id, _ := showWorld(t, s)
+	if err := s.Write(ctx, func(tx *sql.Tx) error {
+		// A title with no poster still gets its buttons.
+		_, _ = tx.Exec(`UPDATE titles SET poster_url = NULL WHERE id = ?`, id)
+		_, err := tx.Exec(`UPDATE titles SET source_ids = json_set(coalesce(source_ids, '{}'), '$.tmdb', '95396', '$.imdb', 'tt11280740') WHERE id = ?`, id)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	snd := &Sender{Store: s, Vault: v, Backoff: []time.Duration{}, Pictures: "https://meta.example/v1/img"}
+	if err := snd.Send(ctx, Message{Moment: MomentWaiting, Subject: "Asked", TitleID: id}); err != nil {
+		t.Fatal(err)
+	}
+	b := buttons(got()[0].body)
+	if b["TMDB"] != "https://www.themoviedb.org/tv/95396" || b["IMDb"] != "https://www.imdb.com/title/tt11280740/" {
+		t.Fatalf("buttons %v", b)
+	}
+}
+
 // A message that only names its title gets the poster and description from
 // the Library; music gets the album cover or artist photo.
 func TestSendFillsPictureFromTitle(t *testing.T) {

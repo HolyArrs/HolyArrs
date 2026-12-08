@@ -334,9 +334,13 @@ func factText(key string, v any) string {
 // message) the picture and description the Library or MusicBrainz has.
 func (s *Sender) fillTitle(ctx context.Context, m *Message) {
 	if m.TitleID != 0 {
-		var kind, poster, about, mbid string
-		err := s.Store.Read().QueryRowContext(ctx, `SELECT kind, poster_url, coalesce(overview, ''), coalesce(json_extract(source_ids, '$.musicbrainz'), '')
-			FROM titles WHERE id = ?`, m.TitleID).Scan(&kind, &poster, &about, &mbid)
+		var kind, poster, about, mbid, tmdb, imdb string
+		err := s.Store.Read().QueryRowContext(ctx, `SELECT coalesce(kind, ''), coalesce(poster_url, ''), coalesce(overview, ''), coalesce(json_extract(source_ids, '$.musicbrainz'), ''),
+			coalesce(json_extract(source_ids, '$.tmdb'), ''), coalesce(json_extract(source_ids, '$.imdb'), '')
+			FROM titles WHERE id = ?`, m.TitleID).Scan(&kind, &poster, &about, &mbid, &tmdb, &imdb)
+		if err == nil && kind != "artist" {
+			m.titleKind, m.titleTMDB, m.titleIMDb = kind, tmdb, imdb
+		}
 		switch {
 		case err != nil:
 		case kind == "artist":
@@ -344,6 +348,9 @@ func (s *Sender) fillTitle(ctx context.Context, m *Message) {
 				m.ArtistMBID = mbid
 			}
 		default:
+			if kind == "album" && m.AlbumMBID == "" {
+				m.AlbumMBID = mbid
+			}
 			if m.Poster == "" {
 				m.Poster = poster
 			}

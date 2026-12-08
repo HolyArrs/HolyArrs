@@ -115,6 +115,46 @@ func (s *Sender) telegramPhoto(m Message) string {
 	return m.Poster
 }
 
+var (
+	tmdbIDRe = regexp.MustCompile(`^[0-9]{1,10}$`)
+	imdbIDRe = regexp.MustCompile(`^tt[0-9]{5,10}$`)
+)
+
+// telegramButtons are link buttons to the title's pages, like the arr apps'
+// metadata links: TMDB and IMDb for movies and shows, MusicBrainz for
+// music. Only well-formed ids get a button, so Telegram never refuses one.
+func telegramButtons(m Message) []map[string]string {
+	kind, tmdb, imdb := m.titleKind, m.titleTMDB, m.titleIMDb
+	switch {
+	case m.Movie != nil:
+		kind, tmdb, imdb = "movie", m.Movie.TMDB, m.Movie.IMDb
+	case m.Show != nil:
+		kind, tmdb, imdb = "show", m.Show.TMDB, m.Show.IMDb
+	}
+	var keys []map[string]string
+	add := func(label, link string) { keys = append(keys, map[string]string{"text": label, "url": link}) }
+	if kind == "movie" || kind == "show" {
+		page := map[string]string{"movie": "movie", "show": "tv"}[kind]
+		if tmdbIDRe.MatchString(tmdb) {
+			add("TMDB", "https://www.themoviedb.org/"+page+"/"+tmdb)
+		}
+		if imdbIDRe.MatchString(imdb) {
+			add("IMDb", "https://www.imdb.com/title/"+imdb+"/")
+		}
+		return keys
+	}
+	artist := m.ArtistMBID
+	if m.Artist != nil && m.Artist.MusicBrainz != "" {
+		artist = m.Artist.MusicBrainz
+	}
+	if validMBID(m.AlbumMBID) {
+		add("MusicBrainz", "https://musicbrainz.org/release-group/"+strings.ToLower(m.AlbumMBID))
+	} else if validMBID(artist) {
+		add("MusicBrainz", "https://musicbrainz.org/artist/"+strings.ToLower(artist))
+	}
+	return keys
+}
+
 // telegram posts m to the Alert's chat: its picture with the text as the
 // caption, or the text alone when there is no picture, the text is too long
 // for a caption or Telegram refuses the photo. The request path holds the
@@ -137,6 +177,9 @@ func (s *Sender) telegram(ctx context.Context, a domain.Alert, m Message) error 
 	// General topic's own number (1), so only a real topic is sent.
 	if n, err := strconv.ParseInt(strings.TrimSpace(a.ThreadID), 10, 64); err == nil && n > 1 {
 		msg["message_thread_id"] = n
+	}
+	if keys := telegramButtons(m); len(keys) > 0 {
+		msg["reply_markup"] = map[string]any{"inline_keyboard": [][]map[string]string{keys}}
 	}
 	if photo := s.telegramPhoto(m); photo != "" && utf8.RuneCountInString(text) <= telegramCaptionMax {
 		msg["photo"], msg["caption"] = photo, text

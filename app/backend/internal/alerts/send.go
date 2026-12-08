@@ -116,6 +116,9 @@ type Message struct {
 	// are added to Telegram messages.
 	About   string
 	AskedBy []string
+	// titleKind, titleTMDB and titleIMDb are read from TitleID for link
+	// buttons when the message has no Movie or Show.
+	titleKind, titleTMDB, titleIMDb string
 	// head is the word a Library moment's subject starts with ("" is the
 	// moment's own word; an import that replaced a file says Upgraded).
 	head string
