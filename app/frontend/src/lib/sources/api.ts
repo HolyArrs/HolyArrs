@@ -75,7 +75,7 @@ export function uses(s: Pick<SourceView, 'use_for' | 'only_if_empty'>): string {
 	if (s.use_for?.feed) out.push(t('sources.uses.feed'));
 	if (s.use_for?.auto_search) out.push(t('sources.uses.auto'));
 	if (s.use_for?.hand_search) out.push(t('sources.uses.hand'));
-	if (out.length && s.only_if_empty) out.push(t('sources.uses.onlyIfEmpty'));
+	if (s.only_if_empty && (s.use_for?.auto_search || s.use_for?.hand_search)) out.push(t('sources.uses.onlyIfEmpty'));
 	return out.length ? out.join(' · ') : t('sources.uses.none');
 }
 
