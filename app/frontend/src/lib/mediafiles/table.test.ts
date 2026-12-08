@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { TitleView } from '../core/types.ts';
+import { readFilter } from './library-url.ts';
 import { activeCount, applyLayout, bulkSearchBody, chosenColumns, columnsFor, columnSort, fitColumns, filterCounts, loadColumns, loadSaved, moveColumn, noFilter, passes, saveColumns, saveSaved, sortLabel, sortLabels, sortsFor, sortTitles, startDir, statusCount, tableMinWidth, type FilterContext } from './table.ts';
 
 function memory() {
@@ -168,11 +169,56 @@ describe('filter counts', () => {
 	});
 });
 
+describe('resolution filters', () => {
+	const ctx: FilterContext = { askers: () => [], seriesOf: () => undefined };
+	const file = (resolution: number, state = 'present'): TitleView['slots'][number] => ({
+		id: 1, version: 'Main', version_id: 1, state: 'in_library', state_label: 'In library',
+		file: { RelativePath: 'movie.mkv', Size: 1, AddedAt: '', Quality: { resolution }, State: state }
+	});
+	it('matches a movie with a present copy at the selected resolution', () => {
+		const films = [
+			movie(1, 'HD', { slots: [file(1080)] }),
+			movie(2, 'HD and 4K', { slots: [file(1080), file(2160)] }),
+			movie(3, '4K', { slots: [file(2160)] }),
+			movie(4, 'Missing 4K file', { slots: [file(2160, 'missing')] }),
+			movie(5, 'No file')
+		];
+		expect(films.filter((t) => passes(t, { ...noFilter, resolution: 2160 }, ctx)).map((t) => t.id)).toEqual([2, 3]);
+	});
+	it('counts each movie once per resolution under the other selected filters', () => {
+		const films = [
+			movie(1, 'Two HD copies', { slots: [file(1080), file(1080), file(720)] }),
+			movie(2, 'Not kept 4K', { slots: [file(2160)], keep_up_to_date: false }),
+			movie(3, 'HD', { slots: [file(1080)] }),
+			movie(4, 'Missing 4K', { slots: [file(2160, 'missing')] }),
+			movie(5, 'Unknown', { slots: [file(0)] })
+		];
+		const counts = filterCounts(films, { ...noFilter, kept: 'on', resolution: 1080 }, ctx);
+		expect(Object.fromEntries(counts.resolutions)).toEqual({ 720: 1, 1080: 2 });
+		expect(counts.status.all).toBe(2);
+		expect(counts.kept.any).toBe(2);
+		expect(activeCount({ ...noFilter, resolution: 1080 })).toBe(1);
+	});
+	it('reads movie resolutions from the address and ignores invalid or unrelated values', () => {
+		expect(readFilter(new URLSearchParams('kind=movie&resolution=2160')).resolution).toBe(2160);
+		for (const query of ['kind=movie', 'kind=show&resolution=1080', 'kind=artist&resolution=1080', 'resolution=1080', 'kind=movie&resolution=-1', 'kind=movie&resolution=1080p', 'kind=movie&resolution=1.5']) {
+			expect(readFilter(new URLSearchParams(query)).resolution, query).toBe(0);
+		}
+	});
+	it('saves and restores a resolution while older saved filters keep their defaults', () => {
+		const store = memory();
+		saveSaved(3, 'movie', [{ name: 'HD', filter: { ...noFilter, resolution: 1080 } }], store);
+		expect(loadSaved(3, 'movie', store)[0].filter.resolution).toBe(1080);
+		store.setItem('holyarrs.library-filters.3.movie', JSON.stringify([{ name: 'Old', filter: { status: 'have' } }]));
+		expect(loadSaved(3, 'movie', store)[0].filter.resolution).toBe(0);
+	});
+});
+
 describe('saved filters', () => {
 	it('round-trip per member and library, filling choices added later', () => {
 		const store = memory();
 		saveSaved(3, 'show', [{ name: 'Missing, kept', filter: { ...noFilter, status: 'missing', kept: 'on' } }], store);
-		expect(loadSaved(3, 'show', store)).toEqual([{ name: 'Missing, kept', filter: { status: 'missing', kept: 'on', asker: 'anyone', series: 0, codec: '', subs: false, watched: false } }]);
+		expect(loadSaved(3, 'show', store)).toEqual([{ name: 'Missing, kept', filter: { status: 'missing', kept: 'on', asker: 'anyone', series: 0, codec: '', resolution: 0, subs: false, watched: false } }]);
 		expect(loadSaved(3, 'movie', store)).toEqual([]);
 		store.setItem('holyarrs.library-filters.3.movie', JSON.stringify([{ name: 'Old', filter: { status: 'have' } }, { bad: 1 }]));
 		expect(loadSaved(3, 'movie', store)).toEqual([{ name: 'Old', filter: { ...noFilter, status: 'have' } }]);

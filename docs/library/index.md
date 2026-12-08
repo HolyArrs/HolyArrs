@@ -36,6 +36,12 @@ Open **Sort & filter**, pick a sort under **Sort by**, then **Ascending** or **D
 | Music | Status, Name, Progress, Added, Size, Next release |
 | The whole Library | Name, Year, Score, Added, Size |
 
+### Resolution
+
+In **Movies**, open **Sort & filter** and pick a **Resolution**, such as **720p**, **1080p** or **4K**. The count is the number of movies with a file at that resolution under the other filters you picked. A movie with several copies can appear under more than one resolution; a file missing from disk does not count.
+
+Pick the selected resolution again, remove its chip or select **Clear filters** to show every resolution. The page address keeps your choice, and you can save it with **Save this filter**.
+
 ### Score
 
 **Score** is the members' average out of 10, shown with a ★. Highest comes first.

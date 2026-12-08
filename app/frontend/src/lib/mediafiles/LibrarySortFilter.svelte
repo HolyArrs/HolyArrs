@@ -8,7 +8,7 @@
 	import { codecLabel } from './copies.ts';
 	import type { MovieCollection } from './collections.ts';
 	import { filters, type Kind } from './library.ts';
-	import { filterCounts, sortLabel, sortsFor, startDir, type FilterState, type SortDir, type SortKey } from './table.ts';
+	import { filterCounts, resolutionLabel, sortLabel, sortsFor, startDir, type FilterState, type SortDir, type SortKey } from './table.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 
 	type Props = {
@@ -39,6 +39,7 @@
 
 	// Counts stay blank until the Library has loaded, so a 0 only ever means 0.
 	const countHint = (n: number) => (loaded ? String(n) : undefined);
+	const resolutions = $derived([...new Set([...counts.resolutions.keys(), ...(filter.resolution ? [filter.resolution] : [])])].sort((a, b) => b - a));
 </script>
 
 {#snippet sfRow(label: string, on: boolean, pick: () => void, hint = '', extra = '')}
@@ -80,6 +81,12 @@
 				<Chip label={t('mediafiles.sortFilter.anyone')} selected={filter.asker === 'anyone'} onclick={() => setFilter({ asker: 'anyone' })} />
 				{#if myId}<Chip label={t('mediafiles.sortFilter.me')} count={loaded ? (counts.askers.get(myId) ?? 0) : undefined} selected={filter.asker === 'me'} onclick={() => setFilter({ asker: 'me' })} />{/if}
 				{#each askers.filter((p) => p.id !== myId) as p (p.id)}<Chip label={p.name} count={loaded ? (counts.askers.get(p.id) ?? 0) : undefined} selected={filter.asker === String(p.id)} onclick={() => setFilter({ asker: String(p.id) })} />{/each}
+			</div>
+		{/if}
+		{#if kind === 'movie' && resolutions.length}
+			<h3 class="sf-h">{t('library.stats.fact.resolution')}</h3>
+			<div class="sf-chips" role="group" aria-label={t('library.stats.fact.resolution')}>
+				{#each resolutions as n (n)}<Chip label={resolutionLabel(n)} count={loaded ? (counts.resolutions.get(n) ?? 0) : undefined} selected={filter.resolution === n} onclick={() => setFilter({ resolution: filter.resolution === n ? 0 : n })} />{/each}
 			</div>
 		{/if}
 		{#if kind === 'movie' && (filter.codec || [...counts.codecs.keys()].filter((c) => c !== 'unknown').length > 1)}
