@@ -102,7 +102,7 @@ func checkGrid(t *testing.T, srv *httptest.Server, count int) {
 			t.Fatalf("title %d: %d slots in grid, %d in full", i, len(gs), len(fs))
 		}
 		for j := range fs {
-			for _, k := range []string{"id", "state", "state_label", "reason", "download"} {
+			for _, k := range []string{"id", "version_id", "state", "state_label", "reason", "download"} {
 				if !bytes.Equal(fs[j][k], gs[j][k]) {
 					t.Errorf("title %d slot %d key %s: full %s, grid %s", i, j, k, fs[j][k], gs[j][k])
 				}

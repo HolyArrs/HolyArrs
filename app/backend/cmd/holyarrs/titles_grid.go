@@ -39,6 +39,7 @@ type gridVersion struct {
 
 type gridSlot struct {
 	ID         int64                   `json:"id"`
+	VersionID  int64                   `json:"version_id"`
 	State      string                  `json:"state"`
 	StateLabel string                  `json:"state_label"`
 	Reason     string                  `json:"reason,omitempty"`
@@ -73,7 +74,7 @@ func gridOf(v discover.TitleView) gridTitle {
 		g.Versions = append(g.Versions, gridVersion{ID: x.ID, Label: x.Label, Main: x.Main, LibraryFolderID: x.LibraryFolderID})
 	}
 	for _, s := range v.Slots {
-		o := gridSlot{ID: s.ID, State: s.State, StateLabel: s.StateLabel, Reason: s.Reason, Download: s.Download}
+		o := gridSlot{ID: s.ID, VersionID: s.VersionID, State: s.State, StateLabel: s.StateLabel, Reason: s.Reason, Download: s.Download}
 		if s.File != nil {
 			o.File = &gridFile{ID: s.File.ID, State: s.File.State, Quality: s.File.Quality}
 		}

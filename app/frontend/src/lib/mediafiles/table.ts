@@ -276,8 +276,19 @@ export function defaultSort(kind: LibKind | 'all'): { key: SortKey; dir: SortDir
 }
 
 // "skip" leaves one filter out, so its own counts show what picking it would give.
+// The folder choice kept for a shelf: none for people who cannot manage the Library or for a known folder of another kind; an unknown (removed) one stays so it can be cleared.
+export function folderFor(folder: number, kind: Kind, folders: { id: number; kind: string }[], canManage: boolean): number {
+	const k = folders.find((f) => f.id === folder)?.kind;
+	return canManage && !(k && kind !== 'all' && k !== (kind === 'artist' ? 'music' : kind)) ? folder : 0;
+}
+
+// The Versions of t in a Library folder, or undefined for any folder.
+function inFolder(t: TitleView, folder: number): Set<number> | undefined {
+	return folder ? new Set((t.versions ?? []).filter((v) => v.library_folder_id === folder).map((v) => v.id)) : undefined;
+}
+
 export function passes(t: TitleView, f: FilterState, ctx: FilterContext, skip?: keyof FilterState): boolean {
-	return (skip === 'status' || matches(t, f.status)) && passesOtherFilters(t, f, ctx, skip);
+	return (skip === 'status' || matches(t, f.status, inFolder(t, f.folder))) && passesOtherFilters(t, f, ctx, skip);
 }
 
 function passesOtherFilters(t: TitleView, f: FilterState, ctx: FilterContext, skip?: keyof FilterState): boolean {
@@ -295,13 +306,14 @@ function passesOtherFilters(t: TitleView, f: FilterState, ctx: FilterContext, sk
 }
 
 // How many titles of the kind shown have a status: what Search all missing and Search for better copies would search.
-export function statusCount(ts: TitleView[], kind: Kind, status: Filter, ctx: FilterContext): number {
-	return ts.filter((t) => ofKind(t, kind) && passes(t, { ...noFilter, status }, ctx)).length;
+export function statusCount(ts: TitleView[], kind: Kind, status: Filter, ctx: FilterContext, folder = 0): number {
+	return ts.filter((t) => ofKind(t, kind) && passes(t, { ...noFilter, status, folder }, ctx)).length;
 }
 
-// The body of POST /search/missing and /search/better: nothing searches every kind.
-export function bulkSearchBody(kind: Kind): { kind: LibKind } | undefined {
-	return kind === 'all' ? undefined : { kind };
+// The body of POST /search/missing and /search/better: nothing searches every kind; a Library folder keeps it to that folder's Versions.
+export function bulkSearchBody(kind: Kind, folder = 0): { kind?: LibKind; library_folder_id?: number } | undefined {
+	const body = { ...(kind === 'all' ? {} : { kind }), ...(folder > 0 ? { library_folder_id: folder } : {}) };
+	return Object.keys(body).length ? body : undefined;
 }
 
 export function filterCounts(ts: TitleView[], f: FilterState, ctx: FilterContext): FilterCounts {
@@ -316,7 +328,9 @@ export function filterCounts(ts: TitleView[], f: FilterState, ctx: FilterContext
 		watched: 0
 	};
 	for (const t of ts) {
-		const status = filterStatuses(t);
+		const status = filterStatuses(t, inFolder(t, f.folder));
+		// Each folder counts the titles whose Versions there match the status.
+		if (passesOtherFilters(t, f, ctx, 'folder')) for (const id of new Set((t.versions ?? []).map((v) => v.library_folder_id).filter((id) => Number.isSafeInteger(id) && id > 0))) if (matches(t, f.status, inFolder(t, id))) out.folders.set(id, (out.folders.get(id) ?? 0) + 1);
 		if (passesOtherFilters(t, f, ctx)) {
 			for (const [key] of filters) if (status[key]) out.status[key]++;
 		}
@@ -331,7 +345,6 @@ export function filterCounts(ts: TitleView[], f: FilterState, ctx: FilterContext
 			if (s) out.series.set(s, (out.series.get(s) ?? 0) + 1);
 		}
 		if (t.copy && passesOtherFilters(t, f, ctx, 'codec')) out.codecs.set(t.copy.codec, (out.codecs.get(t.copy.codec) ?? 0) + 1);
-		if (passesOtherFilters(t, f, ctx, 'folder')) for (const id of new Set((t.versions ?? []).map((v) => v.library_folder_id).filter((id) => Number.isSafeInteger(id) && id > 0))) out.folders.set(id, (out.folders.get(id) ?? 0) + 1);
 		if (passesOtherFilters(t, f, ctx, 'subs') && ctx.subsMissing?.(t)) out.subs++;
 		if (passesOtherFilters(t, f, ctx, 'watched') && ctx.watchedAnyone?.(t)) out.watched++;
 	}

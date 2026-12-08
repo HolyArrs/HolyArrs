@@ -9,7 +9,7 @@
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import { audienceOf } from '#lib/ui/title-status.ts';
 	import { densityLabels, loadDensity, loadPosterSize, posterLabels, saveDensity, savePosterSize, type Density, type PosterSize } from '#lib/ui/library-art.ts';
-	import { libraryGrid, filters, kinds, matchesTitleQuery, ofKind, titleQuery, type Kind, readFilter, activeCount, filterCounts, loadColumns, loadSaved, loadSort, saveSort, passes, saveColumns, saveSaved, sortTitles, sortsFor, startDir, chosenColumns, columnsFor, defaultSort, type Column, type FilterContext, type FilterState, type LibKind, type SavedFilter, type SortDir, type SortKey, detailLabels, flipFrom, loadPosterDetail, savePosterDetail, loadPosterDates, savePosterDates, type PosterDetail, rememberLibraryKind, partsNow, codecLabel, type CopySearchPreview, type CopySearchResult, deleteBody, statusCount, bulkSearchBody } from '#lib/mediafiles/index.ts';
+	import { libraryGrid, filters, kinds, matchesTitleQuery, ofKind, titleQuery, type Kind, readFilter, activeCount, filterCounts, loadColumns, loadSaved, loadSort, saveSort, passes, saveColumns, saveSaved, sortTitles, sortsFor, startDir, chosenColumns, columnsFor, defaultSort, type Column, type FilterContext, type FilterState, type LibKind, type SavedFilter, type SortDir, type SortKey, detailLabels, flipFrom, loadPosterDetail, savePosterDetail, loadPosterDates, savePosterDates, type PosterDetail, rememberLibraryKind, partsNow, codecLabel, type CopySearchPreview, type CopySearchResult, deleteBody, statusCount, bulkSearchBody, folderFor } from '#lib/mediafiles/index.ts';
 	import { episodeLabel, showProgress } from '#lib/shows/index.ts';
 	import { artistProgress, artistHref, UnmatchedMusicNote } from '#lib/music/index.ts';
 	import { DlFind, searchShortcut, dlTop } from '#lib/downloads/index.ts';
@@ -67,7 +67,7 @@
 	$effect(() => {
 		const p = params();
 		kind = readKind(p.get('kind'));
-		filter = canManage ? readFilter(p) : { ...readFilter(p), folder: 0 };
+		filter = ((r) => ({ ...r, folder: folderFor(r.folder, kind, folders, canManage) }))(readFilter(p));
 		sort = readSort(p, kind);
 		q = p.get('q')?.slice(0, 256) ?? '';
 		groupSets = p.get('group') === 'series';
@@ -497,17 +497,17 @@
 	// Missing list: one search for every missing title of this kind, after a confirm.
 	let missingDialog = $state<HTMLDialogElement | null>(null);
 	let searchingAll = $state(false);
-	const missingCount = $derived(statusCount(titles, kind, 'missing', ctx));
+	const missingCount = $derived(statusCount(titles, kind, 'missing', ctx, filter.folder));
 	const missingWhat = $derived(tr(`library.page.searchAllMissing.${kind}`));
 	// Better copy list: one search for every title of this kind below Good enough.
-	const betterCount = $derived(statusCount(titles, kind, 'better', ctx));
+	const betterCount = $derived(statusCount(titles, kind, 'better', ctx, filter.folder));
 	// One search for the Missing or Better copy list, whichever is shown.
 	async function searchAll() {
 		const better = filter.status === 'better', n = better ? betterCount : missingCount;
 		const key = better ? (n === 1 ? 'library.page.searchingCopyOne' : 'library.page.searchingCopyMany') : n === 1 ? 'library.page.searchingMissingOne' : 'library.page.searchingMissingMany';
 		searchingAll = true;
 		try {
-			await api.post(better ? '/search/better' : '/search/missing', bulkSearchBody(kind));
+			await api.post(better ? '/search/better' : '/search/missing', bulkSearchBody(kind, filter.folder));
 			toasts.push(tr(key, { n: n.toLocaleString(appLocale()) }), 'info');
 			missingDialog?.close();
 		} catch (e) {
