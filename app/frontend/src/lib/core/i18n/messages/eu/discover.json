@@ -794,6 +794,7 @@
 	"discover.popularRail.out": "Aterata",
 	"discover.popularRail.comingDay": "Laster",
 	"discover.titleLibrary.turnShowOnHint": "Aktibatu telesaila bilatzen hasteko.",
+	"discover.titleLibrary.turnSeasonsOnHint": "Aktibatu nahi dituzun denboraldiak bilatzen hasteko.",
 	"discover.leftovers.reason.seasons_differ": "Aplikazio zaharraren TMDB zenbakiaren bidez soilik aurkitua: egiaztatu telesail bera dela, eta lotu fitxategia zuk zeuk",
 	"discover.calListRows.downloading": "Deskargatzen",
 	"discover.calListRows.needsAttention": "Arreta behar du",
