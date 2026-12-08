@@ -1,0 +1,8 @@
+{
+	"metadata.details.tvShow": "TV షో",
+	"metadata.details.movie": "సినిమా",
+	"metadata.health.downTitle": "మెటాడేటా ఆఫ్‌లైన్",
+	"metadata.health.down": "అది తిరిగి వచ్చే వరకు శోధన మరియు కొత్త ఆర్ట్‌వర్క్ ఆగిపోతాయి. మీ లైబ్రరీ ఇంకా పనిచేస్తుంది.",
+	"metadata.health.back": "మెటాడేటా మళ్ళీ ఆన్‌లైన్",
+	"metadata.health.fakeIp": "మీ రౌటర్ లేదా VPN HolyArrsను నకిలీ చిరునామాకు (198.18.x.x) పంపుతోంది. ఇది సాధారణంగా Clash లేదా Surge నుండి వస్తుంది. దాని direct జాబితాకు {host} జోడించండి."
+}

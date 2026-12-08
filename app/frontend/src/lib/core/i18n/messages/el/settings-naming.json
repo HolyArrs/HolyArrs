@@ -13,6 +13,8 @@
 	"settings.naming.holdingDays": "Διατήρηση διαγραμμένων αρχείων για (ημέρες)",
 	"settings.naming.holdingTitle": "Τα διαγραμμένα και τα αντικατεστημένα αρχεία περιμένουν στο .holyarrs-replaced μέσα στον φάκελο βιβλιοθήκης τους και μετά αφαιρούνται οριστικά.",
 	"settings.naming.holdingHint": "Τα διαγραμμένα αρχεία περιμένουν πρώτα στο .holyarrs-replaced· το 0 τα διατηρεί",
+	"settings.naming.deleteAtOnce": "Άμεση διαγραφή αρχείων",
+	"settings.naming.deleteAtOnceHint": "Τα αρχεία που διαγράφονται ή αντικαθίστανται αφαιρούνται οριστικά, χωρίς φάκελο αναμονής και χωρίς αναίρεση",
 	"settings.naming.scanLimit": "Φάκελοι που διαβάζονται ανά σάρωση βιβλιοθήκης",
 	"settings.naming.scanLimitHint": "Οι μεγαλύτερες Βιβλιοθήκες σαρώνονται τμηματικά",
 	"settings.naming.musicScanLimit": "Φάκελοι καλλιτεχνών που διαβάζονται ανά σάρωση μουσικής",

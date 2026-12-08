@@ -240,7 +240,7 @@ func (r PickRule) validate() error {
 		return err
 	}
 	// Your own traits live on one install only; a data pack cannot carry them.
-	keys := append(append([]string{}, r.Rules.MustHave...), r.Rules.Never...)
+	keys := slices.Concat(r.Rules.MustHave, r.Rules.Never, r.Rules.Keep)
 	for _, tp := range r.Rules.Traits {
 		keys = append(keys, tp.Trait)
 	}

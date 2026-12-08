@@ -13,6 +13,8 @@
 	"settings.naming.holdingDays": "Spara raderade filer i (dagar)",
 	"settings.naming.holdingTitle": "Raderade och ersatta filer väntar i .holyarrs-replaced i sin Biblioteksmapp och tas sedan bort för gott.",
 	"settings.naming.holdingHint": "Raderade filer väntar först i .holyarrs-replaced; 0 behåller dem",
+	"settings.naming.deleteAtOnce": "Radera filer direkt",
+	"settings.naming.deleteAtOnceHint": "Raderade och ersatta filer tas bort permanent, utan väntemapp och utan ångra",
 	"settings.naming.scanLimit": "Mappar som läses per biblioteksskanning",
 	"settings.naming.scanLimitHint": "Större Bibliotek skannas i omgångar",
 	"settings.naming.musicScanLimit": "Artistmappar som läses per musikskanning",

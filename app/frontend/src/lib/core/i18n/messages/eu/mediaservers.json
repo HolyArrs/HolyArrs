@@ -1,0 +1,10 @@
+{
+	"mediaservers.openIn": "Ireki hemen: {name}",
+	"mediaservers.owned.title": "Hartu liburutegiak norberenak bezala",
+	"mediaservers.owned.hint": "Hemen aktibatutako liburutegi bateko film eta telesail guztiak norberenak dira Arakatu, izenburu-orri, bilaketa eta Eskaeretan, eta ez dira berriro eskatzen. HolyArrs-ek ez ditu fitxategiak behar, beraz debrid, .strm eta urruneko liburutegietarako egokia da.",
+	"mediaservers.owned.none": "Zerbitzari honek ez du film edo telesail liburutegirik.",
+	"mediaservers.owned.notRead": "Oraindik irakurri gabe",
+	"mediaservers.owned.saved": "Gordeta",
+	"mediaservers.owned.savedReading": "Gordeta. Liburutegiak irakurtzen orain",
+	"mediaservers.owned.saveFailed": "Ezin izan dira liburutegi norberenak gorde"
+}

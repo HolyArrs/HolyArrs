@@ -13,6 +13,8 @@
 	"settings.naming.holdingDays": "Przechowuj usunięte pliki przez (dni)",
 	"settings.naming.holdingTitle": "Usunięte i zastąpione pliki czekają w .holyarrs-replaced wewnątrz swojego folderu biblioteki, a potem są usuwane na dobre.",
 	"settings.naming.holdingHint": "Usunięte pliki najpierw czekają w .holyarrs-replaced; 0 je zachowuje",
+	"settings.naming.deleteAtOnce": "Usuwaj pliki od razu",
+	"settings.naming.deleteAtOnceHint": "Usunięte i zastąpione pliki znikają na zawsze, bez folderu przechowywania i bez cofania",
 	"settings.naming.scanLimit": "Foldery odczytywane przy skanie biblioteki",
 	"settings.naming.scanLimitHint": "Większe Biblioteki skanują się partiami",
 	"settings.naming.musicScanLimit": "Foldery wykonawców odczytywane przy skanie muzyki",

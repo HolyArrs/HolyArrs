@@ -47,7 +47,9 @@ Movies/
 
 You should see the new names on the movie page. If anything changed since the preview opened, HolyArrs renames nothing and shows a fresh preview.
 
-A rename changes file names only. Folders keep their names. The preview says why it skips a file:
+A rename also renames a movie's folder when it no longer matches the folder pattern, and the rest of the folder goes with it. The preview shows the new folder before anything moves. A folder shared with other movies keeps its name. So does one whose new name is already taken, or one that holds another video or a link.
+
+The preview says why it skips a file:
 
 - HolyArrs only found the file on disk and did not import or adopt it.
 - Another file already has the new name. HolyArrs never overwrites.
@@ -58,6 +60,8 @@ A rename changes file names only. Folders keep their names. The preview says why
 
 :::caution
 **Also delete its files** moves files to the holding folder. HolyArrs removes them for good after 7 days by default.
+
+With **Settings > Naming and files > Delete files at once** on, deleted and replaced files skip the holding folder and are removed for good, with no way to take them back. It is off by default.
 :::
 
 1. Open the movie and press **Delete**.

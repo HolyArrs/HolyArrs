@@ -44,7 +44,7 @@ func mapSide(p string) string {
 	switch {
 	case t == "":
 		return "/"
-	case len(t) == 2 && t[1] == ':':
+	case len(t) == 2 && t[1] == ':' && t[0] != '/':
 		return p[:3]
 	}
 	return t

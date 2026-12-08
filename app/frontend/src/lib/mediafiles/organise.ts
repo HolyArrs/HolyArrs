@@ -165,6 +165,7 @@ export interface AdoptResult {
 
 export interface RemoveFile {
 	file_id: number;
+	deleted?: boolean;
 	origin: string;
 	path: string;
 	to?: string;
@@ -186,6 +187,7 @@ export interface RemovePlan {
 	held: RemoveFile[];
 	kept: RemoveFile[];
 	holding_days: number;
+	delete_at_once?: boolean;
 	active_downloads: number;
 }
 
@@ -259,6 +261,7 @@ export interface NamingView {
 
 export interface FileRules {
 	holding_days: number;
+	delete_at_once?: boolean;
 	min_free_mb: number;
 	skip_free_space_check: boolean;
 	unkeep_deleted_movies: boolean;
@@ -493,6 +496,13 @@ export function score(s: number): string {
 	return `${Math.round(Math.max(0, Math.min(1, s)) * 100)}%`;
 }
 
+// What happened to the files a delete took.
+export function deletedFilesNote(p: RemovePlan): string {
+	if (!p.held.length) return t('mediafiles.delete.stay');
+	if (p.delete_at_once) return t('mediafiles.delete.goneForGood');
+	return p.holding_days ? t('mediafiles.delete.keptDays', { n: p.holding_days }) : t('mediafiles.delete.keptFolder');
+}
+
 // Lists, in plain words, what a delete will do.
 export function deleteSummary(p: RemovePlan, kind: 'movie' | 'show' | 'artist' = 'movie'): string[] {
 	const out: string[] = [];
@@ -507,7 +517,7 @@ export function deleteSummary(p: RemovePlan, kind: 'movie' | 'show' | 'artist' =
 	}
 	if (p.held.length) {
 		const n = p.held.length;
-		out.push(p.holding_days > 0 ? t('mediafiles.delete.heldDays', { files: unit('file', n), days: unit('day', p.holding_days) }) : t('mediafiles.delete.held', { files: unit('file', n) }));
+		out.push(p.delete_at_once ? t('mediafiles.delete.forGood', { files: unit('file', n) }) : p.holding_days > 0 ? t('mediafiles.delete.heldDays', { files: unit('file', n), days: unit('day', p.holding_days) }) : t('mediafiles.delete.held', { files: unit('file', n) }));
 	}
 	if (p.kept.length) out.push(t(p.kept.length === 1 ? 'mediafiles.delete.keptOne' : 'mediafiles.delete.keptOther', { n: p.kept.length }));
 	if (!p.held.length && !p.kept.length) out.push(t('mediafiles.delete.noFiles'));

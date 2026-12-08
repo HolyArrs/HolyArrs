@@ -1,5 +1,6 @@
 import { t } from '#lib/core/i18n/i18n.svelte.ts';
 import { isProblem, type Attention, type StatusAnswer } from './settings-status.ts';
+import { markCopiesExpected } from './copies-expected.ts';
 
 export interface PinnedAlert {
 	key: string;
@@ -8,8 +9,8 @@ export interface PinnedAlert {
 	tone: 'fail' | 'warn' | 'info';
 	href: string;
 	label: string;
-	/** A fix that runs in place (Clear now) instead of the link. */
-	run?: { label: string; go: () => Promise<void> };
+	/** A fix that runs in place (Clear now) instead of the link, or beside it. */
+	run?: { label: string; go: () => Promise<void>; beside?: boolean };
 }
 
 // Server text looks like "Page: Title: next step". The page prefix is dropped because the button names it.
@@ -22,7 +23,9 @@ export function pinned(items: Attention[], pages: { href: string; label: string 
 		const title = upper((cut > 0 ? text.slice(0, cut) : text).replace(/\.$/, ''));
 		const body = cut > 0 ? upper(text.slice(cut + 2).replace(/\.$/, '')) : undefined;
 		const tone = i.severity === 'error' ? 'fail' : i.severity === 'warning' ? 'warn' : 'info';
-		return { key: `${i.href}|${i.text}`, title, body, tone, href: i.href, label };
+		const id = i.copiesFolder;
+		const run = id ? { label: t('settings.libraryFolders.copiesExpected'), go: () => markCopiesExpected(id), beside: true } : undefined;
+		return { key: `${i.href}|${i.text}`, title, body, tone, href: i.href, label, run };
 	});
 }
 

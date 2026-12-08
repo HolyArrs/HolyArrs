@@ -143,7 +143,7 @@ func CheckPickRules(name string, kinds []string, b PickRulesBody) error {
 		field  string
 		values []string
 		safety bool
-	}{{"body.must_have", b.MustHave, false}, {"body.never", b.Never, true}} {
+	}{{"body.must_have", b.MustHave, false}, {"body.never", b.Never, true}, {"body.keep", b.Keep, false}} {
 		if len(l.values) > MaxTraits {
 			return fieldErr(l.field, "List at most 256 traits.")
 		}
@@ -154,6 +154,12 @@ func CheckPickRules(name string, kinds []string, b PickRulesBody) error {
 				return fieldErr(l.field, "Unknown or repeated trait %q.", trait)
 			}
 			seen[trait] = true
+		}
+	}
+	// A trait both kept and refused would let no Release replace the file.
+	for _, trait := range b.Keep {
+		if slices.Contains(b.Never, trait) {
+			return fieldErr("body.keep", "Trait %q cannot be in both Never and Keep.", trait)
 		}
 	}
 	if b.ReleasePolicy != "" && !policyIDRe.MatchString(b.ReleasePolicy) {

@@ -15,7 +15,7 @@ A **release** is one copy offered by a Source, such as `Copper.Valley.S01E02.108
 
    | Where | Searches |
    | --- | --- |
-   | Top of the show | Every season that still needs episodes. |
+   | Top of the show | Every season that still needs episodes and has **Keep up to date** on. With the show off, it starts nothing and says to turn the show on; with only off seasons missing episodes, it says to turn those seasons on. |
    | A season | A season pack if the whole season is missing, otherwise each missing episode. |
    | An episode | That episode. Says **Find a better copy** when your copy is below Good enough. |
 
@@ -60,7 +60,7 @@ An episode is looked for only when **Keep up to date** is on for the show, its s
 ### Season packs
 
 - A pack is taken only once every episode of the season has aired, or airs within a day. Until then it is turned away with a reason such as "not every episode of season 4 has aired".
-- By default a pack is taken only when every episode in it would be new or better. Otherwise the missing episodes are searched one by one.
+- By default a pack is taken only when every episode in it would be new or better. Otherwise the missing episodes are searched one by one. Those episode searches wait behind other work, so a new request or a release ready to download is not held up by a long show.
 - When a pack and single episodes are equally good, the pack wins.
 - A release with more than one season is turned away unless you allow it.
 
