@@ -170,7 +170,9 @@ jobs:
        (github.event_name == 'pull_request_review' && github.event.pull_request.head.repo.full_name == github.repository))
     concurrency:
       group: desk-projects
-      cancel-in-progress: true
+      # Never cancel a running sync: with a busy release, newer events kept
+      # cancelling it and the boards went stale. GitHub keeps one waiting run.
+      cancel-in-progress: false
     permissions:
       contents: read
     steps:
