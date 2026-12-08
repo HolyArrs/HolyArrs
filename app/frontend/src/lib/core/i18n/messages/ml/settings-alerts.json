@@ -40,7 +40,7 @@
 	"settings.alerts.ntfyServerHint": "ശൂന്യമെങ്കിൽ ntfy.sh ഉപയോഗിക്കും. ഹോം സെർവറിന് “ലോക്കൽ നെറ്റ്‌വർക്കിൽ എത്തുക” വേണം.",
 	"settings.alerts.topic": "Topic",
 	"settings.alerts.topicHint": "അക്ഷരങ്ങൾ, അക്കങ്ങൾ, - , _. ഈ പേര് അറിയുന്ന ആർക്കും വായിക്കാം.",
-	"settings.alerts.accessTokenLabel": "Access token",
+	"settings.alerts.accessTokenLabel": "ആക്‌സസ് ടോക്കൺ",
 	"settings.alerts.accessTokenNew": "ഐച്ഛികം, സൈൻ ഇൻ വേണ്ട topic-ന് മാത്രം. ntfy-ൽ: Account, Access tokens. എൻക്രിപ്റ്റ് ചെയ്ത് സൂക്ഷിക്കും, വീണ്ടും കാണിക്കില്ല.",
 	"settings.alerts.keptKeepServer": "എൻക്രിപ്റ്റ് ചെയ്ത് സൂക്ഷിക്കും, വീണ്ടും കാണിക്കില്ല. സൂക്ഷിച്ചത് നിലനിർത്താൻ ശൂന്യമായി വിടുക; മറ്റൊരു സെർവറിന് വീണ്ടും ടൈപ്പ് ചെയ്യണം.",
 	"settings.alerts.removeTokenLabel": "Token നീക്കം ചെയ്യുക",
