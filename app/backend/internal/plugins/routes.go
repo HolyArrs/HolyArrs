@@ -3,6 +3,7 @@ package plugins
 import (
 	"encoding/json"
 	"errors"
+	"io"
 	"net/http"
 	"net/url"
 	"slices"
@@ -88,17 +89,30 @@ func (h *Handlers) list(w http.ResponseWriter, r *http.Request) {
 	webserver.WriteJSON(w, http.StatusOK, ov)
 }
 
+// approveBody reads install's optional body, the folders the owner chose:
+// {"folders": {"music": "/data/music"}}. The Plugins page sends none, and a
+// proxy may pass that on chunked or with no length (ContentLength -1) rather
+// than as Content-Length: 0, so a body that reads as nothing is no body.
+// False means the 400 is already sent.
+func approveBody(w http.ResponseWriter, r *http.Request) (ApproveInput, bool) {
+	var body ApproveInput
+	if r.ContentLength == 0 {
+		return body, true
+	}
+	if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 16<<10)).Decode(&body); err != nil && !errors.Is(err, io.EOF) {
+		webserver.Fail(w, http.StatusBadRequest, `send {"folders": {"folder_name": "/path"}} or {}`)
+		return body, false
+	}
+	return body, true
+}
+
 func (h *Handlers) install(w http.ResponseWriter, r *http.Request) {
 	if !h.ready(w) {
 		return
 	}
-	// An optional body carries the folders the owner chose: {"folders": {"music": "/data/music"}}.
-	var body ApproveInput
-	if r.ContentLength != 0 {
-		if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 16<<10)).Decode(&body); err != nil {
-			webserver.Fail(w, http.StatusBadRequest, `send {"folders": {"folder_name": "/path"}} or {}`)
-			return
-		}
+	body, ok := approveBody(w, r)
+	if !ok {
+		return
 	}
 	p, err := h.Engine.Install(r.Context(), r.PathValue("id"), body)
 	if err != nil {
@@ -196,12 +210,9 @@ func (h *Handlers) devInstall(w http.ResponseWriter, r *http.Request) {
 	if !h.ready(w) {
 		return
 	}
-	var body ApproveInput
-	if r.ContentLength != 0 {
-		if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 16<<10)).Decode(&body); err != nil {
-			webserver.Fail(w, http.StatusBadRequest, `send {"folders": {"folder_name": "/path"}} or {}`)
-			return
-		}
+	body, ok := approveBody(w, r)
+	if !ok {
+		return
 	}
 	p, err := h.Engine.InstallDev(r.Context(), r.PathValue("id"), body)
 	if err != nil {

@@ -473,7 +473,7 @@ func (h *AskHandlers) approveAsk(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var opt ApproveOptions
-	if r.ContentLength != 0 && !webserver.Decode(w, r, &opt, `send {} or any of library_folder_id, pick_rules_id, quality, audio_languages, seasons, episodes, albums, note`) {
+	if !webserver.DecodeOptional(w, r, &opt, `send {} or any of library_folder_id, pick_rules_id, quality, audio_languages, seasons, episodes, albums, note`) {
 		return
 	}
 	_, said, err := h.Svc.ApproveSaying(r.Context(), v.ID, h.Person(r), opt)
@@ -497,7 +497,7 @@ func (h *AskHandlers) turnDownAsk(w http.ResponseWriter, r *http.Request) {
 	var body struct {
 		Note string `json:"note"`
 	}
-	if r.ContentLength != 0 && !webserver.Decode(w, r, &body, `send {"note": "why"}`) {
+	if !webserver.DecodeOptional(w, r, &body, `send {"note": "why"}`) {
 		return
 	}
 	if _, err := h.Svc.TurnDown(r.Context(), v.ID, h.Person(r), body.Note); err != nil {

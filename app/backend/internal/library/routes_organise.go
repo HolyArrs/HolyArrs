@@ -71,7 +71,7 @@ func (h *OrganiseHandlers) scanFolder(w http.ResponseWriter, r *http.Request) {
 	var body struct {
 		After string `json:"after"`
 	}
-	if r.ContentLength != 0 && !webserver.Decode(w, r, &body, `send nothing to scan from the start, or {"after": "<the plan's next>"} to scan the rest`) {
+	if !webserver.DecodeOptional(w, r, &body, `send nothing to scan from the start, or {"after": "<the plan's next>"} to scan the rest`) {
 		return
 	}
 	jobID, err := h.Lib.ScanFolder(r.Context(), id, body.After, webserver.ActorOr(r, database.Actor{Kind: "user", ID: 1}))
@@ -128,7 +128,7 @@ func (h *OrganiseHandlers) deleteTitle(w http.ResponseWriter, r *http.Request) {
 		RemoveScope
 		Apply bool `json:"apply"`
 	}
-	if r.ContentLength != 0 && !webserver.Decode(w, r, &body, `send {"delete_files": false, "never_add": false, "apply": false} to see the plan, then "apply": true; for part of a show add "season": <n> or "episode_ids": [<id>, ...]; for part of an artist "album_id": <id> or "track_ids": [<id>, ...]; for one file of a movie "file_id": <id>`) {
+	if !webserver.DecodeOptional(w, r, &body, `send {"delete_files": false, "never_add": false, "apply": false} to see the plan, then "apply": true; for part of a show add "season": <n> or "episode_ids": [<id>, ...]; for part of an artist "album_id": <id> or "track_ids": [<id>, ...]; for one file of a movie "file_id": <id>`) {
 		return
 	}
 	if err := body.RemoveScope.Check(); err != nil {
