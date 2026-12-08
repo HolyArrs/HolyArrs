@@ -87,7 +87,7 @@ func (h *AskHandlers) askError(w http.ResponseWriter, err error) {
 		webserver.Fail(w, http.StatusBadRequest, err.Error())
 	case errors.Is(err, ErrNotYours), errors.Is(err, ErrAboveLimit):
 		webserver.Fail(w, http.StatusForbidden, err.Error())
-	case errors.Is(err, ErrNoteLength), errors.Is(err, ErrPerWeek), errors.Is(err, ErrStreamingRegion), errors.Is(err, ErrStreamingServices), errors.Is(err, ErrNoMyServices), errors.Is(err, ErrEmail), errors.Is(err, ErrDiscordID),
+	case errors.Is(err, ErrNoteLength), errors.Is(err, ErrPerWeek), errors.Is(err, ErrStreamingRegion), errors.Is(err, ErrStreamingServices), errors.Is(err, ErrNoMyServices), errors.Is(err, ErrEmail), errors.Is(err, ErrDiscordID), errors.Is(err, ErrPushoverKey),
 		errors.Is(err, ErrNoSuchSeason), errors.Is(err, ErrBadEpisode), errors.Is(err, ErrNotAlbumTrack), errors.Is(err, ErrNotAskedPart), errors.Is(err, ErrNoFourKRules):
 		webserver.Fail(w, http.StatusBadRequest, err.Error())
 	case errors.Is(err, ErrNoSuchAlbum), errors.Is(err, library.ErrCopyChoice):
@@ -697,7 +697,7 @@ func (h *AskHandlers) getMyAlerts(w http.ResponseWriter, r *http.Request) {
 
 func (h *AskHandlers) putMyAlerts(w http.ResponseWriter, r *http.Request) {
 	var t Targets
-	if !webserver.Decode(w, r, &t, `send {"email": "...", "discord_id": "...", "new_episodes": true}`) {
+	if !webserver.Decode(w, r, &t, `send {"email": "...", "discord_id": "...", "pushover_key": "...", "new_episodes": true}`) {
 		return
 	}
 	t.Email, t.DiscordID = strings.TrimSpace(t.Email), strings.TrimSpace(t.DiscordID)

@@ -70,7 +70,7 @@
 
 	// Where Alerts reach this person (email, Discord).
 	let emailReady = $state(true);
-	let targets = $state<{ email: string; discord_id: string; new_episodes?: boolean }>({ email: '', discord_id: '', new_episodes: true });
+	let targets = $state<{ email: string; discord_id: string; pushover_key?: string; new_episodes?: boolean }>({ email: '', discord_id: '', pushover_key: '', new_episodes: true });
 	// Follow: everything I follow. Library titles, movies and shows not in it yet (by TMDB id, named here), and albums. `unfollow` is the address that stops one.
 	type Followed = { title_id: number; kind: string; name: string; year?: number; tmdb_id?: string; mbid?: string; artist?: string; unfollow: string };
 	let follows = $state<Followed[]>([]);
@@ -149,7 +149,7 @@
 	onMount(() => {
 		void loadProfile();
 		api
-			.get<{ email: string; discord_id: string; new_episodes?: boolean }>('/my/alerts')
+			.get<{ email: string; discord_id: string; pushover_key?: string; new_episodes?: boolean }>('/my/alerts')
 			.then((r) => {
 				targets = r;
 				savedTargets = JSON.stringify(r);
@@ -425,6 +425,10 @@
 		<div class="srow">
 			<div class="txt"><label for="tg-discord">{t('accounts.account.discord')}</label><span class="hint" title={t('accounts.account.discordTip')}>{t('accounts.account.discordHint')}</span></div>
 			<div class="ctl"><input id="tg-discord" class="input mono" inputmode="numeric" bind:value={targets.discord_id} autocomplete="off" placeholder={t('accounts.account.discordPlaceholder')} /></div>
+		</div>
+		<div class="srow">
+			<div class="txt"><label for="tg-pushover">{t('accounts.account.pushover')}</label><span class="hint">{t('accounts.account.pushoverHint')}</span></div>
+			<div class="ctl"><input id="tg-pushover" class="input mono" bind:value={targets.pushover_key} autocomplete="off" spellcheck="false" maxlength="50" /></div>
 		</div>
 		<div class="srow">
 			<div class="txt"><span class="label">{t('accounts.account.newEpisodes')}</span><span class="hint">{t('accounts.account.newEpisodesHint')}</span></div>

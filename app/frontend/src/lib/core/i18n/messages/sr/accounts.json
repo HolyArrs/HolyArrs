@@ -323,6 +323,8 @@
 	"accounts.account.discordTip": "У Discord-у: Developer Mode, десни клик на своје име, Copy User ID",
 	"accounts.account.discordHint": "Developer Mode, затим Copy User ID.",
 	"accounts.account.discordPlaceholder": "нпр. 123456789012345678",
+	"accounts.account.pushover": "Pushover кориснички кључ",
+	"accounts.account.pushoverHint": "На врху контролне табле на pushover.net.",
 	"accounts.account.newEpisodes": "Нове епизоде",
 	"accounts.account.newEpisodesHint": "Серије које си затражио, највише једном на сат",
 	"accounts.account.newEpisodesSr": "Нове епизоде серија које сам затражио",

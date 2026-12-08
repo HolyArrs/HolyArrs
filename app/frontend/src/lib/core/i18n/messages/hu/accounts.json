@@ -323,6 +323,8 @@
 	"accounts.account.discordTip": "A Discordban: Fejlesztői mód, kattintson jobb gombbal a nevére, Felhasználóazonosító másolása",
 	"accounts.account.discordHint": "Fejlesztői mód, majd Felhasználóazonosító másolása.",
 	"accounts.account.discordPlaceholder": "pl. 123456789012345678",
+	"accounts.account.pushover": "Pushover felhasználói kulcs",
+	"accounts.account.pushoverHint": "A pushover.net irányítópultod tetején.",
 	"accounts.account.newEpisodes": "Új epizódok",
 	"accounts.account.newEpisodesHint": "Az Ön kért sorozatai, óránként legfeljebb egyszer",
 	"accounts.account.newEpisodesSr": "Az általam kért sorozatok új epizódjai",

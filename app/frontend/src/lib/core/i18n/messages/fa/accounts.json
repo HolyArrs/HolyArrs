@@ -323,6 +323,8 @@
 	"accounts.account.discordTip": "در Discord: Developer Mode، روی نامت راست‌کلیک کن، Copy User ID",
 	"accounts.account.discordHint": "Developer Mode، بعد Copy User ID.",
 	"accounts.account.discordPlaceholder": "مثلاً 123456789012345678",
+	"accounts.account.pushover": "کلید کاربر Pushover",
+	"accounts.account.pushoverHint": "در بالای داشبورد شما در pushover.net.",
 	"accounts.account.newEpisodes": "قسمت‌های جدید",
 	"accounts.account.newEpisodesHint": "سریال‌هایی که درخواست کرده‌ای، حداکثر ساعتی",
 	"accounts.account.newEpisodesSr": "قسمت‌های جدید سریال‌هایی که درخواست کرده‌ام",

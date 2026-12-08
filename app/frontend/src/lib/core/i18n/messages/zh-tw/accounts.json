@@ -323,6 +323,8 @@
 	"accounts.account.discordTip": "在 Discord 中：開啟開發者模式，右鍵點選你的名字，複製使用者 ID",
 	"accounts.account.discordHint": "開啟開發者模式，然後複製使用者 ID。",
 	"accounts.account.discordPlaceholder": "例如 123456789012345678",
+	"accounts.account.pushover": "Pushover 使用者金鑰",
+	"accounts.account.pushoverHint": "在 pushover.net 控制台頂端。",
 	"accounts.account.newEpisodes": "新單集",
 	"accounts.account.newEpisodesHint": "你請求過的影集，最多每小時一次",
 	"accounts.account.newEpisodesSr": "我請求過的影集的新單集",

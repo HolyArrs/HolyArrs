@@ -323,6 +323,8 @@
 	"accounts.account.discordTip": "Στο Discord: Developer Mode, δεξί κλικ στο όνομά σας, Copy User ID",
 	"accounts.account.discordHint": "Developer Mode, και μετά Copy User ID.",
 	"accounts.account.discordPlaceholder": "π.χ. 123456789012345678",
+	"accounts.account.pushover": "Κλειδί χρήστη Pushover",
+	"accounts.account.pushoverHint": "Στο πάνω μέρος του πίνακα ελέγχου στο pushover.net.",
 	"accounts.account.newEpisodes": "Νέα επεισόδια",
 	"accounts.account.newEpisodesHint": "Σειρές που ζητήσατε, το πολύ ανά ώρα",
 	"accounts.account.newEpisodesSr": "Νέα επεισόδια σειρών που ζήτησα",

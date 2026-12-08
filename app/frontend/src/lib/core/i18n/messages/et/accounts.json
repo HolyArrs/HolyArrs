@@ -323,6 +323,8 @@
 	"accounts.account.discordTip": "Discordis: Developer Mode, paremklõpsa oma nimel, Copy User ID",
 	"accounts.account.discordHint": "Developer Mode, seejärel Copy User ID.",
 	"accounts.account.discordPlaceholder": "nt 123456789012345678",
+	"accounts.account.pushover": "Pushoveri kasutajavõti",
+	"accounts.account.pushoverHint": "Leiad selle pushover.net töölaua ülaosast.",
 	"accounts.account.newEpisodes": "Uued episoodid",
 	"accounts.account.newEpisodesHint": "Sinu taotletud sarjad, kõige rohkem kord tunnis",
 	"accounts.account.newEpisodesSr": "Minu taotletud sarjade uued episoodid",

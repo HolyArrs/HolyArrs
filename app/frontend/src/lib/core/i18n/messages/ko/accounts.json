@@ -323,6 +323,8 @@
 	"accounts.account.discordTip": "Discord에서 개발자 모드를 켜고 이름을 우클릭한 뒤 사용자 ID 복사",
 	"accounts.account.discordHint": "개발자 모드를 켠 뒤 사용자 ID 복사.",
 	"accounts.account.discordPlaceholder": "예: 123456789012345678",
+	"accounts.account.pushover": "Pushover 사용자 키",
+	"accounts.account.pushoverHint": "pushover.net 대시보드 상단에 있어요.",
 	"accounts.account.newEpisodes": "새 에피소드",
 	"accounts.account.newEpisodesHint": "요청한 TV 시리즈, 최대 1시간마다",
 	"accounts.account.newEpisodesSr": "요청한 TV 시리즈의 새 에피소드",

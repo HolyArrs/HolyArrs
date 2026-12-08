@@ -323,6 +323,8 @@
 	"accounts.account.discordTip": "У Discord: режим розробника, клацни правою кнопкою на своєму імені, «Копіювати ID користувача»",
 	"accounts.account.discordHint": "Режим розробника, потім «Копіювати ID користувача».",
 	"accounts.account.discordPlaceholder": "напр., 123456789012345678",
+	"accounts.account.pushover": "Ключ користувача Pushover",
+	"accounts.account.pushoverHint": "Угорі панелі на pushover.net.",
 	"accounts.account.newEpisodes": "Нові серії",
 	"accounts.account.newEpisodesHint": "Серіали, які ти запитали, не частіше разу на годину",
 	"accounts.account.newEpisodesSr": "Нові серії серіалів, які я запросив(ла)",

@@ -323,6 +323,8 @@
 	"accounts.account.discordTip": "Discord में: डेवलपर मोड, अपने नाम पर राइट-क्लिक, Copy User ID",
 	"accounts.account.discordHint": "डेवलपर मोड, फिर Copy User ID।",
 	"accounts.account.discordPlaceholder": "जैसे 123456789012345678",
+	"accounts.account.pushover": "Pushover यूज़र की",
+	"accounts.account.pushoverHint": "pushover.net डैशबोर्ड में सबसे ऊपर।",
 	"accounts.account.newEpisodes": "नए एपिसोड",
 	"accounts.account.newEpisodesHint": "आपके रिक्वेस्ट किए शो, घंटे में ज़्यादा से ज़्यादा एक बार",
 	"accounts.account.newEpisodesSr": "मेरे रिक्वेस्ट किए शो के नए एपिसोड",

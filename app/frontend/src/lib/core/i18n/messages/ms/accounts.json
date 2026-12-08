@@ -323,6 +323,8 @@
 	"accounts.account.discordTip": "Dalam Discord: Developer Mode, klik kanan nama anda, Copy User ID",
 	"accounts.account.discordHint": "Developer Mode, kemudian Copy User ID.",
 	"accounts.account.discordPlaceholder": "cth. 123456789012345678",
+	"accounts.account.pushover": "Kunci pengguna Pushover",
+	"accounts.account.pushoverHint": "Di bahagian atas papan pemuka pushover.net anda.",
 	"accounts.account.newEpisodes": "Episod baharu",
 	"accounts.account.newEpisodesHint": "Siri yang anda minta, paling kerap sejam sekali",
 	"accounts.account.newEpisodesSr": "Episod baharu siri yang saya minta",

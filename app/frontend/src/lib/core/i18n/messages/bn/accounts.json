@@ -323,6 +323,8 @@
 	"accounts.account.discordTip": "Discord-এ: ডেভেলপার মোড, আপনার নামে রাইট-ক্লিক, কপি ইউজার আইডি",
 	"accounts.account.discordHint": "ডেভেলপার মোড, তারপর কপি ইউজার আইডি।",
 	"accounts.account.discordPlaceholder": "যেমন 123456789012345678",
+	"accounts.account.pushover": "Pushover ইউজার কী",
+	"accounts.account.pushoverHint": "pushover.net ড্যাশবোর্ডের উপরে পাবেন।",
 	"accounts.account.newEpisodes": "নতুন এপিসোড",
 	"accounts.account.newEpisodesHint": "আপনার রিকোয়েস্ট করা শো, ঘণ্টায় সর্বোচ্চ একবার",
 	"accounts.account.newEpisodesSr": "আমার রিকোয়েস্ট করা শোয়ের নতুন এপিসোড",

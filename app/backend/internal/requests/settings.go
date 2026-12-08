@@ -374,6 +374,9 @@ func SetPersonLimit(ctx context.Context, st *database.Store, userID int64, l Per
 type Targets struct {
 	Email     string `json:"email"`
 	DiscordID string `json:"discord_id"`
+	// PushoverKey is the person's own Pushover user key; left out of a
+	// save, the stored one stays.
+	PushoverKey *string `json:"pushover_key"`
 	// NewEpisodes: tell this person when new episodes of a show they asked
 	// for arrive (on unless turned off).
 	NewEpisodes *bool `json:"new_episodes"`
@@ -381,8 +384,9 @@ type Targets struct {
 
 // Errors from saving Targets.
 var (
-	ErrEmail     = errors.New("that email address does not look right")
-	ErrDiscordID = errors.New("a Discord user id is a long number (turn on Developer Mode in Discord, then Copy User ID)")
+	ErrEmail       = errors.New("that email address does not look right")
+	ErrDiscordID   = errors.New("a Discord user id is a long number (turn on Developer Mode in Discord, then Copy User ID)")
+	ErrPushoverKey = errors.New("a Pushover user key is 30 letters and numbers (on pushover.net, at the top of your dashboard)")
 )
 
 // ReadTargets reads where Alerts reach a person.
@@ -390,7 +394,9 @@ func ReadTargets(ctx context.Context, db database.Querier, userID int64) (Target
 	var t Targets
 	on := true
 	t.NewEpisodes = &on
-	err := db.QueryRowContext(ctx, readTargetsSQL, userID).Scan(&t.Email, &t.DiscordID, &on)
+	key := ""
+	t.PushoverKey = &key
+	err := db.QueryRowContext(ctx, readTargetsSQL, userID).Scan(&t.Email, &t.DiscordID, &on, &key)
 	if errors.Is(err, sql.ErrNoRows) {
 		err = nil
 	}
@@ -405,10 +411,16 @@ func SaveTargets(ctx context.Context, st *database.Store, userID int64, t Target
 	if !alerts.CheckDiscordID(t.DiscordID) {
 		return ErrDiscordID
 	}
+	if t.PushoverKey != nil && !alerts.CheckPushoverKey(*t.PushoverKey) {
+		return ErrPushoverKey
+	}
 	return st.Write(ctx, func(tx *sql.Tx) error {
 		_, err := tx.Exec(saveTargetsSQL, userID, t.Email, t.DiscordID)
 		if err == nil && t.NewEpisodes != nil {
 			_, err = tx.Exec(saveTargetsSQL2, *t.NewEpisodes, userID)
+		}
+		if err == nil && t.PushoverKey != nil {
+			_, err = tx.Exec(saveTargetsPushoverSQL, strings.TrimSpace(*t.PushoverKey), userID)
 		}
 		return err
 	})

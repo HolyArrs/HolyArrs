@@ -323,6 +323,8 @@
 	"accounts.account.discordTip": "În Discord: Developer Mode, clic dreapta pe numele tău, Copy User ID",
 	"accounts.account.discordHint": "Developer Mode, apoi Copy User ID.",
 	"accounts.account.discordPlaceholder": "ex. 123456789012345678",
+	"accounts.account.pushover": "Cheie de utilizator Pushover",
+	"accounts.account.pushoverHint": "În partea de sus a panoului de pe pushover.net.",
 	"accounts.account.newEpisodes": "Episoade noi",
 	"accounts.account.newEpisodesHint": "Serialele cerute de tine, cel mult o dată pe oră",
 	"accounts.account.newEpisodesSr": "Episoade noi din serialele pe care le-am cerut",

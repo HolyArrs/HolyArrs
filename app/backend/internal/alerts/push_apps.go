@@ -13,6 +13,7 @@ import (
 	"net/url"
 	"os"
 	"regexp"
+	"slices"
 	"strings"
 
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
@@ -252,20 +253,69 @@ func (s *Sender) gotify(ctx context.Context, a domain.Alert, m Message) error {
 	return statusFailure("Gotify", code)
 }
 
-// pushover sends the message through the Pushover API to the Alert's user.
+// CheckPushoverKey accepts an empty key or a Pushover user key.
+func CheckPushoverKey(k string) bool {
+	return strings.TrimSpace(k) == "" || checkPushKey(k, ErrPushUser) == nil
+}
+
+// pushover sends the message through the Pushover API. A moment for the
+// people who asked goes to each one's own key; with none set, and for every
+// other moment, it goes to the Alert's user.
 func (s *Sender) pushover(ctx context.Context, a domain.Alert, m Message) error {
 	token, err := s.secret(ctx, a.PasswordSecretID)
 	if err != nil {
 		return err
 	}
 	token = strings.TrimSpace(token)
-	user := strings.TrimSpace(a.UserKey)
 	if checkPushKey(token, ErrPushToken) != nil {
 		return fail("the Pushover app token is missing; type it again", nil)
 	}
-	if checkPushKey(user, ErrPushUser) != nil {
-		return ErrPushUser
+	var own []Person
+	if forPeople(m.Moment) {
+		for _, p := range m.People {
+			p.PushoverKey = strings.TrimSpace(p.PushoverKey)
+			if checkPushKey(p.PushoverKey, ErrPushUser) == nil && !slices.ContainsFunc(own, func(o Person) bool { return o.PushoverKey == p.PushoverKey }) {
+				own = append(own, p)
+			}
+		}
 	}
+	if len(own) == 0 {
+		user := strings.TrimSpace(a.UserKey)
+		if checkPushKey(user, ErrPushUser) != nil {
+			return ErrPushUser
+		}
+		return pushoverTo(ctx, a, m, token, user)
+	}
+	if m.pushed == nil {
+		m.pushed = map[string]error{}
+	}
+	var later, never error
+	for _, p := range own {
+		err, done := m.pushed[p.PushoverKey]
+		if !done {
+			err = pushoverTo(ctx, a, m, token, p.PushoverKey)
+			if err != nil && !retryable(err) {
+				err = fail(p.Name+": "+err.Error(), err)
+			}
+			if !retryable(err) {
+				m.pushed[p.PushoverKey] = err
+			}
+		}
+		switch {
+		case retryable(err):
+			later = err
+		case err != nil:
+			never = err
+		}
+	}
+	if later != nil {
+		return later
+	}
+	return never
+}
+
+// pushoverTo sends m to one Pushover user key.
+func pushoverTo(ctx context.Context, a domain.Alert, m Message, token, user string) error {
 	form := url.Values{"token": {token}, "user": {user}, "title": {cutRunes(clean(m.Subject), pushTitleMax)}, "message": {cutRunes(strings.TrimSpace(m.Text), pushMax)}}
 	if link := firstLink(m.Text); link != "" && len(link) <= pushURLMax {
 		form.Set("url", link)

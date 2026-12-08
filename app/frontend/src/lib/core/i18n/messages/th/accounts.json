@@ -323,6 +323,8 @@
 	"accounts.account.discordTip": "ใน Discord: เปิดโหมดนักพัฒนา คลิกขวาที่ชื่อคุณ แล้วเลือกคัดลอก User ID",
 	"accounts.account.discordHint": "เปิดโหมดนักพัฒนา แล้วเลือกคัดลอก User ID",
 	"accounts.account.discordPlaceholder": "เช่น 123456789012345678",
+	"accounts.account.pushover": "คีย์ผู้ใช้ Pushover",
+	"accounts.account.pushoverHint": "อยู่ด้านบนของแดชบอร์ดที่ pushover.net",
 	"accounts.account.newEpisodes": "ตอนใหม่",
 	"accounts.account.newEpisodesHint": "ซีรีส์ที่คุณขอไว้ อย่างมากชั่วโมงละครั้ง",
 	"accounts.account.newEpisodesSr": "ตอนใหม่ของซีรีส์ที่ฉันขอไว้",

@@ -323,6 +323,8 @@
 	"accounts.account.discordTip": "I Discord: Developer Mode, høyreklikk navnet ditt, Copy User ID",
 	"accounts.account.discordHint": "Developer Mode, deretter Copy User ID.",
 	"accounts.account.discordPlaceholder": "f.eks. 123456789012345678",
+	"accounts.account.pushover": "Pushover-brukernøkkel",
+	"accounts.account.pushoverHint": "Øverst på dashbordet ditt på pushover.net.",
 	"accounts.account.newEpisodes": "Nye episoder",
 	"accounts.account.newEpisodesHint": "Serier du ba om, høyst hver time",
 	"accounts.account.newEpisodesSr": "Nye episoder av serier jeg ba om",

@@ -323,6 +323,8 @@
 	"accounts.account.discordTip": "В Discord: Developer Mode, десен бутон върху името ви, Copy User ID",
 	"accounts.account.discordHint": "Developer Mode, после Copy User ID.",
 	"accounts.account.discordPlaceholder": "напр. 123456789012345678",
+	"accounts.account.pushover": "Потребителски ключ за Pushover",
+	"accounts.account.pushoverHint": "В горната част на таблото ви в pushover.net.",
 	"accounts.account.newEpisodes": "Нови епизоди",
 	"accounts.account.newEpisodesHint": "Сериали, които сте заявили, най-много на час",
 	"accounts.account.newEpisodesSr": "Нови епизоди на сериали, които съм заявил",

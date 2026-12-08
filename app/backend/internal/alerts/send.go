@@ -78,6 +78,8 @@ type Person struct {
 	Name      string `json:"name"`
 	Email     string `json:"email,omitempty"`
 	DiscordID string `json:"discord_id,omitempty"`
+	// PushoverKey never leaves HolyArrs in a webhook or plugin message.
+	PushoverKey string `json:"-"`
 }
 
 // Message is one moment to tell.
@@ -122,6 +124,9 @@ type Message struct {
 	// head is the word a Library moment's subject starts with ("" is the
 	// moment's own word; an import that replaced a file says Upgraded).
 	head string
+	// pushed holds the personal Pushover keys already settled, so a new try
+	// never sends someone the same message twice.
+	pushed map[string]error
 }
 
 // Report names the problem report a message is about.
@@ -290,6 +295,7 @@ func (s *Sender) SendOne(ctx context.Context, a domain.Alert, m Message) error {
 	if waits == nil {
 		waits = DefaultBackoff
 	}
+	m.pushed = map[string]error{}
 	err = s.attempt(ctx, op, a, m)
 	for i := 0; err != nil && retryable(err) && i < len(waits); i++ {
 		t := time.NewTimer(max(waits[i], askedWait(err)))
