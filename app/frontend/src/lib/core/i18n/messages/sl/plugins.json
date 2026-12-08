@@ -348,7 +348,7 @@
 	"plugins.ev.search_done": "se iskanje konča",
 	"plugins.ev.search_failed": "iskanje ne uspe",
 	"plugins.ev.search_release_held": "je izdaja zadržana",
-	"plugins.ev.request_made": "je naslov zahtevan (kateri naslov, nikoli kdo ga je zahteval)",
+	"plugins.ev.request_made": "je naslov zahtevan (kateri naslov, nikoli tega, kdo ga je zahteval)",
 	"plugins.ev.request_approved": "je zahteva odobrena",
 	"plugins.ev.request_declined": "je zahteva zavrnjena",
 	"plugins.ev.request_available": "je zahteva pripravljena",

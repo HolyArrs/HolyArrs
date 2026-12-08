@@ -359,7 +359,7 @@
 	"requests.reportSheet.track": "Pjesma",
 	"requests.reportSheet.wholeAlbum": "Cijeli album",
 	"requests.reportSheet.version": "Verzija",
-	"requests.reportSheet.notSure": "Ne znam",
+	"requests.reportSheet.notSure": "Nisam siguran",
 	"requests.reportSheet.else": "Još nešto?",
 	"requests.reportSheet.optional": "(neobavezno)",
 	"requests.reportSheet.placeholder": "Na primjer: zvuk se razilazi nakon otprilike 20 minuta",

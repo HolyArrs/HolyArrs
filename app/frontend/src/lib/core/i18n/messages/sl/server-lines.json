@@ -248,7 +248,7 @@
 	"server.downloads.cleaned-up": "Počiščeno",
 	"server.downloads.confirm-the-edition-after-checking-the": "potrdi izdajo, ko preveriš prenos",
 	"server.downloads.could-not-read": "{filename} ni bilo mogoče prebrati",
-	"server.downloads.could-not-read-the-upload": "naloženega ni bilo mogoče prebrati",
+	"server.downloads.could-not-read-the-upload": "naložene datoteke ni bilo mogoče prebrati",
 	"server.downloads.done": "Končano",
 	"server.downloads.downloading": "Prenašanje",
 	"server.downloads.failed": "Ni uspelo",

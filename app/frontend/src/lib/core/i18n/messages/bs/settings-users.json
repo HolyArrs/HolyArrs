@@ -38,7 +38,7 @@
 	"settings.users.turnedOn": "{name} je uključen",
 	"settings.users.confirmReset": "Poništiti dvofaktorsku prijavu za {name}? Samo lozinka dok je ponovo ne postave.",
 	"settings.users.resetDone": "Dvofaktorska prijava poništena za {name}",
-	"settings.users.resetFailed": "Dvofaktorska prijava nije poništena",
+	"settings.users.resetFailed": "Dvofaktorska prijava se nije mogla resetovati",
 	"settings.users.sso": "jedinstvena prijava",
 	"settings.users.proxy": "pouzdani proxy",
 	"settings.users.confirmUnlink": "Odspojiti prijavu ({kind}) za {name}? Njeni uređaji se odjavljuju.",

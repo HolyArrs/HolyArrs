@@ -218,7 +218,7 @@
 	"ui.titleStatus.requested": "Zahtevano",
 	"ui.titleStatus.downloadingPercent": "Prenašam {percent} %",
 	"ui.titleStatus.readyToListen": "Pripravljeno za poslušanje",
-	"ui.titleStatus.neverAdd": "Na seznamu za nikoli ne dodaj",
+	"ui.titleStatus.neverAdd": "Na seznamu Nikoli ne dodaj",
 	"ui.titleStatus.youAsked": "Zahteval si · {status}",
 	"ui.wikiFacts.won": "Zmaga: {name}",
 	"ui.wikiFacts.nominated": "Nominacija: {name}",

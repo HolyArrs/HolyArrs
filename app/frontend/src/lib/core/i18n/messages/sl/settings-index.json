@@ -165,7 +165,7 @@
 	"settings.index.outside-lists.trakt-card.trakt-key.words": "trakt ključ client id vip žeton dostopa ocene komentarji",
 	"settings.index.outside-lists.mdblist-card.mdblist-key.label": "Ključ MDBList",
 	"settings.index.outside-lists.mdblist-card.mdblist-key.words": "mdblist ključ api ključ seznami",
-	"settings.index.outside-lists.never-card.never-add-list.label": "Seznam za nikoli ne dodaj",
+	"settings.index.outside-lists.never-card.never-add-list.label": "Seznam Nikoli ne dodaj",
 	"settings.index.outside-lists.never-card.never-add-list.words": "nikoli ne dodaj izključitev seznam blokiranih",
 	"settings.index.sources.page.sources.label": "Viri",
 	"settings.index.sources.page.sources.words": "indeksator torznab newznab rss sledilnik usenet dodaj vir",

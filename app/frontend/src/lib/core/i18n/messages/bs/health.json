@@ -157,7 +157,7 @@
 	"health.run.running": "Radi",
 	"health.run.starting": "Pokreće se",
 	"health.run.stuck": "Zaglavljeno",
-	"health.sections.aboutFailed": "Ove se detalji nisu mogle učitati.",
+	"health.sections.aboutFailed": "Ovi se detalji nisu mogli učitati.",
 	"health.sections.actions": "Radnje",
 	"health.sections.addSource": "Dodaj izvor",
 	"health.sections.allGood": "Nema problema. Sve radi.",

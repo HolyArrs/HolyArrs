@@ -461,7 +461,7 @@
 	"mediafiles.releaseSheet.pickAnyway": "Vseeno izberi",
 	"mediafiles.releaseSheet.pick": "Izberi",
 	"mediafiles.releaseSheet.neverPick": "Nikoli ne izberi {name}",
-	"mediafiles.releaseSheet.neverPickThis": "Nikoli ne izberi te",
+	"mediafiles.releaseSheet.neverPickThis": "Nikoli ne izberi te izdaje",
 	"mediafiles.releaseSheet.blockGroup": "Blokiraj skupino {group}",
 	"mediafiles.releaseSheet.groupBlocked": "{group} blokirana",
 	"mediafiles.releaseSheet.groupBlockedHint": "S temi pravili izbire nikoli več izbrana",

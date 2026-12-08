@@ -1,5 +1,5 @@
 {
-	"settings.health.couldntRun": "Provjera nije uspjela",
+	"settings.health.couldntRun": "Provjera se nije mogla pokrenuti",
 	"settings.health.saved": "Postavke provjera stanja su sačuvane",
 	"settings.health.title": "Provjere stanja",
 	"settings.health.checkAgain": "Provjeri ponovo",
