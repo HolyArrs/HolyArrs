@@ -83,5 +83,5 @@
 	"settings.requests.cleanupNothing": "ఫైల్‌లు ఉన్న మీ {total} టైటిల్‌లలో ఏదీ మీ సేవల్లో లేదు.",
 	"settings.requests.cleanupFailed": "{n} తనిఖీ చేయలేకపోయాం; తర్వాత మళ్లీ ప్రయత్నించండి.",
 	"settings.requests.cleanupOn": "{service}లో · {size}",
-	"settings.requests.cleanupRemove": "తీసివేయి"
+	"settings.requests.cleanupRemove": "తీసివేయండి"
 }

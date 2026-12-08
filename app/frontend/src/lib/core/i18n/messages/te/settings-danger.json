@@ -5,7 +5,7 @@
 	"settings.danger.ownerOnly": "యజమాని, అడ్మిన్‌లు మాత్రమే",
 	"settings.danger.ask": "{label}?",
 	"settings.danger.yes": "అవును, {action}",
-	"settings.danger.cancel": "రద్దు చేయి",
+	"settings.danger.cancel": "రద్దు చేయండి",
 	"settings.danger.expires": "60 సెకన్లలో గడువు ముగుస్తుంది",
 	"settings.danger.wholeApp": "మొత్తం యాప్",
 	"settings.danger.intro": "ఇవి HolyArrsను ఆపుతాయి. Docker restart policy కొన్ని సెకన్లలో మళ్లీ ప్రారంభిస్తుంది, policy <code>no</code> అయితే తప్ప; అప్పుడు కంటైనర్‌ను మీరే ప్రారంభించండి. ప్రతి ఒక్కటి ముందుగా అడుగుతుంది.",

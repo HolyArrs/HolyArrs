@@ -443,7 +443,7 @@
 	"requests.window.theMovie": "സിനിമ",
 	"requests.window.hoursShort": "{n}മ",
 	"requests.window.minutesShort": "{n}മി",
-	"requests.window.quality": "ക്വാളിറ്റി",
+	"requests.window.quality": "ഗുണമേന്മ",
 	"requests.window.tickOne": "അംഗീകരിക്കാൻ ഒന്നെങ്കിലും ടിക്ക് ചെയ്യുക",
 	"requests.window.addsTicked": "അംഗീകരിച്ചാൽ ടിക്ക് ചെയ്തവ മാത്രം ചേർക്കും",
 	"requests.window.addsMovie": "അംഗീകരിച്ചാൽ സിനിമ ചേർക്കും",

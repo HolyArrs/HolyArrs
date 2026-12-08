@@ -27,7 +27,7 @@
 	"movies.versions.name": "പതിപ്പിന്റെ പേര്",
 	"movies.versions.edition": "സിനിമ എഡിഷൻ",
 	"movies.versions.editionExample": "ഉദാഹരണത്തിന്, Theatrical അല്ലെങ്കിൽ Directors Cut",
-	"movies.versions.editionHint": "ക്വാളിറ്റി മാത്രമുള്ള നിലവിലെ തിരഞ്ഞെടുപ്പിന് ശൂന്യമായി വിടുക. അജ്ഞാത എഡിഷൻ ഒരു എഡിഷൻ തിരഞ്ഞെടുപ്പ് നിറയ്ക്കുന്നതിന് മുമ്പ് പരിശോധിക്കണം.",
+	"movies.versions.editionHint": "ഗുണമേന്മ മാത്രമുള്ള നിലവിലെ തിരഞ്ഞെടുപ്പിന് ശൂന്യമായി വിടുക. അജ്ഞാത എഡിഷൻ ഒരു എഡിഷൻ തിരഞ്ഞെടുപ്പ് നിറയ്ക്കുന്നതിന് മുമ്പ് പരിശോധിക്കണം.",
 	"movies.versions.audioLabel": "ആവശ്യമായ ഓഡിയോ ഭാഷകൾ",
 	"movies.versions.audioExample": "ഉദാഹരണത്തിന്, en, ja",
 	"movies.versions.audioHint": "ഓഡിയോയിൽ എല്ലാ ഭാഷകളും വേണം. സബ്ടൈറ്റിലുകൾ കണക്കാക്കില്ല.",
