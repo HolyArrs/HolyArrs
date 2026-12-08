@@ -133,6 +133,8 @@ func Radarr(d Deps) http.Handler {
 	h.common(mux)
 	mux.HandleFunc("GET /movie", h.listMovies)
 	mux.HandleFunc("GET /movie/lookup", h.lookupMovies)
+	mux.HandleFunc("GET /movie/lookup/tmdb", h.lookupMovieByID("tmdb"))
+	mux.HandleFunc("GET /movie/lookup/imdb", h.lookupMovieByID("imdb"))
 	mux.HandleFunc("GET /movie/{id}", h.getMovie)
 	mux.HandleFunc("POST /movie", h.addMovie)
 	mux.HandleFunc("PUT /movie", h.putMovie)

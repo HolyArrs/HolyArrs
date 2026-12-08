@@ -794,6 +794,7 @@
 	"discover.popularRail.out": "منتشر می‌شود",
 	"discover.popularRail.comingDay": "به‌زودی",
 	"discover.titleLibrary.turnShowOnHint": "سریال را روشن کنید تا جستجو شروع شود.",
+	"discover.titleLibrary.turnSeasonsOnHint": "فصل‌هایی را که می‌خواهید روشن کنید تا جستجو شروع شود.",
 	"discover.leftovers.reason.seasons_differ": "فقط با شمارهٔ TMDB برنامهٔ قدیمی پیدا شد: بررسی کنید همان سریال باشد، سپس فایل را خودتان جور کنید",
 	"discover.calListRows.downloading": "در حال دانلود",
 	"discover.calListRows.needsAttention": "نیاز به توجه دارد",

@@ -10,6 +10,7 @@ export interface SettingEntry {
 	anchor: string;
 	words?: string;
 	advanced?: boolean;
+	need?: 'users';
 	/** Set on the hand-made entries below: the base of their message keys, so their label and words can be shown in the person's language. */
 	id?: string;
 }
@@ -63,6 +64,13 @@ export const settingIndex: SettingEntry[] = [
 	e('/settings/schedules', '', 'Schedules', 'timer every run now how often refresh jobs tasks interval'),
 
 	e('/settings/library-folders', '', 'Library folders', 'root folder path movies folder shows folder music folder where files live add folder'),
+	{
+		href: '/settings/library-folders',
+		anchor: 'cleanup',
+		need: 'users',
+		get label() { return t('mediafiles.cleanup.title'); },
+		get words() { return `clean up cleanup delete remove watched unwatched old maintainerr ${t('mediafiles.cleanup.leavingSoon')}`; }
+	},
 	e('/settings/library-folders', 'import-folders', 'Extra import folders', 'import files by hand manual import allowed folders downloads loose files'),
 	e('/settings/title-defaults', 'td-movie-folder', 'Library folder for new movies', 'movies defaults root folder new movie add where'),
 	e('/settings/title-defaults', 'td-movie-rules', 'Quality for new movies', 'movies defaults quality profile new movie add'),
