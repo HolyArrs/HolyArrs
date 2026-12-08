@@ -257,6 +257,9 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			copyWhy = unreadOr(copyRefusal(ver, filepath.Base(plan[i].SourceFile), relName, "", facts), facts, plan[i].SourceFile)
 		}
 		if copyWhy != "" {
+			if fakes.provenWrongAudio(copyWhy, plan[i].SourceFile) {
+				markLied(slots, plan[i].TargetSlotIDs, copyWhy)
+			}
 			plan[i].Method, plan[i].TargetPath = "refuse", ""
 			plan[i].Why = append(plan[i].Why, copyWhy)
 			delete(olds, i)
@@ -286,9 +289,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			why = mismatch
 		}
 		if why != "" {
-			for _, id := range plan[i].TargetSlotIDs {
-				slots[id].lie = why
-			}
+			markLied(slots, plan[i].TargetSlotIDs, why)
 			plan[i].Method, plan[i].TargetPath = "refuse", ""
 			plan[i].Why = append(plan[i].Why, why)
 			continue
@@ -303,9 +304,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			why = lossyOverLossless(plan[i].SourceFile, relName, olds[i][0], filepath.Join(lf.Path, filepath.FromSlash(olds[i][0].RelativePath)), pr.Body)
 		}
 		if why != "" {
-			for _, id := range plan[i].TargetSlotIDs {
-				slots[id].lie = why
-			}
+			markLied(slots, plan[i].TargetSlotIDs, why)
 			plan[i].Method, plan[i].TargetPath = "refuse", ""
 			plan[i].Why = append(plan[i].Why, why)
 			delete(olds, i)

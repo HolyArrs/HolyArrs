@@ -247,6 +247,35 @@ func AudioMeets(facts map[string]any, wanted []string) bool {
 	return facts["inspection_status"] != "error" && facts["inspection_status"] != "unsupported"
 }
 
+const audioMissingWhy = "inspected audio does not establish every language required by this Version; choose a suitable copy or review the requirement"
+
+// audioForSure reports whether every audio track of the file names its own
+// language. Only then does a missing language prove the file is not the one
+// asked for; anything unread or untagged stays for a person.
+func audioForSure(file string) bool {
+	i, err := mediafiles.Inspect(file)
+	if err != nil || i.Status != "complete" || i.AudioUnknown || i.AudioUntagged != "" {
+		return false
+	}
+	tracks := 0
+	for _, t := range i.Tracks {
+		if t.Kind != "audio" {
+			continue
+		}
+		if _, ok := mediafiles.NormalizeLanguage(t.Language); !ok || t.Untagged {
+			return false
+		}
+		tracks++
+	}
+	return tracks > 0
+}
+
+// provenWrongAudio reports whether this refusal turns the Release down: the
+// setting is on and the file itself shows the language is missing.
+func (fr fakeRules) provenWrongAudio(why, file string) bool {
+	return why == audioMissingWhy && fr.wrongAudio && audioForSure(file)
+}
+
 func copyRefusal(v mediafiles.Version, fileName, releaseName, confirmed string, facts map[string]any) string {
 	fileEditions := releasename.Parse(fileName, releasename.Hints{}).Edition
 	releaseEditions := releasename.Parse(releaseName, releasename.Hints{}).Edition
@@ -276,7 +305,7 @@ func copyRefusal(v mediafiles.Version, fileName, releaseName, confirmed string, 
 		}
 	}
 	if !AudioMeets(facts, v.AudioLanguages) {
-		return "inspected audio does not establish every language required by this Version; choose a suitable copy or review the requirement"
+		return audioMissingWhy
 	}
 	facts["edition"] = edition
 	facts["edition_source"] = "name"

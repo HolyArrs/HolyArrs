@@ -29,6 +29,7 @@
 		refuse_early_releases: true,
 		early_release_grace_hours: 24,
 		refuse_tiny_releases: true,
+		turn_down_wrong_audio: false,
 		import_min_video_mb: 0,
 		import_min_track_kb: 0,
 		import_size_floors: true,
@@ -154,6 +155,14 @@
 					<span
 						><b>{t('settings.search.refuseTiny')}</b><br /><span class="hint"
 							>{t('settings.search.refuseTinyHint')}</span
+						></span
+					>
+				</label>
+				<label class="checkline">
+					<input id="wrong-audio" type="checkbox" bind:checked={settings.turn_down_wrong_audio} data-testid="wrong-audio" />
+					<span
+						><b>{t('settings.search.wrongAudio')}</b><br /><span class="hint"
+							>{t('settings.search.wrongAudioHint')}</span
 						></span
 					>
 				</label>
