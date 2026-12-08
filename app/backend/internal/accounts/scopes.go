@@ -738,7 +738,7 @@ var RoutePerms = map[string]webserver.Perm{
 }
 
 // Scopes lists the scopes a key may be given.
-var Scopes = []string{webserver.ScopeHealthRead, webserver.ScopeRead, webserver.ScopeWrite, webserver.ScopeAdmin, webserver.ScopeControl, webserver.ScopeAll, webserver.ScopeMCP, webserver.ScopeCompat}
+var Scopes = []string{webserver.ScopeHealthRead, webserver.ScopeMetrics, webserver.ScopeRead, webserver.ScopeWrite, webserver.ScopeAdmin, webserver.ScopeControl, webserver.ScopeAll, webserver.ScopeMCP, webserver.ScopeCompat}
 
 // ScopeNotes says in plain words what each scope reaches; the OpenAPI
 // spec publishes it.

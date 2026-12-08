@@ -90,8 +90,8 @@ func (a *Auth) Middleware(next http.Handler) http.Handler {
 			return
 		}
 		k := r.Header.Get(APIKeyHeader)
-		if k == "" && mcpPath(r.URL.Path) {
-			// AI clients send their key as a bearer token.
+		if k == "" && (mcpPath(r.URL.Path) || r.URL.Path == "/metrics") {
+			// AI clients and Prometheus send their key as a bearer token.
 			if v, ok := strings.CutPrefix(r.Header.Get("Authorization"), "Bearer "); ok {
 				k = strings.TrimSpace(v)
 			}
@@ -149,7 +149,7 @@ func (a *Auth) Middleware(next http.Handler) http.Handler {
 				return
 			}
 		}
-		if wantsPage(r) {
+		if wantsPage(r) && r.URL.Path != "/metrics" {
 			http.Redirect(w, r, "/login", http.StatusSeeOther)
 			return
 		}

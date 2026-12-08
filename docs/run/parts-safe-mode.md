@@ -113,6 +113,7 @@ Make a key in **Settings > API > API keys** and send it in the `X-Api-Key` heade
 |---|---|
 | `read` | Library, jobs, downloads, history, health, settings. Secrets masked. |
 | `health_read` | Health states only. For monitoring tools. |
+| `metrics_read` | The counts at `/metrics` only. For Prometheus. |
 | `write` | Every change except admin routes and controls. |
 | `admin` | People, invites, request limits, API keys, password and two-factor, sign-in settings, backups. |
 | `control` | The controls on this page. Only the owner and admins can grant it. |

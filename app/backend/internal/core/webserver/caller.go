@@ -12,11 +12,12 @@ import (
 // route needs exactly one scope, so the route table decides it and the
 // OpenAPI spec publishes it.
 const (
-	ScopeHealthRead = "health_read" // only the health state feed, for monitoring companions
-	ScopeRead       = "read"        // look: the GET routes that hand out no secrets, plus the health state feed
-	ScopeWrite      = "write"       // change: every other route but the admin ones and the controls
-	ScopeAdmin      = "admin"       // people, invites, ask limits, API keys, password and two-factor, sign-in settings, restore
-	ScopeControl    = "control"     // the controls: part switches, stages, linked apps, whole-app restart and shut down
+	ScopeHealthRead = "health_read"  // only the health state feed, for monitoring companions
+	ScopeMetrics    = "metrics_read" // only /metrics, counts for Prometheus
+	ScopeRead       = "read"         // look: the GET routes that hand out no secrets, plus the health state feed
+	ScopeWrite      = "write"        // change: every other route but the admin ones and the controls
+	ScopeAdmin      = "admin"        // people, invites, ask limits, API keys, password and two-factor, sign-in settings, restore
+	ScopeControl    = "control"      // the controls: part switches, stages, linked apps, whole-app restart and shut down
 	// ScopeAll is what every key made before scopes holds: read, write and
 	// admin together (every route but the controls).
 	ScopeAll = "all"
