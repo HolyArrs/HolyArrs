@@ -71,9 +71,13 @@ var (
 	reCzechNum = regexp.MustCompile(`^[\s._]*(\d{1,2})(?:[\s_\[\]()]|$)`)
 	// Italian football: "Serie A", "Serie B".
 	// "01-08", "E01-E08" after it: those episodes of the season.
-	reCzechEps = regexp.MustCompile(`(?i)^[\s._]*E?(\d{1,3})\s?-\s?E?(\d{1,3})(?:[^\p{L}\d]|$)`)
-	reSerieAB  = regexp.MustCompile(`^[\s._-]*[AB]\b`)
-	rePart     = regexp.MustCompile(`(?i)\b(?:Part|Pt)` + sep + `?(\d{1,2}|[IVX]{1,5}|one|two|three|four|five|six|seven|eight|nine|ten)\b`)
+	reCzechEps = regexp.MustCompile(`(?i)^[\s._]*E?(\d{1,3})\.?\s?-\s?E?(\d{1,3})\.?(?:[\s._]*(?:d[ií]l[ůy]?|epiz[oó]d[ay]?))?(?:[^\p{L}\d]|$)`)
+	// A Czech or Slovak tag anywhere: the name is Czech even without accents.
+	reCzechTag = regexp.MustCompile(`(?i)(?:^|[^\p{L}])(?:CZ|SK|CZE|SVK|CZECH|SLOVAK|CZ/EN|CZ/SK)(?:[^\p{L}]|$)`)
+	// "1. a 2. a", "1., 2.": more seasons listed before the last.
+	reCzechList = regexp.MustCompile(`(\d{1,2})\.\s?(?:,|a|&|\+)?\s*$`)
+	reSerieAB   = regexp.MustCompile(`^[\s._-]*[AB]\b`)
+	rePart      = regexp.MustCompile(`(?i)\b(?:Part|Pt)` + sep + `?(\d{1,2}|[IVX]{1,5}|one|two|three|four|five|six|seven|eight|nine|ten)\b`)
 )
 
 var roman = map[string]int{"ONE": 1, "TWO": 2, "THREE": 3, "FOUR": 4, "FIVE": 5, "SIX": 6, "SEVEN": 7, "EIGHT": 8, "NINE": 9, "TEN": 10, "I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6, "VII": 7, "VIII": 8, "IX": 9, "X": 10,
@@ -127,7 +131,7 @@ func czechSeason(s string) (showHit, int, int, bool) {
 		}
 		a = roman[first]
 	}
-	if !dot && !dashed && strings.IndexFunc(word, func(r rune) bool { return r > 127 }) < 0 {
+	if !dot && !dashed && strings.IndexFunc(word, func(r rune) bool { return r > 127 }) < 0 && !reCzechTag.MatchString(s) {
 		return showHit{}, 0, 0, false
 	}
 	b := a
@@ -135,6 +139,23 @@ func czechSeason(s string) (showHit, int, int, bool) {
 		b = atoi(s[m[4]:m[5]])
 	}
 	sp := span(a, b)
+	if m[4] >= 0 && strings.ContainsAny(s[m[3]:m[4]], "aA&+") && b > a {
+		sp = []int{a, b} // "1. a 3. série": those two, not a run
+	}
+	if dot && m[4] < 0 || dot && m[4] >= 0 && s[m[3]] == '.' {
+		// "1. a 2. a 3. série", "1., 2. a 3. série": take the earlier ones too.
+		for {
+			l := reCzechList.FindStringSubmatchIndex(s[:m[2]])
+			if l == nil || l[0] > 0 && !strings.ContainsAny(s[l[0]-1:l[0]], " ._(-[") {
+				break
+			}
+			n := atoi(s[l[2]:l[3]])
+			if n >= sp[0] {
+				break
+			}
+			sp, m[2] = append([]int{n}, sp...), l[2]
+		}
+	}
 	if sp == nil || a == 0 && len(sp) > 1 {
 		return showHit{}, 0, 0, false
 	}

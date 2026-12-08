@@ -39,6 +39,11 @@ func TestCzechSeasonNumberFirst(t *testing.T) {
 		{"Fallout 2. série E01-E03 1080p", KindMultiEpisode, "Fallout", []int{2}, []int{1, 2, 3}},
 		{"Fallout 1. a 2. série 1080p", KindMultiSeason, "Fallout", []int{1, 2}, nil},
 		{"Fallout - 2 serie 1080p", KindSeasonPack, "Fallout", []int{2}, nil},
+		{"Invincible 4 serie CZ 1080p", KindSeasonPack, "Invincible", []int{4}, nil},
+		{"Ulice 3 rada CZ", KindSeasonPack, "Ulice", []int{3}, nil},
+		{"Fallout 1., 2. a 3. série", KindMultiSeason, "Fallout", []int{1, 2, 3}, nil},
+		{"Fallout 1. a 3. série", KindMultiSeason, "Fallout", []int{1, 3}, nil},
+		{"Fallout 2. série 1.-8. díl", KindMultiEpisode, "Fallout", []int{2}, []int{1, 2, 3, 4, 5, 6, 7, 8}},
 	}
 	for _, c := range cases {
 		for _, show := range []bool{true, false} {
@@ -53,7 +58,7 @@ func TestCzechSeasonNumberFirst(t *testing.T) {
 		}
 	}
 	// Italian football and a bare Serie are no season.
-	for _, n := range []string{"Calcio 5 Serie A 1080p", "Calcio 5 Serie B 1080p", "La Casa de Papel Serie 1080p", "World War II Serie", "Rocky II Rada", "Terminator 2 Serie 1080p"} {
+	for _, n := range []string{"Calcio 5 Serie A 1080p", "Calcio 5 Serie B 1080p", "La Casa de Papel Serie 1080p", "World War II Serie", "Rocky II Rada", "Terminator 2 Serie 1080p", "Mr Robot 4 serie 2019 720p"} {
 		if p := Parse(n, Hints{Show: true}); p.Show != nil && len(p.Show.Seasons) > 0 {
 			t.Errorf("%q: wrongly read season %v", n, p.Show.Seasons)
 		}
