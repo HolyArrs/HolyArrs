@@ -42,6 +42,18 @@ func (e *Engine) Recovered(ctx context.Context, name string) {
 	if name == "downloader" {
 		check = e.downloaders
 	}
+	// Twenty Sources answering at once after a VPN comes up need one check,
+	// not twenty: a call while one is waiting to start joins it.
+	e.mu.Lock()
+	if e.pending == nil {
+		e.pending = map[string]bool{}
+	}
+	if e.pending[name] {
+		e.mu.Unlock()
+		return
+	}
+	e.pending[name] = true
+	e.mu.Unlock()
 	e.wg.Add(1)
 	go func() {
 		defer e.wg.Done()
@@ -50,6 +62,9 @@ func (e *Engine) Recovered(ctx context.Context, name string) {
 			ctx := context.WithoutCancel(ctx)
 			e.run.Lock()
 			defer e.run.Unlock()
+			e.mu.Lock()
+			delete(e.pending, name) // a recovery from here on runs again
+			e.mu.Unlock()
 			rs, err := check(ctx)
 			if err != nil {
 				return

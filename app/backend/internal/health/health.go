@@ -119,11 +119,16 @@ type Engine struct {
 	// SavePath is HOLYARRS_SAVE_PATH, the downloads folder HolyArrs may read
 	// ("" means only path pairs).
 	SavePath string
+	// StartedAt is when HolyArrs started. For StartQuiet after it, a Source
+	// or Downloader that cannot be reached shows on the Health page but sends
+	// no Alert (zero: no quiet).
+	StartedAt time.Time
 
-	mu  sync.Mutex
-	low map[string]int64 // folder -> bytes an import needed but could not get
-	run sync.Mutex       // one run at a time
-	wg  sync.WaitGroup   // runs started by LowSpace
+	mu      sync.Mutex
+	low     map[string]int64 // folder -> bytes an import needed but could not get
+	pending map[string]bool  // Recovered checks waiting to start, by group
+	run     sync.Mutex       // one run at a time
+	wg      sync.WaitGroup   // runs started by LowSpace
 }
 
 func (e *Engine) now() time.Time {
