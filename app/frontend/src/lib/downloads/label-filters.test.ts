@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { emptyOf } from './status-tabs.ts';
 import { AUTOMATIC, NO_LABELS, byLabels, labelOptions } from './manage.ts';
 
 const rows = [
@@ -24,5 +25,10 @@ describe('Downloads filters by person, category and tag', () => {
 	});
 	it('a person named like the automatic key stays a person', () => {
 		expect(labelOptions([{ requested_by: AUTOMATIC }], 'who')[0].key).toBe(`=${AUTOMATIC}`);
+	});
+	it('says so, with a way back, when the picks hide everything', () => {
+		const em = emptyOf('all', '', '', '', undefined, '', true);
+		expect(em.title).toBe('Nothing matches these filters');
+		expect(em.action?.act).toBe('all');
 	});
 });

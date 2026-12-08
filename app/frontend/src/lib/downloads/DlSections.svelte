@@ -608,7 +608,7 @@
 	</div></div>
 {:else}
 	<div class="tw" data-testid="dl-tablebox"><div class="tin">{@render header()}</div></div>
-	<DlEmpty {loading} em={emptyOf(on, subOn, q, kindOn, tabs, srcOn)} left={restHere} onclear={() => (dlScope.term = '')} onall={() => { kindOn = ''; srcOn = ''; trackOn = ''; labelOn = { ...NO_LABELS }; }} />
+	<DlEmpty {loading} em={emptyOf(on, subOn, q, kindOn, tabs, srcOn, !rows.length && (labelled || !!trackKey))} left={restHere} onclear={() => (dlScope.term = '')} onall={() => { kindOn = ''; srcOn = ''; trackOn = ''; labelOn = { ...NO_LABELS }; }} />
 {/if}
 </div>
 {#if openRow}
