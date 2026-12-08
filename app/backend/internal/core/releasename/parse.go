@@ -122,6 +122,10 @@ var moreLangWords = map[string]string{
 // a lower-case word in a name is never read as a language.
 var upperLangCodes = map[string]string{"LT": "lt", "CZ": "cs", "PL": "pl", "BG": "bg", "SK": "sk", "DE": "de"}
 
+// listedLangCodes are also words in some languages ("EN", "ES"), so they
+// count only in a list, beside a language the name gives as audio ("CZ/EN").
+var listedLangCodes = map[string]string{"EN": "en", "FR": "fr", "ES": "es", "RU": "ru", "HU": "hu", "RO": "ro"}
+
 var editions = []struct{ words, name string }{
 	{"directors cut", "Directors Cut"}, {"extended", "Extended"}, {"theatrical", "Theatrical"},
 	{"remastered", "Remastered"}, {"imax", "IMAX"}, {"unrated", "Unrated"}, {"anniversary", "Anniversary"},
@@ -660,6 +664,11 @@ func readTags(r *Result, tags []string, flags map[string]bool, h Hints) {
 			r.Languages = append(r.Languages, code)
 		}
 	}
+	// Upper-case two-letter codes never count next to a sub word.
+	bySub := func(i int) bool {
+		return i > 0 && isSub(lowToks[i-1]) || i+1 < len(lowToks) && isSub(lowToks[i+1])
+	}
+	audio := make([]string, len(lowToks)) // the audio language each word names
 	for i, t := range lowToks {
 		code, ok := langWords[t]
 		if !ok {
@@ -670,11 +679,27 @@ func readTags(r *Result, tags []string, flags map[string]bool, h Hints) {
 			ok = ok && (t != "hun" || i > 0 && !plainWord(lowToks[i-1]) || i == 0 && i+1 < len(lowToks))
 		}
 		if !ok {
-			// Upper-case two-letter codes, never next to a sub word.
 			code, ok = upperLangCodes[langToks[i]]
-			ok = ok && (i == 0 || !isSub(lowToks[i-1])) && (i+1 == len(lowToks) || !isSub(lowToks[i+1]))
+			ok = ok && !bySub(i)
 		}
 		if ok {
+			audio[i] = code
+		}
+	}
+	// Listed codes spread out from those, in both directions.
+	listed := func(i, from int) {
+		if code, ok := listedLangCodes[langToks[i]]; ok && audio[from] != "" && !bySub(i) {
+			audio[i] = code
+		}
+	}
+	for i := 1; i < len(audio); i++ {
+		listed(i, i-1)
+	}
+	for i := len(audio) - 2; i >= 0; i-- {
+		listed(i, i+1)
+	}
+	for _, code := range audio {
+		if code != "" {
 			addLang(code)
 		}
 	}
