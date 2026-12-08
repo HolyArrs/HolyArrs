@@ -254,7 +254,7 @@ func (h *Handlers) bulkSearch(which string) http.HandlerFunc {
 			Kind   string `json:"kind"`
 			Folder int64  `json:"library_folder_id"`
 		}
-		if r.ContentLength != 0 && !webserver.Decode(w, r, &in, `send nothing for everything, or {"kind": "movie", "show" or "artist", "library_folder_id": <id>}`) {
+		if !webserver.DecodeOptional(w, r, &in, `send nothing for everything, or {"kind": "movie", "show" or "artist", "library_folder_id": <id>}`) {
 			return
 		}
 		params, key := map[string]any{"which": which}, "search_missing:"+which
