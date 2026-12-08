@@ -72,6 +72,7 @@
 	"settings.libraryFolders.newAudioHint": "Kódy jazykov, napr. it. Nové filmy a seriály tu ich dostanú pre hlavnú kópiu. Prázdne berie akýkoľvek zvuk.",
 	"settings.libraryFolders.lookOnly": "Iba zobraziť: súbory tu nikdy nemeniť",
 	"settings.libraryFolders.lookOnlyHint": "HolyArrs ukazuje, čo je v tomto priečinku, aby ste vedeli, že to máte, ale nikdy doň nesťahuje, nepremenúva, nepresúva ani nemaže. Pre súbory, ktoré spravuje iná aplikácia, napríklad odkazy .strm.",
+	"settings.libraryFolders.lookOnlyOneFile": "Ak chcete zabrániť nahradeniu len jedného súboru, použite namiesto toho {label} na stránke titulu.",
 	"settings.libraryFolders.lookOnlyState": "Iba zobraziť",
 	"settings.libraryFolders.flat": "Filmy sú súbory priamo v tomto priečinku",
 	"settings.libraryFolders.flatHint": "Zapnite, ak sú vaše filmy tu ako súbory bez vlastného priečinka. Nové filmy sa sem potom tiež uložia ako súbory. Zmena tohto nastavenia nikdy nepresunie žiadny súbor.",

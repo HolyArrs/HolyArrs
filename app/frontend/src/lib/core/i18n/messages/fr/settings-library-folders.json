@@ -72,6 +72,7 @@
 	"settings.libraryFolders.newAudioHint": "Codes de langue, comme it. Les nouveaux films et séries ici les reçoivent sur leur copie principale. Vide accepte tout audio.",
 	"settings.libraryFolders.lookOnly": "Lecture seule : ne jamais modifier les fichiers ici",
 	"settings.libraryFolders.lookOnlyHint": "HolyArrs affiche le contenu de ce dossier pour que vous sachiez que vous l’avez, mais n’y télécharge jamais rien, ne renomme, ne déplace ni ne supprime rien. Pour les fichiers gérés par une autre app, comme les liens .strm.",
+	"settings.libraryFolders.lookOnlyOneFile": "Pour empêcher le remplacement d’un seul fichier, utilisez plutôt {label} sur la page du titre.",
 	"settings.libraryFolders.lookOnlyState": "Lecture seule",
 	"settings.libraryFolders.flat": "Les films sont des fichiers directement dans ce dossier",
 	"settings.libraryFolders.flatHint": "À activer si vos films sont ici en fichiers, sans dossier chacun. Les nouveaux films y seront aussi enregistrés en fichiers. Changer ce réglage ne déplace jamais de fichier.",
