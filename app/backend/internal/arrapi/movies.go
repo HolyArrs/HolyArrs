@@ -460,27 +460,34 @@ func (h *handler) findMovies(ctx context.Context, term string) ([]movie, error) 
 	term = strings.TrimSpace(term)
 	out := []movie{}
 	var ms []metadata.Movie
-	low := strings.ToLower(term)
+	// Radarr takes tmdb:, tmdbid:, imdb: and imdbid:, in any case.
+	kind, v, hasKind := strings.Cut(term, ":")
+	kind = strings.TrimSuffix(strings.ToLower(strings.TrimSpace(kind)), "id")
 	switch {
 	case term == "":
-	case strings.HasPrefix(low, "tmdb:") || strings.HasPrefix(low, "imdb:"):
-		v := strings.TrimSpace(term[5:])
-		if low[:4] == "tmdb" {
+	case hasKind && (kind == "tmdb" || kind == "imdb"):
+		v = strings.ToLower(strings.TrimSpace(v))
+		if kind == "imdb" && !strings.HasPrefix(v, "tt") {
+			break // not an IMDb id, so it finds nothing
+		}
+		byID := library.TitleByIMDB
+		if kind == "tmdb" {
 			if atoi64(v) <= 0 {
 				break // a malformed id finds nothing
 			}
-			v = strconv.FormatInt(atoi64(v), 10)
-			if id, err := library.TitleByTMDB(ctx, h.Store.Read(), v); err != nil {
+			v, byID = strconv.FormatInt(atoi64(v), 10), library.TitleByTMDB
+		}
+		// The Library first, so a stored movie needs no metadata call.
+		if id, err := byID(ctx, h.Store.Read(), v); err != nil {
+			return nil, err
+		} else if id != 0 {
+			if m, found, err := h.oneMovie(ctx, id, true); err != nil {
 				return nil, err
-			} else if id != 0 {
-				if m, found, err := h.oneMovie(ctx, id, true); err != nil {
-					return nil, err
-				} else if found {
-					return []movie{m}, nil
-				}
+			} else if found {
+				return []movie{m}, nil
 			}
 		}
-		m, err := h.Metadata.Movie(ctx, low[:5]+v)
+		m, err := h.Metadata.Movie(ctx, kind+":"+v)
 		if err != nil && !errors.Is(err, metadata.ErrNotFound) {
 			return nil, err
 		}

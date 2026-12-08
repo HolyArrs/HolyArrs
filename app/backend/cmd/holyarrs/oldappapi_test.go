@@ -674,7 +674,7 @@ func TestOldAppSeerrFlow(t *testing.T) {
 		t.Fatalf("lookup by tmdb: %v", byID)
 	}
 	fields(t, "lookup by imdb", f.arrOK(rad, "GET", r+"movie/lookup/imdb?imdbId=tt15239678", "", 200), []string{"title", "tmdbId"}, "id")
-	for _, q := range []string{"tmdb?tmdbId=999999", "tmdb?tmdbId=abc", "tmdb", "imdb?imdbId=tt0000000", "imdb?imdbId=", "imdb"} {
+	for _, q := range []string{"tmdb?tmdbId=999999", "tmdb?tmdbId=abc", "tmdb", "imdb?imdbId=tt0000000", "imdb?imdbId=", "imdb", "imdb?imdbId=abc", "imdb?imdbId=%20"} {
 		f.arrOK(rad, "GET", r+"movie/lookup/"+q, "", 404)
 	}
 	addMovie := fmt.Sprintf(`{"title":"Dune: Part Two","qualityProfileId":%d,"profileId":%d,"titleSlug":"693134","minimumAvailability":"released",
