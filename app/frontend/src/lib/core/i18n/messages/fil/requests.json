@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "Mga mensahe ng plugin",
 	"requests.moment.plugin_message.body": "Nagpapadala ng mensahe ang plugin na pinayagan mo.",
+	"requests.moment.daily_summary.title": "Araw-araw na buod",
+	"requests.moment.daily_summary.body": "Sa staff: tuwing umaga, ang dumating at ang pumalya.",
 	"requests.words.via": "{who} sa pamamagitan ng {plugin}",
 	"requests.moment.ask_waiting.title": "Bagong request",
 	"requests.moment.ask_waiting.body": "Para sa mga staff: may pelikula, show o artist na naghihintay ng pag-apruba.",

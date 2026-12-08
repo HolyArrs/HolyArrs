@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "Pluginen mezuak",
 	"requests.moment.plugin_message.body": "Baimendu duzun plugin batek mezu bat bidaltzen du.",
+	"requests.moment.daily_summary.title": "Eguneko laburpena",
+	"requests.moment.daily_summary.body": "Taldeari: goizero, zer sartu den eta zerk huts egin duen.",
 	"requests.words.via": "{who} ({plugin} bidez)",
 	"requests.moment.ask_waiting.title": "Eskaera berria",
 	"requests.moment.ask_waiting.body": "Arduradunei: film, telesail edo artista bat onarpenaren zain dago.",

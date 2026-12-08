@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "Сообщения плагинов",
 	"requests.moment.plugin_message.body": "Разрешённый плагин отправляет сообщение.",
+	"requests.moment.daily_summary.title": "Сводка за день",
+	"requests.moment.daily_summary.body": "Персоналу: каждое утро — что поступило и что не удалось.",
 	"requests.words.via": "{who} через {plugin}",
 	"requests.moment.ask_waiting.title": "Новый запрос",
 	"requests.moment.ask_waiting.body": "Персоналу: фильм, сериал или исполнитель ждёт одобрения.",

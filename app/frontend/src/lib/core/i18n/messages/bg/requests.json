@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "Съобщения от добавки",
 	"requests.moment.plugin_message.body": "Добавка, която сте разрешили, изпраща съобщение.",
+	"requests.moment.daily_summary.title": "Дневно обобщение",
+	"requests.moment.daily_summary.body": "Към екипа: всяка сутрин какво е пристигнало и какво е пропаднало.",
 	"requests.words.via": "{who} чрез {plugin}",
 	"requests.moment.ask_waiting.title": "Нова заявка",
 	"requests.moment.ask_waiting.body": "До екипа: филм, сериал или изпълнител чака одобрение.",

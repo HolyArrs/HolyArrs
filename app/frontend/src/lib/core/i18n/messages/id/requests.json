@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "Pesan plugin",
 	"requests.moment.plugin_message.body": "Plugin yang Anda izinkan mengirim pesan.",
+	"requests.moment.daily_summary.title": "Ringkasan harian",
+	"requests.moment.daily_summary.body": "Untuk staf: setiap pagi, apa yang masuk dan apa yang gagal.",
 	"requests.words.via": "{who} lewat {plugin}",
 	"requests.moment.ask_waiting.title": "Permintaan baru",
 	"requests.moment.ask_waiting.body": "Untuk staf: sebuah film, serial, atau artis menunggu persetujuan.",

@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "ข้อความจากปลั๊กอิน",
 	"requests.moment.plugin_message.body": "ปลั๊กอินที่คุณอนุญาตส่งข้อความ",
+	"requests.moment.daily_summary.title": "สรุปประจำวัน",
+	"requests.moment.daily_summary.body": "ถึงทีมงาน: ทุกเช้า มีอะไรเข้ามาและอะไรล้มเหลว",
 	"requests.words.via": "{who} ผ่าน {plugin}",
 	"requests.moment.ask_waiting.title": "คำขอใหม่",
 	"requests.moment.ask_waiting.body": "ถึงทีมงาน: ภาพยนตร์ ซีรีส์ หรือศิลปินรอการอนุมัติ",

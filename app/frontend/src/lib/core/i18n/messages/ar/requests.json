@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "رسائل الإضافات",
 	"requests.moment.plugin_message.body": "ترسل إضافة سمحت لها رسالة.",
+	"requests.moment.daily_summary.title": "الملخص اليومي",
+	"requests.moment.daily_summary.body": "إلى فريق الإدارة: كل صباح، ما وصل وما فشل.",
 	"requests.words.via": "{who} عبر {plugin}",
 	"requests.moment.ask_waiting.title": "طلب جديد",
 	"requests.moment.ask_waiting.body": "إلى فريق الإدارة: فيلم أو مسلسل أو فنان بانتظار الموافقة.",

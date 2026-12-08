@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "Tin nhắn từ plugin",
 	"requests.moment.plugin_message.body": "Một plugin bạn cho phép gửi tin nhắn.",
+	"requests.moment.daily_summary.title": "Tóm tắt hằng ngày",
+	"requests.moment.daily_summary.body": "Gửi quản trị: mỗi sáng, nội dung đã vào và nội dung bị lỗi.",
 	"requests.words.via": "{who} qua {plugin}",
 	"requests.moment.ask_waiting.title": "Yêu cầu mới",
 	"requests.moment.ask_waiting.body": "Gửi tới nhân viên: một phim, phim bộ hoặc nghệ sĩ đang chờ duyệt.",

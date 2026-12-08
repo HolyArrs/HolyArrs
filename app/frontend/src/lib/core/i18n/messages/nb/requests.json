@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "Meldinger fra utvidelser",
 	"requests.moment.plugin_message.body": "En utvidelse du har tillatt, sender en melding.",
+	"requests.moment.daily_summary.title": "Daglig sammendrag",
+	"requests.moment.daily_summary.body": "Til personalet: hver morgen, hva som kom inn og hva som feilet.",
 	"requests.words.via": "{who} via {plugin}",
 	"requests.moment.ask_waiting.title": "Ny forespørsel",
 	"requests.moment.ask_waiting.body": "Til staben: en film, serie eller artist venter på godkjenning.",

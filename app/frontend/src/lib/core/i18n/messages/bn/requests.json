@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "প্লাগইনের বার্তা",
 	"requests.moment.plugin_message.body": "আপনার অনুমতি দেওয়া প্লাগইন একটি বার্তা পাঠায়।",
+	"requests.moment.daily_summary.title": "দৈনিক সারসংক্ষেপ",
+	"requests.moment.daily_summary.body": "স্টাফদের কাছে: প্রতিদিন সকালে কী এলো আর কী ব্যর্থ হলো।",
 	"requests.words.via": "{plugin}-এর মাধ্যমে {who}",
 	"requests.moment.ask_waiting.title": "নতুন রিকোয়েস্ট",
 	"requests.moment.ask_waiting.body": "স্টাফদের জন্য: একটি সিনেমা, শো বা আর্টিস্ট অনুমোদনের অপেক্ষায়।",

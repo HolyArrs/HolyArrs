@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "Správy doplnkov",
 	"requests.moment.plugin_message.body": "Povolený doplnok pošle správu.",
+	"requests.moment.daily_summary.title": "Denný súhrn",
+	"requests.moment.daily_summary.body": "Správcom: každé ráno, čo pribudlo a čo zlyhalo.",
 	"requests.words.via": "{who} cez {plugin}",
 	"requests.moment.ask_waiting.title": "Nová žiadosť",
 	"requests.moment.ask_waiting.body": "Pre personál: film, seriál alebo interpret čaká na schválenie.",

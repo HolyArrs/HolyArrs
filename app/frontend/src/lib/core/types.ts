@@ -340,7 +340,8 @@ export type Moment =
 	| 'artwork'
 	| 'health'
 	| 'needs_decision'
-	| 'plugin_message';
+	| 'plugin_message'
+	| 'daily_summary';
 
 export interface AlertView {
 	id: number;

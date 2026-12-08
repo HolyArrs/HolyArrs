@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "Missatges de complements",
 	"requests.moment.plugin_message.body": "Un complement que has permès envia un missatge.",
+	"requests.moment.daily_summary.title": "Resum diari",
+	"requests.moment.daily_summary.body": "A l’equip: cada matí, què ha arribat i què ha fallat.",
 	"requests.words.via": "{who} via {plugin}",
 	"requests.moment.ask_waiting.title": "Sol·licitud nova",
 	"requests.moment.ask_waiting.body": "Al personal: una pel·lícula, sèrie o artista espera l'aprovació.",

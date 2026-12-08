@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "Plugin messages",
 	"requests.moment.plugin_message.body": "A plugin you allowed sends a message.",
+	"requests.moment.daily_summary.title": "Daily summary",
+	"requests.moment.daily_summary.body": "To the staff: each morning, what came in and what failed.",
 	"requests.words.via": "{who} via {plugin}",
 	"requests.moment.ask_waiting.title": "New request",
 	"requests.moment.ask_waiting.body": "To the staff: a movie, show or artist waits for approval.",

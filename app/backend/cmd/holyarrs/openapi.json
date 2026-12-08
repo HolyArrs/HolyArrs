@@ -614,7 +614,7 @@
             "type": "string"
           },
           "moments": {
-            "description": "Ask moments go to the staff or the people who asked; grab, downloaded, download_failed, import, rename, add, delete, health, needs_decision and subtitle go to the staff (email: staff_to).",
+            "description": "Ask moments go to the staff or the people who asked; grab, downloaded, download_failed, import, rename, add, delete, health, needs_decision, subtitle and daily_summary go to the staff (email: staff_to).",
             "items": {
               "enum": [
                 "ask_waiting",
@@ -634,7 +634,8 @@
                 "delete",
                 "health",
                 "needs_decision",
-                "subtitle"
+                "subtitle",
+                "daily_summary"
               ],
               "type": "string"
             },
@@ -746,7 +747,7 @@
             "type": "string"
           },
           "moments": {
-            "description": "Ask moments go to the staff or the people who asked; grab, downloaded, download_failed, import, rename, add, delete, health, needs_decision and subtitle go to the staff (email: staff_to).",
+            "description": "Ask moments go to the staff or the people who asked; grab, downloaded, download_failed, import, rename, add, delete, health, needs_decision, subtitle and daily_summary go to the staff (email: staff_to).",
             "items": {
               "enum": [
                 "ask_waiting",
@@ -766,7 +767,8 @@
                 "delete",
                 "health",
                 "needs_decision",
-                "subtitle"
+                "subtitle",
+                "daily_summary"
               ],
               "type": "string"
             },

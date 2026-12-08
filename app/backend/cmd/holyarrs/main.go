@@ -623,6 +623,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 		Pictures: hosted.Service.Base() + "/v1/img"}
 	sender.Tap = func(m alerts.Message) { tellPlugins(pluginEvents.Load(), m) }
 	sender.Watch(ctx)
+	go sender.RunSummary(ctx)
 	sender.WatchPlugins(ctx, func(ev string, id int64, p alerts.Payload) {
 		if pe := pluginEvents.Load(); pe != nil {
 			pe.DeliverEvent(ev, id, p)

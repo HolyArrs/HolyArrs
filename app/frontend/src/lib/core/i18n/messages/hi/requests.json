@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "प्लगइन संदेश",
 	"requests.moment.plugin_message.body": "आपका अनुमति दिया प्लगइन संदेश भेजता है।",
+	"requests.moment.daily_summary.title": "दैनिक सारांश",
+	"requests.moment.daily_summary.body": "स्टाफ़ को: हर सुबह, क्या आया और क्या विफल हुआ।",
 	"requests.words.via": "{plugin} के ज़रिए {who}",
 	"requests.moment.ask_waiting.title": "नई रिक्वेस्ट",
 	"requests.moment.ask_waiting.body": "स्टाफ़ को: कोई फ़िल्म, शो या कलाकार मंज़ूरी का इंतज़ार कर रहा है।",

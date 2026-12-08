@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "Bővítmények üzenetei",
 	"requests.moment.plugin_message.body": "Egy engedélyezett bővítmény üzenetet küld.",
+	"requests.moment.daily_summary.title": "Napi összefoglaló",
+	"requests.moment.daily_summary.body": "A személyzetnek: minden reggel, mi érkezett és mi nem sikerült.",
 	"requests.words.via": "{who} ({plugin} által)",
 	"requests.moment.ask_waiting.title": "Új kérés",
 	"requests.moment.ask_waiting.body": "A munkatársaknak: egy film, sorozat vagy előadó jóváhagyásra vár.",

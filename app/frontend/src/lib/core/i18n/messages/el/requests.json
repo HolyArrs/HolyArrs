@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "Μηνύματα πρόσθετων",
 	"requests.moment.plugin_message.body": "Ένα πρόσθετο που επιτρέψατε στέλνει μήνυμα.",
+	"requests.moment.daily_summary.title": "Ημερήσια σύνοψη",
+	"requests.moment.daily_summary.body": "Προς το προσωπικό: κάθε πρωί, τι ήρθε και τι απέτυχε.",
 	"requests.words.via": "{who} μέσω {plugin}",
 	"requests.moment.ask_waiting.title": "Νέο αίτημα",
 	"requests.moment.ask_waiting.body": "Προς το προσωπικό: μια ταινία, σειρά ή καλλιτέχνης περιμένει έγκριση.",

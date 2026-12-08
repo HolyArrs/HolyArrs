@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "Papildinių žinutės",
 	"requests.moment.plugin_message.body": "Leistas papildinys siunčia žinutę.",
+	"requests.moment.daily_summary.title": "Dienos santrauka",
+	"requests.moment.daily_summary.body": "Personalui: kas rytą, kas atkeliavo ir kas nepavyko.",
 	"requests.words.via": "{who} per {plugin}",
 	"requests.moment.ask_waiting.title": "Naujas užsakymas",
 	"requests.moment.ask_waiting.body": "Darbuotojams: filmas, serialas ar atlikėjas laukia patvirtinimo.",

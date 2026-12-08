@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "Поруке додатака",
 	"requests.moment.plugin_message.body": "Додатак који сте дозволили шаље поруку.",
+	"requests.moment.daily_summary.title": "Дневни преглед",
+	"requests.moment.daily_summary.body": "Особљу: свако јутро шта је стигло и шта није успело.",
 	"requests.words.via": "{who} преко {plugin}",
 	"requests.moment.ask_waiting.title": "Нови захтев",
 	"requests.moment.ask_waiting.body": "За особље: филм, серија или извођач чека одобрење.",

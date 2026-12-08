@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "Wiadomości wtyczek",
 	"requests.moment.plugin_message.body": "Dozwolona wtyczka wysyła wiadomość.",
+	"requests.moment.daily_summary.title": "Dzienne podsumowanie",
+	"requests.moment.daily_summary.body": "Do obsługi: co rano, co doszło i co się nie udało.",
 	"requests.words.via": "{who} przez {plugin}",
 	"requests.moment.ask_waiting.title": "Nowa prośba",
 	"requests.moment.ask_waiting.body": "Do obsługi: film, serial lub wykonawca czeka na zatwierdzenie.",

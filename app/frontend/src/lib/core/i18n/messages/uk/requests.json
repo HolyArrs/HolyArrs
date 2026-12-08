@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "Повідомлення плагінів",
 	"requests.moment.plugin_message.body": "Дозволений плагін надсилає повідомлення.",
+	"requests.moment.daily_summary.title": "Підсумок за день",
+	"requests.moment.daily_summary.body": "Персоналу: щоранку — що надійшло і що не вдалося.",
 	"requests.words.via": "{who} через {plugin}",
 	"requests.moment.ask_waiting.title": "Новий запит",
 	"requests.moment.ask_waiting.body": "Персоналу: фільм, серіал чи виконавець чекає на схвалення.",

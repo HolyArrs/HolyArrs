@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "ప్లగిన్ సందేశాలు",
 	"requests.moment.plugin_message.body": "మీరు అనుమతించిన ప్లగిన్ సందేశం పంపుతుంది.",
+	"requests.moment.daily_summary.title": "రోజువారీ సారాంశం",
+	"requests.moment.daily_summary.body": "సిబ్బందికి: ప్రతి ఉదయం, ఏమి వచ్చాయి, ఏమి విఫలమయ్యాయి.",
 	"requests.words.via": "{plugin} ద్వారా {who}",
 	"requests.moment.ask_waiting.title": "కొత్త అభ్యర్థన",
 	"requests.moment.ask_waiting.body": "సిబ్బందికి: సినిమా, షో లేదా కళాకారుడు ఆమోదం కోసం వేచి ఉంది.",
