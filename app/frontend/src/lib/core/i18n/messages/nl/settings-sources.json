@@ -26,6 +26,8 @@
 	"settings.sources.newest": "Lijst met het nieuwste",
 	"settings.sources.auto": "Automatisch zoeken",
 	"settings.sources.hand": "Release kiezen",
+	"settings.sources.onlyIfEmpty": "Alleen als de andere niets vinden",
+	"settings.sources.onlyIfEmptyHint": "Zoekopdrachten naar films en series vragen deze alleen als de andere niets bruikbaars vinden. Handig bij een kleine daglimiet.",
 	"settings.sources.media": "Media",
 	"settings.sources.movies": "Films",
 	"settings.sources.tvShows": "Series",

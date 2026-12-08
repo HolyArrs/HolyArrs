@@ -120,6 +120,7 @@ More in [Troubleshooting](../../help/troubleshooting/).
 |---|---|---|---|
 | Use it for | **Newest list** reads new Releases now and then. **Automatic searches** lets HolyArrs ask it on its own. **Choose a release** lets you ask it from a title page. RSS only does the newest list | | A Source is slow or noisy |
 | Media | Which kinds of title it is asked about: movies, TV shows, music | | A site carries one kind only |
+| Only when the others find nothing | Movie, episode and season searches ask this Source only when your other Sources give no Release that passes the Pick rules, or none of them answers. Music searches, Check releases, the newest list and a list you open in Choose a release still ask it | off | The Source allows few searches a day |
 | Priority | 1 to 50. Lower is asked first and wins ties between equal Releases | 25 | You trust one Source more |
 | Fewest seeders | Torrents with fewer seeders are skipped. Uses the count the trackers report, not the site's, when they answer | 1 | You want healthier torrents |
 | Tags | Only titles with a matching tag use it. Empty means all titles. A title without tags uses only Sources without tags. A title gets its tags from its Library folder, from Tags when it is added, or from the Tags row on its Library tab | Empty | A Source is for some titles only |

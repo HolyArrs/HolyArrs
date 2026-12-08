@@ -26,6 +26,8 @@
 	"settings.sources.newest": "Naujausių sąrašas",
 	"settings.sources.auto": "Automatinės paieškos",
 	"settings.sources.hand": "Leidimo pasirinkimas",
+	"settings.sources.onlyIfEmpty": "Tik kai kiti nieko neranda",
+	"settings.sources.onlyIfEmptyHint": "Filmų ir serialų paieška šio klausia tik tada, kai kiti neranda nieko tinkamo. Patogu, kai dienos limitas mažas.",
 	"settings.sources.media": "Medija",
 	"settings.sources.movies": "Filmai",
 	"settings.sources.tvShows": "TV serialai",

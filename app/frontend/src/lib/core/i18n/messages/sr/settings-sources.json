@@ -26,6 +26,8 @@
 	"settings.sources.newest": "Листа најновијег",
 	"settings.sources.auto": "Аутоматске претраге",
 	"settings.sources.hand": "Ручни избор издања",
+	"settings.sources.onlyIfEmpty": "Само када остали не нађу ништа",
+	"settings.sources.onlyIfEmptyHint": "При тражењу филмова и серија овај се пита само када остали не нађу ништа за преузимање. Корисно за мали дневни лимит.",
 	"settings.sources.media": "Медији",
 	"settings.sources.movies": "Филмови",
 	"settings.sources.tvShows": "ТВ серије",

@@ -87,6 +87,7 @@
 	"sources.uses.feed": "daftar terbaru",
 	"sources.uses.hand": "cari manual",
 	"sources.uses.none": "tidak dipakai",
+	"sources.uses.onlyIfEmpty": "hanya jika yang lain tidak menemukan apa pun",
 	"sources.bridge.removeTitle": "Hapus {name}?",
 	"sources.bridge.find": "Cari {name} di jaringan saya",
 	"sources.bridge.noneFound": "Tidak ada {name} yang menjawab di jaringan Anda.",

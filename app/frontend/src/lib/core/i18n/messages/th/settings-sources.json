@@ -26,6 +26,8 @@
 	"settings.sources.newest": "รายการใหม่สุด",
 	"settings.sources.auto": "การค้นหาอัตโนมัติ",
 	"settings.sources.hand": "เลือกรีลีส",
+	"settings.sources.onlyIfEmpty": "เฉพาะเมื่อแหล่งอื่นไม่พบอะไร",
+	"settings.sources.onlyIfEmptyHint": "การค้นหาภาพยนตร์และซีรีส์จะถามแหล่งนี้เฉพาะเมื่อแหล่งอื่นไม่พบรายการที่ใช้ได้ เหมาะกับโควตารายวันที่น้อย",
 	"settings.sources.media": "สื่อ",
 	"settings.sources.movies": "ภาพยนตร์",
 	"settings.sources.tvShows": "ซีรีส์ทีวี",

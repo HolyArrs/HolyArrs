@@ -26,6 +26,8 @@
 	"settings.sources.newest": "Berrienen zerrenda",
 	"settings.sources.auto": "Bilaketa automatikoak",
 	"settings.sources.hand": "Aukeratu argitalpen bat",
+	"settings.sources.onlyIfEmpty": "Besteek ezer aurkitzen ez dutenean bakarrik",
+	"settings.sources.onlyIfEmptyHint": "Film eta telesailen bilaketek honi besteek hartzeko ezer aurkitzen ez dutenean bakarrik galdetzen diote. Ona eguneko muga txikia denean.",
 	"settings.sources.media": "Multimedia",
 	"settings.sources.movies": "Filmak",
 	"settings.sources.tvShows": "Telesailak",

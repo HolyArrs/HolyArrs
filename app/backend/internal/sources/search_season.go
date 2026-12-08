@@ -293,25 +293,68 @@ func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 	sq.other = s.nameAsk(ctx, ti, hand)
 	s.addNames(ctx, &sq, ti, ver.AudioLanguages)
 	pinWords(&sq, words)
-	found, failures, answered, skipped, note, err := s.askAll(ctx, r, sq, hand, true, ti, ver.ID, set.pr.Body.Tags)
+	// ask runs every search of this season against one pass of Sources.
+	ask := func(pass askPass) (asked, error) {
+		var a asked
+		var err error
+		pq := sq
+		pq.pass = pass
+		a.found, a.failures, a.answered, a.skipped, a.note, err = s.askAll(ctx, r, pq, hand, true, ti, ver.ID, set.pr.Body.Tags)
+		if err != nil {
+			return a, err
+		}
+		also := func(x Query) error {
+			x.pass = pass
+			more, _, n, _, _, err := s.askAll(ctx, r, x, hand, true, ti, ver.ID, set.pr.Body.Tags)
+			a.found, a.answered = append(a.found, more...), max(a.answered, n)
+			return err
+		}
+		if yq, ok := yearQuery(ti, sq); ok && words == "" && !keptApart(a.note) {
+			if err := also(yq); err != nil {
+				return a, err
+			}
+		}
+		if nq, ok := seasonNameQuery(set, season); ok && !keptApart(a.note) {
+			if err := also(nq); err != nil {
+				return a, err
+			}
+		}
+		if keptApart(a.note) && len(targets) > 0 {
+			return a, nil
+		}
+		// Release names may number some episodes in other seasons (an anime
+		// part TMDB keeps inside this one): ask for those seasons too, by the
+		// title only, so the other names are asked once a search.
+		seen := map[int]bool{season: true}
+		for _, e := range looking {
+			named, _ := e.ref.Named()
+			if seen[named] {
+				continue
+			}
+			seen[named] = true
+			oq := showQuery(ti, named, nil)
+			pinWords(&oq, words)
+			if err := also(oq); err != nil {
+				return a, err
+			}
+			if nq, ok := seasonNameQuery(set, named); ok {
+				if err := also(nq); err != nil {
+					return a, err
+				}
+			}
+		}
+		return a, nil
+	}
+	// A search that only lists Releases for a person asks every Source.
+	pass := askFirst
+	if show {
+		pass = askEvery
+	}
+	got, err := ask(pass)
 	if err != nil {
 		return err
 	}
-	if yq, ok := yearQuery(ti, sq); ok && words == "" && !keptApart(note) {
-		more, _, n, _, _, err := s.askAll(ctx, r, yq, hand, true, ti, ver.ID, set.pr.Body.Tags)
-		if err != nil {
-			return err
-		}
-		found, answered = append(found, more...), max(answered, n)
-	}
-	if nq, ok := seasonNameQuery(set, season); ok && !keptApart(note) {
-		more, _, n, _, _, err := s.askAll(ctx, r, nq, hand, true, ti, ver.ID, set.pr.Body.Tags)
-		if err != nil {
-			return err
-		}
-		found, answered = append(found, more...), max(answered, n)
-	}
-	if keptApart(note) && len(targets) > 0 {
+	if note := got.note; keptApart(note) && len(targets) > 0 {
 		rest(note)
 		ids := make([]int64, 0, len(looking))
 		for _, e := range looking {
@@ -321,49 +364,49 @@ func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 		s.keptApartDone(ctx, r, by, ti.ID, targets[0], hand, note)
 		return nil
 	}
-	// Release names may number some episodes in other seasons (an anime
-	// part TMDB keeps inside this one): ask for those seasons too, by the
-	// title only, so the other names are asked once a search.
-	asked := map[int]bool{season: true}
-	for _, e := range looking {
-		named, _ := e.ref.Named()
-		if asked[named] {
-			continue
+	now := time.Now().UTC()
+	var all []found
+	var rels []mediafiles.ReleaseFacts
+	var vs []mediafiles.Verdict
+	var picks []showPick
+	weigh := func() error {
+		var err error
+		if rels, vs, err = s.judgeShow(ctx, set, all, hand, skipGate, s.showRules(ctx)); err != nil {
+			return err
 		}
-		asked[named] = true
-		oq := showQuery(ti, named, nil)
-		pinWords(&oq, words)
-		more, _, n, _, _, err := s.askAll(ctx, r, oq, hand, true, ti, ver.ID, set.pr.Body.Tags)
+		if !show {
+			picks = s.pickShow(ctx, all, vs, now)
+		}
+		return nil
+	}
+	all = dedupe(got.found)
+	s.realSeeders(ctx, all)
+	if err := weigh(); err != nil {
+		return err
+	}
+	// Nothing to take: now the kept-back Sources are asked too.
+	if !show && len(picks) == 0 {
+		kept, err := ask(askKept)
 		if err != nil {
 			return err
 		}
-		found, answered = append(found, more...), max(answered, n)
-		if nq, ok := seasonNameQuery(set, named); ok {
-			more, _, n, _, _, err := s.askAll(ctx, r, nq, hand, true, ti, ver.ID, set.pr.Body.Tags)
-			if err != nil {
+		s.realSeeders(ctx, kept.found)
+		got = got.and(kept)
+		if len(kept.found) > 0 {
+			all = dedupe(append(all, kept.found...))
+			if err := weigh(); err != nil {
 				return err
 			}
-			found, answered = append(found, more...), max(answered, n)
 		}
 	}
-	if reason, data, ok, failed := noAnswer(failures, answered, skipped); ok {
+	answered, note := got.answered, got.note
+	if reason, data, ok, failed := noAnswer(got.failures, answered, got.skipped); ok {
 		rest(reason)
 		s.addEvent(ctx, by, &jobID, ti.ID, targets[0], EventSearchFailed, reason, noted(data, note))
 		if !failed {
 			return nil
 		}
 		return errors.New(reason)
-	}
-	all := dedupe(found)
-	s.realSeeders(ctx, all)
-	rels, vs, err := s.judgeShow(ctx, set, all, hand, skipGate, s.showRules(ctx))
-	if err != nil {
-		return err
-	}
-	now := time.Now().UTC()
-	var picks []showPick
-	if !show {
-		picks = s.pickShow(ctx, all, vs, now)
 	}
 	foundBy := "auto_search"
 	if hand {

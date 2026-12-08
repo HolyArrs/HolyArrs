@@ -26,6 +26,8 @@
 	"settings.sources.newest": "সবচেয়ে নতুনের তালিকা",
 	"settings.sources.auto": "স্বয়ংক্রিয় সার্চ",
 	"settings.sources.hand": "রিলিজ নিজে বাছুন",
+	"settings.sources.onlyIfEmpty": "শুধু যখন অন্যগুলো কিছু পায় না",
+	"settings.sources.onlyIfEmptyHint": "সিনেমা ও সিরিজ খোঁজার সময় অন্যগুলো নেওয়ার মতো কিছু না পেলেই কেবল এটিকে জিজ্ঞেস করা হয়। ছোট দৈনিক সীমার জন্য ভালো।",
 	"settings.sources.media": "মিডিয়া",
 	"settings.sources.movies": "সিনেমা",
 	"settings.sources.tvShows": "টিভি শো",

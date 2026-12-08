@@ -87,6 +87,7 @@
 	"sources.uses.feed": "zerrenda berriena",
 	"sources.uses.hand": "eskuzko bilaketa",
 	"sources.uses.none": "erabili gabea",
+	"sources.uses.onlyIfEmpty": "besteek ezer aurkitzen ez dutenean bakarrik",
 	"sources.bridge.removeTitle": "Kendu {name}?",
 	"sources.bridge.find": "Bilatu {name} nire sarean",
 	"sources.bridge.noneFound": "Zure sarean ez du erantzun: {name}.",

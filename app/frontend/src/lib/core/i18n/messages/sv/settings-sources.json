@@ -26,6 +26,8 @@
 	"settings.sources.newest": "Nyaste listan",
 	"settings.sources.auto": "Automatiska sökningar",
 	"settings.sources.hand": "Välj en release",
+	"settings.sources.onlyIfEmpty": "Bara när de andra inte hittar något",
+	"settings.sources.onlyIfEmptyHint": "Sökningar efter filmer och serier frågar den här bara när de andra inte hittar något att hämta. Bra vid en liten dagsgräns.",
 	"settings.sources.media": "Media",
 	"settings.sources.movies": "Filmer",
 	"settings.sources.tvShows": "Serier",

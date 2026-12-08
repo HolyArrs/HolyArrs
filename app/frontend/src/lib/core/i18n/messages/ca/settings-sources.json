@@ -26,6 +26,8 @@
 	"settings.sources.newest": "Llista del més nou",
 	"settings.sources.auto": "Cerques automàtiques",
 	"settings.sources.hand": "Tria un llançament",
+	"settings.sources.onlyIfEmpty": "Només quan les altres no troben res",
+	"settings.sources.onlyIfEmptyHint": "Les cerques de pel·lícules i sèries només pregunten a aquesta quan les altres no troben res per agafar. Va bé amb un límit diari petit.",
 	"settings.sources.media": "Mitjans",
 	"settings.sources.movies": "Pel·lícules",
 	"settings.sources.tvShows": "Sèries de TV",

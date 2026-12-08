@@ -26,6 +26,8 @@
 	"settings.sources.newest": "Seznam najnovejših",
 	"settings.sources.auto": "Samodejna iskanja",
 	"settings.sources.hand": "Izberi izdajo",
+	"settings.sources.onlyIfEmpty": "Samo ko drugi ne najdejo ničesar",
+	"settings.sources.onlyIfEmptyHint": "Pri iskanju filmov in serij se tega vpraša le, ko drugi ne najdejo ničesar primernega. Priročno pri majhni dnevni omejitvi.",
 	"settings.sources.media": "Mediji",
 	"settings.sources.movies": "Filmi",
 	"settings.sources.tvShows": "TV-serije",

@@ -26,6 +26,8 @@
 	"settings.sources.newest": "Listahan ng pinakabago",
 	"settings.sources.auto": "Mga awtomatikong paghahanap",
 	"settings.sources.hand": "Pumili ng release",
+	"settings.sources.onlyIfEmpty": "Kapag walang nahanap ang iba",
+	"settings.sources.onlyIfEmptyHint": "Tinatanong lang ito sa paghahanap ng pelikula at serye kapag walang nahanap na makukuha ang iba. Mainam sa maliit na limit kada araw.",
 	"settings.sources.media": "Media",
 	"settings.sources.movies": "Mga Pelikula",
 	"settings.sources.tvShows": "Mga TV show",
