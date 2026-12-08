@@ -3,6 +3,7 @@ package sources
 import (
 	"context"
 	"database/sql"
+	"encoding/json"
 	"fmt"
 	"net/http"
 	"strings"
@@ -155,6 +156,38 @@ func TestFeed_HitChooses(t *testing.T) {
 	runKind(t, f, sr, jobs.KindFeedCheck, nil, nil)
 	if len(chosen) != 1 {
 		t.Fatalf("the same feed Release was picked twice: %v", chosen)
+	}
+}
+
+// A movie copy not kept up to date is not grabbed from a feed.
+func TestFeed_SkipsMovieNotKept(t *testing.T) {
+	lf := &liveFeed{}
+	lf.set(feedOf(item(web1080, time.Now().Add(-2*time.Hour), 50, "")))
+	f := seed(t, lf.url(t))
+	feedOn(t, f)
+	exec(t, f, "UPDATE items SET keep_up_to_date = 0")
+	sr := &Searcher{Store: f.s, OnChosen: func(context.Context, int64, int64) { t.Fatal("chose a Release for a movie not kept up to date") }}
+	j := runKind(t, f, sr, jobs.KindFeedCheck, nil, nil)
+	if j.State != "done" {
+		t.Fatalf("feed job %s %v", j.State, j.Error)
+	}
+	if sl := slotState(t, f); sl.State != mediafiles.SlotWanted {
+		t.Fatalf("slot %s %v", sl.State, sl.LastReason)
+	}
+	var data struct {
+		Dropped map[string]int `json:"dropped"`
+	}
+	raw := resultJSON(t, j)
+	_ = json.Unmarshal([]byte(raw), &data)
+	if data.Dropped[dropNotKept] != 1 {
+		t.Fatalf("dropped %v (%s)", data.Dropped, raw)
+	}
+	// The Slot's own switch wins over the Item's.
+	exec(t, f, "UPDATE slots SET keep_up_to_date = 1")
+	sr.OnChosen = nil
+	runKind(t, f, sr, jobs.KindFeedCheck, nil, nil)
+	if sl := slotState(t, f); sl.State != mediafiles.SlotChosen {
+		t.Fatalf("slot kept by its own switch: %s %v", sl.State, sl.LastReason)
 	}
 }
 
