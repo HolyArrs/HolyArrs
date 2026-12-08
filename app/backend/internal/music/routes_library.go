@@ -114,9 +114,9 @@ func AlbumID(w http.ResponseWriter, r *http.Request, db database.Querier) (media
 		return p, false
 	}
 	// An album of a removed artist is gone too.
-	var removed bool
+	var t mediafiles.Title
 	if err := database.Get(r.Context(), db, "parts", id, &p); err != nil || p.Kind != "album" ||
-		db.QueryRowContext(r.Context(), "SELECT state = 'removed' FROM titles WHERE id = ?", p.TitleID).Scan(&removed) != nil || removed {
+		database.Get(r.Context(), db, "titles", p.TitleID, &t) != nil || t.State == "removed" {
 		webserver.Fail(w, http.StatusNotFound, "no such album")
 		return p, false
 	}
