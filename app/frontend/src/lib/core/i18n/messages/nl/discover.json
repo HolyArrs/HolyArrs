@@ -793,6 +793,7 @@
 	"discover.popularRail.out": "Verschijnt",
 	"discover.popularRail.comingDay": "Binnenkort",
 	"discover.titleLibrary.turnShowOnHint": "Zet de serie aan om te beginnen met zoeken.",
+	"discover.titleLibrary.turnSeasonsOnHint": "Zet de seizoenen die je wilt aan om te beginnen met zoeken.",
 	"discover.leftovers.reason.seasons_differ": "Alleen gevonden via het TMDB-nummer van de oude app: controleer of het dezelfde serie is en koppel het bestand dan zelf",
 	"discover.calListRows.downloading": "Wordt gedownload",
 	"discover.calListRows.needsAttention": "Heeft aandacht nodig",

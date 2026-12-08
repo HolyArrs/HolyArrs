@@ -290,7 +290,7 @@ func PlanEpisodes(cands []Candidate, t ShowTarget) []mediafiles.PlanStep {
 				s.Method, s.Why = "refuse", []string{"does not match the show: " + m.Detail}
 				break
 			}
-			found, why := mediafiles.MatchEpisodes(p, t.Order, refs)
+			found, _, why := mediafiles.MatchRun(p, t.Order, refs)
 			var eps, want []Episode
 			for _, f := range found {
 				e := byItem[f.ItemID]

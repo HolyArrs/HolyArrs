@@ -793,6 +793,7 @@
 	"discover.popularRail.out": "Släpps",
 	"discover.popularRail.comingDay": "Kommer",
 	"discover.titleLibrary.turnShowOnHint": "Slå på serien för att börja leta.",
+	"discover.titleLibrary.turnSeasonsOnHint": "Slå på de säsonger du vill ha för att börja leta.",
 	"discover.leftovers.reason.seasons_differ": "Hittades bara via den gamla appens TMDB-nummer: kolla att det är samma serie och matcha sedan filen själv",
 	"discover.calListRows.downloading": "Laddas ner",
 	"discover.calListRows.needsAttention": "Behöver åtgärdas",

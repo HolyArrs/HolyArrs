@@ -793,6 +793,7 @@
 	"discover.popularRail.out": "صدر",
 	"discover.popularRail.comingDay": "قادم",
 	"discover.titleLibrary.turnShowOnHint": "شغّل المسلسل ليبدأ البحث.",
+	"discover.titleLibrary.turnSeasonsOnHint": "شغّل المواسم التي تريدها ليبدأ البحث.",
 	"discover.leftovers.reason.seasons_differ": "وُجد فقط برقم TMDB من التطبيق القديم: تأكد أنه المسلسل نفسه، ثم طابق الملف بنفسك",
 	"discover.calListRows.downloading": "جارٍ التنزيل",
 	"discover.calListRows.needsAttention": "بحاجة إلى انتباه",

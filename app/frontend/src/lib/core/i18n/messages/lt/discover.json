@@ -793,6 +793,7 @@
 	"discover.popularRail.out": "Išeina",
 	"discover.popularRail.comingDay": "Netrukus",
 	"discover.titleLibrary.turnShowOnHint": "Įjunkite serialą, kad prasidėtų paieška.",
+	"discover.titleLibrary.turnSeasonsOnHint": "Įjunkite norimus sezonus, kad prasidėtų paieška.",
 	"discover.leftovers.reason.seasons_differ": "Rastas tik pagal senos programos TMDB numerį: patikrinkite, ar tai tas pats serialas, tada patys susiekite failą",
 	"discover.calListRows.downloading": "Atsisiunčiama",
 	"discover.calListRows.needsAttention": "Reikia dėmesio",

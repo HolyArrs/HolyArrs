@@ -793,6 +793,7 @@
 	"discover.popularRail.out": "Rilis",
 	"discover.popularRail.comingDay": "Segera",
 	"discover.titleLibrary.turnShowOnHint": "Aktifkan acara ini untuk mulai mencari.",
+	"discover.titleLibrary.turnSeasonsOnHint": "Aktifkan musim yang Anda inginkan untuk mulai mencari.",
 	"discover.leftovers.reason.seasons_differ": "Hanya ditemukan lewat nomor TMDB dari aplikasi lama: pastikan ini serial yang sama, lalu cocokkan file-nya sendiri",
 	"discover.calListRows.downloading": "Mengunduh",
 	"discover.calListRows.needsAttention": "Perlu perhatian",

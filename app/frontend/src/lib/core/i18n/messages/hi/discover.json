@@ -793,6 +793,7 @@
 	"discover.popularRail.out": "रिलीज़",
 	"discover.popularRail.comingDay": "आने वाला",
 	"discover.titleLibrary.turnShowOnHint": "खोज शुरू करने के लिए शो चालू करें।",
+	"discover.titleLibrary.turnSeasonsOnHint": "खोज शुरू करने के लिए अपने चाहे सीज़न चालू करें।",
 	"discover.leftovers.reason.seasons_differ": "सिर्फ़ पुराने ऐप के TMDB नंबर से मिला: जाँच लें कि यह वही शो है, फिर फ़ाइल खुद मिलाएँ",
 	"discover.calListRows.downloading": "डाउनलोड हो रहा है",
 	"discover.calListRows.needsAttention": "ध्यान चाहिए",

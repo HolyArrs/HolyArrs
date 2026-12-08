@@ -793,6 +793,7 @@
 	"discover.popularRail.out": "Sale",
 	"discover.popularRail.comingDay": "Próximamente",
 	"discover.titleLibrary.turnShowOnHint": "Activa la serie para empezar a buscar.",
+	"discover.titleLibrary.turnSeasonsOnHint": "Activa las temporadas que quieras para empezar a buscar.",
 	"discover.leftovers.reason.seasons_differ": "Encontrada solo por el número de TMDB de la app antigua: comprueba que es la misma serie y luego asocia el archivo tú mismo",
 	"discover.calListRows.downloading": "Descargando",
 	"discover.calListRows.needsAttention": "Requiere atención",

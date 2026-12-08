@@ -793,6 +793,7 @@
 	"discover.popularRail.out": "Излази",
 	"discover.popularRail.comingDay": "Ускоро",
 	"discover.titleLibrary.turnShowOnHint": "Uključite seriju da bi pretraga počela.",
+	"discover.titleLibrary.turnSeasonsOnHint": "Uključite željene sezone da bi pretraga počela.",
 	"discover.leftovers.reason.seasons_differ": "Пронађена само по TMDB броју из старе апликације: проверите да ли је то иста серија, па сами упарите датотеку",
 	"discover.calListRows.downloading": "Преузима се",
 	"discover.calListRows.needsAttention": "Захтева пажњу",

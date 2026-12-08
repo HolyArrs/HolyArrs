@@ -793,6 +793,7 @@
 	"discover.popularRail.out": "Κυκλοφορεί",
 	"discover.popularRail.comingDay": "Έρχεται",
 	"discover.titleLibrary.turnShowOnHint": "Ενεργοποιήστε τη σειρά για να ξεκινήσει η αναζήτηση.",
+	"discover.titleLibrary.turnSeasonsOnHint": "Ενεργοποιήστε τις σεζόν που θέλετε για να ξεκινήσει η αναζήτηση.",
 	"discover.leftovers.reason.seasons_differ": "Βρέθηκε μόνο από τον αριθμό TMDB της παλιάς εφαρμογής: έλεγξε ότι είναι η ίδια σειρά και μετά αντιστοίχισε το αρχείο μόνος σου",
 	"discover.calListRows.downloading": "Λήψη",
 	"discover.calListRows.needsAttention": "Χρειάζονται προσοχή",

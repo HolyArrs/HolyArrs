@@ -793,6 +793,7 @@
 	"discover.popularRail.out": "Labas",
 	"discover.popularRail.comingDay": "Darating",
 	"discover.titleLibrary.turnShowOnHint": "I-on ang palabas para magsimulang maghanap.",
+	"discover.titleLibrary.turnSeasonsOnHint": "I-on ang mga season na gusto mo para magsimulang maghanap.",
 	"discover.leftovers.reason.seasons_differ": "Nahanap lang gamit ang TMDB number ng lumang app: tiyaking iisang palabas ito, saka ikaw mismo ang magtugma ng file",
 	"discover.calListRows.downloading": "Dina-download",
 	"discover.calListRows.needsAttention": "Kailangan ng pansin",
