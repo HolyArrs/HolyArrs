@@ -132,6 +132,21 @@ func (s *Sync) Watched() {
 	if was || !s.started.Load() {
 		return
 	}
+	s.kickAll()
+}
+
+// Refresh reads every client now, also one waiting out a widened retry, for
+// the Refresh button on the Downloads page. It does nothing when the reader
+// is not running.
+func (s *Sync) Refresh() {
+	if s == nil || !s.started.Load() {
+		return
+	}
+	s.kickAll()
+}
+
+// kickAll signals every poller, without blocking on a busy one.
+func (s *Sync) kickAll() {
 	s.mu.Lock()
 	ks := make([]chan struct{}, 0, len(s.kicks))
 	for _, k := range s.kicks {

@@ -27,3 +27,14 @@ describe('Downloads while the first read is on its way', () => {
 		expect(body).toContain('data-testid="page-loader"');
 	});
 });
+
+describe('the Refresh button in the Downloads toolbar', () => {
+	it('shows when the page can refresh, and says what it does', () => {
+		const body = render(DlSections, { props: { ...base, rows: [], onrefresh: () => {} } }).body;
+		expect(body).toContain('data-testid="tb-refresh-btn"');
+		expect(body).toContain('Read every Downloader now');
+	});
+	it('is left out when nothing can refresh', () => {
+		expect(render(DlSections, { props: { ...base, rows: [] } }).body).not.toContain('tb-refresh-btn');
+	});
+});

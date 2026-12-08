@@ -278,6 +278,31 @@ func TestSync_PollerPanicDegradesAndRecovers(t *testing.T) {
 	<-done
 }
 
+// Refresh must read every client at once, also while each one waits out a long wait, and must do nothing when the reader is not running.
+func TestSync_RefreshReadsNow(t *testing.T) {
+	fastTimers(t)
+	r := newRig(t, own(0.2))
+	r.s.Refresh()
+	time.Sleep(50 * time.Millisecond)
+	if n := r.client.listCount(); n != 0 {
+		t.Fatalf("%d calls from Refresh with the reader not started", n)
+	}
+	r.m.Active, r.m.Idle = time.Hour, time.Hour
+	ctx, cancel := context.WithCancel(context.Background())
+	done := make(chan struct{})
+	go func() { r.s.Around(ctx, func(ctx context.Context) { <-ctx.Done() }); close(done) }()
+	waitUntil(t, "a first read", func() bool { return r.client.listCount() >= 1 })
+	n := r.client.listCount()
+	time.Sleep(300 * time.Millisecond)
+	if r.client.listCount() != n {
+		t.Fatal("a read came without a Refresh, so the wait is not long")
+	}
+	r.s.Refresh()
+	waitUntil(t, "a read after Refresh", func() bool { return r.client.listCount() > n })
+	cancel()
+	<-done
+}
+
 // Safe mode never runs the loop, so the reader must make no call, Kick must do nothing, and the Manager must keep its own reads.
 func TestSync_NotStartedMakesNoCalls(t *testing.T) {
 	r := newRig(t, own(0.2))

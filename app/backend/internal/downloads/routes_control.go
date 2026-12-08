@@ -39,6 +39,7 @@ func (a *Web) downloadControlRoutes(m *http.ServeMux) {
 	m.HandleFunc("GET /api/v1/downloads/clients", a.downloadClients)
 	m.HandleFunc("POST /api/v1/downloads/pause-all", a.allAct(true))
 	m.HandleFunc("POST /api/v1/downloads/resume-all", a.allAct(false))
+	m.HandleFunc("POST /api/v1/downloads/refresh", a.refreshDownloads)
 	m.HandleFunc("PUT /api/v1/downloaders/{id}/speed-limit", a.speedLimit)
 	a.clientItemRoutes(m)
 	a.usenetRoutes(m)
@@ -342,6 +343,17 @@ func (a *Web) downloadClients(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	webserver.WriteJSON(w, http.StatusOK, map[string]any{"clients": out})
+}
+
+// refreshDownloads reads every Downloader now, including one waiting out a
+// slow retry. It answers at once; the new rows arrive through the usual live
+// update.
+func (a *Web) refreshDownloads(w http.ResponseWriter, r *http.Request) {
+	if a.DLSync != nil {
+		a.DLSync.Refresh()
+	}
+	a.Manager().Poke()
+	webserver.WriteJSON(w, http.StatusOK, map[string]any{"ok": true})
 }
 
 // allAct pauses or resumes everything in every Downloader that can.
