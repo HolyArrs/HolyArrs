@@ -90,6 +90,7 @@ func TestOneSourcePerSiteMigration(t *testing.T) {
 			"radarr 2 2 A (Prowlarr) A (Prowlarr);"},
 		{"SELECT kinds||' '||json_extract(extra,'$.old_app_id_radarr')||' '||json_extract(extra,'$.old_app_id_lidarr')||' '||json_extract(extra,'$.old_app_merged') FROM sources WHERE id = 5",
 			`["movie","music","tv"] 6 7 6,7;`},
+		{"SELECT count(*) FROM sqlite_master WHERE name = 'source_merges'", "0;"},
 		{"SELECT source_id FROM releases", "1;1;"},
 		{"SELECT source_id FROM source_calls", "1;1;"},
 		{"SELECT id FROM secrets ORDER BY id", "1;3;4;5;8;9;"},

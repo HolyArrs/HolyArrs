@@ -219,6 +219,11 @@ func (h *handler) shared(src domain.Source, p push, name string) sources.Input {
 		sides = append(sides, h.side)
 	}
 	in := p.input(kind, name)
+	// Another app's way to Prowlarr stays while this app's own is what it
+	// sent before, so two "Prowlarr Server" addresses never take turns.
+	if mine := src.Extra[bodyKey(h.side)]; src.URL != p.url && feedPath(src.URL) == feedPath(p.url) && (mine == "" || sentBy(h.side, mine).url == p.url) {
+		in.URL = src.URL
+	}
 	in.Kinds = kindsOf(sides)
 	cats := map[string][]int{}
 	for _, k := range in.Kinds {

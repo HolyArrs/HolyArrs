@@ -148,3 +148,5 @@ UPDATE sources SET name = m.dup_name, extra = json_set(sources.extra, '$.old_app
 FROM source_merges m
 WHERE sources.id = m.keep AND m.side = 'lidarr' AND sources.name = json_extract(sources.extra, '$.old_app_name')
     AND (m.dup_name <> m.dup_given OR (sources.name LIKE '% (shows)' OR sources.name LIKE '% (movies)' OR sources.name LIKE '% (music)') AND NOT (m.dup_name LIKE '% (shows)' OR m.dup_name LIKE '% (movies)' OR m.dup_name LIKE '% (music)'));
+
+DROP TABLE source_merges;

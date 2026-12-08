@@ -294,7 +294,7 @@ func TestOldAppProwlarrRules(t *testing.T) {
 	if got["name"] != "Both (Prowlarr)" || num(got["id"]) != sid {
 		t.Errorf("second side: %v %v, want Source %d", got["name"], got["id"], sid)
 	}
-	if src := f.mustSource(sid); !slices.Equal(src.Kinds, []string{"movie", "tv"}) || src.Name != "Both (Prowlarr)" {
+	if src := f.mustSource(sid); !slices.Equal(src.Kinds, []string{"movie", "tv"}) || src.Name != "Both (Prowlarr)" || src.URL != feed.URL+"/5/api" {
 		t.Errorf("joined: %v %q", src.Kinds, src.Name)
 	}
 	// The same name again on one side is refused, as the old apps do, never
@@ -326,6 +326,12 @@ func TestOldAppProwlarrRules(t *testing.T) {
 	}
 	if st, _, b := f.arr(f.sonarrKey, "DELETE", "/sonarr/api/v3/indexer/"+arrItoa(sid), ""); st != 200 {
 		t.Fatalf("delete: %d %s", st, b)
+	}
+	// A change from the movies app keeps the shows app's address.
+	rad["priority"] = 31
+	f.arrOK(f.radarrKey, "PUT", "/radarr/api/v3/indexer/"+arrItoa(sid), jsonOf(rad), 202)
+	if src := f.mustSource(sid); src.URL != feed.URL+"/5/api" || src.Priority != 31 {
+		t.Errorf("after a movies change: %s %d", src.URL, src.Priority)
 	}
 	// Removing one side keeps the Source for the other.
 	if src := f.mustSource(sid); !slices.Equal(src.Kinds, []string{"movie"}) {
