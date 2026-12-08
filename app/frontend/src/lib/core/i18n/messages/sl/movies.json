@@ -3,6 +3,7 @@
 	"movies.versions.removeFailed": "Različice ni bilo mogoče odstraniti",
 	"movies.versions.deleteFile": "Izbriši datoteko",
 	"movies.versions.deleteFileConfirm": "Izbrišem {name}? Gre v Nedavno izbrisano, od koder jo lahko obnoviš.",
+	"movies.versions.deleteForGoodConfirm": "Dokončno izbrišem {name}? Tega ni mogoče razveljaviti.",
 	"movies.versions.deleteFileFailed": "Datoteke ni bilo mogoče izbrisati",
 	"movies.versions.title": "Različice",
 	"movies.versions.showLess": "Prikaži manj",
@@ -42,5 +43,6 @@
 	"movies.versions.unprotectConfirm": "Odstranim zaščito z {label}? Boljša kopija jo lahko spet nadomesti.",
 	"movies.versions.editionChars": "Ni dovoljeno:",
 	"movies.versions.editionInvalid": "Te izdaje ni mogoče uporabiti. Naj bo kratka (črke s strešicami in nelatinične črke zavzamejo več prostora), izpusti zgoraj navedene znake in je ne končaj s piko.",
-	"movies.versions.editionDevice": "{name} je ime, ki ga Windows hrani za naprave, zato ga ni mogoče uporabiti. Vpiši drugega."
+	"movies.versions.editionDevice": "{name} je ime, ki ga Windows hrani za naprave, zato ga ni mogoče uporabiti. Vpiši drugega.",
+	"movies.versions.becomesMain": "{next} postane glavna različica."
 }

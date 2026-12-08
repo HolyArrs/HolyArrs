@@ -919,6 +919,7 @@
 	"downloads.pr.err.days": "ദിവസങ്ങൾ 0 മുതൽ 36500 വരെ.",
 	"downloads.pr.err.goodEnough": "മതിയായത് ഓണായ ഒരു ഘട്ടമായിരിക്കണം.",
 	"downloads.pr.err.inNever": "ഒരിക്കലുമില്ല എന്നതിൽ",
+	"downloads.pr.err.inKeep": "നിലനിർത്തുക എന്നതിൽ",
 	"downloads.pr.err.kindOnce": "ഓരോ തരവും ഒരിക്കൽ മാത്രം തിരഞ്ഞെടുക്കാം.",
 	"downloads.pr.err.kinds": "സിനിമകൾ, ഷോകൾ അല്ലെങ്കിൽ സംഗീതം തിരഞ്ഞെടുക്കുക.",
 	"downloads.pr.err.langOnce": "ഓരോ ഭാഷയും ഒരിക്കൽ മാത്രം തിരഞ്ഞെടുക്കാം.",

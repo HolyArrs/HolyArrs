@@ -1382,6 +1382,7 @@
 	"server.accounts.api-key-changed": "API ključ {label} je promijenjen",
 	"server.accounts.only-the-owner-and-admins-may-2": "samo prijavljeni vlasnik i administratori mogu promijeniti ključ",
 	"server.metadata.your-router-or-vpn-is-sending": "Tvoj ruter ili VPN šalje HolyArrs na lažnu adresu (198.18.x.x). To obično dolazi od Clasha ili Surgea. Dodaj {host} na njegov spisak direktnih veza.",
+	"server.metadata.your-router-or-vpn-is-sending-2": "Tvoj ruter ili VPN šalje HolyArrs na lažnu adresu (198.18.x.x). To obično dolazi od Clasha ili Surgea. Dodaj {host} na njegov spisak direktnih veza. Ako to ne pomogne, postavi HOLYARRS_ALLOW_FAKEIP=1 i ponovo pokreni HolyArrs.",
 	"server.mediaservers.send-enabled-true-label-holyarrs-askers": "pošalji {\"enabled\": true, \"label\": \"holyarrs\", \"askers\": false}",
 	"server.mediaservers.turn-on-label-requested-titles-first": "prvo uključi Označi tražene naslove",
 	"server.mediaservers.a-label-needs-1-to-64": "oznaka treba imati od 1 do 64 znaka",
@@ -2508,5 +2509,8 @@
 	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} odabira albuma još nema ovdje pa su preskočeni: {names}. Kad se pojave, postavi ih na stranici izvođača",
 	"server.subtitles.put-back-the-timing-of-from": "Vraćeno je vrijeme titla od prije ispravka sinhronizacije: {rel}",
 	"server.shows.keep-up-to-date-only-episodes": "{name}: drži ažurnim samo epizode koje imaš",
-	"server.library.send-kind-movie-show-or-music": "pošalji ?kind=movie, show ili music"
+	"server.library.deleted-for-good": "Trajno izbrisano: {path}",
+	"server.library.send-kind-movie-show-or-music": "pošalji ?kind=movie, show ili music",
+	"server.library.this-version-s-file-is-back": "datoteka ove verzije ponovo je na disku; prvo ponovo skeniraj naslov",
+	"server.library.version-library-folder-unread": "folder biblioteke ove verzije ne može se pročitati ili je prazan; provjeri je li njegov disk povezan"
 }

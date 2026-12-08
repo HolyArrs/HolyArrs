@@ -13,6 +13,8 @@
 	"settings.naming.holdingDays": "Hrani izbrisane datoteke (dni)",
 	"settings.naming.holdingTitle": "Izbrisane in zamenjane datoteke čakajo v .holyarrs-replaced znotraj svoje mape knjižnice, nato so trajno odstranjene.",
 	"settings.naming.holdingHint": "Izbrisane datoteke najprej čakajo v .holyarrs-replaced; 0 jih obdrži",
+	"settings.naming.deleteAtOnce": "Takoj izbriši datoteke",
+	"settings.naming.deleteAtOnceHint": "Izbrisane in nadomeščene datoteke se dokončno odstranijo, brez mape za zadržanje in brez razveljavitve",
 	"settings.naming.scanLimit": "Prebranih map na pregled knjižnice",
 	"settings.naming.scanLimitHint": "Večje knjižnice se pregledajo po delih",
 	"settings.naming.musicScanLimit": "Prebranih map izvajalcev na pregled glasbe",

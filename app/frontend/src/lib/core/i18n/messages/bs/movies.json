@@ -3,6 +3,7 @@
 	"movies.versions.removeFailed": "Verzija se nije mogla ukloniti",
 	"movies.versions.deleteFile": "Izbriši datoteku",
 	"movies.versions.deleteFileConfirm": "Izbrisati {name}? Ide u Nedavno izbrisano, odakle je možeš vratiti.",
+	"movies.versions.deleteForGoodConfirm": "Trajno izbrisati {name}? To se ne može poništiti.",
 	"movies.versions.deleteFileFailed": "Datoteku nije moguće izbrisati",
 	"movies.versions.title": "Verzije",
 	"movies.versions.showLess": "Prikaži manje",
@@ -42,5 +43,6 @@
 	"movies.versions.unprotectConfirm": "Ukloniti zaštitu s {label}? Bolja kopija opet će je moći zamijeniti.",
 	"movies.versions.editionChars": "Nije dopušteno:",
 	"movies.versions.editionInvalid": "Ovo izdanje nije moguće koristiti. Neka bude kratko (slova s dijakriticima i nelatinična slova zauzimaju više mjesta), izostavi znakove navedene gore i ne završavaj tačkom.",
-	"movies.versions.editionDevice": "Windows čuva naziv {name} za uređaje, pa ga nije moguće koristiti. Upiši neki drugi."
+	"movies.versions.editionDevice": "Windows čuva naziv {name} za uređaje, pa ga nije moguće koristiti. Upiši neki drugi.",
+	"movies.versions.becomesMain": "{next} postaje glavna verzija."
 }

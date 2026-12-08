@@ -3,6 +3,7 @@
 	"movies.versions.removeFailed": "Ezin izan da bertsioa kendu",
 	"movies.versions.deleteFile": "Ezabatu fitxategia",
 	"movies.versions.deleteFileConfirm": "{name} ezabatu? Berriki ezabatuak atalera doa, eta han leheneratu dezakezu.",
+	"movies.versions.deleteForGoodConfirm": "{name} betiko ezabatu? Ezin da desegin.",
 	"movies.versions.deleteFileFailed": "Ezin izan da fitxategia ezabatu",
 	"movies.versions.title": "Bertsioak",
 	"movies.versions.showLess": "Erakutsi gutxiago",
@@ -42,5 +43,6 @@
 	"movies.versions.unprotectConfirm": "{label} babesik gabe utzi? Kopia hobe batek berriro ordeztu dezake.",
 	"movies.versions.editionChars": "Ez da onartzen:",
 	"movies.versions.editionInvalid": "Edizio hori ezin da erabili. Labur idatzi (azentudun eta latindarrak ez diren letrek leku gehiago hartzen dute), kendu goian zerrendatutako karaktereak eta ez amaitu puntuarekin.",
-	"movies.versions.editionDevice": "{name} Windowsek gailuetarako gordetzen duen izena da, beraz ezin da erabili. Idatzi beste bat."
+	"movies.versions.editionDevice": "{name} Windowsek gailuetarako gordetzen duen izena da, beraz ezin da erabili. Idatzi beste bat.",
+	"movies.versions.becomesMain": "{next} bertsio nagusi bihurtzen da."
 }

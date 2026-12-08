@@ -919,6 +919,7 @@
 	"downloads.pr.err.days": "Dnevi so od 0 do 36500.",
 	"downloads.pr.err.goodEnough": "Dovolj dobro mora biti korak, ki je vklopljen.",
 	"downloads.pr.err.inNever": "v Nikoli",
+	"downloads.pr.err.inKeep": "v Ohrani",
 	"downloads.pr.err.kindOnce": "Vsako vrsto lahko izbereš enkrat.",
 	"downloads.pr.err.kinds": "Izberi filme, serije ali glasbo.",
 	"downloads.pr.err.langOnce": "Vsak jezik lahko izbereš enkrat.",

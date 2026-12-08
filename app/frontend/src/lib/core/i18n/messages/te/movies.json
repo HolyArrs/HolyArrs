@@ -3,6 +3,7 @@
 	"movies.versions.removeFailed": "వెర్షన్ తీసివేయలేకపోయాం",
 	"movies.versions.deleteFile": "ఫైల్ తొలగించు",
 	"movies.versions.deleteFileConfirm": "{name} తొలగించాలా? ఇది ఇటీవల తొలగించినవికి వెళ్తుంది, అక్కడ మీరు దాన్ని పునరుద్ధరించవచ్చు.",
+	"movies.versions.deleteForGoodConfirm": "{name} శాశ్వతంగా తొలగించాలా? దీన్ని అన్‌డు చేయలేరు.",
 	"movies.versions.deleteFileFailed": "ఫైల్ తొలగించలేకపోయాం",
 	"movies.versions.title": "వెర్షన్‌లు",
 	"movies.versions.showLess": "తక్కువ చూపించు",
@@ -42,5 +43,6 @@
 	"movies.versions.unprotectConfirm": "{label} నుండి రక్షణ తీసివేయాలా? మెరుగైన కాపీ మళ్ళీ దాన్ని భర్తీ చేయవచ్చు.",
 	"movies.versions.editionChars": "అనుమతించబడవు:",
 	"movies.versions.editionInvalid": "ఆ ఎడిషన్ వాడలేము. చిన్నగా ఉంచండి (యాస గుర్తులు మరియు లాటిన్ కాని అక్షరాలు ఎక్కువ స్థలం తీసుకుంటాయి), పైన చూపిన అక్షరాలు వదిలేయండి, మరియు చుక్కతో ముగించవద్దు.",
-	"movies.versions.editionDevice": "{name} అనేది Windows పరికరాల కోసం ఉంచుకునే పేరు, కాబట్టి వాడలేము. వేరేది టైప్ చేయండి."
+	"movies.versions.editionDevice": "{name} అనేది Windows పరికరాల కోసం ఉంచుకునే పేరు, కాబట్టి వాడలేము. వేరేది టైప్ చేయండి.",
+	"movies.versions.becomesMain": "{next} ప్రధాన వెర్షన్ అవుతుంది."
 }

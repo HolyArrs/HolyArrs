@@ -13,6 +13,8 @@
 	"settings.naming.holdingDays": "ഇല്ലാതാക്കിയ ഫയലുകൾ സൂക്ഷിക്കേണ്ട ദിവസങ്ങൾ",
 	"settings.naming.holdingTitle": "ഇല്ലാതാക്കിയതും മാറ്റിസ്ഥാപിച്ചതുമായ ഫയലുകൾ അവയുടെ ലൈബ്രറി ഫോൾഡറിലെ .holyarrs-replaced-ൽ കാത്തിരുന്ന ശേഷം സ്ഥിരമായി നീക്കം ചെയ്യും.",
 	"settings.naming.holdingHint": "ഇല്ലാതാക്കിയ ഫയലുകൾ ആദ്യം .holyarrs-replaced-ൽ കാത്തിരിക്കും; 0 എങ്കിൽ സൂക്ഷിക്കും",
+	"settings.naming.deleteAtOnce": "ഫയലുകൾ ഉടൻ ഇല്ലാതാക്കുക",
+	"settings.naming.deleteAtOnceHint": "ഇല്ലാതാക്കിയതും മാറ്റിയതുമായ ഫയലുകൾ സ്ഥിരമായി നീക്കം ചെയ്യും; ഹോൾഡിംഗ് ഫോൾഡറും പഴയപടിയാക്കലും ഇല്ല",
 	"settings.naming.scanLimit": "ഓരോ ലൈബ്രറി സ്കാനിലും വായിക്കുന്ന ഫോൾഡറുകൾ",
 	"settings.naming.scanLimitHint": "വലിയ ലൈബ്രറികൾ ഭാഗങ്ങളായി സ്കാൻ ചെയ്യും",
 	"settings.naming.musicScanLimit": "ഓരോ സംഗീത സ്കാനിലും വായിക്കുന്ന കലാകാരൻ ഫോൾഡറുകൾ",
