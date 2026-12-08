@@ -130,6 +130,11 @@ func (h *ModeHandlers) put(w http.ResponseWriter, r *http.Request) {
 			webserver.Fail(w, http.StatusBadRequest, modeHelp)
 			return
 		}
+		// The Docker spelling "own+extras" turns the switch on here too.
+		if in.Extras == nil && mode == ModeOwn && strings.Contains(strings.ToLower(*in.Mode), "extras") {
+			on := true
+			in.Extras = &on
+		}
 		if h.Modes.Locked() && mode != h.Modes.Current() {
 			webserver.Fail(w, http.StatusConflict, "Set by your Docker settings")
 			return
