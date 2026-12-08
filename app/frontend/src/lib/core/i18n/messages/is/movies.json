@@ -42,5 +42,6 @@
 	"movies.versions.unprotectConfirm": "Fjarlægja vörn af {label}? Betra eintak getur þá tekið stöðu þess aftur.",
 	"movies.versions.editionChars": "Ekki leyft:",
 	"movies.versions.editionInvalid": "Ekki er hægt að nota þessa útgáfu. Hafðu hana stutta (stafir með broddum og ólatneskir stafir taka meira pláss), slepptu táknunum sem talin eru upp hér að ofan og endaðu ekki á punkti.",
-	"movies.versions.editionDevice": "Windows tekur nafnið {name} frá fyrir tæki, svo ekki er hægt að nota það. Sláðu inn annað."
+	"movies.versions.editionDevice": "Windows tekur nafnið {name} frá fyrir tæki, svo ekki er hægt að nota það. Sláðu inn annað.",
+	"movies.versions.becomesMain": "{next} verður aðalafbrigðið."
 }

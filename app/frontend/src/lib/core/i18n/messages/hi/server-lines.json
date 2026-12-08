@@ -2508,5 +2508,7 @@
 	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} एल्बम विकल्प अभी यहाँ नहीं हैं, इसलिए छोड़े गए: {names}। जब वे दिखें, उन्हें कलाकार के पेज पर सेट करें",
 	"server.subtitles.put-back-the-timing-of-from": "{rel} की टाइमिंग सिंक ठीक करने से पहले जैसी वापस की गई",
 	"server.shows.keep-up-to-date-only-episodes": "{name}: सिर्फ़ आपके पास मौजूद एपिसोड अप-टू-डेट रखें",
-	"server.library.send-kind-movie-show-or-music": "?kind=movie, show या music भेजें"
+	"server.library.send-kind-movie-show-or-music": "?kind=movie, show या music भेजें",
+	"server.library.this-version-s-file-is-back": "इस वर्ज़न की फ़ाइल फिर से डिस्क पर है; पहले टाइटल को दोबारा स्कैन करें",
+	"server.library.version-library-folder-unread": "इस वर्ज़न का लाइब्रेरी फ़ोल्डर पढ़ा नहीं जा सकता या खाली है; जाँचें कि उसकी ड्राइव जुड़ी है"
 }

@@ -2508,5 +2508,7 @@
 	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} odabira albuma još nema ovdje pa su preskočeni: {names}. Kad se pojave, postavi ih na stranici izvođača",
 	"server.subtitles.put-back-the-timing-of-from": "Vraćeno je vrijeme titla od prije ispravka sinkronizacije: {rel}",
 	"server.shows.keep-up-to-date-only-episodes": "{name}: drži ažurnim samo epizode koje imate",
-	"server.library.send-kind-movie-show-or-music": "pošalji ?kind=movie, show ili music"
+	"server.library.send-kind-movie-show-or-music": "pošalji ?kind=movie, show ili music",
+	"server.library.this-version-s-file-is-back": "datoteka ove verzije opet je na disku; najprije ponovno skenirajte naslov",
+	"server.library.version-library-folder-unread": "mapa biblioteke ove verzije ne može se čitati ili je prazna; provjerite je li njezin disk spojen"
 }

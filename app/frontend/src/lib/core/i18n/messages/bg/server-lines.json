@@ -2508,5 +2508,7 @@
 	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} избора за албуми още ги няма тук, затова са пропуснати: {names}. Когато се появят, задай ги от страницата на изпълнителя",
 	"server.subtitles.put-back-the-timing-of-from": "Времето на {rel} е върнато както беше преди корекцията на синхрона",
 	"server.shows.keep-up-to-date-only-episodes": "{name}: „Поддържане актуално“ само за епизодите, които имате",
-	"server.library.send-kind-movie-show-or-music": "изпрати ?kind=movie, show или music"
+	"server.library.send-kind-movie-show-or-music": "изпрати ?kind=movie, show или music",
+	"server.library.this-version-s-file-is-back": "файлът на този вариант отново е на диска; първо сканирайте заглавието пак",
+	"server.library.version-library-folder-unread": "папката в библиотеката на този вариант не може да се прочете или е празна; проверете дали дискът ѝ е свързан"
 }

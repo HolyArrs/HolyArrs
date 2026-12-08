@@ -2508,5 +2508,7 @@
 	"server.migrate.album-choices-are-not-here-yet": "{d} ; {n} choix d'albums ne sont pas encore ici, ils ont donc été ignorés : {names}. Quand ils apparaissent, réglez-les sur la page de l'artiste",
 	"server.subtitles.put-back-the-timing-of-from": "Minutage de {rel} rétabli tel qu'avant la correction de synchronisation",
 	"server.shows.keep-up-to-date-only-episodes": "{name} : Tenir à jour seulement les épisodes que vous avez",
-	"server.library.send-kind-movie-show-or-music": "envoyez ?kind=movie, show ou music"
+	"server.library.send-kind-movie-show-or-music": "envoyez ?kind=movie, show ou music",
+	"server.library.this-version-s-file-is-back": "le fichier de cette version est de nouveau sur le disque ; analysez d'abord à nouveau le titre",
+	"server.library.version-library-folder-unread": "le dossier de bibliothèque de cette version est illisible ou vide ; vérifiez que son disque est connecté"
 }

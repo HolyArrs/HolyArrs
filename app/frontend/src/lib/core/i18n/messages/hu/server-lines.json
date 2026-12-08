@@ -2508,5 +2508,7 @@
 	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} albumválasztás még nincs itt, ezért kimaradt: {names}. Amikor megjelennek, állítsd be őket az előadó oldalán",
 	"server.subtitles.put-back-the-timing-of-from": "A(z) {rel} időzítése visszaállítva a szinkronjavítás előttire",
 	"server.shows.keep-up-to-date-only-episodes": "{name}: Naprakészen tartás csak a meglévő epizódoknál",
-	"server.library.send-kind-movie-show-or-music": "küldd: ?kind=movie, show vagy music"
+	"server.library.send-kind-movie-show-or-music": "küldd: ?kind=movie, show vagy music",
+	"server.library.this-version-s-file-is-back": "ennek a Változatnak a fájlja újra a lemezen van; előbb olvasd be újra a címet",
+	"server.library.version-library-folder-unread": "ennek a Változatnak a könyvtármappája nem olvasható vagy üres; ellenőrizd, hogy a meghajtója csatlakoztatva van"
 }

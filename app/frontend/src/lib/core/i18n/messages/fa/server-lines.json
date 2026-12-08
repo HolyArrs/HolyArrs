@@ -2508,5 +2508,7 @@
 	"server.migrate.album-choices-are-not-here-yet": "{d}؛ {n} انتخاب آلبوم هنوز اینجا نیست، پس رد شد: {names}. وقتی ظاهر شدند، آن‌ها را در صفحهٔ هنرمند تنظیم کن",
 	"server.subtitles.put-back-the-timing-of-from": "زمان‌بندی {rel} به پیش از اصلاح همگامی برگردانده شد",
 	"server.shows.keep-up-to-date-only-episodes": "{name}: به‌روز نگه داشتن فقط برای قسمت‌هایی که دارید",
-	"server.library.send-kind-movie-show-or-music": "?kind=movie، show یا music را بفرستید"
+	"server.library.send-kind-movie-show-or-music": "?kind=movie، show یا music را بفرستید",
+	"server.library.this-version-s-file-is-back": "فایل این نسخه دوباره روی دیسک است؛ ابتدا عنوان را دوباره اسکن کنید",
+	"server.library.version-library-folder-unread": "پوشه کتابخانه این نسخه خوانده نمی‌شود یا خالی است؛ مطمئن شوید درایو آن وصل است"
 }

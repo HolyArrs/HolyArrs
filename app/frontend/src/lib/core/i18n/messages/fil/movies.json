@@ -42,5 +42,6 @@
 	"movies.versions.unprotectConfirm": "Alisin ang proteksyon sa {label}? Maaari itong palitan muli ng mas magandang kopya.",
 	"movies.versions.editionChars": "Hindi pinapayagan:",
 	"movies.versions.editionInvalid": "Hindi magagamit ang edisyong iyon. Gawing maikli (mas malaki ang espasyong kinukuha ng mga letrang may tuldik at hindi Latin), huwag isama ang mga karakter na nakalista sa itaas, at huwag tapusin sa tuldok.",
-	"movies.versions.editionDevice": "Inilalaan ng Windows ang pangalang {name} para sa mga device, kaya hindi ito magagamit. Mag-type ng iba."
+	"movies.versions.editionDevice": "Inilalaan ng Windows ang pangalang {name} para sa mga device, kaya hindi ito magagamit. Mag-type ng iba.",
+	"movies.versions.becomesMain": "Magiging pangunahing Bersyon ang {next}."
 }

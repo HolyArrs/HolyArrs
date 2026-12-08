@@ -2508,5 +2508,7 @@
 	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} Albumauswahlen sind noch nicht hier und wurden übersprungen: {names}. Sobald sie erscheinen, lege sie auf der Künstlerseite fest",
 	"server.subtitles.put-back-the-timing-of-from": "Timing von {rel} auf den Stand vor der Synchronisationskorrektur zurückgesetzt",
 	"server.shows.keep-up-to-date-only-episodes": "{name}: Aktuell halten nur für Folgen, die du hast",
-	"server.library.send-kind-movie-show-or-music": "sende ?kind=movie, show oder music"
+	"server.library.send-kind-movie-show-or-music": "sende ?kind=movie, show oder music",
+	"server.library.this-version-s-file-is-back": "die Datei dieser Variante liegt wieder auf dem Datenträger; erst den Titel neu einlesen",
+	"server.library.version-library-folder-unread": "der Bibliotheksordner dieser Variante ist nicht lesbar oder leer; prüfe, ob sein Laufwerk verbunden ist"
 }

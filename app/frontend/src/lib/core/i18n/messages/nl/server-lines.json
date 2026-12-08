@@ -2508,5 +2508,7 @@
 	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} albumkeuzes zijn hier nog niet, dus ze zijn overgeslagen: {names}. Zodra ze verschijnen, stel ze in op de artiestpagina",
 	"server.subtitles.put-back-the-timing-of-from": "De timing van {rel} teruggezet naar die van vóór de synchronisatiecorrectie",
 	"server.shows.keep-up-to-date-only-episodes": "{name}: Actueel houden alleen voor afleveringen die je hebt",
-	"server.library.send-kind-movie-show-or-music": "stuur ?kind=movie, show of music"
+	"server.library.send-kind-movie-show-or-music": "stuur ?kind=movie, show of music",
+	"server.library.this-version-s-file-is-back": "het bestand van deze variant staat weer op schijf; scan eerst de titel opnieuw",
+	"server.library.version-library-folder-unread": "de bibliotheekmap van deze variant is niet leesbaar of leeg; controleer of de schijf is aangesloten"
 }

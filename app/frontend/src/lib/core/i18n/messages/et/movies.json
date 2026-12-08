@@ -42,5 +42,6 @@
 	"movies.versions.unprotectConfirm": "Kas eemaldada kaitse faililt {label}? Parem koopia võib selle taas asendada.",
 	"movies.versions.editionChars": "Pole lubatud:",
 	"movies.versions.editionInvalid": "Seda väljaannet ei saa kasutada. Hoidke see lühike (rõhumärkidega ja mittelatiinatähed võtavad rohkem ruumi), jätke välja ülal loetletud märgid ja ärge lõpetage punktiga.",
-	"movies.versions.editionDevice": "Windows hoiab nime {name} seadmete jaoks, seega ei saa seda kasutada. Sisestage mõni teine."
+	"movies.versions.editionDevice": "Windows hoiab nime {name} seadmete jaoks, seega ei saa seda kasutada. Sisestage mõni teine.",
+	"movies.versions.becomesMain": "Põhiversiooniks saab {next}."
 }

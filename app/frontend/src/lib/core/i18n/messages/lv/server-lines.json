@@ -2508,5 +2508,7 @@
 	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} albumu izvēles šeit vēl nav, tāpēc tās izlaistas: {names}. Kad tās parādās, iestati tās izpildītāja lapā",
 	"server.subtitles.put-back-the-timing-of-from": "Atjaunots laiks pirms sinhronizācijas labojuma: {rel}",
 	"server.shows.keep-up-to-date-only-episodes": "{name}: Uzturēt aktuālas tikai epizodes, kas jums ir",
-	"server.library.send-kind-movie-show-or-music": "sūtiet ?kind=movie, show vai music"
+	"server.library.send-kind-movie-show-or-music": "sūtiet ?kind=movie, show vai music",
+	"server.library.this-version-s-file-is-back": "šīs Versijas fails atkal ir diskā; vispirms vēlreiz skenējiet nosaukumu",
+	"server.library.version-library-folder-unread": "šīs Versijas bibliotēkas mapi nevar nolasīt vai tā ir tukša; pārbaudiet, vai tās disks ir pievienots"
 }

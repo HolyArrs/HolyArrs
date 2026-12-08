@@ -2508,5 +2508,7 @@
 	"server.migrate.album-choices-are-not-here-yet": "{d}; {n}টি অ্যালবাম পছন্দ এখনো এখানে নেই, তাই বাদ দেওয়া হয়েছে: {names}। সেগুলো এলে শিল্পীর পাতায় সেট করুন",
 	"server.subtitles.put-back-the-timing-of-from": "সিঙ্ক ঠিক করার আগের মতো {rel}-এর টাইমিং ফিরিয়ে আনা হয়েছে",
 	"server.shows.keep-up-to-date-only-episodes": "{name}: শুধু আপনার কাছে থাকা এপিসোড আপ-টু-ডেট রাখুন",
-	"server.library.send-kind-movie-show-or-music": "?kind=movie, show বা music পাঠান"
+	"server.library.send-kind-movie-show-or-music": "?kind=movie, show বা music পাঠান",
+	"server.library.this-version-s-file-is-back": "এই ভার্সনের ফাইল আবার ডিস্কে আছে; আগে টাইটেলটি আবার স্ক্যান করুন",
+	"server.library.version-library-folder-unread": "এই ভার্সনের লাইব্রেরি ফোল্ডার পড়া যাচ্ছে না বা সেটি খালি; এর ড্রাইভ সংযুক্ত আছে কিনা দেখুন"
 }

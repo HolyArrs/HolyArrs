@@ -42,5 +42,6 @@
 	"movies.versions.unprotectConfirm": "Да се премахне ли защитата от {label}? По-добро копие отново ще може да го замени.",
 	"movies.versions.editionChars": "Не се допускат:",
 	"movies.versions.editionInvalid": "Това издание не може да се използва. Направете го кратко (буквите с диакритици и нелатинските букви заемат повече място), без знаците, изброени по-горе, и без точка накрая.",
-	"movies.versions.editionDevice": "Windows пази името {name} за устройства, затова не може да се използва. Въведете друго."
+	"movies.versions.editionDevice": "Windows пази името {name} за устройства, затова не може да се използва. Въведете друго.",
+	"movies.versions.becomesMain": "„{next}“ става основният вариант."
 }

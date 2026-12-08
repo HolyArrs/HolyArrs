@@ -2508,5 +2508,7 @@
 	"server.migrate.album-choices-are-not-here-yet": "{d}· {n} επιλογές άλμπουμ δεν υπάρχουν ακόμα εδώ, οπότε παραλείφθηκαν: {names}. Μόλις εμφανιστούν, όρισέ τες στη σελίδα του καλλιτέχνη",
 	"server.subtitles.put-back-the-timing-of-from": "Ο χρονισμός του {rel} επανήλθε όπως ήταν πριν από τη διόρθωση συγχρονισμού",
 	"server.shows.keep-up-to-date-only-episodes": "{name}: Διατήρηση ενημερωμένου μόνο για τα επεισόδια που έχετε",
-	"server.library.send-kind-movie-show-or-music": "στείλε ?kind=movie, show ή music"
+	"server.library.send-kind-movie-show-or-music": "στείλε ?kind=movie, show ή music",
+	"server.library.this-version-s-file-is-back": "το αρχείο αυτής της παραλλαγής υπάρχει ξανά στον δίσκο· σαρώστε πρώτα ξανά τον τίτλο",
+	"server.library.version-library-folder-unread": "ο φάκελος βιβλιοθήκης αυτής της παραλλαγής δεν διαβάζεται ή είναι άδειος· ελέγξτε ότι ο δίσκος του είναι συνδεδεμένος"
 }

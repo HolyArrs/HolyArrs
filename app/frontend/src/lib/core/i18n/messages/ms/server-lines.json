@@ -2508,5 +2508,7 @@
 	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} pilihan album belum ada di sini, jadi dilangkau: {names}. Apabila ia muncul, tetapkannya di halaman artis",
 	"server.subtitles.put-back-the-timing-of-from": "Masa {rel} dikembalikan seperti sebelum pembetulan penyegerakan",
 	"server.shows.keep-up-to-date-only-episodes": "{name}: Kekalkan terkini hanya episod yang anda ada",
-	"server.library.send-kind-movie-show-or-music": "hantar ?kind=movie, show atau music"
+	"server.library.send-kind-movie-show-or-music": "hantar ?kind=movie, show atau music",
+	"server.library.this-version-s-file-is-back": "fail Versi ini ada pada cakera semula; imbas semula tajuk dahulu",
+	"server.library.version-library-folder-unread": "folder pustaka Versi ini tidak boleh dibaca atau kosong; pastikan pemacunya disambungkan"
 }

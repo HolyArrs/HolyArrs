@@ -42,5 +42,6 @@
 	"movies.versions.unprotectConfirm": "Зняти захист із {label}? Краща копія знову зможе його замінити.",
 	"movies.versions.editionChars": "Не можна використовувати:",
 	"movies.versions.editionInvalid": "Це видання використати не можна. Зробіть назву коротшою (літери з діакритикою та нелатинські літери займають більше місця), приберіть символи зі списку вище й не ставте крапку в кінці.",
-	"movies.versions.editionDevice": "Windows резервує ім'я {name} для пристроїв, тому його використати не можна. Введіть інше."
+	"movies.versions.editionDevice": "Windows резервує ім'я {name} для пристроїв, тому його використати не можна. Введіть інше.",
+	"movies.versions.becomesMain": "Основним стане Варіант {next}."
 }

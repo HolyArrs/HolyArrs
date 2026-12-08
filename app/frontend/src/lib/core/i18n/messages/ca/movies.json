@@ -42,5 +42,6 @@
 	"movies.versions.unprotectConfirm": "Vols treure la protecció de {label}? Una còpia millor podrà tornar-la a substituir.",
 	"movies.versions.editionChars": "No es permet:",
 	"movies.versions.editionInvalid": "Aquesta edició no es pot fer servir. Mantén-la curta (les lletres amb accent i no llatines ocupen més espai), deixa fora els caràcters indicats a dalt i no l'acabis amb un punt.",
-	"movies.versions.editionDevice": "Windows reserva el nom {name} per a dispositius, així que no es pot fer servir. Escriu-ne un altre."
+	"movies.versions.editionDevice": "Windows reserva el nom {name} per a dispositius, així que no es pot fer servir. Escriu-ne un altre.",
+	"movies.versions.becomesMain": "{next} passarà a ser la Versió principal."
 }

@@ -2508,5 +2508,7 @@
 	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} albumvalg er her ikke endnu, så de blev sprunget over: {names}. Når de dukker op, så indstil dem på kunstnerens side",
 	"server.subtitles.put-back-the-timing-of-from": "Satte timingen for {rel} tilbage til før synkroniseringsrettelsen",
 	"server.shows.keep-up-to-date-only-episodes": "{name}: Hold opdateret kun de episoder, du har",
-	"server.library.send-kind-movie-show-or-music": "send ?kind=movie, show eller music"
+	"server.library.send-kind-movie-show-or-music": "send ?kind=movie, show eller music",
+	"server.library.this-version-s-file-is-back": "filen til denne Version ligger på disken igen; scan titlen igen først",
+	"server.library.version-library-folder-unread": "biblioteksmappen til denne Version kan ikke læses eller er tom; kontrollér at drevet er tilsluttet"
 }

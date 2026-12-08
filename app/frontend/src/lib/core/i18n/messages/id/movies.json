@@ -42,5 +42,6 @@
 	"movies.versions.unprotectConfirm": "Hapus perlindungan dari {label}? Salinan yang lebih baik dapat menggantikannya lagi.",
 	"movies.versions.editionChars": "Tidak boleh:",
 	"movies.versions.editionInvalid": "Edisi itu tidak dapat dipakai. Buat singkat (huruf beraksen dan non-Latin memakan lebih banyak ruang), jangan pakai karakter yang tercantum di atas, dan jangan akhiri dengan titik.",
-	"movies.versions.editionDevice": "Windows memakai nama {name} untuk perangkat, jadi tidak dapat dipakai. Ketik nama lain."
+	"movies.versions.editionDevice": "Windows memakai nama {name} untuk perangkat, jadi tidak dapat dipakai. Ketik nama lain.",
+	"movies.versions.becomesMain": "{next} menjadi Versi utama."
 }

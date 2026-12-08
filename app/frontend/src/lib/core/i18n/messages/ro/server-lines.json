@@ -2508,5 +2508,7 @@
 	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} alegeri de album nu sunt încă aici, așa că au fost omise: {names}. Când apar, setează-le pe pagina artistului",
 	"server.subtitles.put-back-the-timing-of-from": "S-a readus sincronizarea pentru {rel} de dinainte de repararea sincronizării",
 	"server.shows.keep-up-to-date-only-episodes": "{name}: Ține la zi doar episoadele pe care le ai",
-	"server.library.send-kind-movie-show-or-music": "trimite ?kind=movie, show sau music"
+	"server.library.send-kind-movie-show-or-music": "trimite ?kind=movie, show sau music",
+	"server.library.this-version-s-file-is-back": "fișierul acestei Versiuni este din nou pe disc; scanează mai întâi titlul din nou",
+	"server.library.version-library-folder-unread": "folderul de bibliotecă al acestei Versiuni nu poate fi citit sau este gol; verifică dacă unitatea lui este conectată"
 }

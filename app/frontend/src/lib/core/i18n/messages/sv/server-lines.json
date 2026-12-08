@@ -2508,5 +2508,7 @@
 	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} albumval finns inte här än, så de hoppades över: {names}. När de dyker upp kan du ställa in dem på artistsidan",
 	"server.subtitles.put-back-the-timing-of-from": "Återställde tajmingen för {rel} till före synkjusteringen",
 	"server.shows.keep-up-to-date-only-episodes": "{name}: Håll uppdaterad bara de avsnitt du har",
-	"server.library.send-kind-movie-show-or-music": "skicka ?kind=movie, show eller music"
+	"server.library.send-kind-movie-show-or-music": "skicka ?kind=movie, show eller music",
+	"server.library.this-version-s-file-is-back": "filen för den här Versionen finns på disken igen; skanna om titeln först",
+	"server.library.version-library-folder-unread": "biblioteksmappen för den här Versionen går inte att läsa eller är tom; kontrollera att enheten är ansluten"
 }

@@ -42,5 +42,6 @@
 	"movies.versions.unprotectConfirm": "Retirer la protection de {label} ? Une meilleure copie pourra de nouveau la remplacer.",
 	"movies.versions.editionChars": "Interdit :",
 	"movies.versions.editionInvalid": "Cette édition ne peut pas être utilisée. Gardez-la courte (les lettres accentuées et non latines prennent plus de place), évitez les caractères listés ci-dessus et ne terminez pas par un point.",
-	"movies.versions.editionDevice": "Windows réserve le nom {name} aux périphériques, il ne peut donc pas être utilisé. Saisissez-en un autre."
+	"movies.versions.editionDevice": "Windows réserve le nom {name} aux périphériques, il ne peut donc pas être utilisé. Saisissez-en un autre.",
+	"movies.versions.becomesMain": "{next} devient la version principale."
 }

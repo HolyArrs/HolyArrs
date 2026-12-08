@@ -42,5 +42,6 @@
 	"movies.versions.unprotectConfirm": "{label} की सुरक्षा हटाएं? कोई बेहतर कॉपी इसकी जगह फिर से ले सकेगी।",
 	"movies.versions.editionChars": "अनुमति नहीं:",
 	"movies.versions.editionInvalid": "यह एडिशन इस्तेमाल नहीं किया जा सकता। इसे छोटा रखें (उच्चारण चिह्न वाले और गैर-लैटिन अक्षर ज़्यादा जगह लेते हैं), ऊपर सूचीबद्ध वर्ण न रखें और अंत में बिंदु न लगाएँ।",
-	"movies.versions.editionDevice": "Windows {name} नाम को डिवाइस के लिए रखता है, इसलिए इसे इस्तेमाल नहीं किया जा सकता। कोई दूसरा नाम लिखें।"
+	"movies.versions.editionDevice": "Windows {name} नाम को डिवाइस के लिए रखता है, इसलिए इसे इस्तेमाल नहीं किया जा सकता। कोई दूसरा नाम लिखें।",
+	"movies.versions.becomesMain": "{next} मुख्य वर्ज़न बन जाएगा।"
 }

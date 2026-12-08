@@ -79,7 +79,11 @@
 	}
 
 	export async function remove(v: VersionView) {
-		if (!(await ask(t('movies.versions.stopConfirm', { label: v.label }), { yes: t('ui.ask.remove'), danger: true }))) return;
+		// The server hands Main to the oldest Version holding a file, else the oldest.
+		const rest = title.versions.filter((o) => o.id !== v.id).sort((a, b) => a.id - b.id);
+		const next = v.main ? (rest.find((o) => { const f = slotOf(o)?.file; return f && f.State !== 'missing'; }) ?? rest[0]) : undefined;
+		const question = t('movies.versions.stopConfirm', { label: v.label }) + (next ? ` ${t('movies.versions.becomesMain', { next: next.label })}` : '');
+		if (!(await ask(question, { yes: t('ui.ask.remove'), danger: true }))) return;
 		try {
 			await api.del(`/titles/${title.id}/versions/${v.id}`);
 			await onchange();
@@ -158,7 +162,7 @@
 			relink: { label: t('mediafiles.copy.relink'), icon: 'folder', onselect: () => relinker?.open(v) },
 			remove: { label: t('movies.versions.remove', { label: v.label }), icon: 'trash', destructive: true, onselect: () => remove(v) }
 		};
-		return copyActions(v, file).map((a) => items[a]);
+		return copyActions(v, file, title.versions.length > 1).map((a) => items[a]);
 	}
 
 	const slotOf = (v: VersionView) => title.slots.find((s) => s.version_id === v.id);

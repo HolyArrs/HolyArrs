@@ -42,5 +42,6 @@
 "movies.versions.unprotectConfirm": "Odstrániť ochranu z {label}? Lepšia kópia ju bude môcť znova nahradiť.",
 "movies.versions.editionChars": "Nepovolené:",
 "movies.versions.editionInvalid": "Túto edíciu nemožno použiť. Nech je krátka (písmená s diakritikou a nelatinské písmená zaberajú viac miesta), vynechajte znaky uvedené vyššie a nekončite bodkou.",
-"movies.versions.editionDevice": "Názov {name} si Windows vyhradzuje pre zariadenia, takže ho nemožno použiť. Zadajte iný."
+"movies.versions.editionDevice": "Názov {name} si Windows vyhradzuje pre zariadenia, takže ho nemožno použiť. Zadajte iný.",
+	"movies.versions.becomesMain": "Hlavnou Verziou sa stane {next}."
 }

@@ -42,5 +42,6 @@
 	"movies.versions.unprotectConfirm": "Gỡ bảo vệ khỏi {label}? Một bản sao tốt hơn có thể thay thế nó trở lại.",
 	"movies.versions.editionChars": "Không cho phép:",
 	"movies.versions.editionInvalid": "Không dùng được ấn bản này. Hãy giữ ngắn (chữ có dấu và chữ không phải Latin chiếm nhiều chỗ hơn), bỏ các ký tự nêu ở trên và đừng kết thúc bằng dấu chấm.",
-	"movies.versions.editionDevice": "Windows dành tên {name} cho thiết bị nên không dùng được. Hãy nhập tên khác."
+	"movies.versions.editionDevice": "Windows dành tên {name} cho thiết bị nên không dùng được. Hãy nhập tên khác.",
+	"movies.versions.becomesMain": "{next} sẽ thành Phiên bản chính."
 }

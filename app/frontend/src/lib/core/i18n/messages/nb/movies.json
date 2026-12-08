@@ -42,5 +42,6 @@
 	"movies.versions.unprotectConfirm": "Fjerne beskyttelsen fra {label}? En bedre kopi kan da erstatte den igjen.",
 	"movies.versions.editionChars": "Ikke tillatt:",
 	"movies.versions.editionInvalid": "Den utgaven kan ikke brukes. Hold den kort (bokstaver med aksent og ikke-latinske bokstaver tar mer plass), la være å bruke tegnene oppført over, og ikke avslutt med punktum.",
-	"movies.versions.editionDevice": "Windows reserverer navnet {name} for enheter, så det kan ikke brukes. Skriv inn et annet."
+	"movies.versions.editionDevice": "Windows reserverer navnet {name} for enheter, så det kan ikke brukes. Skriv inn et annet.",
+	"movies.versions.becomesMain": "{next} blir hovedversjonen."
 }
