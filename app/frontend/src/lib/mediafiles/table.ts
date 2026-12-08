@@ -37,6 +37,8 @@ export interface FilterState {
 	series: number;
 	// Codec name, empty for any.
 	codec: string;
+	// Resolution class such as 1080p, empty for any.
+	resolution?: string;
 	// Only titles that still miss subtitles.
 	subs: boolean;
 	// Only titles anybody watched on a media server (owner and admins); ignored until that list is known.
@@ -59,6 +61,7 @@ export interface FilterCounts {
 	askers: Map<number, number>;
 	series: Map<number, number>;
 	codecs: Map<string, number>;
+	resolutions: Map<string, number>;
 	subs: number;
 	watched: number;
 }
@@ -83,7 +86,7 @@ export const columnSort: Partial<Record<ColumnId, SortKey>> = {
 	release: 'release', runtime: 'runtime', network: 'network', rules: 'rules', latest: 'next', score: 'score'
 };
 
-export const noFilter: FilterState = { status: 'all', kept: 'any', asker: 'anyone', series: 0, codec: '', subs: false, watched: false };
+export const noFilter: FilterState = { status: 'all', kept: 'any', asker: 'anyone', series: 0, codec: '', resolution: '', subs: false, watched: false };
 
 // The label is the column's words in the current language at the time the columns are built.
 const col = (id: ColumnId, width: string, on: boolean, numeric = false): Column => ({ id, label: tr(`mediafiles.col.${id}`), width, on, numeric });
@@ -285,6 +288,7 @@ function passesOtherFilters(t: TitleView, f: FilterState, ctx: FilterContext, sk
 	}
 	if (skip !== 'series' && f.series && ctx.seriesOf(t) !== f.series) return false;
 	if (skip !== 'codec' && f.codec && t.copy?.codec !== f.codec) return false;
+	if (skip !== 'resolution' && f.resolution && t.copy?.resolution !== f.resolution) return false;
 	if (skip !== 'subs' && f.subs && !ctx.subsMissing?.(t)) return false;
 	if (skip !== 'watched' && f.watched && ctx.watchedAnyone && !ctx.watchedAnyone(t)) return false;
 	return true;
@@ -307,6 +311,7 @@ export function filterCounts(ts: TitleView[], f: FilterState, ctx: FilterContext
 		askers: new Map(),
 		series: new Map(),
 		codecs: new Map(),
+		resolutions: new Map(),
 		subs: 0,
 		watched: 0
 	};
@@ -326,6 +331,7 @@ export function filterCounts(ts: TitleView[], f: FilterState, ctx: FilterContext
 			if (s) out.series.set(s, (out.series.get(s) ?? 0) + 1);
 		}
 		if (t.copy && passesOtherFilters(t, f, ctx, 'codec')) out.codecs.set(t.copy.codec, (out.codecs.get(t.copy.codec) ?? 0) + 1);
+		if (t.copy?.resolution && passesOtherFilters(t, f, ctx, 'resolution')) out.resolutions.set(t.copy.resolution, (out.resolutions.get(t.copy.resolution) ?? 0) + 1);
 		if (passesOtherFilters(t, f, ctx, 'subs') && ctx.subsMissing?.(t)) out.subs++;
 		if (passesOtherFilters(t, f, ctx, 'watched') && ctx.watchedAnyone?.(t)) out.watched++;
 	}
@@ -333,7 +339,7 @@ export function filterCounts(ts: TitleView[], f: FilterState, ctx: FilterContext
 }
 
 export function activeCount(f: FilterState): number {
-	return Number(f.status !== 'all') + Number(f.kept !== 'any') + Number(f.asker !== 'anyone') + Number(!!f.series) + Number(!!f.codec) + Number(!!f.subs) + Number(!!f.watched);
+	return Number(f.status !== 'all') + Number(f.kept !== 'any') + Number(f.asker !== 'anyone') + Number(!!f.series) + Number(!!f.codec) + Number(!!f.resolution) + Number(!!f.subs) + Number(!!f.watched);
 }
 
 export function savedKey(member: number | undefined, kind: string): string {

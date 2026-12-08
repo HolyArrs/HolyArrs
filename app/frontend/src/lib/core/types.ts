@@ -604,6 +604,8 @@ export interface TitleCopy {
 	file_id: number;
 	version_id: number;
 	codec: string;
+	// Inspected height class such as 1080p, or unknown.
+	resolution?: string;
 	container: string;
 	audio_languages: string[];
 	protected: boolean;

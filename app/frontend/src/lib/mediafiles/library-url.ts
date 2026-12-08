@@ -1,5 +1,5 @@
 // Reads the Library's filters from the page address; odd values fall back to the defaults.
-import { copyCodecs } from './copies.ts';
+import { copyCodecs, copyResolutions } from './copies.ts';
 import { filters, type Filter } from './library.ts';
 import type { FilterState, Kept } from './table.ts';
 
@@ -11,8 +11,10 @@ export function readFilter(p: Pick<URLSearchParams, 'get'>): FilterState {
 	// Codecs are known for movies only; subtitles for movies and TV shows (never Music).
 	const k = p.get('kind');
 	const codec = p.get('codec') ?? '';
+	const resolution = p.get('resolution') ?? '';
 	return {
 		codec: k === 'movie' && codec !== 'all' && (copyCodecs as readonly string[]).includes(codec) ? codec : '',
+		resolution: k === 'movie' && (copyResolutions as readonly string[]).includes(resolution) ? resolution : '',
 		subs: (k === 'movie' || k === 'show') && p.get('subs') === 'missing',
 		watched: k !== 'artist' && p.get('watched') === 'anyone',
 		status: filters.some(([f]) => f === status) ? status : 'all',

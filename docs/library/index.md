@@ -36,6 +36,10 @@ Open **Sort & filter**, pick a sort under **Sort by**, then **Ascending** or **D
 | Music | Status, Name, Progress, Added, Size, Next release |
 | The whole Library | Name, Year, Score, Added, Size |
 
+### Filtering movies by resolution
+
+With movies showing, **Sort & filter** has a **Resolution** group next to **Codec**, such as 2160p, 1080p and 720p. It reads the resolution HolyArrs found when it inspected each movie's main file, and each chip shows how many movies match under your other filters. Files that were not inspected, or whose size is not one of the listed classes, count as unknown. The group appears when the movies have more than one resolution. TV shows have no per-title file in this list, so they have no Resolution filter.
+
 ### Score
 
 **Score** is the members' average out of 10, shown with a ★. Highest comes first.

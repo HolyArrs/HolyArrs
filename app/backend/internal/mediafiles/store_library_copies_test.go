@@ -45,7 +45,7 @@ func addMovieCopy(t *testing.T, s *database.Store, name, codec, inspection strin
 		if _, err := database.Insert(tx, "versions", &version, database.System); err != nil {
 			return err
 		}
-		file = File{VersionID: version.ID, Protected: protected, SlotIDs: []int64{}, RelativePath: name + ".mkv", Size: 42, AddedAt: time.Now().UTC(), Quality: Quality{Codec: "av1"}, Languages: []string{}, MediaInfo: map[string]any{"inspection_status": inspection, "container": "matroska", "video_codec": codec, "audio_languages": []string{"ja", "en"}, "audio_tracks": 2, "audio_unknown": false}, Origin: "imported", PlacedBy: "move", Role: "main", State: "present"}
+		file = File{VersionID: version.ID, Protected: protected, SlotIDs: []int64{}, RelativePath: name + ".mkv", Size: 42, AddedAt: time.Now().UTC(), Quality: Quality{Codec: "av1"}, Languages: []string{}, MediaInfo: map[string]any{"inspection_status": inspection, "container": "matroska", "video_codec": codec, "resolution": "1080p", "audio_languages": []string{"ja", "en"}, "audio_tracks": 2, "audio_unknown": false}, Origin: "imported", PlacedBy: "move", Role: "main", State: "present"}
 		if _, err := database.Insert(tx, "files", &file, database.System); err != nil {
 			return err
 		}
@@ -137,13 +137,13 @@ func TestTitleCopiesGivesEachMovieItsMainFile(t *testing.T) {
 		t.Fatal(err)
 	}
 	a, ok := got[arrival.ID]
-	if !ok || a.FileID != af.ID || a.VersionID != av.ID || a.Codec != "hevc" || a.Container != "matroska" || !a.Protected {
+	if !ok || a.FileID != af.ID || a.VersionID != av.ID || a.Codec != "hevc" || a.Resolution != "1080p" || a.Container != "matroska" || !a.Protected {
 		t.Fatalf("arrival %+v (found %v)", a, ok)
 	}
 	if len(a.AudioLanguages) != 2 || a.AudioLanguages[0] != "ja" {
 		t.Fatalf("audio %#v", a.AudioLanguages)
 	}
-	if b := got[broken.ID]; b.Codec != "unknown" || b.AudioLanguages == nil {
+	if b := got[broken.ID]; b.Codec != "unknown" || b.Resolution != "unknown" || b.AudioLanguages == nil {
 		t.Fatalf("broken %+v", b)
 	}
 	scoped, err := TitleCopies(context.Background(), s.Read(), SelectTitleIDs([]Title{arrival}))

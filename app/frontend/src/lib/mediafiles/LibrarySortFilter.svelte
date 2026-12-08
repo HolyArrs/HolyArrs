@@ -5,7 +5,7 @@
 	import type { MenuItem } from '#lib/ui/Menu.svelte';
 	import SegmentedControl from '#lib/ui/SegmentedControl.svelte';
 	import { to } from '../core/paths.ts';
-	import { codecLabel } from './copies.ts';
+	import { codecLabel, resolutionLabel, copyResolutions } from './copies.ts';
 	import type { MovieCollection } from './collections.ts';
 	import { filters, type Kind } from './library.ts';
 	import { filterCounts, sortLabel, sortsFor, startDir, type FilterState, type SortDir, type SortKey } from './table.ts';
@@ -86,6 +86,12 @@
 			<h3 class="sf-h">{t('mediafiles.col.codec')}</h3>
 			<div class="sf-chips">
 				{#each [...counts.codecs].toSorted((a, b) => b[1] - a[1]) as [c, n] (c)}<Chip label={codecLabel(c)} count={n} selected={filter.codec === c} onclick={() => setFilter({ codec: filter.codec === c ? '' : c })} />{/each}
+			</div>
+		{/if}
+		{#if kind === 'movie' && (filter.resolution || [...counts.resolutions.keys()].filter((r) => r !== 'unknown').length > 1)}
+			<h3 class="sf-h">{t('library.stats.fact.resolution')}</h3>
+			<div class="sf-chips">
+				{#each [...counts.resolutions].toSorted((a, b) => copyResolutions.indexOf(a[0] as (typeof copyResolutions)[number]) - copyResolutions.indexOf(b[0] as (typeof copyResolutions)[number])) as [r, n] (r)}<Chip label={resolutionLabel(r)} count={n} selected={filter.resolution === r} onclick={() => setFilter({ resolution: filter.resolution === r ? '' : r })} />{/each}
 			</div>
 		{/if}
 		{#if (kind === 'movie' || kind === 'show') && subsTitles && (counts.subs || filter.subs)}

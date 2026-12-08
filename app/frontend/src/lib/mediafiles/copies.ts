@@ -102,6 +102,13 @@ export function languageName(code: string): string {
 	}
 }
 
+export const copyResolutions = ['2160p', '1080p', '720p', '576p', '480p', 'unknown'] as const;
+
+// The chip word for a resolution class; the listed ones read as they are.
+export function resolutionLabel(res: string): string {
+	return res === 'unknown' ? t('mediafiles.copies.unknown') : res;
+}
+
 // Unlisted codecs show in upper case.
 export function codecLabel(codec: string): string {
 	const labels: Record<string, string> = { unknown: t('mediafiles.copies.unknown'), h264: 'H.264', hevc: 'HEVC', av1: 'AV1', vp9: 'VP9', mpeg2: 'MPEG-2', xvid: 'Xvid', vc1: 'VC-1' };

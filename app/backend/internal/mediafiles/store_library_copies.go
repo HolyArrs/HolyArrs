@@ -21,6 +21,14 @@ const libraryCopyCodecSQL = `CASE
 	THEN lower(json_extract(f.media_info, '$.video_codec'))
 	ELSE 'unknown' END`
 
+// libraryCopyResolutionSQL is the file's inspected height class, or 'unknown'
+// for a file nobody read or one outside the listed classes.
+const libraryCopyResolutionSQL = `CASE
+	WHEN lower(coalesce(json_extract(f.media_info, '$.inspection_status'), '')) IN ('complete', 'partial')
+	 AND lower(coalesce(json_extract(f.media_info, '$.resolution'), '')) IN ('2160p', '1080p', '720p', '576p', '480p')
+	THEN lower(json_extract(f.media_info, '$.resolution'))
+	ELSE 'unknown' END`
+
 var (
 	ErrLibraryCopyFilter = errors.New("invalid Library copy filter")
 	ErrLibraryCopyStale  = errors.New("the selected Library copy changed or no longer exists")
@@ -297,6 +305,7 @@ type TitleCopy struct {
 	FileID         int64    `json:"file_id"`
 	VersionID      int64    `json:"version_id"`
 	Codec          string   `json:"codec"`
+	Resolution     string   `json:"resolution"`
 	Container      string   `json:"container"`
 	AudioLanguages []string `json:"audio_languages"`
 	Protected      bool     `json:"protected"`
@@ -305,7 +314,7 @@ type TitleCopy struct {
 // TitleCopies reads every movie's main file (the main Version first) in one query.
 func TitleCopies(ctx context.Context, db database.Lister, selection TitleSelection) (map[int64]TitleCopy, error) {
 	where, _, _ := libraryCopyWhere("")
-	rows, err := db.QueryContext(ctx, `SELECT t.id, f.id, v.id, `+libraryCopyCodecSQL+`,
+	rows, err := db.QueryContext(ctx, `SELECT t.id, f.id, v.id, `+libraryCopyCodecSQL+`, `+libraryCopyResolutionSQL+`,
 		coalesce(json_extract(f.media_info, '$.container'), ''), coalesce(json_extract(f.media_info, '$.audio_languages'), '[]'), f.protected
 		FROM files f JOIN versions v ON v.id=f.version_id JOIN titles t ON t.id=v.title_id WHERE `+where+selection.And("t.id")+`
 		ORDER BY t.id, v.is_main DESC, v.id, f.id`, selection.Args()...)
@@ -318,7 +327,7 @@ func TitleCopies(ctx context.Context, db database.Lister, selection TitleSelecti
 		var id int64
 		var c TitleCopy
 		var audio string
-		if err := rows.Scan(&id, &c.FileID, &c.VersionID, &c.Codec, &c.Container, &audio, &c.Protected); err != nil {
+		if err := rows.Scan(&id, &c.FileID, &c.VersionID, &c.Codec, &c.Resolution, &c.Container, &audio, &c.Protected); err != nil {
 			return nil, err
 		}
 		if _, ok := out[id]; ok {
