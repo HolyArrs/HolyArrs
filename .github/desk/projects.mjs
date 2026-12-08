@@ -21,6 +21,8 @@ export const isRelease = (m) => !!m && m.state === 'OPEN' && /^\d+\.\d+\.\d+$/.t
 // (its Issues view groups by Desk) and on the Roadmap only with a Roadmap value. Pull requests and issues in the other repos have no fields: they live
 // on the Dashboard by Status as before.
 export const MAIN_REPO = `${ORG}/HolyArrs`;
+// Small repos Luis handles himself: kept off both boards.
+export const OFF_BOARD_REPOS = new Set([`${ORG}/HolyArrs-Templates`, `${ORG}/.github`]);
 
 // Labels that say nothing about what part of HolyArrs a pull request touches.
 const NOT_AREA = new Set([...STAGES, '⚠️ Breaking', '⛔ Blocked', '🧩 Upstream', 'dependencies', 'javascript']);
@@ -50,6 +52,7 @@ export function prStatus(pr) {
 // fieldOnly: on the Roadmap, add the card but never set or move its Status.
 // The Dashboard Status always mirrors Desk, so issues and PRs group together.
 export function place(item) {
+  if (OFF_BOARD_REPOS.has(item.repo)) return { dashboard: null, roadmap: null, fieldOnly: false };
   // A closed issue whose Desk is still Reply is waiting on an answer: it stays on
   // the Dashboard with Status Reply, so the board can sort it to the top.
   if (item.closedReply) return { dashboard: 'Reply', roadmap: null, fieldOnly: false };
