@@ -25,6 +25,12 @@ Set up the folders, subtitles, audio and media server links that decide how your
 
 New install: start with [Library folders](folders.md). The shared-folder layout that keeps imports instant is in [Folders and hardlinks](../start/folders.md).
 
+## Opening a title
+
+In **Settings → My account → Preferences**, set **Open Library titles at** to **Library** to open a movie or TV show from the Library directly at its management controls. Titles with metadata open their Library tab; titles without it open at the Library section. The choice is saved on your account across devices.
+
+**Overview** is the default. This preference applies to links from the Library; titles opened from other pages keep their usual behavior. Music pages are unchanged. Returning to the Library keeps your filters.
+
 ## Sorting the Library
 
 Open **Sort & filter**, pick a sort under **Sort by**, then **Ascending** or **Descending** under **Order**. A title with no value for the sort stays at the bottom either way.
