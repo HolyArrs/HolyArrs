@@ -42,11 +42,15 @@ var (
 	reYear       = regexp.MustCompile(`^(19|20)\d\d$`)
 	reParenYear  = regexp.MustCompile(`\s\((19|20)\d\d\)(\s|$)`)
 	reBrackYear  = regexp.MustCompile(`\s\[((?:19|20)\d\d),([^\[\]]*)\]`)
-	reChannels   = regexp.MustCompile(`(?:^|[^0-9])([1-9]) ([01])(?:$|[^0-9])`)
-	reH26x       = regexp.MustCompile(`\b[hx] ?26([45])\b`)
-	reFix        = regexp.MustCompile(`^(proper|repack|rerip)(\d)?$`)
-	reArticle    = regexp.MustCompile(`^(.*), (The|A|An)$`)
-	reDDP        = regexp.MustCompile(`^(ddpa|ddp|dd\+|eac3|ac3|dd|dts|aac|truehd|flac|opus|mp3|lpcm)(\d)?$`)
+	// "(Carpenter,1982)", "(1982, Director)", "(2025-2026)": a year set off
+	// by a comma from words with no numbers, or a year range. Without the
+	// comma it is left alone: "(US 2005)", "(Remastered 2019)", "(12 May 2019)".
+	reParenYearMixed = regexp.MustCompile(`[\s.]\((?:([^()0-9]*),\s*((?:19|20)\d\d)|((?:19|20)\d\d)(?:\s*,([^()0-9]*)|\s*[-–]\s*(?:19|20)?\d\d))\)`)
+	reChannels       = regexp.MustCompile(`(?:^|[^0-9])([1-9]) ([01])(?:$|[^0-9])`)
+	reH26x           = regexp.MustCompile(`\b[hx] ?26([45])\b`)
+	reFix            = regexp.MustCompile(`^(proper|repack|rerip)(\d)?$`)
+	reArticle        = regexp.MustCompile(`^(.*), (The|A|An)$`)
+	reDDP            = regexp.MustCompile(`^(ddpa|ddp|dd\+|eac3|ac3|dd|dts|aac|truehd|flac|opus|mp3|lpcm)(\d)?$`)
 )
 
 // repostMarks follow the group at the end of a reposted name.
@@ -247,7 +251,7 @@ func Parse(name string, h Hints) Result {
 	}
 
 	// Known extensions at the end. A program extension after a video one hides a program.
-	sawExe := false
+	sawExe, tsOver := false, false
 	for {
 		i := strings.LastIndexByte(s, '.')
 		if i < 0 {
@@ -257,6 +261,10 @@ func Parse(name string, h Hints) Result {
 		switch {
 		case exeExt[ext]:
 			sawExe = true
+		case (ext == "ts" || ext == "m2ts") && (videoExt[strings.ToLower(s[strings.LastIndexByte(s[:i], '.')+1:i])] || s[i+1:] == ext):
+			// "x.mkv.ts" and a lower-case "x.ts" file (#1615): the ".ts" is an
+			// extension, not telesync; scene names write telesync as "TS".
+			tsOver = true
 		case videoExt[ext]:
 			if sawExe {
 				flags["double_extension"] = true
@@ -282,6 +290,16 @@ func Parse(name string, h Hints) Result {
 	if loc := reCRC.FindStringIndex(s); loc != nil {
 		s = s[:loc[0]]
 		flags["crc"] = true
+	}
+
+	// Such a bracket ends the title like "(2003)" (#1618): the year (the
+	// first of a range) is kept as "(YYYY)" and the words are read as tags.
+	// A name that already has a plain "(YYYY)" keeps that year.
+	if !reParenYear.MatchString(s) {
+		s = reParenYearMixed.ReplaceAllStringFunc(s, func(m string) string {
+			g := reParenYearMixed.FindStringSubmatch(m)
+			return strings.TrimRight(" ("+g[2]+g[3]+") "+strings.ReplaceAll(strings.TrimSpace(g[1]+g[4]), ",", " "), " ")
+		})
 	}
 
 	// A repost marker at the end is not the group: some posters send a scene
@@ -464,7 +482,7 @@ func Parse(name string, h Hints) Result {
 		// dash ("Title - 2003.avi") set it apart.
 		last := i+1 == len(toks)
 		// "*2005*": some anime names star the year.
-		if t := strings.Trim(toks[i], "*"); reYear.MatchString(t) && (!last || parenYear && i == titleUpTo || toks[i-1] == "-") {
+		if t := strings.Trim(toks[i], "*"); reYear.MatchString(t) && (!last || tsOver || parenYear && i == titleUpTo || toks[i-1] == "-") {
 			if y, _ := strconv.Atoi(t); y <= nextYear {
 				yearAt = i
 			}

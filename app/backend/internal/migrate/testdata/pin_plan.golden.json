@@ -106,7 +106,8 @@
               ],
               "devices": [
                 ""
-              ]
+              ],
+              "release_policy": "s"
             },
             "traits": [
               {
@@ -376,7 +377,8 @@
           },
           "file_rules": {
             "kind": "s",
-            "unkeep_deleted": true
+            "unkeep_deleted": true,
+            "look_again": true
           },
           "turn_down": {
             "kind": "s",

@@ -79,7 +79,7 @@
 	}
 
 	export async function remove(v: VersionView) {
-		if (!(await ask(t('movies.versions.stopConfirm', { label: v.label }), { yes: t('ui.ask.stop') }))) return;
+		if (!(await ask(t('movies.versions.stopConfirm', { label: v.label }), { yes: t('ui.ask.remove'), danger: true }))) return;
 		try {
 			await api.del(`/titles/${title.id}/versions/${v.id}`);
 			await onchange();
@@ -88,7 +88,7 @@
 		}
 	}
 
-	type DeletePlan = { held: unknown[]; kept: { why: string }[] };
+	type DeletePlan = { delete_at_once?: boolean; held: unknown[]; kept: { why: string }[] };
 
 	// Deletes one copy's file: the server plans it first, then, once confirmed, moves it to Recently deleted.
 	async function deleteFile(file: SlotFile) {
@@ -101,7 +101,7 @@
 				toasts.push(t('movies.versions.deleteFileFailed'), 'fail', { body: plan.kept[0]?.why ?? '' });
 				return;
 			}
-			if (!(await ask(t('movies.versions.deleteFileConfirm', { name }), { yes: t('movies.versions.deleteFile'), danger: true }))) return;
+			if (!(await ask(t(plan.delete_at_once ? 'movies.versions.deleteForGoodConfirm' : 'movies.versions.deleteFileConfirm', { name }), { yes: t('movies.versions.deleteFile'), danger: true }))) return;
 			await api.post(`/titles/${title.id}/delete`, { ...body, apply: true });
 			await onchange();
 		} catch (e) {

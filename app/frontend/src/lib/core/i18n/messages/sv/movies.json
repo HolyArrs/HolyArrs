@@ -1,8 +1,9 @@
 {
-	"movies.versions.stopConfirm": "Sluta hålla versionen {label} av den här filmen uppdaterad? Filer på disken rörs inte.",
+	"movies.versions.stopConfirm": "Ta bort versionen {label} av den här filmen? Filer på disken rörs inte.",
 	"movies.versions.removeFailed": "Det gick inte att ta bort versionen",
 	"movies.versions.deleteFile": "Radera fil",
 	"movies.versions.deleteFileConfirm": "Radera {name}? Den hamnar i Nyligen raderade, där du kan återställa den.",
+	"movies.versions.deleteForGoodConfirm": "Radera {name} permanent? Det går inte att ångra.",
 	"movies.versions.deleteFileFailed": "Det gick inte att radera filen",
 	"movies.versions.title": "Versioner",
 	"movies.versions.showLess": "Visa färre",
