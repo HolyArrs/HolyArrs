@@ -1071,7 +1071,7 @@ for (const [width, height] of [[1280, 800], [390, 844]] as const) {
 	});
 }
 
-// The Language Packs sheet: all 44 languages fit one desktop window without scrolling (4 across); phones scroll.
+// The Language Packs sheet: all 46 languages fit one desktop window without scrolling (4 across); phones scroll.
 const langCodes = ['ar', 'bg', 'bn', 'ca', 'cs', 'da', 'de', 'el', 'en', 'es', 'es-419', 'et', 'eu', 'fa', 'fi', 'fil', 'fr', 'he', 'hi', 'hr', 'hu', 'id', 'is', 'it', 'ja', 'ko', 'lt', 'lv', 'ms', 'nb', 'nl', 'pl', 'pt-br', 'pt-pt', 'ro', 'ru', 'sk', 'sr', 'sv', 'ta', 'th', 'tr', 'uk', 'vi', 'zh-cn', 'zh-tw'];
 for (const [width, height, fits] of [[1440, 900, true], [1280, 800, true], [390, 844, false]] as const) {
 	test(`plugins: Language Packs sheet at ${width}x${height}`, async ({ browser }) => {
