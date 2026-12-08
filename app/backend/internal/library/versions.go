@@ -492,7 +492,8 @@ func reallyGone(ctx context.Context, q database.Querier, folderID int64, paths [
 	if err := database.Get(ctx, q, "library_folders", folderID, &lf); err != nil {
 		return err
 	}
-	if entries, err := os.ReadDir(lf.Path); err != nil || len(entries) == 0 {
+	// One name is enough: a big folder is not listed while the database waits.
+	if !holdsSomething(lf.Path) {
 		return ErrFolderUnread
 	}
 	for _, p := range paths {
@@ -504,6 +505,17 @@ func reallyGone(ctx context.Context, q database.Querier, folderID int64, paths [
 		}
 	}
 	return nil
+}
+
+// holdsSomething says whether the folder can be read and has an entry.
+func holdsSomething(dir string) bool {
+	f, err := os.Open(dir)
+	if err != nil {
+		return false
+	}
+	defer f.Close()
+	names, _ := f.Readdirnames(1)
+	return len(names) > 0
 }
 
 // Clock is the service's time now.
