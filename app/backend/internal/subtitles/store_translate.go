@@ -45,8 +45,7 @@ func (s *Service) touchStopgap(ctx context.Context, id int64) {
 func stopgapsDue(ctx context.Context, db *sql.DB, limit int) ([]int64, error) {
 	set := ReadSettings(ctx, db)
 	rows, err := db.QueryContext(ctx, `SELECT file_id FROM subtitles WHERE place = 'beside' AND state = 'present' AND origin = 'fetched' AND made IS NOT NULL
-		AND file_id NOT IN (SELECT s.file_id FROM slots s JOIN items i ON i.id = s.item_id
-			WHERE s.file_id IS NOT NULL AND ((i.kind = 'movie' AND NOT ?) OR (i.kind = 'episode' AND NOT ?)))
+		AND file_id NOT IN (`+ofOffKinds+`)
 		GROUP BY file_id HAVING min(COALESCE(last_tried_at, saved_at, created_at)) <= ? ORDER BY min(COALESCE(last_tried_at, saved_at, created_at)) LIMIT ?`,
 		set.SearchMovies, set.SearchShows, database.FormatTime(now().Add(-stopgapRecheck)), limit)
 	if err != nil {
