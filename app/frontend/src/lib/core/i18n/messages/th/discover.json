@@ -793,6 +793,7 @@
 	"discover.popularRail.out": "ออกฉาย",
 	"discover.popularRail.comingDay": "เร็วๆ นี้",
 	"discover.titleLibrary.turnShowOnHint": "เปิดรายการนี้เพื่อเริ่มค้นหา",
+	"discover.titleLibrary.turnSeasonsOnHint": "เปิดซีซันที่ต้องการเพื่อเริ่มค้นหา",
 	"discover.leftovers.reason.seasons_differ": "พบจากหมายเลข TMDB ของแอปเดิมเท่านั้น: ตรวจดูว่าเป็นเรื่องเดียวกัน แล้วจับคู่ไฟล์เอง",
 	"discover.calListRows.downloading": "กำลังดาวน์โหลด",
 	"discover.calListRows.needsAttention": "ต้องดูแล",

@@ -793,6 +793,7 @@
 	"discover.popularRail.out": "上映",
 	"discover.popularRail.comingDay": "即將上映",
 	"discover.titleLibrary.turnShowOnHint": "開啟這部劇即可開始尋找。",
+	"discover.titleLibrary.turnSeasonsOnHint": "開啟你想要的季即可開始尋找。",
 	"discover.leftovers.reason.seasons_differ": "僅透過舊應用程式的 TMDB 編號找到：請確認是同一部劇，然後手動配對檔案",
 	"discover.calListRows.downloading": "下載中",
 	"discover.calListRows.needsAttention": "需要處理",

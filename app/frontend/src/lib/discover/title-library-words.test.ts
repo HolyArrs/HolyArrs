@@ -133,4 +133,14 @@ describe('emptySearchKey', () => {
 		expect(emptySearchKey({ job_ids: [] }, { kind: 'artist', keep_up_to_date: false })).toBe('shows.page.nothingToSearch');
 		expect(emptySearchKey({ job_ids: [] }, undefined)).toBe('shows.page.nothingToSearch');
 	});
+	it('says to turn seasons on when the show is on but only off seasons miss episodes', () => {
+		const se = (keep: boolean, have: number, number = 1) => ({ number, keep_up_to_date: keep, in_library: have, episodes: 10, not_out_yet: 0 });
+		const show = (seasons: ReturnType<typeof se>[]) => ({ kind: 'show', keep_up_to_date: true, show: { seasons } });
+		expect(emptySearchKey({ job_ids: [] }, show([se(false, 0), se(false, 3)]))).toBe('discover.titleLibrary.turnSeasonsOnHint');
+		expect(emptySearchKey({ job_ids: [] }, show([se(true, 10), se(false, 3)]))).toBe('discover.titleLibrary.turnSeasonsOnHint');
+		expect(emptySearchKey({ job_ids: [] }, show([se(true, 10), se(false, 10)]))).toBe('shows.page.nothingToSearch');
+		expect(emptySearchKey({ job_ids: [] }, show([]))).toBe('shows.page.nothingToSearch');
+		expect(emptySearchKey({ job_ids: [] }, show([se(false, 0, 0), se(true, 10)]))).toBe('shows.page.nothingToSearch');
+		expect(emptySearchKey({ job_ids: [] }, { ...show([se(false, 0)]), keep_up_to_date: false })).toBe('discover.titleLibrary.turnShowOnHint');
+	});
 });

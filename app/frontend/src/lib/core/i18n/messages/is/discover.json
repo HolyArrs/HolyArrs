@@ -793,6 +793,7 @@
 	"discover.popularRail.out": "Kemur út",
 	"discover.popularRail.comingDay": "Væntanlegt",
 	"discover.titleLibrary.turnShowOnHint": "Kveiktu á þáttaröðinni til að byrja að leita.",
+	"discover.titleLibrary.turnSeasonsOnHint": "Kveiktu á þáttaröðunum sem þú vilt til að byrja að leita.",
 	"discover.leftovers.reason.seasons_differ": "Fannst aðeins eftir TMDB-númeri gamla forritsins: athugaðu hvort þetta sé sami þátturinn og paraðu svo skrána sjálf(ur)",
 	"discover.calListRows.downloading": "Í niðurhali",
 	"discover.calListRows.needsAttention": "Þarfnast athygli",

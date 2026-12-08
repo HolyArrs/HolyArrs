@@ -793,6 +793,7 @@
 	"discover.popularRail.out": "Виходить",
 	"discover.popularRail.comingDay": "Незабаром",
 	"discover.titleLibrary.turnShowOnHint": "Увімкніть серіал, щоб почати пошук.",
+	"discover.titleLibrary.turnSeasonsOnHint": "Увімкніть потрібні сезони, щоб почати пошук.",
 	"discover.leftovers.reason.seasons_differ": "Знайдено лише за номером TMDB зі старого застосунку: перевірте, що це той самий серіал, потім зіставте файл самі",
 	"discover.calListRows.downloading": "Завантажується",
 	"discover.calListRows.needsAttention": "Потребує уваги",

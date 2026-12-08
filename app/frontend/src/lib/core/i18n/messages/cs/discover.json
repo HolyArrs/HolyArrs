@@ -793,6 +793,7 @@
 	"discover.popularRail.out": "Vychází",
 	"discover.popularRail.comingDay": "Brzy",
 	"discover.titleLibrary.turnShowOnHint": "Zapněte seriál, aby se začalo hledat.",
+	"discover.titleLibrary.turnSeasonsOnHint": "Zapněte řady, které chcete, aby se začalo hledat.",
 	"discover.leftovers.reason.seasons_differ": "Nalezeno jen podle čísla TMDB ze staré aplikace: zkontrolujte, že jde o stejný seriál, a pak soubor přiřaďte sami",
 	"discover.calListRows.downloading": "Stahuje se",
 	"discover.calListRows.needsAttention": "Vyžaduje pozornost",

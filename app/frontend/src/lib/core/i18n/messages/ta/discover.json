@@ -793,6 +793,7 @@
 	"discover.popularRail.out": "வெளியீடு",
 	"discover.popularRail.comingDay": "வருகிறது",
 	"discover.titleLibrary.turnShowOnHint": "தேடத் தொடங்க நிகழ்ச்சியை இயக்கவும்.",
+	"discover.titleLibrary.turnSeasonsOnHint": "தேடத் தொடங்க நீங்கள் விரும்பும் சீசன்களை இயக்கவும்.",
 	"discover.leftovers.reason.seasons_differ": "பழைய ஆப்பின் TMDB எண்ணால் மட்டுமே கண்டறியப்பட்டது: இது அதே நிகழ்ச்சிதானா என்று சரிபார்த்து, பிறகு கோப்பை நீங்களே பொருத்துங்கள்",
 	"discover.calListRows.downloading": "பதிவிறக்குகிறது",
 	"discover.calListRows.needsAttention": "கவனம் தேவை",

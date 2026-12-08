@@ -793,6 +793,7 @@
 	"discover.popularRail.out": "Julkaistaan",
 	"discover.popularRail.comingDay": "Tulossa",
 	"discover.titleLibrary.turnShowOnHint": "Laita sarja päälle, niin etsiminen alkaa.",
+	"discover.titleLibrary.turnSeasonsOnHint": "Laita haluamasi kaudet päälle, niin etsiminen alkaa.",
 	"discover.leftovers.reason.seasons_differ": "Löytyi vain vanhan sovelluksen TMDB-numerolla: tarkista, että se on sama sarja, ja yhdistä tiedosto sitten itse",
 	"discover.calListRows.downloading": "Ladataan",
 	"discover.calListRows.needsAttention": "Vaatii huomiota",

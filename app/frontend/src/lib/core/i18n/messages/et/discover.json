@@ -793,6 +793,7 @@
 	"discover.popularRail.out": "Ilmub",
 	"discover.popularRail.comingDay": "Tulekul",
 	"discover.titleLibrary.turnShowOnHint": "Lülita sari sisse, et otsimine algaks.",
+	"discover.titleLibrary.turnSeasonsOnHint": "Lülita soovitud hooajad sisse, et otsimine algaks.",
 	"discover.leftovers.reason.seasons_differ": "Leiti ainult vana rakenduse TMDB numbri järgi: kontrolli, et see on sama sari, ja seo siis fail ise",
 	"discover.calListRows.downloading": "Allalaadimisel",
 	"discover.calListRows.needsAttention": "Vajab tähelepanu",
