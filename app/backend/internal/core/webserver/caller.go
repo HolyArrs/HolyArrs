@@ -72,6 +72,10 @@ type Caller struct {
 	// PluginID names the plugin a request came from (Via "plugin"); its
 	// Scopes are then plugin scopes, which never match the key scopes.
 	PluginID string
+	// PageViewer marks a plugin page call made for the person who has the
+	// page open: their own role, permissions and age limit, with the
+	// plugin's scopes.
+	PageViewer bool
 }
 
 type callerKey struct{}
@@ -128,7 +132,7 @@ func RequireStrong(w http.ResponseWriter, r *http.Request) bool {
 
 // IsPlugin says the caller is a plugin's token. It holds scopes, not a
 // person's permissions, so a list its scope opens shows it every row.
-func (c Caller) IsPlugin() bool { return c.Via == "plugin" }
+func (c Caller) IsPlugin() bool { return c.Via == "plugin" && !c.PageViewer }
 
 // HasScope reports whether the request's key holds scope; a session or the
 // local network holds every scope. ScopeAll covers read, write and admin.

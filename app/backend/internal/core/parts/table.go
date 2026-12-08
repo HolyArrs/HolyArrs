@@ -121,6 +121,7 @@ var routeOwners = map[string]Owner{
 	"POST /api/v1/plugins/{id}/test-event":              Core,
 	"PUT /api/v1/plugins/{id}/test-versions":            Core,
 	"POST /api/v1/plugins/{id}/approve":                 Core,
+	"PUT /api/v1/plugins/{id}/pages/{page}":             Core,
 	"PUT /api/v1/plugins/{id}/owner-hosts":              Core,
 	"DELETE /api/v1/plugins/{id}":                       Core,
 	"GET /api/v1/plugins/{id}/settings":                 Core,
