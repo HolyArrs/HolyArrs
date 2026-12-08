@@ -34,6 +34,12 @@ describe('the Refresh button in the Downloads toolbar', () => {
 		expect(body).toContain('data-testid="tb-refresh-btn"');
 		expect(body).toContain('Read every Downloader now');
 	});
+	it('turns and says it is busy while a Refresh waits', () => {
+		const body = render(DlSections, { props: { ...base, rows: [], onrefresh: () => {}, refreshing: true } }).body;
+		const btn = body.match(/<button[^>]*tb-refresh-btn[^>]*>/)?.[0] ?? '';
+		expect(btn).toContain('busy');
+		expect(btn).toContain('aria-busy="true"');
+	});
 	it('is left out when nothing can refresh', () => {
 		expect(render(DlSections, { props: { ...base, rows: [] } }).body).not.toContain('tb-refresh-btn');
 	});

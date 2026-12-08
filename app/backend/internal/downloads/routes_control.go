@@ -345,12 +345,17 @@ func (a *Web) downloadClients(w http.ResponseWriter, r *http.Request) {
 	webserver.WriteJSON(w, http.StatusOK, map[string]any{"clients": out})
 }
 
+// refreshWait is the longest the Refresh button waits for the reads.
+const refreshWait = 10 * time.Second
+
 // refreshDownloads reads every Downloader now, including one waiting out a
-// slow retry. It answers at once; the new rows arrive through the usual live
-// update.
+// slow retry, and answers once those reads are done (at most refreshWait), so
+// the page's next read shows them.
 func (a *Web) refreshDownloads(w http.ResponseWriter, r *http.Request) {
 	if a.DLSync != nil {
-		a.DLSync.Refresh()
+		ctx, cancel := context.WithTimeout(r.Context(), refreshWait)
+		a.DLSync.Refresh(ctx)
+		cancel()
 	}
 	a.Manager().Poke()
 	webserver.WriteJSON(w, http.StatusOK, map[string]any{"ok": true})

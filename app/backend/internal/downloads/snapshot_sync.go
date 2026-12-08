@@ -64,6 +64,12 @@ type Sync struct {
 	kicks   map[int64]chan struct{}
 	pollers map[int64]context.CancelFunc
 	onNow   bool
+	// reads counts finished reads per client and readDone is closed after
+	// each one, so Refresh can wait for them. held marks a client stopped
+	// after a refused sign-in, which no kick reads.
+	reads    map[int64]uint64
+	readDone chan struct{}
+	held     map[int64]bool
 }
 
 // SnapshotManager is what the reader needs from Manager.
@@ -136,13 +142,52 @@ func (s *Sync) Watched() {
 }
 
 // Refresh reads every client now, also one waiting out a widened retry, for
-// the Refresh button on the Downloads page. It does nothing when the reader
-// is not running.
-func (s *Sync) Refresh() {
+// the Refresh button on the Downloads page, and returns once each has
+// finished that read or ctx ends. A client stopped after a refused sign-in is
+// not waited for. It does nothing when the reader is not running.
+func (s *Sync) Refresh(ctx context.Context) {
 	if s == nil || !s.started.Load() {
 		return
 	}
+	s.mu.Lock()
+	want := map[int64]uint64{}
+	for id := range s.kicks {
+		if !s.held[id] {
+			want[id] = s.reads[id]
+		}
+	}
+	s.mu.Unlock()
 	s.kickAll()
+	for {
+		s.mu.Lock()
+		left := false
+		for id, n := range want {
+			if s.kicks[id] != nil && !s.held[id] && s.reads[id] == n {
+				left = true
+				break
+			}
+		}
+		done := s.readDone
+		s.mu.Unlock()
+		if !left {
+			return
+		}
+		select {
+		case <-ctx.Done():
+			return
+		case <-done:
+		}
+	}
+}
+
+// noteRead records that one client finished a read and wakes Refresh.
+func (s *Sync) noteRead(id int64, held bool) {
+	s.mu.Lock()
+	s.reads[id]++
+	s.held[id] = held
+	close(s.readDone)
+	s.readDone = make(chan struct{})
+	s.mu.Unlock()
 }
 
 // kickAll signals every poller, without blocking on a busy one.
@@ -283,6 +328,9 @@ func (s *Sync) init() {
 	}
 	if s.pollers == nil {
 		s.pollers = map[int64]context.CancelFunc{}
+	}
+	if s.reads == nil {
+		s.reads, s.held, s.readDone = map[int64]uint64{}, map[int64]bool{}, make(chan struct{})
 	}
 	if s.persist == nil {
 		s.persist = &persister{db: s.DB, lines: s.Lines, now: s.now}
@@ -457,6 +505,9 @@ func (s *Sync) poll(ctx context.Context, id int64, kick chan struct{}) {
 		s.Store.SetFloor(id, every)
 		last = s.now()
 		err := s.read(ctx, d)
+		if ctx.Err() == nil {
+			s.noteRead(id, errors.Is(err, ErrAuth))
+		}
 		switch {
 		case err == nil:
 			fails = 0
@@ -475,6 +526,9 @@ func (s *Sync) poll(ctx context.Context, id int64, kick chan struct{}) {
 					return
 				}
 			}
+			s.mu.Lock()
+			s.held[id] = false
+			s.mu.Unlock()
 			wait = 0
 			continue
 		case ctx.Err() != nil:

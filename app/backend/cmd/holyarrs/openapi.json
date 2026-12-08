@@ -16608,8 +16608,13 @@
     },
     "/api/v1/downloads/refresh": {
       "post": {
-        "responses": {},
-        "summary": "",
+        "description": "Reads every Downloader right away, also one waiting out a slow retry, and answers once those reads are done (at most 10 seconds). One that refused the sign-in stays stopped and is not waited for.",
+        "responses": {
+          "200": {
+            "description": "Every Downloader has been read, or 10 seconds passed. The page's next read shows the new rows."
+          }
+        },
+        "summary": "Read every Downloader now",
         "x-holyarrs-part": "core",
         "x-holyarrs-permission": "signed_in",
         "x-holyarrs-scope": "write"
