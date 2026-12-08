@@ -59,17 +59,24 @@ func TestSearchBrowseSectionsAndCategory(t *testing.T) {
 	if _, ok := c["items"].([]any); !ok || c["name"] != "Action" {
 		t.Fatalf("category %v", c)
 	}
-	// Its cards carry the title's logo, as Explore's do (#1174).
+	// Its cards carry the title's logo, as Explore's do (#1174). The first ask
+	// queued the art filler, which may overwrite the seeded row until it is done.
 	first := c["items"].([]any)[0].(map[string]any)
-	if err := s.Write(context.Background(), func(tx *sql.Tx) error {
-		_, err := tx.Exec(`INSERT OR REPLACE INTO card_art (kind, tmdb_id, lang, art, logo, has_title, fetched_at) VALUES ('movie', ?, 'en', '', 'https://img/cat-logo.png', 0, ?)`, first["tmdb_id"], database.FormatTime(time.Now()))
-		return err
-	}); err != nil {
-		t.Fatal(err)
-	}
-	again := get("/api/v1/explore/browse/category?type=movies&id=action", 200)
-	if got := again["items"].([]any)[0].(map[string]any); got["card_logo"] != "https://img/cat-logo.png" {
-		t.Fatalf("category card %v has no logo", got)
+	for deadline := time.Now().Add(30 * time.Second); ; time.Sleep(100 * time.Millisecond) {
+		if err := s.Write(context.Background(), func(tx *sql.Tx) error {
+			_, err := tx.Exec(`INSERT OR REPLACE INTO card_art (kind, tmdb_id, lang, art, logo, has_title, fetched_at) VALUES ('movie', ?, 'en', '', 'https://img/cat-logo.png', 0, ?)`, first["tmdb_id"], database.FormatTime(time.Now()))
+			return err
+		}); err != nil {
+			t.Fatal(err)
+		}
+		again := get("/api/v1/explore/browse/category?type=movies&id=action", 200)
+		got := again["items"].([]any)[0].(map[string]any)
+		if got["card_logo"] == "https://img/cat-logo.png" {
+			break
+		}
+		if time.Now().After(deadline) {
+			t.Fatalf("category card %v has no logo", got)
+		}
 	}
 	get("/api/v1/explore/browse/category?type=movies&id=limited", 404)
 	get("/api/v1/explore/browse/category?type=movies&id=nope", 404)
