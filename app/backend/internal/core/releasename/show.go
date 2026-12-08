@@ -63,15 +63,17 @@ var (
 	reSeasonCyrFirst = regexp.MustCompile(`(?i)(?:^|[\s._/(\[-])(\d{1,2})[\s._-]*сезон(?:[^\p{L}]|$)`)
 	// Czech and Slovak put the number first: "4 série", "2.séria", "1.-3. série",
 	// "II. série", "3. řada", "2. sezóna".
-	reSeasonCzech = regexp.MustCompile(`(?i)(?:^|[\s._/(\[-])(\d{1,2}|(?-i:[IVX]{1,4}))(?:\.?\s?-\s?(\d{1,2}))?(\.)?[\s._]*(?:s[eé]ri[ea]|sez[oó]na|[řr]ada)(?:[^\p{L}\d]|$)`)
+	reSeasonCzech = regexp.MustCompile(`(?i)(?:^|[\s._/(\[-])(\d{1,2}|(?-i:[IVX]{1,4}))(?:\.?\s?-\s?|\.\s?(?:a|&|\+)\s?)?(\d{1,2})?(\.)?[\s._]*(s[eé]ri[ea]|sez[oó]na|[řr]ada)(?:[^\p{L}\d]|$)`)
 	// An episode after it: "05. díl", "díl 5", "epizoda 5", "časť 5", "- 05".
 	reCzechEp = regexp.MustCompile(`(?i)^[\s._]*(?:(?:-[\s._]*)?(\d{1,3})\.?[\s._]*(?:d[ií]l|epiz[oó]d[ay]?|[cč]as[tť])|(?:d[ií]l|epiz[oó]d[ay]?|[cč]as[tť])[\s._]*(\d{1,3})|-[\s._]*(\d{2,3}))(?:[^\p{L}\d]|$)`)
 	// A bare number after it, not "5.1" audio: "série 2" puts the number
 	// last, unless an ordinal dot came first ("2. série 05" is episode 5).
 	reCzechNum = regexp.MustCompile(`^[\s._]*(\d{1,2})(?:[\s_\[\]()]|$)`)
 	// Italian football: "Serie A", "Serie B".
-	reSerieAB = regexp.MustCompile(`^[\s._-]*[AB]\b`)
-	rePart    = regexp.MustCompile(`(?i)\b(?:Part|Pt)` + sep + `?(\d{1,2}|[IVX]{1,5}|one|two|three|four|five|six|seven|eight|nine|ten)\b`)
+	// "01-08", "E01-E08" after it: those episodes of the season.
+	reCzechEps = regexp.MustCompile(`(?i)^[\s._]*E?(\d{1,3})\s?-\s?E?(\d{1,3})(?:[^\p{L}\d]|$)`)
+	reSerieAB  = regexp.MustCompile(`^[\s._-]*[AB]\b`)
+	rePart     = regexp.MustCompile(`(?i)\b(?:Part|Pt)` + sep + `?(\d{1,2}|[IVX]{1,5}|one|two|three|four|five|six|seven|eight|nine|ten)\b`)
 )
 
 var roman = map[string]int{"ONE": 1, "TWO": 2, "THREE": 3, "FOUR": 4, "FIVE": 5, "SIX": 6, "SEVEN": 7, "EIGHT": 8, "NINE": 9, "TEN": 10, "I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6, "VII": 7, "VIII": 8, "IX": 9, "X": 10,
@@ -112,10 +114,21 @@ func czechSeason(s string) (showHit, int, int, bool) {
 	if reSerieAB.MatchString(rest) {
 		return showHit{}, 0, 0, false
 	}
+	// Without an ordinal dot, a Roman numeral ("Rocky II Serie") or a number
+	// before a plain "serie" ("Terminator 2 Serie") may be the title's own;
+	// it counts only after a dash or with the Czech spelling ("4 série").
+	dot, word := m[6] >= 0, strings.ToLower(s[m[8]:m[9]])
+	dashed := strings.HasSuffix(strings.TrimRight(s[:m[2]], " ._"), "-")
 	first := s[m[2]:m[3]]
 	a, err := strconv.Atoi(first)
 	if err != nil {
+		if !dot {
+			return showHit{}, 0, 0, false
+		}
 		a = roman[first]
+	}
+	if !dot && !dashed && strings.IndexFunc(word, func(r rune) bool { return r > 127 }) < 0 {
+		return showHit{}, 0, 0, false
 	}
 	b := a
 	if m[4] >= 0 {
@@ -126,6 +139,11 @@ func czechSeason(s string) (showHit, int, int, bool) {
 		return showHit{}, 0, 0, false
 	}
 	ep := -1
+	if e := reCzechEps.FindStringSubmatchIndex(rest); e != nil && len(sp) == 1 {
+		if eps := span(atoi(rest[e[2]:e[3]]), atoi(rest[e[4]:e[5]])); len(eps) > 1 && len(eps) <= 100 {
+			return episodeHit(sp[0], eps), m[2], end + e[1], true
+		}
+	}
 	if e := reCzechEp.FindStringSubmatchIndex(rest); e != nil {
 		for g := 2; g < 8; g += 2 {
 			if e[g] >= 0 {
