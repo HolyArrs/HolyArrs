@@ -13,6 +13,8 @@
 	"settings.naming.holdingDays": "Gelöschte Dateien behalten für (Tage)",
 	"settings.naming.holdingTitle": "Gelöschte und ersetzte Dateien warten in .holyarrs-replaced in ihrem Bibliotheksordner und werden dann endgültig entfernt.",
 	"settings.naming.holdingHint": "Gelöschte Dateien warten zuerst in .holyarrs-replaced; 0 behält sie",
+	"settings.naming.deleteAtOnce": "Dateien sofort löschen",
+	"settings.naming.deleteAtOnceHint": "Gelöschte und ersetzte Dateien werden endgültig entfernt, ohne Ordner für Zurückgehaltenes und ohne Rückgängig",
 	"settings.naming.scanLimit": "Ordner pro Bibliotheksscan",
 	"settings.naming.scanLimitHint": "Größere Bibliotheken werden in Teilen gescannt",
 	"settings.naming.musicScanLimit": "Künstlerordner pro Musikscan",

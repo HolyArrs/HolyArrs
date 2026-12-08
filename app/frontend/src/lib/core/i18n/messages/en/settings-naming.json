@@ -13,6 +13,8 @@
 	"settings.naming.holdingDays": "Keep deleted files for (days)",
 	"settings.naming.holdingTitle": "Deleted and replaced files wait in .holyarrs-replaced inside their Library folder, then are removed for good.",
 	"settings.naming.holdingHint": "Deleted files wait in .holyarrs-replaced first; 0 keeps them",
+	"settings.naming.deleteAtOnce": "Delete files at once",
+	"settings.naming.deleteAtOnceHint": "Deleted and replaced files are removed for good, with no holding folder and no undo",
 	"settings.naming.scanLimit": "Folders read per library scan",
 	"settings.naming.scanLimitHint": "Bigger Libraries scan in parts",
 	"settings.naming.musicScanLimit": "Artist folders read per music scan",

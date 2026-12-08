@@ -13,6 +13,8 @@
 	"settings.naming.holdingDays": "తొలగించిన ఫైల్‌లను ఉంచే రోజులు",
 	"settings.naming.holdingTitle": "తొలగించిన, మార్చిన ఫైల్‌లు వాటి లైబ్రరీ ఫోల్డర్‌లోని .holyarrs-replacedలో వేచి ఉండి, తర్వాత శాశ్వతంగా తీసివేయబడతాయి.",
 	"settings.naming.holdingHint": "తొలగించిన ఫైల్‌లు ముందు .holyarrs-replacedలో వేచి ఉంటాయి; 0 అయితే ఉంచుతుంది",
+	"settings.naming.deleteAtOnce": "ఫైల్‌లను వెంటనే తొలగించు",
+	"settings.naming.deleteAtOnceHint": "తొలగించిన, మార్చిన ఫైల్‌లు శాశ్వతంగా తీసివేయబడతాయి, హోల్డింగ్ ఫోల్డర్ లేదు, అన్‌డు లేదు",
 	"settings.naming.scanLimit": "ఒక లైబ్రరీ స్కాన్‌కు చదివే ఫోల్డర్‌లు",
 	"settings.naming.scanLimitHint": "పెద్ద లైబ్రరీలు భాగాలుగా స్కాన్ అవుతాయి",
 	"settings.naming.musicScanLimit": "ఒక సంగీతం స్కాన్‌కు చదివే కళాకారుల ఫోల్డర్‌లు",

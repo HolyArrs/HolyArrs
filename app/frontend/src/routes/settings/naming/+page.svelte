@@ -14,7 +14,7 @@
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 
 	let ns = $state<NamingSettings>({ file_pattern: '', folder_pattern: '', colon: 'smart', illegal: 'replace', rename_on_import: true, adopt_scan_limit: 5000, title_language: '' });
-	let fr = $state<FileRules>({ holding_days: 7, min_free_mb: 100, skip_free_space_check: false, unkeep_deleted_movies: false, unkeep_deleted_episodes: false, look_again_deleted_movies: false, look_again_deleted_episodes: false, id_files: 'off' });
+	let fr = $state<FileRules>({ holding_days: 7, delete_at_once: false, min_free_mb: 100, skip_free_space_check: false, unkeep_deleted_movies: false, unkeep_deleted_episodes: false, look_again_deleted_movies: false, look_again_deleted_episodes: false, id_files: 'off' });
 	let words = $state<Record<string, string>>({});
 	let example = $state('');
 	let exampleFolder = $state('');
@@ -139,7 +139,7 @@
 		try {
 			const n = await api.put<NamingView>('/settings/naming', { ...ns, adopt_scan_limit: scanLimit, music_adopt_scan_limit: musicLimit });
 			ns = n.naming;
-			fr = await api.put<FileRules>('/settings/files', { holding_days: days, min_free_mb: floor, skip_free_space_check: fr.skip_free_space_check, unkeep_deleted_movies: fr.unkeep_deleted_movies, unkeep_deleted_episodes: fr.unkeep_deleted_episodes, look_again_deleted_movies: fr.look_again_deleted_movies, look_again_deleted_episodes: fr.look_again_deleted_episodes, id_files: fr.id_files });
+			fr = await api.put<FileRules>('/settings/files', { holding_days: days, delete_at_once: fr.delete_at_once, min_free_mb: floor, skip_free_space_check: fr.skip_free_space_check, unkeep_deleted_movies: fr.unkeep_deleted_movies, unkeep_deleted_episodes: fr.unkeep_deleted_episodes, look_again_deleted_movies: fr.look_again_deleted_movies, look_again_deleted_episodes: fr.look_again_deleted_episodes, id_files: fr.id_files });
 			saved = snapshot();
 			toasts.push(t('settings.naming.saved'), 'ok');
 		} catch (err) {
@@ -215,6 +215,10 @@
 				<input id="holding-days" class="input narrow" type="number" min="0" max="3650" bind:value={fr.holding_days} />
 				<span class="hint" title={t('settings.naming.holdingTitle')}>{t('settings.naming.holdingHint')}</span>
 			</Field>
+			<label class="checkline">
+				<input id="delete-at-once" type="checkbox" bind:checked={fr.delete_at_once} />
+				<span><b>{t('settings.naming.deleteAtOnce')}</b><br /><span class="hint">{t('settings.naming.deleteAtOnceHint')}</span></span>
+			</label>
 			<!-- A file deleted outside HolyArrs: leave it, stop looking (the old apps' "unmonitor deleted"), or look for it again. -->
 			<Field id="deleted-movies" label={t('settings.naming.deletedMovies')} hint={t('settings.naming.deletedHint')}>
 				<select id="deleted-movies" class="input" value={deletedChoice(fr, 'movies')} onchange={(e) => (fr = withDeletedChoice(fr, 'movies', e.currentTarget.value as DeletedChoice))}>

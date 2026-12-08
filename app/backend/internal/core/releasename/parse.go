@@ -53,9 +53,6 @@ var (
 	reDDP            = regexp.MustCompile(`^(ddpa|ddp|dd\+|eac3|ac3|dd|dts|aac|truehd|flac|opus|mp3|lpcm)(\d)?$`)
 )
 
-// repostMarks follow the group at the end of a reposted name.
-var repostMarks = setOf("xpost", "obfuscated", "scrambled")
-
 // siteTags are sites whose tag ends a name in brackets.
 var siteTags = setOf("rarbg", "eztv", "ettv", "tgx", "yts")
 
@@ -124,17 +121,6 @@ var moreLangWords = map[string]string{
 // upperLangCodes count only when written in upper case ("CZ", not "cz"), so
 // a lower-case word in a name is never read as a language.
 var upperLangCodes = map[string]string{"LT": "lt", "CZ": "cs", "PL": "pl", "BG": "bg", "SK": "sk", "DE": "de"}
-
-// isLangWord says t (any case) is a language word or code.
-func isLangWord(t string) bool {
-	if _, ok := upperLangCodes[t]; ok {
-		return true
-	}
-	t = strings.ToLower(t)
-	_, a := langWords[t]
-	_, b := moreLangWords[t]
-	return a || b
-}
 
 var editions = []struct{ words, name string }{
 	{"directors cut", "Directors Cut"}, {"extended", "Extended"}, {"theatrical", "Theatrical"},
@@ -225,6 +211,9 @@ type ShowNumbers struct {
 	Absolute []int  `json:"absolute,omitempty"` // anime running numbers
 	Special  bool   `json:"special,omitempty"`  // season 0, episode 0, OVA
 	Conf     Conf   `json:"conf"`               // guess when a number may be something else
+	// Name is the episode name a single-episode name gives after its
+	// numbers ("Show.S07E13.Ultimatum.1080p": "Ultimatum"); "" when none.
+	Name string `json:"name,omitempty"`
 }
 
 // IsShow says whether the name is a show Release (any kind but movie).
@@ -303,6 +292,8 @@ func Parse(name string, h Hints) Result {
 	// name on with "-xpost" after the release group. Drop it so the group
 	// before it is read, and cut a CRC that follows the marker.
 	// "-Obfuscated" and "-Scrambled" are posting tools' marks of the same kind.
+	// A stray mark after the group ("-playWEB;") is not part of it.
+	s = strings.TrimRight(s, ";,!")
 	repost := false
 	for {
 		i := strings.LastIndexByte(s, '-')

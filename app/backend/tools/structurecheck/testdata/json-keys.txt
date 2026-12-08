@@ -519,7 +519,9 @@ default_pick_rules_id
 default_url
 defaults
 delay_profiles
+deleted
 deleteFiles
+delete_at_once
 delete_files
 deleted_at
 delivery
@@ -712,6 +714,7 @@ fail_dangerous
 fail_message
 failed
 failed_downloads
+failed_nothing_passes
 failure_count
 failures
 failures_24h
@@ -1374,6 +1377,7 @@ no_downloader
 no_file_lock
 no_file_lock_asked
 no_formats
+no_hardlink
 no_language_languages
 no_limit
 no_net_lock
@@ -1975,6 +1979,8 @@ sites_asked
 size
 sizeOnDisk
 size_bytes
+size_done
+size_left
 size_limits
 sizeleft
 skip

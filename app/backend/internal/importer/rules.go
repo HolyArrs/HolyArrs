@@ -16,7 +16,10 @@ import (
 
 // FileRules are the user settings for holding replaced files and free space.
 type FileRules struct {
-	HoldingDays        int  `json:"holding_days"`
+	HoldingDays int `json:"holding_days"`
+	// DeleteAtOnce removes a deleted or replaced File for good as soon as
+	// its move to the holding folder is recorded.
+	DeleteAtOnce       bool `json:"delete_at_once"`
 	MinFreeMB          int  `json:"min_free_mb"`
 	SkipFreeSpaceCheck bool `json:"skip_free_space_check"`
 	// UnkeepDeletedMovies and UnkeepDeletedEpisodes turn Keep up to date off
@@ -68,7 +71,7 @@ func (r FileRules) Validate() error {
 // ReadFileRules loads the saved rules, or the defaults.
 func ReadFileRules(ctx context.Context, db database.Lister) (FileRules, error) {
 	r := DefaultFileRules()
-	rows, err := db.QueryContext(ctx, "SELECT key, value FROM settings WHERE grp = 'where_files_go' AND key IN ('holding_days', 'min_free_mb', 'skip_free_space_check', 'unkeep_deleted_movies', 'unkeep_deleted_episodes', 'look_again_deleted_movies', 'look_again_deleted_episodes', 'id_files')")
+	rows, err := db.QueryContext(ctx, "SELECT key, value FROM settings WHERE grp = 'where_files_go' AND key IN ('holding_days', 'delete_at_once', 'min_free_mb', 'skip_free_space_check', 'unkeep_deleted_movies', 'unkeep_deleted_episodes', 'look_again_deleted_movies', 'look_again_deleted_episodes', 'id_files')")
 	if err != nil {
 		return r, err
 	}
@@ -84,6 +87,8 @@ func ReadFileRules(ctx context.Context, db database.Lister) (FileRules, error) {
 			if nerr == nil && n >= 0 && n <= 3650 {
 				r.HoldingDays = n
 			}
+		case "delete_at_once":
+			r.DeleteAtOnce = v == "true"
 		case "min_free_mb":
 			if nerr == nil && n >= 100 && n <= 1<<20 {
 				r.MinFreeMB = n
@@ -119,6 +124,7 @@ func SaveFileRules(ctx context.Context, s *database.Store, r FileRules, by domai
 	return s.Write(ctx, func(tx *sql.Tx) error {
 		now := database.FormatTime(time.Now())
 		for k, v := range map[string]string{"holding_days": strconv.Itoa(r.HoldingDays), "min_free_mb": strconv.Itoa(r.MinFreeMB),
+			"delete_at_once":        strconv.FormatBool(r.DeleteAtOnce),
 			"skip_free_space_check": strconv.FormatBool(r.SkipFreeSpaceCheck), "unkeep_deleted_movies": strconv.FormatBool(r.UnkeepDeletedMovies),
 			"unkeep_deleted_episodes": strconv.FormatBool(r.UnkeepDeletedEpisodes), "look_again_deleted_movies": strconv.FormatBool(r.LookAgainDeletedMovies),
 			"look_again_deleted_episodes": strconv.FormatBool(r.LookAgainDeletedEpisodes), "id_files": r.IDFiles} {

@@ -13,6 +13,8 @@
 	"settings.naming.holdingDays": "Gorde ezabatutako fitxategiak (egunak)",
 	"settings.naming.holdingTitle": "Ezabatutako eta ordeztutako fitxategiak .holyarrs-replaced karpetan itxaroten dute, liburutegiko karpetaren barruan, eta gero betiko kentzen dira.",
 	"settings.naming.holdingHint": "Ezabatutako fitxategiak lehenik .holyarrs-replaced karpetan itxaroten dute; 0k gorde egiten ditu",
+	"settings.naming.deleteAtOnce": "Ezabatu fitxategiak berehala",
+	"settings.naming.deleteAtOnceHint": "Ezabatutako eta ordeztutako fitxategiak betiko kentzen dira, atxikipen-karpetarik eta desegiterik gabe",
 	"settings.naming.scanLimit": "Liburutegi-eskaneatze bakoitzean irakurritako karpetak",
 	"settings.naming.scanLimitHint": "Liburutegi handiagoak zatika eskaneatzen dira",
 	"settings.naming.musicScanLimit": "Musika-eskaneatze bakoitzean irakurritako artista-karpetak",

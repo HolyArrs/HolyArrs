@@ -13,6 +13,8 @@
 	"settings.naming.holdingDays": "हटाई गई फ़ाइलें इतने दिन रखें (दिन)",
 	"settings.naming.holdingTitle": "हटाई और बदली गई फ़ाइलें अपने लाइब्रेरी फ़ोल्डर के अंदर .holyarrs-replaced में पड़ी रहती हैं, फिर हमेशा के लिए मिटा दी जाती हैं।",
 	"settings.naming.holdingHint": "हटाई गई फ़ाइलें पहले .holyarrs-replaced में रहती हैं; 0 का मतलब हमेशा रखना",
+	"settings.naming.deleteAtOnce": "फ़ाइलें तुरंत मिटाएँ",
+	"settings.naming.deleteAtOnceHint": "मिटाई और बदली गई फ़ाइलें हमेशा के लिए हट जाती हैं, बिना होल्डिंग फ़ोल्डर और बिना वापसी के",
 	"settings.naming.scanLimit": "हर लाइब्रेरी स्कैन में पढ़े जाने वाले फ़ोल्डर",
 	"settings.naming.scanLimitHint": "बड़ी लाइब्रेरी हिस्सों में स्कैन होती हैं",
 	"settings.naming.musicScanLimit": "हर संगीत स्कैन में पढ़े जाने वाले कलाकार फ़ोल्डर",

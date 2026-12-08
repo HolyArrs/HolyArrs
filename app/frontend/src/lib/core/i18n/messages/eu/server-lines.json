@@ -1382,6 +1382,7 @@
 	"server.accounts.api-key-changed": "{label} API gakoa aldatuta",
 	"server.accounts.only-the-owner-and-admins-may-2": "jabeak eta administratzaileek bakarrik alda dezakete gako bat, saioa hasita",
 	"server.metadata.your-router-or-vpn-is-sending": "Zure bideratzailea edo VPNa HolyArrs helbide faltsu batera bidaltzen ari da (198.18.x.x). Normalean Clash edo Surgetik dator. Gehitu {host} bere zerrenda zuzenera.",
+	"server.metadata.your-router-or-vpn-is-sending-2": "Zure bideratzailea edo VPNa HolyArrs helbide faltsu batera bidaltzen ari da (198.18.x.x). Normalean Clash edo Surgetik dator. Gehitu {host} bere zerrenda zuzenera. Horrek laguntzen ez badu, ezarri HOLYARRS_ALLOW_FAKEIP=1 eta berrabiarazi HolyArrs.",
 	"server.mediaservers.send-enabled-true-label-holyarrs-askers": "bidali {\"enabled\": true, \"label\": \"holyarrs\", \"askers\": false}",
 	"server.mediaservers.turn-on-label-requested-titles-first": "aktibatu lehenik Etiketatu eskatutako izenburuak",
 	"server.mediaservers.a-label-needs-1-to-64": "etiketa batek 1 eta 64 karaktere artean behar ditu",
@@ -2509,5 +2510,8 @@
 	"server.migrate.album-choices-are-not-here-yet": "{d}; oraindik hemen ez dauden {n} album-aukera saltatu dira: {names}. Agertzen direnean, ezarri artistaren orrian",
 	"server.subtitles.put-back-the-timing-of-from": "{rel} fitxategiaren denbora-sinkronizazioa leheneratu da Sinkronizazio-konponketaren aurrekora",
 	"server.shows.keep-up-to-date-only-episodes": "{name}: Eguneratuta mantendu dituzun atalak bakarrik",
-	"server.library.send-kind-movie-show-or-music": "bidali ?kind=movie, show edo music"
+	"server.library.deleted-for-good": "{path} betiko ezabatu da",
+	"server.library.send-kind-movie-show-or-music": "bidali ?kind=movie, show edo music",
+	"server.library.this-version-s-file-is-back": "bertsio honen fitxategia berriro diskoan dago; lehenik berreskaneatu titulua",
+	"server.library.version-library-folder-unread": "bertsio honen liburutegiko karpeta ezin da irakurri edo hutsik dago; egiaztatu bere unitatea konektatuta dagoela"
 }

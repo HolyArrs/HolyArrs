@@ -13,6 +13,8 @@
 	"settings.naming.holdingDays": "Simpan fail yang dipadam selama (hari)",
 	"settings.naming.holdingTitle": "Fail yang dipadam dan diganti menunggu dalam .holyarrs-replaced di dalam Folder pustaka mereka, kemudian dibuang selama-lamanya.",
 	"settings.naming.holdingHint": "Fail yang dipadam menunggu dalam .holyarrs-replaced dahulu; 0 mengekalkannya",
+	"settings.naming.deleteAtOnce": "Padam fail terus",
+	"settings.naming.deleteAtOnceHint": "Fail yang dipadam dan diganti dibuang secara kekal, tanpa folder simpanan dan tanpa buat asal",
 	"settings.naming.scanLimit": "Folder dibaca bagi setiap imbasan pustaka",
 	"settings.naming.scanLimitHint": "Pustaka yang lebih besar diimbas secara berperingkat",
 	"settings.naming.musicScanLimit": "Folder artis dibaca bagi setiap imbasan muzik",

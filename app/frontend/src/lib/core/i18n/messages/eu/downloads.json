@@ -919,6 +919,7 @@
 	"downloads.pr.err.days": "Egunak 0tik 36500era doaz.",
 	"downloads.pr.err.goodEnough": "Nahikoa onak aktibatuta dagoen urrats bat izan behar du.",
 	"downloads.pr.err.inNever": "Inoiz ez zerrendan",
+	"downloads.pr.err.inKeep": "Mantendu zerrendan",
 	"downloads.pr.err.kindOnce": "Mota bakoitza behin aukera daiteke.",
 	"downloads.pr.err.kinds": "Aukeratu filmak, telesailak edo musika.",
 	"downloads.pr.err.langOnce": "Hizkuntza bakoitza behin aukera daiteke.",

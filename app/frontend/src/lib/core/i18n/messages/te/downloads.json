@@ -919,6 +919,7 @@
 	"downloads.pr.err.days": "రోజులు 0 నుండి 36500 వరకు.",
 	"downloads.pr.err.goodEnough": "సరిపోతుంది ఆన్‌లో ఉన్న దశ అయి ఉండాలి.",
 	"downloads.pr.err.inNever": "ఎప్పుడూ వద్దులో",
+	"downloads.pr.err.inKeep": "ఉంచులో",
 	"downloads.pr.err.kindOnce": "ప్రతి రకాన్ని ఒకసారే ఎంచుకోవచ్చు.",
 	"downloads.pr.err.kinds": "సినిమాలు, షోలు లేదా సంగీతం ఎంచుకోండి.",
 	"downloads.pr.err.langOnce": "ప్రతి భాషను ఒకసారే ఎంచుకోవచ్చు.",

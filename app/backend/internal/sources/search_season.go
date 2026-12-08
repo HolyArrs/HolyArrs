@@ -68,7 +68,7 @@ func absoluteQuery(ti mediafiles.Title, ep *epSlot) (Query, bool) {
 	if name == "" {
 		name = ti.Name
 	}
-	return Query{TV: true, Title: fmt.Sprintf("%s %02d", name, ep.ref.Absolute)}, true
+	return Query{TV: true, Title: fmt.Sprintf("%s %02d", name, ep.ref.Absolute), running: ep.ref.Absolute}, true
 }
 
 // seasonNameQuery is the extra search for a season that has a name of its

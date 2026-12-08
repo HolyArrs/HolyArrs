@@ -294,7 +294,8 @@
 	.hdot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
 	.hdot:global(.paused) { background: var(--text-muted); }
 	.hdot:global(.held) { background: var(--wait); }
-	.hdot:global(.queued) { background: var(--info); }
+	.hdot:global(.go) { background: var(--info); }
+	.hdot:global(.queued) { background: var(--text-muted); }
 	.hdot.bad { background: var(--fail); }
 	.pt { gap: 3px; padding: 8px 0; }
 	.pt b { font: 600 17px / 1.25 var(--font-ui); letter-spacing: -0.01em; }

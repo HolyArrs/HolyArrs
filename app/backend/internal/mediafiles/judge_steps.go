@@ -279,6 +279,12 @@ func (v *Verdict) better(rel ReleaseFacts, rules PickRulesBody, cur *Current, id
 		v.add("better", "same_release", "fail", "the same release as the current file", 0)
 		return
 	}
+	// Before every way of being better: no step, fix or size makes up for a
+	// kept trait the new copy would lose.
+	if why := lostTrait(rel, rules.Keep, cur); why != "" {
+		v.add("better", "keeps_trait", "fail", "keep from the current file: "+why, 0)
+		return
+	}
 	n := len(v.Reasons)
 	v.betterStock(rel, rules, cur, idx, points, runtime)
 	if rel.PolicyUpgrade == "" || rel.PolicyReject != "" || !v.failed() {
@@ -385,6 +391,33 @@ func (v *Verdict) betterStock(rel ReleaseFacts, rules PickRulesBody, cur *Curren
 			v.add("better", "not_better", "fail", "not better than the current file", 0)
 		}
 	}
+}
+
+// lostTrait describes the first kept trait the current file has and the
+// Release does not, "" when none.
+func lostTrait(rel ReleaseFacts, keep []string, cur *Current) string {
+	if cur.parse == nil {
+		return ""
+	}
+	p := rel.Parse
+	if rel.Size > 0 {
+		p.Size = rel.Size
+	}
+	// A pack's per-episode check has not read the title into the Release.
+	if p.OriginalLanguage == "" {
+		p.OriginalLanguage = cur.parse.OriginalLanguage
+	}
+	if p.TitleYear == 0 {
+		p.TitleYear = cur.parse.TitleYear
+	}
+	for _, trait := range keep {
+		if has, why := traitMatches(trait, *cur.parse); !has {
+			continue
+		} else if ok, _ := traitMatches(trait, p); !ok {
+			return why
+		}
+	}
+	return ""
 }
 
 // FileUnderMin reports whether a File of this step and size is below the

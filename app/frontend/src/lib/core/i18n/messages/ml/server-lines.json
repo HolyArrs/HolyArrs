@@ -1382,6 +1382,7 @@
 	"server.accounts.api-key-changed": "API key {label} മാറ്റി",
 	"server.accounts.only-the-owner-and-admins-may-2": "സൈൻ ഇൻ ചെയ്ത ഉടമയ്ക്കും അഡ്മിനുകൾക്കും മാത്രമേ key മാറ്റാനാകൂ",
 	"server.metadata.your-router-or-vpn-is-sending": "നിങ്ങളുടെ റൂട്ടറോ VPN-ഓ HolyArrs-നെ ഒരു വ്യാജ വിലാസത്തിലേക്ക് (198.18.x.x) അയയ്ക്കുന്നു. ഇത് സാധാരണ Clash അല്ലെങ്കിൽ Surge-ൽ നിന്നാണ്. {host} അതിന്റെ direct ലിസ്റ്റിൽ ചേർക്കുക.",
+	"server.metadata.your-router-or-vpn-is-sending-2": "നിങ്ങളുടെ റൂട്ടറോ VPN-ഓ HolyArrs-നെ ഒരു വ്യാജ വിലാസത്തിലേക്ക് (198.18.x.x) അയയ്ക്കുന്നു. ഇത് സാധാരണ Clash അല്ലെങ്കിൽ Surge-ൽ നിന്നാണ്. {host} അതിന്റെ direct ലിസ്റ്റിൽ ചേർക്കുക. അത് സഹായിച്ചില്ലെങ്കിൽ, HOLYARRS_ALLOW_FAKEIP=1 സജ്ജമാക്കി HolyArrs റീസ്റ്റാർട്ട് ചെയ്യുക.",
 	"server.mediaservers.send-enabled-true-label-holyarrs-askers": "{\"enabled\": true, \"label\": \"holyarrs\", \"askers\": false} അയയ്ക്കുക",
 	"server.mediaservers.turn-on-label-requested-titles-first": "ആദ്യം അഭ്യർത്ഥിച്ച ടൈറ്റിലുകൾക്ക് ലേബൽ ഓണാക്കുക",
 	"server.mediaservers.a-label-needs-1-to-64": "ലേബലിന് 1 മുതൽ 64 വരെ അക്ഷരങ്ങൾ വേണം",
@@ -2508,5 +2509,8 @@
 	"server.migrate.album-choices-are-not-here-yet": "{d}; ഇതുവരെ ഇവിടെ ഇല്ലാത്ത {n} ആൽബം തിരഞ്ഞെടുപ്പുകൾ ഒഴിവാക്കി: {names}. അവ വന്നാൽ കലാകാരന്റെ പേജിൽ സജ്ജമാക്കുക",
 	"server.subtitles.put-back-the-timing-of-from": "{rel}-ന്റെ സമയക്രമം Sync തിരുത്തലിന് മുമ്പുള്ളതാക്കി",
 	"server.shows.keep-up-to-date-only-episodes": "{name}: നിങ്ങളുടെ പക്കലുള്ള എപ്പിസോഡുകൾ മാത്രം പുതുക്കി നിലനിർത്തുക",
-	"server.library.send-kind-movie-show-or-music": "?kind=movie, show അല്ലെങ്കിൽ music അയയ്ക്കുക"
+	"server.library.deleted-for-good": "{path} സ്ഥിരമായി ഇല്ലാതാക്കി",
+	"server.library.send-kind-movie-show-or-music": "?kind=movie, show അല്ലെങ്കിൽ music അയയ്ക്കുക",
+	"server.library.this-version-s-file-is-back": "ഈ പതിപ്പിന്റെ ഫയൽ വീണ്ടും ഡിസ്കിലുണ്ട്; ആദ്യം ടൈറ്റിൽ റീസ്കാൻ ചെയ്യുക",
+	"server.library.version-library-folder-unread": "ഈ പതിപ്പിന്റെ ലൈബ്രറി ഫോൾഡർ വായിക്കാനാകുന്നില്ല അല്ലെങ്കിൽ അത് ശൂന്യമാണ്; അതിന്റെ ഡ്രൈവ് കണക്റ്റ് ചെയ്തിട്ടുണ്ടോ എന്ന് പരിശോധിക്കുക"
 }

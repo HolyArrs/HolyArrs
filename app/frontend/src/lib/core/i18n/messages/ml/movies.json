@@ -3,6 +3,7 @@
 	"movies.versions.removeFailed": "പതിപ്പ് നീക്കം ചെയ്യാനായില്ല",
 	"movies.versions.deleteFile": "ഫയൽ ഇല്ലാതാക്കുക",
 	"movies.versions.deleteFileConfirm": "{name} ഇല്ലാതാക്കണോ? ഇത് അടുത്തിടെ ഇല്ലാതാക്കിയവയിലേക്ക് പോകും, അവിടെ നിന്ന് പുനഃസ്ഥാപിക്കാം.",
+	"movies.versions.deleteForGoodConfirm": "{name} സ്ഥിരമായി ഇല്ലാതാക്കണോ? ഇത് പഴയപടിയാക്കാനാകില്ല.",
 	"movies.versions.deleteFileFailed": "ഫയൽ ഇല്ലാതാക്കാനായില്ല",
 	"movies.versions.title": "പതിപ്പുകൾ",
 	"movies.versions.showLess": "കുറച്ച് കാണിക്കുക",
@@ -42,5 +43,6 @@
 	"movies.versions.unprotectConfirm": "{label}-ൽ നിന്ന് സംരക്ഷണം നീക്കണോ? ഒരു മികച്ച പകർപ്പ് വീണ്ടും ഇതിന് പകരമാകാം.",
 	"movies.versions.editionChars": "അനുവദനീയമല്ല:",
 	"movies.versions.editionInvalid": "ആ എഡിഷൻ ഉപയോഗിക്കാനാകില്ല. ചുരുക്കി വെക്കുക (ലാറ്റിൻ അല്ലാത്ത അക്ഷരങ്ങൾക്ക് കൂടുതൽ സ്ഥലം വേണം), മുകളിൽ പറഞ്ഞ ചിഹ്നങ്ങൾ ഒഴിവാക്കുക, ഡോട്ടിൽ അവസാനിപ്പിക്കരുത്.",
-	"movies.versions.editionDevice": "{name} എന്നത് Windows ഉപകരണങ്ങൾക്കായി മാറ്റിവെച്ച പേരാണ്, അതിനാൽ ഉപയോഗിക്കാനാകില്ല. മറ്റൊന്ന് ടൈപ്പ് ചെയ്യുക."
+	"movies.versions.editionDevice": "{name} എന്നത് Windows ഉപകരണങ്ങൾക്കായി മാറ്റിവെച്ച പേരാണ്, അതിനാൽ ഉപയോഗിക്കാനാകില്ല. മറ്റൊന്ന് ടൈപ്പ് ചെയ്യുക.",
+	"movies.versions.becomesMain": "{next} പ്രധാന പതിപ്പാകും."
 }
