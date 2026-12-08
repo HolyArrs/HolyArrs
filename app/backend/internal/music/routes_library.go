@@ -84,10 +84,14 @@ func (h LibraryHandlers) ListAlbums(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
-	als, err := library.Albums(r.Context(), h.Store.Read(), t.ID)
-	if err != nil {
-		webserver.Internal(w, "api", err)
-		return
+	// A removed artist keeps its rows but has no albums to report.
+	als := []library.AlbumSummary{}
+	if t.State != "removed" {
+		var err error
+		if als, err = library.Albums(r.Context(), h.Store.Read(), t.ID); err != nil {
+			webserver.Internal(w, "api", err)
+			return
+		}
 	}
 	if r.URL.Query().Get("included") == "true" {
 		kept := als[:0]
@@ -109,7 +113,10 @@ func AlbumID(w http.ResponseWriter, r *http.Request, db database.Querier) (media
 		webserver.Fail(w, http.StatusNotFound, "not found")
 		return p, false
 	}
-	if err := database.Get(r.Context(), db, "parts", id, &p); err != nil || p.Kind != "album" {
+	// An album of a removed artist is gone too.
+	var removed bool
+	if err := database.Get(r.Context(), db, "parts", id, &p); err != nil || p.Kind != "album" ||
+		db.QueryRowContext(r.Context(), "SELECT state = 'removed' FROM titles WHERE id = ?", p.TitleID).Scan(&removed) != nil || removed {
 		webserver.Fail(w, http.StatusNotFound, "no such album")
 		return p, false
 	}
