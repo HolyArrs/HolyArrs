@@ -87,8 +87,10 @@ func (a *handlers) listTitles(w http.ResponseWriter, r *http.Request) {
 		webserver.WriteTaggedJSON(w, r, map[string]any{"titles": []TitleView{}})
 		return
 	}
+	// A narrow search reads facts for its matches only; a wide one (over
+	// 1000 titles) reads the whole Library, which is faster at that size.
 	var selection mediafiles.TitleSelection
-	if strings.TrimSpace(query) != "" {
+	if strings.TrimSpace(query) != "" && len(ts) <= 1000 {
 		selection = mediafiles.SelectTitleIDs(ts)
 	}
 	out := []TitleView{}
