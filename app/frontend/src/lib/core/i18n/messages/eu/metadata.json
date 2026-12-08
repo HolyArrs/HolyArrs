@@ -1,0 +1,8 @@
+{
+	"metadata.details.tvShow": "Telesaila",
+	"metadata.details.movie": "Filma",
+	"metadata.health.downTitle": "Metadatuak lineaz kanpo",
+	"metadata.health.down": "Bilaketa eta irudi berriak geldirik daude itzuli arte. Liburutegiak funtzionatzen du.",
+	"metadata.health.back": "Metadatuak berriro linean",
+	"metadata.health.fakeIp": "Zure bideratzaileak edo VPNak helbide faltsu batera bidaltzen du HolyArrs (198.18.x.x). Normalean Clash edo Surge-tik dator. Gehitu {host} haren zerrenda zuzenera."
+}
