@@ -2,6 +2,7 @@ package shows
 
 import (
 	"context"
+	"os"
 	"path/filepath"
 	"slices"
 	"strings"
@@ -17,7 +18,7 @@ import (
 // stays on its first episode through rescans; the one-time repair adds the
 // second, and leaves alone an episode that is downloading or has its own file.
 func TestRelinkMultiEpisode(t *testing.T) {
-	for _, then := range []string{"empty", "downloading", "own file"} {
+	for _, then := range []string{"empty", "downloading", "own file", "removed", "renamed"} {
 		svc, s, _, _ := addShowService(t)
 		ctx := context.Background()
 		lf := addShowFolder(t, s)
@@ -45,6 +46,22 @@ func TestRelinkMultiEpisode(t *testing.T) {
 				t.Fatal(err)
 			}
 		}
+		if then == "removed" {
+			// The owner removed that episode on purpose.
+			if err := s.Write(ctx, execTx("UPDATE slots SET state = 'removed' WHERE id = ?", second)); err != nil {
+				t.Fatal(err)
+			}
+		}
+		if then == "renamed" {
+			// Renamed to the first episode alone since; the release name keeps both.
+			dir := filepath.Join(lf.Path, "Lab Show (2025)", "Season 1")
+			if err := os.Rename(filepath.Join(dir, "Lab Show - 1x01-02 - WEBRip-2160p x265.mkv"), filepath.Join(dir, "Lab Show - S01E01.mkv")); err != nil {
+				t.Fatal(err)
+			}
+			if err := s.Write(ctx, execTx("UPDATE files SET relative_path = replace(relative_path, 'Lab Show - 1x01-02 - WEBRip-2160p x265.mkv', 'Lab Show - S01E01.mkv'), release_name = 'Lab Show - 1x01-02 - WEBRip-2160p x265' WHERE id = ?", fid)); err != nil {
+				t.Fatal(err)
+			}
+		}
 		if then == "own file" {
 			// The second episode got a copy of its own since.
 			writeFile(t, filepath.Join(lf.Path, "Lab Show (2025)", "Season 1", "Lab Show - S01E02.mkv"), "b")
@@ -59,7 +76,7 @@ func TestRelinkMultiEpisode(t *testing.T) {
 		}
 		slots := fileRow(t, s, fid).SlotIDs
 		ep := episodes(t, s, id)["S01E02"]
-		if then != "empty" {
+		if then != "empty" && then != "renamed" {
 			var other int64
 			if err := s.Read().QueryRow("SELECT coalesce(file_id, 0) FROM slots WHERE id = ?", second).Scan(&other); err != nil {
 				t.Fatal(err)
@@ -71,7 +88,7 @@ func TestRelinkMultiEpisode(t *testing.T) {
 			continue
 		}
 		if n != 1 || !slices.Equal(slots, []int64{first, second}) || ep.State != episodes(t, s, id)["S01E01"].State {
-			t.Fatalf("n %d slots %v state %s", n, slots, ep.State)
+			t.Fatalf("%s: n %d slots %v state %s", then, n, slots, ep.State)
 		}
 		if n, err := svc.RelinkMultiEpisode(ctx); err != nil || n != 0 {
 			t.Fatalf("second run: %d %v", n, err)
