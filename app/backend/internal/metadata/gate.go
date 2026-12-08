@@ -219,7 +219,7 @@ func (g *Gate) refused(code int, retryAfter string, body []byte) {
 
 func (g *Gate) RoundTrip(req *http.Request) (*http.Response, error) {
 	ahead := gateAhead(req)
-	if !g.Modes.Server() {
+	if !g.allowed(req) {
 		g.count(req, ahead, "off")
 		if req.Body != nil {
 			_ = req.Body.Close()
@@ -244,7 +244,7 @@ func (g *Gate) RoundTrip(req *http.Request) (*http.Response, error) {
 			Header: h, Body: io.NopCloser(strings.NewReader(body)), ContentLength: int64(len(body)), Request: req}, nil
 	}
 	// Asked again after the wait: the mode may have changed meanwhile.
-	if !g.Modes.Server() {
+	if !g.allowed(req) {
 		g.count(req, ahead, "off")
 		return nil, ErrSourceOff
 	}
@@ -271,6 +271,32 @@ func (g *Gate) RoundTrip(req *http.Request) (*http.Response, error) {
 		}
 	}
 	return resp, nil
+}
+
+// extraPaths are what Your own keys may ask the server for with the extras
+// on: streaming Top 10s, Wikipedia facts and awards, anime maps, and the
+// sign-up they need. Nothing else, pictures and music included.
+var extraPaths = []string{"/v1/installations", "/v1/lists/service-top", "/v1/wikidata/title/", "/v1/wikidata/person/", "/v1/wikidata/award-winners", "/v1/anime/map"}
+
+// allowed says the mode lets this request go to the server.
+func (g *Gate) allowed(req *http.Request) bool {
+	if g.Modes.Server() {
+		return true
+	}
+	if !g.Modes.Extras() {
+		return false
+	}
+	// The server's address may carry a path of its own.
+	path := req.URL.Path
+	if i := strings.Index(path, "/v1/"); i >= 0 {
+		path = path[i:]
+	}
+	for _, p := range extraPaths {
+		if path == p || strings.HasSuffix(p, "/") && strings.HasPrefix(path, p) {
+			return true
+		}
+	}
+	return false
 }
 
 type gatePassedKey struct{}

@@ -1,6 +1,9 @@
 package metadata
 
-import "sort"
+import (
+	"slices"
+	"sort"
+)
 
 // SourceRow is one kind of detail and where it comes from in each mode. The
 // wiring and the Settings answer both read this table, so the "Off on this
@@ -16,6 +19,8 @@ type SourceRow struct {
 	Own        bool
 	Key        string
 	Everywhere bool
+	// Extra: Your own keys can also get it from the server (the switch).
+	Extra bool
 	// Hosts are the outside addresses asked directly for it.
 	Hosts []string
 }
@@ -38,9 +43,9 @@ var SourceTable = []SourceRow{
 	{ID: "art", Name: "Title logos and wide backgrounds", Server: true, Own: true, Key: KeyFanart, Hosts: []string{"webservice.fanart.tv", "assets.fanart.tv"}},
 	{ID: "omdb", Name: "IMDb, Rotten Tomatoes and Metacritic scores for Library titles", Everywhere: true, Key: KeyOMDb, Hosts: []string{OMDbHost}},
 	{ID: "charts", Name: "Music charts and new music rows", Server: true},
-	{ID: "streaming", Name: "Top 10 on streaming services", Server: true},
-	{ID: "wiki", Name: "Wikipedia facts and awards", Server: true},
-	{ID: "anime", Name: "Anime names and episode numbers", Server: true},
+	{ID: "streaming", Name: "Top 10 on streaming services", Server: true, Extra: true},
+	{ID: "wiki", Name: "Wikipedia facts and awards", Server: true, Extra: true},
+	{ID: "anime", Name: "Anime names and episode numbers", Server: true, Extra: true},
 }
 
 // SourceState is one row of the Settings answer: on, off, or needs_key
@@ -52,8 +57,9 @@ type SourceState struct {
 	Key   string `json:"key,omitempty"`
 }
 
-// state is one row's state in mode; has says an own key is set.
-func (r SourceRow) state(mode Mode, has func(string) bool) string {
+// state is one row's state in mode; has says an own key is set, extras that
+// the server-only extras are on.
+func (r SourceRow) state(mode Mode, has func(string) bool, extras ...bool) string {
 	keyed := r.Key == "" || has(r.Key)
 	switch {
 	case mode == ModeOff:
@@ -68,24 +74,26 @@ func (r SourceRow) state(mode Mode, has func(string) bool) string {
 		return "on"
 	case mode == ModeOwn && r.Own:
 		return "needs_key"
+	case mode == ModeOwn && r.Extra && slices.Contains(extras, true):
+		return "on"
 	}
 	return "off"
 }
 
 // SourceStates is the table's state in mode.
-func SourceStates(mode Mode, has func(string) bool) []SourceState {
+func SourceStates(mode Mode, has func(string) bool, extras ...bool) []SourceState {
 	out := make([]SourceState, 0, len(SourceTable))
 	for _, r := range SourceTable {
-		out = append(out, SourceState{ID: r.ID, Name: r.Name, State: r.state(mode, has), Key: r.Key})
+		out = append(out, SourceState{ID: r.ID, Name: r.Name, State: r.state(mode, has, extras...), Key: r.Key})
 	}
 	return out
 }
 
 // SourceOn says the row id works in mode.
-func SourceOn(id string, mode Mode, has func(string) bool) bool {
+func SourceOn(id string, mode Mode, has func(string) bool, extras ...bool) bool {
 	for _, r := range SourceTable {
 		if r.ID == id {
-			return r.state(mode, has) == "on"
+			return r.state(mode, has, extras...) == "on"
 		}
 	}
 	return false
@@ -94,9 +102,9 @@ func SourceOn(id string, mode Mode, has func(string) bool) bool {
 // ModeHosts are the outside addresses lookups use in mode, for a firewall
 // that blocks by default (trailers' video servers and your own services
 // are not lookups and are listed in the docs).
-func ModeHosts(mode Mode, has func(string) bool) []string {
+func ModeHosts(mode Mode, has func(string) bool, extras ...bool) []string {
 	seen := map[string]bool{}
-	if mode == ModeServer {
+	if mode == ModeServer || mode == ModeOwn && slices.Contains(extras, true) {
 		for _, h := range ServerHosts {
 			seen[h] = true
 		}

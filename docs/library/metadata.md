@@ -117,3 +117,5 @@ Never sent: your files, folder paths or file names; your library, downloads or h
 - [Outside addresses](../run/outside-hosts.md)
 - [Data packs](data-packs.md)
 - [Trailers](trailers.md)
+
+With **Your own keys**, **Get the extras from the HolyArrs server** (off by default) lets HolyArrs ask the server for streaming Top 10s, Wikipedia facts and awards, and anime maps. The server then gets what is listed above for those lookups only.

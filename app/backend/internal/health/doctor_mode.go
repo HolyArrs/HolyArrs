@@ -19,9 +19,12 @@ func metadataModeChecks(ctx context.Context, r *Report, db database.Lister) bool
 			"set "+metadata.EnvMode+" to full, own or off, or remove it")
 		return true
 	}
-	mode := m.Current()
+	mode, extras := m.Current(), m.Extras()
 	if !m.Locked() && db != nil {
 		_ = database.EachSetting(ctx, db, metadata.ModeGroup, func(key, value string) {
+			if key == metadata.ExtrasKey {
+				extras = value == "on"
+			}
 			if key == metadata.ModeKey {
 				if v, ok := metadata.ParseMode(value); ok {
 					mode = v
@@ -31,6 +34,10 @@ func metadataModeChecks(ctx context.Context, r *Report, db database.Lister) bool
 	}
 	switch mode {
 	case metadata.ModeOwn:
+		if extras {
+			r.add(s, StatusOK, "metadata server: asked only for the extras (details come from your own keys)", "")
+			return true
+		}
 		r.add(s, StatusOK, "metadata server: not asked (details come from your own keys)", "")
 		return true
 	case metadata.ModeOff:

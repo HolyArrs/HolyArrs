@@ -27,6 +27,7 @@
 	let tests = $state<Partial<Record<KeyName, { ok: boolean; text: string; busy: boolean }>>>({});
 	const dirty = $derived(!!answer && JSON.stringify(keys) !== savedKeys);
 	const mode = $derived<Mode>(answer?.mode ?? 'full');
+	const extras = $derived(mode === 'own' && !!answer?.extras);
 
 	const modes: { key: Mode; name: () => string; about: () => string }[] = [
 		{ key: 'full', name: () => t('settings.tmdb.modeServer'), about: () => t('settings.tmdb.modeServerAbout') },
@@ -68,6 +69,25 @@
 			toasts.push(t('settings.tmdb.modeSaved'), 'ok', { body: modes.find((x) => x.key === m)?.name() });
 		} catch (e) {
 			if (answer) answer.mode = before;
+			toasts.push(t('settings.tmdb.couldntSave'), 'fail', { body: message(e) });
+		} finally {
+			savingMode = false;
+		}
+	}
+
+	async function chooseExtras(box: HTMLInputElement) {
+		if (!answer || savingMode) return;
+		savingMode = true;
+		try {
+			const a = await api.put<MetadataAnswer>('/settings/metadata', { extras: box.checked });
+			// Key edits not saved yet stay in the form.
+			const kept = JSON.stringify(keys) !== savedKeys ? $state.snapshot(keys) : null;
+			take(a);
+			if (kept) keys = kept;
+			clearSourceOff();
+			toasts.push(t('settings.tmdb.modeSaved'), 'ok');
+		} catch (e) {
+			box.checked = answer.extras;
 			toasts.push(t('settings.tmdb.couldntSave'), 'fail', { body: message(e) });
 		} finally {
 			savingMode = false;
@@ -163,7 +183,7 @@
 				<label class="preset" class:on={mode === m.key} class:locked={answer.locked}>
 					<input type="radio" name="metadata-mode" value={m.key} checked={mode === m.key} disabled={savingMode || answer.locked} onchange={() => choose(m.key)} />
 					<span class="pn">{m.name()}</span>
-					<span class="xs muted">{m.about()}</span>
+					<span class="xs muted">{m.key === 'own' && extras ? t('settings.tmdb.modeOwnAboutExtras') : m.about()}</span>
 				</label>
 			{/each}
 		</div>
@@ -171,7 +191,11 @@
 			<p class="xs muted locked-note" id="metadata-locked"><Icon name="key" size={14} />{t('settings.tmdb.locked')}</p>
 		{/if}
 		{#if mode === 'own'}
-			<p class="notice own-note" role="note"><Icon name="info" size={18} /><span>{t('settings.tmdb.ownNote')}</span></p>
+			<label class="checkline extras">
+				<input id="metadata-extras" type="checkbox" checked={answer.extras} disabled={savingMode || answer.locked} onchange={(e) => chooseExtras(e.currentTarget)} />
+				<span><b>{t('settings.tmdb.extras')}</b><br /><span class="hint">{t('settings.tmdb.extrasHint')}</span></span>
+			</label>
+			<p class="notice own-note" role="note"><Icon name="info" size={18} /><span>{extras ? t('settings.tmdb.ownNoteExtras') : t('settings.tmdb.ownNote')}</span></p>
 		{/if}
 	</SettingsCard>
 
@@ -227,7 +251,9 @@
 				</div>
 			</div>
 		</SettingsCard>
+	{/if}
 
+	{#if mode === 'full' || extras}
 		<!-- Keep in step with the metadata privacy doc (tmdb-privacy.test.ts checks both). -->
 		<SettingsCard id="metadata-sent" title={t('settings.tmdb.sentTitle')} description={t('settings.tmdb.sentDesc')}>
 			<ul class="sent">
@@ -287,7 +313,7 @@
 	.preset:has(input:focus-visible) { box-shadow: var(--focus-ring); }
 	.pn { font-weight: var(--weight-semibold); }
 	.locked-note { display: flex; align-items: center; gap: 6px; margin-top: var(--s-3); }
-	.own-note, .notice.bad { margin-top: var(--s-4); }
+	.own-note, .notice.bad, .extras { margin-top: var(--s-4); }
 
 	.get-key { color: var(--text); text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
 	.kept { padding: var(--s-3) 0 var(--s-2); box-shadow: inset 0 1px 0 var(--line); }

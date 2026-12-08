@@ -26,6 +26,17 @@ func SaveMode(ctx context.Context, st *database.Store, m Mode, by database.Actor
 	})
 }
 
+// SaveExtras stores the extras switch.
+func SaveExtras(ctx context.Context, st *database.Store, on bool, by database.Actor) error {
+	v := "off"
+	if on {
+		v = "on"
+	}
+	return st.Write(ctx, func(tx *sql.Tx) error {
+		return database.PutSetting(tx, ModeGroup, ExtrasKey, v, by, time.Now())
+	})
+}
+
 // LoadMode applies the stored mode at start; the Docker setting, when there
 // is one, wins.
 func (m *Modes) LoadMode(ctx context.Context, q database.Querier) {
@@ -34,5 +45,8 @@ func (m *Modes) LoadMode(ctx context.Context, q database.Querier) {
 	}
 	if v, ok := StoredMode(ctx, q); ok {
 		_ = m.Set(v)
+	}
+	if v, found, err := database.SettingFound(ctx, q, ModeGroup, ExtrasKey); err == nil && found {
+		_ = m.SetExtras(v == "on")
 	}
 }

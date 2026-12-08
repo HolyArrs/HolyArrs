@@ -27,6 +27,10 @@ const EnvMode = "HOLYARRS_METADATA_MODE"
 // Settings. A missing row means the metadata server.
 const ModeGroup, ModeKey = "this_app", "metadata_mode"
 
+// ExtrasKey is the row, in ModeGroup, for "get the extras from the HolyArrs
+// server" under Your own keys. A missing row means off.
+const ExtrasKey = "metadata_extras"
+
 // ErrSourceOff means the lookup is off on this install (the mode keeps it
 // from going out). It is never sent anywhere.
 var ErrSourceOff = errors.New("this lookup is off on this install")
@@ -38,11 +42,11 @@ var ErrModeLocked = errors.New("set by your Docker settings")
 // ok is false for anything it does not know.
 func ParseMode(raw string) (Mode, bool) {
 	v := strings.ToLower(strings.TrimSpace(raw))
-	v = strings.NewReplacer("-", "", "_", "", " ", "").Replace(v)
+	v = strings.NewReplacer("-", "", "_", "", " ", "", "+", "").Replace(v)
 	switch v {
 	case "full", "server", "holyarrs", "holyarrsserver", "on", "default":
 		return ModeServer, true
-	case "own", "ownkeys", "keys", "yourownkeys", "mykeys":
+	case "own", "ownkeys", "keys", "yourownkeys", "mykeys", "ownextras", "ownkeysextras":
 		return ModeOwn, true
 	case "off", "none", "disabled", "false", "0":
 		return ModeOff, true
@@ -58,6 +62,8 @@ type Modes struct {
 	envSet bool
 	bad    string
 	cur    atomic.Value // Mode
+	// extras: Your own keys also asks the server for what no key gives.
+	extras atomic.Bool
 	// OnSet runs after a mode is picked in Settings; set once at start.
 	OnSet func()
 }
@@ -69,6 +75,7 @@ func NewModes(getenv func(string) string) *Modes {
 	if raw := strings.TrimSpace(getenv(EnvMode)); raw != "" {
 		mode, ok := ParseMode(raw)
 		m.env, m.envSet = mode, true
+		m.extras.Store(mode == ModeOwn && strings.Contains(strings.ToLower(raw), "extras"))
 		if !ok {
 			m.bad = raw
 		}
@@ -117,6 +124,22 @@ func (m *Modes) Set(v Mode) error {
 		return errors.New("mode must be full, own or off")
 	}
 	m.cur.Store(v)
+	if m.OnSet != nil {
+		m.OnSet()
+	}
+	return nil
+}
+
+// Extras says Your own keys is picked and the server-only extras are on.
+func (m *Modes) Extras() bool { return m.Current() == ModeOwn && m != nil && m.extras.Load() }
+
+// SetExtras applies the extras switch. It is refused while the Docker
+// settings set the mode.
+func (m *Modes) SetExtras(on bool) error {
+	if m.Locked() {
+		return ErrModeLocked
+	}
+	m.extras.Store(on)
 	if m.OnSet != nil {
 		m.OnSet()
 	}

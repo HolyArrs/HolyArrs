@@ -10,6 +10,7 @@ export const MASK = '••••••••';
 
 export interface MetadataAnswer {
 	mode: Mode;
+	extras: boolean;
 	locked: boolean;
 	locked_note?: string;
 	docker_value?: string;
