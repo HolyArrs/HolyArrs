@@ -241,6 +241,7 @@
 	"discover.calendar.nameList": "{first} un {last}",
 	"discover.calendarScroll.noLater": "Vēlāku datumu nav",
 	"discover.calendarScroll.noEarlier": "Agrāku datumu nav",
+	"discover.calendarScroll.nothingFromToday": "No šodienas nekā nav",
 	"discover.calendarCaptions.seasonEpisode": "{season}. sezona, {episode}. epizode",
 	"discover.calendarCaptions.seasonEpisodes": "{season}. sezona, {from}.–{to}. epizode",
 	"discover.calendarCaptions.seasonSpan": "{season}. sezona, {episode}. epizode – {season2}. sezona, {episode2}. epizode",

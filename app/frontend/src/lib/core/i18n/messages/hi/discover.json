@@ -241,6 +241,7 @@
 	"discover.calendar.nameList": "{first} और {last}",
 	"discover.calendarScroll.noLater": "आगे कोई तारीख़ नहीं",
 	"discover.calendarScroll.noEarlier": "पीछे कोई तारीख़ नहीं",
+	"discover.calendarScroll.nothingFromToday": "आज से आगे कुछ नहीं",
 	"discover.calendarCaptions.seasonEpisode": "सीज़न {season}, एपिसोड {episode}",
 	"discover.calendarCaptions.seasonEpisodes": "सीज़न {season}, एपिसोड {from}–{to}",
 	"discover.calendarCaptions.seasonSpan": "सीज़न {season}, एपिसोड {episode} – सीज़न {season2}, एपिसोड {episode2}",

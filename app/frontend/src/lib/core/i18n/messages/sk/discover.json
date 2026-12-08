@@ -241,6 +241,7 @@
 	"discover.calendar.nameList": "{first} a {last}",
 	"discover.calendarScroll.noLater": "Žiadne neskoršie dátumy",
 	"discover.calendarScroll.noEarlier": "Žiadne skoršie dátumy",
+	"discover.calendarScroll.nothingFromToday": "Od dneška nič nie je",
 	"discover.calendarCaptions.seasonEpisode": "Séria {season}, epizóda {episode}",
 	"discover.calendarCaptions.seasonEpisodes": "Séria {season}, epizódy {from}–{to}",
 	"discover.calendarCaptions.seasonSpan": "Séria {season}, epizóda {episode} – séria {season2}, epizóda {episode2}",

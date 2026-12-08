@@ -241,6 +241,7 @@
 	"discover.calendar.nameList": "{first} og {last}",
 	"discover.calendarScroll.noLater": "Engar síðari dagsetningar",
 	"discover.calendarScroll.noEarlier": "Engar fyrri dagsetningar",
+	"discover.calendarScroll.nothingFromToday": "Ekkert frá og með deginum í dag",
 	"discover.calendarCaptions.seasonEpisode": "Þáttaröð {season}, þáttur {episode}",
 	"discover.calendarCaptions.seasonEpisodes": "Þáttaröð {season}, þættir {from}–{to}",
 	"discover.calendarCaptions.seasonSpan": "Þáttaröð {season}, þáttur {episode} – þáttaröð {season2}, þáttur {episode2}",

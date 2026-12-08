@@ -241,6 +241,7 @@
 	"discover.calendar.nameList": "{first} và {last}",
 	"discover.calendarScroll.noLater": "Không có ngày nào muộn hơn",
 	"discover.calendarScroll.noEarlier": "Không có ngày nào sớm hơn",
+	"discover.calendarScroll.nothingFromToday": "Không có gì từ hôm nay trở đi",
 	"discover.calendarCaptions.seasonEpisode": "Mùa {season}, Tập {episode}",
 	"discover.calendarCaptions.seasonEpisodes": "Mùa {season}, Tập {from}–{to}",
 	"discover.calendarCaptions.seasonSpan": "Mùa {season}, Tập {episode} – Mùa {season2}, Tập {episode2}",

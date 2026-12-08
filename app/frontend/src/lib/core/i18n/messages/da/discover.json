@@ -241,6 +241,7 @@
 	"discover.calendar.nameList": "{first} og {last}",
 	"discover.calendarScroll.noLater": "Ingen senere datoer",
 	"discover.calendarScroll.noEarlier": "Ingen tidligere datoer",
+	"discover.calendarScroll.nothingFromToday": "Intet fra i dag og frem",
 	"discover.calendarCaptions.seasonEpisode": "Sæson {season}, episode {episode}",
 	"discover.calendarCaptions.seasonEpisodes": "Sæson {season}, episode {from}–{to}",
 	"discover.calendarCaptions.seasonSpan": "Sæson {season}, episode {episode} – sæson {season2}, episode {episode2}",

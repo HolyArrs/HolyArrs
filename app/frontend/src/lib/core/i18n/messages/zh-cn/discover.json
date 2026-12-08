@@ -241,6 +241,7 @@
 	"discover.calendar.nameList": "{first}和{last}",
 	"discover.calendarScroll.noLater": "没有更晚的日期",
 	"discover.calendarScroll.noEarlier": "没有更早的日期",
+	"discover.calendarScroll.nothingFromToday": "今天起没有任何内容",
 	"discover.calendarCaptions.seasonEpisode": "第 {season} 季第 {episode} 集",
 	"discover.calendarCaptions.seasonEpisodes": "第 {season} 季第 {from}–{to} 集",
 	"discover.calendarCaptions.seasonSpan": "第 {season} 季第 {episode} 集 – 第 {season2} 季第 {episode2} 集",

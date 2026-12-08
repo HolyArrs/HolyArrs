@@ -241,6 +241,7 @@
 	"discover.calendar.nameList": "{first} και {last}",
 	"discover.calendarScroll.noLater": "Δεν υπάρχουν μεταγενέστερες ημερομηνίες",
 	"discover.calendarScroll.noEarlier": "Δεν υπάρχουν προγενέστερες ημερομηνίες",
+	"discover.calendarScroll.nothingFromToday": "Τίποτα από σήμερα και μετά",
 	"discover.calendarCaptions.seasonEpisode": "Σεζόν {season}, Επεισόδιο {episode}",
 	"discover.calendarCaptions.seasonEpisodes": "Σεζόν {season}, Επεισόδια {from}–{to}",
 	"discover.calendarCaptions.seasonSpan": "Σεζόν {season}, Επεισόδιο {episode} – Σεζόν {season2}, Επεισόδιο {episode2}",

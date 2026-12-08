@@ -241,6 +241,7 @@
 	"discover.calendar.nameList": "{first} і {last}",
 	"discover.calendarScroll.noLater": "Пізніших дат немає",
 	"discover.calendarScroll.noEarlier": "Раніших дат немає",
+	"discover.calendarScroll.nothingFromToday": "Від сьогодні нічого немає",
 	"discover.calendarCaptions.seasonEpisode": "Сезон {season}, серія {episode}",
 	"discover.calendarCaptions.seasonEpisodes": "Сезон {season}, серії {from}–{to}",
 	"discover.calendarCaptions.seasonSpan": "Сезон {season}, серія {episode} – сезон {season2}, серія {episode2}",

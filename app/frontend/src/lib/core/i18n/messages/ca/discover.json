@@ -241,6 +241,7 @@
 	"discover.calendar.nameList": "{first} i {last}",
 	"discover.calendarScroll.noLater": "No hi ha dates posteriors",
 	"discover.calendarScroll.noEarlier": "No hi ha dates anteriors",
+	"discover.calendarScroll.nothingFromToday": "No hi ha res a partir d'avui",
 	"discover.calendarCaptions.seasonEpisode": "Temporada {season}, episodi {episode}",
 	"discover.calendarCaptions.seasonEpisodes": "Temporada {season}, episodis {from}–{to}",
 	"discover.calendarCaptions.seasonSpan": "Temporada {season}, episodi {episode} – Temporada {season2}, episodi {episode2}",

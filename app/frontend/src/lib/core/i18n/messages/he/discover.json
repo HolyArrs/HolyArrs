@@ -241,6 +241,7 @@
 	"discover.calendar.nameList": "{first} ו{last}",
 	"discover.calendarScroll.noLater": "אין תאריכים מאוחרים יותר",
 	"discover.calendarScroll.noEarlier": "אין תאריכים מוקדמים יותר",
+	"discover.calendarScroll.nothingFromToday": "אין כלום מהיום והלאה",
 	"discover.calendarCaptions.seasonEpisode": "עונה {season}, פרק {episode}",
 	"discover.calendarCaptions.seasonEpisodes": "עונה {season}, פרקים {from}–{to}",
 	"discover.calendarCaptions.seasonSpan": "עונה {season}, פרק {episode} – עונה {season2}, פרק {episode2}",

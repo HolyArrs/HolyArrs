@@ -241,6 +241,7 @@
 	"discover.calendar.nameList": "{first} és {last}",
 	"discover.calendarScroll.noLater": "Nincsenek későbbi dátumok",
 	"discover.calendarScroll.noEarlier": "Nincsenek korábbi dátumok",
+	"discover.calendarScroll.nothingFromToday": "Mától nincs semmi",
 	"discover.calendarCaptions.seasonEpisode": "{season}. évad, {episode}. epizód",
 	"discover.calendarCaptions.seasonEpisodes": "{season}. évad, {from}–{to}. epizód",
 	"discover.calendarCaptions.seasonSpan": "{season}. évad {episode}. epizód – {season2}. évad {episode2}. epizód",

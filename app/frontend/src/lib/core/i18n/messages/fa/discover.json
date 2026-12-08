@@ -241,6 +241,7 @@
 	"discover.calendar.nameList": "{first} و {last}",
 	"discover.calendarScroll.noLater": "تاریخ دیرتری نیست",
 	"discover.calendarScroll.noEarlier": "تاریخ زودتری نیست",
+	"discover.calendarScroll.nothingFromToday": "از امروز به بعد چیزی نیست",
 	"discover.calendarCaptions.seasonEpisode": "فصل {season}، قسمت {episode}",
 	"discover.calendarCaptions.seasonEpisodes": "فصل {season}، قسمت‌های {from}–{to}",
 	"discover.calendarCaptions.seasonSpan": "فصل {season}، قسمت {episode} – فصل {season2}، قسمت {episode2}",

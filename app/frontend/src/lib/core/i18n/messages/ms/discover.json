@@ -241,6 +241,7 @@
 	"discover.calendar.nameList": "{first} dan {last}",
 	"discover.calendarScroll.noLater": "Tiada tarikh yang lebih lewat",
 	"discover.calendarScroll.noEarlier": "Tiada tarikh yang lebih awal",
+	"discover.calendarScroll.nothingFromToday": "Tiada apa-apa mulai hari ini",
 	"discover.calendarCaptions.seasonEpisode": "Musim {season}, Episod {episode}",
 	"discover.calendarCaptions.seasonEpisodes": "Musim {season}, Episod {from}–{to}",
 	"discover.calendarCaptions.seasonSpan": "Musim {season}, Episod {episode} – Musim {season2}, Episod {episode2}",

@@ -241,6 +241,7 @@
 	"discover.calendar.nameList": "{first} i {last}",
 	"discover.calendarScroll.noLater": "Nema kasnijih datuma",
 	"discover.calendarScroll.noEarlier": "Nema ranijih datuma",
+	"discover.calendarScroll.nothingFromToday": "Nema ničega od danas nadalje",
 	"discover.calendarCaptions.seasonEpisode": "Sezona {season}, epizoda {episode}",
 	"discover.calendarCaptions.seasonEpisodes": "Sezona {season}, epizode {from}–{to}",
 	"discover.calendarCaptions.seasonSpan": "Sezona {season}, epizoda {episode} – sezona {season2}, epizoda {episode2}",

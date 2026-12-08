@@ -241,6 +241,7 @@
 	"discover.calendar.nameList": "{first}、{last}",
 	"discover.calendarScroll.noLater": "これ以降の日付はありません",
 	"discover.calendarScroll.noEarlier": "これ以前の日付はありません",
+	"discover.calendarScroll.nothingFromToday": "今日以降の予定はありません",
 	"discover.calendarCaptions.seasonEpisode": "シーズン {season}、第 {episode} 話",
 	"discover.calendarCaptions.seasonEpisodes": "シーズン {season}、第 {from}~{to} 話",
 	"discover.calendarCaptions.seasonSpan": "シーズン {season} 第 {episode} 話 ~ シーズン {season2} 第 {episode2} 話",

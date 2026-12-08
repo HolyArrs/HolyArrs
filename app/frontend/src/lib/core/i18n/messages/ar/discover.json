@@ -241,6 +241,7 @@
 	"discover.calendar.nameList": "{first} و{last}",
 	"discover.calendarScroll.noLater": "لا تواريخ أحدث",
 	"discover.calendarScroll.noEarlier": "لا تواريخ أقدم",
+	"discover.calendarScroll.nothingFromToday": "لا شيء من اليوم فصاعدًا",
 	"discover.calendarCaptions.seasonEpisode": "الموسم {season}، الحلقة {episode}",
 	"discover.calendarCaptions.seasonEpisodes": "الموسم {season}، الحلقات {from}–{to}",
 	"discover.calendarCaptions.seasonSpan": "الموسم {season}، الحلقة {episode} – الموسم {season2}، الحلقة {episode2}",

@@ -241,6 +241,7 @@
 	"discover.calendar.nameList": "{first} ja {last}",
 	"discover.calendarScroll.noLater": "Hilisemaid kuupäevi pole",
 	"discover.calendarScroll.noEarlier": "Varasemaid kuupäevi pole",
+	"discover.calendarScroll.nothingFromToday": "Alates tänasest pole midagi",
 	"discover.calendarCaptions.seasonEpisode": "Hooaeg {season}, episood {episode}",
 	"discover.calendarCaptions.seasonEpisodes": "Hooaeg {season}, episoodid {from}–{to}",
 	"discover.calendarCaptions.seasonSpan": "Hooaeg {season}, episood {episode} – hooaeg {season2}, episood {episode2}",
