@@ -18,7 +18,8 @@ async function openCheck(page: Page) {
 	await signIn(page, owner());
 	// Iron Lullaby is not in the Library when this runs (see movies.spec).
 	await page.goto('/title/movie/900011');
-	await page.getByTestId('hero-choose-release').click();
+	await page.getByRole('button', { name: 'More actions' }).click();
+	await page.getByRole('menuitem', { name: 'Check releases' }).click();
 	const sheet = page.getByRole('dialog', { name: 'Check releases' });
 	await expect(sheet).toBeVisible();
 	const rules = sheet.getByTestId('check-rules');
@@ -111,6 +112,8 @@ test('a resolution filter the new list does not have is dropped', async ({ page 
 	const { sheet, rules, options } = await openCheck(page);
 	await sheet.getByTestId('release-sheet-search').click();
 	await expect(sheet.getByText('Iron.Lullaby.2015.2160p.UHD')).toBeVisible();
+	// The chips say what they filter, so they do not read as a second Pick rules choice (#1713).
+	await expect(sheet.getByRole('group', { name: 'Resolution' }).getByText('Resolution', { exact: true })).toBeVisible();
 	// Keep only the 2160p one with the resolution chip.
 	const chips = sheet.locator('.rs-chips button');
 	const uhd = chips.filter({ hasText: /4K|2160/i });

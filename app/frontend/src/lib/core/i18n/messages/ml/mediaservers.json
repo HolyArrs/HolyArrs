@@ -1,0 +1,10 @@
+{
+	"mediaservers.openIn": "{name}-ൽ തുറക്കുക",
+	"mediaservers.owned.title": "ലൈബ്രറികൾ സ്വന്തമായി കണക്കാക്കുക",
+	"mediaservers.owned.hint": "ഇവിടെ ഓണാക്കിയ ലൈബ്രറിയിലെ എല്ലാ സിനിമയും ഷോയും എക്സ്പ്ലോർ, ടൈറ്റിൽ പേജുകൾ, തിരയൽ, അഭ്യർത്ഥനകൾ എന്നിവയിൽ സ്വന്തമായി കണക്കാക്കും, വീണ്ടും അഭ്യർത്ഥിക്കില്ല. HolyArrs-ന് ഫയലുകൾ ആവശ്യമില്ല, അതിനാൽ debrid, .strm, റിമോട്ട് ലൈബ്രറികൾക്ക് ഇത് അനുയോജ്യമാണ്.",
+	"mediaservers.owned.none": "ഈ സെർവറിൽ സിനിമ അല്ലെങ്കിൽ ടിവി ലൈബ്രറികളില്ല.",
+	"mediaservers.owned.notRead": "ഇതുവരെ വായിച്ചിട്ടില്ല",
+	"mediaservers.owned.saved": "സേവ് ചെയ്തു",
+	"mediaservers.owned.savedReading": "സേവ് ചെയ്തു. ഇപ്പോൾ ലൈബ്രറികൾ വായിക്കുന്നു",
+	"mediaservers.owned.saveFailed": "സ്വന്തം ലൈബ്രറികൾ സേവ് ചെയ്യാനായില്ല"
+}

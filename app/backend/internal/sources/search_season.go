@@ -68,7 +68,7 @@ func absoluteQuery(ti mediafiles.Title, ep *epSlot) (Query, bool) {
 	if name == "" {
 		name = ti.Name
 	}
-	return Query{TV: true, Title: fmt.Sprintf("%s %02d", name, ep.ref.Absolute)}, true
+	return Query{TV: true, Title: fmt.Sprintf("%s %02d", name, ep.ref.Absolute), running: ep.ref.Absolute}, true
 }
 
 // seasonNameQuery is the extra search for a season that has a name of its
@@ -161,6 +161,10 @@ func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 	if v, ok := r.Job.Params["choose"].(bool); ok && !v {
 		show = true
 	}
+	if !show && mediafiles.VersionLookOnly(ctx, db, ver.ID) {
+		r.SetResult(map[string]any{"skipped": mediafiles.ErrLookOnly.Error(), "version_id": ver.ID})
+		return nil
+	}
 	season := 0
 	if part.Number != nil {
 		season = *part.Number
@@ -232,7 +236,7 @@ func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 		if len(first) == 0 {
 			first = looking
 		}
-		n, err := s.queueEpisodes(ctx, first, hand, skipGate, by)
+		n, err := s.queueEpisodes(ctx, first, hand, skipGate, false, by)
 		if err != nil {
 			return err
 		}
@@ -241,7 +245,7 @@ func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 		return nil
 	}
 	if !show && (!whole || len(looking) < 2) {
-		n, err := s.queueEpisodes(ctx, looking, hand, skipGate, by)
+		n, err := s.queueEpisodes(ctx, looking, hand, skipGate, false, by)
 		if err != nil {
 			return err
 		}
@@ -287,8 +291,7 @@ func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 
 	sq := showQuery(ti, season, nil)
 	sq.other = s.nameAsk(ctx, ti, hand)
-	wanted, english := wantedNames(ti, ver.AudioLanguages, s.titleLanguage(ctx))
-	withWanted(&sq, wanted, english)
+	s.addNames(ctx, &sq, ti, ver.AudioLanguages)
 	pinWords(&sq, words)
 	found, failures, answered, skipped, note, err := s.askAll(ctx, r, sq, hand, true, ti, ver.ID, set.pr.Body.Tags)
 	if err != nil {
@@ -417,7 +420,7 @@ func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 	if len(left) > 0 {
 		reason := fmt.Sprintf("the season search found nothing for it (%d found, %d refused); searching the episode on its own", len(all), refused)
 		rest(reason)
-		n, err := s.queueEpisodes(ctx, left, hand, skipGate, by)
+		n, err := s.queueEpisodes(ctx, left, hand, skipGate, !hand, by)
 		if err != nil {
 			return err
 		}
@@ -435,8 +438,9 @@ func (s *Searcher) slotState(ctx context.Context, id int64) mediafiles.SlotState
 	return mediafiles.SlotState(st)
 }
 
-// queueEpisodes queues an episode search for each Slot.
-func (s *Searcher) queueEpisodes(ctx context.Context, eps []*epSlot, hand, skipGate bool, by domain.Actor) (int, error) {
+// queueEpisodes queues an episode search for each Slot. With behind, they
+// wait for new requests and grabs: the fallback after an empty season search.
+func (s *Searcher) queueEpisodes(ctx context.Context, eps []*epSlot, hand, skipGate, behind bool, by domain.Actor) (int, error) {
 	if s.Queue == nil {
 		return 0, errors.New("searching episodes needs the job queue")
 	}
@@ -452,7 +456,11 @@ func (s *Searcher) queueEpisodes(ctx context.Context, eps []*epSlot, hand, skipG
 		if skipGate {
 			params["skip_gate"] = true
 		}
-		_, created, err := s.Queue.EnqueueAt(ctx, jobs.KindSearchSlot, &domain.Subject{Type: "slot", ID: e.sl.ID}, params, key, by, start.Add(time.Duration(n)*bulkStagger))
+		enqueue := s.Queue.EnqueueAt
+		if behind {
+			enqueue = s.Queue.EnqueueIdleAt
+		}
+		_, created, err := enqueue(ctx, jobs.KindSearchSlot, &domain.Subject{Type: "slot", ID: e.sl.ID}, params, key, by, start.Add(time.Duration(n)*bulkStagger))
 		if err != nil {
 			return n, err
 		}
