@@ -51,6 +51,25 @@ func (l *Linker) leavingCollection(ctx context.Context, m domain.MediaServer, wa
 		}
 	}
 
+	// An add that was sent but never answered: ours if it is in the
+	// collection, else it is sent again.
+	for item, title := range put {
+		id, sent := strings.CutPrefix(item, leavingSent)
+		if !sent {
+			continue
+		}
+		delete(put, item)
+		if in[id] {
+			if err := markLabels(ctx, l.Store, m.ID, title, []string{leavingItem + id}, time.Now().UTC()); err != nil {
+				return err
+			}
+			put[id] = title
+		}
+		if err := unmarkLabel(ctx, l.Store, m.ID, title, leavingItem+item); err != nil {
+			return err
+		}
+	}
+
 	var out []string
 	gone := map[string]int64{} // records to forget: item -> title
 	for item, title := range put {
@@ -97,6 +116,13 @@ func (l *Linker) leavingCollection(ctx context.Context, m domain.MediaServer, wa
 	}
 	slices.Sort(add)
 	for ids := range slices.Chunk(add, collectionBatch) {
+		// Noted before the call, so a lost answer cannot make our own items
+		// look like somebody else's.
+		for _, item := range ids {
+			if err := markLabels(ctx, l.Store, m.ID, titleOf[item], []string{leavingItem + leavingSent + item}, time.Now().UTC()); err != nil {
+				return err
+			}
+		}
 		if box == "" {
 			// A new collection is made with its first items (Emby needs one).
 			box, err = l.makeLeavingBox(ctx, m, ids)
@@ -108,6 +134,9 @@ func (l *Linker) leavingCollection(ctx context.Context, m domain.MediaServer, wa
 		}
 		for _, item := range ids {
 			if err := markLabels(ctx, l.Store, m.ID, titleOf[item], []string{leavingItem + item}, time.Now().UTC()); err != nil {
+				return err
+			}
+			if err := unmarkLabel(ctx, l.Store, m.ID, titleOf[item], leavingItem+leavingSent+item); err != nil {
 				return err
 			}
 		}
@@ -176,7 +205,7 @@ func (l *Linker) leavingBox(ctx context.Context, m domain.MediaServer) (string, 
 		return "", err
 	}
 	for _, b := range boxes {
-		if strings.EqualFold(b.Name, leavingLabelText) {
+		if strings.EqualFold(strings.TrimSpace(b.Name), leavingLabelText) {
 			return b.ID, nil
 		}
 	}

@@ -24,6 +24,7 @@ type collServer struct {
 	members []string
 	writes  int
 	down    bool
+	lose    bool // writes happen, the answer is lost
 }
 
 func newCollServer(t *testing.T) *collServer {
@@ -75,6 +76,10 @@ func newCollServer(t *testing.T) *collServer {
 				return
 			}
 			p.exists, p.members, p.writes = true, ids, p.writes+1
+			if p.lose {
+				w.WriteHeader(http.StatusBadGateway)
+				return
+			}
 			_ = json.NewEncoder(w).Encode(item{"Id": "box"})
 		case r.Method == "POST" && r.URL.Path == "/Collections/box/Items":
 			p.members, p.writes = append(p.members, ids...), p.writes+1
@@ -237,4 +242,24 @@ func TestCleanupRunUnmarksServersAfterLastRuleOff(t *testing.T) {
 			}
 		})
 	}
+}
+
+// An add whose answer is lost is still HolyArrs's own and comes out again; one
+// that never happened is sent again.
+func TestLeavingSoonCollectionLostAnswer(t *testing.T) {
+	p, l, movie, _ := collWorld(t, "jellyfin")
+	want := map[int64]bool{movie: true}
+	p.lose = true
+	if err := l.LeavingSoonLabels(context.Background(), want); err == nil {
+		t.Fatal("no error for a lost answer")
+	}
+	p.lose = false
+	leave(t, l)
+	wantIn(t, p)
+	p.members = nil
+	p.down = true
+	_ = l.LeavingSoonLabels(context.Background(), want)
+	p.down = false
+	leave(t, l, movie)
+	wantIn(t, p, "m1", "m2")
 }

@@ -20,12 +20,15 @@ const leavingLabel = "leaving soon"
 // Jellyfin or Emby Leaving soon collection; the item's id follows.
 const leavingItem = leavingLabel + ":"
 
+// leavingSent goes before the id of an item whose add is not answered yet.
+const leavingSent = "+"
+
 // leavingShown says a switched-on server still shows something HolyArrs
 // marked as leaving soon.
 func leavingShown(ctx context.Context, q database.Querier) (bool, error) {
 	var n int
 	err := q.QueryRowContext(ctx, `SELECT EXISTS (SELECT 1 FROM media_labels l JOIN media_servers s ON s.id = l.media_server_id
-		WHERE s.enabled = 1 AND (l.label = ? OR instr(l.label, ?) = 1))`, leavingLabel, leavingItem).Scan(&n)
+		WHERE s.enabled = 1 AND s.token_secret_id IS NOT NULL AND (l.label = ? OR instr(l.label, ?) = 1))`, leavingLabel, leavingItem).Scan(&n)
 	return n == 1, err
 }
 
