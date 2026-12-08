@@ -105,6 +105,8 @@
 	"settings.downloaders.failedWait": "繼續等待",
 	"settings.downloaders.autoAdd": "把符合的項目加入你的媒體庫",
 	"settings.downloaders.autoAddHint": "下載器中已有的確定符合項，無需搜尋就會被加入",
+	"settings.downloaders.autoImport": "自動匯入符合的外部下載",
+	"settings.downloaders.autoImportHint": "HolyArrs 分類中已完成且與媒體庫項目相符的種子會被匯入。已有的檔案不會被取代",
 	"settings.downloaders.sabOutside": "顯示其他應用程式傳送的 Usenet 任務",
 	"settings.downloaders.sabOutsideHint": "共享的 SABnzbd 或 NZBGet 中其他分類的任務會以只讀方式顯示在下載頁。HolyArrs 永遠不會符合它們。",
 	"settings.downloaders.whenRemove": "移除下載時",
