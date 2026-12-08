@@ -62,3 +62,36 @@ func TestDuplicateSessionCookieDeadFirst(t *testing.T) {
 		t.Fatalf("after logout: %d, want 401", got)
 	}
 }
+
+// An old cookie whose session has gone idle but is still on record, sent
+// first, must not end the live one or clear its cookie.
+func TestDuplicateSessionCookieIdleFirst(t *testing.T) {
+	f := setup(t, Options{})
+	c := client(t)
+	setupOwner(t, f, c)
+	u, _ := url.Parse(f.srv.URL)
+	old := c.Jar.Cookies(u)[0]
+	f.clock.add(IdleTimeout + 1)
+	c2 := client(t)
+	resp, out := call(t, c2, "POST", f.srv.URL+"/api/v1/auth/login", `{"name":"luis","password":"`+pw+`"}`, nil)
+	if resp.StatusCode != 200 {
+		t.Fatalf("sign in: %d %s", resp.StatusCode, out)
+	}
+	live := c2.Jar.Cookies(u)[0]
+	// Sign-in ended the family of the cookies it was given (none here), so
+	// the idle row of the first session is still on record.
+	both := old.Name + "=" + old.Value + "; " + live.Name + "=" + live.Value
+	resp, _ = call(t, &http.Client{}, "GET", f.srv.URL+"/api/v1/auth/me", "", map[string]string{"Cookie": both})
+	if resp.StatusCode != 200 {
+		t.Fatalf("idle cookie first: %d, want 200", resp.StatusCode)
+	}
+	for _, sc := range resp.Header.Values("Set-Cookie") {
+		if strings.Contains(sc, "Max-Age=0") {
+			t.Fatalf("live cookie cleared: %s", sc)
+		}
+	}
+	resp, _ = call(t, &http.Client{}, "GET", f.srv.URL+"/api/v1/auth/me", "", map[string]string{"Cookie": old.Name + "=" + old.Value})
+	if resp.StatusCode != 401 {
+		t.Fatalf("idle cookie alone: %d, want 401", resp.StatusCode)
+	}
+}

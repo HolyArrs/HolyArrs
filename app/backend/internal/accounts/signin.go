@@ -251,22 +251,35 @@ func (a *Auth) sessionPick(w http.ResponseWriter, r *http.Request) (webserver.Ca
 		row sessionRow
 		err error = http.ErrNoCookie
 	)
-	// The first cookie with a session on record wins; a dead one sent ahead
-	// of it no longer bounces every sign-in.
+	now := a.now()
+	ended := false
+	// The first cookie with a live session wins; a dead one sent ahead of it
+	// no longer bounces every sign-in (#1350). Ended sessions found on the
+	// way are removed, and the cookie is cleared only when none is live.
 	for _, c := range sessionCookies(r) {
 		who = webserver.Caller{}
-		if row, err = sessionBy(r.Context(), a.s.Read(), sum(c.Value), &who); err == nil {
-			ck = c
-			break
+		if row, err = sessionBy(r.Context(), a.s.Read(), sum(c.Value), &who); err != nil {
+			continue
 		}
+		if !now.Before(parseTime(row.expires)) || now.Sub(parseTime(row.seen)) > IdleTimeout {
+			_ = a.s.WriteCore(r.Context(), func(tx *sql.Tx) error {
+				return deleteSession(r.Context(), tx, sum(c.Value))
+			})
+			ended, err = true, http.ErrNoCookie
+			continue
+		}
+		ck = c
+		break
 	}
 	if err != nil {
+		if ended {
+			a.setCookie(w, r, "", -1)
+		}
 		return webserver.Caller{}, "", false
 	}
 	h := sum(ck.Value)
-	created, rotated, seen, expires, localAuthAt, family := row.created, row.rotated, row.seen, row.expires, row.localAuthAt, row.family
+	created, rotated, seen, localAuthAt, family := row.created, row.rotated, row.seen, row.localAuthAt, row.family
 	a.fill(&who, row.perms)
-	now := a.now()
 	localAt := parseTime(localAuthAt)
 	localMethod := who.AuthMethod == AuthMethodLocalPassword || who.AuthMethod == AuthMethodLocalSetup
 	who.LocalRecent = localMethod && !localAt.IsZero() && !localAt.After(now) && now.Sub(localAt) < localRecentFor
@@ -281,13 +294,6 @@ func (a *Auth) sessionPick(w http.ResponseWriter, r *http.Request) (webserver.Ca
 	if strings.HasPrefix(family, setupFamily) {
 		at := parseTime(created)
 		who.SetupRecent = !at.IsZero() && !at.After(now) && now.Sub(at) < setupRecentFor
-	}
-	if !now.Before(parseTime(expires)) || now.Sub(parseTime(seen)) > IdleTimeout {
-		_ = a.s.WriteCore(r.Context(), func(tx *sql.Tx) error {
-			return deleteSession(r.Context(), tx, h)
-		})
-		a.setCookie(w, r, "", -1)
-		return webserver.Caller{}, "", false
 	}
 	who.Via = "session"
 	t := database.FormatTime(now)
