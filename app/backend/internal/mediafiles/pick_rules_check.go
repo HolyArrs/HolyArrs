@@ -152,6 +152,12 @@ func CheckPickRules(name string, kinds []string, b PickRulesBody) error {
 			seen[trait] = true
 		}
 	}
+	// A trait both kept and refused would let no Release replace the file.
+	for _, trait := range b.Keep {
+		if slices.Contains(b.Never, trait) {
+			return fieldErr("body.keep", "Trait %q cannot be in both Never and Keep.", trait)
+		}
+	}
 	if err := checkBlockedGroups(b.BlockedGroups); err != nil {
 		return err
 	}

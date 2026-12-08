@@ -161,9 +161,9 @@ func (s *Searcher) Choose(ctx context.Context, releaseID, slotID int64, force bo
 	// A music Slot that already has a copy as good is treated as refused, not silently replaced.
 	if c.cur != nil && mediafiles.IsMusicRules(c.pr.Body) {
 		jr := mediafiles.ReleaseFacts{Name: rel.Name, Parse: releasename.Parse(rel.Name, releasename.Hints{Size: rel.Size, Music: true}), Size: rel.Size, Protocol: rel.Protocol}
-		if !mediafiles.Gains(jr, c.pr.Body, c.cur) {
+		if why := mediafiles.GainsWhy(jr, c.pr.Body, c.cur); why != "" {
 			refused = true
-			overridden = append(overridden, trackName(c.it)+" already has a copy as good")
+			overridden = append(overridden, trackName(c.it)+" "+why)
 		}
 	}
 	if refused {
@@ -540,12 +540,17 @@ func (s *Searcher) packSlots(ctx context.Context, rel domain.Release) (out []int
 			}
 			continue
 		}
-		if c, err := s.loadSlot(ctx, id); err == nil && c.cur != nil && !mediafiles.Gains(jr, c.pr.Body, c.cur) {
+		if c, err := s.loadSlot(ctx, id); err == nil && c.cur != nil {
+			why := mediafiles.GainsWhy(jr, c.pr.Body, c.cur)
+			if why == "" {
+				out = append(out, id)
+				continue
+			}
 			what := episodeLabel(c.it)
 			if kind == "artist" {
 				what = trackName(c.it)
 			}
-			skipped = append(skipped, what+" already has a copy as good")
+			skipped = append(skipped, what+" "+why)
 			continue
 		}
 		out = append(out, id)

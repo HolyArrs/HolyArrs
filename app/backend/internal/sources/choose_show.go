@@ -115,9 +115,11 @@ func (s *Searcher) showSearchSlots(ctx context.Context, rel domain.Release) (out
 			skipped = append(skipped, e.Label()+" has a protected copy")
 			continue
 		}
-		if c, err := s.loadSlot(ctx, sl.ID); err == nil && c.cur != nil && !mediafiles.Gains(jr, c.pr.Body, c.cur) {
-			skipped = append(skipped, e.Label()+" already has a copy as good")
-			continue
+		if c, err := s.loadSlot(ctx, sl.ID); err == nil && c.cur != nil {
+			if why := mediafiles.GainsWhy(jr, c.pr.Body, c.cur); why != "" {
+				skipped = append(skipped, e.Label()+" "+why)
+				continue
+			}
 		}
 		out = append(out, sl.ID)
 	}

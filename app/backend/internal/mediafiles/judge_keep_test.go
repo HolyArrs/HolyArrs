@@ -78,3 +78,39 @@ func TestKeepListChecked(t *testing.T) {
 		}
 	}
 }
+
+// A pack or album that skips a file for a kept trait names the trait.
+func TestGainsWhyNamesKeptTrait(t *testing.T) {
+	rules := keepRules("quality_then_points", "atmos")
+	cur := CurrentOf("Some.Show.S01E02.1080p.BluRay.REMUX.TrueHD.Atmos.7.1-GRP", 0, time.Time{}, rules)
+	pack := "Some.Show.S01.2160p.WEB-DL.DDP5.1.H.265-GRP"
+	rel := ReleaseFacts{Name: pack, Parse: releasename.Parse(pack, hintsFor(rules))}
+	if got := GainsWhy(rel, rules, &cur); got != "keeps its current file, which has Atmos" {
+		t.Fatalf("GainsWhy = %q", got)
+	}
+	same := CurrentOf(pack, 0, time.Time{}, rules)
+	if got := GainsWhy(rel, rules, &same); got != "already has a copy as good" {
+		t.Fatalf("same copy: GainsWhy = %q", got)
+	}
+	off := keepRules("quality_then_points", "atmos")
+	off.Steps[1].Allowed = false
+	if got := GainsWhy(rel, off, &cur); got != "already has a copy as good" {
+		t.Fatalf("step not allowed: GainsWhy = %q", got)
+	}
+	if got := GainsWhy(rel, keepRules("quality_then_points"), &cur); got != "" {
+		t.Fatalf("no keep list: GainsWhy = %q", got)
+	}
+}
+
+// A trait in both Never and Keep is refused: no Release could replace the file.
+func TestKeepAndNeverClash(t *testing.T) {
+	b := GoodEveryday()
+	b.Never = []string{"atmos"}
+	if err := CheckPickRules("x", []string{"movie"}, b); err != nil {
+		t.Fatalf("atmos only in Never: %v", err)
+	}
+	b.Keep = []string{"atmos"}
+	if err := CheckPickRules("x", []string{"movie"}, b); err == nil {
+		t.Fatal("atmos in both Never and Keep was accepted")
+	}
+}

@@ -497,8 +497,8 @@ func (set showSet) lines(ss *mediafiles.SlotSet, rel mediafiles.ReleaseFacts, re
 			targetTurned = targetTurned || isTarget
 			continue
 		}
-		if !mediafiles.Gains(rel, set.pr.Body, e.cur) {
-			noGain = append(noGain, e.ref.Label()+" already has a copy as good")
+		if why := mediafiles.GainsWhy(rel, set.pr.Body, e.cur); why != "" {
+			noGain = append(noGain, e.ref.Label()+" "+why)
 			continue
 		}
 		if isTarget && set.notOut[e.sl.ID] {
@@ -619,8 +619,8 @@ func (set showSet) windowLines(ss *mediafiles.SlotSet, rel mediafiles.ReleaseFac
 	for i, e := range win {
 		ss.SlotIDs = append(ss.SlotIDs, e.sl.ID)
 		labels[i] = e.ref.Label()
-		if !mediafiles.Gains(rel, set.pr.Body, e.cur) {
-			ss.MatchReasons = append(ss.MatchReasons, matchFail("no_gain", e.ref.Label()+" already has a copy as good"))
+		if why := mediafiles.GainsWhy(rel, set.pr.Body, e.cur); why != "" {
+			ss.MatchReasons = append(ss.MatchReasons, matchFail("no_gain", e.ref.Label()+" "+why))
 		}
 	}
 	ss.GateDetail = "season pack, " + strings.Join(labels, ", ") + " only"

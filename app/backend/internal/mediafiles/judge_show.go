@@ -241,6 +241,27 @@ func Gains(rel ReleaseFacts, rules PickRulesBody, cur *Current) bool {
 	return !v.failed()
 }
 
+// GainsWhy says why a Release does not gain over the current file, for the
+// skipped list of a pack or album: "" when it gains. A kept trait is named,
+// so a skip the Keep list caused never reads as "a copy as good".
+func GainsWhy(rel ReleaseFacts, rules PickRulesBody, cur *Current) string {
+	if Gains(rel, rules, cur) {
+		return ""
+	}
+	// Only when Keep is what refused it: a step not allowed or the same
+	// release reads as before.
+	if idx := stepIndex(rules, StepFor(rel.Parse)); idx >= 0 && rules.Steps[idx].Allowed {
+		var v Verdict
+		v.better(rel, rules, cur, idx, sumPoints(rel.Parse, rules), 0)
+		for _, r := range v.Reasons {
+			if r.Rule == "keeps_trait" {
+				return "keeps its current file, which " + strings.TrimPrefix(r.Detail, "keep from the current file: ")
+			}
+		}
+	}
+	return "already has a copy as good"
+}
+
 // taggedShows finds shows whose name, or an alias, matches once a trailing
 // country or year mark is left off ("The Office (US)" for "The.Office.S01E01"),
 // the way scene names leave the mark out. A release that names a year must
