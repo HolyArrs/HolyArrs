@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"encoding/json"
 	"maps"
+	"net/http"
 	"slices"
 	"strconv"
 	"strings"
@@ -250,4 +251,41 @@ func (h *handler) leave(ctx context.Context, id int64, by domain.Actor) (domain.
 		return database.Update(tx, "sources", &src, by)
 	})
 	return src, err
+}
+
+// deleteIndexer takes this app off a Source made here, and removes it
+// once no app is left. Any other id answers 404.
+func (h *handler) deleteIndexer(w http.ResponseWriter, r *http.Request) {
+	if !h.mayWriteSources(w, r) {
+		return
+	}
+	id, ok := pathID(w, r)
+	if !ok {
+		return
+	}
+	sideWrite.Lock()
+	defer sideWrite.Unlock()
+	src, err := h.ownSource(r.Context(), id)
+	if err != nil {
+		internalError(w, err)
+		return
+	}
+	if len(sidesOf(src.Extra)) > 1 {
+		out, err := h.leave(r.Context(), src.ID, actor(r))
+		if err != nil {
+			internalError(w, err)
+			return
+		}
+		h.saved(out)
+		writeJSON(w, http.StatusOK, map[string]any{})
+		return
+	}
+	if err := sources.Remove(r.Context(), h.Store, src.ID); err != nil {
+		internalError(w, err)
+		return
+	}
+	if h.SourceRemoved != nil {
+		h.SourceRemoved(src.ID)
+	}
+	writeJSON(w, http.StatusOK, map[string]any{})
 }
