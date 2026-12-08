@@ -1156,7 +1156,7 @@
             "$ref": "#/components/schemas/Who"
           },
           "download": {
-            "description": "Approved asks, for callers who may approve: the downloads on the way for the ask's own copy, seasons, episodes or albums, together. Left out when nothing is on the way. A season pack counts whole.",
+            "description": "Approved asks (every ask for callers who may approve, otherwise the caller's own): the downloads on the way for the ask's own copy, seasons, episodes or albums, together. Left out when nothing is on the way. A season pack counts whole.",
             "properties": {
               "downloads": {
                 "type": "integer"

@@ -98,11 +98,11 @@ func TestAskDownloadProgress(t *testing.T) {
 	if d == nil || d.Phase != "downloading" || d.Downloads != 2 || d.Progress != 0.25 || d.Size != 0 || d.ETA != nil {
 		t.Fatalf("two downloads, no sizes, one without an estimate: %+v", d)
 	}
-	// The people who asked get no progress.
-	if v := read(r.ana); v.Download != nil || v.Step == nil {
+	// The person who asked sees the same progress on their own ask.
+	if v := read(r.ana); v.Download == nil || v.Download.Progress != d.Progress || v.Download.Phase != d.Phase || v.Step == nil {
 		t.Fatalf("member %+v", v)
 	}
-	if b := string(r.ana.call("GET", "/api/v1/asks", "", 200)); strings.Contains(b, `"download":`) {
+	if b := string(r.ana.call("GET", "/api/v1/asks", "", 200)); !strings.Contains(b, `"download":`) {
 		t.Fatalf("member list %s", b)
 	}
 	// Finished and waiting for its import counts as downloaded.

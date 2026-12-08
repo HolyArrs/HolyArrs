@@ -8,8 +8,9 @@ import (
 )
 
 // addDownloads fills Download on approved asks: only the downloads for the
-// ask's own part of the title (the same part its step reads).
-func (h *AskHandlers) addDownloads(ctx context.Context, vs []View) {
+// ask's own part of the title (the same part its step reads). People who do
+// not approve see it only on their own asks, like the Downloads bar they get.
+func (h *AskHandlers) addDownloads(ctx context.Context, vs []View, approver bool) {
 	if h.Progress == nil {
 		return
 	}
@@ -29,9 +30,13 @@ func (h *AskHandlers) addDownloads(ctx context.Context, vs []View) {
 		}
 	}
 	rows.Close()
+	if err := rows.Err(); err != nil {
+		log.Printf("api: asks downloads: %v", err)
+		return
+	}
 	for i := range vs {
 		v := &vs[i]
-		if v.State != domain.AskApproved || v.TitleID == nil || !busy[*v.TitleID] {
+		if !approver && !v.Mine || v.State != domain.AskApproved || v.TitleID == nil || !busy[*v.TitleID] {
 			continue
 		}
 		part, args := askPart(*v)

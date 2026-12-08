@@ -37,7 +37,7 @@ Give a monitoring tool `health_read` and nothing else.
 
 ### Show download progress on a request
 
-`GET /api/v1/asks` and `GET /api/v1/asks/{id}` add a `download` object to an approved ask while something is on the way for it. Only callers with the Approve permission get it.
+`GET /api/v1/asks` and `GET /api/v1/asks/{id}` add a `download` object to an approved ask while something is on the way for it. Callers with the Approve permission get it on every ask; anyone else gets it on their own asks.
 
 | Field | Meaning |
 |---|---|
