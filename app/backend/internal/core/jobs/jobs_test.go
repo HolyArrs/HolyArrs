@@ -369,24 +369,43 @@ func TestSlowJobNamedInLog(t *testing.T) {
 	}
 }
 
-// A demoted Job runs after a "normal" one queued later: bulk episode searches
+// An idle Job runs after a "normal" one queued later; an idle ask never
+// lowers a waiting Job, and a normal ask raises an idle one: bulk episode searches
 // must not hold up a new request or a grab.
-func TestDemoteRunsAfterNormal(t *testing.T) {
+func TestIdleRunsAfterNormal(t *testing.T) {
 	s := newStore(t, t.TempDir())
 	defer s.Close()
 	opts := fastOpts()
 	opts.Workers = 1
 	q := New(s, opts)
 	ctx := context.Background()
-	bulk, _, err := q.Enqueue(ctx, "search_slot", &database.Subject{Type: "slot", ID: 1}, nil, "search_slot:1", me)
+	bulk, _, err := q.EnqueueIdleAt(ctx, "search_slot", &database.Subject{Type: "slot", ID: 1}, nil, "search_slot:1", me, time.Time{})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if err := q.Demote(ctx, bulk); err != nil {
+	if p := getJob(t, s, bulk).Priority; p != "idle" {
+		t.Fatalf("priority %q, want idle", p)
+	}
+	norm, _, err := q.Enqueue(ctx, "search_slot", &database.Subject{Type: "slot", ID: 3}, nil, "search_slot:3", me)
+	if err != nil {
 		t.Fatal(err)
 	}
-	if p := getJob(t, s, bulk).Priority; p != "idle" {
-		t.Fatalf("demoted priority %q, want idle", p)
+	if again, created, err := q.EnqueueIdleAt(ctx, "search_slot", &database.Subject{Type: "slot", ID: 3}, nil, "search_slot:3", me, time.Time{}); err != nil || created || again != norm || getJob(t, s, norm).Priority != "normal" {
+		t.Fatalf("dedupe hit: %d %v %v %q", again, created, err, getJob(t, s, norm).Priority)
+	}
+	if err := q.Cancel(ctx, norm); err != nil {
+		t.Fatal(err)
+	}
+	// A normal ask for an idle Job raises it, so it is not stuck behind the bulk.
+	idle, _, err := q.EnqueueIdleAt(ctx, "search_slot", &database.Subject{Type: "slot", ID: 4}, nil, "search_slot:4", me, time.Time{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if again, created, err := q.Enqueue(ctx, "search_slot", &database.Subject{Type: "slot", ID: 4}, nil, "search_slot:4", me); err != nil || created || again != idle || getJob(t, s, idle).Priority != "normal" {
+		t.Fatalf("promote: %d %v %v %q", again, created, err, getJob(t, s, idle).Priority)
+	}
+	if err := q.Cancel(ctx, idle); err != nil {
+		t.Fatal(err)
 	}
 	grab, _, err := q.Enqueue(ctx, "grab", &database.Subject{Type: "slot", ID: 2}, nil, "grab:2", me)
 	if err != nil {
