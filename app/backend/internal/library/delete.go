@@ -49,7 +49,9 @@ type RemoveFile struct {
 	Protected       bool   `json:"protected"`
 	Path            string `json:"path"`
 	To              string `json:"to,omitempty"`
-	Why             string `json:"why"`
+	// Deleted: removed for good, so it has nothing to restore.
+	Deleted bool   `json:"deleted,omitempty"`
+	Why     string `json:"why"`
 	// Episodes the file holds (a show), such as S01E02, or its track (an
 	// artist), such as "Old Days: track 03 Song".
 	Episodes []string `json:"episodes,omitempty"`
@@ -556,6 +558,7 @@ func (s *Service) holdFiles(ctx context.Context, p *RemovePlan, titleID int64, b
 		case !atOnce:
 		case importer.DropHeld(ctx, s.Store, h.FileID, subs, by):
 			e.Summary, e.Data["deleted"] = "Deleted "+filepath.Base(h.Path)+" for good", true
+			p.Held[i].Deleted = true
 		default:
 			p.DeleteAtOnce = false // it waits in Recently deleted, so Undo is offered
 		}

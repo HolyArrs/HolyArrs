@@ -79,3 +79,39 @@ func TestEpisodeUpgradeDeletesOldCopyAtOnce(t *testing.T) {
 		t.Fatalf("left %v", left)
 	}
 }
+
+// A replace by hand deletes the old copy at once and says so.
+func TestByHandReplaceDeletesAtOnce(t *testing.T) {
+	w := setup(t)
+	ctx := context.Background()
+	rules := DefaultFileRules()
+	rules.DeleteAtOnce = true
+	if err := SaveFileRules(ctx, w.s, rules, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	im := &Importer{Store: w.s}
+	if imp, err := im.Import(ctx, w.dlID, false, domain.System); err != nil || imp.State != "done" {
+		t.Fatalf("first import %+v %v", imp, err)
+	}
+	old := slot308(t, w)
+	loose := t.TempDir()
+	src := filepath.Join(loose, "Dune.Part.Two.2024.2160p.WEB-DL.mkv")
+	write(t, src, 4096)
+	im.SavePath = loose
+	res, err := im.ImportByHand(ctx, []ByHandItem{{Path: src, SlotID: w.slotID, Replace: true}}, domain.System)
+	if err != nil || res[0].Outcome != "placed" {
+		t.Fatalf("replace: %+v %v", res, err)
+	}
+	var gone mediafiles.File
+	_ = database.Get(ctx, w.s.Read(), "files", *old.FileID, &gone)
+	if gone.State != "gone" {
+		t.Fatalf("old row %+v", gone)
+	}
+	if left, _ := filepath.Glob(filepath.Join(w.lib, HoldingDir, "*", "*", "*", "*")); len(left) != 0 {
+		t.Fatalf("left in holding: %v", left)
+	}
+	es, _, _ := w.s.Events(ctx, database.EventFilter{Kinds: []string{"file_replaced"}})
+	if len(es) != 1 || es[0].Data["deleted"] != true {
+		t.Fatalf("replaced events %+v", es)
+	}
+}

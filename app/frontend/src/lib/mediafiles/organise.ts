@@ -165,6 +165,7 @@ export interface AdoptResult {
 
 export interface RemoveFile {
 	file_id: number;
+	deleted?: boolean;
 	origin: string;
 	path: string;
 	to?: string;

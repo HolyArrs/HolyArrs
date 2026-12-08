@@ -48,7 +48,7 @@
 		error = '';
 		try {
 			const p = await api.post<RemovePlan>(`/titles/${titleId}/delete`, { delete_files: files, never_add: never, apply: true });
-			const held = p.delete_at_once ? [] : p.held.map((h) => h.file_id);
+			const held = p.held.filter((h) => !h.deleted).map((h) => h.file_id);
 			const kept = deletedFilesNote(p);
 			toasts.push(t('mediafiles.delete.deleted', { name }), 'ok',
 				held.length ? { body: kept, ms: 10000, action: { label: t('mediafiles.delete.undo'), run: () => void api.post<{ results: { result: string }[] }>('/holding/restore', { ids: held }).then((r) => { const bad = r.results.find((x) => x.result !== 'restored'); if (bad) toasts.push(t('mediafiles.delete.restoreFailed'), 'fail', { body: bad.result }); else toasts.push(t('mediafiles.delete.restored', { name }), 'ok'); }, (e) => toasts.push(t('mediafiles.delete.restoreFailed'), 'fail', { body: message(e) })) } } : { body: kept });
