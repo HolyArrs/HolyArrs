@@ -189,6 +189,11 @@ func LoadPlan(ctx context.Context, st *database.Store, ids []int64, ch Choices) 
 // name, or else to the only Library folder here of the same kind (an old
 // Sonarr "/data/TV Shows" goes to the one shows folder).
 func SuggestRules(ctx context.Context, st *database.Store, p *Plan) []PathRule {
+	return append(suggestUnseen(ctx, st, p), fourKRules(p, HereFolders(ctx, st))...)
+}
+
+// suggestUnseen is SuggestRules for old folders this server cannot see.
+func suggestUnseen(ctx context.Context, st *database.Store, p *Plan) []PathRule {
 	var here []string
 	kindOf := map[string]string{}
 	rows, err := st.Read().QueryContext(ctx, "SELECT path, kind FROM library_folders ORDER BY id")

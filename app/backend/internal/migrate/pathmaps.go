@@ -65,7 +65,7 @@ func (b *builder) pathMappings(s *Snapshot) {
 		}
 		// The app's side is the old app's own view; the owner's path rules
 		// turn it into HolyArrs's view, as for library folders.
-		if np, ok := MapPath(b.rules, ours); ok && np != "" {
+		if np, ok := mapPathFor(b.rules, b.addr, ours); ok && np != "" {
 			ours = np
 		}
 		b.paths = append(b.paths, pathRow{host: host, theirs: theirs, ours: ours, from: from})
