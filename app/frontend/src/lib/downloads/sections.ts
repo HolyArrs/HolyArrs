@@ -4,7 +4,7 @@ import type { ImportRecord } from './types.ts';
 import { didFail, stageOf, statusWord } from './status-tabs.ts';
 import { failReason, filesGone, placedPath, statusDetail } from './imports.ts';
 import { size } from './size.ts';
-import { waitingForFiles } from './problem.ts';
+import { PROBLEM_KEY, problem, waitingForFiles } from './problem.ts';
 import { quality } from './columns.ts';
 import type { DownloadRow } from '../core/types.ts';
 import { dateTime } from '../core/format.ts';
@@ -102,7 +102,9 @@ export function historyStatus(r: DownloadRow, im: ImportRecord | undefined): { t
 		return { text: why ? t('downloads.fact.colon', { word: statusWord(r), why }) : statusWord(r), bad: s === 'failed' };
 	}
 	if (s === 'failed' || didFail(r)) {
-		const why = failReason(im) ?? (statusDetail(r, im) || (r.phase === 'vanished' ? t('downloads.detail.removed') : ''));
+		// A replaced failure keeps the reason it had under Problems (missing articles, say).
+		const p = s === 'failed' ? null : problem({ ...r, replaced: false });
+		const why = failReason(im) ?? (statusDetail(r, im) || (r.phase === 'vanished' ? t('downloads.detail.removed') : p && PROBLEM_KEY[p.text] ? t(PROBLEM_KEY[p.text]) : ''));
 		const text = why ? t('downloads.fact.failedWhy', { why }) : t('downloads.fact.failed');
 		return s === 'failed' ? { text, bad: true } : { text, bad: false, quiet: true };
 	}

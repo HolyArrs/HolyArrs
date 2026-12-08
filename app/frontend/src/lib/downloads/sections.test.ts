@@ -96,6 +96,8 @@ describe('history', () => {
 		expect(historyStatus(failed, undefined)).toEqual({ text: 'Failed', bad: false, quiet: true });
 		expect(historyStatus(row({ phase: 'vanished', replaced: true }), undefined)).toEqual({ text: 'Failed: removed outside HolyArrs', bad: false, quiet: true });
 		expect(historyStatus(failed, { ID: 1, State: 'failed', CreatedAt: '', Result: [{ error: 'disk full' }] } as never).text).toBe('Failed: disk full');
+		// The Usenet reason it had under Problems stays with it (#1591: missing articles).
+		expect(historyStatus(row({ phase: 'failed', replaced: true, protocol: 'usenet', text: 'Download failed: 37 articles were missing' }), undefined).text).toBe('Failed: Missing articles');
 		// Nothing came in, so it does not count as finished today.
 		expect(historyTotals([failed], new Date(2026, 9, 27, 12))).toEqual({ today: 0, month: 0 });
 	});
