@@ -5,7 +5,7 @@ import { to } from '#lib/core/paths.ts';
 export type Locale =
 	| 'en' | 'es' | 'pt-br' | 'pt-pt' | 'fr' | 'de' | 'it' | 'nl' | 'sv' | 'nb' | 'da' | 'fi' | 'ru' | 'uk' | 'pl' | 'cs' | 'hu' | 'ro' | 'el'
 	| 'sk' | 'bg' | 'sr' | 'hr' | 'bs' | 'sl' | 'ca' | 'lt' | 'lv' | 'et' | 'is'
-	| 'zh-cn' | 'zh-tw' | 'ja' | 'ko' | 'hi' | 'bn' | 'ta' | 'id' | 'ms' | 'fil' | 'vi' | 'th' | 'tr' | 'he' | 'fa' | 'ar';
+	| 'zh-cn' | 'zh-tw' | 'ja' | 'ko' | 'hi' | 'bn' | 'ta' | 'te' | 'ml' | 'id' | 'ms' | 'fil' | 'vi' | 'th' | 'tr' | 'he' | 'fa' | 'ar';
 export type LocaleChoice = Locale | 'auto';
 
 /** Each language named in itself, in the same order as holyarrs.com. */
@@ -47,6 +47,8 @@ export const LOCALES: { code: Locale; name: string }[] = [
 	{ code: 'hi', name: 'हिन्दी' },
 	{ code: 'bn', name: 'বাংলা' },
 	{ code: 'ta', name: 'தமிழ்' },
+	{ code: 'te', name: 'తెలుగు' },
+	{ code: 'ml', name: 'മലയാളം' },
 	{ code: 'id', name: 'Bahasa Indonesia' },
 	{ code: 'ms', name: 'Bahasa Melayu' },
 	{ code: 'fil', name: 'Filipino' },
