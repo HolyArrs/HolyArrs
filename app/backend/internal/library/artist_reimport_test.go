@@ -88,3 +88,41 @@ func TestImportDeletedArtistReusesItsRow(t *testing.T) {
 		}
 	}
 }
+
+// Every earlier id is kept, so an artist merged twice is still found by the
+// first one the old app may hold.
+func TestArtistMergedTwiceKeepsEveryOldID(t *testing.T) {
+	svc, s, fm, lf := musicService(t)
+	ctx := context.Background()
+	id, _, err := svc.AddArtist(ctx, labArtist, ArtistAddOptions{LibraryFolderID: lf.ID, WhyAdded: "import"}, domain.System)
+	if err != nil {
+		t.Fatal(err)
+	}
+	const third = "a0000000-0000-0000-0000-000000000003"
+	now := labArtist
+	for _, next := range []string{mergedArtist, third, mergedArtist} {
+		a := fm.artists[labArtist]
+		a.MBID = next
+		fm.artists[now] = a // the lookup by the id stored answers the merged one
+		now = next
+		if _, err := svc.RefreshArtist(ctx, id, domain.System, nil); err != nil {
+			t.Fatal(err)
+		}
+	}
+	var was string
+	if err := s.Read().QueryRow("SELECT json_extract(source_ids, '$.musicbrainz_was') FROM titles WHERE id = ?", id).Scan(&was); err != nil {
+		t.Fatal(err)
+	}
+	if want := labArtist + "," + mergedArtist + "," + third; was != want {
+		t.Fatalf("kept %q, want %q", was, want)
+	}
+	for _, mbid := range []string{labArtist, mergedArtist, third} {
+		if got, err := ArtistByMBID(ctx, s.Read(), mbid); err != nil || got != id {
+			t.Fatalf("by %s: %d %v", mbid, got, err)
+		}
+	}
+	// A part of an id is not the id.
+	if got, _ := ArtistByMBID(ctx, s.Read(), labArtist[:8]); got != 0 {
+		t.Fatalf("a part of an id found %d", got)
+	}
+}

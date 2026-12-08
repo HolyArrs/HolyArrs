@@ -69,7 +69,7 @@ func ArtistMBID(id string) (string, bool) {
 func ArtistByMBID(ctx context.Context, db database.Querier, mbid string) (int64, error) {
 	var id int64
 	err := db.QueryRowContext(ctx, `SELECT id FROM titles WHERE kind = 'artist' AND state != 'removed'
-		AND ?1 IN (json_extract(source_ids, '$.musicbrainz'), json_extract(source_ids, '$.musicbrainz_was'))
+		AND (json_extract(source_ids, '$.musicbrainz') = ?1 OR `+wasHas("?1")+`)
 		ORDER BY json_extract(source_ids, '$.musicbrainz') = ?1 DESC, id LIMIT 1`, mbid).Scan(&id)
 	if errors.Is(err, sql.ErrNoRows) {
 		return 0, nil
@@ -222,8 +222,8 @@ func applyArtist(t *mediafiles.Title, a metadata.Artist) {
 		ids[k] = v
 	}
 	// An old app keeps the id from before a merge, so it is remembered.
-	if old := ids["musicbrainz"]; old != "" && old != a.MBID {
-		ids["musicbrainz_was"] = old
+	if old := ids["musicbrainz"]; old != "" && old != a.MBID && !slices.Contains(strings.Split(ids["musicbrainz_was"], ","), old) {
+		ids["musicbrainz_was"] = strings.TrimPrefix(ids["musicbrainz_was"]+","+old, ",")
 	}
 	ids["musicbrainz"] = a.MBID
 	t.SourceIDs = ids
@@ -409,14 +409,20 @@ func (s *Service) AddArtist(ctx context.Context, id string, opt ArtistAddOptions
 	return t.ID, jobID, err
 }
 
+// wasHas is SQL true when a title's earlier MusicBrainz ids (kept
+// comma-separated, oldest first) hold the id in the parameter p.
+func wasHas(p string) string {
+	return "instr(',' || coalesce(json_extract(source_ids, '$.musicbrainz_was'), '') || ',', ',' || " + p + " || ',') > 0"
+}
+
 // deletedArtist finds the newest deleted copy of an artist whose main
 // Version is in the Library folder; 0 when none.
 func deletedArtist(ctx context.Context, tx *sql.Tx, folderID int64, mbid, asked string) (int64, error) {
 	var id int64
 	err := tx.QueryRowContext(ctx, `SELECT t.id FROM titles t JOIN versions v ON v.title_id = t.id AND v.is_main = 1
 		WHERE t.kind = 'artist' AND t.state = 'removed' AND v.library_folder_id = ?1
-		AND (json_extract(t.source_ids, '$.musicbrainz') IN (?2, ?3) OR json_extract(t.source_ids, '$.musicbrainz_was') IN (?2, ?3))
-		ORDER BY t.id DESC LIMIT 1`, folderID, mbid, asked).Scan(&id)
+		AND (json_extract(t.source_ids, '$.musicbrainz') IN (?2, ?3) OR `+wasHas("?2")+` OR `+wasHas("?3")+`)
+		ORDER BY t.id IN (SELECT dup FROM artist_copy_merges), t.id DESC LIMIT 1`, folderID, mbid, asked).Scan(&id)
 	if errors.Is(err, sql.ErrNoRows) {
 		return 0, nil
 	}

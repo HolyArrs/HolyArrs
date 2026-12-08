@@ -49,9 +49,12 @@ func (r *run) titleHere(t *TitlePlan) int64 {
 		// An artist already in the old app's own folder is that artist, even
 		// when MusicBrainz merged its id since.
 		if id == 0 && t.Folder != "" {
-			id = r.id(`SELECT t.id FROM titles t JOIN versions v ON v.title_id = t.id JOIN library_folders lf ON lf.id = v.library_folder_id
-				WHERE t.kind = 'artist' AND t.state != 'removed' AND lf.path = ? AND v.folder_name = ? ORDER BY t.id LIMIT 1`,
-				filepath.Clean(filepath.FromSlash(t.Library)), t.Folder)
+			var lf mediafiles.LibraryFolder
+			if lfID := r.folderAt(filepath.Clean(filepath.FromSlash(t.Library))); lfID != 0 && database.Get(r.ctx, db, "library_folders", lfID, &lf) == nil {
+				if o, _ := library.FolderTaken(r.ctx, db, lf, t.Folder); o != 0 {
+					id = r.id("SELECT id FROM titles WHERE id = ? AND kind = 'artist'", o)
+				}
+			}
 		}
 	}
 	return id
