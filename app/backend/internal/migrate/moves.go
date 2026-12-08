@@ -709,6 +709,21 @@ func (m *Mover) undoOne(ctx context.Context, x madeRow, by domain.Actor) (string
 			return ResFailed, err.Error()
 		}
 		return ResRemoved, "the default languages are back as they were"
+	case "subtitle_show_languages":
+		var old []subtitles.Want // null: shows followed the default languages
+		if x.after == "" || json.Unmarshal([]byte(x.before), &old) != nil {
+			return ResKept, keptUnknown
+		}
+		cur := subtitles.ReadSettings(ctx, m.Store.Read())
+		now, _ := json.Marshal(cur.ShowLanguages)
+		if string(now) != x.after {
+			return ResKept, keptChanged
+		}
+		cur.ShowLanguages = old
+		if err := subtitles.SaveSettings(ctx, m.Store, cur, by); err != nil {
+			return ResFailed, err.Error()
+		}
+		return ResRemoved, "the default languages for shows are back as they were"
 	case "pick_rules_protocol":
 		var old, moved mediafiles.ProtocolRule
 		if x.after == "" || json.Unmarshal([]byte(x.before), &old) != nil || json.Unmarshal([]byte(x.after), &moved) != nil {

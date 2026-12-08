@@ -277,10 +277,10 @@ type TitlePlan struct {
 	// app and oldRoot are the read's app address and the old folder the
 	// title's folder is in (never saved or sent).
 	app, oldRoot string
-	Kind     string            `json:"kind"` // movie, show, artist
-	ID       string            `json:"id"`   // tmdb:603, tvdb:81189, mbid:<id>
-	IDs      map[string]string `json:"ids"`
-	Year     int               `json:"year,omitempty"`
+	Kind         string            `json:"kind"` // movie, show, artist
+	ID           string            `json:"id"`   // tmdb:603, tvdb:81189, mbid:<id>
+	IDs          map[string]string `json:"ids"`
+	Year         int               `json:"year,omitempty"`
 	// Library is the Library folder's path here; Folder its folder in it.
 	Library      string `json:"library"`
 	Folder       string `json:"folder"`
@@ -455,8 +455,10 @@ type DownloaderPlan struct {
 // SubtitlePlan is the default subtitle languages or one Subtitle site.
 type SubtitlePlan struct {
 	Languages []SubtitleWant `json:"languages,omitempty"`
-	SiteKind  string         `json:"site_kind,omitempty"`
-	SiteURL   string         `json:"site_url,omitempty"`
+	// Shows says Languages are the default for shows alone.
+	Shows    bool   `json:"shows,omitempty"`
+	SiteKind string `json:"site_kind,omitempty"`
+	SiteURL  string `json:"site_url,omitempty"`
 	// NeedsAccount says the site needs your account before it is used.
 	NeedsAccount bool `json:"needs_account,omitempty"`
 }

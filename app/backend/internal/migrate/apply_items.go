@@ -292,25 +292,37 @@ func (r *run) subtitles(it Item) (string, string) {
 	}
 	cur := subtitles.ReadSettings(r.ctx, r.m.Store.Read())
 	next := cur
-	next.Languages = nil
+	var wants []subtitles.Want
 	for _, w := range sp.Languages {
-		next.Languages = append(next.Languages, subtitles.Want{Language: w.Language, HearingImpaired: w.HearingImpaired, Forced: w.Forced})
+		wants = append(wants, subtitles.Want{Language: w.Language, HearingImpaired: w.HearingImpaired, Forced: w.Forced})
 	}
-	if reflect.DeepEqual(next.Languages, cur.Languages) {
-		return ResAlready, "these are already the default languages"
+	old, label, kind := cur.Languages, "default languages", "subtitle_languages"
+	if sp.Shows {
+		old, label, kind = cur.ShowLanguages, "default languages for shows", "subtitle_show_languages"
+		next.ShowLanguages = wants
+	} else {
+		next.Languages = wants
+	}
+	if reflect.DeepEqual(wants, old) {
+		return ResAlready, "these are already the " + label
 	}
 	if err := next.Validate(); err != nil {
 		return ResFailed, "the languages were not taken: " + err.Error()
 	}
 	if r.dry {
-		return ResChange, "default languages: " + it.Detail
+		return ResChange, label + ": " + it.Detail
 	}
-	before, _ := json.Marshal(cur.Languages)
-	after, _ := json.Marshal(next.Languages)
+	// Validate cleaned the lists; keep what is saved so undo can compare.
+	saved := next.Languages
+	if sp.Shows {
+		saved = next.ShowLanguages
+	}
+	before, _ := json.Marshal(old)
+	after, _ := json.Marshal(saved)
 	err := subtitles.SaveSettings(r.ctx, r.m.Store, next, r.by, func(tx *sql.Tx) error {
-		return r.markTx(tx, it.Key, "subtitle_languages", 0, string(before), string(after))
+		return r.markTx(tx, it.Key, kind, 0, string(before), string(after))
 	})
-	return result(err, ResChanged, "default languages: "+it.Detail)
+	return result(err, ResChanged, label+": "+it.Detail)
 }
 
 func (r *run) person(it Item) (string, string) {
