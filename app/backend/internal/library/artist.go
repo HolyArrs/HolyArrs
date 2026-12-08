@@ -438,6 +438,25 @@ func reviveArtistTx(ctx context.Context, tx *sql.Tx, id int64, t *mediafiles.Tit
 		return err
 	}
 	t.Meta, t.Artwork, t.Tags = was.Meta, was.Artwork, was.Tags
+	// Its other ids stay, and so does every earlier MusicBrainz id.
+	ids := map[string]string{}
+	for k, v := range was.SourceIDs {
+		ids[k] = v
+	}
+	olds := strings.Split(was.SourceIDs["musicbrainz_was"], ",")
+	for _, id := range append(strings.Split(t.SourceIDs["musicbrainz_was"], ","), was.SourceIDs["musicbrainz"]) {
+		if id != "" && id != t.SourceIDs["musicbrainz"] && !slices.Contains(olds, id) {
+			olds = append(olds, id)
+		}
+	}
+	for k, v := range t.SourceIDs {
+		ids[k] = v
+	}
+	ids["musicbrainz_was"] = strings.Trim(strings.Join(olds, ","), ",")
+	if ids["musicbrainz_was"] == "" {
+		delete(ids, "musicbrainz_was")
+	}
+	t.SourceIDs = ids
 	if err := database.Update(tx, "titles", t, by); err != nil {
 		return err
 	}
@@ -451,6 +470,15 @@ func reviveArtistTx(ctx context.Context, tx *sql.Tx, id int64, t *mediafiles.Tit
 		return err
 	}
 	ts, who := database.FormatTime(now), ActorText(by)
+	// The albums start over as at a fresh add: the refresh that follows
+	// takes in the ones this add's album kinds want.
+	if _, err := tx.Exec(`UPDATE parts SET included = 0, keep_up_to_date = 0, user_included = 0, user_removed = 0, updated_at = ?, updated_by = ?
+		WHERE title_id = ? AND kind = 'album'`, ts, who, id); err != nil {
+		return err
+	}
+	if _, err := tx.Exec("UPDATE items SET keep_up_to_date = 0 WHERE title_id = ?", id); err != nil {
+		return err
+	}
 	if _, err := tx.Exec(`UPDATE slots SET state = 'in_library', last_reason = 'its file is still on disk', updated_at = ?, updated_by = ?
 		WHERE state = 'removed' AND item_id IN (SELECT id FROM items WHERE title_id = ?)
 		AND file_id IN (SELECT id FROM files WHERE state = 'present')`, ts, who, id); err != nil {

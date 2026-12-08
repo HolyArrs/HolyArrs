@@ -126,3 +126,58 @@ func TestArtistMergedTwiceKeepsEveryOldID(t *testing.T) {
 		t.Fatalf("a part of an id found %d", got)
 	}
 }
+
+// A deleted artist imported again takes this add's album kinds, not the
+// ones it had before: no live album or EP is wanted when only albums are.
+func TestImportDeletedArtistTakesTheNewAlbumKinds(t *testing.T) {
+	svc, s, _, lf := musicService(t)
+	ctx := context.Background()
+	all := ArtistAddOptions{LibraryFolderID: lf.ID, WhyAdded: "import", AlbumTypes: []string{"album", "ep", "single"}, SecondaryTypes: []string{"studio", "live"}}
+	id, _, err := svc.AddArtist(ctx, labArtist, all, domain.System)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := svc.RefreshArtist(ctx, id, domain.System, nil); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := svc.Remove(ctx, id, RemoveChoice{}, true, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	only := ArtistAddOptions{LibraryFolderID: lf.ID, WhyAdded: "import", AlbumTypes: []string{"album"}, SecondaryTypes: []string{"studio"}}
+	again, _, err := svc.AddArtist(ctx, labArtist, only, domain.System)
+	if err != nil || again != id {
+		t.Fatalf("again %d, want %d: %v", again, id, err)
+	}
+	if _, err := svc.RefreshArtist(ctx, id, domain.System, nil); err != nil {
+		t.Fatal(err)
+	}
+	rows, err := s.Read().Query(`SELECT p.name, p.included, p.keep_up_to_date FROM parts p WHERE p.title_id = ? AND p.kind = 'album' AND p.dropped_at IS NULL`, id)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer rows.Close()
+	kept := map[string]bool{}
+	for rows.Next() {
+		var name string
+		var inc, keep bool
+		if err := rows.Scan(&name, &inc, &keep); err != nil {
+			t.Fatal(err)
+		}
+		if inc {
+			kept[name] = true
+		}
+	}
+	for _, n := range []string{"Short", "One Song", "Live Night"} {
+		if kept[n] {
+			t.Errorf("%s is taken in after an albums-only import: %v", n, kept)
+		}
+	}
+	if !kept["Old Days"] {
+		t.Errorf("the studio album is not taken in: %v", kept)
+	}
+	var wanted int
+	if err := s.Read().QueryRow(`SELECT count(*) FROM slots sl JOIN items i ON i.id = sl.item_id JOIN parts p ON p.id = i.part_id
+		WHERE i.title_id = ? AND sl.state = 'wanted' AND i.keep_up_to_date = 1 AND p.included = 0`, id).Scan(&wanted); err != nil || wanted != 0 {
+		t.Fatalf("tracks of left-out albums kept wanted: %d %v", wanted, err)
+	}
+}
