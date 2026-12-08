@@ -90,3 +90,22 @@ func TestKindOff_ShowsOrMovies(t *testing.T) {
 		t.Fatalf("the show's own wish is kept: %+v", r)
 	}
 }
+
+// A stand-in subtitle of a switched-off kind is not queued again for a better one.
+func TestKindOff_StandInsRest(t *testing.T) {
+	f := newFix(t)
+	ctx := context.Background()
+	for _, id := range []int64{f.movieFile, f.ep1File} {
+		subPinExec(t, f.st, `INSERT INTO subtitles (created_at, created_by, updated_at, updated_by, file_id, language, forced, hearing_impaired, place, origin, state, made)
+			VALUES ('2020-01-01T00:00:00.000Z', '{}', '2020-01-01T00:00:00.000Z', '{}', ?, 'es', 0, 0, 'beside', 'fetched', 'present', 'translated')`, id)
+	}
+	set := ReadSettings(ctx, f.st.Read())
+	set.SearchShows = false
+	if err := SaveSettings(ctx, f.st, set, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	got, err := stopgapsDue(ctx, f.st.Read(), 50)
+	if err != nil || !slices.Equal(got, []int64{f.movieFile}) {
+		t.Fatalf("shows off: %v %v, want only the movie", got, err)
+	}
+}
