@@ -94,7 +94,7 @@ func (a *Handlers) putSubtitleSettings(w http.ResponseWriter, r *http.Request) {
 	// A sent clean map replaces the old one whole, so a removed language goes.
 	oldClean := st.Clean
 	st.Clean = nil
-	if !webserver.Decode(w, r, &st, `send any of languages, pass_mark_movie, pass_mark_episode, use_built_in, ignore_picture_tracks, hi_suffix, search_hours, better, better_hours, better_days, batch, adaptive, sync_from_fps, sync_to_fps, sync_step_ms, clean`) {
+	if !webserver.Decode(w, r, &st, `send any of languages, show_languages, pass_mark_movie, pass_mark_episode, use_built_in, ignore_picture_tracks, hi_suffix, search_hours, better, better_hours, better_days, batch, adaptive, sync_from_fps, sync_to_fps, sync_step_ms, clean`) {
 		return
 	}
 	if st.Clean == nil {

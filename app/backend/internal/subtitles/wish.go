@@ -123,7 +123,8 @@ func titleKind(ctx context.Context, db database.Querier, titleID int64) (string,
 // WishFor resolves the wish for an Item in a Version: the episode's own, else
 // the Version's, else the title's, else the default.
 func WishFor(ctx context.Context, db *sql.DB, titleID, versionID, itemID int64) (Resolved, error) {
-	if _, err := titleKind(ctx, db, titleID); err != nil {
+	kind, err := titleKind(ctx, db, titleID)
+	if err != nil {
 		return Resolved{}, err
 	}
 	rows, err := database.Select[Wish](ctx, db, "subtitle_wishes", "title_id = ? AND (item_id = ? OR version_id = ? OR (item_id IS NULL AND version_id IS NULL))",
@@ -152,7 +153,7 @@ func WishFor(ctx context.Context, db *sql.DB, titleID, versionID, itemID int64) 
 		}
 	}
 	st := ReadSettings(ctx, db)
-	return Resolved{Wants: nonNil(st.Languages), From: FromDefault}, nil
+	return Resolved{Wants: nonNil(st.DefaultWants(kind)), From: FromDefault}, nil
 }
 
 func nonNil(ws []Want) []Want {

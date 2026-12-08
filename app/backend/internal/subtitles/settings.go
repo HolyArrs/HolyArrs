@@ -27,6 +27,9 @@ const (
 type Settings struct {
 	// Languages is the default wish for every movie and show without its own.
 	Languages []Want `json:"languages"`
+	// ShowLanguages is the default wish for shows. Null means shows use
+	// Languages too, and then Languages is for every title.
+	ShowLanguages []Want `json:"show_languages"`
 	// Pass marks, from 0 to 100.
 	PassMarkMovie   int `json:"pass_mark_movie"`
 	PassMarkEpisode int `json:"pass_mark_episode"`
@@ -106,6 +109,11 @@ func (s *Settings) Validate() error {
 		return err
 	}
 	s.Languages = ws
+	if s.ShowLanguages != nil {
+		if s.ShowLanguages, err = CleanWants(s.ShowLanguages); err != nil {
+			return err
+		}
+	}
 	clean := make(map[string]subtext.Tidy, len(s.Clean))
 	for k, v := range s.Clean {
 		clean[strings.ToLower(strings.TrimSpace(k))] = v
@@ -137,7 +145,8 @@ func (s *Settings) Validate() error {
 
 var settingKeys = []string{"subtitle_languages", "subtitle_pass_mark_movie", "subtitle_pass_mark_episode", "subtitle_use_built_in",
 	"subtitle_ignore_picture_tracks", "subtitle_hi_suffix", "subtitle_better", "subtitle_better_days", "subtitle_batch", "subtitle_adaptive",
-	"subtitle_sync_from_fps", "subtitle_sync_to_fps", "subtitle_sync_step_ms", "subtitle_clean"}
+	"subtitle_sync_from_fps", "subtitle_sync_to_fps", "subtitle_sync_step_ms", "subtitle_clean",
+	"subtitle_show_languages"}
 
 // ReadSettings reads the subtitle settings. Unset or odd values keep their
 // defaults so a bad row never breaks subtitles.
@@ -160,6 +169,13 @@ func ReadSettings(ctx context.Context, db *sql.DB) Settings {
 				if json.Unmarshal([]byte(v), &ws) == nil {
 					if c, err := CleanWants(ws); err == nil {
 						s.Languages = c
+					}
+				}
+			case "subtitle_show_languages":
+				var ws []Want
+				if json.Unmarshal([]byte(v), &ws) == nil && ws != nil {
+					if c, err := CleanWants(ws); err == nil {
+						s.ShowLanguages = c
 					}
 				}
 			case "subtitle_pass_mark_movie":
@@ -243,6 +259,8 @@ func SaveSettings(ctx context.Context, st *database.Store, s Settings, by domain
 		"subtitle_sync_from_fps": strconv.FormatFloat(s.SyncFromFPS, 'f', -1, 64), "subtitle_sync_to_fps": strconv.FormatFloat(s.SyncToFPS, 'f', -1, 64),
 		"subtitle_sync_step_ms": strconv.Itoa(s.SyncStepMS),
 	}
+	showLangs, _ := json.Marshal(s.ShowLanguages)
+	vals["subtitle_show_languages"] = string(showLangs)
 	clean, _ := json.Marshal(s.Clean)
 	vals["subtitle_clean"] = string(clean)
 	actor, _ := json.Marshal(by)
@@ -276,6 +294,14 @@ func SaveSettings(ctx context.Context, st *database.Store, s Settings, by domain
 		}
 		return nil
 	})
+}
+
+// DefaultWants returns the default languages for a kind of title or Item.
+func (s Settings) DefaultWants(kind string) []Want {
+	if kind != "movie" && s.ShowLanguages != nil {
+		return s.ShowLanguages
+	}
+	return s.Languages
 }
 
 // PassMark returns the pass mark for a kind of Item, movie or episode.
