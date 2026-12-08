@@ -81,13 +81,13 @@ func (l *Linker) favourite(ctx context.Context, m domain.MediaServer, f Favourit
 	if err != nil {
 		return err
 	}
-	account := ""
+	var mine []string
 	for _, k := range links {
 		if k.Provider == m.Kind {
-			account = k.ExtID
+			mine = append(mine, k.ExtID)
 		}
 	}
-	if account == "" {
+	if len(mine) == 0 {
 		return nil
 	}
 	var t mediafiles.Title
@@ -102,31 +102,47 @@ func (l *Linker) favourite(ctx context.Context, m domain.MediaServer, f Favourit
 	if err != nil || item == "" {
 		return err
 	}
-	// Read as that account: a library they may not see answers nothing.
-	b, err := l.do(ctx, m, http.MethodGet, "/Users/"+url.PathEscape(account)+"/Items?Ids="+url.QueryEscape(item), nil)
-	if err != nil {
+	account, had, err := l.favouriteAccount(ctx, m, mine, item)
+	if err != nil || account == "" {
 		return err
 	}
-	var got struct {
-		Items []struct {
-			UserData struct {
-				IsFavorite bool `json:"IsFavorite"`
-			} `json:"UserData"`
-		} `json:"Items"`
-	}
-	if err := json.Unmarshal(b, &got); err != nil {
-		return errors.New("the server's answer was not an item list")
-	}
-	if len(got.Items) == 0 {
-		return nil
-	}
-	had := got.Items[0].UserData.IsFavorite
 	if !had {
 		if _, err := l.do(ctx, m, http.MethodPost, favouritePath(account, item), nil); err != nil {
 			return err
 		}
 	}
 	return saveFavourite(ctx, l.Store, favouriteRow{f.UserID, m.ID, f.TitleID, f.AskID, account, item, !had}, time.Now().UTC())
+}
+
+// favouriteAccount is the person's account on this server that sees the item,
+// and whether it is its favourite already. A link names only the kind of
+// server, so with two Jellyfin servers an account the server refuses belongs
+// to the other one. "" means none can see it yet.
+func (l *Linker) favouriteAccount(ctx context.Context, m domain.MediaServer, accounts []string, item string) (string, bool, error) {
+	for _, account := range accounts {
+		// Read as that account: a library they may not see answers nothing.
+		b, err := l.do(ctx, m, http.MethodGet, "/Users/"+url.PathEscape(account)+"/Items?Ids="+url.QueryEscape(item), nil)
+		if err != nil {
+			if ctx.Err() != nil {
+				return "", false, ctx.Err()
+			}
+			continue
+		}
+		var got struct {
+			Items []struct {
+				UserData struct {
+					IsFavorite bool `json:"IsFavorite"`
+				} `json:"UserData"`
+			} `json:"Items"`
+		}
+		if err := json.Unmarshal(b, &got); err != nil {
+			return "", false, errors.New("the server's answer was not an item list")
+		}
+		if len(got.Items) > 0 {
+			return account, got.Items[0].UserData.IsFavorite, nil
+		}
+	}
+	return "", false, nil
 }
 
 func favouritePath(account, item string) string {
@@ -138,6 +154,9 @@ func favouritePath(account, item string) string {
 func (l *Linker) Unfavourite(ctx context.Context, askID int64, users []int64) {
 	l.favouring.Lock()
 	defer l.favouring.Unlock()
+	// The time limit starts here: a long pass may hold the lock first.
+	ctx, cancel := context.WithTimeout(ctx, 2*time.Minute)
+	defer cancel()
 	for _, u := range users {
 		if err := l.unfavourite(ctx, askID, u); err != nil {
 			log.Printf("media servers: favourite: ask %d, user %d: %v", askID, u, err)

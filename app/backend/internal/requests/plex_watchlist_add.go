@@ -78,9 +78,7 @@ func (s *Service) favouriteBack(ctx context.Context, e *domain.Event) {
 	go func() {
 		defer s.sending.Done()
 		jobs.Guard("media favourites", func() {
-			c, cancel := context.WithTimeout(context.WithoutCancel(ctx), 2*time.Minute)
-			defer cancel()
-			s.Unfavourite(c, id, users)
+			s.Unfavourite(context.WithoutCancel(ctx), id, users)
 		})
 	}()
 }

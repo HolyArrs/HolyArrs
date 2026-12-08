@@ -65,8 +65,8 @@ func favouritesOn(ctx context.Context, q *sql.DB, userID int64) (bool, error) {
 	return n > 0, err
 }
 
-// saveFavouritesOn keeps the person's switch; turning it on again keeps the
-// first time, so nothing that arrived meanwhile is skipped.
+// saveFavouritesOn keeps the person's switch; saving it on while it is on
+// keeps the first time. Off and on again starts from now.
 func saveFavouritesOn(ctx context.Context, s *database.Store, userID int64, on bool, at time.Time) error {
 	return s.Write(ctx, func(tx *sql.Tx) error {
 		if !on {

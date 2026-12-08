@@ -23,11 +23,17 @@ type fakeJellyfin struct {
 	scanned bool
 	fav     map[string]bool // user id
 	calls   []string
+	// stranger knows none of the accounts: another server of the same kind.
+	stranger bool
 }
 
 func (f *fakeJellyfin) serve(w http.ResponseWriter, r *http.Request) {
 	f.mu.Lock()
 	defer f.mu.Unlock()
+	if f.stranger && strings.HasPrefix(r.URL.Path, "/Users/") {
+		http.NotFound(w, r)
+		return
+	}
 	var items []map[string]any
 	user, rest, _ := strings.Cut(strings.TrimPrefix(r.URL.Path, "/Users/"), "/")
 	switch {
@@ -69,6 +75,12 @@ func TestFavouriteOnArrivalAndTakenBack(t *testing.T) {
 	}
 	on := true
 	if _, err := mediaservers.Add(ctx, r.st, vault, mediaservers.Input{Name: "Jelly", Kind: "jellyfin", URL: srv.URL, Token: "k", AllowLocal: &on}, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	other := &fakeJellyfin{scanned: true, stranger: true, fav: map[string]bool{}}
+	second := httptest.NewServer(http.HandlerFunc(other.serve))
+	t.Cleanup(second.Close)
+	if _, err := mediaservers.Add(ctx, r.st, vault, mediaservers.Input{Name: "Jelly two", Kind: "jellyfin", URL: second.URL, Token: "k", AllowLocal: &on}, domain.System); err != nil {
 		t.Fatal(err)
 	}
 	if err := r.st.Write(ctx, func(tx *sql.Tx) error {
