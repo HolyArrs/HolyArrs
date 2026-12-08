@@ -74,7 +74,7 @@ Read the [README](README.md) for the project's scope and the [contribution guide
 - Loading does not restart anything. The container takes the new image only when it is recreated on fondor.
 - A newer image migrates the database on first start. The old image then refuses that data, so rolling back needs the database backup the update made.
 
-## OpenTelemetry on fondor
+## OpenTelemetry on fondor (fork only)
 
 - Add `otel` to `HOLYARRS_FLAGS` to enable it. Without an OTLP endpoint, it stays off and logs that state.
 - fondor has no collector. Traces go to the Tempo on `192.168.99.135` (OTLP/HTTP on 4318), metrics to Prometheus, which runs with `--web.enable-otlp-receiver` on the same `srv.bartsch.red` network:
@@ -86,3 +86,5 @@ Read the [README](README.md) for the project's scope and the [contribution guide
   ```
 
 - Recreating the container with these settings is the user's call.
+
+@RTK.md

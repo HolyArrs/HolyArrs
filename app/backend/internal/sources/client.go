@@ -18,6 +18,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/doctor"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/telemetry"
 )
 
 const (
@@ -137,6 +138,7 @@ func New(cfg Config) *Client {
 	if h.CheckRedirect == nil {
 		h.CheckRedirect = sameHostRedirect
 	}
+	h = *telemetry.HTTPClient(&h)
 	return &Client{cfg: cfg, http: &h}
 }
 

@@ -13,6 +13,8 @@
 		saveName: string;
 		deleteIds: number[];
 		deleteWord: string;
+		canDeleteFiles?: boolean;
+		deleteFiles?: boolean;
 		busy: boolean;
 		missingCount: number;
 		better?: boolean;
@@ -29,15 +31,23 @@
 		audioCount: number;
 		setAudio: () => void;
 	};
-	let { deleteDialog = $bindable(), copyDialog = $bindable(), missingDialog = $bindable(), saveDialog = $bindable(), copyPreview = $bindable(), saveName = $bindable(), deleteIds, deleteWord, busy, missingCount, better = false, searchingAll, confirmDelete, findCopies, searchAllMissing, saveCurrent, renameDialog = $bindable(), renameIds = $bindable(), renamed, audioDialog = $bindable(), audioCodes = $bindable(), audioCount, setAudio }: Props = $props();
+	let { deleteDialog = $bindable(), copyDialog = $bindable(), missingDialog = $bindable(), saveDialog = $bindable(), copyPreview = $bindable(), saveName = $bindable(), deleteIds, deleteWord, canDeleteFiles = false, deleteFiles = $bindable(false), busy, missingCount, better = false, searchingAll, confirmDelete, findCopies, searchAllMissing, saveCurrent, renameDialog = $bindable(), renameIds = $bindable(), renamed, audioDialog = $bindable(), audioCodes = $bindable(), audioCount, setAudio }: Props = $props();
 </script>
 
-<dialog bind:this={deleteDialog} aria-labelledby="bulk-delete-title" class="modal" data-testid="bulk-delete">
+<dialog bind:this={deleteDialog} aria-labelledby="bulk-delete-title" class="modal" data-testid="bulk-delete" oncancel={(event) => { if (busy) event.preventDefault(); }}>
 	<h2 id="bulk-delete-title" class="h2">{t('mediafiles.dialogs.remove', { word: deleteWord })}</h2>
-	<p class="small muted">{deleteIds.length === 1 ? t('mediafiles.dialogs.leavesOne') : t('mediafiles.dialogs.leavesMany', { n: deleteIds.length })}</p>
+	{#if canDeleteFiles}
+		<label>
+			<input type="checkbox" bind:checked={deleteFiles} disabled={busy} aria-describedby="bulk-delete-files-hint" />
+			{t(deleteIds.length === 1 ? 'mediafiles.showDelete.alsoIts' : 'mediafiles.dialogs.alsoDeleteFiles')}
+		</label>
+		<p class="small muted hint" id="bulk-delete-files-hint">{t('library.title.deleteFilesHint')}</p>
+	{:else}
+		<p class="small muted">{deleteIds.length === 1 ? t('mediafiles.dialogs.leavesOne') : t('mediafiles.dialogs.leavesMany', { n: deleteIds.length })}</p>
+	{/if}
 	<div class="modal-actions">
 		<Button onclick={() => deleteDialog?.close()} disabled={busy}>{t('mediafiles.dialogs.cancel')}</Button>
-		<Button variant="destructive" icon="trash" disabled={busy} onclick={confirmDelete} data-testid="bulk-delete-confirm">{t(deleteIds.length === 1 ? 'mediafiles.dialogs.removeOne' : 'mediafiles.dialogs.removeMany', { n: deleteIds.length })}</Button>
+		<Button variant="destructive" icon="trash" {busy} disabled={busy} onclick={confirmDelete} data-testid="bulk-delete-confirm">{t(deleteIds.length === 1 ? 'mediafiles.dialogs.removeOne' : 'mediafiles.dialogs.removeMany', { n: deleteIds.length })}</Button>
 	</div>
 </dialog>
 

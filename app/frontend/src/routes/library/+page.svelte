@@ -352,6 +352,8 @@
 	let picked = $state<Set<number>>(new Set());
 	let busy = $state(false);
 	let deleteIds = $state<number[]>([]);
+	let deleteFiles = $state(false);
+	let canDeleteFiles = $state(false);
 	let deleteDialog = $state<HTMLDialogElement | null>(null);
 	let rules = $state<{ id: number; name: string; kinds: string[] }[]>([]);
 	let folders = $state<{ id: number; path: string; kind: string; label: string }[]>([]);
@@ -530,18 +532,22 @@
 		await load();
 	}
 	function askDelete(ids: number[]) {
-		if (!ids.length) return;
+		if (!canManage || busy || !ids.length) return;
+		deleteFiles = false;
 		deleteIds = ids;
+		const videoIds = new Set(titles.filter((t) => t.kind === 'show' || t.kind === 'movie').map((t) => t.id));
+		canDeleteFiles = ids.every((id) => videoIds.has(id));
 		deleteDialog?.showModal();
 	}
 	async function confirmDelete() {
+		if (!canManage || busy || !deleteIds.length) return;
 		const ids = deleteIds;
+		const files = canDeleteFiles && deleteFiles;
 		busy = true;
-		// Files stay on disk; the title page offers the file and Never-add choices.
-		const failed = await eachTitle(ids, (id) => api.post(`/titles/${id}/delete`, deleteBody({}, false, false, true)));
+		const failed = await eachTitle(ids, (id) => api.post(`/titles/${id}/delete`, deleteBody({}, files, false, true)));
 		busy = false;
 		deleteDialog?.close();
-		report('removed', failed, ids.length, tr('mediafiles.delete.stay'));
+		report('removed', failed, ids.length, files ? undefined : tr('mediafiles.delete.stay'));
 		stopSelecting();
 		await load();
 	}
@@ -766,12 +772,12 @@
 	{/if}
 	{#if canManage && kind === 'artist' && betterCount && !partOff('music') && !(filtersOn || q || grouped)}<div class="chips"><span class="t-miss"><Button size="md" icon="search" disabled={searchingAll} onclick={() => (setFilter({ status: 'better' }), missingDialog?.showModal())} data-testid="search-all-better">{tr(`library.page.searchAllBetter.${kind}`)}</Button></span></div>{/if}{#if canManage && (kind === 'artist' || kind === 'all') && !partOff('music')}<UnmatchedMusicNote />{/if}
 	{#if searchError && !error}<p class="search-error" role="alert"><Icon name="alert" size={16} />{plainReason(searchError).text}</p>{/if}
-	<LibraryList bind:this={list} {titles} {shown} {loaded} {error} {view} {kind} {libKind} {filter} {sort} {grouped} {kindTitle} {q} {filtersOn} {who} {canManage} {selecting} {picked} {lastOpenedId} {chosenCols} {density} {posterSize} {posterDetail} {posterDates} {seriesOfTitle} {seriesName} {phone} bind:listWidth bind:cutIds bind:gridEl bind:listEl {progressText} {artistHref} {episodeLabel} {retryLoad} {clearFilters} {togglePick} {startSelecting} {setSort} {searchTitles} {setKeep} {refreshTitle} />
+	<LibraryList bind:this={list} {titles} {shown} {loaded} {error} {view} {kind} {libKind} {filter} {sort} {grouped} {kindTitle} {q} {filtersOn} {who} {canManage} {selecting} {picked} {lastOpenedId} {chosenCols} {density} {posterSize} {posterDetail} {posterDates} {seriesOfTitle} {seriesName} {phone} bind:listWidth bind:cutIds bind:gridEl bind:listEl {progressText} {artistHref} {episodeLabel} {retryLoad} {clearFilters} {togglePick} {startSelecting} {setSort} {searchTitles} {setKeep} {refreshTitle} {askDelete} {busy} />
 	<LibrarySelectBar {selecting} {phone} {kind} {busy} pickedCount={pickedShown.length} pickedIds={pickedShown.map((t) => t.id)} shownCount={shown.length} {allPicked} copyPicksCount={copyPicks.length} {phoneActs} {moveItems} {musicItems} {tagsItems} rulesItems={qualityItems} {pickAll} {setKeep} {searchTitles} {reviewCopies} {renameTitles} {askDelete} {stopSelecting} />
 </div>
 
 <LibraryTagsDialog bind:this={tagsDialog} titles={pickedShown} bind:busy ondone={(_m, failed, total) => { report('tags', failed, total); void load(); }} />
-<LibraryDialogs bind:deleteDialog bind:copyDialog bind:missingDialog bind:saveDialog bind:copyPreview bind:saveName {deleteIds} {deleteWord} {busy} better={filter.status === 'better'} missingCount={filter.status === 'better' ? betterCount : missingCount} {searchingAll} {confirmDelete} {findCopies} searchAllMissing={searchAll} {saveCurrent} bind:renameDialog bind:renameIds {renamed} bind:audioDialog bind:audioCodes audioCount={audioIds.length} {setAudio} />
+<LibraryDialogs bind:deleteDialog bind:copyDialog bind:missingDialog bind:saveDialog bind:copyPreview bind:saveName {deleteIds} {deleteWord} {canDeleteFiles} bind:deleteFiles {busy} better={filter.status === 'better'} missingCount={filter.status === 'better' ? betterCount : missingCount} {searchingAll} {confirmDelete} {findCopies} searchAllMissing={searchAll} {saveCurrent} bind:renameDialog bind:renameIds {renamed} bind:audioDialog bind:audioCodes audioCount={audioIds.length} {setAudio} />
 
 {#snippet sortFilter()}
 	<LibrarySortFilter {kind} {sort} {filter} {counts} {askers} {series} {subsTitles} {anyoneWatched} {loaded} {myId} {canManage} anyPart={!partOff('movies') || !partOff('shows') || !partOff('music')} {deletedCount} bind:groupSets {phone} {view} {sizeItems} foot={panelFoot} {setSort} {setFilter} {syncUrl} onclose={() => (sortOpen = false)} />

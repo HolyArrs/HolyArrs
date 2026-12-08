@@ -287,7 +287,7 @@ test('Remove: two ticked movies leave the Library and their files stay on disk',
 	const bar = await selectTitles(page, gone);
 	await bar.getByTestId('select-delete').click();
 	const dialog = page.getByRole('dialog', { name: 'Remove 2 titles?' });
-	await expect(dialog).toContainText('All 2 leave the Library. Files stay on disk.');
+	await expect(dialog.getByRole('checkbox', { name: 'Also delete their files' })).not.toBeChecked();
 	// Nothing changes until the remove is confirmed.
 	for (const t of titles) await titleOf(call, t.id);
 	await dialog.getByTestId('bulk-delete-confirm').click();
@@ -305,6 +305,22 @@ test('Remove: two ticked movies leave the Library and their files stay on disk',
 	const { files: held } = (await (await call('GET', '/holding')).json()) as { files: { title_id: number }[] };
 	expect(held.filter((h) => gone.some((t) => t.id === h.title_id))).toEqual([]);
 
+	// Delete the show directly from the Library and explicitly include its episode file.
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.goto('/library?kind=show&layout=rows&sort=added');
+	const removeShow = page.getByRole('button', { name: `Delete ${show.name}`, exact: true });
+	await removeShow.click();
+	const showDialog = page.getByRole('dialog', { name: `Remove ${show.name}?` });
+	const deleteFiles = showDialog.getByRole('checkbox', { name: 'Also delete its files' });
+	await expect(deleteFiles).not.toBeChecked();
+	await deleteFiles.check();
+	await showDialog.getByTestId('bulk-delete-confirm').click();
+	await expect(showDialog).toBeHidden();
+	await expect(removeShow).toHaveCount(0);
+	expect(existsSync(files[2])).toBe(false);
+	const { files: showHeld } = (await (await call('GET', '/holding')).json()) as { files: { title_id: number }[] };
+	expect(showHeld.some((f) => f.title_id === titles[2].id)).toBe(true);
+
 	// Clean up the kept files so the next run starts with empty folders.
-	for (const f of files) rmSync(dirname(f), { recursive: true, force: true });
+	for (const f of files.slice(0, 2)) rmSync(dirname(f), { recursive: true, force: true });
 });

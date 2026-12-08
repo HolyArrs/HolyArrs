@@ -13,6 +13,7 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/logs"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/telemetry"
 )
 
 // claimPage is how many queued Jobs a gated claim reads at a time; it
@@ -598,6 +599,7 @@ func (q *Queue) run(ctx context.Context, j Job) {
 		cancel(nil)
 	}()
 
+	runCtx, endSpan := telemetry.JobSpan(runCtx, j.Kind, j.ID, j.Attempt)
 	r := &Run{Job: j, q: q, prepared: prepared, app: ctx, ctx: runCtx}
 	logs.Verbosef("job %s #%d: started (try %d)", j.Kind, j.ID, j.Attempt)
 	began := time.Now()
@@ -613,9 +615,18 @@ func (q *Queue) run(ctx context.Context, j Job) {
 		}
 	}
 	if ctx.Err() != nil && !r.cancelledByUser() {
+		endSpan("stopped")
 		return // stopping: leave it running, Start recovers it
 	}
 	cancelled := runCtx.Err() != nil && err != nil
+	switch {
+	case err == nil:
+		endSpan("ok")
+	case cancelled:
+		endSpan("cancelled")
+	default:
+		endSpan(code)
+	}
 	if took := time.Since(began); took >= slowPass {
 		slowJobLog("job %s #%d took %s", j.Kind, j.ID, took.Round(time.Second))
 	}

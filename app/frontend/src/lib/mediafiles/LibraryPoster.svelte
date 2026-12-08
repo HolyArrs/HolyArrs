@@ -64,6 +64,7 @@
 		onseen,
 		onsearch,
 		onkeep,
+		action,
 		watched = null
 	}: {
 		title: string;
@@ -94,6 +95,7 @@
 		onseen?: () => void;
 		onsearch?: () => void;
 		onkeep?: (keep: boolean) => void;
+		action?: import('svelte').Snippet;
 		// What the signed-in person has watched of this title.
 		watched?: WatchedMarkT | null;
 	} = $props();
@@ -178,7 +180,7 @@
 		</div>
 		{/if}
 	</div>
-	<p class="cap"><span class="t" title={title}>{title}</span>{#if year}<span class="y">{year}</span>{/if}</p>
+	<div class="cap" class:with-action={!!action}><span class="t" title={title}>{title}</span>{#if year}<span class="y">{year}</span>{/if}{@render action?.()}</div>
 	{#if note}<p class="sub" data-testid="poster-note">{note}</p>{/if}
 	{#if detail !== 'title' && attention && ls}<p class="sub {bar.tone}">{ls.label}</p>{/if}
 	{#if detail === 'full' && extra}<p class="sub">{extra}</p>{/if}
@@ -259,6 +261,7 @@
 	.lp.selecting .glass { display: none; }
 	.lp.selected .frame { --s: 0.92; }
 
+	.cap.with-action { align-items: center; }
 	.cap { margin: 0; display: flex; align-items: baseline; gap: 6px; min-width: 0; font: var(--t-subhead); font-size: 14px; }
 	.t { min-width: 0; font-weight: 600; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.y { flex: none; color: var(--text-muted); font: var(--t-footnote); font-variant-numeric: tabular-nums; }

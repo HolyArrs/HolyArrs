@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/telemetry"
 )
 
 // The owner's own keys, kept encrypted in the vault (links group). TMDB's
@@ -44,7 +45,7 @@ func directClient(m *Modes, standIn bool) *http.Client { return m.Client(standIn
 // so for the current mode (ErrSourceOff otherwise); public addresses only
 // unless standIn (tests).
 func (m *Modes) Client(standIn bool, allow func(Mode) bool) *http.Client {
-	return &http.Client{Timeout: 20 * time.Second, Transport: m.Guard(publicTransport(standIn), allow)}
+	return telemetry.HTTPClient(&http.Client{Timeout: 20 * time.Second, Transport: m.Guard(publicTransport(standIn), allow)})
 }
 
 // publicTransport reaches public addresses only, with no proxy (the policy

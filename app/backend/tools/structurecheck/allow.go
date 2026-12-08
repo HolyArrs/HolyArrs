@@ -47,6 +47,7 @@ var coreRows = map[string]int{
 	"releasepolicy": 0,
 	"outbound":      1,
 	"secrets":       1,
+	"telemetry":     1,
 	"logs":          2,
 	"jobs":          2,
 	"model":         2,

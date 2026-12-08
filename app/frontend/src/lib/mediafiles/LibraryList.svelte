@@ -83,10 +83,12 @@
 		searchTitles: (ids: number[]) => void;
 		setKeep: (ids: number[], keep: boolean) => void;
 		refreshTitle: (t: TitleView) => void;
+		askDelete: (ids: number[]) => void;
+		busy: boolean;
 	};
 	// The empty Library's add buttons, named for the kind each one adds.
 	const addWords = $derived<Record<AddKind, string>>({ movie: tr('mediafiles.list.addMovie'), show: tr('mediafiles.list.addShow'), artist: tr('mediafiles.list.addArtist') });
-	let { titles, shown, loaded, error, view, kind, libKind, filter, sort, grouped, kindTitle, q, filtersOn, who, canManage, selecting, picked, lastOpenedId, chosenCols, density, posterSize, posterDetail, posterDates = false, seriesOfTitle, seriesName, phone, listWidth = $bindable(), cutIds = $bindable([]), gridEl = $bindable(), listEl = $bindable(), progressText, artistHref, episodeLabel, retryLoad, clearFilters, togglePick, startSelecting, setSort, searchTitles, setKeep, refreshTitle }: Props = $props();
+	let { titles, shown, loaded, error, view, kind, libKind, filter, sort, grouped, kindTitle, q, filtersOn, who, canManage, selecting, picked, lastOpenedId, chosenCols, density, posterSize, posterDetail, posterDates = false, seriesOfTitle, seriesName, phone, listWidth = $bindable(), cutIds = $bindable([]), gridEl = $bindable(), listEl = $bindable(), progressText, artistHref, episodeLabel, retryLoad, clearFilters, togglePick, startSelecting, setSort, searchTitles, setKeep, refreshTitle, askDelete, busy }: Props = $props();
 	const kindLabel = (k: string) => tr(`mediafiles.kindCap.${k}`);
 
 	// The banner sits inset in the sheet (8px from its edge, 6px above and below).
@@ -98,7 +100,10 @@
 	$effect(() => {
 		touchActs = canManage && typeof matchMedia === 'function' && matchMedia('(hover: none)').matches ? 132 : 0;
 	});
-	const colsNeed = (cols: Column[]) => tableMinWidth(['0px', '28px', '180px', ...cols.map((c) => c.width)], 16, 20 + touchActs) + ART_INSET;
+	const showDelete = $derived(canManage && !selecting);
+	const canDelete = (t: TitleView) => showDelete && (t.kind === 'movie' || t.kind === 'show');
+	const deleteWidth = $derived(showDelete && kind !== 'artist' ? (touchActs ? 46 : 32) : 0);
+	const colsNeed = (cols: Column[]) => tableMinWidth(['0px', '28px', '180px', ...cols.map((c) => c.width)], 16, 20 + touchActs + (touchActs ? deleteWidth : 0)) + ART_INSET;
 	// The table never needs a sideways scroll: the banner gives way first (down to its floor), then the last columns step out until the rest fits.
 	const shownCols = $derived.by(() => {
 		if (phone || kind === 'all') return chosenCols;
@@ -108,7 +113,7 @@
 	});
 	const hiddenCols = $derived(chosenCols.length - shownCols.length);
 	// Rows: the same fit rule as Table. Chosen columns keep their order (Status and Kept are ordinary columns), each at its own width; what does not fit is cut from the end and counted in a "+N" mark.
-	const actsW = $derived(96 + (touchActs ? 48 : 0));
+	const actsW = $derived(96 + (touchActs ? 48 : 0) + deleteWidth);
 	const factCols = $derived(chosenCols.filter((c) => c.id !== 'status' && c.id !== 'kept'));
 	const rowStatus = $derived(kind === 'all' || chosenCols.some((c) => c.id === 'status'));
 	const rowW = (c: Column) => (c.id === 'status' ? 168 : colPx(c));
@@ -159,7 +164,7 @@
 		const out: { key: string; guess: number }[] = [];
 		for (let i = 0; i < shown.length; i += cols) {
 			const row = shown.slice(i, i + cols);
-			const guess = posterRowGuess(row.map((t) => ({ square: t.kind === 'artist', lines: lines(t) })), colW, gapY);
+			const guess = posterRowGuess(row.map((t) => ({ square: t.kind === 'artist', lines: lines(t), captionHeight: canDelete(t) ? (touchActs ? 44 : 30) : undefined })), colW, gapY);
 			out.push({ key: posterRowKey(cols, posterDetail, guess, row[0].id), guess });
 		}
 		return out;
@@ -351,6 +356,12 @@
 	});
 </script>
 
+{#snippet deleteButton(t: TitleView, tabindex = 0)}
+	{#if canDelete(t)}
+		<IconButton icon="trash" size="sm" tipSide="below-end" label={tr('mediafiles.list.delete', { name: t.name })} {tabindex} disabled={busy} onclick={() => askDelete([t.id])} />
+	{/if}
+{/snippet}
+
 <svelte:window bind:scrollY onscroll={keeper.mark} />
 
 <!-- The rail column is kept while loading too, so the cards do not narrow when it appears. -->
@@ -374,7 +385,8 @@
 					{@const p = progressOf(t)}
 					{@const ls = who === 'staff' ? libraryState(t) : null}
 					<li class="item" style:--poster-ratio={posterRatio(t.kind)} aria-setsize={shown.length} aria-posinset={range.start * cols + i + 1} data-testid="library-card" data-title-id={t.id} data-letter={letterOf(sortName(t.name))} class:selected={picked.has(t.id)} class:last-opened={lastOpenedId === t.id}>
-						<LibraryPoster title={t.name} year={posterYear(t, posterDates)} note={posterNote(t, posterDates)} href={openLink(t)} image={posterSrc(t.artwork[0], gridMin)} kind={t.kind === 'artist' ? 'artist' : t.kind === 'show' ? 'show' : 'movie'} vtName={artName(t.id)} status={ls} attention={needsAttention(ls)} bar={barOf(ls, p.have, p.total)} detail={posterDetail} extra={posterExtra(t)} facts={posterFacts(t)} score={sort.key === 'score' ? scoreText(t) : ''} kept={t.keep_up_to_date} {canManage} {selecting} selected={picked.has(t.id)} onsearch={() => searchTitles([t.id])} onkeep={(k) => setKeep([t.id], k)} seen={seenIds.has(t.id)} onseen={() => seenIds.add(t.id)} watched={titleWatched(t, watchedNow.ix)} />
+						{#snippet posterAction()}{@render deleteButton(t)}{/snippet}
+						<LibraryPoster action={canDelete(t) ? posterAction : undefined} title={t.name} year={posterYear(t, posterDates)} note={posterNote(t, posterDates)} href={openLink(t)} image={posterSrc(t.artwork[0], gridMin)} kind={t.kind === 'artist' ? 'artist' : t.kind === 'show' ? 'show' : 'movie'} vtName={artName(t.id)} status={ls} attention={needsAttention(ls)} bar={barOf(ls, p.have, p.total)} detail={posterDetail} extra={posterExtra(t)} facts={posterFacts(t)} score={sort.key === 'score' ? scoreText(t) : ''} kept={t.keep_up_to_date} {canManage} {selecting} selected={picked.has(t.id)} onsearch={() => searchTitles([t.id])} onkeep={(k) => setKeep([t.id], k)} seen={seenIds.has(t.id)} onseen={() => seenIds.add(t.id)} watched={titleWatched(t, watchedNow.ix)} />
 						{#if selecting}
 							<button type="button" class="pick" aria-pressed={picked.has(t.id)} aria-label={tr('mediafiles.list.select', { name: t.name })} onclick={() => togglePick(t.id)} data-testid="library-pick"><span class="pick-dot" aria-hidden="true">{#if picked.has(t.id)}<Icon name="check" size={14} stroke={3} />{/if}</span></button>
 						{/if}
@@ -384,7 +396,7 @@
 			</ul>
 			</div>
 		{:else}
-			<div class="rows {view}" class:v-rows={view === 'rows'} class:has-select={selecting} style="--acts-w: {actsW}px; --cols: {gridCols}; --table-min: {tableMin}px; --banner-w: {bannerW}px; --row-pad: {20 + touchActs + (view === 'table' && !phone && hiddenCols > 0 ? 16 : 0)}px" bind:this={listEl}>
+			<div class="rows {view}" class:v-rows={view === 'rows'} class:has-select={selecting} style="--acts-w: {actsW}px; --cols: {gridCols}; --table-min: {tableMin}px; --banner-w: {bannerW}px; --row-pad: {20 + touchActs + (touchActs ? deleteWidth : 0) + (view === 'table' && !phone && hiddenCols > 0 ? 16 : 0)}px" bind:this={listEl}>
 				{#if view === 'rows' && !phone}
 					<div class="lh" role="presentation" style="--facts: {factsTpl}">
 						{#if selecting}<span></span>{/if}
@@ -481,10 +493,11 @@
 														<IconButton icon="search" size="sm" tipSide="below-end" label={tr('mediafiles.poster.searchFor', { title: t.name })} tabindex={ri === active ? 0 : -1} onclick={() => searchTitles([t.id])} />
 														<IconButton icon="refresh" size="sm" tipSide="below-end" label={tr('mediafiles.list.refresh', { name: t.name })} tabindex={ri === active ? 0 : -1} onclick={() => refreshTitle(t)} />
 														<IconButton icon="tools" size="sm" tipSide="below-end" label={tr('mediafiles.list.edit', { name: t.name })} tabindex={ri === active ? 0 : -1} href={titleLink(t.id)} />
+														{@render deleteButton(t, ri === active ? 0 : -1)}
 													{/if}
 												</span>
 											{:else}
-												<small class="lyr">{t.year ?? ''}</small>
+												<span class="phone-tail"><small class="lyr">{t.year ?? ''}</small>{@render deleteButton(t, ri === active ? 0 : -1)}</span>
 											{/if}
 											<span class="sr-only">{progressText(t)}</span>
 										</div>
@@ -530,6 +543,7 @@
 													<IconButton icon="search" size="sm" tipSide="below-end" label={tr('mediafiles.poster.searchFor', { title: t.name })} tabindex={ri === active ? 0 : -1} onclick={() => searchTitles([t.id])} />
 													<IconButton icon="refresh" size="sm" tipSide="below-end" label={tr('mediafiles.list.refresh', { name: t.name })} tabindex={ri === active ? 0 : -1} onclick={() => refreshTitle(t)} />
 													<IconButton icon="tools" size="sm" tipSide="below-end" label={tr('mediafiles.list.edit', { name: t.name })} tabindex={ri === active ? 0 : -1} href={titleLink(t.id)} />
+													{@render deleteButton(t, ri === active ? 0 : -1)}
 												{/if}
 											</span>
 											{#if kind === 'all' || phone}<span class="sr-only">{progressText(t)}</span>{/if}
@@ -538,7 +552,7 @@
 										<div class="ov" class:music={t.kind === 'artist'}>
 											<a class="ov-poster" style:--poster-ratio={posterRatio(t.kind)} href={openLink(t)} tabindex="-1" aria-hidden="true"><Poster src={t.artwork[0]} name={t.name} /><WatchedMark mark={wm} /></a>
 											<div class="ov-main">
-												<h2><a href={openLink(t)} tabindex="-1" title={t.name} dir="auto">{t.name}</a>{#if t.year}<span class="yr">{t.year}</span>{/if}<span class="keep ov-keep" class:on={t.keep_up_to_date} role="img" aria-label={tr(t.keep_up_to_date ? 'mediafiles.poster.kept' : 'mediafiles.poster.notKept')} title={tr(t.keep_up_to_date ? 'mediafiles.poster.kept' : 'mediafiles.poster.notKept')}><Icon name={t.keep_up_to_date ? 'bellOn' : 'bell'} size={15} /></span></h2>
+												<h2><a href={openLink(t)} tabindex="-1" title={t.name} dir="auto">{t.name}</a>{#if t.year}<span class="yr">{t.year}</span>{/if}<span class="keep ov-keep" class:on={t.keep_up_to_date} role="img" aria-label={tr(t.keep_up_to_date ? 'mediafiles.poster.kept' : 'mediafiles.poster.notKept')} title={tr(t.keep_up_to_date ? 'mediafiles.poster.kept' : 'mediafiles.poster.notKept')}><Icon name={t.keep_up_to_date ? 'bellOn' : 'bell'} size={15} /></span>{@render deleteButton(t, ri === active ? 0 : -1)}</h2>
 												{#if t.kind === 'artist'}
 													{#if t.artist?.bio}<p class="ov-text ov-bio">{t.artist.bio}</p>{/if}
 												{:else}
@@ -634,6 +648,7 @@
 	.lr.ph .lt { flex-direction: column; align-items: flex-start; gap: 3px; }
 	.lr.ph .lt a { max-width: 100%; }
 	.lsub { color: var(--text-muted); font: var(--t-footnote); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+	.phone-tail { display: flex; align-items: center; gap: 4px; }
 	.lyr { color: var(--text-muted); font: 500 12px/1 var(--font-ui); }
 
 	.rows { position: relative; isolation: isolate; min-width: 0; border-radius: 20px; background: linear-gradient(180deg, var(--sheet-a), var(--sheet-b) 420px); box-shadow: var(--edge), var(--drop); overflow: clip; }

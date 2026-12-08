@@ -21,9 +21,9 @@ export type Entry = { type: 'head'; key: string; id: number; name: string; count
 export const posterCols = (width: number, min: number, gap: number) => Math.max(1, Math.floor((width + gap) / (min + gap)));
 
 /** A poster row's height before it is drawn: the tallest art, the caption line (14 px at 1.35), any 12 px lines under it, and the gap below. */
-export function posterRowGuess(cards: { square: boolean; lines: number }[], colW: number, gap: number): number {
+export function posterRowGuess(cards: { square: boolean; lines: number; captionHeight?: number }[], colW: number, gap: number): number {
 	let h = 0;
-	for (const c of cards) h = Math.max(h, colW * (c.square ? 1 : 1.5) + 6 + 3 + 18.9 + c.lines * (3 + 15.6));
+	for (const c of cards) h = Math.max(h, colW * (c.square ? 1 : 1.5) + 6 + 3 + (c.captionHeight ?? 18.9) + c.lines * (3 + 15.6));
 	return h + gap;
 }
 
