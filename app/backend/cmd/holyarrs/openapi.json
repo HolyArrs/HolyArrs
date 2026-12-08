@@ -27377,8 +27377,34 @@
             }
           }
         ],
-        "responses": {},
-        "summary": "",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "for": {
+                    "enum": [
+                      "owner",
+                      "admins",
+                      "everyone"
+                    ],
+                    "type": "string"
+                  },
+                  "kids": {
+                    "type": "boolean"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Saved"
+          }
+        },
+        "summary": "Who may open a plugin page",
         "x-holyarrs-part": "core",
         "x-holyarrs-permission": "owner",
         "x-holyarrs-scope": "admin"
