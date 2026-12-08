@@ -19,8 +19,19 @@ func TestMetrics(t *testing.T) {
 	s := homeStore(t)
 	err := s.Write(context.Background(), func(tx *sql.Tx) error {
 		m := mediafiles.Title{Kind: "movie", Name: "Secret Title", SortName: "secret title", MetadataSource: "tmdb", WhyAdded: "by_hand", State: "active", NewPartsPolicy: "all", ReleaseGate: "released", GateDriver: "none", Status: "released"}
-		_, err := database.Insert(tx, "titles", &m, domain.System)
-		return err
+		ins := func(table string, v any) error { _, err := database.Insert(tx, table, v, domain.System); return err }
+		if err := ins("titles", &m); err != nil {
+			return err
+		}
+		v := mediafiles.Version{TitleID: m.ID, Label: "Main", IsMain: true, LibraryFolderID: 1, PickRulesID: 1, FolderName: "x"}
+		if err := ins("versions", &v); err != nil {
+			return err
+		}
+		it := mediafiles.Item{TitleID: m.ID, Kind: "movie", KeepUpToDate: true}
+		if err := ins("items", &it); err != nil {
+			return err
+		}
+		return ins("slots", &mediafiles.Slot{ItemID: it.ID, VersionID: v.ID, State: "better_wanted"})
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -58,7 +69,7 @@ func TestMetrics(t *testing.T) {
 		`holyarrs_downloads{state="stalled"} 0`,
 		`holyarrs_library_titles{kind="movie"} 1`,
 		`holyarrs_missing{kind="episode"} 0`,
-		`holyarrs_below_good_enough{kind="movie"} 0`,
+		`holyarrs_below_good_enough{kind="movie"} 1`,
 	} {
 		if !strings.Contains(body, want+"\n") {
 			t.Errorf("no %s in\n%s", want, body)
