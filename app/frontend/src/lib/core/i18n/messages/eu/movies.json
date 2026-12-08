@@ -2,7 +2,7 @@
 	"movies.versions.stopConfirm": "Film honen {label} bertsioa kendu? Diskoko fitxategiak ez dira ukitzen.",
 	"movies.versions.removeFailed": "Ezin izan da bertsioa kendu",
 	"movies.versions.deleteFile": "Ezabatu fitxategia",
-	"movies.versions.deleteFileConfirm": "{name} ezabatu? Duela gutxi ezabatuak atalera doa, eta han leheneratu dezakezu.",
+	"movies.versions.deleteFileConfirm": "{name} ezabatu? Berriki ezabatuak atalera doa, eta han leheneratu dezakezu.",
 	"movies.versions.deleteFileFailed": "Ezin izan da fitxategia ezabatu",
 	"movies.versions.title": "Bertsioak",
 	"movies.versions.showLess": "Erakutsi gutxiago",

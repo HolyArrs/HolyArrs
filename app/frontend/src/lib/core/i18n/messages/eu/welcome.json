@@ -170,7 +170,7 @@
 	"welcome.link.appTitle": "Zure {name}",
 	"welcome.link.appLead": "Idatzi bere helbidea eta API gakoa, egiaztatu erantzuten duela eta jarraitu.",
 	"welcome.server.ipOrHostPlain": "IPa edo ostalari-izena",
-	"welcome.server.reconnect": "Birkonektatu",
+	"welcome.server.reconnect": "Konektatu berriro",
 	"welcome.link.edit": "Editatu",
 	"welcome.server.signInConnect": "Hasi saioa eta konektatu",
 	"welcome.server.signInForLibs": "Hasi saioa zure liburutegiak ikusteko.",
@@ -265,7 +265,7 @@
 	"welcome.dl.brings.categories": "Atal bakoitzak bere kategoria du",
 	"welcome.dl.brings.progress": "Aurrerapena HolyArrs-en ikusten da",
 	"welcome.dl.brings.imports": "Amaitutako fitxategiak inportatzen dira",
-	"welcome.dl.brings.stays": "{name} dagoen bezala dabil. HolyArrs-ek deskargak gehitu besterik ez dio egiten.",
+	"welcome.dl.brings.stays": "{name} dagoen bezala dabil. HolyArrs-ek deskargak gehitzea besterik ez du egiten.",
 	"welcome.dl.keyNotBrought": "{app} aplikazioak ez du SABnzbd API gakoa partekatzen, beraz ez da ekarri. Itsatsi behin SABnzbd-tik.",
 	"welcome.dl.checked": "{name} aplikazioak erantzun du. Sakatu {action} mantentzeko."
 }

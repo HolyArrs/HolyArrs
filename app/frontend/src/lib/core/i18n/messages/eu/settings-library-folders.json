@@ -75,11 +75,11 @@
 	"settings.libraryFolders.lookOnlyState": "Begiratu soilik",
 	"settings.libraryFolders.flat": "Filmak fitxategi gisa daude zuzenean karpeta honetan",
 	"settings.libraryFolders.flatHint": "Aktibatu zure filmak hemen fitxategi gisa badaude, bakoitza bere karpetarik gabe. Film berriak ere fitxategi gisa gordeko dira. Hau aldatzeak ez du inoiz fitxategirik mugitzen.",
-	"settings.libraryFolders.handsOff": "Esku-libre modua",
+	"settings.libraryFolders.handsOff": "Ukitu gabeko modua",
 	"settings.libraryFolders.handsOffDesc": "HolyArrs-ek argitalpen bat aukeratu eta deskarga-kudeatzaileari bidaltzen dio, eta gero fitxategiak bakean uzten ditu. Beste aplikazio batek zure fitxategiak kudeatzen dituenerako.",
-	"settings.libraryFolders.handsOffOnLabel": "Erabili esku-libre modua",
+	"settings.libraryFolders.handsOffOnLabel": "Erabili ukitu gabeko modua",
 	"settings.libraryFolders.handsOffHint": "Ez da liburutegiko karpetarik behar. Ez da ezer inportatzen, berrizendatzen, mugitzen edo ezabatzen, eta Azpitituluak desaktibatuta dago. Desaktibatzeak ez du ezer mugitzen.",
-	"settings.libraryFolders.handsOffOn": "Esku-libre modua aktibatuta dago",
-	"settings.libraryFolders.handsOffOff": "Esku-libre modua desaktibatuta dago",
-	"settings.libraryFolders.handsOffFailed": "Ezin izan da esku-libre modua aldatu"
+	"settings.libraryFolders.handsOffOn": "Ukitu gabeko modua aktibatuta dago",
+	"settings.libraryFolders.handsOffOff": "Ukitu gabeko modua desaktibatuta dago",
+	"settings.libraryFolders.handsOffFailed": "Ezin izan da ukitu gabeko modua aldatu"
 }

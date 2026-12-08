@@ -227,7 +227,7 @@
 	"plugins.groupConnection": "Conexión",
 	"plugins.groupPermissions": "Permisos",
 	"plugins.groupSecurity": "Seguridad",
-	"plugins.numberWhole": "Introduce un número entero.",
+	"plugins.numberWhole": "Ingresa un número entero.",
 	"plugins.accessMore": "+{n} más",
 	"plugins.addAiTitle": "Crear con IA",
 	"plugins.addAiBody": "Copia una instrucción para tu IA",

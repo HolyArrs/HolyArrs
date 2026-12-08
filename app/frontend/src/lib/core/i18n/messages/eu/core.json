@@ -153,11 +153,11 @@
 	"core.settings.account.about": "Pasahitza, bi urratseko egiaztapena, gailuak",
 	"core.api.sourceOff": "Errenkada batzuk desaktibatuta daude instalazio honetan.",
 	"core.plain.noDownloader": "Zure iturriek ezarri duzun inongo deskarga-kudeatzailek hartu ezin dituen deskargak aurkitzen dituzte, beraz ezin da bat ere bidali.",
-	"core.plain.sameDownloader": "Bi deskarga-kudeatzailek deskarga-aplikazio berera iristen dira, beraz deskargak bitan ager daitezke.",
+	"core.plain.sameDownloader": "Bi deskarga-kudeatzaile deskarga-aplikazio berera iristen dira, beraz deskargak bitan ager daitezke.",
 	"core.plain.peopleCheck": "Ezin da multimedia-zerbitzariaren erabiltzaile-zerrenda irakurri, beraz han kendutako pertsonak ez dira hemen desaktibatzen.",
 	"core.plain.pluginImportCheck": "Plugin batek ezin izan du deskarga amaitu bat egiaztatu, beraz egiaztatu gabe inportatu da.",
 	"core.plain.deleted": "ezabatua",
 	"core.plain.deletedName": "{name} (ezabatua)",
-	"core.api.handsOffFiles": "Esku-libre modua aktibatuta dago, beraz HolyArrs-ek deskargatutako fitxategiak bakean uzten ditu. Desaktibatu Ezarpenetan fitxategiak inportatu, berrizendatu, mugitu edo eskaneatzeko.",
-	"core.api.handsOffSubtitles": "Esku-libre modua aktibatuta dago, beraz HolyArrs-ek ez ditu inoiz deskargatutako fitxategiak irekitzen. Desaktibatu Ezarpenetan azpitituluak erabiltzeko."
+	"core.api.handsOffFiles": "Ukitu gabeko modua aktibatuta dago, beraz HolyArrs-ek deskargatutako fitxategiak bakean uzten ditu. Desaktibatu Ezarpenetan fitxategiak inportatu, berrizendatu, mugitu edo eskaneatzeko.",
+	"core.api.handsOffSubtitles": "Ukitu gabeko modua aktibatuta dago, beraz HolyArrs-ek ez ditu inoiz deskargatutako fitxategiak irekitzen. Desaktibatu Ezarpenetan azpitituluak erabiltzeko."
 }

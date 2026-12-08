@@ -1036,7 +1036,7 @@
 	"server.migrate.these-are-already-the-default-languages": "estos ya son los idiomas por defecto",
 	"server.migrate.these-are-already-the-default-weekly": "estos ya son los límites semanales por defecto",
 	"server.migrate.these-naming-settings-do-not-fit": "estas opciones de nombres no encajan entre sí: {error}",
-	"server.migrate.they-could-not-be-read-through": "no se pudieron leer por la API; lee un respaldo para traerlos",
+	"server.migrate.they-could-not-be-read-through": "no se pudieron leer por la API; usa un respaldo para traerlos",
 	"server.migrate.this-allowed-album-kind-has-no": "este tipo de álbum permitido no tiene equivalente exacto en HolyArrs",
 	"server.migrate.this-allowed-extra-album-kind-has": "este tipo de álbum extra permitido no tiene equivalente exacto en HolyArrs",
 	"server.migrate.this-allowed-release-status-has-no": "este estado de edición permitido no tiene equivalente exacto en HolyArrs",

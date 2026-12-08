@@ -212,7 +212,7 @@
 	"shows.page.episodeSubsLabel": "Subtítulos de un episodio",
 	"shows.page.close": "Cerrar",
 	"shows.page.renameTitle": "Renombrar los archivos de {name}",
-	"shows.page.renameNote": "No cambia nada hasta que pulses Renombrar.",
+	"shows.page.renameNote": "No cambia nada hasta que hagas clic en Renombrar.",
 	"shows.page.editTitle": "Editar {name}",
 	"shows.page.mainVersionParen": "(Versión principal)",
 	"shows.page.keepThem": "Mantenerlas al día",

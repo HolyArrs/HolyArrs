@@ -81,7 +81,7 @@
 	"settings.downloaders.mayReach": "sare lokalera irits daiteke",
 	"settings.downloaders.canChange": "HolyArrs-ek alda dezake",
 	"settings.downloaders.readOnly": "irakurtzeko soilik",
-	"settings.downloaders.handsOff": "esku-libre",
+	"settings.downloaders.handsOff": "ukitu gabeko modua",
 	"settings.downloaders.checked": "egiaztatua: {ago}",
 	"settings.downloaders.active": "aktibo",
 	"settings.downloaders.resume": "Berrekin",

@@ -14,8 +14,8 @@
 	"setup.folders": "Karpetak",
 	"setup.downloader": "Deskarga-kudeatzailea",
 	"setup.source": "Iturria",
-	"setup.alertsNeedKeyOne": "Abisuak: 1ek gakoa behar du",
-	"setup.alertsNeedKey": "Abisuak: {n}k gakoa behar dute",
+	"setup.alertsNeedKeyOne": "Gakoa behar duen abisu bat dago",
+	"setup.alertsNeedKey": "Gakoa behar duten abisuak: {n}",
 	"setup.folderNoAccess": "HolyArrs-ek ezin du karpeta hau ireki. Egiaztatu baimenak.",
 	"setup.folderCantUse": "HolyArrs-ek ezin du karpeta hau erabili. Egiaztatu bidea."
 }

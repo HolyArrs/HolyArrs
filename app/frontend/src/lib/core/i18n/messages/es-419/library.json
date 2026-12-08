@@ -99,7 +99,7 @@
 	"library.byHand.ticked": "{n} marcados",
 	"library.byHand.importOne": "Importar 1 archivo",
 	"library.byHand.importMany": "Importar {n} archivos",
-	"library.byHand.nothingMoves": "No se mueve nada hasta que pulses Importar.",
+	"library.byHand.nothingMoves": "No se mueve nada hasta que hagas clic en Importar.",
 	"library.missingSubs.title": "Subtítulos que faltan",
 	"library.missingSubs.count": "{n} faltan",
 	"library.missingSubs.language": "Idioma",

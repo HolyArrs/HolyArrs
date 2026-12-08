@@ -417,7 +417,7 @@
 	"library.import.stillTrying": "HolyArrs-ek ez du erantzuten; saiatzen jarraitzen du.",
 	"library.import.lookFailAll": "HolyArrs-ek xehetasunak hartzen dituen zerbitzariak ez du erantzuten, beraz bilaketa behar zuten karpetetako bat ere ezin izan da bilatu. Aztertu berriro minutu batzuk barru.",
 	"library.import.lookFailSome": "HolyArrs-ek xehetasunak hartzen dituen zerbitzariak ez du erantzuten, beraz {n}/{total} karpeta ezin izan dira bilatu. Aztertu berriro minutu batzuk barru.",
-	"library.byHand.wherePlaced": "Inportazioak fitxategi bakoitza bere izenburuaren karpetan jartzen du Liburutegian, edo zuzenean liburutegiko karpetan karpeta horrek filmak fitxategi solte gisa gordetzen dituenean: esteka gisa unitateak uzten badu, bestela kopia gisa. Jatorrizko fitxategia dagoen lekuan geratzen da.",
+	"library.byHand.wherePlaced": "Inportazioak fitxategi bakoitza bere izenburuaren karpetan jartzen du Liburutegian, edo zuzenean liburutegiko karpetan karpeta horrek filmak fitxategi solte gisa gordetzen dituenean: esteka gisa, diskoak onartzen badu; bestela, kopia gisa. Jatorrizko fitxategia dagoen lekuan geratzen da.",
 	"library.deleted.show": "Telesaila",
 	"library.deleted.tagDeleted": "Ezabatua",
 	"library.deleted.tagReplaced": "Ordeztua",

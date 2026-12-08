@@ -101,7 +101,7 @@
 	"migrate.changedSinceTheTest": "Probaz geroztik aldatu da.",
 	"migrate.holyarrsStartedInSafe": "HolyArrs modu seguruan abiarazi da.",
 	"migrate.n1StillNeedsA": "1ek aukera bat behar du oraindik. Orain inportatzen baduzu, atzean geratuko da.",
-	"migrate.stillNeedAChoice": "{n}k aukera bat behar dute oraindik. Orain inportatzen baduzu, atzean geratuko dira.",
+	"migrate.stillNeedAChoice": "Aukera baten zain oraindik: {n}. Orain inportatzen baduzu, atzean geratuko dira.",
 	"migrate.useAtLeastCharacters": "Erabili gutxienez {n} karaktere.",
 	"migrate.passwordsDonTMatch": "Pasahitzak ez datoz bat.",
 	"migrate.passwordSet": "Pasahitza ezarri da",
