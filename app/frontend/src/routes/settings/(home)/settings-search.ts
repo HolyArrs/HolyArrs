@@ -67,7 +67,7 @@ export const settingIndex: SettingEntry[] = [
 		anchor: 'cleanup',
 		need: 'users',
 		get label() { return t('mediafiles.cleanup.title'); },
-		get words() { return `clean up cleanup ${t('mediafiles.cleanup.leavingSoon')}`; }
+		get words() { return `clean up cleanup delete remove watched unwatched old maintainerr ${t('mediafiles.cleanup.leavingSoon')}`; }
 	},
 	e('/settings/library-folders', 'import-folders', 'Extra import folders', 'import files by hand manual import allowed folders downloads loose files'),
 	e('/settings/title-defaults', 'td-movie-folder', 'Library folder for new movies', 'movies defaults root folder new movie add where'),
