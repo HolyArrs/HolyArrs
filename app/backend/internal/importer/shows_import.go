@@ -685,6 +685,9 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 				switch {
 				case ss.outcome == "lied" && !hasFile:
 					ss.to = mediafiles.SlotRejected
+					if d.ReleaseID == nil {
+						ss.to = mediafiles.SlotWanted // added outside: nothing would take it out of Rejected
+					}
 				case ss.outcome == "lied":
 					ss.to = mediafiles.SlotInLibrary
 				case hasFile:

@@ -110,3 +110,20 @@ func TestOutsideTorrentIsLeftAlone(t *testing.T) {
 		})
 	}
 }
+
+// A season pack fills only the episodes the Library does not have.
+func TestOutsidePackTakesOnlyEmptyEpisodes(t *testing.T) {
+	w, m, _ := outsideWorld(t, "holyarrs")
+	autoImportOn(t, w)
+	exec41(t, w.s, `INSERT INTO items (title_id, kind, created_at, created_by, updated_at, updated_by) SELECT title_id, kind, created_at, created_by, updated_at, updated_by FROM items LIMIT 1`)
+	exec41(t, w.s, `INSERT INTO slots (item_id, version_id, state, created_at, created_by, updated_at, updated_by)
+		SELECT (SELECT MAX(id) FROM items), version_id, 'in_library', created_at, created_by, updated_at, updated_by FROM slots LIMIT 1`)
+	exec41(t, w.s, `UPDATE client_links SET slot_ids = (SELECT json_group_array(id) FROM slots)`)
+	m.adoptOutside(context.Background())
+	if len(w.finshed) != 1 {
+		t.Fatalf("OnFinished %v", w.finshed)
+	}
+	if d := w.download(t, w.finshed[0]); len(d.SlotIDs) != 1 || d.SlotIDs[0] != w.slotID {
+		t.Fatalf("slots %v, want only %d", d.SlotIDs, w.slotID)
+	}
+}

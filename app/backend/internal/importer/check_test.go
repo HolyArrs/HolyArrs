@@ -32,7 +32,7 @@ func TestPluginCheckBeforeImport(t *testing.T) {
 		{"pass", func(CheckAsk) CheckAnswer { return CheckAnswer{Answer: CheckPass} }, mediafiles.SlotInLibrary, true, "", false, false, false},
 		{"review", func(CheckAsk) CheckAnswer { return CheckAnswer{Answer: CheckReview, Reason: "fp: 2 tracks short"} }, mediafiles.SlotNeedsADecision, false, "held for review by a plugin: fp: 2 tracks short", false, false, false},
 		{"reject", func(CheckAsk) CheckAnswer { return CheckAnswer{Answer: CheckReject, Reason: "av: virus"} }, mediafiles.SlotRejected, false, "a plugin turned the download down: av: virus", true, true, true},
-		{"reject, added outside", func(CheckAsk) CheckAnswer { return CheckAnswer{Answer: CheckReject, Reason: "av: virus"} }, mediafiles.SlotRejected, false, "a plugin turned the download down: av: virus", false, false, false},
+		{"reject, added outside", func(CheckAsk) CheckAnswer { return CheckAnswer{Answer: CheckReject, Reason: "av: virus"} }, mediafiles.SlotWanted, false, "a plugin turned the download down: av: virus", false, false, false},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
