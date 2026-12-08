@@ -12,8 +12,8 @@ import (
 
 // BridgeProwlarr is a client for a Prowlarr the person runs. HolyArrs adds itself
 // there as an app for each side that is on (the Sonarr kind for TV, the
-// Radarr kind for movies), then asks it to sync. Prowlarr then writes its
-// sites into HolyArrs through the arr API.
+// Radarr kind for movies). Prowlarr then writes its sites into HolyArrs
+// through the arr API, by itself when an app is added or changed.
 type BridgeProwlarr struct {
 	URL  string
 	Key  string
@@ -56,12 +56,11 @@ func (p *BridgeProwlarr) Status(ctx context.Context) (string, error) {
 // Connect adds or updates HolyArrs's entry for one side. An entry that
 // already points at the same address is changed, never doubled. A new entry
 // starts from Prowlarr's own template so its other settings keep their
-// defaults, the categories to sync among them. added says the entry is new,
-// which Prowlarr fills by itself.
-func (p *BridgeProwlarr) Connect(ctx context.Context, s BridgeSide) (added bool, err error) {
+// defaults, the categories to sync among them.
+func (p *BridgeProwlarr) Connect(ctx context.Context, s BridgeSide) error {
 	var have []app
 	if err := p.do(ctx, http.MethodGet, "/api/v1/applications", nil, &have); err != nil {
-		return false, err
+		return err
 	}
 	var entry app
 	for _, a := range have {
@@ -76,7 +75,7 @@ func (p *BridgeProwlarr) Connect(ctx context.Context, s BridgeSide) (added bool,
 	if entry == nil {
 		var templates []app
 		if err := p.do(ctx, http.MethodGet, "/api/v1/applications/schema", nil, &templates); err != nil {
-			return false, err
+			return err
 		}
 		for _, t := range templates {
 			if impl, _ := t["implementation"].(string); strings.EqualFold(impl, s.Kind) {
@@ -85,7 +84,7 @@ func (p *BridgeProwlarr) Connect(ctx context.Context, s BridgeSide) (added bool,
 			}
 		}
 		if entry == nil {
-			return false, fail("This Prowlarr can't connect to %s apps.", s.Kind)
+			return fail("This Prowlarr can't connect to %s apps.", s.Kind)
 		}
 		delete(entry, "id")
 		method, path = http.MethodPost, "/api/v1/applications"
@@ -105,8 +104,7 @@ func (p *BridgeProwlarr) Connect(ctx context.Context, s BridgeSide) (added bool,
 	if s.Key != "" {
 		entry.set("apiKey", s.Key)
 	}
-	err = p.do(ctx, method, path, entry, nil)
-	return err == nil && method == http.MethodPost, err
+	return p.do(ctx, method, path, entry, nil)
 }
 
 // Sync asks Prowlarr to write its sites into every connected app now, the

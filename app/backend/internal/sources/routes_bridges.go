@@ -410,11 +410,8 @@ func (h *Handlers) addBridge(w http.ResponseWriter, r *http.Request) {
 		}
 		turnedOn = true
 	}
-	added := false
 	for i, s := range sides {
-		isNew, err := p.Connect(ctx, s)
-		added = added || isNew
-		if err != nil {
+		if err := p.Connect(ctx, s); err != nil {
 			// Take back the entries this request wrote into Prowlarr too.
 			var bases []string
 			for _, d := range sides[:i] {
@@ -442,13 +439,11 @@ func (h *Handlers) addBridge(w http.ResponseWriter, r *http.Request) {
 		h.bridgeAddError(w, err)
 		return
 	}
-	// Prowlarr fills a new app by itself. A sync asked for at the same time
-	// is a second run over the same sites, and both add them.
-	var syncErr error
-	if !added {
-		syncErr = p.Sync(ctx)
-	}
-	svc.RecordProwlarr(ctx, b, syncErr)
+	// No sync is asked for here: Prowlarr fills an app by itself when it is
+	// added or changed, as when someone adds it in Prowlarr. A sync at the
+	// same time is a second run over the same sites, and both add them
+	// (#1689). Check now on the connection asks for a full sync.
+	svc.RecordProwlarr(ctx, b, nil)
 	b, _ = svc.Get(ctx, b.ID)
 	v := h.bridgeView(ctx, b)
 	// A key made here is shown once: an app that used the one it replaced

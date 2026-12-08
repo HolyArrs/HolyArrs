@@ -24,7 +24,7 @@ const sourceCaps = `<?xml version="1.0"?><caps><limits max="50"/><searching><sea
 
 // fakeProwlarrApps keeps the apps written to it and does what Prowlarr does:
 // writes one site into each app through its arr API, by itself when the app
-// is added, and on a sync into an app that does not have it yet.
+// is added or changed, and on a sync, into an app that does not have it yet.
 type fakeProwlarrApps struct {
 	*httptest.Server
 	mu           sync.Mutex
@@ -80,6 +80,11 @@ func newFakeProwlarrApps(t *testing.T, feedURL string) *fakeProwlarrApps {
 				}
 			}
 		case strings.HasPrefix(r.URL.Path, "/api/v1/applications/") && r.Method == http.MethodPut:
+			var a map[string]any
+			_ = json.NewDecoder(r.Body).Decode(&a)
+			if base := appField(a, "baseUrl"); p.pushed[base] == 0 {
+				p.pushed[base] = pushIndexer(t, base, appField(a, "apiKey"), appField(a, "prowlarrUrl"))
+			}
 			_, _ = w.Write([]byte("{}"))
 		case r.URL.Path == "/api/v1/command":
 			p.syncs++
@@ -244,13 +249,14 @@ func TestBridgeProwlarrConnectUsesTheOldAppSync(t *testing.T) {
 	if st, out := f.session("POST", "/api/v1/bridges", body); st != 409 || !strings.Contains(out, `"need":"keys"`) {
 		t.Fatalf("second connect %d %s", st, out)
 	}
-	// Prowlarr has the apps already, so this connect asks it to sync.
+	// Prowlarr has the apps already: changing them makes it fill them, and
+	// no sync is asked for on top.
 	again := strings.Replace(body, "{", `{"new_keys":true,`, 1)
 	if st, out := f.session("POST", "/api/v1/bridges", again); st != 201 {
 		t.Fatalf("connect again %d %s", st, out)
 	}
 	p.mu.Lock()
-	if len(p.apps) != 3 || p.syncs != 1 {
+	if len(p.apps) != 3 || p.syncs != 0 {
 		t.Fatalf("connect again: apps %d syncs %d", len(p.apps), p.syncs)
 	}
 	p.mu.Unlock()
