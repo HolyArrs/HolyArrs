@@ -269,6 +269,16 @@ test('test_row_18_closed hand Desk move after closing is kept', () =>
 test('test_row_18_closed hand move before closing does not hold', () =>
   check(closed('COMPLETED', { labels: ['✅ Done'], currentDesk: 'Reply', lastComment: them('still broken', daysAgo(6)), lastManualDeskAt: daysAgo(9) }), { desk: null, add: [], remove: [] }));
 
+const us = (body, at) => ({ author: 'CoderLuii', isBot: false, createdAt: at, body, hasMedia: false });
+test('test_row_18_closed our reply after a hand Reply clears the Desk', () =>
+  check(closed('COMPLETED', { labels: ['✅ Done'], currentDesk: 'Reply', lastComment: us('Glad it is sorted.', daysAgo(1)), lastManualDeskAt: daysAgo(2) }), { desk: null, add: [], remove: [] }));
+test('test_row_18_closed their comment after a hand Waiting goes to Reply', () =>
+  check(closed('COMPLETED', { labels: ['✅ Done'], currentDesk: 'Waiting', lastComment: them('still broken', daysAgo(1)), lastManualDeskAt: daysAgo(2) }), { desk: 'Reply', add: [], remove: [] }));
+test('test_row_18_closed thanks after a hand Reply clears the Desk', () =>
+  check(closed('COMPLETED', { labels: ['✅ Done'], currentDesk: 'Reply', lastComment: them('Thanks!', daysAgo(1)), lastManualDeskAt: daysAgo(2) }), { desk: null, add: [], remove: [] }));
+test('test_row_18_closed hand move after the last comment still holds', () =>
+  check(closed('COMPLETED', { labels: ['✅ Done'], currentDesk: 'Waiting', lastComment: us('Shipped.', daysAgo(3)), lastManualDeskAt: daysAgo(2) }), { desk: undefined, add: [], remove: [] }));
+
 test('test_roadmap_follows_hand_held_desk', () => {
   // Untriaged issue moved to Planned by hand: the held Desk counts, so it gets a public stage.
   const up = decide(base({ type: null, labels: ['🗳 Voting'], currentDesk: 'Planned', lastComment: them('hi', daysAgo(3)), lastManualDeskAt: daysAgo(1) }), NOW);
