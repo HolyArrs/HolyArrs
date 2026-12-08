@@ -1,4 +1,5 @@
 // Helpers for steering a torrent Downloader by hand from the Downloads page: the Add sheet, the selection, the seeding rules and the row actions. Pure, so they can be tested.
+import { personText } from '../core/plain.ts';
 import { t } from '#lib/core/i18n/i18n.svelte.ts';
 
 /** One add's answer from the server. */
@@ -169,6 +170,35 @@ export function byTracker(r: Tracked, key: string): boolean {
 	if (key === 'p:any') return !!r.tracker_problem;
 	if (key.startsWith('p:')) return r.tracker_problem === key.slice(2);
 	return key.startsWith('host:') && r.tracker === key.slice(5);
+}
+
+type Labelled = { requested_by?: string; category?: string; tags?: string[]; automatic?: boolean };
+export type LabelKind = 'who' | 'category' | 'tag';
+export type LabelPick = Record<LabelKind, string>;
+export const NO_LABELS: LabelPick = { who: '', category: '', tag: '' };
+
+/** The picker key for downloads HolyArrs started itself. */
+export const AUTOMATIC = 'auto';
+
+// A row's keys per filter. Names carry "=" so none can read as the automatic key.
+const labelKeys: Record<LabelKind, (r: Labelled) => string[]> = {
+	who: (r) => [...(r.automatic ? [AUTOMATIC] : []), ...(r.requested_by ? [`=${r.requested_by}`] : [])],
+	category: (r) => (r.category ? [`=${r.category}`] : []),
+	tag: (r) => (r.tags ?? []).map((x) => `=${x}`)
+};
+
+/** The people, categories or tags in these rows, with counts, by name; "added automatically" comes first. */
+export function labelOptions(rows: Labelled[], kind: LabelKind): { key: string; label: string; count: number }[] {
+	const seen = new Map<string, number>();
+	for (const r of rows) for (const k of labelKeys[kind](r)) seen.set(k, (seen.get(k) ?? 0) + 1);
+	return [...seen]
+		.map(([key, count]) => ({ key, label: key === AUTOMATIC ? t('downloads.bar.automatic') : kind === 'who' ? personText(key.slice(1)) : key.slice(1), count }))
+		.sort((a, b) => Number(b.key === AUTOMATIC) - Number(a.key === AUTOMATIC) || a.label.localeCompare(b.label));
+}
+
+/** Whether a row passes every picked person, category and tag. */
+export function byLabels(r: Labelled, pick: LabelPick): boolean {
+	return (Object.keys(labelKeys) as LabelKind[]).every((k) => !pick[k] || labelKeys[k](r).includes(pick[k]));
 }
 
 /** Reads the Add trackers box: one address per line. */

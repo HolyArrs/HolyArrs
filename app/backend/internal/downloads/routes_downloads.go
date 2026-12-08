@@ -95,6 +95,10 @@ type DownloadRow struct {
 	DownloaderID int64  `json:"downloader_id,omitempty"`
 	Hash         string `json:"hash,omitempty"`
 	Category     string `json:"category,omitempty"`
+	// Tags are the torrent client's own tags. Automatic says HolyArrs started
+	// this download itself, not a person.
+	Tags      []string `json:"tags,omitempty"`
+	Automatic bool     `json:"automatic,omitempty"`
 	// RequestedBy names who added the row's Library title ("Added in
 	// <client>" for an outside item whose title nobody added by hand).
 	// SourceName and SourceID are the Source the release came from, for
@@ -427,6 +431,9 @@ func (a *Web) DownloadsView(w http.ResponseWriter, r *http.Request) {
 		}
 		n := names[d.DownloaderID]
 		row.Downloader, row.DownloaderKind, row.Protocol = n.Name, n.Adapter, n.Protocol
+		if manage {
+			a.storeLabels(&row, d.DownloaderID, d.ExternalID)
+		}
 		// A torrent of HolyArrs' own is also addressed by Downloader and hash,
 		// so a selection can act on it together with outside torrents.
 		if h := strings.ToLower(d.ExternalID); n.Protocol == "torrent" && validHash(h) {

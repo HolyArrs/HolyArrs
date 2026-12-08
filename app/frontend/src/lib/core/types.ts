@@ -683,6 +683,9 @@ export interface DownloadRow extends DownloadView {
 	downloader_id?: number;
 	hash?: string;
 	category?: string;
+	tags?: string[];
+	/** HolyArrs started this download itself. */
+	automatic?: boolean;
 	live_key?: string;
 	// A season pack taken a few episodes at a time: the episodes switched on and how many of the pack's episodes that is.
 	pack?: PackRange;
