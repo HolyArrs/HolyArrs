@@ -24,6 +24,7 @@ func summarise(p mediafiles.Part, ps []domain.AlbumPressing, ts []trackState) Al
 			a.Pressing, a.PressingID = pressingLabel(pr), pr.ID
 		}
 	}
+	downloading, failed := 0, 0
 	for _, t := range ts {
 		a.Tracks++
 		switch mediafiles.SlotState(t.state) {
@@ -34,10 +35,14 @@ func summarise(p mediafiles.Part, ps []domain.AlbumPressing, ts []trackState) Al
 			a.BetterWanted++
 		case mediafiles.SlotNotOutYet:
 			a.NotOutYet++
-		case mediafiles.SlotWanted:
+		case mediafiles.SlotWanted, mediafiles.SlotSearching, mediafiles.SlotHeld, mediafiles.SlotRejected:
 			if t.keep {
 				a.Missing++
 			}
+		case mediafiles.SlotChosen, mediafiles.SlotDownloading, mediafiles.SlotStalled, mediafiles.SlotImporting:
+			downloading++
+		case mediafiles.SlotFailed, mediafiles.SlotNeedsADecision:
+			failed++
 		}
 	}
 	switch {
@@ -53,8 +58,16 @@ func summarise(p mediafiles.Part, ps []domain.AlbumPressing, ts []trackState) Al
 		a.State = "not_kept"
 	case a.InLibrary > 0:
 		a.State = "partial"
-	default:
+	case a.Missing > 0:
 		a.State = "missing"
+	case downloading > 0:
+		a.State = "downloading"
+	case failed > 0:
+		a.State = "failed"
+	case a.NotOutYet > 0:
+		a.State = "not_out_yet"
+	default:
+		a.State = "not_kept"
 	}
 	return a
 }

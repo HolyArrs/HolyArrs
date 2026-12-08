@@ -86,7 +86,9 @@ function openDesk(issue, labels) {
 function stageColumn(issue, labels) {
   const has = (l) => labels.includes(l);
   const ms = issue.milestone;
-  if (has(FIXING) || has(TESTING) || has(BUILDING) || has(DONE) || (ms && ms !== 'Later')) return 'Scheduled'; // rows 5, 22 (was Fixing; a release holds features too, Luis 2026-12-06)
+  if (has(FIXING) || has(TESTING) || has(BUILDING) || has(DONE) || (ms && ms !== 'Later')) return 'Scheduled'; // rows 5, 22 (was Fixing; a release holds features too)
+  // Confirmed bug, not in a release yet (Desk option "Bugs"); before Voting.
+  if (issue.type === 'Bug' && has(CONFIRMED)) return 'Bugs';
   if (has(VOTING)) return 'Voting'; // row 6
   if (issue.type === 'Bug') return 'Bugs'; // row 7
   return 'Planned'; // row 8
@@ -132,7 +134,7 @@ export function decide(issue, now = new Date()) {
     const last = issue.lastComment?.createdAt;
     // A linked PR opening (force) still moves it.
     if (!issue.force && issue.lastManualDeskAt && (!last || issue.lastManualDeskAt > last)) out.desk = undefined;
-    // Not triaged yet: no public stage; the Roadmap shows it under New (Luis 2026-12-06).
+    // Not triaged yet: no public stage; the Roadmap shows it under New.
     // Judged on the Desk value that stays, so a hand move to or from New counts.
     out.roadmap = (out.desk ?? issue.currentDesk) === 'New' ? null : stageColumn(issue, labels);
   }

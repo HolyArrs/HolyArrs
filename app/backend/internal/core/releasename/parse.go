@@ -42,9 +42,10 @@ var (
 	reYear       = regexp.MustCompile(`^(19|20)\d\d$`)
 	reParenYear  = regexp.MustCompile(`\s\((19|20)\d\d\)(\s|$)`)
 	reBrackYear  = regexp.MustCompile(`\s\[((?:19|20)\d\d),([^\[\]]*)\]`)
-	// "(Carpenter,1982)", "(1982, Director)", "(2025-2026)": a year beside
-	// other words, or a range, in parentheses.
-	reParenYearMixed = regexp.MustCompile(`\s\((?:([^()]*?)[,\s]+)?((?:19|20)\d\d)(?:-(?:19|20)?\d\d)?(?:[,\s]+([^()]*?))?\)`)
+	// "(Carpenter,1982)", "(1982, Director)", "(2025-2026)": a year set off
+	// by a comma from words with no numbers, or a year range. Without the
+	// comma it is left alone: "(US 2005)", "(Remastered 2019)", "(12 May 2019)".
+	reParenYearMixed = regexp.MustCompile(`[\s.]\((?:([^()0-9]*),\s*((?:19|20)\d\d)|((?:19|20)\d\d)(?:\s*,([^()0-9]*)|\s*[-–]\s*(?:19|20)?\d\d))\)`)
 	reChannels       = regexp.MustCompile(`(?:^|[^0-9])([1-9]) ([01])(?:$|[^0-9])`)
 	reH26x           = regexp.MustCompile(`\b[hx] ?26([45])\b`)
 	reFix            = regexp.MustCompile(`^(proper|repack|rerip)(\d)?$`)
@@ -123,17 +124,6 @@ var moreLangWords = map[string]string{
 // upperLangCodes count only when written in upper case ("CZ", not "cz"), so
 // a lower-case word in a name is never read as a language.
 var upperLangCodes = map[string]string{"LT": "lt", "CZ": "cs", "PL": "pl", "BG": "bg", "SK": "sk", "DE": "de"}
-
-// isLangWord says t (any case) is a language word or code.
-func isLangWord(t string) bool {
-	if _, ok := upperLangCodes[t]; ok {
-		return true
-	}
-	t = strings.ToLower(t)
-	_, a := langWords[t]
-	_, b := moreLangWords[t]
-	return a || b
-}
 
 var editions = []struct{ words, name string }{
 	{"directors cut", "Directors Cut"}, {"extended", "Extended"}, {"theatrical", "Theatrical"},
@@ -224,6 +214,9 @@ type ShowNumbers struct {
 	Absolute []int  `json:"absolute,omitempty"` // anime running numbers
 	Special  bool   `json:"special,omitempty"`  // season 0, episode 0, OVA
 	Conf     Conf   `json:"conf"`               // guess when a number may be something else
+	// Name is the episode name a single-episode name gives after its
+	// numbers ("Show.S07E13.Ultimatum.1080p": "Ultimatum"); "" when none.
+	Name string `json:"name,omitempty"`
 }
 
 // IsShow says whether the name is a show Release (any kind but movie).
@@ -247,7 +240,7 @@ func Parse(name string, h Hints) Result {
 	}
 
 	// Known extensions at the end. A program extension after a video one hides a program.
-	sawExe := false
+	sawExe, tsOver := false, false
 	for {
 		i := strings.LastIndexByte(s, '.')
 		if i < 0 {
@@ -257,8 +250,10 @@ func Parse(name string, h Hints) Result {
 		switch {
 		case exeExt[ext]:
 			sawExe = true
-		case (ext == "ts" || ext == "m2ts") && videoExt[strings.ToLower(s[strings.LastIndexByte(s[:i], '.')+1:i])]:
-			// "x.mkv.ts" (#1615): the ".ts" is an extension, not telesync.
+		case (ext == "ts" || ext == "m2ts") && (videoExt[strings.ToLower(s[strings.LastIndexByte(s[:i], '.')+1:i])] || s[i+1:] == ext):
+			// "x.mkv.ts" and a lower-case "x.ts" file (#1615): the ".ts" is an
+			// extension, not telesync; scene names write telesync as "TS".
+			tsOver = true
 		case videoExt[ext]:
 			if sawExe {
 				flags["double_extension"] = true
@@ -286,13 +281,15 @@ func Parse(name string, h Hints) Result {
 		flags["crc"] = true
 	}
 
-	// A year in parentheses beside other words, or a year range, ends the
-	// title like "(2003)" (#1618): the year (the first of a range) is kept
-	// as "(YYYY)" and the words beside it are read as tags.
-	s = reParenYearMixed.ReplaceAllStringFunc(s, func(m string) string {
-		g := reParenYearMixed.FindStringSubmatch(m)
-		return strings.TrimRight(" ("+g[2]+") "+strings.ReplaceAll(strings.TrimSpace(g[1]+" "+g[3]), ",", " "), " ")
-	})
+	// Such a bracket ends the title like "(2003)" (#1618): the year (the
+	// first of a range) is kept as "(YYYY)" and the words are read as tags.
+	// A name that already has a plain "(YYYY)" keeps that year.
+	if !reParenYear.MatchString(s) {
+		s = reParenYearMixed.ReplaceAllStringFunc(s, func(m string) string {
+			g := reParenYearMixed.FindStringSubmatch(m)
+			return strings.TrimRight(" ("+g[2]+g[3]+") "+strings.ReplaceAll(strings.TrimSpace(g[1]+g[4]), ",", " "), " ")
+		})
+	}
 
 	// A repost marker at the end is not the group: some posters send a scene
 	// name on with "-xpost" after the release group. Drop it so the group
@@ -474,7 +471,7 @@ func Parse(name string, h Hints) Result {
 		// dash ("Title - 2003.avi") set it apart.
 		last := i+1 == len(toks)
 		// "*2005*": some anime names star the year.
-		if t := strings.Trim(toks[i], "*"); reYear.MatchString(t) && (!last || parenYear && i == titleUpTo || toks[i-1] == "-") {
+		if t := strings.Trim(toks[i], "*"); reYear.MatchString(t) && (!last || tsOver || parenYear && i == titleUpTo || toks[i-1] == "-") {
 			if y, _ := strconv.Atoi(t); y <= nextYear {
 				yearAt = i
 			}

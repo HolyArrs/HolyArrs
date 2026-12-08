@@ -479,7 +479,8 @@ type AlbumSummary struct {
 	Missing        int        `json:"missing"`       // out, kept up to date, no file yet
 	BetterWanted   int        `json:"better_wanted"` // in the Library, a better copy is sought
 	NotOutYet      int        `json:"not_out_yet"`
-	State          string     `json:"state"` // not_included, not_out_yet, missing, partial, complete, no_tracks, not_kept
+	// not_included, not_out_yet, missing, downloading, failed, partial, complete, no_tracks, not_kept
+	State string `json:"state"`
 }
 
 // Albums summarises an artist's albums (newest first) from their tracks
@@ -596,11 +597,12 @@ func Totals(ctx context.Context, db database.Querier, titleID int64, now time.Ti
 		}
 	}
 	err = db.QueryRowContext(ctx, `SELECT count(*), COALESCE(sum(s.state IN (?, ?)), 0), COALESCE(sum(s.state = ?), 0),
-		COALESCE(sum(s.state = ?), 0), COALESCE(sum(s.state = ? AND i.keep_up_to_date), 0),
+		COALESCE(sum(s.state = ?), 0), COALESCE(sum(s.state IN (?, ?, ?, ?) AND i.keep_up_to_date), 0),
 		COALESCE(sum(s.state IN (?, ?, ?, ?)), 0), COALESCE(sum(s.state IN (?, ?)), 0) FROM items i
 		LEFT JOIN slots s ON s.item_id = i.id AND s.version_id = (SELECT id FROM versions WHERE title_id = ? ORDER BY is_main DESC, id LIMIT 1)
 		WHERE i.title_id = ? AND i.kind = 'track' AND i.part_id IN (SELECT id FROM parts WHERE title_id = ? AND kind = 'album')`,
-		mediafiles.SlotInLibrary, mediafiles.SlotBetterWanted, mediafiles.SlotBetterWanted, mediafiles.SlotNotOutYet, mediafiles.SlotWanted,
+		mediafiles.SlotInLibrary, mediafiles.SlotBetterWanted, mediafiles.SlotBetterWanted, mediafiles.SlotNotOutYet,
+		mediafiles.SlotWanted, mediafiles.SlotSearching, mediafiles.SlotHeld, mediafiles.SlotRejected,
 		mediafiles.SlotChosen, mediafiles.SlotDownloading, mediafiles.SlotStalled, mediafiles.SlotImporting, mediafiles.SlotFailed, mediafiles.SlotNeedsADecision, titleID, titleID, titleID).
 		Scan(&t.Tracks, &t.InLibrary, &t.BetterWanted, &t.NotOutYet, &t.Missing, &t.Downloading, &t.Failed)
 	return t, err

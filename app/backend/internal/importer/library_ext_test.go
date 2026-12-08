@@ -33,3 +33,13 @@ func TestLibraryExt1615(t *testing.T) {
 		}
 	}
 }
+
+// #1615: the release name under "x.mkv.ts" is "x", so an {Original Title}
+// pattern does not give "x.mkv.mkv".
+func TestReleaseStem1615(t *testing.T) {
+	for in, want := range map[string]string{"A.2003.mkv.ts": "A.2003", "A.2003.MP4.M2TS": "A.2003", "A.2003.ts": "A.2003", "A.2003.mkv": "A.2003", "A.mkv.mp4": "A.mkv"} {
+		if got := releaseStem(in); got != want {
+			t.Errorf("%s: got %q, want %q", in, got, want)
+		}
+	}
+}

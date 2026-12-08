@@ -47,6 +47,9 @@ type Target struct {
 	ReleaseName string // the grabbed release's name, when the download is a grab
 	Protocol    string // the Downloader's protocol, stored on the File
 	oneVideo    bool   // the download holds a single video (movieName)
+	// Others are the library's other movies: a grabbed file that names one
+	// of them is never placed on this movie.
+	Others []mediafiles.TitleRef
 }
 
 func (t Target) fileName(p releasename.Result, source string) string {
@@ -92,6 +95,19 @@ func libraryExt(source string) (base, ext string) {
 		return strings.TrimSuffix(base, inner), strings.ToLower(inner)
 	}
 	return base, real
+}
+
+// releaseStem is a video's file name as a release name: without its
+// extension, and without the video extension under a ".ts" or ".m2ts"
+// ("x.mkv.ts"). It reads the name only, so it holds after a file has moved.
+func releaseStem(source string) string {
+	name := filepath.Base(source)
+	ext := strings.ToLower(filepath.Ext(name))
+	name = name[:len(name)-len(ext)]
+	if inner := filepath.Ext(name); (ext == ".ts" || ext == ".m2ts") && videoExt[strings.ToLower(inner)] {
+		name = strings.TrimSuffix(name, inner)
+	}
+	return name
 }
 
 var videoExt = map[string]bool{".mkv": true, ".mp4": true, ".avi": true, ".m4v": true, ".ts": true, ".m2ts": true, ".wmv": true,
@@ -608,6 +624,19 @@ func insideReal(root, p string) bool {
 	}
 }
 
+// inSameNamedFolder returns the file inside p when p is a folder holding a
+// regular file of the same name, else p. rdt-client names a file without the
+// torrent folder that shares its name.
+func inSameNamedFolder(p string) string {
+	if fi, err := os.Stat(p); err == nil && fi.IsDir() {
+		in := filepath.Join(p, filepath.Base(p))
+		if fi, err := os.Stat(in); err == nil && fi.Mode().IsRegular() {
+			return in
+		}
+	}
+	return p
+}
+
 func candidates(root string, files []domain.SeenFile) ([]Candidate, []mediafiles.PlanStep) {
 	var cands []Candidate
 	var bad []mediafiles.PlanStep
@@ -621,6 +650,9 @@ func candidates(root string, files []domain.SeenFile) ([]Candidate, []mediafiles
 			}
 		}
 		cand := filepath.Join(root, filepath.FromSlash(name))
+		if ok {
+			cand = inSameNamedFolder(cand)
+		}
 		if ok {
 			ok = under(root, cand)
 		}
