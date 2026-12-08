@@ -1,5 +1,5 @@
 {
-	"movies.versions.stopConfirm": "Hætta að halda {label}-eintaki þessarar kvikmyndar? Skrár á diski haldast óbreyttar.",
+	"movies.versions.stopConfirm": "Fjarlægja {label}-afbrigði þessarar kvikmyndar? Skrár á diski haldast óbreyttar.",
 	"movies.versions.removeFailed": "Ekki tókst að fjarlægja afbrigði",
 	"movies.versions.deleteFile": "Eyða skrá",
 	"movies.versions.deleteFileConfirm": "Eyða {name}? Hún fer í Nýlega eytt, þar sem þú getur endurheimt hana.",

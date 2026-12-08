@@ -1,5 +1,5 @@
 {
-	"movies.versions.stopConfirm": "Перестать держать вариант «{label}» этого фильма? Файлы на диске не затрагиваются.",
+	"movies.versions.stopConfirm": "Удалить вариант «{label}» этого фильма? Файлы на диске не затрагиваются.",
 	"movies.versions.removeFailed": "Не удалось удалить вариант",
 	"movies.versions.deleteFile": "Удалить файл",
 	"movies.versions.deleteFileConfirm": "Удалить {name}? Файл попадёт в «Недавно удалённые», откуда его можно восстановить.",

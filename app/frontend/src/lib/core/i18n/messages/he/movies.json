@@ -1,5 +1,5 @@
 {
-	"movies.versions.stopConfirm": "להפסיק לשמור את הגרסה {label} של הסרט הזה? הקבצים בדיסק לא ייגעו.",
+	"movies.versions.stopConfirm": "להסיר את הגרסה {label} של הסרט הזה? לקבצים בדיסק לא נוגעים.",
 	"movies.versions.removeFailed": "לא ניתן להסיר את הגרסה",
 	"movies.versions.deleteFile": "מחיקת הקובץ",
 	"movies.versions.deleteFileConfirm": "למחוק את {name}? הקובץ יעבור אל נמחקו לאחרונה, ושם אפשר לשחזר אותו.",

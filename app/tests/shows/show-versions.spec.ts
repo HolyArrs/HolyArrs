@@ -99,10 +99,14 @@ test('change, add and remove Versions; a busy Version stays', async () => {
 	await expect(card.getByTestId('version')).toHaveCount(3);
 	await card.getByRole('button', { name: 'Version actions for Small' }).click();
 	await page.getByRole('menuitem', { name: 'Remove Small' }).click();
+	await expect(page.getByText('Remove the Small Version of this show? Files on disk are not touched.')).toBeVisible();
 	await page.getByTestId('ask-yes').click();
 	await expect(card.getByTestId('version')).toHaveCount(2);
 	await expect(card.getByRole('button', { name: 'Remove Main' })).toHaveCount(0);
-	await expect(card.getByRole('button', { name: /^Version actions for Main/ })).toHaveCount(0);
+	// Main keeps its menu (relink) but never offers Remove.
+	await card.getByRole('button', { name: /^Version actions for Main/ }).click();
+	await expect(page.getByRole('menuitem', { name: /^Remove/ })).toHaveCount(0);
+	await page.keyboard.press('Escape');
 
 	// The 4K pack is downloading or placed: the Version is not removed.
 	await card.getByRole('button', { name: 'Version actions for 4K' }).click();

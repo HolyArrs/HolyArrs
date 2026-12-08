@@ -1,5 +1,5 @@
 {
-	"movies.versions.stopConfirm": "Slutte å holde {label}-versjonen av denne filmen oppdatert? Filer på disken berøres ikke.",
+	"movies.versions.stopConfirm": "Fjerne {label}-versjonen av denne filmen? Filer på disken berøres ikke.",
 	"movies.versions.removeFailed": "Kunne ikke fjerne versjonen",
 	"movies.versions.deleteFile": "Slett fil",
 	"movies.versions.deleteFileConfirm": "Slette {name}? Den flyttes til Nylig slettet, der du kan gjenopprette den.",

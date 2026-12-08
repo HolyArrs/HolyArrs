@@ -1,5 +1,5 @@
 {
-	"movies.versions.stopConfirm": "Припинити тримати Варіант {label} цього фільму? Файли на диску не зачіпаються.",
+	"movies.versions.stopConfirm": "Вилучити Варіант {label} цього фільму? Файли на диску не зачіпаються.",
 	"movies.versions.removeFailed": "Не вдалося видалити Варіант",
 	"movies.versions.deleteFile": "Видалити файл",
 	"movies.versions.deleteFileConfirm": "Видалити {name}? Файл потрапить до «Нещодавно видалених», звідки його можна відновити.",
@@ -21,7 +21,7 @@
 	"movies.versions.fromRelease": "З релізу {name}",
 	"movies.versions.folder": "Тека: {path}",
 	"movies.versions.actionsFor": "Дії з Варіантом {label}",
-	"movies.versions.remove": "Видалити {label}",
+	"movies.versions.remove": "Вилучити {label}",
 	"movies.versions.addOf": "Додати Варіант «{name}»",
 	"movies.versions.addIntro": "Ще одна копія, наприклад 4K, зі своїми правилами вибору й текою.",
 	"movies.versions.name": "Назва Варіанта",

@@ -1,5 +1,5 @@
 {
-	"movies.versions.stopConfirm": "Bu filmin {label} versiyonu güncel tutulmasın mı? Diskteki dosyalara dokunulmaz.",
+	"movies.versions.stopConfirm": "Bu filmin {label} versiyonu kaldırılsın mı? Diskteki dosyalara dokunulmaz.",
 	"movies.versions.removeFailed": "Versiyon kaldırılamadı",
 	"movies.versions.deleteFile": "Dosyayı sil",
 	"movies.versions.deleteFileConfirm": "{name} silinsin mi? Son silinenler'e taşınır ve oradan geri yükleyebilirsiniz.",
@@ -21,7 +21,7 @@
 	"movies.versions.fromRelease": "Sürüm adayı: {name}",
 	"movies.versions.folder": "Klasör: {path}",
 	"movies.versions.actionsFor": "{label} için versiyon işlemleri",
-	"movies.versions.remove": "{label} versiyonunu kaldır",
+	"movies.versions.remove": "{label} öğesini kaldır",
 	"movies.versions.addOf": "{name} için versiyon ekle",
 	"movies.versions.addIntro": "4K gibi başka bir kopya; kendi Seçim kuralları ve klasörü olur.",
 	"movies.versions.name": "Versiyon adı",

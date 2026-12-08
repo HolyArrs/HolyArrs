@@ -1,5 +1,5 @@
 {
-	"movies.versions.stopConfirm": "Stop keeping the {label} Version of this movie? Files on disk are not touched.",
+	"movies.versions.stopConfirm": "Remove the {label} Version of this movie? Files on disk are not touched.",
 	"movies.versions.removeFailed": "Couldn't remove Version",
 	"movies.versions.deleteFile": "Delete file",
 	"movies.versions.deleteFileConfirm": "Delete {name}? It goes to Recently deleted, where you can restore it.",

@@ -1,5 +1,5 @@
 {
-	"movies.versions.stopConfirm": "இந்தத் திரைப்படத்தின் {label} பதிப்பை வைத்திருப்பதை நிறுத்தவா? வட்டில் உள்ள கோப்புகள் தொடப்படாது.",
+	"movies.versions.stopConfirm": "இந்தத் திரைப்படத்தின் {label} பதிப்பை அகற்றவா? வட்டில் உள்ள கோப்புகள் தொடப்படாது.",
 	"movies.versions.removeFailed": "பதிப்பை நீக்க முடியவில்லை",
 	"movies.versions.deleteFile": "கோப்பை நீக்கு",
 	"movies.versions.deleteFileConfirm": "{name} ஐ நீக்கவா? இது சமீபத்தில் நீக்கப்பட்டவை பகுதிக்குச் செல்லும், அங்கிருந்து மீட்டெடுக்கலாம்.",
@@ -21,7 +21,7 @@
 	"movies.versions.fromRelease": "வெளியீடு {name} இலிருந்து",
 	"movies.versions.folder": "கோப்புறை: {path}",
 	"movies.versions.actionsFor": "{label} க்கான பதிப்புச் செயல்கள்",
-	"movies.versions.remove": "{label} ஐ நீக்கு",
+	"movies.versions.remove": "{label} ஐ அகற்று",
 	"movies.versions.addOf": "{name} இன் பதிப்பைச் சேர்",
 	"movies.versions.addIntro": "4K போன்ற இன்னொரு பிரதி, தனது தேர்வு விதிகளுடனும் கோப்புறையுடனும்.",
 	"movies.versions.name": "பதிப்பின் பெயர்",

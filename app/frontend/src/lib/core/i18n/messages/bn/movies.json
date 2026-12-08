@@ -1,5 +1,5 @@
 {
-	"movies.versions.stopConfirm": "এই সিনেমার {label} ভার্সন আর রাখবেন না? ডিস্কের ফাইলে হাত দেওয়া হবে না।",
+	"movies.versions.stopConfirm": "এই সিনেমার {label} ভার্সন সরাবেন? ডিস্কের ফাইলে হাত দেওয়া হবে না।",
 	"movies.versions.removeFailed": "ভার্সন সরানো যায়নি",
 	"movies.versions.deleteFile": "ফাইল মুছুন",
 	"movies.versions.deleteFileConfirm": "{name} মুছবেন? এটি সম্প্রতি মোছা-তে যাবে, সেখান থেকে আপনি এটি ফিরিয়ে আনতে পারবেন।",

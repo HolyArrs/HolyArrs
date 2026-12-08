@@ -1,5 +1,5 @@
 {
-	"movies.versions.stopConfirm": "Přestat u tohoto filmu udržovat Verzi {label}? Soubory na disku se nezmění.",
+	"movies.versions.stopConfirm": "Odebrat Verzi {label} tohoto filmu? Soubory na disku se nezmění.",
 	"movies.versions.removeFailed": "Verzi se nepodařilo odebrat",
 	"movies.versions.deleteFile": "Smazat soubor",
 	"movies.versions.deleteFileConfirm": "Smazat {name}? Přesune se do Nedávno smazaných, odkud ho můžete obnovit.",

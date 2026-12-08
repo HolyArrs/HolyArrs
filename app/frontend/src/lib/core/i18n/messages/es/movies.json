@@ -1,5 +1,5 @@
 {
-	"movies.versions.stopConfirm": "¿Dejar de mantener la Versión {label} de esta película? Los archivos del disco no se tocan.",
+	"movies.versions.stopConfirm": "¿Quitar la Versión {label} de esta película? Los archivos del disco no se tocan.",
 	"movies.versions.removeFailed": "No se pudo quitar la Versión",
 	"movies.versions.deleteFile": "Eliminar archivo",
 	"movies.versions.deleteFileConfirm": "¿Eliminar {name}? Irá a Eliminados recientemente, donde puedes restaurarlo.",

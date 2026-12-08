@@ -1,5 +1,5 @@
 {
-	"movies.versions.stopConfirm": "Престати са одржавањем Верзије {label} овог филма? Датотеке на диску се не дирају.",
+	"movies.versions.stopConfirm": "Уклонити Верзију {label} овог филма? Датотеке на диску се не дирају.",
 	"movies.versions.removeFailed": "Верзија није уклоњена",
 	"movies.versions.deleteFile": "Обриши датотеку",
 	"movies.versions.deleteFileConfirm": "Обрисати {name}? Иде у Недавно обрисано, одакле је можете вратити.",
