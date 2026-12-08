@@ -40,8 +40,8 @@ export function prStatus(pr) {
   if (last && !isUs(last)) return 'Reply';
   const ours = (pr.reviews ?? []).filter((r) => isUs(r) && ['APPROVED', 'CHANGES_REQUESTED'].includes(r.state))
     .sort((a, b) => (a.submittedAt < b.submittedAt ? -1 : 1)).at(-1);
-  if (pr.isDraft || ours?.state === 'CHANGES_REQUESTED') return 'Waiting';
   if (isRelease(pr.milestone)) return 'Scheduled';
+  if (pr.isDraft || ours?.state === 'CHANGES_REQUESTED') return 'Waiting';
   return 'Planned';
 }
 

@@ -54,7 +54,7 @@ test('test_pr_reply_when_someone_else_spoke_last', () => {
 
 test('test_pr_waiting_when_draft_or_changes_requested', () => {
   assert.equal(prStatus(pr({ isDraft: true })), 'Waiting');
-  assert.equal(prStatus(pr({ isDraft: true, milestone: rel })), 'Waiting');
+  assert.equal(prStatus(pr({ isDraft: true, milestone: rel })), 'Scheduled');
   assert.equal(prStatus(pr({ reviews: [{ author: 'CoderLuii', state: 'CHANGES_REQUESTED', body: '', submittedAt: at(1) }] })), 'Waiting');
   // A later approval replaces it; someone else's review doesn't count.
   assert.equal(prStatus(pr({ reviews: [{ author: 'CoderLuii', state: 'CHANGES_REQUESTED', body: '', submittedAt: at(1) }, { author: 'CoderLuii', state: 'APPROVED', body: '', submittedAt: at(2) }] })), 'Planned');
