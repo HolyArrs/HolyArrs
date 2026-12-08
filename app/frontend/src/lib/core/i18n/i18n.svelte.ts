@@ -4,7 +4,7 @@ import { to } from '#lib/core/paths.ts';
 
 export type Locale =
 	| 'en' | 'es' | 'pt-br' | 'pt-pt' | 'fr' | 'de' | 'it' | 'nl' | 'sv' | 'nb' | 'da' | 'fi' | 'ru' | 'uk' | 'pl' | 'cs' | 'hu' | 'ro' | 'el'
-	| 'sk' | 'bg' | 'sr' | 'hr' | 'ca' | 'lt' | 'lv' | 'et' | 'is'
+	| 'sk' | 'bg' | 'sr' | 'hr' | 'bs' | 'sl' | 'ca' | 'lt' | 'lv' | 'et' | 'is'
 	| 'zh-cn' | 'zh-tw' | 'ja' | 'ko' | 'hi' | 'bn' | 'ta' | 'te' | 'ml' | 'id' | 'ms' | 'fil' | 'vi' | 'th' | 'tr' | 'he' | 'fa' | 'ar';
 export type LocaleChoice = Locale | 'auto';
 
@@ -33,6 +33,8 @@ export const LOCALES: { code: Locale; name: string }[] = [
 	{ code: 'bg', name: 'Български' },
 	{ code: 'sr', name: 'Српски' },
 	{ code: 'hr', name: 'Hrvatski' },
+	{ code: 'bs', name: 'Bosanski' },
+	{ code: 'sl', name: 'Slovenščina' },
 	{ code: 'ca', name: 'Català' },
 	{ code: 'lt', name: 'Lietuvių' },
 	{ code: 'lv', name: 'Latviešu' },
