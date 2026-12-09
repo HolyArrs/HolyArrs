@@ -43,7 +43,7 @@
 	"settings.naming.showFolderHint": "सिर्फ़ नए शो के लिए; पुराने फ़ोल्डर अपने नाम रखते हैं",
 	"settings.naming.seasonFolders": "हर सीज़न के लिए एक फ़ोल्डर",
 	"settings.naming.seasonPattern": "सीज़न फ़ोल्डर का पैटर्न",
-	"settings.naming.seasonPatternHint": "इसमें {season} (Season 1) या {season_padded} (Season 01) होना ज़रूरी है।",
+	"settings.naming.seasonPatternHint": "इसमें {season} (Season 1) या {season_padded} (Season 01) होना ज़रूरी है। {title} शो का नाम जोड़ता है।",
 	"settings.naming.episodePattern": "एपिसोड फ़ाइल नाम का पैटर्न",
 	"settings.naming.episodePatternHint": "{episode} से S01E02 बनता है, और दो एपिसोड वाली फ़ाइल के लिए S01E02-E03।",
 	"settings.naming.examples": "उदाहरण",

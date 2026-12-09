@@ -381,12 +381,18 @@ func (s *Service) removeEmptyFolders(ctx context.Context, titleID int64, held []
 	vs, _ := database.Select[mediafiles.Version](ctx, db, "versions", "title_id = ?", titleID)
 	names := map[string]bool{}
 	if st, err := mediafiles.ReadNaming(ctx, db); err == nil {
+		var t mediafiles.Title
+		_ = database.Get(ctx, db, "titles", titleID, &t)
+		show := mediafiles.NameFacts{Title: t.Name, TMDB: t.SourceIDs["tmdb"], TVDB: t.SourceIDs["tvdb"], IMDB: t.SourceIDs["imdb"]}
+		if t.Year != nil {
+			show.Year = *t.Year
+		}
 		rows, err := db.QueryContext(ctx, "SELECT DISTINCT json_extract(numbers, '$.season') FROM items WHERE title_id = ? AND json_extract(numbers, '$.season') IS NOT NULL", titleID)
 		if err == nil {
 			for rows.Next() {
 				var n int
 				if rows.Scan(&n) == nil {
-					for _, name := range []string{mediafiles.SeasonFolder(st, n), fmt.Sprintf("Season %d", n), fmt.Sprintf("Season %02d", n)} {
+					for _, name := range []string{mediafiles.SeasonFolder(st, show, n), fmt.Sprintf("Season %d", n), fmt.Sprintf("Season %02d", n)} {
 						if name != "" {
 							names[strings.ToLower(name)] = true
 						}

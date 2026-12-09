@@ -43,7 +43,7 @@
 	"settings.naming.showFolderHint": "Telesail berrientzat soilik; dauden karpetek beren izena mantentzen dute",
 	"settings.naming.seasonFolders": "Karpeta bat denboraldi bakoitzeko",
 	"settings.naming.seasonPattern": "Denboraldi-karpetaren eredua",
-	"settings.naming.seasonPatternHint": "{season} (Season 1) edo {season_padded} (Season 01) izan behar du.",
+	"settings.naming.seasonPatternHint": "{season} (Season 1) edo {season_padded} (Season 01) izan behar du. {title} aukerak telesailaren izena gehitzen du.",
 	"settings.naming.episodePattern": "Atal-fitxategiaren izenaren eredua",
 	"settings.naming.episodePatternHint": "{episode} S01E02 da, edo S01E02-E03 bi atal dituen fitxategiarentzat.",
 	"settings.naming.examples": "Adibideak",

@@ -43,7 +43,7 @@
 	"settings.naming.showFolderHint": "Nouvelles séries seulement ; les dossiers existants gardent leur nom",
 	"settings.naming.seasonFolders": "Un dossier par saison",
 	"settings.naming.seasonPattern": "Modèle de dossier de saison",
-	"settings.naming.seasonPatternHint": "Doit contenir {season} (Season 1) ou {season_padded} (Season 01).",
+	"settings.naming.seasonPatternHint": "Doit contenir {season} (Season 1) ou {season_padded} (Season 01). {title} ajoute le nom de la série.",
 	"settings.naming.episodePattern": "Modèle de nom de fichier d'épisode",
 	"settings.naming.episodePatternHint": "{episode} donne S01E02, ou S01E02-E03 pour un fichier contenant deux épisodes.",
 	"settings.naming.examples": "Exemples",

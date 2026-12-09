@@ -43,7 +43,7 @@
 	"settings.naming.showFolderHint": "Chỉ phim bộ mới; các thư mục có sẵn giữ nguyên tên",
 	"settings.naming.seasonFolders": "Một thư mục cho mỗi mùa",
 	"settings.naming.seasonPattern": "Mẫu thư mục mùa",
-	"settings.naming.seasonPatternHint": "Phải chứa {season} (Season 1) hoặc {season_padded} (Season 01).",
+	"settings.naming.seasonPatternHint": "Phải chứa {season} (Season 1) hoặc {season_padded} (Season 01). {title} thêm tên chương trình.",
 	"settings.naming.episodePattern": "Mẫu tên tệp tập",
 	"settings.naming.episodePatternHint": "{episode} cho ra S01E02, hoặc S01E02-E03 với một tệp chứa hai tập.",
 	"settings.naming.examples": "Ví dụ",

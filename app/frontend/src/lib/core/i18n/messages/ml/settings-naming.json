@@ -43,7 +43,7 @@
 	"settings.naming.showFolderHint": "പുതിയ ഷോകൾക്ക് മാത്രം; നിലവിലുള്ള ഫോൾഡറുകൾ പേര് നിലനിർത്തും",
 	"settings.naming.seasonFolders": "ഓരോ സീസണിനും ഒരു ഫോൾഡർ",
 	"settings.naming.seasonPattern": "സീസൺ ഫോൾഡർ പാറ്റേൺ",
-	"settings.naming.seasonPatternHint": "{season} (Season 1) അല്ലെങ്കിൽ {season_padded} (Season 01) ഉണ്ടായിരിക്കണം.",
+	"settings.naming.seasonPatternHint": "{season} (Season 1) അല്ലെങ്കിൽ {season_padded} (Season 01) ഉണ്ടായിരിക്കണം. {title} ഷോയുടെ പേര് ചേർക്കുന്നു.",
 	"settings.naming.episodePattern": "എപ്പിസോഡ് ഫയൽ പേര് പാറ്റേൺ",
 	"settings.naming.episodePatternHint": "{episode} S01E02 നൽകും, രണ്ട് എപ്പിസോഡുള്ള ഫയലിന് S01E02-E03.",
 	"settings.naming.examples": "ഉദാഹരണങ്ങൾ",

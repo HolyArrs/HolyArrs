@@ -43,7 +43,7 @@
 	"settings.naming.showFolderHint": "Μόνο για νέες σειρές· οι υπάρχοντες φάκελοι κρατούν τα ονόματά τους",
 	"settings.naming.seasonFolders": "Ένας φάκελος για κάθε σεζόν",
 	"settings.naming.seasonPattern": "Μοτίβο φακέλου σεζόν",
-	"settings.naming.seasonPatternHint": "Πρέπει να περιέχει {season} (Season 1) ή {season_padded} (Season 01).",
+	"settings.naming.seasonPatternHint": "Πρέπει να περιέχει {season} (Season 1) ή {season_padded} (Season 01). Το {title} προσθέτει το όνομα της σειράς.",
 	"settings.naming.episodePattern": "Μοτίβο ονόματος αρχείου επεισοδίου",
 	"settings.naming.episodePatternHint": "Το {episode} δίνει S01E02, ή S01E02-E03 για αρχείο με δύο επεισόδια.",
 	"settings.naming.examples": "Παραδείγματα",

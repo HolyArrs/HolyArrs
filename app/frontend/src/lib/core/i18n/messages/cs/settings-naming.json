@@ -43,7 +43,7 @@
 	"settings.naming.showFolderHint": "Jen nové seriály; stávající složky si názvy ponechají",
 	"settings.naming.seasonFolders": "Složka pro každou řadu",
 	"settings.naming.seasonPattern": "Vzor složky řady",
-	"settings.naming.seasonPatternHint": "Musí obsahovat {season} (Season 1) nebo {season_padded} (Season 01).",
+	"settings.naming.seasonPatternHint": "Musí obsahovat {season} (Season 1) nebo {season_padded} (Season 01). {title} přidá název seriálu.",
 	"settings.naming.episodePattern": "Vzor názvu souboru epizody",
 	"settings.naming.episodePatternHint": "{episode} dá S01E02, nebo S01E02-E03 pro soubor se dvěma epizodami.",
 	"settings.naming.examples": "Příklady",

@@ -43,7 +43,7 @@
 	"settings.naming.showFolderHint": "للمسلسلات الجديدة فقط؛ تحتفظ المجلدات الموجودة بأسمائها",
 	"settings.naming.seasonFolders": "مجلد لكل موسم",
 	"settings.naming.seasonPattern": "نمط مجلد الموسم",
-	"settings.naming.seasonPatternHint": "يجب أن يتضمن {season} (Season 1) أو {season_padded} (Season 01).",
+	"settings.naming.seasonPatternHint": "يجب أن يتضمن {season} (Season 1) أو {season_padded} (Season 01). {title} يضيف اسم المسلسل.",
 	"settings.naming.episodePattern": "نمط اسم ملف الحلقة",
 	"settings.naming.episodePatternHint": "يعطي {episode} الصيغة S01E02، أو S01E02-E03 لملف يضم حلقتين.",
 	"settings.naming.examples": "أمثلة",

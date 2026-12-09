@@ -43,7 +43,7 @@
 	"settings.naming.showFolderHint": "Aðeins nýir þættir; núverandi möppur halda nöfnum sínum",
 	"settings.naming.seasonFolders": "Mappa fyrir hverja þáttaröð",
 	"settings.naming.seasonPattern": "Mynstur þáttaraðamöppu",
-	"settings.naming.seasonPatternHint": "Verður að innihalda {season} (Season 1) eða {season_padded} (Season 01).",
+	"settings.naming.seasonPatternHint": "Verður að innihalda {season} (Season 1) eða {season_padded} (Season 01). {title} bætir við nafni þáttaraðarinnar.",
 	"settings.naming.episodePattern": "Mynstur skráarnafns þáttar",
 	"settings.naming.episodePatternHint": "{episode} gefur S01E02, eða S01E02-E03 fyrir skrá með tveimur þáttum.",
 	"settings.naming.examples": "Dæmi",
