@@ -63,3 +63,19 @@ func TestLearn_PrivateSourceLeavesOthersAlone(t *testing.T) {
 		t.Fatalf("read %v; hashes %q %q %q", lg.links, all[1].item.InfoHash, all[2].item.InfoHash, all[3].item.InfoHash)
 	}
 }
+
+// IPTorrents is private in the built-in list, so its links are never read for a hash.
+func TestLearn_BuiltInPrivateSiteIsNeverRead(t *testing.T) {
+	var lg linkLog
+	s := &Searcher{LinkHash: func(_ context.Context, l string, _ domain.Source) (string, bool, error) {
+		lg.add(l)
+		return hashN(42), false, nil
+	}}
+	all := []found{hashless(1, 30), hashless(2, 20)}
+	all[0].src.Extra = map[string]string{extraSiteKind: "iptorrents"}
+	all[1].src.ID, all[1].src.Extra = 9, map[string]string{extraSiteKind: "knaben"}
+	s.learnHashes(context.Background(), all)
+	if len(lg.links) != 1 || lg.links[0] != all[1].item.Link {
+		t.Fatalf("read %v, want only the public site's link", lg.links)
+	}
+}

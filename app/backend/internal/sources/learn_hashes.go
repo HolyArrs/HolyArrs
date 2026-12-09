@@ -35,7 +35,7 @@ func (s *Searcher) learnTier(ctx context.Context, all []found, want func(int) bo
 	for i, f := range all {
 		l := strings.ToLower(f.item.Link)
 		// A Source with a pick limit counts every file read, and a private one's hash is of no use.
-		if _, private := s.privateLinks.Load(linkSite(f.src)); private || f.src.Limits.GrabsPerWindow > 0 {
+		if _, private := s.privateLinks.Load(linkSite(f.src)); private || f.src.Limits.GrabsPerWindow > 0 || builtInPrivate(f.src) {
 			continue
 		}
 		if (want == nil || want(i)) && f.item.Protocol == "torrent" && listingHash(f.item.InfoHash, f.item.Link) == "" && (strings.HasPrefix(l, "http://") || strings.HasPrefix(l, "https://")) {
@@ -110,6 +110,17 @@ func (s *Searcher) learnTier(ctx context.Context, all []found, want func(int) bo
 		}()
 	}
 	wg.Wait()
+}
+
+// builtInPrivate says the Source is a built-in site known to be private, so none of its links is read.
+func builtInPrivate(src domain.Source) bool {
+	id := src.Extra[extraSiteKind]
+	for _, s := range Sites {
+		if id != "" && s.ID == id {
+			return s.Private
+		}
+	}
+	return false
 }
 
 // linkSite names a Source for the memory of private ones. A changed address is asked again.

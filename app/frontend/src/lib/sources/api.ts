@@ -23,6 +23,8 @@ export interface SourceForm {
 	min_seeders: number;
 	priority: number;
 	searches_per_window: number;
+	// grabs_per_window is kept as it came: the form has no field for it, and saving must not clear it.
+	grabs_per_window: number;
 	window_hours: number;
 	gap_ms: number;
 	timeout_s: number;
@@ -95,6 +97,7 @@ export function emptyForm(): SourceForm {
 		min_seeders: 1,
 		priority: 25,
 		searches_per_window: 0,
+		grabs_per_window: 0,
 		window_hours: 1,
 		gap_ms: 0,
 		timeout_s: 30,
@@ -132,6 +135,7 @@ export function formFrom(s: SourceView): SourceForm {
 		min_seeders: s.min_seeders ?? 0,
 		priority: s.priority,
 		searches_per_window: s.limits?.searches_per_window ?? 0,
+		grabs_per_window: s.limits?.grabs_per_window ?? 0,
 		window_hours: s.limits?.window_seconds ? s.limits.window_seconds / 3600 : 1,
 		gap_ms: s.limits?.gap_ms ?? 0,
 		timeout_s: s.limits?.timeout_ms ? s.limits.timeout_ms / 1000 : 30,
@@ -207,6 +211,7 @@ export function formBody(f: SourceForm): Record<string, unknown> {
 		priority: Number(f.priority) || 25,
 		limits: {
 			searches_per_window: Number(f.searches_per_window) || 0,
+			...(f.grabs_per_window > 0 ? { grabs_per_window: f.grabs_per_window } : {}),
 			window_seconds: Math.round((Number(f.window_hours) || 0) * 3600),
 			gap_ms: Number(f.gap_ms) || 0,
 			timeout_ms: Math.round((Number(f.timeout_s) || 0) * 1000),
