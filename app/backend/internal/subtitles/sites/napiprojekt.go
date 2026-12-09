@@ -72,8 +72,8 @@ func (n *napiprojekt) keep(hash string, body []byte) {
 func (n *napiprojekt) take(hash string) []byte {
 	n.mu.Lock()
 	defer n.mu.Unlock()
+	// Kept after use too, so a retry after a failed save does not ask again.
 	k, ok := n.kept[hash]
-	delete(n.kept, hash)
 	if !ok || time.Since(k.at) > napiKeepFor {
 		return nil
 	}
