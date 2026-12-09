@@ -170,13 +170,14 @@ They differ when a download holds several videos, such as a season pack. `{relea
 
 When HolyArrs did not download the file, so there is no download name, both give the file's name.
 
-**Site names in front.** Both words copy the name as it is, so a site's tag stays:
+**Site names in front.** Some sites put their name in front of a release, such as `[www.UIndex.org] - `. Both words leave it out, so it never ends up in your file names:
 
 | Pattern | Download | New name |
 | --- | --- | --- |
-| `{release}` | `[www.UIndex.org] - Heat.1995.1080p.BluRay.x264-GRP` | `[www.UIndex.org] - Heat.1995.1080p.BluRay.x264-GRP.mkv` |
+| `{release}` | `[www.UIndex.org] - Heat.1995.1080p.BluRay.x264-GRP` | `Heat.1995.1080p.BluRay.x264-GRP.mkv` |
+| `{release_torrent}` | `[www.UIndex.org] - Copper.Valley.S01.1080p.WEB-GRP` | `Copper.Valley.S01E02.1080p.WEB-GRP.mkv` |
 
-HolyArrs skips the tag when it reads the title, year and quality. To keep it out of your file names, build the name from other words, such as `{title} ({year}) {quality}-{group}`, which gives `Heat (1995) 1080p BluRay-GRP.mkv`.
+A group tag such as `[SubsPlease]` is not a site, so it stays. New in 1.3.33: files named before keep their name until you run **Rename files**.
 
 A bracket whose words are all empty drops out: `[imdbid-{imdb}]` without an IMDb id leaves nothing.
 A bracket shared by two words, as in Radarr's `{[Mediainfo AudioCodec}{ Mediainfo AudioChannels]}`, stays closed when one is empty: `[FLAC]`. When the release name has no audio codec, channels or HDR kind, the import and **Rename files** read them from the file, so a mono file is named `[FLAC 1.0]`.
