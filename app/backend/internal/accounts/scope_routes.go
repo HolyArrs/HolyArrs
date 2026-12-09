@@ -275,6 +275,7 @@ func init() {
 		"GET /api/v1/titles/{id}/people",
 		"GET /api/v1/collections",
 		"GET /api/v1/collections/{id}",
+		"GET /api/v1/collections/missing",
 		"GET /api/v1/library/copies",
 		"GET /api/v1/library/leaving-soon",
 		"GET /api/v1/titles/{id}/keep",
