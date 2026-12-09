@@ -103,5 +103,19 @@
 	"sources.bridge.brings.stays": "നിങ്ങളുടെ ഇൻഡെക്സറുകൾ {name}-ൽ സജ്ജമായി തുടരും.",
 	"sources.bridge.brings.had": "{n} ഇൻഡെക്സറുകൾ ഇതിനകം ഇവിടെയുണ്ട്",
 	"sources.bridge.brings.hadFrom": "{apps} വഴി ഇംപോർട്ട് ചെയ്തത്",
-	"sources.bridge.brings.keyKept": "അവയ്ക്ക് ഇതിനകമുള്ളത് ഉപയോഗിക്കാൻ കീ ശൂന്യമാക്കി വിടുക."
+	"sources.bridge.brings.keyKept": "അവയ്ക്ക് ഇതിനകമുള്ളത് ഉപയോഗിക്കാൻ കീ ശൂന്യമാക്കി വിടുക.",
+	"sources.groups.title": "പിന്തുടരുന്ന ഗ്രൂപ്പുകൾ",
+	"sources.groups.subtitle": "നിങ്ങൾ പിന്തുടരുന്ന റിലീസ് ഗ്രൂപ്പുകളുടെ പുതിയ റിലീസുകൾ, ഫീഡ് പരിശോധന വായിക്കുന്നത് പോലെ.",
+	"sources.groups.placeholder": "റിലീസ് ഗ്രൂപ്പ്, ഉദാ. FLUX",
+	"sources.groups.follow": "പിന്തുടരുക",
+	"sources.groups.auto": "സ്വയം ഡൗൺലോഡ് ചെയ്യുക",
+	"sources.groups.none": "നിങ്ങൾ ഇതുവരെ ഒരു ഗ്രൂപ്പും പിന്തുടരുന്നില്ല.",
+	"sources.groups.emptyTitle": "ഇതുവരെ റിലീസുകളില്ല",
+	"sources.groups.emptyText": "അടുത്ത ഫീഡ് പരിശോധന മുതൽ നിങ്ങൾ പിന്തുടരുന്ന ഗ്രൂപ്പുകളുടെ റിലീസുകൾ ഇവിടെ കാണാം. ഫീഡ് പരിശോധന ഓരോ 15 മിനിറ്റിലും നടക്കുന്നു.",
+	"sources.groups.seeders": "സീഡർമാർ: {n}",
+	"sources.groups.inLibrary": "ലൈബ്രറിയിൽ: {name}",
+	"sources.groups.add": "ചേർക്കുക",
+	"sources.groups.download": "ഡൗൺലോഡ്",
+	"sources.groups.sent": "അയച്ചു",
+	"sources.groups.sentTo": "{name}-ലേക്ക് അയച്ചു"
 }

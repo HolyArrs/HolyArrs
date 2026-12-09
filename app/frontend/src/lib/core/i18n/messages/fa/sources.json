@@ -103,5 +103,19 @@
 	"sources.bridge.brings.stays": "ایندکسرهای شما در {name} تنظیم‌شده می‌مانند.",
 	"sources.bridge.brings.had": "{n} ایندکسر از قبل اینجاست",
 	"sources.bridge.brings.hadFrom": "واردشده از طریق {apps}",
-	"sources.bridge.brings.keyKept": "کلید را خالی بگذارید تا همان کلید فعلی‌شان استفاده شود."
+	"sources.bridge.brings.keyKept": "کلید را خالی بگذارید تا همان کلید فعلی‌شان استفاده شود.",
+	"sources.groups.title": "گروه‌های دنبال‌شده",
+	"sources.groups.subtitle": "انتشارهای تازه از گروه‌هایی که دنبال می‌کنی، همان‌طور که بررسی فید آن‌ها را می‌خواند.",
+	"sources.groups.placeholder": "گروه انتشار، مثل FLUX",
+	"sources.groups.follow": "دنبال کن",
+	"sources.groups.auto": "دانلود خودکار",
+	"sources.groups.none": "هنوز هیچ گروهی را دنبال نمی‌کنی.",
+	"sources.groups.emptyTitle": "هنوز انتشاری نیست",
+	"sources.groups.emptyText": "انتشارهای گروه‌هایی که دنبال می‌کنی از بررسی فید بعدی اینجا نشان داده می‌شوند. بررسی فید هر ۱۵ دقیقه انجام می‌شود.",
+	"sources.groups.seeders": "سیدرها: {n}",
+	"sources.groups.inLibrary": "در کتابخانه: {name}",
+	"sources.groups.add": "افزودن",
+	"sources.groups.download": "دانلود",
+	"sources.groups.sent": "فرستاده شد",
+	"sources.groups.sentTo": "به {name} فرستاده شد"
 }

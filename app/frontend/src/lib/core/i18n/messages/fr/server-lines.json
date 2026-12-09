@@ -2547,5 +2547,7 @@
 	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl a mis fin à la connexion ; reconnectez-vous à Simkl dans Mon compte",
 	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl a refusé le client id de l'application Simkl ; vérifiez-le dans Réglages > Listes externes",
 	"server.metadata.simkl-is-not-answering-right-now": "Simkl ne répond pas pour le moment ; réessayez dans un instant",
-	"server.library.renamed-the-folder-to": "Dossier {old} renommé en {torel}"
+	"server.library.renamed-the-folder-to": "Dossier {old} renommé en {torel}",
+	"server.sources.group-is-a-followed-group-id": "group est l'id d'un groupe suivi",
+	"server.sources.type-a-release-group-name": "saisis le nom d'un groupe de release"
 }

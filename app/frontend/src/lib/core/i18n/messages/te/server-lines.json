@@ -2547,5 +2547,7 @@
 	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl సైన్ ఇన్‌ను ముగించింది; నా ఖాతాలో మళ్ళీ Simkl‌లో సైన్ ఇన్ చేయండి",
 	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl యాప్ client id‌ను Simkl తిరస్కరించింది; సెట్టింగ్‌లు > బయటి జాబితాలలో దాన్ని తనిఖీ చేయండి",
 	"server.metadata.simkl-is-not-answering-right-now": "Simkl ఇప్పుడు స్పందించడం లేదు; కాసేపట్లో మళ్ళీ ప్రయత్నించండి",
-	"server.library.renamed-the-folder-to": "{old} ఫోల్డర్ పేరు {torel}గా మార్చబడింది"
+	"server.library.renamed-the-folder-to": "{old} ఫోల్డర్ పేరు {torel}గా మార్చబడింది",
+	"server.sources.group-is-a-followed-group-id": "group అనేది అనుసరిస్తున్న గ్రూప్ id",
+	"server.sources.type-a-release-group-name": "ఒక రిలీజ్ గ్రూప్ పేరు టైప్ చేయండి"
 }

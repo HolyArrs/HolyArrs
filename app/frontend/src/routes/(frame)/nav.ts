@@ -102,7 +102,8 @@ export function buildNav(input: NavInput): NavSection[] {
 			items: input.allowed('manage') || input.allowed('staff')
 				? [
 						{ href: '/downloads', label: t('frame.nav.downloads'), icon: 'download', need: 'manage_library', also: ['/downloads/decide'], ...downloadsBadge(input) },
-						{ href: '/downloads/history', label: t('frame.nav.history'), icon: 'clock', need: 'manage_library' }
+						{ href: '/downloads/history', label: t('frame.nav.history'), icon: 'clock', need: 'manage_library' },
+						{ href: '/downloads/groups', label: t('sources.groups.title'), icon: 'people', need: 'settings' }
 					]
 				: []
 		},

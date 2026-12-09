@@ -97,6 +97,26 @@ To keep the checks away from your home address, set `HOLYARRS_SCRAPE_RELAY` to t
 
 A failing Source is retried by itself: after 1 minute at first, then at double the wait each time, up to 6 hours. The Source shows the next try. **Try now** tries at once.
 
+## Follow a release group
+
+Follow a release group, like FLUX, to see every new release it puts out on your Sources, even for titles you have not added. Only the owner and admins see this page.
+
+1. Open **Downloads**.
+2. Open **Followed groups**.
+3. Type the group's name and press **Follow**.
+
+   Case and dots do not matter: **qxr** finds **QxR**, and **F.L.U.X** finds **FLUX**.
+
+New releases from the group show up from the next feed check on. Feed checks run every 15 minutes. HolyArrs only looks at what the feed check already reads, so following a group never asks your Sources for more.
+
+Each release shows its size, seeders, Source and age, and the Library title it names, if you have it.
+
+- **Add** opens Search with the name and year from the release, so you can add the title.
+- **Download** sends the release to your first Downloader for it. It goes in with no category, as a download of your own: HolyArrs does not import it.
+- **Download on its own**, set per group, sends each new release from that group at once. It is off at first, and it stays quiet while automatic downloads are off.
+
+Releases are kept 30 days, 500 at most. Stop following a group with the **×** on its name; its releases go with it.
+
 ## If it does not work
 
 | Symptom | Fix |

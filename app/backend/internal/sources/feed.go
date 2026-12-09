@@ -116,7 +116,8 @@ func (s *Searcher) HandleFeed(ctx context.Context, r *jobs.Run) error {
 	drops := newFeedDrops()
 	var showsWanted, musicWanted bool
 	musicWanted = mediafiles.KindWanted(ctx, db, "artist")
-	showsWanted = mediafiles.KindWanted(ctx, db, "show")
+	// A followed release group is looked for in show feeds too.
+	showsWanted = mediafiles.KindWanted(ctx, db, "show") || groupsFollowed(ctx, db)
 	prepared, _ := r.TakePrepared().(*feedPrepared)
 	if prepared != nil && (prepared.fingerprint != feedSourceFingerprint(srcs) || prepared.showsWanted != showsWanted || prepared.musicWanted != musicWanted) {
 		prepared = nil
@@ -199,6 +200,7 @@ func (s *Searcher) HandleFeed(ctx context.Context, r *jobs.Run) error {
 	}
 	s.retryResting(ctx, srcs)
 	all = dedupeEach(all, func(f found) { drops.add(f.src, f.item.Title, dropSame) })
+	s.noteGroupReleases(ctx, all)
 	// Nothing to match: skip loading Slots, which at library scale costs one record per episode or track.
 	if len(all) == 0 {
 
