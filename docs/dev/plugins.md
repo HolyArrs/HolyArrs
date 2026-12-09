@@ -212,6 +212,46 @@ To line up a saved subtitle with the audio, a plugin with `files.subtitles.chang
 
 To read a file before its torrent finishes, for example to check its tracks with MediaInfo, a plugin with `downloads.change` calls `PUT /api/v1/downloads/{id}/piece-order`. `{"first_last": true}` makes the Downloader fetch each file's first and last pieces first, and `{"sequential": true}` makes it fetch the pieces in order. Send `false` to turn one off; a switch left out stays as it is. The call sets the state rather than flipping it, so sending the same body twice changes nothing. It answers the torrent's order after the change, and `GET /api/v1/downloads/{id}/piece-order` (`downloads.read`) reads it. Only qBittorrent has these switches; other Downloaders answer `409`. `PUT /api/v1/downloads/{id}/files` sets which files to fetch and how soon.
 
+## Metadata hook
+
+A plugin can add to a title's page. It asks for the `sources.metadata` action and polls like the other hooks:
+
+- `GET /api/v1/plugin-hooks/metadata` waits up to 25 seconds and answers `200` with a job, or `204` when none came. Ask again.
+- `POST /api/v1/plugin-hooks/metadata` with `{"job": "<id>", "data": <answer>}`, or `{"job": "<id>", "error": "<why>"}`.
+
+The job's `op` says what is asked.
+
+**`ratings`** (`payload`: `kind`, `id`) answers `{"scores": [{"source": "Letterboxd", "value": 4.1, "max": 5, "votes": 900}]}`: up to 5 scores shown beside the server's own. A source the server already rates is never replaced.
+
+**`details`** (`payload`: `kind`, `ids`) is a fallback for a title in the Library that has no saved copy and whose metadata lookup failed, for example when the metadata server cannot be reached. `ids` are the Library's own ids for the title (`tmdb`, and `imdb` or `tvdb` when it has them). Answer with the texts your media server holds:
+
+```json
+{
+  "ids": {"tmdb": "438631", "imdb": "tt1160419"},
+  "overview": "A noble family...",
+  "tagline": "Long live the fighters.",
+  "genres": ["Science Fiction", "Adventure"],
+  "rating": "PG-13",
+  "runtime_minutes": 155,
+  "score": 8.0,
+  "votes": 1200,
+  "people": [{"name": "Ana Reyes", "role": "actor", "character": "Lead"}]
+}
+```
+
+The rules:
+
+- It is asked only when both hold: no saved copy exists and the lookup failed. A page the metadata server can answer never asks you, and your answer is never saved as the title's copy, so the next view tries the metadata server again.
+- `ids` must name at least one of the asked ids exactly (the `tmdb`, `tvdb` or `imdb` match is exact, not by name or year), and none you name may differ. Otherwise the answer is skipped.
+- The title's name and year stay the Library's. They drive file naming and release matching, so they are never taken from a plugin.
+- Texts are plain: no markup, an overview up to 4000 characters, up to 30 `people` with a `role` of `actor`, `director` or `creator`. Links and person ids in `people` are dropped. A slow answer (over 3 seconds) is left out.
+- Pictures are not part of this answer. Send them with `POST /api/v1/plugin-hooks/artwork` (the `library.artwork.set` action) as bytes.
+- Keep your media server's address and token in your own plugin settings. HolyArrs never hands a token to a plugin, and your plugin needs the owner to add the media server's host on the Plugins page, as for any LAN address.
+
+### A Jellyfin or Plex details plugin
+
+For each `details` job the plugin looks the title up on the owner's media server by the asked id (Jellyfin `GET /Items?AnyProviderIdEquals=tmdb.438631&Fields=Overview,People,Genres,Taglines,ProviderIds`, Plex `GET /library/all?guid=tmdb://438631`, using the token kept in the plugin's settings), reads the first item, and answers with its `ProviderIds` as `ids` and its texts. When the server holds no such item the plugin answers `error`, and the page fails as before.
+
 ## Plugin pages
 
 A plugin with the `pages.add` scope can add its own pages; each opens in a sandboxed frame. The frame fills the whole area under the top bar, edge to edge, and on phones it runs down to the tab bar. HolyArrs adds no padding around it, so give your page its own padding, and let the page itself scroll when its content is taller than the window.

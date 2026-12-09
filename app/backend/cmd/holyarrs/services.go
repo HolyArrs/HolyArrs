@@ -108,6 +108,8 @@ type services struct {
 	// Empty skips it.
 	ImageBase    string
 	ExtraRatings func(ctx context.Context, kind, id string) (metadata.ServerRatings, error)
+	// PluginDetails asks the metadata plugins for a Library title's texts (nil: none).
+	PluginDetails func(ctx context.Context, kind string, ids map[string]string) (metadata.DetailsFallback, bool)
 	// WikiTitle and WikiPerson read awards and the Wikipedia bio from the
 	// metadata server; AwardWinners its award-winning TMDB IDs (the Award
 	// winners collection). nil hides them.
