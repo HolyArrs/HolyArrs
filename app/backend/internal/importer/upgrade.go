@@ -306,6 +306,8 @@ func holdPath(libPath, rel string, now time.Time) (string, error) {
 	for n := 1; ; n++ {
 		if _, err := os.Lstat(to); errors.Is(err, os.ErrNotExist) {
 			return to, nil
+		} else if err != nil {
+			return "", err
 		}
 		to = fmt.Sprintf("%s.%d", base, n)
 	}
