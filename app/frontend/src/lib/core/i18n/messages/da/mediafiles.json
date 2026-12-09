@@ -720,5 +720,11 @@
 	"mediafiles.storage.order": "Rækkefølge",
 	"mediafiles.storage.orderHint": "På skift tager mapperne i denne rækkefølge; den afgør også uafgjorte.",
 	"mediafiles.storage.up": "Op",
-	"mediafiles.storage.down": "Ned"
+	"mediafiles.storage.down": "Ned",
+	"mediafiles.ownTitle.label": "Din titel",
+	"mediafiles.ownTitle.hint": "Vises overalt i HolyArrs. Søgninger og andre apps bruger stadig den originale titel.",
+	"mediafiles.ownTitle.original": "Original: {name}",
+	"mediafiles.ownTitle.useOriginal": "Brug den originale titel",
+	"mediafiles.ownTitle.change": "Skift",
+	"mediafiles.ownTitle.renameNote": "Filer, der allerede er i biblioteket, beholder deres navne, indtil du bruger {action}."
 }

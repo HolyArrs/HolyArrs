@@ -720,5 +720,11 @@
 	"mediafiles.storage.order": "الترتيب",
 	"mediafiles.storage.orderHint": "يأخذ التناوب المجلدات بهذا الترتيب، ويحسم به التعادل أيضًا.",
 	"mediafiles.storage.up": "لأعلى",
-	"mediafiles.storage.down": "لأسفل"
+	"mediafiles.storage.down": "لأسفل",
+	"mediafiles.ownTitle.label": "عنوانك",
+	"mediafiles.ownTitle.hint": "يظهر في كل مكان في HolyArrs. تستخدم عمليات البحث والتطبيقات الأخرى العنوان الأصلي.",
+	"mediafiles.ownTitle.original": "الأصلي: {name}",
+	"mediafiles.ownTitle.useOriginal": "استخدم العنوان الأصلي",
+	"mediafiles.ownTitle.change": "تغيير",
+	"mediafiles.ownTitle.renameNote": "تحتفظ الملفات الموجودة في المكتبة بأسمائها حتى تستخدم {action}."
 }

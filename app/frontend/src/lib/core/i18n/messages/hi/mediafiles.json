@@ -720,5 +720,11 @@
 	"mediafiles.storage.order": "क्रम",
 	"mediafiles.storage.orderHint": "बारी-बारी वाला तरीका फ़ोल्डर इसी क्रम में लेता है; बराबरी में भी यही क्रम तय करता है।",
 	"mediafiles.storage.up": "ऊपर",
-	"mediafiles.storage.down": "नीचे"
+	"mediafiles.storage.down": "नीचे",
+	"mediafiles.ownTitle.label": "आपका शीर्षक",
+	"mediafiles.ownTitle.hint": "HolyArrs में हर जगह दिखता है। खोज और दूसरे ऐप अब भी मूल शीर्षक इस्तेमाल करते हैं।",
+	"mediafiles.ownTitle.original": "मूल: {name}",
+	"mediafiles.ownTitle.useOriginal": "मूल शीर्षक इस्तेमाल करें",
+	"mediafiles.ownTitle.change": "बदलें",
+	"mediafiles.ownTitle.renameNote": "लाइब्रेरी में पहले से मौजूद फ़ाइलों के नाम तब तक नहीं बदलते जब तक आप {action} इस्तेमाल न करें।"
 }

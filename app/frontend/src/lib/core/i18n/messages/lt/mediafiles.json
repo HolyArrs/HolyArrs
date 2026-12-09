@@ -720,5 +720,11 @@
 	"mediafiles.storage.order": "Tvarka",
 	"mediafiles.storage.orderHint": "Paeiliui ima aplankus šia tvarka; ji sprendžia ir lygiųjų atveju.",
 	"mediafiles.storage.up": "Aukštyn",
-	"mediafiles.storage.down": "Žemyn"
+	"mediafiles.storage.down": "Žemyn",
+	"mediafiles.ownTitle.label": "Jūsų pavadinimas",
+	"mediafiles.ownTitle.hint": "Rodomas visur HolyArrs. Paieškos ir kitos programos vis dar naudoja originalų pavadinimą.",
+	"mediafiles.ownTitle.original": "Originalas: {name}",
+	"mediafiles.ownTitle.useOriginal": "Naudoti originalų pavadinimą",
+	"mediafiles.ownTitle.change": "Keisti",
+	"mediafiles.ownTitle.renameNote": "Bibliotekoje esantys failai išlaiko pavadinimus, kol nepanaudosite {action}."
 }

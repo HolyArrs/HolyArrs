@@ -720,5 +720,11 @@
 	"mediafiles.storage.order": "Kolejność",
 	"mediafiles.storage.orderHint": "Po kolei bierze foldery w tej kolejności; rozstrzyga też remisy.",
 	"mediafiles.storage.up": "W górę",
-	"mediafiles.storage.down": "W dół"
+	"mediafiles.storage.down": "W dół",
+	"mediafiles.ownTitle.label": "Twój tytuł",
+	"mediafiles.ownTitle.hint": "Widoczny wszędzie w HolyArrs. Wyszukiwania i inne aplikacje nadal używają oryginalnego tytułu.",
+	"mediafiles.ownTitle.original": "Oryginał: {name}",
+	"mediafiles.ownTitle.useOriginal": "Użyj oryginalnego tytułu",
+	"mediafiles.ownTitle.change": "Zmień",
+	"mediafiles.ownTitle.renameNote": "Pliki, które są już w bibliotece, zachowują nazwy, dopóki nie użyjesz opcji {action}."
 }

@@ -6,7 +6,10 @@ import (
 	"errors"
 	"fmt"
 	"slices"
+	"strings"
 	"time"
+	"unicode"
+	"unicode/utf8"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 
@@ -38,6 +41,9 @@ type TitleChange struct {
 	PackWindow *int `json:"pack_window"`
 	// Tags route the title's grabs and searches (tagset); nil keeps them.
 	Tags *[]string `json:"tags"`
+	// CustomName is the user's own title for a movie or show; ""
+	// goes back to the metadata source's name.
+	CustomName *string `json:"custom_name"`
 }
 
 // SlotChange is one Slot whose state or Good enough flag an edit changes.
@@ -75,6 +81,13 @@ func (s *Service) Edit(ctx context.Context, titleID int64, c TitleChange, dryRun
 	if c.GateDelayDays != nil && (*c.GateDelayDays < 0 || *c.GateDelayDays > 365) {
 		return res, ErrBadDelay
 	}
+	if c.CustomName != nil {
+		n, ok := CleanCustomName(*c.CustomName)
+		if !ok {
+			return res, ErrBadCustomName
+		}
+		c.CustomName = &n
+	}
 	var cur mediafiles.Title
 	if err := database.Get(ctx, s.Store.Read(), "titles", titleID, &cur); err != nil {
 		return res, err
@@ -83,6 +96,8 @@ func (s *Service) Edit(ctx context.Context, titleID int64, c TitleChange, dryRun
 	switch {
 	case show && (c.ReleaseGate != nil || c.GateDelayDays != nil):
 		return res, ErrMovieOnly
+	case c.CustomName != nil && !show && cur.Kind != "movie":
+		return res, ErrBadCustomName
 	case !show && (c.EpisodeOrder != nil || c.NewSeasons != nil || c.SeasonChoice != nil || c.EpisodeGroupID != nil || c.PackWindow != nil):
 		return res, ErrShowOnly
 	case c.PackWindow != nil && (*c.PackWindow < 0 || *c.PackWindow > MaxPackWindow):
@@ -195,6 +210,9 @@ func (s *Service) Edit(ctx context.Context, titleID int64, c TitleChange, dryRun
 				t.EpisodeGroupID = &g
 			}
 		}
+		if c.CustomName != nil {
+			setCustomName(&t, *c.CustomName)
+		}
 		if c.Tags != nil {
 			t.Tags = mediafiles.CleanTags(*c.Tags)
 		} else if t.Tags == nil {
@@ -284,6 +302,33 @@ func (s *Service) Edit(ctx context.Context, titleID int64, c TitleChange, dryRun
 		res.MoveJobID = &id
 	}
 	return res, nil
+}
+
+// maxCustomName caps a user's own title, in characters.
+const maxCustomName = 200
+
+// CleanCustomName trims a user's own title; ok is false when it is too long
+// or holds control characters.
+func CleanCustomName(n string) (string, bool) {
+	n = strings.TrimSpace(n)
+	if utf8.RuneCountInString(n) > maxCustomName || !utf8.ValidString(n) || strings.IndexFunc(n, unicode.IsControl) >= 0 {
+		return "", false
+	}
+	return n, true
+}
+
+// setCustomName gives t the user's own title, or with "" the source's name
+// back. Sorting follows the shown name.
+func setCustomName(t *mediafiles.Title, n string) {
+	if t.CustomName == nil || t.ProviderName == "" {
+		t.ProviderName = t.Name
+	}
+	t.CustomName = nil
+	name := t.ProviderName
+	if n != "" && n != t.ProviderName {
+		t.CustomName, name = &n, n
+	}
+	t.Name, t.SortName = name, SortName(name)
 }
 
 // goodEnoughTx works out the Good enough flag of each of the Version's Slots

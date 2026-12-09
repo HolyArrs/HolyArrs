@@ -720,5 +720,11 @@
 	"mediafiles.storage.order": "顺序",
 	"mediafiles.storage.orderHint": "轮流时按此顺序使用文件夹，相同时也按此顺序决定。",
 	"mediafiles.storage.up": "上移",
-	"mediafiles.storage.down": "下移"
+	"mediafiles.storage.down": "下移",
+	"mediafiles.ownTitle.label": "自定标题",
+	"mediafiles.ownTitle.hint": "在 HolyArrs 各处显示。搜索和其他应用仍使用原标题。",
+	"mediafiles.ownTitle.original": "原标题：{name}",
+	"mediafiles.ownTitle.useOriginal": "使用原标题",
+	"mediafiles.ownTitle.change": "更改",
+	"mediafiles.ownTitle.renameNote": "媒体库中已有的文件会保留原名，直到你使用{action}。"
 }

@@ -720,5 +720,11 @@
 	"mediafiles.storage.order": "Ordine",
 	"mediafiles.storage.orderHint": "A turno prende le cartelle in quest'ordine; decide anche i pareggi.",
 	"mediafiles.storage.up": "Su",
-	"mediafiles.storage.down": "Giù"
+	"mediafiles.storage.down": "Giù",
+	"mediafiles.ownTitle.label": "Il tuo titolo",
+	"mediafiles.ownTitle.hint": "Mostrato ovunque in HolyArrs. Le ricerche e le altre app usano ancora il titolo originale.",
+	"mediafiles.ownTitle.original": "Originale: {name}",
+	"mediafiles.ownTitle.useOriginal": "Usa il titolo originale",
+	"mediafiles.ownTitle.change": "Cambia",
+	"mediafiles.ownTitle.renameNote": "I file già nella libreria mantengono il nome finché non usi {action}."
 }

@@ -720,5 +720,11 @@
 	"mediafiles.storage.order": "순서",
 	"mediafiles.storage.orderHint": "돌아가며 고를 때 이 순서로 폴더를 쓰고, 같을 때도 이 순서로 정합니다.",
 	"mediafiles.storage.up": "위로",
-	"mediafiles.storage.down": "아래로"
+	"mediafiles.storage.down": "아래로",
+	"mediafiles.ownTitle.label": "내 제목",
+	"mediafiles.ownTitle.hint": "HolyArrs 전체에 표시됩니다. 검색과 다른 앱은 계속 원래 제목을 사용합니다.",
+	"mediafiles.ownTitle.original": "원제: {name}",
+	"mediafiles.ownTitle.useOriginal": "원래 제목 사용",
+	"mediafiles.ownTitle.change": "변경",
+	"mediafiles.ownTitle.renameNote": "라이브러리에 있는 파일 이름은 {action}을(를) 사용할 때까지 그대로입니다."
 }

@@ -720,5 +720,11 @@
 	"mediafiles.storage.order": "ക്രമം",
 	"mediafiles.storage.orderHint": "ഊഴമനുസരിച്ച് ഈ ക്രമത്തിൽ ഫോൾഡറുകൾ എടുക്കും; തുല്യനിലയും ഇത് തീരുമാനിക്കും.",
 	"mediafiles.storage.up": "മുകളിലേക്ക്",
-	"mediafiles.storage.down": "താഴേക്ക്"
+	"mediafiles.storage.down": "താഴേക്ക്",
+	"mediafiles.ownTitle.label": "നിങ്ങളുടെ ശീർഷകം",
+	"mediafiles.ownTitle.hint": "HolyArrs-ൽ എല്ലായിടത്തും കാണിക്കും. തിരയലുകളും മറ്റ് ആപ്പുകളും ഇപ്പോഴും യഥാർത്ഥ ശീർഷകം ഉപയോഗിക്കുന്നു.",
+	"mediafiles.ownTitle.original": "യഥാർത്ഥം: {name}",
+	"mediafiles.ownTitle.useOriginal": "യഥാർത്ഥ ശീർഷകം ഉപയോഗിക്കുക",
+	"mediafiles.ownTitle.change": "മാറ്റുക",
+	"mediafiles.ownTitle.renameNote": "ലൈബ്രറിയിലുള്ള ഫയലുകൾ {action} ഉപയോഗിക്കുന്നതുവരെ അവയുടെ പേര് നിലനിർത്തും."
 }

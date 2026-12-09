@@ -720,5 +720,11 @@
 	"mediafiles.storage.order": "Vrstni red",
 	"mediafiles.storage.orderHint": "Po vrsti jemlje mape v tem vrstnem redu; to tudi odloča pri izenačenju.",
 	"mediafiles.storage.up": "Gor",
-	"mediafiles.storage.down": "Dol"
+	"mediafiles.storage.down": "Dol",
+	"mediafiles.ownTitle.label": "Vaš naslov",
+	"mediafiles.ownTitle.hint": "Prikazan je povsod v HolyArrs. Iskanja in druge aplikacije še vedno uporabljajo izvirni naslov.",
+	"mediafiles.ownTitle.original": "Izvirno: {name}",
+	"mediafiles.ownTitle.useOriginal": "Uporabi izvirni naslov",
+	"mediafiles.ownTitle.change": "Spremeni",
+	"mediafiles.ownTitle.renameNote": "Datoteke, ki so že v knjižnici, obdržijo imena, dokler ne uporabite {action}."
 }

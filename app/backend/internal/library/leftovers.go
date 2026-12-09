@@ -82,7 +82,7 @@ func (s *Service) Leftovers(ctx context.Context, titleID int64) ([]LeftoverView,
 					return nil, err
 				}
 			}
-			v.Guess = guessByName(path.Base(f.RelativePath), eps, append([]string{t.Name, strings.Split(f.RelativePath, "/")[0]}, t.Aliases...)...)
+			v.Guess = guessByName(path.Base(f.RelativePath), eps, append([]string{t.Name, t.SearchName(), strings.Split(f.RelativePath, "/")[0]}, t.Aliases...)...)
 		case p.Show != nil && len(p.Show.Seasons) == 1 && len(p.Show.Episodes) > 0:
 			v.Guess = &LeftoverGuess{Season: p.Show.Seasons[0], Episodes: append([]int{}, p.Show.Episodes...)}
 		}

@@ -720,5 +720,11 @@
 	"mediafiles.storage.order": "Rekkefølge",
 	"mediafiles.storage.orderHint": "Etter tur tar mappene i denne rekkefølgen; den avgjør også likt.",
 	"mediafiles.storage.up": "Opp",
-	"mediafiles.storage.down": "Ned"
+	"mediafiles.storage.down": "Ned",
+	"mediafiles.ownTitle.label": "Din tittel",
+	"mediafiles.ownTitle.hint": "Vises overalt i HolyArrs. Søk og andre apper bruker fortsatt originaltittelen.",
+	"mediafiles.ownTitle.original": "Original: {name}",
+	"mediafiles.ownTitle.useOriginal": "Bruk originaltittelen",
+	"mediafiles.ownTitle.change": "Endre",
+	"mediafiles.ownTitle.renameNote": "Filer som allerede er i biblioteket, beholder navnene sine til du bruker {action}."
 }

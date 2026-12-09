@@ -720,5 +720,11 @@
 	"mediafiles.storage.order": "Порядок",
 	"mediafiles.storage.orderHint": "По очереди берёт папки в этом порядке; он же решает при равенстве.",
 	"mediafiles.storage.up": "Вверх",
-	"mediafiles.storage.down": "Вниз"
+	"mediafiles.storage.down": "Вниз",
+	"mediafiles.ownTitle.label": "Ваше название",
+	"mediafiles.ownTitle.hint": "Показывается везде в HolyArrs. Поиск и другие приложения по-прежнему используют оригинальное название.",
+	"mediafiles.ownTitle.original": "Оригинал: {name}",
+	"mediafiles.ownTitle.useOriginal": "Использовать оригинальное название",
+	"mediafiles.ownTitle.change": "Изменить",
+	"mediafiles.ownTitle.renameNote": "Файлы в библиотеке сохраняют свои имена, пока вы не используете «{action}»."
 }

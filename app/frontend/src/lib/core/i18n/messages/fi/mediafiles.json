@@ -720,5 +720,11 @@
 	"mediafiles.storage.order": "Järjestys",
 	"mediafiles.storage.orderHint": "Vuorottelu käyttää kansioita tässä järjestyksessä; se ratkaisee myös tasatilanteet.",
 	"mediafiles.storage.up": "Ylös",
-	"mediafiles.storage.down": "Alas"
+	"mediafiles.storage.down": "Alas",
+	"mediafiles.ownTitle.label": "Oma nimesi",
+	"mediafiles.ownTitle.hint": "Näkyy kaikkialla HolyArrsissa. Haut ja muut sovellukset käyttävät yhä alkuperäistä nimeä.",
+	"mediafiles.ownTitle.original": "Alkuperäinen: {name}",
+	"mediafiles.ownTitle.useOriginal": "Käytä alkuperäistä nimeä",
+	"mediafiles.ownTitle.change": "Vaihda",
+	"mediafiles.ownTitle.renameNote": "Kirjastossa jo olevat tiedostot pitävät nimensä, kunnes käytät toimintoa {action}."
 }

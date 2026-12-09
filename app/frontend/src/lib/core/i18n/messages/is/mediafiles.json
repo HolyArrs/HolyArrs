@@ -720,5 +720,11 @@
 	"mediafiles.storage.order": "Röð",
 	"mediafiles.storage.orderHint": "Til skiptis tekur möppurnar í þessari röð; hún sker líka úr við jafntefli.",
 	"mediafiles.storage.up": "Upp",
-	"mediafiles.storage.down": "Niður"
+	"mediafiles.storage.down": "Niður",
+	"mediafiles.ownTitle.label": "Þinn titill",
+	"mediafiles.ownTitle.hint": "Birtist alls staðar í HolyArrs. Leitir og önnur forrit nota áfram upprunalega titilinn.",
+	"mediafiles.ownTitle.original": "Upprunalegt: {name}",
+	"mediafiles.ownTitle.useOriginal": "Nota upprunalega titilinn",
+	"mediafiles.ownTitle.change": "Breyta",
+	"mediafiles.ownTitle.renameNote": "Skrár sem eru þegar í safninu halda nöfnum sínum þar til þú notar {action}."
 }

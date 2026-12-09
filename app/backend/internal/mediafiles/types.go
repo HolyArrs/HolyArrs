@@ -36,9 +36,13 @@ type LibraryFolder struct {
 // Title is one movie, show or artist in the Library.
 type Title struct {
 	database.Meta
-	Kind             string            `db:"kind"` // movie, show, artist
-	Name             string            `db:"name"`
-	SortName         string            `db:"sort_name"`
+	Kind     string `db:"kind"` // movie, show, artist
+	Name     string `db:"name"`
+	SortName string `db:"sort_name"`
+	// CustomName is the user's own title; Name is then CustomName
+	// and ProviderName the metadata source's name, which searches use.
+	ProviderName     string            `db:"provider_name"`
+	CustomName       *string           `db:"custom_name"`
 	OriginalName     *string           `db:"original_name"`
 	Year             *int              `db:"year"`
 	Overview         *string           `db:"overview"`

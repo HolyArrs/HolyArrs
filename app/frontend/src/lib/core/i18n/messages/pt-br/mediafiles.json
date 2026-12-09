@@ -720,5 +720,11 @@
 	"mediafiles.storage.order": "Ordem",
 	"mediafiles.storage.orderHint": "O revezamento usa as pastas nesta ordem; ela também desempata.",
 	"mediafiles.storage.up": "Subir",
-	"mediafiles.storage.down": "Descer"
+	"mediafiles.storage.down": "Descer",
+	"mediafiles.ownTitle.label": "Seu título",
+	"mediafiles.ownTitle.hint": "Aparece em todo o HolyArrs. As buscas e outros apps continuam usando o título original.",
+	"mediafiles.ownTitle.original": "Original: {name}",
+	"mediafiles.ownTitle.useOriginal": "Usar o título original",
+	"mediafiles.ownTitle.change": "Alterar",
+	"mediafiles.ownTitle.renameNote": "Os arquivos que já estão na biblioteca mantêm o nome até você usar {action}."
 }

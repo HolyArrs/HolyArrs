@@ -720,5 +720,11 @@
 	"mediafiles.storage.order": "Редослед",
 	"mediafiles.storage.orderHint": "Редом узима фасцикле овим редоследом; он одлучује и код изједначења.",
 	"mediafiles.storage.up": "Горе",
-	"mediafiles.storage.down": "Доле"
+	"mediafiles.storage.down": "Доле",
+	"mediafiles.ownTitle.label": "Ваш наслов",
+	"mediafiles.ownTitle.hint": "Приказује се свуда у HolyArrs-у. Претраге и друге апликације и даље користе оригинални наслов.",
+	"mediafiles.ownTitle.original": "Оригинал: {name}",
+	"mediafiles.ownTitle.useOriginal": "Користи оригинални наслов",
+	"mediafiles.ownTitle.change": "Промени",
+	"mediafiles.ownTitle.renameNote": "Датотеке које су већ у библиотеци задржавају имена док не употребите {action}."
 }

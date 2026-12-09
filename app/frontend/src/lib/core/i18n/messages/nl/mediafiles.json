@@ -720,5 +720,11 @@
 	"mediafiles.storage.order": "Volgorde",
 	"mediafiles.storage.orderHint": "Om de beurt neemt de mappen in deze volgorde; die beslist ook bij gelijkspel.",
 	"mediafiles.storage.up": "Omhoog",
-	"mediafiles.storage.down": "Omlaag"
+	"mediafiles.storage.down": "Omlaag",
+	"mediafiles.ownTitle.label": "Jouw titel",
+	"mediafiles.ownTitle.hint": "Overal in HolyArrs getoond. Zoekopdrachten en andere apps gebruiken nog steeds de originele titel.",
+	"mediafiles.ownTitle.original": "Origineel: {name}",
+	"mediafiles.ownTitle.useOriginal": "Originele titel gebruiken",
+	"mediafiles.ownTitle.change": "Wijzigen",
+	"mediafiles.ownTitle.renameNote": "Bestanden die al in de bibliotheek staan houden hun naam tot je {action} gebruikt."
 }

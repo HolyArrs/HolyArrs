@@ -720,5 +720,11 @@
 	"mediafiles.storage.order": "Ordine",
 	"mediafiles.storage.orderHint": "Pe rând ia folderele în această ordine; ea decide și la egalitate.",
 	"mediafiles.storage.up": "Sus",
-	"mediafiles.storage.down": "Jos"
+	"mediafiles.storage.down": "Jos",
+	"mediafiles.ownTitle.label": "Titlul tău",
+	"mediafiles.ownTitle.hint": "Apare peste tot în HolyArrs. Căutările și celelalte aplicații folosesc în continuare titlul original.",
+	"mediafiles.ownTitle.original": "Original: {name}",
+	"mediafiles.ownTitle.useOriginal": "Folosește titlul original",
+	"mediafiles.ownTitle.change": "Schimbă",
+	"mediafiles.ownTitle.renameNote": "Fișierele aflate deja în bibliotecă își păstrează numele până folosești {action}."
 }

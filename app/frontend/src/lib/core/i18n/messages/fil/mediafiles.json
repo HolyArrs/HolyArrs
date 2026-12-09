@@ -720,5 +720,11 @@
 	"mediafiles.storage.order": "Pagkakasunod",
 	"mediafiles.storage.orderHint": "Kinukuha ng salitan ang mga folder sa ganitong pagkakasunod; ito rin ang nagpapasya kapag tabla.",
 	"mediafiles.storage.up": "Pataas",
-	"mediafiles.storage.down": "Pababa"
+	"mediafiles.storage.down": "Pababa",
+	"mediafiles.ownTitle.label": "Ang iyong pamagat",
+	"mediafiles.ownTitle.hint": "Ipinapakita kahit saan sa HolyArrs. Ginagamit pa rin ng mga paghahanap at ibang app ang orihinal na pamagat.",
+	"mediafiles.ownTitle.original": "Orihinal: {name}",
+	"mediafiles.ownTitle.useOriginal": "Gamitin ang orihinal na pamagat",
+	"mediafiles.ownTitle.change": "Palitan",
+	"mediafiles.ownTitle.renameNote": "Pananatilihin ng mga file na nasa Library ang kanilang pangalan hanggang gamitin mo ang {action}."
 }

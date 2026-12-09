@@ -720,5 +720,11 @@
 	"mediafiles.storage.order": "Σειρά",
 	"mediafiles.storage.orderHint": "Η εκ περιτροπής παίρνει τους φακέλους με αυτή τη σειρά· αυτή κρίνει και τις ισοπαλίες.",
 	"mediafiles.storage.up": "Πάνω",
-	"mediafiles.storage.down": "Κάτω"
+	"mediafiles.storage.down": "Κάτω",
+	"mediafiles.ownTitle.label": "Ο τίτλος σας",
+	"mediafiles.ownTitle.hint": "Εμφανίζεται παντού στο HolyArrs. Οι αναζητήσεις και άλλες εφαρμογές χρησιμοποιούν ακόμα τον αρχικό τίτλο.",
+	"mediafiles.ownTitle.original": "Αρχικός: {name}",
+	"mediafiles.ownTitle.useOriginal": "Χρήση του αρχικού τίτλου",
+	"mediafiles.ownTitle.change": "Αλλαγή",
+	"mediafiles.ownTitle.renameNote": "Τα αρχεία που είναι ήδη στη βιβλιοθήκη κρατούν τα ονόματά τους μέχρι να χρησιμοποιήσετε {action}."
 }

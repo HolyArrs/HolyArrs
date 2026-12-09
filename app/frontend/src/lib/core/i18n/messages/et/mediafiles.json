@@ -720,5 +720,11 @@
 	"mediafiles.storage.order": "Järjekord",
 	"mediafiles.storage.orderHint": "Kordamööda võtab kaustad selles järjekorras; see otsustab ka viigi.",
 	"mediafiles.storage.up": "Üles",
-	"mediafiles.storage.down": "Alla"
+	"mediafiles.storage.down": "Alla",
+	"mediafiles.ownTitle.label": "Sinu pealkiri",
+	"mediafiles.ownTitle.hint": "Näidatakse kõikjal HolyArrsis. Otsingud ja teised rakendused kasutavad endiselt algset pealkirja.",
+	"mediafiles.ownTitle.original": "Algne: {name}",
+	"mediafiles.ownTitle.useOriginal": "Kasuta algset pealkirja",
+	"mediafiles.ownTitle.change": "Muuda",
+	"mediafiles.ownTitle.renameNote": "Kogus juba olevad failid jäävad oma nimedega, kuni kasutad valikut {action}."
 }

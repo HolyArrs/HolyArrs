@@ -127,7 +127,7 @@ func (s *Service) RelinkCandidates(ctx context.Context, titleID, versionID int64
 	if err != nil {
 		return out, len(rest), nil
 	}
-	want := nameWords(t.Name)
+	want, alt := nameWords(t.Name), nameWords(t.SearchName())
 	seen := 0
 	for _, e := range entries {
 		if !e.IsDir() || strings.HasPrefix(e.Name(), ".") {
@@ -156,7 +156,7 @@ func (s *Service) RelinkCandidates(ctx context.Context, titleID, versionID int64
 				found++
 			}
 		}
-		if found == 0 && (len(rest) > 0 || strings.TrimSpace(want) == "" || !strings.Contains(nameWords(e.Name()), want)) {
+		if found == 0 && (len(rest) > 0 || strings.TrimSpace(want) == "" || (!strings.Contains(nameWords(e.Name()), want) && !strings.Contains(nameWords(e.Name()), alt))) {
 			continue
 		}
 		if !importer.InsideReal(lf.Path, dir) {

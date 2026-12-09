@@ -3,7 +3,7 @@
 	import { serverWords } from '#lib/core/i18n/server-words.ts';
 	import type { StatusKind } from '#lib/ui/StatusPill.svelte';
 	import { downloadTone } from '#lib/downloads/index.ts';
-	import { createTitleEdit } from '#lib/mediafiles/index.ts';
+	import { createTitleEdit, OwnTitleField } from '#lib/mediafiles/index.ts';
 	import { createTitleVersions } from '#lib/mediafiles/index.ts';
 	import { createTitleChoose } from '#lib/mediafiles/index.ts';
 	import { createTitleRemove } from '#lib/mediafiles/index.ts';
@@ -302,6 +302,7 @@
 	<div class="tp">
 		<TitleHero
 			title={title.name}
+			originalName={title.custom_name ? title.provider_name : undefined}
 			kind="movie"
 			tmdb={title.ids?.tmdb}
 			poster={title.artwork[0] ?? rich?.poster}
@@ -597,7 +598,8 @@
 	{#if title && editFlow.editing}
 		<form onsubmit={editFlow.saveEdit}>
 			<h2 id="edit-title" class="h2">{tr('shows.page.editTitle', { name: title.name })}</h2>
-			<div class="field" style="margin-top: var(--s-5)">
+			<div style="margin-top: var(--s-5)"><OwnTitleField bind:value={editFlow.eName} original={title.provider_name || title.name} /></div>
+			<div class="field">
 				<label for="e-rules">{tr('shows.page.pickRules')}{title.versions.length > 1 ? ` ${tr('shows.page.mainVersionParen')}` : ''}</label>
 				<select id="e-rules" class="input" bind:value={editFlow.eRules}>
 					{#each editFlow.rules as r (r.id)}<option value={r.id}>{r.name}</option>{/each}

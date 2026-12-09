@@ -720,5 +720,11 @@
 	"mediafiles.storage.order": "ক্রম",
 	"mediafiles.storage.orderHint": "পালাক্রমে ফোল্ডারগুলো এই ক্রমে নেয়; সমান হলে এটাই নির্ধারণ করে।",
 	"mediafiles.storage.up": "উপরে",
-	"mediafiles.storage.down": "নিচে"
+	"mediafiles.storage.down": "নিচে",
+	"mediafiles.ownTitle.label": "আপনার শিরোনাম",
+	"mediafiles.ownTitle.hint": "HolyArrs-এর সব জায়গায় দেখানো হয়। খোঁজ ও অন্য অ্যাপ এখনও মূল শিরোনাম ব্যবহার করে।",
+	"mediafiles.ownTitle.original": "মূল: {name}",
+	"mediafiles.ownTitle.useOriginal": "মূল শিরোনাম ব্যবহার করুন",
+	"mediafiles.ownTitle.change": "বদলান",
+	"mediafiles.ownTitle.renameNote": "লাইব্রেরিতে থাকা ফাইলের নাম বদলায় না, যতক্ষণ না আপনি {action} ব্যবহার করেন।"
 }

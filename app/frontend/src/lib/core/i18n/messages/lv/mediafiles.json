@@ -720,5 +720,11 @@
 	"mediafiles.storage.order": "Secība",
 	"mediafiles.storage.orderHint": "Pēc kārtas ņem mapes šajā secībā; tā izšķir arī neizšķirtu.",
 	"mediafiles.storage.up": "Uz augšu",
-	"mediafiles.storage.down": "Uz leju"
+	"mediafiles.storage.down": "Uz leju",
+	"mediafiles.ownTitle.label": "Jūsu nosaukums",
+	"mediafiles.ownTitle.hint": "Rādīts visur HolyArrs. Meklēšana un citas lietotnes joprojām izmanto oriģinālo nosaukumu.",
+	"mediafiles.ownTitle.original": "Oriģināls: {name}",
+	"mediafiles.ownTitle.useOriginal": "Izmantot oriģinālo nosaukumu",
+	"mediafiles.ownTitle.change": "Mainīt",
+	"mediafiles.ownTitle.renameNote": "Bibliotēkā esošie faili saglabā savus nosaukumus, līdz izmantojat {action}."
 }

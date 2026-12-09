@@ -720,5 +720,11 @@
 	"mediafiles.storage.order": "Ordning",
 	"mediafiles.storage.orderHint": "Turvis tar mapparna i den här ordningen; den avgör också vid lika.",
 	"mediafiles.storage.up": "Upp",
-	"mediafiles.storage.down": "Ner"
+	"mediafiles.storage.down": "Ner",
+	"mediafiles.ownTitle.label": "Din titel",
+	"mediafiles.ownTitle.hint": "Visas överallt i HolyArrs. Sökningar och andra appar använder fortfarande originaltiteln.",
+	"mediafiles.ownTitle.original": "Original: {name}",
+	"mediafiles.ownTitle.useOriginal": "Använd originaltiteln",
+	"mediafiles.ownTitle.change": "Ändra",
+	"mediafiles.ownTitle.renameNote": "Filer som redan finns i biblioteket behåller sina namn tills du använder {action}."
 }

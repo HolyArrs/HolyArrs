@@ -720,5 +720,11 @@
 	"mediafiles.storage.order": "ลำดับ",
 	"mediafiles.storage.orderHint": "แบบหมุนเวียนจะใช้โฟลเดอร์ตามลำดับนี้ และใช้ตัดสินเมื่อเท่ากันด้วย",
 	"mediafiles.storage.up": "ขึ้น",
-	"mediafiles.storage.down": "ลง"
+	"mediafiles.storage.down": "ลง",
+	"mediafiles.ownTitle.label": "ชื่อของคุณ",
+	"mediafiles.ownTitle.hint": "แสดงทุกที่ใน HolyArrs การค้นหาและแอปอื่นยังใช้ชื่อต้นฉบับ",
+	"mediafiles.ownTitle.original": "ต้นฉบับ: {name}",
+	"mediafiles.ownTitle.useOriginal": "ใช้ชื่อต้นฉบับ",
+	"mediafiles.ownTitle.change": "เปลี่ยน",
+	"mediafiles.ownTitle.renameNote": "ไฟล์ที่อยู่ในคลังแล้วจะใช้ชื่อเดิมจนกว่าคุณจะใช้ {action}"
 }

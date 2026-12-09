@@ -720,5 +720,11 @@
 	"mediafiles.storage.order": "順序",
 	"mediafiles.storage.orderHint": "順番に選ぶときはこの順序でフォルダーを使い、同点のときもこの順序で決めます。",
 	"mediafiles.storage.up": "上へ",
-	"mediafiles.storage.down": "下へ"
+	"mediafiles.storage.down": "下へ",
+	"mediafiles.ownTitle.label": "自分のタイトル",
+	"mediafiles.ownTitle.hint": "HolyArrs のどこでもこの名前で表示されます。検索や他のアプリは元のタイトルを使います。",
+	"mediafiles.ownTitle.original": "元のタイトル: {name}",
+	"mediafiles.ownTitle.useOriginal": "元のタイトルを使う",
+	"mediafiles.ownTitle.change": "変更",
+	"mediafiles.ownTitle.renameNote": "ライブラリにあるファイルの名前は、{action} を使うまで変わりません。"
 }

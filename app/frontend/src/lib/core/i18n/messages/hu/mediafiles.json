@@ -720,5 +720,11 @@
 	"mediafiles.storage.order": "Sorrend",
 	"mediafiles.storage.orderHint": "A felváltva mód ebben a sorrendben veszi a mappákat; holtversenyben is ez dönt.",
 	"mediafiles.storage.up": "Fel",
-	"mediafiles.storage.down": "Le"
+	"mediafiles.storage.down": "Le",
+	"mediafiles.ownTitle.label": "Saját cím",
+	"mediafiles.ownTitle.hint": "Mindenhol ez látszik a HolyArrsban. A keresések és más alkalmazások továbbra is az eredeti címet használják.",
+	"mediafiles.ownTitle.original": "Eredeti: {name}",
+	"mediafiles.ownTitle.useOriginal": "Az eredeti cím használata",
+	"mediafiles.ownTitle.change": "Módosítás",
+	"mediafiles.ownTitle.renameNote": "A könyvtárban lévő fájlok megtartják a nevüket, amíg nem használod ezt: {action}."
 }

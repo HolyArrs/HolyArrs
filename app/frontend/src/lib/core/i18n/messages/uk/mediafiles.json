@@ -720,5 +720,11 @@
 	"mediafiles.storage.order": "Порядок",
 	"mediafiles.storage.orderHint": "По черзі бере теки в цьому порядку; він же вирішує при рівності.",
 	"mediafiles.storage.up": "Вгору",
-	"mediafiles.storage.down": "Вниз"
+	"mediafiles.storage.down": "Вниз",
+	"mediafiles.ownTitle.label": "Ваша назва",
+	"mediafiles.ownTitle.hint": "Показується всюди в HolyArrs. Пошук та інші застосунки й далі використовують оригінальну назву.",
+	"mediafiles.ownTitle.original": "Оригінал: {name}",
+	"mediafiles.ownTitle.useOriginal": "Використати оригінальну назву",
+	"mediafiles.ownTitle.change": "Змінити",
+	"mediafiles.ownTitle.renameNote": "Файли в бібліотеці зберігають свої назви, доки ви не скористаєтеся «{action}»."
 }

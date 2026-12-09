@@ -720,5 +720,11 @@
 	"mediafiles.storage.order": "Thứ tự",
 	"mediafiles.storage.orderHint": "Lần lượt lấy các thư mục theo thứ tự này; thứ tự này cũng phân định khi bằng nhau.",
 	"mediafiles.storage.up": "Lên",
-	"mediafiles.storage.down": "Xuống"
+	"mediafiles.storage.down": "Xuống",
+	"mediafiles.ownTitle.label": "Tên của bạn",
+	"mediafiles.ownTitle.hint": "Hiển thị ở mọi nơi trong HolyArrs. Tìm kiếm và các ứng dụng khác vẫn dùng tên gốc.",
+	"mediafiles.ownTitle.original": "Gốc: {name}",
+	"mediafiles.ownTitle.useOriginal": "Dùng tên gốc",
+	"mediafiles.ownTitle.change": "Đổi",
+	"mediafiles.ownTitle.renameNote": "Tệp đã có trong Thư viện giữ nguyên tên cho đến khi bạn dùng {action}."
 }

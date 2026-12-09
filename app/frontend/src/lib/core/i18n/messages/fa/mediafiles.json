@@ -720,5 +720,11 @@
 	"mediafiles.storage.order": "ترتیب",
 	"mediafiles.storage.orderHint": "حالت نوبتی پوشه‌ها را به این ترتیب برمی‌دارد؛ در تساوی هم همین ترتیب تعیین می‌کند.",
 	"mediafiles.storage.up": "بالا",
-	"mediafiles.storage.down": "پایین"
+	"mediafiles.storage.down": "پایین",
+	"mediafiles.ownTitle.label": "عنوان شما",
+	"mediafiles.ownTitle.hint": "همه جای HolyArrs نشان داده می‌شود. جستجوها و برنامه‌های دیگر همچنان از عنوان اصلی استفاده می‌کنند.",
+	"mediafiles.ownTitle.original": "اصلی: {name}",
+	"mediafiles.ownTitle.useOriginal": "استفاده از عنوان اصلی",
+	"mediafiles.ownTitle.change": "تغییر",
+	"mediafiles.ownTitle.renameNote": "فایل‌هایی که در کتابخانه هستند نامشان را نگه می‌دارند تا وقتی از {action} استفاده کنید."
 }

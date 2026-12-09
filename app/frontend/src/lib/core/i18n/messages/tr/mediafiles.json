@@ -720,5 +720,11 @@
 	"mediafiles.storage.order": "Sıra",
 	"mediafiles.storage.orderHint": "Sırayla, klasörleri bu sırayla alır; eşitlikte de bu sıra belirler.",
 	"mediafiles.storage.up": "Yukarı",
-	"mediafiles.storage.down": "Aşağı"
+	"mediafiles.storage.down": "Aşağı",
+	"mediafiles.ownTitle.label": "Kendi başlığınız",
+	"mediafiles.ownTitle.hint": "HolyArrs'ın her yerinde gösterilir. Aramalar ve diğer uygulamalar yine özgün başlığı kullanır.",
+	"mediafiles.ownTitle.original": "Özgün: {name}",
+	"mediafiles.ownTitle.useOriginal": "Özgün başlığı kullan",
+	"mediafiles.ownTitle.change": "Değiştir",
+	"mediafiles.ownTitle.renameNote": "Kitaplıkta zaten olan dosyalar, {action} kullanana kadar adlarını korur."
 }

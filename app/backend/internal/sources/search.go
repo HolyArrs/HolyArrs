@@ -363,7 +363,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 	words := searchWords(r)
 	withWords(&c.ti, words)
 	ti := c.ti
-	q := Query{Title: ti.Name, IMDb: ti.SourceIDs["imdb"], Aliases: ti.Aliases}
+	q := Query{Title: ti.SearchName(), IMDb: ti.SourceIDs["imdb"], Aliases: ti.SearchAliases()}
 	if ti.Year != nil {
 		q.Year = *ti.Year
 	}

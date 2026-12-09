@@ -720,5 +720,11 @@
 	"mediafiles.storage.order": "Ordre",
 	"mediafiles.storage.orderHint": "Per torns agafa les carpetes en aquest ordre; també desempata.",
 	"mediafiles.storage.up": "Amunt",
-	"mediafiles.storage.down": "Avall"
+	"mediafiles.storage.down": "Avall",
+	"mediafiles.ownTitle.label": "El teu títol",
+	"mediafiles.ownTitle.hint": "Es mostra a tot arreu a HolyArrs. Les cerques i les altres apps continuen fent servir el títol original.",
+	"mediafiles.ownTitle.original": "Original: {name}",
+	"mediafiles.ownTitle.useOriginal": "Fes servir el títol original",
+	"mediafiles.ownTitle.change": "Canvia",
+	"mediafiles.ownTitle.renameNote": "Els fitxers que ja són a la biblioteca mantenen el nom fins que facis servir {action}."
 }

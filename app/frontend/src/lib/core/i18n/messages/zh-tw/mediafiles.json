@@ -720,5 +720,11 @@
 	"mediafiles.storage.order": "順序",
 	"mediafiles.storage.orderHint": "輪流時依此順序使用資料夾，相同時也依此順序決定。",
 	"mediafiles.storage.up": "上移",
-	"mediafiles.storage.down": "下移"
+	"mediafiles.storage.down": "下移",
+	"mediafiles.ownTitle.label": "自訂標題",
+	"mediafiles.ownTitle.hint": "在 HolyArrs 各處顯示。搜尋和其他應用程式仍使用原標題。",
+	"mediafiles.ownTitle.original": "原標題：{name}",
+	"mediafiles.ownTitle.useOriginal": "使用原標題",
+	"mediafiles.ownTitle.change": "變更",
+	"mediafiles.ownTitle.renameNote": "媒體庫中已有的檔案會保留原名，直到你使用{action}。"
 }

@@ -720,5 +720,11 @@
 	"mediafiles.storage.order": "Pořadí",
 	"mediafiles.storage.orderHint": "Po řadě bere složky v tomto pořadí; rozhoduje i při shodě.",
 	"mediafiles.storage.up": "Nahoru",
-	"mediafiles.storage.down": "Dolů"
+	"mediafiles.storage.down": "Dolů",
+	"mediafiles.ownTitle.label": "Váš název",
+	"mediafiles.ownTitle.hint": "Zobrazí se všude v HolyArrs. Hledání a ostatní aplikace dál používají původní název.",
+	"mediafiles.ownTitle.original": "Původní: {name}",
+	"mediafiles.ownTitle.useOriginal": "Použít původní název",
+	"mediafiles.ownTitle.change": "Změnit",
+	"mediafiles.ownTitle.renameNote": "Soubory už v knihovně si ponechají názvy, dokud nepoužijete {action}."
 }

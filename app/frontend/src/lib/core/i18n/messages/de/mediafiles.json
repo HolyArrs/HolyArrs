@@ -720,5 +720,11 @@
 	"mediafiles.storage.order": "Reihenfolge",
 	"mediafiles.storage.orderHint": "„Der Reihe nach“ verteilt in dieser Reihenfolge. Bei den anderen Arten der Wahl entscheidet sie bei Gleichstand.",
 	"mediafiles.storage.up": "Nach oben",
-	"mediafiles.storage.down": "Nach unten"
+	"mediafiles.storage.down": "Nach unten",
+	"mediafiles.ownTitle.label": "Dein Titel",
+	"mediafiles.ownTitle.hint": "Wird überall in HolyArrs angezeigt. Suchen und andere Apps nutzen weiter den Originaltitel.",
+	"mediafiles.ownTitle.original": "Original: {name}",
+	"mediafiles.ownTitle.useOriginal": "Originaltitel verwenden",
+	"mediafiles.ownTitle.change": "Ändern",
+	"mediafiles.ownTitle.renameNote": "Dateien in der Bibliothek behalten ihre Namen, bis du {action} nutzt."
 }

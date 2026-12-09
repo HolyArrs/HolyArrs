@@ -720,5 +720,11 @@
 	"mediafiles.storage.order": "Orden",
 	"mediafiles.storage.orderHint": "Por turnos toma las carpetas en este orden; también desempata.",
 	"mediafiles.storage.up": "Subir",
-	"mediafiles.storage.down": "Bajar"
+	"mediafiles.storage.down": "Bajar",
+	"mediafiles.ownTitle.label": "Tu título",
+	"mediafiles.ownTitle.hint": "Se muestra en todo HolyArrs. Las búsquedas y otras apps siguen usando el título original.",
+	"mediafiles.ownTitle.original": "Original: {name}",
+	"mediafiles.ownTitle.useOriginal": "Usar el título original",
+	"mediafiles.ownTitle.change": "Cambiar",
+	"mediafiles.ownTitle.renameNote": "Los archivos que ya están en la biblioteca conservan su nombre hasta que uses {action}."
 }

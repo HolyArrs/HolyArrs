@@ -720,5 +720,11 @@
 	"mediafiles.storage.order": "Redoslijed",
 	"mediafiles.storage.orderHint": "Redom uzima foldere ovim redoslijedom; on odlučuje i kod izjednačenja.",
 	"mediafiles.storage.up": "Gore",
-	"mediafiles.storage.down": "Dolje"
+	"mediafiles.storage.down": "Dolje",
+	"mediafiles.ownTitle.label": "Vaš naslov",
+	"mediafiles.ownTitle.hint": "Prikazuje se svuda u HolyArrs. Pretrage i druge aplikacije i dalje koriste originalni naslov.",
+	"mediafiles.ownTitle.original": "Original: {name}",
+	"mediafiles.ownTitle.useOriginal": "Koristi originalni naslov",
+	"mediafiles.ownTitle.change": "Promijeni",
+	"mediafiles.ownTitle.renameNote": "Datoteke već u biblioteci zadržavaju imena dok ne upotrijebite {action}."
 }

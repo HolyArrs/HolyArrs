@@ -720,5 +720,11 @@
 	"mediafiles.storage.order": "Urutan",
 	"mediafiles.storage.orderHint": "Bergiliran mengambil folder dengan urutan ini; urutan ini juga menentukan saat seri.",
 	"mediafiles.storage.up": "Naik",
-	"mediafiles.storage.down": "Turun"
+	"mediafiles.storage.down": "Turun",
+	"mediafiles.ownTitle.label": "Judul Anda",
+	"mediafiles.ownTitle.hint": "Ditampilkan di seluruh HolyArrs. Pencarian dan aplikasi lain tetap memakai judul asli.",
+	"mediafiles.ownTitle.original": "Asli: {name}",
+	"mediafiles.ownTitle.useOriginal": "Pakai judul asli",
+	"mediafiles.ownTitle.change": "Ubah",
+	"mediafiles.ownTitle.renameNote": "File yang sudah ada di Pustaka tetap memakai namanya sampai Anda memakai {action}."
 }

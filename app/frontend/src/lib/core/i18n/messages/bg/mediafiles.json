@@ -720,5 +720,11 @@
 	"mediafiles.storage.order": "Ред",
 	"mediafiles.storage.orderHint": "Поред взема папките в този ред; той решава и при равенство.",
 	"mediafiles.storage.up": "Нагоре",
-	"mediafiles.storage.down": "Надолу"
+	"mediafiles.storage.down": "Надолу",
+	"mediafiles.ownTitle.label": "Вашето заглавие",
+	"mediafiles.ownTitle.hint": "Показва се навсякъде в HolyArrs. Търсенията и другите приложения още ползват оригиналното заглавие.",
+	"mediafiles.ownTitle.original": "Оригинал: {name}",
+	"mediafiles.ownTitle.useOriginal": "Използвай оригиналното заглавие",
+	"mediafiles.ownTitle.change": "Промени",
+	"mediafiles.ownTitle.renameNote": "Файловете вече в библиотеката запазват имената си, докато не използвате {action}."
 }
