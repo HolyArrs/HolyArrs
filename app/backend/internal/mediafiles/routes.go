@@ -17,7 +17,7 @@ type Deps struct {
 	// Metadata answers the TMDB rating lookups for Kid limits.
 	Metadata metadata.Provider
 	// KidMax is the signed-in person's age-rating limit ("" for none).
-	KidMax func(*http.Request) string
+	KidMax func(*http.Request) metadata.View
 	// DetailsRating is a rating a cached details page already knows
 	// (discover's cache); nil for none.
 	DetailsRating func(kind, tmdbID string) (string, bool)

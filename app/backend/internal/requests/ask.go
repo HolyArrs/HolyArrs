@@ -204,6 +204,9 @@ type Person struct {
 	// MaxRating is a Kid's age-rating limit ("" for none): they may ask
 	// only for movies and shows rated up to it, and never for music.
 	MaxRating string
+	// Hidden are the Library parts (movies, shows, music) hidden from them
+	// (#1346): they never ask for those.
+	Hidden []string
 	// Qualities is the person's own choice of lines (nil: not read yet).
 	Qualities *PersonQualities
 }
@@ -228,6 +231,15 @@ func overLimit(p Person, kind, rating string) error {
 		return limitRefusal("This account cannot ask for music, because music has no age ratings.")
 	}
 	return limitRefusal("This account can ask only for titles rated " + metadata.RatingUp(p.MaxRating) + ".")
+}
+
+// partHidden refuses a kind whose part is hidden from p; nil when it is not.
+func partHidden(p Person, kind string) error {
+	if !(metadata.View{Hidden: p.Hidden}).Hides(kind) {
+		return nil
+	}
+	what := map[string]string{"movie": "movies", "show": "TV shows", "artist": "music"}[kind]
+	return limitRefusal("This account cannot ask for " + what + ".")
 }
 
 // libraryOverLimit refuses when the Library title id (0: none) is rated
@@ -504,6 +516,9 @@ func (s *Service) ask(ctx context.Context, p Person, tmdbID string, q QualityLin
 		return Result{}, ErrQualityNotOffered
 	}
 	tmdbID = strings.TrimSpace(tmdbID)
+	if err := partHidden(p, "movie"); err != nil {
+		return Result{}, err
+	}
 	if p.MaxRating != "" {
 		// Checked first, so a Kid neither joins an open ask nor learns that
 		// the movie is in the Library. The Library's rating is checked

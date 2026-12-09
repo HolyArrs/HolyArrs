@@ -164,7 +164,7 @@ func (h trailerHost) Warm(lang string, titles [][2]string) { h.a.warmTitles(lang
 
 // fillTrailerKeys sets trailer_key on Explore cards whose key is kept.
 func (a *handlers) fillTrailerKeys(r *http.Request, items []discover.ItemView) {
-	discover.FillTrailerKeys(r, items, a.kidMax(r) != "", a.warmTitles, a.trailers.KnownKey)
+	discover.FillTrailerKeys(r, items, a.kidMax(r).Max != "", a.warmTitles, a.trailers.KnownKey)
 }
 
 // trailerPassLanguages are the languages the trailer pass fills.

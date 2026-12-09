@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 	engine "github.com/HolyArrs/holyarrs/app/backend/internal/suggest"
 )
 
@@ -277,7 +278,7 @@ func (h *Handlers) browsePage(ctx context.Context, r *http.Request, sw string) (
 	if pg, err = h.genreRowPage(ctx, r, pg); err != nil {
 		return pg, nil, false, err
 	}
-	kid := pg.Kid || h.KidMax(r) != ""
+	kid := pg.Kid || h.KidMax(r).Max != ""
 	return pg, engine.PageGenreTiles(pg, sw, kid, map[string]bool{}), kid, nil
 }
 
@@ -290,7 +291,7 @@ func (h *Handlers) browseItems(ctx context.Context, src ExploreSource, c engine.
 			if err != nil || max == "" {
 				return merged, err
 			}
-			return KeepItems(merged, h.KidItems(ctx, max, ItemRefs(merged), 0)), nil
+			return KeepItems(merged, h.KidItems(ctx, metadata.View{Max: max}, ItemRefs(merged), 0)), nil
 		}
 	}
 	var lists [][]engine.Item
@@ -305,7 +306,7 @@ func (h *Handlers) browseItems(ctx context.Context, src ExploreSource, c engine.
 	if max == "" {
 		return merged, nil
 	}
-	return KeepItems(merged, h.KidItems(ctx, max, ItemRefs(merged), 0)), nil
+	return KeepItems(merged, h.KidItems(ctx, metadata.View{Max: max}, ItemRefs(merged), 0)), nil
 }
 
 // browseWarmItems is category c's titles from the Browse warm-up, which
@@ -342,7 +343,7 @@ var errBrowseBuilding = errors.New("browse section building")
 // build in the background; after BrowseWait the answer is
 // errBrowseBuilding.
 func (h *Handlers) browseSectionTiles(ctx context.Context, r *http.Request, sw string, kid bool, pg engine.Page, page []engine.BrowseTile, id string) ([]engine.CategoryTile, error) {
-	max := h.KidMax(r)
+	max := h.KidMax(r).Max
 	key := fmt.Sprintf("%p|%d|%s|%t|%s|%d", h.Explore, h.UserID(r), sw, kid, max, hiddenGen(h.Store))
 	v, loaded := browseBuilds.LoadOrStore(key, &browseBuild{})
 	if !loaded {
@@ -458,7 +459,7 @@ func (h *Handlers) searchBrowseCategory(w http.ResponseWriter, r *http.Request) 
 		webserver.Fail(w, http.StatusBadRequest, "type must be all, movies or shows")
 		return
 	}
-	kid := h.KidMax(r) != ""
+	kid := h.KidMax(r).Max != ""
 	c, found := engine.CategoryByID(q.Get("id"))
 	if !found || (kid && !c.Kid) || len(c.Requests(sw, kid)) == 0 {
 		webserver.Fail(w, http.StatusNotFound, "no such Browse category")
@@ -467,13 +468,13 @@ func (h *Handlers) searchBrowseCategory(w http.ResponseWriter, r *http.Request) 
 	if h.KidLimited(w, r) {
 		return
 	}
-	items, ok := h.browseWarmItems(sw, kid, h.KidMax(r), c)
+	items, ok := h.browseWarmItems(sw, kid, h.KidMax(r).Max, c)
 	var err error
 	if !ok {
 		// Not warmed yet: fetch apart from this request, so one cut short (a slow
 		// metadata server) still lands the lists in the cache and the retry is quick.
 		bg := context.WithoutCancel(r.Context())
-		items, err = h.browseItems(bg, h.LiveExplore(bg), c, sw, kid, h.KidMax(r))
+		items, err = h.browseItems(bg, h.LiveExplore(bg), c, sw, kid, h.KidMax(r).Max)
 	}
 	if err == nil {
 		items, err = h.browseDropNever(r.Context(), items)

@@ -123,7 +123,7 @@ func homeArtOf(backdrop, logo string, artwork sql.NullString) homeArt {
 // Following, Coming soon).
 func (h *Handlers) home(w http.ResponseWriter, r *http.Request) {
 	who, signed := webserver.From(r.Context())
-	v := homeViewer{Owner: !signed || who.Has(webserver.PermManageLibrary), Approver: !signed || who.Has(webserver.PermApprove), Kid: h.KidMax(r) != ""}
+	v := homeViewer{Owner: !signed || who.Has(webserver.PermManageLibrary), Approver: !signed || who.Has(webserver.PermApprove), Kid: h.KidMax(r).Max != ""}
 	if v.Kid {
 		v.Owner, v.Approver = false, false
 	}
