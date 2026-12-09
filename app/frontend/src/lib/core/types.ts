@@ -688,6 +688,9 @@ export interface DownloadRow extends DownloadView {
 	downloader_id?: number;
 	hash?: string;
 	category?: string;
+	tags?: string[];
+	/** HolyArrs started this download itself. */
+	automatic?: boolean;
 	live_key?: string;
 	/** Torrents of one Downloader seeding the same data (cross-seeds) share a group. */
 	group?: string;
