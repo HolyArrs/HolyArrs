@@ -251,7 +251,7 @@ func TestDlPinDownloadsViewShape(t *testing.T) {
 		rk = append(rk, k)
 	}
 	sort.Strings(rk)
-	const want = "active,can_act,downloader,downloader_id,downloader_kind,eta,hash,id,kind,label,live_key,name,peers,phase,progress,protocol,seeds,size,slot_state,source_id,source_name,speed,state,text,title,title_id,up_speed,updated_at,version,year"
+	const want = "active,automatic,can_act,downloader,downloader_id,downloader_kind,eta,hash,id,kind,label,live_key,name,peers,phase,progress,protocol,seeds,size,slot_state,source_id,source_name,speed,state,text,title,title_id,up_speed,updated_at,version,year"
 	if got := strings.Join(rk, ","); got != want {
 		t.Fatalf("row keys\n got %s\nwant %s", got, want)
 	}

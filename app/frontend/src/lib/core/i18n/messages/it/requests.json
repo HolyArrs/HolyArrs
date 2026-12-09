@@ -257,6 +257,8 @@
 	"requests.add.followHint": "Mostralo nel mio calendario.",
 	"requests.add.cancel": "Annulla",
 	"requests.add.submit": "Aggiungi alla Libreria",
+	"requests.add.laterHint": "Lo aggiunge alla libreria senza scaricarlo. Scegli Scarica ora quando hai spazio.",
+	"requests.add.later": "Aggiungi per dopo",
 	"requests.add.submitChoose": "Aggiungi e scegli una release",
 	"requests.addArtist.albums": "Album da tenere aggiornati",
 	"requests.addArtist.newAlbums": "Nuovi album",
@@ -631,5 +633,7 @@
 	"requests.add.mainFolder": "Stessa cartella della copia principale",
 	"requests.add.pickInGroup": "Il gruppo di archiviazione {group} è impostato su Manuale: scegli una delle sue cartelle.",
 	"requests.add.autoGoes": "Va in {folder} ({group}).",
-	"requests.add.autoNone": "Al momento nessun gruppo di archiviazione ha una cartella con spazio."
+	"requests.add.autoNone": "Al momento nessun gruppo di archiviazione ha una cartella con spazio.",
+	"requests.lists.simkl": "Lista Simkl",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

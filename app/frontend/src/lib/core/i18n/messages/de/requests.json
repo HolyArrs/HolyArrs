@@ -257,6 +257,8 @@
 	"requests.add.followHint": "In meinem Kalender anzeigen.",
 	"requests.add.cancel": "Abbrechen",
 	"requests.add.submit": "Zur Bibliothek hinzufügen",
+	"requests.add.laterHint": "Fügt es der Bibliothek hinzu, ohne herunterzuladen. Wähle Jetzt herunterladen, sobald Platz frei ist.",
+	"requests.add.later": "Für später hinzufügen",
 	"requests.add.submitChoose": "Hinzufügen und Release auswählen",
 	"requests.addArtist.albums": "Alben, die aktuell gehalten werden",
 	"requests.addArtist.newAlbums": "Neue Alben",
@@ -631,5 +633,7 @@
 	"requests.add.mainFolder": "Gleicher Ordner wie die Hauptkopie",
 	"requests.add.pickInGroup": "Die Speichergruppe {group} ist auf Manuell gestellt: Wähle einen ihrer Ordner.",
 	"requests.add.autoGoes": "Kommt nach {folder} ({group}).",
-	"requests.add.autoNone": "Gerade hat keine Speichergruppe einen Ordner mit Platz."
+	"requests.add.autoNone": "Gerade hat keine Speichergruppe einen Ordner mit Platz.",
+	"requests.lists.simkl": "Simkl-Liste",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

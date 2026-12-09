@@ -257,6 +257,8 @@
 	"requests.add.followHint": "എന്റെ കലണ്ടറിൽ കാണിക്കുക.",
 	"requests.add.cancel": "റദ്ദാക്കുക",
 	"requests.add.submit": "ലൈബ്രറിയിൽ ചേർക്കുക",
+	"requests.add.laterHint": "ഡൗൺലോഡ് ചെയ്യാതെ ലൈബ്രറിയിൽ ചേർക്കുന്നു. ഇടമുള്ളപ്പോൾ ഇപ്പോൾ ഡൗൺലോഡ് ചെയ്യുക തിരഞ്ഞെടുക്കുക.",
+	"requests.add.later": "പിന്നീടേക്ക് ചേർക്കുക",
 	"requests.add.submitChoose": "ചേർത്ത് റിലീസ് തിരഞ്ഞെടുക്കുക",
 	"requests.addArtist.albums": "പുതുക്കി നിലനിർത്തേണ്ട ആൽബങ്ങൾ",
 	"requests.addArtist.newAlbums": "പുതിയ ആൽബങ്ങൾ",
@@ -631,5 +633,7 @@
 	"requests.add.mainFolder": "പ്രധാന പകർപ്പിന്റെ അതേ ഫോൾഡർ",
 	"requests.add.pickInGroup": "സ്റ്റോറേജ് ഗ്രൂപ്പ് {group} മാനുവലിലാണ്: അതിലെ ഒരു ഫോൾഡർ തിരഞ്ഞെടുക്കുക.",
 	"requests.add.autoGoes": "{folder}-ലേക്ക് പോകും ({group}).",
-	"requests.add.autoNone": "ഇപ്പോൾ ഒരു സ്റ്റോറേജ് ഗ്രൂപ്പിലും സ്ഥലമുള്ള ഫോൾഡറില്ല."
+	"requests.add.autoNone": "ഇപ്പോൾ ഒരു സ്റ്റോറേജ് ഗ്രൂപ്പിലും സ്ഥലമുള്ള ഫോൾഡറില്ല.",
+	"requests.lists.simkl": "Simkl ലിസ്റ്റ്",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

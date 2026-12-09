@@ -87,6 +87,7 @@
 	"sources.uses.feed": "కొత్తవాటి జాబితా",
 	"sources.uses.hand": "చేతితో శోధన",
 	"sources.uses.none": "వాడబడదు",
+	"sources.uses.onlyIfEmpty": "మిగతావి ఏమీ కనుగొననప్పుడు మాత్రమే",
 	"sources.bridge.removeTitle": "{name} తీసివేయాలా?",
 	"sources.bridge.find": "నా నెట్‌వర్క్‌లో {name} కనుగొనండి",
 	"sources.bridge.noneFound": "మీ నెట్‌వర్క్‌లో ఏ {name} స్పందించలేదు.",

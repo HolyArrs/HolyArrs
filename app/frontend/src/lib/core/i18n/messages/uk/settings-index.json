@@ -223,6 +223,8 @@
 	"settings.index.downloaders.remove-defaults.what-removing-a-download-does-by-default.words": "прибрати видалити файли відкинуто шукати знову",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.label": "Пробувати наступний завантажувач",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.words": "запасний завантажувач",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.label": "Завантажувати самостійно",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.words": "зупинити автоматичне завантаження вручну",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.label": "Секунд між надсиланнями одному завантажувачу",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.words": "затримка секунди надсилання",
 	"settings.index.pick-rules.pick-rules-card.quality.label": "Якість",

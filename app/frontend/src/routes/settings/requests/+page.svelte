@@ -36,6 +36,7 @@
 		plex_watchlists: false,
 		plex_watchlists_everyone: false,
 		plex_watchlist_add: false,
+		media_favourites: false,
 		plex_friends: false,
 		owner_auto_approve: true,
 		streaming_region: '',
@@ -345,6 +346,12 @@
 				<span><b>{t('settings.requests.plexFriends')}</b><br /><span class="hint">{t('settings.requests.plexFriendsHint')}</span></span>
 			</label>
 			<PlexFriends on={!!settings.plex_watchlists && !!settings.plex_friends} />
+		</SettingsCard>
+		<SettingsCard id="media-favourites" title={t('settings.requests.favourites')} description={t('settings.requests.favouritesDesc')}>
+			<label class="checkline">
+				<input id="media-favourites-on" type="checkbox" bind:checked={settings.media_favourites} data-testid="media-favourites" />
+				<span><b>{t('settings.requests.favouritesOn')}</b><br /><span class="hint">{t('settings.requests.favouritesOnHint')}</span></span>
+			</label>
 		</SettingsCard>
 		<SettingsCard id="my-streaming" title={t('settings.requests.streaming')} description={t('settings.requests.streamingDesc')}>
 			<StreamingServices bind:region={settings.streaming_region} bind:services={settings.streaming_services} bind:skip={settings.skip_on_services} />

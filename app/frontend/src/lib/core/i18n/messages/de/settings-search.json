@@ -23,6 +23,8 @@
 	"settings.search.refuseEarlyHint": "Wahrscheinlich Fälschungen. Release auswählen zeigt sie trotzdem, mit einer Warnung.",
 	"settings.search.refuseTiny": "Fälschungen nach Größe und Dateityp verwerfen",
 	"settings.search.refuseTinyHint": "Zu kleine Releases, leere Dateien, abgeschnittene Videos und .wmv oder .asf unter HD-Namen",
+	"settings.search.wrongAudio": "Downloads mit falschem Ton ablehnen",
+	"settings.search.wrongAudioHint": "Fehlt eine Sprache, die die Version verlangt, wird das Release abgelehnt und neu gesucht. Unbenannte Tonspuren warten weiter auf Prüfung.",
 	"settings.search.grace": "Stunden, die ein Release zu früh sein darf",
 	"settings.search.graceHint": "Wegen Zeitzonen. Standard 24.",
 	"settings.search.floors": "Dateigrößen beim Import prüfen",

@@ -133,13 +133,13 @@ describe('filter counts', () => {
 	it('counts every choice', () => {
 		const c = filterCounts(ts, noFilter, ctx);
 		expect(c.status).toEqual({ all: 4, missing: 2, file_missing: 0, not_out_yet: 0, better: 0, have: 2 });
-		expect(c.kept).toEqual({ any: 4, on: 3, off: 1 });
+		expect(c.kept).toEqual({ any: 4, on: 3, off: 1, later: 1 });
 		expect(Object.fromEntries(c.askers)).toEqual({ 5: 2, 6: 1 });
 		expect(Object.fromEntries(c.series)).toEqual({ 40: 1 });
 	});
 	it('counts the other groups only among titles of the picked status', () => {
 		const c = filterCounts(ts, { ...noFilter, status: 'missing' }, ctx);
-		expect(c.kept).toEqual({ any: 2, on: 1, off: 1 });
+		expect(c.kept).toEqual({ any: 2, on: 1, off: 1, later: 1 });
 		expect(Object.fromEntries(c.askers)).toEqual({ 5: 1 });
 		expect(Object.fromEntries(c.series)).toEqual({});
 		expect(c.status).toEqual({ all: 4, missing: 2, file_missing: 0, not_out_yet: 0, better: 0, have: 2 });
@@ -148,7 +148,7 @@ describe('filter counts', () => {
 		const f = { ...noFilter, kept: 'on' as const };
 		const c = filterCounts(ts, f, ctx);
 		expect(c.status.missing).toBe(1);
-		expect(c.kept).toEqual({ any: 4, on: 3, off: 1 });
+		expect(c.kept).toEqual({ any: 4, on: 3, off: 1, later: 1 });
 		expect(ts.filter((t) => passes(t, { ...f, asker: 'me' }, ctx)).map((t) => t.id)).toEqual([3]);
 		expect(ts.filter((t) => passes(t, { ...noFilter, series: 40 }, ctx)).map((t) => t.id)).toEqual([4]);
 	});
@@ -169,6 +169,21 @@ describe('filter counts', () => {
 		expect(filterCounts(films, noFilter, any).watched).toBe(1);
 		expect(films.filter((t) => passes(t, { ...noFilter, watched: true }, ctx)).length).toBe(2);
 		expect(activeCount({ ...noFilter, watched: true })).toBe(1);
+	});
+	it('filters titles with more than one copy: extra copies found, or files in two Versions', () => {
+		const slot = (version_id: number, state = 'present') => ({ id: version_id, version_id, state: 'in_library', file: { ID: version_id, State: state } }) as unknown as TitleView['slots'][number];
+		const films = [
+			movie(30, 'Extra copy', { extra_copies: 2 }),
+			movie(31, 'Two Versions', { slots: [slot(1), slot(2)] }),
+			movie(32, 'One copy', { slots: [slot(1)] }),
+			movie(33, 'Second gone', { slots: [slot(1), slot(2, 'missing')] })
+		];
+		expect(films.filter((t) => passes(t, { ...noFilter, copies: true }, ctx)).map((t) => t.id)).toEqual([30, 31]);
+		expect(filterCounts(films, noFilter, ctx).copies).toBe(2);
+		expect(activeCount({ ...noFilter, copies: true })).toBe(1);
+		expect(sameFilter({ ...noFilter, copies: true }, noFilter)).toBe(false);
+		expect(readFilter(new URLSearchParams('kind=movie&copies=1')).copies).toBe(true);
+		expect(readFilter(new URLSearchParams('kind=artist&copies=1')).copies).toBe(false);
 	});
 });
 
@@ -257,6 +272,17 @@ describe('resolution filters', () => {
 		expect(counts.kept.any).toBe(2);
 		expect(activeCount({ ...noFilter, resolution: 1080 })).toBe(1);
 	});
+	it('For later shows titles added for later: not kept and nothing in the Library (#1527)', () => {
+		const films = [
+			movie(1, 'Added for later', { keep_up_to_date: false }),
+			movie(2, 'Not kept but owned', { slots: [file(1080)], keep_up_to_date: false }),
+			movie(3, 'Kept, missing'),
+			movie(4, 'Kept, owned', { slots: [file(1080)] })
+		];
+		expect(films.filter((t) => passes(t, { ...noFilter, kept: 'later' }, ctx)).map((t) => t.id)).toEqual([1]);
+		expect(filterCounts(films, noFilter, ctx).kept).toEqual({ any: 4, on: 2, off: 2, later: 1 });
+		expect(readFilter(new URLSearchParams('kind=movie&kept=later')).kept).toBe('later');
+	});
 	it('reads movie resolutions from the address and ignores invalid or unrelated values', () => {
 		expect(readFilter(new URLSearchParams('kind=movie&resolution=2160')).resolution).toBe(2160);
 		expect(readFilter(new URLSearchParams('kind=show&resolution=720')).resolution).toBe(720);
@@ -291,7 +317,7 @@ describe('saved filters', () => {
 	it('round-trip per member and library, filling choices added later', () => {
 		const store = memory();
 		saveSaved(3, 'show', [{ name: 'Missing, kept', filter: { ...noFilter, status: 'missing', kept: 'on' } }], store);
-		expect(loadSaved(3, 'show', store)).toEqual([{ name: 'Missing, kept', filter: { status: 'missing', kept: 'on', asker: 'anyone', series: 0, folder: 0, codec: '', resolution: 0, subs: false, watched: false } }]);
+		expect(loadSaved(3, 'show', store)).toEqual([{ name: 'Missing, kept', filter: { status: 'missing', kept: 'on', asker: 'anyone', series: 0, folder: 0, codec: '', resolution: 0, subs: false, watched: false, copies: false } }]);
 		expect(loadSaved(3, 'movie', store)).toEqual([]);
 		store.setItem('holyarrs.library-filters.3.movie', JSON.stringify([{ name: 'Old', filter: { status: 'have' } }, { bad: 1 }]));
 		expect(loadSaved(3, 'movie', store)).toEqual([{ name: 'Old', filter: { ...noFilter, status: 'have' } }]);

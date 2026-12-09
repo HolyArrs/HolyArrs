@@ -253,6 +253,8 @@
 	"requests.add.followHint": "Prikaži u mom kalendaru.",
 	"requests.add.cancel": "Odustani",
 	"requests.add.submit": "Dodaj u biblioteku",
+	"requests.add.laterHint": "Dodaje u knjižnicu bez preuzimanja. Odaberite Preuzmi sada kad imate mjesta.",
+	"requests.add.later": "Dodaj za kasnije",
 	"requests.add.submitChoose": "Dodaj i odaberi izdanje",
 	"requests.addArtist.albums": "Albumi koje treba držati ažurnima",
 	"requests.addArtist.newAlbums": "Novi albumi",
@@ -631,5 +633,7 @@
 	"requests.add.mainFolder": "Ista mapa kao glavna kopija",
 	"requests.add.pickInGroup": "Grupa pohrane {group} postavljena je na ručni odabir: odaberi jednu od njezinih mapa.",
 	"requests.add.autoGoes": "Ide u {folder} ({group}).",
-	"requests.add.autoNone": "Trenutačno nijedna grupa pohrane nema mapu s mjestom."
+	"requests.add.autoNone": "Trenutačno nijedna grupa pohrane nema mapu s mjestom.",
+	"requests.lists.simkl": "Simkl popis",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

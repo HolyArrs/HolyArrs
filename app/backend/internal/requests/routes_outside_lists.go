@@ -24,6 +24,8 @@ type OutsideListHandlers struct {
 	Secrets *secrets.Vault
 	// TraktAuth keeps the Trakt sign-in (TraktSignInRoutes).
 	TraktAuth *metadata.TraktAuth
+	// SimklAuth keeps each person's Simkl sign-in (SimklRoutes).
+	SimklAuth *metadata.SimklAuth
 	// Actor is the signed-in person (the owner without sign-in).
 	Actor func(r *http.Request) domain.Actor
 	// LibraryError answers the Library's refusals.

@@ -253,6 +253,8 @@
 	"requests.add.followHint": "הצגה בלוח השנה שלי.",
 	"requests.add.cancel": "ביטול",
 	"requests.add.submit": "הוספה לספרייה",
+	"requests.add.laterHint": "מוסיף לספרייה בלי להוריד. בחר „הורד עכשיו” כשיש מקום.",
+	"requests.add.later": "הוסף למועד מאוחר",
 	"requests.add.submitChoose": "הוסף ובחר גרסה",
 	"requests.addArtist.albums": "אלבומים לשמור מעודכנים",
 	"requests.addArtist.newAlbums": "אלבומים חדשים",
@@ -631,5 +633,7 @@
 	"requests.add.mainFolder": "אותה תיקייה כמו העותק הראשי",
 	"requests.add.pickInGroup": "קבוצת האחסון {group} מוגדרת לבחירה ידנית: בחרו אחת מהתיקיות שלה.",
 	"requests.add.autoGoes": "עובר אל {folder} ({group}).",
-	"requests.add.autoNone": "כרגע לאף קבוצת אחסון אין תיקייה עם מקום."
+	"requests.add.autoNone": "כרגע לאף קבוצת אחסון אין תיקייה עם מקום.",
+	"requests.lists.simkl": "רשימת Simkl",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

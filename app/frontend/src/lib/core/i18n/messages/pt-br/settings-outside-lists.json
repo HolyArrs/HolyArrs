@@ -95,5 +95,11 @@
 	"settings.outsideLists.traktSignOut": "Sair do Trakt",
 	"settings.outsideLists.traktSignedIn": "Conectado ao Trakt",
 	"settings.outsideLists.traktSignedOut": "Desconectado do Trakt",
-	"settings.outsideLists.traktClientSecretLabel": "Client secret (só se o seu app do Trakt tiver um)"
+	"settings.outsideLists.traktClientSecretLabel": "Client secret (só se o seu app do Trakt tiver um)",
+	"settings.outsideLists.traktOwnerOnly": "Aqui só o dono entra no Trakt. Entre com o seu próprio Trakt em <a>Minha conta</a>.",
+	"settings.outsideLists.simklKey": "Chave do Simkl",
+	"settings.outsideLists.simklKeySaved": "Chave do Simkl salva",
+	"settings.outsideLists.simklInfo": "As listas do Simkl precisam do Client ID de um app do Simkl que você cria em simkl.com. Ele é guardado criptografado e nunca é mostrado inteiro de novo.",
+	"settings.outsideLists.pasteSimklKey": "Cole sua chave de API do Simkl",
+	"settings.outsideLists.replaceSimklKey": "Substituir a chave do Simkl"
 }

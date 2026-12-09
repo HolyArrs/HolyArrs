@@ -38,6 +38,8 @@ type RemoveChoice struct {
 	DeleteFiles           bool `json:"delete_files"`
 	NeverAdd              bool `json:"never_add"`
 	AcknowledgeProtection bool `json:"acknowledge_protection"`
+	// Leftover lets a found file with a leftover reason go (RemoveLeftover).
+	Leftover bool `json:"-"`
 }
 
 // RemoveFile is one File in a delete. Paths are relative to the Library
@@ -52,6 +54,9 @@ type RemoveFile struct {
 	// Deleted: removed for good, so it has nothing to restore.
 	Deleted bool   `json:"deleted,omitempty"`
 	Why     string `json:"why"`
+	// Reason is Why as a word a screen can count and translate: kept,
+	// look_only, found, missing, error or protected (empty when held).
+	Reason string `json:"reason,omitempty"`
 	// Episodes the file holds (a show), such as S01E02, or its track (an
 	// artist), such as "Old Days: track 03 Song".
 	Episodes []string `json:"episodes,omitempty"`
@@ -172,7 +177,7 @@ func planRemove(ctx context.Context, db Reader, titleID int64, c RemoveChoice, n
 	if p.Skipped {
 		for _, h := range p.Held {
 			h.To = ""
-			h.Why = ErrProtectedCopy.Error()
+			h.Why, h.Reason = ErrProtectedCopy.Error(), "protected"
 			p.Kept = append(p.Kept, h)
 		}
 		p.Held = []RemoveFile{}
@@ -210,17 +215,17 @@ func planFile(ctx context.Context, db Reader, p *RemovePlan, t mediafiles.Title,
 	}
 	switch {
 	case !c.DeleteFiles:
-		rf.Why = "kept: files stay on disk unless you choose to delete them"
+		rf.Why, rf.Reason = "kept: files stay on disk unless you choose to delete them", "kept"
 	case lf.LookOnly:
-		rf.Why = "kept: the Library folder is look-only; HolyArrs never deletes files there"
-	case f.Origin != "imported" && f.Origin != "adopted":
-		rf.Why = "kept: found on disk, not imported or adopted; HolyArrs never deletes it"
+		rf.Why, rf.Reason = "kept: the Library folder is look-only; HolyArrs never deletes files there", "look_only"
+	case f.Origin != "imported" && f.Origin != "adopted" && !leftoverCopy(f, c):
+		rf.Why, rf.Reason = "kept: found on disk, not imported or adopted; HolyArrs never deletes it", "found"
 	case f.State == "missing":
-		rf.Why = "kept: the file is not on disk"
+		rf.Why, rf.Reason = "kept: the file is not on disk", "missing"
 	default:
 		to, err := importer.HoldPath(lf.Path, f.RelativePath, now)
 		if err != nil {
-			rf.Why = "kept: " + err.Error()
+			rf.Why, rf.Reason = "kept: "+err.Error(), "error"
 			break
 		}
 		rel, _ := filepath.Rel(lf.Path, to)

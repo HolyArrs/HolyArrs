@@ -2,6 +2,7 @@ package downloads
 
 import (
 	"context"
+	"database/sql"
 	"errors"
 	"net/http"
 	"strconv"
@@ -68,7 +69,7 @@ func clientRow(d domain.Downloader, j Job) DownloadRow {
 		DownloadView: DownloadView{State: st, Label: PhaseLabels[ph], Progress: j.Progress, Speed: j.Speed, UpSpeed: j.UpSpeed, Seeds: j.Seeds, Peers: j.Peers, SeedsTotal: j.SeedsTotal, PeersTotal: j.PeersTotal, Active: active},
 		Phase:        ph, Name: j.Name, Downloader: d.Name, DownloaderKind: d.Adapter, Protocol: d.Protocol, Size: j.Size,
 		UpdatedAt: time.Now().UTC(), CanAct: !ReadOnlyFor(d), ClientLocked: ReadOnlyFor(d), ClientItem: true, Outside: true, DownloaderID: d.ID, Hash: j.ID,
-		Category: j.Category, Ratio: &j.Ratio, Limits: j.Limits, ClientHint: clientHint(j.Detail),
+		Category: j.Category, Tags: j.Tags, Ratio: &j.Ratio, Limits: j.Limits, ClientHint: clientHint(j.Detail),
 		QueuePos: j.QueuePos, Tracker: j.Tracker, TrackerProblem: j.TrackerProblem,
 		LimitDown: j.LimitDown, LimitUp: j.LimitUp, LiveKey: LiveKey(d.ID, j.ID),
 	}
@@ -409,16 +410,35 @@ func (a *Web) removeItem(w http.ResponseWriter, r *http.Request) {
 	if !a.itemChangeOK(w, r) {
 		return
 	}
-	a.itemAct(true, func(r *http.Request, e Engine, id string) error {
-		err := e.Remove(r.Context(), id, in.DeleteFiles)
-		if err == nil {
-			if did, perr := strconv.ParseInt(r.PathValue("id"), 10, 64); perr == nil {
-				a.forgetTorrents(r.Context(), did, []string{r.PathValue("hash")})
-				a.itemRemovedEvent(r, did, id, in.DeleteFiles)
+	kept := []FilesKept{}
+	err := a.onItem(r, true, func(e Engine, id string) error {
+		did, perr := strconv.ParseInt(r.PathValue("id"), 10, 64)
+		files, why := in.DeleteFiles, ""
+		if files && perr == nil {
+			if why = a.Manager().sharedKeepByID(r.Context(), e, did, []string{id})[id]; why != "" {
+				files = false
+				kept = append(kept, FilesKept{ID: id, Reason: why})
 			}
 		}
+		err := e.Remove(r.Context(), id, files)
+		if err == nil && perr == nil {
+			a.forgetTorrents(r.Context(), did, []string{r.PathValue("hash")})
+			a.itemRemovedEvent(r, did, id, files, why)
+		}
 		return err
-	})(w, r)
+	})
+	if err != nil {
+		itemError(w, err)
+		return
+	}
+	webserver.WriteJSON(w, http.StatusOK, map[string]any{"ok": true, "files_kept": kept})
+}
+
+// FilesKept is a torrent removed without its files because another torrent
+// still uses them.
+type FilesKept struct {
+	ID     string `json:"id"`
+	Reason string `json:"reason"`
 }
 
 // itemDetail is a client item's Info, read live; it has no HolyArrs log.
@@ -537,6 +557,7 @@ func (a *Web) rowOwners(ctx context.Context, rows []DownloadRow) {
 		}
 	})
 	requesters := map[int64]string{}
+	automatic := map[int64]bool{}
 	dids := []int64{}
 	for _, r := range rows {
 		if r.ID != 0 && !r.Outside {
@@ -544,7 +565,8 @@ func (a *Web) rowOwners(ctx context.Context, rows []DownloadRow) {
 		}
 	}
 	inChunks(dids, func(part []any, marks string) {
-		rs, err := a.read().QueryContext(ctx, `SELECT d.id, u.name FROM downloads d JOIN users u ON u.id = `+downloadRequesterSQL+`
+		rs, err := a.read().QueryContext(ctx, `SELECT d.id, u.name, COALESCE(json_extract(d.started_by, '$.kind') IN ('job', 'system'), 0)
+			FROM downloads d LEFT JOIN users u ON u.id = `+downloadRequesterSQL+`
 			WHERE d.id IN (`+marks+`)`, part...)
 		if err != nil {
 			return
@@ -552,14 +574,19 @@ func (a *Web) rowOwners(ctx context.Context, rows []DownloadRow) {
 		defer rs.Close()
 		for rs.Next() {
 			var id int64
-			var name string
-			if rs.Scan(&id, &name) == nil {
-				requesters[id] = webserver.NameFor(ctx, name)
+			var name sql.NullString
+			var own bool
+			if rs.Scan(&id, &name, &own) == nil {
+				automatic[id] = own
+				if name.Valid {
+					requesters[id] = webserver.NameFor(ctx, name.String)
+				}
 			}
 		}
 	})
 	for i := range rows {
 		r := &rows[i]
+		r.Automatic = !r.Outside && automatic[r.ID]
 		if r.TitleID == 0 {
 			continue
 		}

@@ -6,6 +6,24 @@ level: Setup
 
 Keep a file you like. A protected copy is never replaced by an upgrade.
 
+## Protect this copy or Look only?
+
+**Protect this copy** keeps one movie or episode file from being replaced. **Look only** is a [Library folder](folders.md#look-only-folders) setting that stops HolyArrs changing anything in the whole folder.
+
+| | Look only | Protect this copy |
+|---|---|---|
+| Covers | Every file in one Library folder | One movie or episode file |
+| Where you set it | **Settings > Library folders** | The title page |
+| Downloads | Nothing is downloaded into the folder | Nothing replaces this file. Other episodes and Versions still download. |
+| Upgrades | None | None for this file |
+| **Rename files** | Never renamed | Still renamed |
+| Moving the title to another folder | Never moved out or in | Still moves |
+| New subtitle files | Never added | Still added |
+| Deleting the title with its files | Files stay on disk | The title is kept unless you confirm protected copies separately |
+| Deleting that one file | Never | Remove protection first |
+
+If HolyArrs must not touch the files at all, such as files another app manages, use **Look only**. If HolyArrs may organise the file but must keep this exact copy, use **Protect this copy**.
+
 ## Protect a copy
 
 1. Open the title page.
