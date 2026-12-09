@@ -18,6 +18,17 @@ You should see the edition on the Version. Searches for that Version look for th
 
 Upgrading HolyArrs does not relabel existing Versions or files as theatrical.
 
+## Send each Version to a different downloader
+
+A movie Version can use its own torrent downloader. For example, you can send an HD Version to one qBittorrent instance and a 4K Version to another, each using that Downloader's configured movie category.
+
+1. Add both qBittorrent instances under **Settings > Downloaders**. Give each its own movie category and save path.
+2. Open the movie and press **Add a Version**, or open the actions menu on an existing Version.
+3. Under **Download with**, choose the qBittorrent instance for that Version. Choose **Automatic** to use the usual Source, title tags and Downloader priority.
+4. Save.
+
+A Version's explicit downloader choice takes priority over a Source-specific downloader assignment. If no Version choice is set, Source assignments and then the usual automatic routing continue to work. The chosen Downloader supplies its own movie category; categories are not set separately on the Version.
+
 ## Keep a 3D copy with a second Version
 
 You do not need a second HolyArrs for 3D. One Version of a movie can take only 3D releases, with its own folder, searches and upgrades. Your other Versions keep blocking 3D, so they never grab it by mistake.
