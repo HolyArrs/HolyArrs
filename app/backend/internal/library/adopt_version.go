@@ -179,6 +179,9 @@ func partFile(folder, rel string) bool {
 // linkedTwin says the video at rel (relative to lf) is the same file on
 // disk, a hard link, as one already linked in Version versionID.
 func (s *Service) linkedTwin(ctx context.Context, lf mediafiles.LibraryFolder, versionID int64, rel string) bool {
+	if strings.Contains(rel, "..") {
+		return false
+	}
 	full := filepath.Join(lf.Path, filepath.FromSlash(rel))
 	if !importer.InsideReal(lf.Path, full) {
 		return false
