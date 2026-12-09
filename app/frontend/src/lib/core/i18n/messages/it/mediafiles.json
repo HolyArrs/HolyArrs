@@ -737,6 +737,8 @@
 	"mediafiles.storage.orderHint": "A turno prende le cartelle in quest'ordine; decide anche i pareggi.",
 	"mediafiles.storage.up": "Su",
 	"mediafiles.storage.down": "Giù",
+	"mediafiles.copies.heading": "Copie",
+	"mediafiles.copies.moreThanOne": "Più di una copia",
 	"mediafiles.bulk.alsoFiles": "Elimina anche i file",
 	"mediafiles.bulk.alsoFilesHint": "Solo i file che HolyArrs ha importato o adottato. Quelli che ha solo trovato restano su disco.",
 	"mediafiles.bulk.neverAdd": "Non aggiungerli più dalle liste",

@@ -737,6 +737,8 @@
 	"mediafiles.storage.orderHint": "حالت نوبتی پوشه‌ها را به این ترتیب برمی‌دارد؛ در تساوی هم همین ترتیب تعیین می‌کند.",
 	"mediafiles.storage.up": "بالا",
 	"mediafiles.storage.down": "پایین",
+	"mediafiles.copies.heading": "نسخه‌ها",
+	"mediafiles.copies.moreThanOne": "بیش از یک نسخه",
 	"mediafiles.bulk.alsoFiles": "فایل‌ها را هم حذف کن",
 	"mediafiles.bulk.alsoFilesHint": "فقط فایل‌هایی که HolyArrs وارد کرده یا در اختیار گرفته. فایل‌هایی که فقط پیدا کرده روی دیسک می‌مانند.",
 	"mediafiles.bulk.neverAdd": "دیگر از فهرست‌ها اضافه‌شان نکن",

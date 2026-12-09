@@ -737,6 +737,8 @@
 	"mediafiles.storage.orderHint": "O revezamento usa as pastas nesta ordem; ela também desempata.",
 	"mediafiles.storage.up": "Subir",
 	"mediafiles.storage.down": "Descer",
+	"mediafiles.copies.heading": "Cópias",
+	"mediafiles.copies.moreThanOne": "Mais de uma cópia",
 	"mediafiles.bulk.alsoFiles": "Apagar também os arquivos",
 	"mediafiles.bulk.alsoFilesHint": "Só arquivos que o HolyArrs importou ou adotou. Os que ele só encontrou ficam no disco.",
 	"mediafiles.bulk.neverAdd": "Não adicionar de novo pelas listas",

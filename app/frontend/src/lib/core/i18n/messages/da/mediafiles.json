@@ -737,6 +737,8 @@
 	"mediafiles.storage.orderHint": "På skift tager mapperne i denne rækkefølge; den afgør også uafgjorte.",
 	"mediafiles.storage.up": "Op",
 	"mediafiles.storage.down": "Ned",
+	"mediafiles.copies.heading": "Kopier",
+	"mediafiles.copies.moreThanOne": "Mere end én kopi",
 	"mediafiles.bulk.alsoFiles": "Slet også filer",
 	"mediafiles.bulk.alsoFilesHint": "Kun filer, som HolyArrs har importeret eller overtaget. Filer, den kun har fundet, bliver på disken.",
 	"mediafiles.bulk.neverAdd": "Tilføj dem ikke igen fra lister",

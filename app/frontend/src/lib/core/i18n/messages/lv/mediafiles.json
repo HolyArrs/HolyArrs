@@ -737,6 +737,8 @@
 	"mediafiles.storage.orderHint": "Pēc kārtas ņem mapes šajā secībā; tā izšķir arī neizšķirtu.",
 	"mediafiles.storage.up": "Uz augšu",
 	"mediafiles.storage.down": "Uz leju",
+	"mediafiles.copies.heading": "Kopijas",
+	"mediafiles.copies.moreThanOne": "Vairāk nekā viena kopija",
 	"mediafiles.bulk.alsoFiles": "Dzēst arī failus",
 	"mediafiles.bulk.alsoFilesHint": "Tikai faili, ko HolyArrs importēja vai pārņēma. Faili, ko tas tikai atrada, paliek diskā.",
 	"mediafiles.bulk.neverAdd": "Vairs nepievienot no sarakstiem",

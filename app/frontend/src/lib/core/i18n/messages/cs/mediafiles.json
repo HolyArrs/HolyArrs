@@ -737,6 +737,8 @@
 	"mediafiles.storage.orderHint": "Po řadě bere složky v tomto pořadí; rozhoduje i při shodě.",
 	"mediafiles.storage.up": "Nahoru",
 	"mediafiles.storage.down": "Dolů",
+	"mediafiles.copies.heading": "Kopie",
+	"mediafiles.copies.moreThanOne": "Více než jedna kopie",
 	"mediafiles.bulk.alsoFiles": "Smazat také soubory",
 	"mediafiles.bulk.alsoFilesHint": "Jen soubory, které HolyArrs importoval nebo převzal. Soubory, které jen našel, zůstanou na disku.",
 	"mediafiles.bulk.neverAdd": "Znovu je nepřidávat ze seznamů",

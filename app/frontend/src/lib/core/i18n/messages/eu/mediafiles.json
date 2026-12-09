@@ -737,6 +737,8 @@
 	"mediafiles.storage.orderHint": "Txandaka moduak karpetak ordena honetan hartzen ditu; berdinketak ere hausten ditu.",
 	"mediafiles.storage.up": "Gora",
 	"mediafiles.storage.down": "Behera",
+	"mediafiles.copies.heading": "Kopiak",
+	"mediafiles.copies.moreThanOne": "Kopia bat baino gehiago",
 	"mediafiles.bulk.alsoFiles": "Ezabatu fitxategiak ere",
 	"mediafiles.bulk.alsoFilesHint": "HolyArrs-ek inportatu edo bereganatu dituen fitxategiak soilik. Aurkitu besterik egin ez dituenak diskoan geratzen dira.",
 	"mediafiles.bulk.neverAdd": "Ez gehitu berriro zerrendetatik",

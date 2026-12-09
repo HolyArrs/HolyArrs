@@ -737,6 +737,8 @@
 	"mediafiles.storage.orderHint": "הבחירה לסירוגין לוקחת את התיקיות בסדר הזה; הוא גם מכריע בתיקו.",
 	"mediafiles.storage.up": "למעלה",
 	"mediafiles.storage.down": "למטה",
+	"mediafiles.copies.heading": "עותקים",
+	"mediafiles.copies.moreThanOne": "יותר מעותק אחד",
 	"mediafiles.bulk.alsoFiles": "למחוק גם קבצים",
 	"mediafiles.bulk.alsoFilesHint": "רק קבצים ש-HolyArrs ייבא או קלט. קבצים שהוא רק מצא נשארים בדיסק.",
 	"mediafiles.bulk.neverAdd": "לא להוסיף אותם שוב מרשימות",

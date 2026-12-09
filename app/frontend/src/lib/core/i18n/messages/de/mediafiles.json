@@ -737,6 +737,8 @@
 	"mediafiles.storage.orderHint": "„Der Reihe nach“ verteilt in dieser Reihenfolge. Bei den anderen Arten der Wahl entscheidet sie bei Gleichstand.",
 	"mediafiles.storage.up": "Nach oben",
 	"mediafiles.storage.down": "Nach unten",
+	"mediafiles.copies.heading": "Kopien",
+	"mediafiles.copies.moreThanOne": "Mehr als eine Kopie",
 	"mediafiles.bulk.alsoFiles": "Auch Dateien löschen",
 	"mediafiles.bulk.alsoFilesHint": "Nur Dateien, die HolyArrs importiert oder übernommen hat. Dateien, die es nur gefunden hat, bleiben auf dem Datenträger.",
 	"mediafiles.bulk.neverAdd": "Nicht wieder aus Listen hinzufügen",

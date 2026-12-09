@@ -737,6 +737,8 @@
 	"mediafiles.storage.orderHint": "Bergilir mengambil folder mengikut susunan ini; susunan ini juga memutuskan jika seri.",
 	"mediafiles.storage.up": "Naik",
 	"mediafiles.storage.down": "Turun",
+	"mediafiles.copies.heading": "Salinan",
+	"mediafiles.copies.moreThanOne": "Lebih daripada satu salinan",
 	"mediafiles.bulk.alsoFiles": "Padam failnya juga",
 	"mediafiles.bulk.alsoFilesHint": "Hanya fail yang diimport atau diambil alih oleh HolyArrs. Fail yang hanya ditemuinya kekal pada cakera.",
 	"mediafiles.bulk.neverAdd": "Jangan tambah semula daripada senarai",

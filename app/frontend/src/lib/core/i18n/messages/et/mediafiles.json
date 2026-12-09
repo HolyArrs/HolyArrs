@@ -737,6 +737,8 @@
 	"mediafiles.storage.orderHint": "Kordamööda võtab kaustad selles järjekorras; see otsustab ka viigi.",
 	"mediafiles.storage.up": "Üles",
 	"mediafiles.storage.down": "Alla",
+	"mediafiles.copies.heading": "Koopiad",
+	"mediafiles.copies.moreThanOne": "Rohkem kui üks koopia",
 	"mediafiles.bulk.alsoFiles": "Kustuta ka failid",
 	"mediafiles.bulk.alsoFilesHint": "Ainult failid, mille HolyArrs importis või üle võttis. Failid, mille ta ainult leidis, jäävad kettale.",
 	"mediafiles.bulk.neverAdd": "Ära lisa neid loenditest uuesti",

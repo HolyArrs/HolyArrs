@@ -737,6 +737,8 @@
 	"mediafiles.storage.orderHint": "వంతుల వారీగా ఈ క్రమంలో ఫోల్డర్‌లను తీసుకుంటుంది; సమానమైనప్పుడు కూడా ఇదే నిర్ణయిస్తుంది.",
 	"mediafiles.storage.up": "పైకి",
 	"mediafiles.storage.down": "కిందికి",
+	"mediafiles.copies.heading": "కాపీలు",
+	"mediafiles.copies.moreThanOne": "ఒకటి కంటే ఎక్కువ కాపీలు",
 	"mediafiles.bulk.alsoFiles": "ఫైల్‌లను కూడా తొలగించండి",
 	"mediafiles.bulk.alsoFilesHint": "HolyArrs ఇంపోర్ట్ చేసిన లేదా స్వీకరించిన ఫైల్‌లు మాత్రమే. అది కేవలం కనుగొన్న ఫైల్‌లు డిస్క్‌లోనే ఉంటాయి.",
 	"mediafiles.bulk.neverAdd": "జాబితాల నుండి మళ్లీ జోడించవద్దు",

@@ -737,6 +737,8 @@
 	"mediafiles.storage.orderHint": "Paeiliui ima aplankus šia tvarka; ji sprendžia ir lygiųjų atveju.",
 	"mediafiles.storage.up": "Aukštyn",
 	"mediafiles.storage.down": "Žemyn",
+	"mediafiles.copies.heading": "Kopijos",
+	"mediafiles.copies.moreThanOne": "Daugiau nei viena kopija",
 	"mediafiles.bulk.alsoFiles": "Taip pat ištrinti failus",
 	"mediafiles.bulk.alsoFilesHint": "Tik failai, kuriuos HolyArrs importavo arba perėmė. Failai, kuriuos jis tik rado, lieka diske.",
 	"mediafiles.bulk.neverAdd": "Daugiau nepridėti iš sąrašų",

@@ -38,6 +38,8 @@ type RemoveChoice struct {
 	DeleteFiles           bool `json:"delete_files"`
 	NeverAdd              bool `json:"never_add"`
 	AcknowledgeProtection bool `json:"acknowledge_protection"`
+	// Leftover lets a found file with a leftover reason go (RemoveLeftover).
+	Leftover bool `json:"-"`
 }
 
 // RemoveFile is one File in a delete. Paths are relative to the Library
@@ -216,7 +218,7 @@ func planFile(ctx context.Context, db Reader, p *RemovePlan, t mediafiles.Title,
 		rf.Why, rf.Reason = "kept: files stay on disk unless you choose to delete them", "kept"
 	case lf.LookOnly:
 		rf.Why, rf.Reason = "kept: the Library folder is look-only; HolyArrs never deletes files there", "look_only"
-	case f.Origin != "imported" && f.Origin != "adopted":
+	case f.Origin != "imported" && f.Origin != "adopted" && !leftoverCopy(f, c):
 		rf.Why, rf.Reason = "kept: found on disk, not imported or adopted; HolyArrs never deletes it", "found"
 	case f.State == "missing":
 		rf.Why, rf.Reason = "kept: the file is not on disk", "missing"

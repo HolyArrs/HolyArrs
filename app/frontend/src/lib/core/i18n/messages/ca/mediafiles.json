@@ -737,6 +737,8 @@
 	"mediafiles.storage.orderHint": "Per torns agafa les carpetes en aquest ordre; també desempata.",
 	"mediafiles.storage.up": "Amunt",
 	"mediafiles.storage.down": "Avall",
+	"mediafiles.copies.heading": "Còpies",
+	"mediafiles.copies.moreThanOne": "Més d'una còpia",
 	"mediafiles.bulk.alsoFiles": "Suprimeix també els fitxers",
 	"mediafiles.bulk.alsoFilesHint": "Només els fitxers que HolyArrs ha importat o adoptat. Els que només ha trobat es queden al disc.",
 	"mediafiles.bulk.neverAdd": "No els tornis a afegir des de llistes",

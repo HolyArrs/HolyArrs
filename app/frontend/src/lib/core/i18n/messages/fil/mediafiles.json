@@ -737,6 +737,8 @@
 	"mediafiles.storage.orderHint": "Kinukuha ng salitan ang mga folder sa ganitong pagkakasunod; ito rin ang nagpapasya kapag tabla.",
 	"mediafiles.storage.up": "Pataas",
 	"mediafiles.storage.down": "Pababa",
+	"mediafiles.copies.heading": "Mga kopya",
+	"mediafiles.copies.moreThanOne": "Higit sa isang kopya",
 	"mediafiles.bulk.alsoFiles": "I-delete din ang mga file",
 	"mediafiles.bulk.alsoFilesHint": "Mga file lang na in-import o isinama ng HolyArrs. Nananatili sa disk ang mga file na nahanap lang nito.",
 	"mediafiles.bulk.neverAdd": "Huwag nang idagdag ulit mula sa mga list",

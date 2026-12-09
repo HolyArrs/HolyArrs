@@ -737,6 +737,8 @@
 	"mediafiles.storage.orderHint": "돌아가며 고를 때 이 순서로 폴더를 쓰고, 같을 때도 이 순서로 정합니다.",
 	"mediafiles.storage.up": "위로",
 	"mediafiles.storage.down": "아래로",
+	"mediafiles.copies.heading": "사본",
+	"mediafiles.copies.moreThanOne": "사본이 둘 이상",
 	"mediafiles.bulk.alsoFiles": "파일도 삭제",
 	"mediafiles.bulk.alsoFilesHint": "HolyArrs가 가져오거나 편입한 파일만. 찾기만 한 파일은 디스크에 남습니다.",
 	"mediafiles.bulk.neverAdd": "목록에서 다시 추가하지 않기",

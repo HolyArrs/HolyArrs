@@ -737,6 +737,8 @@
 	"mediafiles.storage.orderHint": "ഊഴമനുസരിച്ച് ഈ ക്രമത്തിൽ ഫോൾഡറുകൾ എടുക്കും; തുല്യനിലയും ഇത് തീരുമാനിക്കും.",
 	"mediafiles.storage.up": "മുകളിലേക്ക്",
 	"mediafiles.storage.down": "താഴേക്ക്",
+	"mediafiles.copies.heading": "പകർപ്പുകൾ",
+	"mediafiles.copies.moreThanOne": "ഒന്നിലധികം പകർപ്പ്",
 	"mediafiles.bulk.alsoFiles": "ഫയലുകളും ഇല്ലാതാക്കുക",
 	"mediafiles.bulk.alsoFilesHint": "HolyArrs ഇമ്പോർട്ട് ചെയ്തതോ ഏറ്റെടുത്തതോ ആയ ഫയലുകൾ മാത്രം. കണ്ടെത്തിയത് മാത്രമായ ഫയലുകൾ ഡിസ്കിൽ തുടരും.",
 	"mediafiles.bulk.neverAdd": "ലിസ്റ്റുകളിൽ നിന്ന് വീണ്ടും ചേർക്കരുത്",

@@ -737,6 +737,8 @@
 	"mediafiles.storage.orderHint": "順番に選ぶときはこの順序でフォルダーを使い、同点のときもこの順序で決めます。",
 	"mediafiles.storage.up": "上へ",
 	"mediafiles.storage.down": "下へ",
+	"mediafiles.copies.heading": "コピー",
+	"mediafiles.copies.moreThanOne": "複数のコピー",
 	"mediafiles.bulk.alsoFiles": "ファイルも削除",
 	"mediafiles.bulk.alsoFilesHint": "HolyArrs がインポートまたは管理対象に追加したファイルのみ。見つけただけのファイルはディスクに残ります。",
 	"mediafiles.bulk.neverAdd": "リストから再追加しない",

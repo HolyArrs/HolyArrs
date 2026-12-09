@@ -737,6 +737,8 @@
 	"mediafiles.storage.orderHint": "Til skiptis tekur möppurnar í þessari röð; hún sker líka úr við jafntefli.",
 	"mediafiles.storage.up": "Upp",
 	"mediafiles.storage.down": "Niður",
+	"mediafiles.copies.heading": "Afrit",
+	"mediafiles.copies.moreThanOne": "Fleiri en eitt afrit",
 	"mediafiles.bulk.alsoFiles": "Eyða líka skrám",
 	"mediafiles.bulk.alsoFilesHint": "Aðeins skrár sem HolyArrs flutti inn eða tók upp. Skrár sem það fann bara haldast á diski.",
 	"mediafiles.bulk.neverAdd": "Ekki bæta þeim aftur við af listum",

@@ -737,6 +737,8 @@
 	"mediafiles.storage.orderHint": "Η εκ περιτροπής παίρνει τους φακέλους με αυτή τη σειρά· αυτή κρίνει και τις ισοπαλίες.",
 	"mediafiles.storage.up": "Πάνω",
 	"mediafiles.storage.down": "Κάτω",
+	"mediafiles.copies.heading": "Αντίγραφα",
+	"mediafiles.copies.moreThanOne": "Πάνω από ένα αντίγραφο",
 	"mediafiles.bulk.alsoFiles": "Διαγραφή και των αρχείων",
 	"mediafiles.bulk.alsoFilesHint": "Μόνο αρχεία που το HolyArrs εισήγαγε ή υιοθέτησε. Όσα απλώς βρήκε μένουν στον δίσκο.",
 	"mediafiles.bulk.neverAdd": "Να μην ξαναπροστεθούν από λίστες",

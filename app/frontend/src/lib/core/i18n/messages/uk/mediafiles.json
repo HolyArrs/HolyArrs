@@ -737,6 +737,8 @@
 	"mediafiles.storage.orderHint": "По черзі бере теки в цьому порядку; він же вирішує при рівності.",
 	"mediafiles.storage.up": "Вгору",
 	"mediafiles.storage.down": "Вниз",
+	"mediafiles.copies.heading": "Копії",
+	"mediafiles.copies.moreThanOne": "Більше однієї копії",
 	"mediafiles.bulk.alsoFiles": "Також видалити файли",
 	"mediafiles.bulk.alsoFilesHint": "Лише файли, які HolyArrs імпортував або прийняв. Файли, які він лише знайшов, лишаються на диску.",
 	"mediafiles.bulk.neverAdd": "Більше не додавати зі списків",

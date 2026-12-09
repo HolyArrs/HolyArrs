@@ -743,6 +743,7 @@
 	"discover.leftovers.rescanFailed": "اسکن دوبارهٔ پوشه ممکن نشد",
 	"discover.leftovers.title": "فایل‌های باقی‌مانده",
 	"discover.leftovers.intro": "فایل‌هایی در این پوشه که هیچ قسمتی را پر نمی‌کنند. تطبیق آن‌ها را سر جایشان نگه می‌دارد.",
+	"discover.leftovers.introMovie": "فایل‌هایی در این پوشه که فایل فیلم نیستند. تطبیق آن‌ها را سر جایشان نگه می‌دارد.",
 	"discover.leftovers.countOne": "۱ فایل باقی‌مانده",
 	"discover.leftovers.countOther": "{n} فایل باقی‌مانده",
 	"discover.leftovers.none": "فایل باقی‌مانده‌ای نیست",
@@ -814,5 +815,16 @@
 	"discover.titleOwned.downloaded": "دانلود شد",
 	"discover.titleLibrary.leftInDownloader": "فایل‌ها در دانلودر می‌مانند.",
 	"discover.titleLibrary.leftInDownloaderShort": "دانلود شد · در دانلودر ماند",
-	"discover.titleLibrary.onItsWayDownloader": "در حال دانلود در دانلودر"
+	"discover.titleLibrary.onItsWayDownloader": "در حال دانلود در دانلودر",
+	"discover.leftovers.reason.extra": "یک محتوای اضافه، مثل تریلر",
+	"discover.leftovers.copyOfMovie": "نسخه‌ای دیگر از این فیلم",
+	"discover.leftovers.copyOfEpisode": "نسخه‌ای دیگر از {ep}",
+	"discover.leftovers.copiesOne": "۱ نسخه اضافه",
+	"discover.leftovers.copiesOther": "{n} نسخه اضافه",
+	"discover.leftovers.delete": "حذف",
+	"discover.leftovers.deleteTitle": "این نسخه حذف شود؟",
+	"discover.leftovers.deleteBody": "به «اخیراً حذف‌شده» می‌رود. فایلی که تماشا می‌کنید می‌ماند.",
+	"discover.leftovers.deleteCopy": "حذف نسخه",
+	"discover.leftovers.copyDeleted": "نسخه حذف شد",
+	"discover.leftovers.deleteFailed": "حذف نسخه ممکن نشد"
 }

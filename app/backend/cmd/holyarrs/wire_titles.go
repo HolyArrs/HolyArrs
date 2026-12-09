@@ -131,6 +131,7 @@ func (a *handlers) listTitles(w http.ResponseWriter, r *http.Request) {
 		if wantGrid {
 			g := gridOf(v)
 			g.Resolutions = discover.ShowResolutions(ctx, t.ID)
+			g.ExtraCopies = discover.ExtraCopies(ctx, t.ID)
 			grid = append(grid, g)
 			continue
 		}

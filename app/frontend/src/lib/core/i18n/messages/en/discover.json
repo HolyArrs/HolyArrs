@@ -743,6 +743,7 @@
 	"discover.leftovers.rescanFailed": "Couldn't rescan the folder",
 	"discover.leftovers.title": "Leftover files",
 	"discover.leftovers.intro": "Files in this folder that fill no episode. Matching keeps them where they are.",
+	"discover.leftovers.introMovie": "Files in this folder that are not the movie's file. Matching keeps them where they are.",
 	"discover.leftovers.countOne": "1 leftover file",
 	"discover.leftovers.countOther": "{n} leftover files",
 	"discover.leftovers.none": "No leftover files",
@@ -814,5 +815,16 @@
 	"discover.titleOwned.downloaded": "Downloaded",
 	"discover.titleLibrary.leftInDownloader": "The files stay in the Downloader.",
 	"discover.titleLibrary.leftInDownloaderShort": "Downloaded · left in the Downloader",
-	"discover.titleLibrary.onItsWayDownloader": "Downloading in the Downloader"
+	"discover.titleLibrary.onItsWayDownloader": "Downloading in the Downloader",
+	"discover.leftovers.reason.extra": "An extra, like a trailer",
+	"discover.leftovers.copyOfMovie": "Another copy of this movie",
+	"discover.leftovers.copyOfEpisode": "Another copy of {ep}",
+	"discover.leftovers.copiesOne": "1 extra copy",
+	"discover.leftovers.copiesOther": "{n} extra copies",
+	"discover.leftovers.delete": "Delete",
+	"discover.leftovers.deleteTitle": "Delete this copy?",
+	"discover.leftovers.deleteBody": "Goes to Recently deleted. The file you watch stays.",
+	"discover.leftovers.deleteCopy": "Delete copy",
+	"discover.leftovers.copyDeleted": "Copy deleted",
+	"discover.leftovers.deleteFailed": "Couldn't delete the copy"
 }

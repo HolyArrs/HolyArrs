@@ -737,6 +737,8 @@
 	"mediafiles.storage.orderHint": "Round robin takes the folders in this order; it also breaks ties.",
 	"mediafiles.storage.up": "Up",
 	"mediafiles.storage.down": "Down",
+	"mediafiles.copies.heading": "Copies",
+	"mediafiles.copies.moreThanOne": "More than one copy",
 	"mediafiles.bulk.alsoFiles": "Also delete files",
 	"mediafiles.bulk.alsoFilesHint": "Only files HolyArrs imported or adopted. Files it only found stay on disk.",
 	"mediafiles.bulk.neverAdd": "Don't add them again from lists",

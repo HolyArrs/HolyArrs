@@ -737,6 +737,8 @@
 	"mediafiles.storage.orderHint": "輪流時依此順序使用資料夾，相同時也依此順序決定。",
 	"mediafiles.storage.up": "上移",
 	"mediafiles.storage.down": "下移",
+	"mediafiles.copies.heading": "副本",
+	"mediafiles.copies.moreThanOne": "不只一個副本",
 	"mediafiles.bulk.alsoFiles": "同時刪除檔案",
 	"mediafiles.bulk.alsoFilesHint": "僅限 HolyArrs 匯入或接管的檔案。它只是找到的檔案會留在磁碟上。",
 	"mediafiles.bulk.neverAdd": "不再從清單加入",

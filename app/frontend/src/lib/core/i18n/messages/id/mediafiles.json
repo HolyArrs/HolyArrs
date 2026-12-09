@@ -737,6 +737,8 @@
 	"mediafiles.storage.orderHint": "Bergiliran mengambil folder dengan urutan ini; urutan ini juga menentukan saat seri.",
 	"mediafiles.storage.up": "Naik",
 	"mediafiles.storage.down": "Turun",
+	"mediafiles.copies.heading": "Salinan",
+	"mediafiles.copies.moreThanOne": "Lebih dari satu salinan",
 	"mediafiles.bulk.alsoFiles": "Hapus juga file-nya",
 	"mediafiles.bulk.alsoFilesHint": "Hanya file yang diimpor atau diambil alih HolyArrs. File yang hanya ditemukannya tetap ada di disk.",
 	"mediafiles.bulk.neverAdd": "Jangan tambahkan lagi dari daftar",

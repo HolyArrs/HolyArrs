@@ -737,6 +737,8 @@
 	"mediafiles.storage.orderHint": "Po vrsti jemlje mape v tem vrstnem redu; to tudi odloča pri izenačenju.",
 	"mediafiles.storage.up": "Gor",
 	"mediafiles.storage.down": "Dol",
+	"mediafiles.copies.heading": "Kopije",
+	"mediafiles.copies.moreThanOne": "Več kot ena kopija",
 	"mediafiles.bulk.alsoFiles": "Izbriši tudi datoteke",
 	"mediafiles.bulk.alsoFilesHint": "Samo datoteke, ki jih je HolyArrs uvozil ali prevzel. Datoteke, ki jih je samo našel, ostanejo na disku.",
 	"mediafiles.bulk.neverAdd": "Ne dodajaj jih več s seznamov",

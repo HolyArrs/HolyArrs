@@ -737,6 +737,8 @@
 	"mediafiles.storage.orderHint": "Vuorottelu käyttää kansioita tässä järjestyksessä; se ratkaisee myös tasatilanteet.",
 	"mediafiles.storage.up": "Ylös",
 	"mediafiles.storage.down": "Alas",
+	"mediafiles.copies.heading": "Kopiot",
+	"mediafiles.copies.moreThanOne": "Useampi kuin yksi kopio",
 	"mediafiles.bulk.alsoFiles": "Poista myös tiedostot",
 	"mediafiles.bulk.alsoFilesHint": "Vain tiedostot, jotka HolyArrs on tuonut tai ottanut haltuun. Tiedostot, jotka se vain löysi, jäävät levylle.",
 	"mediafiles.bulk.neverAdd": "Älä lisää niitä uudelleen listoista",
