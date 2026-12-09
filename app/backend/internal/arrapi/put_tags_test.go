@@ -51,6 +51,16 @@ func TestPutSeriesAndMovieUpdateTags(t *testing.T) {
 		t.Fatalf("series tags after clear: %d %s", st, body)
 	}
 
+	// Bulk editor replace with an empty list clears too (same nil-list bug).
+	r.send("PUT", fmt.Sprintf("series/%d", show), fmt.Sprintf(`{"tags":[%d]}`, a))
+	if st, body := r.send("PUT", "series/editor", fmt.Sprintf(`{"seriesIds":[%d],"tags":[],"applyTags":"replace"}`, show)); st != 202 {
+		t.Fatalf("editor replace empty: %d %s", st, body)
+	}
+	st, body = r.get(fmt.Sprintf("series/%d", show))
+	if st != 200 || json.Unmarshal(body, &out) != nil || len(out.Tags) != 0 {
+		t.Fatalf("series tags after editor clear: %d %s", st, body)
+	}
+
 	// Movie PUT: set tags, omit tags (preserve), clear tags.
 	doRad := func(method, path, payload string) (int, []byte) {
 		req := httptest.NewRequest(method, "/radarr/api/v3/"+path, strings.NewReader(payload))
