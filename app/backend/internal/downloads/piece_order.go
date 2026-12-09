@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"net/http"
 	"net/url"
+	"sync"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 )
@@ -51,14 +52,23 @@ func (q *Qbittorrent) PieceOrder(ctx context.Context, id string) (PieceOrder, er
 	return PieceOrder{FirstLast: rows[0].FirstLast, Sequential: rows[0].Sequential}, nil
 }
 
+// pieceOrderLocks keeps two SetPieceOrder calls for the same torrent from
+// both reading the old state and both toggling, which would undo each other.
+var pieceOrderLocks sync.Map // torrent hash -> *sync.Mutex
+
 // SetPieceOrder sets a torrent's piece order. qBittorrent only offers
 // toggles, so the order is read first and a switch is flipped only when it
-// differs; asking twice for the same order changes nothing.
+// differs; asking twice for the same order changes nothing. The answer is
+// read back from qBittorrent, so a change made elsewhere at the same moment
+// (its own web page) shows as an error instead of a wrong answer.
 func (q *Qbittorrent) SetPieceOrder(ctx context.Context, id string, firstLast, sequential *bool) (PieceOrder, error) {
 	h, err := qbitHash(id)
 	if err != nil {
 		return PieceOrder{}, err
 	}
+	mu, _ := pieceOrderLocks.LoadOrStore(h, &sync.Mutex{})
+	mu.(*sync.Mutex).Lock()
+	defer mu.(*sync.Mutex).Unlock()
 	now, err := q.PieceOrder(ctx, h)
 	if err != nil {
 		return PieceOrder{}, err
@@ -67,15 +77,20 @@ func (q *Qbittorrent) SetPieceOrder(ctx context.Context, id string, firstLast, s
 		if _, err := q.call(ctx, http.MethodPost, "torrents/toggleFirstLastPiecePrio", url.Values{"hashes": {h}}); err != nil {
 			return now, err
 		}
-		now.FirstLast = *firstLast
 	}
 	if sequential != nil && *sequential != now.Sequential {
 		if _, err := q.call(ctx, http.MethodPost, "torrents/toggleSequentialDownload", url.Values{"hashes": {h}}); err != nil {
-			return now, err
+			return now, fmt.Errorf("first and last pieces may already have changed: %w", err)
 		}
-		now.Sequential = *sequential
 	}
-	return now, nil
+	got, err := q.PieceOrder(ctx, h)
+	if err != nil {
+		return now, err
+	}
+	if (firstLast != nil && got.FirstLast != *firstLast) || (sequential != nil && got.Sequential != *sequential) {
+		return got, fmt.Errorf("qbittorrent: the piece order changed elsewhere at the same time; ask again")
+	}
+	return got, nil
 }
 
 func asPieceOrderer(e Engine, f func(PieceOrderer) error) error {

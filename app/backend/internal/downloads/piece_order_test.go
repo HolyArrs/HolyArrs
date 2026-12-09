@@ -20,6 +20,7 @@ type orderQB struct {
 	firstLast, sequential bool
 	flFlips, seqFlips     int
 	gone                  bool
+	undone                bool // someone flips each switch straight back (qBittorrent's own page)
 }
 
 func (f *orderQB) start(t *testing.T) string {
@@ -36,12 +37,22 @@ func (f *orderQB) start(t *testing.T) string {
 			}
 			_, _ = w.Write([]byte(`[{"hash":"` + r.Form.Get("hashes") + `","state":"downloading","f_l_piece_prio":` +
 				strconv.FormatBool(f.firstLast) + `,"seq_dl":` + strconv.FormatBool(f.sequential) + `}]`))
-		case "/api/v2/torrents/toggleFirstLastPiecePrio":
-			f.firstLast = !f.firstLast
-			f.flFlips++
-		case "/api/v2/torrents/toggleSequentialDownload":
-			f.sequential = !f.sequential
-			f.seqFlips++
+		case "/api/v2/torrents/toggleFirstLastPiecePrio", "/api/v2/torrents/toggleSequentialDownload":
+			// Like the real client: toggles need POST and hashes, and an unknown torrent is ignored.
+			if r.Method != http.MethodPost || r.Form.Get("hashes") == "" {
+				http.Error(w, "bad request", http.StatusBadRequest)
+				return
+			}
+			if f.gone || f.undone {
+				return
+			}
+			if r.URL.Path == "/api/v2/torrents/toggleFirstLastPiecePrio" {
+				f.firstLast = !f.firstLast
+				f.flFlips++
+			} else {
+				f.sequential = !f.sequential
+				f.seqFlips++
+			}
 		case "/api/v2/sync/maindata":
 			_, _ = w.Write([]byte(`{"torrents":{}}`))
 		}
@@ -145,4 +156,37 @@ func TestDownloadPieceOrderRoute(t *testing.T) {
 	do(t, "PUT", x.srv.URL+"/api/v1/downloads/999/piece-order", `{"first_last":true}`, 404)
 	exec41(t, x.s, "UPDATE downloads SET state = 'cleaned'")
 	do(t, "PUT", base, `{"first_last":false}`, 409)
+}
+
+// Two identical requests at once must not both toggle and undo each other.
+func TestPieceOrderConcurrentRequestsAgree(t *testing.T) {
+	f := &orderQB{}
+	q := NewQbittorrent(f.start(t), nil)
+	h := "abcdabcdabcdabcdabcdabcdabcdabcdabcdabcd"
+	var wg sync.WaitGroup
+	errs := make([]error, 4)
+	for i := range errs {
+		wg.Add(1)
+		go func() { defer wg.Done(); _, errs[i] = q.SetPieceOrder(context.Background(), h, nil, setTo(true)) }()
+	}
+	wg.Wait()
+	for i, err := range errs {
+		if err != nil {
+			t.Fatalf("request %d: %v", i, err)
+		}
+	}
+	if _, seq := f.flips(); seq != 1 || !f.sequential {
+		t.Fatalf("want one toggle ending on, got %d toggles, sequential=%v", seq, f.sequential)
+	}
+}
+
+// The answer comes from qBittorrent after the change, so a switch flipped
+// back elsewhere at the same moment is reported, not claimed as done.
+func TestPieceOrderAnswerIsReadBack(t *testing.T) {
+	f := &orderQB{undone: true}
+	q := NewQbittorrent(f.start(t), nil)
+	got, err := q.SetPieceOrder(context.Background(), "abcdabcdabcdabcdabcdabcdabcdabcdabcdabcd", setTo(true), nil)
+	if err == nil || got.FirstLast {
+		t.Fatalf("want an error and first-last still off, got %+v %v", got, err)
+	}
 }
