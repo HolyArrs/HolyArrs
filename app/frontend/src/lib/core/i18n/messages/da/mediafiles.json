@@ -363,6 +363,8 @@
 	"mediafiles.copy.versionName": "Versionsnavn",
 	"mediafiles.copy.pickRules": "Valgregler",
 	"mediafiles.copy.libraryFolder": "Biblioteksmappe",
+	"mediafiles.sortFilter.anyFolder": "Alle mapper",
+	"mediafiles.sortFilter.folderId": "Biblioteksmappe {id}",
 	"mediafiles.copy.editionWish": "Ønsket edition",
 	"mediafiles.copy.optional": "(valgfrit)",
 	"mediafiles.copy.editionExample": "Biograf",

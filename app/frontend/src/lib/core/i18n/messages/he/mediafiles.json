@@ -363,6 +363,8 @@
 	"mediafiles.copy.versionName": "שם הגרסה",
 	"mediafiles.copy.pickRules": "כללי בחירה",
 	"mediafiles.copy.libraryFolder": "תיקיית ספרייה",
+	"mediafiles.sortFilter.anyFolder": "כל תיקייה",
+	"mediafiles.sortFilter.folderId": "תיקיית ספרייה {id}",
 	"mediafiles.copy.editionWish": "מהדורה רצויה",
 	"mediafiles.copy.optional": "(אופציונלי)",
 	"mediafiles.copy.editionExample": "תיאטרלית",

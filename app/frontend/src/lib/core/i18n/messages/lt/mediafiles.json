@@ -363,6 +363,8 @@
 	"mediafiles.copy.versionName": "Versijos pavadinimas",
 	"mediafiles.copy.pickRules": "Pasirinkimo taisyklės",
 	"mediafiles.copy.libraryFolder": "Bibliotekos aplankas",
+	"mediafiles.sortFilter.anyFolder": "Bet kuris aplankas",
+	"mediafiles.sortFilter.folderId": "Bibliotekos aplankas {id}",
 	"mediafiles.copy.editionWish": "Pageidaujamas leidimas",
 	"mediafiles.copy.optional": "(neprivaloma)",
 	"mediafiles.copy.editionExample": "Theatrical",

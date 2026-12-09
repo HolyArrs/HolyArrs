@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { TitleView } from '../core/types.ts';
-import { activeCount, applyLayout, bulkSearchBody, chosenColumns, columnsFor, columnSort, fitColumns, filterCounts, loadColumns, loadSaved, moveColumn, noFilter, passes, saveColumns, saveSaved, sortLabel, sortLabels, sortsFor, sortTitles, startDir, statusCount, tableMinWidth, type FilterContext } from './table.ts';
+import { readFilter } from './library-url.ts';
+import { activeCount, applyLayout, bulkSearchBody, folderFor, chosenColumns, columnsFor, columnSort, fitColumns, filterCounts, loadColumns, loadSaved, moveColumn, noFilter, passes, saveColumns, saveSaved, sortLabel, sortLabels, sortsFor, sortTitles, startDir, statusCount, tableMinWidth, type FilterContext } from './table.ts';
 
 function memory() {
 	const m = new Map<string, string>();
@@ -114,6 +115,9 @@ describe('search all', () => {
 	});
 	it('sends the kind shown, and nothing for every kind', () => {
 		expect(bulkSearchBody('all')).toBeUndefined();
+		expect(bulkSearchBody('all', 4)).toEqual({ library_folder_id: 4 });
+		expect(bulkSearchBody('movie', 4)).toEqual({ kind: 'movie', library_folder_id: 4 });
+		expect(bulkSearchBody('movie', 0)).toEqual({ kind: 'movie' });
 		expect(['movie', 'show', 'artist'].map((k) => bulkSearchBody(k as 'movie'))).toEqual([{ kind: 'movie' }, { kind: 'show' }, { kind: 'artist' }]);
 	});
 });
@@ -168,11 +172,66 @@ describe('filter counts', () => {
 	});
 });
 
+describe('Library folder filters', () => {
+	const ctx: FilterContext = { askers: () => [], seriesOf: () => undefined };
+	const versions = (...folders: number[]) => folders.map((id, i) => ({ id: i + 1, library_folder_id: id })) as TitleView['versions'];
+	const titles = [movie(1, 'Two folders', { versions: versions(10, 20, 20) }), movie(2, 'Second folder', { versions: versions(20) }), movie(3, 'Unassigned'), show(4, 'Show', {}, { versions: versions(30) })];
+	it('matches any assigned Version, even without files, once per title', () => {
+		expect(titles.filter((t) => passes(t, { ...noFilter, folder: 10 }, ctx)).map((t) => t.id)).toEqual([1]);
+		expect(titles.filter((t) => passes(t, { ...noFilter, folder: 20 }, ctx)).map((t) => t.id)).toEqual([1, 2]);
+		expect(titles.filter((t) => passes(t, { ...noFilter, folder: 30 }, ctx)).map((t) => t.id)).toEqual([4]);
+		expect(titles.filter((t) => passes(t, noFilter, ctx))).toHaveLength(4);
+	});
+	it('counts distinct titles per folder under the other filters', () => {
+		const f = { ...noFilter, folder: 10 };
+		expect(Object.fromEntries(filterCounts(titles, f, ctx).folders)).toEqual({ 10: 1, 20: 2, 30: 1 });
+		// The Search all missing count follows the folder, as the search does.
+		expect(statusCount(titles, 'all', 'all', ctx, 20)).toBe(2);
+		expect(statusCount(titles, 'movie', 'all', ctx, 30)).toBe(0);
+		expect(Object.fromEntries(filterCounts(titles, { ...f, subs: true }, { ...ctx, subsMissing: (t) => t.id === 2 }).folders)).toEqual({ 20: 1 });
+		expect(activeCount(f)).toBe(1);
+		expect(filterCounts(titles, f, ctx).kept.any).toBe(1);
+	});
+	it('drops a folder of another shelf and keeps a removed one', () => {
+		const fs = [{ id: 1, kind: 'movie' }, { id: 2, kind: 'show' }, { id: 3, kind: 'music' }];
+		expect([folderFor(1, 'movie', fs, true), folderFor(1, 'show', fs, true), folderFor(1, 'all', fs, true), folderFor(3, 'artist', fs, true), folderFor(2, 'artist', fs, true)]).toEqual([1, 0, 1, 3, 0]);
+		expect(folderFor(99, 'show', fs, true)).toBe(99);
+		expect(folderFor(1, 'movie', fs, false)).toBe(0);
+	});
+	it('reads movie status from the Versions in the chosen folder', () => {
+		// Movies in /movies, a 4K Version in /movies-4k still missing.
+		const slot = (id: number, version_id: number, state: string) => ({ id, version_id, state }) as TitleView['slots'][number];
+		const both = movie(9, 'Both', { versions: [{ id: 91, library_folder_id: 10 }, { id: 92, library_folder_id: 20 }] as TitleView['versions'], slots: [slot(1, 91, 'in_library'), slot(2, 92, 'wanted')] });
+		expect(passes(both, { ...noFilter, status: 'missing' }, ctx)).toBe(true);
+		expect(passes(both, { ...noFilter, status: 'missing', folder: 10 }, ctx)).toBe(false);
+		expect(passes(both, { ...noFilter, status: 'have', folder: 10 }, ctx)).toBe(true);
+		expect(passes(both, { ...noFilter, status: 'missing', folder: 20 }, ctx)).toBe(true);
+		expect(statusCount([both], 'movie', 'missing', ctx, 10)).toBe(0);
+		expect(statusCount([both], 'movie', 'missing', ctx, 20)).toBe(1);
+		const c = filterCounts([both], { ...noFilter, status: 'missing' }, ctx);
+		expect(Object.fromEntries(c.folders)).toEqual({ 20: 1 });
+		expect(filterCounts([both], { ...noFilter, folder: 10 }, ctx).status.missing).toBe(0);
+	});
+	it('reads valid folder IDs from URLs and keeps them in saved filters', () => {
+		for (const kind of ['', 'movie', 'show', 'artist']) expect(readFilter(new URLSearchParams(`kind=${kind}&folder=20`)).folder).toBe(20);
+		for (const id of ['', '0', '-1', 'text', '1.5', '1e2', '0x10', '9007199254740992']) expect(readFilter(new URLSearchParams(`folder=${id}`)).folder).toBe(0);
+		const store = memory();
+		saveSaved(3, 'movie', [{ name: 'Anime movies', filter: { ...noFilter, folder: 20 } }], store);
+		expect(loadSaved(3, 'movie', store)[0].filter.folder).toBe(20);
+		store.setItem('holyarrs.library-filters.3.movie', JSON.stringify([{ name: 'Old', filter: { status: 'all' } }]));
+		expect(loadSaved(3, 'movie', store)[0].filter.folder).toBe(0);
+		for (const folder of ['20', null, -1, 1.5]) {
+			store.setItem('holyarrs.library-filters.3.movie', JSON.stringify([{ name: 'Bad folder', filter: { folder } }]));
+			expect(loadSaved(3, 'movie', store)[0].filter.folder).toBe(0);
+		}
+	});
+});
+
 describe('saved filters', () => {
 	it('round-trip per member and library, filling choices added later', () => {
 		const store = memory();
 		saveSaved(3, 'show', [{ name: 'Missing, kept', filter: { ...noFilter, status: 'missing', kept: 'on' } }], store);
-		expect(loadSaved(3, 'show', store)).toEqual([{ name: 'Missing, kept', filter: { status: 'missing', kept: 'on', asker: 'anyone', series: 0, codec: '', subs: false, watched: false } }]);
+		expect(loadSaved(3, 'show', store)).toEqual([{ name: 'Missing, kept', filter: { status: 'missing', kept: 'on', asker: 'anyone', series: 0, folder: 0, codec: '', subs: false, watched: false } }]);
 		expect(loadSaved(3, 'movie', store)).toEqual([]);
 		store.setItem('holyarrs.library-filters.3.movie', JSON.stringify([{ name: 'Old', filter: { status: 'have' } }, { bad: 1 }]));
 		expect(loadSaved(3, 'movie', store)).toEqual([{ name: 'Old', filter: { ...noFilter, status: 'have' } }]);

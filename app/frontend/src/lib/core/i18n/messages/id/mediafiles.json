@@ -363,6 +363,8 @@
 	"mediafiles.copy.versionName": "Nama Versi",
 	"mediafiles.copy.pickRules": "Aturan pilihan",
 	"mediafiles.copy.libraryFolder": "Folder pustaka",
+	"mediafiles.sortFilter.anyFolder": "Folder mana saja",
+	"mediafiles.sortFilter.folderId": "Folder pustaka {id}",
 	"mediafiles.copy.editionWish": "Edisi yang diinginkan",
 	"mediafiles.copy.optional": "(opsional)",
 	"mediafiles.copy.editionExample": "Bioskop",
