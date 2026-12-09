@@ -244,6 +244,7 @@
 	"server.discover.too-many-lookups-try-again-in": "অনেক লুকআপ; এক মিনিট পরে আবার চেষ্টা করুন",
 	"server.discover.type-must-be-all-movies-or": "type হতে হবে all, movies বা shows",
 	"server.discover.type-must-be-all-movies-or-2": "type হতে হবে all, movies বা shows এবং region একটি দেশের কোড",
+	"server.downloads.no-file-is-in-the-way": "এই ডাউনলোডের পথে আর কোনো ফাইল নেই; আবার ইমপোর্ট করুন",
 	"server.downloads.a-tracker-is-an-http-https": "একটি ট্র্যাকার ইন্টারনেটের একটি http, https বা udp ঠিকানা (লোকালগুলোর জন্য ডাউনলোডারের লোকাল নেটওয়ার্ক অ্যাক্সেস লাগে): {u}",
 	"server.downloads.add-500-torrents-at-most-at": "একবারে সর্বোচ্চ ৫০০টি টরেন্ট যোগ করুন",
 	"server.downloads.added": "যোগ হয়েছে",

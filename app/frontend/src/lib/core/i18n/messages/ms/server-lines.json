@@ -244,6 +244,7 @@
 	"server.discover.too-many-lookups-try-again-in": "terlalu banyak carian; cuba lagi dalam seminit",
 	"server.discover.type-must-be-all-movies-or": "type mesti all, movies atau shows",
 	"server.discover.type-must-be-all-movies-or-2": "type mesti all, movies atau shows dan region kod negara",
+	"server.downloads.no-file-is-in-the-way": "tiada lagi fail yang menghalang muat turun ini; import semula",
 	"server.downloads.a-tracker-is-an-http-https": "penjejak ialah alamat http, https atau udp di internet (yang setempat memerlukan akses rangkaian setempat Pemuat turun): {u}",
 	"server.downloads.add-500-torrents-at-most-at": "tambah paling banyak 500 torrent sekali gus",
 	"server.downloads.added": "Ditambah",

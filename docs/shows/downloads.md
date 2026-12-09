@@ -68,6 +68,8 @@ Good to know:
 
 An episode lands in **Review** (shown as Needs a decision in History) when HolyArrs ran out of releases, or a file it did not place already sits where the episode should go. After a failed download, **Keep waiting** under **When a download fails and nothing else passes** (Settings > Downloaders) keeps looking for the episode instead of sending it to Review.
 
+When a file HolyArrs did not place already has the episode's name, the card offers two choices. **Keep the one there** links that file to the episode and changes nothing on disk. **Replace it** moves that file to Recently deleted, where you can bring it back, and imports the download in its place. If the import fails, the file goes back where it was. Neither choice is offered in a Look-only folder.
+
 For one episode, pick one:
 
 | Choice | What happens |

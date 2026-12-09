@@ -743,6 +743,8 @@ export interface Decision {
 	import_file?: string;
 	// The finished download's folder; Import files by hand opens there.
 	import_folder?: string;
+	/** A file HolyArrs did not place sits where this one goes: Replace it or Keep the one there. */
+	in_the_way?: boolean;
 	// Import again reads the download's folder right now.
 	reading?: boolean;
 }

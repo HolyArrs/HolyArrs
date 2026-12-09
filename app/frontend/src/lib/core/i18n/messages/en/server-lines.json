@@ -239,6 +239,7 @@
 	"server.discover.too-many-lookups-try-again-in": "too many lookups; try again in a minute",
 	"server.discover.type-must-be-all-movies-or": "type must be all, movies or shows",
 	"server.discover.type-must-be-all-movies-or-2": "type must be all, movies or shows and region a country code",
+	"server.downloads.no-file-is-in-the-way": "no file is in the way of this download any more; import again",
 	"server.downloads.a-tracker-is-an-http-https": "a tracker is an http, https or udp address on the internet (local ones need the Downloader's local network access): {u}",
 	"server.downloads.add-500-torrents-at-most-at": "add 500 torrents at most at once",
 	"server.downloads.added": "Added",

@@ -244,6 +244,7 @@
 	"server.discover.too-many-lookups-try-again-in": "terlalu banyak pencarian; coba lagi dalam semenit",
 	"server.discover.type-must-be-all-movies-or": "type harus all, movies, atau shows",
 	"server.discover.type-must-be-all-movies-or-2": "type harus all, movies, atau shows dan region kode negara",
+	"server.downloads.no-file-is-in-the-way": "tidak ada lagi file yang menghalangi unduhan ini; impor lagi",
 	"server.downloads.a-tracker-is-an-http-https": "tracker adalah alamat http, https, atau udp di internet (yang lokal butuh akses jaringan lokal Pengunduh): {u}",
 	"server.downloads.add-500-torrents-at-most-at": "tambahkan maksimal 500 torrent sekaligus",
 	"server.downloads.added": "Ditambahkan",
