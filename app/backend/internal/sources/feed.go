@@ -303,7 +303,7 @@ func (s *Searcher) HandleFeed(ctx context.Context, r *jobs.Run) error {
 		}
 		judgedMovie := false
 		for _, c := range ctxs[titleID] {
-			if !mediafiles.SlotKept(c.sl, c.it.KeepUpToDate, c.ver.KeepUpToDate) {
+			if !slotKept(c) {
 				continue
 			}
 			judgedMovie = true
@@ -704,6 +704,12 @@ func (s *Searcher) feedSoon(ctx context.Context, now time.Time) string {
 		return ""
 	}
 	return database.FormatTime(now.Add(c.Grace))
+}
+
+// slotKept says whether a Slot's copy is still wanted: its Title is kept up
+// to date and mediafiles.SlotKept keeps the Slot.
+func slotKept(c slotCtx) bool {
+	return c.ti.KeepUpToDate && mediafiles.SlotKept(c.sl, c.it.KeepUpToDate, c.ver.KeepUpToDate)
 }
 
 // lookingStateNames is lookingStates as the strings the store compares with.
