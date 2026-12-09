@@ -68,6 +68,12 @@ Pick the selected resolution again, remove its chip or select **Clear filters** 
 - Music has no score, so the Music sort list leaves it out. A show that has only ever taken its details from TVMaze has none either.
 - Titles already in your Library get their score over the next few scheduled refreshes, up to 300 movies and 300 shows each run. To fill every title now, open **Settings > Schedules** and select **Run now** on **Refresh movie details** and **Refresh show details**. With **Refresh movie details** turned off, movies fill only with **Run now**.
 
+### Out
+
+**Out** sorts movies by the date they come home: the digital release date when it is known, else the physical date, else the cinema date.
+
+The Out column shows the digital date on its own once it has passed, and **Home release** in front of it while it is still ahead. A movie with no digital date shows its cinema date instead, **Cinemas** in front of a date still to come and **In cinemas** once it has opened. With no cinema date either, the column shows the physical date, or **Not known**.
+
 ## Related
 
 - [Downloaders](../downloads/downloaders.md)
