@@ -30099,7 +30099,7 @@
         "x-holyarrs-scope": "read"
       },
       "put": {
-        "description": "Sets the mode and saves own keys (an empty key removes it, a left-out key stays). A mode change applies at once.",
+        "description": "Sets the mode, the extras ticked (extras: under own, a list of streaming, charts, wiki and anime to also ask the server for; true or false still mean all or none) and saves own keys (an empty key removes it, a left-out key stays). A mode change applies at once.",
         "operationId": "putMetadataSettings",
         "requestBody": {
           "content": {
