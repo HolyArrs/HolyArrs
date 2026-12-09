@@ -18,6 +18,7 @@ type VersionView struct {
 	PickRulesName   string   `json:"pick_rules_name"`
 	LibraryFolderID int64    `json:"library_folder_id"`
 	FolderPath      string   `json:"folder_path"`
+	DownloaderID    *int64   `json:"downloader_id,omitempty"`
 	KeepUpToDate    bool     `json:"keep_up_to_date"`
 	Edition         string   `json:"edition"`
 	AudioLanguages  []string `json:"audio_languages"`
@@ -31,7 +32,7 @@ type VersionView struct {
 
 func VersionViewOf(ctx context.Context, db database.Querier, v mediafiles.Version) VersionView {
 	out := VersionView{ID: v.ID, Label: v.Label, Main: v.IsMain, PickRulesID: v.PickRulesID, LibraryFolderID: v.LibraryFolderID,
-		KeepUpToDate: v.KeepUpToDate, Edition: v.Edition, AudioLanguages: v.AudioLanguages}
+		KeepUpToDate: v.KeepUpToDate, Edition: v.Edition, AudioLanguages: v.AudioLanguages, DownloaderID: v.DownloaderID}
 	if out.AudioLanguages == nil {
 		out.AudioLanguages = []string{}
 	}

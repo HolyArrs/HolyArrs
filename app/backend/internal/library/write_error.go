@@ -48,7 +48,7 @@ func WriteError(w http.ResponseWriter, err error) {
 	case errors.Is(err, ErrBadGate), errors.Is(err, ErrBadDelay), errors.Is(err, ErrBadCustomName), errors.Is(err, ErrNotMovieFolder), errors.Is(err, ErrNotShowFolder), errors.Is(err, ErrNotMusicFolder),
 		errors.Is(err, ErrNoPickRules), errors.Is(err, ErrNotMusicRules), errors.Is(err, ErrNotVideoRules), errors.Is(err, ErrFolderPath), errors.Is(err, ErrFolderKind),
 		errors.Is(err, ErrFolderAbsent), errors.Is(err, ErrNoMetadataIDs), errors.Is(err, ErrVersionLabel), errors.Is(err, ErrNewEpisodes),
-		errors.Is(err, ErrTooManyVersions), errors.Is(err, ErrCopyChoice):
+		errors.Is(err, ErrTooManyVersions), errors.Is(err, ErrCopyChoice), errors.Is(err, ErrVersionDownloader):
 		webserver.Fail(w, http.StatusBadRequest, err.Error())
 	case errors.Is(err, database.ErrNotFound):
 		webserver.Fail(w, http.StatusNotFound, "not found")

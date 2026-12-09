@@ -222,6 +222,9 @@ type Version struct {
 	AudioLanguages  []string `db:"audio_languages,json"`
 	// FourK marks the title's 4K copy (at most one a title).
 	FourK bool `db:"four_k"`
+	// DownloaderID pins this Version's downloads to one Downloader; nil uses
+	// the normal title tags and Downloader priority.
+	DownloaderID *int64 `db:"downloader_id"`
 	// AskLine is the request line kept as its own copy that added this
 	// Version (an owner-added line's id), empty for any other copy.
 	AskLine string `db:"ask_line"`
