@@ -87,12 +87,17 @@ func TestTraktEachPersonOwnSignIn(t *testing.T) {
 
 // TestTraktOldSignInMoves (#941): the one sign-in kept before #941 moves to
 // the row of the person who made it, with watch history on, and the old
-// settings are emptied, so an upgrading owner sees no change.
+// TestTraktOldSignInMoves (#941): the one sign-in kept before goes to the
+// owner, even when an admin made it (trakt_oauth_person names them), so the
+// owner's Trakt tab and reviews keep working. With no owner yet the old
+// sign-in is kept, not wiped, and moves once there is one.
 func TestTraktOldSignInMoves(t *testing.T) {
 	ctx := context.Background()
 	f := newFakeTrakt(t)
 	now := time.Date(2026, 11, 20, 12, 0, 0, 0, time.UTC)
 	a := traktAuthRig(t, f, &now)
+	owner := int64(0)
+	a.OwnerID = func(context.Context) int64 { return owner }
 	f.valid = "access-old"
 	for k, v := range map[string]string{TraktKeyName: "cid", traktAccessName: "access-old", traktRefreshName: "rfrsh-old",
 		traktExpiresName: now.Add(48 * time.Hour).Format(time.RFC3339), traktUserName: "pawel", traktPersonName: "2"} {
@@ -100,14 +105,21 @@ func TestTraktOldSignInMoves(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	st := a.Status(ctx, 2)
+	if a.SignedIn(ctx, 1) || a.SignedIn(ctx, 2) {
+		t.Fatal("moved with no owner")
+	}
+	if v := a.setting(ctx, traktAccessName); v != "access-old" {
+		t.Fatalf("no owner wiped the old sign-in: %q", v)
+	}
+	owner = 1
+	st := a.Status(ctx, 1)
 	if !st.SignedIn || st.Username != "pawel" || !st.On || st.ExpiresAt == nil {
 		t.Fatalf("moved sign-in %+v", st)
 	}
-	if a.SignedIn(ctx, 1) {
-		t.Fatal("the sign-in moved to someone else")
+	if a.SignedIn(ctx, 2) {
+		t.Fatal("the sign-in moved to the admin who made it, not the owner")
 	}
-	if _, tok, err := a.Access(ctx, 2); tok != "access-old" || err != nil {
+	if _, tok, err := a.Access(ctx, 1); tok != "access-old" || err != nil {
 		t.Fatalf("moved token %q %v", tok, err)
 	}
 	for _, k := range []string{traktAccessName, traktRefreshName, traktUserName, traktPersonName} {
@@ -115,7 +127,7 @@ func TestTraktOldSignInMoves(t *testing.T) {
 			t.Fatalf("old setting %s kept %q", k, v)
 		}
 	}
-	if got, _ := a.Readers(ctx); len(got) != 1 || got[0] != 2 {
+	if got, _ := a.Readers(ctx); len(got) != 1 || got[0] != 1 {
 		t.Fatalf("readers %v", got)
 	}
 }

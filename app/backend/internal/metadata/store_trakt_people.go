@@ -140,23 +140,20 @@ func traktReaders(ctx context.Context, q database.Lister) ([]int64, error) {
 	return out, rows.Err()
 }
 
+// errNoTraktOwner: there is no owner yet to give the old sign-in to; it is
+// kept and moved later.
+var errNoTraktOwner = errors.New("no owner to move the old Trakt sign-in to")
+
 // moveOldTraktSignIn puts the one sign-in kept before #941 (in the Trakt
-// settings group) into its person's row with history_on set, so an
-// upgrading owner sees no change. A sign-in that names nobody goes to the
-// owner.
+// settings group) into the owner's row with history_on set, so an
+// upgrading owner sees no change.
 func moveOldTraktSignIn(ctx context.Context, v *secrets.Vault, old map[string]string, owner int64) error {
-	person := int64(0)
-	if p := old[traktPersonName]; p != "" {
-		if err := json.Unmarshal([]byte(p), &person); err != nil {
-			person = 0
-		}
+	// The old sign-in was the server's, whoever made it: it always goes to
+	// the owner, whose features (the Trakt tab, reviews) use it.
+	if owner == 0 {
+		return errNoTraktOwner
 	}
-	if person == 0 {
-		person = owner
-	}
-	if person == 0 {
-		return nil
-	}
+	person := owner
 	var have int
 	_ = v.Store().Read().QueryRowContext(ctx, "SELECT count(*) FROM trakt_people WHERE user_id = ?", person).Scan(&have)
 	if have > 0 {
