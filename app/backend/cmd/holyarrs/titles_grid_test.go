@@ -6,6 +6,7 @@ import (
 	"database/sql"
 	"encoding/json"
 	"fmt"
+	"net/http"
 	"net/http/httptest"
 	"testing"
 	"time"
@@ -100,7 +101,9 @@ func checkGrid(t *testing.T, srv *httptest.Server, count int) {
 	}
 	same := []string{"id", "kind", "name", "year", "overview", "ids", "keep_up_to_date", "artwork", "backdrop", "logo", "genres", "runtime_minutes",
 		"rating", "score", "votes", "added_at", "size_bytes", "folder_path", "library_folder_id", "pick_rules_id", "pick_rules_name",
-		"copy", "last_activity", "asks", "cinema_date", "digital_date", "physical_date"}
+		"copy", "last_activity", "cinema_date", "digital_date", "physical_date"}
+	omitted := []string{"gate_reason", "gate_open", "gate_opens_at", "gate_delay_days", "gate_driver", "release_gate",
+		"why_added", "stage", "tags", "people", "no_downloader", "other_names", "original_language", "refreshed_at", "dropped_at"}
 	for i, f := range full {
 		g := grid[i]
 		for _, k := range same {
@@ -108,9 +111,16 @@ func checkGrid(t *testing.T, srv *httptest.Server, count int) {
 				t.Errorf("title %d key %s: full %s, grid %s", i, k, f[k], g[k])
 			}
 		}
-		for _, k := range []string{"gate_reason", "gate_open", "gate_opens_at", "gate_delay_days", "gate_driver", "release_gate", "why_added", "stage", "tags", "people", "no_downloader"} {
+		for _, k := range omitted {
 			if _, ok := g[k]; ok {
 				t.Errorf("title %d: grid still carries %s", i, k)
+			}
+		}
+		var fa []json.RawMessage
+		_ = json.Unmarshal(f["asks"], &fa)
+		if len(fa) == 0 {
+			if _, ok := g["asks"]; ok {
+				t.Errorf("title %d: grid kept empty asks %s", i, g["asks"])
 			}
 		}
 		var fv, gv []map[string]json.RawMessage
@@ -139,6 +149,18 @@ func checkGrid(t *testing.T, srv *httptest.Server, count int) {
 					t.Errorf("title %d slot %d key %s: full %s, grid %s", i, j, k, fs[j][k], gs[j][k])
 				}
 			}
+			var fd, gd map[string]json.RawMessage
+			_ = json.Unmarshal(fs[j]["download"], &fd)
+			_ = json.Unmarshal(gs[j]["download"], &gd)
+			if (fd == nil) != (gd == nil) {
+				t.Errorf("title %d slot %d download: full %v, grid %v", i, j, fd, gd)
+			} else if fd != nil {
+				for _, k := range []string{"state", "progress", "active"} {
+					if !bytes.Equal(fd[k], gd[k]) {
+						t.Errorf("title %d slot %d download %s: full %s, grid %s", i, j, k, fd[k], gd[k])
+					}
+				}
+			}
 			var ff, gf map[string]json.RawMessage
 			_ = json.Unmarshal(fs[j]["file"], &ff)
 			_ = json.Unmarshal(gs[j]["file"], &gf)
@@ -150,9 +172,16 @@ func checkGrid(t *testing.T, srv *httptest.Server, count int) {
 			var fshow, gshow map[string]json.RawMessage
 			_ = json.Unmarshal(f["show"], &fshow)
 			_ = json.Unmarshal(g["show"], &gshow)
-			for k, v := range fshow {
-				if k != "seasons" && !bytes.Equal(v, gshow[k]) {
-					t.Errorf("show key %s: full %s, grid %s", k, v, gshow[k])
+			showKeep := []string{"issues", "episode_order", "status", "network", "episodes", "missing", "not_out_yet",
+				"in_library", "better_wanted", "downloading", "failed", "next_air_date", "season_count", "last_air_date"}
+			for _, k := range showKeep {
+				if !bytes.Equal(fshow[k], gshow[k]) {
+					t.Errorf("show key %s: full %s, grid %s", k, fshow[k], gshow[k])
+				}
+			}
+			for _, k := range []string{"details_source", "season_choice", "pack_window", "air_time", "time_zone", "episode_group"} {
+				if _, ok := gshow[k]; ok {
+					t.Errorf("show: grid still carries %s", k)
 				}
 			}
 			var fse, gse []map[string]json.RawMessage
@@ -190,6 +219,127 @@ func TestTitleSearchKeepsFullAndGridRows(t *testing.T) {
 		empty := do(t, "GET", path+"&q=absenttitle", "", 200)
 		if string(bytes.TrimSpace(empty)) != `{"titles":[]}` {
 			t.Errorf("%s: empty search returned %s", shape, empty)
+		}
+	}
+}
+
+// route: GET /api/v1/titles
+func TestTitlesListKindFilter(t *testing.T) {
+	t.Parallel()
+	srv, s, _, _ := showSetup(t)
+	do(t, "POST", srv.URL+"/api/v1/shows", `{"id":"tmdb:100"}`, 201)
+	if err := s.Write(context.Background(), func(tx *sql.Tx) error {
+		_, err := database.Insert(tx, "titles", &mediafiles.Title{
+			Kind: "movie", GateDriver: "none", Name: "Dune", SortName: "dune",
+			Aliases: []string{}, SourceIDs: map[string]string{"tmdb": "693134"},
+			MetadataSource: "local", NewPartsPolicy: "all", ReleaseGate: "released",
+			MusicTypes: []string{}, WhyAdded: "by_hand", Artwork: []string{}, Status: "released", State: "active",
+		}, domain.System)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if err := mediafiles.RebuildTitleSearch(context.Background(), s); err != nil {
+		t.Fatal(err)
+	}
+	readKinds := func(path string) []string {
+		var w struct {
+			Titles []struct {
+				Kind string `json:"kind"`
+			} `json:"titles"`
+		}
+		if err := json.Unmarshal(do(t, "GET", srv.URL+path, "", 200), &w); err != nil {
+			t.Fatal(err)
+		}
+		out := make([]string, len(w.Titles))
+		for i, x := range w.Titles {
+			out[i] = x.Kind
+		}
+		return out
+	}
+	for _, tc := range []struct {
+		path string
+		want []string
+	}{
+		{"/api/v1/titles?kind=movie", []string{"movie"}},
+		{"/api/v1/titles?kind=show", []string{"show"}},
+		{"/api/v1/titles?grid=1&kind=movie", []string{"movie"}},
+		{"/api/v1/titles?grid=1&kind=show", []string{"show"}},
+		{"/api/v1/titles?brief=1&kind=movie", []string{"movie"}},
+		{"/api/v1/titles?q=dune&kind=movie", []string{"movie"}},
+		{"/api/v1/titles?q=dune&kind=show", []string{}},
+	} {
+		got := readKinds(tc.path)
+		if len(got) != len(tc.want) {
+			t.Fatalf("%s: got %v, want %v", tc.path, got, tc.want)
+		}
+		for i := range got {
+			if got[i] != tc.want[i] {
+				t.Fatalf("%s: got %v, want %v", tc.path, got, tc.want)
+			}
+		}
+	}
+	do(t, "GET", srv.URL+"/api/v1/titles?kind=invalid", "", 400)
+}
+
+func TestTitlesListStopsOnCanceledContext(t *testing.T) {
+	t.Parallel()
+	_, s, q := setup(t)
+	if err := s.Write(context.Background(), func(tx *sql.Tx) error {
+		_, err := database.Insert(tx, "titles", &mediafiles.Title{
+			Kind: "movie", GateDriver: "none", Name: "Canceled Movie", SortName: "canceled movie",
+			Aliases: []string{}, SourceIDs: map[string]string{"tmdb": "1234"},
+			MetadataSource: "local", NewPartsPolicy: "all", ReleaseGate: "released",
+			MusicTypes: []string{}, WhyAdded: "by_hand", Artwork: []string{}, Status: "released", State: "active",
+		}, domain.System)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	a := buildHandlers(services{Store: s, Queue: q})
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+	req := httptest.NewRequest(http.MethodGet, "/api/v1/titles?grid=1", nil).WithContext(ctx)
+	rec := httptest.NewRecorder()
+	a.listTitles(rec, req)
+	if rec.Code != http.StatusOK || rec.Body.Len() != 0 {
+		t.Fatalf("canceled request wrote status %d body %q", rec.Code, rec.Body.String())
+	}
+}
+
+// route: GET /api/v1/titles
+func TestTitlesGridDropsExtraFields(t *testing.T) {
+	t.Parallel()
+	r := newAskRig(t)
+	ask := askOf(t, r.ana.call("POST", "/api/v1/asks", `{"id":"tmdb:693134"}`, 201))
+	r.owner.call("POST", "/api/v1/asks/"+itoa(ask.ID)+"/approve", "", 200)
+	var list struct {
+		Titles []map[string]json.RawMessage `json:"titles"`
+	}
+	if err := json.Unmarshal(r.owner.call("GET", "/api/v1/titles?grid=1", "", 200), &list); err != nil {
+		t.Fatal(err)
+	}
+	if len(list.Titles) != 1 {
+		t.Fatalf("got %d titles", len(list.Titles))
+	}
+	g := list.Titles[0]
+	for _, k := range []string{"other_names", "original_language", "refreshed_at", "dropped_at", "people", "tags"} {
+		if _, ok := g[k]; ok {
+			t.Errorf("grid still carries %s", k)
+		}
+	}
+	var asks []map[string]json.RawMessage
+	if err := json.Unmarshal(g["asks"], &asks); err != nil || len(asks) != 1 {
+		t.Fatalf("asks %s: %v", g["asks"], err)
+	}
+	for _, k := range []string{"title_id", "state", "asked_by", "people"} {
+		if _, ok := asks[0][k]; !ok {
+			t.Errorf("grid ask missing %s", k)
+		}
+	}
+	for _, k := range []string{"name", "poster", "decided_by", "asked_at"} {
+		if _, ok := asks[0][k]; ok {
+			t.Errorf("grid ask still carries %s", k)
 		}
 	}
 }

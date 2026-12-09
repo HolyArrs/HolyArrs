@@ -88,3 +88,9 @@ test('test_event_action_and_old_body_reach_the_scripts', () => {
   assert.match(job('issue'), /action: context\.payload\.action/);
   assert.match(job('pr'), /previousBody: context\.payload\.changes\?\.body\?\.from/);
 });
+
+test('manual runs take a force input and pass it on', () => {
+  assert.match(yml, /\n      force:\n[\s\S]*?type: boolean\n\s+default: false/);
+  assert.match(yml, /syncIssue\(github, owner, repo, number, \{[^}]*force \}/);
+  assert.match(yml, /syncAll\(github, owner, repo, \{ log, force \}/);
+});
