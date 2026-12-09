@@ -49,6 +49,8 @@ type InviteView struct {
 	// MaxRating is the age-rating limit the new person gets ("" for none).
 	MaxRating     string `json:"max_rating"`
 	RatingCountry string `json:"rating_country"`
+	// HiddenParts are the Library parts the new people never see (#1346).
+	HiddenParts []string `json:"hidden_parts"`
 	// MaxUses is how many people may join through the link (0 for no limit),
 	// Uses how many have, and Joined their names, oldest first.
 	MaxUses int      `json:"max_uses"`
@@ -111,6 +113,9 @@ func (a *Auth) makeInvite(w http.ResponseWriter, r *http.Request) {
 		// server, seeing MediaLibraries (left out: every library).
 		MediaServer    int64     `json:"media_server"`
 		MediaLibraries *[]string `json:"media_libraries"`
+		// HiddenParts are the Library parts (movies, shows, music) the new
+		// people never see (#1346).
+		HiddenParts []string `json:"hidden_parts"`
 	}
 	if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 8<<10)).Decode(&body); err != nil {
 		fail(w, http.StatusBadRequest, `send {"role": "member", "perms": [...], "note": "...", "days": 7}`)
@@ -199,8 +204,13 @@ func (a *Auth) makeInvite(w http.ResponseWriter, r *http.Request) {
 	if never {
 		expires = noEnd
 	}
+	hidden, _ := json.Marshal(metadata.CleanHidden(body.HiddenParts))
 	err = a.s.WriteCore(r.Context(), func(tx *sql.Tx) error {
-		return insertInvite(r.Context(), tx, sum(tok), database.FormatTime(now), by.UserID, body.Role, permsJSON(perms), body.Note, expires, maxRating, country, maxUses, body.MediaServer, mediaLibs)
+		if err := insertInvite(r.Context(), tx, sum(tok), database.FormatTime(now), by.UserID, body.Role, permsJSON(perms), body.Note, expires, maxRating, country, maxUses, body.MediaServer, mediaLibs); err != nil {
+			return err
+		}
+		_, err := tx.ExecContext(r.Context(), "UPDATE invites SET hidden_parts = ? WHERE hash = ?", string(hidden), sum(tok))
+		return err
 	})
 	if err != nil {
 		serverError(w, "invite", err)
@@ -310,7 +320,9 @@ func (a *Auth) useInvite(tx *sql.Tx, tok string, id int64) error {
 	if n != 1 {
 		return errInviteGone
 	}
-	return nil
+	// The new person gets the link's Library access (#1346).
+	_, err = tx.Exec("UPDATE users SET hidden_parts = (SELECT hidden_parts FROM invites WHERE hash = ?) WHERE id = ?", sum(tok), id)
+	return err
 }
 
 func (a *Auth) acceptInvite(w http.ResponseWriter, r *http.Request) {
