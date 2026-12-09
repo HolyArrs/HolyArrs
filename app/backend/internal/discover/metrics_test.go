@@ -3,6 +3,7 @@ package discover
 import (
 	"context"
 	"database/sql"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -31,7 +32,24 @@ func TestMetrics(t *testing.T) {
 		if err := ins("items", &it); err != nil {
 			return err
 		}
-		return ins("slots", &mediafiles.Slot{ItemID: it.ID, VersionID: v.ID, State: "better_wanted"})
+		if err := ins("slots", &mediafiles.Slot{ItemID: it.ID, VersionID: v.ID, State: "better_wanted"}); err != nil {
+			return err
+		}
+		dr := domain.Downloader{Adapter: "sabnzbd", Name: "Lab", Protocol: "usenet", URL: "http://lab.invalid", PathMap: []domain.PathMap{}, AfterImport: "leave", State: "ok"}
+		if err := ins("downloaders", &dr); err != nil {
+			return err
+		}
+		for i, st := range []string{"downloading", "downloading", "stalled", "cleaned"} {
+			if err := ins("downloads", &domain.Download{DownloaderID: dr.ID, ExternalID: fmt.Sprint("x", i), State: st, SlotIDs: []int64{}, FilesSeen: []domain.SeenFile{}, StartedBy: domain.System}); err != nil {
+				return err
+			}
+		}
+		for i, c := range []string{"warning", "error", "error", "ok"} {
+			if err := ins("health_checks", &domain.HealthCheck{Key: fmt.Sprint("k", i), State: c, Confirmed: c}); err != nil {
+				return err
+			}
+		}
+		return nil
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -65,8 +83,10 @@ func TestMetrics(t *testing.T) {
 		t.Fatal(code, body)
 	}
 	for _, want := range []string{
-		`holyarrs_health_problems{level="error"} 0`,
-		`holyarrs_downloads{state="stalled"} 0`,
+		`holyarrs_health_problems{level="error"} 2`,
+		`holyarrs_health_problems{level="warning"} 1`,
+		`holyarrs_downloads{state="downloading"} 2`,
+		`holyarrs_downloads{state="stalled"} 1`,
 		`holyarrs_library_titles{kind="movie"} 1`,
 		`holyarrs_missing{kind="episode"} 0`,
 		`holyarrs_below_good_enough{kind="movie"} 1`,

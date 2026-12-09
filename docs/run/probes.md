@@ -216,11 +216,11 @@ scrape_configs:
 | `holyarrs_missing` | `kind`: `movie`, `episode`, `track` | missing, as on Home |
 | `holyarrs_below_good_enough` | `kind`: `movie`, `episode`, `track` | under Good enough |
 
-The two alerts people usually have with exportarr:
+The two alerts people usually have with exportarr: something is unhealthy, and the download list has items that have not moved for 6 hours:
 
 ```
 sum(holyarrs_health_problems) > 0
-sum(holyarrs_downloads{state=~"queued|downloading|stalled"}) > 0 and changes(sum(holyarrs_downloads{state=~"finished|seeding"})[6h:5m]) == 0
+sum(holyarrs_downloads{state=~"sent|queued|downloading|stalled|paused"}) > 0 and changes(sum(holyarrs_downloads{state=~"sent|queued|downloading|stalled|paused"})[6h:]) == 0
 ```
 
 The answer holds numbers and fixed labels only, no titles, names or paths. A browser sign-in does not open it, and it does not answer through Tailscale Funnel. If your reverse proxy is public and Prometheus is at home, block `/metrics` at the proxy.
