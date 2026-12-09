@@ -478,13 +478,8 @@ func (a *Web) titleOwner(ctx context.Context, titleID int64) string {
 // (4K, a line kept as its own copy, else the plain main copy) and its own parts (seasons, episodes, episodes airing after a
 // future-only request, albums). If eligible requests name different people,
 // don't guess.
-const automaticRequesterSQL = `(SELECT MIN(a.asked_by)
-	FROM asks a
-	WHERE a.title_id = (SELECT i.title_id FROM slots s JOIN items i ON i.id = s.item_id
-		WHERE s.id = json_extract(d.slot_ids, '$[0]'))
-	AND a.state IN ('approved', 'available')
-	AND julianday(a.decided_at) <= julianday(d.created_at)
-	AND (a.state = 'approved' OR julianday(d.created_at) <= julianday(a.available_at))
+const downloadMatchesAskSQL = `a.title_id = (SELECT i.title_id FROM slots s JOIN items i ON i.id = s.item_id
+	WHERE s.id = json_extract(d.slot_ids, '$[0]'))
 	AND NOT EXISTS (SELECT 1 FROM json_each(d.slot_ids) j
 		LEFT JOIN slots s ON s.id = j.value LEFT JOIN items i ON i.id = s.item_id
 		LEFT JOIN versions v ON v.id = s.version_id
@@ -503,7 +498,15 @@ const automaticRequesterSQL = `(SELECT MIN(a.asked_by)
 					WHERE json_extract(en.value, '$.season') = json_extract(i.numbers, '$.season')
 					AND ep.value = json_extract(i.numbers, '$.episode'))
 			))
-		), 0))
+		), 0))`
+
+const automaticRequesterSQL = `(SELECT MIN(a.asked_by)
+	FROM asks a
+	WHERE ` + downloadMatchesAskSQL + `
+	AND a.state IN ('approved', 'available')
+	AND julianday(a.decided_at) <= julianday(d.created_at)
+	AND (a.state = 'approved' OR julianday(d.created_at) <= julianday(a.available_at))
+	GROUP BY a.title_id
 	HAVING COUNT(DISTINCT a.asked_by) = 1)`
 
 const downloadRequesterSQL = `CASE WHEN json_extract(d.started_by, '$.kind') = 'user' THEN json_extract(d.started_by, '$.id') ELSE ` + automaticRequesterSQL + ` END`

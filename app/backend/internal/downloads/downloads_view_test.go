@@ -316,3 +316,17 @@ func TestDownloadsViewAsked(t *testing.T) {
 		t.Fatalf("approved ask, got %d rows", n)
 	}
 }
+
+func TestDownloadsViewAskedExcludesUnmatchedDownload(t *testing.T) {
+	t.Parallel()
+	x := seed41(t, mediafiles.SlotDownloading, "failed")
+	exec41(t, x.s, `INSERT INTO users(id, created_at, created_by, updated_at, updated_by, name, role, password_hash) VALUES (2, 't', '{}', 't', '{}', 'ana', 'member', 'x')`)
+	exec41(t, x.s, `UPDATE titles SET kind = 'show'; UPDATE items SET kind = 'episode', numbers = '{"season":2,"episode":1}'`)
+	exec41(t, x.s, `INSERT INTO asks (id, created_at, created_by, updated_at, updated_by, kind, tmdb_id, name, state, title_id, asked_by, asked_at, episodes)
+		SELECT 1, 't', '{}', 't', '{}', 'show', '1', 'Salt Choir', 'approved', t.id, 2, 't', '[{"season":2,"episodes":[2]}]' FROM titles t LIMIT 1`)
+	var out viewRows
+	_ = json.Unmarshal(do(t, "GET", x.srv.URL+"/api/v1/downloads/view?asked=1", "", 200), &out)
+	if len(out.Downloads) != 0 {
+		t.Fatalf("unmatched main-copy download shown on Requests page: %+v", out.Downloads)
+	}
+}
