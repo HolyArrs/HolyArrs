@@ -117,6 +117,8 @@ A folder you pick when you add a title always wins. Titles already in the Librar
 
 The trash button removes the folder from HolyArrs and leaves every file in place. HolyArrs refuses while titles in the Library use the folder. Move those titles first. Titles you deleted from the Library don't count. They stay in History.
 
+When removing a title with **Delete files**, a file already deleted outside HolyArrs does not block removal if the Library folder is readable. That missing file is not added to **Recently deleted**; copies still on disk follow the usual holding rules.
+
 HolyArrs also keeps the folder while deleted files in it can still be restored from **Recently deleted**. Remove it once their holding days are over, or delete its `.holyarrs-replaced` folder on disk. A folder that is gone from disk has nothing left to restore, so it can always be removed once no title in the Library uses it.
 
 ## If it does not work
@@ -146,6 +148,9 @@ HolyArrs also keeps the folder while deleted files in it can still be restored f
 
 **Symptom:** cannot remove a folder.
 **Fix:** move its titles to another folder first. If it says deleted files can still be restored, wait until their holding days are over, or delete the folder's `.holyarrs-replaced` folder on disk. If an outside list adds to it, point that list at another folder.
+
+**Symptom:** a delete or upgrade reports "permission denied" for `.holyarrs-replaced`.
+**Fix:** check that the user running HolyArrs can read and write the Library folder and its `.holyarrs-replaced` holding folder, then try again.
 
 ## For experts
 

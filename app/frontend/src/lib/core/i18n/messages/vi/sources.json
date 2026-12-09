@@ -103,5 +103,19 @@
 	"sources.bridge.brings.stays": "Các indexer của bạn vẫn được thiết lập trong {name}.",
 	"sources.bridge.brings.had": "Đã có {n} indexer ở đây",
 	"sources.bridge.brings.hadFrom": "Đã nhập qua {apps}",
-	"sources.bridge.brings.keyKept": "Để trống khóa để dùng khóa họ đã có."
+	"sources.bridge.brings.keyKept": "Để trống khóa để dùng khóa họ đã có.",
+	"sources.groups.title": "Nhóm đang theo dõi",
+	"sources.groups.subtitle": "Bản phát hành mới từ các nhóm phát hành bạn theo dõi, như lần kiểm tra nguồn đọc được.",
+	"sources.groups.placeholder": "Nhóm phát hành, như FLUX",
+	"sources.groups.follow": "Theo dõi",
+	"sources.groups.auto": "Tự tải xuống",
+	"sources.groups.none": "Bạn chưa theo dõi nhóm nào.",
+	"sources.groups.emptyTitle": "Chưa có bản phát hành",
+	"sources.groups.emptyText": "Bản phát hành từ các nhóm bạn theo dõi sẽ hiện ở đây từ lần kiểm tra nguồn tiếp theo. Việc kiểm tra chạy mỗi 15 phút.",
+	"sources.groups.seeders": "Người chia sẻ: {n}",
+	"sources.groups.inLibrary": "Trong Thư viện: {name}",
+	"sources.groups.add": "Thêm",
+	"sources.groups.download": "Tải xuống",
+	"sources.groups.sent": "Đã gửi",
+	"sources.groups.sentTo": "Đã gửi tới {name}"
 }

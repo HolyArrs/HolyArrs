@@ -103,5 +103,19 @@
 	"sources.bridge.brings.stays": "Dine indekserere forbliver opsat i {name}.",
 	"sources.bridge.brings.had": "{n} indekserere allerede her",
 	"sources.bridge.brings.hadFrom": "Importeret via {apps}",
-	"sources.bridge.brings.keyKept": "Lad nøglen være tom for at bruge den, de allerede har."
+	"sources.bridge.brings.keyKept": "Lad nøglen være tom for at bruge den, de allerede har.",
+	"sources.groups.title": "Fulgte grupper",
+	"sources.groups.subtitle": "Nye udgivelser fra de grupper, du følger, som feed-tjekket læser dem.",
+	"sources.groups.placeholder": "Udgivelsesgruppe, fx FLUX",
+	"sources.groups.follow": "Følg",
+	"sources.groups.auto": "Hent af sig selv",
+	"sources.groups.none": "Du følger ingen grupper endnu.",
+	"sources.groups.emptyTitle": "Ingen udgivelser endnu",
+	"sources.groups.emptyText": "Udgivelser fra de grupper, du følger, vises her fra næste feed-tjek. Feed-tjek kører hvert 15. minut.",
+	"sources.groups.seeders": "Seedere: {n}",
+	"sources.groups.inLibrary": "I biblioteket: {name}",
+	"sources.groups.add": "Tilføj",
+	"sources.groups.download": "Hent",
+	"sources.groups.sent": "Sendt",
+	"sources.groups.sentTo": "Sendt til {name}"
 }

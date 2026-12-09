@@ -1336,6 +1336,7 @@
 	"downloads.dp.noMatchTrack": "Cap fitxer de la baixada coincideix amb una pista.",
 	"downloads.dp.askImport": "Vols importar {file} com a {name}?",
 	"downloads.dp.askImportReplace": "Vols importar {file} com a {name}? Substitueix el fitxer actual, que va a Suprimits recentment.",
+	"downloads.dp.askImportReplaceForGood": "Vols importar {file} com a {name}? Substitueix el fitxer actual, que se suprimeix definitivament, sense desfer.",
 	"downloads.dp.imported": "{name} importat",
 	"downloads.dp.importFailed": "No s'ha pogut importar el fitxer",
 	"downloads.dp.replaceIt": "Substitueix-lo",

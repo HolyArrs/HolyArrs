@@ -274,6 +274,11 @@
               "s"
             ],
             "priority": 7,
+            "use_for": {
+              "feed": true,
+              "auto_search": true,
+              "hand_search": true
+            },
             "needs_key": true,
             "on": true,
             "same_as": [

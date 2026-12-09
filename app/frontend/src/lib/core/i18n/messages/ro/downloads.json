@@ -1336,6 +1336,7 @@
 	"downloads.dp.noMatchTrack": "Niciun fișier din descărcare nu s-a potrivit cu o piesă.",
 	"downloads.dp.askImport": "Importi {file} ca {name}?",
 	"downloads.dp.askImportReplace": "Importi {file} ca {name}? Înlocuiește fișierul curent, care merge în Șterse recent.",
+	"downloads.dp.askImportReplaceForGood": "Importi {file} ca {name}? Înlocuiește fișierul curent, care este șters definitiv, fără anulare.",
 	"downloads.dp.imported": "{name} importat",
 	"downloads.dp.importFailed": "Fișierul nu a putut fi importat",
 	"downloads.dp.replaceIt": "Înlocuiește",

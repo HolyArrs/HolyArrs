@@ -103,5 +103,19 @@
 	"sources.bridge.brings.stays": "Οι indexers σας παραμένουν ρυθμισμένοι στο {name}.",
 	"sources.bridge.brings.had": "{n} indexers ήδη εδώ",
 	"sources.bridge.brings.hadFrom": "Εισήχθησαν μέσω {apps}",
-	"sources.bridge.brings.keyKept": "Αφήστε το κλειδί κενό για να χρησιμοποιηθεί αυτό που ήδη έχουν."
+	"sources.bridge.brings.keyKept": "Αφήστε το κλειδί κενό για να χρησιμοποιηθεί αυτό που ήδη έχουν.",
+	"sources.groups.title": "Ομάδες που ακολουθείς",
+	"sources.groups.subtitle": "Νέες κυκλοφορίες από τις ομάδες που ακολουθείς, όπως τις διαβάζει ο έλεγχος ροής.",
+	"sources.groups.placeholder": "Ομάδα κυκλοφορίας, π.χ. FLUX",
+	"sources.groups.follow": "Ακολούθησε",
+	"sources.groups.auto": "Αυτόματη λήψη",
+	"sources.groups.none": "Δεν ακολουθείς ακόμη καμία ομάδα.",
+	"sources.groups.emptyTitle": "Καμία κυκλοφορία ακόμη",
+	"sources.groups.emptyText": "Οι κυκλοφορίες των ομάδων που ακολουθείς εμφανίζονται εδώ από τον επόμενο έλεγχο ροής. Οι έλεγχοι γίνονται κάθε 15 λεπτά.",
+	"sources.groups.seeders": "Seeders: {n}",
+	"sources.groups.inLibrary": "Στη βιβλιοθήκη: {name}",
+	"sources.groups.add": "Προσθήκη",
+	"sources.groups.download": "Λήψη",
+	"sources.groups.sent": "Στάλθηκε",
+	"sources.groups.sentTo": "Στάλθηκε στο {name}"
 }

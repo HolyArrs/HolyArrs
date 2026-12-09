@@ -103,5 +103,19 @@
 	"sources.bridge.brings.stays": "Tvoji indekseri ostaju postavljeni u {name}.",
 	"sources.bridge.brings.had": "Indekseri već ovdje: {n}",
 	"sources.bridge.brings.hadFrom": "Uvezeno preko {apps}",
-	"sources.bridge.brings.keyKept": "Ostavi ključ prazan da koristiš onaj koji već imaju."
+	"sources.bridge.brings.keyKept": "Ostavi ključ prazan da koristiš onaj koji već imaju.",
+	"sources.groups.title": "Praćene grupe",
+	"sources.groups.subtitle": "Nova izdanja grupa koje pratiš, kako ih čita provjera feeda.",
+	"sources.groups.placeholder": "Grupa izdanja, npr. FLUX",
+	"sources.groups.follow": "Prati",
+	"sources.groups.auto": "Preuzmi samo",
+	"sources.groups.none": "Još ne pratiš nijednu grupu.",
+	"sources.groups.emptyTitle": "Još nema izdanja",
+	"sources.groups.emptyText": "Izdanja grupa koje pratiš pojavljuju se ovdje od sljedeće provjere feeda. Provjere idu svakih 15 minuta.",
+	"sources.groups.seeders": "Seederi: {n}",
+	"sources.groups.inLibrary": "U biblioteci: {name}",
+	"sources.groups.add": "Dodaj",
+	"sources.groups.download": "Preuzmi",
+	"sources.groups.sent": "Poslano",
+	"sources.groups.sentTo": "Poslano u {name}"
 }

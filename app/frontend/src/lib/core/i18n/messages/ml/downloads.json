@@ -1336,6 +1336,7 @@
 	"downloads.dp.noMatchTrack": "ഡൗൺലോഡിലെ ഒരു ഫയലും ഒരു ട്രാക്കുമായി പൊരുത്തപ്പെട്ടില്ല.",
 	"downloads.dp.askImport": "{file} {name} ആയി ഇംപോർട്ട് ചെയ്യണോ?",
 	"downloads.dp.askImportReplace": "{file} {name} ആയി ഇംപോർട്ട് ചെയ്യണോ? നിലവിലെ ഫയലിന് പകരം വരും, അത് അടുത്തിടെ ഇല്ലാതാക്കിയവയിലേക്ക് പോകും.",
+	"downloads.dp.askImportReplaceForGood": "{file} {name} ആയി ഇംപോർട്ട് ചെയ്യണോ? നിലവിലെ ഫയലിന് പകരം വരും, അത് സ്ഥിരമായി ഇല്ലാതാക്കും, പഴയപടിയാക്കാനാകില്ല.",
 	"downloads.dp.imported": "ഇംപോർട്ട് ചെയ്തു: {name}",
 	"downloads.dp.importFailed": "ഫയൽ ഇംപോർട്ട് ചെയ്യാനായില്ല",
 	"downloads.dp.replaceIt": "മാറ്റിസ്ഥാപിക്കുക",

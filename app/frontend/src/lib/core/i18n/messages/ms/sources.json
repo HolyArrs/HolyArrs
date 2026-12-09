@@ -103,5 +103,19 @@
 	"sources.bridge.brings.stays": "Pengindeks anda kekal disediakan dalam {name}.",
 	"sources.bridge.brings.had": "{n} pengindeks sudah ada di sini",
 	"sources.bridge.brings.hadFrom": "Diimport melalui {apps}",
-	"sources.bridge.brings.keyKept": "Biarkan kunci kosong untuk menggunakan kunci yang sudah mereka ada."
+	"sources.bridge.brings.keyKept": "Biarkan kunci kosong untuk menggunakan kunci yang sudah mereka ada.",
+	"sources.groups.title": "Kumpulan diikuti",
+	"sources.groups.subtitle": "Keluaran baharu daripada kumpulan keluaran yang anda ikuti, seperti dibaca oleh semakan suapan.",
+	"sources.groups.placeholder": "Kumpulan keluaran, contohnya FLUX",
+	"sources.groups.follow": "Ikuti",
+	"sources.groups.auto": "Muat turun sendiri",
+	"sources.groups.none": "Anda belum mengikuti mana-mana kumpulan.",
+	"sources.groups.emptyTitle": "Belum ada keluaran",
+	"sources.groups.emptyText": "Keluaran daripada kumpulan yang anda ikuti muncul di sini mulai semakan suapan seterusnya. Semakan berjalan setiap 15 minit.",
+	"sources.groups.seeders": "Penyemai: {n}",
+	"sources.groups.inLibrary": "Dalam Pustaka: {name}",
+	"sources.groups.add": "Tambah",
+	"sources.groups.download": "Muat turun",
+	"sources.groups.sent": "Dihantar",
+	"sources.groups.sentTo": "Dihantar ke {name}"
 }

@@ -1336,6 +1336,7 @@
 	"downloads.dp.noMatchTrack": "אף קובץ בהורדה לא התאים לרצועה.",
 	"downloads.dp.askImport": "לייבא את {file} בתור {name}?",
 	"downloads.dp.askImportReplace": "לייבא את {file} בתור {name}? הוא מחליף את הקובץ הנוכחי, שעובר אל „נמחקו לאחרונה”.",
+	"downloads.dp.askImportReplaceForGood": "לייבא את {file} בתור {name}? הוא מחליף את הקובץ הנוכחי, שנמחק לצמיתות, בלי ביטול.",
 	"downloads.dp.imported": "{name} יובא",
 	"downloads.dp.importFailed": "לא ניתן היה לייבא את הקובץ",
 	"downloads.dp.replaceIt": "החלף אותו",

@@ -1336,6 +1336,7 @@
 	"downloads.dp.noMatchTrack": "Nenhum ficheiro da transferência correspondeu a uma faixa.",
 	"downloads.dp.askImport": "Importar {file} como {name}?",
 	"downloads.dp.askImportReplace": "Importar {file} como {name}? Substitui o ficheiro atual, que vai para Apagados recentemente.",
+	"downloads.dp.askImportReplaceForGood": "Importar {file} como {name}? Substitui o ficheiro atual, que é eliminado definitivamente, sem anular.",
 	"downloads.dp.imported": "{name} importado",
 	"downloads.dp.importFailed": "Não foi possível importar o ficheiro",
 	"downloads.dp.replaceIt": "Substituir",

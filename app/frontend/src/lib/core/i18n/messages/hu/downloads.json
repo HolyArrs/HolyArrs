@@ -1336,6 +1336,7 @@
 	"downloads.dp.noMatchTrack": "A letöltés egyik fájlja sem illett egy számhoz sem.",
 	"downloads.dp.askImport": "Importálja ezt: {file}, mint {name}?",
 	"downloads.dp.askImportReplace": "Importálja ezt: {file}, mint {name}? Lecseréli a jelenlegi fájlt, amely ide kerül: Nemrég törölt.",
+	"downloads.dp.askImportReplaceForGood": "Importálja ezt: {file}, mint {name}? Lecseréli a jelenlegi fájlt, amely véglegesen törlődik, nem vonható vissza.",
 	"downloads.dp.imported": "Importálva: {name}",
 	"downloads.dp.importFailed": "A fájlt nem sikerült importálni",
 	"downloads.dp.replaceIt": "Csere",

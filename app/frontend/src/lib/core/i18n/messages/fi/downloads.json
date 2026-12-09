@@ -1336,6 +1336,7 @@
 	"downloads.dp.noMatchTrack": "Mikään latauksen tiedosto ei vastannut kappaletta.",
 	"downloads.dp.askImport": "Tuodaanko {file} nimellä {name}?",
 	"downloads.dp.askImportReplace": "Tuodaanko {file} nimellä {name}? Se korvaa nykyisen tiedoston, joka siirtyy kohtaan Äskettäin poistetut.",
+	"downloads.dp.askImportReplaceForGood": "Tuodaanko {file} nimellä {name}? Se korvaa nykyisen tiedoston, joka poistetaan pysyvästi, eikä sitä voi palauttaa.",
 	"downloads.dp.imported": "{name} tuotu",
 	"downloads.dp.importFailed": "Tiedostoa ei voitu tuoda",
 	"downloads.dp.replaceIt": "Korvaa",

@@ -1336,6 +1336,7 @@
 	"downloads.dp.noMatchTrack": "لم يطابق أي ملف في التنزيل مقطعًا.",
 	"downloads.dp.askImport": "استيراد {file} على أنه {name}؟",
 	"downloads.dp.askImportReplace": "استيراد {file} على أنه {name}؟ سيحل محل الملف الحالي، الذي ينتقل إلى المحذوف حديثًا.",
+	"downloads.dp.askImportReplaceForGood": "استيراد {file} على أنه {name}؟ سيحل محل الملف الحالي، الذي يُحذف نهائيًا، بلا تراجع.",
 	"downloads.dp.imported": "تم استيراد {name}",
 	"downloads.dp.importFailed": "تعذّر استيراد الملف",
 	"downloads.dp.replaceIt": "استبدله",

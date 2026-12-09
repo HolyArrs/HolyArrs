@@ -103,5 +103,19 @@
 	"sources.bridge.brings.stays": "Zure indexatzaileak hemen konfiguratuta geratzen dira: {name}.",
 	"sources.bridge.brings.had": "{n} indexatzaile dagoeneko hemen",
 	"sources.bridge.brings.hadFrom": "Hemendik inportatuak: {apps}",
-	"sources.bridge.brings.keyKept": "Utzi gakoa hutsik dagoeneko dutena erabiltzeko."
+	"sources.bridge.brings.keyKept": "Utzi gakoa hutsik dagoeneko dutena erabiltzeko.",
+	"sources.groups.title": "Jarraitutako taldeak",
+	"sources.groups.subtitle": "Jarraitzen dituzun taldeen argitalpen berriak, jarioaren egiaztapenak irakurtzen dituen bezala.",
+	"sources.groups.placeholder": "Argitalpen taldea, adib. FLUX",
+	"sources.groups.follow": "Jarraitu",
+	"sources.groups.auto": "Deskargatu bere kabuz",
+	"sources.groups.none": "Oraindik ez duzu talderik jarraitzen.",
+	"sources.groups.emptyTitle": "Oraindik ez dago argitalpenik",
+	"sources.groups.emptyText": "Jarraitzen dituzun taldeen argitalpenak hurrengo jario egiaztapenetik aurrera agertuko dira hemen. Egiaztapenak 15 minuturo egiten dira.",
+	"sources.groups.seeders": "Partekatzaileak: {n}",
+	"sources.groups.inLibrary": "Liburutegian: {name}",
+	"sources.groups.add": "Gehitu",
+	"sources.groups.download": "Deskargatu",
+	"sources.groups.sent": "Bidalita",
+	"sources.groups.sentTo": "{name}-ra bidalita"
 }

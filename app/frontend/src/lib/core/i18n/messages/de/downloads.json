@@ -1336,6 +1336,7 @@
 	"downloads.dp.noMatchTrack": "Keine Datei im Download passt zu einem Track.",
 	"downloads.dp.askImport": "{file} als {name} importieren?",
 	"downloads.dp.askImportReplace": "{file} als {name} importieren? Sie ersetzt die aktuelle Datei, die in „Kürzlich gelöscht“ kommt.",
+	"downloads.dp.askImportReplaceForGood": "{file} als {name} importieren? Sie ersetzt die aktuelle Datei, die endgültig gelöscht wird, nicht rückgängig zu machen.",
 	"downloads.dp.imported": "{name} importiert",
 	"downloads.dp.importFailed": "Datei konnte nicht importiert werden",
 	"downloads.dp.replaceIt": "Ersetzen",

@@ -1336,6 +1336,7 @@
 	"downloads.dp.noMatchTrack": "Żaden plik z pobierania nie pasuje do utworu.",
 	"downloads.dp.askImport": "Zaimportować {file} jako {name}?",
 	"downloads.dp.askImportReplace": "Zaimportować {file} jako {name}? Zastąpi obecny plik, który trafi do „Ostatnio usunięte”.",
+	"downloads.dp.askImportReplaceForGood": "Zaimportować {file} jako {name}? Zastąpi obecny plik, który zostanie usunięty na zawsze, nie można cofnąć.",
 	"downloads.dp.imported": "Zaimportowano {name}",
 	"downloads.dp.importFailed": "Nie udało się zaimportować pliku",
 	"downloads.dp.replaceIt": "Zastąp",

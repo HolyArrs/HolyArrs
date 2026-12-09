@@ -415,6 +415,8 @@
 	"library.stats.unit.play.other": "{n} toistoa",
 	"library.byHand.askReplaceOne": "1 tiedosto korvaa Kirjastossa jo olevan tiedoston. Vanha tiedosto siirtyy kohtaan Äskettäin poistetut. Tuodaanko?",
 	"library.byHand.askReplaceMany": "{n} tiedostoa korvaa Kirjastossa jo olevia tiedostoja. Vanhat tiedostot siirtyvät kohtaan Äskettäin poistetut. Tuodaanko?",
+	"library.byHand.askReplaceOneForGood": "1 tiedosto korvaa Kirjastossa jo olevan tiedoston. Vanha tiedosto poistetaan pysyvästi, eikä sitä voi palauttaa. Tuodaanko?",
+	"library.byHand.askReplaceManyForGood": "{n} tiedostoa korvaa Kirjastossa jo olevia tiedostoja. Vanhat tiedostot poistetaan pysyvästi, eikä niitä voi palauttaa. Tuodaanko?",
 	"library.import.interruptedLeft": "Tuonti pysähtyi kohtaan {done}/{total} kansiota, koska poistuit sen sivulta. Skannaa uudelleen ja ota loput haltuun; jo haltuun otetut kansiot jäävät ennalleen.",
 	"library.import.interruptedSignedOut": "Tuonti pysähtyi kohtaan {done}/{total} kansiota, koska kirjautumisesi päättyi. Skannaa uudelleen ja ota loput haltuun; jo haltuun otetut kansiot jäävät ennalleen.",
 	"library.import.stillTrying": "HolyArrs ei vastaa; yrittää yhä.",

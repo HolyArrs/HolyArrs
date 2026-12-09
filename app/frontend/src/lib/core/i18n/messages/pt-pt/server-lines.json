@@ -2547,5 +2547,7 @@
 	"server.metadata.simkl-ended-the-sign-in-sign": "o Simkl terminou a sessão; inicie sessão no Simkl de novo em A minha conta",
 	"server.metadata.simkl-turned-down-the-simkl-app": "o Simkl recusou o client id da app Simkl; verifique-o em Definições > Listas externas",
 	"server.metadata.simkl-is-not-answering-right-now": "o Simkl não está a responder agora; tente de novo daqui a pouco",
-	"server.library.renamed-the-folder-to": "Pasta {old} mudou de nome para {torel}"
+	"server.library.renamed-the-folder-to": "Pasta {old} mudou de nome para {torel}",
+	"server.sources.group-is-a-followed-group-id": "group é o id de um grupo seguido",
+	"server.sources.type-a-release-group-name": "escreve o nome de um grupo de lançamento"
 }

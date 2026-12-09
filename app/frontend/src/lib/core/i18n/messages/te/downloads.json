@@ -1336,6 +1336,7 @@
 	"downloads.dp.noMatchTrack": "డౌన్‌లోడ్‌లోని ఏ ఫైల్ కూడా ట్రాక్‌కు సరిపోలలేదు.",
 	"downloads.dp.askImport": "{file}ను {name}గా దిగుమతి చేయాలా?",
 	"downloads.dp.askImportReplace": "{file}ను {name}గా దిగుమతి చేయాలా? ఇది ప్రస్తుత ఫైల్‌ను మారుస్తుంది, అది ఇటీవల తొలగించినవికి వెళ్తుంది.",
+	"downloads.dp.askImportReplaceForGood": "{file}ను {name}గా దిగుమతి చేయాలా? ఇది ప్రస్తుత ఫైల్‌ను మారుస్తుంది, అది శాశ్వతంగా తొలగించబడుతుంది, అన్‌డు లేదు.",
 	"downloads.dp.imported": "దిగుమతి అయింది: {name}",
 	"downloads.dp.importFailed": "ఫైల్‌ను దిగుమతి చేయలేకపోయాం",
 	"downloads.dp.replaceIt": "భర్తీ చేయి",

@@ -1336,6 +1336,7 @@
 	"downloads.dp.noMatchTrack": "Κανένα αρχείο της λήψης δεν ταίριαξε με κομμάτι.",
 	"downloads.dp.askImport": "Εισαγωγή του {file} ως {name};",
 	"downloads.dp.askImportReplace": "Εισαγωγή του {file} ως {name}; Αντικαθιστά το τρέχον αρχείο, που πηγαίνει στα «Πρόσφατα διαγραμμένα».",
+	"downloads.dp.askImportReplaceForGood": "Εισαγωγή του {file} ως {name}; Αντικαθιστά το τρέχον αρχείο, που διαγράφεται οριστικά, χωρίς αναίρεση.",
 	"downloads.dp.imported": "Εισήχθη: {name}",
 	"downloads.dp.importFailed": "Δεν ήταν δυνατή η εισαγωγή του αρχείου",
 	"downloads.dp.replaceIt": "Αντικατάσταση",

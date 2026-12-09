@@ -10,6 +10,7 @@ import (
 	"strings"
 	"time"
 
+	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/downloads"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
@@ -132,7 +133,7 @@ func (b *builder) indexers(s *Snapshot) {
 		if format == "newznab" || ix.Protocol == "usenet" {
 			protocol = "usenet"
 		}
-		sp := &SourcePlan{Format: format, Protocol: protocol, URL: u, Kinds: sourceKinds(s.Kind), On: ix.Enabled}
+		sp := &SourcePlan{Format: format, Protocol: protocol, URL: u, Kinds: sourceKinds(s.Kind), UseFor: sourceUseFor(format, ix.Settings), On: ix.Enabled}
 		if ix.Priority >= 1 && ix.Priority <= 50 {
 			sp.Priority = ix.Priority
 		} else {
@@ -197,6 +198,34 @@ func (b *builder) indexers(s *Snapshot) {
 			b.not(GroupSources, from+"."+k, ix.Name+": "+k, "no Source setting matches it")
 		}
 	}
+}
+
+// sourceUseFor maps the old app's per-indexer RSS and search toggles onto
+// HolyArrs's SourceUse flags when at least one toggle is present.
+func sourceUseFor(format string, settings map[string]any) *domain.SourceUse {
+	has := false
+	for _, k := range []string{"link.enablerss", "link.enableautomaticsearch", "link.enableinteractivesearch"} {
+		if _, ok := settings[k]; ok {
+			has = true
+			break
+		}
+	}
+	if !has {
+		return nil
+	}
+	feed := true
+	if v, ok := settings["link.enablerss"]; ok {
+		feed = boolean(v)
+	}
+	auto := format != "rss"
+	if v, ok := settings["link.enableautomaticsearch"]; ok {
+		auto = auto && boolean(v)
+	}
+	hand := format != "rss"
+	if v, ok := settings["link.enableinteractivesearch"]; ok {
+		hand = hand && boolean(v)
+	}
+	return &domain.SourceUse{Feed: feed, AutoSearch: auto, HandSearch: hand}
 }
 
 func anyKey(m map[string]any, key string) any {

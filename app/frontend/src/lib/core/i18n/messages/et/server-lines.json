@@ -2547,5 +2547,7 @@
 	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl-i teenus lõpetas sisselogimise; logi uuesti sisse jaotises Minu konto",
 	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl-i teenus lükkas Simkl-i rakenduse client id tagasi; kontrolli seda jaotises Seaded > Välised loendid",
 	"server.metadata.simkl-is-not-answering-right-now": "Simkl-i teenus ei vasta praegu; proovi varsti uuesti",
-	"server.library.renamed-the-folder-to": "Kaust {old} nimetati ümber: {torel}"
+	"server.library.renamed-the-folder-to": "Kaust {old} nimetati ümber: {torel}",
+	"server.sources.group-is-a-followed-group-id": "group on jälgitava grupi id",
+	"server.sources.type-a-release-group-name": "sisesta väljalaskegrupi nimi"
 }

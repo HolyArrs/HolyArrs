@@ -103,5 +103,19 @@
 	"sources.bridge.brings.stays": "Vos indexeurs restent configurés dans {name}.",
 	"sources.bridge.brings.had": "{n} indexeurs déjà ici",
 	"sources.bridge.brings.hadFrom": "Importés via {apps}",
-	"sources.bridge.brings.keyKept": "Laissez la clé vide pour utiliser celle qu'ils ont déjà."
+	"sources.bridge.brings.keyKept": "Laissez la clé vide pour utiliser celle qu'ils ont déjà.",
+	"sources.groups.title": "Groupes suivis",
+	"sources.groups.subtitle": "Nouvelles sorties des groupes que tu suis, telles que la vérification du flux les lit.",
+	"sources.groups.placeholder": "Groupe de release, comme FLUX",
+	"sources.groups.follow": "Suivre",
+	"sources.groups.auto": "Télécharger tout seul",
+	"sources.groups.none": "Tu ne suis encore aucun groupe.",
+	"sources.groups.emptyTitle": "Pas encore de sorties",
+	"sources.groups.emptyText": "Les sorties des groupes suivis apparaissent ici à partir de la prochaine vérification du flux. Elle a lieu toutes les 15 minutes.",
+	"sources.groups.seeders": "Seeders : {n}",
+	"sources.groups.inLibrary": "Dans la bibliothèque : {name}",
+	"sources.groups.add": "Ajouter",
+	"sources.groups.download": "Télécharger",
+	"sources.groups.sent": "Envoyé",
+	"sources.groups.sentTo": "Envoyé à {name}"
 }

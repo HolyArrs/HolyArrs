@@ -415,6 +415,8 @@
 	"library.stats.unit.play.other": "{n} lượt phát",
 	"library.byHand.askReplaceOne": "1 tệp sẽ thay thế một tệp đã có trong Thư viện. Tệp cũ sẽ chuyển vào Đã xóa gần đây. Nhập?",
 	"library.byHand.askReplaceMany": "{n} tệp sẽ thay thế các tệp đã có trong Thư viện. Các tệp cũ sẽ chuyển vào Đã xóa gần đây. Nhập?",
+	"library.byHand.askReplaceOneForGood": "1 tệp sẽ thay thế một tệp đã có trong Thư viện. Tệp cũ sẽ bị xóa vĩnh viễn, không thể hoàn tác. Nhập?",
+	"library.byHand.askReplaceManyForGood": "{n} tệp sẽ thay thế các tệp đã có trong Thư viện. Các tệp cũ sẽ bị xóa vĩnh viễn, không thể hoàn tác. Nhập?",
 	"library.import.interruptedLeft": "Một lượt nhập đã dừng ở {done} trên {total} thư mục vì bạn đã rời trang của nó. Hãy quét lại để tiếp nhận phần còn lại; các thư mục đã tiếp nhận được giữ nguyên.",
 	"library.import.interruptedSignedOut": "Một lượt nhập đã dừng ở {done} trên {total} thư mục vì phiên đăng nhập của bạn đã hết. Hãy quét lại để tiếp nhận phần còn lại; các thư mục đã tiếp nhận được giữ nguyên.",
 	"library.import.stillTrying": "HolyArrs không phản hồi; vẫn đang thử lại.",

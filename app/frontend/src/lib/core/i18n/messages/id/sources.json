@@ -103,5 +103,19 @@
 	"sources.bridge.brings.stays": "Indexer Anda tetap disiapkan di {name}.",
 	"sources.bridge.brings.had": "{n} indexer sudah di sini",
 	"sources.bridge.brings.hadFrom": "Diimpor lewat {apps}",
-	"sources.bridge.brings.keyKept": "Kosongkan kunci untuk memakai kunci yang sudah mereka punya."
+	"sources.bridge.brings.keyKept": "Kosongkan kunci untuk memakai kunci yang sudah mereka punya.",
+	"sources.groups.title": "Grup yang diikuti",
+	"sources.groups.subtitle": "Rilis baru dari grup rilis yang kamu ikuti, seperti yang dibaca pemeriksaan feed.",
+	"sources.groups.placeholder": "Grup rilis, misalnya FLUX",
+	"sources.groups.follow": "Ikuti",
+	"sources.groups.auto": "Unduh sendiri",
+	"sources.groups.none": "Kamu belum mengikuti grup apa pun.",
+	"sources.groups.emptyTitle": "Belum ada rilis",
+	"sources.groups.emptyText": "Rilis dari grup yang kamu ikuti muncul di sini mulai pemeriksaan feed berikutnya. Pemeriksaan feed berjalan setiap 15 menit.",
+	"sources.groups.seeders": "Seeder: {n}",
+	"sources.groups.inLibrary": "Di Library: {name}",
+	"sources.groups.add": "Tambah",
+	"sources.groups.download": "Unduh",
+	"sources.groups.sent": "Terkirim",
+	"sources.groups.sentTo": "Terkirim ke {name}"
 }

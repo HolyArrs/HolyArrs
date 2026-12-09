@@ -1336,6 +1336,7 @@
 	"downloads.dp.noMatchTrack": "ダウンロード内のどのファイルもトラックに一致しませんでした。",
 	"downloads.dp.askImport": "{file} を {name} としてインポートしますか？",
 	"downloads.dp.askImportReplace": "{file} を {name} としてインポートしますか？今のファイルを置き換え、古いファイルは「最近削除したもの」に移ります。",
+	"downloads.dp.askImportReplaceForGood": "{file} を {name} としてインポートしますか？今のファイルを置き換え、古いファイルは完全に削除され、元に戻せません。",
 	"downloads.dp.imported": "{name} をインポートしました",
 	"downloads.dp.importFailed": "ファイルをインポートできませんでした",
 	"downloads.dp.replaceIt": "置き換える",

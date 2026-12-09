@@ -2547,5 +2547,7 @@
 	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl avslutade inloggningen; logga in med Simkl igen under Mitt konto",
 	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl avvisade Simkl-appens client id; kontrollera det under Inställningar > Externa listor",
 	"server.metadata.simkl-is-not-answering-right-now": "Simkl svarar inte just nu; försök igen om en stund",
-	"server.library.renamed-the-folder-to": "Mappen {old} har bytt namn till {torel}"
+	"server.library.renamed-the-folder-to": "Mappen {old} har bytt namn till {torel}",
+	"server.sources.group-is-a-followed-group-id": "group är id:t för en följd grupp",
+	"server.sources.type-a-release-group-name": "skriv namnet på en utgivningsgrupp"
 }

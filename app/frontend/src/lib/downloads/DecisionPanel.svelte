@@ -62,9 +62,10 @@
 		}
 	}
 
-	// Import this file: the person says the download's one video is this movie. A movie with a file swaps it; the old one goes to Recently deleted.
+	// Import this file: the person says the download's one video is this movie. A movie with a file swaps it; the old one goes to Recently deleted, or is deleted for good when Delete files at once is on.
 	async function importFile(d: Decision, key: string) {
-		const ask = d.has_copy ? 'downloads.dp.askImportReplace' : 'downloads.dp.askImport';
+		const atOnce = d.has_copy && (await api.get<{ delete_at_once: boolean }>('/settings/files').then((r) => r.delete_at_once, () => false));
+		const ask = d.has_copy ? (atOnce ? 'downloads.dp.askImportReplaceForGood' : 'downloads.dp.askImportReplace') : 'downloads.dp.askImport';
 		if (!(await askSure(t(ask, { file: d.import_file ?? '', name: decisionName(d) }), { yes: t('ui.ask.import') }))) return;
 		busy = key;
 		try {

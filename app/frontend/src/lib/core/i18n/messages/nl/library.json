@@ -415,6 +415,8 @@
 	"library.stats.unit.play.other": "{n} keer afgespeeld",
 	"library.byHand.askReplaceOne": "1 bestand vervangt een bestand dat al in de Bibliotheek staat. Het oude bestand gaat naar Onlangs verwijderd. Importeren?",
 	"library.byHand.askReplaceMany": "{n} bestanden vervangen bestanden die al in de Bibliotheek staan. De oude bestanden gaan naar Onlangs verwijderd. Importeren?",
+	"library.byHand.askReplaceOneForGood": "1 bestand vervangt een bestand dat al in de Bibliotheek staat. Het oude bestand wordt definitief verwijderd, niet terug te draaien. Importeren?",
+	"library.byHand.askReplaceManyForGood": "{n} bestanden vervangen bestanden die al in de Bibliotheek staan. De oude bestanden worden definitief verwijderd, niet terug te draaien. Importeren?",
 	"library.import.interruptedLeft": "Een import stopte bij {done} van {total} mappen omdat je de pagina verliet. Scan opnieuw om de rest over te nemen; mappen die al zijn overgenomen, blijven zoals ze zijn.",
 	"library.import.interruptedSignedOut": "Een import stopte bij {done} van {total} mappen omdat je aanmelding is verlopen. Scan opnieuw om de rest over te nemen; mappen die al zijn overgenomen, blijven zoals ze zijn.",
 	"library.import.stillTrying": "HolyArrs antwoordt niet; probeert het nog steeds.",

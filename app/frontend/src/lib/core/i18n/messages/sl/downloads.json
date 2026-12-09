@@ -1336,6 +1336,7 @@
 	"downloads.dp.noMatchTrack": "Nobena datoteka v prenosu se ni ujemala s skladbo.",
 	"downloads.dp.askImport": "Uvozim {file} kot {name}?",
 	"downloads.dp.askImportReplace": "Uvozim {file} kot {name}? Zamenja trenutno datoteko, ki gre v Nedavno izbrisano.",
+	"downloads.dp.askImportReplaceForGood": "Uvozim {file} kot {name}? Zamenja trenutno datoteko, ki se dokončno izbriše, brez razveljavitve.",
 	"downloads.dp.imported": "Uvoženo: {name}",
 	"downloads.dp.importFailed": "Datoteke ni bilo mogoče uvoziti",
 	"downloads.dp.replaceIt": "Zamenjaj",

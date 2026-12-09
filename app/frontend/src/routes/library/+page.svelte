@@ -11,7 +11,7 @@
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import { audienceOf } from '#lib/ui/title-status.ts';
 	import { densityLabels, loadDensity, loadPosterSize, posterLabels, saveDensity, savePosterSize, type Density, type PosterSize } from '#lib/ui/library-art.ts';
-	import { libraryGrid, filters, kinds, matchesTitleQuery, ofKind, titleQuery, type Kind, readFilter, activeCount, filterCounts, loadColumns, loadSaved, loadSort, saveSort, passes, saveColumns, saveSaved, sortTitles, sortsFor, startDir, chosenColumns, columnsFor, defaultSort, type Column, type FilterContext, type FilterState, type LibKind, type SavedFilter, type SortDir, type SortKey, detailLabels, flipFrom, loadPosterDetail, savePosterDetail, loadPosterDates, savePosterDates, type PosterDetail, rememberLibraryKind, partsNow, codecLabel, resolutionLabel, type CopySearchPreview, type CopySearchResult, statusCount, bulkSearchBody, folderFor, type BulkRemove, type RelinkResult, collectionTmdb, loadMissing, type MissingParts, forLater } from '#lib/mediafiles/index.ts';
+	import { libraryGrid, libraryGridPath, createReloader, filters, kinds, matchesTitleQuery, ofKind, titleQuery, type Kind, readFilter, activeCount, filterCounts, loadColumns, loadSaved, loadSort, saveSort, passes, saveColumns, saveSaved, sortTitles, sortsFor, startDir, chosenColumns, columnsFor, defaultSort, type Column, type FilterContext, type FilterState, type LibKind, type SavedFilter, type SortDir, type SortKey, detailLabels, flipFrom, loadPosterDetail, savePosterDetail, loadPosterDates, savePosterDates, type PosterDetail, rememberLibraryKind, partsNow, codecLabel, resolutionLabel, type CopySearchPreview, type CopySearchResult, statusCount, bulkSearchBody, folderFor, type BulkRemove, type RelinkResult, collectionTmdb, loadMissing, type MissingParts, forLater } from '#lib/mediafiles/index.ts';
 	import { episodeLabel, showProgress } from '#lib/shows/index.ts';
 	import { artistProgress, artistHref, UnmatchedMusicNote } from '#lib/music/index.ts';
 	import { DlFind, searchShortcut, dlTop } from '#lib/downloads/index.ts';
@@ -730,7 +730,7 @@
 		const controller = new AbortController();
 		const timer = setTimeout(async () => {
 			try {
-				const found = await api.get<{ titles: { id: number }[] }>(`/titles?brief=1&q=${encodeURIComponent(query)}`, controller.signal);
+				const found = await api.get<{ titles: { id: number }[] }>(`/titles?brief=1&q=${encodeURIComponent(query)}${kind !== 'all' ? '&kind=' + kind : ''}`, controller.signal);
 				if (run === searchRun) indexedIds = new Set(found.titles.map((t) => t.id));
 			} catch (e) {
 				if (!controller.signal.aborted && run === searchRun) searchError = message(e);
@@ -777,31 +777,31 @@
 			if (mounted) stopRestore = untilSettled(step, 4000);
 		});
 	});
-	async function load() {
+	let loadedKind: Kind | '' = '', loadSeq = 0;
+	async function load(forKind = kind): Promise<boolean> {
+		loadedKind = forKind;
+		const seq = ++loadSeq;
 		try {
-			// My id comes from the session (the layout already read /auth/me).
-			titles = await libraryGrid();
-			myId = session.s.id;
-			error = '';
-			loadRevision++;
+			const next = await libraryGrid(api, forKind);
+			if (seq !== loadSeq || !mounted) return true;
+			titles = next; myId = session.s.id; error = ''; loadRevision++;
+			return true;
 		} catch (e) {
-			error = message(e);
+			if (seq !== loadSeq || !mounted) return false;
+			error = message(e); return false;
 		} finally {
-			loaded = true;
+			if (seq === loadSeq && mounted) loaded = true;
 		}
 	}
-	// A burst of events asks once, and once more if more arrived meanwhile.
-	let reloading = false, reloadAgain = false;
-	async function reload() {
-		if (reloading) { reloadAgain = true; return; }
-		reloading = true;
-		try { await load(); } finally { reloading = false; }
-		if (reloadAgain) { reloadAgain = false; await reload(); }
-	}
-	async function retryLoad() {
-		loaded = false;
-		await load();
-	}
+	const reloader = createReloader(() => load(kind)), reload = () => reloader.trigger();
+	async function retryLoad() { reloader.reset(); loaded = false; await load(kind); }
+	$effect(() => {
+		const k = kind;
+		if (!mounted || k === loadedKind) return;
+		reloader.reset();
+		if (!api.has(libraryGridPath(k))) loaded = false;
+		void load(k);
+	});
 	onMount(() => {
 		mounted = true;
 		if (canManage) void loadFolders();
@@ -815,12 +815,11 @@
 				lastOpenedId = Number.isSafeInteger(saved.titleId) && saved.titleId > 0 ? saved.titleId : null;
 			}
 		} catch { /* Start normally if a saved position is unavailable. */ }
-		void load();
+		void load(kind);
 		const offs = [live.on('title', reload), live.on('slot', reload), live.on('resync', reload)];
 		return () => {
 			offs.forEach((off) => off());
-			restoreScroll?.stop();
-			stopRestore();
+			reloader.stop(); restoreScroll?.stop(); stopRestore();
 			mounted = false;
 		};
 	});

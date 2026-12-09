@@ -1336,6 +1336,7 @@
 	"downloads.dp.noMatchTrack": "Жоден файл у завантаженні не підійшов до жодного треку.",
 	"downloads.dp.askImport": "Імпортувати {file} як {name}?",
 	"downloads.dp.askImportReplace": "Імпортувати {file} як {name}? Він замінить поточний файл, який потрапить до «Нещодавно видалені».",
+	"downloads.dp.askImportReplaceForGood": "Імпортувати {file} як {name}? Він замінить поточний файл, який буде видалено назавжди, скасувати не можна.",
 	"downloads.dp.imported": "{name} імпортовано",
 	"downloads.dp.importFailed": "Не вдалося імпортувати файл",
 	"downloads.dp.replaceIt": "Замінити",

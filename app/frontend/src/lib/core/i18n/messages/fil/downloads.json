@@ -1336,6 +1336,7 @@
 	"downloads.dp.noMatchTrack": "Walang file sa download na tumugma sa isang track.",
 	"downloads.dp.askImport": "I-import ang {file} bilang {name}?",
 	"downloads.dp.askImportReplace": "I-import ang {file} bilang {name}? Papalitan nito ang kasalukuyang file, na mapupunta sa Kamakailang na-delete.",
+	"downloads.dp.askImportReplaceForGood": "I-import ang {file} bilang {name}? Papalitan nito ang kasalukuyang file, na tuluyang made-delete, walang undo.",
 	"downloads.dp.imported": "Na-import ang {name}",
 	"downloads.dp.importFailed": "Hindi ma-import ang file",
 	"downloads.dp.replaceIt": "Palitan ito",

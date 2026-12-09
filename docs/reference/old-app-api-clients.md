@@ -78,7 +78,7 @@ The calls Agregarr's test makes have been checked against HolyArrs. Agregarr its
 4. Repeat in **Settings > Radarr** with `/radarr` and the Radarr-side key.
 5. Turn Bazarr's live feed off. HolyArrs has none; its scheduled sync finds new files.
 
-The built-in subtitle search is held back in this release, so use Bazarr for subtitles.
+HolyArrs includes built-in subtitle search (see [Subtitles](../library/subtitles.md)). Connect Bazarr here only if you prefer to keep Bazarr managing subtitles instead.
 
 <details class="ha-more"><summary>What syncs and what doesn't</summary>
 

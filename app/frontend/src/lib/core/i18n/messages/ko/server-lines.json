@@ -2547,5 +2547,7 @@
 	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl이 로그인을 끝냈습니다. 내 계정에서 Simkl에 다시 로그인하세요",
 	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl이 Simkl 앱의 client id를 거부했습니다. 설정 > 외부 목록에서 확인하세요",
 	"server.metadata.simkl-is-not-answering-right-now": "Simkl이 지금 응답하지 않습니다. 잠시 후 다시 시도하세요",
-	"server.library.renamed-the-folder-to": "폴더 {old}의 이름을 {torel}(으)로 바꿨습니다"
+	"server.library.renamed-the-folder-to": "폴더 {old}의 이름을 {torel}(으)로 바꿨습니다",
+	"server.sources.group-is-a-followed-group-id": "group은 팔로우한 그룹의 ID입니다",
+	"server.sources.type-a-release-group-name": "릴리스 그룹 이름을 입력하세요"
 }

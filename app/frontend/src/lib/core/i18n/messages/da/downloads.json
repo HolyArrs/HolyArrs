@@ -1336,6 +1336,7 @@
 	"downloads.dp.noMatchTrack": "Ingen fil i downloaden passede til et nummer.",
 	"downloads.dp.askImport": "Importér {file} som {name}?",
 	"downloads.dp.askImportReplace": "Importér {file} som {name}? Den erstatter den nuværende fil, som flyttes til Slettet for nylig.",
+	"downloads.dp.askImportReplaceForGood": "Importér {file} som {name}? Den erstatter den nuværende fil, som slettes permanent og ikke kan fortrydes.",
 	"downloads.dp.imported": "{name} importeret",
 	"downloads.dp.importFailed": "Filen kunne ikke importeres",
 	"downloads.dp.replaceIt": "Erstat den",

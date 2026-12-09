@@ -380,12 +380,11 @@ func (a *Web) DownloadsView(w http.ResponseWriter, r *http.Request) {
 		where += " AND downloader_id = ?"
 		args = append(args, only)
 	}
-	// ?asked=1 reads every download for a title with an approved ask, with
-	// no 500-row cap, so the Requests page counts failed asks exactly.
+	// ?asked=1 reads each download that matches an approved ask, with no
+	// 500-row cap, so the Requests page counts failed asks exactly.
 	n := limit(r, 100)
 	if asked {
-		where += ` AND EXISTS (SELECT 1 FROM json_each(downloads.slot_ids) j JOIN slots s ON s.id = j.value JOIN items i ON i.id = s.item_id
-			JOIN asks a ON a.title_id = i.title_id WHERE a.state = 'approved')`
+		where += ` AND EXISTS (SELECT 1 FROM asks a WHERE ` + strings.ReplaceAll(downloadMatchesAskSQL, "d.slot_ids", "downloads.slot_ids") + ` AND a.state = 'approved')`
 		n = -1
 	}
 	ds, err := database.Select[domain.Download](r.Context(), a.read(), "downloads", where+" ORDER BY id DESC LIMIT ?", append(args, n)...)
