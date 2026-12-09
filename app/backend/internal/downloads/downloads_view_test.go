@@ -316,3 +316,34 @@ func TestDownloadsViewAsked(t *testing.T) {
 		t.Fatalf("approved ask, got %d rows", n)
 	}
 }
+
+// ?asked=1 keeps only downloads that fit an approved ask's own parts and copy,
+// the same rule that names the requester: another episode or another copy of
+// the same title stays off the Requests page.
+func TestDownloadsViewAskedExcludesUnmatchedDownload(t *testing.T) {
+	t.Parallel()
+	for _, c := range []struct {
+		name, seasons, episodes, fourK string
+		want                           int
+	}{
+		{"another episode", `[]`, `[{"season":2,"episodes":[2]}]`, "0", 0},
+		{"the asked episode", `[]`, `[{"season":2,"episodes":[1]}]`, "0", 1},
+		{"the whole season", `[2]`, `[]`, "0", 1},
+		{"another season", `[3]`, `[]`, "0", 0},
+		{"asked episode, 4K copy asked", `[]`, `[{"season":2,"episodes":[1]}]`, "1", 0},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			t.Parallel()
+			x := seed41(t, mediafiles.SlotDownloading, "failed")
+			exec41(t, x.s, `INSERT INTO users(id, created_at, created_by, updated_at, updated_by, name, role, password_hash) VALUES (2, 't', '{}', 't', '{}', 'ana', 'member', 'x')`)
+			exec41(t, x.s, `UPDATE titles SET kind = 'show'; UPDATE items SET kind = 'episode', numbers = '{"season":2,"episode":1}'`)
+			exec41(t, x.s, `INSERT INTO asks (id, created_at, created_by, updated_at, updated_by, kind, tmdb_id, name, state, title_id, asked_by, asked_at, seasons, episodes, four_k)
+				SELECT 1, 't', '{}', 't', '{}', 'show', '1', 'Salt Choir', 'approved', t.id, 2, 't', '`+c.seasons+`', '`+c.episodes+`', `+c.fourK+` FROM titles t LIMIT 1`)
+			var out viewRows
+			_ = json.Unmarshal(do(t, "GET", x.srv.URL+"/api/v1/downloads/view?asked=1", "", 200), &out)
+			if len(out.Downloads) != c.want {
+				t.Fatalf("got %d rows on the Requests page, want %d: %+v", len(out.Downloads), c.want, out.Downloads)
+			}
+		})
+	}
+}
