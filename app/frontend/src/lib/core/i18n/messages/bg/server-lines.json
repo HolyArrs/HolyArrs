@@ -2519,5 +2519,7 @@
 	"server.library.send-kind-movie-show-or-music": "изпрати ?kind=movie, show или music",
 	"server.library.this-version-s-file-is-back": "файлът на този вариант отново е на диска; първо сканирайте заглавието пак",
 	"server.library.version-library-folder-unread": "папката в библиотеката на този вариант не може да се прочете или е празна; проверете дали дискът ѝ е свързан",
-	"server.plugins.send-for-owner-or-for-everyone": "изпрати {\"for\": \"owner\"} или {\"for\": \"everyone\", \"kids\": true}"
+	"server.plugins.send-for-owner-or-for-everyone": "изпрати {\"for\": \"owner\"} или {\"for\": \"everyone\", \"kids\": true}",
+	"server.requests.the-owner-has-not-added-a": "собственикът не е добавил Trakt приложение в Настройки > Външни списъци",
+	"server.requests.your-account-may-not-use-trakt": "вашият акаунт не може да използва Trakt тук"
 }

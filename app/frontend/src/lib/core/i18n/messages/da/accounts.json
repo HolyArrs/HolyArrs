@@ -452,5 +452,18 @@
 	"accounts.appTokens.remove": "Fjern",
 	"accounts.appTokens.removeLabel": "Fjern appens login på {device}",
 	"accounts.appTokens.removed": "{device} er logget ud",
-	"accounts.appTokens.failed": "Kunne ikke fjerne appens login"
+	"accounts.appTokens.failed": "Kunne ikke fjerne appens login",
+	"accounts.account.trakt": "Trakt",
+	"accounts.account.traktDesc": "Log ind med din egen Trakt-konto for at hente det, du ser der.",
+	"accounts.account.traktBringIn": "Hent det, jeg ser andre steder",
+	"accounts.account.traktBringInHint": "Det, du har set på Trakt, vises som set i dit bibliotek.",
+	"accounts.account.traktNotSignedIn": "Ikke logget ind på Trakt",
+	"accounts.account.traktSignIn": "Log ind med Trakt",
+	"accounts.account.traktSignedInAs": "Logget ind som {name}.",
+	"accounts.account.traktDeviceSteps": "Åbn <a>{url}</a> på en hvilken som helst enhed, og indtast <code>{code}</code>. Siden venter, til du godkender.",
+	"accounts.account.traktSignOut": "Log ud af Trakt",
+	"accounts.account.traktSignedIn": "Logget ind på Trakt",
+	"accounts.account.traktSignedOut": "Logget ud af Trakt",
+	"accounts.account.traktDenied": "Trakt-login blev afvist.",
+	"accounts.account.traktExpired": "Koden udløb. Start forfra."
 }

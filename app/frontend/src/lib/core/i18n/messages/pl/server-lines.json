@@ -2519,5 +2519,7 @@
 	"server.library.send-kind-movie-show-or-music": "wyślij ?kind=movie, show lub music",
 	"server.library.this-version-s-file-is-back": "plik tej Odmiany znów jest na dysku; najpierw przeskanuj tytuł ponownie",
 	"server.library.version-library-folder-unread": "nie można odczytać folderu biblioteki tej Odmiany albo jest on pusty; sprawdź, czy jego dysk jest podłączony",
-	"server.plugins.send-for-owner-or-for-everyone": "wyślij {\"for\": \"owner\"} lub {\"for\": \"everyone\", \"kids\": true}"
+	"server.plugins.send-for-owner-or-for-everyone": "wyślij {\"for\": \"owner\"} lub {\"for\": \"everyone\", \"kids\": true}",
+	"server.requests.the-owner-has-not-added-a": "właściciel nie dodał aplikacji Trakt w Ustawienia > Listy zewnętrzne",
+	"server.requests.your-account-may-not-use-trakt": "Twoje konto nie może tu używać Trakt"
 }

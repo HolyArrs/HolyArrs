@@ -2519,5 +2519,7 @@
 	"server.library.send-kind-movie-show-or-music": "ipadala ang ?kind=movie, show o music",
 	"server.library.this-version-s-file-is-back": "nasa disk na ulit ang file ng Bersyong ito; i-scan muna ulit ang pamagat",
 	"server.library.version-library-folder-unread": "hindi mabasa o walang laman ang folder ng library ng Bersyong ito; tiyaking nakakonekta ang drive nito",
-	"server.plugins.send-for-owner-or-for-everyone": "ipadala {\"for\": \"owner\"} o {\"for\": \"everyone\", \"kids\": true}"
+	"server.plugins.send-for-owner-or-for-everyone": "ipadala {\"for\": \"owner\"} o {\"for\": \"everyone\", \"kids\": true}",
+	"server.requests.the-owner-has-not-added-a": "hindi pa nagdagdag ang may-ari ng Trakt app sa Settings > Outside lists",
+	"server.requests.your-account-may-not-use-trakt": "hindi magagamit ng account mo ang Trakt dito"
 }

@@ -2519,5 +2519,7 @@
 	"server.library.send-kind-movie-show-or-music": "?kind=movie, show বা music পাঠান",
 	"server.library.this-version-s-file-is-back": "এই ভার্সনের ফাইল আবার ডিস্কে আছে; আগে টাইটেলটি আবার স্ক্যান করুন",
 	"server.library.version-library-folder-unread": "এই ভার্সনের লাইব্রেরি ফোল্ডার পড়া যাচ্ছে না বা সেটি খালি; এর ড্রাইভ সংযুক্ত আছে কিনা দেখুন",
-	"server.plugins.send-for-owner-or-for-everyone": "পাঠান {\"for\": \"owner\"} বা {\"for\": \"everyone\", \"kids\": true}"
+	"server.plugins.send-for-owner-or-for-everyone": "পাঠান {\"for\": \"owner\"} বা {\"for\": \"everyone\", \"kids\": true}",
+	"server.requests.the-owner-has-not-added-a": "মালিক এখনও সেটিংস > বাইরের তালিকায় কোনো Trakt অ্যাপ যোগ করেননি",
+	"server.requests.your-account-may-not-use-trakt": "আপনার অ্যাকাউন্ট এখানে Trakt ব্যবহার করতে পারবে না"
 }

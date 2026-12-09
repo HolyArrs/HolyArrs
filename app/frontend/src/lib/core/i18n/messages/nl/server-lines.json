@@ -2519,5 +2519,7 @@
 	"server.library.send-kind-movie-show-or-music": "stuur ?kind=movie, show of music",
 	"server.library.this-version-s-file-is-back": "het bestand van deze variant staat weer op schijf; scan eerst de titel opnieuw",
 	"server.library.version-library-folder-unread": "de bibliotheekmap van deze variant is niet leesbaar of leeg; controleer of de schijf is aangesloten",
-	"server.plugins.send-for-owner-or-for-everyone": "stuur {\"for\": \"owner\"} of {\"for\": \"everyone\", \"kids\": true}"
+	"server.plugins.send-for-owner-or-for-everyone": "stuur {\"for\": \"owner\"} of {\"for\": \"everyone\", \"kids\": true}",
+	"server.requests.the-owner-has-not-added-a": "de eigenaar heeft geen Trakt-app toegevoegd onder Instellingen > Externe lijsten",
+	"server.requests.your-account-may-not-use-trakt": "je account mag Trakt hier niet gebruiken"
 }

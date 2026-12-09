@@ -2519,5 +2519,7 @@
 	"server.library.send-kind-movie-show-or-music": "envie ?kind=movie, show ou music",
 	"server.library.this-version-s-file-is-back": "o arquivo desta Versão está no disco de novo; primeiro escaneie o título novamente",
 	"server.library.version-library-folder-unread": "a pasta da biblioteca desta Versão não pode ser lida ou está vazia; verifique se a unidade está conectada",
-	"server.plugins.send-for-owner-or-for-everyone": "envie {\"for\": \"owner\"} ou {\"for\": \"everyone\", \"kids\": true}"
+	"server.plugins.send-for-owner-or-for-everyone": "envie {\"for\": \"owner\"} ou {\"for\": \"everyone\", \"kids\": true}",
+	"server.requests.the-owner-has-not-added-a": "o dono não adicionou um app do Trakt em Configurações > Listas externas",
+	"server.requests.your-account-may-not-use-trakt": "sua conta não pode usar o Trakt aqui"
 }

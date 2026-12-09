@@ -452,5 +452,18 @@
 	"accounts.appTokens.remove": "সরান",
 	"accounts.appTokens.removeLabel": "{device}-এ অ্যাপের সাইন-ইন সরান",
 	"accounts.appTokens.removed": "{device} সাইন আউট হয়েছে",
-	"accounts.appTokens.failed": "অ্যাপের সাইন-ইন সরানো যায়নি"
+	"accounts.appTokens.failed": "অ্যাপের সাইন-ইন সরানো যায়নি",
+	"accounts.account.trakt": "Trakt",
+	"accounts.account.traktDesc": "সেখানে যা দেখেন তা আনতে নিজের Trakt অ্যাকাউন্ট দিয়ে সাইন ইন করুন।",
+	"accounts.account.traktBringIn": "অন্য জায়গায় যা দেখি তা আনো",
+	"accounts.account.traktBringInHint": "Trakt-এ যা দেখেছেন তা আপনার লাইব্রেরিতে দেখা হিসেবে দেখায়।",
+	"accounts.account.traktNotSignedIn": "Trakt-এ সাইন ইন করা নেই",
+	"accounts.account.traktSignIn": "Trakt দিয়ে সাইন ইন করুন",
+	"accounts.account.traktSignedInAs": "{name} হিসেবে সাইন ইন করা আছে।",
+	"accounts.account.traktDeviceSteps": "যেকোনো ডিভাইসে <a>{url}</a> খুলুন এবং <code>{code}</code> লিখুন। আপনি অনুমোদন না করা পর্যন্ত এই পেজ অপেক্ষা করবে।",
+	"accounts.account.traktSignOut": "Trakt থেকে সাইন আউট করুন",
+	"accounts.account.traktSignedIn": "Trakt-এ সাইন ইন হয়েছে",
+	"accounts.account.traktSignedOut": "Trakt থেকে সাইন আউট হয়েছে",
+	"accounts.account.traktDenied": "Trakt সাইন ইন প্রত্যাখ্যান করা হয়েছে।",
+	"accounts.account.traktExpired": "কোডের মেয়াদ শেষ। আবার শুরু করুন।"
 }

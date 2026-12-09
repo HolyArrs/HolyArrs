@@ -452,5 +452,18 @@
 	"accounts.appTokens.remove": "Eltávolítás",
 	"accounts.appTokens.removeLabel": "Az app bejelentkezésének eltávolítása innen: {device}",
 	"accounts.appTokens.removed": "{device} kijelentkezett",
-	"accounts.appTokens.failed": "Nem sikerült eltávolítani az app bejelentkezését"
+	"accounts.appTokens.failed": "Nem sikerült eltávolítani az app bejelentkezését",
+	"accounts.account.trakt": "Trakt",
+	"accounts.account.traktDesc": "Jelentkezz be a saját Trakt-fiókoddal, hogy áthozd, amit ott nézel.",
+	"accounts.account.traktBringIn": "Hozd át, amit máshol nézek",
+	"accounts.account.traktBringInHint": "Amit a Trakton megnéztél, a könyvtáradban megnézettként jelenik meg.",
+	"accounts.account.traktNotSignedIn": "Nem vagy bejelentkezve a Traktra",
+	"accounts.account.traktSignIn": "Bejelentkezés Trakttal",
+	"accounts.account.traktSignedInAs": "Bejelentkezve: {name}.",
+	"accounts.account.traktDeviceSteps": "Bármely eszközön nyissa meg ezt: <a>{url}</a>, és írja be: <code>{code}</code>. Ez az oldal vár, amíg jóvá nem hagyja.",
+	"accounts.account.traktSignOut": "Kijelentkezés a Traktból",
+	"accounts.account.traktSignedIn": "Bejelentkezve a Traktba",
+	"accounts.account.traktSignedOut": "Kijelentkezve a Traktból",
+	"accounts.account.traktDenied": "A Trakt-bejelentkezést elutasították.",
+	"accounts.account.traktExpired": "A kód lejárt. Kezdje újra."
 }

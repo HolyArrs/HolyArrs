@@ -191,7 +191,8 @@ func (s *services) fill() {
 		s.Lists = &requests.OutsideLists{Store: s.Store, Queue: s.Queue, Library: s.Library, Metadata: s.Metadata}
 	}
 	if s.Lists.TraktAuth == nil && s.Secrets != nil {
-		s.Lists.TraktAuth = &metadata.TraktAuth{Secrets: s.Secrets, Base: s.TraktBase}
+		s.Lists.TraktAuth = &metadata.TraktAuth{Secrets: s.Secrets, Base: s.TraktBase,
+			OwnerID: func(ctx context.Context) int64 { return accounts.OwnerID(ctx, s.Store.Read()) }}
 	}
 	if s.Alerts == nil && s.Secrets != nil {
 		s.Alerts = &alerts.Sender{Store: s.Store, Vault: s.Secrets, Lang: func(ctx context.Context) string { return accounts.OwnerLanguage(ctx, s.Store.Read()) }}

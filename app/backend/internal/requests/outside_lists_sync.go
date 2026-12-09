@@ -460,17 +460,18 @@ var errSignInRefused = errors.New("the sign-in was refused")
 
 // fetchTrakt reads a Trakt list or watchlist: its movies, or its shows for a
 // show list. Trakt gives the page count in a response header. A list the
-// person signed in with Trakt last saved is read with their access token,
-// so their private lists can be read too; a token Trakt refuses ends the
-// sign-in, and the read fails saying so. Any other list is read with the
-// key alone, so nobody can point a list at the signed-in person's private
-// lists and have them read with that sign-in.
+// person last saved is read with that person's own Trakt sign-in when they
+// have one, so their private lists can be read too; a token Trakt refuses
+// ends only their sign-in, and the read fails saying so. Any other list is
+// read with the key alone, so nobody can point a list at someone else's
+// private lists and have them read with that person's sign-in.
 func (s *OutsideLists) fetchTrakt(ctx context.Context, l domain.OutsideList) ([]entry, error) {
 	ref, titleKind := l.Ref, l.TitleKind
-	key, token := s.TraktAuth.ClientID(ctx), ""
-	if p := s.TraktAuth.Person(ctx); p != 0 && l.UpdatedBy.Kind == "user" && l.UpdatedBy.ID == p {
+	key, token, saver := s.TraktAuth.ClientID(ctx), "", int64(0)
+	if l.UpdatedBy.Kind == "user" && s.TraktAuth.SignedIn(ctx, l.UpdatedBy.ID) {
+		saver = l.UpdatedBy.ID
 		var err error
-		if key, token, err = s.TraktAuth.Access(ctx); err != nil {
+		if key, token, err = s.TraktAuth.Access(ctx, saver); err != nil {
 			return nil, err
 		}
 	}
@@ -516,7 +517,7 @@ func (s *OutsideLists) fetchTrakt(ctx context.Context, l domain.OutsideList) ([]
 		var body []json.RawMessage
 		h, err := s.get(ctx, "Trakt", base, base+path+"?limit=100&page="+strconv.Itoa(page), head, &body)
 		if errors.Is(err, errSignInRefused) {
-			s.TraktAuth.Refused(ctx, token)
+			s.TraktAuth.Refused(ctx, saver, token)
 			return nil, metadata.ErrTraktSignedOut
 		}
 		if err != nil {

@@ -452,5 +452,18 @@
 	"accounts.appTokens.remove": "Удалить",
 	"accounts.appTokens.removeLabel": "Удалить вход приложения на {device}",
 	"accounts.appTokens.removed": "{device}: выход выполнен",
-	"accounts.appTokens.failed": "Не удалось удалить вход приложения"
+	"accounts.appTokens.failed": "Не удалось удалить вход приложения",
+	"accounts.account.trakt": "Trakt",
+	"accounts.account.traktDesc": "Войдите в свой аккаунт Trakt, чтобы перенести то, что вы там смотрите.",
+	"accounts.account.traktBringIn": "Переносить то, что я смотрю в других местах",
+	"accounts.account.traktBringInHint": "То, что вы смотрели в Trakt, отмечается как просмотренное в вашей библиотеке.",
+	"accounts.account.traktNotSignedIn": "Вход в Trakt не выполнен",
+	"accounts.account.traktSignIn": "Войти через Trakt",
+	"accounts.account.traktSignedInAs": "Вы вошли как {name}.",
+	"accounts.account.traktDeviceSteps": "На любом устройстве откройте <a>{url}</a> и введите <code>{code}</code>. Эта страница ждёт вашего подтверждения.",
+	"accounts.account.traktSignOut": "Выйти из Trakt",
+	"accounts.account.traktSignedIn": "Вход в Trakt выполнен",
+	"accounts.account.traktSignedOut": "Выход из Trakt выполнен",
+	"accounts.account.traktDenied": "Вход в Trakt отклонён.",
+	"accounts.account.traktExpired": "Срок действия кода истёк. Начните заново."
 }

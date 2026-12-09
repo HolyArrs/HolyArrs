@@ -452,5 +452,18 @@
   "accounts.appTokens.remove": "Fjarlægja",
   "accounts.appTokens.removeLabel": "Fjarlægja innskráningu forritsins á {device}",
   "accounts.appTokens.removed": "{device} er skráð út",
-  "accounts.appTokens.failed": "Ekki tókst að fjarlægja innskráningu forritsins"
+  "accounts.appTokens.failed": "Ekki tókst að fjarlægja innskráningu forritsins",
+	"accounts.account.trakt": "Trakt",
+	"accounts.account.traktDesc": "Skráðu þig inn með þínum eigin Trakt-aðgangi til að sækja það sem þú horfir á þar.",
+	"accounts.account.traktBringIn": "Sækja það sem ég horfi á annars staðar",
+	"accounts.account.traktBringInHint": "Það sem þú horfðir á í Trakt birtist sem séð í safninu þínu.",
+	"accounts.account.traktNotSignedIn": "Ekki skráð(ur) inn í Trakt",
+	"accounts.account.traktSignIn": "Skrá inn með Trakt",
+	"accounts.account.traktSignedInAs": "Innskráð sem {name}.",
+	"accounts.account.traktDeviceSteps": "Opnaðu <a>{url}</a> í hvaða tæki sem er og sláðu inn <code>{code}</code>. Þessi síða bíður þar til þú samþykkir.",
+	"accounts.account.traktSignOut": "Skrá út úr Trakt",
+	"accounts.account.traktSignedIn": "Innskráð í Trakt",
+	"accounts.account.traktSignedOut": "Útskráð úr Trakt",
+	"accounts.account.traktDenied": "Innskráningu í Trakt var hafnað.",
+	"accounts.account.traktExpired": "Kóðinn rann út. Byrjaðu aftur."
 }

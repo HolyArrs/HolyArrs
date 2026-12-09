@@ -37,12 +37,12 @@ func (h *OutsideListHandlers) putTraktSecret(w http.ResponseWriter, r *http.Requ
 		webserver.Internal(w, "api", err)
 		return
 	}
-	webserver.WriteJSON(w, http.StatusOK, h.TraktAuth.Status(r.Context()))
+	webserver.WriteJSON(w, http.StatusOK, h.TraktAuth.Status(r.Context(), h.settingsPerson(r)))
 }
 
 // getTraktSignIn says whether the Trakt app is set up and who is signed in.
 func (h *OutsideListHandlers) getTraktSignIn(w http.ResponseWriter, r *http.Request) {
-	webserver.WriteJSON(w, http.StatusOK, h.TraktAuth.Status(r.Context()))
+	webserver.WriteJSON(w, http.StatusOK, h.TraktAuth.Status(r.Context(), h.settingsPerson(r)))
 }
 
 // startTraktSignIn asks Trakt for a code the person types at
@@ -66,7 +66,8 @@ func (h *OutsideListHandlers) checkTraktSignIn(w http.ResponseWriter, r *http.Re
 	if !webserver.RequireStrong(w, r) {
 		return
 	}
-	state, err := h.TraktAuth.CheckSignIn(r.Context())
+	// Signing in here keeps reading the owner's own watch history, as before #941.
+	state, err := h.TraktAuth.CheckSignIn(r.Context(), h.Actor(r).ID, true)
 	if err != nil {
 		h.traktFail(w, err)
 		return
@@ -74,20 +75,30 @@ func (h *OutsideListHandlers) checkTraktSignIn(w http.ResponseWriter, r *http.Re
 	if state == metadata.TraktSignedIn {
 		h.traktChanged()
 	}
-	webserver.WriteJSON(w, http.StatusOK, map[string]any{"state": state, "status": h.TraktAuth.Status(r.Context())})
+	webserver.WriteJSON(w, http.StatusOK, map[string]any{"state": state, "status": h.TraktAuth.Status(r.Context(), h.settingsPerson(r))})
 }
 
-// endTraktSignIn signs out of Trakt here; public lists still read.
+// endTraktSignIn signs the person out of Trakt here; public lists still read.
 func (h *OutsideListHandlers) endTraktSignIn(w http.ResponseWriter, r *http.Request) {
 	if !webserver.RequireStrong(w, r) {
 		return
 	}
-	if err := h.TraktAuth.SignOut(r.Context(), h.Actor(r)); err != nil {
+	if err := h.TraktAuth.SignOut(r.Context(), h.Actor(r).ID, h.Actor(r)); err != nil {
 		webserver.Internal(w, "api", err)
 		return
 	}
 	h.traktChanged()
-	webserver.WriteJSON(w, http.StatusOK, h.TraktAuth.Status(r.Context()))
+	webserver.WriteJSON(w, http.StatusOK, h.TraktAuth.Status(r.Context(), h.settingsPerson(r)))
+}
+
+// settingsPerson is whose sign-in Settings > Outside lists shows: the
+// owner's (an admin with the settings permission sees it too), else the
+// caller's.
+func (h *OutsideListHandlers) settingsPerson(r *http.Request) int64 {
+	if id := h.TraktAuth.Owner(r.Context()); id != 0 {
+		return id
+	}
+	return h.Actor(r).ID
 }
 
 // traktChanged starts a watch history read after a sign-in or sign-out.

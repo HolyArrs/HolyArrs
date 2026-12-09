@@ -2519,5 +2519,7 @@
 	"server.library.send-kind-movie-show-or-music": "?kind=movie, show లేదా music పంపండి",
 	"server.library.this-version-s-file-is-back": "ఈ వెర్షన్ ఫైల్ మళ్లీ డిస్క్‌లో ఉంది; ముందుగా టైటిల్‌ను రీస్కాన్ చేయండి",
 	"server.library.version-library-folder-unread": "ఈ వెర్షన్ లైబ్రరీ ఫోల్డర్‌ను చదవలేకపోతున్నాం లేదా అది ఖాళీగా ఉంది; దాని డ్రైవ్ కనెక్ట్ అయిందో లేదో చూడండి",
-	"server.plugins.send-for-owner-or-for-everyone": "{\"for\": \"owner\"} లేదా {\"for\": \"everyone\", \"kids\": true} పంపండి"
+	"server.plugins.send-for-owner-or-for-everyone": "{\"for\": \"owner\"} లేదా {\"for\": \"everyone\", \"kids\": true} పంపండి",
+	"server.requests.the-owner-has-not-added-a": "యజమాని సెట్టింగ్‌లు > బయటి జాబితాలలో Trakt యాప్‌ను జోడించలేదు",
+	"server.requests.your-account-may-not-use-trakt": "మీ ఖాతా ఇక్కడ Trakt‌ను ఉపయోగించలేదు"
 }

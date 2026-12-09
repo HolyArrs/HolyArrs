@@ -2519,5 +2519,7 @@
 	"server.library.send-kind-movie-show-or-music": "ส่ง ?kind=movie, show หรือ music",
 	"server.library.this-version-s-file-is-back": "ไฟล์ของเวอร์ชันนี้กลับมาอยู่บนดิสก์แล้ว ให้สแกนเรื่องนี้ใหม่ก่อน",
 	"server.library.version-library-folder-unread": "อ่านโฟลเดอร์คลังของเวอร์ชันนี้ไม่ได้หรือโฟลเดอร์ว่างเปล่า ตรวจสอบว่าไดรฟ์เชื่อมต่ออยู่",
-	"server.plugins.send-for-owner-or-for-everyone": "ส่ง {\"for\": \"owner\"} หรือ {\"for\": \"everyone\", \"kids\": true}"
+	"server.plugins.send-for-owner-or-for-everyone": "ส่ง {\"for\": \"owner\"} หรือ {\"for\": \"everyone\", \"kids\": true}",
+	"server.requests.the-owner-has-not-added-a": "เจ้าของยังไม่ได้เพิ่มแอป Trakt ในการตั้งค่า > รายการภายนอก",
+	"server.requests.your-account-may-not-use-trakt": "บัญชีของคุณใช้ Trakt ที่นี่ไม่ได้"
 }

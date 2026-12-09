@@ -2519,5 +2519,7 @@
 	"server.library.send-kind-movie-show-or-music": "?kind=movie، show یا music را بفرستید",
 	"server.library.this-version-s-file-is-back": "فایل این نسخه دوباره روی دیسک است؛ ابتدا عنوان را دوباره اسکن کنید",
 	"server.library.version-library-folder-unread": "پوشه کتابخانه این نسخه خوانده نمی‌شود یا خالی است؛ مطمئن شوید درایو آن وصل است",
-	"server.plugins.send-for-owner-or-for-everyone": "بفرست {\"for\": \"owner\"} یا {\"for\": \"everyone\", \"kids\": true}"
+	"server.plugins.send-for-owner-or-for-everyone": "بفرست {\"for\": \"owner\"} یا {\"for\": \"everyone\", \"kids\": true}",
+	"server.requests.the-owner-has-not-added-a": "مالک هنوز برنامهٔ Trakt را در تنظیمات > فهرست‌های بیرونی اضافه نکرده است",
+	"server.requests.your-account-may-not-use-trakt": "حساب شما نمی‌تواند اینجا از Trakt استفاده کند"
 }

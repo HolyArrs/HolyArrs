@@ -452,5 +452,18 @@
 	"accounts.appTokens.remove": "Ukloni",
 	"accounts.appTokens.removeLabel": "Ukloni prijavu aplikacije na {device}",
 	"accounts.appTokens.removed": "{device} je odjavljen",
-	"accounts.appTokens.failed": "Prijava aplikacije nije uklonjena"
+	"accounts.appTokens.failed": "Prijava aplikacije nije uklonjena",
+	"accounts.account.trakt": "Trakt",
+	"accounts.account.traktDesc": "Prijavite se svojim Trakt računom da prenesete ono što tamo gledate.",
+	"accounts.account.traktBringIn": "Prenesi ono što gledam drugdje",
+	"accounts.account.traktBringInHint": "Ono što ste gledali na Traktu prikazuje se kao pogledano u vašoj biblioteci.",
+	"accounts.account.traktNotSignedIn": "Niste prijavljeni na Trakt",
+	"accounts.account.traktSignIn": "Prijava putem Trakta",
+	"accounts.account.traktSignedInAs": "Prijavljen kao {name}.",
+	"accounts.account.traktDeviceSteps": "Na bilo kojem uređaju otvori <a>{url}</a> i upiši <code>{code}</code>. Ova stranica čeka dok ne odobriš.",
+	"accounts.account.traktSignOut": "Odjavi se s Trakta",
+	"accounts.account.traktSignedIn": "Prijavljen u Trakt",
+	"accounts.account.traktSignedOut": "Odjavljen s Trakta",
+	"accounts.account.traktDenied": "Prijava u Trakt je odbijena.",
+	"accounts.account.traktExpired": "Kod je istekao. Počni ispočetka."
 }

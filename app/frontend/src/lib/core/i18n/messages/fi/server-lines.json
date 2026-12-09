@@ -2519,5 +2519,7 @@
 	"server.library.send-kind-movie-show-or-music": "lähetä ?kind=movie, show tai music",
 	"server.library.this-version-s-file-is-back": "tämän version tiedosto on taas levyllä; skannaa nimike ensin uudelleen",
 	"server.library.version-library-folder-unread": "tämän version kirjastokansiota ei voi lukea tai se on tyhjä; tarkista, että sen asema on kytketty",
-	"server.plugins.send-for-owner-or-for-everyone": "lähetä {\"for\": \"owner\"} tai {\"for\": \"everyone\", \"kids\": true}"
+	"server.plugins.send-for-owner-or-for-everyone": "lähetä {\"for\": \"owner\"} tai {\"for\": \"everyone\", \"kids\": true}",
+	"server.requests.the-owner-has-not-added-a": "omistaja ei ole lisännyt Trakt-sovellusta kohtaan Asetukset > Ulkoiset listat",
+	"server.requests.your-account-may-not-use-trakt": "tilisi ei voi käyttää Traktia täällä"
 }

@@ -64,6 +64,7 @@ func fakePrivateTrakt(t *testing.T, good *atomic.Bool, auths *[]string) *httptes
 func TestSync_PrivateTraktListWithSignIn(t *testing.T) {
 	e := setup(t)
 	ctx := context.Background()
+	traktPeople(t, e)
 	good := &atomic.Bool{}
 	good.Store(true)
 	var auths []string
@@ -90,7 +91,7 @@ func TestSync_PrivateTraktListWithSignIn(t *testing.T) {
 	if _, err := auth.StartSignIn(ctx, 1, by); err != nil { // the owner (person 1) signs in
 		t.Fatal(err)
 	}
-	if s, err := auth.CheckSignIn(ctx); s != metadata.TraktSignedIn || err != nil {
+	if s, err := auth.CheckSignIn(ctx, 1, false); s != metadata.TraktSignedIn || err != nil {
 		t.Fatalf("sign-in %q %v", s, err)
 	}
 	if res, err := e.svc.Sync(ctx, l.ID, domain.System); err != nil || res.Added != 1 {
@@ -127,7 +128,7 @@ func TestSync_PrivateTraktListWithSignIn(t *testing.T) {
 	if !strings.Contains(got.LastError, "sign in with Trakt again") || strings.Contains(got.LastError, "tok-ok") {
 		t.Fatalf("list error %q", got.LastError)
 	}
-	if st := auth.Status(ctx); st.SignedIn {
+	if st := auth.Status(ctx, 1); st.SignedIn {
 		t.Fatalf("still signed in after a refused token: %+v", st)
 	}
 	if _, err := e.svc.Sync(ctx, l.ID, domain.System); err == nil || errors.Is(err, metadata.ErrTraktSignedOut) {
@@ -141,6 +142,7 @@ func TestSync_PrivateTraktListWithSignIn(t *testing.T) {
 func TestTraktSignInRoutes(t *testing.T) {
 	e := setup(t)
 	ctx := context.Background()
+	traktPeople(t, e)
 	v, err := secrets.Open(ctx, e.s, make([]byte, secrets.KeySize))
 	if err != nil {
 		t.Fatal(err)

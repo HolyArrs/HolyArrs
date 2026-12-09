@@ -2519,5 +2519,7 @@
 	"server.library.send-kind-movie-show-or-music": "pošli ?kind=movie, show nebo music",
 	"server.library.this-version-s-file-is-back": "soubor této Verze je znovu na disku; nejdřív titul znovu prohledejte",
 	"server.library.version-library-folder-unread": "složku knihovny této Verze nelze přečíst nebo je prázdná; zkontrolujte, že je její disk připojený",
-	"server.plugins.send-for-owner-or-for-everyone": "pošli {\"for\": \"owner\"} nebo {\"for\": \"everyone\", \"kids\": true}"
+	"server.plugins.send-for-owner-or-for-everyone": "pošli {\"for\": \"owner\"} nebo {\"for\": \"everyone\", \"kids\": true}",
+	"server.requests.the-owner-has-not-added-a": "vlastník nepřidal aplikaci Trakt v Nastavení > Vnější seznamy",
+	"server.requests.your-account-may-not-use-trakt": "váš účet tu nemůže používat Trakt"
 }

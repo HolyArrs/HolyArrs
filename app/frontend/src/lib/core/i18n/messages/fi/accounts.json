@@ -452,5 +452,18 @@
 	"accounts.appTokens.remove": "Poista",
 	"accounts.appTokens.removeLabel": "Poista sovelluksen kirjautuminen laitteelta {device}",
 	"accounts.appTokens.removed": "{device} on kirjattu ulos",
-	"accounts.appTokens.failed": "Sovelluksen kirjautumista ei voitu poistaa"
+	"accounts.appTokens.failed": "Sovelluksen kirjautumista ei voitu poistaa",
+	"accounts.account.trakt": "Trakt",
+	"accounts.account.traktDesc": "Kirjaudu omalla Trakt-tililläsi tuodaksesi sen, mitä katsot siellä.",
+	"accounts.account.traktBringIn": "Tuo se, mitä katson muualla",
+	"accounts.account.traktBringInHint": "Traktissa katsomasi näkyy kirjastossasi katsottuna.",
+	"accounts.account.traktNotSignedIn": "Et ole kirjautunut Traktiin",
+	"accounts.account.traktSignIn": "Kirjaudu Traktilla",
+	"accounts.account.traktSignedInAs": "Kirjautunut käyttäjänä {name}.",
+	"accounts.account.traktDeviceSteps": "Avaa millä tahansa laitteella <a>{url}</a> ja syötä <code>{code}</code>. Tämä sivu odottaa, kunnes hyväksyt.",
+	"accounts.account.traktSignOut": "Kirjaudu ulos Traktista",
+	"accounts.account.traktSignedIn": "Kirjauduttu Traktiin",
+	"accounts.account.traktSignedOut": "Kirjauduttu ulos Traktista",
+	"accounts.account.traktDenied": "Trakt-kirjautuminen hylättiin.",
+	"accounts.account.traktExpired": "Koodi vanheni. Aloita alusta."
 }

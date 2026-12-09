@@ -2519,5 +2519,7 @@
 	"server.library.send-kind-movie-show-or-music": "kirim ?kind=movie, show atau music",
 	"server.library.this-version-s-file-is-back": "file Versi ini ada di disk lagi; pindai ulang judulnya dulu",
 	"server.library.version-library-folder-unread": "folder pustaka Versi ini tidak bisa dibaca atau kosong; pastikan drive-nya terhubung",
-	"server.plugins.send-for-owner-or-for-everyone": "kirim {\"for\": \"owner\"} atau {\"for\": \"everyone\", \"kids\": true}"
+	"server.plugins.send-for-owner-or-for-everyone": "kirim {\"for\": \"owner\"} atau {\"for\": \"everyone\", \"kids\": true}",
+	"server.requests.the-owner-has-not-added-a": "pemilik belum menambahkan aplikasi Trakt di Pengaturan > Daftar luar",
+	"server.requests.your-account-may-not-use-trakt": "akun Anda tidak dapat memakai Trakt di sini"
 }

@@ -2519,5 +2519,7 @@
 	"server.library.send-kind-movie-show-or-music": "send ?kind=movie, show eller music",
 	"server.library.this-version-s-file-is-back": "filen til denne Version ligger på disken igen; scan titlen igen først",
 	"server.library.version-library-folder-unread": "biblioteksmappen til denne Version kan ikke læses eller er tom; kontrollér at drevet er tilsluttet",
-	"server.plugins.send-for-owner-or-for-everyone": "send {\"for\": \"owner\"} eller {\"for\": \"everyone\", \"kids\": true}"
+	"server.plugins.send-for-owner-or-for-everyone": "send {\"for\": \"owner\"} eller {\"for\": \"everyone\", \"kids\": true}",
+	"server.requests.the-owner-has-not-added-a": "ejeren har ikke tilføjet en Trakt-app under Indstillinger > Lister udefra",
+	"server.requests.your-account-may-not-use-trakt": "din konto må ikke bruge Trakt her"
 }

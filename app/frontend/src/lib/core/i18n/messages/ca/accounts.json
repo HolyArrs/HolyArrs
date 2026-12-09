@@ -452,5 +452,18 @@
 	"accounts.appTokens.remove": "Treu",
 	"accounts.appTokens.removeLabel": "Treu l'inici de sessió de l'app a {device}",
 	"accounts.appTokens.removed": "{device} ha tancat la sessió",
-	"accounts.appTokens.failed": "No s'ha pogut treure l'inici de sessió de l'app"
+	"accounts.appTokens.failed": "No s'ha pogut treure l'inici de sessió de l'app",
+	"accounts.account.trakt": "Trakt",
+	"accounts.account.traktDesc": "Inicia la sessió amb el teu compte de Trakt per portar el que hi mires.",
+	"accounts.account.traktBringIn": "Porta el que miro en altres llocs",
+	"accounts.account.traktBringInHint": "El que has vist a Trakt es mostra com a vist a la teva biblioteca.",
+	"accounts.account.traktNotSignedIn": "No has iniciat la sessió a Trakt",
+	"accounts.account.traktSignIn": "Inicia la sessió amb Trakt",
+	"accounts.account.traktSignedInAs": "Sessió iniciada com a {name}.",
+	"accounts.account.traktDeviceSteps": "En qualsevol dispositiu, obre <a>{url}</a> i introdueix <code>{code}</code>. Aquesta pàgina espera fins que ho aprovis.",
+	"accounts.account.traktSignOut": "Tanca la sessió de Trakt",
+	"accounts.account.traktSignedIn": "Sessió iniciada a Trakt",
+	"accounts.account.traktSignedOut": "Sessió de Trakt tancada",
+	"accounts.account.traktDenied": "S'ha rebutjat l'inici de sessió a Trakt.",
+	"accounts.account.traktExpired": "El codi ha caducat. Torna a començar."
 }

@@ -2519,5 +2519,7 @@
 	"server.library.send-kind-movie-show-or-music": "?kind=movie, show या music भेजें",
 	"server.library.this-version-s-file-is-back": "इस वर्ज़न की फ़ाइल फिर से डिस्क पर है; पहले टाइटल को दोबारा स्कैन करें",
 	"server.library.version-library-folder-unread": "इस वर्ज़न का लाइब्रेरी फ़ोल्डर पढ़ा नहीं जा सकता या खाली है; जाँचें कि उसकी ड्राइव जुड़ी है",
-	"server.plugins.send-for-owner-or-for-everyone": "भेजें {\"for\": \"owner\"} या {\"for\": \"everyone\", \"kids\": true}"
+	"server.plugins.send-for-owner-or-for-everyone": "भेजें {\"for\": \"owner\"} या {\"for\": \"everyone\", \"kids\": true}",
+	"server.requests.the-owner-has-not-added-a": "मालिक ने सेटिंग्स > बाहरी सूचियों में कोई Trakt ऐप नहीं जोड़ा है",
+	"server.requests.your-account-may-not-use-trakt": "आपका खाता यहाँ Trakt का उपयोग नहीं कर सकता"
 }
