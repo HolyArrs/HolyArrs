@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-// HolyArrsDev: the clean-up Keep moved from a tick box under the hero to a broom button in it.
+// the clean-up Keep moved from a tick box under the hero to a broom button in it.
 const get = vi.fn(async (..._a: unknown[]) => ({ keep: false, leaves_at: '2026-12-20T00:00:00Z' }));
 const put = vi.fn(async (..._a: unknown[]) => ({}));
 vi.mock('#lib/core/api.ts', () => ({ api: { get: (...a: unknown[]) => get(...a), put: (...a: unknown[]) => put(...a) }, message: (e: unknown) => String(e) }));

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { answer, ask, asking, choose } from './ask.svelte.ts';
 
-// HolyArrsDev: a question whose second button is an action of its own (the show switch's Restore partly kept).
+// a question whose second button is an action of its own (the show switch's Restore partly kept).
 describe('choose', () => {
 	it('tells the second button from closing', async () => {
 		const a = choose('Leave?', { yes: 'Continue', no: 'Restore' });

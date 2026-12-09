@@ -60,23 +60,24 @@ export function libraryState(t: TitleView, now = Date.now()): LibState | null {
 	return movieState(t, now);
 }
 
-// HolyArrsDev: a show's keep comes from its ticks. A season is fully kept when every episode in it is (with no
-// episodes yet, when its own switch is on) and partly when some are; the show is fully kept when its switch is on and
-// every season after the specials is, partly when anything is ticked. The show page keeps the switch in line with the
-// ticks, so what is ticked is what downloads.
+// A show's keep, as the server looks for episodes: only when the show, the season and the episode are all on
+// (#1431). A season is fully kept when it is on with every episode (or no episodes yet), partly when only some are.
+// The show is Not kept while its own switch is off, whatever is still ticked; Fully kept when every season after the
+// specials is; Partly kept when some are, or when it only waits for seasons to come.
 type SeasonTicks = Pick<SeasonSummary, 'number' | 'keep_up_to_date' | 'kept' | 'dropped'> & { episodes?: number };
 
 export function seasonLook(x: SeasonTicks): KeepLook {
+	if (!x.keep_up_to_date) return 'off';
 	const kept = x.kept ?? 0;
-	if (!x.keep_up_to_date) return kept > 0 ? 'part' : 'off';
 	if (x.episodes === undefined || x.episodes === 0) return 'on';
 	return kept >= x.episodes ? 'on' : kept > 0 ? 'part' : 'off';
 }
 
 function showLook(t: TitleView): KeepLook {
+	if (!t.keep_up_to_date) return 'off';
 	const seasons = (t.show?.seasons ?? []).filter((x) => !x.dropped);
-	if (t.keep_up_to_date && seasons.filter((x) => x.number > 0).every((x) => seasonLook(x) === 'on')) return 'on';
-	return seasons.some((x) => seasonLook(x) !== 'off') ? 'part' : 'off';
+	if (seasons.filter((x) => x.number > 0).every((x) => seasonLook(x) === 'on')) return 'on';
+	return seasons.some((x) => seasonLook(x) !== 'off') || t.show?.new_seasons === 'all' ? 'part' : 'off';
 }
 
 // A show with some of it ticked but not all.
@@ -208,9 +209,9 @@ function groupState(t: TitleView, now: number): LibState | null {
 	return inLibrary(t);
 }
 
-// HolyArrsDev: whatever a show or artist has in the library is In library; a show also says how many episodes of
+// Whatever a show or artist has in the library is In library; a show also says how many episodes of
 // those out so far (In library · 10/20), with a half dot while some are not there. Whether it is finished is the
-// Ended column's to say, and whether it is kept the bell's (upstream said Complete, Complete · ended, Specials only).
+// Ended column's to say, and whether it is kept the bell's.
 function inLibrary(t: TitleView): LibState {
 	const st = make('in_library', tr('mediafiles.state.inLibrary'));
 	if (t.kind !== 'show' || !t.show) return st;

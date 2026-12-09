@@ -54,7 +54,7 @@ describe('libraryState: shows', () => {
 		expect(label(show({ downloading: 2, missing: 3 }))).toBe('Downloading · 2');
 		expect(label(show({ missing: 0, in_library: 0, not_out_yet: 37 }, { keep_up_to_date: false }))).toBe('Missing');
 	});
-	// HolyArrsDev: what is ticked is what is kept; the switch is on with every season after the specials full.
+	// what is ticked is what is kept; the switch is on with every season after the specials full.
 	const se = (n: number, keep: boolean, kept = 0, aired = 10) => ({ number: n, name: '', keep_up_to_date: keep, kept, episodes: 10, aired, in_library: 0, missing: 0, not_out_yet: 0, better_wanted: 0 });
 	const off = { keep_up_to_date: false };
 	it('reads kept from the ticks', () => {
@@ -65,10 +65,14 @@ describe('libraryState: shows', () => {
 		expect(keepLook(show({ seasons: [se(1, false), se(2, false)] }))).toBe('off');
 		// The switch on with nothing ticked keeps nothing.
 		expect(keepLook(show({ seasons: [se(1, false)] }))).toBe('off');
-		// Ticks with the switch off (made before the fork kept them in line) are partly kept.
-		expect(keepLook(show({ seasons: [se(1, true, 10)] }, off))).toBe('part');
-		expect(keepLook(show({ seasons: [se(1, false, 1)] }, off))).toBe('part');
-		expect(keepWords(show({ seasons: [se(1, false, 1)] }, off))).toBe('Partly kept up to date');
+		// A show switched off keeps nothing, whatever is still ticked (the server looks for nothing in it).
+		expect(keepLook(show({ seasons: [se(1, true, 10)] }, off))).toBe('off');
+		expect(keepLook(show({ seasons: [se(1, false, 1)] }, off))).toBe('off');
+		// A leftover tick in a season that is off keeps nothing either.
+		expect(seasonLook({ number: 1, keep_up_to_date: false, kept: 3, episodes: 10 })).toBe('off');
+		// A show that only waits for new seasons is partly kept.
+		expect(keepLook({ ...show({ seasons: [se(1, false)] }), show: { ...show({ seasons: [se(1, false)] }).show!, new_seasons: 'all' } } as TitleView)).toBe('part');
+		expect(keepWords({ ...show({ seasons: [se(1, false)] }), show: { ...show({ seasons: [se(1, false)] }).show!, new_seasons: 'all' } } as TitleView)).toBe('Partly kept up to date');
 		expect(partlyKept(show({ seasons: [se(1, true, 3)] }))).toBe(true);
 		expect(partlyKept(show({ seasons: [se(1, true, 10)] }))).toBe(false);
 		expect(seasonLook({ number: 3, keep_up_to_date: true, kept: 0, episodes: 0 })).toBe('on');
@@ -84,11 +88,9 @@ describe('libraryState: shows', () => {
 		// Not kept with some episodes there, or a few ticked.
 		expect(label(show({ in_library: 1, seasons: [se(1, false)] }, off))).toBe('In library · 1/10');
 		expect(label(show({ in_library: 1, seasons: [se(1, false, 1)] }, off))).toBe('In library · 1/10');
-		// Ticked but nothing there and nothing missing or coming: no status, as for any kept show.
-		expect(label(show({ in_library: 0, seasons: [se(1, true, 10), se(2, false)] }, off))).toBeUndefined();
-		// Off as a whole with one episode kept and not there yet: the status counts it, the bell says partly kept.
-		const one = show({ missing: 1, in_library: 0, seasons: [se(1, false, 1)] }, off);
-		expect([label(one), keepLook(one)]).toEqual(['Missing · 1', 'part']);
+		// Switched off with nothing there: Missing, and the bell says not kept.
+		const none = show({ in_library: 0, seasons: [se(1, true, 10), se(2, false)] }, off);
+		expect([label(none), keepLook(none)]).toEqual(['Missing', 'off']);
 		expect(label(show({ missing: 28, in_library: 18 }))).toBe('Missing · 28');
 		expect(label(show({}))).toBe('In library · 10/10');
 	});

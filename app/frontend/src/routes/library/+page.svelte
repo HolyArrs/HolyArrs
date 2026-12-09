@@ -29,7 +29,7 @@
 	import type { TitleView } from '#lib/core/types.ts';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import { appLocale, t as tr } from '#lib/core/i18n/i18n.svelte.ts';
-	import { keepWholeShow, shelfEntries } from '#lib/mediafiles/index.ts';
+	import { shelfEntries } from '#lib/mediafiles/index.ts';
 	let titles = $state<TitleView[]>([]);
 	let loaded = $state(false);
 	let error = $state('');
@@ -393,7 +393,7 @@
 	}
 	async function setKeep(ids: number[], keep: boolean) {
 		busy = true;
-		const failed = await eachTitle(ids, (id) => { const t = titles.find((x) => x.id === id); return t?.kind === 'show' ? keepWholeShow(t, keep) : api.put(`/titles/${id}`, { keep_up_to_date: keep }); }); // HolyArrsDev: a show keeps or drops every season (show-keep.ts)
+		const failed = await eachTitle(ids, (id) => api.put(`/titles/${id}`, { keep_up_to_date: keep }));
 		busy = false;
 		report(keep ? 'keep' : 'unkeep', failed, ids.length);
 		await load();

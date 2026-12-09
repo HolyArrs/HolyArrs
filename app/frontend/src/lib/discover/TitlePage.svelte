@@ -83,7 +83,7 @@
 	// A Kid account asked for a title above its age-rating limit (403).
 	let blocked = $state(false);
 
-	import { lineBreak } from './hero-line-break.ts'; // HolyArrsDev: the kept bell's line break
+	import { lineBreak } from './hero-line-break.ts'; // the kept bell's line break
 	const own = createOwnedTitle();
 	const manage = $derived(own.manage);
 	const owned = $derived(own.owned);
@@ -564,7 +564,7 @@
 					{/if}
 				{/if}
 				{#if owned && (d.kind === 'movie' || d.kind === 'show')}
-					<!-- HolyArrsDev: the kept bell starts a second line, Following and the trailer after it. A manager switches a movie's keep here; otherwise (TV, for now) it opens the Library tab. -->
+					<!-- the kept bell starts a second line, Following and the trailer after it. A manager switches a movie's keep here; otherwise (TV, for now) it opens the Library tab. -->
 					{@const look = keepLook(owned)}
 					{@const flip = d.kind === 'movie' && manage}
 					<span class="hero-break" aria-hidden="true" use:lineBreak></span>
@@ -727,7 +727,7 @@
 <style>
 	.all-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 18px 14px; margin: 0; padding: 0; list-style: none; }
 	.all-grid.people { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
-	/* HolyArrsDev: a line break in the hero's buttons; what follows it rises by one gap, since the empty line adds a second. */
+	/* a line break in the hero's buttons; what follows it rises by one gap, since the empty line adds a second. */
 	.hero-break { flex-basis: 100%; height: 0; }
 	.hero-break:global(.off) { display: none; }
 	.hero-break:not(:global(.off)) ~ :global(*) { margin-top: calc(-1 * clamp(10px, .6vw, 14px)); }

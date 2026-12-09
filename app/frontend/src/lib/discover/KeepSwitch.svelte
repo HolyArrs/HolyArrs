@@ -1,4 +1,4 @@
-<!-- HolyArrsDev: the Keep up to date switch. A movie's has two positions (Not kept · Fully kept). A show's has three:
+<!-- the Keep up to date switch. A movie's has two positions (Not kept · Fully kept). A show's has three:
 Not kept · Partly kept · Fully kept. Moving a show's from
 Partly kept to Fully or Not kept remembers the seasons and episodes that were partly kept, and the Partly kept position
 brings them back. That memory lasts while the Library tab is open: leaving with it (another page, or the Overview tab)

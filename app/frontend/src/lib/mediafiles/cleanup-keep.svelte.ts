@@ -1,4 +1,4 @@
-// HolyArrsDev: a title's clean-up Keep (no clean-up rule ever picks it) and the day a rule makes it leave, shared by the
+// a title's clean-up Keep (no clean-up rule ever picks it) and the day a rule makes it leave, shared by the
 // title page's broom button (CleanupKeepButton) and the "Leaves on" badge (LeavingBadge), so switching Keep on clears
 // the badge at once. One title at a time: the one whose page is open.
 import { api, message } from '#lib/core/api.ts';

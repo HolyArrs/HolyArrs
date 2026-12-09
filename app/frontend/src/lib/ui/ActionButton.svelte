@@ -7,9 +7,9 @@
 
 	type Props = Omit<HTMLButtonAttributes, 'children'> & {
 		icon: IconName;
-		// Drawn in place of the icon (HolyArrsDev: the kept bell).
+		// Drawn in place of the icon.
 		glyph?: Snippet;
-		// Where the round form's hover label opens (HolyArrsDev: above-start for a button at the hero's bottom left, which clips a centred label below).
+		// Where the round form's hover label opens.
 		tipAt?: 'below' | 'above-start';
 		label: string;
 		caption?: string;

@@ -5,7 +5,7 @@ import type { SeasonSummary, TitleView } from '../core/types.ts';
 const put = vi.fn(async (..._a: unknown[]) => ({}));
 const get = vi.fn(async (..._a: unknown[]) => ({ episodes: [{ id: 31, keep_up_to_date: true }, { id: 32, keep_up_to_date: false }, { id: 33, keep_up_to_date: true }] }));
 vi.mock('#lib/core/api.ts', () => ({ api: { put: (...a: unknown[]) => put(...a), get: (...a: unknown[]) => get(...a) } }));
-const { followTicks, keepWholeShow, nextShowKeep, restoreTicks, snapshotTicks, ticksKey, ticksMoved } = await import('./show-keep.ts');
+const { keepWholeShow, nextShowKeep, restoreTicks, snapshotTicks, ticksKey, ticksMoved } = await import('./show-keep.ts');
 
 const se = (number: number, keep: boolean, kept: number, episodes = 10): SeasonSummary => ({ number, name: '', keep_up_to_date: keep, kept, episodes, aired: episodes, in_library: 0, missing: 0, not_out_yet: 0, better_wanted: 0 });
 const show = (keep: boolean, seasons: SeasonSummary[]): TitleView =>
@@ -17,7 +17,7 @@ beforeEach(() => {
 	get.mockClear();
 });
 
-describe('the show switch (HolyArrsDev)', () => {
+describe('the show switch', () => {
 	it('Fully kept ticks every season after the specials and keeps new seasons', async () => {
 		await keepWholeShow(show(false, [se(0, false, 0), se(1, false, 0), se(2, true, 4), se(3, true, 10)]), true);
 		expect(calls()).toEqual([
@@ -38,16 +38,6 @@ describe('the show switch (HolyArrsDev)', () => {
 		expect(nextShowKeep(show(false, [se(1, false, 0)]))).toBe(true);
 		expect(nextShowKeep(show(true, [se(1, true, 4)]))).toBe(true);
 		expect(nextShowKeep(show(true, [se(1, true, 10)]))).toBe(false);
-	});
-	it('follows the ticks: on once anything is ticked, off once nothing is', async () => {
-		expect(await followTicks(show(false, [se(1, true, 1)]))).toBe(true);
-		expect(await followTicks(show(true, [se(1, false, 0)]))).toBe(true);
-		expect(await followTicks(show(true, [se(1, true, 2)]))).toBe(false);
-		expect(await followTicks(show(false, [se(1, false, 0)]))).toBe(false);
-		expect(calls()).toEqual([
-			['/titles/7', { keep_up_to_date: true }],
-			['/titles/7', { keep_up_to_date: false, new_seasons: 'none', season_choice: 'none' }]
-		]);
 	});
 });
 
@@ -74,16 +64,16 @@ describe('the show page uses it', () => {
 	it('reloads the episodes already shown when the ticks change (the main switch, the ⋯ menu)', () => {
 		expect(lib).toMatch(/\$effect\(\(\) => \{ const now = ticksKey\(owned\), was = ticks; ticks = now; if \(owned && ticksMoved\(now, was\)\) for \(const n of Object\.keys\(sl\.eps\)\) void sl\.load\(owned\.id, Number\(n\)\); \}\);/);
 	});
-	it('brings the switch in line after a season, an episode or a season choice', () => {
-		expect(lib.match(/if \(own\.owned && \(await followTicks\(own\.owned\)\)\) await own\.loadOwned/g)?.length).toBe(3);
+	it('leaves the switch to the server after a tick (shows/keep_ticks.go)', () => {
+		expect(lib).not.toMatch(/followTicks/);
 	});
-	it('switches a whole show from its own page, the ⋯ menu and the Library', () => {
-		expect(readFileSync(new URL('../discover/title-owned.svelte.ts', import.meta.url), 'utf8')).toMatch(/o\.kind === 'show'\) \{[\s\S]*?await keepWholeShow\(o, nextShowKeep\(o\)\);/);
-		expect(readFileSync(new URL('../../routes/library/+page.svelte', import.meta.url), 'utf8')).toMatch(/t\?\.kind === 'show' \? keepWholeShow\(t, keep\)/);
+	it('keeps the ⋯ menu and the Library bulk Keep as switches of the show alone, so no ticks change there', () => {
+		expect(readFileSync(new URL('../discover/title-owned.svelte.ts', import.meta.url), 'utf8')).not.toMatch(/keepWholeShow/);
+		expect(readFileSync(new URL('../../routes/library/+page.svelte', import.meta.url), 'utf8')).not.toMatch(/keepWholeShow/);
 	});
 });
 
-describe('the three-position show switch (HolyArrsDev)', () => {
+describe('the three-position show switch', () => {
 	const sw = readFileSync(new URL('../discover/KeepSwitch.svelte', import.meta.url), 'utf8');
 	const lib = readFileSync(new URL('../discover/TitleLibrary.svelte', import.meta.url), 'utf8');
 	it('remembers a partly kept selection: whole seasons as ticks, a partly ticked season as its kept episodes', async () => {
@@ -91,14 +81,22 @@ describe('the three-position show switch (HolyArrsDev)', () => {
 		expect(get.mock.calls).toEqual([['/titles/7/episodes?season=2']]);
 		expect(snap.seasons).toEqual([{ number: 0, keep: false }, { number: 1, keep: true }, { number: 2, keep: true, episodes: [31, 33] }]);
 	});
-	it('puts it back: the show on, each season as it was, then the kept episodes one by one', async () => {
-		await restoreTicks(show(false, []), { newSeasons: 'none', seasons: [{ number: 1, keep: true }, { number: 2, keep: true, episodes: [31, 33] }] });
+	it('puts it back from Not kept: the show on, whole seasons, then partly kept ones episode by episode', async () => {
+		await restoreTicks(show(false, [se(1, false, 0), se(2, false, 0)]), { newSeasons: 'none', seasons: [{ number: 1, keep: true }, { number: 2, keep: true, episodes: [31, 33] }] });
 		expect(calls()).toEqual([
 			['/titles/7', { keep_up_to_date: true, new_seasons: 'none' }],
 			['/titles/7/seasons/1', { keep_up_to_date: true }],
-			['/titles/7/seasons/2', { keep_up_to_date: false }],
 			['/episodes/31', { keep_up_to_date: true }],
 			['/episodes/33', { keep_up_to_date: true }]
+		]);
+	});
+	it('puts it back from Fully kept: partly kept seasons unticked then ticked by episode, seasons that were off last', async () => {
+		await restoreTicks(show(true, [se(1, true, 10), se(2, true, 10), se(3, true, 10)]), { newSeasons: 'none', seasons: [{ number: 1, keep: true }, { number: 2, keep: true, episodes: [31] }, { number: 3, keep: false }] });
+		expect(calls()).toEqual([
+			['/titles/7', { keep_up_to_date: true, new_seasons: 'none' }],
+			['/titles/7/seasons/2', { keep_up_to_date: false }],
+			['/episodes/31', { keep_up_to_date: true }],
+			['/titles/7/seasons/3', { keep_up_to_date: false }]
 		]);
 	});
 	it('goes Not · Partly · Fully, and Partly kept is only open to go back to a remembered selection', () => {
@@ -128,7 +126,7 @@ describe('the three-position show switch (HolyArrsDev)', () => {
 	});
 });
 
-describe('the Library list titles (HolyArrsDev)', () => {
+describe('the Library list titles', () => {
 	const list = readFileSync(new URL('./LibraryList.svelte', import.meta.url), 'utf8');
 	it('Rows and Banners titles get no underline or name tip on hover (the whole row lights up)', () => {
 		expect(list).not.toMatch(/\.(lt|name) a:hover/);

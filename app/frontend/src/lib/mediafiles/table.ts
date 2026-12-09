@@ -237,7 +237,7 @@ export function sortName(name: string): string {
 // A show's aired episodes, one rule for every count: specials only when kept up to date (as the episodes in the Library count them), and an episode whose air time has not passed is not aired yet.
 export { airedEpisodes };
 
-// HolyArrsDev: a show is kept when anything in it is ticked (keepLook), whatever its switch says.
+// a show is kept when anything in it is ticked (keepLook), whatever its switch says.
 const isKept = (t: TitleView) => (t.kind === 'show' ? keepLook(t) !== 'off' : t.keep_up_to_date);
 
 // Episodes and tracks not out yet do not count against completeness.

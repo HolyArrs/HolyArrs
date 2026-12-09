@@ -228,7 +228,7 @@
 	.g-state.fail::before { background: var(--fail-text); }
 	.g-state.idle::before { background: var(--gp-fg2); }
 	.g-state.half::before { background: linear-gradient(90deg, var(--ok-text) 50%, transparent 50%); box-shadow: inset 0 0 0 1.5px var(--ok-text); }
-	/* HolyArrsDev: the status as a dot before the title, in place of the bar along the art's bottom edge. */
+	/* the status as a dot before the title, in place of the bar along the art's bottom edge. */
 	.cap-dot { flex: none; align-self: center; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
 	.cap-dot.busy { background: var(--info); }
 	.cap-dot.gap { background: var(--wait); }

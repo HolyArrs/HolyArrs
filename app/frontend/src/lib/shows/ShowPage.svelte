@@ -24,7 +24,7 @@
 	import TitleSection from '#lib/ui/TitleSection.svelte';
 	import '#lib/ui/title-page.css';
 	import { extrasIdOf } from '#lib/ui/library-art.ts';
-	import { LeavingBadge, RenamePreview, ShowDeleteDialog, ShowReleases, CopyControls, artName, crumbFor, followTicks, keepLook, keepWholeShow, qualityBadges, saveHref, slotKind, staleWhileImporting, type ReleaseScope } from '../mediafiles/index.ts';
+	import { LeavingBadge, RenamePreview, ShowDeleteDialog, ShowReleases, CopyControls, artName, crumbFor, qualityBadges, saveHref, slotKind, staleWhileImporting, type ReleaseScope } from '../mediafiles/index.ts';
 	import { SubtitlePanel } from '../subtitles/index.ts';
 	import { groupDownloads, HistoryLine as CompactRow, isRoutine, NoDownloaderNote } from '../downloads/index.ts';
 	import ShowVersions from './ShowVersions.svelte';
@@ -136,7 +136,7 @@
 	const heroWords = $derived(audienceStatus(!staff && show?.in_library ? 'in_library' : heroKind, staff ? 'staff' : 'member', { tracked: true, titleKind: 'show' }));
 	const heroItems = $derived<MenuItem[]>([
 		{ label: t('shows.search.now'), icon: 'search', onselect: searchShow, disabled: searching === 'show' },
-		{ label: t('shows.sheet.keep'), checked: keepLook(title) === 'on', disabled: busy === 'show', onselect: () => setKeep(keepLook(title) !== 'on') },
+		{ label: t('shows.sheet.keep'), checked: title.keep_up_to_date, disabled: busy === 'show', onselect: () => setKeep(!title.keep_up_to_date) },
 		{ kind: 'separator' },
 		{ label: t('shows.page.edit'), icon: 'tools', onselect: openEdit },
 		{ label: t('shows.page.renameFiles'), icon: 'copy', onselect: openRename },
@@ -367,7 +367,6 @@
 			await api.put(`/titles/${title.id}/seasons/${n}`, { keep_up_to_date: keep });
 			toasts.push(t(keep ? 'shows.page.seasonKept' : 'shows.page.seasonNotKept', { name: seasonName(n) }), 'ok');
 			await reload();
-			if (await followTicks(title)) await reload();
 		} catch (e) {
 			toasts.push(t('shows.page.updateSeasonFailed'), 'fail', { body: message(e) });
 		} finally {
@@ -407,9 +406,7 @@
 	async function setKeep(v: boolean) {
 		busy = 'show';
 		try {
-			// HolyArrsDev: the show's switch ticks or unticks every season (show-keep.ts).
-			await keepWholeShow(title, v);
-			await reload();
+			onchange((await api.put<{ title: TitleView }>(`/titles/${title.id}`, { keep_up_to_date: v })).title);
 			toasts.push(t(v ? 'shows.page.showKept' : 'shows.page.showNotKept'), 'ok');
 		} catch (e) {
 			toasts.push(t('shows.page.updateShowFailed'), 'fail', { body: message(e) });

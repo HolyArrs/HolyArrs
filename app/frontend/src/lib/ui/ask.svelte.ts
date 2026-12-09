@@ -1,6 +1,6 @@
 // In-app yes/no question for Remove, Restore, Stop and similar actions, in place of the browser's own confirm() box.
 // `yes` names the action on the button ("Remove", "Restore"); `danger` paints it red for actions that lose something.
-// HolyArrsDev: `no` names the second button; resolve gets true (yes), false (the second button) or null (the sheet closed).
+// `no` names the second button; resolve gets true (yes), false (the second button) or null (the sheet closed).
 export type AskOptions = { yes?: string; no?: string; danger?: boolean; center?: boolean };
 type Asked = { message: string; yes?: string; no?: string; danger: boolean; center?: boolean; resolve: (said: boolean | null) => void };
 
@@ -14,7 +14,7 @@ export function ask(message: string, opts: AskOptions = {}): Promise<boolean> {
 	});
 }
 
-// HolyArrsDev: like ask, for a question whose second button is an action of its own (opts.no, e.g. "Restore partly
+// like ask, for a question whose second button is an action of its own (opts.no, e.g. "Restore partly
 // kept"): resolves true (yes), false (that button) or null (the sheet closed: do neither).
 export function choose(message: string, opts: AskOptions = {}): Promise<boolean | null> {
 	asking.now?.resolve(null);

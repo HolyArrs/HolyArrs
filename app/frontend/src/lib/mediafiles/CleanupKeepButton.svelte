@@ -1,4 +1,4 @@
-<!-- HolyArrsDev: the title page's clean-up Keep, a round hero button beside the kept bell (it replaced the "Keep: no
+<!-- the title page's clean-up Keep, a round hero button beside the kept bell (it replaced the "Keep: no
 clean-up rule picks this title" tick box under the hero). Kept (no clean-up rule picks the title): a green outlined shield
 with a tick. Not kept (clean-up rules may pick it): a soft white filled broom with two sparkles. For owners and admins
 (the people who could tick it). -->

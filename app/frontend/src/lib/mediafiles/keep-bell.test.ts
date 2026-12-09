@@ -27,7 +27,7 @@ describe('the kept bell in the Library views', () => {
 	});
 });
 
-describe('the Kept filter chip (HolyArrsDev)', () => {
+describe('the Kept filter chip', () => {
 	const sf = readFileSync(new URL('./LibrarySortFilter.svelte', import.meta.url), 'utf8');
 	it('has a green bell; Not kept keeps the plain one', () => {
 		expect(sf).toMatch(/<span class="sf-kept"><Chip label=\{t\('mediafiles\.sortFilter\.kept'\)\} icon="bellOn"[^\n]*\/><\/span>/);

@@ -329,7 +329,7 @@
 	function openLink(t: TitleView): string {
 		return t.kind === 'artist' && t.ids?.musicbrainz ? artistHref(t.ids.musicbrainz) : titleLink(t);
 	}
-	// HolyArrsDev: a show's bell opens its Library settings, where its seasons and episodes are ticked.
+	// a show's bell opens its Library settings, where its seasons and episodes are ticked.
 	const keepHref = (t: TitleView) => (t.kind === 'show' ? `${openLink(t)}${openLink(t).includes('?') ? '&' : '?'}tab=library` : undefined);
 
 	let foldOpen = $state<number | null>(null);
@@ -624,7 +624,7 @@
 	.lt small { flex: none; color: var(--text-muted); font: 500 12.5px/1 var(--font-ui); }
 	.ls { display: inline-flex; align-items: center; gap: 7px; min-width: 0; color: var(--text); font: var(--t-callout); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.ls .dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--text-faint); }
-	.ls.ok .dot { background: var(--ok); } /* HolyArrsDev: half full while some of what is out is not there */ .ls.half .dot { background: linear-gradient(90deg, var(--ok) 50%, transparent 50%); box-shadow: inset 0 0 0 1.5px var(--ok); }
+	.ls.ok .dot { background: var(--ok); } /* half full while some of what is out is not there */ .ls.half .dot { background: linear-gradient(90deg, var(--ok) 50%, transparent 50%); box-shadow: inset 0 0 0 1.5px var(--ok); }
 	.ls.info .dot { background: var(--info); }
 	.ls.wait .dot { background: var(--wait); }
 	.ls.fail .dot { background: var(--fail); }

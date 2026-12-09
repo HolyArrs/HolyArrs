@@ -1,8 +1,7 @@
-// HolyArrsDev: one model for a show's Keep up to date switch and its season and episode ticks. What is ticked is what
-// is kept (and downloads); the switch says how much: Fully kept (every season after the specials, and new seasons),
-// Partly kept (some ticked) or Not kept (nothing ticked). Upstream's switch was a separate on/off over the ticks, so
-// ticked episodes waited until the show was switched on, and switching on ticked nothing. The server's own rules are
-// unchanged (the old-app API keeps Sonarr's meaning); the show's page keeps the switch in line with the ticks.
+// One model for a show's Keep up to date switch and its season and episode ticks (#1431): what is ticked is what is
+// kept. The switch says how much: Fully kept (every season after the specials, and new seasons), Partly kept (some
+// ticked, or only new seasons) or Not kept (the show off). The server keeps the show in line with the ticks in one
+// step (shows/keep_ticks.go); the old-app API keeps Sonarr's meaning.
 import { api } from '#lib/core/api.ts';
 import type { TitleView } from '#lib/core/types.ts';
 import { keepLook, seasonLook } from './library-state.ts';
@@ -17,21 +16,6 @@ export async function keepWholeShow(t: TitleView, keep: boolean): Promise<void> 
 		if (seasonLook(x) !== (keep ? 'on' : 'off') || x.keep_up_to_date !== keep) await api.put(`/titles/${t.id}/seasons/${x.number}`, { keep_up_to_date: keep });
 	}
 	if (!keep) await api.put(`/titles/${t.id}`, { keep_up_to_date: false, new_seasons: 'none', season_choice: 'none' });
-}
-
-// The switch after a tick, read from the show as it is now: on as soon as anything is ticked, so the ticks download;
-// off (with new seasons not kept) once nothing is. Answers whether it changed anything.
-export async function followTicks(t: TitleView): Promise<boolean> {
-	const look = keepLook(t);
-	if (look !== 'off' && !t.keep_up_to_date) {
-		await api.put(`/titles/${t.id}`, { keep_up_to_date: true });
-		return true;
-	}
-	if (look === 'off' && t.keep_up_to_date) {
-		await api.put(`/titles/${t.id}`, { keep_up_to_date: false, new_seasons: 'none', season_choice: 'none' });
-		return true;
-	}
-	return false;
 }
 
 // The switch's next step: Fully kept from Not kept or Partly kept (as a tickbox with a dash ticks everything), Not
@@ -73,12 +57,17 @@ export async function snapshotTicks(t: TitleView): Promise<TickSnapshot> {
 	return { newSeasons: t.show?.new_seasons ?? 'none', seasonChoice: t.show?.season_choice, seasons };
 }
 
-// Puts a selection back: the show on with its earlier choices, each season ticked or unticked as it was, and a partly
-// ticked season unticked then its episodes ticked one by one (each tick switches its season on again).
+// Puts a selection back: the show on with its earlier choices, then the fully kept seasons, then each partly kept
+// season unticked and its episodes ticked one by one, and last the seasons that were off. In this order the show
+// always keeps something while the server follows the ticks, so it never goes off part way and wakes empty.
 export async function restoreTicks(t: TitleView, snap: TickSnapshot): Promise<void> {
 	await api.put(`/titles/${t.id}`, { keep_up_to_date: true, new_seasons: snap.newSeasons, ...(snap.seasonChoice ? { season_choice: snap.seasonChoice } : {}) });
+	const on = new Map((t.show?.seasons ?? []).map((x) => [x.number, x.keep_up_to_date]));
+	for (const x of snap.seasons) if (x.keep && !x.episodes && !on.get(x.number)) await api.put(`/titles/${t.id}/seasons/${x.number}`, { keep_up_to_date: true });
 	for (const x of snap.seasons) {
-		await api.put(`/titles/${t.id}/seasons/${x.number}`, { keep_up_to_date: x.keep && !x.episodes });
-		for (const id of x.episodes ?? []) await api.put(`/episodes/${id}`, { keep_up_to_date: true });
+		if (!x.episodes) continue;
+		if (on.get(x.number)) await api.put(`/titles/${t.id}/seasons/${x.number}`, { keep_up_to_date: false });
+		for (const id of x.episodes) await api.put(`/episodes/${id}`, { keep_up_to_date: true });
 	}
+	for (const x of snap.seasons) if (!x.keep && on.get(x.number)) await api.put(`/titles/${t.id}/seasons/${x.number}`, { keep_up_to_date: false });
 }

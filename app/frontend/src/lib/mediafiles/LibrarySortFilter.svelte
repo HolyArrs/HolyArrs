@@ -171,7 +171,7 @@
 	.sf-chip:not(.t-all) :global(.main)::before { content: ''; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--dot, var(--text-faint)); }
 	.sf-chip.t-missing, .sf-chip.t-file_missing { --dot: var(--warn, #d9822b); }
 	.sf-chip.t-not_out_yet { --dot: var(--text-muted); }
-	/* HolyArrsDev: the Kept chip's bell is green, as the kept bells in the list are. */
+	/* the Kept chip's bell is green, as the kept bells in the list are. */
 	.sf-kept { display: inline-flex; }
 	.sf-kept :global(.main svg) { color: var(--ok, #2fa36b); }
 	.sf-chip.t-better { --dot: var(--info, #409cff); }
