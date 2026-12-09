@@ -838,14 +838,18 @@
 	"discover.searchFilters.from": "De",
 	"discover.searchFilters.to": "À",
 	"discover.searchFilters.badYear": "Saisissez une année comme 1985",
-	"discover.searchFilters.rating": "Note minimale",
 	"discover.searchFilters.any": "Toutes",
 	"discover.searchFilters.ratingNote": "Note TMDB sur 10, pour les titres avec au moins 50 votes",
-	"discover.searchFilters.leaveOut": "Exclure",
-	"discover.searchFilters.animation": "Animation",
 	"discover.searchFilters.anime": "Anime",
-	"discover.searchFilters.kids": "Enfants et famille",
 	"discover.searchFilters.clear": "Effacer",
 	"discover.searchFilters.show": "Voir les résultats",
-	"discover.searchFilters.nothing": "Rien ne correspond à ces filtres"
+	"discover.searchFilters.nothing": "Rien ne correspond à ces filtres",
+	"discover.searchFilters.oneYear": "Une année",
+	"discover.searchFilters.range": "Période",
+	"discover.searchFilters.year": "Année",
+	"discover.searchFilters.ratingRange": "Note",
+	"discover.searchFilters.genres": "Genres",
+	"discover.searchFilters.genresNote": "Touchez une fois pour inclure, encore pour exclure, encore pour effacer",
+	"discover.searchPlain.ratedRange": "notés de {from} à {to}",
+	"discover.searchPlain.ratedUpTo": "notés jusqu’à {n}"
 }

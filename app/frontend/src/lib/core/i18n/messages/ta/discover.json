@@ -838,14 +838,18 @@
 	"discover.searchFilters.from": "இருந்து",
 	"discover.searchFilters.to": "வரை",
 	"discover.searchFilters.badYear": "1985 போன்ற ஆண்டை உள்ளிடவும்",
-	"discover.searchFilters.rating": "குறைந்தபட்ச மதிப்பீடு",
 	"discover.searchFilters.any": "ஏதேனும்",
 	"discover.searchFilters.ratingNote": "10-க்கு TMDB மதிப்பீடு, குறைந்தது 50 வாக்குகள் உள்ள தலைப்புகளிலிருந்து",
-	"discover.searchFilters.leaveOut": "விலக்கு",
-	"discover.searchFilters.animation": "அனிமேஷன்",
 	"discover.searchFilters.anime": "அனிமே",
-	"discover.searchFilters.kids": "குழந்தைகள் மற்றும் குடும்பம்",
 	"discover.searchFilters.clear": "அழி",
 	"discover.searchFilters.show": "முடிவுகளைக் காட்டு",
-	"discover.searchFilters.nothing": "இந்த வடிப்பான்களுக்கு எதுவும் பொருந்தவில்லை"
+	"discover.searchFilters.nothing": "இந்த வடிப்பான்களுக்கு எதுவும் பொருந்தவில்லை",
+	"discover.searchFilters.oneYear": "ஒரு ஆண்டு",
+	"discover.searchFilters.range": "வரம்பு",
+	"discover.searchFilters.year": "ஆண்டு",
+	"discover.searchFilters.ratingRange": "மதிப்பீடு",
+	"discover.searchFilters.genres": "வகைகள்",
+	"discover.searchFilters.genresNote": "சேர்க்க ஒருமுறை தட்டவும், விலக்க மீண்டும், அழிக்க மீண்டும்",
+	"discover.searchPlain.ratedRange": "மதிப்பீடு {from} முதல் {to} வரை",
+	"discover.searchPlain.ratedUpTo": "மதிப்பீடு {n} வரை"
 }

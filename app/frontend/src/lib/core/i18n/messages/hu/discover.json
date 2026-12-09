@@ -838,14 +838,18 @@
 	"discover.searchFilters.from": "Ettől",
 	"discover.searchFilters.to": "Eddig",
 	"discover.searchFilters.badYear": "Adj meg egy évet, pl. 1985",
-	"discover.searchFilters.rating": "Legalacsonyabb értékelés",
 	"discover.searchFilters.any": "Bármelyik",
 	"discover.searchFilters.ratingNote": "TMDB-értékelés 10-ből, legalább 50 szavazatos címeknél",
-	"discover.searchFilters.leaveOut": "Kihagyás",
-	"discover.searchFilters.animation": "Animáció",
 	"discover.searchFilters.anime": "Anime",
-	"discover.searchFilters.kids": "Gyerek és család",
 	"discover.searchFilters.clear": "Törlés",
 	"discover.searchFilters.show": "Találatok mutatása",
-	"discover.searchFilters.nothing": "Semmi sem felel meg ezeknek a szűrőknek"
+	"discover.searchFilters.nothing": "Semmi sem felel meg ezeknek a szűrőknek",
+	"discover.searchFilters.oneYear": "Egy év",
+	"discover.searchFilters.range": "Tartomány",
+	"discover.searchFilters.year": "Év",
+	"discover.searchFilters.ratingRange": "Értékelés",
+	"discover.searchFilters.genres": "Műfajok",
+	"discover.searchFilters.genresNote": "Koppints egyszer a hozzáadáshoz, újra a kizáráshoz, újra a törléshez",
+	"discover.searchPlain.ratedRange": "{from}–{to} értékelés",
+	"discover.searchPlain.ratedUpTo": "legfeljebb {n} értékelés"
 }

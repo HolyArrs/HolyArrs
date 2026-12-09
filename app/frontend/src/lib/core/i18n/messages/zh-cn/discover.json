@@ -838,14 +838,18 @@
 	"discover.searchFilters.from": "从",
 	"discover.searchFilters.to": "到",
 	"discover.searchFilters.badYear": "请输入年份，如 1985",
-	"discover.searchFilters.rating": "最低评分",
 	"discover.searchFilters.any": "不限",
 	"discover.searchFilters.ratingNote": "TMDB 评分（满分 10），仅计至少 50 票的作品",
-	"discover.searchFilters.leaveOut": "排除",
-	"discover.searchFilters.animation": "动画",
 	"discover.searchFilters.anime": "日本动画",
-	"discover.searchFilters.kids": "儿童与家庭",
 	"discover.searchFilters.clear": "清除",
 	"discover.searchFilters.show": "查看结果",
-	"discover.searchFilters.nothing": "没有符合这些筛选条件的内容"
+	"discover.searchFilters.nothing": "没有符合这些筛选条件的内容",
+	"discover.searchFilters.oneYear": "单一年份",
+	"discover.searchFilters.range": "范围",
+	"discover.searchFilters.year": "年份",
+	"discover.searchFilters.ratingRange": "评分",
+	"discover.searchFilters.genres": "类型",
+	"discover.searchFilters.genresNote": "点按一次包含,再点排除,再点清除",
+	"discover.searchPlain.ratedRange": "评分 {from} 至 {to}",
+	"discover.searchPlain.ratedUpTo": "评分不超过 {n}"
 }

@@ -175,11 +175,40 @@ func TestPlainSearchFiltersFindOutside(t *testing.T) {
 		t.Fatalf("animation and family left out: %v", n)
 	}
 	last = f.asked()[len(f.asked())-1]
-	if last.Get("without_genres") != "16,10751" || !strings.HasSuffix(last.Get("primary_release_date.lte"), "1982-12-31") {
+	if last.Get("without_genres") != "10751,16" || !strings.HasSuffix(last.Get("primary_release_date.lte"), "1982-12-31") {
 		t.Fatalf("left-out genres not sent: %v", last)
 	}
 	if got = ask("q=" + url.QueryEscape("movies from 1990") + "&year_from=1972&year_to=1982"); got.Query.YearFrom != 1972 {
 		t.Fatalf("sheet years win: %+v", got.Query)
+	}
+
+	// Genres to include and leave out, and a score range, from the sheet.
+	got = ask("q=&kind=movie&genres=drama,bogus")
+	if n := names(got); len(n) != 1 || n[0] != "Drama Three" {
+		t.Fatalf("drama only: %v", n)
+	}
+	if last = f.asked()[len(f.asked())-1]; last.Get("with_genres") != "18" {
+		t.Fatalf("genre not sent: %v", last)
+	}
+	got = ask("q=&kind=movie&genres=anime")
+	if n := names(got); len(n) != 1 || n[0] != "Anime One" {
+		t.Fatalf("anime only: %v", n)
+	}
+	if last = f.asked()[len(f.asked())-1]; last.Get("with_original_language") != "ja" || last.Get("with_genres") != "16" {
+		t.Fatalf("anime not sent as Japanese animation: %v", last)
+	}
+	if n := names(ask("q=&kind=movie&genres=animation&without=anime")); len(n) != 1 || n[0] != "Toon Two" {
+		t.Fatalf("animation but not anime: %v", n)
+	}
+	if n := names(ask("q=&kind=movie&without=Drama")); len(n) != 2 || n[0] != "Anime One" {
+		t.Fatalf("drama left out: %v", n)
+	}
+	if n := names(ask("q=&kind=movie&min_rating=6.5&max_rating=7.4")); len(n) != 1 || n[0] != "Toon Two" {
+		t.Fatalf("score 6.5 to 7.4: %v", n)
+	}
+	before := len(f.asked())
+	if n := names(ask("q=&kind=movie&genres=reality")); len(n) != 0 || len(f.asked()) != before {
+		t.Fatalf("a show-only genre asks no movie list: %v", n)
 	}
 
 	// Out-of-range sheet values are ignored, and nothing at all finds nothing.

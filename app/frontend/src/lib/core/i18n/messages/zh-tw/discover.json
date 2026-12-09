@@ -838,14 +838,18 @@
 	"discover.searchFilters.from": "從",
 	"discover.searchFilters.to": "到",
 	"discover.searchFilters.badYear": "請輸入年份，例如 1985",
-	"discover.searchFilters.rating": "最低評分",
 	"discover.searchFilters.any": "不限",
 	"discover.searchFilters.ratingNote": "TMDB 評分（滿分 10），僅計至少 50 票的作品",
-	"discover.searchFilters.leaveOut": "排除",
-	"discover.searchFilters.animation": "動畫",
 	"discover.searchFilters.anime": "日本動畫",
-	"discover.searchFilters.kids": "兒童與家庭",
 	"discover.searchFilters.clear": "清除",
 	"discover.searchFilters.show": "查看結果",
-	"discover.searchFilters.nothing": "沒有符合這些篩選條件的內容"
+	"discover.searchFilters.nothing": "沒有符合這些篩選條件的內容",
+	"discover.searchFilters.oneYear": "單一年份",
+	"discover.searchFilters.range": "範圍",
+	"discover.searchFilters.year": "年份",
+	"discover.searchFilters.ratingRange": "評分",
+	"discover.searchFilters.genres": "類型",
+	"discover.searchFilters.genresNote": "點一下包含,再點排除,再點清除",
+	"discover.searchPlain.ratedRange": "評分 {from} 至 {to}",
+	"discover.searchPlain.ratedUpTo": "評分不超過 {n}"
 }

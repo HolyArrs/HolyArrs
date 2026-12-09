@@ -234,5 +234,6 @@
 	"ui.ask.turnOff": "Išjungti",
 	"ui.ask.markFailed": "Pažymėti kaip nepavykusį",
 	"ui.ask.reset": "Atstatyti",
-	"ui.ask.import": "Importuoti"
+	"ui.ask.import": "Importuoti",
+	"ui.chip.excluded": "praleista"
 }

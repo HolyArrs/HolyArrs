@@ -234,5 +234,6 @@
 	"ui.ask.turnOff": "Выключить",
 	"ui.ask.markFailed": "Отметить как неудачную",
 	"ui.ask.reset": "Сбросить",
-	"ui.ask.import": "Импортировать"
+	"ui.ask.import": "Импортировать",
+	"ui.chip.excluded": "исключено"
 }

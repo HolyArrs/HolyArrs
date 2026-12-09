@@ -838,14 +838,18 @@
 	"discover.searchFilters.from": "De la",
 	"discover.searchFilters.to": "Până la",
 	"discover.searchFilters.badYear": "Scrie un an, de ex. 1985",
-	"discover.searchFilters.rating": "Nota minimă",
 	"discover.searchFilters.any": "Oricare",
 	"discover.searchFilters.ratingNote": "Nota TMDB din 10, pentru titluri cu cel puțin 50 de voturi",
-	"discover.searchFilters.leaveOut": "Exclude",
-	"discover.searchFilters.animation": "Animație",
 	"discover.searchFilters.anime": "Anime",
-	"discover.searchFilters.kids": "Copii și familie",
 	"discover.searchFilters.clear": "Șterge",
 	"discover.searchFilters.show": "Arată rezultatele",
-	"discover.searchFilters.nothing": "Nimic nu se potrivește acestor filtre"
+	"discover.searchFilters.nothing": "Nimic nu se potrivește acestor filtre",
+	"discover.searchFilters.oneYear": "Un an",
+	"discover.searchFilters.range": "Interval",
+	"discover.searchFilters.year": "An",
+	"discover.searchFilters.ratingRange": "Notă",
+	"discover.searchFilters.genres": "Genuri",
+	"discover.searchFilters.genresNote": "Atinge o dată pentru a include, încă o dată pentru a exclude, încă o dată pentru a șterge",
+	"discover.searchPlain.ratedRange": "notă între {from} și {to}",
+	"discover.searchPlain.ratedUpTo": "notă până la {n}"
 }

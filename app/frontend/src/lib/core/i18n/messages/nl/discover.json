@@ -838,14 +838,18 @@
 	"discover.searchFilters.from": "Van",
 	"discover.searchFilters.to": "Tot",
 	"discover.searchFilters.badYear": "Gebruik een jaartal zoals 1985",
-	"discover.searchFilters.rating": "Laagste beoordeling",
 	"discover.searchFilters.any": "Alle",
 	"discover.searchFilters.ratingNote": "TMDB-beoordeling op 10, van titels met minstens 50 stemmen",
-	"discover.searchFilters.leaveOut": "Weglaten",
-	"discover.searchFilters.animation": "Animatie",
 	"discover.searchFilters.anime": "Anime",
-	"discover.searchFilters.kids": "Kinderen en gezin",
 	"discover.searchFilters.clear": "Wissen",
 	"discover.searchFilters.show": "Resultaten tonen",
-	"discover.searchFilters.nothing": "Niets past bij deze filters"
+	"discover.searchFilters.nothing": "Niets past bij deze filters",
+	"discover.searchFilters.oneYear": "Eén jaar",
+	"discover.searchFilters.range": "Bereik",
+	"discover.searchFilters.year": "Jaar",
+	"discover.searchFilters.ratingRange": "Beoordeling",
+	"discover.searchFilters.genres": "Genres",
+	"discover.searchFilters.genresNote": "Tik één keer om op te nemen, nog eens om uit te sluiten, nog eens om te wissen",
+	"discover.searchPlain.ratedRange": "beoordeeld {from} tot {to}",
+	"discover.searchPlain.ratedUpTo": "beoordeeld tot {n}"
 }

@@ -838,14 +838,18 @@
 	"discover.searchFilters.from": "Nuo",
 	"discover.searchFilters.to": "Iki",
 	"discover.searchFilters.badYear": "Įveskite metus, pvz., 1985",
-	"discover.searchFilters.rating": "Mažiausias įvertinimas",
 	"discover.searchFilters.any": "Bet koks",
 	"discover.searchFilters.ratingNote": "TMDB įvertinimas iš 10, kūriniams su bent 50 balsų",
-	"discover.searchFilters.leaveOut": "Praleisti",
-	"discover.searchFilters.animation": "Animacija",
 	"discover.searchFilters.anime": "Anime",
-	"discover.searchFilters.kids": "Vaikams ir šeimai",
 	"discover.searchFilters.clear": "Išvalyti",
 	"discover.searchFilters.show": "Rodyti rezultatus",
-	"discover.searchFilters.nothing": "Šiuos filtrus niekas neatitinka"
+	"discover.searchFilters.nothing": "Šiuos filtrus niekas neatitinka",
+	"discover.searchFilters.oneYear": "Vieneri metai",
+	"discover.searchFilters.range": "Intervalas",
+	"discover.searchFilters.year": "Metai",
+	"discover.searchFilters.ratingRange": "Įvertinimas",
+	"discover.searchFilters.genres": "Žanrai",
+	"discover.searchFilters.genresNote": "Bakstelėkite kartą įtraukti, dar kartą – praleisti, dar kartą – išvalyti",
+	"discover.searchPlain.ratedRange": "įvertinimas nuo {from} iki {to}",
+	"discover.searchPlain.ratedUpTo": "įvertinimas iki {n}"
 }

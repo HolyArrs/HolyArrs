@@ -2,6 +2,7 @@
 import type { ProviderItem } from '#lib/ui/title-cards.ts';
 import type { TitleView } from '../core/types.ts';
 import { t } from '#lib/core/i18n/i18n.svelte.ts';
+import { GENRES } from './genres.ts';
 
 /** What the server understood the words as. */
 export interface PlainQuery {
@@ -14,7 +15,9 @@ export interface PlainQuery {
 	genres: string[];
 	people: string[];
 	min_rating?: number;
-	without?: ('animation' | 'anime' | 'kids')[];
+	max_rating?: number;
+	/** Genres left out, by name in any case; also anime and kids. */
+	without?: string[];
 	series?: boolean;
 	words: string[];
 }
@@ -51,14 +54,30 @@ export function plainPath(text: string): string {
 export function understood(q: PlainQuery | null | undefined): string {
 	if (!q || q.plain) return '';
 	const kind = q.kind === 'movie' ? t('discover.searchPlain.movies') : q.kind === 'show' ? t('discover.searchPlain.shows') : q.kind === 'music' ? t('discover.searchPlain.music') : t('discover.searchPlain.titles');
-	const head = [q.genres.join(t('discover.searchPlain.or')), kind].filter(Boolean).join(' ');
-	const parts = [q.name ? `“${q.name}”` : '', q.series ? t('discover.searchPlain.series') : '', head, years(q), q.min_rating ? t('discover.searchPlain.rated', { n: q.min_rating }) : '', q.without?.length ? t('discover.searchPlain.without', { kinds: q.without.map((w) => t(`discover.searchFilters.${w}`)).join(', ') }) : '', q.people.length ? t('discover.searchPlain.with', { names: q.people.join(', ') }) : '', q.words.length ? t('discover.searchPlain.about', { words: q.words.join(', ') }) : ''];
+	const head = [q.genres.map(genreLabel).join(t('discover.searchPlain.or')), kind].filter(Boolean).join(' ');
+	const parts = [q.name ? `“${q.name}”` : '', q.series ? t('discover.searchPlain.series') : '', head, years(q), rating(q), q.without?.length ? t('discover.searchPlain.without', { kinds: q.without.map(genreLabel).join(', ') }) : '', q.people.length ? t('discover.searchPlain.with', { names: q.people.join(', ') }) : '', q.words.length ? t('discover.searchPlain.about', { words: q.words.join(', ') }) : ''];
 	return parts.filter(Boolean).join(' · ');
 }
 
 /** Whether the answer has something to show. */
 export function found(a: PlainAnswer | null | undefined): boolean {
 	return !!a && !a.query.plain && (a.titles.length > 0 || a.more.length > 0);
+}
+
+/** A genre name from the server (any case, or anime / kids) in the person's language. */
+function genreLabel(v: string): string {
+	const low = v.toLowerCase();
+	if (low === 'anime') return t('discover.searchFilters.anime');
+	if (low === 'kids') return t('discover.genres.kids');
+	return [...GENRES.movie, ...GENRES.show].find((g) => g.en?.toLowerCase() === low)?.name ?? v;
+}
+
+function rating(q: PlainQuery): string {
+	const min = q.min_rating ?? 0;
+	const max = q.max_rating ?? 0;
+	if (min && max) return t('discover.searchPlain.ratedRange', { from: min, to: max });
+	if (max) return t('discover.searchPlain.ratedUpTo', { n: max });
+	return min ? t('discover.searchPlain.rated', { n: min }) : '';
 }
 
 function years(q: PlainQuery): string {

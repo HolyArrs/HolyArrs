@@ -234,5 +234,6 @@
 	"ui.ask.turnOff": "ഓഫ് ചെയ്യുക",
 	"ui.ask.markFailed": "പരാജയമായി അടയാളപ്പെടുത്തുക",
 	"ui.ask.reset": "റീസെറ്റ്",
-	"ui.ask.import": "ഇംപോർട്ട്"
+	"ui.ask.import": "ഇംപോർട്ട്",
+	"ui.chip.excluded": "ഒഴിവാക്കി"
 }

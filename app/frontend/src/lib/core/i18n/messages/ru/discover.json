@@ -838,14 +838,18 @@
 	"discover.searchFilters.from": "С",
 	"discover.searchFilters.to": "По",
 	"discover.searchFilters.badYear": "Введите год, например 1985",
-	"discover.searchFilters.rating": "Минимальный рейтинг",
 	"discover.searchFilters.any": "Любой",
 	"discover.searchFilters.ratingNote": "Рейтинг TMDB из 10, для фильмов и сериалов минимум с 50 голосами",
-	"discover.searchFilters.leaveOut": "Исключить",
-	"discover.searchFilters.animation": "Мультфильмы",
 	"discover.searchFilters.anime": "Аниме",
-	"discover.searchFilters.kids": "Для детей и семьи",
 	"discover.searchFilters.clear": "Сбросить",
 	"discover.searchFilters.show": "Показать результаты",
-	"discover.searchFilters.nothing": "По этим фильтрам ничего не найдено"
+	"discover.searchFilters.nothing": "По этим фильтрам ничего не найдено",
+	"discover.searchFilters.oneYear": "Один год",
+	"discover.searchFilters.range": "Период",
+	"discover.searchFilters.year": "Год",
+	"discover.searchFilters.ratingRange": "Рейтинг",
+	"discover.searchFilters.genres": "Жанры",
+	"discover.searchFilters.genresNote": "Нажмите раз, чтобы включить, ещё раз — исключить, ещё раз — сбросить",
+	"discover.searchPlain.ratedRange": "рейтинг от {from} до {to}",
+	"discover.searchPlain.ratedUpTo": "рейтинг до {n}"
 }

@@ -19,8 +19,8 @@ Every card opens the title page, where you can ask for the title or add it.
 
 Search finds titles by their name, or by a description such as "scary movies from the 90s". Open **Filters** next to the type switch to narrow it:
 
-- **Years**: from and to, for example 1972 to 1982.
-- **Lowest rating**: 6+, 7+ or 8+, using the TMDB rating out of 10. Only titles with at least 50 votes count.
-- **Leave out**: Animation, Anime (animation first made in Japanese) or Kids and family.
+- **Years**: one year, or a range from and to, for example 1972 to 1982.
+- **Rating**: from and to, using the TMDB rating out of 10, for example 6 to 8. Only titles with at least 50 votes count.
+- **Genres**: every genre, plus Anime (animation first made in Japanese). Tap a genre once to include it, again to leave it out, and again to clear it. Titles with any included genre show.
 
-Filters work with no words at all, and you can type them instead: "80s horror rated 7+ no anime". A typed name followed by "collection" lists the whole film series, for example "harry potter collection". Filters stay in the page address, so Back and shared links keep them.
+Filters work with no words at all, and you can type some of them instead: "80s horror rated 7+ no anime". A typed name followed by "collection" lists the whole film series, for example "harry potter collection". Filters stay in the page address, so Back and shared links keep them.

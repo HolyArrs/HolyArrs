@@ -838,14 +838,18 @@
 	"discover.searchFilters.from": "Des de",
 	"discover.searchFilters.to": "Fins a",
 	"discover.searchFilters.badYear": "Escriu un any com 1985",
-	"discover.searchFilters.rating": "Valoració mínima",
 	"discover.searchFilters.any": "Qualsevol",
 	"discover.searchFilters.ratingNote": "Valoració de TMDB sobre 10, de títols amb almenys 50 vots",
-	"discover.searchFilters.leaveOut": "Excloure",
-	"discover.searchFilters.animation": "Animació",
 	"discover.searchFilters.anime": "Anime",
-	"discover.searchFilters.kids": "Infantil i família",
 	"discover.searchFilters.clear": "Esborra",
 	"discover.searchFilters.show": "Mostra els resultats",
-	"discover.searchFilters.nothing": "Res no coincideix amb aquests filtres"
+	"discover.searchFilters.nothing": "Res no coincideix amb aquests filtres",
+	"discover.searchFilters.oneYear": "Un any",
+	"discover.searchFilters.range": "Interval",
+	"discover.searchFilters.year": "Any",
+	"discover.searchFilters.ratingRange": "Valoració",
+	"discover.searchFilters.genres": "Gèneres",
+	"discover.searchFilters.genresNote": "Toca un cop per incloure, un altre per excloure i un altre per esborrar",
+	"discover.searchPlain.ratedRange": "valorades de {from} a {to}",
+	"discover.searchPlain.ratedUpTo": "valorades fins a {n}"
 }

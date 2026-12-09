@@ -234,5 +234,6 @@
 	"ui.ask.turnOff": "Tắt",
 	"ui.ask.markFailed": "Đánh dấu thất bại",
 	"ui.ask.reset": "Đặt lại",
-	"ui.ask.import": "Nhập"
+	"ui.ask.import": "Nhập",
+	"ui.chip.excluded": "đã loại trừ"
 }

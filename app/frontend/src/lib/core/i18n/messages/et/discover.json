@@ -838,14 +838,18 @@
 	"discover.searchFilters.from": "Alates",
 	"discover.searchFilters.to": "Kuni",
 	"discover.searchFilters.badYear": "Sisesta aasta, nt 1985",
-	"discover.searchFilters.rating": "Madalaim hinne",
 	"discover.searchFilters.any": "Kõik",
 	"discover.searchFilters.ratingNote": "TMDB hinne 10-st, vähemalt 50 häälega pealkirjadel",
-	"discover.searchFilters.leaveOut": "Jäta välja",
-	"discover.searchFilters.animation": "Animatsioon",
 	"discover.searchFilters.anime": "Anime",
-	"discover.searchFilters.kids": "Lapsed ja pere",
 	"discover.searchFilters.clear": "Tühjenda",
 	"discover.searchFilters.show": "Näita tulemusi",
-	"discover.searchFilters.nothing": "Nende filtritega ei leitud midagi"
+	"discover.searchFilters.nothing": "Nende filtritega ei leitud midagi",
+	"discover.searchFilters.oneYear": "Üks aasta",
+	"discover.searchFilters.range": "Vahemik",
+	"discover.searchFilters.year": "Aasta",
+	"discover.searchFilters.ratingRange": "Hinnang",
+	"discover.searchFilters.genres": "Žanrid",
+	"discover.searchFilters.genresNote": "Puuduta kord lisamiseks, uuesti välja jätmiseks, uuesti tühjendamiseks",
+	"discover.searchPlain.ratedRange": "hinnang {from} kuni {to}",
+	"discover.searchPlain.ratedUpTo": "hinnang kuni {n}"
 }

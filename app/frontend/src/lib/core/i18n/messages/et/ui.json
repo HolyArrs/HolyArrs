@@ -234,5 +234,6 @@
 	"ui.ask.turnOff": "Lülita välja",
 	"ui.ask.markFailed": "Märgi nurjunuks",
 	"ui.ask.reset": "Lähtesta",
-	"ui.ask.import": "Impordi"
+	"ui.ask.import": "Impordi",
+	"ui.chip.excluded": "välja jäetud"
 }
