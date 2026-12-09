@@ -42,6 +42,7 @@ func (h *Handlers) Routes(m *http.ServeMux) {
 	m.HandleFunc("POST /api/v1/plugins/{id}/dev-install", sessionOnly(h.devInstall))
 	m.HandleFunc("POST /api/v1/plugins/{id}/test-event", sessionOnly(h.testEvent))
 	m.HandleFunc("PUT /api/v1/plugins/{id}/test-versions", sessionOnly(h.testVersions))
+	m.HandleFunc("PUT /api/v1/plugins/{id}/pages/{page}", sessionOnly(h.pageAccess))
 	m.HandleFunc("POST /api/v1/plugins/{id}/approve", sessionOnly(h.approve))
 	m.HandleFunc("PUT /api/v1/plugins/{id}/owner-hosts", sessionOnly(h.ownerHosts))
 	m.HandleFunc("DELETE /api/v1/plugins/{id}", sessionOnly(h.remove))

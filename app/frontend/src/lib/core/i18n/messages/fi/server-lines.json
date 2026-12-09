@@ -497,6 +497,12 @@
 	"server.metadata.war-politics": "Sota ja politiikka",
 	"server.metadata.whodunit": "Murhamysteeri",
 	"server.metadata.witty": "Nokkela",
+	"server.migrate.bazarr-does-not-search-subtitles-for": "Bazarr ei hae niille tekstityksiä",
+	"server.migrate.no-subtitle-search-for-movies": "ei tekstityshakua elokuville",
+	"server.migrate.no-subtitle-search-for-shows": "ei tekstityshakua sarjoille",
+	"server.migrate.subtitle-search-is-already-off-for": "tekstityshaku on niille jo pois päältä",
+	"server.migrate.subtitle-search-is-back-as-it": "tekstityshaku on taas ennallaan",
+	"server.migrate.subtitle-search-off": "Tekstityshaku pois päältä",
 	"server.migrate.on-titles": "{k} ({k2} nimikkeellä)",
 	"server.migrate.into-added-paused-every-hours": "{kind} {norm} kohteeseen {lib}; lisätty keskeytettynä ({was}), {synceveryhours} tunnin välein",
 	"server.migrate.the-availability-delay-days-is-set": "{kind}: saatavuusviive ({delay} päivää) asetetaan jokaiselle tuodulle elokuvalle; tämän palvelimen uusien elokuvien oletus pysyy ennallaan",
@@ -2512,5 +2518,11 @@
 	"server.library.deleted-for-good": "{path} poistettiin pysyvästi",
 	"server.library.send-kind-movie-show-or-music": "lähetä ?kind=movie, show tai music",
 	"server.library.this-version-s-file-is-back": "tämän version tiedosto on taas levyllä; skannaa nimike ensin uudelleen",
-	"server.library.version-library-folder-unread": "tämän version kirjastokansiota ei voi lukea tai se on tyhjä; tarkista, että sen asema on kytketty"
+	"server.library.version-library-folder-unread": "tämän version kirjastokansiota ei voi lukea tai se on tyhjä; tarkista, että sen asema on kytketty",
+	"server.plugins.send-for-owner-or-for-everyone": "lähetä {\"for\": \"owner\"} tai {\"for\": \"everyone\", \"kids\": true}",
+	"server.migrate.default-subtitle-languages-for-shows": "Sarjojen oletustekstityskielet",
+	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrsissa on oletuskielet elokuville ja sarjoille sekä yksi lista nimikettä kohti; aseta tämä niille nimikkeille, jotka sitä käyttivät",
+	"server.migrate.new-movies-wish-for-these-languages": "uudet elokuvat toivovat näitä kieliä",
+	"server.migrate.new-shows-wish-for-these-languages": "uudet sarjat toivovat näitä kieliä",
+	"server.migrate.the-default-languages-for-shows-are": "sarjojen oletuskielet on palautettu ennalleen"
 }

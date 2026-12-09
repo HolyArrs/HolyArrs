@@ -28,3 +28,22 @@ func TestBazarrSeriesProfileBecomesShowDefaults(t *testing.T) {
 		t.Fatalf("undone: %+v / %+v", got.Languages, got.ShowLanguages)
 	}
 }
+
+// One list stays one list: the same profile for both, or only a series default.
+func TestBazarrOneListStaysOne(t *testing.T) {
+	prof := []SubtitleProfile{{ID: 1, Name: "Main", Languages: []SubtitleLanguage{{Language: "en"}}}, {ID: 2, Name: "Other", Languages: []SubtitleLanguage{{Language: "fr"}}}}
+	for name, defs := range map[string]map[string]any{
+		"same profile": {"movie_default_profile": int64(1), "serie_default_profile": int64(1)},
+		"series only":  {"serie_default_profile": int64(2)},
+	} {
+		t.Run(name, func(t *testing.T) {
+			l := newMoveLabWith(t, func(_, bazarr, _ *Snapshot) {
+				bazarr.Subtitles.Profiles, bazarr.Subtitles.Defaults = prof, defs
+			})
+			l.move(t, Choices{})
+			if got := subtitles.ReadSettings(context.Background(), l.st.Read()); got.ShowLanguages != nil || len(got.Languages) != 1 {
+				t.Fatalf("%+v / %+v", got.Languages, got.ShowLanguages)
+			}
+		})
+	}
+}

@@ -105,6 +105,8 @@
 	"settings.downloaders.failedWait": "Čakaj naprej",
 	"settings.downloaders.autoAdd": "Dodaj ujemajoče se naslove v Knjižnico",
 	"settings.downloaders.autoAddHint": "Zanesljiva ujemanja, ki so že v prenašalniku, se dodajo brez iskanja",
+	"settings.downloaders.autoImport": "Samodejno uvozi ujemajoče se zunanje prenose",
+	"settings.downloaders.autoImportHint": "Dokončani torrenti v kategoriji HolyArrs, ki se ujemajo z naslovom v Knjižnici, se uvozijo. Obstoječe kopije se ne zamenjajo",
 	"settings.downloaders.sabOutside": "Prikaži opravila Usenet, ki so jih poslale druge aplikacije",
 	"settings.downloaders.sabOutsideHint": "Opravila v drugih kategorijah skupnega SABnzbd ali NZBGet so prikazana v Prenosih, samo za branje. HolyArrs jih nikoli ne poveže.",
 	"settings.downloaders.whenRemove": "Ko odstraniš prenos",

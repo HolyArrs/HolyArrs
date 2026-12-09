@@ -315,9 +315,13 @@
                 "forced": true
               }
             ],
+            "shows": true,
             "site_kind": "s",
             "site_url": "s",
-            "needs_account": true
+            "needs_account": true,
+            "search_off": [
+              "s"
+            ]
           },
           "person": {
             "app": "s",

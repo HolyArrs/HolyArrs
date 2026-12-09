@@ -497,6 +497,12 @@
 	"server.metadata.war-politics": "Vojna a politika",
 	"server.metadata.whodunit": "Detektívka",
 	"server.metadata.witty": "Vtipný",
+	"server.migrate.bazarr-does-not-search-subtitles-for": "Bazarr pre ne titulky nehľadá",
+	"server.migrate.no-subtitle-search-for-movies": "bez hľadania titulkov k filmom",
+	"server.migrate.no-subtitle-search-for-shows": "bez hľadania titulkov k seriálom",
+	"server.migrate.subtitle-search-is-already-off-for": "hľadanie titulkov je pre ne už vypnuté",
+	"server.migrate.subtitle-search-is-back-as-it": "hľadanie titulkov je späť ako predtým",
+	"server.migrate.subtitle-search-off": "Hľadanie titulkov vypnuté",
 	"server.migrate.on-titles": "{k} (na {k2} tituloch)",
 	"server.migrate.into-added-paused-every-hours": "{kind} {norm} do {lib}; pridané pozastavené ({was}), každých {synceveryhours} hodín",
 	"server.migrate.the-availability-delay-days-is-set": "{kind}: oneskorenie dostupnosti ({delay} dní) je nastavené na každom importovanom filme; predvolené tohto servera pre nové filmy zostáva, aké je",
@@ -2512,5 +2518,11 @@
 	"server.library.deleted-for-good": "{path} bolo zmazané natrvalo",
 	"server.library.send-kind-movie-show-or-music": "pošli ?kind=movie, show alebo music",
 	"server.library.this-version-s-file-is-back": "súbor tejto Verzie je znova na disku; najprv titul znova preskenujte",
-	"server.library.version-library-folder-unread": "priečinok knižnice tejto Verzie sa nedá prečítať alebo je prázdny; skontrolujte, či je jeho disk pripojený"
+	"server.library.version-library-folder-unread": "priečinok knižnice tejto Verzie sa nedá prečítať alebo je prázdny; skontrolujte, či je jeho disk pripojený",
+	"server.plugins.send-for-owner-or-for-everyone": "pošli {\"for\": \"owner\"} alebo {\"for\": \"everyone\", \"kids\": true}",
+	"server.migrate.default-subtitle-languages-for-shows": "Predvolené jazyky titulkov pre seriály",
+	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs má predvolené jazyky pre filmy a seriály a zoznam na titul; tento nastavte na tituloch, ktoré ho používali",
+	"server.migrate.new-movies-wish-for-these-languages": "nové filmy požadujú tieto jazyky",
+	"server.migrate.new-shows-wish-for-these-languages": "nové seriály požadujú tieto jazyky",
+	"server.migrate.the-default-languages-for-shows-are": "predvolené jazyky pre seriály sú späť, ako boli"
 }

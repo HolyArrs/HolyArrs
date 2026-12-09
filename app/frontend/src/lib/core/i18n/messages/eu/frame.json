@@ -103,5 +103,6 @@
 	"frame.feeds.clearNow": "Garbitu orain",
 	"frame.feeds.cleared": "Deskarga-kudeatzailetik garbitu da",
 	"frame.feeds.clearStill": "Oraindik ez da garbitu",
-	"frame.error.pageGone": "Orri hau ez dago. Esteka zaharra edo gaizki idatzia egon daiteke."
+	"frame.error.pageGone": "Orri hau ez dago. Esteka zaharra edo gaizki idatzia egon daiteke.",
+	"frame.layout.pluginPages": "Pluginen orriak"
 }

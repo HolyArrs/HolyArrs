@@ -105,6 +105,8 @@
 	"settings.downloaders.failedWait": "Așteaptă în continuare",
 	"settings.downloaders.autoAdd": "Adaugă titlurile potrivite în Biblioteca ta",
 	"settings.downloaders.autoAddHint": "Potrivirile sigure aflate deja într-un Program de descărcare se adaugă fără căutare",
+	"settings.downloaders.autoImport": "Importă automat descărcările externe potrivite",
+	"settings.downloaders.autoImportHint": "Torrentele terminate dintr-o categorie HolyArrs care se potrivesc cu un titlu din Bibliotecă sunt importate. Copiile pe care le ai deja nu sunt înlocuite",
 	"settings.downloaders.sabOutside": "Arată joburile Usenet trimise de alte aplicații",
 	"settings.downloaders.sabOutsideHint": "Joburile din alte categorii ale unui SABnzbd sau NZBGet partajat apar în Descărcări, doar pentru citire. HolyArrs nu le potrivește niciodată.",
 	"settings.downloaders.whenRemove": "Când elimini o descărcare",

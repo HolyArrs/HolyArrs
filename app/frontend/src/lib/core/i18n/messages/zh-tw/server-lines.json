@@ -497,6 +497,12 @@
 	"server.metadata.war-politics": "戰爭與政治",
 	"server.metadata.whodunit": "推理",
 	"server.metadata.witty": "機智",
+	"server.migrate.bazarr-does-not-search-subtitles-for": "Bazarr 不為它們搜尋字幕",
+	"server.migrate.no-subtitle-search-for-movies": "不為電影搜尋字幕",
+	"server.migrate.no-subtitle-search-for-shows": "不為影集搜尋字幕",
+	"server.migrate.subtitle-search-is-already-off-for": "它們的字幕搜尋已經關閉",
+	"server.migrate.subtitle-search-is-back-as-it": "字幕搜尋已恢復原樣",
+	"server.migrate.subtitle-search-off": "字幕搜尋已關閉",
 	"server.migrate.on-titles": "{k}（涉及 {k2} 個項目）",
 	"server.migrate.into-added-paused-every-hours": "{kind} {norm} 遷入 {lib}；已新增但處於暫停狀態（{was}），每 {synceveryhours} 小時同步一次",
 	"server.migrate.the-availability-delay-days-is-set": "{kind}：可用性延遲（{delay} 天）已設定在每部遷入的電影上；此伺服器對新電影的預設值保持不變",
@@ -2512,5 +2518,11 @@
 	"server.library.deleted-for-good": "已永久刪除 {path}",
 	"server.library.send-kind-movie-show-or-music": "請傳送 ?kind=movie、show 或 music",
 	"server.library.this-version-s-file-is-back": "這個版本的檔案又回到磁碟上了；請先重新掃描該影片",
-	"server.library.version-library-folder-unread": "無法讀取這個版本的媒體庫資料夾，或它是空的；請檢查它所在的磁碟是否已連接"
+	"server.library.version-library-folder-unread": "無法讀取這個版本的媒體庫資料夾，或它是空的；請檢查它所在的磁碟是否已連接",
+	"server.plugins.send-for-owner-or-for-everyone": "傳送 {\"for\": \"owner\"} 或 {\"for\": \"everyone\", \"kids\": true}",
+	"server.migrate.default-subtitle-languages-for-shows": "影集的預設字幕語言",
+	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs 為電影和影集各有預設語言，每個項目另有各自的清單；請在用過這一項的項目上設定它",
+	"server.migrate.new-movies-wish-for-these-languages": "新電影希望使用這些語言",
+	"server.migrate.new-shows-wish-for-these-languages": "新影集希望使用這些語言",
+	"server.migrate.the-default-languages-for-shows-are": "影集的預設語言已還原原樣"
 }

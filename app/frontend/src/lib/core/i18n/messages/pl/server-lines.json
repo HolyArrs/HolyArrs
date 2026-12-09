@@ -497,6 +497,12 @@
 	"server.metadata.war-politics": "Wojna i polityka",
 	"server.metadata.whodunit": "Kryminał zagadkowy",
 	"server.metadata.witty": "Błyskotliwe",
+	"server.migrate.bazarr-does-not-search-subtitles-for": "Bazarr nie szuka dla nich napisów",
+	"server.migrate.no-subtitle-search-for-movies": "bez wyszukiwania napisów do filmów",
+	"server.migrate.no-subtitle-search-for-shows": "bez wyszukiwania napisów do seriali",
+	"server.migrate.subtitle-search-is-already-off-for": "wyszukiwanie napisów jest już dla nich wyłączone",
+	"server.migrate.subtitle-search-is-back-as-it": "wyszukiwanie napisów wróciło do poprzedniego stanu",
+	"server.migrate.subtitle-search-off": "Wyszukiwanie napisów wyłączone",
 	"server.migrate.on-titles": "{k} (w tytułach: {k2})",
 	"server.migrate.into-added-paused-every-hours": "{kind} {norm} do {lib}; dodano wstrzymane ({was}), co {synceveryhours} godz.",
 	"server.migrate.the-availability-delay-days-is-set": "{kind}: opóźnienie dostępności ({delay} dni) jest ustawione dla każdego przeniesionego filmu; domyślna wartość tego serwera dla nowych filmów zostaje bez zmian",
@@ -2512,5 +2518,11 @@
 	"server.library.deleted-for-good": "{path} usunięto na zawsze",
 	"server.library.send-kind-movie-show-or-music": "wyślij ?kind=movie, show lub music",
 	"server.library.this-version-s-file-is-back": "plik tej Odmiany znów jest na dysku; najpierw przeskanuj tytuł ponownie",
-	"server.library.version-library-folder-unread": "nie można odczytać folderu biblioteki tej Odmiany albo jest on pusty; sprawdź, czy jego dysk jest podłączony"
+	"server.library.version-library-folder-unread": "nie można odczytać folderu biblioteki tej Odmiany albo jest on pusty; sprawdź, czy jego dysk jest podłączony",
+	"server.plugins.send-for-owner-or-for-everyone": "wyślij {\"for\": \"owner\"} lub {\"for\": \"everyone\", \"kids\": true}",
+	"server.migrate.default-subtitle-languages-for-shows": "Domyślne języki napisów dla seriali",
+	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs ma domyślne języki dla filmów i seriali oraz osobną listę dla każdego tytułu; ustaw tę na tytułach, które jej używały",
+	"server.migrate.new-movies-wish-for-these-languages": "nowe filmy chcą tych języków",
+	"server.migrate.new-shows-wish-for-these-languages": "nowe seriale chcą tych języków",
+	"server.migrate.the-default-languages-for-shows-are": "domyślne języki seriali wróciły do poprzedniego stanu"
 }

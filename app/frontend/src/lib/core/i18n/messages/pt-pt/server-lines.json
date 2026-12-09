@@ -497,6 +497,12 @@
 	"server.metadata.war-politics": "Guerra e política",
 	"server.metadata.whodunit": "Quem foi o culpado",
 	"server.metadata.witty": "Espirituoso",
+	"server.migrate.bazarr-does-not-search-subtitles-for": "O Bazarr não procura legendas para eles",
+	"server.migrate.no-subtitle-search-for-movies": "sem procura de legendas para filmes",
+	"server.migrate.no-subtitle-search-for-shows": "sem procura de legendas para séries",
+	"server.migrate.subtitle-search-is-already-off-for": "a procura de legendas já está desligada para eles",
+	"server.migrate.subtitle-search-is-back-as-it": "a procura de legendas voltou a ser como era",
+	"server.migrate.subtitle-search-off": "Procura de legendas desligada",
 	"server.migrate.on-titles": "{k} (em {k2} títulos)",
 	"server.migrate.into-added-paused-every-hours": "{kind} {norm} em {lib}; adicionado pausado ({was}), a cada {synceveryhours} horas",
 	"server.migrate.the-availability-delay-days-is-set": "{kind}: o atraso de disponibilidade ({delay} dias) é definido em cada filme mudado; a predefinição deste servidor para novos filmes continua como está",
@@ -2512,5 +2518,11 @@
 	"server.library.deleted-for-good": "{path} eliminado definitivamente",
 	"server.library.send-kind-movie-show-or-music": "envie ?kind=movie, show ou music",
 	"server.library.this-version-s-file-is-back": "o ficheiro desta Versão está novamente no disco; primeiro volte a analisar o título",
-	"server.library.version-library-folder-unread": "a pasta da biblioteca desta Versão não pode ser lida ou está vazia; verifique se a unidade está ligada"
+	"server.library.version-library-folder-unread": "a pasta da biblioteca desta Versão não pode ser lida ou está vazia; verifique se a unidade está ligada",
+	"server.plugins.send-for-owner-or-for-everyone": "envie {\"for\": \"owner\"} ou {\"for\": \"everyone\", \"kids\": true}",
+	"server.migrate.default-subtitle-languages-for-shows": "Idiomas de legendas predefinidos para séries",
+	"server.migrate.holyarrs-has-default-languages-for-movies": "o HolyArrs tem idiomas predefinidos para filmes e séries e uma lista por título; defina esta nos títulos que a usavam",
+	"server.migrate.new-movies-wish-for-these-languages": "filmes novos pedem estes idiomas",
+	"server.migrate.new-shows-wish-for-these-languages": "séries novas pedem estes idiomas",
+	"server.migrate.the-default-languages-for-shows-are": "os idiomas predefinidos das séries voltaram como estavam"
 }

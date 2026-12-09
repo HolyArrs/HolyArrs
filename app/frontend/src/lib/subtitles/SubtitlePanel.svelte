@@ -56,7 +56,7 @@
 	const idp = $derived(itemId ? `sub-e${itemId}` : `sub-t${titleId}`);
 	let data = $state<TitleSubtitles | null>(null);
 	let langs = $state<Language[]>([]);
-	let set = $state<Pick<SubtitleSettings, 'pass_mark_movie' | 'pass_mark_episode' | 'sync_from_fps' | 'sync_to_fps' | 'sync_step_ms' | 'languages' | 'show_languages'> | null>(null);
+	let set = $state<Pick<SubtitleSettings, 'pass_mark_movie' | 'pass_mark_episode' | 'sync_from_fps' | 'sync_to_fps' | 'sync_step_ms' | 'languages' | 'show_languages' | 'search_movies' | 'search_shows'> | null>(null);
 	let error = $state('');
 	let searching = $state(false);
 	let cleaning = $state(0); // a subtitle id, or -1 for the whole title
@@ -100,6 +100,9 @@
 	const ownRow = $derived((data?.wishes ?? []).find((w) => (itemId ? w.item_id === itemId : !w.item_id && !w.version_id)));
 	const resolved = $derived(myFiles[0]?.wish);
 	const shown = $derived.by(() => {
+		// A kind switched off in Settings wins over the title's own languages.
+		const off = resolved ? resolved.from === 'off' : !!set && !(movie ? set.search_movies : set.search_shows);
+		if (off) return { languages: [], from: 'off' };
 		if (ownRow) return { languages: ownRow.languages, from: itemId ? 'episode' : 'title' };
 		if (resolved) return resolved;
 		return set ? { languages: (movie ? null : set.show_languages) ?? set.languages, from: 'default' } : null;
@@ -352,7 +355,7 @@
 			<div class="wish">
 				<p class="small" data-testid="subtitle-wish">
 					<b>{t('subtitles.panel.languages')}</b>
-					<span class="wish-v">{shown ? wishLine(shown.languages, langs) : '…'}{#if shown}{' · '}<span class="muted">{fromWords(shown.from, movie)}</span>{/if}</span>
+					<span class="wish-v">{shown ? wishLine(shown.languages, langs) : '…'}{#if shown}{' · '}{#if shown.from === 'off' && session.can('settings')}<a class="muted" href={to('/settings/subtitles')} data-testid="subtitle-off-link">{fromWords(shown.from, movie)}</a>{:else}<span class="muted">{fromWords(shown.from, movie)}</span>{/if}{/if}</span>
 				</p>
 				<Button variant="plain" size="sm" onclick={startWish} aria-label={t('subtitles.panel.changeLanguages')} data-testid="subtitle-wish-change">{t('subtitles.panel.change')}</Button>
 			</div>

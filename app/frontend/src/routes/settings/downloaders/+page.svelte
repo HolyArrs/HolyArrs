@@ -58,6 +58,7 @@
 		remove_turn_down: false,
 		remove_search_again: true,
 		downloads_auto_add: false,
+		downloads_auto_import: false,
 		downloads_sab_outside: true
 	});
 	// The dead torrent rule shows its numbers only while on; off saves zeros.
@@ -569,6 +570,10 @@
 		<label class="checkline">
 			<input id="auto-add" type="checkbox" bind:checked={settings.downloads_auto_add} />
 			<span><b>{t('settings.downloaders.autoAdd')}</b><br /><span class="hint">{t('settings.downloaders.autoAddHint')}</span></span>
+		</label>
+		<label class="checkline">
+			<input id="auto-import" type="checkbox" bind:checked={settings.downloads_auto_import} />
+			<span><b>{t('settings.downloaders.autoImport')}</b><br /><span class="hint">{t('settings.downloaders.autoImportHint')}</span></span>
 		</label>
 		<label class="checkline">
 			<input id="sab-outside" type="checkbox" bind:checked={settings.downloads_sab_outside} />

@@ -492,6 +492,12 @@
 	"server.metadata.war-politics": "Gerra eta politika",
 	"server.metadata.whodunit": "Nork egin du?",
 	"server.metadata.witty": "Zorrotza",
+	"server.migrate.bazarr-does-not-search-subtitles-for": "Bazarr-ek ez die azpititulurik bilatzen",
+	"server.migrate.no-subtitle-search-for-movies": "filmetarako azpititulurik ez da bilatzen",
+	"server.migrate.no-subtitle-search-for-shows": "telesailetarako azpititulurik ez da bilatzen",
+	"server.migrate.subtitle-search-is-already-off-for": "azpitituluen bilaketa desaktibatuta dago jada haientzat",
+	"server.migrate.subtitle-search-is-back-as-it": "azpitituluen bilaketa lehen bezala dago berriro",
+	"server.migrate.subtitle-search-off": "Azpitituluen bilaketa desaktibatuta",
 	"server.migrate.on-titles": "{k} ({k2} izenburutan)",
 	"server.migrate.into-added-paused-every-hours": "{kind} {norm} → {lib}; pausatuta gehituta ({was}), {synceveryhours} orduro",
 	"server.migrate.the-availability-delay-days-is-set": "{kind}: erabilgarritasun-atzerapena ({delay} egun) inportatutako film bakoitzean ezartzen da; zerbitzari honen film berrietarako lehenetsia ez da aldatzen",
@@ -2499,7 +2505,6 @@
 	"server.migrate.send-the-app-as-kind-and": "bidali aplikazioa ?kind= gisa eta babeskopia-fitxategiaren izena ?name= gisa",
 	"server.migrate.the-backup-upload-did-not-finish": "babeskopiaren igoera ez da amaitu",
 	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: edizioa bere album propio gisa gordeta",
-	"server.library.library-folder-of-files-are-gone-2": "{label} liburutegiko karpeta: {known} fitxategitik {gone} desagertu dira batera; unitate edo partekatze bat ez dago muntatuta? Ez da fitxategirik falta gisa markatu",
 	"server.mediaservers.clean-up-rules-are-not-running": "garbiketa-arauak ez dira exekutatzen ari",
 	"server.mediaservers.send-keep-true-or-keep-false": "bidali {\"keep\": true} edo {\"keep\": false}",
 	"server.mediaservers.the-rule-could-not-be-read": "ezin izan da araua irakurri",
@@ -2513,5 +2518,11 @@
 	"server.library.deleted-for-good": "{path} betiko ezabatu da",
 	"server.library.send-kind-movie-show-or-music": "bidali ?kind=movie, show edo music",
 	"server.library.this-version-s-file-is-back": "bertsio honen fitxategia berriro diskoan dago; lehenik berreskaneatu titulua",
-	"server.library.version-library-folder-unread": "bertsio honen liburutegiko karpeta ezin da irakurri edo hutsik dago; egiaztatu bere unitatea konektatuta dagoela"
+	"server.library.version-library-folder-unread": "bertsio honen liburutegiko karpeta ezin da irakurri edo hutsik dago; egiaztatu bere unitatea konektatuta dagoela",
+	"server.plugins.send-for-owner-or-for-everyone": "bidali {\"for\": \"owner\"} edo {\"for\": \"everyone\", \"kids\": true}",
+	"server.migrate.default-subtitle-languages-for-shows": "Telesailen azpititulu-hizkuntza lehenetsiak",
+	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs-ek film eta telesailetarako hizkuntza lehenetsiak eta izenburu bakoitzeko zerrenda bat ditu; ezarri hau erabiltzen zuten izenburuetan",
+	"server.migrate.new-movies-wish-for-these-languages": "film berriek hizkuntza hauek nahi dituzte",
+	"server.migrate.new-shows-wish-for-these-languages": "telesail berriek hizkuntza hauek nahi dituzte",
+	"server.migrate.the-default-languages-for-shows-are": "telesailen hizkuntza lehenetsiak lehen bezala daude berriro"
 }

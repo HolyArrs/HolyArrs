@@ -8,6 +8,8 @@
 	"subtitles.from.default": "डिफ़ॉल्ट भाषाएं",
 	"subtitles.from.episode": "इस एपिसोड के लिए सेट",
 	"subtitles.from.movie": "इस फ़िल्म के लिए सेट",
+	"subtitles.from.offMovies": "फ़िल्मों के लिए खोज बंद है",
+	"subtitles.from.offShows": "शो के लिए खोज बंद है",
 	"subtitles.from.show": "इस शो के लिए सेट",
 	"subtitles.from.version": "इस वर्ज़न के लिए सेट",
 	"subtitles.hi.either": "कोई पसंद नहीं",

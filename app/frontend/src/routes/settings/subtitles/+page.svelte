@@ -286,13 +286,27 @@
 	{#if error}<LoadError hasData message={error} onretry={load} />{/if}
 	<form class="sc-form" id="subtitle-form" onsubmit={saveSettings} aria-label={t('settings.subtitles.defaultLangs')}>
 		<SettingsCard id="lang-card" title={t('settings.subtitles.defaultLangs')} description={t('settings.subtitles.defaultLangsDesc')}>
-			{#if settings.show_languages}<p><b>{t('settings.subtitles.movies')}</b></p>{/if}
-			<WishEditor bind:wants={settings.languages} {langs} id="def" translate={trReady} />
 			<label class="checkline">
-				<input type="checkbox" checked={!!settings.show_languages} onchange={(e) => (settings!.show_languages = e.currentTarget.checked ? settings!.languages.map((w) => ({ ...w })) : null)} data-testid="subtitle-shows-own" />
-				<span><b>{t('settings.subtitles.showsOwn')}</b></span>
+				<input type="checkbox" bind:checked={settings.search_movies} data-testid="subtitle-search-movies" />
+				<span><b>{t('settings.subtitles.searchMovies')}</b></span>
 			</label>
-			{#if settings.show_languages}
+			<label class="checkline">
+				<input type="checkbox" bind:checked={settings.search_shows} data-testid="subtitle-search-shows" />
+				<span><b>{t('settings.subtitles.searchShows')}</b></span>
+			</label>
+			<p class="xs muted hint-block">{t('settings.subtitles.searchKindHint')}</p>
+			<!-- A list for a kind that is not searched would do nothing, so it hides; its languages are kept. -->
+			{#if settings.search_movies || (settings.search_shows && !settings.show_languages)}
+				{#if settings.show_languages && settings.search_shows}<p><b>{t('settings.subtitles.movies')}</b></p>{/if}
+				<WishEditor bind:wants={settings.languages} {langs} id="def" translate={trReady} />
+			{/if}
+			{#if settings.search_movies && settings.search_shows}
+				<label class="checkline">
+					<input type="checkbox" checked={!!settings.show_languages} onchange={(e) => (settings!.show_languages = e.currentTarget.checked ? settings!.languages.map((w) => ({ ...w })) : null)} data-testid="subtitle-shows-own" />
+					<span><b>{t('settings.subtitles.showsOwn')}</b></span>
+				</label>
+			{/if}
+			{#if settings.show_languages && settings.search_shows}
 				<p><b>{t('settings.subtitles.shows')}</b></p>
 				<WishEditor bind:wants={settings.show_languages} {langs} id="def-shows" translate={trReady} />
 			{/if}

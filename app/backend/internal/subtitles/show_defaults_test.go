@@ -48,3 +48,32 @@ func TestWishFor_ShowsOwnDefaultLanguages(t *testing.T) {
 		t.Fatal("a bad language was saved")
 	}
 }
+
+// Switching search off for a kind wins over its own default list, and the
+// other kind keeps its list.
+func TestWishFor_ShowsOwnListWithSearchOff(t *testing.T) {
+	f := newFix(t)
+	ctx, db := context.Background(), f.st.Read()
+	s := ReadSettings(ctx, db)
+	s.Languages, s.ShowLanguages, s.SearchMovies = []Want{{Language: "en"}, {Language: "hr"}}, []Want{{Language: "de"}}, false
+	if err := SaveSettings(ctx, f.st, s, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	if m, _ := WishFor(ctx, db, f.movie, f.movieVer, f.movieItem); m.From != FromOff || len(m.Wants) != 0 {
+		t.Fatalf("movie: %+v", m)
+	}
+	if e, _ := WishFor(ctx, db, f.show, f.showVer, f.ep1); e.From != FromDefault || len(e.Wants) != 1 || e.Wants[0].Language != "de" {
+		t.Fatalf("show: %+v", e)
+	}
+	s = ReadSettings(ctx, db)
+	s.SearchMovies, s.SearchShows = true, false
+	if err := SaveSettings(ctx, f.st, s, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	if e, _ := WishFor(ctx, db, f.show, f.showVer, f.ep1); e.From != FromOff {
+		t.Fatalf("show off: %+v", e)
+	}
+	if got := ReadSettings(ctx, db).ShowLanguages; len(got) != 1 {
+		t.Fatalf("switching search off must keep the show list: %+v", got)
+	}
+}

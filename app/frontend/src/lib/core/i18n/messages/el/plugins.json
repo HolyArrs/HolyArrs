@@ -402,5 +402,10 @@
 	"plugins.remoteFunnelError": "Το Tailscale δεν το επέτρεψε: {error}",
 	"plugins.remoteFunnelUpdate": "Ενημερώστε το πρόσθετο Tailscale για να το χρησιμοποιήσετε.",
 	"plugins.remoteFunnelAIOff": "Οι συνδέσεις AI είναι απενεργοποιημένες, οπότε οι εφαρμογές AI δεν μπορούν να συνδεθούν ακόμη.",
-	"plugins.remoteFunnelAIOn": "Ενεργοποίηση συνδέσεων AI"
+	"plugins.remoteFunnelAIOn": "Ενεργοποίηση συνδέσεων AI",
+	"plugins.pageWho": "Ποιος μπορεί να ανοίξει το {title}",
+	"plugins.pageForOwner": "Μόνο εγώ",
+	"plugins.pageForAdmins": "Διαχειριστές",
+	"plugins.pageForEveryone": "Όλοι οι συνδεδεμένοι",
+	"plugins.pageForKids": "Όλοι, και τα παιδιά"
 }

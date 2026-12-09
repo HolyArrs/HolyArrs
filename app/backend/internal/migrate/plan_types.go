@@ -461,6 +461,8 @@ type SubtitlePlan struct {
 	SiteURL  string `json:"site_url,omitempty"`
 	// NeedsAccount says the site needs your account before it is used.
 	NeedsAccount bool `json:"needs_account,omitempty"`
+	// SearchOff names the kinds Bazarr does not search for: movies, shows.
+	SearchOff []string `json:"search_off,omitempty"`
 }
 
 // SubtitleWant is one wanted language (hearing impaired: normal, hi, either).

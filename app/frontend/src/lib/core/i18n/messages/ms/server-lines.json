@@ -497,6 +497,12 @@
 	"server.metadata.war-politics": "Perang & Politik",
 	"server.metadata.whodunit": "Siasatan misteri",
 	"server.metadata.witty": "Bijak",
+	"server.migrate.bazarr-does-not-search-subtitles-for": "Bazarr tidak mencari sari kata untuk mereka",
+	"server.migrate.no-subtitle-search-for-movies": "tiada carian sari kata untuk filem",
+	"server.migrate.no-subtitle-search-for-shows": "tiada carian sari kata untuk siri",
+	"server.migrate.subtitle-search-is-already-off-for": "carian sari kata sudah dimatikan untuk mereka",
+	"server.migrate.subtitle-search-is-back-as-it": "carian sari kata kembali seperti dahulu",
+	"server.migrate.subtitle-search-off": "Carian sari kata dimatikan",
 	"server.migrate.on-titles": "{k} (pada {k2} tajuk)",
 	"server.migrate.into-added-paused-every-hours": "{kind} {norm} ke dalam {lib}; ditambah dalam keadaan dijeda ({was}), setiap {synceveryhours} jam",
 	"server.migrate.the-availability-delay-days-is-set": "{kind}: kelewatan ketersediaan ({delay} hari) ditetapkan pada setiap filem yang diimport; lalai pelayan ini untuk filem baharu kekal seperti sedia ada",
@@ -2512,5 +2518,11 @@
 	"server.library.deleted-for-good": "{path} dipadam secara kekal",
 	"server.library.send-kind-movie-show-or-music": "hantar ?kind=movie, show atau music",
 	"server.library.this-version-s-file-is-back": "fail Versi ini ada pada cakera semula; imbas semula tajuk dahulu",
-	"server.library.version-library-folder-unread": "folder pustaka Versi ini tidak boleh dibaca atau kosong; pastikan pemacunya disambungkan"
+	"server.library.version-library-folder-unread": "folder pustaka Versi ini tidak boleh dibaca atau kosong; pastikan pemacunya disambungkan",
+	"server.plugins.send-for-owner-or-for-everyone": "hantar {\"for\": \"owner\"} atau {\"for\": \"everyone\", \"kids\": true}",
+	"server.migrate.default-subtitle-languages-for-shows": "Bahasa sari kata lalai untuk siri",
+	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs mempunyai bahasa lalai untuk filem dan siri serta satu senarai bagi setiap tajuk; tetapkan yang ini pada tajuk yang menggunakannya",
+	"server.migrate.new-movies-wish-for-these-languages": "filem baharu mengidamkan bahasa ini",
+	"server.migrate.new-shows-wish-for-these-languages": "siri baharu mengidamkan bahasa ini",
+	"server.migrate.the-default-languages-for-shows-are": "bahasa lalai untuk siri kembali seperti asal"
 }

@@ -292,25 +292,28 @@ func (r *run) subtitles(it Item) (string, string) {
 	}
 	cur := subtitles.ReadSettings(r.ctx, r.m.Store.Read())
 	next := cur
+	if len(sp.SearchOff) > 0 {
+		return r.subtitleSearchOff(it, cur)
+	}
 	var wants []subtitles.Want
 	for _, w := range sp.Languages {
 		wants = append(wants, subtitles.Want{Language: w.Language, HearingImpaired: w.HearingImpaired, Forced: w.Forced})
 	}
-	old, label, kind := cur.Languages, "default languages", "subtitle_languages"
+	old, kind, already, done := cur.Languages, "subtitle_languages", "these are already the default languages", "default languages: "
 	if sp.Shows {
-		old, label, kind = cur.ShowLanguages, "default languages for shows", "subtitle_show_languages"
+		old, kind, already, done = cur.ShowLanguages, "subtitle_show_languages", "these are already the default languages for shows", "default languages for shows: "
 		next.ShowLanguages = wants
 	} else {
 		next.Languages = wants
 	}
 	if reflect.DeepEqual(wants, old) {
-		return ResAlready, "these are already the " + label
+		return ResAlready, already
 	}
 	if err := next.Validate(); err != nil {
 		return ResFailed, "the languages were not taken: " + err.Error()
 	}
 	if r.dry {
-		return ResChange, label + ": " + it.Detail
+		return ResChange, done + it.Detail
 	}
 	// Validate cleaned the lists; keep what is saved so undo can compare.
 	saved := next.Languages
@@ -322,7 +325,7 @@ func (r *run) subtitles(it Item) (string, string) {
 	err := subtitles.SaveSettings(r.ctx, r.m.Store, next, r.by, func(tx *sql.Tx) error {
 		return r.markTx(tx, it.Key, kind, 0, string(before), string(after))
 	})
-	return result(err, ResChanged, label+": "+it.Detail)
+	return result(err, ResChanged, done+it.Detail)
 }
 
 func (r *run) person(it Item) (string, string) {

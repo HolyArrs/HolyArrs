@@ -497,6 +497,12 @@
 	"server.metadata.war-politics": "สงครามและการเมือง",
 	"server.metadata.whodunit": "สืบสวนหาตัวคนร้าย",
 	"server.metadata.witty": "มีไหวพริบ",
+	"server.migrate.bazarr-does-not-search-subtitles-for": "Bazarr ไม่ค้นหาคำบรรยายให้รายการเหล่านี้",
+	"server.migrate.no-subtitle-search-for-movies": "ไม่ค้นหาคำบรรยายสำหรับภาพยนตร์",
+	"server.migrate.no-subtitle-search-for-shows": "ไม่ค้นหาคำบรรยายสำหรับซีรีส์",
+	"server.migrate.subtitle-search-is-already-off-for": "ปิดการค้นหาคำบรรยายสำหรับรายการเหล่านี้อยู่แล้ว",
+	"server.migrate.subtitle-search-is-back-as-it": "การค้นหาคำบรรยายกลับเป็นเหมือนเดิมแล้ว",
+	"server.migrate.subtitle-search-off": "ปิดการค้นหาคำบรรยาย",
 	"server.migrate.on-titles": "{k} (ใน {k2} เรื่อง)",
 	"server.migrate.into-added-paused-every-hours": "{kind} {norm} ไปที่ {lib} เพิ่มแบบหยุดชั่วคราว ({was}) ทุก {synceveryhours} ชั่วโมง",
 	"server.migrate.the-availability-delay-days-is-set": "{kind}: ตั้งความล่าช้าความพร้อม ({delay} วัน) ในภาพยนตร์ที่นำเข้าแต่ละเรื่อง ค่าเริ่มต้นของเซิร์ฟเวอร์นี้สำหรับภาพยนตร์ใหม่ไม่เปลี่ยน",
@@ -2512,5 +2518,11 @@
 	"server.library.deleted-for-good": "ลบ {path} ถาวรแล้ว",
 	"server.library.send-kind-movie-show-or-music": "ส่ง ?kind=movie, show หรือ music",
 	"server.library.this-version-s-file-is-back": "ไฟล์ของเวอร์ชันนี้กลับมาอยู่บนดิสก์แล้ว ให้สแกนเรื่องนี้ใหม่ก่อน",
-	"server.library.version-library-folder-unread": "อ่านโฟลเดอร์คลังของเวอร์ชันนี้ไม่ได้หรือโฟลเดอร์ว่างเปล่า ตรวจสอบว่าไดรฟ์เชื่อมต่ออยู่"
+	"server.library.version-library-folder-unread": "อ่านโฟลเดอร์คลังของเวอร์ชันนี้ไม่ได้หรือโฟลเดอร์ว่างเปล่า ตรวจสอบว่าไดรฟ์เชื่อมต่ออยู่",
+	"server.plugins.send-for-owner-or-for-everyone": "ส่ง {\"for\": \"owner\"} หรือ {\"for\": \"everyone\", \"kids\": true}",
+	"server.migrate.default-subtitle-languages-for-shows": "ภาษาซับไตเติลเริ่มต้นสำหรับซีรีส์",
+	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs มีภาษาเริ่มต้นสำหรับภาพยนตร์และซีรีส์ และหนึ่งรายการต่อเรื่อง ตั้งอันนี้ในเรื่องที่ใช้มัน",
+	"server.migrate.new-movies-wish-for-these-languages": "ภาพยนตร์ใหม่ต้องการภาษาเหล่านี้",
+	"server.migrate.new-shows-wish-for-these-languages": "ซีรีส์ใหม่ต้องการภาษาเหล่านี้",
+	"server.migrate.the-default-languages-for-shows-are": "ภาษาเริ่มต้นสำหรับซีรีส์กลับเป็นเหมือนเดิม"
 }

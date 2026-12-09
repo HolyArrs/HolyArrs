@@ -122,7 +122,7 @@ export const settingIndex: SettingEntry[] = [
 	e('/settings/music', 'm-rule', 'Which Pressing an album follows', 'music pressing edition release', true),
 	e('/settings/music', 'm-url', 'MusicBrainz address', 'musicbrainz metadata mirror server', true),
 	e('/settings/music', 'm-hours', 'Keep MusicBrainz answers for', 'musicbrainz cache hours', true),
-	e('/settings/subtitles', 'lang-card', 'Default subtitle languages', 'subtitles languages english spanish'),
+	e('/settings/subtitles', 'lang-card', 'Default subtitle languages', 'subtitles languages english spanish movies shows'),
 	e('/settings/subtitles', 'pm-ep', 'Pass mark for episodes', 'subtitles score minimum episodes', true),
 	e('/settings/subtitles', 'pm-mov', 'Pass mark for movies', 'subtitles score minimum movies', true),
 	e('/settings/subtitles', 'embedded', 'Count subtitles inside the video', 'subtitles embedded inside', true),

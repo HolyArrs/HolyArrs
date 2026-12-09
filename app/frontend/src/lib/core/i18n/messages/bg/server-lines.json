@@ -497,6 +497,12 @@
 	"server.metadata.war-politics": "Война и политика",
 	"server.metadata.whodunit": "Кой е убиецът",
 	"server.metadata.witty": "Остроумно",
+	"server.migrate.bazarr-does-not-search-subtitles-for": "Bazarr не търси субтитри за тях",
+	"server.migrate.no-subtitle-search-for-movies": "без търсене на субтитри за филми",
+	"server.migrate.no-subtitle-search-for-shows": "без търсене на субтитри за сериали",
+	"server.migrate.subtitle-search-is-already-off-for": "търсенето на субтитри вече е изключено за тях",
+	"server.migrate.subtitle-search-is-back-as-it": "търсенето на субтитри е както преди",
+	"server.migrate.subtitle-search-off": "Търсенето на субтитри е изключено",
 	"server.migrate.on-titles": "{k} (в {k2} заглавия)",
 	"server.migrate.into-added-paused-every-hours": "{kind} {norm} в {lib}; добавено на пауза ({was}), на всеки {synceveryhours} часа",
 	"server.migrate.the-availability-delay-days-is-set": "{kind}: закъснението за наличност ({delay} дни) е зададено за всеки импортиран филм; стойността по подразбиране на този сървър за нови филми остава",
@@ -2512,5 +2518,11 @@
 	"server.library.deleted-for-good": "{path} е изтрит завинаги",
 	"server.library.send-kind-movie-show-or-music": "изпрати ?kind=movie, show или music",
 	"server.library.this-version-s-file-is-back": "файлът на този вариант отново е на диска; първо сканирайте заглавието пак",
-	"server.library.version-library-folder-unread": "папката в библиотеката на този вариант не може да се прочете или е празна; проверете дали дискът ѝ е свързан"
+	"server.library.version-library-folder-unread": "папката в библиотеката на този вариант не може да се прочете или е празна; проверете дали дискът ѝ е свързан",
+	"server.plugins.send-for-owner-or-for-everyone": "изпрати {\"for\": \"owner\"} или {\"for\": \"everyone\", \"kids\": true}",
+	"server.migrate.default-subtitle-languages-for-shows": "Езици на субтитрите по подразбиране за сериали",
+	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs има езици по подразбиране за филми и сериали и по един списък за заглавие; задайте този на заглавията, които са го ползвали",
+	"server.migrate.new-movies-wish-for-these-languages": "новите филми желаят тези езици",
+	"server.migrate.new-shows-wish-for-these-languages": "новите сериали желаят тези езици",
+	"server.migrate.the-default-languages-for-shows-are": "езиците по подразбиране за сериали са върнати както бяха"
 }

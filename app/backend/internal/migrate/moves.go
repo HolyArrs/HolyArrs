@@ -694,6 +694,20 @@ func (m *Mover) undoOne(ctx context.Context, x madeRow, by domain.Actor) (string
 		return undoNaming(ctx, m.Store, x.before, x.after, by)
 	case "file_rules":
 		return undoFileRules(ctx, m.Store, x.before, x.after, by)
+	case "subtitle_search":
+		var old []bool
+		if x.after == "" || json.Unmarshal([]byte(x.before), &old) != nil || len(old) != 2 {
+			return ResKept, keptUnknown
+		}
+		cur := subtitles.ReadSettings(ctx, m.Store.Read())
+		if now, _ := json.Marshal([]bool{cur.SearchMovies, cur.SearchShows}); string(now) != x.after {
+			return ResKept, keptChanged
+		}
+		cur.SearchMovies, cur.SearchShows = old[0], old[1]
+		if err := subtitles.SaveSettings(ctx, m.Store, cur, by); err != nil {
+			return ResFailed, err.Error()
+		}
+		return ResRemoved, "subtitle search is back as it was"
 	case "subtitle_languages":
 		var old []subtitles.Want
 		if x.after == "" || json.Unmarshal([]byte(x.before), &old) != nil {

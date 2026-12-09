@@ -497,6 +497,12 @@
 	"server.metadata.war-politics": "যুদ্ধ ও রাজনীতি",
 	"server.metadata.whodunit": "খুনির সন্ধানে",
 	"server.metadata.witty": "রসবোধপূর্ণ",
+	"server.migrate.bazarr-does-not-search-subtitles-for": "Bazarr এগুলোর জন্য সাবটাইটেল খোঁজে না",
+	"server.migrate.no-subtitle-search-for-movies": "সিনেমার জন্য সাবটাইটেল খোঁজা হবে না",
+	"server.migrate.no-subtitle-search-for-shows": "শোয়ের জন্য সাবটাইটেল খোঁজা হবে না",
+	"server.migrate.subtitle-search-is-already-off-for": "এগুলোর জন্য সাবটাইটেল খোঁজা আগেই বন্ধ",
+	"server.migrate.subtitle-search-is-back-as-it": "সাবটাইটেল খোঁজা আগের মতো ফিরেছে",
+	"server.migrate.subtitle-search-off": "সাবটাইটেল খোঁজা বন্ধ",
 	"server.migrate.on-titles": "{k} ({k2}টি টাইটেলে)",
 	"server.migrate.into-added-paused-every-hours": "{kind} {norm} {lib}-এ; থামানো অবস্থায় যোগ হয়েছে ({was}), প্রতি {synceveryhours} ঘণ্টায়",
 	"server.migrate.the-availability-delay-days-is-set": "{kind}: প্রাপ্যতার দেরি ({delay} দিন) প্রতিটি ইমপোর্ট করা সিনেমায় সেট করা; নতুন সিনেমার জন্য এই সার্ভারের ডিফল্ট যেমন আছে তেমনই থাকে",
@@ -2512,5 +2518,11 @@
 	"server.library.deleted-for-good": "{path} স্থায়ীভাবে মোছা হয়েছে",
 	"server.library.send-kind-movie-show-or-music": "?kind=movie, show বা music পাঠান",
 	"server.library.this-version-s-file-is-back": "এই ভার্সনের ফাইল আবার ডিস্কে আছে; আগে টাইটেলটি আবার স্ক্যান করুন",
-	"server.library.version-library-folder-unread": "এই ভার্সনের লাইব্রেরি ফোল্ডার পড়া যাচ্ছে না বা সেটি খালি; এর ড্রাইভ সংযুক্ত আছে কিনা দেখুন"
+	"server.library.version-library-folder-unread": "এই ভার্সনের লাইব্রেরি ফোল্ডার পড়া যাচ্ছে না বা সেটি খালি; এর ড্রাইভ সংযুক্ত আছে কিনা দেখুন",
+	"server.plugins.send-for-owner-or-for-everyone": "পাঠান {\"for\": \"owner\"} বা {\"for\": \"everyone\", \"kids\": true}",
+	"server.migrate.default-subtitle-languages-for-shows": "শো-এর ডিফল্ট সাবটাইটেল ভাষা",
+	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs-এ সিনেমা ও শো-এর ডিফল্ট ভাষা এবং প্রতি টাইটেলে একটি তালিকা আছে; যে টাইটেলগুলো এটি ব্যবহার করত তাদের জন্য এটি সেট করুন",
+	"server.migrate.new-movies-wish-for-these-languages": "নতুন সিনেমা এই ভাষাগুলো চায়",
+	"server.migrate.new-shows-wish-for-these-languages": "নতুন শো এই ভাষাগুলো চায়",
+	"server.migrate.the-default-languages-for-shows-are": "শো-এর ডিফল্ট ভাষা আগের মতো ফিরেছে"
 }

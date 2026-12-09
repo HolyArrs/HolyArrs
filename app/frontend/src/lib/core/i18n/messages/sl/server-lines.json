@@ -492,6 +492,12 @@
 	"server.metadata.war-politics": "Vojna in politika",
 	"server.metadata.whodunit": "Kdo je morilec",
 	"server.metadata.witty": "Duhovito",
+	"server.migrate.bazarr-does-not-search-subtitles-for": "Bazarr zanje ne išče podnapisov",
+	"server.migrate.no-subtitle-search-for-movies": "brez iskanja podnapisov za filme",
+	"server.migrate.no-subtitle-search-for-shows": "brez iskanja podnapisov za serije",
+	"server.migrate.subtitle-search-is-already-off-for": "iskanje podnapisov je zanje že izklopljeno",
+	"server.migrate.subtitle-search-is-back-as-it": "iskanje podnapisov je spet kot prej",
+	"server.migrate.subtitle-search-off": "Iskanje podnapisov izklopljeno",
 	"server.migrate.on-titles": "{k} (na {k2} naslovih)",
 	"server.migrate.into-added-paused-every-hours": "{kind} {norm} v {lib}; dodano zaustavljeno ({was}), vsakih {synceveryhours} ur",
 	"server.migrate.the-availability-delay-days-is-set": "{kind}: zamik razpoložljivosti ({delay} dni) je nastavljen na vsakem uvoženem filmu; privzeta vrednost tega strežnika za nove filme ostane, kot je",
@@ -2512,5 +2518,11 @@
 	"server.library.deleted-for-good": "Datoteka {path} je dokončno izbrisana",
 	"server.library.send-kind-movie-show-or-music": "pošlji ?kind=movie, show ali music",
 	"server.library.this-version-s-file-is-back": "datoteka te različice je spet na disku; najprej znova preglej naslov",
-	"server.library.version-library-folder-unread": "mape knjižnice te različice ni mogoče prebrati ali je prazna; preveri, ali je njen pogon priključen"
+	"server.library.version-library-folder-unread": "mape knjižnice te različice ni mogoče prebrati ali je prazna; preveri, ali je njen pogon priključen",
+	"server.plugins.send-for-owner-or-for-everyone": "pošlji {\"for\": \"owner\"} ali {\"for\": \"everyone\", \"kids\": true}",
+	"server.migrate.default-subtitle-languages-for-shows": "Privzeti jeziki podnapisov za serije",
+	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs ima privzete jezike za filme in serije ter seznam za vsak naslov; tega nastavi na naslovih, ki so ga uporabljali",
+	"server.migrate.new-movies-wish-for-these-languages": "novi filmi želijo te jezike",
+	"server.migrate.new-shows-wish-for-these-languages": "nove serije želijo te jezike",
+	"server.migrate.the-default-languages-for-shows-are": "privzeti jeziki za serije so spet, kot so bili"
 }

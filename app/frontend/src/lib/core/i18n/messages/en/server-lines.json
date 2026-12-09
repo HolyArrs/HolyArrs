@@ -492,6 +492,12 @@
 	"server.metadata.war-politics": "War & Politics",
 	"server.metadata.whodunit": "Whodunit",
 	"server.metadata.witty": "Witty",
+	"server.migrate.bazarr-does-not-search-subtitles-for": "Bazarr does not search subtitles for them",
+	"server.migrate.no-subtitle-search-for-movies": "no subtitle search for movies",
+	"server.migrate.no-subtitle-search-for-shows": "no subtitle search for shows",
+	"server.migrate.subtitle-search-is-already-off-for": "subtitle search is already off for them",
+	"server.migrate.subtitle-search-is-back-as-it": "subtitle search is back as it was",
+	"server.migrate.subtitle-search-off": "Subtitle search off",
 	"server.migrate.on-titles": "{k} (on {k2} titles)",
 	"server.migrate.into-added-paused-every-hours": "{kind} {norm} into {lib}; added paused ({was}), every {synceveryhours} hours",
 	"server.migrate.the-availability-delay-days-is-set": "{kind}: the availability delay ({delay} days) is set on each imported movie; this server's default for new movies stays as it is",
@@ -2512,5 +2518,11 @@
 	"server.library.deleted-for-good": "Deleted {path} for good",
 	"server.library.send-kind-movie-show-or-music": "send ?kind=movie, show or music",
 	"server.library.this-version-s-file-is-back": "this Version's file is on disk again; rescan the title first",
-	"server.library.version-library-folder-unread": "the Library folder of this Version cannot be read or is empty; check that its drive is connected"
+	"server.library.version-library-folder-unread": "the Library folder of this Version cannot be read or is empty; check that its drive is connected",
+	"server.plugins.send-for-owner-or-for-everyone": "send {\"for\": \"owner\"} or {\"for\": \"everyone\", \"kids\": true}",
+	"server.migrate.default-subtitle-languages-for-shows": "Default subtitle languages for shows",
+	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs has default languages for movies and shows and a list per title; set this one on the titles that used it",
+	"server.migrate.new-movies-wish-for-these-languages": "new movies wish for these languages",
+	"server.migrate.new-shows-wish-for-these-languages": "new shows wish for these languages",
+	"server.migrate.the-default-languages-for-shows-are": "the default languages for shows are back as they were"
 }

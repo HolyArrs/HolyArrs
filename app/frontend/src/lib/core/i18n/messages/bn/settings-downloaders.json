@@ -105,6 +105,8 @@
 	"settings.downloaders.failedWait": "অপেক্ষা চালিয়ে যাও",
 	"settings.downloaders.autoAdd": "মিলে যাওয়া টাইটেল আপনার লাইব্রেরিতে যোগ করুন",
 	"settings.downloaders.autoAddHint": "ডাউনলোডারে আগে থেকে থাকা নিশ্চিত মিল না খুঁজেই যোগ হয়",
+	"settings.downloaders.autoImport": "মিলে যাওয়া বাইরের ডাউনলোড নিজে থেকে ইমপোর্ট করুন",
+	"settings.downloaders.autoImportHint": "HolyArrs ক্যাটেগরির শেষ হওয়া যে টরেন্ট আপনার লাইব্রেরির কোনো টাইটেলের সঙ্গে মেলে, তা ইমপোর্ট হয়। আগে থেকে থাকা কপি বদলানো হয় না",
 	"settings.downloaders.sabOutside": "অন্য অ্যাপের পাঠানো ইউজনেট জব দেখান",
 	"settings.downloaders.sabOutsideHint": "শেয়ার করা SABnzbd বা NZBGet-এর অন্য ক্যাটাগরির জব ডাউনলোডে শুধু পড়ার জন্য দেখা যায়। HolyArrs কখনো সেগুলো মেলায় না।",
 	"settings.downloaders.whenRemove": "কোনো ডাউনলোড সরালে",

@@ -402,5 +402,10 @@
 	"plugins.remoteFunnelError": "Hindi ito pinayagan ng Tailscale: {error}",
 	"plugins.remoteFunnelUpdate": "I-update ang Tailscale plugin para magamit ito.",
 	"plugins.remoteFunnelAIOff": "Naka-off ang mga koneksyon ng AI, kaya hindi pa makakonekta ang mga AI app.",
-	"plugins.remoteFunnelAIOn": "I-on ang mga koneksyon ng AI"
+	"plugins.remoteFunnelAIOn": "I-on ang mga koneksyon ng AI",
+	"plugins.pageWho": "Sino ang puwedeng magbukas ng {title}",
+	"plugins.pageForOwner": "Ako lang",
+	"plugins.pageForAdmins": "Mga admin",
+	"plugins.pageForEveryone": "Lahat ng naka-sign in",
+	"plugins.pageForKids": "Lahat, pati mga bata"
 }

@@ -105,6 +105,8 @@
 	"settings.downloaders.failedWait": "Bíða áfram",
 	"settings.downloaders.autoAdd": "Bæta samsvarandi titlum við safnið þitt",
 	"settings.downloaders.autoAddHint": "Öruggar samsvaranir sem eru þegar í niðurhalara er bætt við án leitar",
+	"settings.downloaders.autoImport": "Flytja sjálfkrafa inn samsvarandi utanaðkomandi niðurhöl",
+	"settings.downloaders.autoImportHint": "Kláruð torrent í HolyArrs-flokki sem samsvara titli í safninu þínu eru flutt inn. Eintökum sem þú átt þegar er ekki skipt út",
 	"settings.downloaders.sabOutside": "Sýna Usenet-verk sem önnur forrit sendu",
 	"settings.downloaders.sabOutsideHint": "Verk í öðrum flokkum sameiginlegs SABnzbd eða NZBGet birtast á Niðurhal, aðeins til lestrar. HolyArrs samsvarar þeim aldrei.",
 	"settings.downloaders.whenRemove": "Þegar þú fjarlægir niðurhal",
