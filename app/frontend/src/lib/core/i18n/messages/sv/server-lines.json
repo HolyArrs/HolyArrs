@@ -2527,6 +2527,12 @@
 	"server.accounts.send-device-living-room-tv": "skicka {\"device\": \"Vardagsrums-tv\"}",
 	"server.accounts.sign-in-with-your-password-on": "logga först in med ditt lösenord på den här enheten och be sedan om en appinloggning",
 	"server.accounts.you-have-app-sign-ins-remove": "du har {appmax} appinloggningar; ta bort en under Mitt konto",
+	"server.migrate.default-subtitle-languages-for-shows": "Standardspråk för undertexter till serier",
+	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs har standardspråk för filmer och serier och en lista per titel; ange den här på de titlar som använde den",
+	"server.migrate.new-movies-wish-for-these-languages": "nya filmer önskar de här språken",
+	"server.migrate.new-shows-wish-for-these-languages": "nya serier önskar de här språken",
+	"server.migrate.the-default-languages-for-shows-are": "standardspråken för serier är tillbaka som de var",
+	"server.discover.send-an-api-key-with-the": "skicka en API-nyckel med omfånget {scopemetrics}",
 	"server.requests.the-owner-has-not-turned-on-favourites": "ägaren har inte slagit på favoriter under Förfrågningsregler",
 	"server.requests.link-your-jellyfin-or-emby-account": "länka ditt Jellyfin- eller Emby-konto först"
 }

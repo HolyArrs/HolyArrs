@@ -2527,6 +2527,12 @@
 	"server.accounts.send-device-living-room-tv": "pošlji {\"device\": \"Televizija v dnevni sobi\"}",
 	"server.accounts.sign-in-with-your-password-on": "najprej se na tej napravi prijavi z geslom, nato zahtevaj prijavo v aplikacijo",
 	"server.accounts.you-have-app-sign-ins-remove": "imaš {appmax} prijav v aplikacijo; eno odstrani v Moj račun",
+	"server.migrate.default-subtitle-languages-for-shows": "Privzeti jeziki podnapisov za serije",
+	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs ima privzete jezike za filme in serije ter seznam za vsak naslov; tega nastavi na naslovih, ki so ga uporabljali",
+	"server.migrate.new-movies-wish-for-these-languages": "novi filmi želijo te jezike",
+	"server.migrate.new-shows-wish-for-these-languages": "nove serije želijo te jezike",
+	"server.migrate.the-default-languages-for-shows-are": "privzeti jeziki za serije so spet, kot so bili",
+	"server.discover.send-an-api-key-with-the": "pošljite ključ API z obsegom {scopemetrics}",
 	"server.requests.the-owner-has-not-turned-on-favourites": "lastnik v Pravilih zahtev ni vklopil priljubljenih",
 	"server.requests.link-your-jellyfin-or-emby-account": "najprej povežite svoj račun Jellyfin ali Emby"
 }

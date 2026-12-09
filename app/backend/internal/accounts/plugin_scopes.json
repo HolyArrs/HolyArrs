@@ -501,6 +501,7 @@
   "GET /api/v1/public/signin-pic/t/p/{size}/{file}",
   "GET /api/v1/settings/ai",
   "GET /api/v1/ai/approvals",
+  "GET /metrics",
   "POST /api/v1/ai/approvals/{token}",
   "GET /api/v1/settings/alerts",
   "GET /api/v1/settings/asks",

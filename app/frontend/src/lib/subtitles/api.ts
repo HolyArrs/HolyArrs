@@ -18,6 +18,8 @@ export interface Language {
 
 export interface SubtitleSettings {
 	languages: Want[];
+	/** Null means shows use `languages` too. */
+	show_languages: Want[] | null;
 	search_movies: boolean;
 	search_shows: boolean;
 	pass_mark_movie: number;

@@ -2527,6 +2527,12 @@
 	"server.accounts.send-device-living-room-tv": "изпратете {\"device\": \"Телевизор в хола\"}",
 	"server.accounts.sign-in-with-your-password-on": "първо влезте с паролата си на това устройство, после поискайте влизане в приложението",
 	"server.accounts.you-have-app-sign-ins-remove": "имате {appmax} влизания в приложението; премахнете едно в Моят акаунт",
+	"server.migrate.default-subtitle-languages-for-shows": "Езици на субтитрите по подразбиране за сериали",
+	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs има езици по подразбиране за филми и сериали и по един списък за заглавие; задайте този на заглавията, които са го ползвали",
+	"server.migrate.new-movies-wish-for-these-languages": "новите филми желаят тези езици",
+	"server.migrate.new-shows-wish-for-these-languages": "новите сериали желаят тези езици",
+	"server.migrate.the-default-languages-for-shows-are": "езиците по подразбиране за сериали са върнати както бяха",
+	"server.discover.send-an-api-key-with-the": "изпратете API ключ с обхват {scopemetrics}",
 	"server.requests.the-owner-has-not-turned-on-favourites": "собственикът не е включил любимите в „Правила за заявки“",
 	"server.requests.link-your-jellyfin-or-emby-account": "първо свържете своя акаунт в Jellyfin или Emby"
 }

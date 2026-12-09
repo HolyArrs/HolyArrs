@@ -2527,6 +2527,12 @@
 	"server.accounts.send-device-living-room-tv": "στείλε {\"device\": \"Τηλεόραση σαλονιού\"}",
 	"server.accounts.sign-in-with-your-password-on": "συνδέσου πρώτα με τον κωδικό σου σε αυτή τη συσκευή και μετά ζήτησε σύνδεση εφαρμογής",
 	"server.accounts.you-have-app-sign-ins-remove": "έχεις {appmax} συνδέσεις εφαρμογής· αφαίρεσε μία στον Λογαριασμό μου",
+	"server.migrate.default-subtitle-languages-for-shows": "Προεπιλεγμένες γλώσσες υποτίτλων για σειρές",
+	"server.migrate.holyarrs-has-default-languages-for-movies": "Το HolyArrs έχει προεπιλεγμένες γλώσσες για ταινίες και σειρές και μία λίστα ανά τίτλο· ορίστε αυτήν στους τίτλους που τη χρησιμοποιούσαν",
+	"server.migrate.new-movies-wish-for-these-languages": "οι νέες ταινίες επιθυμούν αυτές τις γλώσσες",
+	"server.migrate.new-shows-wish-for-these-languages": "οι νέες σειρές επιθυμούν αυτές τις γλώσσες",
+	"server.migrate.the-default-languages-for-shows-are": "οι προεπιλεγμένες γλώσσες για σειρές επέστρεψαν όπως ήταν",
+	"server.discover.send-an-api-key-with-the": "στείλτε ένα κλειδί API με το εύρος {scopemetrics}",
 	"server.requests.the-owner-has-not-turned-on-favourites": "ο ιδιοκτήτης δεν έχει ενεργοποιήσει τα αγαπημένα στους Κανόνες αιτημάτων",
 	"server.requests.link-your-jellyfin-or-emby-account": "συνδέστε πρώτα τον λογαριασμό σας Jellyfin ή Emby"
 }

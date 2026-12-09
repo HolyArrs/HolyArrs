@@ -2505,7 +2505,6 @@
 	"server.migrate.send-the-app-as-kind-and": "bidali aplikazioa ?kind= gisa eta babeskopia-fitxategiaren izena ?name= gisa",
 	"server.migrate.the-backup-upload-did-not-finish": "babeskopiaren igoera ez da amaitu",
 	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: edizioa bere album propio gisa gordeta",
-	"server.library.library-folder-of-files-are-gone-2": "{label} liburutegiko karpeta: {known} fitxategitik {gone} desagertu dira batera; unitate edo partekatze bat ez dago muntatuta? Ez da fitxategirik falta gisa markatu",
 	"server.mediaservers.clean-up-rules-are-not-running": "garbiketa-arauak ez dira exekutatzen ari",
 	"server.mediaservers.send-keep-true-or-keep-false": "bidali {\"keep\": true} edo {\"keep\": false}",
 	"server.mediaservers.the-rule-could-not-be-read": "ezin izan da araua irakurri",
@@ -2528,6 +2527,12 @@
 	"server.accounts.send-device-living-room-tv": "bidali {\"device\": \"Egongelako telebista\"}",
 	"server.accounts.sign-in-with-your-password-on": "hasi saioa lehenik pasahitzarekin gailu honetan, eta gero eskatu aplikazioko saio-hasiera",
 	"server.accounts.you-have-app-sign-ins-remove": "{appmax} aplikazio-saio dituzu; kendu bat Nire kontuan",
+	"server.migrate.default-subtitle-languages-for-shows": "Telesailen azpititulu-hizkuntza lehenetsiak",
+	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs-ek film eta telesailetarako hizkuntza lehenetsiak eta izenburu bakoitzeko zerrenda bat ditu; ezarri hau erabiltzen zuten izenburuetan",
+	"server.migrate.new-movies-wish-for-these-languages": "film berriek hizkuntza hauek nahi dituzte",
+	"server.migrate.new-shows-wish-for-these-languages": "telesail berriek hizkuntza hauek nahi dituzte",
+	"server.migrate.the-default-languages-for-shows-are": "telesailen hizkuntza lehenetsiak lehen bezala daude berriro",
+	"server.discover.send-an-api-key-with-the": "bidali {scopemetrics} eremuko API gako bat",
 	"server.requests.the-owner-has-not-turned-on-favourites": "jabeak ez ditu gogokoak aktibatu Eskaera-arauetan",
 	"server.requests.link-your-jellyfin-or-emby-account": "lotu lehenik zure Jellyfin edo Emby kontua"
 }

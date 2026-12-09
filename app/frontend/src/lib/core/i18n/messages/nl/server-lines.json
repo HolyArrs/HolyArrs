@@ -2527,6 +2527,12 @@
 	"server.accounts.send-device-living-room-tv": "stuur {\"device\": \"Woonkamer-tv\"}",
 	"server.accounts.sign-in-with-your-password-on": "meld je eerst met je wachtwoord aan op dit apparaat en vraag dan een app-aanmelding aan",
 	"server.accounts.you-have-app-sign-ins-remove": "je hebt {appmax} app-aanmeldingen; verwijder er een onder Mijn account",
+	"server.migrate.default-subtitle-languages-for-shows": "Standaard ondertitelingstalen voor series",
+	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs heeft standaardtalen voor films en series en een lijst per titel; stel deze in op de titels die hem gebruikten",
+	"server.migrate.new-movies-wish-for-these-languages": "nieuwe films vragen om deze talen",
+	"server.migrate.new-shows-wish-for-these-languages": "nieuwe series vragen om deze talen",
+	"server.migrate.the-default-languages-for-shows-are": "de standaardtalen voor series zijn terug zoals ze waren",
+	"server.discover.send-an-api-key-with-the": "stuur een API-sleutel met het bereik {scopemetrics}",
 	"server.requests.the-owner-has-not-turned-on-favourites": "de eigenaar heeft favorieten niet aangezet in Aanvraagregels",
 	"server.requests.link-your-jellyfin-or-emby-account": "koppel eerst je Jellyfin- of Emby-account"
 }

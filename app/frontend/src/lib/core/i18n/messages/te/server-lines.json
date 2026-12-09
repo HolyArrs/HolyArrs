@@ -2527,6 +2527,12 @@
 	"server.accounts.send-device-living-room-tv": "పంపండి {\"device\": \"లివింగ్ రూమ్ టీవీ\"}",
 	"server.accounts.sign-in-with-your-password-on": "ముందు ఈ పరికరంలో మీ పాస్‌వర్డ్‌తో సైన్ ఇన్ చేసి, తర్వాత యాప్ సైన్-ఇన్ అడగండి",
 	"server.accounts.you-have-app-sign-ins-remove": "మీకు {appmax} యాప్ సైన్-ఇన్‌లు ఉన్నాయి; నా ఖాతాలో ఒకదాన్ని తొలగించండి",
+	"server.migrate.default-subtitle-languages-for-shows": "షోల కోసం డిఫాల్ట్ సబ్‌టైటిల్ భాషలు",
+	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrsలో సినిమాలు, షోల కోసం డిఫాల్ట్ భాషలు, ఒక్కో టైటిల్‌కు ఒక జాబితా ఉంటాయి; దీన్ని వాడిన టైటిల్‌లపై సెట్ చేయండి",
+	"server.migrate.new-movies-wish-for-these-languages": "కొత్త సినిమాలు ఈ భాషలను కోరుకుంటాయి",
+	"server.migrate.new-shows-wish-for-these-languages": "కొత్త షోలు ఈ భాషలను కోరుకుంటాయి",
+	"server.migrate.the-default-languages-for-shows-are": "షోల డిఫాల్ట్ భాషలు మునుపటిలాగే తిరిగి వచ్చాయి",
+	"server.discover.send-an-api-key-with-the": "{scopemetrics} పరిధి ఉన్న API కీని పంపండి",
 	"server.requests.the-owner-has-not-turned-on-favourites": "యజమాని అభ్యర్థన నియమాలలో ఇష్టమైనవి ఆన్ చేయలేదు",
 	"server.requests.link-your-jellyfin-or-emby-account": "ముందుగా మీ Jellyfin లేదా Emby ఖాతాను లింక్ చేయండి"
 }

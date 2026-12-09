@@ -2527,6 +2527,12 @@
 	"server.accounts.send-device-living-room-tv": "lähetä {\"device\": \"Olohuoneen tv\"}",
 	"server.accounts.sign-in-with-your-password-on": "kirjaudu ensin tällä laitteella salasanallasi ja pyydä sitten sovelluskirjautuminen",
 	"server.accounts.you-have-app-sign-ins-remove": "sinulla on {appmax} sovelluskirjautumista; poista yksi kohdassa Oma tili",
+	"server.migrate.default-subtitle-languages-for-shows": "Sarjojen oletustekstityskielet",
+	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrsissa on oletuskielet elokuville ja sarjoille sekä yksi lista nimikettä kohti; aseta tämä niille nimikkeille, jotka sitä käyttivät",
+	"server.migrate.new-movies-wish-for-these-languages": "uudet elokuvat toivovat näitä kieliä",
+	"server.migrate.new-shows-wish-for-these-languages": "uudet sarjat toivovat näitä kieliä",
+	"server.migrate.the-default-languages-for-shows-are": "sarjojen oletuskielet on palautettu ennalleen",
+	"server.discover.send-an-api-key-with-the": "lähetä API-avain, jonka laajuus on {scopemetrics}",
 	"server.requests.the-owner-has-not-turned-on-favourites": "omistaja ei ole ottanut suosikkeja käyttöön Pyyntösäännöissä",
 	"server.requests.link-your-jellyfin-or-emby-account": "yhdistä ensin Jellyfin- tai Emby-tilisi"
 }

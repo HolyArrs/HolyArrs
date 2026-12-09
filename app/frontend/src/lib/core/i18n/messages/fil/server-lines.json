@@ -2527,6 +2527,12 @@
 	"server.accounts.send-device-living-room-tv": "magpadala ng {\"device\": \"TV sa sala\"}",
 	"server.accounts.sign-in-with-your-password-on": "mag-sign in muna gamit ang iyong password sa device na ito, saka humiling ng app sign-in",
 	"server.accounts.you-have-app-sign-ins-remove": "may {appmax} app sign-in ka; mag-alis ng isa sa Aking account",
+	"server.migrate.default-subtitle-languages-for-shows": "Mga default na wika ng subtitle para sa mga show",
+	"server.migrate.holyarrs-has-default-languages-for-movies": "may mga default na wika para sa mga pelikula at show at isang listahan kada title ang HolyArrs; itakda ito sa mga title na gumamit nito",
+	"server.migrate.new-movies-wish-for-these-languages": "ang mga bagong pelikula ay nagnanais ng mga wikang ito",
+	"server.migrate.new-shows-wish-for-these-languages": "ang mga bagong show ay nagnanais ng mga wikang ito",
+	"server.migrate.the-default-languages-for-shows-are": "bumalik sa dati ang mga default na wika para sa mga show",
+	"server.discover.send-an-api-key-with-the": "magpadala ng API key na may saklaw na {scopemetrics}",
 	"server.requests.the-owner-has-not-turned-on-favourites": "hindi in-on ng owner ang mga paborito sa Mga panuntunan sa request",
 	"server.requests.link-your-jellyfin-or-emby-account": "i-link muna ang Jellyfin o Emby account mo"
 }
