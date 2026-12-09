@@ -6,7 +6,7 @@
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
 	import Button from '#lib/ui/Button.svelte';
-	import SeriesMissing from './SeriesMissing.svelte';
+	import CollectionMissing from './CollectionMissing.svelte';
 	import type { MissingParts } from './collections.ts';
 	import type { ComponentProps } from 'svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
@@ -57,10 +57,10 @@
 		grouped: boolean;
 		/** Show missing (#1203): off, on (under each heading) or only (headings and their missing movies). */
 		missing?: 'off' | 'on' | 'only';
-		missingOfSeries?: (seriesId: number) => MissingParts | undefined;
+		missingOfSet?: (seriesId: number) => MissingParts | undefined;
 		keepOf?: (seriesId: number) => boolean | undefined;
-		setKeepSeries?: (seriesId: number, on: boolean) => void;
-		flow?: ComponentProps<typeof SeriesMissing>['flow'];
+		setKeepSet?: (seriesId: number, on: boolean) => void;
+		flow?: ComponentProps<typeof CollectionMissing>['flow'];
 		kindTitle: string;
 		q: string;
 		filtersOn: number;
@@ -96,7 +96,7 @@
 	};
 	// The empty Library's add buttons, named for the kind each one adds.
 	const addWords = $derived<Record<AddKind, string>>({ movie: tr('mediafiles.list.addMovie'), show: tr('mediafiles.list.addShow'), artist: tr('mediafiles.list.addArtist') });
-	let { titles, shown, loaded, error, view, kind, libKind, filter, sort, grouped, missing = 'off', missingOfSeries = () => undefined, keepOf = () => undefined, setKeepSeries, flow, kindTitle, q, filtersOn, who, canManage, selecting, picked, lastOpenedId, chosenCols, density, posterSize, posterDetail, posterDates = false, seriesOfTitle, seriesName, phone, listWidth = $bindable(), cutIds = $bindable([]), gridEl = $bindable(), listEl = $bindable(), progressText, artistHref, episodeLabel, retryLoad, clearFilters, togglePick, startSelecting, setSort, searchTitles, setKeep, refreshTitle }: Props = $props();
+	let { titles, shown, loaded, error, view, kind, libKind, filter, sort, grouped, missing = 'off', missingOfSet = () => undefined, keepOf = () => undefined, setKeepSet, flow, kindTitle, q, filtersOn, who, canManage, selecting, picked, lastOpenedId, chosenCols, density, posterSize, posterDetail, posterDates = false, seriesOfTitle, seriesName, phone, listWidth = $bindable(), cutIds = $bindable([]), gridEl = $bindable(), listEl = $bindable(), progressText, artistHref, episodeLabel, retryLoad, clearFilters, togglePick, startSelecting, setSort, searchTitles, setKeep, refreshTitle }: Props = $props();
 	const kindLabel = (k: string) => tr(`mediafiles.kindCap.${k}`);
 
 	// The banner sits inset in the sheet (8px from its edge, 6px above and below).
@@ -146,7 +146,7 @@
 	// One width for every row (header included), so columns line up.
 	const tableMin = $derived(tableMinWidth(colWidths));
 
-	const entries = $derived(buildEntries(shown, grouped, seriesOfTitle, seriesName, missing === 'only', (id) => { const m = missingOfSeries(id); return !m || m.unread || m.parts.length > 0; }));
+	const entries = $derived(buildEntries(shown, grouped, seriesOfTitle, seriesName, missing === 'only', (id) => { const m = missingOfSet(id); return !m || m.unread || m.parts.length > 0; }));
 	const rowEntries = $derived(entries.filter((e): e is Extract<Entry, { type: 'row' }> => e.type === 'row'));
 	/** The movie series a title is in, as its column prints it. */
 	const seriesOf = (t: TitleView) => {
@@ -443,7 +443,7 @@
 									<span>{tr('mediafiles.list.inLibraryCount', { n: e.count })}</span>
 									{#if e.id}<a href={to(`/library/collections/${e.id}`)}>{tr('mediafiles.list.openCollection')}</a>{/if}
 								</div>
-								{#if e.id && missing !== 'off'}<SeriesMissing name={e.name} info={missingOfSeries(e.id)} {flow} keep={canManage ? keepOf(e.id) : undefined} onkeep={setKeepSeries ? (on) => setKeepSeries(e.id, on) : undefined} />{/if}
+								{#if e.id && missing !== 'off'}<CollectionMissing name={e.name} info={missingOfSet(e.id)} {flow} keep={canManage ? keepOf(e.id) : undefined} onkeep={setKeepSet ? (on) => setKeepSet(e.id, on) : undefined} />{/if}
 								</div>
 							{:else}
 								{@const t = e.t}
