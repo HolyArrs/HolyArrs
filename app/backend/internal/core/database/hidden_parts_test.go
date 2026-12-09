@@ -6,7 +6,7 @@ import (
 	"testing"
 )
 
-// 0194 adds Library access per person (#1346): people and invite links that
+// 0196 adds Library access per person (#1346): people and invite links that
 // were there before keep every part.
 func TestHiddenPartsMigrationKeepsEverything(t *testing.T) {
 	dir := t.TempDir()
