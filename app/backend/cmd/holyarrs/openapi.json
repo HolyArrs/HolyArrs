@@ -4837,6 +4837,10 @@
             "description": "The File is retained unless file removal and the separate protection acknowledgement are chosen.",
             "type": "boolean"
           },
+          "reason": {
+            "description": "Why the file stays or is held, as one word a screen can count and translate: kept, look_only, found, missing, error or protected; empty when held.",
+            "type": "string"
+          },
           "subtitles": {
             "description": "The subtitle files beside a held video; they go to the holding folder with it.",
             "items": {
