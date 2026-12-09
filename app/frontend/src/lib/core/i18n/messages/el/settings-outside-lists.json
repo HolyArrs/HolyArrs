@@ -96,5 +96,10 @@
 	"settings.outsideLists.traktSignedIn": "Συνδεθήκατε στο Trakt",
 	"settings.outsideLists.traktSignedOut": "Αποσυνδεθήκατε από το Trakt",
 	"settings.outsideLists.traktClientSecretLabel": "Client secret (μόνο αν η εφαρμογή Trakt σας έχει)",
-	"settings.outsideLists.traktOwnerOnly": "Εδώ συνδέεται στο Trakt μόνο ο κάτοχος. Συνδεθείτε με το δικό σας Trakt από τον <a>Λογαριασμό μου</a>."
+	"settings.outsideLists.traktOwnerOnly": "Εδώ συνδέεται στο Trakt μόνο ο κάτοχος. Συνδεθείτε με το δικό σας Trakt από τον <a>Λογαριασμό μου</a>.",
+	"settings.outsideLists.simklKey": "Κλειδί Simkl",
+	"settings.outsideLists.simklKeySaved": "Το κλειδί Simkl αποθηκεύτηκε",
+	"settings.outsideLists.simklInfo": "Οι λίστες Simkl χρειάζονται το Client ID μιας εφαρμογής Simkl που δημιουργείτε στο simkl.com. Αποθηκεύεται κρυπτογραφημένο και δεν εμφανίζεται ξανά ολόκληρο.",
+	"settings.outsideLists.pasteSimklKey": "Επικολλήστε το κλειδί API του Simkl σας",
+	"settings.outsideLists.replaceSimklKey": "Αντικατάσταση του κλειδιού Simkl"
 }

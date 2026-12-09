@@ -27,6 +27,7 @@ DELETE /api/v1/migrate/moves/{id} admin
 DELETE /api/v1/migrate/saved-keys admin
 DELETE /api/v1/migrate/snapshots/{id} admin
 DELETE /api/v1/my/plugin-links/{plugin} delete
+DELETE /api/v1/my/simkl delete
 DELETE /api/v1/my/trakt delete
 DELETE /api/v1/never-add/{id} delete
 DELETE /api/v1/outside-lists/{id} delete
@@ -215,6 +216,7 @@ GET /api/v1/my/plex-watchlist see
 GET /api/v1/my/plugin-links see
 GET /api/v1/my/plugin-links/code/{code} see
 GET /api/v1/my/profile see
+GET /api/v1/my/simkl see
 GET /api/v1/my/trakt see
 GET /api/v1/my/views see
 GET /api/v1/my/watched see
@@ -286,6 +288,7 @@ GET /api/v1/settings/release-gate settings
 GET /api/v1/settings/search settings
 GET /api/v1/settings/shows settings
 GET /api/v1/settings/side-files settings
+GET /api/v1/settings/simkl-key settings
 GET /api/v1/settings/status settings
 GET /api/v1/settings/subtitles settings
 GET /api/v1/settings/subtitles/translator settings
@@ -576,6 +579,8 @@ POST /api/v1/migrate/probe admin
 POST /api/v1/migrate/read admin
 POST /api/v1/my/plex-watchlist/check settings
 POST /api/v1/my/plugin-links settings
+POST /api/v1/my/simkl settings
+POST /api/v1/my/simkl/check settings
 POST /api/v1/my/trakt settings
 POST /api/v1/my/trakt/check settings
 POST /api/v1/needs-decision/{id}/decide control
@@ -737,6 +742,7 @@ PUT /api/v1/my/language settings
 PUT /api/v1/my/opens-on settings
 PUT /api/v1/my/plex-watchlist settings
 PUT /api/v1/my/profile settings
+PUT /api/v1/my/simkl settings
 PUT /api/v1/my/trakt settings
 PUT /api/v1/my/views settings
 PUT /api/v1/outside-lists/{id} settings
@@ -773,6 +779,7 @@ PUT /api/v1/settings/release-gate settings
 PUT /api/v1/settings/search control
 PUT /api/v1/settings/shows settings
 PUT /api/v1/settings/side-files settings
+PUT /api/v1/settings/simkl-key settings
 PUT /api/v1/settings/subtitles settings
 PUT /api/v1/settings/subtitles/translator settings
 PUT /api/v1/settings/title-defaults settings

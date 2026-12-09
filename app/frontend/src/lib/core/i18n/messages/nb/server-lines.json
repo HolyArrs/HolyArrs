@@ -2537,5 +2537,13 @@
 	"server.requests.link-your-jellyfin-or-emby-account": "koble til Jellyfin- eller Emby-kontoen din først",
 	"server.requests.the-owner-has-not-added-a": "eieren har ikke lagt til en Trakt-app under Innstillinger > Eksterne lister",
 	"server.requests.your-account-may-not-use-trakt": "kontoen din kan ikke bruke Trakt her",
-	"server.requests.only-the-owner-signs-in-with": "Her er det bare eieren som logger inn med Trakt. Logg inn med din egen Trakt under Min konto."
+	"server.requests.only-the-owner-signs-in-with": "Her er det bare eieren som logger inn med Trakt. Logg inn med din egen Trakt under Min konto.",
+	"server.requests.send-key-simkl-app-client-id": "send {\"key\": \"<Simkl app client id>\"}",
+	"server.requests.the-owner-has-not-added-a-2": "eieren har ikke lagt til en Simkl-app under Innstillinger > Eksterne lister",
+	"server.requests.your-account-may-not-use-simkl": "kontoen din kan ikke bruke Simkl her",
+	"server.metadata.add-your-simkl-app-s-client": "legg først til client id for Simkl-appen din",
+	"server.metadata.start-the-simkl-sign-in-first": "start først Simkl-innloggingen",
+	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl avsluttet innloggingen; logg inn med Simkl igjen under Min konto",
+	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl avviste client id for Simkl-appen; sjekk den under Innstillinger > Eksterne lister",
+	"server.metadata.simkl-is-not-answering-right-now": "Simkl svarer ikke akkurat nå; prøv igjen om litt"
 }

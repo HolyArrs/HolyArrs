@@ -468,5 +468,17 @@
 	"accounts.account.traktSignedIn": "Innskráð í Trakt",
 	"accounts.account.traktSignedOut": "Útskráð úr Trakt",
 	"accounts.account.traktDenied": "Innskráningu í Trakt var hafnað.",
-	"accounts.account.traktExpired": "Kóðinn rann út. Byrjaðu aftur."
+	"accounts.account.traktExpired": "Kóðinn rann út. Byrjaðu aftur.",
+	"accounts.account.simkl": "Simkl",
+	"accounts.account.simklDesc": "Skráðu þig inn með þínum eigin Simkl-aðgangi til að sækja það sem þú horfir á þar.",
+	"accounts.account.simklBringIn": "Sækja það sem ég horfi á annars staðar",
+	"accounts.account.simklBringInHint": "Það sem þú horfðir á í Simkl birtist sem séð í safninu þínu.",
+	"accounts.account.simklNotSignedIn": "Ekki skráð(ur) inn í Simkl",
+	"accounts.account.simklSignIn": "Skrá inn með Simkl",
+	"accounts.account.simklDeviceSteps": "Opnaðu <a>{url}</a> í hvaða tæki sem er og sláðu inn <code>{code}</code>. Þessi síða bíður þar til þú samþykkir.",
+	"accounts.account.simklSignOut": "Skrá út úr Simkl",
+	"accounts.account.simklSignedIn": "Innskráð í Simkl",
+	"accounts.account.simklSignedOut": "Útskráð úr Simkl",
+	"accounts.account.simklExpired": "Kóðinn rann út. Byrjaðu aftur.",
+	"accounts.account.simklSignedInState": "Innskráð í Simkl"
 }

@@ -633,5 +633,7 @@
 	"requests.add.mainFolder": "Sama kaust mis põhikoopial",
 	"requests.add.pickInGroup": "Salvestusrühm {group} on käsitsi valikul: vali üks selle kaustadest.",
 	"requests.add.autoGoes": "Läheb kausta {folder} ({group}).",
-	"requests.add.autoNone": "Praegu pole ühelgi salvestusrühmal ruumiga kausta."
+	"requests.add.autoNone": "Praegu pole ühelgi salvestusrühmal ruumiga kausta.",
+	"requests.lists.simkl": "Simkl-i nimekiri",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

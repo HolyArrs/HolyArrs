@@ -2537,5 +2537,13 @@
 	"server.requests.link-your-jellyfin-or-emby-account": "先に Jellyfin または Emby のアカウントを連携してください",
 	"server.requests.the-owner-has-not-added-a": "所有者が「設定 > 外部リスト」で Trakt アプリを追加していません",
 	"server.requests.your-account-may-not-use-trakt": "このアカウントではここで Trakt を使えません",
-	"server.requests.only-the-owner-signs-in-with": "ここで Trakt にサインインできるのは所有者だけです。自分の Trakt はマイアカウントでサインインしてください。"
+	"server.requests.only-the-owner-signs-in-with": "ここで Trakt にサインインできるのは所有者だけです。自分の Trakt はマイアカウントでサインインしてください。",
+	"server.requests.send-key-simkl-app-client-id": "{\"key\": \"<Simkl app client id>\"} を送信してください",
+	"server.requests.the-owner-has-not-added-a-2": "所有者が「設定 > 外部リスト」で Simkl アプリを追加していません",
+	"server.requests.your-account-may-not-use-simkl": "このアカウントではここで Simkl を使えません",
+	"server.metadata.add-your-simkl-app-s-client": "先に Simkl アプリの client id を追加してください",
+	"server.metadata.start-the-simkl-sign-in-first": "先に Simkl のサインインを始めてください",
+	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl がサインインを終了しました。マイアカウントでもう一度 Simkl にサインインしてください",
+	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl が Simkl アプリの client id を拒否しました。「設定 > 外部リスト」で確認してください",
+	"server.metadata.simkl-is-not-answering-right-now": "Simkl が今は応答していません。少ししてからもう一度お試しください"
 }

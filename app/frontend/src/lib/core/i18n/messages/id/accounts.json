@@ -468,5 +468,17 @@
 	"accounts.account.traktSignedIn": "Sudah masuk ke Trakt",
 	"accounts.account.traktSignedOut": "Sudah keluar dari Trakt",
 	"accounts.account.traktDenied": "Masuk ke Trakt ditolak.",
-	"accounts.account.traktExpired": "Kodenya kedaluwarsa. Mulai lagi."
+	"accounts.account.traktExpired": "Kodenya kedaluwarsa. Mulai lagi.",
+	"accounts.account.simkl": "Simkl",
+	"accounts.account.simklDesc": "Masuk dengan akun Simkl Anda sendiri untuk membawa apa yang Anda tonton di sana.",
+	"accounts.account.simklBringIn": "Bawa yang saya tonton di tempat lain",
+	"accounts.account.simklBringInHint": "Yang Anda tonton di Simkl tampil sebagai sudah ditonton di Pustaka Anda.",
+	"accounts.account.simklNotSignedIn": "Belum masuk ke Simkl",
+	"accounts.account.simklSignIn": "Masuk dengan Simkl",
+	"accounts.account.simklDeviceSteps": "Di perangkat apa pun, buka <a>{url}</a> dan masukkan <code>{code}</code>. Halaman ini menunggu sampai kamu menyetujui.",
+	"accounts.account.simklSignOut": "Keluar dari Simkl",
+	"accounts.account.simklSignedIn": "Sudah masuk ke Simkl",
+	"accounts.account.simklSignedOut": "Sudah keluar dari Simkl",
+	"accounts.account.simklExpired": "Kodenya kedaluwarsa. Mulai lagi.",
+	"accounts.account.simklSignedInState": "Sudah masuk ke Simkl"
 }

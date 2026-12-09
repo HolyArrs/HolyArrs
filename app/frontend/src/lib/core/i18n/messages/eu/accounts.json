@@ -468,5 +468,17 @@
 	"accounts.account.traktSignedIn": "Trakt saioa hasita",
 	"accounts.account.traktSignedOut": "Trakt saioa amaituta",
 	"accounts.account.traktDenied": "Trakt saio-hasiera ez da onartu.",
-	"accounts.account.traktExpired": "Kodea iraungi da. Hasi berriro."
+	"accounts.account.traktExpired": "Kodea iraungi da. Hasi berriro.",
+	"accounts.account.simkl": "Simkl",
+	"accounts.account.simklDesc": "Hasi saioa zure Simkl kontuarekin, han ikusten duzuna ekartzeko.",
+	"accounts.account.simklBringIn": "Ekarri beste leku batzuetan ikusten dudana",
+	"accounts.account.simklBringInHint": "Simkl-en ikusi duzuna ikusitzat agertzen da zure liburutegian.",
+	"accounts.account.simklNotSignedIn": "Ez duzu saiorik hasi Simkl-en",
+	"accounts.account.simklSignIn": "Hasi saioa Simkl-ekin",
+	"accounts.account.simklDeviceSteps": "Edozein gailutan, ireki <a>{url}</a> eta idatzi <code>{code}</code>. Orri honek zuk onartu arte itxarongo du.",
+	"accounts.account.simklSignOut": "Amaitu Simkl saioa",
+	"accounts.account.simklSignedIn": "Simkl saioa hasita",
+	"accounts.account.simklSignedOut": "Simkl saioa amaituta",
+	"accounts.account.simklExpired": "Kodea iraungi da. Hasi berriro.",
+	"accounts.account.simklSignedInState": "Simkl saioa hasita"
 }

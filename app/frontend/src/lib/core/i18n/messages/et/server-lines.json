@@ -2537,5 +2537,13 @@
 	"server.requests.link-your-jellyfin-or-emby-account": "ühenda esmalt oma Jellyfini või Emby konto",
 	"server.requests.the-owner-has-not-added-a": "omanik pole lisanud Trakti rakendust jaotises Seaded > Välised loendid",
 	"server.requests.your-account-may-not-use-trakt": "sinu konto ei saa siin Trakti kasutada",
-	"server.requests.only-the-owner-signs-in-with": "Siin logib Trakti sisse ainult omanik. Logi oma Traktiga sisse jaotises Minu konto."
+	"server.requests.only-the-owner-signs-in-with": "Siin logib Trakti sisse ainult omanik. Logi oma Traktiga sisse jaotises Minu konto.",
+	"server.requests.send-key-simkl-app-client-id": "saada {\"key\": \"<Simkl app client id>\"}",
+	"server.requests.the-owner-has-not-added-a-2": "omanik pole lisanud Simkl-i rakendust jaotises Seaded > Välised loendid",
+	"server.requests.your-account-may-not-use-simkl": "sinu konto ei saa siin Simkl-i teenust kasutada",
+	"server.metadata.add-your-simkl-app-s-client": "lisa kõigepealt oma Simkl-i rakenduse client id",
+	"server.metadata.start-the-simkl-sign-in-first": "alusta kõigepealt Simkl-i sisselogimist",
+	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl-i teenus lõpetas sisselogimise; logi uuesti sisse jaotises Minu konto",
+	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl-i teenus lükkas Simkl-i rakenduse client id tagasi; kontrolli seda jaotises Seaded > Välised loendid",
+	"server.metadata.simkl-is-not-answering-right-now": "Simkl-i teenus ei vasta praegu; proovi varsti uuesti"
 }

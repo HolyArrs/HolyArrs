@@ -633,5 +633,7 @@
 	"requests.add.mainFolder": "Same folder as the main copy",
 	"requests.add.pickInGroup": "The storage group {group} is set to Manual: pick one of its folders.",
 	"requests.add.autoGoes": "Goes to {folder} ({group}).",
-	"requests.add.autoNone": "No storage group has a folder with room right now."
+	"requests.add.autoNone": "No storage group has a folder with room right now.",
+	"requests.lists.simkl": "Simkl list",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

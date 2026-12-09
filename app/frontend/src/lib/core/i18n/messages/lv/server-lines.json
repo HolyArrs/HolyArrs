@@ -2537,5 +2537,13 @@
 	"server.requests.link-your-jellyfin-or-emby-account": "vispirms piesaistiet savu Jellyfin vai Emby kontu",
 	"server.requests.the-owner-has-not-added-a": "īpašnieks nav pievienojis Trakt lietotni sadaļā Iestatījumi > Ārējie saraksti",
 	"server.requests.your-account-may-not-use-trakt": "jūsu konts šeit nevar izmantot Trakt",
-	"server.requests.only-the-owner-signs-in-with": "Šeit Trakt pakalpojumā pierakstās tikai īpašnieks. Pierakstieties ar savu Trakt sadaļā Mans konts."
+	"server.requests.only-the-owner-signs-in-with": "Šeit Trakt pakalpojumā pierakstās tikai īpašnieks. Pierakstieties ar savu Trakt sadaļā Mans konts.",
+	"server.requests.send-key-simkl-app-client-id": "sūti {\"key\": \"<Simkl app client id>\"}",
+	"server.requests.the-owner-has-not-added-a-2": "īpašnieks nav pievienojis Simkl lietotni sadaļā Iestatījumi > Ārējie saraksti",
+	"server.requests.your-account-may-not-use-simkl": "jūsu konts šeit nevar izmantot Simkl",
+	"server.metadata.add-your-simkl-app-s-client": "vispirms pievienojiet savas Simkl lietotnes client id",
+	"server.metadata.start-the-simkl-sign-in-first": "vispirms sāciet pierakstīšanos Simkl pakalpojumā",
+	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl pakalpojums beidza pierakstīšanos; pierakstieties vēlreiz sadaļā Mans konts",
+	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl pakalpojums noraidīja Simkl lietotnes client id; pārbaudiet to sadaļā Iestatījumi > Ārējie saraksti",
+	"server.metadata.simkl-is-not-answering-right-now": "Simkl pakalpojums pašlaik neatbild; mēģiniet vēlreiz pēc brīža"
 }

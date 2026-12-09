@@ -11,7 +11,7 @@
 	import Icon from '#lib/ui/Icon.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import LoadError from '#lib/ui/LoadError.svelte';
-	import { every, listKinds, listLink, listSeasons, titleKinds } from '#lib/requests/index.ts';
+	import { every, listKinds, listLink, listSeasons, SimklKeyCard, titleKinds } from '#lib/requests/index.ts';
 	import type { NeverAddEntry, OutsideList } from '#lib/requests/index.ts';
 	import { onDestroy, onMount } from 'svelte';
 	import { session } from '#lib/core/session.svelte.ts';
@@ -524,6 +524,8 @@
 			</div>
 		</form>
 	</SettingsCard>
+
+	<SimklKeyCard />
 
 	<SettingsCard id="never-card" title={t('settings.outsideLists.never')} description={t('settings.outsideLists.neverDesc')}>
 		<form class="never-form" onsubmit={addNever}>

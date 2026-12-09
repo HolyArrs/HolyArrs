@@ -633,5 +633,7 @@
 	"requests.add.mainFolder": "Rovnaký priečinok ako hlavná kópia",
 	"requests.add.pickInGroup": "Skupina úložísk {group} je nastavená na ručný výber: vyberte jeden z jej priečinkov.",
 	"requests.add.autoGoes": "Pôjde do {folder} ({group}).",
-	"requests.add.autoNone": "Žiadna skupina úložísk teraz nemá priečinok s miestom."
+	"requests.add.autoNone": "Žiadna skupina úložísk teraz nemá priečinok s miestom.",
+	"requests.lists.simkl": "Zoznam Simkl",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

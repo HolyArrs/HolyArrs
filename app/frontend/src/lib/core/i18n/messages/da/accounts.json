@@ -468,5 +468,17 @@
 	"accounts.account.traktSignedIn": "Logget ind på Trakt",
 	"accounts.account.traktSignedOut": "Logget ud af Trakt",
 	"accounts.account.traktDenied": "Trakt-login blev afvist.",
-	"accounts.account.traktExpired": "Koden udløb. Start forfra."
+	"accounts.account.traktExpired": "Koden udløb. Start forfra.",
+	"accounts.account.simkl": "Simkl",
+	"accounts.account.simklDesc": "Log ind med din egen Simkl-konto for at hente det, du ser der.",
+	"accounts.account.simklBringIn": "Hent det, jeg ser andre steder",
+	"accounts.account.simklBringInHint": "Det, du har set på Simkl, vises som set i dit bibliotek.",
+	"accounts.account.simklNotSignedIn": "Ikke logget ind på Simkl",
+	"accounts.account.simklSignIn": "Log ind med Simkl",
+	"accounts.account.simklDeviceSteps": "Åbn <a>{url}</a> på en hvilken som helst enhed, og indtast <code>{code}</code>. Siden venter, til du godkender.",
+	"accounts.account.simklSignOut": "Log ud af Simkl",
+	"accounts.account.simklSignedIn": "Logget ind på Simkl",
+	"accounts.account.simklSignedOut": "Logget ud af Simkl",
+	"accounts.account.simklExpired": "Koden udløb. Start forfra.",
+	"accounts.account.simklSignedInState": "Logget ind på Simkl"
 }

@@ -468,5 +468,17 @@
 	"accounts.account.traktSignedIn": "Zalogowano do Trakt",
 	"accounts.account.traktSignedOut": "Wylogowano z Trakt",
 	"accounts.account.traktDenied": "Logowanie do Trakt zostało odrzucone.",
-	"accounts.account.traktExpired": "Kod wygasł. Zacznij od nowa."
+	"accounts.account.traktExpired": "Kod wygasł. Zacznij od nowa.",
+	"accounts.account.simkl": "Simkl",
+	"accounts.account.simklDesc": "Zaloguj się własnym kontem Simkl, aby przenieść to, co tam oglądasz.",
+	"accounts.account.simklBringIn": "Przenoś to, co oglądam gdzie indziej",
+	"accounts.account.simklBringInHint": "To, co obejrzano w Simkl, jest oznaczone jako obejrzane w Twojej bibliotece.",
+	"accounts.account.simklNotSignedIn": "Nie zalogowano do Simkl",
+	"accounts.account.simklSignIn": "Zaloguj się przez Simkl",
+	"accounts.account.simklDeviceSteps": "Na dowolnym urządzeniu otwórz <a>{url}</a> i wpisz <code>{code}</code>. Ta strona czeka, aż zatwierdzisz.",
+	"accounts.account.simklSignOut": "Wyloguj się z Simkl",
+	"accounts.account.simklSignedIn": "Zalogowano do Simkl",
+	"accounts.account.simklSignedOut": "Wylogowano z Simkl",
+	"accounts.account.simklExpired": "Kod wygasł. Zacznij od nowa.",
+	"accounts.account.simklSignedInState": "Zalogowano do Simkl"
 }

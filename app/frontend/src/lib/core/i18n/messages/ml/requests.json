@@ -633,5 +633,7 @@
 	"requests.add.mainFolder": "പ്രധാന പകർപ്പിന്റെ അതേ ഫോൾഡർ",
 	"requests.add.pickInGroup": "സ്റ്റോറേജ് ഗ്രൂപ്പ് {group} മാനുവലിലാണ്: അതിലെ ഒരു ഫോൾഡർ തിരഞ്ഞെടുക്കുക.",
 	"requests.add.autoGoes": "{folder}-ലേക്ക് പോകും ({group}).",
-	"requests.add.autoNone": "ഇപ്പോൾ ഒരു സ്റ്റോറേജ് ഗ്രൂപ്പിലും സ്ഥലമുള്ള ഫോൾഡറില്ല."
+	"requests.add.autoNone": "ഇപ്പോൾ ഒരു സ്റ്റോറേജ് ഗ്രൂപ്പിലും സ്ഥലമുള്ള ഫോൾഡറില്ല.",
+	"requests.lists.simkl": "Simkl ലിസ്റ്റ്",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

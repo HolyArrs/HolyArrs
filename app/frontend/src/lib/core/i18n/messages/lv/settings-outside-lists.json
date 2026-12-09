@@ -96,5 +96,10 @@
 	"settings.outsideLists.traktSignedIn": "Pieteicies Trakt",
 	"settings.outsideLists.traktSignedOut": "Atteicies no Trakt",
 	"settings.outsideLists.traktClientSecretLabel": "Client secret (tikai ja jūsu Trakt lietotnei tāds ir)",
-	"settings.outsideLists.traktOwnerOnly": "Šeit Trakt pakalpojumā pierakstās tikai īpašnieks. Pierakstieties ar savu Trakt sadaļā <a>Mans konts</a>."
+	"settings.outsideLists.traktOwnerOnly": "Šeit Trakt pakalpojumā pierakstās tikai īpašnieks. Pierakstieties ar savu Trakt sadaļā <a>Mans konts</a>.",
+	"settings.outsideLists.simklKey": "Simkl atslēga",
+	"settings.outsideLists.simklKeySaved": "Simkl atslēga saglabāta",
+	"settings.outsideLists.simklInfo": "Simkl sarakstiem vajadzīgs Client ID no Simkl lietotnes, ko izveido vietnē simkl.com. Tas tiek glabāts šifrēts un vairs netiek rādīts pilnībā.",
+	"settings.outsideLists.pasteSimklKey": "Ielīmē savu Simkl API atslēgu",
+	"settings.outsideLists.replaceSimklKey": "Aizstāt Simkl atslēgu"
 }

@@ -468,5 +468,17 @@
 	"accounts.account.traktSignedIn": "Kirjauduttu Traktiin",
 	"accounts.account.traktSignedOut": "Kirjauduttu ulos Traktista",
 	"accounts.account.traktDenied": "Trakt-kirjautuminen hylättiin.",
-	"accounts.account.traktExpired": "Koodi vanheni. Aloita alusta."
+	"accounts.account.traktExpired": "Koodi vanheni. Aloita alusta.",
+	"accounts.account.simkl": "Simkl",
+	"accounts.account.simklDesc": "Kirjaudu omalla Simkl-tililläsi tuodaksesi sen, mitä katsot siellä.",
+	"accounts.account.simklBringIn": "Tuo se, mitä katson muualla",
+	"accounts.account.simklBringInHint": "Simkl-palvelussa katsomasi näkyy kirjastossasi katsottuna.",
+	"accounts.account.simklNotSignedIn": "Et ole kirjautunut Simkl-palveluun",
+	"accounts.account.simklSignIn": "Kirjaudu Simkl-tilillä",
+	"accounts.account.simklDeviceSteps": "Avaa millä tahansa laitteella <a>{url}</a> ja syötä <code>{code}</code>. Tämä sivu odottaa, kunnes hyväksyt.",
+	"accounts.account.simklSignOut": "Kirjaudu ulos Simkl-palvelusta",
+	"accounts.account.simklSignedIn": "Kirjauduttu Simkl-palveluun",
+	"accounts.account.simklSignedOut": "Kirjauduttu ulos Simkl-palvelusta",
+	"accounts.account.simklExpired": "Koodi vanheni. Aloita alusta.",
+	"accounts.account.simklSignedInState": "Kirjauduttu Simkl-palveluun"
 }

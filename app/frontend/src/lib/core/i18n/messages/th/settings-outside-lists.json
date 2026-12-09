@@ -96,5 +96,10 @@
 	"settings.outsideLists.traktSignedIn": "เข้าสู่ระบบ Trakt แล้ว",
 	"settings.outsideLists.traktSignedOut": "ออกจากระบบ Trakt แล้ว",
 	"settings.outsideLists.traktClientSecretLabel": "Client secret (เฉพาะเมื่อแอป Trakt ของคุณมี)",
-	"settings.outsideLists.traktOwnerOnly": "ที่นี่มีแค่เจ้าของที่ลงชื่อเข้าใช้ Trakt ลงชื่อเข้าใช้ Trakt ของคุณเองได้ที่ <a>บัญชีของฉัน</a>"
+	"settings.outsideLists.traktOwnerOnly": "ที่นี่มีแค่เจ้าของที่ลงชื่อเข้าใช้ Trakt ลงชื่อเข้าใช้ Trakt ของคุณเองได้ที่ <a>บัญชีของฉัน</a>",
+	"settings.outsideLists.simklKey": "คีย์ Simkl",
+	"settings.outsideLists.simklKeySaved": "บันทึกคีย์ Simkl แล้ว",
+	"settings.outsideLists.simklInfo": "รายการ Simkl ต้องใช้ Client ID ของแอป Simkl ที่คุณสร้างบน simkl.com เก็บแบบเข้ารหัสและจะไม่แสดงเต็มอีก",
+	"settings.outsideLists.pasteSimklKey": "วางคีย์ API ของ Simkl ของคุณ",
+	"settings.outsideLists.replaceSimklKey": "เปลี่ยนคีย์ Simkl"
 }

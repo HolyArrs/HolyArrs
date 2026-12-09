@@ -468,5 +468,17 @@
 	"accounts.account.traktSignedIn": "Trakt にサインインしました",
 	"accounts.account.traktSignedOut": "Trakt からサインアウトしました",
 	"accounts.account.traktDenied": "Trakt へのサインインが拒否されました。",
-	"accounts.account.traktExpired": "コードの有効期限が切れました。最初からやり直してください。"
+	"accounts.account.traktExpired": "コードの有効期限が切れました。最初からやり直してください。",
+	"accounts.account.simkl": "Simkl",
+	"accounts.account.simklDesc": "自分の Simkl アカウントでサインインすると、そこで観たものを取り込めます。",
+	"accounts.account.simklBringIn": "ほかの場所で観たものを取り込む",
+	"accounts.account.simklBringInHint": "Simkl で観たものがライブラリで視聴済みとして表示されます。",
+	"accounts.account.simklNotSignedIn": "Simkl にサインインしていません",
+	"accounts.account.simklSignIn": "Simkl でサインイン",
+	"accounts.account.simklDeviceSteps": "任意のデバイスで <a>{url}</a> を開き、<code>{code}</code> を入力してください。承認されるまでこのページは待機します。",
+	"accounts.account.simklSignOut": "Simkl からサインアウト",
+	"accounts.account.simklSignedIn": "Simkl にサインインしました",
+	"accounts.account.simklSignedOut": "Simkl からサインアウトしました",
+	"accounts.account.simklExpired": "コードの有効期限が切れました。最初からやり直してください。",
+	"accounts.account.simklSignedInState": "Simkl にサインインしました"
 }

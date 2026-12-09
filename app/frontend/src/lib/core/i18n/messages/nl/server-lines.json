@@ -2537,5 +2537,13 @@
 	"server.requests.link-your-jellyfin-or-emby-account": "koppel eerst je Jellyfin- of Emby-account",
 	"server.requests.the-owner-has-not-added-a": "de eigenaar heeft geen Trakt-app toegevoegd onder Instellingen > Externe lijsten",
 	"server.requests.your-account-may-not-use-trakt": "je account mag Trakt hier niet gebruiken",
-	"server.requests.only-the-owner-signs-in-with": "Hier meldt alleen de eigenaar zich aan bij Trakt. Meld je aan met je eigen Trakt onder Mijn account."
+	"server.requests.only-the-owner-signs-in-with": "Hier meldt alleen de eigenaar zich aan bij Trakt. Meld je aan met je eigen Trakt onder Mijn account.",
+	"server.requests.send-key-simkl-app-client-id": "stuur {\"key\": \"<Simkl app client id>\"}",
+	"server.requests.the-owner-has-not-added-a-2": "de eigenaar heeft geen Simkl-app toegevoegd onder Instellingen > Externe lijsten",
+	"server.requests.your-account-may-not-use-simkl": "je account mag Simkl hier niet gebruiken",
+	"server.metadata.add-your-simkl-app-s-client": "voeg eerst de client id van je Simkl-app toe",
+	"server.metadata.start-the-simkl-sign-in-first": "start eerst het aanmelden bij Simkl",
+	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl heeft de aanmelding beëindigd; meld je opnieuw aan bij Simkl onder Mijn account",
+	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl heeft de client id van de Simkl-app geweigerd; controleer die onder Instellingen > Externe lijsten",
+	"server.metadata.simkl-is-not-answering-right-now": "Simkl antwoordt nu niet; probeer het zo opnieuw"
 }

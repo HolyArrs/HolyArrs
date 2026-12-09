@@ -87,7 +87,14 @@ func (l *Linker) ReadWatchHistory(ctx context.Context) error {
 	if err := keepTraktWatchState(ctx, l.Store, trakt); err != nil {
 		return err
 	}
-	if len(ms) == 0 && len(trakt) == 0 {
+	simkl, err := l.Simkl.Readers(ctx)
+	if err != nil {
+		return err
+	}
+	if err := keepSimklWatchState(ctx, l.Store, simkl); err != nil {
+		return err
+	}
+	if len(ms) == 0 && len(trakt) == 0 && len(simkl) == 0 {
 		return nil
 	}
 	keys, err := mediafiles.TitlesBySourceID(ctx, l.Store.Read())
@@ -127,6 +134,15 @@ func (l *Linker) ReadWatchHistory(ctx context.Context) error {
 			}
 			log.Printf("media servers: Trakt (person %d): watch history: %v", person, err)
 			errs = append(errs, fmt.Errorf("Trakt: %w", err))
+		}
+	}
+	for _, person := range simkl {
+		if err := l.readSimklHistory(ctx, person, keys); err != nil {
+			if ctx.Err() != nil {
+				return ctx.Err()
+			}
+			log.Printf("media servers: Simkl (person %d): watch history: %v", person, err)
+			errs = append(errs, fmt.Errorf("Simkl: %w", err))
 		}
 	}
 	return errors.Join(errs...)

@@ -96,5 +96,10 @@
 	"settings.outsideLists.traktSignedIn": "已登录 Trakt",
 	"settings.outsideLists.traktSignedOut": "已退出 Trakt",
 	"settings.outsideLists.traktClientSecretLabel": "Client secret（仅当你的 Trakt 应用有时）",
-	"settings.outsideLists.traktOwnerOnly": "这里只有所有者登录 Trakt。请在<a>我的账号</a>中登录你自己的 Trakt。"
+	"settings.outsideLists.traktOwnerOnly": "这里只有所有者登录 Trakt。请在<a>我的账号</a>中登录你自己的 Trakt。",
+	"settings.outsideLists.simklKey": "Simkl 密钥",
+	"settings.outsideLists.simklKeySaved": "Simkl 密钥已保存",
+	"settings.outsideLists.simklInfo": "Simkl 列表需要你在 simkl.com 上创建的 Simkl 应用的 Client ID。它会加密保存，不再完整显示。",
+	"settings.outsideLists.pasteSimklKey": "粘贴你的 Simkl API 密钥",
+	"settings.outsideLists.replaceSimklKey": "替换 Simkl 密钥"
 }

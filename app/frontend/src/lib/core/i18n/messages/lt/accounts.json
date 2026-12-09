@@ -468,5 +468,17 @@
 	"accounts.account.traktSignedIn": "Prisijungta prie Trakt",
 	"accounts.account.traktSignedOut": "Atsijungta nuo Trakt",
 	"accounts.account.traktDenied": "Prisijungimas prie Trakt atmestas.",
-	"accounts.account.traktExpired": "Kodo galiojimas baigėsi. Pradėkite iš naujo."
+	"accounts.account.traktExpired": "Kodo galiojimas baigėsi. Pradėkite iš naujo.",
+	"accounts.account.simkl": "Simkl",
+	"accounts.account.simklDesc": "Prisijunkite savo Simkl paskyra, kad perkeltumėte tai, ką ten žiūrite.",
+	"accounts.account.simklBringIn": "Perkelti tai, ką žiūriu kitur",
+	"accounts.account.simklBringInHint": "Tai, ką žiūrėjote Simkl, jūsų bibliotekoje rodoma kaip pažiūrėta.",
+	"accounts.account.simklNotSignedIn": "Neprisijungta prie Simkl",
+	"accounts.account.simklSignIn": "Prisijungti su Simkl",
+	"accounts.account.simklDeviceSteps": "Bet kuriame įrenginyje atidarykite <a>{url}</a> ir įveskite <code>{code}</code>. Šis puslapis laukia, kol patvirtinsite.",
+	"accounts.account.simklSignOut": "Atsijungti nuo Simkl",
+	"accounts.account.simklSignedIn": "Prisijungta prie Simkl",
+	"accounts.account.simklSignedOut": "Atsijungta nuo Simkl",
+	"accounts.account.simklExpired": "Kodo galiojimas baigėsi. Pradėkite iš naujo.",
+	"accounts.account.simklSignedInState": "Prisijungta prie Simkl"
 }

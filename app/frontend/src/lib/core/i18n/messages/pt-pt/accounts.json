@@ -468,5 +468,17 @@
 	"accounts.account.traktSignedIn": "Sessão iniciada no Trakt",
 	"accounts.account.traktSignedOut": "Sessão terminada no Trakt",
 	"accounts.account.traktDenied": "O início de sessão no Trakt foi recusado.",
-	"accounts.account.traktExpired": "O código expirou. Comece de novo."
+	"accounts.account.traktExpired": "O código expirou. Comece de novo.",
+	"accounts.account.simkl": "Simkl",
+	"accounts.account.simklDesc": "Inicie sessão com a sua própria conta Simkl para trazer o que lá vê.",
+	"accounts.account.simklBringIn": "Trazer o que vejo noutros sítios",
+	"accounts.account.simklBringInHint": "O que viu no Simkl aparece como visto na sua biblioteca.",
+	"accounts.account.simklNotSignedIn": "Sem sessão iniciada no Simkl",
+	"accounts.account.simklSignIn": "Iniciar sessão com o Simkl",
+	"accounts.account.simklDeviceSteps": "Em qualquer dispositivo, abra <a>{url}</a> e introduza <code>{code}</code>. Esta página espera até aprovar.",
+	"accounts.account.simklSignOut": "Terminar sessão no Simkl",
+	"accounts.account.simklSignedIn": "Sessão iniciada no Simkl",
+	"accounts.account.simklSignedOut": "Sessão terminada no Simkl",
+	"accounts.account.simklExpired": "O código expirou. Comece de novo.",
+	"accounts.account.simklSignedInState": "Sessão iniciada no Simkl"
 }

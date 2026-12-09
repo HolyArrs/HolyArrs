@@ -468,5 +468,17 @@
 	"accounts.account.traktSignedIn": "Влязохте в Trakt",
 	"accounts.account.traktSignedOut": "Излязохте от Trakt",
 	"accounts.account.traktDenied": "Входът в Trakt беше отказан.",
-	"accounts.account.traktExpired": "Кодът изтече. Започнете отначало."
+	"accounts.account.traktExpired": "Кодът изтече. Започнете отначало.",
+	"accounts.account.simkl": "Simkl",
+	"accounts.account.simklDesc": "Влезте със собствения си акаунт в Simkl, за да пренесете какво гледате там.",
+	"accounts.account.simklBringIn": "Пренасяй какво гледам другаде",
+	"accounts.account.simklBringInHint": "Каквото сте гледали в Simkl, се показва като гледано във вашата библиотека.",
+	"accounts.account.simklNotSignedIn": "Не сте влезли в Simkl",
+	"accounts.account.simklSignIn": "Вход с Simkl",
+	"accounts.account.simklDeviceSteps": "На което и да е устройство отворете <a>{url}</a> и въведете <code>{code}</code>. Тази страница чака, докато одобрите.",
+	"accounts.account.simklSignOut": "Изход от Simkl",
+	"accounts.account.simklSignedIn": "Влязохте в Simkl",
+	"accounts.account.simklSignedOut": "Излязохте от Simkl",
+	"accounts.account.simklExpired": "Кодът изтече. Започнете отначало.",
+	"accounts.account.simklSignedInState": "Влязохте в Simkl"
 }

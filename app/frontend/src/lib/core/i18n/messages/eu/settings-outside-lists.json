@@ -96,5 +96,10 @@
 	"settings.outsideLists.traktSignedIn": "Trakt saioa hasita",
 	"settings.outsideLists.traktSignedOut": "Trakt saioa amaituta",
 	"settings.outsideLists.traktClientSecretLabel": "Client secret (zure Trakt aplikazioak badu soilik)",
-	"settings.outsideLists.traktOwnerOnly": "Hemen jabeak bakarrik hasten du saioa Trakt-en. Hasi saioa zure Trakt-ekin <a>Nire kontua</a> atalean."
+	"settings.outsideLists.traktOwnerOnly": "Hemen jabeak bakarrik hasten du saioa Trakt-en. Hasi saioa zure Trakt-ekin <a>Nire kontua</a> atalean.",
+	"settings.outsideLists.simklKey": "Simkl gakoa",
+	"settings.outsideLists.simklKeySaved": "Simkl gakoa gorde da",
+	"settings.outsideLists.simklInfo": "Simkl zerrendek simkl.com-n sortzen duzun Simkl aplikazio baten Client ID-a behar dute. Zifratuta gordetzen da eta ez da inoiz osorik erakutsiko berriro.",
+	"settings.outsideLists.pasteSimklKey": "Itsatsi zure Simkl API gakoa",
+	"settings.outsideLists.replaceSimklKey": "Ordeztu Simkl gakoa"
 }

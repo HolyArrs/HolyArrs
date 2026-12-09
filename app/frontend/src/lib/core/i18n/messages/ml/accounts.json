@@ -468,5 +468,17 @@
 	"accounts.account.traktSignedIn": "Trakt-ൽ സൈൻ ഇൻ ചെയ്തു",
 	"accounts.account.traktSignedOut": "Trakt-ൽ നിന്ന് സൈൻ ഔട്ട് ചെയ്തു",
 	"accounts.account.traktDenied": "Trakt സൈൻ ഇൻ നിരസിച്ചു.",
-	"accounts.account.traktExpired": "കോഡിന്റെ സമയം കഴിഞ്ഞു. വീണ്ടും തുടങ്ങുക."
+	"accounts.account.traktExpired": "കോഡിന്റെ സമയം കഴിഞ്ഞു. വീണ്ടും തുടങ്ങുക.",
+	"accounts.account.simkl": "Simkl",
+	"accounts.account.simklDesc": "അവിടെ കാണുന്നത് കൊണ്ടുവരാൻ നിങ്ങളുടെ സ്വന്തം Simkl അക്കൗണ്ടിൽ സൈൻ ഇൻ ചെയ്യുക.",
+	"accounts.account.simklBringIn": "മറ്റിടങ്ങളിൽ കാണുന്നത് കൊണ്ടുവരിക",
+	"accounts.account.simklBringInHint": "Simkl-ൽ കണ്ടത് നിങ്ങളുടെ ലൈബ്രറിയിൽ കണ്ടതായി കാണിക്കും.",
+	"accounts.account.simklNotSignedIn": "Simkl-ൽ സൈൻ ഇൻ ചെയ്തിട്ടില്ല",
+	"accounts.account.simklSignIn": "Simkl ഉപയോഗിച്ച് സൈൻ ഇൻ",
+	"accounts.account.simklDeviceSteps": "ഏതെങ്കിലും ഉപകരണത്തിൽ <a>{url}</a> തുറന്ന് <code>{code}</code> നൽകുക. നിങ്ങൾ അംഗീകരിക്കുന്നത് വരെ ഈ പേജ് കാത്തിരിക്കും.",
+	"accounts.account.simklSignOut": "Simkl-ൽ നിന്ന് സൈൻ ഔട്ട്",
+	"accounts.account.simklSignedIn": "Simkl-ൽ സൈൻ ഇൻ ചെയ്തു",
+	"accounts.account.simklSignedOut": "Simkl-ൽ നിന്ന് സൈൻ ഔട്ട് ചെയ്തു",
+	"accounts.account.simklExpired": "കോഡിന്റെ സമയം കഴിഞ്ഞു. വീണ്ടും തുടങ്ങുക.",
+	"accounts.account.simklSignedInState": "Simkl-ൽ സൈൻ ഇൻ ചെയ്തു"
 }

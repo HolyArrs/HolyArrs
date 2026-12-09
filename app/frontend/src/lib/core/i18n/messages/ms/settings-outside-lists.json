@@ -96,5 +96,10 @@
 	"settings.outsideLists.traktSignedIn": "Sudah log masuk ke Trakt",
 	"settings.outsideLists.traktSignedOut": "Sudah log keluar daripada Trakt",
 	"settings.outsideLists.traktClientSecretLabel": "Client secret (hanya jika apl Trakt anda ada satu)",
-	"settings.outsideLists.traktOwnerOnly": "Di sini hanya pemilik yang log masuk ke Trakt. Log masuk dengan Trakt anda sendiri di <a>Akaun saya</a>."
+	"settings.outsideLists.traktOwnerOnly": "Di sini hanya pemilik yang log masuk ke Trakt. Log masuk dengan Trakt anda sendiri di <a>Akaun saya</a>.",
+	"settings.outsideLists.simklKey": "Kunci Simkl",
+	"settings.outsideLists.simklKeySaved": "Kunci Simkl disimpan",
+	"settings.outsideLists.simklInfo": "Senarai Simkl memerlukan Client ID apl Simkl yang anda buat di simkl.com. Ia disimpan dengan penyulitan dan tidak dipaparkan lagi sepenuhnya.",
+	"settings.outsideLists.pasteSimklKey": "Tampal kunci API Simkl anda",
+	"settings.outsideLists.replaceSimklKey": "Ganti kunci Simkl"
 }

@@ -2537,5 +2537,13 @@
 	"server.requests.link-your-jellyfin-or-emby-account": "เชื่อมบัญชี Jellyfin หรือ Emby ของคุณก่อน",
 	"server.requests.the-owner-has-not-added-a": "เจ้าของยังไม่ได้เพิ่มแอป Trakt ในการตั้งค่า > รายการภายนอก",
 	"server.requests.your-account-may-not-use-trakt": "บัญชีของคุณใช้ Trakt ที่นี่ไม่ได้",
-	"server.requests.only-the-owner-signs-in-with": "ที่นี่มีแค่เจ้าของที่ลงชื่อเข้าใช้ Trakt ลงชื่อเข้าใช้ Trakt ของคุณเองได้ที่ บัญชีของฉัน"
+	"server.requests.only-the-owner-signs-in-with": "ที่นี่มีแค่เจ้าของที่ลงชื่อเข้าใช้ Trakt ลงชื่อเข้าใช้ Trakt ของคุณเองได้ที่ บัญชีของฉัน",
+	"server.requests.send-key-simkl-app-client-id": "ส่ง {\"key\": \"<Simkl app client id>\"}",
+	"server.requests.the-owner-has-not-added-a-2": "เจ้าของยังไม่ได้เพิ่มแอป Simkl ในการตั้งค่า > รายการภายนอก",
+	"server.requests.your-account-may-not-use-simkl": "บัญชีของคุณใช้ Simkl ที่นี่ไม่ได้",
+	"server.metadata.add-your-simkl-app-s-client": "เพิ่ม client id ของแอป Simkl ของคุณก่อน",
+	"server.metadata.start-the-simkl-sign-in-first": "เริ่มลงชื่อเข้าใช้ Simkl ก่อน",
+	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl ยุติการลงชื่อเข้าใช้แล้ว ลงชื่อเข้าใช้ Simkl อีกครั้งที่บัญชีของฉัน",
+	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl ไม่รับ client id ของแอป Simkl ตรวจสอบได้ที่การตั้งค่า > รายการภายนอก",
+	"server.metadata.simkl-is-not-answering-right-now": "Simkl ไม่ตอบในตอนนี้ ลองใหม่อีกครั้งในอีกสักครู่"
 }

@@ -468,5 +468,17 @@
 	"accounts.account.traktSignedIn": "מחובר ל־Trakt",
 	"accounts.account.traktSignedOut": "מנותק מ־Trakt",
 	"accounts.account.traktDenied": "ההתחברות ל־Trakt נדחתה.",
-	"accounts.account.traktExpired": "תוקף הקוד פג. התחל מחדש."
+	"accounts.account.traktExpired": "תוקף הקוד פג. התחל מחדש.",
+	"accounts.account.simkl": "Simkl",
+	"accounts.account.simklDesc": "התחברו עם חשבון Simkl משלכם כדי להביא את מה שאתם צופים בו שם.",
+	"accounts.account.simklBringIn": "להביא את מה שאני צופה בו במקומות אחרים",
+	"accounts.account.simklBringInHint": "מה שצפיתם בו ב-Simkl מוצג כנצפה בספרייה שלכם.",
+	"accounts.account.simklNotSignedIn": "לא מחובר ל-Simkl",
+	"accounts.account.simklSignIn": "התחברות עם Simkl",
+	"accounts.account.simklDeviceSteps": "בכל מכשיר, פתח את <a>{url}</a> והזן את <code>{code}</code>. הדף הזה ממתין עד שתאשר.",
+	"accounts.account.simklSignOut": "התנתקות מ־Simkl",
+	"accounts.account.simklSignedIn": "מחובר ל־Simkl",
+	"accounts.account.simklSignedOut": "מנותק מ־Simkl",
+	"accounts.account.simklExpired": "תוקף הקוד פג. התחל מחדש.",
+	"accounts.account.simklSignedInState": "מחובר ל־Simkl"
 }

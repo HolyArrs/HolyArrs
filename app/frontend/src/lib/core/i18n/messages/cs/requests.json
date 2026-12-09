@@ -633,5 +633,7 @@
 	"requests.add.mainFolder": "Stejná složka jako hlavní kopie",
 	"requests.add.pickInGroup": "Skupina úložišť {group} je nastavená na ruční výběr: vyberte jednu z jejích složek.",
 	"requests.add.autoGoes": "Půjde do {folder} ({group}).",
-	"requests.add.autoNone": "Žádná skupina úložišť teď nemá složku s místem."
+	"requests.add.autoNone": "Žádná skupina úložišť teď nemá složku s místem.",
+	"requests.lists.simkl": "Seznam Simkl",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }
