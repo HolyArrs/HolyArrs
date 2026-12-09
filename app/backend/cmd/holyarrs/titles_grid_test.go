@@ -88,7 +88,10 @@ func checkGrid(t *testing.T, srv *httptest.Server, count int) {
 			t.Fatalf("title %d: %d versions in grid, %d in full", i, len(gv), len(fv))
 		}
 		for j := range fv {
-			if !bytes.Equal(fv[j]["label"], gv[j]["label"]) || len(gv[j]) > 3 {
+			if !bytes.Equal(fv[j]["library_folder_id"], gv[j]["library_folder_id"]) {
+				t.Errorf("title %d version %d: grid folder %s, full folder %s", i, j, gv[j]["library_folder_id"], fv[j]["library_folder_id"])
+			}
+			if !bytes.Equal(fv[j]["label"], gv[j]["label"]) || len(gv[j]) > 4 {
 				t.Errorf("title %d version %d: grid %v, full label %s", i, j, gv[j], fv[j]["label"])
 			}
 		}
@@ -99,7 +102,7 @@ func checkGrid(t *testing.T, srv *httptest.Server, count int) {
 			t.Fatalf("title %d: %d slots in grid, %d in full", i, len(gs), len(fs))
 		}
 		for j := range fs {
-			for _, k := range []string{"id", "state", "state_label", "reason", "download"} {
+			for _, k := range []string{"id", "version_id", "state", "state_label", "reason", "download"} {
 				if !bytes.Equal(fs[j][k], gs[j][k]) {
 					t.Errorf("title %d slot %d key %s: full %s, grid %s", i, j, k, fs[j][k], gs[j][k])
 				}

@@ -1,0 +1,10 @@
+{
+	"settings.home.advanced": "Avanzado",
+	"settings.home.page": "{group} · página",
+	"settings.home.title": "Configuración",
+	"settings.home.search": "Buscar configuración",
+	"settings.home.matching": "Opciones que coinciden",
+	"settings.home.noMatch": "Ninguna opción coincide",
+	"settings.home.noMatchText": "Prueba con otra palabra, como carpeta, clave o contraseña.",
+	"settings.home.clear": "Borrar la búsqueda"
+}

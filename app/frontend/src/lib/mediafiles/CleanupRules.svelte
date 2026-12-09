@@ -126,7 +126,7 @@
 					<li class="rule" data-testid="cleanup-rule">
 						<div class="head">
 							<b class="name">{r.name}</b>
-							<span class="chip {r.state}">{stateWord(r.state)}</span>
+							<span class="chip {r.state === 'on' ? 'ok' : ''}">{stateWord(r.state)}</span>
 						</div>
 						<p class="xs muted">{ruleLine(r)}</p>
 						<div class="acts">
@@ -232,8 +232,7 @@
 	.rule { border: 1px solid var(--line); border-radius: var(--r-2, 10px); padding: var(--s-3); display: grid; gap: var(--s-2); min-width: 0; }
 	.head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); min-width: 0; }
 	.name { overflow-wrap: anywhere; min-width: 0; }
-	.chip { flex: none; font-size: 12px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); }
-	.chip.on { border-color: var(--ok, currentColor); }
+	.chip { flex: none; }
 	.acts { display: flex; flex-wrap: wrap; gap: var(--s-2); }
 	.editor { display: grid; gap: var(--s-3); min-width: 0; }
 	.row-f { display: grid; gap: 4px; min-width: 0; }

@@ -97,6 +97,7 @@
 		settled = true,
 		byline,
 		actions: actionRow,
+		trailerFirst = false,
 		ratings = true,
 		showFacts = true,
 		tagline
@@ -125,6 +126,8 @@
 		settled?: boolean;
 		byline?: Snippet;
 		actions?: Snippet;
+		/** The trailer leads as the white main button, before the row (as on the Explore banner). */
+		trailerFirst?: boolean;
 		ratings?: boolean;
 		showFacts?: boolean;
 		tagline?: string | null;
@@ -288,8 +291,10 @@
 			{#if status}<StatusPill kind={status} {percent} label={statusLabel} on="art" />{/if}
 		{/snippet}
 		{#snippet actions()}
+			{@const lead = trailerFirst && kind && tmdb && videos?.length}
+			{#if lead}<ActionButton icon="play" label={t('ui.titleHero.playTheTrailer')} caption={t('ui.titleHero.trailer')} primary class="lead" onclick={playTrailer} busy={opening} data-testid="hero-trailer" data-off-while-playing />{/if}
 			{@render actionRow?.()}
-			{#if kind && tmdb && videos?.length}
+			{#if !lead && kind && tmdb && videos?.length}
 				<ActionButton icon="play" label={t('ui.titleHero.playTheTrailer')} caption={t('ui.titleHero.trailer')} pill={still} onclick={playTrailer} busy={opening} data-testid="hero-trailer" data-off-while-playing />
 			{/if}
 		{/snippet}
@@ -323,4 +328,6 @@
 	.story { max-width: 72ch; margin: var(--s-5) 0 0; font: 400 16px/1.55 var(--font-ui); color: var(--text); }
 	/* 44px keeps the member control a comfortable touch target */
 	.status-line { margin-top: var(--s-4); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; font: 500 15px/1.4 var(--font-ui); color: var(--text-muted); }
+	/* Phones: a leading trailer shares one row with the round buttons, as on Apple TV. */
+	@media (max-width: 767px) { :global(html .ui-billboard .actions .ui-act.primary.lead) { flex: 1 1 0; min-width: 0; } }
 </style>

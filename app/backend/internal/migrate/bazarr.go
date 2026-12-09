@@ -215,7 +215,7 @@ func (bazarrReader) sites(cfg map[string]any, out *SubtitleSetup) {
 		out.Providers = append(out.Providers, p)
 	}
 	d := map[string]any{}
-	for _, k := range []string{"serie_default_profile", "movie_default_profile", "serie_default_enabled", "movie_default_enabled", "use_embedded_subs", "adaptive_searching"} {
+	for _, k := range []string{"serie_default_profile", "movie_default_profile", "serie_default_enabled", "movie_default_enabled", "use_embedded_subs", "adaptive_searching", "use_sonarr", "use_radarr"} {
 		if v, ok := cfg["general."+k]; ok {
 			d[k] = v
 		}

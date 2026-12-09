@@ -1,0 +1,15 @@
+{
+	"settings.layout.settings": "ക്രമീകരണങ്ങൾ",
+	"settings.layout.home": "ഹോം",
+	"settings.layout.sections": "ക്രമീകരണ വിഭാഗങ്ങൾ",
+	"settings.layout.needsAttention": "ശ്രദ്ധ വേണം",
+	"settings.layout.needsAttentionLower": "ശ്രദ്ധ വേണം",
+	"settings.layout.blocked": "നിങ്ങൾക്ക് ഇത് മാറ്റാനാകില്ല",
+	"settings.layout.backToSettings": "ക്രമീകരണങ്ങളിലേക്ക് മടങ്ങുക",
+	"settings.layout.setPasswordFirst": "ആദ്യം ഒരു പാസ്‌വേഡ് സജ്ജമാക്കുക",
+	"settings.layout.setPasswordDesc": "കീകൾ, പാസ്‌വേഡുകൾ, ആളുകൾ, ബാക്കപ്പുകൾ എന്നിവയ്ക്ക് HolyArrs പാസ്‌വേഡ് വേണം. നിങ്ങൾക്ക് ഇതുവരെ ഒന്നില്ല.",
+	"settings.layout.setPasswordLabel": "പാസ്‌വേഡ് സജ്ജമാക്കുക",
+	"settings.layout.signInAgainTitle": "ആദ്യം വീണ്ടും സൈൻ ഇൻ ചെയ്യുക",
+	"settings.layout.confirmPasswordLabel": "പാസ്‌വേഡ് സ്ഥിരീകരിക്കുക",
+	"settings.layout.confirmPasswordDesc": "കീകൾ, പാസ്‌വേഡുകൾ, ആളുകൾ, ബാക്കപ്പുകൾ എന്നിവയ്ക്ക് നിങ്ങളുടെ പാസ്‌വേഡ് വേണം. 10 മിനിറ്റ് സാധുവാണ്."
+}

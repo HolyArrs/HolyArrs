@@ -286,6 +286,7 @@ The Auth column is the permission a caller needs, as pinned in the snapshot. The
 | POST | `/api/v1/downloads/matches/run` | manage_library |  |
 | POST | `/api/v1/downloads/matches/{id}/pick` | manage_library |  |
 | POST | `/api/v1/downloads/pause-all` | manage_library |  |
+| POST | `/api/v1/downloads/refresh` | signed_in |  |
 | POST | `/api/v1/downloads/resume-all` | manage_library |  |
 | GET | `/api/v1/downloads/view` | signed_in |  |
 | POST | `/api/v1/downloads/{id}/cancel-removal` | manage_library |  |
@@ -756,6 +757,7 @@ The Auth column is the permission a caller needs, as pinned in the snapshot. The
 | POST | `/api/v1/plugins/{id}/dev-install` | owner |  |
 | POST | `/api/v1/plugins/{id}/install` | owner |  |
 | PUT | `/api/v1/plugins/{id}/owner-hosts` | owner |  |
+| POST | `/api/v1/plugins/{id}/remote/funnel` | owner |  |
 | POST | `/api/v1/plugins/{id}/remote/name` | owner |  |
 | POST | `/api/v1/plugins/{id}/remote/signout` | owner |  |
 | GET | `/api/v1/plugins/{id}/remote/status` | owner | Remote access for any plugin the owner granted network.forward. |
