@@ -26,6 +26,8 @@
 	"settings.sources.newest": "ഏറ്റവും പുതിയ ലിസ്റ്റ്",
 	"settings.sources.auto": "സ്വയം തിരയലുകൾ",
 	"settings.sources.hand": "റിലീസ് തിരഞ്ഞെടുക്കുക",
+	"settings.sources.onlyIfEmpty": "മറ്റുള്ളവ ഒന്നും കണ്ടെത്താത്തപ്പോൾ മാത്രം",
+	"settings.sources.onlyIfEmptyHint": "മറ്റുള്ളവ എടുക്കാൻ ഒന്നും കണ്ടെത്താത്തപ്പോൾ മാത്രമേ തിരയലുകൾ ഇതിനോട് ചോദിക്കൂ. ചെറിയ ദിവസ പരിധിക്ക് നല്ലത്.",
 	"settings.sources.media": "മീഡിയ",
 	"settings.sources.movies": "സിനിമകൾ",
 	"settings.sources.tvShows": "ടിവി ഷോകൾ",

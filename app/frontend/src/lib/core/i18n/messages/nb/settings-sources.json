@@ -26,6 +26,8 @@
   "settings.sources.newest": "Nyeste-liste",
   "settings.sources.auto": "Automatiske søk",
   "settings.sources.hand": "Velg en utgivelse",
+	"settings.sources.onlyIfEmpty": "Bare når de andre ikke finner noe",
+	"settings.sources.onlyIfEmptyHint": "Søk spør denne bare når de andre ikke finner noe å hente. Bra ved en liten dagsgrense.",
   "settings.sources.media": "Medier",
   "settings.sources.movies": "Filmer",
   "settings.sources.tvShows": "TV-serier",

@@ -26,6 +26,8 @@
 	"settings.sources.newest": "Lista dos mais novos",
 	"settings.sources.auto": "Pesquisas automáticas",
 	"settings.sources.hand": "Escolher um lançamento",
+	"settings.sources.onlyIfEmpty": "Só quando as outras não encontram nada",
+	"settings.sources.onlyIfEmptyHint": "As pesquisas só consultam esta quando as outras não encontram nada para transferir. Bom para um limite diário pequeno.",
 	"settings.sources.media": "Multimédia",
 	"settings.sources.movies": "Filmes",
 	"settings.sources.tvShows": "Séries",

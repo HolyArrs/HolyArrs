@@ -26,6 +26,8 @@
 	"settings.sources.newest": "सबसे नई सूची",
 	"settings.sources.auto": "अपने-आप होने वाली खोज",
 	"settings.sources.hand": "रिलीज़ ख़ुद चुनें",
+	"settings.sources.onlyIfEmpty": "सिर्फ़ जब बाकी कुछ न खोज पाएँ",
+	"settings.sources.onlyIfEmptyHint": "खोज में इससे तभी पूछा जाता है जब बाकी को लेने लायक कुछ नहीं मिलता। छोटी दैनिक सीमा के लिए अच्छा।",
 	"settings.sources.media": "मीडिया",
 	"settings.sources.movies": "फ़िल्में",
 	"settings.sources.tvShows": "टीवी शो",

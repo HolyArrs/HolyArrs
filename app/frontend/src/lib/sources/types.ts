@@ -75,6 +75,8 @@ export interface SourceView {
 	min_seeders: number | null;
 	limits: SourceLimits;
 	tags?: string[];
+	// only_if_empty: asked for movies and shows only when the others find nothing.
+	only_if_empty?: boolean;
 	// multi_languages: language codes a MULTi release carries on this Source.
 	multi_languages?: string[];
 	// no_language_languages: language codes a release here carries when its name shows none.

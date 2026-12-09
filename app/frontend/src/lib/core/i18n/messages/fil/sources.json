@@ -87,6 +87,7 @@
 	"sources.uses.feed": "listahan ng pinakabago",
 	"sources.uses.hand": "manu-manong paghahanap",
 	"sources.uses.none": "hindi ginagamit",
+	"sources.uses.onlyIfEmpty": "kapag walang nahanap ang iba",
 	"sources.bridge.removeTitle": "Alisin ang {name}?",
 	"sources.bridge.find": "Hanapin ang {name} sa network ko",
 	"sources.bridge.noneFound": "Walang {name} na sumagot sa network mo.",

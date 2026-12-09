@@ -26,6 +26,8 @@
 	"settings.sources.newest": "Lista più recente",
 	"settings.sources.auto": "Ricerche automatiche",
 	"settings.sources.hand": "Scegli una release",
+	"settings.sources.onlyIfEmpty": "Solo quando le altre non trovano nulla",
+	"settings.sources.onlyIfEmptyHint": "Le ricerche interrogano questa solo quando le altre non trovano nulla da prendere. Utile con un piccolo limite giornaliero.",
 	"settings.sources.media": "Contenuti",
 	"settings.sources.movies": "Film",
 	"settings.sources.tvShows": "Serie",

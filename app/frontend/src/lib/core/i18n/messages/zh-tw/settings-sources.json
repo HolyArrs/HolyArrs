@@ -26,6 +26,8 @@
 	"settings.sources.newest": "最新清單",
 	"settings.sources.auto": "自動搜尋",
 	"settings.sources.hand": "手動選資源",
+	"settings.sources.onlyIfEmpty": "僅當其他來源找不到時",
+	"settings.sources.onlyIfEmptyHint": "只有其他來源找不到可下載的內容時，搜尋才會詢問它。適合每日額度較少的情況。",
 	"settings.sources.media": "媒體",
 	"settings.sources.movies": "電影",
 	"settings.sources.tvShows": "影集",

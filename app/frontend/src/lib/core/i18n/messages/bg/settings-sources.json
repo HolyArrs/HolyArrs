@@ -26,6 +26,8 @@
 	"settings.sources.newest": "Най-нов списък",
 	"settings.sources.auto": "Автоматични търсения",
 	"settings.sources.hand": "Избор на релийз",
+	"settings.sources.onlyIfEmpty": "Само когато другите не намерят нищо",
+	"settings.sources.onlyIfEmptyHint": "Търсенията питат този само когато другите не намерят нищо подходящо. Удобно при малък дневен лимит.",
 	"settings.sources.media": "Медия",
 	"settings.sources.movies": "Филми",
 	"settings.sources.tvShows": "Сериали",

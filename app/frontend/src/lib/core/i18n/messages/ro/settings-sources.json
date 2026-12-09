@@ -26,6 +26,8 @@
 	"settings.sources.newest": "Lista celor mai noi",
 	"settings.sources.auto": "Căutări automate",
 	"settings.sources.hand": "Alege o lansare",
+	"settings.sources.onlyIfEmpty": "Doar când celelalte nu găsesc nimic",
+	"settings.sources.onlyIfEmptyHint": "Căutările o întreabă pe aceasta doar când celelalte nu găsesc nimic de luat. Util pentru o limită zilnică mică.",
 	"settings.sources.media": "Media",
 	"settings.sources.movies": "Filme",
 	"settings.sources.tvShows": "Seriale",

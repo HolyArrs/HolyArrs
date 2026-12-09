@@ -38,6 +38,7 @@ export interface SourceForm {
 	proxy_password: string;
 	proxy_allow_local_network: boolean;
 	tags: string[];
+	only_if_empty: boolean;
 	// multi_languages: what MULTi means on this Source, as typed ("fr, en").
 	multi_languages: string;
 	// no_language_languages: the audio languages a release here carries when its name shows none, as typed ("uk").
@@ -72,11 +73,12 @@ export function ms(n: number | null | undefined): string {
 	return `${(n / 1000).toFixed(1)} s`;
 }
 
-export function uses(s: Pick<SourceView, 'use_for'>): string {
+export function uses(s: Pick<SourceView, 'use_for' | 'only_if_empty'>): string {
 	const out: string[] = [];
 	if (s.use_for?.feed) out.push(t('sources.uses.feed'));
 	if (s.use_for?.auto_search) out.push(t('sources.uses.auto'));
 	if (s.use_for?.hand_search) out.push(t('sources.uses.hand'));
+	if (s.only_if_empty && (s.use_for?.auto_search || s.use_for?.hand_search)) out.push(t('sources.uses.onlyIfEmpty'));
 	return out.length ? out.join(' · ') : t('sources.uses.none');
 }
 
@@ -94,6 +96,7 @@ export function emptyForm(): SourceForm {
 		feed: true,
 		auto_search: true,
 		hand_search: true,
+		only_if_empty: false,
 		kinds: ['movie', 'tv', 'music'],
 		min_seeders: 1,
 		freeleech_only: false,
@@ -133,6 +136,7 @@ export function formFrom(s: SourceView): SourceForm {
 		feed: s.use_for?.feed ?? false,
 		auto_search: s.use_for?.auto_search ?? false,
 		hand_search: s.use_for?.hand_search ?? false,
+		only_if_empty: s.only_if_empty ?? false,
 		kinds: s.kinds ?? [],
 		min_seeders: s.min_seeders ?? 0,
 		freeleech_only: s.limits?.freeleech_only ?? false,
@@ -209,6 +213,7 @@ export function formBody(f: SourceForm): Record<string, unknown> {
 		url: f.url.trim(),
 		api_key: f.api_key,
 		use_for: { feed: f.feed, auto_search: rss ? false : f.auto_search, hand_search: rss ? false : f.hand_search },
+		only_if_empty: rss ? false : f.only_if_empty,
 		kinds: f.kinds,
 		min_seeders: f.protocol === 'torrent' ? Number(f.min_seeders) || 0 : 0,
 		priority: Number(f.priority) || 25,

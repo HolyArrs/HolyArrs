@@ -26,6 +26,8 @@
 	"settings.sources.newest": "فهرست جدیدترین‌ها",
 	"settings.sources.auto": "جستجوهای خودکار",
 	"settings.sources.hand": "انتخاب ریلیز",
+	"settings.sources.onlyIfEmpty": "فقط وقتی بقیه چیزی پیدا نکنند",
+	"settings.sources.onlyIfEmptyHint": "جست‌وجوها فقط وقتی بقیه چیز مناسبی پیدا نکنند از این یکی می‌پرسند. برای سقف روزانهٔ کم مناسب است.",
 	"settings.sources.media": "رسانه",
 	"settings.sources.movies": "فیلم‌ها",
 	"settings.sources.tvShows": "سریال‌ها",

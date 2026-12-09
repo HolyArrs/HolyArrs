@@ -26,6 +26,8 @@
 	"settings.sources.newest": "Newest list",
 	"settings.sources.auto": "Automatic searches",
 	"settings.sources.hand": "Choose a release",
+	"settings.sources.onlyIfEmpty": "Only when the others find nothing",
+	"settings.sources.onlyIfEmptyHint": "Searches ask this one only when the others find nothing to take. Good for a small daily limit.",
 	"settings.sources.media": "Media",
 	"settings.sources.movies": "Movies",
 	"settings.sources.tvShows": "TV shows",

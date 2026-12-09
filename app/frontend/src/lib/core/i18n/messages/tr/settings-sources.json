@@ -26,6 +26,8 @@
 	"settings.sources.newest": "En yeniler listesi",
 	"settings.sources.auto": "Otomatik aramalar",
 	"settings.sources.hand": "Sürüm adayı seç",
+	"settings.sources.onlyIfEmpty": "Yalnızca diğerleri bir şey bulamazsa",
+	"settings.sources.onlyIfEmptyHint": "Aramalar buna yalnızca diğerleri alınacak bir şey bulamazsa sorar. Günlük sınır küçükse işe yarar.",
 	"settings.sources.media": "Medya",
 	"settings.sources.movies": "Filmler",
 	"settings.sources.tvShows": "Diziler",

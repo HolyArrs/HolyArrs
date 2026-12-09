@@ -87,6 +87,7 @@
 	"sources.uses.feed": "legújabbak listája",
 	"sources.uses.hand": "kézi keresés",
 	"sources.uses.none": "nincs használatban",
+	"sources.uses.onlyIfEmpty": "csak ha a többi semmit sem talál",
 	"sources.bridge.removeTitle": "Eltávolítod: {name}?",
 	"sources.bridge.find": "{name} keresése a hálózatomon",
 	"sources.bridge.noneFound": "Egy {name} sem válaszolt a hálózatodon.",

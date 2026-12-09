@@ -26,6 +26,8 @@
 	"settings.sources.newest": "Zoznam najnovších",
 	"settings.sources.auto": "Automatické vyhľadávania",
 	"settings.sources.hand": "Výber vydania",
+	"settings.sources.onlyIfEmpty": "Len keď ostatné nič nenájdu",
+	"settings.sources.onlyIfEmptyHint": "Hľadanie sa tohto zdroja pýta len vtedy, keď ostatné nenájdu nič vhodné. Hodí sa pri malom dennom limite.",
 	"settings.sources.media": "Médiá",
 	"settings.sources.movies": "Filmy",
 	"settings.sources.tvShows": "Seriály",

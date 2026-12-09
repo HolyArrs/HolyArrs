@@ -87,6 +87,7 @@
 	"sources.uses.feed": "lista celor mai noi",
 	"sources.uses.hand": "căutare manuală",
 	"sources.uses.none": "nefolosită",
+	"sources.uses.onlyIfEmpty": "doar când celelalte nu găsesc nimic",
 	"sources.bridge.removeTitle": "Elimini {name}?",
 	"sources.bridge.find": "Caută {name} în rețeaua mea",
 	"sources.bridge.noneFound": "Niciun {name} nu a răspuns în rețeaua ta.",

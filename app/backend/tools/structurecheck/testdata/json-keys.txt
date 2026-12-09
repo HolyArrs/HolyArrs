@@ -1444,6 +1444,7 @@ on_import
 on_rename
 one_way
 only
+only_if_empty
 only_show
 only_tagged_sources
 op

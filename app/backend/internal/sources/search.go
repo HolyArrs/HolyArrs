@@ -424,12 +424,58 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 		}
 	}
 	if winner < 0 {
-		got, failures, answered2, skipped, note2, err := s.askAll(ctx, r, q, handSearch, isShow, ti, c.ver.ID, c.pr.Body.Tags)
+		// ask runs every search of this Slot against one pass of Sources.
+		ask := func(pass askPass) (asked, error) {
+			var a asked
+			var err error
+			pq := q
+			pq.pass = pass
+			a.found, a.failures, a.answered, a.skipped, a.note, err = s.askAll(ctx, r, pq, handSearch, isShow, ti, c.ver.ID, c.pr.Body.Tags)
+			if err != nil || keptApart(a.note) {
+				return a, err
+			}
+			also := func(x Query) error {
+				x.pass = pass
+				more, _, n, _, _, err := s.askAll(ctx, r, x, handSearch, true, ti, c.ver.ID, c.pr.Body.Tags)
+				a.found, a.answered = append(a.found, more...), max(a.answered, n)
+				return err
+			}
+			// Absolute order also searches by title and running number; a Source
+			// that failed or was skipped is said once.
+			if aq, ok := absoluteQuery(ti, ep); isShow && ok && words == "" {
+				aq.drops = q.drops
+				if err := also(aq); err != nil {
+					return a, err
+				}
+			}
+			// A show named by one short word is also asked for with its year.
+			if yq, ok := yearQuery(ti, q); isShow && ok && words == "" {
+				if err := also(yq); err != nil {
+					return a, err
+				}
+			}
+			// A season with a name of its own is also asked for by it ("Some Show Rising").
+			if isShow {
+				if nq, ok := seasonNameQuery(shows, ep.ref.Season); ok {
+					nq.drops = q.drops
+					if err := also(nq); err != nil {
+						return a, err
+					}
+				}
+			}
+			return a, nil
+		}
+		// A search that only lists Releases for a person asks every Source.
+		pass := askFirst
+		if show {
+			pass = askEvery
+		}
+		got, err := ask(pass)
 		if err != nil {
 			return err
 		}
-		all, answered, note = got, answered2, note2
-		if keptApart(note) {
+		if keptApart(got.note) {
+			note = got.note
 			if !show && from != mediafiles.SlotHeld {
 				_ = mediafiles.MoveSlot(ctx, s.Store, slotID, restState(c, from), note, by)
 				s.publish("slot", map[string]any{"id": slotID, "state": restState(c, from), "reason": note})
@@ -438,37 +484,38 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 			s.keptApartDone(ctx, r, by, ti.ID, slotID, handSearch, note)
 			return nil
 		}
-		// Absolute order also searches by title and running number; a Source
-		// that failed or was skipped is said once.
-		if aq, ok := absoluteQuery(ti, ep); isShow && ok && words == "" {
-			aq.drops = q.drops
-			more, _, n, _, _, err := s.askAll(ctx, r, aq, handSearch, true, ti, c.ver.ID, c.pr.Body.Tags)
+		weigh := func() error {
+			if err := judge(all); err != nil {
+				return err
+			}
+			if !show {
+				winner = s.pickWinner(ctx, all, vs, now)
+			}
+			return nil
+		}
+		all = dedupe(got.found)
+		s.realSeeders(ctx, all)
+		if err := weigh(); err != nil {
+			return err
+		}
+		// Nothing to take: now the kept-back Sources are asked too.
+		if !show && (winner < 0 || vs[winner].Outcome != "chosen" && vs[winner].Outcome != "held") {
+			kept, err := ask(askKept)
 			if err != nil {
 				return err
 			}
-			all, answered = append(all, more...), max(answered, n)
-		}
-		// A show named by one short word is also asked for with its year.
-		if yq, ok := yearQuery(ti, q); isShow && ok && words == "" {
-			more, _, n, _, _, err := s.askAll(ctx, r, yq, handSearch, true, ti, c.ver.ID, c.pr.Body.Tags)
-			if err != nil {
-				return err
-			}
-			all, answered = append(all, more...), max(answered, n)
-		}
-		// A season with a name of its own is also asked for by it ("Some Show Rising").
-		if isShow {
-			if nq, ok := seasonNameQuery(shows, ep.ref.Season); ok {
-				nq.drops = q.drops
-				more, _, n, _, _, err := s.askAll(ctx, r, nq, handSearch, true, ti, c.ver.ID, c.pr.Body.Tags)
-				if err != nil {
+			s.realSeeders(ctx, kept.found)
+			got = got.and(kept)
+			if len(kept.found) > 0 {
+				all = dedupe(append(all, kept.found...))
+				if err := weigh(); err != nil {
 					return err
 				}
-				all, answered = append(all, more...), max(answered, n)
 			}
 		}
+		answered, note = got.answered, got.note
 
-		if reason, data, ok, failed := noAnswer(failures, answered, skipped); ok {
+		if reason, data, ok, failed := noAnswer(got.failures, answered, got.skipped); ok {
 			if !show && from != mediafiles.SlotHeld {
 				_ = mediafiles.MoveSlot(ctx, s.Store, slotID, restState(c, from), reason, by)
 				s.publish("slot", map[string]any{"id": slotID, "state": restState(c, from), "reason": reason})
@@ -479,18 +526,10 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 			}
 			return errors.New(reason)
 		}
-		all = dedupe(all)
-		s.realSeeders(ctx, all)
 		dropped, droppedBy = q.drops.total()
 		if dropped > 0 {
 			s.addEvent(ctx, by, &jobID, ti.ID, slotID, EventSearchDone, droppedLine(dropped, droppedBy),
 				noted(map[string]any{"dropped": dropped, "dropped_sources": droppedBy}, note))
-		}
-		if err := judge(all); err != nil {
-			return err
-		}
-		if !show {
-			winner = s.pickWinner(ctx, all, vs, now)
 		}
 	}
 	pickSlots := []int64{slotID}

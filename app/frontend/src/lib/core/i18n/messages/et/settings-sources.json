@@ -26,6 +26,8 @@
 	"settings.sources.newest": "Uusimate nimekiri",
 	"settings.sources.auto": "Automaatsed otsingud",
 	"settings.sources.hand": "Vali väljalase",
+	"settings.sources.onlyIfEmpty": "Ainult siis, kui teised midagi ei leia",
+	"settings.sources.onlyIfEmptyHint": "Otsing küsib sellelt vaid siis, kui teised midagi sobivat ei leia. Hea väikese päevalimiidi korral.",
 	"settings.sources.media": "Meedia",
 	"settings.sources.movies": "Filmid",
 	"settings.sources.tvShows": "Telesarjad",

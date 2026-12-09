@@ -26,6 +26,8 @@
 	"settings.sources.newest": "Legújabbak listája",
 	"settings.sources.auto": "Automatikus keresések",
 	"settings.sources.hand": "Release kiválasztása",
+	"settings.sources.onlyIfEmpty": "Csak ha a többi semmit sem talál",
+	"settings.sources.onlyIfEmptyHint": "A keresés csak akkor kérdezi meg ezt, ha a többi nem talál letölthetőt. Kis napi korlátnál hasznos.",
 	"settings.sources.media": "Média",
 	"settings.sources.movies": "Filmek",
 	"settings.sources.tvShows": "Sorozatok",

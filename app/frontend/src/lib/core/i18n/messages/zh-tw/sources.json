@@ -87,6 +87,7 @@
 	"sources.uses.feed": "最新清單",
 	"sources.uses.hand": "手動搜尋",
 	"sources.uses.none": "未使用",
+	"sources.uses.onlyIfEmpty": "僅當其他來源找不到時",
 	"sources.bridge.removeTitle": "要移除 {name} 嗎？",
 	"sources.bridge.find": "在我的網路中尋找 {name}",
 	"sources.bridge.noneFound": "你的網路中沒有 {name} 回應。",

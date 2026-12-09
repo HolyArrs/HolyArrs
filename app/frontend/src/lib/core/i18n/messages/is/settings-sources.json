@@ -26,6 +26,8 @@
 	"settings.sources.newest": "Nýjasti listi",
 	"settings.sources.auto": "Sjálfvirkar leitir",
 	"settings.sources.hand": "Velja útgáfu",
+	"settings.sources.onlyIfEmpty": "Aðeins þegar hinar finna ekkert",
+	"settings.sources.onlyIfEmptyHint": "Leit spyr þessa aðeins þegar hinar finna ekkert til að sækja. Gott ef dagskvótinn er lítill.",
 	"settings.sources.media": "Miðlar",
 	"settings.sources.movies": "Kvikmyndir",
 	"settings.sources.tvShows": "Sjónvarpsþættir",
