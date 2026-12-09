@@ -1066,6 +1066,7 @@
 	"downloads.rm.theDownloader": "Programul de descărcare",
 	"downloads.rm.theirFiles": "Le șterge fișierele în {clients}.",
 	"downloads.row.actionsFor": "Acțiuni pentru {name}",
+	"downloads.row.actionsForOn": "Acțiuni pentru {name} pe {tracker}",
 	"downloads.row.cannotChange": "HolyArrs nu poate schimba acesta",
 	"downloads.row.connected": "Seederi și peeri conectați",
 	"downloads.row.fromCategory": "{kw} (din categoria clientului)",

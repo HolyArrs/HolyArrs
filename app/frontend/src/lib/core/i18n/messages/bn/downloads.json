@@ -1066,6 +1066,7 @@
 	"downloads.rm.theDownloader": "ডাউনলোডার",
 	"downloads.rm.theirFiles": "{clients}-এ এদের ফাইল মুছে ফেলে।",
 	"downloads.row.actionsFor": "{name}-এর অ্যাকশন",
+	"downloads.row.actionsForOn": "{tracker}-এ {name}-এর অ্যাকশন",
 	"downloads.row.cannotChange": "HolyArrs এটি বদলাতে পারে না",
 	"downloads.row.connected": "সংযুক্ত সিড ও পিয়ার",
 	"downloads.row.fromCategory": "{kw} (ক্লায়েন্টের ক্যাটাগরি থেকে)",

@@ -45,7 +45,7 @@
 		onretry?: (rows: DownloadRow[]) => void;
 		onremove: (r: DownloadRow, withFiles?: boolean) => void;
 		mayEdit: (r: DownloadRow) => boolean;
-		paneMenu: (r: DownloadRow) => MenuItem[];
+		paneMenu: (r: DownloadRow, copy?: boolean) => MenuItem[];
 		/** The person may change settings (the Downloader switch). */
 		settings?: boolean;
 		maxPane: () => number;
@@ -184,7 +184,7 @@
 				{#if r.members}
 				<section class="grp" data-testid="dl-group-list">
 					<h3>{t('downloads.group.trackers', { n: r.members.length })}</h3>
-					<ul>{#each r.members as m (m.id)}<li><span class="gn" title={m.name}>{m.tracker || m.downloader}</span><span class="gs">{statusWord(m)}</span>{#if !watch}<Menu label={t('downloads.row.actionsFor', { name: who(m) })} icon="more" width={210} items={paneMenu(m)} />{/if}</li>{/each}</ul>
+					<ul>{#each r.members as m (m.id)}<li><span class="gn" title={m.name}>{m.tracker || m.downloader}</span><span class="gs">{statusWord(m)}</span>{#if !watch}<Menu label={t('downloads.row.actionsForOn', { name: who(m), tracker: m.tracker || m.downloader })} icon="more" width={210} items={paneMenu(m, true)} />{/if}</li>{/each}</ul>
 				</section>
 				{/if}
 				{#if ds.length && !watch}<div class="dp"><DecisionPanel items={ds} compact {ondone} {onsearch} /></div>{/if}

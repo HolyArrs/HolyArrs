@@ -1066,6 +1066,7 @@
 	"downloads.rm.theDownloader": "பதிவிறக்கி",
 	"downloads.rm.theirFiles": "{clients} இல் அவற்றின் கோப்புகளை நீக்கும்.",
 	"downloads.row.actionsFor": "{name} க்கான செயல்கள்",
+	"downloads.row.actionsForOn": "{tracker} இல் {name} க்கான செயல்கள்",
 	"downloads.row.cannotChange": "இதை HolyArrs ஆல் மாற்ற முடியாது",
 	"downloads.row.connected": "இணைந்த சீட்களும் பீர்களும்",
 	"downloads.row.fromCategory": "{kw} (கிளையண்டின் வகையிலிருந்து)",

@@ -1066,6 +1066,7 @@
 	"downloads.rm.theDownloader": "دانلودر",
 	"downloads.rm.theirFiles": "فایل‌هایشان را در {clients} حذف می‌کند.",
 	"downloads.row.actionsFor": "اقدام‌ها برای {name}",
+	"downloads.row.actionsForOn": "اقدام‌ها برای {name} در {tracker}",
 	"downloads.row.cannotChange": "HolyArrs نمی‌تواند این یکی را تغییر بدهد",
 	"downloads.row.connected": "seedها و peerهای متصل",
 	"downloads.row.fromCategory": "{kw} (از دسته‌بندی کلاینت)",

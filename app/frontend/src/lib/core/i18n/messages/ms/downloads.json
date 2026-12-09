@@ -1066,6 +1066,7 @@
 	"downloads.rm.theDownloader": "Pemuat turun",
 	"downloads.rm.theirFiles": "Memadam failnya dalam {clients}.",
 	"downloads.row.actionsFor": "Tindakan untuk {name}",
+	"downloads.row.actionsForOn": "Tindakan untuk {name} di {tracker}",
 	"downloads.row.cannotChange": "HolyArrs tidak dapat mengubah yang ini",
 	"downloads.row.connected": "Seed dan peer yang bersambung",
 	"downloads.row.fromCategory": "{kw} (daripada kategori klien)",

@@ -1066,6 +1066,7 @@
 	"downloads.rm.theDownloader": "niðurhalarinn",
 	"downloads.rm.theirFiles": "Eyðir skrám þeirra í {clients}.",
 	"downloads.row.actionsFor": "Aðgerðir fyrir {name}",
+	"downloads.row.actionsForOn": "Aðgerðir fyrir {name} á {tracker}",
 	"downloads.row.cannotChange": "HolyArrs getur ekki breytt þessu",
 	"downloads.row.connected": "Tengdir deilendur og jafningjar",
 	"downloads.row.fromCategory": "{kw} (úr flokki forritsins)",

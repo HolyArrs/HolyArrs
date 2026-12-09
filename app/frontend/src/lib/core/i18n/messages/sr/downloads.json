@@ -1066,6 +1066,7 @@
 	"downloads.rm.theDownloader": "Преузимач",
 	"downloads.rm.theirFiles": "Брише њихове датотеке у {clients}.",
 	"downloads.row.actionsFor": "Радње за {name}",
+	"downloads.row.actionsForOn": "Радње за {name} на {tracker}",
 	"downloads.row.cannotChange": "HolyArrs не може да мења ово",
 	"downloads.row.connected": "Повезани сидери и пирови",
 	"downloads.row.fromCategory": "{kw} (из категорије клијента)",

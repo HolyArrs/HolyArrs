@@ -1099,6 +1099,7 @@
 	"downloads.rm.theDownloader": "डाउनलोडर",
 	"downloads.rm.theirFiles": "{clients} में उनकी फ़ाइलें हटा देता है।",
 	"downloads.row.actionsFor": "{name} के काम",
+	"downloads.row.actionsForOn": "{tracker} पर {name} के काम",
 	"downloads.row.cannotChange": "HolyArrs इसे बदल नहीं सकता",
 	"downloads.row.connected": "जुड़े हुए सीड और पीयर",
 	"downloads.row.fromCategory": "{kw} (क्लाइंट की श्रेणी से)",

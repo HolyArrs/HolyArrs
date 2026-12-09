@@ -1115,6 +1115,7 @@
 	"downloads.rm.theDownloader": "de Downloader",
 	"downloads.rm.theirFiles": "Verwijdert hun bestanden in {clients}.",
 	"downloads.row.actionsFor": "Acties voor {name}",
+	"downloads.row.actionsForOn": "Acties voor {name} op {tracker}",
 	"downloads.row.cannotChange": "HolyArrs kan deze niet wijzigen",
 	"downloads.row.connected": "Verbonden seeds en peers",
 	"downloads.row.fromCategory": "{kw} (uit de categorie van de client)",

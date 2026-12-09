@@ -1099,6 +1099,7 @@
 	"downloads.rm.theDownloader": "загрузчике",
 	"downloads.rm.theirFiles": "Удаляет их файлы в {clients}.",
 	"downloads.row.actionsFor": "Действия: {name}",
+	"downloads.row.actionsForOn": "Действия: {name} на {tracker}",
 	"downloads.row.cannotChange": "HolyArrs не может это изменить",
 	"downloads.row.connected": "Подключённые сиды и пиры",
 	"downloads.row.fromCategory": "{kw} (из категории клиента)",

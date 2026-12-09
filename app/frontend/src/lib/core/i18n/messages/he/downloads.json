@@ -1066,6 +1066,7 @@
 	"downloads.rm.theDownloader": "המוריד",
 	"downloads.rm.theirFiles": "מוחק את הקבצים שלהם ב־{clients}.",
 	"downloads.row.actionsFor": "פעולות עבור {name}",
+	"downloads.row.actionsForOn": "פעולות עבור {name} ב-{tracker}",
 	"downloads.row.cannotChange": "HolyArrs לא יכול לשנות את זה",
 	"downloads.row.connected": "סידרים ועמיתים מחוברים",
 	"downloads.row.fromCategory": "{kw} (מקטגוריית הלקוח)",

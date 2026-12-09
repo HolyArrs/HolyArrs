@@ -1066,6 +1066,7 @@
 	"downloads.rm.theDownloader": "allalaadija",
 	"downloads.rm.theirFiles": "Kustutab nende failid: {clients}.",
 	"downloads.row.actionsFor": "Toimingud: {name}",
+	"downloads.row.actionsForOn": "Toimingud: {name} jälgijas {tracker}",
 	"downloads.row.cannotChange": "HolyArrs ei saa seda muuta",
 	"downloads.row.connected": "Ühendatud külvajad ja partnerid",
 	"downloads.row.fromCategory": "{kw} (kliendi kategooriast)",

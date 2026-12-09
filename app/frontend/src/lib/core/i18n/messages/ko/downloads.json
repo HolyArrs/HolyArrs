@@ -1099,6 +1099,7 @@
 	"downloads.rm.theDownloader": "다운로더",
 	"downloads.rm.theirFiles": "{clients}에서 해당 파일을 삭제합니다.",
 	"downloads.row.actionsFor": "{name} 작업",
+	"downloads.row.actionsForOn": "{tracker}의 {name} 작업",
 	"downloads.row.cannotChange": "HolyArrs가 변경할 수 없는 항목입니다",
 	"downloads.row.connected": "연결된 시드와 피어",
 	"downloads.row.fromCategory": "{kw}(클라이언트의 카테고리 기준)",

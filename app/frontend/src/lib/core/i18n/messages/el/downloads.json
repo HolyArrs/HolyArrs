@@ -1066,6 +1066,7 @@
 	"downloads.rm.theDownloader": "το Πρόγραμμα λήψης",
 	"downloads.rm.theirFiles": "Διαγράφει τα αρχεία τους στο {clients}.",
 	"downloads.row.actionsFor": "Ενέργειες για: {name}",
+	"downloads.row.actionsForOn": "Ενέργειες για: {name} στο {tracker}",
 	"downloads.row.cannotChange": "Το HolyArrs δεν μπορεί να αλλάξει αυτό",
 	"downloads.row.connected": "Συνδεδεμένοι seeds και peers",
 	"downloads.row.fromCategory": "{kw} (από την κατηγορία του client)",

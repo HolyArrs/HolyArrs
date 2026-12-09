@@ -1066,6 +1066,7 @@
 	"downloads.rm.theDownloader": "下載器",
 	"downloads.rm.theirFiles": "會在 {clients} 中刪除它們的檔案。",
 	"downloads.row.actionsFor": "{name} 的操作",
+	"downloads.row.actionsForOn": "{tracker} 上 {name} 的操作",
 	"downloads.row.cannotChange": "HolyArrs 無法更改這一項",
 	"downloads.row.connected": "已連線的做種者和對等節點",
 	"downloads.row.fromCategory": "{kw}（來自用戶端的分類）",

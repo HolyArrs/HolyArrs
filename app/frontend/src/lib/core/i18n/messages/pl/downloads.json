@@ -1115,6 +1115,7 @@
 	"downloads.rm.theDownloader": "Downloader",
 	"downloads.rm.theirFiles": "Usuwa ich pliki w: {clients}.",
 	"downloads.row.actionsFor": "Akcje: {name}",
+	"downloads.row.actionsForOn": "Akcje: {name} na {tracker}",
 	"downloads.row.cannotChange": "HolyArrs nie może zmienić tego pobierania",
 	"downloads.row.connected": "Połączone seedery i peery",
 	"downloads.row.fromCategory": "{kw} (z kategorii klienta)",

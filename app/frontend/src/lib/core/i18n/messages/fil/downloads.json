@@ -1066,6 +1066,7 @@
 	"downloads.rm.theDownloader": "ang Downloader",
 	"downloads.rm.theirFiles": "Dine-delete ang mga file nila sa {clients}.",
 	"downloads.row.actionsFor": "Mga aksyon para sa {name}",
+	"downloads.row.actionsForOn": "Mga aksyon para sa {name} sa {tracker}",
 	"downloads.row.cannotChange": "Hindi ito mababago ng HolyArrs",
 	"downloads.row.connected": "Mga nakakonektang seed at peer",
 	"downloads.row.fromCategory": "{kw} (mula sa kategorya ng client)",

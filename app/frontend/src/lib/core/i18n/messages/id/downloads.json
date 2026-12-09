@@ -1066,6 +1066,7 @@
 	"downloads.rm.theDownloader": "Pengunduh",
 	"downloads.rm.theirFiles": "Menghapus file mereka di {clients}.",
 	"downloads.row.actionsFor": "Tindakan untuk {name}",
+	"downloads.row.actionsForOn": "Tindakan untuk {name} di {tracker}",
 	"downloads.row.cannotChange": "HolyArrs tidak bisa mengubah yang ini",
 	"downloads.row.connected": "Seed dan peer yang terhubung",
 	"downloads.row.fromCategory": "{kw} (dari kategori klien)",

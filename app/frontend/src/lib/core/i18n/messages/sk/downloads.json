@@ -1066,6 +1066,7 @@
 	"downloads.rm.theDownloader": "Sťahovači",
 	"downloads.rm.theirFiles": "Odstráni ich súbory v {clients}.",
 	"downloads.row.actionsFor": "Akcie pre {name}",
+	"downloads.row.actionsForOn": "Akcie pre {name} na {tracker}",
 	"downloads.row.cannotChange": "HolyArrs toto nemôže meniť",
 	"downloads.row.connected": "Pripojení seedri a peeri",
 	"downloads.row.fromCategory": "{kw} (z kategórie klienta)",

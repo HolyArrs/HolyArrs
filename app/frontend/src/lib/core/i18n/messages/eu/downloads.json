@@ -1115,6 +1115,7 @@
 	"downloads.rm.theDownloader": "deskarga-kudeatzailea",
 	"downloads.rm.theirFiles": "Haien fitxategiak ezabatzen ditu hemen: {clients}.",
 	"downloads.row.actionsFor": "Ekintzak: {name}",
+	"downloads.row.actionsForOn": "Ekintzak: {name} ({tracker})",
 	"downloads.row.cannotChange": "HolyArrs-ek ezin du hau aldatu",
 	"downloads.row.connected": "Konektatutako emaileak eta parekoak",
 	"downloads.row.fromCategory": "{kw} (bezeroaren kategoriatik)",

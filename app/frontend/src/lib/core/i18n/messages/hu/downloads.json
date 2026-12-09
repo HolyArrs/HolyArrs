@@ -1066,6 +1066,7 @@
 	"downloads.rm.theDownloader": "a Letöltő",
 	"downloads.rm.theirFiles": "Törli a fájljaikat itt: {clients}.",
 	"downloads.row.actionsFor": "Műveletek: {name}",
+	"downloads.row.actionsForOn": "Műveletek: {name} ({tracker})",
 	"downloads.row.cannotChange": "A HolyArrs ezt nem tudja módosítani",
 	"downloads.row.connected": "Csatlakozott seedek és peerek",
 	"downloads.row.fromCategory": "{kw} (a kliens kategóriájából)",

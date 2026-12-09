@@ -1115,6 +1115,7 @@
 	"downloads.rm.theDownloader": "the Downloader",
 	"downloads.rm.theirFiles": "Deletes their files in {clients}.",
 	"downloads.row.actionsFor": "Actions for {name}",
+	"downloads.row.actionsForOn": "Actions for {name} on {tracker}",
 	"downloads.row.cannotChange": "HolyArrs cannot change this one",
 	"downloads.row.connected": "Connected seeds and peers",
 	"downloads.row.fromCategory": "{kw} (from the client's category)",

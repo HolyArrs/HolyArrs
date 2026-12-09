@@ -1066,6 +1066,7 @@
 	"downloads.rm.theDownloader": "Trình tải",
 	"downloads.rm.theirFiles": "Xóa các tệp của chúng trong {clients}.",
 	"downloads.row.actionsFor": "Thao tác cho {name}",
+	"downloads.row.actionsForOn": "Thao tác cho {name} trên {tracker}",
 	"downloads.row.cannotChange": "HolyArrs không thể đổi mục này",
 	"downloads.row.connected": "Các seed và peer đang kết nối",
 	"downloads.row.fromCategory": "{kw} (từ danh mục của client)",

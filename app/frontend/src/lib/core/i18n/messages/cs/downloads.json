@@ -1066,6 +1066,7 @@
 	"downloads.rm.theDownloader": "Stahovač",
 	"downloads.rm.theirFiles": "Smaže jejich soubory v {clients}.",
 	"downloads.row.actionsFor": "Akce: {name}",
+	"downloads.row.actionsForOn": "Akce: {name} na {tracker}",
 	"downloads.row.cannotChange": "HolyArrs toto nemůže změnit",
 	"downloads.row.connected": "Připojení seedeři a peery",
 	"downloads.row.fromCategory": "{kw} (z kategorie klienta)",

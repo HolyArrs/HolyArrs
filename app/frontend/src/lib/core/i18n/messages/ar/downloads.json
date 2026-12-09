@@ -1099,6 +1099,7 @@
 	"downloads.rm.theDownloader": "برنامج التنزيل",
 	"downloads.rm.theirFiles": "يحذف ملفاتها في {clients}.",
 	"downloads.row.actionsFor": "إجراءات {name}",
+	"downloads.row.actionsForOn": "إجراءات {name} على {tracker}",
 	"downloads.row.cannotChange": "لا يستطيع HolyArrs تغيير هذا",
 	"downloads.row.connected": "المزودون والأقران المتصلون",
 	"downloads.row.fromCategory": "{kw} (من فئة العميل)",

@@ -1099,6 +1099,7 @@
 	"downloads.rm.theDownloader": "завантажувачі",
 	"downloads.rm.theirFiles": "Видаляє їхні файли в {clients}.",
 	"downloads.row.actionsFor": "Дії для {name}",
+	"downloads.row.actionsForOn": "Дії для {name} на {tracker}",
 	"downloads.row.cannotChange": "HolyArrs не може змінити цей",
 	"downloads.row.connected": "Підключені сіди й піри",
 	"downloads.row.fromCategory": "{kw} (з категорії клієнта)",

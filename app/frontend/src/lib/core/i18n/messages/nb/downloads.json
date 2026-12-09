@@ -1066,6 +1066,7 @@
 	"downloads.rm.theDownloader": "nedlasteren",
 	"downloads.rm.theirFiles": "Sletter filene deres i {clients}.",
 	"downloads.row.actionsFor": "Handlinger for {name}",
+	"downloads.row.actionsForOn": "Handlinger for {name} på {tracker}",
 	"downloads.row.cannotChange": "HolyArrs kan ikke endre denne",
 	"downloads.row.connected": "Tilkoblede seedere og peers",
 	"downloads.row.fromCategory": "{kw} (fra klientens kategori)",

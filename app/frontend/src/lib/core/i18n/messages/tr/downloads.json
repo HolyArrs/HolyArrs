@@ -1115,6 +1115,7 @@
 	"downloads.rm.theDownloader": "İndirici",
 	"downloads.rm.theirFiles": "{clients} içindeki dosyalarını siler.",
 	"downloads.row.actionsFor": "{name} için işlemler",
+	"downloads.row.actionsForOn": "{tracker} üzerindeki {name} için işlemler",
 	"downloads.row.cannotChange": "HolyArrs bunu değiştiremez",
 	"downloads.row.connected": "Bağlı seed'ler ve peer'lar",
 	"downloads.row.fromCategory": "{kw} (istemcinin kategorisinden)",

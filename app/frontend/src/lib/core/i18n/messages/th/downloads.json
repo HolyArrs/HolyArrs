@@ -1066,6 +1066,7 @@
 	"downloads.rm.theDownloader": "ตัวดาวน์โหลด",
 	"downloads.rm.theirFiles": "ลบไฟล์ของพวกมันใน {clients}",
 	"downloads.row.actionsFor": "การดำเนินการของ {name}",
+	"downloads.row.actionsForOn": "การดำเนินการของ {name} บน {tracker}",
 	"downloads.row.cannotChange": "HolyArrs เปลี่ยนรายการนี้ไม่ได้",
 	"downloads.row.connected": "ซีดและพีร์ที่เชื่อมต่ออยู่",
 	"downloads.row.fromCategory": "{kw} (จากหมวดของไคลเอนต์)",

@@ -1066,6 +1066,7 @@
 	"downloads.rm.theDownloader": "nedladdaren",
 	"downloads.rm.theirFiles": "Raderar deras filer i {clients}.",
 	"downloads.row.actionsFor": "Åtgärder för {name}",
+	"downloads.row.actionsForOn": "Åtgärder för {name} på {tracker}",
 	"downloads.row.cannotChange": "HolyArrs kan inte ändra den här",
 	"downloads.row.connected": "Anslutna seeders och peers",
 	"downloads.row.fromCategory": "{kw} (från klientens kategori)",

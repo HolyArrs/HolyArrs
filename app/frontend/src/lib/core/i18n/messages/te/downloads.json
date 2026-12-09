@@ -1115,6 +1115,7 @@
 	"downloads.rm.theDownloader": "డౌన్‌లోడర్",
 	"downloads.rm.theirFiles": "{clients}లో వాటి ఫైల్‌లను తొలగిస్తుంది.",
 	"downloads.row.actionsFor": "చర్యలు: {name}",
+	"downloads.row.actionsForOn": "చర్యలు: {tracker}లో {name}",
 	"downloads.row.cannotChange": "HolyArrs దీన్ని మార్చలేదు",
 	"downloads.row.connected": "కనెక్ట్ అయిన సీడ్‌లు, పీర్‌లు",
 	"downloads.row.fromCategory": "{kw} (క్లయింట్ వర్గం నుండి)",

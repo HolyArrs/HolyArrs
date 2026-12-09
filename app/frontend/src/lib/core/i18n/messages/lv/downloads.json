@@ -1066,6 +1066,7 @@
 	"downloads.rm.theDownloader": "Lejupielādētājs",
 	"downloads.rm.theirFiles": "Dzēš to failus: {clients}.",
 	"downloads.row.actionsFor": "Darbības: {name}",
+	"downloads.row.actionsForOn": "Darbības: {name} ({tracker})",
 	"downloads.row.cannotChange": "HolyArrs šo nevar mainīt",
 	"downloads.row.connected": "Savienotie sējēji un vienaudži",
 	"downloads.row.fromCategory": "{kw} (no klienta kategorijas)",

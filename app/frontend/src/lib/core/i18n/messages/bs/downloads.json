@@ -1115,6 +1115,7 @@
 	"downloads.rm.theDownloader": "program za preuzimanje",
 	"downloads.rm.theirFiles": "Briše njihove datoteke u: {clients}.",
 	"downloads.row.actionsFor": "Radnje: {name}",
+	"downloads.row.actionsForOn": "Radnje: {name} na {tracker}",
 	"downloads.row.cannotChange": "HolyArrs ovo ne može mijenjati",
 	"downloads.row.connected": "Povezani seedovi i peerovi",
 	"downloads.row.fromCategory": "{kw} (iz kategorije klijenta)",

@@ -1099,6 +1099,7 @@
 	"downloads.rm.theDownloader": "dem Downloader",
 	"downloads.rm.theirFiles": "Löscht ihre Dateien in {clients}.",
 	"downloads.row.actionsFor": "Aktionen für {name}",
+	"downloads.row.actionsForOn": "Aktionen für {name} auf {tracker}",
 	"downloads.row.cannotChange": "HolyArrs kann diesen nicht ändern",
 	"downloads.row.connected": "Verbundene Seeds und Peers",
 	"downloads.row.fromCategory": "{kw} (aus der Kategorie des Clients)",

@@ -1099,6 +1099,7 @@
 	"downloads.rm.theDownloader": "下载器",
 	"downloads.rm.theirFiles": "会在 {clients} 中删除它们的文件。",
 	"downloads.row.actionsFor": "{name} 的操作",
+	"downloads.row.actionsForOn": "{tracker} 上 {name} 的操作",
 	"downloads.row.cannotChange": "HolyArrs 无法更改这一项",
 	"downloads.row.connected": "已连接的做种者和节点",
 	"downloads.row.fromCategory": "{kw}（来自客户端的分类）",

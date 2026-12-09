@@ -1066,6 +1066,7 @@
 	"downloads.rm.theDownloader": "програмата за изтегляне",
 	"downloads.rm.theirFiles": "Изтрива файловете им в {clients}.",
 	"downloads.row.actionsFor": "Действия за {name}",
+	"downloads.row.actionsForOn": "Действия за {name} в {tracker}",
 	"downloads.row.cannotChange": "HolyArrs не може да промени това",
 	"downloads.row.connected": "Свързани сийдове и пиъри",
 	"downloads.row.fromCategory": "{kw} (от категорията на клиента)",

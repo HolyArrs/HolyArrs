@@ -1066,6 +1066,7 @@
 	"downloads.rm.theDownloader": "lataaja",
 	"downloads.rm.theirFiles": "Poistaa niiden tiedostot kohteessa {clients}.",
 	"downloads.row.actionsFor": "Toiminnot: {name}",
+	"downloads.row.actionsForOn": "Toiminnot: {name} seurantapalvelimella {tracker}",
 	"downloads.row.cannotChange": "HolyArrs ei voi muuttaa tätä",
 	"downloads.row.connected": "Yhdistetyt jakajat ja vertaiset",
 	"downloads.row.fromCategory": "{kw} (asiakkaan kategoriasta)",

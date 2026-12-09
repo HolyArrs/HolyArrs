@@ -1066,6 +1066,7 @@
 	"downloads.rm.theDownloader": "Atsisiuntėjas",
 	"downloads.rm.theirFiles": "Ištrina jų failus programose {clients}.",
 	"downloads.row.actionsFor": "Veiksmai: {name}",
+	"downloads.row.actionsForOn": "Veiksmai: {name} ({tracker})",
 	"downloads.row.cannotChange": "HolyArrs negali pakeisti šio",
 	"downloads.row.connected": "Prijungti sėjikai ir siuntėjai",
 	"downloads.row.fromCategory": "{kw} (iš kliento kategorijos)",

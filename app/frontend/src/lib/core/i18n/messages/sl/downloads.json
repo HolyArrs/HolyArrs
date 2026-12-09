@@ -1115,6 +1115,7 @@
 	"downloads.rm.theDownloader": "prenašalniku",
 	"downloads.rm.theirFiles": "Izbriše njihove datoteke v {clients}.",
 	"downloads.row.actionsFor": "Dejanja za {name}",
+	"downloads.row.actionsForOn": "Dejanja za {name} na {tracker}",
 	"downloads.row.cannotChange": "HolyArrs tega ne more spremeniti",
 	"downloads.row.connected": "Povezani sejalci in vrstniki",
 	"downloads.row.fromCategory": "{kw} (iz kategorije odjemalca)",

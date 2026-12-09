@@ -1099,6 +1099,7 @@
 	"downloads.rm.theDownloader": "ダウンローダー",
 	"downloads.rm.theirFiles": "{clients} 内のファイルも削除します。",
 	"downloads.row.actionsFor": "{name} の操作",
+	"downloads.row.actionsForOn": "{tracker} の {name} の操作",
 	"downloads.row.cannotChange": "HolyArrs はこれを変更できません",
 	"downloads.row.connected": "接続中のシードとピア",
 	"downloads.row.fromCategory": "{kw}(クライアントのカテゴリーから)",

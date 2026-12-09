@@ -1099,6 +1099,7 @@
 	"downloads.rm.theDownloader": "o gerenciador de downloads",
 	"downloads.rm.theirFiles": "Apaga os arquivos deles em {clients}.",
 	"downloads.row.actionsFor": "Ações para {name}",
+	"downloads.row.actionsForOn": "Ações para {name} em {tracker}",
 	"downloads.row.cannotChange": "O HolyArrs não pode alterar este",
 	"downloads.row.connected": "Seeds e peers conectados",
 	"downloads.row.fromCategory": "{kw} (da categoria do cliente)",

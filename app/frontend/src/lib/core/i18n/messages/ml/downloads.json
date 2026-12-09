@@ -1115,6 +1115,7 @@
 	"downloads.rm.theDownloader": "ഡൗൺലോഡർ",
 	"downloads.rm.theirFiles": "{clients}-ലെ അവയുടെ ഫയലുകൾ ഇല്ലാതാക്കും.",
 	"downloads.row.actionsFor": "പ്രവർത്തനങ്ങൾ: {name}",
+	"downloads.row.actionsForOn": "പ്രവർത്തനങ്ങൾ: {tracker}-ലെ {name}",
 	"downloads.row.cannotChange": "HolyArrs-ന് ഇത് മാറ്റാനാകില്ല",
 	"downloads.row.connected": "കണക്റ്റ് ചെയ്ത സീഡുകളും പിയറുകളും",
 	"downloads.row.fromCategory": "{kw} (ക്ലയന്റിന്റെ കാറ്റഗറിയിൽ നിന്ന്)",
