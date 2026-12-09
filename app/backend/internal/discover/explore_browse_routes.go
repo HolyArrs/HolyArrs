@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"net/http"
+	"slices"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -430,6 +431,10 @@ func (h *Handlers) searchBrowseSection(w http.ResponseWriter, r *http.Request) {
 	if h.KidLimited(w, r) {
 		return
 	}
+	if sw, ok = browseTabFor(h.KidMax(r), sw); !ok {
+		webserver.Fail(w, http.StatusNotFound, "not found")
+		return
+	}
 	pg, page, kid, err := h.browsePage(r.Context(), r, sw)
 	if err != nil {
 		webserver.Internal(w, "api", err)
@@ -459,7 +464,12 @@ func (h *Handlers) searchBrowseCategory(w http.ResponseWriter, r *http.Request) 
 		webserver.Fail(w, http.StatusBadRequest, "type must be all, movies or shows")
 		return
 	}
-	kid := h.KidMax(r).Max != ""
+	view := h.KidMax(r)
+	if sw, ok = browseTabFor(view, sw); !ok {
+		webserver.Fail(w, http.StatusNotFound, "no such Browse category")
+		return
+	}
+	kid := view.Max != ""
 	c, found := engine.CategoryByID(q.Get("id"))
 	if !found || (kid && !c.Kid) || len(c.Requests(sw, kid)) == 0 {
 		webserver.Fail(w, http.StatusNotFound, "no such Browse category")
@@ -478,6 +488,7 @@ func (h *Handlers) searchBrowseCategory(w http.ResponseWriter, r *http.Request) 
 	}
 	if err == nil {
 		items, err = h.browseDropNever(r.Context(), items)
+		items = slices.DeleteFunc(items, func(it engine.Item) bool { return view.Hides(it.Kind) })
 	}
 	if err != nil {
 		if DetailsBusy(err) || errors.Is(err, context.Canceled) {
@@ -504,4 +515,20 @@ func (h *Handlers) searchBrowseCategory(w http.ResponseWriter, r *http.Request) 
 	h.rowCardArt(r, out)
 	h.Caching(w, r, "private, no-cache")
 	webserver.WriteJSON(w, http.StatusOK, map[string]any{"type": sw, "id": c.ID, "name": c.Name, "section": c.Section, "items": out})
+}
+
+// browseTabFor is the Browse tab a person sees: a tab for a part hidden from
+// them is not there, and "all" narrows to the part they still have (#1346),
+// so the shared tiles and lists never show a hidden part's pictures.
+func browseTabFor(v metadata.View, sw string) (string, bool) {
+	movies, shows := v.Hides("movie"), v.Hides("show")
+	switch {
+	case (sw == "movies" && movies) || (sw == "shows" && shows) || (movies && shows):
+		return "", false
+	case sw == "all" && movies:
+		return "shows", true
+	case sw == "all" && shows:
+		return "movies", true
+	}
+	return sw, true
 }
