@@ -18,7 +18,14 @@ func TestListedTwoLetterCodes1718(t *testing.T) {
 		{"Movie.Title.2019.GERMAN.EN.1080p.BluRay-GRP", "de en"},
 		// A code on its own may be a word of an episode title.
 		{"Show.Name.S01E01.LO.QUE.ES.1080p.WEB-GRP", ""},
-		{"Movie.Title.2019.EN.1080p.BluRay-GRP", ""},
+		// Alone between tags, EN and ES read as Radarr reads them.
+		{"Movie.Title.2019.EN.1080p.BluRay-GRP", "en"},
+		{"Movie.Title.2019.1080p.BluRay.ES.x264-GRP", "es"},
+		{"Movie.Title.2019.FR.1080p.BluRay-GRP", ""},
+		{"Movie.Title.2019.1080p.BluRay.DTS-ES.x264-GRP", ""},
+		{"Movie.Title.2019.1080p.BluRay.DTS.ES.6.1-GRP", ""},
+		{"Show.Name.S01E01.ES.MUY.BUENO.1080p.WEB-GRP", ""},
+		{"Movie.Title.2019.EN.SUBS.1080p.BluRay-GRP", ""},
 		// Lower case is never a code.
 		{"Movie.Title.2019.CZ.en.1080p.BluRay-GRP", "cs"},
 		// Subtitle notes read as before.
@@ -32,6 +39,8 @@ func TestListedTwoLetterCodes1718(t *testing.T) {
 		{"Movie.2019.Lektor.PL.EN.Napisy.1080p", "pl"},
 		{"Movie.Title.2019.CZ.EN.Forced.1080p.BluRay-GRP", "cs"},
 		{"Movie.Title.2019.CZ.DTS-ES.1080p.BluRay-GRP", "cs"},
+		{"Movie.2019.1080p.HARDSUB.EN.WEB-GRP", ""},
+		{"Movie.2019.1080p.HC.EN.WEB-GRP", ""},
 		{"IT.2017.1080p.BluRay-GRP", ""},
 	} {
 		if got := strings.Join(Parse(c.name, Hints{}).Languages, " "); got != c.langs {

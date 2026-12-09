@@ -686,6 +686,19 @@ func readTags(r *Result, tags []string, flags map[string]bool, h Hints) {
 			audio[i] = code
 		}
 	}
+	// EN and ES also count alone between tags, as Radarr reads them
+	// ("2019.EN.1080p"), but not inside words ("LO.QUE.ES.1080p") or
+	// after DTS ("DTS-ES" is a sound format).
+	for i, t := range langToks {
+		if t != "EN" && t != "ES" || bySub(i) || subList(langToks, i, isSub) {
+			continue
+		}
+		prevOK := i == 0 || !plainWord(lowToks[i-1]) && lowToks[i-1] != "dts"
+		nextOK := i+1 == len(lowToks) || !plainWord(lowToks[i+1])
+		if prevOK && nextOK && len(lowToks) > 1 {
+			audio[i] = listedLangCodes[t]
+		}
+	}
 	// Listed codes spread out from those, in both directions.
 	listed := func(i, from int) {
 		if code, ok := listedLangCodes[langToks[i]]; ok && audio[from] != "" && !subList(langToks, i, isSub) {

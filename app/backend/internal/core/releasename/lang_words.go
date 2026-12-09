@@ -32,7 +32,7 @@ func subList(toks []string, i int, isSub func(string) bool) bool {
 			continue
 		}
 		switch strings.ToLower(toks[j]) {
-		case "titulky", "tit", "napisy", "forced":
+		case "titulky", "tit", "napisy", "forced", "hardsub", "hardsubs", "hc":
 			return true
 		}
 		if isSub(toks[j]) {
