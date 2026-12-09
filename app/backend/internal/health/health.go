@@ -506,9 +506,10 @@ func (e *Engine) sources(ctx context.Context) ([]Result, error) {
 		return nil, err
 	}
 	var out []Result
-	hasAuto, hasFeed := false, false
+	anyOn, hasAuto, hasFeed := false, false, false
 	for _, s := range ss {
 		if s.State == "enabled" {
+			anyOn = true
 			hasAuto = hasAuto || s.UseFor.AutoSearch
 			hasFeed = hasFeed || s.UseFor.Feed
 		}
@@ -519,14 +520,15 @@ func (e *Engine) sources(ctx context.Context) ([]Result, error) {
 		}
 		out = append(out, r)
 	}
-	if hasAuto && !hasFeed {
-		out = append(out, Result{
-			Key:     "sources:feed",
-			Kind:    "source",
-			Subject: "Sources",
-			State:   Warning,
-			Message: "Automatic search is on for enabled Sources, but none watch their newest list",
-		})
+	// Like the old apps: with Sources on, say when none watch their newest
+	// list or none search on their own, since that half then never runs.
+	if anyOn && !hasFeed {
+		out = append(out, Result{Key: "sources:feed", Kind: "source", Subject: "Sources", State: Warning,
+			Message: "No turned-on Source watches its newest list, so new releases are found only by searches"})
+	}
+	if anyOn && !hasAuto {
+		out = append(out, Result{Key: "sources:auto", Kind: "source", Subject: "Sources", State: Warning,
+			Message: "No turned-on Source is used for automatic search, so missing items are never searched for on their own"})
 	}
 	return out, nil
 }
