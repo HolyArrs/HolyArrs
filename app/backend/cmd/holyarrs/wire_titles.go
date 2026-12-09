@@ -101,6 +101,9 @@ func (a *handlers) listTitles(w http.ResponseWriter, r *http.Request) {
 	if err == nil {
 		ctx, err = a.tv().WithTitleBatch(ctx, selection)
 	}
+	if err == nil && wantGrid {
+		err = discover.WithShowResolutions(ctx, a.s.Store.Read(), selection)
+	}
 	if err != nil {
 		webserver.Internal(w, "api", err)
 		return
@@ -126,7 +129,9 @@ func (a *handlers) listTitles(w http.ResponseWriter, r *http.Request) {
 			v.Copy = nil
 		}
 		if wantGrid {
-			grid = append(grid, gridOf(v))
+			g := gridOf(v)
+			g.Resolutions = discover.ShowResolutions(ctx, t.ID)
+			grid = append(grid, g)
 			continue
 		}
 		out = append(out, v)
