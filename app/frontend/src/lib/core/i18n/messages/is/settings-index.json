@@ -223,6 +223,8 @@
 	"settings.index.downloaders.remove-defaults.what-removing-a-download-does-by-default.words": "fjarlægja eyða skrám hafnað leita aftur",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.label": "Prófa næsta niðurhalara",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.words": "varaniðurhalari",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.label": "Hala niður sjálfkrafa",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.words": "stöðva sjálfvirkt niðurhal handvirkt",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.label": "Sekúndur milli sendinga til eins niðurhalara",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.words": "töf sekúndur senda",
 	"settings.index.pick-rules.pick-rules-card.quality.label": "Gæði",

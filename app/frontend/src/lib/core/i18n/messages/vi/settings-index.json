@@ -223,6 +223,8 @@
 	"settings.index.downloaders.remove-defaults.what-removing-a-download-does-by-default.words": "xóa tệp đã loại tìm lại remove delete turned down search again",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.label": "Thử Trình tải tiếp theo",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.words": "dự phòng trình tải fallback",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.label": "Tự tải xuống",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.words": "dừng tự động tải xuống thủ công",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.label": "Số giây giữa các lần gửi tới một Trình tải",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.words": "độ trễ giây gửi delay send",
 	"settings.index.pick-rules.pick-rules-card.quality.label": "Chất lượng",

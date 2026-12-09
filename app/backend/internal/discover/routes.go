@@ -134,6 +134,7 @@ func (h *Handlers) Routes(m *http.ServeMux) {
 	m.HandleFunc("GET /api/v1/watch-services", h.watchServices)
 	m.HandleFunc("GET /api/v1/explore/service-top", h.exploreServiceTop)
 	m.HandleFunc("GET /api/v1/home", h.home)
+	m.HandleFunc("GET /metrics", h.metrics)
 	m.HandleFunc("GET /api/v1/search", h.plainSearch)
 	m.HandleFunc("GET /api/v1/calendar", h.calendar)
 	m.HandleFunc("GET /api/v1/explore/head", h.exploreHead)

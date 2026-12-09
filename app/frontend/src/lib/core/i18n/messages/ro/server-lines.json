@@ -2519,5 +2519,18 @@
 	"server.library.send-kind-movie-show-or-music": "trimite ?kind=movie, show sau music",
 	"server.library.this-version-s-file-is-back": "fișierul acestei Versiuni este din nou pe disc; scanează mai întâi titlul din nou",
 	"server.library.version-library-folder-unread": "folderul de bibliotecă al acestei Versiuni nu poate fi citit sau este gol; verifică dacă unitatea lui este conectată",
-	"server.plugins.send-for-owner-or-for-everyone": "trimite {\"for\": \"owner\"} sau {\"for\": \"everyone\", \"kids\": true}"
+	"server.plugins.send-for-owner-or-for-everyone": "trimite {\"for\": \"owner\"} sau {\"for\": \"everyone\", \"kids\": true}",
+	"server.accounts.removed-s-app-sign-in-on": "{name} a eliminat autentificarea în aplicație a lui {name2} pe {device}",
+	"server.accounts.removed-the-app-sign-in-on": "{name} a eliminat autentificarea în aplicație pe {device}",
+	"server.accounts.signed-in-the-app-on": "{name} s-a autentificat în aplicație pe {device}",
+	"server.accounts.no-such-app-sign-in": "nu există o astfel de autentificare în aplicație",
+	"server.accounts.send-device-living-room-tv": "trimite {\"device\": \"TV din sufragerie\"}",
+	"server.accounts.sign-in-with-your-password-on": "autentifică-te mai întâi cu parola pe acest dispozitiv, apoi cere o autentificare în aplicație",
+	"server.accounts.you-have-app-sign-ins-remove": "ai {appmax} autentificări în aplicație; elimină una în Contul meu",
+	"server.migrate.default-subtitle-languages-for-shows": "Limbi implicite pentru subtitrări la seriale",
+	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs are limbi implicite pentru filme și seriale și o listă pe titlu; setează-o pe aceasta la titlurile care o foloseau",
+	"server.migrate.new-movies-wish-for-these-languages": "filmele noi doresc aceste limbi",
+	"server.migrate.new-shows-wish-for-these-languages": "serialele noi doresc aceste limbi",
+	"server.migrate.the-default-languages-for-shows-are": "limbile implicite pentru seriale sunt înapoi cum erau",
+	"server.discover.send-an-api-key-with-the": "trimite o cheie API cu domeniul {scopemetrics}"
 }

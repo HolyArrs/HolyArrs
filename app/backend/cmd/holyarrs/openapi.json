@@ -2215,6 +2215,11 @@
       },
       "DownloaderSettings": {
         "properties": {
+          "auto_downloads": {
+            "default": true,
+            "description": "off: nothing is chosen on its own; searches still list Releases for a person to choose; left out of a save, it stays",
+            "type": "boolean"
+          },
           "fail_dangerous": {
             "default": true,
             "type": "boolean"
@@ -10038,16 +10043,54 @@
     },
     "/api/v1/auth/app-tokens": {
       "get": {
-        "responses": {},
-        "summary": "",
-        "x-holyarrs-part": "",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "{\"app_tokens\": [...]}"
+          }
+        },
+        "summary": "My app sign-ins",
+        "tags": [
+          "Sign-in"
+        ],
+        "x-holyarrs-part": "core",
         "x-holyarrs-permission": "self",
         "x-holyarrs-scope": "admin"
       },
       "post": {
-        "responses": {},
-        "summary": "",
-        "x-holyarrs-part": "",
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "{id, device, token, ...}; the token is shown once."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Confirm your local password again first."
+          }
+        },
+        "summary": "Make an app sign-in",
+        "tags": [
+          "Sign-in"
+        ],
+        "x-holyarrs-part": "core",
         "x-holyarrs-permission": "self",
         "x-holyarrs-scope": "admin"
       }
@@ -10064,9 +10107,19 @@
             }
           }
         ],
-        "responses": {},
-        "summary": "",
-        "x-holyarrs-part": "",
+        "responses": {
+          "204": {
+            "description": "Removed."
+          },
+          "404": {
+            "description": "No such app sign-in."
+          }
+        },
+        "summary": "Remove one of my app sign-ins",
+        "tags": [
+          "Sign-in"
+        ],
+        "x-holyarrs-part": "core",
         "x-holyarrs-permission": "self",
         "x-holyarrs-scope": "admin"
       }
@@ -34842,6 +34895,15 @@
         "x-holyarrs-scope": "write"
       }
     },
+    "/api/v1/titles/delete": {
+      "post": {
+        "responses": {},
+        "summary": "",
+        "x-holyarrs-part": "media",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "write"
+      }
+    },
     "/api/v1/titles/lookup": {
       "get": {
         "description": "Finds movies by name, tmdb:<id> or imdb:<tt id>, and says whether each is in the Library or on the Never-add list. For a Kid (a member with an age-rating limit), only movies their limit allows are listed.",
@@ -35062,6 +35124,24 @@
         "tags": [
           "Library"
         ],
+        "x-holyarrs-part": "media",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "write"
+      }
+    },
+    "/api/v1/titles/relink": {
+      "post": {
+        "responses": {},
+        "summary": "",
+        "x-holyarrs-part": "media",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "write"
+      }
+    },
+    "/api/v1/titles/relink/suggest": {
+      "post": {
+        "responses": {},
+        "summary": "",
         "x-holyarrs-part": "media",
         "x-holyarrs-permission": "manage_library",
         "x-holyarrs-scope": "write"
@@ -38556,9 +38636,23 @@
             }
           }
         ],
-        "responses": {},
-        "summary": "",
-        "x-holyarrs-part": "",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "{\"app_tokens\": [...]}"
+          }
+        },
+        "summary": "A person's app sign-ins",
+        "tags": [
+          "Sign-in"
+        ],
+        "x-holyarrs-part": "core",
         "x-holyarrs-permission": "users",
         "x-holyarrs-scope": "admin"
       }
@@ -38583,9 +38677,19 @@
             }
           }
         ],
-        "responses": {},
-        "summary": "",
-        "x-holyarrs-part": "",
+        "responses": {
+          "204": {
+            "description": "Removed."
+          },
+          "404": {
+            "description": "No such app sign-in."
+          }
+        },
+        "summary": "Remove a person's app sign-in",
+        "tags": [
+          "Sign-in"
+        ],
+        "x-holyarrs-part": "core",
         "x-holyarrs-permission": "users",
         "x-holyarrs-scope": "admin"
       }
@@ -39176,6 +39280,7 @@
     "control": "The controls: part switches, stage pause, resume and restart, reconnecting one linked app, whole-app restart, restart in safe mode and shut down.",
     "health_read": "Health states only, for monitoring companions.",
     "mcp": "An AI connection only: the AI tools route and nothing else. The tools act as the key's person, within their permissions.",
+    "metrics_read": "The counts at /metrics only, for Prometheus. The route is off unless HOLYARRS_METRICS=1.",
     "read": "Look: the GET routes that hand out no secrets (backups, keys, tokens, sign-in settings and the people list need admin).",
     "write": "Change: every route that is not a GET, except the admin ones and the controls."
   }
