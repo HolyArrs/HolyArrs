@@ -352,3 +352,18 @@ func TestCoreNamesNoModuleTable(t *testing.T) {
 		}
 	}
 }
+
+// TestModulesDocListsEveryModule: the module table in docs/dev/modules.md
+// names every module, so a new one cannot ship undocumented.
+func TestModulesDocListsEveryModule(t *testing.T) {
+	b, err := os.ReadFile(filepath.Join(repoRoot(t), "docs/dev/modules.md"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	doc := string(b)
+	for _, m := range Modules {
+		if !strings.Contains(doc, "| `"+m+"` |") {
+			t.Errorf("docs/dev/modules.md has no table row for module %s", m)
+		}
+	}
+}
