@@ -233,5 +233,10 @@
 	"shows.page.packAtATime": "Bir seferde {n} bölüm",
 	"shows.tools.packNote": "Bu sezon paketinden bir seferde {n} bölüm olarak gelir.",
 	"shows.tools.getNext": "Sonraki {n} bölümü al",
-	"shows.page.packOneAtATime": "Bir seferde 1 bölüm"
+	"shows.page.packOneAtATime": "Bir seferde 1 bölüm",
+	"shows.page.seasonFolders": "Sezon klasörleri",
+	"shows.page.seasonFoldersFollow": "Adlandırma ayarına uy",
+	"shows.page.seasonFoldersOn": "Her sezon için bir klasör",
+	"shows.page.seasonFoldersOff": "Bölümler doğrudan dizi klasöründe",
+	"shows.page.seasonFoldersRename": "Şimdi hiçbir şey taşınmaz. Dosyalar yeniden adlandırıldığında taşınır."
 }

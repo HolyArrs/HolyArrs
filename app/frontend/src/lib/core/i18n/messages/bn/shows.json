@@ -233,5 +233,10 @@
 	"shows.page.packAtATime": "একবারে {n}টি এপিসোড",
 	"shows.tools.packNote": "এই সিজন তার প্যাক থেকে একবারে {n}টি এপিসোড করে আসে।",
 	"shows.tools.getNext": "পরের {n}টি এপিসোড নিন",
-	"shows.page.packOneAtATime": "একবারে ১টি এপিসোড"
+	"shows.page.packOneAtATime": "একবারে ১টি এপিসোড",
+	"shows.page.seasonFolders": "সিজন ফোল্ডার",
+	"shows.page.seasonFoldersFollow": "নামকরণের সেটিং মেনে চলুন",
+	"shows.page.seasonFoldersOn": "প্রতিটি সিজনের জন্য একটি ফোল্ডার",
+	"shows.page.seasonFoldersOff": "পর্বগুলো সরাসরি শোয়ের ফোল্ডারে",
+	"shows.page.seasonFoldersRename": "এখন কিছুই সরবে না। নাম বদলালে ফাইলগুলো সরবে।"
 }

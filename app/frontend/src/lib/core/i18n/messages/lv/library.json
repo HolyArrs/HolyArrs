@@ -517,5 +517,9 @@
 	"library.deleted.deleteFailed": "Failus neizdevās izdzēst",
 	"library.import.seasonsHave": "Manas sērijas un nākamās",
 	"library.import.seasonsHaveHelp": "Jau esošās sērijas turpina saņemt labākas kopijas, kā arī viss, kas tiek rādīts no šodienas. Trūkstošās vecās sērijas netiek meklētas.",
-	"library.import.keepOff": "Tie tiek pievienoti ar izslēgtu “Uzturēt aktuālu”, kā iestatīts sadaļā <a>Filmu un TV noklusējumi</a>."
+	"library.import.keepOff": "Tie tiek pievienoti ar izslēgtu “Uzturēt aktuālu”, kā iestatīts sadaļā <a>Filmu un TV noklusējumi</a>.",
+	"library.report.seasonFolders.one": "Sezonu mapes mainītas {n} nosaukumam",
+	"library.report.seasonFolders.many": "Sezonu mapes mainītas {n} nosaukumiem",
+	"library.report.seasonFolders.partOne": "Sezonu mapes mainītas {ok} no {total} nosaukuma",
+	"library.report.seasonFolders.partMany": "Sezonu mapes mainītas {ok} no {total} nosaukumiem"
 }

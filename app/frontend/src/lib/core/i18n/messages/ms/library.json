@@ -517,5 +517,9 @@
 	"library.deleted.deleteFailed": "Fail tidak dapat dipadam",
 	"library.import.seasonsHave": "Episod yang saya ada, serta yang akan datang",
 	"library.import.seasonsHaveHelp": "Episod yang anda sudah ada terus mendapat salinan lebih baik, serta semua yang ditayangkan mulai hari ini. Episod lama yang tiada tidak dicari.",
-	"library.import.keepOff": "Semuanya masuk dengan \"Kekalkan terkini\" dimatikan, seperti yang ditetapkan dalam <a>Lalai filem dan TV</a>."
+	"library.import.keepOff": "Semuanya masuk dengan \"Kekalkan terkini\" dimatikan, seperti yang ditetapkan dalam <a>Lalai filem dan TV</a>.",
+	"library.report.seasonFolders.one": "Folder musim diubah pada {n} tajuk",
+	"library.report.seasonFolders.many": "Folder musim diubah pada {n} tajuk",
+	"library.report.seasonFolders.partOne": "Folder musim diubah pada {ok} daripada {total} tajuk",
+	"library.report.seasonFolders.partMany": "Folder musim diubah pada {ok} daripada {total} tajuk"
 }

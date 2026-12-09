@@ -233,5 +233,10 @@
 	"shows.page.packAtATime": "{n} épisodes à la fois",
 	"shows.tools.packNote": "Cette saison vient de son pack, {n} épisodes à la fois.",
 	"shows.tools.getNext": "Récupérer les {n} épisodes suivants",
-	"shows.page.packOneAtATime": "1 épisode à la fois"
+	"shows.page.packOneAtATime": "1 épisode à la fois",
+	"shows.page.seasonFolders": "Dossiers de saison",
+	"shows.page.seasonFoldersFollow": "Suivre le réglage des noms",
+	"shows.page.seasonFoldersOn": "Un dossier par saison",
+	"shows.page.seasonFoldersOff": "Épisodes directement dans le dossier de la série",
+	"shows.page.seasonFoldersRename": "Rien ne bouge pour l'instant. Les fichiers bougent quand vous les renommez."
 }

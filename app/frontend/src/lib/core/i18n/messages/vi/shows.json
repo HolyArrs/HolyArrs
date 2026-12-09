@@ -233,5 +233,10 @@
 	"shows.page.packAtATime": "Mỗi lần {n} tập",
 	"shows.tools.packNote": "Mùa này đến từ gói của nó, mỗi lần {n} tập.",
 	"shows.tools.getNext": "Lấy {n} tập tiếp theo",
-	"shows.page.packOneAtATime": "Mỗi lần 1 tập"
+	"shows.page.packOneAtATime": "Mỗi lần 1 tập",
+	"shows.page.seasonFolders": "Thư mục mùa",
+	"shows.page.seasonFoldersFollow": "Theo cài đặt đặt tên",
+	"shows.page.seasonFoldersOn": "Một thư mục cho mỗi mùa",
+	"shows.page.seasonFoldersOff": "Các tập nằm thẳng trong thư mục phim",
+	"shows.page.seasonFoldersRename": "Bây giờ chưa có gì di chuyển. Tệp sẽ di chuyển khi bạn đổi tên."
 }

@@ -233,5 +233,10 @@
 	"shows.page.packAtATime": "每次 {n} 集",
 	"shows.tools.packNote": "本季从整季包中每次获取 {n} 集。",
 	"shows.tools.getNext": "获取接下来的 {n} 集",
-	"shows.page.packOneAtATime": "每次 1 集"
+	"shows.page.packOneAtATime": "每次 1 集",
+	"shows.page.seasonFolders": "季文件夹",
+	"shows.page.seasonFoldersFollow": "跟随命名设置",
+	"shows.page.seasonFoldersOn": "每季一个文件夹",
+	"shows.page.seasonFoldersOff": "剧集直接放在剧集文件夹中",
+	"shows.page.seasonFoldersRename": "现在不会移动任何文件。重命名文件时才会移动。"
 }

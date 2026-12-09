@@ -14,6 +14,7 @@
 	import ActionMenu from '#lib/ui/ActionMenu.svelte';
 	import Menu, { type MenuItem } from '#lib/ui/Menu.svelte';
 	import IconButton from '#lib/ui/IconButton.svelte';
+	import SeasonFolderTree from './SeasonFolderTree.svelte';
 	import StatusPill from '#lib/ui/StatusPill.svelte';
 	import Chip from '#lib/ui/Chip.svelte';
 	import Skeleton from '#lib/ui/Skeleton.svelte';
@@ -113,6 +114,8 @@
 	let eNew = $state('all');
 	// Season packs: 0 gets the whole season, 1 to 10 that many episodes ahead.
 	let ePack = $state(0);
+	// Season folders: '' follows the naming setting; files move only with Rename files.
+	let eFolders = $state<'' | 'on' | 'off'>('');
 	let eSource = $state('tmdb');
 	let eName = $state('');
 	let editError = $state('');
@@ -123,6 +126,9 @@
 	const staff = $derived(session.can('manage_library'));
 	const show = $derived(title.show);
 	const order = $derived(show?.episode_order ?? 'aired');
+	// The example tree under the Season folders choice: what the show's folder looks like with it.
+	const foldersOn = $derived(eFolders === 'on' || (eFolders === '' && (show?.naming_season_folders ?? true)));
+	const showFolderName = $derived(title.versions.find((v) => v.main)?.folder_path.split(/[\\/]/).filter(Boolean).pop() || title.name);
 	// Routine events stay off this card; the History page lists them all.
 	const historyRows = $derived(groupDownloads(history.filter((e) => !isRoutine(e.Kind))).slice(0, 8));
 	const historyTitles = $derived(new Map([[title.id, title]]));
@@ -436,6 +442,7 @@
 		eOrder = show?.episode_order ?? 'aired';
 		eNew = show?.new_seasons ?? 'all';
 		ePack = show?.pack_window ?? 0;
+		eFolders = show?.season_folders ?? '';
 		eSource = show?.details_source ?? 'tmdb';
 		eName = title.custom_name ? title.name : '';
 		editDialog?.showModal();
@@ -454,7 +461,7 @@
 		saving = true;
 		editError = '';
 		try {
-			const body: Record<string, unknown> = { episode_order: eOrder, new_seasons: eNew, pack_window: packWindowValue(ePack), details_source: eSource, custom_name: ownName(eName, title) };
+			const body: Record<string, unknown> = { episode_order: eOrder, new_seasons: eNew, pack_window: packWindowValue(ePack), season_folders: eFolders, details_source: eSource, custom_name: ownName(eName, title) };
 			if (eRules) body.pick_rules_id = eRules;
 			onchange((await api.put<{ title: TitleView }>(`/titles/${title.id}`, body)).title);
 			editDialog?.close();
@@ -740,6 +747,16 @@
 				</label>
 				<span class="hint">{t('shows.page.packHint', { n: packWindowValue(ePack) })}</span>
 			{/if}
+		</div>
+		<div class="field">
+			<label for="e-folders">{t('shows.page.seasonFolders')}</label>
+			<select id="e-folders" class="input" bind:value={eFolders}>
+				<option value="">{t('shows.page.seasonFoldersFollow')}</option>
+				<option value="on">{t('shows.page.seasonFoldersOn')}</option>
+				<option value="off">{t('shows.page.seasonFoldersOff')}</option>
+			</select>
+			<SeasonFolderTree show={showFolderName} season={show?.season_folder_name ?? ''} on={foldersOn} />
+			<span class="hint">{t('shows.page.seasonFoldersRename')}</span>
 		</div>
 		<div class="field">
 			<label for="e-source">{t('shows.page.detailsFrom')}</label>

@@ -233,5 +233,10 @@
 	"shows.page.packAtATime": "Epizod najednou: {n}",
 	"shows.tools.packNote": "Tato sezóna se bere z balíčku po {n} epizodách.",
 	"shows.tools.getNext": "Stáhnout dalších {n} epizod",
-	"shows.page.packOneAtATime": "1 epizoda najednou"
+	"shows.page.packOneAtATime": "1 epizoda najednou",
+	"shows.page.seasonFolders": "Složky sérií",
+	"shows.page.seasonFoldersFollow": "Podle nastavení názvů",
+	"shows.page.seasonFoldersOn": "Složka pro každou řadu",
+	"shows.page.seasonFoldersOff": "Epizody přímo ve složce seriálu",
+	"shows.page.seasonFoldersRename": "Teď se nic nepřesune. Soubory se přesunou, až je přejmenujete."
 }

@@ -233,5 +233,10 @@
 	"shows.page.packAtATime": "По {n} епизода наведнъж",
 	"shows.tools.packNote": "Този сезон идва от пакета си по {n} епизода наведнъж.",
 	"shows.tools.getNext": "Вземане на следващите {n} епизода",
-	"shows.page.packOneAtATime": "По 1 епизод наведнъж"
+	"shows.page.packOneAtATime": "По 1 епизод наведнъж",
+	"shows.page.seasonFolders": "Папки за сезони",
+	"shows.page.seasonFoldersFollow": "Според настройката за имена",
+	"shows.page.seasonFoldersOn": "Папка за всеки сезон",
+	"shows.page.seasonFoldersOff": "Епизодите направо в папката на сериала",
+	"shows.page.seasonFoldersRename": "Сега нищо не се мести. Файловете се местят, когато ги преименувате."
 }

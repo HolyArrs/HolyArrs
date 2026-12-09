@@ -233,5 +233,10 @@
 	"shows.page.packAtATime": "ഒരു സമയം {n} എപ്പിസോഡുകൾ",
 	"shows.tools.packNote": "ഈ സീസൺ അതിന്റെ പായ്ക്കിൽ നിന്ന് ഒരു സമയം {n} എപ്പിസോഡുകളായി വരുന്നു.",
 	"shows.tools.getNext": "അടുത്ത {n} എപ്പിസോഡുകൾ എടുക്കുക",
-	"shows.page.packOneAtATime": "ഒരു സമയം 1 എപ്പിസോഡ്"
+	"shows.page.packOneAtATime": "ഒരു സമയം 1 എപ്പിസോഡ്",
+	"shows.page.seasonFolders": "സീസൺ ഫോൾഡറുകൾ",
+	"shows.page.seasonFoldersFollow": "പേരിടൽ ക്രമീകരണം പിന്തുടരുക",
+	"shows.page.seasonFoldersOn": "ഓരോ സീസണിനും ഒരു ഫോൾഡർ",
+	"shows.page.seasonFoldersOff": "എപ്പിസോഡുകൾ നേരിട്ട് ഷോ ഫോൾഡറിൽ",
+	"shows.page.seasonFoldersRename": "ഇപ്പോൾ ഒന്നും നീങ്ങില്ല. പേരുമാറ്റുമ്പോൾ ഫയലുകൾ നീങ്ങും."
 }

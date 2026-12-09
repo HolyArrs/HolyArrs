@@ -233,5 +233,10 @@
 	"shows.page.packAtATime": "Epizodes vienlaikus: {n}",
 	"shows.tools.packNote": "Šī sezona tiek iegūta no savas pakas pa {n} epizodēm vienlaikus.",
 	"shows.tools.getNext": "Iegūt nākamās {n} epizodes",
-	"shows.page.packOneAtATime": "1 epizode vienlaikus"
+	"shows.page.packOneAtATime": "1 epizode vienlaikus",
+	"shows.page.seasonFolders": "Sezonu mapes",
+	"shows.page.seasonFoldersFollow": "Sekot nosaukumu iestatījumam",
+	"shows.page.seasonFoldersOn": "Mape katrai sezonai",
+	"shows.page.seasonFoldersOff": "Epizodes tieši seriāla mapē",
+	"shows.page.seasonFoldersRename": "Tagad nekas netiek pārvietots. Faili pārvietojas, kad tos pārdēvējat."
 }

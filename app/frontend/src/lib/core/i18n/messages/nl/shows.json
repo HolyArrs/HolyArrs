@@ -233,5 +233,10 @@
 	"shows.page.packAtATime": "{n} afleveringen tegelijk",
 	"shows.tools.packNote": "Dit seizoen komt uit zijn pakket, {n} afleveringen tegelijk.",
 	"shows.tools.getNext": "Volgende {n} afleveringen ophalen",
-	"shows.page.packOneAtATime": "1 aflevering tegelijk"
+	"shows.page.packOneAtATime": "1 aflevering tegelijk",
+	"shows.page.seasonFolders": "Seizoensmappen",
+	"shows.page.seasonFoldersFollow": "Volg de naamgevingsinstelling",
+	"shows.page.seasonFoldersOn": "Een map voor elk seizoen",
+	"shows.page.seasonFoldersOff": "Afleveringen direct in de map van de serie",
+	"shows.page.seasonFoldersRename": "Er wordt nu niets verplaatst. Bestanden verhuizen als je ze hernoemt."
 }
