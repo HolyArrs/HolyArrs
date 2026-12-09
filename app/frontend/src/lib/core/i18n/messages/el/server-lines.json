@@ -2519,5 +2519,18 @@
 	"server.library.send-kind-movie-show-or-music": "στείλε ?kind=movie, show ή music",
 	"server.library.this-version-s-file-is-back": "το αρχείο αυτής της παραλλαγής υπάρχει ξανά στον δίσκο· σαρώστε πρώτα ξανά τον τίτλο",
 	"server.library.version-library-folder-unread": "ο φάκελος βιβλιοθήκης αυτής της παραλλαγής δεν διαβάζεται ή είναι άδειος· ελέγξτε ότι ο δίσκος του είναι συνδεδεμένος",
-	"server.plugins.send-for-owner-or-for-everyone": "στείλε {\"for\": \"owner\"} ή {\"for\": \"everyone\", \"kids\": true}"
+	"server.plugins.send-for-owner-or-for-everyone": "στείλε {\"for\": \"owner\"} ή {\"for\": \"everyone\", \"kids\": true}",
+	"server.accounts.removed-s-app-sign-in-on": "Ο/Η {name} αφαίρεσε τη σύνδεση εφαρμογής του/της {name2} στη συσκευή {device}",
+	"server.accounts.removed-the-app-sign-in-on": "Ο/Η {name} αφαίρεσε τη σύνδεση εφαρμογής στη συσκευή {device}",
+	"server.accounts.signed-in-the-app-on": "Ο/Η {name} συνδέθηκε στην εφαρμογή στη συσκευή {device}",
+	"server.accounts.no-such-app-sign-in": "δεν υπάρχει τέτοια σύνδεση εφαρμογής",
+	"server.accounts.send-device-living-room-tv": "στείλε {\"device\": \"Τηλεόραση σαλονιού\"}",
+	"server.accounts.sign-in-with-your-password-on": "συνδέσου πρώτα με τον κωδικό σου σε αυτή τη συσκευή και μετά ζήτησε σύνδεση εφαρμογής",
+	"server.accounts.you-have-app-sign-ins-remove": "έχεις {appmax} συνδέσεις εφαρμογής· αφαίρεσε μία στον Λογαριασμό μου",
+	"server.migrate.default-subtitle-languages-for-shows": "Προεπιλεγμένες γλώσσες υποτίτλων για σειρές",
+	"server.migrate.holyarrs-has-default-languages-for-movies": "Το HolyArrs έχει προεπιλεγμένες γλώσσες για ταινίες και σειρές και μία λίστα ανά τίτλο· ορίστε αυτήν στους τίτλους που τη χρησιμοποιούσαν",
+	"server.migrate.new-movies-wish-for-these-languages": "οι νέες ταινίες επιθυμούν αυτές τις γλώσσες",
+	"server.migrate.new-shows-wish-for-these-languages": "οι νέες σειρές επιθυμούν αυτές τις γλώσσες",
+	"server.migrate.the-default-languages-for-shows-are": "οι προεπιλεγμένες γλώσσες για σειρές επέστρεψαν όπως ήταν",
+	"server.discover.send-an-api-key-with-the": "στείλτε ένα κλειδί API με το εύρος {scopemetrics}"
 }

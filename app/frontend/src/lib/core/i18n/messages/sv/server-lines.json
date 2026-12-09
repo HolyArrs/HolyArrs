@@ -2519,5 +2519,18 @@
 	"server.library.send-kind-movie-show-or-music": "skicka ?kind=movie, show eller music",
 	"server.library.this-version-s-file-is-back": "filen för den här Versionen finns på disken igen; skanna om titeln först",
 	"server.library.version-library-folder-unread": "biblioteksmappen för den här Versionen går inte att läsa eller är tom; kontrollera att enheten är ansluten",
-	"server.plugins.send-for-owner-or-for-everyone": "skicka {\"for\": \"owner\"} eller {\"for\": \"everyone\", \"kids\": true}"
+	"server.plugins.send-for-owner-or-for-everyone": "skicka {\"for\": \"owner\"} eller {\"for\": \"everyone\", \"kids\": true}",
+	"server.accounts.removed-s-app-sign-in-on": "{name} tog bort {name2}s appinloggning på {device}",
+	"server.accounts.removed-the-app-sign-in-on": "{name} tog bort appinloggningen på {device}",
+	"server.accounts.signed-in-the-app-on": "{name} loggade in i appen på {device}",
+	"server.accounts.no-such-app-sign-in": "det finns ingen sådan appinloggning",
+	"server.accounts.send-device-living-room-tv": "skicka {\"device\": \"Vardagsrums-tv\"}",
+	"server.accounts.sign-in-with-your-password-on": "logga först in med ditt lösenord på den här enheten och be sedan om en appinloggning",
+	"server.accounts.you-have-app-sign-ins-remove": "du har {appmax} appinloggningar; ta bort en under Mitt konto",
+	"server.migrate.default-subtitle-languages-for-shows": "Standardspråk för undertexter till serier",
+	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs har standardspråk för filmer och serier och en lista per titel; ange den här på de titlar som använde den",
+	"server.migrate.new-movies-wish-for-these-languages": "nya filmer önskar de här språken",
+	"server.migrate.new-shows-wish-for-these-languages": "nya serier önskar de här språken",
+	"server.migrate.the-default-languages-for-shows-are": "standardspråken för serier är tillbaka som de var",
+	"server.discover.send-an-api-key-with-the": "skicka en API-nyckel med omfånget {scopemetrics}"
 }

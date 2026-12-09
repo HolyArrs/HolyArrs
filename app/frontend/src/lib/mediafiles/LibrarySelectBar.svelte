@@ -31,10 +31,12 @@
 		searchTitles: (ids: number[]) => void;
 		reviewCopies: () => void;
 		renameTitles: (ids: number[]) => void;
+		relinkTitles: (ids: number[]) => void;
+		relinkOn?: boolean;
 		askDelete: (ids: number[]) => void;
 		stopSelecting: () => void;
 	};
-	let { selecting, phone, kind, busy, pickedCount, pickedIds, shownCount, allPicked, copyPicksCount, phoneActs, moveItems, rulesItems, musicItems = [], tagsItems, pickAll, setKeep, searchTitles, laterIds = [], downloadNow, reviewCopies, renameTitles, askDelete, stopSelecting }: Props = $props();
+	let { selecting, phone, kind, busy, pickedCount, pickedIds, shownCount, allPicked, copyPicksCount, phoneActs, moveItems, rulesItems, musicItems = [], tagsItems, pickAll, setKeep, searchTitles, laterIds = [], downloadNow, reviewCopies, renameTitles, relinkTitles, relinkOn = true, askDelete, stopSelecting }: Props = $props();
 	// Phones: the actions open as a bottom sheet with full-size rows, not a dropdown over the list and the tab bar.
 	let sheetOpen = $state(false);
 	type Act = Extract<MenuItem, { label: string; kind?: 'item' }>;
@@ -74,6 +76,7 @@
 			<Menu label={t('mediafiles.select.tags')} variant="button" text={t('mediafiles.select.tags')} icon="tag" items={tagsItems} width={200} placement="above" portal />
 			<Button size="md" icon="search" disabled={busy || !pickedCount} onclick={() => searchTitles(pickedIds)}>{t('mediafiles.select.searchNow')}</Button>
 			<Button size="md" icon="pencil" disabled={busy || !pickedCount} onclick={() => renameTitles(pickedIds)} data-testid="select-rename">{t('library.rename.title')}</Button>
+			{#if relinkOn}<Button size="md" icon="folder" disabled={busy || !pickedCount} onclick={() => relinkTitles(pickedIds)} data-testid="select-relink">{t('mediafiles.bulk.relink')}</Button>{/if}
 			{#if kind === 'movie'}<Button size="md" icon="copy" disabled={busy || !copyPicksCount} onclick={reviewCopies} data-testid="select-find-copy">{t('mediafiles.select.findCopy')}</Button>{/if}
 		{/if}
 		<Button variant="destructive" size="md" icon="trash" disabled={busy || !pickedCount} onclick={() => askDelete(pickedIds)} data-testid="select-delete">{t('mediafiles.select.remove')} {pickedCount || ''}</Button>
