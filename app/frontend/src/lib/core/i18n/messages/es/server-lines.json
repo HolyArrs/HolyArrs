@@ -2519,5 +2519,17 @@
 	"server.library.send-kind-movie-show-or-music": "envía ?kind=movie, show o music",
 	"server.library.this-version-s-file-is-back": "el archivo de esta Versión vuelve a estar en el disco; primero vuelve a escanear el título",
 	"server.library.version-library-folder-unread": "la carpeta de biblioteca de esta Versión no se puede leer o está vacía; comprueba que su unidad esté conectada",
-	"server.plugins.send-for-owner-or-for-everyone": "envía {\"for\": \"owner\"} o {\"for\": \"everyone\", \"kids\": true}"
+	"server.plugins.send-for-owner-or-for-everyone": "envía {\"for\": \"owner\"} o {\"for\": \"everyone\", \"kids\": true}",
+	"server.accounts.removed-s-app-sign-in-on": "{name} quitó el inicio de sesión de la app de {name2} en {device}",
+	"server.accounts.removed-the-app-sign-in-on": "{name} quitó el inicio de sesión de la app en {device}",
+	"server.accounts.signed-in-the-app-on": "{name} inició sesión en la app en {device}",
+	"server.accounts.no-such-app-sign-in": "no existe ese inicio de sesión de app",
+	"server.accounts.send-device-living-room-tv": "envía {\"device\": \"Tele del salón\"}",
+	"server.accounts.sign-in-with-your-password-on": "primero inicia sesión con tu contraseña en este dispositivo y luego pide un inicio de sesión de app",
+	"server.accounts.you-have-app-sign-ins-remove": "tienes {appmax} inicios de sesión de app; quita uno en Mi cuenta",
+	"server.migrate.default-subtitle-languages-for-shows": "Idiomas de subtítulos por defecto para series",
+	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs tiene idiomas por defecto para películas y series y una lista por título; define esta en los títulos que la usaban",
+	"server.migrate.new-movies-wish-for-these-languages": "las películas nuevas piden estos idiomas",
+	"server.migrate.new-shows-wish-for-these-languages": "las series nuevas piden estos idiomas",
+	"server.migrate.the-default-languages-for-shows-are": "los idiomas por defecto de las series volvieron a como estaban"
 }

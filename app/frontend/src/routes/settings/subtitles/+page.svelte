@@ -127,7 +127,7 @@
 	async function saveSettings(e: SubmitEvent) {
 		e.preventDefault();
 		if (!settings) return;
-		setError = wishProblem(settings.languages);
+		setError = wishProblem(settings.languages) || wishProblem(settings.show_languages ?? []);
 		if (setError) return;
 		setBusy = true;
 		try {
@@ -295,8 +295,22 @@
 				<span><b>{t('settings.subtitles.searchShows')}</b></span>
 			</label>
 			<p class="xs muted hint-block">{t('settings.subtitles.searchKindHint')}</p>
-			<WishEditor bind:wants={settings.languages} {langs} id="def" translate={trReady} />
-			{#if settings.languages.length}<p class="xs muted hint-block">
+			<!-- A list for a kind that is not searched would do nothing, so it hides; its languages are kept. -->
+			{#if settings.search_movies || (settings.search_shows && !settings.show_languages)}
+				{#if settings.show_languages && settings.search_shows}<p><b>{t('settings.subtitles.movies')}</b></p>{/if}
+				<WishEditor bind:wants={settings.languages} {langs} id="def" translate={trReady} />
+			{/if}
+			{#if settings.search_movies && settings.search_shows}
+				<label class="checkline">
+					<input type="checkbox" checked={!!settings.show_languages} onchange={(e) => (settings!.show_languages = e.currentTarget.checked ? settings!.languages.map((w) => ({ ...w })) : null)} data-testid="subtitle-shows-own" />
+					<span><b>{t('settings.subtitles.showsOwn')}</b></span>
+				</label>
+			{/if}
+			{#if settings.show_languages && settings.search_shows}
+				<p><b>{t('settings.subtitles.shows')}</b></p>
+				<WishEditor bind:wants={settings.show_languages} {langs} id="def-shows" translate={trReady} />
+			{/if}
+			{#if settings.languages.length || settings.show_languages?.length}<p class="xs muted hint-block">
 				<b>{t('settings.subtitles.hiLabel')}</b> {t('settings.subtitles.hiText')}
 				<b>{t('settings.subtitles.forcedLabel')}</b> {t('settings.subtitles.forcedText')}
 			</p>{/if}

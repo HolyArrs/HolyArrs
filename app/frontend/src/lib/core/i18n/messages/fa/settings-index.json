@@ -223,6 +223,8 @@
 	"settings.index.downloaders.remove-defaults.what-removing-a-download-does-by-default.words": "حذف پاک کردن فایل‌ها رد شد جستجوی دوباره",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.label": "امتحان دانلودر بعدی",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.words": "جایگزین دانلودر",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.label": "دانلود به‌صورت خودکار",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.words": "توقف دانلود خودکار دستی",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.label": "ثانیه بین ارسال‌ها به یک دانلودر",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.words": "تأخیر ثانیه ارسال",
 	"settings.index.pick-rules.pick-rules-card.quality.label": "کیفیت",

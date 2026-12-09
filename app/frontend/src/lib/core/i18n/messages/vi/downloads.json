@@ -1343,6 +1343,7 @@
 	"downloads.noDl.add": "Thêm trình tải",
 	"downloads.hl.noUsenetDl": "chưa thiết lập trình tải Usenet nào",
 	"downloads.hl.noTorrentDl": "chưa thiết lập trình tải torrent nào",
+	"downloads.hl.autoOff": "tải xuống tự động đang tắt",
 	"downloads.problem.waitingForFiles": "Đang chờ tệp",
 	"downloads.problem.importBlocked": "Nhập bị chặn",
 	"downloads.problem.missingArticles": "Thiếu bài",

@@ -223,6 +223,8 @@
 	"settings.index.downloaders.remove-defaults.what-removing-a-download-does-by-default.words": "সরান মুছুন ফাইল বাতিল আবার খুঁজুন remove delete files turned down search again",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.label": "পরের ডাউনলোডার চেষ্টা করুন",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.words": "ফলব্যাক ডাউনলোডার fallback downloader",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.label": "নিজে থেকে ডাউনলোড",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.words": "বন্ধ স্বয়ংক্রিয় ডাউনলোড ম্যানুয়াল",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.label": "একটি ডাউনলোডারে পাঠানোর মাঝে সেকেন্ড",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.words": "দেরি সেকেন্ড পাঠানো delay seconds send",
 	"settings.index.pick-rules.pick-rules-card.quality.label": "কোয়ালিটি",

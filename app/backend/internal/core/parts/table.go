@@ -277,6 +277,7 @@ var routeOwners = map[string]Owner{
 	"GET /api/v1/health/disks":                 Core,
 	"POST /api/v1/health/checks/run":           Core,
 	"GET /api/v1/health/states":                Core,
+	"GET /metrics":                             Core,
 	"GET /api/v1/settings/health":              Core,
 	"PUT /api/v1/settings/health":              Core,
 	"GET /api/v1/settings/alerts":              Core,
@@ -616,6 +617,9 @@ var routeOwners = map[string]Owner{
 	"PUT /api/v1/titles/{id}/leftovers/{fid}":    ByTitle,
 	"POST /api/v1/titles/{id}/rescan":            ByTitle,
 	"POST /api/v1/titles/{id}/delete":            ByTitle,
+	"POST /api/v1/titles/delete":                 Media,
+	"POST /api/v1/titles/relink/suggest":         Media,
+	"POST /api/v1/titles/relink":                 Media,
 
 	// Movies.
 	"POST /api/v1/titles":                                  movies,

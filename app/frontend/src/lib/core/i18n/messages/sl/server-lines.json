@@ -2519,5 +2519,17 @@
 	"server.library.send-kind-movie-show-or-music": "pošlji ?kind=movie, show ali music",
 	"server.library.this-version-s-file-is-back": "datoteka te različice je spet na disku; najprej znova preglej naslov",
 	"server.library.version-library-folder-unread": "mape knjižnice te različice ni mogoče prebrati ali je prazna; preveri, ali je njen pogon priključen",
-	"server.plugins.send-for-owner-or-for-everyone": "pošlji {\"for\": \"owner\"} ali {\"for\": \"everyone\", \"kids\": true}"
+	"server.plugins.send-for-owner-or-for-everyone": "pošlji {\"for\": \"owner\"} ali {\"for\": \"everyone\", \"kids\": true}",
+	"server.accounts.removed-s-app-sign-in-on": "{name} je odstranil prijavo v aplikacijo uporabnika {name2} na napravi {device}",
+	"server.accounts.removed-the-app-sign-in-on": "{name} je odstranil prijavo v aplikacijo na napravi {device}",
+	"server.accounts.signed-in-the-app-on": "{name} se je prijavil v aplikacijo na napravi {device}",
+	"server.accounts.no-such-app-sign-in": "take prijave v aplikacijo ni",
+	"server.accounts.send-device-living-room-tv": "pošlji {\"device\": \"Televizija v dnevni sobi\"}",
+	"server.accounts.sign-in-with-your-password-on": "najprej se na tej napravi prijavi z geslom, nato zahtevaj prijavo v aplikacijo",
+	"server.accounts.you-have-app-sign-ins-remove": "imaš {appmax} prijav v aplikacijo; eno odstrani v Moj račun",
+	"server.migrate.default-subtitle-languages-for-shows": "Privzeti jeziki podnapisov za serije",
+	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs ima privzete jezike za filme in serije ter seznam za vsak naslov; tega nastavi na naslovih, ki so ga uporabljali",
+	"server.migrate.new-movies-wish-for-these-languages": "novi filmi želijo te jezike",
+	"server.migrate.new-shows-wish-for-these-languages": "nove serije želijo te jezike",
+	"server.migrate.the-default-languages-for-shows-are": "privzeti jeziki za serije so spet, kot so bili"
 }

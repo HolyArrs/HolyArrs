@@ -2519,5 +2519,17 @@
 	"server.library.send-kind-movie-show-or-music": "pošli ?kind=movie, show nebo music",
 	"server.library.this-version-s-file-is-back": "soubor této Verze je znovu na disku; nejdřív titul znovu prohledejte",
 	"server.library.version-library-folder-unread": "složku knihovny této Verze nelze přečíst nebo je prázdná; zkontrolujte, že je její disk připojený",
-	"server.plugins.send-for-owner-or-for-everyone": "pošli {\"for\": \"owner\"} nebo {\"for\": \"everyone\", \"kids\": true}"
+	"server.plugins.send-for-owner-or-for-everyone": "pošli {\"for\": \"owner\"} nebo {\"for\": \"everyone\", \"kids\": true}",
+	"server.accounts.removed-s-app-sign-in-on": "{name} odebral přihlášení do aplikace uživatele {name2} na zařízení {device}",
+	"server.accounts.removed-the-app-sign-in-on": "{name} odebral přihlášení do aplikace na zařízení {device}",
+	"server.accounts.signed-in-the-app-on": "{name} se přihlásil do aplikace na zařízení {device}",
+	"server.accounts.no-such-app-sign-in": "takové přihlášení do aplikace neexistuje",
+	"server.accounts.send-device-living-room-tv": "pošli {\"device\": \"Televize v obýváku\"}",
+	"server.accounts.sign-in-with-your-password-on": "nejdřív se na tomto zařízení přihlas heslem, potom požádej o přihlášení do aplikace",
+	"server.accounts.you-have-app-sign-ins-remove": "máš {appmax} přihlášení do aplikace; jedno odeber v Můj účet",
+	"server.migrate.default-subtitle-languages-for-shows": "Výchozí jazyky titulků pro seriály",
+	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs má výchozí jazyky pro filmy a seriály a jeden seznam na titul; tento nastavte u titulů, které ho používaly",
+	"server.migrate.new-movies-wish-for-these-languages": "nové filmy si přejí tyto jazyky",
+	"server.migrate.new-shows-wish-for-these-languages": "nové seriály si přejí tyto jazyky",
+	"server.migrate.the-default-languages-for-shows-are": "výchozí jazyky pro seriály jsou zpět, jak byly"
 }

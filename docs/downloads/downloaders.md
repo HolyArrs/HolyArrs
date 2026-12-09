@@ -255,6 +255,12 @@ More in [Troubleshooting](../../help/troubleshooting/).
 
 </details>
 
+<details class="ha-more"><summary>Stop all automatic downloads</summary>
+
+On **Settings > Downloaders**, turn off **Download on its own** and press **Save**. Searches, feed checks and Keep up to date still list what they find, but nothing is sent until you choose a release yourself. Downloads already running carry on.
+
+</details>
+
 <details class="ha-more"><summary>When downloads go wrong: what counts, and the settings</summary>
 
 HolyArrs treats these like **Mark failed**:

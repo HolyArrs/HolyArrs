@@ -2505,7 +2505,6 @@
 	"server.migrate.send-the-app-as-kind-and": "bidali aplikazioa ?kind= gisa eta babeskopia-fitxategiaren izena ?name= gisa",
 	"server.migrate.the-backup-upload-did-not-finish": "babeskopiaren igoera ez da amaitu",
 	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: edizioa bere album propio gisa gordeta",
-	"server.library.library-folder-of-files-are-gone-2": "{label} liburutegiko karpeta: {known} fitxategitik {gone} desagertu dira batera; unitate edo partekatze bat ez dago muntatuta? Ez da fitxategirik falta gisa markatu",
 	"server.mediaservers.clean-up-rules-are-not-running": "garbiketa-arauak ez dira exekutatzen ari",
 	"server.mediaservers.send-keep-true-or-keep-false": "bidali {\"keep\": true} edo {\"keep\": false}",
 	"server.mediaservers.the-rule-could-not-be-read": "ezin izan da araua irakurri",
@@ -2520,5 +2519,17 @@
 	"server.library.send-kind-movie-show-or-music": "bidali ?kind=movie, show edo music",
 	"server.library.this-version-s-file-is-back": "bertsio honen fitxategia berriro diskoan dago; lehenik berreskaneatu titulua",
 	"server.library.version-library-folder-unread": "bertsio honen liburutegiko karpeta ezin da irakurri edo hutsik dago; egiaztatu bere unitatea konektatuta dagoela",
-	"server.plugins.send-for-owner-or-for-everyone": "bidali {\"for\": \"owner\"} edo {\"for\": \"everyone\", \"kids\": true}"
+	"server.plugins.send-for-owner-or-for-everyone": "bidali {\"for\": \"owner\"} edo {\"for\": \"everyone\", \"kids\": true}",
+	"server.accounts.removed-s-app-sign-in-on": "{name}(e)k {name2}(r)en aplikazioko saio-hasiera kendu du hemen: {device}",
+	"server.accounts.removed-the-app-sign-in-on": "{name}(e)k aplikazioko saio-hasiera kendu du hemen: {device}",
+	"server.accounts.signed-in-the-app-on": "{name} aplikazioan saioa hasi da hemen: {device}",
+	"server.accounts.no-such-app-sign-in": "ez dago aplikazioko saio-hasiera horrelakorik",
+	"server.accounts.send-device-living-room-tv": "bidali {\"device\": \"Egongelako telebista\"}",
+	"server.accounts.sign-in-with-your-password-on": "hasi saioa lehenik pasahitzarekin gailu honetan, eta gero eskatu aplikazioko saio-hasiera",
+	"server.accounts.you-have-app-sign-ins-remove": "{appmax} aplikazio-saio dituzu; kendu bat Nire kontuan",
+	"server.migrate.default-subtitle-languages-for-shows": "Telesailen azpititulu-hizkuntza lehenetsiak",
+	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs-ek film eta telesailetarako hizkuntza lehenetsiak eta izenburu bakoitzeko zerrenda bat ditu; ezarri hau erabiltzen zuten izenburuetan",
+	"server.migrate.new-movies-wish-for-these-languages": "film berriek hizkuntza hauek nahi dituzte",
+	"server.migrate.new-shows-wish-for-these-languages": "telesail berriek hizkuntza hauek nahi dituzte",
+	"server.migrate.the-default-languages-for-shows-are": "telesailen hizkuntza lehenetsiak lehen bezala daude berriro"
 }

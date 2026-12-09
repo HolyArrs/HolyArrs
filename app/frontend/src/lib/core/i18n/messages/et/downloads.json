@@ -1343,6 +1343,7 @@
 	"downloads.noDl.add": "Lisa allalaadija",
 	"downloads.hl.noUsenetDl": "ühtegi Useneti allalaadijat pole seadistatud",
 	"downloads.hl.noTorrentDl": "ühtegi torrentite allalaadijat pole seadistatud",
+	"downloads.hl.autoOff": "automaatsed allalaadimised on väljas",
 	"downloads.problem.waitingForFiles": "Failide ootel",
 	"downloads.problem.importBlocked": "Import blokeeritud",
 	"downloads.problem.missingArticles": "Puuduvad artiklid",

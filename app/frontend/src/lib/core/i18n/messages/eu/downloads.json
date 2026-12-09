@@ -1343,6 +1343,7 @@
 	"downloads.noDl.add": "Gehitu deskarga-kudeatzaile bat",
 	"downloads.hl.noUsenetDl": "ez dago Usenet deskarga-kudeatzailerik konfiguratuta",
 	"downloads.hl.noTorrentDl": "ez dago torrent deskarga-kudeatzailerik konfiguratuta",
+	"downloads.hl.autoOff": "deskarga automatikoak desaktibatuta daude",
 	"downloads.problem.waitingForFiles": "Fitxategien zain",
 	"downloads.problem.importBlocked": "Inportazioa blokeatuta",
 	"downloads.problem.missingArticles": "Artikuluak falta dira",

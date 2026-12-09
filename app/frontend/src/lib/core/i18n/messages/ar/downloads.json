@@ -1343,6 +1343,7 @@
 	"downloads.noDl.add": "أضف برنامج تنزيل",
 	"downloads.hl.noUsenetDl": "لم يُعدّ أي برنامج تنزيل Usenet",
 	"downloads.hl.noTorrentDl": "لم يُعدّ أي برنامج تنزيل تورنت",
+	"downloads.hl.autoOff": "التنزيلات التلقائية متوقفة",
 	"downloads.problem.waitingForFiles": "في انتظار الملفات",
 	"downloads.problem.importBlocked": "الاستيراد متوقف",
 	"downloads.problem.missingArticles": "مقالات مفقودة",

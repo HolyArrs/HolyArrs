@@ -2519,5 +2519,17 @@
 	"server.library.send-kind-movie-show-or-music": "sūtiet ?kind=movie, show vai music",
 	"server.library.this-version-s-file-is-back": "šīs Versijas fails atkal ir diskā; vispirms vēlreiz skenējiet nosaukumu",
 	"server.library.version-library-folder-unread": "šīs Versijas bibliotēkas mapi nevar nolasīt vai tā ir tukša; pārbaudiet, vai tās disks ir pievienots",
-	"server.plugins.send-for-owner-or-for-everyone": "sūti {\"for\": \"owner\"} vai {\"for\": \"everyone\", \"kids\": true}"
+	"server.plugins.send-for-owner-or-for-everyone": "sūti {\"for\": \"owner\"} vai {\"for\": \"everyone\", \"kids\": true}",
+	"server.accounts.removed-s-app-sign-in-on": "{name} noņēma {name2} pierakstīšanos lietotnē ierīcē {device}",
+	"server.accounts.removed-the-app-sign-in-on": "{name} noņēma pierakstīšanos lietotnē ierīcē {device}",
+	"server.accounts.signed-in-the-app-on": "{name} pierakstījās lietotnē ierīcē {device}",
+	"server.accounts.no-such-app-sign-in": "tādas pierakstīšanās lietotnē nav",
+	"server.accounts.send-device-living-room-tv": "sūti {\"device\": \"Viesistabas televizors\"}",
+	"server.accounts.sign-in-with-your-password-on": "vispirms šajā ierīcē pierakstieties ar paroli, pēc tam pieprasiet pierakstīšanos lietotnē",
+	"server.accounts.you-have-app-sign-ins-remove": "tev ir {appmax} pierakstīšanās lietotnē; noņem vienu sadaļā Mans konts",
+	"server.migrate.default-subtitle-languages-for-shows": "Noklusējuma subtitru valodas seriāliem",
+	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs ir noklusējuma valodas filmām un seriāliem un viens saraksts katram nosaukumam; iestati šo nosaukumiem, kas to izmantoja",
+	"server.migrate.new-movies-wish-for-these-languages": "jaunas filmas vēlas šīs valodas",
+	"server.migrate.new-shows-wish-for-these-languages": "jauni seriāli vēlas šīs valodas",
+	"server.migrate.the-default-languages-for-shows-are": "seriālu noklusējuma valodas ir atpakaļ, kādas bija"
 }

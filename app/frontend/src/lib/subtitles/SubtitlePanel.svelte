@@ -56,7 +56,7 @@
 	const idp = $derived(itemId ? `sub-e${itemId}` : `sub-t${titleId}`);
 	let data = $state<TitleSubtitles | null>(null);
 	let langs = $state<Language[]>([]);
-	let set = $state<Pick<SubtitleSettings, 'pass_mark_movie' | 'pass_mark_episode' | 'sync_from_fps' | 'sync_to_fps' | 'sync_step_ms' | 'languages' | 'search_movies' | 'search_shows'> | null>(null);
+	let set = $state<Pick<SubtitleSettings, 'pass_mark_movie' | 'pass_mark_episode' | 'sync_from_fps' | 'sync_to_fps' | 'sync_step_ms' | 'languages' | 'show_languages' | 'search_movies' | 'search_shows'> | null>(null);
 	let error = $state('');
 	let searching = $state(false);
 	let cleaning = $state(0); // a subtitle id, or -1 for the whole title
@@ -105,7 +105,7 @@
 		if (off) return { languages: [], from: 'off' };
 		if (ownRow) return { languages: ownRow.languages, from: itemId ? 'episode' : 'title' };
 		if (resolved) return resolved;
-		return set ? { languages: set.languages, from: 'default' } : null;
+		return set ? { languages: (movie ? null : set.show_languages) ?? set.languages, from: 'default' } : null;
 	});
 
 	async function load() {
