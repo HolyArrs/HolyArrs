@@ -2531,5 +2531,6 @@
 	"server.migrate.holyarrs-has-default-languages-for-movies": "a HolyArrsnak vannak alapértelmezett nyelvei filmekhez és sorozatokhoz, és címenként egy listája; ezt azokon a címeken állítsa be, amelyek használták",
 	"server.migrate.new-movies-wish-for-these-languages": "az új filmek ezeket a nyelveket kérik",
 	"server.migrate.new-shows-wish-for-these-languages": "az új sorozatok ezeket a nyelveket kérik",
-	"server.migrate.the-default-languages-for-shows-are": "a sorozatok alapértelmezett nyelvei visszaálltak a régire"
+	"server.migrate.the-default-languages-for-shows-are": "a sorozatok alapértelmezett nyelvei visszaálltak a régire",
+	"server.discover.send-an-api-key-with-the": "küldj egy API-kulcsot a(z) {scopemetrics} hatókörrel"
 }

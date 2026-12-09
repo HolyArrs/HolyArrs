@@ -2531,5 +2531,6 @@
 	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs hat Standardsprachen für Filme und Serien und eine Liste pro Titel; lege diese bei den Titeln fest, die sie genutzt haben",
 	"server.migrate.new-movies-wish-for-these-languages": "neue Filme wünschen sich diese Sprachen",
 	"server.migrate.new-shows-wish-for-these-languages": "neue Serien wünschen sich diese Sprachen",
-	"server.migrate.the-default-languages-for-shows-are": "die Standardsprachen für Serien sind wieder wie vorher"
+	"server.migrate.the-default-languages-for-shows-are": "die Standardsprachen für Serien sind wieder wie vorher",
+	"server.discover.send-an-api-key-with-the": "sende einen API-Schlüssel mit dem Bereich {scopemetrics}"
 }

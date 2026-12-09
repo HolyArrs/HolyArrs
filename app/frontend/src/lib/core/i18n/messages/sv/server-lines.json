@@ -2531,5 +2531,6 @@
 	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs har standardspråk för filmer och serier och en lista per titel; ange den här på de titlar som använde den",
 	"server.migrate.new-movies-wish-for-these-languages": "nya filmer önskar de här språken",
 	"server.migrate.new-shows-wish-for-these-languages": "nya serier önskar de här språken",
-	"server.migrate.the-default-languages-for-shows-are": "standardspråken för serier är tillbaka som de var"
+	"server.migrate.the-default-languages-for-shows-are": "standardspråken för serier är tillbaka som de var",
+	"server.discover.send-an-api-key-with-the": "skicka en API-nyckel med omfånget {scopemetrics}"
 }

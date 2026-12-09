@@ -264,6 +264,7 @@ author_details
 authorization_endpoint
 auto_approved
 auto_browser
+auto_downloads
 auto_search
 auto_update_safe
 autoplay_trailers
@@ -604,6 +605,7 @@ downloaders
 downloading
 downloads
 downloads_auto_add
+downloads_auto_import
 downloads_per_day
 downloads_reset_at
 downloads_sab_outside
@@ -1791,6 +1793,7 @@ required
 res
 reset_time_utc
 resolution
+resolutions
 resource
 resources
 restart_needed

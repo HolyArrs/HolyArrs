@@ -2531,5 +2531,6 @@
 	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs are limbi implicite pentru filme și seriale și o listă pe titlu; setează-o pe aceasta la titlurile care o foloseau",
 	"server.migrate.new-movies-wish-for-these-languages": "filmele noi doresc aceste limbi",
 	"server.migrate.new-shows-wish-for-these-languages": "serialele noi doresc aceste limbi",
-	"server.migrate.the-default-languages-for-shows-are": "limbile implicite pentru seriale sunt înapoi cum erau"
+	"server.migrate.the-default-languages-for-shows-are": "limbile implicite pentru seriale sunt înapoi cum erau",
+	"server.discover.send-an-api-key-with-the": "trimite o cheie API cu domeniul {scopemetrics}"
 }

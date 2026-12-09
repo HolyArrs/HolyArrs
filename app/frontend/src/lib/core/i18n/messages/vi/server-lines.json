@@ -2531,5 +2531,6 @@
 	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs có ngôn ngữ mặc định cho phim và phim bộ và một danh sách cho mỗi tựa; hãy đặt cái này trên các tựa đã dùng nó",
 	"server.migrate.new-movies-wish-for-these-languages": "phim mới ưu tiên các ngôn ngữ này",
 	"server.migrate.new-shows-wish-for-these-languages": "phim bộ mới ưu tiên các ngôn ngữ này",
-	"server.migrate.the-default-languages-for-shows-are": "các ngôn ngữ mặc định cho phim bộ đã trở lại như cũ"
+	"server.migrate.the-default-languages-for-shows-are": "các ngôn ngữ mặc định cho phim bộ đã trở lại như cũ",
+	"server.discover.send-an-api-key-with-the": "hãy gửi khóa API có phạm vi {scopemetrics}"
 }

@@ -2531,5 +2531,6 @@
 	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs ima privzete jezike za filme in serije ter seznam za vsak naslov; tega nastavi na naslovih, ki so ga uporabljali",
 	"server.migrate.new-movies-wish-for-these-languages": "novi filmi želijo te jezike",
 	"server.migrate.new-shows-wish-for-these-languages": "nove serije želijo te jezike",
-	"server.migrate.the-default-languages-for-shows-are": "privzeti jeziki za serije so spet, kot so bili"
+	"server.migrate.the-default-languages-for-shows-are": "privzeti jeziki za serije so spet, kot so bili",
+	"server.discover.send-an-api-key-with-the": "pošljite ključ API z obsegom {scopemetrics}"
 }

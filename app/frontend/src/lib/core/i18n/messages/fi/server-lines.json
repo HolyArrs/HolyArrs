@@ -2531,5 +2531,6 @@
 	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrsissa on oletuskielet elokuville ja sarjoille sekä yksi lista nimikettä kohti; aseta tämä niille nimikkeille, jotka sitä käyttivät",
 	"server.migrate.new-movies-wish-for-these-languages": "uudet elokuvat toivovat näitä kieliä",
 	"server.migrate.new-shows-wish-for-these-languages": "uudet sarjat toivovat näitä kieliä",
-	"server.migrate.the-default-languages-for-shows-are": "sarjojen oletuskielet on palautettu ennalleen"
+	"server.migrate.the-default-languages-for-shows-are": "sarjojen oletuskielet on palautettu ennalleen",
+	"server.discover.send-an-api-key-with-the": "lähetä API-avain, jonka laajuus on {scopemetrics}"
 }

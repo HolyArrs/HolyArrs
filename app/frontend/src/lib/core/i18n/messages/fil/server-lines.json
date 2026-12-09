@@ -2531,5 +2531,6 @@
 	"server.migrate.holyarrs-has-default-languages-for-movies": "may mga default na wika para sa mga pelikula at show at isang listahan kada title ang HolyArrs; itakda ito sa mga title na gumamit nito",
 	"server.migrate.new-movies-wish-for-these-languages": "ang mga bagong pelikula ay nagnanais ng mga wikang ito",
 	"server.migrate.new-shows-wish-for-these-languages": "ang mga bagong show ay nagnanais ng mga wikang ito",
-	"server.migrate.the-default-languages-for-shows-are": "bumalik sa dati ang mga default na wika para sa mga show"
+	"server.migrate.the-default-languages-for-shows-are": "bumalik sa dati ang mga default na wika para sa mga show",
+	"server.discover.send-an-api-key-with-the": "magpadala ng API key na may saklaw na {scopemetrics}"
 }

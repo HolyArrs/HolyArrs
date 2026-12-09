@@ -2531,5 +2531,6 @@
 	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs punya bahasa bawaan untuk film dan serial serta satu daftar per judul; atur ini pada judul yang memakainya",
 	"server.migrate.new-movies-wish-for-these-languages": "film baru menginginkan bahasa ini",
 	"server.migrate.new-shows-wish-for-these-languages": "serial baru menginginkan bahasa ini",
-	"server.migrate.the-default-languages-for-shows-are": "bahasa bawaan untuk serial kembali seperti semula"
+	"server.migrate.the-default-languages-for-shows-are": "bahasa bawaan untuk serial kembali seperti semula",
+	"server.discover.send-an-api-key-with-the": "kirim kunci API dengan cakupan {scopemetrics}"
 }

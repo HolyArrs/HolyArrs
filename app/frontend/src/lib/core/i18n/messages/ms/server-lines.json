@@ -2531,5 +2531,6 @@
 	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs mempunyai bahasa lalai untuk filem dan siri serta satu senarai bagi setiap tajuk; tetapkan yang ini pada tajuk yang menggunakannya",
 	"server.migrate.new-movies-wish-for-these-languages": "filem baharu mengidamkan bahasa ini",
 	"server.migrate.new-shows-wish-for-these-languages": "siri baharu mengidamkan bahasa ini",
-	"server.migrate.the-default-languages-for-shows-are": "bahasa lalai untuk siri kembali seperti asal"
+	"server.migrate.the-default-languages-for-shows-are": "bahasa lalai untuk siri kembali seperti asal",
+	"server.discover.send-an-api-key-with-the": "hantar kunci API dengan skop {scopemetrics}"
 }

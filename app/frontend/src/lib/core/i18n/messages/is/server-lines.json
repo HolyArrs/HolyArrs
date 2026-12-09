@@ -2531,5 +2531,6 @@
 	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs hefur sjálfgefin tungumál fyrir kvikmyndir og þætti og einn lista fyrir hvern titil; stilltu þennan á titlana sem notuðu hann",
 	"server.migrate.new-movies-wish-for-these-languages": "nýjar kvikmyndir óska eftir þessum tungumálum",
 	"server.migrate.new-shows-wish-for-these-languages": "nýir þættir óska eftir þessum tungumálum",
-	"server.migrate.the-default-languages-for-shows-are": "sjálfgefnu tungumálin fyrir þætti eru komin aftur eins og þau voru"
+	"server.migrate.the-default-languages-for-shows-are": "sjálfgefnu tungumálin fyrir þætti eru komin aftur eins og þau voru",
+	"server.discover.send-an-api-key-with-the": "sendu API-lykil með umfanginu {scopemetrics}"
 }

@@ -2531,5 +2531,6 @@
 	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs-ek film eta telesailetarako hizkuntza lehenetsiak eta izenburu bakoitzeko zerrenda bat ditu; ezarri hau erabiltzen zuten izenburuetan",
 	"server.migrate.new-movies-wish-for-these-languages": "film berriek hizkuntza hauek nahi dituzte",
 	"server.migrate.new-shows-wish-for-these-languages": "telesail berriek hizkuntza hauek nahi dituzte",
-	"server.migrate.the-default-languages-for-shows-are": "telesailen hizkuntza lehenetsiak lehen bezala daude berriro"
+	"server.migrate.the-default-languages-for-shows-are": "telesailen hizkuntza lehenetsiak lehen bezala daude berriro",
+	"server.discover.send-an-api-key-with-the": "bidali {scopemetrics} eremuko API gako bat"
 }

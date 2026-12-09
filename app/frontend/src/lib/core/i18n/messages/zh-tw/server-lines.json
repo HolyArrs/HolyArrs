@@ -2531,5 +2531,6 @@
 	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs 為電影和影集各有預設語言，每個項目另有各自的清單；請在用過這一項的項目上設定它",
 	"server.migrate.new-movies-wish-for-these-languages": "新電影希望使用這些語言",
 	"server.migrate.new-shows-wish-for-these-languages": "新影集希望使用這些語言",
-	"server.migrate.the-default-languages-for-shows-are": "影集的預設語言已還原原樣"
+	"server.migrate.the-default-languages-for-shows-are": "影集的預設語言已還原原樣",
+	"server.discover.send-an-api-key-with-the": "請傳送具有 {scopemetrics} 範圍的 API 金鑰"
 }

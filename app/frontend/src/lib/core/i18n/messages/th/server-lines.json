@@ -2531,5 +2531,6 @@
 	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs มีภาษาเริ่มต้นสำหรับภาพยนตร์และซีรีส์ และหนึ่งรายการต่อเรื่อง ตั้งอันนี้ในเรื่องที่ใช้มัน",
 	"server.migrate.new-movies-wish-for-these-languages": "ภาพยนตร์ใหม่ต้องการภาษาเหล่านี้",
 	"server.migrate.new-shows-wish-for-these-languages": "ซีรีส์ใหม่ต้องการภาษาเหล่านี้",
-	"server.migrate.the-default-languages-for-shows-are": "ภาษาเริ่มต้นสำหรับซีรีส์กลับเป็นเหมือนเดิม"
+	"server.migrate.the-default-languages-for-shows-are": "ภาษาเริ่มต้นสำหรับซีรีส์กลับเป็นเหมือนเดิม",
+	"server.discover.send-an-api-key-with-the": "ส่งคีย์ API ที่มีขอบเขต {scopemetrics}"
 }

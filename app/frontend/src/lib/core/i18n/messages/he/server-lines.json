@@ -2531,5 +2531,6 @@
 	"server.migrate.holyarrs-has-default-languages-for-movies": "ל־HolyArrs יש שפות ברירת מחדל לסרטים ולסדרות ורשימה לכל כותר; הגדר את זו בכותרים שהשתמשו בה",
 	"server.migrate.new-movies-wish-for-these-languages": "סרטים חדשים מבקשים את השפות האלה",
 	"server.migrate.new-shows-wish-for-these-languages": "סדרות חדשות מבקשות את השפות האלה",
-	"server.migrate.the-default-languages-for-shows-are": "שפות ברירת המחדל לסדרות חזרו כפי שהיו"
+	"server.migrate.the-default-languages-for-shows-are": "שפות ברירת המחדל לסדרות חזרו כפי שהיו",
+	"server.discover.send-an-api-key-with-the": "שלחו מפתח API עם ההיקף {scopemetrics}"
 }
