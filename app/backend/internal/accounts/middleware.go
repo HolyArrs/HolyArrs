@@ -99,6 +99,8 @@ func (a *Auth) Middleware(next http.Handler) http.Handler {
 		}
 		if k != "" {
 			who, ok := a.checkKey(r.Context(), k)
+			// Off the AI route a bearer counts only for an app sign-in.
+			ok = ok && (!bearerOffAI(r) || isApp(who))
 			// From the internet only an AI key works (#1604).
 			ok = ok && internetKeyOK(r, who)
 			if !ok {
@@ -337,6 +339,11 @@ func requestKey(r *http.Request) string {
 		return v
 	}
 	return ""
+}
+
+// bearerOffAI says the request's key came as a bearer token off the AI route.
+func bearerOffAI(r *http.Request) bool {
+	return r.Header.Get(APIKeyHeader) == "" && !mcpPath(r.URL.Path)
 }
 
 // mcpPath is the AI connection route, the only one a bearer key reaches.

@@ -51,7 +51,7 @@ func keyLabel(ctx context.Context, q conn, id int64) string {
 // deleteKey removes an API key the person owns, or any key for the owner,
 // and returns how many rows went.
 func deleteKey(ctx context.Context, q conn, id int64, all bool, userID int64) (int64, error) {
-	res, err := q.ExecContext(ctx, "DELETE FROM api_keys WHERE id = ? AND (? OR owner_user_id = ?)", id, all, userID)
+	res, err := q.ExecContext(ctx, "DELETE FROM api_keys WHERE id = ? AND (? OR owner_user_id = ?) AND scope <> ?", id, all, userID, appScopeJSON)
 	if err != nil {
 		return 0, err
 	}

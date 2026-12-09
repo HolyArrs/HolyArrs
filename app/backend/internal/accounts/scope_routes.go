@@ -169,6 +169,7 @@ var RouteScopes = map[string]string{
 	"GET /api/v1/logs/download":                       webserver.ScopeAdmin,
 	"GET /api/v1/support/bundle":                      webserver.ScopeAdmin,
 	"GET /api/v1/users/{id}/sessions":                 webserver.ScopeAdmin,
+	"GET /api/v1/users/{id}/app-tokens":               webserver.ScopeAdmin,
 	"GET /api/v1/ask-limits":                          webserver.ScopeAdmin,
 	"GET /api/v1/auth/state":                          webserver.ScopeAdmin, // public; a key never needs it
 	"GET /api/v1/auth/invites/{token}":                webserver.ScopeAdmin, // public; a key never needs it

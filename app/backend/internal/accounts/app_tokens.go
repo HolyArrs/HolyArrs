@@ -29,7 +29,7 @@ const (
 
 // appPerms are the permissions whose routes an app sign-in may reach.
 var appPerms = map[webserver.Perm]bool{
-	webserver.NeedSignedIn: true, webserver.NeedPublic: true,
+	webserver.NeedSignedIn: true,
 	webserver.PermAsk: true, webserver.PermAskFourK: true, webserver.PermApprove: true,
 	webserver.PermAutoApprove: true, webserver.PermAutoApproveFourK: true,
 }
