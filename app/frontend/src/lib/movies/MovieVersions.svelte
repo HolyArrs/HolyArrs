@@ -255,9 +255,7 @@
 				</div>
 				<div class="tp-row-end">
 					{#if s}<span class="chip {tone(s.state)}">{serverWords(s.state_label)}</span>{/if}
-					{#if !v.main || f}
-						<Menu label={t('movies.versions.actionsFor', { label: v.label })} items={copyMenu(v, f)} width={360} />
-					{/if}
+					<Menu label={t('movies.versions.actionsFor', { label: v.label })} items={copyMenu(v, f)} width={360} />
 				</div>
 			</li>
 		{/each}
@@ -328,7 +326,7 @@
 			<select id="mv-route-downloader" class="input" bind:value={routeDownloader}>
 				<option value="0">{t('movies.versions.downloaderAutomatic')}</option>
 				{#each downloaderOptions.filter((d) => d.protocol === 'torrent') as d (d.id)}
-					<option value={d.id}>{d.name}{(d.category_movies || d.category) ? ` · ${d.category_movies || d.category}` : ''}</option>
+					<option value={String(d.id)}>{d.name}{(d.category_movies || d.category) ? ` · ${d.category_movies || d.category}` : ''}</option>
 				{/each}
 			</select>
 			<span class="hint">{t('movies.versions.downloaderHint')}</span>
