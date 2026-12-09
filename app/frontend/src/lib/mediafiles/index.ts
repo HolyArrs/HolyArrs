@@ -152,6 +152,7 @@ export { refreshParts } from './parts.svelte.ts';
 export { releaseDate } from './table.ts';
 export { readImportView } from './import-view.ts';
 export { readFilter } from './library-url.ts';
+export { resolutionLabel } from './table.ts';
 export { rememberLibraryKind } from './last-kind.ts';
 export { resultLine } from './import-files.ts';
 export { rulesFor } from './title-defaults.ts';
