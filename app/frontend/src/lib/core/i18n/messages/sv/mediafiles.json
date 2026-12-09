@@ -312,6 +312,7 @@
 	"mediafiles.release.wouldHold": "Skulle hållas undan",
 	"mediafiles.release.judged": "Bedömd",
 	"mediafiles.release.seeders": "{n} seeders",
+	"mediafiles.release.freeleech": "Freeleech",
 	"mediafiles.release.points": "{n} poäng",
 	"mediafiles.release.ranked": "rankad {n}",
 	"mediafiles.release.didNotPass": "Den klarade sig inte: {why}. Om du väljer den åsidosätts det.",

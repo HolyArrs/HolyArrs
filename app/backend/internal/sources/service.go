@@ -608,6 +608,7 @@ func fill(in Input, src *domain.Source, isNew bool) (key, proxyPass string, err 
 		if l.SeedGoal != nil && src.Protocol != "torrent" {
 			return "", "", ErrSeedGoal
 		}
+		l.FreeleechOnly = l.FreeleechOnly && src.Protocol == "torrent"
 		src.Limits = l
 	}
 	if in.Tags != nil || isNew || src.Tags == nil {

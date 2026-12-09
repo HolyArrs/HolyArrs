@@ -312,6 +312,7 @@
 	"mediafiles.release.wouldHold": "Θα τεθεί σε αναμονή",
 	"mediafiles.release.judged": "Κρίθηκε",
 	"mediafiles.release.seeders": "{n} seeders",
+	"mediafiles.release.freeleech": "Freeleech",
 	"mediafiles.release.points": "{n} πόντοι",
 	"mediafiles.release.ranked": "κατάταξη {n}",
 	"mediafiles.release.didNotPass": "Δεν πέρασε: {why}. Η επιλογή της το παρακάμπτει.",

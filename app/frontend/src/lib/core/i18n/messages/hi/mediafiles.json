@@ -313,6 +313,7 @@
 	"mediafiles.release.wouldHold": "रोकी जाती",
 	"mediafiles.release.judged": "परखी गई",
 	"mediafiles.release.seeders": "{n} सीडर",
+	"mediafiles.release.freeleech": "Freeleech",
 	"mediafiles.release.points": "{n} अंक",
 	"mediafiles.release.ranked": "रैंक {n}",
 	"mediafiles.release.didNotPass": "यह पास नहीं हुई: {why}। इसे चुनने पर यह नियम नहीं माना जाएगा।",

@@ -312,6 +312,7 @@
 	"mediafiles.release.wouldHold": "Ville blitt holdt tilbake",
 	"mediafiles.release.judged": "Vurdert",
 	"mediafiles.release.seeders": "{n} seedere",
+	"mediafiles.release.freeleech": "Freeleech",
 	"mediafiles.release.points": "{n} poeng",
 	"mediafiles.release.ranked": "rangert {n}",
 	"mediafiles.release.didNotPass": "Den besto ikke: {why}. Å velge den overstyrer det.",

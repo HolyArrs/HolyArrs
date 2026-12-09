@@ -312,6 +312,7 @@
 	"mediafiles.release.wouldHold": "Es deixaria en espera",
 	"mediafiles.release.judged": "Jutjat",
 	"mediafiles.release.seeders": "{n} seeders",
+	"mediafiles.release.freeleech": "Freeleech",
 	"mediafiles.release.points": "{n} punts",
 	"mediafiles.release.ranked": "posició {n}",
 	"mediafiles.release.didNotPass": "No ha passat: {why}. Triar-lo ho anul·la.",

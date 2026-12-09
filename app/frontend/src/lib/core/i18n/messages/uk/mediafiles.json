@@ -313,6 +313,7 @@
 	"mediafiles.release.wouldHold": "Було б утримано",
 	"mediafiles.release.judged": "Оцінено",
 	"mediafiles.release.seeders": "Сідерів: {n}",
+	"mediafiles.release.freeleech": "Freeleech",
 	"mediafiles.release.points": "Балів: {n}",
 	"mediafiles.release.ranked": "місце {n}",
 	"mediafiles.release.didNotPass": "Не пройшов: {why}. Вибір цього релізу це обходить.",

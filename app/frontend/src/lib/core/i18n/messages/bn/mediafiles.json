@@ -312,6 +312,7 @@
 	"mediafiles.release.wouldHold": "আটকে রাখা হতো",
 	"mediafiles.release.judged": "বিচার করা হয়েছে",
 	"mediafiles.release.seeders": "{n} জন সিডার",
+	"mediafiles.release.freeleech": "ফ্রিলিচ",
 	"mediafiles.release.points": "{n} পয়েন্ট",
 	"mediafiles.release.ranked": "র‍্যাঙ্ক {n}",
 	"mediafiles.release.didNotPass": "এটি পাস করেনি: {why}। এটি বাছলে সেটি উপেক্ষিত হয়।",

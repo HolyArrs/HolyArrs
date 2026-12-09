@@ -312,6 +312,7 @@
 	"mediafiles.release.wouldHold": "Būtų sulaikyta",
 	"mediafiles.release.judged": "Įvertinta",
 	"mediafiles.release.seeders": "Sėjikų: {n}",
+	"mediafiles.release.freeleech": "Freeleech",
 	"mediafiles.release.points": "Taškų: {n}",
 	"mediafiles.release.ranked": "užima {n} vietą",
 	"mediafiles.release.didNotPass": "Nepraėjo: {why}. Pasirinkus tai nepaisoma.",

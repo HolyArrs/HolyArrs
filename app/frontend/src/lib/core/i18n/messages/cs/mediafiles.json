@@ -312,6 +312,7 @@
 	"mediafiles.release.wouldHold": "Bylo by odloženo",
 	"mediafiles.release.judged": "Posouzeno",
 	"mediafiles.release.seeders": "Seedeři: {n}",
+	"mediafiles.release.freeleech": "Freeleech",
 	"mediafiles.release.points": "Bodů: {n}",
 	"mediafiles.release.ranked": "pořadí {n}",
 	"mediafiles.release.didNotPass": "Neprošlo: {why}. Výběr to přebije.",

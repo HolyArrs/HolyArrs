@@ -33,6 +33,8 @@
 	"settings.sources.priority": "ప్రాధాన్యం",
 	"settings.sources.priorityHint": "1–50, తక్కువది ముందు, సమానమైతే గెలుస్తుంది",
 	"settings.sources.seeders": "కనీస సీడర్లు",
+	"settings.sources.freeleech": "ఫ్రీలీచ్ మాత్రమే",
+	"settings.sources.freeleechHint": "సైట్ ఫ్రీలీచ్‌గా గుర్తించిన విడుదలలను మాత్రమే తీసుకుంటుంది. మిగతావి మీరు చేతితో ఎంచుకోవచ్చు.",
 	"settings.sources.tags": "ట్యాగ్‌లు",
 	"settings.sources.tagsHint": "సరిపోలే ట్యాగ్ ఉన్న టైటిల్‌లు మాత్రమే దీన్ని వాడతాయి",
 	"settings.sources.seedGoal": "సీడింగ్ లక్ష్యం",

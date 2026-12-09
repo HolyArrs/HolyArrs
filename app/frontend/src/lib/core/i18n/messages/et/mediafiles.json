@@ -312,6 +312,7 @@
 	"mediafiles.release.wouldHold": "Hoitaks ootel",
 	"mediafiles.release.judged": "Hinnatud",
 	"mediafiles.release.seeders": "{n} külvajat",
+	"mediafiles.release.freeleech": "Freeleech",
 	"mediafiles.release.points": "{n} punkti",
 	"mediafiles.release.ranked": "järjekoht {n}",
 	"mediafiles.release.didNotPass": "See ei läbinud: {why}. Selle valimine kirjutab selle üle.",

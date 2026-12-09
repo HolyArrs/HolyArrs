@@ -312,6 +312,7 @@
 	"mediafiles.release.wouldHold": "Ar fi reținut",
 	"mediafiles.release.judged": "Evaluat",
 	"mediafiles.release.seeders": "{n} seederi",
+	"mediafiles.release.freeleech": "Freeleech",
 	"mediafiles.release.points": "{n} puncte",
 	"mediafiles.release.ranked": "clasat {n}",
 	"mediafiles.release.didNotPass": "Nu a trecut: {why}. Alegerea lui ignoră asta.",

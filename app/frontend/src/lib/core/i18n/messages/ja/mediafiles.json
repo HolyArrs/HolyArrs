@@ -313,6 +313,7 @@
 	"mediafiles.release.wouldHold": "保留になる見込み",
 	"mediafiles.release.judged": "判定済み",
 	"mediafiles.release.seeders": "シーダー {n}",
+	"mediafiles.release.freeleech": "フリーリーチ",
 	"mediafiles.release.points": "{n} ポイント",
 	"mediafiles.release.ranked": "{n} 位",
 	"mediafiles.release.didNotPass": "合格しませんでした: {why}。自分で選ぶと、これを無視して採用します。",

@@ -33,6 +33,8 @@
 	"settings.sources.priority": "Öncelik",
 	"settings.sources.priorityHint": "1–50, en düşük önce ve eşitlikte kazanır",
 	"settings.sources.seeders": "En az seeder",
+	"settings.sources.freeleech": "Yalnızca freeleech",
+	"settings.sources.freeleechHint": "Yalnızca sitenin freeleech olarak işaretlediği sürümleri alır. Diğerlerini yine elle seçebilirsiniz.",
 	"settings.sources.tags": "Etiketler",
 	"settings.sources.tagsHint": "Yalnızca eşleşen etiketli başlıklar kullanır",
 	"settings.sources.seedGoal": "Paylaşım hedefi",

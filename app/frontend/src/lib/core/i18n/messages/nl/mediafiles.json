@@ -313,6 +313,7 @@
 	"mediafiles.release.wouldHold": "Zou vastgehouden worden",
 	"mediafiles.release.judged": "Beoordeeld",
 	"mediafiles.release.seeders": "{n} seeders",
+	"mediafiles.release.freeleech": "Freeleech",
 	"mediafiles.release.points": "{n} punten",
 	"mediafiles.release.ranked": "rang {n}",
 	"mediafiles.release.didNotPass": "Hij is niet geslaagd: {why}. Door hem te kiezen negeer je dat.",

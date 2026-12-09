@@ -312,6 +312,7 @@
 	"mediafiles.release.wouldHold": "Би бил задържан",
 	"mediafiles.release.judged": "Оценен",
 	"mediafiles.release.seeders": "{n} сийдъра",
+	"mediafiles.release.freeleech": "Freeleech",
 	"mediafiles.release.points": "{n} точки",
 	"mediafiles.release.ranked": "класиран {n}",
 	"mediafiles.release.didNotPass": "Не премина: {why}. Изборът му го пренебрегва.",

@@ -313,6 +313,7 @@
 	"mediafiles.release.wouldHold": "보류될 릴리스",
 	"mediafiles.release.judged": "평가됨",
 	"mediafiles.release.seeders": "시더 {n}명",
+	"mediafiles.release.freeleech": "프리리치",
 	"mediafiles.release.points": "{n}점",
 	"mediafiles.release.ranked": "{n}위",
 	"mediafiles.release.didNotPass": "통과하지 못했습니다: {why}. 선택하면 이를 무시합니다.",

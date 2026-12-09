@@ -313,6 +313,7 @@
 	"mediafiles.release.wouldHold": "Bekletilecek olan",
 	"mediafiles.release.judged": "Değerlendirildi",
 	"mediafiles.release.seeders": "{n} seeder",
+	"mediafiles.release.freeleech": "Freeleech",
 	"mediafiles.release.points": "{n} puan",
 	"mediafiles.release.ranked": "sıra {n}",
 	"mediafiles.release.didNotPass": "Geçemedi: {why}. Seçmek bunu geçersiz kılar.",

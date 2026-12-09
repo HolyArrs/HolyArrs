@@ -312,6 +312,7 @@
 	"mediafiles.release.wouldHold": "Sẽ được giữ",
 	"mediafiles.release.judged": "Đã đánh giá",
 	"mediafiles.release.seeders": "{n} seeder",
+	"mediafiles.release.freeleech": "Freeleech",
 	"mediafiles.release.points": "{n} điểm",
 	"mediafiles.release.ranked": "xếp hạng {n}",
 	"mediafiles.release.didNotPass": "Nó không đạt: {why}. Việc chọn nó sẽ bỏ qua điều đó.",

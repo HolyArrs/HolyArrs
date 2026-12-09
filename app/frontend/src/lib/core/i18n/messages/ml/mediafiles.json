@@ -313,6 +313,7 @@
 	"mediafiles.release.wouldHold": "തടഞ്ഞുവെക്കപ്പെടും",
 	"mediafiles.release.judged": "വിലയിരുത്തി",
 	"mediafiles.release.seeders": "{n} സീഡർമാർ",
+	"mediafiles.release.freeleech": "ഫ്രീലീച്ച്",
 	"mediafiles.release.points": "{n} പോയിന്റ്",
 	"mediafiles.release.ranked": "റാങ്ക് {n}",
 	"mediafiles.release.didNotPass": "ഇത് പാസായില്ല: {why}. ഇത് തിരഞ്ഞെടുത്താൽ അത് മറികടക്കും.",
