@@ -35259,6 +35259,19 @@
               "maxLength": 256,
               "type": "string"
             }
+          },
+          {
+            "description": "Optional kind filter: movie, show or artist.",
+            "in": "query",
+            "name": "kind",
+            "schema": {
+              "enum": [
+                "movie",
+                "show",
+                "artist"
+              ],
+              "type": "string"
+            }
           }
         ],
         "responses": {

@@ -68,7 +68,10 @@ describe('ownedLibrary', () => {
 		const c = createClient(async (u) => (asked.push(u), reply(200, { titles: [{ id: 1, kind: 'movie', name: 'A', artwork: [], slots: [] }] })), () => undefined);
 		expect(await libraryGrid(c)).toHaveLength(1);
 		await libraryGrid(c);
-		expect(asked).toEqual(['/api/v1/titles?grid=1']);
+		expect(await libraryGrid(c, 'all')).toHaveLength(1);
+		expect(await libraryGrid(c, 'movie')).toHaveLength(1);
+		expect(await libraryGrid(c, 'show')).toHaveLength(1);
+		expect(asked).toEqual(['/api/v1/titles?grid=1', '/api/v1/titles?grid=1&kind=movie', '/api/v1/titles?grid=1&kind=show']);
 	});
 	it('asks for the brief list once for Downloads, History and the Calendar', async () => {
 		const asked: string[] = [];
