@@ -2547,5 +2547,7 @@
 	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl mengakhiri sesi masuk; masuk lagi ke Simkl di Akun saya",
 	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl menolak client id aplikasi Simkl; periksa di Pengaturan > Daftar luar",
 	"server.metadata.simkl-is-not-answering-right-now": "Simkl sedang tidak menjawab; coba lagi sebentar lagi",
-	"server.library.renamed-the-folder-to": "Folder {old} diganti namanya menjadi {torel}"
+	"server.library.renamed-the-folder-to": "Folder {old} diganti namanya menjadi {torel}",
+	"server.sources.group-is-a-followed-group-id": "group adalah id grup yang diikuti",
+	"server.sources.type-a-release-group-name": "ketik nama grup rilis"
 }

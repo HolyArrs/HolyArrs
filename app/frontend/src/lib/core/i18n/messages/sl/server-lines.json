@@ -2547,5 +2547,7 @@
 	"server.metadata.simkl-ended-the-sign-in-sign": "storitev Simkl je končala prijavo; znova se prijavite v razdelku Moj račun",
 	"server.metadata.simkl-turned-down-the-simkl-app": "storitev Simkl je zavrnila client id aplikacije Simkl; preverite ga v Nastavitve > Zunanji seznami",
 	"server.metadata.simkl-is-not-answering-right-now": "storitev Simkl trenutno ne odgovarja; poskusite znova čez trenutek",
-	"server.library.renamed-the-folder-to": "Mapa {old} preimenovana v {torel}"
+	"server.library.renamed-the-folder-to": "Mapa {old} preimenovana v {torel}",
+	"server.sources.group-is-a-followed-group-id": "group je id spremljane skupine",
+	"server.sources.type-a-release-group-name": "vpiši ime skupine izdaj"
 }

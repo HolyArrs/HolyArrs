@@ -56,6 +56,11 @@ type Searcher struct {
 	// enabled. Checked just before a pick it shaped settles. Nil means yes.
 	ReleasePolicyLive func(provider string) bool
 
+	// SendOutside hands a Release from a followed group to a Downloader as an
+	// outside download (0: the first that takes the protocol) and returns
+	// that Downloader's name. Nil: such Releases cannot be sent.
+	SendOutside func(ctx context.Context, downloaderID int64, protocol, name, link, infoHash string, src domain.Source) (string, error)
+
 	// OnRecovered is told when a failing Source answers again. Nil: no one.
 	OnRecovered func(ctx context.Context)
 

@@ -103,5 +103,19 @@
 	"sources.bridge.brings.stays": "Indeksoijasi pysyvät määritettyinä kohteessa {name}.",
 	"sources.bridge.brings.had": "{n} indeksoijaa jo täällä",
 	"sources.bridge.brings.hadFrom": "Tuotu kautta: {apps}",
-	"sources.bridge.brings.keyKept": "Jätä avain tyhjäksi käyttääksesi niiden nykyistä."
+	"sources.bridge.brings.keyKept": "Jätä avain tyhjäksi käyttääksesi niiden nykyistä.",
+	"sources.groups.title": "Seuratut ryhmät",
+	"sources.groups.subtitle": "Seuraamiesi julkaisuryhmien uudet julkaisut sellaisina kuin syötteen tarkistus ne lukee.",
+	"sources.groups.placeholder": "Julkaisuryhmä, esim. FLUX",
+	"sources.groups.follow": "Seuraa",
+	"sources.groups.auto": "Lataa itsestään",
+	"sources.groups.none": "Et seuraa vielä yhtään ryhmää.",
+	"sources.groups.emptyTitle": "Ei vielä julkaisuja",
+	"sources.groups.emptyText": "Seuraamiesi ryhmien julkaisut näkyvät tässä seuraavasta syötteen tarkistuksesta alkaen. Tarkistus ajetaan 15 minuutin välein.",
+	"sources.groups.seeders": "Jakajat: {n}",
+	"sources.groups.inLibrary": "Kirjastossa: {name}",
+	"sources.groups.add": "Lisää",
+	"sources.groups.download": "Lataa",
+	"sources.groups.sent": "Lähetetty",
+	"sources.groups.sentTo": "Lähetetty: {name}"
 }

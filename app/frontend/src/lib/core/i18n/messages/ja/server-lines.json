@@ -2547,5 +2547,7 @@
 	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl がサインインを終了しました。マイアカウントでもう一度 Simkl にサインインしてください",
 	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl が Simkl アプリの client id を拒否しました。「設定 > 外部リスト」で確認してください",
 	"server.metadata.simkl-is-not-answering-right-now": "Simkl が今は応答していません。少ししてからもう一度お試しください",
-	"server.library.renamed-the-folder-to": "フォルダー {old} を {torel} に変更しました"
+	"server.library.renamed-the-folder-to": "フォルダー {old} を {torel} に変更しました",
+	"server.sources.group-is-a-followed-group-id": "group はフォロー中のグループの ID です",
+	"server.sources.type-a-release-group-name": "リリースグループ名を入力してください"
 }

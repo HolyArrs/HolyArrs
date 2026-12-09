@@ -253,6 +253,7 @@ func (s *services) fill() {
 		if s.Downloads != nil {
 			s.Search.PackReady = s.Downloads.PackReady
 			s.Search.HasDownloader = s.Downloads.HasDownloader
+			s.Search.SendOutside = sendOutside(s.Downloads)
 		}
 	}
 }

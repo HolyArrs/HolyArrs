@@ -103,5 +103,19 @@
 	"sources.bridge.brings.stays": "Tvoji indeksatorji ostanejo nastavljeni v {name}.",
 	"sources.bridge.brings.had": "Indeksatorji, ki so že tukaj: {n}",
 	"sources.bridge.brings.hadFrom": "Uvoženo prek {apps}",
-	"sources.bridge.brings.keyKept": "Pusti ključ prazen, da uporabiš tistega, ki ga že imajo."
+	"sources.bridge.brings.keyKept": "Pusti ključ prazen, da uporabiš tistega, ki ga že imajo.",
+	"sources.groups.title": "Spremljane skupine",
+	"sources.groups.subtitle": "Nove izdaje skupin, ki jih spremljaš, kot jih prebere preverjanje vira.",
+	"sources.groups.placeholder": "Skupina izdaj, npr. FLUX",
+	"sources.groups.follow": "Spremljaj",
+	"sources.groups.auto": "Prenesi samodejno",
+	"sources.groups.none": "Še ne spremljaš nobene skupine.",
+	"sources.groups.emptyTitle": "Še ni izdaj",
+	"sources.groups.emptyText": "Izdaje spremljanih skupin se tu prikažejo od naslednjega preverjanja vira. Preverjanje teče vsakih 15 minut.",
+	"sources.groups.seeders": "Sejalci: {n}",
+	"sources.groups.inLibrary": "V knjižnici: {name}",
+	"sources.groups.add": "Dodaj",
+	"sources.groups.download": "Prenesi",
+	"sources.groups.sent": "Poslano",
+	"sources.groups.sentTo": "Poslano v {name}"
 }
