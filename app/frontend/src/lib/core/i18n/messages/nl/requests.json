@@ -257,6 +257,8 @@
 	"requests.add.followHint": "Toon het in mijn agenda.",
 	"requests.add.cancel": "Annuleren",
 	"requests.add.submit": "Aan Bibliotheek toevoegen",
+	"requests.add.laterHint": "Voegt het toe aan de bibliotheek zonder te downloaden. Kies Nu downloaden als er ruimte is.",
+	"requests.add.later": "Toevoegen voor later",
 	"requests.add.submitChoose": "Toevoegen en release kiezen",
 	"requests.addArtist.albums": "Albums om actueel te houden",
 	"requests.addArtist.newAlbums": "Nieuwe albums",

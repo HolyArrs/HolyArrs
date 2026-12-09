@@ -253,6 +253,8 @@
 	"requests.add.followHint": "הצגה בלוח השנה שלי.",
 	"requests.add.cancel": "ביטול",
 	"requests.add.submit": "הוספה לספרייה",
+	"requests.add.laterHint": "מוסיף לספרייה בלי להוריד. בחר „הורד עכשיו” כשיש מקום.",
+	"requests.add.later": "הוסף למועד מאוחר",
 	"requests.add.submitChoose": "הוסף ובחר גרסה",
 	"requests.addArtist.albums": "אלבומים לשמור מעודכנים",
 	"requests.addArtist.newAlbums": "אלבומים חדשים",

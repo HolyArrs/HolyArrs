@@ -253,6 +253,8 @@
 	"requests.add.followHint": "என் நாட்காட்டியில் காட்டு.",
 	"requests.add.cancel": "ரத்து செய்",
 	"requests.add.submit": "நூலகத்தில் சேர்",
+	"requests.add.laterHint": "பதிவிறக்காமல் நூலகத்தில் சேர்க்கும். இடம் இருக்கும்போது இப்போது பதிவிறக்கு என்பதைத் தேர்ந்தெடுக்கவும்.",
+	"requests.add.later": "பின்னருக்குச் சேர்",
 	"requests.add.submitChoose": "சேர்த்து வெளியீட்டைத் தேர்வுசெய்",
 	"requests.addArtist.albums": "புதுப்பித்தபடி வைக்க வேண்டிய ஆல்பங்கள்",
 	"requests.addArtist.newAlbums": "புதிய ஆல்பங்கள்",
