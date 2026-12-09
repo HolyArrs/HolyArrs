@@ -23,6 +23,8 @@
 	"settings.search.refuseEarlyHint": "Tõenäoliselt võltsingud. Valik Vali väljalase näitab neid siiski, hoiatusega.",
 	"settings.search.refuseTiny": "Lükka tagasi võltsingud suuruse ja failitüübi järgi",
 	"settings.search.refuseTinyHint": "Liiga väikesed väljalasked, tühjad failid, pooleli jäänud videod ning .wmv või .asf HD-nimede all",
+	"settings.search.wrongAudio": "Lükka tagasi vale heliga allalaadimised",
+	"settings.search.wrongAudioHint": "Kui puudub Versiooni nõutud keel, lükatakse väljalase tagasi ja otsitakse uuesti. Nimetamata keelega rajad ootavad ülevaatust.",
 	"settings.search.grace": "Tunde, mil väljalase võib olla enneaegne",
 	"settings.search.graceHint": "Ajavööndite jaoks. Vaikimisi 24.",
 	"settings.search.floors": "Kontrolli failide suurust importimisel",

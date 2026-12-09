@@ -69,9 +69,11 @@ type Job struct {
 	// ID is the external id (the info hash for torrents).
 	ID string
 	// AltID is a second id the job is known by: the v1 info hash of a hybrid torrent that qBittorrent lists by its v2 hash.
-	AltID       string
-	Name        string
-	Category    string
+	AltID    string
+	Name     string
+	Category string
+	// Tags are the client's own tags on this torrent (qBittorrent tags, Transmission's other labels).
+	Tags        []string `json:",omitempty"`
 	SavePath    string
 	ContentPath string
 	Size        int64

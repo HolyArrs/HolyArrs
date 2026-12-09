@@ -83,5 +83,9 @@
 	"settings.requests.cleanupOn": "Στο {service} · {size}",
 	"settings.requests.cleanupRemove": "Αφαίρεση",
 	"settings.requests.plexAdd": "Προσθήκη ζητούμενων τίτλων στις λίστες παρακολούθησης Plex",
-	"settings.requests.plexAddHint": "Ο καθένας το ενεργοποιεί για τον εαυτό του στο Ο λογαριασμός μου. Ένας τίτλος που πρόσθεσε μόνος του δεν αφαιρείται ποτέ."
+	"settings.requests.plexAddHint": "Ο καθένας το ενεργοποιεί για τον εαυτό του στο Ο λογαριασμός μου. Ένας τίτλος που πρόσθεσε μόνος του δεν αφαιρείται ποτέ.",
+	"settings.requests.favourites": "Αγαπημένα σε Jellyfin και Emby",
+	"settings.requests.favouritesDesc": "Δεν έχουν λίστα παρακολούθησης, οπότε ο τίτλος σημειώνεται μόλις φτάσει.",
+	"settings.requests.favouritesOn": "Σήμανση των ζητούμενων τίτλων ως αγαπημένων",
+	"settings.requests.favouritesOnHint": "Ο καθένας το ενεργοποιεί για τον εαυτό του στο Ο λογαριασμός μου. Ένα αγαπημένο που σημείωσε μόνος του δεν αφαιρείται ποτέ."
 }

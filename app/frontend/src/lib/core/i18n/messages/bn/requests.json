@@ -253,6 +253,8 @@
 	"requests.add.followHint": "আমার ক্যালেন্ডারে দেখান।",
 	"requests.add.cancel": "বাতিল",
 	"requests.add.submit": "লাইব্রেরিতে যোগ করুন",
+	"requests.add.laterHint": "ডাউনলোড না করে লাইব্রেরিতে যোগ করে। জায়গা হলে এখনই ডাউনলোড বেছে নিন।",
+	"requests.add.later": "পরের জন্য যোগ করুন",
 	"requests.add.submitChoose": "যোগ করুন ও রিলিজ বাছুন",
 	"requests.addArtist.albums": "যে অ্যালবাম আপ-টু-ডেট রাখা হবে",
 	"requests.addArtist.newAlbums": "নতুন অ্যালবাম",
@@ -631,5 +633,7 @@
 	"requests.add.mainFolder": "মূল কপির একই ফোল্ডার",
 	"requests.add.pickInGroup": "স্টোরেজ গ্রুপ {group} ম্যানুয়ালে সেট করা: এর একটি ফোল্ডার বেছে নিন।",
 	"requests.add.autoGoes": "{folder}-এ যাবে ({group})।",
-	"requests.add.autoNone": "এখন কোনো স্টোরেজ গ্রুপে জায়গা থাকা ফোল্ডার নেই।"
+	"requests.add.autoNone": "এখন কোনো স্টোরেজ গ্রুপে জায়গা থাকা ফোল্ডার নেই।",
+	"requests.lists.simkl": "Simkl তালিকা",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

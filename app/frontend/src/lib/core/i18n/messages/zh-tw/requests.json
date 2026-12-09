@@ -253,6 +253,8 @@
 	"requests.add.followHint": "顯示在我的日曆上。",
 	"requests.add.cancel": "取消",
 	"requests.add.submit": "新增到媒體庫",
+	"requests.add.laterHint": "加入媒體庫但不下載。有空間時選擇「立即下載」。",
+	"requests.add.later": "稍後再下載",
 	"requests.add.submitChoose": "新增並選擇版本",
 	"requests.addArtist.albums": "持續追蹤的專輯",
 	"requests.addArtist.newAlbums": "新專輯",
@@ -631,5 +633,7 @@
 	"requests.add.mainFolder": "與主副本相同的資料夾",
 	"requests.add.pickInGroup": "儲存群組 {group} 設為手動：請從其資料夾中選一個。",
 	"requests.add.autoGoes": "將進入 {folder}（{group}）。",
-	"requests.add.autoNone": "目前沒有儲存群組的資料夾還有空間。"
+	"requests.add.autoNone": "目前沒有儲存群組的資料夾還有空間。",
+	"requests.lists.simkl": "Simkl 清單",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

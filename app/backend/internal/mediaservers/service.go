@@ -280,11 +280,17 @@ type Linker struct {
 
 	// watch keeps each server's movie and series lists for WatchLinks.
 	watch watchCache
+	// Favs says which arrived titles become Jellyfin or Emby favourites.
+	Favs      Favourites
+	favouring sync.Mutex
 	// Asked lists asked-for titles for Plex labels (nil: no labels).
 	Asked AskedFunc
 	// Trakt, when someone signed in with Trakt, adds their Trakt watch
 	// history to the watch history read (nil: no Trakt).
 	Trakt *metadata.TraktAuth
+	// Simkl keeps each person's Simkl sign-in; their watched marks there
+	// count in their own Watched marks only.
+	Simkl *metadata.SimklAuth
 	// labelling lets one label pass run at a time; stopLabel ends a
 	// background one.
 	labelling sync.Mutex

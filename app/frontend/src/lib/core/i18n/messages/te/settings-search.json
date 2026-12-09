@@ -23,6 +23,8 @@
 	"settings.search.refuseEarlyHint": "బహుశా నకిలీలు. రిలీజ్ ఎంచుకోండిలో హెచ్చరికతో ఇంకా కనిపిస్తాయి.",
 	"settings.search.refuseTiny": "సైజు, ఫైల్ రకం ద్వారా నకిలీలను తిరస్కరించండి",
 	"settings.search.refuseTinyHint": "చాలా చిన్న రిలీజ్‌లు, ఖాళీ ఫైల్‌లు, మధ్యలో ఆగిన వీడియోలు, HD పేర్లతో .wmv లేదా .asf",
+	"settings.search.wrongAudio": "తప్పు ఆడియో ఉన్న డౌన్‌లోడ్‌లను తిరస్కరించు",
+	"settings.search.wrongAudioHint": "వెర్షన్ అడిగిన భాష లేకపోతే విడుదలను తిరస్కరించి మళ్లీ శోధిస్తుంది. భాష పేరు లేని ట్రాక్‌లు సమీక్షలోనే ఉంటాయి.",
 	"settings.search.grace": "రిలీజ్ ఎన్ని గంటలు ముందుగా ఉండవచ్చు",
 	"settings.search.graceHint": "టైమ్ జోన్‌ల కోసం. డిఫాల్ట్ 24.",
 	"settings.search.floors": "దిగుమతి సమయంలో ఫైల్ సైజులు తనిఖీ చేయండి",

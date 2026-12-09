@@ -43,7 +43,7 @@
 	"settings.naming.showFolderHint": "Лише для нових серіалів; наявні теки зберігають назви",
 	"settings.naming.seasonFolders": "Тека для кожного сезону",
 	"settings.naming.seasonPattern": "Шаблон теки сезону",
-	"settings.naming.seasonPatternHint": "Має містити {season} (Season 1) або {season_padded} (Season 01).",
+	"settings.naming.seasonPatternHint": "Має містити {season} (Season 1) або {season_padded} (Season 01). {title} додає назву серіалу.",
 	"settings.naming.episodePattern": "Шаблон назви файлу серії",
 	"settings.naming.episodePatternHint": "{episode} дає S01E02 або S01E02-E03 для файлу з двома серіями.",
 	"settings.naming.examples": "Приклади",

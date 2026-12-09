@@ -223,6 +223,8 @@
 	"settings.index.downloaders.remove-defaults.what-removing-a-download-does-by-default.words": "kendu ezabatu fitxategiak ez onartua bilatu berriro",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.label": "Probatu hurrengo deskarga-kudeatzailea",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.words": "ordezko deskarga-kudeatzailea",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.label": "Bere kabuz deskargatu",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.words": "gelditu deskarga automatikoa eskuz",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.label": "Deskarga-kudeatzaile berera bidalketen arteko segundoak",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.words": "atzerapena segundoak bidali",
 	"settings.index.pick-rules.pick-rules-card.quality.label": "Kalitatea",

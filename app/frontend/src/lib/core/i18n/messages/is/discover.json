@@ -743,6 +743,7 @@
 	"discover.leftovers.rescanFailed": "Ekki tókst að skanna möppuna aftur",
 	"discover.leftovers.title": "Afgangsskrár",
 	"discover.leftovers.intro": "Skrár í möppunni sem fylla engan þátt. Að tengja þær lætur þær vera á sínum stað.",
+	"discover.leftovers.introMovie": "Skrár í þessari möppu sem eru ekki skrá myndarinnar. Pörun lætur þær vera þar sem þær eru.",
 	"discover.leftovers.countOne": "1 afgangsskrá",
 	"discover.leftovers.countOther": "{n} afgangsskrár",
 	"discover.leftovers.none": "Engar afgangsskrár",
@@ -814,5 +815,16 @@
 	"discover.titleOwned.downloaded": "Sótt",
 	"discover.titleLibrary.leftInDownloader": "Skrárnar verða áfram í niðurhalaranum.",
 	"discover.titleLibrary.leftInDownloaderShort": "Sótt · skilið eftir í niðurhalaranum",
-	"discover.titleLibrary.onItsWayDownloader": "Í niðurhali í niðurhalaranum"
+	"discover.titleLibrary.onItsWayDownloader": "Í niðurhali í niðurhalaranum",
+	"discover.leftovers.reason.extra": "Aukaefni, t.d. stikla",
+	"discover.leftovers.copyOfMovie": "Annað afrit af þessari mynd",
+	"discover.leftovers.copyOfEpisode": "Annað afrit af {ep}",
+	"discover.leftovers.copiesOne": "1 aukaafrit",
+	"discover.leftovers.copiesOther": "{n} aukaafrit",
+	"discover.leftovers.delete": "Eyða",
+	"discover.leftovers.deleteTitle": "Eyða þessu afriti?",
+	"discover.leftovers.deleteBody": "Fer í Nýlega eytt. Skráin sem þú horfir á helst.",
+	"discover.leftovers.deleteCopy": "Eyða afriti",
+	"discover.leftovers.copyDeleted": "Afriti eytt",
+	"discover.leftovers.deleteFailed": "Ekki tókst að eyða afritinu"
 }

@@ -53,6 +53,21 @@ New in 1.1.3. Each folder can start new titles with its own quality, such as 4K 
 
 The row shows the quality in use, with "default" next to it when the folder follows the default. Titles already in the folder keep theirs; change one on its title page.
 
+## Look-only folders
+
+Tick **Look only: never change files here** on a folder for files another app manages, like `.strm` links. HolyArrs lists what is there but never downloads into the folder, and never renames, moves or deletes anything in it.
+
+To keep just one file from being replaced, use **Protect this copy** instead. HolyArrs can still rename and move that file.
+
+| | Look only | Protect this copy |
+|---|---|---|
+| Covers | The whole folder | One movie or episode file |
+| Downloads and upgrades | None | Never replaces that file |
+| Rename and move | Never | Allowed |
+| Delete | Never | Remove protection first, or confirm it when you delete the title |
+
+The full comparison is in [Protected copies](protected-copies.md#protect-this-copy-or-look-only).
+
 ## Change a folder's path
 
 New in 1.1.0. Use it when the files already sit somewhere else: a new mount point, a renamed share, or a move to one data folder. HolyArrs does not import anything again.

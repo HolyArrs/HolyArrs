@@ -43,7 +43,7 @@
 	"settings.naming.showFolderHint": "Yalnızca yeni diziler; mevcut klasörler adlarını korur",
 	"settings.naming.seasonFolders": "Her sezon için bir klasör",
 	"settings.naming.seasonPattern": "Sezon klasörü kalıbı",
-	"settings.naming.seasonPatternHint": "{season} (Season 1) ya da {season_padded} (Season 01) içermeli.",
+	"settings.naming.seasonPatternHint": "{season} (Season 1) ya da {season_padded} (Season 01) içermeli. {title} dizinin adını ekler.",
 	"settings.naming.episodePattern": "Bölüm dosya adı kalıbı",
 	"settings.naming.episodePatternHint": "{episode} S01E02 verir; iki bölüm içeren dosya için S01E02-E03.",
 	"settings.naming.examples": "Örnekler",

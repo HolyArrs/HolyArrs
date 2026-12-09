@@ -83,5 +83,9 @@
 	"settings.requests.cleanupOn": "{service} · {size}",
 	"settings.requests.cleanupRemove": "삭제",
 	"settings.requests.plexAdd": "요청된 작품을 Plex 워치리스트에 추가",
-	"settings.requests.plexAddHint": "각자 내 계정에서 직접 켭니다. 직접 추가한 작품은 절대 빠지지 않습니다."
+	"settings.requests.plexAddHint": "각자 내 계정에서 직접 켭니다. 직접 추가한 작품은 절대 빠지지 않습니다.",
+	"settings.requests.favourites": "Jellyfin 및 Emby 즐겨찾기",
+	"settings.requests.favouritesDesc": "워치리스트가 없어서 작품이 도착하면 표시합니다.",
+	"settings.requests.favouritesOn": "요청한 작품을 즐겨찾기로 표시",
+	"settings.requests.favouritesOnHint": "각자 내 계정에서 직접 켭니다. 직접 추가한 즐겨찾기는 절대 빠지지 않습니다."
 }

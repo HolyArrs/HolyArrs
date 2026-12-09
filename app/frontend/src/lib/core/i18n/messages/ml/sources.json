@@ -87,6 +87,7 @@
 	"sources.uses.feed": "ഏറ്റവും പുതിയ ലിസ്റ്റ്",
 	"sources.uses.hand": "കൈകൊണ്ട് തിരയൽ",
 	"sources.uses.none": "ഉപയോഗിക്കുന്നില്ല",
+	"sources.uses.onlyIfEmpty": "മറ്റുള്ളവ ഒന്നും കണ്ടെത്താത്തപ്പോൾ മാത്രം",
 	"sources.bridge.removeTitle": "{name} നീക്കം ചെയ്യണോ?",
 	"sources.bridge.find": "എന്റെ നെറ്റ്‌വർക്കിൽ {name} കണ്ടെത്തുക",
 	"sources.bridge.noneFound": "നിങ്ങളുടെ നെറ്റ്‌വർക്കിൽ ഒരു {name}-ഉം മറുപടി നൽകിയില്ല.",

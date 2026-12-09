@@ -159,6 +159,8 @@ export interface AdoptResult {
 	title_id?: number;
 	file?: string;
 	error?: string;
+	/** The folder's videos were recorded as extra copies of a title already in the Library. */
+	extra_copies?: boolean;
 	episodes?: number;
 	unknown?: string[];
 }

@@ -1,4 +1,10 @@
 {
+	"shows.versions.newSeasons": "Nové série do iného priečinka",
+	"shows.versions.newSeasonsIntro": "Diely, ktoré už máte, zostanú, kde sú. Nový priečinok dostane len chýbajúce a budúce diely.",
+	"shows.versions.newSeasonsLabel": "Nové série",
+	"shows.versions.newSeasonsGo": "Stiahnuť chýbajúce diely",
+	"shows.versions.newSeasonsSearching": "Hľadajú sa chýbajúce diely seriálu {name}",
+	"shows.versions.newSeasonsNoFolder": "Najprv pridajte iný priečinok seriálov, do ktorého HolyArrs smie zapisovať (Nastavenia > Priečinky knižnice).",
 	"shows.seasonChoice.pilot": "Iba pilotná epizóda (S01E01)",
 	"shows.seasonChoice.pilotHelp": "Iba prvá epizóda 1. série. Nové série zostanú vypnuté; ďalšie epizódy môžete zapnúť neskôr.",
 "shows.seasonChoice.all": "Všetky série",

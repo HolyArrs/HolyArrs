@@ -87,6 +87,7 @@
 	"sources.uses.feed": "सबसे नई सूची",
 	"sources.uses.hand": "हाथ से खोज",
 	"sources.uses.none": "इस्तेमाल नहीं होता",
+	"sources.uses.onlyIfEmpty": "सिर्फ़ जब बाकी कुछ न खोज पाएँ",
 	"sources.bridge.removeTitle": "{name} हटाएँ?",
 	"sources.bridge.find": "मेरे नेटवर्क पर {name} खोजें",
 	"sources.bridge.noneFound": "आपके नेटवर्क पर किसी {name} ने जवाब नहीं दिया।",

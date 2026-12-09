@@ -87,6 +87,7 @@
 	"sources.uses.feed": "nýjasti listi",
 	"sources.uses.hand": "leita í höndunum",
 	"sources.uses.none": "ekki notað",
+	"sources.uses.onlyIfEmpty": "aðeins þegar hinar finna ekkert",
 	"sources.bridge.removeTitle": "Fjarlægja {name}?",
 	"sources.bridge.find": "Finna {name} á netinu mínu",
 	"sources.bridge.noneFound": "Enginn {name} svaraði á netinu þínu.",

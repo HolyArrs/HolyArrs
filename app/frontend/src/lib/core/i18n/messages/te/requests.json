@@ -257,6 +257,8 @@
 	"requests.add.followHint": "నా క్యాలెండర్‌లో చూపించు.",
 	"requests.add.cancel": "రద్దు చేయండి",
 	"requests.add.submit": "లైబ్రరీకి జోడించు",
+	"requests.add.laterHint": "డౌన్‌లోడ్ చేయకుండా లైబ్రరీలో జోడిస్తుంది. స్థలం ఉన్నప్పుడు ఇప్పుడే డౌన్‌లోడ్ చేయి ఎంచుకోండి.",
+	"requests.add.later": "తర్వాత కోసం జోడించు",
 	"requests.add.submitChoose": "జోడించి రిలీజ్ ఎంచుకో",
 	"requests.addArtist.albums": "తాజాగా ఉంచాల్సిన ఆల్బమ్‌లు",
 	"requests.addArtist.newAlbums": "కొత్త ఆల్బమ్‌లు",
@@ -631,5 +633,7 @@
 	"requests.add.mainFolder": "ప్రధాన కాపీ ఉన్న అదే ఫోల్డర్",
 	"requests.add.pickInGroup": "స్టోరేజ్ గ్రూప్ {group} మాన్యువల్‌కు సెట్ చేయబడింది: దాని ఫోల్డర్‌లలో ఒకటి ఎంచుకోండి.",
 	"requests.add.autoGoes": "{folder}కి వెళ్తుంది ({group}).",
-	"requests.add.autoNone": "ప్రస్తుతం ఏ స్టోరేజ్ గ్రూప్‌లోనూ స్థలం ఉన్న ఫోల్డర్ లేదు."
+	"requests.add.autoNone": "ప్రస్తుతం ఏ స్టోరేజ్ గ్రూప్‌లోనూ స్థలం ఉన్న ఫోల్డర్ లేదు.",
+	"requests.lists.simkl": "Simkl జాబితా",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

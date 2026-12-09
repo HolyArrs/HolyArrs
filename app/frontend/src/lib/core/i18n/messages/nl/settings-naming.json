@@ -43,7 +43,7 @@
 	"settings.naming.showFolderHint": "Alleen nieuwe series; bestaande mappen houden hun naam",
 	"settings.naming.seasonFolders": "Een map voor elk seizoen",
 	"settings.naming.seasonPattern": "Patroon voor seizoensmappen",
-	"settings.naming.seasonPatternHint": "Moet {season} (Seizoen 1) of {season_padded} (Seizoen 01) bevatten.",
+	"settings.naming.seasonPatternHint": "Moet {season} (Seizoen 1) of {season_padded} (Seizoen 01) bevatten. {title} voegt de naam van de serie toe.",
 	"settings.naming.episodePattern": "Patroon voor bestandsnamen van afleveringen",
 	"settings.naming.episodePatternHint": "{episode} geeft S01E02, of S01E02-E03 voor een bestand met twee afleveringen.",
 	"settings.naming.examples": "Voorbeelden",

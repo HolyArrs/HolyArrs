@@ -257,6 +257,8 @@
 	"requests.add.followHint": "Prikaži u mom kalendaru.",
 	"requests.add.cancel": "Odustani",
 	"requests.add.submit": "Dodaj u biblioteku",
+	"requests.add.laterHint": "Dodaje u biblioteku bez preuzimanja. Odaberite Preuzmi sada kada imate prostora.",
+	"requests.add.later": "Dodaj za kasnije",
 	"requests.add.submitChoose": "Dodaj i odaberi izdanje",
 	"requests.addArtist.albums": "Albumi koje treba držati ažurnima",
 	"requests.addArtist.newAlbums": "Novi albumi",
@@ -631,5 +633,7 @@
 	"requests.add.mainFolder": "Isti folder kao glavna kopija",
 	"requests.add.pickInGroup": "Grupa pohrane {group} postavljena je na ručni odabir: odaberi jedan od njenih foldera.",
 	"requests.add.autoGoes": "Ide u {folder} ({group}).",
-	"requests.add.autoNone": "Trenutno nijedna grupa pohrane nema folder s mjestom."
+	"requests.add.autoNone": "Trenutno nijedna grupa pohrane nema folder s mjestom.",
+	"requests.lists.simkl": "Simkl lista",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

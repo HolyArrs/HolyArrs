@@ -43,7 +43,7 @@
 	"settings.naming.showFolderHint": "Само нове серије; постојеће фасцикле задржавају називе",
 	"settings.naming.seasonFolders": "Фасцикла за сваку сезону",
 	"settings.naming.seasonPattern": "Образац фасцикле сезоне",
-	"settings.naming.seasonPatternHint": "Мора садржати {season} (Сезона 1) или {season_padded} (Сезона 01).",
+	"settings.naming.seasonPatternHint": "Мора садржати {season} (Сезона 1) или {season_padded} (Сезона 01). {title} додаје назив серије.",
 	"settings.naming.episodePattern": "Образац назива датотеке епизоде",
 	"settings.naming.episodePatternHint": "{episode} даје S01E02, или S01E02-E03 за датотеку са две епизоде.",
 	"settings.naming.examples": "Примери",

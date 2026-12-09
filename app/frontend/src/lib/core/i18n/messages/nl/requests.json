@@ -257,6 +257,8 @@
 	"requests.add.followHint": "Toon het in mijn agenda.",
 	"requests.add.cancel": "Annuleren",
 	"requests.add.submit": "Aan Bibliotheek toevoegen",
+	"requests.add.laterHint": "Voegt het toe aan de bibliotheek zonder te downloaden. Kies Nu downloaden als er ruimte is.",
+	"requests.add.later": "Toevoegen voor later",
 	"requests.add.submitChoose": "Toevoegen en release kiezen",
 	"requests.addArtist.albums": "Albums om actueel te houden",
 	"requests.addArtist.newAlbums": "Nieuwe albums",
@@ -631,5 +633,7 @@
 	"requests.add.mainFolder": "Dezelfde map als de hoofdkopie",
 	"requests.add.pickInGroup": "Opslaggroep {group} staat op Handmatig: kies een van de mappen.",
 	"requests.add.autoGoes": "Gaat naar {folder} ({group}).",
-	"requests.add.autoNone": "Geen enkele opslaggroep heeft nu een map met ruimte."
+	"requests.add.autoNone": "Geen enkele opslaggroep heeft nu een map met ruimte.",
+	"requests.lists.simkl": "Simkl-lijst",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

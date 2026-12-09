@@ -257,6 +257,8 @@
 	"requests.add.followHint": "Takvimimde göster.",
 	"requests.add.cancel": "Vazgeç",
 	"requests.add.submit": "Kütüphaneye ekle",
+	"requests.add.laterHint": "İndirmeden kitaplığa ekler. Yer açılınca Şimdi indir'i seçin.",
+	"requests.add.later": "Sonrası için ekle",
 	"requests.add.submitChoose": "Ekle ve sürüm seç",
 	"requests.addArtist.albums": "Güncel tutulacak albümler",
 	"requests.addArtist.newAlbums": "Yeni albümler",
@@ -631,5 +633,7 @@
 	"requests.add.mainFolder": "Ana kopyayla aynı klasör",
 	"requests.add.pickInGroup": "{group} depolama grubu Elle olarak ayarlı: klasörlerinden birini seçin.",
 	"requests.add.autoGoes": "{folder} klasörüne gider ({group}).",
-	"requests.add.autoNone": "Şu anda hiçbir depolama grubunda yeri olan klasör yok."
+	"requests.add.autoNone": "Şu anda hiçbir depolama grubunda yeri olan klasör yok.",
+	"requests.lists.simkl": "Simkl listesi",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

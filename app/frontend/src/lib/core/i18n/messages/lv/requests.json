@@ -253,6 +253,8 @@
 	"requests.add.followHint": "Rādīt to manā kalendārā.",
 	"requests.add.cancel": "Atcelt",
 	"requests.add.submit": "Pievienot Bibliotēkai",
+	"requests.add.laterHint": "Pievieno bibliotēkai bez lejupielādes. Kad ir vieta, izvēlieties Lejupielādēt tagad.",
+	"requests.add.later": "Pievienot vēlākam",
 	"requests.add.submitChoose": "Pievienot un izvēlēties laidienu",
 	"requests.addArtist.albums": "Albumi, kurus uzturēt aktuālus",
 	"requests.addArtist.newAlbums": "Jauni albumi",
@@ -631,5 +633,7 @@
 	"requests.add.mainFolder": "Tā pati mape kā galvenajai kopijai",
 	"requests.add.pickInGroup": "Krātuves grupa {group} ir iestatīta uz manuālu izvēli: izvēlieties vienu no tās mapēm.",
 	"requests.add.autoGoes": "Nonāk mapē {folder} ({group}).",
-	"requests.add.autoNone": "Pašlaik nevienai krātuves grupai nav mapes ar vietu."
+	"requests.add.autoNone": "Pašlaik nevienai krātuves grupai nav mapes ar vietu.",
+	"requests.lists.simkl": "Simkl saraksts",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

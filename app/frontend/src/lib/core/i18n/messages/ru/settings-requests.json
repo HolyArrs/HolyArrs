@@ -83,5 +83,9 @@
 	"settings.requests.cleanupOn": "В {service} · {size}",
 	"settings.requests.cleanupRemove": "Удалить",
 	"settings.requests.plexAdd": "Добавлять запрошенные тайтлы в списки «Смотреть позже» в Plex",
-	"settings.requests.plexAddHint": "Каждый включает это для себя в разделе «Моя учётная запись». Тайтл, добавленный вручную, никогда не убирается."
+	"settings.requests.plexAddHint": "Каждый включает это для себя в разделе «Моя учётная запись». Тайтл, добавленный вручную, никогда не убирается.",
+	"settings.requests.favourites": "Избранное в Jellyfin и Emby",
+	"settings.requests.favouritesDesc": "В них нет списка «Смотреть позже», поэтому тайтл отмечается, когда появляется.",
+	"settings.requests.favouritesOn": "Добавлять запрошенные тайтлы в избранное",
+	"settings.requests.favouritesOnHint": "Каждый включает это для себя в разделе «Моя учётная запись». Избранное, отмеченное вручную, никогда не убирается."
 }

@@ -95,5 +95,11 @@
 	"settings.outsideLists.traktSignOut": "Tanca la sessió de Trakt",
 	"settings.outsideLists.traktSignedIn": "Sessió iniciada a Trakt",
 	"settings.outsideLists.traktSignedOut": "Sessió de Trakt tancada",
-	"settings.outsideLists.traktClientSecretLabel": "Secret de client (només si la teva app de Trakt en té)"
+	"settings.outsideLists.traktClientSecretLabel": "Secret de client (només si la teva app de Trakt en té)",
+	"settings.outsideLists.traktOwnerOnly": "Aquí només el propietari inicia sessió a Trakt. Inicia sessió amb el teu Trakt a <a>El meu compte</a>.",
+	"settings.outsideLists.simklKey": "Clau de Simkl",
+	"settings.outsideLists.simklKeySaved": "Clau de Simkl desada",
+	"settings.outsideLists.simklInfo": "Les llistes de Simkl necessiten l'ID de client d'una app de Simkl que crees a simkl.com. Es guarda xifrat i no es torna a mostrar sencer.",
+	"settings.outsideLists.pasteSimklKey": "Enganxa la teva clau d'API de Simkl",
+	"settings.outsideLists.replaceSimklKey": "Substitueix la clau de Simkl"
 }

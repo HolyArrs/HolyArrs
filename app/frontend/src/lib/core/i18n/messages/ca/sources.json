@@ -87,6 +87,7 @@
 	"sources.uses.feed": "llista del més nou",
 	"sources.uses.hand": "cerca a mà",
 	"sources.uses.none": "no s'utilitza",
+	"sources.uses.onlyIfEmpty": "només quan les altres no troben res",
 	"sources.bridge.removeTitle": "Vols eliminar {name}?",
 	"sources.bridge.find": "Cerca {name} a la meva xarxa",
 	"sources.bridge.noneFound": "Cap {name} ha respost a la teva xarxa.",

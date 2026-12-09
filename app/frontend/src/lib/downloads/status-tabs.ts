@@ -315,9 +315,10 @@ const KIND_NOUN: Record<string, string> = {
 };
 
 /** The empty-state card for the list as filtered: a search with no hits, a kind filter with no rows, or the tab (or sub-tab) itself. */
-export function emptyOf(tab: string, sub = '', term = '', kind = '', tabs: Tab[] = TABS, source = ''): Empty {
+export function emptyOf(tab: string, sub = '', term = '', kind = '', tabs: Tab[] = TABS, source = '', filtersHideAll = false): Empty {
 	const q = term.trim();
 	if (q) return { title: t('downloads.empty.noMatches', { q }), text: '', glyph: 'search', action: { label: t('downloads.list.clearSearch'), act: 'clear' } };
+	if (filtersHideAll) return { title: t('mediafiles.releaseSheet.noFilterMatches').replace(/[.。]$/, ''), text: '', glyph: 'filter', action: { label: t('downloads.empty.showAll'), act: 'all' } };
 	if (kind && KIND_NOUN[kind]) {
 		return { title: t('downloads.empty.noKind', { kind: KIND_NOUN[kind] }), text: '', glyph: 'filter', action: { label: t('downloads.empty.showAll'), act: 'all' } };
 	}

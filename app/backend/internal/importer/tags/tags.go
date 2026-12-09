@@ -175,7 +175,7 @@ func (t *Tags) set(key, v string) {
 		setID(&t.ReleaseGroupID, v)
 	case "MUSICBRAINZ_ALBUMID", "MUSICBRAINZ ALBUM ID":
 		setID(&t.ReleaseID, v)
-	case "MUSICBRAINZ_TRACKID":
+	case "MUSICBRAINZ_TRACKID", "MUSICBRAINZ TRACK ID":
 		setID(&t.RecordingID, v)
 	}
 }
@@ -297,6 +297,12 @@ func readID3(r io.Reader, ver byte) (Tags, error) {
 			// A user text frame: a description, a NUL, then the value.
 			if desc, val, ok := userText(body); ok {
 				t.set(desc, val)
+			}
+		case id == "UFID" || id == "UFI":
+			// Picard, beets and Mp3tag keep the MusicBrainz recording id here:
+			// an owner, a NUL, then the id, with no encoding byte (#1076).
+			if owner, val, ok := bytes.Cut(body, []byte{0}); ok && string(owner) == "http://musicbrainz.org" {
+				setID(&t.RecordingID, string(val))
 			}
 		case len(id) > 0 && id[0] == 'T' && len(body) > 0:
 			t.set(id, id3Text(body))

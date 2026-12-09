@@ -23,6 +23,8 @@
 	"settings.search.refuseEarlyHint": "Tikriausiai netikri. Pasirinkus leidimą jie vis tiek rodomi su įspėjimu.",
 	"settings.search.refuseTiny": "Atmesti netikrus pagal dydį ir failo tipą",
 	"settings.search.refuseTinyHint": "Per maži Leidimai, tušti failai, nutrūkę vaizdo įrašai ir .wmv ar .asf su HD pavadinimais",
+	"settings.search.wrongAudio": "Atmesti atsisiuntimus su netinkamu garsu",
+	"settings.search.wrongAudioHint": "Jei trūksta Versijos reikalaujamos kalbos, laida atmetama ir ieškoma iš naujo. Takeliai be kalbos ir toliau laukia peržiūros.",
 	"settings.search.grace": "Kiek valandų Leidimas gali būti ankstyvas",
 	"settings.search.graceHint": "Dėl laiko juostų. Numatyta 24.",
 	"settings.search.floors": "Tikrinti failų dydžius importuojant",

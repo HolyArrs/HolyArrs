@@ -253,6 +253,8 @@
 	"requests.add.followHint": "Tunjukkan dalam kalendar saya.",
 	"requests.add.cancel": "Batal",
 	"requests.add.submit": "Tambah ke Pustaka",
+	"requests.add.laterHint": "Menambahnya ke Pustaka tanpa memuat turun. Pilih Muat turun sekarang apabila ada ruang.",
+	"requests.add.later": "Tambah untuk kemudian",
 	"requests.add.submitChoose": "Tambah dan pilih keluaran",
 	"requests.addArtist.albums": "Album untuk dikekalkan terkini",
 	"requests.addArtist.newAlbums": "Album baharu",
@@ -631,5 +633,7 @@
 	"requests.add.mainFolder": "Folder yang sama dengan salinan utama",
 	"requests.add.pickInGroup": "Kumpulan storan {group} ditetapkan kepada Manual: pilih salah satu foldernya.",
 	"requests.add.autoGoes": "Masuk ke {folder} ({group}).",
-	"requests.add.autoNone": "Buat masa ini tiada kumpulan storan yang mempunyai folder dengan ruang."
+	"requests.add.autoNone": "Buat masa ini tiada kumpulan storan yang mempunyai folder dengan ruang.",
+	"requests.lists.simkl": "Senarai Simkl",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

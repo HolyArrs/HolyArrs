@@ -72,6 +72,7 @@
 	"settings.libraryFolders.newAudioHint": "Codici lingua, come it. I nuovi film e serie qui partono con questi sulla copia principale. Vuoto accetta qualsiasi audio.",
 	"settings.libraryFolders.lookOnly": "Solo vista: non modificare mai i file qui",
 	"settings.libraryFolders.lookOnlyHint": "HolyArrs mostra cosa c’è in questa cartella così sai di averlo, ma non ci scarica mai nulla, né rinomina, sposta o elimina niente. Per file gestiti da un’altra app, come i link .strm.",
+	"settings.libraryFolders.lookOnlyOneFile": "Per impedire la sostituzione di un solo file, usa invece {label} nella pagina del titolo.",
 	"settings.libraryFolders.lookOnlyState": "Solo vista",
 	"settings.libraryFolders.flat": "I film sono file direttamente in questa cartella",
 	"settings.libraryFolders.flatHint": "Attivalo se i tuoi film sono qui come file, senza una cartella ciascuno. Anche i nuovi film verranno salvati qui come file. Cambiarlo non sposta mai un file.",
