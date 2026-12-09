@@ -327,6 +327,8 @@
 	"accounts.account.discordTip": "V Discordu: Režim vývojáře, klikněte pravým na své jméno, Kopírovat ID uživatele",
 	"accounts.account.discordHint": "Režim vývojáře, poté Kopírovat ID uživatele.",
 	"accounts.account.discordPlaceholder": "např. 123456789012345678",
+	"accounts.account.pushover": "Uživatelský klíč Pushover",
+	"accounts.account.pushoverHint": "Nahoře na vašem přehledu na pushover.net.",
 	"accounts.account.newEpisodes": "Nové epizody",
 	"accounts.account.newEpisodesHint": "Seriály, o které jste žádali, nejvýše jednou za hodinu",
 	"accounts.account.newEpisodesSr": "Nové epizody seriálů, o které jsem žádal",

@@ -327,6 +327,8 @@
 	"accounts.account.discordTip": "Discord-ൽ: Developer Mode, നിങ്ങളുടെ പേരിൽ റൈറ്റ്-ക്ലിക്ക് ചെയ്ത് Copy User ID",
 	"accounts.account.discordHint": "Developer Mode, തുടർന്ന് Copy User ID.",
 	"accounts.account.discordPlaceholder": "ഉദാ. 123456789012345678",
+	"accounts.account.pushover": "Pushover യൂസർ കീ",
+	"accounts.account.pushoverHint": "pushover.net ഡാഷ്‌ബോർഡിന്റെ മുകളിൽ കാണാം.",
 	"accounts.account.newEpisodes": "പുതിയ എപ്പിസോഡുകൾ",
 	"accounts.account.newEpisodesHint": "നിങ്ങൾ അഭ്യർത്ഥിച്ച ഷോകൾ, പരമാവധി മണിക്കൂറിൽ ഒന്ന്",
 	"accounts.account.newEpisodesSr": "ഞാൻ അഭ്യർത്ഥിച്ച ഷോകളുടെ പുതിയ എപ്പിസോഡുകൾ",

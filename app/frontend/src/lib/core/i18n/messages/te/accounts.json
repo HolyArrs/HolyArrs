@@ -327,6 +327,8 @@
 	"accounts.account.discordTip": "Discordలో: Developer Mode, మీ పేరుపై రైట్-క్లిక్ చేసి, Copy User ID",
 	"accounts.account.discordHint": "Developer Mode, ఆపై Copy User ID.",
 	"accounts.account.discordPlaceholder": "ఉదా. 123456789012345678",
+	"accounts.account.pushover": "Pushover యూజర్ కీ",
+	"accounts.account.pushoverHint": "pushover.net డాష్‌బోర్డ్ పైభాగంలో ఉంటుంది.",
 	"accounts.account.newEpisodes": "కొత్త ఎపిసోడ్‌లు",
 	"accounts.account.newEpisodesHint": "మీరు అభ్యర్థించిన షోలు, గంటకు గరిష్టంగా ఒకసారి",
 	"accounts.account.newEpisodesSr": "నేను అభ్యర్థించిన షోల కొత్త ఎపిసోడ్‌లు",

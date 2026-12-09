@@ -327,6 +327,8 @@
 	"accounts.account.discordTip": "Trong Discord: Chế độ nhà phát triển, nhấp chuột phải vào tên bạn, Sao chép ID người dùng",
 	"accounts.account.discordHint": "Chế độ nhà phát triển, rồi Sao chép ID người dùng.",
 	"accounts.account.discordPlaceholder": "ví dụ 123456789012345678",
+	"accounts.account.pushover": "Khóa người dùng Pushover",
+	"accounts.account.pushoverHint": "Ở đầu bảng điều khiển pushover.net của bạn.",
 	"accounts.account.newEpisodes": "Tập mới",
 	"accounts.account.newEpisodesHint": "Các phim bộ bạn đã yêu cầu, tối đa mỗi giờ một lần",
 	"accounts.account.newEpisodesSr": "Tập mới của các phim bộ tôi đã yêu cầu",

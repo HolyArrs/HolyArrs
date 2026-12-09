@@ -327,6 +327,8 @@
 	"accounts.account.discordTip": "Discord: Developer Mode, ar peles labo pogu uz sava vārda, Copy User ID",
 	"accounts.account.discordHint": "Developer Mode, tad Copy User ID.",
 	"accounts.account.discordPlaceholder": "piem., 123456789012345678",
+	"accounts.account.pushover": "Pushover lietotāja atslēga",
+	"accounts.account.pushoverHint": "Atrodama pushover.net informācijas paneļa augšdaļā.",
 	"accounts.account.newEpisodes": "Jaunas epizodes",
 	"accounts.account.newEpisodesHint": "Seriāli, ko pieprasīji, ne biežāk kā reizi stundā",
 	"accounts.account.newEpisodesSr": "Jaunas epizodes seriāliem, ko pieprasīju",

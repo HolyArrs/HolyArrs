@@ -327,6 +327,8 @@
 	"accounts.account.discordTip": "En Discord: Modo desarrollador, clic derecho en tu nombre, Copiar ID de usuario",
 	"accounts.account.discordHint": "Modo desarrollador y luego Copiar ID de usuario.",
 	"accounts.account.discordPlaceholder": "p. ej. 123456789012345678",
+	"accounts.account.pushover": "Clave de usuario de Pushover",
+	"accounts.account.pushoverHint": "Arriba en tu panel de pushover.net.",
 	"accounts.account.newEpisodes": "Episodios nuevos",
 	"accounts.account.newEpisodesHint": "Series que pediste, como máximo cada hora",
 	"accounts.account.newEpisodesSr": "Episodios nuevos de series que pedí",

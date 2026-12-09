@@ -327,6 +327,8 @@
 	"accounts.account.discordTip": "ב־Discord: מצב מפתח, קליק ימני על השם שלך, העתקת מזהה משתמש",
 	"accounts.account.discordHint": "מצב מפתח, ואז העתקת מזהה משתמש.",
 	"accounts.account.discordPlaceholder": "לדוגמה 123456789012345678",
+	"accounts.account.pushover": "מפתח משתמש של Pushover",
+	"accounts.account.pushoverHint": "בראש לוח הבקרה שלך ב-pushover.net.",
 	"accounts.account.newEpisodes": "פרקים חדשים",
 	"accounts.account.newEpisodesHint": "סדרות שביקשת, לכל היותר פעם בשעה",
 	"accounts.account.newEpisodesSr": "פרקים חדשים של סדרות שביקשתי",

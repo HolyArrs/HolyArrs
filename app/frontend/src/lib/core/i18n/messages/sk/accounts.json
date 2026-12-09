@@ -327,6 +327,8 @@
   "accounts.account.discordTip": "V Discorde: Developer Mode, pravý klik na svoje meno, Copy User ID",
   "accounts.account.discordHint": "Developer Mode, potom Copy User ID.",
   "accounts.account.discordPlaceholder": "napr. 123456789012345678",
+	"accounts.account.pushover": "Používateľský kľúč Pushover",
+	"accounts.account.pushoverHint": "Hore na vašom prehľade na pushover.net.",
   "accounts.account.newEpisodes": "Nové epizódy",
   "accounts.account.newEpisodesHint": "Seriály, o ktoré ste požiadali, najviac raz za hodinu",
   "accounts.account.newEpisodesSr": "Nové epizódy seriálov, o ktoré som požiadal",

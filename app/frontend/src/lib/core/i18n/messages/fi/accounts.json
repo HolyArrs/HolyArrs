@@ -327,6 +327,8 @@
 	"accounts.account.discordTip": "Discordissa: Developer Mode, napsauta nimeäsi hiiren oikealla, Copy User ID",
 	"accounts.account.discordHint": "Developer Mode, sitten Copy User ID.",
 	"accounts.account.discordPlaceholder": "esim. 123456789012345678",
+	"accounts.account.pushover": "Pushover-käyttäjäavain",
+	"accounts.account.pushoverHint": "Löytyy pushover.net-hallintapaneelin yläosasta.",
 	"accounts.account.newEpisodes": "Uudet jaksot",
 	"accounts.account.newEpisodesHint": "Pyytämäsi sarjat, enintään tunnin välein",
 	"accounts.account.newEpisodesSr": "Pyytämieni sarjojen uudet jaksot",

@@ -327,6 +327,8 @@
 	"accounts.account.discordTip": "Discord: Developer Mode, dešiniuoju pelės mygtuku spustelėkite savo vardą, Copy User ID",
 	"accounts.account.discordHint": "Developer Mode, tada Copy User ID.",
 	"accounts.account.discordPlaceholder": "pvz., 123456789012345678",
+	"accounts.account.pushover": "Pushover naudotojo raktas",
+	"accounts.account.pushoverHint": "Rasite pushover.net skydelio viršuje.",
 	"accounts.account.newEpisodes": "Nauji epizodai",
 	"accounts.account.newEpisodesHint": "Jūsų užsakyti serialai, daugiausia kartą per valandą",
 	"accounts.account.newEpisodesSr": "Nauji mano užsakytų serialų epizodai",

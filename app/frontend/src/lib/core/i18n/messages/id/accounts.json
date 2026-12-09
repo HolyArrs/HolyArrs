@@ -327,6 +327,8 @@
 	"accounts.account.discordTip": "Di Discord: Mode Pengembang, klik kanan namamu, Salin ID Pengguna",
 	"accounts.account.discordHint": "Mode Pengembang, lalu Salin ID Pengguna.",
 	"accounts.account.discordPlaceholder": "mis. 123456789012345678",
+	"accounts.account.pushover": "Kunci pengguna Pushover",
+	"accounts.account.pushoverHint": "Ada di bagian atas dasbor pushover.net Anda.",
 	"accounts.account.newEpisodes": "Episode baru",
 	"accounts.account.newEpisodesHint": "Serial yang kamu minta, paling sering tiap jam",
 	"accounts.account.newEpisodesSr": "Episode baru dari serial yang kuminta",

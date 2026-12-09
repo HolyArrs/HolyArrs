@@ -327,6 +327,8 @@
 	"accounts.account.discordTip": "In Discord: Developer Mode, klik met rechts op je naam, Copy User ID",
 	"accounts.account.discordHint": "Developer Mode, daarna Copy User ID.",
 	"accounts.account.discordPlaceholder": "bijv. 123456789012345678",
+	"accounts.account.pushover": "Pushover-gebruikerssleutel",
+	"accounts.account.pushoverHint": "Bovenaan je dashboard op pushover.net.",
 	"accounts.account.newEpisodes": "Nieuwe afleveringen",
 	"accounts.account.newEpisodesHint": "Series die je hebt aangevraagd, hoogstens elk uur",
 	"accounts.account.newEpisodesSr": "Nieuwe afleveringen van series die ik heb aangevraagd",

@@ -327,6 +327,8 @@
 	"accounts.account.discordTip": "Sa Discord: Developer Mode, i-right-click ang pangalan mo, Copy User ID",
 	"accounts.account.discordHint": "Developer Mode, pagkatapos Copy User ID.",
 	"accounts.account.discordPlaceholder": "hal. 123456789012345678",
+	"accounts.account.pushover": "Pushover user key",
+	"accounts.account.pushoverHint": "Nasa itaas ng iyong dashboard sa pushover.net.",
 	"accounts.account.newEpisodes": "Mga bagong episode",
 	"accounts.account.newEpisodesHint": "Mga show na hiniling mo, hanggang isang beses kada oras",
 	"accounts.account.newEpisodesSr": "Mga bagong episode ng mga show na hiniling ko",

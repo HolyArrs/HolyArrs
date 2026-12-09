@@ -327,6 +327,8 @@
 	"accounts.account.discordTip": "Discorden: Garatzaile modua, egin eskuineko klik zure izenean, Kopiatu erabiltzaile IDa",
 	"accounts.account.discordHint": "Garatzaile modua, gero Kopiatu erabiltzaile IDa.",
 	"accounts.account.discordPlaceholder": "adib. 123456789012345678",
+	"accounts.account.pushover": "Pushover erabiltzaile-gakoa",
+	"accounts.account.pushoverHint": "pushover.net-eko zure panelaren goialdean.",
 	"accounts.account.newEpisodes": "Atal berriak",
 	"accounts.account.newEpisodesHint": "Eskatu dituzun telesailak, gehienez orduro",
 	"accounts.account.newEpisodesSr": "Eskatu ditudan telesailen atal berriak",

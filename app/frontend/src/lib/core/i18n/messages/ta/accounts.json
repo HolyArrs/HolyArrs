@@ -327,6 +327,8 @@
 	"accounts.account.discordTip": "Discord இல்: டெவலப்பர் பயன்முறை, உங்கள் பெயரை வலது-கிளிக் செய்து, பயனர் ஐடியை நகலெடுங்கள்",
 	"accounts.account.discordHint": "டெவலப்பர் பயன்முறை, பிறகு பயனர் ஐடியை நகலெடுங்கள்.",
 	"accounts.account.discordPlaceholder": "எ.கா. 123456789012345678",
+	"accounts.account.pushover": "Pushover பயனர் விசை",
+	"accounts.account.pushoverHint": "pushover.net டாஷ்போர்டின் மேலே உள்ளது.",
 	"accounts.account.newEpisodes": "புதிய எபிசோட்கள்",
 	"accounts.account.newEpisodesHint": "நீங்கள் கோரிய தொடர்கள், மணிக்கு ஒருமுறை அதிகபட்சம்",
 	"accounts.account.newEpisodesSr": "நான் கோரிய தொடர்களின் புதிய எபிசோட்கள்",

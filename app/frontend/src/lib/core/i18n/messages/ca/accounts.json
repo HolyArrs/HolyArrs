@@ -327,6 +327,8 @@
 	"accounts.account.discordTip": "A Discord: Mode desenvolupador, clic dret al teu nom, Copia l'ID d'usuari",
 	"accounts.account.discordHint": "Mode desenvolupador, després Copia l'ID d'usuari.",
 	"accounts.account.discordPlaceholder": "p. ex. 123456789012345678",
+	"accounts.account.pushover": "Clau d’usuari de Pushover",
+	"accounts.account.pushoverHint": "A la part superior del tauler de pushover.net.",
 	"accounts.account.newEpisodes": "Episodis nous",
 	"accounts.account.newEpisodesHint": "Sèries que has sol·licitat, com a màxim cada hora",
 	"accounts.account.newEpisodesSr": "Episodis nous de les sèries que he sol·licitat",

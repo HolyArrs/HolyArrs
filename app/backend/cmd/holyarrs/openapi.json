@@ -867,6 +867,10 @@
           },
           "email": {
             "type": "string"
+          },
+          "pushover_key": {
+            "description": "The person's own Pushover user key; a Pushover Alert sends their moments to it.",
+            "type": "string"
           }
         },
         "type": "object"

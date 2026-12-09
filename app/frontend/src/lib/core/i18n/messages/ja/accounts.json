@@ -327,6 +327,8 @@
 	"accounts.account.discordTip": "Discord で、開発者モードをオンにして自分の名前を右クリックし、ユーザー ID をコピーします",
 	"accounts.account.discordHint": "開発者モードをオンにして、ユーザー ID をコピーします。",
 	"accounts.account.discordPlaceholder": "例: 123456789012345678",
+	"accounts.account.pushover": "Pushover ユーザーキー",
+	"accounts.account.pushoverHint": "pushover.net のダッシュボード上部にあります。",
 	"accounts.account.newEpisodes": "新しいエピソード",
 	"accounts.account.newEpisodesHint": "リクエストした番組。最大で 1 時間に 1 回",
 	"accounts.account.newEpisodesSr": "リクエストした番組の新しいエピソード",

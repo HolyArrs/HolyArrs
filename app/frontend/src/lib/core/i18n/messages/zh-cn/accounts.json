@@ -327,6 +327,8 @@
 	"accounts.account.discordTip": "在 Discord 中：开启开发者模式，右键点击你的名字，复制用户 ID",
 	"accounts.account.discordHint": "开启开发者模式，然后复制用户 ID。",
 	"accounts.account.discordPlaceholder": "例如 123456789012345678",
+	"accounts.account.pushover": "Pushover 用户密钥",
+	"accounts.account.pushoverHint": "在 pushover.net 控制面板顶部。",
 	"accounts.account.newEpisodes": "新单集",
 	"accounts.account.newEpisodesHint": "你请求过的剧集，最多每小时一次",
 	"accounts.account.newEpisodesSr": "我请求过的剧集的新单集",

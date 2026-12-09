@@ -327,6 +327,8 @@
   "accounts.account.discordTip": "Í Discord: Developer Mode, hægri-smelltu á nafnið þitt, Copy User ID",
   "accounts.account.discordHint": "Developer Mode, svo Copy User ID.",
   "accounts.account.discordPlaceholder": "t.d. 123456789012345678",
+	"accounts.account.pushover": "Pushover notandalykill",
+	"accounts.account.pushoverHint": "Efst á stjórnborðinu þínu á pushover.net.",
   "accounts.account.newEpisodes": "Nýir þættir",
   "accounts.account.newEpisodesHint": "Þættir sem þú baðst um, í mesta lagi á klukkustundar fresti",
   "accounts.account.newEpisodesSr": "Nýir þættir af þáttum sem ég bað um",

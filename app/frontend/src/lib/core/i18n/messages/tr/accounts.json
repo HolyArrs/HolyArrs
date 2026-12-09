@@ -327,6 +327,8 @@
 	"accounts.account.discordTip": "Discord'da: Developer Mode, adına sağ tıkla, Copy User ID",
 	"accounts.account.discordHint": "Developer Mode, sonra Copy User ID.",
 	"accounts.account.discordPlaceholder": "örn. 123456789012345678",
+	"accounts.account.pushover": "Pushover kullanıcı anahtarı",
+	"accounts.account.pushoverHint": "pushover.net panonuzun en üstünde.",
 	"accounts.account.newEpisodes": "Yeni bölümler",
 	"accounts.account.newEpisodesHint": "İstediğin diziler, saatte en fazla bir kez",
 	"accounts.account.newEpisodesSr": "İstediğim dizilerin yeni bölümleri",
