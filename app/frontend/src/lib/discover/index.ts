@@ -187,3 +187,6 @@ export { createCalendarScroll } from './calendar-scroll.svelte.ts';
 export type { CalendarAnswer } from './calendar-scroll.svelte.ts';
 export { createPersonArt } from './person-art.svelte.ts';
 export { rowStatLines, type RowStat } from './row-stats.ts';
+export { default as SearchFilters } from './SearchFilters.svelte';
+export { writeFilters } from './search-filters.ts';
+export { createSearchFiltered } from './search-filtered.svelte.ts';
