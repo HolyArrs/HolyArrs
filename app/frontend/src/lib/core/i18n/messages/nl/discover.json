@@ -743,6 +743,7 @@
 	"discover.leftovers.rescanFailed": "Map kon niet opnieuw gescand worden",
 	"discover.leftovers.title": "Overgebleven bestanden",
 	"discover.leftovers.intro": "Bestanden in deze map die geen aflevering vullen. Koppelen laat ze staan waar ze staan.",
+	"discover.leftovers.introMovie": "Bestanden in deze map die niet het bestand van de film zijn. Koppelen laat ze staan waar ze staan.",
 	"discover.leftovers.countOne": "1 overgebleven bestand",
 	"discover.leftovers.countOther": "{n} overgebleven bestanden",
 	"discover.leftovers.none": "Geen overgebleven bestanden",

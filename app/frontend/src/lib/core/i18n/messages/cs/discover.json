@@ -743,6 +743,7 @@
 	"discover.leftovers.rescanFailed": "Složku se nepodařilo znovu prohledat",
 	"discover.leftovers.title": "Zbylé soubory",
 	"discover.leftovers.intro": "Soubory v této složce, které nepatří k žádné epizodě. Přiřazení je nechá na místě.",
+	"discover.leftovers.introMovie": "Soubory v této složce, které nejsou souborem filmu. Přiřazení je ponechá tam, kde jsou.",
 	"discover.leftovers.countOne": "1 zbylý soubor",
 	"discover.leftovers.countOther": "Zbylé soubory: {n}",
 	"discover.leftovers.none": "Žádné zbylé soubory",

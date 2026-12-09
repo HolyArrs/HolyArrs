@@ -743,6 +743,7 @@
 	"discover.leftovers.rescanFailed": "Klasör yeniden taranamadı",
 	"discover.leftovers.title": "Artan dosyalar",
 	"discover.leftovers.intro": "Bu klasörde hiçbir bölümü doldurmayan dosyalar. Eşleştirmek onları yerinde bırakır.",
+	"discover.leftovers.introMovie": "Bu klasörde filmin dosyası olmayan dosyalar. Eşleştirme onları oldukları yerde bırakır.",
 	"discover.leftovers.countOne": "1 artan dosya",
 	"discover.leftovers.countOther": "{n} artan dosya",
 	"discover.leftovers.none": "Artan dosya yok",

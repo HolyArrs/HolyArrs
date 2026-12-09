@@ -743,6 +743,7 @@
 	"discover.leftovers.rescanFailed": "Ekki tókst að skanna möppuna aftur",
 	"discover.leftovers.title": "Afgangsskrár",
 	"discover.leftovers.intro": "Skrár í möppunni sem fylla engan þátt. Að tengja þær lætur þær vera á sínum stað.",
+	"discover.leftovers.introMovie": "Skrár í þessari möppu sem eru ekki skrá myndarinnar. Pörun lætur þær vera þar sem þær eru.",
 	"discover.leftovers.countOne": "1 afgangsskrá",
 	"discover.leftovers.countOther": "{n} afgangsskrár",
 	"discover.leftovers.none": "Engar afgangsskrár",

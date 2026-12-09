@@ -743,6 +743,7 @@
 	"discover.leftovers.rescanFailed": "Hindi ma-scan muli ang folder",
 	"discover.leftovers.title": "Mga natirang file",
 	"discover.leftovers.intro": "Mga file sa folder na ito na walang katugmang episode. Kapag itinugma, nananatili sila sa lugar nila.",
+	"discover.leftovers.introMovie": "Mga file sa folder na ito na hindi ang file ng pelikula. Kapag itinugma, mananatili sila kung nasaan sila.",
 	"discover.leftovers.countOne": "1 natirang file",
 	"discover.leftovers.countOther": "{n} natirang file",
 	"discover.leftovers.none": "Walang natirang file",

@@ -743,6 +743,7 @@
 	"discover.leftovers.rescanFailed": "Nie udało się przeskanować folderu",
 	"discover.leftovers.title": "Pozostałe pliki",
 	"discover.leftovers.intro": "Pliki w tym folderze, które nie pasują do żadnego odcinka. Dopasowanie zostawia je na miejscu.",
+	"discover.leftovers.introMovie": "Pliki w tym folderze, które nie są plikiem filmu. Dopasowanie zostawia je tam, gdzie są.",
 	"discover.leftovers.countOne": "1 pozostały plik",
 	"discover.leftovers.countOther": "Pozostałe pliki: {n}",
 	"discover.leftovers.none": "Brak pozostałych plików",

@@ -743,6 +743,7 @@
 	"discover.leftovers.rescanFailed": "No s'ha pogut tornar a escanejar la carpeta",
 	"discover.leftovers.title": "Fitxers sobrants",
 	"discover.leftovers.intro": "Fitxers d'aquesta carpeta que no omplen cap episodi. En assignar-los es queden on són.",
+	"discover.leftovers.introMovie": "Fitxers d'aquesta carpeta que no són el fitxer de la pel·lícula. Aparellar-los els deixa on són.",
 	"discover.leftovers.countOne": "1 fitxer sobrant",
 	"discover.leftovers.countOther": "{n} fitxers sobrants",
 	"discover.leftovers.none": "Cap fitxer sobrant",

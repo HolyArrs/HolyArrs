@@ -743,6 +743,7 @@
 	"discover.leftovers.rescanFailed": "Folder tidak dapat diimbas semula",
 	"discover.leftovers.title": "Fail berbaki",
 	"discover.leftovers.intro": "Fail dalam folder ini yang tidak mengisi mana-mana episod. Memadankan membiarkannya di tempat.",
+	"discover.leftovers.introMovie": "Fail dalam folder ini yang bukan fail filem. Memadankan membiarkannya di tempatnya.",
 	"discover.leftovers.countOne": "1 fail berbaki",
 	"discover.leftovers.countOther": "{n} fail berbaki",
 	"discover.leftovers.none": "Tiada fail berbaki",

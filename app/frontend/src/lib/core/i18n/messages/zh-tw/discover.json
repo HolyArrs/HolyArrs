@@ -743,6 +743,7 @@
 	"discover.leftovers.rescanFailed": "無法重新掃描資料夾",
 	"discover.leftovers.title": "剩餘檔案",
 	"discover.leftovers.intro": "此資料夾中不對應任何集數的檔案。配對後檔案仍留在原處。",
+	"discover.leftovers.introMovie": "此資料夾中不是該電影檔案的檔案。比對時它們會留在原處。",
 	"discover.leftovers.countOne": "1 個剩餘檔案",
 	"discover.leftovers.countOther": "{n} 個剩餘檔案",
 	"discover.leftovers.none": "沒有剩餘檔案",

@@ -743,6 +743,7 @@
 	"discover.leftovers.rescanFailed": "Фасцикла није могла поново да се скенира",
 	"discover.leftovers.title": "Преостале датотеке",
 	"discover.leftovers.intro": "Датотеке у овој фасцикли које не попуњавају ниједну епизоду. Повезивање их оставља на месту.",
+	"discover.leftovers.introMovie": "Датотеке у овој фасцикли које нису датотека филма. Упаривање их оставља где јесу.",
 	"discover.leftovers.countOne": "1 преостала датотека",
 	"discover.leftovers.countOther": "Преостале датотеке: {n}",
 	"discover.leftovers.none": "Нема преосталих датотека",

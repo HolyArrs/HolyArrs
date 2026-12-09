@@ -743,6 +743,7 @@
 	"discover.leftovers.rescanFailed": "Ezin izan da karpeta berreskaneatu",
 	"discover.leftovers.title": "Soberako fitxategiak",
 	"discover.leftovers.intro": "Karpeta honetako fitxategiak, inongo atal betetzen ez dutenak. Lotzeak dauden lekuan uzten ditu.",
+	"discover.leftovers.introMovie": "Karpeta honetako fitxategiak, filmaren fitxategia ez direnak. Lotzeak dauden lekuan uzten ditu.",
 	"discover.leftovers.countOne": "Soberako fitxategi 1",
 	"discover.leftovers.countOther": "{n} soberako fitxategi",
 	"discover.leftovers.none": "Ez dago soberako fitxategirik",

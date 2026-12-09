@@ -743,6 +743,7 @@
 	"discover.leftovers.rescanFailed": "Папката не можа да се сканира отново",
 	"discover.leftovers.title": "Останали файлове",
 	"discover.leftovers.intro": "Файлове в тази папка, които не покриват нито един епизод. При свързване остават на място.",
+	"discover.leftovers.introMovie": "Файлове в тази папка, които не са файлът на филма. Свързването ги оставя на мястото им.",
 	"discover.leftovers.countOne": "1 останал файл",
 	"discover.leftovers.countOther": "Останали файлове: {n}",
 	"discover.leftovers.none": "Няма останали файлове",

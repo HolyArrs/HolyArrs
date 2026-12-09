@@ -743,6 +743,7 @@
 	"discover.leftovers.rescanFailed": "Nepavyko iš naujo nuskaityti aplanko",
 	"discover.leftovers.title": "Likę failai",
 	"discover.leftovers.intro": "Šio aplanko failai, neužpildantys jokios serijos. Susiejus jie lieka vietoje.",
+	"discover.leftovers.introMovie": "Šio aplanko failai, kurie nėra filmo failas. Susiejus jie lieka ten, kur yra.",
 	"discover.leftovers.countOne": "1 likęs failas",
 	"discover.leftovers.countOther": "Likę failai: {n}",
 	"discover.leftovers.none": "Likusių failų nėra",

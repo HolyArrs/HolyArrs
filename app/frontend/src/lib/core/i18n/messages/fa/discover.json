@@ -743,6 +743,7 @@
 	"discover.leftovers.rescanFailed": "اسکن دوبارهٔ پوشه ممکن نشد",
 	"discover.leftovers.title": "فایل‌های باقی‌مانده",
 	"discover.leftovers.intro": "فایل‌هایی در این پوشه که هیچ قسمتی را پر نمی‌کنند. تطبیق آن‌ها را سر جایشان نگه می‌دارد.",
+	"discover.leftovers.introMovie": "فایل‌هایی در این پوشه که فایل فیلم نیستند. تطبیق آن‌ها را سر جایشان نگه می‌دارد.",
 	"discover.leftovers.countOne": "۱ فایل باقی‌مانده",
 	"discover.leftovers.countOther": "{n} فایل باقی‌مانده",
 	"discover.leftovers.none": "فایل باقی‌مانده‌ای نیست",

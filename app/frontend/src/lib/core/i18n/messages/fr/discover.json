@@ -743,6 +743,7 @@
 	"discover.leftovers.rescanFailed": "Impossible de réanalyser le dossier",
 	"discover.leftovers.title": "Fichiers restants",
 	"discover.leftovers.intro": "Fichiers de ce dossier qui ne remplissent aucun épisode. Les associer les laisse à leur place.",
+	"discover.leftovers.introMovie": "Fichiers de ce dossier qui ne sont pas le fichier du film. Les associer les laisse là où ils sont.",
 	"discover.leftovers.countOne": "1 fichier restant",
 	"discover.leftovers.countOther": "{n} fichiers restants",
 	"discover.leftovers.none": "Aucun fichier restant",

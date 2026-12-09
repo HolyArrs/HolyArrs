@@ -743,6 +743,7 @@
 	"discover.leftovers.rescanFailed": "ഫോൾഡർ വീണ്ടും സ്കാൻ ചെയ്യാനായില്ല",
 	"discover.leftovers.title": "ബാക്കിയുള്ള ഫയലുകൾ",
 	"discover.leftovers.intro": "ഒരു എപ്പിസോഡിനും ചേരാത്ത ഈ ഫോൾഡറിലെ ഫയലുകൾ. പൊരുത്തപ്പെടുത്തുമ്പോൾ അവ അവിടെത്തന്നെ നിൽക്കും.",
+	"discover.leftovers.introMovie": "ഈ ഫോൾഡറിലെ സിനിമയുടെ ഫയൽ അല്ലാത്ത ഫയലുകൾ. പൊരുത്തപ്പെടുത്തിയാലും അവ ഉള്ളിടത്തുതന്നെ തുടരും.",
 	"discover.leftovers.countOne": "ബാക്കിയുള്ള 1 ഫയൽ",
 	"discover.leftovers.countOther": "ബാക്കിയുള്ള {n} ഫയലുകൾ",
 	"discover.leftovers.none": "ബാക്കിയുള്ള ഫയലുകളില്ല",

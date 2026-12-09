@@ -743,6 +743,7 @@
 	"discover.leftovers.rescanFailed": "Η νέα σάρωση του φακέλου απέτυχε",
 	"discover.leftovers.title": "Περισσευούμενα αρχεία",
 	"discover.leftovers.intro": "Αρχεία του φακέλου που δεν καλύπτουν κανένα επεισόδιο. Η αντιστοίχιση τα αφήνει στη θέση τους.",
+	"discover.leftovers.introMovie": "Αρχεία σε αυτόν τον φάκελο που δεν είναι το αρχείο της ταινίας. Η αντιστοίχιση τα αφήνει εκεί που είναι.",
 	"discover.leftovers.countOne": "1 περισσευούμενο αρχείο",
 	"discover.leftovers.countOther": "{n} περισσευούμενα αρχεία",
 	"discover.leftovers.none": "Κανένα περισσευούμενο αρχείο",

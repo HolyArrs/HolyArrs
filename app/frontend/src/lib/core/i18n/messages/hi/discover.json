@@ -743,6 +743,7 @@
 	"discover.leftovers.rescanFailed": "फ़ोल्डर फिर से स्कैन नहीं हो सका",
 	"discover.leftovers.title": "बची हुई फ़ाइलें",
 	"discover.leftovers.intro": "इस फ़ोल्डर की फ़ाइलें जो किसी एपिसोड से नहीं जुड़तीं। मिलाने पर वे अपनी जगह पर ही रहती हैं।",
+	"discover.leftovers.introMovie": "इस फ़ोल्डर की वे फ़ाइलें जो फ़िल्म की फ़ाइल नहीं हैं। मिलाने पर वे जहाँ हैं वहीं रहती हैं।",
 	"discover.leftovers.countOne": "1 बची हुई फ़ाइल",
 	"discover.leftovers.countOther": "{n} बची हुई फ़ाइलें",
 	"discover.leftovers.none": "कोई बची हुई फ़ाइल नहीं",

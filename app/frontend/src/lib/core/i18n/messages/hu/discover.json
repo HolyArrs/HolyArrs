@@ -743,6 +743,7 @@
 	"discover.leftovers.rescanFailed": "Nem sikerült újraolvasni a mappát",
 	"discover.leftovers.title": "Maradék fájlok",
 	"discover.leftovers.intro": "A mappa olyan fájljai, amelyek egy epizódot sem töltenek ki. Hozzárendeléskor a helyükön maradnak.",
+	"discover.leftovers.introMovie": "A mappa azon fájljai, amelyek nem a film fájljai. Párosításkor ott maradnak, ahol vannak.",
 	"discover.leftovers.countOne": "1 maradék fájl",
 	"discover.leftovers.countOther": "{n} maradék fájl",
 	"discover.leftovers.none": "Nincs maradék fájl",

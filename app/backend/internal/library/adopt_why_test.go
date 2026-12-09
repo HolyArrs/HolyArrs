@@ -30,7 +30,7 @@ func TestAdoptSaysWhyInPlainWords(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if res[1].Error != "Dune: Part Two is already in the Library in another folder" {
+	if res[1].Error != "Dune: Part Two is already in the Library from another folder here; this folder's videos were recorded as extra copies of it" {
 		t.Fatalf("a movie already in the Library: %q", res[1].Error)
 	}
 	svc.Metadata = downMovies{adoptTMDB}

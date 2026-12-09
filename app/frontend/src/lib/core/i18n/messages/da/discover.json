@@ -743,6 +743,7 @@
 	"discover.leftovers.rescanFailed": "Kunne ikke skanne mappen igen",
 	"discover.leftovers.title": "Overskydende filer",
 	"discover.leftovers.intro": "Filer i mappen, der ikke udfylder nogen episode. At koble dem lader dem ligge, hvor de er.",
+	"discover.leftovers.introMovie": "Filer i denne mappe, som ikke er filmens fil. Tilknytning lader dem blive, hvor de er.",
 	"discover.leftovers.countOne": "1 overskydende fil",
 	"discover.leftovers.countOther": "{n} overskydende filer",
 	"discover.leftovers.none": "Ingen overskydende filer",

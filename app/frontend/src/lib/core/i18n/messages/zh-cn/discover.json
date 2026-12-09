@@ -743,6 +743,7 @@
 	"discover.leftovers.rescanFailed": "无法重新扫描文件夹",
 	"discover.leftovers.title": "剩余文件",
 	"discover.leftovers.intro": "此文件夹中不对应任何剧集的文件。匹配后文件仍留在原处。",
+	"discover.leftovers.introMovie": "此文件夹中不是该电影文件的文件。匹配时它们保留在原处。",
 	"discover.leftovers.countOne": "1 个剩余文件",
 	"discover.leftovers.countOther": "{n} 个剩余文件",
 	"discover.leftovers.none": "没有剩余文件",

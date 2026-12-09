@@ -743,6 +743,7 @@
 	"discover.leftovers.rescanFailed": "கோப்புறையை மீண்டும் ஸ்கேன் செய்ய முடியவில்லை",
 	"discover.leftovers.title": "மீதமுள்ள கோப்புகள்",
 	"discover.leftovers.intro": "எந்த எபிசோடையும் நிரப்பாத இந்தக் கோப்புறைக் கோப்புகள். பொருத்தினால் அவை இருக்கும் இடத்திலேயே இருக்கும்.",
+	"discover.leftovers.introMovie": "இந்தக் கோப்புறையில் திரைப்படத்தின் கோப்பு அல்லாத கோப்புகள். பொருத்தினாலும் அவை இருக்கும் இடத்திலேயே இருக்கும்.",
 	"discover.leftovers.countOne": "1 மீதமுள்ள கோப்பு",
 	"discover.leftovers.countOther": "{n} மீதமுள்ள கோப்புகள்",
 	"discover.leftovers.none": "மீதமுள்ள கோப்புகள் இல்லை",

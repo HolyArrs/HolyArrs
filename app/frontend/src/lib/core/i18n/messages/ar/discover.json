@@ -743,6 +743,7 @@
 	"discover.leftovers.rescanFailed": "تعذّرت إعادة فحص المجلد",
 	"discover.leftovers.title": "ملفات متبقية",
 	"discover.leftovers.intro": "ملفات في هذا المجلد لا تطابق أي حلقة. المطابقة تُبقيها في مكانها.",
+	"discover.leftovers.introMovie": "ملفات في هذا المجلد ليست ملف الفيلم. المطابقة تبقيها في مكانها.",
 	"discover.leftovers.countOne": "ملف متبقٍ واحد",
 	"discover.leftovers.countOther": "{n} ملفات متبقية",
 	"discover.leftovers.none": "لا توجد ملفات متبقية",

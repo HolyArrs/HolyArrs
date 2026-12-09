@@ -743,6 +743,7 @@
 	"discover.leftovers.rescanFailed": "폴더를 다시 스캔하지 못했어요",
 	"discover.leftovers.title": "남은 파일",
 	"discover.leftovers.intro": "이 폴더에서 어떤 에피소드에도 맞지 않는 파일이에요. 연결해도 파일은 제자리에 그대로 있어요.",
+	"discover.leftovers.introMovie": "이 폴더에서 영화 파일이 아닌 파일입니다. 연결해도 있던 자리에 그대로 둡니다.",
 	"discover.leftovers.countOne": "남은 파일 1개",
 	"discover.leftovers.countOther": "남은 파일 {n}개",
 	"discover.leftovers.none": "남은 파일 없음",

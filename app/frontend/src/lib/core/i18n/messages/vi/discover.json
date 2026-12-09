@@ -743,6 +743,7 @@
 	"discover.leftovers.rescanFailed": "Không quét lại được thư mục",
 	"discover.leftovers.title": "Tệp còn sót",
 	"discover.leftovers.intro": "Tệp trong thư mục này không khớp tập nào. Ghép tệp vẫn để nguyên chỗ cũ.",
+	"discover.leftovers.introMovie": "Các tệp trong thư mục này không phải là tệp của phim. Khớp sẽ giữ chúng ở nguyên chỗ.",
 	"discover.leftovers.countOne": "1 tệp còn sót",
 	"discover.leftovers.countOther": "{n} tệp còn sót",
 	"discover.leftovers.none": "Không có tệp còn sót",

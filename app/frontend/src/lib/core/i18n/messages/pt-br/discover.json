@@ -743,6 +743,7 @@
 	"discover.leftovers.rescanFailed": "Não foi possível reescanear a pasta",
 	"discover.leftovers.title": "Arquivos sobrando",
 	"discover.leftovers.intro": "Arquivos desta pasta que não preenchem nenhum episódio. Ao associar, eles ficam onde estão.",
+	"discover.leftovers.introMovie": "Arquivos nesta pasta que não são o arquivo do filme. Associar os mantém onde estão.",
 	"discover.leftovers.countOne": "1 arquivo sobrando",
 	"discover.leftovers.countOther": "{n} arquivos sobrando",
 	"discover.leftovers.none": "Nenhum arquivo sobrando",

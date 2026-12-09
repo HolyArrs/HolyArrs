@@ -743,6 +743,7 @@
 	"discover.leftovers.rescanFailed": "Neizdevās mapi skenēt vēlreiz",
 	"discover.leftovers.title": "Atlikušie faili",
 	"discover.leftovers.intro": "Faili šajā mapē, kas neaizpilda nevienu sēriju. Sasaistot tie paliek savā vietā.",
+	"discover.leftovers.introMovie": "Šīs mapes faili, kas nav filmas fails. Sasaistīšana tos atstāj, kur tie ir.",
 	"discover.leftovers.countOne": "1 atlikušais fails",
 	"discover.leftovers.countOther": "Atlikušie faili: {n}",
 	"discover.leftovers.none": "Atlikušo failu nav",

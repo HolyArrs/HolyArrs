@@ -743,6 +743,7 @@
 	"discover.leftovers.rescanFailed": "Kunde inte skanna mappen igen",
 	"discover.leftovers.title": "Överblivna filer",
 	"discover.leftovers.intro": "Filer i mappen som inte fyller något avsnitt. Att koppla dem låter dem ligga kvar.",
+	"discover.leftovers.introMovie": "Filer i den här mappen som inte är filmens fil. Matchning låter dem ligga kvar där de är.",
 	"discover.leftovers.countOne": "1 överbliven fil",
 	"discover.leftovers.countOther": "{n} överblivna filer",
 	"discover.leftovers.none": "Inga överblivna filer",

@@ -743,6 +743,7 @@
   "discover.leftovers.rescanFailed": "Kunne ikke skanne mappen på nytt",
   "discover.leftovers.title": "Gjenværende filer",
   "discover.leftovers.intro": "Filer i mappen som ikke fyller noen episode. Å koble dem lar dem ligge der de er.",
+  "discover.leftovers.introMovie": "Filer i denne mappen som ikke er filmens fil. Tilknytning lar dem bli der de er.",
   "discover.leftovers.countOne": "1 gjenværende fil",
   "discover.leftovers.countOther": "{n} gjenværende filer",
   "discover.leftovers.none": "Ingen gjenværende filer",

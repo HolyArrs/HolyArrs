@@ -743,6 +743,7 @@
 	"discover.leftovers.rescanFailed": "Kansion uudelleenskannaus epäonnistui",
 	"discover.leftovers.title": "Ylijääneet tiedostot",
 	"discover.leftovers.intro": "Kansion tiedostot, jotka eivät täytä yhtään jaksoa. Yhdistäminen jättää ne paikoilleen.",
+	"discover.leftovers.introMovie": "Tämän kansion tiedostot, jotka eivät ole elokuvan tiedosto. Yhdistäminen jättää ne paikoilleen.",
 	"discover.leftovers.countOne": "1 ylijäänyt tiedosto",
 	"discover.leftovers.countOther": "{n} ylijäänyttä tiedostoa",
 	"discover.leftovers.none": "Ei ylijääneitä tiedostoja",

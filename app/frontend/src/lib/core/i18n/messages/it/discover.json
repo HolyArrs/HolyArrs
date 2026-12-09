@@ -743,6 +743,7 @@
 	"discover.leftovers.rescanFailed": "Impossibile riesaminare la cartella",
 	"discover.leftovers.title": "File avanzati",
 	"discover.leftovers.intro": "File di questa cartella che non coprono nessun episodio. Abbinarli li lascia dove sono.",
+	"discover.leftovers.introMovie": "File in questa cartella che non sono il file del film. Abbinarli li lascia dove sono.",
 	"discover.leftovers.countOne": "1 file avanzato",
 	"discover.leftovers.countOther": "{n} file avanzati",
 	"discover.leftovers.none": "Nessun file avanzato",

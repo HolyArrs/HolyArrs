@@ -159,6 +159,7 @@
 			const p = await api.del<{ held?: { file_id: number; deleted?: boolean }[] }>(`/titles/${x.id}/leftovers/${l.file_id}`);
 			deleteOpen = false;
 			list = list.filter((y) => y.file_id !== l.file_id);
+			if (!list.length) listOpen = false;
 			const held = (p?.held ?? []).filter((h) => !h.deleted).map((h) => h.file_id);
 			toasts.push(
 				t('discover.leftovers.copyDeleted'),
@@ -218,7 +219,7 @@
 		</button>
 	{/if}
 
-	<Sheet bind:open={listOpen} title={t('discover.leftovers.title')} description={t('discover.leftovers.intro')} size="lg">
+	<Sheet bind:open={listOpen} title={t('discover.leftovers.title')} description={t(o?.kind === 'movie' ? 'discover.leftovers.introMovie' : 'discover.leftovers.intro')} size="lg">
 		{#if renameAsk}
 			<div class="lo-bulk" data-testid="leftovers-rename">
 				<span><b>{t('discover.leftovers.renameAfter')}</b><small>{t('discover.leftovers.renameNote')}</small></span>

@@ -743,6 +743,7 @@
 	"discover.leftovers.rescanFailed": "לא ניתן היה לסרוק את התיקייה מחדש",
 	"discover.leftovers.title": "קבצים שנותרו",
 	"discover.leftovers.intro": "קבצים בתיקייה שלא ממלאים אף פרק. התאמה משאירה אותם במקומם.",
+	"discover.leftovers.introMovie": "קבצים בתיקייה הזו שאינם קובץ הסרט. ההתאמה משאירה אותם במקומם.",
 	"discover.leftovers.countOne": "קובץ אחד שנותר",
 	"discover.leftovers.countOther": "{n} קבצים שנותרו",
 	"discover.leftovers.none": "אין קבצים שנותרו",

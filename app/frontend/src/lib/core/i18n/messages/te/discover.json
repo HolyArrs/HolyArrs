@@ -743,6 +743,7 @@
 	"discover.leftovers.rescanFailed": "ఫోల్డర్‌ను మళ్లీ స్కాన్ చేయలేకపోయాం",
 	"discover.leftovers.title": "మిగిలిన ఫైల్‌లు",
 	"discover.leftovers.intro": "ఈ ఫోల్డర్‌లో ఏ ఎపిసోడ్‌కూ సరిపోని ఫైల్‌లు. సరిపోల్చినా అవి ఉన్నచోటే ఉంటాయి.",
+	"discover.leftovers.introMovie": "ఈ ఫోల్డర్‌లో సినిమా ఫైల్ కాని ఫైల్‌లు. సరిపోల్చినా అవి ఉన్న చోటే ఉంటాయి.",
 	"discover.leftovers.countOne": "1 మిగిలిన ఫైల్",
 	"discover.leftovers.countOther": "{n} మిగిలిన ఫైల్‌లు",
 	"discover.leftovers.none": "మిగిలిన ఫైల్‌లు లేవు",

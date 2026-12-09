@@ -743,6 +743,7 @@
 	"discover.leftovers.rescanFailed": "Couldn't rescan the folder",
 	"discover.leftovers.title": "Leftover files",
 	"discover.leftovers.intro": "Files in this folder that fill no episode. Matching keeps them where they are.",
+	"discover.leftovers.introMovie": "Files in this folder that are not the movie's file. Matching keeps them where they are.",
 	"discover.leftovers.countOne": "1 leftover file",
 	"discover.leftovers.countOther": "{n} leftover files",
 	"discover.leftovers.none": "No leftover files",

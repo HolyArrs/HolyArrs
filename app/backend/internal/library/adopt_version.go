@@ -56,6 +56,12 @@ func (s *Service) AdoptVersion(ctx context.Context, lf mediafiles.LibraryFolder,
 	c := AdoptCandidate{Folder: folder}
 	AnotherVersion(ctx, s.Store.Read(), &c, lf, id, "title")
 	if c.Status != "version" {
+		if c.extraOf.ID != 0 && !c.Loose {
+			if _, err := s.recordExtraCopies(ctx, lf, c.extraOf, folder, by); err != nil {
+				return err
+			}
+			return &ExtraCopiesError{TitleID: id}
+		}
 		return &AlreadyAddedError{TitleID: id}
 	}
 	var rules int64
@@ -73,6 +79,17 @@ func (s *Service) AdoptVersion(ctx context.Context, lf mediafiles.LibraryFolder,
 	}
 	_, err = s.RescanTitle(ctx, id, by)
 	return err
+}
+
+// ExtraCopiesError says the folder is a second folder of a title already in
+// this Library folder: its videos were recorded as extra copies of it.
+type ExtraCopiesError struct{ TitleID int64 }
+
+// InLibrary is the title the copies were recorded on.
+func (e *ExtraCopiesError) InLibrary() int64 { return e.TitleID }
+
+func (e *ExtraCopiesError) Error() string {
+	return fmt.Sprintf("this title already has a folder in this Library folder (Title %d); its videos were recorded as extra copies", e.TitleID)
 }
 
 // folderInLibrary is the movie a folder of c brings in when it is in the

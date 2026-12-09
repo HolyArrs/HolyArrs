@@ -743,6 +743,7 @@
 	"discover.leftovers.rescanFailed": "Não foi possível voltar a analisar a pasta",
 	"discover.leftovers.title": "Ficheiros a mais",
 	"discover.leftovers.intro": "Ficheiros desta pasta que não preenchem nenhum episódio. Ao associar, ficam onde estão.",
+	"discover.leftovers.introMovie": "Ficheiros nesta pasta que não são o ficheiro do filme. Associar mantém-nos onde estão.",
 	"discover.leftovers.countOne": "1 ficheiro a mais",
 	"discover.leftovers.countOther": "{n} ficheiros a mais",
 	"discover.leftovers.none": "Nenhum ficheiro a mais",

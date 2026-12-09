@@ -743,6 +743,7 @@
 	"discover.leftovers.rescanFailed": "Не удалось пересканировать папку",
 	"discover.leftovers.title": "Лишние файлы",
 	"discover.leftovers.intro": "Файлы в этой папке, которые не относятся ни к одной серии. При сопоставлении они остаются на месте.",
+	"discover.leftovers.introMovie": "Файлы в этой папке, которые не являются файлом фильма. При сопоставлении они остаются на месте.",
 	"discover.leftovers.countOne": "1 лишний файл",
 	"discover.leftovers.countOther": "Лишних файлов: {n}",
 	"discover.leftovers.none": "Лишних файлов нет",

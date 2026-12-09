@@ -124,6 +124,30 @@ func TestScanRecordsSecondFolderCopies(t *testing.T) {
 	}
 }
 
+// Importing two folders of one movie in the same Library folder in one run
+// records the second folder's videos as extra copies of the first.
+func TestAdoptRecordsSecondFolderCopies(t *testing.T) {
+	s := open(t)
+	ctx := context.Background()
+	lf := addFolder(t, s)
+	writeFile(t, filepath.Join(lf.Path, "Heat (1995)", "Heat.1995.1080p.BluRay.mkv"), "h")
+	writeFile(t, filepath.Join(lf.Path, "Heat (1995) 2160p", "Heat.1995.2160p.mkv"), "c")
+	svc := &Service{Store: s, Metadata: adoptTMDB, Now: func() time.Time { return now }}
+	res, _ := svc.Adopt(ctx, lf.ID, []AdoptChoice{{Folder: "Heat (1995)", TMDB: "949"}, {Folder: "Heat (1995) 2160p", TMDB: "949"}}, domain.System)
+	id := res[0].TitleID
+	if id == 0 || !strings.Contains(res[1].Error, "extra copies") {
+		t.Fatalf("adopt %+v", res)
+	}
+	found := foundByName(t, s, id)
+	f, ok := found["Heat.1995.2160p.mkv"]
+	if !ok || reasonOf(f) != "movie_more_than_one" {
+		t.Fatalf("found %+v", found)
+	}
+	if vs := versionsOf(t, s, id); len(vs) != 1 || f.VersionID != vs[0].ID {
+		t.Fatalf("versions %+v", vs)
+	}
+}
+
 // Deleting a leftover copy sends it to the holding folder without touching
 // the movie's Slot, and a restore brings it back as present. A found file
 // without a reason and a look-only folder keep theirs.

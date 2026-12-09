@@ -743,6 +743,7 @@
 	"discover.leftovers.rescanFailed": "Folder tidak bisa dipindai ulang",
 	"discover.leftovers.title": "File sisa",
 	"discover.leftovers.intro": "File di folder ini yang tidak mengisi episode apa pun. Mencocokkan membiarkannya di tempat.",
+	"discover.leftovers.introMovie": "File di folder ini yang bukan file film. Mencocokkan membiarkannya tetap di tempatnya.",
 	"discover.leftovers.countOne": "1 file sisa",
 	"discover.leftovers.countOther": "{n} file sisa",
 	"discover.leftovers.none": "Tidak ada file sisa",

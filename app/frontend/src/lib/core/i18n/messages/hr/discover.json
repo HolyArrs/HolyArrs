@@ -743,6 +743,7 @@
 	"discover.leftovers.rescanFailed": "Mapu nije bilo moguće ponovno skenirati",
 	"discover.leftovers.title": "Preostale datoteke",
 	"discover.leftovers.intro": "Datoteke u ovoj mapi koje ne popunjavaju nijednu epizodu. Povezivanje ih ostavlja na mjestu.",
+	"discover.leftovers.introMovie": "Datoteke u ovoj mapi koje nisu datoteka filma. Uparivanje ih ostavlja gdje jesu.",
 	"discover.leftovers.countOne": "1 preostala datoteka",
 	"discover.leftovers.countOther": "Preostale datoteke: {n}",
 	"discover.leftovers.none": "Nema preostalih datoteka",

@@ -743,6 +743,7 @@
 	"discover.leftovers.rescanFailed": "Не вдалося пересканувати теку",
 	"discover.leftovers.title": "Зайві файли",
 	"discover.leftovers.intro": "Файли в цій теці, що не належать до жодної серії. Під час зіставлення вони лишаються на місці.",
+	"discover.leftovers.introMovie": "Файли в цій папці, які не є файлом фільму. Зіставлення залишає їх на місці.",
 	"discover.leftovers.countOne": "1 зайвий файл",
 	"discover.leftovers.countOther": "Зайвих файлів: {n}",
 	"discover.leftovers.none": "Зайвих файлів немає",

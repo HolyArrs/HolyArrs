@@ -743,6 +743,7 @@
 	"discover.leftovers.rescanFailed": "Kausta ei õnnestunud uuesti skannida",
 	"discover.leftovers.title": "Ülejäänud failid",
 	"discover.leftovers.intro": "Kausta failid, mis ei täida ühtegi osa. Sidumine jätab need paigale.",
+	"discover.leftovers.introMovie": "Selle kausta failid, mis ei ole filmi fail. Sobitamine jätab need sinna, kus need on.",
 	"discover.leftovers.countOne": "1 ülejäänud fail",
 	"discover.leftovers.countOther": "{n} ülejäänud faili",
 	"discover.leftovers.none": "Ülejäänud faile pole",

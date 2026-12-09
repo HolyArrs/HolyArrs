@@ -743,6 +743,7 @@
 	"discover.leftovers.rescanFailed": "ফোল্ডার আবার স্ক্যান করা যায়নি",
 	"discover.leftovers.title": "বাকি ফাইল",
 	"discover.leftovers.intro": "এই ফোল্ডারের যে ফাইলগুলো কোনো পর্বের সাথে যুক্ত নয়। মেলালে সেগুলো নিজের জায়গাতেই থাকে।",
+	"discover.leftovers.introMovie": "এই ফোল্ডারের যে ফাইলগুলো সিনেমার ফাইল নয়। মেলালে সেগুলো যেখানে আছে সেখানেই থাকে।",
 	"discover.leftovers.countOne": "১টি বাকি ফাইল",
 	"discover.leftovers.countOther": "{n}টি বাকি ফাইল",
 	"discover.leftovers.none": "কোনো বাকি ফাইল নেই",

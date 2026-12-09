@@ -743,6 +743,7 @@
 	"discover.leftovers.rescanFailed": "Priečinok sa nepodarilo znova prehľadať",
 	"discover.leftovers.title": "Zvyšné súbory",
 	"discover.leftovers.intro": "Súbory v tomto priečinku, ktoré nepatria k žiadnej epizóde. Priradenie ich nechá na mieste.",
+	"discover.leftovers.introMovie": "Súbory v tomto priečinku, ktoré nie sú súborom filmu. Priradenie ich ponechá tam, kde sú.",
 	"discover.leftovers.countOne": "1 zvyšný súbor",
 	"discover.leftovers.countOther": "Zvyšné súbory: {n}",
 	"discover.leftovers.none": "Žiadne zvyšné súbory",
