@@ -2526,5 +2526,10 @@
 	"server.accounts.no-such-app-sign-in": "tiada log masuk apl sebegitu",
 	"server.accounts.send-device-living-room-tv": "hantar {\"device\": \"TV ruang tamu\"}",
 	"server.accounts.sign-in-with-your-password-on": "log masuk dahulu dengan kata laluan anda pada peranti ini, kemudian minta log masuk apl",
-	"server.accounts.you-have-app-sign-ins-remove": "anda ada {appmax} log masuk apl; alih keluar satu di Akaun saya"
+	"server.accounts.you-have-app-sign-ins-remove": "anda ada {appmax} log masuk apl; alih keluar satu di Akaun saya",
+	"server.migrate.default-subtitle-languages-for-shows": "Bahasa sari kata lalai untuk siri",
+	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs mempunyai bahasa lalai untuk filem dan siri serta satu senarai bagi setiap tajuk; tetapkan yang ini pada tajuk yang menggunakannya",
+	"server.migrate.new-movies-wish-for-these-languages": "filem baharu mengidamkan bahasa ini",
+	"server.migrate.new-shows-wish-for-these-languages": "siri baharu mengidamkan bahasa ini",
+	"server.migrate.the-default-languages-for-shows-are": "bahasa lalai untuk siri kembali seperti asal"
 }

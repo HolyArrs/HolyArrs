@@ -2526,5 +2526,10 @@
 	"server.accounts.no-such-app-sign-in": "沒有這個應用程式登入",
 	"server.accounts.send-device-living-room-tv": "傳送 {\"device\": \"客廳電視\"}",
 	"server.accounts.sign-in-with-your-password-on": "請先在此裝置上用密碼登入，再申請應用程式登入",
-	"server.accounts.you-have-app-sign-ins-remove": "你有 {appmax} 個應用程式登入；請在「我的帳號」中移除一個"
+	"server.accounts.you-have-app-sign-ins-remove": "你有 {appmax} 個應用程式登入；請在「我的帳號」中移除一個",
+	"server.migrate.default-subtitle-languages-for-shows": "影集的預設字幕語言",
+	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs 為電影和影集各有預設語言，每個項目另有各自的清單；請在用過這一項的項目上設定它",
+	"server.migrate.new-movies-wish-for-these-languages": "新電影希望使用這些語言",
+	"server.migrate.new-shows-wish-for-these-languages": "新影集希望使用這些語言",
+	"server.migrate.the-default-languages-for-shows-are": "影集的預設語言已還原原樣"
 }

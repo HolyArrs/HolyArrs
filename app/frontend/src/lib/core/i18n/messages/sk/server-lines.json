@@ -2526,5 +2526,10 @@
 	"server.accounts.no-such-app-sign-in": "také prihlásenie do aplikácie neexistuje",
 	"server.accounts.send-device-living-room-tv": "pošli {\"device\": \"Televízor v obývačke\"}",
 	"server.accounts.sign-in-with-your-password-on": "najprv sa na tomto zariadení prihlás heslom a potom požiadaj o prihlásenie do aplikácie",
-	"server.accounts.you-have-app-sign-ins-remove": "máš {appmax} prihlásení do aplikácie; jedno odstráň v Môj účet"
+	"server.accounts.you-have-app-sign-ins-remove": "máš {appmax} prihlásení do aplikácie; jedno odstráň v Môj účet",
+	"server.migrate.default-subtitle-languages-for-shows": "Predvolené jazyky titulkov pre seriály",
+	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs má predvolené jazyky pre filmy a seriály a zoznam na titul; tento nastavte na tituloch, ktoré ho používali",
+	"server.migrate.new-movies-wish-for-these-languages": "nové filmy požadujú tieto jazyky",
+	"server.migrate.new-shows-wish-for-these-languages": "nové seriály požadujú tieto jazyky",
+	"server.migrate.the-default-languages-for-shows-are": "predvolené jazyky pre seriály sú späť, ako boli"
 }

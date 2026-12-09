@@ -2526,5 +2526,10 @@
 	"server.accounts.no-such-app-sign-in": "لا يوجد تسجيل دخول تطبيق بهذا الاسم",
 	"server.accounts.send-device-living-room-tv": "أرسل {\"device\": \"تلفزيون غرفة المعيشة\"}",
 	"server.accounts.sign-in-with-your-password-on": "سجّل الدخول بكلمة مرورك على هذا الجهاز أولاً، ثم اطلب تسجيل دخول للتطبيق",
-	"server.accounts.you-have-app-sign-ins-remove": "لديك {appmax} من عمليات تسجيل دخول التطبيق؛ أزل واحدة في حسابي أولاً"
+	"server.accounts.you-have-app-sign-ins-remove": "لديك {appmax} من عمليات تسجيل دخول التطبيق؛ أزل واحدة في حسابي أولاً",
+	"server.migrate.default-subtitle-languages-for-shows": "لغات الترجمة الافتراضية للمسلسلات",
+	"server.migrate.holyarrs-has-default-languages-for-movies": "لدى HolyArrs لغات افتراضية للأفلام والمسلسلات وقائمة لكل عمل؛ اضبط هذه على الأعمال التي استخدمتها",
+	"server.migrate.new-movies-wish-for-these-languages": "الأفلام الجديدة تطلب هذه اللغات",
+	"server.migrate.new-shows-wish-for-these-languages": "المسلسلات الجديدة تطلب هذه اللغات",
+	"server.migrate.the-default-languages-for-shows-are": "عادت اللغات الافتراضية للمسلسلات كما كانت"
 }

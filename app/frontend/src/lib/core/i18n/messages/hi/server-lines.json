@@ -2526,5 +2526,10 @@
 	"server.accounts.no-such-app-sign-in": "ऐसा कोई ऐप साइन-इन नहीं है",
 	"server.accounts.send-device-living-room-tv": "भेजें {\"device\": \"लिविंग रूम टीवी\"}",
 	"server.accounts.sign-in-with-your-password-on": "पहले इस डिवाइस पर अपने पासवर्ड से साइन इन करें, फिर ऐप साइन-इन माँगें",
-	"server.accounts.you-have-app-sign-ins-remove": "आपके पास {appmax} ऐप साइन-इन हैं; मेरा खाता में से एक हटाएँ"
+	"server.accounts.you-have-app-sign-ins-remove": "आपके पास {appmax} ऐप साइन-इन हैं; मेरा खाता में से एक हटाएँ",
+	"server.migrate.default-subtitle-languages-for-shows": "शो के लिए डिफ़ॉल्ट सबटाइटल भाषाएं",
+	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs में फ़िल्मों और शो की डिफ़ॉल्ट भाषाएं और हर टाइटल की अपनी सूची होती है; इसे उन टाइटल पर सेट करें जो इसे इस्तेमाल करते थे",
+	"server.migrate.new-movies-wish-for-these-languages": "नई फ़िल्में इन भाषाओं की चाह रखती हैं",
+	"server.migrate.new-shows-wish-for-these-languages": "नए शो इन भाषाओं की चाह रखते हैं",
+	"server.migrate.the-default-languages-for-shows-are": "शो की डिफ़ॉल्ट भाषाएं पहले जैसी हो गईं"
 }

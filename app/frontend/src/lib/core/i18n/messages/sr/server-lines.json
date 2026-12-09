@@ -2526,5 +2526,10 @@
 	"server.accounts.no-such-app-sign-in": "nema takve prijave u aplikaciju",
 	"server.accounts.send-device-living-room-tv": "pošalji {\"device\": \"TV u dnevnoj sobi\"}",
 	"server.accounts.sign-in-with-your-password-on": "prvo se prijavi lozinkom na ovom uređaju, pa zatraži prijavu u aplikaciju",
-	"server.accounts.you-have-app-sign-ins-remove": "imaš {appmax} prijava u aplikaciju; ukloni jednu u Mom nalogu"
+	"server.accounts.you-have-app-sign-ins-remove": "imaš {appmax} prijava u aplikaciju; ukloni jednu u Mom nalogu",
+	"server.migrate.default-subtitle-languages-for-shows": "Подразумевани језици титлова за серије",
+	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs има подразумеване језике за филмове и серије и једну листу по наслову; постави ову на наслове који су је користили",
+	"server.migrate.new-movies-wish-for-these-languages": "нови филмови траже ове језике",
+	"server.migrate.new-shows-wish-for-these-languages": "нове серије траже ове језике",
+	"server.migrate.the-default-languages-for-shows-are": "подразумевани језици за серије су враћени како су били"
 }

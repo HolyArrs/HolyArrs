@@ -2526,5 +2526,10 @@
 	"server.accounts.no-such-app-sign-in": "keine solche App-Anmeldung",
 	"server.accounts.send-device-living-room-tv": "sende {\"device\": \"Wohnzimmer-TV\"}",
 	"server.accounts.sign-in-with-your-password-on": "melde dich zuerst mit deinem Passwort auf diesem Gerät an und frage dann eine App-Anmeldung an",
-	"server.accounts.you-have-app-sign-ins-remove": "du hast {appmax} App-Anmeldungen; entferne eine unter Mein Konto"
+	"server.accounts.you-have-app-sign-ins-remove": "du hast {appmax} App-Anmeldungen; entferne eine unter Mein Konto",
+	"server.migrate.default-subtitle-languages-for-shows": "Standard-Untertitelsprachen für Serien",
+	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs hat Standardsprachen für Filme und Serien und eine Liste pro Titel; lege diese bei den Titeln fest, die sie genutzt haben",
+	"server.migrate.new-movies-wish-for-these-languages": "neue Filme wünschen sich diese Sprachen",
+	"server.migrate.new-shows-wish-for-these-languages": "neue Serien wünschen sich diese Sprachen",
+	"server.migrate.the-default-languages-for-shows-are": "die Standardsprachen für Serien sind wieder wie vorher"
 }

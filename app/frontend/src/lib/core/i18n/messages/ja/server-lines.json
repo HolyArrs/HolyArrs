@@ -2526,5 +2526,10 @@
 	"server.accounts.no-such-app-sign-in": "そのアプリサインインはありません",
 	"server.accounts.send-device-living-room-tv": "{\"device\": \"リビングのテレビ\"} を送ってください",
 	"server.accounts.sign-in-with-your-password-on": "まずこの端末でパスワードを使ってサインインし、そのあとアプリサインインを依頼してください",
-	"server.accounts.you-have-app-sign-ins-remove": "アプリサインインが {appmax} 件あります。マイアカウントで1件削除してください"
+	"server.accounts.you-have-app-sign-ins-remove": "アプリサインインが {appmax} 件あります。マイアカウントで1件削除してください",
+	"server.migrate.default-subtitle-languages-for-shows": "番組の初期の字幕言語",
+	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs には、映画と番組の初期の言語と、作品ごとの一覧があります。これを使っていた作品に設定してください",
+	"server.migrate.new-movies-wish-for-these-languages": "新しい映画が希望する言語",
+	"server.migrate.new-shows-wish-for-these-languages": "新しい番組が希望する言語",
+	"server.migrate.the-default-languages-for-shows-are": "番組の初期の言語を元に戻しました"
 }

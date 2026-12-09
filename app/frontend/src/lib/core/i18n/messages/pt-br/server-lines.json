@@ -2526,5 +2526,10 @@
 	"server.accounts.no-such-app-sign-in": "esse login de app não existe",
 	"server.accounts.send-device-living-room-tv": "envie {\"device\": \"TV da sala\"}",
 	"server.accounts.sign-in-with-your-password-on": "entre primeiro com sua senha neste dispositivo e depois peça um login de app",
-	"server.accounts.you-have-app-sign-ins-remove": "você tem {appmax} logins de app; remova um em Minha conta"
+	"server.accounts.you-have-app-sign-ins-remove": "você tem {appmax} logins de app; remova um em Minha conta",
+	"server.migrate.default-subtitle-languages-for-shows": "Idiomas de legenda padrão para séries",
+	"server.migrate.holyarrs-has-default-languages-for-movies": "o HolyArrs tem idiomas padrão para filmes e séries e uma lista por título; defina esta nos títulos que a usavam",
+	"server.migrate.new-movies-wish-for-these-languages": "filmes novos pedem estes idiomas",
+	"server.migrate.new-shows-wish-for-these-languages": "séries novas pedem estes idiomas",
+	"server.migrate.the-default-languages-for-shows-are": "os idiomas padrão das séries voltaram como estavam"
 }

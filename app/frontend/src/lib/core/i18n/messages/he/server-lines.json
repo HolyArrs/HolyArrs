@@ -2526,5 +2526,10 @@
 	"server.accounts.no-such-app-sign-in": "אין כניסה כזו לאפליקציה",
 	"server.accounts.send-device-living-room-tv": "שלח {\"device\": \"טלוויזיית הסלון\"}",
 	"server.accounts.sign-in-with-your-password-on": "קודם היכנס עם הסיסמה שלך במכשיר הזה, ואז בקש כניסה לאפליקציה",
-	"server.accounts.you-have-app-sign-ins-remove": "יש לך {appmax} כניסות לאפליקציה; הסר אחת ב'החשבון שלי'"
+	"server.accounts.you-have-app-sign-ins-remove": "יש לך {appmax} כניסות לאפליקציה; הסר אחת ב'החשבון שלי'",
+	"server.migrate.default-subtitle-languages-for-shows": "שפות כתוביות ברירת מחדל לסדרות",
+	"server.migrate.holyarrs-has-default-languages-for-movies": "ל־HolyArrs יש שפות ברירת מחדל לסרטים ולסדרות ורשימה לכל כותר; הגדר את זו בכותרים שהשתמשו בה",
+	"server.migrate.new-movies-wish-for-these-languages": "סרטים חדשים מבקשים את השפות האלה",
+	"server.migrate.new-shows-wish-for-these-languages": "סדרות חדשות מבקשות את השפות האלה",
+	"server.migrate.the-default-languages-for-shows-are": "שפות ברירת המחדל לסדרות חזרו כפי שהיו"
 }

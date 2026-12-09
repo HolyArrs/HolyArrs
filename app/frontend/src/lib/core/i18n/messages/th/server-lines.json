@@ -2526,5 +2526,10 @@
 	"server.accounts.no-such-app-sign-in": "ไม่มีการลงชื่อเข้าใช้แอปนี้",
 	"server.accounts.send-device-living-room-tv": "ส่ง {\"device\": \"ทีวีห้องนั่งเล่น\"}",
 	"server.accounts.sign-in-with-your-password-on": "ลงชื่อเข้าใช้ด้วยรหัสผ่านบนอุปกรณ์นี้ก่อน แล้วค่อยขอการลงชื่อเข้าใช้แอป",
-	"server.accounts.you-have-app-sign-ins-remove": "คุณมีการลงชื่อเข้าใช้แอป {appmax} รายการ; ลบหนึ่งรายการในบัญชีของฉัน"
+	"server.accounts.you-have-app-sign-ins-remove": "คุณมีการลงชื่อเข้าใช้แอป {appmax} รายการ; ลบหนึ่งรายการในบัญชีของฉัน",
+	"server.migrate.default-subtitle-languages-for-shows": "ภาษาซับไตเติลเริ่มต้นสำหรับซีรีส์",
+	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs มีภาษาเริ่มต้นสำหรับภาพยนตร์และซีรีส์ และหนึ่งรายการต่อเรื่อง ตั้งอันนี้ในเรื่องที่ใช้มัน",
+	"server.migrate.new-movies-wish-for-these-languages": "ภาพยนตร์ใหม่ต้องการภาษาเหล่านี้",
+	"server.migrate.new-shows-wish-for-these-languages": "ซีรีส์ใหม่ต้องการภาษาเหล่านี้",
+	"server.migrate.the-default-languages-for-shows-are": "ภาษาเริ่มต้นสำหรับซีรีส์กลับเป็นเหมือนเดิม"
 }

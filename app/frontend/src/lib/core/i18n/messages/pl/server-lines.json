@@ -2526,5 +2526,10 @@
 	"server.accounts.no-such-app-sign-in": "nie ma takiego logowania do aplikacji",
 	"server.accounts.send-device-living-room-tv": "wyślij {\"device\": \"Telewizor w salonie\"}",
 	"server.accounts.sign-in-with-your-password-on": "najpierw zaloguj się hasłem na tym urządzeniu, a potem poproś o logowanie do aplikacji",
-	"server.accounts.you-have-app-sign-ins-remove": "masz {appmax} logowań do aplikacji; usuń jedno w sekcji Moje konto"
+	"server.accounts.you-have-app-sign-ins-remove": "masz {appmax} logowań do aplikacji; usuń jedno w sekcji Moje konto",
+	"server.migrate.default-subtitle-languages-for-shows": "Domyślne języki napisów dla seriali",
+	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs ma domyślne języki dla filmów i seriali oraz osobną listę dla każdego tytułu; ustaw tę na tytułach, które jej używały",
+	"server.migrate.new-movies-wish-for-these-languages": "nowe filmy chcą tych języków",
+	"server.migrate.new-shows-wish-for-these-languages": "nowe seriale chcą tych języków",
+	"server.migrate.the-default-languages-for-shows-are": "domyślne języki seriali wróciły do poprzedniego stanu"
 }

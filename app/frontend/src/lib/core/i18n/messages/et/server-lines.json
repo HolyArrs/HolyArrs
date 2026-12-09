@@ -2526,5 +2526,10 @@
 	"server.accounts.no-such-app-sign-in": "sellist rakenduse sisselogimist pole",
 	"server.accounts.send-device-living-room-tv": "saada {\"device\": \"Elutoa teler\"}",
 	"server.accounts.sign-in-with-your-password-on": "logi kõigepealt sellel seadmel parooliga sisse ja palu siis rakenduse sisselogimist",
-	"server.accounts.you-have-app-sign-ins-remove": "sul on {appmax} rakenduse sisselogimist; eemalda üks jaotises Minu konto"
+	"server.accounts.you-have-app-sign-ins-remove": "sul on {appmax} rakenduse sisselogimist; eemalda üks jaotises Minu konto",
+	"server.migrate.default-subtitle-languages-for-shows": "Sarjade vaikimisi subtiitrikeeled",
+	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrsil on vaikekeeled filmidele ja sarjadele ning üks nimekiri pealkirja kohta; määra see pealkirjadele, mis seda kasutasid",
+	"server.migrate.new-movies-wish-for-these-languages": "uued filmid soovivad neid keeli",
+	"server.migrate.new-shows-wish-for-these-languages": "uued sarjad soovivad neid keeli",
+	"server.migrate.the-default-languages-for-shows-are": "sarjade vaikekeeled on tagasi nagu olid"
 }

@@ -2526,5 +2526,10 @@
 	"server.accounts.no-such-app-sign-in": "tokio prisijungimo prie programėlės nėra",
 	"server.accounts.send-device-living-room-tv": "siųsk {\"device\": \"Svetainės televizorius\"}",
 	"server.accounts.sign-in-with-your-password-on": "pirmiausia prisijunk slaptažodžiu šiame įrenginyje, tada paprašyk prisijungimo prie programėlės",
-	"server.accounts.you-have-app-sign-ins-remove": "turi {appmax} prisijungimų prie programėlės; pašalink vieną skiltyje Mano paskyra"
+	"server.accounts.you-have-app-sign-ins-remove": "turi {appmax} prisijungimų prie programėlės; pašalink vieną skiltyje Mano paskyra",
+	"server.migrate.default-subtitle-languages-for-shows": "Numatytosios serialų subtitrų kalbos",
+	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs turi numatytąsias kalbas filmams ir serialams bei sąrašą kiekvienam kūriniui; šį nustatykite kūriniams, kurie jį naudojo",
+	"server.migrate.new-movies-wish-for-these-languages": "nauji filmai pageidauja šių kalbų",
+	"server.migrate.new-shows-wish-for-these-languages": "nauji serialai pageidauja šių kalbų",
+	"server.migrate.the-default-languages-for-shows-are": "numatytosios serialų kalbos grąžintos, kaip buvo"
 }

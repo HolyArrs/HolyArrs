@@ -2526,5 +2526,10 @@
 	"server.accounts.no-such-app-sign-in": "그런 앱 로그인이 없습니다",
 	"server.accounts.send-device-living-room-tv": "{\"device\": \"거실 TV\"} 를 보내세요",
 	"server.accounts.sign-in-with-your-password-on": "먼저 이 기기에서 비밀번호로 로그인한 다음 앱 로그인을 요청하세요",
-	"server.accounts.you-have-app-sign-ins-remove": "앱 로그인이 {appmax}개 있습니다. 내 계정에서 하나를 삭제하세요"
+	"server.accounts.you-have-app-sign-ins-remove": "앱 로그인이 {appmax}개 있습니다. 내 계정에서 하나를 삭제하세요",
+	"server.migrate.default-subtitle-languages-for-shows": "TV 시리즈 기본 자막 언어",
+	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs에는 영화와 TV 시리즈의 기본 언어와 작품별 목록이 있습니다. 이 언어는 사용하던 작품에 설정하세요",
+	"server.migrate.new-movies-wish-for-these-languages": "새 영화가 이 언어를 원합니다",
+	"server.migrate.new-shows-wish-for-these-languages": "새 TV 시리즈가 이 언어를 원합니다",
+	"server.migrate.the-default-languages-for-shows-are": "TV 시리즈 기본 언어를 원래대로 되돌렸습니다"
 }

@@ -2526,5 +2526,10 @@
 	"server.accounts.no-such-app-sign-in": "такого входу в застосунок немає",
 	"server.accounts.send-device-living-room-tv": "надішли {\"device\": \"Телевізор у вітальні\"}",
 	"server.accounts.sign-in-with-your-password-on": "спершу увійди на цьому пристрої з паролем, а потім запроси вхід у застосунок",
-	"server.accounts.you-have-app-sign-ins-remove": "у тебе {appmax} входів у застосунок; видали один у розділі «Мій обліковий запис»"
+	"server.accounts.you-have-app-sign-ins-remove": "у тебе {appmax} входів у застосунок; видали один у розділі «Мій обліковий запис»",
+	"server.migrate.default-subtitle-languages-for-shows": "Типові мови субтитрів для серіалів",
+	"server.migrate.holyarrs-has-default-languages-for-movies": "у HolyArrs є типові мови для фільмів і серіалів та список для кожного тайтлу; задай цей на тайтлах, які його використовували",
+	"server.migrate.new-movies-wish-for-these-languages": "нові фільми бажають ці мови",
+	"server.migrate.new-shows-wish-for-these-languages": "нові серіали бажають ці мови",
+	"server.migrate.the-default-languages-for-shows-are": "типові мови для серіалів повернуто як було"
 }

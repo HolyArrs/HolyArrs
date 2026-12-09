@@ -2526,5 +2526,10 @@
 	"server.accounts.no-such-app-sign-in": "böyle bir uygulama girişi yok",
 	"server.accounts.send-device-living-room-tv": "şunu gönder: {\"device\": \"Oturma odası TV'si\"}",
 	"server.accounts.sign-in-with-your-password-on": "önce bu cihazda parolanla oturum aç, sonra bir uygulama girişi iste",
-	"server.accounts.you-have-app-sign-ins-remove": "{appmax} uygulama girişin var; Hesabım bölümünden birini kaldır"
+	"server.accounts.you-have-app-sign-ins-remove": "{appmax} uygulama girişin var; Hesabım bölümünden birini kaldır",
+	"server.migrate.default-subtitle-languages-for-shows": "Diziler için varsayılan altyazı dilleri",
+	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs'ta filmler ve diziler için varsayılan diller ve her başlık için bir liste var; bunu onu kullanan başlıklarda ayarla",
+	"server.migrate.new-movies-wish-for-these-languages": "yeni filmler bu dilleri ister",
+	"server.migrate.new-shows-wish-for-these-languages": "yeni diziler bu dilleri ister",
+	"server.migrate.the-default-languages-for-shows-are": "diziler için varsayılan diller eski haline döndü"
 }
