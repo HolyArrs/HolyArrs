@@ -29,6 +29,10 @@
 	import { to } from '../core/paths.ts';
 	import { autoplayPref, previewPref, setAutoplayPref, setPreviewPref, type AutoplayPref, type PreviewPref } from '../core/trailer/trailer.ts';
 	import { minimalLook } from '../core/look.svelte.ts';
+	import { views } from '#lib/core/views.svelte.ts';
+	// Where a movie or show opens: from the Library (Library tab unless chosen otherwise) and from every other page (Overview unless chosen otherwise).
+	const titleOpening = $derived(views.get('library.title.open') === 'overview' ? 'overview' : 'library');
+	const otherOpening = $derived(views.get('title.open') === 'library' ? 'library' : 'overview');
 
 	// Display name: edited inline; Save is on once it differs.
 	let nameDraft = $state('');
@@ -400,6 +404,14 @@
 	<div class="srow" id="opens-on-me">
 		<div class="txt"><span class="label">{t('accounts.account.opensOn')}</span><span class="hint" title={t('accounts.account.opensOnHint')}>{t('accounts.account.opensOnHint')}</span></div>
 		<div class="ctl"><SegmentedControl size="sm" label={t('accounts.account.opensOn')} options={[{ value: 'home', label: t('frame.nav.home') }, { value: 'explore', label: t('frame.nav.explore') }, { value: 'popular', label: t('frame.nav.newPopular') }, { value: 'library', label: t('frame.nav.library') }] as { value: OpensOn; label: string }[]} bind:value={opensOn} onchange={(v) => void pickOpensOn(v)} /></div>
+	</div>
+	<div class="srow">
+		<div class="txt"><span class="label">{t('accounts.account.titleOpening')}</span><span class="hint" title={t('accounts.account.titleOpeningHint')}>{t('accounts.account.titleOpeningHint')}</span></div>
+		<div class="ctl"><SegmentedControl size="sm" label={t('accounts.account.titleOpening')} options={[{ value: 'overview', label: t('discover.titleOwned.overview') }, { value: 'library', label: t('frame.nav.library') }]} value={titleOpening} onchange={(v) => views.set('library.title.open', v)} /></div>
+	</div>
+	<div class="srow">
+		<div class="txt"><span class="label">{t('accounts.account.titleOpeningOther')}</span><span class="hint" title={t('accounts.account.titleOpeningOtherHint')}>{t('accounts.account.titleOpeningOtherHint')}</span></div>
+		<div class="ctl"><SegmentedControl size="sm" label={t('accounts.account.titleOpeningOther')} options={[{ value: 'overview', label: t('discover.titleOwned.overview') }, { value: 'library', label: t('frame.nav.library') }]} value={otherOpening} onchange={(v) => views.set('title.open', v)} /></div>
 	</div>
 	<div class="srow">
 		<div class="txt"><span class="label">{t('accounts.account.trailers')}</span>{#if minimalLook()}<span class="hint">{t('accounts.account.trailersMinimal')}</span>{:else}<span class="hint" title={t('accounts.account.trailersHint')}>{t('accounts.account.trailersHint')}</span>{/if}</div>
