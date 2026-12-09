@@ -515,5 +515,9 @@
 	"library.deleted.deleteFailed": "Couldn't delete the files",
 	"library.import.seasonsHave": "Episodes I have, plus future ones",
 	"library.import.seasonsHaveHelp": "Episodes you already have keep getting better copies, plus everything airing from today on. Missing past episodes are not searched.",
-	"library.import.keepOff": "They come in with Keep up to date off, as set in <a>Movies and TV defaults</a>."
+	"library.import.keepOff": "They come in with Keep up to date off, as set in <a>Movies and TV defaults</a>.",
+	"library.report.seasonFolders.one": "Season folders set on {n} title",
+	"library.report.seasonFolders.many": "Season folders set on {n} titles",
+	"library.report.seasonFolders.partOne": "Season folders set on {ok} of {total} title",
+	"library.report.seasonFolders.partMany": "Season folders set on {ok} of {total} titles"
 }

@@ -303,6 +303,9 @@ type TitlePlan struct {
 	// is this server's default).
 	EpisodeOrder string `json:"episode_order,omitempty"`
 	NewSeasons   string `json:"new_seasons,omitempty"`
+	// SeasonFolders is the show's season folder choice from Sonarr's
+	// per-series switch (on, off; "": the naming setting).
+	SeasonFolders string `json:"season_folders,omitempty"`
 	// Qualities is the quality the old app recorded for each file, by the
 	// file's base name ("WEBDL-1080p").
 	Qualities map[string]string `json:"qualities,omitempty"`

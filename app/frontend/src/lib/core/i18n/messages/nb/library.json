@@ -515,5 +515,9 @@
 	"library.deleted.deleteFailed": "Kunne ikke slette filene",
 	"library.import.seasonsHave": "Episoder jeg har, pluss kommende",
 	"library.import.seasonsHaveHelp": "Episoder du allerede har, får fortsatt bedre kopier, pluss alt som sendes fra i dag. Manglende gamle episoder søkes ikke etter.",
-	"library.import.keepOff": "De legges til med «Hold oppdatert» slått av, slik det er satt i <a>Standarder for film og TV</a>."
+	"library.import.keepOff": "De legges til med «Hold oppdatert» slått av, slik det er satt i <a>Standarder for film og TV</a>.",
+	"library.report.seasonFolders.one": "Sesongmapper endret for {n} tittel",
+	"library.report.seasonFolders.many": "Sesongmapper endret for {n} titler",
+	"library.report.seasonFolders.partOne": "Sesongmapper endret for {ok} av {total} tittel",
+	"library.report.seasonFolders.partMany": "Sesongmapper endret for {ok} av {total} titler"
 }

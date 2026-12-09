@@ -515,5 +515,9 @@
 	"library.deleted.deleteFailed": "تعذّر حذف الملفات",
 	"library.import.seasonsHave": "الحلقات الموجودة لدي، والقادمة",
 	"library.import.seasonsHaveHelp": "الحلقات الموجودة لديك تستمر في الحصول على نسخ أفضل، مع كل ما يُعرض من اليوم. لا يُبحث عن الحلقات السابقة المفقودة.",
-	"library.import.keepOff": "تُضاف مع إيقاف «مواكبة الجديد»، كما هو محدد في <a>الإعدادات الافتراضية للأفلام والمسلسلات</a>."
+	"library.import.keepOff": "تُضاف مع إيقاف «مواكبة الجديد»، كما هو محدد في <a>الإعدادات الافتراضية للأفلام والمسلسلات</a>.",
+	"library.report.seasonFolders.one": "غُيّرت مجلدات المواسم على {n} عنوان",
+	"library.report.seasonFolders.many": "غُيّرت مجلدات المواسم على {n} عناوين",
+	"library.report.seasonFolders.partOne": "غُيّرت مجلدات المواسم على {ok} من {total} عنوان",
+	"library.report.seasonFolders.partMany": "غُيّرت مجلدات المواسم على {ok} من {total} عناوين"
 }

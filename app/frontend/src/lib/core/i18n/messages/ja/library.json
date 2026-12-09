@@ -515,5 +515,9 @@
 	"library.deleted.deleteFailed": "ファイルを削除できませんでした",
 	"library.import.seasonsHave": "持っているエピソードとこれからのもの",
 	"library.import.seasonsHaveHelp": "手元のエピソードはより良いコピーに更新され続け、今日以降に放送されるものもすべて対象です。足りない過去のエピソードは検索しません。",
-	"library.import.keepOff": "<a>映画と TV の初期設定</a>の設定どおり、「最新に保つ」がオフの状態で追加されます。"
+	"library.import.keepOff": "<a>映画と TV の初期設定</a>の設定どおり、「最新に保つ」がオフの状態で追加されます。",
+	"library.report.seasonFolders.one": "{n}件のタイトルのシーズンフォルダーを変更しました",
+	"library.report.seasonFolders.many": "{n}件のタイトルのシーズンフォルダーを変更しました",
+	"library.report.seasonFolders.partOne": "{total}件中{ok}件のタイトルのシーズンフォルダーを変更しました",
+	"library.report.seasonFolders.partMany": "{total}件中{ok}件のタイトルのシーズンフォルダーを変更しました"
 }

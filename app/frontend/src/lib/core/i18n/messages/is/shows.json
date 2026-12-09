@@ -233,5 +233,10 @@
 	"shows.page.packAtATime": "{n} þættir í einu",
 	"shows.tools.packNote": "Þessi þáttaröð kemur úr pakka sínum {n} þætti í einu.",
 	"shows.tools.getNext": "Sækja næstu {n} þætti",
-	"shows.page.packOneAtATime": "1 þáttur í einu"
+	"shows.page.packOneAtATime": "1 þáttur í einu",
+	"shows.page.seasonFolders": "Þáttaraðamöppur",
+	"shows.page.seasonFoldersFollow": "Fylgja nafnastillingunni",
+	"shows.page.seasonFoldersOn": "Mappa fyrir hverja þáttaröð",
+	"shows.page.seasonFoldersOff": "Þættir beint í möppu þáttaraðarinnar",
+	"shows.page.seasonFoldersRename": "Ekkert færist núna. Skrár færast þegar þú endurnefnir þær."
 }

@@ -515,5 +515,9 @@
 	"library.deleted.deleteFailed": "Faile ei saanud kustutada",
 	"library.import.seasonsHave": "Olemasolevad osad ja tulevased",
 	"library.import.seasonsHaveHelp": "Juba olemasolevad osad saavad edasi paremaid koopiaid, lisaks kõik, mis tänasest eetrisse tuleb. Puuduvaid vanu osi ei otsita.",
-	"library.import.keepOff": "Need lisatakse nii, et „Hoia ajakohasena“ on väljas, nagu on määratud jaotises <a>Filmide ja telesarjade vaikeväärtused</a>."
+	"library.import.keepOff": "Need lisatakse nii, et „Hoia ajakohasena“ on väljas, nagu on määratud jaotises <a>Filmide ja telesarjade vaikeväärtused</a>.",
+	"library.report.seasonFolders.one": "Hooaja kaustu muudeti {n} pealkirjale",
+	"library.report.seasonFolders.many": "Hooaja kaustu muudeti {n} pealkirjale",
+	"library.report.seasonFolders.partOne": "Hooaja kaustu muudeti {ok}/{total} pealkirjale",
+	"library.report.seasonFolders.partMany": "Hooaja kaustu muudeti {ok}/{total} pealkirjale"
 }

@@ -515,5 +515,9 @@
 	"library.deleted.deleteFailed": "Ezin izan dira fitxategiak ezabatu",
 	"library.import.seasonsHave": "Ditudan atalak, gehi etorkizunekoak",
 	"library.import.seasonsHaveHelp": "Dituzun atalek kopia hobeak jasotzen jarraitzen dute, gehi gaurtik aurrera emititzen den guztia. Falta diren iraganeko atalak ez dira bilatzen.",
-	"library.import.keepOff": "Eguneratuta mantendu desaktibatuta datoz, <a>Film eta telesailen lehenetsiak</a> atalean ezarri bezala."
+	"library.import.keepOff": "Eguneratuta mantendu desaktibatuta datoz, <a>Film eta telesailen lehenetsiak</a> atalean ezarri bezala.",
+	"library.report.seasonFolders.one": "Denboraldien karpetak aldatuta: {n} izenburu",
+	"library.report.seasonFolders.many": "Denboraldien karpetak aldatuta: {n} izenburu",
+	"library.report.seasonFolders.partOne": "Denboraldien karpetak aldatuta: {ok}/{total} izenburu",
+	"library.report.seasonFolders.partMany": "Denboraldien karpetak aldatuta: {ok}/{total} izenburu"
 }

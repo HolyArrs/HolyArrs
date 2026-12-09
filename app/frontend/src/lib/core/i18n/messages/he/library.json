@@ -515,5 +515,9 @@
 	"library.deleted.deleteFailed": "לא ניתן היה למחוק את הקבצים",
 	"library.import.seasonsHave": "פרקים שיש לי, ועוד העתידיים",
 	"library.import.seasonsHaveHelp": "פרקים שכבר יש לך ממשיכים לקבל עותקים טובים יותר, ועוד כל מה שישודר מהיום. פרקים ישנים חסרים לא מחפשים.",
-	"library.import.keepOff": "הם נכנסים כש״שמור מעודכן״ כבוי, כפי שהוגדר ב<a>ברירות מחדל לסרטים וסדרות</a>."
+	"library.import.keepOff": "הם נכנסים כש״שמור מעודכן״ כבוי, כפי שהוגדר ב<a>ברירות מחדל לסרטים וסדרות</a>.",
+	"library.report.seasonFolders.one": "תיקיות העונה שונו ל־{n} כותר",
+	"library.report.seasonFolders.many": "תיקיות העונה שונו ל־{n} כותרים",
+	"library.report.seasonFolders.partOne": "תיקיות העונה שונו ל־{ok} מתוך {total} כותר",
+	"library.report.seasonFolders.partMany": "תיקיות העונה שונו ל־{ok} מתוך {total} כותרים"
 }

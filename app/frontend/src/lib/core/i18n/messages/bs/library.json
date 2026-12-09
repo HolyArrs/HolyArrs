@@ -515,5 +515,9 @@
 	"library.deleted.deleteFailed": "Datoteke nije bilo moguće izbrisati",
 	"library.import.seasonsHave": "Epizode koje imam, plus buduće",
 	"library.import.seasonsHaveHelp": "Epizode koje već imaš i dalje dobijaju bolje kopije, plus sve što se emituje od danas. Starije epizode koje nedostaju ne traže se.",
-	"library.import.keepOff": "Dodaju se s isključenim „Drži ažurnim“, kako je postavljeno u <a>Zadane postavke za filmove i serije</a>."
+	"library.import.keepOff": "Dodaju se s isključenim „Drži ažurnim“, kako je postavljeno u <a>Zadane postavke za filmove i serije</a>.",
+	"library.report.seasonFolders.one": "Folderi sezona promijenjeni za {n} naslov",
+	"library.report.seasonFolders.many": "Folderi sezona promijenjeni za {n} naslova",
+	"library.report.seasonFolders.partOne": "Folderi sezona promijenjeni za {ok} od {total} naslova",
+	"library.report.seasonFolders.partMany": "Folderi sezona promijenjeni za {ok} od {total} naslova"
 }

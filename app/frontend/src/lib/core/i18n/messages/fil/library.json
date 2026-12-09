@@ -515,5 +515,9 @@
 	"library.deleted.deleteFailed": "Hindi natanggal ang mga file",
 	"library.import.seasonsHave": "Mga episode na meron ako, at ang mga susunod",
 	"library.import.seasonsHaveHelp": "Patuloy na makakakuha ng mas magandang kopya ang mga episode na meron ka na, pati lahat ng ipapalabas simula ngayon. Hindi hinahanap ang mga lumang episode na kulang.",
-	"library.import.keepOff": "Papasok ang mga ito nang naka-off ang \"Panatilihing napapanahon\", gaya ng nakatakda sa <a>Mga default ng Pelikula at TV</a>."
+	"library.import.keepOff": "Papasok ang mga ito nang naka-off ang \"Panatilihing napapanahon\", gaya ng nakatakda sa <a>Mga default ng Pelikula at TV</a>.",
+	"library.report.seasonFolders.one": "Nabago ang mga folder ng season sa {n} title",
+	"library.report.seasonFolders.many": "Nabago ang mga folder ng season sa {n} title",
+	"library.report.seasonFolders.partOne": "Nabago ang mga folder ng season sa {ok} sa {total} title",
+	"library.report.seasonFolders.partMany": "Nabago ang mga folder ng season sa {ok} sa {total} title"
 }

@@ -25,6 +25,8 @@
 		moveItems: MenuItem[];
 		rulesItems: MenuItem[];
 		musicItems?: MenuItem[];
+		/** Shows: Follow the naming setting / On / Off for their season folders. */
+		folderItems?: MenuItem[];
 		tagsItems: MenuItem[];
 		pickAll: () => void;
 		setKeep: (ids: number[], keep: boolean) => void;
@@ -36,7 +38,7 @@
 		askDelete: (ids: number[]) => void;
 		stopSelecting: () => void;
 	};
-	let { selecting, phone, kind, busy, pickedCount, pickedIds, shownCount, allPicked, copyPicksCount, phoneActs, moveItems, rulesItems, musicItems = [], tagsItems, pickAll, setKeep, searchTitles, laterIds = [], downloadNow, reviewCopies, renameTitles, relinkTitles, relinkOn = true, askDelete, stopSelecting }: Props = $props();
+	let { selecting, phone, kind, busy, pickedCount, pickedIds, shownCount, allPicked, copyPicksCount, phoneActs, moveItems, rulesItems, musicItems = [], folderItems = [], tagsItems, pickAll, setKeep, searchTitles, laterIds = [], downloadNow, reviewCopies, renameTitles, relinkTitles, relinkOn = true, askDelete, stopSelecting }: Props = $props();
 	// Phones: the actions open as a bottom sheet with full-size rows, not a dropdown over the list and the tab bar.
 	let sheetOpen = $state(false);
 	type Act = Extract<MenuItem, { label: string; kind?: 'item' }>;
@@ -72,6 +74,7 @@
 			<Button size="md" icon="bell" disabled={busy || !pickedCount} onclick={() => setKeep(pickedIds, false)}>{t('mediafiles.select.stopKeeping')}</Button>
 			{#if moveItems.length > 1}<Menu label={t('mediafiles.select.moveLabel')} variant="button" text={t('mediafiles.select.move')} icon="folder" items={moveItems} width={260} placement="above" portal />{/if}
 			{#if kind === 'artist' && musicItems.length}<Menu label={t('mediafiles.select.musicDefaults')} variant="button" text={t('mediafiles.select.musicDefaults')} icon="music" items={musicItems} width={300} placement="above" portal />{/if}
+			{#if kind === 'show' && folderItems.length}<Menu label={t('shows.page.seasonFolders')} variant="button" text={t('shows.page.seasonFolders')} icon="folder" items={folderItems} width={260} placement="above" portal />{/if}
 			{#if rulesItems.length}<Menu label={t('mediafiles.select.qualityLabel')} variant="button" text={t('mediafiles.select.quality')} icon="star" items={rulesItems} width={220} placement="above" portal />{/if}
 			<Menu label={t('mediafiles.select.tags')} variant="button" text={t('mediafiles.select.tags')} icon="tag" items={tagsItems} width={200} placement="above" portal />
 			<Button size="md" icon="search" disabled={busy || !pickedCount} onclick={() => searchTitles(pickedIds)}>{t('mediafiles.select.searchNow')}</Button>

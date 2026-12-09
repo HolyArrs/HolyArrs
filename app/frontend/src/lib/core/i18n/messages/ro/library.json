@@ -515,5 +515,9 @@
 	"library.deleted.deleteFailed": "Fișierele nu au putut fi șterse",
 	"library.import.seasonsHave": "Episoadele pe care le am, plus cele viitoare",
 	"library.import.seasonsHaveHelp": "Episoadele pe care le ai deja primesc în continuare copii mai bune, plus tot ce apare de azi încolo. Episoadele vechi lipsă nu sunt căutate.",
-	"library.import.keepOff": "Intră cu „Menține la zi” oprit, așa cum este setat în <a>Valori implicite pentru filme și seriale</a>."
+	"library.import.keepOff": "Intră cu „Menține la zi” oprit, așa cum este setat în <a>Valori implicite pentru filme și seriale</a>.",
+	"library.report.seasonFolders.one": "Dosare de sezon schimbate pe {n} titlu",
+	"library.report.seasonFolders.many": "Dosare de sezon schimbate pe {n} titluri",
+	"library.report.seasonFolders.partOne": "Dosare de sezon schimbate pe {ok} din {total} titlu",
+	"library.report.seasonFolders.partMany": "Dosare de sezon schimbate pe {ok} din {total} titluri"
 }

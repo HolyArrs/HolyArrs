@@ -515,5 +515,9 @@
 	"library.deleted.deleteFailed": "No s'han pogut suprimir els fitxers",
 	"library.import.seasonsHave": "Els episodis que tinc, i els futurs",
 	"library.import.seasonsHaveHelp": "Els episodis que ja tens continuen rebent còpies millors, i tot el que s'emeti a partir d'avui. Els episodis antics que falten no es busquen.",
-	"library.import.keepOff": "Entren amb «Mantén al dia» desactivat, tal com està definit a <a>Valors per defecte de pel·lícules i sèries</a>."
+	"library.import.keepOff": "Entren amb «Mantén al dia» desactivat, tal com està definit a <a>Valors per defecte de pel·lícules i sèries</a>.",
+	"library.report.seasonFolders.one": "Carpetes de temporada canviades a {n} títol",
+	"library.report.seasonFolders.many": "Carpetes de temporada canviades a {n} títols",
+	"library.report.seasonFolders.partOne": "Carpetes de temporada canviades a {ok} de {total} títol",
+	"library.report.seasonFolders.partMany": "Carpetes de temporada canviades a {ok} de {total} títols"
 }

@@ -515,5 +515,9 @@
 	"library.deleted.deleteFailed": "Não foi possível excluir os arquivos",
 	"library.import.seasonsHave": "Episódios que tenho, mais os futuros",
 	"library.import.seasonsHaveHelp": "Os episódios que você já tem continuam recebendo cópias melhores, mais tudo o que for ao ar a partir de hoje. Episódios antigos que faltam não são buscados.",
-	"library.import.keepOff": "Eles entram com \"Manter em dia\" desligado, como definido em <a>Padrões de filmes e séries</a>."
+	"library.import.keepOff": "Eles entram com \"Manter em dia\" desligado, como definido em <a>Padrões de filmes e séries</a>.",
+	"library.report.seasonFolders.one": "Pastas de temporada alteradas em {n} título",
+	"library.report.seasonFolders.many": "Pastas de temporada alteradas em {n} títulos",
+	"library.report.seasonFolders.partOne": "Pastas de temporada alteradas em {ok} de {total} título",
+	"library.report.seasonFolders.partMany": "Pastas de temporada alteradas em {ok} de {total} títulos"
 }

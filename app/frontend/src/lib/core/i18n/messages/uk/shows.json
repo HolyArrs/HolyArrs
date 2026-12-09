@@ -233,5 +233,10 @@
 	"shows.page.packAtATime": "Серій за раз: {n}",
 	"shows.tools.packNote": "Цей сезон приходить із пакета, по {n} за раз.",
 	"shows.tools.getNext": "Завантажити наступні серії ({n})",
-	"shows.page.packOneAtATime": "По 1 серії за раз"
+	"shows.page.packOneAtATime": "По 1 серії за раз",
+	"shows.page.seasonFolders": "Теки сезонів",
+	"shows.page.seasonFoldersFollow": "Як у налаштуванні назв",
+	"shows.page.seasonFoldersOn": "Тека для кожного сезону",
+	"shows.page.seasonFoldersOff": "Епізоди просто в теці серіалу",
+	"shows.page.seasonFoldersRename": "Зараз нічого не переміститься. Файли переміщуються, коли ви їх перейменуєте."
 }

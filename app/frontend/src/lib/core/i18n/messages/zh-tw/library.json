@@ -515,5 +515,9 @@
 	"library.deleted.deleteFailed": "無法刪除這些檔案",
 	"library.import.seasonsHave": "我已有的集數，加上之後的",
 	"library.import.seasonsHaveHelp": "已有的集數會繼續取得更好的版本，再加上從今天起播出的全部內容。缺少的舊集數不會搜尋。",
-	"library.import.keepOff": "依照<a>電影和影集預設設定</a>中的設定，它們加入時「持續追蹤」為關閉。"
+	"library.import.keepOff": "依照<a>電影和影集預設設定</a>中的設定，它們加入時「持續追蹤」為關閉。",
+	"library.report.seasonFolders.one": "已為 {n} 部作品變更季資料夾",
+	"library.report.seasonFolders.many": "已為 {n} 部作品變更季資料夾",
+	"library.report.seasonFolders.partOne": "已為 {total} 部中的 {ok} 部作品變更季資料夾",
+	"library.report.seasonFolders.partMany": "已為 {total} 部中的 {ok} 部作品變更季資料夾"
 }

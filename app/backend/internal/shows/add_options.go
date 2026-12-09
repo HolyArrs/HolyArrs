@@ -19,6 +19,10 @@ type ShowAddOptions struct {
 	NewSeasons      string `json:"new_seasons"`    // all, none
 	EpisodeOrder    string `json:"episode_order"`  // aired, daily, absolute
 	Source          string `json:"details_source"` // tmdb, tvmaze, tvdb
+	// SeasonFolders is the show's own season folder choice: on, off, or
+	// "" to follow the naming setting. An adopted folder left at "" takes
+	// the layout found on disk when it is clear.
+	SeasonFolders string `json:"season_folders"`
 	// SearchOnAdd searches the whole show after the folder scan, the same
 	// search POST /titles/{id}/search starts for a show.
 	SearchOnAdd bool `json:"search_on_add"`

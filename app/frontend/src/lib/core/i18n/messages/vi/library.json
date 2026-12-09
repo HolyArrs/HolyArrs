@@ -515,5 +515,9 @@
 	"library.deleted.deleteFailed": "Không thể xóa các tệp",
 	"library.import.seasonsHave": "Các tập tôi có, cùng các tập sắp tới",
 	"library.import.seasonsHaveHelp": "Các tập bạn đã có tiếp tục được bản tốt hơn, cùng mọi thứ phát sóng từ hôm nay. Các tập cũ bị thiếu sẽ không được tìm.",
-	"library.import.keepOff": "Chúng được thêm vào với \"Luôn cập nhật\" tắt, như đã đặt trong <a>Mặc định cho phim và phim bộ</a>."
+	"library.import.keepOff": "Chúng được thêm vào với \"Luôn cập nhật\" tắt, như đã đặt trong <a>Mặc định cho phim và phim bộ</a>.",
+	"library.report.seasonFolders.one": "Đã đổi thư mục mùa cho {n} tựa",
+	"library.report.seasonFolders.many": "Đã đổi thư mục mùa cho {n} tựa",
+	"library.report.seasonFolders.partOne": "Đã đổi thư mục mùa cho {ok}/{total} tựa",
+	"library.report.seasonFolders.partMany": "Đã đổi thư mục mùa cho {ok}/{total} tựa"
 }

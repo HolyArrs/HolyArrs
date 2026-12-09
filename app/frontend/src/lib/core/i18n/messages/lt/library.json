@@ -515,5 +515,9 @@
 	"library.deleted.deleteFailed": "Nepavyko ištrinti failų",
 	"library.import.seasonsHave": "Turimos serijos ir būsimos",
 	"library.import.seasonsHaveHelp": "Jau turimos serijos toliau gauna geresnes kopijas, taip pat viskas, kas rodoma nuo šiandien. Trūkstamų senų serijų neieškoma.",
-	"library.import.keepOff": "Jie pridedami išjungus „Laikyti naujausią“, kaip nustatyta <a>Filmų ir TV numatytieji</a>."
+	"library.import.keepOff": "Jie pridedami išjungus „Laikyti naujausią“, kaip nustatyta <a>Filmų ir TV numatytieji</a>.",
+	"library.report.seasonFolders.one": "Sezonų aplankai pakeisti {n} kūriniui",
+	"library.report.seasonFolders.many": "Sezonų aplankai pakeisti {n} kūriniams",
+	"library.report.seasonFolders.partOne": "Sezonų aplankai pakeisti {ok} iš {total} kūrinio",
+	"library.report.seasonFolders.partMany": "Sezonų aplankai pakeisti {ok} iš {total} kūrinių"
 }

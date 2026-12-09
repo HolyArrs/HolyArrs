@@ -468,6 +468,14 @@
 		report('setTo', failed, ids.length, undefined, { rule: rule.name });
 		await load();
 	}
+	// Shows: their own season folder choice; files move only when they are renamed.
+	async function setSeasonFolders(ids: number[], v: '' | 'on' | 'off') {
+		busy = true;
+		const failed = await eachTitle(ids, (id) => api.put(`/titles/${id}`, { season_folders: v }));
+		busy = false;
+		report('seasonFolders', failed, ids.length);
+		await load();
+	}
 	// Music: the picked artists get the saved music defaults; monitor false includes the albums the new kinds bring in without wanting them.
 	async function musicDefaults(ids: number[], monitor: boolean) {
 		busy = true;
@@ -680,6 +688,11 @@
 				]
 			: []
 	);
+	const folderItems = $derived<MenuItem[]>(
+		kind === 'show'
+			? (['', 'on', 'off'] as const).map((v): MenuItem => ({ label: tr(v === '' ? 'shows.page.seasonFoldersFollow' : v === 'on' ? 'shows.page.seasonFoldersOn' : 'shows.page.seasonFoldersOff'), disabled: busy || !pickedShown.length, onselect: () => setSeasonFolders(pickedShown.map((t) => t.id), v) }))
+			: []
+	);
 	// Phones get the bar's actions as one menu (Downloads does the same).
 	const phoneActs = $derived<MenuItem[]>([
 		{ label: allPicked ? tr('mediafiles.select.none') : tr('mediafiles.select.all', { n: shown.length.toLocaleString(appLocale()) }), icon: 'check', onselect: pickAll },
@@ -694,6 +707,7 @@
 		{ label: tr('library.rename.title'), icon: 'pencil', disabled: busy || !pickedShown.length, onselect: () => renameTitles(pickedShown.map((t) => t.id)) },
 		...(session.s.handsOff ? [] : ([{ label: tr('mediafiles.bulk.relink'), icon: 'folder', disabled: busy || !pickedShown.length, onselect: () => relinkTitles(pickedShown.map((t) => t.id)) }] as MenuItem[])),
 		...(rulesItems.length ? ([{ kind: 'separator' }, { kind: 'heading', label: tr('mediafiles.select.quality') }, ...rulesItems] as MenuItem[]) : []),
+		...(folderItems.length ? ([{ kind: 'separator' }, { kind: 'heading', label: tr('shows.page.seasonFolders') }, ...folderItems] as MenuItem[]) : []),
 		{ kind: 'separator' }, { kind: 'heading', label: tr('mediafiles.select.tags') }, ...tagsItems,
 		...(moveItems.length > 1 ? ([{ kind: 'separator' }, { kind: 'heading', label: tr('library.page.moveTo') }, ...moveItems] as MenuItem[]) : [])
 	]);
@@ -850,7 +864,7 @@
 	{#if canManage && kind === 'artist' && betterCount && !partOff('music') && !(filtersOn || q || grouped)}<div class="chips"><span class="t-miss"><Button size="md" icon="search" disabled={searchingAll} onclick={() => (setFilter({ status: 'better' }), missingDialog?.showModal())} data-testid="search-all-better">{tr(`library.page.searchAllBetter.${kind}`)}</Button></span></div>{/if}{#if canManage && (kind === 'artist' || kind === 'all') && !partOff('music')}<UnmatchedMusicNote />{/if}
 	{#if searchError && !error}<p class="search-error" role="alert"><Icon name="alert" size={16} />{plainReason(searchError).text}</p>{/if}
 	<LibraryList bind:this={list} {titles} {shown} {loaded} {error} {view} {kind} {libKind} {filter} {sort} {grouped} missing={grouped ? missingMode : 'off'} {missingOfSet} {keepOf} setKeepSet={canManage ? setKeepSet : undefined} {flow} {kindTitle} {q} {filtersOn} {who} {canManage} {selecting} {picked} {lastOpenedId} {chosenCols} {density} {posterSize} {posterDetail} {posterDates} {seriesOfTitle} {seriesName} {phone} bind:listWidth bind:cutIds bind:gridEl bind:listEl {progressText} {artistHref} {episodeLabel} {retryLoad} {clearFilters} {togglePick} {startSelecting} {setSort} {searchTitles} {setKeep} {refreshTitle} />
-	<LibrarySelectBar {selecting} {phone} {kind} {busy} pickedCount={pickedShown.length} pickedIds={pickedShown.map((t) => t.id)} shownCount={shown.length} {allPicked} copyPicksCount={copyPicks.length} {phoneActs} {moveItems} {musicItems} {tagsItems} rulesItems={qualityItems} {pickAll} {setKeep} {searchTitles} {laterIds} {downloadNow} {reviewCopies} {renameTitles} {relinkTitles} relinkOn={!session.s.handsOff} {askDelete} {stopSelecting} />
+	<LibrarySelectBar {selecting} {phone} {kind} {busy} pickedCount={pickedShown.length} pickedIds={pickedShown.map((t) => t.id)} shownCount={shown.length} {allPicked} copyPicksCount={copyPicks.length} {phoneActs} {moveItems} {musicItems} {folderItems} {tagsItems} rulesItems={qualityItems} {pickAll} {setKeep} {searchTitles} {laterIds} {downloadNow} {reviewCopies} {renameTitles} {relinkTitles} relinkOn={!session.s.handsOff} {askDelete} {stopSelecting} />
 </div>
 
 {#if grouped && missingMode !== 'off'}<QuickAsk bind:this={flow} onadded={() => void load()} />{/if}

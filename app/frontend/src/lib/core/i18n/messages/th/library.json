@@ -515,5 +515,9 @@
 	"library.deleted.deleteFailed": "ลบไฟล์ไม่ได้",
 	"library.import.seasonsHave": "ตอนที่ฉันมี และตอนที่จะมา",
 	"library.import.seasonsHaveHelp": "ตอนที่คุณมีอยู่แล้วจะได้สำเนาที่ดีกว่าต่อไป รวมถึงทุกอย่างที่ออกอากาศตั้งแต่วันนี้ ตอนเก่าที่ขาดไปจะไม่ถูกค้นหา",
-	"library.import.keepOff": "รายการเหล่านี้จะเข้ามาโดยปิด \"อัปเดตให้ทันสมัย\" ไว้ ตามที่ตั้งไว้ใน <a>ค่าเริ่มต้นของภาพยนตร์และซีรีส์</a>"
+	"library.import.keepOff": "รายการเหล่านี้จะเข้ามาโดยปิด \"อัปเดตให้ทันสมัย\" ไว้ ตามที่ตั้งไว้ใน <a>ค่าเริ่มต้นของภาพยนตร์และซีรีส์</a>",
+	"library.report.seasonFolders.one": "เปลี่ยนโฟลเดอร์ซีซันให้ {n} เรื่องแล้ว",
+	"library.report.seasonFolders.many": "เปลี่ยนโฟลเดอร์ซีซันให้ {n} เรื่องแล้ว",
+	"library.report.seasonFolders.partOne": "เปลี่ยนโฟลเดอร์ซีซันให้ {ok} จาก {total} เรื่องแล้ว",
+	"library.report.seasonFolders.partMany": "เปลี่ยนโฟลเดอร์ซีซันให้ {ok} จาก {total} เรื่องแล้ว"
 }

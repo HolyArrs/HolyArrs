@@ -239,9 +239,14 @@ func (h *handler) loadSeries(ctx context.Context, where string, args ...any) ([]
 	if err != nil {
 		return nil, err
 	}
+	ns, err := mediafiles.ReadNaming(ctx, db)
+	if err != nil {
+		return nil, err
+	}
 	out := make([]series, 0, len(ts))
 	for _, t := range ts {
 		s := h.librarySeries(ctx, t, seasonsOf[t.ID], mains[t.ID], folders, counts[t.ID])
+		s.SeasonFolder = ns.ForShow(t).SeasonFolders
 		if l := tags[t.ID]; l != nil {
 			s.Tags = l
 		}
@@ -294,7 +299,7 @@ func sourceID(ids map[string]string, k string) int64 { return atoi64(ids[k]) }
 func (h *handler) librarySeries(ctx context.Context, t mediafiles.Title, parts []mediafiles.Part, v mediafiles.Version, folders map[int64]mediafiles.LibraryFolder, counts map[int]*seasonCounts) series {
 	s := series{ID: t.ID, Title: t.Name, SortTitle: t.SortName, Status: showStatus(t.Status), Ended: t.Status == "ended",
 		AlternateTitles: ptr(alternateTitles(h.side, t.ID, t.Aliases)), OriginalLanguage: ptr(originalLanguage(h.side, t.OriginalLanguage)),
-		Images: h.libraryImages(ctx, t), Seasons: []season{}, QualityProfileID: v.PickRulesID, LanguageProfileID: 1, SeasonFolder: true,
+		Images: h.libraryImages(ctx, t), Seasons: []season{}, QualityProfileID: v.PickRulesID, LanguageProfileID: 1,
 		Monitored: t.KeepUpToDate, MonitorNewItems: "all", Runtime: t.RuntimeMinutes, TvdbID: sourceID(t.SourceIDs, "tvdb"),
 		TvMazeID: sourceID(t.SourceIDs, "tvmaze"), TmdbID: sourceID(t.SourceIDs, "tmdb"), ImdbID: t.SourceIDs["imdb"],
 		SeriesType: seriesType(t.EpisodeOrder), TitleSlug: itoa(t.ID), Genres: nonNil(t.Genres), Tags: []int64{}, Added: utc(t.CreatedAt)}
@@ -535,7 +540,13 @@ func (h *handler) lookupSeries(w http.ResponseWriter, r *http.Request) {
 				continue
 			}
 		}
-		out = append(out, lookupSeriesOf(sh))
+		s := lookupSeriesOf(sh)
+		// A new show follows the naming setting, so a client that sends the
+		// lookup back unchanged adds it without a choice of its own.
+		if ns, err := mediafiles.ReadNaming(ctx, h.Store.Read()); err == nil {
+			s.SeasonFolder = ns.SeasonFolders
+		}
+		out = append(out, s)
 	}
 	writeJSON(w, http.StatusOK, out)
 }

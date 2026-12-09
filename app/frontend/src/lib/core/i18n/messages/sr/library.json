@@ -515,5 +515,9 @@
 	"library.deleted.deleteFailed": "Fajlove nije bilo moguće obrisati",
 	"library.import.seasonsHave": "Епизоде које имам, плус будуће",
 	"library.import.seasonsHaveHelp": "Епизоде које већ имате и даље добијају боље копије, плус све што се емитује од данас. Старије епизоде које недостају се не траже.",
-	"library.import.keepOff": "Додају се са искљученим „Одржавај ажурним“, како је подешено у <a>Подразумевано за филмове и ТВ</a>."
+	"library.import.keepOff": "Додају се са искљученим „Одржавај ажурним“, како је подешено у <a>Подразумевано за филмове и ТВ</a>.",
+	"library.report.seasonFolders.one": "Fascikle sezona promenjene za {n} naslov",
+	"library.report.seasonFolders.many": "Fascikle sezona promenjene za {n} naslova",
+	"library.report.seasonFolders.partOne": "Fascikle sezona promenjene za {ok} od {total} naslova",
+	"library.report.seasonFolders.partMany": "Fascikle sezona promenjene za {ok} od {total} naslova"
 }

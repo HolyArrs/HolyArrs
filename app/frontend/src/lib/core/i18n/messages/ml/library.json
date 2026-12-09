@@ -515,5 +515,9 @@
 	"library.deleted.deleteFailed": "ഫയലുകൾ ഇല്ലാതാക്കാനായില്ല",
 	"library.import.seasonsHave": "എന്റെ പക്കലുള്ള എപ്പിസോഡുകളും വരാനിരിക്കുന്നവയും",
 	"library.import.seasonsHaveHelp": "നിലവിലുള്ള എപ്പിസോഡുകൾക്ക് മികച്ച പകർപ്പുകൾ ലഭിക്കും, ഇന്ന് മുതൽ സംപ്രേഷണം ചെയ്യുന്നതെല്ലാം കൂടി. ലഭ്യമല്ലാത്ത പഴയ എപ്പിസോഡുകൾ തിരയില്ല.",
-	"library.import.keepOff": "<a>സിനിമ, ടിവി ഡിഫോൾട്ടുകൾ</a> എന്നതിൽ സജ്ജമാക്കിയതുപോലെ, പുതുക്കി നിലനിർത്തൽ ഓഫായാണ് അവ വരുന്നത്."
+	"library.import.keepOff": "<a>സിനിമ, ടിവി ഡിഫോൾട്ടുകൾ</a> എന്നതിൽ സജ്ജമാക്കിയതുപോലെ, പുതുക്കി നിലനിർത്തൽ ഓഫായാണ് അവ വരുന്നത്.",
+	"library.report.seasonFolders.one": "{n} ടൈറ്റിലിന്റെ സീസൺ ഫോൾഡറുകൾ മാറ്റി",
+	"library.report.seasonFolders.many": "{n} ടൈറ്റിലുകളുടെ സീസൺ ഫോൾഡറുകൾ മാറ്റി",
+	"library.report.seasonFolders.partOne": "{total}-ൽ {ok} ടൈറ്റിലിന്റെ സീസൺ ഫോൾഡറുകൾ മാറ്റി",
+	"library.report.seasonFolders.partMany": "{total}-ൽ {ok} ടൈറ്റിലുകളുടെ സീസൺ ഫോൾഡറുകൾ മാറ്റി"
 }

@@ -470,7 +470,16 @@ func planRename(ctx context.Context, db Reader, ns mediafiles.NamingSettings, ti
 				if len(eps) == 0 {
 					continue
 				}
-				to = mediafiles.EpisodePath(ns, v.FolderName, episodeFacts(t, f, eps))
+				// The show's own season folder choice. A file straight in the
+				// show folder joins a season folder already on disk under
+				// another spelling, as an import does, so no season is split.
+				sns := ns.ForShow(t)
+				ef := episodeFacts(t, f, eps)
+				season := mediafiles.SeasonFolder(sns, ef.NameFacts, ef.Season)
+				if path.Dir(f.RelativePath) == v.FolderName {
+					season = importer.ExistingSeasonFolder(filepath.Join(lf.Path, filepath.FromSlash(v.FolderName)), ef.Season, season)
+				}
+				to = path.Join(v.FolderName, season, mediafiles.EpisodeFile(sns, ef))
 			}
 			if t.Kind == "artist" {
 				// A track file: artist folder, album folder, disc folder,

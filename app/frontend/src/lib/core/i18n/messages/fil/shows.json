@@ -233,5 +233,10 @@
 	"shows.page.packAtATime": "{n} episode sa bawat pagkakataon",
 	"shows.tools.packNote": "Ang season na ito ay kinukuha mula sa pack nito nang {n} episode sa bawat pagkakataon.",
 	"shows.tools.getNext": "Kunin ang susunod na {n} episode",
-	"shows.page.packOneAtATime": "1 episode sa bawat pagkakataon"
+	"shows.page.packOneAtATime": "1 episode sa bawat pagkakataon",
+	"shows.page.seasonFolders": "Mga folder ng season",
+	"shows.page.seasonFoldersFollow": "Sundin ang setting ng pangalan",
+	"shows.page.seasonFoldersOn": "Isang folder kada season",
+	"shows.page.seasonFoldersOff": "Mga episode diretso sa folder ng palabas",
+	"shows.page.seasonFoldersRename": "Walang lilipat ngayon. Lilipat ang mga file kapag pinalitan mo ang pangalan nila."
 }

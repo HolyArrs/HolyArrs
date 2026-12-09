@@ -515,5 +515,9 @@
 	"library.deleted.deleteFailed": "फ़ाइलें हटाई नहीं जा सकीं",
 	"library.import.seasonsHave": "मेरे पास मौजूद एपिसोड, और आगे के",
 	"library.import.seasonsHaveHelp": "आपके पास पहले से मौजूद एपिसोड को बेहतर कॉपी मिलती रहेंगी, साथ में आज से प्रसारित होने वाला सब कुछ। छूटे हुए पुराने एपिसोड नहीं खोजे जाते।",
-	"library.import.keepOff": "ये «अप-टू-डेट रखना» बंद के साथ जुड़ते हैं, जैसा <a>फ़िल्म और टीवी डिफ़ॉल्ट</a> में सेट है।"
+	"library.import.keepOff": "ये «अप-टू-डेट रखना» बंद के साथ जुड़ते हैं, जैसा <a>फ़िल्म और टीवी डिफ़ॉल्ट</a> में सेट है।",
+	"library.report.seasonFolders.one": "{n} टाइटल पर सीज़न फ़ोल्डर बदले गए",
+	"library.report.seasonFolders.many": "{n} टाइटल पर सीज़न फ़ोल्डर बदले गए",
+	"library.report.seasonFolders.partOne": "{total} में से {ok} टाइटल पर सीज़न फ़ोल्डर बदले गए",
+	"library.report.seasonFolders.partMany": "{total} में से {ok} टाइटल पर सीज़न फ़ोल्डर बदले गए"
 }

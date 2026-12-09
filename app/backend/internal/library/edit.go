@@ -36,6 +36,9 @@ type TitleChange struct {
 	EpisodeGroupID *string `json:"episode_group_id"`
 	// PackWindow takes a season pack a few episodes at a time (0 = off).
 	PackWindow *int `json:"pack_window"`
+	// SeasonFolders is the show's own season folder choice: on, off, or
+	// "" to follow the naming setting. Nothing moves until Rename files.
+	SeasonFolders *string `json:"season_folders"`
 	// Tags route the title's grabs and searches (tagset); nil keeps them.
 	Tags *[]string `json:"tags"`
 }
@@ -83,7 +86,7 @@ func (s *Service) Edit(ctx context.Context, titleID int64, c TitleChange, dryRun
 	switch {
 	case show && (c.ReleaseGate != nil || c.GateDelayDays != nil):
 		return res, ErrMovieOnly
-	case !show && (c.EpisodeOrder != nil || c.NewSeasons != nil || c.SeasonChoice != nil || c.EpisodeGroupID != nil || c.PackWindow != nil):
+	case !show && (c.EpisodeOrder != nil || c.NewSeasons != nil || c.SeasonChoice != nil || c.EpisodeGroupID != nil || c.PackWindow != nil || c.SeasonFolders != nil):
 		return res, ErrShowOnly
 	case c.PackWindow != nil && (*c.PackWindow < 0 || *c.PackWindow > MaxPackWindow):
 		return res, ErrBadPackWindow
@@ -93,6 +96,8 @@ func (s *Service) Edit(ctx context.Context, titleID int64, c TitleChange, dryRun
 		return res, ErrBadNewSeasons
 	case c.SeasonChoice != nil && !ValidSeasonChoice(*c.SeasonChoice):
 		return res, ErrBadSeasonChoice
+	case c.SeasonFolders != nil && !mediafiles.ValidSeasonFolders(*c.SeasonFolders):
+		return res, ErrBadSeasonFolders
 	}
 	if c.EpisodeGroupID != nil && *c.EpisodeGroupID != "" {
 		if err := s.checkGroup(ctx, cur, *c.EpisodeGroupID); err != nil {
@@ -188,6 +193,9 @@ func (s *Service) Edit(ctx context.Context, titleID int64, c TitleChange, dryRun
 		}
 		if c.PackWindow != nil {
 			t.PackWindow = *c.PackWindow
+		}
+		if c.SeasonFolders != nil {
+			t.SeasonFolders = *c.SeasonFolders
 		}
 		if c.EpisodeGroupID != nil {
 			t.EpisodeGroupID = nil

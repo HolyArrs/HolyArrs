@@ -30,6 +30,9 @@ type seriesIn struct {
 	MonitorNewItems string `json:"monitorNewItems"`
 	RootFolderPath  string `json:"rootFolderPath"`
 	SeriesType      string `json:"seriesType"`
+	// SeasonFolder sets the show's own season folder choice when it
+	// differs from what the show has now (on add: the naming setting).
+	SeasonFolder *bool `json:"seasonFolder"`
 	// Tags are tag ids, as numbers or number text.
 	Tags       []looseID `json:"tags"`
 	AddOptions struct {
@@ -97,6 +100,16 @@ func (h *handler) addOneSeries(ctx context.Context, in seriesIn, by domain.Actor
 		NewSeasons: "all", EpisodeOrder: episodeOrder(in.SeriesType), SearchOnAdd: in.AddOptions.SearchForMissingEpisodes}
 	if strings.EqualFold(in.MonitorNewItems, "none") {
 		opt.NewSeasons = "none"
+	}
+	if in.SeasonFolder != nil {
+		// The naming setting's own value is no choice: the show follows it.
+		ns, err := mediafiles.ReadNaming(ctx, h.Store.Read())
+		if err != nil {
+			return 0, nil, err
+		}
+		if *in.SeasonFolder != ns.SeasonFolders {
+			opt.SeasonFolders = seasonFolderChoice(*in.SeasonFolder)
+		}
 	}
 	if given, noSearch := seasonPlan(in.AddOptions.Monitor, h.now(), &opt); given {
 		opt.SearchOnAdd = opt.SearchOnAdd && !noSearch
@@ -179,6 +192,14 @@ func (h *handler) putSeries(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusAccepted, s)
 }
 
+// seasonFolderChoice is a show's season folder choice for the old apps' switch.
+func seasonFolderChoice(on bool) string {
+	if on {
+		return mediafiles.SeasonFoldersOn
+	}
+	return mediafiles.SeasonFoldersOff
+}
+
 // putSeriesOne applies the changes in to one show. A refusal the app can show
 // comes back as a failure.
 func (h *handler) putSeriesOne(ctx context.Context, t mediafiles.Title, in seriesIn, by domain.Actor) (*failure, error) {
@@ -188,6 +209,17 @@ func (h *handler) putSeriesOne(ctx context.Context, t mediafiles.Title, in serie
 	}
 	if p := strings.ToLower(in.MonitorNewItems); (p == "all" || p == "none") && p != t.NewPartsPolicy {
 		c.NewSeasons = &p
+	}
+	if in.SeasonFolder != nil {
+		// A client sends back what it read: only a different value is a choice.
+		ns, err := mediafiles.ReadNaming(ctx, h.Store.Read())
+		if err != nil {
+			return nil, err
+		}
+		if *in.SeasonFolder != ns.ForShow(t).SeasonFolders {
+			v := seasonFolderChoice(*in.SeasonFolder)
+			c.SeasonFolders = &v
+		}
 	}
 	mains, err := h.mainVersions(ctx, []int64{t.ID})
 	if err != nil {

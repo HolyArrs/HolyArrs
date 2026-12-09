@@ -515,5 +515,9 @@
 	"library.deleted.deleteFailed": "Ekki tókst að eyða skránum",
 	"library.import.seasonsHave": "Þættir sem ég á, auk væntanlegra",
 	"library.import.seasonsHaveHelp": "Þættir sem þú átt þegar fá áfram betri afrit, auk alls sem fer í loftið frá og með deginum í dag. Ekki er leitað að gömlum þáttum sem vantar.",
-	"library.import.keepOff": "Þeir koma inn með „Halda uppfærðu“ af, eins og stillt er í <a>Sjálfgefið fyrir kvikmyndir og þætti</a>."
+	"library.import.keepOff": "Þeir koma inn með „Halda uppfærðu“ af, eins og stillt er í <a>Sjálfgefið fyrir kvikmyndir og þætti</a>.",
+	"library.report.seasonFolders.one": "Þáttaraðamöppum breytt á {n} titil",
+	"library.report.seasonFolders.many": "Þáttaraðamöppum breytt á {n} titla",
+	"library.report.seasonFolders.partOne": "Þáttaraðamöppum breytt á {ok} af {total} titli",
+	"library.report.seasonFolders.partMany": "Þáttaraðamöppum breytt á {ok} af {total} titlum"
 }

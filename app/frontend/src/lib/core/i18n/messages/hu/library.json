@@ -515,5 +515,9 @@
 	"library.deleted.deleteFailed": "A fájlokat nem sikerült törölni",
 	"library.import.seasonsHave": "Meglévő epizódok, plusz a jövőbeliek",
 	"library.import.seasonsHaveHelp": "A már meglévő epizódok továbbra is jobb példányt kapnak, és minden, ami mától kerül adásba. A hiányzó régi epizódokat nem keresi.",
-	"library.import.keepOff": "„Naprakészen tartás” kikapcsolva kerülnek be, ahogy a <a>Filmek és sorozatok alapbeállításai</a> részben be van állítva."
+	"library.import.keepOff": "„Naprakészen tartás” kikapcsolva kerülnek be, ahogy a <a>Filmek és sorozatok alapbeállításai</a> részben be van állítva.",
+	"library.report.seasonFolders.one": "Évadmappák módosítva {n} címen",
+	"library.report.seasonFolders.many": "Évadmappák módosítva {n} címen",
+	"library.report.seasonFolders.partOne": "Évadmappák módosítva {ok}/{total} címen",
+	"library.report.seasonFolders.partMany": "Évadmappák módosítva {ok}/{total} címen"
 }
