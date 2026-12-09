@@ -407,7 +407,8 @@ func planMusicAdopt(ctx context.Context, db Reader, artists metadata.ArtistProvi
 		if saveErr != nil {
 			return p, saveErr
 		}
-		found, tagged, err := musicArtistCandidates(ctx, artists, lf.Path, e.Name(), ns.MusicReadTags)
+		cands, err := musicArtistCandidates(ctx, artists, lf.Path, e.Name(), ns.MusicReadTags)
+		found := cands.found
 		if err != nil {
 			if ctx.Err() != nil {
 				return p, ctx.Err()
@@ -422,8 +423,8 @@ func planMusicAdopt(ctx context.Context, db Reader, artists metadata.ArtistProvi
 		var ms []AdoptMatch
 		for _, a := range found {
 			score := artistScore(e.Name(), a)
-			if tagged {
-				score = 1
+			if cands.tagged[a.MBID] {
+				score = 1 // the files' own tags name this artist
 			}
 			ms = append(ms, AdoptMatch{ID: "mbid:" + a.MBID, Name: a.Name, Score: score, Disambiguation: a.Disambiguation})
 		}
@@ -444,7 +445,7 @@ func planMusicAdopt(ctx context.Context, db Reader, artists metadata.ArtistProvi
 		}
 		mbid := strings.TrimPrefix(c.Match.ID, "mbid:")
 		a := found[0]
-		if !tagged {
+		if !cands.full {
 			a, err = mbRetry(ctx, func(ctx context.Context) (metadata.Artist, error) { return artists.Artist(ctx, mbid) })
 		}
 		if err != nil {
@@ -467,8 +468,7 @@ func planMusicAdopt(ctx context.Context, db Reader, artists metadata.ArtistProvi
 			}
 			refs = append(refs, r)
 		}
-		files := listAudio(lf.Path, e.Name(), maxArtistFiles)
-		dirs, loose := albumDirs(e.Name(), files)
+		files, dirs, loose := cands.listing(lf.Path, e.Name())
 		got, scores, second := matchAlbums(dirs, a.Name, refs)
 		for i, d := range dirs {
 			al := AdoptAlbum{Folder: d.name, Files: []AdoptTrackFile{}}
@@ -547,7 +547,7 @@ func planMusicAdopt(ctx context.Context, db Reader, artists metadata.ArtistProvi
 		if err != nil {
 			return p, err
 		}
-		close := len(ms) > 1 && ms[1].Score > c.Match.Score-0.1
+		close := len(ms) > 1 && ms[1].Score > c.Match.Score-0.1 && !cands.tagged[mbid] // a tagged artist is no close call
 		switch {
 		case inLib != 0:
 			c.Status, c.Why, c.TitleID = "in_library", "this artist is already in the Library in another folder", inLib

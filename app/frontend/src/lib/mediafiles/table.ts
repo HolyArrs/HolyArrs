@@ -35,6 +35,8 @@ export interface FilterState {
 	asker: string;
 	// Collection id, 0 for any.
 	series: number;
+	// Library folder assigned to any Version, 0 for any.
+	folder: number;
 	// Codec name, empty for any.
 	codec: string;
 	// Only titles that still miss subtitles.
@@ -58,6 +60,7 @@ export interface FilterCounts {
 	kept: Record<Kept, number>;
 	askers: Map<number, number>;
 	series: Map<number, number>;
+	folders: Map<number, number>;
 	codecs: Map<string, number>;
 	subs: number;
 	watched: number;
@@ -83,7 +86,7 @@ export const columnSort: Partial<Record<ColumnId, SortKey>> = {
 	release: 'release', runtime: 'runtime', network: 'network', rules: 'rules', latest: 'next', score: 'score'
 };
 
-export const noFilter: FilterState = { status: 'all', kept: 'any', asker: 'anyone', series: 0, codec: '', subs: false, watched: false };
+export const noFilter: FilterState = { status: 'all', kept: 'any', asker: 'anyone', series: 0, folder: 0, codec: '', subs: false, watched: false };
 
 // The label is the column's words in the current language at the time the columns are built.
 const col = (id: ColumnId, width: string, on: boolean, numeric = false): Column => ({ id, label: tr(`mediafiles.col.${id}`), width, on, numeric });
@@ -273,8 +276,19 @@ export function defaultSort(kind: LibKind | 'all'): { key: SortKey; dir: SortDir
 }
 
 // "skip" leaves one filter out, so its own counts show what picking it would give.
+// The folder choice kept for a shelf: none for people who cannot manage the Library or for a known folder of another kind; an unknown (removed) one stays so it can be cleared.
+export function folderFor(folder: number, kind: Kind, folders: { id: number; kind: string }[], canManage: boolean): number {
+	const k = folders.find((f) => f.id === folder)?.kind;
+	return canManage && !(k && kind !== 'all' && k !== (kind === 'artist' ? 'music' : kind)) ? folder : 0;
+}
+
+// The Versions of t in a Library folder, or undefined for any folder.
+function inFolder(t: TitleView, folder: number): Set<number> | undefined {
+	return folder ? new Set((t.versions ?? []).filter((v) => v.library_folder_id === folder).map((v) => v.id)) : undefined;
+}
+
 export function passes(t: TitleView, f: FilterState, ctx: FilterContext, skip?: keyof FilterState): boolean {
-	return (skip === 'status' || matches(t, f.status)) && passesOtherFilters(t, f, ctx, skip);
+	return (skip === 'status' || matches(t, f.status, inFolder(t, f.folder))) && passesOtherFilters(t, f, ctx, skip);
 }
 
 function passesOtherFilters(t: TitleView, f: FilterState, ctx: FilterContext, skip?: keyof FilterState): boolean {
@@ -284,6 +298,7 @@ function passesOtherFilters(t: TitleView, f: FilterState, ctx: FilterContext, sk
 		if (id === undefined || !ctx.askers(t).includes(id)) return false;
 	}
 	if (skip !== 'series' && f.series && ctx.seriesOf(t) !== f.series) return false;
+	if (skip !== 'folder' && f.folder && !t.versions?.some((v) => v.library_folder_id === f.folder)) return false;
 	if (skip !== 'codec' && f.codec && t.copy?.codec !== f.codec) return false;
 	if (skip !== 'subs' && f.subs && !ctx.subsMissing?.(t)) return false;
 	if (skip !== 'watched' && f.watched && ctx.watchedAnyone && !ctx.watchedAnyone(t)) return false;
@@ -291,13 +306,14 @@ function passesOtherFilters(t: TitleView, f: FilterState, ctx: FilterContext, sk
 }
 
 // How many titles of the kind shown have a status: what Search all missing and Search for better copies would search.
-export function statusCount(ts: TitleView[], kind: Kind, status: Filter, ctx: FilterContext): number {
-	return ts.filter((t) => ofKind(t, kind) && passes(t, { ...noFilter, status }, ctx)).length;
+export function statusCount(ts: TitleView[], kind: Kind, status: Filter, ctx: FilterContext, folder = 0): number {
+	return ts.filter((t) => ofKind(t, kind) && passes(t, { ...noFilter, status, folder }, ctx)).length;
 }
 
-// The body of POST /search/missing and /search/better: nothing searches every kind.
-export function bulkSearchBody(kind: Kind): { kind: LibKind } | undefined {
-	return kind === 'all' ? undefined : { kind };
+// The body of POST /search/missing and /search/better: nothing searches every kind; a Library folder keeps it to that folder's Versions.
+export function bulkSearchBody(kind: Kind, folder = 0): { kind?: LibKind; library_folder_id?: number } | undefined {
+	const body = { ...(kind === 'all' ? {} : { kind }), ...(folder > 0 ? { library_folder_id: folder } : {}) };
+	return Object.keys(body).length ? body : undefined;
 }
 
 export function filterCounts(ts: TitleView[], f: FilterState, ctx: FilterContext): FilterCounts {
@@ -306,12 +322,15 @@ export function filterCounts(ts: TitleView[], f: FilterState, ctx: FilterContext
 		kept: { any: 0, on: 0, off: 0 },
 		askers: new Map(),
 		series: new Map(),
+		folders: new Map(),
 		codecs: new Map(),
 		subs: 0,
 		watched: 0
 	};
 	for (const t of ts) {
-		const status = filterStatuses(t);
+		const status = filterStatuses(t, inFolder(t, f.folder));
+		// Each folder counts the titles whose Versions there match the status.
+		if (passesOtherFilters(t, f, ctx, 'folder')) for (const id of new Set((t.versions ?? []).map((v) => v.library_folder_id).filter((id) => Number.isSafeInteger(id) && id > 0))) if (matches(t, f.status, inFolder(t, id))) out.folders.set(id, (out.folders.get(id) ?? 0) + 1);
 		if (passesOtherFilters(t, f, ctx)) {
 			for (const [key] of filters) if (status[key]) out.status[key]++;
 		}
@@ -333,7 +352,7 @@ export function filterCounts(ts: TitleView[], f: FilterState, ctx: FilterContext
 }
 
 export function activeCount(f: FilterState): number {
-	return Number(f.status !== 'all') + Number(f.kept !== 'any') + Number(f.asker !== 'anyone') + Number(!!f.series) + Number(!!f.codec) + Number(!!f.subs) + Number(!!f.watched);
+	return Number(f.status !== 'all') + Number(f.kept !== 'any') + Number(f.asker !== 'anyone') + Number(!!f.series) + Number(!!f.codec) + Number(!!f.subs) + Number(!!f.watched) + Number(!!f.folder);
 }
 
 export function savedKey(member: number | undefined, kind: string): string {
@@ -344,7 +363,7 @@ export function savedKey(member: number | undefined, kind: string): string {
 export function loadSaved(member: number | undefined, kind: string, store: Pick<Storage, 'getItem'> | undefined = globalThis.localStorage): SavedFilter[] {
 	try {
 		const v = JSON.parse(store?.getItem(savedKey(member, kind)) ?? '[]');
-		return Array.isArray(v) ? v.filter((s) => s && typeof s.name === 'string' && s.filter).map((s) => ({ name: s.name.slice(0, 60), filter: { ...noFilter, ...s.filter }, ...(s.sort && typeof s.sort.key === 'string' && (s.sort.dir === 'asc' || s.sort.dir === 'desc') ? { sort: { key: s.sort.key, dir: s.sort.dir } } : {}) })) : [];
+		return Array.isArray(v) ? v.filter((s) => s && typeof s.name === 'string' && s.filter).map((s) => ({ name: s.name.slice(0, 60), filter: { ...noFilter, ...s.filter, folder: Number.isSafeInteger(s.filter.folder) && s.filter.folder > 0 ? s.filter.folder : 0 }, ...(s.sort && typeof s.sort.key === 'string' && (s.sort.dir === 'asc' || s.sort.dir === 'desc') ? { sort: { key: s.sort.key, dir: s.sort.dir } } : {}) })) : [];
 	} catch {
 		return [];
 	}

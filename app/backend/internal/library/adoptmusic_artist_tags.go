@@ -2,8 +2,6 @@ package library
 
 import (
 	"context"
-	"errors"
-	"io/fs"
 	"path/filepath"
 	"strings"
 
@@ -11,82 +9,135 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 )
 
-// musicArtistCandidates uses an exact tagged identity before a name search.
-// A tagged lookup returns the full artist so the album list is read once.
-func musicArtistCandidates(ctx context.Context, artists metadata.ArtistProvider, root, folder string, readTags bool) ([]metadata.Artist, bool, error) {
+// variousArtistsID is MusicBrainz's "Various Artists", which says nothing
+// about whose folder a compilation sits in.
+const variousArtistsID = "89ad4ac3-39f7-470e-963a-56509c546377"
+
+// maxTagSamples is how many files of an artist folder have their tags read:
+// one per album folder (and one loose file), so one odd album cannot decide.
+const maxTagSamples = 8
+
+// artistCandidates is what a music folder's artist lookup found.
+type artistCandidates struct {
+	found []metadata.Artist
+	// tagged holds the ids the files' tags vouch for: those candidates are sure.
+	tagged map[string]bool
+	// full: found[0] came from an id lookup and already holds its album list.
+	full bool
+	// The artist folder's audio files, when the tags were read.
+	files, loose []AdoptVideo
+	dirs         []albumDir
+}
+
+// listing is the artist folder's audio files: listed once, before the
+// lookup when tags are read, else only for a folder that matched.
+func (c artistCandidates) listing(root, folder string) ([]AdoptVideo, []albumDir, []AdoptVideo) {
+	if c.files == nil {
+		c.files = listAudio(root, folder, maxArtistFiles)
+		c.dirs, c.loose = albumDirs(folder, c.files)
+	}
+	return c.files, c.dirs, c.loose
+}
+
+// musicArtistCandidates looks the artist up by the id its files' tags agree
+// on, and otherwise by the folder name. An id MusicBrainz cannot answer for,
+// or tags that name two artists equally (a duet album), fall back to the name
+// search, where a result one of those ids names is sure.
+func musicArtistCandidates(ctx context.Context, artists metadata.ArtistProvider, root string, folder string, readTags bool) (artistCandidates, error) {
+	var ids []string
+	var c artistCandidates
 	if readTags {
-		id, err := musicFolderArtistID(ctx, root, folder)
-		if err != nil {
-			return nil, false, err
-		}
-		if id != "" {
-			a, err := mbRetry(ctx, func(ctx context.Context) (metadata.Artist, error) { return artists.Artist(ctx, id) })
-			if err != nil {
-				return nil, false, err
+		c.files = listAudio(root, folder, maxArtistFiles)
+		c.dirs, c.loose = albumDirs(folder, c.files)
+		ids = taggedArtistIDs(ctx, root, c.dirs, c.loose)
+		if len(ids) == 1 {
+			a, err := mbRetry(ctx, func(ctx context.Context) (metadata.Artist, error) { return artists.Artist(ctx, ids[0]) })
+			if err == nil {
+				c.found, c.tagged, c.full = []metadata.Artist{a}, map[string]bool{a.MBID: true}, true
+				return c, nil
 			}
-			return []metadata.Artist{a}, true, nil
+			// A server that is down is scanned again later; any other failure
+			// (an id MusicBrainz dropped) leaves it to the name search.
+			if ctx.Err() != nil || MetadataDown(err) {
+				return artistCandidates{}, err
+			}
+			ids = nil
 		}
 	}
 	found, err := mbRetry(ctx, func(ctx context.Context) ([]metadata.Artist, error) { return artists.SearchArtists(ctx, folder) })
-	return found, false, err
+	if err != nil {
+		return artistCandidates{}, err
+	}
+	// A tied id only counts when its name also fits the folder: exactly one may.
+	c.found = found
+	for _, a := range found {
+		for _, id := range ids {
+			if strings.EqualFold(a.MBID, id) && artistScore(folder, a) >= MatchUnsure {
+				if c.tagged != nil {
+					c.tagged = nil
+					return c, nil
+				}
+				c.tagged = map[string]bool{a.MBID: true}
+			}
+		}
+	}
+	return c, nil
 }
 
-// Only two regular audio files are sampled. The intersection keeps a shared
-// artist when a track also credits a guest, without relying on credit order.
-func musicFolderArtistID(ctx context.Context, root, folder string) (string, error) {
-	var common map[string]bool
-	read := 0
-	base := filepath.Join(root, folder)
-	err := filepath.WalkDir(base, func(p string, e fs.DirEntry, err error) error {
+// taggedArtistIDs reads the biggest file of each album folder (and one loose
+// file), at most maxTagSamples. Each file votes for its album artist ids, or
+// its track artist ids without them; Various Artists does not vote. One id
+// with more than half the votes is returned alone; otherwise the ids sharing
+// the top count (several for a duet album), or none.
+func taggedArtistIDs(ctx context.Context, root string, dirs []albumDir, loose []AdoptVideo) []string {
+	var sample []AdoptVideo
+	for _, d := range dirs {
+		if len(d.files) > 0 {
+			sample = append(sample, d.files[0])
+		}
+	}
+	if len(loose) > 0 {
+		sample = append(sample, loose[0])
+	}
+	if len(sample) > maxTagSamples {
+		sample = sample[:maxTagSamples]
+	}
+	votes := map[string]int{}
+	voters := 0
+	for _, f := range sample {
 		if ctx.Err() != nil {
-			return ctx.Err()
+			return nil
 		}
+		tg, err := importer.ReadFileTags(filepath.Join(root, filepath.FromSlash(f.Path)))
 		if err != nil {
-			return nil
+			continue
 		}
-		if e.IsDir() {
-			rel, _ := filepath.Rel(base, p)
-			if p != base && (strings.HasPrefix(e.Name(), ".") || NasSystemDir(e.Name()) || strings.Count(rel, string(filepath.Separator)) >= maxScanDepth) {
-				return filepath.SkipDir
-			}
-			return nil
+		list := tg.AlbumArtistID
+		if list == "" {
+			list = tg.ArtistID
 		}
-		if !e.Type().IsRegular() || importer.IsAppleDouble(e.Name()) || !importer.IsAudio(filepath.Ext(p)) {
-			return nil
-		}
-		read++
-		tg, tagErr := importer.ReadFileTags(p)
-		if tagErr == nil && tg.ArtistID != "" {
-			ids := map[string]bool{}
-			for _, id := range strings.Fields(tg.ArtistID) {
-				ids[id] = true
-			}
-			if common == nil {
-				common = ids
-			} else {
-				for id := range common {
-					if !ids[id] {
-						delete(common, id)
-					}
-				}
+		voted := false
+		for _, id := range strings.Fields(list) {
+			if id != variousArtistsID {
+				votes[id]++
+				voted = true
 			}
 		}
-		if read == 2 {
-			return fs.SkipAll
+		if voted {
+			voters++
 		}
+	}
+	top, best := []string(nil), 0
+	for id, n := range votes {
+		switch {
+		case n > best:
+			top, best = []string{id}, n
+		case n == best:
+			top = append(top, id)
+		}
+	}
+	if best*2 <= voters {
 		return nil
-	})
-	if err != nil {
-		return "", err
 	}
-	if common == nil {
-		return "", nil
-	}
-	if len(common) != 1 {
-		return "", errors.New("the sampled audio files identify different artists; pick one by hand")
-	}
-	for id := range common {
-		return id, nil
-	}
-	return "", nil
+	return top
 }

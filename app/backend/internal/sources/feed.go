@@ -290,7 +290,12 @@ func (s *Searcher) HandleFeed(ctx context.Context, r *jobs.Run) error {
 			chosen, held, stored = chosen+c1, held+h1, stored+n
 			continue
 		}
+		judgedMovie := false
 		for _, c := range ctxs[titleID] {
+			if !mediafiles.SlotKept(c.sl, c.it.KeepUpToDate, c.ver.KeepUpToDate) {
+				continue
+			}
+			judgedMovie = true
 			cands := copyTakes(c, fs)
 			for k := range cands {
 				if id := storedID[keyOf(cands[k])]; id > 0 {
@@ -351,6 +356,11 @@ func (s *Searcher) HandleFeed(ctx context.Context, r *jobs.Run) error {
 				held++
 				s.addEvent(ctx, by, &jobID, c.ti.ID, c.sl.ID, EventReleaseHeld, "Feed check holding "+name, noted(map[string]any{"release_id": ids[w]}, c.note))
 				s.publish("slot", map[string]any{"id": c.sl.ID, "state": mediafiles.SlotHeld, "reason": "holding " + name})
+			}
+		}
+		if !judgedMovie {
+			for _, f := range fs {
+				drops.add(f.src, f.item.Title, dropNotKept)
 			}
 		}
 	}
@@ -445,7 +455,9 @@ func (s *Searcher) HandleSearchMissing(ctx context.Context, r *jobs.Run) error {
 	only, _ := r.Job.Params["kind"].(string)
 
 	// The shows and music switches apply to nightly and bulk searches. A search kept to one Title always covers its shows and music.
-	filter := missingFilter{States: states, Only: only, TitleID: int64(titleID)}
+	// A bulk search may also be kept to one Library folder, as the Library's folder filter shows it.
+	folder, _ := r.Job.Params["library_folder_id"].(float64)
+	filter := missingFilter{States: states, Only: only, TitleID: int64(titleID), Folder: int64(folder)}
 	shows := titleID > 0 || Setting(ctx, db, SettingMissingShows) != "false"
 	music := titleID > 0 || Setting(ctx, db, SettingMissingMusic) != "false"
 

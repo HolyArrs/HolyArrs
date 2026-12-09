@@ -8,6 +8,8 @@
 	"subtitles.from.default": "les langues par défaut",
 	"subtitles.from.episode": "défini pour cet épisode",
 	"subtitles.from.movie": "défini pour ce film",
+	"subtitles.from.offMovies": "recherche désactivée pour les films",
+	"subtitles.from.offShows": "recherche désactivée pour les séries",
 	"subtitles.from.show": "défini pour cette série",
 	"subtitles.from.version": "défini pour cette version",
 	"subtitles.hi.either": "Peu importe",

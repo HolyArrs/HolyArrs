@@ -27,9 +27,9 @@ Lab Lanterns/Lab Lanterns - Night Ferry (2022)/01 - Fog.mp3
 5. Tick the artists you want and press **Adopt**.
    You should see each artist in your Library with its files filled in.
 
-With **Read music file tags to help match artists and tracks** enabled in **Settings > Naming and files > Music names**, the scan samples up to two audio files per artist folder. If their `MUSICBRAINZ_ARTISTID` tags identify one artist, it uses that ID before searching by folder name. This can tell artists with the same name apart, even when the folder name differs from the artist's name.
+With **Use music file tags to match artists and tracks** turned on in **Settings > Naming and files > Music names**, the scan reads one audio file from each album folder of an artist folder (eight at most). Each file names its album artist's MusicBrainz ID (`MUSICBRAINZ_ALBUMARTISTID`), or its track artist's ID when it has none. When more than half of the files name the same artist, that artist is picked directly, even if another artist has the same name or the folder is named something else.
 
-Missing or malformed IDs and unreadable tags fall back to name matching. If sampled IDs conflict or still identify several artists, the folder stays under **Not matched** for you to look up by hand. A tagged ID that MusicBrainz cannot resolve also needs a manual choice; a temporary server failure asks you to scan again later. Hidden folders and links are not sampled, and files are never changed by reading tags. The sample does not check every file in the folder.
+Various Artists compilations and files without IDs don't count. When the files disagree, or the ID they agree on is one MusicBrainz no longer knows, the folder name decides as before; for a duet album the artist whose name fits the folder is picked. If the server that HolyArrs gets details from is down, scan again later. Tags are only read, never changed.
 
 Album folders named "Album (Year)", "Year - Album" and "Artist - Album (Year)" all match. HolyArrs picks the pressing whose track count matches your files. If that is not the usual pressing, the album's History says so.
 
