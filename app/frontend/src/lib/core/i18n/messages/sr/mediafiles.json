@@ -720,5 +720,7 @@
 	"mediafiles.storage.order": "Редослед",
 	"mediafiles.storage.orderHint": "Редом узима фасцикле овим редоследом; он одлучује и код изједначења.",
 	"mediafiles.storage.up": "Горе",
-	"mediafiles.storage.down": "Доле"
+	"mediafiles.storage.down": "Доле",
+	"mediafiles.copies.heading": "Копије",
+	"mediafiles.copies.moreThanOne": "Више од једне копије"
 }

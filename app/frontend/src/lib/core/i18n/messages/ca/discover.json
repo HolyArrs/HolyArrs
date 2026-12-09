@@ -814,5 +814,16 @@
 	"discover.titleOwned.downloaded": "Baixat",
 	"discover.titleLibrary.leftInDownloader": "Els fitxers es queden al gestor de baixades.",
 	"discover.titleLibrary.leftInDownloaderShort": "Baixat · deixat al gestor de baixades",
-	"discover.titleLibrary.onItsWayDownloader": "Baixant al gestor de baixades"
+	"discover.titleLibrary.onItsWayDownloader": "Baixant al gestor de baixades",
+	"discover.leftovers.reason.extra": "Un extra, com un tràiler",
+	"discover.leftovers.copyOfMovie": "Una altra còpia d'aquesta pel·lícula",
+	"discover.leftovers.copyOfEpisode": "Una altra còpia de {ep}",
+	"discover.leftovers.copiesOne": "1 còpia extra",
+	"discover.leftovers.copiesOther": "{n} còpies extra",
+	"discover.leftovers.delete": "Suprimeix",
+	"discover.leftovers.deleteTitle": "Vols suprimir aquesta còpia?",
+	"discover.leftovers.deleteBody": "Va a Suprimits recentment. El fitxer que mires es queda.",
+	"discover.leftovers.deleteCopy": "Suprimeix la còpia",
+	"discover.leftovers.copyDeleted": "Còpia suprimida",
+	"discover.leftovers.deleteFailed": "No s'ha pogut suprimir la còpia"
 }

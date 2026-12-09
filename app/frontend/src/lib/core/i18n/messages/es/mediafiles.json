@@ -720,5 +720,7 @@
 	"mediafiles.storage.order": "Orden",
 	"mediafiles.storage.orderHint": "Por turnos toma las carpetas en este orden; también desempata.",
 	"mediafiles.storage.up": "Subir",
-	"mediafiles.storage.down": "Bajar"
+	"mediafiles.storage.down": "Bajar",
+	"mediafiles.copies.heading": "Copias",
+	"mediafiles.copies.moreThanOne": "Más de una copia"
 }

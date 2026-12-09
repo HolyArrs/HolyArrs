@@ -720,5 +720,7 @@
 	"mediafiles.storage.order": "Thứ tự",
 	"mediafiles.storage.orderHint": "Lần lượt lấy các thư mục theo thứ tự này; thứ tự này cũng phân định khi bằng nhau.",
 	"mediafiles.storage.up": "Lên",
-	"mediafiles.storage.down": "Xuống"
+	"mediafiles.storage.down": "Xuống",
+	"mediafiles.copies.heading": "Bản sao",
+	"mediafiles.copies.moreThanOne": "Nhiều hơn một bản"
 }

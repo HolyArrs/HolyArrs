@@ -814,5 +814,16 @@
 	"discover.titleOwned.downloaded": "Завантажено",
 	"discover.titleLibrary.leftInDownloader": "Файли лишаються в завантажувачі.",
 	"discover.titleLibrary.leftInDownloaderShort": "Завантажено · лишилося в завантажувачі",
-	"discover.titleLibrary.onItsWayDownloader": "Завантажується в завантажувачі"
+	"discover.titleLibrary.onItsWayDownloader": "Завантажується в завантажувачі",
+	"discover.leftovers.reason.extra": "Додатковий матеріал, як-от трейлер",
+	"discover.leftovers.copyOfMovie": "Ще одна копія цього фільму",
+	"discover.leftovers.copyOfEpisode": "Ще одна копія {ep}",
+	"discover.leftovers.copiesOne": "1 зайва копія",
+	"discover.leftovers.copiesOther": "Зайвих копій: {n}",
+	"discover.leftovers.delete": "Видалити",
+	"discover.leftovers.deleteTitle": "Видалити цю копію?",
+	"discover.leftovers.deleteBody": "Потрапить до «Нещодавно видалених». Файл, який ви дивитеся, залишиться.",
+	"discover.leftovers.deleteCopy": "Видалити копію",
+	"discover.leftovers.copyDeleted": "Копію видалено",
+	"discover.leftovers.deleteFailed": "Не вдалося видалити копію"
 }

@@ -814,5 +814,16 @@
 	"discover.titleOwned.downloaded": "Lastet ned",
 	"discover.titleLibrary.leftInDownloader": "Filene blir i nedlasteren.",
 	"discover.titleLibrary.leftInDownloaderShort": "Lastet ned · ligger i nedlasteren",
-	"discover.titleLibrary.onItsWayDownloader": "Lastes ned i nedlasteren"
+	"discover.titleLibrary.onItsWayDownloader": "Lastes ned i nedlasteren",
+	"discover.leftovers.reason.extra": "Et ekstramateriale, f.eks. en trailer",
+	"discover.leftovers.copyOfMovie": "En annen kopi av denne filmen",
+	"discover.leftovers.copyOfEpisode": "En annen kopi av {ep}",
+	"discover.leftovers.copiesOne": "1 ekstra kopi",
+	"discover.leftovers.copiesOther": "{n} ekstra kopier",
+	"discover.leftovers.delete": "Slett",
+	"discover.leftovers.deleteTitle": "Slette denne kopien?",
+	"discover.leftovers.deleteBody": "Går til Nylig slettet. Filen du ser på, blir værende.",
+	"discover.leftovers.deleteCopy": "Slett kopi",
+	"discover.leftovers.copyDeleted": "Kopi slettet",
+	"discover.leftovers.deleteFailed": "Kunne ikke slette kopien"
 }

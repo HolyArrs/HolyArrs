@@ -814,5 +814,16 @@
 	"discover.titleOwned.downloaded": "Heruntergeladen",
 	"discover.titleLibrary.leftInDownloader": "Die Dateien bleiben im Downloader.",
 	"discover.titleLibrary.leftInDownloaderShort": "Heruntergeladen · liegt im Downloader",
-	"discover.titleLibrary.onItsWayDownloader": "Lädt im Downloader herunter"
+	"discover.titleLibrary.onItsWayDownloader": "Lädt im Downloader herunter",
+	"discover.leftovers.reason.extra": "Ein Extra, etwa ein Trailer",
+	"discover.leftovers.copyOfMovie": "Eine weitere Kopie dieses Films",
+	"discover.leftovers.copyOfEpisode": "Eine weitere Kopie von {ep}",
+	"discover.leftovers.copiesOne": "1 zusätzliche Kopie",
+	"discover.leftovers.copiesOther": "{n} zusätzliche Kopien",
+	"discover.leftovers.delete": "Löschen",
+	"discover.leftovers.deleteTitle": "Diese Kopie löschen?",
+	"discover.leftovers.deleteBody": "Kommt in Zuletzt gelöscht. Die Datei, die du schaust, bleibt.",
+	"discover.leftovers.deleteCopy": "Kopie löschen",
+	"discover.leftovers.copyDeleted": "Kopie gelöscht",
+	"discover.leftovers.deleteFailed": "Kopie konnte nicht gelöscht werden"
 }

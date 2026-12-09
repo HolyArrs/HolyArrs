@@ -720,5 +720,7 @@
 	"mediafiles.storage.order": "Röð",
 	"mediafiles.storage.orderHint": "Til skiptis tekur möppurnar í þessari röð; hún sker líka úr við jafntefli.",
 	"mediafiles.storage.up": "Upp",
-	"mediafiles.storage.down": "Niður"
+	"mediafiles.storage.down": "Niður",
+	"mediafiles.copies.heading": "Afrit",
+	"mediafiles.copies.moreThanOne": "Fleiri en eitt afrit"
 }

@@ -814,5 +814,16 @@
 	"discover.titleOwned.downloaded": "Pobrano",
 	"discover.titleLibrary.leftInDownloader": "Pliki zostają w Downloaderze.",
 	"discover.titleLibrary.leftInDownloaderShort": "Pobrano · zostawiono w Downloaderze",
-	"discover.titleLibrary.onItsWayDownloader": "Pobieranie w Downloaderze"
+	"discover.titleLibrary.onItsWayDownloader": "Pobieranie w Downloaderze",
+	"discover.leftovers.reason.extra": "Dodatek, np. zwiastun",
+	"discover.leftovers.copyOfMovie": "Kolejna kopia tego filmu",
+	"discover.leftovers.copyOfEpisode": "Kolejna kopia {ep}",
+	"discover.leftovers.copiesOne": "1 dodatkowa kopia",
+	"discover.leftovers.copiesOther": "Dodatkowe kopie: {n}",
+	"discover.leftovers.delete": "Usuń",
+	"discover.leftovers.deleteTitle": "Usunąć tę kopię?",
+	"discover.leftovers.deleteBody": "Trafia do Ostatnio usuniętych. Plik, który oglądasz, zostaje.",
+	"discover.leftovers.deleteCopy": "Usuń kopię",
+	"discover.leftovers.copyDeleted": "Kopia usunięta",
+	"discover.leftovers.deleteFailed": "Nie udało się usunąć kopii"
 }

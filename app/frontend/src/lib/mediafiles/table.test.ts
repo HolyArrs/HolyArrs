@@ -170,6 +170,21 @@ describe('filter counts', () => {
 		expect(films.filter((t) => passes(t, { ...noFilter, watched: true }, ctx)).length).toBe(2);
 		expect(activeCount({ ...noFilter, watched: true })).toBe(1);
 	});
+	it('filters titles with more than one copy: extra copies found, or files in two Versions', () => {
+		const slot = (version_id: number, state = 'present') => ({ id: version_id, version_id, state: 'in_library', file: { ID: version_id, State: state } }) as unknown as TitleView['slots'][number];
+		const films = [
+			movie(30, 'Extra copy', { extra_copies: 2 }),
+			movie(31, 'Two Versions', { slots: [slot(1), slot(2)] }),
+			movie(32, 'One copy', { slots: [slot(1)] }),
+			movie(33, 'Second gone', { slots: [slot(1), slot(2, 'missing')] })
+		];
+		expect(films.filter((t) => passes(t, { ...noFilter, copies: true }, ctx)).map((t) => t.id)).toEqual([30, 31]);
+		expect(filterCounts(films, noFilter, ctx).copies).toBe(2);
+		expect(activeCount({ ...noFilter, copies: true })).toBe(1);
+		expect(sameFilter({ ...noFilter, copies: true }, noFilter)).toBe(false);
+		expect(readFilter(new URLSearchParams('kind=movie&copies=1')).copies).toBe(true);
+		expect(readFilter(new URLSearchParams('kind=artist&copies=1')).copies).toBe(false);
+	});
 });
 
 describe('Library folder filters', () => {
@@ -291,7 +306,7 @@ describe('saved filters', () => {
 	it('round-trip per member and library, filling choices added later', () => {
 		const store = memory();
 		saveSaved(3, 'show', [{ name: 'Missing, kept', filter: { ...noFilter, status: 'missing', kept: 'on' } }], store);
-		expect(loadSaved(3, 'show', store)).toEqual([{ name: 'Missing, kept', filter: { status: 'missing', kept: 'on', asker: 'anyone', series: 0, folder: 0, codec: '', resolution: 0, subs: false, watched: false } }]);
+		expect(loadSaved(3, 'show', store)).toEqual([{ name: 'Missing, kept', filter: { status: 'missing', kept: 'on', asker: 'anyone', series: 0, folder: 0, codec: '', resolution: 0, subs: false, watched: false, copies: false } }]);
 		expect(loadSaved(3, 'movie', store)).toEqual([]);
 		store.setItem('holyarrs.library-filters.3.movie', JSON.stringify([{ name: 'Old', filter: { status: 'have' } }, { bad: 1 }]));
 		expect(loadSaved(3, 'movie', store)).toEqual([{ name: 'Old', filter: { ...noFilter, status: 'have' } }]);

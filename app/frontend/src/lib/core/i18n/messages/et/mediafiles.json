@@ -720,5 +720,7 @@
 	"mediafiles.storage.order": "Järjekord",
 	"mediafiles.storage.orderHint": "Kordamööda võtab kaustad selles järjekorras; see otsustab ka viigi.",
 	"mediafiles.storage.up": "Üles",
-	"mediafiles.storage.down": "Alla"
+	"mediafiles.storage.down": "Alla",
+	"mediafiles.copies.heading": "Koopiad",
+	"mediafiles.copies.moreThanOne": "Rohkem kui üks koopia"
 }

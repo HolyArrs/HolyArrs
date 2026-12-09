@@ -720,5 +720,7 @@
 	"mediafiles.storage.order": "الترتيب",
 	"mediafiles.storage.orderHint": "يأخذ التناوب المجلدات بهذا الترتيب، ويحسم به التعادل أيضًا.",
 	"mediafiles.storage.up": "لأعلى",
-	"mediafiles.storage.down": "لأسفل"
+	"mediafiles.storage.down": "لأسفل",
+	"mediafiles.copies.heading": "النسخ",
+	"mediafiles.copies.moreThanOne": "أكثر من نسخة"
 }

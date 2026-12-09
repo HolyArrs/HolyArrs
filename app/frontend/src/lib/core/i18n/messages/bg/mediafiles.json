@@ -720,5 +720,7 @@
 	"mediafiles.storage.order": "Ред",
 	"mediafiles.storage.orderHint": "Поред взема папките в този ред; той решава и при равенство.",
 	"mediafiles.storage.up": "Нагоре",
-	"mediafiles.storage.down": "Надолу"
+	"mediafiles.storage.down": "Надолу",
+	"mediafiles.copies.heading": "Копия",
+	"mediafiles.copies.moreThanOne": "Повече от едно копие"
 }

@@ -814,5 +814,16 @@
 	"discover.titleOwned.downloaded": "הורד",
 	"discover.titleLibrary.leftInDownloader": "הקבצים נשארים במוריד.",
 	"discover.titleLibrary.leftInDownloaderShort": "הורד · נשאר במוריד",
-	"discover.titleLibrary.onItsWayDownloader": "בהורדה במוריד"
+	"discover.titleLibrary.onItsWayDownloader": "בהורדה במוריד",
+	"discover.leftovers.reason.extra": "תוספת, כמו טריילר",
+	"discover.leftovers.copyOfMovie": "עותק נוסף של הסרט הזה",
+	"discover.leftovers.copyOfEpisode": "עותק נוסף של {ep}",
+	"discover.leftovers.copiesOne": "עותק נוסף אחד",
+	"discover.leftovers.copiesOther": "{n} עותקים נוספים",
+	"discover.leftovers.delete": "מחיקה",
+	"discover.leftovers.deleteTitle": "למחוק את העותק הזה?",
+	"discover.leftovers.deleteBody": "עובר אל 'נמחקו לאחרונה'. הקובץ שאתם צופים בו נשאר.",
+	"discover.leftovers.deleteCopy": "מחיקת העותק",
+	"discover.leftovers.copyDeleted": "העותק נמחק",
+	"discover.leftovers.deleteFailed": "לא ניתן היה למחוק את העותק"
 }

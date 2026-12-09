@@ -814,5 +814,16 @@
 	"discover.titleOwned.downloaded": "Преузето",
 	"discover.titleLibrary.leftInDownloader": "Датотеке остају у преузимачу.",
 	"discover.titleLibrary.leftInDownloaderShort": "Преузето · остављено у преузимачу",
-	"discover.titleLibrary.onItsWayDownloader": "Преузима се у преузимачу"
+	"discover.titleLibrary.onItsWayDownloader": "Преузима се у преузимачу",
+	"discover.leftovers.reason.extra": "Додатак, попут трејлера",
+	"discover.leftovers.copyOfMovie": "Још једна копија овог филма",
+	"discover.leftovers.copyOfEpisode": "Још једна копија {ep}",
+	"discover.leftovers.copiesOne": "1 додатна копија",
+	"discover.leftovers.copiesOther": "Додатне копије: {n}",
+	"discover.leftovers.delete": "Избриши",
+	"discover.leftovers.deleteTitle": "Избрисати ову копију?",
+	"discover.leftovers.deleteBody": "Иде у Недавно избрисано. Датотека коју гледате остаје.",
+	"discover.leftovers.deleteCopy": "Избриши копију",
+	"discover.leftovers.copyDeleted": "Копија избрисана",
+	"discover.leftovers.deleteFailed": "Копију није могуће избрисати"
 }

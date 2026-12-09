@@ -814,5 +814,16 @@
 	"discover.titleOwned.downloaded": "Staženo",
 	"discover.titleLibrary.leftInDownloader": "Soubory zůstávají ve stahovači.",
 	"discover.titleLibrary.leftInDownloaderShort": "Staženo · ponecháno ve stahovači",
-	"discover.titleLibrary.onItsWayDownloader": "Stahuje se ve stahovači"
+	"discover.titleLibrary.onItsWayDownloader": "Stahuje se ve stahovači",
+	"discover.leftovers.reason.extra": "Bonus, například trailer",
+	"discover.leftovers.copyOfMovie": "Další kopie tohoto filmu",
+	"discover.leftovers.copyOfEpisode": "Další kopie {ep}",
+	"discover.leftovers.copiesOne": "1 kopie navíc",
+	"discover.leftovers.copiesOther": "Kopie navíc: {n}",
+	"discover.leftovers.delete": "Smazat",
+	"discover.leftovers.deleteTitle": "Smazat tuto kopii?",
+	"discover.leftovers.deleteBody": "Přesune se do Nedávno smazaných. Soubor, který sledujete, zůstane.",
+	"discover.leftovers.deleteCopy": "Smazat kopii",
+	"discover.leftovers.copyDeleted": "Kopie smazána",
+	"discover.leftovers.deleteFailed": "Kopii se nepodařilo smazat"
 }

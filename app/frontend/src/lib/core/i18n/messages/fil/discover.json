@@ -814,5 +814,16 @@
 	"discover.titleOwned.downloaded": "Na-download na",
 	"discover.titleLibrary.leftInDownloader": "Nananatili ang mga file sa Downloader.",
 	"discover.titleLibrary.leftInDownloaderShort": "Na-download na · nasa Downloader",
-	"discover.titleLibrary.onItsWayDownloader": "Dina-download sa Downloader"
+	"discover.titleLibrary.onItsWayDownloader": "Dina-download sa Downloader",
+	"discover.leftovers.reason.extra": "Isang extra, tulad ng trailer",
+	"discover.leftovers.copyOfMovie": "Isa pang kopya ng pelikulang ito",
+	"discover.leftovers.copyOfEpisode": "Isa pang kopya ng {ep}",
+	"discover.leftovers.copiesOne": "1 dagdag na kopya",
+	"discover.leftovers.copiesOther": "{n} dagdag na kopya",
+	"discover.leftovers.delete": "Burahin",
+	"discover.leftovers.deleteTitle": "Burahin ang kopyang ito?",
+	"discover.leftovers.deleteBody": "Mapupunta sa Kamakailang binura. Mananatili ang file na pinapanood mo.",
+	"discover.leftovers.deleteCopy": "Burahin ang kopya",
+	"discover.leftovers.copyDeleted": "Nabura ang kopya",
+	"discover.leftovers.deleteFailed": "Hindi mabura ang kopya"
 }

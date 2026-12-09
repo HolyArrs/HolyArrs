@@ -720,5 +720,7 @@
 	"mediafiles.storage.order": "Σειρά",
 	"mediafiles.storage.orderHint": "Η εκ περιτροπής παίρνει τους φακέλους με αυτή τη σειρά· αυτή κρίνει και τις ισοπαλίες.",
 	"mediafiles.storage.up": "Πάνω",
-	"mediafiles.storage.down": "Κάτω"
+	"mediafiles.storage.down": "Κάτω",
+	"mediafiles.copies.heading": "Αντίγραφα",
+	"mediafiles.copies.moreThanOne": "Πάνω από ένα αντίγραφο"
 }

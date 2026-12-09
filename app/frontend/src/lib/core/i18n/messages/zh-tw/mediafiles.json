@@ -720,5 +720,7 @@
 	"mediafiles.storage.order": "順序",
 	"mediafiles.storage.orderHint": "輪流時依此順序使用資料夾，相同時也依此順序決定。",
 	"mediafiles.storage.up": "上移",
-	"mediafiles.storage.down": "下移"
+	"mediafiles.storage.down": "下移",
+	"mediafiles.copies.heading": "副本",
+	"mediafiles.copies.moreThanOne": "不只一個副本"
 }

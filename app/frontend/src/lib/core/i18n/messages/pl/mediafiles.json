@@ -720,5 +720,7 @@
 	"mediafiles.storage.order": "Kolejność",
 	"mediafiles.storage.orderHint": "Po kolei bierze foldery w tej kolejności; rozstrzyga też remisy.",
 	"mediafiles.storage.up": "W górę",
-	"mediafiles.storage.down": "W dół"
+	"mediafiles.storage.down": "W dół",
+	"mediafiles.copies.heading": "Kopie",
+	"mediafiles.copies.moreThanOne": "Więcej niż jedna kopia"
 }

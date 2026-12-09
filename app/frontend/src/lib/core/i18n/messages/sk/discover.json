@@ -814,5 +814,16 @@
 	"discover.titleOwned.downloaded": "Stiahnuté",
 	"discover.titleLibrary.leftInDownloader": "Súbory zostávajú v sťahovači.",
 	"discover.titleLibrary.leftInDownloaderShort": "Stiahnuté · ponechané v sťahovači",
-	"discover.titleLibrary.onItsWayDownloader": "Sťahuje sa v sťahovači"
+	"discover.titleLibrary.onItsWayDownloader": "Sťahuje sa v sťahovači",
+	"discover.leftovers.reason.extra": "Bonus, napríklad trailer",
+	"discover.leftovers.copyOfMovie": "Ďalšia kópia tohto filmu",
+	"discover.leftovers.copyOfEpisode": "Ďalšia kópia {ep}",
+	"discover.leftovers.copiesOne": "1 kópia navyše",
+	"discover.leftovers.copiesOther": "Kópie navyše: {n}",
+	"discover.leftovers.delete": "Odstrániť",
+	"discover.leftovers.deleteTitle": "Odstrániť túto kópiu?",
+	"discover.leftovers.deleteBody": "Presunie sa do Nedávno odstránených. Súbor, ktorý sledujete, zostane.",
+	"discover.leftovers.deleteCopy": "Odstrániť kópiu",
+	"discover.leftovers.copyDeleted": "Kópia odstránená",
+	"discover.leftovers.deleteFailed": "Kópiu sa nepodarilo odstrániť"
 }

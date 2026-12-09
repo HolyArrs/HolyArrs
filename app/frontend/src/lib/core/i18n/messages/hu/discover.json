@@ -814,5 +814,16 @@
 	"discover.titleOwned.downloaded": "Letöltve",
 	"discover.titleLibrary.leftInDownloader": "A fájlok a letöltőben maradnak.",
 	"discover.titleLibrary.leftInDownloaderShort": "Letöltve · a letöltőben maradt",
-	"discover.titleLibrary.onItsWayDownloader": "Letöltés a letöltőben"
+	"discover.titleLibrary.onItsWayDownloader": "Letöltés a letöltőben",
+	"discover.leftovers.reason.extra": "Extra, például előzetes",
+	"discover.leftovers.copyOfMovie": "A film egy másik másolata",
+	"discover.leftovers.copyOfEpisode": "{ep} egy másik másolata",
+	"discover.leftovers.copiesOne": "1 extra másolat",
+	"discover.leftovers.copiesOther": "{n} extra másolat",
+	"discover.leftovers.delete": "Törlés",
+	"discover.leftovers.deleteTitle": "Törlöd ezt a másolatot?",
+	"discover.leftovers.deleteBody": "A Nemrég törölt közé kerül. A fájl, amit nézel, megmarad.",
+	"discover.leftovers.deleteCopy": "Másolat törlése",
+	"discover.leftovers.copyDeleted": "Másolat törölve",
+	"discover.leftovers.deleteFailed": "Nem sikerült törölni a másolatot"
 }

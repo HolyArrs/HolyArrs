@@ -720,5 +720,7 @@
 	"mediafiles.storage.order": "Ordre",
 	"mediafiles.storage.orderHint": "Per torns agafa les carpetes en aquest ordre; també desempata.",
 	"mediafiles.storage.up": "Amunt",
-	"mediafiles.storage.down": "Avall"
+	"mediafiles.storage.down": "Avall",
+	"mediafiles.copies.heading": "Còpies",
+	"mediafiles.copies.moreThanOne": "Més d'una còpia"
 }

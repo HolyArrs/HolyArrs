@@ -720,5 +720,7 @@
 	"mediafiles.storage.order": "Rekkefølge",
 	"mediafiles.storage.orderHint": "Etter tur tar mappene i denne rekkefølgen; den avgjør også likt.",
 	"mediafiles.storage.up": "Opp",
-	"mediafiles.storage.down": "Ned"
+	"mediafiles.storage.down": "Ned",
+	"mediafiles.copies.heading": "Kopier",
+	"mediafiles.copies.moreThanOne": "Mer enn én kopi"
 }

@@ -720,5 +720,7 @@
 	"mediafiles.storage.order": "Tvarka",
 	"mediafiles.storage.orderHint": "Paeiliui ima aplankus šia tvarka; ji sprendžia ir lygiųjų atveju.",
 	"mediafiles.storage.up": "Aukštyn",
-	"mediafiles.storage.down": "Žemyn"
+	"mediafiles.storage.down": "Žemyn",
+	"mediafiles.copies.heading": "Kopijos",
+	"mediafiles.copies.moreThanOne": "Daugiau nei viena kopija"
 }

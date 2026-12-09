@@ -720,5 +720,7 @@
 	"mediafiles.storage.order": "Order",
 	"mediafiles.storage.orderHint": "Round robin takes the folders in this order; it also breaks ties.",
 	"mediafiles.storage.up": "Up",
-	"mediafiles.storage.down": "Down"
+	"mediafiles.storage.down": "Down",
+	"mediafiles.copies.heading": "Copies",
+	"mediafiles.copies.moreThanOne": "More than one copy"
 }

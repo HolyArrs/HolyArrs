@@ -814,5 +814,16 @@
 	"discover.titleOwned.downloaded": "ดาวน์โหลดแล้ว",
 	"discover.titleLibrary.leftInDownloader": "ไฟล์จะอยู่ในตัวดาวน์โหลด",
 	"discover.titleLibrary.leftInDownloaderShort": "ดาวน์โหลดแล้ว · อยู่ในตัวดาวน์โหลด",
-	"discover.titleLibrary.onItsWayDownloader": "กำลังดาวน์โหลดในตัวดาวน์โหลด"
+	"discover.titleLibrary.onItsWayDownloader": "กำลังดาวน์โหลดในตัวดาวน์โหลด",
+	"discover.leftovers.reason.extra": "ส่วนเสริม เช่น ตัวอย่างหนัง",
+	"discover.leftovers.copyOfMovie": "อีกสำเนาของหนังเรื่องนี้",
+	"discover.leftovers.copyOfEpisode": "อีกสำเนาของ {ep}",
+	"discover.leftovers.copiesOne": "สำเนาเกิน 1 รายการ",
+	"discover.leftovers.copiesOther": "สำเนาเกิน {n} รายการ",
+	"discover.leftovers.delete": "ลบ",
+	"discover.leftovers.deleteTitle": "ลบสำเนานี้ไหม",
+	"discover.leftovers.deleteBody": "จะไปอยู่ที่ลบล่าสุด ไฟล์ที่คุณดูยังอยู่",
+	"discover.leftovers.deleteCopy": "ลบสำเนา",
+	"discover.leftovers.copyDeleted": "ลบสำเนาแล้ว",
+	"discover.leftovers.deleteFailed": "ลบสำเนาไม่ได้"
 }

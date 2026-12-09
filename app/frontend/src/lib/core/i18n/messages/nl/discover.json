@@ -814,5 +814,16 @@
 	"discover.titleOwned.downloaded": "Gedownload",
 	"discover.titleLibrary.leftInDownloader": "De bestanden blijven in de Downloader.",
 	"discover.titleLibrary.leftInDownloaderShort": "Gedownload · in de Downloader gelaten",
-	"discover.titleLibrary.onItsWayDownloader": "Wordt gedownload in de Downloader"
+	"discover.titleLibrary.onItsWayDownloader": "Wordt gedownload in de Downloader",
+	"discover.leftovers.reason.extra": "Een extra, zoals een trailer",
+	"discover.leftovers.copyOfMovie": "Nog een kopie van deze film",
+	"discover.leftovers.copyOfEpisode": "Nog een kopie van {ep}",
+	"discover.leftovers.copiesOne": "1 extra kopie",
+	"discover.leftovers.copiesOther": "{n} extra kopieën",
+	"discover.leftovers.delete": "Verwijderen",
+	"discover.leftovers.deleteTitle": "Deze kopie verwijderen?",
+	"discover.leftovers.deleteBody": "Gaat naar Onlangs verwijderd. Het bestand dat je kijkt blijft.",
+	"discover.leftovers.deleteCopy": "Kopie verwijderen",
+	"discover.leftovers.copyDeleted": "Kopie verwijderd",
+	"discover.leftovers.deleteFailed": "Kon de kopie niet verwijderen"
 }

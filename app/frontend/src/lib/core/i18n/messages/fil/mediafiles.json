@@ -720,5 +720,7 @@
 	"mediafiles.storage.order": "Pagkakasunod",
 	"mediafiles.storage.orderHint": "Kinukuha ng salitan ang mga folder sa ganitong pagkakasunod; ito rin ang nagpapasya kapag tabla.",
 	"mediafiles.storage.up": "Pataas",
-	"mediafiles.storage.down": "Pababa"
+	"mediafiles.storage.down": "Pababa",
+	"mediafiles.copies.heading": "Mga kopya",
+	"mediafiles.copies.moreThanOne": "Higit sa isang kopya"
 }

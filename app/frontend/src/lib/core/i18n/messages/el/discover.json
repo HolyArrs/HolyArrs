@@ -814,5 +814,16 @@
 	"discover.titleOwned.downloaded": "Λήφθηκε",
 	"discover.titleLibrary.leftInDownloader": "Τα αρχεία μένουν στο πρόγραμμα λήψης.",
 	"discover.titleLibrary.leftInDownloaderShort": "Λήφθηκε · έμεινε στο πρόγραμμα λήψης",
-	"discover.titleLibrary.onItsWayDownloader": "Λήψη στο πρόγραμμα λήψης"
+	"discover.titleLibrary.onItsWayDownloader": "Λήψη στο πρόγραμμα λήψης",
+	"discover.leftovers.reason.extra": "Επιπλέον υλικό, π.χ. τρέιλερ",
+	"discover.leftovers.copyOfMovie": "Άλλο ένα αντίγραφο αυτής της ταινίας",
+	"discover.leftovers.copyOfEpisode": "Άλλο ένα αντίγραφο του {ep}",
+	"discover.leftovers.copiesOne": "1 επιπλέον αντίγραφο",
+	"discover.leftovers.copiesOther": "{n} επιπλέον αντίγραφα",
+	"discover.leftovers.delete": "Διαγραφή",
+	"discover.leftovers.deleteTitle": "Διαγραφή αυτού του αντιγράφου;",
+	"discover.leftovers.deleteBody": "Πηγαίνει στα Πρόσφατα διαγραμμένα. Το αρχείο που βλέπεις μένει.",
+	"discover.leftovers.deleteCopy": "Διαγραφή αντιγράφου",
+	"discover.leftovers.copyDeleted": "Το αντίγραφο διαγράφηκε",
+	"discover.leftovers.deleteFailed": "Δεν ήταν δυνατή η διαγραφή του αντιγράφου"
 }

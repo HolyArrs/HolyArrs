@@ -720,5 +720,7 @@
 	"mediafiles.storage.order": "Pořadí",
 	"mediafiles.storage.orderHint": "Po řadě bere složky v tomto pořadí; rozhoduje i při shodě.",
 	"mediafiles.storage.up": "Nahoru",
-	"mediafiles.storage.down": "Dolů"
+	"mediafiles.storage.down": "Dolů",
+	"mediafiles.copies.heading": "Kopie",
+	"mediafiles.copies.moreThanOne": "Více než jedna kopie"
 }

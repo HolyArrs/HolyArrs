@@ -720,5 +720,7 @@
 	"mediafiles.storage.order": "Sorrend",
 	"mediafiles.storage.orderHint": "A felváltva mód ebben a sorrendben veszi a mappákat; holtversenyben is ez dönt.",
 	"mediafiles.storage.up": "Fel",
-	"mediafiles.storage.down": "Le"
+	"mediafiles.storage.down": "Le",
+	"mediafiles.copies.heading": "Másolatok",
+	"mediafiles.copies.moreThanOne": "Több mint egy másolat"
 }

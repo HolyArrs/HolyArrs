@@ -814,5 +814,16 @@
 	"discover.titleOwned.downloaded": "ডাউনলোড হয়েছে",
 	"discover.titleLibrary.leftInDownloader": "ফাইলগুলো ডাউনলোডারেই থাকে।",
 	"discover.titleLibrary.leftInDownloaderShort": "ডাউনলোড হয়েছে · ডাউনলোডারে রাখা",
-	"discover.titleLibrary.onItsWayDownloader": "ডাউনলোডারে ডাউনলোড হচ্ছে"
+	"discover.titleLibrary.onItsWayDownloader": "ডাউনলোডারে ডাউনলোড হচ্ছে",
+	"discover.leftovers.reason.extra": "একটি এক্সট্রা, যেমন ট্রেলার",
+	"discover.leftovers.copyOfMovie": "এই মুভির আরেকটি কপি",
+	"discover.leftovers.copyOfEpisode": "{ep}-এর আরেকটি কপি",
+	"discover.leftovers.copiesOne": "১টি অতিরিক্ত কপি",
+	"discover.leftovers.copiesOther": "{n}টি অতিরিক্ত কপি",
+	"discover.leftovers.delete": "মুছুন",
+	"discover.leftovers.deleteTitle": "এই কপিটি মুছবেন?",
+	"discover.leftovers.deleteBody": "সম্প্রতি মোছা-তে যাবে। আপনি যে ফাইলটি দেখেন সেটি থাকবে।",
+	"discover.leftovers.deleteCopy": "কপি মুছুন",
+	"discover.leftovers.copyDeleted": "কপি মোছা হয়েছে",
+	"discover.leftovers.deleteFailed": "কপিটি মোছা যায়নি"
 }

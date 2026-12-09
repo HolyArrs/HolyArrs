@@ -720,5 +720,7 @@
 	"mediafiles.storage.order": "Järjestys",
 	"mediafiles.storage.orderHint": "Vuorottelu käyttää kansioita tässä järjestyksessä; se ratkaisee myös tasatilanteet.",
 	"mediafiles.storage.up": "Ylös",
-	"mediafiles.storage.down": "Alas"
+	"mediafiles.storage.down": "Alas",
+	"mediafiles.copies.heading": "Kopiot",
+	"mediafiles.copies.moreThanOne": "Useampi kuin yksi kopio"
 }

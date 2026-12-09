@@ -814,5 +814,16 @@
 	"discover.titleOwned.downloaded": "Sudah dimuat turun",
 	"discover.titleLibrary.leftInDownloader": "Fail kekal dalam pemuat turun.",
 	"discover.titleLibrary.leftInDownloaderShort": "Sudah dimuat turun · ditinggalkan dalam pemuat turun",
-	"discover.titleLibrary.onItsWayDownloader": "Sedang dimuat turun dalam pemuat turun"
+	"discover.titleLibrary.onItsWayDownloader": "Sedang dimuat turun dalam pemuat turun",
+	"discover.leftovers.reason.extra": "Ekstra, seperti treler",
+	"discover.leftovers.copyOfMovie": "Satu lagi salinan filem ini",
+	"discover.leftovers.copyOfEpisode": "Satu lagi salinan {ep}",
+	"discover.leftovers.copiesOne": "1 salinan tambahan",
+	"discover.leftovers.copiesOther": "{n} salinan tambahan",
+	"discover.leftovers.delete": "Padam",
+	"discover.leftovers.deleteTitle": "Padam salinan ini?",
+	"discover.leftovers.deleteBody": "Pergi ke Baru dipadam. Fail yang anda tonton kekal.",
+	"discover.leftovers.deleteCopy": "Padam salinan",
+	"discover.leftovers.copyDeleted": "Salinan dipadam",
+	"discover.leftovers.deleteFailed": "Tidak dapat memadam salinan"
 }

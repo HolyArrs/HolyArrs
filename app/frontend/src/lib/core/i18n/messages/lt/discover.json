@@ -814,5 +814,16 @@
 	"discover.titleOwned.downloaded": "Atsisiųsta",
 	"discover.titleLibrary.leftInDownloader": "Failai lieka atsisiuntėjuje.",
 	"discover.titleLibrary.leftInDownloaderShort": "Atsisiųsta · palikta atsisiuntėjuje",
-	"discover.titleLibrary.onItsWayDownloader": "Atsisiunčiama atsisiuntėjuje"
+	"discover.titleLibrary.onItsWayDownloader": "Atsisiunčiama atsisiuntėjuje",
+	"discover.leftovers.reason.extra": "Priedas, pvz., anonsas",
+	"discover.leftovers.copyOfMovie": "Dar viena šio filmo kopija",
+	"discover.leftovers.copyOfEpisode": "Dar viena {ep} kopija",
+	"discover.leftovers.copiesOne": "1 papildoma kopija",
+	"discover.leftovers.copiesOther": "Papildomų kopijų: {n}",
+	"discover.leftovers.delete": "Ištrinti",
+	"discover.leftovers.deleteTitle": "Ištrinti šią kopiją?",
+	"discover.leftovers.deleteBody": "Perkeliama į Neseniai ištrintus. Failas, kurį žiūrite, lieka.",
+	"discover.leftovers.deleteCopy": "Ištrinti kopiją",
+	"discover.leftovers.copyDeleted": "Kopija ištrinta",
+	"discover.leftovers.deleteFailed": "Nepavyko ištrinti kopijos"
 }

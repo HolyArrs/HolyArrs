@@ -720,5 +720,7 @@
 	"mediafiles.storage.order": "Redoslijed",
 	"mediafiles.storage.orderHint": "Redom uzima foldere ovim redoslijedom; on odlučuje i kod izjednačenja.",
 	"mediafiles.storage.up": "Gore",
-	"mediafiles.storage.down": "Dolje"
+	"mediafiles.storage.down": "Dolje",
+	"mediafiles.copies.heading": "Kopije",
+	"mediafiles.copies.moreThanOne": "Više od jedne kopije"
 }

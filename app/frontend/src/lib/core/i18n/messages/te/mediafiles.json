@@ -720,5 +720,7 @@
 	"mediafiles.storage.order": "క్రమం",
 	"mediafiles.storage.orderHint": "వంతుల వారీగా ఈ క్రమంలో ఫోల్డర్‌లను తీసుకుంటుంది; సమానమైనప్పుడు కూడా ఇదే నిర్ణయిస్తుంది.",
 	"mediafiles.storage.up": "పైకి",
-	"mediafiles.storage.down": "కిందికి"
+	"mediafiles.storage.down": "కిందికి",
+	"mediafiles.copies.heading": "కాపీలు",
+	"mediafiles.copies.moreThanOne": "ఒకటి కంటే ఎక్కువ కాపీలు"
 }

@@ -720,5 +720,7 @@
 	"mediafiles.storage.order": "Порядок",
 	"mediafiles.storage.orderHint": "По черзі бере теки в цьому порядку; він же вирішує при рівності.",
 	"mediafiles.storage.up": "Вгору",
-	"mediafiles.storage.down": "Вниз"
+	"mediafiles.storage.down": "Вниз",
+	"mediafiles.copies.heading": "Копії",
+	"mediafiles.copies.moreThanOne": "Більше однієї копії"
 }

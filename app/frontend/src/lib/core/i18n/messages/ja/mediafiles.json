@@ -720,5 +720,7 @@
 	"mediafiles.storage.order": "順序",
 	"mediafiles.storage.orderHint": "順番に選ぶときはこの順序でフォルダーを使い、同点のときもこの順序で決めます。",
 	"mediafiles.storage.up": "上へ",
-	"mediafiles.storage.down": "下へ"
+	"mediafiles.storage.down": "下へ",
+	"mediafiles.copies.heading": "コピー",
+	"mediafiles.copies.moreThanOne": "複数のコピー"
 }

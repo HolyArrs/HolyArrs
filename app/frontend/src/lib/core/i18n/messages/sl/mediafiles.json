@@ -720,5 +720,7 @@
 	"mediafiles.storage.order": "Vrstni red",
 	"mediafiles.storage.orderHint": "Po vrsti jemlje mape v tem vrstnem redu; to tudi odloča pri izenačenju.",
 	"mediafiles.storage.up": "Gor",
-	"mediafiles.storage.down": "Dol"
+	"mediafiles.storage.down": "Dol",
+	"mediafiles.copies.heading": "Kopije",
+	"mediafiles.copies.moreThanOne": "Več kot ena kopija"
 }

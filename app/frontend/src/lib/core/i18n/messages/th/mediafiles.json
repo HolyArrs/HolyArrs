@@ -720,5 +720,7 @@
 	"mediafiles.storage.order": "ลำดับ",
 	"mediafiles.storage.orderHint": "แบบหมุนเวียนจะใช้โฟลเดอร์ตามลำดับนี้ และใช้ตัดสินเมื่อเท่ากันด้วย",
 	"mediafiles.storage.up": "ขึ้น",
-	"mediafiles.storage.down": "ลง"
+	"mediafiles.storage.down": "ลง",
+	"mediafiles.copies.heading": "สำเนา",
+	"mediafiles.copies.moreThanOne": "มีมากกว่าหนึ่งสำเนา"
 }

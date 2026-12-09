@@ -720,5 +720,7 @@
 	"mediafiles.storage.order": "Ordena",
 	"mediafiles.storage.orderHint": "Txandaka moduak karpetak ordena honetan hartzen ditu; berdinketak ere hausten ditu.",
 	"mediafiles.storage.up": "Gora",
-	"mediafiles.storage.down": "Behera"
+	"mediafiles.storage.down": "Behera",
+	"mediafiles.copies.heading": "Kopiak",
+	"mediafiles.copies.moreThanOne": "Kopia bat baino gehiago"
 }

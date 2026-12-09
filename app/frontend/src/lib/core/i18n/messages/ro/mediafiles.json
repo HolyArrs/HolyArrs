@@ -720,5 +720,7 @@
 	"mediafiles.storage.order": "Ordine",
 	"mediafiles.storage.orderHint": "Pe rând ia folderele în această ordine; ea decide și la egalitate.",
 	"mediafiles.storage.up": "Sus",
-	"mediafiles.storage.down": "Jos"
+	"mediafiles.storage.down": "Jos",
+	"mediafiles.copies.heading": "Copii",
+	"mediafiles.copies.moreThanOne": "Mai mult de o copie"
 }

@@ -814,5 +814,16 @@
 	"discover.titleOwned.downloaded": "ダウンロード済み",
 	"discover.titleLibrary.leftInDownloader": "ファイルはダウンローダーに残ります。",
 	"discover.titleLibrary.leftInDownloaderShort": "ダウンロード済み · ダウンローダーに保存",
-	"discover.titleLibrary.onItsWayDownloader": "ダウンローダーでダウンロード中"
+	"discover.titleLibrary.onItsWayDownloader": "ダウンローダーでダウンロード中",
+	"discover.leftovers.reason.extra": "予告編などの特典映像",
+	"discover.leftovers.copyOfMovie": "この映画の別のコピー",
+	"discover.leftovers.copyOfEpisode": "{ep} の別のコピー",
+	"discover.leftovers.copiesOne": "余分なコピー 1 件",
+	"discover.leftovers.copiesOther": "余分なコピー {n} 件",
+	"discover.leftovers.delete": "削除",
+	"discover.leftovers.deleteTitle": "このコピーを削除しますか？",
+	"discover.leftovers.deleteBody": "最近削除した項目に移動します。視聴しているファイルは残ります。",
+	"discover.leftovers.deleteCopy": "コピーを削除",
+	"discover.leftovers.copyDeleted": "コピーを削除しました",
+	"discover.leftovers.deleteFailed": "コピーを削除できませんでした"
 }

@@ -814,5 +814,16 @@
 	"discover.titleOwned.downloaded": "已下载",
 	"discover.titleLibrary.leftInDownloader": "文件留在下载器中。",
 	"discover.titleLibrary.leftInDownloaderShort": "已下载 · 留在下载器中",
-	"discover.titleLibrary.onItsWayDownloader": "正在下载器中下载"
+	"discover.titleLibrary.onItsWayDownloader": "正在下载器中下载",
+	"discover.leftovers.reason.extra": "花絮，例如预告片",
+	"discover.leftovers.copyOfMovie": "这部电影的另一个副本",
+	"discover.leftovers.copyOfEpisode": "{ep} 的另一个副本",
+	"discover.leftovers.copiesOne": "1 个多余副本",
+	"discover.leftovers.copiesOther": "{n} 个多余副本",
+	"discover.leftovers.delete": "删除",
+	"discover.leftovers.deleteTitle": "删除这个副本？",
+	"discover.leftovers.deleteBody": "将移到“最近删除”。你观看的文件会保留。",
+	"discover.leftovers.deleteCopy": "删除副本",
+	"discover.leftovers.copyDeleted": "副本已删除",
+	"discover.leftovers.deleteFailed": "无法删除副本"
 }

@@ -720,5 +720,7 @@
 	"mediafiles.storage.order": "ക്രമം",
 	"mediafiles.storage.orderHint": "ഊഴമനുസരിച്ച് ഈ ക്രമത്തിൽ ഫോൾഡറുകൾ എടുക്കും; തുല്യനിലയും ഇത് തീരുമാനിക്കും.",
 	"mediafiles.storage.up": "മുകളിലേക്ക്",
-	"mediafiles.storage.down": "താഴേക്ക്"
+	"mediafiles.storage.down": "താഴേക്ക്",
+	"mediafiles.copies.heading": "പകർപ്പുകൾ",
+	"mediafiles.copies.moreThanOne": "ഒന്നിലധികം പകർപ്പ്"
 }

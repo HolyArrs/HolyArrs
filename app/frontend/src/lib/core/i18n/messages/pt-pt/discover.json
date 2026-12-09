@@ -814,5 +814,16 @@
 	"discover.titleOwned.downloaded": "Transferido",
 	"discover.titleLibrary.leftInDownloader": "Os ficheiros ficam no gestor de downloads.",
 	"discover.titleLibrary.leftInDownloaderShort": "Transferido · deixado no gestor de downloads",
-	"discover.titleLibrary.onItsWayDownloader": "A transferir no gestor de downloads"
+	"discover.titleLibrary.onItsWayDownloader": "A transferir no gestor de downloads",
+	"discover.leftovers.reason.extra": "Um extra, como um trailer",
+	"discover.leftovers.copyOfMovie": "Outra cópia deste filme",
+	"discover.leftovers.copyOfEpisode": "Outra cópia de {ep}",
+	"discover.leftovers.copiesOne": "1 cópia extra",
+	"discover.leftovers.copiesOther": "{n} cópias extra",
+	"discover.leftovers.delete": "Eliminar",
+	"discover.leftovers.deleteTitle": "Eliminar esta cópia?",
+	"discover.leftovers.deleteBody": "Vai para Eliminados recentemente. O ficheiro que vê fica.",
+	"discover.leftovers.deleteCopy": "Eliminar cópia",
+	"discover.leftovers.copyDeleted": "Cópia eliminada",
+	"discover.leftovers.deleteFailed": "Não foi possível eliminar a cópia"
 }

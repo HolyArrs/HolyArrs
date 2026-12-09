@@ -814,5 +814,16 @@
 	"discover.titleOwned.downloaded": "డౌన్‌లోడ్ అయింది",
 	"discover.titleLibrary.leftInDownloader": "ఫైల్‌లు డౌన్‌లోడర్‌లోనే ఉంటాయి.",
 	"discover.titleLibrary.leftInDownloaderShort": "డౌన్‌లోడ్ అయింది · డౌన్‌లోడర్‌లోనే ఉంది",
-	"discover.titleLibrary.onItsWayDownloader": "డౌన్‌లోడర్‌లో డౌన్‌లోడ్ అవుతోంది"
+	"discover.titleLibrary.onItsWayDownloader": "డౌన్‌లోడర్‌లో డౌన్‌లోడ్ అవుతోంది",
+	"discover.leftovers.reason.extra": "ట్రైలర్ లాంటి ఒక ఎక్స్‌ట్రా",
+	"discover.leftovers.copyOfMovie": "ఈ సినిమా యొక్క మరో కాపీ",
+	"discover.leftovers.copyOfEpisode": "{ep} యొక్క మరో కాపీ",
+	"discover.leftovers.copiesOne": "1 అదనపు కాపీ",
+	"discover.leftovers.copiesOther": "{n} అదనపు కాపీలు",
+	"discover.leftovers.delete": "తొలగించు",
+	"discover.leftovers.deleteTitle": "ఈ కాపీని తొలగించాలా?",
+	"discover.leftovers.deleteBody": "ఇటీవల తొలగించినవికి వెళ్తుంది. మీరు చూసే ఫైల్ అలాగే ఉంటుంది.",
+	"discover.leftovers.deleteCopy": "కాపీని తొలగించు",
+	"discover.leftovers.copyDeleted": "కాపీ తొలగించబడింది",
+	"discover.leftovers.deleteFailed": "కాపీని తొలగించలేకపోయాం"
 }

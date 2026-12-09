@@ -720,5 +720,7 @@
 	"mediafiles.storage.order": "Ordem",
 	"mediafiles.storage.orderHint": "O revezamento usa as pastas nesta ordem; ela também desempata.",
 	"mediafiles.storage.up": "Subir",
-	"mediafiles.storage.down": "Descer"
+	"mediafiles.storage.down": "Descer",
+	"mediafiles.copies.heading": "Cópias",
+	"mediafiles.copies.moreThanOne": "Mais de uma cópia"
 }

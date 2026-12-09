@@ -117,6 +117,12 @@
 				<Chip label={t('mediafiles.watched.byAnyone')} icon="check" count={counts.watched} selected={!!filter.watched} onclick={() => setFilter({ watched: !filter.watched })} />
 			</div>
 		{/if}
+		{#if kind !== 'artist' && (counts.copies || filter.copies)}
+			<h3 class="sf-h">{t('mediafiles.copies.heading')}</h3>
+			<div class="sf-chips">
+				<Chip label={t('mediafiles.copies.moreThanOne')} icon="copy" count={counts.copies} selected={!!filter.copies} onclick={() => setFilter({ copies: !filter.copies })} />
+			</div>
+		{/if}
 		{#if (kind === 'movie' || kind === 'all') && series.length}
 			<h3 class="sf-h">{t('mediafiles.col.series')}</h3>
 			<div class="sf-well">

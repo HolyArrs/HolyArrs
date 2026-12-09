@@ -720,5 +720,7 @@
 	"mediafiles.storage.order": "סדר",
 	"mediafiles.storage.orderHint": "הבחירה לסירוגין לוקחת את התיקיות בסדר הזה; הוא גם מכריע בתיקו.",
 	"mediafiles.storage.up": "למעלה",
-	"mediafiles.storage.down": "למטה"
+	"mediafiles.storage.down": "למטה",
+	"mediafiles.copies.heading": "עותקים",
+	"mediafiles.copies.moreThanOne": "יותר מעותק אחד"
 }

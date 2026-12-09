@@ -814,5 +814,16 @@
 	"discover.titleOwned.downloaded": "다운로드됨",
 	"discover.titleLibrary.leftInDownloader": "파일은 다운로더에 남습니다.",
 	"discover.titleLibrary.leftInDownloaderShort": "다운로드됨 · 다운로더에 남음",
-	"discover.titleLibrary.onItsWayDownloader": "다운로더에서 다운로드 중"
+	"discover.titleLibrary.onItsWayDownloader": "다운로더에서 다운로드 중",
+	"discover.leftovers.reason.extra": "예고편 같은 부가 영상",
+	"discover.leftovers.copyOfMovie": "이 영화의 다른 사본",
+	"discover.leftovers.copyOfEpisode": "{ep}의 다른 사본",
+	"discover.leftovers.copiesOne": "추가 사본 1개",
+	"discover.leftovers.copiesOther": "추가 사본 {n}개",
+	"discover.leftovers.delete": "삭제",
+	"discover.leftovers.deleteTitle": "이 사본을 삭제할까요?",
+	"discover.leftovers.deleteBody": "최근 삭제됨으로 이동합니다. 시청하는 파일은 그대로 남습니다.",
+	"discover.leftovers.deleteCopy": "사본 삭제",
+	"discover.leftovers.copyDeleted": "사본을 삭제했습니다",
+	"discover.leftovers.deleteFailed": "사본을 삭제하지 못했습니다"
 }

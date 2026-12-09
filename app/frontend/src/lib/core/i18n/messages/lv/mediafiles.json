@@ -720,5 +720,7 @@
 	"mediafiles.storage.order": "Secība",
 	"mediafiles.storage.orderHint": "Pēc kārtas ņem mapes šajā secībā; tā izšķir arī neizšķirtu.",
 	"mediafiles.storage.up": "Uz augšu",
-	"mediafiles.storage.down": "Uz leju"
+	"mediafiles.storage.down": "Uz leju",
+	"mediafiles.copies.heading": "Kopijas",
+	"mediafiles.copies.moreThanOne": "Vairāk nekā viena kopija"
 }

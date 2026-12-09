@@ -720,5 +720,7 @@
 	"mediafiles.storage.order": "Reihenfolge",
 	"mediafiles.storage.orderHint": "„Der Reihe nach“ verteilt in dieser Reihenfolge. Bei den anderen Arten der Wahl entscheidet sie bei Gleichstand.",
 	"mediafiles.storage.up": "Nach oben",
-	"mediafiles.storage.down": "Nach unten"
+	"mediafiles.storage.down": "Nach unten",
+	"mediafiles.copies.heading": "Kopien",
+	"mediafiles.copies.moreThanOne": "Mehr als eine Kopie"
 }

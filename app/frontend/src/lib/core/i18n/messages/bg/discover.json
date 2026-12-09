@@ -814,5 +814,16 @@
 	"discover.titleOwned.downloaded": "Изтеглено",
 	"discover.titleLibrary.leftInDownloader": "Файловете остават в програмата за изтегляне.",
 	"discover.titleLibrary.leftInDownloaderShort": "Изтеглено · остава в програмата за изтегляне",
-	"discover.titleLibrary.onItsWayDownloader": "Изтегля се в програмата за изтегляне"
+	"discover.titleLibrary.onItsWayDownloader": "Изтегля се в програмата за изтегляне",
+	"discover.leftovers.reason.extra": "Допълнение, например трейлър",
+	"discover.leftovers.copyOfMovie": "Още едно копие на този филм",
+	"discover.leftovers.copyOfEpisode": "Още едно копие на {ep}",
+	"discover.leftovers.copiesOne": "1 допълнително копие",
+	"discover.leftovers.copiesOther": "{n} допълнителни копия",
+	"discover.leftovers.delete": "Изтрий",
+	"discover.leftovers.deleteTitle": "Да се изтрие ли това копие?",
+	"discover.leftovers.deleteBody": "Отива в Наскоро изтрити. Файлът, който гледате, остава.",
+	"discover.leftovers.deleteCopy": "Изтрий копието",
+	"discover.leftovers.copyDeleted": "Копието е изтрито",
+	"discover.leftovers.deleteFailed": "Копието не можа да се изтрие"
 }

@@ -814,5 +814,16 @@
 	"discover.titleOwned.downloaded": "Sudah diunduh",
 	"discover.titleLibrary.leftInDownloader": "File tetap di pengunduh.",
 	"discover.titleLibrary.leftInDownloaderShort": "Sudah diunduh · dibiarkan di pengunduh",
-	"discover.titleLibrary.onItsWayDownloader": "Mengunduh di pengunduh"
+	"discover.titleLibrary.onItsWayDownloader": "Mengunduh di pengunduh",
+	"discover.leftovers.reason.extra": "Ekstra, seperti trailer",
+	"discover.leftovers.copyOfMovie": "Salinan lain film ini",
+	"discover.leftovers.copyOfEpisode": "Salinan lain {ep}",
+	"discover.leftovers.copiesOne": "1 salinan tambahan",
+	"discover.leftovers.copiesOther": "{n} salinan tambahan",
+	"discover.leftovers.delete": "Hapus",
+	"discover.leftovers.deleteTitle": "Hapus salinan ini?",
+	"discover.leftovers.deleteBody": "Masuk ke Baru dihapus. File yang Anda tonton tetap ada.",
+	"discover.leftovers.deleteCopy": "Hapus salinan",
+	"discover.leftovers.copyDeleted": "Salinan dihapus",
+	"discover.leftovers.deleteFailed": "Tidak dapat menghapus salinan"
 }

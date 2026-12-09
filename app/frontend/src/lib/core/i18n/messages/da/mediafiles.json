@@ -720,5 +720,7 @@
 	"mediafiles.storage.order": "Rækkefølge",
 	"mediafiles.storage.orderHint": "På skift tager mapperne i denne rækkefølge; den afgør også uafgjorte.",
 	"mediafiles.storage.up": "Op",
-	"mediafiles.storage.down": "Ned"
+	"mediafiles.storage.down": "Ned",
+	"mediafiles.copies.heading": "Kopier",
+	"mediafiles.copies.moreThanOne": "Mere end én kopi"
 }

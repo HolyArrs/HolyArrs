@@ -720,5 +720,7 @@
 	"mediafiles.storage.order": "Urutan",
 	"mediafiles.storage.orderHint": "Bergiliran mengambil folder dengan urutan ini; urutan ini juga menentukan saat seri.",
 	"mediafiles.storage.up": "Naik",
-	"mediafiles.storage.down": "Turun"
+	"mediafiles.storage.down": "Turun",
+	"mediafiles.copies.heading": "Salinan",
+	"mediafiles.copies.moreThanOne": "Lebih dari satu salinan"
 }

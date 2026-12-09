@@ -720,5 +720,7 @@
 	"mediafiles.storage.order": "顺序",
 	"mediafiles.storage.orderHint": "轮流时按此顺序使用文件夹，相同时也按此顺序决定。",
 	"mediafiles.storage.up": "上移",
-	"mediafiles.storage.down": "下移"
+	"mediafiles.storage.down": "下移",
+	"mediafiles.copies.heading": "副本",
+	"mediafiles.copies.moreThanOne": "不止一个副本"
 }

@@ -720,5 +720,7 @@
 	"mediafiles.storage.order": "Ordre",
 	"mediafiles.storage.orderHint": "Le tour à tour prend les dossiers dans cet ordre ; il départage aussi les égalités.",
 	"mediafiles.storage.up": "Monter",
-	"mediafiles.storage.down": "Descendre"
+	"mediafiles.storage.down": "Descendre",
+	"mediafiles.copies.heading": "Copies",
+	"mediafiles.copies.moreThanOne": "Plus d'une copie"
 }

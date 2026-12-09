@@ -720,5 +720,7 @@
 	"mediafiles.storage.order": "ক্রম",
 	"mediafiles.storage.orderHint": "পালাক্রমে ফোল্ডারগুলো এই ক্রমে নেয়; সমান হলে এটাই নির্ধারণ করে।",
 	"mediafiles.storage.up": "উপরে",
-	"mediafiles.storage.down": "নিচে"
+	"mediafiles.storage.down": "নিচে",
+	"mediafiles.copies.heading": "কপি",
+	"mediafiles.copies.moreThanOne": "একাধিক কপি"
 }

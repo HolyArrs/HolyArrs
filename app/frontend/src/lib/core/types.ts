@@ -69,6 +69,8 @@ export interface TitleView {
 	slots: SlotView[];
 	// Resolutions a show's episode files are at (Library list only).
 	resolutions?: number[];
+	// Extra copies of the title found on disk (Library list only).
+	extra_copies?: number;
 	asks?: Ask[];
 	show?: ShowInfo;
 	artist?: ArtistInfo;

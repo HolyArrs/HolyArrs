@@ -720,5 +720,7 @@
 	"mediafiles.storage.order": "क्रम",
 	"mediafiles.storage.orderHint": "बारी-बारी वाला तरीका फ़ोल्डर इसी क्रम में लेता है; बराबरी में भी यही क्रम तय करता है।",
 	"mediafiles.storage.up": "ऊपर",
-	"mediafiles.storage.down": "नीचे"
+	"mediafiles.storage.down": "नीचे",
+	"mediafiles.copies.heading": "कॉपी",
+	"mediafiles.copies.moreThanOne": "एक से ज़्यादा कॉपी"
 }

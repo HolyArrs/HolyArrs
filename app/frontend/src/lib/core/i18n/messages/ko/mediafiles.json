@@ -720,5 +720,7 @@
 	"mediafiles.storage.order": "순서",
 	"mediafiles.storage.orderHint": "돌아가며 고를 때 이 순서로 폴더를 쓰고, 같을 때도 이 순서로 정합니다.",
 	"mediafiles.storage.up": "위로",
-	"mediafiles.storage.down": "아래로"
+	"mediafiles.storage.down": "아래로",
+	"mediafiles.copies.heading": "사본",
+	"mediafiles.copies.moreThanOne": "사본이 둘 이상"
 }

@@ -814,5 +814,16 @@
 	"discover.titleOwned.downloaded": "Descărcat",
 	"discover.titleLibrary.leftInDownloader": "Fișierele rămân în programul de descărcare.",
 	"discover.titleLibrary.leftInDownloaderShort": "Descărcat · lăsat în programul de descărcare",
-	"discover.titleLibrary.onItsWayDownloader": "Se descarcă în programul de descărcare"
+	"discover.titleLibrary.onItsWayDownloader": "Se descarcă în programul de descărcare",
+	"discover.leftovers.reason.extra": "Un extra, de exemplu un trailer",
+	"discover.leftovers.copyOfMovie": "Încă o copie a acestui film",
+	"discover.leftovers.copyOfEpisode": "Încă o copie a {ep}",
+	"discover.leftovers.copiesOne": "1 copie în plus",
+	"discover.leftovers.copiesOther": "{n} copii în plus",
+	"discover.leftovers.delete": "Șterge",
+	"discover.leftovers.deleteTitle": "Ștergi această copie?",
+	"discover.leftovers.deleteBody": "Merge în Șterse recent. Fișierul pe care îl vizionezi rămâne.",
+	"discover.leftovers.deleteCopy": "Șterge copia",
+	"discover.leftovers.copyDeleted": "Copie ștearsă",
+	"discover.leftovers.deleteFailed": "Copia nu a putut fi ștearsă"
 }

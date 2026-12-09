@@ -814,5 +814,16 @@
 	"discover.titleOwned.downloaded": "Lejupielādēts",
 	"discover.titleLibrary.leftInDownloader": "Faili paliek lejupielādētājā.",
 	"discover.titleLibrary.leftInDownloaderShort": "Lejupielādēts · atstāts lejupielādētājā",
-	"discover.titleLibrary.onItsWayDownloader": "Lejupielādē lejupielādētājā"
+	"discover.titleLibrary.onItsWayDownloader": "Lejupielādē lejupielādētājā",
+	"discover.leftovers.reason.extra": "Papildmateriāls, piemēram, treileris",
+	"discover.leftovers.copyOfMovie": "Vēl viena šīs filmas kopija",
+	"discover.leftovers.copyOfEpisode": "Vēl viena {ep} kopija",
+	"discover.leftovers.copiesOne": "1 papildu kopija",
+	"discover.leftovers.copiesOther": "Papildu kopijas: {n}",
+	"discover.leftovers.delete": "Dzēst",
+	"discover.leftovers.deleteTitle": "Dzēst šo kopiju?",
+	"discover.leftovers.deleteBody": "Nonāk sadaļā Nesen dzēsti. Fails, ko skatāties, paliek.",
+	"discover.leftovers.deleteCopy": "Dzēst kopiju",
+	"discover.leftovers.copyDeleted": "Kopija izdzēsta",
+	"discover.leftovers.deleteFailed": "Neizdevās izdzēst kopiju"
 }
