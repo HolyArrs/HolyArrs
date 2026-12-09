@@ -229,6 +229,12 @@ func buildHandlers(s services) *handlers {
 	a.dl = &downloads.Web{Store: s.Store, DLSync: s.DLSync, Downloads: s.Downloads, Live: s.Live, Queue: s.Queue,
 		Secrets: s.Secrets, Auth: s.Auth, Library: s.Library, Metadata: s.Metadata, Search: s.Search,
 		ShowSource: a.shows.ShowSource, AddMovieTitle: a.addMatchedMovie, AddShowTitle: a.addMatchedShow, LibraryError: library.WriteError}
+	if s.Search != nil && s.Search.SendOutside == nil {
+		dl := a.dl
+		s.Search.SendOutside = func(ctx context.Context, downloaderID int64, protocol, name, link, infoHash string, src domain.Source) (string, error) {
+			return sendOutside(dl.Manager())(ctx, downloaderID, protocol, name, link, infoHash, src)
+		}
+	}
 	a.controls = &setupmod.Handlers{Deps: setupmod.Deps{Store: s.Store, Parts: s.Parts, SafeMode: s.SafeMode, States: s.States, ExitApp: s.ExitApp,
 		TitleAllowed: a.titleAllowed, TestDownloader: a.dl.TestDownloader,
 		TestSource: func(w http.ResponseWriter, r *http.Request) { a.sourceHandlers().TestSource(w, r) },

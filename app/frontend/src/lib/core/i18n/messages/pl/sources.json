@@ -103,5 +103,19 @@
 	"sources.bridge.brings.stays": "Twoje indeksery pozostają skonfigurowane w {name}.",
 	"sources.bridge.brings.had": "Indekserów już tutaj: {n}",
 	"sources.bridge.brings.hadFrom": "Zaimportowane przez {apps}",
-	"sources.bridge.brings.keyKept": "Zostaw klucz pusty, aby użyć tego, który już mają."
+	"sources.bridge.brings.keyKept": "Zostaw klucz pusty, aby użyć tego, który już mają.",
+	"sources.groups.title": "Obserwowane grupy",
+	"sources.groups.subtitle": "Nowe wydania od obserwowanych grup, tak jak odczytuje je sprawdzanie kanału.",
+	"sources.groups.placeholder": "Grupa wydająca, np. FLUX",
+	"sources.groups.follow": "Obserwuj",
+	"sources.groups.auto": "Pobieraj samo",
+	"sources.groups.none": "Nie obserwujesz jeszcze żadnej grupy.",
+	"sources.groups.emptyTitle": "Jeszcze brak wydań",
+	"sources.groups.emptyText": "Wydania obserwowanych grup pojawią się tu od następnego sprawdzenia kanału. Sprawdzanie działa co 15 minut.",
+	"sources.groups.seeders": "Seederzy: {n}",
+	"sources.groups.inLibrary": "W bibliotece: {name}",
+	"sources.groups.add": "Dodaj",
+	"sources.groups.download": "Pobierz",
+	"sources.groups.sent": "Wysłano",
+	"sources.groups.sentTo": "Wysłano do {name}"
 }

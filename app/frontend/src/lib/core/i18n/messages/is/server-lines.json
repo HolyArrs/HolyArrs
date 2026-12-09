@@ -2547,5 +2547,7 @@
 	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl lauk innskráningunni; skráðu þig aftur inn á Simkl undir Aðgangurinn minn",
 	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl hafnaði client id Simkl-forritsins; athugaðu það undir Stillingar > Ytri listar",
 	"server.metadata.simkl-is-not-answering-right-now": "Simkl svarar ekki í augnablikinu; reyndu aftur eftir smá stund",
-	"server.library.renamed-the-folder-to": "Mappan {old} endurnefnd í {torel}"
+	"server.library.renamed-the-folder-to": "Mappan {old} endurnefnd í {torel}",
+	"server.sources.group-is-a-followed-group-id": "group er auðkenni hóps sem þú fylgir",
+	"server.sources.type-a-release-group-name": "sláðu inn nafn útgáfuhóps"
 }

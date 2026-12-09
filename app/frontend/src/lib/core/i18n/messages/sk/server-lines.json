@@ -2547,5 +2547,7 @@
 	"server.metadata.simkl-ended-the-sign-in-sign": "služba Simkl ukončila prihlásenie; prihláste sa znova v sekcii Môj účet",
 	"server.metadata.simkl-turned-down-the-simkl-app": "služba Simkl odmietla client id aplikácie Simkl; skontrolujte ho v Nastavenia > Vonkajšie zoznamy",
 	"server.metadata.simkl-is-not-answering-right-now": "služba Simkl teraz neodpovedá; skúste to o chvíľu znova",
-	"server.library.renamed-the-folder-to": "Priečinok {old} premenovaný na {torel}"
+	"server.library.renamed-the-folder-to": "Priečinok {old} premenovaný na {torel}",
+	"server.sources.group-is-a-followed-group-id": "group je id sledovanej skupiny",
+	"server.sources.type-a-release-group-name": "napíš názov skupiny"
 }

@@ -103,5 +103,19 @@
 	"sources.bridge.brings.stays": "Ваши индексаторы остаются настроенными в {name}.",
 	"sources.bridge.brings.had": "Индексаторов уже здесь: {n}",
 	"sources.bridge.brings.hadFrom": "Импортировано через {apps}",
-	"sources.bridge.brings.keyKept": "Оставьте ключ пустым, чтобы использовать уже имеющийся."
+	"sources.bridge.brings.keyKept": "Оставьте ключ пустым, чтобы использовать уже имеющийся.",
+	"sources.groups.title": "Отслеживаемые группы",
+	"sources.groups.subtitle": "Новые релизы групп, за которыми вы следите, как их читает проверка ленты.",
+	"sources.groups.placeholder": "Релиз-группа, например FLUX",
+	"sources.groups.follow": "Следить",
+	"sources.groups.auto": "Скачивать само",
+	"sources.groups.none": "Вы пока не следите ни за одной группой.",
+	"sources.groups.emptyTitle": "Релизов пока нет",
+	"sources.groups.emptyText": "Релизы отслеживаемых групп появятся здесь со следующей проверки ленты. Проверка идёт каждые 15 минут.",
+	"sources.groups.seeders": "Сиды: {n}",
+	"sources.groups.inLibrary": "В библиотеке: {name}",
+	"sources.groups.add": "Добавить",
+	"sources.groups.download": "Скачать",
+	"sources.groups.sent": "Отправлено",
+	"sources.groups.sentTo": "Отправлено в {name}"
 }

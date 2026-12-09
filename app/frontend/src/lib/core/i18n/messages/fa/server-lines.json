@@ -2547,5 +2547,7 @@
 	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl ورود را پایان داد؛ از حساب من دوباره وارد Simkl شوید",
 	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl شناسهٔ client id برنامهٔ Simkl را نپذیرفت؛ آن را در تنظیمات > فهرست‌های بیرونی بررسی کنید",
 	"server.metadata.simkl-is-not-answering-right-now": "Simkl اکنون پاسخ نمی‌دهد؛ کمی بعد دوباره امتحان کنید",
-	"server.library.renamed-the-folder-to": "نام پوشهٔ {old} به {torel} تغییر کرد"
+	"server.library.renamed-the-folder-to": "نام پوشهٔ {old} به {torel} تغییر کرد",
+	"server.sources.group-is-a-followed-group-id": "group شناسهٔ یک گروه دنبال‌شده است",
+	"server.sources.type-a-release-group-name": "نام یک گروه انتشار را بنویس"
 }

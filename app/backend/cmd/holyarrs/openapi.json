@@ -2657,6 +2657,27 @@
         },
         "type": "object"
       },
+      "FollowedGroup": {
+        "properties": {
+          "auto_download": {
+            "type": "boolean"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "releases": {
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
       "GateDefaults": {
         "properties": {
           "bulk_search_respects_gate": {
@@ -2667,6 +2688,75 @@
           },
           "release_gate": {
             "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "GroupRelease": {
+        "description": "A release seen from a followed group. Its link is never sent.",
+        "properties": {
+          "episode": {
+            "type": "integer"
+          },
+          "group": {
+            "type": "string"
+          },
+          "group_id": {
+            "type": "integer"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "kind": {
+            "description": "movie, show or music, guessed from the name.",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "parsed_title": {
+            "type": "string"
+          },
+          "protocol": {
+            "type": "string"
+          },
+          "published_at": {
+            "nullable": true,
+            "type": "string"
+          },
+          "season": {
+            "type": "integer"
+          },
+          "seeders": {
+            "nullable": true,
+            "type": "integer"
+          },
+          "seen_at": {
+            "type": "string"
+          },
+          "sent_at": {
+            "nullable": true,
+            "type": "string"
+          },
+          "size": {
+            "type": "integer"
+          },
+          "source": {
+            "type": "string"
+          },
+          "source_id": {
+            "type": "integer"
+          },
+          "title_id": {
+            "nullable": true,
+            "type": "integer"
+          },
+          "title_name": {
+            "nullable": true,
+            "type": "string"
+          },
+          "year": {
+            "type": "integer"
           }
         },
         "type": "object"
@@ -18607,6 +18697,251 @@
         "x-holyarrs-scope": "write"
       }
     },
+    "/api/v1/followed-groups": {
+      "get": {
+        "description": "Every followed release group, with whether its new releases download on their own and how many releases are noted.",
+        "operationId": "listFollowedGroups",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/FollowedGroup"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "The followed groups."
+          }
+        },
+        "summary": "List followed release groups",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "settings",
+        "x-holyarrs-scope": "admin"
+      },
+      "post": {
+        "description": "Follows a release group by name. Names are compared without case or punctuation, so the same group spelt another way is refused. From the next feed check on, its new releases are noted.",
+        "operationId": "followGroup",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "auto_download": {
+                    "description": "Send each new release to a Downloader at once.",
+                    "type": "boolean"
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FollowedGroup"
+                }
+              }
+            },
+            "description": "The group followed."
+          },
+          "400": {
+            "description": "No name given."
+          },
+          "409": {
+            "description": "The group is already followed."
+          }
+        },
+        "summary": "Follow a release group",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "settings",
+        "x-holyarrs-scope": "write"
+      }
+    },
+    "/api/v1/followed-groups/releases": {
+      "get": {
+        "description": "Releases from followed groups seen by the feed check in the last 30 days (500 at most), newest first, with the Library title they name if any. Links are never shown.",
+        "operationId": "listGroupReleases",
+        "parameters": [
+          {
+            "description": "Only this followed group.",
+            "in": "query",
+            "name": "group",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Page size (default 200, 500 at most).",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "How many to skip.",
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/GroupRelease"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "The releases."
+          },
+          "400": {
+            "description": "group is not a number."
+          }
+        },
+        "summary": "List releases from followed groups",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "settings",
+        "x-holyarrs-scope": "admin"
+      }
+    },
+    "/api/v1/followed-groups/releases/{id}/download": {
+      "post": {
+        "description": "Sends the release to a Downloader as an outside download, tied to no Library title, and marks it sent. Without downloader_id the first working Downloader for its protocol takes it.",
+        "operationId": "downloadGroupRelease",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "downloader_id": {
+                    "type": "integer"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Sent; names the Downloader."
+          },
+          "404": {
+            "description": "No such release."
+          },
+          "502": {
+            "description": "The Downloader or Source refused it."
+          }
+        },
+        "summary": "Download a release from a followed group",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "settings",
+        "x-holyarrs-scope": "write"
+      }
+    },
+    "/api/v1/followed-groups/{id}": {
+      "delete": {
+        "description": "Stops following the group and removes the releases noted for it.",
+        "operationId": "unfollowGroup",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Removed."
+          }
+        },
+        "summary": "Stop following a release group",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "settings",
+        "x-holyarrs-scope": "write"
+      },
+      "put": {
+        "description": "Turns automatic download of the group's new releases on or off.",
+        "operationId": "editFollowedGroup",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "auto_download": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "auto_download"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Changed."
+          },
+          "404": {
+            "description": "No such group."
+          }
+        },
+        "summary": "Change a followed group",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "settings",
+        "x-holyarrs-scope": "write"
+      }
+    },
     "/api/v1/health": {
       "get": {
         "description": "Version, schema, uptime, write waits, Sources, Downloaders and live clients. The health checks are at /health/checks.",
@@ -24969,6 +25304,84 @@
         "x-holyarrs-scope": "write"
       }
     },
+    "/api/v1/my/simkl": {
+      "delete": {
+        "responses": {},
+        "summary": "",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "write"
+      },
+      "get": {
+        "responses": {},
+        "summary": "",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "read"
+      },
+      "post": {
+        "responses": {},
+        "summary": "",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "write"
+      },
+      "put": {
+        "responses": {},
+        "summary": "",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "write"
+      }
+    },
+    "/api/v1/my/simkl/check": {
+      "post": {
+        "responses": {},
+        "summary": "",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "write"
+      }
+    },
+    "/api/v1/my/trakt": {
+      "delete": {
+        "responses": {},
+        "summary": "",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "write"
+      },
+      "get": {
+        "responses": {},
+        "summary": "",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "read"
+      },
+      "post": {
+        "responses": {},
+        "summary": "",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "write"
+      },
+      "put": {
+        "responses": {},
+        "summary": "",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "write"
+      }
+    },
+    "/api/v1/my/trakt/check": {
+      "post": {
+        "responses": {},
+        "summary": "",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "write"
+      }
+    },
     "/api/v1/my/views": {
       "get": {
         "description": "The Library and Calendar views I picked last, kept on my account so every device opens on them. The same picks come with Who am I.",
@@ -31102,6 +31515,22 @@
         },
         "summary": "Save the side files setting",
         "x-holyarrs-part": "media",
+        "x-holyarrs-permission": "settings",
+        "x-holyarrs-scope": "write"
+      }
+    },
+    "/api/v1/settings/simkl-key": {
+      "get": {
+        "responses": {},
+        "summary": "",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "settings",
+        "x-holyarrs-scope": "admin"
+      },
+      "put": {
+        "responses": {},
+        "summary": "",
+        "x-holyarrs-part": "core",
         "x-holyarrs-permission": "settings",
         "x-holyarrs-scope": "write"
       }
