@@ -77,6 +77,8 @@
 	"downloads.bar.library": "Biblioteka",
 	"downloads.bar.moreActions": "Daugiau veiksmų: {key}",
 	"downloads.bar.network": "Tinklas",
+	"downloads.bar.noCategory": "Be kategorijos",
+	"downloads.bar.noTags": "Be žymų",
 	"downloads.bar.show": "Rodyti: {count}",
 	"downloads.bar.showSidebar": "Rodyti šoninę juostą",
 	"downloads.bar.tags": "Žymos",

@@ -77,6 +77,8 @@
 	"downloads.bar.library": "ספרייה",
 	"downloads.bar.moreActions": "עוד פעולות {key}",
 	"downloads.bar.network": "רשת",
+	"downloads.bar.noCategory": "ללא קטגוריה",
+	"downloads.bar.noTags": "ללא תגיות",
 	"downloads.bar.show": "הצגת {count}",
 	"downloads.bar.showSidebar": "הצגת סרגל צד",
 	"downloads.bar.tags": "תגיות",

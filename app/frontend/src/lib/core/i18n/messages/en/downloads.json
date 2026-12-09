@@ -77,6 +77,8 @@
 	"downloads.bar.library": "Library",
 	"downloads.bar.moreActions": "More {key} actions",
 	"downloads.bar.network": "Network",
+	"downloads.bar.noCategory": "No category",
+	"downloads.bar.noTags": "No tags",
 	"downloads.bar.show": "Show {count}",
 	"downloads.bar.showSidebar": "Show sidebar",
 	"downloads.bar.tags": "Tags",

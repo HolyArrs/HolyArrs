@@ -77,6 +77,8 @@
 	"downloads.bar.library": "লাইব্রেরি",
 	"downloads.bar.moreActions": "{key}-এর আরও অ্যাকশন",
 	"downloads.bar.network": "নেটওয়ার্ক",
+	"downloads.bar.noCategory": "কোনো বিভাগ নেই",
+	"downloads.bar.noTags": "কোনো ট্যাগ নেই",
 	"downloads.bar.show": "{count}টি দেখান",
 	"downloads.bar.showSidebar": "সাইডবার দেখান",
 	"downloads.bar.tags": "ট্যাগ",

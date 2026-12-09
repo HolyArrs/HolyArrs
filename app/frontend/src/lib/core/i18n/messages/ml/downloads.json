@@ -77,6 +77,8 @@
 	"downloads.bar.library": "ലൈബ്രറി",
 	"downloads.bar.moreActions": "കൂടുതൽ {key} പ്രവർത്തനങ്ങൾ",
 	"downloads.bar.network": "നെറ്റ്‌വർക്ക്",
+	"downloads.bar.noCategory": "വിഭാഗമില്ല",
+	"downloads.bar.noTags": "ടാഗുകളില്ല",
 	"downloads.bar.show": "{count} കാണിക്കുക",
 	"downloads.bar.showSidebar": "സൈഡ്‌ബാർ കാണിക്കുക",
 	"downloads.bar.tags": "ടാഗുകൾ",

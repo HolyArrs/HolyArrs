@@ -77,6 +77,8 @@
 	"downloads.bar.library": "媒體庫",
 	"downloads.bar.moreActions": "更多 {key} 操作",
 	"downloads.bar.network": "網路",
+	"downloads.bar.noCategory": "無分類",
+	"downloads.bar.noTags": "無標籤",
 	"downloads.bar.show": "顯示 {count} 項",
 	"downloads.bar.showSidebar": "顯示側邊欄",
 	"downloads.bar.tags": "標籤",

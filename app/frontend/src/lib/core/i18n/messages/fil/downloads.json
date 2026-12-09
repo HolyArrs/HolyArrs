@@ -77,6 +77,8 @@
 	"downloads.bar.library": "Library",
 	"downloads.bar.moreActions": "Higit pang aksyon sa {key}",
 	"downloads.bar.network": "Network",
+	"downloads.bar.noCategory": "Walang kategorya",
+	"downloads.bar.noTags": "Walang tag",
 	"downloads.bar.show": "Ipakita ang {count}",
 	"downloads.bar.showSidebar": "Ipakita ang sidebar",
 	"downloads.bar.tags": "Mga tag",

@@ -77,6 +77,8 @@
 	"downloads.bar.library": "లైబ్రరీ",
 	"downloads.bar.moreActions": "మరిన్ని {key} చర్యలు",
 	"downloads.bar.network": "నెట్‌వర్క్",
+	"downloads.bar.noCategory": "వర్గం లేదు",
+	"downloads.bar.noTags": "ట్యాగ్‌లు లేవు",
 	"downloads.bar.show": "{count} చూపించు",
 	"downloads.bar.showSidebar": "సైడ్‌బార్ చూపించు",
 	"downloads.bar.tags": "ట్యాగ్‌లు",

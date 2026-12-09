@@ -77,6 +77,8 @@
 	"downloads.bar.library": "ไลบรารี",
 	"downloads.bar.moreActions": "การดำเนินการ{key}เพิ่มเติม",
 	"downloads.bar.network": "เครือข่าย",
+	"downloads.bar.noCategory": "ไม่มีหมวดหมู่",
+	"downloads.bar.noTags": "ไม่มีแท็ก",
 	"downloads.bar.show": "แสดง {count}",
 	"downloads.bar.showSidebar": "แสดงแถบด้านข้าง",
 	"downloads.bar.tags": "แท็ก",

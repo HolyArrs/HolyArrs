@@ -77,6 +77,8 @@
 	"downloads.bar.library": "ライブラリ",
 	"downloads.bar.moreActions": "{key} のその他の操作",
 	"downloads.bar.network": "ネットワーク",
+	"downloads.bar.noCategory": "カテゴリなし",
+	"downloads.bar.noTags": "タグなし",
 	"downloads.bar.show": "{count} 件を表示",
 	"downloads.bar.showSidebar": "サイドバーを表示",
 	"downloads.bar.tags": "タグ",

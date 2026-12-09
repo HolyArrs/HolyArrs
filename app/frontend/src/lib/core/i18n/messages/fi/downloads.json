@@ -77,6 +77,8 @@
 	"downloads.bar.library": "Kirjasto",
 	"downloads.bar.moreActions": "Lisää toimintoja: {key}",
 	"downloads.bar.network": "Verkko",
+	"downloads.bar.noCategory": "Ei luokkaa",
+	"downloads.bar.noTags": "Ei tunnisteita",
 	"downloads.bar.show": "Näytä {count}",
 	"downloads.bar.showSidebar": "Näytä sivupalkki",
 	"downloads.bar.tags": "Tunnisteet",

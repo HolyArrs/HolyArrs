@@ -77,6 +77,8 @@
 	"downloads.bar.library": "Pustaka",
 	"downloads.bar.moreActions": "Lagi tindakan {key}",
 	"downloads.bar.network": "Rangkaian",
+	"downloads.bar.noCategory": "Tiada kategori",
+	"downloads.bar.noTags": "Tiada tag",
 	"downloads.bar.show": "Tunjuk {count}",
 	"downloads.bar.showSidebar": "Tunjuk bar sisi",
 	"downloads.bar.tags": "Tag",

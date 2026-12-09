@@ -77,6 +77,8 @@
 	"downloads.bar.library": "المكتبة",
 	"downloads.bar.moreActions": "مزيد من إجراءات {key}",
 	"downloads.bar.network": "الشبكة",
+	"downloads.bar.noCategory": "بلا فئة",
+	"downloads.bar.noTags": "بلا وسوم",
 	"downloads.bar.show": "اعرض {count}",
 	"downloads.bar.showSidebar": "إظهار الشريط الجانبي",
 	"downloads.bar.tags": "الوسوم",

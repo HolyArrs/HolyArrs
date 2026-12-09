@@ -77,6 +77,8 @@
 	"downloads.bar.library": "媒体库",
 	"downloads.bar.moreActions": "更多 {key} 操作",
 	"downloads.bar.network": "网络",
+	"downloads.bar.noCategory": "无分类",
+	"downloads.bar.noTags": "无标签",
 	"downloads.bar.show": "显示 {count} 项",
 	"downloads.bar.showSidebar": "显示侧边栏",
 	"downloads.bar.tags": "标签",

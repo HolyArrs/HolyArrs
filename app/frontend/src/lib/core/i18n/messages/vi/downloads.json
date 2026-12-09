@@ -77,6 +77,8 @@
 	"downloads.bar.library": "Thư viện",
 	"downloads.bar.moreActions": "Thêm thao tác {key}",
 	"downloads.bar.network": "Mạng",
+	"downloads.bar.noCategory": "Không có danh mục",
+	"downloads.bar.noTags": "Không có thẻ",
 	"downloads.bar.show": "Hiện {count}",
 	"downloads.bar.showSidebar": "Hiện thanh bên",
 	"downloads.bar.tags": "Thẻ",

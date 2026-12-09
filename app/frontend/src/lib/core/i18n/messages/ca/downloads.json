@@ -77,6 +77,8 @@
 	"downloads.bar.library": "Biblioteca",
 	"downloads.bar.moreActions": "Més accions de {key}",
 	"downloads.bar.network": "Xarxa",
+	"downloads.bar.noCategory": "Sense categoria",
+	"downloads.bar.noTags": "Sense etiquetes",
 	"downloads.bar.show": "Mostra {count}",
 	"downloads.bar.showSidebar": "Mostra la barra lateral",
 	"downloads.bar.tags": "Etiquetes",

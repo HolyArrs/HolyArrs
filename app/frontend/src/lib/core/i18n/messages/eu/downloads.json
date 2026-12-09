@@ -77,6 +77,8 @@
 	"downloads.bar.library": "Liburutegia",
 	"downloads.bar.moreActions": "Ekintza gehiago: {key}",
 	"downloads.bar.network": "Sarea",
+	"downloads.bar.noCategory": "Kategoriarik gabe",
+	"downloads.bar.noTags": "Etiketarik gabe",
 	"downloads.bar.show": "Erakutsi {count}",
 	"downloads.bar.showSidebar": "Erakutsi alboko barra",
 	"downloads.bar.tags": "Etiketak",

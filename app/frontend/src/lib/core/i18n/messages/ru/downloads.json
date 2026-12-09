@@ -77,6 +77,8 @@
 	"downloads.bar.library": "Медиатека",
 	"downloads.bar.moreActions": "Другие действия: {key}",
 	"downloads.bar.network": "Сеть",
+	"downloads.bar.noCategory": "Без категории",
+	"downloads.bar.noTags": "Без тегов",
 	"downloads.bar.show": "Показать: {count}",
 	"downloads.bar.showSidebar": "Показать боковую панель",
 	"downloads.bar.tags": "Теги",

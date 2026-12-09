@@ -77,6 +77,8 @@
 	"downloads.bar.library": "Knihovna",
 	"downloads.bar.moreActions": "Další akce: {key}",
 	"downloads.bar.network": "Síť",
+	"downloads.bar.noCategory": "Bez kategorie",
+	"downloads.bar.noTags": "Bez štítků",
 	"downloads.bar.show": "Zobrazit: {count}",
 	"downloads.bar.showSidebar": "Zobrazit postranní panel",
 	"downloads.bar.tags": "Štítky",

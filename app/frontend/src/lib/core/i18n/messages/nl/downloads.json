@@ -77,6 +77,8 @@
 	"downloads.bar.library": "Bibliotheek",
 	"downloads.bar.moreActions": "Meer acties voor {key}",
 	"downloads.bar.network": "Netwerk",
+	"downloads.bar.noCategory": "Geen categorie",
+	"downloads.bar.noTags": "Geen tags",
 	"downloads.bar.show": "{count} tonen",
 	"downloads.bar.showSidebar": "Zijbalk tonen",
 	"downloads.bar.tags": "Tags",

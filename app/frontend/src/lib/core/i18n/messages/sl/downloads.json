@@ -77,6 +77,8 @@
 	"downloads.bar.library": "Knjižnica",
 	"downloads.bar.moreActions": "Več dejanj {key}",
 	"downloads.bar.network": "Omrežje",
+	"downloads.bar.noCategory": "Brez kategorije",
+	"downloads.bar.noTags": "Brez oznak",
 	"downloads.bar.show": "Pokaži {count}",
 	"downloads.bar.showSidebar": "Pokaži stransko vrstico",
 	"downloads.bar.tags": "Oznake",

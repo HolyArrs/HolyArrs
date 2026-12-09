@@ -77,6 +77,8 @@
 	"downloads.bar.library": "Kütüphane",
 	"downloads.bar.moreActions": "Daha fazla {key} işlemi",
 	"downloads.bar.network": "Ağ",
+	"downloads.bar.noCategory": "Kategorisiz",
+	"downloads.bar.noTags": "Etiketsiz",
 	"downloads.bar.show": "{count} göster",
 	"downloads.bar.showSidebar": "Kenar çubuğunu göster",
 	"downloads.bar.tags": "Etiketler",

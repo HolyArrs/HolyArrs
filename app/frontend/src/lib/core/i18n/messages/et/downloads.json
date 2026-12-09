@@ -77,6 +77,8 @@
 	"downloads.bar.library": "Meediakogu",
 	"downloads.bar.moreActions": "Rohkem toiminguid: {key}",
 	"downloads.bar.network": "Võrk",
+	"downloads.bar.noCategory": "Kategooriata",
+	"downloads.bar.noTags": "Siltideta",
 	"downloads.bar.show": "Näita {count}",
 	"downloads.bar.showSidebar": "Näita külgriba",
 	"downloads.bar.tags": "Sildid",

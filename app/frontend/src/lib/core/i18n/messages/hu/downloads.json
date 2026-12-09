@@ -77,6 +77,8 @@
 	"downloads.bar.library": "Médiatár",
 	"downloads.bar.moreActions": "További {key} műveletek",
 	"downloads.bar.network": "Hálózat",
+	"downloads.bar.noCategory": "Kategória nélkül",
+	"downloads.bar.noTags": "Címke nélkül",
 	"downloads.bar.show": "{count} megjelenítése",
 	"downloads.bar.showSidebar": "Oldalsáv megjelenítése",
 	"downloads.bar.tags": "Címkék",

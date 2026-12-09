@@ -77,6 +77,8 @@
 	"downloads.bar.library": "Bibliotecă",
 	"downloads.bar.moreActions": "Mai multe acțiuni {key}",
 	"downloads.bar.network": "Rețea",
+	"downloads.bar.noCategory": "Fără categorie",
+	"downloads.bar.noTags": "Fără etichete",
 	"downloads.bar.show": "Arată {count}",
 	"downloads.bar.showSidebar": "Arată bara laterală",
 	"downloads.bar.tags": "Etichete",

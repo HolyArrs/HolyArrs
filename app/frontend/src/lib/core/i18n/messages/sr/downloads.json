@@ -77,6 +77,8 @@
 	"downloads.bar.library": "Библиотека",
 	"downloads.bar.moreActions": "Више радњи: {key}",
 	"downloads.bar.network": "Мрежа",
+	"downloads.bar.noCategory": "Без категорије",
+	"downloads.bar.noTags": "Без ознака",
 	"downloads.bar.show": "Прикажи {count}",
 	"downloads.bar.showSidebar": "Прикажи бочну траку",
 	"downloads.bar.tags": "Ознаке",

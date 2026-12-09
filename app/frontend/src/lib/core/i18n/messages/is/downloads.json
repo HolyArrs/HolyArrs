@@ -77,6 +77,8 @@
 	"downloads.bar.library": "Safn",
 	"downloads.bar.moreActions": "Fleiri {key}-aðgerðir",
 	"downloads.bar.network": "Net",
+	"downloads.bar.noCategory": "Enginn flokkur",
+	"downloads.bar.noTags": "Engin merki",
 	"downloads.bar.show": "Sýna {count}",
 	"downloads.bar.showSidebar": "Sýna hliðarstiku",
 	"downloads.bar.tags": "Merki",

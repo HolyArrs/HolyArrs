@@ -77,6 +77,8 @@
 	"downloads.bar.library": "Bibliotēka",
 	"downloads.bar.moreActions": "Vairāk darbību: {key}",
 	"downloads.bar.network": "Tīkls",
+	"downloads.bar.noCategory": "Bez kategorijas",
+	"downloads.bar.noTags": "Bez birkām",
 	"downloads.bar.show": "Rādīt {count}",
 	"downloads.bar.showSidebar": "Rādīt sānjoslu",
 	"downloads.bar.tags": "Birkas",

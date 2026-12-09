@@ -77,6 +77,8 @@
 	"downloads.bar.library": "लाइब्रेरी",
 	"downloads.bar.moreActions": "{key} के और काम",
 	"downloads.bar.network": "नेटवर्क",
+	"downloads.bar.noCategory": "बिना श्रेणी",
+	"downloads.bar.noTags": "बिना टैग",
 	"downloads.bar.show": "{count} दिखाएं",
 	"downloads.bar.showSidebar": "साइडबार दिखाएं",
 	"downloads.bar.tags": "टैग",

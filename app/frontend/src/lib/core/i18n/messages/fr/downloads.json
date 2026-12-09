@@ -77,6 +77,8 @@
 	"downloads.bar.library": "Bibliothèque",
 	"downloads.bar.moreActions": "Plus d'actions : {key}",
 	"downloads.bar.network": "Réseau",
+	"downloads.bar.noCategory": "Sans catégorie",
+	"downloads.bar.noTags": "Sans étiquette",
 	"downloads.bar.show": "Afficher {count}",
 	"downloads.bar.showSidebar": "Afficher la barre latérale",
 	"downloads.bar.tags": "Étiquettes",

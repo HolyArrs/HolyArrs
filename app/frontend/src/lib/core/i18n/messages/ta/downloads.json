@@ -77,6 +77,8 @@
 	"downloads.bar.library": "நூலகம்",
 	"downloads.bar.moreActions": "மேலும் {key} செயல்கள்",
 	"downloads.bar.network": "நெட்வொர்க்",
+	"downloads.bar.noCategory": "வகை இல்லை",
+	"downloads.bar.noTags": "குறிச்சொற்கள் இல்லை",
 	"downloads.bar.show": "{count} ஐக் காட்டு",
 	"downloads.bar.showSidebar": "பக்கப்பட்டியைக் காட்டு",
 	"downloads.bar.tags": "குறிச்சொற்கள்",

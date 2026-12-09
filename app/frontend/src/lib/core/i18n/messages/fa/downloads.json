@@ -77,6 +77,8 @@
 	"downloads.bar.library": "کتابخانه",
 	"downloads.bar.moreActions": "اقدام‌های بیشتر {key}",
 	"downloads.bar.network": "شبکه",
+	"downloads.bar.noCategory": "بدون دسته",
+	"downloads.bar.noTags": "بدون برچسب",
 	"downloads.bar.show": "نمایش {count}",
 	"downloads.bar.showSidebar": "نمایش نوار کناری",
 	"downloads.bar.tags": "برچسب‌ها",

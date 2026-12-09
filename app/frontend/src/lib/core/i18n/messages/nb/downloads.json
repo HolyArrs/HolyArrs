@@ -77,6 +77,8 @@
 	"downloads.bar.library": "Bibliotek",
 	"downloads.bar.moreActions": "Flere {key}-handlinger",
 	"downloads.bar.network": "Nettverk",
+	"downloads.bar.noCategory": "Ingen kategori",
+	"downloads.bar.noTags": "Ingen etiketter",
 	"downloads.bar.show": "Vis {count}",
 	"downloads.bar.showSidebar": "Vis sidepanel",
 	"downloads.bar.tags": "Etiketter",
