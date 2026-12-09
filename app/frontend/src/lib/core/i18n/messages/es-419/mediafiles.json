@@ -298,6 +298,7 @@
 	"mediafiles.release.wouldHold": "Quedaría en espera",
 	"mediafiles.release.judged": "Evaluado",
 	"mediafiles.release.seeders": "{n} seeders",
+	"mediafiles.release.freeleech": "Freeleech",
 	"mediafiles.release.points": "{n} puntos",
 	"mediafiles.release.ranked": "puesto {n}",
 	"mediafiles.release.didNotPass": "No pasó: {why}. Al elegirlo se ignora eso.",

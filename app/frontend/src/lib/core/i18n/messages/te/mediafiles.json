@@ -298,6 +298,7 @@
 	"mediafiles.release.wouldHold": "నిలిపివుంచబడుతుంది",
 	"mediafiles.release.judged": "అంచనా వేయబడింది",
 	"mediafiles.release.seeders": "{n} సీడర్లు",
+	"mediafiles.release.freeleech": "ఫ్రీలీచ్",
 	"mediafiles.release.points": "{n} పాయింట్లు",
 	"mediafiles.release.ranked": "ర్యాంక్ {n}",
 	"mediafiles.release.didNotPass": "ఇది పాస్ కాలేదు: {why}. దీన్ని ఎంచుకుంటే అది విస్మరించబడుతుంది.",

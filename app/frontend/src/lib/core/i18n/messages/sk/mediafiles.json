@@ -297,6 +297,7 @@
 	"mediafiles.release.wouldHold": "Bolo by pozastavené",
 	"mediafiles.release.judged": "Posúdené",
 	"mediafiles.release.seeders": "Seedrov: {n}",
+	"mediafiles.release.freeleech": "Freeleech",
 	"mediafiles.release.points": "Bodov: {n}",
 	"mediafiles.release.ranked": "poradie {n}",
 	"mediafiles.release.didNotPass": "Neprešlo: {why}. Výber to prepíše.",

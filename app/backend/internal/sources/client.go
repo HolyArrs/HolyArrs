@@ -762,6 +762,11 @@ func parseItems(body []byte, protocol string) ([]Item, error) {
 				if n, err := strconv.Atoi(a.Value); err == nil {
 					i.Peers = &n
 				}
+			case "tag":
+				// Prowlarr also names its flags as tags.
+				if strings.EqualFold(strings.TrimSpace(a.Value), "freeleech") {
+					i.Freeleech = true
+				}
 			case "downloadvolumefactor":
 				if f, err := strconv.ParseFloat(strings.TrimSpace(a.Value), 64); err == nil && f == 0 {
 					i.Freeleech = true

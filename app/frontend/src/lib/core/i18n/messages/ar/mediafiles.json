@@ -298,6 +298,7 @@
 	"mediafiles.release.wouldHold": "كان سيؤجَّل",
 	"mediafiles.release.judged": "تم تقييمه",
 	"mediafiles.release.seeders": "{n} مزودين (seeders)",
+	"mediafiles.release.freeleech": "Freeleech",
 	"mediafiles.release.points": "{n} نقاط",
 	"mediafiles.release.ranked": "المرتبة {n}",
 	"mediafiles.release.didNotPass": "لم يجتز: {why}. اختياره يتجاوز ذلك.",

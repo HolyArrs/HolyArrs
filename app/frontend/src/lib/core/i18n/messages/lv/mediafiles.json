@@ -297,6 +297,7 @@
 	"mediafiles.release.wouldHold": "Tiktu aizturēts",
 	"mediafiles.release.judged": "Izvērtēts",
 	"mediafiles.release.seeders": "Sējēji: {n}",
+	"mediafiles.release.freeleech": "Freeleech",
 	"mediafiles.release.points": "Punkti: {n}",
 	"mediafiles.release.ranked": "vieta: {n}",
 	"mediafiles.release.didNotPass": "Tas neizturēja pārbaudi: {why}. Izvēloties to, tas tiek ignorēts.",

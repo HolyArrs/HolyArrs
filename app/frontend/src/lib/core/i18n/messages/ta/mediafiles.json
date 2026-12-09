@@ -297,6 +297,7 @@
 	"mediafiles.release.wouldHold": "நிறுத்தி வைக்கப்படும்",
 	"mediafiles.release.judged": "மதிப்பிடப்பட்டது",
 	"mediafiles.release.seeders": "{n} சீடர்கள்",
+	"mediafiles.release.freeleech": "ஃப்ரீலீச்",
 	"mediafiles.release.points": "{n} புள்ளிகள்",
 	"mediafiles.release.ranked": "தரவரிசை {n}",
 	"mediafiles.release.didNotPass": "இது தேர்ச்சி பெறவில்லை: {why}. இதைத் தேர்ந்தெடுத்தால் அது மீறப்படும்.",

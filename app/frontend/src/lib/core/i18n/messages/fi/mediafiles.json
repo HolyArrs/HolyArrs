@@ -297,6 +297,7 @@
 	"mediafiles.release.wouldHold": "Pidätettäisiin",
 	"mediafiles.release.judged": "Arvioitu",
 	"mediafiles.release.seeders": "{n} jakajaa",
+	"mediafiles.release.freeleech": "Freeleech",
 	"mediafiles.release.points": "{n} pistettä",
 	"mediafiles.release.ranked": "sijalla {n}",
 	"mediafiles.release.didNotPass": "Se ei läpäissyt: {why}. Valitseminen ohittaa sen.",

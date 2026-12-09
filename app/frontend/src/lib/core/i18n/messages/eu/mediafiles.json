@@ -298,6 +298,7 @@
 	"mediafiles.release.wouldHold": "Atxikiko litzateke",
 	"mediafiles.release.judged": "Ebaluatua",
 	"mediafiles.release.seeders": "{n} emaile (seeders)",
+	"mediafiles.release.freeleech": "Freeleech",
 	"mediafiles.release.points": "{n} puntu",
 	"mediafiles.release.ranked": "{n}. postua",
 	"mediafiles.release.didNotPass": "Ez du gainditu: {why}. Aukeratzeak hori baliogabetzen du.",

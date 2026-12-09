@@ -297,6 +297,7 @@
 	"mediafiles.release.wouldHold": "Visszatartanák",
 	"mediafiles.release.judged": "Elbírálva",
 	"mediafiles.release.seeders": "{n} seeder",
+	"mediafiles.release.freeleech": "Freeleech",
 	"mediafiles.release.points": "{n} pont",
 	"mediafiles.release.ranked": "{n}. helyen",
 	"mediafiles.release.didNotPass": "Nem ment át: {why}. A kiválasztása ezt felülírja.",

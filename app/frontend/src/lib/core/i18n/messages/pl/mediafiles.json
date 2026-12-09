@@ -298,6 +298,7 @@
 	"mediafiles.release.wouldHold": "Zostałby wstrzymany",
 	"mediafiles.release.judged": "Oceniony",
 	"mediafiles.release.seeders": "Seederów: {n}",
+	"mediafiles.release.freeleech": "Freeleech",
 	"mediafiles.release.points": "Punktów: {n}",
 	"mediafiles.release.ranked": "miejsce {n}",
 	"mediafiles.release.didNotPass": "Nie przeszedł: {why}. Wybranie go to zmienia.",

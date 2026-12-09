@@ -297,6 +297,7 @@
 	"mediafiles.release.wouldHold": "จะถูกพักไว้",
 	"mediafiles.release.judged": "ตัดสินแล้ว",
 	"mediafiles.release.seeders": "ซีด {n}",
+	"mediafiles.release.freeleech": "Freeleech",
 	"mediafiles.release.points": "{n} คะแนน",
 	"mediafiles.release.ranked": "อันดับ {n}",
 	"mediafiles.release.didNotPass": "ไม่ผ่าน: {why} การเลือกจะข้ามเรื่องนี้",

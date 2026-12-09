@@ -297,6 +297,7 @@
 	"mediafiles.release.wouldHold": "Ville blive holdt tilbage",
 	"mediafiles.release.judged": "Bedømt",
 	"mediafiles.release.seeders": "{n} seeders",
+	"mediafiles.release.freeleech": "Freeleech",
 	"mediafiles.release.points": "{n} point",
 	"mediafiles.release.ranked": "rangeret {n}",
 	"mediafiles.release.didNotPass": "Den bestod ikke: {why}. Hvis du vælger den, tilsidesættes det.",

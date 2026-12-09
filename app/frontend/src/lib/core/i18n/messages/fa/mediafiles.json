@@ -297,6 +297,7 @@
 	"mediafiles.release.wouldHold": "نگه داشته می‌شد",
 	"mediafiles.release.judged": "بررسی شد",
 	"mediafiles.release.seeders": "{n} seeder",
+	"mediafiles.release.freeleech": "Freeleech",
 	"mediafiles.release.points": "{n} امتیاز",
 	"mediafiles.release.ranked": "رتبه {n}",
 	"mediafiles.release.didNotPass": "این رد نشد: {why}. انتخاب آن این را نادیده می‌گیرد.",

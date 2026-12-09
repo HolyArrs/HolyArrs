@@ -297,6 +297,7 @@
 	"mediafiles.release.wouldHold": "Akan ditahan",
 	"mediafiles.release.judged": "Dinilai",
 	"mediafiles.release.seeders": "{n} seeder",
+	"mediafiles.release.freeleech": "Freeleech",
 	"mediafiles.release.points": "{n} mata",
 	"mediafiles.release.ranked": "tempat ke-{n}",
 	"mediafiles.release.didNotPass": "Ia tidak lulus: {why}. Memilihnya mengatasi itu.",

@@ -297,6 +297,7 @@
 	"mediafiles.release.wouldHold": "Bilo bi zadržano",
 	"mediafiles.release.judged": "Prosuđeno",
 	"mediafiles.release.seeders": "Seedera: {n}",
+	"mediafiles.release.freeleech": "Freeleech",
 	"mediafiles.release.points": "Bodova: {n}",
 	"mediafiles.release.ranked": "rang {n}",
 	"mediafiles.release.didNotPass": "Nije prošlo: {why}. Odabir to nadjačava.",

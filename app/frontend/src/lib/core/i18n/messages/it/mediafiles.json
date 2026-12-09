@@ -298,6 +298,7 @@
 	"mediafiles.release.wouldHold": "Sarebbe in attesa",
 	"mediafiles.release.judged": "Valutata",
 	"mediafiles.release.seeders": "{n} seeder",
+	"mediafiles.release.freeleech": "Freeleech",
 	"mediafiles.release.points": "{n} punti",
 	"mediafiles.release.ranked": "in posizione {n}",
 	"mediafiles.release.didNotPass": "Non ha superato il controllo: {why}. Sceglierla lo scavalca.",

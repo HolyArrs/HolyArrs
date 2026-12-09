@@ -298,6 +298,7 @@
 	"mediafiles.release.wouldHold": "Был бы отложен",
 	"mediafiles.release.judged": "Оценён",
 	"mediafiles.release.seeders": "Сидеров: {n}",
+	"mediafiles.release.freeleech": "Freeleech",
 	"mediafiles.release.points": "Баллов: {n}",
 	"mediafiles.release.ranked": "место {n}",
 	"mediafiles.release.didNotPass": "Не прошёл: {why}. Если выбрать его, это будет обойдено.",

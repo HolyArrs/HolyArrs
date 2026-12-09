@@ -297,6 +297,7 @@
 	"mediafiles.release.wouldHold": "Mahohold sana",
 	"mediafiles.release.judged": "Hinusgahan",
 	"mediafiles.release.seeders": "{n} seeder",
+	"mediafiles.release.freeleech": "Freeleech",
 	"mediafiles.release.points": "{n} puntos",
 	"mediafiles.release.ranked": "pang-{n} ang ranggo",
 	"mediafiles.release.didNotPass": "Hindi ito pumasa: {why}. Nalalampasan iyon kapag pinili ito.",

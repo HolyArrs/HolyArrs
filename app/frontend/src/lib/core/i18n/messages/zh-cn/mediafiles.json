@@ -298,6 +298,7 @@
 	"mediafiles.release.wouldHold": "会被暂缓",
 	"mediafiles.release.judged": "已评判",
 	"mediafiles.release.seeders": "{n} 个做种",
+	"mediafiles.release.freeleech": "免费",
 	"mediafiles.release.points": "{n} 分",
 	"mediafiles.release.ranked": "排名第 {n}",
 	"mediafiles.release.didNotPass": "它没有通过：{why}。选用它会覆盖这一点。",

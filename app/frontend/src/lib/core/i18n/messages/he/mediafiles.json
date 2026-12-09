@@ -297,6 +297,7 @@
 	"mediafiles.release.wouldHold": "היה מוחזק",
 	"mediafiles.release.judged": "נשפט",
 	"mediafiles.release.seeders": "{n} סידרים",
+	"mediafiles.release.freeleech": "Freeleech",
 	"mediafiles.release.points": "{n} נקודות",
 	"mediafiles.release.ranked": "דירוג {n}",
 	"mediafiles.release.didNotPass": "הוא לא עבר: {why}. בחירה בו עוקפת את זה.",

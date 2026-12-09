@@ -297,6 +297,7 @@
 	"mediafiles.release.wouldHold": "Било би задржано",
 	"mediafiles.release.judged": "Оцењено",
 	"mediafiles.release.seeders": "{n} сидера",
+	"mediafiles.release.freeleech": "Freeleech",
 	"mediafiles.release.points": "{n} поена",
 	"mediafiles.release.ranked": "рангирано {n}",
 	"mediafiles.release.didNotPass": "Није прошло: {why}. Избор га заобилази.",
