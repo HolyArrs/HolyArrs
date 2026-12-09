@@ -8,6 +8,8 @@
 	"subtitles.from.default": "езиците по подразбиране",
 	"subtitles.from.episode": "зададено за този епизод",
 	"subtitles.from.movie": "зададено за този филм",
+	"subtitles.from.offMovies": "търсенето е изключено за филми",
+	"subtitles.from.offShows": "търсенето е изключено за сериали",
 	"subtitles.from.show": "зададено за този сериал",
 	"subtitles.from.version": "зададено за този вариант",
 	"subtitles.hi.either": "Без предпочитание",

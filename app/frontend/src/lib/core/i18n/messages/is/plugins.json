@@ -402,5 +402,10 @@
 	"plugins.remoteFunnelError": "Tailscale leyfði það ekki: {error}",
 	"plugins.remoteFunnelUpdate": "Uppfærðu Tailscale-viðbótina til að nota þetta.",
 	"plugins.remoteFunnelAIOff": "Gervigreindartengingar eru óvirkar, svo gervigreindarforrit geta ekki tengst enn.",
-	"plugins.remoteFunnelAIOn": "Kveikja á gervigreindartengingum"
+	"plugins.remoteFunnelAIOn": "Kveikja á gervigreindartengingum",
+	"plugins.pageWho": "Hver má opna {title}",
+	"plugins.pageForOwner": "Bara ég",
+	"plugins.pageForAdmins": "Stjórnendur",
+	"plugins.pageForEveryone": "Allir innskráðir",
+	"plugins.pageForKids": "Allir, líka börn"
 }

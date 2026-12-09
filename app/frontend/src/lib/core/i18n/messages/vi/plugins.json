@@ -402,5 +402,10 @@
 	"plugins.remoteFunnelError": "Tailscale không cho phép: {error}",
 	"plugins.remoteFunnelUpdate": "Cập nhật plugin Tailscale để dùng tính năng này.",
 	"plugins.remoteFunnelAIOff": "Kết nối AI đang tắt, nên ứng dụng AI chưa thể kết nối.",
-	"plugins.remoteFunnelAIOn": "Bật kết nối AI"
+	"plugins.remoteFunnelAIOn": "Bật kết nối AI",
+	"plugins.pageWho": "Ai có thể mở {title}",
+	"plugins.pageForOwner": "Chỉ mình tôi",
+	"plugins.pageForAdmins": "Quản trị viên",
+	"plugins.pageForEveryone": "Mọi người đã đăng nhập",
+	"plugins.pageForKids": "Mọi người, cả trẻ em"
 }

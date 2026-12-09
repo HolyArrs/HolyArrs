@@ -492,6 +492,12 @@
 	"server.metadata.war-politics": "Gerra eta politika",
 	"server.metadata.whodunit": "Nork egin du?",
 	"server.metadata.witty": "Zorrotza",
+	"server.migrate.bazarr-does-not-search-subtitles-for": "Bazarr-ek ez die azpititulurik bilatzen",
+	"server.migrate.no-subtitle-search-for-movies": "filmetarako azpititulurik ez da bilatzen",
+	"server.migrate.no-subtitle-search-for-shows": "telesailetarako azpititulurik ez da bilatzen",
+	"server.migrate.subtitle-search-is-already-off-for": "azpitituluen bilaketa desaktibatuta dago jada haientzat",
+	"server.migrate.subtitle-search-is-back-as-it": "azpitituluen bilaketa lehen bezala dago berriro",
+	"server.migrate.subtitle-search-off": "Azpitituluen bilaketa desaktibatuta",
 	"server.migrate.on-titles": "{k} ({k2} izenburutan)",
 	"server.migrate.into-added-paused-every-hours": "{kind} {norm} → {lib}; pausatuta gehituta ({was}), {synceveryhours} orduro",
 	"server.migrate.the-availability-delay-days-is-set": "{kind}: erabilgarritasun-atzerapena ({delay} egun) inportatutako film bakoitzean ezartzen da; zerbitzari honen film berrietarako lehenetsia ez da aldatzen",
@@ -2513,5 +2519,6 @@
 	"server.library.deleted-for-good": "{path} betiko ezabatu da",
 	"server.library.send-kind-movie-show-or-music": "bidali ?kind=movie, show edo music",
 	"server.library.this-version-s-file-is-back": "bertsio honen fitxategia berriro diskoan dago; lehenik berreskaneatu titulua",
-	"server.library.version-library-folder-unread": "bertsio honen liburutegiko karpeta ezin da irakurri edo hutsik dago; egiaztatu bere unitatea konektatuta dagoela"
+	"server.library.version-library-folder-unread": "bertsio honen liburutegiko karpeta ezin da irakurri edo hutsik dago; egiaztatu bere unitatea konektatuta dagoela",
+	"server.plugins.send-for-owner-or-for-everyone": "bidali {\"for\": \"owner\"} edo {\"for\": \"everyone\", \"kids\": true}"
 }

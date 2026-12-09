@@ -402,5 +402,10 @@
 	"plugins.remoteFunnelError": "Tailscale അനുവദിച്ചില്ല: {error}",
 	"plugins.remoteFunnelUpdate": "ഇത് ഉപയോഗിക്കാൻ Tailscale പ്ലഗിൻ അപ്ഡേറ്റ് ചെയ്യുക.",
 	"plugins.remoteFunnelAIOff": "AI കണക്ഷനുകൾ ഓഫാണ്, അതിനാൽ AI ആപ്പുകൾക്ക് ഇതുവരെ കണക്റ്റ് ചെയ്യാനാകില്ല.",
-	"plugins.remoteFunnelAIOn": "AI കണക്ഷനുകൾ ഓണാക്കുക"
+	"plugins.remoteFunnelAIOn": "AI കണക്ഷനുകൾ ഓണാക്കുക",
+	"plugins.pageWho": "ആർക്കൊക്കെ {title} തുറക്കാം",
+	"plugins.pageForOwner": "ഞാൻ മാത്രം",
+	"plugins.pageForAdmins": "അഡ്മിൻമാർ",
+	"plugins.pageForEveryone": "സൈൻ ഇൻ ചെയ്ത എല്ലാവരും",
+	"plugins.pageForKids": "എല്ലാവരും, കുട്ടികളും"
 }

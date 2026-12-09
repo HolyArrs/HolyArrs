@@ -8,6 +8,8 @@
 	"subtitles.from.default": "numatytosios kalbos",
 	"subtitles.from.episode": "nustatyta šiam epizodui",
 	"subtitles.from.movie": "nustatyta šiam filmui",
+	"subtitles.from.offMovies": "paieška filmams išjungta",
+	"subtitles.from.offShows": "paieška serialams išjungta",
 	"subtitles.from.show": "nustatyta šiam serialui",
 	"subtitles.from.version": "nustatyta šiai Versijai",
 	"subtitles.hi.either": "Nesvarbu",

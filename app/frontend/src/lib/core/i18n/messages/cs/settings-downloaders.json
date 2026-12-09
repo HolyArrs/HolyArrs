@@ -105,6 +105,8 @@
 	"settings.downloaders.failedWait": "Čekat dál",
 	"settings.downloaders.autoAdd": "Přidat shodné tituly do knihovny",
 	"settings.downloaders.autoAddHint": "Jisté shody, které už jsou ve Stahovači, se přidají bez hledání",
+	"settings.downloaders.autoImport": "Automaticky importovat shodná externí stahování",
+	"settings.downloaders.autoImportHint": "Dokončené torrenty v kategorii HolyArrs, které odpovídají titulu v knihovně, se importují. Kopie, které už máte, se nenahrazují",
 	"settings.downloaders.sabOutside": "Zobrazit usenetové úlohy odeslané jinými aplikacemi",
 	"settings.downloaders.sabOutsideHint": "Úlohy v jiných kategoriích sdíleného SABnzbd nebo NZBGet se zobrazí ve Stahování, jen pro čtení. HolyArrs je nikdy nepáruje.",
 	"settings.downloaders.whenRemove": "Když stahování odeberete",

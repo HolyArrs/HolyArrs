@@ -295,6 +295,10 @@
 	"accounts.account.signsOut": "ออกจากระบบอุปกรณ์อื่นของคุณ",
 	"accounts.account.keepsWorking": "การเข้าสู่ระบบ {method} ของคุณยังใช้ได้",
 	"accounts.account.preferences": "ค่ากำหนด",
+	"accounts.account.titleOpening": "เรื่องในคลังเปิดที่",
+	"accounts.account.titleOpeningHint": "เมื่อคุณเปิดภาพยนตร์หรือรายการจากคลัง",
+	"accounts.account.titleOpeningOther": "เรื่องอื่นเปิดที่",
+	"accounts.account.titleOpeningOtherHint": "เมื่อคุณเปิดภาพยนตร์หรือรายการจากหน้าอื่น",
 	"accounts.account.trailers": "ตัวอย่างหนัง",
 	"accounts.account.trailersHint": "อัตโนมัติจะเคารพการลดการเคลื่อนไหวและโหมดประหยัดข้อมูล",
 	"accounts.account.trailersMinimal": "ปิดในรูปลักษณ์มินิมอล",
@@ -441,5 +445,12 @@
 	"accounts.language.retry": "ลองอีกครั้ง",
 	"accounts.language.dismiss": "ปิด",
 	"accounts.account.watchAdd": "เพิ่มสิ่งที่ฉันขอลงในรายการที่ต้องการดูของ Plex ของฉัน",
-	"accounts.account.watchAddHint": "จะถูกนำออกอีกครั้งถ้าคำขอถูกปฏิเสธหรือถูกถอน"
+	"accounts.account.watchAddHint": "จะถูกนำออกอีกครั้งถ้าคำขอถูกปฏิเสธหรือถูกถอน",
+	"accounts.appTokens.title": "แอปบนโทรศัพท์และทีวี",
+	"accounts.appTokens.notUsed": "ยังไม่ได้ใช้",
+	"accounts.appTokens.ends": "หมดอายุ {when} หากไม่ได้ใช้",
+	"accounts.appTokens.remove": "ลบ",
+	"accounts.appTokens.removeLabel": "ลบการลงชื่อเข้าใช้ของแอปบน {device}",
+	"accounts.appTokens.removed": "{device} ออกจากระบบแล้ว",
+	"accounts.appTokens.failed": "ลบการลงชื่อเข้าใช้ของแอปไม่สำเร็จ"
 }

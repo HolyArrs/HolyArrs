@@ -51,6 +51,8 @@ type Handlers struct {
 	Notify func(ctx context.Context, plugin, subject, text string) error
 
 	pageToks *streams
+	// Access is who the owner let open a page besides themselves.
+	Access   func(plugin, page string) (who string, kids bool)
 	notified notifyLimit
 }
 

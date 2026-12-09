@@ -295,6 +295,10 @@
 	"accounts.account.signsOut": "دستگاه‌های دیگرت را خارج می‌کند.",
 	"accounts.account.keepsWorking": "ورود {method} تو همچنان کار می‌کند.",
 	"accounts.account.preferences": "ترجیحات",
+	"accounts.account.titleOpening": "عنوان‌های کتابخانه باز می‌شوند در",
+	"accounts.account.titleOpeningHint": "وقتی فیلم یا سریالی را از کتابخانه‌ات باز می‌کنی",
+	"accounts.account.titleOpeningOther": "عنوان‌های دیگر باز می‌شوند در",
+	"accounts.account.titleOpeningOtherHint": "وقتی فیلم یا سریالی را از هر صفحهٔ دیگری باز می‌کنی",
 	"accounts.account.trailers": "تریلرها",
 	"accounts.account.trailersHint": "«خودکار» کاهش حرکت و صرفه‌جویی در داده را رعایت می‌کند",
 	"accounts.account.trailersMinimal": "در حالت حداقلی خاموش است",
@@ -441,5 +445,12 @@
 	"accounts.language.retry": "تلاش دوباره",
 	"accounts.language.dismiss": "بستن",
 	"accounts.account.watchAdd": "آنچه درخواست می‌کنم را به فهرست تماشای Plex من اضافه کن",
-	"accounts.account.watchAddHint": "اگر درخواست رد یا پس گرفته شود، دوباره برداشته می‌شود."
+	"accounts.account.watchAddHint": "اگر درخواست رد یا پس گرفته شود، دوباره برداشته می‌شود.",
+	"accounts.appTokens.title": "برنامه‌های تلفن و تلویزیون",
+	"accounts.appTokens.notUsed": "هنوز استفاده نشده",
+	"accounts.appTokens.ends": "اگر استفاده نشود {when} پایان می‌یابد",
+	"accounts.appTokens.remove": "حذف",
+	"accounts.appTokens.removeLabel": "حذف ورود برنامه در {device}",
+	"accounts.appTokens.removed": "{device} خارج شد",
+	"accounts.appTokens.failed": "حذف ورود برنامه ممکن نشد"
 }

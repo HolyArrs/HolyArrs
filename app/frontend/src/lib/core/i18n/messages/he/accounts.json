@@ -295,6 +295,10 @@
 	"accounts.account.signsOut": "מנתק את המכשירים האחרים שלך.",
 	"accounts.account.keepsWorking": "ההתחברות שלך עם {method} ממשיכה לעבוד.",
 	"accounts.account.preferences": "העדפות",
+	"accounts.account.titleOpening": "כותרים מהספרייה נפתחים ב",
+	"accounts.account.titleOpeningHint": "כשפותחים סרט או סדרה מהספרייה שלך",
+	"accounts.account.titleOpeningOther": "כותרים אחרים נפתחים ב",
+	"accounts.account.titleOpeningOtherHint": "כשפותחים סרט או סדרה מכל דף אחר",
 	"accounts.account.trailers": "טריילרים",
 	"accounts.account.trailersHint": "אוטומטי מכבד הפחתת תנועה וחיסכון בנתונים",
 	"accounts.account.trailersMinimal": "כבוי במראה המינימלי",
@@ -441,5 +445,12 @@
 	"accounts.language.retry": "לנסות שוב",
 	"accounts.language.dismiss": "סגירה",
 	"accounts.account.watchAdd": "הוספת מה שאני מבקש לרשימת הצפייה שלי ב־Plex",
-	"accounts.account.watchAddHint": "יוסר שוב אם הבקשה תידחה או תבוטל."
+	"accounts.account.watchAddHint": "יוסר שוב אם הבקשה תידחה או תבוטל.",
+	"accounts.appTokens.title": "אפליקציות לטלפון ולטלוויזיה",
+	"accounts.appTokens.notUsed": "עדיין לא בשימוש",
+	"accounts.appTokens.ends": "יפוג {when} אם לא ייעשה שימוש",
+	"accounts.appTokens.remove": "הסרה",
+	"accounts.appTokens.removeLabel": "הסרת ההתחברות של האפליקציה ב-{device}",
+	"accounts.appTokens.removed": "{device} התנתק",
+	"accounts.appTokens.failed": "לא ניתן להסיר את התחברות האפליקציה"
 }

@@ -258,6 +258,20 @@ func listEvents(store *database.Store, md metadata.Provider, w http.ResponseWrit
 			return
 		}
 		f.SourceReleaseIDs = ids
+		if f.SourceOldIDs, err = sources.FoldedIDs(r.Context(), store.Read(), f.SourceID); err != nil {
+			webserver.Internal(w, "api", err)
+			return
+		}
+		// Ids of a Source or Release deleted before 1.3.33 can come back,
+		// so older Events naming them are not this Source's.
+		at, ok, err := sources.CreatedAt(r.Context(), store.Read(), f.SourceID)
+		if err != nil {
+			webserver.Internal(w, "api", err)
+			return
+		}
+		if ok && at.After(f.From) {
+			f.From = at
+		}
 	}
 	es, total, err := store.Events(r.Context(), f)
 	if err != nil {

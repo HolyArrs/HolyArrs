@@ -497,6 +497,12 @@
 	"server.metadata.war-politics": "போர் & அரசியல்",
 	"server.metadata.whodunit": "துப்பறியும் மர்மம்",
 	"server.metadata.witty": "சாதுர்யமான",
+	"server.migrate.bazarr-does-not-search-subtitles-for": "Bazarr இவற்றுக்கு வசனங்களைத் தேடாது",
+	"server.migrate.no-subtitle-search-for-movies": "திரைப்படங்களுக்கு வசனத் தேடல் இல்லை",
+	"server.migrate.no-subtitle-search-for-shows": "தொடர்களுக்கு வசனத் தேடல் இல்லை",
+	"server.migrate.subtitle-search-is-already-off-for": "இவற்றுக்கான வசனத் தேடல் ஏற்கனவே அணைக்கப்பட்டுள்ளது",
+	"server.migrate.subtitle-search-is-back-as-it": "வசனத் தேடல் முன்பு போலவே திரும்பியது",
+	"server.migrate.subtitle-search-off": "வசனத் தேடல் அணைக்கப்பட்டது",
 	"server.migrate.on-titles": "{k} ({k2} தலைப்புகளில்)",
 	"server.migrate.into-added-paused-every-hours": "{kind} {norm} ஐ {lib} க்குள்; இடைநிறுத்தப்பட்டுச் சேர்க்கப்பட்டது ({was}), ஒவ்வொரு {synceveryhours} மணிநேரமும்",
 	"server.migrate.the-availability-delay-days-is-set": "{kind}: கிடைக்கும் தாமதம் ({delay} நாட்கள்) இறக்குமதி செய்த ஒவ்வொரு திரைப்படத்திலும் அமைக்கப்படுகிறது; புதிய திரைப்படங்களுக்கான இந்தச் சேவையகத்தின் இயல்புநிலை மாறாது",
@@ -2512,5 +2518,6 @@
 	"server.library.deleted-for-good": "{path} நிரந்தரமாக நீக்கப்பட்டது",
 	"server.library.send-kind-movie-show-or-music": "?kind=movie, show அல்லது music அனுப்புங்கள்",
 	"server.library.this-version-s-file-is-back": "இந்தப் பதிப்பின் கோப்பு மீண்டும் வட்டில் உள்ளது; முதலில் தலைப்பை மீண்டும் ஸ்கேன் செய்யுங்கள்",
-	"server.library.version-library-folder-unread": "இந்தப் பதிப்பின் நூலகக் கோப்புறையைப் படிக்க முடியவில்லை அல்லது அது காலியாக உள்ளது; அதன் இயக்ககம் இணைக்கப்பட்டுள்ளதா எனப் பாருங்கள்"
+	"server.library.version-library-folder-unread": "இந்தப் பதிப்பின் நூலகக் கோப்புறையைப் படிக்க முடியவில்லை அல்லது அது காலியாக உள்ளது; அதன் இயக்ககம் இணைக்கப்பட்டுள்ளதா எனப் பாருங்கள்",
+	"server.plugins.send-for-owner-or-for-everyone": "அனுப்பு {\"for\": \"owner\"} அல்லது {\"for\": \"everyone\", \"kids\": true}"
 }

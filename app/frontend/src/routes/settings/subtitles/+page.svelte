@@ -286,6 +286,15 @@
 	{#if error}<LoadError hasData message={error} onretry={load} />{/if}
 	<form class="sc-form" id="subtitle-form" onsubmit={saveSettings} aria-label={t('settings.subtitles.defaultLangs')}>
 		<SettingsCard id="lang-card" title={t('settings.subtitles.defaultLangs')} description={t('settings.subtitles.defaultLangsDesc')}>
+			<label class="checkline">
+				<input type="checkbox" bind:checked={settings.search_movies} data-testid="subtitle-search-movies" />
+				<span><b>{t('settings.subtitles.searchMovies')}</b></span>
+			</label>
+			<label class="checkline">
+				<input type="checkbox" bind:checked={settings.search_shows} data-testid="subtitle-search-shows" />
+				<span><b>{t('settings.subtitles.searchShows')}</b></span>
+			</label>
+			<p class="xs muted hint-block">{t('settings.subtitles.searchKindHint')}</p>
 			<WishEditor bind:wants={settings.languages} {langs} id="def" translate={trReady} />
 			{#if settings.languages.length}<p class="xs muted hint-block">
 				<b>{t('settings.subtitles.hiLabel')}</b> {t('settings.subtitles.hiText')}

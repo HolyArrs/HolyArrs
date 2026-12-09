@@ -402,5 +402,10 @@
 	"plugins.remoteFunnelError": "Tailscale に許可されませんでした: {error}",
 	"plugins.remoteFunnelUpdate": "これを使うには Tailscale プラグインを更新してください。",
 	"plugins.remoteFunnelAIOff": "AI の接続がオフのため、AI アプリはまだ接続できません。",
-	"plugins.remoteFunnelAIOn": "AI の接続をオンにする"
+	"plugins.remoteFunnelAIOn": "AI の接続をオンにする",
+	"plugins.pageWho": "{title} を開ける人",
+	"plugins.pageForOwner": "自分だけ",
+	"plugins.pageForAdmins": "管理者",
+	"plugins.pageForEveryone": "サインインしている全員",
+	"plugins.pageForKids": "全員（子どもも含む）"
 }

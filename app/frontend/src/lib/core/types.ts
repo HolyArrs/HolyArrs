@@ -67,6 +67,8 @@ export interface TitleView {
 	last_activity?: string;
 	versions: VersionView[];
 	slots: SlotView[];
+	// Resolutions a show's episode files are at (Library list only).
+	resolutions?: number[];
 	asks?: Ask[];
 	show?: ShowInfo;
 	artist?: ArtistInfo;
