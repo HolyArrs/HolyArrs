@@ -19,12 +19,13 @@ import (
 // Severance, and whatever is in its Leaving soon collection.
 type collServer struct {
 	*httptest.Server
-	mu      sync.Mutex
-	exists  bool
-	members []string
-	writes  int
-	down    bool
-	lose    bool // writes happen, the answer is lost
+	mu           sync.Mutex
+	exists       bool
+	members      []string
+	writes       int
+	down         bool
+	lose         bool // writes happen, the answer is lost
+	libraryReads int
 }
 
 func newCollServer(t *testing.T) *collServer {
@@ -60,7 +61,8 @@ func newCollServer(t *testing.T) *collServer {
 				list = append(list, item{"Id": id})
 			}
 			answer(list)
-		case r.Method == "GET" && q.Get("IncludeItemTypes") == "Movie,Series":
+		case r.Method == "GET" && q.Get("IncludeItemTypes") == "Movie,Series" && q.Get("ParentId") == "":
+			p.libraryReads++
 			if q.Get("StartIndex") != "0" {
 				answer([]item{})
 				return
@@ -262,4 +264,17 @@ func TestLeavingSoonCollectionLostAnswer(t *testing.T) {
 	p.down = false
 	leave(t, l, movie)
 	wantIn(t, p, "m1", "m2")
+}
+
+// A run with nothing new to add does not read the whole library again.
+func TestLeavingSoonCollectionQuietRun(t *testing.T) {
+	p, l, movie, _ := collWorld(t, "jellyfin")
+	leave(t, l, movie)
+	p.mu.Lock()
+	p.libraryReads = 0
+	p.mu.Unlock()
+	leave(t, l, movie)
+	if p.libraryReads != 0 {
+		t.Fatalf("library read %d times on a quiet run", p.libraryReads)
+	}
 }

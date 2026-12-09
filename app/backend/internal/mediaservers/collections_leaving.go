@@ -40,9 +40,7 @@ func (l *Linker) leavingCollection(ctx context.Context, m domain.MediaServer, wa
 	}
 	in := map[string]bool{}
 	if box != "" {
-		// Recursive: without it Jellyfin lists a collection as empty to an
-		// API key, which belongs to no user.
-		items, err := l.jellyList(ctx, m, "Recursive=true&IncludeItemTypes=Movie,Series&ParentId="+url.QueryEscape(box))
+		items, err := l.leavingMembers(ctx, m, box)
 		if err != nil {
 			return err
 		}
@@ -95,7 +93,19 @@ func (l *Linker) leavingCollection(ctx context.Context, m domain.MediaServer, wa
 			return err
 		}
 	}
-	if len(want) == 0 {
+	// Read the whole library only when a title has nothing in yet, as the
+	// Plex label does: a quiet day costs two list calls.
+	shown := map[int64]bool{}
+	for item, title := range put {
+		if in[item] {
+			shown[title] = true
+		}
+	}
+	missing := false
+	for id := range want {
+		missing = missing || !shown[id]
+	}
+	if !missing {
 		return nil
 	}
 
@@ -142,6 +152,13 @@ func (l *Linker) leavingCollection(ctx context.Context, m domain.MediaServer, wa
 		}
 	}
 	return nil
+}
+
+// leavingMembers lists the movies and shows in the collection. Recursive:
+// without it Jellyfin lists a collection as empty to an API key, which
+// belongs to no user. No user either: Emby then lists a show's episodes too.
+func (l *Linker) leavingMembers(ctx context.Context, m domain.MediaServer, box string) ([]jellyEntry, error) {
+	return l.jellyList(ctx, m, "Recursive=true&IncludeItemTypes=Movie,Series&ParentId="+url.QueryEscape(box))
 }
 
 func collectionItems(box string, ids []string) string {
@@ -213,7 +230,7 @@ func (l *Linker) leavingBox(ctx context.Context, m domain.MediaServer) (string, 
 }
 
 func (l *Linker) makeLeavingBox(ctx context.Context, m domain.MediaServer, ids []string) (string, error) {
-	b, err := l.do(ctx, m, http.MethodPost, "/Collections?Name="+url.QueryEscape(leavingLabelText)+"&Ids="+url.QueryEscape(strings.Join(ids, ",")), nil)
+	b, err := l.do(ctx, m, http.MethodPost, "/Collections?IsLocked=true&Name="+url.QueryEscape(leavingLabelText)+"&Ids="+url.QueryEscape(strings.Join(ids, ",")), nil)
 	if err != nil {
 		return "", err
 	}
