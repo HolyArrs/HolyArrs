@@ -26,6 +26,16 @@ If one lookup fails, that folder shows as not matched with the reason and the re
 
 These files are **left alone**, with the reason: a file that names another show, a file with no episode in its name, and a smaller copy of an episode another file holds.
 
+## Get new seasons into another folder
+
+Use this when older seasons sit in one Library folder, such as a Look-only one, and new seasons should go to another.
+
+1. Open the show page and go to **Versions**.
+2. Select **Get new seasons into another folder**.
+3. Choose the Library folder and Pick rules, then select **Get missing episodes**.
+
+HolyArrs adds a Version in that folder, keeps the show up to date and looks for the missing episodes. Episodes you already have in another Version are left out, so nothing is downloaded twice. Episodes that come out later go to the new folder.
+
 ## Rename episode files
 
 Episode files follow the patterns in **Settings > Naming and files > Show names**, see [Show downloads](downloads.md#for-experts).
@@ -107,7 +117,7 @@ Night Talk (2019)/Season 2025/Night Talk - 2025-03-14 - Guests 1080p WEB.mkv
 Blade Song (2015)/Season 5/Blade Song - S05E12 - 112 - Rain 1080p WEB.mkv
 ```
 
-The last two show the air day and running number layouts. Patterns and defaults are in [Show downloads](downloads.md#for-experts).
+The last two show the air day and running number layouts. Patterns and defaults are in [Show downloads](downloads.md#for-experts). For `{release}` and `{release_torrent}` with season packs and site names, see [the words for names](../movies/organise.md#for-experts).
 
 </details>
 

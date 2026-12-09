@@ -253,6 +253,8 @@
 	"requests.add.followHint": "Näytä se kalenterissani.",
 	"requests.add.cancel": "Peruuta",
 	"requests.add.submit": "Lisää Kirjastoon",
+	"requests.add.laterHint": "Lisää kirjastoon lataamatta. Valitse Lataa nyt, kun tilaa on.",
+	"requests.add.later": "Lisää myöhemmäksi",
 	"requests.add.submitChoose": "Lisää ja valitse julkaisu",
 	"requests.addArtist.albums": "Ajan tasalla pidettävät albumit",
 	"requests.addArtist.newAlbums": "Uudet albumit",
@@ -631,5 +633,7 @@
 	"requests.add.mainFolder": "Sama kansio kuin pääkopiolla",
 	"requests.add.pickInGroup": "Tallennusryhmä {group} on asetettu manuaaliseksi: valitse jokin sen kansioista.",
 	"requests.add.autoGoes": "Menee kansioon {folder} ({group}).",
-	"requests.add.autoNone": "Millään tallennusryhmällä ei nyt ole kansiota, jossa on tilaa."
+	"requests.add.autoNone": "Millään tallennusryhmällä ei nyt ole kansiota, jossa on tilaa.",
+	"requests.lists.simkl": "Simkl-lista",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

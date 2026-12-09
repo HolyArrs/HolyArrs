@@ -253,6 +253,8 @@
 	"requests.add.followHint": "Vis den i kalenderen min.",
 	"requests.add.cancel": "Avbryt",
 	"requests.add.submit": "Legg til i Biblioteket",
+	"requests.add.laterHint": "Legger den i biblioteket uten å laste ned. Velg Last ned nå når det er plass.",
+	"requests.add.later": "Legg til for senere",
 	"requests.add.submitChoose": "Legg til og velg en utgivelse",
 	"requests.addArtist.albums": "Album som holdes oppdatert",
 	"requests.addArtist.newAlbums": "Nye album",
@@ -631,5 +633,7 @@
 	"requests.add.mainFolder": "Samme mappe som hovedkopien",
 	"requests.add.pickInGroup": "Lagringsgruppen {group} er satt til Manuell: velg en av mappene.",
 	"requests.add.autoGoes": "Havner i {folder} ({group}).",
-	"requests.add.autoNone": "Ingen lagringsgruppe har en mappe med plass akkurat nå."
+	"requests.add.autoNone": "Ingen lagringsgruppe har en mappe med plass akkurat nå.",
+	"requests.lists.simkl": "Simkl-liste",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

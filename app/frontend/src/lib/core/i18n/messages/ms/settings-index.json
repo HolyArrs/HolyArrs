@@ -223,6 +223,8 @@
 	"settings.index.downloaders.remove-defaults.what-removing-a-download-does-by-default.words": "buang padam fail ditolak cari semula",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.label": "Cuba Pemuat turun seterusnya",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.words": "sandaran pemuat turun",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.label": "Muat turun sendiri",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.words": "henti muat turun automatik manual",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.label": "Saat antara penghantaran kepada satu Pemuat turun",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.words": "lengah saat hantar",
 	"settings.index.pick-rules.pick-rules-card.quality.label": "Kualiti",

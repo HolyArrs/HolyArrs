@@ -87,6 +87,7 @@
 	"sources.uses.feed": "uusimate nimekiri",
 	"sources.uses.hand": "käsitsi otsing",
 	"sources.uses.none": "ei kasutata",
+	"sources.uses.onlyIfEmpty": "ainult siis, kui teised midagi ei leia",
 	"sources.bridge.removeTitle": "Kas eemaldada {name}?",
 	"sources.bridge.find": "Otsi {name} minu võrgust",
 	"sources.bridge.noneFound": "Ükski {name} ei vastanud sinu võrgus.",

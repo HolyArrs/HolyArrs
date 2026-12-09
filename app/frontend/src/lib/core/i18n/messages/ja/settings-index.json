@@ -223,6 +223,8 @@
 	"settings.index.downloaders.remove-defaults.what-removing-a-download-does-by-default.words": "削除 ファイル 不採用 もう一度検索 remove delete files turned down search again",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.label": "次のダウンローダーを試す",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.words": "フォールバック ダウンローダー fallback downloader",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.label": "自動でダウンロードする",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.words": "停止 自動 ダウンロード 手動",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.label": "1 つのダウンローダーへの送信間隔",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.words": "遅延 秒 送信 delay seconds send",
 	"settings.index.pick-rules.pick-rules-card.quality.label": "品質",

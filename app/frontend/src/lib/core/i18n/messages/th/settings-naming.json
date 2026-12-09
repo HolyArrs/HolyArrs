@@ -43,7 +43,7 @@
 	"settings.naming.showFolderHint": "เฉพาะซีรีส์ใหม่ โฟลเดอร์ที่มีอยู่ยังใช้ชื่อเดิม",
 	"settings.naming.seasonFolders": "โฟลเดอร์สำหรับแต่ละซีซัน",
 	"settings.naming.seasonPattern": "รูปแบบโฟลเดอร์ซีซัน",
-	"settings.naming.seasonPatternHint": "ต้องมี {season} (Season 1) หรือ {season_padded} (Season 01)",
+	"settings.naming.seasonPatternHint": "ต้องมี {season} (Season 1) หรือ {season_padded} (Season 01) {title} จะเพิ่มชื่อรายการ",
 	"settings.naming.episodePattern": "รูปแบบชื่อไฟล์ตอน",
 	"settings.naming.episodePatternHint": "{episode} ให้ S01E02 หรือ S01E02-E03 สำหรับไฟล์ที่มีสองตอน",
 	"settings.naming.examples": "ตัวอย่าง",

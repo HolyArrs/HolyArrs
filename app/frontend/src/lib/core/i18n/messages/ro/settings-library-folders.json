@@ -72,6 +72,7 @@
 	"settings.libraryFolders.newAudioHint": "Coduri de limbă, ca it. Filmele și serialele noi de aici le primesc pe copia principală. Gol acceptă orice audio.",
 	"settings.libraryFolders.lookOnly": "Doar vizualizare: nu modifica niciodată fișierele de aici",
 	"settings.libraryFolders.lookOnlyHint": "HolyArrs arată ce este în acest dosar ca să știi că îl ai, dar nu descarcă niciodată în el, nu redenumește, nu mută și nu șterge nimic. Pentru fișiere gestionate de altă aplicație, cum ar fi linkurile .strm.",
+	"settings.libraryFolders.lookOnlyOneFile": "Ca să nu fie înlocuit un singur fișier, folosiți în schimb {label} pe pagina titlului.",
 	"settings.libraryFolders.lookOnlyState": "Doar vizualizare",
 	"settings.libraryFolders.flat": "Filmele sunt fișiere direct în acest dosar",
 	"settings.libraryFolders.flatHint": "Activează dacă filmele tale stau aici ca fișiere, fără câte un dosar. Filmele noi vor fi salvate tot aici, ca fișiere. Schimbarea asta nu mută niciodată vreun fișier.",

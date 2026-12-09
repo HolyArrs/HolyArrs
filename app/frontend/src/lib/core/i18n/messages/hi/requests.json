@@ -257,6 +257,8 @@
 	"requests.add.followHint": "इसे मेरे कैलेंडर में दिखाएं।",
 	"requests.add.cancel": "रद्द करें",
 	"requests.add.submit": "लाइब्रेरी में जोड़ें",
+	"requests.add.laterHint": "डाउनलोड किए बिना लाइब्रेरी में जोड़ता है। जगह होने पर अभी डाउनलोड करें चुनें।",
+	"requests.add.later": "बाद के लिए जोड़ें",
 	"requests.add.submitChoose": "जोड़ें और रिलीज़ चुनें",
 	"requests.addArtist.albums": "अप-टू-डेट रखने के एल्बम",
 	"requests.addArtist.newAlbums": "नए एल्बम",
@@ -631,5 +633,7 @@
 	"requests.add.mainFolder": "मुख्य कॉपी वाला ही फ़ोल्डर",
 	"requests.add.pickInGroup": "स्टोरेज समूह {group} मैनुअल पर है: इसके फ़ोल्डरों में से एक चुनें।",
 	"requests.add.autoGoes": "{folder} में जाएगा ({group})।",
-	"requests.add.autoNone": "अभी किसी स्टोरेज समूह में जगह वाला फ़ोल्डर नहीं है।"
+	"requests.add.autoNone": "अभी किसी स्टोरेज समूह में जगह वाला फ़ोल्डर नहीं है।",
+	"requests.lists.simkl": "Simkl सूची",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

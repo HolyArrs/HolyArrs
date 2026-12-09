@@ -43,7 +43,7 @@
 	"settings.naming.showFolderHint": "Tikai jauniem seriāliem; esošās mapes patur savus nosaukumus",
 	"settings.naming.seasonFolders": "Mape katrai sezonai",
 	"settings.naming.seasonPattern": "Sezonas mapes shēma",
-	"settings.naming.seasonPatternHint": "Jāsatur {season} (Season 1) vai {season_padded} (Season 01).",
+	"settings.naming.seasonPatternHint": "Jāsatur {season} (Season 1) vai {season_padded} (Season 01). {title} pievieno seriāla nosaukumu.",
 	"settings.naming.episodePattern": "Epizodes faila nosaukuma shēma",
 	"settings.naming.episodePatternHint": "{episode} dod S01E02 vai S01E02-E03 failam ar divām epizodēm.",
 	"settings.naming.examples": "Piemēri",

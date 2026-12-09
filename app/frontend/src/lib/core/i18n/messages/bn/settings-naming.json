@@ -43,7 +43,7 @@
 	"settings.naming.showFolderHint": "শুধু নতুন শোয়ের জন্য; বিদ্যমান ফোল্ডার নিজেদের নাম রাখে",
 	"settings.naming.seasonFolders": "প্রতিটি সিজনের জন্য একটি ফোল্ডার",
 	"settings.naming.seasonPattern": "সিজন ফোল্ডারের প্যাটার্ন",
-	"settings.naming.seasonPatternHint": "{season} (Season 1) বা {season_padded} (Season 01) থাকতে হবে।",
+	"settings.naming.seasonPatternHint": "{season} (Season 1) বা {season_padded} (Season 01) থাকতে হবে। {title} শোয়ের নাম যোগ করে।",
 	"settings.naming.episodePattern": "এপিসোড ফাইলের নামের প্যাটার্ন",
 	"settings.naming.episodePatternHint": "{episode} দেয় S01E02, বা দুটি এপিসোডের ফাইলে S01E02-E03।",
 	"settings.naming.examples": "উদাহরণ",

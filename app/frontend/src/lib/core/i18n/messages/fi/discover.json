@@ -743,6 +743,7 @@
 	"discover.leftovers.rescanFailed": "Kansion uudelleenskannaus epäonnistui",
 	"discover.leftovers.title": "Ylijääneet tiedostot",
 	"discover.leftovers.intro": "Kansion tiedostot, jotka eivät täytä yhtään jaksoa. Yhdistäminen jättää ne paikoilleen.",
+	"discover.leftovers.introMovie": "Tämän kansion tiedostot, jotka eivät ole elokuvan tiedosto. Yhdistäminen jättää ne paikoilleen.",
 	"discover.leftovers.countOne": "1 ylijäänyt tiedosto",
 	"discover.leftovers.countOther": "{n} ylijäänyttä tiedostoa",
 	"discover.leftovers.none": "Ei ylijääneitä tiedostoja",
@@ -814,5 +815,16 @@
 	"discover.titleOwned.downloaded": "Ladattu",
 	"discover.titleLibrary.leftInDownloader": "Tiedostot jäävät lataajaan.",
 	"discover.titleLibrary.leftInDownloaderShort": "Ladattu · jäi lataajaan",
-	"discover.titleLibrary.onItsWayDownloader": "Ladataan lataajassa"
+	"discover.titleLibrary.onItsWayDownloader": "Ladataan lataajassa",
+	"discover.leftovers.reason.extra": "Lisämateriaali, kuten traileri",
+	"discover.leftovers.copyOfMovie": "Toinen kopio tästä elokuvasta",
+	"discover.leftovers.copyOfEpisode": "Toinen kopio: {ep}",
+	"discover.leftovers.copiesOne": "1 ylimääräinen kopio",
+	"discover.leftovers.copiesOther": "{n} ylimääräistä kopiota",
+	"discover.leftovers.delete": "Poista",
+	"discover.leftovers.deleteTitle": "Poistetaanko tämä kopio?",
+	"discover.leftovers.deleteBody": "Siirtyy kohtaan Äskettäin poistetut. Katsomasi tiedosto säilyy.",
+	"discover.leftovers.deleteCopy": "Poista kopio",
+	"discover.leftovers.copyDeleted": "Kopio poistettu",
+	"discover.leftovers.deleteFailed": "Kopiota ei voitu poistaa"
 }

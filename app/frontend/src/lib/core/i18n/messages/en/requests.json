@@ -257,6 +257,8 @@
 	"requests.add.followHint": "Show it on my calendar.",
 	"requests.add.cancel": "Cancel",
 	"requests.add.submit": "Add to Library",
+	"requests.add.laterHint": "Adds it to the Library without downloading. Pick Download now when you have room.",
+	"requests.add.later": "Add for later",
 	"requests.add.submitChoose": "Add and choose a release",
 	"requests.addArtist.albums": "Albums to keep up to date",
 	"requests.addArtist.newAlbums": "New albums",
@@ -631,5 +633,7 @@
 	"requests.add.mainFolder": "Same folder as the main copy",
 	"requests.add.pickInGroup": "The storage group {group} is set to Manual: pick one of its folders.",
 	"requests.add.autoGoes": "Goes to {folder} ({group}).",
-	"requests.add.autoNone": "No storage group has a folder with room right now."
+	"requests.add.autoNone": "No storage group has a folder with room right now.",
+	"requests.lists.simkl": "Simkl list",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

@@ -87,6 +87,7 @@
 	"sources.uses.feed": "seznam najnovejših",
 	"sources.uses.hand": "ročno iskanje",
 	"sources.uses.none": "ni v uporabi",
+	"sources.uses.onlyIfEmpty": "samo ko drugi ne najdejo ničesar",
 	"sources.bridge.removeTitle": "Odstranim {name}?",
 	"sources.bridge.find": "Najdi {name} v mojem omrežju",
 	"sources.bridge.noneFound": "V tvojem omrežju se ni odzval noben {name}.",

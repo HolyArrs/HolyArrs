@@ -5,8 +5,9 @@
 	import Icon from '#lib/ui/Icon.svelte';
 	import Menu, { type MenuItem } from '#lib/ui/Menu.svelte';
 	import { COL, MAX_W, MIN_W, move, quality, sortRows, visible, type ColId } from './columns.ts';
-	import { PRIORITIES, byHandPath, clientOk, mayRemove, paneExtras, rowItems, opensDownloaders, saysCannotChange, usenetQueued, type Priority, type RowItem } from './rowmenu.ts';
+	import { PRIORITIES, byHandPath, clientOk, mayRemove, paneExtras, paneKeys, rowItems, opensDownloaders, saysCannotChange, usenetQueued, type Priority, type RowItem } from './rowmenu.ts';
 	import DlBar from './DlBar.svelte';
+	import Chip from '#lib/ui/Chip.svelte';
 	import DlStatus from './DlStatus.svelte';
 	import DlMorePop from './DlMorePop.svelte';
 	import { createColumns } from './columns-grid.svelte.ts';
@@ -28,7 +29,7 @@
 	import { ALL, counts, emptyOf, moreOf, pick, showOf, statusWord, subCounts, tabsFor, withRest, type Rest } from './status-tabs.ts';
 	import { controllable, pausable } from './usenet.ts';
 	import { poster, who } from './row-art.ts';
-	import { byTracker, countLabel, pickRange, problemWords, toolbarTargets, trackerOptions, type BulkAction, type SteerMode } from './manage.ts';
+	import { NO_LABELS, byLabels, byTracker, countLabel, labelOptions, labelsFrom, labelsInto, pickRange, problemWords, toolbarTargets, trackerOptions, type BulkAction, type LabelKind, type LabelPick, type SteerMode } from './manage.ts';
 	import { problem } from './problem.ts';
 	import { historyTotals, inHistory, matches, moving, totals } from './sections.ts';
 	import { tick, untrack } from 'svelte';
@@ -120,7 +121,33 @@
 	const trackHosts = $derived(trackOpts.filter((o) => o.key.startsWith('host:')));
 	const trackProblems = $derived(bySource.filter((r) => r.tracker_problem).length);
 	const trackKey = $derived(trackOn === 'p:any' ? (trackProblems ? trackOn : '') : trackOpts.some((o) => o.key === trackOn) ? trackOn : '');
-	const rows = $derived(trackKey ? bySource.filter((r) => byTracker(r, trackKey)) : bySource);
+	const byTrack = $derived(trackKey ? bySource.filter((r) => byTracker(r, trackKey)) : bySource);
+	let labelOn = $state<LabelPick>(labelsFrom(page.url.searchParams));
+	const labelOpts = $derived({ who: labelOptions(bySource, 'who'), category: labelOptions(bySource, 'category'), tag: labelOptions(bySource, 'tag') });
+	// A pick whose rows have all gone stops narrowing the list.
+	const labelKey = $derived.by(() => {
+		const live = (k: LabelKind) => (labelOpts[k].some((o) => o.key === labelOn[k]) ? labelOn[k] : '');
+		return { who: live('who'), category: live('category'), tag: live('tag') };
+	});
+	const labelled = $derived(!!(labelKey.who || labelKey.category || labelKey.tag));
+	// What each pick is called, for its chip above the list.
+	const labelChips = $derived((['who', 'category', 'tag'] as LabelKind[]).flatMap((k) => {
+		const o = labelOpts[k].find((x) => x.key === labelKey[k]);
+		return o ? [{ k, label: o.label }] : [];
+	}));
+	const dropLabel = (k: LabelKind) => (labelOn = { ...labelOn, [k]: '' });
+	// The picks live in the address next to the tab, like the Library's filters.
+	$effect(() => {
+		const pick = labelOn;
+		untrack(() => {
+			try {
+				const u = new URL(location.href);
+				labelsInto(u.searchParams, pick);
+				if (u.href !== location.href) replaceState(u, page.state);
+			} catch { /* The router is not ready yet; the next pick writes the address. */ }
+		});
+	});
+	const rows = $derived(labelled ? byTrack.filter((r) => byLabels(r, labelKey)) : byTrack);
 	const kindCount = (k: string) => everyRow.filter((r) => kindOf(r) === k).length;
 	const srcCount = (k: string) => everyRow.filter((r) => protocolOf(r) === k).length;
 	// The picked tab and sub-tab live in the address as show=tab or tab.sub.
@@ -145,7 +172,7 @@
 		} catch { /* The router is not ready yet; the next pick writes the address. */ }
 	}
 	const tabs = $derived(tabsFor(rows, torrent));
-	const filtered = $derived(!!(kindOn || q.trim() || trackKey)); // Unloaded torrents count on their tabs too (Torrent or Usenet filter included); other filters check loaded rows only.
+	const filtered = $derived(!!(kindOn || q.trim() || trackKey || labelled)); // Unloaded torrents count on their tabs too (Torrent or Usenet filter included); other filters check loaded rows only.
 	const mo = $derived(moreOf({ rest: outside.rest, src: srcOn, partial: filtered, loaded: everyRow.filter((r) => r.client_item && (!srcOn || protocolOf(r) === srcOn)).length, canMore: outside.canMore }));
 	const tally = $derived(withRest(counts(rows, tabs), tabs, mo.extra));
 	const on = $derived(tabs.some((c) => c.key === show) ? show : ALL);
@@ -306,11 +333,10 @@
 		return items;
 	}
 	// The pane menu is the row's list minus what the pane shows as buttons, plus a torrent's checks, force start, sheets and Mark failed.
-	const PANE_BUTTONS = new Set<RowItem>(['pause', 'resume', 'retry', 'byhand', 'library', 'remove']);
-	function paneMenu(r: DownloadRow): MenuItem[] {
+	function paneMenu(r: DownloadRow, copy = false): MenuItem[] {
 		if (!r.can_act) return [];
 		const off = busy === r.id || queueBusy === r.id;
-		const items = menuItems(r, rowItems(r).filter((k) => !PANE_BUTTONS.has(k)));
+		const items = menuItems(r, paneKeys(r, copy));
 		const extra = new Set(paneExtras(r, { steer: !!onsteer && mayEdit(r), fail: !watch && !inHistory(r) && !r.client_item }));
 		if (extra.has('recheck')) items.push({ label: t('downloads.act.checkAgain'), disabled: off, onselect: () => onact?.(r, 'recheck') }, { label: t('downloads.act.askTrackers'), disabled: off, onselect: () => onact?.(r, 'reannounce') });
 		if (extra.has('force')) items.push({ label: t('downloads.act.forceStart'), disabled: off, onselect: () => onbulk?.([r], 'force') });
@@ -578,12 +604,13 @@
 			{#if dlScope.term}<button type="button" class="psx" aria-label={t('downloads.list.clearSearch')} onclick={() => { dlScope.term = ''; psEl?.focus(); }}><Icon name="x" size={14} /></button>{/if}
 		{/if}
 	</div>
-	<DlBar bind:kindOn bind:srcOn bind:trackOn trackAll={bySource.length} trackHosts={trackHosts} {trackProblems} {kindCount} {srcCount} actions={barActs} {watch} bind:term={dlScope.term} shown={searched.length} total={typed.length} side={dlTop.collapsed} onside={() => dlTop.toggle()} searchKey={dlTop.searchKey} {allItems} />
+	<DlBar bind:kindOn bind:srcOn bind:trackOn bind:labelOn {labelOpts} filteredCount={rows.length} trackAll={bySource.length} trackHosts={trackHosts} {trackProblems} {kindCount} {srcCount} actions={barActs} {watch} bind:term={dlScope.term} shown={searched.length} total={typed.length} side={dlTop.collapsed} onside={() => dlTop.toggle()} searchKey={dlTop.searchKey} {allItems} />
 </div>
 <div class="body">
 <div class="col" bind:this={colEl}>
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <div class="tabrow" data-testid="dl-tabrow" onkeydown={navKey}><div class="tabs" role="tablist" aria-label={t('downloads.list.status')}>{@render pills()}</div>{#if problemWords(trackProblems)}<button type="button" class="trchip" class:on={trackKey === 'p:any'} aria-pressed={trackKey === 'p:any'} onclick={() => (trackOn = trackKey === 'p:any' ? '' : 'p:any')} data-testid="dl-tracker-issues">{problemWords(trackProblems)}</button>{/if}<DlStatus down="{bytes(sum.speed)}/s" up={noUp ? '' : `${bytes(upSum)}/s`} eta={etaWords} free={dls.freeAll.length ? freeSize(Math.min(...dls.freeAll)) : ''} today={dls.sumOf('day_down') ? bytes(dls.sumOf('day_down')) : ''} session={dls.sumOf('session_down') ? bytes(dls.sumOf('session_down')) : ''} review={reviewShown(watch, toReview)} onreview={openReview} more={morePop} limit={Number.isFinite(capNow) ? `${bytes(capNow)}/s` : ''} onlimit={watch ? undefined : onlimit} held={watch ? '' : to('/library/held')} /></div>
+{#if labelChips.length}<div class="lchips" role="group" aria-label={t('downloads.bar.filters')} data-testid="dl-label-chips">{#each labelChips as c (c.k)}<Chip label={c.label} selected onclick={() => dropLabel(c.k)} onremove={() => dropLabel(c.k)} />{/each}</div>{/if}
 <p class="qline" data-testid="dl-qline">{#if onlimit && !watch}<button type="button" class="qd qbtn" onclick={() => onlimit?.()} title={Number.isFinite(capNow) ? t('downloads.list.limitChange', { speed: `${bytes(capNow)}/s` }) : t('downloads.list.setLimit')} data-testid="dl-q-down"><span class="sr">{t('downloads.list.speedSr')} </span>↓ {bytes(sum.speed)}/s{#if Number.isFinite(capNow)}<span class="qcap"><Icon name="gauge" size={12} /><span class="sr">{t('downloads.list.limitSr')} </span>{bytes(capNow)}/s</span>{:else}<span class="sr">. {t('downloads.list.setLimit')}</span>{/if}</button>{:else}<span class="qd" data-testid="dl-q-down">↓ {bytes(sum.speed)}/s</span>{/if}{#if dls.freeAll.length}<span class="qs" aria-hidden="true">·</span><span class="qt" data-testid="dl-q-free">{t('downloads.list.free', { size: freeSize(Math.min(...dls.freeAll)) })}</span>{/if}{#if etaWords}<span class="qs" aria-hidden="true">·</span><span class="qt">{t('downloads.list.left', { time: etaWords })}</span>{/if}{#if reviewShown(watch, toReview)}<button type="button" class="qrv" onclick={openReview} data-testid="dl-q-review">{reviewWord(toReview)}</button>{/if}</p>
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 <div class="listbox" bind:this={cols.listEl} onscroll={nearEnd} data-testid="dl-listbox" use:overlayScroll={{ header: ".chead" }}>
@@ -599,7 +626,7 @@
 	</div></div>
 {:else}
 	<div class="tw" data-testid="dl-tablebox"><div class="tin">{@render header()}</div></div>
-	<DlEmpty {loading} em={emptyOf(on, subOn, q, kindOn, tabs, srcOn)} left={restHere} onclear={() => (dlScope.term = '')} onall={() => { kindOn = ''; srcOn = ''; }} />
+	<DlEmpty {loading} em={emptyOf(on, subOn, q, kindOn, tabs, srcOn, !rows.length && (labelled || !!trackKey))} left={restHere} onclear={() => (dlScope.term = '')} onall={() => { kindOn = ''; srcOn = ''; trackOn = ''; labelOn = { ...NO_LABELS }; }} />
 {/if}
 </div>
 {#if openRow}
@@ -663,6 +690,7 @@
 	.hdr { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0; padding: 3px var(--dl-gutter); border-bottom: 1px solid var(--line); background: none; }
 	.col { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
 	.col > .listbox { flex: 1 1 auto; }
+	.lchips { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px var(--dl-gutter, 0) 6px; }
 	.trchip { flex: none; align-self: center; min-height: 24px; padding: 0 10px; border: 1px solid color-mix(in srgb, var(--fail) 45%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--fail) 12%, transparent); color: var(--fail-text); font: var(--t-caption); font-weight: 600; cursor: pointer; white-space: nowrap; }
 	.trchip.on, .trchip:hover { background: color-mix(in srgb, var(--fail) 22%, transparent); }
 	.trchip:focus-visible { outline: none; box-shadow: var(--focus-ring); }

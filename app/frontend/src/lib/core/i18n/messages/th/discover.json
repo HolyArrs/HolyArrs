@@ -743,6 +743,7 @@
 	"discover.leftovers.rescanFailed": "สแกนโฟลเดอร์ใหม่ไม่ได้",
 	"discover.leftovers.title": "ไฟล์ที่เหลือ",
 	"discover.leftovers.intro": "ไฟล์ในโฟลเดอร์นี้ที่ไม่ตรงกับตอนใด การจับคู่จะเก็บไฟล์ไว้ที่เดิม",
+	"discover.leftovers.introMovie": "ไฟล์ในโฟลเดอร์นี้ที่ไม่ใช่ไฟล์ของภาพยนตร์ การจับคู่จะคงไฟล์ไว้ที่เดิม",
 	"discover.leftovers.countOne": "ไฟล์ที่เหลือ 1 ไฟล์",
 	"discover.leftovers.countOther": "ไฟล์ที่เหลือ {n} ไฟล์",
 	"discover.leftovers.none": "ไม่มีไฟล์ที่เหลือ",
@@ -814,5 +815,16 @@
 	"discover.titleOwned.downloaded": "ดาวน์โหลดแล้ว",
 	"discover.titleLibrary.leftInDownloader": "ไฟล์จะอยู่ในตัวดาวน์โหลด",
 	"discover.titleLibrary.leftInDownloaderShort": "ดาวน์โหลดแล้ว · อยู่ในตัวดาวน์โหลด",
-	"discover.titleLibrary.onItsWayDownloader": "กำลังดาวน์โหลดในตัวดาวน์โหลด"
+	"discover.titleLibrary.onItsWayDownloader": "กำลังดาวน์โหลดในตัวดาวน์โหลด",
+	"discover.leftovers.reason.extra": "ส่วนเสริม เช่น ตัวอย่างหนัง",
+	"discover.leftovers.copyOfMovie": "อีกสำเนาของหนังเรื่องนี้",
+	"discover.leftovers.copyOfEpisode": "อีกสำเนาของ {ep}",
+	"discover.leftovers.copiesOne": "สำเนาเกิน 1 รายการ",
+	"discover.leftovers.copiesOther": "สำเนาเกิน {n} รายการ",
+	"discover.leftovers.delete": "ลบ",
+	"discover.leftovers.deleteTitle": "ลบสำเนานี้ไหม",
+	"discover.leftovers.deleteBody": "จะไปอยู่ที่ลบล่าสุด ไฟล์ที่คุณดูยังอยู่",
+	"discover.leftovers.deleteCopy": "ลบสำเนา",
+	"discover.leftovers.copyDeleted": "ลบสำเนาแล้ว",
+	"discover.leftovers.deleteFailed": "ลบสำเนาไม่ได้"
 }

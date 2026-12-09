@@ -43,7 +43,7 @@
 	"settings.naming.showFolderHint": "僅用於新影集；已有資料夾保持原名",
 	"settings.naming.seasonFolders": "每季一個資料夾",
 	"settings.naming.seasonPattern": "季資料夾格式",
-	"settings.naming.seasonPatternHint": "必須包含 {season}（Season 1）或 {season_padded}（Season 01）。",
+	"settings.naming.seasonPatternHint": "必須包含 {season}（Season 1）或 {season_padded}（Season 01）。{title} 會加入節目名稱。",
 	"settings.naming.episodePattern": "單集檔名格式",
 	"settings.naming.episodePatternHint": "{episode} 得到 S01E02；一個檔案含兩集時為 S01E02-E03。",
 	"settings.naming.examples": "範例",

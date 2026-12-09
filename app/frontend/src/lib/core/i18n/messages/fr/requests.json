@@ -257,6 +257,8 @@
 	"requests.add.followHint": "L'afficher dans mon calendrier.",
 	"requests.add.cancel": "Annuler",
 	"requests.add.submit": "Ajouter à la Bibliothèque",
+	"requests.add.laterHint": "L'ajoute à la bibliothèque sans le télécharger. Choisissez Télécharger maintenant quand vous avez de la place.",
+	"requests.add.later": "Ajouter pour plus tard",
 	"requests.add.submitChoose": "Ajouter et choisir une version",
 	"requests.addArtist.albums": "Albums à tenir à jour",
 	"requests.addArtist.newAlbums": "Nouveaux albums",
@@ -631,5 +633,7 @@
 	"requests.add.mainFolder": "Même dossier que la copie principale",
 	"requests.add.pickInGroup": "Le groupe de stockage {group} est en mode manuel : choisissez un de ses dossiers.",
 	"requests.add.autoGoes": "Va dans {folder} ({group}).",
-	"requests.add.autoNone": "Aucun groupe de stockage n'a de dossier avec de la place pour l'instant."
+	"requests.add.autoNone": "Aucun groupe de stockage n'a de dossier avec de la place pour l'instant.",
+	"requests.lists.simkl": "Liste Simkl",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

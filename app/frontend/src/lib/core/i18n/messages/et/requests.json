@@ -253,6 +253,8 @@
 	"requests.add.followHint": "Näita seda minu kalendris.",
 	"requests.add.cancel": "Tühista",
 	"requests.add.submit": "Lisa meediakogusse",
+	"requests.add.laterHint": "Lisab teeki ilma allalaadimiseta. Vali Laadi kohe alla, kui ruumi on.",
+	"requests.add.later": "Lisa hilisemaks",
 	"requests.add.submitChoose": "Lisa ja vali väljalase",
 	"requests.addArtist.albums": "Ajakohasena hoitavad albumid",
 	"requests.addArtist.newAlbums": "Uued albumid",
@@ -631,5 +633,7 @@
 	"requests.add.mainFolder": "Sama kaust mis põhikoopial",
 	"requests.add.pickInGroup": "Salvestusrühm {group} on käsitsi valikul: vali üks selle kaustadest.",
 	"requests.add.autoGoes": "Läheb kausta {folder} ({group}).",
-	"requests.add.autoNone": "Praegu pole ühelgi salvestusrühmal ruumiga kausta."
+	"requests.add.autoNone": "Praegu pole ühelgi salvestusrühmal ruumiga kausta.",
+	"requests.lists.simkl": "Simkl-i nimekiri",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

@@ -43,7 +43,7 @@
 	"settings.naming.showFolderHint": "Hanya serial baru; folder yang ada tetap bernama sama",
 	"settings.naming.seasonFolders": "Folder untuk setiap musim",
 	"settings.naming.seasonPattern": "Pola folder musim",
-	"settings.naming.seasonPatternHint": "Harus memuat {season} (Season 1) atau {season_padded} (Season 01).",
+	"settings.naming.seasonPatternHint": "Harus memuat {season} (Season 1) atau {season_padded} (Season 01). {title} menambahkan nama acara.",
 	"settings.naming.episodePattern": "Pola nama file episode",
 	"settings.naming.episodePatternHint": "{episode} menghasilkan S01E02, atau S01E02-E03 untuk file yang berisi dua episode.",
 	"settings.naming.examples": "Contoh",

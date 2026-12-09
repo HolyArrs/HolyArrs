@@ -1,6 +1,7 @@
 package importer
 
 import (
+	"context"
 	"encoding/json"
 	"math"
 	"os"
@@ -13,6 +14,8 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 )
 
@@ -247,6 +250,65 @@ func AudioMeets(facts map[string]any, wanted []string) bool {
 	return facts["inspection_status"] != "error" && facts["inspection_status"] != "unsupported"
 }
 
+const audioMissingWhy = "inspected audio does not establish every language required by this Version; choose a suitable copy or review the requirement"
+
+// audioForSure reports whether every audio track of the file names its own
+// language. Only then does a missing language prove the file is not the one
+// asked for; anything unread or untagged stays for a person.
+func audioForSure(file string) bool {
+	i, err := mediafiles.Inspect(file)
+	if err != nil || i.Status != "complete" || i.AudioUnknown || i.AudioUntagged != "" {
+		return false
+	}
+	tracks := 0
+	for _, t := range i.Tracks {
+		if t.Kind != "audio" {
+			continue
+		}
+		if _, ok := mediafiles.NormalizeLanguage(t.Language); !ok || t.Untagged {
+			return false
+		}
+		tracks++
+	}
+	return tracks > 0
+}
+
+// provenWrongAudio reports whether this refusal turns the Release down: the
+// setting is on and the file itself shows the language is missing.
+// It returns the reason History shows, naming the languages found and missing,
+// or "" when the file stays for a person.
+func (fr fakeRules) wrongAudioWhy(why, file string, facts map[string]any, wanted []string) string {
+	if why != audioMissingWhy || !fr.wrongAudio || !audioForSure(file) {
+		return ""
+	}
+	have := stringList(facts["audio_languages"])
+	var missing []string
+	for _, l := range wanted {
+		if !slices.Contains(have, l) {
+			missing = append(missing, l)
+		}
+	}
+	return wrongAudioLead + strings.Join(have, ", ") + "; this Version asks for " + strings.Join(missing, ", ")
+}
+
+// wrongAudioLead starts the reason a Release was turned down for its audio.
+const wrongAudioLead = "wrong audio language: the file has "
+
+// sparingHandPicks leaves a Release a person chose to that person: its wrong
+// audio goes to Review, never turned down on its own.
+func (fr fakeRules) sparingHandPicks(ctx context.Context, s *database.Store, releaseID *int64, by domain.Actor) fakeRules {
+	// A person running the import again from Review decides for themselves.
+	if by.Kind == "user" {
+		fr.wrongAudio = false
+	}
+	if !fr.wrongAudio || releaseID == nil {
+		return fr
+	}
+	byHand, err := s.HasEventFor(ctx, "release_chosen_by_hand", *releaseID)
+	fr.wrongAudio = err == nil && !byHand
+	return fr
+}
+
 func copyRefusal(v mediafiles.Version, fileName, releaseName, confirmed string, facts map[string]any) string {
 	fileEditions := releasename.Parse(fileName, releasename.Hints{}).Edition
 	releaseEditions := releasename.Parse(releaseName, releasename.Hints{}).Edition
@@ -276,7 +338,7 @@ func copyRefusal(v mediafiles.Version, fileName, releaseName, confirmed string, 
 		}
 	}
 	if !AudioMeets(facts, v.AudioLanguages) {
-		return "inspected audio does not establish every language required by this Version; choose a suitable copy or review the requirement"
+		return audioMissingWhy
 	}
 	facts["edition"] = edition
 	facts["edition_source"] = "name"

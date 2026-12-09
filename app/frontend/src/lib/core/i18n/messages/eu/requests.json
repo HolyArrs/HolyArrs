@@ -257,6 +257,8 @@
 	"requests.add.followHint": "Erakutsi nire egutegian.",
 	"requests.add.cancel": "Utzi",
 	"requests.add.submit": "Gehitu Liburutegira",
+	"requests.add.laterHint": "Liburutegira gehitzen du deskargatu gabe. Aukeratu Deskargatu orain lekua duzunean.",
+	"requests.add.later": "Gehitu geroago",
 	"requests.add.submitChoose": "Gehitu eta aukeratu argitalpen bat",
 	"requests.addArtist.albums": "Eguneratuta mantentzeko albumak",
 	"requests.addArtist.newAlbums": "Album berriak",
@@ -631,5 +633,7 @@
 	"requests.add.mainFolder": "Kopia nagusiaren karpeta bera",
 	"requests.add.pickInGroup": "{group} biltegi-taldea Eskuzkoa moduan dago: aukeratu bere karpetetako bat.",
 	"requests.add.autoGoes": "Hona doa: {folder} ({group}).",
-	"requests.add.autoNone": "Une honetan ez dago lekua duen karpetarik biltegi-talde batean ere."
+	"requests.add.autoNone": "Une honetan ez dago lekua duen karpetarik biltegi-talde batean ere.",
+	"requests.lists.simkl": "Simkl zerrenda",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

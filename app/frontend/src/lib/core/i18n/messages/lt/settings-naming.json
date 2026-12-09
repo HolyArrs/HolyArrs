@@ -43,7 +43,7 @@
 	"settings.naming.showFolderHint": "Tik naujiems serialams; esami aplankai išlaiko pavadinimus",
 	"settings.naming.seasonFolders": "Aplankas kiekvienam sezonui",
 	"settings.naming.seasonPattern": "Sezono aplanko šablonas",
-	"settings.naming.seasonPatternHint": "Turi būti {season} (Season 1) arba {season_padded} (Season 01).",
+	"settings.naming.seasonPatternHint": "Turi būti {season} (Season 1) arba {season_padded} (Season 01). {title} prideda serialo pavadinimą.",
 	"settings.naming.episodePattern": "Epizodo failo pavadinimo šablonas",
 	"settings.naming.episodePatternHint": "{episode} duoda S01E02 arba S01E02-E03 failui su dviem epizodais.",
 	"settings.naming.examples": "Pavyzdžiai",

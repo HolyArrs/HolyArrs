@@ -253,6 +253,8 @@
 	"requests.add.followHint": "Tampilkan di kalenderku.",
 	"requests.add.cancel": "Batal",
 	"requests.add.submit": "Tambah ke Pustaka",
+	"requests.add.laterHint": "Menambahkannya ke Perpustakaan tanpa mengunduh. Pilih Unduh sekarang saat ada ruang.",
+	"requests.add.later": "Tambah untuk nanti",
 	"requests.add.submitChoose": "Tambah dan pilih rilis",
 	"requests.addArtist.albums": "Album yang dijaga mutakhir",
 	"requests.addArtist.newAlbums": "Album baru",
@@ -631,5 +633,7 @@
 	"requests.add.mainFolder": "Folder yang sama dengan salinan utama",
 	"requests.add.pickInGroup": "Grup penyimpanan {group} diatur ke Manual: pilih salah satu foldernya.",
 	"requests.add.autoGoes": "Masuk ke {folder} ({group}).",
-	"requests.add.autoNone": "Saat ini tidak ada grup penyimpanan dengan folder yang masih ada ruang."
+	"requests.add.autoNone": "Saat ini tidak ada grup penyimpanan dengan folder yang masih ada ruang.",
+	"requests.lists.simkl": "Daftar Simkl",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

@@ -43,7 +43,7 @@
 	"settings.naming.showFolderHint": "Csak új sorozatokra; a meglévő mappák megtartják a nevüket",
 	"settings.naming.seasonFolders": "Külön mappa minden évadnak",
 	"settings.naming.seasonPattern": "Évadmappa-minta",
-	"settings.naming.seasonPatternHint": "Tartalmaznia kell a {season} (Season 1) vagy a {season_padded} (Season 01) szót.",
+	"settings.naming.seasonPatternHint": "Tartalmaznia kell a {season} (Season 1) vagy a {season_padded} (Season 01) szót. A {title} hozzáadja a sorozat nevét.",
 	"settings.naming.episodePattern": "Epizódfájl-név mintája",
 	"settings.naming.episodePatternHint": "A {episode} S01E02-t ad, vagy S01E02-E03-at a két epizódot tartalmazó fájlra.",
 	"settings.naming.examples": "Példák",

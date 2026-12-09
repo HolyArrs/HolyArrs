@@ -253,6 +253,8 @@
 	"requests.add.followHint": "Показване в моя календар.",
 	"requests.add.cancel": "Отказ",
 	"requests.add.submit": "Добавяне към библиотеката",
+	"requests.add.laterHint": "Добавя го в библиотеката без изтегляне. Изберете „Изтегли сега“, когато имате място.",
+	"requests.add.later": "Добави за по-късно",
 	"requests.add.submitChoose": "Добави и избери издание",
 	"requests.addArtist.albums": "Албуми, които да се следят",
 	"requests.addArtist.newAlbums": "Нови албуми",
@@ -631,5 +633,7 @@
 	"requests.add.mainFolder": "Същата папка като основното копие",
 	"requests.add.pickInGroup": "Групата за съхранение {group} е на ръчен избор: изберете една от папките ѝ.",
 	"requests.add.autoGoes": "Отива в {folder} ({group}).",
-	"requests.add.autoNone": "В момента никоя група за съхранение няма папка с място."
+	"requests.add.autoNone": "В момента никоя група за съхранение няма папка с място.",
+	"requests.lists.simkl": "Списък от Simkl",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

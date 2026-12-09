@@ -72,6 +72,7 @@
 	"settings.libraryFolders.newAudioHint": "ভাষার কোড, যেমন it। এখানে নতুন সিনেমা ও শো মূল কপিতে এগুলো দিয়ে শুরু হয়। খালি যেকোনো অডিও নেয়।",
 	"settings.libraryFolders.lookOnly": "শুধু দেখা: এখানে ফাইল কখনও বদলাবে না",
 	"settings.libraryFolders.lookOnlyHint": "HolyArrs এই ফোল্ডারে কী আছে দেখায় যাতে আপনি জানেন এটি আপনার আছে, কিন্তু কখনও এতে ডাউনলোড, নাম বদল, সরানো বা মুছে ফেলা করে না। অন্য অ্যাপ যে ফাইল সামলায়, যেমন .strm লিংক, তার জন্য।",
+	"settings.libraryFolders.lookOnlyOneFile": "শুধু একটি ফাইল যেন বদলে না যায়, তার জন্য বরং সেটির টাইটেল পেজে {label} ব্যবহার করুন।",
 	"settings.libraryFolders.lookOnlyState": "শুধু দেখা",
 	"settings.libraryFolders.flat": "সিনেমাগুলো সরাসরি এই ফোল্ডারে ফাইল",
 	"settings.libraryFolders.flatHint": "আপনার সিনেমা যদি এখানে আলাদা ফোল্ডার ছাড়া ফাইল হিসেবে থাকে তবে চালু করুন। নতুন সিনেমাও এখানে ফাইল হিসেবে সেভ হবে। এটা বদলালে কখনো কোনো ফাইল সরে না।",

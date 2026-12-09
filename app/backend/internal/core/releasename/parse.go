@@ -825,3 +825,13 @@ func readTags(r *Result, tags []string, flags map[string]bool, h Hints) {
 	set("hybrid", "hybrid")
 	_ = h
 }
+
+// StripSitePrefix drops a site's name in front of a Release name
+// ("[www.site.org] - Name" gives "Name"); any other name stays as it is.
+func StripSitePrefix(s string) string {
+	t := strings.TrimSpace(s)
+	if n := sitePrefixLen(t); n > 0 && n < len(t) {
+		return t[n:]
+	}
+	return s
+}

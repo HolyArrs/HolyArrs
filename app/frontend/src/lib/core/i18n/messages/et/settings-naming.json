@@ -43,7 +43,7 @@
 	"settings.naming.showFolderHint": "Ainult uutele sarjadele; olemasolevad kaustad säilitavad oma nimed",
 	"settings.naming.seasonFolders": "Kaust iga hooaja jaoks",
 	"settings.naming.seasonPattern": "Hooaja kausta muster",
-	"settings.naming.seasonPatternHint": "Peab sisaldama {season} (Season 1) või {season_padded} (Season 01).",
+	"settings.naming.seasonPatternHint": "Peab sisaldama {season} (Season 1) või {season_padded} (Season 01). {title} lisab sarja nime.",
 	"settings.naming.episodePattern": "Episoodi failinime muster",
 	"settings.naming.episodePatternHint": "{episode} annab S01E02 või S01E02-E03 kahte episoodi sisaldava faili puhul.",
 	"settings.naming.examples": "Näited",

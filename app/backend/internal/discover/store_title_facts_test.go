@@ -3,6 +3,7 @@ package discover
 import (
 	"context"
 	"database/sql"
+	"fmt"
 	"testing"
 	"time"
 
@@ -132,5 +133,60 @@ func TestShowResolutionsCountPresentEpisodeFiles(t *testing.T) {
 	}
 	if got := ShowResolutions(context.Background(), ids["show"]); got != nil {
 		t.Fatalf("without facts = %v; want none", got)
+	}
+}
+
+// The grid counts a title's extra copies: found videos on disk kept for
+// being another copy. Left-alone, missing and other leftovers do not count.
+func TestExtraCopiesCountCopiesOnly(t *testing.T) {
+	t.Parallel()
+	s, err := database.Open(t.TempDir(), database.Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = s.Close() })
+	ts, by := database.FormatTime(time.Now().UTC()), `{"kind":"system"}`
+	var id int64
+	err = s.Write(context.Background(), func(tx *sql.Tx) error {
+		ex := func(q string, args ...any) int64 {
+			res, err := tx.Exec(q, args...)
+			if err != nil {
+				t.Fatalf("%s: %v", q, err)
+			}
+			n, _ := res.LastInsertId()
+			return n
+		}
+		var rules int64
+		if err := tx.QueryRow("SELECT min(id) FROM pick_rules").Scan(&rules); err != nil {
+			return err
+		}
+		lf := ex(`INSERT INTO library_folders (created_at, created_by, updated_at, updated_by, path, kind, label, health, same_disk_as) VALUES (?, ?, ?, ?, ?, 'movie', 'm', 'ok', '[]')`, ts, by, ts, by, t.TempDir())
+		id = ex(`INSERT INTO titles (created_at, created_by, updated_at, updated_by, kind, name, sort_name, source_ids, metadata_source, why_added, state)
+			VALUES (?, ?, ?, ?, 'movie', 'm', 'm', '{}', 'tmdb', 'by_hand', 'active')`, ts, by, ts, by)
+		ver := ex(`INSERT INTO versions (created_at, created_by, updated_at, updated_by, title_id, label, pick_rules_id, library_folder_id, folder_name, is_main) VALUES (?, ?, ?, ?, ?, 'Main', ?, ?, 'm', 1)`, ts, by, ts, by, id, rules, lf)
+		for i, f := range []struct {
+			reason, state string
+			dismissed     int
+		}{
+			{"movie_has_file", "present", 0}, {"movie_more_than_one", "present", 0},
+			{"movie_has_file", "present", 1}, {"movie_has_file", "missing", 0}, {"extra", "present", 0}, {"movie_copy_choice", "present", 0},
+		} {
+			ex(`INSERT INTO files (created_at, created_by, updated_at, updated_by, slot_ids, version_id, relative_path, size, added_at, origin, placed_by, quality, state, role, leftover_reason, leftover_dismissed)
+				VALUES (?, ?, ?, ?, '[]', ?, ?, 1, ?, 'found', 'none', '{}', ?, 'main', ?, ?)`, ts, by, ts, by, ver, fmt.Sprintf("m/%d.mkv", i), ts, f.state, f.reason, f.dismissed)
+		}
+		return nil
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	ctx, err := WithTitleFacts(context.Background(), s.Read(), mediafiles.TitleSelection{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := WithShowResolutions(ctx, s.Read(), mediafiles.TitleSelection{}); err != nil {
+		t.Fatal(err)
+	}
+	if got := ExtraCopies(ctx, id); got != 2 {
+		t.Fatalf("extra copies = %d; want 2", got)
 	}
 }

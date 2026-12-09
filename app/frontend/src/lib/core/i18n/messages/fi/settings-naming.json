@@ -43,7 +43,7 @@
 	"settings.naming.showFolderHint": "Vain uusille sarjoille; olemassa olevat kansiot säilyttävät nimensä",
 	"settings.naming.seasonFolders": "Kansio jokaiselle kaudelle",
 	"settings.naming.seasonPattern": "Kausikansion malli",
-	"settings.naming.seasonPatternHint": "Pitää sisältää {season} (Kausi 1) tai {season_padded} (Kausi 01).",
+	"settings.naming.seasonPatternHint": "Pitää sisältää {season} (Kausi 1) tai {season_padded} (Kausi 01). {title} lisää sarjan nimen.",
 	"settings.naming.episodePattern": "Jaksotiedoston nimen malli",
 	"settings.naming.episodePatternHint": "{episode} antaa S01E02 tai S01E02-E03 tiedostolle, jossa on kaksi jaksoa.",
 	"settings.naming.examples": "Esimerkit",

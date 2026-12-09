@@ -43,7 +43,7 @@
 	"settings.naming.showFolderHint": "Només per a sèries noves; les carpetes existents conserven el nom",
 	"settings.naming.seasonFolders": "Una carpeta per a cada temporada",
 	"settings.naming.seasonPattern": "Patró de la carpeta de temporada",
-	"settings.naming.seasonPatternHint": "Ha de contenir {season} (Season 1) o {season_padded} (Season 01).",
+	"settings.naming.seasonPatternHint": "Ha de contenir {season} (Season 1) o {season_padded} (Season 01). {title} afegeix el nom de la sèrie.",
 	"settings.naming.episodePattern": "Patró del nom de fitxer d'episodi",
 	"settings.naming.episodePatternHint": "{episode} dona S01E02, o S01E02-E03 per a un fitxer amb dos episodis.",
 	"settings.naming.examples": "Exemples",
