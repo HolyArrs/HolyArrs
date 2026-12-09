@@ -153,7 +153,7 @@ func TestGateAsksStaleBrowserSessionOnlyOnRiskyRoutes(t *testing.T) {
 	if want := []string{
 		"DELETE /api/v1/auth/keys/{id}", "DELETE /api/v1/auth/media-link/{kind}", "DELETE /api/v1/auth/plex/link", "DELETE /api/v1/auth/plex/my-link", "DELETE /api/v1/backups/{name}",
 		"DELETE /api/v1/settings/old-app-api/keys/{side}", "DELETE /api/v1/users/{id}", "DELETE /api/v1/users/{id}/media-link/{kind}", "GET /api/v1/auth/sso", "GET /api/v1/backups/{name}",
-		"POST /api/v1/auth/ai-connect", "POST /api/v1/auth/forward/link", "POST /api/v1/auth/import/{kind}", "POST /api/v1/auth/keys", "POST /api/v1/auth/media-link/{server}",
+		"POST /api/v1/auth/ai-connect", "POST /api/v1/auth/app-tokens", "POST /api/v1/auth/forward/link", "POST /api/v1/auth/import/{kind}", "POST /api/v1/auth/keys", "POST /api/v1/auth/media-link/{server}",
 		"POST /api/v1/auth/oidc/link", "POST /api/v1/auth/oidc/link-finish", "POST /api/v1/auth/password",
 		"POST /api/v1/auth/plex/link/finish", "POST /api/v1/auth/plex/link/start", "POST /api/v1/auth/plex/my-link/finish", "POST /api/v1/auth/plex/my-link/start",
 		"POST /api/v1/auth/sso/test", "POST /api/v1/auth/sso/unlink",

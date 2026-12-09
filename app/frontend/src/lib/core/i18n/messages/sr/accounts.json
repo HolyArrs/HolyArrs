@@ -295,6 +295,10 @@
 	"accounts.account.signsOut": "Одјављује твоје остале уређаје.",
 	"accounts.account.keepsWorking": "Твоја пријава преко {method} и даље ради.",
 	"accounts.account.preferences": "Подешавања",
+	"accounts.account.titleOpening": "Наслови из библиотеке отварају се на",
+	"accounts.account.titleOpeningHint": "Кад отвориш филм или серију из своје библиотеке",
+	"accounts.account.titleOpeningOther": "Остали наслови отварају се на",
+	"accounts.account.titleOpeningOtherHint": "Кад отвориш филм или серију са било које друге странице",
 	"accounts.account.trailers": "Трејлери",
 	"accounts.account.trailersHint": "Аутоматски поштује Смањено кретање и уштеду података",
 	"accounts.account.trailersMinimal": "Искључено у минималном изгледу",
@@ -441,5 +445,12 @@
 	"accounts.language.retry": "Покушај поново",
 	"accounts.language.dismiss": "Затвори",
 	"accounts.account.watchAdd": "Додај оно што захтевам на моју Plex листу за гледање",
-	"accounts.account.watchAddHint": "Поново се уклања ако се захтев одбије или повуче."
+	"accounts.account.watchAddHint": "Поново се уклања ако се захтев одбије или повуче.",
+	"accounts.appTokens.title": "Апликације за телефон и ТВ",
+	"accounts.appTokens.notUsed": "Још није коришћено",
+	"accounts.appTokens.ends": "Истиче {when} ако се не користи",
+	"accounts.appTokens.remove": "Уклони",
+	"accounts.appTokens.removeLabel": "Уклони пријаву апликације на {device}",
+	"accounts.appTokens.removed": "{device} је одјављен",
+	"accounts.appTokens.failed": "Пријава апликације није уклоњена"
 }

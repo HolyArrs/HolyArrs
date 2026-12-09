@@ -497,6 +497,12 @@
 	"server.metadata.war-politics": "Háború és politika",
 	"server.metadata.whodunit": "Ki tette?",
 	"server.metadata.witty": "Szellemes",
+	"server.migrate.bazarr-does-not-search-subtitles-for": "A Bazarr nem keres hozzájuk feliratot",
+	"server.migrate.no-subtitle-search-for-movies": "nincs feliratkeresés filmekhez",
+	"server.migrate.no-subtitle-search-for-shows": "nincs feliratkeresés sorozatokhoz",
+	"server.migrate.subtitle-search-is-already-off-for": "a feliratkeresés már ki van kapcsolva hozzájuk",
+	"server.migrate.subtitle-search-is-back-as-it": "a feliratkeresés ismét a régi",
+	"server.migrate.subtitle-search-off": "Feliratkeresés kikapcsolva",
 	"server.migrate.on-titles": "{k} ({k2} címen)",
 	"server.migrate.into-added-paused-every-hours": "{kind} {norm} ide: {lib}; szüneteltetve hozzáadva ({was}), {synceveryhours} óránként",
 	"server.migrate.the-availability-delay-days-is-set": "{kind}: a rendelkezésre állási késleltetés ({delay} nap) minden importált filmnél be van állítva; ennek a szervernek az új filmekre vonatkozó alapértéke változatlan marad",
@@ -2512,5 +2518,6 @@
 	"server.library.deleted-for-good": "{path} véglegesen törölve",
 	"server.library.send-kind-movie-show-or-music": "küldd: ?kind=movie, show vagy music",
 	"server.library.this-version-s-file-is-back": "ennek a Változatnak a fájlja újra a lemezen van; előbb olvasd be újra a címet",
-	"server.library.version-library-folder-unread": "ennek a Változatnak a könyvtármappája nem olvasható vagy üres; ellenőrizd, hogy a meghajtója csatlakoztatva van"
+	"server.library.version-library-folder-unread": "ennek a Változatnak a könyvtármappája nem olvasható vagy üres; ellenőrizd, hogy a meghajtója csatlakoztatva van",
+	"server.plugins.send-for-owner-or-for-everyone": "küldd {\"for\": \"owner\"} vagy {\"for\": \"everyone\", \"kids\": true}"
 }

@@ -105,6 +105,8 @@
 	"settings.downloaders.failedWait": "Tiếp tục chờ",
 	"settings.downloaders.autoAdd": "Thêm các tựa khớp vào Thư viện của bạn",
 	"settings.downloaders.autoAddHint": "Các kết quả khớp chắc chắn đã có trong Trình tải được thêm mà không cần tìm",
+	"settings.downloaders.autoImport": "Tự động nhập các lượt tải bên ngoài đã khớp",
+	"settings.downloaders.autoImportHint": "Các torrent đã xong trong danh mục HolyArrs khớp với một tựa trong Thư viện sẽ được nhập. Bản bạn đã có không bị thay thế",
 	"settings.downloaders.sabOutside": "Hiện các tác vụ Usenet do ứng dụng khác gửi",
 	"settings.downloaders.sabOutsideHint": "Các tác vụ ở danh mục khác của một SABnzbd hoặc NZBGet dùng chung hiện trong Tải xuống, chỉ đọc. HolyArrs không bao giờ khớp chúng.",
 	"settings.downloaders.whenRemove": "Khi bạn xóa một lượt tải",

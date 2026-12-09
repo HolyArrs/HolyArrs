@@ -402,5 +402,10 @@
 	"plugins.remoteFunnelError": "Tailscale tidak membenarkannya: {error}",
 	"plugins.remoteFunnelUpdate": "Kemas kini pemalam Tailscale untuk menggunakan ini.",
 	"plugins.remoteFunnelAIOff": "Sambungan AI dimatikan, jadi apl AI belum boleh bersambung.",
-	"plugins.remoteFunnelAIOn": "Hidupkan sambungan AI"
+	"plugins.remoteFunnelAIOn": "Hidupkan sambungan AI",
+	"plugins.pageWho": "Siapa boleh membuka {title}",
+	"plugins.pageForOwner": "Saya sahaja",
+	"plugins.pageForAdmins": "Pentadbir",
+	"plugins.pageForEveryone": "Semua yang log masuk",
+	"plugins.pageForKids": "Semua, termasuk kanak-kanak"
 }

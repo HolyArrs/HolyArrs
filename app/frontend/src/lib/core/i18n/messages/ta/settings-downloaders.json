@@ -105,6 +105,8 @@
 	"settings.downloaders.failedWait": "தொடர்ந்து காத்திரு",
 	"settings.downloaders.autoAdd": "பொருந்திய தலைப்புகளை உங்கள் நூலகத்தில் சேர்",
 	"settings.downloaders.autoAddHint": "பதிவிறக்கியில் ஏற்கெனவே உள்ள உறுதியான பொருத்தங்கள் தேடாமல் சேர்க்கப்படும்",
+	"settings.downloaders.autoImport": "பொருந்திய வெளிப் பதிவிறக்கங்களைத் தானாக இறக்குமதி செய்",
+	"settings.downloaders.autoImportHint": "HolyArrs வகையில் முடிந்த, உங்கள் நூலகத் தலைப்புடன் பொருந்தும் டொரண்ட்கள் இறக்குமதி செய்யப்படும். ஏற்கெனவே உள்ள நகல்கள் மாற்றப்படாது",
 	"settings.downloaders.sabOutside": "பிற ஆப்கள் அனுப்பிய Usenet வேலைகளைக் காட்டு",
 	"settings.downloaders.sabOutsideHint": "பகிரப்பட்ட SABnzbd அல்லது NZBGet இன் பிற வகைகளில் உள்ள வேலைகள் பதிவிறக்கங்களில் படிக்க மட்டும் எனக் காட்டப்படும். HolyArrs அவற்றை ஒருபோதும் பொருத்தாது.",
 	"settings.downloaders.whenRemove": "பதிவிறக்கத்தை நீக்கும்போது",

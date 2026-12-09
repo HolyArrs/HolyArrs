@@ -105,6 +105,8 @@
 	"settings.downloaders.failedWait": "Продължи да чакаш",
 	"settings.downloaders.autoAdd": "Добавяне на съвпадналите заглавия към библиотеката",
 	"settings.downloaders.autoAddHint": "Сигурните съвпадения, които вече са в програма за изтегляне, се добавят без търсене",
+	"settings.downloaders.autoImport": "Автоматично импортиране на съвпадналите външни изтегляния",
+	"settings.downloaders.autoImportHint": "Завършените торенти в категория на HolyArrs, които съвпадат със заглавие в библиотеката, се импортират. Наличните копия не се заменят",
 	"settings.downloaders.sabOutside": "Показване на Usenet задачи, изпратени от други приложения",
 	"settings.downloaders.sabOutsideHint": "Задачите в други категории на споделен SABnzbd или NZBGet се показват в „Изтегляния“, само за четене. HolyArrs никога не ги съпоставя.",
 	"settings.downloaders.whenRemove": "Когато премахнете изтегляне",

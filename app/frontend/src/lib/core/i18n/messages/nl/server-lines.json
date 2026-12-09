@@ -497,6 +497,12 @@
 	"server.metadata.war-politics": "Oorlog en politiek",
 	"server.metadata.whodunit": "Whodunit",
 	"server.metadata.witty": "Gevat",
+	"server.migrate.bazarr-does-not-search-subtitles-for": "Bazarr zoekt er geen ondertitels voor",
+	"server.migrate.no-subtitle-search-for-movies": "geen ondertitels zoeken voor films",
+	"server.migrate.no-subtitle-search-for-shows": "geen ondertitels zoeken voor series",
+	"server.migrate.subtitle-search-is-already-off-for": "ondertitels zoeken staat er al uit",
+	"server.migrate.subtitle-search-is-back-as-it": "ondertitels zoeken is weer zoals het was",
+	"server.migrate.subtitle-search-off": "Ondertitels zoeken uit",
 	"server.migrate.on-titles": "{k} (bij {k2} titels)",
 	"server.migrate.into-added-paused-every-hours": "{kind} {norm} naar {lib}; gepauzeerd toegevoegd ({was}), elke {synceveryhours} uur",
 	"server.migrate.the-availability-delay-days-is-set": "{kind}: de vertraging van de beschikbaarheid ({delay} dagen) is ingesteld op elke overgenomen film; de standaardwaarde van deze server voor nieuwe films blijft zoals die is",
@@ -2512,5 +2518,6 @@
 	"server.library.deleted-for-good": "{path} definitief verwijderd",
 	"server.library.send-kind-movie-show-or-music": "stuur ?kind=movie, show of music",
 	"server.library.this-version-s-file-is-back": "het bestand van deze variant staat weer op schijf; scan eerst de titel opnieuw",
-	"server.library.version-library-folder-unread": "de bibliotheekmap van deze variant is niet leesbaar of leeg; controleer of de schijf is aangesloten"
+	"server.library.version-library-folder-unread": "de bibliotheekmap van deze variant is niet leesbaar of leeg; controleer of de schijf is aangesloten",
+	"server.plugins.send-for-owner-or-for-everyone": "stuur {\"for\": \"owner\"} of {\"for\": \"everyone\", \"kids\": true}"
 }

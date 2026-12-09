@@ -566,7 +566,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 			// A failed download with no other release and no copy in place goes to a person,
 			// unless the setting says to keep waiting: then it is wanted again and the feed
 			// check and the nightly search keep looking. With a copy it keeps looking for a better one.
-			if from == mediafiles.SlotFailed && c.cur == nil && blocked == "" {
+			if from == mediafiles.SlotFailed && !c.hasFile && blocked == "" {
 				to = mediafiles.SlotNeedsADecision
 				reason = "the download failed and no other Release passed the Pick rules (" + strconv.Itoa(len(all)) + " found, " + strconv.Itoa(refused) + " refused)"
 				if Setting(ctx, s.Store.Read(), SettingFailedNothingPasses) == "wait" {

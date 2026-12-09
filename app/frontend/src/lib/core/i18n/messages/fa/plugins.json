@@ -402,5 +402,10 @@
 	"plugins.remoteFunnelError": "Tailscale اجازه نداد: {error}",
 	"plugins.remoteFunnelUpdate": "برای استفاده از این، افزونهٔ Tailscale را به‌روز کنید.",
 	"plugins.remoteFunnelAIOff": "اتصال‌های هوش مصنوعی خاموش‌اند، پس برنامه‌های هوش مصنوعی هنوز نمی‌توانند وصل شوند.",
-	"plugins.remoteFunnelAIOn": "روشن کردن اتصال‌های هوش مصنوعی"
+	"plugins.remoteFunnelAIOn": "روشن کردن اتصال‌های هوش مصنوعی",
+	"plugins.pageWho": "چه کسی می‌تواند {title} را باز کند",
+	"plugins.pageForOwner": "فقط من",
+	"plugins.pageForAdmins": "مدیران",
+	"plugins.pageForEveryone": "همه افراد واردشده",
+	"plugins.pageForKids": "همه، کودکان هم"
 }
