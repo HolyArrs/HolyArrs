@@ -10,6 +10,7 @@ import (
 	"net"
 	"net/http"
 	"net/url"
+	"slices"
 	"strconv"
 	"strings"
 	"sync"
@@ -658,8 +659,9 @@ func searchValues(q Query, caps Caps, withIDs bool) (url.Values, bool, error) {
 
 func (c *Client) searchWith(ctx context.Context, q Query, caps Caps, v url.Values) ([]Item, error) {
 	if len(q.Categories) > 0 {
-		cs := make([]string, len(q.Categories))
-		for i, n := range q.Categories {
+		cats := withSubCategories(q.Categories, caps.Categories)
+		cs := make([]string, len(cats))
+		for i, n := range cats {
 			cs[i] = strconv.Itoa(n)
 		}
 		v.Set("cat", strings.Join(cs, ","))
@@ -672,6 +674,26 @@ func (c *Client) searchWith(ctx context.Context, q Query, caps Caps, v url.Value
 		return nil, err
 	}
 	return parseItems(body, c.cfg.Protocol)
+}
+
+// withSubCategories adds to each parent category asked (2000, 5000: a whole
+// thousand) the sub-categories the Source lists under it. Some sites match
+// categories exactly, so asking only for Movies misses a release filed under
+// Movies/SD; the older apps send the whole range for the same reason.
+// Sub-categories a person chose stay as chosen.
+func withSubCategories(asked, offered []int) []int {
+	out := slices.Clone(asked)
+	for _, p := range asked {
+		if p <= 0 || p%1000 != 0 || p >= 100000 {
+			continue
+		}
+		for _, c := range offered {
+			if c > p && c < p+1000 && !slices.Contains(out, c) {
+				out = append(out, c)
+			}
+		}
+	}
+	return out
 }
 
 // Feed reads the newest releases: an rss Source's feed as it is, or a
