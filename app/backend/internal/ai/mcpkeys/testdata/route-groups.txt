@@ -130,6 +130,7 @@ GET /api/v1/downloads/matches see
 GET /api/v1/downloads/view see
 GET /api/v1/downloads/{id}/detail see
 GET /api/v1/downloads/{id}/files see
+GET /api/v1/downloads/{id}/piece-order see
 GET /api/v1/downloads/{id}/swarm see
 GET /api/v1/downloads/{id}/usenet see
 GET /api/v1/events see
@@ -727,6 +728,7 @@ PUT /api/v1/downloaders/{id}/items/{hash}/trackers control
 PUT /api/v1/downloaders/{id}/speed-limit control
 PUT /api/v1/downloads/{id}/edition control
 PUT /api/v1/downloads/{id}/files control
+PUT /api/v1/downloads/{id}/piece-order control
 PUT /api/v1/episodes/{id} add
 PUT /api/v1/library-folders/{id} settings
 PUT /api/v1/library-folders/{id}/path settings
