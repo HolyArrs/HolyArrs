@@ -105,6 +105,8 @@
 	"settings.downloaders.failedWait": "Continuar à espera",
 	"settings.downloaders.autoAdd": "Adicionar títulos reconhecidos à sua Biblioteca",
 	"settings.downloaders.autoAddHint": "Correspondências certas que já estão num gestor são adicionadas sem procurar",
+	"settings.downloaders.autoImport": "Importar automaticamente transferências externas reconhecidas",
+	"settings.downloaders.autoImportHint": "Os torrents concluídos numa categoria do HolyArrs que correspondem a um título da Biblioteca são importados. As cópias que já tem não são substituídas",
 	"settings.downloaders.sabOutside": "Mostrar tarefas Usenet enviadas por outras apps",
 	"settings.downloaders.sabOutsideHint": "Tarefas de outras categorias de um SABnzbd ou NZBGet partilhado aparecem em Downloads, só para leitura. O HolyArrs nunca faz a correspondência delas.",
 	"settings.downloaders.whenRemove": "Quando remove um download",
