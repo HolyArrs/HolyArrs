@@ -2215,6 +2215,11 @@
       },
       "DownloaderSettings": {
         "properties": {
+          "auto_downloads": {
+            "default": true,
+            "description": "off: nothing is chosen on its own; searches still list Releases for a person to choose; left out of a save, it stays",
+            "type": "boolean"
+          },
           "fail_dangerous": {
             "default": true,
             "type": "boolean"
@@ -39041,6 +39046,7 @@
     "control": "The controls: part switches, stage pause, resume and restart, reconnecting one linked app, whole-app restart, restart in safe mode and shut down.",
     "health_read": "Health states only, for monitoring companions.",
     "mcp": "An AI connection only: the AI tools route and nothing else. The tools act as the key's person, within their permissions.",
+    "metrics_read": "The counts at /metrics only, for Prometheus. The route is off unless HOLYARRS_METRICS=1.",
     "read": "Look: the GET routes that hand out no secrets (backups, keys, tokens, sign-in settings and the people list need admin).",
     "write": "Change: every route that is not a GET, except the admin ones and the controls."
   }

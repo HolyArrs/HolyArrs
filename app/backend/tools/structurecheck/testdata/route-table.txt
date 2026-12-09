@@ -376,6 +376,7 @@ GET /log auth=unlisted scope=admin assurance=false part=-
 GET /login auth=self scope=read assurance=false part=core
 GET /mcp auth=signed_in scope=mcp assurance=false part=core
 GET /mediacover/{id}/{file} auth=unlisted scope=admin assurance=false part=-
+GET /metrics auth=manage_library scope=metrics_read assurance=false part=core
 GET /movie auth=unlisted scope=admin assurance=false part=-
 GET /movie/lookup auth=unlisted scope=admin assurance=false part=-
 GET /movie/lookup/imdb auth=unlisted scope=admin assurance=false part=-

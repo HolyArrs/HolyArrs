@@ -277,6 +277,7 @@ var routeOwners = map[string]Owner{
 	"GET /api/v1/health/disks":                 Core,
 	"POST /api/v1/health/checks/run":           Core,
 	"GET /api/v1/health/states":                Core,
+	"GET /metrics":                             Core,
 	"GET /api/v1/settings/health":              Core,
 	"PUT /api/v1/settings/health":              Core,
 	"GET /api/v1/settings/alerts":              Core,

@@ -223,6 +223,8 @@
 	"settings.index.downloaders.remove-defaults.what-removing-a-download-does-by-default.words": "తీసివేయి ఫైల్‌లు తొలగించు తిరస్కరించబడింది మళ్లీ వెతుకు",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.label": "తదుపరి డౌన్‌లోడర్ ప్రయత్నించండి",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.words": "ప్రత్యామ్నాయ డౌన్‌లోడర్",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.label": "దానంతట అదే డౌన్‌లోడ్ చేయి",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.words": "ఆపు ఆటోమేటిక్ డౌన్‌లోడ్ మాన్యువల్",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.label": "ఒక డౌన్‌లోడర్‌కు పంపడాల మధ్య సెకన్లు",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.words": "ఆలస్యం సెకన్లు పంపు",
 	"settings.index.pick-rules.pick-rules-card.quality.label": "నాణ్యత",

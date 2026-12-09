@@ -223,6 +223,8 @@
 	"settings.index.downloaders.remove-defaults.what-removing-a-download-does-by-default.words": "ta bort radera filer nekad sök igen",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.label": "Prova nästa nedladdare",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.words": "reserv nedladdare",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.label": "Ladda ner av sig själv",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.words": "stoppa automatisk nedladdning manuellt",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.label": "Sekunder mellan sändningar till en nedladdare",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.words": "fördröjning sekunder skicka",
 	"settings.index.pick-rules.pick-rules-card.quality.label": "Kvalitet",
