@@ -230,6 +230,8 @@ for (const line of ['the server did not answer', 'the server is on the local net
 	"the server's answer was too big to read", 'the server turned down the token', 'the server answered {code}', 'the token could not be read',
 	"paste the server's token (Plex) or API key (Jellyfin, Emby)", 'the address must be an http or https link with a host, like http://192.168.1.10:32400'])
 	handLines[line] = 'mediaservers';
+// mediaservers plugin_server.go: a media server served by a plugin that is stopped, and a watch history read that looked broken (markError).
+for (const line of ['plugin not running', 'the plugin gave {n} watch history rows, down from {had}; the old ones are kept']) handLines[line] = 'mediaservers';
 // Files whose fmt.Sprintf lines are display text (card lines, labels).
 const display = /(accounts[\\/]events|discover[\\/](home|explore_np|title_view)|shows[\\/]episode_labels|requests[\\/](episodes|follows\w*|reports)|health[\\/](health|routes_settings_status)|migrate[\\/]plan_\w+|metadata[\\/]moods)\.go$/;
 

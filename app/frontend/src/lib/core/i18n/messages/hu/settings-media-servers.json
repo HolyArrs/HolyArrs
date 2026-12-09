@@ -86,5 +86,9 @@
 	"settings.mediaServers.plexAddress": "Használt cím",
 	"settings.mediaServers.plexRelay": "relé, lassú",
 	"settings.mediaServers.plexNotLinked": "Kapcsold össze a Plex-fiókodat a Beállítások > Bejelentkezés alatt, hogy a szervereid közül választhass.",
-	"settings.mediaServers.plexUsesSignIn": "A Plex-bejelentkezésedet használja, így nem kell token."
+	"settings.mediaServers.plexUsesSignIn": "A Plex-bejelentkezésedet használja, így nem kell token.",
+	"settings.mediaServers.pluginLabel": "Bővítmény",
+	"settings.mediaServers.pluginPick": "Válassz bővítményt",
+	"settings.mediaServers.pluginHint": "A bővítmény maga beszél a szerverével, így itt nem kell címet vagy kulcsot megadni.",
+	"settings.mediaServers.pluginNone": "Egyik telepített bővítményed sem tud még médiaszerverként működni. Adj hozzá egyet a Bővítmények oldalon, és engedd, hogy médiaszerverként működjön."
 }

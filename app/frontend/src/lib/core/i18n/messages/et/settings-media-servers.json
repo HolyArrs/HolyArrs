@@ -86,5 +86,9 @@
 	"settings.mediaServers.plexAddress": "Kasutatav aadress",
 	"settings.mediaServers.plexRelay": "relee, aeglane",
 	"settings.mediaServers.plexNotLinked": "Seo oma Plexi konto menüüs Seaded > Sisselogimine, et oma serverite seast valida.",
-	"settings.mediaServers.plexUsesSignIn": "Kasutab sinu Plexi sisselogimist, seega tokenit pole vaja."
+	"settings.mediaServers.plexUsesSignIn": "Kasutab sinu Plexi sisselogimist, seega tokenit pole vaja.",
+	"settings.mediaServers.pluginLabel": "Pistikprogramm",
+	"settings.mediaServers.pluginPick": "Vali pistikprogramm",
+	"settings.mediaServers.pluginHint": "Pistikprogramm suhtleb oma serveriga ise, seega pole siia vaja aadressi ega võtit kirjutada.",
+	"settings.mediaServers.pluginNone": "Ükski paigaldatud pistikprogramm ei saa veel meediaserverina töötada. Lisa üks lehel Pistikprogrammid ja luba tal meediaserverina töötada."
 }

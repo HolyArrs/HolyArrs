@@ -384,5 +384,6 @@
 	"plugins.warn.import-check": "Gali sustabdyti importą: gali sulaikyti baigtą atsisiuntimą arba jį atmesti",
 	"plugins.importCheckHold": "Sulaikyti atsisiuntimus, kai negali jų patikrinti",
 	"plugins.importCheckHoldHelp": "Jei jis sustabdytas arba neatsako per 10 minučių, atsisiuntimas laukia skiltyje Peržiūrėti, užuot patekęs nepatikrintas.",
-	"plugins.opensOutside": "(atidaro {host} už HolyArrs ribų)"
+	"plugins.opensOutside": "(atidaro {host} už HolyArrs ribų)",
+	"plugins.scope.mediaServersProvider": "Veikti kaip medijos serveris: atnaujinti savo biblioteką, išvardyti savo žmones ir pasidalyti, ką jie žiūrėjo"
 }

@@ -2512,5 +2512,7 @@
 	"server.library.deleted-for-good": "{path} supprimé définitivement",
 	"server.library.send-kind-movie-show-or-music": "envoyez ?kind=movie, show ou music",
 	"server.library.this-version-s-file-is-back": "le fichier de cette version est de nouveau sur le disque ; analysez d'abord à nouveau le titre",
-	"server.library.version-library-folder-unread": "le dossier de bibliothèque de cette version est illisible ou vide ; vérifiez que son disque est connecté"
+	"server.library.version-library-folder-unread": "le dossier de bibliothèque de cette version est illisible ou vide ; vérifiez que son disque est connecté",
+	"server.mediaservers.plugin-not-running": "le plugin ne tourne pas",
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "le plugin a donné {n} lignes d'historique de visionnage, contre {had} avant ; les anciennes sont gardées"
 }

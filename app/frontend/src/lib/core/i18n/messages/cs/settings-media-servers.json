@@ -86,5 +86,9 @@
 	"settings.mediaServers.plexAddress": "Adresa k použití",
 	"settings.mediaServers.plexRelay": "relay, pomalé",
 	"settings.mediaServers.plexNotLinked": "Propojte účet Plex v Nastavení > Přihlášení a vyberte ze svých serverů.",
-	"settings.mediaServers.plexUsesSignIn": "Používá vaše přihlášení do Plexu, takže token není potřeba."
+	"settings.mediaServers.plexUsesSignIn": "Používá vaše přihlášení do Plexu, takže token není potřeba.",
+	"settings.mediaServers.pluginLabel": "Plugin",
+	"settings.mediaServers.pluginPick": "Vyberte plugin",
+	"settings.mediaServers.pluginHint": "Plugin se se svým serverem domluví sám, takže sem nemusíte psát adresu ani klíč.",
+	"settings.mediaServers.pluginNone": "Žádný z nainstalovaných pluginů zatím neumí fungovat jako mediální server. Přidejte nějaký na stránce Pluginy a povolte mu fungovat jako mediální server."
 }

@@ -384,5 +384,6 @@
 	"plugins.warn.import-check": "Може да спира внасяния: може да задържи завършено изтегляне или да го откаже",
 	"plugins.importCheckHold": "Задържай изтеглянията, когато не може да ги провери",
 	"plugins.importCheckHoldHelp": "Ако е спрян или не отговори до 10 минути, изтеглянето чака в „Преглед“, вместо да влезе непроверено.",
-	"plugins.opensOutside": "(отваря {host} извън HolyArrs)"
+	"plugins.opensOutside": "(отваря {host} извън HolyArrs)",
+	"plugins.scope.mediaServersProvider": "Работа като медиен сървър: опресняване на библиотеката, списък на хората и споделяне на това, което са гледали"
 }

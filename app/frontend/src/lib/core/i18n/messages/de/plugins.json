@@ -384,5 +384,6 @@
 	"plugins.warn.import-check": "Kann Importe stoppen: kann einen fertigen Download zurückhalten oder ablehnen",
 	"plugins.importCheckHold": "Downloads zurückhalten, wenn es sie nicht prüfen kann",
 	"plugins.importCheckHoldHelp": "Wenn es gestoppt ist oder nicht innerhalb von 10 Minuten antwortet, wartet der Download unter Prüfen, statt ungeprüft übernommen zu werden.",
-	"plugins.opensOutside": "(öffnet {host} außerhalb von HolyArrs)"
+	"plugins.opensOutside": "(öffnet {host} außerhalb von HolyArrs)",
+	"plugins.scope.mediaServersProvider": "Als Medienserver arbeiten: seine Bibliothek aktualisieren, seine Personen auflisten und teilen, was sie geschaut haben"
 }

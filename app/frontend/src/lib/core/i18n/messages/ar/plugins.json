@@ -384,5 +384,6 @@
 	"plugins.warn.import-check": "قد يوقف الاستيراد: يمكنه حجز تنزيل مكتمل أو رفضه",
 	"plugins.importCheckHold": "احجز التنزيلات عندما يتعذّر فحصها",
 	"plugins.importCheckHoldHelp": "إذا كانت متوقفة أو لم تُجب خلال 10 دقائق، ينتظر التنزيل في «مراجعة» بدل أن يدخل دون فحص.",
-	"plugins.opensOutside": "(يفتح {host} خارج HolyArrs)"
+	"plugins.opensOutside": "(يفتح {host} خارج HolyArrs)",
+	"plugins.scope.mediaServersProvider": "العمل كخادم وسائط: تحديث مكتبته وعرض أشخاصه ومشاركة ما شاهدوه"
 }

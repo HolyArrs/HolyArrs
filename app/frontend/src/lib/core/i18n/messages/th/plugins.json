@@ -384,5 +384,6 @@
 	"plugins.warn.import-check": "หยุดการนำเข้าได้: พักดาวน์โหลดที่เสร็จแล้วไว้หรือปฏิเสธได้",
 	"plugins.importCheckHold": "พักดาวน์โหลดไว้เมื่อตรวจไม่ได้",
 	"plugins.importCheckHoldHelp": "ถ้าปลั๊กอินหยุดอยู่หรือไม่ตอบภายใน 10 นาที ดาวน์โหลดจะรออยู่ในตรวจสอบ แทนที่จะเข้าไปโดยไม่ได้ตรวจ",
-	"plugins.opensOutside": "(เปิด {host} ภายนอก HolyArrs)"
+	"plugins.opensOutside": "(เปิด {host} ภายนอก HolyArrs)",
+	"plugins.scope.mediaServersProvider": "ทำงานเป็นเซิร์ฟเวอร์สื่อ: รีเฟรชคลัง แสดงรายชื่อผู้ใช้ และบอกว่าพวกเขาดูอะไรไปแล้ว"
 }

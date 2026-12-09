@@ -106,6 +106,13 @@ func replaceWatchState(ctx context.Context, s *database.Store, serverID int64, r
 	})
 }
 
+// watchRowCount is how many rows one server's last kept pass left.
+func watchRowCount(ctx context.Context, q database.Querier, serverID int64) (int, error) {
+	var n int
+	err := q.QueryRowContext(ctx, "SELECT count(*) FROM watch_state WHERE media_server_id = ?", serverID).Scan(&n)
+	return n, err
+}
+
 // WatchedPerson is what one account on one media server watched.
 type WatchedPerson struct {
 	// Key is unique per row (server id and account id): names can repeat.
@@ -125,6 +132,8 @@ type WatchedPerson struct {
 	LastWatchedAt *string `json:"last_watched_at,omitempty"`
 
 	account string // the account's id on the server
+	// provider is the kind its links are kept under (see linkKind).
+	provider string
 }
 
 // WatchedSummary is who watched what, for people who manage the Library.
@@ -166,10 +175,10 @@ func watchedRows(ctx context.Context, q watchReader) (WatchedSummary, error) {
 	if readAt.Valid {
 		out.ReadAt = &readAt.String
 	}
-	rows, err := q.QueryContext(ctx, `SELECT ws.media_server_id, ms.name, ms.kind, ws.account_key, max(ws.account_name),
+	rows, err := q.QueryContext(ctx, `SELECT ws.media_server_id, ms.name, ms.kind, ms.url, ws.account_key, max(ws.account_name),
 		sum(ws.kind = 'movie'), count(DISTINCT CASE WHEN ws.kind = 'episode' THEN ws.title_id END), sum(ws.kind = 'episode'), sum(ws.plays), max(ws.last_watched_at)
 		FROM watch_state ws JOIN media_servers ms ON ms.id = ws.media_server_id
-		GROUP BY ws.media_server_id, ws.account_key ORDER BY 8 DESC, 4`)
+		GROUP BY ws.media_server_id, ws.account_key ORDER BY 9 DESC, 5`)
 	if err != nil {
 		return out, err
 	}
@@ -178,10 +187,12 @@ func watchedRows(ctx context.Context, q watchReader) (WatchedSummary, error) {
 		var p WatchedPerson
 		var last sql.NullString
 		var server int64
-		if err := rows.Scan(&server, &p.Server, &p.ServerKind, &p.account, &p.Name, &p.Movies, &p.Shows, &p.Episodes, &p.Plays, &last); err != nil {
+		var addr string
+		if err := rows.Scan(&server, &p.Server, &p.ServerKind, &addr, &p.account, &p.Name, &p.Movies, &p.Shows, &p.Episodes, &p.Plays, &last); err != nil {
 			return out, err
 		}
 		p.Key = strconv.FormatInt(server, 10) + "/" + p.account
+		p.provider = linkKind(domain.MediaServer{Kind: p.ServerKind, URL: addr})
 		if last.Valid {
 			p.LastWatchedAt = &last.String
 		}

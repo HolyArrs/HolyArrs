@@ -86,5 +86,9 @@
 	"settings.mediaServers.plexAddress": "Zu verwendende Adresse",
 	"settings.mediaServers.plexRelay": "Relay, langsam",
 	"settings.mediaServers.plexNotLinked": "Verknüpfe dein Plex-Konto unter Einstellungen > Anmeldung, um aus deinen Servern zu wählen.",
-	"settings.mediaServers.plexUsesSignIn": "Nutzt deine Plex-Anmeldung, daher ist kein Token nötig."
+	"settings.mediaServers.plexUsesSignIn": "Nutzt deine Plex-Anmeldung, daher ist kein Token nötig.",
+	"settings.mediaServers.pluginLabel": "Plugin",
+	"settings.mediaServers.pluginPick": "Plugin auswählen",
+	"settings.mediaServers.pluginHint": "Das Plugin spricht selbst mit seinem Server, hier musst du also keine Adresse und keinen Schlüssel eingeben.",
+	"settings.mediaServers.pluginNone": "Noch kann keins deiner installierten Plugins als Medienserver arbeiten. Füge auf der Seite Plugins eins hinzu und erlaube ihm, als Medienserver zu arbeiten."
 }

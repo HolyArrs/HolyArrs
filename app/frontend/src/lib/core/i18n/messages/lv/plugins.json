@@ -384,5 +384,6 @@
 	"plugins.warn.import-check": "Var apturēt importu: var aizturēt pabeigtu lejupielādi vai to noraidīt",
 	"plugins.importCheckHold": "Aizturēt lejupielādes, ja to nevar pārbaudīt",
 	"plugins.importCheckHoldHelp": "Ja tas ir apturēts vai neatbild 10 minūšu laikā, lejupielāde gaida sadaļā Pārskatīt, nevis tiek ielaista bez pārbaudes.",
-	"plugins.opensOutside": "(atver {host} ārpus HolyArrs)"
+	"plugins.opensOutside": "(atver {host} ārpus HolyArrs)",
+	"plugins.scope.mediaServersProvider": "Darboties kā multivides serveris: atsvaidzināt savu bibliotēku, uzskaitīt savus cilvēkus un dalīties ar to, ko viņi skatījās"
 }

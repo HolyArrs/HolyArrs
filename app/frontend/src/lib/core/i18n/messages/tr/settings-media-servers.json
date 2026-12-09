@@ -86,5 +86,9 @@
 	"settings.mediaServers.plexAddress": "Kullanılacak adres",
 	"settings.mediaServers.plexRelay": "aktarma, yavaş",
 	"settings.mediaServers.plexNotLinked": "Sunucuların arasından seçmek için Plex hesabını Ayarlar > Oturum açma bölümünden bağla.",
-	"settings.mediaServers.plexUsesSignIn": "Plex oturumunu kullanır, bu yüzden token gerekmez."
+	"settings.mediaServers.plexUsesSignIn": "Plex oturumunu kullanır, bu yüzden token gerekmez.",
+	"settings.mediaServers.pluginLabel": "Eklenti",
+	"settings.mediaServers.pluginPick": "Bir eklenti seçin",
+	"settings.mediaServers.pluginHint": "Eklenti sunucusuyla kendisi konuşur, bu yüzden buraya adres ya da anahtar yazmanız gerekmez.",
+	"settings.mediaServers.pluginNone": "Kurulu eklentilerinizden hiçbiri henüz medya sunucusu olarak çalışamıyor. Eklentiler sayfasından bir tane ekleyin ve medya sunucusu olarak çalışmasına izin verin."
 }

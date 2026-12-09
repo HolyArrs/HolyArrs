@@ -16,6 +16,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/downloads"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediaservers"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/plugins"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/plugins/hooks"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/sources"
@@ -175,6 +176,11 @@ func subtitleFileFor(engine func() *plugins.Engine, db database.Querier) func(ct
 // pluginDownloader is the download client a plugin serves.
 func pluginDownloader(reg *hooks.Registry) func(id string) downloads.Engine {
 	return func(id string) downloads.Engine { return &hooks.PluginEngine{Broker: reg.Broker, Plugin: id} }
+}
+
+// pluginMediaServer is the media server a plugin serves.
+func pluginMediaServer(reg *hooks.Registry) func(id string) mediaservers.Provider {
+	return func(id string) mediaservers.Provider { return &hooks.PluginServer{Broker: reg.Broker, Plugin: id} }
 }
 
 // pluginHookRoutes registers the hook routes with the app's own checks.

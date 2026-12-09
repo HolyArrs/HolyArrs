@@ -384,5 +384,6 @@
 	"plugins.warn.import-check": "Può fermare le importazioni: può trattenere un download finito o rifiutarlo",
 	"plugins.importCheckHold": "Trattieni i download quando non può controllarli",
 	"plugins.importCheckHoldHelp": "Se è fermo o non risponde entro 10 minuti, il download aspetta in Da rivedere invece di entrare senza controllo.",
-	"plugins.opensOutside": "(apre {host} fuori da HolyArrs)"
+	"plugins.opensOutside": "(apre {host} fuori da HolyArrs)",
+	"plugins.scope.mediaServersProvider": "Fare da server multimediale: aggiornare la sua libreria, elencare le sue persone e condividere cosa hanno guardato"
 }

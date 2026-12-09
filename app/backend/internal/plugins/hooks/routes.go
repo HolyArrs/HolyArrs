@@ -85,6 +85,8 @@ func (h *Handlers) Routes(m *http.ServeMux) {
 	m.HandleFunc("POST /api/v1/plugin-hooks/metadata", h.answer(Metadata))
 	m.HandleFunc("GET /api/v1/plugin-hooks/botcheck", h.next(Botcheck))
 	m.HandleFunc("POST /api/v1/plugin-hooks/botcheck", h.answer(Botcheck))
+	m.HandleFunc("GET /api/v1/plugin-hooks/mediaserver", h.next(MediaServer))
+	m.HandleFunc("POST /api/v1/plugin-hooks/mediaserver", h.answer(MediaServer))
 	m.HandleFunc("GET /api/v1/plugin-hooks/import-check", h.next(ImportCheck))
 	m.HandleFunc("POST /api/v1/plugin-hooks/import-check", h.answer(ImportCheck))
 	m.HandleFunc("GET /api/v1/plugin-hooks/subtitles", h.next(Subtitles))

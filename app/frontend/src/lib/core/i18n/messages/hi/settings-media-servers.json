@@ -86,5 +86,9 @@
 	"settings.mediaServers.plexAddress": "उपयोग का पता",
 	"settings.mediaServers.plexRelay": "रिले, धीमा",
 	"settings.mediaServers.plexNotLinked": "अपने सर्वरों में से चुनने के लिए सेटिंग्स > साइन-इन में अपना Plex खाता जोड़ें।",
-	"settings.mediaServers.plexUsesSignIn": "आपके Plex साइन-इन का उपयोग करता है, इसलिए टोकन की ज़रूरत नहीं।"
+	"settings.mediaServers.plexUsesSignIn": "आपके Plex साइन-इन का उपयोग करता है, इसलिए टोकन की ज़रूरत नहीं।",
+	"settings.mediaServers.pluginLabel": "प्लगइन",
+	"settings.mediaServers.pluginPick": "प्लगइन चुनें",
+	"settings.mediaServers.pluginHint": "प्लगइन अपने सर्वर से खुद बात करता है, इसलिए यहाँ कोई पता या कुंजी नहीं लिखनी है।",
+	"settings.mediaServers.pluginNone": "आपका कोई भी इंस्टॉल किया हुआ प्लगइन अभी मीडिया सर्वर की तरह काम नहीं कर सकता। प्लगइन पेज पर एक जोड़ें और उसे मीडिया सर्वर की तरह काम करने दें।"
 }

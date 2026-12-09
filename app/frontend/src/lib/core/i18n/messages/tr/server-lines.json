@@ -2512,5 +2512,7 @@
 	"server.library.deleted-for-good": "{path} kalıcı olarak silindi",
 	"server.library.send-kind-movie-show-or-music": "?kind=movie, show veya music gönderin",
 	"server.library.this-version-s-file-is-back": "bu versiyonun dosyası yeniden diskte; önce başlığı tekrar tarayın",
-	"server.library.version-library-folder-unread": "bu versiyonun kitaplık klasörü okunamıyor veya boş; sürücüsünün bağlı olduğunu kontrol edin"
+	"server.library.version-library-folder-unread": "bu versiyonun kitaplık klasörü okunamıyor veya boş; sürücüsünün bağlı olduğunu kontrol edin",
+	"server.mediaservers.plugin-not-running": "eklenti çalışmıyor",
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "eklenti {n} satır izleme geçmişi verdi, önceden {had}; eskileri korunuyor"
 }

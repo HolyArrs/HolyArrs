@@ -86,5 +86,9 @@
 	"settings.mediaServers.plexAddress": "Διεύθυνση προς χρήση",
 	"settings.mediaServers.plexRelay": "αναμετάδοση, αργή",
 	"settings.mediaServers.plexNotLinked": "Συνδέστε τον λογαριασμό Plex στις Ρυθμίσεις > Σύνδεση για να επιλέξετε από τους διακομιστές σας.",
-	"settings.mediaServers.plexUsesSignIn": "Χρησιμοποιεί τη σύνδεσή σας στο Plex, οπότε δεν χρειάζεται token."
+	"settings.mediaServers.plexUsesSignIn": "Χρησιμοποιεί τη σύνδεσή σας στο Plex, οπότε δεν χρειάζεται token.",
+	"settings.mediaServers.pluginLabel": "Πρόσθετο",
+	"settings.mediaServers.pluginPick": "Επιλέξτε πρόσθετο",
+	"settings.mediaServers.pluginHint": "Το πρόσθετο μιλά μόνο του με τον διακομιστή του, οπότε δεν χρειάζεται να γράψετε διεύθυνση ή κλειδί εδώ.",
+	"settings.mediaServers.pluginNone": "Κανένα εγκατεστημένο πρόσθετο δεν μπορεί ακόμα να λειτουργήσει ως διακομιστής πολυμέσων. Προσθέστε ένα από τη σελίδα Πρόσθετα και επιτρέψτε του να λειτουργεί ως διακομιστής πολυμέσων."
 }

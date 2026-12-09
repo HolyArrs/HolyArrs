@@ -231,6 +231,7 @@ GET /api/v1/plugin-hooks/downloader see
 GET /api/v1/plugin-hooks/events see
 GET /api/v1/plugin-hooks/import-check see
 GET /api/v1/plugin-hooks/links see
+GET /api/v1/plugin-hooks/mediaserver see
 GET /api/v1/plugin-hooks/metadata see
 GET /api/v1/plugin-hooks/pages see
 GET /api/v1/plugin-hooks/release-policy see
@@ -583,6 +584,7 @@ POST /api/v1/plugin-hooks/botcheck add
 POST /api/v1/plugin-hooks/downloader add
 POST /api/v1/plugin-hooks/import-check add
 POST /api/v1/plugin-hooks/link add
+POST /api/v1/plugin-hooks/mediaserver add
 POST /api/v1/plugin-hooks/metadata add
 POST /api/v1/plugin-hooks/notify add
 POST /api/v1/plugin-hooks/pages add

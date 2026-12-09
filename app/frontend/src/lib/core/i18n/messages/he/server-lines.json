@@ -2512,5 +2512,7 @@
 	"server.library.deleted-for-good": "{path} נמחק לצמיתות",
 	"server.library.send-kind-movie-show-or-music": "שלחו ?kind=movie, show או music",
 	"server.library.this-version-s-file-is-back": "הקובץ של הגרסה הזו שוב בדיסק; קודם סרקו שוב את הכותר",
-	"server.library.version-library-folder-unread": "אי אפשר לקרוא את תיקיית הספרייה של הגרסה הזו או שהיא ריקה; בדקו שהכונן שלה מחובר"
+	"server.library.version-library-folder-unread": "אי אפשר לקרוא את תיקיית הספרייה של הגרסה הזו או שהיא ריקה; בדקו שהכונן שלה מחובר",
+	"server.mediaservers.plugin-not-running": "התוסף לא פועל",
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "התוסף החזיר {n} שורות היסטוריית צפייה, לעומת {had}; השורות הישנות נשמרות"
 }

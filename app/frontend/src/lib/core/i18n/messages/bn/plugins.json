@@ -384,5 +384,6 @@
 	"plugins.warn.import-check": "ইমপোর্ট থামাতে পারে: শেষ হওয়া ডাউনলোড আটকে রাখতে বা বাতিল করতে পারে",
 	"plugins.importCheckHold": "যাচাই করতে না পারলে ডাউনলোড আটকে রাখুন",
 	"plugins.importCheckHoldHelp": "এটি বন্ধ থাকলে বা ১০ মিনিটে উত্তর না দিলে, ডাউনলোড যাচাই ছাড়া না ঢুকে \"যাচাই\"-এ অপেক্ষা করে।",
-	"plugins.opensOutside": "({host} HolyArrs-এর বাইরে খোলে)"
+	"plugins.opensOutside": "({host} HolyArrs-এর বাইরে খোলে)",
+	"plugins.scope.mediaServersProvider": "মিডিয়া সার্ভার হিসেবে কাজ করা: লাইব্রেরি রিফ্রেশ করা, মানুষদের তালিকা দেখানো এবং তারা কী দেখেছে তা জানানো"
 }

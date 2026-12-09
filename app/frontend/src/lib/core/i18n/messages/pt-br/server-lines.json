@@ -2512,5 +2512,7 @@
 	"server.library.deleted-for-good": "{path} excluído de vez",
 	"server.library.send-kind-movie-show-or-music": "envie ?kind=movie, show ou music",
 	"server.library.this-version-s-file-is-back": "o arquivo desta Versão está no disco de novo; primeiro escaneie o título novamente",
-	"server.library.version-library-folder-unread": "a pasta da biblioteca desta Versão não pode ser lida ou está vazia; verifique se a unidade está conectada"
+	"server.library.version-library-folder-unread": "a pasta da biblioteca desta Versão não pode ser lida ou está vazia; verifique se a unidade está conectada",
+	"server.mediaservers.plugin-not-running": "o plugin não está rodando",
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "o plugin deu {n} linhas de histórico de exibição, antes {had}; as antigas foram mantidas"
 }

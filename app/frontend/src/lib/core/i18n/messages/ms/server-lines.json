@@ -2512,5 +2512,7 @@
 	"server.library.deleted-for-good": "{path} dipadam secara kekal",
 	"server.library.send-kind-movie-show-or-music": "hantar ?kind=movie, show atau music",
 	"server.library.this-version-s-file-is-back": "fail Versi ini ada pada cakera semula; imbas semula tajuk dahulu",
-	"server.library.version-library-folder-unread": "folder pustaka Versi ini tidak boleh dibaca atau kosong; pastikan pemacunya disambungkan"
+	"server.library.version-library-folder-unread": "folder pustaka Versi ini tidak boleh dibaca atau kosong; pastikan pemacunya disambungkan",
+	"server.mediaservers.plugin-not-running": "pemalam tidak berjalan",
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "pemalam memberi {n} baris sejarah tontonan, turun daripada {had}; yang lama disimpan"
 }

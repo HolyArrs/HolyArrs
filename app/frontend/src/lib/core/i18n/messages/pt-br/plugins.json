@@ -384,5 +384,6 @@
 	"plugins.warn.import-check": "Pode barrar importações: pode segurar um download concluído ou recusá-lo",
 	"plugins.importCheckHold": "Segurar downloads quando não conseguir verificá-los",
 	"plugins.importCheckHoldHelp": "Se estiver parado ou não responder em 10 minutos, o download espera em Revisar em vez de entrar sem verificação.",
-	"plugins.opensOutside": "(abre {host} fora do HolyArrs)"
+	"plugins.opensOutside": "(abre {host} fora do HolyArrs)",
+	"plugins.scope.mediaServersProvider": "Funcionar como servidor de mídia: atualizar a biblioteca, listar as pessoas e compartilhar o que elas assistiram"
 }

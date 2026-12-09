@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { abilities, categories, categoryLabel, developers, findPlugins, inTab, notices, platformLabel, safeLink, shownName, sortPlugins, reaches, pluginName, pluginState, shownVersion, noLockNotice, showsNoLockCard, showsNoLockTag, stateLabel } from './view.ts';
 import { eventLabel, needLabel, newAbilities } from './view.ts';
 import { isNew, freshUpdate, trendingIds, shortDate, pluginIcon, devPicture, takesOwnerHosts, showsSigned } from './view.ts';
-import { approveSnapshot, folderChoices } from './view.ts';
+import { approveSnapshot, folderChoices, scopeLine, scopeLines } from './view.ts';
 import type { Plugin } from './types.ts';
 
 const base: Plugin = { id: 'tailscale', version: '1.2.0', installed: false, running: false, enabled: false, access: null };
@@ -254,5 +254,16 @@ describe('approveSnapshot', () => {
 		const typed = approveSnapshot(['/data/movies', ''], 'whisper:9000', false, [null, 2, undefined, '']);
 		expect(typed).toBe(snap());
 		expect(approveSnapshot(['/data/movies', ''], 'whisper:9000', false, [512, 2, null, null])).not.toBe(snap());
+	});
+});
+
+describe('the media server scope', () => {
+	it('says in plain words what a plugin acting as a media server can do', () => {
+		expect(scopeLine('media-servers.provider', 'media-servers')).toBe('Act as a media server: refresh its library, list its people and share what they watched');
+		expect(scopeLines([{ id: 'media-servers', scopes: ['media-servers.read', 'media-servers.provider'] }] as never).map((x) => x.line)[0]).toBe("Can see your media servers and what's playing");
+	});
+	it('names it in the approval list', () => {
+		const p = { id: 'tofa', scope_groups: [{ id: 'media-servers', scopes: ['media-servers.provider'] }] } as unknown as Plugin;
+		expect(needLabel('scope:media-servers.provider', p)).toContain('Act as a media server');
 	});
 });

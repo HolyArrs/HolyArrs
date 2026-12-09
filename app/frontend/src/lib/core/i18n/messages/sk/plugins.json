@@ -384,5 +384,6 @@
 	"plugins.warn.import-check": "Môže zastaviť importy: môže dokončené sťahovanie podržať alebo odmietnuť",
 	"plugins.importCheckHold": "Podržať sťahovania, keď ich nemôže skontrolovať",
 	"plugins.importCheckHoldHelp": "Ak je zastavený alebo neodpovie do 10 minút, sťahovanie čaká v sekcii Na kontrolu namiesto toho, aby prešlo bez kontroly.",
-	"plugins.opensOutside": "(otvorí {host} mimo HolyArrs)"
+	"plugins.opensOutside": "(otvorí {host} mimo HolyArrs)",
+	"plugins.scope.mediaServersProvider": "Fungovať ako mediálny server: obnoviť svoju knižnicu, vypísať svojich ľudí a zdieľať, čo pozerali"
 }

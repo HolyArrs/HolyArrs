@@ -384,5 +384,6 @@
 	"plugins.warn.import-check": "İçe aktarmayı durdurabilir: biten bir indirmeyi bekletebilir veya reddedebilir",
 	"plugins.importCheckHold": "Denetleyemediğinde indirmeleri beklet",
 	"plugins.importCheckHoldHelp": "Durdurulmuşsa veya 10 dakika içinde yanıt vermezse, indirme denetlenmeden girmek yerine Gözden geçir'de bekler.",
-	"plugins.opensOutside": "({host}, HolyArrs dışında açılır)"
+	"plugins.opensOutside": "({host}, HolyArrs dışında açılır)",
+	"plugins.scope.mediaServersProvider": "Medya sunucusu olarak çalışmak: kitaplığını yenilemek, kişilerini listelemek ve ne izlediklerini paylaşmak"
 }

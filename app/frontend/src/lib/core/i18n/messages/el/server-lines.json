@@ -2512,5 +2512,7 @@
 	"server.library.deleted-for-good": "Το {path} διαγράφηκε οριστικά",
 	"server.library.send-kind-movie-show-or-music": "στείλε ?kind=movie, show ή music",
 	"server.library.this-version-s-file-is-back": "το αρχείο αυτής της παραλλαγής υπάρχει ξανά στον δίσκο· σαρώστε πρώτα ξανά τον τίτλο",
-	"server.library.version-library-folder-unread": "ο φάκελος βιβλιοθήκης αυτής της παραλλαγής δεν διαβάζεται ή είναι άδειος· ελέγξτε ότι ο δίσκος του είναι συνδεδεμένος"
+	"server.library.version-library-folder-unread": "ο φάκελος βιβλιοθήκης αυτής της παραλλαγής δεν διαβάζεται ή είναι άδειος· ελέγξτε ότι ο δίσκος του είναι συνδεδεμένος",
+	"server.mediaservers.plugin-not-running": "το πρόσθετο δεν εκτελείται",
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "το πρόσθετο έδωσε {n} γραμμές ιστορικού προβολής, από {had}· οι παλιές διατηρούνται"
 }

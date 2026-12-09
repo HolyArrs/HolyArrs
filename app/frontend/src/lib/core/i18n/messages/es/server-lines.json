@@ -2512,5 +2512,7 @@
 	"server.library.deleted-for-good": "{path} se borró para siempre",
 	"server.library.send-kind-movie-show-or-music": "envía ?kind=movie, show o music",
 	"server.library.this-version-s-file-is-back": "el archivo de esta Versión vuelve a estar en el disco; primero vuelve a escanear el título",
-	"server.library.version-library-folder-unread": "la carpeta de biblioteca de esta Versión no se puede leer o está vacía; comprueba que su unidad esté conectada"
+	"server.library.version-library-folder-unread": "la carpeta de biblioteca de esta Versión no se puede leer o está vacía; comprueba que su unidad esté conectada",
+	"server.mediaservers.plugin-not-running": "el plugin no está en marcha",
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "el plugin dio {n} filas del historial de visionado, antes {had}; se conservan las antiguas"
 }

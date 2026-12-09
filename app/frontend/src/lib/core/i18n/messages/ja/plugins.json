@@ -384,5 +384,6 @@
 	"plugins.warn.import-check": "取り込みを止めることがあります: 完了したダウンロードを保留したり拒否したりできます",
 	"plugins.importCheckHold": "確認できないときはダウンロードを保留する",
 	"plugins.importCheckHoldHelp": "停止中か10分以内に応答がない場合、ダウンロードは確認なしで取り込まれず「要確認」で待ちます。",
-	"plugins.opensOutside": "（{host} を HolyArrs の外で開きます）"
+	"plugins.opensOutside": "（{host} を HolyArrs の外で開きます）",
+	"plugins.scope.mediaServersProvider": "メディアサーバーとして動く: ライブラリの更新、ユーザーの一覧、視聴したものの共有"
 }

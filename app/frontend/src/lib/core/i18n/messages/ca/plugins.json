@@ -384,5 +384,6 @@
 	"plugins.warn.import-check": "Pot aturar importacions: pot retenir una baixada acabada o rebutjar-la",
 	"plugins.importCheckHold": "Retén les baixades quan no les pugui comprovar",
 	"plugins.importCheckHoldHelp": "Si està aturat o no respon en 10 minuts, la baixada espera a Revisa en lloc d'entrar sense comprovar.",
-	"plugins.opensOutside": "(obre {host} fora de HolyArrs)"
+	"plugins.opensOutside": "(obre {host} fora de HolyArrs)",
+	"plugins.scope.mediaServersProvider": "Fer de servidor multimèdia: actualitzar la seva biblioteca, llistar-ne les persones i compartir què han mirat"
 }

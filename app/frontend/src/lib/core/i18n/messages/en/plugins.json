@@ -384,5 +384,6 @@
 	"plugins.testOnToast": "{name} will get test versions",
 	"plugins.testOffToast": "{name} will get normal versions",
 	"plugins.testFailed": "Couldn't change test versions",
-	"plugins.opensOutside": "(opens {host} outside HolyArrs)"
+	"plugins.opensOutside": "(opens {host} outside HolyArrs)",
+	"plugins.scope.mediaServersProvider": "Act as a media server: refresh its library, list its people and share what they watched"
 }

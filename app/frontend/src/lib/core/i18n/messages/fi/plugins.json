@@ -384,5 +384,6 @@
 	"plugins.warn.import-check": "Voi pysäyttää tuonteja: voi pidättää valmiin latauksen tai hylätä sen",
 	"plugins.importCheckHold": "Pidätä lataukset, kun se ei voi tarkistaa niitä",
 	"plugins.importCheckHoldHelp": "Jos se on pysäytetty tai ei vastaa 10 minuutissa, lataus odottaa kohdassa Tarkista sen sijaan, että menisi sisään tarkistamatta.",
-	"plugins.opensOutside": "(avaa {host} HolyArrsin ulkopuolella)"
+	"plugins.opensOutside": "(avaa {host} HolyArrsin ulkopuolella)",
+	"plugins.scope.mediaServersProvider": "Toimia mediapalvelimena: päivittää kirjastonsa, listata ihmisensä ja kertoa, mitä he katsoivat"
 }

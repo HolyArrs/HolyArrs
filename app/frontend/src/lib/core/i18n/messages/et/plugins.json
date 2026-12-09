@@ -384,5 +384,6 @@
 	"plugins.warn.import-check": "Võib importe peatada: võib lõpetatud allalaadimise kinni hoida või tagasi lükata",
 	"plugins.importCheckHold": "Hoia allalaadimised kinni, kui see ei saa neid kontrollida",
 	"plugins.importCheckHoldHelp": "Kui see on peatatud või ei vasta 10 minuti jooksul, ootab allalaadimine Ülevaatuses, mitte ei lähe sisse kontrollimata.",
-	"plugins.opensOutside": "(avab {host} HolyArrsist väljas)"
+	"plugins.opensOutside": "(avab {host} HolyArrsist väljas)",
+	"plugins.scope.mediaServersProvider": "Töötada meediaserverina: värskendada oma kogu, loetleda oma inimesi ja jagada, mida nad vaatasid"
 }

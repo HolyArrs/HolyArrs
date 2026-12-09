@@ -384,5 +384,6 @@
 	"plugins.warn.import-check": "Getur stöðvað innflutning: getur haldið eftir loknu niðurhali eða hafnað því",
 	"plugins.importCheckHold": "Halda niðurhali eftir þegar hún getur ekki athugað það",
 	"plugins.importCheckHoldHelp": "Ef hún er stöðvuð eða svarar ekki innan 10 mínútna bíður niðurhalið í Yfirfara í stað þess að fara inn óathugað.",
-	"plugins.opensOutside": "(opnar {host} út fyrir HolyArrs)"
+	"plugins.opensOutside": "(opnar {host} út fyrir HolyArrs)",
+	"plugins.scope.mediaServersProvider": "Virka sem miðlaraþjónn: uppfæra safnið sitt, telja upp fólkið sitt og deila því sem það horfði á"
 }

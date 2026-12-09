@@ -384,5 +384,6 @@
 	"plugins.warn.import-check": "Kan stoppa importer: kan hålla kvar en färdig nedladdning eller avvisa den",
 	"plugins.importCheckHold": "Håll kvar nedladdningar när den inte kan kontrollera dem",
 	"plugins.importCheckHoldHelp": "Om den är stoppad eller inte svarar inom 10 minuter väntar nedladdningen i Granska i stället för att komma in okontrollerad.",
-	"plugins.opensOutside": "(öppnar {host} utanför HolyArrs)"
+	"plugins.opensOutside": "(öppnar {host} utanför HolyArrs)",
+	"plugins.scope.mediaServersProvider": "Fungera som medieserver: uppdatera sitt bibliotek, lista sina personer och dela vad de har tittat på"
 }

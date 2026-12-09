@@ -384,5 +384,6 @@
 	"plugins.warn.import-check": "Може да заустави увоз: може да задржи завршено преузимање или да га одбије",
 	"plugins.importCheckHold": "Задржи преузимања кад не може да их провери",
 	"plugins.importCheckHoldHelp": "Ако је заустављен или не одговори за 10 минута, преузимање чека у Прегледу уместо да уђе непроверено.",
-	"plugins.opensOutside": "(отвара {host} изван HolyArrs)"
+	"plugins.opensOutside": "(отвара {host} изван HolyArrs)",
+	"plugins.scope.mediaServersProvider": "Радити као медијски сервер: освежити своју библиотеку, набројати своје људе и поделити шта су гледали"
 }
