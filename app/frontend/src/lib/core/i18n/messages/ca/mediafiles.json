@@ -538,6 +538,9 @@
 	"mediafiles.rename.buttonOne": "Reanomena 1 fitxer",
 	"mediafiles.rename.buttonMany": "Reanomena {n} fitxers",
 	"mediafiles.rename.everyMatches": "Tots els noms coincideixen.",
+	"mediafiles.rename.showFolders": "Canvia també el nom de les carpetes de sèries",
+	"mediafiles.rename.showFoldersHint": "Mou cada sèrie a la carpeta que dona el patró de carpeta de sèrie",
+	"mediafiles.rename.folderMoves": "Carpeta: {from} → {to}",
 	"mediafiles.showDelete.alsoIts": "Suprimeix també els seus fitxers",
 	"mediafiles.showDelete.alsoTheir": "Suprimeix també els seus fitxers",
 	"mediafiles.showDelete.staysOne": "1 fitxer es queda",
@@ -786,5 +789,11 @@
 	"mediafiles.bulk.relinkDone": "Enllaçats de nou: {n}",
 	"mediafiles.bulk.relinkFailed": "No enllaçats de nou: {names}",
 	"mediafiles.bulk.relinkError": "No s'ha pogut tornar a enllaçar. Torna-ho a provar.",
-	"mediafiles.cleanup.plexLabel": "Posa l'etiqueta Leaving soon a Plex"
+	"mediafiles.cleanup.plexLabel": "Posa l'etiqueta Leaving soon a Plex",
+	"mediafiles.ownTitle.label": "El teu títol",
+	"mediafiles.ownTitle.hint": "Es mostra a tot arreu a HolyArrs. Les cerques i les altres apps continuen fent servir el títol original.",
+	"mediafiles.ownTitle.original": "Original: {name}",
+	"mediafiles.ownTitle.useOriginal": "Fes servir el títol original",
+	"mediafiles.ownTitle.change": "Canvia",
+	"mediafiles.ownTitle.renameNote": "Els fitxers que ja són a la biblioteca mantenen el nom fins que facis servir {action}."
 }

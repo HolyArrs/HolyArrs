@@ -538,6 +538,9 @@
 	"mediafiles.rename.buttonOne": "Gi 1 fil nytt navn",
 	"mediafiles.rename.buttonMany": "Gi {n} filer nytt navn",
 	"mediafiles.rename.everyMatches": "Alle navn stemmer.",
+	"mediafiles.rename.showFolders": "Gi også seriemapper nytt navn",
+	"mediafiles.rename.showFoldersHint": "Flytter hver serie til mappen som seriemappemønsteret gir",
+	"mediafiles.rename.folderMoves": "Mappe: {from} → {to}",
 	"mediafiles.showDelete.alsoIts": "Slett filene også",
 	"mediafiles.showDelete.alsoTheir": "Slett filene deres også",
 	"mediafiles.showDelete.staysOne": "1 fil blir",
@@ -786,5 +789,11 @@
 	"mediafiles.bulk.relinkDone": "Koblet til på nytt: {n}",
 	"mediafiles.bulk.relinkFailed": "Ikke koblet til på nytt: {names}",
 	"mediafiles.bulk.relinkError": "Kunne ikke koble til på nytt. Prøv igjen.",
-	"mediafiles.cleanup.plexLabel": "Sett etiketten Leaving soon på dem i Plex"
+	"mediafiles.cleanup.plexLabel": "Sett etiketten Leaving soon på dem i Plex",
+	"mediafiles.ownTitle.label": "Din tittel",
+	"mediafiles.ownTitle.hint": "Vises overalt i HolyArrs. Søk og andre apper bruker fortsatt originaltittelen.",
+	"mediafiles.ownTitle.original": "Original: {name}",
+	"mediafiles.ownTitle.useOriginal": "Bruk originaltittelen",
+	"mediafiles.ownTitle.change": "Endre",
+	"mediafiles.ownTitle.renameNote": "Filer som allerede er i biblioteket, beholder navnene sine til du bruker {action}."
 }

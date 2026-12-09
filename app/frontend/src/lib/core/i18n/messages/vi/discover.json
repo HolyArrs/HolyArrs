@@ -838,14 +838,18 @@
 	"discover.searchFilters.from": "Từ",
 	"discover.searchFilters.to": "Đến",
 	"discover.searchFilters.badYear": "Nhập năm như 1985",
-	"discover.searchFilters.rating": "Điểm thấp nhất",
 	"discover.searchFilters.any": "Bất kỳ",
 	"discover.searchFilters.ratingNote": "Điểm TMDB trên thang 10, từ các tựa có ít nhất 50 lượt bình chọn",
-	"discover.searchFilters.leaveOut": "Loại bỏ",
-	"discover.searchFilters.animation": "Hoạt hình",
 	"discover.searchFilters.anime": "Anime",
-	"discover.searchFilters.kids": "Trẻ em và gia đình",
 	"discover.searchFilters.clear": "Xóa",
 	"discover.searchFilters.show": "Xem kết quả",
-	"discover.searchFilters.nothing": "Không có gì khớp với bộ lọc này"
+	"discover.searchFilters.nothing": "Không có gì khớp với bộ lọc này",
+	"discover.searchFilters.oneYear": "Một năm",
+	"discover.searchFilters.range": "Khoảng",
+	"discover.searchFilters.year": "Năm",
+	"discover.searchFilters.ratingRange": "Điểm",
+	"discover.searchFilters.genres": "Thể loại",
+	"discover.searchFilters.genresNote": "Chạm một lần để chọn, lần nữa để loại trừ, lần nữa để bỏ chọn",
+	"discover.searchPlain.ratedRange": "điểm từ {from} đến {to}",
+	"discover.searchPlain.ratedUpTo": "điểm tối đa {n}"
 }

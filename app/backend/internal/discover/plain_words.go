@@ -83,6 +83,8 @@ type PlainQuery struct {
 	People   []string `json:"people"`
 	// MinRating is the lowest score out of 10 ("rated 7+"); 0 means any.
 	MinRating float64 `json:"min_rating,omitempty"`
+	// MaxRating is the highest score out of 10; 0 means any.
+	MaxRating float64 `json:"max_rating,omitempty"`
 	// Without are kinds of titles left out: animation, anime or kids.
 	Without []string `json:"without"`
 	// Series asks for the whole film series of the named movie ("harry potter collection").

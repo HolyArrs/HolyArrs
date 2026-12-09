@@ -538,6 +538,9 @@
 	"mediafiles.rename.buttonOne": "1 fájl átnevezése",
 	"mediafiles.rename.buttonMany": "{n} fájl átnevezése",
 	"mediafiles.rename.everyMatches": "Minden név egyezik.",
+	"mediafiles.rename.showFolders": "A sorozatmappák átnevezése is",
+	"mediafiles.rename.showFoldersHint": "Minden sorozatot a sorozatmappa-minta szerinti mappába helyez",
+	"mediafiles.rename.folderMoves": "Mappa: {from} → {to}",
 	"mediafiles.showDelete.alsoIts": "A fájljait is törölje",
 	"mediafiles.showDelete.alsoTheir": "A fájljaikat is törölje",
 	"mediafiles.showDelete.staysOne": "1 fájl marad",
@@ -786,5 +789,11 @@
 	"mediafiles.bulk.relinkDone": "Újracsatolva: {n}",
 	"mediafiles.bulk.relinkFailed": "Nem újracsatolva: {names}",
 	"mediafiles.bulk.relinkError": "Nem sikerült újracsatolni. Próbáld újra.",
-	"mediafiles.cleanup.plexLabel": "Leaving soon címke rájuk a Plexben"
+	"mediafiles.cleanup.plexLabel": "Leaving soon címke rájuk a Plexben",
+	"mediafiles.ownTitle.label": "Saját cím",
+	"mediafiles.ownTitle.hint": "Mindenhol ez látszik a HolyArrsban. A keresések és más alkalmazások továbbra is az eredeti címet használják.",
+	"mediafiles.ownTitle.original": "Eredeti: {name}",
+	"mediafiles.ownTitle.useOriginal": "Az eredeti cím használata",
+	"mediafiles.ownTitle.change": "Módosítás",
+	"mediafiles.ownTitle.renameNote": "A könyvtárban lévő fájlok megtartják a nevüket, amíg nem használod ezt: {action}."
 }

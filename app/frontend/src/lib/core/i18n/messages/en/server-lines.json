@@ -2546,5 +2546,6 @@
 	"server.metadata.start-the-simkl-sign-in-first": "start the Simkl sign-in first",
 	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl ended the sign-in; sign in with Simkl again under My account",
 	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl turned down the Simkl app's client id; check it under Settings > Outside lists",
-	"server.metadata.simkl-is-not-answering-right-now": "Simkl is not answering right now; try again in a moment"
+	"server.metadata.simkl-is-not-answering-right-now": "Simkl is not answering right now; try again in a moment",
+	"server.library.renamed-the-folder-to": "Renamed the folder {old} to {torel}"
 }

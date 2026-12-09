@@ -538,6 +538,9 @@
 	"mediafiles.rename.buttonOne": "Nimeä uudelleen 1 tiedosto",
 	"mediafiles.rename.buttonMany": "Nimeä uudelleen {n} tiedostoa",
 	"mediafiles.rename.everyMatches": "Jokainen nimi täsmää.",
+	"mediafiles.rename.showFolders": "Nimeä myös sarjojen kansiot uudelleen",
+	"mediafiles.rename.showFoldersHint": "Siirtää jokaisen sarjan kansioon, jonka sarjakansion malli antaa",
+	"mediafiles.rename.folderMoves": "Kansio: {from} → {to}",
 	"mediafiles.showDelete.alsoIts": "Poista myös sen tiedostot",
 	"mediafiles.showDelete.alsoTheir": "Poista myös niiden tiedostot",
 	"mediafiles.showDelete.staysOne": "1 tiedosto jää",
@@ -786,5 +789,11 @@
 	"mediafiles.bulk.relinkDone": "Linkitetty uudelleen: {n}",
 	"mediafiles.bulk.relinkFailed": "Ei linkitetty uudelleen: {names}",
 	"mediafiles.bulk.relinkError": "Uudelleenlinkitys epäonnistui. Yritä uudelleen.",
-	"mediafiles.cleanup.plexLabel": "Laita Plexissä niille tunniste Leaving soon"
+	"mediafiles.cleanup.plexLabel": "Laita Plexissä niille tunniste Leaving soon",
+	"mediafiles.ownTitle.label": "Oma nimesi",
+	"mediafiles.ownTitle.hint": "Näkyy kaikkialla HolyArrsissa. Haut ja muut sovellukset käyttävät yhä alkuperäistä nimeä.",
+	"mediafiles.ownTitle.original": "Alkuperäinen: {name}",
+	"mediafiles.ownTitle.useOriginal": "Käytä alkuperäistä nimeä",
+	"mediafiles.ownTitle.change": "Vaihda",
+	"mediafiles.ownTitle.renameNote": "Kirjastossa jo olevat tiedostot pitävät nimensä, kunnes käytät toimintoa {action}."
 }

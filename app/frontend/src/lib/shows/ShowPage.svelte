@@ -4,6 +4,7 @@
 	import { episodeNamed } from '#lib/core/episodes.ts';
 	// Show detail page: episodes by season, staff tools, requests and history.
 	import Button from '#lib/ui/Button.svelte';
+	import { OwnTitleField, ownName } from '#lib/mediafiles/index.ts';
 	import AskedByLine from '#lib/ui/AskedByLine.svelte';
 	import { loadAskedBy, type AskedByAnswer } from '#lib/ui/asked-by.ts';
 	import TitleHero, { richMetadata, shortFolder, type RichMeta } from '#lib/ui/TitleHero.svelte';
@@ -116,6 +117,7 @@
 	// Season folders: '' follows the naming setting; files move only with Rename files.
 	let eFolders = $state<'' | 'on' | 'off'>('');
 	let eSource = $state('tmdb');
+	let eName = $state('');
 	let editError = $state('');
 	let saving = $state(false);
 	let again: ReturnType<typeof setTimeout> | undefined;
@@ -442,6 +444,7 @@
 		ePack = show?.pack_window ?? 0;
 		eFolders = show?.season_folders ?? '';
 		eSource = show?.details_source ?? 'tmdb';
+		eName = title.custom_name ? title.name : '';
 		editDialog?.showModal();
 		if (!rules.length) {
 			try {
@@ -458,7 +461,7 @@
 		saving = true;
 		editError = '';
 		try {
-			const body: Record<string, unknown> = { episode_order: eOrder, new_seasons: eNew, pack_window: packWindowValue(ePack), season_folders: eFolders, details_source: eSource };
+			const body: Record<string, unknown> = { episode_order: eOrder, new_seasons: eNew, pack_window: packWindowValue(ePack), season_folders: eFolders, details_source: eSource, custom_name: ownName(eName, title) };
 			if (eRules) body.pick_rules_id = eRules;
 			onchange((await api.put<{ title: TitleView }>(`/titles/${title.id}`, body)).title);
 			editDialog?.close();
@@ -510,6 +513,7 @@
 <div class="tp">
 <TitleHero
 	title={title.name}
+	originalName={title.custom_name ? title.provider_name : undefined}
 	kind="show"
 	tmdb={realTmdb}
 	poster={title.artwork[0] ?? rich?.poster}
@@ -700,7 +704,7 @@
 	{#if renameOpen}
 		<h2 id="rename-show-title" class="h2">{t('shows.page.renameTitle', { name: title.name })}</h2>
 		<p class="small muted">{t('shows.page.renameNote')}</p>
-		<RenamePreview titleId={title.id} onDone={() => void reload()} />
+		<RenamePreview titleId={title.id} show onDone={() => void reload()} />
 		<div class="row modal-actions">
 			<Button variant="plain" onclick={() => renameDialog?.close()}>{t('shows.page.close')}</Button>
 		</div>
@@ -710,7 +714,8 @@
 <dialog bind:this={editDialog} aria-labelledby="edit-show-title" class="modal">
 	<form onsubmit={saveEdit}>
 		<h2 id="edit-show-title" class="h2">{t('shows.page.editTitle', { name: title.name })}</h2>
-		<div class="field" style="margin-top: var(--s-5)">
+		<div style="margin-top: var(--s-5)"><OwnTitleField bind:value={eName} original={title.provider_name || title.name} /></div>
+		<div class="field">
 			<label for="e-rules">{t('shows.page.pickRules')}{title.versions.length > 1 ? ` ${t('shows.page.mainVersionParen')}` : ''}</label>
 			<select id="e-rules" class="input" bind:value={eRules}>
 				{#each rules as r (r.id)}<option value={r.id}>{r.name}</option>{/each}

@@ -2546,5 +2546,6 @@
 	"server.metadata.start-the-simkl-sign-in-first": "mulakan dahulu log masuk Simkl",
 	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl menamatkan log masuk; log masuk semula ke Simkl di Akaun saya",
 	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl menolak client id aplikasi Simkl; semak di Tetapan > Senarai luar",
-	"server.metadata.simkl-is-not-answering-right-now": "Simkl tidak menjawab sekarang; cuba lagi sebentar nanti"
+	"server.metadata.simkl-is-not-answering-right-now": "Simkl tidak menjawab sekarang; cuba lagi sebentar nanti",
+	"server.library.renamed-the-folder-to": "Folder {old} dinamakan semula kepada {torel}"
 }

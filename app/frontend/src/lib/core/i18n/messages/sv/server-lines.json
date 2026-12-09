@@ -2546,5 +2546,6 @@
 	"server.metadata.start-the-simkl-sign-in-first": "starta först inloggningen på Simkl",
 	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl avslutade inloggningen; logga in med Simkl igen under Mitt konto",
 	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl avvisade Simkl-appens client id; kontrollera det under Inställningar > Externa listor",
-	"server.metadata.simkl-is-not-answering-right-now": "Simkl svarar inte just nu; försök igen om en stund"
+	"server.metadata.simkl-is-not-answering-right-now": "Simkl svarar inte just nu; försök igen om en stund",
+	"server.library.renamed-the-folder-to": "Mappen {old} har bytt namn till {torel}"
 }

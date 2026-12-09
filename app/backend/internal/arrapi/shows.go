@@ -318,7 +318,7 @@ func (h *handler) librarySeries(ctx context.Context, t mediafiles.Title, parts [
 	if t.Year != nil {
 		s.Year = *t.Year
 	}
-	s.CleanTitle, s.Certification = cleanTitle(t.Name), t.Rating
+	s.CleanTitle, s.Certification = cleanTitle(t.SearchName()), t.Rating
 	if t.Score != nil {
 		s.Ratings.Value = *t.Score
 	}

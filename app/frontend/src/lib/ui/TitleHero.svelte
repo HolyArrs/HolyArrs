@@ -100,7 +100,8 @@
 		trailerFirst = false,
 		ratings = true,
 		showFacts = true,
-		tagline
+		tagline,
+		originalName
 	}: {
 		title: string;
 		kind?: 'movie' | 'show';
@@ -131,6 +132,8 @@
 		ratings?: boolean;
 		showFacts?: boolean;
 		tagline?: string | null;
+		/** The details source's name, shown under the user's own title; the source's logo then stays off. */
+		originalName?: string | null;
 	} = $props();
 
 	let backdropFailed = $state(false);
@@ -146,7 +149,7 @@
 	let still = $state(true);
 
 	// the title logo wins; fan art logo is the fallback when it fails to load
-	const shownLogo = $derived(logo && !logoFailed ? proxied(logo) : extras.logo && !fanartLogoFailed ? extras.logo : null);
+	const shownLogo = $derived(originalName ? null : logo && !logoFailed ? proxied(logo) : extras.logo && !fanartLogoFailed ? extras.logo : null);
 	const heroBackdrop = $derived(backdrop || (mbid ? extras.backgrounds[0] : null));
 	const heroPoster = $derived(poster || (mbid ? extras.thumb : null));
 
@@ -279,6 +282,7 @@
 			{:else}
 				<h1 class="bb-name" class:short={!!cover}>{title}</h1>
 			{/if}
+			{#if originalName}<p class="hero-original" data-testid="hero-original" dir="auto">{t('mediafiles.ownTitle.original', { name: originalName })}</p>{/if}
 			{#if tagline}<p class="hero-tagline" data-testid="hero-tagline" dir="auto">{tagline}</p>{/if}
 		{/snippet}
 		{#snippet meta()}
@@ -324,6 +328,7 @@
 	.cert { border-width: 1.5px; border-color: rgb(255 255 255 / 80%); }
 	.score { border-radius: 999px; padding: 0 9px 0 7px; background: rgb(255 255 255 / 12%); border-color: rgb(255 255 255 / 30%); }
 	.score svg { color: #f5c518; }
+	.hero-original { margin: 6px 0 0; max-width: 40ch; overflow-wrap: anywhere; color: rgb(255 255 255 / 80%); font: 500 clamp(13px, 1.1vw, 15px)/1.35 var(--font-ui); text-shadow: 0 1px 3px rgb(0 0 0 / 55%); }
 	.hero-tagline { margin: 10px 0 0; max-width: 40ch; color: rgb(255 255 255 / 88%); font: italic 500 clamp(15px, 1.3vw, 18px)/1.35 var(--font-ui); text-shadow: 0 1px 3px rgb(0 0 0 / 55%), 0 0 18px rgb(0 0 0 / 45%); }
 	.story { max-width: 72ch; margin: var(--s-5) 0 0; font: 400 16px/1.55 var(--font-ui); color: var(--text); }
 	/* 44px keeps the member control a comfortable touch target */

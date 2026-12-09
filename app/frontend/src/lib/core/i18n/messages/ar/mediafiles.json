@@ -539,6 +539,9 @@
 	"mediafiles.rename.buttonOne": "أعد تسمية ملف واحد",
 	"mediafiles.rename.buttonMany": "أعد تسمية {n} ملفات",
 	"mediafiles.rename.everyMatches": "كل الأسماء مطابقة.",
+	"mediafiles.rename.showFolders": "أعد تسمية مجلدات المسلسلات أيضًا",
+	"mediafiles.rename.showFoldersHint": "ينقل كل مسلسل إلى المجلد الذي يعطيه نمط مجلد المسلسل",
+	"mediafiles.rename.folderMoves": "المجلد: {from} ← {to}",
 	"mediafiles.showDelete.alsoIts": "احذف ملفاته أيضًا",
 	"mediafiles.showDelete.alsoTheir": "احذف ملفاتها أيضًا",
 	"mediafiles.showDelete.staysOne": "ملف واحد يبقى",
@@ -786,5 +789,11 @@
 	"mediafiles.bulk.relinkDone": "أُعيد ربطها: {n}",
 	"mediafiles.bulk.relinkFailed": "لم يُعد ربطها: {names}",
 	"mediafiles.bulk.relinkError": "تعذّرت إعادة الربط. حاول مرة أخرى.",
-	"mediafiles.cleanup.plexLabel": "ضع وسم Leaving soon عليها في Plex"
+	"mediafiles.cleanup.plexLabel": "ضع وسم Leaving soon عليها في Plex",
+	"mediafiles.ownTitle.label": "عنوانك",
+	"mediafiles.ownTitle.hint": "يظهر في كل مكان في HolyArrs. تستخدم عمليات البحث والتطبيقات الأخرى العنوان الأصلي.",
+	"mediafiles.ownTitle.original": "الأصلي: {name}",
+	"mediafiles.ownTitle.useOriginal": "استخدم العنوان الأصلي",
+	"mediafiles.ownTitle.change": "تغيير",
+	"mediafiles.ownTitle.renameNote": "تحتفظ الملفات الموجودة في المكتبة بأسمائها حتى تستخدم {action}."
 }

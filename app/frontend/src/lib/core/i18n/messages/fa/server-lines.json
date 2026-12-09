@@ -2546,5 +2546,6 @@
 	"server.metadata.start-the-simkl-sign-in-first": "ابتدا ورود به Simkl را شروع کنید",
 	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl ورود را پایان داد؛ از حساب من دوباره وارد Simkl شوید",
 	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl شناسهٔ client id برنامهٔ Simkl را نپذیرفت؛ آن را در تنظیمات > فهرست‌های بیرونی بررسی کنید",
-	"server.metadata.simkl-is-not-answering-right-now": "Simkl اکنون پاسخ نمی‌دهد؛ کمی بعد دوباره امتحان کنید"
+	"server.metadata.simkl-is-not-answering-right-now": "Simkl اکنون پاسخ نمی‌دهد؛ کمی بعد دوباره امتحان کنید",
+	"server.library.renamed-the-folder-to": "نام پوشهٔ {old} به {torel} تغییر کرد"
 }

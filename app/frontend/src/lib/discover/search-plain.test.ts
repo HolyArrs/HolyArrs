@@ -20,7 +20,8 @@ describe('plain-words search', () => {
 		expect(understood(q({ kind: 'show', year_to: 1969, people: ['Tom Hanks'] }))).toBe('shows · 1969 or earlier · with Tom Hanks');
 		expect(understood(q({ plain: true, name: 'Se7en' }))).toBe('');
 		expect(understood(null)).toBe('');
-		expect(understood(q({ kind: 'movie', year_from: 1980, year_to: 1989, min_rating: 7, without: ['anime', 'kids'] }))).toBe('movies · the 1980s · rated 7+ · no Anime, Kids and family');
+		expect(understood(q({ kind: 'movie', year_from: 1980, year_to: 1989, min_rating: 7, without: ['anime', 'kids'] }))).toBe('movies · the 1980s · rated 7+ · no Anime, Kids');
+		expect(understood(q({ genres: ['Horror'], year_from: 1985, year_to: 1985, min_rating: 6, max_rating: 8, without: ['science fiction'] }))).toBe('Horror titles · 1985 · rated 6 to 8 · no Science Fiction');
 		expect(understood(q({ name: 'harry potter', series: true }))).toBe('“harry potter” · whole series · titles');
 	});
 

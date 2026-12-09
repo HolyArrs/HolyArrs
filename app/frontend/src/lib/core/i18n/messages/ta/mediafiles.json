@@ -538,6 +538,9 @@
 	"mediafiles.rename.buttonOne": "1 கோப்பை மறுபெயரிடு",
 	"mediafiles.rename.buttonMany": "{n} கோப்புகளை மறுபெயரிடு",
 	"mediafiles.rename.everyMatches": "ஒவ்வொரு பெயரும் பொருந்துகிறது.",
+	"mediafiles.rename.showFolders": "தொடர் கோப்புறைகளின் பெயரையும் மாற்று",
+	"mediafiles.rename.showFoldersHint": "ஒவ்வொரு தொடரையும் தொடர் கோப்புறை வடிவம் தரும் கோப்புறைக்கு நகர்த்தும்",
+	"mediafiles.rename.folderMoves": "கோப்புறை: {from} → {to}",
 	"mediafiles.showDelete.alsoIts": "அதன் கோப்புகளையும் நீக்கு",
 	"mediafiles.showDelete.alsoTheir": "அவற்றின் கோப்புகளையும் நீக்கு",
 	"mediafiles.showDelete.staysOne": "1 கோப்பு இருக்கும்",
@@ -786,5 +789,11 @@
 	"mediafiles.bulk.relinkDone": "மீண்டும் இணைக்கப்பட்டது: {n}",
 	"mediafiles.bulk.relinkFailed": "மீண்டும் இணைக்கப்படவில்லை: {names}",
 	"mediafiles.bulk.relinkError": "மீண்டும் இணைக்க முடியவில்லை. மீண்டும் முயலுங்கள்.",
-	"mediafiles.cleanup.plexLabel": "Plex-இல் அவற்றுக்கு Leaving soon லேபிள் இடு"
+	"mediafiles.cleanup.plexLabel": "Plex-இல் அவற்றுக்கு Leaving soon லேபிள் இடு",
+	"mediafiles.ownTitle.label": "உங்கள் தலைப்பு",
+	"mediafiles.ownTitle.hint": "HolyArrs முழுவதும் காட்டப்படும். தேடல்களும் பிற செயலிகளும் இன்னும் மூலத் தலைப்பையே பயன்படுத்தும்.",
+	"mediafiles.ownTitle.original": "மூலம்: {name}",
+	"mediafiles.ownTitle.useOriginal": "மூலத் தலைப்பைப் பயன்படுத்து",
+	"mediafiles.ownTitle.change": "மாற்று",
+	"mediafiles.ownTitle.renameNote": "நூலகத்தில் உள்ள கோப்புகள் நீங்கள் {action} பயன்படுத்தும் வரை தங்கள் பெயரை வைத்திருக்கும்."
 }

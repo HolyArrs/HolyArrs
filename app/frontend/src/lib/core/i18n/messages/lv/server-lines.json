@@ -2546,5 +2546,6 @@
 	"server.metadata.start-the-simkl-sign-in-first": "vispirms sāciet pierakstīšanos Simkl pakalpojumā",
 	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl pakalpojums beidza pierakstīšanos; pierakstieties vēlreiz sadaļā Mans konts",
 	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl pakalpojums noraidīja Simkl lietotnes client id; pārbaudiet to sadaļā Iestatījumi > Ārējie saraksti",
-	"server.metadata.simkl-is-not-answering-right-now": "Simkl pakalpojums pašlaik neatbild; mēģiniet vēlreiz pēc brīža"
+	"server.metadata.simkl-is-not-answering-right-now": "Simkl pakalpojums pašlaik neatbild; mēģiniet vēlreiz pēc brīža",
+	"server.library.renamed-the-folder-to": "Mape {old} pārdēvēta par {torel}"
 }

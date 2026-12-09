@@ -490,6 +490,7 @@ cursor
 customFormatScore
 customFormats
 custom_formats
+custom_name
 cut
 cutoff
 cutoffFormatScore
@@ -776,6 +777,7 @@ flatrate
 folder
 folderName
 folderPath
+folder_from
 folder_id
 folder_kept
 folder_moved
@@ -783,6 +785,7 @@ folder_name
 folder_path
 folder_pattern
 folder_titles
+folder_to
 folders
 follow
 followedBy
@@ -1960,6 +1963,7 @@ show_anime_library_folder_id
 show_colon
 show_days
 show_folder_pattern
+show_folders
 show_four_k_library_folder_id
 show_four_k_pick_rules_id
 show_group_by_letter

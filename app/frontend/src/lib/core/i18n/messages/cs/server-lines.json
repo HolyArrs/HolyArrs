@@ -2546,5 +2546,6 @@
 	"server.metadata.start-the-simkl-sign-in-first": "nejdřív spusťte přihlášení ke službě Simkl",
 	"server.metadata.simkl-ended-the-sign-in-sign": "služba Simkl přihlášení ukončila; přihlaste se znovu v sekci Můj účet",
 	"server.metadata.simkl-turned-down-the-simkl-app": "služba Simkl odmítla client id aplikace Simkl; zkontrolujte ho v Nastavení > Vnější seznamy",
-	"server.metadata.simkl-is-not-answering-right-now": "služba Simkl teď neodpovídá; zkuste to za chvíli znovu"
+	"server.metadata.simkl-is-not-answering-right-now": "služba Simkl teď neodpovídá; zkuste to za chvíli znovu",
+	"server.library.renamed-the-folder-to": "Složka {old} přejmenována na {torel}"
 }

@@ -2546,5 +2546,6 @@
 	"server.metadata.start-the-simkl-sign-in-first": "прво покрените пријаву на сервис Simkl",
 	"server.metadata.simkl-ended-the-sign-in-sign": "сервис Simkl је прекинуо пријаву; поново се пријавите у одељку Мој налог",
 	"server.metadata.simkl-turned-down-the-simkl-app": "сервис Simkl је одбио client id Simkl апликације; проверите га у Подешавања > Спољне листе",
-	"server.metadata.simkl-is-not-answering-right-now": "сервис Simkl тренутно не одговара; покушајте поново за тренутак"
+	"server.metadata.simkl-is-not-answering-right-now": "сервис Simkl тренутно не одговара; покушајте поново за тренутак",
+	"server.library.renamed-the-folder-to": "Фасцикла {old} преименована у {torel}"
 }

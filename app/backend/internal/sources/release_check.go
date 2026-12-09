@@ -116,7 +116,7 @@ func (s *Searcher) HandleCheck(ctx context.Context, r *jobs.Run) error {
 		return fmt.Errorf("pick rules %d: %w", rulesID, err)
 	}
 	c.ti, c.ver.PickRulesID, c.listing = ti, rulesID, true
-	q := Query{Title: ti.Name, IMDb: ti.SourceIDs["imdb"], Aliases: ti.Aliases}
+	q := Query{Title: ti.SearchName(), IMDb: ti.SourceIDs["imdb"], Aliases: ti.SearchAliases()}
 	if ti.Year != nil {
 		q.Year = *ti.Year
 	}

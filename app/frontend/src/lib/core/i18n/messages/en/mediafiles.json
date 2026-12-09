@@ -539,6 +539,9 @@
 	"mediafiles.rename.buttonOne": "Rename 1 file",
 	"mediafiles.rename.buttonMany": "Rename {n} files",
 	"mediafiles.rename.everyMatches": "Every name matches.",
+	"mediafiles.rename.showFolders": "Also rename show folders",
+	"mediafiles.rename.showFoldersHint": "Moves each show to the folder the show folder pattern gives",
+	"mediafiles.rename.folderMoves": "Folder: {from} → {to}",
 	"mediafiles.showDelete.alsoIts": "Also delete its files",
 	"mediafiles.showDelete.alsoTheir": "Also delete their files",
 	"mediafiles.showDelete.staysOne": "1 file stays",
@@ -786,5 +789,11 @@
 	"mediafiles.bulk.relinkDone": "Relinked: {n}",
 	"mediafiles.bulk.relinkFailed": "Not relinked: {names}",
 	"mediafiles.bulk.relinkError": "Couldn't relink. Try again.",
-	"mediafiles.cleanup.plexLabel": "Put a Leaving soon label on them in Plex"
+	"mediafiles.cleanup.plexLabel": "Put a Leaving soon label on them in Plex",
+	"mediafiles.ownTitle.label": "Your title",
+	"mediafiles.ownTitle.hint": "Shown everywhere in HolyArrs. Searches and other apps still use the original title.",
+	"mediafiles.ownTitle.original": "Original: {name}",
+	"mediafiles.ownTitle.useOriginal": "Use the original title",
+	"mediafiles.ownTitle.change": "Change",
+	"mediafiles.ownTitle.renameNote": "Files already in the Library keep their names until you use {action}."
 }

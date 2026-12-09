@@ -538,6 +538,9 @@
 	"mediafiles.rename.buttonOne": "Ganti nama 1 file",
 	"mediafiles.rename.buttonMany": "Ganti nama {n} file",
 	"mediafiles.rename.everyMatches": "Semua nama sudah cocok.",
+	"mediafiles.rename.showFolders": "Ganti juga nama folder serial",
+	"mediafiles.rename.showFoldersHint": "Memindahkan tiap serial ke folder yang diberikan pola folder serial",
+	"mediafiles.rename.folderMoves": "Folder: {from} → {to}",
 	"mediafiles.showDelete.alsoIts": "Hapus juga file-nya",
 	"mediafiles.showDelete.alsoTheir": "Hapus juga file-nya",
 	"mediafiles.showDelete.staysOne": "1 file tetap ada",
@@ -786,5 +789,11 @@
 	"mediafiles.bulk.relinkDone": "Ditautkan ulang: {n}",
 	"mediafiles.bulk.relinkFailed": "Tidak ditautkan ulang: {names}",
 	"mediafiles.bulk.relinkError": "Gagal menautkan ulang. Coba lagi.",
-	"mediafiles.cleanup.plexLabel": "Pasang label Leaving soon di Plex"
+	"mediafiles.cleanup.plexLabel": "Pasang label Leaving soon di Plex",
+	"mediafiles.ownTitle.label": "Judul Anda",
+	"mediafiles.ownTitle.hint": "Ditampilkan di seluruh HolyArrs. Pencarian dan aplikasi lain tetap memakai judul asli.",
+	"mediafiles.ownTitle.original": "Asli: {name}",
+	"mediafiles.ownTitle.useOriginal": "Pakai judul asli",
+	"mediafiles.ownTitle.change": "Ubah",
+	"mediafiles.ownTitle.renameNote": "File yang sudah ada di Pustaka tetap memakai namanya sampai Anda memakai {action}."
 }

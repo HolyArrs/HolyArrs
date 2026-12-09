@@ -838,14 +838,18 @@
 	"discover.searchFilters.from": "Fra",
 	"discover.searchFilters.to": "Til",
 	"discover.searchFilters.badYear": "Brug et årstal som 1985",
-	"discover.searchFilters.rating": "Laveste bedømmelse",
 	"discover.searchFilters.any": "Alle",
 	"discover.searchFilters.ratingNote": "TMDB-bedømmelse ud af 10, fra titler med mindst 50 stemmer",
-	"discover.searchFilters.leaveOut": "Udelad",
-	"discover.searchFilters.animation": "Animation",
 	"discover.searchFilters.anime": "Anime",
-	"discover.searchFilters.kids": "Børn og familie",
 	"discover.searchFilters.clear": "Ryd",
 	"discover.searchFilters.show": "Vis resultater",
-	"discover.searchFilters.nothing": "Intet matcher disse filtre"
+	"discover.searchFilters.nothing": "Intet matcher disse filtre",
+	"discover.searchFilters.oneYear": "Ét år",
+	"discover.searchFilters.range": "Interval",
+	"discover.searchFilters.year": "År",
+	"discover.searchFilters.ratingRange": "Bedømmelse",
+	"discover.searchFilters.genres": "Genrer",
+	"discover.searchFilters.genresNote": "Tryk én gang for at medtage, igen for at udelade, igen for at rydde",
+	"discover.searchPlain.ratedRange": "bedømt {from} til {to}",
+	"discover.searchPlain.ratedUpTo": "bedømt op til {n}"
 }

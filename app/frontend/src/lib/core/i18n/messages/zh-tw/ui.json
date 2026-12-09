@@ -234,5 +234,6 @@
 	"ui.ask.turnOff": "關閉",
 	"ui.ask.markFailed": "標記為失敗",
 	"ui.ask.reset": "重設",
-	"ui.ask.import": "匯入"
+	"ui.ask.import": "匯入",
+	"ui.chip.excluded": "已排除"
 }

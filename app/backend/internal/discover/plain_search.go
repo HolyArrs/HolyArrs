@@ -90,8 +90,8 @@ func (h *Handlers) plainLibrary(ctx context.Context, r *http.Request, q PlainQue
 		if t.OriginalLanguage != nil {
 			lang = *t.OriginalLanguage
 		}
-		if !inYears(q, year) || !plainGenre(q.Genres, t.Kind, t.Genres) || !hasPeople(q.People, t.People) ||
-			!scoreFits(q.MinRating, libraryScore(t)) || leftOutBy(q.Without, t.Genres, lang) {
+		if !inYears(q, year) || !plainGenre(q.Genres, t.Kind, t.Genres, lang) || !hasPeople(q.People, t.People) ||
+			!scoreFits(q.MinRating, q.MaxRating, libraryScore(t)) || leftOutBy(q.Without, t.Genres, lang) {
 			continue
 		}
 		overview := ""
@@ -100,7 +100,7 @@ func (h *Handlers) plainLibrary(ctx context.Context, r *http.Request, q PlainQue
 		}
 		hits = append(hits, hit{t, about(q.Words, t.Name+" "+overview)})
 	}
-	if len(q.Words) > 0 && q.Name == "" && !q.Plain && len(q.Genres) == 0 && len(q.People) == 0 && q.YearFrom == 0 && q.YearTo == 0 && q.MinRating == 0 && len(q.Without) == 0 {
+	if len(q.Words) > 0 && q.Name == "" && !q.Plain && len(q.Genres) == 0 && len(q.People) == 0 && q.YearFrom == 0 && q.YearTo == 0 && q.MinRating == 0 && q.MaxRating == 0 && len(q.Without) == 0 {
 		// Only "about" words: keep the titles about them.
 		hits = slices.DeleteFunc(hits, func(x hit) bool { return x.about == 0 })
 	}
@@ -155,13 +155,17 @@ func (h *Handlers) plainMore(ctx context.Context, r *http.Request, q PlainQuery)
 			items = append(items, metadata.DiscoverItem{TMDBID: m.IDs["tmdb"], Kind: "movie", Name: m.Name, Year: m.Year,
 				Poster: m.Poster, Backdrop: m.Backdrop, Overview: m.Overview, Genres: m.Genres})
 		}
-	case q.Name == "" && (len(q.Genres) > 0 || q.YearFrom != 0 || q.YearTo != 0 || q.MinRating > 0 || len(q.Without) > 0):
+	case q.Name == "" && (len(q.Genres) > 0 || q.YearFrom != 0 || q.YearTo != 0 || q.MinRating > 0 || q.MaxRating > 0 || len(q.Without) > 0):
 		if h.Explore == nil {
 			return []ItemView{}, ""
 		}
 		src := h.LiveExplore(ctx)
 		for _, k := range h.KindsOn(q.Kind) {
-			got, err := src.List(ctx, discoverRequest(q, k))
+			req, ok := discoverRequest(q, k)
+			if !ok {
+				continue
+			}
+			got, err := src.List(ctx, req)
 			if err != nil {
 				return []ItemView{}, busy
 			}
@@ -178,8 +182,8 @@ func (h *Handlers) plainMore(ctx context.Context, r *http.Request, q PlainQuery)
 	keep := items[:0]
 	for _, it := range items {
 		// A score is only known for listed titles; a name search's rows pass.
-		if it.TMDBID != "" && inYears(q, it.Year) && (len(it.Genres) == 0 || plainGenre(q.Genres, it.Kind, it.Genres)) &&
-			(it.VoteCount == 0 || scoreFits(q.MinRating, it.VoteAverage)) && !leftOutBy(q.Without, it.Genres, it.Lang) {
+		if it.TMDBID != "" && inYears(q, it.Year) && (len(it.Genres) == 0 || plainGenre(q.Genres, it.Kind, it.Genres, it.Lang)) &&
+			(it.VoteCount == 0 || scoreFits(q.MinRating, q.MaxRating, it.VoteAverage)) && !leftOutBy(q.Without, it.Genres, it.Lang) {
 			keep = append(keep, it)
 		}
 	}
@@ -208,11 +212,18 @@ func inYears(q PlainQuery, year int) bool {
 }
 
 // plainGenre: the title has one of want (no want: every title fits).
-func plainGenre(want []string, kind string, have []string) bool {
+func plainGenre(want []string, kind string, have []string, lang string) bool {
 	if len(want) == 0 {
 		return true
 	}
 	for _, g := range want {
+		if strings.EqualFold(g, "anime") {
+			// Anime: animation first made in Japanese.
+			if lang == "ja" && slices.ContainsFunc(have, func(h string) bool { return strings.EqualFold(h, "Animation") }) {
+				return true
+			}
+			continue
+		}
 		for _, h := range have {
 			if strings.EqualFold(g, h) || (kind == "show" && strings.EqualFold(showGenres[g], h)) {
 				return true

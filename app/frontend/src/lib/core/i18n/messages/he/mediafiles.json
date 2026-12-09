@@ -538,6 +538,9 @@
 	"mediafiles.rename.buttonOne": "שינוי שם של קובץ אחד",
 	"mediafiles.rename.buttonMany": "שינוי שמות של {n} קבצים",
 	"mediafiles.rename.everyMatches": "כל השמות תואמים.",
+	"mediafiles.rename.showFolders": "לשנות גם את שמות תיקיות הסדרות",
+	"mediafiles.rename.showFoldersHint": "מעביר כל סדרה לתיקייה שתבנית תיקיית הסדרה נותנת",
+	"mediafiles.rename.folderMoves": "תיקייה: {from} ← {to}",
 	"mediafiles.showDelete.alsoIts": "מחיקת הקבצים שלו גם כן",
 	"mediafiles.showDelete.alsoTheir": "מחיקת הקבצים שלהם גם כן",
 	"mediafiles.showDelete.staysOne": "קובץ אחד נשאר",
@@ -786,5 +789,11 @@
 	"mediafiles.bulk.relinkDone": "קושרו מחדש: {n}",
 	"mediafiles.bulk.relinkFailed": "לא קושרו מחדש: {names}",
 	"mediafiles.bulk.relinkError": "הקישור מחדש נכשל. נסו שוב.",
-	"mediafiles.cleanup.plexLabel": "לשים עליהם תווית Leaving soon ב-Plex"
+	"mediafiles.cleanup.plexLabel": "לשים עליהם תווית Leaving soon ב-Plex",
+	"mediafiles.ownTitle.label": "הכותרת שלך",
+	"mediafiles.ownTitle.hint": "מוצגת בכל מקום ב-HolyArrs. חיפושים ואפליקציות אחרות עדיין משתמשים בכותרת המקורית.",
+	"mediafiles.ownTitle.original": "מקור: {name}",
+	"mediafiles.ownTitle.useOriginal": "שימוש בכותרת המקורית",
+	"mediafiles.ownTitle.change": "שינוי",
+	"mediafiles.ownTitle.renameNote": "קבצים שכבר בספרייה שומרים על שמם עד שתשתמש ב{action}."
 }

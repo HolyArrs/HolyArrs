@@ -40,7 +40,7 @@
 	"settings.naming.titleLanguageDefault": "Engelska (standard)",
 	"settings.naming.showNames": "Serienamn",
 	"settings.naming.showFolder": "Mönster för seriemapp",
-	"settings.naming.showFolderHint": "Bara nya serier; befintliga mappar behåller sina namn",
+	"settings.naming.showFolderHint": "Nya serier använder det; Byt namn på filer kan även byta namn på befintliga mappar",
 	"settings.naming.seasonFolders": "En mapp för varje säsong",
 	"settings.naming.seasonPattern": "Mönster för säsongsmapp",
 	"settings.naming.seasonPatternHint": "Måste innehålla {season} (Säsong 1) eller {season_padded} (Säsong 01). {title} lägger till seriens namn.",

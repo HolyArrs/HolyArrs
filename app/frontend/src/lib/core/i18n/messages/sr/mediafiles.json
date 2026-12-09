@@ -538,6 +538,9 @@
 	"mediafiles.rename.buttonOne": "Преименуј 1 датотеку",
 	"mediafiles.rename.buttonMany": "Преименуј датотека: {n}",
 	"mediafiles.rename.everyMatches": "Сваки назив одговара.",
+	"mediafiles.rename.showFolders": "Преименуј и фасцикле серија",
+	"mediafiles.rename.showFoldersHint": "Премешта сваку серију у фасциклу коју даје образац фасцикле серије",
+	"mediafiles.rename.folderMoves": "Фасцикла: {from} → {to}",
 	"mediafiles.showDelete.alsoIts": "Обриши и његове датотеке",
 	"mediafiles.showDelete.alsoTheir": "Обриши и њихове датотеке",
 	"mediafiles.showDelete.staysOne": "1 датотека остаје",
@@ -786,5 +789,11 @@
 	"mediafiles.bulk.relinkDone": "Поново повезано: {n}",
 	"mediafiles.bulk.relinkFailed": "Није поново повезано: {names}",
 	"mediafiles.bulk.relinkError": "Поновно повезивање није успело. Покушајте поново.",
-	"mediafiles.cleanup.plexLabel": "Стави им у Plex-у ознаку Leaving soon"
+	"mediafiles.cleanup.plexLabel": "Стави им у Plex-у ознаку Leaving soon",
+	"mediafiles.ownTitle.label": "Ваш наслов",
+	"mediafiles.ownTitle.hint": "Приказује се свуда у HolyArrs-у. Претраге и друге апликације и даље користе оригинални наслов.",
+	"mediafiles.ownTitle.original": "Оригинал: {name}",
+	"mediafiles.ownTitle.useOriginal": "Користи оригинални наслов",
+	"mediafiles.ownTitle.change": "Промени",
+	"mediafiles.ownTitle.renameNote": "Датотеке које су већ у библиотеци задржавају имена док не употребите {action}."
 }

@@ -838,14 +838,18 @@
 	"discover.searchFilters.from": "No",
 	"discover.searchFilters.to": "Līdz",
 	"discover.searchFilters.badYear": "Ievadiet gadu, piem., 1985",
-	"discover.searchFilters.rating": "Zemākais vērtējums",
 	"discover.searchFilters.any": "Jebkāds",
 	"discover.searchFilters.ratingNote": "TMDB vērtējums no 10, nosaukumiem ar vismaz 50 balsīm",
-	"discover.searchFilters.leaveOut": "Izlaist",
-	"discover.searchFilters.animation": "Animācija",
 	"discover.searchFilters.anime": "Anime",
-	"discover.searchFilters.kids": "Bērniem un ģimenei",
 	"discover.searchFilters.clear": "Notīrīt",
 	"discover.searchFilters.show": "Rādīt rezultātus",
-	"discover.searchFilters.nothing": "Šiem filtriem nekas neatbilst"
+	"discover.searchFilters.nothing": "Šiem filtriem nekas neatbilst",
+	"discover.searchFilters.oneYear": "Viens gads",
+	"discover.searchFilters.range": "Diapazons",
+	"discover.searchFilters.year": "Gads",
+	"discover.searchFilters.ratingRange": "Vērtējums",
+	"discover.searchFilters.genres": "Žanri",
+	"discover.searchFilters.genresNote": "Pieskaries vienreiz, lai iekļautu, vēlreiz, lai izslēgtu, vēlreiz, lai notīrītu",
+	"discover.searchPlain.ratedRange": "vērtējums no {from} līdz {to}",
+	"discover.searchPlain.ratedUpTo": "vērtējums līdz {n}"
 }

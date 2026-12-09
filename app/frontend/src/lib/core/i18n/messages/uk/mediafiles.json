@@ -539,6 +539,9 @@
 	"mediafiles.rename.buttonOne": "Перейменувати 1 файл",
 	"mediafiles.rename.buttonMany": "Перейменувати файли ({n})",
 	"mediafiles.rename.everyMatches": "Усі назви збігаються.",
+	"mediafiles.rename.showFolders": "Перейменувати й теки серіалів",
+	"mediafiles.rename.showFoldersHint": "Переносить кожен серіал у теку за шаблоном теки серіалу",
+	"mediafiles.rename.folderMoves": "Тека: {from} → {to}",
 	"mediafiles.showDelete.alsoIts": "Також видалити його файли",
 	"mediafiles.showDelete.alsoTheir": "Також видалити їхні файли",
 	"mediafiles.showDelete.staysOne": "1 файл лишається",
@@ -786,5 +789,11 @@
 	"mediafiles.bulk.relinkDone": "Перепід’єднано: {n}",
 	"mediafiles.bulk.relinkFailed": "Не перепід’єднано: {names}",
 	"mediafiles.bulk.relinkError": "Не вдалося перепід’єднати. Спробуйте ще раз.",
-	"mediafiles.cleanup.plexLabel": "Ставити в Plex мітку Leaving soon"
+	"mediafiles.cleanup.plexLabel": "Ставити в Plex мітку Leaving soon",
+	"mediafiles.ownTitle.label": "Ваша назва",
+	"mediafiles.ownTitle.hint": "Показується всюди в HolyArrs. Пошук та інші застосунки й далі використовують оригінальну назву.",
+	"mediafiles.ownTitle.original": "Оригінал: {name}",
+	"mediafiles.ownTitle.useOriginal": "Використати оригінальну назву",
+	"mediafiles.ownTitle.change": "Змінити",
+	"mediafiles.ownTitle.renameNote": "Файли в бібліотеці зберігають свої назви, доки ви не скористаєтеся «{action}»."
 }

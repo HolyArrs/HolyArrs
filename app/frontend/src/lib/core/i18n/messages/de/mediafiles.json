@@ -539,6 +539,9 @@
 	"mediafiles.rename.buttonOne": "1 Datei umbenennen",
 	"mediafiles.rename.buttonMany": "{n} Dateien umbenennen",
 	"mediafiles.rename.everyMatches": "Jeder Name passt.",
+	"mediafiles.rename.showFolders": "Auch Serienordner umbenennen",
+	"mediafiles.rename.showFoldersHint": "Verschiebt jede Serie in den Ordner, den das Serienordner-Muster ergibt",
+	"mediafiles.rename.folderMoves": "Ordner: {from} → {to}",
 	"mediafiles.showDelete.alsoIts": "Auch seine Dateien löschen",
 	"mediafiles.showDelete.alsoTheir": "Auch ihre Dateien löschen",
 	"mediafiles.showDelete.staysOne": "1 Datei bleibt",
@@ -786,5 +789,11 @@
 	"mediafiles.bulk.relinkDone": "Neu zugewiesen: {n}",
 	"mediafiles.bulk.relinkFailed": "Nicht neu zugewiesen: {names}",
 	"mediafiles.bulk.relinkError": "Neu zuweisen fehlgeschlagen. Versuch es noch einmal.",
-	"mediafiles.cleanup.plexLabel": "In Plex das Label Leaving soon setzen"
+	"mediafiles.cleanup.plexLabel": "In Plex das Label Leaving soon setzen",
+	"mediafiles.ownTitle.label": "Dein Titel",
+	"mediafiles.ownTitle.hint": "Wird überall in HolyArrs angezeigt. Suchen und andere Apps nutzen weiter den Originaltitel.",
+	"mediafiles.ownTitle.original": "Original: {name}",
+	"mediafiles.ownTitle.useOriginal": "Originaltitel verwenden",
+	"mediafiles.ownTitle.change": "Ändern",
+	"mediafiles.ownTitle.renameNote": "Dateien in der Bibliothek behalten ihre Namen, bis du {action} nutzt."
 }

@@ -539,6 +539,9 @@
 	"mediafiles.rename.buttonOne": "重命名 1 个文件",
 	"mediafiles.rename.buttonMany": "重命名 {n} 个文件",
 	"mediafiles.rename.everyMatches": "所有名称都已匹配。",
+	"mediafiles.rename.showFolders": "同时重命名剧集文件夹",
+	"mediafiles.rename.showFoldersHint": "把每部剧集移到剧集文件夹格式给出的文件夹",
+	"mediafiles.rename.folderMoves": "文件夹：{from} → {to}",
 	"mediafiles.showDelete.alsoIts": "同时删除它的文件",
 	"mediafiles.showDelete.alsoTheir": "同时删除它们的文件",
 	"mediafiles.showDelete.staysOne": "1 个文件保留",
@@ -786,5 +789,11 @@
 	"mediafiles.bulk.relinkDone": "已重新关联：{n}",
 	"mediafiles.bulk.relinkFailed": "未重新关联：{names}",
 	"mediafiles.bulk.relinkError": "无法重新关联，请重试。",
-	"mediafiles.cleanup.plexLabel": "在 Plex 中加上 Leaving soon 标签"
+	"mediafiles.cleanup.plexLabel": "在 Plex 中加上 Leaving soon 标签",
+	"mediafiles.ownTitle.label": "自定标题",
+	"mediafiles.ownTitle.hint": "在 HolyArrs 各处显示。搜索和其他应用仍使用原标题。",
+	"mediafiles.ownTitle.original": "原标题：{name}",
+	"mediafiles.ownTitle.useOriginal": "使用原标题",
+	"mediafiles.ownTitle.change": "更改",
+	"mediafiles.ownTitle.renameNote": "媒体库中已有的文件会保留原名，直到你使用{action}。"
 }

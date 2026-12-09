@@ -113,5 +113,9 @@
 	"settings.pickRuleEdit.device.fire_tv": "Fire TV",
 	"settings.pickRuleEdit.device.roku": "Roku",
 	"settings.pickRuleEdit.device.chromecast": "Chromecast",
-	"settings.pickRuleEdit.device.web_browser": "Navegador web"
+	"settings.pickRuleEdit.device.web_browser": "Navegador web",
+	"settings.pickRuleEdit.spanishVersions": "Versiones en español",
+	"settings.pickRuleEdit.spanishVersionsHint": "Elige los doblajes en español que quieres: castellano de España o Latino de Latinoamérica. Una copia sin versión en el nombre nunca reemplaza una elegida. Ninguna: cualquiera.",
+	"settings.pickRuleEdit.spanishCast": "Castellano (España)",
+	"settings.pickRuleEdit.spanishLat": "Latino"
 }

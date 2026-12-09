@@ -539,6 +539,9 @@
 	"mediafiles.rename.buttonOne": "Renomear 1 arquivo",
 	"mediafiles.rename.buttonMany": "Renomear {n} arquivos",
 	"mediafiles.rename.everyMatches": "Todos os nomes estão certos.",
+	"mediafiles.rename.showFolders": "Renomear também as pastas das séries",
+	"mediafiles.rename.showFoldersHint": "Move cada série para a pasta que o padrão de pasta de série indica",
+	"mediafiles.rename.folderMoves": "Pasta: {from} → {to}",
 	"mediafiles.showDelete.alsoIts": "Apagar também os arquivos dele",
 	"mediafiles.showDelete.alsoTheir": "Apagar também os arquivos deles",
 	"mediafiles.showDelete.staysOne": "1 arquivo fica",
@@ -786,5 +789,11 @@
 	"mediafiles.bulk.relinkDone": "Revinculados: {n}",
 	"mediafiles.bulk.relinkFailed": "Não revinculados: {names}",
 	"mediafiles.bulk.relinkError": "Não foi possível revincular. Tente de novo.",
-	"mediafiles.cleanup.plexLabel": "Colocar o rótulo Leaving soon no Plex"
+	"mediafiles.cleanup.plexLabel": "Colocar o rótulo Leaving soon no Plex",
+	"mediafiles.ownTitle.label": "Seu título",
+	"mediafiles.ownTitle.hint": "Aparece em todo o HolyArrs. As buscas e outros apps continuam usando o título original.",
+	"mediafiles.ownTitle.original": "Original: {name}",
+	"mediafiles.ownTitle.useOriginal": "Usar o título original",
+	"mediafiles.ownTitle.change": "Alterar",
+	"mediafiles.ownTitle.renameNote": "Os arquivos que já estão na biblioteca mantêm o nome até você usar {action}."
 }

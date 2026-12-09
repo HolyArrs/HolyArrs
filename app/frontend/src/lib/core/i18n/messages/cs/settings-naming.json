@@ -40,7 +40,7 @@
 	"settings.naming.titleLanguageDefault": "Angličtina (výchozí)",
 	"settings.naming.showNames": "Názvy seriálů",
 	"settings.naming.showFolder": "Vzor složky seriálu",
-	"settings.naming.showFolderHint": "Jen nové seriály; stávající složky si názvy ponechají",
+	"settings.naming.showFolderHint": "Platí pro nové seriály; Přejmenovat soubory umí přejmenovat i stávající složky",
 	"settings.naming.seasonFolders": "Složka pro každou řadu",
 	"settings.naming.seasonPattern": "Vzor složky řady",
 	"settings.naming.seasonPatternHint": "Musí obsahovat {season} (Season 1) nebo {season_padded} (Season 01). {title} přidá název seriálu.",

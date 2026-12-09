@@ -538,6 +538,9 @@
 	"mediafiles.rename.buttonOne": "Premenovať 1 súbor",
 	"mediafiles.rename.buttonMany": "Premenovať súbory: {n}",
 	"mediafiles.rename.everyMatches": "Každý názov sedí.",
+	"mediafiles.rename.showFolders": "Premenovať aj priečinky seriálov",
+	"mediafiles.rename.showFoldersHint": "Presunie každý seriál do priečinka podľa vzoru priečinka seriálu",
+	"mediafiles.rename.folderMoves": "Priečinok: {from} → {to}",
 	"mediafiles.showDelete.alsoIts": "Odstrániť aj jeho súbory",
 	"mediafiles.showDelete.alsoTheir": "Odstrániť aj ich súbory",
 	"mediafiles.showDelete.staysOne": "1 súbor zostane",
@@ -786,5 +789,11 @@
 	"mediafiles.bulk.relinkDone": "Znova prepojené: {n}",
 	"mediafiles.bulk.relinkFailed": "Neprepojené: {names}",
 	"mediafiles.bulk.relinkError": "Znova prepojiť sa nepodarilo. Skúste to znova.",
-	"mediafiles.cleanup.plexLabel": "Dať im v Plexe štítok Leaving soon"
+	"mediafiles.cleanup.plexLabel": "Dať im v Plexe štítok Leaving soon",
+	"mediafiles.ownTitle.label": "Váš názov",
+	"mediafiles.ownTitle.hint": "Zobrazuje sa všade v HolyArrs. Vyhľadávanie a ostatné aplikácie stále používajú pôvodný názov.",
+	"mediafiles.ownTitle.original": "Pôvodný: {name}",
+	"mediafiles.ownTitle.useOriginal": "Použiť pôvodný názov",
+	"mediafiles.ownTitle.change": "Zmeniť",
+	"mediafiles.ownTitle.renameNote": "Súbory, ktoré už sú v knižnici, si ponechajú názvy, kým nepoužijete {action}."
 }

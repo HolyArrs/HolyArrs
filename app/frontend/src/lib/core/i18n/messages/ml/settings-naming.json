@@ -40,7 +40,7 @@
 	"settings.naming.titleLanguageDefault": "ഇംഗ്ലീഷ് (ഡിഫോൾട്ട്)",
 	"settings.naming.showNames": "ഷോ പേരുകൾ",
 	"settings.naming.showFolder": "ഷോ ഫോൾഡർ പാറ്റേൺ",
-	"settings.naming.showFolderHint": "പുതിയ ഷോകൾക്ക് മാത്രം; നിലവിലുള്ള ഫോൾഡറുകൾ പേര് നിലനിർത്തും",
+	"settings.naming.showFolderHint": "പുതിയ ഷോകൾ ഇത് ഉപയോഗിക്കുന്നു; ഫയലുകളുടെ പേര് മാറ്റൽ നിലവിലുള്ള ഫോൾഡറുകളുടെ പേരും മാറ്റാം",
 	"settings.naming.seasonFolders": "ഓരോ സീസണിനും ഒരു ഫോൾഡർ",
 	"settings.naming.seasonPattern": "സീസൺ ഫോൾഡർ പാറ്റേൺ",
 	"settings.naming.seasonPatternHint": "{season} (Season 1) അല്ലെങ്കിൽ {season_padded} (Season 01) ഉണ്ടായിരിക്കണം. {title} ഷോയുടെ പേര് ചേർക്കുന്നു.",

@@ -2546,5 +2546,6 @@
 	"server.metadata.start-the-simkl-sign-in-first": "ആദ്യം Simkl സൈൻ ഇൻ തുടങ്ങുക",
 	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl സൈൻ ഇൻ അവസാനിപ്പിച്ചു; എന്റെ അക്കൗണ്ടിൽ വീണ്ടും Simkl-ൽ സൈൻ ഇൻ ചെയ്യുക",
 	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl, Simkl ആപ്പിന്റെ client id നിരസിച്ചു; ക്രമീകരണങ്ങൾ > പുറത്തെ ലിസ്റ്റുകളിൽ അത് പരിശോധിക്കുക",
-	"server.metadata.simkl-is-not-answering-right-now": "Simkl ഇപ്പോൾ മറുപടി നൽകുന്നില്ല; അൽപ്പം കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക"
+	"server.metadata.simkl-is-not-answering-right-now": "Simkl ഇപ്പോൾ മറുപടി നൽകുന്നില്ല; അൽപ്പം കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക",
+	"server.library.renamed-the-folder-to": "{old} ഫോൾഡറിന്റെ പേര് {torel} എന്നാക്കി"
 }

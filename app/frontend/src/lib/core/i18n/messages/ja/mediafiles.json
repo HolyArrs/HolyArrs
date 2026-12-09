@@ -539,6 +539,9 @@
 	"mediafiles.rename.buttonOne": "1 件のファイル名を変更",
 	"mediafiles.rename.buttonMany": "{n} 件のファイル名を変更",
 	"mediafiles.rename.everyMatches": "すべての名前が一致しています。",
+	"mediafiles.rename.showFolders": "番組フォルダーの名前も変更",
+	"mediafiles.rename.showFoldersHint": "各番組を番組フォルダーのパターンが示すフォルダーへ移動します",
+	"mediafiles.rename.folderMoves": "フォルダー: {from} → {to}",
 	"mediafiles.showDelete.alsoIts": "ファイルも削除",
 	"mediafiles.showDelete.alsoTheir": "ファイルも削除",
 	"mediafiles.showDelete.staysOne": "1 件のファイルが残ります",
@@ -786,5 +789,11 @@
 	"mediafiles.bulk.relinkDone": "再リンク済み: {n}",
 	"mediafiles.bulk.relinkFailed": "再リンクできなかったもの: {names}",
 	"mediafiles.bulk.relinkError": "再リンクできませんでした。もう一度お試しください。",
-	"mediafiles.cleanup.plexLabel": "Plex で Leaving soon ラベルを付ける"
+	"mediafiles.cleanup.plexLabel": "Plex で Leaving soon ラベルを付ける",
+	"mediafiles.ownTitle.label": "自分のタイトル",
+	"mediafiles.ownTitle.hint": "HolyArrs のどこでもこの名前で表示されます。検索や他のアプリは元のタイトルを使います。",
+	"mediafiles.ownTitle.original": "元のタイトル: {name}",
+	"mediafiles.ownTitle.useOriginal": "元のタイトルを使う",
+	"mediafiles.ownTitle.change": "変更",
+	"mediafiles.ownTitle.renameNote": "ライブラリにあるファイルの名前は、{action} を使うまで変わりません。"
 }

@@ -40,7 +40,7 @@
 	"settings.naming.titleLanguageDefault": "Inggris (bawaan)",
 	"settings.naming.showNames": "Nama serial",
 	"settings.naming.showFolder": "Pola folder serial",
-	"settings.naming.showFolderHint": "Hanya serial baru; folder yang ada tetap bernama sama",
+	"settings.naming.showFolderHint": "Dipakai serial baru; Ganti nama file juga bisa mengganti nama folder yang sudah ada",
 	"settings.naming.seasonFolders": "Folder untuk setiap musim",
 	"settings.naming.seasonPattern": "Pola folder musim",
 	"settings.naming.seasonPatternHint": "Harus memuat {season} (Season 1) atau {season_padded} (Season 01). {title} menambahkan nama acara.",

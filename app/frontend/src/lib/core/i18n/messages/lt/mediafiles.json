@@ -538,6 +538,9 @@
 	"mediafiles.rename.buttonOne": "Pervardyti 1 failą",
 	"mediafiles.rename.buttonMany": "Pervardyti failus: {n}",
 	"mediafiles.rename.everyMatches": "Visi pavadinimai atitinka.",
+	"mediafiles.rename.showFolders": "Pervadinti ir serialų aplankus",
+	"mediafiles.rename.showFoldersHint": "Perkelia kiekvieną serialą į aplanką pagal serialo aplanko šabloną",
+	"mediafiles.rename.folderMoves": "Aplankas: {from} → {to}",
 	"mediafiles.showDelete.alsoIts": "Taip pat ištrinti jo failus",
 	"mediafiles.showDelete.alsoTheir": "Taip pat ištrinti jų failus",
 	"mediafiles.showDelete.staysOne": "1 failas lieka",
@@ -786,5 +789,11 @@
 	"mediafiles.bulk.relinkDone": "Susieta iš naujo: {n}",
 	"mediafiles.bulk.relinkFailed": "Nesusieta iš naujo: {names}",
 	"mediafiles.bulk.relinkError": "Nepavyko susieti iš naujo. Bandykite dar kartą.",
-	"mediafiles.cleanup.plexLabel": "Plex uždėti jiems žymę Leaving soon"
+	"mediafiles.cleanup.plexLabel": "Plex uždėti jiems žymę Leaving soon",
+	"mediafiles.ownTitle.label": "Jūsų pavadinimas",
+	"mediafiles.ownTitle.hint": "Rodomas visur HolyArrs. Paieškos ir kitos programos vis dar naudoja originalų pavadinimą.",
+	"mediafiles.ownTitle.original": "Originalas: {name}",
+	"mediafiles.ownTitle.useOriginal": "Naudoti originalų pavadinimą",
+	"mediafiles.ownTitle.change": "Keisti",
+	"mediafiles.ownTitle.renameNote": "Bibliotekoje esantys failai išlaiko pavadinimus, kol nepanaudosite {action}."
 }

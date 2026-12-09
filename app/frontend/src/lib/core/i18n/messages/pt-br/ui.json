@@ -234,5 +234,6 @@
 	"ui.ask.turnOff": "Desativar",
 	"ui.ask.markFailed": "Marcar como falha",
 	"ui.ask.reset": "Redefinir",
-	"ui.ask.import": "Importar"
+	"ui.ask.import": "Importar",
+	"ui.chip.excluded": "excluído"
 }

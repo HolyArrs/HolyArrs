@@ -2546,5 +2546,6 @@
 	"server.metadata.start-the-simkl-sign-in-first": "először indítsd el a bejelentkezést a Simkl szolgáltatásba",
 	"server.metadata.simkl-ended-the-sign-in-sign": "a Simkl szolgáltatás lezárta a bejelentkezést; jelentkezz be újra a Saját fiók alatt",
 	"server.metadata.simkl-turned-down-the-simkl-app": "a Simkl szolgáltatás elutasította a Simkl-alkalmazás client id-ját; ellenőrizd a Beállítások > Külső listák alatt",
-	"server.metadata.simkl-is-not-answering-right-now": "a Simkl szolgáltatás most nem válaszol; próbáld újra egy kicsit később"
+	"server.metadata.simkl-is-not-answering-right-now": "a Simkl szolgáltatás most nem válaszol; próbáld újra egy kicsit később",
+	"server.library.renamed-the-folder-to": "A(z) {old} mappa új neve: {torel}"
 }

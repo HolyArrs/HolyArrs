@@ -539,6 +539,9 @@
 	"mediafiles.rename.buttonOne": "파일 1개 이름 변경",
 	"mediafiles.rename.buttonMany": "파일 {n}개 이름 변경",
 	"mediafiles.rename.everyMatches": "모든 이름이 일치합니다.",
+	"mediafiles.rename.showFolders": "시리즈 폴더 이름도 바꾸기",
+	"mediafiles.rename.showFoldersHint": "각 시리즈를 시리즈 폴더 패턴이 정한 폴더로 옮깁니다",
+	"mediafiles.rename.folderMoves": "폴더: {from} → {to}",
 	"mediafiles.showDelete.alsoIts": "파일도 삭제",
 	"mediafiles.showDelete.alsoTheir": "파일도 삭제",
 	"mediafiles.showDelete.staysOne": "파일 1개 남음",
@@ -786,5 +789,11 @@
 	"mediafiles.bulk.relinkDone": "다시 연결됨: {n}개",
 	"mediafiles.bulk.relinkFailed": "다시 연결 안 됨: {names}",
 	"mediafiles.bulk.relinkError": "다시 연결하지 못했습니다. 다시 시도하세요.",
-	"mediafiles.cleanup.plexLabel": "Plex에 Leaving soon 라벨 붙이기"
+	"mediafiles.cleanup.plexLabel": "Plex에 Leaving soon 라벨 붙이기",
+	"mediafiles.ownTitle.label": "내 제목",
+	"mediafiles.ownTitle.hint": "HolyArrs 전체에 표시됩니다. 검색과 다른 앱은 계속 원래 제목을 사용합니다.",
+	"mediafiles.ownTitle.original": "원제: {name}",
+	"mediafiles.ownTitle.useOriginal": "원래 제목 사용",
+	"mediafiles.ownTitle.change": "변경",
+	"mediafiles.ownTitle.renameNote": "라이브러리에 있는 파일 이름은 {action}을(를) 사용할 때까지 그대로입니다."
 }

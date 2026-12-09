@@ -838,14 +838,18 @@
 	"discover.searchFilters.from": "Mula",
 	"discover.searchFilters.to": "Hanggang",
 	"discover.searchFilters.badYear": "Gumamit ng taon gaya ng 1985",
-	"discover.searchFilters.rating": "Pinakamababang rating",
 	"discover.searchFilters.any": "Kahit ano",
 	"discover.searchFilters.ratingNote": "TMDB rating sa 10, mula sa mga title na may hindi bababa sa 50 boto",
-	"discover.searchFilters.leaveOut": "Huwag isama",
-	"discover.searchFilters.animation": "Animation",
 	"discover.searchFilters.anime": "Anime",
-	"discover.searchFilters.kids": "Pambata at pampamilya",
 	"discover.searchFilters.clear": "I-clear",
 	"discover.searchFilters.show": "Ipakita ang resulta",
-	"discover.searchFilters.nothing": "Walang tugma sa mga filter na ito"
+	"discover.searchFilters.nothing": "Walang tugma sa mga filter na ito",
+	"discover.searchFilters.oneYear": "Isang taon",
+	"discover.searchFilters.range": "Saklaw",
+	"discover.searchFilters.year": "Taon",
+	"discover.searchFilters.ratingRange": "Rating",
+	"discover.searchFilters.genres": "Mga genre",
+	"discover.searchFilters.genresNote": "I-tap nang isang beses para isama, ulit para alisin, ulit para i-clear",
+	"discover.searchPlain.ratedRange": "may rating na {from} hanggang {to}",
+	"discover.searchPlain.ratedUpTo": "may rating hanggang {n}"
 }

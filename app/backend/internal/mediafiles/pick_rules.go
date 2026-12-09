@@ -57,6 +57,10 @@ type LanguageRule struct {
 	// version is refused; one with no version never replaces a file that
 	// has a wanted one.
 	FrenchVersions []string `json:"french_versions,omitempty"`
+	// SpanishVersions are the Spanish dubs wanted when Spanish is wanted:
+	// CAST (Spain) or LAT (Latin America), read from the release name (see
+	// releasename.SpanishVersion); judged like FrenchVersions.
+	SpanishVersions []string `json:"spanish_versions,omitempty"`
 }
 
 // ProperPolicy says how fixed re-releases count.

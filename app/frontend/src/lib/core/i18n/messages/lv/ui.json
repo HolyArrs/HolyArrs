@@ -234,5 +234,6 @@
 	"ui.ask.turnOff": "Izslēgt",
 	"ui.ask.markFailed": "Atzīmēt kā neizdevušos",
 	"ui.ask.reset": "Atiestatīt",
-	"ui.ask.import": "Importēt"
+	"ui.ask.import": "Importēt",
+	"ui.chip.excluded": "izslēgts"
 }

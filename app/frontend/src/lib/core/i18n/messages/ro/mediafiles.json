@@ -538,6 +538,9 @@
 	"mediafiles.rename.buttonOne": "Redenumește 1 fișier",
 	"mediafiles.rename.buttonMany": "Redenumește {n} fișiere",
 	"mediafiles.rename.everyMatches": "Toate numele se potrivesc.",
+	"mediafiles.rename.showFolders": "Redenumește și dosarele serialelor",
+	"mediafiles.rename.showFoldersHint": "Mută fiecare serial în dosarul dat de modelul dosarului de serial",
+	"mediafiles.rename.folderMoves": "Dosar: {from} → {to}",
 	"mediafiles.showDelete.alsoIts": "Șterge și fișierele lui",
 	"mediafiles.showDelete.alsoTheir": "Șterge și fișierele lor",
 	"mediafiles.showDelete.staysOne": "1 fișier rămâne",
@@ -786,5 +789,11 @@
 	"mediafiles.bulk.relinkDone": "Relegate: {n}",
 	"mediafiles.bulk.relinkFailed": "Nerelegate: {names}",
 	"mediafiles.bulk.relinkError": "Nu s-a putut relega. Încearcă din nou.",
-	"mediafiles.cleanup.plexLabel": "Pune eticheta Leaving soon pe ele în Plex"
+	"mediafiles.cleanup.plexLabel": "Pune eticheta Leaving soon pe ele în Plex",
+	"mediafiles.ownTitle.label": "Titlul tău",
+	"mediafiles.ownTitle.hint": "Apare peste tot în HolyArrs. Căutările și celelalte aplicații folosesc în continuare titlul original.",
+	"mediafiles.ownTitle.original": "Original: {name}",
+	"mediafiles.ownTitle.useOriginal": "Folosește titlul original",
+	"mediafiles.ownTitle.change": "Schimbă",
+	"mediafiles.ownTitle.renameNote": "Fișierele aflate deja în bibliotecă își păstrează numele până folosești {action}."
 }

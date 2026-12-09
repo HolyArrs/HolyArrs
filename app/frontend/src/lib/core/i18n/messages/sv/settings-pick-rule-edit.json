@@ -113,5 +113,9 @@
 	"settings.pickRuleEdit.device.fire_tv": "Fire TV",
 	"settings.pickRuleEdit.device.roku": "Roku",
 	"settings.pickRuleEdit.device.chromecast": "Chromecast",
-	"settings.pickRuleEdit.device.web_browser": "Webbläsare"
+	"settings.pickRuleEdit.device.web_browser": "Webbläsare",
+	"settings.pickRuleEdit.spanishVersions": "Spanska versioner",
+	"settings.pickRuleEdit.spanishVersionsHint": "Välj de spanska dubbningar du vill ha: kastiliansk från Spanien eller Latino från Latinamerika. En kopia utan version i namnet ersätter aldrig en vald. Inga valda: alla.",
+	"settings.pickRuleEdit.spanishCast": "Kastiliansk (Spanien)",
+	"settings.pickRuleEdit.spanishLat": "Latino"
 }

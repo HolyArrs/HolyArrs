@@ -113,5 +113,9 @@
 	"settings.pickRuleEdit.device.fire_tv": "Fire TV",
 	"settings.pickRuleEdit.device.roku": "Roku",
 	"settings.pickRuleEdit.device.chromecast": "Chromecast",
-	"settings.pickRuleEdit.device.web_browser": "వెబ్ బ్రౌజర్"
+	"settings.pickRuleEdit.device.web_browser": "వెబ్ బ్రౌజర్",
+	"settings.pickRuleEdit.spanishVersions": "స్పానిష్ వెర్షన్‌లు",
+	"settings.pickRuleEdit.spanishVersionsHint": "మీకు కావలసిన స్పానిష్ డబ్‌లు ఎంచుకోండి: స్పెయిన్ కాస్టిలియన్ లేదా లాటిన్ అమెరికా Latino. పేరులో వెర్షన్ లేని కాపీ మీరు ఎంచుకున్నదాన్ని ఎప్పుడూ మార్చదు. ఏదీ ఎంచుకోకపోతే: ఏదైనా.",
+	"settings.pickRuleEdit.spanishCast": "కాస్టిలియన్ (స్పెయిన్)",
+	"settings.pickRuleEdit.spanishLat": "Latino"
 }

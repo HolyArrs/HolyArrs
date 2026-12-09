@@ -2546,5 +2546,6 @@
 	"server.metadata.start-the-simkl-sign-in-first": "simulan muna ang pag-sign in sa Simkl",
 	"server.metadata.simkl-ended-the-sign-in-sign": "tinapos ng Simkl ang sign-in; mag-sign in muli sa Simkl sa Aking account",
 	"server.metadata.simkl-turned-down-the-simkl-app": "tinanggihan ng Simkl ang client id ng Simkl app; tingnan ito sa Settings > Outside lists",
-	"server.metadata.simkl-is-not-answering-right-now": "hindi sumasagot ang Simkl ngayon; subukan muli maya-maya"
+	"server.metadata.simkl-is-not-answering-right-now": "hindi sumasagot ang Simkl ngayon; subukan muli maya-maya",
+	"server.library.renamed-the-folder-to": "Pinalitan ang pangalan ng folder na {old} ng {torel}"
 }

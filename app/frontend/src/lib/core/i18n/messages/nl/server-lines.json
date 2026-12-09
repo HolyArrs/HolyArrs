@@ -2546,5 +2546,6 @@
 	"server.metadata.start-the-simkl-sign-in-first": "start eerst het aanmelden bij Simkl",
 	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl heeft de aanmelding beëindigd; meld je opnieuw aan bij Simkl onder Mijn account",
 	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl heeft de client id van de Simkl-app geweigerd; controleer die onder Instellingen > Externe lijsten",
-	"server.metadata.simkl-is-not-answering-right-now": "Simkl antwoordt nu niet; probeer het zo opnieuw"
+	"server.metadata.simkl-is-not-answering-right-now": "Simkl antwoordt nu niet; probeer het zo opnieuw",
+	"server.library.renamed-the-folder-to": "Map {old} hernoemd naar {torel}"
 }

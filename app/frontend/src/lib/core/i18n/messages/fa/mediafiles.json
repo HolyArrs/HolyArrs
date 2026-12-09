@@ -538,6 +538,9 @@
 	"mediafiles.rename.buttonOne": "تغییر نام 1 فایل",
 	"mediafiles.rename.buttonMany": "تغییر نام {n} فایل",
 	"mediafiles.rename.everyMatches": "همه نام‌ها می‌خوانند.",
+	"mediafiles.rename.showFolders": "نام پوشه‌های سریال‌ها را هم تغییر بده",
+	"mediafiles.rename.showFoldersHint": "هر سریال را به پوشه‌ای می‌برد که الگوی پوشهٔ سریال می‌دهد",
+	"mediafiles.rename.folderMoves": "پوشه: {from} ← {to}",
 	"mediafiles.showDelete.alsoIts": "فایل‌هایش را هم حذف کن",
 	"mediafiles.showDelete.alsoTheir": "فایل‌هایشان را هم حذف کن",
 	"mediafiles.showDelete.staysOne": "1 فایل می‌ماند",
@@ -786,5 +789,11 @@
 	"mediafiles.bulk.relinkDone": "دوباره پیوند خورد: {n}",
 	"mediafiles.bulk.relinkFailed": "دوباره پیوند نخورد: {names}",
 	"mediafiles.bulk.relinkError": "پیوند دوباره انجام نشد. دوباره تلاش کنید.",
-	"mediafiles.cleanup.plexLabel": "برچسب Leaving soon در Plex روی آن‌ها بگذار"
+	"mediafiles.cleanup.plexLabel": "برچسب Leaving soon در Plex روی آن‌ها بگذار",
+	"mediafiles.ownTitle.label": "عنوان شما",
+	"mediafiles.ownTitle.hint": "همه جای HolyArrs نشان داده می‌شود. جستجوها و برنامه‌های دیگر همچنان از عنوان اصلی استفاده می‌کنند.",
+	"mediafiles.ownTitle.original": "اصلی: {name}",
+	"mediafiles.ownTitle.useOriginal": "استفاده از عنوان اصلی",
+	"mediafiles.ownTitle.change": "تغییر",
+	"mediafiles.ownTitle.renameNote": "فایل‌هایی که در کتابخانه هستند نامشان را نگه می‌دارند تا وقتی از {action} استفاده کنید."
 }

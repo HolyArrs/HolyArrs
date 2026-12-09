@@ -40,7 +40,7 @@
 	"settings.naming.titleLanguageDefault": "Engels (standaard)",
 	"settings.naming.showNames": "Serienamen",
 	"settings.naming.showFolder": "Patroon voor seriemappen",
-	"settings.naming.showFolderHint": "Alleen nieuwe series; bestaande mappen houden hun naam",
+	"settings.naming.showFolderHint": "Nieuwe series gebruiken het; Bestanden hernoemen kan ook bestaande mappen hernoemen",
 	"settings.naming.seasonFolders": "Een map voor elk seizoen",
 	"settings.naming.seasonPattern": "Patroon voor seizoensmappen",
 	"settings.naming.seasonPatternHint": "Moet {season} (Seizoen 1) of {season_padded} (Seizoen 01) bevatten. {title} voegt de naam van de serie toe.",

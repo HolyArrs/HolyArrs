@@ -534,6 +534,9 @@
   "mediafiles.rename.buttonOne": "Endurnefna 1 skrá",
   "mediafiles.rename.buttonMany": "Endurnefna {n} skrár",
   "mediafiles.rename.everyMatches": "Öll nöfn passa.",
+  "mediafiles.rename.showFolders": "Endurnefna líka möppur þátta",
+  "mediafiles.rename.showFoldersHint": "Færir hverja þáttaröð í möppuna sem mynstur þáttamöppu gefur",
+  "mediafiles.rename.folderMoves": "Mappa: {from} → {to}",
   "mediafiles.showDelete.alsoIts": "Eyða líka skránni þess",
   "mediafiles.showDelete.alsoTheir": "Eyða líka skrám þeirra",
   "mediafiles.showDelete.staysOne": "1 skrá helst",
@@ -786,5 +789,11 @@
 	"mediafiles.bulk.relinkDone": "Tengt aftur: {n}",
 	"mediafiles.bulk.relinkFailed": "Ekki tengt aftur: {names}",
 	"mediafiles.bulk.relinkError": "Ekki tókst að tengja aftur. Reyndu aftur.",
-	"mediafiles.cleanup.plexLabel": "Setja merkið Leaving soon á þá í Plex"
+	"mediafiles.cleanup.plexLabel": "Setja merkið Leaving soon á þá í Plex",
+	"mediafiles.ownTitle.label": "Þinn titill",
+	"mediafiles.ownTitle.hint": "Birtist alls staðar í HolyArrs. Leitir og önnur forrit nota áfram upprunalega titilinn.",
+	"mediafiles.ownTitle.original": "Upprunalegt: {name}",
+	"mediafiles.ownTitle.useOriginal": "Nota upprunalega titilinn",
+	"mediafiles.ownTitle.change": "Breyta",
+	"mediafiles.ownTitle.renameNote": "Skrár sem eru þegar í safninu halda nöfnum sínum þar til þú notar {action}."
 }

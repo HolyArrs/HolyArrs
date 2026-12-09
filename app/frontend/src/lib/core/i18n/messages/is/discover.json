@@ -838,14 +838,18 @@
 	"discover.searchFilters.from": "Frá",
 	"discover.searchFilters.to": "Til",
 	"discover.searchFilters.badYear": "Sláðu inn ár eins og 1985",
-	"discover.searchFilters.rating": "Lægsta einkunn",
 	"discover.searchFilters.any": "Hvaða sem er",
 	"discover.searchFilters.ratingNote": "TMDB-einkunn af 10, fyrir titla með minnst 50 atkvæði",
-	"discover.searchFilters.leaveOut": "Sleppa",
-	"discover.searchFilters.animation": "Teiknimyndir",
 	"discover.searchFilters.anime": "Anime",
-	"discover.searchFilters.kids": "Börn og fjölskylda",
 	"discover.searchFilters.clear": "Hreinsa",
 	"discover.searchFilters.show": "Sýna niðurstöður",
-	"discover.searchFilters.nothing": "Ekkert passar við þessar síur"
+	"discover.searchFilters.nothing": "Ekkert passar við þessar síur",
+	"discover.searchFilters.oneYear": "Eitt ár",
+	"discover.searchFilters.range": "Bil",
+	"discover.searchFilters.year": "Ár",
+	"discover.searchFilters.ratingRange": "Einkunn",
+	"discover.searchFilters.genres": "Tegundir",
+	"discover.searchFilters.genresNote": "Ýttu einu sinni til að taka með, aftur til að sleppa, aftur til að hreinsa",
+	"discover.searchPlain.ratedRange": "einkunn {from} til {to}",
+	"discover.searchPlain.ratedUpTo": "einkunn allt að {n}"
 }

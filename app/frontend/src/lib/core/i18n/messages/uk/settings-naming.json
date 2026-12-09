@@ -40,7 +40,7 @@
 	"settings.naming.titleLanguageDefault": "Англійська (типово)",
 	"settings.naming.showNames": "Назви серіалів",
 	"settings.naming.showFolder": "Шаблон теки серіалу",
-	"settings.naming.showFolderHint": "Лише для нових серіалів; наявні теки зберігають назви",
+	"settings.naming.showFolderHint": "Для нових серіалів; «Перейменувати файли» може перейменувати й наявні теки",
 	"settings.naming.seasonFolders": "Тека для кожного сезону",
 	"settings.naming.seasonPattern": "Шаблон теки сезону",
 	"settings.naming.seasonPatternHint": "Має містити {season} (Season 1) або {season_padded} (Season 01). {title} додає назву серіалу.",

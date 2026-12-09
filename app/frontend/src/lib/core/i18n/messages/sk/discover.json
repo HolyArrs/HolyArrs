@@ -838,14 +838,18 @@
 	"discover.searchFilters.from": "Od",
 	"discover.searchFilters.to": "Do",
 	"discover.searchFilters.badYear": "Zadajte rok, napr. 1985",
-	"discover.searchFilters.rating": "Najnižšie hodnotenie",
 	"discover.searchFilters.any": "Akékoľvek",
 	"discover.searchFilters.ratingNote": "Hodnotenie TMDB z 10, pri tituloch s aspoň 50 hlasmi",
-	"discover.searchFilters.leaveOut": "Vynechať",
-	"discover.searchFilters.animation": "Animované",
 	"discover.searchFilters.anime": "Anime",
-	"discover.searchFilters.kids": "Deti a rodina",
 	"discover.searchFilters.clear": "Vymazať",
 	"discover.searchFilters.show": "Zobraziť výsledky",
-	"discover.searchFilters.nothing": "Týmto filtrom nič nezodpovedá"
+	"discover.searchFilters.nothing": "Týmto filtrom nič nezodpovedá",
+	"discover.searchFilters.oneYear": "Jeden rok",
+	"discover.searchFilters.range": "Rozsah",
+	"discover.searchFilters.year": "Rok",
+	"discover.searchFilters.ratingRange": "Hodnotenie",
+	"discover.searchFilters.genres": "Žánre",
+	"discover.searchFilters.genresNote": "Ťuknutím zahrniete, ďalším vylúčite, ďalším zrušíte",
+	"discover.searchPlain.ratedRange": "hodnotenie {from} až {to}",
+	"discover.searchPlain.ratedUpTo": "hodnotenie do {n}"
 }

@@ -2546,5 +2546,6 @@
 	"server.metadata.start-the-simkl-sign-in-first": "starte zuerst die Simkl-Anmeldung",
 	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl hat die Anmeldung beendet; melde dich unter Mein Konto erneut bei Simkl an",
 	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl hat die Client-ID der Simkl-App abgelehnt; prüfe sie unter Einstellungen > Externe Listen",
-	"server.metadata.simkl-is-not-answering-right-now": "Simkl antwortet gerade nicht; versuche es gleich noch einmal"
+	"server.metadata.simkl-is-not-answering-right-now": "Simkl antwortet gerade nicht; versuche es gleich noch einmal",
+	"server.library.renamed-the-folder-to": "Ordner {old} in {torel} umbenannt"
 }

@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"net/http"
 	"net/url"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -19,8 +20,37 @@ import (
 // value the sheet sends wins over the words. Titles outside the Library come
 // from TMDB discover with the same filters, cached like Browse.
 
-// leftOutKinds are the values without may hold.
-var leftOutKinds = map[string]bool{"animation": true, "anime": true, "kids": true}
+// leftOutKinds are the kinds that are not one TMDB genre: anime is
+// animation first made in Japanese, kids is Family or Kids.
+var leftOutKinds = map[string]bool{"anime": true, "kids": true}
+
+// genreName is the TMDB genre name (movie or show list) for a sheet value
+// in any case, "anime" or "kids" for those kinds, or "".
+func genreName(v string) string {
+	v = strings.TrimSpace(v)
+	if leftOutKinds[strings.ToLower(v)] {
+		return strings.ToLower(v)
+	}
+	for _, kind := range []string{"movie", "show"} {
+		for _, name := range engine.Genres[kind] {
+			if strings.EqualFold(name, v) {
+				return name
+			}
+		}
+	}
+	return ""
+}
+
+// sheetGenres reads a comma list of genres, dropping unknown and repeated ones.
+func sheetGenres(v string) []string {
+	var out []string
+	for _, x := range strings.Split(v, ",") {
+		if g := genreName(x); g != "" && !slices.Contains(out, g) {
+			out = append(out, g)
+		}
+	}
+	return out
+}
 
 // ratedVotes is the fewest votes a title needs to count for a lowest score,
 // so a title with a handful of perfect votes does not top the list.
@@ -42,12 +72,26 @@ func WithFilters(q PlainQuery, v url.Values) PlainQuery {
 	if n, err := strconv.ParseFloat(v.Get("min_rating"), 64); err == nil && n >= 1 && n <= 10 {
 		q.MinRating, set = n, true
 	}
-	if w := v.Get("without"); w != "" {
-		for _, x := range strings.Split(w, ",") {
-			if x = strings.ToLower(strings.TrimSpace(x)); leftOutKinds[x] {
-				q.addWithout(x)
-				set = true
+	if n, err := strconv.ParseFloat(v.Get("max_rating"), 64); err == nil && n >= 1 && n < 10 {
+		q.MaxRating, set = n, true
+	}
+	if q.MinRating > 0 && q.MaxRating > 0 && q.MinRating > q.MaxRating {
+		q.MinRating, q.MaxRating = q.MaxRating, q.MinRating
+	}
+	if gs := sheetGenres(v.Get("genres")); len(gs) > 0 {
+		// The sheet's genres replace the words' ("kids" asked for is Family).
+		q.Genres, set = nil, true
+		for _, g := range gs {
+			if g == "kids" {
+				g = "Family"
 			}
+			q.Genres = append(q.Genres, g)
+		}
+	}
+	for _, g := range sheetGenres(v.Get("without")) {
+		if !slices.Contains(q.Genres, g) {
+			q.addWithout(strings.ToLower(g))
+			set = true
 		}
 	}
 	if k := v.Get("kind"); k == "movie" || k == "show" {
@@ -62,12 +106,12 @@ func WithFilters(q PlainQuery, v url.Values) PlainQuery {
 
 // Filtered reports whether q holds a filter that needs no name.
 func (q PlainQuery) Filtered() bool {
-	return q.YearFrom != 0 || q.YearTo != 0 || q.MinRating > 0 || len(q.Without) > 0 || len(q.Genres) > 0
+	return q.YearFrom != 0 || q.YearTo != 0 || q.MinRating > 0 || q.MaxRating > 0 || len(q.Without) > 0 || len(q.Genres) > 0
 }
 
-// scoreFits: score reaches min (no min: every score fits).
-func scoreFits(min, score float64) bool {
-	return min <= 0 || score >= min
+// scoreFits: score is within min and max (0: no limit on that side).
+func scoreFits(min, max, score float64) bool {
+	return (min <= 0 || score >= min) && (max <= 0 || score <= max)
 }
 
 // libraryScore is a Library title's score out of 10: IMDb's when known,
@@ -107,38 +151,72 @@ func leftOutBy(without, genres []string, lang string) bool {
 			if has("Family") || has("Kids") {
 				return true
 			}
+		default:
+			// Any other genre: by name, or the show genre that holds it.
+			if has(w) || (showGenres[genreName(w)] != "" && has(showGenres[genreName(w)])) {
+				return true
+			}
 		}
 	}
 	return false
 }
 
-// discoverRequest is the TMDB discover list for q and one kind.
-func discoverRequest(q PlainQuery, kind string) engine.Request {
+// genreIDs are the TMDB ids of a genre name (or anime, kids) for a kind.
+func genreIDs(g, kind string) []string {
+	switch strings.ToLower(g) {
+	case "anime":
+		return []string{"16"}
+	case "kids":
+		if kind == "show" {
+			return []string{"10751", "10762"}
+		}
+		return []string{"10751"}
+	}
+	g = genreName(g)
+	if kind == "show" && showGenres[g] != "" {
+		g = showGenres[g]
+	}
+	var ids []string
+	for id, name := range engine.Genres[kind] {
+		if name == g {
+			ids = append(ids, strconv.Itoa(id))
+		}
+	}
+	return ids
+}
+
+// discoverRequest is the TMDB discover list for q and one kind; false when
+// the kind has none of the wanted genres (Reality for movies).
+func discoverRequest(q PlainQuery, kind string) (engine.Request, bool) {
 	r := engine.Request{List: "discover", Kind: kind, MinVotes: 20}
 	var ids []string
 	for _, g := range q.Genres {
-		if kind == "show" && showGenres[g] != "" {
-			g = showGenres[g]
-		}
-		for id, name := range engine.Genres[kind] {
-			if name == g {
-				ids = append(ids, strconv.Itoa(id))
+		for _, id := range genreIDs(g, kind) {
+			if !slices.Contains(ids, id) {
+				ids = append(ids, id)
 			}
 		}
 	}
+	if len(q.Genres) > 0 && len(ids) == 0 {
+		return r, false
+	}
+	slices.Sort(ids)
 	r.Genres = strings.Join(ids, "|")
+	if len(q.Genres) == 1 && strings.EqualFold(q.Genres[0], "anime") {
+		r.Lang = "ja"
+	}
 	var out []string
 	for _, w := range q.Without {
-		switch w {
-		case "animation":
-			out = append(out, "16")
-		case "kids":
-			out = append(out, "10751")
-			if kind == "show" {
-				out = append(out, "10762")
+		if w == "anime" {
+			continue // Japanese animation only: left out after the list comes back
+		}
+		for _, id := range genreIDs(w, kind) {
+			if !slices.Contains(out, id) && !slices.Contains(ids, id) {
+				out = append(out, id)
 			}
 		}
 	}
+	slices.Sort(out)
 	r.Without = strings.Join(out, ",")
 	if q.YearFrom != 0 {
 		r.From = fmt.Sprintf("%04d-01-01", q.YearFrom)
@@ -149,7 +227,12 @@ func discoverRequest(q PlainQuery, kind string) engine.Request {
 	if q.MinRating > 0 {
 		r.MinVote, r.MinVotes = q.MinRating, ratedVotes
 	}
-	return r
+	if q.MaxRating > 0 {
+		// The metadata server takes no highest score: titles over it are
+		// dropped after the list comes back.
+		r.MinVotes = ratedVotes
+	}
+	return r, true
 }
 
 // seriesTries is how many search rows are looked up for their film series.

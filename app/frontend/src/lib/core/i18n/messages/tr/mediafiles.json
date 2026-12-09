@@ -539,6 +539,9 @@
 	"mediafiles.rename.buttonOne": "1 dosyayı yeniden adlandır",
 	"mediafiles.rename.buttonMany": "{n} dosyayı yeniden adlandır",
 	"mediafiles.rename.everyMatches": "Her ad eşleşiyor.",
+	"mediafiles.rename.showFolders": "Dizi klasörlerini de yeniden adlandır",
+	"mediafiles.rename.showFoldersHint": "Her diziyi dizi klasörü kalıbının verdiği klasöre taşır",
+	"mediafiles.rename.folderMoves": "Klasör: {from} → {to}",
 	"mediafiles.showDelete.alsoIts": "Dosyalarını da sil",
 	"mediafiles.showDelete.alsoTheir": "Dosyalarını da sil",
 	"mediafiles.showDelete.staysOne": "1 dosya kalır",
@@ -786,5 +789,11 @@
 	"mediafiles.bulk.relinkDone": "Yeniden bağlandı: {n}",
 	"mediafiles.bulk.relinkFailed": "Yeniden bağlanmadı: {names}",
 	"mediafiles.bulk.relinkError": "Yeniden bağlanamadı. Tekrar deneyin.",
-	"mediafiles.cleanup.plexLabel": "Plex'te Leaving soon etiketini koy"
+	"mediafiles.cleanup.plexLabel": "Plex'te Leaving soon etiketini koy",
+	"mediafiles.ownTitle.label": "Kendi başlığınız",
+	"mediafiles.ownTitle.hint": "HolyArrs'ın her yerinde gösterilir. Aramalar ve diğer uygulamalar yine özgün başlığı kullanır.",
+	"mediafiles.ownTitle.original": "Özgün: {name}",
+	"mediafiles.ownTitle.useOriginal": "Özgün başlığı kullan",
+	"mediafiles.ownTitle.change": "Değiştir",
+	"mediafiles.ownTitle.renameNote": "Kitaplıkta zaten olan dosyalar, {action} kullanana kadar adlarını korur."
 }

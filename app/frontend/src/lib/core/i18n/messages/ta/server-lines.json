@@ -2546,5 +2546,6 @@
 	"server.metadata.start-the-simkl-sign-in-first": "முதலில் Simkl உள்நுழைவைத் தொடங்கவும்",
 	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl உள்நுழைவை முடித்தது; என் கணக்கு பகுதியில் மீண்டும் Simkl-இல் உள்நுழையவும்",
 	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl செயலியின் client id-ஐ Simkl ஏற்கவில்லை; அமைப்புகள் > வெளிப் பட்டியல்களில் சரிபார்க்கவும்",
-	"server.metadata.simkl-is-not-answering-right-now": "Simkl இப்போது பதிலளிக்கவில்லை; சிறிது நேரத்தில் மீண்டும் முயலவும்"
+	"server.metadata.simkl-is-not-answering-right-now": "Simkl இப்போது பதிலளிக்கவில்லை; சிறிது நேரத்தில் மீண்டும் முயலவும்",
+	"server.library.renamed-the-folder-to": "{old} கோப்புறையின் பெயர் {torel} என மாற்றப்பட்டது"
 }

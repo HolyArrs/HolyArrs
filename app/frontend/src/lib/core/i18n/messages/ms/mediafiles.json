@@ -538,6 +538,9 @@
 	"mediafiles.rename.buttonOne": "Namakan semula 1 fail",
 	"mediafiles.rename.buttonMany": "Namakan semula {n} fail",
 	"mediafiles.rename.everyMatches": "Setiap nama sepadan.",
+	"mediafiles.rename.showFolders": "Namakan semula folder siri juga",
+	"mediafiles.rename.showFoldersHint": "Memindahkan setiap siri ke folder yang diberi oleh corak folder siri",
+	"mediafiles.rename.folderMoves": "Folder: {from} → {to}",
 	"mediafiles.showDelete.alsoIts": "Padam failnya juga",
 	"mediafiles.showDelete.alsoTheir": "Padam failnya juga",
 	"mediafiles.showDelete.staysOne": "1 fail kekal",
@@ -786,5 +789,11 @@
 	"mediafiles.bulk.relinkDone": "Dipaut semula: {n}",
 	"mediafiles.bulk.relinkFailed": "Tidak dipaut semula: {names}",
 	"mediafiles.bulk.relinkError": "Tidak dapat memaut semula. Cuba lagi.",
-	"mediafiles.cleanup.plexLabel": "Letak label Leaving soon dalam Plex"
+	"mediafiles.cleanup.plexLabel": "Letak label Leaving soon dalam Plex",
+	"mediafiles.ownTitle.label": "Tajuk anda",
+	"mediafiles.ownTitle.hint": "Dipaparkan di mana-mana dalam HolyArrs. Carian dan aplikasi lain masih menggunakan tajuk asal.",
+	"mediafiles.ownTitle.original": "Asal: {name}",
+	"mediafiles.ownTitle.useOriginal": "Guna tajuk asal",
+	"mediafiles.ownTitle.change": "Tukar",
+	"mediafiles.ownTitle.renameNote": "Fail yang sudah ada dalam Pustaka mengekalkan namanya sehingga anda menggunakan {action}."
 }

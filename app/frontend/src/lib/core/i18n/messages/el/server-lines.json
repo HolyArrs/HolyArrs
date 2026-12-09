@@ -2546,5 +2546,6 @@
 	"server.metadata.start-the-simkl-sign-in-first": "ξεκινήστε πρώτα τη σύνδεση στο Simkl",
 	"server.metadata.simkl-ended-the-sign-in-sign": "το Simkl τερμάτισε τη σύνδεση· συνδεθείτε ξανά στο Simkl από τον Λογαριασμό μου",
 	"server.metadata.simkl-turned-down-the-simkl-app": "το Simkl απέρριψε το client id της εφαρμογής Simkl· ελέγξτε το στις Ρυθμίσεις > Εξωτερικές λίστες",
-	"server.metadata.simkl-is-not-answering-right-now": "το Simkl δεν απαντά αυτή τη στιγμή· δοκιμάστε ξανά σε λίγο"
+	"server.metadata.simkl-is-not-answering-right-now": "το Simkl δεν απαντά αυτή τη στιγμή· δοκιμάστε ξανά σε λίγο",
+	"server.library.renamed-the-folder-to": "Ο φάκελος {old} μετονομάστηκε σε {torel}"
 }

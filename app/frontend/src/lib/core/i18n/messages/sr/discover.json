@@ -838,14 +838,18 @@
 	"discover.searchFilters.from": "Од",
 	"discover.searchFilters.to": "До",
 	"discover.searchFilters.badYear": "Унесите годину, нпр. 1985",
-	"discover.searchFilters.rating": "Најнижа оцена",
 	"discover.searchFilters.any": "Било која",
 	"discover.searchFilters.ratingNote": "TMDB оцена од 10, за наслове са најмање 50 гласова",
-	"discover.searchFilters.leaveOut": "Изостави",
-	"discover.searchFilters.animation": "Анимација",
 	"discover.searchFilters.anime": "Аниме",
-	"discover.searchFilters.kids": "Деца и породица",
 	"discover.searchFilters.clear": "Обриши",
 	"discover.searchFilters.show": "Прикажи резултате",
-	"discover.searchFilters.nothing": "Ништа не одговара овим филтерима"
+	"discover.searchFilters.nothing": "Ништа не одговара овим филтерима",
+	"discover.searchFilters.oneYear": "Jedna godina",
+	"discover.searchFilters.range": "Opseg",
+	"discover.searchFilters.year": "Godina",
+	"discover.searchFilters.ratingRange": "Ocena",
+	"discover.searchFilters.genres": "Žanrovi",
+	"discover.searchFilters.genresNote": "Dodirni jednom za uključivanje, opet za isključivanje, opet za brisanje",
+	"discover.searchPlain.ratedRange": "ocena od {from} do {to}",
+	"discover.searchPlain.ratedUpTo": "ocena do {n}"
 }

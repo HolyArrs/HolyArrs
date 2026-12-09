@@ -40,7 +40,7 @@
 	"settings.naming.titleLanguageDefault": "Engleză (implicit)",
 	"settings.naming.showNames": "Nume pentru seriale",
 	"settings.naming.showFolder": "Model pentru dosarul serialului",
-	"settings.naming.showFolderHint": "Doar seriale noi; dosarele existente își păstrează numele",
+	"settings.naming.showFolderHint": "Îl folosesc serialele noi; Redenumirea fișierelor poate redenumi și dosarele existente",
 	"settings.naming.seasonFolders": "Un dosar pentru fiecare sezon",
 	"settings.naming.seasonPattern": "Model pentru dosarul sezonului",
 	"settings.naming.seasonPatternHint": "Trebuie să conțină {season} (Season 1) sau {season_padded} (Season 01). {title} adaugă numele serialului.",

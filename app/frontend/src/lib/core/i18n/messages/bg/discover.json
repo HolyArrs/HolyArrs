@@ -838,14 +838,18 @@
 	"discover.searchFilters.from": "От",
 	"discover.searchFilters.to": "До",
 	"discover.searchFilters.badYear": "Въведете година, напр. 1985",
-	"discover.searchFilters.rating": "Най-ниска оценка",
 	"discover.searchFilters.any": "Всякаква",
 	"discover.searchFilters.ratingNote": "Оценка в TMDB от 10, за заглавия с поне 50 гласа",
-	"discover.searchFilters.leaveOut": "Изключи",
-	"discover.searchFilters.animation": "Анимация",
 	"discover.searchFilters.anime": "Аниме",
-	"discover.searchFilters.kids": "Деца и семейство",
 	"discover.searchFilters.clear": "Изчисти",
 	"discover.searchFilters.show": "Покажи резултатите",
-	"discover.searchFilters.nothing": "Нищо не отговаря на тези филтри"
+	"discover.searchFilters.nothing": "Нищо не отговаря на тези филтри",
+	"discover.searchFilters.oneYear": "Една година",
+	"discover.searchFilters.range": "Период",
+	"discover.searchFilters.year": "Година",
+	"discover.searchFilters.ratingRange": "Оценка",
+	"discover.searchFilters.genres": "Жанрове",
+	"discover.searchFilters.genresNote": "Докосни веднъж за включване, пак за изключване, пак за изчистване",
+	"discover.searchPlain.ratedRange": "с оценка от {from} до {to}",
+	"discover.searchPlain.ratedUpTo": "с оценка до {n}"
 }

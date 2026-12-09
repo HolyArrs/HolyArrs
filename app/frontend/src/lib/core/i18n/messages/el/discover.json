@@ -838,14 +838,18 @@
 	"discover.searchFilters.from": "Από",
 	"discover.searchFilters.to": "Έως",
 	"discover.searchFilters.badYear": "Γράψτε μια χρονιά όπως 1985",
-	"discover.searchFilters.rating": "Ελάχιστη βαθμολογία",
 	"discover.searchFilters.any": "Οποιαδήποτε",
 	"discover.searchFilters.ratingNote": "Βαθμολογία TMDB στα 10, από τίτλους με τουλάχιστον 50 ψήφους",
-	"discover.searchFilters.leaveOut": "Εξαίρεση",
-	"discover.searchFilters.animation": "Κινούμενα σχέδια",
 	"discover.searchFilters.anime": "Anime",
-	"discover.searchFilters.kids": "Παιδικά και οικογενειακά",
 	"discover.searchFilters.clear": "Καθαρισμός",
 	"discover.searchFilters.show": "Εμφάνιση αποτελεσμάτων",
-	"discover.searchFilters.nothing": "Τίποτα δεν ταιριάζει σε αυτά τα φίλτρα"
+	"discover.searchFilters.nothing": "Τίποτα δεν ταιριάζει σε αυτά τα φίλτρα",
+	"discover.searchFilters.oneYear": "Ένα έτος",
+	"discover.searchFilters.range": "Εύρος",
+	"discover.searchFilters.year": "Έτος",
+	"discover.searchFilters.ratingRange": "Βαθμολογία",
+	"discover.searchFilters.genres": "Είδη",
+	"discover.searchFilters.genresNote": "Πάτα μία φορά για συμπερίληψη, ξανά για εξαίρεση, ξανά για εκκαθάριση",
+	"discover.searchPlain.ratedRange": "βαθμολογία {from} έως {to}",
+	"discover.searchPlain.ratedUpTo": "βαθμολογία έως {n}"
 }

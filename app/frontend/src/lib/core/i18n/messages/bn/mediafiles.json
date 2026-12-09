@@ -538,6 +538,9 @@
 	"mediafiles.rename.buttonOne": "১টি ফাইলের নাম বদলান",
 	"mediafiles.rename.buttonMany": "{n}টি ফাইলের নাম বদলান",
 	"mediafiles.rename.everyMatches": "প্রতিটি নাম মিলে যায়।",
+	"mediafiles.rename.showFolders": "শোয়ের ফোল্ডারগুলোরও নাম বদলান",
+	"mediafiles.rename.showFoldersHint": "প্রতিটি শোকে শো ফোল্ডারের প্যাটার্ন অনুযায়ী ফোল্ডারে সরায়",
+	"mediafiles.rename.folderMoves": "ফোল্ডার: {from} → {to}",
 	"mediafiles.showDelete.alsoIts": "এর ফাইলও মুছুন",
 	"mediafiles.showDelete.alsoTheir": "এদের ফাইলও মুছুন",
 	"mediafiles.showDelete.staysOne": "১টি ফাইল থাকে",
@@ -786,5 +789,11 @@
 	"mediafiles.bulk.relinkDone": "আবার যুক্ত হয়েছে: {n}",
 	"mediafiles.bulk.relinkFailed": "আবার যুক্ত হয়নি: {names}",
 	"mediafiles.bulk.relinkError": "আবার যুক্ত করা গেল না। আবার চেষ্টা করুন।",
-	"mediafiles.cleanup.plexLabel": "Plex-এ এগুলোতে Leaving soon লেবেল দিন"
+	"mediafiles.cleanup.plexLabel": "Plex-এ এগুলোতে Leaving soon লেবেল দিন",
+	"mediafiles.ownTitle.label": "আপনার শিরোনাম",
+	"mediafiles.ownTitle.hint": "HolyArrs-এর সব জায়গায় দেখানো হয়। খোঁজ ও অন্য অ্যাপ এখনও মূল শিরোনাম ব্যবহার করে।",
+	"mediafiles.ownTitle.original": "মূল: {name}",
+	"mediafiles.ownTitle.useOriginal": "মূল শিরোনাম ব্যবহার করুন",
+	"mediafiles.ownTitle.change": "বদলান",
+	"mediafiles.ownTitle.renameNote": "লাইব্রেরিতে থাকা ফাইলের নাম বদলায় না, যতক্ষণ না আপনি {action} ব্যবহার করেন।"
 }

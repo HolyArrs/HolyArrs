@@ -113,5 +113,9 @@
 	"settings.pickRuleEdit.device.fire_tv": "Fire TV",
 	"settings.pickRuleEdit.device.roku": "Roku",
 	"settings.pickRuleEdit.device.chromecast": "Chromecast",
-	"settings.pickRuleEdit.device.web_browser": "Browser web"
+	"settings.pickRuleEdit.device.web_browser": "Browser web",
+	"settings.pickRuleEdit.spanishVersions": "Versiuni spaniole",
+	"settings.pickRuleEdit.spanishVersionsHint": "Alege dublajele spaniole dorite: castiliană din Spania sau Latino din America Latină. O copie fără versiune în nume nu înlocuiește niciodată una aleasă. Niciuna: oricare.",
+	"settings.pickRuleEdit.spanishCast": "Castiliană (Spania)",
+	"settings.pickRuleEdit.spanishLat": "Latino"
 }

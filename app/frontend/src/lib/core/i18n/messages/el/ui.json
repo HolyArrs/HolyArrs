@@ -234,5 +234,6 @@
 	"ui.ask.turnOff": "Απενεργοποίηση",
 	"ui.ask.markFailed": "Σήμανση ως αποτυχία",
 	"ui.ask.reset": "Επαναφορά ρυθμίσεων",
-	"ui.ask.import": "Εισαγωγή"
+	"ui.ask.import": "Εισαγωγή",
+	"ui.chip.excluded": "εξαιρείται"
 }
