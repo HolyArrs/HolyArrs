@@ -107,8 +107,9 @@ func (s *Searcher) HandleFeed(ctx context.Context, r *jobs.Run) error {
 	read := 0
 	drops := newFeedDrops()
 	var showsWanted, musicWanted bool
-	musicWanted = mediafiles.KindWanted(ctx, db, "artist")
-	showsWanted = mediafiles.KindWanted(ctx, db, "show")
+	soon := s.feedSoon(ctx, now)
+	musicWanted = mediafiles.KindWanted(ctx, db, "artist", soon)
+	showsWanted = mediafiles.KindWanted(ctx, db, "show", soon)
 	prepared, _ := r.TakePrepared().(*feedPrepared)
 	if prepared != nil && (prepared.fingerprint != feedSourceFingerprint(srcs) || prepared.showsWanted != showsWanted || prepared.musicWanted != musicWanted) {
 		prepared = nil
@@ -241,7 +242,7 @@ func (s *Searcher) HandleFeed(ctx context.Context, r *jobs.Run) error {
 	}
 	ctxs := make(map[int64][]slotCtx, len(byTitle))
 	for titleID := range byTitle {
-		slots, err := mediafiles.LookingSlotsOfTitle(ctx, db, titleID, lookingStateNames())
+		slots, err := mediafiles.LookingSlotsOfTitle(ctx, db, titleID, lookingStateNames(), soon)
 		if err != nil {
 			return err
 		}
@@ -579,11 +580,12 @@ func Checks(ctx context.Context, db *sql.DB) mediafiles.Checks {
 
 // wantedTitleRefs lists one small record per active Title that still has a Slot looking, so a feed can be matched without loading every Slot. A Title's record takes a Release when any of its copies would; copies says, by Version, how each copy picks its Sources.
 func (s *Searcher) wantedTitleRefs(ctx context.Context) ([]mediafiles.TitleRef, map[int64]copySources, error) {
-	titles, err := mediafiles.TitlesLooking(ctx, s.Store.Read(), lookingStateNames())
+	soon := s.feedSoon(ctx, time.Now().UTC())
+	titles, err := mediafiles.TitlesLooking(ctx, s.Store.Read(), lookingStateNames(), soon)
 	if err != nil {
 		return nil, nil, err
 	}
-	ruleTags, err := mediafiles.LookingRuleTags(ctx, s.Store.Read(), lookingStateNames())
+	ruleTags, err := mediafiles.LookingRuleTags(ctx, s.Store.Read(), lookingStateNames(), soon)
 	if err != nil {
 		return nil, nil, err
 	}
@@ -680,6 +682,18 @@ func movieOut(t mediafiles.Title) *time.Time {
 		}
 	}
 	return first
+}
+
+// feedSoon is how far ahead a feed check looks at episodes not out yet: a
+// release posted up to the early-release grace before the air time is
+// caught, as the early check still lets it pass. With that check off, or no
+// grace, nothing not out yet is looked at ("" matches no air time).
+func (s *Searcher) feedSoon(ctx context.Context, now time.Time) string {
+	c := Checks(ctx, s.Store.Read())
+	if !c.Early || c.Grace <= 0 {
+		return ""
+	}
+	return database.FormatTime(now.Add(c.Grace))
 }
 
 // lookingStateNames is lookingStates as the strings the store compares with.

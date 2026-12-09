@@ -676,9 +676,9 @@ func CalendarEpisodes(ctx context.Context, db Reader, from, to time.Time) ([]Cal
 			}
 		default:
 			// Only the day is known: an all-day entry on it (an untimed
-			// AirDate is the day's end, never a time to show).
+			// AirDate is the day's start, never a time to show).
 			if e.AirDay == "" && it.AirDate != nil {
-				e.AirDay = it.AirDate.UTC().Add(-time.Second).Format("2006-01-02")
+				e.AirDay = it.AirDate.UTC().Format("2006-01-02")
 			}
 			d, err := time.Parse("2006-01-02", e.AirDay)
 			if err != nil {
