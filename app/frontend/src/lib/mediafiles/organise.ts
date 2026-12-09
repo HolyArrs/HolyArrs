@@ -282,7 +282,7 @@ export interface DeleteScope {
 	label?: string;
 }
 
-export const musicWords = ['artist', 'artist_sort', 'album', 'album_type', 'disc', 'track', 'track_title', 'track_artist', 'format'];
+export const musicWords = ['artist', 'artist_sort', 'album', 'album_type', 'disc', 'track', 'track_title', 'track_artist', 'format', 'medium_format'];
 
 export const showWords = ['season', 'season_padded', 'episode', 'episode_title', 'air_date', 'absolute'];
 
