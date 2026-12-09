@@ -234,5 +234,6 @@
 	"ui.ask.turnOff": "끄기",
 	"ui.ask.markFailed": "실패로 표시",
 	"ui.ask.reset": "재설정",
-	"ui.ask.import": "가져오기"
+	"ui.ask.import": "가져오기",
+	"ui.chip.excluded": "제외됨"
 }

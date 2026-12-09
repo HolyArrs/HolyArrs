@@ -27,6 +27,7 @@
 		anyPart: boolean;
 		deletedCount: number | null;
 		groupSets: boolean;
+		missingMode?: 'off' | 'on' | 'only';
 		phone: boolean;
 		view: string;
 		sizeItems: MenuItem[];
@@ -36,7 +37,7 @@
 		syncUrl: () => void;
 		onclose: () => void;
 	};
-	let { kind, sort, filter, counts, askers, series, folders, subsTitles, anyoneWatched, loaded, myId, canManage, anyPart, deletedCount, groupSets = $bindable(), phone, view, sizeItems, foot, setSort, setFilter, syncUrl, onclose }: Props = $props();
+	let { kind, sort, filter, counts, askers, series, folders, subsTitles, anyoneWatched, loaded, myId, canManage, anyPart, deletedCount, groupSets = $bindable(), missingMode = $bindable('off'), phone, view, sizeItems, foot, setSort, setFilter, syncUrl, onclose }: Props = $props();
 	const folderChoices = $derived(folders.filter((f) => kind === 'all' || f.kind === (kind === 'artist' ? 'music' : kind)).toSorted((a, b) => (a.label || a.path).localeCompare(b.label || b.path)));
 
 	// Counts stay blank until the Library has loaded, so a 0 only ever means 0.
@@ -60,6 +61,10 @@
 		{#if kind === 'movie'}
 			<span class="sf-sep" aria-hidden="true"></span>
 			{@render sfRow(t('mediafiles.sortFilter.group'), groupSets, () => { groupSets = !groupSets; syncUrl(); })}
+			{#if groupSets}
+				{@render sfRow(t('mediafiles.sortFilter.showMissing'), missingMode !== 'off', () => { missingMode = missingMode === 'off' ? 'on' : 'off'; syncUrl(); })}
+				{#if missingMode !== 'off'}{@render sfRow(t('mediafiles.sortFilter.onlyMissing'), missingMode === 'only', () => { missingMode = missingMode === 'only' ? 'on' : 'only'; syncUrl(); })}{/if}
+			{/if}
 		{/if}
 		{#if canManage && anyPart}
 			<span class="sf-sep" aria-hidden="true"></span>
@@ -82,8 +87,9 @@
 		</div>
 		<h3 class="sf-h">{t('mediafiles.select.keep')}</h3>
 		<div class="sf-chips">
-			<Chip label={t('mediafiles.sortFilter.kept')} icon="bellOn" count={loaded ? counts.kept.on : undefined} selected={filter.kept === 'on'} onclick={() => setFilter({ kept: filter.kept === 'on' ? 'any' : 'on' })} />
+			<span class="sf-kept"><Chip label={t('mediafiles.sortFilter.kept')} icon="bellOn" count={loaded ? counts.kept.on : undefined} selected={filter.kept === 'on'} onclick={() => setFilter({ kept: filter.kept === 'on' ? 'any' : 'on' })} /></span>
 			<Chip label={t('mediafiles.state.notKept')} icon="bell" count={loaded ? counts.kept.off : undefined} selected={filter.kept === 'off'} onclick={() => setFilter({ kept: filter.kept === 'off' ? 'any' : 'off' })} />
+			<Chip label={t('mediafiles.state.forLater')} icon="clock" count={loaded ? counts.kept.later : undefined} selected={filter.kept === 'later'} onclick={() => setFilter({ kept: filter.kept === 'later' ? 'any' : 'later' })} />
 		</div>
 		{#if askers.length || myId}
 			<h3 class="sf-h">{t('mediafiles.sortFilter.askedBy')}</h3>
@@ -115,6 +121,12 @@
 			<h3 class="sf-h">{t('mediafiles.watched.all')}</h3>
 			<div class="sf-chips">
 				<Chip label={t('mediafiles.watched.byAnyone')} icon="check" count={counts.watched} selected={!!filter.watched} onclick={() => setFilter({ watched: !filter.watched })} />
+			</div>
+		{/if}
+		{#if kind !== 'artist' && (counts.copies || filter.copies)}
+			<h3 class="sf-h">{t('mediafiles.copies.heading')}</h3>
+			<div class="sf-chips">
+				<Chip label={t('mediafiles.copies.moreThanOne')} icon="copy" count={counts.copies} selected={!!filter.copies} onclick={() => setFilter({ copies: !filter.copies })} />
 			</div>
 		{/if}
 		{#if (kind === 'movie' || kind === 'all') && series.length}
@@ -171,6 +183,9 @@
 	.sf-chip:not(.t-all) :global(.main)::before { content: ''; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--dot, var(--text-faint)); }
 	.sf-chip.t-missing, .sf-chip.t-file_missing { --dot: var(--warn, #d9822b); }
 	.sf-chip.t-not_out_yet { --dot: var(--text-muted); }
+	/* the Kept chip's bell is green, as the kept bells in the list are. */
+	.sf-kept { display: inline-flex; }
+	.sf-kept :global(.main svg) { color: var(--ok, #2fa36b); }
 	.sf-chip.t-better { --dot: var(--info, #409cff); }
 	.sf-chip.t-have { --dot: var(--ok, #2fa36b); }
 	/* The series list is long: it scrolls inside its own well and takes the height the Sort column leaves. */

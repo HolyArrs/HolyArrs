@@ -20,6 +20,9 @@ export interface TitleView {
 	id: number;
 	kind: string;
 	name: string;
+	/** The details source's name; custom_name says name is the user's own title. */
+	provider_name?: string;
+	custom_name?: boolean;
 	year?: number;
 	overview?: string;
 	original_language?: string;
@@ -69,6 +72,8 @@ export interface TitleView {
 	slots: SlotView[];
 	// Resolutions a show's episode files are at (Library list only).
 	resolutions?: number[];
+	// Extra copies of the title found on disk (Library list only).
+	extra_copies?: number;
 	asks?: Ask[];
 	show?: ShowInfo;
 	artist?: ArtistInfo;
@@ -342,7 +347,8 @@ export type Moment =
 	| 'artwork'
 	| 'health'
 	| 'needs_decision'
-	| 'plugin_message';
+	| 'plugin_message'
+	| 'daily_summary';
 
 export interface AlertView {
 	id: number;
@@ -430,6 +436,7 @@ export interface ReleaseView {
 	source_id: number;
 	source_name: string;
 	info_url?: string;
+	freeleech?: boolean;
 	slot_id?: number;
 	version?: string;
 	title_id?: number;
@@ -685,7 +692,14 @@ export interface DownloadRow extends DownloadView {
 	downloader_id?: number;
 	hash?: string;
 	category?: string;
+	tags?: string[];
+	/** HolyArrs started this download itself. */
+	automatic?: boolean;
 	live_key?: string;
+	/** Torrents of one Downloader seeding the same data (cross-seeds) share a group. */
+	group?: string;
+	/** A grouped row: every torrent in its group, this one included. */
+	members?: DownloadRow[];
 	// A season pack taken a few episodes at a time: the episodes switched on and how many of the pack's episodes that is.
 	pack?: PackRange;
 }
@@ -733,6 +747,8 @@ export interface Decision {
 	import_file?: string;
 	// The finished download's folder; Import files by hand opens there.
 	import_folder?: string;
+	/** A file HolyArrs did not place sits where this one goes: Replace it or Keep the one there. */
+	in_the_way?: boolean;
 	// Import again reads the download's folder right now.
 	reading?: boolean;
 }

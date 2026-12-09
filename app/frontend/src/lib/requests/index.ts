@@ -17,6 +17,7 @@ export { askTabs } from './ask-words.ts';
 export { default as AddArtistDialog } from './AddArtistDialog.svelte';
 export { default as AddMovieDialog } from './AddMovieDialog.svelte';
 export { default as AddShowDialog } from './AddShowDialog.svelte';
+export { default as SimklKeyCard } from './SimklKeyCard.svelte';
 export { default as AskArtistDialog } from './AskArtistDialog.svelte';
 export { default as AskMovieDialog } from './AskMovieDialog.svelte';
 export { default as AskShowDialog } from './AskShowDialog.svelte';

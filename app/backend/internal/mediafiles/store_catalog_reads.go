@@ -121,24 +121,31 @@ func SlotsSearchingBefore(ctx context.Context, q database.Lister, before time.Ti
 }
 
 // KindWanted says whether an active Title of the kind has a Slot looking for
-// a Release (wanted, better wanted or holding one).
-func KindWanted(ctx context.Context, q database.Querier, kind string) bool {
+// a Release (wanted, better wanted or holding one), or not out yet and
+// airing by soon (see soonSQL).
+func KindWanted(ctx context.Context, q database.Querier, kind, soon string) bool {
 	var wanted bool
-	_ = q.QueryRowContext(ctx, `SELECT EXISTS (SELECT 1 FROM slots s JOIN items i ON i.id = s.item_id JOIN titles t ON t.id = i.title_id
-		WHERE t.kind = ? AND t.state = 'active' AND s.state IN ('wanted', 'better_wanted', 'held'))`, kind).Scan(&wanted)
+	_ = q.QueryRowContext(ctx, `SELECT EXISTS (SELECT 1 FROM slots sl JOIN items i ON i.id = sl.item_id JOIN titles t ON t.id = i.title_id
+		WHERE t.kind = ? AND t.state = 'active' AND (sl.state IN ('wanted', 'better_wanted', 'held') OR `+soonSQL+`))`, kind, soon).Scan(&wanted)
 	return wanted
 }
 
-// LookingSlotsOfTitle lists a Title's Slots in one of three states, by id.
-func LookingSlotsOfTitle(ctx context.Context, q database.Lister, titleID int64, states [3]string) ([]Slot, error) {
-	return database.Select[Slot](ctx, q, "slots", `state IN (?, ?, ?) AND item_id IN (
-			SELECT id FROM items WHERE title_id = ?) ORDER BY id`, states[0], states[1], states[2], titleID)
+// soonSQL matches a Slot not out yet whose Item airs by the time given
+// (sl and i name the Slot and its Item), so a feed can catch a release
+// posted a little before the air time. An empty time matches nothing.
+const soonSQL = `(sl.state = 'not_out_yet' AND i.air_date IS NOT NULL AND i.air_date <= ?)`
+
+// LookingSlotsOfTitle lists a Title's Slots in one of three states, and its
+// Slots not out yet that air by soon (see soonSQL), by id.
+func LookingSlotsOfTitle(ctx context.Context, q database.Lister, titleID int64, states [3]string, soon string) ([]Slot, error) {
+	return database.Select[Slot](ctx, q, "slots", `id IN (SELECT sl.id FROM slots sl JOIN items i ON i.id = sl.item_id
+			WHERE i.title_id = ? AND (sl.state IN (?, ?, ?) OR `+soonSQL+`)) ORDER BY id`, titleID, states[0], states[1], states[2], soon)
 }
 
 // TitlesLooking lists the active Titles that have a Slot in one of three
 // states, by sort name.
-func TitlesLooking(ctx context.Context, q database.Lister, states [3]string) ([]Title, error) {
-	return database.Select[Title](ctx, q, "titles", titlesLookingWhere, states[0], states[1], states[2])
+func TitlesLooking(ctx context.Context, q database.Lister, states [3]string, soon string) ([]Title, error) {
+	return database.Select[Title](ctx, q, "titles", titlesLookingWhere, states[0], states[1], states[2], soon)
 }
 
 // titlesLookingWhere reads the looking Slots once, as a list of Title ids.
@@ -147,15 +154,15 @@ func TitlesLooking(ctx context.Context, q database.Lister, states [3]string) ([]
 const titlesLookingWhere = `state = 'active' AND id IN (
 		SELECT i.title_id FROM slots sl JOIN items i ON i.id = sl.item_id
 		JOIN versions v ON v.id = sl.version_id
-		WHERE sl.state IN (?, ?, ?) AND NOT ` + LookOnlySQL + `) ORDER BY sort_name, id`
+		WHERE (sl.state IN (?, ?, ?) OR ` + soonSQL + `) AND NOT ` + LookOnlySQL + `) ORDER BY sort_name, id`
 
 // LookingRuleTags maps each Title with a Slot in one of these states to the
 // tags of the Pick rules those Slots use.
-func LookingRuleTags(ctx context.Context, q database.Lister, states [3]string) (map[int64][]string, error) {
+func LookingRuleTags(ctx context.Context, q database.Lister, states [3]string, soon string) (map[int64][]string, error) {
 	rows, err := q.QueryContext(ctx, `SELECT DISTINCT i.title_id, t.value FROM slots sl
 		JOIN items i ON i.id = sl.item_id JOIN versions v ON v.id = sl.version_id
 		JOIN pick_rules p ON p.id = v.pick_rules_id, json_each(p.body, '$.tags') t
-		WHERE sl.state IN (?, ?, ?) AND t.type = 'text'`, states[0], states[1], states[2])
+		WHERE (sl.state IN (?, ?, ?) OR `+soonSQL+`) AND t.type = 'text'`, states[0], states[1], states[2], soon)
 	if err != nil {
 		return nil, err
 	}

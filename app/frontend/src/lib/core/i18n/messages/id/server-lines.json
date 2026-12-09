@@ -244,6 +244,7 @@
 	"server.discover.too-many-lookups-try-again-in": "terlalu banyak pencarian; coba lagi dalam semenit",
 	"server.discover.type-must-be-all-movies-or": "type harus all, movies, atau shows",
 	"server.discover.type-must-be-all-movies-or-2": "type harus all, movies, atau shows dan region kode negara",
+	"server.downloads.no-file-is-in-the-way": "tidak ada lagi file yang menghalangi unduhan ini; impor lagi",
 	"server.downloads.a-tracker-is-an-http-https": "tracker adalah alamat http, https, atau udp di internet (yang lokal butuh akses jaringan lokal Pengunduh): {u}",
 	"server.downloads.add-500-torrents-at-most-at": "tambahkan maksimal 500 torrent sekaligus",
 	"server.downloads.added": "Ditambahkan",
@@ -2534,5 +2535,17 @@
 	"server.migrate.the-default-languages-for-shows-are": "bahasa bawaan untuk serial kembali seperti semula",
 	"server.discover.send-an-api-key-with-the": "kirim kunci API dengan cakupan {scopemetrics}",
 	"server.requests.the-owner-has-not-turned-on-favourites": "pemilik belum menyalakan favorit di Aturan permintaan",
-	"server.requests.link-your-jellyfin-or-emby-account": "tautkan dulu akun Jellyfin atau Emby Anda"
+	"server.requests.link-your-jellyfin-or-emby-account": "tautkan dulu akun Jellyfin atau Emby Anda",
+	"server.requests.the-owner-has-not-added-a": "pemilik belum menambahkan aplikasi Trakt di Pengaturan > Daftar luar",
+	"server.requests.your-account-may-not-use-trakt": "akun Anda tidak dapat memakai Trakt di sini",
+	"server.requests.only-the-owner-signs-in-with": "Di sini hanya pemilik yang masuk ke Trakt. Masuk dengan Trakt Anda sendiri di Akun saya.",
+	"server.requests.send-key-simkl-app-client-id": "kirim {\"key\": \"<Simkl app client id>\"}",
+	"server.requests.the-owner-has-not-added-a-2": "pemilik belum menambahkan aplikasi Simkl di Pengaturan > Daftar luar",
+	"server.requests.your-account-may-not-use-simkl": "akun Anda tidak dapat memakai Simkl di sini",
+	"server.metadata.add-your-simkl-app-s-client": "tambahkan dulu client id aplikasi Simkl Anda",
+	"server.metadata.start-the-simkl-sign-in-first": "mulai dulu proses masuk ke Simkl",
+	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl mengakhiri sesi masuk; masuk lagi ke Simkl di Akun saya",
+	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl menolak client id aplikasi Simkl; periksa di Pengaturan > Daftar luar",
+	"server.metadata.simkl-is-not-answering-right-now": "Simkl sedang tidak menjawab; coba lagi sebentar lagi",
+	"server.library.renamed-the-folder-to": "Folder {old} diganti namanya menjadi {torel}"
 }

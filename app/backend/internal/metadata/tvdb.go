@@ -334,7 +334,7 @@ func (d *TVDB) Show(ctx context.Context, id string) (Show, error) {
 				ep.Absolute = 0
 			}
 			if e.Aired != nil {
-				ep.AirDate, ep.AirDay = dayEnd(*e.Aired)
+				ep.AirDate, ep.AirDay = dayStart(*e.Aired)
 			}
 			out.Episodes = append(out.Episodes, ep)
 		}

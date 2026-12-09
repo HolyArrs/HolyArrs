@@ -19,6 +19,9 @@
 		allPicked: boolean;
 		copyPicksCount: number;
 		phoneActs: MenuItem[];
+		/** The picked titles added for later (#1527), offered Download now. */
+		laterIds?: number[];
+		downloadNow?: (ids: number[]) => void;
 		moveItems: MenuItem[];
 		rulesItems: MenuItem[];
 		musicItems?: MenuItem[];
@@ -33,7 +36,7 @@
 		askDelete: (ids: number[]) => void;
 		stopSelecting: () => void;
 	};
-	let { selecting, phone, kind, busy, pickedCount, pickedIds, shownCount, allPicked, copyPicksCount, phoneActs, moveItems, rulesItems, musicItems = [], tagsItems, pickAll, setKeep, searchTitles, reviewCopies, renameTitles, relinkTitles, relinkOn = true, askDelete, stopSelecting }: Props = $props();
+	let { selecting, phone, kind, busy, pickedCount, pickedIds, shownCount, allPicked, copyPicksCount, phoneActs, moveItems, rulesItems, musicItems = [], tagsItems, pickAll, setKeep, searchTitles, laterIds = [], downloadNow, reviewCopies, renameTitles, relinkTitles, relinkOn = true, askDelete, stopSelecting }: Props = $props();
 	// Phones: the actions open as a bottom sheet with full-size rows, not a dropdown over the list and the tab bar.
 	let sheetOpen = $state(false);
 	type Act = Extract<MenuItem, { label: string; kind?: 'item' }>;
@@ -64,6 +67,7 @@
 		{#if phone}
 			<IconButton icon="more" variant="tinted" label={t('mediafiles.select.actions')} onclick={() => (sheetOpen = true)} data-testid="select-actions" />
 		{:else}
+			{#if laterIds.length && downloadNow}<Button variant="primary" size="md" icon="download" disabled={busy} onclick={() => downloadNow(laterIds)} data-testid="select-download-now">{t('mediafiles.select.downloadNow', { n: laterIds.length })}</Button>{/if}
 			<Button size="md" icon="bellOn" disabled={busy || !pickedCount} onclick={() => setKeep(pickedIds, true)}>{t('mediafiles.select.keep')}</Button>
 			<Button size="md" icon="bell" disabled={busy || !pickedCount} onclick={() => setKeep(pickedIds, false)}>{t('mediafiles.select.stopKeeping')}</Button>
 			{#if moveItems.length > 1}<Menu label={t('mediafiles.select.moveLabel')} variant="button" text={t('mediafiles.select.move')} icon="folder" items={moveItems} width={260} placement="above" portal />{/if}

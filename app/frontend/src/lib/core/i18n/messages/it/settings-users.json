@@ -140,5 +140,10 @@
 	"settings.users.showFolder": "Cartella serie",
 	"settings.users.musicFolder": "Cartella musica",
 	"settings.users.sameAsSettings": "Predefinito",
-	"settings.users.foldersHint": "Dove vengono salvate le richieste approvate di questa persona. Non lo vede mai. Predefinito usa le Regole delle richieste."
+	"settings.users.foldersHint": "Dove vengono salvate le richieste approvate di questa persona. Non lo vede mai. Predefinito usa le Regole delle richieste.",
+	"settings.users.libraryAccess": "Accesso alla libreria",
+	"settings.users.libraryAccessHint": "Se disattivato, questa persona non lo vede mai.",
+	"settings.users.accessMovies": "Film",
+	"settings.users.accessShows": "Serie TV",
+	"settings.users.accessMusic": "Musica"
 }

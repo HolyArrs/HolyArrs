@@ -290,7 +290,8 @@
 		.ui-billboard { --hero-r: 16px; height: auto; min-height: min(560px, 120vw); }
 		.content { width: 100%; padding: 64px var(--gutter) 24px; }
 		.top { left: var(--gutter); }
-		.actions :global(.ui-act.primary) { flex: 1 1 100%; }
+		/* Phones: the main button shares one row with the round buttons, as the trailer already does. */
+		.actions :global(.ui-act.primary) { flex: 1 1 0; min-width: 0; }
 		/* The buttons after the menu share one row in long languages too: they split the room and cut their words if they must. */
 		.actions :global(.ui-act:not(.primary):not(.round)) { flex: 1 1 96px; min-width: 0; padding-inline: 12px; }
 		.actions :global(.ui-act:not(.primary):not(.round) .cap) { min-width: 0; overflow: hidden; text-overflow: ellipsis; }

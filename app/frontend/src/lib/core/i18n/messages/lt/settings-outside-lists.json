@@ -95,5 +95,11 @@
 	"settings.outsideLists.traktSignOut": "Atsijungti nuo Trakt",
 	"settings.outsideLists.traktSignedIn": "Prisijungta prie Trakt",
 	"settings.outsideLists.traktSignedOut": "Atsijungta nuo Trakt",
-	"settings.outsideLists.traktClientSecretLabel": "Client secret (tik jei jūsų Trakt programėlė jį turi)"
+	"settings.outsideLists.traktClientSecretLabel": "Client secret (tik jei jūsų Trakt programėlė jį turi)",
+	"settings.outsideLists.traktOwnerOnly": "Čia prie Trakt jungiasi tik savininkas. Savo Trakt paskyra prisijunkite skiltyje <a>Mano paskyra</a>.",
+	"settings.outsideLists.simklKey": "Simkl raktas",
+	"settings.outsideLists.simklKeySaved": "Simkl raktas išsaugotas",
+	"settings.outsideLists.simklInfo": "Simkl sąrašams reikia Simkl programos, kurią sukuriate simkl.com, Client ID. Jis laikomas užšifruotas ir daugiau pilnai nerodomas.",
+	"settings.outsideLists.pasteSimklKey": "Įklijuokite savo Simkl API raktą",
+	"settings.outsideLists.replaceSimklKey": "Pakeisti Simkl raktą"
 }

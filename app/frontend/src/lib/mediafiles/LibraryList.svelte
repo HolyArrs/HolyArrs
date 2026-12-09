@@ -6,6 +6,9 @@
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
 	import Button from '#lib/ui/Button.svelte';
+	import CollectionMissing from './CollectionMissing.svelte';
+	import type { MissingParts } from './collections.ts';
+	import type { ComponentProps } from 'svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import IconButton from '#lib/ui/IconButton.svelte';
@@ -32,7 +35,8 @@
 	import { titleWatched, watchedWords } from './watched.ts';
 	import { refreshWatched, watchedNow } from './watched.svelte.ts';
 	import { emptyAdds, exceptionChip, firstOfLetter, letterOf, letters, missingEpisodes, posterStatus, type AddKind, type Kind } from './library.ts';
-	import { libraryState } from './library-state.ts';
+	import { keepLook, keepWords, libraryState } from './library-state.ts';
+	import KeepBell from './KeepBell.svelte';
 	import { partOff } from './parts.svelte.ts';
 	import { buildEntries, cell, cellTitle, colPx, drawRange, grow, heightAction, holdFocus, isProgressCol, lineTops, placeKeeper, posterCols, posterRowGuess, posterRowKey, posterExtra, posterFacts, requestedBy, RowHeights, rowCell, scoreText, shrink, tone, type Entry, type View } from './library-view.ts';
 	import { needsAttention, barOf, flipFrom, posterNote, posterYear, type PosterDetail } from './poster.ts';
@@ -52,6 +56,12 @@
 		filter: FilterState;
 		sort: { key: SortKey; dir: SortDir };
 		grouped: boolean;
+		/** Show missing (#1203): off, on (under each heading) or only (headings and their missing movies). */
+		missing?: 'off' | 'on' | 'only';
+		missingOfSet?: (seriesId: number) => MissingParts | undefined;
+		keepOf?: (seriesId: number) => boolean | undefined;
+		setKeepSet?: (seriesId: number, on: boolean) => void;
+		flow?: ComponentProps<typeof CollectionMissing>['flow'];
 		kindTitle: string;
 		q: string;
 		filtersOn: number;
@@ -87,7 +97,7 @@
 	};
 	// The empty Library's add buttons, named for the kind each one adds.
 	const addWords = $derived<Record<AddKind, string>>({ movie: tr('mediafiles.list.addMovie'), show: tr('mediafiles.list.addShow'), artist: tr('mediafiles.list.addArtist') });
-	let { titles, shown, loaded, error, view, kind, libKind, filter, sort, grouped, kindTitle, q, filtersOn, who, canManage, selecting, picked, lastOpenedId, chosenCols, density, posterSize, posterDetail, posterDates = false, seriesOfTitle, seriesName, phone, listWidth = $bindable(), cutIds = $bindable([]), gridEl = $bindable(), listEl = $bindable(), progressText, artistHref, episodeLabel, retryLoad, clearFilters, togglePick, startSelecting, setSort, searchTitles, setKeep, refreshTitle }: Props = $props();
+	let { titles, shown, loaded, error, view, kind, libKind, filter, sort, grouped, missing = 'off', missingOfSet = () => undefined, keepOf = () => undefined, setKeepSet, flow, kindTitle, q, filtersOn, who, canManage, selecting, picked, lastOpenedId, chosenCols, density, posterSize, posterDetail, posterDates = false, seriesOfTitle, seriesName, phone, listWidth = $bindable(), cutIds = $bindable([]), gridEl = $bindable(), listEl = $bindable(), progressText, artistHref, episodeLabel, retryLoad, clearFilters, togglePick, startSelecting, setSort, searchTitles, setKeep, refreshTitle }: Props = $props();
 	const kindLabel = (k: string) => tr(`mediafiles.kindCap.${k}`);
 
 	// The banner sits inset in the sheet (8px from its edge, 6px above and below).
@@ -108,15 +118,15 @@
 		return out;
 	});
 	const hiddenCols = $derived(chosenCols.length - shownCols.length);
-	// Rows: the same fit rule as Table. Chosen columns keep their order (Status and Kept are ordinary columns), each at its own width; what does not fit is cut from the end and counted in a "+N" mark.
-	const actsW = $derived(96 + (touchActs ? 48 : 0));
-	const factCols = $derived(chosenCols.filter((c) => c.id !== 'status' && c.id !== 'kept'));
+	// Rows: the same fit rule as Table. Chosen columns keep their order (Status is an ordinary column; the kept bell has its own, after the title), each at its own width; what does not fit is cut from the end and counted in a "+N" mark. The hover buttons float over the row's end, so only a slim margin is kept for them.
+	const actsW = $derived(12 + (touchActs ? 48 : 0));
+	const factCols = $derived(chosenCols.filter((c) => c.id !== 'status'));
 	const rowStatus = $derived(kind === 'all' || chosenCols.some((c) => c.id === 'status'));
-	const rowW = (c: Column) => (c.id === 'status' ? 168 : colPx(c));
+	const rowW = (c: Column) => colPx(c);
 	// All mixes kinds, so its rows show the status, and the score only while sorted by it.
 	const rowPool = $derived(kind === 'all' ? [columnsFor('movie')[0], ...factCols.filter((c) => c.id === 'score' && sort.key === 'score')] : chosenCols);
 	const rowFit = $derived.by(() => {
-		const room = listWidth - 10 - 52 - 120 - actsW - 12 * 2 - (selecting ? 28 + 12 : 0);
+		const room = listWidth - 10 - 52 - 120 - 26 - actsW - 12 * 3 - (selecting ? 28 + 12 : 0);
 		const fit = fitColumns(rowPool, room, rowW);
 		return fit.cut.length ? fitColumns(rowPool, room - 28 - 12, rowW) : fit;
 	});
@@ -132,12 +142,14 @@
 	const rowH = (k: string) => bannerHeight(bannerW, k) + ART_GAP;
 	// Music's square art packs a little tighter; the All view keeps the 2:3 columns.
 	const gridMin = $derived(posterMinFor(posterSize, kind === 'artist' ? 'artist' : 'movie'));
-	const colWidths = $derived([`${bannerW}px`, '28px', 'minmax(180px, 1fr)', ...(kind === 'all' ? [] : shownCols.map((c) => c.width))]);
+	// Banners: each column keeps its width as a floor and takes a share of any spare room in proportion to it (the title's 180px floor makes its 2fr), so the columns spread across the row together.
+	const flexWidth = (c: Column) => (/^\d+px$/.test(c.width) ? `minmax(${c.width}, ${parseInt(c.width, 10) / 90}fr)` : c.width);
+	const colWidths = $derived([`${bannerW}px`, '28px', 'minmax(180px, 2fr)', ...(kind === 'all' ? [] : shownCols.map(flexWidth))]);
 	const gridCols = $derived(colWidths.join(' '));
 	// One width for every row (header included), so columns line up.
 	const tableMin = $derived(tableMinWidth(colWidths));
 
-	const entries = $derived(buildEntries(shown, grouped, seriesOfTitle, seriesName));
+	const entries = $derived(buildEntries(shown, grouped, seriesOfTitle, seriesName, missing === 'only', (id) => { const m = missingOfSet(id); return !m || m.unread || m.parts.length > 0; }));
 	const rowEntries = $derived(entries.filter((e): e is Extract<Entry, { type: 'row' }> => e.type === 'row'));
 	/** The movie series a title is in, as its column prints it. */
 	const seriesOf = (t: TitleView) => {
@@ -326,6 +338,8 @@
 	function openLink(t: TitleView): string {
 		return t.kind === 'artist' && t.ids?.musicbrainz ? artistHref(t.ids.musicbrainz) : titleLink(t);
 	}
+	// a show's bell opens its Library settings, where its seasons and episodes are ticked.
+	const keepHref = (t: TitleView) => (t.kind === 'show' ? `${openLink(t)}${openLink(t).includes('?') ? '&' : '?'}tab=library` : undefined);
 
 	let foldOpen = $state<number | null>(null);
 	let missingOf = $state<Record<number, EpisodeView[] | 'loading' | 'error'>>({});
@@ -377,7 +391,7 @@
 					{@const p = progressOf(t)}
 					{@const ls = who === 'staff' ? libraryState(t) : null}
 					<li class="item" style:--poster-ratio={posterRatio(t.kind)} aria-setsize={shown.length} aria-posinset={range.start * cols + i + 1} data-testid="library-card" data-title-id={t.id} data-letter={letterOf(sortName(t.name))} class:selected={picked.has(t.id)} class:last-opened={lastOpenedId === t.id}>
-						<LibraryPoster title={t.name} year={posterYear(t, posterDates)} note={posterNote(t, posterDates)} href={openLink(t)} image={posterSrc(t.artwork[0], gridMin)} kind={t.kind === 'artist' ? 'artist' : t.kind === 'show' ? 'show' : 'movie'} vtName={artName(t.id)} status={ls} attention={needsAttention(ls)} bar={barOf(ls, p.have, p.total)} detail={posterDetail} extra={posterExtra(t)} facts={posterFacts(t)} score={sort.key === 'score' ? scoreText(t) : ''} kept={t.keep_up_to_date} {canManage} {selecting} selected={picked.has(t.id)} onsearch={() => searchTitles([t.id])} onkeep={(k) => setKeep([t.id], k)} seen={seenIds.has(t.id)} onseen={() => seenIds.add(t.id)} watched={titleWatched(t, watchedNow.ix)} />
+						<LibraryPoster title={t.name} year={posterYear(t, posterDates)} note={posterNote(t, posterDates)} href={openLink(t)} image={posterSrc(t.artwork[0], gridMin)} kind={t.kind === 'artist' ? 'artist' : t.kind === 'show' ? 'show' : 'movie'} vtName={artName(t.id)} status={ls} attention={needsAttention(ls)} bar={barOf(ls, p.have, p.total)} detail={posterDetail} extra={posterExtra(t)} facts={posterFacts(t)} score={sort.key === 'score' ? scoreText(t) : ''} kept={t.keep_up_to_date} keep={keepLook(t)} keepLabel={keepWords(t)} {canManage} {selecting} selected={picked.has(t.id)} onsearch={() => searchTitles([t.id])} onkeep={(k) => (t.kind === 'show' ? goto(keepHref(t) ?? openLink(t)) : setKeep([t.id], k))} seen={seenIds.has(t.id)} onseen={() => seenIds.add(t.id)} watched={titleWatched(t, watchedNow.ix)} />
 						{#if selecting}
 							<button type="button" class="pick" aria-pressed={picked.has(t.id)} aria-label={tr('mediafiles.list.select', { name: t.name })} onclick={() => togglePick(t.id)} data-testid="library-pick"><span class="pick-dot" aria-hidden="true">{#if picked.has(t.id)}<Icon name="check" size={14} stroke={3} />{/if}</span></button>
 						{/if}
@@ -393,7 +407,7 @@
 						{#if selecting}<span></span>{/if}
 						<span></span>
 						<button type="button" class="h sort" aria-label={sort.key === 'name' ? tr('mediafiles.list.sorted', { what: tr('mediafiles.list.title'), dir: tr(sort.dir === 'asc' ? 'mediafiles.list.lowHigh' : 'mediafiles.list.highLow') }) : tr('mediafiles.list.title')} aria-pressed={sort.key === 'name'} onclick={() => setSort('name')}>{tr('mediafiles.list.title')}{#if sort.key === 'name'}<span class="dir">{sort.dir === 'asc' ? '↑' : '↓'}</span>{/if}</button>
-						{#if !rowCols.length}<span></span>{/if}
+						<span></span>{#if !rowCols.length}<span></span>{/if}
 						{#each rowCols as c (c.id)}
 							{@const sk = columnSort[c.id]}
 							{#if sk && sortsFor(kind === 'all' ? 'all' : libKind).includes(sk)}
@@ -428,10 +442,13 @@
 					<div style:padding-top={virtual ? `${offsets[range.start]}px` : undefined} role="list" aria-label={tr('mediafiles.list.titlesOf', { kind: kindTitle })}>
 						{#each slice as e (e.key)}
 							{#if e.type === 'head'}
-								<div class="series-head" use:measure={e.key} data-key={e.key}>
+								<div use:measure={e.key} data-key={e.key}>
+								<div class="series-head">
 									<h2>{e.name}</h2>
 									<span>{tr('mediafiles.list.inLibraryCount', { n: e.count })}</span>
 									{#if e.id}<a href={to(`/library/collections/${e.id}`)}>{tr('mediafiles.list.openCollection')}</a>{/if}
+								</div>
+								{#if e.id && missing !== 'off'}<CollectionMissing name={e.name} info={missingOfSet(e.id)} {flow} keep={canManage ? keepOf(e.id) : undefined} onkeep={setKeepSet ? (on) => setKeepSet(e.id, on) : undefined} />{/if}
 								</div>
 							{:else}
 								{@const t = e.t}
@@ -467,15 +484,14 @@
 												<Poster src={t.artwork[0]} name={t.name} />{#if phone}<WatchedMark mark={wm} look="bar" />{/if}
 											</span>
 											<span class="lt">
-												<a href={openLink(t)} tabindex="-1" title={t.name} dir="auto">{t.name}</a>
+												<a href={openLink(t)} tabindex="-1" dir="auto">{t.name}</a>
 												{#if !phone && t.year}<small>{t.year}</small>{/if}
 												{#if phone}{@const fc = factCols[0]}<span class="lsub"><PersonText text={[rowStatus ? ls?.label : '', fc ? rowCell(t, fc, p, seriesOf(t)) : ''].filter(Boolean).join(' · ')} /></span>{/if}
 											</span>
 											{#if !phone}
-												{#if !rowCols.length}<span></span>{/if}
+												<span class="lk"><KeepBell look={keepLook(t)} label={keepWords(t)} href={keepHref(t)} /></span>{#if !rowCols.length}<span></span>{/if}
 												{#each rowCols as c (c.id)}
-													{#if c.id === 'status'}<span class="ls {ls?.tone ?? 'idle'}" title={ls?.detail ?? ls?.label} data-testid="library-status" data-state={ls?.key}><i class="dot" aria-hidden="true"></i>{ls?.label ?? '—'}</span>
-													{:else if c.id === 'kept'}<span class="lc"><span class="keep" class:on={t.keep_up_to_date} role="img" aria-label={tr(t.keep_up_to_date ? 'mediafiles.poster.kept' : 'mediafiles.poster.notKept')} title={tr(t.keep_up_to_date ? 'mediafiles.poster.kept' : 'mediafiles.poster.notKept')}><Icon name={t.keep_up_to_date ? 'bellOn' : 'bell'} size={16} /></span></span>
+													{#if c.id === 'status'}<span class="ls {ls?.tone ?? 'idle'}" class:half={ls?.half} title={ls?.detail ?? ls?.label} data-testid="library-status" data-state={ls?.key}><i class="dot" aria-hidden="true"></i>{ls?.label ?? '—'}</span>
 													{:else}<span class="lc" title={cellTitle(t, c, seriesOf(t))}><PersonText text={rowCell(t, c, p, seriesOf(t)) || '—'} /></span>{/if}
 												{/each}
 												{#if rowCut}<span></span>{/if}
@@ -494,15 +510,15 @@
 									{:else if view === 'table'}
 										<div class="row" style:--row-h="{rowH(t.kind)}px">
 											<span class="art"><BannerArt title={t} width={phone ? listWidth : bannerW} /></span>
-											<span class="state" title={tr(t.keep_up_to_date ? 'mediafiles.poster.kept' : 'mediafiles.poster.notKept')}>
+											<span class="state">
 												{#if selecting}<input type="checkbox" class="pick-box" checked={picked.has(t.id)} aria-label={tr('mediafiles.list.select', { name: t.name })} tabindex="-1" onchange={() => togglePick(t.id)} data-testid="library-pick" />
-												{:else}<span class="keep" class:on={t.keep_up_to_date} aria-label={tr(t.keep_up_to_date ? 'mediafiles.poster.kept' : 'mediafiles.poster.notKept')} role="img"><Icon name={t.keep_up_to_date ? 'bellOn' : 'bell'} size={16} /></span>{/if}
+												{:else}<KeepBell look={keepLook(t)} label={keepWords(t)} href={keepHref(t)} />{/if}
 											</span>
 											<span class="name">
-												<a href={openLink(t)} tabindex="-1" title={t.name} dir="auto">{t.name}</a>
+												<a href={openLink(t)} tabindex="-1" dir="auto">{t.name}</a>
 												<span class="sub">
 													{#if kind === 'all'}{kindLabel(t.kind)}{#if t.year} · {t.year}{/if}{#if sort.key === 'score' && !phone && scoreText(t)} · ★ {scoreText(t)}{/if}{/if}
-													{#if ls && (kind === 'all' || phone || (chosenCols.some((c) => c.id === 'status') && !shownCols.some((c) => c.id === 'status')))}<span class="ls {ls.tone}" title={ls.detail ?? ls.label} data-testid="library-status" data-state={ls.key}><i class="dot" aria-hidden="true"></i>{ls.label}</span>{/if}
+													{#if ls && (kind === 'all' || phone || (chosenCols.some((c) => c.id === 'status') && !shownCols.some((c) => c.id === 'status')))}<span class="ls {ls.tone}" class:half={ls.half} title={ls.detail ?? ls.label} data-testid="library-status" data-state={ls.key}><i class="dot" aria-hidden="true"></i>{ls.label}</span>{/if}
 												</span>
 												{#if phone}<span class="facts"><PersonText text={factCols.slice(0, 3).map((c) => (isProgressCol(c) ? `${p.have}/${p.total}` : cell(t, c, seriesOf(t)))).filter(Boolean).join(' · ')} /></span>{/if}
 											</span>
@@ -511,12 +527,10 @@
 													{#if c.id === 'status'}
 														<span class="c lstate {ls?.tone ?? 'idle'}" title={ls?.detail ?? ls?.label} data-testid="library-status" data-state={ls?.key}>
 															{#if ls}
-																<span class="ls-line ls {ls.tone}"><i class="dot" aria-hidden="true"></i><span class="ls-t">{ls.label}</span></span>
+																<span class="ls-line ls {ls.tone}" class:half={ls.half}><i class="dot" aria-hidden="true"></i><span class="ls-t">{ls.label}</span></span>
 																{#if ls.percent !== undefined}<span class="meter ls-bar" aria-hidden="true"><i style="width: {ls.percent}%"></i></span>{/if}
 															{:else}—{/if}
 														</span>
-													{:else if c.id === 'kept'}
-														<span class="c keep-c" title={tr(t.keep_up_to_date ? 'mediafiles.poster.kept' : 'mediafiles.poster.notKept')}><span class="keep" class:on={t.keep_up_to_date} role="img" aria-label={tr(t.keep_up_to_date ? 'mediafiles.poster.kept' : 'mediafiles.poster.notKept')}><Icon name={t.keep_up_to_date ? 'bellOn' : 'bell'} size={16} /></span></span>
 													{:else if isProgressCol(c)}
 														<span class="c prog">
 															<span class="meter {tone(t)}"><i style="width: {p.total ? (p.have / p.total) * 100 : 0}%"></i></span>
@@ -541,7 +555,7 @@
 										<div class="ov" class:music={t.kind === 'artist'}>
 											<a class="ov-poster" style:--poster-ratio={posterRatio(t.kind)} href={openLink(t)} tabindex="-1" aria-hidden="true"><Poster src={t.artwork[0]} name={t.name} /><WatchedMark mark={wm} /></a>
 											<div class="ov-main">
-												<h2><a href={openLink(t)} tabindex="-1" title={t.name} dir="auto">{t.name}</a>{#if t.year}<span class="yr">{t.year}</span>{/if}<span class="keep ov-keep" class:on={t.keep_up_to_date} role="img" aria-label={tr(t.keep_up_to_date ? 'mediafiles.poster.kept' : 'mediafiles.poster.notKept')} title={tr(t.keep_up_to_date ? 'mediafiles.poster.kept' : 'mediafiles.poster.notKept')}><Icon name={t.keep_up_to_date ? 'bellOn' : 'bell'} size={15} /></span></h2>
+												<h2><a href={openLink(t)} tabindex="-1" title={t.name} dir="auto">{t.name}</a>{#if t.year}<span class="yr">{t.year}</span>{/if}<span class="ov-keep"><KeepBell look={keepLook(t)} label={keepWords(t)} size={15} href={keepHref(t)} /></span></h2>
 												{#if t.kind === 'artist'}
 													{#if t.artist?.bio}<p class="ov-text ov-bio">{t.artist.bio}</p>{/if}
 												{:else}
@@ -557,8 +571,8 @@
 											</div>
 											<!-- The status leads on its own line (never cut short); under it only facts that say something. -->
 											<dl class="ov-facts">
-												{#if ls && rowStatus}<dt class="sr-only">{tr('mediafiles.col.status')}</dt><dd class="ov-state"><span class="ls {ls.tone}"><i class="dot" aria-hidden="true"></i>{ls.label}</span></dd>{/if}
-												{#each chosenCols.filter((c) => !isProgressCol(c) && c.id !== 'status' && c.id !== 'kept') as c (c.id)}{#if cell(t, c, seriesOf(t))}<dt>{c.label}</dt><dd title={personText(cell(t, c, seriesOf(t)))}><PersonText text={cell(t, c, seriesOf(t))} /></dd>{/if}{/each}
+												{#if ls && rowStatus}<dt class="sr-only">{tr('mediafiles.col.status')}</dt><dd class="ov-state"><span class="ls {ls.tone}" class:half={ls.half}><i class="dot" aria-hidden="true"></i>{ls.label}</span></dd>{/if}
+												{#each chosenCols.filter((c) => !isProgressCol(c) && c.id !== 'status') as c (c.id)}{#if cell(t, c, seriesOf(t))}<dt>{c.label}</dt><dd title={personText(cell(t, c, seriesOf(t)))}><PersonText text={cell(t, c, seriesOf(t))} /></dd>{/if}{/each}
 											</dl>
 											{#if selecting}<input type="checkbox" class="pick-box ov-pick" checked={picked.has(t.id)} aria-label={tr('mediafiles.list.select', { name: t.name })} tabindex="-1" onchange={() => togglePick(t.id)} data-testid="library-pick" />{/if}
 										</div>
@@ -605,9 +619,10 @@
 	.content { min-width: 0; }
 	.with-rail { min-width: 0; }
 	.with-rail.has-rail { display: grid; grid-template-columns: minmax(0, 1fr) 26px; gap: 12px; align-items: start; }
-	/* Rows: a ledger. 54 px a title, a small poster, the name and year, the status with its colour dot, three facts, the actions. */
-	.lh, .lr { display: grid; grid-template-columns: 52px minmax(120px, 1fr) var(--facts, 150px) var(--acts-w, 96px); align-items: center; gap: 0 12px; }
-	.rows.has-select .lh, .rows.has-select .lr { grid-template-columns: 28px 52px minmax(120px, 1fr) var(--facts, 150px) var(--acts-w, 96px); }
+	/* Rows: a ledger. 54 px a title, a small poster, the name and year, the kept bell, the status with its colour dot, three facts, the actions. */
+	.lh, .lr { display: grid; grid-template-columns: 52px minmax(120px, 1fr) 26px var(--facts, 150px) var(--acts-w, 12px); align-items: center; gap: 0 12px; }
+	.rows.has-select .lh, .rows.has-select .lr { grid-template-columns: 28px 52px minmax(120px, 1fr) 26px var(--facts, 150px) var(--acts-w, 12px); }
+	.lk { display: flex; }
 	.lsel { display: grid; place-items: center; padding-inline-start: 10px; }
 	.lr { position: relative; }
 	.lh { position: relative; height: 40px; padding-inline-end: 10px; background: color-mix(in srgb, var(--text) 3%, transparent); border-bottom: 1px solid var(--line); }
@@ -618,11 +633,10 @@
 	.lpick { display: block; margin: 0 auto; }
 	.lt { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
 	.lt a { min-width: 0; color: var(--text); font: 600 14px/1.25 var(--font-ui); text-decoration: none; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
-	.lt a:hover { text-decoration: underline; text-underline-offset: 3px; }
 	.lt small { flex: none; color: var(--text-muted); font: 500 12.5px/1 var(--font-ui); }
 	.ls { display: inline-flex; align-items: center; gap: 7px; min-width: 0; color: var(--text); font: var(--t-callout); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.ls .dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--text-faint); }
-	.ls.ok .dot { background: var(--ok); }
+	.ls.ok .dot { background: var(--ok); } /* half full while some of what is out is not there */ .ls.half .dot { background: linear-gradient(90deg, var(--ok) 50%, transparent 50%); box-shadow: inset 0 0 0 1.5px var(--ok); }
 	.ls.info .dot { background: var(--info); }
 	.ls.wait .dot { background: var(--wait); }
 	.ls.fail .dot { background: var(--fail); }
@@ -651,9 +665,8 @@
 	.h.more { position: absolute; right: 6px; top: 50%; translate: 0 -50%; padding: 3px 5px; border-radius: 6px; background: color-mix(in srgb, var(--text) 8%, transparent); letter-spacing: 0; cursor: help; }
 	/* In Rows the mark has its own 28 px track at the end of the facts. */
 	.lh .h.more { position: static; translate: none; justify-self: start; }
-	.h.num, .c.num { text-align: right; justify-self: end; }
+	/* Numbers read from the left, as in Rows, so the last column sits beside the one before it, not against the far edge. */
 	.sort { display: inline-flex; align-items: center; gap: 4px; padding: 6px 0; border: 0; background: none; cursor: pointer; }
-	.sort.num { justify-content: flex-end; }
 	.sort[aria-pressed='true'] { color: var(--text); }
 	.sort:hover { color: var(--text); }
 	.sort:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: 6px; }
@@ -679,8 +692,6 @@
 	@keyframes last-row { 0%, 65% { box-shadow: inset 2px 0 0 color-mix(in srgb, var(--text-muted) 70%, transparent); } 100% { box-shadow: inset 2px 0 0 transparent; } }
 	@keyframes last-ring { 0%, 65% { outline-color: color-mix(in srgb, var(--text-muted) 60%, transparent); } 100% { outline-color: transparent; } }
 	.state { display: grid; place-items: center; }
-	.keep { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; color: var(--text-muted); }
-	.keep.on { color: var(--ok, #2fa36b); background: color-mix(in srgb, var(--ok, #2fa36b) 14%, transparent); }
 	/* The banner is a picture set into the sheet: rounded, lit on its top edge, a short shadow under it. */
 	.art { position: relative; display: block; min-width: 0; align-self: center; --banner-r: 12px; border-radius: 12px; box-shadow: 0 1px 2px light-dark(rgb(20 24 40 / 12%), rgb(0 0 0 / 50%)), 0 10px 18px -12px light-dark(rgb(20 24 40 / 50%), rgb(0 0 0 / 90%)); transition: box-shadow var(--dur) var(--ease-out), transform var(--dur) var(--ease-out); }
 	.art::after { content: ''; position: absolute; inset: 0; z-index: 3; border-radius: inherit; box-shadow: inset 0 1px 0 rgb(255 255 255 / 16%), inset 0 0 0 1px rgb(255 255 255 / 7%); pointer-events: none; }
@@ -689,7 +700,6 @@
 	@media (prefers-reduced-motion: no-preference) { .entry:hover .art :global(img:not(.logo)) { scale: 1.02; } }
 	.name { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 	.name a { color: var(--text); font: var(--t-title3, var(--t-headline)); font-weight: 600; text-decoration: none; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
-	.name a:hover { text-decoration: underline; text-underline-offset: 3px; }
 	.sub { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--text-muted); font: var(--t-footnote); }
 	.sub:empty { display: none; }
 	.facts { color: var(--text-muted); font: var(--t-footnote); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -708,7 +718,6 @@
 	.lstate.info .ls-bar i { background: var(--info); }
 	.lstate.fail .ls-bar i { background: var(--fail); }
 	.lstate.idle .ls-bar i { background: var(--text-faint); }
-	.keep-c { display: flex; }
 	.num-t { color: var(--text-muted); font: var(--t-footnote); font-variant-numeric: tabular-nums; }
 	.acts { position: absolute; right: 10px; top: calc(var(--row-h, 100px) / 2); translate: 0 -50%; z-index: 1; display: flex; gap: 2px; padding: 4px; border-radius: 999px; background: color-mix(in srgb, var(--sheet-a) 86%, transparent); box-shadow: var(--shadow-card), inset 0 1px 0 rgb(255 255 255 / 6%); backdrop-filter: blur(8px); opacity: 0; transition: opacity var(--dur-fast) var(--ease-out); }
 	.acts:empty { display: none; }
@@ -741,7 +750,7 @@
 	.ov-prog { display: flex; align-items: center; gap: 10px; margin-top: auto; }
 	.ov .meter { flex: 0 1 280px; }
 	.ov-count { color: var(--text-muted); font: var(--t-footnote); font-variant-numeric: tabular-nums; white-space: nowrap; }
-	.ov-keep { flex: none; align-self: flex-start; width: 24px; height: 24px; }
+	.ov-keep { flex: none; align-self: flex-start; }
 	.ov-facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 12px; margin: 0; align-content: start; font: var(--t-footnote); }
 	.ov-facts dt { color: var(--text-muted); }
 	.ov-facts dd { margin: 0; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -788,8 +797,8 @@
 		.row > .art::after { display: none; } .rows.table .entry::before { left: 0; right: 0; }
 		.rows.table .row { min-height: 0; }
 		.row > .state { position: absolute; right: 20px; top: 20px; z-index: 1; }
-		.row > .state .keep { background: rgb(0 0 0 / 55%); color: #fff; }
-		.row > .state .keep.on { background: color-mix(in srgb, var(--ok, #2fa36b) 85%, #000); color: #fff; }
+		.row > .state :global(.keep) { background: rgb(0 0 0 / 55%); color: #fff; }
+		.row > .state :global(.keep.on), .row > .state :global(.keep.part) { background: color-mix(in srgb, var(--ok, #2fa36b) 85%, #000); color: #fff; }
 		.row > .art { grid-area: art; } .row > .name { grid-area: name; }
 		.row > .acts { grid-area: acts; position: static; translate: none; padding: 0; background: none; box-shadow: none; backdrop-filter: none; opacity: 1; }
 		.row > .c { display: none; }

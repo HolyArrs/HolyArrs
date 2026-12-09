@@ -140,5 +140,10 @@
 	"settings.users.showFolder": "Seriemappe",
 	"settings.users.musicFolder": "Musikkmappe",
 	"settings.users.sameAsSettings": "Standard",
-	"settings.users.foldersHint": "Hvor denne personens godkjente forespørsler lagres. De ser det aldri. Standard bruker Forespørselsregler."
+	"settings.users.foldersHint": "Hvor denne personens godkjente forespørsler lagres. De ser det aldri. Standard bruker Forespørselsregler.",
+	"settings.users.libraryAccess": "Tilgang til biblioteket",
+	"settings.users.libraryAccessHint": "Slått av ser denne personen det aldri.",
+	"settings.users.accessMovies": "Filmer",
+	"settings.users.accessShows": "Serier",
+	"settings.users.accessMusic": "Musikk"
 }

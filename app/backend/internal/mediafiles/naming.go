@@ -115,6 +115,9 @@ type NamingSettings struct {
 	// ShowGroupByLetter does the same for show folders: Shows/O/The Office/
 	// sits under O, as the sort title starts with Office.
 	ShowGroupByLetter bool `json:"show_group_by_letter"`
+	// LetterKeepArticles takes the letter of a letter folder from the name
+	// as written (T/The Matrix), not from the sort title (M/The Matrix).
+	LetterKeepArticles bool `json:"letter_keep_articles"`
 	// Colon, Illegal and RenameOnImport above are for movies; shows and
 	// music keep their own, as Sonarr, Radarr and Lidarr each do.
 	// Use For to get the settings one part names files with.
@@ -379,9 +382,18 @@ func MovieFolder(s NamingSettings, f NameFacts) string {
 func MovieGroupFolderFor(s NamingSettings, f NameFacts) string {
 	if s.GroupByLetter {
 		f = inLanguage(s, "movie", f)
-		return titleFirstIn(f.Title, f.lang)
+		return s.letterOf(f)
 	}
 	return GenreFolder(s, f.Genre)
+}
+
+// letterOf is the letter of a letter folder for a title already in the
+// naming language.
+func (s NamingSettings) letterOf(f NameFacts) string {
+	if s.LetterKeepArticles {
+		return letterOf(f.Title)
+	}
+	return titleFirstIn(f.Title, f.lang)
 }
 
 // LetterFolder is the folder a title sits in when grouped by first letter:
@@ -394,7 +406,7 @@ func LetterFolder(title string) string {
 // under the first letter when ShowGroupByLetter is on.
 func ShowFolderIn(s NamingSettings, f NameFacts) string {
 	named := inLanguage(s, "show", f)
-	if l := titleFirstIn(named.Title, named.lang); s.ShowGroupByLetter && l != "" {
+	if l := s.letterOf(named); s.ShowGroupByLetter && l != "" {
 		return l + "/" + ShowFolder(s, f)
 	}
 	return ShowFolder(s, f)
@@ -662,8 +674,12 @@ func sortTitleIn(t, lang string) string {
 func titleFirst(t string) string { return titleFirstIn(t, "") }
 
 // titleFirstIn is titleFirst for a title in lang (see sortTitleIn).
-func titleFirstIn(t, lang string) string {
-	r, _ := utf8.DecodeRuneInString(sortTitleIn(strings.TrimSpace(t), lang))
+func titleFirstIn(t, lang string) string { return letterOf(sortTitleIn(strings.TrimSpace(t), lang)) }
+
+// letterOf is the first letter of t as written: without accents, 0-9 for
+// a digit, # for anything else, "" when t is empty.
+func letterOf(t string) string {
+	r, _ := utf8.DecodeRuneInString(strings.TrimSpace(t))
 	switch {
 	case r == utf8.RuneError:
 		return ""

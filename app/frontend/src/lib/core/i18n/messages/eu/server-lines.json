@@ -239,6 +239,7 @@
 	"server.discover.too-many-lookups-try-again-in": "bilaketa gehiegi; saiatu berriro minutu bat barru",
 	"server.discover.type-must-be-all-movies-or": "type balioak all, movies edo shows izan behar du",
 	"server.discover.type-must-be-all-movies-or-2": "type balioak all, movies edo shows izan behar du, eta region herrialde-kode bat",
+	"server.downloads.no-file-is-in-the-way": "ez dago jada deskarga hau oztopatzen duen fitxategirik; inportatu berriro",
 	"server.downloads.a-tracker-is-an-http-https": "tracker bat Interneteko http, https edo udp helbide bat da (tokikoek deskarga-kudeatzailearen tokiko sarerako sarbidea behar dute): {u}",
 	"server.downloads.add-500-torrents-at-most-at": "gehitu gehienez 500 torrent aldi berean",
 	"server.downloads.added": "Gehituta",
@@ -2534,5 +2535,17 @@
 	"server.migrate.the-default-languages-for-shows-are": "telesailen hizkuntza lehenetsiak lehen bezala daude berriro",
 	"server.discover.send-an-api-key-with-the": "bidali {scopemetrics} eremuko API gako bat",
 	"server.requests.the-owner-has-not-turned-on-favourites": "jabeak ez ditu gogokoak aktibatu Eskaera-arauetan",
-	"server.requests.link-your-jellyfin-or-emby-account": "lotu lehenik zure Jellyfin edo Emby kontua"
+	"server.requests.link-your-jellyfin-or-emby-account": "lotu lehenik zure Jellyfin edo Emby kontua",
+	"server.requests.the-owner-has-not-added-a": "jabeak ez du Trakt aplikaziorik gehitu Ezarpenak > Kanpoko zerrendak atalean",
+	"server.requests.your-account-may-not-use-trakt": "zure kontuak ezin du Trakt hemen erabili",
+	"server.requests.only-the-owner-signs-in-with": "Hemen jabeak bakarrik hasten du saioa Trakt-en. Hasi saioa zure Trakt-ekin Nire kontua atalean.",
+	"server.requests.send-key-simkl-app-client-id": "bidali {\"key\": \"<Simkl app client id>\"}",
+	"server.requests.the-owner-has-not-added-a-2": "jabeak ez du Simkl aplikaziorik gehitu Ezarpenak > Kanpoko zerrendak atalean",
+	"server.requests.your-account-may-not-use-simkl": "zure kontuak ezin du Simkl hemen erabili",
+	"server.metadata.add-your-simkl-app-s-client": "gehitu lehenik zure Simkl aplikazioaren client id-a",
+	"server.metadata.start-the-simkl-sign-in-first": "hasi lehenik Simkl-en saioa",
+	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl-ek saioa amaitu du; hasi berriro saioa Simkl-en Nire kontua atalean",
+	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl-ek Simkl aplikazioaren client id-a baztertu du; egiaztatu Ezarpenak > Kanpoko zerrendak atalean",
+	"server.metadata.simkl-is-not-answering-right-now": "Simkl-ek ez du erantzuten orain; saiatu berriro laster",
+	"server.library.renamed-the-folder-to": "{old} karpetaren izena {torel} da orain"
 }

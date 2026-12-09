@@ -244,6 +244,7 @@
 	"server.discover.too-many-lookups-try-again-in": "for mange opslag. Prøv igen om et minut",
 	"server.discover.type-must-be-all-movies-or": "type skal være all, movies eller shows",
 	"server.discover.type-must-be-all-movies-or-2": "type skal være all, movies eller shows og region en landekode",
+	"server.downloads.no-file-is-in-the-way": "ingen fil står længere i vejen for denne download; importér igen",
 	"server.downloads.a-tracker-is-an-http-https": "en tracker er en http-, https- eller udp-adresse på internettet (lokale kræver Downloaderens adgang til lokalt netværk): {u}",
 	"server.downloads.add-500-torrents-at-most-at": "tilføj højst 500 torrents ad gangen",
 	"server.downloads.added": "Tilføjet",
@@ -2534,5 +2535,17 @@
 	"server.migrate.the-default-languages-for-shows-are": "standardsprogene for serier er tilbage, som de var",
 	"server.discover.send-an-api-key-with-the": "send en API-nøgle med omfanget {scopemetrics}",
 	"server.requests.the-owner-has-not-turned-on-favourites": "ejeren har ikke slået favoritter til under Anmodningsregler",
-	"server.requests.link-your-jellyfin-or-emby-account": "forbind først din Jellyfin- eller Emby-konto"
+	"server.requests.link-your-jellyfin-or-emby-account": "forbind først din Jellyfin- eller Emby-konto",
+	"server.requests.the-owner-has-not-added-a": "ejeren har ikke tilføjet en Trakt-app under Indstillinger > Lister udefra",
+	"server.requests.your-account-may-not-use-trakt": "din konto må ikke bruge Trakt her",
+	"server.requests.only-the-owner-signs-in-with": "Her logger kun ejeren ind med Trakt. Log ind med din egen Trakt under Min konto.",
+	"server.requests.send-key-simkl-app-client-id": "send {\"key\": \"<Simkl app client id>\"}",
+	"server.requests.the-owner-has-not-added-a-2": "ejeren har ikke tilføjet en Simkl-app under Indstillinger > Lister udefra",
+	"server.requests.your-account-may-not-use-simkl": "din konto må ikke bruge Simkl her",
+	"server.metadata.add-your-simkl-app-s-client": "tilføj først client id for din Simkl-app",
+	"server.metadata.start-the-simkl-sign-in-first": "start først Simkl-login",
+	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl afsluttede login; log ind med Simkl igen under Min konto",
+	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl afviste Simkl-appens client id; tjek det under Indstillinger > Lister udefra",
+	"server.metadata.simkl-is-not-answering-right-now": "Simkl svarer ikke lige nu; prøv igen om lidt",
+	"server.library.renamed-the-folder-to": "Mappen {old} omdøbt til {torel}"
 }

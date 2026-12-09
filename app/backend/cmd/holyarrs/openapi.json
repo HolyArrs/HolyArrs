@@ -614,7 +614,7 @@
             "type": "string"
           },
           "moments": {
-            "description": "Ask moments go to the staff or the people who asked; grab, downloaded, download_failed, import, rename, add, delete, health, needs_decision and subtitle go to the staff (email: staff_to).",
+            "description": "Ask moments go to the staff or the people who asked; grab, downloaded, download_failed, import, rename, add, delete, health, needs_decision, subtitle and daily_summary go to the staff (email: staff_to).",
             "items": {
               "enum": [
                 "ask_waiting",
@@ -634,7 +634,8 @@
                 "delete",
                 "health",
                 "needs_decision",
-                "subtitle"
+                "subtitle",
+                "daily_summary"
               ],
               "type": "string"
             },
@@ -746,7 +747,7 @@
             "type": "string"
           },
           "moments": {
-            "description": "Ask moments go to the staff or the people who asked; grab, downloaded, download_failed, import, rename, add, delete, health, needs_decision and subtitle go to the staff (email: staff_to).",
+            "description": "Ask moments go to the staff or the people who asked; grab, downloaded, download_failed, import, rename, add, delete, health, needs_decision, subtitle and daily_summary go to the staff (email: staff_to).",
             "items": {
               "enum": [
                 "ask_waiting",
@@ -766,7 +767,8 @@
                 "delete",
                 "health",
                 "needs_decision",
-                "subtitle"
+                "subtitle",
+                "daily_summary"
               ],
               "type": "string"
             },
@@ -866,6 +868,10 @@
             "type": "string"
           },
           "email": {
+            "type": "string"
+          },
+          "pushover_key": {
+            "description": "The person's own Pushover user key; a Pushover Alert sends their moments to it.",
             "type": "string"
           }
         },
@@ -3969,6 +3975,10 @@
             ],
             "type": "string"
           },
+          "letter_keep_articles": {
+            "description": "Letter folders use the name as written, keeping a leading The, A or An: T/The Matrix (1999)/ instead of M/ (default off).",
+            "type": "boolean"
+          },
           "multi_disc_track_pattern": {
             "description": "Track file on an album of more than one disc without disc folders; must hold {disc} and {track} (default {disc}-{track} - {track_title}).",
             "type": "string"
@@ -4965,6 +4975,14 @@
           "file_id": {
             "format": "int64",
             "type": "integer"
+          },
+          "folder_from": {
+            "description": "The show folder this file's show moves from, when show folders are renamed.",
+            "type": "string"
+          },
+          "folder_to": {
+            "description": "The show folder this file's show moves to.",
+            "type": "string"
           },
           "from": {
             "type": "string"
@@ -7060,6 +7078,10 @@
       },
       "TitleChange": {
         "properties": {
+          "custom_name": {
+            "description": "Movies and shows: the user's own title, shown everywhere instead of the details source's name (at most 200 characters, no control characters). \"\" goes back to the source's name. Searches and other apps keep using the source's name.",
+            "type": "string"
+          },
           "details_source": {
             "description": "Shows only: follow another details source; the show is found there from the ids already known and refreshed, or the change is refused.",
             "enum": [
@@ -7166,6 +7188,10 @@
             "format": "date-time",
             "type": "string"
           },
+          "custom_name": {
+            "description": "true when name is the user's own title.",
+            "type": "boolean"
+          },
           "digital_date": {
             "format": "date-time",
             "type": "string"
@@ -7231,6 +7257,10 @@
             "type": "integer"
           },
           "pick_rules_name": {
+            "type": "string"
+          },
+          "provider_name": {
+            "description": "The details source's name of the title; searches and other apps use it.",
             "type": "string"
           },
           "refreshed_at": {
@@ -14293,6 +14323,26 @@
         "x-holyarrs-scope": "read"
       }
     },
+    "/api/v1/collections/missing": {
+      "get": {
+        "description": "For up to 50 TMDB collection ids (ids=1,2,3), the released movies the Library lacks and a count of the ones not out yet. Never-add, hidden and Kid-limited titles are left out.",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "401": {
+            "description": "Not signed in"
+          }
+        },
+        "summary": "Missing movies of movie collections",
+        "x-holyarrs-part": "movies",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "read"
+      }
+    },
     "/api/v1/collections/{id}": {
       "get": {
         "description": "Returns one movie series and its current active movies, Versions and Files, including protected-copy state. For a Kid (a member with an age-rating limit), only the movies their limit allows are listed, and a series with none of them answers 404.",
@@ -14318,6 +14368,39 @@
         "x-holyarrs-part": "movies",
         "x-holyarrs-permission": "signed_in",
         "x-holyarrs-scope": "read"
+      }
+    },
+    "/api/v1/collections/{id}/keep": {
+      "put": {
+        "description": "Body {\"keep_complete\": true|false}. When on, the daily refresh adds newly released movies of the collection, kept and searched.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "404": {
+            "description": "No such collection"
+          }
+        },
+        "summary": "Keep a movie collection complete",
+        "x-holyarrs-part": "movies",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "write"
       }
     },
     "/api/v1/collections/{id}/remove": {
@@ -28308,6 +28391,16 @@
       "get": {
         "description": "Every file whose name would change.",
         "operationId": "previewRename",
+        "parameters": [
+          {
+            "description": "1 to also move each show to the folder the show folder pattern gives (off: folders keep their names).",
+            "in": "query",
+            "name": "show_folders",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "content": {
@@ -28339,6 +28432,10 @@
                   "plan_hash": {
                     "description": "The plan_hash of the preview this rename follows.",
                     "type": "string"
+                  },
+                  "show_folders": {
+                    "description": "Also rename show folders; send it with the plan_hash of a preview made with it.",
+                    "type": "boolean"
                   },
                   "title_ids": {
                     "items": {
@@ -28403,6 +28500,10 @@
             "application/json": {
               "schema": {
                 "properties": {
+                  "show_folders": {
+                    "description": "Also rename show folders; send it with the plan_hash of a preview made with it.",
+                    "type": "boolean"
+                  },
                   "title_ids": {
                     "items": {
                       "format": "int64",
@@ -30046,7 +30147,7 @@
         "x-holyarrs-scope": "read"
       },
       "put": {
-        "description": "Sets the mode and saves own keys (an empty key removes it, a left-out key stays). A mode change applies at once.",
+        "description": "Sets the mode, the extras ticked (extras: under own, a list of streaming, charts, wiki and anime to also ask the server for; true or false still mean all or none) and saves own keys (an empty key removes it, a left-out key stays). A mode change applies at once.",
         "operationId": "putMetadataSettings",
         "requestBody": {
           "content": {
@@ -36266,6 +36367,64 @@
       }
     },
     "/api/v1/titles/{id}/leftovers/{fid}": {
+      "delete": {
+        "description": "Sends one leftover copy of a title (a found video kept for a reason, not left alone) to the holding folder, where Recently deleted can restore it. The title's own files and searches are not touched.",
+        "operationId": "deleteLeftover",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "fid",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The delete plan, carried out."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No such title or file."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The file is kept (not a leftover copy, protected, look-only or hands-off), with the plan."
+          }
+        },
+        "summary": "Deletes one leftover copy",
+        "x-holyarrs-part": "title",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "write"
+      },
       "put": {
         "description": "Sets whether one leftover file is dismissed from the list.",
         "operationId": "dismissLeftover",
@@ -36715,6 +36874,14 @@
               "format": "int64",
               "type": "integer"
             }
+          },
+          {
+            "description": "1 to also move each show to the folder the show folder pattern gives (off: folders keep their names).",
+            "in": "query",
+            "name": "show_folders",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -36777,6 +36944,10 @@
                   "plan_hash": {
                     "description": "The plan_hash of the preview this rename follows.",
                     "type": "string"
+                  },
+                  "show_folders": {
+                    "description": "Also rename show folders; send it with the plan_hash of a preview made with it.",
+                    "type": "boolean"
                   }
                 },
                 "required": [

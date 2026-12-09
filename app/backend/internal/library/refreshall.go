@@ -225,6 +225,10 @@ func (s *Service) handleRefreshTitles(ctx context.Context, r *jobs.Run) error {
 		reasons[w]++
 	}
 	result := map[string]any{"refreshed": len(ids) - len(failed) - len(paused), "failed": failed, "dropped": dropped, "why": reasons}
+	if len(paused) == 0 {
+		// Keep this series complete (#1203): the series' new movies, once a day.
+		result["series_added"] = s.completeSeriesAfterRefresh(ctx, JobActor(r), 10*time.Minute)
+	}
 	if len(paused) > 0 {
 		result["paused"], result["stopped"] = len(paused), "metadata_no_access"
 		log.Printf("library: refresh paused: the metadata server refused %d lookups in a row; %d titles wait for the next run", noAccessInARow, len(paused))
@@ -676,9 +680,9 @@ func CalendarEpisodes(ctx context.Context, db Reader, from, to time.Time) ([]Cal
 			}
 		default:
 			// Only the day is known: an all-day entry on it (an untimed
-			// AirDate is the day's end, never a time to show).
+			// AirDate is the day's start, never a time to show).
 			if e.AirDay == "" && it.AirDate != nil {
-				e.AirDay = it.AirDate.UTC().Add(-time.Second).Format("2006-01-02")
+				e.AirDay = it.AirDate.UTC().Format("2006-01-02")
 			}
 			d, err := time.Parse("2006-01-02", e.AirDay)
 			if err != nil {

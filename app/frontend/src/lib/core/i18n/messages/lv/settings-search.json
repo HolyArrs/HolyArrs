@@ -23,6 +23,8 @@
 	"settings.search.refuseEarlyHint": "Visticamāk viltojumi. Izvēlies izlaidumu tos tomēr rāda ar brīdinājumu.",
 	"settings.search.refuseTiny": "Noraidīt viltojumus pēc izmēra un faila veida",
 	"settings.search.refuseTinyHint": "Pārāk mazi Izlaidumi, tukši faili, pārtraukti video un .wmv vai .asf zem HD nosaukumiem",
+	"settings.search.wrongAudio": "Noraidīt lejupielādes ar nepareizu audio",
+	"settings.search.wrongAudioHint": "Ja trūkst Versijas prasītās valodas, laidiens tiek noraidīts un meklēts vēlreiz. Celiņi bez valodas joprojām gaida pārskatīšanu.",
 	"settings.search.grace": "Stundas, cik pāragri Izlaidums drīkst būt",
 	"settings.search.graceHint": "Laika joslām. Noklusējums 24.",
 	"settings.search.floors": "Pārbaudīt failu izmērus importā",

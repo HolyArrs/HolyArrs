@@ -244,6 +244,7 @@
 	"server.discover.too-many-lookups-try-again-in": "অনেক লুকআপ; এক মিনিট পরে আবার চেষ্টা করুন",
 	"server.discover.type-must-be-all-movies-or": "type হতে হবে all, movies বা shows",
 	"server.discover.type-must-be-all-movies-or-2": "type হতে হবে all, movies বা shows এবং region একটি দেশের কোড",
+	"server.downloads.no-file-is-in-the-way": "এই ডাউনলোডের পথে আর কোনো ফাইল নেই; আবার ইমপোর্ট করুন",
 	"server.downloads.a-tracker-is-an-http-https": "একটি ট্র্যাকার ইন্টারনেটের একটি http, https বা udp ঠিকানা (লোকালগুলোর জন্য ডাউনলোডারের লোকাল নেটওয়ার্ক অ্যাক্সেস লাগে): {u}",
 	"server.downloads.add-500-torrents-at-most-at": "একবারে সর্বোচ্চ ৫০০টি টরেন্ট যোগ করুন",
 	"server.downloads.added": "যোগ হয়েছে",
@@ -2534,5 +2535,17 @@
 	"server.migrate.the-default-languages-for-shows-are": "শো-এর ডিফল্ট ভাষা আগের মতো ফিরেছে",
 	"server.discover.send-an-api-key-with-the": "{scopemetrics} স্কোপ সহ একটি API কী পাঠান",
 	"server.requests.the-owner-has-not-turned-on-favourites": "ওনার রিকোয়েস্টের নিয়মে ফেভারিট চালু করেননি",
-	"server.requests.link-your-jellyfin-or-emby-account": "আগে আপনার Jellyfin বা Emby অ্যাকাউন্ট লিংক করুন"
+	"server.requests.link-your-jellyfin-or-emby-account": "আগে আপনার Jellyfin বা Emby অ্যাকাউন্ট লিংক করুন",
+	"server.requests.the-owner-has-not-added-a": "মালিক এখনও সেটিংস > বাইরের তালিকায় কোনো Trakt অ্যাপ যোগ করেননি",
+	"server.requests.your-account-may-not-use-trakt": "আপনার অ্যাকাউন্ট এখানে Trakt ব্যবহার করতে পারবে না",
+	"server.requests.only-the-owner-signs-in-with": "এখানে শুধু মালিক Trakt-এ সাইন ইন করেন। নিজের Trakt দিয়ে আমার অ্যাকাউন্ট-এ সাইন ইন করুন।",
+	"server.requests.send-key-simkl-app-client-id": "পাঠান {\"key\": \"<Simkl app client id>\"}",
+	"server.requests.the-owner-has-not-added-a-2": "মালিক এখনও সেটিংস > বাইরের তালিকায় কোনো Simkl অ্যাপ যোগ করেননি",
+	"server.requests.your-account-may-not-use-simkl": "আপনার অ্যাকাউন্ট এখানে Simkl ব্যবহার করতে পারবে না",
+	"server.metadata.add-your-simkl-app-s-client": "আগে আপনার Simkl অ্যাপের client id যোগ করুন",
+	"server.metadata.start-the-simkl-sign-in-first": "আগে Simkl সাইন-ইন শুরু করুন",
+	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl সাইন-ইন শেষ করেছে; আমার অ্যাকাউন্ট থেকে আবার Simkl-এ সাইন ইন করুন",
+	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl অ্যাপের client id Simkl গ্রহণ করেনি; সেটিংস > বাইরের তালিকায় তা দেখে নিন",
+	"server.metadata.simkl-is-not-answering-right-now": "Simkl এখন সাড়া দিচ্ছে না; একটু পরে আবার চেষ্টা করুন",
+	"server.library.renamed-the-folder-to": "{old} ফোল্ডারের নাম বদলে {torel} করা হয়েছে"
 }

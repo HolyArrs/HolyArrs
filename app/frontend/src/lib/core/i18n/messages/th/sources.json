@@ -87,6 +87,7 @@
 	"sources.uses.feed": "รายการใหม่สุด",
 	"sources.uses.hand": "ค้นหาด้วยตัวเอง",
 	"sources.uses.none": "ไม่ได้ใช้",
+	"sources.uses.onlyIfEmpty": "เฉพาะเมื่อแหล่งอื่นไม่พบอะไร",
 	"sources.bridge.removeTitle": "ลบ {name} ไหม",
 	"sources.bridge.find": "ค้นหา {name} ในเครือข่ายของฉัน",
 	"sources.bridge.noneFound": "ไม่มี {name} ตอบกลับในเครือข่ายของคุณ",

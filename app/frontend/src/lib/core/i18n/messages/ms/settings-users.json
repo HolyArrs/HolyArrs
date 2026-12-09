@@ -140,5 +140,10 @@
 	"settings.users.showFolder": "Folder rancangan",
 	"settings.users.musicFolder": "Folder muzik",
 	"settings.users.sameAsSettings": "Lalai",
-	"settings.users.foldersHint": "Tempat permintaan diluluskan orang ini disimpan. Mereka tidak pernah melihatnya. Lalai menggunakan Peraturan permintaan."
+	"settings.users.foldersHint": "Tempat permintaan diluluskan orang ini disimpan. Mereka tidak pernah melihatnya. Lalai menggunakan Peraturan permintaan.",
+	"settings.users.libraryAccess": "Akses perpustakaan",
+	"settings.users.libraryAccessHint": "Apabila dimatikan, orang ini tidak pernah melihatnya.",
+	"settings.users.accessMovies": "Filem",
+	"settings.users.accessShows": "Rancangan TV",
+	"settings.users.accessMusic": "Muzik"
 }

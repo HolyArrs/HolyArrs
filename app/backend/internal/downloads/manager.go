@@ -414,7 +414,9 @@ func (m *Manager) engine(ctx context.Context, d domain.Downloader) (Engine, erro
 			if m.Store != nil {
 				instance = m.Store.Dir()
 			}
-			e = protectEngine(e, d, instance)
+			g := protectEngine(e, d, instance).(*guardedEngine)
+			g.keep = func(ctx context.Context, id string) string { return m.sharedKeep(ctx, g, d, []string{id})[id] }
+			e = g
 		}
 	}
 	if err != nil {

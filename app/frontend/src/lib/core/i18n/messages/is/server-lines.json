@@ -244,6 +244,7 @@
 	"server.discover.too-many-lookups-try-again-in": "of margar uppflettingar; reyndu aftur eftir mínútu",
 	"server.discover.type-must-be-all-movies-or": "type verður að vera all, movies eða shows",
 	"server.discover.type-must-be-all-movies-or-2": "type verður að vera all, movies eða shows og region landskóði",
+	"server.downloads.no-file-is-in-the-way": "engin skrá er lengur fyrir þessu niðurhali; fluttu inn aftur",
 	"server.downloads.a-tracker-is-an-http-https": "tracker er http-, https- eða udp-vistfang á internetinu (staðbundin krefjast aðgangs niðurhalarans að staðarneti): {u}",
 	"server.downloads.add-500-torrents-at-most-at": "bættu við í mesta lagi 500 torrentum í einu",
 	"server.downloads.added": "Bætt við",
@@ -2534,5 +2535,17 @@
 	"server.migrate.the-default-languages-for-shows-are": "sjálfgefnu tungumálin fyrir þætti eru komin aftur eins og þau voru",
 	"server.discover.send-an-api-key-with-the": "sendu API-lykil með umfanginu {scopemetrics}",
 	"server.requests.the-owner-has-not-turned-on-favourites": "eigandinn hefur ekki kveikt á eftirlæti í Beiðnareglum",
-	"server.requests.link-your-jellyfin-or-emby-account": "tengdu fyrst Jellyfin- eða Emby-aðganginn þinn"
+	"server.requests.link-your-jellyfin-or-emby-account": "tengdu fyrst Jellyfin- eða Emby-aðganginn þinn",
+	"server.requests.the-owner-has-not-added-a": "eigandinn hefur ekki bætt við Trakt-forriti undir Stillingar > Ytri listar",
+	"server.requests.your-account-may-not-use-trakt": "aðgangurinn þinn má ekki nota Trakt hér",
+	"server.requests.only-the-owner-signs-in-with": "Hér skráir aðeins eigandinn sig inn á Trakt. Skráðu þig inn með þínum eigin Trakt undir Aðgangurinn minn.",
+	"server.requests.send-key-simkl-app-client-id": "sendu {\"key\": \"<Simkl app client id>\"}",
+	"server.requests.the-owner-has-not-added-a-2": "eigandinn hefur ekki bætt við Simkl-forriti undir Stillingar > Ytri listar",
+	"server.requests.your-account-may-not-use-simkl": "aðgangurinn þinn má ekki nota Simkl hér",
+	"server.metadata.add-your-simkl-app-s-client": "bættu fyrst við client id Simkl-forritsins þíns",
+	"server.metadata.start-the-simkl-sign-in-first": "byrjaðu fyrst innskráningu á Simkl",
+	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl lauk innskráningunni; skráðu þig aftur inn á Simkl undir Aðgangurinn minn",
+	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl hafnaði client id Simkl-forritsins; athugaðu það undir Stillingar > Ytri listar",
+	"server.metadata.simkl-is-not-answering-right-now": "Simkl svarar ekki í augnablikinu; reyndu aftur eftir smá stund",
+	"server.library.renamed-the-folder-to": "Mappan {old} endurnefnd í {torel}"
 }

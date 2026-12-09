@@ -10,6 +10,7 @@ import (
 	"net"
 	"net/http"
 	"net/url"
+	"slices"
 	"strconv"
 	"strings"
 	"sync"
@@ -498,6 +499,7 @@ type Query struct {
 	// hand is a person's search: an id answer is topped up by a search by
 	// words, so a release the site did not tag with the id is still listed.
 	hand bool
+	pass askPass // which Sources, see ask_reserve.go
 	// drops, when set, counts the id answers a Source sent that were not
 	// for the title, by Source name.
 	drops *dropTally
@@ -514,9 +516,11 @@ type Item struct {
 	// ClaimedSeeders is the count the site gave, kept when trackers gave a different one (see realSeeders). nil: Seeders is still the site's.
 	ClaimedSeeders *int
 	Peers          *int
-	Published      time.Time
-	InfoHash       string
-	Files          int
+	// Freeleech: the site said the download does not count against the ratio.
+	Freeleech bool
+	Published time.Time
+	InfoHash  string
+	Files     int
 	// InfoURL is the release's own page on the Source; "" when it gives none.
 	InfoURL string
 	// TVDB, TMDb and IMDb are the ids the Source gives for the release's
@@ -658,8 +662,9 @@ func searchValues(q Query, caps Caps, withIDs bool) (url.Values, bool, error) {
 
 func (c *Client) searchWith(ctx context.Context, q Query, caps Caps, v url.Values) ([]Item, error) {
 	if len(q.Categories) > 0 {
-		cs := make([]string, len(q.Categories))
-		for i, n := range q.Categories {
+		cats := withSubCategories(q.Categories, caps.Categories)
+		cs := make([]string, len(cats))
+		for i, n := range cats {
 			cs[i] = strconv.Itoa(n)
 		}
 		v.Set("cat", strings.Join(cs, ","))
@@ -672,6 +677,26 @@ func (c *Client) searchWith(ctx context.Context, q Query, caps Caps, v url.Value
 		return nil, err
 	}
 	return parseItems(body, c.cfg.Protocol)
+}
+
+// withSubCategories adds to each parent category asked (2000, 5000: a whole
+// thousand) the sub-categories the Source lists under it. Some sites match
+// categories exactly, so asking only for Movies misses a release filed under
+// Movies/SD; the older apps send the whole range for the same reason.
+// Sub-categories a person chose stay as chosen.
+func withSubCategories(asked, offered []int) []int {
+	out := slices.Clone(asked)
+	for _, p := range asked {
+		if p <= 0 || p%1000 != 0 || p >= 100000 {
+			continue
+		}
+		for _, c := range offered {
+			if c > p && c < p+1000 && !slices.Contains(out, c) {
+				out = append(out, c)
+			}
+		}
+	}
+	return out
 }
 
 // Feed reads the newest releases: an rss Source's feed as it is, or a
@@ -759,6 +784,15 @@ func parseItems(body []byte, protocol string) ([]Item, error) {
 			case "peers":
 				if n, err := strconv.Atoi(a.Value); err == nil {
 					i.Peers = &n
+				}
+			case "tag":
+				// Prowlarr also names its flags as tags.
+				if strings.EqualFold(strings.TrimSpace(a.Value), "freeleech") {
+					i.Freeleech = true
+				}
+			case "downloadvolumefactor":
+				if f, err := strconv.ParseFloat(strings.TrimSpace(a.Value), 64); err == nil && f == 0 {
+					i.Freeleech = true
 				}
 			case "infohash":
 				if h := strings.ToLower(strings.TrimSpace(a.Value)); releasename.ValidInfoHash(h) {

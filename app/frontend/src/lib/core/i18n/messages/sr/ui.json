@@ -234,5 +234,6 @@
 	"ui.ask.turnOff": "Isključi",
 	"ui.ask.markFailed": "Označi kao neuspelo",
 	"ui.ask.reset": "Resetuj",
-	"ui.ask.import": "Uvezi"
+	"ui.ask.import": "Uvezi",
+	"ui.chip.excluded": "isključeno"
 }

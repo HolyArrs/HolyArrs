@@ -140,5 +140,10 @@
 	"settings.users.showFolder": "مجلد المسلسلات",
 	"settings.users.musicFolder": "مجلد الموسيقى",
 	"settings.users.sameAsSettings": "الافتراضي",
-	"settings.users.foldersHint": "مكان حفظ الطلبات المقبولة لهذا الشخص. لا يراه أبدًا. الافتراضي يستخدم قواعد الطلبات."
+	"settings.users.foldersHint": "مكان حفظ الطلبات المقبولة لهذا الشخص. لا يراه أبدًا. الافتراضي يستخدم قواعد الطلبات.",
+	"settings.users.libraryAccess": "الوصول إلى المكتبة",
+	"settings.users.libraryAccessHint": "عند إيقافه لا يراه هذا الشخص أبدًا.",
+	"settings.users.accessMovies": "الأفلام",
+	"settings.users.accessShows": "المسلسلات",
+	"settings.users.accessMusic": "الموسيقى"
 }

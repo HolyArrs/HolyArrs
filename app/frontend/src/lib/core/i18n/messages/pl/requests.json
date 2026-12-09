@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "Wiadomości wtyczek",
 	"requests.moment.plugin_message.body": "Dozwolona wtyczka wysyła wiadomość.",
+	"requests.moment.daily_summary.title": "Dzienne podsumowanie",
+	"requests.moment.daily_summary.body": "Do obsługi: co rano, co doszło i co się nie udało.",
 	"requests.words.via": "{who} przez {plugin}",
 	"requests.moment.ask_waiting.title": "Nowa prośba",
 	"requests.moment.ask_waiting.body": "Do obsługi: film, serial lub wykonawca czeka na zatwierdzenie.",
@@ -257,6 +259,8 @@
 	"requests.add.followHint": "Pokaż w moim kalendarzu.",
 	"requests.add.cancel": "Anuluj",
 	"requests.add.submit": "Dodaj do Biblioteki",
+	"requests.add.laterHint": "Dodaje do biblioteki bez pobierania. Gdy będzie miejsce, wybierz Pobierz teraz.",
+	"requests.add.later": "Dodaj na później",
 	"requests.add.submitChoose": "Dodaj i wybierz wydanie",
 	"requests.addArtist.albums": "Albumy do śledzenia",
 	"requests.addArtist.newAlbums": "Nowe albumy",
@@ -631,5 +635,7 @@
 	"requests.add.mainFolder": "Ten sam folder co kopia główna",
 	"requests.add.pickInGroup": "Grupa magazynu {group} jest ustawiona na wybór ręczny: wybierz jeden z jej folderów.",
 	"requests.add.autoGoes": "Trafi do {folder} ({group}).",
-	"requests.add.autoNone": "Żadna grupa magazynu nie ma teraz folderu z miejscem."
+	"requests.add.autoNone": "Żadna grupa magazynu nie ma teraz folderu z miejscem.",
+	"requests.lists.simkl": "Lista Simkl",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

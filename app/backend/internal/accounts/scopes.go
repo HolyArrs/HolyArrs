@@ -97,8 +97,10 @@ var RoutePerms = map[string]webserver.Perm{
 	"PUT /api/v1/downloads/{id}/edition":                webserver.PermManageLibrary,
 	"GET /api/v1/collections":                           webserver.NeedSignedIn,
 	"GET /api/v1/collections/{id}":                      webserver.NeedSignedIn,
+	"GET /api/v1/collections/missing":                   webserver.NeedSignedIn,
 	"POST /api/v1/collections/{id}/remove/preview":      webserver.PermManageLibrary,
 	"POST /api/v1/collections/{id}/remove":              webserver.PermManageLibrary,
+	"PUT /api/v1/collections/{id}/keep":                 webserver.PermManageLibrary,
 	"GET /api/v1/library/copies":                        webserver.PermManageLibrary,
 	"POST /api/v1/library/copies/search/preview":        webserver.PermManageLibrary,
 	"POST /api/v1/library/copies/search":                webserver.PermManageLibrary,
@@ -398,6 +400,9 @@ var RoutePerms = map[string]webserver.Perm{
 	"POST /api/v1/titles/{id}/leftovers/match":    webserver.PermManageLibrary,
 	"POST /api/v1/titles/{id}/leftovers/unmatch":  webserver.PermManageLibrary,
 	"PUT /api/v1/titles/{id}/leftovers/{fid}":     webserver.PermManageLibrary,
+
+	"DELETE /api/v1/titles/{id}/leftovers/{fid}": webserver.PermManageLibrary,
+
 	"POST /api/v1/titles/{id}/rescan":             webserver.PermManageLibrary,
 	"GET /api/v1/rename":                          webserver.PermManageLibrary,
 	"POST /api/v1/rename":                         webserver.PermManageLibrary,

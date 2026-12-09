@@ -140,5 +140,10 @@
 	"settings.users.showFolder": "Sarjakansio",
 	"settings.users.musicFolder": "Musiikkikansio",
 	"settings.users.sameAsSettings": "Oletus",
-	"settings.users.foldersHint": "Minne tämän henkilön hyväksytyt pyynnöt tallennetaan. Hän ei koskaan näe sitä. Oletus käyttää pyyntösääntöjä."
+	"settings.users.foldersHint": "Minne tämän henkilön hyväksytyt pyynnöt tallennetaan. Hän ei koskaan näe sitä. Oletus käyttää pyyntösääntöjä.",
+	"settings.users.libraryAccess": "Pääsy kirjastoon",
+	"settings.users.libraryAccessHint": "Pois päältä tämä henkilö ei näe sitä koskaan.",
+	"settings.users.accessMovies": "Elokuvat",
+	"settings.users.accessShows": "Sarjat",
+	"settings.users.accessMusic": "Musiikki"
 }

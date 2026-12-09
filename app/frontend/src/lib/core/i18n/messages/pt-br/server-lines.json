@@ -244,6 +244,7 @@
 	"server.discover.too-many-lookups-try-again-in": "consultas demais; tente de novo em um minuto",
 	"server.discover.type-must-be-all-movies-or": "type deve ser all, movies ou shows",
 	"server.discover.type-must-be-all-movies-or-2": "type deve ser all, movies ou shows e region um código de país",
+	"server.downloads.no-file-is-in-the-way": "nenhum arquivo bloqueia mais este download; importe de novo",
 	"server.downloads.a-tracker-is-an-http-https": "um tracker é um endereço http, https ou udp na internet (os locais exigem o acesso à rede local do gerenciador de downloads): {u}",
 	"server.downloads.add-500-torrents-at-most-at": "adicione no máximo 500 torrents de uma vez",
 	"server.downloads.added": "Adicionado",
@@ -2534,5 +2535,17 @@
 	"server.migrate.the-default-languages-for-shows-are": "os idiomas padrão das séries voltaram como estavam",
 	"server.discover.send-an-api-key-with-the": "envie uma chave de API com o escopo {scopemetrics}",
 	"server.requests.the-owner-has-not-turned-on-favourites": "o dono não ativou os favoritos em Regras de pedidos",
-	"server.requests.link-your-jellyfin-or-emby-account": "primeiro vincule sua conta do Jellyfin ou Emby"
+	"server.requests.link-your-jellyfin-or-emby-account": "primeiro vincule sua conta do Jellyfin ou Emby",
+	"server.requests.the-owner-has-not-added-a": "o dono não adicionou um app do Trakt em Configurações > Listas externas",
+	"server.requests.your-account-may-not-use-trakt": "sua conta não pode usar o Trakt aqui",
+	"server.requests.only-the-owner-signs-in-with": "Aqui só o dono entra no Trakt. Entre com o seu próprio Trakt em Minha conta.",
+	"server.requests.send-key-simkl-app-client-id": "send {\"key\": \"<Simkl app client id>\"}",
+	"server.requests.the-owner-has-not-added-a-2": "o dono não adicionou um app do Simkl em Configurações > Listas externas",
+	"server.requests.your-account-may-not-use-simkl": "sua conta não pode usar o Simkl aqui",
+	"server.metadata.add-your-simkl-app-s-client": "adicione primeiro o client id do seu app do Simkl",
+	"server.metadata.start-the-simkl-sign-in-first": "comece primeiro a entrada no Simkl",
+	"server.metadata.simkl-ended-the-sign-in-sign": "o Simkl encerrou a entrada; entre de novo no Simkl em Minha conta",
+	"server.metadata.simkl-turned-down-the-simkl-app": "o Simkl recusou o client id do app do Simkl; confira em Configurações > Listas externas",
+	"server.metadata.simkl-is-not-answering-right-now": "o Simkl não está respondendo agora; tente de novo daqui a pouco",
+	"server.library.renamed-the-folder-to": "Pasta {old} renomeada para {torel}"
 }

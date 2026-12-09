@@ -147,7 +147,7 @@ func (s *Service) relinkCandidates(ctx context.Context, t mediafiles.Title, v me
 			dirs[listed] = entries
 		}
 	}
-	want := nameWords(t.Name)
+	want, alt := nameWords(t.Name), nameWords(t.SearchName())
 	seen := 0
 	for _, e := range entries {
 		if !e.IsDir() || strings.HasPrefix(e.Name(), ".") {
@@ -176,7 +176,7 @@ func (s *Service) relinkCandidates(ctx context.Context, t mediafiles.Title, v me
 				found++
 			}
 		}
-		if found == 0 && (len(rest) > 0 || strings.TrimSpace(want) == "" || !strings.Contains(nameWords(e.Name()), want)) {
+		if found == 0 && (len(rest) > 0 || strings.TrimSpace(want) == "" || (!strings.Contains(nameWords(e.Name()), want) && !strings.Contains(nameWords(e.Name()), alt))) {
 			continue
 		}
 		if !importer.InsideReal(lf.Path, dir) {
