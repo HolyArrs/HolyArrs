@@ -1372,5 +1372,11 @@
 	"downloads.brought.keyLabel": "কী",
 	"downloads.brought.passwordLabel": "পাসওয়ার্ড",
 	"downloads.brought.save": "সংরক্ষণ",
-	"downloads.pr.traits.plays_on": "আপনার ডিভাইসে রূপান্তর লাগে"
+	"downloads.pr.traits.plays_on": "আপনার ডিভাইসে রূপান্তর লাগে",
+	"downloads.group.tip": "{n}টি ট্র্যাকারে সিড হচ্ছে",
+	"downloads.group.trackers": "ট্র্যাকার ({n})",
+	"downloads.rm.twinsStay": "অন্য {n}টি কপি ব্যবহার করা পর্যন্ত ফাইল থাকবে।",
+	"downloads.rm.removeAllCopies": "সব {n}টি কপি সরান",
+	"downloads.rm.filesKept": "ফাইল রাখা হয়েছে",
+	"downloads.rm.filesKeptBody": "অন্য {n}টি কপি এখনও সেগুলো সিড করছে।"
 }

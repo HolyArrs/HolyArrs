@@ -1372,5 +1372,11 @@
 	"downloads.brought.keyLabel": "Ključ",
 	"downloads.brought.passwordLabel": "Geslo",
 	"downloads.brought.save": "Shrani",
-	"downloads.pr.traits.plays_on": "Na tvojih napravah potrebuje pretvorbo"
+	"downloads.pr.traits.plays_on": "Na tvojih napravah potrebuje pretvorbo",
+	"downloads.group.tip": "Deli se na {n} sledilnikih",
+	"downloads.group.trackers": "Sledilniki ({n})",
+	"downloads.rm.twinsStay": "Datoteke ostanejo, dokler jih uporablja še {n} kopij.",
+	"downloads.rm.removeAllCopies": "Odstrani vse kopije ({n})",
+	"downloads.rm.filesKept": "Datoteke ohranjene",
+	"downloads.rm.filesKeptBody": "Še {n} kopij jih deli."
 }

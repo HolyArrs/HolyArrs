@@ -1372,5 +1372,11 @@
 	"downloads.brought.keyLabel": "कुंजी",
 	"downloads.brought.passwordLabel": "पासवर्ड",
 	"downloads.brought.save": "सहेजें",
-	"downloads.pr.traits.plays_on": "आपके डिवाइस पर बदलना पड़ेगा"
+	"downloads.pr.traits.plays_on": "आपके डिवाइस पर बदलना पड़ेगा",
+	"downloads.group.tip": "{n} ट्रैकरों पर सीड हो रहा है",
+	"downloads.group.trackers": "ट्रैकर ({n})",
+	"downloads.rm.twinsStay": "जब तक {n} दूसरी कॉपियाँ इन्हें इस्तेमाल करती हैं, फ़ाइलें रहेंगी।",
+	"downloads.rm.removeAllCopies": "सभी {n} कॉपियाँ हटाएँ",
+	"downloads.rm.filesKept": "फ़ाइलें रखी गईं",
+	"downloads.rm.filesKeptBody": "{n} दूसरी कॉपियाँ अब भी इन्हें सीड कर रही हैं।"
 }

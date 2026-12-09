@@ -1372,5 +1372,11 @@
 	"downloads.brought.keyLabel": "المفتاح",
 	"downloads.brought.passwordLabel": "كلمة المرور",
 	"downloads.brought.save": "حفظ",
-	"downloads.pr.traits.plays_on": "يحتاج إلى تحويل على أجهزتك"
+	"downloads.pr.traits.plays_on": "يحتاج إلى تحويل على أجهزتك",
+	"downloads.group.tip": "يُشارَك على {n} متتبعات",
+	"downloads.group.trackers": "المتتبعات ({n})",
+	"downloads.rm.twinsStay": "تبقى الملفات ما دامت {n} نسخ أخرى تستخدمها.",
+	"downloads.rm.removeAllCopies": "إزالة كل النسخ ({n})",
+	"downloads.rm.filesKept": "تم الاحتفاظ بالملفات",
+	"downloads.rm.filesKeptBody": "لا تزال {n} نسخ أخرى تشاركها."
 }

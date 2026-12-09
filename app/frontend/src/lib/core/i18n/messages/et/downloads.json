@@ -1372,5 +1372,11 @@
 	"downloads.brought.keyLabel": "Võti",
 	"downloads.brought.passwordLabel": "Parool",
 	"downloads.brought.save": "Salvesta",
-	"downloads.pr.traits.plays_on": "Vajab sinu seadmetes teisendamist"
+	"downloads.pr.traits.plays_on": "Vajab sinu seadmetes teisendamist",
+	"downloads.group.tip": "Jagatakse {n} jälgijas",
+	"downloads.group.trackers": "Jälgijad ({n})",
+	"downloads.rm.twinsStay": "Failid jäävad, kuni {n} muud koopiat neid kasutavad.",
+	"downloads.rm.removeAllCopies": "Eemalda kõik {n} koopiat",
+	"downloads.rm.filesKept": "Failid jäeti alles",
+	"downloads.rm.filesKeptBody": "{n} muud koopiat jagavad neid veel."
 }

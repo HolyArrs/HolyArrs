@@ -1372,5 +1372,11 @@
 	"downloads.brought.keyLabel": "Κλειδί",
 	"downloads.brought.passwordLabel": "Κωδικός",
 	"downloads.brought.save": "Αποθήκευση",
-	"downloads.pr.traits.plays_on": "Χρειάζεται μετατροπή στις συσκευές σας"
+	"downloads.pr.traits.plays_on": "Χρειάζεται μετατροπή στις συσκευές σας",
+	"downloads.group.tip": "Διαμοιράζεται σε {n} trackers",
+	"downloads.group.trackers": "Trackers ({n})",
+	"downloads.rm.twinsStay": "Τα αρχεία μένουν όσο τα χρησιμοποιούν {n} άλλα αντίγραφα.",
+	"downloads.rm.removeAllCopies": "Αφαίρεση και των {n} αντιγράφων",
+	"downloads.rm.filesKept": "Τα αρχεία κρατήθηκαν",
+	"downloads.rm.filesKeptBody": "{n} άλλα αντίγραφα τα διαμοιράζουν ακόμα."
 }

@@ -129,3 +129,12 @@ func SameOrUnder(p, folder string) bool {
 	return ok
 }
 
+// PathKey is p in a form two spellings of one place share: no trailing
+// separator and, for a Windows path, lower case with forward slashes.
+func PathKey(p string) string {
+	p = strings.TrimRight(strings.TrimSpace(p), `/\`)
+	if windowsPath(p) {
+		return strings.ToLower(strings.ReplaceAll(p, `\`, "/"))
+	}
+	return p
+}

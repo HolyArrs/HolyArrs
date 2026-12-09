@@ -1372,5 +1372,11 @@
 	"downloads.brought.keyLabel": "Kľúč",
 	"downloads.brought.passwordLabel": "Heslo",
 	"downloads.brought.save": "Uložiť",
-	"downloads.pr.traits.plays_on": "Na vašich zariadeniach treba prevádzať"
+	"downloads.pr.traits.plays_on": "Na vašich zariadeniach treba prevádzať",
+	"downloads.group.tip": "Zdieľa sa na {n} trackeroch",
+	"downloads.group.trackers": "Trackery ({n})",
+	"downloads.rm.twinsStay": "Súbory zostanú, kým ich používa ďalších {n} kópií.",
+	"downloads.rm.removeAllCopies": "Odstrániť všetky kópie ({n})",
+	"downloads.rm.filesKept": "Súbory ponechané",
+	"downloads.rm.filesKeptBody": "Ďalších {n} kópií ich stále zdieľa."
 }

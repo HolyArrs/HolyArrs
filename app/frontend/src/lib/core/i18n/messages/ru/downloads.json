@@ -1372,5 +1372,11 @@
 	"downloads.brought.keyLabel": "Ключ",
 	"downloads.brought.passwordLabel": "Пароль",
 	"downloads.brought.save": "Сохранить",
-	"downloads.pr.traits.plays_on": "Нужна перекодировка на ваших устройствах"
+	"downloads.pr.traits.plays_on": "Нужна перекодировка на ваших устройствах",
+	"downloads.group.tip": "Раздаётся на {n} трекерах",
+	"downloads.group.trackers": "Трекеры ({n})",
+	"downloads.rm.twinsStay": "Файлы останутся, пока их используют ещё {n} копий.",
+	"downloads.rm.removeAllCopies": "Удалить все копии ({n})",
+	"downloads.rm.filesKept": "Файлы сохранены",
+	"downloads.rm.filesKeptBody": "Ещё {n} копий продолжают их раздавать."
 }

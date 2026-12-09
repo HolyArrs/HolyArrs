@@ -1372,5 +1372,11 @@
 	"downloads.brought.keyLabel": "Anahtar",
 	"downloads.brought.passwordLabel": "Parola",
 	"downloads.brought.save": "Kaydet",
-	"downloads.pr.traits.plays_on": "Cihazlarınızda dönüştürme gerekir"
+	"downloads.pr.traits.plays_on": "Cihazlarınızda dönüştürme gerekir",
+	"downloads.group.tip": "{n} izleyicide paylaşılıyor",
+	"downloads.group.trackers": "İzleyiciler ({n})",
+	"downloads.rm.twinsStay": "Dosyalar, {n} diğer kopya kullandıkça kalır.",
+	"downloads.rm.removeAllCopies": "{n} kopyanın hepsini kaldır",
+	"downloads.rm.filesKept": "Dosyalar tutuldu",
+	"downloads.rm.filesKeptBody": "{n} diğer kopya hâlâ paylaşıyor."
 }

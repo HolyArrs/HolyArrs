@@ -1372,5 +1372,11 @@
 	"downloads.brought.keyLabel": "Кључ",
 	"downloads.brought.passwordLabel": "Лозинка",
 	"downloads.brought.save": "Сачувај",
-	"downloads.pr.traits.plays_on": "Треба претварање на вашим уређајима"
+	"downloads.pr.traits.plays_on": "Треба претварање на вашим уређајима",
+	"downloads.group.tip": "Дели се на {n} трекера",
+	"downloads.group.trackers": "Трекери ({n})",
+	"downloads.rm.twinsStay": "Датотеке остају док их користи још {n} копија.",
+	"downloads.rm.removeAllCopies": "Уклони све копије ({n})",
+	"downloads.rm.filesKept": "Датотеке задржане",
+	"downloads.rm.filesKeptBody": "Још {n} копија их дели."
 }

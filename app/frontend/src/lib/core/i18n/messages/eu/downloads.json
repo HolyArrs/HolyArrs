@@ -1372,5 +1372,11 @@
 	"downloads.brought.keyLabel": "Gakoa",
 	"downloads.brought.passwordLabel": "Pasahitza",
 	"downloads.brought.save": "Gorde",
-	"downloads.pr.traits.plays_on": "Zure gailuetan bihurtu behar da"
+	"downloads.pr.traits.plays_on": "Zure gailuetan bihurtu behar da",
+	"downloads.group.tip": "{n} trackerretan partekatzen",
+	"downloads.group.trackers": "Trackerrak ({n})",
+	"downloads.rm.twinsStay": "Fitxategiak geratuko dira beste {n} kopiak erabiltzen dituzten bitartean.",
+	"downloads.rm.removeAllCopies": "Kendu {n} kopiak",
+	"downloads.rm.filesKept": "Fitxategiak gorde dira",
+	"downloads.rm.filesKeptBody": "Beste {n} kopiak oraindik partekatzen dituzte."
 }

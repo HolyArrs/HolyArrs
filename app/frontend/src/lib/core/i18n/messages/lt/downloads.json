@@ -1372,5 +1372,11 @@
 	"downloads.brought.keyLabel": "Raktas",
 	"downloads.brought.passwordLabel": "Slaptažodis",
 	"downloads.brought.save": "Išsaugoti",
-	"downloads.pr.traits.plays_on": "Jūsų įrenginiuose reikia konvertuoti"
+	"downloads.pr.traits.plays_on": "Jūsų įrenginiuose reikia konvertuoti",
+	"downloads.group.tip": "Dalijamasi {n} sekikliuose",
+	"downloads.group.trackers": "Sekikliai ({n})",
+	"downloads.rm.twinsStay": "Failai liks, kol juos naudoja dar {n} kopijos.",
+	"downloads.rm.removeAllCopies": "Pašalinti visas kopijas ({n})",
+	"downloads.rm.filesKept": "Failai palikti",
+	"downloads.rm.filesKeptBody": "Dar {n} kopijos juos dalija."
 }

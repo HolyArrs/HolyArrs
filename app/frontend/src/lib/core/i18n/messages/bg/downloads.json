@@ -1372,5 +1372,11 @@
 	"downloads.brought.keyLabel": "Ключ",
 	"downloads.brought.passwordLabel": "Парола",
 	"downloads.brought.save": "Запази",
-	"downloads.pr.traits.plays_on": "Трябва преобразуване на вашите устройства"
+	"downloads.pr.traits.plays_on": "Трябва преобразуване на вашите устройства",
+	"downloads.group.tip": "Споделя се в {n} тракера",
+	"downloads.group.trackers": "Тракери ({n})",
+	"downloads.rm.twinsStay": "Файловете остават, докато {n} други копия ги ползват.",
+	"downloads.rm.removeAllCopies": "Премахни всички {n} копия",
+	"downloads.rm.filesKept": "Файловете са запазени",
+	"downloads.rm.filesKeptBody": "{n} други копия още ги споделят."
 }

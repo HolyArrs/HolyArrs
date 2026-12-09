@@ -1372,5 +1372,11 @@
 	"downloads.brought.keyLabel": "Key",
 	"downloads.brought.passwordLabel": "Password",
 	"downloads.brought.save": "I-save",
-	"downloads.pr.traits.plays_on": "Kailangang i-convert sa mga device mo"
+	"downloads.pr.traits.plays_on": "Kailangang i-convert sa mga device mo",
+	"downloads.group.tip": "Nagse-seed sa {n} tracker",
+	"downloads.group.trackers": "Mga tracker ({n})",
+	"downloads.rm.twinsStay": "Mananatili ang mga file habang ginagamit pa ng {n} ibang kopya.",
+	"downloads.rm.removeAllCopies": "Alisin ang lahat ng {n} kopya",
+	"downloads.rm.filesKept": "Itinabi ang mga file",
+	"downloads.rm.filesKeptBody": "May {n} ibang kopya pang nagse-seed sa mga ito."
 }

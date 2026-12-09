@@ -151,7 +151,7 @@ A torrent whose import was refused goes the same way once seeding is over, with 
 
 **Also delete its files** deletes the downloaded files too. HolyArrs keeps them when your Library folder is inside the download (or the download is inside your Library), when the download is a whole save folder, or when another torrent in the same app uses the same files. Every removal shows in History.
 
-A cross-seed twin in a second torrent app is not detected, so leave **Also delete its files** off if you cross-seed between apps.
+Any removal works this way, by hand or on its own: while another torrent in the same app (a cross-seed) still uses the files, they stay and History says why. Remove every copy at once to delete them. On the Downloads page, cross-seeds of the same files show as one row with a ×2 (or more) mark; its details list each tracker's torrent. A cross-seed twin in a second torrent app is not detected, so leave **Also delete its files** off if you cross-seed between apps.
 
 This choice needs **HolyArrs can change this Downloader** on.
 

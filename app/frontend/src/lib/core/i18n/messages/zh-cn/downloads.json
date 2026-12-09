@@ -1372,5 +1372,11 @@
 	"downloads.brought.keyLabel": "密钥",
 	"downloads.brought.passwordLabel": "密码",
 	"downloads.brought.save": "保存",
-	"downloads.pr.traits.plays_on": "需要在你的设备上转码"
+	"downloads.pr.traits.plays_on": "需要在你的设备上转码",
+	"downloads.group.tip": "正在 {n} 个 Tracker 上做种",
+	"downloads.group.trackers": "Tracker（{n}）",
+	"downloads.rm.twinsStay": "还有 {n} 个副本在使用，文件会保留。",
+	"downloads.rm.removeAllCopies": "移除全部 {n} 个副本",
+	"downloads.rm.filesKept": "已保留文件",
+	"downloads.rm.filesKeptBody": "还有 {n} 个副本在做种。"
 }

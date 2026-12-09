@@ -1372,5 +1372,11 @@
 	"downloads.brought.keyLabel": "Avain",
 	"downloads.brought.passwordLabel": "Salasana",
 	"downloads.brought.save": "Tallenna",
-	"downloads.pr.traits.plays_on": "Vaatii muuntamisen laitteillasi"
+	"downloads.pr.traits.plays_on": "Vaatii muuntamisen laitteillasi",
+	"downloads.group.tip": "Jaetaan {n} trackerissa",
+	"downloads.group.trackers": "Trackerit ({n})",
+	"downloads.rm.twinsStay": "Tiedostot jäävät, kun {n} muuta kopiota käyttää niitä.",
+	"downloads.rm.removeAllCopies": "Poista kaikki {n} kopiota",
+	"downloads.rm.filesKept": "Tiedostot säilytettiin",
+	"downloads.rm.filesKeptBody": "{n} muuta kopiota jakaa niitä yhä."
 }

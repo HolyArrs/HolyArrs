@@ -1372,5 +1372,11 @@
 	"downloads.brought.keyLabel": "Chiave",
 	"downloads.brought.passwordLabel": "Password",
 	"downloads.brought.save": "Salva",
-	"downloads.pr.traits.plays_on": "Da convertire sui tuoi dispositivi"
+	"downloads.pr.traits.plays_on": "Da convertire sui tuoi dispositivi",
+	"downloads.group.tip": "In condivisione su {n} tracker",
+	"downloads.group.trackers": "Tracker ({n})",
+	"downloads.rm.twinsStay": "I file restano finché altre {n} copie li usano.",
+	"downloads.rm.removeAllCopies": "Rimuovi tutte le {n} copie",
+	"downloads.rm.filesKept": "File conservati",
+	"downloads.rm.filesKeptBody": "Altre {n} copie li condividono ancora."
 }

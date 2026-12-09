@@ -1372,5 +1372,11 @@
 	"downloads.brought.keyLabel": "Chave",
 	"downloads.brought.passwordLabel": "Senha",
 	"downloads.brought.save": "Salvar",
-	"downloads.pr.traits.plays_on": "Precisa converter nos seus aparelhos"
+	"downloads.pr.traits.plays_on": "Precisa converter nos seus aparelhos",
+	"downloads.group.tip": "Semeando em {n} trackers",
+	"downloads.group.trackers": "Trackers ({n})",
+	"downloads.rm.twinsStay": "Os arquivos ficam enquanto {n} outras cópias os usarem.",
+	"downloads.rm.removeAllCopies": "Remover as {n} cópias",
+	"downloads.rm.filesKept": "Arquivos mantidos",
+	"downloads.rm.filesKeptBody": "{n} outras cópias ainda os semeiam."
 }

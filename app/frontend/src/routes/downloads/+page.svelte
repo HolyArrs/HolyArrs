@@ -12,6 +12,7 @@
 	import { live } from '#lib/core/live.svelte.ts';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import { type Decision, type DownloadRow } from '#lib/core/types.ts';
+	import { expand, groupRows } from '#lib/downloads/groups.ts';
 	type ClientHealth = { id: number; name: string; health: 'ok' | 'slow' | 'offline' | 'waiting' | 'checking' | 'degraded' | (string & {}); stale?: boolean; seen_at?: string };
 	type ViewAnswer = { downloads: DownloadRow[]; totals?: { speed: number; up_speed: number }; clients?: ClientHealth[]; outside_total?: number; outside_rest?: Rest; next_cursor?: string; boot?: string; revs?: Record<string, number> };
 	import { session } from '#lib/core/session.svelte.ts';
@@ -120,7 +121,7 @@
 		heldTimer = setTimeout(() => (held = null), 60_000);
 	}
 	const baseRows = $derived([
-		...rows.map((r) => (showsReview(r, decisionsByDownload.has(r.id)) ? { ...r, phase: 'needs_a_decision', label: t('downloads.status.review') } : r)),
+		...groupRows(rows).map((r) => (showsReview(r, decisionsByDownload.has(r.id)) ? { ...r, phase: 'needs_a_decision', label: t('downloads.status.review') } : r)),
 		...decisions.items.filter((d) => !(d.download_id && rowIds.has(d.download_id))).map(decisionRow)
 	]);
 	const allRows = $derived(held && openId === held.id && !baseRows.some((r) => r.id === held!.id) ? [...baseRows, held] : baseRows);
@@ -361,8 +362,8 @@
 	function askRemove(r: DownloadRow, withFiles = false) {
 		askRemoveMany([r], withFiles);
 	}
-	function askRemoveMany(rows: DownloadRow[], withFiles = false) {
-		const ok = rows.filter(mayRemove);
+	function askRemoveMany(picked: DownloadRow[], withFiles = false) {
+		const ok = expand(picked).filter(mayRemove);
 		if (!ok.length) {
 			toasts.push(t('downloads.page.cantRemove'), 'info', { body: t('downloads.list.notFromHere') });
 			return;
@@ -378,6 +379,15 @@
 		removeError = '';
 		removeOpen = true;
 	}
+	// Cross-seeds of the targets that stay: their files stay while they still use them.
+	const twinsLeft = $derived.by(() => {
+		const keys = new Set(targets.filter((r) => r.group && r.downloader_id).map((r) => `${r.downloader_id}|${r.group}`));
+		const ids = new Set(targets.map((r) => r.id));
+		return keys.size ? rows.filter((r) => r.group && keys.has(`${r.downloader_id}|${r.group}`) && !ids.has(r.id) && mayRemove(r)) : [];
+	});
+	function removeAllCopies() {
+		targets = [...targets, ...twinsLeft];
+	}
 	async function remove(e: SubmitEvent) {
 		e.preventDefault();
 		const list = targets.filter((r) => !blocked.includes(r));
@@ -389,12 +399,15 @@
 		const failed = new Set<DownloadRow>();
 		// Removed in HolyArrs, but the Downloader refused: said at once, and HolyArrs asks it again.
 		const notes: string[] = [];
+		const left = choice.delete_files ? twinsLeft.length : 0;
+		let kept = 0;
 		try {
 			// Client items go in one call per Downloader; HolyArrs' own each through HolyArrs.
 			const outsideRows = list.filter((r) => r.client_item);
 			for (const [id, rows] of byClient(outsideRows)) {
 				try {
-					await api.post(`/downloaders/${id}/bulk`, { action: 'remove', hashes: rows.map((r) => r.hash), delete_files: choice.delete_files });
+					const res = await api.post<{ files_kept?: unknown[] }>(`/downloaders/${id}/bulk`, { action: 'remove', hashes: rows.map((r) => r.hash), delete_files: choice.delete_files });
+					kept += res?.files_kept?.length ?? 0;
 				} catch (err) {
 					bad.push(message(err));
 					rows.forEach((r) => failed.add(r));
@@ -403,7 +416,8 @@
 			// Usenet client items have no torrent bulk call: one call each.
 			for (const r of outsideRows.filter((x) => x.protocol && x.protocol !== 'torrent' && x.downloader_id && x.hash)) {
 				try {
-					await api.post(`/downloaders/${r.downloader_id}/items/${encodeURIComponent(r.hash!)}/remove`, { delete_files: choice.delete_files });
+					const res = await api.post<{ files_kept?: unknown[] }>(`/downloaders/${r.downloader_id}/items/${encodeURIComponent(r.hash!)}/remove`, { delete_files: choice.delete_files });
+					kept += res?.files_kept?.length ?? 0;
 				} catch (err) {
 					bad.push(`${who(r)}: ${message(err)}`);
 					failed.add(r);
@@ -427,6 +441,7 @@
 				const searching = one && choice.turn_down && choice.search_again;
 				toasts.push(list.length > 1 ? t('downloads.page.nRemoved', { count: list.length }) : t('downloads.page.removed'), 'ok', searching ? { body: t('downloads.page.nextRelease') } : {});
 				if (notes.length) toasts.push(t('downloads.rm.clientRefused'), 'fail', { body: notes.join(' · ') });
+				if (kept || left) toasts.push(t('downloads.rm.filesKept'), 'info', { body: t('downloads.rm.filesKeptBody', { n: left || kept }) });
 			}
 			await load();
 		} finally {
@@ -483,13 +498,14 @@
 	let steerOpen = $state(false);
 	let steerMode = $state<SteerMode>('seed');
 	let steerRows = $state<DownloadRow[]>([]);
-	function steer(rows: DownloadRow[], mode: SteerMode) {
-		steerRows = rows;
+	function steer(picked: DownloadRow[], mode: SteerMode) {
+		steerRows = expand(picked);
 		steerMode = mode;
 		steerOpen = true;
 	}
 	// A selection action: one call per torrent Downloader for every row it holds.
-	async function bulk(list: DownloadRow[], action: BulkAction) {
+	async function bulk(picked: DownloadRow[], action: BulkAction) {
+		const list = expand(picked);
 		const groups = byClient(list);
 		const left = list.length - [...groups.values()].reduce((n, g) => n + g.length, 0);
 		if (!groups.size) {
@@ -636,6 +652,10 @@
 				<input type="checkbox" bind:checked={choice.delete_files} data-testid="dl-remove-files" />
 				<span><b>{t('downloads.page.alsoDelete')}</b><br /><span class="hint" data-testid="dl-remove-files-hint">{choice.delete_files ? removeFilesWords(targets) + (targets.some((r) => doneInLibrary(r)) ? ' ' + t('downloads.rm.libraryStays') : '') : t('downloads.page.offKeeps', { name: target?.downloader || t('downloads.rm.theDownloader') })}</span></span>
 			</label>
+			{/if}
+			{#if choice.delete_files && twinsLeft.length}
+			<p class="hint" data-testid="dl-remove-twins">{t('downloads.rm.twinsStay', { n: twinsLeft.length })}</p>
+			<div><Button onclick={removeAllCopies} data-testid="dl-remove-all-copies">{t('downloads.rm.removeAllCopies', { n: twinsLeft.length + targets.length })}</Button></div>
 			{/if}
 			{#if target && !target.client_item && !doneInLibrary(target)}
 			<label class="checkline">

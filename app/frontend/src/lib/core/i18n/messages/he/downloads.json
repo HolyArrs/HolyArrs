@@ -1372,5 +1372,11 @@
 	"downloads.brought.keyLabel": "מפתח",
 	"downloads.brought.passwordLabel": "סיסמה",
 	"downloads.brought.save": "שמירה",
-	"downloads.pr.traits.plays_on": "דורש המרה במכשירים שלך"
+	"downloads.pr.traits.plays_on": "דורש המרה במכשירים שלך",
+	"downloads.group.tip": "משותף ב־{n} טרקרים",
+	"downloads.group.trackers": "טרקרים ({n})",
+	"downloads.rm.twinsStay": "הקבצים נשארים כל עוד {n} עותקים אחרים משתמשים בהם.",
+	"downloads.rm.removeAllCopies": "הסר את כל {n} העותקים",
+	"downloads.rm.filesKept": "הקבצים נשמרו",
+	"downloads.rm.filesKeptBody": "{n} עותקים אחרים עדיין משתפים אותם."
 }

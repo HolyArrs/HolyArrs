@@ -1372,5 +1372,11 @@
 	"downloads.brought.keyLabel": "Nyckel",
 	"downloads.brought.passwordLabel": "Lösenord",
 	"downloads.brought.save": "Spara",
-	"downloads.pr.traits.plays_on": "Måste konverteras på dina enheter"
+	"downloads.pr.traits.plays_on": "Måste konverteras på dina enheter",
+	"downloads.group.tip": "Seedas på {n} trackers",
+	"downloads.group.trackers": "Trackers ({n})",
+	"downloads.rm.twinsStay": "Filerna stannar så länge {n} andra kopior använder dem.",
+	"downloads.rm.removeAllCopies": "Ta bort alla {n} kopior",
+	"downloads.rm.filesKept": "Filer behölls",
+	"downloads.rm.filesKeptBody": "{n} andra kopior seedar dem fortfarande."
 }

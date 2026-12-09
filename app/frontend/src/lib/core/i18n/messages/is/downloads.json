@@ -1372,5 +1372,11 @@
 	"downloads.brought.keyLabel": "Lykill",
 	"downloads.brought.passwordLabel": "Lykilorð",
 	"downloads.brought.save": "Vista",
-	"downloads.pr.traits.plays_on": "Þarf að umbreyta á tækjunum þínum"
+	"downloads.pr.traits.plays_on": "Þarf að umbreyta á tækjunum þínum",
+	"downloads.group.tip": "Deilt á {n} rekjurum",
+	"downloads.group.trackers": "Rekjarar ({n})",
+	"downloads.rm.twinsStay": "Skrárnar haldast á meðan {n} önnur afrit nota þær.",
+	"downloads.rm.removeAllCopies": "Fjarlægja öll {n} afritin",
+	"downloads.rm.filesKept": "Skrám haldið",
+	"downloads.rm.filesKeptBody": "{n} önnur afrit deila þeim enn."
 }

@@ -1372,5 +1372,11 @@
 	"downloads.brought.keyLabel": "Khóa",
 	"downloads.brought.passwordLabel": "Mật khẩu",
 	"downloads.brought.save": "Lưu",
-	"downloads.pr.traits.plays_on": "Cần chuyển đổi trên thiết bị của bạn"
+	"downloads.pr.traits.plays_on": "Cần chuyển đổi trên thiết bị của bạn",
+	"downloads.group.tip": "Đang chia sẻ trên {n} tracker",
+	"downloads.group.trackers": "Tracker ({n})",
+	"downloads.rm.twinsStay": "Tệp được giữ khi còn {n} bản sao khác dùng chúng.",
+	"downloads.rm.removeAllCopies": "Gỡ cả {n} bản sao",
+	"downloads.rm.filesKept": "Đã giữ tệp",
+	"downloads.rm.filesKeptBody": "{n} bản sao khác vẫn đang chia sẻ chúng."
 }

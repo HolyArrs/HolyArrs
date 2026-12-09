@@ -1372,5 +1372,11 @@
 	"downloads.brought.keyLabel": "Cheie",
 	"downloads.brought.passwordLabel": "Parolă",
 	"downloads.brought.save": "Salvează",
-	"downloads.pr.traits.plays_on": "Trebuie convertit pe dispozitivele tale"
+	"downloads.pr.traits.plays_on": "Trebuie convertit pe dispozitivele tale",
+	"downloads.group.tip": "Se partajează pe {n} trackere",
+	"downloads.group.trackers": "Trackere ({n})",
+	"downloads.rm.twinsStay": "Fișierele rămân cât timp le folosesc alte {n} copii.",
+	"downloads.rm.removeAllCopies": "Elimină toate cele {n} copii",
+	"downloads.rm.filesKept": "Fișiere păstrate",
+	"downloads.rm.filesKeptBody": "Alte {n} copii încă le partajează."
 }

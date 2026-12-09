@@ -686,6 +686,10 @@ export interface DownloadRow extends DownloadView {
 	hash?: string;
 	category?: string;
 	live_key?: string;
+	/** Torrents of one Downloader seeding the same data (cross-seeds) share a group. */
+	group?: string;
+	/** A grouped row: every torrent in its group, this one included. */
+	members?: DownloadRow[];
 	// A season pack taken a few episodes at a time: the episodes switched on and how many of the pack's episodes that is.
 	pack?: PackRange;
 }

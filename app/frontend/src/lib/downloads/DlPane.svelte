@@ -181,6 +181,12 @@
 			<span class="big" class:square={r.kind === 'artist'} data-testid="dl-big-poster"><Poster src={poster(r, titles)} name={titlesReady ? r.title || r.name.replace(/[._]+/g, ' ') : ''} /></span>
 			<div class="xb">
 				{#key tab}<div class="tview" role="tabpanel" id="dlv-{r.id}" aria-labelledby="dlt-{r.id}-{tab}"><DlTabsView {r} tab={tab} {pane} {importOf} {watch} {mayEdit} /></div>{/key}
+				{#if r.members}
+				<section class="grp" data-testid="dl-group-list">
+					<h3>{t('downloads.group.trackers', { n: r.members.length })}</h3>
+					<ul>{#each r.members as m (m.id)}<li><span class="gn" title={m.name}>{m.tracker || m.downloader}</span><span class="gs">{statusWord(m)}</span>{#if !watch}<Menu label={t('downloads.row.actionsFor', { name: who(m) })} icon="more" width={210} items={paneMenu(m)} />{/if}</li>{/each}</ul>
+				</section>
+				{/if}
 				{#if ds.length && !watch}<div class="dp"><DecisionPanel items={ds} compact {ondone} {onsearch} /></div>{/if}
 			</div>
 		</div>
@@ -202,6 +208,12 @@
 	.big.square { height: 72px; --poster-ratio: 1; }
 	.big :global(.poster) { border-radius: 6px; }
 	.dp { margin-top: 10px; }
+	.grp { margin-top: 10px; }
+	.grp h3 { margin: 0 0 4px; font: var(--t-footnote); font-weight: 600; }
+	.grp ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+	.grp li { display: flex; align-items: center; gap: 8px; min-width: 0; font: var(--t-footnote); }
+	.gn { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	.gs { color: var(--text-muted); }
 	.xt { display: grid; gap: 2px; margin: 0; min-width: 0; font: var(--t-footnote); }
 	.xt b { font-weight: 600; overflow-wrap: anywhere; }
 	.xt span { color: var(--text-muted); font-variant-numeric: tabular-nums; }

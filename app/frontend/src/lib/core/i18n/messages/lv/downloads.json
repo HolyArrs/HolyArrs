@@ -1372,5 +1372,11 @@
 	"downloads.brought.keyLabel": "Atslēga",
 	"downloads.brought.passwordLabel": "Parole",
 	"downloads.brought.save": "Saglabāt",
-	"downloads.pr.traits.plays_on": "Jūsu ierīcēs jāpārveido"
+	"downloads.pr.traits.plays_on": "Jūsu ierīcēs jāpārveido",
+	"downloads.group.tip": "Kopīgo {n} trakeros",
+	"downloads.group.trackers": "Trakeri ({n})",
+	"downloads.rm.twinsStay": "Faili paliek, kamēr tos izmanto vēl {n} kopijas.",
+	"downloads.rm.removeAllCopies": "Noņemt visas kopijas ({n})",
+	"downloads.rm.filesKept": "Faili paturēti",
+	"downloads.rm.filesKeptBody": "Vēl {n} kopijas tos kopīgo."
 }

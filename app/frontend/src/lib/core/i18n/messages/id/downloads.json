@@ -1372,5 +1372,11 @@
 	"downloads.brought.keyLabel": "Kunci",
 	"downloads.brought.passwordLabel": "Kata sandi",
 	"downloads.brought.save": "Simpan",
-	"downloads.pr.traits.plays_on": "Perlu dikonversi di perangkat Anda"
+	"downloads.pr.traits.plays_on": "Perlu dikonversi di perangkat Anda",
+	"downloads.group.tip": "Seeding di {n} tracker",
+	"downloads.group.trackers": "Tracker ({n})",
+	"downloads.rm.twinsStay": "File tetap ada selama {n} salinan lain masih memakainya.",
+	"downloads.rm.removeAllCopies": "Hapus semua {n} salinan",
+	"downloads.rm.filesKept": "File disimpan",
+	"downloads.rm.filesKeptBody": "{n} salinan lain masih men-seed-nya."
 }

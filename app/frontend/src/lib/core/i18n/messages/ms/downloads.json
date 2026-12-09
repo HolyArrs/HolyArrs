@@ -1372,5 +1372,11 @@
 	"downloads.brought.keyLabel": "Kunci",
 	"downloads.brought.passwordLabel": "Kata laluan",
 	"downloads.brought.save": "Simpan",
-	"downloads.pr.traits.plays_on": "Perlu ditukar pada peranti anda"
+	"downloads.pr.traits.plays_on": "Perlu ditukar pada peranti anda",
+	"downloads.group.tip": "Menyemai di {n} penjejak",
+	"downloads.group.trackers": "Penjejak ({n})",
+	"downloads.rm.twinsStay": "Fail kekal selagi {n} salinan lain masih menggunakannya.",
+	"downloads.rm.removeAllCopies": "Buang semua {n} salinan",
+	"downloads.rm.filesKept": "Fail disimpan",
+	"downloads.rm.filesKeptBody": "{n} salinan lain masih menyemainya."
 }

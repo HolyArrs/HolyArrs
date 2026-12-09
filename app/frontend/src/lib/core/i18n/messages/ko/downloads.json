@@ -1372,5 +1372,11 @@
 	"downloads.brought.keyLabel": "키",
 	"downloads.brought.passwordLabel": "비밀번호",
 	"downloads.brought.save": "저장",
-	"downloads.pr.traits.plays_on": "내 기기에서 변환 필요"
+	"downloads.pr.traits.plays_on": "내 기기에서 변환 필요",
+	"downloads.group.tip": "{n}개 트래커에서 시드 중",
+	"downloads.group.trackers": "트래커 ({n})",
+	"downloads.rm.twinsStay": "다른 사본 {n}개가 사용하는 동안 파일은 남습니다.",
+	"downloads.rm.removeAllCopies": "사본 {n}개 모두 제거",
+	"downloads.rm.filesKept": "파일 유지됨",
+	"downloads.rm.filesKeptBody": "다른 사본 {n}개가 아직 시드하고 있습니다."
 }

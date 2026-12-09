@@ -1372,5 +1372,11 @@
 	"downloads.brought.keyLabel": "キー",
 	"downloads.brought.passwordLabel": "パスワード",
 	"downloads.brought.save": "保存",
-	"downloads.pr.traits.plays_on": "お使いのデバイスでは変換が必要"
+	"downloads.pr.traits.plays_on": "お使いのデバイスでは変換が必要",
+	"downloads.group.tip": "{n} 個のトラッカーでシード中",
+	"downloads.group.trackers": "トラッカー ({n})",
+	"downloads.rm.twinsStay": "ほかの {n} 件のコピーが使う間、ファイルは残ります。",
+	"downloads.rm.removeAllCopies": "{n} 件すべて削除",
+	"downloads.rm.filesKept": "ファイルを残しました",
+	"downloads.rm.filesKeptBody": "ほかの {n} 件のコピーがまだシードしています。"
 }

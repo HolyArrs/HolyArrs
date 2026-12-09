@@ -1372,5 +1372,11 @@
 	"downloads.brought.keyLabel": "விசை",
 	"downloads.brought.passwordLabel": "கடவுச்சொல்",
 	"downloads.brought.save": "சேமி",
-	"downloads.pr.traits.plays_on": "உங்கள் சாதனங்களில் மாற்ற வேண்டும்"
+	"downloads.pr.traits.plays_on": "உங்கள் சாதனங்களில் மாற்ற வேண்டும்",
+	"downloads.group.tip": "{n} டிராக்கர்களில் பகிரப்படுகிறது",
+	"downloads.group.trackers": "டிராக்கர்கள் ({n})",
+	"downloads.rm.twinsStay": "மற்ற {n} நகல்கள் பயன்படுத்தும் வரை கோப்புகள் இருக்கும்.",
+	"downloads.rm.removeAllCopies": "அனைத்து {n} நகல்களையும் அகற்று",
+	"downloads.rm.filesKept": "கோப்புகள் வைக்கப்பட்டன",
+	"downloads.rm.filesKeptBody": "மற்ற {n} நகல்கள் இன்னும் பகிர்கின்றன."
 }

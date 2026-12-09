@@ -1372,5 +1372,11 @@
 	"downloads.brought.keyLabel": "Clau",
 	"downloads.brought.passwordLabel": "Contrasenya",
 	"downloads.brought.save": "Desa",
-	"downloads.pr.traits.plays_on": "Cal convertir-lo als teus dispositius"
+	"downloads.pr.traits.plays_on": "Cal convertir-lo als teus dispositius",
+	"downloads.group.tip": "Compartint a {n} trackers",
+	"downloads.group.trackers": "Trackers ({n})",
+	"downloads.rm.twinsStay": "Els fitxers es queden mentre {n} còpies més els facin servir.",
+	"downloads.rm.removeAllCopies": "Elimina totes les còpies ({n})",
+	"downloads.rm.filesKept": "Fitxers conservats",
+	"downloads.rm.filesKeptBody": "{n} còpies més encara els comparteixen."
 }

@@ -1372,5 +1372,11 @@
 	"downloads.brought.keyLabel": "Nøgle",
 	"downloads.brought.passwordLabel": "Adgangskode",
 	"downloads.brought.save": "Gem",
-	"downloads.pr.traits.plays_on": "Skal konverteres på dine enheder"
+	"downloads.pr.traits.plays_on": "Skal konverteres på dine enheder",
+	"downloads.group.tip": "Seeder på {n} trackere",
+	"downloads.group.trackers": "Trackere ({n})",
+	"downloads.rm.twinsStay": "Filerne bliver, så længe {n} andre kopier bruger dem.",
+	"downloads.rm.removeAllCopies": "Fjern alle {n} kopier",
+	"downloads.rm.filesKept": "Filer beholdt",
+	"downloads.rm.filesKeptBody": "{n} andre kopier seeder dem stadig."
 }

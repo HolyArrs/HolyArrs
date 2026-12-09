@@ -1372,5 +1372,11 @@
 	"downloads.brought.keyLabel": "คีย์",
 	"downloads.brought.passwordLabel": "รหัสผ่าน",
 	"downloads.brought.save": "บันทึก",
-	"downloads.pr.traits.plays_on": "ต้องแปลงบนอุปกรณ์ของคุณ"
+	"downloads.pr.traits.plays_on": "ต้องแปลงบนอุปกรณ์ของคุณ",
+	"downloads.group.tip": "กำลังแชร์บน {n} แทรกเกอร์",
+	"downloads.group.trackers": "แทรกเกอร์ ({n})",
+	"downloads.rm.twinsStay": "ไฟล์จะอยู่ต่อตราบที่อีก {n} สำเนายังใช้อยู่",
+	"downloads.rm.removeAllCopies": "ลบทั้ง {n} สำเนา",
+	"downloads.rm.filesKept": "เก็บไฟล์ไว้แล้ว",
+	"downloads.rm.filesKeptBody": "อีก {n} สำเนายังแชร์ไฟล์อยู่"
 }

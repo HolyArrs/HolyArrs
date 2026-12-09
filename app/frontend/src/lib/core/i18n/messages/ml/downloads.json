@@ -1372,5 +1372,11 @@
 	"downloads.brought.keyLabel": "കീ",
 	"downloads.brought.passwordLabel": "പാസ്‌വേഡ്",
 	"downloads.brought.save": "സേവ് ചെയ്യുക",
-	"downloads.pr.traits.plays_on": "നിങ്ങളുടെ ഉപകരണങ്ങളിൽ കൺവേർട്ട് ചെയ്യണം"
+	"downloads.pr.traits.plays_on": "നിങ്ങളുടെ ഉപകരണങ്ങളിൽ കൺവേർട്ട് ചെയ്യണം",
+	"downloads.group.tip": "{n} ട്രാക്കറുകളിൽ സീഡ് ചെയ്യുന്നു",
+	"downloads.group.trackers": "ട്രാക്കറുകൾ ({n})",
+	"downloads.rm.twinsStay": "മറ്റ് {n} പകർപ്പുകൾ ഉപയോഗിക്കുന്നിടത്തോളം ഫയലുകൾ നിലനിൽക്കും.",
+	"downloads.rm.removeAllCopies": "എല്ലാ {n} പകർപ്പുകളും നീക്കുക",
+	"downloads.rm.filesKept": "ഫയലുകൾ സൂക്ഷിച്ചു",
+	"downloads.rm.filesKeptBody": "മറ്റ് {n} പകർപ്പുകൾ ഇപ്പോഴും സീഡ് ചെയ്യുന്നു."
 }

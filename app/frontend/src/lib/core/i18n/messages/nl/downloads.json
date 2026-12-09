@@ -1372,5 +1372,11 @@
 	"downloads.brought.keyLabel": "Sleutel",
 	"downloads.brought.passwordLabel": "Wachtwoord",
 	"downloads.brought.save": "Opslaan",
-	"downloads.pr.traits.plays_on": "Moet worden omgezet op je apparaten"
+	"downloads.pr.traits.plays_on": "Moet worden omgezet op je apparaten",
+	"downloads.group.tip": "Wordt gedeeld op {n} trackers",
+	"downloads.group.trackers": "Trackers ({n})",
+	"downloads.rm.twinsStay": "De bestanden blijven zolang {n} andere kopieën ze gebruiken.",
+	"downloads.rm.removeAllCopies": "Alle {n} kopieën verwijderen",
+	"downloads.rm.filesKept": "Bestanden bewaard",
+	"downloads.rm.filesKeptBody": "{n} andere kopieën delen ze nog."
 }

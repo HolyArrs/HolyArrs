@@ -1372,5 +1372,11 @@
 	"downloads.brought.keyLabel": "Kulcs",
 	"downloads.brought.passwordLabel": "Jelszó",
 	"downloads.brought.save": "Mentés",
-	"downloads.pr.traits.plays_on": "Át kell alakítani az eszközeiden"
+	"downloads.pr.traits.plays_on": "Át kell alakítani az eszközeiden",
+	"downloads.group.tip": "{n} trackeren megosztva",
+	"downloads.group.trackers": "Trackerek ({n})",
+	"downloads.rm.twinsStay": "A fájlok maradnak, amíg {n} másik példány használja őket.",
+	"downloads.rm.removeAllCopies": "Mind a {n} példány eltávolítása",
+	"downloads.rm.filesKept": "Fájlok megtartva",
+	"downloads.rm.filesKeptBody": "{n} másik példány még megosztja őket."
 }

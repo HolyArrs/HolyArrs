@@ -1372,5 +1372,11 @@
 	"downloads.brought.keyLabel": "Ключ",
 	"downloads.brought.passwordLabel": "Пароль",
 	"downloads.brought.save": "Зберегти",
-	"downloads.pr.traits.plays_on": "Потрібне перекодування на ваших пристроях"
+	"downloads.pr.traits.plays_on": "Потрібне перекодування на ваших пристроях",
+	"downloads.group.tip": "Роздається на {n} трекерах",
+	"downloads.group.trackers": "Трекери ({n})",
+	"downloads.rm.twinsStay": "Файли залишаться, поки їх використовують ще {n} копій.",
+	"downloads.rm.removeAllCopies": "Вилучити всі копії ({n})",
+	"downloads.rm.filesKept": "Файли збережено",
+	"downloads.rm.filesKeptBody": "Ще {n} копій досі їх роздають."
 }

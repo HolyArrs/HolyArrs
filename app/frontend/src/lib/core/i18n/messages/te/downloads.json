@@ -1372,5 +1372,11 @@
 	"downloads.brought.keyLabel": "కీ",
 	"downloads.brought.passwordLabel": "పాస్‌వర్డ్",
 	"downloads.brought.save": "సేవ్ చేయండి",
-	"downloads.pr.traits.plays_on": "మీ పరికరాల్లో కన్వర్ట్ చేయాలి"
+	"downloads.pr.traits.plays_on": "మీ పరికరాల్లో కన్వర్ట్ చేయాలి",
+	"downloads.group.tip": "{n} ట్రాకర్లలో సీడ్ అవుతోంది",
+	"downloads.group.trackers": "ట్రాకర్లు ({n})",
+	"downloads.rm.twinsStay": "మరో {n} కాపీలు వాడుతున్నంత వరకు ఫైళ్లు ఉంటాయి.",
+	"downloads.rm.removeAllCopies": "మొత్తం {n} కాపీలను తీసివేయి",
+	"downloads.rm.filesKept": "ఫైళ్లు ఉంచబడ్డాయి",
+	"downloads.rm.filesKeptBody": "మరో {n} కాపీలు ఇంకా వాటిని సీడ్ చేస్తున్నాయి."
 }
