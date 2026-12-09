@@ -25090,6 +25090,84 @@
         "x-holyarrs-scope": "write"
       }
     },
+    "/api/v1/my/simkl": {
+      "delete": {
+        "responses": {},
+        "summary": "",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "write"
+      },
+      "get": {
+        "responses": {},
+        "summary": "",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "read"
+      },
+      "post": {
+        "responses": {},
+        "summary": "",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "write"
+      },
+      "put": {
+        "responses": {},
+        "summary": "",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "write"
+      }
+    },
+    "/api/v1/my/simkl/check": {
+      "post": {
+        "responses": {},
+        "summary": "",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "write"
+      }
+    },
+    "/api/v1/my/trakt": {
+      "delete": {
+        "responses": {},
+        "summary": "",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "write"
+      },
+      "get": {
+        "responses": {},
+        "summary": "",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "read"
+      },
+      "post": {
+        "responses": {},
+        "summary": "",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "write"
+      },
+      "put": {
+        "responses": {},
+        "summary": "",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "write"
+      }
+    },
+    "/api/v1/my/trakt/check": {
+      "post": {
+        "responses": {},
+        "summary": "",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "write"
+      }
+    },
     "/api/v1/my/views": {
       "get": {
         "description": "The Library and Calendar views I picked last, kept on my account so every device opens on them. The same picks come with Who am I.",
@@ -31223,6 +31301,22 @@
         },
         "summary": "Save the side files setting",
         "x-holyarrs-part": "media",
+        "x-holyarrs-permission": "settings",
+        "x-holyarrs-scope": "write"
+      }
+    },
+    "/api/v1/settings/simkl-key": {
+      "get": {
+        "responses": {},
+        "summary": "",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "settings",
+        "x-holyarrs-scope": "admin"
+      },
+      "put": {
+        "responses": {},
+        "summary": "",
+        "x-holyarrs-part": "core",
         "x-holyarrs-permission": "settings",
         "x-holyarrs-scope": "write"
       }
