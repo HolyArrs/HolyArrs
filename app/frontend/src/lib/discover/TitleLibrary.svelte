@@ -9,7 +9,7 @@
 	import TitleTags from './TitleTags.svelte';
 	import KeepSwitch from './KeepSwitch.svelte';
 	import type { OwnedTitle } from './title-owned.svelte.ts';
-	import { addedOn, airWords, epFile, fileLangs as langs, pathEnd, epQuality, epTone, getAllMissingShown, emptySearchKey, showOffHint, qOrder, qHints, subsCodes } from './title-library-words.ts'; import SeasonPacksRow from './SeasonPacksRow.svelte'; import DetailsSourceRow from './DetailsSourceRow.svelte'; import OwnTitleRow from './OwnTitleRow.svelte'; import TitleLeftovers from './TitleLeftovers.svelte'; import { SeasonLists } from './season-lists.svelte.ts';
+	import { addedOn, airWords, epFile, fileLangs as langs, pathEnd, epQuality, epTone, getAllMissingShown, emptySearchKey, showOffHint, qOrder, qHints, subsCodes } from './title-library-words.ts'; import SeasonPacksRow from './SeasonPacksRow.svelte'; import DetailsSourceRow from './DetailsSourceRow.svelte'; import OwnTitleRow from './OwnTitleRow.svelte'; import SeasonFoldersRow from './SeasonFoldersRow.svelte'; import TitleLeftovers from './TitleLeftovers.svelte'; import { SeasonLists } from './season-lists.svelte.ts';
 	import { ShowVersions, SeasonToolsSheet, EpisodeSheet, chosenWhy, type SheetEpisode } from '#lib/shows/index.ts';
 	import { HistoryLine as CompactRow, isRoutine, groupDownloads, downloadTone, FilePoints } from '#lib/downloads/index.ts';
 	import { followJob, ticksKey, ticksMoved, KeepBell, keepLook, leftInDownloader, partlyKept, qualityBadges, saveHref, seasonLook, ShowDeleteDialog, splitSteps, standInFolder, TitleHeldCopies, type JobView, type RenameStep } from '#lib/mediafiles/index.ts';
@@ -545,6 +545,7 @@
 							<div class="lib-pick"><Menu label={t('discover.titleLibrary.episodeOrder')} variant="button" items={eo.menu} width={eo.groupList?.groups.length ? 300 : 200}>{#snippet trigger()}<span>{busyAction === 'order' ? t('discover.titleLibrary.saving') : orderLabel(chosenGroup, orders.find(([v]) => v === o.show?.episode_order)?.[1] ?? t('discover.titleLibrary.orderAired'), t('discover.titleLibrary.orderUnavailable'))}</span><Icon name="chevronDown" size={14} />{/snippet}</Menu></div>
 						</div><SeasonPacksRow value={o.show?.pack_window ?? 0} busy={busyAction === 'pack'} onpick={(n) => void putTitle({ pack_window: n }, 'pack')} />
 						<DetailsSourceRow value={o.show.details_source} busy={busyAction === 'source'} onpick={(v) => void putTitle({ details_source: v }, 'source')} />
+						<SeasonFoldersRow show={o.show} folder={pathEnd(o.versions.find((v) => v.main)?.folder_path ?? '') || o.name} busy={busyAction === 'folders'} onpick={(v) => void putTitle({ season_folders: v }, 'folders')} />
 					{/if}
 					<!-- Only when there is another folder of this kind to move to. -->
 					{#if kindFolders.length > 1}

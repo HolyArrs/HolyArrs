@@ -14,7 +14,7 @@
 	import ActionMenu from '#lib/ui/ActionMenu.svelte';
 	import Menu, { type MenuItem } from '#lib/ui/Menu.svelte';
 	import IconButton from '#lib/ui/IconButton.svelte';
-	import Icon from '#lib/ui/Icon.svelte';
+	import SeasonFolderTree from './SeasonFolderTree.svelte';
 	import StatusPill from '#lib/ui/StatusPill.svelte';
 	import Chip from '#lib/ui/Chip.svelte';
 	import Skeleton from '#lib/ui/Skeleton.svelte';
@@ -755,17 +755,7 @@
 				<option value="on">{t('shows.page.seasonFoldersOn')}</option>
 				<option value="off">{t('shows.page.seasonFoldersOff')}</option>
 			</select>
-			<ul class="folder-tree" data-testid="season-folder-tree">
-				<li><Icon name="folder" size={14} /><span>{showFolderName}</span>
-					<ul>
-						{#if foldersOn}
-							<li><Icon name="folder" size={14} /><span>{show?.season_folder_name || 'Season 01'}</span><ul><li><span>S01E01.mkv</span></li></ul></li>
-						{:else}
-							<li><span>S01E01.mkv</span></li>
-						{/if}
-					</ul>
-				</li>
-			</ul>
+			<SeasonFolderTree show={showFolderName} season={show?.season_folder_name ?? ''} on={foldersOn} />
 			<span class="hint">{t('shows.page.seasonFoldersRename')}</span>
 		</div>
 		<div class="field">
@@ -796,9 +786,4 @@
 	.hist { display: grid; gap: 2px; }
 	.pack-ahead { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: var(--s-2); }
 	.pack-ahead .input { width: 88px; }
-	.folder-tree, .folder-tree ul { list-style: none; margin: 0; padding: 0; }
-	.folder-tree { margin-top: var(--s-2); padding: var(--s-2) var(--s-3); border-radius: var(--r-sm); background: var(--surface-2); color: var(--text-muted); font-size: 13px; }
-	.folder-tree ul { padding-inline-start: 18px; }
-	.folder-tree li > span, .folder-tree li { min-width: 0; overflow-wrap: anywhere; }
-	.folder-tree :global(svg) { vertical-align: -2px; margin-inline-end: 6px; }
 </style>
