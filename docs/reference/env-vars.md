@@ -72,6 +72,7 @@ For installs made by a tool, with nobody to open the wizard. HolyArrs reads thes
 | Variable | What it does | Default | Example |
 | --- | --- | --- | --- |
 | `HOLYARRS_SAFE_MODE` | Start only the core: sign-in, Library, settings, backups and health. Remove it after the fix. | off | `1` |
+| `HOLYARRS_METRICS` | `1` switches on `/metrics` for Prometheus ([how](../run/probes.md#prometheus)). | off | `1` |
 | `HOLYARRS_LOW_MEMORY` | `1` forces low-memory mode on, `0` forces it off. Unset, it turns on at about 2.5 GiB of RAM or less. | by machine size | `1` |
 | `HOLYARRS_WRITE_CAP` | Advanced. How long one database write may run before HolyArrs stops it and rolls it back. Set it only if you keep seeing "a write took too long" in the log on a very large Library or a slow disk. While one write runs, the rest of HolyArrs waits for it, so a higher cap can make the app pause instead of showing the error. Takes `90s`, `5m` or plain seconds, from `20s` to `1h`. A lower or unreadable value keeps `20s`, a higher one is cut to `1h`, and the log says so at start. Big imports keep their own longer cap. | `20s` | `5m` |
 | `HOLYARRS_FOLLOW_LINKS` | `1` lets the Library scan, imports and subtitles (built-in tracks) use video and music files that are symlinks (libraries built from links into a mounted drive). A linked download is placed in the Library as a link. | off | `1` |
@@ -129,7 +130,7 @@ What to do instead:
 
 | Variable | What it does | Default |
 | --- | --- | --- |
-| `HOLYARRS_METADATA_MODE` | Where details come from: `full` (the HolyArrs server), `own` (your own keys) or `off`. Set, it locks the choice in **Settings > Metadata**. A value HolyArrs does not understand turns lookups off and shows a red line in Health. | the choice in Settings, else `full` |
+| `HOLYARRS_METADATA_MODE` | Where details come from: `full` (the HolyArrs server), `own` (your own keys), `own+extras` (your own keys, and the HolyArrs server for all four extras), `own+` followed by some of `streaming`, `charts`, `wiki` and `anime` joined by `+` (for example `own+streaming+wiki`: just those extras) or `off`. Set, it locks the choice in **Settings > Metadata**. A value HolyArrs does not understand turns lookups off and shows a red line in Health. | the choice in Settings, else `full` |
 | `HOLYARRS_METADATA_URL` | The metadata server address. `off` means your own keys (before 1.1.0 it stopped HolyArrs at start). | `https://api.holyarrs.com` |
 | `HOLYARRS_TMDB_KEY` | Your own TMDB read access token. Set, TMDB reads go straight to TMDB instead of the metadata server. | none |
 | `HOLYARRS_TVDB_URL`, `HOLYARRS_FANART_URL`, `HOLYARRS_OMDB_URL` | Stand-in addresses for TheTVDB, fanart.tv and OMDb. For tests only. | none |

@@ -83,5 +83,9 @@
 	"settings.requests.cleanupOn": "На {service} · {size}",
 	"settings.requests.cleanupRemove": "Уклони",
 	"settings.requests.plexAdd": "Додај захтеване наслове на Plex листе за гледање",
-	"settings.requests.plexAddHint": "Свако то укључује за себе у Мој налог. Наслов који је неко сам додао никад се не уклања."
+	"settings.requests.plexAddHint": "Свако то укључује за себе у Мој налог. Наслов који је неко сам додао никад се не уклања.",
+	"settings.requests.favourites": "Jellyfin и Emby омиљени",
+	"settings.requests.favouritesDesc": "Немају листу за гледање, па се наслов означи кад стигне.",
+	"settings.requests.favouritesOn": "Означи затражене наслове као омиљене",
+	"settings.requests.favouritesOnHint": "Свако то укључује за себе у Мој налог. Омиљени који је неко сам означио никад се не уклања."
 }

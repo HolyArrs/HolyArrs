@@ -72,6 +72,7 @@
 	"settings.libraryFolders.newAudioHint": "Hizkuntza-kodeak, adib. it. Hemengo film eta telesail berriak horiekin hasten dira kopia nagusian. Hutsik, edozein audio.",
 	"settings.libraryFolders.lookOnly": "Begiratu soilik: ez aldatu inoiz hemengo fitxategiak",
 	"settings.libraryFolders.lookOnlyHint": "HolyArrs-ek karpeta honetan dagoena zerrendatzen du baduzula jakin dezazun, baina ez du inoiz bertara deskargatzen, ezta ezer berrizendatu, mugitu edo ezabatu ere. Beste aplikazio batek kudeatzen dituen fitxategientzat, .strm estekak adibidez.",
+	"settings.libraryFolders.lookOnlyOneFile": "Fitxategi bakar bat ez ordezkatzeko, erabili horren ordez {label} tituluaren orrian.",
 	"settings.libraryFolders.lookOnlyState": "Begiratu soilik",
 	"settings.libraryFolders.flat": "Filmak fitxategi gisa daude zuzenean karpeta honetan",
 	"settings.libraryFolders.flatHint": "Aktibatu zure filmak hemen fitxategi gisa badaude, bakoitza bere karpetarik gabe. Film berriak ere fitxategi gisa gordeko dira. Hau aldatzeak ez du inoiz fitxategirik mugitzen.",

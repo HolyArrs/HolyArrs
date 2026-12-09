@@ -146,3 +146,12 @@ func initialsOf(name []string, word string) bool {
 	}
 	return true
 }
+
+// markLied notes on each Slot why its file is not what the Release said.
+func markLied(slots map[int64]*showSlot, ids []int64, why string) {
+	for _, id := range ids {
+		if ss := slots[id]; ss != nil {
+			ss.lie = why
+		}
+	}
+}

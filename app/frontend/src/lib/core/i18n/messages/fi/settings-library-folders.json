@@ -72,6 +72,7 @@
 	"settings.libraryFolders.newAudioHint": "Kielikoodit, esim. it. Uudet elokuvat ja sarjat täällä saavat ne pääkopiolleen. Tyhjä hyväksyy minkä tahansa äänen.",
 	"settings.libraryFolders.lookOnly": "Vain katselu: tiedostoja ei koskaan muuteta täällä",
 	"settings.libraryFolders.lookOnlyHint": "HolyArrs näyttää, mitä kansiossa on, jotta tiedät sen olevan sinulla, mutta ei koskaan lataa siihen, nimeä uudelleen, siirrä tai poista mitään. Tiedostoille, joita hallitsee toinen sovellus, kuten .strm-linkit.",
+	"settings.libraryFolders.lookOnlyOneFile": "Jos haluat estää vain yhden tiedoston korvaamisen, käytä sen sijaan nimikkeen sivulla toimintoa {label}.",
 	"settings.libraryFolders.lookOnlyState": "Vain katselu",
 	"settings.libraryFolders.flat": "Elokuvat ovat tiedostoja suoraan tässä kansiossa",
 	"settings.libraryFolders.flatHint": "Ota käyttöön, jos elokuvasi ovat täällä tiedostoina ilman omaa kansiota. Uudet elokuvat tallennetaan tänne myös tiedostoina. Tämän muuttaminen ei koskaan siirrä tiedostoa.",

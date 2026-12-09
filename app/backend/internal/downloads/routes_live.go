@@ -3,6 +3,7 @@ package downloads
 import (
 	"context"
 	"encoding/json"
+	"maps"
 	"reflect"
 	"sort"
 	"strconv"
@@ -36,6 +37,18 @@ func LiveKey(downloaderID int64, externalID string) string {
 // ownNumbers are the fields of a HolyArrs row a patch may move: the client's
 // live numbers. State, phase and words come from the Manager's own writes,
 // which reach the page through the "download" event and a page read.
+// ownLabels are the client's category and tags on one of HolyArrs' own rows.
+func ownLabels(j Job) map[string]any {
+	m := map[string]any{"category": nil, "tags": nil}
+	if j.Category != "" {
+		m["category"] = j.Category
+	}
+	if len(j.Tags) > 0 {
+		m["tags"] = j.Tags
+	}
+	return m
+}
+
 func ownNumbers(j Job) map[string]any {
 	m := map[string]any{
 		"progress": j.Progress, "speed": j.Speed, "up_speed": j.UpSpeed, "seeds": j.Seeds, "peers": j.Peers,
@@ -164,20 +177,26 @@ func (a *Web) PublishDL(ctx context.Context, id int64, fromRev, toRev uint64, pr
 	}
 	var added []DownloadRow
 	upsertOwn := func(k string, p, c Job, isNew bool) {
-		f := ownNumbers(c)
+		f, lf := ownNumbers(c), ownLabels(c)
 		if !isNew {
-			f = changed(ownNumbers(p), f)
+			f, lf = changed(ownNumbers(p), f), changed(ownLabels(p), lf)
 		}
-		if len(f) == 0 {
-			return
-		}
-		f["key"] = k
-		mgr.Upsert = append(mgr.Upsert, f)
-		for uid := range own.users[k] {
-			if pp := per[uid]; pp != nil {
-				pp.Upsert = append(pp.Upsert, f)
+		if len(f) > 0 {
+			f["key"] = k
+			for uid := range own.users[k] {
+				if pp := per[uid]; pp != nil {
+					pp.Upsert = append(pp.Upsert, f)
+				}
 			}
 		}
+		// Category and tags go only to people who manage the Library.
+		if len(f)+len(lf) == 0 {
+			return
+		}
+		mf := maps.Clone(f)
+		maps.Copy(mf, lf)
+		mf["key"] = k
+		mgr.Upsert = append(mgr.Upsert, mf)
 	}
 	for _, ext := range ch.Added {
 		k, c := keyOf(ext), cur[ext]

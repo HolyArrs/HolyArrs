@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "플러그인 메시지",
 	"requests.moment.plugin_message.body": "허용한 플러그인이 메시지를 보냅니다.",
+	"requests.moment.daily_summary.title": "일일 요약",
+	"requests.moment.daily_summary.body": "관리자에게: 매일 아침 들어온 것과 실패한 것.",
 	"requests.words.via": "{who}({plugin} 통해)",
 	"requests.moment.ask_waiting.title": "새 요청",
 	"requests.moment.ask_waiting.body": "관리자에게: 영화, TV 시리즈 또는 아티스트가 승인을 기다리고 있습니다.",
@@ -257,6 +259,8 @@
 	"requests.add.followHint": "내 캘린더에 표시합니다.",
 	"requests.add.cancel": "취소",
 	"requests.add.submit": "라이브러리에 추가",
+	"requests.add.laterHint": "다운로드하지 않고 라이브러리에 추가합니다. 공간이 생기면 지금 다운로드를 선택하세요.",
+	"requests.add.later": "나중에 받기로 추가",
 	"requests.add.submitChoose": "추가하고 릴리스 선택",
 	"requests.addArtist.albums": "최신 상태로 유지할 앨범",
 	"requests.addArtist.newAlbums": "신규 앨범",
@@ -631,5 +635,7 @@
 	"requests.add.mainFolder": "기본 사본과 같은 폴더",
 	"requests.add.pickInGroup": "저장소 그룹 {group}은(는) 수동 선택입니다. 그룹의 폴더 중 하나를 고르세요.",
 	"requests.add.autoGoes": "{folder}(으)로 갑니다 ({group}).",
-	"requests.add.autoNone": "지금은 공간이 있는 폴더를 가진 저장소 그룹이 없습니다."
+	"requests.add.autoNone": "지금은 공간이 있는 폴더를 가진 저장소 그룹이 없습니다.",
+	"requests.lists.simkl": "Simkl 목록",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

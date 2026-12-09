@@ -400,7 +400,7 @@ var patternWords = [][2]string{
 	{"{Artist NameThe}", "{artist_sort}"}, {"{Artist Name}", "{artist}"}, {"{Artist CleanName}", "{artist}"},
 	{"{Album Title}", "{album}"}, {"{Album CleanTitle}", "{album}"}, {"{Album Type}", "{album_type}"}, {"{Album Disambiguation}", "{edition}"},
 	{"{Track Title}", "{track_title}"}, {"{Track CleanTitle}", "{track_title}"}, {"{Track ArtistName}", "{track_artist}"},
-	{"{track:00}", "{track}"}, {"{track:0}", "{track}"}, {"{medium:00}", "{disc}"}, {"{medium:0}", "{disc}"},
+	{"{track:00}", "{track}"}, {"{track:0}", "{track}"}, {"{medium:00}", "{disc}"}, {"{medium:0}", "{disc}"}, {"{Medium Format}", "{medium_format}"},
 	// MediaInfo words with one of ours that gives the same value, written both ways as TRaSH does. The rest stay
 	// unmatched, 3D too: " {[MediaInfo 3D]}{[Quality Full]}" with the brackets moved out loses its space when empty.
 	{"{MediaInfo AudioCodec}", "{audio}"}, {"{Mediainfo AudioCodec}", "{audio}"}, {"{MediaInfo AudioChannels}", "{audio_channels}"},
@@ -467,7 +467,7 @@ var ourWords = map[string]bool{"title": true, "sort_title": true, "year": true, 
 // there (such as {quality}) is listed as no match, not moved to fail the
 // whole Lidarr naming line.
 var musicOurWords = map[string]bool{"artist": true, "artist_sort": true, "album": true, "album_type": true, "disc": true, "track": true,
-	"track_title": true, "track_artist": true, "year": true, "edition": true}
+	"track_title": true, "track_artist": true, "year": true, "edition": true, "medium_format": true}
 
 // splitMusicPattern splits a Lidarr track pattern, which may hold the album
 // folder (and a disc folder) before its file name, into those parts.
@@ -615,11 +615,25 @@ func musicPatterns(key, p string) (map[string]string, string) {
 
 // subtitleSiteKinds maps their subtitle site names to ours.
 var subtitleSiteKinds = map[string]string{"podnapisi": "podnapisi", "gestdown": "gestdown", "yifysubtitles": "yifysubtitles",
-	"tvsubtitles": "tvsubtitles", "bsplayer": "bsplayer", "napiprojekt": "napiprojekt", "titlovi": "titlovi"}
+	"tvsubtitles": "tvsubtitles", "bsplayer": "bsplayer", "napiprojekt": "napiprojekt", "titlovi": "titlovi", "soustitreseu": "soustitreseu"}
 
 // subtitleSitesWithAccount are their names for the sites we have that need
 // the person's own account, which an import does not bring.
 var subtitleSitesWithAccount = map[string]bool{"opensubtitlescom": true, "subdl": true, "napisy24": true, "assrt": true}
+
+func profileWants(p SubtitleProfile) []SubtitleWant {
+	var wants []SubtitleWant
+	for _, l := range p.Languages {
+		if code := clip(l.Language, 8); code != "" && len(wants) < 20 {
+			hi := "normal"
+			if l.HI {
+				hi = "hi"
+			}
+			wants = append(wants, SubtitleWant{Language: code, HearingImpaired: hi, Forced: l.Forced})
+		}
+	}
+	return wants
+}
 
 func (b *builder) subtitles(s *Snapshot) {
 	b.cover("subtitles")
@@ -632,21 +646,21 @@ func (b *builder) subtitles(s *Snapshot) {
 	if def == 0 {
 		def = num(sub.Defaults["serie_default_profile"])
 	}
-	var wants []SubtitleWant
-	used := -1
+	// A series default that differs from the movie one becomes the shows' own.
+	shows := num(sub.Defaults["serie_default_profile"])
+	var wants, showWants []SubtitleWant
+	used, usedShows := -1, -1
 	for i, p := range sub.Profiles {
 		if p.ID == def && def != 0 {
-			used = i
-			for _, l := range p.Languages {
-				if code := clip(l.Language, 8); code != "" && len(wants) < 20 {
-					hi := "normal"
-					if l.HI {
-						hi = "hi"
-					}
-					wants = append(wants, SubtitleWant{Language: code, HearingImpaired: hi, Forced: l.Forced})
-				}
-			}
+			used, wants = i, profileWants(p)
 		}
+		if p.ID == shows && shows != 0 && shows != def {
+			usedShows, showWants = i, profileWants(p)
+		}
+	}
+	// Without a movie default to stand beside, one list covers everything.
+	if used < 0 || len(wants) == 0 || len(showWants) == 0 || slices.Equal(wants, showWants) {
+		usedShows = -1
 	}
 	langFrom := b.from("subtitles.languages", -1)
 	if used < 0 {
@@ -666,14 +680,26 @@ func (b *builder) subtitles(s *Snapshot) {
 		for _, w := range wants {
 			names = append(names, w.Language)
 		}
+		why := "new movies and shows wish for these languages"
+		if usedShows >= 0 {
+			why = "new movies wish for these languages"
+		}
 		b.add(GroupSubtitles, Item{Key: "subtitles:languages", Name: "Default subtitle languages", From: langFrom,
-			Detail: strings.Join(names, ", "), Why: "new movies and shows wish for these languages", Subtitles: &SubtitlePlan{Languages: wants}})
+			Detail: strings.Join(names, ", "), Why: why, Subtitles: &SubtitlePlan{Languages: wants}})
+	}
+	if usedShows >= 0 {
+		var names []string
+		for _, w := range showWants {
+			names = append(names, w.Language)
+		}
+		b.add(GroupSubtitles, Item{Key: "subtitles:show-languages", Name: "Default subtitle languages for shows", From: b.from("subtitles.profiles", usedShows),
+			Detail: strings.Join(names, ", "), Why: "new shows wish for these languages", Subtitles: &SubtitlePlan{Languages: showWants, Shows: true}})
 	}
 	for i, p := range sub.Profiles {
-		if i == used {
+		if i == used || i == usedShows {
 			continue
 		}
-		b.not(GroupSubtitles, b.from("subtitles.profiles", i), p.Name, "HolyArrs has one default list of languages and a list per title; set this one on the titles that used it")
+		b.not(GroupSubtitles, b.from("subtitles.profiles", i), p.Name, "HolyArrs has default languages for movies and shows and a list per title; set this one on the titles that used it")
 	}
 	for i, pr := range sub.Providers {
 		from := b.from("subtitles.providers", i)

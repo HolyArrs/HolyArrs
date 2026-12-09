@@ -16,6 +16,7 @@ import (
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/shows"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
@@ -269,9 +270,9 @@ type watchEntry struct {
 func (w *Watchlists) Pass(ctx context.Context, userID int64) (PassResult, error) {
 	var res PassResult
 	db := w.Asks.Store.Read()
-	var name, role, perms, state, maxRating string
+	var name, role, perms, state, maxRating, hidden string
 	var movies, shows, chosen bool
-	err := db.QueryRowContext(ctx, passSQL, userID).Scan(&name, &role, &perms, &state, &maxRating, &movies, &shows, &chosen)
+	err := db.QueryRowContext(ctx, passSQL, userID).Scan(&name, &role, &perms, &state, &maxRating, &hidden, &movies, &shows, &chosen)
 	if errors.Is(err, sql.ErrNoRows) {
 		return res, nil
 	}
@@ -290,6 +291,8 @@ func (w *Watchlists) Pass(ctx context.Context, userID int64) (PassResult, error)
 			movies, shows, quiet = true, true, true
 		}
 	}
+	// Hidden Library parts are skipped for this person (#1346).
+	movies, shows = movies && !hidesPart(role, hidden, "movie"), shows && !hidesPart(role, hidden, "show")
 	if !movies && !shows || state != "active" {
 		return res, nil
 	}
@@ -392,6 +395,14 @@ func (w *Watchlists) actOn(ctx context.Context, userID int64, p Person, movies, 
 		}
 	}
 	return res, w.checked(ctx, userID, "")
+}
+
+// hidesPart says the hidden_parts JSON of a users row hides kind; never
+// for the owner.
+func hidesPart(role, hidden, kind string) bool {
+	var list []string
+	_ = json.Unmarshal([]byte(hidden), &list)
+	return role != "owner" && (metadata.View{Hidden: list}).Hides(kind)
 }
 
 // personOf builds the asker from a users row; nil when they may not ask.

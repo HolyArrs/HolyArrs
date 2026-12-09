@@ -144,6 +144,22 @@ func (a *Web) storeLive(r *DownloadRow) {
 	}
 }
 
+// storeLabels gives one of HolyArrs' own downloads the category and tags its
+// client has it under now, from the reader's snapshot.
+func (a *Web) storeLabels(r *DownloadRow, downloaderID int64, externalID string) {
+	if a.DLSync == nil || externalID == "" {
+		return
+	}
+	items := a.DLSync.Store.Current(downloaderID).Items
+	j, ok := items[externalID]
+	if !ok {
+		j, ok = items[strings.ToLower(externalID)]
+	}
+	if ok {
+		r.Category, r.Tags = j.Category, j.Tags
+	}
+}
+
 func sortDownloaders(ds []domain.Downloader) {
 	sort.Slice(ds, func(i, j int) bool {
 		if ds[i].Priority != ds[j].Priority {

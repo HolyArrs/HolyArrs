@@ -174,6 +174,7 @@
 	"library.import.askScanRestOne": "1 označený priečinok ešte nie je prevzatý. Skenovanie zvyšku zruší jeho označenie. Skenovať zvyšok?",
 	"library.import.askScanRestMany": "Označených priečinkov, ktoré ešte nie sú prevzaté: {n}. Skenovanie zvyšku zruší ich označenia. Skenovať zvyšok?",
 	"library.import.notCount": "Neprevzaté: {n}. Dôvody sú v zozname nižšie.",
+	"library.import.extraCount": "Zaznamenané ako ďalšie kópie titulov, ktoré už sú v Knižnici: {n}.",
 	"library.import.first": "Prvých {limit} priečinkov, až po {next}.",
 	"library.import.adoptFolder": "Prevziať {folder}",
 	"library.import.orOne": "Alebo jedno z týchto",

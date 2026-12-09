@@ -87,6 +87,7 @@
 	"sources.uses.feed": "nyeste liste",
 	"sources.uses.hand": "søg i hånden",
 	"sources.uses.none": "bruges ikke",
+	"sources.uses.onlyIfEmpty": "kun når de andre intet finder",
 	"sources.bridge.removeTitle": "Fjern {name}?",
 	"sources.bridge.find": "Find {name} på mit netværk",
 	"sources.bridge.noneFound": "Ingen {name} svarede på dit netværk.",

@@ -72,6 +72,7 @@
 	"settings.libraryFolders.newAudioHint": "رموز اللغات، مثل it. تبدأ الأفلام والمسلسلات الجديدة هنا بها في نسختها الرئيسية. الفارغ يقبل أي صوت.",
 	"settings.libraryFolders.lookOnly": "للعرض فقط: لا تغيّر الملفات هنا",
 	"settings.libraryFolders.lookOnlyHint": "يعرض HolyArrs محتوى هذا المجلد لتعرف أنه لديك، لكنه لا ينزّل إليه ولا يعيد التسمية ولا ينقل ولا يحذف أي شيء فيه. مناسب لملفات يديرها تطبيق آخر، مثل روابط .strm.",
+	"settings.libraryFolders.lookOnlyOneFile": "لمنع استبدال ملف واحد فقط، استخدم بدلًا من ذلك {label} في صفحة العنوان.",
 	"settings.libraryFolders.lookOnlyState": "للعرض فقط",
 	"settings.libraryFolders.flat": "الأفلام ملفات مباشرة في هذا المجلد",
 	"settings.libraryFolders.flatHint": "فعّله إن كانت أفلامك هنا كملفات بلا مجلد لكل فيلم. الأفلام الجديدة ستُحفظ هنا كملفات أيضًا. تغيير هذا لا ينقل أي ملف أبدًا.",

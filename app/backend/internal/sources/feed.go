@@ -42,6 +42,8 @@ const (
 	SettingRefuseEarly = "refuse_early_releases"
 	SettingEarlyGrace  = "early_release_grace_hours"
 	SettingRefuseTiny  = "refuse_tiny_releases"
+	// A download whose audio lacks the Version's languages is turned down and searched again. Off unless "true".
+	SettingTurnDownAudio = "turn_down_wrong_audio"
 
 	// SettingHoldUnknown holds a Release of unknown size or date for a person to choose in automatic searches. Off by default, so such a Release only gets a warning.
 	SettingHoldUnknown = "hold_unknown_releases"
@@ -58,6 +60,12 @@ const (
 	// decision; "wait" puts it back to wanted, so the feed check and the
 	// nightly search keep looking. It is shown on Settings > Downloaders.
 	SettingFailedNothingPasses = "failed_nothing_passes"
+
+	// SettingAutoDownloads set to "false" stops HolyArrs choosing any Release
+	// on its own; searches still list them for a person to choose. It is
+	// shown on Settings > Downloaders.
+	SettingAutoDownloads = "auto_downloads"
+
 	// Defaults and limits for the settings above.
 	DefaultEpisodeMinutes  = 20
 	DefaultEarlyGrace      = 24

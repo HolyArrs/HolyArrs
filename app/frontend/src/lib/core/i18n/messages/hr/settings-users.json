@@ -140,5 +140,10 @@
 	"settings.users.showFolder": "Mapa serija",
 	"settings.users.musicFolder": "Mapa glazbe",
 	"settings.users.sameAsSettings": "Zadano",
-	"settings.users.foldersHint": "Gdje se spremaju odobreni zahtjevi ove osobe. Nikad to ne vidi. Zadano koristi pravila zahtjeva."
+	"settings.users.foldersHint": "Gdje se spremaju odobreni zahtjevi ove osobe. Nikad to ne vidi. Zadano koristi pravila zahtjeva.",
+	"settings.users.libraryAccess": "Pristup knjižnici",
+	"settings.users.libraryAccessHint": "Kad je isključeno, ova osoba to nikad ne vidi.",
+	"settings.users.accessMovies": "Filmovi",
+	"settings.users.accessShows": "Serije",
+	"settings.users.accessMusic": "Glazba"
 }

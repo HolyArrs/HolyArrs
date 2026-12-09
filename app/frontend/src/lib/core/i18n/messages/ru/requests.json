@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "Сообщения плагинов",
 	"requests.moment.plugin_message.body": "Разрешённый плагин отправляет сообщение.",
+	"requests.moment.daily_summary.title": "Сводка за день",
+	"requests.moment.daily_summary.body": "Персоналу: каждое утро — что поступило и что не удалось.",
 	"requests.words.via": "{who} через {plugin}",
 	"requests.moment.ask_waiting.title": "Новый запрос",
 	"requests.moment.ask_waiting.body": "Персоналу: фильм, сериал или исполнитель ждёт одобрения.",
@@ -257,6 +259,8 @@
 	"requests.add.followHint": "Показывать в моём календаре.",
 	"requests.add.cancel": "Отмена",
 	"requests.add.submit": "Добавить в Медиатеку",
+	"requests.add.laterHint": "Добавляет в библиотеку без загрузки. Когда освободится место, выберите «Скачать сейчас».",
+	"requests.add.later": "Добавить на потом",
 	"requests.add.submitChoose": "Добавить и выбрать релиз",
 	"requests.addArtist.albums": "Альбомы, которые держать актуальными",
 	"requests.addArtist.newAlbums": "Новые альбомы",
@@ -631,5 +635,7 @@
 	"requests.add.mainFolder": "Та же папка, что и у основной копии",
 	"requests.add.pickInGroup": "Группа хранилищ {group} настроена на ручной выбор: выберите одну из её папок.",
 	"requests.add.autoGoes": "Попадёт в {folder} ({group}).",
-	"requests.add.autoNone": "Сейчас ни у одной группы хранилищ нет папки с местом."
+	"requests.add.autoNone": "Сейчас ни у одной группы хранилищ нет папки с местом.",
+	"requests.lists.simkl": "Список Simkl",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

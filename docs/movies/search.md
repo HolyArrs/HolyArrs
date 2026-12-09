@@ -118,6 +118,7 @@ The page also has **Check feeds now** and **Find a better copy for all**, which 
 | Turn down Releases posted before release | The early check. | On | Rarely. |
 | Hours a Release may be early | Grace for time zones, 0 to 720. | 24 | Good releases get turned away as early. |
 | Turn down fakes by size and file type | Size and file kind checks, and the empty and cut-off file checks at import. | On | Rarely. |
+| Turn down downloads with the wrong audio | When every audio track names its language and the Version's languages are not all there, the Release is turned down for that movie or episode, removed like a failed download and the search runs again. A file with an unnamed or unreadable track still waits in Review, and so does a Release you chose yourself. | Off | Names like MULTi or DUAL often bring files without your language. |
 | Check file sizes at import | Smallest sizes and the release size check at import. | On | Rarely. |
 | Smallest video file to place (MB) | 0 uses 1 MB per minute of the movie. Any other value replaces that. | 0 | Short films get refused. |
 | Hold Releases of unknown size or date for you | Automatic searches keep such releases for your choice. | Off | Your Sources often omit size or date. |

@@ -55,10 +55,14 @@ func (h *OrganiseHandlers) Routes(m *http.ServeMux) {
 	m.HandleFunc("POST /api/v1/titles/{id}/leftovers/match", h.matchLeftovers)
 	m.HandleFunc("POST /api/v1/titles/{id}/leftovers/unmatch", h.unmatchLeftovers)
 	m.HandleFunc("PUT /api/v1/titles/{id}/leftovers/{fid}", h.dismissLeftover)
+	m.HandleFunc("DELETE /api/v1/titles/{id}/leftovers/{fid}", h.deleteLeftover)
 	m.HandleFunc("POST /api/v1/titles/{id}/rescan", h.rescanTitle)
 	m.HandleFunc("POST /api/v1/library/stats/check", h.checkFiles)
 	m.HandleFunc("POST /api/v1/titles/{id}/versions/{vid}/relink", h.relinkFolder)
 	m.HandleFunc("GET /api/v1/titles/{id}/versions/{vid}/relink", h.relinkCandidates)
+	m.HandleFunc("POST /api/v1/titles/delete", h.deleteTitles)
+	m.HandleFunc("POST /api/v1/titles/relink/suggest", h.relinkSuggest)
+	m.HandleFunc("POST /api/v1/titles/relink", h.relinkTitles)
 }
 
 // scanFolder queues the dry-run scan of a Library folder; GET
@@ -307,6 +311,7 @@ func musicExamples(ns mediafiles.NamingSettings) map[string]string {
 		Title: "Harbour Light", Ext: ".flac"}
 	two := one
 	two.Album, two.Edition, two.Disc, two.Discs, two.Track, two.Title = "Long Night", "deluxe", 2, 2, 4, "Second Wind"
+	two.DiscFormats = []string{"CD", "CD"}
 	va := mediafiles.TrackFacts{Artist: "Various Artists", Album: "Lab Mix: Volume 1", AlbumType: "album", Year: 2024, Disc: 1, Discs: 1, Track: 5,
 		Title: "Night", Ext: ".mp3"}
 	artist := mediafiles.ArtistFolder(ns, one)

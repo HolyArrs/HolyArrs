@@ -223,6 +223,8 @@
 	"settings.index.downloaders.remove-defaults.what-removing-a-download-does-by-default.words": "elimină șterge fișiere respins caută din nou",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.label": "Încearcă următorul Program de descărcare",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.words": "program de descărcare de rezervă",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.label": "Descarcă singur",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.words": "oprește descărcare automată manual",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.label": "Secunde între trimiteri la un Program de descărcare",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.words": "întârziere secunde trimitere",
 	"settings.index.pick-rules.pick-rules-card.quality.label": "Calitate",

@@ -87,6 +87,7 @@
 	"sources.uses.feed": "danh sách mới nhất",
 	"sources.uses.hand": "tìm thủ công",
 	"sources.uses.none": "không dùng",
+	"sources.uses.onlyIfEmpty": "chỉ khi các nguồn khác không tìm thấy gì",
 	"sources.bridge.removeTitle": "Gỡ {name}?",
 	"sources.bridge.find": "Tìm {name} trong mạng của tôi",
 	"sources.bridge.noneFound": "Không có {name} nào phản hồi trong mạng của bạn.",
