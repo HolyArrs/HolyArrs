@@ -613,6 +613,11 @@ func toolAsk(h *Handlers, r *http.Request, who webserver.Caller, args map[string
 				}
 			}
 			if m, ok := v.(map[string]any); ok && err == nil && m["name"] != nil {
+				if known, ok := m["seasons"].([]any); ok && len(known) > 0 {
+					if err := partsExist(seasons, episodes, known); err != nil {
+						return nil, err
+					}
+				}
 				for _, k := range []string{"name", "year", "overview"} {
 					if m[k] != nil {
 						summary[k] = m[k]

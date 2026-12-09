@@ -94,3 +94,34 @@ func partCodes(seasons []int, episodes []domain.AskEpisodes) string {
 	}
 	return strings.Join(out, " · ")
 }
+
+// partsExist checks a choice against the show's seasons from its details
+// page, so a wrong season or episode is refused before the person is asked
+// to approve it. A season with no episode count yet takes any episode.
+func partsExist(seasons []int, episodes []domain.AskEpisodes, known []any) error {
+	count := map[int]int{}
+	for _, k := range known {
+		m, _ := k.(map[string]any)
+		n, ok := m["number"].(float64)
+		if !ok {
+			return nil // not the shape we know: the Requests route still checks
+		}
+		c, _ := m["episode_count"].(float64)
+		count[int(n)] = int(c)
+	}
+	for _, n := range seasons {
+		if _, ok := count[n]; !ok {
+			return failure{fmt.Sprintf("the show has no season %d", n)}
+		}
+	}
+	for _, e := range episodes {
+		c, ok := count[e.Season]
+		if !ok {
+			return failure{fmt.Sprintf("the show has no season %d", e.Season)}
+		}
+		if last := e.Episodes[len(e.Episodes)-1]; c > 0 && last > c {
+			return failure{fmt.Sprintf("season %d has %d episodes, so there is no episode %d", e.Season, c, last)}
+		}
+	}
+	return nil
+}
