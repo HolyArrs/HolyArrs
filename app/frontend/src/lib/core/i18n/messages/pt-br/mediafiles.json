@@ -364,6 +364,8 @@
 	"mediafiles.copy.versionName": "Nome da Versão",
 	"mediafiles.copy.pickRules": "Regras de escolha",
 	"mediafiles.copy.libraryFolder": "Pasta da Biblioteca",
+	"mediafiles.sortFilter.anyFolder": "Qualquer pasta",
+	"mediafiles.sortFilter.folderId": "Pasta da Biblioteca {id}",
 	"mediafiles.copy.editionWish": "Edição desejada",
 	"mediafiles.copy.optional": "(opcional)",
 	"mediafiles.copy.editionExample": "Cinema",

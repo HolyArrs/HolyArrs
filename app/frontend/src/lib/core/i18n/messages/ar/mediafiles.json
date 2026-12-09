@@ -364,6 +364,8 @@
 	"mediafiles.copy.versionName": "اسم النسخة",
 	"mediafiles.copy.pickRules": "قواعد الاختيار",
 	"mediafiles.copy.libraryFolder": "مجلد المكتبة",
+	"mediafiles.sortFilter.anyFolder": "أي مجلد",
+	"mediafiles.sortFilter.folderId": "مجلد المكتبة {id}",
 	"mediafiles.copy.editionWish": "الإصدار المطلوب",
 	"mediafiles.copy.optional": "(اختياري)",
 	"mediafiles.copy.editionExample": "Theatrical",

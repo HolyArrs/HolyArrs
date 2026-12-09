@@ -364,6 +364,8 @@
 	"mediafiles.copy.versionName": "वर्ज़न का नाम",
 	"mediafiles.copy.pickRules": "चुनाव के नियम",
 	"mediafiles.copy.libraryFolder": "लाइब्रेरी फ़ोल्डर",
+	"mediafiles.sortFilter.anyFolder": "कोई भी फ़ोल्डर",
+	"mediafiles.sortFilter.folderId": "लाइब्रेरी फ़ोल्डर {id}",
 	"mediafiles.copy.editionWish": "चाहिए वाला एडिशन",
 	"mediafiles.copy.optional": "(वैकल्पिक)",
 	"mediafiles.copy.editionExample": "Theatrical",

@@ -364,6 +364,8 @@
 	"mediafiles.copy.versionName": "Nome della Versione",
 	"mediafiles.copy.pickRules": "Regole di scelta",
 	"mediafiles.copy.libraryFolder": "Cartella della Libreria",
+	"mediafiles.sortFilter.anyFolder": "Qualsiasi cartella",
+	"mediafiles.sortFilter.folderId": "Cartella della Libreria {id}",
 	"mediafiles.copy.editionWish": "Edizione desiderata",
 	"mediafiles.copy.optional": "(facoltativo)",
 	"mediafiles.copy.editionExample": "Theatrical",

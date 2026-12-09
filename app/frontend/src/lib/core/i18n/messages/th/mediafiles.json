@@ -363,6 +363,8 @@
 	"mediafiles.copy.versionName": "ชื่อเวอร์ชัน",
 	"mediafiles.copy.pickRules": "กฎการเลือก",
 	"mediafiles.copy.libraryFolder": "โฟลเดอร์ไลบรารี",
+	"mediafiles.sortFilter.anyFolder": "ทุกโฟลเดอร์",
+	"mediafiles.sortFilter.folderId": "โฟลเดอร์ไลบรารี {id}",
 	"mediafiles.copy.editionWish": "เอดิชันที่ต้องการ",
 	"mediafiles.copy.optional": "(ไม่บังคับ)",
 	"mediafiles.copy.editionExample": "ฉบับฉายโรง",

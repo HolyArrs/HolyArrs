@@ -364,6 +364,8 @@
 	"mediafiles.copy.versionName": "പതിപ്പിന്റെ പേര്",
 	"mediafiles.copy.pickRules": "തിരഞ്ഞെടുക്കൽ നിയമങ്ങൾ",
 	"mediafiles.copy.libraryFolder": "ലൈബ്രറി ഫോൾഡർ",
+	"mediafiles.sortFilter.anyFolder": "ഏത് ഫോൾഡറും",
+	"mediafiles.sortFilter.folderId": "ലൈബ്രറി ഫോൾഡർ {id}",
 	"mediafiles.copy.editionWish": "വേണ്ട എഡിഷൻ",
 	"mediafiles.copy.optional": "(ഐച്ഛികം)",
 	"mediafiles.copy.editionExample": "Theatrical",

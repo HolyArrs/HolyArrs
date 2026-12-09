@@ -364,6 +364,8 @@
 	"mediafiles.copy.versionName": "バージョン名",
 	"mediafiles.copy.pickRules": "選定ルール",
 	"mediafiles.copy.libraryFolder": "ライブラリフォルダー",
+	"mediafiles.sortFilter.anyFolder": "すべてのフォルダー",
+	"mediafiles.sortFilter.folderId": "ライブラリフォルダー {id}",
 	"mediafiles.copy.editionWish": "希望する版",
 	"mediafiles.copy.optional": "(任意)",
 	"mediafiles.copy.editionExample": "劇場公開版",

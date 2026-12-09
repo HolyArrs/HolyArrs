@@ -364,6 +364,8 @@
 	"mediafiles.copy.versionName": "版本名称",
 	"mediafiles.copy.pickRules": "挑选规则",
 	"mediafiles.copy.libraryFolder": "媒体库文件夹",
+	"mediafiles.sortFilter.anyFolder": "任意文件夹",
+	"mediafiles.sortFilter.folderId": "媒体库文件夹 {id}",
 	"mediafiles.copy.editionWish": "想要的剪辑版",
 	"mediafiles.copy.optional": "（可选）",
 	"mediafiles.copy.editionExample": "Theatrical",

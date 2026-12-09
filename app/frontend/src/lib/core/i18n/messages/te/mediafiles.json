@@ -364,6 +364,8 @@
 	"mediafiles.copy.versionName": "వెర్షన్ పేరు",
 	"mediafiles.copy.pickRules": "ఎంపిక నియమాలు",
 	"mediafiles.copy.libraryFolder": "లైబ్రరీ ఫోల్డర్",
+	"mediafiles.sortFilter.anyFolder": "ఏ ఫోల్డర్ అయినా",
+	"mediafiles.sortFilter.folderId": "లైబ్రరీ ఫోల్డర్ {id}",
 	"mediafiles.copy.editionWish": "కావలసిన ఎడిషన్",
 	"mediafiles.copy.optional": "(ఐచ్ఛికం)",
 	"mediafiles.copy.editionExample": "Theatrical",
