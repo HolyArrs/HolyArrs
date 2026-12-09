@@ -1339,6 +1339,7 @@
 	"downloads.noDl.add": "افزودن دانلودر",
 	"downloads.hl.noUsenetDl": "هیچ دانلودر Usenet تنظیم نشده است",
 	"downloads.hl.noTorrentDl": "هیچ دانلودر تورنت تنظیم نشده است",
+	"downloads.hl.autoOff": "دانلود خودکار خاموش است",
 	"downloads.problem.waitingForFiles": "در انتظار فایل‌ها",
 	"downloads.problem.importBlocked": "وارد کردن مسدود شد",
 	"downloads.problem.missingArticles": "مقاله‌های گم‌شده",

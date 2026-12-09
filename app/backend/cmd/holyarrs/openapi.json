@@ -2215,6 +2215,11 @@
       },
       "DownloaderSettings": {
         "properties": {
+          "auto_downloads": {
+            "default": true,
+            "description": "off: nothing is chosen on its own; searches still list Releases for a person to choose; left out of a save, it stays",
+            "type": "boolean"
+          },
           "fail_dangerous": {
             "default": true,
             "type": "boolean"
