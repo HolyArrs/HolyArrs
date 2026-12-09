@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "Plugin-Nachrichten",
 	"requests.moment.plugin_message.body": "Ein erlaubtes Plugin sendet eine Nachricht.",
+	"requests.moment.daily_summary.title": "Tägliche Übersicht",
+	"requests.moment.daily_summary.body": "An das Team: jeden Morgen, was ankam und was fehlschlug.",
 	"requests.words.via": "{who} über {plugin}",
 	"requests.moment.ask_waiting.title": "Neue Anfrage",
 	"requests.moment.ask_waiting.body": "An das Team: Ein Film, eine Serie oder ein Künstler wartet auf Genehmigung.",

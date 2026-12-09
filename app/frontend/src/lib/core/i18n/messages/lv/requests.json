@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "Spraudņu ziņas",
 	"requests.moment.plugin_message.body": "Atļauts spraudnis sūta ziņu.",
+	"requests.moment.daily_summary.title": "Dienas kopsavilkums",
+	"requests.moment.daily_summary.body": "Personālam: katru rītu, kas ienāca un kas neizdevās.",
 	"requests.words.via": "{who} caur {plugin}",
 	"requests.moment.ask_waiting.title": "Jauns pieprasījums",
 	"requests.moment.ask_waiting.body": "Darbiniekiem: filma, seriāls vai izpildītājs gaida apstiprinājumu.",

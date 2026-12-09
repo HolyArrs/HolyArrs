@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "플러그인 메시지",
 	"requests.moment.plugin_message.body": "허용한 플러그인이 메시지를 보냅니다.",
+	"requests.moment.daily_summary.title": "일일 요약",
+	"requests.moment.daily_summary.body": "관리자에게: 매일 아침 들어온 것과 실패한 것.",
 	"requests.words.via": "{who}({plugin} 통해)",
 	"requests.moment.ask_waiting.title": "새 요청",
 	"requests.moment.ask_waiting.body": "관리자에게: 영화, TV 시리즈 또는 아티스트가 승인을 기다리고 있습니다.",

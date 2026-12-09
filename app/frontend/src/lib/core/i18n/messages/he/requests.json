@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "הודעות תוספים",
 	"requests.moment.plugin_message.body": "תוסף שאישרתם שולח הודעה.",
+	"requests.moment.daily_summary.title": "סיכום יומי",
+	"requests.moment.daily_summary.body": "לצוות: בכל בוקר, מה הגיע ומה נכשל.",
 	"requests.words.via": "{who} דרך {plugin}",
 	"requests.moment.ask_waiting.title": "בקשה חדשה",
 	"requests.moment.ask_waiting.body": "לצוות: סרט, סדרה או אמן ממתינים לאישור.",

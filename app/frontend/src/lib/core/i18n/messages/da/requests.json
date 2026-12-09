@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "Beskeder fra plugins",
 	"requests.moment.plugin_message.body": "Et plugin, du har tilladt, sender en besked.",
+	"requests.moment.daily_summary.title": "Daglig oversigt",
+	"requests.moment.daily_summary.body": "Til personalet: hver morgen, hvad der kom ind, og hvad der fejlede.",
 	"requests.words.via": "{who} via {plugin}",
 	"requests.moment.ask_waiting.title": "Ny anmodning",
 	"requests.moment.ask_waiting.body": "Til personalet: en film, serie eller kunstner venter på godkendelse.",

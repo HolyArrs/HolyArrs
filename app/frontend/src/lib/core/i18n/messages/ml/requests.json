@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "പ്ലഗിൻ സന്ദേശങ്ങൾ",
 	"requests.moment.plugin_message.body": "നിങ്ങൾ അനുവദിച്ച ഒരു പ്ലഗിൻ സന്ദേശം അയയ്ക്കുന്നു.",
+	"requests.moment.daily_summary.title": "ദിവസ സംഗ്രഹം",
+	"requests.moment.daily_summary.body": "സ്റ്റാഫിന്: എല്ലാ രാവിലെയും, എന്ത് വന്നു, എന്ത് പരാജയപ്പെട്ടു.",
 	"requests.words.via": "{plugin} വഴി {who}",
 	"requests.moment.ask_waiting.title": "പുതിയ അഭ്യർത്ഥന",
 	"requests.moment.ask_waiting.body": "സ്റ്റാഫിന്: ഒരു സിനിമയോ ഷോയോ കലാകാരനോ അംഗീകാരത്തിനായി കാത്തിരിക്കുന്നു.",

@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "プラグインのメッセージ",
 	"requests.moment.plugin_message.body": "許可したプラグインがメッセージを送ります。",
+	"requests.moment.daily_summary.title": "毎日のまとめ",
+	"requests.moment.daily_summary.body": "スタッフ向け：毎朝、追加されたものと失敗したもの。",
 	"requests.words.via": "{who}（{plugin} 経由）",
 	"requests.moment.ask_waiting.title": "新しいリクエスト",
 	"requests.moment.ask_waiting.body": "スタッフ向け: 映画、番組、アーティストが承認待ちです。",

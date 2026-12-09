@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "Sporočila vtičnikov",
 	"requests.moment.plugin_message.body": "Vtičnik, ki si ga dovolil, pošlje sporočilo.",
+	"requests.moment.daily_summary.title": "Dnevni povzetek",
+	"requests.moment.daily_summary.body": "Osebju: vsako jutro, kaj je prispelo in kaj ni uspelo.",
 	"requests.words.via": "{who} prek {plugin}",
 	"requests.moment.ask_waiting.title": "Nova zahteva",
 	"requests.moment.ask_waiting.body": "Osebju: film, serija ali izvajalec čaka na odobritev.",

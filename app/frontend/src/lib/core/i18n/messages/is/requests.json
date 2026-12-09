@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "Skilaboð viðbóta",
 	"requests.moment.plugin_message.body": "Viðbót sem þú leyfðir sendir skilaboð.",
+	"requests.moment.daily_summary.title": "Dagleg samantekt",
+	"requests.moment.daily_summary.body": "Til starfsfólks: á hverjum morgni, hvað barst og hvað mistókst.",
 	"requests.words.via": "{who} í gegnum {plugin}",
 	"requests.moment.ask_waiting.title": "Ný beiðni",
 	"requests.moment.ask_waiting.body": "Til starfsfólks: kvikmynd, þáttur eða listamaður bíður samþykkis.",

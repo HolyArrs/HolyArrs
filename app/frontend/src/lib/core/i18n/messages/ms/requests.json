@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "Mesej pemalam",
 	"requests.moment.plugin_message.body": "Pemalam yang anda benarkan menghantar mesej.",
+	"requests.moment.daily_summary.title": "Ringkasan harian",
+	"requests.moment.daily_summary.body": "Kepada kakitangan: setiap pagi, apa yang masuk dan apa yang gagal.",
 	"requests.words.via": "{who} melalui {plugin}",
 	"requests.moment.ask_waiting.title": "Permintaan baharu",
 	"requests.moment.ask_waiting.body": "Kepada kakitangan: sebuah filem, siri atau artis menunggu kelulusan.",

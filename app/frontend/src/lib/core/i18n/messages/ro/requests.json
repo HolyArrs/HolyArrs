@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "Mesaje de la pluginuri",
 	"requests.moment.plugin_message.body": "Un plugin permis trimite un mesaj.",
+	"requests.moment.daily_summary.title": "Rezumat zilnic",
+	"requests.moment.daily_summary.body": "Către echipă: în fiecare dimineață, ce a intrat și ce a eșuat.",
 	"requests.words.via": "{who} prin {plugin}",
 	"requests.moment.ask_waiting.title": "Cerere nouă",
 	"requests.moment.ask_waiting.body": "Pentru personal: un film, serial sau artist așteaptă aprobarea.",

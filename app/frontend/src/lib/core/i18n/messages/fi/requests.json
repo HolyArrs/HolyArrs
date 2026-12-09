@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "Laajennusten viestit",
 	"requests.moment.plugin_message.body": "Sallimasi laajennus lähettää viestin.",
+	"requests.moment.daily_summary.title": "Päivän yhteenveto",
+	"requests.moment.daily_summary.body": "Ylläpidolle: joka aamu, mitä saapui ja mikä epäonnistui.",
 	"requests.words.via": "{who} ({plugin} kautta)",
 	"requests.moment.ask_waiting.title": "Uusi pyyntö",
 	"requests.moment.ask_waiting.body": "Henkilökunnalle: elokuva, sarja tai artisti odottaa hyväksyntää.",

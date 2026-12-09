@@ -69,9 +69,13 @@ const (
 // staff; an Alert carries it only when the owner ticks it.
 const MomentPlugin = "plugin_message"
 
+// MomentSummary is one message a day of what came in and what failed, to
+// the staff; an Alert carries it only when the owner ticks it.
+const MomentSummary = "daily_summary"
+
 // Moments lists the moments in the order screens show them.
 var Moments = []string{MomentWaiting, MomentApproved, MomentTurnedDown, MomentReady, MomentNewEpisodes, MomentNewAlbums,
-	MomentReported, MomentFixed, MomentGrab, MomentDownloaded, MomentDownloadFailed, MomentImport, MomentRename, MomentAdd, MomentDelete, MomentArtwork, MomentHealth, MomentDecision, MomentSubtitle, MomentPlugin}
+	MomentReported, MomentFixed, MomentGrab, MomentDownloaded, MomentDownloadFailed, MomentImport, MomentRename, MomentAdd, MomentDelete, MomentArtwork, MomentHealth, MomentDecision, MomentSubtitle, MomentPlugin, MomentSummary}
 
 // Person is someone a message is about, with where Alerts reach them.
 type Person struct {
