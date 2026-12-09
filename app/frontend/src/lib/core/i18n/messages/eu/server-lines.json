@@ -239,6 +239,7 @@
 	"server.discover.too-many-lookups-try-again-in": "bilaketa gehiegi; saiatu berriro minutu bat barru",
 	"server.discover.type-must-be-all-movies-or": "type balioak all, movies edo shows izan behar du",
 	"server.discover.type-must-be-all-movies-or-2": "type balioak all, movies edo shows izan behar du, eta region herrialde-kode bat",
+	"server.downloads.no-file-is-in-the-way": "ez dago jada deskarga hau oztopatzen duen fitxategirik; inportatu berriro",
 	"server.downloads.a-tracker-is-an-http-https": "tracker bat Interneteko http, https edo udp helbide bat da (tokikoek deskarga-kudeatzailearen tokiko sarerako sarbidea behar dute): {u}",
 	"server.downloads.add-500-torrents-at-most-at": "gehitu gehienez 500 torrent aldi berean",
 	"server.downloads.added": "Gehituta",

@@ -239,6 +239,7 @@
 	"server.discover.too-many-lookups-try-again-in": "preveč poizvedb; poskusi znova čez minuto",
 	"server.discover.type-must-be-all-movies-or": "type mora biti all, movies ali shows",
 	"server.discover.type-must-be-all-movies-or-2": "type mora biti all, movies ali shows in region koda države",
+	"server.downloads.no-file-is-in-the-way": "temu prenosu ne ovira več nobena datoteka; uvozite znova",
 	"server.downloads.a-tracker-is-an-http-https": "sledilnik je naslov http, https ali udp na internetu (lokalni potrebujejo dostop Prenašalnika do lokalnega omrežja): {u}",
 	"server.downloads.add-500-torrents-at-most-at": "naenkrat dodaj največ 500 torrentov",
 	"server.downloads.added": "Dodano",

@@ -244,6 +244,7 @@
 	"server.discover.too-many-lookups-try-again-in": "te veel opzoekingen; probeer het over een minuut opnieuw",
 	"server.discover.type-must-be-all-movies-or": "type moet all, movies of shows zijn",
 	"server.discover.type-must-be-all-movies-or-2": "type moet all, movies of shows zijn en region een landcode",
+	"server.downloads.no-file-is-in-the-way": "er staat geen bestand meer in de weg van deze download; importeer opnieuw",
 	"server.downloads.a-tracker-is-an-http-https": "een tracker is een http-, https- of udp-adres op internet (lokale vragen toegang tot het lokale netwerk voor de Downloader): {u}",
 	"server.downloads.add-500-torrents-at-most-at": "voeg hoogstens 500 torrents tegelijk toe",
 	"server.downloads.added": "Toegevoegd",

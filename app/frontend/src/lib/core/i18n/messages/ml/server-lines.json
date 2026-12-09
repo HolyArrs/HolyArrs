@@ -239,6 +239,7 @@
 	"server.discover.too-many-lookups-try-again-in": "വളരെയധികം തിരയലുകൾ; ഒരു മിനിറ്റിന് ശേഷം വീണ്ടും ശ്രമിക്കുക",
 	"server.discover.type-must-be-all-movies-or": "type all, movies അല്ലെങ്കിൽ shows ആയിരിക്കണം",
 	"server.discover.type-must-be-all-movies-or-2": "type all, movies അല്ലെങ്കിൽ shows ആയിരിക്കണം, region ഒരു രാജ്യ കോഡും",
+	"server.downloads.no-file-is-in-the-way": "ഈ ഡൗൺലോഡിന് തടസ്സമായി ഇനി ഫയലൊന്നുമില്ല; വീണ്ടും ഇമ്പോർട്ട് ചെയ്യുക",
 	"server.downloads.a-tracker-is-an-http-https": "tracker എന്നത് ഇന്റർനെറ്റിലെ http, https അല്ലെങ്കിൽ udp വിലാസമാണ് (ലോക്കലായവയ്ക്ക് ഡൗൺലോഡറിന്റെ ലോക്കൽ നെറ്റ്‌വർക്ക് ആക്സസ് വേണം): {u}",
 	"server.downloads.add-500-torrents-at-most-at": "ഒരേസമയം പരമാവധി 500 torrent-കൾ ചേർക്കുക",
 	"server.downloads.added": "ചേർത്തു",

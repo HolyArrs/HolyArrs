@@ -239,6 +239,7 @@
 	"server.discover.too-many-lookups-try-again-in": "చాలా లుకప్‌లు; ఒక నిమిషంలో మళ్ళీ ప్రయత్నించండి",
 	"server.discover.type-must-be-all-movies-or": "type all, movies లేదా shows అయి ఉండాలి",
 	"server.discover.type-must-be-all-movies-or-2": "type all, movies లేదా shows అయి ఉండాలి మరియు region దేశ కోడ్",
+	"server.downloads.no-file-is-in-the-way": "ఈ డౌన్‌లోడ్‌కు ఇకపై ఏ ఫైల్ అడ్డు లేదు; మళ్లీ ఇంపోర్ట్ చేయండి",
 	"server.downloads.a-tracker-is-an-http-https": "tracker అంటే ఇంటర్నెట్‌లో http, https లేదా udp చిరునామా (లోకల్ వాటికి డౌన్‌లోడర్ లోకల్ నెట్‌వర్క్ యాక్సెస్ అవసరం): {u}",
 	"server.downloads.add-500-torrents-at-most-at": "ఒకేసారి గరిష్టంగా 500 torrentలు జోడించండి",
 	"server.downloads.added": "జోడించబడింది",
