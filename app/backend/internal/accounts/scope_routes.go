@@ -57,6 +57,7 @@ var RouteScopes = map[string]string{
 	"POST /api/v1/auth/forward/login":                            webserver.ScopeAdmin,
 	"POST /api/v1/people/{id}/movies/review":                     webserver.ScopeRead,
 	"GET /api/v1/health/states":                                  webserver.ScopeHealthRead,
+	"GET /metrics":                                               webserver.ScopeMetrics,
 	"GET /api/v1/plugins":                                        webserver.ScopeAdmin,
 	"GET /api/v1/plugin-images/{path...}":                        webserver.ScopeAdmin,
 	"GET /api/v1/plugins/{id}/settings":                          webserver.ScopeAdmin,
