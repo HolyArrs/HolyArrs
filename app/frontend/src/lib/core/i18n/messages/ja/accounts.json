@@ -445,5 +445,12 @@
 	"accounts.language.retry": "再試行",
 	"accounts.language.dismiss": "閉じる",
 	"accounts.account.watchAdd": "リクエストしたものを自分の Plex ウォッチリストに追加",
-	"accounts.account.watchAddHint": "リクエストが却下または取り下げられると、また外されます。"
+	"accounts.account.watchAddHint": "リクエストが却下または取り下げられると、また外されます。",
+	"accounts.appTokens.title": "スマホとテレビのアプリ",
+	"accounts.appTokens.notUsed": "まだ使われていません",
+	"accounts.appTokens.ends": "使われないと {when} に終了",
+	"accounts.appTokens.remove": "削除",
+	"accounts.appTokens.removeLabel": "{device} のアプリのサインインを削除",
+	"accounts.appTokens.removed": "{device} をサインアウトしました",
+	"accounts.appTokens.failed": "アプリのサインインを削除できませんでした"
 }

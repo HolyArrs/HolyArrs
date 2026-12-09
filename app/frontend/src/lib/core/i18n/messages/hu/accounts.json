@@ -445,5 +445,12 @@
 	"accounts.language.retry": "Újra",
 	"accounts.language.dismiss": "Bezárás",
 	"accounts.account.watchAdd": "Amit kérek, kerüljön a Plex-figyelőlistámra",
-	"accounts.account.watchAddHint": "Újra lekerül, ha a kérést elutasítják vagy visszavonják."
+	"accounts.account.watchAddHint": "Újra lekerül, ha a kérést elutasítják vagy visszavonják.",
+	"accounts.appTokens.title": "Telefonos és tévés appok",
+	"accounts.appTokens.notUsed": "Még nem használt",
+	"accounts.appTokens.ends": "Lejár: {when}, ha nem használják",
+	"accounts.appTokens.remove": "Eltávolítás",
+	"accounts.appTokens.removeLabel": "Az app bejelentkezésének eltávolítása innen: {device}",
+	"accounts.appTokens.removed": "{device} kijelentkezett",
+	"accounts.appTokens.failed": "Nem sikerült eltávolítani az app bejelentkezését"
 }

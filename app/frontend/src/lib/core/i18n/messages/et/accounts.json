@@ -445,5 +445,12 @@
 	"accounts.language.retry": "Proovi uuesti",
 	"accounts.language.dismiss": "Sulge",
 	"accounts.account.watchAdd": "Lisa minu taotlused mu Plexi vaatamisnimekirja",
-	"accounts.account.watchAddHint": "Eemaldatakse uuesti, kui taotlus lükatakse tagasi või võetakse tagasi."
+	"accounts.account.watchAddHint": "Eemaldatakse uuesti, kui taotlus lükatakse tagasi või võetakse tagasi.",
+	"accounts.appTokens.title": "Telefoni- ja telerirakendused",
+	"accounts.appTokens.notUsed": "Pole veel kasutatud",
+	"accounts.appTokens.ends": "Aegub {when}, kui ei kasutata",
+	"accounts.appTokens.remove": "Eemalda",
+	"accounts.appTokens.removeLabel": "Eemalda rakenduse sisselogimine seadmes {device}",
+	"accounts.appTokens.removed": "{device} on välja logitud",
+	"accounts.appTokens.failed": "Rakenduse sisselogimist ei saanud eemaldada"
 }

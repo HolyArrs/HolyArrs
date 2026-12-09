@@ -445,5 +445,12 @@
 	"accounts.language.retry": "Torna-ho a provar",
 	"accounts.language.dismiss": "Descarta",
 	"accounts.account.watchAdd": "Afegeix el que sol·licito a la meva llista de seguiment de Plex",
-	"accounts.account.watchAddHint": "Es treu de nou si la sol·licitud es rebutja o es retira."
+	"accounts.account.watchAddHint": "Es treu de nou si la sol·licitud es rebutja o es retira.",
+	"accounts.appTokens.title": "Apps de mòbil i TV",
+	"accounts.appTokens.notUsed": "Encara no s'ha fet servir",
+	"accounts.appTokens.ends": "Caduca {when} si no es fa servir",
+	"accounts.appTokens.remove": "Treu",
+	"accounts.appTokens.removeLabel": "Treu l'inici de sessió de l'app a {device}",
+	"accounts.appTokens.removed": "{device} ha tancat la sessió",
+	"accounts.appTokens.failed": "No s'ha pogut treure l'inici de sessió de l'app"
 }

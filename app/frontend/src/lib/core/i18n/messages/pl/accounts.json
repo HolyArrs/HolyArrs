@@ -445,5 +445,12 @@
 	"accounts.language.retry": "Spróbuj ponownie",
 	"accounts.language.dismiss": "Zamknij",
 	"accounts.account.watchAdd": "Dodawaj to, o co proszę, do mojej listy obserwowanych w Plex",
-	"accounts.account.watchAddHint": "Zostaje usunięte, jeśli prośba zostanie odrzucona lub wycofana."
+	"accounts.account.watchAddHint": "Zostaje usunięte, jeśli prośba zostanie odrzucona lub wycofana.",
+	"accounts.appTokens.title": "Aplikacje na telefon i TV",
+	"accounts.appTokens.notUsed": "Jeszcze nieużywane",
+	"accounts.appTokens.ends": "Wygasa {when}, jeśli nieużywane",
+	"accounts.appTokens.remove": "Usuń",
+	"accounts.appTokens.removeLabel": "Usuń logowanie aplikacji na {device}",
+	"accounts.appTokens.removed": "{device} wylogowano",
+	"accounts.appTokens.failed": "Nie udało się usunąć logowania aplikacji"
 }

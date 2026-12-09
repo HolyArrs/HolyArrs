@@ -445,5 +445,12 @@
 	"accounts.language.retry": "Mēģināt vēlreiz",
 	"accounts.language.dismiss": "Aizvērt",
 	"accounts.account.watchAdd": "Pievienot manus pieprasījumus manam Plex vēlmju sarakstam",
-	"accounts.account.watchAddHint": "Tiek atkal noņemts, ja pieprasījums tiek noraidīts vai atsaukts."
+	"accounts.account.watchAddHint": "Tiek atkal noņemts, ja pieprasījums tiek noraidīts vai atsaukts.",
+	"accounts.appTokens.title": "Tālruņa un TV lietotnes",
+	"accounts.appTokens.notUsed": "Vēl nav lietota",
+	"accounts.appTokens.ends": "Beigsies {when}, ja netiks lietota",
+	"accounts.appTokens.remove": "Noņemt",
+	"accounts.appTokens.removeLabel": "Noņemt lietotnes pierakstīšanos ierīcē {device}",
+	"accounts.appTokens.removed": "{device} ir izrakstīta",
+	"accounts.appTokens.failed": "Neizdevās noņemt lietotnes pierakstīšanos"
 }

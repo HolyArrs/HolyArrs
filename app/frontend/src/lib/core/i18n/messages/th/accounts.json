@@ -445,5 +445,12 @@
 	"accounts.language.retry": "ลองอีกครั้ง",
 	"accounts.language.dismiss": "ปิด",
 	"accounts.account.watchAdd": "เพิ่มสิ่งที่ฉันขอลงในรายการที่ต้องการดูของ Plex ของฉัน",
-	"accounts.account.watchAddHint": "จะถูกนำออกอีกครั้งถ้าคำขอถูกปฏิเสธหรือถูกถอน"
+	"accounts.account.watchAddHint": "จะถูกนำออกอีกครั้งถ้าคำขอถูกปฏิเสธหรือถูกถอน",
+	"accounts.appTokens.title": "แอปบนโทรศัพท์และทีวี",
+	"accounts.appTokens.notUsed": "ยังไม่ได้ใช้",
+	"accounts.appTokens.ends": "หมดอายุ {when} หากไม่ได้ใช้",
+	"accounts.appTokens.remove": "ลบ",
+	"accounts.appTokens.removeLabel": "ลบการลงชื่อเข้าใช้ของแอปบน {device}",
+	"accounts.appTokens.removed": "{device} ออกจากระบบแล้ว",
+	"accounts.appTokens.failed": "ลบการลงชื่อเข้าใช้ของแอปไม่สำเร็จ"
 }

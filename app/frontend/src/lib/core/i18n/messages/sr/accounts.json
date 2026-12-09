@@ -445,5 +445,12 @@
 	"accounts.language.retry": "Покушај поново",
 	"accounts.language.dismiss": "Затвори",
 	"accounts.account.watchAdd": "Додај оно што захтевам на моју Plex листу за гледање",
-	"accounts.account.watchAddHint": "Поново се уклања ако се захтев одбије или повуче."
+	"accounts.account.watchAddHint": "Поново се уклања ако се захтев одбије или повуче.",
+	"accounts.appTokens.title": "Апликације за телефон и ТВ",
+	"accounts.appTokens.notUsed": "Још није коришћено",
+	"accounts.appTokens.ends": "Истиче {when} ако се не користи",
+	"accounts.appTokens.remove": "Уклони",
+	"accounts.appTokens.removeLabel": "Уклони пријаву апликације на {device}",
+	"accounts.appTokens.removed": "{device} је одјављен",
+	"accounts.appTokens.failed": "Пријава апликације није уклоњена"
 }

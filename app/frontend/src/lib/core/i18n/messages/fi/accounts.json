@@ -445,5 +445,12 @@
 	"accounts.language.retry": "Yritä uudelleen",
 	"accounts.language.dismiss": "Sulje",
 	"accounts.account.watchAdd": "Lisää pyytämäni Plex-katselulistalleni",
-	"accounts.account.watchAddHint": "Poistetaan taas, jos pyyntö hylätään tai perutaan."
+	"accounts.account.watchAddHint": "Poistetaan taas, jos pyyntö hylätään tai perutaan.",
+	"accounts.appTokens.title": "Puhelin- ja TV-sovellukset",
+	"accounts.appTokens.notUsed": "Ei vielä käytetty",
+	"accounts.appTokens.ends": "Päättyy {when}, jos ei käytetä",
+	"accounts.appTokens.remove": "Poista",
+	"accounts.appTokens.removeLabel": "Poista sovelluksen kirjautuminen laitteelta {device}",
+	"accounts.appTokens.removed": "{device} on kirjattu ulos",
+	"accounts.appTokens.failed": "Sovelluksen kirjautumista ei voitu poistaa"
 }

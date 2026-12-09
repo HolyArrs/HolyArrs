@@ -180,6 +180,11 @@ var RoutePerms = map[string]webserver.Perm{
 	"GET /api/v1/auth/sessions":                 webserver.NeedSelf,
 	"DELETE /api/v1/auth/sessions":              webserver.NeedSelf,
 	"DELETE /api/v1/auth/sessions/{sid}":        webserver.NeedSelf,
+	"GET /api/v1/auth/app-tokens":               webserver.NeedSelf,
+	"POST /api/v1/auth/app-tokens":              webserver.NeedSelf,
+	"DELETE /api/v1/auth/app-tokens/{tid}":      webserver.NeedSelf,
+	"GET /api/v1/users/{id}/app-tokens":         webserver.NeedUsers,
+	"DELETE /api/v1/users/{id}/app-tokens/{tid}": webserver.NeedUsers,
 	"PUT /api/v1/account/avatar":                webserver.NeedSelf,
 	"DELETE /api/v1/account/avatar":             webserver.NeedSelf,
 	"GET /api/v1/users/{id}/avatar":             webserver.NeedSignedIn,
@@ -738,7 +743,7 @@ var RoutePerms = map[string]webserver.Perm{
 }
 
 // Scopes lists the scopes a key may be given.
-var Scopes = []string{webserver.ScopeHealthRead, webserver.ScopeRead, webserver.ScopeWrite, webserver.ScopeAdmin, webserver.ScopeControl, webserver.ScopeAll, webserver.ScopeMCP, webserver.ScopeCompat}
+var Scopes = []string{webserver.ScopeHealthRead, webserver.ScopeRead, webserver.ScopeWrite, webserver.ScopeAdmin, webserver.ScopeControl, webserver.ScopeAll, webserver.ScopeMCP, webserver.ScopeCompat, webserver.ScopeApp}
 
 // ScopeNotes says in plain words what each scope reaches; the OpenAPI
 // spec publishes it.
@@ -750,6 +755,7 @@ var ScopeNotes = map[string]string{
 	webserver.ScopeControl:    "The controls: part switches, stage pause, resume and restart, reconnecting one linked app, whole-app restart, restart in safe mode and shut down.",
 	webserver.ScopeAll:        "Read, write and admin together (every route but the controls). Every key made before scopes existed holds this one.",
 	webserver.ScopeMCP:        "An AI connection only: the AI tools route and nothing else. The tools act as the key's person, within their permissions.",
+	webserver.ScopeApp:        "A phone or TV app's sign-in (POST /api/v1/auth/app-tokens): the everyday routes its person may use (browse, search, ask, approve, messages, alerts, /live), never settings, people, sign-in security, the library or the system. An API key cannot be made with it.",
 	webserver.ScopeCompat:     "The arr API only (/sonarr/ and /radarr/, for Seerr and Overseerr, and /lidarr/ for Prowlarr). Only the keys made for it (POST /api/v1/settings/old-app-api/keys/{side}) hold this scope; an API key cannot be made with it.",
 }
 

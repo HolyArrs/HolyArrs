@@ -8,6 +8,7 @@
 	import SaveBar from '#lib/ui/SaveBar.svelte';
 	import SegmentedControl from '#lib/ui/SegmentedControl.svelte';
 	import Sessions from './Sessions.svelte';
+	import AppTokens from './AppTokens.svelte';
 	import PluginLinks from './PluginLinks.svelte';
 	import LanguagePicker from './LanguagePicker.svelte';
 	import LanguageRetry from './LanguageRetry.svelte';
@@ -526,7 +527,7 @@
 	</SettingsCard>
 {/if}
 
-{#snippet devicesBody()}<Sessions path="/auth/sessions" first={5} />{/snippet}
+{#snippet devicesBody()}<Sessions path="/auth/sessions" first={5} /><AppTokens path="/auth/app-tokens" />{/snippet}
 <SettingsCard id="sessions-me" title={t('accounts.account.devices')} description={t('accounts.account.devicesDesc')} icon="tv" children={plain ? undefined : devicesBody} advanced={plain ? devicesBody : undefined} />
 
 {#snippet pluginsBody()}<PluginLinks />{/snippet}

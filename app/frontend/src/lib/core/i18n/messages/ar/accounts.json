@@ -445,5 +445,12 @@
 	"accounts.language.retry": "إعادة المحاولة",
 	"accounts.language.dismiss": "إغلاق",
 	"accounts.account.watchAdd": "أضف ما أطلبه إلى قائمة مشاهدة Plex الخاصة بي",
-	"accounts.account.watchAddHint": "يُزال مرة أخرى إذا رُفض الطلب أو سُحب."
+	"accounts.account.watchAddHint": "يُزال مرة أخرى إذا رُفض الطلب أو سُحب.",
+	"accounts.appTokens.title": "تطبيقات الهاتف والتلفاز",
+	"accounts.appTokens.notUsed": "لم يُستخدم بعد",
+	"accounts.appTokens.ends": "ينتهي {when} إن لم يُستخدم",
+	"accounts.appTokens.remove": "إزالة",
+	"accounts.appTokens.removeLabel": "إزالة تسجيل دخول التطبيق على {device}",
+	"accounts.appTokens.removed": "تم تسجيل خروج {device}",
+	"accounts.appTokens.failed": "تعذّرت إزالة تسجيل دخول التطبيق"
 }

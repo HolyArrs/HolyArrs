@@ -445,5 +445,12 @@
 	"accounts.language.retry": "Riprova",
 	"accounts.language.dismiss": "Chiudi",
 	"accounts.account.watchAdd": "Aggiungi ciò che richiedo alla mia watchlist di Plex",
-	"accounts.account.watchAddHint": "Viene tolto di nuovo se la richiesta viene rifiutata o ritirata."
+	"accounts.account.watchAddHint": "Viene tolto di nuovo se la richiesta viene rifiutata o ritirata.",
+	"accounts.appTokens.title": "App per telefono e TV",
+	"accounts.appTokens.notUsed": "Non ancora usata",
+	"accounts.appTokens.ends": "Scade il {when} se non usata",
+	"accounts.appTokens.remove": "Rimuovi",
+	"accounts.appTokens.removeLabel": "Rimuovi l'accesso dell'app su {device}",
+	"accounts.appTokens.removed": "{device} è disconnesso",
+	"accounts.appTokens.failed": "Impossibile rimuovere l'accesso dell'app"
 }

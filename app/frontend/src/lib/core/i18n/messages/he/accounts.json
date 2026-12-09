@@ -445,5 +445,12 @@
 	"accounts.language.retry": "לנסות שוב",
 	"accounts.language.dismiss": "סגירה",
 	"accounts.account.watchAdd": "הוספת מה שאני מבקש לרשימת הצפייה שלי ב־Plex",
-	"accounts.account.watchAddHint": "יוסר שוב אם הבקשה תידחה או תבוטל."
+	"accounts.account.watchAddHint": "יוסר שוב אם הבקשה תידחה או תבוטל.",
+	"accounts.appTokens.title": "אפליקציות לטלפון ולטלוויזיה",
+	"accounts.appTokens.notUsed": "עדיין לא בשימוש",
+	"accounts.appTokens.ends": "יפוג {when} אם לא ייעשה שימוש",
+	"accounts.appTokens.remove": "הסרה",
+	"accounts.appTokens.removeLabel": "הסרת ההתחברות של האפליקציה ב-{device}",
+	"accounts.appTokens.removed": "{device} התנתק",
+	"accounts.appTokens.failed": "לא ניתן להסיר את התחברות האפליקציה"
 }

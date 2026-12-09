@@ -445,5 +445,12 @@
 	"accounts.language.retry": "Försök igen",
 	"accounts.language.dismiss": "Stäng",
 	"accounts.account.watchAdd": "Lägg till det jag efterfrågar i min Plex-bevakningslista",
-	"accounts.account.watchAddHint": "Tas bort igen om förfrågan avslås eller dras tillbaka."
+	"accounts.account.watchAddHint": "Tas bort igen om förfrågan avslås eller dras tillbaka.",
+	"accounts.appTokens.title": "Mobil- och tv-appar",
+	"accounts.appTokens.notUsed": "Inte använd än",
+	"accounts.appTokens.ends": "Upphör {when} om den inte används",
+	"accounts.appTokens.remove": "Ta bort",
+	"accounts.appTokens.removeLabel": "Ta bort appens inloggning på {device}",
+	"accounts.appTokens.removed": "{device} är utloggad",
+	"accounts.appTokens.failed": "Det gick inte att ta bort appens inloggning"
 }

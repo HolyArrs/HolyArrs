@@ -445,5 +445,12 @@
 	"accounts.language.retry": "Thử lại",
 	"accounts.language.dismiss": "Đóng",
 	"accounts.account.watchAdd": "Thêm những gì tôi yêu cầu vào danh sách xem Plex của tôi",
-	"accounts.account.watchAddHint": "Sẽ bị gỡ lại nếu yêu cầu bị từ chối hoặc rút lại."
+	"accounts.account.watchAddHint": "Sẽ bị gỡ lại nếu yêu cầu bị từ chối hoặc rút lại.",
+	"accounts.appTokens.title": "Ứng dụng điện thoại và TV",
+	"accounts.appTokens.notUsed": "Chưa dùng",
+	"accounts.appTokens.ends": "Hết hạn {when} nếu không dùng",
+	"accounts.appTokens.remove": "Gỡ",
+	"accounts.appTokens.removeLabel": "Gỡ đăng nhập ứng dụng trên {device}",
+	"accounts.appTokens.removed": "{device} đã đăng xuất",
+	"accounts.appTokens.failed": "Không gỡ được đăng nhập ứng dụng"
 }
