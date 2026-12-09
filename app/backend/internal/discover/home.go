@@ -250,6 +250,8 @@ type homeLibraryKind struct {
 	Missing     int   `json:"missing"`
 	Downloading int   `json:"downloading"`
 	Size        int64 `json:"size"`
+	// Better counts items under Good enough, for /metrics only.
+	Better int `json:"-"`
 }
 
 // homeLibraryCounts counts the Library per kind in one query, for the kinds
@@ -276,7 +278,8 @@ func homeLibraryCounts(ctx context.Context, db *sql.DB, where string, args []any
 			COALESCE(sum(s.state IN ('in_library', 'better_wanted')), 0),
 			COALESCE(sum((s.state IN ('wanted', 'chosen') AND i.keep_up_to_date = 1 AND (i.kind != 'episode' OR i.air_date <= ?)) OR s.state IN ('searching', 'held', 'failed', 'needs_a_decision', 'rejected')), 0),
 			COALESCE(sum(s.state IN ('downloading', 'stalled', 'importing')), 0),
-			COALESCE(sum(CASE WHEN f.state = 'present' AND s.state IN ('in_library', 'better_wanted') THEN f.size END), 0)
+			COALESCE(sum(CASE WHEN f.state = 'present' AND s.state IN ('in_library', 'better_wanted') THEN f.size END), 0),
+			COALESCE(sum(s.state = 'better_wanted'), 0)
 		FROM titles t
 		LEFT JOIN gi i ON i.title_id = t.id
 		LEFT JOIN parts p ON p.id = i.part_id
@@ -292,7 +295,7 @@ func homeLibraryCounts(ctx context.Context, db *sql.DB, where string, args []any
 	for rows.Next() {
 		var kind string
 		var c homeLibraryKind
-		if err := rows.Scan(&kind, &c.Titles, &c.Parts, &c.Items, &c.OnDisk, &c.Missing, &c.Downloading, &c.Size); err != nil {
+		if err := rows.Scan(&kind, &c.Titles, &c.Parts, &c.Items, &c.OnDisk, &c.Missing, &c.Downloading, &c.Size, &c.Better); err != nil {
 			return nil, err
 		}
 		out[kind] = c

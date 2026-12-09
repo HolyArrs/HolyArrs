@@ -1339,6 +1339,7 @@
 	"downloads.noDl.add": "Letöltő hozzáadása",
 	"downloads.hl.noUsenetDl": "nincs beállítva Usenet-letöltő",
 	"downloads.hl.noTorrentDl": "nincs beállítva torrentletöltő",
+	"downloads.hl.autoOff": "az automatikus letöltések ki vannak kapcsolva",
 	"downloads.problem.waitingForFiles": "Várakozás a fájlokra",
 	"downloads.problem.importBlocked": "Importálás letiltva",
 	"downloads.problem.missingArticles": "Hiányzó cikkek",

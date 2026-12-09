@@ -74,6 +74,7 @@ var overrides = map[string]Group{
 	"POST /mcp":                                      See,
 	"GET /api/v1/mcp":                                See,
 	"POST /api/v1/mcp":                               See,
+	"GET /metrics":                                   Admin, // for Prometheus keys, not AI apps
 	"GET /healthz":                                   See,
 	"HEAD /healthz":                                  See,
 	"GET /readyz":                                    See,
@@ -108,7 +109,7 @@ var wildOverrides = func() []string {
 }()
 
 // roots are the first path words the app serves. Anything else is unknown.
-var roots = []string{
+var roots = []string{"metrics",
 	"", "api", "sonarr", "radarr", "lidarr", "mcp", "oauth", ".well-known", "login", "plex-done", "live", "invite", "healthz", "readyz", "ping",
 	// the old-app API, below /sonarr/ and /radarr/
 	"calendar", "command", "config", "customformat", "delayprofile", "episode", "exclusions", "importlistexclusion",
