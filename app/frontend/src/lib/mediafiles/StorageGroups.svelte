@@ -11,7 +11,7 @@
 	import SegmentedControl from '#lib/ui/SegmentedControl.svelte';
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import { ask } from '#lib/ui/ask.svelte.ts';
-	import { draftOfGroup, emptyGroup, groupBody, moveId, moveWithin, otherGroupOf, strategies, strategyHint, strategyWord, type GroupDraft, type PlaceView, type StorageGroup, type StorageGroupList } from './storage-groups.ts';
+	import { draftOfGroup, emptyGroup, groupBody, moveId, moveWithin, openTab, kindTabs, otherGroupOf, strategies, strategyHint, strategyWord, type GroupDraft, type PlaceView, type StorageGroup, type StorageGroupList } from './storage-groups.ts';
 
 	type Folder = { id: number; kind: string; label: string; path: string; look_only?: boolean };
 	let { folders = [], canEdit = false }: { folders?: Folder[]; canEdit?: boolean } = $props();
@@ -28,7 +28,7 @@
 	let open = $state(false);
 	let saving = $state(false);
 	// The kind whose folders the editor shows; each kind gets its own tab so a long list of drives stays short.
-	let tab = $state('movie');
+	let picked = $state('movie');
 
 	const byID = $derived(new Map(folders.map((f) => [f.id, f])));
 	// Look-only folders never take a new title, so they cannot join a group.
@@ -36,10 +36,9 @@
 	const kinds = $derived(['movie', 'show', 'music'].filter((k) => folders.some((f) => f.kind === k && !f.look_only)));
 	const kindWord = (k: string) => (k === 'show' ? t('settings.libraryFolders.shows') : k === 'music' ? t('settings.libraryFolders.music') : t('settings.libraryFolders.movies'));
 	const kindOf = (id: number) => byID.get(id)?.kind ?? '';
-	const tabs = $derived(kinds.map((k) => {
-		const n = draft.folders.filter((id) => kindOf(id) === k).length;
-		return { value: k, label: n ? `${kindWord(k)} (${n})` : kindWord(k) };
-	}));
+	const tabs = $derived(kindTabs(kinds, draft.folders, kindOf, kindWord));
+	// A tab whose last folder went away (removed in another window) falls back to one that still has folders.
+	const tab = $derived(openTab(kinds, draft.folders, kindOf, picked));
 	const tabFolders = $derived(choosable.filter((f) => f.kind === tab));
 	const tabOrder = $derived(draft.folders.filter((id) => kindOf(id) === tab));
 	const folderName = (id: number) => { const f = byID.get(id); return f ? f.label || f.path : `#${id}`; };
@@ -103,14 +102,14 @@
 	function openNew() {
 		editing = null;
 		draft = emptyGroup();
-		tab = kinds[0] ?? 'movie';
+		picked = openTab(kinds, [], kindOf);
 		open = true;
 	}
 
 	function openEdit(g: StorageGroup) {
 		editing = g;
 		draft = draftOfGroup(g);
-		tab = kinds.find((k) => draft.folders.some((id) => kindOf(id) === k)) ?? kinds[0] ?? 'movie';
+		picked = openTab(kinds, draft.folders, kindOf);
 		open = true;
 	}
 
@@ -235,7 +234,7 @@
 		<label class="cond"><input type="checkbox" bind:checked={draft.enabled} /> {t('mediafiles.storage.enabled')}</label>
 		<fieldset>
 			<legend>{t('mediafiles.storage.folders')}</legend>
-			{#if tabs.length > 1}<SegmentedControl options={tabs} bind:value={tab} label={t('mediafiles.storage.folders')} size="sm" testid="storage-folder-kind" />{/if}
+			{#if tabs.length > 1}<SegmentedControl options={tabs} bind:value={picked} label={t('mediafiles.storage.folders')} size="sm" testid="storage-folder-kind" />{/if}
 			{#each tabFolders as f (f.id)}
 				{@const other = otherGroupOf(groups ?? [], f.id, editing?.id ?? null)}
 				<label class="cond" title={f.path}>

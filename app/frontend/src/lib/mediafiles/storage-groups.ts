@@ -92,6 +92,20 @@ export function moveWithin(ids: number[], id: number, by: -1 | 1, keep: (id: num
 	return out;
 }
 
+/** kindTabs is one tab per kind of folder, each counting the folders of that kind ticked in the group. */
+export function kindTabs(kinds: string[], ids: number[], kindOf: (id: number) => string, word: (kind: string) => string): { value: string; label: string }[] {
+	return kinds.map((k) => {
+		const n = ids.filter((id) => kindOf(id) === k).length;
+		return { value: k, label: n ? `${word(k)} (${n})` : word(k) };
+	});
+}
+
+/** openTab is the tab the editor shows: the current one while that kind still has folders, else the first kind the group holds, else the first kind. */
+export function openTab(kinds: string[], ids: number[], kindOf: (id: number) => string, current?: string): string {
+	if (current && kinds.includes(current)) return current;
+	return kinds.find((k) => ids.some((id) => kindOf(id) === k)) ?? kinds[0] ?? 'movie';
+}
+
 export const strategyWord = (s: Strategy) => t(`mediafiles.storage.strategy.${s}`);
 
 /** What the strategy does, shown under the choice. */

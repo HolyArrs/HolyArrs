@@ -7,6 +7,7 @@
 	import { reducedMotion } from '../core/motion.ts';
 	import { DUR, EASE } from '../core/transitions.ts';
 	import { dragOffset, dragShuts } from './sheet-drag.ts';
+	import { backdropPress } from './sheet-backdrop.ts';
 
 	let {
 		open = $bindable(false),
@@ -110,15 +111,10 @@
 		dialog.style.transition = reducedMotion() ? 'none' : `transform ${DUR.base}ms ${EASE.out}`;
 		dialog.style.transform = '';
 	}
-	// A click on the dialog box itself means the backdrop was hit. The press has to start there too: selecting text in a field
-	// and letting go past the edge also ends as a click on the dialog box, and that must not close it.
-	let pressedBackdrop = false;
-	function press(e: PointerEvent) {
-		pressedBackdrop = e.target === dialog;
-	}
+	// A click on the dialog box itself means the backdrop was hit, but only when the press started there too (sheet-backdrop.ts).
+	const outside = backdropPress(() => dialog);
 	function backdrop(e: MouseEvent) {
-		if (e.target === dialog && pressedBackdrop) open = false;
-		pressedBackdrop = false;
+		if (outside.click(e.target)) open = false;
 	}
 </script>
 
@@ -131,7 +127,9 @@
 	aria-describedby={description ? `${id}-d` : undefined}
 	onclose={closed}
 	oncancel={cancel}
-	onpointerdown={press}
+	onpointerdown={(e) => outside.down(e.target)}
+	onpointerup={(e) => outside.up(e.target)}
+	onpointercancel={() => outside.up(null)}
 	onclick={backdrop}
 >
 	<!-- The grab handle and title row are a drag surface for touch; Escape and the close button do the same from the keyboard. -->
