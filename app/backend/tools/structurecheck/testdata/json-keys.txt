@@ -1664,6 +1664,7 @@ proxy_url
 public_client
 publishDate
 published_at
+pushover_key
 qbittorrent
 qid
 qualities
