@@ -51,8 +51,7 @@ func (s *Sender) Summary(ctx context.Context, now time.Time) error {
 		return err
 	}
 	since := now.Add(-24 * time.Hour)
-	var v string
-	if db.QueryRowContext(ctx, "SELECT value FROM settings WHERE grp = 'alerts' AND key = 'summary_sent'").Scan(&v) == nil {
+	if v, ok, _ := database.SettingFound(ctx, db, "alerts", "summary_sent"); ok {
 		if last, err := time.Parse(time.RFC3339, v); err == nil {
 			if last.In(now.Location()).Format(time.DateOnly) == now.Format(time.DateOnly) {
 				return nil
@@ -62,33 +61,37 @@ func (s *Sender) Summary(ctx context.Context, now time.Time) error {
 			}
 		}
 	}
-	events, err := database.Select[domain.Event](ctx, s.Store.ReadEvents(), "events",
-		"kind IN ('import_done', 'import_partly_done', 'download_failed', ?) AND at > ? AND at <= ? ORDER BY at, id",
-		domain.EventNeedsDecision, database.FormatTime(since.UTC()), database.FormatTime(now.UTC()))
-	if err != nil {
-		return err
-	}
 	var in, failed tally
-	for _, e := range events {
-		name := e.Summary
-		if e.TitleID != nil {
-			_ = db.QueryRowContext(ctx, "SELECT name FROM titles WHERE id = ?", *e.TitleID).Scan(&name)
+	f := database.EventFilter{Kinds: []string{"import_done", "import_partly_done", "download_failed", domain.EventNeedsDecision},
+		From: since.UTC(), To: now.UTC(), Limit: 500}
+	for {
+		events, _, err := s.Store.Events(ctx, f)
+		if err != nil {
+			return err
 		}
-		if e.Kind == "import_done" || e.Kind == "import_partly_done" {
-			in.add(name)
-		} else {
-			failed.add(name)
+		// Newest first from the store; the summary lists oldest first.
+		for _, e := range slices.Backward(events) {
+			name := e.Summary
+			if e.TitleID != nil {
+				if n := s.titleName(ctx, *e.TitleID); n != "" {
+					name = n
+				}
+			}
+			if e.Kind == "import_done" || e.Kind == "import_partly_done" {
+				in.add(name)
+			} else {
+				failed.add(name)
+			}
 		}
+		if len(events) < f.Limit {
+			break
+		}
+		f.Offset += len(events)
 	}
 	// Marked before sending: a summary that could not go is not sent over
 	// and over; the Alert shows why.
-	stamp := database.FormatTime(now)
 	err = s.Store.Write(ctx, func(tx *sql.Tx) error {
-		const by = `{"kind":"system"}`
-		_, err := tx.Exec(`INSERT INTO settings (grp, key, value, created_at, created_by, updated_at, updated_by) VALUES ('alerts', 'summary_sent', ?, ?, ?, ?, ?)
-			ON CONFLICT (grp, key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at`,
-			now.UTC().Format(time.RFC3339), stamp, by, stamp, by)
-		return err
+		return database.PutSetting(tx, "alerts", "summary_sent", now.UTC().Format(time.RFC3339), domain.System, now)
 	})
 	if err != nil || len(in.names)+len(failed.names) == 0 {
 		return err
