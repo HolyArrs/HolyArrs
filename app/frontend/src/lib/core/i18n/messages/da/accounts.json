@@ -295,6 +295,10 @@
 	"accounts.account.signsOut": "Logger dine andre enheder ud.",
 	"accounts.account.keepsWorking": "Dit {method}-login virker stadig.",
 	"accounts.account.preferences": "Præferencer",
+	"accounts.account.titleOpening": "Titler fra biblioteket åbner på",
+	"accounts.account.titleOpeningHint": "Når du åbner en film eller serie fra dit bibliotek",
+	"accounts.account.titleOpeningOther": "Andre titler åbner på",
+	"accounts.account.titleOpeningOtherHint": "Når du åbner en film eller serie fra en anden side",
 	"accounts.account.trailers": "Trailere",
 	"accounts.account.trailersHint": "Auto respekterer Reducer bevægelse og datasparer",
 	"accounts.account.trailersMinimal": "Fra i det minimale udseende",
@@ -441,5 +445,12 @@
 	"accounts.language.retry": "Prøv igen",
 	"accounts.language.dismiss": "Luk",
 	"accounts.account.watchAdd": "Føj det, jeg anmoder om, til min Plex-ønskeliste",
-	"accounts.account.watchAddHint": "Fjernes igen, hvis anmodningen bliver afvist eller trukket tilbage."
+	"accounts.account.watchAddHint": "Fjernes igen, hvis anmodningen bliver afvist eller trukket tilbage.",
+	"accounts.appTokens.title": "Telefon- og tv-apps",
+	"accounts.appTokens.notUsed": "Ikke brugt endnu",
+	"accounts.appTokens.ends": "Udløber {when}, hvis den ikke bruges",
+	"accounts.appTokens.remove": "Fjern",
+	"accounts.appTokens.removeLabel": "Fjern appens login på {device}",
+	"accounts.appTokens.removed": "{device} er logget ud",
+	"accounts.appTokens.failed": "Kunne ikke fjerne appens login"
 }

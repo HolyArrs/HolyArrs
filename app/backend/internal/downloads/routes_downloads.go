@@ -525,6 +525,9 @@ func (a *Web) DownloadsView(w http.ResponseWriter, r *http.Request) {
 			row.Text = "The import could not finish on its own; see Needs a decision."
 		case "import_refused":
 			row.Text = "The files were not what the name said; HolyArrs looks for another copy."
+			if d.ReleaseID == nil {
+				row.Text = "The files were not what the name said; they stay in the Downloader."
+			}
 			if row.SlotState == string(mediafiles.SlotInLibrary) {
 				row.Text = "The files were not what the name said; the copy already in the library stays."
 			}

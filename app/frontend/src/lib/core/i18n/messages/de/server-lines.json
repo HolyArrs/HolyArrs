@@ -2518,5 +2518,13 @@
 	"server.library.deleted-for-good": "{path} endgültig gelöscht",
 	"server.library.send-kind-movie-show-or-music": "sende ?kind=movie, show oder music",
 	"server.library.this-version-s-file-is-back": "die Datei dieser Variante liegt wieder auf dem Datenträger; erst den Titel neu einlesen",
-	"server.library.version-library-folder-unread": "der Bibliotheksordner dieser Variante ist nicht lesbar oder leer; prüfe, ob sein Laufwerk verbunden ist"
+	"server.library.version-library-folder-unread": "der Bibliotheksordner dieser Variante ist nicht lesbar oder leer; prüfe, ob sein Laufwerk verbunden ist",
+	"server.plugins.send-for-owner-or-for-everyone": "sende {\"for\": \"owner\"} oder {\"for\": \"everyone\", \"kids\": true}",
+	"server.accounts.removed-s-app-sign-in-on": "{name} hat die App-Anmeldung von {name2} auf {device} entfernt",
+	"server.accounts.removed-the-app-sign-in-on": "{name} hat die App-Anmeldung auf {device} entfernt",
+	"server.accounts.signed-in-the-app-on": "{name} hat sich in der App auf {device} angemeldet",
+	"server.accounts.no-such-app-sign-in": "keine solche App-Anmeldung",
+	"server.accounts.send-device-living-room-tv": "sende {\"device\": \"Wohnzimmer-TV\"}",
+	"server.accounts.sign-in-with-your-password-on": "melde dich zuerst mit deinem Passwort auf diesem Gerät an und frage dann eine App-Anmeldung an",
+	"server.accounts.you-have-app-sign-ins-remove": "du hast {appmax} App-Anmeldungen; entferne eine unter Mein Konto"
 }

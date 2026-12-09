@@ -1,6 +1,7 @@
 DELETE /api/v1/account/avatar delete
 DELETE /api/v1/alerts/{id} delete
 DELETE /api/v1/asks/{id} delete
+DELETE /api/v1/auth/app-tokens/{tid} admin
 DELETE /api/v1/auth/keys/{id} admin
 DELETE /api/v1/auth/media-link/{kind} admin
 DELETE /api/v1/auth/plex/link admin
@@ -43,6 +44,7 @@ DELETE /api/v1/turned-down delete
 DELETE /api/v1/turned-down/{id} delete
 DELETE /api/v1/users/invites/{id} admin
 DELETE /api/v1/users/{id} admin
+DELETE /api/v1/users/{id}/app-tokens/{tid} admin
 DELETE /api/v1/users/{id}/media-link/{kind} admin
 DELETE /api/v1/users/{id}/sessions/{sid} admin
 DELETE /blocklist/bulk delete
@@ -89,6 +91,7 @@ GET /api/v1/asks/limit see
 GET /api/v1/asks/{id} see
 GET /api/v1/asks/{id}/parts see
 GET /api/v1/auth/ai-connect admin
+GET /api/v1/auth/app-tokens admin
 GET /api/v1/auth/invites/{token} admin
 GET /api/v1/auth/keys admin
 GET /api/v1/auth/me see
@@ -335,6 +338,7 @@ GET /api/v1/users admin
 GET /api/v1/users/invite-media admin
 GET /api/v1/users/invites admin
 GET /api/v1/users/media-accounts admin
+GET /api/v1/users/{id}/app-tokens admin
 GET /api/v1/users/{id}/avatar admin
 GET /api/v1/users/{id}/sessions admin
 GET /api/v1/watch-services see
@@ -376,6 +380,7 @@ GET /log see
 GET /login admin
 GET /mcp see
 GET /mediacover/{id}/{file} see
+GET /metrics admin
 GET /movie see
 GET /movie/lookup see
 GET /movie/lookup/imdb see
@@ -429,6 +434,7 @@ POST /api/v1/asks/remove delete
 POST /api/v1/asks/{id}/approve approve
 POST /api/v1/asks/{id}/turn-down approve
 POST /api/v1/auth/ai-connect admin
+POST /api/v1/auth/app-tokens admin
 POST /api/v1/auth/forward/link admin
 POST /api/v1/auth/forward/login admin
 POST /api/v1/auth/import/{kind} admin
@@ -738,6 +744,7 @@ PUT /api/v1/plugins/dev-mode admin
 PUT /api/v1/plugins/file-lock admin
 PUT /api/v1/plugins/net-lock admin
 PUT /api/v1/plugins/{id}/owner-hosts admin
+PUT /api/v1/plugins/{id}/pages/{page} admin
 PUT /api/v1/plugins/{id}/settings admin
 PUT /api/v1/plugins/{id}/test-versions admin
 PUT /api/v1/schedules/{kind} settings

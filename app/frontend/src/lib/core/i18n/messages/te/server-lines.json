@@ -2518,5 +2518,13 @@
 	"server.library.deleted-for-good": "{path} శాశ్వతంగా తొలగించబడింది",
 	"server.library.send-kind-movie-show-or-music": "?kind=movie, show లేదా music పంపండి",
 	"server.library.this-version-s-file-is-back": "ఈ వెర్షన్ ఫైల్ మళ్లీ డిస్క్‌లో ఉంది; ముందుగా టైటిల్‌ను రీస్కాన్ చేయండి",
-	"server.library.version-library-folder-unread": "ఈ వెర్షన్ లైబ్రరీ ఫోల్డర్‌ను చదవలేకపోతున్నాం లేదా అది ఖాళీగా ఉంది; దాని డ్రైవ్ కనెక్ట్ అయిందో లేదో చూడండి"
+	"server.library.version-library-folder-unread": "ఈ వెర్షన్ లైబ్రరీ ఫోల్డర్‌ను చదవలేకపోతున్నాం లేదా అది ఖాళీగా ఉంది; దాని డ్రైవ్ కనెక్ట్ అయిందో లేదో చూడండి",
+	"server.plugins.send-for-owner-or-for-everyone": "{\"for\": \"owner\"} లేదా {\"for\": \"everyone\", \"kids\": true} పంపండి",
+	"server.accounts.removed-s-app-sign-in-on": "{device}లో {name2} యాప్ సైన్-ఇన్‌ను {name} తొలగించారు",
+	"server.accounts.removed-the-app-sign-in-on": "{device}లో యాప్ సైన్-ఇన్‌ను {name} తొలగించారు",
+	"server.accounts.signed-in-the-app-on": "{name} {device}లో యాప్‌లో సైన్ ఇన్ చేశారు",
+	"server.accounts.no-such-app-sign-in": "అలాంటి యాప్ సైన్-ఇన్ లేదు",
+	"server.accounts.send-device-living-room-tv": "పంపండి {\"device\": \"లివింగ్ రూమ్ టీవీ\"}",
+	"server.accounts.sign-in-with-your-password-on": "ముందు ఈ పరికరంలో మీ పాస్‌వర్డ్‌తో సైన్ ఇన్ చేసి, తర్వాత యాప్ సైన్-ఇన్ అడగండి",
+	"server.accounts.you-have-app-sign-ins-remove": "మీకు {appmax} యాప్ సైన్-ఇన్‌లు ఉన్నాయి; నా ఖాతాలో ఒకదాన్ని తొలగించండి"
 }

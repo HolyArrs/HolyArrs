@@ -1,6 +1,7 @@
 DELETE /api/v1/account/avatar auth=self scope=write assurance=false part=core
 DELETE /api/v1/alerts/{id} auth=settings scope=write assurance=false part=core
 DELETE /api/v1/asks/{id} auth=ask scope=write assurance=false part=wishlist
+DELETE /api/v1/auth/app-tokens/{tid} auth=self scope=admin assurance=false part=-
 DELETE /api/v1/auth/keys/{id} auth=settings scope=admin assurance=true part=core
 DELETE /api/v1/auth/media-link/{kind} auth=self scope=admin assurance=true part=core
 DELETE /api/v1/auth/plex/link auth=owner scope=admin assurance=true part=core
@@ -43,6 +44,7 @@ DELETE /api/v1/turned-down auth=manage_library scope=write assurance=false part=
 DELETE /api/v1/turned-down/{id} auth=manage_library scope=write assurance=false part=media
 DELETE /api/v1/users/invites/{id} auth=users scope=admin assurance=false part=core
 DELETE /api/v1/users/{id} auth=users scope=admin assurance=true part=core
+DELETE /api/v1/users/{id}/app-tokens/{tid} auth=users scope=admin assurance=false part=-
 DELETE /api/v1/users/{id}/media-link/{kind} auth=owner scope=admin assurance=true part=core
 DELETE /api/v1/users/{id}/sessions/{sid} auth=users scope=admin assurance=false part=core
 DELETE /blocklist/bulk auth=unlisted scope=admin assurance=false part=-
@@ -89,6 +91,7 @@ GET /api/v1/asks/limit auth=ask scope=read assurance=false part=wishlist
 GET /api/v1/asks/{id} auth=signed_in scope=read assurance=false part=wishlist
 GET /api/v1/asks/{id}/parts auth=signed_in scope=read assurance=false part=wishlist
 GET /api/v1/auth/ai-connect auth=signed_in scope=read assurance=false part=core
+GET /api/v1/auth/app-tokens auth=self scope=admin assurance=false part=-
 GET /api/v1/auth/invites/{token} auth=unlisted scope=admin assurance=false part=core
 GET /api/v1/auth/keys auth=settings scope=admin assurance=false part=core
 GET /api/v1/auth/me auth=self scope=read assurance=false part=core
@@ -241,7 +244,7 @@ GET /api/v1/plugin-hooks/tools auth=owner scope=admin assurance=false part=core
 GET /api/v1/plugin-hooks/users auth=owner scope=admin assurance=false part=core
 GET /api/v1/plugin-images/{path...} auth=owner scope=admin assurance=false part=core
 GET /api/v1/plugin-page-files/{token}/{path...} auth=public scope=read assurance=false part=core
-GET /api/v1/plugin-pages auth=owner scope=admin assurance=false part=core
+GET /api/v1/plugin-pages auth=signed_in scope=admin assurance=false part=core
 GET /api/v1/plugin-stream/{token} auth=signed_in scope=read assurance=false part=core
 GET /api/v1/plugin-widgets auth=signed_in scope=read assurance=false part=core
 GET /api/v1/plugins auth=owner scope=admin assurance=false part=core
@@ -335,6 +338,7 @@ GET /api/v1/users auth=users scope=admin assurance=false part=core
 GET /api/v1/users/invite-media auth=owner scope=admin assurance=false part=core
 GET /api/v1/users/invites auth=users scope=admin assurance=false part=core
 GET /api/v1/users/media-accounts auth=owner scope=admin assurance=false part=core
+GET /api/v1/users/{id}/app-tokens auth=users scope=admin assurance=false part=-
 GET /api/v1/users/{id}/avatar auth=signed_in scope=read assurance=false part=core
 GET /api/v1/users/{id}/sessions auth=users scope=admin assurance=false part=core
 GET /api/v1/watch-services auth=signed_in scope=read assurance=false part=media
@@ -376,6 +380,7 @@ GET /log auth=unlisted scope=admin assurance=false part=-
 GET /login auth=self scope=read assurance=false part=core
 GET /mcp auth=signed_in scope=mcp assurance=false part=core
 GET /mediacover/{id}/{file} auth=unlisted scope=admin assurance=false part=-
+GET /metrics auth=manage_library scope=metrics_read assurance=false part=core
 GET /movie auth=unlisted scope=admin assurance=false part=-
 GET /movie/lookup auth=unlisted scope=admin assurance=false part=-
 GET /movie/lookup/imdb auth=unlisted scope=admin assurance=false part=-
@@ -429,6 +434,7 @@ POST /api/v1/asks/remove auth=approve scope=write assurance=false part=wishlist
 POST /api/v1/asks/{id}/approve auth=approve scope=write assurance=false part=wishlist
 POST /api/v1/asks/{id}/turn-down auth=approve scope=write assurance=false part=wishlist
 POST /api/v1/auth/ai-connect auth=settings scope=admin assurance=true part=core
+POST /api/v1/auth/app-tokens auth=self scope=admin assurance=true part=-
 POST /api/v1/auth/forward/link auth=self scope=admin assurance=true part=core
 POST /api/v1/auth/forward/login auth=public scope=admin assurance=false part=core
 POST /api/v1/auth/import/{kind} auth=owner scope=admin assurance=true part=core
@@ -593,9 +599,9 @@ POST /api/v1/plugin-hooks/sections auth=owner scope=admin assurance=false part=c
 POST /api/v1/plugin-hooks/stream auth=owner scope=admin assurance=false part=core
 POST /api/v1/plugin-hooks/subtitles auth=owner scope=admin assurance=false part=core
 POST /api/v1/plugin-hooks/tools auth=owner scope=admin assurance=false part=core
-POST /api/v1/plugin-pages/{plugin}/call auth=owner scope=admin assurance=false part=core
-POST /api/v1/plugin-pages/{plugin}/play auth=owner scope=admin assurance=false part=core
-POST /api/v1/plugin-pages/{plugin}/{page}/open auth=owner scope=admin assurance=false part=core
+POST /api/v1/plugin-pages/{plugin}/call auth=signed_in scope=admin assurance=false part=core
+POST /api/v1/plugin-pages/{plugin}/play auth=signed_in scope=admin assurance=false part=core
+POST /api/v1/plugin-pages/{plugin}/{page}/open auth=signed_in scope=admin assurance=false part=core
 POST /api/v1/plugins/refresh auth=owner scope=admin assurance=false part=core
 POST /api/v1/plugins/{id}/approve auth=owner scope=admin assurance=false part=core
 POST /api/v1/plugins/{id}/dev-install auth=owner scope=admin assurance=false part=core
@@ -738,6 +744,7 @@ PUT /api/v1/plugins/dev-mode auth=owner scope=admin assurance=false part=core
 PUT /api/v1/plugins/file-lock auth=owner scope=admin assurance=false part=core
 PUT /api/v1/plugins/net-lock auth=owner scope=admin assurance=false part=core
 PUT /api/v1/plugins/{id}/owner-hosts auth=owner scope=admin assurance=false part=core
+PUT /api/v1/plugins/{id}/pages/{page} auth=owner scope=admin assurance=false part=core
 PUT /api/v1/plugins/{id}/settings auth=owner scope=admin assurance=false part=core
 PUT /api/v1/plugins/{id}/test-versions auth=owner scope=admin assurance=false part=core
 PUT /api/v1/schedules/{kind} auth=settings scope=write assurance=false part=core

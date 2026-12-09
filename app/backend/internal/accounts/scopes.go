@@ -36,10 +36,10 @@ var RoutePerms = map[string]webserver.Perm{
 	"DELETE /api/v1/my/plugin-links/{plugin}":           webserver.NeedSelf,
 	"GET /api/v1/plugin-widgets":                        webserver.NeedSignedIn,
 	"GET /api/v1/titles/{id}/plugin-sections":           webserver.NeedSignedIn,
-	"GET /api/v1/plugin-pages":                          webserver.NeedOwner,
-	"POST /api/v1/plugin-pages/{plugin}/{page}/open":    webserver.NeedOwner,
-	"POST /api/v1/plugin-pages/{plugin}/call":           webserver.NeedOwner,
-	"POST /api/v1/plugin-pages/{plugin}/play":           webserver.NeedOwner,
+	"GET /api/v1/plugin-pages":                          webserver.NeedSignedIn,
+	"POST /api/v1/plugin-pages/{plugin}/{page}/open":    webserver.NeedSignedIn,
+	"POST /api/v1/plugin-pages/{plugin}/call":           webserver.NeedSignedIn,
+	"POST /api/v1/plugin-pages/{plugin}/play":           webserver.NeedSignedIn,
 	"GET /api/v1/plugin-hooks/downloader":               webserver.NeedOwner, // a plugin token only; the handler refuses people
 	"POST /api/v1/plugin-hooks/downloader":              webserver.NeedOwner, // a plugin token only; the handler refuses people
 	"GET /api/v1/plugin-hooks/releases":                 webserver.NeedOwner, // a plugin token only; the handler refuses people
@@ -68,6 +68,7 @@ var RoutePerms = map[string]webserver.Perm{
 	"POST /api/v1/plugins/{id}/test-event":              webserver.NeedOwner,
 	"PUT /api/v1/plugins/{id}/test-versions":            webserver.NeedOwner,
 	"POST /api/v1/plugins/{id}/approve":                 webserver.NeedOwner,
+	"PUT /api/v1/plugins/{id}/pages/{page}":             webserver.NeedOwner,
 	"PUT /api/v1/plugins/{id}/owner-hosts":              webserver.NeedOwner,
 	"DELETE /api/v1/plugins/{id}":                       webserver.NeedOwner,
 	"GET /api/v1/plugins/{id}/settings":                 webserver.NeedOwner,
@@ -179,6 +180,11 @@ var RoutePerms = map[string]webserver.Perm{
 	"GET /api/v1/auth/sessions":                 webserver.NeedSelf,
 	"DELETE /api/v1/auth/sessions":              webserver.NeedSelf,
 	"DELETE /api/v1/auth/sessions/{sid}":        webserver.NeedSelf,
+	"GET /api/v1/auth/app-tokens":               webserver.NeedSelf,
+	"POST /api/v1/auth/app-tokens":              webserver.NeedSelf,
+	"DELETE /api/v1/auth/app-tokens/{tid}":      webserver.NeedSelf,
+	"GET /api/v1/users/{id}/app-tokens":         webserver.NeedUsers,
+	"DELETE /api/v1/users/{id}/app-tokens/{tid}": webserver.NeedUsers,
 	"PUT /api/v1/account/avatar":                webserver.NeedSelf,
 	"DELETE /api/v1/account/avatar":             webserver.NeedSelf,
 	"GET /api/v1/users/{id}/avatar":             webserver.NeedSignedIn,
@@ -279,8 +285,7 @@ var RoutePerms = map[string]webserver.Perm{
 	"GET /api/v1/auth/ai-connect":                         webserver.NeedSignedIn,
 	"POST /api/v1/auth/ai-connect":                        webserver.PermSettings, // as for making a key: the app gets one
 
-	// Requests: everyone sees their own asks and messages; asking needs
-	// ask, deciding needs approve.
+	// Requests: everyone sees their own asks and messages; asking needs ask, deciding needs approve.
 	"GET /api/v1/asks":                       webserver.NeedSignedIn,
 	"GET /api/v1/asks/{id}":                  webserver.NeedSignedIn,
 	"GET /api/v1/asks/{id}/parts":            webserver.NeedSignedIn,
@@ -738,20 +743,7 @@ var RoutePerms = map[string]webserver.Perm{
 }
 
 // Scopes lists the scopes a key may be given.
-var Scopes = []string{webserver.ScopeHealthRead, webserver.ScopeRead, webserver.ScopeWrite, webserver.ScopeAdmin, webserver.ScopeControl, webserver.ScopeAll, webserver.ScopeMCP, webserver.ScopeCompat}
-
-// ScopeNotes says in plain words what each scope reaches; the OpenAPI
-// spec publishes it.
-var ScopeNotes = map[string]string{
-	webserver.ScopeHealthRead: "Health states only, for monitoring companions.",
-	webserver.ScopeRead:       "Look: the GET routes that hand out no secrets (backups, keys, tokens, sign-in settings and the people list need admin).",
-	webserver.ScopeWrite:      "Change: every route that is not a GET, except the admin ones and the controls.",
-	webserver.ScopeAdmin:      "People, invites, ask limits, API keys, password and two-factor sign-in, sign-in settings, backups (list, download, restore) and the outside-service key settings: every route only the owner or an admin may use, the key and sign-in routes of My account, and every GET route not marked read. Making or promoting an admin also needs the control scope.",
-	webserver.ScopeControl:    "The controls: part switches, stage pause, resume and restart, reconnecting one linked app, whole-app restart, restart in safe mode and shut down.",
-	webserver.ScopeAll:        "Read, write and admin together (every route but the controls). Every key made before scopes existed holds this one.",
-	webserver.ScopeMCP:        "An AI connection only: the AI tools route and nothing else. The tools act as the key's person, within their permissions.",
-	webserver.ScopeCompat:     "The arr API only (/sonarr/ and /radarr/, for Seerr and Overseerr, and /lidarr/ for Prowlarr). Only the keys made for it (POST /api/v1/settings/old-app-api/keys/{side}) hold this scope; an API key cannot be made with it.",
-}
+var Scopes = []string{webserver.ScopeHealthRead, webserver.ScopeMetrics, webserver.ScopeRead, webserver.ScopeWrite, webserver.ScopeAdmin, webserver.ScopeControl, webserver.ScopeAll, webserver.ScopeMCP, webserver.ScopeCompat, webserver.ScopeApp}
 
 // Gate checks every signed-in request against RoutePerms. It must sit
 // between Middleware and the mux.

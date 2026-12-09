@@ -295,6 +295,10 @@
 	"accounts.account.signsOut": "Mengeluarkan perangkat lainmu.",
 	"accounts.account.keepsWorking": "Masuk {method}-mu tetap berfungsi.",
 	"accounts.account.preferences": "Preferensi",
+	"accounts.account.titleOpening": "Judul Pustaka terbuka di",
+	"accounts.account.titleOpeningHint": "Saat kamu membuka film atau acara dari Pustaka",
+	"accounts.account.titleOpeningOther": "Judul lain terbuka di",
+	"accounts.account.titleOpeningOtherHint": "Saat kamu membuka film atau acara dari halaman lain",
 	"accounts.account.trailers": "Trailer",
 	"accounts.account.trailersHint": "Otomatis mengikuti Kurangi gerakan dan penghemat data",
 	"accounts.account.trailersMinimal": "Mati di tampilan minimal",
@@ -441,5 +445,12 @@
 	"accounts.language.retry": "Coba lagi",
 	"accounts.language.dismiss": "Tutup",
 	"accounts.account.watchAdd": "Tambahkan yang saya minta ke watchlist Plex saya",
-	"accounts.account.watchAddHint": "Dihapus lagi jika permintaan ditolak atau ditarik."
+	"accounts.account.watchAddHint": "Dihapus lagi jika permintaan ditolak atau ditarik.",
+	"accounts.appTokens.title": "Aplikasi ponsel dan TV",
+	"accounts.appTokens.notUsed": "Belum dipakai",
+	"accounts.appTokens.ends": "Berakhir {when} jika tidak dipakai",
+	"accounts.appTokens.remove": "Hapus",
+	"accounts.appTokens.removeLabel": "Hapus login aplikasi di {device}",
+	"accounts.appTokens.removed": "{device} sudah keluar",
+	"accounts.appTokens.failed": "Login aplikasi tidak bisa dihapus"
 }

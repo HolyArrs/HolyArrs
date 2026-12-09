@@ -2518,5 +2518,13 @@
 	"server.library.deleted-for-good": "{path} நிரந்தரமாக நீக்கப்பட்டது",
 	"server.library.send-kind-movie-show-or-music": "?kind=movie, show அல்லது music அனுப்புங்கள்",
 	"server.library.this-version-s-file-is-back": "இந்தப் பதிப்பின் கோப்பு மீண்டும் வட்டில் உள்ளது; முதலில் தலைப்பை மீண்டும் ஸ்கேன் செய்யுங்கள்",
-	"server.library.version-library-folder-unread": "இந்தப் பதிப்பின் நூலகக் கோப்புறையைப் படிக்க முடியவில்லை அல்லது அது காலியாக உள்ளது; அதன் இயக்ககம் இணைக்கப்பட்டுள்ளதா எனப் பாருங்கள்"
+	"server.library.version-library-folder-unread": "இந்தப் பதிப்பின் நூலகக் கோப்புறையைப் படிக்க முடியவில்லை அல்லது அது காலியாக உள்ளது; அதன் இயக்ககம் இணைக்கப்பட்டுள்ளதா எனப் பாருங்கள்",
+	"server.plugins.send-for-owner-or-for-everyone": "அனுப்பு {\"for\": \"owner\"} அல்லது {\"for\": \"everyone\", \"kids\": true}",
+	"server.accounts.removed-s-app-sign-in-on": "{device} சாதனத்தில் {name2} இன் ஆப் உள்நுழைவை {name} நீக்கினார்",
+	"server.accounts.removed-the-app-sign-in-on": "{device} சாதனத்தில் ஆப் உள்நுழைவை {name} நீக்கினார்",
+	"server.accounts.signed-in-the-app-on": "{name} {device} சாதனத்தில் ஆப்பில் உள்நுழைந்தார்",
+	"server.accounts.no-such-app-sign-in": "அப்படியொரு ஆப் உள்நுழைவு இல்லை",
+	"server.accounts.send-device-living-room-tv": "அனுப்புங்கள் {\"device\": \"வரவேற்பறை டிவி\"}",
+	"server.accounts.sign-in-with-your-password-on": "முதலில் இந்தச் சாதனத்தில் கடவுச்சொல்லால் உள்நுழைந்து, பிறகு ஆப் உள்நுழைவைக் கேளுங்கள்",
+	"server.accounts.you-have-app-sign-ins-remove": "உங்களிடம் {appmax} ஆப் உள்நுழைவுகள் உள்ளன; எனது கணக்கில் ஒன்றை நீக்குங்கள்"
 }

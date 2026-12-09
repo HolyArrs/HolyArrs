@@ -3,12 +3,14 @@
 	// Collapsible Library section on a title page.
 	import type { Snippet } from 'svelte';
 	import Icon from './Icon.svelte';
+	import { createLibraryLanding } from './library-landing.ts';
+	const land = createLibraryLanding();
 
 	let { note = t('ui.librarySection.note'), children }: { note?: string; children: Snippet } = $props();
 	let open = $state(true);
 </script>
 
-<section class="tp-library" aria-labelledby="h-library" data-testid="title-library">
+<section use:land class="tp-library" aria-labelledby="h-library" data-testid="title-library">
 	<details bind:open>
 		<summary>
 			<span class="t">

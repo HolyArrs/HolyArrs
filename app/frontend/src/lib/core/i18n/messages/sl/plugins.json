@@ -402,5 +402,10 @@
 	"plugins.remoteFunnelError": "Tailscale tega ni dovolil: {error}",
 	"plugins.remoteFunnelUpdate": "Za uporabo posodobite vtičnik Tailscale.",
 	"plugins.remoteFunnelAIOff": "Povezave UI so izklopljene, zato se aplikacije UI še ne morejo povezati.",
-	"plugins.remoteFunnelAIOn": "Vklopi povezave UI"
+	"plugins.remoteFunnelAIOn": "Vklopi povezave UI",
+	"plugins.pageWho": "Kdo lahko odpre {title}",
+	"plugins.pageForOwner": "Samo jaz",
+	"plugins.pageForAdmins": "Skrbniki",
+	"plugins.pageForEveryone": "Vsi prijavljeni",
+	"plugins.pageForKids": "Vsi, tudi otroci"
 }

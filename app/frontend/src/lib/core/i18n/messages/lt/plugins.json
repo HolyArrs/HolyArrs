@@ -402,5 +402,10 @@
 	"plugins.remoteFunnelError": "Tailscale to neleido: {error}",
 	"plugins.remoteFunnelUpdate": "Atnaujinkite Tailscale papildinį, kad galėtumėte tai naudoti.",
 	"plugins.remoteFunnelAIOff": "DI jungtys išjungtos, todėl DI programos dar negali prisijungti.",
-	"plugins.remoteFunnelAIOn": "Įjungti DI jungtis"
+	"plugins.remoteFunnelAIOn": "Įjungti DI jungtis",
+	"plugins.pageWho": "Kas gali atidaryti {title}",
+	"plugins.pageForOwner": "Tik aš",
+	"plugins.pageForAdmins": "Administratoriai",
+	"plugins.pageForEveryone": "Visi prisijungę",
+	"plugins.pageForKids": "Visi, ir vaikai"
 }

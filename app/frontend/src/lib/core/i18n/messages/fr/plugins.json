@@ -402,5 +402,10 @@
 	"plugins.remoteFunnelError": "Tailscale ne l'a pas autorisé : {error}",
 	"plugins.remoteFunnelUpdate": "Mettez à jour le plugin Tailscale pour utiliser ceci.",
 	"plugins.remoteFunnelAIOff": "Les connexions d'IA sont désactivées, les apps d'IA ne peuvent donc pas encore se connecter.",
-	"plugins.remoteFunnelAIOn": "Activer les connexions d'IA"
+	"plugins.remoteFunnelAIOn": "Activer les connexions d'IA",
+	"plugins.pageWho": "Qui peut ouvrir {title}",
+	"plugins.pageForOwner": "Moi seul",
+	"plugins.pageForAdmins": "Administrateurs",
+	"plugins.pageForEveryone": "Toutes les personnes connectées",
+	"plugins.pageForKids": "Tout le monde, enfants compris"
 }

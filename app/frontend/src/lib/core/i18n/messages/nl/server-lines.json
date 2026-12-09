@@ -2518,5 +2518,13 @@
 	"server.library.deleted-for-good": "{path} definitief verwijderd",
 	"server.library.send-kind-movie-show-or-music": "stuur ?kind=movie, show of music",
 	"server.library.this-version-s-file-is-back": "het bestand van deze variant staat weer op schijf; scan eerst de titel opnieuw",
-	"server.library.version-library-folder-unread": "de bibliotheekmap van deze variant is niet leesbaar of leeg; controleer of de schijf is aangesloten"
+	"server.library.version-library-folder-unread": "de bibliotheekmap van deze variant is niet leesbaar of leeg; controleer of de schijf is aangesloten",
+	"server.plugins.send-for-owner-or-for-everyone": "stuur {\"for\": \"owner\"} of {\"for\": \"everyone\", \"kids\": true}",
+	"server.accounts.removed-s-app-sign-in-on": "{name} heeft de app-aanmelding van {name2} op {device} verwijderd",
+	"server.accounts.removed-the-app-sign-in-on": "{name} heeft de app-aanmelding op {device} verwijderd",
+	"server.accounts.signed-in-the-app-on": "{name} heeft zich aangemeld in de app op {device}",
+	"server.accounts.no-such-app-sign-in": "die app-aanmelding bestaat niet",
+	"server.accounts.send-device-living-room-tv": "stuur {\"device\": \"Woonkamer-tv\"}",
+	"server.accounts.sign-in-with-your-password-on": "meld je eerst met je wachtwoord aan op dit apparaat en vraag dan een app-aanmelding aan",
+	"server.accounts.you-have-app-sign-ins-remove": "je hebt {appmax} app-aanmeldingen; verwijder er een onder Mijn account"
 }
