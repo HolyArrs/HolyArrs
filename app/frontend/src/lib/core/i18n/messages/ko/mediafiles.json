@@ -755,5 +755,6 @@
 	"mediafiles.bulk.relinkGo": "{n}개 다시 연결",
 	"mediafiles.bulk.relinkDone": "다시 연결됨: {n}개",
 	"mediafiles.bulk.relinkFailed": "다시 연결 안 됨: {names}",
-	"mediafiles.bulk.relinkError": "다시 연결하지 못했습니다. 다시 시도하세요."
+	"mediafiles.bulk.relinkError": "다시 연결하지 못했습니다. 다시 시도하세요.",
+	"mediafiles.cleanup.plexLabel": "Plex에 Leaving soon 라벨 붙이기"
 }

@@ -755,5 +755,6 @@
 	"mediafiles.bulk.relinkGo": "Atkārtoti sasaistīt {n}",
 	"mediafiles.bulk.relinkDone": "Atkārtoti sasaistīti: {n}",
 	"mediafiles.bulk.relinkFailed": "Nav atkārtoti sasaistīti: {names}",
-	"mediafiles.bulk.relinkError": "Neizdevās atkārtoti sasaistīt. Mēģiniet vēlreiz."
+	"mediafiles.bulk.relinkError": "Neizdevās atkārtoti sasaistīt. Mēģiniet vēlreiz.",
+	"mediafiles.cleanup.plexLabel": "Plex pievienot tiem birku Leaving soon"
 }

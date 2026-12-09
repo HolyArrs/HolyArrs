@@ -755,5 +755,6 @@
 	"mediafiles.bulk.relinkGo": "{n} फिर से जोड़ें",
 	"mediafiles.bulk.relinkDone": "फिर से जोड़े गए: {n}",
 	"mediafiles.bulk.relinkFailed": "फिर से नहीं जुड़े: {names}",
-	"mediafiles.bulk.relinkError": "फिर से नहीं जोड़ सके। दोबारा कोशिश करें।"
+	"mediafiles.bulk.relinkError": "फिर से नहीं जोड़ सके। दोबारा कोशिश करें।",
+	"mediafiles.cleanup.plexLabel": "Plex में उन पर Leaving soon लेबल लगाएँ"
 }

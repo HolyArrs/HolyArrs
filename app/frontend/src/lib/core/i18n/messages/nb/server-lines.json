@@ -2532,5 +2532,7 @@
 	"server.migrate.new-movies-wish-for-these-languages": "nye filmer ønsker disse språkene",
 	"server.migrate.new-shows-wish-for-these-languages": "nye serier ønsker disse språkene",
 	"server.migrate.the-default-languages-for-shows-are": "standardspråkene for serier er tilbake som de var",
-	"server.discover.send-an-api-key-with-the": "send en API-nøkkel med omfanget {scopemetrics}"
+	"server.discover.send-an-api-key-with-the": "send en API-nøkkel med omfanget {scopemetrics}",
+	"server.requests.the-owner-has-not-turned-on-favourites": "eieren har ikke slått på favoritter i Forespørselsregler",
+	"server.requests.link-your-jellyfin-or-emby-account": "koble til Jellyfin- eller Emby-kontoen din først"
 }

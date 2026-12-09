@@ -2532,5 +2532,7 @@
 	"server.migrate.new-movies-wish-for-these-languages": "新電影希望使用這些語言",
 	"server.migrate.new-shows-wish-for-these-languages": "新影集希望使用這些語言",
 	"server.migrate.the-default-languages-for-shows-are": "影集的預設語言已還原原樣",
-	"server.discover.send-an-api-key-with-the": "請傳送具有 {scopemetrics} 範圍的 API 金鑰"
+	"server.discover.send-an-api-key-with-the": "請傳送具有 {scopemetrics} 範圍的 API 金鑰",
+	"server.requests.the-owner-has-not-turned-on-favourites": "擁有者沒有在請求規則中開啟最愛",
+	"server.requests.link-your-jellyfin-or-emby-account": "請先連結你的 Jellyfin 或 Emby 帳號"
 }

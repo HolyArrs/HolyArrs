@@ -755,5 +755,6 @@
 	"mediafiles.bulk.relinkGo": "{n} আবার যুক্ত করুন",
 	"mediafiles.bulk.relinkDone": "আবার যুক্ত হয়েছে: {n}",
 	"mediafiles.bulk.relinkFailed": "আবার যুক্ত হয়নি: {names}",
-	"mediafiles.bulk.relinkError": "আবার যুক্ত করা গেল না। আবার চেষ্টা করুন।"
+	"mediafiles.bulk.relinkError": "আবার যুক্ত করা গেল না। আবার চেষ্টা করুন।",
+	"mediafiles.cleanup.plexLabel": "Plex-এ এগুলোতে Leaving soon লেবেল দিন"
 }

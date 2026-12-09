@@ -83,5 +83,9 @@
 	"settings.requests.cleanupOn": "{service} · {size}",
 	"settings.requests.cleanupRemove": "Eltávolítás",
 	"settings.requests.plexAdd": "Kért címek felvétele a Plex-figyelőlistákra",
-	"settings.requests.plexAddHint": "Mindenki maga kapcsolja be a Saját fiókban. A kézzel felvett cím soha nem kerül le."
+	"settings.requests.plexAddHint": "Mindenki maga kapcsolja be a Saját fiókban. A kézzel felvett cím soha nem kerül le.",
+	"settings.requests.favourites": "Jellyfin- és Emby-kedvencek",
+	"settings.requests.favouritesDesc": "Ezekben nincs figyelőlista, ezért a cím érkezéskor kap jelölést.",
+	"settings.requests.favouritesOn": "A kért címek megjelölése kedvencként",
+	"settings.requests.favouritesOnHint": "Mindenki maga kapcsolja be a Saját fiókban. A kézzel jelölt kedvenc soha nem kerül le."
 }

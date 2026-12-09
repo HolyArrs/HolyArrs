@@ -452,5 +452,8 @@
 	"accounts.appTokens.remove": "Eltávolítás",
 	"accounts.appTokens.removeLabel": "Az app bejelentkezésének eltávolítása innen: {device}",
 	"accounts.appTokens.removed": "{device} kijelentkezett",
-	"accounts.appTokens.failed": "Nem sikerült eltávolítani az app bejelentkezését"
+	"accounts.appTokens.failed": "Nem sikerült eltávolítani az app bejelentkezését",
+	"accounts.account.favourites": "{server}-kedvencek",
+	"accounts.account.favouriteAdd": "Amit kérek, legyen kedvenc",
+	"accounts.account.favouriteAddHint": "Amint megérkezik. Lekerül, ha a kérést eltávolítják."
 }

@@ -755,5 +755,6 @@
 	"mediafiles.bulk.relinkGo": "{n} വീണ്ടും ലിങ്ക് ചെയ്യുക",
 	"mediafiles.bulk.relinkDone": "വീണ്ടും ലിങ്ക് ചെയ്തു: {n}",
 	"mediafiles.bulk.relinkFailed": "വീണ്ടും ലിങ്ക് ചെയ്തില്ല: {names}",
-	"mediafiles.bulk.relinkError": "വീണ്ടും ലിങ്ക് ചെയ്യാനായില്ല. വീണ്ടും ശ്രമിക്കുക."
+	"mediafiles.bulk.relinkError": "വീണ്ടും ലിങ്ക് ചെയ്യാനായില്ല. വീണ്ടും ശ്രമിക്കുക.",
+	"mediafiles.cleanup.plexLabel": "Plex-ൽ അവയ്ക്ക് ഉടൻ പോകുന്നു ലേബൽ ഇടുക"
 }

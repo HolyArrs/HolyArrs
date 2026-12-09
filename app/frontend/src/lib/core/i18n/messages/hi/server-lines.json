@@ -2532,5 +2532,7 @@
 	"server.migrate.new-movies-wish-for-these-languages": "नई फ़िल्में इन भाषाओं की चाह रखती हैं",
 	"server.migrate.new-shows-wish-for-these-languages": "नए शो इन भाषाओं की चाह रखते हैं",
 	"server.migrate.the-default-languages-for-shows-are": "शो की डिफ़ॉल्ट भाषाएं पहले जैसी हो गईं",
-	"server.discover.send-an-api-key-with-the": "{scopemetrics} स्कोप वाली API कुंजी भेजें"
+	"server.discover.send-an-api-key-with-the": "{scopemetrics} स्कोप वाली API कुंजी भेजें",
+	"server.requests.the-owner-has-not-turned-on-favourites": "ओनर ने रिक्वेस्ट के नियमों में पसंदीदा चालू नहीं किया है",
+	"server.requests.link-your-jellyfin-or-emby-account": "पहले अपना Jellyfin या Emby अकाउंट लिंक करें"
 }

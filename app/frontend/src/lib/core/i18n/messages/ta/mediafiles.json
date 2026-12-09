@@ -755,5 +755,6 @@
 	"mediafiles.bulk.relinkGo": "{n} ஐ மீண்டும் இணை",
 	"mediafiles.bulk.relinkDone": "மீண்டும் இணைக்கப்பட்டது: {n}",
 	"mediafiles.bulk.relinkFailed": "மீண்டும் இணைக்கப்படவில்லை: {names}",
-	"mediafiles.bulk.relinkError": "மீண்டும் இணைக்க முடியவில்லை. மீண்டும் முயலுங்கள்."
+	"mediafiles.bulk.relinkError": "மீண்டும் இணைக்க முடியவில்லை. மீண்டும் முயலுங்கள்.",
+	"mediafiles.cleanup.plexLabel": "Plex-இல் அவற்றுக்கு Leaving soon லேபிள் இடு"
 }

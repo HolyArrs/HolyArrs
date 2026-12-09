@@ -2532,5 +2532,7 @@
 	"server.migrate.new-movies-wish-for-these-languages": "novi filmovi žele ove jezike",
 	"server.migrate.new-shows-wish-for-these-languages": "nove serije žele ove jezike",
 	"server.migrate.the-default-languages-for-shows-are": "zadani jezici za serije vraćeni su kakvi su bili",
-	"server.discover.send-an-api-key-with-the": "pošaljite API ključ s opsegom {scopemetrics}"
+	"server.discover.send-an-api-key-with-the": "pošaljite API ključ s opsegom {scopemetrics}",
+	"server.requests.the-owner-has-not-turned-on-favourites": "vlasnik nije uključio omiljene u Pravilima zahtjeva",
+	"server.requests.link-your-jellyfin-or-emby-account": "prvo povežite svoj Jellyfin ili Emby račun"
 }

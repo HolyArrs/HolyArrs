@@ -755,5 +755,6 @@
 	"mediafiles.bulk.relinkGo": "Releagă {n}",
 	"mediafiles.bulk.relinkDone": "Relegate: {n}",
 	"mediafiles.bulk.relinkFailed": "Nerelegate: {names}",
-	"mediafiles.bulk.relinkError": "Nu s-a putut relega. Încearcă din nou."
+	"mediafiles.bulk.relinkError": "Nu s-a putut relega. Încearcă din nou.",
+	"mediafiles.cleanup.plexLabel": "Pune eticheta Leaving soon pe ele în Plex"
 }

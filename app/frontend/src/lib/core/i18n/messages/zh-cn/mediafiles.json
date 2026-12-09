@@ -755,5 +755,6 @@
 	"mediafiles.bulk.relinkGo": "重新关联 {n} 个",
 	"mediafiles.bulk.relinkDone": "已重新关联：{n}",
 	"mediafiles.bulk.relinkFailed": "未重新关联：{names}",
-	"mediafiles.bulk.relinkError": "无法重新关联，请重试。"
+	"mediafiles.bulk.relinkError": "无法重新关联，请重试。",
+	"mediafiles.cleanup.plexLabel": "在 Plex 中加上 Leaving soon 标签"
 }

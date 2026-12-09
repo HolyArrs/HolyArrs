@@ -755,5 +755,6 @@
 	"mediafiles.bulk.relinkGo": "Koppla om {n}",
 	"mediafiles.bulk.relinkDone": "Omkopplade: {n}",
 	"mediafiles.bulk.relinkFailed": "Inte omkopplade: {names}",
-	"mediafiles.bulk.relinkError": "Kunde inte koppla om. Försök igen."
+	"mediafiles.bulk.relinkError": "Kunde inte koppla om. Försök igen.",
+	"mediafiles.cleanup.plexLabel": "Sätt etiketten Leaving soon på dem i Plex"
 }

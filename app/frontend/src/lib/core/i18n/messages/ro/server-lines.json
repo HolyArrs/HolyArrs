@@ -2532,5 +2532,7 @@
 	"server.migrate.new-movies-wish-for-these-languages": "filmele noi doresc aceste limbi",
 	"server.migrate.new-shows-wish-for-these-languages": "serialele noi doresc aceste limbi",
 	"server.migrate.the-default-languages-for-shows-are": "limbile implicite pentru seriale sunt înapoi cum erau",
-	"server.discover.send-an-api-key-with-the": "trimite o cheie API cu domeniul {scopemetrics}"
+	"server.discover.send-an-api-key-with-the": "trimite o cheie API cu domeniul {scopemetrics}",
+	"server.requests.the-owner-has-not-turned-on-favourites": "proprietarul nu a pornit favoritele în Regulile pentru cereri",
+	"server.requests.link-your-jellyfin-or-emby-account": "conectează mai întâi contul tău Jellyfin sau Emby"
 }

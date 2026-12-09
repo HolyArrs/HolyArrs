@@ -755,5 +755,6 @@
 	"mediafiles.bulk.relinkGo": "پیوند دوبارهٔ {n}",
 	"mediafiles.bulk.relinkDone": "دوباره پیوند خورد: {n}",
 	"mediafiles.bulk.relinkFailed": "دوباره پیوند نخورد: {names}",
-	"mediafiles.bulk.relinkError": "پیوند دوباره انجام نشد. دوباره تلاش کنید."
+	"mediafiles.bulk.relinkError": "پیوند دوباره انجام نشد. دوباره تلاش کنید.",
+	"mediafiles.cleanup.plexLabel": "برچسب Leaving soon در Plex روی آن‌ها بگذار"
 }

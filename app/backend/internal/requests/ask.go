@@ -171,6 +171,9 @@ type Service struct {
 	// WatchAdd puts what a person asks for on their Plex watchlist, and
 	// takes it off when the ask is turned down or taken back (nil: never).
 	WatchAdd func(ctx context.Context, add bool, askID int64, users []int64)
+	// Unfavourite takes back the Jellyfin or Emby favourite a turned-down or
+	// removed request made.
+	Unfavourite func(ctx context.Context, askID int64, users []int64)
 
 	fill     askFill
 	sendMu   sync.Mutex

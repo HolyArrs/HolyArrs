@@ -755,5 +755,6 @@
 	"mediafiles.bulk.relinkGo": "Koble til {n} på nytt",
 	"mediafiles.bulk.relinkDone": "Koblet til på nytt: {n}",
 	"mediafiles.bulk.relinkFailed": "Ikke koblet til på nytt: {names}",
-	"mediafiles.bulk.relinkError": "Kunne ikke koble til på nytt. Prøv igjen."
+	"mediafiles.bulk.relinkError": "Kunne ikke koble til på nytt. Prøv igjen.",
+	"mediafiles.cleanup.plexLabel": "Sett etiketten Leaving soon på dem i Plex"
 }

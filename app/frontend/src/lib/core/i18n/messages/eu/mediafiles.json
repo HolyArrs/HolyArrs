@@ -755,5 +755,6 @@
 	"mediafiles.bulk.relinkGo": "Lotu berriro {n}",
 	"mediafiles.bulk.relinkDone": "Berriro lotuta: {n}",
 	"mediafiles.bulk.relinkFailed": "Berriro lotu gabe: {names}",
-	"mediafiles.bulk.relinkError": "Ezin izan da berriro lotu. Saiatu berriro."
+	"mediafiles.bulk.relinkError": "Ezin izan da berriro lotu. Saiatu berriro.",
+	"mediafiles.cleanup.plexLabel": "Jarri Laster irtengo da etiketa Plex-en"
 }

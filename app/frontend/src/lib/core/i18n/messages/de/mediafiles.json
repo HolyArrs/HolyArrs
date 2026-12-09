@@ -755,5 +755,6 @@
 	"mediafiles.bulk.relinkGo": "{n} neu zuweisen",
 	"mediafiles.bulk.relinkDone": "Neu zugewiesen: {n}",
 	"mediafiles.bulk.relinkFailed": "Nicht neu zugewiesen: {names}",
-	"mediafiles.bulk.relinkError": "Neu zuweisen fehlgeschlagen. Versuch es noch einmal."
+	"mediafiles.bulk.relinkError": "Neu zuweisen fehlgeschlagen. Versuch es noch einmal.",
+	"mediafiles.cleanup.plexLabel": "In Plex das Label Leaving soon setzen"
 }

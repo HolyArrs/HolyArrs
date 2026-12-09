@@ -755,5 +755,6 @@
 	"mediafiles.bulk.relinkGo": "重新連結 {n} 個",
 	"mediafiles.bulk.relinkDone": "已重新連結：{n}",
 	"mediafiles.bulk.relinkFailed": "未重新連結：{names}",
-	"mediafiles.bulk.relinkError": "無法重新連結，請再試一次。"
+	"mediafiles.bulk.relinkError": "無法重新連結，請再試一次。",
+	"mediafiles.cleanup.plexLabel": "在 Plex 加上 Leaving soon 標籤"
 }

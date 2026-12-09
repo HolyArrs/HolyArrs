@@ -2532,5 +2532,7 @@
 	"server.migrate.new-movies-wish-for-these-languages": "az új filmek ezeket a nyelveket kérik",
 	"server.migrate.new-shows-wish-for-these-languages": "az új sorozatok ezeket a nyelveket kérik",
 	"server.migrate.the-default-languages-for-shows-are": "a sorozatok alapértelmezett nyelvei visszaálltak a régire",
-	"server.discover.send-an-api-key-with-the": "küldj egy API-kulcsot a(z) {scopemetrics} hatókörrel"
+	"server.discover.send-an-api-key-with-the": "küldj egy API-kulcsot a(z) {scopemetrics} hatókörrel",
+	"server.requests.the-owner-has-not-turned-on-favourites": "a tulajdonos nem kapcsolta be a kedvenceket a Kérési szabályokban",
+	"server.requests.link-your-jellyfin-or-emby-account": "először kapcsold össze a Jellyfin- vagy Emby-fiókodat"
 }

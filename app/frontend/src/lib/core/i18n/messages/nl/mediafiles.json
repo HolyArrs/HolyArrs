@@ -755,5 +755,6 @@
 	"mediafiles.bulk.relinkGo": "{n} opnieuw koppelen",
 	"mediafiles.bulk.relinkDone": "Opnieuw gekoppeld: {n}",
 	"mediafiles.bulk.relinkFailed": "Niet opnieuw gekoppeld: {names}",
-	"mediafiles.bulk.relinkError": "Opnieuw koppelen mislukt. Probeer het nog eens."
+	"mediafiles.bulk.relinkError": "Opnieuw koppelen mislukt. Probeer het nog eens.",
+	"mediafiles.cleanup.plexLabel": "Het label Leaving soon in Plex zetten"
 }

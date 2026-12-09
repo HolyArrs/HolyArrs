@@ -755,5 +755,6 @@
 	"mediafiles.bulk.relinkGo": "Liên kết lại {n}",
 	"mediafiles.bulk.relinkDone": "Đã liên kết lại: {n}",
 	"mediafiles.bulk.relinkFailed": "Chưa liên kết lại: {names}",
-	"mediafiles.bulk.relinkError": "Không thể liên kết lại. Hãy thử lại."
+	"mediafiles.bulk.relinkError": "Không thể liên kết lại. Hãy thử lại.",
+	"mediafiles.cleanup.plexLabel": "Gắn nhãn Leaving soon trong Plex"
 }

@@ -755,5 +755,6 @@
 	"mediafiles.bulk.relinkGo": "{n} újracsatolása",
 	"mediafiles.bulk.relinkDone": "Újracsatolva: {n}",
 	"mediafiles.bulk.relinkFailed": "Nem újracsatolva: {names}",
-	"mediafiles.bulk.relinkError": "Nem sikerült újracsatolni. Próbáld újra."
+	"mediafiles.bulk.relinkError": "Nem sikerült újracsatolni. Próbáld újra.",
+	"mediafiles.cleanup.plexLabel": "Leaving soon címke rájuk a Plexben"
 }

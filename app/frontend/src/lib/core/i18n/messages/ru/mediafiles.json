@@ -755,5 +755,6 @@
 	"mediafiles.bulk.relinkGo": "Перепривязать {n}",
 	"mediafiles.bulk.relinkDone": "Перепривязано: {n}",
 	"mediafiles.bulk.relinkFailed": "Не перепривязано: {names}",
-	"mediafiles.bulk.relinkError": "Не удалось перепривязать. Попробуйте ещё раз."
+	"mediafiles.bulk.relinkError": "Не удалось перепривязать. Попробуйте ещё раз.",
+	"mediafiles.cleanup.plexLabel": "Ставить в Plex метку Leaving soon"
 }

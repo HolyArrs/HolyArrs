@@ -755,5 +755,6 @@
 	"mediafiles.bulk.relinkGo": "Znovu propojit {n}",
 	"mediafiles.bulk.relinkDone": "Znovu propojeno: {n}",
 	"mediafiles.bulk.relinkFailed": "Nepropojeno: {names}",
-	"mediafiles.bulk.relinkError": "Znovu propojit se nepodařilo. Zkuste to znovu."
+	"mediafiles.bulk.relinkError": "Znovu propojit se nepodařilo. Zkuste to znovu.",
+	"mediafiles.cleanup.plexLabel": "Dát jim v Plexu štítek Leaving soon"
 }

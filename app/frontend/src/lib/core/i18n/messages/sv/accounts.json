@@ -452,5 +452,8 @@
 	"accounts.appTokens.remove": "Ta bort",
 	"accounts.appTokens.removeLabel": "Ta bort appens inloggning på {device}",
 	"accounts.appTokens.removed": "{device} är utloggad",
-	"accounts.appTokens.failed": "Det gick inte att ta bort appens inloggning"
+	"accounts.appTokens.failed": "Det gick inte att ta bort appens inloggning",
+	"accounts.account.favourites": "Favoriter i {server}",
+	"accounts.account.favouriteAdd": "Markera det jag begär som favorit",
+	"accounts.account.favouriteAddHint": "När det kommit. Tas bort igen om förfrågan tas bort."
 }

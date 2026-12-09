@@ -755,5 +755,6 @@
 	"mediafiles.bulk.relinkGo": "קישור מחדש של {n}",
 	"mediafiles.bulk.relinkDone": "קושרו מחדש: {n}",
 	"mediafiles.bulk.relinkFailed": "לא קושרו מחדש: {names}",
-	"mediafiles.bulk.relinkError": "הקישור מחדש נכשל. נסו שוב."
+	"mediafiles.bulk.relinkError": "הקישור מחדש נכשל. נסו שוב.",
+	"mediafiles.cleanup.plexLabel": "לשים עליהם תווית Leaving soon ב-Plex"
 }

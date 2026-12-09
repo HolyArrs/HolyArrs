@@ -2532,5 +2532,7 @@
 	"server.migrate.new-movies-wish-for-these-languages": "nýjar kvikmyndir óska eftir þessum tungumálum",
 	"server.migrate.new-shows-wish-for-these-languages": "nýir þættir óska eftir þessum tungumálum",
 	"server.migrate.the-default-languages-for-shows-are": "sjálfgefnu tungumálin fyrir þætti eru komin aftur eins og þau voru",
-	"server.discover.send-an-api-key-with-the": "sendu API-lykil með umfanginu {scopemetrics}"
+	"server.discover.send-an-api-key-with-the": "sendu API-lykil með umfanginu {scopemetrics}",
+	"server.requests.the-owner-has-not-turned-on-favourites": "eigandinn hefur ekki kveikt á eftirlæti í Beiðnareglum",
+	"server.requests.link-your-jellyfin-or-emby-account": "tengdu fyrst Jellyfin- eða Emby-aðganginn þinn"
 }

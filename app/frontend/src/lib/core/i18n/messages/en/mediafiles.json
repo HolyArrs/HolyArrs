@@ -755,5 +755,6 @@
 	"mediafiles.bulk.relinkGo": "Relink {n}",
 	"mediafiles.bulk.relinkDone": "Relinked: {n}",
 	"mediafiles.bulk.relinkFailed": "Not relinked: {names}",
-	"mediafiles.bulk.relinkError": "Couldn't relink. Try again."
+	"mediafiles.bulk.relinkError": "Couldn't relink. Try again.",
+	"mediafiles.cleanup.plexLabel": "Put a Leaving soon label on them in Plex"
 }

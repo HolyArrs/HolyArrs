@@ -755,5 +755,6 @@
 	"mediafiles.bulk.relinkGo": "เชื่อมใหม่ {n}",
 	"mediafiles.bulk.relinkDone": "เชื่อมใหม่แล้ว: {n}",
 	"mediafiles.bulk.relinkFailed": "เชื่อมใหม่ไม่ได้: {names}",
-	"mediafiles.bulk.relinkError": "เชื่อมใหม่ไม่สำเร็จ ลองอีกครั้ง"
+	"mediafiles.bulk.relinkError": "เชื่อมใหม่ไม่สำเร็จ ลองอีกครั้ง",
+	"mediafiles.cleanup.plexLabel": "ติดป้าย Leaving soon ใน Plex"
 }

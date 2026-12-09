@@ -755,5 +755,6 @@
 	"mediafiles.bulk.relinkGo": "Połącz ponownie {n}",
 	"mediafiles.bulk.relinkDone": "Połączono ponownie: {n}",
 	"mediafiles.bulk.relinkFailed": "Nie połączono ponownie: {names}",
-	"mediafiles.bulk.relinkError": "Nie udało się połączyć ponownie. Spróbuj jeszcze raz."
+	"mediafiles.bulk.relinkError": "Nie udało się połączyć ponownie. Spróbuj jeszcze raz.",
+	"mediafiles.cleanup.plexLabel": "Dodaj im w Plex etykietę Leaving soon"
 }

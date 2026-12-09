@@ -755,5 +755,6 @@
 	"mediafiles.bulk.relinkGo": "Linkitä {n} uudelleen",
 	"mediafiles.bulk.relinkDone": "Linkitetty uudelleen: {n}",
 	"mediafiles.bulk.relinkFailed": "Ei linkitetty uudelleen: {names}",
-	"mediafiles.bulk.relinkError": "Uudelleenlinkitys epäonnistui. Yritä uudelleen."
+	"mediafiles.bulk.relinkError": "Uudelleenlinkitys epäonnistui. Yritä uudelleen.",
+	"mediafiles.cleanup.plexLabel": "Laita Plexissä niille tunniste Leaving soon"
 }

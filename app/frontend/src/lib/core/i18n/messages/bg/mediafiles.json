@@ -755,5 +755,6 @@
 	"mediafiles.bulk.relinkGo": "Повторно свързване на {n}",
 	"mediafiles.bulk.relinkDone": "Свързани отново: {n}",
 	"mediafiles.bulk.relinkFailed": "Не са свързани отново: {names}",
-	"mediafiles.bulk.relinkError": "Повторното свързване не успя. Опитайте отново."
+	"mediafiles.bulk.relinkError": "Повторното свързване не успя. Опитайте отново.",
+	"mediafiles.cleanup.plexLabel": "Слагай в Plex етикет Leaving soon"
 }

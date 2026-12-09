@@ -755,5 +755,6 @@
 	"mediafiles.bulk.relinkGo": "Tautkan ulang {n}",
 	"mediafiles.bulk.relinkDone": "Ditautkan ulang: {n}",
 	"mediafiles.bulk.relinkFailed": "Tidak ditautkan ulang: {names}",
-	"mediafiles.bulk.relinkError": "Gagal menautkan ulang. Coba lagi."
+	"mediafiles.bulk.relinkError": "Gagal menautkan ulang. Coba lagi.",
+	"mediafiles.cleanup.plexLabel": "Pasang label Leaving soon di Plex"
 }

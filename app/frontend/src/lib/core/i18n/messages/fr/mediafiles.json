@@ -755,5 +755,6 @@
 	"mediafiles.bulk.relinkGo": "Relier {n}",
 	"mediafiles.bulk.relinkDone": "Reliés : {n}",
 	"mediafiles.bulk.relinkFailed": "Non reliés : {names}",
-	"mediafiles.bulk.relinkError": "Impossible de relier. Réessayez."
+	"mediafiles.bulk.relinkError": "Impossible de relier. Réessayez.",
+	"mediafiles.cleanup.plexLabel": "Mettre le libellé Leaving soon dans Plex"
 }

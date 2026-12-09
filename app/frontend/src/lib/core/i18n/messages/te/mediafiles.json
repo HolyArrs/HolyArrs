@@ -755,5 +755,6 @@
 	"mediafiles.bulk.relinkGo": "{n} మళ్లీ లింక్ చేయండి",
 	"mediafiles.bulk.relinkDone": "మళ్లీ లింక్ అయ్యాయి: {n}",
 	"mediafiles.bulk.relinkFailed": "మళ్లీ లింక్ కాలేదు: {names}",
-	"mediafiles.bulk.relinkError": "మళ్లీ లింక్ చేయలేకపోయాం. మళ్లీ ప్రయత్నించండి."
+	"mediafiles.bulk.relinkError": "మళ్లీ లింక్ చేయలేకపోయాం. మళ్లీ ప్రయత్నించండి.",
+	"mediafiles.cleanup.plexLabel": "Plexలో వాటిపై త్వరలో వెళ్తున్నవి లేబుల్ పెట్టు"
 }

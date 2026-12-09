@@ -2532,5 +2532,7 @@
 	"server.migrate.new-movies-wish-for-these-languages": "nauji filmai pageidauja šių kalbų",
 	"server.migrate.new-shows-wish-for-these-languages": "nauji serialai pageidauja šių kalbų",
 	"server.migrate.the-default-languages-for-shows-are": "numatytosios serialų kalbos grąžintos, kaip buvo",
-	"server.discover.send-an-api-key-with-the": "siųskite API raktą su {scopemetrics} sritimi"
+	"server.discover.send-an-api-key-with-the": "siųskite API raktą su {scopemetrics} sritimi",
+	"server.requests.the-owner-has-not-turned-on-favourites": "savininkas Užsakymų taisyklėse neįjungė mėgstamų",
+	"server.requests.link-your-jellyfin-or-emby-account": "pirmiausia susiekite savo Jellyfin arba Emby paskyrą"
 }

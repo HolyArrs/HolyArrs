@@ -755,5 +755,6 @@
 	"mediafiles.bulk.relinkGo": "Voltar a ligar {n}",
 	"mediafiles.bulk.relinkDone": "Ligados de novo: {n}",
 	"mediafiles.bulk.relinkFailed": "Não ligados de novo: {names}",
-	"mediafiles.bulk.relinkError": "Não foi possível voltar a ligar. Tente novamente."
+	"mediafiles.bulk.relinkError": "Não foi possível voltar a ligar. Tente novamente.",
+	"mediafiles.cleanup.plexLabel": "Pôr a etiqueta Leaving soon no Plex"
 }

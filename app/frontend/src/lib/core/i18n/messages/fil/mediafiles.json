@@ -755,5 +755,6 @@
 	"mediafiles.bulk.relinkGo": "I-relink ang {n}",
 	"mediafiles.bulk.relinkDone": "Na-relink: {n}",
 	"mediafiles.bulk.relinkFailed": "Hindi na-relink: {names}",
-	"mediafiles.bulk.relinkError": "Hindi ma-relink. Subukan ulit."
+	"mediafiles.bulk.relinkError": "Hindi ma-relink. Subukan ulit.",
+	"mediafiles.cleanup.plexLabel": "Lagyan sila ng label na Leaving soon sa Plex"
 }

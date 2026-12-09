@@ -755,5 +755,6 @@
 	"mediafiles.bulk.relinkGo": "{n} 件を再リンク",
 	"mediafiles.bulk.relinkDone": "再リンク済み: {n}",
 	"mediafiles.bulk.relinkFailed": "再リンクできなかったもの: {names}",
-	"mediafiles.bulk.relinkError": "再リンクできませんでした。もう一度お試しください。"
+	"mediafiles.bulk.relinkError": "再リンクできませんでした。もう一度お試しください。",
+	"mediafiles.cleanup.plexLabel": "Plex で Leaving soon ラベルを付ける"
 }

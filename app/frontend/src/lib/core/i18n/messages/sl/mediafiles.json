@@ -755,5 +755,6 @@
 	"mediafiles.bulk.relinkGo": "Znova poveži {n}",
 	"mediafiles.bulk.relinkDone": "Znova povezano: {n}",
 	"mediafiles.bulk.relinkFailed": "Ni znova povezano: {names}",
-	"mediafiles.bulk.relinkError": "Ponovna povezava ni uspela. Poskusi znova."
+	"mediafiles.bulk.relinkError": "Ponovna povezava ni uspela. Poskusi znova.",
+	"mediafiles.cleanup.plexLabel": "V Plexu jim dodaj oznako Kmalu odhaja"
 }

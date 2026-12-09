@@ -755,5 +755,6 @@
 	"mediafiles.bulk.relinkGo": "{n} öğeyi yeniden bağla",
 	"mediafiles.bulk.relinkDone": "Yeniden bağlandı: {n}",
 	"mediafiles.bulk.relinkFailed": "Yeniden bağlanmadı: {names}",
-	"mediafiles.bulk.relinkError": "Yeniden bağlanamadı. Tekrar deneyin."
+	"mediafiles.bulk.relinkError": "Yeniden bağlanamadı. Tekrar deneyin.",
+	"mediafiles.cleanup.plexLabel": "Plex'te Leaving soon etiketini koy"
 }

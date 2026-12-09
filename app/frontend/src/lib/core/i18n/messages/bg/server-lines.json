@@ -2532,5 +2532,7 @@
 	"server.migrate.new-movies-wish-for-these-languages": "новите филми желаят тези езици",
 	"server.migrate.new-shows-wish-for-these-languages": "новите сериали желаят тези езици",
 	"server.migrate.the-default-languages-for-shows-are": "езиците по подразбиране за сериали са върнати както бяха",
-	"server.discover.send-an-api-key-with-the": "изпратете API ключ с обхват {scopemetrics}"
+	"server.discover.send-an-api-key-with-the": "изпратете API ключ с обхват {scopemetrics}",
+	"server.requests.the-owner-has-not-turned-on-favourites": "собственикът не е включил любимите в „Правила за заявки“",
+	"server.requests.link-your-jellyfin-or-emby-account": "първо свържете своя акаунт в Jellyfin или Emby"
 }

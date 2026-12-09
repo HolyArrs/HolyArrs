@@ -755,5 +755,6 @@
 	"mediafiles.bulk.relinkGo": "Перепід’єднати {n}",
 	"mediafiles.bulk.relinkDone": "Перепід’єднано: {n}",
 	"mediafiles.bulk.relinkFailed": "Не перепід’єднано: {names}",
-	"mediafiles.bulk.relinkError": "Не вдалося перепід’єднати. Спробуйте ще раз."
+	"mediafiles.bulk.relinkError": "Не вдалося перепід’єднати. Спробуйте ще раз.",
+	"mediafiles.cleanup.plexLabel": "Ставити в Plex мітку Leaving soon"
 }

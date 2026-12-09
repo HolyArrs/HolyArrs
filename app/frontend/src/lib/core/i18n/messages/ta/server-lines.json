@@ -2532,5 +2532,7 @@
 	"server.migrate.new-movies-wish-for-these-languages": "புதிய திரைப்படங்கள் இந்த மொழிகளை விரும்புகின்றன",
 	"server.migrate.new-shows-wish-for-these-languages": "புதிய தொடர்கள் இந்த மொழிகளை விரும்புகின்றன",
 	"server.migrate.the-default-languages-for-shows-are": "தொடர்களுக்கான இயல்பு மொழிகள் முன்பிருந்தபடி திரும்பின",
-	"server.discover.send-an-api-key-with-the": "{scopemetrics} நோக்கமுள்ள API விசையை அனுப்புங்கள்"
+	"server.discover.send-an-api-key-with-the": "{scopemetrics} நோக்கமுள்ள API விசையை அனுப்புங்கள்",
+	"server.requests.the-owner-has-not-turned-on-favourites": "உரிமையாளர் கோரிக்கை விதிகளில் பிடித்தவையை இயக்கவில்லை",
+	"server.requests.link-your-jellyfin-or-emby-account": "முதலில் உங்கள் Jellyfin அல்லது Emby கணக்கை இணைக்கவும்"
 }

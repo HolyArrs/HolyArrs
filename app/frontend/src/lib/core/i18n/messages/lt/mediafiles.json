@@ -755,5 +755,6 @@
 	"mediafiles.bulk.relinkGo": "Iš naujo susieti {n}",
 	"mediafiles.bulk.relinkDone": "Susieta iš naujo: {n}",
 	"mediafiles.bulk.relinkFailed": "Nesusieta iš naujo: {names}",
-	"mediafiles.bulk.relinkError": "Nepavyko susieti iš naujo. Bandykite dar kartą."
+	"mediafiles.bulk.relinkError": "Nepavyko susieti iš naujo. Bandykite dar kartą.",
+	"mediafiles.cleanup.plexLabel": "Plex uždėti jiems žymę Leaving soon"
 }

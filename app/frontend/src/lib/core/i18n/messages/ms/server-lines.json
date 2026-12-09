@@ -2532,5 +2532,7 @@
 	"server.migrate.new-movies-wish-for-these-languages": "filem baharu mengidamkan bahasa ini",
 	"server.migrate.new-shows-wish-for-these-languages": "siri baharu mengidamkan bahasa ini",
 	"server.migrate.the-default-languages-for-shows-are": "bahasa lalai untuk siri kembali seperti asal",
-	"server.discover.send-an-api-key-with-the": "hantar kunci API dengan skop {scopemetrics}"
+	"server.discover.send-an-api-key-with-the": "hantar kunci API dengan skop {scopemetrics}",
+	"server.requests.the-owner-has-not-turned-on-favourites": "pemilik belum menghidupkan kegemaran dalam Peraturan permintaan",
+	"server.requests.link-your-jellyfin-or-emby-account": "pautkan akaun Jellyfin atau Emby anda dahulu"
 }

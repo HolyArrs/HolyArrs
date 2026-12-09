@@ -755,5 +755,6 @@
 	"mediafiles.bulk.relinkGo": "Paut semula {n}",
 	"mediafiles.bulk.relinkDone": "Dipaut semula: {n}",
 	"mediafiles.bulk.relinkFailed": "Tidak dipaut semula: {names}",
-	"mediafiles.bulk.relinkError": "Tidak dapat memaut semula. Cuba lagi."
+	"mediafiles.bulk.relinkError": "Tidak dapat memaut semula. Cuba lagi.",
+	"mediafiles.cleanup.plexLabel": "Letak label Leaving soon dalam Plex"
 }

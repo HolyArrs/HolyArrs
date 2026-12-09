@@ -83,5 +83,9 @@
 	"settings.requests.cleanupOn": "Pe {service} · {size}",
 	"settings.requests.cleanupRemove": "Șterge",
 	"settings.requests.plexAdd": "Adaugă titlurile cerute în listele de urmărit Plex",
-	"settings.requests.plexAddHint": "Fiecare o pornește pentru sine în Contul meu. Un titlu adăugat de mână nu e scos niciodată."
+	"settings.requests.plexAddHint": "Fiecare o pornește pentru sine în Contul meu. Un titlu adăugat de mână nu e scos niciodată.",
+	"settings.requests.favourites": "Favorite în Jellyfin și Emby",
+	"settings.requests.favouritesDesc": "Nu au listă de urmărire, așa că un titlu este marcat când ajunge.",
+	"settings.requests.favouritesOn": "Marchează titlurile cerute ca favorite",
+	"settings.requests.favouritesOnHint": "Fiecare o pornește pentru sine în Contul meu. Un favorit marcat de mână nu e scos niciodată."
 }

@@ -755,5 +755,6 @@
 	"mediafiles.bulk.relinkGo": "Ponovo poveži {n}",
 	"mediafiles.bulk.relinkDone": "Ponovo povezano: {n}",
 	"mediafiles.bulk.relinkFailed": "Nije ponovo povezano: {names}",
-	"mediafiles.bulk.relinkError": "Ponovno povezivanje nije uspjelo. Pokušajte ponovo."
+	"mediafiles.bulk.relinkError": "Ponovno povezivanje nije uspjelo. Pokušajte ponovo.",
+	"mediafiles.cleanup.plexLabel": "Stavi im u Plexu oznaku Leaving soon"
 }

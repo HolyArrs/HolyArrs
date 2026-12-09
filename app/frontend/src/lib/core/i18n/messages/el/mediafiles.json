@@ -755,5 +755,6 @@
 	"mediafiles.bulk.relinkGo": "Επανασύνδεση {n}",
 	"mediafiles.bulk.relinkDone": "Επανασυνδέθηκαν: {n}",
 	"mediafiles.bulk.relinkFailed": "Δεν επανασυνδέθηκαν: {names}",
-	"mediafiles.bulk.relinkError": "Η επανασύνδεση απέτυχε. Δοκιμάστε ξανά."
+	"mediafiles.bulk.relinkError": "Η επανασύνδεση απέτυχε. Δοκιμάστε ξανά.",
+	"mediafiles.cleanup.plexLabel": "Βάλε την ετικέτα Leaving soon στο Plex"
 }

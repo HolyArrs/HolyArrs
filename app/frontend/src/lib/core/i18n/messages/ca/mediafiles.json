@@ -755,5 +755,6 @@
 	"mediafiles.bulk.relinkGo": "Torna a enllaçar {n}",
 	"mediafiles.bulk.relinkDone": "Enllaçats de nou: {n}",
 	"mediafiles.bulk.relinkFailed": "No enllaçats de nou: {names}",
-	"mediafiles.bulk.relinkError": "No s'ha pogut tornar a enllaçar. Torna-ho a provar."
+	"mediafiles.bulk.relinkError": "No s'ha pogut tornar a enllaçar. Torna-ho a provar.",
+	"mediafiles.cleanup.plexLabel": "Posa l'etiqueta Leaving soon a Plex"
 }

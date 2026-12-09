@@ -452,5 +452,8 @@
 	"accounts.appTokens.remove": "Gỡ",
 	"accounts.appTokens.removeLabel": "Gỡ đăng nhập ứng dụng trên {device}",
 	"accounts.appTokens.removed": "{device} đã đăng xuất",
-	"accounts.appTokens.failed": "Không gỡ được đăng nhập ứng dụng"
+	"accounts.appTokens.failed": "Không gỡ được đăng nhập ứng dụng",
+	"accounts.account.favourites": "Yêu thích trên {server}",
+	"accounts.account.favouriteAdd": "Đánh dấu yêu thích những gì tôi yêu cầu",
+	"accounts.account.favouriteAddHint": "Khi tựa về. Được gỡ nếu yêu cầu bị xóa."
 }

@@ -755,5 +755,6 @@
 	"mediafiles.bulk.relinkGo": "Ricollega {n}",
 	"mediafiles.bulk.relinkDone": "Ricollegati: {n}",
 	"mediafiles.bulk.relinkFailed": "Non ricollegati: {names}",
-	"mediafiles.bulk.relinkError": "Impossibile ricollegare. Riprova."
+	"mediafiles.bulk.relinkError": "Impossibile ricollegare. Riprova.",
+	"mediafiles.cleanup.plexLabel": "Metti l'etichetta Leaving soon in Plex"
 }

@@ -755,5 +755,6 @@
 	"mediafiles.bulk.relinkGo": "Revincular {n}",
 	"mediafiles.bulk.relinkDone": "Revinculados: {n}",
 	"mediafiles.bulk.relinkFailed": "Não revinculados: {names}",
-	"mediafiles.bulk.relinkError": "Não foi possível revincular. Tente de novo."
+	"mediafiles.bulk.relinkError": "Não foi possível revincular. Tente de novo.",
+	"mediafiles.cleanup.plexLabel": "Colocar o rótulo Leaving soon no Plex"
 }

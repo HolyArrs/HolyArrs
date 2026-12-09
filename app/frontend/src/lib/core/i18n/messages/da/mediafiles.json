@@ -755,5 +755,6 @@
 	"mediafiles.bulk.relinkGo": "Tilknyt {n} igen",
 	"mediafiles.bulk.relinkDone": "Tilknyttet igen: {n}",
 	"mediafiles.bulk.relinkFailed": "Ikke tilknyttet igen: {names}",
-	"mediafiles.bulk.relinkError": "Kunne ikke tilknytte igen. Prøv igen."
+	"mediafiles.bulk.relinkError": "Kunne ikke tilknytte igen. Prøv igen.",
+	"mediafiles.cleanup.plexLabel": "Sæt mærket Leaving soon på dem i Plex"
 }

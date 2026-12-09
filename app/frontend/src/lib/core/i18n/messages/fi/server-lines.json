@@ -2532,5 +2532,7 @@
 	"server.migrate.new-movies-wish-for-these-languages": "uudet elokuvat toivovat näitä kieliä",
 	"server.migrate.new-shows-wish-for-these-languages": "uudet sarjat toivovat näitä kieliä",
 	"server.migrate.the-default-languages-for-shows-are": "sarjojen oletuskielet on palautettu ennalleen",
-	"server.discover.send-an-api-key-with-the": "lähetä API-avain, jonka laajuus on {scopemetrics}"
+	"server.discover.send-an-api-key-with-the": "lähetä API-avain, jonka laajuus on {scopemetrics}",
+	"server.requests.the-owner-has-not-turned-on-favourites": "omistaja ei ole ottanut suosikkeja käyttöön Pyyntösäännöissä",
+	"server.requests.link-your-jellyfin-or-emby-account": "yhdistä ensin Jellyfin- tai Emby-tilisi"
 }

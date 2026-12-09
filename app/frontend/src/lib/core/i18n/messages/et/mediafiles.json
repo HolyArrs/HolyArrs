@@ -755,5 +755,6 @@
 	"mediafiles.bulk.relinkGo": "Seo {n} uuesti",
 	"mediafiles.bulk.relinkDone": "Uuesti seotud: {n}",
 	"mediafiles.bulk.relinkFailed": "Uuesti sidumata: {names}",
-	"mediafiles.bulk.relinkError": "Uuesti sidumine ebaõnnestus. Proovi uuesti."
+	"mediafiles.bulk.relinkError": "Uuesti sidumine ebaõnnestus. Proovi uuesti.",
+	"mediafiles.cleanup.plexLabel": "Pane neile Plexis silt Leaving soon"
 }

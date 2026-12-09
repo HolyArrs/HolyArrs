@@ -2532,5 +2532,7 @@
 	"server.migrate.new-movies-wish-for-these-languages": "nové filmy si přejí tyto jazyky",
 	"server.migrate.new-shows-wish-for-these-languages": "nové seriály si přejí tyto jazyky",
 	"server.migrate.the-default-languages-for-shows-are": "výchozí jazyky pro seriály jsou zpět, jak byly",
-	"server.discover.send-an-api-key-with-the": "pošlete klíč API s rozsahem {scopemetrics}"
+	"server.discover.send-an-api-key-with-the": "pošlete klíč API s rozsahem {scopemetrics}",
+	"server.requests.the-owner-has-not-turned-on-favourites": "vlastník nezapnul oblíbené v Pravidlech žádostí",
+	"server.requests.link-your-jellyfin-or-emby-account": "nejdřív propojte svůj účet Jellyfin nebo Emby"
 }
