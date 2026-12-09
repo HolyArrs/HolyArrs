@@ -18,6 +18,8 @@ type titleFacts struct {
 	activity map[int64]time.Time
 	versions map[int64][]mediafiles.Version
 	copies   map[int64]mediafiles.TitleCopy
+	// resolutions are the resolutions a show's episode files are at, lowest first.
+	resolutions map[int64][]int
 }
 
 type titleFactsKey struct{}
@@ -76,6 +78,50 @@ func WithTitleFacts(ctx context.Context, db database.Lister, selection mediafile
 		return ctx, err
 	}
 	return context.WithValue(ctx, titleFactsKey{}, f), nil
+}
+
+// showResolutions reads, in one query, the resolutions each show has episode
+// files at: the Library's Resolution filter for shows. Files missing from
+// disk and files without a known resolution do not count.
+func showResolutions(ctx context.Context, db database.Lister, selection mediafiles.TitleSelection) (map[int64][]int, error) {
+	rows, err := db.QueryContext(ctx, `SELECT DISTINCT v.title_id, CAST(json_extract(f.quality, '$.resolution') AS INTEGER) AS r
+		FROM files f JOIN versions v ON v.id = f.version_id JOIN titles t ON t.id = v.title_id
+		WHERE t.kind = 'show' AND f.state = 'present' AND f.role = 'main' AND r > 0`+selection.And("v.title_id")+` ORDER BY 1, 2`, selection.Args()...)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := map[int64][]int{}
+	for rows.Next() {
+		var id int64
+		var r int
+		if err := rows.Scan(&id, &r); err != nil {
+			return nil, err
+		}
+		out[id] = append(out[id], r)
+	}
+	return out, rows.Err()
+}
+
+// WithShowResolutions adds showResolutions to the title facts on ctx (from
+// WithTitleFacts). Only the Library grid list reads them, so only it asks.
+func WithShowResolutions(ctx context.Context, db database.Lister, selection mediafiles.TitleSelection) error {
+	f := factsOf(ctx)
+	if f == nil {
+		return nil
+	}
+	var err error
+	f.resolutions, err = showResolutions(ctx, db, selection)
+	return err
+}
+
+// ShowResolutions is what WithShowResolutions read for one show; nil for
+// any other title, or when nothing was read.
+func ShowResolutions(ctx context.Context, titleID int64) []int {
+	if f := factsOf(ctx); f != nil {
+		return f.resolutions[titleID]
+	}
+	return nil
 }
 
 func factsOf(ctx context.Context) *titleFacts {

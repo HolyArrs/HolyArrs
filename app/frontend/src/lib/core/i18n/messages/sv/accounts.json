@@ -295,6 +295,10 @@
 	"accounts.account.signsOut": "Loggar ut dina andra enheter.",
 	"accounts.account.keepsWorking": "Din inloggning med {method} fortsätter fungera.",
 	"accounts.account.preferences": "Inställningar",
+	"accounts.account.titleOpening": "Titlar från biblioteket öppnas på",
+	"accounts.account.titleOpeningHint": "När du öppnar en film eller serie från ditt bibliotek",
+	"accounts.account.titleOpeningOther": "Andra titlar öppnas på",
+	"accounts.account.titleOpeningOtherHint": "När du öppnar en film eller serie från någon annan sida",
 	"accounts.account.trailers": "Trailers",
 	"accounts.account.trailersHint": "Auto följer Minska rörelse och databesparing",
 	"accounts.account.trailersMinimal": "Av i det minimala utseendet",
@@ -443,5 +447,12 @@
 	"accounts.language.retry": "Försök igen",
 	"accounts.language.dismiss": "Stäng",
 	"accounts.account.watchAdd": "Lägg till det jag efterfrågar i min Plex-bevakningslista",
-	"accounts.account.watchAddHint": "Tas bort igen om förfrågan avslås eller dras tillbaka."
+	"accounts.account.watchAddHint": "Tas bort igen om förfrågan avslås eller dras tillbaka.",
+	"accounts.appTokens.title": "Mobil- och tv-appar",
+	"accounts.appTokens.notUsed": "Inte använd än",
+	"accounts.appTokens.ends": "Upphör {when} om den inte används",
+	"accounts.appTokens.remove": "Ta bort",
+	"accounts.appTokens.removeLabel": "Ta bort appens inloggning på {device}",
+	"accounts.appTokens.removed": "{device} är utloggad",
+	"accounts.appTokens.failed": "Det gick inte att ta bort appens inloggning"
 }

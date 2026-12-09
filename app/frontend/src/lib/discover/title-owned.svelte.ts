@@ -8,6 +8,7 @@ import { tick } from 'svelte';
 import { to } from '#lib/core/paths.ts';
 import { api, message } from '#lib/core/api.ts';
 import { session } from '#lib/core/session.svelte.ts';
+import { views } from '#lib/core/views.svelte.ts';
 import { toasts } from '#lib/core/toasts.svelte.ts';
 import type { EventRecord, TitleView } from '#lib/core/types.ts';
 import { live } from '#lib/core/live.svelte.ts';
@@ -44,13 +45,19 @@ export function createOwnedTitle() {
 			}
 		}
 		let ownedFailed = $state(false);
-		let ownTab = $state<'overview' | 'library'>(typeof location !== 'undefined' && ['episodes', 'library'].includes(new URLSearchParams(location.search).get('tab') ?? '') ? 'library' : 'overview');
+		// The tab a title opens on: the one in the address (links from the Library always carry one), else the person's choice for titles opened from other pages.
+		const otherDefault = (): 'overview' | 'library' => (views.get('title.open') === 'library' ? 'library' : 'overview');
+		const askedTab = typeof location === 'undefined' ? null : new URLSearchParams(location.search).get('tab');
+		let ownTab = $state<'overview' | 'library'>(askedTab === 'episodes' || askedTab === 'library' ? 'library' : askedTab === 'overview' ? 'overview' : otherDefault());
+		// Opened on the Library tab by that choice (no tab in the address): the page scrolls to it as a Library link does.
+		const landOnOpen = askedTab === null && ownTab === 'library';
 		// Keeps the open tab in the address, so reload and Back land on the same tab.
 		function setTab(v: typeof ownTab) {
 			ownTab = v;
 			const url = new URL(location.href);
-			if (v === 'overview') url.searchParams.delete('tab');
+			if (v === otherDefault()) url.searchParams.delete('tab');
 			else url.searchParams.set('tab', v);
+			if (v === 'overview' && url.hash === '#h-library') url.hash = '';
 			replaceState(url, page.state);
 		}
 		// The tabs of an owned title: Overview (this page) and Library (status, seasons and episodes, files, activity, settings).
@@ -198,6 +205,9 @@ export function createOwnedTitle() {
 		},
 		set busyAction(v) {
 			busyAction = v;
+		},
+		get landOnOpen() {
+			return landOnOpen;
 		},
 		get ownTab() {
 			return ownTab;

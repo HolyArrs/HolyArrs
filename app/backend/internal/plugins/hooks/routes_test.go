@@ -251,6 +251,7 @@ func TestPluginPageSandboxedAndBridged(t *testing.T) {
 		}
 		return nil
 	}
+	g.h.Access = func(string, string) (string, bool) { return "everyone", false }
 	var ran []string
 	g.h.AsPlugin = func(pl string, r *http.Request) (*http.Response, error) {
 		ran = append(ran, pl+" "+r.Method+" "+r.URL.Path)

@@ -402,5 +402,10 @@
 	"plugins.remoteFunnelError": "Tailscale이 허용하지 않았습니다: {error}",
 	"plugins.remoteFunnelUpdate": "이 기능을 쓰려면 Tailscale 플러그인을 업데이트하세요.",
 	"plugins.remoteFunnelAIOff": "AI 연결이 꺼져 있어 AI 앱이 아직 연결할 수 없습니다.",
-	"plugins.remoteFunnelAIOn": "AI 연결 켜기"
+	"plugins.remoteFunnelAIOn": "AI 연결 켜기",
+	"plugins.pageWho": "{title}을(를) 열 수 있는 사람",
+	"plugins.pageForOwner": "나만",
+	"plugins.pageForAdmins": "관리자",
+	"plugins.pageForEveryone": "로그인한 모든 사람",
+	"plugins.pageForKids": "모두, 아이들도"
 }

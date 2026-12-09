@@ -402,5 +402,10 @@
 	"plugins.remoteFunnelError": "Tailscale అనుమతించలేదు: {error}",
 	"plugins.remoteFunnelUpdate": "దీన్ని ఉపయోగించడానికి Tailscale ప్లగిన్‌ను అప్‌డేట్ చేయండి.",
 	"plugins.remoteFunnelAIOff": "AI కనెక్షన్‌లు ఆఫ్‌లో ఉన్నాయి, కాబట్టి AI యాప్‌లు ఇంకా కనెక్ట్ అవ్వలేవు.",
-	"plugins.remoteFunnelAIOn": "AI కనెక్షన్‌లను ఆన్ చేయి"
+	"plugins.remoteFunnelAIOn": "AI కనెక్షన్‌లను ఆన్ చేయి",
+	"plugins.pageWho": "{title}ను ఎవరు తెరవగలరు",
+	"plugins.pageForOwner": "నేను మాత్రమే",
+	"plugins.pageForAdmins": "అడ్మిన్‌లు",
+	"plugins.pageForEveryone": "సైన్ ఇన్ అయిన అందరూ",
+	"plugins.pageForKids": "అందరూ, పిల్లలు కూడా"
 }

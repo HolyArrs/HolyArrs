@@ -295,6 +295,10 @@
 	"accounts.account.signsOut": "Odjavi tvoje druge naprave.",
 	"accounts.account.keepsWorking": "Tvoja prijava z {method} še naprej deluje.",
 	"accounts.account.preferences": "Nastavitve prikaza",
+	"accounts.account.titleOpening": "Naslovi iz knjižnice se odprejo na",
+	"accounts.account.titleOpeningHint": "Ko odpreš film ali serijo iz svoje knjižnice",
+	"accounts.account.titleOpeningOther": "Drugi naslovi se odprejo na",
+	"accounts.account.titleOpeningOtherHint": "Ko odpreš film ali serijo s katere koli druge strani",
 	"accounts.account.trailers": "Napovedniki",
 	"accounts.account.trailersHint": "Samodejno upošteva Zmanjšaj gibanje in varčevanje s podatki",
 	"accounts.account.trailersMinimal": "Izklopljeno v minimalnem videzu",
@@ -443,5 +447,12 @@
 	"accounts.language.stale": "Paket za jezik {language} je za starejšo različico HolyArrs, zato HolyArrs prikazuje angleščino. Novi še ni na voljo.",
 	"accounts.language.failed": "Tvojega jezika ni bilo mogoče prenesti, zato HolyArrs prikazuje angleščino. Samodejno bo poskusil znova.",
 	"accounts.language.retry": "Poskusi znova",
-	"accounts.language.dismiss": "Opusti"
+	"accounts.language.dismiss": "Opusti",
+	"accounts.appTokens.title": "Aplikacije za telefon in TV",
+	"accounts.appTokens.notUsed": "Še ni uporabljeno",
+	"accounts.appTokens.ends": "Poteče {when}, če se ne uporablja",
+	"accounts.appTokens.remove": "Odstrani",
+	"accounts.appTokens.removeLabel": "Odstrani prijavo aplikacije na {device}",
+	"accounts.appTokens.removed": "{device} je odjavljen",
+	"accounts.appTokens.failed": "Prijave aplikacije ni bilo mogoče odstraniti"
 }

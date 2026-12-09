@@ -295,6 +295,10 @@
 	"accounts.account.signsOut": "आपके बाकी डिवाइस साइन आउट हो जाते हैं।",
 	"accounts.account.keepsWorking": "आपका {method} साइन-इन चलता रहेगा।",
 	"accounts.account.preferences": "पसंद",
+	"accounts.account.titleOpening": "लाइब्रेरी के टाइटल यहाँ खुलते हैं",
+	"accounts.account.titleOpeningHint": "जब आप अपनी लाइब्रेरी से कोई मूवी या शो खोलते हैं",
+	"accounts.account.titleOpeningOther": "दूसरे टाइटल यहाँ खुलते हैं",
+	"accounts.account.titleOpeningOtherHint": "जब आप किसी और पेज से कोई मूवी या शो खोलते हैं",
 	"accounts.account.trailers": "ट्रेलर",
 	"accounts.account.trailersHint": "ऑटो में रिड्यूस मोशन और डेटा सेवर का ध्यान रखा जाता है",
 	"accounts.account.trailersMinimal": "मिनिमल लुक में बंद",
@@ -443,5 +447,12 @@
 	"accounts.language.retry": "फिर से कोशिश करें",
 	"accounts.language.dismiss": "बंद करें",
 	"accounts.account.watchAdd": "मैं जो रिक्वेस्ट करूँ उसे मेरी Plex वॉचलिस्ट में जोड़ें",
-	"accounts.account.watchAddHint": "रिक्वेस्ट ठुकराई या वापस ली जाए तो फिर से हटा दिया जाता है।"
+	"accounts.account.watchAddHint": "रिक्वेस्ट ठुकराई या वापस ली जाए तो फिर से हटा दिया जाता है।",
+	"accounts.appTokens.title": "फ़ोन और टीवी ऐप",
+	"accounts.appTokens.notUsed": "अभी तक इस्तेमाल नहीं हुआ",
+	"accounts.appTokens.ends": "इस्तेमाल न होने पर {when} खत्म होगा",
+	"accounts.appTokens.remove": "हटाएँ",
+	"accounts.appTokens.removeLabel": "{device} पर ऐप का साइन-इन हटाएँ",
+	"accounts.appTokens.removed": "{device} साइन आउट हो गया",
+	"accounts.appTokens.failed": "ऐप का साइन-इन नहीं हटाया जा सका"
 }

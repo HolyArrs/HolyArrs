@@ -402,5 +402,10 @@
 	"plugins.remoteFunnelError": "Tailscale stond het niet toe: {error}",
 	"plugins.remoteFunnelUpdate": "Werk de Tailscale-plugin bij om dit te gebruiken.",
 	"plugins.remoteFunnelAIOff": "AI-verbindingen staan uit, dus AI-apps kunnen nog niet verbinden.",
-	"plugins.remoteFunnelAIOn": "AI-verbindingen inschakelen"
+	"plugins.remoteFunnelAIOn": "AI-verbindingen inschakelen",
+	"plugins.pageWho": "Wie {title} mag openen",
+	"plugins.pageForOwner": "Alleen ik",
+	"plugins.pageForAdmins": "Beheerders",
+	"plugins.pageForEveryone": "Iedereen die is ingelogd",
+	"plugins.pageForKids": "Iedereen, ook kinderen"
 }

@@ -402,5 +402,10 @@
 	"plugins.remoteFunnelError": "A Tailscale nem engedte: {error}",
 	"plugins.remoteFunnelUpdate": "Ennek használatához frissítsd a Tailscale bővítményt.",
 	"plugins.remoteFunnelAIOff": "Az AI-kapcsolatok ki vannak kapcsolva, így az AI-alkalmazások még nem csatlakozhatnak.",
-	"plugins.remoteFunnelAIOn": "AI-kapcsolatok bekapcsolása"
+	"plugins.remoteFunnelAIOn": "AI-kapcsolatok bekapcsolása",
+	"plugins.pageWho": "Ki nyithatja meg: {title}",
+	"plugins.pageForOwner": "Csak én",
+	"plugins.pageForAdmins": "Rendszergazdák",
+	"plugins.pageForEveryone": "Minden bejelentkezett",
+	"plugins.pageForKids": "Mindenki, a gyerekek is"
 }

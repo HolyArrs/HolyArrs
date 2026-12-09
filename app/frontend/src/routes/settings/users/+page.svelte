@@ -13,7 +13,7 @@
 	import LoadError from '#lib/ui/LoadError.svelte';
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import MoreOptions from '#lib/ui/MoreOptions.svelte';
-	import { choosePreset, presetOf, presetOptions, tickPerm, type Mix, Sessions, UserMediaLink, DeletePersonAsk, focusAfterAsk, InviteLinks, InviteMediaPicker, NewPeopleCard, PermLine, type NewPeople, type Invite, kidLabel, ratingChoices } from '#lib/accounts/index.ts';
+	import { choosePreset, presetOf, presetOptions, tickPerm, type Mix, Sessions, AppTokens, UserMediaLink, DeletePersonAsk, focusAfterAsk, InviteLinks, InviteMediaPicker, NewPeopleCard, PermLine, type NewPeople, type Invite, kidLabel, ratingChoices } from '#lib/accounts/index.ts';
 	import type { AskSettings, LimitKind, LimitRow, PersonQualities, QualityLine } from '#lib/requests/index.ts';
 	import { PersonFolders, QualityPicker, kindAsks } from '#lib/requests/index.ts';
 	import { onMount } from 'svelte';
@@ -555,6 +555,7 @@
 	{#if devicesOf}
 		<h2 id="h-devices" class="h2">{t('settings.users.devicesOf', { name: devicesOf.name })}</h2>
 		<Sessions path="/users/{devicesOf.id}/sessions" name={devicesOf.name} />
+		<AppTokens path="/users/{devicesOf.id}/app-tokens" />
 		<div class="row end" style="margin-top: var(--s-4)">
 			<Button variant="plain" type="button" onclick={() => devDialog?.close()}>{t('settings.users.close')}</Button>
 		</div>

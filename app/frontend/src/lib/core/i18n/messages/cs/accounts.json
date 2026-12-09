@@ -295,6 +295,10 @@
 	"accounts.account.signsOut": "Odhlásí vaše ostatní zařízení.",
 	"accounts.account.keepsWorking": "Přihlášení přes {method} dál funguje.",
 	"accounts.account.preferences": "Předvolby",
+	"accounts.account.titleOpening": "Tituly z knihovny se otevírají na",
+	"accounts.account.titleOpeningHint": "Když otevřete film nebo seriál z knihovny",
+	"accounts.account.titleOpeningOther": "Ostatní tituly se otevírají na",
+	"accounts.account.titleOpeningOtherHint": "Když otevřete film nebo seriál z jakékoli jiné stránky",
 	"accounts.account.trailers": "Upoutávky",
 	"accounts.account.trailersHint": "Automaticky respektuje Omezit pohyb a spořič dat",
 	"accounts.account.trailersMinimal": "V minimálním vzhledu vypnuto",
@@ -443,5 +447,12 @@
 	"accounts.language.retry": "Zkusit znovu",
 	"accounts.language.dismiss": "Zavřít",
 	"accounts.account.watchAdd": "Přidávat, o co žádám, do mého seznamu Plex",
-	"accounts.account.watchAddHint": "Zase se odebere, pokud je žádost zamítnuta nebo stažena."
+	"accounts.account.watchAddHint": "Zase se odebere, pokud je žádost zamítnuta nebo stažena.",
+	"accounts.appTokens.title": "Aplikace pro telefon a TV",
+	"accounts.appTokens.notUsed": "Zatím nepoužito",
+	"accounts.appTokens.ends": "Vyprší {when}, pokud se nepoužije",
+	"accounts.appTokens.remove": "Odebrat",
+	"accounts.appTokens.removeLabel": "Odebrat přihlášení aplikace na {device}",
+	"accounts.appTokens.removed": "{device} je odhlášeno",
+	"accounts.appTokens.failed": "Přihlášení aplikace se nepodařilo odebrat"
 }

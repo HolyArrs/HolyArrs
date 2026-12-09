@@ -497,6 +497,12 @@
 	"server.metadata.war-politics": "Război și politică",
 	"server.metadata.whodunit": "Whodunit",
 	"server.metadata.witty": "Spiritual",
+	"server.migrate.bazarr-does-not-search-subtitles-for": "Bazarr nu caută subtitrări pentru ele",
+	"server.migrate.no-subtitle-search-for-movies": "fără căutare de subtitrări pentru filme",
+	"server.migrate.no-subtitle-search-for-shows": "fără căutare de subtitrări pentru seriale",
+	"server.migrate.subtitle-search-is-already-off-for": "căutarea de subtitrări este deja oprită pentru ele",
+	"server.migrate.subtitle-search-is-back-as-it": "căutarea de subtitrări este din nou ca înainte",
+	"server.migrate.subtitle-search-off": "Căutare de subtitrări oprită",
 	"server.migrate.on-titles": "{k} (pe {k2} titluri)",
 	"server.migrate.into-added-paused-every-hours": "{kind} {norm} în {lib}; adăugat pe pauză ({was}), la fiecare {synceveryhours} ore",
 	"server.migrate.the-availability-delay-days-is-set": "{kind}: întârzierea disponibilității ({delay} zile) se setează pe fiecare film importat; valoarea implicită a acestui server pentru filmele noi rămâne cum e",
@@ -2512,5 +2518,13 @@
 	"server.library.deleted-for-good": "{path} a fost șters definitiv",
 	"server.library.send-kind-movie-show-or-music": "trimite ?kind=movie, show sau music",
 	"server.library.this-version-s-file-is-back": "fișierul acestei Versiuni este din nou pe disc; scanează mai întâi titlul din nou",
-	"server.library.version-library-folder-unread": "folderul de bibliotecă al acestei Versiuni nu poate fi citit sau este gol; verifică dacă unitatea lui este conectată"
+	"server.library.version-library-folder-unread": "folderul de bibliotecă al acestei Versiuni nu poate fi citit sau este gol; verifică dacă unitatea lui este conectată",
+	"server.plugins.send-for-owner-or-for-everyone": "trimite {\"for\": \"owner\"} sau {\"for\": \"everyone\", \"kids\": true}",
+	"server.accounts.removed-s-app-sign-in-on": "{name} a eliminat autentificarea în aplicație a lui {name2} pe {device}",
+	"server.accounts.removed-the-app-sign-in-on": "{name} a eliminat autentificarea în aplicație pe {device}",
+	"server.accounts.signed-in-the-app-on": "{name} s-a autentificat în aplicație pe {device}",
+	"server.accounts.no-such-app-sign-in": "nu există o astfel de autentificare în aplicație",
+	"server.accounts.send-device-living-room-tv": "trimite {\"device\": \"TV din sufragerie\"}",
+	"server.accounts.sign-in-with-your-password-on": "autentifică-te mai întâi cu parola pe acest dispozitiv, apoi cere o autentificare în aplicație",
+	"server.accounts.you-have-app-sign-ins-remove": "ai {appmax} autentificări în aplicație; elimină una în Contul meu"
 }

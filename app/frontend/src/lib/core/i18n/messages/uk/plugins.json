@@ -402,5 +402,10 @@
 	"plugins.remoteFunnelError": "Tailscale цього не дозволив: {error}",
 	"plugins.remoteFunnelUpdate": "Оновіть плагін Tailscale, щоб користуватися цим.",
 	"plugins.remoteFunnelAIOff": "Підключення ШІ вимкнено, тому ШІ-застосунки поки не можуть підключитися.",
-	"plugins.remoteFunnelAIOn": "Увімкнути підключення ШІ"
+	"plugins.remoteFunnelAIOn": "Увімкнути підключення ШІ",
+	"plugins.pageWho": "Хто може відкривати {title}",
+	"plugins.pageForOwner": "Лише я",
+	"plugins.pageForAdmins": "Адміністратори",
+	"plugins.pageForEveryone": "Усі, хто ввійшов",
+	"plugins.pageForKids": "Усі, і діти теж"
 }

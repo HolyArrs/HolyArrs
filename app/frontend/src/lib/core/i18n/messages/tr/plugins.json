@@ -402,5 +402,10 @@
 	"plugins.remoteFunnelError": "Tailscale izin vermedi: {error}",
 	"plugins.remoteFunnelUpdate": "Bunu kullanmak için Tailscale eklentisini güncelleyin.",
 	"plugins.remoteFunnelAIOff": "Yapay zekâ bağlantıları kapalı, bu yüzden yapay zekâ uygulamaları henüz bağlanamaz.",
-	"plugins.remoteFunnelAIOn": "Yapay zekâ bağlantılarını aç"
+	"plugins.remoteFunnelAIOn": "Yapay zekâ bağlantılarını aç",
+	"plugins.pageWho": "{title} sayfasını kimler açabilir",
+	"plugins.pageForOwner": "Yalnızca ben",
+	"plugins.pageForAdmins": "Yöneticiler",
+	"plugins.pageForEveryone": "Oturum açmış herkes",
+	"plugins.pageForKids": "Herkes, çocuklar da"
 }

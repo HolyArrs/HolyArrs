@@ -492,6 +492,12 @@
 	"server.metadata.war-politics": "യുദ്ധം & രാഷ്ട്രീയം",
 	"server.metadata.whodunit": "കുറ്റാന്വേഷണം",
 	"server.metadata.witty": "നർമ്മം",
+	"server.migrate.bazarr-does-not-search-subtitles-for": "Bazarr ഇവയ്ക്ക് സബ്ടൈറ്റിൽ തിരയുന്നില്ല",
+	"server.migrate.no-subtitle-search-for-movies": "സിനിമകൾക്ക് സബ്ടൈറ്റിൽ തിരയലില്ല",
+	"server.migrate.no-subtitle-search-for-shows": "ഷോകൾക്ക് സബ്ടൈറ്റിൽ തിരയലില്ല",
+	"server.migrate.subtitle-search-is-already-off-for": "ഇവയ്ക്കുള്ള സബ്ടൈറ്റിൽ തിരയൽ ഇതിനകം ഓഫാണ്",
+	"server.migrate.subtitle-search-is-back-as-it": "സബ്ടൈറ്റിൽ തിരയൽ പഴയതുപോലെയായി",
+	"server.migrate.subtitle-search-off": "സബ്ടൈറ്റിൽ തിരയൽ ഓഫ്",
 	"server.migrate.on-titles": "{k} ({k2} ടൈറ്റിലുകളിൽ)",
 	"server.migrate.into-added-paused-every-hours": "{kind} {norm} {lib}-ലേക്ക്; താൽക്കാലികമായി നിർത്തി ചേർത്തു ({was}), ഓരോ {synceveryhours} മണിക്കൂറിലും",
 	"server.migrate.the-availability-delay-days-is-set": "{kind}: ലഭ്യതാ കാലതാമസം ({delay} ദിവസം) ഇംപോർട്ട് ചെയ്ത ഓരോ സിനിമയിലും സജ്ജമാക്കി; പുതിയ സിനിമകൾക്കുള്ള ഈ സെർവറിന്റെ ഡിഫോൾട്ട് അതേപടി തുടരും",
@@ -2512,5 +2518,13 @@
 	"server.library.deleted-for-good": "{path} സ്ഥിരമായി ഇല്ലാതാക്കി",
 	"server.library.send-kind-movie-show-or-music": "?kind=movie, show അല്ലെങ്കിൽ music അയയ്ക്കുക",
 	"server.library.this-version-s-file-is-back": "ഈ പതിപ്പിന്റെ ഫയൽ വീണ്ടും ഡിസ്കിലുണ്ട്; ആദ്യം ടൈറ്റിൽ റീസ്കാൻ ചെയ്യുക",
-	"server.library.version-library-folder-unread": "ഈ പതിപ്പിന്റെ ലൈബ്രറി ഫോൾഡർ വായിക്കാനാകുന്നില്ല അല്ലെങ്കിൽ അത് ശൂന്യമാണ്; അതിന്റെ ഡ്രൈവ് കണക്റ്റ് ചെയ്തിട്ടുണ്ടോ എന്ന് പരിശോധിക്കുക"
+	"server.library.version-library-folder-unread": "ഈ പതിപ്പിന്റെ ലൈബ്രറി ഫോൾഡർ വായിക്കാനാകുന്നില്ല അല്ലെങ്കിൽ അത് ശൂന്യമാണ്; അതിന്റെ ഡ്രൈവ് കണക്റ്റ് ചെയ്തിട്ടുണ്ടോ എന്ന് പരിശോധിക്കുക",
+	"server.plugins.send-for-owner-or-for-everyone": "{\"for\": \"owner\"} അല്ലെങ്കിൽ {\"for\": \"everyone\", \"kids\": true} അയയ്ക്കുക",
+	"server.accounts.removed-s-app-sign-in-on": "{device}-ലെ {name2}-ന്റെ ആപ്പ് സൈൻ-ഇൻ {name} നീക്കം ചെയ്തു",
+	"server.accounts.removed-the-app-sign-in-on": "{device}-ലെ ആപ്പ് സൈൻ-ഇൻ {name} നീക്കം ചെയ്തു",
+	"server.accounts.signed-in-the-app-on": "{name} {device}-ൽ ആപ്പിൽ സൈൻ ഇൻ ചെയ്തു",
+	"server.accounts.no-such-app-sign-in": "അങ്ങനെയൊരു ആപ്പ് സൈൻ-ഇൻ ഇല്ല",
+	"server.accounts.send-device-living-room-tv": "അയയ്ക്കുക {\"device\": \"ലിവിങ് റൂം ടിവി\"}",
+	"server.accounts.sign-in-with-your-password-on": "ആദ്യം ഈ ഉപകരണത്തിൽ പാസ്‌വേഡ് ഉപയോഗിച്ച് സൈൻ ഇൻ ചെയ്യുക, പിന്നെ ആപ്പ് സൈൻ-ഇൻ ആവശ്യപ്പെടുക",
+	"server.accounts.you-have-app-sign-ins-remove": "നിങ്ങൾക്ക് {appmax} ആപ്പ് സൈൻ-ഇനുകൾ ഉണ്ട്; എന്റെ അക്കൗണ്ടിൽ ഒന്ന് നീക്കം ചെയ്യുക"
 }

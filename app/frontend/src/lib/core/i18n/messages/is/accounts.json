@@ -295,6 +295,10 @@
   "accounts.account.signsOut": "Skráir út önnur tæki þín.",
   "accounts.account.keepsWorking": "{method}-innskráningin þín heldur áfram að virka.",
   "accounts.account.preferences": "Stillingar",
+  "accounts.account.titleOpening": "Titlar úr safninu opnast á",
+  "accounts.account.titleOpeningHint": "Þegar þú opnar kvikmynd eða þátt úr safninu þínu",
+  "accounts.account.titleOpeningOther": "Aðrir titlar opnast á",
+  "accounts.account.titleOpeningOtherHint": "Þegar þú opnar kvikmynd eða þátt af annarri síðu",
   "accounts.account.trailers": "Stiklur",
   "accounts.account.trailersHint": "Sjálfvirkt virðir Draga úr hreyfingu og gagnasparnað",
   "accounts.account.trailersMinimal": "Af í lágmarksútliti",
@@ -443,5 +447,12 @@
 	"accounts.language.retry": "Reyna aftur",
 	"accounts.language.dismiss": "Loka",
 	"accounts.account.watchAdd": "Bæta því sem ég bið um á Plex-áhorfslistann minn",
-	"accounts.account.watchAddHint": "Tekið af aftur ef beiðninni er hafnað eða hún dregin til baka."
+	"accounts.account.watchAddHint": "Tekið af aftur ef beiðninni er hafnað eða hún dregin til baka.",
+  "accounts.appTokens.title": "Síma- og sjónvarpsforrit",
+  "accounts.appTokens.notUsed": "Ekki notað enn",
+  "accounts.appTokens.ends": "Rennur út {when} ef ekki notað",
+  "accounts.appTokens.remove": "Fjarlægja",
+  "accounts.appTokens.removeLabel": "Fjarlægja innskráningu forritsins á {device}",
+  "accounts.appTokens.removed": "{device} er skráð út",
+  "accounts.appTokens.failed": "Ekki tókst að fjarlægja innskráningu forritsins"
 }

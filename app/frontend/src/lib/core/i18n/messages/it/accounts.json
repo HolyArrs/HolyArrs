@@ -295,6 +295,10 @@
 	"accounts.account.signsOut": "Fa uscire i tuoi altri dispositivi.",
 	"accounts.account.keepsWorking": "Il tuo accesso con {method} continua a funzionare.",
 	"accounts.account.preferences": "Preferenze",
+	"accounts.account.titleOpening": "I titoli della libreria si aprono su",
+	"accounts.account.titleOpeningHint": "Quando apri un film o una serie dalla tua libreria",
+	"accounts.account.titleOpeningOther": "Gli altri titoli si aprono su",
+	"accounts.account.titleOpeningOtherHint": "Quando apri un film o una serie da qualsiasi altra pagina",
 	"accounts.account.trailers": "Trailer",
 	"accounts.account.trailersHint": "Automatico rispetta Riduci animazioni e il risparmio dati",
 	"accounts.account.trailersMinimal": "Spento nello stile minimale",
@@ -443,5 +447,12 @@
 	"accounts.language.retry": "Riprova",
 	"accounts.language.dismiss": "Chiudi",
 	"accounts.account.watchAdd": "Aggiungi ciò che richiedo alla mia watchlist di Plex",
-	"accounts.account.watchAddHint": "Viene tolto di nuovo se la richiesta viene rifiutata o ritirata."
+	"accounts.account.watchAddHint": "Viene tolto di nuovo se la richiesta viene rifiutata o ritirata.",
+	"accounts.appTokens.title": "App per telefono e TV",
+	"accounts.appTokens.notUsed": "Non ancora usata",
+	"accounts.appTokens.ends": "Scade il {when} se non usata",
+	"accounts.appTokens.remove": "Rimuovi",
+	"accounts.appTokens.removeLabel": "Rimuovi l'accesso dell'app su {device}",
+	"accounts.appTokens.removed": "{device} è disconnesso",
+	"accounts.appTokens.failed": "Impossibile rimuovere l'accesso dell'app"
 }

@@ -295,6 +295,10 @@
 	"accounts.account.signsOut": "ほかのデバイスをサインアウトします。",
 	"accounts.account.keepsWorking": "{method} でのサインインは引き続き使えます。",
 	"accounts.account.preferences": "環境設定",
+	"accounts.account.titleOpening": "ライブラリの作品を開く場所",
+	"accounts.account.titleOpeningHint": "ライブラリから映画や番組を開いたとき",
+	"accounts.account.titleOpeningOther": "その他の作品を開く場所",
+	"accounts.account.titleOpeningOtherHint": "ほかのページから映画や番組を開いたとき",
 	"accounts.account.trailers": "予告編",
 	"accounts.account.trailersHint": "「自動」は、視覚効果を減らす設定とデータセーバーに従います",
 	"accounts.account.trailersMinimal": "ミニマル表示ではオフ",
@@ -443,5 +447,12 @@
 	"accounts.language.retry": "再試行",
 	"accounts.language.dismiss": "閉じる",
 	"accounts.account.watchAdd": "リクエストしたものを自分の Plex ウォッチリストに追加",
-	"accounts.account.watchAddHint": "リクエストが却下または取り下げられると、また外されます。"
+	"accounts.account.watchAddHint": "リクエストが却下または取り下げられると、また外されます。",
+	"accounts.appTokens.title": "スマホとテレビのアプリ",
+	"accounts.appTokens.notUsed": "まだ使われていません",
+	"accounts.appTokens.ends": "使われないと {when} に終了",
+	"accounts.appTokens.remove": "削除",
+	"accounts.appTokens.removeLabel": "{device} のアプリのサインインを削除",
+	"accounts.appTokens.removed": "{device} をサインアウトしました",
+	"accounts.appTokens.failed": "アプリのサインインを削除できませんでした"
 }

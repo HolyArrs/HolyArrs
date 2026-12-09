@@ -295,6 +295,10 @@
 	"accounts.account.signsOut": "Meldet deine anderen Geräte ab.",
 	"accounts.account.keepsWorking": "Deine Anmeldung per {method} funktioniert weiter.",
 	"accounts.account.preferences": "Einstellungen",
+	"accounts.account.titleOpening": "Titel aus der Bibliothek öffnen mit",
+	"accounts.account.titleOpeningHint": "Wenn du einen Film oder eine Serie aus deiner Bibliothek öffnest",
+	"accounts.account.titleOpeningOther": "Andere Titel öffnen mit",
+	"accounts.account.titleOpeningOtherHint": "Wenn du einen Film oder eine Serie von einer anderen Seite öffnest",
 	"accounts.account.trailers": "Trailer",
 	"accounts.account.trailersHint": "Automatisch beachtet reduzierte Bewegung und Datensparmodus",
 	"accounts.account.trailersMinimal": "In der minimalen Ansicht aus",
@@ -443,5 +447,12 @@
 	"accounts.language.retry": "Erneut versuchen",
 	"accounts.language.dismiss": "Schließen",
 	"accounts.account.watchAdd": "Was ich anfrage, zu meiner Plex-Merkliste hinzufügen",
-	"accounts.account.watchAddHint": "Wird wieder entfernt, wenn die Anfrage abgelehnt oder zurückgezogen wird."
+	"accounts.account.watchAddHint": "Wird wieder entfernt, wenn die Anfrage abgelehnt oder zurückgezogen wird.",
+	"accounts.appTokens.title": "Handy- und TV-Apps",
+	"accounts.appTokens.notUsed": "Noch nicht benutzt",
+	"accounts.appTokens.ends": "Endet {when}, wenn unbenutzt",
+	"accounts.appTokens.remove": "Entfernen",
+	"accounts.appTokens.removeLabel": "App-Anmeldung auf {device} entfernen",
+	"accounts.appTokens.removed": "{device} ist abgemeldet",
+	"accounts.appTokens.failed": "App-Anmeldung konnte nicht entfernt werden"
 }

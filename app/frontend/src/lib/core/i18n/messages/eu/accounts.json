@@ -295,6 +295,10 @@
 	"accounts.account.signsOut": "Zure beste gailuen saioa amaitzen du.",
 	"accounts.account.keepsWorking": "Zure saio-hasierak funtzionatzen jarraitzen du: {method}.",
 	"accounts.account.preferences": "Hobespenak",
+	"accounts.account.titleOpening": "Liburutegiko izenburuak hemen irekitzen dira",
+	"accounts.account.titleOpeningHint": "Zure liburutegitik film edo telesail bat irekitzean",
+	"accounts.account.titleOpeningOther": "Beste izenburuak hemen irekitzen dira",
+	"accounts.account.titleOpeningOtherHint": "Beste edozein orritatik film edo telesail bat irekitzean",
 	"accounts.account.trailers": "Trailerrak",
 	"accounts.account.trailersHint": "Automatikoak Murriztu mugimendua eta datu-aurrezlea errespetatzen ditu",
 	"accounts.account.trailersMinimal": "Itzalita itxura minimalean",
@@ -443,5 +447,12 @@
 	"accounts.language.stale": "{language} paketea HolyArrs-en bertsio zaharrago baterako da, beraz HolyArrs ingelesez ari da. Berria ez da oraindik argitaratu.",
 	"accounts.language.failed": "Ezin izan da zure hizkuntza deskargatu, beraz HolyArrs ingelesez ari da. Automatikoki saiatuko da berriro.",
 	"accounts.language.retry": "Saiatu berriro",
-	"accounts.language.dismiss": "Itxi"
+	"accounts.language.dismiss": "Itxi",
+	"accounts.appTokens.title": "Telefono eta TB aplikazioak",
+	"accounts.appTokens.notUsed": "Oraindik erabili gabe",
+	"accounts.appTokens.ends": "{when} amaituko da erabiltzen ez bada",
+	"accounts.appTokens.remove": "Kendu",
+	"accounts.appTokens.removeLabel": "Kendu aplikazioaren saioa {device} gailuan",
+	"accounts.appTokens.removed": "{device} saioa itxi da",
+	"accounts.appTokens.failed": "Ezin izan da aplikazioaren saioa kendu"
 }

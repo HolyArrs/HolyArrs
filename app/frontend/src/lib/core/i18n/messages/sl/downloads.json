@@ -1339,6 +1339,7 @@
 	"downloads.noDl.add": "Dodaj prenašalnik",
 	"downloads.hl.noUsenetDl": "noben prenašalnik za Usenet ni nastavljen",
 	"downloads.hl.noTorrentDl": "noben prenašalnik za torrente ni nastavljen",
+	"downloads.hl.autoOff": "samodejni prenosi so izklopljeni",
 	"downloads.problem.waitingForFiles": "Čakanje na datoteke",
 	"downloads.problem.importBlocked": "Uvoz blokiran",
 	"downloads.problem.missingArticles": "Manjkajoči članki",

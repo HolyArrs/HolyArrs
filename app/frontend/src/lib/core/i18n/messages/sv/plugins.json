@@ -402,5 +402,10 @@
 	"plugins.remoteFunnelError": "Tailscale tillät det inte: {error}",
 	"plugins.remoteFunnelUpdate": "Uppdatera Tailscale-pluginet för att använda detta.",
 	"plugins.remoteFunnelAIOff": "AI-anslutningar är avstängda, så AI-appar kan inte ansluta än.",
-	"plugins.remoteFunnelAIOn": "Slå på AI-anslutningar"
+	"plugins.remoteFunnelAIOn": "Slå på AI-anslutningar",
+	"plugins.pageWho": "Vem kan öppna {title}",
+	"plugins.pageForOwner": "Bara jag",
+	"plugins.pageForAdmins": "Administratörer",
+	"plugins.pageForEveryone": "Alla som är inloggade",
+	"plugins.pageForKids": "Alla, även barn"
 }

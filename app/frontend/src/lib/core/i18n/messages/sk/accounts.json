@@ -295,6 +295,10 @@
   "accounts.account.signsOut": "Odhlási vaše ostatné zariadenia.",
   "accounts.account.keepsWorking": "Vaše prihlásenie cez {method} funguje ďalej.",
   "accounts.account.preferences": "Predvoľby",
+  "accounts.account.titleOpening": "Tituly z knižnice sa otvárajú na",
+  "accounts.account.titleOpeningHint": "Keď otvoríte film alebo seriál z knižnice",
+  "accounts.account.titleOpeningOther": "Ostatné tituly sa otvárajú na",
+  "accounts.account.titleOpeningOtherHint": "Keď otvoríte film alebo seriál z akejkoľvek inej stránky",
   "accounts.account.trailers": "Ukážky",
   "accounts.account.trailersHint": "Automaticky rešpektuje Obmedziť pohyb a šetrič dát",
   "accounts.account.trailersMinimal": "Vypnuté v minimálnom štýle",
@@ -443,5 +447,12 @@
 	"accounts.language.retry": "Skúsiť znova",
 	"accounts.language.dismiss": "Zavrieť",
 	"accounts.account.watchAdd": "Pridávať, o čo žiadam, do môjho zoznamu Plex na pozeranie",
-	"accounts.account.watchAddHint": "Znova sa odstráni, ak je žiadosť zamietnutá alebo stiahnutá."
+	"accounts.account.watchAddHint": "Znova sa odstráni, ak je žiadosť zamietnutá alebo stiahnutá.",
+  "accounts.appTokens.title": "Aplikácie pre telefón a TV",
+  "accounts.appTokens.notUsed": "Zatiaľ nepoužité",
+  "accounts.appTokens.ends": "Vyprší {when}, ak sa nepoužije",
+  "accounts.appTokens.remove": "Odstrániť",
+  "accounts.appTokens.removeLabel": "Odstrániť prihlásenie aplikácie na {device}",
+  "accounts.appTokens.removed": "{device} je odhlásené",
+  "accounts.appTokens.failed": "Prihlásenie aplikácie sa nepodarilo odstrániť"
 }

@@ -402,5 +402,10 @@
 	"plugins.remoteFunnelError": "Tailscale 不允許此操作：{error}",
 	"plugins.remoteFunnelUpdate": "請更新 Tailscale 外掛程式以使用此功能。",
 	"plugins.remoteFunnelAIOff": "AI 連線已關閉，因此 AI 應用程式暫時無法連線。",
-	"plugins.remoteFunnelAIOn": "開啟 AI 連線"
+	"plugins.remoteFunnelAIOn": "開啟 AI 連線",
+	"plugins.pageWho": "誰可以開啟 {title}",
+	"plugins.pageForOwner": "只有我",
+	"plugins.pageForAdmins": "管理員",
+	"plugins.pageForEveryone": "所有已登入的人",
+	"plugins.pageForKids": "所有人，包括兒童"
 }
