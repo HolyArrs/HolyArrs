@@ -2520,5 +2520,12 @@
 	"server.library.send-kind-movie-show-or-music": "bidali ?kind=movie, show edo music",
 	"server.library.this-version-s-file-is-back": "bertsio honen fitxategia berriro diskoan dago; lehenik berreskaneatu titulua",
 	"server.library.version-library-folder-unread": "bertsio honen liburutegiko karpeta ezin da irakurri edo hutsik dago; egiaztatu bere unitatea konektatuta dagoela",
-	"server.plugins.send-for-owner-or-for-everyone": "bidali {\"for\": \"owner\"} edo {\"for\": \"everyone\", \"kids\": true}"
+	"server.plugins.send-for-owner-or-for-everyone": "bidali {\"for\": \"owner\"} edo {\"for\": \"everyone\", \"kids\": true}",
+	"server.accounts.removed-s-app-sign-in-on": "{name}(e)k {name2}(r)en aplikazioko saio-hasiera kendu du hemen: {device}",
+	"server.accounts.removed-the-app-sign-in-on": "{name}(e)k aplikazioko saio-hasiera kendu du hemen: {device}",
+	"server.accounts.signed-in-the-app-on": "{name} aplikazioan saioa hasi da hemen: {device}",
+	"server.accounts.no-such-app-sign-in": "ez dago aplikazioko saio-hasiera horrelakorik",
+	"server.accounts.send-device-living-room-tv": "bidali {\"device\": \"Egongelako telebista\"}",
+	"server.accounts.sign-in-with-your-password-on": "hasi saioa lehenik pasahitzarekin gailu honetan, eta gero eskatu aplikazioko saio-hasiera",
+	"server.accounts.you-have-app-sign-ins-remove": "{appmax} aplikazio-saio dituzu; kendu bat Nire kontuan"
 }

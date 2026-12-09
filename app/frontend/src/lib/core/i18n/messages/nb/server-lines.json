@@ -2519,5 +2519,12 @@
 	"server.library.send-kind-movie-show-or-music": "send ?kind=movie, show eller music",
 	"server.library.this-version-s-file-is-back": "filen til denne Versjonen ligger på disken igjen; skann tittelen på nytt først",
 	"server.library.version-library-folder-unread": "biblioteksmappen til denne Versjonen kan ikke leses eller er tom; sjekk at stasjonen er koblet til",
-	"server.plugins.send-for-owner-or-for-everyone": "send {\"for\": \"owner\"} eller {\"for\": \"everyone\", \"kids\": true}"
+	"server.plugins.send-for-owner-or-for-everyone": "send {\"for\": \"owner\"} eller {\"for\": \"everyone\", \"kids\": true}",
+	"server.accounts.removed-s-app-sign-in-on": "{name} fjernet appinnloggingen til {name2} på {device}",
+	"server.accounts.removed-the-app-sign-in-on": "{name} fjernet appinnloggingen på {device}",
+	"server.accounts.signed-in-the-app-on": "{name} logget inn i appen på {device}",
+	"server.accounts.no-such-app-sign-in": "det finnes ingen slik appinnlogging",
+	"server.accounts.send-device-living-room-tv": "send {\"device\": \"Stuetv\"}",
+	"server.accounts.sign-in-with-your-password-on": "logg først inn med passordet ditt på denne enheten, og be deretter om en appinnlogging",
+	"server.accounts.you-have-app-sign-ins-remove": "du har {appmax} appinnlogginger; fjern en under Min konto"
 }
