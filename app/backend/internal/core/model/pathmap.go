@@ -113,3 +113,19 @@ func HasLinkPair(maps []PathMap) bool {
 	}
 	return false
 }
+
+// SameOrUnder says whether p is folder or lies inside it. Trailing
+// separators do not count; Windows paths compare without case and with
+// either separator, others exactly.
+func SameOrUnder(p, folder string) bool {
+	p, folder = strings.TrimRight(p, `/\`), strings.TrimRight(folder, `/\`)
+	if p == "" || folder == "" {
+		return false
+	}
+	if windowsPath(p) && !windowsPath(folder) {
+		folder = strings.ReplaceAll(folder, "/", `\`)
+	}
+	_, ok := cutFolder(p, folder)
+	return ok
+}
+
