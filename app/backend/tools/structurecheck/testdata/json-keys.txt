@@ -136,6 +136,7 @@ airtime
 album
 albumId
 album_artist
+album_artist_id
 album_choice
 album_extra_files
 album_folder_pattern
