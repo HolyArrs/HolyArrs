@@ -2539,6 +2539,10 @@
       },
       "FileRules": {
         "properties": {
+          "delete_at_once": {
+            "description": "Remove a deleted or replaced file for good as soon as its move is recorded, with no stay in the holding folder. Protected copies still wait; subtitle fixes still use the holding folder.",
+            "type": "boolean"
+          },
           "holding_days": {
             "description": "Days files stay in the holding folder; 0 keeps them.",
             "type": "integer"
@@ -4909,6 +4913,10 @@
       },
       "RemoveFile": {
         "properties": {
+          "deleted": {
+            "description": "Removed for good, so there is nothing to restore.",
+            "type": "boolean"
+          },
           "episodes": {
             "description": "The episodes the file holds (a show), such as S01E02, or its track (an artist), such as \"Old Days: track 03 Song\".",
             "items": {
@@ -4933,6 +4941,10 @@
           "protected": {
             "description": "The File is retained unless file removal and the separate protection acknowledgement are chosen.",
             "type": "boolean"
+          },
+          "reason": {
+            "description": "Why the file stays or is held, as one word a screen can count and translate: kept, look_only, found, missing, error or protected; empty when held.",
+            "type": "string"
           },
           "subtitles": {
             "description": "The subtitle files beside a held video; they go to the holding folder with it.",
@@ -4979,6 +4991,10 @@
             },
             "type": "object"
           },
+          "delete_at_once": {
+            "description": "The held files are removed for good, with no restore.",
+            "type": "boolean"
+          },
           "episodes": {
             "description": "The episodes a season or episode delete takes, such as S01E02.",
             "items": {
@@ -5004,6 +5020,13 @@
           "name": {
             "type": "string"
           },
+          "protected": {
+            "description": "The protected copies the delete would take.",
+            "items": {
+              "$ref": "#/components/schemas/RemoveFile"
+            },
+            "type": "array"
+          },
           "scope": {
             "enum": [
               "title",
@@ -5016,6 +5039,10 @@
           },
           "season": {
             "type": "integer"
+          },
+          "skipped": {
+            "description": "A protected copy blocks this delete, so applying it is refused.",
+            "type": "boolean"
           },
           "title_id": {
             "format": "int64",
