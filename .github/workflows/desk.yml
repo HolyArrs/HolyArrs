@@ -29,6 +29,11 @@ on:
         description: Issue number (empty = every issue)
         required: false
         type: string
+      force:
+        description: Ignore hand Desk moves and reset every card to what labels and milestone say
+        required: false
+        type: boolean
+        default: false
 
 permissions: {}
 
@@ -95,12 +100,13 @@ jobs:
             const log = (s) => { core.info(s); lines.push(s); };
             const input = String(context.payload.inputs?.issue ?? '').trim();
             const number = context.payload.issue?.number ?? (/^\d+$/.test(input) ? Number(input) : null);
+            const force = String(context.payload.inputs?.force ?? '') === 'true';
             if (number) {
-              const r = await syncIssue(github, owner, repo, number, { log, action: context.payload.action });
+              const r = await syncIssue(github, owner, repo, number, { log, action: context.payload.action, force });
               if (!r.changed && !r.gone) log(`#${number}: already right`);
               if (r.warn) core.warning(`#${number}: ${r.warn}`);
             } else {
-              const r = await syncAll(github, owner, repo, { log });
+              const r = await syncAll(github, owner, repo, { log, force });
               if (r.unknown) core.warning(`${r.unknown} issue(s) hold a Desk value the bot does not know`);
               if (r.changed > 5) core.warning(r.summary);
             }
@@ -170,7 +176,9 @@ jobs:
        (github.event_name == 'pull_request_review' && github.event.pull_request.head.repo.full_name == github.repository))
     concurrency:
       group: desk-projects
-      cancel-in-progress: true
+      # Never cancel a running sync: with a busy release, newer events kept
+      # cancelling it and the boards went stale. GitHub keeps one waiting run.
+      cancel-in-progress: false
     permissions:
       contents: read
     steps:
