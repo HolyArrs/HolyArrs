@@ -67,3 +67,24 @@ func TestSearch_AfterFailedDownloadKeepsWaiting(t *testing.T) {
 		t.Fatalf("ask: want needs a decision, got %s", sl.State)
 	}
 }
+
+// A present file that cannot be scored is still a copy: a search that finds
+// nothing keeps it out of Missing (#1744), after a failed download too.
+func TestSearch_NothingFoundKeepsUnscoredCopy(t *testing.T) {
+	for _, tc := range []struct{ from, setting string }{{"wanted", "ask"}, {"failed", "ask"}, {"failed", "wait"}} {
+		lf := &liveFeed{}
+		lf.set(feedOf())
+		f := seed(t, lf.url(t))
+		setSetting(t, f, SettingFailedNothingPasses, tc.setting)
+		var ver int64
+		if err := f.s.Read().QueryRow("SELECT version_id FROM slots WHERE id = ?", f.slotID).Scan(&ver); err != nil {
+			t.Fatal(err)
+		}
+		addFile(t, showFix{fixture: f, verID: ver}, f.slotID, "holiday clip")
+		exec(t, f, "UPDATE slots SET state = ? WHERE id = ?", tc.from, f.slotID)
+		j := runKind(t, f, &Searcher{Store: f.s}, jobs.KindSearchSlot, &domain.Subject{Type: "slot", ID: f.slotID}, nil)
+		if st := slotState(t, f).State; j.State != "done" || st != mediafiles.SlotBetterWanted {
+			t.Errorf("from %s (%s): job %s, slot %s, want better_wanted", tc.from, tc.setting, j.State, st)
+		}
+	}
+}

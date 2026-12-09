@@ -53,6 +53,7 @@ func (h *Handlers) Routes(m *http.ServeMux) {
 	m.HandleFunc("GET /api/v1/plugins/{id}/activity", h.activity)
 	m.HandleFunc("POST /api/v1/plugins/{id}/remote/signout", sessionOnly(h.remoteSignOut))
 	m.HandleFunc("POST /api/v1/plugins/{id}/remote/name", sessionOnly(h.remoteName))
+	m.HandleFunc("POST /api/v1/plugins/{id}/remote/funnel", sessionOnly(h.remoteFunnel))
 }
 
 // sessionOnly refuses every API key: an owner's admin key passes the scope
@@ -464,6 +465,26 @@ func (h *Handlers) remoteName(w http.ResponseWriter, r *http.Request) {
 	if id, ok := h.forwarder(w, r); ok {
 		h.nameOf(w, r, id)
 	}
+}
+
+// remoteFunnel turns Tailscale Funnel on or off (#1604).
+func (h *Handlers) remoteFunnel(w http.ResponseWriter, r *http.Request) {
+	id, ok := h.forwarder(w, r)
+	if !ok {
+		return
+	}
+	var in struct {
+		On *bool `json:"on"`
+	}
+	if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 1024)).Decode(&in); err != nil || in.On == nil {
+		webserver.Fail(w, http.StatusBadRequest, `send {"on": true} or {"on": false}`)
+		return
+	}
+	if err := h.Engine.SetFunnel(id, *in.On); err != nil {
+		fail(w, err)
+		return
+	}
+	webserver.WriteJSON(w, http.StatusOK, map[string]any{"funnel_wanted": *in.On})
 }
 
 // trustedLoginFor: Tailscale's sign-in hosts for Tailscale; for another

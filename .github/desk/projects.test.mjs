@@ -108,7 +108,7 @@ test('test_dashboard_status_mirrors_desk_for_every_issue', () => {
     { id: 'M', isPR: false, repo: MAIN, desk: 'Reply', label: 'm' },
     { id: 'N', isPR: false, repo: MAIN, desk: 'New', label: 'n' },
     { ...pr({ milestone: rel }), id: 'B', label: 'b' },
-    { id: 'O', isPR: false, repo: 'HolyArrs/HolyArrs-Templates', desk: 'Reply', label: 'o' },
+    { id: 'O', isPR: false, repo: 'HolyArrs/HolyArrs-Plugins', desk: 'Reply', label: 'o' },
   ];
   const current = [
     { itemId: 'iM', contentId: 'M', open: true, status: 'New' },
@@ -223,4 +223,13 @@ test('test_unknown_status_skips_item_not_whole_sync', async () => {
   const r = await syncProjects(github, { dry: true, log: (s) => logs.push(s) });
   assert.equal(r.Dashboard.added, 1); // I2 added; I1 skipped
   assert.ok(logs.some((l) => /skip .*#1, no Status option "Later"/.test(l)));
+});
+
+test('test_off_board_repos_stay_off_both_boards', () => {
+  for (const repo of ['HolyArrs/HolyArrs-Templates', 'HolyArrs/.github']) {
+    assert.deepEqual(place({ isPR: false, repo, desk: 'New' }), { dashboard: null, roadmap: null, fieldOnly: false });
+    assert.equal(place({ isPR: true, repo, title: 'x', assignees: [], labels: [] }).dashboard, null);
+  }
+  const p = plan([{ id: 'T1', isPR: false, repo: 'HolyArrs/HolyArrs-Templates', desk: 'New' }], [{ itemId: 'I1', contentId: 'T1', open: true, status: 'New' }], 'dashboard');
+  assert.deepEqual(p.archive.map((a) => a.itemId), ['I1']);
 });

@@ -17,7 +17,7 @@
 	};
 	let { sheet = false, saved, filter, filtersOn, canSave, applySaved, forget, clearFilters, openSave }: Props = $props();
 
-	const sameFilter = (a: FilterState, b: FilterState) => a.status === b.status && a.kept === b.kept && a.asker === b.asker && a.series === b.series && (a.codec ?? '') === (b.codec ?? '') && !!a.subs === !!b.subs;
+	const sameFilter = (a: FilterState, b: FilterState) => a.status === b.status && a.kept === b.kept && a.asker === b.asker && a.series === b.series && (a.codec ?? '') === (b.codec ?? '') && !!a.subs === !!b.subs && (a.folder ?? 0) === (b.folder ?? 0);
 </script>
 
 {#if sheet}
