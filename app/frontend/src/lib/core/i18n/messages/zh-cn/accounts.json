@@ -295,6 +295,10 @@
 	"accounts.account.signsOut": "会让你的其他设备退出登录。",
 	"accounts.account.keepsWorking": "你的 {method} 登录仍然有效。",
 	"accounts.account.preferences": "偏好设置",
+	"accounts.account.titleOpening": "媒体库条目打开位置",
+	"accounts.account.titleOpeningHint": "从媒体库打开电影或剧集时",
+	"accounts.account.titleOpeningOther": "其他条目打开位置",
+	"accounts.account.titleOpeningOtherHint": "从其他页面打开电影或剧集时",
 	"accounts.account.trailers": "预告片",
 	"accounts.account.trailersHint": "“自动”会遵循“减弱动态效果”和流量节省设置",
 	"accounts.account.trailersMinimal": "极简风格下已关闭",
@@ -441,5 +445,12 @@
 	"accounts.language.retry": "重试",
 	"accounts.language.dismiss": "关闭",
 	"accounts.account.watchAdd": "把我请求的内容加入我的 Plex 想看清单",
-	"accounts.account.watchAddHint": "如果请求被拒绝或撤回，会再次移除。"
+	"accounts.account.watchAddHint": "如果请求被拒绝或撤回，会再次移除。",
+	"accounts.appTokens.title": "手机和电视应用",
+	"accounts.appTokens.notUsed": "尚未使用",
+	"accounts.appTokens.ends": "若未使用，将于 {when} 失效",
+	"accounts.appTokens.remove": "移除",
+	"accounts.appTokens.removeLabel": "移除 {device} 上的应用登录",
+	"accounts.appTokens.removed": "{device} 已退出登录",
+	"accounts.appTokens.failed": "无法移除应用登录"
 }

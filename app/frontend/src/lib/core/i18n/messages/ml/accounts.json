@@ -295,6 +295,10 @@
 	"accounts.account.signsOut": "നിങ്ങളുടെ മറ്റ് ഉപകരണങ്ങൾ സൈൻ ഔട്ട് ആകും.",
 	"accounts.account.keepsWorking": "നിങ്ങളുടെ {method} സൈൻ-ഇൻ തുടർന്നും പ്രവർത്തിക്കും.",
 	"accounts.account.preferences": "മുൻഗണനകൾ",
+	"accounts.account.titleOpening": "ലൈബ്രറി ടൈറ്റിലുകൾ തുറക്കുന്നത്",
+	"accounts.account.titleOpeningHint": "ലൈബ്രറിയിൽ നിന്ന് ഒരു സിനിമയോ ഷോയോ തുറക്കുമ്പോൾ",
+	"accounts.account.titleOpeningOther": "മറ്റ് ടൈറ്റിലുകൾ തുറക്കുന്നത്",
+	"accounts.account.titleOpeningOtherHint": "മറ്റേതെങ്കിലും പേജിൽ നിന്ന് ഒരു സിനിമയോ ഷോയോ തുറക്കുമ്പോൾ",
 	"accounts.account.trailers": "ട്രെയിലറുകൾ",
 	"accounts.account.trailersHint": "Auto, Reduce motion-ഉം ഡാറ്റ സേവറും പാലിക്കുന്നു",
 	"accounts.account.trailersMinimal": "മിനിമൽ രൂപത്തിൽ ഓഫ്",
@@ -441,5 +445,12 @@
 	"accounts.language.stale": "{language} പായ്ക്ക് HolyArrs-ന്റെ പഴയ പതിപ്പിനുള്ളതാണ്, അതിനാൽ HolyArrs English കാണിക്കുന്നു. പുതിയത് ഇതുവരെ പുറത്തിറങ്ങിയിട്ടില്ല.",
 	"accounts.language.failed": "നിങ്ങളുടെ ഭാഷ ഡൗൺലോഡ് ചെയ്യാനായില്ല, അതിനാൽ HolyArrs English കാണിക്കുന്നു. ഇത് സ്വയമേവ വീണ്ടും ശ്രമിക്കും.",
 	"accounts.language.retry": "വീണ്ടും ശ്രമിക്കുക",
-	"accounts.language.dismiss": "അവഗണിക്കുക"
+	"accounts.language.dismiss": "അവഗണിക്കുക",
+	"accounts.appTokens.title": "ഫോൺ, ടിവി ആപ്പുകൾ",
+	"accounts.appTokens.notUsed": "ഇതുവരെ ഉപയോഗിച്ചിട്ടില്ല",
+	"accounts.appTokens.ends": "ഉപയോഗിച്ചില്ലെങ്കിൽ {when} അവസാനിക്കും",
+	"accounts.appTokens.remove": "നീക്കുക",
+	"accounts.appTokens.removeLabel": "{device}-ലെ ആപ്പ് സൈൻ-ഇൻ നീക്കുക",
+	"accounts.appTokens.removed": "{device} സൈൻ ഔട്ട് ചെയ്തു",
+	"accounts.appTokens.failed": "ആപ്പ് സൈൻ-ഇൻ നീക്കാനായില്ല"
 }

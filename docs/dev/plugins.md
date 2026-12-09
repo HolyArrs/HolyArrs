@@ -214,6 +214,14 @@ To line up a saved subtitle with the audio, a plugin with `files.subtitles.chang
 
 A plugin with the `pages.add` scope can add its own pages; each opens in a sandboxed frame. The frame fills the whole area under the top bar, edge to edge, and on phones it runs down to the tab bar. HolyArrs adds no padding around it, so give your page its own padding, and let the page itself scroll when its content is taller than the window.
 
+A page can send you to one of HolyArrs' own pages, for example the album it is talking about:
+
+```js
+window.parent.postMessage({id: 7, open: "/library/412/albums/61208"}, "*");
+```
+
+HolyArrs answers `{id, status: 200}` and opens the page, or `{id, status: 400}` and does nothing. It opens `/library`, `/downloads`, `/requests`, `/calendar`, `/explore`, `/popular`, `/search` and the pages under them, plus pages under `/title/`, `/music/`, `/people/` and `/plugins/`. Settings, account and sign-in pages are refused, and so are query strings, `#`, dots and outside addresses. Send it from a click or key press: a page can't move you on its own.
+
 ## The sandbox
 
 Plugins run only when HolyArrs runs on Linux, which includes the Docker image. Each running plugin gets:

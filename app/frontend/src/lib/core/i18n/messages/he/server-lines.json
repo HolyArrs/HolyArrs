@@ -497,6 +497,12 @@
 	"server.metadata.war-politics": "מלחמה ופוליטיקה",
 	"server.metadata.whodunit": "בלשי חידה",
 	"server.metadata.witty": "שנון",
+	"server.migrate.bazarr-does-not-search-subtitles-for": "Bazarr לא מחפש להם כתוביות",
+	"server.migrate.no-subtitle-search-for-movies": "בלי חיפוש כתוביות לסרטים",
+	"server.migrate.no-subtitle-search-for-shows": "בלי חיפוש כתוביות לסדרות",
+	"server.migrate.subtitle-search-is-already-off-for": "חיפוש הכתוביות כבר כבוי להם",
+	"server.migrate.subtitle-search-is-back-as-it": "חיפוש הכתוביות חזר למה שהיה",
+	"server.migrate.subtitle-search-off": "חיפוש כתוביות כבוי",
 	"server.migrate.on-titles": "{k} (ב־{k2} כותרים)",
 	"server.migrate.into-added-paused-every-hours": "{kind} {norm} אל {lib}; נוסף מושהה ({was}), כל {synceveryhours} שעות",
 	"server.migrate.the-availability-delay-days-is-set": "{kind}: עיכוב הזמינות ({delay} ימים) מוגדר על כל סרט מיובא; ברירת המחדל של השרת הזה לסרטים חדשים נשארת כמו שהיא",
@@ -2512,5 +2518,6 @@
 	"server.library.deleted-for-good": "{path} נמחק לצמיתות",
 	"server.library.send-kind-movie-show-or-music": "שלחו ?kind=movie, show או music",
 	"server.library.this-version-s-file-is-back": "הקובץ של הגרסה הזו שוב בדיסק; קודם סרקו שוב את הכותר",
-	"server.library.version-library-folder-unread": "אי אפשר לקרוא את תיקיית הספרייה של הגרסה הזו או שהיא ריקה; בדקו שהכונן שלה מחובר"
+	"server.library.version-library-folder-unread": "אי אפשר לקרוא את תיקיית הספרייה של הגרסה הזו או שהיא ריקה; בדקו שהכונן שלה מחובר",
+	"server.plugins.send-for-owner-or-for-everyone": "שלח {\"for\": \"owner\"} או {\"for\": \"everyone\", \"kids\": true}"
 }

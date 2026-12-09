@@ -497,6 +497,12 @@
 	"server.metadata.war-politics": "جنگ و سیاست",
 	"server.metadata.whodunit": "معمایی",
 	"server.metadata.witty": "بذله‌گو",
+	"server.migrate.bazarr-does-not-search-subtitles-for": "Bazarr برای آن‌ها زیرنویس جستجو نمی‌کند",
+	"server.migrate.no-subtitle-search-for-movies": "بدون جستجوی زیرنویس برای فیلم‌ها",
+	"server.migrate.no-subtitle-search-for-shows": "بدون جستجوی زیرنویس برای سریال‌ها",
+	"server.migrate.subtitle-search-is-already-off-for": "جستجوی زیرنویس برای آن‌ها از قبل خاموش است",
+	"server.migrate.subtitle-search-is-back-as-it": "جستجوی زیرنویس به حالت قبل برگشت",
+	"server.migrate.subtitle-search-off": "جستجوی زیرنویس خاموش",
 	"server.migrate.on-titles": "{k} (روی {k2} عنوان)",
 	"server.migrate.into-added-paused-every-hours": "{kind} {norm} به {lib}؛ متوقف اضافه شد ({was})، هر {synceveryhours} ساعت",
 	"server.migrate.the-availability-delay-days-is-set": "{kind}: تأخیر در دسترس بودن ({delay} روز) روی هر فیلم واردشده تنظیم شده؛ پیش‌فرض این سرور برای فیلم‌های جدید همان‌طور می‌ماند",
@@ -2512,5 +2518,6 @@
 	"server.library.deleted-for-good": "{path} برای همیشه حذف شد",
 	"server.library.send-kind-movie-show-or-music": "?kind=movie، show یا music را بفرستید",
 	"server.library.this-version-s-file-is-back": "فایل این نسخه دوباره روی دیسک است؛ ابتدا عنوان را دوباره اسکن کنید",
-	"server.library.version-library-folder-unread": "پوشه کتابخانه این نسخه خوانده نمی‌شود یا خالی است؛ مطمئن شوید درایو آن وصل است"
+	"server.library.version-library-folder-unread": "پوشه کتابخانه این نسخه خوانده نمی‌شود یا خالی است؛ مطمئن شوید درایو آن وصل است",
+	"server.plugins.send-for-owner-or-for-everyone": "بفرست {\"for\": \"owner\"} یا {\"for\": \"everyone\", \"kids\": true}"
 }

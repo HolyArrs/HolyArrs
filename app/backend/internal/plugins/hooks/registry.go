@@ -98,6 +98,10 @@ func (r *Registry) Widgets() []Widget {
 type PluginPage struct {
 	Plugin string `json:"plugin"`
 	Page
+	// For and Kids are the owner's choice of who else may open it, told to
+	// the owner only.
+	For  string `json:"for,omitempty"`
+	Kids bool   `json:"kids,omitempty"`
 }
 
 // Pages lists the pages of plugins that still hold pages.add.

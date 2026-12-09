@@ -51,11 +51,12 @@ type albumSet struct {
 
 // trackSlot is a track with its Slot in the Version being searched, the copy it holds, and whether it is kept up to date.
 type trackSlot struct {
-	it   mediafiles.Item
-	sl   *mediafiles.Slot
-	cur  *mediafiles.Current
-	kept bool
-	disc int
+	it      mediafiles.Item
+	sl      *mediafiles.Slot
+	cur     *mediafiles.Current
+	hasFile bool
+	kept    bool
+	disc    int
 }
 
 // musicRules are the music settings read once per search.
@@ -133,13 +134,11 @@ func (s *Searcher) HandleAlbum(ctx context.Context, r *jobs.Run) error {
 			if !set.target[t.sl.ID] || s.slotState(ctx, t.sl.ID) != mediafiles.SlotSearching {
 				continue
 			}
-			to := mediafiles.SlotWanted
-			switch {
-			case set.notOut[t.sl.ID]:
-				to = mediafiles.SlotNotOutYet
-			case t.cur != nil || t.sl.State == mediafiles.SlotBetterWanted:
-				to = mediafiles.SlotBetterWanted
+			from := t.sl.State
+			if set.notOut[t.sl.ID] {
+				from = mediafiles.SlotNotOutYet
 			}
+			to := restSlotState(from, t.hasFile)
 			_ = mediafiles.MoveSlot(ctx, s.Store, t.sl.ID, to, reason, by)
 			s.publish("slot", map[string]any{"id": t.sl.ID, "state": to, "reason": reason})
 		}
@@ -349,7 +348,7 @@ func (s *Searcher) loadAlbum(ctx context.Context, ti mediafiles.Title, ver media
 		}
 		t.kept = it.KeepUpToDate && albumKept && ver.KeepUpToDate && ti.KeepUpToDate
 		if t.sl != nil {
-			t.cur = currentOf(ctx, db, ti, *t.sl, set.pr)
+			t.cur, t.hasFile = currentOfFile(ctx, db, ti, *t.sl, set.pr)
 		}
 		set.tracks = append(set.tracks, t)
 	}

@@ -46,8 +46,9 @@ type epSlot struct {
 	ref mediafiles.EpisodeRef
 	it  mediafiles.Item
 	// sl is nil when the episode has no Slot in this Version.
-	sl  *mediafiles.Slot
-	cur *mediafiles.Current
+	sl      *mediafiles.Slot
+	cur     *mediafiles.Current
+	hasFile bool
 	// kept means the show is kept up to date and the Slot is wanted (mediafiles.SlotKept).
 	kept bool
 	// soon means aired, or airing within a day, when season packs may be taken.
@@ -108,15 +109,14 @@ func EpisodeLabel(it mediafiles.Item) string {
 	return fmt.Sprintf("S%02dE%02d", s, e)
 }
 
-// currentOf describes the file a Slot of Title ti holds for the
-// better-than-what-we-have step, or nil when it holds none.
-func currentOf(ctx context.Context, db *sql.DB, ti mediafiles.Title, sl mediafiles.Slot, pr mediafiles.PickRules) *mediafiles.Current {
+// currentOfFile describes the file a Slot of Title ti holds and whether that file is present.
+func currentOfFile(ctx context.Context, db *sql.DB, ti mediafiles.Title, sl mediafiles.Slot, pr mediafiles.PickRules) (*mediafiles.Current, bool) {
 	if sl.FileID == nil {
-		return nil
+		return nil, false
 	}
 	var f mediafiles.File
 	if err := mediafiles.LoadFile(ctx, db, *sl.FileID, &f); err != nil || f.State != "present" {
-		return nil
+		return nil, false
 	}
 	name := strings.TrimSuffix(path.Base(f.RelativePath), path.Ext(f.RelativePath))
 	if f.ReleaseName != nil && *f.ReleaseName != "" {
@@ -126,17 +126,17 @@ func currentOf(ctx context.Context, db *sql.DB, ti mediafiles.Title, sl mediafil
 	_ = database.Get(ctx, db, "versions", sl.VersionID, &ver)
 	audio := mediafiles.FileLanguages(f.MediaInfo, ver.AudioLanguages)
 	if cur := mediafiles.CurrentOfOwnedFile(f, name, audio, ti, pr.Body); cur.Step != "" {
-		return &cur
+		return &cur, true
 	}
 	if mediafiles.IsMusicRules(pr.Body) {
 		if word := trackFormat(ctx, db, f); word != "" {
 			if cur := mediafiles.CurrentOf(name+" ["+word+"]", f.Size, f.AddedAt, pr.Body); cur.Step != "" {
 				cur.Protocol, _ = f.MediaInfo["protocol"].(string)
-				return &cur
+				return &cur, true
 			}
 		}
 	}
-	return nil
+	return nil, true
 }
 
 // trackFormat is the format word of a track file: its extension, or for a file
@@ -209,7 +209,7 @@ func (s *Searcher) loadShow(ctx context.Context, ti mediafiles.Title, ver mediaf
 			e.kept = ti.KeepUpToDate && (it.PartID == nil || partLive[*it.PartID]) && mediafiles.SlotKept(*e.sl, itemKept, ver.KeepUpToDate)
 		}
 		if e.sl != nil {
-			e.cur = currentOf(ctx, db, ti, *e.sl, set.pr)
+			e.cur, e.hasFile = currentOfFile(ctx, db, ti, *e.sl, set.pr)
 		}
 		set.eps = append(set.eps, e)
 	}

@@ -295,6 +295,10 @@
 	"accounts.account.signsOut": "Termina a sessão nos seus outros dispositivos.",
 	"accounts.account.keepsWorking": "O seu início de sessão por {method} continua a funcionar.",
 	"accounts.account.preferences": "Preferências",
+	"accounts.account.titleOpening": "Os títulos da biblioteca abrem em",
+	"accounts.account.titleOpeningHint": "Ao abrir um filme ou série a partir da sua biblioteca",
+	"accounts.account.titleOpeningOther": "Os outros títulos abrem em",
+	"accounts.account.titleOpeningOtherHint": "Ao abrir um filme ou série a partir de qualquer outra página",
 	"accounts.account.trailers": "Trailers",
 	"accounts.account.trailersHint": "Automático respeita Reduzir movimento e economia de dados",
 	"accounts.account.trailersMinimal": "Desligado no visual mínimo",
@@ -441,5 +445,12 @@
 	"accounts.language.retry": "Tentar de novo",
 	"accounts.language.dismiss": "Ignorar",
 	"accounts.account.watchAdd": "Adicionar o que peço à minha watchlist do Plex",
-	"accounts.account.watchAddHint": "É retirado de novo se o pedido for recusado ou retirado."
+	"accounts.account.watchAddHint": "É retirado de novo se o pedido for recusado ou retirado.",
+	"accounts.appTokens.title": "Apps de telemóvel e TV",
+	"accounts.appTokens.notUsed": "Ainda não usada",
+	"accounts.appTokens.ends": "Expira {when} se não for usada",
+	"accounts.appTokens.remove": "Remover",
+	"accounts.appTokens.removeLabel": "Remover o início de sessão da app em {device}",
+	"accounts.appTokens.removed": "{device} terminou sessão",
+	"accounts.appTokens.failed": "Não foi possível remover o início de sessão da app"
 }
