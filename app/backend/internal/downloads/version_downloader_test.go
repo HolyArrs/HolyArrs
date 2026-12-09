@@ -24,7 +24,8 @@ func setVersionDownloader(t *testing.T, w *world, downloaderID int64) {
 func TestGrabGoesToTheVersionsOwnDownloader(t *testing.T) {
 	w, m := setup(t)
 	lab := w.downloader(t, 1)
-	pinned := w.addDownloader(t, &domain.Downloader{Name: "Version qBittorrent", Adapter: "qbittorrent", Protocol: "torrent", URL: lab.URL, Priority: 40, AllowLocal: true})
+	pinned := w.addDownloader(t, &domain.Downloader{Name: "Version qBittorrent", Adapter: "qbittorrent", Protocol: "torrent", URL: lab.URL,
+		Priority: 40, AllowLocal: true, Category: "holyarrs", CategoryMovies: "movies-4k"})
 	setVersionDownloader(t, w, pinned)
 
 	id, err := m.Grab(context.Background(), w.slotID, w.relID, domain.System)
@@ -33,6 +34,9 @@ func TestGrabGoesToTheVersionsOwnDownloader(t *testing.T) {
 	}
 	if got := w.download(t, id).DownloaderID; got != pinned {
 		t.Fatalf("sent to Downloader %d, want Version's Downloader %d", got, pinned)
+	}
+	if len(w.fake.added) != 1 || w.fake.added[0]["category"] != "movies-4k" {
+		t.Fatalf("sent with category %v, want the selected Downloader's movie category movies-4k", w.fake.added)
 	}
 }
 
