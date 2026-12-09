@@ -838,14 +838,18 @@
 	"discover.searchFilters.from": "Od",
 	"discover.searchFilters.to": "Do",
 	"discover.searchFilters.badYear": "Vnesite leto, npr. 1985",
-	"discover.searchFilters.rating": "Najnižja ocena",
 	"discover.searchFilters.any": "Katera koli",
 	"discover.searchFilters.ratingNote": "Ocena TMDB od 10, za naslove z vsaj 50 glasovi",
-	"discover.searchFilters.leaveOut": "Izpusti",
-	"discover.searchFilters.animation": "Animacija",
 	"discover.searchFilters.anime": "Anime",
-	"discover.searchFilters.kids": "Otroci in družina",
 	"discover.searchFilters.clear": "Počisti",
 	"discover.searchFilters.show": "Pokaži rezultate",
-	"discover.searchFilters.nothing": "Tem filtrom nič ne ustreza"
+	"discover.searchFilters.nothing": "Tem filtrom nič ne ustreza",
+	"discover.searchFilters.oneYear": "Eno leto",
+	"discover.searchFilters.range": "Razpon",
+	"discover.searchFilters.year": "Leto",
+	"discover.searchFilters.ratingRange": "Ocena",
+	"discover.searchFilters.genres": "Žanri",
+	"discover.searchFilters.genresNote": "Tapnite enkrat za vključitev, znova za izključitev, znova za počistitev",
+	"discover.searchPlain.ratedRange": "ocena od {from} do {to}",
+	"discover.searchPlain.ratedUpTo": "ocena do {n}"
 }

@@ -838,14 +838,18 @@
 	"discover.searchFilters.from": "Dari",
 	"discover.searchFilters.to": "Sampai",
 	"discover.searchFilters.badYear": "Gunakan tahun seperti 1985",
-	"discover.searchFilters.rating": "Rating terendah",
 	"discover.searchFilters.any": "Apa saja",
 	"discover.searchFilters.ratingNote": "Rating TMDB dari 10, dari judul dengan minimal 50 suara",
-	"discover.searchFilters.leaveOut": "Kecualikan",
-	"discover.searchFilters.animation": "Animasi",
 	"discover.searchFilters.anime": "Anime",
-	"discover.searchFilters.kids": "Anak dan keluarga",
 	"discover.searchFilters.clear": "Hapus",
 	"discover.searchFilters.show": "Tampilkan hasil",
-	"discover.searchFilters.nothing": "Tidak ada yang cocok dengan filter ini"
+	"discover.searchFilters.nothing": "Tidak ada yang cocok dengan filter ini",
+	"discover.searchFilters.oneYear": "Satu tahun",
+	"discover.searchFilters.range": "Rentang",
+	"discover.searchFilters.year": "Tahun",
+	"discover.searchFilters.ratingRange": "Rating",
+	"discover.searchFilters.genres": "Genre",
+	"discover.searchFilters.genresNote": "Ketuk sekali untuk menyertakan, lagi untuk mengecualikan, lagi untuk menghapus",
+	"discover.searchPlain.ratedRange": "rating {from} sampai {to}",
+	"discover.searchPlain.ratedUpTo": "rating hingga {n}"
 }

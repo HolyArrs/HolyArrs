@@ -234,5 +234,6 @@
 	"ui.ask.turnOff": "বন্ধ করুন",
 	"ui.ask.markFailed": "ব্যর্থ চিহ্নিত করুন",
 	"ui.ask.reset": "রিসেট",
-	"ui.ask.import": "ইমপোর্ট"
+	"ui.ask.import": "ইমপোর্ট",
+	"ui.chip.excluded": "বাদ দেওয়া"
 }

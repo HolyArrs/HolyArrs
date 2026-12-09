@@ -838,14 +838,18 @@
 	"discover.searchFilters.from": "З",
 	"discover.searchFilters.to": "По",
 	"discover.searchFilters.badYear": "Введіть рік, наприклад 1985",
-	"discover.searchFilters.rating": "Мінімальний рейтинг",
 	"discover.searchFilters.any": "Будь-який",
 	"discover.searchFilters.ratingNote": "Рейтинг TMDB з 10, для назв щонайменше з 50 голосами",
-	"discover.searchFilters.leaveOut": "Виключити",
-	"discover.searchFilters.animation": "Анімація",
 	"discover.searchFilters.anime": "Аніме",
-	"discover.searchFilters.kids": "Для дітей і родини",
 	"discover.searchFilters.clear": "Скинути",
 	"discover.searchFilters.show": "Показати результати",
-	"discover.searchFilters.nothing": "За цими фільтрами нічого не знайдено"
+	"discover.searchFilters.nothing": "За цими фільтрами нічого не знайдено",
+	"discover.searchFilters.oneYear": "Один рік",
+	"discover.searchFilters.range": "Період",
+	"discover.searchFilters.year": "Рік",
+	"discover.searchFilters.ratingRange": "Рейтинг",
+	"discover.searchFilters.genres": "Жанри",
+	"discover.searchFilters.genresNote": "Торкніться раз, щоб додати, ще раз — виключити, ще раз — скинути",
+	"discover.searchPlain.ratedRange": "рейтинг від {from} до {to}",
+	"discover.searchPlain.ratedUpTo": "рейтинг до {n}"
 }

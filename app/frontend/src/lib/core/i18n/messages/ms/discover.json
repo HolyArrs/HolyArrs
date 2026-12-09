@@ -838,14 +838,18 @@
 	"discover.searchFilters.from": "Dari",
 	"discover.searchFilters.to": "Hingga",
 	"discover.searchFilters.badYear": "Gunakan tahun seperti 1985",
-	"discover.searchFilters.rating": "Penarafan terendah",
 	"discover.searchFilters.any": "Mana-mana",
 	"discover.searchFilters.ratingNote": "Penarafan TMDB daripada 10, daripada tajuk dengan sekurang-kurangnya 50 undian",
-	"discover.searchFilters.leaveOut": "Kecualikan",
-	"discover.searchFilters.animation": "Animasi",
 	"discover.searchFilters.anime": "Anime",
-	"discover.searchFilters.kids": "Kanak-kanak dan keluarga",
 	"discover.searchFilters.clear": "Kosongkan",
 	"discover.searchFilters.show": "Tunjukkan hasil",
-	"discover.searchFilters.nothing": "Tiada yang sepadan dengan penapis ini"
+	"discover.searchFilters.nothing": "Tiada yang sepadan dengan penapis ini",
+	"discover.searchFilters.oneYear": "Satu tahun",
+	"discover.searchFilters.range": "Julat",
+	"discover.searchFilters.year": "Tahun",
+	"discover.searchFilters.ratingRange": "Penarafan",
+	"discover.searchFilters.genres": "Genre",
+	"discover.searchFilters.genresNote": "Ketik sekali untuk masukkan, sekali lagi untuk kecualikan, sekali lagi untuk kosongkan",
+	"discover.searchPlain.ratedRange": "penarafan {from} hingga {to}",
+	"discover.searchPlain.ratedUpTo": "penarafan hingga {n}"
 }

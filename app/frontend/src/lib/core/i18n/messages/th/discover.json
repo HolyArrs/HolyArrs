@@ -838,14 +838,18 @@
 	"discover.searchFilters.from": "ตั้งแต่",
 	"discover.searchFilters.to": "ถึง",
 	"discover.searchFilters.badYear": "ใส่ปีแบบ 1985",
-	"discover.searchFilters.rating": "คะแนนขั้นต่ำ",
 	"discover.searchFilters.any": "ทั้งหมด",
 	"discover.searchFilters.ratingNote": "คะแนน TMDB เต็ม 10 จากเรื่องที่มีอย่างน้อย 50 โหวต",
-	"discover.searchFilters.leaveOut": "ไม่รวม",
-	"discover.searchFilters.animation": "แอนิเมชัน",
 	"discover.searchFilters.anime": "อนิเมะ",
-	"discover.searchFilters.kids": "เด็กและครอบครัว",
 	"discover.searchFilters.clear": "ล้าง",
 	"discover.searchFilters.show": "แสดงผลลัพธ์",
-	"discover.searchFilters.nothing": "ไม่มีรายการที่ตรงกับตัวกรองนี้"
+	"discover.searchFilters.nothing": "ไม่มีรายการที่ตรงกับตัวกรองนี้",
+	"discover.searchFilters.oneYear": "ปีเดียว",
+	"discover.searchFilters.range": "ช่วงปี",
+	"discover.searchFilters.year": "ปี",
+	"discover.searchFilters.ratingRange": "คะแนน",
+	"discover.searchFilters.genres": "ประเภท",
+	"discover.searchFilters.genresNote": "แตะครั้งเดียวเพื่อรวม แตะอีกครั้งเพื่อไม่รวม แตะอีกครั้งเพื่อล้าง",
+	"discover.searchPlain.ratedRange": "คะแนน {from} ถึง {to}",
+	"discover.searchPlain.ratedUpTo": "คะแนนไม่เกิน {n}"
 }

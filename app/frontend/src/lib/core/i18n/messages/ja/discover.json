@@ -838,14 +838,18 @@
 	"discover.searchFilters.from": "開始",
 	"discover.searchFilters.to": "終了",
 	"discover.searchFilters.badYear": "1985 のように年を入力してください",
-	"discover.searchFilters.rating": "最低評価",
 	"discover.searchFilters.any": "指定なし",
 	"discover.searchFilters.ratingNote": "TMDB の10点満点の評価(50票以上の作品)",
-	"discover.searchFilters.leaveOut": "除外",
-	"discover.searchFilters.animation": "アニメーション",
 	"discover.searchFilters.anime": "アニメ",
-	"discover.searchFilters.kids": "キッズ・ファミリー",
 	"discover.searchFilters.clear": "クリア",
 	"discover.searchFilters.show": "結果を表示",
-	"discover.searchFilters.nothing": "このフィルターに一致するものはありません"
+	"discover.searchFilters.nothing": "このフィルターに一致するものはありません",
+	"discover.searchFilters.oneYear": "1年",
+	"discover.searchFilters.range": "期間",
+	"discover.searchFilters.year": "年",
+	"discover.searchFilters.ratingRange": "評価",
+	"discover.searchFilters.genres": "ジャンル",
+	"discover.searchFilters.genresNote": "1回タップで含める、もう1回で除外、さらにもう1回で解除",
+	"discover.searchPlain.ratedRange": "評価 {from}~{to}",
+	"discover.searchPlain.ratedUpTo": "評価 {n} まで"
 }

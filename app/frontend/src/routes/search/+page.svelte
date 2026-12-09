@@ -480,7 +480,7 @@
 	{#if scopeOptions.length > 2 || sf.applies(scope)}
 		<div class="types" data-pin-pills>
 			{#if scopeOptions.length > 2}<SegmentedControl options={scopeOptions} value={scope} label={t('discover.search.lookIn')} testid="search-scope" onchange={setScope} />{/if}
-			{#if sf.applies(scope)}<SearchFilters value={sf.filters} onchange={(f) => sf.set(f)} />{/if}
+			{#if sf.applies(scope)}<SearchFilters value={sf.filters} kind={scope} onchange={(f) => sf.set(f)} />{/if}
 		</div>
 	{/if}
 

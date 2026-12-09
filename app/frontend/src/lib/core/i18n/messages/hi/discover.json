@@ -838,14 +838,18 @@
 	"discover.searchFilters.from": "से",
 	"discover.searchFilters.to": "तक",
 	"discover.searchFilters.badYear": "1985 जैसा साल लिखें",
-	"discover.searchFilters.rating": "न्यूनतम रेटिंग",
 	"discover.searchFilters.any": "कोई भी",
 	"discover.searchFilters.ratingNote": "10 में से TMDB रेटिंग, कम से कम 50 वोट वाले टाइटल से",
-	"discover.searchFilters.leaveOut": "हटाएँ",
-	"discover.searchFilters.animation": "एनिमेशन",
 	"discover.searchFilters.anime": "एनिमे",
-	"discover.searchFilters.kids": "बच्चे और परिवार",
 	"discover.searchFilters.clear": "साफ़ करें",
 	"discover.searchFilters.show": "नतीजे दिखाएँ",
-	"discover.searchFilters.nothing": "इन फ़िल्टर से कुछ मेल नहीं खाता"
+	"discover.searchFilters.nothing": "इन फ़िल्टर से कुछ मेल नहीं खाता",
+	"discover.searchFilters.oneYear": "एक साल",
+	"discover.searchFilters.range": "सीमा",
+	"discover.searchFilters.year": "साल",
+	"discover.searchFilters.ratingRange": "रेटिंग",
+	"discover.searchFilters.genres": "शैलियाँ",
+	"discover.searchFilters.genresNote": "शामिल करने के लिए एक बार टैप करें, हटाने के लिए फिर से, साफ़ करने के लिए फिर से",
+	"discover.searchPlain.ratedRange": "रेटिंग {from} से {to}",
+	"discover.searchPlain.ratedUpTo": "रेटिंग {n} तक"
 }

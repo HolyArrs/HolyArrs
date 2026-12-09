@@ -838,14 +838,18 @@
 	"discover.searchFilters.from": "מ-",
 	"discover.searchFilters.to": "עד",
 	"discover.searchFilters.badYear": "הזינו שנה כמו 1985",
-	"discover.searchFilters.rating": "דירוג מינימלי",
 	"discover.searchFilters.any": "הכול",
 	"discover.searchFilters.ratingNote": "דירוג TMDB מתוך 10, לכותרים עם 50 הצבעות לפחות",
-	"discover.searchFilters.leaveOut": "להשמיט",
-	"discover.searchFilters.animation": "אנימציה",
 	"discover.searchFilters.anime": "אנימה",
-	"discover.searchFilters.kids": "ילדים ומשפחה",
 	"discover.searchFilters.clear": "ניקוי",
 	"discover.searchFilters.show": "הצגת תוצאות",
-	"discover.searchFilters.nothing": "אין תוצאות למסננים האלה"
+	"discover.searchFilters.nothing": "אין תוצאות למסננים האלה",
+	"discover.searchFilters.oneYear": "שנה אחת",
+	"discover.searchFilters.range": "טווח",
+	"discover.searchFilters.year": "שנה",
+	"discover.searchFilters.ratingRange": "דירוג",
+	"discover.searchFilters.genres": "ז׳אנרים",
+	"discover.searchFilters.genresNote": "הקש פעם אחת כדי לכלול, שוב כדי להוציא, שוב כדי לנקות",
+	"discover.searchPlain.ratedRange": "דירוג {from} עד {to}",
+	"discover.searchPlain.ratedUpTo": "דירוג עד {n}"
 }

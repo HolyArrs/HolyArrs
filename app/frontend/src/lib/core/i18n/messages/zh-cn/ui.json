@@ -234,5 +234,6 @@
 	"ui.ask.turnOff": "关闭",
 	"ui.ask.markFailed": "标记为失败",
 	"ui.ask.reset": "重置",
-	"ui.ask.import": "导入"
+	"ui.ask.import": "导入",
+	"ui.chip.excluded": "已排除"
 }

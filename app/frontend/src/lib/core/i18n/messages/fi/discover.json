@@ -838,14 +838,18 @@
 	"discover.searchFilters.from": "Alkaen",
 	"discover.searchFilters.to": "Asti",
 	"discover.searchFilters.badYear": "Anna vuosi, esim. 1985",
-	"discover.searchFilters.rating": "Alin arvio",
 	"discover.searchFilters.any": "Mikä tahansa",
 	"discover.searchFilters.ratingNote": "TMDB-arvio asteikolla 10, nimikkeistä joilla on vähintään 50 ääntä",
-	"discover.searchFilters.leaveOut": "Jätä pois",
-	"discover.searchFilters.animation": "Animaatio",
 	"discover.searchFilters.anime": "Anime",
-	"discover.searchFilters.kids": "Lapset ja perhe",
 	"discover.searchFilters.clear": "Tyhjennä",
 	"discover.searchFilters.show": "Näytä tulokset",
-	"discover.searchFilters.nothing": "Mikään ei vastaa näitä suodattimia"
+	"discover.searchFilters.nothing": "Mikään ei vastaa näitä suodattimia",
+	"discover.searchFilters.oneYear": "Yksi vuosi",
+	"discover.searchFilters.range": "Aikaväli",
+	"discover.searchFilters.year": "Vuosi",
+	"discover.searchFilters.ratingRange": "Arvio",
+	"discover.searchFilters.genres": "Lajityypit",
+	"discover.searchFilters.genresNote": "Napauta kerran sisällyttääksesi, uudelleen jättääksesi pois, uudelleen tyhjentääksesi",
+	"discover.searchPlain.ratedRange": "arvio {from}–{to}",
+	"discover.searchPlain.ratedUpTo": "arvio enintään {n}"
 }

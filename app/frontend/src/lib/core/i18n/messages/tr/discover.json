@@ -838,14 +838,18 @@
 	"discover.searchFilters.from": "Başlangıç",
 	"discover.searchFilters.to": "Bitiş",
 	"discover.searchFilters.badYear": "1985 gibi bir yıl girin",
-	"discover.searchFilters.rating": "En düşük puan",
 	"discover.searchFilters.any": "Herhangi",
 	"discover.searchFilters.ratingNote": "10 üzerinden TMDB puanı, en az 50 oy alan yapımlardan",
-	"discover.searchFilters.leaveOut": "Hariç tut",
-	"discover.searchFilters.animation": "Animasyon",
 	"discover.searchFilters.anime": "Anime",
-	"discover.searchFilters.kids": "Çocuk ve aile",
 	"discover.searchFilters.clear": "Temizle",
 	"discover.searchFilters.show": "Sonuçları göster",
-	"discover.searchFilters.nothing": "Bu filtrelere uyan bir şey yok"
+	"discover.searchFilters.nothing": "Bu filtrelere uyan bir şey yok",
+	"discover.searchFilters.oneYear": "Tek yıl",
+	"discover.searchFilters.range": "Aralık",
+	"discover.searchFilters.year": "Yıl",
+	"discover.searchFilters.ratingRange": "Puan",
+	"discover.searchFilters.genres": "Türler",
+	"discover.searchFilters.genresNote": "Eklemek için bir kez, hariç tutmak için tekrar, temizlemek için tekrar dokun",
+	"discover.searchPlain.ratedRange": "puanı {from} ile {to} arası",
+	"discover.searchPlain.ratedUpTo": "puanı en fazla {n}"
 }
