@@ -93,19 +93,7 @@ func (l *Linker) leavingCollection(ctx context.Context, m domain.MediaServer, wa
 			return err
 		}
 	}
-	// Read the whole library only when a title has nothing in yet, as the
-	// Plex label does: a quiet day costs two list calls.
-	shown := map[int64]bool{}
-	for item, title := range put {
-		if in[item] {
-			shown[title] = true
-		}
-	}
-	missing := false
-	for id := range want {
-		missing = missing || !shown[id]
-	}
-	if !missing {
+	if len(want) == 0 {
 		return nil
 	}
 

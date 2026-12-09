@@ -19,13 +19,13 @@ import (
 // Severance, and whatever is in its Leaving soon collection.
 type collServer struct {
 	*httptest.Server
-	mu           sync.Mutex
-	exists       bool
-	members      []string
-	writes       int
-	down         bool
-	lose         bool // writes happen, the answer is lost
-	libraryReads int
+	mu      sync.Mutex
+	exists  bool
+	members []string
+	writes  int
+	down    bool
+	lose    bool   // writes happen, the answer is lost
+	only    string // the library holds only this movie
 }
 
 func newCollServer(t *testing.T) *collServer {
@@ -62,16 +62,19 @@ func newCollServer(t *testing.T) *collServer {
 			}
 			answer(list)
 		case r.Method == "GET" && q.Get("IncludeItemTypes") == "Movie,Series" && q.Get("ParentId") == "":
-			p.libraryReads++
 			if q.Get("StartIndex") != "0" {
 				answer([]item{})
 				return
 			}
-			answer([]item{
+			all := []item{
 				{"Id": "m1", "Type": "Movie", "ProviderIds": map[string]string{"Tmdb": "603"}},
 				{"Id": "m2", "Type": "Movie", "ProviderIds": map[string]string{"Imdb": "tt0133093"}},
 				{"Id": "s1", "Type": "Series", "ProviderIds": map[string]string{"Tvdb": "100"}},
-			})
+			}
+			if p.only != "" {
+				all = slices.DeleteFunc(all, func(it item) bool { return it["Type"] == "Movie" && it["Id"] != p.only })
+			}
+			answer(all)
 		case r.Method == "POST" && r.URL.Path == "/Collections":
 			if q.Get("Name") != "Leaving soon" || len(ids) == 0 || p.exists {
 				w.WriteHeader(http.StatusBadRequest)
@@ -266,15 +269,14 @@ func TestLeavingSoonCollectionLostAnswer(t *testing.T) {
 	wantIn(t, p, "m1", "m2")
 }
 
-// A run with nothing new to add does not read the whole library again.
-func TestLeavingSoonCollectionQuietRun(t *testing.T) {
+// A copy that turns up later (a 4K version in another library) joins the
+// collection on the next run.
+func TestLeavingSoonCollectionLaterCopy(t *testing.T) {
 	p, l, movie, _ := collWorld(t, "jellyfin")
+	p.only = "m1"
 	leave(t, l, movie)
-	p.mu.Lock()
-	p.libraryReads = 0
-	p.mu.Unlock()
+	wantIn(t, p, "m1")
+	p.only = ""
 	leave(t, l, movie)
-	if p.libraryReads != 0 {
-		t.Fatalf("library read %d times on a quiet run", p.libraryReads)
-	}
+	wantIn(t, p, "m1", "m2")
 }
