@@ -2547,5 +2547,7 @@
 	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl pakalpojums beidza pierakstīšanos; pierakstieties vēlreiz sadaļā Mans konts",
 	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl pakalpojums noraidīja Simkl lietotnes client id; pārbaudiet to sadaļā Iestatījumi > Ārējie saraksti",
 	"server.metadata.simkl-is-not-answering-right-now": "Simkl pakalpojums pašlaik neatbild; mēģiniet vēlreiz pēc brīža",
-	"server.library.renamed-the-folder-to": "Mape {old} pārdēvēta par {torel}"
+	"server.library.renamed-the-folder-to": "Mape {old} pārdēvēta par {torel}",
+	"server.sources.group-is-a-followed-group-id": "group ir sekotās grupas id",
+	"server.sources.type-a-release-group-name": "ieraksti izlaidumu grupas nosaukumu"
 }

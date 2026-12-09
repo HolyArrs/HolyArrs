@@ -2547,5 +2547,7 @@
 	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl cerró la sesión; vuelve a iniciar sesión en Simkl en Mi cuenta",
 	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl rechazó el client id de la app de Simkl; revísalo en Ajustes > Listas externas",
 	"server.metadata.simkl-is-not-answering-right-now": "Simkl no responde ahora mismo; inténtalo de nuevo en un momento",
-	"server.library.renamed-the-folder-to": "Carpeta {old} renombrada a {torel}"
+	"server.library.renamed-the-folder-to": "Carpeta {old} renombrada a {torel}",
+	"server.sources.group-is-a-followed-group-id": "group es el id de un grupo seguido",
+	"server.sources.type-a-release-group-name": "escribe el nombre de un grupo de lanzamiento"
 }

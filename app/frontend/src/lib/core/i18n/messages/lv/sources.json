@@ -103,5 +103,19 @@
 	"sources.bridge.brings.stays": "Jūsu indeksētāji paliek iestatīti {name}.",
 	"sources.bridge.brings.had": "Indeksētāji jau šeit: {n}",
 	"sources.bridge.brings.hadFrom": "Importēts caur {apps}",
-	"sources.bridge.brings.keyKept": "Atstājiet atslēgu tukšu, lai izmantotu jau esošo."
+	"sources.bridge.brings.keyKept": "Atstājiet atslēgu tukšu, lai izmantotu jau esošo.",
+	"sources.groups.title": "Sekotās grupas",
+	"sources.groups.subtitle": "Jauni izlaidumi no grupām, kurām seko, kā tos nolasa plūsmas pārbaude.",
+	"sources.groups.placeholder": "Izlaidumu grupa, piem., FLUX",
+	"sources.groups.follow": "Sekot",
+	"sources.groups.auto": "Lejupielādēt pašam",
+	"sources.groups.none": "Tu vēl neseko nevienai grupai.",
+	"sources.groups.emptyTitle": "Izlaidumu vēl nav",
+	"sources.groups.emptyText": "Izlaidumi no grupām, kurām seko, šeit parādās no nākamās plūsmas pārbaudes. Pārbaude notiek ik pēc 15 minūtēm.",
+	"sources.groups.seeders": "Sēdētāji: {n}",
+	"sources.groups.inLibrary": "Bibliotēkā: {name}",
+	"sources.groups.add": "Pievienot",
+	"sources.groups.download": "Lejupielādēt",
+	"sources.groups.sent": "Nosūtīts",
+	"sources.groups.sentTo": "Nosūtīts uz {name}"
 }

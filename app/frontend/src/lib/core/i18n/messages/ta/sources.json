@@ -103,5 +103,19 @@
 	"sources.bridge.brings.stays": "உங்கள் இன்டெக்ஸர்கள் {name} இல் அமைக்கப்பட்டே இருக்கும்.",
 	"sources.bridge.brings.had": "{n} இன்டெக்ஸர்கள் ஏற்கனவே இங்கே",
 	"sources.bridge.brings.hadFrom": "{apps} வழியாக இறக்கப்பட்டது",
-	"sources.bridge.brings.keyKept": "அவர்களிடம் ஏற்கனவே உள்ள விசையைப் பயன்படுத்த, விசையை காலியாக விடவும்."
+	"sources.bridge.brings.keyKept": "அவர்களிடம் ஏற்கனவே உள்ள விசையைப் பயன்படுத்த, விசையை காலியாக விடவும்.",
+	"sources.groups.title": "பின்தொடரும் குழுக்கள்",
+	"sources.groups.subtitle": "நீங்கள் பின்தொடரும் வெளியீட்டுக் குழுக்களின் புதிய வெளியீடுகள், ஊட்டச் சரிபார்ப்பு படிப்பது போல.",
+	"sources.groups.placeholder": "வெளியீட்டுக் குழு, எ.கா. FLUX",
+	"sources.groups.follow": "பின்தொடர்",
+	"sources.groups.auto": "தானாகப் பதிவிறக்கு",
+	"sources.groups.none": "நீங்கள் இன்னும் எந்தக் குழுவையும் பின்தொடரவில்லை.",
+	"sources.groups.emptyTitle": "இன்னும் வெளியீடுகள் இல்லை",
+	"sources.groups.emptyText": "அடுத்த ஊட்டச் சரிபார்ப்பிலிருந்து நீங்கள் பின்தொடரும் குழுக்களின் வெளியீடுகள் இங்கே தோன்றும். ஊட்டச் சரிபார்ப்பு ஒவ்வொரு 15 நிமிடத்திற்கும் நடக்கும்.",
+	"sources.groups.seeders": "சீடர்கள்: {n}",
+	"sources.groups.inLibrary": "நூலகத்தில்: {name}",
+	"sources.groups.add": "சேர்",
+	"sources.groups.download": "பதிவிறக்கு",
+	"sources.groups.sent": "அனுப்பப்பட்டது",
+	"sources.groups.sentTo": "{name}-க்கு அனுப்பப்பட்டது"
 }

@@ -2547,5 +2547,7 @@
 	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl ने साइन-इन खत्म कर दिया; मेरा खाता में फिर से Simkl में साइन इन करें",
 	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl ने Simkl ऐप का client id अस्वीकार कर दिया; इसे सेटिंग्स > बाहरी सूचियों में जाँचें",
 	"server.metadata.simkl-is-not-answering-right-now": "Simkl अभी जवाब नहीं दे रहा; थोड़ी देर में फिर कोशिश करें",
-	"server.library.renamed-the-folder-to": "फ़ोल्डर {old} का नाम बदलकर {torel} किया गया"
+	"server.library.renamed-the-folder-to": "फ़ोल्डर {old} का नाम बदलकर {torel} किया गया",
+	"server.sources.group-is-a-followed-group-id": "group फ़ॉलो किए ग्रुप की आईडी है",
+	"server.sources.type-a-release-group-name": "रिलीज़ ग्रुप का नाम लिखें"
 }

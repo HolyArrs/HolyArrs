@@ -103,5 +103,19 @@
 	"sources.bridge.brings.stays": "인덱서는 {name}에 그대로 설정되어 있습니다.",
 	"sources.bridge.brings.had": "이미 인덱서 {n}개 있음",
 	"sources.bridge.brings.hadFrom": "{apps}에서 가져옴",
-	"sources.bridge.brings.keyKept": "키를 비워 두면 이미 있는 키를 사용합니다."
+	"sources.bridge.brings.keyKept": "키를 비워 두면 이미 있는 키를 사용합니다.",
+	"sources.groups.title": "팔로우한 그룹",
+	"sources.groups.subtitle": "팔로우한 릴리스 그룹의 새 릴리스(피드 확인이 읽은 것).",
+	"sources.groups.placeholder": "릴리스 그룹, 예: FLUX",
+	"sources.groups.follow": "팔로우",
+	"sources.groups.auto": "자동 다운로드",
+	"sources.groups.none": "아직 팔로우한 그룹이 없습니다.",
+	"sources.groups.emptyTitle": "아직 릴리스가 없습니다",
+	"sources.groups.emptyText": "팔로우한 그룹의 릴리스는 다음 피드 확인부터 여기에 표시됩니다. 피드 확인은 15분마다 실행됩니다.",
+	"sources.groups.seeders": "시더: {n}",
+	"sources.groups.inLibrary": "라이브러리: {name}",
+	"sources.groups.add": "추가",
+	"sources.groups.download": "다운로드",
+	"sources.groups.sent": "보냄",
+	"sources.groups.sentTo": "{name}(으)로 보냄"
 }

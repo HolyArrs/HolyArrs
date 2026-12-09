@@ -356,6 +356,12 @@ var routeOwners = map[string]Owner{
 	"DELETE /api/v1/storage-groups/{id}":      Core,
 
 	// Sources, Downloaders and Downloads (linked apps are core).
+	"GET /api/v1/followed-groups":                                Core,
+	"POST /api/v1/followed-groups":                               Core,
+	"PUT /api/v1/followed-groups/{id}":                           Core,
+	"DELETE /api/v1/followed-groups/{id}":                        Core,
+	"GET /api/v1/followed-groups/releases":                       Core,
+	"POST /api/v1/followed-groups/releases/{id}/download":        Core,
 	"GET /api/v1/sources":                                        Core,
 	"GET /api/v1/sources/sites":                                  Core,
 	"GET /api/v1/bridges":                                        Core,

@@ -2547,5 +2547,7 @@
 	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl 已结束登录；请在“我的账号”中重新登录 Simkl",
 	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl 拒绝了 Simkl 应用的 client id；请在“设置 > 外部列表”中检查",
 	"server.metadata.simkl-is-not-answering-right-now": "Simkl 现在没有响应；请稍后再试",
-	"server.library.renamed-the-folder-to": "已将文件夹 {old} 重命名为 {torel}"
+	"server.library.renamed-the-folder-to": "已将文件夹 {old} 重命名为 {torel}",
+	"server.sources.group-is-a-followed-group-id": "group 是一个已关注发布组的 id",
+	"server.sources.type-a-release-group-name": "请输入发布组名称"
 }

@@ -2547,5 +2547,7 @@
 	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl ha tancat la sessió; torna a iniciar sessió a Simkl a El meu compte",
 	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl ha rebutjat el client id de l'aplicació de Simkl; revisa'l a Configuració > Llistes externes",
 	"server.metadata.simkl-is-not-answering-right-now": "Simkl no respon ara mateix; torna-ho a provar d'aquí a un moment",
-	"server.library.renamed-the-folder-to": "S'ha canviat el nom de la carpeta {old} a {torel}"
+	"server.library.renamed-the-folder-to": "S'ha canviat el nom de la carpeta {old} a {torel}",
+	"server.sources.group-is-a-followed-group-id": "group és l'id d'un grup seguit",
+	"server.sources.type-a-release-group-name": "escriu el nom d'un grup de llançament"
 }

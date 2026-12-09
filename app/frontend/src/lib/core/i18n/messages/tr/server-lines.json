@@ -2547,5 +2547,7 @@
 	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl girişi sonlandırdı; Hesabım bölümünden Simkl hesabınla yeniden giriş yap",
 	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl, Simkl uygulamasının client id'sini reddetti; Ayarlar > Dış listeler altından kontrol et",
 	"server.metadata.simkl-is-not-answering-right-now": "Simkl şu anda yanıt vermiyor; birazdan yeniden dene",
-	"server.library.renamed-the-folder-to": "{old} klasörünün adı {torel} olarak değiştirildi"
+	"server.library.renamed-the-folder-to": "{old} klasörünün adı {torel} olarak değiştirildi",
+	"server.sources.group-is-a-followed-group-id": "group takip edilen bir grubun kimliğidir",
+	"server.sources.type-a-release-group-name": "bir sürüm grubu adı yaz"
 }

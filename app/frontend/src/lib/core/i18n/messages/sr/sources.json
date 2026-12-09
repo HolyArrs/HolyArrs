@@ -103,5 +103,19 @@
 	"sources.bridge.brings.stays": "Ваши индексери остају подешени у {name}.",
 	"sources.bridge.brings.had": "Индексера већ овде: {n}",
 	"sources.bridge.brings.hadFrom": "Увезено преко {apps}",
-	"sources.bridge.brings.keyKept": "Оставите кључ празан да бисте користили онај који већ имају."
+	"sources.bridge.brings.keyKept": "Оставите кључ празан да бисте користили онај који већ имају.",
+	"sources.groups.title": "Праћене групе",
+	"sources.groups.subtitle": "Нова издања група које пратиш, како их чита провера фида.",
+	"sources.groups.placeholder": "Група издања, нпр. FLUX",
+	"sources.groups.follow": "Прати",
+	"sources.groups.auto": "Преузми само",
+	"sources.groups.none": "Још не пратиш ниједну групу.",
+	"sources.groups.emptyTitle": "Још нема издања",
+	"sources.groups.emptyText": "Издања група које пратиш појављују се овде од следеће провере фида. Провере иду на сваких 15 минута.",
+	"sources.groups.seeders": "Сидери: {n}",
+	"sources.groups.inLibrary": "У библиотеци: {name}",
+	"sources.groups.add": "Додај",
+	"sources.groups.download": "Преузми",
+	"sources.groups.sent": "Послато",
+	"sources.groups.sentTo": "Послато у {name}"
 }

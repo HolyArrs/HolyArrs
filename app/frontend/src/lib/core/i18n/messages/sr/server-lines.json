@@ -2547,5 +2547,7 @@
 	"server.metadata.simkl-ended-the-sign-in-sign": "сервис Simkl је прекинуо пријаву; поново се пријавите у одељку Мој налог",
 	"server.metadata.simkl-turned-down-the-simkl-app": "сервис Simkl је одбио client id Simkl апликације; проверите га у Подешавања > Спољне листе",
 	"server.metadata.simkl-is-not-answering-right-now": "сервис Simkl тренутно не одговара; покушајте поново за тренутак",
-	"server.library.renamed-the-folder-to": "Фасцикла {old} преименована у {torel}"
+	"server.library.renamed-the-folder-to": "Фасцикла {old} преименована у {torel}",
+	"server.sources.group-is-a-followed-group-id": "group је id праћене групе",
+	"server.sources.type-a-release-group-name": "упиши име групе издања"
 }

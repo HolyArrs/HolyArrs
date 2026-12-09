@@ -2547,5 +2547,7 @@
 	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl ยุติการลงชื่อเข้าใช้แล้ว ลงชื่อเข้าใช้ Simkl อีกครั้งที่บัญชีของฉัน",
 	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl ไม่รับ client id ของแอป Simkl ตรวจสอบได้ที่การตั้งค่า > รายการภายนอก",
 	"server.metadata.simkl-is-not-answering-right-now": "Simkl ไม่ตอบในตอนนี้ ลองใหม่อีกครั้งในอีกสักครู่",
-	"server.library.renamed-the-folder-to": "เปลี่ยนชื่อโฟลเดอร์ {old} เป็น {torel} แล้ว"
+	"server.library.renamed-the-folder-to": "เปลี่ยนชื่อโฟลเดอร์ {old} เป็น {torel} แล้ว",
+	"server.sources.group-is-a-followed-group-id": "group คือ id ของกลุ่มที่ติดตาม",
+	"server.sources.type-a-release-group-name": "พิมพ์ชื่อกลุ่มรีลีส"
 }

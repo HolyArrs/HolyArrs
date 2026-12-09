@@ -103,5 +103,19 @@
 	"sources.bridge.brings.stays": "Dina indexerare ligger kvar i {name}.",
 	"sources.bridge.brings.had": "{n} indexerare redan här",
 	"sources.bridge.brings.hadFrom": "Importerade via {apps}",
-	"sources.bridge.brings.keyKept": "Lämna nyckeln tom för att använda den de redan har."
+	"sources.bridge.brings.keyKept": "Lämna nyckeln tom för att använda den de redan har.",
+	"sources.groups.title": "Följda grupper",
+	"sources.groups.subtitle": "Nya utgåvor från grupperna du följer, så som flödeskontrollen läser dem.",
+	"sources.groups.placeholder": "Utgivningsgrupp, t.ex. FLUX",
+	"sources.groups.follow": "Följ",
+	"sources.groups.auto": "Ladda ner av sig själv",
+	"sources.groups.none": "Du följer inga grupper än.",
+	"sources.groups.emptyTitle": "Inga utgåvor än",
+	"sources.groups.emptyText": "Utgåvor från grupperna du följer visas här från nästa flödeskontroll. Flödeskontroller körs var 15:e minut.",
+	"sources.groups.seeders": "Seedare: {n}",
+	"sources.groups.inLibrary": "I biblioteket: {name}",
+	"sources.groups.add": "Lägg till",
+	"sources.groups.download": "Ladda ner",
+	"sources.groups.sent": "Skickad",
+	"sources.groups.sentTo": "Skickad till {name}"
 }
