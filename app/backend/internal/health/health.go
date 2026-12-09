@@ -506,13 +506,27 @@ func (e *Engine) sources(ctx context.Context) ([]Result, error) {
 		return nil, err
 	}
 	var out []Result
+	hasAuto, hasFeed := false, false
 	for _, s := range ss {
+		if s.State == "enabled" {
+			hasAuto = hasAuto || s.UseFor.AutoSearch
+			hasFeed = hasFeed || s.UseFor.Feed
+		}
 		h := sources.HealthOf(s)
 		r := Result{Key: "source:" + strconv.FormatInt(s.ID, 10), Kind: "source", Subject: s.Name, State: OK}
 		if h.State == sources.StateUnreachable || h.State == sources.StateAuthFailed {
 			r.State, r.Message = Warning, "Source "+s.Name+": "+h.Text
 		}
 		out = append(out, r)
+	}
+	if hasAuto && !hasFeed {
+		out = append(out, Result{
+			Key:     "sources:feed",
+			Kind:    "source",
+			Subject: "Sources",
+			State:   Warning,
+			Message: "Automatic search is on for enabled Sources, but none watch their newest list",
+		})
 	}
 	return out, nil
 }
