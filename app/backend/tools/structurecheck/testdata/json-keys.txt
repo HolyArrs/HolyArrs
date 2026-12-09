@@ -1853,8 +1853,11 @@ searchForMissingEpisodes
 searchForMovie
 search_again
 search_hours
+search_movies
+search_off
 search_on_add
 search_on_approve
+search_shows
 searched_at
 searches_per_window
 season

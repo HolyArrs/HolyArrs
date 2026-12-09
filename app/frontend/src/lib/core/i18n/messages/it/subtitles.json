@@ -8,6 +8,8 @@
 	"subtitles.from.default": "le lingue predefinite",
 	"subtitles.from.episode": "impostate per questo episodio",
 	"subtitles.from.movie": "impostate per questo film",
+	"subtitles.from.offMovies": "ricerca disattivata per i film",
+	"subtitles.from.offShows": "ricerca disattivata per le serie",
 	"subtitles.from.show": "impostate per questa serie",
 	"subtitles.from.version": "impostate per questa Versione",
 	"subtitles.hi.either": "Indifferente",
