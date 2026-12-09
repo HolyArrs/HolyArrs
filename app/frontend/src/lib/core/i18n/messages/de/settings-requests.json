@@ -83,5 +83,9 @@
 	"settings.requests.cleanupOn": "Bei {service} · {size}",
 	"settings.requests.cleanupRemove": "Entfernen",
 	"settings.requests.plexAdd": "Angefragte Titel zu Plex-Merklisten hinzufügen",
-	"settings.requests.plexAddHint": "Jede Person schaltet es unter Mein Konto für sich selbst ein. Ein selbst hinzugefügter Titel wird nie entfernt."
+	"settings.requests.plexAddHint": "Jede Person schaltet es unter Mein Konto für sich selbst ein. Ein selbst hinzugefügter Titel wird nie entfernt.",
+	"settings.requests.favourites": "Favoriten in Jellyfin und Emby",
+	"settings.requests.favouritesDesc": "Sie haben keine Merkliste, daher wird ein Titel markiert, sobald er da ist.",
+	"settings.requests.favouritesOn": "Angefragte Titel als Favoriten markieren",
+	"settings.requests.favouritesOnHint": "Jede Person schaltet es unter Mein Konto für sich selbst ein. Ein selbst markierter Favorit wird nie entfernt."
 }

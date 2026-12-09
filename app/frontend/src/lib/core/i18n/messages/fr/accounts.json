@@ -452,5 +452,8 @@
 	"accounts.appTokens.remove": "Retirer",
 	"accounts.appTokens.removeLabel": "Retirer la connexion de l'appli sur {device}",
 	"accounts.appTokens.removed": "{device} est déconnecté",
-	"accounts.appTokens.failed": "Impossible de retirer la connexion de l'appli"
+	"accounts.appTokens.failed": "Impossible de retirer la connexion de l'appli",
+	"accounts.account.favourites": "Favoris {server}",
+	"accounts.account.favouriteAdd": "Mettre en favori ce que je demande",
+	"accounts.account.favouriteAddHint": "À son arrivée. Retiré si la demande est supprimée."
 }

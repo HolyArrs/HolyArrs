@@ -223,6 +223,8 @@
 	"settings.index.downloaders.remove-defaults.what-removing-a-download-does-by-default.words": "eltávolítás fájlok törlése elvetett keresés újra",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.label": "A következő Letöltő kipróbálása",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.words": "tartalék letöltő",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.label": "Magától letölt",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.words": "leállítás automatikus letöltés kézi",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.label": "Másodpercek az egy Letöltőnek küldött küldések között",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.words": "késleltetés másodperc küldés",
 	"settings.index.pick-rules.pick-rules-card.quality.label": "Minőség",

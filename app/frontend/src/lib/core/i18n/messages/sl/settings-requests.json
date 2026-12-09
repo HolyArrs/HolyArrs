@@ -83,5 +83,9 @@
 	"settings.requests.cleanupNothing": "Nobeden od tvojih naslovov z datotekami ({total}) ni na tvojih storitvah.",
 	"settings.requests.cleanupFailed": "Ni bilo mogoče preveriti: {n}; poskusi znova pozneje.",
 	"settings.requests.cleanupOn": "Na {service} · {size}",
-	"settings.requests.cleanupRemove": "Odstrani"
+	"settings.requests.cleanupRemove": "Odstrani",
+	"settings.requests.favourites": "Priljubljeni v Jellyfin in Emby",
+	"settings.requests.favouritesDesc": "Nimata seznama za ogled, zato je naslov označen, ko prispe.",
+	"settings.requests.favouritesOn": "Označi zahtevane naslove kot priljubljene",
+	"settings.requests.favouritesOnHint": "Vsak ga zase vklopi v Moj račun. Priljubljeni, ki ga je označil ročno, ni nikoli umaknjen."
 }

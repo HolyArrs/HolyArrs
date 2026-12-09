@@ -83,5 +83,9 @@
 	"settings.requests.cleanupOn": "У {service} · {size}",
 	"settings.requests.cleanupRemove": "Видалити",
 	"settings.requests.plexAdd": "Додавати запитані тайтли до списків перегляду Plex",
-	"settings.requests.plexAddHint": "Кожен вмикає це для себе в розділі «Мій обліковий запис». Тайтл, доданий вручну, ніколи не прибирається."
+	"settings.requests.plexAddHint": "Кожен вмикає це для себе в розділі «Мій обліковий запис». Тайтл, доданий вручну, ніколи не прибирається.",
+	"settings.requests.favourites": "Вибране в Jellyfin та Emby",
+	"settings.requests.favouritesDesc": "У них немає списку перегляду, тому тайтл позначається, коли з'являється.",
+	"settings.requests.favouritesOn": "Додавати запитані тайтли до вибраного",
+	"settings.requests.favouritesOnHint": "Кожен вмикає це для себе в розділі «Мій обліковий запис». Вибране, позначене вручну, ніколи не прибирається."
 }
