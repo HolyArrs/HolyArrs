@@ -7,11 +7,12 @@
 	import Menu, { type MenuItem } from '#lib/ui/Menu.svelte';
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import TitleTags from './TitleTags.svelte';
+	import KeepSwitch from './KeepSwitch.svelte';
 	import type { OwnedTitle } from './title-owned.svelte.ts';
 	import { addedOn, airWords, epFile, fileLangs as langs, pathEnd, epQuality, epTone, getAllMissingShown, emptySearchKey, showOffHint, qOrder, qHints, subsCodes } from './title-library-words.ts'; import SeasonPacksRow from './SeasonPacksRow.svelte'; import DetailsSourceRow from './DetailsSourceRow.svelte'; import TitleLeftovers from './TitleLeftovers.svelte'; import { SeasonLists } from './season-lists.svelte.ts';
 	import { ShowVersions, SeasonToolsSheet, EpisodeSheet, chosenWhy, type SheetEpisode } from '#lib/shows/index.ts';
 	import { HistoryLine as CompactRow, isRoutine, groupDownloads, downloadTone, FilePoints } from '#lib/downloads/index.ts';
-	import { leftInDownloader, partlyKept, qualityBadges, saveHref, ShowDeleteDialog, standInFolder, splitSteps, TitleHeldCopies, followJob, type JobView, type RenameStep } from '#lib/mediafiles/index.ts';
+	import { followJob, ticksKey, ticksMoved, KeepBell, keepLook, leftInDownloader, partlyKept, qualityBadges, saveHref, seasonLook, ShowDeleteDialog, splitSteps, standInFolder, TitleHeldCopies, type JobView, type RenameStep } from '#lib/mediafiles/index.ts';
 	import { copyBadges, MovieVersions } from '#lib/movies/index.ts';
 	import { SubtitlePanel, type TitleSubtitles } from '#lib/subtitles/index.ts';
 	import { goto } from '$app/navigation';
@@ -29,7 +30,7 @@
 	import { deriveSeasonPick, type SeasonPick } from './season-pick.ts';
 	let { own, folders, rules }: { own: OwnedTitle; folders: LibraryFolder[]; rules: PickRulesView[] } = $props();
 	const manage = $derived(own.manage);
-	const owned = $derived(own.owned);
+	const owned = $derived(own.owned); let ticks = ''; $effect(() => { const now = ticksKey(owned), was = ticks; ticks = now; if (owned && ticksMoved(now, was)) for (const n of Object.keys(sl.eps)) void sl.load(owned.id, Number(n)); }); // loaded episode ticks follow the show's (show-keep.ts)
 	const ownTab = $derived(own.ownTab);
 	const ownedEvents = $derived(own.ownedEvents);
 	const busyAction = $derived(own.busyAction);
@@ -69,7 +70,7 @@
 		const keep = e.keep_up_to_date === false;
 		try {
 			await api.put(`/episodes/${e.id}`, { keep_up_to_date: keep });
-			sl.eps = { ...sl.eps, [n]: (sl.eps[n] ?? []).map((x) => (x.id === e.id ? { ...x, keep_up_to_date: keep } : x)) };
+			sl.eps = { ...sl.eps, [n]: (sl.eps[n] ?? []).map((x) => (x.id === e.id ? { ...x, keep_up_to_date: keep } : x)) }; const oid = own.owned?.id; if (oid) await own.loadOwned(oid);
 		} catch (err) {
 			toasts.push(t('discover.titleLibrary.couldntUpdateEpisode'), 'fail', { body: message(err) });
 		}
@@ -289,8 +290,8 @@
 		if (folderName) out.push({ k: 'folder', icon: 'folder', v: folderName, title: o.folder_path ?? '' });
 		if (o.size_bytes) out.push({ k: 'size', icon: 'archive', v: bytes(o.size_bytes) });
 		if (o.pick_rules_name) out.push({ k: 'rules', icon: 'star', v: o.pick_rules_name });
-		const part = partlyKept(o);
-		out.push({ k: 'keep', icon: o.keep_up_to_date || part ? 'check' : 'x', v: o.keep_up_to_date ? t('discover.titleLibrary.keptUpToDate') : part ? t('mediafiles.state.keptInPart') : t('discover.titleLibrary.notKeptUpToDate') });
+		const part = partlyKept(o), on = keepLook(o) === 'on';
+		out.push({ k: 'keep', icon: on || part ? 'check' : 'x', v: on ? t('discover.titleLibrary.keptUpToDate') : part ? t('mediafiles.keep.part') : t('discover.titleLibrary.notKeptUpToDate') });
 		if (o.show?.status) out.push({ k: 'status', icon: 'play', v: o.show.status.replace(/^./, (c) => c.toUpperCase()) });
 		if (o.show?.network) out.push({ k: 'net', icon: 'tv', v: o.show.network });
 		if (lang) out.push({ k: 'lang', icon: 'globe', v: lang, title: `${t('discover.titlePage.originalLanguage')}: ${lang}` });
@@ -389,7 +390,7 @@
 				<div class="lib-st-text">
 					<p class="lib-st-title"><span class="own-dot {libHead.kind}" aria-hidden="true"></span>{libHead.title}</p>
 					{#if libHead.sub}<p class="lib-st-sub">{libHead.sub}</p>{/if}
-						<p class="lib-facts">{#each libFacts as f (f.k)}<span class="lib-fact" title={f.title ?? f.v}><Icon name={f.icon} size={13} />{f.v}</span>{/each}</p>
+						<p class="lib-facts">{#each libFacts as f (f.k)}<span class="lib-fact" title={f.title ?? f.v} style:color={f.k === 'keep' && owned && keepLook(owned) !== 'off' ? 'var(--ok-text, var(--ok))' : undefined}>{#if f.k === 'keep' && owned}<KeepBell look={keepLook(owned)} size={13} bare />{:else}<Icon name={f.icon} size={13} />{/if}{f.v}</span>{/each}</p>
 					{#if libHead.pct != null}<div class="lib-bar" role="progressbar" aria-label={t('discover.titleLibrary.downloadProgress')} aria-valuenow={libHead.pct} aria-valuemin="0" aria-valuemax="100"><span style:transform="translateX({libHead.pct - 100}%)"></span></div>{/if}
 				</div>
 				{#if libHead.action}<button type="button" class="lib-btn primary" disabled={busyAction === 'search'} onclick={() => own.ownRun('search')}><Icon name={libHead.action.icon} size={16} />{libHead.action.label}</button>{/if}
@@ -412,7 +413,7 @@
 						{@const full = se.episodes > 0 && se.in_library >= se.episodes}
 						<section class="lib-sr" class:open={isOpen}>
 							<div class="lib-sr-head">
-								{#if manage}<button type="button" class="lib-keep" class:on={se.keep_up_to_date} aria-pressed={se.keep_up_to_date} title={se.keep_up_to_date ? t('discover.titleLibrary.keptUpToDate') : t('discover.titleLibrary.notKeptUpToDate')} aria-label={t('discover.titleLibrary.keepSeasonUpTo', { number: se.number })} disabled={busyAction === `k${se.number}`} onclick={() => keepSeason(o.id, se.number, !se.keep_up_to_date)}><Icon name="check" size={13} /></button>{/if}
+								{#if manage}<button type="button" class="lib-keep" class:on={seasonLook(se) === 'on'} class:part={seasonLook(se) === 'part'} aria-pressed={seasonLook(se) === 'on' ? 'true' : seasonLook(se) === 'part' ? 'mixed' : 'false'} title={seasonLook(se) === 'on' ? t('discover.titleLibrary.keptUpToDate') : seasonLook(se) === 'part' ? t('mediafiles.keep.part') : t('discover.titleLibrary.notKeptUpToDate')} aria-label={t('discover.titleLibrary.keepSeasonUpTo', { number: se.number })} disabled={busyAction === `k${se.number}`} onclick={() => keepSeason(o.id, se.number, seasonLook(se) !== 'on')}><Icon name={seasonLook(se) === 'part' ? 'dash' : 'check'} size={13} /></button>{/if}
 								<button type="button" class="lib-sr-main" aria-expanded={isOpen} onclick={() => sl.toggle(o.id, se.number)}>
 									<b>{se.number === 0 ? t('discover.titleLibrary.specials') : t('discover.titleLibrary.seasonN', { n: se.number })}</b>
 									<span class="lib-count" class:full class:part={!full && se.in_library > 0} class:none={!se.in_library && se.missing > 0}>{se.in_library} / {se.episodes}</span>
@@ -514,10 +515,7 @@
 			{#if manage}
 				<h3 class="lib-h">{t('discover.titleLibrary.settings')}</h3>
 				<div class="lib-rows">
-					<button type="button" class="lib-row" role="switch" aria-checked={o.keep_up_to_date ? 'true' : partlyKept(o) ? 'mixed' : 'false'} data-testid="show-keep-switch" disabled={busyAction === 'keep'} onclick={() => own.ownRun('keep')}>
-						<span><b>{t('discover.titleLibrary.keepUpToDate')}</b><small>{t('discover.titleLibrary.newAndBetterCopies')}</small></span>
-						<span class="lib-switch" class:on={o.keep_up_to_date} class:part={!o.keep_up_to_date && partlyKept(o)} aria-hidden="true"></span>
-					</button>
+					<div class="lib-row static"><span><b>{t('discover.titleLibrary.keepUpToDate')}</b><small>{t('discover.titleLibrary.newAndBetterCopies')}</small></span><KeepSwitch t={o} busy={busyAction === 'keep'} reload={() => own.loadOwned(o.id)} guardTab={own.guardTab} toggle={() => own.ownRun('keep')} /></div>
 					{#if (!o.gate_open || !o.keep_up_to_date) && o.gate_reason}
 						<div class="lib-row static">
 							<span><b>{t('discover.titleLibrary.notLookingYet')}</b><small class="wrap" data-testid="gate-reason">{o.gate_reason}</small></span>
@@ -668,7 +666,7 @@
 	.lib-ico:hover:not(:disabled) { background: color-mix(in srgb, var(--text) 9%, transparent); color: var(--text); }
 	.lib-ico:disabled { opacity: .3; cursor: default; }
 	.lib-keep { flex: none; display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 1.5px solid color-mix(in srgb, var(--text) 50%, transparent); border-radius: 6px; background: none; color: transparent; cursor: pointer; }
-	.lib-keep.on { border-color: var(--ok); background: var(--ok); color: #fff; }
+	.lib-keep.on { border-color: var(--ok); background: var(--ok); color: #fff; } .lib-keep.part { border-color: var(--ok); color: var(--ok); }
 	.lib-keep.sm { width: 24px; height: 24px; border-radius: 5px; }
 	.lib-sr .lib-eps { padding: 0 6px 8px; border-top: .5px solid color-mix(in srgb, var(--text) 8%, transparent); }
 	.lib-sr .lib-ep { grid-template-columns: 24px 96px minmax(0, 1fr) auto auto; }
@@ -780,12 +778,6 @@
 	.lib-more :global(.tp-vrow .tp-row-main b) { font: 600 15px/1.2 var(--font-ui); }
 	.lib-more :global(.tp-vrow .tp-row-end) { justify-content: flex-end; }
 	@media (max-width: 600px) { .lib-more :global(.tp-vrow > li) { flex-direction: column; padding: 12px 16px; } .lib-more :global(.tp-vrow .tp-row-end) { justify-content: flex-start; } }
-	.lib-switch { position: relative; flex: none; width: 44px; height: 26px; border-radius: 99px; background: color-mix(in srgb, var(--text) 18%, transparent); transition: background var(--dur-fast) var(--ease-out); }
-	.lib-switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 99px; background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / 25%); transition: transform var(--dur-fast) var(--ease-out); }
-	.lib-switch.on { background: var(--ok); }
-	.lib-switch.on::after { transform: translateX(18px); }
-	.lib-switch.part { background: color-mix(in srgb, var(--ok) 55%, transparent); }
-	.lib-switch.part::after { transform: translateX(9px); }
 	@media (max-width: 600px) { .lib-status { padding: 18px; } .lib-btn { flex: 1; justify-content: center; } .lib-files { grid-template-columns: 1fr; } }
 	.lib-hist { display: grid; gap: 2px; margin: 0 -12px; }
 	/* A 44px-tall hit area over the 16px link line on touch phones. */
