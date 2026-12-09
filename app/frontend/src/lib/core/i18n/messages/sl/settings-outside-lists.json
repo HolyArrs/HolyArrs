@@ -96,5 +96,10 @@
 	"settings.outsideLists.traktSignedIn": "Prijavljen v Trakt",
 	"settings.outsideLists.traktSignedOut": "Odjavljen iz Trakt",
 	"settings.outsideLists.traktClientSecretLabel": "Client secret (samo če ga tvoja aplikacija Trakt ima)",
-	"settings.outsideLists.traktOwnerOnly": "Tu se v storitev Trakt prijavi samo lastnik. S svojim računom Trakt se prijavite v razdelku <a>Moj račun</a>."
+	"settings.outsideLists.traktOwnerOnly": "Tu se v storitev Trakt prijavi samo lastnik. S svojim računom Trakt se prijavite v razdelku <a>Moj račun</a>.",
+	"settings.outsideLists.simklKey": "Ključ Simkl",
+	"settings.outsideLists.simklKeySaved": "Ključ Simkl shranjen",
+	"settings.outsideLists.simklInfo": "Seznami Simkl potrebujejo Client ID aplikacije Simkl, ki jo ustvariš na simkl.com. Shranjen je šifrirano in nikoli več prikazan v celoti.",
+	"settings.outsideLists.pasteSimklKey": "Prilepi svoj ključ API Simkl",
+	"settings.outsideLists.replaceSimklKey": "Zamenjaj ključ Simkl"
 }

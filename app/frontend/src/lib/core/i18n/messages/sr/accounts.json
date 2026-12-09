@@ -468,5 +468,17 @@
 	"accounts.account.traktSignedIn": "Пријављен на Trakt",
 	"accounts.account.traktSignedOut": "Одјављен са Trakt-а",
 	"accounts.account.traktDenied": "Пријава на Trakt је одбијена.",
-	"accounts.account.traktExpired": "Код је истекао. Почни поново."
+	"accounts.account.traktExpired": "Код је истекао. Почни поново.",
+	"accounts.account.simkl": "Simkl",
+	"accounts.account.simklDesc": "Пријавите се својим Simkl налогом да пренесете оно што тамо гледате.",
+	"accounts.account.simklBringIn": "Пренеси оно што гледам на другим местима",
+	"accounts.account.simklBringInHint": "Оно што сте гледали на Simkl-у приказује се као одгледано у вашој библиотеци.",
+	"accounts.account.simklNotSignedIn": "Нисте пријављени на Simkl",
+	"accounts.account.simklSignIn": "Пријава преко Simkl-а",
+	"accounts.account.simklDeviceSteps": "На било ком уређају отвори <a>{url}</a> и унеси <code>{code}</code>. Ова страница чека док не одобриш.",
+	"accounts.account.simklSignOut": "Одјави се са Simkl-а",
+	"accounts.account.simklSignedIn": "Пријављен на Simkl",
+	"accounts.account.simklSignedOut": "Одјављен са Simkl-а",
+	"accounts.account.simklExpired": "Код је истекао. Почни поново.",
+	"accounts.account.simklSignedInState": "Пријављен на Simkl"
 }

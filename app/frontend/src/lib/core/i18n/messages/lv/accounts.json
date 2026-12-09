@@ -468,5 +468,17 @@
 	"accounts.account.traktSignedIn": "Pieteicies Trakt",
 	"accounts.account.traktSignedOut": "Atteicies no Trakt",
 	"accounts.account.traktDenied": "Pieteikšanās Trakt tika noraidīta.",
-	"accounts.account.traktExpired": "Koda derīgums beidzās. Sāc no jauna."
+	"accounts.account.traktExpired": "Koda derīgums beidzās. Sāc no jauna.",
+	"accounts.account.simkl": "Simkl",
+	"accounts.account.simklDesc": "Piesakieties ar savu Simkl kontu, lai pārnestu to, ko tur skatāties.",
+	"accounts.account.simklBringIn": "Pārnest to, ko skatos citur",
+	"accounts.account.simklBringInHint": "Tas, ko skatījāties Simkl, jūsu bibliotēkā redzams kā noskatīts.",
+	"accounts.account.simklNotSignedIn": "Neesat pieteicies Simkl",
+	"accounts.account.simklSignIn": "Pieteikties ar Simkl",
+	"accounts.account.simklDeviceSteps": "Jebkurā ierīcē atver <a>{url}</a> un ievadi <code>{code}</code>. Šī lapa gaida, līdz tu apstiprināsi.",
+	"accounts.account.simklSignOut": "Atteikties no Simkl",
+	"accounts.account.simklSignedIn": "Pieteicies Simkl",
+	"accounts.account.simklSignedOut": "Atteicies no Simkl",
+	"accounts.account.simklExpired": "Koda derīgums beidzās. Sāc no jauna.",
+	"accounts.account.simklSignedInState": "Pieteicies Simkl"
 }

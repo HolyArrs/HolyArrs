@@ -96,5 +96,10 @@
 	"settings.outsideLists.traktSignedIn": "Autentificat în Trakt",
 	"settings.outsideLists.traktSignedOut": "Deconectat de la Trakt",
 	"settings.outsideLists.traktClientSecretLabel": "Client secret (doar dacă aplicația ta Trakt are unul)",
-	"settings.outsideLists.traktOwnerOnly": "Aici doar proprietarul se conectează la Trakt. Conectează-te cu propriul Trakt din <a>Contul meu</a>."
+	"settings.outsideLists.traktOwnerOnly": "Aici doar proprietarul se conectează la Trakt. Conectează-te cu propriul Trakt din <a>Contul meu</a>.",
+	"settings.outsideLists.simklKey": "Cheie Simkl",
+	"settings.outsideLists.simklKeySaved": "Cheia Simkl a fost salvată",
+	"settings.outsideLists.simklInfo": "Listele Simkl au nevoie de ID-ul de client al unei aplicații Simkl pe care o creezi pe simkl.com. Se păstrează criptat și nu se mai afișează complet.",
+	"settings.outsideLists.pasteSimklKey": "Lipește cheia ta API Simkl",
+	"settings.outsideLists.replaceSimklKey": "Înlocuiește cheia Simkl"
 }

@@ -633,5 +633,7 @@
 	"requests.add.mainFolder": "Sama mappa og aðalafritið",
 	"requests.add.pickInGroup": "Geymsluhópurinn {group} er stilltur á handvirkt: veldu eina af möppum hans.",
 	"requests.add.autoGoes": "Fer í {folder} ({group}).",
-	"requests.add.autoNone": "Enginn geymsluhópur er með möppu með plássi núna."
+	"requests.add.autoNone": "Enginn geymsluhópur er með möppu með plássi núna.",
+	"requests.lists.simkl": "Simkl-listi",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

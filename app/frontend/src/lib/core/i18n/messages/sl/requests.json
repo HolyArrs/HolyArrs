@@ -633,5 +633,7 @@
 	"requests.add.mainFolder": "Ista mapa kot glavna kopija",
 	"requests.add.pickInGroup": "Skupina shrambe {group} je nastavljena na Ročno: izberi eno od njenih map.",
 	"requests.add.autoGoes": "Gre v {folder} ({group}).",
-	"requests.add.autoNone": "Trenutno nobena skupina shrambe nima mape s prostorom."
+	"requests.add.autoNone": "Trenutno nobena skupina shrambe nima mape s prostorom.",
+	"requests.lists.simkl": "Seznam Simkl",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

@@ -633,5 +633,7 @@
 	"requests.add.mainFolder": "Même dossier que la copie principale",
 	"requests.add.pickInGroup": "Le groupe de stockage {group} est en mode manuel : choisissez un de ses dossiers.",
 	"requests.add.autoGoes": "Va dans {folder} ({group}).",
-	"requests.add.autoNone": "Aucun groupe de stockage n'a de dossier avec de la place pour l'instant."
+	"requests.add.autoNone": "Aucun groupe de stockage n'a de dossier avec de la place pour l'instant.",
+	"requests.lists.simkl": "Liste Simkl",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

@@ -96,5 +96,10 @@
 	"settings.outsideLists.traktSignedIn": "Logget inn på Trakt",
 	"settings.outsideLists.traktSignedOut": "Logget ut av Trakt",
 	"settings.outsideLists.traktClientSecretLabel": "Klienthemmelighet (bare hvis Trakt-appen din har en)",
-	"settings.outsideLists.traktOwnerOnly": "Her er det bare eieren som logger inn med Trakt. Logg inn med din egen Trakt under <a>Min konto</a>."
+	"settings.outsideLists.traktOwnerOnly": "Her er det bare eieren som logger inn med Trakt. Logg inn med din egen Trakt under <a>Min konto</a>.",
+	"settings.outsideLists.simklKey": "Simkl-nøkkel",
+	"settings.outsideLists.simklKeySaved": "Simkl-nøkkel lagret",
+	"settings.outsideLists.simklInfo": "Simkl-lister krever Client ID-en til en Simkl-app du lager på simkl.com. Den lagres kryptert og vises aldri helt igjen.",
+	"settings.outsideLists.pasteSimklKey": "Lim inn Simkl-API-nøkkelen din",
+	"settings.outsideLists.replaceSimklKey": "Bytt Simkl-nøkkelen"
 }

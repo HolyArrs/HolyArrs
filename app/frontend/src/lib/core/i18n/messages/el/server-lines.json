@@ -2537,5 +2537,13 @@
 	"server.requests.link-your-jellyfin-or-emby-account": "συνδέστε πρώτα τον λογαριασμό σας Jellyfin ή Emby",
 	"server.requests.the-owner-has-not-added-a": "ο κάτοχος δεν έχει προσθέσει εφαρμογή Trakt στις Ρυθμίσεις > Εξωτερικές λίστες",
 	"server.requests.your-account-may-not-use-trakt": "ο λογαριασμός σας δεν μπορεί να χρησιμοποιήσει το Trakt εδώ",
-	"server.requests.only-the-owner-signs-in-with": "Εδώ συνδέεται στο Trakt μόνο ο κάτοχος. Συνδεθείτε με το δικό σας Trakt από τον Λογαριασμό μου."
+	"server.requests.only-the-owner-signs-in-with": "Εδώ συνδέεται στο Trakt μόνο ο κάτοχος. Συνδεθείτε με το δικό σας Trakt από τον Λογαριασμό μου.",
+	"server.requests.send-key-simkl-app-client-id": "στείλτε {\"key\": \"<Simkl app client id>\"}",
+	"server.requests.the-owner-has-not-added-a-2": "ο κάτοχος δεν έχει προσθέσει εφαρμογή Simkl στις Ρυθμίσεις > Εξωτερικές λίστες",
+	"server.requests.your-account-may-not-use-simkl": "ο λογαριασμός σας δεν μπορεί να χρησιμοποιήσει το Simkl εδώ",
+	"server.metadata.add-your-simkl-app-s-client": "προσθέστε πρώτα το client id της εφαρμογής Simkl",
+	"server.metadata.start-the-simkl-sign-in-first": "ξεκινήστε πρώτα τη σύνδεση στο Simkl",
+	"server.metadata.simkl-ended-the-sign-in-sign": "το Simkl τερμάτισε τη σύνδεση· συνδεθείτε ξανά στο Simkl από τον Λογαριασμό μου",
+	"server.metadata.simkl-turned-down-the-simkl-app": "το Simkl απέρριψε το client id της εφαρμογής Simkl· ελέγξτε το στις Ρυθμίσεις > Εξωτερικές λίστες",
+	"server.metadata.simkl-is-not-answering-right-now": "το Simkl δεν απαντά αυτή τη στιγμή· δοκιμάστε ξανά σε λίγο"
 }

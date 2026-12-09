@@ -2537,5 +2537,13 @@
 	"server.requests.link-your-jellyfin-or-emby-account": "yhdistä ensin Jellyfin- tai Emby-tilisi",
 	"server.requests.the-owner-has-not-added-a": "omistaja ei ole lisännyt Trakt-sovellusta kohtaan Asetukset > Ulkoiset listat",
 	"server.requests.your-account-may-not-use-trakt": "tilisi ei voi käyttää Traktia täällä",
-	"server.requests.only-the-owner-signs-in-with": "Täällä Trakt-palveluun kirjautuu vain omistaja. Kirjaudu omalla Trakt-tililläsi kohdassa Oma tili."
+	"server.requests.only-the-owner-signs-in-with": "Täällä Trakt-palveluun kirjautuu vain omistaja. Kirjaudu omalla Trakt-tililläsi kohdassa Oma tili.",
+	"server.requests.send-key-simkl-app-client-id": "lähetä {\"key\": \"<Simkl app client id>\"}",
+	"server.requests.the-owner-has-not-added-a-2": "omistaja ei ole lisännyt Simkl-sovellusta kohtaan Asetukset > Ulkoiset listat",
+	"server.requests.your-account-may-not-use-simkl": "tilisi ei voi käyttää Simkl-palvelua täällä",
+	"server.metadata.add-your-simkl-app-s-client": "lisää ensin Simkl-sovelluksesi client id",
+	"server.metadata.start-the-simkl-sign-in-first": "aloita ensin kirjautuminen Simkl-palveluun",
+	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl-palvelu päätti kirjautumisen; kirjaudu uudelleen kohdassa Oma tili",
+	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl-palvelu hylkäsi Simkl-sovelluksen client id:n; tarkista se kohdassa Asetukset > Ulkoiset listat",
+	"server.metadata.simkl-is-not-answering-right-now": "Simkl-palvelu ei vastaa juuri nyt; yritä hetken päästä uudelleen"
 }

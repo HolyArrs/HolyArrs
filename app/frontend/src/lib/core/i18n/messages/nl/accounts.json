@@ -468,5 +468,17 @@
 	"accounts.account.traktSignedIn": "Aangemeld bij Trakt",
 	"accounts.account.traktSignedOut": "Afgemeld bij Trakt",
 	"accounts.account.traktDenied": "De Trakt-aanmelding is geweigerd.",
-	"accounts.account.traktExpired": "De code is verlopen. Begin opnieuw."
+	"accounts.account.traktExpired": "De code is verlopen. Begin opnieuw.",
+	"accounts.account.simkl": "Simkl",
+	"accounts.account.simklDesc": "Meld je aan met je eigen Simkl-account om op te halen wat je daar kijkt.",
+	"accounts.account.simklBringIn": "Ophalen wat ik elders kijk",
+	"accounts.account.simklBringInHint": "Wat je op Simkl hebt gekeken, staat als gezien in je bibliotheek.",
+	"accounts.account.simklNotSignedIn": "Niet aangemeld bij Simkl",
+	"accounts.account.simklSignIn": "Aanmelden met Simkl",
+	"accounts.account.simklDeviceSteps": "Open op een willekeurig apparaat <a>{url}</a> en voer <code>{code}</code> in. Deze pagina wacht tot je goedkeurt.",
+	"accounts.account.simklSignOut": "Afmelden bij Simkl",
+	"accounts.account.simklSignedIn": "Aangemeld bij Simkl",
+	"accounts.account.simklSignedOut": "Afgemeld bij Simkl",
+	"accounts.account.simklExpired": "De code is verlopen. Begin opnieuw.",
+	"accounts.account.simklSignedInState": "Aangemeld bij Simkl"
 }

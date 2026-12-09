@@ -633,5 +633,7 @@
 	"requests.add.mainFolder": "முதன்மை நகலின் அதே கோப்புறை",
 	"requests.add.pickInGroup": "சேமிப்புக் குழு {group} கைமுறைத் தேர்வில் உள்ளது: அதன் கோப்புறைகளில் ஒன்றைத் தேர்ந்தெடுக்கவும்.",
 	"requests.add.autoGoes": "{folder} க்குச் செல்லும் ({group}).",
-	"requests.add.autoNone": "இப்போது எந்தச் சேமிப்புக் குழுவிலும் இடமுள்ள கோப்புறை இல்லை."
+	"requests.add.autoNone": "இப்போது எந்தச் சேமிப்புக் குழுவிலும் இடமுள்ள கோப்புறை இல்லை.",
+	"requests.lists.simkl": "Simkl பட்டியல்",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

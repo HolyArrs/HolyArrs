@@ -2537,5 +2537,13 @@
 	"server.requests.link-your-jellyfin-or-emby-account": "najprej povežite svoj račun Jellyfin ali Emby",
 	"server.requests.the-owner-has-not-added-a": "lastnik ni dodal aplikacije Trakt v Nastavitve > Zunanji seznami",
 	"server.requests.your-account-may-not-use-trakt": "vaš račun tukaj ne more uporabljati Trakta",
-	"server.requests.only-the-owner-signs-in-with": "Tu se v storitev Trakt prijavi samo lastnik. S svojim računom Trakt se prijavite v razdelku Moj račun."
+	"server.requests.only-the-owner-signs-in-with": "Tu se v storitev Trakt prijavi samo lastnik. S svojim računom Trakt se prijavite v razdelku Moj račun.",
+	"server.requests.send-key-simkl-app-client-id": "pošlji {\"key\": \"<Simkl app client id>\"}",
+	"server.requests.the-owner-has-not-added-a-2": "lastnik ni dodal aplikacije Simkl v Nastavitve > Zunanji seznami",
+	"server.requests.your-account-may-not-use-simkl": "vaš račun tukaj ne more uporabljati storitve Simkl",
+	"server.metadata.add-your-simkl-app-s-client": "najprej dodajte client id svoje aplikacije Simkl",
+	"server.metadata.start-the-simkl-sign-in-first": "najprej začnite prijavo v storitev Simkl",
+	"server.metadata.simkl-ended-the-sign-in-sign": "storitev Simkl je končala prijavo; znova se prijavite v razdelku Moj račun",
+	"server.metadata.simkl-turned-down-the-simkl-app": "storitev Simkl je zavrnila client id aplikacije Simkl; preverite ga v Nastavitve > Zunanji seznami",
+	"server.metadata.simkl-is-not-answering-right-now": "storitev Simkl trenutno ne odgovarja; poskusite znova čez trenutek"
 }

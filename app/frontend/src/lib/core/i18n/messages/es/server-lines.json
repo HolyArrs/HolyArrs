@@ -2537,5 +2537,13 @@
 	"server.requests.link-your-jellyfin-or-emby-account": "primero vincula tu cuenta de Jellyfin o Emby",
 	"server.requests.the-owner-has-not-added-a": "el propietario no ha añadido una app de Trakt en Ajustes > Listas externas",
 	"server.requests.your-account-may-not-use-trakt": "tu cuenta no puede usar Trakt aquí",
-	"server.requests.only-the-owner-signs-in-with": "Aquí solo el propietario inicia sesión en Trakt. Inicia sesión con tu propio Trakt en Mi cuenta."
+	"server.requests.only-the-owner-signs-in-with": "Aquí solo el propietario inicia sesión en Trakt. Inicia sesión con tu propio Trakt en Mi cuenta.",
+	"server.requests.send-key-simkl-app-client-id": "envía {\"key\": \"<client ID de la app de Simkl>\"}",
+	"server.requests.the-owner-has-not-added-a-2": "el propietario no ha añadido una app de Simkl en Ajustes > Listas externas",
+	"server.requests.your-account-may-not-use-simkl": "tu cuenta no puede usar Simkl aquí",
+	"server.metadata.add-your-simkl-app-s-client": "añade primero el client id de tu app de Simkl",
+	"server.metadata.start-the-simkl-sign-in-first": "inicia primero el inicio de sesión en Simkl",
+	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl cerró la sesión; vuelve a iniciar sesión en Simkl en Mi cuenta",
+	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl rechazó el client id de la app de Simkl; revísalo en Ajustes > Listas externas",
+	"server.metadata.simkl-is-not-answering-right-now": "Simkl no responde ahora mismo; inténtalo de nuevo en un momento"
 }

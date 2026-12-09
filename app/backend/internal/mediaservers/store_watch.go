@@ -46,6 +46,13 @@ func SetWatchHistory(ctx context.Context, s *database.Store, on bool, by domain.
 		if _, err := tx.Exec("DELETE FROM trakt_watch_state"); err != nil {
 			return err
 		}
+		if _, err := tx.Exec("DELETE FROM simkl_watch_state"); err != nil {
+			return err
+		}
+		// Every Simkl read is forgotten too, so turning it back on reads again.
+		if err := database.PutSetting(tx, watchGroup, simklSeenKey, "", by, time.Now().UTC()); err != nil {
+			return err
+		}
 		var read []string
 		if err := database.EachSetting(ctx, tx, watchGroup, func(k, _ string) {
 			if strings.HasPrefix(k, watchReadKey) {

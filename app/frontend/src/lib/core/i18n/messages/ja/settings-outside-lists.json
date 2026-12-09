@@ -96,5 +96,10 @@
 	"settings.outsideLists.traktSignedIn": "Trakt にサインインしました",
 	"settings.outsideLists.traktSignedOut": "Trakt からサインアウトしました",
 	"settings.outsideLists.traktClientSecretLabel": "クライアントシークレット（Trakt アプリにある場合のみ）",
-	"settings.outsideLists.traktOwnerOnly": "ここで Trakt にサインインできるのは所有者だけです。自分の Trakt は<a>マイアカウント</a>でサインインしてください。"
+	"settings.outsideLists.traktOwnerOnly": "ここで Trakt にサインインできるのは所有者だけです。自分の Trakt は<a>マイアカウント</a>でサインインしてください。",
+	"settings.outsideLists.simklKey": "Simkl のキー",
+	"settings.outsideLists.simklKeySaved": "Simkl のキーを保存しました",
+	"settings.outsideLists.simklInfo": "Simkl のリストには、simkl.com で作成した Simkl アプリのクライアント ID が必要です。暗号化して保存し、全体は二度と表示されません。",
+	"settings.outsideLists.pasteSimklKey": "Simkl の API キーを貼り付け",
+	"settings.outsideLists.replaceSimklKey": "Simkl キーを置き換える"
 }

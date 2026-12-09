@@ -633,5 +633,7 @@
 	"requests.add.mainFolder": "Samme mappe som hovedkopien",
 	"requests.add.pickInGroup": "Lagergruppen {group} er sat til Manuel: vælg en af dens mapper.",
 	"requests.add.autoGoes": "Kommer i {folder} ({group}).",
-	"requests.add.autoNone": "Ingen lagergruppe har en mappe med plads lige nu."
+	"requests.add.autoNone": "Ingen lagergruppe har en mappe med plads lige nu.",
+	"requests.lists.simkl": "Simkl-liste",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

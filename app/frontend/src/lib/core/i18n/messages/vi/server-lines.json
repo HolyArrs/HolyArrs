@@ -2537,5 +2537,13 @@
 	"server.requests.link-your-jellyfin-or-emby-account": "hãy liên kết tài khoản Jellyfin hoặc Emby trước",
 	"server.requests.the-owner-has-not-added-a": "chủ sở hữu chưa thêm ứng dụng Trakt trong Cài đặt > Danh sách bên ngoài",
 	"server.requests.your-account-may-not-use-trakt": "tài khoản của bạn không thể dùng Trakt ở đây",
-	"server.requests.only-the-owner-signs-in-with": "Ở đây chỉ chủ sở hữu đăng nhập Trakt. Hãy đăng nhập Trakt của bạn trong Tài khoản của tôi."
+	"server.requests.only-the-owner-signs-in-with": "Ở đây chỉ chủ sở hữu đăng nhập Trakt. Hãy đăng nhập Trakt của bạn trong Tài khoản của tôi.",
+	"server.requests.send-key-simkl-app-client-id": "gửi {\"key\": \"<Simkl app client id>\"}",
+	"server.requests.the-owner-has-not-added-a-2": "chủ sở hữu chưa thêm ứng dụng Simkl trong Cài đặt > Danh sách bên ngoài",
+	"server.requests.your-account-may-not-use-simkl": "tài khoản của bạn không thể dùng Simkl ở đây",
+	"server.metadata.add-your-simkl-app-s-client": "hãy thêm client id của ứng dụng Simkl trước",
+	"server.metadata.start-the-simkl-sign-in-first": "hãy bắt đầu đăng nhập Simkl trước",
+	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl đã kết thúc phiên đăng nhập; hãy đăng nhập Simkl lại trong Tài khoản của tôi",
+	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl đã từ chối client id của ứng dụng Simkl; hãy kiểm tra trong Cài đặt > Danh sách bên ngoài",
+	"server.metadata.simkl-is-not-answering-right-now": "Simkl hiện không phản hồi; hãy thử lại sau giây lát"
 }

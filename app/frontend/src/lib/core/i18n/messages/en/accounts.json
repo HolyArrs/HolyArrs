@@ -468,5 +468,17 @@
 	"accounts.account.traktSignedIn": "Signed in to Trakt",
 	"accounts.account.traktSignedOut": "Signed out of Trakt",
 	"accounts.account.traktDenied": "The Trakt sign-in was turned down.",
-	"accounts.account.traktExpired": "The code ran out. Start again."
+	"accounts.account.traktExpired": "The code ran out. Start again.",
+	"accounts.account.simkl": "Simkl",
+	"accounts.account.simklDesc": "Sign in with your own Simkl account to bring in what you watch there.",
+	"accounts.account.simklBringIn": "Bring in what I watch elsewhere",
+	"accounts.account.simklBringInHint": "What you watched on Simkl shows as watched in your Library.",
+	"accounts.account.simklNotSignedIn": "Not signed in to Simkl",
+	"accounts.account.simklSignIn": "Sign in with Simkl",
+	"accounts.account.simklDeviceSteps": "On any device, open <a>{url}</a> and enter <code>{code}</code>. This page waits until you approve.",
+	"accounts.account.simklSignOut": "Sign out of Simkl",
+	"accounts.account.simklSignedIn": "Signed in to Simkl",
+	"accounts.account.simklSignedOut": "Signed out of Simkl",
+	"accounts.account.simklExpired": "The code ran out. Start again.",
+	"accounts.account.simklSignedInState": "Signed in to Simkl"
 }

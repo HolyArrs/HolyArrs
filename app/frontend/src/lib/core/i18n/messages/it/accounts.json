@@ -468,5 +468,17 @@
 	"accounts.account.traktSignedIn": "Accesso a Trakt eseguito",
 	"accounts.account.traktSignedOut": "Uscito da Trakt",
 	"accounts.account.traktDenied": "L'accesso a Trakt è stato rifiutato.",
-	"accounts.account.traktExpired": "Il codice è scaduto. Ricomincia."
+	"accounts.account.traktExpired": "Il codice è scaduto. Ricomincia.",
+	"accounts.account.simkl": "Simkl",
+	"accounts.account.simklDesc": "Accedi con il tuo account Simkl per portare qui ciò che guardi lì.",
+	"accounts.account.simklBringIn": "Porta qui ciò che guardo altrove",
+	"accounts.account.simklBringInHint": "Ciò che hai visto su Simkl appare come visto nella tua libreria.",
+	"accounts.account.simklNotSignedIn": "Non hai effettuato l'accesso a Simkl",
+	"accounts.account.simklSignIn": "Accedi con Simkl",
+	"accounts.account.simklDeviceSteps": "Su qualsiasi dispositivo, apri <a>{url}</a> e inserisci <code>{code}</code>. Questa pagina aspetta finché non approvi.",
+	"accounts.account.simklSignOut": "Esci da Simkl",
+	"accounts.account.simklSignedIn": "Accesso a Simkl eseguito",
+	"accounts.account.simklSignedOut": "Uscito da Simkl",
+	"accounts.account.simklExpired": "Il codice è scaduto. Ricomincia.",
+	"accounts.account.simklSignedInState": "Accesso a Simkl eseguito"
 }

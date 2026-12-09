@@ -46,6 +46,9 @@ type OutsideLists struct {
 	// that lets private lists and watchlists be read. Without it, or
 	// signed out, only public ones are read.
 	TraktAuth *metadata.TraktAuth
+	// SimklAuth keeps each person's Simkl sign-in; a Simkl list is read
+	// with its saver's.
+	SimklAuth *metadata.SimklAuth
 	// TMDBRoute, when set, says where TMDB lists are read now (the metadata
 	// mode): the address, the credential and the client, in place of
 	// TMDBBase, TMDBToken and HTTP. metadata.ErrSourceOff: lookups are off.
@@ -113,6 +116,17 @@ func (s *OutsideLists) Sync(ctx context.Context, id int64, by domain.Actor) (Out
 		es, err = s.fetchTrakt(ctx, l)
 	case ListMDBList:
 		es, err = s.fetchMDBList(ctx, l.Ref, l.TitleKind)
+	case ListSimkl:
+		es, err = s.fetchSimkl(ctx, l)
+		if errors.Is(err, errSimklUnchanged) {
+			// Nothing changed on Simkl since the last read: keep its result
+			// rather than show an empty one.
+			now := database.FormatTime(s.now())
+			return res, s.Store.Write(ctx, func(tx *sql.Tx) error {
+				_, err := tx.Exec(unchangedSQL, now, now, l.ID)
+				return err
+			})
+		}
 	default:
 		err = ErrKind
 	}

@@ -633,5 +633,7 @@
 	"requests.add.mainFolder": "メインのコピーと同じフォルダー",
 	"requests.add.pickInGroup": "ストレージグループ {group} は手動選択です。そのフォルダーから 1 つ選んでください。",
 	"requests.add.autoGoes": "{folder} に入ります（{group}）。",
-	"requests.add.autoNone": "今は空きのあるフォルダーを持つストレージグループがありません。"
+	"requests.add.autoNone": "今は空きのあるフォルダーを持つストレージグループがありません。",
+	"requests.lists.simkl": "Simkl リスト",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

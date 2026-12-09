@@ -2537,5 +2537,13 @@
 	"server.requests.link-your-jellyfin-or-emby-account": "पहले अपना Jellyfin या Emby अकाउंट लिंक करें",
 	"server.requests.the-owner-has-not-added-a": "मालिक ने सेटिंग्स > बाहरी सूचियों में कोई Trakt ऐप नहीं जोड़ा है",
 	"server.requests.your-account-may-not-use-trakt": "आपका खाता यहाँ Trakt का उपयोग नहीं कर सकता",
-	"server.requests.only-the-owner-signs-in-with": "यहाँ केवल मालिक Trakt में साइन इन करता है। अपने Trakt से मेरा खाता में साइन इन करें।"
+	"server.requests.only-the-owner-signs-in-with": "यहाँ केवल मालिक Trakt में साइन इन करता है। अपने Trakt से मेरा खाता में साइन इन करें।",
+	"server.requests.send-key-simkl-app-client-id": "भेजें {\"key\": \"<Simkl app client id>\"}",
+	"server.requests.the-owner-has-not-added-a-2": "मालिक ने सेटिंग्स > बाहरी सूचियों में कोई Simkl ऐप नहीं जोड़ा है",
+	"server.requests.your-account-may-not-use-simkl": "आपका खाता यहाँ Simkl का उपयोग नहीं कर सकता",
+	"server.metadata.add-your-simkl-app-s-client": "पहले अपने Simkl ऐप का client id जोड़ें",
+	"server.metadata.start-the-simkl-sign-in-first": "पहले Simkl साइन-इन शुरू करें",
+	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl ने साइन-इन खत्म कर दिया; मेरा खाता में फिर से Simkl में साइन इन करें",
+	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl ने Simkl ऐप का client id अस्वीकार कर दिया; इसे सेटिंग्स > बाहरी सूचियों में जाँचें",
+	"server.metadata.simkl-is-not-answering-right-now": "Simkl अभी जवाब नहीं दे रहा; थोड़ी देर में फिर कोशिश करें"
 }

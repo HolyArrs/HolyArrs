@@ -633,5 +633,7 @@
 	"requests.add.mainFolder": "与主副本相同的文件夹",
 	"requests.add.pickInGroup": "存储组 {group} 设为手动：请从其文件夹中选一个。",
 	"requests.add.autoGoes": "将进入 {folder}（{group}）。",
-	"requests.add.autoNone": "目前没有存储组的文件夹还有空间。"
+	"requests.add.autoNone": "目前没有存储组的文件夹还有空间。",
+	"requests.lists.simkl": "Simkl 列表",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

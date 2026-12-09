@@ -633,5 +633,7 @@
 	"requests.add.mainFolder": "Kopia nagusiaren karpeta bera",
 	"requests.add.pickInGroup": "{group} biltegi-taldea Eskuzkoa moduan dago: aukeratu bere karpetetako bat.",
 	"requests.add.autoGoes": "Hona doa: {folder} ({group}).",
-	"requests.add.autoNone": "Une honetan ez dago lekua duen karpetarik biltegi-talde batean ere."
+	"requests.add.autoNone": "Une honetan ez dago lekua duen karpetarik biltegi-talde batean ere.",
+	"requests.lists.simkl": "Simkl zerrenda",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

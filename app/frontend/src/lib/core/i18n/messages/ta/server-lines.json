@@ -2537,5 +2537,13 @@
 	"server.requests.link-your-jellyfin-or-emby-account": "முதலில் உங்கள் Jellyfin அல்லது Emby கணக்கை இணைக்கவும்",
 	"server.requests.the-owner-has-not-added-a": "உரிமையாளர் அமைப்புகள் > வெளிப் பட்டியல்களில் Trakt செயலியைச் சேர்க்கவில்லை",
 	"server.requests.your-account-may-not-use-trakt": "உங்கள் கணக்கு இங்கே Trakt-ஐப் பயன்படுத்த முடியாது",
-	"server.requests.only-the-owner-signs-in-with": "இங்கே உரிமையாளர் மட்டுமே Trakt-இல் உள்நுழைவார். உங்கள் சொந்த Trakt-உடன் என் கணக்கு பகுதியில் உள்நுழையவும்."
+	"server.requests.only-the-owner-signs-in-with": "இங்கே உரிமையாளர் மட்டுமே Trakt-இல் உள்நுழைவார். உங்கள் சொந்த Trakt-உடன் என் கணக்கு பகுதியில் உள்நுழையவும்.",
+	"server.requests.send-key-simkl-app-client-id": "{\"key\": \"<Simkl app client id>\"} ஐ அனுப்புங்கள்",
+	"server.requests.the-owner-has-not-added-a-2": "உரிமையாளர் அமைப்புகள் > வெளிப் பட்டியல்களில் Simkl செயலியைச் சேர்க்கவில்லை",
+	"server.requests.your-account-may-not-use-simkl": "உங்கள் கணக்கு இங்கே Simkl-ஐப் பயன்படுத்த முடியாது",
+	"server.metadata.add-your-simkl-app-s-client": "முதலில் உங்கள் Simkl செயலியின் client id-ஐச் சேர்க்கவும்",
+	"server.metadata.start-the-simkl-sign-in-first": "முதலில் Simkl உள்நுழைவைத் தொடங்கவும்",
+	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl உள்நுழைவை முடித்தது; என் கணக்கு பகுதியில் மீண்டும் Simkl-இல் உள்நுழையவும்",
+	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl செயலியின் client id-ஐ Simkl ஏற்கவில்லை; அமைப்புகள் > வெளிப் பட்டியல்களில் சரிபார்க்கவும்",
+	"server.metadata.simkl-is-not-answering-right-now": "Simkl இப்போது பதிலளிக்கவில்லை; சிறிது நேரத்தில் மீண்டும் முயலவும்"
 }

@@ -2537,5 +2537,13 @@
 	"server.requests.link-your-jellyfin-or-emby-account": "lotu lehenik zure Jellyfin edo Emby kontua",
 	"server.requests.the-owner-has-not-added-a": "jabeak ez du Trakt aplikaziorik gehitu Ezarpenak > Kanpoko zerrendak atalean",
 	"server.requests.your-account-may-not-use-trakt": "zure kontuak ezin du Trakt hemen erabili",
-	"server.requests.only-the-owner-signs-in-with": "Hemen jabeak bakarrik hasten du saioa Trakt-en. Hasi saioa zure Trakt-ekin Nire kontua atalean."
+	"server.requests.only-the-owner-signs-in-with": "Hemen jabeak bakarrik hasten du saioa Trakt-en. Hasi saioa zure Trakt-ekin Nire kontua atalean.",
+	"server.requests.send-key-simkl-app-client-id": "bidali {\"key\": \"<Simkl app client id>\"}",
+	"server.requests.the-owner-has-not-added-a-2": "jabeak ez du Simkl aplikaziorik gehitu Ezarpenak > Kanpoko zerrendak atalean",
+	"server.requests.your-account-may-not-use-simkl": "zure kontuak ezin du Simkl hemen erabili",
+	"server.metadata.add-your-simkl-app-s-client": "gehitu lehenik zure Simkl aplikazioaren client id-a",
+	"server.metadata.start-the-simkl-sign-in-first": "hasi lehenik Simkl-en saioa",
+	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl-ek saioa amaitu du; hasi berriro saioa Simkl-en Nire kontua atalean",
+	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl-ek Simkl aplikazioaren client id-a baztertu du; egiaztatu Ezarpenak > Kanpoko zerrendak atalean",
+	"server.metadata.simkl-is-not-answering-right-now": "Simkl-ek ez du erantzuten orain; saiatu berriro laster"
 }

@@ -2537,5 +2537,13 @@
 	"server.requests.link-your-jellyfin-or-emby-account": "ముందుగా మీ Jellyfin లేదా Emby ఖాతాను లింక్ చేయండి",
 	"server.requests.the-owner-has-not-added-a": "యజమాని సెట్టింగ్‌లు > బయటి జాబితాలలో Trakt యాప్‌ను జోడించలేదు",
 	"server.requests.your-account-may-not-use-trakt": "మీ ఖాతా ఇక్కడ Trakt‌ను ఉపయోగించలేదు",
-	"server.requests.only-the-owner-signs-in-with": "ఇక్కడ యజమాని మాత్రమే Trakt‌లో సైన్ ఇన్ చేస్తారు. మీ స్వంత Trakt‌తో నా ఖాతాలో సైన్ ఇన్ చేయండి."
+	"server.requests.only-the-owner-signs-in-with": "ఇక్కడ యజమాని మాత్రమే Trakt‌లో సైన్ ఇన్ చేస్తారు. మీ స్వంత Trakt‌తో నా ఖాతాలో సైన్ ఇన్ చేయండి.",
+	"server.requests.send-key-simkl-app-client-id": "పంపండి {\"key\": \"<Simkl app client id>\"}",
+	"server.requests.the-owner-has-not-added-a-2": "యజమాని సెట్టింగ్‌లు > బయటి జాబితాలలో Simkl యాప్‌ను జోడించలేదు",
+	"server.requests.your-account-may-not-use-simkl": "మీ ఖాతా ఇక్కడ Simkl‌ను ఉపయోగించలేదు",
+	"server.metadata.add-your-simkl-app-s-client": "ముందుగా మీ Simkl యాప్ client id‌ను జోడించండి",
+	"server.metadata.start-the-simkl-sign-in-first": "ముందుగా Simkl సైన్ ఇన్ ప్రారంభించండి",
+	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl సైన్ ఇన్‌ను ముగించింది; నా ఖాతాలో మళ్ళీ Simkl‌లో సైన్ ఇన్ చేయండి",
+	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl యాప్ client id‌ను Simkl తిరస్కరించింది; సెట్టింగ్‌లు > బయటి జాబితాలలో దాన్ని తనిఖీ చేయండి",
+	"server.metadata.simkl-is-not-answering-right-now": "Simkl ఇప్పుడు స్పందించడం లేదు; కాసేపట్లో మళ్ళీ ప్రయత్నించండి"
 }

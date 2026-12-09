@@ -96,5 +96,10 @@
 	"settings.outsideLists.traktSignedIn": "Bejelentkezve a Traktba",
 	"settings.outsideLists.traktSignedOut": "Kijelentkezve a Traktból",
 	"settings.outsideLists.traktClientSecretLabel": "Client secret (csak ha a Trakt-alkalmazásodnak van)",
-	"settings.outsideLists.traktOwnerOnly": "Itt csak a tulajdonos jelentkezik be a Trakt szolgáltatásba. A saját Trakt-fiókodat a <a>Saját fiók</a> alatt kapcsolhatod be."
+	"settings.outsideLists.traktOwnerOnly": "Itt csak a tulajdonos jelentkezik be a Trakt szolgáltatásba. A saját Trakt-fiókodat a <a>Saját fiók</a> alatt kapcsolhatod be.",
+	"settings.outsideLists.simklKey": "Simkl-kulcs",
+	"settings.outsideLists.simklKeySaved": "Simkl-kulcs mentve",
+	"settings.outsideLists.simklInfo": "A Simkl-listákhoz a simkl.com-n létrehozott Simkl-alkalmazás Client ID-ja kell. Titkosítva tárolódik, és teljes egészében többé nem jelenik meg.",
+	"settings.outsideLists.pasteSimklKey": "Illessze be az Simkl API-kulcsát",
+	"settings.outsideLists.replaceSimklKey": "Simkl-kulcs cseréje"
 }

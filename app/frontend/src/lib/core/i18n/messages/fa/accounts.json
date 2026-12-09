@@ -468,5 +468,17 @@
 	"accounts.account.traktSignedIn": "به Trakt وارد شدی",
 	"accounts.account.traktSignedOut": "از Trakt خارج شدی",
 	"accounts.account.traktDenied": "ورود به Trakt رد شد.",
-	"accounts.account.traktExpired": "مهلت کد تمام شد. دوباره شروع کن."
+	"accounts.account.traktExpired": "مهلت کد تمام شد. دوباره شروع کن.",
+	"accounts.account.simkl": "Simkl",
+	"accounts.account.simklDesc": "با حساب Simkl خودتان وارد شوید تا آنچه آنجا می‌بینید آورده شود.",
+	"accounts.account.simklBringIn": "آوردن آنچه جای دیگر می‌بینم",
+	"accounts.account.simklBringInHint": "آنچه در Simkl دیده‌اید در کتابخانهٔ شما دیده‌شده نشان داده می‌شود.",
+	"accounts.account.simklNotSignedIn": "به Simkl وارد نشده‌اید",
+	"accounts.account.simklSignIn": "ورود با Simkl",
+	"accounts.account.simklDeviceSteps": "روی هر دستگاهی <a>{url}</a> را باز کن و <code>{code}</code> را وارد کن. این صفحه تا تأیید تو صبر می‌کند.",
+	"accounts.account.simklSignOut": "خروج از Simkl",
+	"accounts.account.simklSignedIn": "به Simkl وارد شدی",
+	"accounts.account.simklSignedOut": "از Simkl خارج شدی",
+	"accounts.account.simklExpired": "مهلت کد تمام شد. دوباره شروع کن.",
+	"accounts.account.simklSignedInState": "به Simkl وارد شدی"
 }
