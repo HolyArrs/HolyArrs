@@ -72,6 +72,7 @@
 	"settings.libraryFolders.newAudioHint": "Kodovi jezika, npr. it. Novi filmovi i serije ovdje ih dobijaju za glavnu kopiju. Prazno prihvata bilo koji zvuk.",
 	"settings.libraryFolders.lookOnly": "Samo pregled: datoteke ovdje se nikad ne mijenjaju",
 	"settings.libraryFolders.lookOnlyHint": "HolyArrs prikazuje šta je u ovom folderu da znaš da to imaš, ali u njega nikad ne preuzima, ne preimenuje, ne premješta niti briše. Za datoteke kojima upravlja druga aplikacija, poput .strm linkova.",
+	"settings.libraryFolders.lookOnlyOneFile": "Da se zamjena spriječi samo za jednu datoteku, umjesto toga koristite {label} na stranici naslova.",
 	"settings.libraryFolders.lookOnlyState": "Samo pregled",
 	"settings.libraryFolders.flat": "Filmovi su datoteke direktno u ovom folderu",
 	"settings.libraryFolders.flatHint": "Uključi ako su tvoji filmovi ovdje kao datoteke, bez zasebnog foldera. Novi filmovi će se također čuvati ovdje kao datoteke. Promjena ovoga nikad ne premješta datoteku.",

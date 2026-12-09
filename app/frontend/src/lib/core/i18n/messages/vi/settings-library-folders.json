@@ -72,6 +72,7 @@
 	"settings.libraryFolders.newAudioHint": "Mã ngôn ngữ, như it. Phim và chương trình mới ở đây bắt đầu với chúng trên bản chính. Để trống nhận mọi âm thanh.",
 	"settings.libraryFolders.lookOnly": "Chỉ xem: không bao giờ thay đổi tệp ở đây",
 	"settings.libraryFolders.lookOnlyHint": "HolyArrs hiển thị những gì có trong thư mục này để bạn biết mình đã có, nhưng không bao giờ tải về vào đó, đổi tên, di chuyển hay xóa gì. Dành cho tệp do ứng dụng khác quản lý, như liên kết .strm.",
+	"settings.libraryFolders.lookOnlyOneFile": "Nếu chỉ muốn một tệp không bị thay thế, hãy dùng {label} trên trang của tựa đó.",
 	"settings.libraryFolders.lookOnlyState": "Chỉ xem",
 	"settings.libraryFolders.flat": "Phim là các tệp ngay trong thư mục này",
 	"settings.libraryFolders.flatHint": "Bật nếu phim của bạn nằm ở đây dạng tệp, không có thư mục riêng. Phim mới cũng sẽ được lưu ở đây dạng tệp. Đổi mục này không bao giờ di chuyển tệp nào.",

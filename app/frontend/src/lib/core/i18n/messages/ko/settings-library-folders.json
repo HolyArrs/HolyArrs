@@ -72,6 +72,7 @@
 	"settings.libraryFolders.newAudioHint": "언어 코드(예: it). 이곳에 추가되는 새 영화와 시리즈는 기본 사본에 이 언어로 시작합니다. 비워 두면 모든 오디오를 받습니다.",
 	"settings.libraryFolders.lookOnly": "보기 전용: 여기 파일은 절대 바꾸지 않음",
 	"settings.libraryFolders.lookOnlyHint": "HolyArrs는 이 폴더에 무엇이 있는지 보여 주어 이미 가지고 있음을 알려 주지만, 여기로 다운로드하거나 이름을 바꾸거나 옮기거나 지우지 않습니다. .strm 링크처럼 다른 앱이 관리하는 파일용입니다.",
+	"settings.libraryFolders.lookOnlyOneFile": "파일 하나만 교체되지 않게 하려면 대신 해당 작품 페이지에서 {label} 기능을 사용하세요.",
 	"settings.libraryFolders.lookOnlyState": "보기 전용",
 	"settings.libraryFolders.flat": "영화는 이 폴더에 바로 파일로 둡니다",
 	"settings.libraryFolders.flatHint": "영화가 폴더 없이 파일로 여기 있다면 켜세요. 새 영화도 여기에 파일로 저장됩니다. 이 설정을 바꿔도 파일은 절대 옮겨지지 않아요.",

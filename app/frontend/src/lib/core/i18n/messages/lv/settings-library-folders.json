@@ -72,6 +72,7 @@
 	"settings.libraryFolders.newAudioHint": "Valodu kodi, piem., it. Jaunās filmas un seriāli šeit tos saņem galvenajai kopijai. Tukšs pieņem jebkuru audio.",
 	"settings.libraryFolders.lookOnly": "Tikai skatīt: šeit failus nekad nemainīt",
 	"settings.libraryFolders.lookOnlyHint": "HolyArrs rāda, kas ir šajā mapē, lai zinātu, ka tas jums ir, bet nekad tajā nelejupielādē, nepārdēvē, nepārvieto un neko nedzēš. Failiem, ko pārvalda cita lietotne, piemēram, .strm saitēm.",
+	"settings.libraryFolders.lookOnlyOneFile": "Lai netiktu aizstāts tikai viens fails, tā vietā nosaukuma lapā izmantojiet {label}.",
 	"settings.libraryFolders.lookOnlyState": "Tikai skatīt",
 	"settings.libraryFolders.flat": "Filmas ir faili tieši šajā mapē",
 	"settings.libraryFolders.flatHint": "Ieslēdz, ja tavas filmas te ir kā faili bez atsevišķas mapes. Jaunās filmas arī tiks saglabātas šeit kā faili. Šīs izmaiņas nekad nepārvieto nevienu failu.",
