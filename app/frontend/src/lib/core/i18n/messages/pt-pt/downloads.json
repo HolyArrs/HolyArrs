@@ -1376,8 +1376,19 @@
 	"downloads.pr.traits.plays_on": "Precisa de conversão nos seus dispositivos",
 	"downloads.group.tip": "A partilhar em {n} trackers",
 	"downloads.group.trackers": "Trackers ({n})",
-	"downloads.rm.twinsStay": "Os ficheiros ficam enquanto {n} outras cópias os usarem.",
+	"downloads.rm.twinsStay.few": "Os ficheiros ficam enquanto {n} outras cópias os usarem.",
+	"downloads.rm.twinsStay.many": "Os ficheiros ficam enquanto {n} outras cópias os usarem.",
+	"downloads.rm.twinsStay.one": "Os ficheiros ficam enquanto {n} outra cópia os usar.",
+	"downloads.rm.twinsStay.other": "Os ficheiros ficam enquanto {n} outras cópias os usarem.",
+	"downloads.rm.twinsStay.two": "Os ficheiros ficam enquanto {n} outras cópias os usarem.",
+	"downloads.rm.twinsStay.zero": "Os ficheiros ficam enquanto {n} outras cópias os usarem.",
+	"downloads.rm.copyOn": "Remover a cópia em {tracker}?",
 	"downloads.rm.removeAllCopies": "Remover as {n} cópias",
 	"downloads.rm.filesKept": "Ficheiros mantidos",
-	"downloads.rm.filesKeptBody": "{n} outras cópias ainda os partilham."
+	"downloads.rm.filesKeptBody.few": "{n} outras cópias ainda os partilham.",
+	"downloads.rm.filesKeptBody.many": "{n} outras cópias ainda os partilham.",
+	"downloads.rm.filesKeptBody.one": "{n} outra cópia ainda os partilha.",
+	"downloads.rm.filesKeptBody.other": "{n} outras cópias ainda os partilham.",
+	"downloads.rm.filesKeptBody.two": "{n} outras cópias ainda os partilham.",
+	"downloads.rm.filesKeptBody.zero": "{n} outras cópias ainda os partilham."
 }

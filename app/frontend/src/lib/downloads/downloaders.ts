@@ -487,9 +487,15 @@ export function removeFilesWords(all: Pick<DownloadRow, 'path' | 'downloader' | 
 	return [deleteWords(rows), kept].filter(Boolean).join(' ');
 }
 
-/** Whether the Remove button says it deletes files: the choice is on and at least one row's files do not stay. */
-export function removeDeletesFiles(on: boolean, rows: Pick<DownloadRow, 'files_stay'>[]): boolean {
-	return on && rows.some((r) => !r.files_stay);
+/** Whether the Remove button says it deletes files: the choice is on, other copies do not share them, and at least one row's files do not stay. */
+export function removeDeletesFiles(on: boolean, rows: Pick<DownloadRow, 'files_stay'>[], shared = false): boolean {
+	return on && !shared && rows.some((r) => !r.files_stay);
+}
+
+/** The Remove dialog's title; one copy whose files other copies share names its tracker. */
+export function removeTitle(rows: Pick<DownloadRow, 'tracker'>[], shared = false): string {
+	if (rows.length > 1) return t('downloads.page.removeN', { count: rows.length });
+	return shared && rows[0]?.tracker ? t('downloads.rm.copyOn', { tracker: rows[0].tracker }) : t('downloads.page.removeOne');
 }
 
 /** The rows Remove sends: torrents HolyArrs did not send stay unless the user has the settings permission. */

@@ -1376,8 +1376,19 @@
 	"downloads.pr.traits.plays_on": "Χρειάζεται μετατροπή στις συσκευές σας",
 	"downloads.group.tip": "Διαμοιράζεται σε {n} trackers",
 	"downloads.group.trackers": "Trackers ({n})",
-	"downloads.rm.twinsStay": "Τα αρχεία μένουν όσο τα χρησιμοποιούν {n} άλλα αντίγραφα.",
+	"downloads.rm.twinsStay.few": "Τα αρχεία μένουν όσο τα χρησιμοποιούν {n} άλλα αντίγραφα.",
+	"downloads.rm.twinsStay.many": "Τα αρχεία μένουν όσο τα χρησιμοποιούν {n} άλλα αντίγραφα.",
+	"downloads.rm.twinsStay.one": "Τα αρχεία μένουν όσο τα χρησιμοποιεί {n} άλλο αντίγραφο.",
+	"downloads.rm.twinsStay.other": "Τα αρχεία μένουν όσο τα χρησιμοποιούν {n} άλλα αντίγραφα.",
+	"downloads.rm.twinsStay.two": "Τα αρχεία μένουν όσο τα χρησιμοποιούν {n} άλλα αντίγραφα.",
+	"downloads.rm.twinsStay.zero": "Τα αρχεία μένουν όσο τα χρησιμοποιούν {n} άλλα αντίγραφα.",
+	"downloads.rm.copyOn": "Να αφαιρεθεί το αντίγραφο στο {tracker};",
 	"downloads.rm.removeAllCopies": "Αφαίρεση και των {n} αντιγράφων",
 	"downloads.rm.filesKept": "Τα αρχεία κρατήθηκαν",
-	"downloads.rm.filesKeptBody": "{n} άλλα αντίγραφα τα διαμοιράζουν ακόμα."
+	"downloads.rm.filesKeptBody.few": "{n} άλλα αντίγραφα τα διαμοιράζουν ακόμα.",
+	"downloads.rm.filesKeptBody.many": "{n} άλλα αντίγραφα τα διαμοιράζουν ακόμα.",
+	"downloads.rm.filesKeptBody.one": "{n} άλλο αντίγραφο τα διαμοιράζει ακόμα.",
+	"downloads.rm.filesKeptBody.other": "{n} άλλα αντίγραφα τα διαμοιράζουν ακόμα.",
+	"downloads.rm.filesKeptBody.two": "{n} άλλα αντίγραφα τα διαμοιράζουν ακόμα.",
+	"downloads.rm.filesKeptBody.zero": "{n} άλλα αντίγραφα τα διαμοιράζουν ακόμα."
 }

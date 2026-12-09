@@ -1376,8 +1376,19 @@
 	"downloads.pr.traits.plays_on": "Zure gailuetan bihurtu behar da",
 	"downloads.group.tip": "{n} trackerretan partekatzen",
 	"downloads.group.trackers": "Trackerrak ({n})",
-	"downloads.rm.twinsStay": "Fitxategiak geratuko dira beste {n} kopiak erabiltzen dituzten bitartean.",
+	"downloads.rm.twinsStay.few": "Fitxategiak geratuko dira beste {n} kopiak erabiltzen dituzten bitartean.",
+	"downloads.rm.twinsStay.many": "Fitxategiak geratuko dira beste {n} kopiak erabiltzen dituzten bitartean.",
+	"downloads.rm.twinsStay.one": "Fitxategiak geratuko dira beste {n} kopiak erabiltzen dituen bitartean.",
+	"downloads.rm.twinsStay.other": "Fitxategiak geratuko dira beste {n} kopiak erabiltzen dituzten bitartean.",
+	"downloads.rm.twinsStay.two": "Fitxategiak geratuko dira beste {n} kopiak erabiltzen dituzten bitartean.",
+	"downloads.rm.twinsStay.zero": "Fitxategiak geratuko dira beste {n} kopiak erabiltzen dituzten bitartean.",
+	"downloads.rm.copyOn": "Kendu {tracker} guneko kopia?",
 	"downloads.rm.removeAllCopies": "Kendu {n} kopiak",
 	"downloads.rm.filesKept": "Fitxategiak gorde dira",
-	"downloads.rm.filesKeptBody": "Beste {n} kopiak oraindik partekatzen dituzte."
+	"downloads.rm.filesKeptBody.few": "Beste {n} kopiak oraindik partekatzen dituzte.",
+	"downloads.rm.filesKeptBody.many": "Beste {n} kopiak oraindik partekatzen dituzte.",
+	"downloads.rm.filesKeptBody.one": "Beste {n} kopiak oraindik partekatzen ditu.",
+	"downloads.rm.filesKeptBody.other": "Beste {n} kopiak oraindik partekatzen dituzte.",
+	"downloads.rm.filesKeptBody.two": "Beste {n} kopiak oraindik partekatzen dituzte.",
+	"downloads.rm.filesKeptBody.zero": "Beste {n} kopiak oraindik partekatzen dituzte."
 }

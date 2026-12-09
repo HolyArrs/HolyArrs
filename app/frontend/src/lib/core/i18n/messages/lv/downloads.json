@@ -1376,8 +1376,19 @@
 	"downloads.pr.traits.plays_on": "Jūsu ierīcēs jāpārveido",
 	"downloads.group.tip": "Kopīgo {n} trakeros",
 	"downloads.group.trackers": "Trakeri ({n})",
-	"downloads.rm.twinsStay": "Faili paliek, kamēr tos izmanto vēl {n} kopijas.",
+	"downloads.rm.twinsStay.few": "Faili paliek, kamēr tos izmanto vēl {n} kopijas.",
+	"downloads.rm.twinsStay.many": "Faili paliek, kamēr tos izmanto vēl {n} kopijas.",
+	"downloads.rm.twinsStay.one": "Faili paliek, kamēr tos izmanto vēl {n} kopija.",
+	"downloads.rm.twinsStay.other": "Faili paliek, kamēr tos izmanto vēl {n} kopijas.",
+	"downloads.rm.twinsStay.two": "Faili paliek, kamēr tos izmanto vēl {n} kopijas.",
+	"downloads.rm.twinsStay.zero": "Faili paliek, kamēr tos izmanto vēl {n} kopiju.",
+	"downloads.rm.copyOn": "Noņemt kopiju vietnē {tracker}?",
 	"downloads.rm.removeAllCopies": "Noņemt visas kopijas ({n})",
 	"downloads.rm.filesKept": "Faili paturēti",
-	"downloads.rm.filesKeptBody": "Vēl {n} kopijas tos kopīgo."
+	"downloads.rm.filesKeptBody.few": "Vēl {n} kopijas tos kopīgo.",
+	"downloads.rm.filesKeptBody.many": "Vēl {n} kopijas tos kopīgo.",
+	"downloads.rm.filesKeptBody.one": "Vēl {n} kopija tos kopīgo.",
+	"downloads.rm.filesKeptBody.other": "Vēl {n} kopijas tos kopīgo.",
+	"downloads.rm.filesKeptBody.two": "Vēl {n} kopijas tos kopīgo.",
+	"downloads.rm.filesKeptBody.zero": "Vēl {n} kopiju tos kopīgo."
 }

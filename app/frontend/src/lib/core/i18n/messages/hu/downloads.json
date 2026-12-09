@@ -1376,8 +1376,19 @@
 	"downloads.pr.traits.plays_on": "Át kell alakítani az eszközeiden",
 	"downloads.group.tip": "{n} trackeren megosztva",
 	"downloads.group.trackers": "Trackerek ({n})",
-	"downloads.rm.twinsStay": "A fájlok maradnak, amíg {n} másik példány használja őket.",
+	"downloads.rm.twinsStay.few": "A fájlok maradnak, amíg {n} másik példány használja őket.",
+	"downloads.rm.twinsStay.many": "A fájlok maradnak, amíg {n} másik példány használja őket.",
+	"downloads.rm.twinsStay.one": "A fájlok maradnak, amíg {n} másik példány használja őket.",
+	"downloads.rm.twinsStay.other": "A fájlok maradnak, amíg {n} másik példány használja őket.",
+	"downloads.rm.twinsStay.two": "A fájlok maradnak, amíg {n} másik példány használja őket.",
+	"downloads.rm.twinsStay.zero": "A fájlok maradnak, amíg {n} másik példány használja őket.",
+	"downloads.rm.copyOn": "Eltávolítja a példányt innen: {tracker}?",
 	"downloads.rm.removeAllCopies": "Mind a {n} példány eltávolítása",
 	"downloads.rm.filesKept": "Fájlok megtartva",
-	"downloads.rm.filesKeptBody": "{n} másik példány még megosztja őket."
+	"downloads.rm.filesKeptBody.few": "{n} másik példány még megosztja őket.",
+	"downloads.rm.filesKeptBody.many": "{n} másik példány még megosztja őket.",
+	"downloads.rm.filesKeptBody.one": "{n} másik példány még megosztja őket.",
+	"downloads.rm.filesKeptBody.other": "{n} másik példány még megosztja őket.",
+	"downloads.rm.filesKeptBody.two": "{n} másik példány még megosztja őket.",
+	"downloads.rm.filesKeptBody.zero": "{n} másik példány még megosztja őket."
 }

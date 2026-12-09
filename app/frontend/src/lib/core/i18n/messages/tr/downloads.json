@@ -1376,8 +1376,19 @@
 	"downloads.pr.traits.plays_on": "Cihazlarınızda dönüştürme gerekir",
 	"downloads.group.tip": "{n} izleyicide paylaşılıyor",
 	"downloads.group.trackers": "İzleyiciler ({n})",
-	"downloads.rm.twinsStay": "Dosyalar, {n} diğer kopya kullandıkça kalır.",
+	"downloads.rm.twinsStay.few": "Dosyalar, {n} diğer kopya kullandıkça kalır.",
+	"downloads.rm.twinsStay.many": "Dosyalar, {n} diğer kopya kullandıkça kalır.",
+	"downloads.rm.twinsStay.one": "Dosyalar, {n} diğer kopya kullandıkça kalır.",
+	"downloads.rm.twinsStay.other": "Dosyalar, {n} diğer kopya kullandıkça kalır.",
+	"downloads.rm.twinsStay.two": "Dosyalar, {n} diğer kopya kullandıkça kalır.",
+	"downloads.rm.twinsStay.zero": "Dosyalar, {n} diğer kopya kullandıkça kalır.",
+	"downloads.rm.copyOn": "{tracker} üzerindeki kopya kaldırılsın mı?",
 	"downloads.rm.removeAllCopies": "{n} kopyanın hepsini kaldır",
 	"downloads.rm.filesKept": "Dosyalar tutuldu",
-	"downloads.rm.filesKeptBody": "{n} diğer kopya hâlâ paylaşıyor."
+	"downloads.rm.filesKeptBody.few": "{n} diğer kopya hâlâ paylaşıyor.",
+	"downloads.rm.filesKeptBody.many": "{n} diğer kopya hâlâ paylaşıyor.",
+	"downloads.rm.filesKeptBody.one": "{n} diğer kopya hâlâ paylaşıyor.",
+	"downloads.rm.filesKeptBody.other": "{n} diğer kopya hâlâ paylaşıyor.",
+	"downloads.rm.filesKeptBody.two": "{n} diğer kopya hâlâ paylaşıyor.",
+	"downloads.rm.filesKeptBody.zero": "{n} diğer kopya hâlâ paylaşıyor."
 }

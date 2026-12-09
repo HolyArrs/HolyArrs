@@ -1376,8 +1376,19 @@
 	"downloads.pr.traits.plays_on": "Perlu dikonversi di perangkat Anda",
 	"downloads.group.tip": "Seeding di {n} tracker",
 	"downloads.group.trackers": "Tracker ({n})",
-	"downloads.rm.twinsStay": "File tetap ada selama {n} salinan lain masih memakainya.",
+	"downloads.rm.twinsStay.few": "File tetap ada selama {n} salinan lain masih memakainya.",
+	"downloads.rm.twinsStay.many": "File tetap ada selama {n} salinan lain masih memakainya.",
+	"downloads.rm.twinsStay.one": "File tetap ada selama {n} salinan lain masih memakainya.",
+	"downloads.rm.twinsStay.other": "File tetap ada selama {n} salinan lain masih memakainya.",
+	"downloads.rm.twinsStay.two": "File tetap ada selama {n} salinan lain masih memakainya.",
+	"downloads.rm.twinsStay.zero": "File tetap ada selama {n} salinan lain masih memakainya.",
+	"downloads.rm.copyOn": "Hapus salinan di {tracker}?",
 	"downloads.rm.removeAllCopies": "Hapus semua {n} salinan",
 	"downloads.rm.filesKept": "File disimpan",
-	"downloads.rm.filesKeptBody": "{n} salinan lain masih men-seed-nya."
+	"downloads.rm.filesKeptBody.few": "{n} salinan lain masih men-seed-nya.",
+	"downloads.rm.filesKeptBody.many": "{n} salinan lain masih men-seed-nya.",
+	"downloads.rm.filesKeptBody.one": "{n} salinan lain masih men-seed-nya.",
+	"downloads.rm.filesKeptBody.other": "{n} salinan lain masih men-seed-nya.",
+	"downloads.rm.filesKeptBody.two": "{n} salinan lain masih men-seed-nya.",
+	"downloads.rm.filesKeptBody.zero": "{n} salinan lain masih men-seed-nya."
 }

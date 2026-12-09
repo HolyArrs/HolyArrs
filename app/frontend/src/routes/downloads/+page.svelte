@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { ask } from '#lib/ui/ask.svelte.ts';
-	import { t } from '#lib/core/i18n/i18n.svelte.ts';
+	import { t, tn } from '#lib/core/i18n/i18n.svelte.ts';
 	import { libraryBrief } from '#lib/mediafiles/index.ts';
-	import { decisionName, manyWords, removeBody, removeFilesWords, removeDeletesFiles, doneLine, doneInLibrary, finishedOwn, removeStart, rowName, rowPath, type DownloaderSettings, type DownloaderView, type RemoveChoice, applyPatch, fromAnswer, isDl, mergeClient, wentStale, type Sync, dlPush, decisions, refreshDecisions, DlSections, ConfirmMatch, byDownload, AddTorrents, SteerSheet, BULK_DONE, byClient, type BulkAction, showsReview, mayRemove } from '#lib/downloads/index.ts';
+	import { decisionName, manyWords, removeBody, removeFilesWords, removeDeletesFiles, removeTitle, doneLine, doneInLibrary, finishedOwn, removeStart, rowName, rowPath, type DownloaderSettings, type DownloaderView, type RemoveChoice, applyPatch, fromAnswer, isDl, mergeClient, wentStale, type Sync, dlPush, decisions, refreshDecisions, DlSections, ConfirmMatch, byDownload, AddTorrents, SteerSheet, BULK_DONE, byClient, type BulkAction, showsReview, mayRemove } from '#lib/downloads/index.ts';
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import { to } from '#lib/core/paths.ts';
@@ -385,6 +385,8 @@
 		const ids = new Set(targets.map((r) => r.id));
 		return keys.size ? rows.filter((r) => r.group && keys.has(`${r.downloader_id}|${r.group}`) && !ids.has(r.id) && mayRemove(r)) : [];
 	});
+	// One copy whose files other copies still use: Remove keeps the files.
+	const shared = $derived(targets.length === 1 && twinsLeft.length > 0);
 	function removeAllCopies() {
 		targets = [...targets, ...twinsLeft];
 	}
@@ -441,7 +443,7 @@
 				const searching = one && choice.turn_down && choice.search_again;
 				toasts.push(list.length > 1 ? t('downloads.page.nRemoved', { count: list.length }) : t('downloads.page.removed'), 'ok', searching ? { body: t('downloads.page.nextRelease') } : {});
 				if (notes.length) toasts.push(t('downloads.rm.clientRefused'), 'fail', { body: notes.join(' · ') });
-				if (kept || left) toasts.push(t('downloads.rm.filesKept'), 'info', { body: t('downloads.rm.filesKeptBody', { n: left || kept }) });
+				if (kept || left) toasts.push(t('downloads.rm.filesKept'), 'info', { body: tn('downloads.rm.filesKeptBody', left || kept) });
 			}
 			await load();
 		} finally {
@@ -637,7 +639,7 @@
 <SteerSheet bind:open={steerOpen} mode={steerMode} rows={steerRows} ondone={() => void load()} />
 <AddTorrents bind:open={addOpen} clients={torrentClients} ondone={() => void load()} />
 
-<Sheet bind:open={removeOpen} title={targets.length > 1 ? t('downloads.page.removeN', { count: targets.length }) : t('downloads.page.removeOne')} size="sm">
+<Sheet bind:open={removeOpen} title={removeTitle(targets, shared)} size="sm">
 	{#if targets.length}
 		<form id="remove-form" onsubmit={remove} data-testid="dl-remove-form">
 			{#if target}
@@ -650,11 +652,11 @@
 			{#if !targets.every((r) => r.downloader_gone)}
 			<label class="checkline">
 				<input type="checkbox" bind:checked={choice.delete_files} data-testid="dl-remove-files" />
-				<span><b>{t('downloads.page.alsoDelete')}</b><br /><span class="hint" data-testid="dl-remove-files-hint">{choice.delete_files ? removeFilesWords(targets) + (targets.some((r) => doneInLibrary(r)) ? ' ' + t('downloads.rm.libraryStays') : '') : t('downloads.page.offKeeps', { name: target?.downloader || t('downloads.rm.theDownloader') })}</span></span>
+				<span><b>{t('downloads.page.alsoDelete')}</b><br /><span class="hint" data-testid="dl-remove-files-hint">{choice.delete_files ? (shared ? '' : removeFilesWords(targets) + (targets.some((r) => doneInLibrary(r)) ? ' ' + t('downloads.rm.libraryStays') : '')) : t('downloads.page.offKeeps', { name: target?.downloader || t('downloads.rm.theDownloader') })}</span></span>
 			</label>
 			{/if}
 			{#if choice.delete_files && twinsLeft.length}
-			<p class="hint" data-testid="dl-remove-twins">{t('downloads.rm.twinsStay', { n: twinsLeft.length })}</p>
+			<p class="hint" data-testid="dl-remove-twins">{tn('downloads.rm.twinsStay', twinsLeft.length)}</p>
 			<div><Button onclick={removeAllCopies} data-testid="dl-remove-all-copies">{t('downloads.rm.removeAllCopies', { n: twinsLeft.length + targets.length })}</Button></div>
 			{/if}
 			{#if target && !target.client_item && !doneInLibrary(target)}
@@ -674,7 +676,7 @@
 	{#snippet footer()}
 		{@const n = targets.length - blocked.length}
 		<Button variant="plain" onclick={() => (removeOpen = false)}>{t('downloads.sel.cancel')}</Button>
-		<Button variant="destructive" type="submit" form="remove-form" busy={removeBusy} disabled={removeBusy || n === 0} data-testid="dl-remove-confirm">{n > 1 ? t('downloads.page.removeCount', { count: n }) : t('downloads.act.remove')}{removeDeletesFiles(choice.delete_files, targets.filter((r) => !blocked.includes(r))) ? t('downloads.page.andDeleteFiles') : ''}</Button>
+		<Button variant="destructive" type="submit" form="remove-form" busy={removeBusy} disabled={removeBusy || n === 0} data-testid="dl-remove-confirm">{n > 1 ? t('downloads.page.removeCount', { count: n }) : t('downloads.act.remove')}{removeDeletesFiles(choice.delete_files, targets.filter((r) => !blocked.includes(r)), shared) ? t('downloads.page.andDeleteFiles') : ''}</Button>
 	{/snippet}
 </Sheet>
 

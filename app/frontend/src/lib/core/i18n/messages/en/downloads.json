@@ -1376,8 +1376,19 @@
 	"downloads.pr.traits.plays_on": "Needs converting on your devices",
 	"downloads.group.tip": "Seeding on {n} trackers",
 	"downloads.group.trackers": "Trackers ({n})",
-	"downloads.rm.twinsStay": "Files stay while {n} other copies still use them.",
+	"downloads.rm.twinsStay.few": "Files stay while {n} other copies still use them.",
+	"downloads.rm.twinsStay.many": "Files stay while {n} other copies still use them.",
+	"downloads.rm.twinsStay.one": "Files stay while {n} other copy still uses them.",
+	"downloads.rm.twinsStay.other": "Files stay while {n} other copies still use them.",
+	"downloads.rm.twinsStay.two": "Files stay while {n} other copies still use them.",
+	"downloads.rm.twinsStay.zero": "Files stay while {n} other copies still use them.",
+	"downloads.rm.copyOn": "Remove the copy on {tracker}?",
 	"downloads.rm.removeAllCopies": "Remove all {n} copies",
 	"downloads.rm.filesKept": "Files kept",
-	"downloads.rm.filesKeptBody": "{n} other copies still seed them."
+	"downloads.rm.filesKeptBody.few": "{n} other copies still seed them.",
+	"downloads.rm.filesKeptBody.many": "{n} other copies still seed them.",
+	"downloads.rm.filesKeptBody.one": "{n} other copy still seeds them.",
+	"downloads.rm.filesKeptBody.other": "{n} other copies still seed them.",
+	"downloads.rm.filesKeptBody.two": "{n} other copies still seed them.",
+	"downloads.rm.filesKeptBody.zero": "{n} other copies still seed them."
 }

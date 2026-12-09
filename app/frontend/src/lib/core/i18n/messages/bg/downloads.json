@@ -1376,8 +1376,19 @@
 	"downloads.pr.traits.plays_on": "Трябва преобразуване на вашите устройства",
 	"downloads.group.tip": "Споделя се в {n} тракера",
 	"downloads.group.trackers": "Тракери ({n})",
-	"downloads.rm.twinsStay": "Файловете остават, докато {n} други копия ги ползват.",
+	"downloads.rm.twinsStay.few": "Файловете остават, докато {n} други копия ги ползват.",
+	"downloads.rm.twinsStay.many": "Файловете остават, докато {n} други копия ги ползват.",
+	"downloads.rm.twinsStay.one": "Файловете остават, докато {n} друго копие ги ползва.",
+	"downloads.rm.twinsStay.other": "Файловете остават, докато {n} други копия ги ползват.",
+	"downloads.rm.twinsStay.two": "Файловете остават, докато {n} други копия ги ползват.",
+	"downloads.rm.twinsStay.zero": "Файловете остават, докато {n} други копия ги ползват.",
+	"downloads.rm.copyOn": "Да се премахне ли копието в {tracker}?",
 	"downloads.rm.removeAllCopies": "Премахни всички {n} копия",
 	"downloads.rm.filesKept": "Файловете са запазени",
-	"downloads.rm.filesKeptBody": "{n} други копия още ги споделят."
+	"downloads.rm.filesKeptBody.few": "{n} други копия още ги споделят.",
+	"downloads.rm.filesKeptBody.many": "{n} други копия още ги споделят.",
+	"downloads.rm.filesKeptBody.one": "{n} друго копие още ги споделя.",
+	"downloads.rm.filesKeptBody.other": "{n} други копия още ги споделят.",
+	"downloads.rm.filesKeptBody.two": "{n} други копия още ги споделят.",
+	"downloads.rm.filesKeptBody.zero": "{n} други копия още ги споделят."
 }

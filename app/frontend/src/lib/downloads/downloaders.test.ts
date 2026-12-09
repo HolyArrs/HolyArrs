@@ -1,5 +1,5 @@
 import { decisionName, doneInLibrary, doneLine, groupDecisions, manyWords, phaseTone, removeBody, removeFilesWords, removeStart, rowName, split, whyWords } from './downloaders.ts';
-import { removeDeletesFiles, removeSent, samePathPair, seedingBody, seedingFields, deadRuleOn, downloadTone, emptyForm, formBody, formFrom, healthLabel, healthTone, pendingAttempts, percent, timeLeft, type DownloaderAttempt, type DownloaderView } from './downloaders.ts';
+import { removeDeletesFiles, removeTitle, removeSent, samePathPair, seedingBody, seedingFields, deadRuleOn, downloadTone, emptyForm, formBody, formFrom, healthLabel, healthTone, pendingAttempts, percent, timeLeft, type DownloaderAttempt, type DownloaderView } from './downloaders.ts';
 import { describe, expect, it } from 'vitest';
 import { type Decision, type DownloadRow } from '../core/types.ts';
 
@@ -359,6 +359,15 @@ describe('the Remove button with Also delete files', () => {
 		expect(removeDeletesFiles(true, [{ files_stay: true }, { files_stay: false }])).toBe(true);
 		expect(removeDeletesFiles(true, [{}])).toBe(true);
 		expect(removeDeletesFiles(false, [{}])).toBe(false);
+	});
+	it('stays plain Remove for one copy whose files other copies share', () => {
+		expect(removeDeletesFiles(true, [{}], true)).toBe(false);
+	});
+	it('names the tracker in the title only for one shared copy', () => {
+		expect(removeTitle([{ tracker: 'alpha' }], true)).toBe('Remove the copy on alpha?');
+		expect(removeTitle([{ tracker: 'alpha' }])).toBe('Remove this download?');
+		expect(removeTitle([{}], true)).toBe('Remove this download?');
+		expect(removeTitle([{ tracker: 'a' }, { tracker: 'b' }], true)).toBe('Remove 2 downloads?');
 	});
 	it('does not say delete files when only blocked outside rows would lose files', () => {
 		const rows = [{ outside: true, files_stay: false }, { outside: false, files_stay: true }];

@@ -1376,8 +1376,19 @@
 	"downloads.pr.traits.plays_on": "お使いのデバイスでは変換が必要",
 	"downloads.group.tip": "{n} 個のトラッカーでシード中",
 	"downloads.group.trackers": "トラッカー ({n})",
-	"downloads.rm.twinsStay": "ほかの {n} 件のコピーが使う間、ファイルは残ります。",
+	"downloads.rm.twinsStay.few": "ほかの {n} 件のコピーが使う間、ファイルは残ります。",
+	"downloads.rm.twinsStay.many": "ほかの {n} 件のコピーが使う間、ファイルは残ります。",
+	"downloads.rm.twinsStay.one": "ほかの {n} 件のコピーが使う間、ファイルは残ります。",
+	"downloads.rm.twinsStay.other": "ほかの {n} 件のコピーが使う間、ファイルは残ります。",
+	"downloads.rm.twinsStay.two": "ほかの {n} 件のコピーが使う間、ファイルは残ります。",
+	"downloads.rm.twinsStay.zero": "ほかの {n} 件のコピーが使う間、ファイルは残ります。",
+	"downloads.rm.copyOn": "{tracker} のコピーを削除しますか?",
 	"downloads.rm.removeAllCopies": "{n} 件すべて削除",
 	"downloads.rm.filesKept": "ファイルを残しました",
-	"downloads.rm.filesKeptBody": "ほかの {n} 件のコピーがまだシードしています。"
+	"downloads.rm.filesKeptBody.few": "ほかの {n} 件のコピーがまだシードしています。",
+	"downloads.rm.filesKeptBody.many": "ほかの {n} 件のコピーがまだシードしています。",
+	"downloads.rm.filesKeptBody.one": "ほかの {n} 件のコピーがまだシードしています。",
+	"downloads.rm.filesKeptBody.other": "ほかの {n} 件のコピーがまだシードしています。",
+	"downloads.rm.filesKeptBody.two": "ほかの {n} 件のコピーがまだシードしています。",
+	"downloads.rm.filesKeptBody.zero": "ほかの {n} 件のコピーがまだシードしています。"
 }

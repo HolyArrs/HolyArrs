@@ -1376,8 +1376,19 @@
 	"downloads.pr.traits.plays_on": "需要在你的裝置上轉碼",
 	"downloads.group.tip": "正在 {n} 個 Tracker 上做種",
 	"downloads.group.trackers": "Tracker（{n}）",
-	"downloads.rm.twinsStay": "還有 {n} 個副本在使用，檔案會保留。",
+	"downloads.rm.twinsStay.few": "還有 {n} 個副本在使用，檔案會保留。",
+	"downloads.rm.twinsStay.many": "還有 {n} 個副本在使用，檔案會保留。",
+	"downloads.rm.twinsStay.one": "還有 {n} 個副本在使用，檔案會保留。",
+	"downloads.rm.twinsStay.other": "還有 {n} 個副本在使用，檔案會保留。",
+	"downloads.rm.twinsStay.two": "還有 {n} 個副本在使用，檔案會保留。",
+	"downloads.rm.twinsStay.zero": "還有 {n} 個副本在使用，檔案會保留。",
+	"downloads.rm.copyOn": "移除 {tracker} 上的副本？",
 	"downloads.rm.removeAllCopies": "移除全部 {n} 個副本",
 	"downloads.rm.filesKept": "已保留檔案",
-	"downloads.rm.filesKeptBody": "還有 {n} 個副本在做種。"
+	"downloads.rm.filesKeptBody.few": "還有 {n} 個副本在做種。",
+	"downloads.rm.filesKeptBody.many": "還有 {n} 個副本在做種。",
+	"downloads.rm.filesKeptBody.one": "還有 {n} 個副本在做種。",
+	"downloads.rm.filesKeptBody.other": "還有 {n} 個副本在做種。",
+	"downloads.rm.filesKeptBody.two": "還有 {n} 個副本在做種。",
+	"downloads.rm.filesKeptBody.zero": "還有 {n} 個副本在做種。"
 }

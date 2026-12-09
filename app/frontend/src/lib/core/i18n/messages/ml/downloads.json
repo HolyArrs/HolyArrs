@@ -1376,8 +1376,19 @@
 	"downloads.pr.traits.plays_on": "നിങ്ങളുടെ ഉപകരണങ്ങളിൽ കൺവേർട്ട് ചെയ്യണം",
 	"downloads.group.tip": "{n} ട്രാക്കറുകളിൽ സീഡ് ചെയ്യുന്നു",
 	"downloads.group.trackers": "ട്രാക്കറുകൾ ({n})",
-	"downloads.rm.twinsStay": "മറ്റ് {n} പകർപ്പുകൾ ഉപയോഗിക്കുന്നിടത്തോളം ഫയലുകൾ നിലനിൽക്കും.",
+	"downloads.rm.twinsStay.few": "മറ്റ് {n} പകർപ്പുകൾ ഉപയോഗിക്കുന്നിടത്തോളം ഫയലുകൾ നിലനിൽക്കും.",
+	"downloads.rm.twinsStay.many": "മറ്റ് {n} പകർപ്പുകൾ ഉപയോഗിക്കുന്നിടത്തോളം ഫയലുകൾ നിലനിൽക്കും.",
+	"downloads.rm.twinsStay.one": "മറ്റ് {n} പകർപ്പ് ഉപയോഗിക്കുന്നിടത്തോളം ഫയലുകൾ നിലനിൽക്കും.",
+	"downloads.rm.twinsStay.other": "മറ്റ് {n} പകർപ്പുകൾ ഉപയോഗിക്കുന്നിടത്തോളം ഫയലുകൾ നിലനിൽക്കും.",
+	"downloads.rm.twinsStay.two": "മറ്റ് {n} പകർപ്പുകൾ ഉപയോഗിക്കുന്നിടത്തോളം ഫയലുകൾ നിലനിൽക്കും.",
+	"downloads.rm.twinsStay.zero": "മറ്റ് {n} പകർപ്പുകൾ ഉപയോഗിക്കുന്നിടത്തോളം ഫയലുകൾ നിലനിൽക്കും.",
+	"downloads.rm.copyOn": "{tracker}-ലെ പകർപ്പ് നീക്കം ചെയ്യണോ?",
 	"downloads.rm.removeAllCopies": "എല്ലാ {n} പകർപ്പുകളും നീക്കുക",
 	"downloads.rm.filesKept": "ഫയലുകൾ സൂക്ഷിച്ചു",
-	"downloads.rm.filesKeptBody": "മറ്റ് {n} പകർപ്പുകൾ ഇപ്പോഴും സീഡ് ചെയ്യുന്നു."
+	"downloads.rm.filesKeptBody.few": "മറ്റ് {n} പകർപ്പുകൾ ഇപ്പോഴും സീഡ് ചെയ്യുന്നു.",
+	"downloads.rm.filesKeptBody.many": "മറ്റ് {n} പകർപ്പുകൾ ഇപ്പോഴും സീഡ് ചെയ്യുന്നു.",
+	"downloads.rm.filesKeptBody.one": "മറ്റ് {n} പകർപ്പ് ഇപ്പോഴും സീഡ് ചെയ്യുന്നു.",
+	"downloads.rm.filesKeptBody.other": "മറ്റ് {n} പകർപ്പുകൾ ഇപ്പോഴും സീഡ് ചെയ്യുന്നു.",
+	"downloads.rm.filesKeptBody.two": "മറ്റ് {n} പകർപ്പുകൾ ഇപ്പോഴും സീഡ് ചെയ്യുന്നു.",
+	"downloads.rm.filesKeptBody.zero": "മറ്റ് {n} പകർപ്പുകൾ ഇപ്പോഴും സീഡ് ചെയ്യുന്നു."
 }

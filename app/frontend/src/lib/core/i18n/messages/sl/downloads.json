@@ -1376,8 +1376,19 @@
 	"downloads.pr.traits.plays_on": "Na tvojih napravah potrebuje pretvorbo",
 	"downloads.group.tip": "Deli se na {n} sledilnikih",
 	"downloads.group.trackers": "Sledilniki ({n})",
-	"downloads.rm.twinsStay": "Datoteke ostanejo, dokler jih uporablja še {n} kopij.",
+	"downloads.rm.twinsStay.few": "Datoteke ostanejo, dokler jih uporabljajo še {n} kopije.",
+	"downloads.rm.twinsStay.many": "Datoteke ostanejo, dokler jih uporablja še {n} kopij.",
+	"downloads.rm.twinsStay.one": "Datoteke ostanejo, dokler jih uporablja še {n} kopija.",
+	"downloads.rm.twinsStay.other": "Datoteke ostanejo, dokler jih uporablja še {n} kopij.",
+	"downloads.rm.twinsStay.two": "Datoteke ostanejo, dokler jih uporabljata še {n} kopiji.",
+	"downloads.rm.twinsStay.zero": "Datoteke ostanejo, dokler jih uporablja še {n} kopij.",
+	"downloads.rm.copyOn": "Odstranim kopijo na {tracker}?",
 	"downloads.rm.removeAllCopies": "Odstrani vse kopije ({n})",
 	"downloads.rm.filesKept": "Datoteke ohranjene",
-	"downloads.rm.filesKeptBody": "Še {n} kopij jih deli."
+	"downloads.rm.filesKeptBody.few": "Še {n} kopije jih delijo.",
+	"downloads.rm.filesKeptBody.many": "Še {n} kopij jih deli.",
+	"downloads.rm.filesKeptBody.one": "Še {n} kopija jih deli.",
+	"downloads.rm.filesKeptBody.other": "Še {n} kopij jih deli.",
+	"downloads.rm.filesKeptBody.two": "Še {n} kopiji jih delita.",
+	"downloads.rm.filesKeptBody.zero": "Še {n} kopij jih deli."
 }

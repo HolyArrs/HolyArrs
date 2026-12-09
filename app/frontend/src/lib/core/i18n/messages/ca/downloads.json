@@ -1376,8 +1376,19 @@
 	"downloads.pr.traits.plays_on": "Cal convertir-lo als teus dispositius",
 	"downloads.group.tip": "Compartint a {n} trackers",
 	"downloads.group.trackers": "Trackers ({n})",
-	"downloads.rm.twinsStay": "Els fitxers es queden mentre {n} còpies més els facin servir.",
+	"downloads.rm.twinsStay.few": "Els fitxers es queden mentre {n} còpies més els facin servir.",
+	"downloads.rm.twinsStay.many": "Els fitxers es queden mentre {n} còpies més els facin servir.",
+	"downloads.rm.twinsStay.one": "Els fitxers es queden mentre {n} còpia més els faci servir.",
+	"downloads.rm.twinsStay.other": "Els fitxers es queden mentre {n} còpies més els facin servir.",
+	"downloads.rm.twinsStay.two": "Els fitxers es queden mentre {n} còpies més els facin servir.",
+	"downloads.rm.twinsStay.zero": "Els fitxers es queden mentre {n} còpies més els facin servir.",
+	"downloads.rm.copyOn": "Eliminar la còpia a {tracker}?",
 	"downloads.rm.removeAllCopies": "Elimina totes les còpies ({n})",
 	"downloads.rm.filesKept": "Fitxers conservats",
-	"downloads.rm.filesKeptBody": "{n} còpies més encara els comparteixen."
+	"downloads.rm.filesKeptBody.few": "{n} còpies més encara els comparteixen.",
+	"downloads.rm.filesKeptBody.many": "{n} còpies més encara els comparteixen.",
+	"downloads.rm.filesKeptBody.one": "{n} còpia més encara els comparteix.",
+	"downloads.rm.filesKeptBody.other": "{n} còpies més encara els comparteixen.",
+	"downloads.rm.filesKeptBody.two": "{n} còpies més encara els comparteixen.",
+	"downloads.rm.filesKeptBody.zero": "{n} còpies més encara els comparteixen."
 }

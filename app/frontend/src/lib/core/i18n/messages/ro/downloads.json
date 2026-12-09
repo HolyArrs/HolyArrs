@@ -1376,8 +1376,19 @@
 	"downloads.pr.traits.plays_on": "Trebuie convertit pe dispozitivele tale",
 	"downloads.group.tip": "Se partajează pe {n} trackere",
 	"downloads.group.trackers": "Trackere ({n})",
-	"downloads.rm.twinsStay": "Fișierele rămân cât timp le folosesc alte {n} copii.",
+	"downloads.rm.twinsStay.few": "Fișierele rămân cât timp le folosesc alte {n} copii.",
+	"downloads.rm.twinsStay.many": "Fișierele rămân cât timp le folosesc alte {n} de copii.",
+	"downloads.rm.twinsStay.one": "Fișierele rămân cât timp le folosește încă {n} copie.",
+	"downloads.rm.twinsStay.other": "Fișierele rămân cât timp le folosesc alte {n} de copii.",
+	"downloads.rm.twinsStay.two": "Fișierele rămân cât timp le folosesc alte {n} de copii.",
+	"downloads.rm.twinsStay.zero": "Fișierele rămân cât timp le folosesc alte {n} de copii.",
+	"downloads.rm.copyOn": "Elimini copia de pe {tracker}?",
 	"downloads.rm.removeAllCopies": "Elimină toate cele {n} copii",
 	"downloads.rm.filesKept": "Fișiere păstrate",
-	"downloads.rm.filesKeptBody": "Alte {n} copii încă le partajează."
+	"downloads.rm.filesKeptBody.few": "Alte {n} copii încă le partajează.",
+	"downloads.rm.filesKeptBody.many": "Alte {n} de copii încă le partajează.",
+	"downloads.rm.filesKeptBody.one": "Încă {n} copie le partajează.",
+	"downloads.rm.filesKeptBody.other": "Alte {n} de copii încă le partajează.",
+	"downloads.rm.filesKeptBody.two": "Alte {n} de copii încă le partajează.",
+	"downloads.rm.filesKeptBody.zero": "Alte {n} de copii încă le partajează."
 }

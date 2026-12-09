@@ -1376,8 +1376,19 @@
 	"downloads.pr.traits.plays_on": "Da convertire sui tuoi dispositivi",
 	"downloads.group.tip": "In condivisione su {n} tracker",
 	"downloads.group.trackers": "Tracker ({n})",
-	"downloads.rm.twinsStay": "I file restano finché altre {n} copie li usano.",
+	"downloads.rm.twinsStay.few": "I file restano finché altre {n} copie li usano.",
+	"downloads.rm.twinsStay.many": "I file restano finché altre {n} copie li usano.",
+	"downloads.rm.twinsStay.one": "I file restano finché {n} altra copia li usa.",
+	"downloads.rm.twinsStay.other": "I file restano finché altre {n} copie li usano.",
+	"downloads.rm.twinsStay.two": "I file restano finché altre {n} copie li usano.",
+	"downloads.rm.twinsStay.zero": "I file restano finché altre {n} copie li usano.",
+	"downloads.rm.copyOn": "Rimuovere la copia su {tracker}?",
 	"downloads.rm.removeAllCopies": "Rimuovi tutte le {n} copie",
 	"downloads.rm.filesKept": "File conservati",
-	"downloads.rm.filesKeptBody": "Altre {n} copie li condividono ancora."
+	"downloads.rm.filesKeptBody.few": "Altre {n} copie li condividono ancora.",
+	"downloads.rm.filesKeptBody.many": "Altre {n} copie li condividono ancora.",
+	"downloads.rm.filesKeptBody.one": "{n} altra copia li condivide ancora.",
+	"downloads.rm.filesKeptBody.other": "Altre {n} copie li condividono ancora.",
+	"downloads.rm.filesKeptBody.two": "Altre {n} copie li condividono ancora.",
+	"downloads.rm.filesKeptBody.zero": "Altre {n} copie li condividono ancora."
 }

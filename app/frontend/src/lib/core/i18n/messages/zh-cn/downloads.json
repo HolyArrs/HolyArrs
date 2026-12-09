@@ -1376,8 +1376,19 @@
 	"downloads.pr.traits.plays_on": "需要在你的设备上转码",
 	"downloads.group.tip": "正在 {n} 个 Tracker 上做种",
 	"downloads.group.trackers": "Tracker（{n}）",
-	"downloads.rm.twinsStay": "还有 {n} 个副本在使用，文件会保留。",
+	"downloads.rm.twinsStay.few": "还有 {n} 个副本在使用，文件会保留。",
+	"downloads.rm.twinsStay.many": "还有 {n} 个副本在使用，文件会保留。",
+	"downloads.rm.twinsStay.one": "还有 {n} 个副本在使用，文件会保留。",
+	"downloads.rm.twinsStay.other": "还有 {n} 个副本在使用，文件会保留。",
+	"downloads.rm.twinsStay.two": "还有 {n} 个副本在使用，文件会保留。",
+	"downloads.rm.twinsStay.zero": "还有 {n} 个副本在使用，文件会保留。",
+	"downloads.rm.copyOn": "移除 {tracker} 上的副本？",
 	"downloads.rm.removeAllCopies": "移除全部 {n} 个副本",
 	"downloads.rm.filesKept": "已保留文件",
-	"downloads.rm.filesKeptBody": "还有 {n} 个副本在做种。"
+	"downloads.rm.filesKeptBody.few": "还有 {n} 个副本在做种。",
+	"downloads.rm.filesKeptBody.many": "还有 {n} 个副本在做种。",
+	"downloads.rm.filesKeptBody.one": "还有 {n} 个副本在做种。",
+	"downloads.rm.filesKeptBody.other": "还有 {n} 个副本在做种。",
+	"downloads.rm.filesKeptBody.two": "还有 {n} 个副本在做种。",
+	"downloads.rm.filesKeptBody.zero": "还有 {n} 个副本在做种。"
 }

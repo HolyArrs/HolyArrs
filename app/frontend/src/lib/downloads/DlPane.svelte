@@ -51,6 +51,9 @@
 		maxPane: () => number;
 	};
 	let { r, paneOpen = $bindable(), openId = $bindable(), tab, ontab, pane, importOf, titles, titlesReady, watch, busy, decisionsOf, ondone, onsearch, onact, onretry, onremove, mayEdit, paneMenu, maxPane, settings = false }: Props = $props();
+	// The open copy menu in the Trackers list; it closes before an entry acts, so a dialog it opens never sits under it.
+	let copyMenu = $state<number | null>(null);
+	const copyItems = (m: DownloadRow): MenuItem[] => paneMenu(m, true).map((it) => (it.kind === undefined || it.kind === 'item') && it.onselect ? { ...it, onselect: () => { copyMenu = null; it.onselect?.(); } } : it);
 
 	// The pane height is kept per browser.
 	const PANE_KEY = 'holyarrs.downloads.pane';
@@ -184,7 +187,7 @@
 				{#if r.members}
 				<section class="grp" data-testid="dl-group-list">
 					<h3>{t('downloads.group.trackers', { n: r.members.length })}</h3>
-					<ul>{#each r.members as m (m.id)}<li><span class="gn" title={m.name}>{m.tracker || m.downloader}</span><span class="gs">{statusWord(m)}</span>{#if !watch}<Menu label={t('downloads.row.actionsForOn', { name: who(m), tracker: m.tracker || m.downloader })} icon="more" width={210} items={paneMenu(m, true)} />{/if}</li>{/each}</ul>
+					<ul>{#each r.members as m (m.id)}<li><span class="gn" title={m.name}>{m.tracker || m.downloader}</span><span class="gs">{statusWord(m)}</span>{#if !watch}{@const items = copyItems(m)}{#if items.length}<Menu label={t('downloads.row.actionsForOn', { name: who(m), tracker: m.tracker || m.downloader })} icon="more" width={210} {items} bind:open={() => copyMenu === m.id, (v) => (copyMenu = v ? m.id : null)} />{/if}{/if}</li>{/each}</ul>
 				</section>
 				{/if}
 				{#if ds.length && !watch}<div class="dp"><DecisionPanel items={ds} compact {ondone} {onsearch} /></div>{/if}

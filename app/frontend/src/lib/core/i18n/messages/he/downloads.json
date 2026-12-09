@@ -1376,8 +1376,19 @@
 	"downloads.pr.traits.plays_on": "דורש המרה במכשירים שלך",
 	"downloads.group.tip": "משותף ב־{n} טרקרים",
 	"downloads.group.trackers": "טרקרים ({n})",
-	"downloads.rm.twinsStay": "הקבצים נשארים כל עוד {n} עותקים אחרים משתמשים בהם.",
+	"downloads.rm.twinsStay.few": "הקבצים נשארים כל עוד {n} עותקים אחרים משתמשים בהם.",
+	"downloads.rm.twinsStay.many": "הקבצים נשארים כל עוד {n} עותקים אחרים משתמשים בהם.",
+	"downloads.rm.twinsStay.one": "הקבצים נשארים כל עוד {n} עותק אחר משתמש בהם.",
+	"downloads.rm.twinsStay.other": "הקבצים נשארים כל עוד {n} עותקים אחרים משתמשים בהם.",
+	"downloads.rm.twinsStay.two": "הקבצים נשארים כל עוד {n} עותקים אחרים משתמשים בהם.",
+	"downloads.rm.twinsStay.zero": "הקבצים נשארים כל עוד {n} עותקים אחרים משתמשים בהם.",
+	"downloads.rm.copyOn": "להסיר את העותק ב-{tracker}?",
 	"downloads.rm.removeAllCopies": "הסר את כל {n} העותקים",
 	"downloads.rm.filesKept": "הקבצים נשמרו",
-	"downloads.rm.filesKeptBody": "{n} עותקים אחרים עדיין משתפים אותם."
+	"downloads.rm.filesKeptBody.few": "{n} עותקים אחרים עדיין משתפים אותם.",
+	"downloads.rm.filesKeptBody.many": "{n} עותקים אחרים עדיין משתפים אותם.",
+	"downloads.rm.filesKeptBody.one": "{n} עותק אחר עדיין משתף אותם.",
+	"downloads.rm.filesKeptBody.other": "{n} עותקים אחרים עדיין משתפים אותם.",
+	"downloads.rm.filesKeptBody.two": "{n} עותקים אחרים עדיין משתפים אותם.",
+	"downloads.rm.filesKeptBody.zero": "{n} עותקים אחרים עדיין משתפים אותם."
 }

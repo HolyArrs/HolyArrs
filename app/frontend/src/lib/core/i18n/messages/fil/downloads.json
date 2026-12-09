@@ -1376,8 +1376,19 @@
 	"downloads.pr.traits.plays_on": "Kailangang i-convert sa mga device mo",
 	"downloads.group.tip": "Nagse-seed sa {n} tracker",
 	"downloads.group.trackers": "Mga tracker ({n})",
-	"downloads.rm.twinsStay": "Mananatili ang mga file habang ginagamit pa ng {n} ibang kopya.",
+	"downloads.rm.twinsStay.few": "Mananatili ang mga file habang ginagamit pa ng {n} ibang kopya.",
+	"downloads.rm.twinsStay.many": "Mananatili ang mga file habang ginagamit pa ng {n} ibang kopya.",
+	"downloads.rm.twinsStay.one": "Mananatili ang mga file habang ginagamit pa ng {n} ibang kopya.",
+	"downloads.rm.twinsStay.other": "Mananatili ang mga file habang ginagamit pa ng {n} ibang kopya.",
+	"downloads.rm.twinsStay.two": "Mananatili ang mga file habang ginagamit pa ng {n} ibang kopya.",
+	"downloads.rm.twinsStay.zero": "Mananatili ang mga file habang ginagamit pa ng {n} ibang kopya.",
+	"downloads.rm.copyOn": "Alisin ang kopya sa {tracker}?",
 	"downloads.rm.removeAllCopies": "Alisin ang lahat ng {n} kopya",
 	"downloads.rm.filesKept": "Itinabi ang mga file",
-	"downloads.rm.filesKeptBody": "May {n} ibang kopya pang nagse-seed sa mga ito."
+	"downloads.rm.filesKeptBody.few": "May {n} ibang kopya pang nagse-seed sa mga ito.",
+	"downloads.rm.filesKeptBody.many": "May {n} ibang kopya pang nagse-seed sa mga ito.",
+	"downloads.rm.filesKeptBody.one": "May {n} ibang kopya pang nagse-seed sa mga ito.",
+	"downloads.rm.filesKeptBody.other": "May {n} ibang kopya pang nagse-seed sa mga ito.",
+	"downloads.rm.filesKeptBody.two": "May {n} ibang kopya pang nagse-seed sa mga ito.",
+	"downloads.rm.filesKeptBody.zero": "May {n} ibang kopya pang nagse-seed sa mga ito."
 }

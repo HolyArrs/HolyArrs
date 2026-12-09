@@ -1376,8 +1376,19 @@
 	"downloads.pr.traits.plays_on": "Jūsų įrenginiuose reikia konvertuoti",
 	"downloads.group.tip": "Dalijamasi {n} sekikliuose",
 	"downloads.group.trackers": "Sekikliai ({n})",
-	"downloads.rm.twinsStay": "Failai liks, kol juos naudoja dar {n} kopijos.",
+	"downloads.rm.twinsStay.few": "Failai liks, kol juos naudoja dar {n} kopijos.",
+	"downloads.rm.twinsStay.many": "Failai liks, kol juos naudoja dar {n} kopijos.",
+	"downloads.rm.twinsStay.one": "Failai liks, kol juos naudoja dar {n} kopija.",
+	"downloads.rm.twinsStay.other": "Failai liks, kol juos naudoja dar {n} kopijų.",
+	"downloads.rm.twinsStay.two": "Failai liks, kol juos naudoja dar {n} kopijų.",
+	"downloads.rm.twinsStay.zero": "Failai liks, kol juos naudoja dar {n} kopijų.",
+	"downloads.rm.copyOn": "Pašalinti kopiją sekiklyje {tracker}?",
 	"downloads.rm.removeAllCopies": "Pašalinti visas kopijas ({n})",
 	"downloads.rm.filesKept": "Failai palikti",
-	"downloads.rm.filesKeptBody": "Dar {n} kopijos juos dalija."
+	"downloads.rm.filesKeptBody.few": "Dar {n} kopijos juos dalija.",
+	"downloads.rm.filesKeptBody.many": "Dar {n} kopijos juos dalija.",
+	"downloads.rm.filesKeptBody.one": "Dar {n} kopija juos dalija.",
+	"downloads.rm.filesKeptBody.other": "Dar {n} kopijų juos dalija.",
+	"downloads.rm.filesKeptBody.two": "Dar {n} kopijų juos dalija.",
+	"downloads.rm.filesKeptBody.zero": "Dar {n} kopijų juos dalija."
 }

@@ -1376,8 +1376,19 @@
 	"downloads.pr.traits.plays_on": "내 기기에서 변환 필요",
 	"downloads.group.tip": "{n}개 트래커에서 시드 중",
 	"downloads.group.trackers": "트래커 ({n})",
-	"downloads.rm.twinsStay": "다른 사본 {n}개가 사용하는 동안 파일은 남습니다.",
+	"downloads.rm.twinsStay.few": "다른 사본 {n}개가 사용하는 동안 파일은 남습니다.",
+	"downloads.rm.twinsStay.many": "다른 사본 {n}개가 사용하는 동안 파일은 남습니다.",
+	"downloads.rm.twinsStay.one": "다른 사본 {n}개가 사용하는 동안 파일은 남습니다.",
+	"downloads.rm.twinsStay.other": "다른 사본 {n}개가 사용하는 동안 파일은 남습니다.",
+	"downloads.rm.twinsStay.two": "다른 사본 {n}개가 사용하는 동안 파일은 남습니다.",
+	"downloads.rm.twinsStay.zero": "다른 사본 {n}개가 사용하는 동안 파일은 남습니다.",
+	"downloads.rm.copyOn": "{tracker}의 사본을 제거할까요?",
 	"downloads.rm.removeAllCopies": "사본 {n}개 모두 제거",
 	"downloads.rm.filesKept": "파일 유지됨",
-	"downloads.rm.filesKeptBody": "다른 사본 {n}개가 아직 시드하고 있습니다."
+	"downloads.rm.filesKeptBody.few": "다른 사본 {n}개가 아직 시드하고 있습니다.",
+	"downloads.rm.filesKeptBody.many": "다른 사본 {n}개가 아직 시드하고 있습니다.",
+	"downloads.rm.filesKeptBody.one": "다른 사본 {n}개가 아직 시드하고 있습니다.",
+	"downloads.rm.filesKeptBody.other": "다른 사본 {n}개가 아직 시드하고 있습니다.",
+	"downloads.rm.filesKeptBody.two": "다른 사본 {n}개가 아직 시드하고 있습니다.",
+	"downloads.rm.filesKeptBody.zero": "다른 사본 {n}개가 아직 시드하고 있습니다."
 }

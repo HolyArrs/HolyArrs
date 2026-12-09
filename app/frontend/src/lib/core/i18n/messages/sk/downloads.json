@@ -1376,8 +1376,19 @@
 	"downloads.pr.traits.plays_on": "Na vašich zariadeniach treba prevádzať",
 	"downloads.group.tip": "Zdieľa sa na {n} trackeroch",
 	"downloads.group.trackers": "Trackery ({n})",
-	"downloads.rm.twinsStay": "Súbory zostanú, kým ich používa ďalších {n} kópií.",
+	"downloads.rm.twinsStay.few": "Súbory zostanú, kým ich používajú {n} ďalšie kópie.",
+	"downloads.rm.twinsStay.many": "Súbory zostanú, kým ich používa ďalších {n} kópií.",
+	"downloads.rm.twinsStay.one": "Súbory zostanú, kým ich používa {n} ďalšia kópia.",
+	"downloads.rm.twinsStay.other": "Súbory zostanú, kým ich používa ďalších {n} kópií.",
+	"downloads.rm.twinsStay.two": "Súbory zostanú, kým ich používa ďalších {n} kópií.",
+	"downloads.rm.twinsStay.zero": "Súbory zostanú, kým ich používa ďalších {n} kópií.",
+	"downloads.rm.copyOn": "Odstrániť kópiu na {tracker}?",
 	"downloads.rm.removeAllCopies": "Odstrániť všetky kópie ({n})",
 	"downloads.rm.filesKept": "Súbory ponechané",
-	"downloads.rm.filesKeptBody": "Ďalších {n} kópií ich stále zdieľa."
+	"downloads.rm.filesKeptBody.few": "{n} ďalšie kópie ich stále zdieľajú.",
+	"downloads.rm.filesKeptBody.many": "Ďalších {n} kópií ich stále zdieľa.",
+	"downloads.rm.filesKeptBody.one": "{n} ďalšia kópia ich stále zdieľa.",
+	"downloads.rm.filesKeptBody.other": "Ďalších {n} kópií ich stále zdieľa.",
+	"downloads.rm.filesKeptBody.two": "Ďalších {n} kópií ich stále zdieľa.",
+	"downloads.rm.filesKeptBody.zero": "Ďalších {n} kópií ich stále zdieľa."
 }

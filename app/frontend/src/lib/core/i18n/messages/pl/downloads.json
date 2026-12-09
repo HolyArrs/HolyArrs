@@ -1376,8 +1376,19 @@
 	"downloads.pr.traits.plays_on": "Wymaga konwersji na twoich urządzeniach",
 	"downloads.group.tip": "Udostępniane na {n} trackerach",
 	"downloads.group.trackers": "Trackery ({n})",
-	"downloads.rm.twinsStay": "Pliki zostaną, dopóki używa ich {n} innych kopii.",
+	"downloads.rm.twinsStay.few": "Pliki zostaną, dopóki używają ich {n} inne kopie.",
+	"downloads.rm.twinsStay.many": "Pliki zostaną, dopóki używa ich {n} innych kopii.",
+	"downloads.rm.twinsStay.one": "Pliki zostaną, dopóki używa ich {n} inna kopia.",
+	"downloads.rm.twinsStay.other": "Pliki zostaną, dopóki używa ich {n} innych kopii.",
+	"downloads.rm.twinsStay.two": "Pliki zostaną, dopóki używa ich {n} innych kopii.",
+	"downloads.rm.twinsStay.zero": "Pliki zostaną, dopóki używa ich {n} innych kopii.",
+	"downloads.rm.copyOn": "Usunąć kopię na {tracker}?",
 	"downloads.rm.removeAllCopies": "Usuń wszystkie kopie ({n})",
 	"downloads.rm.filesKept": "Pliki zachowane",
-	"downloads.rm.filesKeptBody": "{n} innych kopii nadal je udostępnia."
+	"downloads.rm.filesKeptBody.few": "{n} inne kopie nadal je udostępniają.",
+	"downloads.rm.filesKeptBody.many": "{n} innych kopii nadal je udostępnia.",
+	"downloads.rm.filesKeptBody.one": "{n} inna kopia nadal je udostępnia.",
+	"downloads.rm.filesKeptBody.other": "{n} innych kopii nadal je udostępnia.",
+	"downloads.rm.filesKeptBody.two": "{n} innych kopii nadal je udostępnia.",
+	"downloads.rm.filesKeptBody.zero": "{n} innych kopii nadal je udostępnia."
 }

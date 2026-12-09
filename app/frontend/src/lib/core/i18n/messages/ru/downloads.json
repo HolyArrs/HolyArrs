@@ -1376,8 +1376,19 @@
 	"downloads.pr.traits.plays_on": "Нужна перекодировка на ваших устройствах",
 	"downloads.group.tip": "Раздаётся на {n} трекерах",
 	"downloads.group.trackers": "Трекеры ({n})",
-	"downloads.rm.twinsStay": "Файлы останутся, пока их используют ещё {n} копий.",
+	"downloads.rm.twinsStay.few": "Файлы останутся, пока их используют ещё {n} копии.",
+	"downloads.rm.twinsStay.many": "Файлы останутся, пока их используют ещё {n} копий.",
+	"downloads.rm.twinsStay.one": "Файлы останутся, пока их использует ещё {n} копия.",
+	"downloads.rm.twinsStay.other": "Файлы останутся, пока их используют ещё {n} копии.",
+	"downloads.rm.twinsStay.two": "Файлы останутся, пока их используют ещё {n} копии.",
+	"downloads.rm.twinsStay.zero": "Файлы останутся, пока их используют ещё {n} копии.",
+	"downloads.rm.copyOn": "Удалить копию на {tracker}?",
 	"downloads.rm.removeAllCopies": "Удалить все копии ({n})",
 	"downloads.rm.filesKept": "Файлы сохранены",
-	"downloads.rm.filesKeptBody": "Ещё {n} копий продолжают их раздавать."
+	"downloads.rm.filesKeptBody.few": "Ещё {n} копии продолжают их раздавать.",
+	"downloads.rm.filesKeptBody.many": "Ещё {n} копий продолжают их раздавать.",
+	"downloads.rm.filesKeptBody.one": "Ещё {n} копия продолжает их раздавать.",
+	"downloads.rm.filesKeptBody.other": "Ещё {n} копии продолжают их раздавать.",
+	"downloads.rm.filesKeptBody.two": "Ещё {n} копии продолжают их раздавать.",
+	"downloads.rm.filesKeptBody.zero": "Ещё {n} копии продолжают их раздавать."
 }

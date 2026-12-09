@@ -1376,8 +1376,19 @@
 	"downloads.pr.traits.plays_on": "يحتاج إلى تحويل على أجهزتك",
 	"downloads.group.tip": "يُشارَك على {n} متتبعات",
 	"downloads.group.trackers": "المتتبعات ({n})",
-	"downloads.rm.twinsStay": "تبقى الملفات ما دامت {n} نسخ أخرى تستخدمها.",
+	"downloads.rm.twinsStay.few": "تبقى الملفات ما دامت {n} نسخ أخرى تستخدمها.",
+	"downloads.rm.twinsStay.many": "تبقى الملفات ما دامت {n} نسخة أخرى تستخدمها.",
+	"downloads.rm.twinsStay.one": "تبقى الملفات ما دامت {n} نسخة أخرى تستخدمها.",
+	"downloads.rm.twinsStay.other": "تبقى الملفات ما دامت {n} نسخ أخرى تستخدمها.",
+	"downloads.rm.twinsStay.two": "تبقى الملفات ما دامت {n} نسخ أخرى تستخدمها.",
+	"downloads.rm.twinsStay.zero": "تبقى الملفات ما دامت {n} نسخ أخرى تستخدمها.",
+	"downloads.rm.copyOn": "إزالة النسخة على {tracker}؟",
 	"downloads.rm.removeAllCopies": "إزالة كل النسخ ({n})",
 	"downloads.rm.filesKept": "تم الاحتفاظ بالملفات",
-	"downloads.rm.filesKeptBody": "لا تزال {n} نسخ أخرى تشاركها."
+	"downloads.rm.filesKeptBody.few": "لا تزال {n} نسخ أخرى تشاركها.",
+	"downloads.rm.filesKeptBody.many": "لا تزال {n} نسخة أخرى تشاركها.",
+	"downloads.rm.filesKeptBody.one": "لا تزال {n} نسخة أخرى تشاركها.",
+	"downloads.rm.filesKeptBody.other": "لا تزال {n} نسخ أخرى تشاركها.",
+	"downloads.rm.filesKeptBody.two": "لا تزال {n} نسخ أخرى تشاركها.",
+	"downloads.rm.filesKeptBody.zero": "لا تزال {n} نسخ أخرى تشاركها."
 }

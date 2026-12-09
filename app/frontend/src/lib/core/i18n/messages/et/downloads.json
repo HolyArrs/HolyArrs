@@ -1376,8 +1376,19 @@
 	"downloads.pr.traits.plays_on": "Vajab sinu seadmetes teisendamist",
 	"downloads.group.tip": "Jagatakse {n} jälgijas",
 	"downloads.group.trackers": "Jälgijad ({n})",
-	"downloads.rm.twinsStay": "Failid jäävad, kuni {n} muud koopiat neid kasutavad.",
+	"downloads.rm.twinsStay.few": "Failid jäävad, kuni {n} muud koopiat neid kasutavad.",
+	"downloads.rm.twinsStay.many": "Failid jäävad, kuni {n} muud koopiat neid kasutavad.",
+	"downloads.rm.twinsStay.one": "Failid jäävad, kuni {n} muu koopia neid kasutab.",
+	"downloads.rm.twinsStay.other": "Failid jäävad, kuni {n} muud koopiat neid kasutavad.",
+	"downloads.rm.twinsStay.two": "Failid jäävad, kuni {n} muud koopiat neid kasutavad.",
+	"downloads.rm.twinsStay.zero": "Failid jäävad, kuni {n} muud koopiat neid kasutavad.",
+	"downloads.rm.copyOn": "Kas eemaldada koopia saidil {tracker}?",
 	"downloads.rm.removeAllCopies": "Eemalda kõik {n} koopiat",
 	"downloads.rm.filesKept": "Failid jäeti alles",
-	"downloads.rm.filesKeptBody": "{n} muud koopiat jagavad neid veel."
+	"downloads.rm.filesKeptBody.few": "{n} muud koopiat jagavad neid veel.",
+	"downloads.rm.filesKeptBody.many": "{n} muud koopiat jagavad neid veel.",
+	"downloads.rm.filesKeptBody.one": "{n} muu koopia jagab neid veel.",
+	"downloads.rm.filesKeptBody.other": "{n} muud koopiat jagavad neid veel.",
+	"downloads.rm.filesKeptBody.two": "{n} muud koopiat jagavad neid veel.",
+	"downloads.rm.filesKeptBody.zero": "{n} muud koopiat jagavad neid veel."
 }

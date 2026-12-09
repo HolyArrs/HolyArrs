@@ -1376,8 +1376,19 @@
 	"downloads.pr.traits.plays_on": "Treba pretvaranje na tvojim uređajima",
 	"downloads.group.tip": "Dijeli se na {n} trackera",
 	"downloads.group.trackers": "Trackeri ({n})",
-	"downloads.rm.twinsStay": "Datoteke ostaju dok ih koristi još {n} kopija.",
+	"downloads.rm.twinsStay.few": "Datoteke ostaju dok ih koriste još {n} kopije.",
+	"downloads.rm.twinsStay.many": "Datoteke ostaju dok ih koristi još {n} kopija.",
+	"downloads.rm.twinsStay.one": "Datoteke ostaju dok ih koristi još {n} kopija.",
+	"downloads.rm.twinsStay.other": "Datoteke ostaju dok ih koristi još {n} kopija.",
+	"downloads.rm.twinsStay.two": "Datoteke ostaju dok ih koristi još {n} kopija.",
+	"downloads.rm.twinsStay.zero": "Datoteke ostaju dok ih koristi još {n} kopija.",
+	"downloads.rm.copyOn": "Ukloniti kopiju na {tracker}?",
 	"downloads.rm.removeAllCopies": "Ukloni sve kopije ({n})",
 	"downloads.rm.filesKept": "Datoteke zadržane",
-	"downloads.rm.filesKeptBody": "Još {n} kopija ih dijeli."
+	"downloads.rm.filesKeptBody.few": "Još {n} kopije ih dijele.",
+	"downloads.rm.filesKeptBody.many": "Još {n} kopija ih dijeli.",
+	"downloads.rm.filesKeptBody.one": "Još {n} kopija ih dijeli.",
+	"downloads.rm.filesKeptBody.other": "Još {n} kopija ih dijeli.",
+	"downloads.rm.filesKeptBody.two": "Još {n} kopija ih dijeli.",
+	"downloads.rm.filesKeptBody.zero": "Još {n} kopija ih dijeli."
 }
