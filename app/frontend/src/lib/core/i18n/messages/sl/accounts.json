@@ -455,5 +455,18 @@
 	"accounts.appTokens.failed": "Prijave aplikacije ni bilo mogoče odstraniti",
 	"accounts.account.favourites": "Priljubljeni v {server}",
 	"accounts.account.favouriteAdd": "Označi, kar zahtevam, kot priljubljeno",
-	"accounts.account.favouriteAddHint": "Ko prispe. Oznaka se umakne, če je zahteva odstranjena."
+	"accounts.account.favouriteAddHint": "Ko prispe. Oznaka se umakne, če je zahteva odstranjena.",
+	"accounts.account.trakt": "Trakt",
+	"accounts.account.traktDesc": "Prijavite se s svojim računom Trakt, da prenesete, kar tam gledate.",
+	"accounts.account.traktBringIn": "Prenesi, kar gledam drugje",
+	"accounts.account.traktBringInHint": "Kar ste gledali na Traktu, je v vaši knjižnici prikazano kot ogledano.",
+	"accounts.account.traktNotSignedIn": "Niste prijavljeni v Trakt",
+	"accounts.account.traktSignIn": "Prijavi se s Trakt",
+	"accounts.account.traktSignedInAs": "Prijavljen kot {name}.",
+	"accounts.account.traktDeviceSteps": "Na kateri koli napravi odpri <a>{url}</a> in vnesi <code>{code}</code>. Ta stran počaka, da odobriš.",
+	"accounts.account.traktSignOut": "Odjavi se iz Trakt",
+	"accounts.account.traktSignedIn": "Prijavljen v Trakt",
+	"accounts.account.traktSignedOut": "Odjavljen iz Trakt",
+	"accounts.account.traktDenied": "Prijava v Trakt je bila zavrnjena.",
+	"accounts.account.traktExpired": "Koda je potekla. Začni znova."
 }

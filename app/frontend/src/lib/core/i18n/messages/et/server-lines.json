@@ -2534,5 +2534,8 @@
 	"server.migrate.the-default-languages-for-shows-are": "sarjade vaikekeeled on tagasi nagu olid",
 	"server.discover.send-an-api-key-with-the": "saada API-võti ulatusega {scopemetrics}",
 	"server.requests.the-owner-has-not-turned-on-favourites": "omanik pole taotluste reeglites lemmikuid sisse lülitanud",
-	"server.requests.link-your-jellyfin-or-emby-account": "ühenda esmalt oma Jellyfini või Emby konto"
+	"server.requests.link-your-jellyfin-or-emby-account": "ühenda esmalt oma Jellyfini või Emby konto",
+	"server.requests.the-owner-has-not-added-a": "omanik pole lisanud Trakti rakendust jaotises Seaded > Välised loendid",
+	"server.requests.your-account-may-not-use-trakt": "sinu konto ei saa siin Trakti kasutada",
+	"server.requests.only-the-owner-signs-in-with": "Siin logib Trakti sisse ainult omanik. Logi oma Traktiga sisse jaotises Minu konto."
 }

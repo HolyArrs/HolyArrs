@@ -2534,5 +2534,8 @@
 	"server.migrate.the-default-languages-for-shows-are": "ภาษาเริ่มต้นสำหรับซีรีส์กลับเป็นเหมือนเดิม",
 	"server.discover.send-an-api-key-with-the": "ส่งคีย์ API ที่มีขอบเขต {scopemetrics}",
 	"server.requests.the-owner-has-not-turned-on-favourites": "เจ้าของยังไม่ได้เปิดรายการโปรดในกฎการขอ",
-	"server.requests.link-your-jellyfin-or-emby-account": "เชื่อมบัญชี Jellyfin หรือ Emby ของคุณก่อน"
+	"server.requests.link-your-jellyfin-or-emby-account": "เชื่อมบัญชี Jellyfin หรือ Emby ของคุณก่อน",
+	"server.requests.the-owner-has-not-added-a": "เจ้าของยังไม่ได้เพิ่มแอป Trakt ในการตั้งค่า > รายการภายนอก",
+	"server.requests.your-account-may-not-use-trakt": "บัญชีของคุณใช้ Trakt ที่นี่ไม่ได้",
+	"server.requests.only-the-owner-signs-in-with": "ที่นี่มีแค่เจ้าของที่ลงชื่อเข้าใช้ Trakt ลงชื่อเข้าใช้ Trakt ของคุณเองได้ที่ บัญชีของฉัน"
 }

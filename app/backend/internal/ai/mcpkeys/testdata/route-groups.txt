@@ -27,6 +27,7 @@ DELETE /api/v1/migrate/moves/{id} admin
 DELETE /api/v1/migrate/saved-keys admin
 DELETE /api/v1/migrate/snapshots/{id} admin
 DELETE /api/v1/my/plugin-links/{plugin} delete
+DELETE /api/v1/my/trakt delete
 DELETE /api/v1/never-add/{id} delete
 DELETE /api/v1/outside-lists/{id} delete
 DELETE /api/v1/own-traits/{id} delete
@@ -214,6 +215,7 @@ GET /api/v1/my/plex-watchlist see
 GET /api/v1/my/plugin-links see
 GET /api/v1/my/plugin-links/code/{code} see
 GET /api/v1/my/profile see
+GET /api/v1/my/trakt see
 GET /api/v1/my/views see
 GET /api/v1/my/watched see
 GET /api/v1/needs-decision see
@@ -574,6 +576,8 @@ POST /api/v1/migrate/probe admin
 POST /api/v1/migrate/read admin
 POST /api/v1/my/plex-watchlist/check settings
 POST /api/v1/my/plugin-links settings
+POST /api/v1/my/trakt settings
+POST /api/v1/my/trakt/check settings
 POST /api/v1/needs-decision/{id}/decide control
 POST /api/v1/never-add add
 POST /api/v1/outside-lists settings
@@ -733,6 +737,7 @@ PUT /api/v1/my/language settings
 PUT /api/v1/my/opens-on settings
 PUT /api/v1/my/plex-watchlist settings
 PUT /api/v1/my/profile settings
+PUT /api/v1/my/trakt settings
 PUT /api/v1/my/views settings
 PUT /api/v1/outside-lists/{id} settings
 PUT /api/v1/own-traits/{id} settings

@@ -2534,5 +2534,8 @@
 	"server.migrate.the-default-languages-for-shows-are": "sjálfgefnu tungumálin fyrir þætti eru komin aftur eins og þau voru",
 	"server.discover.send-an-api-key-with-the": "sendu API-lykil með umfanginu {scopemetrics}",
 	"server.requests.the-owner-has-not-turned-on-favourites": "eigandinn hefur ekki kveikt á eftirlæti í Beiðnareglum",
-	"server.requests.link-your-jellyfin-or-emby-account": "tengdu fyrst Jellyfin- eða Emby-aðganginn þinn"
+	"server.requests.link-your-jellyfin-or-emby-account": "tengdu fyrst Jellyfin- eða Emby-aðganginn þinn",
+	"server.requests.the-owner-has-not-added-a": "eigandinn hefur ekki bætt við Trakt-forriti undir Stillingar > Ytri listar",
+	"server.requests.your-account-may-not-use-trakt": "aðgangurinn þinn má ekki nota Trakt hér",
+	"server.requests.only-the-owner-signs-in-with": "Hér skráir aðeins eigandinn sig inn á Trakt. Skráðu þig inn með þínum eigin Trakt undir Aðgangurinn minn."
 }

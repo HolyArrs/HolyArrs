@@ -455,5 +455,18 @@
 	"accounts.appTokens.failed": "Rakenduse sisselogimist ei saanud eemaldada",
 	"accounts.account.favourites": "{server} lemmikud",
 	"accounts.account.favouriteAdd": "Märgi minu taotletu lemmikuks",
-	"accounts.account.favouriteAddHint": "Kui see saabub. Eemaldatakse, kui taotlus kustutatakse."
+	"accounts.account.favouriteAddHint": "Kui see saabub. Eemaldatakse, kui taotlus kustutatakse.",
+	"accounts.account.trakt": "Trakt",
+	"accounts.account.traktDesc": "Logi sisse oma Trakti kontoga, et tuua sisse, mida seal vaatad.",
+	"accounts.account.traktBringIn": "Too sisse, mida mujal vaatan",
+	"accounts.account.traktBringInHint": "Mida Traktis vaatasid, näidatakse sinu kogus vaadatuna.",
+	"accounts.account.traktNotSignedIn": "Traktisse pole sisse logitud",
+	"accounts.account.traktSignIn": "Logi sisse Traktiga",
+	"accounts.account.traktSignedInAs": "Sisse logitud kui {name}.",
+	"accounts.account.traktDeviceSteps": "Ava mis tahes seadmes <a>{url}</a> ja sisesta <code>{code}</code>. See leht ootab, kuni sa kinnitad.",
+	"accounts.account.traktSignOut": "Logi Traktist välja",
+	"accounts.account.traktSignedIn": "Traktisse sisse logitud",
+	"accounts.account.traktSignedOut": "Traktist välja logitud",
+	"accounts.account.traktDenied": "Trakti sisselogimine lükati tagasi.",
+	"accounts.account.traktExpired": "Kood aegus. Alusta uuesti."
 }

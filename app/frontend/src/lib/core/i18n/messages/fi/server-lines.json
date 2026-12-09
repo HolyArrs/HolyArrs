@@ -2534,5 +2534,8 @@
 	"server.migrate.the-default-languages-for-shows-are": "sarjojen oletuskielet on palautettu ennalleen",
 	"server.discover.send-an-api-key-with-the": "lähetä API-avain, jonka laajuus on {scopemetrics}",
 	"server.requests.the-owner-has-not-turned-on-favourites": "omistaja ei ole ottanut suosikkeja käyttöön Pyyntösäännöissä",
-	"server.requests.link-your-jellyfin-or-emby-account": "yhdistä ensin Jellyfin- tai Emby-tilisi"
+	"server.requests.link-your-jellyfin-or-emby-account": "yhdistä ensin Jellyfin- tai Emby-tilisi",
+	"server.requests.the-owner-has-not-added-a": "omistaja ei ole lisännyt Trakt-sovellusta kohtaan Asetukset > Ulkoiset listat",
+	"server.requests.your-account-may-not-use-trakt": "tilisi ei voi käyttää Traktia täällä",
+	"server.requests.only-the-owner-signs-in-with": "Täällä Trakt-palveluun kirjautuu vain omistaja. Kirjaudu omalla Trakt-tililläsi kohdassa Oma tili."
 }

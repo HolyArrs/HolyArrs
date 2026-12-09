@@ -2534,5 +2534,8 @@
 	"server.migrate.the-default-languages-for-shows-are": "езиците по подразбиране за сериали са върнати както бяха",
 	"server.discover.send-an-api-key-with-the": "изпратете API ключ с обхват {scopemetrics}",
 	"server.requests.the-owner-has-not-turned-on-favourites": "собственикът не е включил любимите в „Правила за заявки“",
-	"server.requests.link-your-jellyfin-or-emby-account": "първо свържете своя акаунт в Jellyfin или Emby"
+	"server.requests.link-your-jellyfin-or-emby-account": "първо свържете своя акаунт в Jellyfin или Emby",
+	"server.requests.the-owner-has-not-added-a": "собственикът не е добавил Trakt приложение в Настройки > Външни списъци",
+	"server.requests.your-account-may-not-use-trakt": "вашият акаунт не може да използва Trakt тук",
+	"server.requests.only-the-owner-signs-in-with": "Тук само собственикът влиза в Trakt. Влезте със своя Trakt от Моят акаунт."
 }

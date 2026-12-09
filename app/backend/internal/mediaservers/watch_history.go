@@ -80,13 +80,14 @@ func (l *Linker) ReadWatchHistory(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
-	trakt := l.Trakt.Person(ctx)
-	if trakt == 0 {
-		if err := clearTraktWatchState(ctx, l.Store); err != nil {
-			return err
-		}
+	trakt, err := l.Trakt.Readers(ctx)
+	if err != nil {
+		return err
 	}
-	if len(ms) == 0 && trakt == 0 {
+	if err := keepTraktWatchState(ctx, l.Store, trakt); err != nil {
+		return err
+	}
+	if len(ms) == 0 && len(trakt) == 0 {
 		return nil
 	}
 	keys, err := mediafiles.TitlesBySourceID(ctx, l.Store.Read())
@@ -117,12 +118,14 @@ func (l *Linker) ReadWatchHistory(ctx context.Context) error {
 			errs = append(errs, fmt.Errorf("%s: %w", m.Name, err))
 		}
 	}
-	if trakt != 0 {
-		if err := l.readTraktHistory(ctx, trakt, keys); err != nil {
+	// Each person's Trakt history on its own: one person's failure keeps
+	// everyone else's rows.
+	for _, person := range trakt {
+		if err := l.readTraktHistory(ctx, person, keys); err != nil {
 			if ctx.Err() != nil {
 				return ctx.Err()
 			}
-			log.Printf("media servers: Trakt: watch history: %v", err)
+			log.Printf("media servers: Trakt (person %d): watch history: %v", person, err)
 			errs = append(errs, fmt.Errorf("Trakt: %w", err))
 		}
 	}

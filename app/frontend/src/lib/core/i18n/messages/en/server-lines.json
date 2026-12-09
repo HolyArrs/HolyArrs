@@ -2534,5 +2534,8 @@
 	"server.migrate.the-default-languages-for-shows-are": "the default languages for shows are back as they were",
 	"server.discover.send-an-api-key-with-the": "send an API key with the {scopemetrics} scope",
 	"server.requests.the-owner-has-not-turned-on-favourites": "the owner has not turned on favourites in Request rules",
-	"server.requests.link-your-jellyfin-or-emby-account": "link your Jellyfin or Emby account first"
+	"server.requests.link-your-jellyfin-or-emby-account": "link your Jellyfin or Emby account first",
+	"server.requests.the-owner-has-not-added-a": "the owner has not added a Trakt app under Settings > Outside lists",
+	"server.requests.your-account-may-not-use-trakt": "your account may not use Trakt here",
+	"server.requests.only-the-owner-signs-in-with": "only the owner signs in with Trakt here; sign in with your own Trakt under My account"
 }

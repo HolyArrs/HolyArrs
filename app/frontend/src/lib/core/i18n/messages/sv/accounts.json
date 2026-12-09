@@ -455,5 +455,18 @@
 	"accounts.appTokens.failed": "Det gick inte att ta bort appens inloggning",
 	"accounts.account.favourites": "Favoriter i {server}",
 	"accounts.account.favouriteAdd": "Markera det jag begär som favorit",
-	"accounts.account.favouriteAddHint": "När det kommit. Tas bort igen om förfrågan tas bort."
+	"accounts.account.favouriteAddHint": "När det kommit. Tas bort igen om förfrågan tas bort.",
+	"accounts.account.trakt": "Trakt",
+	"accounts.account.traktDesc": "Logga in med ditt eget Trakt-konto för att hämta det du tittar på där.",
+	"accounts.account.traktBringIn": "Hämta det jag tittar på någon annanstans",
+	"accounts.account.traktBringInHint": "Det du har sett på Trakt visas som sett i ditt bibliotek.",
+	"accounts.account.traktNotSignedIn": "Inte inloggad på Trakt",
+	"accounts.account.traktSignIn": "Logga in med Trakt",
+	"accounts.account.traktSignedInAs": "Inloggad som {name}.",
+	"accounts.account.traktDeviceSteps": "Öppna <a>{url}</a> på valfri enhet och ange <code>{code}</code>. Den här sidan väntar tills du godkänner.",
+	"accounts.account.traktSignOut": "Logga ut från Trakt",
+	"accounts.account.traktSignedIn": "Inloggad på Trakt",
+	"accounts.account.traktSignedOut": "Utloggad från Trakt",
+	"accounts.account.traktDenied": "Trakt-inloggningen nekades.",
+	"accounts.account.traktExpired": "Koden gick ut. Börja om."
 }

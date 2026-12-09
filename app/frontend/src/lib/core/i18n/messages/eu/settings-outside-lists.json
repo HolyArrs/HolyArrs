@@ -95,5 +95,6 @@
 	"settings.outsideLists.traktSignOut": "Amaitu Trakt saioa",
 	"settings.outsideLists.traktSignedIn": "Trakt saioa hasita",
 	"settings.outsideLists.traktSignedOut": "Trakt saioa amaituta",
-	"settings.outsideLists.traktClientSecretLabel": "Client secret (zure Trakt aplikazioak badu soilik)"
+	"settings.outsideLists.traktClientSecretLabel": "Client secret (zure Trakt aplikazioak badu soilik)",
+	"settings.outsideLists.traktOwnerOnly": "Hemen jabeak bakarrik hasten du saioa Trakt-en. Hasi saioa zure Trakt-ekin <a>Nire kontua</a> atalean."
 }

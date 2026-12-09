@@ -455,5 +455,18 @@
 	"accounts.appTokens.failed": "לא ניתן להסיר את התחברות האפליקציה",
 	"accounts.account.favourites": "מועדפים ב-{server}",
 	"accounts.account.favouriteAdd": "לסמן כמועדף את מה שאני מבקש",
-	"accounts.account.favouriteAddHint": "כשהוא מגיע. הסימון מוסר אם הבקשה נמחקת."
+	"accounts.account.favouriteAddHint": "כשהוא מגיע. הסימון מוסר אם הבקשה נמחקת.",
+	"accounts.account.trakt": "Trakt",
+	"accounts.account.traktDesc": "התחברו עם חשבון Trakt משלכם כדי להביא את מה שאתם צופים בו שם.",
+	"accounts.account.traktBringIn": "להביא את מה שאני צופה בו במקומות אחרים",
+	"accounts.account.traktBringInHint": "מה שצפיתם בו ב-Trakt מוצג כנצפה בספרייה שלכם.",
+	"accounts.account.traktNotSignedIn": "לא מחובר ל-Trakt",
+	"accounts.account.traktSignIn": "התחברות עם Trakt",
+	"accounts.account.traktSignedInAs": "מחובר בתור {name}.",
+	"accounts.account.traktDeviceSteps": "בכל מכשיר, פתח את <a>{url}</a> והזן את <code>{code}</code>. הדף הזה ממתין עד שתאשר.",
+	"accounts.account.traktSignOut": "התנתקות מ־Trakt",
+	"accounts.account.traktSignedIn": "מחובר ל־Trakt",
+	"accounts.account.traktSignedOut": "מנותק מ־Trakt",
+	"accounts.account.traktDenied": "ההתחברות ל־Trakt נדחתה.",
+	"accounts.account.traktExpired": "תוקף הקוד פג. התחל מחדש."
 }

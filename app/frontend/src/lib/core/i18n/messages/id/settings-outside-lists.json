@@ -95,5 +95,6 @@
 	"settings.outsideLists.traktSignOut": "Keluar dari Trakt",
 	"settings.outsideLists.traktSignedIn": "Sudah masuk ke Trakt",
 	"settings.outsideLists.traktSignedOut": "Sudah keluar dari Trakt",
-	"settings.outsideLists.traktClientSecretLabel": "Client secret (hanya jika aplikasi Trakt Anda punya)"
+	"settings.outsideLists.traktClientSecretLabel": "Client secret (hanya jika aplikasi Trakt Anda punya)",
+	"settings.outsideLists.traktOwnerOnly": "Di sini hanya pemilik yang masuk ke Trakt. Masuk dengan Trakt Anda sendiri di <a>Akun saya</a>."
 }

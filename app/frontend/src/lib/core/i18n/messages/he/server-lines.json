@@ -2534,5 +2534,8 @@
 	"server.migrate.the-default-languages-for-shows-are": "שפות ברירת המחדל לסדרות חזרו כפי שהיו",
 	"server.discover.send-an-api-key-with-the": "שלחו מפתח API עם ההיקף {scopemetrics}",
 	"server.requests.the-owner-has-not-turned-on-favourites": "הבעלים לא הפעיל מועדפים בכללי בקשות",
-	"server.requests.link-your-jellyfin-or-emby-account": "קשרו קודם את חשבון Jellyfin או Emby שלכם"
+	"server.requests.link-your-jellyfin-or-emby-account": "קשרו קודם את חשבון Jellyfin או Emby שלכם",
+	"server.requests.the-owner-has-not-added-a": "הבעלים לא הוסיף אפליקציית Trakt בהגדרות > רשימות חיצוניות",
+	"server.requests.your-account-may-not-use-trakt": "החשבון שלך לא יכול להשתמש ב-Trakt כאן",
+	"server.requests.only-the-owner-signs-in-with": "כאן רק הבעלים מתחבר ל-Trakt. התחברו עם ה-Trakt שלכם תחת החשבון שלי."
 }

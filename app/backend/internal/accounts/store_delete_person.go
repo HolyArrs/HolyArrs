@@ -28,6 +28,10 @@ func removePersonRow(ctx context.Context, q conn, id int64, now, by string) erro
 		"DELETE FROM user_profiles WHERE user_id = ?",
 		"DELETE FROM user_avatars WHERE user_id = ?",
 		"DELETE FROM plex_watchlist_people WHERE user_id = ?",
+		// Their Trakt sign-in, its tokens and their Trakt watched marks.
+		"DELETE FROM secrets WHERE id IN (SELECT tokens_secret FROM trakt_people WHERE user_id = ?)",
+		"DELETE FROM trakt_people WHERE user_id = ?",
+		"DELETE FROM trakt_watch_state WHERE user_id = ?",
 		"DELETE FROM invites WHERE created_by = ? AND used_at IS NULL",
 		"DELETE FROM compat_keys WHERE owner_user_id = ?",
 		"DELETE FROM user_ask_settings WHERE user_id = ?",

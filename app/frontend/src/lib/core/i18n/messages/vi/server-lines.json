@@ -2534,5 +2534,8 @@
 	"server.migrate.the-default-languages-for-shows-are": "các ngôn ngữ mặc định cho phim bộ đã trở lại như cũ",
 	"server.discover.send-an-api-key-with-the": "hãy gửi khóa API có phạm vi {scopemetrics}",
 	"server.requests.the-owner-has-not-turned-on-favourites": "chủ sở hữu chưa bật mục yêu thích trong Quy tắc yêu cầu",
-	"server.requests.link-your-jellyfin-or-emby-account": "hãy liên kết tài khoản Jellyfin hoặc Emby trước"
+	"server.requests.link-your-jellyfin-or-emby-account": "hãy liên kết tài khoản Jellyfin hoặc Emby trước",
+	"server.requests.the-owner-has-not-added-a": "chủ sở hữu chưa thêm ứng dụng Trakt trong Cài đặt > Danh sách bên ngoài",
+	"server.requests.your-account-may-not-use-trakt": "tài khoản của bạn không thể dùng Trakt ở đây",
+	"server.requests.only-the-owner-signs-in-with": "Ở đây chỉ chủ sở hữu đăng nhập Trakt. Hãy đăng nhập Trakt của bạn trong Tài khoản của tôi."
 }

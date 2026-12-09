@@ -2534,5 +2534,8 @@
 	"server.migrate.the-default-languages-for-shows-are": "типові мови для серіалів повернуто як було",
 	"server.discover.send-an-api-key-with-the": "надішліть ключ API з областю {scopemetrics}",
 	"server.requests.the-owner-has-not-turned-on-favourites": "власник не ввімкнув вибране в правилах запитів",
-	"server.requests.link-your-jellyfin-or-emby-account": "спочатку прив'яжіть обліковий запис Jellyfin або Emby"
+	"server.requests.link-your-jellyfin-or-emby-account": "спочатку прив'яжіть обліковий запис Jellyfin або Emby",
+	"server.requests.the-owner-has-not-added-a": "власник не додав застосунок Trakt у Налаштування > Зовнішні списки",
+	"server.requests.your-account-may-not-use-trakt": "ваш обліковий запис не може використовувати Trakt тут",
+	"server.requests.only-the-owner-signs-in-with": "Тут у Trakt входить лише власник. Увійдіть зі своїм Trakt у розділі Мій обліковий запис."
 }

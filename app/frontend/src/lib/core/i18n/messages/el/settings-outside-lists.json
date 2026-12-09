@@ -95,5 +95,6 @@
 	"settings.outsideLists.traktSignOut": "Αποσύνδεση από το Trakt",
 	"settings.outsideLists.traktSignedIn": "Συνδεθήκατε στο Trakt",
 	"settings.outsideLists.traktSignedOut": "Αποσυνδεθήκατε από το Trakt",
-	"settings.outsideLists.traktClientSecretLabel": "Client secret (μόνο αν η εφαρμογή Trakt σας έχει)"
+	"settings.outsideLists.traktClientSecretLabel": "Client secret (μόνο αν η εφαρμογή Trakt σας έχει)",
+	"settings.outsideLists.traktOwnerOnly": "Εδώ συνδέεται στο Trakt μόνο ο κάτοχος. Συνδεθείτε με το δικό σας Trakt από τον <a>Λογαριασμό μου</a>."
 }

@@ -95,5 +95,6 @@
 	"settings.outsideLists.traktSignOut": "Odjavi se iz Trakt",
 	"settings.outsideLists.traktSignedIn": "Prijavljen v Trakt",
 	"settings.outsideLists.traktSignedOut": "Odjavljen iz Trakt",
-	"settings.outsideLists.traktClientSecretLabel": "Client secret (samo če ga tvoja aplikacija Trakt ima)"
+	"settings.outsideLists.traktClientSecretLabel": "Client secret (samo če ga tvoja aplikacija Trakt ima)",
+	"settings.outsideLists.traktOwnerOnly": "Tu se v storitev Trakt prijavi samo lastnik. S svojim računom Trakt se prijavite v razdelku <a>Moj račun</a>."
 }

@@ -455,5 +455,18 @@
 	"accounts.appTokens.failed": "Пријава апликације није уклоњена",
 	"accounts.account.favourites": "{server} омиљени",
 	"accounts.account.favouriteAdd": "Означи оно што затражим као омиљено",
-	"accounts.account.favouriteAddHint": "Кад стигне. Скида се ако се захтев уклони."
+	"accounts.account.favouriteAddHint": "Кад стигне. Скида се ако се захтев уклони.",
+	"accounts.account.trakt": "Trakt",
+	"accounts.account.traktDesc": "Пријавите се својим Trakt налогом да пренесете оно што тамо гледате.",
+	"accounts.account.traktBringIn": "Пренеси оно што гледам на другим местима",
+	"accounts.account.traktBringInHint": "Оно што сте гледали на Trakt-у приказује се као одгледано у вашој библиотеци.",
+	"accounts.account.traktNotSignedIn": "Нисте пријављени на Trakt",
+	"accounts.account.traktSignIn": "Пријава преко Trakt-а",
+	"accounts.account.traktSignedInAs": "Пријављен као {name}.",
+	"accounts.account.traktDeviceSteps": "На било ком уређају отвори <a>{url}</a> и унеси <code>{code}</code>. Ова страница чека док не одобриш.",
+	"accounts.account.traktSignOut": "Одјави се са Trakt-а",
+	"accounts.account.traktSignedIn": "Пријављен на Trakt",
+	"accounts.account.traktSignedOut": "Одјављен са Trakt-а",
+	"accounts.account.traktDenied": "Пријава на Trakt је одбијена.",
+	"accounts.account.traktExpired": "Код је истекао. Почни поново."
 }

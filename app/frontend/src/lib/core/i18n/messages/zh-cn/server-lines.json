@@ -2534,5 +2534,8 @@
 	"server.migrate.the-default-languages-for-shows-are": "剧集的默认语言已恢复原样",
 	"server.discover.send-an-api-key-with-the": "请发送带有 {scopemetrics} 范围的 API 密钥",
 	"server.requests.the-owner-has-not-turned-on-favourites": "所有者没有在请求规则中开启收藏",
-	"server.requests.link-your-jellyfin-or-emby-account": "请先关联你的 Jellyfin 或 Emby 账户"
+	"server.requests.link-your-jellyfin-or-emby-account": "请先关联你的 Jellyfin 或 Emby 账户",
+	"server.requests.the-owner-has-not-added-a": "所有者尚未在“设置 > 外部列表”中添加 Trakt 应用",
+	"server.requests.your-account-may-not-use-trakt": "你的账号不能在这里使用 Trakt",
+	"server.requests.only-the-owner-signs-in-with": "这里只有所有者登录 Trakt。请在我的账号中登录你自己的 Trakt。"
 }

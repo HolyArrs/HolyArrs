@@ -2534,5 +2534,8 @@
 	"server.migrate.the-default-languages-for-shows-are": "শো-এর ডিফল্ট ভাষা আগের মতো ফিরেছে",
 	"server.discover.send-an-api-key-with-the": "{scopemetrics} স্কোপ সহ একটি API কী পাঠান",
 	"server.requests.the-owner-has-not-turned-on-favourites": "ওনার রিকোয়েস্টের নিয়মে ফেভারিট চালু করেননি",
-	"server.requests.link-your-jellyfin-or-emby-account": "আগে আপনার Jellyfin বা Emby অ্যাকাউন্ট লিংক করুন"
+	"server.requests.link-your-jellyfin-or-emby-account": "আগে আপনার Jellyfin বা Emby অ্যাকাউন্ট লিংক করুন",
+	"server.requests.the-owner-has-not-added-a": "মালিক এখনও সেটিংস > বাইরের তালিকায় কোনো Trakt অ্যাপ যোগ করেননি",
+	"server.requests.your-account-may-not-use-trakt": "আপনার অ্যাকাউন্ট এখানে Trakt ব্যবহার করতে পারবে না",
+	"server.requests.only-the-owner-signs-in-with": "এখানে শুধু মালিক Trakt-এ সাইন ইন করেন। নিজের Trakt দিয়ে আমার অ্যাকাউন্ট-এ সাইন ইন করুন।"
 }

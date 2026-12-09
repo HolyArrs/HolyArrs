@@ -455,5 +455,18 @@
 	"accounts.appTokens.failed": "Neizdevās noņemt lietotnes pierakstīšanos",
 	"accounts.account.favourites": "{server} izlase",
 	"accounts.account.favouriteAdd": "Pievienot izlasei to, ko pieprasu",
-	"accounts.account.favouriteAddHint": "Kad tas pienāk. Noņem, ja pieprasījumu dzēš."
+	"accounts.account.favouriteAddHint": "Kad tas pienāk. Noņem, ja pieprasījumu dzēš.",
+	"accounts.account.trakt": "Trakt",
+	"accounts.account.traktDesc": "Piesakieties ar savu Trakt kontu, lai pārnestu to, ko tur skatāties.",
+	"accounts.account.traktBringIn": "Pārnest to, ko skatos citur",
+	"accounts.account.traktBringInHint": "Tas, ko skatījāties Trakt, jūsu bibliotēkā redzams kā noskatīts.",
+	"accounts.account.traktNotSignedIn": "Neesat pieteicies Trakt",
+	"accounts.account.traktSignIn": "Pieteikties ar Trakt",
+	"accounts.account.traktSignedInAs": "Pieteicies kā {name}.",
+	"accounts.account.traktDeviceSteps": "Jebkurā ierīcē atver <a>{url}</a> un ievadi <code>{code}</code>. Šī lapa gaida, līdz tu apstiprināsi.",
+	"accounts.account.traktSignOut": "Atteikties no Trakt",
+	"accounts.account.traktSignedIn": "Pieteicies Trakt",
+	"accounts.account.traktSignedOut": "Atteicies no Trakt",
+	"accounts.account.traktDenied": "Pieteikšanās Trakt tika noraidīta.",
+	"accounts.account.traktExpired": "Koda derīgums beidzās. Sāc no jauna."
 }

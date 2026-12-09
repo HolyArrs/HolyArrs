@@ -2534,5 +2534,8 @@
 	"server.migrate.the-default-languages-for-shows-are": "els idiomes per defecte de les sèries han tornat a com eren",
 	"server.discover.send-an-api-key-with-the": "envia una clau d'API amb l'àmbit {scopemetrics}",
 	"server.requests.the-owner-has-not-turned-on-favourites": "el propietari no ha activat els preferits a les Regles de sol·licitud",
-	"server.requests.link-your-jellyfin-or-emby-account": "primer enllaça el teu compte de Jellyfin o Emby"
+	"server.requests.link-your-jellyfin-or-emby-account": "primer enllaça el teu compte de Jellyfin o Emby",
+	"server.requests.the-owner-has-not-added-a": "el propietari no ha afegit cap aplicació de Trakt a Configuració > Llistes externes",
+	"server.requests.your-account-may-not-use-trakt": "el teu compte no pot fer servir Trakt aquí",
+	"server.requests.only-the-owner-signs-in-with": "Aquí només el propietari inicia sessió a Trakt. Inicia sessió amb el teu Trakt a El meu compte."
 }

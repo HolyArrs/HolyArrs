@@ -455,5 +455,18 @@
 	"accounts.appTokens.failed": "Nie udało się usunąć logowania aplikacji",
 	"accounts.account.favourites": "Ulubione w {server}",
 	"accounts.account.favouriteAdd": "Oznaczaj to, o co proszę, jako ulubione",
-	"accounts.account.favouriteAddHint": "Gdy dotrze. Oznaczenie znika po usunięciu prośby."
+	"accounts.account.favouriteAddHint": "Gdy dotrze. Oznaczenie znika po usunięciu prośby.",
+	"accounts.account.trakt": "Trakt",
+	"accounts.account.traktDesc": "Zaloguj się własnym kontem Trakt, aby przenieść to, co tam oglądasz.",
+	"accounts.account.traktBringIn": "Przenoś to, co oglądam gdzie indziej",
+	"accounts.account.traktBringInHint": "To, co obejrzano w Trakt, jest oznaczone jako obejrzane w Twojej bibliotece.",
+	"accounts.account.traktNotSignedIn": "Nie zalogowano do Trakt",
+	"accounts.account.traktSignIn": "Zaloguj się przez Trakt",
+	"accounts.account.traktSignedInAs": "Zalogowano jako {name}.",
+	"accounts.account.traktDeviceSteps": "Na dowolnym urządzeniu otwórz <a>{url}</a> i wpisz <code>{code}</code>. Ta strona czeka, aż zatwierdzisz.",
+	"accounts.account.traktSignOut": "Wyloguj się z Trakt",
+	"accounts.account.traktSignedIn": "Zalogowano do Trakt",
+	"accounts.account.traktSignedOut": "Wylogowano z Trakt",
+	"accounts.account.traktDenied": "Logowanie do Trakt zostało odrzucone.",
+	"accounts.account.traktExpired": "Kod wygasł. Zacznij od nowa."
 }

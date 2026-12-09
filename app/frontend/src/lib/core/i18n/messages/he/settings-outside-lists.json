@@ -95,5 +95,6 @@
 	"settings.outsideLists.traktSignOut": "התנתקות מ־Trakt",
 	"settings.outsideLists.traktSignedIn": "מחובר ל־Trakt",
 	"settings.outsideLists.traktSignedOut": "מנותק מ־Trakt",
-	"settings.outsideLists.traktClientSecretLabel": "Client secret (רק אם לאפליקציית Trakt שלך יש כזה)"
+	"settings.outsideLists.traktClientSecretLabel": "Client secret (רק אם לאפליקציית Trakt שלך יש כזה)",
+	"settings.outsideLists.traktOwnerOnly": "כאן רק הבעלים מתחבר ל-Trakt. התחברו עם ה-Trakt שלכם תחת <a>החשבון שלי</a>."
 }

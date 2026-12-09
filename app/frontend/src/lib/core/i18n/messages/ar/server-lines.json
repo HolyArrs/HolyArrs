@@ -2534,5 +2534,8 @@
 	"server.migrate.the-default-languages-for-shows-are": "عادت اللغات الافتراضية للمسلسلات كما كانت",
 	"server.discover.send-an-api-key-with-the": "أرسل مفتاح API بنطاق {scopemetrics}",
 	"server.requests.the-owner-has-not-turned-on-favourites": "لم يفعّل المالك المفضلات في قواعد الطلبات",
-	"server.requests.link-your-jellyfin-or-emby-account": "اربط حسابك في Jellyfin أو Emby أولًا"
+	"server.requests.link-your-jellyfin-or-emby-account": "اربط حسابك في Jellyfin أو Emby أولًا",
+	"server.requests.the-owner-has-not-added-a": "لم يُضف المالك تطبيق Trakt بعد في الإعدادات > القوائم الخارجية",
+	"server.requests.your-account-may-not-use-trakt": "لا يمكن لحسابك استخدام Trakt هنا",
+	"server.requests.only-the-owner-signs-in-with": "المالك وحده يسجّل الدخول إلى Trakt هنا. سجّل الدخول بحسابك في Trakt من حسابي."
 }

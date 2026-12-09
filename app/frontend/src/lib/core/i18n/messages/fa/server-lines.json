@@ -2534,5 +2534,8 @@
 	"server.migrate.the-default-languages-for-shows-are": "زبان‌های پیش‌فرض سریال‌ها مثل قبل برگشتند",
 	"server.discover.send-an-api-key-with-the": "یک کلید API با دامنه {scopemetrics} بفرستید",
 	"server.requests.the-owner-has-not-turned-on-favourites": "مالک علاقه‌مندی‌ها را در قوانین درخواست روشن نکرده",
-	"server.requests.link-your-jellyfin-or-emby-account": "ابتدا حساب Jellyfin یا Emby خود را متصل کنید"
+	"server.requests.link-your-jellyfin-or-emby-account": "ابتدا حساب Jellyfin یا Emby خود را متصل کنید",
+	"server.requests.the-owner-has-not-added-a": "مالک هنوز برنامهٔ Trakt را در تنظیمات > فهرست‌های بیرونی اضافه نکرده است",
+	"server.requests.your-account-may-not-use-trakt": "حساب شما نمی‌تواند اینجا از Trakt استفاده کند",
+	"server.requests.only-the-owner-signs-in-with": "اینجا فقط مالک وارد Trakt می‌شود. با Trakt خودتان از حساب من وارد شوید."
 }

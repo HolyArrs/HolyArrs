@@ -108,6 +108,7 @@ var tableOwner = map[string]string{
 	"explore_pool":   "metadata",
 	"explore_titles": "metadata",
 	"card_art":       "metadata",
+	"trakt_people":   "metadata",
 
 	// mediafiles
 	"titles":                  "mediafiles",

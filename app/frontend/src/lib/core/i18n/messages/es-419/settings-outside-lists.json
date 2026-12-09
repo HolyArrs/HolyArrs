@@ -95,5 +95,6 @@
 	"settings.outsideLists.traktSignOut": "Cerrar sesión en Trakt",
 	"settings.outsideLists.traktSignedIn": "Sesión iniciada en Trakt",
 	"settings.outsideLists.traktSignedOut": "Sesión de Trakt cerrada",
-	"settings.outsideLists.traktClientSecretLabel": "Client secret (solo si tu app de Trakt tiene uno)"
+	"settings.outsideLists.traktClientSecretLabel": "Client secret (solo si tu app de Trakt tiene uno)",
+	"settings.outsideLists.traktOwnerOnly": "Aquí solo el propietario inicia sesión en Trakt. Inicia sesión con tu propio Trakt en <a>Mi cuenta</a>."
 }

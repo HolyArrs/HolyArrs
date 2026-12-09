@@ -2534,5 +2534,8 @@
 	"server.migrate.the-default-languages-for-shows-are": "os idiomas predefinidos das séries voltaram como estavam",
 	"server.discover.send-an-api-key-with-the": "envie uma chave de API com o âmbito {scopemetrics}",
 	"server.requests.the-owner-has-not-turned-on-favourites": "o proprietário não ativou os favoritos em Regras de pedidos",
-	"server.requests.link-your-jellyfin-or-emby-account": "associe primeiro a sua conta Jellyfin ou Emby"
+	"server.requests.link-your-jellyfin-or-emby-account": "associe primeiro a sua conta Jellyfin ou Emby",
+	"server.requests.the-owner-has-not-added-a": "o proprietário não adicionou uma app Trakt em Definições > Listas externas",
+	"server.requests.your-account-may-not-use-trakt": "a sua conta não pode usar o Trakt aqui",
+	"server.requests.only-the-owner-signs-in-with": "Aqui só o proprietário inicia sessão no Trakt. Inicie sessão com o seu Trakt em A minha conta."
 }

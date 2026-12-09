@@ -2534,5 +2534,8 @@
 	"server.migrate.the-default-languages-for-shows-are": "番組の初期の言語を元に戻しました",
 	"server.discover.send-an-api-key-with-the": "スコープ {scopemetrics} の API キーを送ってください",
 	"server.requests.the-owner-has-not-turned-on-favourites": "リクエストのルールで、オーナーがお気に入りをオンにしていません",
-	"server.requests.link-your-jellyfin-or-emby-account": "先に Jellyfin または Emby のアカウントを連携してください"
+	"server.requests.link-your-jellyfin-or-emby-account": "先に Jellyfin または Emby のアカウントを連携してください",
+	"server.requests.the-owner-has-not-added-a": "所有者が「設定 > 外部リスト」で Trakt アプリを追加していません",
+	"server.requests.your-account-may-not-use-trakt": "このアカウントではここで Trakt を使えません",
+	"server.requests.only-the-owner-signs-in-with": "ここで Trakt にサインインできるのは所有者だけです。自分の Trakt はマイアカウントでサインインしてください。"
 }

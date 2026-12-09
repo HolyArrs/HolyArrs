@@ -455,5 +455,18 @@
 	"accounts.appTokens.failed": "無法移除應用程式登入",
 	"accounts.account.favourites": "{server} 最愛",
 	"accounts.account.favouriteAdd": "將我請求的內容加入最愛",
-	"accounts.account.favouriteAddHint": "到達後加入。請求被刪除時會移除。"
+	"accounts.account.favouriteAddHint": "到達後加入。請求被刪除時會移除。",
+	"accounts.account.trakt": "Trakt",
+	"accounts.account.traktDesc": "用你自己的 Trakt 帳號登入，把你在那裡看過的內容帶進來。",
+	"accounts.account.traktBringIn": "帶入我在別處看過的內容",
+	"accounts.account.traktBringInHint": "你在 Trakt 上看過的內容會在你的媒體庫中顯示為已看。",
+	"accounts.account.traktNotSignedIn": "尚未登入 Trakt",
+	"accounts.account.traktSignIn": "使用 Trakt 登入",
+	"accounts.account.traktSignedInAs": "已登入為 {name}。",
+	"accounts.account.traktDeviceSteps": "在任何裝置上開啟 <a>{url}</a> 並輸入 <code>{code}</code>。此頁面會等待你核准。",
+	"accounts.account.traktSignOut": "登出 Trakt",
+	"accounts.account.traktSignedIn": "已登入 Trakt",
+	"accounts.account.traktSignedOut": "已登出 Trakt",
+	"accounts.account.traktDenied": "Trakt 登入遭到拒絕。",
+	"accounts.account.traktExpired": "代碼已過期。請重新開始。"
 }

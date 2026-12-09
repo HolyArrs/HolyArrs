@@ -2534,5 +2534,8 @@
 	"server.migrate.the-default-languages-for-shows-are": "telesailen hizkuntza lehenetsiak lehen bezala daude berriro",
 	"server.discover.send-an-api-key-with-the": "bidali {scopemetrics} eremuko API gako bat",
 	"server.requests.the-owner-has-not-turned-on-favourites": "jabeak ez ditu gogokoak aktibatu Eskaera-arauetan",
-	"server.requests.link-your-jellyfin-or-emby-account": "lotu lehenik zure Jellyfin edo Emby kontua"
+	"server.requests.link-your-jellyfin-or-emby-account": "lotu lehenik zure Jellyfin edo Emby kontua",
+	"server.requests.the-owner-has-not-added-a": "jabeak ez du Trakt aplikaziorik gehitu Ezarpenak > Kanpoko zerrendak atalean",
+	"server.requests.your-account-may-not-use-trakt": "zure kontuak ezin du Trakt hemen erabili",
+	"server.requests.only-the-owner-signs-in-with": "Hemen jabeak bakarrik hasten du saioa Trakt-en. Hasi saioa zure Trakt-ekin Nire kontua atalean."
 }

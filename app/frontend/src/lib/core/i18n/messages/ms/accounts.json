@@ -455,5 +455,18 @@
 	"accounts.appTokens.failed": "Tidak dapat membuang log masuk apl",
 	"accounts.account.favourites": "Kegemaran {server}",
 	"accounts.account.favouriteAdd": "Jadikan apa yang saya minta sebagai kegemaran",
-	"accounts.account.favouriteAddHint": "Apabila tiba. Dibuang semula jika permintaan dipadam."
+	"accounts.account.favouriteAddHint": "Apabila tiba. Dibuang semula jika permintaan dipadam.",
+	"accounts.account.trakt": "Trakt",
+	"accounts.account.traktDesc": "Log masuk dengan akaun Trakt anda sendiri untuk membawa masuk apa yang anda tonton di sana.",
+	"accounts.account.traktBringIn": "Bawa masuk apa yang saya tonton di tempat lain",
+	"accounts.account.traktBringInHint": "Apa yang anda tonton di Trakt dipaparkan sebagai sudah ditonton dalam Pustaka anda.",
+	"accounts.account.traktNotSignedIn": "Belum log masuk ke Trakt",
+	"accounts.account.traktSignIn": "Log masuk dengan Trakt",
+	"accounts.account.traktSignedInAs": "Log masuk sebagai {name}.",
+	"accounts.account.traktDeviceSteps": "Pada mana-mana peranti, buka <a>{url}</a> dan masukkan <code>{code}</code>. Halaman ini menunggu sehingga anda meluluskan.",
+	"accounts.account.traktSignOut": "Log keluar daripada Trakt",
+	"accounts.account.traktSignedIn": "Sudah log masuk ke Trakt",
+	"accounts.account.traktSignedOut": "Sudah log keluar daripada Trakt",
+	"accounts.account.traktDenied": "Log masuk Trakt ditolak.",
+	"accounts.account.traktExpired": "Kod sudah tamat tempoh. Mulakan semula."
 }

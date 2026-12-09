@@ -2534,5 +2534,8 @@
 	"server.migrate.the-default-languages-for-shows-are": "zadani jezici za serije vraćeni su kakvi su bili",
 	"server.discover.send-an-api-key-with-the": "pošaljite API ključ s opsegom {scopemetrics}",
 	"server.requests.the-owner-has-not-turned-on-favourites": "vlasnik nije uključio favorite u Pravilima zahtjeva",
-	"server.requests.link-your-jellyfin-or-emby-account": "prvo povežite svoj Jellyfin ili Emby račun"
+	"server.requests.link-your-jellyfin-or-emby-account": "prvo povežite svoj Jellyfin ili Emby račun",
+	"server.requests.the-owner-has-not-added-a": "vlasnik nije dodao Trakt aplikaciju u Postavke > Vanjski popisi",
+	"server.requests.your-account-may-not-use-trakt": "vaš račun ovdje ne može koristiti Trakt",
+	"server.requests.only-the-owner-signs-in-with": "Ovdje se u Trakt prijavljuje samo vlasnik. Prijavite se svojim Traktom pod Moj račun."
 }

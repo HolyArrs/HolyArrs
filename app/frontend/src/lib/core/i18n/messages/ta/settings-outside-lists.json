@@ -95,5 +95,6 @@
 	"settings.outsideLists.traktSignOut": "Trakt இலிருந்து வெளியேறு",
 	"settings.outsideLists.traktSignedIn": "Trakt இல் உள்நுழைந்தீர்கள்",
 	"settings.outsideLists.traktSignedOut": "Trakt இலிருந்து வெளியேறினீர்கள்",
-	"settings.outsideLists.traktClientSecretLabel": "Client secret (உங்கள் Trakt செயலியில் இருந்தால் மட்டும்)"
+	"settings.outsideLists.traktClientSecretLabel": "Client secret (உங்கள் Trakt செயலியில் இருந்தால் மட்டும்)",
+	"settings.outsideLists.traktOwnerOnly": "இங்கே உரிமையாளர் மட்டுமே Trakt-இல் உள்நுழைவார். உங்கள் சொந்த Trakt-உடன் <a>என் கணக்கு</a> பகுதியில் உள்நுழையவும்."
 }

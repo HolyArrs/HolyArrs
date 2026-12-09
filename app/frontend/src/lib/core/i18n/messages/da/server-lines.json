@@ -2534,5 +2534,8 @@
 	"server.migrate.the-default-languages-for-shows-are": "standardsprogene for serier er tilbage, som de var",
 	"server.discover.send-an-api-key-with-the": "send en API-nøgle med omfanget {scopemetrics}",
 	"server.requests.the-owner-has-not-turned-on-favourites": "ejeren har ikke slået favoritter til under Anmodningsregler",
-	"server.requests.link-your-jellyfin-or-emby-account": "forbind først din Jellyfin- eller Emby-konto"
+	"server.requests.link-your-jellyfin-or-emby-account": "forbind først din Jellyfin- eller Emby-konto",
+	"server.requests.the-owner-has-not-added-a": "ejeren har ikke tilføjet en Trakt-app under Indstillinger > Lister udefra",
+	"server.requests.your-account-may-not-use-trakt": "din konto må ikke bruge Trakt her",
+	"server.requests.only-the-owner-signs-in-with": "Her logger kun ejeren ind med Trakt. Log ind med din egen Trakt under Min konto."
 }

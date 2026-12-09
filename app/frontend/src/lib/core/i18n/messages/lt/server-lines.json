@@ -2534,5 +2534,8 @@
 	"server.migrate.the-default-languages-for-shows-are": "numatytosios serialų kalbos grąžintos, kaip buvo",
 	"server.discover.send-an-api-key-with-the": "siųskite API raktą su {scopemetrics} sritimi",
 	"server.requests.the-owner-has-not-turned-on-favourites": "savininkas Užsakymų taisyklėse neįjungė mėgstamų",
-	"server.requests.link-your-jellyfin-or-emby-account": "pirmiausia susiekite savo Jellyfin arba Emby paskyrą"
+	"server.requests.link-your-jellyfin-or-emby-account": "pirmiausia susiekite savo Jellyfin arba Emby paskyrą",
+	"server.requests.the-owner-has-not-added-a": "savininkas nepridėjo Trakt programėlės skiltyje Nustatymai > Išoriniai sąrašai",
+	"server.requests.your-account-may-not-use-trakt": "jūsų paskyra čia negali naudoti Trakt",
+	"server.requests.only-the-owner-signs-in-with": "Čia prie Trakt jungiasi tik savininkas. Savo Trakt paskyra prisijunkite skiltyje Mano paskyra."
 }
