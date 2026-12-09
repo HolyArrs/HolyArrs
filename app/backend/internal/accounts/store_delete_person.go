@@ -44,6 +44,8 @@ func removePersonRow(ctx context.Context, q conn, id int64, now, by string) erro
 		"DELETE FROM album_follows WHERE user_id = ?",
 		"DELETE FROM plex_watchlist_items WHERE user_id = ?",
 		"DELETE FROM plex_watchlist_added WHERE user_id = ?",
+		"DELETE FROM media_favourite_people WHERE user_id = ?",
+		"DELETE FROM media_favourites WHERE user_id = ?",
 		"DELETE FROM explore_pool WHERE member_id = ?",
 		"DELETE FROM explore_prefs WHERE member_id = ?",
 		"DELETE FROM explore_counts WHERE member_id = ?",

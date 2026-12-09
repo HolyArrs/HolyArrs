@@ -382,6 +382,7 @@ GET /log see
 GET /login admin
 GET /mcp see
 GET /mediacover/{id}/{file} see
+GET /metrics admin
 GET /movie see
 GET /movie/lookup see
 GET /movie/lookup/imdb see

@@ -223,6 +223,8 @@
 	"settings.index.downloaders.remove-defaults.what-removing-a-download-does-by-default.words": "നീക്കം ചെയ്യുക ഫയലുകൾ ഇല്ലാതാക്കുക ഒഴിവാക്കി വീണ്ടും തിരയുക",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.label": "അടുത്ത ഡൗൺലോഡർ ശ്രമിക്കുക",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.words": "പകരം ഡൗൺലോഡർ",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.label": "സ്വയം ഡൗൺലോഡ് ചെയ്യുക",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.words": "നിർത്തുക ഓട്ടോമാറ്റിക് ഡൗൺലോഡ് മാനുവൽ",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.label": "ഒരു ഡൗൺലോഡറിലേക്ക് അയക്കുന്നതിനിടയിലെ സെക്കൻഡുകൾ",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.words": "താമസം സെക്കൻഡ് അയക്കുക",
 	"settings.index.pick-rules.pick-rules-card.quality.label": "ഗുണമേന്മ",

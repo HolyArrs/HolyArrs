@@ -223,6 +223,8 @@
 	"settings.index.downloaders.remove-defaults.what-removing-a-download-does-by-default.words": "நீக்கு கோப்புகள் நிராகரிக்கப்பட்டது மீண்டும் தேடு remove delete files turned down search again",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.label": "அடுத்த பதிவிறக்கியை முயல்",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.words": "மாற்று பதிவிறக்கி fallback downloader",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.label": "தானாகப் பதிவிறக்கு",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.words": "நிறுத்து தானியங்கி பதிவிறக்கம் கைமுறை",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.label": "ஒரு பதிவிறக்கிக்கு அனுப்பும் இடைவெளி (வினாடிகள்)",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.words": "தாமதம் வினாடிகள் அனுப்பு delay seconds send",
 	"settings.index.pick-rules.pick-rules-card.quality.label": "தரம்",

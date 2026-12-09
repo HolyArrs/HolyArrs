@@ -72,6 +72,7 @@
 	"settings.libraryFolders.newAudioHint": "Kode bahasa, seperti it. Film dan acara baru di sini dimulai dengan itu pada salinan utama. Kosong menerima audio apa pun.",
 	"settings.libraryFolders.lookOnly": "Hanya lihat: jangan pernah ubah file di sini",
 	"settings.libraryFolders.lookOnlyHint": "HolyArrs menampilkan isi folder ini agar kamu tahu sudah memilikinya, tetapi tidak pernah mengunduh ke sana, mengganti nama, memindahkan, atau menghapus apa pun. Untuk file yang dikelola aplikasi lain, seperti tautan .strm.",
+	"settings.libraryFolders.lookOnlyOneFile": "Agar hanya satu file yang tidak diganti, gunakan {label} di halaman judulnya.",
 	"settings.libraryFolders.lookOnlyState": "Hanya lihat",
 	"settings.libraryFolders.flat": "Film berupa file langsung di folder ini",
 	"settings.libraryFolders.flatHint": "Nyalakan jika film kamu ada di sini sebagai file tanpa folder masing-masing. Film baru juga disimpan di sini sebagai file. Mengubah ini tidak pernah memindahkan file.",

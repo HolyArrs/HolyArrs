@@ -1,15 +1,17 @@
 <script lang="ts">
 	import { emptySearchKey } from '#lib/discover/index.ts';
-	import { LibraryDialogs, LibraryList, LibrarySavedFilters, LibrarySelectBar, LibraryTagsDialog, LibrarySortFilter, LibraryToolbar, anchorOf, grow, lander, linkedPeople, listWaits, noFilter, partOff, placeGate, placeTop, reading, shrink, untilSettled, type Anchor, type View } from '#lib/mediafiles/index.ts';
+	import { LibraryDialogs, LibraryRelinkDialog, LibraryRemoveDialog, LibraryList, LibrarySavedFilters, LibrarySelectBar, LibraryTagsDialog, LibrarySortFilter, LibraryToolbar, anchorOf, grow, lander, linkedPeople, listWaits, noFilter, partOff, placeGate, placeTop, reading, shrink, untilSettled, type Anchor, type View } from '#lib/mediafiles/index.ts';
 		import Icon from '#lib/ui/Icon.svelte';
 	import Chip from '#lib/ui/Chip.svelte';
 	import Button from '#lib/ui/Button.svelte';
+	import { QuickAsk } from '#lib/requests/index.ts';
+	import { discoverCard, type ExploreCard } from '#lib/ui/title-cards.ts';
 	import IconButton from '#lib/ui/IconButton.svelte';
 	import type { MenuItem } from '#lib/ui/Menu.svelte';
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import { audienceOf } from '#lib/ui/title-status.ts';
 	import { densityLabels, loadDensity, loadPosterSize, posterLabels, saveDensity, savePosterSize, type Density, type PosterSize } from '#lib/ui/library-art.ts';
-	import { libraryGrid, filters, kinds, matchesTitleQuery, ofKind, titleQuery, type Kind, readFilter, activeCount, filterCounts, loadColumns, loadSaved, loadSort, saveSort, passes, saveColumns, saveSaved, sortTitles, sortsFor, startDir, chosenColumns, columnsFor, defaultSort, type Column, type FilterContext, type FilterState, type LibKind, type SavedFilter, type SortDir, type SortKey, detailLabels, flipFrom, loadPosterDetail, savePosterDetail, loadPosterDates, savePosterDates, type PosterDetail, rememberLibraryKind, partsNow, codecLabel, resolutionLabel, type CopySearchPreview, type CopySearchResult, deleteBody, statusCount, bulkSearchBody, folderFor } from '#lib/mediafiles/index.ts';
+	import { libraryGrid, filters, kinds, matchesTitleQuery, ofKind, titleQuery, type Kind, readFilter, activeCount, filterCounts, loadColumns, loadSaved, loadSort, saveSort, passes, saveColumns, saveSaved, sortTitles, sortsFor, startDir, chosenColumns, columnsFor, defaultSort, type Column, type FilterContext, type FilterState, type LibKind, type SavedFilter, type SortDir, type SortKey, detailLabels, flipFrom, loadPosterDetail, savePosterDetail, loadPosterDates, savePosterDates, type PosterDetail, rememberLibraryKind, partsNow, codecLabel, resolutionLabel, type CopySearchPreview, type CopySearchResult, statusCount, bulkSearchBody, folderFor, type BulkRemove, type RelinkResult, collectionTmdb, loadMissing, type MissingParts, forLater } from '#lib/mediafiles/index.ts';
 	import { episodeLabel, showProgress } from '#lib/shows/index.ts';
 	import { artistProgress, artistHref, UnmatchedMusicNote } from '#lib/music/index.ts';
 	import { DlFind, searchShortcut, dlTop } from '#lib/downloads/index.ts';
@@ -20,7 +22,7 @@
 	import { to } from '#lib/core/paths.ts';
 	import { api, message } from '#lib/core/api.ts';
 	import { live } from '#lib/core/live.svelte.ts';
-	import { date } from '#lib/core/format.ts';
+	import { bytes, date } from '#lib/core/format.ts';
 	import { reducedMotion } from '#lib/core/motion.ts';
 	import { DUR, EASE } from '#lib/core/transitions.ts';
 	import { bareNames, plainReason } from '#lib/core/plain.ts';
@@ -64,6 +66,9 @@
 	let sort = $state(readSort(page.url.searchParams, readKind(page.url.searchParams.get('kind'))));
 	let q = $state(page.url.searchParams.get('q')?.slice(0, 256) ?? '');
 	let groupSets = $state(page.url.searchParams.get('group') === 'series');
+	// Show missing (#1203): a collection's movies the Library lacks, under its heading; only = the headings and those movies.
+	const readMissing = (v: string | null): 'off' | 'on' | 'only' => (v === 'on' || v === 'only' ? v : 'off');
+	let missingMode = $state(readMissing(page.url.searchParams.get('missing')));
 	$effect(() => {
 		const p = params();
 		kind = readKind(p.get('kind'));
@@ -71,6 +76,7 @@
 		sort = readSort(p, kind);
 		q = p.get('q')?.slice(0, 256) ?? '';
 		groupSets = p.get('group') === 'series';
+		missingMode = readMissing(p.get('missing'));
 	});
 	function syncUrl() {
 		const url = new URL((page.shallow?.url ?? page.url).href);
@@ -90,6 +96,7 @@
 		set('sort', sort.key === d.key ? null : sort.key);
 		set('dir', sort.dir === (sort.key === d.key ? d.dir : startDir(sort.key)) ? null : sort.dir);
 		set('group', groupSets ? 'series' : null);
+		set('missing', groupSets && missingMode !== 'off' ? missingMode : null);
 		url.searchParams.delete('layout');
 		void goto(url, { replace: true, shallow: true, reset: false });
 	}
@@ -222,6 +229,48 @@
 	});
 	const seriesName = (id: number) => series.find((s) => s.id === id)?.name ?? tr('library.page.collection');
 
+	// Missing movies per collection (#1203), read once the switch is on; the server keeps each collection's movies a day.
+	let missingByTmdb = $state<Map<string, MissingParts>>(new Map());
+	let missingRead = '';
+	$effect(() => {
+		if (!grouped || missingMode === 'off' || !series.length) return;
+		const ids = series.map(collectionTmdb).filter(Boolean);
+		const key = ids.join(',');
+		if (key === missingRead) return;
+		missingRead = key;
+		void loadMissing(api.get, ids, (m) => (missingByTmdb = m)).then((m) => (missingByTmdb = m));
+	});
+	const missingOfSet = (id: number) => {
+		const c = series.find((s) => s.id === id);
+		return c ? missingByTmdb.get(collectionTmdb(c)) : undefined;
+	};
+	const keepOf = (id: number) => series.find((s) => s.id === id)?.keep_complete ?? false;
+	async function setKeepSet(id: number, on: boolean) {
+		try {
+			await api.put(`/collections/${id}/keep`, { keep_complete: on });
+			series = series.map((s) => (s.id === id ? { ...s, keep_complete: on } : s));
+			toasts.push(tr(on ? 'mediafiles.missing.keepOn' : 'mediafiles.missing.keepOff', { name: seriesName(id) }), 'ok');
+		} catch (e) {
+			toasts.push(message(e), 'fail');
+		}
+	}
+	let flow: ReturnType<typeof QuickAsk> | undefined = $state();
+	// Every missing movie that can still be added or requested, once each, for Add all missing.
+	const allMissing = $derived.by(() => {
+		if (!grouped || missingMode === 'off' || !flow) return [] as ExploreCard[];
+		const seen = new Set<string>();
+		const out: ExploreCard[] = [];
+		for (const c of series) {
+			for (const p of missingByTmdb.get(collectionTmdb(c))?.parts ?? []) {
+				if (seen.has(p.tmdb_id)) continue;
+				seen.add(p.tmdb_id);
+				const card = flow.live(discoverCard(p, 'missing'));
+				if (!card.titleId && flow.action(card)) out.push(card);
+			}
+		}
+		return out;
+	});
+
 	// Titles with subtitles still wanted (movies and TV shows), from the same list the subtitles search uses.
 	let subsTitles = $state<Set<number> | null>(null);
 	// Titles anybody watched, for the owner's and admins' filter; null while watch history is off or unread.
@@ -349,7 +398,8 @@
 	let picked = $state<Set<number>>(new Set());
 	let busy = $state(false);
 	let deleteIds = $state<number[]>([]);
-	let deleteDialog = $state<HTMLDialogElement | null>(null);
+	let removeDialog = $state<{ open: (ids: number[]) => void; isOpen: () => boolean } | null>(null);
+	let relinkDialog = $state<{ open: (ids: number[]) => void } | null>(null);
 	let rules = $state<{ id: number; name: string; kinds: string[] }[]>([]);
 	let folders = $state<{ id: number; path: string; kind: string; label: string }[]>([]);
 	function loadFolders() { return api.get<{ library_folders: typeof folders }>('/library-folders').then((r) => (folders = r.library_folders)).catch(() => {}); }
@@ -398,6 +448,18 @@
 		report(keep ? 'keep' : 'unkeep', failed, ids.length);
 		await load();
 	}
+	// Download now (#1527): titles added for later start being kept up to date and are searched for at once.
+	async function downloadNow(ids: number[]) {
+		busy = true;
+		const failed = await eachTitle(ids, async (id) => {
+			await api.put(`/titles/${id}`, { keep_up_to_date: true });
+			await api.post(`/titles/${id}/search`, {});
+		});
+		busy = false;
+		report('searching', failed, ids.length);
+		await load();
+	}
+	const laterIds = $derived(pickedShown.filter(forLater).map((t) => t.id));
 	async function setRules(ids: number[], rule: { id: number; name: string }) {
 		busy = true;
 		const failed = await eachTitle(ids, (id) => api.put(`/titles/${id}`, { pick_rules_id: rule.id }));
@@ -530,16 +592,31 @@
 	function askDelete(ids: number[]) {
 		if (!ids.length) return;
 		deleteIds = ids;
-		deleteDialog?.showModal();
+		removeDialog?.open(ids);
 	}
-	async function confirmDelete() {
-		const ids = deleteIds;
-		busy = true;
-		// Files stay on disk; the title page offers the file and Never-add choices.
-		const failed = await eachTitle(ids, (id) => api.post(`/titles/${id}/delete`, deleteBody({}, false, false, true)));
-		busy = false;
-		deleteDialog?.close();
-		report('removed', failed, ids.length, tr('mediafiles.delete.stay'));
+	// The server removed what it could; a title it left (a protected copy, a file that would not move) is named.
+	async function removed(r: BulkRemove | null, ids: number[], files: boolean) {
+		if (!r) report('removed', ids.length, ids.length);
+		else {
+			const left = [...r.protected, ...r.failed.map((f) => f.name || `#${f.title_id}`)];
+			const note = files && !r.hands_off ? tr('mediafiles.bulk.doneFiles', { n: r.files.toLocaleString(appLocale()), size: bytes(r.bytes) }) : tr('mediafiles.delete.stay');
+			if (left.length) toasts.push(tr(`library.report.removed.${ids.length === 1 ? 'partOne' : 'partMany'}`, { ok: r.applied, total: ids.length }), 'info', { body: tr('mediafiles.bulk.failed', { names: left.join(', ') }) });
+			else report('removed', 0, r.applied, note);
+		}
+		stopSelecting();
+		await load();
+	}
+	function relinkTitles(ids: number[]) {
+		if (ids.length) relinkDialog?.open(ids);
+	}
+	async function relinked(rs: RelinkResult[] | null) {
+		if (!rs) toasts.push(tr('mediafiles.bulk.relinkError'), 'info');
+		else {
+			const bad = rs.filter((r) => r.error);
+			const ok = rs.length - bad.length;
+			if (bad.length) toasts.push(tr('mediafiles.bulk.relinkDone', { n: ok.toLocaleString(appLocale()) }), 'info', { body: tr('mediafiles.bulk.relinkFailed', { names: bad.map((r) => `${r.name || '#' + r.title_id}: ${r.error}`).join('; ') }) });
+			else toasts.push(tr('mediafiles.bulk.relinkDone', { n: ok.toLocaleString(appLocale()) }), 'ok');
+		}
 		stopSelecting();
 		await load();
 	}
@@ -606,6 +683,7 @@
 	const phoneActs = $derived<MenuItem[]>([
 		{ label: allPicked ? tr('mediafiles.select.none') : tr('mediafiles.select.all', { n: shown.length.toLocaleString(appLocale()) }), icon: 'check', onselect: pickAll },
 		{ kind: 'separator' },
+		...(laterIds.length ? ([{ label: tr('mediafiles.select.downloadNow', { n: laterIds.length }), icon: 'download', disabled: busy, onselect: () => downloadNow(laterIds) }] as MenuItem[]) : []),
 		{ label: tr('mediafiles.select.keep'), icon: 'bellOn', disabled: busy || !pickedShown.length, onselect: () => setKeep(pickedShown.map((t) => t.id), true) },
 		{ label: tr('mediafiles.select.stopKeeping'), icon: 'bell', disabled: busy || !pickedShown.length, onselect: () => setKeep(pickedShown.map((t) => t.id), false) },
 		{ label: tr('mediafiles.select.searchNow'), icon: 'search', disabled: busy || !pickedShown.length, onselect: () => searchTitles(pickedShown.map((t) => t.id)) },
@@ -613,12 +691,13 @@
 		...(kind === 'movie' ? ([{ label: tr('mediafiles.select.findCopy'), icon: 'copy', disabled: busy || !copyPicks.length, onselect: reviewCopies }] as MenuItem[]) : []),
 		...(kind === 'artist' ? [] : [audioItem]),
 		{ label: tr('library.rename.title'), icon: 'pencil', disabled: busy || !pickedShown.length, onselect: () => renameTitles(pickedShown.map((t) => t.id)) },
+		...(session.s.handsOff ? [] : ([{ label: tr('mediafiles.bulk.relink'), icon: 'folder', disabled: busy || !pickedShown.length, onselect: () => relinkTitles(pickedShown.map((t) => t.id)) }] as MenuItem[])),
 		...(rulesItems.length ? ([{ kind: 'separator' }, { kind: 'heading', label: tr('mediafiles.select.quality') }, ...rulesItems] as MenuItem[]) : []),
 		{ kind: 'separator' }, { kind: 'heading', label: tr('mediafiles.select.tags') }, ...tagsItems,
 		...(moveItems.length > 1 ? ([{ kind: 'separator' }, { kind: 'heading', label: tr('library.page.moveTo') }, ...moveItems] as MenuItem[]) : [])
 	]);
 	function selectKey(e: KeyboardEvent) {
-		if (selecting && e.key === 'Escape' && !deleteDialog?.open) stopSelecting();
+		if (selecting && e.key === 'Escape' && !removeDialog?.isOpen()) stopSelecting();
 	}
 	function progressText(t: TitleView): string {
 		if (t.kind === 'show') return showProgress(t.show);
@@ -749,7 +828,7 @@
 		<div class="chips" role="group" aria-label={tr('library.page.activeFilters')} in:grow out:shrink>
 			{#if filter.folder}<Chip label={folders.find((f) => f.id === filter.folder)?.label || folders.find((f) => f.id === filter.folder)?.path || tr('mediafiles.sortFilter.folderId', { id: filter.folder })} selected onclick={() => setFilter({ folder: 0 })} onremove={() => setFilter({ folder: 0 })} />{/if}
 			{#if filter.status !== 'all'}<Chip label={filters.find(([f]) => f === filter.status)?.[1] ?? ''} selected onclick={() => setFilter({ status: 'all' })} onremove={() => setFilter({ status: 'all' })} />{/if}
-			{#if filter.kept !== 'any'}<Chip label={filter.kept === 'on' ? tr('mediafiles.sortFilter.kept') : tr('mediafiles.state.notKept')} selected onclick={() => setFilter({ kept: 'any' })} onremove={() => setFilter({ kept: 'any' })} />{/if}
+			{#if filter.kept !== 'any'}<Chip label={filter.kept === 'on' ? tr('mediafiles.sortFilter.kept') : filter.kept === 'later' ? tr('mediafiles.state.forLater') : tr('mediafiles.state.notKept')} selected onclick={() => setFilter({ kept: 'any' })} onremove={() => setFilter({ kept: 'any' })} />{/if}
 			{#if filter.asker !== 'anyone'}<Chip label={filter.asker === 'me' ? tr('library.page.askedByMe') : tr('library.page.askedBy', { name: askers.find((p) => String(p.id) === filter.asker)?.name ?? tr('library.page.someone') })} selected onclick={() => setFilter({ asker: 'anyone' })} onremove={() => setFilter({ asker: 'anyone' })} />{/if}
 			{#if filter.series}<Chip label={tr('library.page.collectionChip', { name: seriesName(filter.series) })} selected onclick={() => setFilter({ series: 0 })} onremove={() => setFilter({ series: 0 })} />{/if}
 			{#if filter.codec}<Chip label={codecLabel(filter.codec)} selected onclick={() => setFilter({ codec: '' })} onremove={() => setFilter({ codec: '' })} />{/if}
@@ -758,6 +837,8 @@
 			{#if filter.watched}<Chip label={tr('mediafiles.watched.byAnyone')} selected onclick={() => setFilter({ watched: false })} onremove={() => setFilter({ watched: false })} />{/if}
 			{#if q}<Chip label={tr('library.page.searchChip', { q })} selected onclick={clearSearch} onremove={clearSearch} />{/if}
 			{#if grouped}<Chip label={tr('library.page.grouped')} selected onclick={() => { groupSets = false; syncUrl(); }} onremove={() => { groupSets = false; syncUrl(); }} />{/if}
+			{#if grouped && missingMode !== 'off'}<Chip label={tr(missingMode === 'only' ? 'mediafiles.sortFilter.onlyMissing' : 'mediafiles.sortFilter.showMissing')} selected onclick={() => { missingMode = 'off'; syncUrl(); }} onremove={() => { missingMode = 'off'; syncUrl(); }} />{/if}
+			{#if allMissing.length >= 2}<Button size="sm" icon="plus" onclick={() => flow?.askAll(tr('mediafiles.missing.allCollections'), allMissing)} data-testid="add-all-missing">{tr(allMissing.some((c) => flow?.action(c) === 'add') ? 'mediafiles.missing.addAll' : 'mediafiles.missing.askAll', { n: allMissing.length })}</Button>{/if}
 			<Button variant="plain" size="md" onclick={clearFilters}>{tr('library.page.clear')}</Button>
 			{#if canManage && filter.subs && shown.length}<span class="t-miss"><Button size="md" icon="search" busy={subsSearching} onclick={searchMissingSubs} data-testid="search-missing-subtitles">{tr('library.page.searchSubs')}</Button></span>{/if}
 			{#if canManage && filter.status === 'missing' && missingCount}<span class="t-miss"><Button size="md" icon="search" disabled={searchingAll} onclick={() => missingDialog?.showModal()} data-testid="search-all-missing">{missingWhat}</Button></span>{/if}
@@ -766,15 +847,18 @@
 	{/if}
 	{#if canManage && kind === 'artist' && betterCount && !partOff('music') && !(filtersOn || q || grouped)}<div class="chips"><span class="t-miss"><Button size="md" icon="search" disabled={searchingAll} onclick={() => (setFilter({ status: 'better' }), missingDialog?.showModal())} data-testid="search-all-better">{tr(`library.page.searchAllBetter.${kind}`)}</Button></span></div>{/if}{#if canManage && (kind === 'artist' || kind === 'all') && !partOff('music')}<UnmatchedMusicNote />{/if}
 	{#if searchError && !error}<p class="search-error" role="alert"><Icon name="alert" size={16} />{plainReason(searchError).text}</p>{/if}
-	<LibraryList bind:this={list} {titles} {shown} {loaded} {error} {view} {kind} {libKind} {filter} {sort} {grouped} {kindTitle} {q} {filtersOn} {who} {canManage} {selecting} {picked} {lastOpenedId} {chosenCols} {density} {posterSize} {posterDetail} {posterDates} {seriesOfTitle} {seriesName} {phone} bind:listWidth bind:cutIds bind:gridEl bind:listEl {progressText} {artistHref} {episodeLabel} {retryLoad} {clearFilters} {togglePick} {startSelecting} {setSort} {searchTitles} {setKeep} {refreshTitle} />
-	<LibrarySelectBar {selecting} {phone} {kind} {busy} pickedCount={pickedShown.length} pickedIds={pickedShown.map((t) => t.id)} shownCount={shown.length} {allPicked} copyPicksCount={copyPicks.length} {phoneActs} {moveItems} {musicItems} {tagsItems} rulesItems={qualityItems} {pickAll} {setKeep} {searchTitles} {reviewCopies} {renameTitles} {askDelete} {stopSelecting} />
+	<LibraryList bind:this={list} {titles} {shown} {loaded} {error} {view} {kind} {libKind} {filter} {sort} {grouped} missing={grouped ? missingMode : 'off'} {missingOfSet} {keepOf} setKeepSet={canManage ? setKeepSet : undefined} {flow} {kindTitle} {q} {filtersOn} {who} {canManage} {selecting} {picked} {lastOpenedId} {chosenCols} {density} {posterSize} {posterDetail} {posterDates} {seriesOfTitle} {seriesName} {phone} bind:listWidth bind:cutIds bind:gridEl bind:listEl {progressText} {artistHref} {episodeLabel} {retryLoad} {clearFilters} {togglePick} {startSelecting} {setSort} {searchTitles} {setKeep} {refreshTitle} />
+	<LibrarySelectBar {selecting} {phone} {kind} {busy} pickedCount={pickedShown.length} pickedIds={pickedShown.map((t) => t.id)} shownCount={shown.length} {allPicked} copyPicksCount={copyPicks.length} {phoneActs} {moveItems} {musicItems} {tagsItems} rulesItems={qualityItems} {pickAll} {setKeep} {searchTitles} {laterIds} {downloadNow} {reviewCopies} {renameTitles} {relinkTitles} relinkOn={!session.s.handsOff} {askDelete} {stopSelecting} />
 </div>
 
+{#if grouped && missingMode !== 'off'}<QuickAsk bind:this={flow} onadded={() => void load()} />{/if}
 <LibraryTagsDialog bind:this={tagsDialog} titles={pickedShown} bind:busy ondone={(_m, failed, total) => { report('tags', failed, total); void load(); }} />
-<LibraryDialogs bind:deleteDialog bind:copyDialog bind:missingDialog bind:saveDialog bind:copyPreview bind:saveName {deleteIds} {deleteWord} {busy} better={filter.status === 'better'} missingCount={filter.status === 'better' ? betterCount : missingCount} {searchingAll} {confirmDelete} {findCopies} searchAllMissing={searchAll} {saveCurrent} bind:renameDialog bind:renameIds {renamed} bind:audioDialog bind:audioCodes audioCount={audioIds.length} {setAudio} />
+<LibraryRemoveDialog bind:this={removeDialog} word={deleteWord} bind:busy ondone={removed} />
+<LibraryRelinkDialog bind:this={relinkDialog} bind:busy ondone={relinked} />
+<LibraryDialogs bind:copyDialog bind:missingDialog bind:saveDialog bind:copyPreview bind:saveName {busy} better={filter.status === 'better'} missingCount={filter.status === 'better' ? betterCount : missingCount} {searchingAll} {findCopies} searchAllMissing={searchAll} {saveCurrent} bind:renameDialog bind:renameIds {renamed} bind:audioDialog bind:audioCodes audioCount={audioIds.length} {setAudio} />
 
 {#snippet sortFilter()}
-	<LibrarySortFilter {kind} {sort} {filter} {counts} {askers} {series} {folders} {subsTitles} {anyoneWatched} {loaded} {myId} {canManage} anyPart={!partOff('movies') || !partOff('shows') || !partOff('music')} {deletedCount} bind:groupSets {phone} {view} {sizeItems} foot={panelFoot} {setSort} {setFilter} {syncUrl} onclose={() => (sortOpen = false)} />
+	<LibrarySortFilter {kind} {sort} {filter} {counts} {askers} {series} {folders} {subsTitles} {anyoneWatched} {loaded} {myId} {canManage} anyPart={!partOff('movies') || !partOff('shows') || !partOff('music')} {deletedCount} bind:groupSets bind:missingMode {phone} {view} {sizeItems} foot={panelFoot} {setSort} {setFilter} {syncUrl} onclose={() => (sortOpen = false)} />
 {/snippet}
 
 {#snippet panelFoot()}{@render savedFilters(false)}{/snippet}
