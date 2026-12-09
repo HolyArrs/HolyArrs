@@ -1336,6 +1336,7 @@
 	"downloads.dp.noMatchTrack": "Ниједна датотека из преузимања не одговара ниједној песми.",
 	"downloads.dp.askImport": "Увести {file} као {name}?",
 	"downloads.dp.askImportReplace": "Увести {file} као {name}? Замењује тренутну датотеку, која иде у „Недавно обрисано”.",
+	"downloads.dp.askImportReplaceForGood": "Увести {file} као {name}? Замењује тренутну датотеку, која се трајно брише, без опозива.",
 	"downloads.dp.imported": "{name} увезено",
 	"downloads.dp.importFailed": "Датотеку није било могуће увести",
 	"downloads.dp.replaceIt": "Замени га",

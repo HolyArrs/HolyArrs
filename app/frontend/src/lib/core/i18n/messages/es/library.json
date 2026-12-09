@@ -415,6 +415,8 @@
 	"library.stats.unit.play.other": "{n} reproducciones",
 	"library.byHand.askReplaceOne": "1 archivo reemplaza un archivo que ya está en la Biblioteca. El archivo antiguo va a Eliminados recientemente. ¿Importar?",
 	"library.byHand.askReplaceMany": "{n} archivos reemplazan archivos que ya están en la Biblioteca. Los archivos antiguos van a Eliminados recientemente. ¿Importar?",
+	"library.byHand.askReplaceOneForGood": "1 archivo reemplaza un archivo que ya está en la Biblioteca. El archivo antiguo se borra para siempre, sin deshacer. ¿Importar?",
+	"library.byHand.askReplaceManyForGood": "{n} archivos reemplazan archivos que ya están en la Biblioteca. Los archivos antiguos se borran para siempre, sin deshacer. ¿Importar?",
 	"library.import.interruptedLeft": "Una importación se detuvo en {done} de {total} carpetas porque saliste de su página. Vuelve a escanear para adoptar el resto; las carpetas ya adoptadas se quedan como están.",
 	"library.import.interruptedSignedOut": "Una importación se detuvo en {done} de {total} carpetas porque tu sesión terminó. Vuelve a escanear para adoptar el resto; las carpetas ya adoptadas se quedan como están.",
 	"library.import.stillTrying": "HolyArrs no responde; sigue intentándolo.",

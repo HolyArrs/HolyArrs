@@ -415,6 +415,8 @@
 	"library.stats.unit.play.other": "{n} predvajanj",
 	"library.byHand.askReplaceOne": "1 datoteka nadomesti datoteko, ki je že v Knjižnici. Stara datoteka gre v Nedavno izbrisano. Uvozim?",
 	"library.byHand.askReplaceMany": "Datoteke ({n}) nadomestijo datoteke, ki so že v Knjižnici. Stare datoteke gredo v Nedavno izbrisano. Uvozim?",
+	"library.byHand.askReplaceOneForGood": "1 datoteka nadomesti datoteko, ki je že v Knjižnici. Stara datoteka se dokončno izbriše, brez razveljavitve. Uvozim?",
+	"library.byHand.askReplaceManyForGood": "Datoteke ({n}) nadomestijo datoteke, ki so že v Knjižnici. Stare datoteke se dokončno izbrišejo, brez razveljavitve. Uvozim?",
 	"library.import.interruptedLeft": "Uvoz se je ustavil pri {done} od {total} map, ker si zapustil njegovo stran. Ponovno preglej, da uvoziš ostale; že prevzete mape ostanejo, kot so.",
 	"library.import.interruptedSignedOut": "Uvoz se je ustavil pri {done} od {total} map, ker se je tvoja prijava končala. Ponovno preglej, da uvoziš ostale; že prevzete mape ostanejo, kot so.",
 	"library.import.stillTrying": "HolyArrs se ne odziva; še vedno poskuša.",

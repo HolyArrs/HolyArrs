@@ -1336,6 +1336,7 @@
 	"downloads.dp.noMatchTrack": "Engin skrá í niðurhalinu passaði við lag.",
 	"downloads.dp.askImport": "Flytja inn {file} sem {name}?",
 	"downloads.dp.askImportReplace": "Flytja inn {file} sem {name}? Hún kemur í stað núverandi skrár, sem fer í „Nýlega eytt“.",
+	"downloads.dp.askImportReplaceForGood": "Flytja inn {file} sem {name}? Hún kemur í stað núverandi skrár, sem er eytt varanlega, ekki hægt að afturkalla.",
 	"downloads.dp.imported": "{name} flutt inn",
 	"downloads.dp.importFailed": "Ekki tókst að flytja inn skrána",
 	"downloads.dp.replaceIt": "Skipta út",

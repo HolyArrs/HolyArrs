@@ -1336,6 +1336,7 @@
 	"downloads.dp.noMatchTrack": "Neviens lejupielādes fails neatbilda nevienam celiņam.",
 	"downloads.dp.askImport": "Importēt {file} kā {name}?",
 	"downloads.dp.askImportReplace": "Importēt {file} kā {name}? Tas aizstāj pašreizējo failu, kas nonāk sadaļā “Nesen dzēstie”.",
+	"downloads.dp.askImportReplaceForGood": "Importēt {file} kā {name}? Tas aizstāj pašreizējo failu, kas tiek dzēsts neatgriezeniski, atsaukt nevar.",
 	"downloads.dp.imported": "{name} importēts",
 	"downloads.dp.importFailed": "Failu neizdevās importēt",
 	"downloads.dp.replaceIt": "Aizstāt",

@@ -415,6 +415,8 @@
 	"library.stats.unit.play.other": "Odtworzenia: {n}",
 	"library.byHand.askReplaceOne": "1 plik zastąpi plik, który już jest w Bibliotece. Stary plik trafi do „Ostatnio usunięte”. Importować?",
 	"library.byHand.askReplaceMany": "Pliki ({n}) zastąpią pliki, które już są w Bibliotece. Stare pliki trafią do „Ostatnio usunięte”. Importować?",
+	"library.byHand.askReplaceOneForGood": "1 plik zastąpi plik, który już jest w Bibliotece. Stary plik zostanie usunięty na zawsze, nie można cofnąć. Importować?",
+	"library.byHand.askReplaceManyForGood": "{n} plików zastąpi pliki, które już są w Bibliotece. Stare pliki zostaną usunięte na zawsze, nie można cofnąć. Importować?",
 	"library.import.interruptedLeft": "Import zatrzymał się na {done} z {total} folderów, bo opuszczono jego stronę. Skanuj ponownie, aby przejąć resztę; foldery już przejęte zostają bez zmian.",
 	"library.import.interruptedSignedOut": "Import zatrzymał się na {done} z {total} folderów, bo Twoje logowanie wygasło. Skanuj ponownie, aby przejąć resztę; foldery już przejęte zostają bez zmian.",
 	"library.import.stillTrying": "HolyArrs nie odpowiada; wciąż próbuje.",

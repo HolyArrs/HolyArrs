@@ -68,6 +68,9 @@ type ByHandScan struct {
 	Path  string       `json:"path"`
 	Files []ByHandFile `json:"files"`
 	More  bool         `json:"more"`
+	// DeleteAtOnce: a file this import replaces is deleted for good, not
+	// held in Recently deleted, so the screen can say so before it asks.
+	DeleteAtOnce bool `json:"delete_at_once"`
 }
 
 // ByHandItem is one file the user chose to import by hand.
@@ -228,6 +231,7 @@ func episodeRef(it mediafiles.Item) mediafiles.EpisodeRef {
 func (im *Importer) ScanByHand(ctx context.Context, root string) (ByHandScan, error) {
 	out := ByHandScan{Path: root, Files: []ByHandFile{}}
 	db := im.Store.Read()
+	out.DeleteAtOnce = DeletesAtOnce(ctx, db)
 	folders, err := database.Select[mediafiles.LibraryFolder](ctx, db, "library_folders", "1 = 1")
 	if err != nil {
 		return out, err

@@ -415,6 +415,8 @@
 	"library.stats.unit.play.other": "{n} main",
 	"library.byHand.askReplaceOne": "1 fail menggantikan fail yang sudah ada dalam Pustaka. Fail lama pergi ke Baru dipadam. Import?",
 	"library.byHand.askReplaceMany": "{n} fail menggantikan fail yang sudah ada dalam Pustaka. Fail lama pergi ke Baru dipadam. Import?",
+	"library.byHand.askReplaceOneForGood": "1 fail menggantikan fail yang sudah ada dalam Pustaka. Fail lama dipadam kekal, tiada buat asal. Import?",
+	"library.byHand.askReplaceManyForGood": "{n} fail menggantikan fail yang sudah ada dalam Pustaka. Fail lama dipadam kekal, tiada buat asal. Import?",
 	"library.import.interruptedLeft": "Satu import berhenti pada {done} daripada {total} folder kerana anda meninggalkan halamannya. Imbas semula untuk mengambil alih yang selebihnya; folder yang sudah diambil alih dibiarkan seperti sedia ada.",
 	"library.import.interruptedSignedOut": "Satu import berhenti pada {done} daripada {total} folder kerana sesi log masuk anda tamat. Imbas semula untuk mengambil alih yang selebihnya; folder yang sudah diambil alih dibiarkan seperti sedia ada.",
 	"library.import.stillTrying": "HolyArrs tidak menjawab; masih mencuba.",

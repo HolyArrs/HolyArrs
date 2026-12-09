@@ -1336,6 +1336,7 @@
 	"downloads.dp.noMatchTrack": "डाउनलोड की कोई फ़ाइल किसी ट्रैक से मेल नहीं खाई।",
 	"downloads.dp.askImport": "{file} को {name} के रूप में इंपोर्ट करें?",
 	"downloads.dp.askImportReplace": "{file} को {name} के रूप में इंपोर्ट करें? यह मौजूदा फ़ाइल की जगह लेगी, जो हाल में मिटाई गई में जाएगी।",
+	"downloads.dp.askImportReplaceForGood": "{file} को {name} के रूप में इंपोर्ट करें? यह मौजूदा फ़ाइल की जगह लेगी, जो हमेशा के लिए मिटा दी जाएगी, वापसी नहीं होगी।",
 	"downloads.dp.imported": "{name} इंपोर्ट हुई",
 	"downloads.dp.importFailed": "फ़ाइल इंपोर्ट नहीं हो सकी",
 	"downloads.dp.replaceIt": "इसे बदलें",

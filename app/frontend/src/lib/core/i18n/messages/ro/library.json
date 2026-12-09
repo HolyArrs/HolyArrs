@@ -415,6 +415,8 @@
 	"library.stats.unit.play.other": "{n} redări",
 	"library.byHand.askReplaceOne": "1 fișier înlocuiește un fișier aflat deja în Bibliotecă. Fișierul vechi merge în Șterse recent. Importi?",
 	"library.byHand.askReplaceMany": "{n} fișiere înlocuiesc fișiere aflate deja în Bibliotecă. Fișierele vechi merg în Șterse recent. Importi?",
+	"library.byHand.askReplaceOneForGood": "1 fișier înlocuiește un fișier aflat deja în Bibliotecă. Fișierul vechi este șters definitiv, fără anulare. Importi?",
+	"library.byHand.askReplaceManyForGood": "{n} fișiere înlocuiesc fișiere aflate deja în Bibliotecă. Fișierele vechi sunt șterse definitiv, fără anulare. Importi?",
 	"library.import.interruptedLeft": "Un import s-a oprit la {done} din {total} foldere pentru că ai părăsit pagina lui. Scanează din nou ca să preiei restul; folderele deja preluate rămân cum sunt.",
 	"library.import.interruptedSignedOut": "Un import s-a oprit la {done} din {total} foldere pentru că autentificarea ta a expirat. Scanează din nou ca să preiei restul; folderele deja preluate rămân cum sunt.",
 	"library.import.stillTrying": "HolyArrs nu răspunde; încă încearcă.",

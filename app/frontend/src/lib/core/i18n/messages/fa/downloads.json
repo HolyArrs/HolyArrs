@@ -1336,6 +1336,7 @@
 	"downloads.dp.noMatchTrack": "هیچ فایلی در دانلود با هیچ ترکی جور نشد.",
 	"downloads.dp.askImport": "{file} به‌عنوان {name} وارد شود؟",
 	"downloads.dp.askImportReplace": "{file} به‌عنوان {name} وارد شود؟ جای فایل فعلی را می‌گیرد که به «اخیراً حذف‌شده» می‌رود.",
+	"downloads.dp.askImportReplaceForGood": "{file} به‌عنوان {name} وارد شود؟ جای فایل فعلی را می‌گیرد که برای همیشه حذف می‌شود، بدون بازگردانی.",
 	"downloads.dp.imported": "{name} وارد شد",
 	"downloads.dp.importFailed": "وارد کردن فایل ممکن نشد",
 	"downloads.dp.replaceIt": "جایگزین کن",

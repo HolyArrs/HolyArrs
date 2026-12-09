@@ -415,6 +415,8 @@
 	"library.stats.unit.play.other": "{n} spilanir",
 	"library.byHand.askReplaceOne": "1 skrá kemur í stað skrár sem er þegar í Safninu. Gamla skráin fer í „Nýlega eytt“. Flytja inn?",
 	"library.byHand.askReplaceMany": "{n} skrár koma í stað skráa sem eru þegar í Safninu. Gömlu skrárnar fara í „Nýlega eytt“. Flytja inn?",
+	"library.byHand.askReplaceOneForGood": "1 skrá kemur í stað skrár sem er þegar í Safninu. Gömlu skránni er eytt varanlega, ekki hægt að afturkalla. Flytja inn?",
+	"library.byHand.askReplaceManyForGood": "{n} skrár koma í stað skráa sem eru þegar í Safninu. Gömlu skránum er eytt varanlega, ekki hægt að afturkalla. Flytja inn?",
 	"library.import.interruptedLeft": "Innflutningur stöðvaðist við {done} af {total} möppum af því að þú fórst af síðunni hans. Skannaðu aftur til að taka upp restina; möppur sem þegar eru teknar upp haldast óbreyttar.",
 	"library.import.interruptedSignedOut": "Innflutningur stöðvaðist við {done} af {total} möppum af því að innskráningin þín rann út. Skannaðu aftur til að taka upp restina; möppur sem þegar eru teknar upp haldast óbreyttar.",
 	"library.import.stillTrying": "HolyArrs svarar ekki; reynir enn.",

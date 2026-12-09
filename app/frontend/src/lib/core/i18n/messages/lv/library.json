@@ -415,6 +415,8 @@
 	"library.stats.unit.play.other": "{n} atskaņošanas",
 	"library.byHand.askReplaceOne": "1 fails aizstāj failu, kas jau ir Bibliotēkā. Vecais fails nonāk sadaļā “Nesen dzēstie”. Importēt?",
 	"library.byHand.askReplaceMany": "Faili ({n}) aizstāj failus, kas jau ir Bibliotēkā. Vecie faili nonāk sadaļā “Nesen dzēstie”. Importēt?",
+	"library.byHand.askReplaceOneForGood": "1 fails aizstāj failu, kas jau ir Bibliotēkā. Vecais fails tiek dzēsts neatgriezeniski, atsaukt nevar. Importēt?",
+	"library.byHand.askReplaceManyForGood": "{n} faili aizstāj failus, kas jau ir Bibliotēkā. Vecie faili tiek dzēsti neatgriezeniski, atsaukt nevar. Importēt?",
 	"library.import.interruptedLeft": "Imports apstājās pie {done} no {total} mapēm, jo tu aizgāji no tā lapas. Skenē vēlreiz, lai pārņemtu pārējās; jau pārņemtās mapes paliek, kā ir.",
 	"library.import.interruptedSignedOut": "Imports apstājās pie {done} no {total} mapēm, jo tava pierakstīšanās beidzās. Skenē vēlreiz, lai pārņemtu pārējās; jau pārņemtās mapes paliek, kā ir.",
 	"library.import.stillTrying": "HolyArrs neatbild; joprojām mēģina.",

@@ -415,6 +415,8 @@
 	"library.stats.unit.play.other": "{n} oynatma",
 	"library.byHand.askReplaceOne": "1 dosya, Kitaplıkta zaten olan bir dosyanın yerini alır. Eski dosya Yakında silinenler bölümüne gider. İçe aktarılsın mı?",
 	"library.byHand.askReplaceMany": "{n} dosya, Kitaplıkta zaten olan dosyaların yerini alır. Eski dosyalar Yakında silinenler bölümüne gider. İçe aktarılsın mı?",
+	"library.byHand.askReplaceOneForGood": "1 dosya, Kitaplıkta zaten olan bir dosyanın yerini alır. Eski dosya kalıcı olarak silinir, geri alınamaz. İçe aktarılsın mı?",
+	"library.byHand.askReplaceManyForGood": "{n} dosya, Kitaplıkta zaten olan dosyaların yerini alır. Eski dosyalar kalıcı olarak silinir, geri alınamaz. İçe aktarılsın mı?",
 	"library.import.interruptedLeft": "Bir içe aktarma, sayfasından ayrıldığın için {total} klasörün {done} tanesinde durdu. Kalanı sahiplenmek için yeniden tara; zaten sahiplenilmiş klasörler olduğu gibi kalır.",
 	"library.import.interruptedSignedOut": "Bir içe aktarma, oturumun sona erdiği için {total} klasörün {done} tanesinde durdu. Kalanı sahiplenmek için yeniden tara; zaten sahiplenilmiş klasörler olduğu gibi kalır.",
 	"library.import.stillTrying": "HolyArrs yanıt vermiyor; denemeye devam ediyor.",

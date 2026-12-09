@@ -1336,6 +1336,7 @@
 	"downloads.dp.noMatchTrack": "Ningún archivo de la descarga coincide con una pista.",
 	"downloads.dp.askImport": "¿Importar {file} como {name}?",
 	"downloads.dp.askImportReplace": "¿Importar {file} como {name}? Reemplaza el archivo actual, que va a Eliminados recientemente.",
+	"downloads.dp.askImportReplaceForGood": "¿Importar {file} como {name}? Reemplaza el archivo actual, que se borra para siempre, sin deshacer.",
 	"downloads.dp.imported": "{name} importado",
 	"downloads.dp.importFailed": "No se pudo importar el archivo",
 	"downloads.dp.replaceIt": "Reemplazarlo",
