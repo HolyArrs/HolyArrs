@@ -3964,6 +3964,10 @@
             ],
             "type": "string"
           },
+          "letter_keep_articles": {
+            "description": "Letter folders use the name as written, keeping a leading The, A or An: T/The Matrix (1999)/ instead of M/ (default off).",
+            "type": "boolean"
+          },
           "multi_disc_track_pattern": {
             "description": "Track file on an album of more than one disc without disc folders; must hold {disc} and {track} (default {disc}-{track} - {track_title}).",
             "type": "string"

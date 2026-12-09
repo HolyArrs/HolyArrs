@@ -97,6 +97,8 @@
 	"settings.naming.groupFlatNote": "Hindi kailanman ginu-grupo ang mga pelikula sa folder na nagtatago sa kanila bilang file.",
 	"settings.naming.groupByLetter": "Igrupo ayon sa unang titik",
 	"settings.naming.groupByLetterHint": "Ilagay ang folder ng bawat pelikula sa folder ng unang titik nito, gaya ng H/Heat (1995). Sinusunod ito ng mga bagong pelikula at pagpapalit ng pangalan.",
+	"settings.naming.keepArticles": "Panatilihin ang The, A at An sa titik",
+	"settings.naming.keepArticlesHint": "Gamitin ang unang titik ng pangalan ayon sa pagkakasulat: T para sa The Matrix, hindi M. Para sa mga pelikula at palabas. Ang mga folder na nagawa na ay lilipat lang kapag nag-rename.",
 	"settings.naming.showGroupByLetterHint": "Ilagay ang folder ng bawat bagong palabas sa folder ng unang titik nito, gaya ng O/The Office (2005).",
 	"settings.naming.deletedMovies": "Mga binurang pelikula",
 	"settings.naming.deletedEpisodes": "Mga binurang episode",

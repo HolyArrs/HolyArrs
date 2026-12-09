@@ -97,6 +97,8 @@
 	"settings.naming.groupFlatNote": "Фільми в теці, яка зберігає їх файлами, ніколи не групуються.",
 	"settings.naming.groupByLetter": "Групувати за першою літерою",
 	"settings.naming.groupByLetterHint": "Тека кожного фільму йде в теку його першої літери, наприклад H/Heat (1995). Нові фільми та перейменування цього дотримуються.",
+	"settings.naming.keepArticles": "Враховувати The, A і An у літері",
+	"settings.naming.keepArticlesHint": "Бере першу літеру назви так, як написано: T для The Matrix, а не M. Для фільмів і серіалів. Уже створені теки переміщуються лише при перейменуванні.",
 	"settings.naming.showGroupByLetterHint": "Тека кожного нового серіалу йде в теку його першої літери, наприклад O/The Office (2005).",
 	"settings.naming.deletedMovies": "Видалені фільми",
 	"settings.naming.deletedEpisodes": "Видалені серії",

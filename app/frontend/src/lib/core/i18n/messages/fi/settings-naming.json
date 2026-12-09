@@ -97,6 +97,8 @@
 	"settings.naming.groupFlatNote": "Kansiossa, joka pitää elokuvat tiedostoina, niitä ei koskaan ryhmitellä.",
 	"settings.naming.groupByLetter": "Ryhmittele alkukirjaimen mukaan",
 	"settings.naming.groupByLetterHint": "Jokaisen elokuvan kansio menee sen alkukirjaimen kansioon, kuten H/Heat (1995). Uudet elokuvat ja uudelleennimeämiset noudattavat tätä.",
+	"settings.naming.keepArticles": "Säilytä The, A ja An kirjaimessa",
+	"settings.naming.keepArticlesHint": "Käyttää nimen ensimmäistä kirjainta sellaisenaan: T elokuvalle The Matrix, ei M. Elokuville ja sarjoille. Jo luodut kansiot siirtyvät vain uudelleennimeämisessä.",
 	"settings.naming.showGroupByLetterHint": "Jokaisen uuden sarjan kansio menee sen alkukirjaimen kansioon, kuten O/The Office (2005).",
 	"settings.naming.deletedMovies": "Poistetut elokuvat",
 	"settings.naming.deletedEpisodes": "Poistetut jaksot",

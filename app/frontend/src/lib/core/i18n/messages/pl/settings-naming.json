@@ -97,6 +97,8 @@
 	"settings.naming.groupFlatNote": "Filmy w folderze, który trzyma je jako pliki, nigdy nie są grupowane.",
 	"settings.naming.groupByLetter": "Grupuj według pierwszej litery",
 	"settings.naming.groupByLetterHint": "Folder każdego filmu trafia do folderu jego pierwszej litery, np. H/Heat (1995). Nowe filmy i zmiany nazw się do tego stosują.",
+	"settings.naming.keepArticles": "Zachowaj The, A i An w literze",
+	"settings.naming.keepArticlesHint": "Używa pierwszej litery nazwy tak, jak jest zapisana: T dla The Matrix, nie M. Dla filmów i seriali. Już utworzone foldery przenoszą się tylko przy zmianie nazwy.",
 	"settings.naming.showGroupByLetterHint": "Folder każdego nowego serialu trafia do folderu jego pierwszej litery, np. O/The Office (2005).",
 	"settings.naming.deletedMovies": "Usunięte filmy",
 	"settings.naming.deletedEpisodes": "Usunięte odcinki",

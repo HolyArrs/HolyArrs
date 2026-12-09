@@ -97,6 +97,8 @@
 	"settings.naming.groupFlatNote": "Filmes em uma pasta que os guarda como arquivos nunca são agrupados.",
 	"settings.naming.groupByLetter": "Agrupar pela primeira letra",
 	"settings.naming.groupByLetterHint": "Coloca a pasta de cada filme numa pasta com sua primeira letra, como H/Heat (1995). Filmes novos e renomeações seguem isso.",
+	"settings.naming.keepArticles": "Manter The, A e An na letra",
+	"settings.naming.keepArticlesHint": "Usa a primeira letra do nome como está escrito: T para The Matrix, não M. Para filmes e séries. As pastas já criadas só mudam ao renomear.",
 	"settings.naming.showGroupByLetterHint": "Coloca a pasta de cada série nova numa pasta com sua primeira letra, como O/The Office (2005).",
 	"settings.naming.deletedMovies": "Filmes apagados",
 	"settings.naming.deletedEpisodes": "Episódios apagados",

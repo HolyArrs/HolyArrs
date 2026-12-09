@@ -97,6 +97,8 @@
 	"settings.naming.groupFlatNote": "Filme kaustas, mis hoiab neid failidena, ei rühmitata kunagi.",
 	"settings.naming.groupByLetter": "Rühmita esitähe järgi",
 	"settings.naming.groupByLetterHint": "Iga filmi kaust läheb tema esitähe kausta, näiteks H/Heat (1995). Uued filmid ja ümbernimetamised järgivad seda.",
+	"settings.naming.keepArticles": "Säilita The, A ja An tähes",
+	"settings.naming.keepArticlesHint": "Kasutab nime esimest tähte nii, nagu see on kirjutatud: T filmile The Matrix, mitte M. Filmidele ja sarjadele. Juba loodud kaustad liiguvad ainult ümbernimetamisel.",
 	"settings.naming.showGroupByLetterHint": "Iga uue sarja kaust läheb tema esitähe kausta, näiteks O/The Office (2005).",
 	"settings.naming.deletedMovies": "Kustutatud filmid",
 	"settings.naming.deletedEpisodes": "Kustutatud osad",

@@ -203,6 +203,8 @@ export interface NamingSettings {
 	group_by_letter?: boolean;
 	/** Show folders go in a folder of their first letter: O/The Office (2005)/ (off by default). */
 	show_group_by_letter?: boolean;
+	/** Letter folders use the name as written (T/The Matrix), not the sort title (M/The Matrix). */
+	letter_keep_articles?: boolean;
 	// Shows and music keep their own rename, colon and character rules.
 	show_rename_on_import?: boolean;
 	show_colon?: string;

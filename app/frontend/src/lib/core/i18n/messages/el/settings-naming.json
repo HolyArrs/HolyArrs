@@ -97,6 +97,8 @@
 	"settings.naming.groupFlatNote": "Οι ταινίες σε φάκελο που τις κρατά ως αρχεία δεν ομαδοποιούνται ποτέ.",
 	"settings.naming.groupByLetter": "Ομαδοποίηση ανά πρώτο γράμμα",
 	"settings.naming.groupByLetterHint": "Βάζει τον φάκελο κάθε ταινίας σε φάκελο με το πρώτο της γράμμα, όπως H/Heat (1995). Οι νέες ταινίες και οι μετονομασίες το ακολουθούν.",
+	"settings.naming.keepArticles": "Διατήρηση των The, A και An στο γράμμα",
+	"settings.naming.keepArticlesHint": "Χρησιμοποιεί το πρώτο γράμμα του ονόματος όπως γράφεται: T για το The Matrix, όχι M. Για ταινίες και σειρές. Οι υπάρχοντες φάκελοι μετακινούνται μόνο με μετονομασία.",
 	"settings.naming.showGroupByLetterHint": "Βάζει τον φάκελο κάθε νέας σειράς σε φάκελο με το πρώτο της γράμμα, όπως O/The Office (2005).",
 	"settings.naming.deletedMovies": "Διαγραμμένες ταινίες",
 	"settings.naming.deletedEpisodes": "Διαγραμμένα επεισόδια",

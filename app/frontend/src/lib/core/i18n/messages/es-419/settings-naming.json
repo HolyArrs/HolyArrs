@@ -97,6 +97,8 @@
 	"settings.naming.groupFlatNote": "Las películas de una carpeta que las guarda como archivos nunca se agrupan.",
 	"settings.naming.groupByLetter": "Agrupar por primera letra",
 	"settings.naming.groupByLetterHint": "Pon la carpeta de cada película dentro de una carpeta con su primera letra, como H/Heat (1995). Las películas nuevas y los cambios de nombre lo siguen.",
+	"settings.naming.keepArticles": "Mantener The, A y An en la letra",
+	"settings.naming.keepArticlesHint": "Usa la primera letra del nombre tal como está escrito: T para The Matrix, no M. Para películas y series. Las carpetas ya creadas solo se mueven al renombrar.",
 	"settings.naming.showGroupByLetterHint": "Pon la carpeta de cada serie nueva dentro de una carpeta con su primera letra, como O/The Office (2005).",
 	"settings.naming.deletedMovies": "Películas borradas",
 	"settings.naming.deletedEpisodes": "Episodios borrados",
