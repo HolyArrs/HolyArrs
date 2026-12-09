@@ -441,5 +441,12 @@
 	"accounts.language.retry": "Prøv igjen",
 	"accounts.language.dismiss": "Lukk",
 	"accounts.account.watchAdd": "Legg det jeg ber om til i Plex-ønskelisten min",
-	"accounts.account.watchAddHint": "Fjernes igjen hvis forespørselen blir avslått eller trukket tilbake."
+	"accounts.account.watchAddHint": "Fjernes igjen hvis forespørselen blir avslått eller trukket tilbake.",
+	"accounts.appTokens.title": "Telefon- og TV-apper",
+	"accounts.appTokens.notUsed": "Ikke brukt ennå",
+	"accounts.appTokens.ends": "Utløper {when} hvis den ikke brukes",
+	"accounts.appTokens.remove": "Fjern",
+	"accounts.appTokens.removeLabel": "Fjern appens pålogging på {device}",
+	"accounts.appTokens.removed": "{device} er logget ut",
+	"accounts.appTokens.failed": "Kunne ikke fjerne appens pålogging"
 }

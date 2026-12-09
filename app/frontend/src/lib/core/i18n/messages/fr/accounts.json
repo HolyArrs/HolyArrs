@@ -441,5 +441,12 @@
 	"accounts.language.retry": "Réessayer",
 	"accounts.language.dismiss": "Fermer",
 	"accounts.account.watchAdd": "Ajouter ce que je demande à ma liste à voir Plex",
-	"accounts.account.watchAddHint": "Retiré à nouveau si la demande est refusée ou annulée."
+	"accounts.account.watchAddHint": "Retiré à nouveau si la demande est refusée ou annulée.",
+	"accounts.appTokens.title": "Applis téléphone et TV",
+	"accounts.appTokens.notUsed": "Pas encore utilisée",
+	"accounts.appTokens.ends": "Expire le {when} sans utilisation",
+	"accounts.appTokens.remove": "Retirer",
+	"accounts.appTokens.removeLabel": "Retirer la connexion de l'appli sur {device}",
+	"accounts.appTokens.removed": "{device} est déconnecté",
+	"accounts.appTokens.failed": "Impossible de retirer la connexion de l'appli"
 }

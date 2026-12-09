@@ -441,5 +441,12 @@
 	"accounts.language.retry": "Reintentar",
 	"accounts.language.dismiss": "Descartar",
 	"accounts.account.watchAdd": "Añadir lo que solicito a mi lista de seguimiento de Plex",
-	"accounts.account.watchAddHint": "Se quita de nuevo si la solicitud se rechaza o se retira."
+	"accounts.account.watchAddHint": "Se quita de nuevo si la solicitud se rechaza o se retira.",
+	"accounts.appTokens.title": "Apps de móvil y TV",
+	"accounts.appTokens.notUsed": "Aún sin usar",
+	"accounts.appTokens.ends": "Caduca {when} si no se usa",
+	"accounts.appTokens.remove": "Quitar",
+	"accounts.appTokens.removeLabel": "Quitar el inicio de sesión de la app en {device}",
+	"accounts.appTokens.removed": "{device} ha cerrado sesión",
+	"accounts.appTokens.failed": "No se pudo quitar el inicio de sesión de la app"
 }

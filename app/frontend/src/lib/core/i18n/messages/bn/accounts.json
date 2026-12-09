@@ -441,5 +441,12 @@
 	"accounts.language.retry": "আবার চেষ্টা করুন",
 	"accounts.language.dismiss": "বন্ধ করুন",
 	"accounts.account.watchAdd": "আমি যা রিকোয়েস্ট করি তা আমার Plex ওয়াচলিস্টে যোগ করুন",
-	"accounts.account.watchAddHint": "রিকোয়েস্ট বাতিল বা ফিরিয়ে নেওয়া হলে আবার সরিয়ে দেওয়া হয়।"
+	"accounts.account.watchAddHint": "রিকোয়েস্ট বাতিল বা ফিরিয়ে নেওয়া হলে আবার সরিয়ে দেওয়া হয়।",
+	"accounts.appTokens.title": "ফোন ও টিভি অ্যাপ",
+	"accounts.appTokens.notUsed": "এখনও ব্যবহার হয়নি",
+	"accounts.appTokens.ends": "ব্যবহার না হলে {when} শেষ হবে",
+	"accounts.appTokens.remove": "সরান",
+	"accounts.appTokens.removeLabel": "{device}-এ অ্যাপের সাইন-ইন সরান",
+	"accounts.appTokens.removed": "{device} সাইন আউট হয়েছে",
+	"accounts.appTokens.failed": "অ্যাপের সাইন-ইন সরানো যায়নি"
 }

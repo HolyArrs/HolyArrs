@@ -441,5 +441,12 @@
 	"accounts.language.retry": "Erneut versuchen",
 	"accounts.language.dismiss": "Schließen",
 	"accounts.account.watchAdd": "Was ich anfrage, zu meiner Plex-Merkliste hinzufügen",
-	"accounts.account.watchAddHint": "Wird wieder entfernt, wenn die Anfrage abgelehnt oder zurückgezogen wird."
+	"accounts.account.watchAddHint": "Wird wieder entfernt, wenn die Anfrage abgelehnt oder zurückgezogen wird.",
+	"accounts.appTokens.title": "Handy- und TV-Apps",
+	"accounts.appTokens.notUsed": "Noch nicht benutzt",
+	"accounts.appTokens.ends": "Endet {when}, wenn unbenutzt",
+	"accounts.appTokens.remove": "Entfernen",
+	"accounts.appTokens.removeLabel": "App-Anmeldung auf {device} entfernen",
+	"accounts.appTokens.removed": "{device} ist abgemeldet",
+	"accounts.appTokens.failed": "App-Anmeldung konnte nicht entfernt werden"
 }

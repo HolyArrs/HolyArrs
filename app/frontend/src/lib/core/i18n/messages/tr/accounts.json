@@ -441,5 +441,12 @@
 	"accounts.language.retry": "Yeniden dene",
 	"accounts.language.dismiss": "Kapat",
 	"accounts.account.watchAdd": "İstediklerimi Plex izleme listeme ekle",
-	"accounts.account.watchAddHint": "İstek reddedilir ya da geri çekilirse yeniden kaldırılır."
+	"accounts.account.watchAddHint": "İstek reddedilir ya da geri çekilirse yeniden kaldırılır.",
+	"accounts.appTokens.title": "Telefon ve TV uygulamaları",
+	"accounts.appTokens.notUsed": "Henüz kullanılmadı",
+	"accounts.appTokens.ends": "Kullanılmazsa {when} biter",
+	"accounts.appTokens.remove": "Kaldır",
+	"accounts.appTokens.removeLabel": "{device} üzerindeki uygulama oturumunu kaldır",
+	"accounts.appTokens.removed": "{device} oturumu kapatıldı",
+	"accounts.appTokens.failed": "Uygulama oturumu kaldırılamadı"
 }

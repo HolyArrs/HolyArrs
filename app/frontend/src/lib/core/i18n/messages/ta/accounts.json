@@ -441,5 +441,12 @@
 	"accounts.language.retry": "மீண்டும் முயல்",
 	"accounts.language.dismiss": "மூடு",
 	"accounts.account.watchAdd": "நான் கோருவதை என் Plex பார்வைப்பட்டியலில் சேர்",
-	"accounts.account.watchAddHint": "கோரிக்கை நிராகரிக்கப்பட்டால் அல்லது திரும்பப் பெறப்பட்டால் மீண்டும் நீக்கப்படும்."
+	"accounts.account.watchAddHint": "கோரிக்கை நிராகரிக்கப்பட்டால் அல்லது திரும்பப் பெறப்பட்டால் மீண்டும் நீக்கப்படும்.",
+	"accounts.appTokens.title": "போன் மற்றும் டிவி ஆப்கள்",
+	"accounts.appTokens.notUsed": "இன்னும் பயன்படுத்தவில்லை",
+	"accounts.appTokens.ends": "பயன்படுத்தாவிட்டால் {when} முடியும்",
+	"accounts.appTokens.remove": "நீக்கு",
+	"accounts.appTokens.removeLabel": "{device}-இல் ஆப் உள்நுழைவை நீக்கு",
+	"accounts.appTokens.removed": "{device} வெளியேறியது",
+	"accounts.appTokens.failed": "ஆப் உள்நுழைவை நீக்க முடியவில்லை"
 }

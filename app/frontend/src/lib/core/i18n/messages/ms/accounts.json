@@ -441,5 +441,12 @@
 	"accounts.language.retry": "Cuba lagi",
 	"accounts.language.dismiss": "Tutup",
 	"accounts.account.watchAdd": "Tambah apa yang saya minta ke senarai tontonan Plex saya",
-	"accounts.account.watchAddHint": "Dibuang semula jika permintaan ditolak atau ditarik balik."
+	"accounts.account.watchAddHint": "Dibuang semula jika permintaan ditolak atau ditarik balik.",
+	"accounts.appTokens.title": "Apl telefon dan TV",
+	"accounts.appTokens.notUsed": "Belum digunakan",
+	"accounts.appTokens.ends": "Tamat {when} jika tidak digunakan",
+	"accounts.appTokens.remove": "Buang",
+	"accounts.appTokens.removeLabel": "Buang log masuk apl pada {device}",
+	"accounts.appTokens.removed": "{device} telah log keluar",
+	"accounts.appTokens.failed": "Tidak dapat membuang log masuk apl"
 }

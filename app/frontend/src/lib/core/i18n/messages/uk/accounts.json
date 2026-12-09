@@ -441,5 +441,12 @@
 	"accounts.language.retry": "Повторити",
 	"accounts.language.dismiss": "Закрити",
 	"accounts.account.watchAdd": "Додавати те, що я запитую, до мого списку перегляду Plex",
-	"accounts.account.watchAddHint": "Знову прибирається, якщо запит відхилено або відкликано."
+	"accounts.account.watchAddHint": "Знову прибирається, якщо запит відхилено або відкликано.",
+	"accounts.appTokens.title": "Застосунки для телефона і ТВ",
+	"accounts.appTokens.notUsed": "Ще не використовувався",
+	"accounts.appTokens.ends": "Закінчиться {when}, якщо не використовувати",
+	"accounts.appTokens.remove": "Вилучити",
+	"accounts.appTokens.removeLabel": "Вилучити вхід застосунку на {device}",
+	"accounts.appTokens.removed": "{device}: вихід виконано",
+	"accounts.appTokens.failed": "Не вдалося вилучити вхід застосунку"
 }

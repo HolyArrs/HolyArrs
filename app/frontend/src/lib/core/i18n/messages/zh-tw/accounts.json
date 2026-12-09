@@ -441,5 +441,12 @@
 	"accounts.language.retry": "重試",
 	"accounts.language.dismiss": "關閉",
 	"accounts.account.watchAdd": "把我請求的內容加入我的 Plex 想看清單",
-	"accounts.account.watchAddHint": "如果請求被拒絕或撤回，會再次移除。"
+	"accounts.account.watchAddHint": "如果請求被拒絕或撤回，會再次移除。",
+	"accounts.appTokens.title": "手機和電視應用程式",
+	"accounts.appTokens.notUsed": "尚未使用",
+	"accounts.appTokens.ends": "若未使用，將於 {when} 失效",
+	"accounts.appTokens.remove": "移除",
+	"accounts.appTokens.removeLabel": "移除 {device} 上的應用程式登入",
+	"accounts.appTokens.removed": "{device} 已登出",
+	"accounts.appTokens.failed": "無法移除應用程式登入"
 }

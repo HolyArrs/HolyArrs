@@ -441,5 +441,12 @@
 	"accounts.language.retry": "Повторить",
 	"accounts.language.dismiss": "Закрыть",
 	"accounts.account.watchAdd": "Добавлять запрошенное мной в мой список «Смотреть позже» в Plex",
-	"accounts.account.watchAddHint": "Убирается снова, если запрос отклонён или отозван."
+	"accounts.account.watchAddHint": "Убирается снова, если запрос отклонён или отозван.",
+	"accounts.appTokens.title": "Приложения для телефона и ТВ",
+	"accounts.appTokens.notUsed": "Ещё не использовалось",
+	"accounts.appTokens.ends": "Истечёт {when}, если не использовать",
+	"accounts.appTokens.remove": "Удалить",
+	"accounts.appTokens.removeLabel": "Удалить вход приложения на {device}",
+	"accounts.appTokens.removed": "{device}: выход выполнен",
+	"accounts.appTokens.failed": "Не удалось удалить вход приложения"
 }

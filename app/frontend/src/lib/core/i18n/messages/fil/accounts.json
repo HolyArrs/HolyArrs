@@ -441,5 +441,12 @@
 	"accounts.language.retry": "Subukan ulit",
 	"accounts.language.dismiss": "Isara",
 	"accounts.account.watchAdd": "Idagdag ang mga nire-request ko sa aking Plex watchlist",
-	"accounts.account.watchAddHint": "Tatanggalin ulit kapag tinanggihan o binawi ang request."
+	"accounts.account.watchAddHint": "Tatanggalin ulit kapag tinanggihan o binawi ang request.",
+	"accounts.appTokens.title": "Mga app sa phone at TV",
+	"accounts.appTokens.notUsed": "Hindi pa nagagamit",
+	"accounts.appTokens.ends": "Matatapos sa {when} kung hindi gagamitin",
+	"accounts.appTokens.remove": "Alisin",
+	"accounts.appTokens.removeLabel": "Alisin ang sign-in ng app sa {device}",
+	"accounts.appTokens.removed": "Naka-sign out na ang {device}",
+	"accounts.appTokens.failed": "Hindi maalis ang sign-in ng app"
 }

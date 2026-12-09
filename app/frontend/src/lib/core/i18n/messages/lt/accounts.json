@@ -441,5 +441,12 @@
 	"accounts.language.retry": "Bandyti dar kartą",
 	"accounts.language.dismiss": "Uždaryti",
 	"accounts.account.watchAdd": "Pridėti, ką užsakau, į mano Plex stebėjimo sąrašą",
-	"accounts.account.watchAddHint": "Vėl pašalinama, jei užsakymas atmetamas arba atšaukiamas."
+	"accounts.account.watchAddHint": "Vėl pašalinama, jei užsakymas atmetamas arba atšaukiamas.",
+	"accounts.appTokens.title": "Telefono ir TV programėlės",
+	"accounts.appTokens.notUsed": "Dar nenaudota",
+	"accounts.appTokens.ends": "Baigsis {when}, jei nebus naudojama",
+	"accounts.appTokens.remove": "Pašalinti",
+	"accounts.appTokens.removeLabel": "Pašalinti programėlės prisijungimą įrenginyje {device}",
+	"accounts.appTokens.removed": "{device} atsijungė",
+	"accounts.appTokens.failed": "Nepavyko pašalinti programėlės prisijungimo"
 }

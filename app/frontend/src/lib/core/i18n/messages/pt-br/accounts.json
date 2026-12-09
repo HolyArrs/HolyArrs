@@ -441,5 +441,12 @@
 	"accounts.language.retry": "Tentar de novo",
 	"accounts.language.dismiss": "Dispensar",
 	"accounts.account.watchAdd": "Adicionar o que eu peço à minha watchlist do Plex",
-	"accounts.account.watchAddHint": "Sai de novo se o pedido for recusado ou retirado."
+	"accounts.account.watchAddHint": "Sai de novo se o pedido for recusado ou retirado.",
+	"accounts.appTokens.title": "Apps de celular e TV",
+	"accounts.appTokens.notUsed": "Ainda não usado",
+	"accounts.appTokens.ends": "Expira {when} se não for usado",
+	"accounts.appTokens.remove": "Remover",
+	"accounts.appTokens.removeLabel": "Remover o login do app em {device}",
+	"accounts.appTokens.removed": "{device} foi desconectado",
+	"accounts.appTokens.failed": "Não foi possível remover o login do app"
 }

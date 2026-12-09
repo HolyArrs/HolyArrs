@@ -441,5 +441,12 @@
 	"accounts.language.retry": "Опитай отново",
 	"accounts.language.dismiss": "Затвори",
 	"accounts.account.watchAdd": "Добавяй заявеното от мен в списъка ми за гледане в Plex",
-	"accounts.account.watchAddHint": "Премахва се отново, ако заявката бъде отказана или оттеглена."
+	"accounts.account.watchAddHint": "Премахва се отново, ако заявката бъде отказана или оттеглена.",
+	"accounts.appTokens.title": "Приложения за телефон и телевизор",
+	"accounts.appTokens.notUsed": "Още не е използвано",
+	"accounts.appTokens.ends": "Изтича {when}, ако не се използва",
+	"accounts.appTokens.remove": "Премахни",
+	"accounts.appTokens.removeLabel": "Премахни входа на приложението на {device}",
+	"accounts.appTokens.removed": "{device} е отписан",
+	"accounts.appTokens.failed": "Входът на приложението не можа да бъде премахнат"
 }

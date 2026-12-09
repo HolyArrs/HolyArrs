@@ -441,5 +441,12 @@
 	"accounts.language.retry": "Δοκιμάστε ξανά",
 	"accounts.language.dismiss": "Κλείσιμο",
 	"accounts.account.watchAdd": "Προσθήκη όσων ζητάω στη λίστα παρακολούθησης Plex μου",
-	"accounts.account.watchAddHint": "Αφαιρείται ξανά αν το αίτημα απορριφθεί ή ανακληθεί."
+	"accounts.account.watchAddHint": "Αφαιρείται ξανά αν το αίτημα απορριφθεί ή ανακληθεί.",
+	"accounts.appTokens.title": "Εφαρμογές κινητού και TV",
+	"accounts.appTokens.notUsed": "Δεν έχει χρησιμοποιηθεί ακόμα",
+	"accounts.appTokens.ends": "Λήγει {when} αν δεν χρησιμοποιηθεί",
+	"accounts.appTokens.remove": "Αφαίρεση",
+	"accounts.appTokens.removeLabel": "Αφαίρεση της σύνδεσης εφαρμογής στο {device}",
+	"accounts.appTokens.removed": "Το {device} αποσυνδέθηκε",
+	"accounts.appTokens.failed": "Η σύνδεση εφαρμογής δεν αφαιρέθηκε"
 }
