@@ -70,6 +70,16 @@ func (s *Service) CompleteSeries(ctx context.Context, by domain.Actor) (int, err
 			if skip {
 				continue
 			}
+			if s.OwnedOn != nil {
+				on, err := s.OwnedOn(ctx, "movie", map[string]string{"tmdb": p.TMDBID})
+				if err != nil {
+					return added, err
+				}
+				if len(on) > 0 {
+					log.Printf("library: keep series complete: %s: %s: skipped, already on %s", c.Name, p.Name, on[0])
+					continue
+				}
+			}
 			m, err := s.Metadata.Movie(ctx, "tmdb:"+p.TMDBID)
 			if err != nil {
 				if ctx.Err() != nil {

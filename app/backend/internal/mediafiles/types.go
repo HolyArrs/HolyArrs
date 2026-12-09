@@ -195,7 +195,7 @@ type Item struct {
 	// listing it.
 	AirDay *string `db:"air_day"`
 	// Episodes: AirDate is the exact air time; false when only the day is
-	// known and AirDate stands in for the day's end.
+	// known and AirDate stands in for the day's start (older rows: its end).
 	AirTimed  bool              `db:"air_timed"`
 	SourceIDs map[string]string `db:"source_ids,json"`
 	DroppedAt *time.Time        `db:"dropped_at"`

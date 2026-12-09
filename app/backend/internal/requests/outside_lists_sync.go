@@ -20,6 +20,7 @@ import (
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediaservers"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/shows"
 )
@@ -73,6 +74,7 @@ type OutsideListResult struct {
 	Added    int      `json:"added"`
 	Already  int      `json:"already"`
 	NeverAdd int      `json:"never_add"`
+	Owned    int      `json:"owned"`
 	Failed   int      `json:"failed"`
 	Skipped  int      `json:"skipped"`
 	Names    []string `json:"added_names"`
@@ -149,6 +151,8 @@ func (s *OutsideLists) Sync(ctx context.Context, id int64, by domain.Actor) (Out
 			res.Already++
 		case "never_add":
 			res.NeverAdd++
+		case "owned":
+			res.Owned++
 		case "skipped":
 			res.Skipped++
 		default:
@@ -236,6 +240,9 @@ func (s *OutsideLists) addOne(ctx context.Context, l domain.OutsideList, e entry
 	default:
 		return "skipped", "", nil
 	}
+	if owned, err := ownedSkip(ctx, db, "movie", map[string]string{"tmdb": e.tmdb, "imdb": e.imdb}); err != nil || owned {
+		return outcomeOf(owned, err)
+	}
 	m, err := s.Metadata.Movie(ctx, lookup)
 	if err != nil {
 		return "failed", "", err
@@ -289,6 +296,20 @@ func (s *OutsideLists) addShow(ctx context.Context, l domain.OutsideList, e entr
 	} else if on {
 		return "never_add", "", nil
 	}
+	owned, err := ownedSkip(ctx, db, "show", ids)
+	if err == nil && !owned && ids["tvdb"] == "" {
+		// A TMDB list gives no TVDB id, the id media servers often match
+		// shows by: look the show's other ids up (a failed look-up is left
+		// to the add below).
+		if defs, derr := library.ReadShowDefaults(ctx, db); derr == nil {
+			if sh, lerr := shows.New(s.Library).LookupShow(ctx, lookup, defs.Source); lerr == nil {
+				owned, err = ownedSkip(ctx, db, "show", sh.IDs)
+			}
+		}
+	}
+	if err != nil || owned {
+		return outcomeOf(owned, err)
+	}
 	opt := shows.ShowAddOptions{LibraryFolderID: l.LibraryFolderID, KeepUpToDate: &l.KeepUpToDate, Seasons: l.Seasons,
 		NewSeasons: l.NewSeasons, SearchOnAdd: l.SearchOnAdd, WhyAdded: "list", ListName: l.Name}
 	if l.Seasons == SeasonsFirst {
@@ -310,6 +331,22 @@ func (s *OutsideLists) addShow(ctx context.Context, l domain.OutsideList, e entr
 		return "never_add", "", nil
 	}
 	return "failed", "", err
+}
+
+// ownedSkip says a list title is already on a media server in a library
+// counted as owned, so the list does not add or grab it again (#1067), as a
+// request for it is not made.
+func ownedSkip(ctx context.Context, db database.Lister, kind string, ids map[string]string) (bool, error) {
+	on, err := mediaservers.OwnedOn(ctx, db, kind, ids)
+	return len(on) > 0, err
+}
+
+// outcomeOf is addOne's answer for an owned check that skipped or failed.
+func outcomeOf(owned bool, err error) (string, string, error) {
+	if err != nil {
+		return "failed", "", err
+	}
+	return "owned", "", nil
 }
 
 // record saves the outcome on the list and in History, then tells open pages.

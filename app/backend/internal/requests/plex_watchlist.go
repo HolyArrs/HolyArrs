@@ -493,6 +493,9 @@ func outcome(r Result, err error, ref string) (string, string, *int64, string) {
 		id := r.Ask.ID
 		return WatchAsked, ref, &id, ""
 	case errors.As(err, &in):
+		if in.Server != "" {
+			return WatchInLibrary, ref, nil, "Skipped: it is already on " + in.Server + "."
+		}
 		return WatchInLibrary, ref, nil, ""
 	case errors.As(err, &le):
 		return WatchLimit, ref, nil, err.Error()
