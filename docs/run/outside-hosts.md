@@ -17,7 +17,11 @@ HolyArrs connects to these directly. It ignores `HTTP_PROXY`, `HTTPS_PROXY` and 
 
 Clash and Surge in fake-IP mode answer names with 198.18.x.x addresses. HolyArrs refuses those and tells you which address to put on the direct list.
 
-If an address only works through the proxy, set `HOLYARRS_ALLOW_FAKEIP=1` and restart. It covers the built-in detail, picture and update addresses on this page, on port 443. It does not cover trailers, Plex, Trakt, TRaSH Guides, MDBList public links or the services you add yourself.
+If an address only works through the proxy, set `HOLYARRS_ALLOW_FAKEIP=1` and restart. It covers the built-in detail, picture and update addresses on this page, on port 443. It does not cover the services you add yourself.
+
+Trailers, Trakt, TRaSH Guides, Plex sign-in, Plex watchlists and MDBList public links need no setting: they already accept fake addresses.
+
+If your proxy hands out another range, set `HOLYARRS_FAKEIP_RANGES` to it instead, for example `100.64.0.0/10`, and restart. That turns the same exception on for your range and 198.18.x.x. Separate several with commas. Each one must be a network address (`100.64.0.0/10`, not `100.64.0.1/10`) inside `100.64.0.0/10`, `198.18.0.0/15`, `240.0.0.0/4` or `fc00::/7`. Anything else is left out, and the log says so at start.
 
 ## The metadata server
 

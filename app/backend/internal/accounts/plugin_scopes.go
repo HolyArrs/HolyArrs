@@ -159,6 +159,21 @@ func CallerCoversPluginScope(who webserver.Caller, scope string) bool {
 	return true
 }
 
+// PluginPageCaller is who one plugin page call runs as. A call of the owner's
+// stays the plugin's own, except on routes that act for a person; anyone
+// else's runs as themselves, so their lists, limits and age limit hold.
+func PluginPageCaller(plugin string, scopes []string, viewer webserver.Caller, pattern string) webserver.Caller {
+	if viewer.UserID == 0 || viewer.Role == webserver.RoleOwner && !pluginForPerson(pattern) {
+		return webserver.Caller{Via: "plugin", PluginID: plugin, Name: "plugin " + plugin, Scopes: scopes}
+	}
+	return webserver.Caller{
+		UserID: viewer.UserID, Name: viewer.Name + " via " + plugin, Role: viewer.Role, Perms: viewer.Perms,
+		TwoFactor: viewer.TwoFactor, MustTwoFactor: viewer.MustTwoFactor,
+		MaxRating: viewer.MaxRating, RatingCountry: viewer.RatingCountry,
+		Via: "plugin", PluginID: plugin, Scopes: scopes, PageViewer: true,
+	}
+}
+
 // PluginBridgeAllowed decides one call a plugin page makes for the signed-in
 // person who: the route's plugin scope must be held by the plugin (held)
 // and the route's own permission by the person, so the call runs with the

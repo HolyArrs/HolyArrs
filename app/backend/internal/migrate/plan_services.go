@@ -691,6 +691,7 @@ func (b *builder) subtitles(s *Snapshot) {
 		b.add(GroupSubtitles, Item{Key: "subtitle_site:" + kind, Name: clip(pr.Name, 100), From: from, Detail: "subtitle site " + kind,
 			Subtitles: &SubtitlePlan{SiteKind: kind}})
 	}
+	b.subtitleSearchOff(sub)
 	keys := make([]string, 0, len(sub.Defaults))
 	for k := range sub.Defaults {
 		keys = append(keys, k)
@@ -703,6 +704,8 @@ func (b *builder) subtitles(s *Snapshot) {
 			if used >= 0 {
 				continue
 			}
+		case "use_sonarr", "use_radarr":
+			continue // read above
 		}
 		b.not(GroupSubtitles, from, k, "no HolyArrs subtitle setting matches it")
 	}

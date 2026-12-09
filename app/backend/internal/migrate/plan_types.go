@@ -277,10 +277,10 @@ type TitlePlan struct {
 	// app and oldRoot are the read's app address and the old folder the
 	// title's folder is in (never saved or sent).
 	app, oldRoot string
-	Kind     string            `json:"kind"` // movie, show, artist
-	ID       string            `json:"id"`   // tmdb:603, tvdb:81189, mbid:<id>
-	IDs      map[string]string `json:"ids"`
-	Year     int               `json:"year,omitempty"`
+	Kind         string            `json:"kind"` // movie, show, artist
+	ID           string            `json:"id"`   // tmdb:603, tvdb:81189, mbid:<id>
+	IDs          map[string]string `json:"ids"`
+	Year         int               `json:"year,omitempty"`
 	// Library is the Library folder's path here; Folder its folder in it.
 	Library      string `json:"library"`
 	Folder       string `json:"folder"`
@@ -459,6 +459,8 @@ type SubtitlePlan struct {
 	SiteURL   string         `json:"site_url,omitempty"`
 	// NeedsAccount says the site needs your account before it is used.
 	NeedsAccount bool `json:"needs_account,omitempty"`
+	// SearchOff names the kinds Bazarr does not search for: movies, shows.
+	SearchOff []string `json:"search_off,omitempty"`
 }
 
 // SubtitleWant is one wanted language (hearing impaired: normal, hi, either).

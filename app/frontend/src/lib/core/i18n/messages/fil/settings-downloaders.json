@@ -105,6 +105,8 @@
 	"settings.downloaders.failedWait": "Maghintay pa rin",
 	"settings.downloaders.autoAdd": "Idagdag sa Library mo ang mga itinugmang title",
 	"settings.downloaders.autoAddHint": "Idinadagdag nang walang paghahanap ang mga siguradong tugma na nasa Downloader na",
+	"settings.downloaders.autoImport": "Awtomatikong i-import ang mga tugmang download mula sa labas",
+	"settings.downloaders.autoImportHint": "Ini-import ang mga tapos na torrent sa isang HolyArrs category na tugma sa title sa Library mo. Hindi pinapalitan ang mga kopyang mayroon ka na",
 	"settings.downloaders.sabOutside": "Ipakita ang mga Usenet job na ipinadala ng ibang app",
 	"settings.downloaders.sabOutsideHint": "Ipinapakita sa Mga Download, read-only, ang mga job sa ibang kategorya ng nakabahaging SABnzbd o NZBGet. Hindi kailanman itinutugma ng HolyArrs ang mga ito.",
 	"settings.downloaders.whenRemove": "Kapag nag-alis ka ng download",

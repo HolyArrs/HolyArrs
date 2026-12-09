@@ -34,6 +34,7 @@ func (a *Auth) Routes(m *http.ServeMux) {
 	a.pluginLinkRoutes(m)
 	a.savedViewRoutes(m)
 	a.sessionRoutes(m)
+	a.appTokenRoutes(m)
 	a.outsideRoutes(m)
 	a.mediaServerPeopleRoutes(m)
 	a.plexMineRoutes(m)

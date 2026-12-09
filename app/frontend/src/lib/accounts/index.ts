@@ -9,6 +9,7 @@ export { default as Account } from './Account.svelte';
 export { default as DeletePersonAsk } from './DeletePersonAsk.svelte';
 export { focusAfterAsk } from './delete-focus.ts';
 export { default as Sessions } from './Sessions.svelte';
+export { default as AppTokens } from './AppTokens.svelte';
 export { default as QrCode } from './QrCode.svelte';
 export { default as SigninBackdrop } from './SigninBackdrop.svelte';
 export { default as SigninPerson } from './SigninPerson.svelte';

@@ -8,6 +8,8 @@
 	"subtitles.from.default": "زبان‌های پیش‌فرض",
 	"subtitles.from.episode": "برای این قسمت تنظیم شده",
 	"subtitles.from.movie": "برای این فیلم تنظیم شده",
+	"subtitles.from.offMovies": "جستجو برای فیلم‌ها خاموش است",
+	"subtitles.from.offShows": "جستجو برای سریال‌ها خاموش است",
 	"subtitles.from.show": "برای این سریال تنظیم شده",
 	"subtitles.from.version": "برای این نسخه تنظیم شده",
 	"subtitles.hi.either": "فرقی نمی‌کند",

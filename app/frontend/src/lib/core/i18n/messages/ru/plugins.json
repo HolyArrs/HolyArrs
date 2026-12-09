@@ -402,5 +402,10 @@
 	"plugins.remoteFunnelError": "Tailscale не разрешил это: {error}",
 	"plugins.remoteFunnelUpdate": "Обновите плагин Tailscale, чтобы пользоваться этим.",
 	"plugins.remoteFunnelAIOff": "Подключения ИИ выключены, поэтому ИИ-приложения пока не могут подключиться.",
-	"plugins.remoteFunnelAIOn": "Включить подключения ИИ"
+	"plugins.remoteFunnelAIOn": "Включить подключения ИИ",
+	"plugins.pageWho": "Кто может открывать {title}",
+	"plugins.pageForOwner": "Только я",
+	"plugins.pageForAdmins": "Администраторы",
+	"plugins.pageForEveryone": "Все, кто вошёл",
+	"plugins.pageForKids": "Все, и дети тоже"
 }
