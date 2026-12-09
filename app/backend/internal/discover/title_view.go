@@ -69,9 +69,13 @@ type SlotView struct {
 
 // TitleView is a Title with its Slots.
 type TitleView struct {
-	ID               int64   `json:"id"`
-	Kind             string  `json:"kind"`
-	Name             string  `json:"name"`
+	ID   int64  `json:"id"`
+	Kind string `json:"kind"`
+	Name string `json:"name"`
+	// ProviderName is the metadata source's name; CustomName says Name is
+	// the user's own title.
+	ProviderName     string  `json:"provider_name"`
+	CustomName       bool    `json:"custom_name"`
 	Year             *int    `json:"year,omitempty"`
 	Overview         *string `json:"overview,omitempty"`
 	OriginalLanguage *string `json:"original_language,omitempty"`
@@ -172,7 +176,7 @@ func nonNil(s []string) []string {
 // answer instead of per-Title reads.
 func (h *ViewHandlers) View(ctx context.Context, t mediafiles.Title) (TitleView, error) {
 	db := h.Store.Read()
-	v := TitleView{ID: t.ID, Kind: t.Kind, Name: t.Name, Year: t.Year, Overview: t.Overview, OriginalLanguage: t.OriginalLanguage, IDs: t.SourceIDs, Slots: []SlotView{},
+	v := TitleView{ID: t.ID, Kind: t.Kind, Name: t.Name, ProviderName: t.SearchName(), CustomName: t.CustomName != nil, Year: t.Year, Overview: t.Overview, OriginalLanguage: t.OriginalLanguage, IDs: t.SourceIDs, Slots: []SlotView{},
 		KeepUpToDate: t.KeepUpToDate, WhyAdded: t.WhyAdded, ReleaseGate: t.ReleaseGate, GateDelayDays: t.GateDelayDays,
 		GateDriver: t.GateDriver, GateOpensAt: t.GateOpensAt, CinemaDate: t.CinemaDate, DigitalDate: t.DigitalDate,
 		PhysicalDate: t.PhysicalDate, RefreshedAt: t.RefreshedAt, DroppedAt: t.DroppedAt, Artwork: ArtworkLinks(t.Artwork),

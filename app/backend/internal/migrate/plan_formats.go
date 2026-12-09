@@ -182,7 +182,7 @@ func formatLanguage(name string) string {
 	case "flemish":
 		return "nl"
 	case "spanish (latino)":
-		return "es"
+		return "es-419"
 	}
 	return subtitles.NormLanguage(n)
 }

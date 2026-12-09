@@ -354,6 +354,8 @@ func traitMatches(trait string, p releasename.Result) (bool, string) {
 		return p.Has("upscaled"), "marked as upscaled"
 	case "dubbed_only":
 		return p.Has("dubbed"), "dubbed only"
+	case "audio_description":
+		return p.Has("audio_description"), "has audio description (a narrated track for blind viewers)"
 	case "hardcoded_subs":
 		return p.Has("hardcoded_subs"), "has hardcoded subtitles"
 	case "3d":
@@ -602,6 +604,7 @@ func Judge(rel ReleaseFacts, set SlotSet, rules PickRulesBody) Verdict {
 	} else {
 		v.language(p, rules, title)
 		v.frenchVersion(p, rules)
+		v.spanishVersion(p, rules)
 	}
 	if rel.Protocol == "torrent" && set.MinSeeders != nil && rel.Seeders != nil {
 		// Trackers undercount old torrents that live on DHT/PEX, so a real 0 under a listing that claimed seeders never refuses: the claim stands for this rule, and the real 0 only ranks it low.

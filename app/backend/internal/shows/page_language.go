@@ -155,7 +155,7 @@ func (p *EventPage) localizeTitles(ctx context.Context, md metadata.Provider, la
 	}
 	if x, ok := metadata.TexterFor(ctx, md); ok {
 		for id, t := range p.titles {
-			if !t.trusted() {
+			if !t.trusted() || t.custom {
 				continue
 			}
 			if k, kept := x.KeptText(ctx, t.kind, t.tmdb, lang); kept && k.Name != "" {

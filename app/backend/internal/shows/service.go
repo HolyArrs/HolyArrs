@@ -139,7 +139,12 @@ func (s *Service) addAirTimes(ctx context.Context, sh *metadata.Show) {
 
 // applyShow copies looked-up details onto a show Title.
 func applyShow(t *mediafiles.Title, sh metadata.Show) {
-	t.Name, t.SortName = sh.Name, library.SortName(sh.Name)
+	// The source's name is always kept; the shown name follows it unless
+	// the user gave their own title.
+	t.ProviderName = sh.Name
+	if t.CustomName == nil || *t.CustomName == "" {
+		t.Name, t.SortName = sh.Name, library.SortName(sh.Name)
+	}
 	ids := map[string]string{}
 	for k, v := range t.SourceIDs {
 		ids[k] = v

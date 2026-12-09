@@ -113,5 +113,9 @@
 "settings.pickRuleEdit.device.fire_tv": "Fire TV",
 "settings.pickRuleEdit.device.roku": "Roku",
 "settings.pickRuleEdit.device.chromecast": "Chromecast",
-"settings.pickRuleEdit.device.web_browser": "ウェブブラウザ"
+"settings.pickRuleEdit.device.web_browser": "ウェブブラウザ",
+	"settings.pickRuleEdit.spanishVersions": "スペイン語版",
+	"settings.pickRuleEdit.spanishVersionsHint": "欲しいスペイン語吹替を選びます: スペインのカスティーリャ語、または中南米の Latino。名前に版がないコピーは、選んだ版を置き換えません。未選択: どれでも。",
+	"settings.pickRuleEdit.spanishCast": "カスティーリャ語(スペイン)",
+	"settings.pickRuleEdit.spanishLat": "Latino"
 }

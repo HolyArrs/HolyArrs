@@ -789,5 +789,11 @@
 	"mediafiles.bulk.relinkDone": "Atkārtoti sasaistīti: {n}",
 	"mediafiles.bulk.relinkFailed": "Nav atkārtoti sasaistīti: {names}",
 	"mediafiles.bulk.relinkError": "Neizdevās atkārtoti sasaistīt. Mēģiniet vēlreiz.",
-	"mediafiles.cleanup.plexLabel": "Plex pievienot tiem birku Leaving soon"
+	"mediafiles.cleanup.plexLabel": "Plex pievienot tiem birku Leaving soon",
+	"mediafiles.ownTitle.label": "Jūsu nosaukums",
+	"mediafiles.ownTitle.hint": "Rādīts visur HolyArrs. Meklēšana un citas lietotnes joprojām izmanto oriģinālo nosaukumu.",
+	"mediafiles.ownTitle.original": "Oriģināls: {name}",
+	"mediafiles.ownTitle.useOriginal": "Izmantot oriģinālo nosaukumu",
+	"mediafiles.ownTitle.change": "Mainīt",
+	"mediafiles.ownTitle.renameNote": "Bibliotēkā esošie faili saglabā savus nosaukumus, līdz izmantojat {action}."
 }

@@ -7168,6 +7168,10 @@
       },
       "TitleChange": {
         "properties": {
+          "custom_name": {
+            "description": "Movies and shows: the user's own title, shown everywhere instead of the details source's name (at most 200 characters, no control characters). \"\" goes back to the source's name. Searches and other apps keep using the source's name.",
+            "type": "string"
+          },
           "details_source": {
             "description": "Shows only: follow another details source; the show is found there from the ids already known and refreshed, or the change is refused.",
             "enum": [
@@ -7274,6 +7278,10 @@
             "format": "date-time",
             "type": "string"
           },
+          "custom_name": {
+            "description": "true when name is the user's own title.",
+            "type": "boolean"
+          },
           "digital_date": {
             "format": "date-time",
             "type": "string"
@@ -7339,6 +7347,10 @@
             "type": "integer"
           },
           "pick_rules_name": {
+            "type": "string"
+          },
+          "provider_name": {
+            "description": "The details source's name of the title; searches and other apps use it.",
             "type": "string"
           },
           "refreshed_at": {

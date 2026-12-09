@@ -789,5 +789,11 @@
 	"mediafiles.bulk.relinkDone": "Relegate: {n}",
 	"mediafiles.bulk.relinkFailed": "Nerelegate: {names}",
 	"mediafiles.bulk.relinkError": "Nu s-a putut relega. Încearcă din nou.",
-	"mediafiles.cleanup.plexLabel": "Pune eticheta Leaving soon pe ele în Plex"
+	"mediafiles.cleanup.plexLabel": "Pune eticheta Leaving soon pe ele în Plex",
+	"mediafiles.ownTitle.label": "Titlul tău",
+	"mediafiles.ownTitle.hint": "Apare peste tot în HolyArrs. Căutările și celelalte aplicații folosesc în continuare titlul original.",
+	"mediafiles.ownTitle.original": "Original: {name}",
+	"mediafiles.ownTitle.useOriginal": "Folosește titlul original",
+	"mediafiles.ownTitle.change": "Schimbă",
+	"mediafiles.ownTitle.renameNote": "Fișierele aflate deja în bibliotecă își păstrează numele până folosești {action}."
 }

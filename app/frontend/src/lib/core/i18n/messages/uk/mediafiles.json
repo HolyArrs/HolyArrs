@@ -789,5 +789,11 @@
 	"mediafiles.bulk.relinkDone": "Перепід’єднано: {n}",
 	"mediafiles.bulk.relinkFailed": "Не перепід’єднано: {names}",
 	"mediafiles.bulk.relinkError": "Не вдалося перепід’єднати. Спробуйте ще раз.",
-	"mediafiles.cleanup.plexLabel": "Ставити в Plex мітку Leaving soon"
+	"mediafiles.cleanup.plexLabel": "Ставити в Plex мітку Leaving soon",
+	"mediafiles.ownTitle.label": "Ваша назва",
+	"mediafiles.ownTitle.hint": "Показується всюди в HolyArrs. Пошук та інші застосунки й далі використовують оригінальну назву.",
+	"mediafiles.ownTitle.original": "Оригінал: {name}",
+	"mediafiles.ownTitle.useOriginal": "Використати оригінальну назву",
+	"mediafiles.ownTitle.change": "Змінити",
+	"mediafiles.ownTitle.renameNote": "Файли в бібліотеці зберігають свої назви, доки ви не скористаєтеся «{action}»."
 }

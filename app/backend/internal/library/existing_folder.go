@@ -226,5 +226,9 @@ func TitleFacts(t *mediafiles.Title, year int) FolderFacts {
 		f.Other = append(f.Other, *t.OriginalName)
 	}
 	f.Other = append(f.Other, t.Aliases...)
+	if n := t.SearchName(); n != t.Name {
+		// A folder may still carry the source's name, not the user's own.
+		f.Other = append(f.Other, n)
+	}
 	return f
 }

@@ -789,5 +789,11 @@
 	"mediafiles.bulk.relinkDone": "Relinked: {n}",
 	"mediafiles.bulk.relinkFailed": "Not relinked: {names}",
 	"mediafiles.bulk.relinkError": "Couldn't relink. Try again.",
-	"mediafiles.cleanup.plexLabel": "Put a Leaving soon label on them in Plex"
+	"mediafiles.cleanup.plexLabel": "Put a Leaving soon label on them in Plex",
+	"mediafiles.ownTitle.label": "Your title",
+	"mediafiles.ownTitle.hint": "Shown everywhere in HolyArrs. Searches and other apps still use the original title.",
+	"mediafiles.ownTitle.original": "Original: {name}",
+	"mediafiles.ownTitle.useOriginal": "Use the original title",
+	"mediafiles.ownTitle.change": "Change",
+	"mediafiles.ownTitle.renameNote": "Files already in the Library keep their names until you use {action}."
 }

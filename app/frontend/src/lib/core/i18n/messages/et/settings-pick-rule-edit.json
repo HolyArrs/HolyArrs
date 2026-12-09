@@ -113,5 +113,9 @@
 	"settings.pickRuleEdit.device.fire_tv": "Fire TV",
 	"settings.pickRuleEdit.device.roku": "Roku",
 	"settings.pickRuleEdit.device.chromecast": "Chromecast",
-	"settings.pickRuleEdit.device.web_browser": "Veebibrauser"
+	"settings.pickRuleEdit.device.web_browser": "Veebibrauser",
+	"settings.pickRuleEdit.spanishVersions": "Hispaania versioonid",
+	"settings.pickRuleEdit.spanishVersionsHint": "Vali soovitud hispaania dublaažid: kastiilia Hispaaniast või Latino Ladina-Ameerikast. Koopia, mille nimes pole versiooni, ei asenda kunagi valitut. Pole valitud: ükskõik milline.",
+	"settings.pickRuleEdit.spanishCast": "Kastiilia (Hispaania)",
+	"settings.pickRuleEdit.spanishLat": "Latino"
 }

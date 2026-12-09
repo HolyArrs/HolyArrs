@@ -789,5 +789,11 @@
 	"mediafiles.bulk.relinkDone": "വീണ്ടും ലിങ്ക് ചെയ്തു: {n}",
 	"mediafiles.bulk.relinkFailed": "വീണ്ടും ലിങ്ക് ചെയ്തില്ല: {names}",
 	"mediafiles.bulk.relinkError": "വീണ്ടും ലിങ്ക് ചെയ്യാനായില്ല. വീണ്ടും ശ്രമിക്കുക.",
-	"mediafiles.cleanup.plexLabel": "Plex-ൽ അവയ്ക്ക് ഉടൻ പോകുന്നു ലേബൽ ഇടുക"
+	"mediafiles.cleanup.plexLabel": "Plex-ൽ അവയ്ക്ക് ഉടൻ പോകുന്നു ലേബൽ ഇടുക",
+	"mediafiles.ownTitle.label": "നിങ്ങളുടെ ശീർഷകം",
+	"mediafiles.ownTitle.hint": "HolyArrs-ൽ എല്ലായിടത്തും കാണിക്കും. തിരയലുകളും മറ്റ് ആപ്പുകളും ഇപ്പോഴും യഥാർത്ഥ ശീർഷകം ഉപയോഗിക്കുന്നു.",
+	"mediafiles.ownTitle.original": "യഥാർത്ഥം: {name}",
+	"mediafiles.ownTitle.useOriginal": "യഥാർത്ഥ ശീർഷകം ഉപയോഗിക്കുക",
+	"mediafiles.ownTitle.change": "മാറ്റുക",
+	"mediafiles.ownTitle.renameNote": "ലൈബ്രറിയിലുള്ള ഫയലുകൾ {action} ഉപയോഗിക്കുന്നതുവരെ അവയുടെ പേര് നിലനിർത്തും."
 }

@@ -513,6 +513,10 @@ func Parse(name string, h Hints) Result {
 	if flags["multi"] && !slices.Contains(r.Languages, "fr") && FrenchVersion(name) != "" {
 		r.Languages = append(r.Languages, "fr")
 	}
+	// ES-LAT, ES-ES and the like name Spanish without a word the tags read.
+	if !slices.Contains(r.Languages, "es") && SpanishVersion(name) != "" {
+		r.Languages = append(r.Languages, "es")
+	}
 
 	for f := range flags {
 		r.Flags = append(r.Flags, f)

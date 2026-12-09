@@ -613,7 +613,7 @@ func homeComingSoon(ctx context.Context, db *sql.DB, where string, args []any, n
 // homeAirDay is the day an episode airs (YYYY-MM-DD) and the time Home sends
 // for it. A timed episode is shown on the server's local day and sent with
 // its offset, so its first ten characters are that day. A day-only episode
-// is stored as the day's end (midnight UTC after it), so its own air day is
+// is stored at the start of its day (midnight UTC), so its own air day is
 // used and sent as it is.
 func homeAirDay(at string, timed bool, airDay string, loc *time.Location) (day, sent string) {
 	t, err := time.Parse(time.RFC3339, at)
@@ -624,7 +624,7 @@ func homeAirDay(at string, timed bool, airDay string, loc *time.Location) (day, 
 	case !timed && len(airDay) >= 10:
 		return airDay[:10], airDay[:10]
 	case !timed && err == nil:
-		d := t.UTC().Add(-time.Second).Format("2006-01-02")
+		d := t.UTC().Format("2006-01-02")
 		return d, d
 	}
 	return at[:min(len(at), 10)], at

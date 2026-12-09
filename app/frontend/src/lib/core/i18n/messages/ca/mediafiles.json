@@ -789,5 +789,11 @@
 	"mediafiles.bulk.relinkDone": "Enllaçats de nou: {n}",
 	"mediafiles.bulk.relinkFailed": "No enllaçats de nou: {names}",
 	"mediafiles.bulk.relinkError": "No s'ha pogut tornar a enllaçar. Torna-ho a provar.",
-	"mediafiles.cleanup.plexLabel": "Posa l'etiqueta Leaving soon a Plex"
+	"mediafiles.cleanup.plexLabel": "Posa l'etiqueta Leaving soon a Plex",
+	"mediafiles.ownTitle.label": "El teu títol",
+	"mediafiles.ownTitle.hint": "Es mostra a tot arreu a HolyArrs. Les cerques i les altres apps continuen fent servir el títol original.",
+	"mediafiles.ownTitle.original": "Original: {name}",
+	"mediafiles.ownTitle.useOriginal": "Fes servir el títol original",
+	"mediafiles.ownTitle.change": "Canvia",
+	"mediafiles.ownTitle.renameNote": "Els fitxers que ja són a la biblioteca mantenen el nom fins que facis servir {action}."
 }

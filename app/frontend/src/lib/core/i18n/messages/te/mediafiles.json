@@ -789,5 +789,11 @@
 	"mediafiles.bulk.relinkDone": "మళ్లీ లింక్ అయ్యాయి: {n}",
 	"mediafiles.bulk.relinkFailed": "మళ్లీ లింక్ కాలేదు: {names}",
 	"mediafiles.bulk.relinkError": "మళ్లీ లింక్ చేయలేకపోయాం. మళ్లీ ప్రయత్నించండి.",
-	"mediafiles.cleanup.plexLabel": "Plexలో వాటిపై త్వరలో వెళ్తున్నవి లేబుల్ పెట్టు"
+	"mediafiles.cleanup.plexLabel": "Plexలో వాటిపై త్వరలో వెళ్తున్నవి లేబుల్ పెట్టు",
+	"mediafiles.ownTitle.label": "మీ శీర్షిక",
+	"mediafiles.ownTitle.hint": "HolyArrs అంతటా చూపబడుతుంది. శోధనలు, ఇతర యాప్‌లు ఇప్పటికీ అసలు శీర్షికనే వాడతాయి.",
+	"mediafiles.ownTitle.original": "అసలు: {name}",
+	"mediafiles.ownTitle.useOriginal": "అసలు శీర్షిక వాడండి",
+	"mediafiles.ownTitle.change": "మార్చు",
+	"mediafiles.ownTitle.renameNote": "లైబ్రరీలో ఉన్న ఫైళ్లు మీరు {action} వాడే వరకు వాటి పేర్లను ఉంచుకుంటాయి."
 }

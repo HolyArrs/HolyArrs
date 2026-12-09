@@ -789,5 +789,11 @@
 	"mediafiles.bulk.relinkDone": "Znova povezano: {n}",
 	"mediafiles.bulk.relinkFailed": "Ni znova povezano: {names}",
 	"mediafiles.bulk.relinkError": "Ponovna povezava ni uspela. Poskusi znova.",
-	"mediafiles.cleanup.plexLabel": "V Plexu jim dodaj oznako Kmalu odhaja"
+	"mediafiles.cleanup.plexLabel": "V Plexu jim dodaj oznako Kmalu odhaja",
+	"mediafiles.ownTitle.label": "Vaš naslov",
+	"mediafiles.ownTitle.hint": "Prikazan je povsod v HolyArrs. Iskanja in druge aplikacije še vedno uporabljajo izvirni naslov.",
+	"mediafiles.ownTitle.original": "Izvirno: {name}",
+	"mediafiles.ownTitle.useOriginal": "Uporabi izvirni naslov",
+	"mediafiles.ownTitle.change": "Spremeni",
+	"mediafiles.ownTitle.renameNote": "Datoteke, ki so že v knjižnici, obdržijo imena, dokler ne uporabite {action}."
 }

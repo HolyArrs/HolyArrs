@@ -789,5 +789,11 @@
 	"mediafiles.bulk.relinkDone": "Połączono ponownie: {n}",
 	"mediafiles.bulk.relinkFailed": "Nie połączono ponownie: {names}",
 	"mediafiles.bulk.relinkError": "Nie udało się połączyć ponownie. Spróbuj jeszcze raz.",
-	"mediafiles.cleanup.plexLabel": "Dodaj im w Plex etykietę Leaving soon"
+	"mediafiles.cleanup.plexLabel": "Dodaj im w Plex etykietę Leaving soon",
+	"mediafiles.ownTitle.label": "Twój tytuł",
+	"mediafiles.ownTitle.hint": "Widoczny wszędzie w HolyArrs. Wyszukiwania i inne aplikacje nadal używają oryginalnego tytułu.",
+	"mediafiles.ownTitle.original": "Oryginał: {name}",
+	"mediafiles.ownTitle.useOriginal": "Użyj oryginalnego tytułu",
+	"mediafiles.ownTitle.change": "Zmień",
+	"mediafiles.ownTitle.renameNote": "Pliki, które są już w bibliotece, zachowują nazwy, dopóki nie użyjesz opcji {action}."
 }

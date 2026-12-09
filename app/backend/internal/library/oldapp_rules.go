@@ -5,6 +5,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
@@ -150,6 +151,8 @@ func OldProfileRules(p OldProfile) (mediafiles.PickRulesBody, []string) {
 		body.Language = mediafiles.LanguageRule{Wanted: []string{}, OriginalOK: true}
 	case "", "any", "unknown":
 		body.Language = every
+	case "spanish (latino)":
+		body.Language = mediafiles.LanguageRule{Wanted: []string{"es"}, SpanishVersions: []string{releasename.SpanishLatin}}
 	default:
 		want := body
 		// Pick rules read Portuguese (Brazil) as Portuguese, as release names do.

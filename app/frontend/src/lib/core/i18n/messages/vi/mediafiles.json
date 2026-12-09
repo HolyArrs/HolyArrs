@@ -789,5 +789,11 @@
 	"mediafiles.bulk.relinkDone": "Đã liên kết lại: {n}",
 	"mediafiles.bulk.relinkFailed": "Chưa liên kết lại: {names}",
 	"mediafiles.bulk.relinkError": "Không thể liên kết lại. Hãy thử lại.",
-	"mediafiles.cleanup.plexLabel": "Gắn nhãn Leaving soon trong Plex"
+	"mediafiles.cleanup.plexLabel": "Gắn nhãn Leaving soon trong Plex",
+	"mediafiles.ownTitle.label": "Tên của bạn",
+	"mediafiles.ownTitle.hint": "Hiển thị ở mọi nơi trong HolyArrs. Tìm kiếm và các ứng dụng khác vẫn dùng tên gốc.",
+	"mediafiles.ownTitle.original": "Gốc: {name}",
+	"mediafiles.ownTitle.useOriginal": "Dùng tên gốc",
+	"mediafiles.ownTitle.change": "Đổi",
+	"mediafiles.ownTitle.renameNote": "Tệp đã có trong Thư viện giữ nguyên tên cho đến khi bạn dùng {action}."
 }

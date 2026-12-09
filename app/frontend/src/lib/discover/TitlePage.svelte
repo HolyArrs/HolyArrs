@@ -517,7 +517,8 @@
 	<article class="tp" data-testid="title-detail">
 		<TitleHero
 			trailerFirst={!owned && manage && !d.neverAdd}
-			title={d.name}
+			title={owned?.custom_name ? owned.name : d.name}
+			originalName={owned?.custom_name ? owned.provider_name : undefined}
 			kind={d.kind}
 			tmdb={d.tmdb}
 			poster={d.poster}

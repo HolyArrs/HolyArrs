@@ -113,5 +113,9 @@
 	"settings.pickRuleEdit.device.fire_tv": "Fire TV",
 	"settings.pickRuleEdit.device.roku": "Roku",
 	"settings.pickRuleEdit.device.chromecast": "Chromecast",
-	"settings.pickRuleEdit.device.web_browser": "Веб-браузер"
+	"settings.pickRuleEdit.device.web_browser": "Веб-браузер",
+	"settings.pickRuleEdit.spanishVersions": "Испанские версии",
+	"settings.pickRuleEdit.spanishVersionsHint": "Выберите нужные испанские дубляжи: кастильский из Испании или Latino из Латинской Америки. Копия без версии в названии никогда не заменит выбранную. Ничего: любая.",
+	"settings.pickRuleEdit.spanishCast": "Кастильский (Испания)",
+	"settings.pickRuleEdit.spanishLat": "Latino"
 }

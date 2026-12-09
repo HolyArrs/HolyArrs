@@ -789,5 +789,11 @@
 	"mediafiles.bulk.relinkDone": "เชื่อมใหม่แล้ว: {n}",
 	"mediafiles.bulk.relinkFailed": "เชื่อมใหม่ไม่ได้: {names}",
 	"mediafiles.bulk.relinkError": "เชื่อมใหม่ไม่สำเร็จ ลองอีกครั้ง",
-	"mediafiles.cleanup.plexLabel": "ติดป้าย Leaving soon ใน Plex"
+	"mediafiles.cleanup.plexLabel": "ติดป้าย Leaving soon ใน Plex",
+	"mediafiles.ownTitle.label": "ชื่อของคุณ",
+	"mediafiles.ownTitle.hint": "แสดงทุกที่ใน HolyArrs การค้นหาและแอปอื่นยังใช้ชื่อต้นฉบับ",
+	"mediafiles.ownTitle.original": "ต้นฉบับ: {name}",
+	"mediafiles.ownTitle.useOriginal": "ใช้ชื่อต้นฉบับ",
+	"mediafiles.ownTitle.change": "เปลี่ยน",
+	"mediafiles.ownTitle.renameNote": "ไฟล์ที่อยู่ในคลังแล้วจะใช้ชื่อเดิมจนกว่าคุณจะใช้ {action}"
 }

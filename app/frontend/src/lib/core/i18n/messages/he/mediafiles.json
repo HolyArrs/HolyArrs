@@ -789,5 +789,11 @@
 	"mediafiles.bulk.relinkDone": "קושרו מחדש: {n}",
 	"mediafiles.bulk.relinkFailed": "לא קושרו מחדש: {names}",
 	"mediafiles.bulk.relinkError": "הקישור מחדש נכשל. נסו שוב.",
-	"mediafiles.cleanup.plexLabel": "לשים עליהם תווית Leaving soon ב-Plex"
+	"mediafiles.cleanup.plexLabel": "לשים עליהם תווית Leaving soon ב-Plex",
+	"mediafiles.ownTitle.label": "הכותרת שלך",
+	"mediafiles.ownTitle.hint": "מוצגת בכל מקום ב-HolyArrs. חיפושים ואפליקציות אחרות עדיין משתמשים בכותרת המקורית.",
+	"mediafiles.ownTitle.original": "מקור: {name}",
+	"mediafiles.ownTitle.useOriginal": "שימוש בכותרת המקורית",
+	"mediafiles.ownTitle.change": "שינוי",
+	"mediafiles.ownTitle.renameNote": "קבצים שכבר בספרייה שומרים על שמם עד שתשתמש ב{action}."
 }

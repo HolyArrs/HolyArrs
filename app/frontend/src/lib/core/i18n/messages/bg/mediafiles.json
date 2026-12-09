@@ -789,5 +789,11 @@
 	"mediafiles.bulk.relinkDone": "Свързани отново: {n}",
 	"mediafiles.bulk.relinkFailed": "Не са свързани отново: {names}",
 	"mediafiles.bulk.relinkError": "Повторното свързване не успя. Опитайте отново.",
-	"mediafiles.cleanup.plexLabel": "Слагай в Plex етикет Leaving soon"
+	"mediafiles.cleanup.plexLabel": "Слагай в Plex етикет Leaving soon",
+	"mediafiles.ownTitle.label": "Вашето заглавие",
+	"mediafiles.ownTitle.hint": "Показва се навсякъде в HolyArrs. Търсенията и другите приложения още ползват оригиналното заглавие.",
+	"mediafiles.ownTitle.original": "Оригинал: {name}",
+	"mediafiles.ownTitle.useOriginal": "Използвай оригиналното заглавие",
+	"mediafiles.ownTitle.change": "Промени",
+	"mediafiles.ownTitle.renameNote": "Файловете вече в библиотеката запазват имената си, докато не използвате {action}."
 }

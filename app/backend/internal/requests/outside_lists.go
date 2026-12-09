@@ -289,6 +289,9 @@ func describe(r OutsideListResult) string {
 	if r.Failed > 0 {
 		s += fmt.Sprintf(", %d could not be added", r.Failed)
 	}
+	if r.Owned > 0 {
+		s += fmt.Sprintf(", %d skipped as already on a media server", r.Owned)
+	}
 	if r.Skipped > 0 {
 		s += fmt.Sprintf(", %d without an id to look up", r.Skipped)
 	}
