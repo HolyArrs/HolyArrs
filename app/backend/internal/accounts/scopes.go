@@ -410,6 +410,12 @@ var RoutePerms = map[string]webserver.Perm{
 	"GET /api/v1/settings/files":                  webserver.PermManageLibrary,
 	"PUT /api/v1/settings/files":                  webserver.PermSettings,
 	"POST /api/v1/titles/{id}/delete":             webserver.PermManageLibrary,
+
+	// Several titles at once from the Library.
+	"POST /api/v1/titles/delete":         webserver.PermManageLibrary,
+	"POST /api/v1/titles/relink/suggest": webserver.PermManageLibrary,
+	"POST /api/v1/titles/relink":         webserver.PermManageLibrary,
+
 	"POST /api/v1/holding/clean":                  webserver.PermManageLibrary,
 	"GET /api/v1/holding":                         webserver.PermManageLibrary,
 	"POST /api/v1/holding/restore":                webserver.PermManageLibrary,
