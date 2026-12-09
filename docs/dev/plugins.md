@@ -241,10 +241,12 @@ The job's `op` says what is asked.
 
 The rules:
 
-- It is asked only when both hold: no saved copy exists and the lookup failed. A page the metadata server can answer never asks you, and your answer is never saved as the title's copy, so the next view tries the metadata server again.
+- It is asked only when both hold: no saved copy exists and the lookup failed. A page the metadata server can answer never asks you.
+- Your answer fills gaps only. The page starts from what the Library already stores for the title (overview, genres, runtime, age rating, score, poster and backdrop), and your texts go only where that is empty. Your cast is used, since the Library keeps names without roles.
+- Your answer is never saved. The page is marked partial and asks the metadata server again once it is back.
 - `ids` must name at least one of the asked ids exactly (the `tmdb`, `tvdb` or `imdb` match is exact, not by name or year), and none you name may differ. Otherwise the answer is skipped.
 - The title's name and year stay the Library's. They drive file naming and release matching, so they are never taken from a plugin.
-- Texts are plain: no markup, an overview up to 4000 characters, up to 30 `people` with a `role` of `actor`, `director` or `creator`. Links and person ids in `people` are dropped. A slow answer (over 3 seconds) is left out.
+- Texts are plain: no markup, an overview up to 4000 characters, up to 30 `people` with a `role` of `actor`, `director` or `creator`. Links and person ids in `people` are dropped. All metadata plugins together get 3 seconds; a slower answer is left out. When no plugin has the title, it is not asked again for a minute.
 - Pictures are not part of this answer. Send them with `POST /api/v1/plugin-hooks/artwork` (the `library.artwork.set` action) as bytes.
 - Keep your media server's address and token in your own plugin settings. HolyArrs never hands a token to a plugin, and your plugin needs the owner to add the media server's host on the Plugins page, as for any LAN address.
 

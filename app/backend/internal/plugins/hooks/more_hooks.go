@@ -177,6 +177,10 @@ const (
 	maxOverview = 4000
 	maxPeople   = 30
 	maxGenres   = 8
+	detailsWait = 3 * time.Second
+	// detailsRetry keeps a title the plugins could not answer from slowing
+	// every view of it while the metadata server is down.
+	detailsRetry = time.Minute
 )
 
 // PluginDetails asks each metadata plugin for a title's texts from the
@@ -185,8 +189,20 @@ const (
 // only when it names at least one of them and none conflicts. Name, year
 // and pictures are never taken.
 func (r *Registry) PluginDetails(ctx context.Context, kind string, ids map[string]string) (metadata.DetailsFallback, bool) {
-	for _, p := range r.Broker.Providers(Metadata) {
-		raw, err := r.Broker.Call(ctx, p, Metadata, "details", map[string]any{"kind": kind, "ids": ids}, 3*time.Second)
+	providers := r.Broker.Providers(Metadata)
+	missKey := kind + "|" + ids["tmdb"]
+	if len(providers) == 0 {
+		return metadata.DetailsFallback{}, false
+	}
+	if at, ok := r.detailsMissed.Load(missKey); ok && time.Since(at.(time.Time)) < detailsRetry {
+		return metadata.DetailsFallback{}, false
+	}
+	// One wait for all plugins together: the page is already waiting on a
+	// failed lookup.
+	ctx, cancel := context.WithTimeout(ctx, detailsWait)
+	defer cancel()
+	for _, p := range providers {
+		raw, err := r.Broker.Call(ctx, p, Metadata, "details", map[string]any{"kind": kind, "ids": ids}, detailsWait)
 		if err != nil {
 			continue
 		}
@@ -195,9 +211,11 @@ func (r *Registry) PluginDetails(ctx context.Context, kind string, ids map[strin
 			continue
 		}
 		if d, ok := cleanDetails(got); ok {
+			r.detailsMissed.Delete(missKey)
 			return d, true
 		}
 	}
+	r.detailsMissed.Store(missKey, time.Now())
 	return metadata.DetailsFallback{}, false
 }
 

@@ -324,12 +324,13 @@ func (h *Handlers) metadataDetails(w http.ResponseWriter, r *http.Request) {
 			text, _ = keptText(r.Context(), h.Metadata, kind, id, lang)
 		// A kept page asked again only for its texts stays, in English.
 		case !(cached && (e.Details != nil || StaleOK(err))):
-			fb, ok := h.pluginDetails(r.Context(), kind, id)
+			fb, ok := h.libraryDetails(r.Context(), kind, id)
 			if !ok {
 				Fail(w, err)
 				return
 			}
-			// Not kept: the next view asks the metadata server again.
+			// Not kept, and marked partial: the page asks again once the
+			// metadata server is back.
 			e, fromPlugin = Entry{At: time.Now(), Details: fb}, true
 		}
 	}
@@ -431,7 +432,8 @@ func (h *Handlers) metadataDetails(w http.ResponseWriter, r *http.Request) {
 		OwnedOn    []string                `json:"owned_on,omitempty"`
 		Ask        *requests.AskBrief      `json:"ask"`
 		NeverAdd   bool                    `json:"never_add"`
-	}{Details: det, Hidden: hidden, Hides: hides, Quality: quality, Streaming: streaming, Collection: coll, Similar: similar, InLibrary: head.InLibrary, TitleID: head.TitleID, OwnedOn: head.OwnedOn, Ask: head.Ask, NeverAdd: never})
+		Partial    bool                    `json:"partial,omitempty"`
+	}{Details: det, Hidden: hidden, Hides: hides, Quality: quality, Streaming: streaming, Collection: coll, Similar: similar, InLibrary: head.InLibrary, TitleID: head.TitleID, OwnedOn: head.OwnedOn, Ask: head.Ask, NeverAdd: never, Partial: fromPlugin})
 }
 
 // rowCardArt gives a title page row its card pictures and logos from the

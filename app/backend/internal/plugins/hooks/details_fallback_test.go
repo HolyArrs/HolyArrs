@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"strings"
 	"testing"
+	"time"
 )
 
 func detailsPlugin(t *testing.T, answer map[string]any) *Registry {
@@ -65,5 +66,29 @@ func TestPluginDetailsNoProviderOrHugeText(t *testing.T) {
 	got, ok := detailsPlugin(t, huge).PluginDetails(context.Background(), "movie", map[string]string{"tmdb": "1"})
 	if !ok || got.Overview != "" || got.Tagline != "short" {
 		t.Errorf("an overlong overview is dropped, the rest kept: %+v %v", got, ok)
+	}
+}
+
+func TestPluginDetailsMissIsRememberedBriefly(t *testing.T) {
+	asked := 0
+	b := newTestBroker(map[string][]string{"emby": {"sources.metadata"}})
+	r := NewRegistry(b)
+	stub(t, b, "emby", Metadata, func(j Job) Answer {
+		asked++
+		return Answer{Error: "not on this server"}
+	})
+	ids := map[string]string{"tmdb": "7"}
+	for range 3 {
+		if _, ok := r.PluginDetails(context.Background(), "movie", ids); ok {
+			t.Fatal("nothing to use")
+		}
+	}
+	if asked != 1 {
+		t.Errorf("a miss is asked again within a minute: %d asks", asked)
+	}
+	r.detailsMissed.Store("movie|7", time.Now().Add(-detailsRetry))
+	r.PluginDetails(context.Background(), "movie", ids)
+	if asked != 2 {
+		t.Errorf("after the minute it is asked again: %d asks", asked)
 	}
 }
