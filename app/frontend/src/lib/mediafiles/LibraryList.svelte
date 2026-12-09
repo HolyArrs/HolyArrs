@@ -318,7 +318,8 @@
 
 	function titleLink(t: TitleView): string {
 		const url = page.shallow?.url ?? page.url;
-		const landing = t.kind !== 'artist' && views.get('library.title.open') === 'library' ? '&tab=library#h-library' : '';
+		// Titles opened from the Library start on their Library tab unless the person chose Overview; the tab is always in the link, so the other-pages choice never applies here.
+		const landing = t.kind === 'artist' ? '' : views.get('library.title.open') === 'overview' ? '&tab=overview' : '&tab=library#h-library';
 		return to(`/library/${t.id}?returnTo=${encodeURIComponent(url.pathname + url.search)}${landing}`);
 	}
 	// Where a title opens: artists go to their music page from every view, the rest to the title page.

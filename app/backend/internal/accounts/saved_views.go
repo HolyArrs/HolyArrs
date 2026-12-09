@@ -25,6 +25,7 @@ const viewValueMax = 256
 // Home welcome.
 var viewNames = map[string]bool{
 	"library.title.open":  true,
+	"title.open":          true,
 	"library.view.all":    true,
 	"library.view.movie":  true,
 	"library.view.show":   true,

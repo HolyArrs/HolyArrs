@@ -63,13 +63,15 @@ func TestMyViewsComeWithTheSession(t *testing.T) {
 func TestMyViewsKeepsLibraryOpening(t *testing.T) {
 	f := gated(t, Options{})
 	own := ownerOf(t, f)
-	for _, pick := range []string{"library", "overview"} {
-		resp, out := own.do(t, f, "PUT", "/api/v1/my/views", `{"library.title.open":"`+pick+`"}`)
-		if resp.StatusCode != 200 || myViews(t, f, own)["library.title.open"] != pick {
-			t.Fatalf("save %s: %d %s", pick, resp.StatusCode, out)
-		}
-		if _, out := own.do(t, f, "GET", "/api/v1/auth/me", ""); !strings.Contains(out, `"library.title.open":"`+pick+`"`) {
-			t.Fatalf("session after %s: %s", pick, out)
+	for _, key := range []string{"library.title.open", "title.open"} {
+		for _, pick := range []string{"library", "overview"} {
+			resp, out := own.do(t, f, "PUT", "/api/v1/my/views", `{"`+key+`":"`+pick+`"}`)
+			if resp.StatusCode != 200 || myViews(t, f, own)[key] != pick {
+				t.Fatalf("save %s=%s: %d %s", key, pick, resp.StatusCode, out)
+			}
+			if _, out := own.do(t, f, "GET", "/api/v1/auth/me", ""); !strings.Contains(out, `"`+key+`":"`+pick+`"`) {
+				t.Fatalf("session after %s=%s: %s", key, pick, out)
+			}
 		}
 	}
 }

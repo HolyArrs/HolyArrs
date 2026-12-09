@@ -27,9 +27,9 @@ New install: start with [Library folders](folders.md). The shared-folder layout 
 
 ## Opening a title
 
-In **Settings → My account → Preferences**, set **Open Library titles at** to **Library** to open a movie or TV show from the Library directly at its management controls. Titles with metadata open their Library tab; titles without it open at the Library section. The choice is saved on your account across devices.
+A movie or TV show opened from the Library starts on its **Library** tab, at the management controls. Opened from any other page (Explore, New & Popular, Search, Calendar and the rest), it starts on **Overview**.
 
-**Overview** is the default. This preference applies to links from the Library; titles opened from other pages keep their usual behavior. Music pages are unchanged. Returning to the Library keeps your filters.
+Change either in **Settings → My account → Preferences**: **Library titles open at** and **Other titles open at**, each **Overview** or **Library**. The choices are saved on your account across devices. A title that is not in your Library yet always opens on Overview. Music pages are unchanged. Returning to the Library keeps your filters.
 
 ## Sorting the Library
 

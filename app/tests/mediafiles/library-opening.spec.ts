@@ -12,7 +12,8 @@ test('account preference opens Library titles at management and keeps the filter
 	test.setTimeout(120_000);
 	const saved: Record<string, unknown> = {};
 	const errors: string[] = [];
-	page.on('pageerror', (error) => errors.push(error.message));
+	// The test's own page.goto can cut a page's navigation short, and browsers report a busy ResizeObserver; neither is a page fault.
+	page.on('pageerror', (error) => { if (!/^navigation aborted$|^ResizeObserver loop/.test(error.message)) errors.push(error.message); });
 	await page.route('**/api/v1/**', async (route) => {
 		const path = new URL(route.request().url()).pathname.replace('/api/v1', '');
 		if (path === '/my/views' && route.request().method() === 'PUT') Object.assign(saved, route.request().postDataJSON());
@@ -38,9 +39,14 @@ test('account preference opens Library titles at management and keeps the filter
 	});
 	await page.route(/\/live(?:\?|$)/, (route) => route.abort());
 	await page.goto('/settings/account');
-	const preference = page.getByRole('radiogroup', { name: 'Open Library titles at', exact: true });
+	const preference = page.getByRole('radiogroup', { name: 'Library titles open at', exact: true });
+	const other = page.getByRole('radiogroup', { name: 'Other titles open at', exact: true });
 	await expect(preference).toBeVisible({ timeout: 60_000 });
-	await expect(preference.getByRole('radio', { name: 'Overview', exact: true })).toHaveAttribute('aria-checked', 'true');
+	// Defaults: the Library opens titles on their Library tab, every other page on Overview.
+	await expect(preference.getByRole('radio', { name: 'Library', exact: true })).toHaveAttribute('aria-checked', 'true');
+	await expect(other.getByRole('radio', { name: 'Overview', exact: true })).toHaveAttribute('aria-checked', 'true');
+	await preference.getByRole('radio', { name: 'Overview', exact: true }).click();
+	await expect.poll(() => saved['library.title.open']).toBe('overview');
 	await preference.getByRole('radio', { name: 'Library', exact: true }).click();
 	await expect.poll(() => saved['library.title.open']).toBe('library');
 	await page.reload();
@@ -64,6 +70,10 @@ test('account preference opens Library titles at management and keeps the filter
 	await expect.poll(() => page.getByTestId('own-tabs').boundingBox().then((b) => b?.y)).toBeLessThan(180);
 	await expect(page.locator('#hl')).toBeHidden();
 	await page.screenshot({ path: test.info().outputPath('library-opening.png') });
+	await page.getByRole('tab', { name: 'Overview', exact: true }).click();
+	await expect(page).not.toHaveURL(/h-library|tab=library/);
+	await page.getByRole('tab', { name: 'Library', exact: true }).click();
+	await expect(page).toHaveURL(/tab=library/);
 	await page.evaluate(() => window.scrollBy(0, 200));
 	const position = await page.evaluate(() => window.scrollY);
 	const backToLibrary = page.getByRole('link', { name: test.info().project.name === 'phone' ? 'Library' : 'Movies', exact: true }).first();
@@ -94,6 +104,17 @@ test('account preference opens Library titles at management and keeps the filter
 	await page.goto('/library?kind=movie');
 	await card.getByRole('link').first().click();
 	await expect(page).not.toHaveURL(/tab=library/);
+	await expect(page.getByRole('tab', { name: 'Overview', exact: true })).toHaveAttribute('aria-selected', 'true');
+	// Other pages on the Library tab: a title opened without a tab in the address lands on its Library tab.
+	await page.goto('/settings/account');
+	await other.getByRole('radio', { name: 'Library', exact: true }).click();
+	await expect.poll(() => saved['title.open']).toBe('library');
+	await page.goto('/library/1');
+	await expect(page.getByRole('tab', { name: 'Library', exact: true })).toHaveAttribute('aria-selected', 'true');
+	await expect.poll(() => page.getByTestId('own-tabs').boundingBox().then((b) => b?.y)).toBeLessThan(180);
+	await page.getByRole('tab', { name: 'Overview', exact: true }).click();
+	await expect(page).toHaveURL(/tab=overview/);
+	await page.reload();
 	await expect(page.getByRole('tab', { name: 'Overview', exact: true })).toHaveAttribute('aria-selected', 'true');
 	expect(errors).toEqual([]);
 });

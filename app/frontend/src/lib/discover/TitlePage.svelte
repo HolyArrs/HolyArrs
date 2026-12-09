@@ -56,7 +56,7 @@
 	import type { Choice, ReleaseView } from '#lib/core/types.ts';
 	import { hiddenPill, type Hide } from './hidden.ts';
 	import { createLibraryLanding } from '#lib/ui/library-landing.ts';
-	const land = createLibraryLanding();
+	const land = createLibraryLanding(() => own.landOnOpen);
 
 
 	// The one title page for a movie or show, wherever it is opened from (/title/<kind>/<tmdb> and /library/<id> both render it). Not in the Library: Add (people who manage it) or Ask (members). In the Library: the same page with its Library tab.
