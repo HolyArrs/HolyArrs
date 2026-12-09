@@ -162,6 +162,7 @@ var tableOwner = map[string]string{
 	"watch_state":        "mediaservers",
 	"media_labels":       "mediaservers",
 	"media_tracks":       "mediaservers",
+	"media_track_items":  "mediaservers",
 	"trakt_watch_state":  "mediaservers",
 	"simkl_watch_state":  "mediaservers",
 	"media_server_owned": "mediaservers",
