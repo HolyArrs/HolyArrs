@@ -27,7 +27,7 @@
 	import IconButton from '#lib/ui/IconButton.svelte';
 	import { discoverCard, followsByTmdb, ownedMark, type ExploreCard, type ProviderItem } from '#lib/ui/title-cards.ts';
 	import { audienceOf } from '#lib/ui/title-status.ts';
-	import { MusicTileGrid, musicCardHref, musicImage } from '#lib/music/index.ts';
+	import { MusicTileGrid, musicCardHref, musicImage, showWhileFilling } from '#lib/music/index.ts';
 	import { MetadataNotice, detailPath, metadataDownText, metadataHealth } from '#lib/metadata/index.ts';
 	import type { LookupArtist, MusicSettings } from '#lib/music/index.ts';
 	import { AddArtistDialog, AskArtistDialog, QuickAsk } from '#lib/requests/index.ts';
@@ -81,6 +81,8 @@
 	let cols = $state(6);
 	const recents = createSearchRecent({ run });
 	const beginSearch = createLatestOnly();
+	// Stops the quiet artist re-asks of a search a newer one replaced, so they never hold a lookup slot.
+	let musicReask: AbortController | undefined;
 	const who = $derived(audienceOf(session.can));
 	const manage = $derived(session.can('manage_library'));
 
@@ -184,6 +186,8 @@
 		const q = searchField.term.trim();
 		writeAddress();
 		const isLatest = beginSearch();
+		musicReask?.abort();
+		const reaskSignal = (musicReask = new AbortController()).signal;
 		// Which parts are on decides which groups to ask; wait for the answer once.
 		if (!partsNow.answer) {
 			await refreshParts();
@@ -218,10 +222,17 @@
 			.catch(() => {
 				if (isLatest()) lib = { titles: [], albums: [], people: [] };
 			});
-		const jobs: Record<Card['type'], () => Promise<Card[]>> = {
+		const jobs: Record<Card['type'], () => Promise<Card[] | null>> = {
 			movie: () => api.get<{ movies: LookupMovie[] }>(`/titles/lookup?term=${enc}`).then((r) => r.movies.map(movieCard).filter((c): c is Card => !!c)),
 			show: () => api.get<{ shows: LookupShow[] }>(`/shows/lookup?term=${enc}`).then((r) => r.shows.map(showCard)),
-			music: () => api.get<{ artists: LookupArtist[] }>(`/artists/lookup?term=${enc}`).then((r) => r.artists.map(artistCard)),
+			// An unseen name answers "pending" while MusicBrainz is searched behind: the group stays "still looking" (not "nothing found") and fills in by itself.
+			music: async () => {
+				const ask = () => api.get<{ artists: LookupArtist[]; pending?: boolean }>(`/artists/lookup?term=${enc}`, reaskSignal);
+				const shown = showWhileFilling(await ask(), (r) => !r.artists.length, ask, (r) => {
+					if (isLatest()) groups.music = r.artists.map(artistCard);
+				}, reaskSignal);
+				return shown ? shown.artists.map(artistCard) : null;
+			},
 			people: () => api.get<{ people: PersonSummary[] }>(`/people/search?q=${enc}`).then((r) => r.people.map(personCard))
 		};
 		let failures = 0;
