@@ -2,6 +2,8 @@ package health
 
 import (
 	"context"
+	"slices"
+	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
@@ -19,11 +21,11 @@ func metadataModeChecks(ctx context.Context, r *Report, db database.Lister) bool
 			"set "+metadata.EnvMode+" to full, own or off, or remove it")
 		return true
 	}
-	mode, extras := m.Current(), m.Extras()
+	mode, extras := m.Current(), m.ExtraList()
 	if !m.Locked() && db != nil {
 		_ = database.EachSetting(ctx, db, metadata.ModeGroup, func(key, value string) {
 			if key == metadata.ExtrasKey {
-				extras = value == "on"
+				extras, _ = metadata.ParseExtras(value)
 			}
 			if key == metadata.ModeKey {
 				if v, ok := metadata.ParseMode(value); ok {
@@ -34,8 +36,8 @@ func metadataModeChecks(ctx context.Context, r *Report, db database.Lister) bool
 	}
 	switch mode {
 	case metadata.ModeOwn:
-		if extras {
-			r.add(s, StatusOK, "metadata server: asked only for the extras (details come from your own keys)", "")
+		if len(extras) > 0 {
+			r.add(s, StatusOK, "metadata server: asked only for the extras ticked: "+extraNames(extras)+" (details come from your own keys)", "")
 			return true
 		}
 		r.add(s, StatusOK, "metadata server: not asked (details come from your own keys)", "")
@@ -45,6 +47,17 @@ func metadataModeChecks(ctx context.Context, r *Report, db database.Lister) bool
 		return true
 	}
 	return false
+}
+
+// extraNames names the extras ids as the Settings page does.
+func extraNames(ids []string) string {
+	var out []string
+	for _, row := range metadata.SourceTable {
+		if row.Extra && slices.Contains(ids, row.ID) {
+			out = append(out, row.Name)
+		}
+	}
+	return strings.Join(out, ", ")
 }
 
 func quote(v string) string {

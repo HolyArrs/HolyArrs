@@ -2,6 +2,7 @@ package metadata
 
 import (
 	"context"
+	"database/sql"
 	"errors"
 	"io"
 	"net/http"
@@ -9,6 +10,9 @@ import (
 	"slices"
 	"strings"
 	"testing"
+	"time"
+
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 )
 
 type extrasSink struct{ sent []string }
@@ -42,7 +46,7 @@ func TestOwnKeysExtrasReachOnlyTheExtras(t *testing.T) {
 			t.Fatalf("switch off, %s: %v", p, err)
 		}
 	}
-	if err := m.SetExtras(true); err != nil {
+	if err := m.SetExtras(ExtraIDs); err != nil {
 		t.Fatal(err)
 	}
 	for _, p := range extras {
@@ -68,29 +72,115 @@ func TestOwnKeysExtrasReachOnlyTheExtras(t *testing.T) {
 func TestOwnKeysExtrasSources(t *testing.T) {
 	none := func(string) bool { return false }
 	for _, id := range []string{"streaming", "wiki", "anime", "charts"} {
-		if SourceOn(id, ModeOwn, none) || !SourceOn(id, ModeOwn, none, true) || SourceOn(id, ModeOff, none, true) {
+		if SourceOn(id, ModeOwn, none) || !SourceOn(id, ModeOwn, none, id) || SourceOn(id, ModeOff, none, id) {
 			t.Fatalf("%s", id)
 		}
+		// Each tick box turns on its own row only.
+		for _, other := range ExtraIDs {
+			if other != id && SourceOn(other, ModeOwn, none, id) {
+				t.Fatalf("%s turned on %s", id, other)
+			}
+		}
 	}
-	if slices.Contains(ModeHosts(ModeOwn, none), "api.holyarrs.com") || !slices.Contains(ModeHosts(ModeOwn, none, true), "api.holyarrs.com") {
+	if slices.Contains(ModeHosts(ModeOwn, none), "api.holyarrs.com") || !slices.Contains(ModeHosts(ModeOwn, none, "wiki"), "api.holyarrs.com") {
 		t.Fatal("hosts")
 	}
 }
 
 func TestOwnKeysExtrasDockerSetting(t *testing.T) {
-	for raw, want := range map[string]bool{"own+extras": true, "Own Keys + Extras": true, "own": false, "full": false} {
+	for raw, want := range map[string]string{"own+extras": "streaming,charts,wiki,anime", "Own Keys + Extras": "streaming,charts,wiki,anime",
+		"own+streaming+wiki": "streaming,wiki", "own + Anime": "anime", "own": "", "full": ""} {
 		m := NewModes(func(k string) string {
 			if k == EnvMode {
 				return raw
 			}
 			return ""
 		})
-		if m.BadValue() != "" || !m.Locked() || m.Extras() != want {
-			t.Fatalf("%q: bad %q extras %v", raw, m.BadValue(), m.Extras())
+		if m.BadValue() != "" || !m.Locked() || strings.Join(m.ActiveExtras(), ",") != want {
+			t.Fatalf("%q: bad %q extras %v", raw, m.BadValue(), m.ActiveExtras())
 		}
-		if err := m.SetExtras(!want); !errors.Is(err, ErrModeLocked) {
+		if err := m.SetExtras([]string{"wiki"}); !errors.Is(err, ErrModeLocked) {
 			t.Fatalf("%q: locked: %v", raw, err)
 		}
+	}
+	// An unknown part is like any unknown value: lookups off, Health names it.
+	m := NewModes(func(k string) string {
+		if k == EnvMode {
+			return "own+wikki"
+		}
+		return ""
+	})
+	if m.BadValue() != "own+wikki" || m.Current() != ModeOff || m.Extras() {
+		t.Fatalf("unknown part: %q %q", m.BadValue(), m.Current())
+	}
+}
+
+// Each tick box opens only its own paths (plus the sign-up).
+func TestOwnKeysEachExtraOpensItsOwnPaths(t *testing.T) {
+	paths := map[string]string{"streaming": "/v1/lists/service-top", "charts": "/v1/music/charts/rising", "wiki": "/v1/wikidata/title/movie/603", "anime": "/v1/anime/map"}
+	for _, id := range ExtraIDs {
+		m := NewModes(func(string) string { return "" })
+		_ = m.Set(ModeOwn)
+		_ = m.SetExtras([]string{id})
+		g := &Gate{Next: &extrasSink{}, Modes: m}
+		for other, p := range paths {
+			req, _ := http.NewRequest(http.MethodGet, "https://api.holyarrs.com"+p, nil)
+			resp, err := g.RoundTrip(req)
+			if err == nil {
+				resp.Body.Close()
+			}
+			if (other == id) != (err == nil) {
+				t.Fatalf("%s on, %s: %v", id, p, err)
+			}
+		}
+		req, _ := http.NewRequest(http.MethodGet, "https://api.holyarrs.com/v1/installations", nil)
+		if _, err := g.RoundTrip(req); err != nil {
+			t.Fatalf("%s on, sign-up: %v", id, err)
+		}
+	}
+}
+
+// "on" from the single switch of older versions means all four.
+func TestOwnKeysExtrasUpgradeAndAPI(t *testing.T) {
+	h, srv := modeRig(t, nil)
+	ctx := context.Background()
+	if err := h.Store.Write(ctx, func(tx *sql.Tx) error {
+		return database.PutSetting(tx, ModeGroup, ExtrasKey, "on", database.System, time.Now())
+	}); err != nil {
+		t.Fatal(err)
+	}
+	m := NewModes(func(string) string { return "" })
+	m.LoadMode(ctx, h.Store.Read())
+	if !slices.Equal(m.ExtraList(), ExtraIDs) {
+		t.Fatalf("upgrade: %v", m.ExtraList())
+	}
+	list := func(a map[string]any) string {
+		var out []string
+		for _, v := range a["extras"].([]any) {
+			out = append(out, v.(string))
+		}
+		return strings.Join(out, ",")
+	}
+	st, a := modeCall(t, srv, "PUT", "/api/v1/settings/metadata", `{"mode":"own","extras":["wiki","streaming"]}`)
+	if st != 200 || list(a) != "streaming,wiki" || !h.Modes.ExtraOn("wiki") || h.Modes.ExtraOn("anime") {
+		t.Fatalf("list: %d %v", st, a)
+	}
+	again := NewModes(func(string) string { return "" })
+	again.LoadMode(ctx, h.Store.Read())
+	if strings.Join(again.ActiveExtras(), ",") != "streaming,wiki" {
+		t.Fatalf("after a restart: %v", again.ActiveExtras())
+	}
+	if _, a = modeCall(t, srv, "PUT", "/api/v1/settings/metadata", `{"extras":true}`); list(a) != "streaming,charts,wiki,anime" {
+		t.Fatalf("true: %v", a)
+	}
+	if _, a = modeCall(t, srv, "PUT", "/api/v1/settings/metadata", `{"extras":false}`); list(a) != "" || h.Modes.Extras() {
+		t.Fatalf("false: %v", a)
+	}
+	if st, _ := modeCall(t, srv, "PUT", "/api/v1/settings/metadata", `{"extras":["weather"]}`); st != 400 {
+		t.Fatalf("unknown extra: %d", st)
+	}
+	if _, a = modeCall(t, srv, "PUT", "/api/v1/settings/metadata", `{"mode":"own+anime"}`); list(a) != "anime" {
+		t.Fatalf("own+anime: %v", a)
 	}
 }
 
@@ -129,7 +219,7 @@ func TestOwnKeysExtrasThroughTheService(t *testing.T) {
 	if _, err := s.ServiceTop(ctx, "US"); !SourceOff(err) {
 		t.Fatalf("switch off: %v", err)
 	}
-	_ = m.SetExtras(true)
+	_ = m.SetExtras(ExtraIDs)
 	top, err := s.ServiceTop(ctx, "US")
 	if err != nil || len(top.Services) != 1 || top.Services[0].Items[0].TMDBID != 603 {
 		t.Fatalf("top 10: %+v %v", top, err)
@@ -155,7 +245,7 @@ func TestOwnKeysExtrasThroughTheService(t *testing.T) {
 func TestOwnKeysExtrasNoClimbing(t *testing.T) {
 	m := NewModes(func(string) string { return "" })
 	_ = m.Set(ModeOwn)
-	_ = m.SetExtras(true)
+	_ = m.SetExtras(ExtraIDs)
 	g := &Gate{Next: &extrasSink{}, Modes: m}
 	for _, u := range []string{"/v1/anime/map/../tmdb/3/movie/1", "/v1/wikidata/title/..%2f..%2ftmdb", "/v1/lists/service-top/../../v1/search"} {
 		req, _ := http.NewRequest(http.MethodGet, "https://api.holyarrs.com"+u, nil)

@@ -273,11 +273,16 @@ func (g *Gate) RoundTrip(req *http.Request) (*http.Response, error) {
 	return resp, nil
 }
 
-// extraPaths are what Your own keys may ask the server for with the extras
-// on: streaming Top 10s, Wikipedia facts and awards, anime maps, music
-// charts and new music rows, and the
-// sign-up they need. Nothing else: pictures, artists and albums stay off.
-var extraPaths = []string{"/v1/installations", "/v1/lists/service-top", "/v1/wikidata/title/", "/v1/wikidata/person/", "/v1/wikidata/award-winners", "/v1/anime/map", "/v1/music/charts", "/v1/music/charts/", "/v1/music/new", "/v1/lists/music-trending", "/v1/music/lists/shelves"}
+// extraPaths are what Your own keys may ask the server for, by extra: a path
+// goes only while its extra is ticked, and the sign-up ("" below) while any
+// is. Nothing else: pictures, artists and albums stay off.
+var extraPaths = []struct{ path, id string }{
+	{"/v1/installations", ""},
+	{"/v1/lists/service-top", "streaming"},
+	{"/v1/wikidata/title/", "wiki"}, {"/v1/wikidata/person/", "wiki"}, {"/v1/wikidata/award-winners", "wiki"},
+	{"/v1/anime/map", "anime"},
+	{"/v1/music/charts", "charts"}, {"/v1/music/charts/", "charts"}, {"/v1/music/new", "charts"}, {"/v1/lists/music-trending", "charts"}, {"/v1/music/lists/shelves", "charts"},
+}
 
 // allowed says the mode lets this request go to the server.
 func (g *Gate) allowed(req *http.Request) bool {
@@ -296,9 +301,9 @@ func (g *Gate) allowed(req *http.Request) bool {
 	if i := strings.Index(path, "/v1/"); i >= 0 {
 		path = path[i:]
 	}
-	for _, p := range extraPaths {
-		if path == p || strings.HasSuffix(p, "/") && strings.HasPrefix(path, p) {
-			return true
+	for _, e := range extraPaths {
+		if path == e.path || strings.HasSuffix(e.path, "/") && strings.HasPrefix(path, e.path) {
+			return e.id == "" || g.Modes.ExtraOn(e.id)
 		}
 	}
 	return false

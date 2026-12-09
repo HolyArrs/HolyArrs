@@ -3,6 +3,7 @@ package metadata
 import (
 	"context"
 	"database/sql"
+	"strings"
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
@@ -26,11 +27,12 @@ func SaveMode(ctx context.Context, st *database.Store, m Mode, by database.Actor
 	})
 }
 
-// SaveExtras stores the extras switch.
-func SaveExtras(ctx context.Context, st *database.Store, on bool, by database.Actor) error {
-	v := "off"
-	if on {
-		v = "on"
+// SaveExtras stores the extras ticked, as a comma list ("off" for none).
+func SaveExtras(ctx context.Context, st *database.Store, ids []string, by database.Actor) error {
+	clean, _ := ParseExtras(strings.Join(ids, ","))
+	v := strings.Join(clean, ",")
+	if v == "" {
+		v = "off"
 	}
 	return st.Write(ctx, func(tx *sql.Tx) error {
 		return database.PutSetting(tx, ModeGroup, ExtrasKey, v, by, time.Now())
@@ -47,6 +49,7 @@ func (m *Modes) LoadMode(ctx context.Context, q database.Querier) {
 		_ = m.Set(v)
 	}
 	if v, found, err := database.SettingFound(ctx, q, ModeGroup, ExtrasKey); err == nil && found {
-		_ = m.SetExtras(v == "on")
+		ids, _ := ParseExtras(v) // "on" from older versions: all of them
+		_ = m.SetExtras(ids)
 	}
 }

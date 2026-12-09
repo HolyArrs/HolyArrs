@@ -118,4 +118,4 @@ Never sent: your files, folder paths or file names; your library, downloads or h
 - [Data packs](data-packs.md)
 - [Trailers](trailers.md)
 
-With **Your own keys**, **Get the extras from the HolyArrs server** (off by default) lets HolyArrs ask the server for streaming Top 10s, music charts and new music rows, Wikipedia facts and awards, and anime maps. The server then gets what is listed above for those lookups only.
+With **Your own keys**, **Get these from the HolyArrs server** has a tick box for each extra, all off by default: **Top 10 on streaming services**, **Music charts and new music rows**, **Wikipedia facts and awards** and **Anime names and episode numbers**. HolyArrs asks the server only for the ones you tick, and the server then gets what is listed above for those lookups only. In Docker, `HOLYARRS_METADATA_MODE=own+extras` ticks all four and `own+wiki+anime` style lists tick just those.

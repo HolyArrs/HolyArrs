@@ -19,7 +19,8 @@ type SourceRow struct {
 	Own        bool
 	Key        string
 	Everywhere bool
-	// Extra: Your own keys can also get it from the server (the switch).
+	// Extra: Your own keys can also get it from the server (its tick box,
+	// named by ID).
 	Extra bool
 	// Hosts are the outside addresses asked directly for it.
 	Hosts []string
@@ -57,9 +58,9 @@ type SourceState struct {
 	Key   string `json:"key,omitempty"`
 }
 
-// state is one row's state in mode; has says an own key is set, extras that
-// the server-only extras are on.
-func (r SourceRow) state(mode Mode, has func(string) bool, extras ...bool) string {
+// state is one row's state in mode; has says an own key is set, extras are
+// the server-only extras ticked.
+func (r SourceRow) state(mode Mode, has func(string) bool, extras ...string) string {
 	keyed := r.Key == "" || has(r.Key)
 	switch {
 	case mode == ModeOff:
@@ -74,14 +75,14 @@ func (r SourceRow) state(mode Mode, has func(string) bool, extras ...bool) strin
 		return "on"
 	case mode == ModeOwn && r.Own:
 		return "needs_key"
-	case mode == ModeOwn && r.Extra && slices.Contains(extras, true):
+	case mode == ModeOwn && r.Extra && slices.Contains(extras, r.ID):
 		return "on"
 	}
 	return "off"
 }
 
 // SourceStates is the table's state in mode.
-func SourceStates(mode Mode, has func(string) bool, extras ...bool) []SourceState {
+func SourceStates(mode Mode, has func(string) bool, extras ...string) []SourceState {
 	out := make([]SourceState, 0, len(SourceTable))
 	for _, r := range SourceTable {
 		out = append(out, SourceState{ID: r.ID, Name: r.Name, State: r.state(mode, has, extras...), Key: r.Key})
@@ -90,7 +91,7 @@ func SourceStates(mode Mode, has func(string) bool, extras ...bool) []SourceStat
 }
 
 // SourceOn says the row id works in mode.
-func SourceOn(id string, mode Mode, has func(string) bool, extras ...bool) bool {
+func SourceOn(id string, mode Mode, has func(string) bool, extras ...string) bool {
 	for _, r := range SourceTable {
 		if r.ID == id {
 			return r.state(mode, has, extras...) == "on"
@@ -102,9 +103,9 @@ func SourceOn(id string, mode Mode, has func(string) bool, extras ...bool) bool 
 // ModeHosts are the outside addresses lookups use in mode, for a firewall
 // that blocks by default (trailers' video servers and your own services
 // are not lookups and are listed in the docs).
-func ModeHosts(mode Mode, has func(string) bool, extras ...bool) []string {
+func ModeHosts(mode Mode, has func(string) bool, extras ...string) []string {
 	seen := map[string]bool{}
-	if mode == ModeServer || mode == ModeOwn && slices.Contains(extras, true) {
+	if mode == ModeServer || mode == ModeOwn && len(extras) > 0 {
 		for _, h := range ServerHosts {
 			seen[h] = true
 		}

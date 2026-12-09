@@ -25,7 +25,7 @@ If an address only works through the proxy, set `HOLYARRS_ALLOW_FAKEIP=1` and re
 |---|---|
 | What for | Title, show and music lookups, charts, trailer lists, ratings, Wikipedia details, anime episode maps, extra artwork, and TMDB lookups unless you set your own TMDB key |
 | When | On first start (to get an install token), then whenever a page or job looks something up |
-| Turn off | Pick **Your own keys** or **Off** under **Where details come from** in **Settings > Metadata** (or set `HOLYARRS_METADATA_MODE`). Nothing is sent to it then, unless you turn on the extras under Your own keys. See [By choice](#by-choice) |
+| Turn off | Pick **Your own keys** or **Off** under **Where details come from** in **Settings > Metadata** (or set `HOLYARRS_METADATA_MODE`). Nothing is sent to it then, unless you tick extras under Your own keys. See [By choice](#by-choice) |
 | Point elsewhere | `HOLYARRS_METADATA_URL`. Restart after changing |
 
 `holyarrs-api.coderluii.dev` is the server's old address. HolyArrs still loads pictures saved under it, but only while `HOLYARRS_METADATA_URL` is unset. It answers until version 2.
@@ -62,12 +62,12 @@ When someone opens a show's season in a language other than English, the season 
 | Where details come from | Addresses lookups reach |
 |---|---|
 | HolyArrs server | `api.holyarrs.com`, `image.tmdb.org`, `www.youtube.com`, plus `api.themoviedb.org` with a saved TMDB key (only while the metadata server is down), `api4.thetvdb.com` and `artworks.thetvdb.com` with a TheTVDB key, and `www.omdbapi.com` with an OMDb key |
-| Your own keys | Never the metadata server, unless the extras are on. `api.themoviedb.org` and `image.tmdb.org` (with a TMDB token), `api.tvmaze.com`, `static.tvmaze.com`, `musicbrainz.org`, `api.deezer.com`, `cdn-images.dzcdn.net`, `coverartarchive.org`, `archive.org` and its numbered cover hosts (`ia<digits>.us.archive.org` and `dn<digits>.ca.archive.org`), `en.wikipedia.org`, `www.youtube.com`; `api.mdblist.com` and `webservice.fanart.tv`/`assets.fanart.tv` with those keys; TheTVDB and OMDb with their keys |
+| Your own keys | Never the metadata server, unless an extra is ticked. `api.themoviedb.org` and `image.tmdb.org` (with a TMDB token), `api.tvmaze.com`, `static.tvmaze.com`, `musicbrainz.org`, `api.deezer.com`, `cdn-images.dzcdn.net`, `coverartarchive.org`, `archive.org` and its numbered cover hosts (`ia<digits>.us.archive.org` and `dn<digits>.ca.archive.org`), `en.wikipedia.org`, `www.youtube.com`; `api.mdblist.com` and `webservice.fanart.tv`/`assets.fanart.tv` with those keys; TheTVDB and OMDb with their keys |
 | Off | None. Pictures and details already saved keep showing |
 
 With your own keys, artist photos come from Deezer when MusicBrainz links the artist, and album covers come from the Cover Art Archive by MusicBrainz release group.
 
-Music charts, new music rows, streaming Top 10s, Wikipedia facts and anime maps come only from the metadata server, so they are off with your own keys. **Get the extras from the HolyArrs server** (off by default, or `HOLYARRS_METADATA_MODE=own+extras`) turns on streaming Top 10s, music charts and new music rows, Wikipedia facts and anime maps: `api.holyarrs.com` is then asked for those and for nothing else.
+Music charts, new music rows, streaming Top 10s, Wikipedia facts and anime maps come only from the metadata server, so they are off with your own keys. Under **Get these from the HolyArrs server** each one has its own tick box, all off by default: **Top 10 on streaming services**, **Music charts and new music rows**, **Wikipedia facts and awards** and **Anime names and episode numbers**. `api.holyarrs.com` is then asked for the ones you tick and for nothing else. In Docker, `HOLYARRS_METADATA_MODE=own+extras` ticks all four and `own+streaming+wiki` (any of `streaming`, `charts`, `wiki`, `anime` joined by `+`) ticks just those.
 
 ## Your own TMDB key and the metadata server
 

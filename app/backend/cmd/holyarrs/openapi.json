@@ -29875,7 +29875,7 @@
         "x-holyarrs-scope": "read"
       },
       "put": {
-        "description": "Sets the mode, the extras switch (extras: under own, also ask the server for streaming Top 10s, Wikipedia facts and anime maps) and saves own keys (an empty key removes it, a left-out key stays). A mode change applies at once.",
+        "description": "Sets the mode, the extras ticked (extras: under own, a list of streaming, charts, wiki and anime to also ask the server for; true or false still mean all or none) and saves own keys (an empty key removes it, a left-out key stays). A mode change applies at once.",
         "operationId": "putMetadataSettings",
         "requestBody": {
           "content": {
