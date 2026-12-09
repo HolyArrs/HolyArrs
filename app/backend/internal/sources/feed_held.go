@@ -40,13 +40,20 @@ func (s *Searcher) freeFailedHeld(ctx context.Context, by domain.Actor, held map
 
 // grabHeld chooses the Held Releases whose wait is over and returns how many Slots were settled.
 func (s *Searcher) grabHeld(ctx context.Context, by domain.Actor, jobID *int64, now time.Time) (int, error) {
-	// A held Release keeps waiting while automatic downloads are off.
-	if s.autoOff(ctx) {
-		return 0, nil
-	}
 	slots, err := mediafiles.HeldSlotsDue(ctx, s.Store.Read(), now)
 	if err != nil {
 		return 0, err
+	}
+	// While automatic downloads are off a wait that is over sends nothing: the
+	// Slot goes back to looking and says why, and a person can still choose.
+	if s.autoOff(ctx) {
+		for _, sl := range slots {
+			_ = s.Store.Write(ctx, func(tx *sql.Tx) error {
+				return unholdTx(tx, *sl.HeldReleaseID, autoOffWhy, by, sl.ID)
+			})
+			s.publish("slot", map[string]any{"id": sl.ID, "state": mediafiles.SlotWanted, "reason": autoOffWhy})
+		}
+		return 0, nil
 	}
 	n := 0
 	done := map[int64]bool{}
