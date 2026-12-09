@@ -363,6 +363,8 @@
 	"mediafiles.copy.versionName": "Versiooni nimi",
 	"mediafiles.copy.pickRules": "Valikureeglid",
 	"mediafiles.copy.libraryFolder": "Meediakogu kaust",
+	"mediafiles.sortFilter.anyFolder": "Mis tahes kaust",
+	"mediafiles.sortFilter.folderId": "Meediakogu kaust {id}",
 	"mediafiles.copy.editionWish": "Soovitud väljaanne",
 	"mediafiles.copy.optional": "(valikuline)",
 	"mediafiles.copy.editionExample": "Theatrical",

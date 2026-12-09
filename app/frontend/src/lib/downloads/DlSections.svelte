@@ -60,8 +60,7 @@
 		onremove,
 		ondone, onsearch,
 		onact,
-		onall,
-		onlimit,
+		onall, onlimit, onrefresh, refreshing = false,
 		onadd,
 		onremovemany,
 		onretry,
@@ -92,7 +91,7 @@
 		ondone: () => void; onsearch?: (slotID: number) => void;
 		onact?: (r: DownloadRow, action: ClientAction) => void;
 		onall?: (pause: boolean) => void;
-		onlimit?: () => void;
+		onlimit?: () => void; onrefresh?: () => void; refreshing?: boolean;
 		onadd?: () => void;
 		onremovemany?: (rows: DownloadRow[], withFiles?: boolean) => void;
 		onretry?: (rows: DownloadRow[]) => void;
@@ -337,7 +336,7 @@
 		{ mode: 'speed', get label() { return t('downloads.steer.speedMenu'); }, get short() { return t('downloads.steer.speed'); } },
 		{ mode: 'seed', get label() { return t('downloads.steer.seedMenu'); }, get short() { return t('downloads.steer.seed'); } }
 	];
-	const allItems = $derived(watch ? [] : [{ label: t('downloads.all.select'), onselect: () => (selecting = true) }, { label: t('downloads.all.startAll'), onselect: () => onall?.(false) }, { label: t('downloads.all.pauseAll'), onselect: () => onall?.(true) }, { label: t('downloads.all.speedLimit'), onselect: () => onlimit?.() }, { label: t('downloads.all.held'), onselect: () => void goto(to('/library/held')) }]);
+	const allItems = $derived(watch ? [] : [{ label: t('downloads.all.select'), onselect: () => (selecting = true) }, { label: t('downloads.all.startAll'), onselect: () => onall?.(false) }, { label: t('downloads.all.pauseAll'), onselect: () => onall?.(true) }, { label: t('downloads.all.speedLimit'), onselect: () => onlimit?.() }, ...(onrefresh ? [{ label: t('downloads.act.checkAgain'), onselect: () => onrefresh() }] : []), { label: t('downloads.all.held'), onselect: () => void goto(to('/library/held')) }]);
 	let paneOpen = $state(true);
 	const openTab = $derived(openRow ? tabNow(openRow) : '');
 	const pane = new PaneDetail({ openId: () => openId, openTab: () => openTab, paneOpen: () => paneOpen, rows: () => everyRow, watch: () => watch });
@@ -356,6 +355,7 @@
 		{ key: 'start', icon: 'play' as const, label: countLabel(t('downloads.act.start'), startT.rows.length), hint: startT.why ? t('downloads.act.withWhy', { label: t('downloads.act.start'), why: startT.why }) : countLabel(t('downloads.act.start'), startT.rows.length), disabled: !startT.rows.length, run: () => runOn(startT, 'resume', 'start'), more: [{ label: t('downloads.all.startAll'), onselect: () => onall?.(false) }] },
 		{ key: 'pause', icon: 'pause' as const, label: countLabel(t('downloads.act.pause'), pauseT.rows.length), hint: pauseT.why ? t('downloads.act.withWhy', { label: t('downloads.act.pause'), why: pauseT.why }) : countLabel(t('downloads.act.pause'), pauseT.rows.length), disabled: !pauseT.rows.length, run: () => runOn(pauseT, 'pause', 'pause'), more: [{ label: t('downloads.all.pauseAll'), onselect: () => onall?.(true) }] },
 		{ key: 'remove', icon: 'trash' as const, label: countLabel(t('downloads.act.remove'), removeT.rows.length), hint: removeT.why ? t('downloads.act.withWhy', { label: t('downloads.act.remove'), why: removeT.why }) : countLabel(t('downloads.act.remove'), removeT.rows.length), disabled: !removeT.rows.length, run: () => (removeT.rows.length === 1 ? onremove(removeT.rows[0]) : onremovemany?.(removeT.rows)) },
+		...(onrefresh ? [{ key: 'refresh', icon: 'refresh' as const, label: t('downloads.act.checkAgain'), hint: t('downloads.act.checkAgain'), disabled: false, busy: refreshing, run: () => onrefresh?.() }] : []),
 	]);
 	const focusedRow = () => {
 		const el = (document.activeElement as HTMLElement | null)?.closest<HTMLElement>('[data-dl-id]');

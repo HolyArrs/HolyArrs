@@ -364,6 +364,8 @@
 	"mediafiles.copy.versionName": "Ime različice",
 	"mediafiles.copy.pickRules": "Pravila izbire",
 	"mediafiles.copy.libraryFolder": "Mapa knjižnice",
+	"mediafiles.sortFilter.anyFolder": "Katera koli mapa",
+	"mediafiles.sortFilter.folderId": "Mapa knjižnice {id}",
 	"mediafiles.copy.editionWish": "Želena izdaja",
 	"mediafiles.copy.optional": "(neobvezno)",
 	"mediafiles.copy.editionExample": "Kinematografska izdaja",
