@@ -65,8 +65,8 @@ func TestHoldPathNonDirectoryError(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(root, HoldingDir), []byte("existing file"), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := os.Lstat(filepath.Join(root, HoldingDir, "probe")); !errors.Is(err, syscall.ENOTDIR) {
-		t.Skip("filesystem does not report a non-directory lookup as ENOTDIR")
+	if _, err := os.Lstat(filepath.Join(root, HoldingDir, "probe", "movie.mkv")); !errors.Is(err, syscall.ENOTDIR) || errors.Is(err, os.ErrNotExist) {
+		t.Skip("filesystem reports a non-directory lookup as not found (Windows), so holdPath never loops there")
 	}
 	runHoldPathErrorProbe(t, "TestHoldPathNonDirectoryError", rootEnv, root)
 	if got, err := os.ReadFile(filepath.Join(root, HoldingDir)); err != nil || string(got) != "existing file" {
