@@ -1,0 +1,10 @@
+{
+	"settings.home.advanced": "Aurreratua",
+	"settings.home.page": "{group} · orria",
+	"settings.home.title": "Ezarpenak",
+	"settings.home.search": "Bilatu ezarpenetan",
+	"settings.home.matching": "Bat datozen ezarpenak",
+	"settings.home.noMatch": "Ez dago bat datorren ezarpenik",
+	"settings.home.noMatchText": "Saiatu beste hitz batekin, adibidez karpeta, gakoa edo pasahitza.",
+	"settings.home.clear": "Garbitu bilaketa"
+}

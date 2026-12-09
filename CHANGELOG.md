@@ -3,6 +3,9 @@
 All notable changes to HolyArrs are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+### Fixed
+- Feed checks no longer grab movies that aren't kept up to date. ([#1705](https://github.com/HolyArrs/HolyArrs/issues/1705)) [@ahatzz11]
+- Renaming a file keeps its release group when the release name ends in an indexer tag. ([#1706](https://github.com/HolyArrs/HolyArrs/issues/1706)) [@ahatzz11]
 
 ## [1.3.32] - 2026-12-08
 ### Added

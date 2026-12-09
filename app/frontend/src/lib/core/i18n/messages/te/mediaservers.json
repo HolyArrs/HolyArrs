@@ -1,0 +1,10 @@
+{
+	"mediaservers.openIn": "{name}లో తెరువు",
+	"mediaservers.owned.title": "లైబ్రరీలను సొంతమైనవిగా లెక్కించు",
+	"mediaservers.owned.hint": "ఇక్కడ ఆన్ చేసిన లైబ్రరీలోని ప్రతి సినిమా మరియు షో ఎక్స్‌ప్లోర్, టైటిల్ పేజీలు, శోధన మరియు అభ్యర్థనలలో సొంతమైనదిగా లెక్కించబడుతుంది, మళ్ళీ అభ్యర్థించబడదు. HolyArrsకు ఫైల్‌లు అవసరం లేదు, కాబట్టి ఇది debrid, .strm మరియు రిమోట్ లైబ్రరీలకు సరిపోతుంది.",
+	"mediaservers.owned.none": "ఈ సర్వర్‌లో సినిమా లేదా TV లైబ్రరీలు లేవు.",
+	"mediaservers.owned.notRead": "ఇంకా చదవలేదు",
+	"mediaservers.owned.saved": "సేవ్ అయింది",
+	"mediaservers.owned.savedReading": "సేవ్ అయింది. ఇప్పుడు లైబ్రరీలను చదువుతోంది",
+	"mediaservers.owned.saveFailed": "సొంత లైబ్రరీలను సేవ్ చేయలేకపోయాం"
+}

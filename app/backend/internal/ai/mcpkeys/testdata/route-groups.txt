@@ -599,6 +599,7 @@ POST /api/v1/plugins/refresh admin
 POST /api/v1/plugins/{id}/approve admin
 POST /api/v1/plugins/{id}/dev-install admin
 POST /api/v1/plugins/{id}/install admin
+POST /api/v1/plugins/{id}/remote/funnel admin
 POST /api/v1/plugins/{id}/remote/name admin
 POST /api/v1/plugins/{id}/remote/signout admin
 POST /api/v1/plugins/{id}/start admin

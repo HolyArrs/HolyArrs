@@ -21,7 +21,7 @@ export const isRelease = (m) => !!m && m.state === 'OPEN' && /^\d+\.\d+\.\d+$/.t
 // (its Issues view groups by Desk) and on the Roadmap only with a Roadmap value. Pull requests and issues in the other repos have no fields: they live
 // on the Dashboard by Status as before.
 export const MAIN_REPO = `${ORG}/HolyArrs`;
-// Small repos Luis handles himself: kept off both boards.
+// Small repos handled by hand: kept off both boards.
 export const OFF_BOARD_REPOS = new Set([`${ORG}/HolyArrs-Templates`, `${ORG}/.github`]);
 
 // Labels that say nothing about what part of HolyArrs a pull request touches.
