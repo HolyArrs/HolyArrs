@@ -364,6 +364,8 @@
 	"mediafiles.copy.versionName": "Nom de la version",
 	"mediafiles.copy.pickRules": "Règles de sélection",
 	"mediafiles.copy.libraryFolder": "Dossier de bibliothèque",
+	"mediafiles.sortFilter.anyFolder": "Tous les dossiers",
+	"mediafiles.sortFilter.folderId": "Dossier de bibliothèque {id}",
 	"mediafiles.copy.editionWish": "Édition voulue",
 	"mediafiles.copy.optional": "(facultatif)",
 	"mediafiles.copy.editionExample": "Cinéma",

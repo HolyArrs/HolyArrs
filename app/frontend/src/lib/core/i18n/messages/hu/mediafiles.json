@@ -363,6 +363,8 @@
 	"mediafiles.copy.versionName": "Változat neve",
 	"mediafiles.copy.pickRules": "Kiválasztási szabályok",
 	"mediafiles.copy.libraryFolder": "Médiatár-mappa",
+	"mediafiles.sortFilter.anyFolder": "Bármelyik mappa",
+	"mediafiles.sortFilter.folderId": "Médiatár-mappa {id}",
 	"mediafiles.copy.editionWish": "Kívánt kiadás",
 	"mediafiles.copy.optional": "(nem kötelező)",
 	"mediafiles.copy.editionExample": "Mozis változat",

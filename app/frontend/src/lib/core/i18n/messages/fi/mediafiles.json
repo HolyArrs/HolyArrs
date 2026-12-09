@@ -363,6 +363,8 @@
 	"mediafiles.copy.versionName": "Version nimi",
 	"mediafiles.copy.pickRules": "Valintasäännöt",
 	"mediafiles.copy.libraryFolder": "Kirjastokansio",
+	"mediafiles.sortFilter.anyFolder": "Mikä tahansa kansio",
+	"mediafiles.sortFilter.folderId": "Kirjastokansio {id}",
 	"mediafiles.copy.editionWish": "Toivottu painos",
 	"mediafiles.copy.optional": "(valinnainen)",
 	"mediafiles.copy.editionExample": "Theatrical",

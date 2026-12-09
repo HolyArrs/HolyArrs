@@ -364,6 +364,8 @@
 	"mediafiles.copy.versionName": "Name der Variante",
 	"mediafiles.copy.pickRules": "Auswahlregeln",
 	"mediafiles.copy.libraryFolder": "Bibliotheksordner",
+	"mediafiles.sortFilter.anyFolder": "Beliebiger Ordner",
+	"mediafiles.sortFilter.folderId": "Bibliotheksordner {id}",
 	"mediafiles.copy.editionWish": "Gewünschte Edition",
 	"mediafiles.copy.optional": "(optional)",
 	"mediafiles.copy.editionExample": "Theatrical",

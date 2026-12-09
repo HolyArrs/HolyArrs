@@ -8,6 +8,8 @@
 	"subtitles.from.default": "els idiomes per defecte",
 	"subtitles.from.episode": "definit per a aquest episodi",
 	"subtitles.from.movie": "definit per a aquesta pel·lícula",
+	"subtitles.from.offMovies": "la cerca està desactivada per a pel·lícules",
+	"subtitles.from.offShows": "la cerca està desactivada per a sèries",
 	"subtitles.from.show": "definit per a aquesta sèrie",
 	"subtitles.from.version": "definit per a aquesta Versió",
 	"subtitles.hi.either": "Sense preferència",

@@ -71,6 +71,8 @@ type EventFilter struct {
 	// own.
 	SourceID         int64
 	SourceReleaseIDs []int64
+	// SourceOldIDs are ids folded into the Source, which older Events name.
+	SourceOldIDs []int64
 	// HideFeed drops the routine feed checks.
 	HideFeed bool
 	// HideKinds drops Events of these exact kinds (from the list and the
@@ -220,8 +222,12 @@ func (s *Store) Events(ctx context.Context, f EventFilter) ([]Event, int, error)
 		if err != nil {
 			return nil, 0, err
 		}
-		where = append(where, "(json_extract(data, '$.release_id') IN (SELECT value FROM json_each(?)) OR json_extract(data, '$.source_id') = ?)")
-		args = append(args, string(ids), f.SourceID)
+		named, err := json.Marshal(append([]int64{f.SourceID}, f.SourceOldIDs...))
+		if err != nil {
+			return nil, 0, err
+		}
+		where = append(where, "(json_extract(data, '$.release_id') IN (SELECT value FROM json_each(?)) OR json_extract(data, '$.source_id') IN (SELECT value FROM json_each(?)))")
+		args = append(args, string(ids), string(named))
 	}
 	if len(f.HideKinds) > 0 {
 		where = append(where, "kind NOT IN ("+strings.TrimSuffix(strings.Repeat("?,", len(f.HideKinds)), ",")+")")
