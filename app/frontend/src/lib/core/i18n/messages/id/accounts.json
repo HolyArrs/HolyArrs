@@ -452,5 +452,8 @@
 	"accounts.appTokens.remove": "Hapus",
 	"accounts.appTokens.removeLabel": "Hapus login aplikasi di {device}",
 	"accounts.appTokens.removed": "{device} sudah keluar",
-	"accounts.appTokens.failed": "Login aplikasi tidak bisa dihapus"
+	"accounts.appTokens.failed": "Login aplikasi tidak bisa dihapus",
+	"accounts.account.favourites": "Favorit {server}",
+	"accounts.account.favouriteAdd": "Jadikan favorit apa yang saya minta",
+	"accounts.account.favouriteAddHint": "Begitu tiba. Dilepas lagi jika permintaan dihapus."
 }

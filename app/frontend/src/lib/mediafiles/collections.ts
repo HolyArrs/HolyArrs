@@ -1,11 +1,14 @@
 // Types and request helpers for reviewing and removing a movie collection.
 import { t } from '../core/i18n/i18n.svelte.ts';
+import type { ProviderItem } from '../ui/title-cards.ts';
 
 export interface MovieCollection {
 	id: number;
 	source_id: string;
 	name: string;
 	owned_titles: number;
+	/** Newly released movies of this collection are added each day (#1203). */
+	keep_complete?: boolean;
 
 	title_ids?: number[];
 }
@@ -74,4 +77,34 @@ export function collectionResultLine(r: CollectionRemoveResult): string {
 	if (r.status === 'removed') return t('mediafiles.collections.removed', { name: r.name });
 	if (r.status === 'skipped') return t('mediafiles.collections.skipped', { name: r.name, why: r.error ?? t('mediafiles.collections.wasSkipped') });
 	return t('mediafiles.collections.failed', { name: r.name, why: r.error ?? t('mediafiles.collections.tryAgain') });
+}
+
+/** A collection's released movies the Library lacks (#1203); coming counts the ones not out yet. */
+export interface MissingParts {
+	tmdb_id: string;
+	parts: ProviderItem[];
+	coming: number;
+	unread?: boolean;
+}
+
+/** The TMDB id of a collection, or '' for one that is not from TMDB. */
+export const collectionTmdb = (c: Pick<MovieCollection, 'source_id'>) => (c.source_id.startsWith('tmdb:') ? c.source_id.slice(5) : '');
+
+/** The server reads at most this many collections per ask. */
+export const missingChunk = 50;
+
+/** Missing movies for every collection, asked 50 at a time, by TMDB collection id. A failed chunk leaves its collections out. */
+export async function loadMissing(get: <T>(path: string) => Promise<T>, ids: string[], onChunk?: (m: Map<string, MissingParts>) => void): Promise<Map<string, MissingParts>> {
+	const out = new Map<string, MissingParts>();
+	const want = [...new Set(ids.filter(Boolean))];
+	for (let i = 0; i < want.length; i += missingChunk) {
+		try {
+			const r = await get<{ collections: MissingParts[] }>(`/collections/missing?ids=${want.slice(i, i + missingChunk).join(',')}`);
+			for (const c of r.collections) out.set(c.tmdb_id, c);
+			onChunk?.(new Map(out));
+		} catch {
+			// The rest still load; these show as not looked up.
+		}
+	}
+	return out;
 }

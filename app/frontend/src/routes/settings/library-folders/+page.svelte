@@ -465,7 +465,7 @@
 				<p class="hint only-off" role="status" data-testid="lf-only-off">{t('settings.libraryFolders.onlyTaggedOff', { label: t('settings.libraryFolders.onlyTagged') })}</p>
 			{/if}
 			<label class="only"><input type="checkbox" bind:checked={addLookOnly} aria-describedby="lf-look-hint" data-testid="lf-look-only" /><span>{t('settings.libraryFolders.lookOnly')}</span></label>
-			<p class="hint only-hint" id="lf-look-hint">{t('settings.libraryFolders.lookOnlyHint')}</p>
+			<p class="hint only-hint" id="lf-look-hint">{t('settings.libraryFolders.lookOnlyHint')}{#if kind !== 'music'}{' '}{t('settings.libraryFolders.lookOnlyOneFile', { label: t('mediafiles.copy.protect') })}{/if}</p>
 			{#if formError}<p class="form-error" role="alert">{formError}</p>{/if}
 			<div class="row" style="margin-top: var(--s-5)">
 				<Button variant="primary" type="submit" disabled={saving} aria-busy={saving}>{t('settings.libraryFolders.addButton')}</Button>
@@ -550,7 +550,7 @@
 					<span class="ql" aria-hidden="true"></span>
 					<div class="nv">
 						<label class="only"><input type="checkbox" checked={!!f.look_only} disabled={!canEdit || busyId === f.id} onchange={(e) => setLookOnly(f, e.currentTarget.checked)} aria-describedby="lo-{f.id}-hint" data-testid="look-only-{f.id}" /><span>{t('settings.libraryFolders.lookOnly')}</span></label>
-						<p class="hint only-hint" id="lo-{f.id}-hint">{t('settings.libraryFolders.lookOnlyHint')}</p>
+						<p class="hint only-hint" id="lo-{f.id}-hint">{t('settings.libraryFolders.lookOnlyHint')}{#if f.kind !== 'music'}{' '}{t('settings.libraryFolders.lookOnlyOneFile', { label: t('mediafiles.copy.protect') })}{/if}</p>
 					</div>
 				</div>
 			{/if}

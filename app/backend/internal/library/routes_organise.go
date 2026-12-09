@@ -60,6 +60,9 @@ func (h *OrganiseHandlers) Routes(m *http.ServeMux) {
 	m.HandleFunc("POST /api/v1/library/stats/check", h.checkFiles)
 	m.HandleFunc("POST /api/v1/titles/{id}/versions/{vid}/relink", h.relinkFolder)
 	m.HandleFunc("GET /api/v1/titles/{id}/versions/{vid}/relink", h.relinkCandidates)
+	m.HandleFunc("POST /api/v1/titles/delete", h.deleteTitles)
+	m.HandleFunc("POST /api/v1/titles/relink/suggest", h.relinkSuggest)
+	m.HandleFunc("POST /api/v1/titles/relink", h.relinkTitles)
 }
 
 // scanFolder queues the dry-run scan of a Library folder; GET

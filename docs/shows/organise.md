@@ -107,7 +107,7 @@ Night Talk (2019)/Season 2025/Night Talk - 2025-03-14 - Guests 1080p WEB.mkv
 Blade Song (2015)/Season 5/Blade Song - S05E12 - 112 - Rain 1080p WEB.mkv
 ```
 
-The last two show the air day and running number layouts. Patterns and defaults are in [Show downloads](downloads.md#for-experts).
+The last two show the air day and running number layouts. Patterns and defaults are in [Show downloads](downloads.md#for-experts). For `{release}` and `{release_torrent}` with season packs and site names, see [the words for names](../movies/organise.md#for-experts).
 
 </details>
 

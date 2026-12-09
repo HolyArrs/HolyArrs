@@ -1339,6 +1339,7 @@
 	"downloads.noDl.add": "డౌన్‌లోడర్ జోడించు",
 	"downloads.hl.noUsenetDl": "Usenet డౌన్‌లోడర్ సెటప్ కాలేదు",
 	"downloads.hl.noTorrentDl": "torrent డౌన్‌లోడర్ సెటప్ కాలేదు",
+	"downloads.hl.autoOff": "ఆటోమేటిక్ డౌన్‌లోడ్‌లు ఆఫ్‌లో ఉన్నాయి",
 	"downloads.problem.waitingForFiles": "ఫైల్‌ల కోసం వేచి ఉంది",
 	"downloads.problem.importBlocked": "దిగుమతి ఆగింది",
 	"downloads.problem.missingArticles": "ఆర్టికల్స్ లేవు",

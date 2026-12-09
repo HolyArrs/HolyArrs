@@ -253,6 +253,8 @@
 	"requests.add.followHint": "Arată-l în calendarul meu.",
 	"requests.add.cancel": "Anulează",
 	"requests.add.submit": "Adaugă în Bibliotecă",
+	"requests.add.laterHint": "Îl adaugă în bibliotecă fără descărcare. Alege Descarcă acum când ai spațiu.",
+	"requests.add.later": "Adaugă pentru mai târziu",
 	"requests.add.submitChoose": "Adaugă și alege o lansare",
 	"requests.addArtist.albums": "Albume de ținut la zi",
 	"requests.addArtist.newAlbums": "Albume noi",

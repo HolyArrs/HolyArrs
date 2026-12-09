@@ -1339,6 +1339,7 @@
 	"downloads.noDl.add": "Додати завантажувач",
 	"downloads.hl.noUsenetDl": "не налаштовано жодного завантажувача Usenet",
 	"downloads.hl.noTorrentDl": "не налаштовано жодного торент-завантажувача",
+	"downloads.hl.autoOff": "автоматичні завантаження вимкнено",
 	"downloads.problem.waitingForFiles": "Очікування файлів",
 	"downloads.problem.importBlocked": "Імпорт заблоковано",
 	"downloads.problem.missingArticles": "Бракує статей",

@@ -452,5 +452,8 @@
 	"accounts.appTokens.remove": "ลบ",
 	"accounts.appTokens.removeLabel": "ลบการลงชื่อเข้าใช้ของแอปบน {device}",
 	"accounts.appTokens.removed": "{device} ออกจากระบบแล้ว",
-	"accounts.appTokens.failed": "ลบการลงชื่อเข้าใช้ของแอปไม่สำเร็จ"
+	"accounts.appTokens.failed": "ลบการลงชื่อเข้าใช้ของแอปไม่สำเร็จ",
+	"accounts.account.favourites": "รายการโปรดใน {server}",
+	"accounts.account.favouriteAdd": "เพิ่มสิ่งที่ฉันขอเป็นรายการโปรด",
+	"accounts.account.favouriteAddHint": "เมื่อมาถึง และจะนำออกหากลบคำขอ"
 }

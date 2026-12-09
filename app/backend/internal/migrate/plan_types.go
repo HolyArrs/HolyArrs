@@ -455,8 +455,10 @@ type DownloaderPlan struct {
 // SubtitlePlan is the default subtitle languages or one Subtitle site.
 type SubtitlePlan struct {
 	Languages []SubtitleWant `json:"languages,omitempty"`
-	SiteKind  string         `json:"site_kind,omitempty"`
-	SiteURL   string         `json:"site_url,omitempty"`
+	// Shows says Languages are the default for shows alone.
+	Shows    bool   `json:"shows,omitempty"`
+	SiteKind string `json:"site_kind,omitempty"`
+	SiteURL  string `json:"site_url,omitempty"`
 	// NeedsAccount says the site needs your account before it is used.
 	NeedsAccount bool `json:"needs_account,omitempty"`
 	// SearchOff names the kinds Bazarr does not search for: movies, shows.

@@ -133,13 +133,13 @@ describe('filter counts', () => {
 	it('counts every choice', () => {
 		const c = filterCounts(ts, noFilter, ctx);
 		expect(c.status).toEqual({ all: 4, missing: 2, file_missing: 0, not_out_yet: 0, better: 0, have: 2 });
-		expect(c.kept).toEqual({ any: 4, on: 3, off: 1 });
+		expect(c.kept).toEqual({ any: 4, on: 3, off: 1, later: 1 });
 		expect(Object.fromEntries(c.askers)).toEqual({ 5: 2, 6: 1 });
 		expect(Object.fromEntries(c.series)).toEqual({ 40: 1 });
 	});
 	it('counts the other groups only among titles of the picked status', () => {
 		const c = filterCounts(ts, { ...noFilter, status: 'missing' }, ctx);
-		expect(c.kept).toEqual({ any: 2, on: 1, off: 1 });
+		expect(c.kept).toEqual({ any: 2, on: 1, off: 1, later: 1 });
 		expect(Object.fromEntries(c.askers)).toEqual({ 5: 1 });
 		expect(Object.fromEntries(c.series)).toEqual({});
 		expect(c.status).toEqual({ all: 4, missing: 2, file_missing: 0, not_out_yet: 0, better: 0, have: 2 });
@@ -148,7 +148,7 @@ describe('filter counts', () => {
 		const f = { ...noFilter, kept: 'on' as const };
 		const c = filterCounts(ts, f, ctx);
 		expect(c.status.missing).toBe(1);
-		expect(c.kept).toEqual({ any: 4, on: 3, off: 1 });
+		expect(c.kept).toEqual({ any: 4, on: 3, off: 1, later: 1 });
 		expect(ts.filter((t) => passes(t, { ...f, asker: 'me' }, ctx)).map((t) => t.id)).toEqual([3]);
 		expect(ts.filter((t) => passes(t, { ...noFilter, series: 40 }, ctx)).map((t) => t.id)).toEqual([4]);
 	});
@@ -271,6 +271,17 @@ describe('resolution filters', () => {
 		expect(counts.status.all).toBe(2);
 		expect(counts.kept.any).toBe(2);
 		expect(activeCount({ ...noFilter, resolution: 1080 })).toBe(1);
+	});
+	it('For later shows titles added for later: not kept and nothing in the Library (#1527)', () => {
+		const films = [
+			movie(1, 'Added for later', { keep_up_to_date: false }),
+			movie(2, 'Not kept but owned', { slots: [file(1080)], keep_up_to_date: false }),
+			movie(3, 'Kept, missing'),
+			movie(4, 'Kept, owned', { slots: [file(1080)] })
+		];
+		expect(films.filter((t) => passes(t, { ...noFilter, kept: 'later' }, ctx)).map((t) => t.id)).toEqual([1]);
+		expect(filterCounts(films, noFilter, ctx).kept).toEqual({ any: 4, on: 2, off: 2, later: 1 });
+		expect(readFilter(new URLSearchParams('kind=movie&kept=later')).kept).toBe('later');
 	});
 	it('reads movie resolutions from the address and ignores invalid or unrelated values', () => {
 		expect(readFilter(new URLSearchParams('kind=movie&resolution=2160')).resolution).toBe(2160);

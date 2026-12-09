@@ -452,5 +452,8 @@
 	"accounts.appTokens.remove": "Fjern",
 	"accounts.appTokens.removeLabel": "Fjern appens pålogging på {device}",
 	"accounts.appTokens.removed": "{device} er logget ut",
-	"accounts.appTokens.failed": "Kunne ikke fjerne appens pålogging"
+	"accounts.appTokens.failed": "Kunne ikke fjerne appens pålogging",
+	"accounts.account.favourites": "Favoritter i {server}",
+	"accounts.account.favouriteAdd": "Merk det jeg ber om, som favoritt",
+	"accounts.account.favouriteAddHint": "Når det kommer. Fjernes igjen hvis forespørselen fjernes."
 }

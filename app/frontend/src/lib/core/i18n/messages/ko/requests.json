@@ -257,6 +257,8 @@
 	"requests.add.followHint": "내 캘린더에 표시합니다.",
 	"requests.add.cancel": "취소",
 	"requests.add.submit": "라이브러리에 추가",
+	"requests.add.laterHint": "다운로드하지 않고 라이브러리에 추가합니다. 공간이 생기면 지금 다운로드를 선택하세요.",
+	"requests.add.later": "나중에 받기로 추가",
 	"requests.add.submitChoose": "추가하고 릴리스 선택",
 	"requests.addArtist.albums": "최신 상태로 유지할 앨범",
 	"requests.addArtist.newAlbums": "신규 앨범",

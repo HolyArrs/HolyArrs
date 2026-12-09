@@ -83,5 +83,9 @@
 	"settings.requests.cleanupOn": "Teenuses {service} · {size}",
 	"settings.requests.cleanupRemove": "Eemalda",
 	"settings.requests.plexAdd": "Lisa taotletud pealkirjad Plexi vaatamisnimekirjadesse",
-	"settings.requests.plexAddHint": "Igaüks lülitab selle enda jaoks sisse lehel Minu konto. Käsitsi lisatud pealkirja ei eemaldata kunagi."
+	"settings.requests.plexAddHint": "Igaüks lülitab selle enda jaoks sisse lehel Minu konto. Käsitsi lisatud pealkirja ei eemaldata kunagi.",
+	"settings.requests.favourites": "Jellyfini ja Emby lemmikud",
+	"settings.requests.favouritesDesc": "Neil pole vaatamisnimekirja, seega märgitakse pealkiri saabumisel.",
+	"settings.requests.favouritesOn": "Märgi taotletud pealkirjad lemmikuks",
+	"settings.requests.favouritesOnHint": "Igaüks lülitab selle enda jaoks sisse lehel Minu konto. Käsitsi märgitud lemmikut ei eemaldata kunagi."
 }

@@ -452,5 +452,8 @@
 	"accounts.appTokens.remove": "Odstrani",
 	"accounts.appTokens.removeLabel": "Odstrani prijavo aplikacije na {device}",
 	"accounts.appTokens.removed": "{device} je odjavljen",
-	"accounts.appTokens.failed": "Prijave aplikacije ni bilo mogoče odstraniti"
+	"accounts.appTokens.failed": "Prijave aplikacije ni bilo mogoče odstraniti",
+	"accounts.account.favourites": "Priljubljeni v {server}",
+	"accounts.account.favouriteAdd": "Označi, kar zahtevam, kot priljubljeno",
+	"accounts.account.favouriteAddHint": "Ko prispe. Oznaka se umakne, če je zahteva odstranjena."
 }

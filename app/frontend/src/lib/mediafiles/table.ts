@@ -26,7 +26,11 @@ export type ColumnLayout = { id: ColumnId; on: boolean }[];
 export type SortKey = 'status' | 'name' | 'year' | 'added' | 'size' | 'next' | 'last' | 'progress' | 'release' | 'runtime' | 'network' | 'rules' | 'score';
 export type SortDir = 'asc' | 'desc';
 
-export type Kept = 'any' | 'on' | 'off';
+// later: added for later (#1527), not kept up to date and nothing in the Library yet.
+export type Kept = 'any' | 'on' | 'off' | 'later';
+
+/** A title added for later: not kept up to date and no file yet, so nothing downloads until someone chooses Download now. */
+export const forLater = (t: TitleView) => !t.keep_up_to_date && !filterStatuses(t).have;
 
 export interface FilterState {
 	status: Filter;
@@ -298,7 +302,7 @@ export function passes(t: TitleView, f: FilterState, ctx: FilterContext, skip?: 
 }
 
 function passesOtherFilters(t: TitleView, f: FilterState, ctx: FilterContext, skip?: keyof FilterState): boolean {
-	if (skip !== 'kept' && f.kept !== 'any' && t.keep_up_to_date !== (f.kept === 'on')) return false;
+	if (skip !== 'kept' && f.kept !== 'any' && (f.kept === 'later' ? !forLater(t) : t.keep_up_to_date !== (f.kept === 'on'))) return false;
 	if (skip !== 'asker' && f.asker !== 'anyone') {
 		const id = f.asker === 'me' ? ctx.me : Number(f.asker);
 		if (id === undefined || !ctx.askers(t).includes(id)) return false;
@@ -349,7 +353,7 @@ export function bulkSearchBody(kind: Kind, folder = 0): { kind?: LibKind; librar
 export function filterCounts(ts: TitleView[], f: FilterState, ctx: FilterContext): FilterCounts {
 	const out: FilterCounts = {
 		status: { all: 0, missing: 0, file_missing: 0, not_out_yet: 0, better: 0, have: 0 },
-		kept: { any: 0, on: 0, off: 0 },
+		kept: { any: 0, on: 0, off: 0, later: 0 },
 		askers: new Map(),
 		series: new Map(),
 		folders: new Map(),
@@ -370,6 +374,7 @@ export function filterCounts(ts: TitleView[], f: FilterState, ctx: FilterContext
 		if (passesOtherFilters(t, f, ctx, 'kept')) {
 			out.kept.any++;
 			out.kept[t.keep_up_to_date ? 'on' : 'off']++;
+			if (forLater(t)) out.kept.later++;
 		}
 		if (passesOtherFilters(t, f, ctx, 'asker')) for (const id of new Set(ctx.askers(t))) out.askers.set(id, (out.askers.get(id) ?? 0) + 1);
 		if (passesOtherFilters(t, f, ctx, 'series')) {

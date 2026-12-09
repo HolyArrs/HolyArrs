@@ -83,5 +83,9 @@
 	"settings.requests.cleanupOn": "บน {service} · {size}",
 	"settings.requests.cleanupRemove": "ลบ",
 	"settings.requests.plexAdd": "เพิ่มเรื่องที่ถูกขอลงในรายการที่ต้องการดูของ Plex",
-	"settings.requests.plexAddHint": "แต่ละคนเปิดเองได้ในบัญชีของฉัน เรื่องที่เพิ่มเองจะไม่ถูกนำออก"
+	"settings.requests.plexAddHint": "แต่ละคนเปิดเองได้ในบัญชีของฉัน เรื่องที่เพิ่มเองจะไม่ถูกนำออก",
+	"settings.requests.favourites": "รายการโปรดใน Jellyfin และ Emby",
+	"settings.requests.favouritesDesc": "ทั้งสองไม่มีรายการที่ต้องการดู จึงจะทำเครื่องหมายเมื่อเรื่องมาถึง",
+	"settings.requests.favouritesOn": "ทำเครื่องหมายเรื่องที่ขอเป็นรายการโปรด",
+	"settings.requests.favouritesOnHint": "แต่ละคนเปิดเองได้ในบัญชีของฉัน รายการโปรดที่เพิ่มเองจะไม่ถูกนำออก"
 }

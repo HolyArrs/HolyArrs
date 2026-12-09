@@ -452,5 +452,8 @@
 	"accounts.appTokens.remove": "Entfernen",
 	"accounts.appTokens.removeLabel": "App-Anmeldung auf {device} entfernen",
 	"accounts.appTokens.removed": "{device} ist abgemeldet",
-	"accounts.appTokens.failed": "App-Anmeldung konnte nicht entfernt werden"
+	"accounts.appTokens.failed": "App-Anmeldung konnte nicht entfernt werden",
+	"accounts.account.favourites": "{server}-Favoriten",
+	"accounts.account.favouriteAdd": "Was ich anfrage, als Favorit markieren",
+	"accounts.account.favouriteAddHint": "Sobald es da ist. Wird wieder entfernt, wenn die Anfrage entfernt wird."
 }

@@ -253,6 +253,8 @@
 	"requests.add.followHint": "Mostra-ho al meu calendari.",
 	"requests.add.cancel": "Cancel·la",
 	"requests.add.submit": "Afegeix a la Biblioteca",
+	"requests.add.laterHint": "L'afegeix a la biblioteca sense baixar-lo. Tria Baixa ara quan tinguis espai.",
+	"requests.add.later": "Afegeix per a més tard",
 	"requests.add.submitChoose": "Afegeix i tria una versió",
 	"requests.addArtist.albums": "Àlbums que es mantenen al dia",
 	"requests.addArtist.newAlbums": "Àlbums nous",

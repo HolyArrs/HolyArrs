@@ -223,6 +223,8 @@
 	"settings.index.downloaders.remove-defaults.what-removing-a-download-does-by-default.words": "noņemt dzēst failus noraidīts meklēt vēlreiz remove delete",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.label": "Mēģināt nākamo Lejupielādētāju",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.words": "rezerves lejupielādētājs fallback",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.label": "Lejupielādēt pašam",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.words": "apturēt automātiska lejupielāde manuāli",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.label": "Sekundes starp sūtījumiem vienam Lejupielādētājam",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.words": "aizkave sekundes sūtīt delay send",
 	"settings.index.pick-rules.pick-rules-card.quality.label": "Kvalitāte",

@@ -21,7 +21,7 @@ export function readFilter(p: Pick<URLSearchParams, 'get'>): FilterState {
 		watched: k !== 'artist' && p.get('watched') === 'anyone',
 		copies: k !== 'artist' && p.get('copies') === '1',
 		status: filters.some(([f]) => f === status) ? status : 'all',
-		kept: kept === 'on' || kept === 'off' ? kept : 'any',
+		kept: kept === 'on' || kept === 'off' || kept === 'later' ? kept : 'any',
 		asker: asker === 'me' || (asker && /^[1-9]\d*$/.test(asker)) ? asker : 'anyone',
 		series: Number.isSafeInteger(series) && series > 0 ? series : 0
 	};

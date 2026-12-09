@@ -83,5 +83,9 @@
 	"settings.requests.cleanupOn": "Pada {service} · {size}",
 	"settings.requests.cleanupRemove": "Buang",
 	"settings.requests.plexAdd": "Tambah tajuk yang diminta ke senarai tontonan Plex",
-	"settings.requests.plexAddHint": "Setiap orang menghidupkannya sendiri dalam Akaun saya. Tajuk yang mereka tambah sendiri tidak akan dibuang."
+	"settings.requests.plexAddHint": "Setiap orang menghidupkannya sendiri dalam Akaun saya. Tajuk yang mereka tambah sendiri tidak akan dibuang.",
+	"settings.requests.favourites": "Kegemaran Jellyfin dan Emby",
+	"settings.requests.favouritesDesc": "Kedua-duanya tiada senarai tontonan, jadi tajuk ditanda apabila tiba.",
+	"settings.requests.favouritesOn": "Tandakan tajuk yang diminta sebagai kegemaran",
+	"settings.requests.favouritesOnHint": "Setiap orang menghidupkannya sendiri dalam Akaun saya. Kegemaran yang mereka tanda sendiri tidak akan dibuang."
 }
