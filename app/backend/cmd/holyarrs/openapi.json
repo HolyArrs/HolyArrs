@@ -37144,7 +37144,7 @@
     },
     "/api/v1/titles/{id}/versions/{vid}": {
       "delete": {
-        "description": "Removes a Version that is not the main one, has no file present or missing, no download or import under way and no finished download still waiting to be imported. Nothing on disk changes.",
+        "description": "Removes a Version that has no file present or missing, no download or import under way and no finished download still waiting to be imported. A missing file that is really gone from a readable Library folder goes with it. Nothing on disk changes. The main Version goes only when the title has another Version and its missing files are really gone, or when it never held a file and another Version holds a file present; the oldest Version holding a file, else the oldest, becomes main.",
         "operationId": "deleteVersion",
         "parameters": [
           {
@@ -37190,7 +37190,7 @@
                 }
               }
             },
-            "description": "The main Version, a file still present or missing, a download or import under way, or a finished download still waiting to be imported."
+            "description": "The main Version when neither case lets it go, a file still present or missing, a download or import under way, or a finished download still waiting to be imported."
           }
         },
         "summary": "Remove a Version",
