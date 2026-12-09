@@ -113,5 +113,9 @@
 	"settings.pickRuleEdit.device.fire_tv": "Fire TV",
 	"settings.pickRuleEdit.device.roku": "Roku",
 	"settings.pickRuleEdit.device.chromecast": "Chromecast",
-	"settings.pickRuleEdit.device.web_browser": "Trình duyệt web"
+	"settings.pickRuleEdit.device.web_browser": "Trình duyệt web",
+	"settings.pickRuleEdit.spanishVersions": "Phiên bản tiếng Tây Ban Nha",
+	"settings.pickRuleEdit.spanishVersionsHint": "Chọn bản lồng tiếng Tây Ban Nha bạn muốn: Castilla từ Tây Ban Nha hoặc Latino từ Mỹ Latinh. Bản không ghi phiên bản trong tên không bao giờ thay bản đã chọn. Không chọn: bản nào cũng được.",
+	"settings.pickRuleEdit.spanishCast": "Castilla (Tây Ban Nha)",
+	"settings.pickRuleEdit.spanishLat": "Latino"
 }

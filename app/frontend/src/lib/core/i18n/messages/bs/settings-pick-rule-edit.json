@@ -113,5 +113,9 @@
 	"settings.pickRuleEdit.device.fire_tv": "Fire TV",
 	"settings.pickRuleEdit.device.roku": "Roku",
 	"settings.pickRuleEdit.device.chromecast": "Chromecast",
-	"settings.pickRuleEdit.device.web_browser": "Web preglednik"
+	"settings.pickRuleEdit.device.web_browser": "Web preglednik",
+	"settings.pickRuleEdit.spanishVersions": "Španske verzije",
+	"settings.pickRuleEdit.spanishVersionsHint": "Odaberi željene španske sinhronizacije: kastiljanska iz Španije ili Latino iz Latinske Amerike. Kopija bez verzije u nazivu nikad ne zamjenjuje odabranu. Ništa: bilo koja.",
+	"settings.pickRuleEdit.spanishCast": "Kastiljanski (Španija)",
+	"settings.pickRuleEdit.spanishLat": "Latino"
 }
