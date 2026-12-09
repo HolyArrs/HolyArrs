@@ -2546,5 +2546,6 @@
 	"server.metadata.start-the-simkl-sign-in-first": "hasi lehenik Simkl-en saioa",
 	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl-ek saioa amaitu du; hasi berriro saioa Simkl-en Nire kontua atalean",
 	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl-ek Simkl aplikazioaren client id-a baztertu du; egiaztatu Ezarpenak > Kanpoko zerrendak atalean",
-	"server.metadata.simkl-is-not-answering-right-now": "Simkl-ek ez du erantzuten orain; saiatu berriro laster"
+	"server.metadata.simkl-is-not-answering-right-now": "Simkl-ek ez du erantzuten orain; saiatu berriro laster",
+	"server.library.renamed-the-folder-to": "{old} karpetaren izena {torel} da orain"
 }

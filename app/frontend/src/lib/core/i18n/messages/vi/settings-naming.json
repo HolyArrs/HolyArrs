@@ -40,7 +40,7 @@
 	"settings.naming.titleLanguageDefault": "Tiếng Anh (mặc định)",
 	"settings.naming.showNames": "Tên phim bộ",
 	"settings.naming.showFolder": "Mẫu thư mục phim bộ",
-	"settings.naming.showFolderHint": "Chỉ phim bộ mới; các thư mục có sẵn giữ nguyên tên",
+	"settings.naming.showFolderHint": "Dùng cho phim bộ mới; Đổi tên tệp cũng có thể đổi tên các thư mục có sẵn",
 	"settings.naming.seasonFolders": "Một thư mục cho mỗi mùa",
 	"settings.naming.seasonPattern": "Mẫu thư mục mùa",
 	"settings.naming.seasonPatternHint": "Phải chứa {season} (Season 1) hoặc {season_padded} (Season 01). {title} thêm tên chương trình.",

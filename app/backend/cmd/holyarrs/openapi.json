@@ -4976,6 +4976,14 @@
             "format": "int64",
             "type": "integer"
           },
+          "folder_from": {
+            "description": "The show folder this file's show moves from, when show folders are renamed.",
+            "type": "string"
+          },
+          "folder_to": {
+            "description": "The show folder this file's show moves to.",
+            "type": "string"
+          },
           "from": {
             "type": "string"
           },
@@ -28371,6 +28379,16 @@
       "get": {
         "description": "Every file whose name would change.",
         "operationId": "previewRename",
+        "parameters": [
+          {
+            "description": "1 to also move each show to the folder the show folder pattern gives (off: folders keep their names).",
+            "in": "query",
+            "name": "show_folders",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "content": {
@@ -28402,6 +28420,10 @@
                   "plan_hash": {
                     "description": "The plan_hash of the preview this rename follows.",
                     "type": "string"
+                  },
+                  "show_folders": {
+                    "description": "Also rename show folders; send it with the plan_hash of a preview made with it.",
+                    "type": "boolean"
                   },
                   "title_ids": {
                     "items": {
@@ -28466,6 +28488,10 @@
             "application/json": {
               "schema": {
                 "properties": {
+                  "show_folders": {
+                    "description": "Also rename show folders; send it with the plan_hash of a preview made with it.",
+                    "type": "boolean"
+                  },
                   "title_ids": {
                     "items": {
                       "format": "int64",
@@ -36836,6 +36862,14 @@
               "format": "int64",
               "type": "integer"
             }
+          },
+          {
+            "description": "1 to also move each show to the folder the show folder pattern gives (off: folders keep their names).",
+            "in": "query",
+            "name": "show_folders",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -36898,6 +36932,10 @@
                   "plan_hash": {
                     "description": "The plan_hash of the preview this rename follows.",
                     "type": "string"
+                  },
+                  "show_folders": {
+                    "description": "Also rename show folders; send it with the plan_hash of a preview made with it.",
+                    "type": "boolean"
                   }
                 },
                 "required": [

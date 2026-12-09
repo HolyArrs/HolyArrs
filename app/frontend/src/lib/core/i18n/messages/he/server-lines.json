@@ -2546,5 +2546,6 @@
 	"server.metadata.start-the-simkl-sign-in-first": "התחילו קודם את ההתחברות ל-Simkl",
 	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl סיים את ההתחברות; התחברו שוב ל-Simkl תחת החשבון שלי",
 	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl דחה את ה-client id של אפליקציית Simkl; בדקו אותו בהגדרות > רשימות חיצוניות",
-	"server.metadata.simkl-is-not-answering-right-now": "Simkl לא עונה כרגע; נסו שוב בעוד רגע"
+	"server.metadata.simkl-is-not-answering-right-now": "Simkl לא עונה כרגע; נסו שוב בעוד רגע",
+	"server.library.renamed-the-folder-to": "שם התיקייה {old} שונה ל־{torel}"
 }

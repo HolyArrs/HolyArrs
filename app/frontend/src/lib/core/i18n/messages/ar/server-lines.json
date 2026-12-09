@@ -2546,5 +2546,6 @@
 	"server.metadata.start-the-simkl-sign-in-first": "ابدأ تسجيل الدخول إلى Simkl أولًا",
 	"server.metadata.simkl-ended-the-sign-in-sign": "أنهت خدمة Simkl تسجيل الدخول؛ سجّل الدخول إلى Simkl مجددًا من حسابي",
 	"server.metadata.simkl-turned-down-the-simkl-app": "رفضت خدمة Simkl معرّف العميل لتطبيق Simkl؛ تحقّق منه في الإعدادات > القوائم الخارجية",
-	"server.metadata.simkl-is-not-answering-right-now": "خدمة Simkl لا تستجيب الآن؛ حاول مجددًا بعد قليل"
+	"server.metadata.simkl-is-not-answering-right-now": "خدمة Simkl لا تستجيب الآن؛ حاول مجددًا بعد قليل",
+	"server.library.renamed-the-folder-to": "أُعيدت تسمية المجلد {old} إلى {torel}"
 }

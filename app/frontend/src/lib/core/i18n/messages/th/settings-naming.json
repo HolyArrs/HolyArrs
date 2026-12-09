@@ -40,7 +40,7 @@
 	"settings.naming.titleLanguageDefault": "อังกฤษ (ค่าเริ่มต้น)",
 	"settings.naming.showNames": "ชื่อซีรีส์",
 	"settings.naming.showFolder": "รูปแบบโฟลเดอร์ซีรีส์",
-	"settings.naming.showFolderHint": "เฉพาะซีรีส์ใหม่ โฟลเดอร์ที่มีอยู่ยังใช้ชื่อเดิม",
+	"settings.naming.showFolderHint": "ใช้กับซีรีส์ใหม่ และการเปลี่ยนชื่อไฟล์เปลี่ยนชื่อโฟลเดอร์ที่มีอยู่ได้ด้วย",
 	"settings.naming.seasonFolders": "โฟลเดอร์สำหรับแต่ละซีซัน",
 	"settings.naming.seasonPattern": "รูปแบบโฟลเดอร์ซีซัน",
 	"settings.naming.seasonPatternHint": "ต้องมี {season} (Season 1) หรือ {season_padded} (Season 01) {title} จะเพิ่มชื่อรายการ",

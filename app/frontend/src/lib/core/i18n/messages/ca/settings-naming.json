@@ -40,7 +40,7 @@
 	"settings.naming.titleLanguageDefault": "Anglès (per defecte)",
 	"settings.naming.showNames": "Noms de sèries",
 	"settings.naming.showFolder": "Patró de la carpeta de sèries",
-	"settings.naming.showFolderHint": "Només per a sèries noves; les carpetes existents conserven el nom",
+	"settings.naming.showFolderHint": "L'usen les sèries noves; Canvia el nom dels fitxers també pot canviar el nom de les carpetes existents",
 	"settings.naming.seasonFolders": "Una carpeta per a cada temporada",
 	"settings.naming.seasonPattern": "Patró de la carpeta de temporada",
 	"settings.naming.seasonPatternHint": "Ha de contenir {season} (Season 1) o {season_padded} (Season 01). {title} afegeix el nom de la sèrie.",

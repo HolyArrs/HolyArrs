@@ -2546,5 +2546,6 @@
 	"server.metadata.start-the-simkl-sign-in-first": "pornește mai întâi conectarea la Simkl",
 	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl a încheiat conectarea; conectează-te din nou la Simkl din Contul meu",
 	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl a refuzat client id-ul aplicației Simkl; verifică-l în Setări > Liste externe",
-	"server.metadata.simkl-is-not-answering-right-now": "Simkl nu răspunde acum; încearcă din nou peste puțin timp"
+	"server.metadata.simkl-is-not-answering-right-now": "Simkl nu răspunde acum; încearcă din nou peste puțin timp",
+	"server.library.renamed-the-folder-to": "Dosarul {old} a fost redenumit în {torel}"
 }

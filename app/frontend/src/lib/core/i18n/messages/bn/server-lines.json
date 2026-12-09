@@ -2546,5 +2546,6 @@
 	"server.metadata.start-the-simkl-sign-in-first": "আগে Simkl সাইন-ইন শুরু করুন",
 	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl সাইন-ইন শেষ করেছে; আমার অ্যাকাউন্ট থেকে আবার Simkl-এ সাইন ইন করুন",
 	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl অ্যাপের client id Simkl গ্রহণ করেনি; সেটিংস > বাইরের তালিকায় তা দেখে নিন",
-	"server.metadata.simkl-is-not-answering-right-now": "Simkl এখন সাড়া দিচ্ছে না; একটু পরে আবার চেষ্টা করুন"
+	"server.metadata.simkl-is-not-answering-right-now": "Simkl এখন সাড়া দিচ্ছে না; একটু পরে আবার চেষ্টা করুন",
+	"server.library.renamed-the-folder-to": "{old} ফোল্ডারের নাম বদলে {torel} করা হয়েছে"
 }

@@ -2546,5 +2546,6 @@
 	"server.metadata.start-the-simkl-sign-in-first": "първо започнете влизането в Simkl",
 	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl прекрати влизането; влезте отново в Simkl от Моят акаунт",
 	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl отказа client id на Simkl приложението; проверете го в Настройки > Външни списъци",
-	"server.metadata.simkl-is-not-answering-right-now": "Simkl не отговаря в момента; опитайте отново след малко"
+	"server.metadata.simkl-is-not-answering-right-now": "Simkl не отговаря в момента; опитайте отново след малко",
+	"server.library.renamed-the-folder-to": "Папката {old} е преименувана на {torel}"
 }

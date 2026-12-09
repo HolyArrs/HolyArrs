@@ -40,7 +40,7 @@
 	"settings.naming.titleLanguageDefault": "Enska (sjálfgefið)",
 	"settings.naming.showNames": "Nöfn þátta",
 	"settings.naming.showFolder": "Mynstur þáttamöppu",
-	"settings.naming.showFolderHint": "Aðeins nýir þættir; núverandi möppur halda nöfnum sínum",
+	"settings.naming.showFolderHint": "Nýjar þáttaraðir nota þetta; Endurnefna skrár getur líka endurnefnt núverandi möppur",
 	"settings.naming.seasonFolders": "Mappa fyrir hverja þáttaröð",
 	"settings.naming.seasonPattern": "Mynstur þáttaraðamöppu",
 	"settings.naming.seasonPatternHint": "Verður að innihalda {season} (Season 1) eða {season_padded} (Season 01). {title} bætir við nafni þáttaraðarinnar.",

@@ -40,7 +40,7 @@
 	"settings.naming.titleLanguageDefault": "الإنجليزية (افتراضي)",
 	"settings.naming.showNames": "أسماء المسلسلات",
 	"settings.naming.showFolder": "نمط مجلد المسلسل",
-	"settings.naming.showFolderHint": "للمسلسلات الجديدة فقط؛ تحتفظ المجلدات الموجودة بأسمائها",
+	"settings.naming.showFolderHint": "تستخدمه المسلسلات الجديدة؛ ويمكن لإعادة تسمية الملفات أن تعيد تسمية المجلدات الموجودة أيضًا",
 	"settings.naming.seasonFolders": "مجلد لكل موسم",
 	"settings.naming.seasonPattern": "نمط مجلد الموسم",
 	"settings.naming.seasonPatternHint": "يجب أن يتضمن {season} (Season 1) أو {season_padded} (Season 01). {title} يضيف اسم المسلسل.",

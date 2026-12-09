@@ -2546,5 +2546,6 @@
 	"server.metadata.start-the-simkl-sign-in-first": "byrjaðu fyrst innskráningu á Simkl",
 	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl lauk innskráningunni; skráðu þig aftur inn á Simkl undir Aðgangurinn minn",
 	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl hafnaði client id Simkl-forritsins; athugaðu það undir Stillingar > Ytri listar",
-	"server.metadata.simkl-is-not-answering-right-now": "Simkl svarar ekki í augnablikinu; reyndu aftur eftir smá stund"
+	"server.metadata.simkl-is-not-answering-right-now": "Simkl svarar ekki í augnablikinu; reyndu aftur eftir smá stund",
+	"server.library.renamed-the-folder-to": "Mappan {old} endurnefnd í {torel}"
 }

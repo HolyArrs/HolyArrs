@@ -2546,5 +2546,6 @@
 	"server.metadata.start-the-simkl-sign-in-first": "спершу почніть вхід у сервіс Simkl",
 	"server.metadata.simkl-ended-the-sign-in-sign": "сервіс Simkl завершив вхід; увійдіть знову в розділі Мій обліковий запис",
 	"server.metadata.simkl-turned-down-the-simkl-app": "сервіс Simkl відхилив client id застосунку Simkl; перевірте його в Налаштування > Зовнішні списки",
-	"server.metadata.simkl-is-not-answering-right-now": "сервіс Simkl зараз не відповідає; спробуйте трохи згодом"
+	"server.metadata.simkl-is-not-answering-right-now": "сервіс Simkl зараз не відповідає; спробуйте трохи згодом",
+	"server.library.renamed-the-folder-to": "Теку {old} перейменовано на {torel}"
 }

@@ -2546,5 +2546,6 @@
 	"server.metadata.start-the-simkl-sign-in-first": "pirmiausia pradėkite prisijungimą prie Simkl",
 	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl nutraukė prisijungimą; vėl prisijunkite prie Simkl skiltyje Mano paskyra",
 	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl atmetė Simkl programėlės client id; patikrinkite jį skiltyje Nustatymai > Išoriniai sąrašai",
-	"server.metadata.simkl-is-not-answering-right-now": "Simkl šiuo metu neatsako; netrukus bandykite dar kartą"
+	"server.metadata.simkl-is-not-answering-right-now": "Simkl šiuo metu neatsako; netrukus bandykite dar kartą",
+	"server.library.renamed-the-folder-to": "Aplankas {old} pervadintas į {torel}"
 }

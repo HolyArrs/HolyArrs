@@ -2546,5 +2546,6 @@
 	"server.metadata.start-the-simkl-sign-in-first": "เริ่มลงชื่อเข้าใช้ Simkl ก่อน",
 	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl ยุติการลงชื่อเข้าใช้แล้ว ลงชื่อเข้าใช้ Simkl อีกครั้งที่บัญชีของฉัน",
 	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl ไม่รับ client id ของแอป Simkl ตรวจสอบได้ที่การตั้งค่า > รายการภายนอก",
-	"server.metadata.simkl-is-not-answering-right-now": "Simkl ไม่ตอบในตอนนี้ ลองใหม่อีกครั้งในอีกสักครู่"
+	"server.metadata.simkl-is-not-answering-right-now": "Simkl ไม่ตอบในตอนนี้ ลองใหม่อีกครั้งในอีกสักครู่",
+	"server.library.renamed-the-folder-to": "เปลี่ยนชื่อโฟลเดอร์ {old} เป็น {torel} แล้ว"
 }

@@ -40,7 +40,7 @@
 	"settings.naming.titleLanguageDefault": "Anglų (numatytoji)",
 	"settings.naming.showNames": "Serialų pavadinimai",
 	"settings.naming.showFolder": "Serialo aplanko šablonas",
-	"settings.naming.showFolderHint": "Tik naujiems serialams; esami aplankai išlaiko pavadinimus",
+	"settings.naming.showFolderHint": "Naudojama naujiems serialams; failų pervadinimas gali pervadinti ir esamus aplankus",
 	"settings.naming.seasonFolders": "Aplankas kiekvienam sezonui",
 	"settings.naming.seasonPattern": "Sezono aplanko šablonas",
 	"settings.naming.seasonPatternHint": "Turi būti {season} (Season 1) arba {season_padded} (Season 01). {title} prideda serialo pavadinimą.",

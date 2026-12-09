@@ -2546,5 +2546,6 @@
 	"server.metadata.start-the-simkl-sign-in-first": "請先開始登入 Simkl",
 	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl 已結束登入；請在「我的帳號」中重新登入 Simkl",
 	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl 拒絕了 Simkl 應用程式的 client id；請在「設定 > 外部清單」中檢查",
-	"server.metadata.simkl-is-not-answering-right-now": "Simkl 目前沒有回應；請稍後再試"
+	"server.metadata.simkl-is-not-answering-right-now": "Simkl 目前沒有回應；請稍後再試",
+	"server.library.renamed-the-folder-to": "已將資料夾 {old} 重新命名為 {torel}"
 }

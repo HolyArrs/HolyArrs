@@ -40,7 +40,7 @@
 	"settings.naming.titleLanguageDefault": "영어(기본값)",
 	"settings.naming.showNames": "TV 시리즈 이름",
 	"settings.naming.showFolder": "TV 시리즈 폴더 패턴",
-	"settings.naming.showFolderHint": "새 TV 시리즈에만 적용되며, 기존 폴더는 이름을 유지합니다",
+	"settings.naming.showFolderHint": "새 시리즈에 쓰이며, 파일 이름 바꾸기로 기존 폴더 이름도 바꿀 수 있습니다",
 	"settings.naming.seasonFolders": "시즌마다 폴더 만들기",
 	"settings.naming.seasonPattern": "시즌 폴더 패턴",
 	"settings.naming.seasonPatternHint": "{season}(Season 1) 또는 {season_padded}(Season 01)가 있어야 합니다. {title}은(는) 프로그램 이름을 넣습니다.",

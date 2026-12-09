@@ -2546,5 +2546,6 @@
 	"server.metadata.start-the-simkl-sign-in-first": "avvia prima l'accesso a Simkl",
 	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl ha chiuso l'accesso; accedi di nuovo a Simkl in Il mio account",
 	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl ha rifiutato il client id dell'app Simkl; controllalo in Impostazioni > Liste esterne",
-	"server.metadata.simkl-is-not-answering-right-now": "Simkl non risponde in questo momento; riprova tra poco"
+	"server.metadata.simkl-is-not-answering-right-now": "Simkl non risponde in questo momento; riprova tra poco",
+	"server.library.renamed-the-folder-to": "Cartella {old} rinominata in {torel}"
 }
