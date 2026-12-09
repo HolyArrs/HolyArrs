@@ -789,5 +789,11 @@
 	"mediafiles.bulk.relinkDone": "再リンク済み: {n}",
 	"mediafiles.bulk.relinkFailed": "再リンクできなかったもの: {names}",
 	"mediafiles.bulk.relinkError": "再リンクできませんでした。もう一度お試しください。",
-	"mediafiles.cleanup.plexLabel": "Plex で Leaving soon ラベルを付ける"
+	"mediafiles.cleanup.plexLabel": "Plex で Leaving soon ラベルを付ける",
+	"mediafiles.ownTitle.label": "自分のタイトル",
+	"mediafiles.ownTitle.hint": "HolyArrs のどこでもこの名前で表示されます。検索や他のアプリは元のタイトルを使います。",
+	"mediafiles.ownTitle.original": "元のタイトル: {name}",
+	"mediafiles.ownTitle.useOriginal": "元のタイトルを使う",
+	"mediafiles.ownTitle.change": "変更",
+	"mediafiles.ownTitle.renameNote": "ライブラリにあるファイルの名前は、{action} を使うまで変わりません。"
 }

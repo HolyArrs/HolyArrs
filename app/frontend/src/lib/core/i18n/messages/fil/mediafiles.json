@@ -789,5 +789,11 @@
 	"mediafiles.bulk.relinkDone": "Na-relink: {n}",
 	"mediafiles.bulk.relinkFailed": "Hindi na-relink: {names}",
 	"mediafiles.bulk.relinkError": "Hindi ma-relink. Subukan ulit.",
-	"mediafiles.cleanup.plexLabel": "Lagyan sila ng label na Leaving soon sa Plex"
+	"mediafiles.cleanup.plexLabel": "Lagyan sila ng label na Leaving soon sa Plex",
+	"mediafiles.ownTitle.label": "Ang iyong pamagat",
+	"mediafiles.ownTitle.hint": "Ipinapakita kahit saan sa HolyArrs. Ginagamit pa rin ng mga paghahanap at ibang app ang orihinal na pamagat.",
+	"mediafiles.ownTitle.original": "Orihinal: {name}",
+	"mediafiles.ownTitle.useOriginal": "Gamitin ang orihinal na pamagat",
+	"mediafiles.ownTitle.change": "Palitan",
+	"mediafiles.ownTitle.renameNote": "Pananatilihin ng mga file na nasa Library ang kanilang pangalan hanggang gamitin mo ang {action}."
 }

@@ -789,5 +789,11 @@
 	"mediafiles.bulk.relinkDone": "Berriro lotuta: {n}",
 	"mediafiles.bulk.relinkFailed": "Berriro lotu gabe: {names}",
 	"mediafiles.bulk.relinkError": "Ezin izan da berriro lotu. Saiatu berriro.",
-	"mediafiles.cleanup.plexLabel": "Jarri Laster irtengo da etiketa Plex-en"
+	"mediafiles.cleanup.plexLabel": "Jarri Laster irtengo da etiketa Plex-en",
+	"mediafiles.ownTitle.label": "Zure izenburua",
+	"mediafiles.ownTitle.hint": "HolyArrs osoan erakusten da. Bilaketek eta beste aplikazioek jatorrizko izenburua erabiltzen dute.",
+	"mediafiles.ownTitle.original": "Jatorrizkoa: {name}",
+	"mediafiles.ownTitle.useOriginal": "Erabili jatorrizko izenburua",
+	"mediafiles.ownTitle.change": "Aldatu",
+	"mediafiles.ownTitle.renameNote": "Liburutegian dauden fitxategiek beren izena gordetzen dute {action} erabili arte."
 }

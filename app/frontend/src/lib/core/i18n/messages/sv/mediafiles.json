@@ -789,5 +789,11 @@
 	"mediafiles.bulk.relinkDone": "Omkopplade: {n}",
 	"mediafiles.bulk.relinkFailed": "Inte omkopplade: {names}",
 	"mediafiles.bulk.relinkError": "Kunde inte koppla om. Försök igen.",
-	"mediafiles.cleanup.plexLabel": "Sätt etiketten Leaving soon på dem i Plex"
+	"mediafiles.cleanup.plexLabel": "Sätt etiketten Leaving soon på dem i Plex",
+	"mediafiles.ownTitle.label": "Din titel",
+	"mediafiles.ownTitle.hint": "Visas överallt i HolyArrs. Sökningar och andra appar använder fortfarande originaltiteln.",
+	"mediafiles.ownTitle.original": "Original: {name}",
+	"mediafiles.ownTitle.useOriginal": "Använd originaltiteln",
+	"mediafiles.ownTitle.change": "Ändra",
+	"mediafiles.ownTitle.renameNote": "Filer som redan finns i biblioteket behåller sina namn tills du använder {action}."
 }

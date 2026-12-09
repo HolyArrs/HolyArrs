@@ -789,5 +789,11 @@
 	"mediafiles.bulk.relinkDone": "Znova prepojené: {n}",
 	"mediafiles.bulk.relinkFailed": "Neprepojené: {names}",
 	"mediafiles.bulk.relinkError": "Znova prepojiť sa nepodarilo. Skúste to znova.",
-	"mediafiles.cleanup.plexLabel": "Dať im v Plexe štítok Leaving soon"
+	"mediafiles.cleanup.plexLabel": "Dať im v Plexe štítok Leaving soon",
+	"mediafiles.ownTitle.label": "Váš názov",
+	"mediafiles.ownTitle.hint": "Zobrazuje sa všade v HolyArrs. Vyhľadávanie a ostatné aplikácie stále používajú pôvodný názov.",
+	"mediafiles.ownTitle.original": "Pôvodný: {name}",
+	"mediafiles.ownTitle.useOriginal": "Použiť pôvodný názov",
+	"mediafiles.ownTitle.change": "Zmeniť",
+	"mediafiles.ownTitle.renameNote": "Súbory, ktoré už sú v knižnici, si ponechajú názvy, kým nepoužijete {action}."
 }

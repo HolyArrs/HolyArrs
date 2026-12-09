@@ -789,5 +789,11 @@
 	"mediafiles.bulk.relinkDone": "Tilknyttet igen: {n}",
 	"mediafiles.bulk.relinkFailed": "Ikke tilknyttet igen: {names}",
 	"mediafiles.bulk.relinkError": "Kunne ikke tilknytte igen. Prøv igen.",
-	"mediafiles.cleanup.plexLabel": "Sæt mærket Leaving soon på dem i Plex"
+	"mediafiles.cleanup.plexLabel": "Sæt mærket Leaving soon på dem i Plex",
+	"mediafiles.ownTitle.label": "Din titel",
+	"mediafiles.ownTitle.hint": "Vises overalt i HolyArrs. Søgninger og andre apps bruger stadig den originale titel.",
+	"mediafiles.ownTitle.original": "Original: {name}",
+	"mediafiles.ownTitle.useOriginal": "Brug den originale titel",
+	"mediafiles.ownTitle.change": "Skift",
+	"mediafiles.ownTitle.renameNote": "Filer, der allerede er i biblioteket, beholder deres navne, indtil du bruger {action}."
 }

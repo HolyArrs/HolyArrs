@@ -789,5 +789,11 @@
 	"mediafiles.bulk.relinkDone": "دوباره پیوند خورد: {n}",
 	"mediafiles.bulk.relinkFailed": "دوباره پیوند نخورد: {names}",
 	"mediafiles.bulk.relinkError": "پیوند دوباره انجام نشد. دوباره تلاش کنید.",
-	"mediafiles.cleanup.plexLabel": "برچسب Leaving soon در Plex روی آن‌ها بگذار"
+	"mediafiles.cleanup.plexLabel": "برچسب Leaving soon در Plex روی آن‌ها بگذار",
+	"mediafiles.ownTitle.label": "عنوان شما",
+	"mediafiles.ownTitle.hint": "همه جای HolyArrs نشان داده می‌شود. جستجوها و برنامه‌های دیگر همچنان از عنوان اصلی استفاده می‌کنند.",
+	"mediafiles.ownTitle.original": "اصلی: {name}",
+	"mediafiles.ownTitle.useOriginal": "استفاده از عنوان اصلی",
+	"mediafiles.ownTitle.change": "تغییر",
+	"mediafiles.ownTitle.renameNote": "فایل‌هایی که در کتابخانه هستند نامشان را نگه می‌دارند تا وقتی از {action} استفاده کنید."
 }

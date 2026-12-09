@@ -789,5 +789,11 @@
 	"mediafiles.bulk.relinkDone": "Поново повезано: {n}",
 	"mediafiles.bulk.relinkFailed": "Није поново повезано: {names}",
 	"mediafiles.bulk.relinkError": "Поновно повезивање није успело. Покушајте поново.",
-	"mediafiles.cleanup.plexLabel": "Стави им у Plex-у ознаку Leaving soon"
+	"mediafiles.cleanup.plexLabel": "Стави им у Plex-у ознаку Leaving soon",
+	"mediafiles.ownTitle.label": "Ваш наслов",
+	"mediafiles.ownTitle.hint": "Приказује се свуда у HolyArrs-у. Претраге и друге апликације и даље користе оригинални наслов.",
+	"mediafiles.ownTitle.original": "Оригинал: {name}",
+	"mediafiles.ownTitle.useOriginal": "Користи оригинални наслов",
+	"mediafiles.ownTitle.change": "Промени",
+	"mediafiles.ownTitle.renameNote": "Датотеке које су већ у библиотеци задржавају имена док не употребите {action}."
 }

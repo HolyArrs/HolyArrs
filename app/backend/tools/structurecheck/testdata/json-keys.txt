@@ -490,6 +490,7 @@ cursor
 customFormatScore
 customFormats
 custom_formats
+custom_name
 cut
 cutoff
 cutoffFormatScore

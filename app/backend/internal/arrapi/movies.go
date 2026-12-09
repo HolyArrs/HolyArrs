@@ -681,7 +681,7 @@ func (h *handler) putMovieOne(ctx context.Context, t mediafiles.Title, in movieI
 // movieDetails fills the details Radarr always sends from what HolyArrs
 // keeps of a movie.
 func movieDetails(m *movie, t mediafiles.Title) {
-	m.OriginalTitle, m.CleanTitle, m.Certification, m.Studio = t.Name, cleanTitle(t.Name), t.Rating, t.Studio
+	m.OriginalTitle, m.CleanTitle, m.Certification, m.Studio = t.SearchName(), cleanTitle(t.SearchName()), t.Rating, t.Studio
 	if t.OriginalName != nil && *t.OriginalName != "" {
 		m.OriginalTitle = *t.OriginalName
 	}

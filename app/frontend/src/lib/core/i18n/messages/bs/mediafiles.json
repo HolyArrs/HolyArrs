@@ -789,5 +789,11 @@
 	"mediafiles.bulk.relinkDone": "Ponovo povezano: {n}",
 	"mediafiles.bulk.relinkFailed": "Nije ponovo povezano: {names}",
 	"mediafiles.bulk.relinkError": "Ponovno povezivanje nije uspjelo. Pokušajte ponovo.",
-	"mediafiles.cleanup.plexLabel": "Stavi im u Plexu oznaku Leaving soon"
+	"mediafiles.cleanup.plexLabel": "Stavi im u Plexu oznaku Leaving soon",
+	"mediafiles.ownTitle.label": "Vaš naslov",
+	"mediafiles.ownTitle.hint": "Prikazuje se svuda u HolyArrs. Pretrage i druge aplikacije i dalje koriste originalni naslov.",
+	"mediafiles.ownTitle.original": "Original: {name}",
+	"mediafiles.ownTitle.useOriginal": "Koristi originalni naslov",
+	"mediafiles.ownTitle.change": "Promijeni",
+	"mediafiles.ownTitle.renameNote": "Datoteke već u biblioteci zadržavaju imena dok ne upotrijebite {action}."
 }

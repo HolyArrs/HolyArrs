@@ -253,7 +253,7 @@ func (s *Searcher) loadShow(ctx context.Context, ti mediafiles.Title, ver mediaf
 }
 
 func (set showSet) ref() mediafiles.TitleRef {
-	r := mediafiles.TitleRef{ID: set.ti.ID, Name: set.ti.Name, Aliases: set.ti.Aliases, Kind: "show", SeasonNames: set.seasonNames}
+	r := mediafiles.TitleRef{ID: set.ti.ID, Name: set.ti.SearchName(), Aliases: set.ti.SearchAliases(), Kind: "show", SeasonNames: set.seasonNames}
 	if set.ti.Year != nil {
 		r.Year = *set.ti.Year
 	}

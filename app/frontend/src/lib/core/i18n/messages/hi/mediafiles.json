@@ -789,5 +789,11 @@
 	"mediafiles.bulk.relinkDone": "फिर से जोड़े गए: {n}",
 	"mediafiles.bulk.relinkFailed": "फिर से नहीं जुड़े: {names}",
 	"mediafiles.bulk.relinkError": "फिर से नहीं जोड़ सके। दोबारा कोशिश करें।",
-	"mediafiles.cleanup.plexLabel": "Plex में उन पर Leaving soon लेबल लगाएँ"
+	"mediafiles.cleanup.plexLabel": "Plex में उन पर Leaving soon लेबल लगाएँ",
+	"mediafiles.ownTitle.label": "आपका शीर्षक",
+	"mediafiles.ownTitle.hint": "HolyArrs में हर जगह दिखता है। खोज और दूसरे ऐप अब भी मूल शीर्षक इस्तेमाल करते हैं।",
+	"mediafiles.ownTitle.original": "मूल: {name}",
+	"mediafiles.ownTitle.useOriginal": "मूल शीर्षक इस्तेमाल करें",
+	"mediafiles.ownTitle.change": "बदलें",
+	"mediafiles.ownTitle.renameNote": "लाइब्रेरी में पहले से मौजूद फ़ाइलों के नाम तब तक नहीं बदलते जब तक आप {action} इस्तेमाल न करें।"
 }

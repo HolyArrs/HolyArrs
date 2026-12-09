@@ -79,7 +79,7 @@ func (s *Searcher) loadSlot(ctx context.Context, slotID int64) (slotCtx, error) 
 
 // ref describes the Slot's Title for matching release names.
 func (c slotCtx) ref() mediafiles.TitleRef {
-	ref := mediafiles.TitleRef{ID: c.ti.ID, Name: c.ti.Name, Aliases: c.ti.Aliases}
+	ref := mediafiles.TitleRef{ID: c.ti.ID, Name: c.ti.SearchName(), Aliases: c.ti.SearchAliases()}
 	if c.ti.Year != nil {
 		ref.Year = *c.ti.Year
 	}

@@ -789,5 +789,11 @@
 	"mediafiles.bulk.relinkDone": "Znovu propojeno: {n}",
 	"mediafiles.bulk.relinkFailed": "Nepropojeno: {names}",
 	"mediafiles.bulk.relinkError": "Znovu propojit se nepodařilo. Zkuste to znovu.",
-	"mediafiles.cleanup.plexLabel": "Dát jim v Plexu štítek Leaving soon"
+	"mediafiles.cleanup.plexLabel": "Dát jim v Plexu štítek Leaving soon",
+	"mediafiles.ownTitle.label": "Váš název",
+	"mediafiles.ownTitle.hint": "Zobrazí se všude v HolyArrs. Hledání a ostatní aplikace dál používají původní název.",
+	"mediafiles.ownTitle.original": "Původní: {name}",
+	"mediafiles.ownTitle.useOriginal": "Použít původní název",
+	"mediafiles.ownTitle.change": "Změnit",
+	"mediafiles.ownTitle.renameNote": "Soubory už v knihovně si ponechají názvy, dokud nepoužijete {action}."
 }

@@ -789,5 +789,11 @@
 	"mediafiles.bulk.relinkDone": "Susieta iš naujo: {n}",
 	"mediafiles.bulk.relinkFailed": "Nesusieta iš naujo: {names}",
 	"mediafiles.bulk.relinkError": "Nepavyko susieti iš naujo. Bandykite dar kartą.",
-	"mediafiles.cleanup.plexLabel": "Plex uždėti jiems žymę Leaving soon"
+	"mediafiles.cleanup.plexLabel": "Plex uždėti jiems žymę Leaving soon",
+	"mediafiles.ownTitle.label": "Jūsų pavadinimas",
+	"mediafiles.ownTitle.hint": "Rodomas visur HolyArrs. Paieškos ir kitos programos vis dar naudoja originalų pavadinimą.",
+	"mediafiles.ownTitle.original": "Originalas: {name}",
+	"mediafiles.ownTitle.useOriginal": "Naudoti originalų pavadinimą",
+	"mediafiles.ownTitle.change": "Keisti",
+	"mediafiles.ownTitle.renameNote": "Bibliotekoje esantys failai išlaiko pavadinimus, kol nepanaudosite {action}."
 }

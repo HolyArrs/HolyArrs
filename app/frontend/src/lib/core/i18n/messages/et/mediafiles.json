@@ -789,5 +789,11 @@
 	"mediafiles.bulk.relinkDone": "Uuesti seotud: {n}",
 	"mediafiles.bulk.relinkFailed": "Uuesti sidumata: {names}",
 	"mediafiles.bulk.relinkError": "Uuesti sidumine ebaõnnestus. Proovi uuesti.",
-	"mediafiles.cleanup.plexLabel": "Pane neile Plexis silt Leaving soon"
+	"mediafiles.cleanup.plexLabel": "Pane neile Plexis silt Leaving soon",
+	"mediafiles.ownTitle.label": "Sinu pealkiri",
+	"mediafiles.ownTitle.hint": "Näidatakse kõikjal HolyArrsis. Otsingud ja teised rakendused kasutavad endiselt algset pealkirja.",
+	"mediafiles.ownTitle.original": "Algne: {name}",
+	"mediafiles.ownTitle.useOriginal": "Kasuta algset pealkirja",
+	"mediafiles.ownTitle.change": "Muuda",
+	"mediafiles.ownTitle.renameNote": "Kogus juba olevad failid jäävad oma nimedega, kuni kasutad valikut {action}."
 }

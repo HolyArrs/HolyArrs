@@ -33,6 +33,7 @@ var (
 	ErrBadDelay        = errors.New("gate_delay_days must be between 0 and 365")
 	ErrNoMetadataIDs   = errors.New("the movie has no TMDB id")
 	ErrUnknownWhyAdded = errors.New("unknown why_added")
+	ErrBadCustomName   = errors.New("custom_name must be at most 200 characters without control characters, for a movie or show")
 )
 
 // AlreadyAddedError says the movie is already in the Library.
@@ -386,7 +387,12 @@ func AddMovie(ctx context.Context, s *database.Store, m metadata.Movie, opt AddO
 
 // applyMovie copies looked-up details onto a Title (not its gate choice).
 func applyMovie(t *mediafiles.Title, m metadata.Movie, now time.Time) {
-	t.Name, t.SortName = m.Name, SortName(m.Name)
+	// The source's name is always kept; the shown name follows it unless
+	// the user gave their own title.
+	t.ProviderName = m.Name
+	if t.CustomName == nil || *t.CustomName == "" {
+		t.Name, t.SortName = m.Name, SortName(m.Name)
+	}
 	ids := map[string]string{}
 	for k, v := range t.SourceIDs {
 		ids[k] = v

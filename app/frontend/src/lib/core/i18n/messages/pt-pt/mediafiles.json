@@ -789,5 +789,11 @@
 	"mediafiles.bulk.relinkDone": "Ligados de novo: {n}",
 	"mediafiles.bulk.relinkFailed": "Não ligados de novo: {names}",
 	"mediafiles.bulk.relinkError": "Não foi possível voltar a ligar. Tente novamente.",
-	"mediafiles.cleanup.plexLabel": "Pôr a etiqueta Leaving soon no Plex"
+	"mediafiles.cleanup.plexLabel": "Pôr a etiqueta Leaving soon no Plex",
+	"mediafiles.ownTitle.label": "O seu título",
+	"mediafiles.ownTitle.hint": "Aparece em todo o HolyArrs. As pesquisas e outras apps continuam a usar o título original.",
+	"mediafiles.ownTitle.original": "Original: {name}",
+	"mediafiles.ownTitle.useOriginal": "Usar o título original",
+	"mediafiles.ownTitle.change": "Alterar",
+	"mediafiles.ownTitle.renameNote": "Os ficheiros que já estão na biblioteca mantêm o nome até usar {action}."
 }
