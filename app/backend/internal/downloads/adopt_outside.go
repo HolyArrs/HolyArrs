@@ -61,8 +61,8 @@ func (m *Manager) adoptOutside(ctx context.Context) {
 	}
 	rs, err := db.QueryContext(ctx, `SELECT l.downloader_id, l.hash FROM client_links l
 		WHERE l.state = 'linked' AND l.title_id IS NOT NULL
-		AND l.hash NOT IN (SELECT lower(external_id) FROM downloads)
-		AND EXISTS (SELECT 1 FROM json_each(l.slot_ids) j JOIN slots s ON s.id = j.value WHERE `+emptySlot+`)
+		AND lower(l.hash) NOT IN (SELECT lower(external_id) FROM downloads)
+		AND EXISTS (SELECT 1 FROM items i JOIN slots s ON s.item_id = i.id WHERE i.title_id = l.title_id AND `+emptySlot+`)
 		ORDER BY l.downloader_id, l.hash`)
 	if err != nil {
 		log.Printf("downloads: looking for outside torrents to import: %v", err)
@@ -134,18 +134,27 @@ func (m *Manager) adoptTorrent(ctx context.Context, dr domain.Downloader, hash s
 	err = m.Store.Write(ctx, func(tx *sql.Tx) error {
 		d.ID, d.SlotIDs = 0, nil
 		var n int
-		var slotsJSON string
-		if err := tx.QueryRowContext(ctx, "SELECT COUNT(*) FROM downloads WHERE lower(external_id) = ?", hash).Scan(&n); err != nil || n > 0 {
+		var slotsJSON, name, kind string
+		var titleID int64
+		if err := tx.QueryRowContext(ctx, "SELECT COUNT(*) FROM downloads WHERE lower(external_id) = lower(?)", hash).Scan(&n); err != nil || n > 0 {
 			return err
 		}
-		if err := tx.QueryRowContext(ctx, "SELECT slot_ids FROM client_links WHERE downloader_id = ? AND hash = ? AND state = 'linked'", dr.ID, hash).Scan(&slotsJSON); err != nil {
+		if err := tx.QueryRowContext(ctx, `SELECT l.slot_ids, l.name, l.title_id, t.kind FROM client_links l JOIN titles t ON t.id = l.title_id
+			WHERE l.downloader_id = ? AND lower(l.hash) = lower(?) AND l.state = 'linked'`, dr.ID, hash).Scan(&slotsJSON, &name, &titleID, &kind); err != nil {
 			return err
 		}
 		var linked []int64
 		if err := json.Unmarshal([]byte(slotsJSON), &linked); err != nil {
 			return err
 		}
+		// Episodes listed since the match count too: read what the name covers now.
+		linked = append(linked, coveredSlots(ctx, tx, titleID, kind, guessOf(name, j.Category))...)
+		seen := map[int64]bool{}
 		for _, sid := range linked {
+			if seen[sid] {
+				continue
+			}
+			seen[sid] = true
 			var id int64
 			err := tx.QueryRowContext(ctx, "SELECT s.id FROM slots s WHERE s.id = ? AND "+emptySlot, sid).Scan(&id)
 			if err == sql.ErrNoRows || err == nil && mediafiles.SlotStandIn(ctx, tx, sid) {
@@ -187,4 +196,28 @@ func (m *Manager) adoptTorrent(ctx context.Context, dr domain.Downloader, hash s
 	}
 	m.stateMoved(ctx, "downloading", &d)
 	return true
+}
+
+// coveredSlots is the main Version's Slots of a show the name covers today;
+// none for a movie (its link already names its one Slot).
+func coveredSlots(ctx context.Context, tx *sql.Tx, titleID int64, kind string, g guess) []int64 {
+	if kind != "show" || g.kind != "show" {
+		return nil
+	}
+	rs, err := tx.QueryContext(ctx, `SELECT s.id, COALESCE(json_extract(i.numbers, '$.season'), 0), COALESCE(json_extract(i.numbers, '$.episode'), 0)
+		FROM slots s JOIN items i ON i.id = s.item_id JOIN versions v ON v.id = s.version_id
+		WHERE i.title_id = ? AND v.is_main = 1 AND i.dropped_at IS NULL ORDER BY 2, 3`, titleID)
+	if err != nil {
+		return nil
+	}
+	defer rs.Close()
+	var ids []int64
+	for rs.Next() {
+		var id int64
+		var se, ep int
+		if rs.Scan(&id, &se, &ep) == nil && coversEpisode(g, se, ep) {
+			ids = append(ids, id)
+		}
+	}
+	return ids
 }

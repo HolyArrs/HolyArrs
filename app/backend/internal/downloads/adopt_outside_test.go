@@ -127,3 +127,29 @@ func TestOutsidePackTakesOnlyEmptyEpisodes(t *testing.T) {
 		t.Fatalf("slots %v, want only %d", d.SlotIDs, w.slotID)
 	}
 }
+
+// An episode listed after the match is still taken: the name is read again.
+func TestOutsideEpisodeListedAfterMatch(t *testing.T) {
+	w, m, _ := outsideWorld(t, "holyarrs")
+	autoImportOn(t, w)
+	exec41(t, w.s, `UPDATE titles SET kind = 'show'`)
+	exec41(t, w.s, `UPDATE items SET kind = 'episode', numbers = '{"season":1,"episode":2}'`)
+	exec41(t, w.s, `UPDATE client_links SET slot_ids = '[]', name = 'Dune.Part.Two.S01E02.1080p.WEB.H264-OTHER'`)
+	m.adoptOutside(context.Background())
+	if len(w.finshed) != 1 {
+		t.Fatalf("OnFinished %v", w.finshed)
+	}
+	if d := w.download(t, w.finshed[0]); len(d.SlotIDs) != 1 || d.SlotIDs[0] != w.slotID {
+		t.Fatalf("slots %v", d.SlotIDs)
+	}
+	// Another episode in the name only: nothing is taken.
+	w2, m2, _ := outsideWorld(t, "holyarrs")
+	autoImportOn(t, w2)
+	exec41(t, w2.s, `UPDATE titles SET kind = 'show'`)
+	exec41(t, w2.s, `UPDATE items SET kind = 'episode', numbers = '{"season":1,"episode":3}'`)
+	exec41(t, w2.s, `UPDATE client_links SET slot_ids = '[]', name = 'Dune.Part.Two.S01E02.1080p.WEB.H264-OTHER'`)
+	m2.adoptOutside(context.Background())
+	if len(w2.finshed) != 0 {
+		t.Fatalf("took an episode the torrent does not hold: %v", w2.finshed)
+	}
+}
