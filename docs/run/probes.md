@@ -202,6 +202,7 @@ Drop `(holyarrs/)?` from the patterns when you use no URL base, or change it to 
 ```yaml
 scrape_configs:
   - job_name: holyarrs
+    scrape_interval: 60s # the counts change slowly; each scrape counts the whole Library
     authorization:
       credentials_file: /etc/prometheus/holyarrs.key
     static_configs:
