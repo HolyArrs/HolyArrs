@@ -1339,6 +1339,7 @@
 	"downloads.noDl.add": "Dodaj downloader",
 	"downloads.hl.noUsenetDl": "nie skonfigurowano downloadera Usenet",
 	"downloads.hl.noTorrentDl": "nie skonfigurowano downloadera torrentów",
+	"downloads.hl.autoOff": "automatyczne pobieranie jest wyłączone",
 	"downloads.problem.waitingForFiles": "Oczekiwanie na pliki",
 	"downloads.problem.importBlocked": "Import zablokowany",
 	"downloads.problem.missingArticles": "Brakujące artykuły",

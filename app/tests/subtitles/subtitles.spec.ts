@@ -303,6 +303,31 @@ test('Show page: one episode gets its own subtitle languages in its sheet', asyn
 	await page.keyboard.press('Escape');
 });
 
+test('search off for shows: the show wants nothing and leaves the missing list; on again it is back', async () => {
+	const save = async (on: boolean) => {
+		await page.goto('/settings/subtitles');
+		await page.getByTestId('subtitle-search-shows').setChecked(on);
+		await page.getByTestId('savebar').getByRole('button', { name: 'Save' }).click();
+		await expect(page.getByText('Subtitle settings saved').first()).toBeVisible();
+	};
+	const openShow = async () => {
+		await page.goto('/library?kind=show');
+		await page.getByRole('link', { name: /Fennel Clock/ }).first().click();
+		return openSubtitles(page);
+	};
+	await save(false);
+	await expect((await openShow()).getByTestId('subtitle-wish')).toContainText('None · search is off for shows');
+	await expect(page.getByTestId('subtitle-off-link')).toHaveAttribute('href', /\/settings\/subtitles$/);
+	await page.goto('/library/missing-subtitles');
+	await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+	await page.waitForLoadState('networkidle');
+	await expect(page.locator('main')).not.toContainText('Fennel Clock');
+	await save(true);
+	await expect(async () => {
+		await expect((await openShow()).getByTestId('subtitle-wish')).toContainText('English · set for this episode', { timeout: 2_000 });
+	}).toPass({ timeout: 30_000 });
+});
+
 test('the subtitle screens fit a phone and pass the accessibility scan', async ({ browser }) => {
 	const ph = await fresh(browser, 390);
 	await signIn(ph, owner());

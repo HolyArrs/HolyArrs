@@ -18,6 +18,8 @@ export interface Language {
 
 export interface SubtitleSettings {
 	languages: Want[];
+	search_movies: boolean;
+	search_shows: boolean;
 	pass_mark_movie: number;
 	pass_mark_episode: number;
 	use_built_in: boolean;
@@ -293,6 +295,8 @@ export function fromWords(from: string, movie: boolean): string {
 			return t('subtitles.from.version');
 		case 'title':
 			return movie ? t('subtitles.from.movie') : t('subtitles.from.show');
+		case 'off':
+			return movie ? t('subtitles.from.offMovies') : t('subtitles.from.offShows');
 		default:
 			return t('subtitles.from.default');
 	}

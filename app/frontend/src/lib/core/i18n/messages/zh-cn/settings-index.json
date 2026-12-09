@@ -223,6 +223,8 @@
 	"settings.index.downloaders.remove-defaults.what-removing-a-download-does-by-default.words": "移除 删除文件 排除 重新搜索 remove delete files turned down search again",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.label": "尝试下一个下载器",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.words": "备用 下载器 fallback downloader",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.label": "自行下载",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.words": "停止 自动 下载 手动",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.label": "向同一下载器两次发送的间隔秒数",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.words": "延迟 秒 发送 delay seconds send",
 	"settings.index.pick-rules.pick-rules-card.quality.label": "画质",

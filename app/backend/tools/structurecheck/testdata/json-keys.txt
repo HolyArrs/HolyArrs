@@ -22,6 +22,7 @@ IPv6
 Id
 IsAdministrator
 IsDisabled
+IsFavorite
 ItemId
 Items
 LastPlayedDate
@@ -136,6 +137,7 @@ airtime
 album
 albumId
 album_artist
+album_artist_id
 album_choice
 album_extra_files
 album_folder_pattern
@@ -720,6 +722,9 @@ failures
 failures_24h
 family
 fans
+favourite
+favourite_server
+favourites_on
 fd
 feature_details
 feed
@@ -781,6 +786,7 @@ followedBy
 followed_at
 followers
 following
+for
 for_work
 force
 forced
@@ -1024,6 +1030,7 @@ keys
 keywords
 kicker
 kid
+kids
 kind
 kind_label
 kinds
@@ -1203,6 +1210,7 @@ me
 media
 mediaInfo
 mediaServerType
+media_favourites
 media_item_id
 media_libraries
 media_server
@@ -1853,8 +1861,11 @@ searchForMissingEpisodes
 searchForMovie
 search_again
 search_hours
+search_movies
+search_off
 search_on_add
 search_on_approve
+search_shows
 searched_at
 searches_per_window
 season

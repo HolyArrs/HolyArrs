@@ -5,6 +5,7 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
+	"fmt"
 	"net/http/httptest"
 	"testing"
 	"time"
@@ -45,9 +46,40 @@ func TestTitlesGridKeepsWhatTheLibraryReads(t *testing.T) {
 	})
 	t.Run("show with seasons", func(t *testing.T) {
 		t.Parallel()
-		srv, _, _, _ := showSetup(t)
-		do(t, "POST", srv.URL+"/api/v1/shows", `{"id":"tmdb:100","more_versions":[{"label":"4K"}]}`, 201)
+		srv, s, _, _ := showSetup(t)
+		var add struct {
+			Title TitleView `json:"title"`
+		}
+		_ = json.Unmarshal(do(t, "POST", srv.URL+"/api/v1/shows", `{"id":"tmdb:100","more_versions":[{"label":"4K"}]}`, 201), &add)
+		err := s.Write(context.Background(), func(tx *sql.Tx) error {
+			for i, res := range []int{1080, 2160, 1080} {
+				name := fmt.Sprintf("Show.S01E0%d.mkv", i+1)
+				_, err := database.Insert(tx, "files", &mediafiles.File{SlotIDs: []int64{}, VersionID: add.Title.Versions[i%2].ID, RelativePath: name, Size: 1 << 30, AddedAt: time.Now().UTC(),
+					Languages: []string{"en"}, MediaInfo: map[string]any{}, ReleaseName: &name, Quality: mediafiles.Quality{Resolution: res}, Origin: "imported", PlacedBy: "hardlink", Role: "main", State: "present"}, domain.System)
+				if err != nil {
+					return err
+				}
+			}
+			return nil
+		})
+		if err != nil {
+			t.Fatal(err)
+		}
 		checkGrid(t, srv, 1)
+		// The grid carries the show's episode file resolutions for the Resolution filter; the full list does not.
+		var grid, full struct {
+			Titles []struct {
+				Resolutions []int `json:"resolutions"`
+			} `json:"titles"`
+		}
+		_ = json.Unmarshal(do(t, "GET", srv.URL+"/api/v1/titles?grid=1", "", 200), &grid)
+		_ = json.Unmarshal(do(t, "GET", srv.URL+"/api/v1/titles", "", 200), &full)
+		if got := fmt.Sprint(grid.Titles[0].Resolutions); got != "[1080 2160]" {
+			t.Fatalf("grid resolutions = %s; want [1080 2160]", got)
+		}
+		if full.Titles[0].Resolutions != nil {
+			t.Fatalf("full list carries resolutions %v", full.Titles[0].Resolutions)
+		}
 	})
 }
 
@@ -88,7 +120,10 @@ func checkGrid(t *testing.T, srv *httptest.Server, count int) {
 			t.Fatalf("title %d: %d versions in grid, %d in full", i, len(gv), len(fv))
 		}
 		for j := range fv {
-			if !bytes.Equal(fv[j]["label"], gv[j]["label"]) || len(gv[j]) > 3 {
+			if !bytes.Equal(fv[j]["library_folder_id"], gv[j]["library_folder_id"]) {
+				t.Errorf("title %d version %d: grid folder %s, full folder %s", i, j, gv[j]["library_folder_id"], fv[j]["library_folder_id"])
+			}
+			if !bytes.Equal(fv[j]["label"], gv[j]["label"]) || len(gv[j]) > 4 {
 				t.Errorf("title %d version %d: grid %v, full label %s", i, j, gv[j], fv[j]["label"])
 			}
 		}
@@ -99,7 +134,7 @@ func checkGrid(t *testing.T, srv *httptest.Server, count int) {
 			t.Fatalf("title %d: %d slots in grid, %d in full", i, len(gs), len(fs))
 		}
 		for j := range fs {
-			for _, k := range []string{"id", "state", "state_label", "reason", "download"} {
+			for _, k := range []string{"id", "version_id", "state", "state_label", "reason", "download"} {
 				if !bytes.Equal(fs[j][k], gs[j][k]) {
 					t.Errorf("title %d slot %d key %s: full %s, grid %s", i, j, k, fs[j][k], gs[j][k])
 				}

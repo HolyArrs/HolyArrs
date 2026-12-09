@@ -6,6 +6,7 @@ import (
 	"errors"
 	"time"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/accounts"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediaservers"
 )
@@ -79,13 +80,24 @@ func saveFavouritesOn(ctx context.Context, s *database.Store, userID int64, on b
 }
 
 // favouriteServer names the kind of favourite-marking server the person has an
-// account on ("Jellyfin" or "Emby"), or "".
+// account on ("Jellyfin" or "Emby"), or "". Jellyfin wins when both apply.
 func favouriteServer(ctx context.Context, q *sql.DB, userID int64) (string, error) {
-	var kind string
-	err := q.QueryRowContext(ctx, `SELECT l.provider FROM user_links l JOIN media_servers m ON m.kind = l.provider AND m.enabled = 1
-		WHERE l.user_id = ? AND l.provider IN ('jellyfin', 'emby') ORDER BY l.provider DESC LIMIT 1`, userID).Scan(&kind)
-	if errors.Is(err, sql.ErrNoRows) {
-		return "", nil
+	kinds, err := mediaservers.FavouriteKinds(ctx, q)
+	if err != nil || len(kinds) == 0 {
+		return "", err
 	}
-	return map[string]string{"jellyfin": "Jellyfin", "emby": "Emby"}[kind], err
+	links, err := accounts.LinksOfPerson(ctx, q, userID)
+	if err != nil {
+		return "", err
+	}
+	has := map[string]bool{}
+	for _, l := range links {
+		has[l.Provider] = true
+	}
+	for _, k := range []string{"jellyfin", "emby"} {
+		if has[k] && kinds[k] {
+			return map[string]string{"jellyfin": "Jellyfin", "emby": "Emby"}[k], nil
+		}
+	}
+	return "", nil
 }

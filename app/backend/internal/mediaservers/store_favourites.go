@@ -60,3 +60,22 @@ func dropFavourite(ctx context.Context, s *database.Store, r favouriteRow) error
 		return err
 	})
 }
+
+// FavouriteKinds lists the favourite-marking kinds ("jellyfin", "emby") that
+// have at least one enabled server.
+func FavouriteKinds(ctx context.Context, q *sql.DB) (map[string]bool, error) {
+	rows, err := q.QueryContext(ctx, "SELECT DISTINCT kind FROM media_servers WHERE enabled = 1 AND kind IN ('jellyfin', 'emby')")
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := map[string]bool{}
+	for rows.Next() {
+		var k string
+		if err := rows.Scan(&k); err != nil {
+			return nil, err
+		}
+		out[k] = true
+	}
+	return out, rows.Err()
+}

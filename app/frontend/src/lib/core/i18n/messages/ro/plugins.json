@@ -402,5 +402,10 @@
 	"plugins.remoteFunnelError": "Tailscale nu a permis: {error}",
 	"plugins.remoteFunnelUpdate": "Actualizează pluginul Tailscale ca să folosești asta.",
 	"plugins.remoteFunnelAIOff": "Conexiunile AI sunt oprite, așa că aplicațiile AI nu se pot conecta încă.",
-	"plugins.remoteFunnelAIOn": "Pornește conexiunile AI"
+	"plugins.remoteFunnelAIOn": "Pornește conexiunile AI",
+	"plugins.pageWho": "Cine poate deschide {title}",
+	"plugins.pageForOwner": "Doar eu",
+	"plugins.pageForAdmins": "Administratori",
+	"plugins.pageForEveryone": "Toți cei conectați",
+	"plugins.pageForKids": "Toată lumea, și copiii"
 }
