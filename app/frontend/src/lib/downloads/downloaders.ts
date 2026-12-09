@@ -92,11 +92,14 @@ export interface DownloaderSettings {
 	try_next_downloader: boolean;
 	/** When a download fails, no other Release passes and no copy is in place: ask (Needs a decision, the default) or wait (looked for again). */
 	failed_nothing_passes?: 'ask' | 'wait';
+	/** Off: nothing is chosen on its own. On by default. */
+	auto_downloads?: boolean;
 	remove_delete_files: boolean;
 	remove_turn_down: boolean;
 	remove_search_again: boolean;
 	/** Add the movie or show of a matched outside item to the Library, without a search. Off by default. */
 	downloads_auto_add?: boolean;
+	downloads_auto_import?: boolean;
 	/** Show Usenet jobs in other apps' categories on Downloads, read-only; never matched. On by default. */
 	downloads_sab_outside?: boolean;
 	/** Dead torrent rule, 0 for off: stuck finding files for N minutes (5 to 1440). */

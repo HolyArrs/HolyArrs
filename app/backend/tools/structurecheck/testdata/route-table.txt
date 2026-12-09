@@ -241,7 +241,7 @@ GET /api/v1/plugin-hooks/tools auth=owner scope=admin assurance=false part=core
 GET /api/v1/plugin-hooks/users auth=owner scope=admin assurance=false part=core
 GET /api/v1/plugin-images/{path...} auth=owner scope=admin assurance=false part=core
 GET /api/v1/plugin-page-files/{token}/{path...} auth=public scope=read assurance=false part=core
-GET /api/v1/plugin-pages auth=owner scope=admin assurance=false part=core
+GET /api/v1/plugin-pages auth=signed_in scope=admin assurance=false part=core
 GET /api/v1/plugin-stream/{token} auth=signed_in scope=read assurance=false part=core
 GET /api/v1/plugin-widgets auth=signed_in scope=read assurance=false part=core
 GET /api/v1/plugins auth=owner scope=admin assurance=false part=core
@@ -513,6 +513,7 @@ POST /api/v1/downloads/clear-now auth=manage_library scope=write assurance=false
 POST /api/v1/downloads/matches/run auth=manage_library scope=write assurance=false part=core
 POST /api/v1/downloads/matches/{id}/pick auth=manage_library scope=write assurance=false part=core
 POST /api/v1/downloads/pause-all auth=manage_library scope=write assurance=false part=core
+POST /api/v1/downloads/refresh auth=signed_in scope=write assurance=false part=core
 POST /api/v1/downloads/resume-all auth=manage_library scope=write assurance=false part=core
 POST /api/v1/downloads/{id}/cancel-removal auth=manage_library scope=write assurance=false part=core
 POST /api/v1/downloads/{id}/import auth=manage_library scope=write assurance=false part=core
@@ -593,9 +594,9 @@ POST /api/v1/plugin-hooks/sections auth=owner scope=admin assurance=false part=c
 POST /api/v1/plugin-hooks/stream auth=owner scope=admin assurance=false part=core
 POST /api/v1/plugin-hooks/subtitles auth=owner scope=admin assurance=false part=core
 POST /api/v1/plugin-hooks/tools auth=owner scope=admin assurance=false part=core
-POST /api/v1/plugin-pages/{plugin}/call auth=owner scope=admin assurance=false part=core
-POST /api/v1/plugin-pages/{plugin}/play auth=owner scope=admin assurance=false part=core
-POST /api/v1/plugin-pages/{plugin}/{page}/open auth=owner scope=admin assurance=false part=core
+POST /api/v1/plugin-pages/{plugin}/call auth=signed_in scope=admin assurance=false part=core
+POST /api/v1/plugin-pages/{plugin}/play auth=signed_in scope=admin assurance=false part=core
+POST /api/v1/plugin-pages/{plugin}/{page}/open auth=signed_in scope=admin assurance=false part=core
 POST /api/v1/plugins/refresh auth=owner scope=admin assurance=false part=core
 POST /api/v1/plugins/{id}/approve auth=owner scope=admin assurance=false part=core
 POST /api/v1/plugins/{id}/dev-install auth=owner scope=admin assurance=false part=core
@@ -738,6 +739,7 @@ PUT /api/v1/plugins/dev-mode auth=owner scope=admin assurance=false part=core
 PUT /api/v1/plugins/file-lock auth=owner scope=admin assurance=false part=core
 PUT /api/v1/plugins/net-lock auth=owner scope=admin assurance=false part=core
 PUT /api/v1/plugins/{id}/owner-hosts auth=owner scope=admin assurance=false part=core
+PUT /api/v1/plugins/{id}/pages/{page} auth=owner scope=admin assurance=false part=core
 PUT /api/v1/plugins/{id}/settings auth=owner scope=admin assurance=false part=core
 PUT /api/v1/plugins/{id}/test-versions auth=owner scope=admin assurance=false part=core
 PUT /api/v1/schedules/{kind} auth=settings scope=write assurance=false part=core

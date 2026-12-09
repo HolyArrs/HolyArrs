@@ -581,6 +581,9 @@ type DownloaderSettings struct {
 	// AutoAdd is downloads_auto_add: a sure match of an outside item whose
 	// title is not in the Library adds it (no search). Off by default.
 	AutoAdd *bool `json:"downloads_auto_add,omitempty"`
+	// AutoImport is downloads_auto_import: a finished, matched outside torrent
+	// in a HolyArrs category is imported. Off by default.
+	AutoImport *bool `json:"downloads_auto_import,omitempty"`
 	// The dead or crawling torrent rule, 0 for off (the default). Left out of
 	// a save, each stays as it is.
 	DeadMetadataMinutes *float64 `json:"dead_metadata_minutes,omitempty"`
@@ -589,6 +592,9 @@ type DownloaderSettings struct {
 	// FailedNothingPasses: "ask" (default) or "wait" when a failed download
 	// leaves nothing else that passes. Left out of a save, it stays as it is.
 	FailedNothingPasses *string `json:"failed_nothing_passes,omitempty"`
+	// AutoDownloads off stops HolyArrs choosing any Release on its own. On by
+	// default; left out of a save, it stays as it is.
+	AutoDownloads *bool `json:"auto_downloads,omitempty"`
 }
 
 func (a *Web) readDownloaderSettings(ctx context.Context) (DownloaderSettings, error) {
@@ -628,12 +634,18 @@ func (a *Web) readDownloaderSettings(ctx context.Context) (DownloaderSettings, e
 			st.TryNextDownloader = v != "false"
 		case "what_to_pick/" + sources.SettingFailedNothingPasses:
 			st.FailedNothingPasses = &v
+		case "what_to_pick/" + sources.SettingAutoDownloads:
+			on := v != "false"
+			st.AutoDownloads = &on
 		case "links/" + SettingSABOutside:
 			on := v != "false"
 			st.SABOutside = &on
 		case "links/" + settingAutoAdd:
 			on := v == "true"
 			st.AutoAdd = &on
+		case "links/" + settingAutoImport:
+			on := v == "true"
+			st.AutoImport = &on
 		case "links/" + SettingDeadMetadata:
 			st.DeadMetadataMinutes = &n
 		case "links/" + SettingCrawlKBps:
@@ -648,6 +660,10 @@ func (a *Web) readDownloaderSettings(ctx context.Context) (DownloaderSettings, e
 		off := false
 		st.AutoAdd = &off
 	}
+	if st.AutoImport == nil {
+		off := false
+		st.AutoImport = &off
+	}
 	for _, p := range []**float64{&st.DeadMetadataMinutes, &st.CrawlKBps, &st.CrawlHours} {
 		if *p == nil {
 			*p = new(float64)
@@ -656,6 +672,10 @@ func (a *Web) readDownloaderSettings(ctx context.Context) (DownloaderSettings, e
 	if st.FailedNothingPasses == nil || *st.FailedNothingPasses != "wait" {
 		ask := "ask"
 		st.FailedNothingPasses = &ask
+	}
+	if st.AutoDownloads == nil {
+		on := true
+		st.AutoDownloads = &on
 	}
 	if st.SABOutside == nil {
 		on := true // shown by default
@@ -719,8 +739,14 @@ func (a *Web) putDownloaderSettings(w http.ResponseWriter, r *http.Request) {
 	if in.FailedNothingPasses != nil {
 		vals = append(vals, struct{ grp, key, value string }{"what_to_pick", sources.SettingFailedNothingPasses, *in.FailedNothingPasses})
 	}
+	if in.AutoDownloads != nil {
+		vals = append(vals, struct{ grp, key, value string }{"what_to_pick", sources.SettingAutoDownloads, strconv.FormatBool(*in.AutoDownloads)})
+	}
 	if in.AutoAdd != nil {
 		vals = append(vals, struct{ grp, key, value string }{"links", settingAutoAdd, strconv.FormatBool(*in.AutoAdd)})
+	}
+	if in.AutoImport != nil {
+		vals = append(vals, struct{ grp, key, value string }{"links", settingAutoImport, strconv.FormatBool(*in.AutoImport)})
 	}
 	for _, f := range []struct {
 		key string

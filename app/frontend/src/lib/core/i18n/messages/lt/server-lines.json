@@ -497,6 +497,12 @@
 	"server.metadata.war-politics": "Karas ir politika",
 	"server.metadata.whodunit": "Detektyvai (whodunit)",
 	"server.metadata.witty": "Sąmojingi",
+	"server.migrate.bazarr-does-not-search-subtitles-for": "Bazarr jiems subtitrų neieško",
+	"server.migrate.no-subtitle-search-for-movies": "be subtitrų paieškos filmams",
+	"server.migrate.no-subtitle-search-for-shows": "be subtitrų paieškos serialams",
+	"server.migrate.subtitle-search-is-already-off-for": "subtitrų paieška jiems jau išjungta",
+	"server.migrate.subtitle-search-is-back-as-it": "subtitrų paieška vėl kaip anksčiau",
+	"server.migrate.subtitle-search-off": "Subtitrų paieška išjungta",
 	"server.migrate.on-titles": "{k} (kūrinių: {k2})",
 	"server.migrate.into-added-paused-every-hours": "{kind} {norm} į {lib}; pridėta pristabdyta ({was}), kas {synceveryhours} val.",
 	"server.migrate.the-availability-delay-days-is-set": "{kind}: pasiekiamumo vėlavimas ({delay} d.) nustatytas kiekvienam importuotam filmui; šio serverio numatytasis naujiems filmams nesikeičia",
@@ -2512,5 +2518,13 @@
 	"server.library.deleted-for-good": "{path} ištrinta visam laikui",
 	"server.library.send-kind-movie-show-or-music": "siųskite ?kind=movie, show arba music",
 	"server.library.this-version-s-file-is-back": "šios Versijos failas vėl yra diske; pirmiausia iš naujo nuskaitykite pavadinimą",
-	"server.library.version-library-folder-unread": "šios Versijos bibliotekos aplanko nepavyksta perskaityti arba jis tuščias; patikrinkite, ar jo diskas prijungtas"
+	"server.library.version-library-folder-unread": "šios Versijos bibliotekos aplanko nepavyksta perskaityti arba jis tuščias; patikrinkite, ar jo diskas prijungtas",
+	"server.plugins.send-for-owner-or-for-everyone": "siųsk {\"for\": \"owner\"} arba {\"for\": \"everyone\", \"kids\": true}",
+	"server.accounts.removed-s-app-sign-in-on": "{name} pašalino {name2} prisijungimą prie programėlės įrenginyje {device}",
+	"server.accounts.removed-the-app-sign-in-on": "{name} pašalino prisijungimą prie programėlės įrenginyje {device}",
+	"server.accounts.signed-in-the-app-on": "{name} prisijungė prie programėlės įrenginyje {device}",
+	"server.accounts.no-such-app-sign-in": "tokio prisijungimo prie programėlės nėra",
+	"server.accounts.send-device-living-room-tv": "siųsk {\"device\": \"Svetainės televizorius\"}",
+	"server.accounts.sign-in-with-your-password-on": "pirmiausia prisijunk slaptažodžiu šiame įrenginyje, tada paprašyk prisijungimo prie programėlės",
+	"server.accounts.you-have-app-sign-ins-remove": "turi {appmax} prisijungimų prie programėlės; pašalink vieną skiltyje Mano paskyra"
 }

@@ -497,6 +497,12 @@
 	"server.metadata.war-politics": "Digmaan at Politika",
 	"server.metadata.whodunit": "Whodunit",
 	"server.metadata.witty": "Matalino at nakakatawa",
+	"server.migrate.bazarr-does-not-search-subtitles-for": "Hindi naghahanap ang Bazarr ng subtitle para sa mga ito",
+	"server.migrate.no-subtitle-search-for-movies": "walang paghahanap ng subtitle para sa mga pelikula",
+	"server.migrate.no-subtitle-search-for-shows": "walang paghahanap ng subtitle para sa mga show",
+	"server.migrate.subtitle-search-is-already-off-for": "naka-off na ang paghahanap ng subtitle para sa mga ito",
+	"server.migrate.subtitle-search-is-back-as-it": "bumalik na sa dati ang paghahanap ng subtitle",
+	"server.migrate.subtitle-search-off": "Naka-off ang paghahanap ng subtitle",
 	"server.migrate.on-titles": "{k} (sa {k2} title)",
 	"server.migrate.into-added-paused-every-hours": "{kind} {norm} papunta sa {lib}; idinagdag nang naka-pause ({was}), kada {synceveryhours} oras",
 	"server.migrate.the-availability-delay-days-is-set": "{kind}: itinatakda sa bawat na-import na pelikula ang pagkaantala sa availability ({delay} araw); nananatili ang default ng server na ito para sa mga bagong pelikula",
@@ -2512,5 +2518,13 @@
 	"server.library.deleted-for-good": "Tuluyang binura ang {path}",
 	"server.library.send-kind-movie-show-or-music": "ipadala ang ?kind=movie, show o music",
 	"server.library.this-version-s-file-is-back": "nasa disk na ulit ang file ng Bersyong ito; i-scan muna ulit ang pamagat",
-	"server.library.version-library-folder-unread": "hindi mabasa o walang laman ang folder ng library ng Bersyong ito; tiyaking nakakonekta ang drive nito"
+	"server.library.version-library-folder-unread": "hindi mabasa o walang laman ang folder ng library ng Bersyong ito; tiyaking nakakonekta ang drive nito",
+	"server.plugins.send-for-owner-or-for-everyone": "ipadala {\"for\": \"owner\"} o {\"for\": \"everyone\", \"kids\": true}",
+	"server.accounts.removed-s-app-sign-in-on": "Inalis ni {name} ang app sign-in ni {name2} sa {device}",
+	"server.accounts.removed-the-app-sign-in-on": "Inalis ni {name} ang app sign-in sa {device}",
+	"server.accounts.signed-in-the-app-on": "Nag-sign in si {name} sa app sa {device}",
+	"server.accounts.no-such-app-sign-in": "walang ganoong app sign-in",
+	"server.accounts.send-device-living-room-tv": "magpadala ng {\"device\": \"TV sa sala\"}",
+	"server.accounts.sign-in-with-your-password-on": "mag-sign in muna gamit ang iyong password sa device na ito, saka humiling ng app sign-in",
+	"server.accounts.you-have-app-sign-ins-remove": "may {appmax} app sign-in ka; mag-alis ng isa sa Aking account"
 }

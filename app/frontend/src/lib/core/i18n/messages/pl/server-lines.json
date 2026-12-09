@@ -497,6 +497,12 @@
 	"server.metadata.war-politics": "Wojna i polityka",
 	"server.metadata.whodunit": "Kryminał zagadkowy",
 	"server.metadata.witty": "Błyskotliwe",
+	"server.migrate.bazarr-does-not-search-subtitles-for": "Bazarr nie szuka dla nich napisów",
+	"server.migrate.no-subtitle-search-for-movies": "bez wyszukiwania napisów do filmów",
+	"server.migrate.no-subtitle-search-for-shows": "bez wyszukiwania napisów do seriali",
+	"server.migrate.subtitle-search-is-already-off-for": "wyszukiwanie napisów jest już dla nich wyłączone",
+	"server.migrate.subtitle-search-is-back-as-it": "wyszukiwanie napisów wróciło do poprzedniego stanu",
+	"server.migrate.subtitle-search-off": "Wyszukiwanie napisów wyłączone",
 	"server.migrate.on-titles": "{k} (w tytułach: {k2})",
 	"server.migrate.into-added-paused-every-hours": "{kind} {norm} do {lib}; dodano wstrzymane ({was}), co {synceveryhours} godz.",
 	"server.migrate.the-availability-delay-days-is-set": "{kind}: opóźnienie dostępności ({delay} dni) jest ustawione dla każdego przeniesionego filmu; domyślna wartość tego serwera dla nowych filmów zostaje bez zmian",
@@ -2512,5 +2518,13 @@
 	"server.library.deleted-for-good": "{path} usunięto na zawsze",
 	"server.library.send-kind-movie-show-or-music": "wyślij ?kind=movie, show lub music",
 	"server.library.this-version-s-file-is-back": "plik tej Odmiany znów jest na dysku; najpierw przeskanuj tytuł ponownie",
-	"server.library.version-library-folder-unread": "nie można odczytać folderu biblioteki tej Odmiany albo jest on pusty; sprawdź, czy jego dysk jest podłączony"
+	"server.library.version-library-folder-unread": "nie można odczytać folderu biblioteki tej Odmiany albo jest on pusty; sprawdź, czy jego dysk jest podłączony",
+	"server.plugins.send-for-owner-or-for-everyone": "wyślij {\"for\": \"owner\"} lub {\"for\": \"everyone\", \"kids\": true}",
+	"server.accounts.removed-s-app-sign-in-on": "{name} usunął logowanie do aplikacji użytkownika {name2} na urządzeniu {device}",
+	"server.accounts.removed-the-app-sign-in-on": "{name} usunął logowanie do aplikacji na urządzeniu {device}",
+	"server.accounts.signed-in-the-app-on": "{name} zalogował się do aplikacji na urządzeniu {device}",
+	"server.accounts.no-such-app-sign-in": "nie ma takiego logowania do aplikacji",
+	"server.accounts.send-device-living-room-tv": "wyślij {\"device\": \"Telewizor w salonie\"}",
+	"server.accounts.sign-in-with-your-password-on": "najpierw zaloguj się hasłem na tym urządzeniu, a potem poproś o logowanie do aplikacji",
+	"server.accounts.you-have-app-sign-ins-remove": "masz {appmax} logowań do aplikacji; usuń jedno w sekcji Moje konto"
 }

@@ -497,6 +497,12 @@
 	"server.metadata.war-politics": "Savaş ve Siyaset",
 	"server.metadata.whodunit": "Cinayet gizemi",
 	"server.metadata.witty": "Esprili",
+	"server.migrate.bazarr-does-not-search-subtitles-for": "Bazarr bunlar için altyazı aramıyor",
+	"server.migrate.no-subtitle-search-for-movies": "filmler için altyazı araması yok",
+	"server.migrate.no-subtitle-search-for-shows": "diziler için altyazı araması yok",
+	"server.migrate.subtitle-search-is-already-off-for": "bunlar için altyazı araması zaten kapalı",
+	"server.migrate.subtitle-search-is-back-as-it": "altyazı araması eski haline döndü",
+	"server.migrate.subtitle-search-off": "Altyazı araması kapalı",
 	"server.migrate.on-titles": "{k} ({k2} başlıkta)",
 	"server.migrate.into-added-paused-every-hours": "{kind} {norm}, {lib} içine; duraklatılmış eklendi ({was}), {synceveryhours} saatte bir",
 	"server.migrate.the-availability-delay-days-is-set": "{kind}: erişilebilirlik gecikmesi ({delay} gün) içe aktarılan her filme ayarlandı; bu sunucunun yeni filmler için varsayılanı olduğu gibi kalır",
@@ -2512,5 +2518,13 @@
 	"server.library.deleted-for-good": "{path} kalıcı olarak silindi",
 	"server.library.send-kind-movie-show-or-music": "?kind=movie, show veya music gönderin",
 	"server.library.this-version-s-file-is-back": "bu versiyonun dosyası yeniden diskte; önce başlığı tekrar tarayın",
-	"server.library.version-library-folder-unread": "bu versiyonun kitaplık klasörü okunamıyor veya boş; sürücüsünün bağlı olduğunu kontrol edin"
+	"server.library.version-library-folder-unread": "bu versiyonun kitaplık klasörü okunamıyor veya boş; sürücüsünün bağlı olduğunu kontrol edin",
+	"server.plugins.send-for-owner-or-for-everyone": "gönder {\"for\": \"owner\"} veya {\"for\": \"everyone\", \"kids\": true}",
+	"server.accounts.removed-s-app-sign-in-on": "{name}, {device} cihazındaki {name2} kişisinin uygulama girişini kaldırdı",
+	"server.accounts.removed-the-app-sign-in-on": "{name}, {device} cihazındaki uygulama girişini kaldırdı",
+	"server.accounts.signed-in-the-app-on": "{name}, {device} cihazında uygulamada oturum açtı",
+	"server.accounts.no-such-app-sign-in": "böyle bir uygulama girişi yok",
+	"server.accounts.send-device-living-room-tv": "şunu gönder: {\"device\": \"Oturma odası TV'si\"}",
+	"server.accounts.sign-in-with-your-password-on": "önce bu cihazda parolanla oturum aç, sonra bir uygulama girişi iste",
+	"server.accounts.you-have-app-sign-ins-remove": "{appmax} uygulama girişin var; Hesabım bölümünden birini kaldır"
 }

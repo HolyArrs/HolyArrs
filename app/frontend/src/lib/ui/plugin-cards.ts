@@ -19,6 +19,16 @@ export interface PluginPageEntry {
 	plugin: string;
 	id: string;
 	title: string;
+	/** Who besides the owner may open it (told to the owner only). */
+	for?: 'admins' | 'everyone';
+	kids?: boolean;
+}
+
+/** The owner's four choices for a page, as one value. */
+export type PageAudience = 'owner' | 'admins' | 'everyone' | 'kids';
+export function pageAudience(p: Pick<PluginPageEntry, 'for' | 'kids'>): PageAudience {
+	if (p.for === 'everyone') return p.kids ? 'kids' : 'everyone';
+	return p.for === 'admins' ? 'admins' : 'owner';
 }
 
 // A row's link: a page inside HolyArrs, or a website the owner approved for the plugin.
@@ -113,4 +123,23 @@ export function playerCall(e: { source: unknown; origin: string; data: unknown }
 		return { id: d.id, op, time: d.time };
 	}
 	return { id: d.id, op };
+}
+
+// One message a page may send to open one of HolyArrs' own pages: {id, open: "/library/412"}.
+export interface OpenCall {
+	id: string | number;
+	/** Undefined when the path is one HolyArrs won't open for a plugin. */
+	path?: string;
+}
+
+// Pages about titles, downloads, requests and plugin pages only: never settings, accounts, sign-in or the
+// approve screens. No query, hash, dots or escapes, so the path can't climb or carry an instruction.
+const openable = /^\/(?:(?:library|downloads|requests|calendar|explore|popular|search)(?:\/[A-Za-z0-9_-]+)*|(?:title|music|people|plugins)(?:\/[A-Za-z0-9_-]+)+)$/;
+
+/** openCall reads an open message from the page's frame (same rules as bridgeCall: only the frame's own window, origin "null"). */
+export function openCall(e: { source: unknown; origin: string; data: unknown }, frame: unknown): OpenCall | null {
+	if (!frame || e.source !== frame || e.origin !== 'null') return null;
+	const d = e.data as { id?: unknown; open?: unknown } | null;
+	if (!d || typeof d !== 'object' || (typeof d.id !== 'string' && typeof d.id !== 'number') || typeof d.open !== 'string') return null;
+	return { id: d.id, path: openable.test(d.open) ? d.open : undefined };
 }

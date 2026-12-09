@@ -402,5 +402,10 @@
 	"plugins.remoteFunnelError": "Tailscale to neatļāva: {error}",
 	"plugins.remoteFunnelUpdate": "Atjauniniet Tailscale spraudni, lai to izmantotu.",
 	"plugins.remoteFunnelAIOff": "MI savienojumi ir izslēgti, tāpēc MI lietotnes vēl nevar savienoties.",
-	"plugins.remoteFunnelAIOn": "Ieslēgt MI savienojumus"
+	"plugins.remoteFunnelAIOn": "Ieslēgt MI savienojumus",
+	"plugins.pageWho": "Kas var atvērt {title}",
+	"plugins.pageForOwner": "Tikai es",
+	"plugins.pageForAdmins": "Administratori",
+	"plugins.pageForEveryone": "Visi pierakstījušies",
+	"plugins.pageForKids": "Visi, arī bērni"
 }

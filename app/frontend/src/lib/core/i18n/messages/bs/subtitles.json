@@ -8,6 +8,8 @@
 	"subtitles.from.default": "zadani jezici",
 	"subtitles.from.episode": "postavljeno za ovu epizodu",
 	"subtitles.from.movie": "postavljeno za ovaj film",
+	"subtitles.from.offMovies": "pretraga je isključena za filmove",
+	"subtitles.from.offShows": "pretraga je isključena za serije",
 	"subtitles.from.show": "postavljeno za ovu seriju",
 	"subtitles.from.version": "postavljeno za ovu verziju",
 	"subtitles.hi.either": "Svejedno",

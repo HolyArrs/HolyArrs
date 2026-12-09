@@ -46,6 +46,7 @@
 	import SegmentedControl from '#lib/ui/SegmentedControl.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import { trackInputModality } from './(frame)/focus.ts';
+	import { pluginPages, type PluginPageEntry } from '#lib/ui/plugin-cards.ts';
 	import { focusField, pluginScope, rememberReturn, searchField } from '#lib/core/search-field.svelte.ts';
 	import AskHost from './(frame)/AskHost.svelte';
 	import { openedAtRoot, openingHere } from './(frame)/opening.ts';
@@ -323,8 +324,19 @@
 	});
 	const unseenAlerts = $derived(bellBadge(openFixes, toasts.unseen()));
 	const hasFailAlert = $derived(bellUrgent(openFixes, toasts.past.some((p) => p.fresh && p.tone === 'fail')));
+	// Plugin pages the owner opened to this person. The owner reaches every page from its plugin's card.
+	let sharedPages = $state<PluginPageEntry[]>([]);
+	$effect(() => {
+		if (session.s.state !== 'signed_in' || session.s.role === 'owner') {
+			sharedPages = [];
+			return;
+		}
+		void pluginPages().then((p) => (sharedPages = p));
+	});
+	const pageHref = (p: PluginPageEntry) => to(`/plugins/${encodeURIComponent(p.plugin)}/${encodeURIComponent(p.id)}`);
 	const accountItems = $derived<MenuItem[]>([
 		{ label: t('frame.layout.account'), icon: 'user', href: to('/account') },
+		...(sharedPages.length ? [{ kind: 'separator' } as MenuItem, { kind: 'heading', label: t('frame.layout.pluginPages') } as MenuItem, ...sharedPages.map((p): MenuItem => ({ label: p.title, icon: 'grid', href: pageHref(p) }))] : []),
 		// Support sits on the Status page, so only accounts that can open Status see it.
 		...(pageAllowed('/health') ? [{ label: t('frame.layout.support'), icon: 'heart' as const, href: to('/health?tab=support') }] : []),
 		{ kind: 'separator' },
@@ -591,6 +603,7 @@
 			<div class="more-sec">
 				<h3>{t('frame.layout.you')}</h3>
 				<ul><li><SidebarItem href={to('/account')} label={t('frame.layout.accountName', { name: session.s.name })} icon="user" current={path === '/account'} onclick={() => (moreOpen = false)} /></li>{#if pageAllowed('/health')}<li><SidebarItem href={to('/health?tab=support')} label={t('frame.layout.support')} icon="heart" current={false} onclick={() => (moreOpen = false)} /></li>{/if}</ul>
+				{#if sharedPages.length}<h3>{t('frame.layout.pluginPages')}</h3><ul data-testid="shared-plugin-pages">{#each sharedPages as p (p.plugin + p.id)}<li><SidebarItem href={pageHref(p)} label={p.title} icon="grid" current={path === `/plugins/${p.plugin}/${p.id}`} onclick={() => (moreOpen = false)} /></li>{/each}</ul>{/if}
 				<div class="more-theme"><SegmentedControl label={t('frame.layout.appearance')} options={themeOptions} bind:value={themeChoice} onchange={(v) => setTheme(v)} /></div>
 				<Button icon="user" full onclick={() => { moreOpen = false; void switchAccount(); }}>{t('frame.layout.switch')}</Button>
 				<Button variant="destructive" icon="signout" full onclick={() => { moreOpen = false; void signOut(); }}>{t('frame.layout.signOut')}</Button>

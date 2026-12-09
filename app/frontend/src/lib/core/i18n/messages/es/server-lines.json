@@ -497,6 +497,12 @@
 	"server.metadata.war-politics": "Guerra y política",
 	"server.metadata.whodunit": "Quién lo hizo",
 	"server.metadata.witty": "Ingenioso",
+	"server.migrate.bazarr-does-not-search-subtitles-for": "Bazarr no busca subtítulos para ellos",
+	"server.migrate.no-subtitle-search-for-movies": "sin búsqueda de subtítulos para películas",
+	"server.migrate.no-subtitle-search-for-shows": "sin búsqueda de subtítulos para series",
+	"server.migrate.subtitle-search-is-already-off-for": "la búsqueda de subtítulos ya está desactivada para ellos",
+	"server.migrate.subtitle-search-is-back-as-it": "la búsqueda de subtítulos vuelve a estar como antes",
+	"server.migrate.subtitle-search-off": "Búsqueda de subtítulos desactivada",
 	"server.migrate.on-titles": "{k} (en {k2} títulos)",
 	"server.migrate.into-added-paused-every-hours": "{kind} {norm} en {lib}; añadido en pausa ({was}), cada {synceveryhours} horas",
 	"server.migrate.the-availability-delay-days-is-set": "{kind}: el retraso de disponibilidad ({delay} días) se define en cada película trasladada; el valor por defecto de este servidor para películas nuevas no cambia",
@@ -2512,5 +2518,13 @@
 	"server.library.deleted-for-good": "{path} se borró para siempre",
 	"server.library.send-kind-movie-show-or-music": "envía ?kind=movie, show o music",
 	"server.library.this-version-s-file-is-back": "el archivo de esta Versión vuelve a estar en el disco; primero vuelve a escanear el título",
-	"server.library.version-library-folder-unread": "la carpeta de biblioteca de esta Versión no se puede leer o está vacía; comprueba que su unidad esté conectada"
+	"server.library.version-library-folder-unread": "la carpeta de biblioteca de esta Versión no se puede leer o está vacía; comprueba que su unidad esté conectada",
+	"server.plugins.send-for-owner-or-for-everyone": "envía {\"for\": \"owner\"} o {\"for\": \"everyone\", \"kids\": true}",
+	"server.accounts.removed-s-app-sign-in-on": "{name} quitó el inicio de sesión de la app de {name2} en {device}",
+	"server.accounts.removed-the-app-sign-in-on": "{name} quitó el inicio de sesión de la app en {device}",
+	"server.accounts.signed-in-the-app-on": "{name} inició sesión en la app en {device}",
+	"server.accounts.no-such-app-sign-in": "no existe ese inicio de sesión de app",
+	"server.accounts.send-device-living-room-tv": "envía {\"device\": \"Tele del salón\"}",
+	"server.accounts.sign-in-with-your-password-on": "primero inicia sesión con tu contraseña en este dispositivo y luego pide un inicio de sesión de app",
+	"server.accounts.you-have-app-sign-ins-remove": "tienes {appmax} inicios de sesión de app; quita uno en Mi cuenta"
 }

@@ -22,6 +22,7 @@
 	import { plainReason } from '../core/plain.ts';
 	import { to } from '../core/paths.ts';
 	import { session } from '../core/session.svelte.ts';
+	import { views } from '../core/views.svelte.ts';
 	import { DUR, EASE } from '../core/transitions.ts';
 	import type { EpisodeView, TitleView } from '../core/types.ts';
 	import BannerArt from './BannerArt.svelte';
@@ -315,13 +316,15 @@
 		if (!jumps.has(railFocus)) railFocus = letters.find((l) => jumps.has(l)) ?? 'A';
 	});
 
-	function titleLink(id: number): string {
+	function titleLink(t: TitleView): string {
 		const url = page.shallow?.url ?? page.url;
-		return to(`/library/${id}?returnTo=${encodeURIComponent(url.pathname + url.search)}`);
+		// Titles opened from the Library start on their Library tab unless the person chose Overview; the tab is always in the link, so the other-pages choice never applies here.
+		const landing = t.kind === 'artist' ? '' : views.get('library.title.open') === 'overview' ? '&tab=overview' : '&tab=library#h-library';
+		return to(`/library/${t.id}?returnTo=${encodeURIComponent(url.pathname + url.search)}${landing}`);
 	}
 	// Where a title opens: artists go to their music page from every view, the rest to the title page.
 	function openLink(t: TitleView): string {
-		return t.kind === 'artist' && t.ids?.musicbrainz ? artistHref(t.ids.musicbrainz) : titleLink(t.id);
+		return t.kind === 'artist' && t.ids?.musicbrainz ? artistHref(t.ids.musicbrainz) : titleLink(t);
 	}
 
 	let foldOpen = $state<number | null>(null);
@@ -480,7 +483,7 @@
 													{#if canManage && !selecting}
 														<IconButton icon="search" size="sm" tipSide="below-end" label={tr('mediafiles.poster.searchFor', { title: t.name })} tabindex={ri === active ? 0 : -1} onclick={() => searchTitles([t.id])} />
 														<IconButton icon="refresh" size="sm" tipSide="below-end" label={tr('mediafiles.list.refresh', { name: t.name })} tabindex={ri === active ? 0 : -1} onclick={() => refreshTitle(t)} />
-														<IconButton icon="tools" size="sm" tipSide="below-end" label={tr('mediafiles.list.edit', { name: t.name })} tabindex={ri === active ? 0 : -1} href={titleLink(t.id)} />
+														<IconButton icon="tools" size="sm" tipSide="below-end" label={tr('mediafiles.list.edit', { name: t.name })} tabindex={ri === active ? 0 : -1} href={titleLink(t)} />
 													{/if}
 												</span>
 											{:else}
@@ -529,7 +532,7 @@
 												{#if canManage && !selecting}
 													<IconButton icon="search" size="sm" tipSide="below-end" label={tr('mediafiles.poster.searchFor', { title: t.name })} tabindex={ri === active ? 0 : -1} onclick={() => searchTitles([t.id])} />
 													<IconButton icon="refresh" size="sm" tipSide="below-end" label={tr('mediafiles.list.refresh', { name: t.name })} tabindex={ri === active ? 0 : -1} onclick={() => refreshTitle(t)} />
-													<IconButton icon="tools" size="sm" tipSide="below-end" label={tr('mediafiles.list.edit', { name: t.name })} tabindex={ri === active ? 0 : -1} href={titleLink(t.id)} />
+													<IconButton icon="tools" size="sm" tipSide="below-end" label={tr('mediafiles.list.edit', { name: t.name })} tabindex={ri === active ? 0 : -1} href={titleLink(t)} />
 												{/if}
 											</span>
 											{#if kind === 'all' || phone}<span class="sr-only">{progressText(t)}</span>{/if}
@@ -567,7 +570,7 @@
 											{#if foldOpen === t.id}
 												<div id="missing-{t.id}" class="fold-body" data-testid="missing-episodes" in:grow out:shrink>
 													{#if eps === 'loading' || eps === undefined}<Skeleton lines={2} />
-													{:else if eps === 'error'}<p class="fold-note">{tr('mediafiles.list.episodesFailed')} <a href={titleLink(t.id)}>{tr('mediafiles.list.openName', { name: t.name })}</a></p>
+													{:else if eps === 'error'}<p class="fold-note">{tr('mediafiles.list.episodesFailed')} <a href={titleLink(t)}>{tr('mediafiles.list.openName', { name: t.name })}</a></p>
 													{:else if eps.length === 0}<p class="fold-note">{tr('mediafiles.list.nothingMissing')}</p>
 													{:else}
 														<ul>
