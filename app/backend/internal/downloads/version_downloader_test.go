@@ -56,7 +56,7 @@ func TestGrabDoesNotFallBackWhenTheVersionsDownloaderIsResting(t *testing.T) {
 	}
 }
 
-func TestSourcesDownloaderTakesPrecedenceOverVersionsDownloader(t *testing.T) {
+func TestVersionsDownloaderTakesPrecedenceOverSourcesDownloader(t *testing.T) {
 	w, m := setup(t)
 	lab := w.downloader(t, 1)
 	sourcePinned := w.addDownloader(t, &domain.Downloader{Name: "Source qBittorrent", Adapter: "qbittorrent", Protocol: "torrent", URL: lab.URL, Priority: 40, AllowLocal: true})
@@ -68,7 +68,7 @@ func TestSourcesDownloaderTakesPrecedenceOverVersionsDownloader(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got := w.download(t, id).DownloaderID; got != sourcePinned {
-		t.Fatalf("sent to Downloader %d, want Source's Downloader %d", got, sourcePinned)
+	if got := w.download(t, id).DownloaderID; got != versionPinned {
+		t.Fatalf("sent to Downloader %d, want Version's Downloader %d", got, versionPinned)
 	}
 }

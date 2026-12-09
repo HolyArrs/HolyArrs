@@ -229,14 +229,13 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 				return 0, err
 			}
 			fit := mediafiles.Downloaders(all, titleTags, func(d domain.Downloader) []string { return d.Tags })
-			// A Source tied to one Downloader sends there whatever the tags, and
-			// never on to another when that one is down.
-			// A Source pin is the strongest routing rule. Otherwise a Version may
-			// choose its own Downloader, ahead of the normal title-tag selection.
-			if own := sourceDownloader(ctx, db, rel, all); own != nil {
+			// A Version's explicit route wins first, so it can separate copies
+			// even when they use the same Source. A Source pin remains the next
+			// choice; otherwise title tags and Downloader priority apply.
+			if own := versionDownloader(ctx, db, sl.VersionID, all); own != nil {
 				fit = []domain.Downloader{*own}
 				tryOne = true
-			} else if own := versionDownloader(ctx, db, sl.VersionID, all); own != nil {
+			} else if own := sourceDownloader(ctx, db, rel, all); own != nil {
 				fit = []domain.Downloader{*own}
 				tryOne = true
 			}

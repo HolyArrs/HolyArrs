@@ -48,6 +48,6 @@
 	"movies.versions.downloader": "Download with",
 	"movies.versions.downloaderAutomatic": "Automatic (use normal routing)",
 	"movies.versions.downloaderFor": "Download routing for {label}",
-	"movies.versions.downloaderHint": "Use this torrent downloader for this Version. A Source-specific downloader assignment takes priority.",
+	"movies.versions.downloaderHint": "Use this torrent downloader for this Version. This choice takes priority over a Source-specific downloader assignment.",
 	"movies.versions.routingSaved": "Version download routing saved."
 }
