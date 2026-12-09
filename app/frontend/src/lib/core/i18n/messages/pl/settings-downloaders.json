@@ -105,6 +105,8 @@
 	"settings.downloaders.failedWait": "Czekaj dalej",
 	"settings.downloaders.autoAdd": "Dodawaj dopasowane tytuły do Biblioteki",
 	"settings.downloaders.autoAddHint": "Pewne dopasowania, które już są w Downloaderze, są dodawane bez wyszukiwania",
+	"settings.downloaders.autoImport": "Automatycznie importuj dopasowane zewnętrzne pobrania",
+	"settings.downloaders.autoImportHint": "Ukończone torrenty w kategorii HolyArrs pasujące do tytułu w Bibliotece są importowane. Posiadane kopie nie są zastępowane",
 	"settings.downloaders.sabOutside": "Pokazuj zadania Usenet wysłane przez inne aplikacje",
 	"settings.downloaders.sabOutsideHint": "Zadania z innych kategorii współdzielonego SABnzbd lub NZBGet są widoczne w Pobraniach tylko do odczytu. HolyArrs nigdy ich nie dopasowuje.",
 	"settings.downloaders.whenRemove": "Gdy usuwasz pobieranie",

@@ -295,6 +295,10 @@
 	"accounts.account.signsOut": "Извежда другите ви устройства.",
 	"accounts.account.keepsWorking": "Входът ви чрез {method} продължава да работи.",
 	"accounts.account.preferences": "Предпочитания",
+	"accounts.account.titleOpening": "Заглавията от библиотеката се отварят на",
+	"accounts.account.titleOpeningHint": "Когато отворите филм или сериал от библиотеката си",
+	"accounts.account.titleOpeningOther": "Другите заглавия се отварят на",
+	"accounts.account.titleOpeningOtherHint": "Когато отворите филм или сериал от друга страница",
 	"accounts.account.trailers": "Трейлъри",
 	"accounts.account.trailersHint": "„Автоматично“ съобразява намаленото движение и спестяването на данни",
 	"accounts.account.trailersMinimal": "Изключено в минималния изглед",
@@ -441,5 +445,12 @@
 	"accounts.language.retry": "Опитай отново",
 	"accounts.language.dismiss": "Затвори",
 	"accounts.account.watchAdd": "Добавяй заявеното от мен в списъка ми за гледане в Plex",
-	"accounts.account.watchAddHint": "Премахва се отново, ако заявката бъде отказана или оттеглена."
+	"accounts.account.watchAddHint": "Премахва се отново, ако заявката бъде отказана или оттеглена.",
+	"accounts.appTokens.title": "Приложения за телефон и телевизор",
+	"accounts.appTokens.notUsed": "Още не е използвано",
+	"accounts.appTokens.ends": "Изтича {when}, ако не се използва",
+	"accounts.appTokens.remove": "Премахни",
+	"accounts.appTokens.removeLabel": "Премахни входа на приложението на {device}",
+	"accounts.appTokens.removed": "{device} е отписан",
+	"accounts.appTokens.failed": "Входът на приложението не можа да бъде премахнат"
 }

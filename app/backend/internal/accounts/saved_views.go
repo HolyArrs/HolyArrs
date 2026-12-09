@@ -24,6 +24,8 @@ const viewValueMax = 256
 // page's view and sort, and whether a person who joined has closed the
 // Home welcome.
 var viewNames = map[string]bool{
+	"library.title.open":  true,
+	"title.open":          true,
 	"library.view.all":    true,
 	"library.view.movie":  true,
 	"library.view.show":   true,

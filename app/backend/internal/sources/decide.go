@@ -38,12 +38,13 @@ var pickStates = []mediafiles.SlotState{mediafiles.SlotSearching, mediafiles.Slo
 
 // slotCtx is a Slot with the Version, Item, Title and pick rules it is judged against, and the copy it holds now.
 type slotCtx struct {
-	sl  mediafiles.Slot
-	ver mediafiles.Version
-	it  mediafiles.Item
-	ti  mediafiles.Title
-	pr  mediafiles.PickRules
-	cur *mediafiles.Current
+	sl      mediafiles.Slot
+	ver     mediafiles.Version
+	it      mediafiles.Item
+	ti      mediafiles.Title
+	pr      mediafiles.PickRules
+	cur     *mediafiles.Current
+	hasFile bool
 	// listing is a search that only lists Releases for a person to pick from.
 	listing bool
 	// from is how the Slot's copy picks its Sources; a feed sets it.
@@ -72,7 +73,7 @@ func (s *Searcher) loadSlot(ctx context.Context, slotID int64) (slotCtx, error) 
 		return c, err
 	}
 
-	c.cur = currentOf(ctx, db, c.ti, c.sl, c.pr)
+	c.cur, c.hasFile = currentOfFile(ctx, db, c.ti, c.sl, c.pr)
 	return c, nil
 }
 
@@ -512,6 +513,10 @@ func passOverHeldTx(tx *sql.Tx, slotID, keep int64, by domain.Actor) error {
 
 // restState returns the state a Slot goes back to when it stays unsettled.
 func restState(c slotCtx, from mediafiles.SlotState) mediafiles.SlotState {
+	return restSlotState(from, c.hasFile)
+}
+
+func restSlotState(from mediafiles.SlotState, hasFile bool) mediafiles.SlotState {
 	switch {
 	case from == mediafiles.SlotNotOutYet:
 		return mediafiles.SlotNotOutYet
@@ -519,10 +524,11 @@ func restState(c slotCtx, from mediafiles.SlotState) mediafiles.SlotState {
 	// in the library, so automatic searches still do not take it up.
 	case from == mediafiles.SlotInLibrary:
 		return mediafiles.SlotInLibrary
-	case c.cur != nil || from == mediafiles.SlotBetterWanted:
+	case hasFile || from == mediafiles.SlotBetterWanted:
 		return mediafiles.SlotBetterWanted
+	default:
+		return mediafiles.SlotWanted
 	}
-	return mediafiles.SlotWanted
 }
 
 // addEvent writes an event and publishes it. A failed write is not published.

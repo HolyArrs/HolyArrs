@@ -105,6 +105,8 @@
 	"settings.downloaders.failedWait": "להמשיך לחכות",
 	"settings.downloaders.autoAdd": "הוספת כותרים שהותאמו לספרייה שלך",
 	"settings.downloaders.autoAddHint": "התאמות ודאיות שכבר במוריד נוספות בלי חיפוש",
+	"settings.downloaders.autoImport": "ייבוא אוטומטי של הורדות חיצוניות שהותאמו",
+	"settings.downloaders.autoImportHint": "טורנטים שהסתיימו בקטגוריה של HolyArrs ומתאימים לכותר בספרייה מיובאים. עותקים שכבר יש לך לא מוחלפים",
 	"settings.downloaders.sabOutside": "הצגת משימות Usenet שאפליקציות אחרות שלחו",
 	"settings.downloaders.sabOutsideHint": "משימות בקטגוריות אחרות של SABnzbd או NZBGet משותף מופיעות בהורדות, לקריאה בלבד. HolyArrs אף פעם לא מתאים אותן.",
 	"settings.downloaders.whenRemove": "כשאתה מסיר הורדה",

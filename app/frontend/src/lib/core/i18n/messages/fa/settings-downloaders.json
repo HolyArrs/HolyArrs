@@ -105,6 +105,8 @@
 	"settings.downloaders.failedWait": "همچنان صبر کن",
 	"settings.downloaders.autoAdd": "افزودن عنوان‌های مطابق به کتابخانه‌ات",
 	"settings.downloaders.autoAddHint": "تطابق‌های مطمئن که از قبل در یک دانلودر هستند بدون جستجو اضافه می‌شوند",
+	"settings.downloaders.autoImport": "درون‌ریزی خودکار دانلودهای بیرونی مطابق",
+	"settings.downloaders.autoImportHint": "تورنت‌های تمام‌شده در دستهٔ HolyArrs که با عنوانی در کتابخانه‌ات مطابق‌اند درون‌ریزی می‌شوند. نسخه‌هایی که داری جایگزین نمی‌شوند",
 	"settings.downloaders.sabOutside": "نمایش کارهای Usenet که برنامه‌های دیگر فرستاده‌اند",
 	"settings.downloaders.sabOutsideHint": "کارهای دسته‌بندی‌های دیگر در SABnzbd یا NZBGet مشترک فقط‌خواندنی در دانلودها نشان داده می‌شوند. HolyArrs هرگز با آن‌ها تطبیق نمی‌دهد.",
 	"settings.downloaders.whenRemove": "وقتی دانلودی را حذف می‌کنی",

@@ -105,6 +105,8 @@
 	"settings.downloaders.failedWait": "Weiter warten",
 	"settings.downloaders.autoAdd": "Gefundene Titel zu deiner Bibliothek hinzufügen",
 	"settings.downloaders.autoAddHint": "Sichere Treffer, die schon in einem Downloader sind, werden ohne Suche hinzugefügt",
+	"settings.downloaders.autoImport": "Passende externe Downloads automatisch importieren",
+	"settings.downloaders.autoImportHint": "Fertige Torrents in einer HolyArrs-Kategorie, die zu einem Titel deiner Bibliothek passen, werden importiert. Vorhandene Kopien werden nicht ersetzt",
 	"settings.downloaders.sabOutside": "Usenet-Jobs anderer Apps anzeigen",
 	"settings.downloaders.sabOutsideHint": "Jobs aus anderen Kategorien eines geteilten SABnzbd oder NZBGet erscheinen unter Downloads, nur zum Ansehen. HolyArrs ordnet sie nie zu.",
 	"settings.downloaders.whenRemove": "Wenn du einen Download entfernst",

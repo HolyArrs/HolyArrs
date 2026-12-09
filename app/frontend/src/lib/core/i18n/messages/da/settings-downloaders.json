@@ -105,6 +105,8 @@
 	"settings.downloaders.failedWait": "Vent videre",
 	"settings.downloaders.autoAdd": "Føj matchede titler til dit Bibliotek",
 	"settings.downloaders.autoAddHint": "Sikre match, der allerede er i en Downloader, tilføjes uden søgning",
+	"settings.downloaders.autoImport": "Importér automatisk matchede eksterne downloads",
+	"settings.downloaders.autoImportHint": "Færdige torrents i en HolyArrs-kategori, der matcher en titel i dit Bibliotek, importeres. Kopier, du allerede har, erstattes ikke",
 	"settings.downloaders.sabOutside": "Vis Usenet-job, som andre apps har sendt",
 	"settings.downloaders.sabOutsideHint": "Job i andre kategorier i en delt SABnzbd eller NZBGet vises under Downloads, skrivebeskyttet. HolyArrs matcher dem aldrig.",
 	"settings.downloaders.whenRemove": "Når du fjerner en download",

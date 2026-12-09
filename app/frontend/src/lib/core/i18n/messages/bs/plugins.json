@@ -402,5 +402,10 @@
 	"plugins.remoteFunnelError": "Tailscale to nije dozvolio: {error}",
 	"plugins.remoteFunnelUpdate": "Ažuriraj Tailscale dodatak da bi ovo koristio.",
 	"plugins.remoteFunnelAIOff": "AI veze su isključene, pa se AI aplikacije još ne mogu povezati.",
-	"plugins.remoteFunnelAIOn": "Uključi AI veze"
+	"plugins.remoteFunnelAIOn": "Uključi AI veze",
+	"plugins.pageWho": "Ko može otvoriti {title}",
+	"plugins.pageForOwner": "Samo ja",
+	"plugins.pageForAdmins": "Administratori",
+	"plugins.pageForEveryone": "Svi prijavljeni",
+	"plugins.pageForKids": "Svi, i djeca"
 }

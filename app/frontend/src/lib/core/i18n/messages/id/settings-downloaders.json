@@ -105,6 +105,8 @@
 	"settings.downloaders.failedWait": "Tetap menunggu",
 	"settings.downloaders.autoAdd": "Tambahkan judul yang cocok ke Pustakamu",
 	"settings.downloaders.autoAddHint": "Kecocokan pasti yang sudah ada di Pengunduh ditambahkan tanpa pencarian",
+	"settings.downloaders.autoImport": "Impor otomatis unduhan luar yang cocok",
+	"settings.downloaders.autoImportHint": "Torrent selesai dalam kategori HolyArrs yang cocok dengan judul di Pustakamu akan diimpor. Salinan yang sudah ada tidak diganti",
 	"settings.downloaders.sabOutside": "Tampilkan tugas Usenet yang dikirim aplikasi lain",
 	"settings.downloaders.sabOutsideHint": "Tugas di kategori lain pada SABnzbd atau NZBGet bersama tampil di Unduhan, hanya-baca. HolyArrs tidak pernah mencocokkannya.",
 	"settings.downloaders.whenRemove": "Saat kamu menghapus unduhan",

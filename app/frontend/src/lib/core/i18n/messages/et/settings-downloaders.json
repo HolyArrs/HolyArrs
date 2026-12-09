@@ -105,6 +105,8 @@
 	"settings.downloaders.failedWait": "Oota edasi",
 	"settings.downloaders.autoAdd": "Lisa sobivad pealkirjad oma meediakogusse",
 	"settings.downloaders.autoAddHint": "Kindlad vasted, mis on juba allalaadijas, lisatakse otsimata",
+	"settings.downloaders.autoImport": "Impordi sobivad välised allalaadimised automaatselt",
+	"settings.downloaders.autoImportHint": "HolyArrsi kategoorias valmis torrentid, mis sobivad meediakogu pealkirjaga, imporditakse. Olemasolevaid koopiaid ei asendata",
 	"settings.downloaders.sabOutside": "Näita Usenet-töid, mille saatsid teised rakendused",
 	"settings.downloaders.sabOutsideHint": "Jagatud SABnzbdi või NZBGeti teiste kategooriate tööd kuvatakse allalaadimiste all, ainult lugemiseks. HolyArrs ei sobita neid kunagi.",
 	"settings.downloaders.whenRemove": "Kui eemaldad allalaadimise",

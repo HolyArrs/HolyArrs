@@ -402,5 +402,10 @@
 	"plugins.remoteFunnelError": "Tailscale ei sallinut sitä: {error}",
 	"plugins.remoteFunnelUpdate": "Päivitä Tailscale-laajennus käyttääksesi tätä.",
 	"plugins.remoteFunnelAIOff": "Tekoälyyhteydet ovat pois päältä, joten tekoälysovellukset eivät voi vielä yhdistää.",
-	"plugins.remoteFunnelAIOn": "Ota tekoälyyhteydet käyttöön"
+	"plugins.remoteFunnelAIOn": "Ota tekoälyyhteydet käyttöön",
+	"plugins.pageWho": "Kuka voi avata sivun {title}",
+	"plugins.pageForOwner": "Vain minä",
+	"plugins.pageForAdmins": "Ylläpitäjät",
+	"plugins.pageForEveryone": "Kaikki kirjautuneet",
+	"plugins.pageForKids": "Kaikki, myös lapset"
 }

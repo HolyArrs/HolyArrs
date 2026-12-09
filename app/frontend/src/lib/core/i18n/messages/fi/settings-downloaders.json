@@ -105,6 +105,8 @@
 	"settings.downloaders.failedWait": "Odota edelleen",
 	"settings.downloaders.autoAdd": "Lisää täsmänneet nimikkeet Kirjastoosi",
 	"settings.downloaders.autoAddHint": "Varmat osumat, jotka ovat jo lataajassa, lisätään hakematta",
+	"settings.downloaders.autoImport": "Tuo täsmäävät ulkoiset lataukset automaattisesti",
+	"settings.downloaders.autoImportHint": "HolyArrs-luokan valmiit torrentit, jotka vastaavat Kirjastosi nimikettä, tuodaan. Jo olevia kopioita ei korvata",
 	"settings.downloaders.sabOutside": "Näytä muiden sovellusten lähettämät Usenet-työt",
 	"settings.downloaders.sabOutsideHint": "Jaetun SABnzbd:n tai NZBGetin muiden kategorioiden työt näkyvät Latauksissa vain luku -tilassa. HolyArrs ei koskaan yhdistä niitä.",
 	"settings.downloaders.whenRemove": "Kun poistat latauksen",

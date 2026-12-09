@@ -105,6 +105,8 @@
 	"settings.downloaders.failedWait": "Continua esperant",
 	"settings.downloaders.autoAdd": "Afegeix a la Biblioteca els títols que coincideixen",
 	"settings.downloaders.autoAddHint": "Les coincidències segures que ja són en un Gestor de baixades s'afegeixen sense cercar",
+	"settings.downloaders.autoImport": "Importa automàticament les baixades externes que coincideixen",
+	"settings.downloaders.autoImportHint": "S'importen els torrents acabats d'una categoria de HolyArrs que coincideixen amb un títol de la Biblioteca. Les còpies que ja tens no se substitueixen",
 	"settings.downloaders.sabOutside": "Mostra les tasques d'Usenet enviades per altres apps",
 	"settings.downloaders.sabOutsideHint": "Les tasques d'altres categories d'un SABnzbd o NZBGet compartit es mostren a Baixades, només de lectura. HolyArrs mai les fa coincidir.",
 	"settings.downloaders.whenRemove": "Quan elimines una baixada",

@@ -295,6 +295,10 @@
 	"accounts.account.signsOut": "உங்கள் மற்ற சாதனங்களை வெளியேற்றும்.",
 	"accounts.account.keepsWorking": "உங்கள் {method} உள்நுழைவு தொடர்ந்து வேலை செய்யும்.",
 	"accounts.account.preferences": "விருப்பங்கள்",
+	"accounts.account.titleOpening": "நூலகத் தலைப்புகள் திறக்கும் இடம்",
+	"accounts.account.titleOpeningHint": "உங்கள் நூலகத்திலிருந்து திரைப்படம் அல்லது தொடரைத் திறக்கும்போது",
+	"accounts.account.titleOpeningOther": "பிற தலைப்புகள் திறக்கும் இடம்",
+	"accounts.account.titleOpeningOtherHint": "வேறு எந்தப் பக்கத்திலிருந்தும் திரைப்படம் அல்லது தொடரைத் திறக்கும்போது",
 	"accounts.account.trailers": "டிரெய்லர்கள்",
 	"accounts.account.trailersHint": "தானியங்கி என்பது இயக்கக் குறைப்பையும் தரவு சேமிப்பையும் மதிக்கும்",
 	"accounts.account.trailersMinimal": "குறைந்தபட்சத் தோற்றத்தில் அணைந்திருக்கும்",
@@ -441,5 +445,12 @@
 	"accounts.language.retry": "மீண்டும் முயல்",
 	"accounts.language.dismiss": "மூடு",
 	"accounts.account.watchAdd": "நான் கோருவதை என் Plex பார்வைப்பட்டியலில் சேர்",
-	"accounts.account.watchAddHint": "கோரிக்கை நிராகரிக்கப்பட்டால் அல்லது திரும்பப் பெறப்பட்டால் மீண்டும் நீக்கப்படும்."
+	"accounts.account.watchAddHint": "கோரிக்கை நிராகரிக்கப்பட்டால் அல்லது திரும்பப் பெறப்பட்டால் மீண்டும் நீக்கப்படும்.",
+	"accounts.appTokens.title": "போன் மற்றும் டிவி ஆப்கள்",
+	"accounts.appTokens.notUsed": "இன்னும் பயன்படுத்தவில்லை",
+	"accounts.appTokens.ends": "பயன்படுத்தாவிட்டால் {when} முடியும்",
+	"accounts.appTokens.remove": "நீக்கு",
+	"accounts.appTokens.removeLabel": "{device}-இல் ஆப் உள்நுழைவை நீக்கு",
+	"accounts.appTokens.removed": "{device} வெளியேறியது",
+	"accounts.appTokens.failed": "ஆப் உள்நுழைவை நீக்க முடியவில்லை"
 }

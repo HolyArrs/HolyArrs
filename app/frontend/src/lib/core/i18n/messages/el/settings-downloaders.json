@@ -105,6 +105,8 @@
 	"settings.downloaders.failedWait": "Συνέχισε να περιμένεις",
 	"settings.downloaders.autoAdd": "Προσθήκη τίτλων που ταιριάζουν στη Βιβλιοθήκη σας",
 	"settings.downloaders.autoAddHint": "Οι βέβαιες αντιστοιχίσεις που υπάρχουν ήδη στο Πρόγραμμα λήψης προστίθενται χωρίς αναζήτηση",
+	"settings.downloaders.autoImport": "Αυτόματη εισαγωγή εξωτερικών λήψεων που ταιριάζουν",
+	"settings.downloaders.autoImportHint": "Τα ολοκληρωμένα torrent σε κατηγορία του HolyArrs που ταιριάζουν με τίτλο της Βιβλιοθήκης εισάγονται. Τα αντίγραφα που έχετε ήδη δεν αντικαθίστανται",
 	"settings.downloaders.sabOutside": "Εμφάνιση εργασιών Usenet που έστειλαν άλλες εφαρμογές",
 	"settings.downloaders.sabOutsideHint": "Οι εργασίες σε άλλες κατηγορίες ενός κοινόχρηστου SABnzbd ή NZBGet εμφανίζονται στις Λήψεις, μόνο για ανάγνωση. Το HolyArrs δεν τις αντιστοιχίζει ποτέ.",
 	"settings.downloaders.whenRemove": "Όταν αφαιρείτε μια λήψη",

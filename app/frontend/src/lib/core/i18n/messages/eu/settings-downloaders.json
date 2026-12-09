@@ -105,6 +105,8 @@
 	"settings.downloaders.failedWait": "Itxaroten jarraitu",
 	"settings.downloaders.autoAdd": "Gehitu bat datozen izenburuak zure Liburutegira",
 	"settings.downloaders.autoAddHint": "Deskarga-kudeatzaile batean dauden bat-etortze ziurrak bilatu gabe gehitzen dira",
+	"settings.downloaders.autoImport": "Inportatu automatikoki bat datozen kanpoko deskargak",
+	"settings.downloaders.autoImportHint": "HolyArrs kategoria bateko amaitutako torrentak, zure Liburutegiko izenburu batekin bat datozenak, inportatu egiten dira. Dituzun kopiak ez dira ordezkatzen",
 	"settings.downloaders.sabOutside": "Erakutsi beste aplikazioek bidalitako Usenet lanak",
 	"settings.downloaders.sabOutsideHint": "Partekatutako SABnzbd edo NZBGet bateko beste kategorietako lanak Deskargak atalean agertzen dira, irakurtzeko soilik. HolyArrs-ek ez ditu inoiz lotzen.",
 	"settings.downloaders.whenRemove": "Deskarga bat kentzen duzunean",

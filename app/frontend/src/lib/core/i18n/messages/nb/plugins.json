@@ -402,5 +402,10 @@
 	"plugins.remoteFunnelError": "Tailscale tillot det ikke: {error}",
 	"plugins.remoteFunnelUpdate": "Oppdater Tailscale-pluginen for å bruke dette.",
 	"plugins.remoteFunnelAIOff": "KI-tilkoblinger er av, så KI-apper kan ikke koble til ennå.",
-	"plugins.remoteFunnelAIOn": "Slå på KI-tilkoblinger"
+	"plugins.remoteFunnelAIOn": "Slå på KI-tilkoblinger",
+	"plugins.pageWho": "Hvem kan åpne {title}",
+	"plugins.pageForOwner": "Bare meg",
+	"plugins.pageForAdmins": "Administratorer",
+	"plugins.pageForEveryone": "Alle som er logget inn",
+	"plugins.pageForKids": "Alle, også barn"
 }

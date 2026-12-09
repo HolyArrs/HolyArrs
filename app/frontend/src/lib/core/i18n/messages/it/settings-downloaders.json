@@ -105,6 +105,8 @@
 	"settings.downloaders.failedWait": "Continua ad aspettare",
 	"settings.downloaders.autoAdd": "Aggiungi i titoli abbinati alla tua Libreria",
 	"settings.downloaders.autoAddHint": "Gli abbinamenti sicuri già in un downloader vengono aggiunti senza cercare",
+	"settings.downloaders.autoImport": "Importa automaticamente i download esterni abbinati",
+	"settings.downloaders.autoImportHint": "I torrent completati in una categoria HolyArrs che corrispondono a un titolo della Libreria vengono importati. Le copie che hai già non vengono sostituite",
 	"settings.downloaders.sabOutside": "Mostra i job Usenet inviati da altre app",
 	"settings.downloaders.sabOutsideHint": "I job di altre categorie di un SABnzbd o NZBGet condiviso compaiono in Download, in sola lettura. HolyArrs non li abbina mai.",
 	"settings.downloaders.whenRemove": "Quando rimuovi un download",

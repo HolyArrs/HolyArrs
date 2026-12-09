@@ -295,6 +295,10 @@
 	"accounts.account.signsOut": "Desconecta os seus outros dispositivos.",
 	"accounts.account.keepsWorking": "Seu login por {method} continua funcionando.",
 	"accounts.account.preferences": "Preferências",
+	"accounts.account.titleOpening": "Títulos da biblioteca abrem em",
+	"accounts.account.titleOpeningHint": "Ao abrir um filme ou série pela sua biblioteca",
+	"accounts.account.titleOpeningOther": "Outros títulos abrem em",
+	"accounts.account.titleOpeningOtherHint": "Ao abrir um filme ou série de qualquer outra página",
 	"accounts.account.trailers": "Trailers",
 	"accounts.account.trailersHint": "Automático respeita Reduzir movimento e economia de dados",
 	"accounts.account.trailersMinimal": "Desligado no visual mínimo",
@@ -441,5 +445,12 @@
 	"accounts.language.retry": "Tentar de novo",
 	"accounts.language.dismiss": "Dispensar",
 	"accounts.account.watchAdd": "Adicionar o que eu peço à minha watchlist do Plex",
-	"accounts.account.watchAddHint": "Sai de novo se o pedido for recusado ou retirado."
+	"accounts.account.watchAddHint": "Sai de novo se o pedido for recusado ou retirado.",
+	"accounts.appTokens.title": "Apps de celular e TV",
+	"accounts.appTokens.notUsed": "Ainda não usado",
+	"accounts.appTokens.ends": "Expira {when} se não for usado",
+	"accounts.appTokens.remove": "Remover",
+	"accounts.appTokens.removeLabel": "Remover o login do app em {device}",
+	"accounts.appTokens.removed": "{device} foi desconectado",
+	"accounts.appTokens.failed": "Não foi possível remover o login do app"
 }
