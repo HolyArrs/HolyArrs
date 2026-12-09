@@ -91,6 +91,9 @@ type AdoptCandidate struct {
 	// many files hold a track.
 	Albums []AdoptAlbum `json:"albums,omitempty"`
 	Tracks int          `json:"tracks,omitempty"`
+	// extraOf is the Version, in this same Library folder, whose title this
+	// second folder is too: the scan records its videos as extra copies.
+	extraOf mediafiles.Version
 }
 
 // AdoptPlan is the dry run of adopting a Library folder.
@@ -575,12 +578,24 @@ func (s *Service) adoptChoice(ctx context.Context, lf mediafiles.LibraryFolder, 
 	case "music":
 		return s.adoptArtistOne(ctx, lf, c, by)
 	case "show":
-		return s.showParts().AdoptOne(ctx, lf, c, by)
+		r, err := s.showParts().AdoptOne(ctx, lf, c, by)
+		s.rescanAdopted(ctx, r.TitleID, err, by)
+		return r, err
 	}
 	r := AdoptResult{Folder: c.Folder}
 	id, file, err := s.adoptOne(ctx, lf, c, by)
 	r.TitleID, r.File = id, file
+	s.rescanAdopted(ctx, id, err, by)
 	return r, err
+}
+
+// rescanAdopted rescans only the title just adopted, so the other videos in
+// its folder (extra copies, extras) are recorded at once rather than at the
+// next rescan. A failed rescan does not fail the adopt.
+func (s *Service) rescanAdopted(ctx context.Context, id int64, err error, by domain.Actor) {
+	if err == nil && id != 0 {
+		_, _ = s.RescanTitle(ctx, id, by)
+	}
 }
 
 func (s *Service) adoptOne(ctx context.Context, lf mediafiles.LibraryFolder, c AdoptChoice, by domain.Actor) (int64, string, error) {

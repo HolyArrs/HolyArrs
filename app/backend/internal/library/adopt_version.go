@@ -3,8 +3,12 @@ package library
 import (
 	"cmp"
 	"context"
+	"database/sql"
 	"fmt"
+	"os"
+	"path"
 	"path/filepath"
+	"regexp"
 	"strings"
 
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
@@ -32,7 +36,8 @@ func AnotherVersion(ctx context.Context, db Reader, c *AdoptCandidate, lf mediaf
 	}
 	for _, v := range vs {
 		if v.LibraryFolderID == lf.ID {
-			c.Why = "this " + kind + " already has a Version in this Library folder"
+			c.Why = "this " + kind + " already has a Version in this Library folder; its videos are recorded as extra copies"
+			c.extraOf = v
 			return
 		}
 		if strings.EqualFold(v.Label, label) {
@@ -84,4 +89,95 @@ func (s *Service) folderInLibrary(ctx context.Context, lf mediafiles.LibraryFold
 		return id, err
 	}
 	return id, s.AdoptVersion(ctx, lf, id, c.Folder, by)
+}
+
+// recordExtraCopies records the videos of folder, a second folder of v's
+// title in the same Library folder, as found files of v: shown as extra
+// copies on the title, never renamed, moved or linked by HolyArrs. A show's
+// go through the normal found-file pass, so an empty episode is filled
+// and the rest get its reasons. Running it again adds nothing.
+func (s *Service) recordExtraCopies(ctx context.Context, lf mediafiles.LibraryFolder, v mediafiles.Version, folder string, by domain.Actor) (int, error) {
+	if folder == "" || folder == v.FolderName || !filepath.IsLocal(folder) {
+		return 0, nil
+	}
+	if lf.Kind == "show" {
+		v.FolderName = folder
+		return s.showParts().RecordFound(ctx, lf, v, map[string]bool{}, by)
+	}
+	n := 0
+	for _, vid := range listVideos(lf.Path, folder) {
+		rel := strings.TrimPrefix(vid.Path, folder+"/")
+		if movieExtraIn(folder, rel) || partFile(folder, rel) || s.linkedTwin(ctx, lf, v.ID, vid.Path) {
+			continue
+		}
+		var exists int
+		_ = s.Store.Read().QueryRowContext(ctx, "SELECT count(*) FROM files WHERE version_id = ? AND relative_path = ?", v.ID, vid.Path).Scan(&exists)
+		if exists > 0 {
+			continue
+		}
+		release := strings.TrimSuffix(filepath.Base(vid.Path), filepath.Ext(vid.Path))
+		info, _ := InspectLibraryVideo(lf.Path, vid.Path, nil, false)
+		if info == nil {
+			info = map[string]any{}
+		}
+		reason := "movie_more_than_one"
+		f := &mediafiles.File{SlotIDs: []int64{}, VersionID: v.ID, RelativePath: vid.Path, Size: vid.Size, AddedAt: s.now(),
+			Quality: mediafiles.OwnedQuality(release, info), MediaInfo: info, ReleaseName: &release, Origin: "found", PlacedBy: "none",
+			Role: "main", State: "present", LeftoverReason: &reason}
+		f.Languages = InspectedLanguages(info)
+		if err := s.Store.Write(ctx, func(tx *sql.Tx) error { _, err := database.Insert(tx, "files", f, by); return err }); err != nil {
+			return n, err
+		}
+		n++
+	}
+	return n, nil
+}
+
+// recordPlanCopies records the extra copies a scan found: each second
+// folder of a title already in this Library folder.
+func (s *Service) recordPlanCopies(ctx context.Context, lf mediafiles.LibraryFolder, p *AdoptPlan, by domain.Actor) {
+	for i := range p.Folders {
+		c := &p.Folders[i]
+		if c.extraOf.ID == 0 || c.Loose {
+			continue
+		}
+		if _, err := s.recordExtraCopies(ctx, lf, c.extraOf, c.Folder, by); err != nil {
+			c.Why = "this title already has a Version in this Library folder; its videos could not be recorded (" + err.Error() + ")"
+		}
+	}
+}
+
+// partNumbered matches a video that is one part of a movie split over
+// several files (cd1, disc 2, part.3, pt2): not a copy of it.
+var partNumbered = regexp.MustCompile(`(?i)(^|[^a-z])(cd|disc|disk|part|pt)[ ._-]?\d`)
+
+// partFile says the video at rel in a movie's folder is one numbered part
+// of a split movie. A movie whose own name has a part number ("Part 2")
+// is not split by it.
+func partFile(folder, rel string) bool {
+	return !partNumbered.MatchString(path.Base(folder)) && partNumbered.MatchString(strings.TrimSuffix(path.Base(rel), path.Ext(rel)))
+}
+
+// linkedTwin says the video at rel (relative to lf) is the same file on
+// disk, a hard link, as one already linked in Version versionID.
+func (s *Service) linkedTwin(ctx context.Context, lf mediafiles.LibraryFolder, versionID int64, rel string) bool {
+	fi, err := os.Stat(filepath.Join(lf.Path, filepath.FromSlash(rel)))
+	if err != nil {
+		return false
+	}
+	rows, err := s.Store.Read().QueryContext(ctx, `SELECT relative_path FROM files WHERE version_id = ? AND origin != 'found' AND state = 'present' AND relative_path != ?`, versionID, rel)
+	if err != nil {
+		return false
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var other string
+		if rows.Scan(&other) != nil {
+			return false
+		}
+		if oi, err := os.Stat(filepath.Join(lf.Path, filepath.FromSlash(other))); err == nil && os.SameFile(fi, oi) {
+			return true
+		}
+	}
+	return false
 }

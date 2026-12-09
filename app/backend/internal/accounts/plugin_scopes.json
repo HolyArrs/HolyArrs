@@ -88,6 +88,7 @@
   "DELETE /api/v1/pick-rules/{id}": "downloads.rules.change",
   "DELETE /api/v1/plugin-hooks/links/{user}": "requests.users.read",
   "DELETE /api/v1/titles/{id}/follow": "library.change",
+  "DELETE /api/v1/titles/{id}/leftovers/{fid}": "library.delete",
   "DELETE /api/v1/titles/{id}/versions/{vid}": "library.delete",
   "DELETE /api/v1/turned-down": "requests.change",
   "DELETE /api/v1/turned-down/{id}": "requests.change",
