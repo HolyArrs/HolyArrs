@@ -27357,6 +27357,46 @@
         "x-holyarrs-scope": "admin"
       }
     },
+    "/api/v1/plugins/{id}/remote/funnel": {
+      "post": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "on": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "on"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Saved; the plugin restarts with Funnel on or off"
+          }
+        },
+        "summary": "Let AI apps reach the AI connection from the internet (Tailscale Funnel)",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "owner",
+        "x-holyarrs-scope": "admin"
+      }
+    },
     "/api/v1/plugins/{id}/remote/name": {
       "post": {
         "parameters": [

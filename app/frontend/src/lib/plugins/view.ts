@@ -2,7 +2,7 @@
 import { t } from '#lib/core/i18n/i18n.svelte.ts';
 import { toOwn } from '#lib/core/paths.ts';
 import { SvelteSet } from 'svelte/reactivity';
-import type { Plugin, PluginOverview, PluginResources, ScopeGroup } from './types.ts';
+import type { Plugin, PluginOverview, PluginResources, ScopeGroup, TailscaleStatus } from './types.ts';
 
 export type PluginState = 'not_installed' | 'running' | 'stopped' | 'off';
 
@@ -446,4 +446,23 @@ export const showsSigned = (p: Pick<Plugin, 'dev'>): boolean => !p.dev;
 // A number box hands back a number, or null once emptied, so each limit is read as text first.
 export function approveSnapshot(folders: string[], hosts: string, hold: boolean, limits: (string | number | null | undefined)[]): string {
 	return JSON.stringify({ f: folders.map((x) => x.trim()), h: hosts.split(/[\s,]+/).filter(Boolean), hold, l: limits.map((x) => String(x ?? '').trim()) });
+}
+
+/** The address a cloud AI app is given when Funnel is on: https://<ts.net name>/mcp. */
+export function publicAIAddress(st: Pick<TailscaleStatus, 'tsnet_name'> | null | undefined): string {
+	const n = st?.tsnet_name ?? '';
+	return /^[a-z0-9.-]+\.ts\.net$/i.test(n) ? `https://${n}/mcp` : '';
+}
+
+/** Why Funnel is not on although the owner turned it on, or ''. */
+export function funnelProblem(st: Pick<TailscaleStatus, 'funnel' | 'funnel_error'>): string {
+	switch (st.funnel) {
+		case 'not_allowed':
+			return t('plugins.remoteFunnelNotAllowed');
+		case 'https_off':
+			return t('plugins.remoteFunnelHttpsOff');
+		case 'failed':
+			return t('plugins.remoteFunnelError', { error: st.funnel_error || '?' });
+	}
+	return '';
 }

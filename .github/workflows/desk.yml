@@ -10,7 +10,12 @@ name: HolyArrs - Desk
 on:
   # Runs from the base branch with the bot's token; the PR's code is never checked out or run.
   pull_request_target:
-    types: [opened, reopened, closed, synchronize, edited]
+    types: [opened, reopened, closed, synchronize, edited, labeled, unlabeled, assigned, unassigned, milestoned, demilestoned, ready_for_review, converted_to_draft]
+  # Our review moves a PR to Waiting (changes requested) or back. Runs only the
+  # projects job, with scripts from the default branch; fork PRs get no secrets
+  # here, so for them the hourly sweep picks the review up.
+  pull_request_review:
+    types: [submitted]
   issues:
     types: [opened, edited, reopened, closed, labeled, unlabeled, assigned, unassigned, milestoned, demilestoned, typed, untyped, transferred, locked, unlocked]
   issue_comment:
@@ -48,7 +53,7 @@ jobs:
     # Pull request comments are not issues. HolyArrs Bot's own label and milestone
     # edits (other bots' edits still count), and bot comments, start nothing.
     if: >-
-      github.event_name != 'pull_request_target' &&
+      github.event_name != 'pull_request_target' && github.event_name != 'pull_request_review' &&
       !github.event.issue.pull_request &&
       !(github.event_name == 'issues' && contains(fromJSON('["labeled","unlabeled","milestoned","demilestoned"]'), github.event.action) && github.event.sender.login == 'holyarrs-bot[bot]') &&
       !(github.event_name == 'issue_comment' && github.event.comment.user.type == 'Bot')
@@ -108,7 +113,7 @@ jobs:
   pr:
     name: Desk for pull requests
     runs-on: ubuntu-latest
-    if: github.event_name == 'pull_request_target' && github.event.action != 'synchronize'
+    if: github.event_name == 'pull_request_target' && contains(fromJSON('["opened","reopened","closed","edited"]'), github.event.action)
     permissions:
       contents: read
     steps:
@@ -159,7 +164,10 @@ jobs:
     needs: [issue, pr]
     if: >-
       always() && !cancelled() &&
-      (needs.issue.result == 'success' || needs.pr.result == 'success' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+      (needs.issue.result == 'success' || needs.pr.result == 'success' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' ||
+       (github.event_name == 'pull_request_target' && github.event.action != 'synchronize' && github.event.sender.login != 'holyarrs-bot[bot]') ||
+       (github.event_name == 'issue_comment' && github.event.issue.pull_request && github.event.comment.user.type != 'Bot') ||
+       (github.event_name == 'pull_request_review' && github.event.pull_request.head.repo.full_name == github.repository))
     concurrency:
       group: desk-projects
       cancel-in-progress: true
@@ -175,8 +183,10 @@ jobs:
             const dir = path.join(process.env.RUNNER_TEMP, 'desk');
             fs.mkdirSync(dir, { recursive: true });
             // On pull_request_target, context.sha is the base branch, never the pull request's head.
+            // On pull_request_review it is the PR's merge commit, so read the default branch instead.
+            const ref = context.eventName === 'pull_request_review' ? context.payload.repository.default_branch : context.sha;
             for (const f of ['decide.mjs', 'projects.mjs']) {
-              const r = await github.rest.repos.getContent({ ...context.repo, path: `.github/desk/${f}`, ref: context.sha });
+              const r = await github.rest.repos.getContent({ ...context.repo, path: `.github/desk/${f}`, ref });
               fs.writeFileSync(path.join(dir, f), Buffer.from(r.data.content, 'base64'));
             }
 

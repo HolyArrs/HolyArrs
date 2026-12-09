@@ -78,6 +78,7 @@ var routeOwners = map[string]Owner{
 	"GET /api/v1/plugins/{id}/remote/status":            Core,
 	"POST /api/v1/plugins/{id}/remote/signout":          Core,
 	"POST /api/v1/plugins/{id}/remote/name":             Core,
+	"POST /api/v1/plugins/{id}/remote/funnel":           Core,
 	"POST /api/v1/plugin-hooks/link":                    Core,
 	"GET /api/v1/plugin-hooks/links":                    Core,
 	"DELETE /api/v1/plugin-hooks/links/{user}":          Core,
