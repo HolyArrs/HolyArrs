@@ -618,7 +618,7 @@ func (h *handler) addOneMovie(ctx context.Context, in movieIn, by domain.Actor) 
 }
 
 // putMovie changes a movie already in the Library. The id comes from the
-// path or the body. Only monitored, the quality profile and the minimum
+// path or the body. Monitored, the quality profile, tags and the minimum
 // stage are taken. The folder stays as it is, because moves are done in
 // HolyArrs. An app sends a search as its own command.
 func (h *handler) putMovie(w http.ResponseWriter, r *http.Request) {
@@ -672,6 +672,11 @@ func (h *handler) putMovieOne(ctx context.Context, t mediafiles.Title, in movieI
 			if f, ok := addFailure(err, int64(in.QualityProfileID), in.RootFolderPath); ok {
 				return &f, nil
 			}
+			return nil, err
+		}
+	}
+	if in.Tags != nil {
+		if err := applyTags(ctx, h.Store, []int64{t.ID}, tagIDs(in.Tags), "replace"); err != nil {
 			return nil, err
 		}
 	}
