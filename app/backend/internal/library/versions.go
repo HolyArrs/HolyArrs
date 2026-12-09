@@ -80,6 +80,12 @@ type VersionInput struct {
 	// as another app named it (a colon or a question mark included), as
 	// adopting a folder does. Only the move from other apps sets it.
 	ExistingFolder bool `json:"-"`
+	// SkipOwned is for a show's new Version in another Library folder
+	// (#1620): each episode a present file of another Version already holds
+	// is switched off for this Version, every other episode is wanted
+	// whatever its season's switch says, and the show is kept up to date.
+	// The new folder then gets only what is missing and what comes later.
+	SkipOwned bool `json:"skip_owned"`
 }
 
 // VersionChange is an edit of one Version.
@@ -287,7 +293,22 @@ func AddVersionTx(ctx context.Context, tx *sql.Tx, t mediafiles.Title, in Versio
 			}
 		}
 		sl := &mediafiles.Slot{ItemID: it.ID, VersionID: v.ID, State: state, LastReason: &reason}
+		if in.SkipOwned && t.Kind == "show" && it.Kind == "episode" {
+			var owned int
+			if err := tx.QueryRow(`SELECT count(*) FROM slots s JOIN files f ON f.id = s.file_id
+				WHERE s.item_id = ? AND s.version_id != ? AND f.state = 'present'`, it.ID, v.ID).Scan(&owned); err != nil {
+				return v, err
+			}
+			want := owned == 0
+			sl.KeepUpToDate = &want
+		}
 		if _, err := database.Insert(tx, "slots", sl, by); err != nil {
+			return v, err
+		}
+	}
+	if in.SkipOwned && t.Kind == "show" && keep {
+		// A show that is not kept up to date is never searched, whatever its Versions want.
+		if _, err := tx.Exec("UPDATE titles SET keep_up_to_date = 1 WHERE id = ?", t.ID); err != nil {
 			return v, err
 		}
 	}

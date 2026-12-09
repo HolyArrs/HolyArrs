@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "Bővítmények üzenetei",
 	"requests.moment.plugin_message.body": "Egy engedélyezett bővítmény üzenetet küld.",
+	"requests.moment.daily_summary.title": "Napi összefoglaló",
+	"requests.moment.daily_summary.body": "A személyzetnek: minden reggel, mi érkezett és mi nem sikerült.",
 	"requests.words.via": "{who} ({plugin} által)",
 	"requests.moment.ask_waiting.title": "Új kérés",
 	"requests.moment.ask_waiting.body": "A munkatársaknak: egy film, sorozat vagy előadó jóváhagyásra vár.",
@@ -253,6 +255,8 @@
 	"requests.add.followHint": "Megjelenítés a naptáramon.",
 	"requests.add.cancel": "Mégse",
 	"requests.add.submit": "Hozzáadás a Médiatárhoz",
+	"requests.add.laterHint": "Letöltés nélkül hozzáadja a könyvtárhoz. Ha lesz hely, válaszd a Letöltés most lehetőséget.",
+	"requests.add.later": "Hozzáadás későbbre",
 	"requests.add.submitChoose": "Hozzáadás és kiadás választása",
 	"requests.addArtist.albums": "Naprakészen tartandó albumok",
 	"requests.addArtist.newAlbums": "Új albumok",
@@ -631,5 +635,7 @@
 	"requests.add.mainFolder": "Ugyanaz a mappa, mint a fő példányé",
 	"requests.add.pickInGroup": "A(z) {group} tárolócsoport kézire van állítva: válaszd ki az egyik mappáját.",
 	"requests.add.autoGoes": "Ide kerül: {folder} ({group}).",
-	"requests.add.autoNone": "Most egyik tárolócsoportnak sincs mappája szabad hellyel."
+	"requests.add.autoNone": "Most egyik tárolócsoportnak sincs mappája szabad hellyel.",
+	"requests.lists.simkl": "Simkl-lista",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

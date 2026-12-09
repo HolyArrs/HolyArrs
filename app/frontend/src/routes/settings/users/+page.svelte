@@ -43,6 +43,7 @@
 		max_rating?: string;
 		rating_country?: string;
 		off_reason?: string;
+		hidden_parts?: string[];
 	}
 
 	const permWord = $derived<Record<Perm, string>>({
@@ -103,6 +104,7 @@
 	let role = $state<'admin' | 'member'>('member'); // new invite
 	let perms = $state<Perm[]>([...defaults.member]);
 	let maxRating = $state('');
+	let inviteHidden = $state<string[]>([]); // Library parts the new people never see
 	let note = $state('');
 	let days = $state(7);
 	// A link takes one person and ends unless asked otherwise: 0 days is no end date, 0 people no limit. An admin link always takes one and ends.
@@ -129,6 +131,7 @@
 	let editRole = $state<'admin' | 'member'>('member');
 	let editPerms = $state<Perm[]>([]);
 	let editMax = $state('');
+	let editHidden = $state<string[]>([]);
 	let saving = $state(false);
 	let dialog: HTMLDialogElement | undefined = $state();
 
@@ -230,7 +233,7 @@
 		e.preventDefault();
 		making = true;
 		try {
-			const r = await api.post<{ path: string; max_uses: number }>('/users/invites', { role, perms, note: note.trim(), days, max_uses: uses, max_rating: maxRating, rating_country: 'US', ...(role === 'member' && mediaPick ? mediaPick : {}) });
+			const r = await api.post<{ path: string; max_uses: number }>('/users/invites', { role, perms, note: note.trim(), days, max_uses: uses, max_rating: maxRating, rating_country: 'US', hidden_parts: inviteHidden, ...(role === 'member' && mediaPick ? mediaPick : {}) });
 			link = location.origin + to(r.path);
 			linkOnce = r.max_uses === 1;
 			note = '';
@@ -297,6 +300,7 @@
 		editRole = u.role === 'admin' ? 'admin' : 'member';
 		editPerms = [...u.perms];
 		editMax = u.max_rating ?? '';
+		editHidden = [...(u.hidden_parts ?? [])];
 		const l = limits[u.id];
 		editLimits = {
 			movies: l?.movies_per_week == null ? '' : String(l.movies_per_week),
@@ -326,7 +330,7 @@
 	async function saveEdit(e: SubmitEvent) {
 		e.preventDefault();
 		if (!editing) return;
-		const body: Record<string, unknown> = { perms: editPerms, max_rating: editRole === 'admin' ? '' : editMax, rating_country: 'US' };
+		const body: Record<string, unknown> = { perms: editPerms, max_rating: editRole === 'admin' ? '' : editMax, rating_country: 'US', hidden_parts: editHidden };
 		if (isOwner) body.role = editRole;
 		const u = editing;
 		const row = limits[u.id];
@@ -513,6 +517,17 @@
 	<InviteLinks {invites} {roleWord} onchange={load} />
 {/if}
 
+<!-- Library access (#1346): a part turned off here is never shown to the person. Never offered for the owner. -->
+{#snippet libraryAccess(hidden: string[], set: (next: string[]) => void, name: string)}
+	<fieldset class="field" aria-describedby="{name}-hint">
+		<legend class="label">{t('settings.users.libraryAccess')}</legend>
+		{#each [['movies', t('settings.users.accessMovies')], ['shows', t('settings.users.accessShows')], ['music', t('settings.users.accessMusic')]] as [part, label] (part)}
+			<label class="checkline"><input type="checkbox" data-testid="{name}-{part}" checked={!hidden.includes(part)} onchange={(e) => set(e.currentTarget.checked ? hidden.filter((x) => x !== part) : [...hidden, part])} /><span>{label}</span></label>
+		{/each}
+		<span id="{name}-hint" class="hint">{t('settings.users.libraryAccessHint')}</span>
+	</fieldset>
+{/snippet}
+
 {#snippet presetPicker(list: Perm[], set: (next: Perm[]) => void, name: string, max: string, setMax: (m: string) => void)}
 	{@const current = presetOf(list, grantable, max)}
 	<div class="field">
@@ -603,6 +618,7 @@
 					<PermLine perms={editPerms} {p} {permWord} onchange={(on) => { const next = toggle(editPerms, p, on); switched('edit-preset', editPerms, next, editMax); editPerms = next; }} />
 				{/each}
 			</fieldset>
+			{@render libraryAccess(editHidden, (next) => (editHidden = next), 'edit-access')}
 			{#if limits[editing.id] && !limits[editing.id].no_limit}
 				<fieldset class="field" aria-describedby="limits-hint">
 					<legend class="label">{t('settings.users.weeklyLimit')}</legend>
@@ -661,6 +677,7 @@
 					<PermLine {perms} {p} {permWord} onchange={(on) => { const next = toggle(perms, p, on); switched('invite-preset', perms, next, maxRating); perms = next; }} />
 				{/each}
 			</fieldset>
+			{@render libraryAccess(inviteHidden, (next) => (inviteHidden = next), 'invite-access')}
 			<div class="row">
 				<div class="field grow">
 					<label for="inv-note">{t('settings.users.note')}</label>

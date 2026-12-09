@@ -12,11 +12,12 @@ import (
 // route needs exactly one scope, so the route table decides it and the
 // OpenAPI spec publishes it.
 const (
-	ScopeHealthRead = "health_read" // only the health state feed, for monitoring companions
-	ScopeRead       = "read"        // look: the GET routes that hand out no secrets, plus the health state feed
-	ScopeWrite      = "write"       // change: every other route but the admin ones and the controls
-	ScopeAdmin      = "admin"       // people, invites, ask limits, API keys, password and two-factor, sign-in settings, restore
-	ScopeControl    = "control"     // the controls: part switches, stages, linked apps, whole-app restart and shut down
+	ScopeHealthRead = "health_read"  // only the health state feed, for monitoring companions
+	ScopeMetrics    = "metrics_read" // only /metrics, counts for Prometheus
+	ScopeRead       = "read"         // look: the GET routes that hand out no secrets, plus the health state feed
+	ScopeWrite      = "write"        // change: every other route but the admin ones and the controls
+	ScopeAdmin      = "admin"        // people, invites, ask limits, API keys, password and two-factor, sign-in settings, restore
+	ScopeControl    = "control"      // the controls: part switches, stages, linked apps, whole-app restart and shut down
 	// ScopeAll is what every key made before scopes holds: read, write and
 	// admin together (every route but the controls).
 	ScopeAll = "all"
@@ -68,6 +69,9 @@ type Caller struct {
 	// users row on every request, so a changed limit holds at once.
 	MaxRating     string
 	RatingCountry string
+	// HiddenParts are the Library parts (movies, shows, music) hidden from
+	// this person (#1346), read with MaxRating; always empty for the owner.
+	HiddenParts []string
 	// KeyID and KeyLabel name the API key a request came with (0 and "" for a
 	// session); AI connections write them into History.
 	KeyID    int64

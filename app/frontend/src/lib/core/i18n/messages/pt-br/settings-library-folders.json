@@ -72,6 +72,7 @@
 	"settings.libraryFolders.newAudioHint": "Códigos de idioma, como it. Filmes e séries novos aqui começam com eles na cópia principal. Vazio aceita qualquer áudio.",
 	"settings.libraryFolders.lookOnly": "Só visualizar: nunca alterar arquivos aqui",
 	"settings.libraryFolders.lookOnlyHint": "O HolyArrs mostra o que há nesta pasta para você saber que já tem, mas nunca baixa nela, renomeia, move ou apaga nada. Para arquivos que outro app gerencia, como links .strm.",
+	"settings.libraryFolders.lookOnlyOneFile": "Para impedir a substituição de apenas um arquivo, use {label} na página do título.",
 	"settings.libraryFolders.lookOnlyState": "Só visualizar",
 	"settings.libraryFolders.flat": "Os filmes são arquivos direto nesta pasta",
 	"settings.libraryFolders.flatHint": "Ative se seus filmes ficam aqui como arquivos, sem uma pasta para cada. Filmes novos também serão salvos aqui como arquivos. Mudar isso nunca move um arquivo.",

@@ -140,5 +140,10 @@
 	"settings.users.showFolder": "Pasta de séries",
 	"settings.users.musicFolder": "Pasta de música",
 	"settings.users.sameAsSettings": "Predefinição",
-	"settings.users.foldersHint": "Onde os pedidos aprovados desta pessoa são guardados. Ela nunca vê isto. Predefinição usa as Regras de pedidos."
+	"settings.users.foldersHint": "Onde os pedidos aprovados desta pessoa são guardados. Ela nunca vê isto. Predefinição usa as Regras de pedidos.",
+	"settings.users.libraryAccess": "Acesso à biblioteca",
+	"settings.users.libraryAccessHint": "Desligado, esta pessoa nunca vê isto.",
+	"settings.users.accessMovies": "Filmes",
+	"settings.users.accessShows": "Séries",
+	"settings.users.accessMusic": "Música"
 }

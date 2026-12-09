@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "Mensajes de plugins",
 	"requests.moment.plugin_message.body": "Un plugin que permitiste envía un mensaje.",
+	"requests.moment.daily_summary.title": "Resumen diario",
+	"requests.moment.daily_summary.body": "Para el equipo: cada mañana, lo que llegó y lo que falló.",
 	"requests.words.via": "{who} vía {plugin}",
 	"requests.moment.ask_waiting.title": "Solicitud nueva",
 	"requests.moment.ask_waiting.body": "Para el personal: una película, serie o artista espera aprobación.",
@@ -257,6 +259,8 @@
 	"requests.add.followHint": "Mostrarla en mi calendario.",
 	"requests.add.cancel": "Cancelar",
 	"requests.add.submit": "Añadir a la Biblioteca",
+	"requests.add.laterHint": "Lo añade a la biblioteca sin descargarlo. Elige Descargar ahora cuando tengas espacio.",
+	"requests.add.later": "Añadir para más tarde",
 	"requests.add.submitChoose": "Añadir y elegir una versión",
 	"requests.addArtist.albums": "Álbumes que se mantienen al día",
 	"requests.addArtist.newAlbums": "Álbumes nuevos",
@@ -631,5 +635,7 @@
 	"requests.add.mainFolder": "La misma carpeta que la copia principal",
 	"requests.add.pickInGroup": "El grupo de almacenamiento {group} está en Manual: elige una de sus carpetas.",
 	"requests.add.autoGoes": "Va a {folder} ({group}).",
-	"requests.add.autoNone": "Ahora mismo ningún grupo de almacenamiento tiene una carpeta con espacio."
+	"requests.add.autoNone": "Ahora mismo ningún grupo de almacenamiento tiene una carpeta con espacio.",
+	"requests.lists.simkl": "Lista de Simkl",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

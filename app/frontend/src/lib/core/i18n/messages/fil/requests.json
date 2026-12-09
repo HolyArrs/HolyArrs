@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "Mga mensahe ng plugin",
 	"requests.moment.plugin_message.body": "Nagpapadala ng mensahe ang plugin na pinayagan mo.",
+	"requests.moment.daily_summary.title": "Araw-araw na buod",
+	"requests.moment.daily_summary.body": "Sa staff: tuwing umaga, ang dumating at ang pumalya.",
 	"requests.words.via": "{who} sa pamamagitan ng {plugin}",
 	"requests.moment.ask_waiting.title": "Bagong request",
 	"requests.moment.ask_waiting.body": "Para sa mga staff: may pelikula, show o artist na naghihintay ng pag-apruba.",
@@ -253,6 +255,8 @@
 	"requests.add.followHint": "Ipakita ito sa kalendaryo ko.",
 	"requests.add.cancel": "Kanselahin",
 	"requests.add.submit": "Idagdag sa Library",
+	"requests.add.laterHint": "Idinadagdag sa Library nang hindi dina-download. Piliin ang I-download ngayon kapag may espasyo na.",
+	"requests.add.later": "Idagdag para mamaya",
 	"requests.add.submitChoose": "Idagdag at pumili ng release",
 	"requests.addArtist.albums": "Mga album na pananatilihing napapanahon",
 	"requests.addArtist.newAlbums": "Mga bagong album",
@@ -631,5 +635,7 @@
 	"requests.add.mainFolder": "Parehong folder ng pangunahing kopya",
 	"requests.add.pickInGroup": "Naka-Manual ang storage group na {group}: pumili ng isa sa mga folder nito.",
 	"requests.add.autoGoes": "Mapupunta sa {folder} ({group}).",
-	"requests.add.autoNone": "Walang storage group na may folder na may espasyo ngayon."
+	"requests.add.autoNone": "Walang storage group na may folder na may espasyo ngayon.",
+	"requests.lists.simkl": "Listahan ng Simkl",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

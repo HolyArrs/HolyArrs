@@ -140,5 +140,10 @@
 	"settings.users.showFolder": "Sorozatmappa",
 	"settings.users.musicFolder": "Zenemappa",
 	"settings.users.sameAsSettings": "Alapértelmezett",
-	"settings.users.foldersHint": "Ide kerülnek a személy jóváhagyott kérései. Ő ezt sosem látja. Az alapértelmezett a Kérési szabályokat használja."
+	"settings.users.foldersHint": "Ide kerülnek a személy jóváhagyott kérései. Ő ezt sosem látja. Az alapértelmezett a Kérési szabályokat használja.",
+	"settings.users.libraryAccess": "Hozzáférés a könyvtárhoz",
+	"settings.users.libraryAccessHint": "Kikapcsolva ez a személy soha nem látja.",
+	"settings.users.accessMovies": "Filmek",
+	"settings.users.accessShows": "Sorozatok",
+	"settings.users.accessMusic": "Zene"
 }

@@ -158,7 +158,7 @@ func WishFor(ctx context.Context, db *sql.DB, titleID, versionID, itemID int64) 
 			return Resolved{Wants: nonNil(x.w.Languages), From: x.from}, nil
 		}
 	}
-	return Resolved{Wants: nonNil(st.Languages), From: FromDefault}, nil
+	return Resolved{Wants: nonNil(st.DefaultWants(kind)), From: FromDefault}, nil
 }
 
 func nonNil(ws []Want) []Want {

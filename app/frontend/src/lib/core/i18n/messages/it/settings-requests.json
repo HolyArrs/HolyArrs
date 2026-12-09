@@ -83,5 +83,9 @@
 	"settings.requests.cleanupOn": "Su {service} · {size}",
 	"settings.requests.cleanupRemove": "Rimuovi",
 	"settings.requests.plexAdd": "Aggiungi i titoli richiesti alle watchlist di Plex",
-	"settings.requests.plexAddHint": "Ognuno lo attiva per sé in Il mio account. Un titolo aggiunto a mano non viene mai tolto."
+	"settings.requests.plexAddHint": "Ognuno lo attiva per sé in Il mio account. Un titolo aggiunto a mano non viene mai tolto.",
+	"settings.requests.favourites": "Preferiti di Jellyfin ed Emby",
+	"settings.requests.favouritesDesc": "Non hanno una watchlist, quindi un titolo viene segnato quando arriva.",
+	"settings.requests.favouritesOn": "Segna i titoli richiesti come preferiti",
+	"settings.requests.favouritesOnHint": "Ognuno lo attiva per sé in Il mio account. Un preferito segnato a mano non viene mai tolto."
 }

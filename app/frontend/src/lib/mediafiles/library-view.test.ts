@@ -18,6 +18,12 @@ describe('buildEntries', () => {
 		expect(buildEntries([t(1)], false, m, name)).toEqual([{ type: 'row', key: 'r1', kind: 'movie', t: t(1) }]);
 		expect(buildEntries([t(1)], true, m, name).some((x) => x.key === 'h0')).toBe(false);
 	});
+	it('only missing keeps just the headings of collections still missing a movie (#1203)', () => {
+		const m = new Map([[1, 20], [2, 10]]);
+		const name = (id: number) => (id === 10 ? 'Alien' : 'Zorro');
+		const e = buildEntries([t(1), t(2), t(3)], true, m, name, true, (id) => id === 20);
+		expect(e.map((x) => x.key)).toEqual(['h20']);
+	});
 });
 
 describe('rowCell / cell', () => {

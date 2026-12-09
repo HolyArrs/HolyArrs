@@ -23,7 +23,7 @@
 	type Kind = 'discord' | 'email' | 'webhook' | 'telegram' | 'ntfy' | 'gotify' | 'pushover';
 	const allMoments: Moment[] = [...askMoments, ...libraryMoments];
 	// A new Alert starts with every moment but cover art changes, which a refresh can bring many of.
-	const startMoments: Moment[] = allMoments.filter((m) => m !== 'artwork');
+	const startMoments: Moment[] = allMoments.filter((m) => m !== 'artwork' && m !== 'daily_summary');
 	const momentGroups = $derived<{ id: string; label: string; hint: string; moments: readonly Moment[] }[]>([
 		{ id: 'requests', label: t('settings.alerts.groupRequests'), hint: t('settings.alerts.groupRequestsHint'), moments: askMoments },
 		{ id: 'library', label: t('settings.alerts.groupLibrary'), hint: t('settings.alerts.groupLibraryHint'), moments: libraryMoments }

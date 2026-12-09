@@ -87,6 +87,7 @@
 	"sources.uses.feed": "lista najnovijih",
 	"sources.uses.hand": "ručna pretraga",
 	"sources.uses.none": "ne koristi se",
+	"sources.uses.onlyIfEmpty": "samo kada ostali ne nađu ništa",
 	"sources.bridge.removeTitle": "Ukloniti {name}?",
 	"sources.bridge.find": "Pronađi {name} na mojoj mreži",
 	"sources.bridge.noneFound": "Nijedan {name} se nije javio na tvojoj mreži.",

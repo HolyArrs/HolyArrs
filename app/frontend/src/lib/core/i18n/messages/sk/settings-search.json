@@ -23,6 +23,8 @@
 "settings.search.refuseEarlyHint": "Pravdepodobne falošné. Ručný výber vydania ich stále zobrazí, s varovaním.",
 "settings.search.refuseTiny": "Zamietnuť falošné podľa veľkosti a typu súboru",
 "settings.search.refuseTinyHint": "Príliš malé Vydania, prázdne súbory, useknuté videá a .wmv alebo .asf pod názvami HD",
+	"settings.search.wrongAudio": "Odmietať stiahnutia so zlým zvukom",
+	"settings.search.wrongAudioHint": "Keď chýba jazyk, ktorý Verzia požaduje, vydanie sa odmietne a hľadá sa znova. Stopy bez jazyka naďalej čakajú na kontrolu.",
 "settings.search.grace": "Hodiny, o ktoré môže byť Vydanie predčasné",
 "settings.search.graceHint": "Kvôli časovým pásmam. Predvolené 24.",
 "settings.search.floors": "Kontrolovať veľkosti súborov pri importe",

@@ -87,6 +87,7 @@
 	"sources.uses.feed": "seznam nejnovějších",
 	"sources.uses.hand": "ruční hledání",
 	"sources.uses.none": "nepoužívá se",
+	"sources.uses.onlyIfEmpty": "jen když ostatní nic nenajdou",
 	"sources.bridge.removeTitle": "Odebrat {name}?",
 	"sources.bridge.find": "Najít {name} v mé síti",
 	"sources.bridge.noneFound": "Ve vaší síti neodpověděl žádný {name}.",

@@ -31,6 +31,9 @@ type gridTitle struct {
 	// Resolutions are a show's episode file resolutions, for the Resolution
 	// filter (a movie's come from its Slots' files).
 	Resolutions []int `json:"resolutions,omitempty"`
+	// ExtraCopies is how many extra copies of the title were found on disk,
+	// for the Library's "More than one copy" filter.
+	ExtraCopies int `json:"extra_copies,omitempty"`
 }
 
 type gridVersion struct {

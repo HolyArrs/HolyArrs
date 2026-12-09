@@ -329,21 +329,11 @@ func (m *Manager) keepFilesWhy(ctx context.Context, e Engine, dr domain.Download
 	if dr.Protocol == "usenet" {
 		return ""
 	}
-	all, err := listEverything(ctx, e, dr)
+	all, err := m.clientJobs(ctx, e, dr)
 	if err != nil {
-		return "HolyArrs could not check whether another torrent uses them"
+		return cantCheckShared
 	}
-	sep := theirSep(content)
-	for _, o := range all {
-		oc := contentOf(o)
-		if oc == "" || strings.EqualFold(o.ID, j.ID) {
-			continue
-		}
-		if oc == content || strings.HasPrefix(oc, content+sep) || strings.HasPrefix(content, oc+sep) {
-			return "another torrent in " + dr.Name + " uses " + content
-		}
-	}
-	return ""
+	return sharedWhy(dr, all, j, func(Job) bool { return false })
 }
 
 // contentOf is where a job's data is, as the client sees it.

@@ -83,5 +83,9 @@
 	"settings.requests.cleanupOn": "در {service} · {size}",
 	"settings.requests.cleanupRemove": "حذف",
 	"settings.requests.plexAdd": "عنوان‌های درخواست‌شده را به فهرست‌های تماشای Plex اضافه کن",
-	"settings.requests.plexAddHint": "هر کس آن را برای خودش در حساب من روشن می‌کند. عنوانی که خودش دستی اضافه کرده هرگز برداشته نمی‌شود."
+	"settings.requests.plexAddHint": "هر کس آن را برای خودش در حساب من روشن می‌کند. عنوانی که خودش دستی اضافه کرده هرگز برداشته نمی‌شود.",
+	"settings.requests.favourites": "علاقه‌مندی‌های Jellyfin و Emby",
+	"settings.requests.favouritesDesc": "فهرست تماشا ندارند، پس عنوان وقتی برسد علامت می‌خورد.",
+	"settings.requests.favouritesOn": "عنوان‌های درخواستی را به علاقه‌مندی‌ها اضافه کن",
+	"settings.requests.favouritesOnHint": "هر کس آن را برای خودش در حساب من روشن می‌کند. موردی که خودش دستی علاقه‌مندی کرده هرگز برداشته نمی‌شود."
 }

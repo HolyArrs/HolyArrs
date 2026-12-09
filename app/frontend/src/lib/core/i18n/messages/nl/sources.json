@@ -87,6 +87,7 @@
 	"sources.uses.feed": "lijst met het nieuwste",
 	"sources.uses.hand": "met de hand zoeken",
 	"sources.uses.none": "niet gebruikt",
+	"sources.uses.onlyIfEmpty": "alleen als de andere niets vinden",
 	"sources.bridge.removeTitle": "{name} verwijderen?",
 	"sources.bridge.find": "{name} zoeken in mijn netwerk",
 	"sources.bridge.noneFound": "Geen {name} antwoordde in je netwerk.",

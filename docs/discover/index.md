@@ -14,3 +14,13 @@ Find something to watch or listen to, then ask for it or add it.
 | [Calendar](./calendar/) | See release dates for your Library and follow titles |
 
 Every card opens the title page, where you can ask for the title or add it.
+
+## Filter Search
+
+Search finds titles by their name, or by a description such as "scary movies from the 90s". Open **Filters** next to the type switch to narrow it:
+
+- **Years**: from and to, for example 1972 to 1982.
+- **Lowest rating**: 6+, 7+ or 8+, using the TMDB rating out of 10. Only titles with at least 50 votes count.
+- **Leave out**: Animation, Anime (animation first made in Japanese) or Kids and family.
+
+Filters work with no words at all, and you can type them instead: "80s horror rated 7+ no anime". A typed name followed by "collection" lists the whole film series, for example "harry potter collection". Filters stay in the page address, so Back and shared links keep them.

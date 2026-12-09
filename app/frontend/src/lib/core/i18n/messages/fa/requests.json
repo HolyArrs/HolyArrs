@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "پیام افزونه‌ها",
 	"requests.moment.plugin_message.body": "افزونه‌ای که اجازه داده‌اید پیامی می‌فرستد.",
+	"requests.moment.daily_summary.title": "خلاصه روزانه",
+	"requests.moment.daily_summary.body": "برای کارکنان: هر صبح، چه چیزی رسید و چه چیزی ناموفق بود.",
 	"requests.words.via": "{who} از طریق {plugin}",
 	"requests.moment.ask_waiting.title": "درخواست جدید",
 	"requests.moment.ask_waiting.body": "برای کارکنان: یک فیلم، سریال یا هنرمند منتظر تأیید است.",
@@ -253,6 +255,8 @@
 	"requests.add.followHint": "در تقویمم نشانش بده.",
 	"requests.add.cancel": "انصراف",
 	"requests.add.submit": "افزودن به کتابخانه",
+	"requests.add.laterHint": "بدون دانلود به کتابخانه اضافه می‌کند. وقتی فضا داشتید «اکنون دانلود کن» را بزنید.",
+	"requests.add.later": "افزودن برای بعد",
 	"requests.add.submitChoose": "افزودن و انتخاب نسخه",
 	"requests.addArtist.albums": "آلبوم‌هایی که به‌روز نگه داشته می‌شوند",
 	"requests.addArtist.newAlbums": "آلبوم‌های جدید",
@@ -631,5 +635,7 @@
 	"requests.add.mainFolder": "همان پوشهٔ نسخهٔ اصلی",
 	"requests.add.pickInGroup": "گروه ذخیره‌سازی {group} روی دستی تنظیم شده است: یکی از پوشه‌هایش را انتخاب کنید.",
 	"requests.add.autoGoes": "به {folder} می‌رود ({group}).",
-	"requests.add.autoNone": "اکنون هیچ گروه ذخیره‌سازی پوشه‌ای با جای خالی ندارد."
+	"requests.add.autoNone": "اکنون هیچ گروه ذخیره‌سازی پوشه‌ای با جای خالی ندارد.",
+	"requests.lists.simkl": "فهرست Simkl",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

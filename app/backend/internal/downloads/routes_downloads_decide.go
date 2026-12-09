@@ -6,6 +6,7 @@ import (
 	"errors"
 	"net/http"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"time"
 
@@ -134,6 +135,10 @@ type DecisionView struct {
 	ImportFolder string `json:"import_folder,omitempty"`
 	// Reading: Import again reads the download's folder right now.
 	Reading bool `json:"reading,omitempty"`
+	// InTheWay: a file HolyArrs did not place sits where this one goes.
+	// The card offers Keep the one there (a rescan links it) and Replace it
+	// (it goes to Recently deleted, and comes back if the import fails).
+	InTheWay bool `json:"in_the_way,omitempty"`
 }
 
 // why sorts a Slot's last reason into the ways it ends up waiting.
@@ -233,6 +238,9 @@ func (a *Web) decisions(ctx context.Context, slotID int64) ([]DecisionView, erro
 		if out[i].DownloadID != nil {
 			out[i].ImportFolder = a.importer().ReviewFolder(ctx, *out[i].DownloadID)
 			out[i].Reading = a.Manager().Rereading(*out[i].DownloadID)
+			if importer.TargetTaken(out[i].Reason) {
+				_, out[i].InTheWay = a.importer().TakenStep(ctx, out[i].SlotID, *out[i].DownloadID)
+			}
 		}
 		if out[i].Reason != "" {
 			out[i].Reason = upperFirst(out[i].Reason) + "."
@@ -271,7 +279,7 @@ func (a *Web) decide(w http.ResponseWriter, r *http.Request) {
 		Pack    bool   `json:"pack"`
 		Replace bool   `json:"replace"`
 	}
-	if !webserver.Decode(w, r, &in, `body is {"action": "search" | "turn_down" | "stop" | "import", "pack": bool (optional, for every episode of the same download), "replace": bool (import only)}`) {
+	if !webserver.Decode(w, r, &in, `body is {"action": "search" | "turn_down" | "stop" | "import" | "replace_in_the_way" | "keep_in_the_way", "pack": bool (optional, for every episode of the same download), "replace": bool (import only)}`) {
 		return
 	}
 	list, err := a.decisions(r.Context(), id)
@@ -316,6 +324,10 @@ func (a *Web) decide(w http.ResponseWriter, r *http.Request) {
 	switch in.Action {
 	case "import":
 		a.importReviewFile(w, r, dv, in.Pack, in.Replace)
+	case "replace_in_the_way":
+		a.replaceInTheWay(w, r, targets)
+	case "keep_in_the_way":
+		a.keepInTheWay(w, r, dv)
 	case "turn_down":
 		if dv.ReleaseID == nil {
 			webserver.Fail(w, http.StatusConflict, "there is no Release to turn down for this "+noun)
@@ -459,6 +471,55 @@ func (a *Web) importReviewFile(w http.ResponseWriter, r *http.Request, dv Decisi
 		return
 	}
 	webserver.WriteJSON(w, http.StatusOK, map[string]any{"action": "import", "result": res})
+}
+
+// replaceInTheWay puts each card's downloaded file in place of the file
+// HolyArrs did not place that blocks it (Replace it). The file in the way
+// goes to Recently deleted and comes back when the import fails.
+func (a *Web) replaceInTheWay(w http.ResponseWriter, r *http.Request, targets []DecisionView) {
+	var res []importer.ByHandResult
+	for _, t := range targets {
+		if !t.InTheWay || t.DownloadID == nil {
+			continue
+		}
+		one, err := a.importer().ReplaceTaken(r.Context(), t.SlotID, *t.DownloadID, actor(r))
+		if err != nil {
+			webserver.Internal(w, "api", err)
+			return
+		}
+		res = append(res, one)
+	}
+	if len(res) == 0 {
+		webserver.Fail(w, http.StatusConflict, "no file is in the way of this download any more; import again")
+		return
+	}
+	if len(res) == 1 && res[0].Outcome != "placed" {
+		webserver.Fail(w, http.StatusConflict, res[0].Error)
+		return
+	}
+	webserver.WriteJSON(w, http.StatusOK, map[string]any{"action": "replace_in_the_way", "results": res})
+}
+
+// keepInTheWay keeps the file HolyArrs did not place (Keep the one there):
+// a rescan of the title links it to its episode or movie, as Sonarr and
+// Radarr rescan when an import finds its target taken. Nothing on disk
+// changes.
+func (a *Web) keepInTheWay(w http.ResponseWriter, r *http.Request, dv DecisionView) {
+	if !dv.InTheWay {
+		webserver.Fail(w, http.StatusConflict, "no file is in the way of this download any more; import again")
+		return
+	}
+	if a.Queue == nil {
+		webserver.Fail(w, http.StatusServiceUnavailable, "searches are not running")
+		return
+	}
+	const kind = "rescan_title" // library.KindRescanTitle
+	jid, _, err := a.Queue.Enqueue(r.Context(), kind, &domain.Subject{Type: "title", ID: dv.TitleID}, nil, kind+":"+strconv.FormatInt(dv.TitleID, 10), actor(r))
+	if err != nil {
+		webserver.Internal(w, "api", err)
+		return
+	}
+	webserver.WriteJSON(w, http.StatusAccepted, map[string]any{"action": "keep_in_the_way", "job_id": jid})
 }
 
 // clearNow tries every imported download still waiting to be cleared from

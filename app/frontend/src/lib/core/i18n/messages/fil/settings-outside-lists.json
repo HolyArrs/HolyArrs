@@ -95,5 +95,11 @@
 	"settings.outsideLists.traktSignOut": "Mag-sign out sa Trakt",
 	"settings.outsideLists.traktSignedIn": "Naka-sign in sa Trakt",
 	"settings.outsideLists.traktSignedOut": "Naka-sign out sa Trakt",
-	"settings.outsideLists.traktClientSecretLabel": "Client secret (kung mayroon lang ang iyong Trakt app)"
+	"settings.outsideLists.traktClientSecretLabel": "Client secret (kung mayroon lang ang iyong Trakt app)",
+	"settings.outsideLists.traktOwnerOnly": "Ang may-ari lang ang nagsa-sign in sa Trakt dito. Mag-sign in gamit ang sarili mong Trakt sa <a>Aking account</a>.",
+	"settings.outsideLists.simklKey": "Simkl key",
+	"settings.outsideLists.simklKeySaved": "Na-save ang Simkl key",
+	"settings.outsideLists.simklInfo": "Kailangan ng mga listahan ng Simkl ang Client ID ng Simkl app na gagawin mo sa simkl.com. Naka-encrypt itong nakatago at hindi na ipapakita nang buo.",
+	"settings.outsideLists.pasteSimklKey": "I-paste ang Simkl API key mo",
+	"settings.outsideLists.replaceSimklKey": "Palitan ang Simkl key"
 }

@@ -1,6 +1,6 @@
 <script module lang="ts">
 	// Back to Search reuses what was on screen: the answers kept when Search was left, for that history entry and address only (a fresh visit loads anew).
-	import { historyIndex, SearchField, BrowseTile, MusicBrowseSections, MosaicReveal, browseCols, browseHref, BROWSE_ROWS, readCategory, readMood, shownCount, tileHue, SHELF_MIN, live, libraryNote, isIDTerm, rankTop, readScope, scopeAddress, searchAddress, type SearchScope, describes, found, plainPath, understood, type PlainAnswer } from '#lib/discover/index.ts';
+	import { historyIndex, SearchField, BrowseTile, MusicBrowseSections, MosaicReveal, browseCols, browseHref, BROWSE_ROWS, readCategory, readMood, shownCount, tileHue, SHELF_MIN, live, libraryNote, isIDTerm, rankTop, readScope, scopeAddress, searchAddress, type SearchScope, found, understood } from '#lib/discover/index.ts';
 	let kept: { key: string; data: unknown } | null = null;
 	function entryKey(): string {
 		if (typeof history === 'undefined') return '';
@@ -13,6 +13,7 @@
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { serverWords } from '#lib/core/i18n/server-words.ts';
 	import { createSearchEntry, createSearchArtists, createSearchRecent, createSearchBrowse, SearchShowCard } from '#lib/discover/index.ts';
+	import { SearchFilters, createSearchFiltered, writeFilters } from '#lib/discover/index.ts';
 	import { artistCard, inLibrary, movieCard, personCard, showCard, type Card, type LibraryAnswer } from '#lib/discover/index.ts';
 	import { type IconName } from '#lib/ui/Icon.svelte';
 	import Button from '#lib/ui/Button.svelte';
@@ -100,7 +101,9 @@
 
 	let lib = $state<LibraryAnswer | null>(null);
 	// Search in plain words: asked only when the words describe a title.
-	let plainAns = $state<PlainAnswer | null>(null);
+	const sf = createSearchFiltered({ here, run: () => void run() });
+	const plainAns = $derived(sf.answer);
+	const filtering = $derived(sf.on && sf.applies(scope) && !searchField.term.trim());
 	const plainShown = $derived(found(plainAns) && plainAns?.query.text === searchField.term.trim());
 	const plainCards = $derived((plainAns?.more ?? []).map((item) => ({ item, c: discoverCard(item, 'plain') })));
 	const ONLY_KEY = 'holyarrs.search.only-library';
@@ -152,7 +155,7 @@
 	const ownAddresses = new Set<string>();
 	function writeAddress() {
 		const current = here();
-		const url = scopeAddress(current, scope, searchField.term);
+		const url = writeFilters(scopeAddress(current, scope, searchField.term), sf.filters);
 		if (searchField.term.trim() || !(browse.mood || browse.mgenre || browse.cat)) for (const k of ['mood', 'genre', 'type', 'mgenre', 'cat']) url.searchParams.delete(k);
 		if (url.href === current.href) return;
 		ownAddresses.add(url.href);
@@ -188,7 +191,8 @@
 		}
 		error = '';
 		noTMDB = false;
-		if (q) browse.mood = browse.mgenre = browse.cat = null;
+		if (q || sf.on) browse.mood = browse.mgenre = browse.cat = null;
+		sf.ask(q, scope, isLatest);
 		if (!q) {
 			lib = null;
 			stale = null;
@@ -214,13 +218,6 @@
 			.catch(() => {
 				if (isLatest()) lib = { titles: [], albums: [], people: [] };
 			});
-		plainAns = null;
-		if (describes(q))
-			api.get<PlainAnswer>(plainPath(q))
-				.then((r) => {
-					if (isLatest()) plainAns = r;
-				})
-				.catch(() => {});
 		const jobs: Record<Card['type'], () => Promise<Card[]>> = {
 			movie: () => api.get<{ movies: LookupMovie[] }>(`/titles/lookup?term=${enc}`).then((r) => r.movies.map(movieCard).filter((c): c is Card => !!c)),
 			show: () => api.get<{ shows: LookupShow[] }>(`/shows/lookup?term=${enc}`).then((r) => r.shows.map(showCard)),
@@ -349,7 +346,7 @@
 			api.get<{ pick_rules: PickRulesView[] }>('/pick-rules').then((r) => (artists.rules = r.pick_rules)).catch(() => {});
 			api.get<MusicSettings>('/settings/music').then((r) => (artists.musicDefaults = r)).catch(() => {});
 		}
-		if (searchField.term.trim() && !kept0) void run();
+		if ((searchField.term.trim() || sf.on) && !kept0) void run();
 		searchHooks.submit = () => void run(new SubmitEvent('submit'));
 		searchHooks.blur = blurred;
 		searchHooks.exit = entry.exit;
@@ -375,7 +372,7 @@
 			const back = here();
 			const bq = back.searchParams.get('q') ?? '';
 			const bs = readScope(back.searchParams.get('kind'));
-			if (bq === searchField.term && bs === scope) return;
+			if (!sf.load(back) && bq === searchField.term && bs === scope) return;
 			searchField.term = lastTerm = bq;
 			scope = bs;
 			void run();
@@ -390,7 +387,7 @@
 		browse.cat = readCategory(dest.url.searchParams);
 		browse.mgenre = dest.url.searchParams.get('mgenre')?.trim() || null;
 		void tick().then(() => focusOnOpen());
-		if (q === searchField.term && s === scope) return;
+		if (!sf.load(dest.url) && q === searchField.term && s === scope) return;
 		searchField.term = lastTerm = q;
 		scope = s;
 		void run();
@@ -480,9 +477,10 @@
 	<div class="phone-field"><SearchField searchKey="" testid="search-box-phone" id="q-phone" closable={false} /></div>
 	<MetadataNotice />
 
-	{#if scopeOptions.length > 2}
+	{#if scopeOptions.length > 2 || sf.applies(scope)}
 		<div class="types" data-pin-pills>
-			<SegmentedControl options={scopeOptions} value={scope} label={t('discover.search.lookIn')} testid="search-scope" onchange={setScope} />
+			{#if scopeOptions.length > 2}<SegmentedControl options={scopeOptions} value={scope} label={t('discover.search.lookIn')} testid="search-scope" onchange={setScope} />{/if}
+			{#if sf.applies(scope)}<SearchFilters value={sf.filters} onchange={(f) => sf.set(f)} />{/if}
 		</div>
 	{/if}
 
@@ -497,7 +495,7 @@
 		{#if waiting}<p class="sr-only">{t('discover.search.searchingFor', { v: searchField.term.trim() })}</p>{/if}
 		{#if plainShown && plainAns}
 			<section class="plain" aria-labelledby="plain-h" data-testid="search-plain">
-				<h2 id="plain-h" class="h2">{t('discover.search.matchesForYourDescription')}</h2>
+				<h2 id="plain-h" class="h2">{searchField.term.trim() ? t('discover.search.matchesForYourDescription') : t('discover.search.matchesForYourFilters')}</h2>
 				<p class="muted understood">{t('discover.search.understoodAs', { v: understood(plainAns.query) })}</p>
 				{#if plainAns.titles.length}
 					<Shelf title={t('discover.search.inYourLibrary')} item="var(--title-item)" placeholder="wide" lines={1}>
@@ -506,10 +504,10 @@
 						{/each}
 					</Shelf>
 				{/if}
-				{#if plainCards.length}
-					<Shelf title={t('discover.search.moreLikeThat')} item="var(--title-item)" placeholder="wide" lines={1}>
-						{#each plainCards as { item, c } (c.key)}{@render discover(item, c)}{/each}
-					</Shelf>
+				{#if plainCards.length && !searchField.term.trim()}
+					<ul class="grid plain-grid">{#each plainCards as { item, c } (c.key)}<li>{@render discover(item, c)}</li>{/each}</ul>
+				{:else if plainCards.length}
+					<Shelf title={t('discover.search.moreLikeThat')} item="var(--title-item)" placeholder="wide" lines={1}>{#each plainCards as { item, c } (c.key)}{@render discover(item, c)}{/each}</Shelf>
 				{/if}
 			</section>
 		{/if}
@@ -574,6 +572,8 @@
 			</section>
 		{:else if waiting && !stale && slow}
 			{@render resultsSkeleton()}
+		{:else if filtering}
+			{#if sf.busy}{@render resultsSkeleton()}{:else if !plainShown}<div class="empty" data-testid="search-filters-empty"><h2 class="h2">{t('discover.searchFilters.nothing')}</h2><Button variant="secondary" onclick={() => sf.clear()}>{t('discover.searchFilters.clear')}</Button></div>{/if}
 		{:else if !searchField.term.trim() || (waiting && !stale)}
 			{#if recents.recent.length}
 				<section class="recent" aria-labelledby="recent-h">
@@ -750,7 +750,8 @@
 	.phone-field { display: none; }
 	@media (max-width: 767px) { .phone-field { position: sticky; top: 8px; z-index: 22; display: flex; justify-content: center; } .phone-field :global(.ui-search) { width: 100%; } }
 	/* The same floating glass pill as Explore's type switch. */
-	.types { display: flex; justify-content: center; pointer-events: none; }
+	.types { display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; pointer-events: none; }
+	.types > :global(.ui-btn) { pointer-events: auto; }
 	.types :global(.ui-seg) { pointer-events: auto; background: color-mix(in srgb, var(--surface-2) 70%, transparent); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); box-shadow: 0 10px 30px rgb(0 0 0 / 0.28), 0 0 0 0.5px color-mix(in srgb, var(--text) 14%, transparent); }
 	@media (max-width: 767px) { .types :global(.ui-seg) { display: grid; width: 100%; } .types :global(.ui-seg button) { padding: 0 6px; } }
 	/* Narrow phones: the words stay (they say more than the icons), the icons go, so five kinds fit in one row; a long word wraps, never cut. */
@@ -775,6 +776,7 @@
 	.ghost { aspect-ratio: 3 / 4; border-radius: 16px; }
 	.more .tiles { width: 100%; }
 	.grid-sk { min-width: 0; }
+	.grid.plain-grid { margin-top: 16px; }
 	.results-sk { display: flex; flex-direction: column; gap: 32px; min-width: 0; }
 	.mood-head { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin-bottom: 8px; } .mood-head p { margin: 0; }
 	.mood { display: flex; flex-direction: column; gap: 16px; }

@@ -95,5 +95,11 @@
 	"settings.outsideLists.traktSignOut": "Logi Traktist välja",
 	"settings.outsideLists.traktSignedIn": "Traktisse sisse logitud",
 	"settings.outsideLists.traktSignedOut": "Traktist välja logitud",
-	"settings.outsideLists.traktClientSecretLabel": "Client secret (ainult kui sinu Trakti rakendusel see on)"
+	"settings.outsideLists.traktClientSecretLabel": "Client secret (ainult kui sinu Trakti rakendusel see on)",
+	"settings.outsideLists.traktOwnerOnly": "Siin logib Trakti sisse ainult omanik. Logi oma Traktiga sisse jaotises <a>Minu konto</a>.",
+	"settings.outsideLists.simklKey": "Simkl-i võti",
+	"settings.outsideLists.simklKeySaved": "Simkl-i võti salvestatud",
+	"settings.outsideLists.simklInfo": "Simkl-i nimekirjad vajavad Simkl-i rakenduse Client ID-d, mille lood lehel simkl.com. See salvestatakse krüptitult ning täielikult enam kunagi ei näidata.",
+	"settings.outsideLists.pasteSimklKey": "Kleebi oma Simkl-i API võti",
+	"settings.outsideLists.replaceSimklKey": "Asenda Simkl-i võti"
 }

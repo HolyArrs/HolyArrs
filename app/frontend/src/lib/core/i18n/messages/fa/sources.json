@@ -87,6 +87,7 @@
 	"sources.uses.feed": "فهرست جدیدترین‌ها",
 	"sources.uses.hand": "جستجوی دستی",
 	"sources.uses.none": "استفاده نمی‌شود",
+	"sources.uses.onlyIfEmpty": "فقط وقتی بقیه چیزی پیدا نکنند",
 	"sources.bridge.removeTitle": "{name} حذف شود؟",
 	"sources.bridge.find": "پیدا کردن {name} در شبکهٔ من",
 	"sources.bridge.noneFound": "هیچ {name} در شبکهٔ شما پاسخ نداد.",

@@ -95,5 +95,11 @@
 	"settings.outsideLists.traktSignOut": "Trakt에서 로그아웃",
 	"settings.outsideLists.traktSignedIn": "Trakt에 로그인됨",
 	"settings.outsideLists.traktSignedOut": "Trakt에서 로그아웃됨",
-	"settings.outsideLists.traktClientSecretLabel": "클라이언트 시크릿(Trakt 앱에 있는 경우에만)"
+	"settings.outsideLists.traktClientSecretLabel": "클라이언트 시크릿(Trakt 앱에 있는 경우에만)",
+	"settings.outsideLists.traktOwnerOnly": "여기서는 소유자만 Trakt에 로그인합니다. 내 Trakt는 <a>내 계정</a>에서 로그인하세요.",
+	"settings.outsideLists.simklKey": "Simkl 키",
+	"settings.outsideLists.simklKeySaved": "Simkl 키를 저장했습니다",
+	"settings.outsideLists.simklInfo": "Simkl 목록에는 simkl.com에서 직접 만든 Simkl 앱의 클라이언트 ID가 필요합니다. 암호화되어 저장되며 전체를 다시 표시하지 않습니다.",
+	"settings.outsideLists.pasteSimklKey": "Simkl API 키 붙여넣기",
+	"settings.outsideLists.replaceSimklKey": "Simkl 키 교체"
 }
