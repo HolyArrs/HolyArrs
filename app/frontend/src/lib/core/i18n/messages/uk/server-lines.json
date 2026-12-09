@@ -244,6 +244,7 @@
 	"server.discover.too-many-lookups-try-again-in": "забагато пошуків; спробуй за хвилину",
 	"server.discover.type-must-be-all-movies-or": "type має бути all, movies або shows",
 	"server.discover.type-must-be-all-movies-or-2": "type має бути all, movies або shows, а region — кодом країни",
+	"server.downloads.no-file-is-in-the-way": "цьому завантаженню вже не заважає жоден файл; імпортуйте знову",
 	"server.downloads.a-tracker-is-an-http-https": "трекер — це адреса http, https або udp в інтернеті (для локальних потрібен доступ завантажувача до локальної мережі): {u}",
 	"server.downloads.add-500-torrents-at-most-at": "додавай щонайбільше 500 торентів за раз",
 	"server.downloads.added": "Додано",
@@ -2537,5 +2538,13 @@
 	"server.requests.link-your-jellyfin-or-emby-account": "спочатку прив'яжіть обліковий запис Jellyfin або Emby",
 	"server.requests.the-owner-has-not-added-a": "власник не додав застосунок Trakt у Налаштування > Зовнішні списки",
 	"server.requests.your-account-may-not-use-trakt": "ваш обліковий запис не може використовувати Trakt тут",
-	"server.requests.only-the-owner-signs-in-with": "Тут у Trakt входить лише власник. Увійдіть зі своїм Trakt у розділі Мій обліковий запис."
+	"server.requests.only-the-owner-signs-in-with": "Тут у Trakt входить лише власник. Увійдіть зі своїм Trakt у розділі Мій обліковий запис.",
+	"server.requests.send-key-simkl-app-client-id": "надішли {\"key\": \"<ідентифікатор клієнта застосунку Simkl>\"}",
+	"server.requests.the-owner-has-not-added-a-2": "власник не додав застосунок Simkl у Налаштування > Зовнішні списки",
+	"server.requests.your-account-may-not-use-simkl": "ваш обліковий запис не може використовувати Simkl тут",
+	"server.metadata.add-your-simkl-app-s-client": "спершу додайте client id свого застосунку Simkl",
+	"server.metadata.start-the-simkl-sign-in-first": "спершу почніть вхід у сервіс Simkl",
+	"server.metadata.simkl-ended-the-sign-in-sign": "сервіс Simkl завершив вхід; увійдіть знову в розділі Мій обліковий запис",
+	"server.metadata.simkl-turned-down-the-simkl-app": "сервіс Simkl відхилив client id застосунку Simkl; перевірте його в Налаштування > Зовнішні списки",
+	"server.metadata.simkl-is-not-answering-right-now": "сервіс Simkl зараз не відповідає; спробуйте трохи згодом"
 }

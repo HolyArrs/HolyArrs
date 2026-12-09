@@ -633,5 +633,7 @@
 	"requests.add.mainFolder": "ప్రధాన కాపీ ఉన్న అదే ఫోల్డర్",
 	"requests.add.pickInGroup": "స్టోరేజ్ గ్రూప్ {group} మాన్యువల్‌కు సెట్ చేయబడింది: దాని ఫోల్డర్‌లలో ఒకటి ఎంచుకోండి.",
 	"requests.add.autoGoes": "{folder}కి వెళ్తుంది ({group}).",
-	"requests.add.autoNone": "ప్రస్తుతం ఏ స్టోరేజ్ గ్రూప్‌లోనూ స్థలం ఉన్న ఫోల్డర్ లేదు."
+	"requests.add.autoNone": "ప్రస్తుతం ఏ స్టోరేజ్ గ్రూప్‌లోనూ స్థలం ఉన్న ఫోల్డర్ లేదు.",
+	"requests.lists.simkl": "Simkl జాబితా",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

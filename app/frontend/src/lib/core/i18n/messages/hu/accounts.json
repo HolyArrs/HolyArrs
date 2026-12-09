@@ -470,5 +470,17 @@
 	"accounts.account.traktSignedIn": "Bejelentkezve a Traktba",
 	"accounts.account.traktSignedOut": "Kijelentkezve a Traktból",
 	"accounts.account.traktDenied": "A Trakt-bejelentkezést elutasították.",
-	"accounts.account.traktExpired": "A kód lejárt. Kezdje újra."
+	"accounts.account.traktExpired": "A kód lejárt. Kezdje újra.",
+	"accounts.account.simkl": "Simkl",
+	"accounts.account.simklDesc": "Jelentkezz be a saját Simkl-fiókoddal, hogy áthozd, amit ott nézel.",
+	"accounts.account.simklBringIn": "Hozd át, amit máshol nézek",
+	"accounts.account.simklBringInHint": "Amit a Simkl szolgáltatásban megnéztél, a könyvtáradban megnézettként jelenik meg.",
+	"accounts.account.simklNotSignedIn": "Nem vagy bejelentkezve a Simkl szolgáltatásba",
+	"accounts.account.simklSignIn": "Bejelentkezés Simkl-fiókkal",
+	"accounts.account.simklDeviceSteps": "Bármely eszközön nyissa meg ezt: <a>{url}</a>, és írja be: <code>{code}</code>. Ez az oldal vár, amíg jóvá nem hagyja.",
+	"accounts.account.simklSignOut": "Kijelentkezés a Simkl szolgáltatásból",
+	"accounts.account.simklSignedIn": "Bejelentkezve a Simkl szolgáltatásba",
+	"accounts.account.simklSignedOut": "Kijelentkezve a Simkl szolgáltatásból",
+	"accounts.account.simklExpired": "A kód lejárt. Kezdje újra.",
+	"accounts.account.simklSignedInState": "Bejelentkezve a Simkl szolgáltatásba"
 }

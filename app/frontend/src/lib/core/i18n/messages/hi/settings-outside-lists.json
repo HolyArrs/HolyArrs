@@ -96,5 +96,10 @@
 	"settings.outsideLists.traktSignedIn": "Trakt में साइन इन हो गया",
 	"settings.outsideLists.traktSignedOut": "Trakt से साइन आउट हो गया",
 	"settings.outsideLists.traktClientSecretLabel": "Client secret (सिर्फ़ अगर आपके Trakt ऐप में हो)",
-	"settings.outsideLists.traktOwnerOnly": "यहाँ केवल मालिक Trakt में साइन इन करता है। अपने Trakt से <a>मेरा खाता</a> में साइन इन करें।"
+	"settings.outsideLists.traktOwnerOnly": "यहाँ केवल मालिक Trakt में साइन इन करता है। अपने Trakt से <a>मेरा खाता</a> में साइन इन करें।",
+	"settings.outsideLists.simklKey": "Simkl कुंजी",
+	"settings.outsideLists.simklKeySaved": "Simkl कुंजी सेव हुई",
+	"settings.outsideLists.simklInfo": "Simkl सूचियों के लिए simkl.com पर बनाए गए Simkl ऐप की Client ID चाहिए। यह एन्क्रिप्ट करके रखी जाती है और दोबारा पूरी नहीं दिखाई जाती।",
+	"settings.outsideLists.pasteSimklKey": "अपनी Simkl API कुंजी पेस्ट करें",
+	"settings.outsideLists.replaceSimklKey": "Simkl कुंजी बदलें"
 }

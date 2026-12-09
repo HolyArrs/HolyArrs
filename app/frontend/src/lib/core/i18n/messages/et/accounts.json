@@ -470,5 +470,17 @@
 	"accounts.account.traktSignedIn": "Traktisse sisse logitud",
 	"accounts.account.traktSignedOut": "Traktist välja logitud",
 	"accounts.account.traktDenied": "Trakti sisselogimine lükati tagasi.",
-	"accounts.account.traktExpired": "Kood aegus. Alusta uuesti."
+	"accounts.account.traktExpired": "Kood aegus. Alusta uuesti.",
+	"accounts.account.simkl": "Simkl",
+	"accounts.account.simklDesc": "Logi sisse oma Simkl-i kontoga, et tuua sisse, mida seal vaatad.",
+	"accounts.account.simklBringIn": "Too sisse, mida mujal vaatan",
+	"accounts.account.simklBringInHint": "Mida Simkl-i teenuses vaatasid, näidatakse sinu kogus vaadatuna.",
+	"accounts.account.simklNotSignedIn": "Simkl-i teenusesse pole sisse logitud",
+	"accounts.account.simklSignIn": "Logi sisse Simkl-i kontoga",
+	"accounts.account.simklDeviceSteps": "Ava mis tahes seadmes <a>{url}</a> ja sisesta <code>{code}</code>. See leht ootab, kuni sa kinnitad.",
+	"accounts.account.simklSignOut": "Logi Simkl-i teenusest välja",
+	"accounts.account.simklSignedIn": "Simkl-i teenusesse sisse logitud",
+	"accounts.account.simklSignedOut": "Simkl-i teenusest välja logitud",
+	"accounts.account.simklExpired": "Kood aegus. Alusta uuesti.",
+	"accounts.account.simklSignedInState": "Simkl-i teenusesse sisse logitud"
 }

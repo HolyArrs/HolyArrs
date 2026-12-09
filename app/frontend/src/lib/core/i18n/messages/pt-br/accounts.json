@@ -470,5 +470,17 @@
 	"accounts.account.traktSignedIn": "Conectado ao Trakt",
 	"accounts.account.traktSignedOut": "Desconectado do Trakt",
 	"accounts.account.traktDenied": "O login no Trakt foi recusado.",
-	"accounts.account.traktExpired": "O código expirou. Comece de novo."
+	"accounts.account.traktExpired": "O código expirou. Comece de novo.",
+	"accounts.account.simkl": "Simkl",
+	"accounts.account.simklDesc": "Entre com sua própria conta do Simkl para trazer o que você assiste lá.",
+	"accounts.account.simklBringIn": "Trazer o que assisto em outros lugares",
+	"accounts.account.simklBringInHint": "O que você assistiu no Simkl aparece como assistido na sua biblioteca.",
+	"accounts.account.simklNotSignedIn": "Não conectado ao Simkl",
+	"accounts.account.simklSignIn": "Entrar com o Simkl",
+	"accounts.account.simklDeviceSteps": "Em qualquer dispositivo, abra <a>{url}</a> e digite <code>{code}</code>. Esta página espera até você aprovar.",
+	"accounts.account.simklSignOut": "Sair do Simkl",
+	"accounts.account.simklSignedIn": "Conectado ao Simkl",
+	"accounts.account.simklSignedOut": "Desconectado do Simkl",
+	"accounts.account.simklExpired": "O código expirou. Comece de novo.",
+	"accounts.account.simklSignedInState": "Conectado ao Simkl"
 }

@@ -11,6 +11,7 @@
 	import AppTokens from './AppTokens.svelte';
 	import PluginLinks from './PluginLinks.svelte';
 	import TraktCard from './TraktCard.svelte';
+	import SimklCard from './SimklCard.svelte';
 	import LanguagePicker from './LanguagePicker.svelte';
 	import LanguageRetry from './LanguageRetry.svelte';
 	import AccountSecurity from './AccountSecurity.svelte';
@@ -559,6 +560,7 @@
 {/if}
 
 <TraktCard />
+<SimklCard />
 
 {#snippet devicesBody()}<Sessions path="/auth/sessions" first={5} /><AppTokens path="/auth/app-tokens" />{/snippet}
 <SettingsCard id="sessions-me" title={t('accounts.account.devices')} description={t('accounts.account.devicesDesc')} icon="tv" children={plain ? undefined : devicesBody} advanced={plain ? devicesBody : undefined} />

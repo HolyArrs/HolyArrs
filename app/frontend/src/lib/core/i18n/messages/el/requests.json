@@ -633,5 +633,7 @@
 	"requests.add.mainFolder": "Ίδιος φάκελος με το κύριο αντίγραφο",
 	"requests.add.pickInGroup": "Η ομάδα αποθήκευσης {group} είναι σε χειροκίνητη επιλογή: διαλέξτε έναν από τους φακέλους της.",
 	"requests.add.autoGoes": "Πηγαίνει στο {folder} ({group}).",
-	"requests.add.autoNone": "Καμία ομάδα αποθήκευσης δεν έχει φάκελο με χώρο αυτή τη στιγμή."
+	"requests.add.autoNone": "Καμία ομάδα αποθήκευσης δεν έχει φάκελο με χώρο αυτή τη στιγμή.",
+	"requests.lists.simkl": "Λίστα Simkl",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

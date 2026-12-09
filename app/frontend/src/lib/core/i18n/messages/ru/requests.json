@@ -633,5 +633,7 @@
 	"requests.add.mainFolder": "Та же папка, что и у основной копии",
 	"requests.add.pickInGroup": "Группа хранилищ {group} настроена на ручной выбор: выберите одну из её папок.",
 	"requests.add.autoGoes": "Попадёт в {folder} ({group}).",
-	"requests.add.autoNone": "Сейчас ни у одной группы хранилищ нет папки с местом."
+	"requests.add.autoNone": "Сейчас ни у одной группы хранилищ нет папки с местом.",
+	"requests.lists.simkl": "Список Simkl",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

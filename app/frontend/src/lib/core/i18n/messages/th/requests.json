@@ -633,5 +633,7 @@
 	"requests.add.mainFolder": "โฟลเดอร์เดียวกับสำเนาหลัก",
 	"requests.add.pickInGroup": "กลุ่มพื้นที่จัดเก็บ {group} ตั้งเป็นเลือกเอง: เลือกหนึ่งในโฟลเดอร์ของกลุ่มนี้",
 	"requests.add.autoGoes": "จะไปที่ {folder} ({group})",
-	"requests.add.autoNone": "ตอนนี้ไม่มีกลุ่มพื้นที่จัดเก็บใดมีโฟลเดอร์ที่มีที่ว่าง"
+	"requests.add.autoNone": "ตอนนี้ไม่มีกลุ่มพื้นที่จัดเก็บใดมีโฟลเดอร์ที่มีที่ว่าง",
+	"requests.lists.simkl": "รายการ Simkl",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

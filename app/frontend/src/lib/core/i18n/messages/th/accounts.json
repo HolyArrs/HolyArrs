@@ -470,5 +470,17 @@
 	"accounts.account.traktSignedIn": "เข้าสู่ระบบ Trakt แล้ว",
 	"accounts.account.traktSignedOut": "ออกจากระบบ Trakt แล้ว",
 	"accounts.account.traktDenied": "การเข้าสู่ระบบ Trakt ถูกปฏิเสธ",
-	"accounts.account.traktExpired": "รหัสหมดอายุแล้ว เริ่มใหม่อีกครั้ง"
+	"accounts.account.traktExpired": "รหัสหมดอายุแล้ว เริ่มใหม่อีกครั้ง",
+	"accounts.account.simkl": "Simkl",
+	"accounts.account.simklDesc": "ลงชื่อเข้าใช้ด้วยบัญชี Simkl ของคุณเองเพื่อดึงสิ่งที่คุณดูที่นั่นเข้ามา",
+	"accounts.account.simklBringIn": "ดึงสิ่งที่ฉันดูจากที่อื่นเข้ามา",
+	"accounts.account.simklBringInHint": "สิ่งที่คุณดูบน Simkl จะแสดงว่าดูแล้วในคลังของคุณ",
+	"accounts.account.simklNotSignedIn": "ยังไม่ได้ลงชื่อเข้าใช้ Simkl",
+	"accounts.account.simklSignIn": "เข้าสู่ระบบด้วย Simkl",
+	"accounts.account.simklDeviceSteps": "บนอุปกรณ์ใดก็ได้ เปิด <a>{url}</a> แล้วป้อน <code>{code}</code> หน้านี้จะรอจนกว่าคุณจะอนุมัติ",
+	"accounts.account.simklSignOut": "ออกจากระบบ Simkl",
+	"accounts.account.simklSignedIn": "เข้าสู่ระบบ Simkl แล้ว",
+	"accounts.account.simklSignedOut": "ออกจากระบบ Simkl แล้ว",
+	"accounts.account.simklExpired": "รหัสหมดอายุแล้ว เริ่มใหม่อีกครั้ง",
+	"accounts.account.simklSignedInState": "เข้าสู่ระบบ Simkl แล้ว"
 }

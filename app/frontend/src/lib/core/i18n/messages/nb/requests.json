@@ -633,5 +633,7 @@
 	"requests.add.mainFolder": "Samme mappe som hovedkopien",
 	"requests.add.pickInGroup": "Lagringsgruppen {group} er satt til Manuell: velg en av mappene.",
 	"requests.add.autoGoes": "Havner i {folder} ({group}).",
-	"requests.add.autoNone": "Ingen lagringsgruppe har en mappe med plass akkurat nå."
+	"requests.add.autoNone": "Ingen lagringsgruppe har en mappe med plass akkurat nå.",
+	"requests.lists.simkl": "Simkl-liste",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

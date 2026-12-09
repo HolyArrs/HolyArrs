@@ -470,5 +470,17 @@
 	"accounts.account.traktSignedIn": "Bei Trakt angemeldet",
 	"accounts.account.traktSignedOut": "Von Trakt abgemeldet",
 	"accounts.account.traktDenied": "Die Trakt-Anmeldung wurde abgelehnt.",
-	"accounts.account.traktExpired": "Der Code ist abgelaufen. Fang neu an."
+	"accounts.account.traktExpired": "Der Code ist abgelaufen. Fang neu an.",
+	"accounts.account.simkl": "Simkl",
+	"accounts.account.simklDesc": "Melde dich mit deinem eigenen Simkl-Konto an, um zu übernehmen, was du dort schaust.",
+	"accounts.account.simklBringIn": "Übernehmen, was ich woanders schaue",
+	"accounts.account.simklBringInHint": "Was du auf Simkl geschaut hast, erscheint in deiner Bibliothek als gesehen.",
+	"accounts.account.simklNotSignedIn": "Nicht bei Simkl angemeldet",
+	"accounts.account.simklSignIn": "Mit Simkl anmelden",
+	"accounts.account.simklDeviceSteps": "Öffne auf einem beliebigen Gerät <a>{url}</a> und gib <code>{code}</code> ein. Diese Seite wartet, bis du zustimmst.",
+	"accounts.account.simklSignOut": "Von Simkl abmelden",
+	"accounts.account.simklSignedIn": "Bei Simkl angemeldet",
+	"accounts.account.simklSignedOut": "Von Simkl abgemeldet",
+	"accounts.account.simklExpired": "Der Code ist abgelaufen. Fang neu an.",
+	"accounts.account.simklSignedInState": "Bei Simkl angemeldet"
 }

@@ -470,5 +470,17 @@
 	"accounts.account.traktSignedIn": "Вхід у Trakt виконано",
 	"accounts.account.traktSignedOut": "Вихід із Trakt виконано",
 	"accounts.account.traktDenied": "Вхід у Trakt відхилено.",
-	"accounts.account.traktExpired": "Термін дії коду минув. Почни знову."
+	"accounts.account.traktExpired": "Термін дії коду минув. Почни знову.",
+	"accounts.account.simkl": "Simkl",
+	"accounts.account.simklDesc": "Увійдіть у власний обліковий запис Simkl, щоб перенести те, що ви там дивитеся.",
+	"accounts.account.simklBringIn": "Переносити те, що я дивлюся деінде",
+	"accounts.account.simklBringInHint": "Те, що ви дивилися в Simkl, позначається як переглянуте у вашій бібліотеці.",
+	"accounts.account.simklNotSignedIn": "Вхід у Simkl не виконано",
+	"accounts.account.simklSignIn": "Увійти через Simkl",
+	"accounts.account.simklDeviceSteps": "На будь-якому пристрої відкрий <a>{url}</a> і введи <code>{code}</code>. Ця сторінка чекає, поки ти схвалиш.",
+	"accounts.account.simklSignOut": "Вийти з Simkl",
+	"accounts.account.simklSignedIn": "Вхід у Simkl виконано",
+	"accounts.account.simklSignedOut": "Вихід із Simkl виконано",
+	"accounts.account.simklExpired": "Термін дії коду минув. Почни знову.",
+	"accounts.account.simklSignedInState": "Вхід у Simkl виконано"
 }

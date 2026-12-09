@@ -470,5 +470,17 @@
 	"accounts.account.traktSignedIn": "Συνδεθήκατε στο Trakt",
 	"accounts.account.traktSignedOut": "Αποσυνδεθήκατε από το Trakt",
 	"accounts.account.traktDenied": "Η σύνδεση στο Trakt απορρίφθηκε.",
-	"accounts.account.traktExpired": "Ο κωδικός έληξε. Ξεκινήστε ξανά."
+	"accounts.account.traktExpired": "Ο κωδικός έληξε. Ξεκινήστε ξανά.",
+	"accounts.account.simkl": "Simkl",
+	"accounts.account.simklDesc": "Συνδεθείτε με τον δικό σας λογαριασμό Simkl για να φέρετε ό,τι βλέπετε εκεί.",
+	"accounts.account.simklBringIn": "Φέρε ό,τι βλέπω αλλού",
+	"accounts.account.simklBringInHint": "Ό,τι είδατε στο Simkl εμφανίζεται ως προβεβλημένο στη βιβλιοθήκη σας.",
+	"accounts.account.simklNotSignedIn": "Δεν έχετε συνδεθεί στο Simkl",
+	"accounts.account.simklSignIn": "Σύνδεση με Simkl",
+	"accounts.account.simklDeviceSteps": "Σε οποιαδήποτε συσκευή, ανοίξτε το <a>{url}</a> και πληκτρολογήστε <code>{code}</code>. Αυτή η σελίδα περιμένει μέχρι να εγκρίνετε.",
+	"accounts.account.simklSignOut": "Αποσύνδεση από το Simkl",
+	"accounts.account.simklSignedIn": "Συνδεθήκατε στο Simkl",
+	"accounts.account.simklSignedOut": "Αποσυνδεθήκατε από το Simkl",
+	"accounts.account.simklExpired": "Ο κωδικός έληξε. Ξεκινήστε ξανά.",
+	"accounts.account.simklSignedInState": "Συνδεθήκατε στο Simkl"
 }

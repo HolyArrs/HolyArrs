@@ -470,5 +470,17 @@
 	"accounts.account.traktSignedIn": "Přihlášeno k Traktu",
 	"accounts.account.traktSignedOut": "Odhlášeno z Traktu",
 	"accounts.account.traktDenied": "Přihlášení k Traktu bylo odmítnuto.",
-	"accounts.account.traktExpired": "Platnost kódu vypršela. Začněte znovu."
+	"accounts.account.traktExpired": "Platnost kódu vypršela. Začněte znovu.",
+	"accounts.account.simkl": "Simkl",
+	"accounts.account.simklDesc": "Přihlaste se vlastním účtem Simkl a přeneste, co tam sledujete.",
+	"accounts.account.simklBringIn": "Přenášet, co sleduji jinde",
+	"accounts.account.simklBringInHint": "Co jste viděli ve službě Simkl, se ve vaší knihovně ukáže jako zhlédnuté.",
+	"accounts.account.simklNotSignedIn": "Nejste přihlášeni ke službě Simkl",
+	"accounts.account.simklSignIn": "Přihlásit se přes Simkl",
+	"accounts.account.simklDeviceSteps": "Na libovolném zařízení otevřete <a>{url}</a> a zadejte <code>{code}</code>. Tato stránka počká, dokud to neschválíte.",
+	"accounts.account.simklSignOut": "Odhlásit se ze služby Simkl",
+	"accounts.account.simklSignedIn": "Přihlášeno ke službě Simkl",
+	"accounts.account.simklSignedOut": "Odhlášeno ze služby Simkl",
+	"accounts.account.simklExpired": "Platnost kódu vypršela. Začněte znovu.",
+	"accounts.account.simklSignedInState": "Přihlášeno ke službě Simkl"
 }

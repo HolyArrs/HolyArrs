@@ -244,6 +244,7 @@
 	"server.discover.too-many-lookups-try-again-in": "твърде много търсения; опитайте пак след минута",
 	"server.discover.type-must-be-all-movies-or": "type трябва да е all, movies или shows",
 	"server.discover.type-must-be-all-movies-or-2": "type трябва да е all, movies или shows, а region код на държава",
+	"server.downloads.no-file-is-in-the-way": "вече няма файл, който да пречи на това изтегляне; импортирайте отново",
 	"server.downloads.a-tracker-is-an-http-https": "тракерът е http, https или udp адрес в интернет (локалните изискват достъп до локалната мрежа на програмата за изтегляне): {u}",
 	"server.downloads.add-500-torrents-at-most-at": "добавяйте най-много 500 торента наведнъж",
 	"server.downloads.added": "Добавено",
@@ -2537,5 +2538,13 @@
 	"server.requests.link-your-jellyfin-or-emby-account": "първо свържете своя акаунт в Jellyfin или Emby",
 	"server.requests.the-owner-has-not-added-a": "собственикът не е добавил Trakt приложение в Настройки > Външни списъци",
 	"server.requests.your-account-may-not-use-trakt": "вашият акаунт не може да използва Trakt тук",
-	"server.requests.only-the-owner-signs-in-with": "Тук само собственикът влиза в Trakt. Влезте със своя Trakt от Моят акаунт."
+	"server.requests.only-the-owner-signs-in-with": "Тук само собственикът влиза в Trakt. Влезте със своя Trakt от Моят акаунт.",
+	"server.requests.send-key-simkl-app-client-id": "изпратете {\"key\": \"<Simkl app client id>\"}",
+	"server.requests.the-owner-has-not-added-a-2": "собственикът не е добавил Simkl приложение в Настройки > Външни списъци",
+	"server.requests.your-account-may-not-use-simkl": "вашият акаунт не може да използва Simkl тук",
+	"server.metadata.add-your-simkl-app-s-client": "първо добавете client id на вашето Simkl приложение",
+	"server.metadata.start-the-simkl-sign-in-first": "първо започнете влизането в Simkl",
+	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl прекрати влизането; влезте отново в Simkl от Моят акаунт",
+	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl отказа client id на Simkl приложението; проверете го в Настройки > Външни списъци",
+	"server.metadata.simkl-is-not-answering-right-now": "Simkl не отговаря в момента; опитайте отново след малко"
 }

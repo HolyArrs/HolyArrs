@@ -244,6 +244,7 @@
 	"server.discover.too-many-lookups-try-again-in": "조회가 너무 많습니다. 1분 후에 다시 시도하세요",
 	"server.discover.type-must-be-all-movies-or": "type은 all, movies, shows 중 하나여야 합니다",
 	"server.discover.type-must-be-all-movies-or-2": "type은 all, movies, shows 중 하나이고 region은 국가 코드여야 합니다",
+	"server.downloads.no-file-is-in-the-way": "이 다운로드를 막는 파일이 더 이상 없습니다. 다시 가져오세요",
 	"server.downloads.a-tracker-is-an-http-https": "트래커는 인터넷의 http, https 또는 udp 주소입니다 (로컬 주소는 다운로더의 로컬 네트워크 접근이 필요합니다): {u}",
 	"server.downloads.add-500-torrents-at-most-at": "한 번에 토렌트를 최대 500개까지 추가할 수 있습니다",
 	"server.downloads.added": "추가됨",
@@ -2537,5 +2538,13 @@
 	"server.requests.link-your-jellyfin-or-emby-account": "먼저 Jellyfin 또는 Emby 계정을 연결하세요",
 	"server.requests.the-owner-has-not-added-a": "소유자가 설정 > 외부 목록에서 Trakt 앱을 추가하지 않았습니다",
 	"server.requests.your-account-may-not-use-trakt": "이 계정은 여기서 Trakt를 사용할 수 없습니다",
-	"server.requests.only-the-owner-signs-in-with": "여기서는 소유자만 Trakt에 로그인합니다. 내 Trakt는 내 계정에서 로그인하세요."
+	"server.requests.only-the-owner-signs-in-with": "여기서는 소유자만 Trakt에 로그인합니다. 내 Trakt는 내 계정에서 로그인하세요.",
+	"server.requests.send-key-simkl-app-client-id": "{\"key\": \"<Simkl app client id>\"}를 보내세요",
+	"server.requests.the-owner-has-not-added-a-2": "소유자가 설정 > 외부 목록에서 Simkl 앱을 추가하지 않았습니다",
+	"server.requests.your-account-may-not-use-simkl": "이 계정은 여기서 Simkl를 사용할 수 없습니다",
+	"server.metadata.add-your-simkl-app-s-client": "먼저 Simkl 앱의 client id를 추가하세요",
+	"server.metadata.start-the-simkl-sign-in-first": "먼저 Simkl 로그인을 시작하세요",
+	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl이 로그인을 끝냈습니다. 내 계정에서 Simkl에 다시 로그인하세요",
+	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl이 Simkl 앱의 client id를 거부했습니다. 설정 > 외부 목록에서 확인하세요",
+	"server.metadata.simkl-is-not-answering-right-now": "Simkl이 지금 응답하지 않습니다. 잠시 후 다시 시도하세요"
 }

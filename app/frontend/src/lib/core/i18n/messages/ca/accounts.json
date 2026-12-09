@@ -470,5 +470,17 @@
 	"accounts.account.traktSignedIn": "Sessió iniciada a Trakt",
 	"accounts.account.traktSignedOut": "Sessió de Trakt tancada",
 	"accounts.account.traktDenied": "S'ha rebutjat l'inici de sessió a Trakt.",
-	"accounts.account.traktExpired": "El codi ha caducat. Torna a començar."
+	"accounts.account.traktExpired": "El codi ha caducat. Torna a començar.",
+	"accounts.account.simkl": "Simkl",
+	"accounts.account.simklDesc": "Inicia la sessió amb el teu compte de Simkl per portar el que hi mires.",
+	"accounts.account.simklBringIn": "Porta el que miro en altres llocs",
+	"accounts.account.simklBringInHint": "El que has vist a Simkl es mostra com a vist a la teva biblioteca.",
+	"accounts.account.simklNotSignedIn": "No has iniciat la sessió a Simkl",
+	"accounts.account.simklSignIn": "Inicia la sessió amb Simkl",
+	"accounts.account.simklDeviceSteps": "En qualsevol dispositiu, obre <a>{url}</a> i introdueix <code>{code}</code>. Aquesta pàgina espera fins que ho aprovis.",
+	"accounts.account.simklSignOut": "Tanca la sessió de Simkl",
+	"accounts.account.simklSignedIn": "Sessió iniciada a Simkl",
+	"accounts.account.simklSignedOut": "Sessió de Simkl tancada",
+	"accounts.account.simklExpired": "El codi ha caducat. Torna a començar.",
+	"accounts.account.simklSignedInState": "Sessió iniciada a Simkl"
 }

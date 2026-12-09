@@ -470,5 +470,17 @@
 	"accounts.account.traktSignedIn": "Trakt में साइन इन हो गया",
 	"accounts.account.traktSignedOut": "Trakt से साइन आउट हो गया",
 	"accounts.account.traktDenied": "Trakt साइन-इन अस्वीकार कर दिया गया।",
-	"accounts.account.traktExpired": "कोड की समय-सीमा खत्म हो गई। फिर से शुरू करें।"
+	"accounts.account.traktExpired": "कोड की समय-सीमा खत्म हो गई। फिर से शुरू करें।",
+	"accounts.account.simkl": "Simkl",
+	"accounts.account.simklDesc": "वहाँ जो देखते हैं उसे लाने के लिए अपने Simkl खाते से साइन इन करें।",
+	"accounts.account.simklBringIn": "जो मैं कहीं और देखता हूँ उसे लाओ",
+	"accounts.account.simklBringInHint": "Simkl पर जो देखा, वह आपकी लाइब्रेरी में देखा हुआ दिखता है।",
+	"accounts.account.simklNotSignedIn": "Simkl में साइन इन नहीं है",
+	"accounts.account.simklSignIn": "Simkl से साइन इन करें",
+	"accounts.account.simklDeviceSteps": "किसी भी डिवाइस पर <a>{url}</a> खोलें और <code>{code}</code> डालें। यह पेज आपकी मंज़ूरी तक इंतज़ार करता है।",
+	"accounts.account.simklSignOut": "Simkl से साइन आउट करें",
+	"accounts.account.simklSignedIn": "Simkl में साइन इन हो गया",
+	"accounts.account.simklSignedOut": "Simkl से साइन आउट हो गया",
+	"accounts.account.simklExpired": "कोड की समय-सीमा खत्म हो गई। फिर से शुरू करें।",
+	"accounts.account.simklSignedInState": "Simkl में साइन इन हो गया"
 }

@@ -633,5 +633,7 @@
 	"requests.add.mainFolder": "Та сама тека, що й для основної копії",
 	"requests.add.pickInGroup": "Групу сховищ {group} налаштовано на ручний вибір: оберіть одну з її тек.",
 	"requests.add.autoGoes": "Потрапить до {folder} ({group}).",
-	"requests.add.autoNone": "Зараз жодна група сховищ не має теки з місцем."
+	"requests.add.autoNone": "Зараз жодна група сховищ не має теки з місцем.",
+	"requests.lists.simkl": "Список Simkl",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

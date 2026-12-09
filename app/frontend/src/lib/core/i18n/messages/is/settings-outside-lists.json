@@ -96,5 +96,10 @@
 	"settings.outsideLists.traktSignedIn": "Innskráð í Trakt",
 	"settings.outsideLists.traktSignedOut": "Útskráð úr Trakt",
 	"settings.outsideLists.traktClientSecretLabel": "Client secret (aðeins ef Trakt-forritið þitt er með slíkt)",
-	"settings.outsideLists.traktOwnerOnly": "Hér skráir aðeins eigandinn sig inn á Trakt. Skráðu þig inn með þínum eigin Trakt undir <a>Aðgangurinn minn</a>."
+	"settings.outsideLists.traktOwnerOnly": "Hér skráir aðeins eigandinn sig inn á Trakt. Skráðu þig inn með þínum eigin Trakt undir <a>Aðgangurinn minn</a>.",
+	"settings.outsideLists.simklKey": "Simkl-lykill",
+	"settings.outsideLists.simklKeySaved": "Simkl-lykill vistaður",
+	"settings.outsideLists.simklInfo": "Simkl-listar þurfa Client ID Simkl-forrits sem þú býrð til á simkl.com. Það er geymt dulkóðað og aldrei sýnt aftur í heild.",
+	"settings.outsideLists.pasteSimklKey": "Límdu inn Simkl API-lykilinn þinn",
+	"settings.outsideLists.replaceSimklKey": "Skipta um Simkl-lykil"
 }

@@ -8,8 +8,8 @@ import (
 )
 
 // route: DELETE /api/v1/users/{id}
-// Deleting a person drops their Trakt sign-in, its tokens and their Trakt
-// watched marks; someone else's stay.
+// Deleting a person drops their Trakt and Simkl sign-ins, their tokens and
+// their watched marks from both; someone else's stay.
 func TestDeletePersonDropsTheirTrakt(t *testing.T) {
 	f := gated(t, Options{})
 	own := ownerOf(t, f)
@@ -32,6 +32,15 @@ func TestDeletePersonDropsTheirTrakt(t *testing.T) {
 				return err
 			}
 			if _, err := tx.Exec(`INSERT INTO trakt_watch_state(user_id, title_id, kind, read_at) VALUES (?, ?, 'movie', ?)`, who, title, ts); err != nil {
+				return err
+			}
+			if _, err := tx.Exec(`INSERT INTO secrets(id, created_at, created_by, updated_at, updated_by, kind, value) VALUES (?, ?, '{}', ?, '{}', 'simkl_tokens', 'sealed')`, sid+10, ts, ts); err != nil {
+				return err
+			}
+			if _, err := tx.Exec(`INSERT INTO simkl_people(user_id, tokens_secret, history_on, updated_at) VALUES (?, ?, 1, ?)`, who, sid+10, ts); err != nil {
+				return err
+			}
+			if _, err := tx.Exec(`INSERT INTO simkl_watch_state(user_id, title_id, kind, read_at) VALUES (?, ?, 'movie', ?)`, who, title, ts); err != nil {
 				return err
 			}
 		}
@@ -58,6 +67,11 @@ func TestDeletePersonDropsTheirTrakt(t *testing.T) {
 		{"pat's sign-in", "SELECT count(*) FROM trakt_people WHERE user_id = ?", pat, 0},
 		{"pat's tokens", "SELECT count(*) FROM secrets WHERE id = ?", 900, 0},
 		{"pat's marks", "SELECT count(*) FROM trakt_watch_state WHERE user_id = ?", pat, 0},
+		{"pat's Simkl sign-in", "SELECT count(*) FROM simkl_people WHERE user_id = ?", pat, 0},
+		{"pat's Simkl tokens", "SELECT count(*) FROM secrets WHERE id = ?", 910, 0},
+		{"pat's Simkl marks", "SELECT count(*) FROM simkl_watch_state WHERE user_id = ?", pat, 0},
+		{"owner's Simkl sign-in", "SELECT count(*) FROM simkl_people WHERE user_id = ?", owner, 1},
+		{"owner's Simkl tokens", "SELECT count(*) FROM secrets WHERE id = ?", 911, 1},
 		{"owner's sign-in", "SELECT count(*) FROM trakt_people WHERE user_id = ?", owner, 1},
 		{"owner's tokens", "SELECT count(*) FROM secrets WHERE id = ?", 901, 1},
 		{"owner's marks", "SELECT count(*) FROM trakt_watch_state WHERE user_id = ?", owner, 1},

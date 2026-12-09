@@ -74,6 +74,11 @@ const handLines = { 'Because you have {name}': 'suggest',
 	"No Source this search can use has this folder's tags, so Sources without tags were asked too.": 'sources', 'No Downloader has confirmed this Release yet. You can choose another one.': 'sources', 'Deleted by hand': 'downloads', 'Marked bad': 'downloads',
 	'{name} paused the stage {stage}': 'accounts', '{name} resumed the stage {stage}': 'accounts',
 	'{name} restarted the stage {stage}': 'accounts', 'Download removed': 'downloads', 'Download removed by {name}': 'downloads',
+	// metadata Simkl sign-in errors (#1469): sent through simklFail as err.Error(), or kept as the sign-in's problem.
+	"add your Simkl app's client id first": 'metadata', 'start the Simkl sign-in first': 'metadata',
+	'Simkl ended the sign-in; sign in with Simkl again under My account': 'metadata',
+	"Simkl turned down the Simkl app's client id; check it under Settings > Outside lists": 'metadata',
+	'Simkl is not answering right now; try again in a moment': 'metadata',
 	// metadata ErrTraktWantsSecret: sent through traktFail as err.Error(), so the scan cannot see it.
 	"Trakt wants this app's client secret; save it under Settings > Outside lists and sign in again": 'metadata',
 	// outbound.FakeIPMessage: a name that resolved to 198.18.x.x (Clash or Surge fake-IP mode).

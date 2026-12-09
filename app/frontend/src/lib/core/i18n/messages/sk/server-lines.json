@@ -244,6 +244,7 @@
 	"server.discover.too-many-lookups-try-again-in": "príliš veľa vyhľadávaní; skúste to o minútu",
 	"server.discover.type-must-be-all-movies-or": "type musí byť all, movies alebo shows",
 	"server.discover.type-must-be-all-movies-or-2": "type musí byť all, movies alebo shows a region kód krajiny",
+	"server.downloads.no-file-is-in-the-way": "tomuto sťahovaniu už neprekáža žiadny súbor; importujte znova",
 	"server.downloads.a-tracker-is-an-http-https": "tracker je adresa http, https alebo udp na internete (lokálne vyžadujú prístup Sťahovača k lokálnej sieti): {u}",
 	"server.downloads.add-500-torrents-at-most-at": "naraz pridajte najviac 500 torrentov",
 	"server.downloads.added": "Pridané",
@@ -2537,5 +2538,13 @@
 	"server.requests.link-your-jellyfin-or-emby-account": "najprv prepojte svoj účet Jellyfin alebo Emby",
 	"server.requests.the-owner-has-not-added-a": "vlastník nepridal aplikáciu Trakt v Nastavenia > Vonkajšie zoznamy",
 	"server.requests.your-account-may-not-use-trakt": "váš účet tu nemôže používať Trakt",
-	"server.requests.only-the-owner-signs-in-with": "Tu sa do služby Trakt prihlasuje len vlastník. Svoj Trakt pripojíte v sekcii Môj účet."
+	"server.requests.only-the-owner-signs-in-with": "Tu sa do služby Trakt prihlasuje len vlastník. Svoj Trakt pripojíte v sekcii Môj účet.",
+	"server.requests.send-key-simkl-app-client-id": "pošlite {\"key\": \"<client id aplikácie Simkl>\"}",
+	"server.requests.the-owner-has-not-added-a-2": "vlastník nepridal aplikáciu Simkl v Nastavenia > Vonkajšie zoznamy",
+	"server.requests.your-account-may-not-use-simkl": "váš účet tu nemôže používať Simkl",
+	"server.metadata.add-your-simkl-app-s-client": "najprv pridajte client id svojej aplikácie Simkl",
+	"server.metadata.start-the-simkl-sign-in-first": "najprv spustite prihlásenie do služby Simkl",
+	"server.metadata.simkl-ended-the-sign-in-sign": "služba Simkl ukončila prihlásenie; prihláste sa znova v sekcii Môj účet",
+	"server.metadata.simkl-turned-down-the-simkl-app": "služba Simkl odmietla client id aplikácie Simkl; skontrolujte ho v Nastavenia > Vonkajšie zoznamy",
+	"server.metadata.simkl-is-not-answering-right-now": "služba Simkl teraz neodpovedá; skúste to o chvíľu znova"
 }

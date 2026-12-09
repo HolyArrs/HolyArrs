@@ -470,5 +470,17 @@
 	"accounts.account.traktSignedIn": "تم تسجيل الدخول إلى Trakt",
 	"accounts.account.traktSignedOut": "تم تسجيل الخروج من Trakt",
 	"accounts.account.traktDenied": "تم رفض تسجيل الدخول إلى Trakt.",
-	"accounts.account.traktExpired": "انتهت صلاحية الرمز. ابدأ من جديد."
+	"accounts.account.traktExpired": "انتهت صلاحية الرمز. ابدأ من جديد.",
+	"accounts.account.simkl": "Simkl",
+	"accounts.account.simklDesc": "سجّل الدخول بحسابك الخاص في Simkl لجلب ما تشاهده هناك.",
+	"accounts.account.simklBringIn": "جلب ما أشاهده في أماكن أخرى",
+	"accounts.account.simklBringInHint": "ما شاهدته على Simkl يظهر كمُشاهَد في مكتبتك.",
+	"accounts.account.simklNotSignedIn": "لم تسجّل الدخول إلى Simkl",
+	"accounts.account.simklSignIn": "تسجيل الدخول عبر Simkl",
+	"accounts.account.simklDeviceSteps": "على أي جهاز، افتح <a>{url}</a> وأدخل <code>{code}</code>. تنتظر هذه الصفحة حتى توافق.",
+	"accounts.account.simklSignOut": "تسجيل الخروج من Simkl",
+	"accounts.account.simklSignedIn": "تم تسجيل الدخول إلى Simkl",
+	"accounts.account.simklSignedOut": "تم تسجيل الخروج من Simkl",
+	"accounts.account.simklExpired": "انتهت صلاحية الرمز. ابدأ من جديد.",
+	"accounts.account.simklSignedInState": "تم تسجيل الدخول إلى Simkl"
 }

@@ -96,5 +96,10 @@
 	"settings.outsideLists.traktSignedIn": "Trakt-ൽ സൈൻ ഇൻ ചെയ്തു",
 	"settings.outsideLists.traktSignedOut": "Trakt-ൽ നിന്ന് സൈൻ ഔട്ട് ചെയ്തു",
 	"settings.outsideLists.traktClientSecretLabel": "Client secret (നിങ്ങളുടെ Trakt ആപ്പിന് ഉണ്ടെങ്കിൽ മാത്രം)",
-	"settings.outsideLists.traktOwnerOnly": "ഇവിടെ ഉടമ മാത്രമാണ് Trakt-ൽ സൈൻ ഇൻ ചെയ്യുന്നത്. നിങ്ങളുടെ സ്വന്തം Trakt <a>എന്റെ അക്കൗണ്ട്</a>-ൽ സൈൻ ഇൻ ചെയ്യുക."
+	"settings.outsideLists.traktOwnerOnly": "ഇവിടെ ഉടമ മാത്രമാണ് Trakt-ൽ സൈൻ ഇൻ ചെയ്യുന്നത്. നിങ്ങളുടെ സ്വന്തം Trakt <a>എന്റെ അക്കൗണ്ട്</a>-ൽ സൈൻ ഇൻ ചെയ്യുക.",
+	"settings.outsideLists.simklKey": "Simkl കീ",
+	"settings.outsideLists.simklKeySaved": "Simkl കീ സേവ് ചെയ്തു",
+	"settings.outsideLists.simklInfo": "Simkl ലിസ്റ്റുകൾക്ക് simkl.com-ൽ നിങ്ങൾ ഉണ്ടാക്കുന്ന Simkl ആപ്പിന്റെ Client ID വേണം. ഇത് എൻക്രിപ്റ്റ് ചെയ്ത് സൂക്ഷിക്കും, വീണ്ടും പൂർണ്ണമായി കാണിക്കില്ല.",
+	"settings.outsideLists.pasteSimklKey": "നിങ്ങളുടെ Simkl API കീ പേസ്റ്റ് ചെയ്യുക",
+	"settings.outsideLists.replaceSimklKey": "Simkl കീ മാറ്റുക"
 }

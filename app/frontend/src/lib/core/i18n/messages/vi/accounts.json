@@ -470,5 +470,17 @@
 	"accounts.account.traktSignedIn": "Đã đăng nhập Trakt",
 	"accounts.account.traktSignedOut": "Đã đăng xuất khỏi Trakt",
 	"accounts.account.traktDenied": "Đăng nhập Trakt đã bị từ chối.",
-	"accounts.account.traktExpired": "Mã đã hết hạn. Hãy bắt đầu lại."
+	"accounts.account.traktExpired": "Mã đã hết hạn. Hãy bắt đầu lại.",
+	"accounts.account.simkl": "Simkl",
+	"accounts.account.simklDesc": "Đăng nhập bằng tài khoản Simkl của riêng bạn để đưa những gì bạn xem ở đó vào đây.",
+	"accounts.account.simklBringIn": "Đưa vào những gì tôi xem ở nơi khác",
+	"accounts.account.simklBringInHint": "Những gì bạn đã xem trên Simkl hiện là đã xem trong Thư viện của bạn.",
+	"accounts.account.simklNotSignedIn": "Chưa đăng nhập Simkl",
+	"accounts.account.simklSignIn": "Đăng nhập bằng Simkl",
+	"accounts.account.simklDeviceSteps": "Trên bất kỳ thiết bị nào, hãy mở <a>{url}</a> và nhập <code>{code}</code>. Trang này sẽ chờ đến khi bạn chấp thuận.",
+	"accounts.account.simklSignOut": "Đăng xuất khỏi Simkl",
+	"accounts.account.simklSignedIn": "Đã đăng nhập Simkl",
+	"accounts.account.simklSignedOut": "Đã đăng xuất khỏi Simkl",
+	"accounts.account.simklExpired": "Mã đã hết hạn. Hãy bắt đầu lại.",
+	"accounts.account.simklSignedInState": "Đã đăng nhập Simkl"
 }

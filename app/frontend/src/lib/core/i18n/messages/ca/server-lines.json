@@ -244,6 +244,7 @@
 	"server.discover.too-many-lookups-try-again-in": "massa consultes; torna-ho a provar d'aquí a un minut",
 	"server.discover.type-must-be-all-movies-or": "type ha de ser all, movies o shows",
 	"server.discover.type-must-be-all-movies-or-2": "type ha de ser all, movies o shows i region un codi de país",
+	"server.downloads.no-file-is-in-the-way": "ja no hi ha cap fitxer que bloquegi aquesta baixada; torna a importar",
 	"server.downloads.a-tracker-is-an-http-https": "un tracker és una adreça http, https o udp a internet (les locals necessiten l'accés a la xarxa local del Gestor de baixades): {u}",
 	"server.downloads.add-500-torrents-at-most-at": "afegeix com a màxim 500 torrents alhora",
 	"server.downloads.added": "Afegit",
@@ -2537,5 +2538,13 @@
 	"server.requests.link-your-jellyfin-or-emby-account": "primer enllaça el teu compte de Jellyfin o Emby",
 	"server.requests.the-owner-has-not-added-a": "el propietari no ha afegit cap aplicació de Trakt a Configuració > Llistes externes",
 	"server.requests.your-account-may-not-use-trakt": "el teu compte no pot fer servir Trakt aquí",
-	"server.requests.only-the-owner-signs-in-with": "Aquí només el propietari inicia sessió a Trakt. Inicia sessió amb el teu Trakt a El meu compte."
+	"server.requests.only-the-owner-signs-in-with": "Aquí només el propietari inicia sessió a Trakt. Inicia sessió amb el teu Trakt a El meu compte.",
+	"server.requests.send-key-simkl-app-client-id": "envia {\"key\": \"<Simkl app client id>\"}",
+	"server.requests.the-owner-has-not-added-a-2": "el propietari no ha afegit cap aplicació de Simkl a Configuració > Llistes externes",
+	"server.requests.your-account-may-not-use-simkl": "el teu compte no pot fer servir Simkl aquí",
+	"server.metadata.add-your-simkl-app-s-client": "primer afegeix el client id de la teva aplicació de Simkl",
+	"server.metadata.start-the-simkl-sign-in-first": "primer inicia la sessió a Simkl",
+	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl ha tancat la sessió; torna a iniciar sessió a Simkl a El meu compte",
+	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl ha rebutjat el client id de l'aplicació de Simkl; revisa'l a Configuració > Llistes externes",
+	"server.metadata.simkl-is-not-answering-right-now": "Simkl no respon ara mateix; torna-ho a provar d'aquí a un moment"
 }

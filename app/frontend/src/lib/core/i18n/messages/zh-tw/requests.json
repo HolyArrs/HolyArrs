@@ -633,5 +633,7 @@
 	"requests.add.mainFolder": "與主副本相同的資料夾",
 	"requests.add.pickInGroup": "儲存群組 {group} 設為手動：請從其資料夾中選一個。",
 	"requests.add.autoGoes": "將進入 {folder}（{group}）。",
-	"requests.add.autoNone": "目前沒有儲存群組的資料夾還有空間。"
+	"requests.add.autoNone": "目前沒有儲存群組的資料夾還有空間。",
+	"requests.lists.simkl": "Simkl 清單",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

@@ -470,5 +470,17 @@
 	"accounts.account.traktSignedIn": "已登录 Trakt",
 	"accounts.account.traktSignedOut": "已退出 Trakt",
 	"accounts.account.traktDenied": "Trakt 登录被拒绝。",
-	"accounts.account.traktExpired": "代码已过期。请重新开始。"
+	"accounts.account.traktExpired": "代码已过期。请重新开始。",
+	"accounts.account.simkl": "Simkl",
+	"accounts.account.simklDesc": "用你自己的 Simkl 账号登录，把你在那里看过的内容带进来。",
+	"accounts.account.simklBringIn": "带入我在别处看过的内容",
+	"accounts.account.simklBringInHint": "你在 Simkl 上看过的内容会在你的媒体库中显示为已看。",
+	"accounts.account.simklNotSignedIn": "未登录 Simkl",
+	"accounts.account.simklSignIn": "使用 Simkl 登录",
+	"accounts.account.simklDeviceSteps": "在任意设备上打开 <a>{url}</a> 并输入 <code>{code}</code>。此页面会等待你批准。",
+	"accounts.account.simklSignOut": "退出 Simkl",
+	"accounts.account.simklSignedIn": "已登录 Simkl",
+	"accounts.account.simklSignedOut": "已退出 Simkl",
+	"accounts.account.simklExpired": "代码已过期。请重新开始。",
+	"accounts.account.simklSignedInState": "已登录 Simkl"
 }

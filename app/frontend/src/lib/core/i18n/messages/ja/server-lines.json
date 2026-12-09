@@ -244,6 +244,7 @@
 	"server.discover.too-many-lookups-try-again-in": "検索が多すぎます。1 分後にもう一度お試しください",
 	"server.discover.type-must-be-all-movies-or": "type は all、movies、shows のいずれかにしてください",
 	"server.discover.type-must-be-all-movies-or-2": "type は all、movies、shows のいずれか、region は国コードにしてください",
+	"server.downloads.no-file-is-in-the-way": "このダウンロードを妨げるファイルはもうありません。もう一度インポートしてください",
 	"server.downloads.a-tracker-is-an-http-https": "トラッカーは、インターネット上の http、https、udp のアドレスにしてください(ローカルのものには、ダウンローダーのローカルネットワークへのアクセスが必要です): {u}",
 	"server.downloads.add-500-torrents-at-most-at": "一度に追加できるトレントは最大 500 件です",
 	"server.downloads.added": "追加済み",
@@ -2537,5 +2538,13 @@
 	"server.requests.link-your-jellyfin-or-emby-account": "先に Jellyfin または Emby のアカウントを連携してください",
 	"server.requests.the-owner-has-not-added-a": "所有者が「設定 > 外部リスト」で Trakt アプリを追加していません",
 	"server.requests.your-account-may-not-use-trakt": "このアカウントではここで Trakt を使えません",
-	"server.requests.only-the-owner-signs-in-with": "ここで Trakt にサインインできるのは所有者だけです。自分の Trakt はマイアカウントでサインインしてください。"
+	"server.requests.only-the-owner-signs-in-with": "ここで Trakt にサインインできるのは所有者だけです。自分の Trakt はマイアカウントでサインインしてください。",
+	"server.requests.send-key-simkl-app-client-id": "{\"key\": \"<Simkl app client id>\"} を送信してください",
+	"server.requests.the-owner-has-not-added-a-2": "所有者が「設定 > 外部リスト」で Simkl アプリを追加していません",
+	"server.requests.your-account-may-not-use-simkl": "このアカウントではここで Simkl を使えません",
+	"server.metadata.add-your-simkl-app-s-client": "先に Simkl アプリの client id を追加してください",
+	"server.metadata.start-the-simkl-sign-in-first": "先に Simkl のサインインを始めてください",
+	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl がサインインを終了しました。マイアカウントでもう一度 Simkl にサインインしてください",
+	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl が Simkl アプリの client id を拒否しました。「設定 > 外部リスト」で確認してください",
+	"server.metadata.simkl-is-not-answering-right-now": "Simkl が今は応答していません。少ししてからもう一度お試しください"
 }

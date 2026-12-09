@@ -470,5 +470,17 @@
 	"accounts.account.traktSignedIn": "Inloggad på Trakt",
 	"accounts.account.traktSignedOut": "Utloggad från Trakt",
 	"accounts.account.traktDenied": "Trakt-inloggningen nekades.",
-	"accounts.account.traktExpired": "Koden gick ut. Börja om."
+	"accounts.account.traktExpired": "Koden gick ut. Börja om.",
+	"accounts.account.simkl": "Simkl",
+	"accounts.account.simklDesc": "Logga in med ditt eget Simkl-konto för att hämta det du tittar på där.",
+	"accounts.account.simklBringIn": "Hämta det jag tittar på någon annanstans",
+	"accounts.account.simklBringInHint": "Det du har sett på Simkl visas som sett i ditt bibliotek.",
+	"accounts.account.simklNotSignedIn": "Inte inloggad på Simkl",
+	"accounts.account.simklSignIn": "Logga in med Simkl",
+	"accounts.account.simklDeviceSteps": "Öppna <a>{url}</a> på valfri enhet och ange <code>{code}</code>. Den här sidan väntar tills du godkänner.",
+	"accounts.account.simklSignOut": "Logga ut från Simkl",
+	"accounts.account.simklSignedIn": "Inloggad på Simkl",
+	"accounts.account.simklSignedOut": "Utloggad från Simkl",
+	"accounts.account.simklExpired": "Koden gick ut. Börja om.",
+	"accounts.account.simklSignedInState": "Inloggad på Simkl"
 }

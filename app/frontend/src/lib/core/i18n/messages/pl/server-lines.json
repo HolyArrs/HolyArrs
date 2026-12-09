@@ -244,6 +244,7 @@
 	"server.discover.too-many-lookups-try-again-in": "zbyt wiele wyszukiwań; spróbuj za minutę",
 	"server.discover.type-must-be-all-movies-or": "type musi być all, movies lub shows",
 	"server.discover.type-must-be-all-movies-or-2": "type musi być all, movies lub shows, a region kodem kraju",
+	"server.downloads.no-file-is-in-the-way": "żaden plik już nie blokuje tego pobierania; zaimportuj ponownie",
 	"server.downloads.a-tracker-is-an-http-https": "tracker to adres http, https lub udp w internecie (lokalne wymagają dostępu Downloadera do sieci lokalnej): {u}",
 	"server.downloads.add-500-torrents-at-most-at": "naraz można dodać najwyżej 500 torrentów",
 	"server.downloads.added": "Dodano",
@@ -2537,5 +2538,13 @@
 	"server.requests.link-your-jellyfin-or-emby-account": "najpierw połącz swoje konto Jellyfin lub Emby",
 	"server.requests.the-owner-has-not-added-a": "właściciel nie dodał aplikacji Trakt w Ustawienia > Listy zewnętrzne",
 	"server.requests.your-account-may-not-use-trakt": "Twoje konto nie może tu używać Trakt",
-	"server.requests.only-the-owner-signs-in-with": "Tutaj do Trakt loguje się tylko właściciel. Zaloguj się własnym kontem Trakt w sekcji Moje konto."
+	"server.requests.only-the-owner-signs-in-with": "Tutaj do Trakt loguje się tylko właściciel. Zaloguj się własnym kontem Trakt w sekcji Moje konto.",
+	"server.requests.send-key-simkl-app-client-id": "wyślij {\"key\": \"<Simkl app client id>\"}",
+	"server.requests.the-owner-has-not-added-a-2": "właściciel nie dodał aplikacji Simkl w Ustawienia > Listy zewnętrzne",
+	"server.requests.your-account-may-not-use-simkl": "Twoje konto nie może tu używać Simkl",
+	"server.metadata.add-your-simkl-app-s-client": "najpierw dodaj client id swojej aplikacji Simkl",
+	"server.metadata.start-the-simkl-sign-in-first": "najpierw rozpocznij logowanie do serwisu Simkl",
+	"server.metadata.simkl-ended-the-sign-in-sign": "serwis Simkl zakończył logowanie; zaloguj się ponownie w sekcji Moje konto",
+	"server.metadata.simkl-turned-down-the-simkl-app": "serwis Simkl odrzucił client id aplikacji Simkl; sprawdź go w Ustawienia > Listy zewnętrzne",
+	"server.metadata.simkl-is-not-answering-right-now": "serwis Simkl teraz nie odpowiada; spróbuj ponownie za chwilę"
 }

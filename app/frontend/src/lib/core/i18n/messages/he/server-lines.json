@@ -244,6 +244,7 @@
 	"server.discover.too-many-lookups-try-again-in": "יותר מדי חיפושים; נסה שוב בעוד דקה",
 	"server.discover.type-must-be-all-movies-or": "type חייב להיות all, movies או shows",
 	"server.discover.type-must-be-all-movies-or-2": "type חייב להיות all, movies או shows ו־region קוד מדינה",
+	"server.downloads.no-file-is-in-the-way": "כבר אין קובץ שחוסם את ההורדה הזו; ייבא שוב",
 	"server.downloads.a-tracker-is-an-http-https": "טראקר הוא כתובת http, https או udp באינטרנט (כתובות מקומיות דורשות גישה לרשת המקומית של המוריד): {u}",
 	"server.downloads.add-500-torrents-at-most-at": "הוסף עד 500 טורנטים בבת אחת",
 	"server.downloads.added": "נוסף",
@@ -2537,5 +2538,13 @@
 	"server.requests.link-your-jellyfin-or-emby-account": "קשרו קודם את חשבון Jellyfin או Emby שלכם",
 	"server.requests.the-owner-has-not-added-a": "הבעלים לא הוסיף אפליקציית Trakt בהגדרות > רשימות חיצוניות",
 	"server.requests.your-account-may-not-use-trakt": "החשבון שלך לא יכול להשתמש ב-Trakt כאן",
-	"server.requests.only-the-owner-signs-in-with": "כאן רק הבעלים מתחבר ל-Trakt. התחברו עם ה-Trakt שלכם תחת החשבון שלי."
+	"server.requests.only-the-owner-signs-in-with": "כאן רק הבעלים מתחבר ל-Trakt. התחברו עם ה-Trakt שלכם תחת החשבון שלי.",
+	"server.requests.send-key-simkl-app-client-id": "שלח {\"key\": \"<Simkl app client id>\"}",
+	"server.requests.the-owner-has-not-added-a-2": "הבעלים לא הוסיף אפליקציית Simkl בהגדרות > רשימות חיצוניות",
+	"server.requests.your-account-may-not-use-simkl": "החשבון שלך לא יכול להשתמש ב-Simkl כאן",
+	"server.metadata.add-your-simkl-app-s-client": "הוסיפו קודם את ה-client id של אפליקציית Simkl שלכם",
+	"server.metadata.start-the-simkl-sign-in-first": "התחילו קודם את ההתחברות ל-Simkl",
+	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl סיים את ההתחברות; התחברו שוב ל-Simkl תחת החשבון שלי",
+	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl דחה את ה-client id של אפליקציית Simkl; בדקו אותו בהגדרות > רשימות חיצוניות",
+	"server.metadata.simkl-is-not-answering-right-now": "Simkl לא עונה כרגע; נסו שוב בעוד רגע"
 }

@@ -1107,6 +1107,7 @@ length
 lengthSeconds
 length_min
 length_ms
+letter_keep_articles
 level
 lib
 libraries
@@ -2375,6 +2376,7 @@ values
 various
 vbr
 verdict
+verification_uri
 verification_url
 version
 version_audio_languages
@@ -2410,6 +2412,7 @@ was_owner
 wasted
 watch_folders
 watch_history
+watched_at
 watched_edition
 watching
 watchlist
