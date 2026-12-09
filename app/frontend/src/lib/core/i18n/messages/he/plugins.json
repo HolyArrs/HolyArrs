@@ -402,5 +402,10 @@
 	"plugins.remoteFunnelError": "Tailscale לא אישר זאת: {error}",
 	"plugins.remoteFunnelUpdate": "עדכן את התוסף של Tailscale כדי להשתמש בזה.",
 	"plugins.remoteFunnelAIOff": "חיבורי AI כבויים, לכן אפליקציות AI עדיין לא יכולות להתחבר.",
-	"plugins.remoteFunnelAIOn": "הפעלת חיבורי AI"
+	"plugins.remoteFunnelAIOn": "הפעלת חיבורי AI",
+	"plugins.pageWho": "מי יכול לפתוח את {title}",
+	"plugins.pageForOwner": "רק אני",
+	"plugins.pageForAdmins": "מנהלים",
+	"plugins.pageForEveryone": "כל המחוברים",
+	"plugins.pageForKids": "כולם, גם ילדים"
 }

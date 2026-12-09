@@ -2518,5 +2518,6 @@
 	"server.library.deleted-for-good": "{path} var eytt varanlega",
 	"server.library.send-kind-movie-show-or-music": "sendu ?kind=movie, show eða music",
 	"server.library.this-version-s-file-is-back": "skrá þessa afbrigðis er aftur á diskinum; skannaðu titilinn aftur fyrst",
-	"server.library.version-library-folder-unread": "ekki er hægt að lesa safnmöppu þessa afbrigðis eða hún er tóm; athugaðu hvort drifið sé tengt"
+	"server.library.version-library-folder-unread": "ekki er hægt að lesa safnmöppu þessa afbrigðis eða hún er tóm; athugaðu hvort drifið sé tengt",
+	"server.plugins.send-for-owner-or-for-everyone": "sendu {\"for\": \"owner\"} eða {\"for\": \"everyone\", \"kids\": true}"
 }

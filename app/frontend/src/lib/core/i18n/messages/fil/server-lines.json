@@ -2518,5 +2518,6 @@
 	"server.library.deleted-for-good": "Tuluyang binura ang {path}",
 	"server.library.send-kind-movie-show-or-music": "ipadala ang ?kind=movie, show o music",
 	"server.library.this-version-s-file-is-back": "nasa disk na ulit ang file ng Bersyong ito; i-scan muna ulit ang pamagat",
-	"server.library.version-library-folder-unread": "hindi mabasa o walang laman ang folder ng library ng Bersyong ito; tiyaking nakakonekta ang drive nito"
+	"server.library.version-library-folder-unread": "hindi mabasa o walang laman ang folder ng library ng Bersyong ito; tiyaking nakakonekta ang drive nito",
+	"server.plugins.send-for-owner-or-for-everyone": "ipadala {\"for\": \"owner\"} o {\"for\": \"everyone\", \"kids\": true}"
 }

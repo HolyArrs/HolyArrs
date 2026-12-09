@@ -402,5 +402,10 @@
 	"plugins.remoteFunnelError": "Tailscale ไม่อนุญาต: {error}",
 	"plugins.remoteFunnelUpdate": "อัปเดตปลั๊กอิน Tailscale เพื่อใช้สิ่งนี้",
 	"plugins.remoteFunnelAIOff": "การเชื่อมต่อ AI ปิดอยู่ แอป AI จึงยังเชื่อมต่อไม่ได้",
-	"plugins.remoteFunnelAIOn": "เปิดการเชื่อมต่อ AI"
+	"plugins.remoteFunnelAIOn": "เปิดการเชื่อมต่อ AI",
+	"plugins.pageWho": "ใครเปิด {title} ได้บ้าง",
+	"plugins.pageForOwner": "เฉพาะฉัน",
+	"plugins.pageForAdmins": "ผู้ดูแล",
+	"plugins.pageForEveryone": "ทุกคนที่ลงชื่อเข้าใช้",
+	"plugins.pageForKids": "ทุกคน รวมถึงเด็ก"
 }

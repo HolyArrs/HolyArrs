@@ -105,6 +105,8 @@
 	"settings.downloaders.failedWait": "واصل الانتظار",
 	"settings.downloaders.autoAdd": "أضف الأعمال المطابقة إلى مكتبتك",
 	"settings.downloaders.autoAddHint": "المطابقات المؤكدة الموجودة في برنامج تنزيل تُضاف دون بحث",
+	"settings.downloaders.autoImport": "استورد التنزيلات الخارجية المطابقة تلقائيًا",
+	"settings.downloaders.autoImportHint": "تُستورد ملفات التورنت المكتملة في فئة HolyArrs التي تطابق عملًا في مكتبتك. النسخ الموجودة لديك لا تُستبدل",
 	"settings.downloaders.sabOutside": "اعرض مهام Usenet التي أرسلتها تطبيقات أخرى",
 	"settings.downloaders.sabOutsideHint": "تظهر مهام الفئات الأخرى في SABnzbd أو NZBGet المشترك في التنزيلات للعرض فقط. لا يطابقها HolyArrs أبدًا.",
 	"settings.downloaders.whenRemove": "عندما تزيل تنزيلًا",

@@ -105,6 +105,8 @@
 	"settings.downloaders.failedWait": "Gaidīt tālāk",
 	"settings.downloaders.autoAdd": "Pievienot saskaņotos nosaukumus Bibliotēkai",
 	"settings.downloaders.autoAddHint": "Drošas atbilstības, kas jau ir Lejupielādētājā, tiek pievienotas bez meklēšanas",
+	"settings.downloaders.autoImport": "Automātiski importēt saskaņotās ārējās lejupielādes",
+	"settings.downloaders.autoImportHint": "Pabeigtie torenti HolyArrs kategorijā, kas atbilst nosaukumam Bibliotēkā, tiek importēti. Jau esošās kopijas netiek aizstātas",
 	"settings.downloaders.sabOutside": "Rādīt Usenet darbus, ko sūtījušas citas lietotnes",
 	"settings.downloaders.sabOutsideHint": "Darbi citās koplietotā SABnzbd vai NZBGet kategorijās tiek rādīti sadaļā Lejupielādes tikai lasīšanai. HolyArrs tos nekad nesaskaņo.",
 	"settings.downloaders.whenRemove": "Kad noņem lejupielādi",

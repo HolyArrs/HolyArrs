@@ -105,6 +105,8 @@
 	"settings.downloaders.failedWait": "Чекати далі",
 	"settings.downloaders.autoAdd": "Додавати зіставлені тайтли до твоєї бібліотеки",
 	"settings.downloaders.autoAddHint": "Упевнені збіги, що вже є в завантажувачі, додаються без пошуку",
+	"settings.downloaders.autoImport": "Автоматично імпортувати зіставлені зовнішні завантаження",
+	"settings.downloaders.autoImportHint": "Завершені торенти в категорії HolyArrs, що збігаються з тайтлом у бібліотеці, імпортуються. Наявні копії не замінюються",
 	"settings.downloaders.sabOutside": "Показувати завдання Usenet від інших застосунків",
 	"settings.downloaders.sabOutsideHint": "Завдання з інших категорій спільного SABnzbd або NZBGet видно в Завантаженнях лише для перегляду. HolyArrs ніколи їх не зіставляє.",
 	"settings.downloaders.whenRemove": "Коли ти видаляєш завантаження",

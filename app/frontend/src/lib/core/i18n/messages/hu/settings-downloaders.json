@@ -105,6 +105,8 @@
 	"settings.downloaders.failedWait": "Várakozás tovább",
 	"settings.downloaders.autoAdd": "Egyező címek hozzáadása a Médiatárhoz",
 	"settings.downloaders.autoAddHint": "A Letöltőben már meglévő biztos egyezések keresés nélkül kerülnek hozzáadásra",
+	"settings.downloaders.autoImport": "Egyező külső letöltések automatikus importálása",
+	"settings.downloaders.autoImportHint": "A HolyArrs kategóriájában lévő, a Médiatár egyik címével egyező kész torrentek importálásra kerülnek. A meglévő példányok nem cserélődnek le",
 	"settings.downloaders.sabOutside": "Más alkalmazások által küldött Usenet-feladatok megjelenítése",
 	"settings.downloaders.sabOutsideHint": "A közös SABnzbd vagy NZBGet más kategóriáiban lévő feladatok csak olvasható módon jelennek meg a Letöltéseken. A HolyArrs sosem párosítja őket.",
 	"settings.downloaders.whenRemove": "Letöltés eltávolításakor",

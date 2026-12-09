@@ -402,5 +402,10 @@
 	"plugins.remoteFunnelError": "لم يسمح Tailscale بذلك: {error}",
 	"plugins.remoteFunnelUpdate": "حدّث إضافة Tailscale لاستخدام هذا.",
 	"plugins.remoteFunnelAIOff": "اتصالات الذكاء الاصطناعي متوقفة، لذا لا يمكن لتطبيقات الذكاء الاصطناعي الاتصال بعد.",
-	"plugins.remoteFunnelAIOn": "تشغيل اتصالات الذكاء الاصطناعي"
+	"plugins.remoteFunnelAIOn": "تشغيل اتصالات الذكاء الاصطناعي",
+	"plugins.pageWho": "من يمكنه فتح {title}",
+	"plugins.pageForOwner": "أنا فقط",
+	"plugins.pageForAdmins": "المسؤولون",
+	"plugins.pageForEveryone": "كل من سجّل الدخول",
+	"plugins.pageForKids": "الجميع، والأطفال أيضًا"
 }

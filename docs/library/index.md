@@ -25,6 +25,12 @@ Set up the folders, subtitles, audio and media server links that decide how your
 
 New install: start with [Library folders](folders.md). The shared-folder layout that keeps imports instant is in [Folders and hardlinks](../start/folders.md).
 
+## Opening a title
+
+A movie or TV show opened from the Library starts on its **Library** tab, at the management controls. Opened from any other page (Explore, New & Popular, Search, Calendar and the rest), it starts on **Overview**.
+
+Change either in **Settings → My account → Preferences**: **Library titles open at** and **Other titles open at**, each **Overview** or **Library**. The choices are saved on your account across devices. A title that is not in your Library yet always opens on Overview. Music pages are unchanged. Returning to the Library keeps your filters.
+
 ## Filter by Library folder
 
 People who manage the Library can open **Sort & filter** and choose a **Library folder** when more than one folder exists for the shelf being shown. Folders use their label, or their path when no label is set.
@@ -45,6 +51,12 @@ Open **Sort & filter**, pick a sort under **Sort by**, then **Ascending** or **D
 | TV shows | Status, Name, Next episode, Last aired, Progress, Added, Year, Score, Size, Network, Quality |
 | Music | Status, Name, Progress, Added, Size, Next release |
 | The whole Library | Name, Year, Score, Added, Size |
+
+### Resolution
+
+In **Movies** or **TV shows**, open **Sort & filter** and pick a **Resolution**, such as **720p**, **1080p** or **4K**. The count is the number of titles with a file at that resolution under the other filters you picked. A movie with several copies, or a show with episodes at different resolutions, appears under each one; a file missing from disk does not count.
+
+Pick the selected resolution again, remove its chip or select **Clear filters** to show every resolution. The page address keeps your choice, and you can save it with **Save this filter**.
 
 ### Score
 

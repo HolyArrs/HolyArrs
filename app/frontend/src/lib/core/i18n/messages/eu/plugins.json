@@ -402,5 +402,10 @@
 	"plugins.remoteFunnelError": "Tailscale-k ez du baimendu: {error}",
 	"plugins.remoteFunnelUpdate": "Eguneratu Tailscale plugina hau erabiltzeko.",
 	"plugins.remoteFunnelAIOff": "AI konexioak desaktibatuta daude, beraz AI aplikazioak ezin dira oraindik konektatu.",
-	"plugins.remoteFunnelAIOn": "Aktibatu AI konexioak"
+	"plugins.remoteFunnelAIOn": "Aktibatu AI konexioak",
+	"plugins.pageWho": "Nork ireki dezake {title}",
+	"plugins.pageForOwner": "Ni bakarrik",
+	"plugins.pageForAdmins": "Administratzaileak",
+	"plugins.pageForEveryone": "Saioa hasi duten guztiak",
+	"plugins.pageForKids": "Denek, haurrek ere bai"
 }

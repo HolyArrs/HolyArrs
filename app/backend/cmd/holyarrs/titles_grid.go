@@ -28,6 +28,9 @@ type gridTitle struct {
 	Versions      []gridVersion `json:"versions"`
 	Slots         []gridSlot    `json:"slots"`
 	Show          *gridShow     `json:"show,omitempty"`
+	// Resolutions are a show's episode file resolutions, for the Resolution
+	// filter (a movie's come from its Slots' files).
+	Resolutions []int `json:"resolutions,omitempty"`
 }
 
 type gridVersion struct {

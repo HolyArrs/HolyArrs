@@ -192,8 +192,8 @@
 			<p class="xs muted">{t('mediafiles.cleanup.allMust')}</p>
 		</fieldset>
 		<label class="row-f">{t('mediafiles.cleanup.grace')}<input class="input num" type="number" min="0" max="365" inputmode="numeric" bind:value={draft.grace} /></label>
-		<label class="cond"><input type="checkbox" bind:checked={draft.neverAdd} /> {t('mediafiles.cleanup.neverAdd')}</label>
-		<label class="cond"><input type="checkbox" bind:checked={draft.plexLabel} /> {t('mediafiles.cleanup.plexLabel')}</label>
+		<label class="cond tick"><input type="checkbox" bind:checked={draft.neverAdd} /> {t('mediafiles.cleanup.neverAdd')}</label>
+		<label class="cond tick"><input type="checkbox" bind:checked={draft.plexLabel} /> {t('mediafiles.cleanup.serverMark')}</label>
 		<p class="xs muted">{t('mediafiles.cleanup.safety')}</p>
 		<div class="acts">
 			<Button variant="primary" type="submit" disabled={!draftReady(draft) || saving} busy={saving}>{t('mediafiles.cleanup.save')}</Button>
@@ -239,6 +239,8 @@
 	fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: var(--s-2); min-width: 0; }
 	legend { padding: 0; margin-bottom: var(--s-1); font-weight: 600; }
 	.cond { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; overflow-wrap: anywhere; }
+	.tick { flex-wrap: nowrap; }
+	.tick input { flex: none; }
 	.num { width: 6em; }
 	.people { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-3); padding-left: var(--s-4); min-width: 0; }
 	.who { display: inline-flex; align-items: center; gap: 6px; overflow-wrap: anywhere; }
