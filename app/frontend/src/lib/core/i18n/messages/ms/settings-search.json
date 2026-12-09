@@ -23,6 +23,8 @@
 	"settings.search.refuseEarlyHint": "Berkemungkinan palsu. Pilih keluaran masih memaparkannya, dengan amaran.",
 	"settings.search.refuseTiny": "Tolak yang palsu mengikut saiz dan jenis fail",
 	"settings.search.refuseTinyHint": "Keluaran yang terlalu kecil, fail kosong, video terpotong dan .wmv atau .asf di bawah nama HD",
+	"settings.search.wrongAudio": "Tolak muat turun dengan audio yang salah",
+	"settings.search.wrongAudioHint": "Jika bahasa yang diminta Versi tiada, keluaran ditolak dan carian diulang. Trek tanpa nama bahasa masih menunggu semakan.",
 	"settings.search.grace": "Jam Keluaran boleh lebih awal",
 	"settings.search.graceHint": "Untuk zon waktu. Lalai 24.",
 	"settings.search.floors": "Semak saiz fail semasa import",

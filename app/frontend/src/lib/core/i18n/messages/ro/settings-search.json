@@ -23,6 +23,8 @@
 	"settings.search.refuseEarlyHint": "Probabil false. Alege o lansare le arată totuși, cu un avertisment.",
 	"settings.search.refuseTiny": "Respinge falsurile după dimensiune și tip de fișier",
 	"settings.search.refuseTinyHint": "Lansări prea mici, fișiere goale, videoclipuri întrerupte și .wmv sau .asf sub nume HD",
+	"settings.search.wrongAudio": "Refuză descărcările cu audio greșit",
+	"settings.search.wrongAudioHint": "Dacă lipsește o limbă cerută de Versiune, lansarea este refuzată și se caută din nou. Pistele fără limbă așteaptă în continuare verificarea.",
 	"settings.search.grace": "Ore cu care poate fi timpurie o Lansare",
 	"settings.search.graceHint": "Pentru fusuri orare. Implicit 24.",
 	"settings.search.floors": "Verifică dimensiunile fișierelor la import",
