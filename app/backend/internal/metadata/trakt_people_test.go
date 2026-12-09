@@ -9,7 +9,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 )
 
-// TestTraktEachPersonOwnSignIn (#941): two people sign in on their own,
+// TestTraktEachPersonOwnSignIn: two people sign in on their own,
 // each with their own device code and tokens; a token Trakt refuses ends
 // only that person's sign-in, and a sign-out of one leaves the other.
 func TestTraktEachPersonOwnSignIn(t *testing.T) {
@@ -85,9 +85,7 @@ func TestTraktEachPersonOwnSignIn(t *testing.T) {
 	}
 }
 
-// TestTraktOldSignInMoves (#941): the one sign-in kept before #941 moves to
-// the row of the person who made it, with watch history on, and the old
-// TestTraktOldSignInMoves (#941): the one sign-in kept before goes to the
+// TestTraktOldSignInMoves: the one sign-in kept before goes to the
 // owner, even when an admin made it (trakt_oauth_person names them), so the
 // owner's Trakt tab and reviews keep working. With no owner yet the old
 // sign-in is kept, not wiped, and moves once there is one.

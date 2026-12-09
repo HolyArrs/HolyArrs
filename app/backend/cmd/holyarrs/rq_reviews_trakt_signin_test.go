@@ -69,7 +69,7 @@ func TestMetadataReviewsTraktSignIn(t *testing.T) {
 	prov := &metadata.TMDB{BaseURL: tm.URL + "/3", Access: func(context.Context) (string, error) { return "x", nil }, Gap: time.Millisecond}
 	srv := httptest.NewServer(buildHandlers(services{Store: s, Metadata: prov, Version: "test", Secrets: v, TraktBase: tk.URL}).Handler())
 	t.Cleanup(srv.Close)
-	// The owner's own Trakt sign-in (#941: one per person).
+	// The owner's own Trakt sign-in (one per person).
 	if err := s.Write(ctx, func(tx *sql.Tx) error {
 		_, err := tx.Exec(`INSERT INTO users(id, created_at, created_by, updated_at, updated_by, name, role, password_hash) VALUES (1, 't', '{}', 't', '{}', 'luis', 'owner', 'x')`)
 		return err

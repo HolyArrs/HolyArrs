@@ -15,7 +15,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 )
 
-// TestMyTraktOwnSignInOnly (#941): My account's Trakt routes act only on
+// TestMyTraktOwnSignInOnly: My account's Trakt routes act only on
 // the person signed in here: one person's sign-in, switch and sign-out
 // never reach another's. Restricted accounts, Kids and plugins get nothing,
 // and nothing works before the owner saved a Trakt client id.

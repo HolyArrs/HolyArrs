@@ -56,7 +56,7 @@ const (
 	TraktExpired  = "expired"
 )
 
-// TraktAuth keeps each person's Trakt sign-in (#941): everyone signs in on
+// TraktAuth keeps each person's Trakt sign-in: everyone signs in on
 // their own and their tokens are kept for them alone. One refresh runs at a
 // time per person.
 type TraktAuth struct {
@@ -65,13 +65,13 @@ type TraktAuth struct {
 	HTTP    *http.Client
 	Now     func() time.Time
 	// OwnerID gives the owner's id: their sign-in is the one the Trakt tab
-	// uses, and a sign-in kept before #941 that names nobody is theirs.
+	// uses, and a sign-in kept from before per-person sign-ins that names nobody is theirs.
 	OwnerID func(context.Context) int64
 
 	mu      sync.Mutex
 	pending map[int64]*traktDevice // device sign-ins waiting, per person
 	locks   map[int64]*sync.Mutex  // one refresh per person at a time
-	moved   bool                   // the sign-in kept before #941 was moved
+	moved   bool                   // the sign-in kept from before per-person sign-ins was moved
 	// noVIP is the sign-in token Trakt refused for a VIP-only read (the
 	// Trakt tab). Lists and watch history keep working; the tab stays
 	// hidden until the token changes.
@@ -175,7 +175,7 @@ func (a *TraktAuth) SetSecret(ctx context.Context, secret string, by database.Ac
 	return a.put(ctx, by, traktSecretName, secret)
 }
 
-// moveOld moves the one sign-in kept before #941 into its person's row,
+// moveOld moves the one sign-in kept from before per-person sign-ins into its person's row,
 // once. The caller holds a.mu.
 func (a *TraktAuth) moveOld(ctx context.Context) {
 	if a.moved || a.Secrets == nil {

@@ -317,7 +317,7 @@ func init() {
 func init() {
 	for r, p := range map[string]webserver.Perm{
 		"GET /api/v1/artwork/tvdb": webserver.NeedSignedIn,
-		// My account's Trakt card (#941): the person's own sign-in only.
+		// My account's Trakt card: the person's own sign-in only.
 		"GET /api/v1/my/trakt":               webserver.NeedSignedIn,
 		"PUT /api/v1/my/trakt":               webserver.NeedSignedIn,
 		"POST /api/v1/my/trakt":              webserver.NeedSignedIn,

@@ -9,7 +9,7 @@ import (
 
 // route: DELETE /api/v1/users/{id}
 // Deleting a person drops their Trakt sign-in, its tokens and their Trakt
-// watched marks (#941); someone else's stay.
+// watched marks; someone else's stay.
 func TestDeletePersonDropsTheirTrakt(t *testing.T) {
 	f := gated(t, Options{})
 	own := ownerOf(t, f)

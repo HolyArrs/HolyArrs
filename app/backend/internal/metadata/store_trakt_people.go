@@ -144,7 +144,7 @@ func traktReaders(ctx context.Context, q database.Lister) ([]int64, error) {
 // kept and moved later.
 var errNoTraktOwner = errors.New("no owner to move the old Trakt sign-in to")
 
-// moveOldTraktSignIn puts the one sign-in kept before #941 (in the Trakt
+// moveOldTraktSignIn puts the one sign-in kept from before per-person sign-ins (in the Trakt
 // settings group) into the owner's row with history_on set, so an
 // upgrading owner sees no change.
 func moveOldTraktSignIn(ctx context.Context, v *secrets.Vault, old map[string]string, owner int64) error {

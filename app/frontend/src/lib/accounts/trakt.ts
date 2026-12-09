@@ -1,4 +1,4 @@
-// My account's Trakt card (#941).
+// My account's Trakt card.
 
 /** One person's Trakt sign-in as GET /api/v1/my/trakt answers it. */
 export interface MyTrakt {

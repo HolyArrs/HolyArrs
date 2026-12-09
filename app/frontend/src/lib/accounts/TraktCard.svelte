@@ -1,5 +1,5 @@
 <script lang="ts">
-	// My account's Trakt card (#941): the person's own Trakt sign-in, and whether what they watch there counts as watched for them.
+	// My account's Trakt card: the person's own Trakt sign-in, and whether what they watch there counts as watched for them.
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import SettingsCard from '#lib/ui/SettingsCard.svelte';
 	import Button from '#lib/ui/Button.svelte';

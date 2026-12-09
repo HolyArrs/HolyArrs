@@ -3,7 +3,7 @@ import { activateLabel, activateURL, showTraktCard, type MyTrakt } from './trakt
 
 const base: MyTrakt = { allowed: true, client_id: true, signed_in: false, waiting: false, on: false };
 
-describe('My account Trakt card (#941)', () => {
+describe('My account Trakt card', () => {
 	it('shows only to allowed people once the owner added a Trakt app', () => {
 		expect(showTraktCard(base)).toBe(true);
 		expect(showTraktCard(null)).toBe(false);

@@ -73,7 +73,7 @@ func (h *OutsideListHandlers) checkTraktSignIn(w http.ResponseWriter, r *http.Re
 	if !ok {
 		return
 	}
-	// Signing in here keeps reading the owner's own watch history, as before #941.
+	// Signing in here keeps reading the owner's own watch history, as before per-person sign-ins.
 	state, err := h.TraktAuth.CheckSignIn(r.Context(), person, true)
 	if err != nil {
 		h.traktFail(w, err)

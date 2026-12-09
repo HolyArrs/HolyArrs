@@ -87,7 +87,7 @@ func traktPeopleWorld(t *testing.T, f *fakeTraktPeople) (*world, *Linker, *metad
 	return w, &Linker{Store: w.s, Vault: w.v, Trakt: auth}, auth, movie, show
 }
 
-// TestTraktWatchedPerPerson (#941): each person's Trakt history is read
+// TestTraktWatchedPerPerson: each person's Trakt history is read
 // with their own sign-in into their own rows only. A member's Trakt rows
 // show in their own Watched marks, never in Watched by anyone or Who
 // watched what; the owner's show there as before.
@@ -122,7 +122,7 @@ func TestTraktWatchedPerPerson(t *testing.T) {
 	}
 }
 
-// TestTraktOnePersonFails (#941): Trakt refusing one person's token ends
+// TestTraktOnePersonFails: Trakt refusing one person's token ends
 // only their sign-in and drops only their rows; the others' rows stay.
 func TestTraktOnePersonFails(t *testing.T) {
 	ctx := context.Background()
@@ -148,7 +148,7 @@ func TestTraktOnePersonFails(t *testing.T) {
 	}
 }
 
-// TestTraktSwitchOffDropsRows (#941): turning "Bring in what I watch
+// TestTraktSwitchOffDropsRows: turning "Bring in what I watch
 // elsewhere" off drops that person's rows at the next read only; turning
 // watch history off clears everyone's.
 func TestTraktSwitchOffDropsRows(t *testing.T) {

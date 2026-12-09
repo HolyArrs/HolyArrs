@@ -7,7 +7,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 )
 
-// My account's Trakt card (#941): each person signs in with Trakt on their
+// My account's Trakt card: each person signs in with Trakt on their
 // own, with the owner's Trakt app, and chooses whether what they watch
 // there counts as watched for them. The person is always the one signed
 // in here, never one named in the request.

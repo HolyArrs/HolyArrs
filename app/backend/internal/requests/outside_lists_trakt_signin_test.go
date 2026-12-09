@@ -219,7 +219,7 @@ func TestTraktSignInRoutes(t *testing.T) {
 	}
 }
 
-// TestTraktSettingsSignInIsTheOwners (#941): Settings > Outside lists shows
+// TestTraktSettingsSignInIsTheOwners: Settings > Outside lists shows
 // the owner's Trakt sign-in, and its buttons change only that one. An admin
 // who is not the owner sees it but cannot sign it in or out; their own
 // Trakt is under My account.
