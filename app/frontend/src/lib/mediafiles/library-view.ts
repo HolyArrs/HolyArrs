@@ -430,7 +430,6 @@ export function cell(t: TitleView, c: Column, series: string): string {
 			const want = t.versions?.[0]?.label;
 			return have || want ? `${have ?? '—'} → ${want ?? '—'}` : '';
 		}
-		case 'kept': return t.keep_up_to_date ? tr('mediafiles.view.yes') : tr('mediafiles.view.no');
 		case 'showstate': return t.show?.status === 'ended' ? tr('mediafiles.view.ended') : t.show?.status ? tr('mediafiles.view.continuing') : '';
 		case 'activity': return date(t.last_activity);
 		default: return '';

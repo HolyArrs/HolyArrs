@@ -720,5 +720,19 @@
 	"mediafiles.storage.order": "Kolejność",
 	"mediafiles.storage.orderHint": "Po kolei bierze foldery w tej kolejności; rozstrzyga też remisy.",
 	"mediafiles.storage.up": "W górę",
-	"mediafiles.storage.down": "W dół"
+	"mediafiles.storage.down": "W dół",
+	"mediafiles.keep.onQ": "Kept up to date · {q}",
+	"mediafiles.keep.offQ": "Not kept up to date · {q}",
+	"mediafiles.keep.part": "Partly kept up to date",
+	"mediafiles.state.inLibraryOf": "In library · {have}/{total}",
+	"mediafiles.keep.notKept": "Not kept",
+	"mediafiles.keep.partlyKept": "Partly kept",
+	"mediafiles.keep.fullyKept": "Fully kept",
+	"mediafiles.keep.partHint": "Select episodes or seasons individually to keep the show partly up to date",
+	"mediafiles.keep.leaveAsk": "{name} is now {state}. Restore its partly kept settings before you leave?",
+	"mediafiles.keep.leaveYes": "Continue",
+	"mediafiles.keep.leaveRestore": "Restore partly kept",
+	"mediafiles.keep.notSaved": "Couldn't change what's kept",
+	"mediafiles.cleanup.heroKept": "Kept from clean-up: no rule picks this title",
+	"mediafiles.cleanup.heroOpen": "Clean-up rules can pick this title"
 }

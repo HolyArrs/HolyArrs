@@ -262,6 +262,10 @@ func (h *EpisodeHandlers) setEpisode(w http.ResponseWriter, r *http.Request) {
 		sl = &one
 	} else {
 		it, err = New(h.Lib).SetEpisode(r.Context(), id, *body.KeepUpToDate, actor(r))
+		if err == nil {
+			// HolyArrsDev: the season follows its episodes' ticks, so a ticked episode is looked for.
+			err = New(h.Lib).SeasonFollowsEpisode(r.Context(), id, actor(r))
+		}
 	}
 	if errors.Is(err, database.ErrNotFound) {
 		webserver.Fail(w, http.StatusNotFound, "no such episode")

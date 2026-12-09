@@ -1,6 +1,6 @@
 import { type MenuItem } from '#lib/ui/Menu.svelte';
 import { ShowVersions } from '#lib/shows/index.ts';
-import { airedEpisodes, leftInDownloader, qualityBadges } from '#lib/mediafiles/index.ts';
+import { airedEpisodes, keepLook, keepWholeShow, leftInDownloader, nextShowKeep, qualityBadges } from '#lib/mediafiles/index.ts';
 import { MovieVersions } from '#lib/movies/index.ts';
 import { replaceState } from '$app/navigation';
 import { page } from '$app/state';
@@ -51,8 +51,19 @@ export function createOwnedTitle() {
 		let ownTab = $state<'overview' | 'library'>(askedTab === 'episodes' || askedTab === 'library' ? 'library' : askedTab === 'overview' ? 'overview' : otherDefault());
 		// Opened on the Library tab by that choice (no tab in the address): the page scrolls to it as a Library link does.
 		const landOnOpen = askedTab === null && ownTab === 'library';
-		// Keeps the open tab in the address, so reload and Back land on the same tab.
+		// A question to ask before leaving the Library tab (the show switch's remembered partly kept
+		// selection); it answers whether to go.
+		let leaveLibrary: (() => Promise<boolean>) | null = null;
+		function guardTab(fn: (() => Promise<boolean>) | null) {
+			leaveLibrary = fn;
+		}
 		function setTab(v: typeof ownTab) {
+			const ask = ownTab === 'library' && v !== 'library' ? leaveLibrary : null;
+			if (ask) return void ask().then((go) => go && showTab(v));
+			showTab(v);
+		}
+		// Keeps the open tab in the address, so reload and Back land on the same tab.
+		function showTab(v: typeof ownTab) {
 			ownTab = v;
 			const url = new URL(location.href);
 			if (v === otherDefault()) url.searchParams.delete('tab');
@@ -109,6 +120,10 @@ export function createOwnedTitle() {
 				} else if (what === 'refresh') {
 					await api.post(`/titles/${o.id}/refresh`);
 					toasts.push(t('discover.titleOwned.refreshing', { name: o.name }), 'info', { body: t('discover.titleOwned.refreshingBody'), href: `/library/${o.id}` });
+				} else if (o.kind === 'show') {
+					// HolyArrsDev: a show's switch ticks or unticks every season (show-keep.ts).
+					await keepWholeShow(o, nextShowKeep(o));
+					await loadOwned(o.id);
 				} else {
 					const r = await api.put<{ title: TitleView }>(`/titles/${o.id}`, { keep_up_to_date: !o.keep_up_to_date });
 					owned = r.title;
@@ -135,7 +150,7 @@ export function createOwnedTitle() {
 					{ label: t('discover.titleOwned.settings'), icon: 'tools', run: () => setTab('library') }
 				] },
 				{ group: t('discover.titleOwned.groupKeep'), items: [
-					{ label: o.keep_up_to_date ? t('discover.titleOwned.stopKeeping') : t('discover.titleOwned.keepUpToDate'), icon: 'check', run: () => ownRun('keep'), busy: busyAction === 'keep' },
+					{ label: (o.kind === 'show' ? keepLook(o) === 'on' : o.keep_up_to_date) ? t('discover.titleOwned.stopKeeping') : t('discover.titleOwned.keepUpToDate'), icon: 'check', run: () => ownRun('keep'), busy: busyAction === 'keep' },
 					{ label: t('discover.titleOwned.refreshDetails'), icon: 'refresh', run: () => ownRun('refresh'), busy: busyAction === 'refresh' },
 					{ label: t('discover.titleOwned.allHistory'), icon: 'clock', href: to(`/downloads/history?title=${o.id}`) },
 					{ label: o.kind === 'show' ? t('discover.titleOwned.deleteShow') : t('discover.titleOwned.deleteMovie'), icon: 'trash', run: () => (deleteOpen = true), danger: true }
@@ -292,6 +307,7 @@ export function createOwnedTitle() {
 		},
 		loadOwned,
 		setTab,
+		guardTab,
 		openPick,
 		ownRun,
 		addVersion

@@ -34,7 +34,7 @@
 	import { detailPath, fourKOffer, isDetailKind, loadDetails, metadataDownText, metadataDownTitle, metadataHealth, remembered, type TitleDetails } from '#lib/metadata/index.ts';
 	import type { GateDefaults } from '#lib/mediafiles/index.ts';
 	import type { ShowSettings } from '#lib/shows/index.ts';
-	import { savedDefaults } from '#lib/mediafiles/index.ts';
+	import { CleanupKeepButton, KeepBell, keepLook, keepWords, savedDefaults } from '#lib/mediafiles/index.ts';
 	import { goto, replaceState, snapshot } from '$app/navigation';
 	import { page } from '$app/state';
 	import { untrack } from 'svelte';
@@ -83,6 +83,7 @@
 	// A Kid account asked for a title above its age-rating limit (403).
 	let blocked = $state(false);
 
+	import { lineBreak } from './hero-line-break.ts'; // HolyArrsDev: the kept bell's line break
 	const own = createOwnedTitle();
 	const manage = $derived(own.manage);
 	const owned = $derived(own.owned);
@@ -562,6 +563,16 @@
 						<ActionButton icon="wish" label={d.ask ? t('discover.titlePage.askForToo', { name: d.name }) : t('discover.titlePage.askFor', { name: d.name })} caption={d.ask ? t('discover.titlePage.requestToo') : t('discover.titlePage.request')} primary onclick={() => askShow?.open(d.show as LookupShow)} />
 					{/if}
 				{/if}
+				{#if owned && (d.kind === 'movie' || d.kind === 'show')}
+					<!-- HolyArrsDev: the kept bell starts a second line, Following and the trailer after it. A manager switches a movie's keep here; otherwise (TV, for now) it opens the Library tab. -->
+					{@const look = keepLook(owned)}
+					{@const flip = d.kind === 'movie' && manage}
+					<span class="hero-break" aria-hidden="true" use:lineBreak></span>
+					<ActionButton icon="bell" label={keepWords(owned)} tipAt="above-start" busy={own.busyAction === 'keep'} onclick={() => (flip ? own.ownRun('keep') : own.setTab('library'))} data-testid="hero-keep">
+						{#snippet glyph()}<span class="hero-keep {look}"><KeepBell {look} size={20} bare /></span>{/snippet}
+					</ActionButton>
+				{/if}
+				{#if owned && (d.kind === 'show' || d.kind === 'movie')}<CleanupKeepButton titleId={owned.id} />{/if}
 				{#if d.kind === 'show' || d.kind === 'movie'}<FollowButton titleId={owned?.id} tmdb={d.tmdb} kind={d.kind} />{/if}
 				{#if !owned && notOwnedMenu.length}<ActionMenu label={t('discover.titlePage.moreActions')} caption={t('discover.titlePage.more')} icon="more" items={notOwnedMenu} />{/if}
 			{/snippet}
@@ -716,6 +727,12 @@
 <style>
 	.all-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 18px 14px; margin: 0; padding: 0; list-style: none; }
 	.all-grid.people { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+	/* HolyArrsDev: a line break in the hero's buttons; what follows it rises by one gap, since the empty line adds a second. */
+	.hero-break { flex-basis: 100%; height: 0; }
+	.hero-break:global(.off) { display: none; }
+	.hero-break:not(:global(.off)) ~ :global(*) { margin-top: calc(-1 * clamp(10px, .6vw, 14px)); }
+	.hero-keep { display: grid; place-items: center; }
+	.hero-keep.on, .hero-keep.part { color: #5fd38d; }
 	.lead { max-width: 72ch; margin: 0; font: 400 16px/1.55 var(--font-ui); color: var(--text); }
 	.d-left { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
 	.top-scores { display: contents; color: inherit; text-decoration: none; }

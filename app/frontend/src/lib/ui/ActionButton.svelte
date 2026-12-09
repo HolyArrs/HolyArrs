@@ -1,11 +1,16 @@
 <script lang="ts">
 	// A glass action button or link, round with a hover label or a pill with text.
 	import type { HTMLButtonAttributes } from 'svelte/elements';
+	import type { Snippet } from 'svelte';
 	import Icon, { type IconName } from './Icon.svelte';
 	import { press } from '../core/motion.ts';
 
 	type Props = Omit<HTMLButtonAttributes, 'children'> & {
 		icon: IconName;
+		// Drawn in place of the icon (HolyArrsDev: the kept bell).
+		glyph?: Snippet;
+		// Where the round form's hover label opens (HolyArrsDev: above-start for a button at the hero's bottom left, which clips a centred label below).
+		tipAt?: 'below' | 'above-start';
 		label: string;
 		caption?: string;
 		href?: string;
@@ -16,7 +21,7 @@
 		// A link to another app (a media server) opens in a new tab.
 		target?: '_blank';
 	};
-	let { icon, label, caption, href, target, primary = false, pill = false, pressed, busy = false, type = 'button', class: cls = '', ...rest }: Props = $props();
+	let { icon, glyph, tipAt = 'below', label, caption, href, target, primary = false, pill = false, pressed, busy = false, type = 'button', class: cls = '', ...rest }: Props = $props();
 	// Icon-only round button unless it is primary or a pill.
 	const round = $derived(!primary && !pill);
 	const word = $derived(caption ?? label);
@@ -26,8 +31,8 @@
 
 <!-- Shared body for the link and button forms. -->
 {#snippet inner()}
-	<Icon name={icon} size={round ? 20 : 18} />
-	{#if round}<span class="tip" aria-hidden="true">{word}</span>{:else}<span class="cap">{word}</span>{/if}
+	{#if glyph}{@render glyph()}{:else}<Icon name={icon} size={round ? 20 : 18} />{/if}
+	{#if round}<span class="tip" class:above-start={tipAt === 'above-start'} aria-hidden="true">{word}</span>{:else}<span class="cap">{word}</span>{/if}
 {/snippet}
 
 {#if href}
@@ -74,6 +79,8 @@
 	}
 	/* Delay so the label shows on rest, not on a pass-over. */
 	.round:hover .tip, .round:focus-visible .tip { opacity: 1; translate: -50% 0; transition-delay: 500ms; }
+	.tip.above-start { left: 0; top: auto; bottom: calc(100% + 8px); translate: 0 4px; }
+	.round:hover .tip.above-start, .round:focus-visible .tip.above-start { translate: 0 0; }
 	@keyframes ui-act-busy { 50% { opacity: .6; } }
 	@media (prefers-reduced-motion: reduce) { .ui-act[aria-busy='true'] { animation: none; opacity: .75; } .tip { transition: none; } }
 	/* Touch has no hover, so the label would stick. */
