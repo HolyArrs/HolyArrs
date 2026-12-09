@@ -11,7 +11,7 @@ import (
 func TestHiddenPartsMigrationKeepsEverything(t *testing.T) {
 	dir := t.TempDir()
 	ctx := context.Background()
-	old, err := Open(dir, Options{MainMigrations: upTo(t, 190)})
+	old, err := Open(dir, Options{MainMigrations: upTo(t, 195)})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -27,7 +27,7 @@ func TestHiddenPartsMigrationKeepsEverything(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	s, err := Open(dir, Options{MainMigrations: upTo(t, 191)})
+	s, err := Open(dir, Options{MainMigrations: upTo(t, 196)})
 	if err != nil {
 		t.Fatal(err)
 	}
