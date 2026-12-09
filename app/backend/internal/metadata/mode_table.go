@@ -42,7 +42,7 @@ var SourceTable = []SourceRow{
 	{ID: "ratings", Name: "Outside ratings", Server: true, Own: true, Key: KeyMDBList, Hosts: []string{"api.mdblist.com"}},
 	{ID: "art", Name: "Title logos and wide backgrounds", Server: true, Own: true, Key: KeyFanart, Hosts: []string{"webservice.fanart.tv", "assets.fanart.tv"}},
 	{ID: "omdb", Name: "IMDb, Rotten Tomatoes and Metacritic scores for Library titles", Everywhere: true, Key: KeyOMDb, Hosts: []string{OMDbHost}},
-	{ID: "charts", Name: "Music charts and new music rows", Server: true},
+	{ID: "charts", Name: "Music charts and new music rows", Server: true, Extra: true},
 	{ID: "streaming", Name: "Top 10 on streaming services", Server: true, Extra: true},
 	{ID: "wiki", Name: "Wikipedia facts and awards", Server: true, Extra: true},
 	{ID: "anime", Name: "Anime names and episode numbers", Server: true, Extra: true},

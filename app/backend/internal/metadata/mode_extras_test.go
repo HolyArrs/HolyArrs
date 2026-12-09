@@ -21,8 +21,8 @@ func (s *extrasSink) RoundTrip(r *http.Request) (*http.Response, error) {
 // Your own keys with the extras on: the server is asked for the extras and
 // for nothing else; with them off, for nothing at all (#1325).
 func TestOwnKeysExtrasReachOnlyTheExtras(t *testing.T) {
-	extras := []string{"/v1/installations", "/v1/lists/service-top", "/v1/wikidata/title/movie/603", "/v1/wikidata/person/6384", "/v1/wikidata/award-winners", "/v1/anime/map"}
-	others := []string{"/v1/tmdb/3/movie/603", "/v1/img/a.jpg", "/v1/music/charts", "/v1/lists/music-trending", "/v1/wikidata/artist/x", "/v1/ratings/movie/603", "/v1/art/movie/603", "/v1/trailers/movie/603", "/v1/control", "/v1/search"}
+	extras := []string{"/v1/installations", "/v1/lists/service-top", "/v1/wikidata/title/movie/603", "/v1/wikidata/person/6384", "/v1/wikidata/award-winners", "/v1/anime/map", "/v1/music/charts", "/v1/music/charts/rising", "/v1/music/new", "/v1/lists/music-trending", "/v1/music/lists/shelves"}
+	others := []string{"/v1/tmdb/3/movie/603", "/v1/img/a.jpg", "/v1/music/artist-data", "/v1/music/cover/x", "/v1/wikidata/artist/x", "/v1/ratings/movie/603", "/v1/art/movie/603", "/v1/trailers/movie/603", "/v1/control", "/v1/search"}
 	m := NewModes(func(string) string { return "" })
 	if err := m.Set(ModeOwn); err != nil {
 		t.Fatal(err)
@@ -67,13 +67,10 @@ func TestOwnKeysExtrasReachOnlyTheExtras(t *testing.T) {
 
 func TestOwnKeysExtrasSources(t *testing.T) {
 	none := func(string) bool { return false }
-	for _, id := range []string{"streaming", "wiki", "anime"} {
+	for _, id := range []string{"streaming", "wiki", "anime", "charts"} {
 		if SourceOn(id, ModeOwn, none) || !SourceOn(id, ModeOwn, none, true) || SourceOn(id, ModeOff, none, true) {
 			t.Fatalf("%s", id)
 		}
-	}
-	if SourceOn("charts", ModeOwn, none, true) {
-		t.Fatal("music charts are not an extra")
 	}
 	if slices.Contains(ModeHosts(ModeOwn, none), "api.holyarrs.com") || !slices.Contains(ModeHosts(ModeOwn, none, true), "api.holyarrs.com") {
 		t.Fatal("hosts")

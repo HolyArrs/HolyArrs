@@ -67,7 +67,7 @@ When someone opens a show's season in a language other than English, the season 
 
 With your own keys, artist photos come from Deezer when MusicBrainz links the artist, and album covers come from the Cover Art Archive by MusicBrainz release group.
 
-Music charts, new music rows, streaming Top 10s, Wikipedia facts and anime maps come only from the metadata server, so they are off with your own keys. **Get the extras from the HolyArrs server** (off by default, or `HOLYARRS_METADATA_MODE=own+extras`) turns on streaming Top 10s, Wikipedia facts and anime maps: `api.holyarrs.com` is then asked for those and for nothing else. Music rows stay off.
+Music charts, new music rows, streaming Top 10s, Wikipedia facts and anime maps come only from the metadata server, so they are off with your own keys. **Get the extras from the HolyArrs server** (off by default, or `HOLYARRS_METADATA_MODE=own+extras`) turns on streaming Top 10s, music charts and new music rows, Wikipedia facts and anime maps: `api.holyarrs.com` is then asked for those and for nothing else.
 
 ## Your own TMDB key and the metadata server
 

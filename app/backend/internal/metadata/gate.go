@@ -274,9 +274,10 @@ func (g *Gate) RoundTrip(req *http.Request) (*http.Response, error) {
 }
 
 // extraPaths are what Your own keys may ask the server for with the extras
-// on: streaming Top 10s, Wikipedia facts and awards, anime maps, and the
-// sign-up they need. Nothing else, pictures and music included.
-var extraPaths = []string{"/v1/installations", "/v1/lists/service-top", "/v1/wikidata/title/", "/v1/wikidata/person/", "/v1/wikidata/award-winners", "/v1/anime/map"}
+// on: streaming Top 10s, Wikipedia facts and awards, anime maps, music
+// charts and new music rows, and the
+// sign-up they need. Nothing else: pictures, artists and albums stay off.
+var extraPaths = []string{"/v1/installations", "/v1/lists/service-top", "/v1/wikidata/title/", "/v1/wikidata/person/", "/v1/wikidata/award-winners", "/v1/anime/map", "/v1/music/charts", "/v1/music/charts/", "/v1/music/new", "/v1/lists/music-trending", "/v1/music/lists/shelves"}
 
 // allowed says the mode lets this request go to the server.
 func (g *Gate) allowed(req *http.Request) bool {
