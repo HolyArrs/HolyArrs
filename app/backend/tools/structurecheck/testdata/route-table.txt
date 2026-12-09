@@ -130,6 +130,7 @@ GET /api/v1/downloads/matches auth=manage_library scope=read assurance=false par
 GET /api/v1/downloads/view auth=signed_in scope=read assurance=false part=core
 GET /api/v1/downloads/{id}/detail auth=manage_library scope=admin assurance=false part=core
 GET /api/v1/downloads/{id}/files auth=manage_library scope=admin assurance=false part=core
+GET /api/v1/downloads/{id}/piece-order auth=manage_library scope=admin assurance=false part=core
 GET /api/v1/downloads/{id}/swarm auth=manage_library scope=admin assurance=false part=core
 GET /api/v1/downloads/{id}/usenet auth=manage_library scope=admin assurance=false part=core
 GET /api/v1/events auth=manage_library scope=read assurance=false part=core
@@ -727,6 +728,7 @@ PUT /api/v1/downloaders/{id}/items/{hash}/trackers auth=manage_library scope=wri
 PUT /api/v1/downloaders/{id}/speed-limit auth=manage_library scope=write assurance=false part=core
 PUT /api/v1/downloads/{id}/edition auth=manage_library scope=write assurance=false part=media
 PUT /api/v1/downloads/{id}/files auth=manage_library scope=admin assurance=false part=core
+PUT /api/v1/downloads/{id}/piece-order auth=manage_library scope=admin assurance=false part=core
 PUT /api/v1/episodes/{id} auth=manage_library scope=write assurance=false part=shows
 PUT /api/v1/library-folders/{id} auth=settings scope=write assurance=false part=core
 PUT /api/v1/library-folders/{id}/path auth=settings scope=write assurance=false part=core

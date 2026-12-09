@@ -715,6 +715,7 @@ f
 f14
 f60
 f7
+f_l_piece_prio
 facts
 fail_dangerous
 fail_message
@@ -763,6 +764,7 @@ first-release-date
 firstAired
 first_air
 first_air_date
+first_last
 first_release_date
 first_tried_at
 first_year
@@ -1929,6 +1931,8 @@ selected
 selections
 sendUpdatesToClient
 sending
+seq_dl
+sequential
 serial
 series
 seriesId

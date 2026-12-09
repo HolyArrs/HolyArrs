@@ -152,7 +152,7 @@ func recentLocalExempt(pattern string, who webserver.Caller) bool {
 	// The Downloads detail panel: admin scope keeps them off read-only API keys,
 	// but a signed-in manager reading a torrent needs no fresh password.
 	case "GET /api/v1/downloads/{id}/swarm", "GET /api/v1/downloads/{id}/detail",
-		"GET /api/v1/downloads/{id}/files",
+		"GET /api/v1/downloads/{id}/files", "GET /api/v1/downloads/{id}/piece-order",
 		"GET /api/v1/downloaders/{id}/items/{hash}/detail", "GET /api/v1/downloaders/{id}/items/{hash}/swarm",
 		"GET /api/v1/downloaders/{id}/items/{hash}/files",
 		"GET /api/v1/downloaders/{id}/items/{hash}/usenet", "GET /api/v1/downloads/{id}/usenet":
