@@ -147,9 +147,9 @@ func addFailure(err error, profile int64, folder string) (failure, bool) {
 
 // putSeries changes a show already in the Library. The id comes from the
 // path, or from the body as Seerr sends it. Only the show and season
-// switches, the new-season choice and the quality profile are taken.
+// switches, the new-season choice, tags and the quality profile are taken.
 // Switching a season switches all its episodes, as in the old apps. The
-// folder, show type and tags in the body are ignored.
+// folder and show type in the body are ignored.
 func (h *handler) putSeries(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 	var in seriesIn
@@ -215,6 +215,11 @@ func (h *handler) putSeriesOne(ctx context.Context, t mediafiles.Title, in serie
 					return nil, err
 				}
 			}
+		}
+	}
+	if in.Tags != nil {
+		if err := applyTags(ctx, h.Store, []int64{t.ID}, tagIDs(in.Tags), "replace"); err != nil {
+			return nil, err
 		}
 	}
 	return nil, nil

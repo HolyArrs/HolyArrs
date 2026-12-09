@@ -47,7 +47,7 @@ If it does not work:
 | Progress bars | Read HolyArrs downloads, one line per episode. |
 | Available | A movie with a file. A season once every episode has a file; a season still airing stays partly available. |
 | Remove | Takes the title out of the Library. Files follow **Let these apps delete files**. An exclusion puts it on the Never-add list. |
-| Per-user tags | Made and kept, not attached to titles. |
+| Per-user tags | Attached to titles on add, import and edit, and returned on title responses; not used for Downloader or Source routing. |
 | Open in Sonarr/Radarr | Opens the title in HolyArrs. |
 
 </details>
@@ -68,7 +68,7 @@ Through a reverse proxy or Cloudflare, use port `443` with **Use SSL** on.
 | **Test** fails with 401 | **URL Base** is empty, or the key is the other side's. |
 | **Test** fails with 404 | The feature is off, or **URL Base** is wrong. |
 
-The calls Agregarr's test makes have been checked against HolyArrs. Agregarr itself has not been tried.
+The calls Agregarr's test makes have been checked against HolyArrs, and `monitorType` (`all`, `firstSeason`, `lastSeason`, `future`, `recent`, `existing`, `pilot`, `none`) and `searchOnAdd` map to HolyArrs season choices (`searchOnAdd` stays off when `monitorType` is `none`). Agregarr itself has not been tried end to end.
 
 ## Bazarr
 
