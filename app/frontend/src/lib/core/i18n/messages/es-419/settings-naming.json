@@ -40,7 +40,7 @@
 	"settings.naming.titleLanguageDefault": "Inglés (predeterminado)",
 	"settings.naming.showNames": "Nombres de series",
 	"settings.naming.showFolder": "Patrón de carpeta de series",
-	"settings.naming.showFolderHint": "Solo series nuevas; las carpetas existentes conservan sus nombres",
+	"settings.naming.showFolderHint": "Lo usan las series nuevas; Renombrar archivos también puede renombrar las carpetas existentes",
 	"settings.naming.seasonFolders": "Una carpeta por temporada",
 	"settings.naming.seasonPattern": "Patrón de carpeta de temporada",
 	"settings.naming.seasonPatternHint": "Debe incluir {season} (Temporada 1) o {season_padded} (Temporada 01).",

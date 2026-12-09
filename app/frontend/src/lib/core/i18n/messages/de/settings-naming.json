@@ -40,7 +40,7 @@
 	"settings.naming.titleLanguageDefault": "Englisch (Standard)",
 	"settings.naming.showNames": "Serienamen",
 	"settings.naming.showFolder": "Muster für Serienordner",
-	"settings.naming.showFolderHint": "Nur neue Serien; vorhandene Ordner behalten ihre Namen",
+	"settings.naming.showFolderHint": "Gilt für neue Serien; Dateien umbenennen kann auch vorhandene Ordner umbenennen",
 	"settings.naming.seasonFolders": "Ein Ordner pro Staffel",
 	"settings.naming.seasonPattern": "Muster für Staffelordner",
 	"settings.naming.seasonPatternHint": "Muss {season} (Staffel 1) oder {season_padded} (Staffel 01) enthalten.",

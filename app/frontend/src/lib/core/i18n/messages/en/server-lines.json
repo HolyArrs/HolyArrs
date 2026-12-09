@@ -2519,5 +2519,6 @@
 	"server.library.send-kind-movie-show-or-music": "send ?kind=movie, show or music",
 	"server.library.this-version-s-file-is-back": "this Version's file is on disk again; rescan the title first",
 	"server.library.version-library-folder-unread": "the Library folder of this Version cannot be read or is empty; check that its drive is connected",
-	"server.plugins.send-for-owner-or-for-everyone": "send {\"for\": \"owner\"} or {\"for\": \"everyone\", \"kids\": true}"
+	"server.plugins.send-for-owner-or-for-everyone": "send {\"for\": \"owner\"} or {\"for\": \"everyone\", \"kids\": true}",
+	"server.library.renamed-the-folder-to": "Renamed the folder {old} to {torel}"
 }

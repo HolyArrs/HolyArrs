@@ -40,7 +40,7 @@
 	"settings.naming.titleLanguageDefault": "Engleski (zadano)",
 	"settings.naming.showNames": "Nazivi serija",
 	"settings.naming.showFolder": "Uzorak mape serije",
-	"settings.naming.showFolderHint": "Samo nove serije; postojeće mape zadržavaju nazive",
+	"settings.naming.showFolderHint": "Koriste ga nove serije; Preimenovanje datoteka može preimenovati i postojeće mape",
 	"settings.naming.seasonFolders": "Mapa za svaku sezonu",
 	"settings.naming.seasonPattern": "Uzorak mape sezone",
 	"settings.naming.seasonPatternHint": "Mora sadržavati {season} (Season 1) ili {season_padded} (Season 01).",

@@ -40,7 +40,7 @@
 	"settings.naming.titleLanguageDefault": "ఇంగ్లీష్ (డిఫాల్ట్)",
 	"settings.naming.showNames": "షో పేర్లు",
 	"settings.naming.showFolder": "షో ఫోల్డర్ నమూనా",
-	"settings.naming.showFolderHint": "కొత్త షోలకు మాత్రమే; ఉన్న ఫోల్డర్‌ల పేర్లు మారవు",
+	"settings.naming.showFolderHint": "కొత్త షోలు దీన్ని వాడతాయి; ఫైళ్ల పేరు మార్పు ఉన్న ఫోల్డర్‌ల పేర్లను కూడా మార్చగలదు",
 	"settings.naming.seasonFolders": "ప్రతి సీజన్‌కు ఒక ఫోల్డర్",
 	"settings.naming.seasonPattern": "సీజన్ ఫోల్డర్ నమూనా",
 	"settings.naming.seasonPatternHint": "{season} (Season 1) లేదా {season_padded} (Season 01) తప్పనిసరిగా ఉండాలి.",

@@ -40,7 +40,7 @@
 	"settings.naming.titleLanguageDefault": "英語（既定）",
 	"settings.naming.showNames": "番組の名前",
 	"settings.naming.showFolder": "番組フォルダーのパターン",
-	"settings.naming.showFolderHint": "新しい番組のみ。既存のフォルダーは名前を保ちます",
+	"settings.naming.showFolderHint": "新しい番組で使われます。「ファイル名を変更」で既存のフォルダー名も変更できます",
 	"settings.naming.seasonFolders": "シーズンごとにフォルダーを作る",
 	"settings.naming.seasonPattern": "シーズンフォルダーのパターン",
 	"settings.naming.seasonPatternHint": "{season}(Season 1)または {season_padded}(Season 01)を含める必要があります。",

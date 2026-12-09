@@ -40,7 +40,7 @@
 	"settings.naming.titleLanguageDefault": "Inglês (padrão)",
 	"settings.naming.showNames": "Nomes de séries",
 	"settings.naming.showFolder": "Padrão da pasta da série",
-	"settings.naming.showFolderHint": "Só séries novas; as pastas existentes mantêm os nomes",
+	"settings.naming.showFolderHint": "Usado em séries novas; Renomear arquivos também pode renomear as pastas existentes",
 	"settings.naming.seasonFolders": "Uma pasta para cada temporada",
 	"settings.naming.seasonPattern": "Padrão da pasta da temporada",
 	"settings.naming.seasonPatternHint": "Precisa conter {season} (Temporada 1) ou {season_padded} (Temporada 01).",

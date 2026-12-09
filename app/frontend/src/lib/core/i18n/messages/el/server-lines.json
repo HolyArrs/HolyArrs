@@ -2519,5 +2519,6 @@
 	"server.library.send-kind-movie-show-or-music": "στείλε ?kind=movie, show ή music",
 	"server.library.this-version-s-file-is-back": "το αρχείο αυτής της παραλλαγής υπάρχει ξανά στον δίσκο· σαρώστε πρώτα ξανά τον τίτλο",
 	"server.library.version-library-folder-unread": "ο φάκελος βιβλιοθήκης αυτής της παραλλαγής δεν διαβάζεται ή είναι άδειος· ελέγξτε ότι ο δίσκος του είναι συνδεδεμένος",
-	"server.plugins.send-for-owner-or-for-everyone": "στείλε {\"for\": \"owner\"} ή {\"for\": \"everyone\", \"kids\": true}"
+	"server.plugins.send-for-owner-or-for-everyone": "στείλε {\"for\": \"owner\"} ή {\"for\": \"everyone\", \"kids\": true}",
+	"server.library.renamed-the-folder-to": "Ο φάκελος {old} μετονομάστηκε σε {torel}"
 }

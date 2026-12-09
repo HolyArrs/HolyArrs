@@ -40,7 +40,7 @@
 	"settings.naming.titleLanguageDefault": "Angielski (domyślny)",
 	"settings.naming.showNames": "Nazwy seriali",
 	"settings.naming.showFolder": "Wzorzec folderu serialu",
-	"settings.naming.showFolderHint": "Tylko nowe seriale; istniejące foldery zachowują nazwy",
+	"settings.naming.showFolderHint": "Używają go nowe seriale; Zmiana nazw plików może też zmienić nazwy istniejących folderów",
 	"settings.naming.seasonFolders": "Folder dla każdego sezonu",
 	"settings.naming.seasonPattern": "Wzorzec folderu sezonu",
 	"settings.naming.seasonPatternHint": "Musi zawierać {season} (Sezon 1) lub {season_padded} (Sezon 01).",

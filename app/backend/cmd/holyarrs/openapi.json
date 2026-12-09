@@ -4961,6 +4961,14 @@
             "format": "int64",
             "type": "integer"
           },
+          "folder_from": {
+            "description": "The show folder this file's show moves from, when show folders are renamed.",
+            "type": "string"
+          },
+          "folder_to": {
+            "description": "The show folder this file's show moves to.",
+            "type": "string"
+          },
           "from": {
             "type": "string"
           },
@@ -28220,6 +28228,16 @@
       "get": {
         "description": "Every file whose name would change.",
         "operationId": "previewRename",
+        "parameters": [
+          {
+            "description": "1 to also move each show to the folder the show folder pattern gives (off: folders keep their names).",
+            "in": "query",
+            "name": "show_folders",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "content": {
@@ -28251,6 +28269,10 @@
                   "plan_hash": {
                     "description": "The plan_hash of the preview this rename follows.",
                     "type": "string"
+                  },
+                  "show_folders": {
+                    "description": "Also rename show folders; send it with the plan_hash of a preview made with it.",
+                    "type": "boolean"
                   },
                   "title_ids": {
                     "items": {
@@ -28315,6 +28337,10 @@
             "application/json": {
               "schema": {
                 "properties": {
+                  "show_folders": {
+                    "description": "Also rename show folders; send it with the plan_hash of a preview made with it.",
+                    "type": "boolean"
+                  },
                   "title_ids": {
                     "items": {
                       "format": "int64",
@@ -36472,6 +36498,14 @@
               "format": "int64",
               "type": "integer"
             }
+          },
+          {
+            "description": "1 to also move each show to the folder the show folder pattern gives (off: folders keep their names).",
+            "in": "query",
+            "name": "show_folders",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -36534,6 +36568,10 @@
                   "plan_hash": {
                     "description": "The plan_hash of the preview this rename follows.",
                     "type": "string"
+                  },
+                  "show_folders": {
+                    "description": "Also rename show folders; send it with the plan_hash of a preview made with it.",
+                    "type": "boolean"
                   }
                 },
                 "required": [
@@ -39037,6 +39075,7 @@
   "x-holyarrs-scopes": {
     "admin": "People, invites, ask limits, API keys, password and two-factor sign-in, sign-in settings, backups (list, download, restore) and the outside-service key settings: every route only the owner or an admin may use, the key and sign-in routes of My account, and every GET route not marked read. Making or promoting an admin also needs the control scope.",
     "all": "Read, write and admin together (every route but the controls). Every key made before scopes existed holds this one.",
+    "app": "A phone or TV app's sign-in (POST /api/v1/auth/app-tokens): the everyday routes its person may use (browse, search, ask, approve, messages, alerts, /live), never settings, people, sign-in security, the library or the system. An API key cannot be made with it.",
     "compat": "The arr API only (/sonarr/ and /radarr/, for Seerr and Overseerr, and /lidarr/ for Prowlarr). Only the keys made for it (POST /api/v1/settings/old-app-api/keys/{side}) hold this scope; an API key cannot be made with it.",
     "control": "The controls: part switches, stage pause, resume and restart, reconnecting one linked app, whole-app restart, restart in safe mode and shut down.",
     "health_read": "Health states only, for monitoring companions.",

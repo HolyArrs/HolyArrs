@@ -185,7 +185,7 @@ func (h *OrganiseHandlers) previewTitleRename(w http.ResponseWriter, r *http.Req
 	if !ok {
 		return
 	}
-	steps, hash, err := PlanRenameHashed(r.Context(), h.Store.Read(), []int64{t.ID})
+	steps, hash, err := PlanRenameHashedWith(r.Context(), h.Store.Read(), []int64{t.ID}, showFoldersParam(r))
 	if err != nil {
 		webserver.Internal(w, "api", err)
 		return
@@ -199,8 +199,9 @@ func (h *OrganiseHandlers) renameTitle(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var body struct {
-		FileIDs  []int64 `json:"file_ids"`
-		PlanHash string  `json:"plan_hash"`
+		FileIDs     []int64 `json:"file_ids"`
+		PlanHash    string  `json:"plan_hash"`
+		ShowFolders bool    `json:"show_folders"`
 	}
 	const want = `send {"plan_hash": "<from the preview>"} to rename every file shown in the preview, with "file_ids": [<id>, ...] for some`
 	if !webserver.Decode(w, r, &body, want) {
@@ -210,7 +211,7 @@ func (h *OrganiseHandlers) renameTitle(w http.ResponseWriter, r *http.Request) {
 		webserver.Fail(w, http.StatusBadRequest, want)
 		return
 	}
-	id, err := h.Lib.Rename(r.Context(), []int64{t.ID}, body.FileIDs, body.PlanHash, webserver.ActorOr(r, database.Actor{Kind: "user", ID: 1}))
+	id, err := h.Lib.RenameWith(r.Context(), []int64{t.ID}, body.FileIDs, body.PlanHash, body.ShowFolders, webserver.ActorOr(r, database.Actor{Kind: "user", ID: 1}))
 	if err != nil {
 		webserver.Internal(w, "api", err)
 		return
@@ -219,7 +220,7 @@ func (h *OrganiseHandlers) renameTitle(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *OrganiseHandlers) previewRename(w http.ResponseWriter, r *http.Request) {
-	steps, hash, err := PlanRenameHashed(r.Context(), h.Store.Read(), nil)
+	steps, hash, err := PlanRenameHashedWith(r.Context(), h.Store.Read(), nil, showFoldersParam(r))
 	if err != nil {
 		webserver.Internal(w, "api", err)
 		return
@@ -232,7 +233,8 @@ func (h *OrganiseHandlers) previewRename(w http.ResponseWriter, r *http.Request)
 // with the same title_ids.
 func (h *OrganiseHandlers) previewChosenRename(w http.ResponseWriter, r *http.Request) {
 	var body struct {
-		TitleIDs []int64 `json:"title_ids"`
+		TitleIDs    []int64 `json:"title_ids"`
+		ShowFolders bool    `json:"show_folders"`
 	}
 	const want = `send {"title_ids": [<id>, ...]}`
 	if !webserver.Decode(w, r, &body, want) {
@@ -242,7 +244,7 @@ func (h *OrganiseHandlers) previewChosenRename(w http.ResponseWriter, r *http.Re
 		webserver.Fail(w, http.StatusBadRequest, want)
 		return
 	}
-	steps, hash, err := PlanRenameHashed(r.Context(), h.Store.Read(), body.TitleIDs)
+	steps, hash, err := PlanRenameHashedWith(r.Context(), h.Store.Read(), body.TitleIDs, body.ShowFolders)
 	if err != nil {
 		webserver.Internal(w, "api", err)
 		return
@@ -252,8 +254,9 @@ func (h *OrganiseHandlers) previewChosenRename(w http.ResponseWriter, r *http.Re
 
 func (h *OrganiseHandlers) renameAll(w http.ResponseWriter, r *http.Request) {
 	var body struct {
-		TitleIDs []int64 `json:"title_ids"`
-		PlanHash string  `json:"plan_hash"`
+		TitleIDs    []int64 `json:"title_ids"`
+		PlanHash    string  `json:"plan_hash"`
+		ShowFolders bool    `json:"show_folders"`
 	}
 	const want = `send {"plan_hash": "<from the preview>"} to rename what the whole-Library preview showed, or {"title_ids": [<id>, ...], "plan_hash": "<from the preview>"}`
 	if !webserver.Decode(w, r, &body, want) {
@@ -263,7 +266,7 @@ func (h *OrganiseHandlers) renameAll(w http.ResponseWriter, r *http.Request) {
 		webserver.Fail(w, http.StatusBadRequest, want)
 		return
 	}
-	id, err := h.Lib.Rename(r.Context(), body.TitleIDs, nil, body.PlanHash, webserver.ActorOr(r, database.Actor{Kind: "user", ID: 1}))
+	id, err := h.Lib.RenameWith(r.Context(), body.TitleIDs, nil, body.PlanHash, body.ShowFolders, webserver.ActorOr(r, database.Actor{Kind: "user", ID: 1}))
 	if err != nil {
 		webserver.Internal(w, "api", err)
 		return
@@ -436,4 +439,10 @@ func pathID(w http.ResponseWriter, r *http.Request) (int64, bool) {
 		return 0, false
 	}
 	return id, true
+}
+
+// showFoldersParam reads ?show_folders=1: the preview also renames show folders.
+func showFoldersParam(r *http.Request) bool {
+	v := r.URL.Query().Get("show_folders")
+	return v == "1" || v == "true"
 }

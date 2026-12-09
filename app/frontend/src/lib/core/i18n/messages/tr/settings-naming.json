@@ -40,7 +40,7 @@
 	"settings.naming.titleLanguageDefault": "İngilizce (varsayılan)",
 	"settings.naming.showNames": "Dizi adları",
 	"settings.naming.showFolder": "Dizi klasörü kalıbı",
-	"settings.naming.showFolderHint": "Yalnızca yeni diziler; mevcut klasörler adlarını korur",
+	"settings.naming.showFolderHint": "Yeni diziler kullanır; Dosyaları yeniden adlandır mevcut klasörleri de yeniden adlandırabilir",
 	"settings.naming.seasonFolders": "Her sezon için bir klasör",
 	"settings.naming.seasonPattern": "Sezon klasörü kalıbı",
 	"settings.naming.seasonPatternHint": "{season} (Season 1) ya da {season_padded} (Season 01) içermeli.",

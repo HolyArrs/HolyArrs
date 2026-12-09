@@ -40,7 +40,7 @@
 	"settings.naming.titleLanguageDefault": "Angol (alapértelmezett)",
 	"settings.naming.showNames": "Sorozatnevek",
 	"settings.naming.showFolder": "Sorozatmappa-minta",
-	"settings.naming.showFolderHint": "Csak új sorozatokra; a meglévő mappák megtartják a nevüket",
+	"settings.naming.showFolderHint": "Az új sorozatok ezt használják; a Fájlok átnevezése a meglévő mappákat is át tudja nevezni",
 	"settings.naming.seasonFolders": "Külön mappa minden évadnak",
 	"settings.naming.seasonPattern": "Évadmappa-minta",
 	"settings.naming.seasonPatternHint": "Tartalmaznia kell a {season} (Season 1) vagy a {season_padded} (Season 01) szót.",

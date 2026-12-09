@@ -40,7 +40,7 @@
 	"settings.naming.titleLanguageDefault": "Αγγλικά (προεπιλογή)",
 	"settings.naming.showNames": "Ονόματα σειρών",
 	"settings.naming.showFolder": "Μοτίβο φακέλου σειράς",
-	"settings.naming.showFolderHint": "Μόνο για νέες σειρές· οι υπάρχοντες φάκελοι κρατούν τα ονόματά τους",
+	"settings.naming.showFolderHint": "Ισχύει για νέες σειρές· η Μετονομασία αρχείων μπορεί να μετονομάσει και υπάρχοντες φακέλους",
 	"settings.naming.seasonFolders": "Ένας φάκελος για κάθε σεζόν",
 	"settings.naming.seasonPattern": "Μοτίβο φακέλου σεζόν",
 	"settings.naming.seasonPatternHint": "Πρέπει να περιέχει {season} (Season 1) ή {season_padded} (Season 01).",

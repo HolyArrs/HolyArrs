@@ -40,7 +40,7 @@
 	"settings.naming.titleLanguageDefault": "Inglese (predefinito)",
 	"settings.naming.showNames": "Nomi delle serie",
 	"settings.naming.showFolder": "Modello della cartella delle serie",
-	"settings.naming.showFolderHint": "Solo serie nuove; le cartelle esistenti tengono i loro nomi",
+	"settings.naming.showFolderHint": "Lo usano le serie nuove; Rinomina file può rinominare anche le cartelle esistenti",
 	"settings.naming.seasonFolders": "Una cartella per ogni stagione",
 	"settings.naming.seasonPattern": "Modello della cartella della stagione",
 	"settings.naming.seasonPatternHint": "Deve contenere {season} (Season 1) o {season_padded} (Season 01).",

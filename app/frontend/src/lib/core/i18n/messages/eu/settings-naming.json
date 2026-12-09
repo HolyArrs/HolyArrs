@@ -40,7 +40,7 @@
 	"settings.naming.titleLanguageDefault": "Ingelesa (lehenetsia)",
 	"settings.naming.showNames": "Telesailen izenak",
 	"settings.naming.showFolder": "Telesail-karpetaren eredua",
-	"settings.naming.showFolderHint": "Telesail berrientzat soilik; dauden karpetek beren izena mantentzen dute",
+	"settings.naming.showFolderHint": "Telesail berriek erabiltzen dute; Fitxategien izena aldatzeak dauden karpeten izena ere alda dezake",
 	"settings.naming.seasonFolders": "Karpeta bat denboraldi bakoitzeko",
 	"settings.naming.seasonPattern": "Denboraldi-karpetaren eredua",
 	"settings.naming.seasonPatternHint": "{season} (Season 1) edo {season_padded} (Season 01) izan behar du.",

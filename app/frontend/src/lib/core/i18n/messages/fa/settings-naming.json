@@ -40,7 +40,7 @@
 	"settings.naming.titleLanguageDefault": "انگلیسی (پیش‌فرض)",
 	"settings.naming.showNames": "نام سریال‌ها",
 	"settings.naming.showFolder": "الگوی پوشه سریال",
-	"settings.naming.showFolderHint": "فقط سریال‌های جدید؛ پوشه‌های موجود نامشان را نگه می‌دارند",
+	"settings.naming.showFolderHint": "سریال‌های جدید از آن استفاده می‌کنند؛ تغییر نام فایل‌ها می‌تواند نام پوشه‌های موجود را هم تغییر دهد",
 	"settings.naming.seasonFolders": "یک پوشه برای هر فصل",
 	"settings.naming.seasonPattern": "الگوی پوشه فصل",
 	"settings.naming.seasonPatternHint": "باید {season} (Season 1) یا {season_padded} (Season 01) را داشته باشد.",

@@ -25,6 +25,9 @@ export interface RenameStep {
 	subtitles?: { from: string; to?: string; skip?: string }[];
 	// Why a movie folder keeps its old name while its file is renamed (#1502).
 	folder_kept?: string;
+	// The show folder this file's show moves from and to (show folders on).
+	folder_from?: string;
+	folder_to?: string;
 }
 
 // A background job as the server reports it.

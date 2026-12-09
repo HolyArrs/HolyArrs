@@ -40,7 +40,7 @@
 	"settings.naming.titleLanguageDefault": "Angļu (noklusējums)",
 	"settings.naming.showNames": "Seriālu nosaukumi",
 	"settings.naming.showFolder": "Seriāla mapes shēma",
-	"settings.naming.showFolderHint": "Tikai jauniem seriāliem; esošās mapes patur savus nosaukumus",
+	"settings.naming.showFolderHint": "To izmanto jauni seriāli; failu pārdēvēšana var pārdēvēt arī esošās mapes",
 	"settings.naming.seasonFolders": "Mape katrai sezonai",
 	"settings.naming.seasonPattern": "Sezonas mapes shēma",
 	"settings.naming.seasonPatternHint": "Jāsatur {season} (Season 1) vai {season_padded} (Season 01).",

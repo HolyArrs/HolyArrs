@@ -631,7 +631,7 @@
 	{#if title && removeFlow.renameOpen}
 		<h2 id="rename-title" class="h2">{tr('shows.page.renameTitle', { name: title.name })}</h2>
 		<p class="small muted">{tr('shows.page.renameNote')}</p>
-		<RenamePreview titleId={id} onDone={() => load('title')} />
+		<RenamePreview titleId={id} show={title.kind === 'show'} onDone={() => load('title')} />
 		<div class="row modal-actions">
 			<Button variant="plain" onclick={() => removeFlow.renameDialog?.close()}>{tr('shows.page.close')}</Button>
 		</div>

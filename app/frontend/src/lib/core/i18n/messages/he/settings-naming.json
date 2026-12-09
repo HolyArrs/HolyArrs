@@ -40,7 +40,7 @@
 	"settings.naming.titleLanguageDefault": "אנגלית (ברירת מחדל)",
 	"settings.naming.showNames": "שמות סדרות",
 	"settings.naming.showFolder": "תבנית תיקיית סדרה",
-	"settings.naming.showFolderHint": "סדרות חדשות בלבד; תיקיות קיימות שומרות על שמותיהן",
+	"settings.naming.showFolderHint": "סדרות חדשות משתמשות בזה; שינוי שמות קבצים יכול לשנות גם שמות של תיקיות קיימות",
 	"settings.naming.seasonFolders": "תיקייה לכל עונה",
 	"settings.naming.seasonPattern": "תבנית תיקיית עונה",
 	"settings.naming.seasonPatternHint": "חייבת להכיל {season} (Season 1) או {season_padded} (Season 01).",

@@ -40,7 +40,7 @@
 	"settings.naming.titleLanguageDefault": "Inglise (vaikimisi)",
 	"settings.naming.showNames": "Sarjade nimed",
 	"settings.naming.showFolder": "Sarja kausta muster",
-	"settings.naming.showFolderHint": "Ainult uutele sarjadele; olemasolevad kaustad säilitavad oma nimed",
+	"settings.naming.showFolderHint": "Uued sarjad kasutavad seda; failide ümbernimetamine saab ümber nimetada ka olemasolevaid kaustu",
 	"settings.naming.seasonFolders": "Kaust iga hooaja jaoks",
 	"settings.naming.seasonPattern": "Hooaja kausta muster",
 	"settings.naming.seasonPatternHint": "Peab sisaldama {season} (Season 1) või {season_padded} (Season 01).",

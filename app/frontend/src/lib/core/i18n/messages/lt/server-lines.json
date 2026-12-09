@@ -2519,5 +2519,6 @@
 	"server.library.send-kind-movie-show-or-music": "siųskite ?kind=movie, show arba music",
 	"server.library.this-version-s-file-is-back": "šios Versijos failas vėl yra diske; pirmiausia iš naujo nuskaitykite pavadinimą",
 	"server.library.version-library-folder-unread": "šios Versijos bibliotekos aplanko nepavyksta perskaityti arba jis tuščias; patikrinkite, ar jo diskas prijungtas",
-	"server.plugins.send-for-owner-or-for-everyone": "siųsk {\"for\": \"owner\"} arba {\"for\": \"everyone\", \"kids\": true}"
+	"server.plugins.send-for-owner-or-for-everyone": "siųsk {\"for\": \"owner\"} arba {\"for\": \"everyone\", \"kids\": true}",
+	"server.library.renamed-the-folder-to": "Aplankas {old} pervadintas į {torel}"
 }

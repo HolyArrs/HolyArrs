@@ -3,6 +3,7 @@ package library
 import (
 	"context"
 	"crypto/sha256"
+	"database/sql"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
@@ -55,6 +56,10 @@ type RenameStep struct {
 	// FolderKept says why a movie folder the naming pattern would rename
 	// keeps its old name (#1502); the file itself may still be renamed.
 	FolderKept string `json:"folder_kept,omitempty"`
+	// FolderFrom and FolderTo are the show folder this File's show moves
+	// from and to, when the rename also renames show folders.
+	FolderFrom string `json:"folder_from,omitempty"`
+	FolderTo   string `json:"folder_to,omitempty"`
 	root       string
 	// restyle marks a folder change that no word from the file asks for
 	// (#1633): only a rename the user confirms makes it.
@@ -363,21 +368,32 @@ func trackFacts(ctx context.Context, db Reader, t mediafiles.Title, f mediafiles
 // (every Title when titleIDs is empty) under the naming settings. Files that
 // would keep their name are left out. Nothing on disk changes.
 func PlanRename(ctx context.Context, db Reader, titleIDs []int64) ([]RenameStep, error) {
+	return PlanRenameWith(ctx, db, titleIDs, false)
+}
+
+// PlanRenameWith is PlanRename that, with showFolders, also moves each
+// show to the folder the show folder pattern gives.
+func PlanRenameWith(ctx context.Context, db Reader, titleIDs []int64, showFolders bool) ([]RenameStep, error) {
 	ns, err := mediafiles.ReadNaming(ctx, db)
 	if err != nil {
 		return nil, err
 	}
-	return planRename(ctx, db, ns, titleIDs)
+	return planRename(ctx, db, ns, titleIDs, showFolders)
 }
 
 // PlanRenameHashed is PlanRename with the plan hash a rename must be
 // asked with, so it does only what this preview showed.
 func PlanRenameHashed(ctx context.Context, db Reader, titleIDs []int64) ([]RenameStep, string, error) {
+	return PlanRenameHashedWith(ctx, db, titleIDs, false)
+}
+
+// PlanRenameHashedWith is PlanRenameHashed with the show folder choice.
+func PlanRenameHashedWith(ctx context.Context, db Reader, titleIDs []int64, showFolders bool) ([]RenameStep, string, error) {
 	ns, err := mediafiles.ReadNaming(ctx, db)
 	if err != nil {
 		return nil, "", err
 	}
-	plan, err := planRename(ctx, db, ns, titleIDs)
+	plan, err := planRename(ctx, db, ns, titleIDs, showFolders)
 	if err != nil {
 		return nil, "", err
 	}
@@ -400,7 +416,7 @@ func planHash(plan []RenameStep, ns mediafiles.NamingSettings) string {
 	return hex.EncodeToString(h.Sum(nil))
 }
 
-func planRename(ctx context.Context, db Reader, ns mediafiles.NamingSettings, titleIDs []int64) ([]RenameStep, error) {
+func planRename(ctx context.Context, db Reader, ns mediafiles.NamingSettings, titleIDs []int64, showFolders bool) ([]RenameStep, error) {
 	where, args := "state != 'removed' ORDER BY sort_name, id", []any{}
 	if len(titleIDs) > 0 {
 		where = "state != 'removed' AND id IN (" + strings.TrimSuffix(strings.Repeat("?,", len(titleIDs)), ",") + ") ORDER BY sort_name, id"
@@ -414,12 +430,40 @@ func planRename(ctx context.Context, db Reader, ns mediafiles.NamingSettings, ti
 	}
 	out := []RenameStep{}
 	claimed := map[string]int64{} // new movie folder -> the Version moving into it
+	var sf *showFolderPlan
+	if showFolders {
+		if sf, err = newShowFolderPlan(ctx, db); err != nil {
+			return nil, err
+		}
+	}
 	for _, t := range titles {
 		files, err := database.Select[mediafiles.File](ctx, db, "files",
 			"state = 'present' AND role = 'main' AND version_id IN (SELECT id FROM versions WHERE title_id = ?) ORDER BY id", t.ID)
 		if err != nil {
 			return nil, err
 		}
+		if sf == nil || t.Kind != "show" {
+			steps, err := planTitle(ctx, db, ns, t, files, claimed, nil)
+			if err != nil {
+				return nil, err
+			}
+			out = append(out, steps...)
+			continue
+		}
+		steps, err := sf.plan(ctx, db, ns, t, files, claimed)
+		if err != nil {
+			return nil, err
+		}
+		out = append(out, steps...)
+	}
+	return out, nil
+}
+
+// planTitle plans the main Files of one Title. folders, when set, holds
+// the new show folder of each Version (by id) or why it keeps its own.
+func planTitle(ctx context.Context, db Reader, ns mediafiles.NamingSettings, t mediafiles.Title, files []mediafiles.File, claimed map[string]int64, folders map[int64]folderChoice) ([]RenameStep, error) {
+	out := []RenameStep{}
+	{
 		taken := map[string]bool{}
 		albums := map[int64]albumFacts{}
 		for _, f := range files {
@@ -470,7 +514,15 @@ func planRename(ctx context.Context, db Reader, ns mediafiles.NamingSettings, ti
 				if len(eps) == 0 {
 					continue
 				}
-				to = mediafiles.EpisodePath(ns, v.FolderName, episodeFacts(t, f, eps))
+				folder := v.FolderName
+				if c, ok := folders[v.ID]; ok {
+					if c.to != "" {
+						folder = c.to
+						st.FolderFrom, st.FolderTo = v.FolderName, c.to
+					}
+					st.FolderKept = c.kept
+				}
+				to = mediafiles.EpisodePath(ns, folder, episodeFacts(t, f, eps))
 			}
 			if t.Kind == "artist" {
 				// A track file: artist folder, album folder, disc folder,
@@ -671,4 +723,29 @@ func firstVideo(d string) string {
 		return nil
 	})
 	return found
+}
+
+// moveSubtitleRows points a show's subtitle rows and open subtitle saves
+// under its old folder at the new one, in the folder step's transaction.
+func moveSubtitleRows(ctx context.Context, tx *sql.Tx, versionID int64, oldRel, toRel, now string, moved func(string) (string, bool)) error {
+	if err := mediafiles.RewritePaths(ctx, tx, `SELECT id, relative_path FROM subtitles WHERE relative_path IS NOT NULL
+		AND file_id IN (SELECT id FROM files WHERE version_id = ?)`,
+		"UPDATE subtitles SET relative_path = ?, updated_at = '"+now+"' WHERE id = ?", versionID, moved); err != nil {
+		return err
+	}
+	return mediafiles.RewritePaths(ctx, tx, `SELECT id, relative_path FROM subtitle_saves WHERE file_id IN (SELECT id FROM files WHERE version_id = ?)`,
+		"UPDATE subtitle_saves SET relative_path = ? WHERE id = ?", versionID, func(p string) (string, bool) {
+			if !strings.HasPrefix(p, oldRel+"/") {
+				return "", false
+			}
+			return toRel + p[len(oldRel):], true
+		})
+}
+
+// openSubtitleSaves counts the subtitle saves of a Version's files still open.
+func openSubtitleSaves(ctx context.Context, db Reader, versionID int64) (int, error) {
+	var n int
+	err := db.QueryRowContext(ctx, `SELECT COUNT(*) FROM subtitle_saves
+		WHERE file_id IN (SELECT id FROM files WHERE version_id = ?)`, versionID).Scan(&n)
+	return n, err
 }

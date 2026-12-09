@@ -40,7 +40,7 @@
 	"settings.naming.titleLanguageDefault": "英文（預設）",
 	"settings.naming.showNames": "影集命名",
 	"settings.naming.showFolder": "影集資料夾格式",
-	"settings.naming.showFolderHint": "僅用於新影集；已有資料夾保持原名",
+	"settings.naming.showFolderHint": "新影集會使用它；「重新命名檔案」也能重新命名已有資料夾",
 	"settings.naming.seasonFolders": "每季一個資料夾",
 	"settings.naming.seasonPattern": "季資料夾格式",
 	"settings.naming.seasonPatternHint": "必須包含 {season}（Season 1）或 {season_padded}（Season 01）。",

@@ -40,7 +40,7 @@
 	"settings.naming.titleLanguageDefault": "ইংরেজি (ডিফল্ট)",
 	"settings.naming.showNames": "শোয়ের নাম",
 	"settings.naming.showFolder": "শোয়ের ফোল্ডারের প্যাটার্ন",
-	"settings.naming.showFolderHint": "শুধু নতুন শোয়ের জন্য; বিদ্যমান ফোল্ডার নিজেদের নাম রাখে",
+	"settings.naming.showFolderHint": "নতুন শো এটি ব্যবহার করে; ফাইলের নাম বদল বিদ্যমান ফোল্ডারের নামও বদলাতে পারে",
 	"settings.naming.seasonFolders": "প্রতিটি সিজনের জন্য একটি ফোল্ডার",
 	"settings.naming.seasonPattern": "সিজন ফোল্ডারের প্যাটার্ন",
 	"settings.naming.seasonPatternHint": "{season} (Season 1) বা {season_padded} (Season 01) থাকতে হবে।",

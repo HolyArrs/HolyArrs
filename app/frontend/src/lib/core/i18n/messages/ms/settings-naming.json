@@ -40,7 +40,7 @@
 	"settings.naming.titleLanguageDefault": "Inggeris (lalai)",
 	"settings.naming.showNames": "Nama siri",
 	"settings.naming.showFolder": "Corak folder siri",
-	"settings.naming.showFolderHint": "Siri baharu sahaja; folder sedia ada mengekalkan namanya",
+	"settings.naming.showFolderHint": "Siri baharu menggunakannya; Namakan semula fail juga boleh menamakan semula folder sedia ada",
 	"settings.naming.seasonFolders": "Satu folder bagi setiap musim",
 	"settings.naming.seasonPattern": "Corak folder musim",
 	"settings.naming.seasonPatternHint": "Mesti mengandungi {season} (Season 1) atau {season_padded} (Season 01).",

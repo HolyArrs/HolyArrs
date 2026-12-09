@@ -40,7 +40,7 @@
 	"settings.naming.titleLanguageDefault": "Engelsk (standard)",
 	"settings.naming.showNames": "Serienavn",
 	"settings.naming.showFolder": "Mønster for seriemapper",
-	"settings.naming.showFolderHint": "Bare nye serier. Eksisterende mapper beholder navnene sine",
+	"settings.naming.showFolderHint": "Nye serier bruker det. Gi filer nytt navn kan også gi eksisterende mapper nytt navn",
 	"settings.naming.seasonFolders": "En mappe for hver sesong",
 	"settings.naming.seasonPattern": "Mønster for sesongmapper",
 	"settings.naming.seasonPatternHint": "Må inneholde {season} (Sesong 1) eller {season_padded} (Sesong 01).",

@@ -40,7 +40,7 @@
 	"settings.naming.titleLanguageDefault": "ஆங்கிலம் (இயல்பு)",
 	"settings.naming.showNames": "தொடர் பெயர்கள்",
 	"settings.naming.showFolder": "தொடர்க் கோப்புறை வடிவம்",
-	"settings.naming.showFolderHint": "புதிய தொடர்களுக்கு மட்டும்; இருக்கும் கோப்புறைகள் தங்கள் பெயர்களை வைத்திருக்கும்",
+	"settings.naming.showFolderHint": "புதிய தொடர்கள் இதைப் பயன்படுத்தும்; கோப்புகளின் பெயர் மாற்றம் இருக்கும் கோப்புறைகளின் பெயரையும் மாற்றலாம்",
 	"settings.naming.seasonFolders": "ஒவ்வொரு பருவத்துக்கும் ஒரு கோப்புறை",
 	"settings.naming.seasonPattern": "பருவக் கோப்புறை வடிவம்",
 	"settings.naming.seasonPatternHint": "{season} (Season 1) அல்லது {season_padded} (Season 01) இருக்க வேண்டும்.",

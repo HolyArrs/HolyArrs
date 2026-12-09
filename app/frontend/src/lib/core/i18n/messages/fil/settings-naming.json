@@ -40,7 +40,7 @@
 	"settings.naming.titleLanguageDefault": "Ingles (default)",
 	"settings.naming.showNames": "Mga pangalan ng show",
 	"settings.naming.showFolder": "Pattern ng folder ng show",
-	"settings.naming.showFolderHint": "Para lang sa mga bagong show; pinananatili ng mga umiiral na folder ang pangalan nila",
+	"settings.naming.showFolderHint": "Ginagamit ito ng mga bagong show; kaya ring palitan ng Rename files ang pangalan ng mga umiiral na folder",
 	"settings.naming.seasonFolders": "Isang folder kada season",
 	"settings.naming.seasonPattern": "Pattern ng folder ng season",
 	"settings.naming.seasonPatternHint": "Dapat may {season} (Season 1) o {season_padded} (Season 01).",

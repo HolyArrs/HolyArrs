@@ -40,7 +40,7 @@
 	"settings.naming.titleLanguageDefault": "Engleski (podrazumevano)",
 	"settings.naming.showNames": "Називи серија",
 	"settings.naming.showFolder": "Образац фасцикле серије",
-	"settings.naming.showFolderHint": "Само нове серије; постојеће фасцикле задржавају називе",
+	"settings.naming.showFolderHint": "Користе га нове серије; Преименовање датотека може преименовати и постојеће фасцикле",
 	"settings.naming.seasonFolders": "Фасцикла за сваку сезону",
 	"settings.naming.seasonPattern": "Образац фасцикле сезоне",
 	"settings.naming.seasonPatternHint": "Мора садржати {season} (Сезона 1) или {season_padded} (Сезона 01).",

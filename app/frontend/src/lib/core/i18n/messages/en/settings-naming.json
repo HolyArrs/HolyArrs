@@ -40,7 +40,7 @@
 	"settings.naming.titleLanguageDefault": "English (default)",
 	"settings.naming.showNames": "Show names",
 	"settings.naming.showFolder": "Show folder pattern",
-	"settings.naming.showFolderHint": "New shows only; existing folders keep their names",
+	"settings.naming.showFolderHint": "New shows use it; Rename files can also rename existing folders",
 	"settings.naming.seasonFolders": "A folder for each season",
 	"settings.naming.seasonPattern": "Season folder pattern",
 	"settings.naming.seasonPatternHint": "Must hold {season} (Season 1) or {season_padded} (Season 01).",

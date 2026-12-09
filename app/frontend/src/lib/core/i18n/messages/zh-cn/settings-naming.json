@@ -40,7 +40,7 @@
 	"settings.naming.titleLanguageDefault": "英语（默认）",
 	"settings.naming.showNames": "剧集命名",
 	"settings.naming.showFolder": "剧集文件夹格式",
-	"settings.naming.showFolderHint": "仅用于新剧集；已有文件夹保持原名",
+	"settings.naming.showFolderHint": "新剧集会使用它；“重命名文件”也能重命名已有文件夹",
 	"settings.naming.seasonFolders": "每季一个文件夹",
 	"settings.naming.seasonPattern": "季文件夹格式",
 	"settings.naming.seasonPatternHint": "必须包含 {season}（Season 1）或 {season_padded}（Season 01）。",

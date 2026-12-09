@@ -40,7 +40,7 @@
 	"settings.naming.titleLanguageDefault": "Angličtina (predvolené)",
 	"settings.naming.showNames": "Názvy seriálov",
 	"settings.naming.showFolder": "Vzor priečinka seriálu",
-	"settings.naming.showFolderHint": "Iba nové seriály; existujúce priečinky si ponechajú názvy",
+	"settings.naming.showFolderHint": "Platí pre nové seriály; Premenovať súbory vie premenovať aj existujúce priečinky",
 	"settings.naming.seasonFolders": "Priečinok pre každú sériu",
 	"settings.naming.seasonPattern": "Vzor priečinka série",
 	"settings.naming.seasonPatternHint": "Musí obsahovať {season} (Séria 1) alebo {season_padded} (Séria 01).",

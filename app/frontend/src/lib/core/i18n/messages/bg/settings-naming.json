@@ -40,7 +40,7 @@
 	"settings.naming.titleLanguageDefault": "Английски (по подразбиране)",
 	"settings.naming.showNames": "Имена на сериалите",
 	"settings.naming.showFolder": "Шаблон за папка на сериал",
-	"settings.naming.showFolderHint": "Само за нови сериали; съществуващите папки запазват имената си",
+	"settings.naming.showFolderHint": "Важи за нови сериали; „Преименуване на файлове“ може да преименува и съществуващите папки",
 	"settings.naming.seasonFolders": "Папка за всеки сезон",
 	"settings.naming.seasonPattern": "Шаблон за папка на сезон",
 	"settings.naming.seasonPatternHint": "Трябва да съдържа {season} (Season 1) или {season_padded} (Season 01).",
