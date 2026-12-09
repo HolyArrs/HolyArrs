@@ -2518,5 +2518,6 @@
 	"server.library.deleted-for-good": "{path} நிரந்தரமாக நீக்கப்பட்டது",
 	"server.library.send-kind-movie-show-or-music": "?kind=movie, show அல்லது music அனுப்புங்கள்",
 	"server.library.this-version-s-file-is-back": "இந்தப் பதிப்பின் கோப்பு மீண்டும் வட்டில் உள்ளது; முதலில் தலைப்பை மீண்டும் ஸ்கேன் செய்யுங்கள்",
-	"server.library.version-library-folder-unread": "இந்தப் பதிப்பின் நூலகக் கோப்புறையைப் படிக்க முடியவில்லை அல்லது அது காலியாக உள்ளது; அதன் இயக்ககம் இணைக்கப்பட்டுள்ளதா எனப் பாருங்கள்"
+	"server.library.version-library-folder-unread": "இந்தப் பதிப்பின் நூலகக் கோப்புறையைப் படிக்க முடியவில்லை அல்லது அது காலியாக உள்ளது; அதன் இயக்ககம் இணைக்கப்பட்டுள்ளதா எனப் பாருங்கள்",
+	"server.plugins.send-for-owner-or-for-everyone": "அனுப்பு {\"for\": \"owner\"} அல்லது {\"for\": \"everyone\", \"kids\": true}"
 }

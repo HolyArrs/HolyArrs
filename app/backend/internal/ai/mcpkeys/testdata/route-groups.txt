@@ -738,6 +738,7 @@ PUT /api/v1/plugins/dev-mode admin
 PUT /api/v1/plugins/file-lock admin
 PUT /api/v1/plugins/net-lock admin
 PUT /api/v1/plugins/{id}/owner-hosts admin
+PUT /api/v1/plugins/{id}/pages/{page} admin
 PUT /api/v1/plugins/{id}/settings admin
 PUT /api/v1/plugins/{id}/test-versions admin
 PUT /api/v1/schedules/{kind} settings
