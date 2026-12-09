@@ -732,7 +732,5 @@
 	"mediafiles.keep.leaveAsk": "{name} は現在「{state}」です。離れる前に一部の設定を戻しますか?",
 	"mediafiles.keep.leaveYes": "続ける",
 	"mediafiles.keep.leaveRestore": "一部の設定を戻す",
-	"mediafiles.keep.notSaved": "最新に保つ対象を変更できませんでした",
-	"mediafiles.cleanup.heroKept": "整理の対象外:このタイトルを選ぶルールはありません",
-	"mediafiles.cleanup.heroOpen": "整理ルールがこのタイトルを選ぶ可能性があります"
+	"mediafiles.keep.notSaved": "最新に保つ対象を変更できませんでした"
 }

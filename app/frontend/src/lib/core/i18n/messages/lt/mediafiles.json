@@ -732,7 +732,5 @@
 	"mediafiles.keep.leaveAsk": "{name} dabar: {state}. Atkurti dalinius nustatymus prieš išeinant?",
 	"mediafiles.keep.leaveYes": "Tęsti",
 	"mediafiles.keep.leaveRestore": "Atkurti dalinius",
-	"mediafiles.keep.notSaved": "Nepavyko pakeisti, kas laikoma",
-	"mediafiles.cleanup.heroKept": "Apsaugota nuo valymo: jokia taisyklė nesirenka šio pavadinimo",
-	"mediafiles.cleanup.heroOpen": "Valymo taisyklės gali pasirinkti šį pavadinimą"
+	"mediafiles.keep.notSaved": "Nepavyko pakeisti, kas laikoma"
 }

@@ -732,7 +732,5 @@
 	"mediafiles.keep.leaveAsk": "{name} 现为“{state}”。离开前要恢复部分追踪设置吗?",
 	"mediafiles.keep.leaveYes": "继续",
 	"mediafiles.keep.leaveRestore": "恢复部分追踪",
-	"mediafiles.keep.notSaved": "无法更改追踪内容",
-	"mediafiles.cleanup.heroKept": "不受清理影响:没有规则会选中此作品",
-	"mediafiles.cleanup.heroOpen": "清理规则可能选中此作品"
+	"mediafiles.keep.notSaved": "无法更改追踪内容"
 }

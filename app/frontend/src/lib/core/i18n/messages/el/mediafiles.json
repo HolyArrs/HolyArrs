@@ -732,7 +732,5 @@
 	"mediafiles.keep.leaveAsk": "Το {name} είναι τώρα: {state}. Επαναφορά των μερικών ρυθμίσεων πριν φύγετε;",
 	"mediafiles.keep.leaveYes": "Συνέχεια",
 	"mediafiles.keep.leaveRestore": "Επαναφορά μερικού",
-	"mediafiles.keep.notSaved": "Δεν ήταν δυνατή η αλλαγή του τι διατηρείται",
-	"mediafiles.cleanup.heroKept": "Προστατευμένο από καθαρισμό: κανένας κανόνας δεν επιλέγει αυτόν τον τίτλο",
-	"mediafiles.cleanup.heroOpen": "Οι κανόνες καθαρισμού μπορούν να επιλέξουν αυτόν τον τίτλο"
+	"mediafiles.keep.notSaved": "Δεν ήταν δυνατή η αλλαγή του τι διατηρείται"
 }

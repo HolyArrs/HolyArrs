@@ -732,7 +732,5 @@
 	"mediafiles.keep.leaveAsk": "{name} ఇప్పుడు: {state}. వెళ్లే ముందు పాక్షిక సెట్టింగ్‌లను పునరుద్ధరించాలా?",
 	"mediafiles.keep.leaveYes": "కొనసాగించు",
 	"mediafiles.keep.leaveRestore": "పాక్షికాన్ని పునరుద్ధరించు",
-	"mediafiles.keep.notSaved": "ఏది ఉంచాలో మార్చలేకపోయాము",
-	"mediafiles.cleanup.heroKept": "క్లీన్-అప్ నుండి రక్షితం: ఏ నియమమూ ఈ టైటిల్‌ను ఎంచుకోదు",
-	"mediafiles.cleanup.heroOpen": "క్లీన్-అప్ నియమాలు ఈ టైటిల్‌ను ఎంచుకోవచ్చు"
+	"mediafiles.keep.notSaved": "ఏది ఉంచాలో మార్చలేకపోయాము"
 }

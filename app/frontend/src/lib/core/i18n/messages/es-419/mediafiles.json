@@ -732,7 +732,5 @@
 	"mediafiles.keep.leaveAsk": "{name} ahora está: {state}. ¿Restaurar la configuración parcial antes de salir?",
 	"mediafiles.keep.leaveYes": "Continuar",
 	"mediafiles.keep.leaveRestore": "Restaurar parcial",
-	"mediafiles.keep.notSaved": "No se pudo cambiar qué se mantiene",
-	"mediafiles.cleanup.heroKept": "Protegido de la limpieza: ninguna regla elige este título",
-	"mediafiles.cleanup.heroOpen": "Las reglas de limpieza pueden elegir este título"
+	"mediafiles.keep.notSaved": "No se pudo cambiar qué se mantiene"
 }

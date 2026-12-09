@@ -732,7 +732,5 @@
 	"mediafiles.keep.leaveAsk": "{name} ora è: {state}. Ripristinare le impostazioni parziali prima di uscire?",
 	"mediafiles.keep.leaveYes": "Continua",
 	"mediafiles.keep.leaveRestore": "Ripristina parziale",
-	"mediafiles.keep.notSaved": "Impossibile cambiare cosa tenere aggiornato",
-	"mediafiles.cleanup.heroKept": "Escluso dalla pulizia: nessuna regola sceglie questo titolo",
-	"mediafiles.cleanup.heroOpen": "Le regole di pulizia possono scegliere questo titolo"
+	"mediafiles.keep.notSaved": "Impossibile cambiare cosa tenere aggiornato"
 }

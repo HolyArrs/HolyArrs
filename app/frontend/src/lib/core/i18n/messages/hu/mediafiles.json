@@ -732,7 +732,5 @@
 	"mediafiles.keep.leaveAsk": "{name} most: {state}. Visszaállítod a részleges beállításokat távozás előtt?",
 	"mediafiles.keep.leaveYes": "Tovább",
 	"mediafiles.keep.leaveRestore": "Részleges visszaállítása",
-	"mediafiles.keep.notSaved": "Nem sikerült módosítani, mi legyen naprakész",
-	"mediafiles.cleanup.heroKept": "Védve a takarítástól: egy szabály sem választja ezt a címet",
-	"mediafiles.cleanup.heroOpen": "A takarítási szabályok választhatják ezt a címet"
+	"mediafiles.keep.notSaved": "Nem sikerült módosítani, mi legyen naprakész"
 }

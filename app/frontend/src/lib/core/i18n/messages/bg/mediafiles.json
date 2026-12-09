@@ -732,7 +732,5 @@
 	"mediafiles.keep.leaveAsk": "{name} вече е: {state}. Да се възстановят ли частичните настройки, преди да излезете?",
 	"mediafiles.keep.leaveYes": "Продължи",
 	"mediafiles.keep.leaveRestore": "Възстанови частичното",
-	"mediafiles.keep.notSaved": "Не можа да се промени какво се поддържа",
-	"mediafiles.cleanup.heroKept": "Пазено от почистване: нито едно правило не избира това заглавие",
-	"mediafiles.cleanup.heroOpen": "Правилата за почистване могат да изберат това заглавие"
+	"mediafiles.keep.notSaved": "Не можа да се промени какво се поддържа"
 }

@@ -732,7 +732,5 @@
 	"mediafiles.keep.leaveAsk": "{name} artık: {state}. Çıkmadan önce kısmi ayarlar geri yüklensin mi?",
 	"mediafiles.keep.leaveYes": "Devam",
 	"mediafiles.keep.leaveRestore": "Kısmiyi geri yükle",
-	"mediafiles.keep.notSaved": "Güncel tutulanlar değiştirilemedi",
-	"mediafiles.cleanup.heroKept": "Temizlikten korunuyor: hiçbir kural bu yapımı seçmiyor",
-	"mediafiles.cleanup.heroOpen": "Temizlik kuralları bu yapımı seçebilir"
+	"mediafiles.keep.notSaved": "Güncel tutulanlar değiştirilemedi"
 }

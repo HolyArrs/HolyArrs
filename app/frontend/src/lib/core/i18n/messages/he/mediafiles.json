@@ -732,7 +732,5 @@
 	"mediafiles.keep.leaveAsk": "{name} עכשיו: {state}. לשחזר את ההגדרות החלקיות לפני היציאה?",
 	"mediafiles.keep.leaveYes": "המשך",
 	"mediafiles.keep.leaveRestore": "שחזור חלקי",
-	"mediafiles.keep.notSaved": "לא ניתן לשנות מה נשמר",
-	"mediafiles.cleanup.heroKept": "מוגן מניקוי: אף כלל לא בוחר בכותר הזה",
-	"mediafiles.cleanup.heroOpen": "כללי ניקוי יכולים לבחור בכותר הזה"
+	"mediafiles.keep.notSaved": "לא ניתן לשנות מה נשמר"
 }

@@ -732,7 +732,5 @@
 	"mediafiles.keep.leaveAsk": "أصبح {name} الآن: {state}. هل تريد استعادة إعدادات المواكبة الجزئية قبل المغادرة؟",
 	"mediafiles.keep.leaveYes": "متابعة",
 	"mediafiles.keep.leaveRestore": "استعادة المواكبة الجزئية",
-	"mediafiles.keep.notSaved": "تعذّر تغيير ما تتم مواكبته",
-	"mediafiles.cleanup.heroKept": "محمي من التنظيف: لا تختار أي قاعدة هذا العنوان",
-	"mediafiles.cleanup.heroOpen": "يمكن لقواعد التنظيف اختيار هذا العنوان"
+	"mediafiles.keep.notSaved": "تعذّر تغيير ما تتم مواكبته"
 }

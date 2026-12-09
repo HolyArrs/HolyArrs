@@ -732,7 +732,5 @@
 	"mediafiles.keep.leaveAsk": "{name} está agora: {state}. Repor as definições parciais antes de sair?",
 	"mediafiles.keep.leaveYes": "Continuar",
 	"mediafiles.keep.leaveRestore": "Repor parcial",
-	"mediafiles.keep.notSaved": "Não foi possível alterar o que é mantido",
-	"mediafiles.cleanup.heroKept": "Protegido da limpeza: nenhuma regra escolhe este título",
-	"mediafiles.cleanup.heroOpen": "As regras de limpeza podem escolher este título"
+	"mediafiles.keep.notSaved": "Não foi possível alterar o que é mantido"
 }

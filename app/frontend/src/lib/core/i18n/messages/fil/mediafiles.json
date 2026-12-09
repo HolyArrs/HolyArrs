@@ -732,7 +732,5 @@
 	"mediafiles.keep.leaveAsk": "Ang {name} ay {state} na ngayon. Ibalik ang bahagyang settings bago umalis?",
 	"mediafiles.keep.leaveYes": "Magpatuloy",
 	"mediafiles.keep.leaveRestore": "Ibalik ang bahagya",
-	"mediafiles.keep.notSaved": "Hindi mabago kung ano ang pinananatili",
-	"mediafiles.cleanup.heroKept": "Ligtas sa paglilinis: walang panuntunang pumipili sa title na ito",
-	"mediafiles.cleanup.heroOpen": "Maaaring piliin ng mga panuntunan sa paglilinis ang title na ito"
+	"mediafiles.keep.notSaved": "Hindi mabago kung ano ang pinananatili"
 }

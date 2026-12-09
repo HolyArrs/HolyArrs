@@ -732,7 +732,5 @@
 	"mediafiles.keep.leaveAsk": "{name} এখন: {state}। যাওয়ার আগে আংশিক সেটিংস ফিরিয়ে আনবেন?",
 	"mediafiles.keep.leaveYes": "চালিয়ে যান",
 	"mediafiles.keep.leaveRestore": "আংশিক সেটিংস ফেরান",
-	"mediafiles.keep.notSaved": "কী রাখা হবে তা বদলানো গেল না",
-	"mediafiles.cleanup.heroKept": "পরিষ্কার থেকে রক্ষা: কোনো নিয়ম এই টাইটেল বাছে না",
-	"mediafiles.cleanup.heroOpen": "পরিষ্কারের নিয়ম এই টাইটেল বাছতে পারে"
+	"mediafiles.keep.notSaved": "কী রাখা হবে তা বদলানো গেল না"
 }

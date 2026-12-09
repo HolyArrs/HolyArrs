@@ -52,7 +52,6 @@ export { default as PlaceNote } from './PlaceNote.svelte';
 export { chooseAfterConflict, followPlace, offersAuto, placeFromConflict, placeOf, sendPlaced } from './storage-groups.ts';
 export type { PlaceView } from './storage-groups.ts';
 export { default as LeavingBadge } from './LeavingBadge.svelte';
-export { default as CleanupKeepButton } from './CleanupKeepButton.svelte';
 export { default as StreamingCleanup } from './StreamingCleanup.svelte';
 export { default as ImportList } from './ImportList.svelte';
 export { default as ImportToolbar } from './ImportToolbar.svelte';

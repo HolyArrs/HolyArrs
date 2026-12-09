@@ -732,7 +732,5 @@
 	"mediafiles.keep.leaveAsk": "{name} अब: {state}। जाने से पहले आंशिक सेटिंग वापस लाएँ?",
 	"mediafiles.keep.leaveYes": "जारी रखें",
 	"mediafiles.keep.leaveRestore": "आंशिक वापस लाएँ",
-	"mediafiles.keep.notSaved": "क्या रखा जाए, यह बदला नहीं जा सका",
-	"mediafiles.cleanup.heroKept": "सफ़ाई से सुरक्षित: कोई नियम इस टाइटल को नहीं चुनता",
-	"mediafiles.cleanup.heroOpen": "सफ़ाई नियम इस टाइटल को चुन सकते हैं"
+	"mediafiles.keep.notSaved": "क्या रखा जाए, यह बदला नहीं जा सका"
 }

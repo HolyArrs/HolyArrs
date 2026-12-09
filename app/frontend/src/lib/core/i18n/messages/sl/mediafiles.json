@@ -732,7 +732,5 @@
 	"mediafiles.keep.leaveAsk": "{name} je zdaj: {state}. Obnovim delne nastavitve, preden odidete?",
 	"mediafiles.keep.leaveYes": "Nadaljuj",
 	"mediafiles.keep.leaveRestore": "Obnovi delno",
-	"mediafiles.keep.notSaved": "Ni bilo mogoče spremeniti, kaj se posodablja",
-	"mediafiles.cleanup.heroKept": "Zaščiteno pred čiščenjem: nobeno pravilo ne izbere tega naslova",
-	"mediafiles.cleanup.heroOpen": "Pravila čiščenja lahko izberejo ta naslov"
+	"mediafiles.keep.notSaved": "Ni bilo mogoče spremeniti, kaj se posodablja"
 }

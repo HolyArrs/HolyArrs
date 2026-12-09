@@ -732,7 +732,5 @@
 	"mediafiles.keep.leaveAsk": "{name} je sada: {state}. Vratiti djelomične postavke prije izlaska?",
 	"mediafiles.keep.leaveYes": "Nastavi",
 	"mediafiles.keep.leaveRestore": "Vrati djelomično",
-	"mediafiles.keep.notSaved": "Nije moguće promijeniti što se drži ažurnim",
-	"mediafiles.cleanup.heroKept": "Zaštićeno od čišćenja: nijedno pravilo ne bira ovaj naslov",
-	"mediafiles.cleanup.heroOpen": "Pravila čišćenja mogu odabrati ovaj naslov"
+	"mediafiles.keep.notSaved": "Nije moguće promijeniti što se drži ažurnim"
 }

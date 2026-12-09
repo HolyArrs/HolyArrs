@@ -732,7 +732,5 @@
 	"mediafiles.keep.leaveAsk": "{name} est maintenant : {state}. Restaurer les réglages partiels avant de partir ?",
 	"mediafiles.keep.leaveYes": "Continuer",
 	"mediafiles.keep.leaveRestore": "Restaurer le partiel",
-	"mediafiles.keep.notSaved": "Impossible de changer ce qui est tenu à jour",
-	"mediafiles.cleanup.heroKept": "Protégé du nettoyage : aucune règle ne choisit ce titre",
-	"mediafiles.cleanup.heroOpen": "Les règles de nettoyage peuvent choisir ce titre"
+	"mediafiles.keep.notSaved": "Impossible de changer ce qui est tenu à jour"
 }

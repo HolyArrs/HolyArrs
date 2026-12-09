@@ -732,7 +732,5 @@
 	"mediafiles.keep.leaveAsk": "{name} orain: {state}. Ezarpen partzialak berrezarri irten aurretik?",
 	"mediafiles.keep.leaveYes": "Jarraitu",
 	"mediafiles.keep.leaveRestore": "Berrezarri partziala",
-	"mediafiles.keep.notSaved": "Ezin izan da aldatu zer mantentzen den",
-	"mediafiles.cleanup.heroKept": "Garbiketatik babestua: ez du araurik izenburu hau aukeratzen",
-	"mediafiles.cleanup.heroOpen": "Garbiketa-arauek izenburu hau aukera dezakete"
+	"mediafiles.keep.notSaved": "Ezin izan da aldatu zer mantentzen den"
 }

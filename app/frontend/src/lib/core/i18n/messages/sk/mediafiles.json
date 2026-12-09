@@ -732,7 +732,5 @@
 	"mediafiles.keep.leaveAsk": "{name} je teraz: {state}. Obnoviť čiastočné nastavenia pred odchodom?",
 	"mediafiles.keep.leaveYes": "Pokračovať",
 	"mediafiles.keep.leaveRestore": "Obnoviť čiastočné",
-	"mediafiles.keep.notSaved": "Nepodarilo sa zmeniť, čo sa udržiava",
-	"mediafiles.cleanup.heroKept": "Chránené pred upratovaním: žiadne pravidlo nevyberá tento titul",
-	"mediafiles.cleanup.heroOpen": "Pravidlá upratovania môžu vybrať tento titul"
+	"mediafiles.keep.notSaved": "Nepodarilo sa zmeniť, čo sa udržiava"
 }

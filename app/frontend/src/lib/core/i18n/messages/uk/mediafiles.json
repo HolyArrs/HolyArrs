@@ -732,7 +732,5 @@
 	"mediafiles.keep.leaveAsk": "{name} тепер: {state}. Відновити часткові налаштування перед виходом?",
 	"mediafiles.keep.leaveYes": "Продовжити",
 	"mediafiles.keep.leaveRestore": "Відновити часткові",
-	"mediafiles.keep.notSaved": "Не вдалося змінити, за чим стежимо",
-	"mediafiles.cleanup.heroKept": "Захищено від очищення: жодне правило не вибирає цю назву",
-	"mediafiles.cleanup.heroOpen": "Правила очищення можуть вибрати цю назву"
+	"mediafiles.keep.notSaved": "Не вдалося змінити, за чим стежимо"
 }

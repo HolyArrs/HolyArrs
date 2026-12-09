@@ -732,7 +732,5 @@
 	"mediafiles.keep.leaveAsk": "{name} on nüüd: {state}. Kas taastada osalised seaded enne lahkumist?",
 	"mediafiles.keep.leaveYes": "Jätka",
 	"mediafiles.keep.leaveRestore": "Taasta osaline",
-	"mediafiles.keep.notSaved": "Hoitava muutmine ebaõnnestus",
-	"mediafiles.cleanup.heroKept": "Koristuse eest kaitstud: ükski reegel seda pealkirja ei vali",
-	"mediafiles.cleanup.heroOpen": "Koristusreeglid võivad selle pealkirja valida"
+	"mediafiles.keep.notSaved": "Hoitava muutmine ebaõnnestus"
 }

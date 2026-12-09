@@ -732,7 +732,5 @@
 	"mediafiles.keep.leaveAsk": "{name} је сада: {state}. Вратити делимична подешавања пре изласка?",
 	"mediafiles.keep.leaveYes": "Настави",
 	"mediafiles.keep.leaveRestore": "Врати делимично",
-	"mediafiles.keep.notSaved": "Није могуће променити шта се одржава",
-	"mediafiles.cleanup.heroKept": "Заштићено од чишћења: ниједно правило не бира овај наслов",
-	"mediafiles.cleanup.heroOpen": "Правила чишћења могу изабрати овај наслов"
+	"mediafiles.keep.notSaved": "Није могуће променити шта се одржава"
 }

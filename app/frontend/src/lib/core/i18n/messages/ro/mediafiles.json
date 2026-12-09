@@ -732,7 +732,5 @@
 	"mediafiles.keep.leaveAsk": "{name} este acum: {state}. Restabilești setările parțiale înainte să pleci?",
 	"mediafiles.keep.leaveYes": "Continuă",
 	"mediafiles.keep.leaveRestore": "Restabilește parțial",
-	"mediafiles.keep.notSaved": "Nu s-a putut schimba ce e ținut la zi",
-	"mediafiles.cleanup.heroKept": "Ferit de curățenie: nicio regulă nu alege acest titlu",
-	"mediafiles.cleanup.heroOpen": "Regulile de curățenie pot alege acest titlu"
+	"mediafiles.keep.notSaved": "Nu s-a putut schimba ce e ținut la zi"
 }

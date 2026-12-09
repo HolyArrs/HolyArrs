@@ -732,7 +732,5 @@
 	"mediafiles.keep.leaveAsk": "{name} ist jetzt: {state}. Teilweise Einstellungen vor dem Verlassen wiederherstellen?",
 	"mediafiles.keep.leaveYes": "Weiter",
 	"mediafiles.keep.leaveRestore": "Teilweise wiederherstellen",
-	"mediafiles.keep.notSaved": "Konnte nicht ändern, was aktuell gehalten wird",
-	"mediafiles.cleanup.heroKept": "Vom Aufräumen ausgenommen: keine Regel wählt diesen Titel",
-	"mediafiles.cleanup.heroOpen": "Aufräumregeln können diesen Titel wählen"
+	"mediafiles.keep.notSaved": "Konnte nicht ändern, was aktuell gehalten wird"
 }

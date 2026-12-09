@@ -732,7 +732,5 @@
 	"mediafiles.keep.leaveAsk": "{name} tagad: {state}. Atjaunot daļējos iestatījumus pirms iziešanas?",
 	"mediafiles.keep.leaveYes": "Turpināt",
 	"mediafiles.keep.leaveRestore": "Atjaunot daļējos",
-	"mediafiles.keep.notSaved": "Neizdevās mainīt, kas tiek uzturēts",
-	"mediafiles.cleanup.heroKept": "Aizsargāts no tīrīšanas: neviens noteikums neizvēlas šo nosaukumu",
-	"mediafiles.cleanup.heroOpen": "Tīrīšanas noteikumi var izvēlēties šo nosaukumu"
+	"mediafiles.keep.notSaved": "Neizdevās mainīt, kas tiek uzturēts"
 }

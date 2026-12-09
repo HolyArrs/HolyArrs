@@ -732,7 +732,5 @@
 	"mediafiles.keep.leaveAsk": "{name} kini: {state}. Pulihkan tetapan sebahagian sebelum keluar?",
 	"mediafiles.keep.leaveYes": "Teruskan",
 	"mediafiles.keep.leaveRestore": "Pulihkan sebahagian",
-	"mediafiles.keep.notSaved": "Tidak dapat menukar apa yang dikekalkan",
-	"mediafiles.cleanup.heroKept": "Selamat daripada pembersihan: tiada peraturan memilih tajuk ini",
-	"mediafiles.cleanup.heroOpen": "Peraturan pembersihan boleh memilih tajuk ini"
+	"mediafiles.keep.notSaved": "Tidak dapat menukar apa yang dikekalkan"
 }

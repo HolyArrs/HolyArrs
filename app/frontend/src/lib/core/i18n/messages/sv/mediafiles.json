@@ -732,7 +732,5 @@
 	"mediafiles.keep.leaveAsk": "{name} är nu: {state}. Återställa de delvisa inställningarna innan du går?",
 	"mediafiles.keep.leaveYes": "Fortsätt",
 	"mediafiles.keep.leaveRestore": "Återställ delvis",
-	"mediafiles.keep.notSaved": "Kunde inte ändra vad som hålls",
-	"mediafiles.cleanup.heroKept": "Skyddad från städning: ingen regel väljer den här titeln",
-	"mediafiles.cleanup.heroOpen": "Städregler kan välja den här titeln"
+	"mediafiles.keep.notSaved": "Kunde inte ändra vad som hålls"
 }

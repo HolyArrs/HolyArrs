@@ -732,7 +732,5 @@
 	"mediafiles.keep.leaveAsk": "{name} is nu: {state}. Gedeeltelijke instellingen herstellen voor je weggaat?",
 	"mediafiles.keep.leaveYes": "Doorgaan",
 	"mediafiles.keep.leaveRestore": "Deels herstellen",
-	"mediafiles.keep.notSaved": "Kon niet wijzigen wat actueel blijft",
-	"mediafiles.cleanup.heroKept": "Beschermd tegen opruimen: geen regel kiest deze titel",
-	"mediafiles.cleanup.heroOpen": "Opruimregels kunnen deze titel kiezen"
+	"mediafiles.keep.notSaved": "Kon niet wijzigen wat actueel blijft"
 }

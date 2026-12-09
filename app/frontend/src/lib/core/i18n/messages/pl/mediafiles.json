@@ -732,7 +732,5 @@
 	"mediafiles.keep.leaveAsk": "{name} jest teraz: {state}. Przywrócić częściowe ustawienia przed wyjściem?",
 	"mediafiles.keep.leaveYes": "Kontynuuj",
 	"mediafiles.keep.leaveRestore": "Przywróć częściowe",
-	"mediafiles.keep.notSaved": "Nie udało się zmienić śledzenia",
-	"mediafiles.cleanup.heroKept": "Chronione przed porządkowaniem: żadna reguła nie wybiera tego tytułu",
-	"mediafiles.cleanup.heroOpen": "Reguły porządkowania mogą wybrać ten tytuł"
+	"mediafiles.keep.notSaved": "Nie udało się zmienić śledzenia"
 }

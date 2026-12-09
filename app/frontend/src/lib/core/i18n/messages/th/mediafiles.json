@@ -732,7 +732,5 @@
 	"mediafiles.keep.leaveAsk": "ตอนนี้ {name} เป็น: {state} คืนค่าการตั้งค่าบางส่วนก่อนออกไหม",
 	"mediafiles.keep.leaveYes": "ดำเนินการต่อ",
 	"mediafiles.keep.leaveRestore": "คืนค่าบางส่วน",
-	"mediafiles.keep.notSaved": "เปลี่ยนสิ่งที่อัปเดตไม่ได้",
-	"mediafiles.cleanup.heroKept": "ปลอดภัยจากการล้าง: ไม่มีกฎใดเลือกเรื่องนี้",
-	"mediafiles.cleanup.heroOpen": "กฎการล้างอาจเลือกเรื่องนี้ได้"
+	"mediafiles.keep.notSaved": "เปลี่ยนสิ่งที่อัปเดตไม่ได้"
 }

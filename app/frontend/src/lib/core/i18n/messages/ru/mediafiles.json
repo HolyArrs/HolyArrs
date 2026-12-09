@@ -732,7 +732,5 @@
 	"mediafiles.keep.leaveAsk": "{name} теперь: {state}. Вернуть частичные настройки перед выходом?",
 	"mediafiles.keep.leaveYes": "Продолжить",
 	"mediafiles.keep.leaveRestore": "Вернуть частичные",
-	"mediafiles.keep.notSaved": "Не удалось изменить, что держится актуальным",
-	"mediafiles.cleanup.heroKept": "Защищено от очистки: ни одно правило не выбирает этот тайтл",
-	"mediafiles.cleanup.heroOpen": "Правила очистки могут выбрать этот тайтл"
+	"mediafiles.keep.notSaved": "Не удалось изменить, что держится актуальным"
 }

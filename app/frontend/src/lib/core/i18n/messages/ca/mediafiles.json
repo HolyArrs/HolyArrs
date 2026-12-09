@@ -732,7 +732,5 @@
 	"mediafiles.keep.leaveAsk": "{name} ara està: {state}. Vols restaurar la configuració parcial abans de sortir?",
 	"mediafiles.keep.leaveYes": "Continua",
 	"mediafiles.keep.leaveRestore": "Restaura la parcial",
-	"mediafiles.keep.notSaved": "No s'ha pogut canviar què es manté",
-	"mediafiles.cleanup.heroKept": "Protegit de la neteja: cap regla tria aquest títol",
-	"mediafiles.cleanup.heroOpen": "Les regles de neteja poden triar aquest títol"
+	"mediafiles.keep.notSaved": "No s'ha pogut canviar què es manté"
 }

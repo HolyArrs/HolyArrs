@@ -732,7 +732,5 @@
 	"mediafiles.keep.leaveAsk": "{name} er nú: {state}. Endurheimta hlutastillingar áður en þú ferð?",
 	"mediafiles.keep.leaveYes": "Halda áfram",
 	"mediafiles.keep.leaveRestore": "Endurheimta hluta",
-	"mediafiles.keep.notSaved": "Ekki tókst að breyta því sem er haldið",
-	"mediafiles.cleanup.heroKept": "Varið gegn hreinsun: engin regla velur þennan titil",
-	"mediafiles.cleanup.heroOpen": "Hreinsunarreglur geta valið þennan titil"
+	"mediafiles.keep.notSaved": "Ekki tókst að breyta því sem er haldið"
 }

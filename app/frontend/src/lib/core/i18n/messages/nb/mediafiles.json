@@ -732,7 +732,5 @@
 	"mediafiles.keep.leaveAsk": "{name} er nå: {state}. Gjenopprette de delvise innstillingene før du går?",
 	"mediafiles.keep.leaveYes": "Fortsett",
 	"mediafiles.keep.leaveRestore": "Gjenopprett delvis",
-	"mediafiles.keep.notSaved": "Kunne ikke endre hva som holdes",
-	"mediafiles.cleanup.heroKept": "Beskyttet mot opprydning: ingen regel velger denne tittelen",
-	"mediafiles.cleanup.heroOpen": "Opprydningsregler kan velge denne tittelen"
+	"mediafiles.keep.notSaved": "Kunne ikke endre hva som holdes"
 }

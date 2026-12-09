@@ -732,7 +732,5 @@
 	"mediafiles.keep.leaveAsk": "{name} er nu: {state}. Gendan de delvise indstillinger, før du går?",
 	"mediafiles.keep.leaveYes": "Fortsæt",
 	"mediafiles.keep.leaveRestore": "Gendan delvis",
-	"mediafiles.keep.notSaved": "Kunne ikke ændre, hvad der holdes",
-	"mediafiles.cleanup.heroKept": "Beskyttet mod oprydning: ingen regel vælger denne titel",
-	"mediafiles.cleanup.heroOpen": "Oprydningsregler kan vælge denne titel"
+	"mediafiles.keep.notSaved": "Kunne ikke ændre, hvad der holdes"
 }

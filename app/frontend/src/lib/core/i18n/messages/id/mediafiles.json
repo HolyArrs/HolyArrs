@@ -732,7 +732,5 @@
 	"mediafiles.keep.leaveAsk": "{name} sekarang: {state}. Pulihkan pengaturan sebagian sebelum pergi?",
 	"mediafiles.keep.leaveYes": "Lanjutkan",
 	"mediafiles.keep.leaveRestore": "Pulihkan sebagian",
-	"mediafiles.keep.notSaved": "Tidak bisa mengubah yang dijaga",
-	"mediafiles.cleanup.heroKept": "Aman dari pembersihan: tidak ada aturan yang memilih judul ini",
-	"mediafiles.cleanup.heroOpen": "Aturan pembersihan bisa memilih judul ini"
+	"mediafiles.keep.notSaved": "Tidak bisa mengubah yang dijaga"
 }

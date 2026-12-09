@@ -33,5 +33,4 @@
 	}
 </script>
 
-<!-- A calendar, since the bell means kept up to date. -->
-<ActionButton icon={on ? 'calendarCheck' : 'calendarPlus'} pill label={followLabel(on)} pressed={on} {busy} onclick={flip} data-testid="follow" />
+<ActionButton icon={on ? 'bellOn' : 'bell'} label={followLabel(on)} pressed={on} {busy} onclick={flip} data-testid="follow" />

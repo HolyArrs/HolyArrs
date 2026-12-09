@@ -732,7 +732,5 @@
 	"mediafiles.keep.leaveAsk": "{name} 現為「{state}」。離開前要還原部分追蹤設定嗎?",
 	"mediafiles.keep.leaveYes": "繼續",
 	"mediafiles.keep.leaveRestore": "還原部分追蹤",
-	"mediafiles.keep.notSaved": "無法變更追蹤內容",
-	"mediafiles.cleanup.heroKept": "不受清理影響:沒有規則會選中此作品",
-	"mediafiles.cleanup.heroOpen": "清理規則可能選中此作品"
+	"mediafiles.keep.notSaved": "無法變更追蹤內容"
 }

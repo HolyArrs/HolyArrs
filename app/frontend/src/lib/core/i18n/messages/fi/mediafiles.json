@@ -732,7 +732,5 @@
 	"mediafiles.keep.leaveAsk": "{name} on nyt: {state}. Palautetaanko osittaiset asetukset ennen poistumista?",
 	"mediafiles.keep.leaveYes": "Jatka",
 	"mediafiles.keep.leaveRestore": "Palauta osittainen",
-	"mediafiles.keep.notSaved": "Pidettävien muuttaminen epäonnistui",
-	"mediafiles.cleanup.heroKept": "Suojattu siivoukselta: mikään sääntö ei valitse tätä nimikettä",
-	"mediafiles.cleanup.heroOpen": "Siivoussäännöt voivat valita tämän nimikkeen"
+	"mediafiles.keep.notSaved": "Pidettävien muuttaminen epäonnistui"
 }

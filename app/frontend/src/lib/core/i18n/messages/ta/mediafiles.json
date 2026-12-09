@@ -732,7 +732,5 @@
 	"mediafiles.keep.leaveAsk": "{name} இப்போது: {state}. வெளியேறும் முன் பகுதி அமைப்புகளை மீட்டமைக்கவா?",
 	"mediafiles.keep.leaveYes": "தொடர்",
 	"mediafiles.keep.leaveRestore": "பகுதியை மீட்டமை",
-	"mediafiles.keep.notSaved": "வைக்கப்படுவதை மாற்ற முடியவில்லை",
-	"mediafiles.cleanup.heroKept": "சுத்தம் செய்வதிலிருந்து காக்கப்பட்டது: எந்த விதியும் இந்தத் தலைப்பைத் தேர்வதில்லை",
-	"mediafiles.cleanup.heroOpen": "சுத்தம் செய்யும் விதிகள் இந்தத் தலைப்பைத் தேர்வு செய்யலாம்"
+	"mediafiles.keep.notSaved": "வைக்கப்படுவதை மாற்ற முடியவில்லை"
 }

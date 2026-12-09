@@ -732,7 +732,5 @@
 	"mediafiles.keep.leaveAsk": "{name} giờ là: {state}. Khôi phục cài đặt một phần trước khi rời đi?",
 	"mediafiles.keep.leaveYes": "Tiếp tục",
 	"mediafiles.keep.leaveRestore": "Khôi phục một phần",
-	"mediafiles.keep.notSaved": "Không thể thay đổi mục được giữ",
-	"mediafiles.cleanup.heroKept": "Được bảo vệ khỏi dọn dẹp: không quy tắc nào chọn tựa này",
-	"mediafiles.cleanup.heroOpen": "Quy tắc dọn dẹp có thể chọn tựa này"
+	"mediafiles.keep.notSaved": "Không thể thay đổi mục được giữ"
 }
