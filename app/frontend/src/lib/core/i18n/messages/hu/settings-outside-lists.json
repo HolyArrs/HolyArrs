@@ -95,5 +95,6 @@
 	"settings.outsideLists.traktSignOut": "Kijelentkezés a Traktból",
 	"settings.outsideLists.traktSignedIn": "Bejelentkezve a Traktba",
 	"settings.outsideLists.traktSignedOut": "Kijelentkezve a Traktból",
-	"settings.outsideLists.traktClientSecretLabel": "Client secret (csak ha a Trakt-alkalmazásodnak van)"
+	"settings.outsideLists.traktClientSecretLabel": "Client secret (csak ha a Trakt-alkalmazásodnak van)",
+	"settings.outsideLists.traktOwnerOnly": "Itt csak a tulajdonos jelentkezik be a Trakt szolgáltatásba. A saját Trakt-fiókodat a <a>Saját fiók</a> alatt kapcsolhatod be."
 }

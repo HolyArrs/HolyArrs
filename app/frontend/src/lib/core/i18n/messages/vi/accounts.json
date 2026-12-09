@@ -454,5 +454,21 @@
 	"accounts.appTokens.remove": "Gỡ",
 	"accounts.appTokens.removeLabel": "Gỡ đăng nhập ứng dụng trên {device}",
 	"accounts.appTokens.removed": "{device} đã đăng xuất",
-	"accounts.appTokens.failed": "Không gỡ được đăng nhập ứng dụng"
+	"accounts.appTokens.failed": "Không gỡ được đăng nhập ứng dụng",
+	"accounts.account.favourites": "Yêu thích trên {server}",
+	"accounts.account.favouriteAdd": "Đánh dấu yêu thích những gì tôi yêu cầu",
+	"accounts.account.favouriteAddHint": "Khi tựa về. Được gỡ nếu yêu cầu bị xóa.",
+	"accounts.account.trakt": "Trakt",
+	"accounts.account.traktDesc": "Đăng nhập bằng tài khoản Trakt của riêng bạn để đưa những gì bạn xem ở đó vào đây.",
+	"accounts.account.traktBringIn": "Đưa vào những gì tôi xem ở nơi khác",
+	"accounts.account.traktBringInHint": "Những gì bạn đã xem trên Trakt hiện là đã xem trong Thư viện của bạn.",
+	"accounts.account.traktNotSignedIn": "Chưa đăng nhập Trakt",
+	"accounts.account.traktSignIn": "Đăng nhập bằng Trakt",
+	"accounts.account.traktSignedInAs": "Đã đăng nhập với tên {name}.",
+	"accounts.account.traktDeviceSteps": "Trên bất kỳ thiết bị nào, hãy mở <a>{url}</a> và nhập <code>{code}</code>. Trang này sẽ chờ đến khi bạn chấp thuận.",
+	"accounts.account.traktSignOut": "Đăng xuất khỏi Trakt",
+	"accounts.account.traktSignedIn": "Đã đăng nhập Trakt",
+	"accounts.account.traktSignedOut": "Đã đăng xuất khỏi Trakt",
+	"accounts.account.traktDenied": "Đăng nhập Trakt đã bị từ chối.",
+	"accounts.account.traktExpired": "Mã đã hết hạn. Hãy bắt đầu lại."
 }

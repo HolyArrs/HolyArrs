@@ -20,6 +20,9 @@ type titleFacts struct {
 	copies   map[int64]mediafiles.TitleCopy
 	// resolutions are the resolutions a show's episode files are at, lowest first.
 	resolutions map[int64][]int
+	// extraCopies counts each title's extra copies: found videos of it that
+	// are another copy of a movie or an episode it has a file for.
+	extraCopies map[int64]int
 }
 
 type titleFactsKey struct{}
@@ -111,8 +114,42 @@ func WithShowResolutions(ctx context.Context, db database.Lister, selection medi
 		return nil
 	}
 	var err error
-	f.resolutions, err = showResolutions(ctx, db, selection)
+	if f.resolutions, err = showResolutions(ctx, db, selection); err != nil {
+		return err
+	}
+	f.extraCopies, err = extraCopies(ctx, db, selection)
 	return err
+}
+
+// extraCopies reads, in one query, how many extra copies each title has:
+// found videos still on disk, not left alone, kept for being another copy.
+func extraCopies(ctx context.Context, db database.Lister, selection mediafiles.TitleSelection) (map[int64]int, error) {
+	rows, err := db.QueryContext(ctx, `SELECT v.title_id, count(*) FROM files f JOIN versions v ON v.id = f.version_id
+		WHERE f.origin = 'found' AND f.state = 'present' AND f.leftover_dismissed = 0
+		AND f.leftover_reason IN ('movie_has_file', 'episode_has_file', 'bigger_file_same_episode', 'movie_more_than_one')`+selection.And("v.title_id")+` GROUP BY v.title_id`, selection.Args()...)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := map[int64]int{}
+	for rows.Next() {
+		var id int64
+		var n int
+		if err := rows.Scan(&id, &n); err != nil {
+			return nil, err
+		}
+		out[id] = n
+	}
+	return out, rows.Err()
+}
+
+// ExtraCopies is what WithShowResolutions read for one title's extra
+// copies; 0 when it has none or nothing was read.
+func ExtraCopies(ctx context.Context, titleID int64) int {
+	if f := factsOf(ctx); f != nil {
+		return f.extraCopies[titleID]
+	}
+	return 0
 }
 
 // ShowResolutions is what WithShowResolutions read for one show; nil for

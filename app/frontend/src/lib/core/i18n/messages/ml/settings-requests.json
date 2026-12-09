@@ -83,5 +83,9 @@
 	"settings.requests.cleanupNothing": "ഫയലുകളുള്ള നിങ്ങളുടെ {total} ടൈറ്റിലുകളിൽ ഒന്നും നിങ്ങളുടെ സേവനങ്ങളിലില്ല.",
 	"settings.requests.cleanupFailed": "{n} എണ്ണം പരിശോധിക്കാനായില്ല; പിന്നീട് വീണ്ടും ശ്രമിക്കുക.",
 	"settings.requests.cleanupOn": "{service}-ൽ · {size}",
-	"settings.requests.cleanupRemove": "നീക്കം ചെയ്യുക"
+	"settings.requests.cleanupRemove": "നീക്കം ചെയ്യുക",
+	"settings.requests.favourites": "Jellyfin, Emby പ്രിയപ്പെട്ടവ",
+	"settings.requests.favouritesDesc": "ഇവയിൽ watchlist ഇല്ല, അതിനാൽ ടൈറ്റിൽ എത്തുമ്പോൾ അടയാളപ്പെടുത്തും.",
+	"settings.requests.favouritesOn": "അഭ്യർത്ഥിച്ച ടൈറ്റിലുകൾ പ്രിയപ്പെട്ടതാക്കുക",
+	"settings.requests.favouritesOnHint": "ഓരോരുത്തരും 'എന്റെ അക്കൗണ്ടിൽ' സ്വന്തമായി ഓൺ ചെയ്യണം. അവർ കൈകൊണ്ട് അടയാളപ്പെടുത്തിയ പ്രിയപ്പെട്ടത് ഒരിക്കലും നീക്കില്ല."
 }

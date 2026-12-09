@@ -454,5 +454,21 @@
 	"accounts.appTokens.remove": "Verwijderen",
 	"accounts.appTokens.removeLabel": "App-aanmelding op {device} verwijderen",
 	"accounts.appTokens.removed": "{device} is afgemeld",
-	"accounts.appTokens.failed": "App-aanmelding kon niet worden verwijderd"
+	"accounts.appTokens.failed": "App-aanmelding kon niet worden verwijderd",
+	"accounts.account.favourites": "{server}-favorieten",
+	"accounts.account.favouriteAdd": "Wat ik aanvraag als favoriet markeren",
+	"accounts.account.favouriteAddHint": "Zodra het binnen is. Weer verwijderd als de aanvraag wordt verwijderd.",
+	"accounts.account.trakt": "Trakt",
+	"accounts.account.traktDesc": "Meld je aan met je eigen Trakt-account om op te halen wat je daar kijkt.",
+	"accounts.account.traktBringIn": "Ophalen wat ik elders kijk",
+	"accounts.account.traktBringInHint": "Wat je op Trakt hebt gekeken, staat als gezien in je bibliotheek.",
+	"accounts.account.traktNotSignedIn": "Niet aangemeld bij Trakt",
+	"accounts.account.traktSignIn": "Aanmelden met Trakt",
+	"accounts.account.traktSignedInAs": "Aangemeld als {name}.",
+	"accounts.account.traktDeviceSteps": "Open op een willekeurig apparaat <a>{url}</a> en voer <code>{code}</code> in. Deze pagina wacht tot je goedkeurt.",
+	"accounts.account.traktSignOut": "Afmelden bij Trakt",
+	"accounts.account.traktSignedIn": "Aangemeld bij Trakt",
+	"accounts.account.traktSignedOut": "Afgemeld bij Trakt",
+	"accounts.account.traktDenied": "De Trakt-aanmelding is geweigerd.",
+	"accounts.account.traktExpired": "De code is verlopen. Begin opnieuw."
 }

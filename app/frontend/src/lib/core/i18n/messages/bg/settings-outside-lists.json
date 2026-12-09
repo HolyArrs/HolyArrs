@@ -95,5 +95,6 @@
 	"settings.outsideLists.traktSignOut": "Изход от Trakt",
 	"settings.outsideLists.traktSignedIn": "Влязохте в Trakt",
 	"settings.outsideLists.traktSignedOut": "Излязохте от Trakt",
-	"settings.outsideLists.traktClientSecretLabel": "Client secret (само ако вашето Trakt приложение има такъв)"
+	"settings.outsideLists.traktClientSecretLabel": "Client secret (само ако вашето Trakt приложение има такъв)",
+	"settings.outsideLists.traktOwnerOnly": "Тук само собственикът влиза в Trakt. Влезте със своя Trakt от <a>Моят акаунт</a>."
 }

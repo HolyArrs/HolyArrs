@@ -2526,5 +2526,16 @@
 	"server.accounts.no-such-app-sign-in": "der findes ikke noget sådant app-login",
 	"server.accounts.send-device-living-room-tv": "send {\"device\": \"Stuens tv\"}",
 	"server.accounts.sign-in-with-your-password-on": "log først ind med din adgangskode på denne enhed, og bed derefter om et app-login",
-	"server.accounts.you-have-app-sign-ins-remove": "du har {appmax} app-logins; fjern et under Min konto"
+	"server.accounts.you-have-app-sign-ins-remove": "du har {appmax} app-logins; fjern et under Min konto",
+	"server.migrate.default-subtitle-languages-for-shows": "Standardsprog for undertekster til serier",
+	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs har standardsprog for film og serier og en liste pr. titel. Sæt denne på de titler, der brugte den",
+	"server.migrate.new-movies-wish-for-these-languages": "nye film ønsker disse sprog",
+	"server.migrate.new-shows-wish-for-these-languages": "nye serier ønsker disse sprog",
+	"server.migrate.the-default-languages-for-shows-are": "standardsprogene for serier er tilbage, som de var",
+	"server.discover.send-an-api-key-with-the": "send en API-nøgle med omfanget {scopemetrics}",
+	"server.requests.the-owner-has-not-turned-on-favourites": "ejeren har ikke slået favoritter til under Anmodningsregler",
+	"server.requests.link-your-jellyfin-or-emby-account": "forbind først din Jellyfin- eller Emby-konto",
+	"server.requests.the-owner-has-not-added-a": "ejeren har ikke tilføjet en Trakt-app under Indstillinger > Lister udefra",
+	"server.requests.your-account-may-not-use-trakt": "din konto må ikke bruge Trakt her",
+	"server.requests.only-the-owner-signs-in-with": "Her logger kun ejeren ind med Trakt. Log ind med din egen Trakt under Min konto."
 }

@@ -454,5 +454,21 @@
 	"accounts.appTokens.remove": "Премахни",
 	"accounts.appTokens.removeLabel": "Премахни входа на приложението на {device}",
 	"accounts.appTokens.removed": "{device} е отписан",
-	"accounts.appTokens.failed": "Входът на приложението не можа да бъде премахнат"
+	"accounts.appTokens.failed": "Входът на приложението не можа да бъде премахнат",
+	"accounts.account.favourites": "Любими в {server}",
+	"accounts.account.favouriteAdd": "Отбелязвай заявеното от мен като любимо",
+	"accounts.account.favouriteAddHint": "Щом пристигне. Маха се, ако заявката бъде премахната.",
+	"accounts.account.trakt": "Trakt",
+	"accounts.account.traktDesc": "Влезте със собствения си акаунт в Trakt, за да пренесете какво гледате там.",
+	"accounts.account.traktBringIn": "Пренасяй какво гледам другаде",
+	"accounts.account.traktBringInHint": "Каквото сте гледали в Trakt, се показва като гледано във вашата библиотека.",
+	"accounts.account.traktNotSignedIn": "Не сте влезли в Trakt",
+	"accounts.account.traktSignIn": "Вход с Trakt",
+	"accounts.account.traktSignedInAs": "Влезли сте като {name}.",
+	"accounts.account.traktDeviceSteps": "На което и да е устройство отворете <a>{url}</a> и въведете <code>{code}</code>. Тази страница чака, докато одобрите.",
+	"accounts.account.traktSignOut": "Изход от Trakt",
+	"accounts.account.traktSignedIn": "Влязохте в Trakt",
+	"accounts.account.traktSignedOut": "Излязохте от Trakt",
+	"accounts.account.traktDenied": "Входът в Trakt беше отказан.",
+	"accounts.account.traktExpired": "Кодът изтече. Започнете отначало."
 }

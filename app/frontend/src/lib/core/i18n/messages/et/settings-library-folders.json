@@ -72,6 +72,7 @@
 	"settings.libraryFolders.newAudioHint": "Keelekoodid, nt it. Uued filmid ja sarjad siin saavad need oma põhikoopiale. Tühi võtab iga heli.",
 	"settings.libraryFolders.lookOnly": "Ainult vaatamiseks: siin faile ei muudeta",
 	"settings.libraryFolders.lookOnlyHint": "HolyArrs näitab, mis selles kaustas on, et teaksid, et see sul olemas on, kuid ei laadi sinna kunagi alla, ei nimeta ümber, ei teisalda ega kustuta midagi. Failidele, mida haldab mõni teine rakendus, näiteks .strm-lingid.",
+	"settings.libraryFolders.lookOnlyOneFile": "Kui soovid ainult üht faili asendamise eest hoida, kasuta selle asemel pealkirja lehel valikut {label}.",
 	"settings.libraryFolders.lookOnlyState": "Ainult vaatamiseks",
 	"settings.libraryFolders.flat": "Filmid on failid otse selles kaustas",
 	"settings.libraryFolders.flatHint": "Lülita sisse, kui su filmid on siin failidena, ilma eraldi kaustata. Uued filmid salvestatakse siia samuti failidena. Selle muutmine ei liiguta kunagi ühtegi faili.",

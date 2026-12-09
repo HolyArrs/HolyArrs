@@ -95,5 +95,6 @@
 	"settings.outsideLists.traktSignOut": "Deconectare de la Trakt",
 	"settings.outsideLists.traktSignedIn": "Autentificat în Trakt",
 	"settings.outsideLists.traktSignedOut": "Deconectat de la Trakt",
-	"settings.outsideLists.traktClientSecretLabel": "Client secret (doar dacă aplicația ta Trakt are unul)"
+	"settings.outsideLists.traktClientSecretLabel": "Client secret (doar dacă aplicația ta Trakt are unul)",
+	"settings.outsideLists.traktOwnerOnly": "Aici doar proprietarul se conectează la Trakt. Conectează-te cu propriul Trakt din <a>Contul meu</a>."
 }

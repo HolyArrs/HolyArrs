@@ -95,5 +95,6 @@
 	"settings.outsideLists.traktSignOut": "تسجيل الخروج من Trakt",
 	"settings.outsideLists.traktSignedIn": "تم تسجيل الدخول إلى Trakt",
 	"settings.outsideLists.traktSignedOut": "تم تسجيل الخروج من Trakt",
-	"settings.outsideLists.traktClientSecretLabel": "Client secret (فقط إذا كان لتطبيق Trakt الخاص بك واحد)"
+	"settings.outsideLists.traktClientSecretLabel": "Client secret (فقط إذا كان لتطبيق Trakt الخاص بك واحد)",
+	"settings.outsideLists.traktOwnerOnly": "المالك وحده يسجّل الدخول إلى Trakt هنا. سجّل الدخول بحسابك في Trakt من <a>حسابي</a>."
 }

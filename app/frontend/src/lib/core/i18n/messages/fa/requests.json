@@ -253,6 +253,8 @@
 	"requests.add.followHint": "در تقویمم نشانش بده.",
 	"requests.add.cancel": "انصراف",
 	"requests.add.submit": "افزودن به کتابخانه",
+	"requests.add.laterHint": "بدون دانلود به کتابخانه اضافه می‌کند. وقتی فضا داشتید «اکنون دانلود کن» را بزنید.",
+	"requests.add.later": "افزودن برای بعد",
 	"requests.add.submitChoose": "افزودن و انتخاب نسخه",
 	"requests.addArtist.albums": "آلبوم‌هایی که به‌روز نگه داشته می‌شوند",
 	"requests.addArtist.newAlbums": "آلبوم‌های جدید",

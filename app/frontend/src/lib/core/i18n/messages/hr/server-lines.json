@@ -2526,5 +2526,16 @@
 	"server.accounts.no-such-app-sign-in": "nema takve prijave u aplikaciju",
 	"server.accounts.send-device-living-room-tv": "pošalji {\"device\": \"TV u dnevnom boravku\"}",
 	"server.accounts.sign-in-with-your-password-on": "prvo se prijavi lozinkom na ovom uređaju, pa zatraži prijavu u aplikaciju",
-	"server.accounts.you-have-app-sign-ins-remove": "imaš {appmax} prijava u aplikaciju; ukloni jednu u Mom računu"
+	"server.accounts.you-have-app-sign-ins-remove": "imaš {appmax} prijava u aplikaciju; ukloni jednu u Mom računu",
+	"server.migrate.default-subtitle-languages-for-shows": "Zadani jezici titlova za serije",
+	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs ima zadane jezike za filmove i serije i po jedan popis za svaki naslov; postavi ovaj na naslovima koji su ga koristili",
+	"server.migrate.new-movies-wish-for-these-languages": "novi filmovi žele ove jezike",
+	"server.migrate.new-shows-wish-for-these-languages": "nove serije žele ove jezike",
+	"server.migrate.the-default-languages-for-shows-are": "zadani jezici za serije vraćeni su kakvi su bili",
+	"server.discover.send-an-api-key-with-the": "pošaljite API ključ s opsegom {scopemetrics}",
+	"server.requests.the-owner-has-not-turned-on-favourites": "vlasnik nije uključio favorite u Pravilima zahtjeva",
+	"server.requests.link-your-jellyfin-or-emby-account": "prvo povežite svoj Jellyfin ili Emby račun",
+	"server.requests.the-owner-has-not-added-a": "vlasnik nije dodao Trakt aplikaciju u Postavke > Vanjski popisi",
+	"server.requests.your-account-may-not-use-trakt": "vaš račun ovdje ne može koristiti Trakt",
+	"server.requests.only-the-owner-signs-in-with": "Ovdje se u Trakt prijavljuje samo vlasnik. Prijavite se svojim Traktom pod Moj račun."
 }

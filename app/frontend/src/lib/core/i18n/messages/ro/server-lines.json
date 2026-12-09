@@ -2526,5 +2526,16 @@
 	"server.accounts.no-such-app-sign-in": "nu există o astfel de autentificare în aplicație",
 	"server.accounts.send-device-living-room-tv": "trimite {\"device\": \"TV din sufragerie\"}",
 	"server.accounts.sign-in-with-your-password-on": "autentifică-te mai întâi cu parola pe acest dispozitiv, apoi cere o autentificare în aplicație",
-	"server.accounts.you-have-app-sign-ins-remove": "ai {appmax} autentificări în aplicație; elimină una în Contul meu"
+	"server.accounts.you-have-app-sign-ins-remove": "ai {appmax} autentificări în aplicație; elimină una în Contul meu",
+	"server.migrate.default-subtitle-languages-for-shows": "Limbi implicite pentru subtitrări la seriale",
+	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs are limbi implicite pentru filme și seriale și o listă pe titlu; setează-o pe aceasta la titlurile care o foloseau",
+	"server.migrate.new-movies-wish-for-these-languages": "filmele noi doresc aceste limbi",
+	"server.migrate.new-shows-wish-for-these-languages": "serialele noi doresc aceste limbi",
+	"server.migrate.the-default-languages-for-shows-are": "limbile implicite pentru seriale sunt înapoi cum erau",
+	"server.discover.send-an-api-key-with-the": "trimite o cheie API cu domeniul {scopemetrics}",
+	"server.requests.the-owner-has-not-turned-on-favourites": "proprietarul nu a pornit favoritele în Regulile pentru cereri",
+	"server.requests.link-your-jellyfin-or-emby-account": "conectează mai întâi contul tău Jellyfin sau Emby",
+	"server.requests.the-owner-has-not-added-a": "proprietarul nu a adăugat o aplicație Trakt în Setări > Liste externe",
+	"server.requests.your-account-may-not-use-trakt": "contul tău nu poate folosi Trakt aici",
+	"server.requests.only-the-owner-signs-in-with": "Aici doar proprietarul se conectează la Trakt. Conectează-te cu propriul Trakt din Contul meu."
 }

@@ -97,8 +97,10 @@ var RoutePerms = map[string]webserver.Perm{
 	"PUT /api/v1/downloads/{id}/edition":                webserver.PermManageLibrary,
 	"GET /api/v1/collections":                           webserver.NeedSignedIn,
 	"GET /api/v1/collections/{id}":                      webserver.NeedSignedIn,
+	"GET /api/v1/collections/missing":                   webserver.NeedSignedIn,
 	"POST /api/v1/collections/{id}/remove/preview":      webserver.PermManageLibrary,
 	"POST /api/v1/collections/{id}/remove":              webserver.PermManageLibrary,
+	"PUT /api/v1/collections/{id}/keep":                 webserver.PermManageLibrary,
 	"GET /api/v1/library/copies":                        webserver.PermManageLibrary,
 	"POST /api/v1/library/copies/search/preview":        webserver.PermManageLibrary,
 	"POST /api/v1/library/copies/search":                webserver.PermManageLibrary,
@@ -398,6 +400,9 @@ var RoutePerms = map[string]webserver.Perm{
 	"POST /api/v1/titles/{id}/leftovers/match":    webserver.PermManageLibrary,
 	"POST /api/v1/titles/{id}/leftovers/unmatch":  webserver.PermManageLibrary,
 	"PUT /api/v1/titles/{id}/leftovers/{fid}":     webserver.PermManageLibrary,
+
+	"DELETE /api/v1/titles/{id}/leftovers/{fid}": webserver.PermManageLibrary,
+
 	"POST /api/v1/titles/{id}/rescan":             webserver.PermManageLibrary,
 	"GET /api/v1/rename":                          webserver.PermManageLibrary,
 	"POST /api/v1/rename":                         webserver.PermManageLibrary,
@@ -410,6 +415,12 @@ var RoutePerms = map[string]webserver.Perm{
 	"GET /api/v1/settings/files":                  webserver.PermManageLibrary,
 	"PUT /api/v1/settings/files":                  webserver.PermSettings,
 	"POST /api/v1/titles/{id}/delete":             webserver.PermManageLibrary,
+
+	// Several titles at once from the Library.
+	"POST /api/v1/titles/delete":         webserver.PermManageLibrary,
+	"POST /api/v1/titles/relink/suggest": webserver.PermManageLibrary,
+	"POST /api/v1/titles/relink":         webserver.PermManageLibrary,
+
 	"POST /api/v1/holding/clean":                  webserver.PermManageLibrary,
 	"GET /api/v1/holding":                         webserver.PermManageLibrary,
 	"POST /api/v1/holding/restore":                webserver.PermManageLibrary,
@@ -743,21 +754,7 @@ var RoutePerms = map[string]webserver.Perm{
 }
 
 // Scopes lists the scopes a key may be given.
-var Scopes = []string{webserver.ScopeHealthRead, webserver.ScopeRead, webserver.ScopeWrite, webserver.ScopeAdmin, webserver.ScopeControl, webserver.ScopeAll, webserver.ScopeMCP, webserver.ScopeCompat, webserver.ScopeApp}
-
-// ScopeNotes says in plain words what each scope reaches; the OpenAPI
-// spec publishes it.
-var ScopeNotes = map[string]string{
-	webserver.ScopeHealthRead: "Health states only, for monitoring companions.",
-	webserver.ScopeRead:       "Look: the GET routes that hand out no secrets (backups, keys, tokens, sign-in settings and the people list need admin).",
-	webserver.ScopeWrite:      "Change: every route that is not a GET, except the admin ones and the controls.",
-	webserver.ScopeAdmin:      "People, invites, ask limits, API keys, password and two-factor sign-in, sign-in settings, backups (list, download, restore) and the outside-service key settings: every route only the owner or an admin may use, the key and sign-in routes of My account, and every GET route not marked read. Making or promoting an admin also needs the control scope.",
-	webserver.ScopeControl:    "The controls: part switches, stage pause, resume and restart, reconnecting one linked app, whole-app restart, restart in safe mode and shut down.",
-	webserver.ScopeAll:        "Read, write and admin together (every route but the controls). Every key made before scopes existed holds this one.",
-	webserver.ScopeMCP:        "An AI connection only: the AI tools route and nothing else. The tools act as the key's person, within their permissions.",
-	webserver.ScopeApp:        "A phone or TV app's sign-in (POST /api/v1/auth/app-tokens): the everyday routes its person may use (browse, search, ask, approve, messages, alerts, /live), never settings, people, sign-in security, the library or the system. An API key cannot be made with it.",
-	webserver.ScopeCompat:     "The arr API only (/sonarr/ and /radarr/, for Seerr and Overseerr, and /lidarr/ for Prowlarr). Only the keys made for it (POST /api/v1/settings/old-app-api/keys/{side}) hold this scope; an API key cannot be made with it.",
-}
+var Scopes = []string{webserver.ScopeHealthRead, webserver.ScopeMetrics, webserver.ScopeRead, webserver.ScopeWrite, webserver.ScopeAdmin, webserver.ScopeControl, webserver.ScopeAll, webserver.ScopeMCP, webserver.ScopeCompat, webserver.ScopeApp}
 
 // Gate checks every signed-in request against RoutePerms. It must sit
 // between Middleware and the mux.

@@ -454,5 +454,21 @@
 	"accounts.appTokens.remove": "حذف",
 	"accounts.appTokens.removeLabel": "حذف ورود برنامه در {device}",
 	"accounts.appTokens.removed": "{device} خارج شد",
-	"accounts.appTokens.failed": "حذف ورود برنامه ممکن نشد"
+	"accounts.appTokens.failed": "حذف ورود برنامه ممکن نشد",
+	"accounts.account.favourites": "علاقه‌مندی‌های {server}",
+	"accounts.account.favouriteAdd": "آنچه درخواست می‌کنم را به علاقه‌مندی‌ها اضافه کن",
+	"accounts.account.favouriteAddHint": "وقتی برسد. اگر درخواست حذف شود دوباره برداشته می‌شود.",
+	"accounts.account.trakt": "Trakt",
+	"accounts.account.traktDesc": "با حساب Trakt خودتان وارد شوید تا آنچه آنجا می‌بینید آورده شود.",
+	"accounts.account.traktBringIn": "آوردن آنچه جای دیگر می‌بینم",
+	"accounts.account.traktBringInHint": "آنچه در Trakt دیده‌اید در کتابخانهٔ شما دیده‌شده نشان داده می‌شود.",
+	"accounts.account.traktNotSignedIn": "به Trakt وارد نشده‌اید",
+	"accounts.account.traktSignIn": "ورود با Trakt",
+	"accounts.account.traktSignedInAs": "وارد شده با نام {name}.",
+	"accounts.account.traktDeviceSteps": "روی هر دستگاهی <a>{url}</a> را باز کن و <code>{code}</code> را وارد کن. این صفحه تا تأیید تو صبر می‌کند.",
+	"accounts.account.traktSignOut": "خروج از Trakt",
+	"accounts.account.traktSignedIn": "به Trakt وارد شدی",
+	"accounts.account.traktSignedOut": "از Trakt خارج شدی",
+	"accounts.account.traktDenied": "ورود به Trakt رد شد.",
+	"accounts.account.traktExpired": "مهلت کد تمام شد. دوباره شروع کن."
 }

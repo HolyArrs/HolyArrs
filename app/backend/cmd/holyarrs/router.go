@@ -130,6 +130,7 @@ func (a *handlers) Routes(rt *webserver.Router) {
 		lists.MDBListKeyRoutes(m)
 		lists.TraktKeyRoutes(m)
 		lists.TraktSignInRoutes(m)
+		lists.MyTraktRoutes(m)
 		a.disc.TokenRoutes(m)
 	}
 	a.askHandlers().Routes(m)

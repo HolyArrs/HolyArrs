@@ -454,5 +454,21 @@
 	"accounts.appTokens.remove": "Вилучити",
 	"accounts.appTokens.removeLabel": "Вилучити вхід застосунку на {device}",
 	"accounts.appTokens.removed": "{device}: вихід виконано",
-	"accounts.appTokens.failed": "Не вдалося вилучити вхід застосунку"
+	"accounts.appTokens.failed": "Не вдалося вилучити вхід застосунку",
+	"accounts.account.favourites": "Вибране в {server}",
+	"accounts.account.favouriteAdd": "Додавати те, що я запитую, до вибраного",
+	"accounts.account.favouriteAddHint": "Коли з'явиться. Прибирається, якщо запит видалено.",
+	"accounts.account.trakt": "Trakt",
+	"accounts.account.traktDesc": "Увійдіть у власний обліковий запис Trakt, щоб перенести те, що ви там дивитеся.",
+	"accounts.account.traktBringIn": "Переносити те, що я дивлюся деінде",
+	"accounts.account.traktBringInHint": "Те, що ви дивилися в Trakt, позначається як переглянуте у вашій бібліотеці.",
+	"accounts.account.traktNotSignedIn": "Вхід у Trakt не виконано",
+	"accounts.account.traktSignIn": "Увійти через Trakt",
+	"accounts.account.traktSignedInAs": "Вхід виконано як {name}.",
+	"accounts.account.traktDeviceSteps": "На будь-якому пристрої відкрий <a>{url}</a> і введи <code>{code}</code>. Ця сторінка чекає, поки ти схвалиш.",
+	"accounts.account.traktSignOut": "Вийти з Trakt",
+	"accounts.account.traktSignedIn": "Вхід у Trakt виконано",
+	"accounts.account.traktSignedOut": "Вихід із Trakt виконано",
+	"accounts.account.traktDenied": "Вхід у Trakt відхилено.",
+	"accounts.account.traktExpired": "Термін дії коду минув. Почни знову."
 }

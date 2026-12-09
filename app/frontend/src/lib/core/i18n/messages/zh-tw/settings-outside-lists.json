@@ -95,5 +95,6 @@
 	"settings.outsideLists.traktSignOut": "登出 Trakt",
 	"settings.outsideLists.traktSignedIn": "已登入 Trakt",
 	"settings.outsideLists.traktSignedOut": "已登出 Trakt",
-	"settings.outsideLists.traktClientSecretLabel": "Client secret（僅當你的 Trakt 應用程式有時）"
+	"settings.outsideLists.traktClientSecretLabel": "Client secret（僅當你的 Trakt 應用程式有時）",
+	"settings.outsideLists.traktOwnerOnly": "這裡只有擁有者登入 Trakt。請在<a>我的帳號</a>中登入你自己的 Trakt。"
 }

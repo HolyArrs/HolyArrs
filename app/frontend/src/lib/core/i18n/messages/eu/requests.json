@@ -257,6 +257,8 @@
 	"requests.add.followHint": "Erakutsi nire egutegian.",
 	"requests.add.cancel": "Utzi",
 	"requests.add.submit": "Gehitu Liburutegira",
+	"requests.add.laterHint": "Liburutegira gehitzen du deskargatu gabe. Aukeratu Deskargatu orain lekua duzunean.",
+	"requests.add.later": "Gehitu geroago",
 	"requests.add.submitChoose": "Gehitu eta aukeratu argitalpen bat",
 	"requests.addArtist.albums": "Eguneratuta mantentzeko albumak",
 	"requests.addArtist.newAlbums": "Album berriak",

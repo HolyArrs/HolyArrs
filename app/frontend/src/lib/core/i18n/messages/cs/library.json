@@ -174,6 +174,7 @@
 	"library.import.askScanRestOne": "1 zaškrtnutá složka ještě není převzata. Prohledání zbytku zruší její zaškrtnutí. Prohledat zbytek?",
 	"library.import.askScanRestMany": "Zaškrtnutých složek, které ještě nejsou převzaty: {n}. Prohledání zbytku zruší jejich zaškrtnutí. Prohledat zbytek?",
 	"library.import.notCount": "Nepřevzato: {n}. Důvody jsou v seznamu níže.",
+	"library.import.extraCount": "Zaznamenáno jako další kopie titulů, které už jsou v knihovně: {n}.",
 	"library.import.first": "Prvních {limit} složek, až do {next}.",
 	"library.import.adoptFolder": "Převzít {folder}",
 	"library.import.orOne": "Nebo jedno z těchto",

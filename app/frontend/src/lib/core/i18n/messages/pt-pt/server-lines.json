@@ -2526,5 +2526,16 @@
 	"server.accounts.no-such-app-sign-in": "esse início de sessão da app não existe",
 	"server.accounts.send-device-living-room-tv": "envia {\"device\": \"TV da sala\"}",
 	"server.accounts.sign-in-with-your-password-on": "inicia primeiro sessão com a tua palavra-passe neste dispositivo e depois pede um início de sessão da app",
-	"server.accounts.you-have-app-sign-ins-remove": "tens {appmax} inícios de sessão da app; remove um em A minha conta"
+	"server.accounts.you-have-app-sign-ins-remove": "tens {appmax} inícios de sessão da app; remove um em A minha conta",
+	"server.migrate.default-subtitle-languages-for-shows": "Idiomas de legendas predefinidos para séries",
+	"server.migrate.holyarrs-has-default-languages-for-movies": "o HolyArrs tem idiomas predefinidos para filmes e séries e uma lista por título; defina esta nos títulos que a usavam",
+	"server.migrate.new-movies-wish-for-these-languages": "filmes novos pedem estes idiomas",
+	"server.migrate.new-shows-wish-for-these-languages": "séries novas pedem estes idiomas",
+	"server.migrate.the-default-languages-for-shows-are": "os idiomas predefinidos das séries voltaram como estavam",
+	"server.discover.send-an-api-key-with-the": "envie uma chave de API com o âmbito {scopemetrics}",
+	"server.requests.the-owner-has-not-turned-on-favourites": "o proprietário não ativou os favoritos em Regras de pedidos",
+	"server.requests.link-your-jellyfin-or-emby-account": "associe primeiro a sua conta Jellyfin ou Emby",
+	"server.requests.the-owner-has-not-added-a": "o proprietário não adicionou uma app Trakt em Definições > Listas externas",
+	"server.requests.your-account-may-not-use-trakt": "a sua conta não pode usar o Trakt aqui",
+	"server.requests.only-the-owner-signs-in-with": "Aqui só o proprietário inicia sessão no Trakt. Inicie sessão com o seu Trakt em A minha conta."
 }

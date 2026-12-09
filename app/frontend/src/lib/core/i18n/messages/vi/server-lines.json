@@ -2526,5 +2526,16 @@
 	"server.accounts.no-such-app-sign-in": "không có lượt đăng nhập ứng dụng như vậy",
 	"server.accounts.send-device-living-room-tv": "gửi {\"device\": \"TV phòng khách\"}",
 	"server.accounts.sign-in-with-your-password-on": "hãy đăng nhập bằng mật khẩu trên thiết bị này trước, rồi mới yêu cầu đăng nhập ứng dụng",
-	"server.accounts.you-have-app-sign-ins-remove": "bạn có {appmax} lượt đăng nhập ứng dụng; hãy gỡ một lượt trong Tài khoản của tôi"
+	"server.accounts.you-have-app-sign-ins-remove": "bạn có {appmax} lượt đăng nhập ứng dụng; hãy gỡ một lượt trong Tài khoản của tôi",
+	"server.migrate.default-subtitle-languages-for-shows": "Ngôn ngữ phụ đề mặc định cho phim bộ",
+	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs có ngôn ngữ mặc định cho phim và phim bộ và một danh sách cho mỗi tựa; hãy đặt cái này trên các tựa đã dùng nó",
+	"server.migrate.new-movies-wish-for-these-languages": "phim mới ưu tiên các ngôn ngữ này",
+	"server.migrate.new-shows-wish-for-these-languages": "phim bộ mới ưu tiên các ngôn ngữ này",
+	"server.migrate.the-default-languages-for-shows-are": "các ngôn ngữ mặc định cho phim bộ đã trở lại như cũ",
+	"server.discover.send-an-api-key-with-the": "hãy gửi khóa API có phạm vi {scopemetrics}",
+	"server.requests.the-owner-has-not-turned-on-favourites": "chủ sở hữu chưa bật mục yêu thích trong Quy tắc yêu cầu",
+	"server.requests.link-your-jellyfin-or-emby-account": "hãy liên kết tài khoản Jellyfin hoặc Emby trước",
+	"server.requests.the-owner-has-not-added-a": "chủ sở hữu chưa thêm ứng dụng Trakt trong Cài đặt > Danh sách bên ngoài",
+	"server.requests.your-account-may-not-use-trakt": "tài khoản của bạn không thể dùng Trakt ở đây",
+	"server.requests.only-the-owner-signs-in-with": "Ở đây chỉ chủ sở hữu đăng nhập Trakt. Hãy đăng nhập Trakt của bạn trong Tài khoản của tôi."
 }

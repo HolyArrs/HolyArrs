@@ -454,5 +454,21 @@
   "accounts.appTokens.remove": "Odstrániť",
   "accounts.appTokens.removeLabel": "Odstrániť prihlásenie aplikácie na {device}",
   "accounts.appTokens.removed": "{device} je odhlásené",
-  "accounts.appTokens.failed": "Prihlásenie aplikácie sa nepodarilo odstrániť"
+  "accounts.appTokens.failed": "Prihlásenie aplikácie sa nepodarilo odstrániť",
+	"accounts.account.favourites": "Obľúbené v {server}",
+	"accounts.account.favouriteAdd": "Označiť, čo si vyžiadam, ako obľúbené",
+	"accounts.account.favouriteAddHint": "Keď dorazí. Po odstránení žiadosti sa označenie zruší.",
+	"accounts.account.trakt": "Trakt",
+	"accounts.account.traktDesc": "Prihláste sa vlastným účtom Trakt a preneste, čo tam sledujete.",
+	"accounts.account.traktBringIn": "Prenášať, čo sledujem inde",
+	"accounts.account.traktBringInHint": "Čo ste videli na Trakte, sa vo vašej knižnici zobrazí ako pozreté.",
+	"accounts.account.traktNotSignedIn": "Nie ste prihlásení do Traktu",
+	"accounts.account.traktSignIn": "Prihlásiť sa cez Trakt",
+	"accounts.account.traktSignedInAs": "Prihlásené ako {name}.",
+	"accounts.account.traktDeviceSteps": "Na ľubovoľnom zariadení otvorte <a>{url}</a> a zadajte <code>{code}</code>. Táto stránka počká, kým to schválite.",
+	"accounts.account.traktSignOut": "Odhlásiť sa z Trakt",
+	"accounts.account.traktSignedIn": "Prihlásené do Trakt",
+	"accounts.account.traktSignedOut": "Odhlásené z Trakt",
+	"accounts.account.traktDenied": "Prihlásenie do Trakt bolo zamietnuté.",
+	"accounts.account.traktExpired": "Platnosť kódu vypršala. Začnite znova."
 }

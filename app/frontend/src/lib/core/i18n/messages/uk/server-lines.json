@@ -2526,5 +2526,16 @@
 	"server.accounts.no-such-app-sign-in": "такого входу в застосунок немає",
 	"server.accounts.send-device-living-room-tv": "надішли {\"device\": \"Телевізор у вітальні\"}",
 	"server.accounts.sign-in-with-your-password-on": "спершу увійди на цьому пристрої з паролем, а потім запроси вхід у застосунок",
-	"server.accounts.you-have-app-sign-ins-remove": "у тебе {appmax} входів у застосунок; видали один у розділі «Мій обліковий запис»"
+	"server.accounts.you-have-app-sign-ins-remove": "у тебе {appmax} входів у застосунок; видали один у розділі «Мій обліковий запис»",
+	"server.migrate.default-subtitle-languages-for-shows": "Типові мови субтитрів для серіалів",
+	"server.migrate.holyarrs-has-default-languages-for-movies": "у HolyArrs є типові мови для фільмів і серіалів та список для кожного тайтлу; задай цей на тайтлах, які його використовували",
+	"server.migrate.new-movies-wish-for-these-languages": "нові фільми бажають ці мови",
+	"server.migrate.new-shows-wish-for-these-languages": "нові серіали бажають ці мови",
+	"server.migrate.the-default-languages-for-shows-are": "типові мови для серіалів повернуто як було",
+	"server.discover.send-an-api-key-with-the": "надішліть ключ API з областю {scopemetrics}",
+	"server.requests.the-owner-has-not-turned-on-favourites": "власник не ввімкнув вибране в правилах запитів",
+	"server.requests.link-your-jellyfin-or-emby-account": "спочатку прив'яжіть обліковий запис Jellyfin або Emby",
+	"server.requests.the-owner-has-not-added-a": "власник не додав застосунок Trakt у Налаштування > Зовнішні списки",
+	"server.requests.your-account-may-not-use-trakt": "ваш обліковий запис не може використовувати Trakt тут",
+	"server.requests.only-the-owner-signs-in-with": "Тут у Trakt входить лише власник. Увійдіть зі своїм Trakt у розділі Мій обліковий запис."
 }

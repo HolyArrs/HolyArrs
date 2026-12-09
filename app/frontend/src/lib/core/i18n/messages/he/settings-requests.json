@@ -83,5 +83,9 @@
 	"settings.requests.cleanupOn": "ב-{service} · {size}",
 	"settings.requests.cleanupRemove": "הסר",
 	"settings.requests.plexAdd": "הוספת כותרים מבוקשים לרשימות צפייה ב־Plex",
-	"settings.requests.plexAddHint": "כל אחד מפעיל את זה לעצמו בהחשבון שלי. כותר שנוסף ידנית לעולם לא יוסר."
+	"settings.requests.plexAddHint": "כל אחד מפעיל את זה לעצמו בהחשבון שלי. כותר שנוסף ידנית לעולם לא יוסר.",
+	"settings.requests.favourites": "מועדפים ב-Jellyfin וב-Emby",
+	"settings.requests.favouritesDesc": "אין בהם רשימת צפייה, לכן כותר מסומן כשהוא מגיע.",
+	"settings.requests.favouritesOn": "סימון כותרים שהתבקשו כמועדפים",
+	"settings.requests.favouritesOnHint": "כל אחד מפעיל את זה לעצמו בהחשבון שלי. מועדף שסומן ידנית לעולם לא יוסר."
 }

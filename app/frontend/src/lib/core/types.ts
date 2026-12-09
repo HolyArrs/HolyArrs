@@ -69,6 +69,8 @@ export interface TitleView {
 	slots: SlotView[];
 	// Resolutions a show's episode files are at (Library list only).
 	resolutions?: number[];
+	// Extra copies of the title found on disk (Library list only).
+	extra_copies?: number;
 	asks?: Ask[];
 	show?: ShowInfo;
 	artist?: ArtistInfo;
@@ -430,6 +432,7 @@ export interface ReleaseView {
 	source_id: number;
 	source_name: string;
 	info_url?: string;
+	freeleech?: boolean;
 	slot_id?: number;
 	version?: string;
 	title_id?: number;
@@ -686,6 +689,10 @@ export interface DownloadRow extends DownloadView {
 	hash?: string;
 	category?: string;
 	live_key?: string;
+	/** Torrents of one Downloader seeding the same data (cross-seeds) share a group. */
+	group?: string;
+	/** A grouped row: every torrent in its group, this one included. */
+	members?: DownloadRow[];
 	// A season pack taken a few episodes at a time: the episodes switched on and how many of the pack's episodes that is.
 	pack?: PackRange;
 }

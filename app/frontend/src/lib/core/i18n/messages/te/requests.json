@@ -257,6 +257,8 @@
 	"requests.add.followHint": "నా క్యాలెండర్‌లో చూపించు.",
 	"requests.add.cancel": "రద్దు చేయండి",
 	"requests.add.submit": "లైబ్రరీకి జోడించు",
+	"requests.add.laterHint": "డౌన్‌లోడ్ చేయకుండా లైబ్రరీలో జోడిస్తుంది. స్థలం ఉన్నప్పుడు ఇప్పుడే డౌన్‌లోడ్ చేయి ఎంచుకోండి.",
+	"requests.add.later": "తర్వాత కోసం జోడించు",
 	"requests.add.submitChoose": "జోడించి రిలీజ్ ఎంచుకో",
 	"requests.addArtist.albums": "తాజాగా ఉంచాల్సిన ఆల్బమ్‌లు",
 	"requests.addArtist.newAlbums": "కొత్త ఆల్బమ్‌లు",

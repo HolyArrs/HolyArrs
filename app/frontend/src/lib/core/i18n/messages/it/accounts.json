@@ -454,5 +454,21 @@
 	"accounts.appTokens.remove": "Rimuovi",
 	"accounts.appTokens.removeLabel": "Rimuovi l'accesso dell'app su {device}",
 	"accounts.appTokens.removed": "{device} è disconnesso",
-	"accounts.appTokens.failed": "Impossibile rimuovere l'accesso dell'app"
+	"accounts.appTokens.failed": "Impossibile rimuovere l'accesso dell'app",
+	"accounts.account.favourites": "Preferiti di {server}",
+	"accounts.account.favouriteAdd": "Segna come preferito ciò che richiedo",
+	"accounts.account.favouriteAddHint": "Quando arriva. Viene tolto se la richiesta è rimossa.",
+	"accounts.account.trakt": "Trakt",
+	"accounts.account.traktDesc": "Accedi con il tuo account Trakt per portare qui ciò che guardi lì.",
+	"accounts.account.traktBringIn": "Porta qui ciò che guardo altrove",
+	"accounts.account.traktBringInHint": "Ciò che hai visto su Trakt appare come visto nella tua libreria.",
+	"accounts.account.traktNotSignedIn": "Non hai effettuato l'accesso a Trakt",
+	"accounts.account.traktSignIn": "Accedi con Trakt",
+	"accounts.account.traktSignedInAs": "Accesso eseguito come {name}.",
+	"accounts.account.traktDeviceSteps": "Su qualsiasi dispositivo, apri <a>{url}</a> e inserisci <code>{code}</code>. Questa pagina aspetta finché non approvi.",
+	"accounts.account.traktSignOut": "Esci da Trakt",
+	"accounts.account.traktSignedIn": "Accesso a Trakt eseguito",
+	"accounts.account.traktSignedOut": "Uscito da Trakt",
+	"accounts.account.traktDenied": "L'accesso a Trakt è stato rifiutato.",
+	"accounts.account.traktExpired": "Il codice è scaduto. Ricomincia."
 }

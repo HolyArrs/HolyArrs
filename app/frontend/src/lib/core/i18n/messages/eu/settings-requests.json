@@ -83,5 +83,9 @@
 	"settings.requests.cleanupNothing": "Fitxategiak dituzten zure izenburuetako bat ere ez dago zure zerbitzuetan (guztira {total}).",
 	"settings.requests.cleanupFailed": "Ezin izan dira egiaztatu: {n}; saiatu berriro geroago.",
 	"settings.requests.cleanupOn": "{service} · {size}",
-	"settings.requests.cleanupRemove": "Kendu"
+	"settings.requests.cleanupRemove": "Kendu",
+	"settings.requests.favourites": "Jellyfin eta Emby gogokoak",
+	"settings.requests.favouritesDesc": "Ez dute ikusteko zerrendarik, beraz izenburua iristean markatzen da.",
+	"settings.requests.favouritesOn": "Markatu eskatutako izenburuak gogoko gisa",
+	"settings.requests.favouritesOnHint": "Pertsona bakoitzak beretzat aktibatzen du Nire kontua atalean. Eskuz markatutako gogoko bat ez da inoiz kentzen."
 }

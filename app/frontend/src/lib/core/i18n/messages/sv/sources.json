@@ -87,6 +87,7 @@
 	"sources.uses.feed": "nyaste listan",
 	"sources.uses.hand": "sök för hand",
 	"sources.uses.none": "används inte",
+	"sources.uses.onlyIfEmpty": "bara när de andra inte hittar något",
 	"sources.bridge.removeTitle": "Ta bort {name}?",
 	"sources.bridge.find": "Hitta {name} i mitt nätverk",
 	"sources.bridge.noneFound": "Ingen {name} svarade i ditt nätverk.",

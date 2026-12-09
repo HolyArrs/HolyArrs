@@ -90,6 +90,14 @@ func passwordHashOf(ctx context.Context, q conn, id int64) (string, error) {
 	return hash, err
 }
 
+// OwnerID is the owner's id (the lowest-numbered owner row); 0 when there
+// is none yet.
+func OwnerID(ctx context.Context, q database.Querier) int64 {
+	var id int64
+	_ = q.QueryRowContext(ctx, "SELECT id FROM users WHERE role = 'owner' ORDER BY id LIMIT 1").Scan(&id)
+	return id
+}
+
 // firstOwnerID is the id of the lowest-numbered owner row.
 func firstOwnerID(ctx context.Context, q conn) (int64, error) {
 	var id int64

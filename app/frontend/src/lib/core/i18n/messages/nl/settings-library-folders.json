@@ -72,6 +72,7 @@
 	"settings.libraryFolders.newAudioHint": "Taalcodes, zoals it. Nieuwe films en series hier krijgen ze op hun hoofdkopie. Leeg neemt elke audio.",
 	"settings.libraryFolders.lookOnly": "Alleen bekijken: bestanden hier nooit wijzigen",
 	"settings.libraryFolders.lookOnlyHint": "HolyArrs toont wat er in deze map staat zodat je weet dat je het hebt, maar downloadt er nooit naartoe, hernoemt, verplaatst of verwijdert er niets. Voor bestanden die een andere app beheert, zoals .strm-links.",
+	"settings.libraryFolders.lookOnlyOneFile": "Wil je alleen voorkomen dat één bestand wordt vervangen, gebruik dan {label} op de titelpagina.",
 	"settings.libraryFolders.lookOnlyState": "Alleen bekijken",
 	"settings.libraryFolders.flat": "Films zijn bestanden direct in deze map",
 	"settings.libraryFolders.flatHint": "Zet aan als je films hier als bestanden staan, zonder eigen map. Nieuwe films worden hier dan ook als bestand opgeslagen. Dit wijzigen verplaatst nooit een bestand.",

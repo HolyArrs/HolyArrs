@@ -95,5 +95,6 @@
 	"settings.outsideLists.traktSignOut": "Atteikties no Trakt",
 	"settings.outsideLists.traktSignedIn": "Pieteicies Trakt",
 	"settings.outsideLists.traktSignedOut": "Atteicies no Trakt",
-	"settings.outsideLists.traktClientSecretLabel": "Client secret (tikai ja jūsu Trakt lietotnei tāds ir)"
+	"settings.outsideLists.traktClientSecretLabel": "Client secret (tikai ja jūsu Trakt lietotnei tāds ir)",
+	"settings.outsideLists.traktOwnerOnly": "Šeit Trakt pakalpojumā pierakstās tikai īpašnieks. Pierakstieties ar savu Trakt sadaļā <a>Mans konts</a>."
 }

@@ -95,5 +95,6 @@
 	"settings.outsideLists.traktSignOut": "Esci da Trakt",
 	"settings.outsideLists.traktSignedIn": "Accesso a Trakt eseguito",
 	"settings.outsideLists.traktSignedOut": "Uscito da Trakt",
-	"settings.outsideLists.traktClientSecretLabel": "Client secret (solo se la tua app Trakt ne ha uno)"
+	"settings.outsideLists.traktClientSecretLabel": "Client secret (solo se la tua app Trakt ne ha uno)",
+	"settings.outsideLists.traktOwnerOnly": "Qui solo il proprietario accede a Trakt. Accedi con il tuo Trakt in <a>Il mio account</a>."
 }

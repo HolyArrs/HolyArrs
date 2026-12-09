@@ -68,6 +68,9 @@ type Settings struct {
 	// PlexWatchlistAdd lets people have what they ask for added to their
 	// Plex watchlist (each turns it on for themselves; off by default).
 	PlexWatchlistAdd bool `json:"plex_watchlist_add"`
+	// MediaFavourites lets people have what they asked for marked as their
+	// Jellyfin or Emby favourite once it arrives.
+	MediaFavourites bool `json:"media_favourites"`
 	// PlexFriends also reads the watchlists of people imported from the
 	// owner's Plex account, with the owner's Plex link (off by default).
 	PlexFriends bool `json:"plex_friends"`
@@ -106,7 +109,7 @@ var settingKeys = []string{"ask_movies_per_week", "ask_library_folder_id", "ask_
 	"ask_show_library_folder_id", "ask_show_pick_rules_id", "ask_shows_per_week", "ask_music_library_folder_id", "ask_music_pick_rules_id", "ask_music_per_week", "ask_plex_watchlists", "ask_plex_watchlists_everyone", "ask_plex_friends",
 	"ask_four_k_library_folder_id", "ask_four_k_pick_rules_id", "ask_show_four_k_library_folder_id", "ask_show_four_k_pick_rules_id", "ask_qualities", "ask_owner_auto_approve", "ask_pick_many",
 	"ask_streaming_region", "ask_streaming_services", "ask_skip_on_services",
-	"ask_anime_library_folder_id", "ask_show_anime_library_folder_id", "ask_plex_watchlist_add"}
+	"ask_anime_library_folder_id", "ask_show_anime_library_folder_id", "ask_plex_watchlist_add", "ask_media_favourites"}
 
 // ReadSettings reads the Request settings (10 a week of each kind, search
 // on approve).
@@ -150,6 +153,8 @@ func ReadSettings(ctx context.Context, db database.Lister) (Settings, error) {
 			s.PlexWatchlists = v == "true"
 		case "ask_plex_watchlist_add":
 			s.PlexWatchlistAdd = v == "true"
+		case "ask_media_favourites":
+			s.MediaFavourites = v == "true"
 		case "ask_plex_watchlists_everyone":
 			s.PlexWatchlistsEveryone = v == "true"
 		case "ask_plex_friends":
@@ -329,7 +334,7 @@ func SaveSettings(ctx context.Context, st *database.Store, s Settings, by domain
 			strconv.FormatBool(s.PlexFriends), strconv.FormatInt(s.FourKLibraryFolderID, 10), strconv.FormatInt(s.FourKPickRulesID, 10),
 			strconv.FormatInt(s.ShowFourKLibraryFolderID, 10), strconv.FormatInt(s.ShowFourKPickRulesID, 10), storeQualities(q), strconv.FormatBool(s.OwnerAutoApprove), strconv.FormatBool(s.PickMany),
 			s.StreamingRegion, storeServices(s.StreamingServices), strconv.FormatBool(s.SkipOnServices),
-			strconv.FormatInt(s.AnimeLibraryFolderID, 10), strconv.FormatInt(s.ShowAnimeLibraryFolderID, 10), strconv.FormatBool(s.PlexWatchlistAdd)}
+			strconv.FormatInt(s.AnimeLibraryFolderID, 10), strconv.FormatInt(s.ShowAnimeLibraryFolderID, 10), strconv.FormatBool(s.PlexWatchlistAdd), strconv.FormatBool(s.MediaFavourites)}
 		for i, k := range settingKeys {
 			_, err := tx.Exec(saveSettingsSQL2,
 				k, vals[i], now, string(who), now, string(who))

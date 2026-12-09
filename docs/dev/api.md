@@ -27,6 +27,7 @@ You should get JSON back. Errors are `{"error": "plain words"}` with an HTTP sta
 | Scope | Allows |
 |---|---|
 | `health_read` | Only the health feed, for monitoring tools |
+| `metrics_read` | Only `/metrics`, for Prometheus |
 | `read` | The read routes, health feed included |
 | `write` | Changes, except admin routes and controls |
 | `admin` | People, invites, ask limits, API keys, passwords and two-factor, sign-in settings, restore |
