@@ -452,5 +452,8 @@
 	"accounts.appTokens.remove": "తీసివేయి",
 	"accounts.appTokens.removeLabel": "{device}లో యాప్ సైన్-ఇన్‌ను తీసివేయి",
 	"accounts.appTokens.removed": "{device} సైన్ అవుట్ అయింది",
-	"accounts.appTokens.failed": "యాప్ సైన్-ఇన్‌ను తీసివేయలేకపోయాం"
+	"accounts.appTokens.failed": "యాప్ సైన్-ఇన్‌ను తీసివేయలేకపోయాం",
+	"accounts.account.favourites": "{server} ఇష్టమైనవి",
+	"accounts.account.favouriteAdd": "నేను అభ్యర్థించినది ఇష్టమైనదిగా గుర్తించు",
+	"accounts.account.favouriteAddHint": "వచ్చిన తర్వాత. అభ్యర్థన తీసివేస్తే ఇదీ తీసివేయబడుతుంది."
 }

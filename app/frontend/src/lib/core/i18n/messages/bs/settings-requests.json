@@ -83,5 +83,9 @@
 	"settings.requests.cleanupNothing": "Nijedan od tvojih {total} naslova s datotekama nije na tvojim servisima.",
 	"settings.requests.cleanupFailed": "Nije moguće provjeriti: {n}; pokušaj kasnije.",
 	"settings.requests.cleanupOn": "Na {service} · {size}",
-	"settings.requests.cleanupRemove": "Ukloni"
+	"settings.requests.cleanupRemove": "Ukloni",
+	"settings.requests.favourites": "Jellyfin i Emby omiljeni",
+	"settings.requests.favouritesDesc": "Nemaju spisak za gledanje, pa se naslov označi kad stigne.",
+	"settings.requests.favouritesOn": "Označi zatražene naslove kao omiljene",
+	"settings.requests.favouritesOnHint": "Svako to uključuje za sebe u Mom računu. Omiljeni koji je neko sam označio nikad se ne uklanja."
 }

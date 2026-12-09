@@ -257,6 +257,8 @@
 	"requests.add.followHint": "自分のカレンダーに表示します。",
 	"requests.add.cancel": "キャンセル",
 	"requests.add.submit": "ライブラリに追加",
+	"requests.add.laterHint": "ダウンロードせずにライブラリに追加します。空きができたら「今すぐダウンロード」を選んでください。",
+	"requests.add.later": "あとで用に追加",
 	"requests.add.submitChoose": "追加してリリースを選ぶ",
 	"requests.addArtist.albums": "最新に保つアルバム",
 	"requests.addArtist.newAlbums": "新しいアルバム",

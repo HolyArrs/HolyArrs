@@ -465,7 +465,7 @@ func values(f NameFacts) map[string]string {
 	}
 	return map[string]string{"title": f.Title, "sort_title": sortTitleIn(f.Title, f.lang), "title_first": titleFirstIn(f.Title, f.lang), "year": year, "quality": quality,
 		"resolution": res, "source": src, "audio": f.Audio, "hdr": f.HDR, "edition": f.Edition, "group": f.Group,
-		"tmdb": f.TMDB, "tvdb": f.TVDB, "imdb": f.IMDB, "release": f.Release, "release_torrent": torrentOr(f),
+		"tmdb": f.TMDB, "tvdb": f.TVDB, "imdb": f.IMDB, "release": siteless(f.Release), "release_torrent": siteless(torrentOr(f)),
 		"title_year": titleYear, "quality_title": qt, "quality_full": strings.TrimSpace(qt + " " + f.Proper),
 		"proper": f.Proper, "video_codec": f.VideoCodec, "audio_channels": f.Channels, "bit_depth": f.BitDepth, "hdr_type": hdrType(f.HDR),
 		"audio_languages": audioLanguages(f.Languages), "three_d": f.ThreeD, "french_version": f.FrenchVersion}

@@ -452,5 +452,8 @@
 	"accounts.appTokens.remove": "Treu",
 	"accounts.appTokens.removeLabel": "Treu l'inici de sessió de l'app a {device}",
 	"accounts.appTokens.removed": "{device} ha tancat la sessió",
-	"accounts.appTokens.failed": "No s'ha pogut treure l'inici de sessió de l'app"
+	"accounts.appTokens.failed": "No s'ha pogut treure l'inici de sessió de l'app",
+	"accounts.account.favourites": "Preferits de {server}",
+	"accounts.account.favouriteAdd": "Marca com a preferit el que sol·licito",
+	"accounts.account.favouriteAddHint": "Quan arriba. Es treu si s'elimina la sol·licitud."
 }

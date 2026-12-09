@@ -257,6 +257,8 @@
 	"requests.add.followHint": "显示在我的日历上。",
 	"requests.add.cancel": "取消",
 	"requests.add.submit": "添加到媒体库",
+	"requests.add.laterHint": "加入媒体库但不下载。有空间时选择“立即下载”。",
+	"requests.add.later": "稍后再下载",
 	"requests.add.submitChoose": "添加并选择版本",
 	"requests.addArtist.albums": "持续追踪的专辑",
 	"requests.addArtist.newAlbums": "新专辑",

@@ -257,6 +257,8 @@
 	"requests.add.followHint": "എന്റെ കലണ്ടറിൽ കാണിക്കുക.",
 	"requests.add.cancel": "റദ്ദാക്കുക",
 	"requests.add.submit": "ലൈബ്രറിയിൽ ചേർക്കുക",
+	"requests.add.laterHint": "ഡൗൺലോഡ് ചെയ്യാതെ ലൈബ്രറിയിൽ ചേർക്കുന്നു. ഇടമുള്ളപ്പോൾ ഇപ്പോൾ ഡൗൺലോഡ് ചെയ്യുക തിരഞ്ഞെടുക്കുക.",
+	"requests.add.later": "പിന്നീടേക്ക് ചേർക്കുക",
 	"requests.add.submitChoose": "ചേർത്ത് റിലീസ് തിരഞ്ഞെടുക്കുക",
 	"requests.addArtist.albums": "പുതുക്കി നിലനിർത്തേണ്ട ആൽബങ്ങൾ",
 	"requests.addArtist.newAlbums": "പുതിയ ആൽബങ്ങൾ",

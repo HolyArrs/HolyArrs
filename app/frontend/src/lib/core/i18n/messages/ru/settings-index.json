@@ -223,6 +223,8 @@
 	"settings.index.downloaders.remove-defaults.what-removing-a-download-does-by-default.words": "удалить файлы отбросить искать заново",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.label": "Пробовать следующий загрузчик",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.words": "запасной загрузчик",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.label": "Скачивать самостоятельно",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.words": "остановить автоматическая загрузка вручную",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.label": "Секунд между отправками в один загрузчик",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.words": "задержка секунды отправка",
 	"settings.index.pick-rules.pick-rules-card.quality.label": "Качество",

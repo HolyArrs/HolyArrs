@@ -452,5 +452,8 @@
 	"accounts.appTokens.remove": "Премахни",
 	"accounts.appTokens.removeLabel": "Премахни входа на приложението на {device}",
 	"accounts.appTokens.removed": "{device} е отписан",
-	"accounts.appTokens.failed": "Входът на приложението не можа да бъде премахнат"
+	"accounts.appTokens.failed": "Входът на приложението не можа да бъде премахнат",
+	"accounts.account.favourites": "Любими в {server}",
+	"accounts.account.favouriteAdd": "Отбелязвай заявеното от мен като любимо",
+	"accounts.account.favouriteAddHint": "Щом пристигне. Маха се, ако заявката бъде премахната."
 }

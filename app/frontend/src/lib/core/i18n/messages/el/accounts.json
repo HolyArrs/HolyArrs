@@ -452,5 +452,8 @@
 	"accounts.appTokens.remove": "Αφαίρεση",
 	"accounts.appTokens.removeLabel": "Αφαίρεση της σύνδεσης εφαρμογής στο {device}",
 	"accounts.appTokens.removed": "Το {device} αποσυνδέθηκε",
-	"accounts.appTokens.failed": "Η σύνδεση εφαρμογής δεν αφαιρέθηκε"
+	"accounts.appTokens.failed": "Η σύνδεση εφαρμογής δεν αφαιρέθηκε",
+	"accounts.account.favourites": "Αγαπημένα {server}",
+	"accounts.account.favouriteAdd": "Σήμανε ως αγαπημένο ό,τι ζητάω",
+	"accounts.account.favouriteAddHint": "Μόλις φτάσει. Αφαιρείται αν καταργηθεί το αίτημα."
 }

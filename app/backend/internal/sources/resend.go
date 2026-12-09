@@ -21,6 +21,9 @@ func (s *Searcher) Resend(ctx context.Context, slotID, releaseID int64, by domai
 	if err := database.Get(ctx, s.Store.Read(), "releases", releaseID, &rel); err != nil {
 		return ErrNoRelease
 	}
+	if s.autoOff(ctx) {
+		return fmt.Errorf("%w: %s", ErrBusy, autoOffWhy)
+	}
 	if turnedDownFor(rel, slotID) {
 		return fmt.Errorf("%w: the Release was turned down", ErrBusy)
 	}

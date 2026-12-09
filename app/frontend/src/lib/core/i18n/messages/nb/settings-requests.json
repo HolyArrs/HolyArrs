@@ -83,5 +83,9 @@
 	"settings.requests.cleanupOn": "På {service} · {size}",
 	"settings.requests.cleanupRemove": "Fjern",
 	"settings.requests.plexAdd": "Legg titler det bes om til i Plex-ønskelister",
-	"settings.requests.plexAddHint": "Hver person slår det på for seg selv under Min konto. En tittel de la til selv, fjernes aldri."
+	"settings.requests.plexAddHint": "Hver person slår det på for seg selv under Min konto. En tittel de la til selv, fjernes aldri.",
+	"settings.requests.favourites": "Favoritter i Jellyfin og Emby",
+	"settings.requests.favouritesDesc": "De har ingen ønskeliste, så en tittel merkes når den kommer.",
+	"settings.requests.favouritesOn": "Merk forespurte titler som favoritter",
+	"settings.requests.favouritesOnHint": "Hver person slår det på for seg selv under Min konto. En favoritt de merket selv, fjernes aldri."
 }

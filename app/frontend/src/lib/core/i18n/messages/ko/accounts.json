@@ -452,5 +452,8 @@
 	"accounts.appTokens.remove": "삭제",
 	"accounts.appTokens.removeLabel": "{device}의 앱 로그인 삭제",
 	"accounts.appTokens.removed": "{device}에서 로그아웃했습니다",
-	"accounts.appTokens.failed": "앱 로그인을 삭제하지 못했습니다"
+	"accounts.appTokens.failed": "앱 로그인을 삭제하지 못했습니다",
+	"accounts.account.favourites": "{server} 즐겨찾기",
+	"accounts.account.favouriteAdd": "내가 요청한 것을 즐겨찾기에 추가",
+	"accounts.account.favouriteAddHint": "도착하면 추가합니다. 요청이 삭제되면 다시 뺍니다."
 }

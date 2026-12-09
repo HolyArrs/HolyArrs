@@ -416,6 +416,22 @@ func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 	}
 	if len(left) > 0 {
 		reason := fmt.Sprintf("the season search found nothing for it (%d found, %d refused); searching the episode on its own", len(all), refused)
+		// An episode a Release was found for, held back only by automatic
+		// downloads being off, is not searched again on its own.
+		if s.autoOff(ctx) {
+			listed := map[int64]bool{}
+			for _, v := range vs {
+				if v.Passed {
+					for _, id := range v.SlotIDs {
+						listed[id] = true
+					}
+				}
+			}
+			if slices.ContainsFunc(left, func(e *epSlot) bool { return listed[e.sl.ID] }) {
+				reason = autoOffWhy
+				left = slices.DeleteFunc(left, func(e *epSlot) bool { return listed[e.sl.ID] })
+			}
+		}
 		rest(reason)
 		n, err := s.queueEpisodes(ctx, left, hand, skipGate, !hand, by)
 		if err != nil {
@@ -424,7 +440,11 @@ func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 		result["episodes_queued"] = n
 	}
 	if chosen+held == 0 {
-		s.addEvent(ctx, by, &jobID, ti.ID, targets[0], EventSearchDone, fmt.Sprintf("Season %d: no Release passed the Pick rules (%d found, %d refused)", season, len(all), refused), noted(map[string]any{"found": len(all)}, note))
+		line := fmt.Sprintf("Season %d: no Release passed the Pick rules (%d found, %d refused)", season, len(all), refused)
+		if b := blockedWhy(vs); b == autoOffWhy {
+			line = fmt.Sprintf("Season %d: %s", season, b)
+		}
+		s.addEvent(ctx, by, &jobID, ti.ID, targets[0], EventSearchDone, line, noted(map[string]any{"found": len(all)}, note))
 	}
 	r.SetResult(result)
 	return nil

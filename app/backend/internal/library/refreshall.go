@@ -225,6 +225,10 @@ func (s *Service) handleRefreshTitles(ctx context.Context, r *jobs.Run) error {
 		reasons[w]++
 	}
 	result := map[string]any{"refreshed": len(ids) - len(failed) - len(paused), "failed": failed, "dropped": dropped, "why": reasons}
+	if len(paused) == 0 {
+		// Keep this series complete (#1203): the series' new movies, once a day.
+		result["series_added"] = s.completeSeriesAfterRefresh(ctx, JobActor(r), 10*time.Minute)
+	}
 	if len(paused) > 0 {
 		result["paused"], result["stopped"] = len(paused), "metadata_no_access"
 		log.Printf("library: refresh paused: the metadata server refused %d lookups in a row; %d titles wait for the next run", noAccessInARow, len(paused))
