@@ -13,7 +13,7 @@
 	import TagInput from '#lib/ui/TagInput.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import LoadError from '#lib/ui/LoadError.svelte';
-	import { addBlockedGroup, applySize, applyStepSizes, moveTrait, blankBody, deviceFamilies, checkBody, copyName, fieldKey, frenchVersions, isMusic, isOwnTrait, kindChoices, languages, maxPoints, neverChoices, orderChoices, preferChoices, properChoices, sizeFields, stepLabel, stepSizeRows, tidyBody, toggleKind, traitLabel, traitsFor, usedWords, type RulesKind, type SizeFields, type StepSizeRow } from '#lib/downloads/index.ts';
+	import { addBlockedGroup, applySize, applyStepSizes, moveTrait, blankBody, deviceFamilies, checkBody, copyName, fieldKey, frenchVersions, spanishVersions, isMusic, isOwnTrait, kindChoices, languages, maxPoints, neverChoices, orderChoices, preferChoices, properChoices, sizeFields, stepLabel, stepSizeRows, tidyBody, toggleKind, traitLabel, traitsFor, usedWords, type RulesKind, type SizeFields, type StepSizeRow } from '#lib/downloads/index.ts';
 	import type { OwnTrait, PickRulesBody, PickRulesDetail, PickRulesUse, TrashProfile, TrashResult } from '#lib/downloads/index.ts';
 	import { tick, untrack } from 'svelte';
 	import { page } from '$app/state';
@@ -234,6 +234,10 @@
 	function toggleFrench(v: string) {
 		const w = form.body.language.french_versions ?? [];
 		form.body.language.french_versions = w.includes(v) ? w.filter((x) => x !== v) : [...w, v];
+	}
+	function toggleSpanish(v: string) {
+		const w = form.body.language.spanish_versions ?? [];
+		form.body.language.spanish_versions = w.includes(v) ? w.filter((x) => x !== v) : [...w, v];
 	}
 
 	function setSize(which: 'min' | 'max', v: string) {
@@ -659,6 +663,15 @@
 						{#each frenchVersions as fv (fv)}<Chip label={fv} selected={form.body.language.french_versions?.includes(fv) ?? false} onclick={() => toggleFrench(fv)} />{/each}
 					</div>
 					<span class="hint" id="fr-version-hint">{t('settings.pickRuleEdit.frenchVersionsHint')}</span>
+				</div>
+			{/if}
+			{#if form.body.language.wanted.includes('es')}
+				<div class="field">
+					<span class="label" id="es-version-label">{t('settings.pickRuleEdit.spanishVersions')}</span>
+					<div class="chips" role="group" id="pr-spanish-versions" aria-labelledby="es-version-label" aria-describedby="es-version-hint">
+						{#each spanishVersions as [sv, l] (sv)}<Chip label={l} selected={form.body.language.spanish_versions?.includes(sv) ?? false} onclick={() => toggleSpanish(sv)} />{/each}
+					</div>
+					<span class="hint" id="es-version-hint">{t('settings.pickRuleEdit.spanishVersionsHint')}</span>
 				</div>
 			{/if}
 			<label class="checkline">

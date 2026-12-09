@@ -37,7 +37,7 @@ export { emptyForm } from './downloaders.ts';
 export { formChanged } from './downloaders.ts';
 export { testBody } from './downloaders.ts';
 export { fieldKey } from './pick-rules.ts';
-export { deviceFamilies, frenchVersions } from './pick-rules.ts';
+export { deviceFamilies, frenchVersions, spanishVersions } from './pick-rules.ts';
 export { formBody } from './downloaders.ts';
 export { formFrom } from './downloaders.ts';
 export { seedGoalKinds, seedingBody, seedingFields, deadRuleOn } from './downloaders.ts';

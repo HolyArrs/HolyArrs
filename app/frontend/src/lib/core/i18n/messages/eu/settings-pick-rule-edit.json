@@ -113,5 +113,9 @@
 	"settings.pickRuleEdit.device.fire_tv": "Fire TV",
 	"settings.pickRuleEdit.device.roku": "Roku",
 	"settings.pickRuleEdit.device.chromecast": "Chromecast",
-	"settings.pickRuleEdit.device.web_browser": "Web-nabigatzailea"
+	"settings.pickRuleEdit.device.web_browser": "Web-nabigatzailea",
+	"settings.pickRuleEdit.spanishVersions": "Gaztelaniazko bertsioak",
+	"settings.pickRuleEdit.spanishVersionsHint": "Aukeratu nahi dituzun gaztelaniazko bikoizketak: Espainiako gaztelania edo Latinoamerikako Latino. Izenean bertsiorik ez duen kopia batek ez du inoiz zuk aukeratutako bat ordezten. Bat ere aukeratu gabe: edozein.",
+	"settings.pickRuleEdit.spanishCast": "Gaztelania (Espainia)",
+	"settings.pickRuleEdit.spanishLat": "Latino"
 }

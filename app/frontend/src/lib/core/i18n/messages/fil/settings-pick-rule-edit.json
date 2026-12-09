@@ -113,5 +113,9 @@
 	"settings.pickRuleEdit.device.fire_tv": "Fire TV",
 	"settings.pickRuleEdit.device.roku": "Roku",
 	"settings.pickRuleEdit.device.chromecast": "Chromecast",
-	"settings.pickRuleEdit.device.web_browser": "Web browser"
+	"settings.pickRuleEdit.device.web_browser": "Web browser",
+	"settings.pickRuleEdit.spanishVersions": "Mga bersyong Spanish",
+	"settings.pickRuleEdit.spanishVersionsHint": "Piliin ang Spanish dub na gusto mo: Castilian mula Spain o Latino mula Latin America. Ang kopyang walang bersyon sa pangalan ay hindi kailanman papalit sa pinili mo. Wala: kahit ano.",
+	"settings.pickRuleEdit.spanishCast": "Castilian (Spain)",
+	"settings.pickRuleEdit.spanishLat": "Latino"
 }
