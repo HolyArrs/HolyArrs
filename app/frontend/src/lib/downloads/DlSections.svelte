@@ -691,7 +691,7 @@
 	.hdr { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0; padding: 3px var(--dl-gutter); border-bottom: 1px solid var(--line); background: none; }
 	.col { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
 	.col > .listbox { flex: 1 1 auto; }
-	.lchips { display: flex; flex-wrap: wrap; gap: 6px; padding: 2px 0 6px; }
+	.lchips { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px var(--dl-gutter, 0) 6px; }
 	.trchip { flex: none; align-self: center; min-height: 24px; padding: 0 10px; border: 1px solid color-mix(in srgb, var(--fail) 45%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--fail) 12%, transparent); color: var(--fail-text); font: var(--t-caption); font-weight: 600; cursor: pointer; white-space: nowrap; }
 	.trchip.on, .trchip:hover { background: color-mix(in srgb, var(--fail) 22%, transparent); }
 	.trchip:focus-visible { outline: none; box-shadow: var(--focus-ring); }
