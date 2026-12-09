@@ -14293,6 +14293,26 @@
         "x-holyarrs-scope": "read"
       }
     },
+    "/api/v1/collections/missing": {
+      "get": {
+        "description": "For up to 50 TMDB collection ids (ids=1,2,3), the released movies the Library lacks and a count of the ones not out yet. Never-add, hidden and Kid-limited titles are left out.",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "401": {
+            "description": "Not signed in"
+          }
+        },
+        "summary": "Missing movies of movie collections",
+        "x-holyarrs-part": "movies",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "read"
+      }
+    },
     "/api/v1/collections/{id}": {
       "get": {
         "description": "Returns one movie series and its current active movies, Versions and Files, including protected-copy state. For a Kid (a member with an age-rating limit), only the movies their limit allows are listed, and a series with none of them answers 404.",
@@ -14318,6 +14338,39 @@
         "x-holyarrs-part": "movies",
         "x-holyarrs-permission": "signed_in",
         "x-holyarrs-scope": "read"
+      }
+    },
+    "/api/v1/collections/{id}/keep": {
+      "put": {
+        "description": "Body {\"keep_complete\": true|false}. When on, the daily refresh adds newly released movies of the collection, kept and searched.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "404": {
+            "description": "No such collection"
+          }
+        },
+        "summary": "Keep a movie collection complete",
+        "x-holyarrs-part": "movies",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "write"
       }
     },
     "/api/v1/collections/{id}/remove": {

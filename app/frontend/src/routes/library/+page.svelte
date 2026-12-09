@@ -4,12 +4,14 @@
 		import Icon from '#lib/ui/Icon.svelte';
 	import Chip from '#lib/ui/Chip.svelte';
 	import Button from '#lib/ui/Button.svelte';
+	import { QuickAsk } from '#lib/requests/index.ts';
+	import { discoverCard, type ExploreCard } from '#lib/ui/title-cards.ts';
 	import IconButton from '#lib/ui/IconButton.svelte';
 	import type { MenuItem } from '#lib/ui/Menu.svelte';
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import { audienceOf } from '#lib/ui/title-status.ts';
 	import { densityLabels, loadDensity, loadPosterSize, posterLabels, saveDensity, savePosterSize, type Density, type PosterSize } from '#lib/ui/library-art.ts';
-	import { libraryGrid, filters, kinds, matchesTitleQuery, ofKind, titleQuery, type Kind, readFilter, activeCount, filterCounts, loadColumns, loadSaved, loadSort, saveSort, passes, saveColumns, saveSaved, sortTitles, sortsFor, startDir, chosenColumns, columnsFor, defaultSort, type Column, type FilterContext, type FilterState, type LibKind, type SavedFilter, type SortDir, type SortKey, detailLabels, flipFrom, loadPosterDetail, savePosterDetail, loadPosterDates, savePosterDates, type PosterDetail, rememberLibraryKind, partsNow, codecLabel, resolutionLabel, type CopySearchPreview, type CopySearchResult, statusCount, bulkSearchBody, folderFor, type BulkRemove, type RelinkResult, forLater } from '#lib/mediafiles/index.ts';
+	import { libraryGrid, filters, kinds, matchesTitleQuery, ofKind, titleQuery, type Kind, readFilter, activeCount, filterCounts, loadColumns, loadSaved, loadSort, saveSort, passes, saveColumns, saveSaved, sortTitles, sortsFor, startDir, chosenColumns, columnsFor, defaultSort, type Column, type FilterContext, type FilterState, type LibKind, type SavedFilter, type SortDir, type SortKey, detailLabels, flipFrom, loadPosterDetail, savePosterDetail, loadPosterDates, savePosterDates, type PosterDetail, rememberLibraryKind, partsNow, codecLabel, resolutionLabel, type CopySearchPreview, type CopySearchResult, statusCount, bulkSearchBody, folderFor, type BulkRemove, type RelinkResult, collectionTmdb, loadMissing, type MissingParts, forLater } from '#lib/mediafiles/index.ts';
 	import { episodeLabel, showProgress } from '#lib/shows/index.ts';
 	import { artistProgress, artistHref, UnmatchedMusicNote } from '#lib/music/index.ts';
 	import { DlFind, searchShortcut, dlTop } from '#lib/downloads/index.ts';
@@ -64,6 +66,9 @@
 	let sort = $state(readSort(page.url.searchParams, readKind(page.url.searchParams.get('kind'))));
 	let q = $state(page.url.searchParams.get('q')?.slice(0, 256) ?? '');
 	let groupSets = $state(page.url.searchParams.get('group') === 'series');
+	// Show missing (#1203): a collection's movies the Library lacks, under its heading; only = the headings and those movies.
+	const readMissing = (v: string | null): 'off' | 'on' | 'only' => (v === 'on' || v === 'only' ? v : 'off');
+	let missingMode = $state(readMissing(page.url.searchParams.get('missing')));
 	$effect(() => {
 		const p = params();
 		kind = readKind(p.get('kind'));
@@ -71,6 +76,7 @@
 		sort = readSort(p, kind);
 		q = p.get('q')?.slice(0, 256) ?? '';
 		groupSets = p.get('group') === 'series';
+		missingMode = readMissing(p.get('missing'));
 	});
 	function syncUrl() {
 		const url = new URL((page.shallow?.url ?? page.url).href);
@@ -90,6 +96,7 @@
 		set('sort', sort.key === d.key ? null : sort.key);
 		set('dir', sort.dir === (sort.key === d.key ? d.dir : startDir(sort.key)) ? null : sort.dir);
 		set('group', groupSets ? 'series' : null);
+		set('missing', groupSets && missingMode !== 'off' ? missingMode : null);
 		url.searchParams.delete('layout');
 		void goto(url, { replace: true, shallow: true, reset: false });
 	}
@@ -221,6 +228,48 @@
 		if (mounted && (kind === 'movie' || kind === 'all')) void loadSets();
 	});
 	const seriesName = (id: number) => series.find((s) => s.id === id)?.name ?? tr('library.page.collection');
+
+	// Missing movies per collection (#1203), read once the switch is on; the server keeps each collection's movies a day.
+	let missingByTmdb = $state<Map<string, MissingParts>>(new Map());
+	let missingRead = '';
+	$effect(() => {
+		if (!grouped || missingMode === 'off' || !series.length) return;
+		const ids = series.map(collectionTmdb).filter(Boolean);
+		const key = ids.join(',');
+		if (key === missingRead) return;
+		missingRead = key;
+		void loadMissing(api.get, ids, (m) => (missingByTmdb = m)).then((m) => (missingByTmdb = m));
+	});
+	const missingOfSet = (id: number) => {
+		const c = series.find((s) => s.id === id);
+		return c ? missingByTmdb.get(collectionTmdb(c)) : undefined;
+	};
+	const keepOf = (id: number) => series.find((s) => s.id === id)?.keep_complete ?? false;
+	async function setKeepSet(id: number, on: boolean) {
+		try {
+			await api.put(`/collections/${id}/keep`, { keep_complete: on });
+			series = series.map((s) => (s.id === id ? { ...s, keep_complete: on } : s));
+			toasts.push(tr(on ? 'mediafiles.missing.keepOn' : 'mediafiles.missing.keepOff', { name: seriesName(id) }), 'ok');
+		} catch (e) {
+			toasts.push(message(e), 'fail');
+		}
+	}
+	let flow: ReturnType<typeof QuickAsk> | undefined = $state();
+	// Every missing movie that can still be added or requested, once each, for Add all missing.
+	const allMissing = $derived.by(() => {
+		if (!grouped || missingMode === 'off' || !flow) return [] as ExploreCard[];
+		const seen = new Set<string>();
+		const out: ExploreCard[] = [];
+		for (const c of series) {
+			for (const p of missingByTmdb.get(collectionTmdb(c))?.parts ?? []) {
+				if (seen.has(p.tmdb_id)) continue;
+				seen.add(p.tmdb_id);
+				const card = flow.live(discoverCard(p, 'missing'));
+				if (!card.titleId && flow.action(card)) out.push(card);
+			}
+		}
+		return out;
+	});
 
 	// Titles with subtitles still wanted (movies and TV shows), from the same list the subtitles search uses.
 	let subsTitles = $state<Set<number> | null>(null);
@@ -788,6 +837,8 @@
 			{#if filter.watched}<Chip label={tr('mediafiles.watched.byAnyone')} selected onclick={() => setFilter({ watched: false })} onremove={() => setFilter({ watched: false })} />{/if}
 			{#if q}<Chip label={tr('library.page.searchChip', { q })} selected onclick={clearSearch} onremove={clearSearch} />{/if}
 			{#if grouped}<Chip label={tr('library.page.grouped')} selected onclick={() => { groupSets = false; syncUrl(); }} onremove={() => { groupSets = false; syncUrl(); }} />{/if}
+			{#if grouped && missingMode !== 'off'}<Chip label={tr(missingMode === 'only' ? 'mediafiles.sortFilter.onlyMissing' : 'mediafiles.sortFilter.showMissing')} selected onclick={() => { missingMode = 'off'; syncUrl(); }} onremove={() => { missingMode = 'off'; syncUrl(); }} />{/if}
+			{#if allMissing.length >= 2}<Button size="sm" icon="plus" onclick={() => flow?.askAll(tr('mediafiles.missing.allCollections'), allMissing)} data-testid="add-all-missing">{tr(allMissing.some((c) => flow?.action(c) === 'add') ? 'mediafiles.missing.addAll' : 'mediafiles.missing.askAll', { n: allMissing.length })}</Button>{/if}
 			<Button variant="plain" size="md" onclick={clearFilters}>{tr('library.page.clear')}</Button>
 			{#if canManage && filter.subs && shown.length}<span class="t-miss"><Button size="md" icon="search" busy={subsSearching} onclick={searchMissingSubs} data-testid="search-missing-subtitles">{tr('library.page.searchSubs')}</Button></span>{/if}
 			{#if canManage && filter.status === 'missing' && missingCount}<span class="t-miss"><Button size="md" icon="search" disabled={searchingAll} onclick={() => missingDialog?.showModal()} data-testid="search-all-missing">{missingWhat}</Button></span>{/if}
@@ -796,17 +847,18 @@
 	{/if}
 	{#if canManage && kind === 'artist' && betterCount && !partOff('music') && !(filtersOn || q || grouped)}<div class="chips"><span class="t-miss"><Button size="md" icon="search" disabled={searchingAll} onclick={() => (setFilter({ status: 'better' }), missingDialog?.showModal())} data-testid="search-all-better">{tr(`library.page.searchAllBetter.${kind}`)}</Button></span></div>{/if}{#if canManage && (kind === 'artist' || kind === 'all') && !partOff('music')}<UnmatchedMusicNote />{/if}
 	{#if searchError && !error}<p class="search-error" role="alert"><Icon name="alert" size={16} />{plainReason(searchError).text}</p>{/if}
-	<LibraryList bind:this={list} {titles} {shown} {loaded} {error} {view} {kind} {libKind} {filter} {sort} {grouped} {kindTitle} {q} {filtersOn} {who} {canManage} {selecting} {picked} {lastOpenedId} {chosenCols} {density} {posterSize} {posterDetail} {posterDates} {seriesOfTitle} {seriesName} {phone} bind:listWidth bind:cutIds bind:gridEl bind:listEl {progressText} {artistHref} {episodeLabel} {retryLoad} {clearFilters} {togglePick} {startSelecting} {setSort} {searchTitles} {setKeep} {refreshTitle} />
+	<LibraryList bind:this={list} {titles} {shown} {loaded} {error} {view} {kind} {libKind} {filter} {sort} {grouped} missing={grouped ? missingMode : 'off'} {missingOfSet} {keepOf} setKeepSet={canManage ? setKeepSet : undefined} {flow} {kindTitle} {q} {filtersOn} {who} {canManage} {selecting} {picked} {lastOpenedId} {chosenCols} {density} {posterSize} {posterDetail} {posterDates} {seriesOfTitle} {seriesName} {phone} bind:listWidth bind:cutIds bind:gridEl bind:listEl {progressText} {artistHref} {episodeLabel} {retryLoad} {clearFilters} {togglePick} {startSelecting} {setSort} {searchTitles} {setKeep} {refreshTitle} />
 	<LibrarySelectBar {selecting} {phone} {kind} {busy} pickedCount={pickedShown.length} pickedIds={pickedShown.map((t) => t.id)} shownCount={shown.length} {allPicked} copyPicksCount={copyPicks.length} {phoneActs} {moveItems} {musicItems} {tagsItems} rulesItems={qualityItems} {pickAll} {setKeep} {searchTitles} {laterIds} {downloadNow} {reviewCopies} {renameTitles} {relinkTitles} relinkOn={!session.s.handsOff} {askDelete} {stopSelecting} />
 </div>
 
+{#if grouped && missingMode !== 'off'}<QuickAsk bind:this={flow} onadded={() => void load()} />{/if}
 <LibraryTagsDialog bind:this={tagsDialog} titles={pickedShown} bind:busy ondone={(_m, failed, total) => { report('tags', failed, total); void load(); }} />
 <LibraryRemoveDialog bind:this={removeDialog} word={deleteWord} bind:busy ondone={removed} />
 <LibraryRelinkDialog bind:this={relinkDialog} bind:busy ondone={relinked} />
 <LibraryDialogs bind:copyDialog bind:missingDialog bind:saveDialog bind:copyPreview bind:saveName {busy} better={filter.status === 'better'} missingCount={filter.status === 'better' ? betterCount : missingCount} {searchingAll} {findCopies} searchAllMissing={searchAll} {saveCurrent} bind:renameDialog bind:renameIds {renamed} bind:audioDialog bind:audioCodes audioCount={audioIds.length} {setAudio} />
 
 {#snippet sortFilter()}
-	<LibrarySortFilter {kind} {sort} {filter} {counts} {askers} {series} {folders} {subsTitles} {anyoneWatched} {loaded} {myId} {canManage} anyPart={!partOff('movies') || !partOff('shows') || !partOff('music')} {deletedCount} bind:groupSets {phone} {view} {sizeItems} foot={panelFoot} {setSort} {setFilter} {syncUrl} onclose={() => (sortOpen = false)} />
+	<LibrarySortFilter {kind} {sort} {filter} {counts} {askers} {series} {folders} {subsTitles} {anyoneWatched} {loaded} {myId} {canManage} anyPart={!partOff('movies') || !partOff('shows') || !partOff('music')} {deletedCount} bind:groupSets bind:missingMode {phone} {view} {sizeItems} foot={panelFoot} {setSort} {setFilter} {syncUrl} onclose={() => (sortOpen = false)} />
 {/snippet}
 
 {#snippet panelFoot()}{@render savedFilters(false)}{/snippet}
