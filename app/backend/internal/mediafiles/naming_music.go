@@ -219,7 +219,12 @@ func DiscFolder(s NamingSettings, f TrackFacts) string {
 	if !s.DiscFolders || f.Discs < 2 || f.Disc < 1 {
 		return ""
 	}
-	return capName(renderVals(s, s.DiscFolderPattern, musicVals(f)), MusicMaxComponent)
+	vals := musicVals(f)
+	if vals["medium_format"] == "" {
+		// An unknown format keeps the default's word: "Disc 2", never a bare "2".
+		vals["medium_format"] = "Disc"
+	}
+	return capName(renderVals(s, s.DiscFolderPattern, vals), MusicMaxComponent)
 }
 
 // TrackFile names a track file (with its extension): the multi-disc

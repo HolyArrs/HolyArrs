@@ -13,7 +13,7 @@ func TestMediumFormat(t *testing.T) {
 		t.Errorf("got %q, want %q", got, want)
 	}
 	f.DiscFormats = nil
-	if got, want := TrackPath(s, "Lab", f), "Lab/Long Night/2/04 - Second Wind.flac"; got != want {
+	if got, want := TrackPath(s, "Lab", f), "Lab/Long Night/Disc 2/04 - Second Wind.flac"; got != want {
 		t.Errorf("unknown: got %q, want %q", got, want)
 	}
 	s.DiscFolderPattern = "{Medium Format} {medium:00}"
