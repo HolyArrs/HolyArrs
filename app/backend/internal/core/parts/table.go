@@ -616,6 +616,9 @@ var routeOwners = map[string]Owner{
 	"PUT /api/v1/titles/{id}/leftovers/{fid}":    ByTitle,
 	"POST /api/v1/titles/{id}/rescan":            ByTitle,
 	"POST /api/v1/titles/{id}/delete":            ByTitle,
+	"POST /api/v1/titles/delete":                 Media,
+	"POST /api/v1/titles/relink/suggest":         Media,
+	"POST /api/v1/titles/relink":                 Media,
 
 	// Movies.
 	"POST /api/v1/titles":                                  movies,
