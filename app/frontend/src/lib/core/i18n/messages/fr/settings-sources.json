@@ -27,7 +27,7 @@
 	"settings.sources.auto": "Recherches automatiques",
 	"settings.sources.hand": "Choisir une release",
 	"settings.sources.onlyIfEmpty": "Seulement si les autres ne trouvent rien",
-	"settings.sources.onlyIfEmptyHint": "Les recherches de films et de séries n'interrogent celle-ci que si les autres ne trouvent rien à prendre. Pratique avec une petite limite quotidienne.",
+	"settings.sources.onlyIfEmptyHint": "Les recherches n'interrogent celle-ci que si les autres ne trouvent rien à prendre. Pratique avec une petite limite quotidienne.",
 	"settings.sources.media": "Médias",
 	"settings.sources.movies": "Films",
 	"settings.sources.tvShows": "Séries",

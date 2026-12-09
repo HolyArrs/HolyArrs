@@ -27,7 +27,7 @@
 	"settings.sources.auto": "عمليات البحث التلقائية",
 	"settings.sources.hand": "اختيار إصدار",
 	"settings.sources.onlyIfEmpty": "فقط عندما لا تجد المصادر الأخرى شيئًا",
-	"settings.sources.onlyIfEmptyHint": "لا يُسأل هذا المصدر في عمليات البحث عن الأفلام والمسلسلات إلا عندما لا تجد المصادر الأخرى ما يمكن أخذه. مفيد عند وجود حد يومي صغير.",
+	"settings.sources.onlyIfEmptyHint": "لا تسأل عمليات البحث هذا المصدر إلا عندما لا تجد المصادر الأخرى ما يمكن أخذه. مفيد عند وجود حد يومي صغير.",
 	"settings.sources.media": "الوسائط",
 	"settings.sources.movies": "أفلام",
 	"settings.sources.tvShows": "مسلسلات",

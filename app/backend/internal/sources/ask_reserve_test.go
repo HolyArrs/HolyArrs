@@ -104,3 +104,36 @@ func TestSeason_KeptBackSource(t *testing.T) {
 		})
 	}
 }
+
+// An album search follows the same rule.
+func TestAlbum_KeptBackSource(t *testing.T) {
+	for _, c := range []struct {
+		name  string
+		first []string
+		asked bool
+	}{
+		{"the others have the album", []string{flac}, false},
+		{"the others have nothing", nil, true},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			main := &musicServer{answer: func(url.Values) []string { return c.first }}
+			spare := &musicServer{answer: func(url.Values) []string { return []string{flac} }}
+			f := seedArtist(t, main.start(t))
+			id := addSource(t, f.s, "Capped", spare.start(t), 1, "enabled")
+			if err := f.s.Write(context.Background(), func(tx *sql.Tx) error {
+				_, err := tx.Exec(`UPDATE sources SET kinds = '["music"]', categories = '{"music":[3000]}' WHERE id = ?`, id)
+				return err
+			}); err != nil {
+				t.Fatal(err)
+			}
+			keepBack(t, f.fixture, id)
+			f.albumJob(t, &Searcher{Store: f.s}, lta, nil)
+			if got := len(spare.queries) > 0; got != c.asked {
+				t.Fatalf("kept-back asked %v", got)
+			}
+			if st := f.state(t, ltaTracks[0]); st != mediafiles.SlotChosen {
+				t.Fatalf("track %s", st)
+			}
+		})
+	}
+}

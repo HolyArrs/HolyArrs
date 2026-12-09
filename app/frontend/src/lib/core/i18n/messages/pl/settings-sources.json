@@ -27,7 +27,7 @@
 	"settings.sources.auto": "Automatyczne wyszukiwania",
 	"settings.sources.hand": "Wybór release'u",
 	"settings.sources.onlyIfEmpty": "Tylko gdy inne nic nie znajdą",
-	"settings.sources.onlyIfEmptyHint": "Wyszukiwanie filmów i seriali pyta to źródło tylko wtedy, gdy inne nie znajdą nic do pobrania. Przydatne przy małym limicie dziennym.",
+	"settings.sources.onlyIfEmptyHint": "Wyszukiwanie pyta to źródło tylko wtedy, gdy inne nie znajdą nic do pobrania. Przydatne przy małym limicie dziennym.",
 	"settings.sources.media": "Multimedia",
 	"settings.sources.movies": "Filmy",
 	"settings.sources.tvShows": "Seriale",

@@ -27,7 +27,7 @@
 	"settings.sources.auto": "自动搜索",
 	"settings.sources.hand": "手动选资源",
 	"settings.sources.onlyIfEmpty": "仅当其他来源找不到时",
-	"settings.sources.onlyIfEmptyHint": "搜索电影和剧集时，只有其他来源找不到可下载的内容才会询问它。适合每日额度较少的情况。",
+	"settings.sources.onlyIfEmptyHint": "只有其他来源找不到可下载的内容时，搜索才会询问它。适合每日额度较少的情况。",
 	"settings.sources.media": "媒体",
 	"settings.sources.movies": "电影",
 	"settings.sources.tvShows": "剧集",

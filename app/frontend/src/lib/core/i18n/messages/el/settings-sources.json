@@ -27,7 +27,7 @@
 	"settings.sources.auto": "Αυτόματες αναζητήσεις",
 	"settings.sources.hand": "Επιλογή κυκλοφορίας",
 	"settings.sources.onlyIfEmpty": "Μόνο όταν οι άλλες δεν βρίσκουν τίποτα",
-	"settings.sources.onlyIfEmptyHint": "Οι αναζητήσεις ταινιών και σειρών ρωτούν αυτήν μόνο όταν οι άλλες δεν βρίσκουν κάτι κατάλληλο. Χρήσιμο για μικρό ημερήσιο όριο.",
+	"settings.sources.onlyIfEmptyHint": "Οι αναζητήσεις ρωτούν αυτήν μόνο όταν οι άλλες δεν βρίσκουν κάτι κατάλληλο. Χρήσιμο για μικρό ημερήσιο όριο.",
 	"settings.sources.media": "Πολυμέσα",
 	"settings.sources.movies": "Ταινίες",
 	"settings.sources.tvShows": "Σειρές",

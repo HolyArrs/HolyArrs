@@ -27,7 +27,7 @@
 	"settings.sources.auto": "தானியங்கித் தேடல்கள்",
 	"settings.sources.hand": "வெளியீட்டைத் தேர்ந்தெடு",
 	"settings.sources.onlyIfEmpty": "மற்றவை எதையும் காணாதபோது மட்டும்",
-	"settings.sources.onlyIfEmptyHint": "திரைப்படம், தொடர் தேடல்களில் மற்றவை எடுக்க எதையும் காணாதபோது மட்டுமே இதனிடம் கேட்கப்படும். சிறிய தினசரி வரம்புக்கு நல்லது.",
+	"settings.sources.onlyIfEmptyHint": "மற்றவை எடுக்க எதையும் காணாதபோது மட்டுமே தேடல்கள் இதனிடம் கேட்கும். சிறிய தினசரி வரம்புக்கு நல்லது.",
 	"settings.sources.media": "ஊடகம்",
 	"settings.sources.movies": "திரைப்படங்கள்",
 	"settings.sources.tvShows": "தொலைக்காட்சித் தொடர்கள்",

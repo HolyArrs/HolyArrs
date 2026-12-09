@@ -2,10 +2,10 @@ package sources
 
 import domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 
-// A Source can be kept back: movie, episode and season searches ask it only
-// when the other Sources give no Release to take, or none of them answers.
-// That spares a Source with a small daily allowance. Music searches, release
-// checks and Choose a release ask every Source.
+// A Source can be kept back: movie, episode, season and album searches ask it
+// only when the other Sources give no Release to take, or none of them
+// answers. That spares a Source with a small daily allowance. Release checks
+// and a list opened in Choose a release ask every Source.
 const extraOnlyIfEmpty = "only_if_empty"
 
 func onlyIfEmpty(src domain.Source) bool { return src.Extra[extraOnlyIfEmpty] == "1" }

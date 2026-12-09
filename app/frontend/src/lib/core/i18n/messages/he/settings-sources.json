@@ -27,7 +27,7 @@
 	"settings.sources.auto": "חיפושים אוטומטיים",
 	"settings.sources.hand": "בחירת ריליז",
 	"settings.sources.onlyIfEmpty": "רק כשהאחרים לא מוצאים כלום",
-	"settings.sources.onlyIfEmptyHint": "בחיפוש סרטים וסדרות פונים לזה רק כשהאחרים לא מוצאים משהו מתאים. טוב כשהמגבלה היומית קטנה.",
+	"settings.sources.onlyIfEmptyHint": "בחיפושים פונים לזה רק כשהאחרים לא מוצאים משהו מתאים. טוב כשהמגבלה היומית קטנה.",
 	"settings.sources.media": "מדיה",
 	"settings.sources.movies": "סרטים",
 	"settings.sources.tvShows": "סדרות",

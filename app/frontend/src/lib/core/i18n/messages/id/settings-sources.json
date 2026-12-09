@@ -27,7 +27,7 @@
 	"settings.sources.auto": "Pencarian otomatis",
 	"settings.sources.hand": "Pilih rilis",
 	"settings.sources.onlyIfEmpty": "Hanya jika yang lain tidak menemukan apa pun",
-	"settings.sources.onlyIfEmptyHint": "Pencarian film dan serial baru menanyai yang ini jika yang lain tidak menemukan apa pun untuk diambil. Cocok untuk batas harian yang kecil.",
+	"settings.sources.onlyIfEmptyHint": "Pencarian baru menanyai yang ini jika yang lain tidak menemukan apa pun untuk diambil. Cocok untuk batas harian yang kecil.",
 	"settings.sources.media": "Media",
 	"settings.sources.movies": "Film",
 	"settings.sources.tvShows": "Serial TV",

@@ -27,7 +27,7 @@
 	"settings.sources.auto": "Carian automatik",
 	"settings.sources.hand": "Pilih keluaran",
 	"settings.sources.onlyIfEmpty": "Hanya apabila yang lain tidak menemui apa-apa",
-	"settings.sources.onlyIfEmptyHint": "Carian filem dan siri hanya bertanya yang ini apabila yang lain tidak menemui apa-apa untuk diambil. Sesuai untuk had harian yang kecil.",
+	"settings.sources.onlyIfEmptyHint": "Carian hanya bertanya yang ini apabila yang lain tidak menemui apa-apa untuk diambil. Sesuai untuk had harian yang kecil.",
 	"settings.sources.media": "Media",
 	"settings.sources.movies": "Filem",
 	"settings.sources.tvShows": "Siri TV",

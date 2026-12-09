@@ -164,7 +164,14 @@ func (s *Searcher) HandleAlbum(ctx context.Context, r *jobs.Run) error {
 		r.SetResult(result)
 		return nil
 	}
-	fs, failures, answered, skipped, note, err := s.askAll(ctx, r, albumQuery(ti, part), hand, false, ti, ver.ID, set.pr.Body.Tags)
+	// A search that only lists Releases for a person asks every Source;
+	// otherwise the kept-back Sources wait until the others give nothing.
+	aq := albumQuery(ti, part)
+	aq.pass = askFirst
+	if show {
+		aq.pass = askEvery
+	}
+	fs, failures, answered, skipped, note, err := s.askAll(ctx, r, aq, hand, false, ti, ver.ID, set.pr.Body.Tags)
 	if err != nil {
 		return err
 	}
@@ -178,6 +185,29 @@ func (s *Searcher) HandleAlbum(ctx context.Context, r *jobs.Run) error {
 		s.keptApartDone(ctx, r, by, ti.ID, targets[0], hand, note)
 		return nil
 	}
+	all := dedupe(fs)
+	s.realSeeders(ctx, all)
+	rules := s.musicRules(ctx)
+	rels, vs := s.judgeAlbum(ctx, set, all, hand, skipGate, rules)
+	now := time.Now().UTC()
+	var picks []showPick
+	if !show {
+		picks = s.pickShow(ctx, all, vs, now)
+	}
+	if !show && len(picks) == 0 {
+		aq.pass = askKept
+		more, f2, n2, s2, _, err := s.askAll(ctx, r, aq, hand, false, ti, ver.ID, set.pr.Body.Tags)
+		if err != nil {
+			return err
+		}
+		failures, skipped, answered = append(failures, f2...), append(skipped, s2...), answered+n2
+		if len(more) > 0 {
+			s.realSeeders(ctx, more)
+			all = dedupe(append(all, more...))
+			rels, vs = s.judgeAlbum(ctx, set, all, hand, skipGate, rules)
+			picks = s.pickShow(ctx, all, vs, now)
+		}
+	}
 	if reason, data, ok, failed := noAnswer(failures, answered, skipped); ok {
 		rest(reason)
 		s.addEvent(ctx, by, &jobID, ti.ID, targets[0], EventSearchFailed, reason, noted(data, note))
@@ -185,14 +215,6 @@ func (s *Searcher) HandleAlbum(ctx context.Context, r *jobs.Run) error {
 			return nil
 		}
 		return errors.New(reason)
-	}
-	all := dedupe(fs)
-	s.realSeeders(ctx, all)
-	rels, vs := s.judgeAlbum(ctx, set, all, hand, skipGate, s.musicRules(ctx))
-	now := time.Now().UTC()
-	var picks []showPick
-	if !show {
-		picks = s.pickShow(ctx, all, vs, now)
 	}
 	foundBy := "auto_search"
 	if hand {

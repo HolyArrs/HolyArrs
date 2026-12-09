@@ -27,7 +27,7 @@
 	"settings.sources.auto": "Automaattiset haut",
 	"settings.sources.hand": "Valitse julkaisu",
 	"settings.sources.onlyIfEmpty": "Vain kun muut eivät löydä mitään",
-	"settings.sources.onlyIfEmptyHint": "Elokuva- ja sarjahaut kysyvät tältä vain, kun muut eivät löydä mitään otettavaa. Hyvä, kun päiväraja on pieni.",
+	"settings.sources.onlyIfEmptyHint": "Haut kysyvät tältä vain, kun muut eivät löydä mitään otettavaa. Hyvä, kun päiväraja on pieni.",
 	"settings.sources.media": "Media",
 	"settings.sources.movies": "Elokuvat",
 	"settings.sources.tvShows": "Sarjat",

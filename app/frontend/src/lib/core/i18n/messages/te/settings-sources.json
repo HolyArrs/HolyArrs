@@ -27,7 +27,7 @@
 	"settings.sources.auto": "ఆటోమేటిక్ శోధనలు",
 	"settings.sources.hand": "రిలీజ్ ఎంచుకోండి",
 	"settings.sources.onlyIfEmpty": "మిగతావి ఏమీ కనుగొననప్పుడు మాత్రమే",
-	"settings.sources.onlyIfEmptyHint": "సినిమా, సిరీస్ శోధనల్లో మిగతావి తీసుకోదగినది ఏమీ కనుగొననప్పుడే దీన్ని అడుగుతారు. చిన్న రోజువారీ పరిమితికి మంచిది.",
+	"settings.sources.onlyIfEmptyHint": "మిగతావి తీసుకోదగినది ఏమీ కనుగొననప్పుడే శోధనలు దీన్ని అడుగుతాయి. చిన్న రోజువారీ పరిమితికి మంచిది.",
 	"settings.sources.media": "మీడియా",
 	"settings.sources.movies": "సినిమాలు",
 	"settings.sources.tvShows": "టీవీ షోలు",

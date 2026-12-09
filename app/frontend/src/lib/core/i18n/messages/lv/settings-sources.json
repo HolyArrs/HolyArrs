@@ -27,7 +27,7 @@
 	"settings.sources.auto": "Automātiskas meklēšanas",
 	"settings.sources.hand": "Izvēlēties izlaidumu",
 	"settings.sources.onlyIfEmpty": "Tikai tad, ja citi neko neatrod",
-	"settings.sources.onlyIfEmptyHint": "Filmu un seriālu meklēšana šim vaicā tikai tad, ja citi neatrod neko derīgu. Noder, ja dienas limits ir mazs.",
+	"settings.sources.onlyIfEmptyHint": "Meklēšana šim vaicā tikai tad, ja citi neatrod neko derīgu. Noder, ja dienas limits ir mazs.",
 	"settings.sources.media": "Mediji",
 	"settings.sources.movies": "Filmas",
 	"settings.sources.tvShows": "TV seriāli",
