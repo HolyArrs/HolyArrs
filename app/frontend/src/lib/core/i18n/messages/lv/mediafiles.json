@@ -77,6 +77,7 @@
 	"mediafiles.select.musicApply": "Izmantot mūzikas noklusējumus",
 	"mediafiles.select.musicApplyWant": "Izmantot mūzikas noklusējumus un vēlēties albumus, ko tas pievieno",
 	"mediafiles.select.searchNow": "Meklēt tagad",
+	"mediafiles.select.downloadNow": "Lejupielādēt tagad ({n})",
 	"mediafiles.select.findCopy": "Atrast citu kopiju",
 	"mediafiles.select.remove": "Noņemt",
 	"mediafiles.select.stop": "Beigt atlasīšanu",
@@ -210,6 +211,7 @@
 	"mediafiles.state.betterCopy": "Labāka kopija",
 	"mediafiles.state.notKeptQ": "Netiek paturēts · {q}",
 	"mediafiles.state.notKept": "Netiek paturēts",
+	"mediafiles.state.forLater": "Vēlākam",
 	"mediafiles.state.keptInPart": "Daļēji uzturēts",
 	"mediafiles.state.inLibraryQ": "Bibliotēkā · {q}",
 	"mediafiles.state.inLibrary": "Bibliotēkā",
@@ -768,5 +770,6 @@
 	"mediafiles.bulk.relinkGo": "Atkārtoti sasaistīt {n}",
 	"mediafiles.bulk.relinkDone": "Atkārtoti sasaistīti: {n}",
 	"mediafiles.bulk.relinkFailed": "Nav atkārtoti sasaistīti: {names}",
-	"mediafiles.bulk.relinkError": "Neizdevās atkārtoti sasaistīt. Mēģiniet vēlreiz."
+	"mediafiles.bulk.relinkError": "Neizdevās atkārtoti sasaistīt. Mēģiniet vēlreiz.",
+	"mediafiles.cleanup.plexLabel": "Plex pievienot tiem birku Leaving soon"
 }

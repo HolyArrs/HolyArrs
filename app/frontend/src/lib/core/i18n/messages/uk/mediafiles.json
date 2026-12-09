@@ -77,6 +77,7 @@
 	"mediafiles.select.musicApply": "Використати типові для музики",
 	"mediafiles.select.musicApplyWant": "Використати типові для музики й хотіти альбоми, які це додасть",
 	"mediafiles.select.searchNow": "Шукати зараз",
+	"mediafiles.select.downloadNow": "Завантажити зараз ({n})",
 	"mediafiles.select.findCopy": "Знайти ще одну копію",
 	"mediafiles.select.remove": "Видалити",
 	"mediafiles.select.stop": "Завершити вибір",
@@ -210,6 +211,7 @@
 	"mediafiles.state.betterCopy": "Краща копія",
 	"mediafiles.state.notKeptQ": "Не тримається · {q}",
 	"mediafiles.state.notKept": "Не тримається",
+	"mediafiles.state.forLater": "На потім",
 	"mediafiles.state.keptInPart": "Підтримується частково",
 	"mediafiles.state.inLibraryQ": "У Бібліотеці · {q}",
 	"mediafiles.state.inLibrary": "У Бібліотеці",
@@ -768,5 +770,6 @@
 	"mediafiles.bulk.relinkGo": "Перепід’єднати {n}",
 	"mediafiles.bulk.relinkDone": "Перепід’єднано: {n}",
 	"mediafiles.bulk.relinkFailed": "Не перепід’єднано: {names}",
-	"mediafiles.bulk.relinkError": "Не вдалося перепід’єднати. Спробуйте ще раз."
+	"mediafiles.bulk.relinkError": "Не вдалося перепід’єднати. Спробуйте ще раз.",
+	"mediafiles.cleanup.plexLabel": "Ставити в Plex мітку Leaving soon"
 }

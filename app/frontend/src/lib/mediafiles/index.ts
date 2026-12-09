@@ -6,6 +6,7 @@ export { airedEpisodes } from './table.ts';
 export { autoFolder } from './title-defaults.ts';
 export { bulkSearchBody } from './table.ts';
 export { folderFor } from './table.ts';
+export { forLater } from './table.ts';
 export { adoptInParts, adoptParts, askThrough, cutFromJobs, cutKeyOf, cutNote, cutsGone, findCut, findKept, foldersThenNotes, heldLocks, importKey, itemsAreFiles, holdWhile, jobForgotten, keepAsking, notesThenLocks, partEnd, quiet, scanEnd, scansGone, scanFromFirstLeft, staleCuts, throughJobs, throughNow, type Cut, type PartResult } from './adopt-parts.ts';
 export { folderToSend } from './title-defaults.ts';
 export { grouped } from './title-defaults.ts';

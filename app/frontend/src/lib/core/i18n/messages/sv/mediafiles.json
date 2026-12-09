@@ -77,6 +77,7 @@
 	"mediafiles.select.musicApply": "Använd standardvärdena för musik",
 	"mediafiles.select.musicApplyWant": "Använd standardvärdena för musik och önska albumen detta lägger till",
 	"mediafiles.select.searchNow": "Sök nu",
+	"mediafiles.select.downloadNow": "Ladda ner nu ({n})",
 	"mediafiles.select.findCopy": "Hitta en annan kopia",
 	"mediafiles.select.remove": "Ta bort",
 	"mediafiles.select.stop": "Sluta markera",
@@ -210,6 +211,7 @@
 	"mediafiles.state.betterCopy": "Bättre kopia",
 	"mediafiles.state.notKeptQ": "Hålls inte · {q}",
 	"mediafiles.state.notKept": "Hålls inte",
+	"mediafiles.state.forLater": "För senare",
 	"mediafiles.state.keptInPart": "Hålls delvis",
 	"mediafiles.state.inLibraryQ": "I biblioteket · {q}",
 	"mediafiles.state.inLibrary": "I biblioteket",
@@ -768,5 +770,6 @@
 	"mediafiles.bulk.relinkGo": "Koppla om {n}",
 	"mediafiles.bulk.relinkDone": "Omkopplade: {n}",
 	"mediafiles.bulk.relinkFailed": "Inte omkopplade: {names}",
-	"mediafiles.bulk.relinkError": "Kunde inte koppla om. Försök igen."
+	"mediafiles.bulk.relinkError": "Kunde inte koppla om. Försök igen.",
+	"mediafiles.cleanup.plexLabel": "Sätt etiketten Leaving soon på dem i Plex"
 }

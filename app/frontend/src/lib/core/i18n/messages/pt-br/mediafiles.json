@@ -77,6 +77,7 @@
 	"mediafiles.select.musicApply": "Usar os padrões de música",
 	"mediafiles.select.musicApplyWant": "Usar os padrões de música e querer os álbuns que isso adiciona",
 	"mediafiles.select.searchNow": "Buscar agora",
+	"mediafiles.select.downloadNow": "Baixar agora ({n})",
 	"mediafiles.select.findCopy": "Buscar outra cópia",
 	"mediafiles.select.remove": "Remover",
 	"mediafiles.select.stop": "Parar de selecionar",
@@ -210,6 +211,7 @@
 	"mediafiles.state.betterCopy": "Cópia melhor",
 	"mediafiles.state.notKeptQ": "Não mantido · {q}",
 	"mediafiles.state.notKept": "Não mantido",
+	"mediafiles.state.forLater": "Para depois",
 	"mediafiles.state.keptInPart": "Mantido em parte",
 	"mediafiles.state.inLibraryQ": "Na biblioteca · {q}",
 	"mediafiles.state.inLibrary": "Na biblioteca",
@@ -768,5 +770,6 @@
 	"mediafiles.bulk.relinkGo": "Revincular {n}",
 	"mediafiles.bulk.relinkDone": "Revinculados: {n}",
 	"mediafiles.bulk.relinkFailed": "Não revinculados: {names}",
-	"mediafiles.bulk.relinkError": "Não foi possível revincular. Tente de novo."
+	"mediafiles.bulk.relinkError": "Não foi possível revincular. Tente de novo.",
+	"mediafiles.cleanup.plexLabel": "Colocar o rótulo Leaving soon no Plex"
 }

@@ -77,6 +77,7 @@
 	"mediafiles.select.musicApply": "Standaardinstellingen voor muziek gebruiken",
 	"mediafiles.select.musicApplyWant": "Standaardinstellingen voor muziek gebruiken en de albums willen die dit toevoegt",
 	"mediafiles.select.searchNow": "Nu zoeken",
+	"mediafiles.select.downloadNow": "Nu downloaden ({n})",
 	"mediafiles.select.findCopy": "Een andere kopie zoeken",
 	"mediafiles.select.remove": "Verwijderen",
 	"mediafiles.select.stop": "Stoppen met selecteren",
@@ -210,6 +211,7 @@
 	"mediafiles.state.betterCopy": "Betere kopie",
 	"mediafiles.state.notKeptQ": "Niet bijgehouden · {q}",
 	"mediafiles.state.notKept": "Niet bijgehouden",
+	"mediafiles.state.forLater": "Voor later",
 	"mediafiles.state.keptInPart": "Deels bijgehouden",
 	"mediafiles.state.inLibraryQ": "In de bibliotheek · {q}",
 	"mediafiles.state.inLibrary": "In de bibliotheek",
@@ -768,5 +770,6 @@
 	"mediafiles.bulk.relinkGo": "{n} opnieuw koppelen",
 	"mediafiles.bulk.relinkDone": "Opnieuw gekoppeld: {n}",
 	"mediafiles.bulk.relinkFailed": "Niet opnieuw gekoppeld: {names}",
-	"mediafiles.bulk.relinkError": "Opnieuw koppelen mislukt. Probeer het nog eens."
+	"mediafiles.bulk.relinkError": "Opnieuw koppelen mislukt. Probeer het nog eens.",
+	"mediafiles.cleanup.plexLabel": "Het label Leaving soon in Plex zetten"
 }

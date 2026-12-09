@@ -77,6 +77,7 @@
 	"mediafiles.select.musicApply": "இசை இயல்புநிலைகளைப் பயன்படுத்து",
 	"mediafiles.select.musicApplyWant": "இசை இயல்புநிலைகளைப் பயன்படுத்தி, இது சேர்க்கும் ஆல்பங்களையும் வேண்டு",
 	"mediafiles.select.searchNow": "இப்போது தேடு",
+	"mediafiles.select.downloadNow": "இப்போது பதிவிறக்கு ({n})",
 	"mediafiles.select.findCopy": "இன்னொரு பிரதியைத் தேடு",
 	"mediafiles.select.remove": "நீக்கு",
 	"mediafiles.select.stop": "தேர்ந்தெடுப்பதை நிறுத்து",
@@ -210,6 +211,7 @@
 	"mediafiles.state.betterCopy": "சிறந்த பிரதி",
 	"mediafiles.state.notKeptQ": "வைக்கப்படவில்லை · {q}",
 	"mediafiles.state.notKept": "வைக்கப்படவில்லை",
+	"mediafiles.state.forLater": "பின்னர்",
 	"mediafiles.state.keptInPart": "பகுதியாக வைக்கப்படுகிறது",
 	"mediafiles.state.inLibraryQ": "நூலகத்தில் · {q}",
 	"mediafiles.state.inLibrary": "நூலகத்தில்",
@@ -768,5 +770,6 @@
 	"mediafiles.bulk.relinkGo": "{n} ஐ மீண்டும் இணை",
 	"mediafiles.bulk.relinkDone": "மீண்டும் இணைக்கப்பட்டது: {n}",
 	"mediafiles.bulk.relinkFailed": "மீண்டும் இணைக்கப்படவில்லை: {names}",
-	"mediafiles.bulk.relinkError": "மீண்டும் இணைக்க முடியவில்லை. மீண்டும் முயலுங்கள்."
+	"mediafiles.bulk.relinkError": "மீண்டும் இணைக்க முடியவில்லை. மீண்டும் முயலுங்கள்.",
+	"mediafiles.cleanup.plexLabel": "Plex-இல் அவற்றுக்கு Leaving soon லேபிள் இடு"
 }

@@ -83,5 +83,9 @@
 	"settings.requests.cleanupNothing": "ఫైల్‌లు ఉన్న మీ {total} టైటిల్‌లలో ఏదీ మీ సేవల్లో లేదు.",
 	"settings.requests.cleanupFailed": "{n} తనిఖీ చేయలేకపోయాం; తర్వాత మళ్లీ ప్రయత్నించండి.",
 	"settings.requests.cleanupOn": "{service}లో · {size}",
-	"settings.requests.cleanupRemove": "తీసివేయండి"
+	"settings.requests.cleanupRemove": "తీసివేయండి",
+	"settings.requests.favourites": "Jellyfin, Emby ఇష్టమైనవి",
+	"settings.requests.favouritesDesc": "వీటిలో వాచ్‌లిస్ట్ లేదు, కాబట్టి టైటిల్ వచ్చాక గుర్తిస్తాం.",
+	"settings.requests.favouritesOn": "అభ్యర్థించిన టైటిళ్లను ఇష్టమైనవిగా గుర్తించు",
+	"settings.requests.favouritesOnHint": "ప్రతి వ్యక్తి నా ఖాతాలో తమకు ఆన్ చేసుకుంటారు. వారు చేతితో గుర్తించిన ఇష్టమైనది ఎప్పుడూ తీసివేయబడదు."
 }

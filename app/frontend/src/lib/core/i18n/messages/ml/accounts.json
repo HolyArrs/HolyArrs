@@ -452,5 +452,8 @@
 	"accounts.appTokens.remove": "നീക്കുക",
 	"accounts.appTokens.removeLabel": "{device}-ലെ ആപ്പ് സൈൻ-ഇൻ നീക്കുക",
 	"accounts.appTokens.removed": "{device} സൈൻ ഔട്ട് ചെയ്തു",
-	"accounts.appTokens.failed": "ആപ്പ് സൈൻ-ഇൻ നീക്കാനായില്ല"
+	"accounts.appTokens.failed": "ആപ്പ് സൈൻ-ഇൻ നീക്കാനായില്ല",
+	"accounts.account.favourites": "{server} പ്രിയപ്പെട്ടവ",
+	"accounts.account.favouriteAdd": "ഞാൻ അഭ്യർത്ഥിക്കുന്നത് പ്രിയപ്പെട്ടതാക്കുക",
+	"accounts.account.favouriteAddHint": "എത്തിയാലുടൻ. അഭ്യർത്ഥന നീക്കിയാൽ ഇതും നീക്കും."
 }

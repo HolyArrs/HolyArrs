@@ -257,6 +257,8 @@
 	"requests.add.followHint": "Показывать в моём календаре.",
 	"requests.add.cancel": "Отмена",
 	"requests.add.submit": "Добавить в Медиатеку",
+	"requests.add.laterHint": "Добавляет в библиотеку без загрузки. Когда освободится место, выберите «Скачать сейчас».",
+	"requests.add.later": "Добавить на потом",
 	"requests.add.submitChoose": "Добавить и выбрать релиз",
 	"requests.addArtist.albums": "Альбомы, которые держать актуальными",
 	"requests.addArtist.newAlbums": "Новые альбомы",

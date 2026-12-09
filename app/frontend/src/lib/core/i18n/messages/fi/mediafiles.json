@@ -77,6 +77,7 @@
 	"mediafiles.select.musicApply": "Käytä musiikin oletuksia",
 	"mediafiles.select.musicApplyWant": "Käytä musiikin oletuksia ja halua albumit, jotka tämä lisää",
 	"mediafiles.select.searchNow": "Hae nyt",
+	"mediafiles.select.downloadNow": "Lataa nyt ({n})",
 	"mediafiles.select.findCopy": "Etsi toinen kopio",
 	"mediafiles.select.remove": "Poista",
 	"mediafiles.select.stop": "Lopeta valinta",
@@ -210,6 +211,7 @@
 	"mediafiles.state.betterCopy": "Parempi kopio",
 	"mediafiles.state.notKeptQ": "Ei seurata · {q}",
 	"mediafiles.state.notKept": "Ei seurata",
+	"mediafiles.state.forLater": "Myöhemmäksi",
 	"mediafiles.state.keptInPart": "Pidetään osittain",
 	"mediafiles.state.inLibraryQ": "Kirjastossa · {q}",
 	"mediafiles.state.inLibrary": "Kirjastossa",
@@ -768,5 +770,6 @@
 	"mediafiles.bulk.relinkGo": "Linkitä {n} uudelleen",
 	"mediafiles.bulk.relinkDone": "Linkitetty uudelleen: {n}",
 	"mediafiles.bulk.relinkFailed": "Ei linkitetty uudelleen: {names}",
-	"mediafiles.bulk.relinkError": "Uudelleenlinkitys epäonnistui. Yritä uudelleen."
+	"mediafiles.bulk.relinkError": "Uudelleenlinkitys epäonnistui. Yritä uudelleen.",
+	"mediafiles.cleanup.plexLabel": "Laita Plexissä niille tunniste Leaving soon"
 }

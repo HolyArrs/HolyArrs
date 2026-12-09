@@ -253,6 +253,8 @@
 	"requests.add.followHint": "Sýna það á dagatalinu mínu.",
 	"requests.add.cancel": "Hætta við",
 	"requests.add.submit": "Bæta í safn",
+	"requests.add.laterHint": "Bætir við safnið án niðurhals. Veldu Sækja núna þegar pláss er.",
+	"requests.add.later": "Bæta við til síðari",
 	"requests.add.submitChoose": "Bæta við og velja útgáfu",
 	"requests.addArtist.albums": "Plötur sem haldið er uppfærðum",
 	"requests.addArtist.newAlbums": "Nýjar plötur",

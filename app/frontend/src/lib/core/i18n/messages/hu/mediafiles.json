@@ -77,6 +77,7 @@
 	"mediafiles.select.musicApply": "Zenei alapértékek használata",
 	"mediafiles.select.musicApplyWant": "Zenei alapértékek használata és az így hozzáadott albumok kérése",
 	"mediafiles.select.searchNow": "Keresés most",
+	"mediafiles.select.downloadNow": "Letöltés most ({n})",
 	"mediafiles.select.findCopy": "Másik másolat keresése",
 	"mediafiles.select.remove": "Eltávolítás",
 	"mediafiles.select.stop": "Kijelölés befejezése",
@@ -210,6 +211,7 @@
 	"mediafiles.state.betterCopy": "Jobb másolat",
 	"mediafiles.state.notKeptQ": "Nincs tartva · {q}",
 	"mediafiles.state.notKept": "Nincs tartva",
+	"mediafiles.state.forLater": "Későbbre",
 	"mediafiles.state.keptInPart": "Részben követve",
 	"mediafiles.state.inLibraryQ": "A Médiatárban · {q}",
 	"mediafiles.state.inLibrary": "A Médiatárban",
@@ -768,5 +770,6 @@
 	"mediafiles.bulk.relinkGo": "{n} újracsatolása",
 	"mediafiles.bulk.relinkDone": "Újracsatolva: {n}",
 	"mediafiles.bulk.relinkFailed": "Nem újracsatolva: {names}",
-	"mediafiles.bulk.relinkError": "Nem sikerült újracsatolni. Próbáld újra."
+	"mediafiles.bulk.relinkError": "Nem sikerült újracsatolni. Próbáld újra.",
+	"mediafiles.cleanup.plexLabel": "Leaving soon címke rájuk a Plexben"
 }

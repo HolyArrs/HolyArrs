@@ -77,6 +77,7 @@
 	"mediafiles.select.musicApply": "音楽の初期設定を使う",
 	"mediafiles.select.musicApplyWant": "音楽の初期設定を使い、これで加わるアルバムを欲しいものにする",
 	"mediafiles.select.searchNow": "今すぐ検索",
+	"mediafiles.select.downloadNow": "今すぐダウンロード ({n})",
 	"mediafiles.select.findCopy": "別のコピーを探す",
 	"mediafiles.select.remove": "削除",
 	"mediafiles.select.stop": "選択を終了",
@@ -210,6 +211,7 @@
 	"mediafiles.state.betterCopy": "より良いコピー",
 	"mediafiles.state.notKeptQ": "保持しない · {q}",
 	"mediafiles.state.notKept": "保持しない",
+	"mediafiles.state.forLater": "あとで",
 	"mediafiles.state.keptInPart": "一部を保持",
 	"mediafiles.state.inLibraryQ": "ライブラリにあり · {q}",
 	"mediafiles.state.inLibrary": "ライブラリにあり",
@@ -768,5 +770,6 @@
 	"mediafiles.bulk.relinkGo": "{n} 件を再リンク",
 	"mediafiles.bulk.relinkDone": "再リンク済み: {n}",
 	"mediafiles.bulk.relinkFailed": "再リンクできなかったもの: {names}",
-	"mediafiles.bulk.relinkError": "再リンクできませんでした。もう一度お試しください。"
+	"mediafiles.bulk.relinkError": "再リンクできませんでした。もう一度お試しください。",
+	"mediafiles.cleanup.plexLabel": "Plex で Leaving soon ラベルを付ける"
 }

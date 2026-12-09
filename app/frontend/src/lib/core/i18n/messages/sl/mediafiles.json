@@ -77,6 +77,7 @@
 	"mediafiles.select.musicApply": "Uporabi privzete za glasbo",
 	"mediafiles.select.musicApplyWant": "Uporabi privzete za glasbo in označi kot želene albume, ki jih to doda",
 	"mediafiles.select.searchNow": "Išči zdaj",
+	"mediafiles.select.downloadNow": "Prenesi zdaj ({n})",
 	"mediafiles.select.findCopy": "Poišči drugo kopijo",
 	"mediafiles.select.remove": "Odstrani",
 	"mediafiles.select.stop": "Končaj izbiranje",
@@ -210,6 +211,7 @@
 	"mediafiles.state.betterCopy": "Boljša kopija",
 	"mediafiles.state.notKeptQ": "Se ne posodablja · {q}",
 	"mediafiles.state.notKept": "Se ne posodablja",
+	"mediafiles.state.forLater": "Za pozneje",
 	"mediafiles.state.keptInPart": "Delno se posodablja",
 	"mediafiles.state.inLibraryQ": "V knjižnici · {q}",
 	"mediafiles.state.inLibrary": "V knjižnici",
@@ -768,5 +770,6 @@
 	"mediafiles.bulk.relinkGo": "Znova poveži {n}",
 	"mediafiles.bulk.relinkDone": "Znova povezano: {n}",
 	"mediafiles.bulk.relinkFailed": "Ni znova povezano: {names}",
-	"mediafiles.bulk.relinkError": "Ponovna povezava ni uspela. Poskusi znova."
+	"mediafiles.bulk.relinkError": "Ponovna povezava ni uspela. Poskusi znova.",
+	"mediafiles.cleanup.plexLabel": "V Plexu jim dodaj oznako Kmalu odhaja"
 }

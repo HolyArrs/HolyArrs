@@ -77,6 +77,7 @@
 	"mediafiles.select.musicApply": "Usar os padrões de música",
 	"mediafiles.select.musicApplyWant": "Usar os padrões de música e querer os álbuns que isto adiciona",
 	"mediafiles.select.searchNow": "Procurar agora",
+	"mediafiles.select.downloadNow": "Transferir agora ({n})",
 	"mediafiles.select.findCopy": "Procurar outra cópia",
 	"mediafiles.select.remove": "Remover",
 	"mediafiles.select.stop": "Parar de selecionar",
@@ -210,6 +211,7 @@
 	"mediafiles.state.betterCopy": "Cópia melhor",
 	"mediafiles.state.notKeptQ": "Não mantido · {q}",
 	"mediafiles.state.notKept": "Não mantido",
+	"mediafiles.state.forLater": "Para mais tarde",
 	"mediafiles.state.keptInPart": "Mantido em parte",
 	"mediafiles.state.inLibraryQ": "Na biblioteca · {q}",
 	"mediafiles.state.inLibrary": "Na biblioteca",
@@ -768,5 +770,6 @@
 	"mediafiles.bulk.relinkGo": "Voltar a ligar {n}",
 	"mediafiles.bulk.relinkDone": "Ligados de novo: {n}",
 	"mediafiles.bulk.relinkFailed": "Não ligados de novo: {names}",
-	"mediafiles.bulk.relinkError": "Não foi possível voltar a ligar. Tente novamente."
+	"mediafiles.bulk.relinkError": "Não foi possível voltar a ligar. Tente novamente.",
+	"mediafiles.cleanup.plexLabel": "Pôr a etiqueta Leaving soon no Plex"
 }

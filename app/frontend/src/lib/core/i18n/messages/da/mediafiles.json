@@ -77,6 +77,7 @@
 	"mediafiles.select.musicApply": "Brug standarderne for musik",
 	"mediafiles.select.musicApplyWant": "Brug standarderne for musik og ønsk de album, dette tilføjer",
 	"mediafiles.select.searchNow": "Søg nu",
+	"mediafiles.select.downloadNow": "Download nu ({n})",
 	"mediafiles.select.findCopy": "Find en anden kopi",
 	"mediafiles.select.remove": "Fjern",
 	"mediafiles.select.stop": "Stop med at vælge",
@@ -210,6 +211,7 @@
 	"mediafiles.state.betterCopy": "Bedre kopi",
 	"mediafiles.state.notKeptQ": "Ikke beholdt · {q}",
 	"mediafiles.state.notKept": "Ikke beholdt",
+	"mediafiles.state.forLater": "Til senere",
 	"mediafiles.state.keptInPart": "Holdes delvist",
 	"mediafiles.state.inLibraryQ": "I biblioteket · {q}",
 	"mediafiles.state.inLibrary": "I biblioteket",
@@ -768,5 +770,6 @@
 	"mediafiles.bulk.relinkGo": "Tilknyt {n} igen",
 	"mediafiles.bulk.relinkDone": "Tilknyttet igen: {n}",
 	"mediafiles.bulk.relinkFailed": "Ikke tilknyttet igen: {names}",
-	"mediafiles.bulk.relinkError": "Kunne ikke tilknytte igen. Prøv igen."
+	"mediafiles.bulk.relinkError": "Kunne ikke tilknytte igen. Prøv igen.",
+	"mediafiles.cleanup.plexLabel": "Sæt mærket Leaving soon på dem i Plex"
 }

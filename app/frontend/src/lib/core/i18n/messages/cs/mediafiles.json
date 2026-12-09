@@ -77,6 +77,7 @@
 	"mediafiles.select.musicApply": "Použít výchozí hodnoty hudby",
 	"mediafiles.select.musicApplyWant": "Použít výchozí hodnoty hudby a chtít alba, která tím přibudou",
 	"mediafiles.select.searchNow": "Hledat hned",
+	"mediafiles.select.downloadNow": "Stáhnout teď ({n})",
 	"mediafiles.select.findCopy": "Najít další kopii",
 	"mediafiles.select.remove": "Odebrat",
 	"mediafiles.select.stop": "Ukončit výběr",
@@ -210,6 +211,7 @@
 	"mediafiles.state.betterCopy": "Lepší kopie",
 	"mediafiles.state.notKeptQ": "Neudržováno · {q}",
 	"mediafiles.state.notKept": "Neudržováno",
+	"mediafiles.state.forLater": "Na později",
 	"mediafiles.state.keptInPart": "Udržováno zčásti",
 	"mediafiles.state.inLibraryQ": "V knihovně · {q}",
 	"mediafiles.state.inLibrary": "V knihovně",
@@ -768,5 +770,6 @@
 	"mediafiles.bulk.relinkGo": "Znovu propojit {n}",
 	"mediafiles.bulk.relinkDone": "Znovu propojeno: {n}",
 	"mediafiles.bulk.relinkFailed": "Nepropojeno: {names}",
-	"mediafiles.bulk.relinkError": "Znovu propojit se nepodařilo. Zkuste to znovu."
+	"mediafiles.bulk.relinkError": "Znovu propojit se nepodařilo. Zkuste to znovu.",
+	"mediafiles.cleanup.plexLabel": "Dát jim v Plexu štítek Leaving soon"
 }

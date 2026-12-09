@@ -77,6 +77,7 @@
 	"mediafiles.select.musicApply": "Folosește valorile implicite pentru muzică",
 	"mediafiles.select.musicApplyWant": "Folosește valorile implicite pentru muzică și vrei albumele pe care le adaugă",
 	"mediafiles.select.searchNow": "Caută acum",
+	"mediafiles.select.downloadNow": "Descarcă acum ({n})",
 	"mediafiles.select.findCopy": "Caută altă copie",
 	"mediafiles.select.remove": "Elimină",
 	"mediafiles.select.stop": "Oprește selecția",
@@ -210,6 +211,7 @@
 	"mediafiles.state.betterCopy": "Copie mai bună",
 	"mediafiles.state.notKeptQ": "Nepăstrat · {q}",
 	"mediafiles.state.notKept": "Nepăstrat",
+	"mediafiles.state.forLater": "Pentru mai târziu",
 	"mediafiles.state.keptInPart": "Păstrat parțial",
 	"mediafiles.state.inLibraryQ": "În bibliotecă · {q}",
 	"mediafiles.state.inLibrary": "În bibliotecă",
@@ -768,5 +770,6 @@
 	"mediafiles.bulk.relinkGo": "Releagă {n}",
 	"mediafiles.bulk.relinkDone": "Relegate: {n}",
 	"mediafiles.bulk.relinkFailed": "Nerelegate: {names}",
-	"mediafiles.bulk.relinkError": "Nu s-a putut relega. Încearcă din nou."
+	"mediafiles.bulk.relinkError": "Nu s-a putut relega. Încearcă din nou.",
+	"mediafiles.cleanup.plexLabel": "Pune eticheta Leaving soon pe ele în Plex"
 }

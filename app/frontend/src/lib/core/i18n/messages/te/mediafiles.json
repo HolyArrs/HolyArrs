@@ -77,6 +77,7 @@
 	"mediafiles.select.musicApply": "సంగీత డిఫాల్ట్‌లు వాడండి",
 	"mediafiles.select.musicApplyWant": "సంగీత డిఫాల్ట్‌లు వాడి, ఇవి జోడించే ఆల్బమ్‌లను కోరండి",
 	"mediafiles.select.searchNow": "ఇప్పుడే శోధించు",
+	"mediafiles.select.downloadNow": "ఇప్పుడే డౌన్‌లోడ్ చేయి ({n})",
 	"mediafiles.select.findCopy": "మరో కాపీ వెతుకు",
 	"mediafiles.select.remove": "తీసివేయండి",
 	"mediafiles.select.stop": "ఎంపిక ఆపు",
@@ -210,6 +211,7 @@
 	"mediafiles.state.betterCopy": "మెరుగైన కాపీ",
 	"mediafiles.state.notKeptQ": "ఉంచబడలేదు · {q}",
 	"mediafiles.state.notKept": "ఉంచబడలేదు",
+	"mediafiles.state.forLater": "తర్వాత కోసం",
 	"mediafiles.state.keptInPart": "కొంత ఉంచబడింది",
 	"mediafiles.state.inLibraryQ": "లైబ్రరీలో · {q}",
 	"mediafiles.state.inLibrary": "లైబ్రరీలో",
@@ -768,5 +770,6 @@
 	"mediafiles.bulk.relinkGo": "{n} మళ్లీ లింక్ చేయండి",
 	"mediafiles.bulk.relinkDone": "మళ్లీ లింక్ అయ్యాయి: {n}",
 	"mediafiles.bulk.relinkFailed": "మళ్లీ లింక్ కాలేదు: {names}",
-	"mediafiles.bulk.relinkError": "మళ్లీ లింక్ చేయలేకపోయాం. మళ్లీ ప్రయత్నించండి."
+	"mediafiles.bulk.relinkError": "మళ్లీ లింక్ చేయలేకపోయాం. మళ్లీ ప్రయత్నించండి.",
+	"mediafiles.cleanup.plexLabel": "Plexలో వాటిపై త్వరలో వెళ్తున్నవి లేబుల్ పెట్టు"
 }

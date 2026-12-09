@@ -77,6 +77,7 @@
 	"mediafiles.select.musicApply": "Użyj domyślnych dla muzyki",
 	"mediafiles.select.musicApplyWant": "Użyj domyślnych dla muzyki i chciej albumów, które to doda",
 	"mediafiles.select.searchNow": "Szukaj teraz",
+	"mediafiles.select.downloadNow": "Pobierz teraz ({n})",
 	"mediafiles.select.findCopy": "Znajdź inną kopię",
 	"mediafiles.select.remove": "Usuń",
 	"mediafiles.select.stop": "Zakończ zaznaczanie",
@@ -210,6 +211,7 @@
 	"mediafiles.state.betterCopy": "Lepsza kopia",
 	"mediafiles.state.notKeptQ": "Nieśledzone · {q}",
 	"mediafiles.state.notKept": "Nieśledzone",
+	"mediafiles.state.forLater": "Na później",
 	"mediafiles.state.keptInPart": "Utrzymywany częściowo",
 	"mediafiles.state.inLibraryQ": "W bibliotece · {q}",
 	"mediafiles.state.inLibrary": "W bibliotece",
@@ -768,5 +770,6 @@
 	"mediafiles.bulk.relinkGo": "Połącz ponownie {n}",
 	"mediafiles.bulk.relinkDone": "Połączono ponownie: {n}",
 	"mediafiles.bulk.relinkFailed": "Nie połączono ponownie: {names}",
-	"mediafiles.bulk.relinkError": "Nie udało się połączyć ponownie. Spróbuj jeszcze raz."
+	"mediafiles.bulk.relinkError": "Nie udało się połączyć ponownie. Spróbuj jeszcze raz.",
+	"mediafiles.cleanup.plexLabel": "Dodaj im w Plex etykietę Leaving soon"
 }

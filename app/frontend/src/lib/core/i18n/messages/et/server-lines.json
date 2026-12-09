@@ -2532,5 +2532,7 @@
 	"server.migrate.new-movies-wish-for-these-languages": "uued filmid soovivad neid keeli",
 	"server.migrate.new-shows-wish-for-these-languages": "uued sarjad soovivad neid keeli",
 	"server.migrate.the-default-languages-for-shows-are": "sarjade vaikekeeled on tagasi nagu olid",
-	"server.discover.send-an-api-key-with-the": "saada API-võti ulatusega {scopemetrics}"
+	"server.discover.send-an-api-key-with-the": "saada API-võti ulatusega {scopemetrics}",
+	"server.requests.the-owner-has-not-turned-on-favourites": "omanik pole taotluste reeglites lemmikuid sisse lülitanud",
+	"server.requests.link-your-jellyfin-or-emby-account": "ühenda esmalt oma Jellyfini või Emby konto"
 }

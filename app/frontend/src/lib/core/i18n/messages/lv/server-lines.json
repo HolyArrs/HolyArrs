@@ -2532,5 +2532,7 @@
 	"server.migrate.new-movies-wish-for-these-languages": "jaunas filmas vēlas šīs valodas",
 	"server.migrate.new-shows-wish-for-these-languages": "jauni seriāli vēlas šīs valodas",
 	"server.migrate.the-default-languages-for-shows-are": "seriālu noklusējuma valodas ir atpakaļ, kādas bija",
-	"server.discover.send-an-api-key-with-the": "nosūtiet API atslēgu ar darbības jomu {scopemetrics}"
+	"server.discover.send-an-api-key-with-the": "nosūtiet API atslēgu ar darbības jomu {scopemetrics}",
+	"server.requests.the-owner-has-not-turned-on-favourites": "īpašnieks nav ieslēdzis izlasi sadaļā Pieprasījumu noteikumi",
+	"server.requests.link-your-jellyfin-or-emby-account": "vispirms piesaistiet savu Jellyfin vai Emby kontu"
 }

@@ -77,6 +77,7 @@
 	"mediafiles.select.musicApply": "Gamitin ang mga default ng Musika",
 	"mediafiles.select.musicApplyWant": "Gamitin ang mga default ng Musika at gustuhin ang mga album na idinadagdag nito",
 	"mediafiles.select.searchNow": "Maghanap ngayon",
+	"mediafiles.select.downloadNow": "I-download ngayon ({n})",
 	"mediafiles.select.findCopy": "Maghanap ng isa pang kopya",
 	"mediafiles.select.remove": "Alisin",
 	"mediafiles.select.stop": "Itigil ang pagpili",
@@ -210,6 +211,7 @@
 	"mediafiles.state.betterCopy": "Mas magandang kopya",
 	"mediafiles.state.notKeptQ": "Hindi pinananatili · {q}",
 	"mediafiles.state.notKept": "Hindi pinananatili",
+	"mediafiles.state.forLater": "Para mamaya",
 	"mediafiles.state.keptInPart": "Bahagyang pinapanatili",
 	"mediafiles.state.inLibraryQ": "Nasa library · {q}",
 	"mediafiles.state.inLibrary": "Nasa library",
@@ -768,5 +770,6 @@
 	"mediafiles.bulk.relinkGo": "I-relink ang {n}",
 	"mediafiles.bulk.relinkDone": "Na-relink: {n}",
 	"mediafiles.bulk.relinkFailed": "Hindi na-relink: {names}",
-	"mediafiles.bulk.relinkError": "Hindi ma-relink. Subukan ulit."
+	"mediafiles.bulk.relinkError": "Hindi ma-relink. Subukan ulit.",
+	"mediafiles.cleanup.plexLabel": "Lagyan sila ng label na Leaving soon sa Plex"
 }

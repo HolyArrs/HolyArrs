@@ -452,5 +452,8 @@
 	"accounts.appTokens.remove": "削除",
 	"accounts.appTokens.removeLabel": "{device} のアプリのサインインを削除",
 	"accounts.appTokens.removed": "{device} をサインアウトしました",
-	"accounts.appTokens.failed": "アプリのサインインを削除できませんでした"
+	"accounts.appTokens.failed": "アプリのサインインを削除できませんでした",
+	"accounts.account.favourites": "{server} のお気に入り",
+	"accounts.account.favouriteAdd": "リクエストしたものをお気に入りにする",
+	"accounts.account.favouriteAddHint": "届いたら登録します。リクエストを削除すると外されます。"
 }

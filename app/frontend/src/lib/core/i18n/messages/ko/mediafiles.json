@@ -77,6 +77,7 @@
 	"mediafiles.select.musicApply": "음악 기본값 사용",
 	"mediafiles.select.musicApplyWant": "음악 기본값을 사용하고 이로 인해 추가되는 앨범을 원함으로 설정",
 	"mediafiles.select.searchNow": "지금 검색",
+	"mediafiles.select.downloadNow": "지금 다운로드 ({n})",
 	"mediafiles.select.findCopy": "다른 사본 찾기",
 	"mediafiles.select.remove": "제거",
 	"mediafiles.select.stop": "선택 종료",
@@ -210,6 +211,7 @@
 	"mediafiles.state.betterCopy": "더 좋은 사본",
 	"mediafiles.state.notKeptQ": "유지 안 함 · {q}",
 	"mediafiles.state.notKept": "유지 안 함",
+	"mediafiles.state.forLater": "나중에",
 	"mediafiles.state.keptInPart": "일부 유지",
 	"mediafiles.state.inLibraryQ": "라이브러리에 있음 · {q}",
 	"mediafiles.state.inLibrary": "라이브러리에 있음",
@@ -768,5 +770,6 @@
 	"mediafiles.bulk.relinkGo": "{n}개 다시 연결",
 	"mediafiles.bulk.relinkDone": "다시 연결됨: {n}개",
 	"mediafiles.bulk.relinkFailed": "다시 연결 안 됨: {names}",
-	"mediafiles.bulk.relinkError": "다시 연결하지 못했습니다. 다시 시도하세요."
+	"mediafiles.bulk.relinkError": "다시 연결하지 못했습니다. 다시 시도하세요.",
+	"mediafiles.cleanup.plexLabel": "Plex에 Leaving soon 라벨 붙이기"
 }

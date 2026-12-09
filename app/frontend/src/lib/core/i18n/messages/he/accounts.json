@@ -452,5 +452,8 @@
 	"accounts.appTokens.remove": "הסרה",
 	"accounts.appTokens.removeLabel": "הסרת ההתחברות של האפליקציה ב-{device}",
 	"accounts.appTokens.removed": "{device} התנתק",
-	"accounts.appTokens.failed": "לא ניתן להסיר את התחברות האפליקציה"
+	"accounts.appTokens.failed": "לא ניתן להסיר את התחברות האפליקציה",
+	"accounts.account.favourites": "מועדפים ב-{server}",
+	"accounts.account.favouriteAdd": "לסמן כמועדף את מה שאני מבקש",
+	"accounts.account.favouriteAddHint": "כשהוא מגיע. הסימון מוסר אם הבקשה נמחקת."
 }

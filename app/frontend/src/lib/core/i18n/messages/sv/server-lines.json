@@ -2532,5 +2532,7 @@
 	"server.migrate.new-movies-wish-for-these-languages": "nya filmer önskar de här språken",
 	"server.migrate.new-shows-wish-for-these-languages": "nya serier önskar de här språken",
 	"server.migrate.the-default-languages-for-shows-are": "standardspråken för serier är tillbaka som de var",
-	"server.discover.send-an-api-key-with-the": "skicka en API-nyckel med omfånget {scopemetrics}"
+	"server.discover.send-an-api-key-with-the": "skicka en API-nyckel med omfånget {scopemetrics}",
+	"server.requests.the-owner-has-not-turned-on-favourites": "ägaren har inte slagit på favoriter under Förfrågningsregler",
+	"server.requests.link-your-jellyfin-or-emby-account": "länka ditt Jellyfin- eller Emby-konto först"
 }

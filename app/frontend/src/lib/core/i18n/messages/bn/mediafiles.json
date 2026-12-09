@@ -77,6 +77,7 @@
 	"mediafiles.select.musicApply": "মিউজিক ডিফল্ট ব্যবহার করুন",
 	"mediafiles.select.musicApplyWant": "মিউজিক ডিফল্ট ব্যবহার করুন এবং এতে যোগ হওয়া অ্যালবামগুলো চান",
 	"mediafiles.select.searchNow": "এখনই খুঁজুন",
+	"mediafiles.select.downloadNow": "এখনই ডাউনলোড ({n})",
 	"mediafiles.select.findCopy": "আরেকটি কপি খুঁজুন",
 	"mediafiles.select.remove": "সরান",
 	"mediafiles.select.stop": "বাছা বন্ধ করুন",
@@ -210,6 +211,7 @@
 	"mediafiles.state.betterCopy": "ভালো কপি",
 	"mediafiles.state.notKeptQ": "রাখা হয়নি · {q}",
 	"mediafiles.state.notKept": "রাখা হয়নি",
+	"mediafiles.state.forLater": "পরের জন্য",
 	"mediafiles.state.keptInPart": "আংশিক রাখা",
 	"mediafiles.state.inLibraryQ": "লাইব্রেরিতে · {q}",
 	"mediafiles.state.inLibrary": "লাইব্রেরিতে",
@@ -768,5 +770,6 @@
 	"mediafiles.bulk.relinkGo": "{n} আবার যুক্ত করুন",
 	"mediafiles.bulk.relinkDone": "আবার যুক্ত হয়েছে: {n}",
 	"mediafiles.bulk.relinkFailed": "আবার যুক্ত হয়নি: {names}",
-	"mediafiles.bulk.relinkError": "আবার যুক্ত করা গেল না। আবার চেষ্টা করুন।"
+	"mediafiles.bulk.relinkError": "আবার যুক্ত করা গেল না। আবার চেষ্টা করুন।",
+	"mediafiles.cleanup.plexLabel": "Plex-এ এগুলোতে Leaving soon লেবেল দিন"
 }

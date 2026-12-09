@@ -77,6 +77,7 @@
 	"mediafiles.select.musicApply": "Použiť predvolené pre hudbu",
 	"mediafiles.select.musicApplyWant": "Použiť predvolené pre hudbu a chcieť albumy, ktoré tým pribudnú",
 	"mediafiles.select.searchNow": "Hľadať teraz",
+	"mediafiles.select.downloadNow": "Stiahnuť teraz ({n})",
 	"mediafiles.select.findCopy": "Nájsť ďalšiu kópiu",
 	"mediafiles.select.remove": "Odstrániť",
 	"mediafiles.select.stop": "Ukončiť výber",
@@ -210,6 +211,7 @@
 	"mediafiles.state.betterCopy": "Lepšia kópia",
 	"mediafiles.state.notKeptQ": "Neudržiava sa · {q}",
 	"mediafiles.state.notKept": "Neudržiava sa",
+	"mediafiles.state.forLater": "Na neskôr",
 	"mediafiles.state.keptInPart": "Udržiavané čiastočne",
 	"mediafiles.state.inLibraryQ": "V knižnici · {q}",
 	"mediafiles.state.inLibrary": "V knižnici",
@@ -768,5 +770,6 @@
 	"mediafiles.bulk.relinkGo": "Znova prepojiť {n}",
 	"mediafiles.bulk.relinkDone": "Znova prepojené: {n}",
 	"mediafiles.bulk.relinkFailed": "Neprepojené: {names}",
-	"mediafiles.bulk.relinkError": "Znova prepojiť sa nepodarilo. Skúste to znova."
+	"mediafiles.bulk.relinkError": "Znova prepojiť sa nepodarilo. Skúste to znova.",
+	"mediafiles.cleanup.plexLabel": "Dať im v Plexe štítok Leaving soon"
 }

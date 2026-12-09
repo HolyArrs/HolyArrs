@@ -77,6 +77,7 @@
 	"mediafiles.select.musicApply": "Pakai bawaan Musik",
 	"mediafiles.select.musicApplyWant": "Pakai bawaan Musik dan inginkan album yang ditambahkannya",
 	"mediafiles.select.searchNow": "Cari sekarang",
+	"mediafiles.select.downloadNow": "Unduh sekarang ({n})",
 	"mediafiles.select.findCopy": "Cari salinan lain",
 	"mediafiles.select.remove": "Keluarkan",
 	"mediafiles.select.stop": "Berhenti memilih",
@@ -210,6 +211,7 @@
 	"mediafiles.state.betterCopy": "Salinan lebih baik",
 	"mediafiles.state.notKeptQ": "Tidak disimpan · {q}",
 	"mediafiles.state.notKept": "Tidak disimpan",
+	"mediafiles.state.forLater": "Untuk nanti",
 	"mediafiles.state.keptInPart": "Dijaga sebagian",
 	"mediafiles.state.inLibraryQ": "Di pustaka · {q}",
 	"mediafiles.state.inLibrary": "Di pustaka",
@@ -768,5 +770,6 @@
 	"mediafiles.bulk.relinkGo": "Tautkan ulang {n}",
 	"mediafiles.bulk.relinkDone": "Ditautkan ulang: {n}",
 	"mediafiles.bulk.relinkFailed": "Tidak ditautkan ulang: {names}",
-	"mediafiles.bulk.relinkError": "Gagal menautkan ulang. Coba lagi."
+	"mediafiles.bulk.relinkError": "Gagal menautkan ulang. Coba lagi.",
+	"mediafiles.cleanup.plexLabel": "Pasang label Leaving soon di Plex"
 }

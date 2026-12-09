@@ -77,6 +77,7 @@
 	"mediafiles.select.musicApply": "Guna lalai muzik",
 	"mediafiles.select.musicApplyWant": "Guna lalai muzik dan mahukan album yang ditambahnya",
 	"mediafiles.select.searchNow": "Cari sekarang",
+	"mediafiles.select.downloadNow": "Muat turun sekarang ({n})",
 	"mediafiles.select.findCopy": "Cari salinan lain",
 	"mediafiles.select.remove": "Buang",
 	"mediafiles.select.stop": "Berhenti memilih",
@@ -210,6 +211,7 @@
 	"mediafiles.state.betterCopy": "Salinan lebih baik",
 	"mediafiles.state.notKeptQ": "Tidak dikekalkan · {q}",
 	"mediafiles.state.notKept": "Tidak dikekalkan",
+	"mediafiles.state.forLater": "Untuk kemudian",
 	"mediafiles.state.keptInPart": "Disimpan sebahagian",
 	"mediafiles.state.inLibraryQ": "Dalam pustaka · {q}",
 	"mediafiles.state.inLibrary": "Dalam pustaka",
@@ -768,5 +770,6 @@
 	"mediafiles.bulk.relinkGo": "Paut semula {n}",
 	"mediafiles.bulk.relinkDone": "Dipaut semula: {n}",
 	"mediafiles.bulk.relinkFailed": "Tidak dipaut semula: {names}",
-	"mediafiles.bulk.relinkError": "Tidak dapat memaut semula. Cuba lagi."
+	"mediafiles.bulk.relinkError": "Tidak dapat memaut semula. Cuba lagi.",
+	"mediafiles.cleanup.plexLabel": "Letak label Leaving soon dalam Plex"
 }

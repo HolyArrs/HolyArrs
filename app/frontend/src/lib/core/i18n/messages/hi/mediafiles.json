@@ -77,6 +77,7 @@
 	"mediafiles.select.musicApply": "संगीत डिफ़ॉल्ट इस्तेमाल करें",
 	"mediafiles.select.musicApplyWant": "संगीत डिफ़ॉल्ट इस्तेमाल करें और इससे जुड़ने वाले एल्बम चाहें",
 	"mediafiles.select.searchNow": "अभी खोजें",
+	"mediafiles.select.downloadNow": "अभी डाउनलोड करें ({n})",
 	"mediafiles.select.findCopy": "दूसरी कॉपी खोजें",
 	"mediafiles.select.remove": "हटाएं",
 	"mediafiles.select.stop": "चुनना बंद करें",
@@ -210,6 +211,7 @@
 	"mediafiles.state.betterCopy": "बेहतर कॉपी",
 	"mediafiles.state.notKeptQ": "अप-टू-डेट नहीं · {q}",
 	"mediafiles.state.notKept": "अप-टू-डेट नहीं",
+	"mediafiles.state.forLater": "बाद के लिए",
 	"mediafiles.state.keptInPart": "आंशिक रूप से रखा गया",
 	"mediafiles.state.inLibraryQ": "लाइब्रेरी में · {q}",
 	"mediafiles.state.inLibrary": "लाइब्रेरी में",
@@ -768,5 +770,6 @@
 	"mediafiles.bulk.relinkGo": "{n} फिर से जोड़ें",
 	"mediafiles.bulk.relinkDone": "फिर से जोड़े गए: {n}",
 	"mediafiles.bulk.relinkFailed": "फिर से नहीं जुड़े: {names}",
-	"mediafiles.bulk.relinkError": "फिर से नहीं जोड़ सके। दोबारा कोशिश करें।"
+	"mediafiles.bulk.relinkError": "फिर से नहीं जोड़ सके। दोबारा कोशिश करें।",
+	"mediafiles.cleanup.plexLabel": "Plex में उन पर Leaving soon लेबल लगाएँ"
 }

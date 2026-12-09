@@ -77,6 +77,7 @@
 	"mediafiles.select.musicApply": "Fes servir els valors per defecte de música",
 	"mediafiles.select.musicApplyWant": "Fes servir els valors per defecte de música i vol els àlbums que això afegeix",
 	"mediafiles.select.searchNow": "Cerca ara",
+	"mediafiles.select.downloadNow": "Baixa ara ({n})",
 	"mediafiles.select.findCopy": "Troba una altra còpia",
 	"mediafiles.select.remove": "Elimina",
 	"mediafiles.select.stop": "Deixa de seleccionar",
@@ -210,6 +211,7 @@
 	"mediafiles.state.betterCopy": "Còpia millor",
 	"mediafiles.state.notKeptQ": "No es manté · {q}",
 	"mediafiles.state.notKept": "No es manté",
+	"mediafiles.state.forLater": "Per a més tard",
 	"mediafiles.state.keptInPart": "Mantingut en part",
 	"mediafiles.state.inLibraryQ": "A la biblioteca · {q}",
 	"mediafiles.state.inLibrary": "A la biblioteca",
@@ -768,5 +770,6 @@
 	"mediafiles.bulk.relinkGo": "Torna a enllaçar {n}",
 	"mediafiles.bulk.relinkDone": "Enllaçats de nou: {n}",
 	"mediafiles.bulk.relinkFailed": "No enllaçats de nou: {names}",
-	"mediafiles.bulk.relinkError": "No s'ha pogut tornar a enllaçar. Torna-ho a provar."
+	"mediafiles.bulk.relinkError": "No s'ha pogut tornar a enllaçar. Torna-ho a provar.",
+	"mediafiles.cleanup.plexLabel": "Posa l'etiqueta Leaving soon a Plex"
 }

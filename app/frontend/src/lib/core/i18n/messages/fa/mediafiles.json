@@ -77,6 +77,7 @@
 	"mediafiles.select.musicApply": "استفاده از پیش‌فرض‌های موسیقی",
 	"mediafiles.select.musicApplyWant": "استفاده از پیش‌فرض‌های موسیقی و خواستن آلبوم‌هایی که این اضافه می‌کند",
 	"mediafiles.select.searchNow": "جستجو",
+	"mediafiles.select.downloadNow": "اکنون دانلود کن ({n})",
 	"mediafiles.select.findCopy": "یافتن کپی دیگر",
 	"mediafiles.select.remove": "حذف",
 	"mediafiles.select.stop": "توقف انتخاب",
@@ -210,6 +211,7 @@
 	"mediafiles.state.betterCopy": "نسخه بهتر",
 	"mediafiles.state.notKeptQ": "نگه داشته نمی‌شود · {q}",
 	"mediafiles.state.notKept": "نگه داشته نمی‌شود",
+	"mediafiles.state.forLater": "برای بعد",
 	"mediafiles.state.keptInPart": "تا حدی نگه‌داری می‌شود",
 	"mediafiles.state.inLibraryQ": "در کتابخانه · {q}",
 	"mediafiles.state.inLibrary": "در کتابخانه",
@@ -768,5 +770,6 @@
 	"mediafiles.bulk.relinkGo": "پیوند دوبارهٔ {n}",
 	"mediafiles.bulk.relinkDone": "دوباره پیوند خورد: {n}",
 	"mediafiles.bulk.relinkFailed": "دوباره پیوند نخورد: {names}",
-	"mediafiles.bulk.relinkError": "پیوند دوباره انجام نشد. دوباره تلاش کنید."
+	"mediafiles.bulk.relinkError": "پیوند دوباره انجام نشد. دوباره تلاش کنید.",
+	"mediafiles.cleanup.plexLabel": "برچسب Leaving soon در Plex روی آن‌ها بگذار"
 }

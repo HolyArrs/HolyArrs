@@ -77,6 +77,7 @@
 	"mediafiles.select.musicApply": "Use the music defaults",
 	"mediafiles.select.musicApplyWant": "Use the music defaults and want the albums this adds",
 	"mediafiles.select.searchNow": "Search now",
+	"mediafiles.select.downloadNow": "Download now ({n})",
 	"mediafiles.select.findCopy": "Find another copy",
 	"mediafiles.select.remove": "Remove",
 	"mediafiles.select.stop": "Stop selecting",
@@ -210,6 +211,7 @@
 	"mediafiles.state.betterCopy": "Better copy",
 	"mediafiles.state.notKeptQ": "Not kept · {q}",
 	"mediafiles.state.notKept": "Not kept",
+	"mediafiles.state.forLater": "For later",
 	"mediafiles.state.keptInPart": "Kept in part",
 	"mediafiles.state.inLibraryQ": "In library · {q}",
 	"mediafiles.state.inLibrary": "In library",
@@ -768,5 +770,6 @@
 	"mediafiles.bulk.relinkGo": "Relink {n}",
 	"mediafiles.bulk.relinkDone": "Relinked: {n}",
 	"mediafiles.bulk.relinkFailed": "Not relinked: {names}",
-	"mediafiles.bulk.relinkError": "Couldn't relink. Try again."
+	"mediafiles.bulk.relinkError": "Couldn't relink. Try again.",
+	"mediafiles.cleanup.plexLabel": "Put a Leaving soon label on them in Plex"
 }

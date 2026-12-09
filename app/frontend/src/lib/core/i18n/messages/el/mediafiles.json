@@ -77,6 +77,7 @@
 	"mediafiles.select.musicApply": "Χρήση των προεπιλογών μουσικής",
 	"mediafiles.select.musicApplyWant": "Χρήση των προεπιλογών μουσικής και επιθυμία για τα άλμπουμ που προσθέτει",
 	"mediafiles.select.searchNow": "Αναζήτηση τώρα",
+	"mediafiles.select.downloadNow": "Λήψη τώρα ({n})",
 	"mediafiles.select.findCopy": "Εύρεση άλλου αντιγράφου",
 	"mediafiles.select.remove": "Αφαίρεση",
 	"mediafiles.select.stop": "Τέλος επιλογής",
@@ -210,6 +211,7 @@
 	"mediafiles.state.betterCopy": "Καλύτερο αντίγραφο",
 	"mediafiles.state.notKeptQ": "Δεν διατηρείται · {q}",
 	"mediafiles.state.notKept": "Δεν διατηρείται",
+	"mediafiles.state.forLater": "Για αργότερα",
 	"mediafiles.state.keptInPart": "Διατηρείται εν μέρει",
 	"mediafiles.state.inLibraryQ": "Στη βιβλιοθήκη · {q}",
 	"mediafiles.state.inLibrary": "Στη βιβλιοθήκη",
@@ -768,5 +770,6 @@
 	"mediafiles.bulk.relinkGo": "Επανασύνδεση {n}",
 	"mediafiles.bulk.relinkDone": "Επανασυνδέθηκαν: {n}",
 	"mediafiles.bulk.relinkFailed": "Δεν επανασυνδέθηκαν: {names}",
-	"mediafiles.bulk.relinkError": "Η επανασύνδεση απέτυχε. Δοκιμάστε ξανά."
+	"mediafiles.bulk.relinkError": "Η επανασύνδεση απέτυχε. Δοκιμάστε ξανά.",
+	"mediafiles.cleanup.plexLabel": "Βάλε την ετικέτα Leaving soon στο Plex"
 }

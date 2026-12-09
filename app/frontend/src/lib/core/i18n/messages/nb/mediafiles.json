@@ -77,6 +77,7 @@
 	"mediafiles.select.musicApply": "Bruk musikkstandardene",
 	"mediafiles.select.musicApplyWant": "Bruk musikkstandardene og ønsk albumene dette legger til",
 	"mediafiles.select.searchNow": "Søk nå",
+	"mediafiles.select.downloadNow": "Last ned nå ({n})",
 	"mediafiles.select.findCopy": "Finn en annen kopi",
 	"mediafiles.select.remove": "Fjern",
 	"mediafiles.select.stop": "Slutt å velge",
@@ -210,6 +211,7 @@
 	"mediafiles.state.betterCopy": "Bedre kopi",
 	"mediafiles.state.notKeptQ": "Ikke beholdt · {q}",
 	"mediafiles.state.notKept": "Ikke beholdt",
+	"mediafiles.state.forLater": "For senere",
 	"mediafiles.state.keptInPart": "Holdes delvis",
 	"mediafiles.state.inLibraryQ": "I biblioteket · {q}",
 	"mediafiles.state.inLibrary": "I biblioteket",
@@ -768,5 +770,6 @@
 	"mediafiles.bulk.relinkGo": "Koble til {n} på nytt",
 	"mediafiles.bulk.relinkDone": "Koblet til på nytt: {n}",
 	"mediafiles.bulk.relinkFailed": "Ikke koblet til på nytt: {names}",
-	"mediafiles.bulk.relinkError": "Kunne ikke koble til på nytt. Prøv igjen."
+	"mediafiles.bulk.relinkError": "Kunne ikke koble til på nytt. Prøv igjen.",
+	"mediafiles.cleanup.plexLabel": "Sett etiketten Leaving soon på dem i Plex"
 }

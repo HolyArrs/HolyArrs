@@ -77,6 +77,7 @@
 	"mediafiles.select.musicApply": "Utiliser les valeurs par défaut de la musique",
 	"mediafiles.select.musicApplyWant": "Utiliser les valeurs par défaut de la musique et vouloir les albums ajoutés",
 	"mediafiles.select.searchNow": "Chercher maintenant",
+	"mediafiles.select.downloadNow": "Télécharger maintenant ({n})",
 	"mediafiles.select.findCopy": "Chercher une autre copie",
 	"mediafiles.select.remove": "Retirer",
 	"mediafiles.select.stop": "Arrêter la sélection",
@@ -210,6 +211,7 @@
 	"mediafiles.state.betterCopy": "Meilleure copie",
 	"mediafiles.state.notKeptQ": "Non tenu à jour · {q}",
 	"mediafiles.state.notKept": "Non tenu à jour",
+	"mediafiles.state.forLater": "Pour plus tard",
 	"mediafiles.state.keptInPart": "Suivi en partie",
 	"mediafiles.state.inLibraryQ": "Dans la bibliothèque · {q}",
 	"mediafiles.state.inLibrary": "Dans la bibliothèque",
@@ -768,5 +770,6 @@
 	"mediafiles.bulk.relinkGo": "Relier {n}",
 	"mediafiles.bulk.relinkDone": "Reliés : {n}",
 	"mediafiles.bulk.relinkFailed": "Non reliés : {names}",
-	"mediafiles.bulk.relinkError": "Impossible de relier. Réessayez."
+	"mediafiles.bulk.relinkError": "Impossible de relier. Réessayez.",
+	"mediafiles.cleanup.plexLabel": "Mettre le libellé Leaving soon dans Plex"
 }

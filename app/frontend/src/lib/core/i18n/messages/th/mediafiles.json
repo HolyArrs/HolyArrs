@@ -77,6 +77,7 @@
 	"mediafiles.select.musicApply": "ใช้ค่าเริ่มต้นเพลง",
 	"mediafiles.select.musicApplyWant": "ใช้ค่าเริ่มต้นเพลงและต้องการอัลบั้มที่เพิ่มเข้ามา",
 	"mediafiles.select.searchNow": "ค้นหาเลย",
+	"mediafiles.select.downloadNow": "ดาวน์โหลดเลย ({n})",
 	"mediafiles.select.findCopy": "หาสำเนาอื่น",
 	"mediafiles.select.remove": "ลบ",
 	"mediafiles.select.stop": "หยุดเลือก",
@@ -210,6 +211,7 @@
 	"mediafiles.state.betterCopy": "สำเนาที่ดีกว่า",
 	"mediafiles.state.notKeptQ": "ไม่ได้เก็บไว้ · {q}",
 	"mediafiles.state.notKept": "ไม่ได้เก็บไว้",
+	"mediafiles.state.forLater": "ไว้ทีหลัง",
 	"mediafiles.state.keptInPart": "เก็บไว้บางส่วน",
 	"mediafiles.state.inLibraryQ": "อยู่ในไลบรารี · {q}",
 	"mediafiles.state.inLibrary": "อยู่ในไลบรารี",
@@ -768,5 +770,6 @@
 	"mediafiles.bulk.relinkGo": "เชื่อมใหม่ {n}",
 	"mediafiles.bulk.relinkDone": "เชื่อมใหม่แล้ว: {n}",
 	"mediafiles.bulk.relinkFailed": "เชื่อมใหม่ไม่ได้: {names}",
-	"mediafiles.bulk.relinkError": "เชื่อมใหม่ไม่สำเร็จ ลองอีกครั้ง"
+	"mediafiles.bulk.relinkError": "เชื่อมใหม่ไม่สำเร็จ ลองอีกครั้ง",
+	"mediafiles.cleanup.plexLabel": "ติดป้าย Leaving soon ใน Plex"
 }

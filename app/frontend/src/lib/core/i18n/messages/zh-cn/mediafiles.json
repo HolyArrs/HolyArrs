@@ -77,6 +77,7 @@
 	"mediafiles.select.musicApply": "使用音乐默认设置",
 	"mediafiles.select.musicApplyWant": "使用音乐默认设置，并想要由此新增的专辑",
 	"mediafiles.select.searchNow": "立即搜索",
+	"mediafiles.select.downloadNow": "立即下载 ({n})",
 	"mediafiles.select.findCopy": "找另一个副本",
 	"mediafiles.select.remove": "移除",
 	"mediafiles.select.stop": "退出选择",
@@ -210,6 +211,7 @@
 	"mediafiles.state.betterCopy": "更好的副本",
 	"mediafiles.state.notKeptQ": "未追踪 · {q}",
 	"mediafiles.state.notKept": "未追踪",
+	"mediafiles.state.forLater": "稍后",
 	"mediafiles.state.keptInPart": "部分保留",
 	"mediafiles.state.inLibraryQ": "在媒体库中 · {q}",
 	"mediafiles.state.inLibrary": "在媒体库中",
@@ -768,5 +770,6 @@
 	"mediafiles.bulk.relinkGo": "重新关联 {n} 个",
 	"mediafiles.bulk.relinkDone": "已重新关联：{n}",
 	"mediafiles.bulk.relinkFailed": "未重新关联：{names}",
-	"mediafiles.bulk.relinkError": "无法重新关联，请重试。"
+	"mediafiles.bulk.relinkError": "无法重新关联，请重试。",
+	"mediafiles.cleanup.plexLabel": "在 Plex 中加上 Leaving soon 标签"
 }

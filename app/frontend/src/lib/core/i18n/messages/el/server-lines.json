@@ -2532,5 +2532,7 @@
 	"server.migrate.new-movies-wish-for-these-languages": "οι νέες ταινίες επιθυμούν αυτές τις γλώσσες",
 	"server.migrate.new-shows-wish-for-these-languages": "οι νέες σειρές επιθυμούν αυτές τις γλώσσες",
 	"server.migrate.the-default-languages-for-shows-are": "οι προεπιλεγμένες γλώσσες για σειρές επέστρεψαν όπως ήταν",
-	"server.discover.send-an-api-key-with-the": "στείλτε ένα κλειδί API με το εύρος {scopemetrics}"
+	"server.discover.send-an-api-key-with-the": "στείλτε ένα κλειδί API με το εύρος {scopemetrics}",
+	"server.requests.the-owner-has-not-turned-on-favourites": "ο ιδιοκτήτης δεν έχει ενεργοποιήσει τα αγαπημένα στους Κανόνες αιτημάτων",
+	"server.requests.link-your-jellyfin-or-emby-account": "συνδέστε πρώτα τον λογαριασμό σας Jellyfin ή Emby"
 }

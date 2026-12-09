@@ -253,6 +253,8 @@
 	"requests.add.followHint": "Hiện nó trên lịch của tôi.",
 	"requests.add.cancel": "Hủy",
 	"requests.add.submit": "Thêm vào Thư viện",
+	"requests.add.laterHint": "Thêm vào Thư viện mà không tải xuống. Chọn Tải xuống ngay khi có chỗ trống.",
+	"requests.add.later": "Thêm để sau",
 	"requests.add.submitChoose": "Thêm và chọn bản phát hành",
 	"requests.addArtist.albums": "Các album cần giữ cập nhật",
 	"requests.addArtist.newAlbums": "Album mới",

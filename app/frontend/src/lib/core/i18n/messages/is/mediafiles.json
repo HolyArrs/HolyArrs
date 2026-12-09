@@ -12,6 +12,8 @@
 	"mediafiles.missing.count": "{n} vantar",
 	"mediafiles.sortFilter.onlyMissing": "Aðeins myndir sem vantar",
 	"mediafiles.sortFilter.showMissing": "Sýna myndir sem vantar",
+	"mediafiles.select.downloadNow": "Sækja núna ({n})",
+	"mediafiles.state.forLater": "Til síðari",
   "mediafiles.columns.moved": "{label} fært á sæti {place} af {total}",
   "mediafiles.columns.title": "Dálkar",
   "mediafiles.columns.hiddenAtWidth": "Sést ekki í þessari breidd. Dragðu hann ofar til að sýna hann",
@@ -768,5 +770,6 @@
 	"mediafiles.bulk.relinkGo": "Tengja {n} aftur",
 	"mediafiles.bulk.relinkDone": "Tengt aftur: {n}",
 	"mediafiles.bulk.relinkFailed": "Ekki tengt aftur: {names}",
-	"mediafiles.bulk.relinkError": "Ekki tókst að tengja aftur. Reyndu aftur."
+	"mediafiles.bulk.relinkError": "Ekki tókst að tengja aftur. Reyndu aftur.",
+	"mediafiles.cleanup.plexLabel": "Setja merkið Leaving soon á þá í Plex"
 }

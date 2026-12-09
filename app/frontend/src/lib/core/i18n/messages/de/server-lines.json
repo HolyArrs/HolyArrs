@@ -2532,5 +2532,7 @@
 	"server.migrate.new-movies-wish-for-these-languages": "neue Filme wünschen sich diese Sprachen",
 	"server.migrate.new-shows-wish-for-these-languages": "neue Serien wünschen sich diese Sprachen",
 	"server.migrate.the-default-languages-for-shows-are": "die Standardsprachen für Serien sind wieder wie vorher",
-	"server.discover.send-an-api-key-with-the": "sende einen API-Schlüssel mit dem Bereich {scopemetrics}"
+	"server.discover.send-an-api-key-with-the": "sende einen API-Schlüssel mit dem Bereich {scopemetrics}",
+	"server.requests.the-owner-has-not-turned-on-favourites": "der Besitzer hat Favoriten in den Anfrageregeln nicht eingeschaltet",
+	"server.requests.link-your-jellyfin-or-emby-account": "verknüpfe zuerst dein Jellyfin- oder Emby-Konto"
 }

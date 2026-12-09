@@ -77,6 +77,7 @@
 	"mediafiles.select.musicApply": "Kasuta muusika vaikeväärtusi",
 	"mediafiles.select.musicApplyWant": "Kasuta muusika vaikeväärtusi ja soovi albumeid, mis sellega lisanduvad",
 	"mediafiles.select.searchNow": "Otsi nüüd",
+	"mediafiles.select.downloadNow": "Laadi kohe alla ({n})",
 	"mediafiles.select.findCopy": "Leia teine koopia",
 	"mediafiles.select.remove": "Eemalda",
 	"mediafiles.select.stop": "Lõpeta valimine",
@@ -210,6 +211,7 @@
 	"mediafiles.state.betterCopy": "Parem koopia",
 	"mediafiles.state.notKeptQ": "Ei hoita · {q}",
 	"mediafiles.state.notKept": "Ei hoita",
+	"mediafiles.state.forLater": "Hilisemaks",
 	"mediafiles.state.keptInPart": "Osaliselt hoitud",
 	"mediafiles.state.inLibraryQ": "Meediakogus · {q}",
 	"mediafiles.state.inLibrary": "Meediakogus",
@@ -768,5 +770,6 @@
 	"mediafiles.bulk.relinkGo": "Seo {n} uuesti",
 	"mediafiles.bulk.relinkDone": "Uuesti seotud: {n}",
 	"mediafiles.bulk.relinkFailed": "Uuesti sidumata: {names}",
-	"mediafiles.bulk.relinkError": "Uuesti sidumine ebaõnnestus. Proovi uuesti."
+	"mediafiles.bulk.relinkError": "Uuesti sidumine ebaõnnestus. Proovi uuesti.",
+	"mediafiles.cleanup.plexLabel": "Pane neile Plexis silt Leaving soon"
 }

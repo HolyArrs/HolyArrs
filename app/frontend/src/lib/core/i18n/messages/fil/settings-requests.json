@@ -83,5 +83,9 @@
 	"settings.requests.cleanupOn": "Nasa {service} · {size}",
 	"settings.requests.cleanupRemove": "Tanggalin",
 	"settings.requests.plexAdd": "Idagdag ang mga ni-request na title sa mga Plex watchlist",
-	"settings.requests.plexAddHint": "Bawat tao ang mag-o-on nito para sa sarili sa Ang account ko. Hindi kailanman tinatanggal ang title na sila mismo ang nagdagdag."
+	"settings.requests.plexAddHint": "Bawat tao ang mag-o-on nito para sa sarili sa Ang account ko. Hindi kailanman tinatanggal ang title na sila mismo ang nagdagdag.",
+	"settings.requests.favourites": "Mga paborito sa Jellyfin at Emby",
+	"settings.requests.favouritesDesc": "Wala silang watchlist, kaya minamarkahan ang title pagdating nito.",
+	"settings.requests.favouritesOn": "Markahan bilang paborito ang mga ni-request na title",
+	"settings.requests.favouritesOnHint": "Bawat tao ang mag-o-on nito para sa sarili sa Ang account ko. Hindi kailanman tinatanggal ang paboritong sila mismo ang nagmarka."
 }

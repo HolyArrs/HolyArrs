@@ -452,5 +452,8 @@
 	"accounts.appTokens.remove": "Вилучити",
 	"accounts.appTokens.removeLabel": "Вилучити вхід застосунку на {device}",
 	"accounts.appTokens.removed": "{device}: вихід виконано",
-	"accounts.appTokens.failed": "Не вдалося вилучити вхід застосунку"
+	"accounts.appTokens.failed": "Не вдалося вилучити вхід застосунку",
+	"accounts.account.favourites": "Вибране в {server}",
+	"accounts.account.favouriteAdd": "Додавати те, що я запитую, до вибраного",
+	"accounts.account.favouriteAddHint": "Коли з'явиться. Прибирається, якщо запит видалено."
 }

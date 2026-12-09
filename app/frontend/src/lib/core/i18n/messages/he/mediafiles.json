@@ -77,6 +77,7 @@
 	"mediafiles.select.musicApply": "להשתמש בברירות המחדל למוזיקה",
 	"mediafiles.select.musicApplyWant": "להשתמש בברירות המחדל למוזיקה ולרצות את האלבומים שזה מוסיף",
 	"mediafiles.select.searchNow": "חיפוש עכשיו",
+	"mediafiles.select.downloadNow": "הורד עכשיו ({n})",
 	"mediafiles.select.findCopy": "מציאת עותק אחר",
 	"mediafiles.select.remove": "הסרה",
 	"mediafiles.select.stop": "יציאה מבחירה",
@@ -210,6 +211,7 @@
 	"mediafiles.state.betterCopy": "עותק טוב יותר",
 	"mediafiles.state.notKeptQ": "לא נשמר · {q}",
 	"mediafiles.state.notKept": "לא נשמר",
+	"mediafiles.state.forLater": "למועד מאוחר",
 	"mediafiles.state.keptInPart": "נשמר חלקית",
 	"mediafiles.state.inLibraryQ": "בספרייה · {q}",
 	"mediafiles.state.inLibrary": "בספרייה",
@@ -768,5 +770,6 @@
 	"mediafiles.bulk.relinkGo": "קישור מחדש של {n}",
 	"mediafiles.bulk.relinkDone": "קושרו מחדש: {n}",
 	"mediafiles.bulk.relinkFailed": "לא קושרו מחדש: {names}",
-	"mediafiles.bulk.relinkError": "הקישור מחדש נכשל. נסו שוב."
+	"mediafiles.bulk.relinkError": "הקישור מחדש נכשל. נסו שוב.",
+	"mediafiles.cleanup.plexLabel": "לשים עליהם תווית Leaving soon ב-Plex"
 }

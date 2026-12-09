@@ -77,6 +77,7 @@
 	"mediafiles.select.musicApply": "Koristi zadane postavke glazbe",
 	"mediafiles.select.musicApplyWant": "Koristi zadane postavke glazbe i želi albume koje ovo dodaje",
 	"mediafiles.select.searchNow": "Traži sada",
+	"mediafiles.select.downloadNow": "Preuzmi sada ({n})",
 	"mediafiles.select.findCopy": "Pronađi drugu kopiju",
 	"mediafiles.select.remove": "Ukloni",
 	"mediafiles.select.stop": "Prestani odabirati",
@@ -210,6 +211,7 @@
 	"mediafiles.state.betterCopy": "Bolja kopija",
 	"mediafiles.state.notKeptQ": "Ne drži se · {q}",
 	"mediafiles.state.notKept": "Ne drži se",
+	"mediafiles.state.forLater": "Za kasnije",
 	"mediafiles.state.keptInPart": "Djelomično praćeno",
 	"mediafiles.state.inLibraryQ": "U biblioteci · {q}",
 	"mediafiles.state.inLibrary": "U biblioteci",
@@ -768,5 +770,6 @@
 	"mediafiles.bulk.relinkGo": "Ponovno poveži {n}",
 	"mediafiles.bulk.relinkDone": "Ponovno povezano: {n}",
 	"mediafiles.bulk.relinkFailed": "Nije ponovno povezano: {names}",
-	"mediafiles.bulk.relinkError": "Ponovno povezivanje nije uspjelo. Pokušajte ponovno."
+	"mediafiles.bulk.relinkError": "Ponovno povezivanje nije uspjelo. Pokušajte ponovno.",
+	"mediafiles.cleanup.plexLabel": "Stavi im u Plexu oznaku Leaving soon"
 }

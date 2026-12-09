@@ -257,6 +257,8 @@
 	"requests.add.followHint": "Prikaži v mojem koledarju.",
 	"requests.add.cancel": "Prekliči",
 	"requests.add.submit": "Dodaj v Knjižnico",
+	"requests.add.laterHint": "Doda v knjižnico brez prenosa. Ko boste imeli prostor, izberite Prenesi zdaj.",
+	"requests.add.later": "Dodaj za pozneje",
 	"requests.add.submitChoose": "Dodaj in izberi izdajo",
 	"requests.addArtist.albums": "Albumi za posodabljanje",
 	"requests.addArtist.newAlbums": "Novi albumi",

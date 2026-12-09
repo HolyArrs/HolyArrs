@@ -77,6 +77,7 @@
 	"mediafiles.select.musicApply": "Erabili musikaren lehenetsiak",
 	"mediafiles.select.musicApplyWant": "Erabili musikaren lehenetsiak eta nahi ditut honek gehitzen dituen albumak",
 	"mediafiles.select.searchNow": "Bilatu orain",
+	"mediafiles.select.downloadNow": "Deskargatu orain ({n})",
 	"mediafiles.select.findCopy": "Bilatu beste kopia bat",
 	"mediafiles.select.remove": "Kendu",
 	"mediafiles.select.stop": "Utzi hautatzeari",
@@ -210,6 +211,7 @@
 	"mediafiles.state.betterCopy": "Kopia hobea",
 	"mediafiles.state.notKeptQ": "Mantendu gabe · {q}",
 	"mediafiles.state.notKept": "Mantendu gabe",
+	"mediafiles.state.forLater": "Geroago",
 	"mediafiles.state.keptInPart": "Zati batean mantendua",
 	"mediafiles.state.inLibraryQ": "Liburutegian · {q}",
 	"mediafiles.state.inLibrary": "Liburutegian",
@@ -768,5 +770,6 @@
 	"mediafiles.bulk.relinkGo": "Lotu berriro {n}",
 	"mediafiles.bulk.relinkDone": "Berriro lotuta: {n}",
 	"mediafiles.bulk.relinkFailed": "Berriro lotu gabe: {names}",
-	"mediafiles.bulk.relinkError": "Ezin izan da berriro lotu. Saiatu berriro."
+	"mediafiles.bulk.relinkError": "Ezin izan da berriro lotu. Saiatu berriro.",
+	"mediafiles.cleanup.plexLabel": "Jarri Laster irtengo da etiketa Plex-en"
 }

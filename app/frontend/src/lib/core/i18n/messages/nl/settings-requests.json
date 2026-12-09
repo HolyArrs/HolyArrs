@@ -83,5 +83,9 @@
 	"settings.requests.cleanupOn": "Op {service} · {size}",
 	"settings.requests.cleanupRemove": "Verwijderen",
 	"settings.requests.plexAdd": "Aangevraagde titels toevoegen aan Plex-watchlists",
-	"settings.requests.plexAddHint": "Iedereen zet het voor zichzelf aan in Mijn account. Een titel die iemand zelf heeft toegevoegd, wordt nooit verwijderd."
+	"settings.requests.plexAddHint": "Iedereen zet het voor zichzelf aan in Mijn account. Een titel die iemand zelf heeft toegevoegd, wordt nooit verwijderd.",
+	"settings.requests.favourites": "Favorieten in Jellyfin en Emby",
+	"settings.requests.favouritesDesc": "Ze hebben geen watchlist, dus een titel wordt gemarkeerd zodra hij binnen is.",
+	"settings.requests.favouritesOn": "Aangevraagde titels als favoriet markeren",
+	"settings.requests.favouritesOnHint": "Iedereen zet het voor zichzelf aan in Mijn account. Een favoriet die iemand zelf heeft gemarkeerd, wordt nooit verwijderd."
 }

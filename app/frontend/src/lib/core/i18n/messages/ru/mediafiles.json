@@ -77,6 +77,7 @@
 	"mediafiles.select.musicApply": "Использовать настройки музыки по умолчанию",
 	"mediafiles.select.musicApplyWant": "Использовать настройки музыки по умолчанию и хотеть альбомы, которые это добавит",
 	"mediafiles.select.searchNow": "Искать сейчас",
+	"mediafiles.select.downloadNow": "Скачать сейчас ({n})",
 	"mediafiles.select.findCopy": "Найти ещё копию",
 	"mediafiles.select.remove": "Удалить",
 	"mediafiles.select.stop": "Закончить выбор",
@@ -210,6 +211,7 @@
 	"mediafiles.state.betterCopy": "Копия получше",
 	"mediafiles.state.notKeptQ": "Не отслеживается · {q}",
 	"mediafiles.state.notKept": "Не отслеживается",
+	"mediafiles.state.forLater": "На потом",
 	"mediafiles.state.keptInPart": "Поддерживается частично",
 	"mediafiles.state.inLibraryQ": "В Медиатеке · {q}",
 	"mediafiles.state.inLibrary": "В Медиатеке",
@@ -768,5 +770,6 @@
 	"mediafiles.bulk.relinkGo": "Перепривязать {n}",
 	"mediafiles.bulk.relinkDone": "Перепривязано: {n}",
 	"mediafiles.bulk.relinkFailed": "Не перепривязано: {names}",
-	"mediafiles.bulk.relinkError": "Не удалось перепривязать. Попробуйте ещё раз."
+	"mediafiles.bulk.relinkError": "Не удалось перепривязать. Попробуйте ещё раз.",
+	"mediafiles.cleanup.plexLabel": "Ставить в Plex метку Leaving soon"
 }

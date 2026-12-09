@@ -77,6 +77,7 @@
 	"mediafiles.select.musicApply": "Standards für Musik verwenden",
 	"mediafiles.select.musicApplyWant": "Standards für Musik verwenden und die Alben wünschen, die dadurch hinzukommen",
 	"mediafiles.select.searchNow": "Jetzt suchen",
+	"mediafiles.select.downloadNow": "Jetzt herunterladen ({n})",
 	"mediafiles.select.findCopy": "Weitere Kopie suchen",
 	"mediafiles.select.remove": "Entfernen",
 	"mediafiles.select.stop": "Auswahl beenden",
@@ -210,6 +211,7 @@
 	"mediafiles.state.betterCopy": "Bessere Kopie",
 	"mediafiles.state.notKeptQ": "Nicht gehalten · {q}",
 	"mediafiles.state.notKept": "Nicht gehalten",
+	"mediafiles.state.forLater": "Für später",
 	"mediafiles.state.keptInPart": "Teilweise gehalten",
 	"mediafiles.state.inLibraryQ": "In der Bibliothek · {q}",
 	"mediafiles.state.inLibrary": "In der Bibliothek",
@@ -768,5 +770,6 @@
 	"mediafiles.bulk.relinkGo": "{n} neu zuweisen",
 	"mediafiles.bulk.relinkDone": "Neu zugewiesen: {n}",
 	"mediafiles.bulk.relinkFailed": "Nicht neu zugewiesen: {names}",
-	"mediafiles.bulk.relinkError": "Neu zuweisen fehlgeschlagen. Versuch es noch einmal."
+	"mediafiles.bulk.relinkError": "Neu zuweisen fehlgeschlagen. Versuch es noch einmal.",
+	"mediafiles.cleanup.plexLabel": "In Plex das Label Leaving soon setzen"
 }
