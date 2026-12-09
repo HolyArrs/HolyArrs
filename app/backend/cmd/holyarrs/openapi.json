@@ -34842,6 +34842,60 @@
         "x-holyarrs-scope": "write"
       }
     },
+    "/api/v1/titles/delete": {
+      "post": {
+        "description": "Without apply (the default) answers the added-up plan of deleting the chosen titles; with apply it does it, same choices as deleting one title (delete_files, never_add). It finishes even if the caller disconnects.",
+        "operationId": "deleteTitles",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "apply": {
+                    "type": "boolean"
+                  },
+                  "delete_files": {
+                    "type": "boolean"
+                  },
+                  "ids": {
+                    "description": "Title ids.",
+                    "items": {
+                      "format": "int64",
+                      "type": "integer"
+                    },
+                    "type": "array"
+                  },
+                  "never_add": {
+                    "type": "boolean"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The plan, or what was done (apply true)."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Bad body, or no ids or links, or more than the limit."
+          }
+        },
+        "summary": "Delete several titles",
+        "x-holyarrs-part": "media",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "write"
+      }
+    },
     "/api/v1/titles/lookup": {
       "get": {
         "description": "Finds movies by name, tmdb:<id> or imdb:<tt id>, and says whether each is in the Library or on the Never-add list. For a Kid (a member with an age-rating limit), only movies their limit allows are listed.",
@@ -35062,6 +35116,107 @@
         "tags": [
           "Library"
         ],
+        "x-holyarrs-part": "media",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "write"
+      }
+    },
+    "/api/v1/titles/relink": {
+      "post": {
+        "description": "Points each chosen copy at the folder its title now has and scans it again; nothing on disk moves. It finishes even if the caller disconnects.",
+        "operationId": "relinkTitles",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "links": {
+                    "items": {
+                      "properties": {
+                        "folder": {
+                          "type": "string"
+                        },
+                        "title_id": {
+                          "format": "int64",
+                          "type": "integer"
+                        },
+                        "version_id": {
+                          "format": "int64",
+                          "type": "integer"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "type": "array"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "One result per link."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Bad body, or no ids or links, or more than the limit."
+          }
+        },
+        "summary": "Relink several copies to renamed folders",
+        "x-holyarrs-part": "media",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "write"
+      }
+    },
+    "/api/v1/titles/relink/suggest": {
+      "post": {
+        "description": "For the chosen titles, lists the copies whose files are missing and the folders they may have been renamed to. Changes nothing.",
+        "operationId": "suggestTitleRelinks",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "ids": {
+                    "description": "Title ids.",
+                    "items": {
+                      "format": "int64",
+                      "type": "integer"
+                    },
+                    "type": "array"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The copies with their suggested folders, and those that are fine."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Bad body, or no ids or links, or more than the limit."
+          }
+        },
+        "summary": "Suggest folders for missing copies",
         "x-holyarrs-part": "media",
         "x-holyarrs-permission": "manage_library",
         "x-holyarrs-scope": "write"
