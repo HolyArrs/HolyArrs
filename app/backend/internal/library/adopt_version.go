@@ -5,6 +5,7 @@ import (
 	"context"
 	"database/sql"
 	"fmt"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
 	"os"
 	"path"
 	"path/filepath"
@@ -178,7 +179,11 @@ func partFile(folder, rel string) bool {
 // linkedTwin says the video at rel (relative to lf) is the same file on
 // disk, a hard link, as one already linked in Version versionID.
 func (s *Service) linkedTwin(ctx context.Context, lf mediafiles.LibraryFolder, versionID int64, rel string) bool {
-	fi, err := os.Stat(filepath.Join(lf.Path, filepath.FromSlash(rel)))
+	full := filepath.Join(lf.Path, filepath.FromSlash(rel))
+	if !importer.InsideReal(lf.Path, full) {
+		return false
+	}
+	fi, err := os.Stat(full)
 	if err != nil {
 		return false
 	}
