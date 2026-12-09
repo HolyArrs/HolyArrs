@@ -69,12 +69,27 @@ func (a *handlers) publishTitle(r *http.Request, id int64) { a.tv().PublishTitle
 
 func (a *handlers) listTitles(w http.ResponseWriter, r *http.Request) {
 	query := r.URL.Query().Get("q")
-	ts, err := mediafiles.SearchTitles(r.Context(), a.s.Store, query)
+	kind := strings.TrimSpace(r.URL.Query().Get("kind"))
+	if kind != "" && kind != "movie" && kind != "show" && kind != "artist" {
+		webserver.Fail(w, http.StatusBadRequest, "kind must be movie, show or artist")
+		return
+	}
+	if kind != "" {
+		if p, ok := parts.ForTitleKind(kind); ok && !a.partIsOn(p) && !a.s.Parts.SafeMode {
+			webserver.CacheHeaders(w, "", false)
+			webserver.WriteTaggedJSON(w, r, map[string]any{"titles": []TitleView{}})
+			return
+		}
+	}
+	ts, err := mediafiles.SearchTitlesOfKind(r.Context(), a.s.Store, query, kind)
 	if errors.Is(err, mediafiles.ErrTitleSearchQuery) {
 		webserver.Fail(w, http.StatusBadRequest, err.Error())
 		return
 	}
 	if err != nil {
+		if r.Context().Err() != nil {
+			return
+		}
 		webserver.Internal(w, "api", err)
 		return
 	}
@@ -90,7 +105,7 @@ func (a *handlers) listTitles(w http.ResponseWriter, r *http.Request) {
 	// A narrow search reads facts for its matches only; a wide one (over
 	// 1000 titles) reads the whole Library, which is faster at that size.
 	var selection mediafiles.TitleSelection
-	if strings.TrimSpace(query) != "" && len(ts) <= 1000 {
+	if (strings.TrimSpace(query) != "" || kind != "") && len(ts) <= 1000 {
 		selection = mediafiles.SelectTitleIDs(ts)
 	}
 	out := []TitleView{}
@@ -102,11 +117,17 @@ func (a *handlers) listTitles(w http.ResponseWriter, r *http.Request) {
 		ctx, err = a.tv().WithTitleBatch(ctx, selection)
 	}
 	if err != nil {
+		if r.Context().Err() != nil {
+			return
+		}
 		webserver.Internal(w, "api", err)
 		return
 	}
 	fillText := discover.TitleTextFiller(r, a.s.Metadata, ts)
 	for _, t := range ts {
+		if r.Context().Err() != nil {
+			return
+		}
 		if p, ok := parts.ForTitleKind(t.Kind); ok && !a.partIsOn(p) && !a.s.Parts.SafeMode {
 			continue // its part is off: hidden, not removed (safe mode lists every title)
 		}
@@ -115,6 +136,9 @@ func (a *handlers) listTitles(w http.ResponseWriter, r *http.Request) {
 		}
 		v, err := a.titleView(ctx, t)
 		if err != nil {
+			if r.Context().Err() != nil {
+				return
+			}
 			webserver.Internal(w, "api", err)
 			return
 		}
@@ -130,6 +154,9 @@ func (a *handlers) listTitles(w http.ResponseWriter, r *http.Request) {
 			continue
 		}
 		out = append(out, v)
+	}
+	if r.Context().Err() != nil {
+		return
 	}
 	webserver.CacheHeaders(w, "", false)
 	if wantGrid {

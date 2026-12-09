@@ -48,10 +48,18 @@ func (s TitleSelection) Args() []any {
 
 // SearchTitles matches literal word prefixes in local names, original names, aliases and years.
 func SearchTitles(ctx context.Context, s *database.Store, query string) ([]Title, error) {
+	return SearchTitlesOfKind(ctx, s, query, "")
+}
+
+// SearchTitlesOfKind is SearchTitles narrowed to one kind (movie, show, artist) when kind is non-empty.
+func SearchTitlesOfKind(ctx context.Context, s *database.Store, query, kind string) ([]Title, error) {
 	if utf8.RuneCountInString(query) > 256 {
 		return nil, ErrTitleSearchQuery
 	}
 	if strings.TrimSpace(query) == "" {
+		if kind != "" {
+			return database.Select[Title](ctx, s.Read(), "titles", "state != 'removed' AND kind = ? ORDER BY sort_name, id", kind)
+		}
 		return database.Select[Title](ctx, s.Read(), "titles", "state != 'removed' ORDER BY sort_name, id")
 	}
 	words := strings.FieldsFunc(norm.NFC.String(query), func(r rune) bool {
@@ -74,6 +82,11 @@ func SearchTitles(ctx context.Context, s *database.Store, query string) ([]Title
 	for i, word := range words {
 		// A quoted phrase keeps FTS operators and punctuation out of the query.
 		words[i] = `"` + word + `"*`
+	}
+	if kind != "" {
+		return database.Select[Title](ctx, s.Read(), "titles",
+			"state != 'removed' AND kind = ? AND id IN (SELECT rowid FROM title_search WHERE title_search MATCH ?) ORDER BY sort_name, id",
+			kind, strings.Join(words, " AND "))
 	}
 	return database.Select[Title](ctx, s.Read(), "titles",
 		"state != 'removed' AND id IN (SELECT rowid FROM title_search WHERE title_search MATCH ?) ORDER BY sort_name, id",
