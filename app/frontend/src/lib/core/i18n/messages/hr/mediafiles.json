@@ -653,7 +653,7 @@
 	"mediafiles.cleanup.allMust": "Naslov mora ispuniti svaki postavljeni uvjet.",
 	"mediafiles.cleanup.grace": "Dani u Uskoro odlazi prije brisanja",
 	"mediafiles.cleanup.neverAdd": "Dodaj obrisane naslove u Nikad ne dodaj",
-	"mediafiles.cleanup.plexLabel": "Stavi im u Plexu oznaku Leaving soon",
+	"mediafiles.cleanup.serverMark": "Prikaži ih kao Leaving soon u Plexu, Jellyfinu i Embyju",
 	"mediafiles.cleanup.safety": "Nikad se ne biraju: naslovi označeni Zadrži, zaštićene kopije, naslovi koji se još preuzimaju, zahtjevi koji još nisu dostupni i naslovi dodani u zadnjem danu. Pokretanje briše najviše 50 naslova ili 500 GB.",
 	"mediafiles.cleanup.save": "Spremi",
 	"mediafiles.cleanup.keep": "Zadrži",

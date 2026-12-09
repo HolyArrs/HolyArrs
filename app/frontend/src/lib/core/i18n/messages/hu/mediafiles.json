@@ -653,7 +653,7 @@
 	"mediafiles.cleanup.allMust": "Egy címnek minden beállított feltételnek meg kell felelnie.",
 	"mediafiles.cleanup.grace": "Napok a Hamarosan távozik részben a törlés előtt",
 	"mediafiles.cleanup.neverAdd": "A törölt címek a Soha ne add hozzá listára kerülnek",
-	"mediafiles.cleanup.plexLabel": "Leaving soon címke rájuk a Plexben",
+	"mediafiles.cleanup.serverMark": "Megjelenítés Leaving soon néven a Plexben, a Jellyfinben és az Embyben",
 	"mediafiles.cleanup.safety": "Soha nem választja: Megtartás jelölésű címek, védett másolatok, még töltődő címek, még nem elérhető kérések és az elmúlt napban hozzáadott címek. Egy futás legfeljebb 50 címet vagy 500 GB-ot töröl.",
 	"mediafiles.cleanup.save": "Mentés",
 	"mediafiles.cleanup.keep": "Megtartás",

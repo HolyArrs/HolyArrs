@@ -653,7 +653,7 @@
 	"mediafiles.cleanup.allMust": "작품은 설정한 모든 조건을 만족해야 합니다.",
 	"mediafiles.cleanup.grace": "삭제 전 곧 사라짐에 있는 일수",
 	"mediafiles.cleanup.neverAdd": "삭제한 작품을 추가 안 함에 넣기",
-	"mediafiles.cleanup.plexLabel": "Plex에 Leaving soon 라벨 붙이기",
+	"mediafiles.cleanup.serverMark": "Plex, Jellyfin, Emby에 Leaving soon으로 표시",
 	"mediafiles.cleanup.safety": "고르지 않는 것: 보관 표시된 작품, 보호된 사본, 아직 내려받는 작품, 아직 볼 수 없는 요청, 하루 안에 추가된 작품. 한 번 실행에 최대 50개 또는 500 GB를 삭제합니다.",
 	"mediafiles.cleanup.save": "저장",
 	"mediafiles.cleanup.keep": "보관",

@@ -653,7 +653,7 @@
 	"mediafiles.cleanup.allMust": "Dapat matugunan ng title ang bawat kondisyong itinakda mo.",
 	"mediafiles.cleanup.grace": "Mga araw sa Aalis na bago i-delete",
 	"mediafiles.cleanup.neverAdd": "Idagdag ang mga na-delete na title sa Huwag idagdag kailanman",
-	"mediafiles.cleanup.plexLabel": "Lagyan sila ng label na Leaving soon sa Plex",
+	"mediafiles.cleanup.serverMark": "Ipakita sila bilang Leaving soon sa Plex, Jellyfin at Emby",
 	"mediafiles.cleanup.safety": "Hindi kailanman pinipili: mga title na may Panatilihin, mga protektadong kopya, mga title na nagda-download pa, mga hiling na hindi pa available at mga title na idinagdag sa nakaraang araw. Hanggang 50 title o 500 GB ang nade-delete sa isang takbo.",
 	"mediafiles.cleanup.save": "I-save",
 	"mediafiles.cleanup.keep": "Panatilihin",

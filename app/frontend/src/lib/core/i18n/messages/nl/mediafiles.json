@@ -653,7 +653,7 @@
 	"mediafiles.cleanup.allMust": "Een titel moet aan elke ingestelde voorwaarde voldoen.",
 	"mediafiles.cleanup.grace": "Dagen bij Binnenkort weg voordat hij wordt verwijderd",
 	"mediafiles.cleanup.neverAdd": "Verwijderde titels op Nooit toevoegen zetten",
-	"mediafiles.cleanup.plexLabel": "Het label Leaving soon in Plex zetten",
+	"mediafiles.cleanup.serverMark": "Tonen als Leaving soon in Plex, Jellyfin en Emby",
 	"mediafiles.cleanup.safety": "Nooit gekozen: titels met Bewaren, beschermde kopieën, titels die nog downloaden, verzoeken die nog niet beschikbaar zijn en titels van de laatste dag. Een ronde verwijdert hooguit 50 titels of 500 GB.",
 	"mediafiles.cleanup.save": "Opslaan",
 	"mediafiles.cleanup.keep": "Bewaren",

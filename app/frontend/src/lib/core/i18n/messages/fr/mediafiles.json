@@ -653,7 +653,7 @@
 	"mediafiles.cleanup.allMust": "Un titre doit remplir chaque condition définie.",
 	"mediafiles.cleanup.grace": "Jours dans Bientôt retirés avant la suppression",
 	"mediafiles.cleanup.neverAdd": "Ajouter les titres supprimés à Ne jamais ajouter",
-	"mediafiles.cleanup.plexLabel": "Mettre le libellé Leaving soon dans Plex",
+	"mediafiles.cleanup.serverMark": "Les afficher en Leaving soon dans Plex, Jellyfin et Emby",
 	"mediafiles.cleanup.safety": "Jamais choisis : titres marqués Garder, copies protégées, titres en téléchargement, demandes pas encore disponibles et titres ajoutés depuis moins d'un jour. Un passage supprime au plus 50 titres ou 500 Go.",
 	"mediafiles.cleanup.save": "Enregistrer",
 	"mediafiles.cleanup.keep": "Garder",

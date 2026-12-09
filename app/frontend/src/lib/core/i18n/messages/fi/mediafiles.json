@@ -653,7 +653,7 @@
 	"mediafiles.cleanup.allMust": "Nimikkeen pitää täyttää jokainen asettamasi ehto.",
 	"mediafiles.cleanup.grace": "Päivät kohdassa Poistumassa pian ennen poistoa",
 	"mediafiles.cleanup.neverAdd": "Lisää poistetut nimikkeet kohtaan Älä koskaan lisää",
-	"mediafiles.cleanup.plexLabel": "Laita Plexissä niille tunniste Leaving soon",
+	"mediafiles.cleanup.serverMark": "Näytä ne Plexissä, Jellyfinissä ja Embyssä nimellä Leaving soon",
 	"mediafiles.cleanup.safety": "Ei koskaan valita: Pidä-merkityt nimikkeet, suojatut kopiot, vielä latautuvat nimikkeet, toiveet joita ei vielä ole saatavilla ja viime vuorokautena lisätyt. Ajo poistaa enintään 50 nimikettä tai 500 Gt.",
 	"mediafiles.cleanup.save": "Tallenna",
 	"mediafiles.cleanup.keep": "Pidä",

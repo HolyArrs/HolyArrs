@@ -653,7 +653,7 @@
 	"mediafiles.cleanup.allMust": "タイトルは設定したすべての条件を満たす必要があります。",
 	"mediafiles.cleanup.grace": "削除までの「まもなく削除」の日数",
 	"mediafiles.cleanup.neverAdd": "削除したタイトルを「追加しない」に入れる",
-	"mediafiles.cleanup.plexLabel": "Plex で Leaving soon ラベルを付ける",
+	"mediafiles.cleanup.serverMark": "Plex、Jellyfin、Emby で Leaving soon として表示する",
 	"mediafiles.cleanup.safety": "選ばれないもの: 「残す」の付いたタイトル、保護されたコピー、ダウンロード中のタイトル、まだ視聴できないリクエスト、1日以内に追加したタイトル。1回の実行で削除するのは最大 50 タイトルまたは 500 GB です。",
 	"mediafiles.cleanup.save": "保存",
 	"mediafiles.cleanup.keep": "残す",

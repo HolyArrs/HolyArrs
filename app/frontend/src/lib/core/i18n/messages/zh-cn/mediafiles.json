@@ -653,7 +653,7 @@
 	"mediafiles.cleanup.allMust": "影片必须满足你设置的每个条件。",
 	"mediafiles.cleanup.grace": "删除前在“即将离开”的天数",
 	"mediafiles.cleanup.neverAdd": "把删除的影片加入“永不添加”",
-	"mediafiles.cleanup.plexLabel": "在 Plex 中加上 Leaving soon 标签",
+	"mediafiles.cleanup.serverMark": "在 Plex、Jellyfin 和 Emby 中显示为 Leaving soon",
 	"mediafiles.cleanup.safety": "永远不会选中：标为“保留”的影片、受保护的副本、仍在下载的影片、尚未可看的请求，以及一天内添加的影片。每次运行最多删除 50 部或 500 GB。",
 	"mediafiles.cleanup.save": "保存",
 	"mediafiles.cleanup.keep": "保留",

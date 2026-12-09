@@ -653,7 +653,7 @@
 	"mediafiles.cleanup.allMust": "כותר צריך לעמוד בכל תנאי שהגדרתם.",
 	"mediafiles.cleanup.grace": "ימים ב„עוזב בקרוב” לפני מחיקה",
 	"mediafiles.cleanup.neverAdd": "להוסיף כותרים שנמחקו ל„לעולם לא להוסיף”",
-	"mediafiles.cleanup.plexLabel": "לשים עליהם תווית Leaving soon ב-Plex",
+	"mediafiles.cleanup.serverMark": "להציג אותם כ-Leaving soon ב-Plex, ב-Jellyfin וב-Emby",
 	"mediafiles.cleanup.safety": "לעולם לא נבחרים: כותרים שסומנו „לשמור”, עותקים מוגנים, כותרים שעדיין יורדים, בקשות שעדיין אינן זמינות וכותרים שנוספו ביום האחרון. ריצה מוחקת לכל היותר 50 כותרים או 500 GB.",
 	"mediafiles.cleanup.save": "שמירה",
 	"mediafiles.cleanup.keep": "לשמור",

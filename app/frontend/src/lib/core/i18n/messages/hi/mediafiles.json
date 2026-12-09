@@ -653,7 +653,7 @@
 	"mediafiles.cleanup.allMust": "टाइटल को आपकी हर शर्त पूरी करनी होगी।",
 	"mediafiles.cleanup.grace": "डिलीट से पहले \"जल्द जा रहा है\" में दिन",
 	"mediafiles.cleanup.neverAdd": "डिलीट किए टाइटल \"कभी न जोड़ें\" में डालें",
-	"mediafiles.cleanup.plexLabel": "Plex में उन पर Leaving soon लेबल लगाएँ",
+	"mediafiles.cleanup.serverMark": "Plex, Jellyfin और Emby में उन्हें Leaving soon के रूप में दिखाएँ",
 	"mediafiles.cleanup.safety": "कभी नहीं चुने जाते: \"रखें\" वाले टाइटल, सुरक्षित कॉपी, अभी डाउनलोड हो रहे टाइटल, अभी उपलब्ध न हुई माँगें और पिछले एक दिन में जोड़े गए टाइटल। एक रन में ज़्यादा से ज़्यादा 50 टाइटल या 500 GB डिलीट होते हैं।",
 	"mediafiles.cleanup.save": "सहेजें",
 	"mediafiles.cleanup.keep": "रखें",

@@ -653,7 +653,7 @@
 	"mediafiles.cleanup.allMust": "Un títol ha de complir cada condició que posis.",
 	"mediafiles.cleanup.grace": "Dies a Marxa aviat abans de suprimir-lo",
 	"mediafiles.cleanup.neverAdd": "Afegeix els títols suprimits a No afegir mai",
-	"mediafiles.cleanup.plexLabel": "Posa l'etiqueta Leaving soon a Plex",
+	"mediafiles.cleanup.serverMark": "Mostra'ls com a Leaving soon a Plex, Jellyfin i Emby",
 	"mediafiles.cleanup.safety": "Mai triats: títols marcats Conserva, còpies protegides, títols que encara es baixen, peticions encara no disponibles i títols afegits l'últim dia. Cada execució suprimeix com a molt 50 títols o 500 GB.",
 	"mediafiles.cleanup.save": "Desa",
 	"mediafiles.cleanup.keep": "Conserva",
