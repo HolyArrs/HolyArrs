@@ -2215,6 +2215,11 @@
       },
       "DownloaderSettings": {
         "properties": {
+          "auto_downloads": {
+            "default": true,
+            "description": "off: nothing is chosen on its own; searches still list Releases for a person to choose; left out of a save, it stays",
+            "type": "boolean"
+          },
           "fail_dangerous": {
             "default": true,
             "type": "boolean"
@@ -10038,16 +10043,54 @@
     },
     "/api/v1/auth/app-tokens": {
       "get": {
-        "responses": {},
-        "summary": "",
-        "x-holyarrs-part": "",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "{\"app_tokens\": [...]}"
+          }
+        },
+        "summary": "My app sign-ins",
+        "tags": [
+          "Sign-in"
+        ],
+        "x-holyarrs-part": "core",
         "x-holyarrs-permission": "self",
         "x-holyarrs-scope": "admin"
       },
       "post": {
-        "responses": {},
-        "summary": "",
-        "x-holyarrs-part": "",
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "{id, device, token, ...}; the token is shown once."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Confirm your local password again first."
+          }
+        },
+        "summary": "Make an app sign-in",
+        "tags": [
+          "Sign-in"
+        ],
+        "x-holyarrs-part": "core",
         "x-holyarrs-permission": "self",
         "x-holyarrs-scope": "admin"
       }
@@ -10064,9 +10107,19 @@
             }
           }
         ],
-        "responses": {},
-        "summary": "",
-        "x-holyarrs-part": "",
+        "responses": {
+          "204": {
+            "description": "Removed."
+          },
+          "404": {
+            "description": "No such app sign-in."
+          }
+        },
+        "summary": "Remove one of my app sign-ins",
+        "tags": [
+          "Sign-in"
+        ],
+        "x-holyarrs-part": "core",
         "x-holyarrs-permission": "self",
         "x-holyarrs-scope": "admin"
       }
@@ -14240,6 +14293,26 @@
         "x-holyarrs-scope": "read"
       }
     },
+    "/api/v1/collections/missing": {
+      "get": {
+        "description": "For up to 50 TMDB collection ids (ids=1,2,3), the released movies the Library lacks and a count of the ones not out yet. Never-add, hidden and Kid-limited titles are left out.",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "401": {
+            "description": "Not signed in"
+          }
+        },
+        "summary": "Missing movies of movie collections",
+        "x-holyarrs-part": "movies",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "read"
+      }
+    },
     "/api/v1/collections/{id}": {
       "get": {
         "description": "Returns one movie series and its current active movies, Versions and Files, including protected-copy state. For a Kid (a member with an age-rating limit), only the movies their limit allows are listed, and a series with none of them answers 404.",
@@ -14265,6 +14338,39 @@
         "x-holyarrs-part": "movies",
         "x-holyarrs-permission": "signed_in",
         "x-holyarrs-scope": "read"
+      }
+    },
+    "/api/v1/collections/{id}/keep": {
+      "put": {
+        "description": "Body {\"keep_complete\": true|false}. When on, the daily refresh adds newly released movies of the collection, kept and searched.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "404": {
+            "description": "No such collection"
+          }
+        },
+        "summary": "Keep a movie collection complete",
+        "x-holyarrs-part": "movies",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "write"
       }
     },
     "/api/v1/collections/{id}/remove": {
@@ -34789,6 +34895,60 @@
         "x-holyarrs-scope": "write"
       }
     },
+    "/api/v1/titles/delete": {
+      "post": {
+        "description": "Without apply (the default) answers the added-up plan of deleting the chosen titles; with apply it does it, same choices as deleting one title (delete_files, never_add). It finishes even if the caller disconnects.",
+        "operationId": "deleteTitles",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "apply": {
+                    "type": "boolean"
+                  },
+                  "delete_files": {
+                    "type": "boolean"
+                  },
+                  "ids": {
+                    "description": "Title ids.",
+                    "items": {
+                      "format": "int64",
+                      "type": "integer"
+                    },
+                    "type": "array"
+                  },
+                  "never_add": {
+                    "type": "boolean"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The plan, or what was done (apply true)."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Bad body, or no ids or links, or more than the limit."
+          }
+        },
+        "summary": "Delete several titles",
+        "x-holyarrs-part": "media",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "write"
+      }
+    },
     "/api/v1/titles/lookup": {
       "get": {
         "description": "Finds movies by name, tmdb:<id> or imdb:<tt id>, and says whether each is in the Library or on the Never-add list. For a Kid (a member with an age-rating limit), only movies their limit allows are listed.",
@@ -35009,6 +35169,107 @@
         "tags": [
           "Library"
         ],
+        "x-holyarrs-part": "media",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "write"
+      }
+    },
+    "/api/v1/titles/relink": {
+      "post": {
+        "description": "Points each chosen copy at the folder its title now has and scans it again; nothing on disk moves. It finishes even if the caller disconnects.",
+        "operationId": "relinkTitles",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "links": {
+                    "items": {
+                      "properties": {
+                        "folder": {
+                          "type": "string"
+                        },
+                        "title_id": {
+                          "format": "int64",
+                          "type": "integer"
+                        },
+                        "version_id": {
+                          "format": "int64",
+                          "type": "integer"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "type": "array"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "One result per link."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Bad body, or no ids or links, or more than the limit."
+          }
+        },
+        "summary": "Relink several copies to renamed folders",
+        "x-holyarrs-part": "media",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "write"
+      }
+    },
+    "/api/v1/titles/relink/suggest": {
+      "post": {
+        "description": "For the chosen titles, lists the copies whose files are missing and the folders they may have been renamed to. Changes nothing.",
+        "operationId": "suggestTitleRelinks",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "ids": {
+                    "description": "Title ids.",
+                    "items": {
+                      "format": "int64",
+                      "type": "integer"
+                    },
+                    "type": "array"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The copies with their suggested folders, and those that are fine."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Bad body, or no ids or links, or more than the limit."
+          }
+        },
+        "summary": "Suggest folders for missing copies",
         "x-holyarrs-part": "media",
         "x-holyarrs-permission": "manage_library",
         "x-holyarrs-scope": "write"
@@ -38503,9 +38764,23 @@
             }
           }
         ],
-        "responses": {},
-        "summary": "",
-        "x-holyarrs-part": "",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "{\"app_tokens\": [...]}"
+          }
+        },
+        "summary": "A person's app sign-ins",
+        "tags": [
+          "Sign-in"
+        ],
+        "x-holyarrs-part": "core",
         "x-holyarrs-permission": "users",
         "x-holyarrs-scope": "admin"
       }
@@ -38530,9 +38805,19 @@
             }
           }
         ],
-        "responses": {},
-        "summary": "",
-        "x-holyarrs-part": "",
+        "responses": {
+          "204": {
+            "description": "Removed."
+          },
+          "404": {
+            "description": "No such app sign-in."
+          }
+        },
+        "summary": "Remove a person's app sign-in",
+        "tags": [
+          "Sign-in"
+        ],
+        "x-holyarrs-part": "core",
         "x-holyarrs-permission": "users",
         "x-holyarrs-scope": "admin"
       }
@@ -39123,6 +39408,7 @@
     "control": "The controls: part switches, stage pause, resume and restart, reconnecting one linked app, whole-app restart, restart in safe mode and shut down.",
     "health_read": "Health states only, for monitoring companions.",
     "mcp": "An AI connection only: the AI tools route and nothing else. The tools act as the key's person, within their permissions.",
+    "metrics_read": "The counts at /metrics only, for Prometheus. The route is off unless HOLYARRS_METRICS=1.",
     "read": "Look: the GET routes that hand out no secrets (backups, keys, tokens, sign-in settings and the people list need admin).",
     "write": "Change: every route that is not a GET, except the admin ones and the controls."
   }

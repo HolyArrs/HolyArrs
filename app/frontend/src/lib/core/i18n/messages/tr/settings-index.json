@@ -223,6 +223,8 @@
 	"settings.index.downloaders.remove-defaults.what-removing-a-download-does-by-default.words": "kaldır sil dosyalar reddedildi tekrar ara",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.label": "Sonraki indiriciyi dene",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.words": "yedek indirici",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.label": "Kendiliğinden indir",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.words": "durdur otomatik indirme elle",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.label": "Bir indiriciye gönderimler arası saniye",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.words": "gecikme saniye gönder",
 	"settings.index.pick-rules.pick-rules-card.quality.label": "Kalite",

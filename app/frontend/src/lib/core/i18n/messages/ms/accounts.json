@@ -452,5 +452,8 @@
 	"accounts.appTokens.remove": "Buang",
 	"accounts.appTokens.removeLabel": "Buang log masuk apl pada {device}",
 	"accounts.appTokens.removed": "{device} telah log keluar",
-	"accounts.appTokens.failed": "Tidak dapat membuang log masuk apl"
+	"accounts.appTokens.failed": "Tidak dapat membuang log masuk apl",
+	"accounts.account.favourites": "Kegemaran {server}",
+	"accounts.account.favouriteAdd": "Jadikan apa yang saya minta sebagai kegemaran",
+	"accounts.account.favouriteAddHint": "Apabila tiba. Dibuang semula jika permintaan dipadam."
 }

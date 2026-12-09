@@ -223,6 +223,8 @@
 	"settings.index.downloaders.remove-defaults.what-removing-a-download-does-by-default.words": "elimina suprimeix fitxers descarta torna a cercar",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.label": "Prova el següent Gestor de baixades",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.words": "alternatiu gestor de baixades",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.label": "Baixa tot sol",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.words": "atura baixada automàtica manual",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.label": "Segons entre enviaments a un Gestor de baixades",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.words": "retard segons enviament",
 	"settings.index.pick-rules.pick-rules-card.quality.label": "Qualitat",

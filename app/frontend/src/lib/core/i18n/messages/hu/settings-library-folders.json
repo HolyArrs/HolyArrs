@@ -72,6 +72,7 @@
 	"settings.libraryFolders.newAudioHint": "Nyelvkódok, pl. it. Az új filmek és sorozatok itt ezekkel indulnak a fő példányon. Üresen bármilyen hang jó.",
 	"settings.libraryFolders.lookOnly": "Csak megtekintés: itt soha ne módosítsa a fájlokat",
 	"settings.libraryFolders.lookOnlyHint": "A HolyArrs megmutatja, mi van ebben a mappában, hogy tudd, megvan, de soha nem tölt le bele, nem nevez át, nem helyez át és nem töröl semmit. Más alkalmazás által kezelt fájlokhoz, például .strm hivatkozásokhoz.",
+	"settings.libraryFolders.lookOnlyOneFile": "Ha csak egyetlen fájl lecserélését akarod megakadályozni, használd helyette a címoldalon ezt: {label}.",
 	"settings.libraryFolders.lookOnlyState": "Csak megtekintés",
 	"settings.libraryFolders.flat": "A filmek fájlok közvetlenül ebben a mappában",
 	"settings.libraryFolders.flatHint": "Kapcsold be, ha a filmjeid itt fájlként vannak, saját mappa nélkül. Az új filmek is fájlként kerülnek ide. Ennek a módosítása soha nem helyez át fájlt.",

@@ -219,5 +219,5 @@ func (t *TMDB) Discover(ctx context.Context, row, kind, ref, genre string) ([]Di
 // movies of a collection.
 const (
 	maxStreaming  = 8
-	maxCollection = 20
+	maxCollection = 200
 )

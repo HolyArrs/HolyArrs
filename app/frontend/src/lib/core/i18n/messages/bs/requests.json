@@ -257,6 +257,8 @@
 	"requests.add.followHint": "Prikaži u mom kalendaru.",
 	"requests.add.cancel": "Odustani",
 	"requests.add.submit": "Dodaj u biblioteku",
+	"requests.add.laterHint": "Dodaje u biblioteku bez preuzimanja. Odaberite Preuzmi sada kada imate prostora.",
+	"requests.add.later": "Dodaj za kasnije",
 	"requests.add.submitChoose": "Dodaj i odaberi izdanje",
 	"requests.addArtist.albums": "Albumi koje treba držati ažurnima",
 	"requests.addArtist.newAlbums": "Novi albumi",

@@ -452,5 +452,8 @@
 	"accounts.appTokens.remove": "移除",
 	"accounts.appTokens.removeLabel": "移除 {device} 上的应用登录",
 	"accounts.appTokens.removed": "{device} 已退出登录",
-	"accounts.appTokens.failed": "无法移除应用登录"
+	"accounts.appTokens.failed": "无法移除应用登录",
+	"accounts.account.favourites": "{server} 收藏",
+	"accounts.account.favouriteAdd": "将我请求的内容加入收藏",
+	"accounts.account.favouriteAddHint": "到达后添加。请求被删除时会取消收藏。"
 }

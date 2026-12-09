@@ -83,5 +83,9 @@
 	"settings.requests.cleanupOn": "Á {service} · {size}",
 	"settings.requests.cleanupRemove": "Fjarlægja",
 	"settings.requests.plexAdd": "Bæta titlum sem beðið er um á Plex-áhorfslista",
-	"settings.requests.plexAddHint": "Hver og einn kveikir á þessu fyrir sig í Minn aðgangur. Titill sem viðkomandi bætti sjálfur við er aldrei tekinn af."
+	"settings.requests.plexAddHint": "Hver og einn kveikir á þessu fyrir sig í Minn aðgangur. Titill sem viðkomandi bætti sjálfur við er aldrei tekinn af.",
+	"settings.requests.favourites": "Eftirlæti í Jellyfin og Emby",
+	"settings.requests.favouritesDesc": "Þau hafa engan áhorfslista, svo titill er merktur þegar hann kemur.",
+	"settings.requests.favouritesOn": "Merkja umbeðna titla sem eftirlæti",
+	"settings.requests.favouritesOnHint": "Hver og einn kveikir á þessu fyrir sig í Minn aðgangur. Eftirlæti sem viðkomandi merkti sjálfur er aldrei tekið af."
 }

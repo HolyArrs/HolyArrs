@@ -2519,5 +2519,20 @@
 	"server.library.send-kind-movie-show-or-music": "пошаљи ?kind=movie, show или music",
 	"server.library.this-version-s-file-is-back": "датотека ове Верзије је поново на диску; прво поново скенирајте наслов",
 	"server.library.version-library-folder-unread": "фасцикла библиотеке ове Верзије не може да се чита или је празна; проверите да ли је њен диск повезан",
-	"server.plugins.send-for-owner-or-for-everyone": "пошаљи {\"for\": \"owner\"} или {\"for\": \"everyone\", \"kids\": true}"
+	"server.plugins.send-for-owner-or-for-everyone": "пошаљи {\"for\": \"owner\"} или {\"for\": \"everyone\", \"kids\": true}",
+	"server.accounts.removed-s-app-sign-in-on": "{name} je uklonio prijavu u aplikaciju korisnika {name2} na uređaju {device}",
+	"server.accounts.removed-the-app-sign-in-on": "{name} je uklonio prijavu u aplikaciju na uređaju {device}",
+	"server.accounts.signed-in-the-app-on": "{name} se prijavio u aplikaciju na uređaju {device}",
+	"server.accounts.no-such-app-sign-in": "nema takve prijave u aplikaciju",
+	"server.accounts.send-device-living-room-tv": "pošalji {\"device\": \"TV u dnevnoj sobi\"}",
+	"server.accounts.sign-in-with-your-password-on": "prvo se prijavi lozinkom na ovom uređaju, pa zatraži prijavu u aplikaciju",
+	"server.accounts.you-have-app-sign-ins-remove": "imaš {appmax} prijava u aplikaciju; ukloni jednu u Mom nalogu",
+	"server.migrate.default-subtitle-languages-for-shows": "Подразумевани језици титлова за серије",
+	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs има подразумеване језике за филмове и серије и једну листу по наслову; постави ову на наслове који су је користили",
+	"server.migrate.new-movies-wish-for-these-languages": "нови филмови траже ове језике",
+	"server.migrate.new-shows-wish-for-these-languages": "нове серије траже ове језике",
+	"server.migrate.the-default-languages-for-shows-are": "подразумевани језици за серије су враћени како су били",
+	"server.discover.send-an-api-key-with-the": "pošaljite API ključ sa opsegom {scopemetrics}",
+	"server.requests.the-owner-has-not-turned-on-favourites": "власник није укључио омиљене у Правилима захтева",
+	"server.requests.link-your-jellyfin-or-emby-account": "прво повежите свој Jellyfin или Emby налог"
 }
