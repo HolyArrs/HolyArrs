@@ -290,7 +290,15 @@ func (s *Searcher) HandleFeed(ctx context.Context, r *jobs.Run) error {
 			chosen, held, stored = chosen+c1, held+h1, stored+n
 			continue
 		}
-		for _, c := range ctxs[titleID] {
+		// A movie copy no longer kept up to date takes nothing, as a show's episodes do.
+		kept := slices.DeleteFunc(slices.Clone(ctxs[titleID]), func(c slotCtx) bool { return !slotKept(c) })
+		if len(kept) == 0 {
+			for _, f := range fs {
+				drops.add(f.src, f.item.Title, dropNotKept)
+			}
+			continue
+		}
+		for _, c := range kept {
 			cands := copyTakes(c, fs)
 			for k := range cands {
 				if id := storedID[keyOf(cands[k])]; id > 0 {
@@ -668,6 +676,12 @@ func movieOut(t mediafiles.Title) *time.Time {
 		}
 	}
 	return first
+}
+
+// slotKept says whether a Slot's copy is still wanted: its Title is kept up
+// to date and mediafiles.SlotKept keeps the Slot.
+func slotKept(c slotCtx) bool {
+	return c.ti.KeepUpToDate && mediafiles.SlotKept(c.sl, c.it.KeepUpToDate, c.ver.KeepUpToDate)
 }
 
 // lookingStateNames is lookingStates as the strings the store compares with.
