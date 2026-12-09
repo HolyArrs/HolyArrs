@@ -140,5 +140,10 @@
 	"settings.users.couldntDelete": "Ni bilo mogoče izbrisati",
 	"settings.users.confirmDeleteKeys": "Vsi ključi Seerr, ki jih je ustvaril, nehajo delovati za vse, dokler ni ustvarjen nov.",
 	"settings.users.qualities": "Kakovosti",
-	"settings.users.qualitiesHint": "Izbere lahko samo vklopljene. Ko so vklopljene vse, so ponujene tudi nove."
+	"settings.users.qualitiesHint": "Izbere lahko samo vklopljene. Ko so vklopljene vse, so ponujene tudi nove.",
+	"settings.users.libraryAccess": "Dostop do knjižnice",
+	"settings.users.libraryAccessHint": "Ko je izklopljeno, ta oseba tega nikoli ne vidi.",
+	"settings.users.accessMovies": "Filmi",
+	"settings.users.accessShows": "Serije",
+	"settings.users.accessMusic": "Glasba"
 }

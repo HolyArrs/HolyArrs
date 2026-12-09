@@ -140,5 +140,10 @@
 	"settings.users.showFolder": "Seriemappe",
 	"settings.users.musicFolder": "Musikmappe",
 	"settings.users.sameAsSettings": "Standard",
-	"settings.users.foldersHint": "Hvor denne persons godkendte anmodninger gemmes. De ser det aldrig. Standard bruger Anmodningsregler."
+	"settings.users.foldersHint": "Hvor denne persons godkendte anmodninger gemmes. De ser det aldrig. Standard bruger Anmodningsregler.",
+	"settings.users.libraryAccess": "Adgang til biblioteket",
+	"settings.users.libraryAccessHint": "Slået fra ser denne person det aldrig.",
+	"settings.users.accessMovies": "Film",
+	"settings.users.accessShows": "Serier",
+	"settings.users.accessMusic": "Musik"
 }

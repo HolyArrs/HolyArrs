@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
@@ -357,6 +358,12 @@ func (a *Web) DownloadsView(w http.ResponseWriter, r *http.Request) {
 		where += ` AND EXISTS (SELECT 1 FROM json_each(downloads.slot_ids) j JOIN slots s ON s.id = j.value JOIN items i ON i.id = s.item_id
 			JOIN asks a ON a.title_id = i.title_id JOIN ask_people p ON p.ask_id = a.id WHERE p.user_id = ?)`
 		args = append(args, who.UserID)
+	}
+	// Downloads of a Library part hidden from the person stay out (#1346).
+	if hide := (metadata.View{Hidden: who.HiddenParts}).HiddenKinds(); len(hide) > 0 {
+		where += ` AND NOT EXISTS (SELECT 1 FROM json_each(downloads.slot_ids) j JOIN slots s ON s.id = j.value JOIN items i ON i.id = s.item_id
+			JOIN titles t ON t.id = i.title_id WHERE t.kind IN (?` + strings.Repeat(",?", len(hide)-1) + `))`
+		args = append(args, hide...)
 	}
 	// ?client=<id> reads one client's rows only (the page lost that client's
 	// patches). Its rev is taken before the rows, so the rows are at least as

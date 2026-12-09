@@ -106,6 +106,11 @@ func (h *AskHandlers) askError(w http.ResponseWriter, err error) {
 }
 
 func (h *AskHandlers) askViews(r *http.Request, where string, args ...any) ([]View, error) {
+	// Asks of a Library part hidden from the person stay out (#1346).
+	if hide := (metadata.View{Hidden: h.Person(r).Hidden}).HiddenKinds(); len(hide) > 0 {
+		where = "(" + where + ") AND a.kind NOT IN (?" + strings.Repeat(",?", len(hide)-1) + ")"
+		args = append(append([]any{}, args...), hide...)
+	}
 	vs, err := h.Svc.Views(r.Context(), where, args...)
 	if err != nil {
 		return nil, err

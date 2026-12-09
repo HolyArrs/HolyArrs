@@ -121,7 +121,7 @@ func setPasswordHash(ctx context.Context, q conn, hash, now string, id int64) er
 // listUserViews lists everyone with how they sign in, owner first.
 func listUserViews(ctx context.Context, q conn) ([]UserView, error) {
 	rows, err := q.QueryContext(ctx, `SELECT u.id, u.name, u.role, u.state, u.perms, u.totp_secret_id IS NOT NULL,
-		u.password_hash != '', u.created_at, (SELECT max(last_seen_at) FROM sessions WHERE user_id = u.id), u.max_rating, u.rating_country,
+		u.password_hash != '', u.created_at, (SELECT max(last_seen_at) FROM sessions WHERE user_id = u.id), u.max_rating, u.rating_country, u.hidden_parts,
 		CASE WHEN u.state = 'disabled' AND u.off_reason IN ('jellyfin', 'emby', 'silo') THEN u.off_reason ELSE '' END,
 		(SELECT etag FROM user_avatars WHERE user_id = u.id)
 		FROM users u WHERE u.removed_at = '' ORDER BY CASE u.role WHEN 'owner' THEN 0 WHEN 'admin' THEN 1 ELSE 2 END, u.name`)
@@ -134,7 +134,7 @@ func listUserViews(ctx context.Context, q conn) ([]UserView, error) {
 		var u UserView
 		var perms string
 		var seen, tag sql.NullString
-		if err := rows.Scan(&u.ID, &u.Name, &u.Role, &u.State, &perms, &u.TwoFactor, &u.Password, &u.CreatedAt, &seen, &u.MaxRating, &u.RatingCountry, &u.OffReason, &tag); err != nil {
+		if err := rows.Scan(&u.ID, &u.Name, &u.Role, &u.State, &perms, &u.TwoFactor, &u.Password, &u.CreatedAt, &seen, &u.MaxRating, &u.RatingCountry, hiddenParts{&u.HiddenParts}, &u.OffReason, &tag); err != nil {
 			return nil, err
 		}
 		u.Perms = webserver.Caller{Role: u.Role, Perms: parsePerms(perms)}.Effective()

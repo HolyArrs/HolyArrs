@@ -119,7 +119,7 @@ func (h *Handlers) plainLibrary(ctx context.Context, r *http.Request, q PlainQue
 func (h *Handlers) plainMore(ctx context.Context, r *http.Request, q PlainQuery) ([]ItemView, string) {
 	busy := "Titles outside your Library could not be looked up right now."
 	me := h.UserID(r)
-	if h.KidMax(r) != "" && !h.Cache.Allow(me, time.Now()) {
+	if h.KidMax(r).Max != "" && !h.Cache.Allow(me, time.Now()) {
 		return []ItemView{}, busy
 	}
 	var items []metadata.DiscoverItem

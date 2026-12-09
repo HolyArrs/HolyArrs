@@ -10,7 +10,7 @@ import (
 // keyBy reads the API key behind a hash and its active person into who.
 func keyBy(ctx context.Context, q conn, hash string, who *webserver.Caller) (keyID int64, created string, used sql.NullString, scope, groups, perms string, err error) {
 	err = q.QueryRowContext(ctx, `SELECT k.id, k.label, k.created_at, k.last_used_at, k.scope, k.mcp_groups, `+userCols+` FROM api_keys k JOIN users u ON u.id = k.owner_user_id
-		WHERE k.hash = ? AND u.state = 'active'`, hash).Scan(&keyID, &who.KeyLabel, &created, &used, &scope, &groups, &who.UserID, &who.Name, &who.Role, &perms, &who.TwoFactor, &who.MaxRating, &who.RatingCountry)
+		WHERE k.hash = ? AND u.state = 'active'`, hash).Scan(&keyID, &who.KeyLabel, &created, &used, &scope, &groups, &who.UserID, &who.Name, &who.Role, &perms, &who.TwoFactor, &who.MaxRating, &who.RatingCountry, hiddenParts{&who.HiddenParts})
 	return keyID, created, used, scope, groups, perms, err
 }
 

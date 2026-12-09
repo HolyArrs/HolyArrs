@@ -140,5 +140,10 @@
 	"settings.users.showFolder": "Carpeta de sèries",
 	"settings.users.musicFolder": "Carpeta de música",
 	"settings.users.sameAsSettings": "Per defecte",
-	"settings.users.foldersHint": "On es desen les sol·licituds aprovades d'aquesta persona. Mai no ho veu. Per defecte fa servir les Regles de sol·licitud."
+	"settings.users.foldersHint": "On es desen les sol·licituds aprovades d'aquesta persona. Mai no ho veu. Per defecte fa servir les Regles de sol·licitud.",
+	"settings.users.libraryAccess": "Accés a la biblioteca",
+	"settings.users.libraryAccessHint": "Si està desactivat, aquesta persona no ho veu mai.",
+	"settings.users.accessMovies": "Pel·lícules",
+	"settings.users.accessShows": "Sèries",
+	"settings.users.accessMusic": "Música"
 }

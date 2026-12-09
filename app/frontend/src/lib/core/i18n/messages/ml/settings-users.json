@@ -140,5 +140,10 @@
 	"settings.users.couldntDelete": "ഇല്ലാതാക്കാനായില്ല",
 	"settings.users.confirmDeleteKeys": "അവർ ഉണ്ടാക്കിയ Seerr കീകൾ പുതിയത് ഉണ്ടാക്കുന്നത് വരെ എല്ലാവർക്കും പ്രവർത്തിക്കില്ല.",
 	"settings.users.qualities": "ഗുണമേന്മകൾ",
-	"settings.users.qualitiesHint": "ഓണായവ മാത്രമേ അവർക്ക് തിരഞ്ഞെടുക്കാനാകൂ. എല്ലാം ഓണാണെങ്കിൽ പുതിയവയും നൽകും."
+	"settings.users.qualitiesHint": "ഓണായവ മാത്രമേ അവർക്ക് തിരഞ്ഞെടുക്കാനാകൂ. എല്ലാം ഓണാണെങ്കിൽ പുതിയവയും നൽകും.",
+	"settings.users.libraryAccess": "ലൈബ്രറി ആക്സസ്",
+	"settings.users.libraryAccessHint": "ഓഫ് ആണെങ്കിൽ ഈ വ്യക്തി ഇത് ഒരിക്കലും കാണില്ല.",
+	"settings.users.accessMovies": "സിനിമകൾ",
+	"settings.users.accessShows": "ടിവി ഷോകൾ",
+	"settings.users.accessMusic": "സംഗീതം"
 }

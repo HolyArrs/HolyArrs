@@ -140,5 +140,10 @@
 	"settings.users.couldntDelete": "Brisanje nije uspjelo",
 	"settings.users.confirmDeleteKeys": "Ključevi za Seerr koje je napravio prestaju raditi za sve dok se ne napravi novi.",
 	"settings.users.qualities": "Kvaliteti",
-	"settings.users.qualitiesHint": "Mogu birati samo uključene. Kad su svi uključeni, nude se i novi."
+	"settings.users.qualitiesHint": "Mogu birati samo uključene. Kad su svi uključeni, nude se i novi.",
+	"settings.users.libraryAccess": "Pristup biblioteci",
+	"settings.users.libraryAccessHint": "Kad je isključeno, ova osoba to nikad ne vidi.",
+	"settings.users.accessMovies": "Filmovi",
+	"settings.users.accessShows": "Serije",
+	"settings.users.accessMusic": "Muzika"
 }

@@ -140,5 +140,10 @@
 	"settings.users.showFolder": "Фасцикла серија",
 	"settings.users.musicFolder": "Фасцикла музике",
 	"settings.users.sameAsSettings": "Подразумевано",
-	"settings.users.foldersHint": "Где се чувају одобрени захтеви ове особе. Никад то не види. Подразумевано користи Правила захтева."
+	"settings.users.foldersHint": "Где се чувају одобрени захтеви ове особе. Никад то не види. Подразумевано користи Правила захтева.",
+	"settings.users.libraryAccess": "Приступ библиотеци",
+	"settings.users.libraryAccessHint": "Када је искључено, ова особа то никад не види.",
+	"settings.users.accessMovies": "Филмови",
+	"settings.users.accessShows": "Серије",
+	"settings.users.accessMusic": "Музика"
 }
