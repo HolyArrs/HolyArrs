@@ -452,5 +452,8 @@
 	"accounts.appTokens.remove": "সরান",
 	"accounts.appTokens.removeLabel": "{device}-এ অ্যাপের সাইন-ইন সরান",
 	"accounts.appTokens.removed": "{device} সাইন আউট হয়েছে",
-	"accounts.appTokens.failed": "অ্যাপের সাইন-ইন সরানো যায়নি"
+	"accounts.appTokens.failed": "অ্যাপের সাইন-ইন সরানো যায়নি",
+	"accounts.account.favourites": "{server} ফেভারিট",
+	"accounts.account.favouriteAdd": "আমি যা রিকোয়েস্ট করি তা ফেভারিট করুন",
+	"accounts.account.favouriteAddHint": "পৌঁছানোর পর। রিকোয়েস্ট সরানো হলে আবার তুলে নেওয়া হয়।"
 }

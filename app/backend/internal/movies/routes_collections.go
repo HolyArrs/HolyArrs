@@ -27,6 +27,7 @@ func (h *Handlers) Routes(m *http.ServeMux) {
 	m.HandleFunc("GET /api/v1/collections/{id}", h.getCollection)
 	m.HandleFunc("POST /api/v1/collections/{id}/remove/preview", h.previewCollectionRemoval)
 	m.HandleFunc("POST /api/v1/collections/{id}/remove", h.removeCollection)
+	m.HandleFunc("PUT /api/v1/collections/{id}/keep", h.keepCollection)
 }
 
 func pathID(w http.ResponseWriter, r *http.Request) (int64, bool) {
@@ -172,4 +173,28 @@ func actor(r *http.Request) domain.Actor {
 		return webserver.Actor(r.Context())
 	}
 	return domain.Actor{Kind: "user", ID: 1}
+}
+
+// keepCollection answers PUT /api/v1/collections/{id}/keep {"keep_complete":
+// true|false}: Keep this series complete (#1203).
+func (h *Handlers) keepCollection(w http.ResponseWriter, r *http.Request) {
+	id, ok := pathID(w, r)
+	if !ok {
+		return
+	}
+	var body struct {
+		KeepComplete *bool `json:"keep_complete"`
+	}
+	if !webserver.Decode(w, r, &body, `send {"keep_complete": true} or {"keep_complete": false}`) {
+		return
+	}
+	if body.KeepComplete == nil {
+		webserver.Fail(w, http.StatusBadRequest, `send {"keep_complete": true} or {"keep_complete": false}`)
+		return
+	}
+	if err := SetKeepComplete(r.Context(), h.Lib, id, *body.KeepComplete); err != nil {
+		collectionError(w, err)
+		return
+	}
+	webserver.WriteJSON(w, http.StatusOK, map[string]any{"id": id, "keep_complete": *body.KeepComplete})
 }

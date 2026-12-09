@@ -452,5 +452,8 @@
 	"accounts.appTokens.remove": "Quitar",
 	"accounts.appTokens.removeLabel": "Quitar el inicio de sesión de la app en {device}",
 	"accounts.appTokens.removed": "{device} cerró sesión",
-	"accounts.appTokens.failed": "No se pudo quitar el inicio de sesión de la app"
+	"accounts.appTokens.failed": "No se pudo quitar el inicio de sesión de la app",
+	"accounts.account.favourites": "Favoritos de {server}",
+	"accounts.account.favouriteAdd": "Marcar como favorito lo que solicito",
+	"accounts.account.favouriteAddHint": "Cuando llega. Se quita si se elimina la solicitud."
 }

@@ -2519,5 +2519,20 @@
 	"server.library.send-kind-movie-show-or-music": "?kind=movie, show বা music পাঠান",
 	"server.library.this-version-s-file-is-back": "এই ভার্সনের ফাইল আবার ডিস্কে আছে; আগে টাইটেলটি আবার স্ক্যান করুন",
 	"server.library.version-library-folder-unread": "এই ভার্সনের লাইব্রেরি ফোল্ডার পড়া যাচ্ছে না বা সেটি খালি; এর ড্রাইভ সংযুক্ত আছে কিনা দেখুন",
-	"server.plugins.send-for-owner-or-for-everyone": "পাঠান {\"for\": \"owner\"} বা {\"for\": \"everyone\", \"kids\": true}"
+	"server.plugins.send-for-owner-or-for-everyone": "পাঠান {\"for\": \"owner\"} বা {\"for\": \"everyone\", \"kids\": true}",
+	"server.accounts.removed-s-app-sign-in-on": "{name} {device}-এ {name2}-এর অ্যাপ সাইন-ইন সরিয়েছেন",
+	"server.accounts.removed-the-app-sign-in-on": "{name} {device}-এর অ্যাপ সাইন-ইন সরিয়েছেন",
+	"server.accounts.signed-in-the-app-on": "{name} {device}-এ অ্যাপে সাইন ইন করেছেন",
+	"server.accounts.no-such-app-sign-in": "এমন কোনো অ্যাপ সাইন-ইন নেই",
+	"server.accounts.send-device-living-room-tv": "পাঠান {\"device\": \"লিভিং রুমের টিভি\"}",
+	"server.accounts.sign-in-with-your-password-on": "আগে এই ডিভাইসে পাসওয়ার্ড দিয়ে সাইন ইন করুন, তারপর অ্যাপ সাইন-ইন চান",
+	"server.accounts.you-have-app-sign-ins-remove": "আপনার {appmax}টি অ্যাপ সাইন-ইন আছে; আমার অ্যাকাউন্টে একটি সরান",
+	"server.migrate.default-subtitle-languages-for-shows": "শো-এর ডিফল্ট সাবটাইটেল ভাষা",
+	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs-এ সিনেমা ও শো-এর ডিফল্ট ভাষা এবং প্রতি টাইটেলে একটি তালিকা আছে; যে টাইটেলগুলো এটি ব্যবহার করত তাদের জন্য এটি সেট করুন",
+	"server.migrate.new-movies-wish-for-these-languages": "নতুন সিনেমা এই ভাষাগুলো চায়",
+	"server.migrate.new-shows-wish-for-these-languages": "নতুন শো এই ভাষাগুলো চায়",
+	"server.migrate.the-default-languages-for-shows-are": "শো-এর ডিফল্ট ভাষা আগের মতো ফিরেছে",
+	"server.discover.send-an-api-key-with-the": "{scopemetrics} স্কোপ সহ একটি API কী পাঠান",
+	"server.requests.the-owner-has-not-turned-on-favourites": "ওনার রিকোয়েস্টের নিয়মে ফেভারিট চালু করেননি",
+	"server.requests.link-your-jellyfin-or-emby-account": "আগে আপনার Jellyfin বা Emby অ্যাকাউন্ট লিংক করুন"
 }

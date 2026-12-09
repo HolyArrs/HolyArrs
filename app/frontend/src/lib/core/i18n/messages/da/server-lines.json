@@ -2519,5 +2519,20 @@
 	"server.library.send-kind-movie-show-or-music": "send ?kind=movie, show eller music",
 	"server.library.this-version-s-file-is-back": "filen til denne Version ligger på disken igen; scan titlen igen først",
 	"server.library.version-library-folder-unread": "biblioteksmappen til denne Version kan ikke læses eller er tom; kontrollér at drevet er tilsluttet",
-	"server.plugins.send-for-owner-or-for-everyone": "send {\"for\": \"owner\"} eller {\"for\": \"everyone\", \"kids\": true}"
+	"server.plugins.send-for-owner-or-for-everyone": "send {\"for\": \"owner\"} eller {\"for\": \"everyone\", \"kids\": true}",
+	"server.accounts.removed-s-app-sign-in-on": "{name} fjernede {name2}s app-login på {device}",
+	"server.accounts.removed-the-app-sign-in-on": "{name} fjernede app-loginnet på {device}",
+	"server.accounts.signed-in-the-app-on": "{name} loggede ind i appen på {device}",
+	"server.accounts.no-such-app-sign-in": "der findes ikke noget sådant app-login",
+	"server.accounts.send-device-living-room-tv": "send {\"device\": \"Stuens tv\"}",
+	"server.accounts.sign-in-with-your-password-on": "log først ind med din adgangskode på denne enhed, og bed derefter om et app-login",
+	"server.accounts.you-have-app-sign-ins-remove": "du har {appmax} app-logins; fjern et under Min konto",
+	"server.migrate.default-subtitle-languages-for-shows": "Standardsprog for undertekster til serier",
+	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs har standardsprog for film og serier og en liste pr. titel. Sæt denne på de titler, der brugte den",
+	"server.migrate.new-movies-wish-for-these-languages": "nye film ønsker disse sprog",
+	"server.migrate.new-shows-wish-for-these-languages": "nye serier ønsker disse sprog",
+	"server.migrate.the-default-languages-for-shows-are": "standardsprogene for serier er tilbage, som de var",
+	"server.discover.send-an-api-key-with-the": "send en API-nøgle med omfanget {scopemetrics}",
+	"server.requests.the-owner-has-not-turned-on-favourites": "ejeren har ikke slået favoritter til under Anmodningsregler",
+	"server.requests.link-your-jellyfin-or-emby-account": "forbind først din Jellyfin- eller Emby-konto"
 }

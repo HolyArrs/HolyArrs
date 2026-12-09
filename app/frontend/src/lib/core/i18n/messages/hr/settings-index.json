@@ -223,6 +223,8 @@
 	"settings.index.downloaders.remove-defaults.what-removing-a-download-does-by-default.words": "ukloni obriši datoteke odbačeno traži ponovno",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.label": "Probaj sljedećeg preuzimatelja",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.words": "rezerva preuzimatelj",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.label": "Preuzimaj samostalno",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.words": "zaustavi automatsko preuzimanje ručno",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.label": "Sekundi između slanja jednom preuzimatelju",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.words": "odgoda sekunde slanje",
 	"settings.index.pick-rules.pick-rules-card.quality.label": "Kvaliteta",

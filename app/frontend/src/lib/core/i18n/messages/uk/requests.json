@@ -257,6 +257,8 @@
 	"requests.add.followHint": "Показувати в моєму календарі.",
 	"requests.add.cancel": "Скасувати",
 	"requests.add.submit": "Додати до бібліотеки",
+	"requests.add.laterHint": "Додає до бібліотеки без завантаження. Коли буде місце, виберіть «Завантажити зараз».",
+	"requests.add.later": "Додати на потім",
 	"requests.add.submitChoose": "Додати й вибрати реліз",
 	"requests.addArtist.albums": "Альбоми, за якими стежити",
 	"requests.addArtist.newAlbums": "Нові альбоми",

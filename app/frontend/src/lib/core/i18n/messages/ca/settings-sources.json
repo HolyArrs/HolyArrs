@@ -33,6 +33,8 @@
 	"settings.sources.priority": "Prioritat",
 	"settings.sources.priorityHint": "1–50, el més baix primer i guanya els empats",
 	"settings.sources.seeders": "Mínim de seeders",
+	"settings.sources.freeleech": "Només freeleech",
+	"settings.sources.freeleechHint": "Només agafa les versions que el lloc marca com a freeleech. Encara en pots triar d'altres a mà.",
 	"settings.sources.tags": "Etiquetes",
 	"settings.sources.tagsHint": "Només la fan servir els títols amb una etiqueta coincident",
 	"settings.sources.seedGoal": "Objectiu de compartició",

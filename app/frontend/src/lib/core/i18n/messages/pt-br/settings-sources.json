@@ -33,6 +33,8 @@
 	"settings.sources.priority": "Prioridade",
 	"settings.sources.priorityHint": "1–50, o menor vem primeiro e vence empates",
 	"settings.sources.seeders": "Mínimo de seeders",
+	"settings.sources.freeleech": "Somente freeleech",
+	"settings.sources.freeleechHint": "Pega apenas os lançamentos que o site marca como freeleech. Você ainda pode escolher outros manualmente.",
 	"settings.sources.tags": "Tags",
 	"settings.sources.tagsHint": "Só títulos com uma tag correspondente a usam",
 	"settings.sources.seedGoal": "Meta de seed",

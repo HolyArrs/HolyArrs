@@ -33,6 +33,8 @@
 "settings.sources.priority": "優先度",
 "settings.sources.priorityHint": "1 ~ 50。小さい順に使い、同点なら小さいほうが優先",
 "settings.sources.seeders": "シーダーの最小数",
+	"settings.sources.freeleech": "フリーリーチのみ",
+	"settings.sources.freeleechHint": "サイトがフリーリーチと示すリリースだけを取得します。それ以外も手動で選べます。",
 "settings.sources.tags": "タグ",
 "settings.sources.tagsHint": "一致するタグを持つ作品だけが使います",
 "settings.sources.seedGoal": "シード目標",

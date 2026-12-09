@@ -33,6 +33,8 @@
 	"settings.sources.priority": "Priorité",
 	"settings.sources.priorityHint": "1 à 50, la plus basse d'abord et départage les égalités",
 	"settings.sources.seeders": "Moins de seeders",
+	"settings.sources.freeleech": "Freeleech uniquement",
+	"settings.sources.freeleechHint": "Ne prend que les releases que le site marque comme freeleech. Vous pouvez toujours en choisir d'autres à la main.",
 	"settings.sources.tags": "Étiquettes",
 	"settings.sources.tagsHint": "Seuls les titres avec une étiquette correspondante l'utilisent",
 	"settings.sources.seedGoal": "Objectif de partage",

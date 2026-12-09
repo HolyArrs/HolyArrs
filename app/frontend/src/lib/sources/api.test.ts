@@ -182,3 +182,10 @@ it('keeps a pick limit set elsewhere when the form is saved (#1719)', () => {
 	expect((formBody(formFrom(src)).limits as { grabs_per_window?: number }).grabs_per_window).toBe(7);
 	expect(formBody(formFrom(saved)).limits).not.toHaveProperty('grabs_per_window');
 });
+
+it('freeleech only is sent for torrent Torznab Sources and left out otherwise (#1289)', () => {
+	const on = { ...emptyForm(), freeleech_only: true };
+	expect((formBody(on).limits as { freeleech_only?: boolean }).freeleech_only).toBe(true);
+	expect(formBody({ ...on, protocol: 'usenet' as const }).limits).not.toHaveProperty('freeleech_only');
+	expect(formBody(emptyForm()).limits).not.toHaveProperty('freeleech_only');
+});

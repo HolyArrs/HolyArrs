@@ -257,6 +257,8 @@
 	"requests.add.followHint": "Mostrarla en mi calendario.",
 	"requests.add.cancel": "Cancelar",
 	"requests.add.submit": "Agregar a la Biblioteca",
+	"requests.add.laterHint": "Lo agrega a la biblioteca sin descargarlo. Elige Descargar ahora cuando tengas espacio.",
+	"requests.add.later": "Agregar para más tarde",
 	"requests.add.submitChoose": "Agregar y elegir una versión",
 	"requests.addArtist.albums": "Álbumes que se mantienen al día",
 	"requests.addArtist.newAlbums": "Álbumes nuevos",

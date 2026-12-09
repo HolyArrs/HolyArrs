@@ -33,6 +33,8 @@
 	"settings.sources.priority": "Ưu tiên",
 	"settings.sources.priorityHint": "Ưu tiên",
 	"settings.sources.seeders": "Số seeder tối thiểu",
+	"settings.sources.freeleech": "Chỉ freeleech",
+	"settings.sources.freeleechHint": "Chỉ lấy các bản phát hành mà trang đánh dấu là freeleech. Bạn vẫn có thể tự chọn bản khác.",
 	"settings.sources.tags": "Thẻ",
 	"settings.sources.tagsHint": "Chỉ các tựa có thẻ trùng mới dùng",
 	"settings.sources.seedGoal": "Mục tiêu seed",

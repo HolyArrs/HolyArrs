@@ -33,6 +33,8 @@
 	"settings.sources.priority": "Prioriteetti",
 	"settings.sources.priorityHint": "1–50, pienin ensin ja voittaa tasatilanteet",
 	"settings.sources.seeders": "Vähiten jakajia",
+	"settings.sources.freeleech": "Vain freeleech",
+	"settings.sources.freeleechHint": "Ottaa vain julkaisut, jotka sivusto merkitsee freeleechiksi. Muita voit silti valita käsin.",
 	"settings.sources.tags": "Tunnisteet",
 	"settings.sources.tagsHint": "Vain nimikkeet, joilla on vastaava tunniste, käyttävät sitä",
 	"settings.sources.seedGoal": "Jakotavoite",

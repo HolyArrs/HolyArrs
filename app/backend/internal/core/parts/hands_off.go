@@ -45,6 +45,7 @@ var HandsOffRoutes = map[string]bool{
 	"POST /api/v1/titles/{id}/rename": true, "POST /api/v1/titles/{id}/rescan": true, "POST /api/v1/library/stats/check": true,
 	"POST /api/v1/titles/{id}/versions/{vid}/adopt":  true,
 	"POST /api/v1/titles/{id}/versions/{vid}/relink": true,
+	"POST /api/v1/titles/relink":                     true,
 }
 
 // HandsOffSubtitlesReason is why Subtitles is off while hands-off mode is on.

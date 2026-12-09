@@ -253,6 +253,8 @@
 	"requests.add.followHint": "আমার ক্যালেন্ডারে দেখান।",
 	"requests.add.cancel": "বাতিল",
 	"requests.add.submit": "লাইব্রেরিতে যোগ করুন",
+	"requests.add.laterHint": "ডাউনলোড না করে লাইব্রেরিতে যোগ করে। জায়গা হলে এখনই ডাউনলোড বেছে নিন।",
+	"requests.add.later": "পরের জন্য যোগ করুন",
 	"requests.add.submitChoose": "যোগ করুন ও রিলিজ বাছুন",
 	"requests.addArtist.albums": "যে অ্যালবাম আপ-টু-ডেট রাখা হবে",
 	"requests.addArtist.newAlbums": "নতুন অ্যালবাম",

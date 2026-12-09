@@ -223,6 +223,8 @@
 	"settings.index.downloaders.remove-defaults.what-removing-a-download-does-by-default.words": "poista tiedostot hylkää hae uudelleen",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.label": "Kokeile seuraavaa lataajaa",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.words": "varavaihtoehto lataaja",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.label": "Lataa itsestään",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.words": "pysäytä automaattinen lataus käsin",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.label": "Sekuntia lähetysten välillä yhdelle lataajalle",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.words": "viive sekuntia lähetys",
 	"settings.index.pick-rules.pick-rules-card.quality.label": "Laatu",

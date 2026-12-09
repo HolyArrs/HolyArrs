@@ -257,6 +257,8 @@
 	"requests.add.followHint": "اعرضه في تقويمي.",
 	"requests.add.cancel": "إلغاء",
 	"requests.add.submit": "أضف إلى المكتبة",
+	"requests.add.laterHint": "يضيفه إلى المكتبة دون تنزيل. اختر «نزّل الآن» عندما تتوفر مساحة.",
+	"requests.add.later": "أضف لوقت لاحق",
 	"requests.add.submitChoose": "أضف واختر إصدارًا",
 	"requests.addArtist.albums": "ألبومات تُبقى محدّثة",
 	"requests.addArtist.newAlbums": "ألبومات جديدة",
