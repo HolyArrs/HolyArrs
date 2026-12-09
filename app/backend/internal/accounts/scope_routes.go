@@ -141,6 +141,9 @@ var RouteScopes = map[string]string{
 	"GET /api/v1/auth/sessions":                 webserver.ScopeAdmin,
 	"DELETE /api/v1/auth/sessions":              webserver.ScopeAdmin,
 	"DELETE /api/v1/auth/sessions/{sid}":        webserver.ScopeAdmin,
+	"GET /api/v1/auth/app-tokens":               webserver.ScopeAdmin,
+	"POST /api/v1/auth/app-tokens":              webserver.ScopeAdmin,
+	"DELETE /api/v1/auth/app-tokens/{tid}":      webserver.ScopeAdmin,
 
 	// GET routes that hand out the database, keys, tokens, sign-in
 	// settings or the people list: never the read scope.
@@ -239,6 +242,9 @@ var alsoScopes = map[string]string{
 
 // routeScopeOK reports whether the caller's key scope covers the route.
 func routeScopeOK(who webserver.Caller, pattern string) bool {
+	if isApp(who) {
+		return appRoute(pattern)
+	}
 	if who.HasScope(RouteScope(pattern)) {
 		return true
 	}

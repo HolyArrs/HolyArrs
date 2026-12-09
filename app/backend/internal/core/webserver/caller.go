@@ -26,6 +26,9 @@ const (
 	// ScopeCompat is held only by arr API keys; no other key can be made
 	// with it, and all does not include it.
 	ScopeCompat = "compat"
+	// ScopeApp is a phone or TV app's sign-in (#1676): it reaches only the
+	// everyday routes its person may use, and all does not include it.
+	ScopeApp = "app"
 )
 
 // Caller is the signed-in person behind a request, with how they got in.
@@ -147,7 +150,7 @@ func ScopesCover(held []string, scope string) bool {
 	if scope == ScopeHealthRead && slices.Contains(held, ScopeRead) {
 		return true
 	}
-	return scope != ScopeControl && scope != ScopeMCP && scope != ScopeCompat && slices.Contains(held, ScopeAll)
+	return scope != ScopeControl && scope != ScopeMCP && scope != ScopeCompat && scope != ScopeApp && slices.Contains(held, ScopeAll)
 }
 
 // MaySeeAudit reports whether the person may read audit events (sign-ins,

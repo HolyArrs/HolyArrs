@@ -89,13 +89,7 @@ func (a *Auth) Middleware(next http.Handler) http.Handler {
 			next.ServeHTTP(w, r.WithContext(webserver.ContextWith(ctx, who)))
 			return
 		}
-		k := r.Header.Get(APIKeyHeader)
-		if k == "" && mcpPath(r.URL.Path) {
-			// AI clients send their key as a bearer token.
-			if v, ok := strings.CutPrefix(r.Header.Get("Authorization"), "Bearer "); ok {
-				k = strings.TrimSpace(v)
-			}
-		}
+		k := requestKey(r)
 		if k == "" && mcpPath(r.URL.Path) {
 			// An AI app without a key is told where to sign in, even on the
 			// local network or beside a browser session.
@@ -325,6 +319,24 @@ func (a *Auth) behindHTTPS(r *http.Request) bool {
 
 func wantsPage(r *http.Request) bool {
 	return r.Method == http.MethodGet && !strings.HasPrefix(r.URL.Path, "/api/") && r.URL.Path != "/live"
+}
+
+// requestKey is the key a request sends: the X-Api-Key header, else a
+// bearer token. AI clients send any bearer on the AI route; elsewhere only
+// a HolyArrs key counts (phone and TV apps, #1676), so other bearer tokens
+// still fall through to the session.
+func requestKey(r *http.Request) string {
+	if k := r.Header.Get(APIKeyHeader); k != "" {
+		return k
+	}
+	v, ok := strings.CutPrefix(r.Header.Get("Authorization"), "Bearer ")
+	if v = strings.TrimSpace(v); !ok || v == "" {
+		return ""
+	}
+	if mcpPath(r.URL.Path) || strings.HasPrefix(v, keyPrefix) {
+		return v
+	}
+	return ""
 }
 
 // mcpPath is the AI connection route, the only one a bearer key reaches.
