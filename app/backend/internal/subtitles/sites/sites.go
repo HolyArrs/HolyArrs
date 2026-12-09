@@ -127,6 +127,8 @@ var Kinds = []Kind{
 		Note: "Movies only, found by their IMDb id. No account. Checked against fake pages only."},
 	{Kind: "tvsubtitles", Name: "TVsubtitles", DefaultURL: "https://www.tvsubtitles.net", Shows: true,
 		Note: "Shows only. No account. HolyArrs reads the home page first for the site's cookie and its current search page."},
+	{Kind: "soustitreseu", Name: "sous-titres.eu", DefaultURL: "https://www.sous-titres.eu", Movies: true, Shows: true,
+		Note: "French subtitles, some in English, for shows and movies. No account. Season zips are opened and only your episode is kept. Used gently: one call every 2 seconds at most."},
 	{Kind: "bsplayer", Name: "BSPlayer", DefaultURL: "http://s1.api.bsplayer-subtitles.com", Movies: true, Shows: true, DefaultOff: true,
 		Note: "Movies and shows, matched by the video file's hash, so it needs the file on disk. No account. Starts turned off: the site is often down. Checked against fake replies only."},
 	{Kind: "napiprojekt", Name: "NapiProjekt", DefaultURL: "https://napiprojekt.pl", Movies: true, Shows: true,
@@ -194,6 +196,8 @@ func New(kind string, cfg Config) (Site, error) {
 		return newTVSubs(c), nil
 	case "titlovi":
 		return newTitlovi(c), nil
+	case "soustitreseu":
+		return newSousTitresEU(c), nil
 	case "bsplayer":
 		return newBSPlayer(c), nil
 	case "napiprojekt":

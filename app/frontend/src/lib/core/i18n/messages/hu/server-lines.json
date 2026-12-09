@@ -244,6 +244,7 @@
 	"server.discover.too-many-lookups-try-again-in": "túl sok keresés; próbálja újra egy perc múlva",
 	"server.discover.type-must-be-all-movies-or": "a típus all, movies vagy shows lehet",
 	"server.discover.type-must-be-all-movies-or-2": "a típus all, movies vagy shows, a régió pedig országkód legyen",
+	"server.downloads.no-file-is-in-the-way": "már nincs fájl ennek a letöltésnek az útjában; importáld újra",
 	"server.downloads.a-tracker-is-an-http-https": "a tracker az interneten lévő http-, https- vagy udp-cím (a helyiekhez a Letöltő helyi hálózati hozzáférése kell): {u}",
 	"server.downloads.add-500-torrents-at-most-at": "egyszerre legfeljebb 500 torrent adható hozzá",
 	"server.downloads.added": "Hozzáadva",
@@ -2534,5 +2535,16 @@
 	"server.migrate.the-default-languages-for-shows-are": "a sorozatok alapértelmezett nyelvei visszaálltak a régire",
 	"server.discover.send-an-api-key-with-the": "küldj egy API-kulcsot a(z) {scopemetrics} hatókörrel",
 	"server.requests.the-owner-has-not-turned-on-favourites": "a tulajdonos nem kapcsolta be a kedvenceket a Kérési szabályokban",
-	"server.requests.link-your-jellyfin-or-emby-account": "először kapcsold össze a Jellyfin- vagy Emby-fiókodat"
+	"server.requests.link-your-jellyfin-or-emby-account": "először kapcsold össze a Jellyfin- vagy Emby-fiókodat",
+	"server.requests.the-owner-has-not-added-a": "a tulajdonos nem adott hozzá Trakt-alkalmazást a Beállítások > Külső listák alatt",
+	"server.requests.your-account-may-not-use-trakt": "a fiókod itt nem használhatja a Traktot",
+	"server.requests.only-the-owner-signs-in-with": "Itt csak a tulajdonos jelentkezik be a Trakt szolgáltatásba. A saját Trakt-fiókodat a Saját fiók alatt kapcsolhatod be.",
+	"server.requests.send-key-simkl-app-client-id": "küldje: {\"key\": \"<Simkl app client id>\"}",
+	"server.requests.the-owner-has-not-added-a-2": "a tulajdonos nem adott hozzá Simkl-alkalmazást a Beállítások > Külső listák alatt",
+	"server.requests.your-account-may-not-use-simkl": "a fiókod itt nem használhatja a Simkl szolgáltatást",
+	"server.metadata.add-your-simkl-app-s-client": "először add meg a Simkl-alkalmazásod client id-ját",
+	"server.metadata.start-the-simkl-sign-in-first": "először indítsd el a bejelentkezést a Simkl szolgáltatásba",
+	"server.metadata.simkl-ended-the-sign-in-sign": "a Simkl szolgáltatás lezárta a bejelentkezést; jelentkezz be újra a Saját fiók alatt",
+	"server.metadata.simkl-turned-down-the-simkl-app": "a Simkl szolgáltatás elutasította a Simkl-alkalmazás client id-ját; ellenőrizd a Beállítások > Külső listák alatt",
+	"server.metadata.simkl-is-not-answering-right-now": "a Simkl szolgáltatás most nem válaszol; próbáld újra egy kicsit később"
 }

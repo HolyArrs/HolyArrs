@@ -87,6 +87,7 @@
 	"sources.uses.feed": "jaunāko saraksts",
 	"sources.uses.hand": "meklēšana ar roku",
 	"sources.uses.none": "netiek izmantots",
+	"sources.uses.onlyIfEmpty": "tikai tad, ja citi neko neatrod",
 	"sources.bridge.removeTitle": "Noņemt {name}?",
 	"sources.bridge.find": "Atrast {name} manā tīklā",
 	"sources.bridge.noneFound": "Jūsu tīklā neatbildēja neviens {name}.",

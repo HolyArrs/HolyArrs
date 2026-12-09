@@ -38,6 +38,8 @@ type RemoveChoice struct {
 	DeleteFiles           bool `json:"delete_files"`
 	NeverAdd              bool `json:"never_add"`
 	AcknowledgeProtection bool `json:"acknowledge_protection"`
+	// Leftover lets a found file with a leftover reason go (RemoveLeftover).
+	Leftover bool `json:"-"`
 }
 
 // RemoveFile is one File in a delete. Paths are relative to the Library
@@ -216,7 +218,7 @@ func planFile(ctx context.Context, db Reader, p *RemovePlan, t mediafiles.Title,
 		rf.Why, rf.Reason = "kept: files stay on disk unless you choose to delete them", "kept"
 	case lf.LookOnly:
 		rf.Why, rf.Reason = "kept: the Library folder is look-only; HolyArrs never deletes files there", "look_only"
-	case f.Origin != "imported" && f.Origin != "adopted":
+	case f.Origin != "imported" && f.Origin != "adopted" && !leftoverCopy(f, c):
 		rf.Why, rf.Reason = "kept: found on disk, not imported or adopted; HolyArrs never deletes it", "found"
 	case f.State == "missing":
 		rf.Why, rf.Reason = "kept: the file is not on disk", "missing"
@@ -379,12 +381,18 @@ func (s *Service) removeEmptyFolders(ctx context.Context, titleID int64, held []
 	vs, _ := database.Select[mediafiles.Version](ctx, db, "versions", "title_id = ?", titleID)
 	names := map[string]bool{}
 	if st, err := mediafiles.ReadNaming(ctx, db); err == nil {
+		var t mediafiles.Title
+		_ = database.Get(ctx, db, "titles", titleID, &t)
+		show := mediafiles.NameFacts{Title: t.Name, TMDB: t.SourceIDs["tmdb"], TVDB: t.SourceIDs["tvdb"], IMDB: t.SourceIDs["imdb"]}
+		if t.Year != nil {
+			show.Year = *t.Year
+		}
 		rows, err := db.QueryContext(ctx, "SELECT DISTINCT json_extract(numbers, '$.season') FROM items WHERE title_id = ? AND json_extract(numbers, '$.season') IS NOT NULL", titleID)
 		if err == nil {
 			for rows.Next() {
 				var n int
 				if rows.Scan(&n) == nil {
-					for _, name := range []string{mediafiles.SeasonFolder(st, n), fmt.Sprintf("Season %d", n), fmt.Sprintf("Season %02d", n)} {
+					for _, name := range []string{mediafiles.SeasonFolder(st, show, n), fmt.Sprintf("Season %d", n), fmt.Sprintf("Season %02d", n)} {
 						if name != "" {
 							names[strings.ToLower(name)] = true
 						}

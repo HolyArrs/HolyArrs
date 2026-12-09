@@ -633,5 +633,7 @@
 	"requests.add.mainFolder": "Stessa cartella della copia principale",
 	"requests.add.pickInGroup": "Il gruppo di archiviazione {group} è impostato su Manuale: scegli una delle sue cartelle.",
 	"requests.add.autoGoes": "Va in {folder} ({group}).",
-	"requests.add.autoNone": "Al momento nessun gruppo di archiviazione ha una cartella con spazio."
+	"requests.add.autoNone": "Al momento nessun gruppo di archiviazione ha una cartella con spazio.",
+	"requests.lists.simkl": "Lista Simkl",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

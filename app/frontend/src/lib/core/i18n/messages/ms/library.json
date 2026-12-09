@@ -174,6 +174,7 @@
 	"library.import.askScanRestOne": "1 folder yang ditandakan belum diambil alih. Mengimbas yang selebihnya membuang tandanya. Imbas yang selebihnya?",
 	"library.import.askScanRestMany": "{n} folder yang ditandakan belum diambil alih. Mengimbas yang selebihnya membuang tanda mereka. Imbas yang selebihnya?",
 	"library.import.notCount": "{n} tidak diambil alih. Sebabnya ada dalam senarai di bawah.",
+	"library.import.extraCount": "Direkodkan sebagai salinan tambahan tajuk yang sudah ada dalam Pustaka: {n}.",
 	"library.import.first": "{limit} folder pertama, sehingga {next}.",
 	"library.import.adoptFolder": "Ambil alih {folder}",
 	"library.import.orOne": "Atau salah satu daripada ini",

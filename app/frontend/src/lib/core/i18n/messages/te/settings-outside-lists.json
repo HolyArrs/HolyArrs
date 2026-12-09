@@ -95,5 +95,11 @@
 	"settings.outsideLists.traktSignOut": "Trakt నుండి సైన్ అవుట్",
 	"settings.outsideLists.traktSignedIn": "Traktకు సైన్ ఇన్ అయ్యారు",
 	"settings.outsideLists.traktSignedOut": "Trakt నుండి సైన్ అవుట్ అయ్యారు",
-	"settings.outsideLists.traktClientSecretLabel": "Client secret (మీ Trakt యాప్‌కు ఉంటే మాత్రమే)"
+	"settings.outsideLists.traktClientSecretLabel": "Client secret (మీ Trakt యాప్‌కు ఉంటే మాత్రమే)",
+	"settings.outsideLists.traktOwnerOnly": "ఇక్కడ యజమాని మాత్రమే Trakt‌లో సైన్ ఇన్ చేస్తారు. మీ స్వంత Trakt‌తో <a>నా ఖాతా</a>లో సైన్ ఇన్ చేయండి.",
+	"settings.outsideLists.simklKey": "Simkl కీ",
+	"settings.outsideLists.simklKeySaved": "Simkl కీ సేవ్ అయింది",
+	"settings.outsideLists.simklInfo": "Simkl జాబితాలకు simkl.comలో మీరు తయారు చేసే Simkl యాప్ Client ID అవసరం. ఇది ఎన్‌క్రిప్ట్ చేసి ఉంచబడుతుంది, మళ్లీ పూర్తిగా చూపబడదు.",
+	"settings.outsideLists.pasteSimklKey": "మీ Simkl API కీ పేస్ట్ చేయండి",
+	"settings.outsideLists.replaceSimklKey": "Simkl కీ మార్చండి"
 }

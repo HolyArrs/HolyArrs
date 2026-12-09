@@ -87,6 +87,7 @@
 	"sources.uses.feed": "قائمة الأحدث",
 	"sources.uses.hand": "بحث يدوي",
 	"sources.uses.none": "غير مستخدم",
+	"sources.uses.onlyIfEmpty": "فقط عندما لا تجد المصادر الأخرى شيئًا",
 	"sources.bridge.removeTitle": "إزالة {name}؟",
 	"sources.bridge.find": "البحث عن {name} في شبكتي",
 	"sources.bridge.noneFound": "لم يستجب أي {name} في شبكتك.",

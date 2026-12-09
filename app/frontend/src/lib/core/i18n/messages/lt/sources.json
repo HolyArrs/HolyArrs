@@ -87,6 +87,7 @@
 	"sources.uses.feed": "naujausių sąrašas",
 	"sources.uses.hand": "paieška ranka",
 	"sources.uses.none": "nenaudojamas",
+	"sources.uses.onlyIfEmpty": "tik kai kiti nieko neranda",
 	"sources.bridge.removeTitle": "Pašalinti {name}?",
 	"sources.bridge.find": "Rasti {name} mano tinkle",
 	"sources.bridge.noneFound": "Jūsų tinkle neatsakė nė vienas {name}.",

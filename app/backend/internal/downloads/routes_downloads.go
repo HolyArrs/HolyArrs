@@ -96,6 +96,13 @@ type DownloadRow struct {
 	DownloaderID int64  `json:"downloader_id,omitempty"`
 	Hash         string `json:"hash,omitempty"`
 	Category     string `json:"category,omitempty"`
+	// Tags are the torrent client's own tags. Automatic says HolyArrs started
+	// this download itself, not a person.
+	Tags      []string `json:"tags,omitempty"`
+	Automatic bool     `json:"automatic,omitempty"`
+	// Group joins the torrents of one Downloader that seed the same data
+	// (cross-seeds); "" for a torrent with no twin.
+	Group string `json:"group,omitempty"`
 	// RequestedBy names who added the row's Library title ("Added in
 	// <client>" for an outside item whose title nobody added by hand).
 	// SourceName and SourceID are the Source the release came from, for
@@ -434,6 +441,9 @@ func (a *Web) DownloadsView(w http.ResponseWriter, r *http.Request) {
 		}
 		n := names[d.DownloaderID]
 		row.Downloader, row.DownloaderKind, row.Protocol = n.Name, n.Adapter, n.Protocol
+		if manage {
+			a.storeLabels(&row, d.DownloaderID, d.ExternalID)
+		}
 		// A torrent of HolyArrs' own is also addressed by Downloader and hash,
 		// so a selection can act on it together with outside torrents.
 		if h := strings.ToLower(d.ExternalID); n.Protocol == "torrent" && validHash(h) {
@@ -577,6 +587,19 @@ func (a *Web) DownloadsView(w http.ResponseWriter, r *http.Request) {
 			}
 		}
 		a.markFilesStay(ctx, rows, names)
+		if a.DLSync != nil {
+			all := make([]*DownloadRow, 0, len(rows)+len(outside))
+			for i := range rows {
+				all = append(all, &rows[i])
+			}
+			for i := range outside {
+				all = append(all, &outside[i])
+			}
+			markGroups(all, func(id int64, hash string) (Job, bool) {
+				j, ok := a.DLSync.Store.Current(id).Items[strings.ToLower(hash)]
+				return j, ok
+			})
+		}
 	}
 	// Totals count every row, before the outside rows are paged: download
 	// speed from what is moving, upload from everything that sends (seeding

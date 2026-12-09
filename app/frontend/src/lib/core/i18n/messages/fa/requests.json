@@ -633,5 +633,7 @@
 	"requests.add.mainFolder": "همان پوشهٔ نسخهٔ اصلی",
 	"requests.add.pickInGroup": "گروه ذخیره‌سازی {group} روی دستی تنظیم شده است: یکی از پوشه‌هایش را انتخاب کنید.",
 	"requests.add.autoGoes": "به {folder} می‌رود ({group}).",
-	"requests.add.autoNone": "اکنون هیچ گروه ذخیره‌سازی پوشه‌ای با جای خالی ندارد."
+	"requests.add.autoNone": "اکنون هیچ گروه ذخیره‌سازی پوشه‌ای با جای خالی ندارد.",
+	"requests.lists.simkl": "فهرست Simkl",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

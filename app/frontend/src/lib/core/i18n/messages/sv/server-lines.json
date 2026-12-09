@@ -244,6 +244,7 @@
 	"server.discover.too-many-lookups-try-again-in": "för många uppslagningar; försök igen om en minut",
 	"server.discover.type-must-be-all-movies-or": "type måste vara all, movies eller shows",
 	"server.discover.type-must-be-all-movies-or-2": "type måste vara all, movies eller shows och region en landskod",
+	"server.downloads.no-file-is-in-the-way": "ingen fil står längre i vägen för den här nedladdningen; importera igen",
 	"server.downloads.a-tracker-is-an-http-https": "en tracker är en http-, https- eller udp-adress på internet (lokala kräver nedladdarens åtkomst till det lokala nätverket): {u}",
 	"server.downloads.add-500-torrents-at-most-at": "lägg till högst 500 torrenter åt gången",
 	"server.downloads.added": "Tillagd",
@@ -2534,5 +2535,16 @@
 	"server.migrate.the-default-languages-for-shows-are": "standardspråken för serier är tillbaka som de var",
 	"server.discover.send-an-api-key-with-the": "skicka en API-nyckel med omfånget {scopemetrics}",
 	"server.requests.the-owner-has-not-turned-on-favourites": "ägaren har inte slagit på favoriter under Förfrågningsregler",
-	"server.requests.link-your-jellyfin-or-emby-account": "länka ditt Jellyfin- eller Emby-konto först"
+	"server.requests.link-your-jellyfin-or-emby-account": "länka ditt Jellyfin- eller Emby-konto först",
+	"server.requests.the-owner-has-not-added-a": "ägaren har inte lagt till en Trakt-app under Inställningar > Externa listor",
+	"server.requests.your-account-may-not-use-trakt": "ditt konto får inte använda Trakt här",
+	"server.requests.only-the-owner-signs-in-with": "Här loggar bara ägaren in med Trakt. Logga in med ditt eget Trakt under Mitt konto.",
+	"server.requests.send-key-simkl-app-client-id": "skicka {\"key\": \"<Simkl app client id>\"}",
+	"server.requests.the-owner-has-not-added-a-2": "ägaren har inte lagt till en Simkl-app under Inställningar > Externa listor",
+	"server.requests.your-account-may-not-use-simkl": "ditt konto får inte använda Simkl här",
+	"server.metadata.add-your-simkl-app-s-client": "lägg först till client id för din Simkl-app",
+	"server.metadata.start-the-simkl-sign-in-first": "starta först inloggningen på Simkl",
+	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl avslutade inloggningen; logga in med Simkl igen under Mitt konto",
+	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl avvisade Simkl-appens client id; kontrollera det under Inställningar > Externa listor",
+	"server.metadata.simkl-is-not-answering-right-now": "Simkl svarar inte just nu; försök igen om en stund"
 }

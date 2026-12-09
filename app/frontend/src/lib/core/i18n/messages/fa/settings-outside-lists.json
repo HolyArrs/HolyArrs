@@ -95,5 +95,11 @@
 	"settings.outsideLists.traktSignOut": "خروج از Trakt",
 	"settings.outsideLists.traktSignedIn": "به Trakt وارد شدی",
 	"settings.outsideLists.traktSignedOut": "از Trakt خارج شدی",
-	"settings.outsideLists.traktClientSecretLabel": "Client secret (فقط اگر برنامه Trakt شما آن را دارد)"
+	"settings.outsideLists.traktClientSecretLabel": "Client secret (فقط اگر برنامه Trakt شما آن را دارد)",
+	"settings.outsideLists.traktOwnerOnly": "اینجا فقط مالک وارد Trakt می‌شود. با Trakt خودتان از <a>حساب من</a> وارد شوید.",
+	"settings.outsideLists.simklKey": "کلید Simkl",
+	"settings.outsideLists.simklKeySaved": "کلید Simkl ذخیره شد",
+	"settings.outsideLists.simklInfo": "فهرست‌های Simkl به Client ID یک برنامه Simkl نیاز دارند که در simkl.com می‌سازی. رمزگذاری‌شده ذخیره می‌شود و دیگر کامل نشان داده نمی‌شود.",
+	"settings.outsideLists.pasteSimklKey": "کلید API خودت از Simkl را بچسبان",
+	"settings.outsideLists.replaceSimklKey": "عوض کردن کلید Simkl"
 }

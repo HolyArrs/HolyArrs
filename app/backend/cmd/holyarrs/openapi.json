@@ -3969,6 +3969,10 @@
             ],
             "type": "string"
           },
+          "letter_keep_articles": {
+            "description": "Letter folders use the name as written, keeping a leading The, A or An: T/The Matrix (1999)/ instead of M/ (default off).",
+            "type": "boolean"
+          },
           "multi_disc_track_pattern": {
             "description": "Track file on an album of more than one disc without disc folders; must hold {disc} and {track} (default {disc}-{track} - {track_title}).",
             "type": "string"
@@ -30099,7 +30103,7 @@
         "x-holyarrs-scope": "read"
       },
       "put": {
-        "description": "Sets the mode and saves own keys (an empty key removes it, a left-out key stays). A mode change applies at once.",
+        "description": "Sets the mode, the extras ticked (extras: under own, a list of streaming, charts, wiki and anime to also ask the server for; true or false still mean all or none) and saves own keys (an empty key removes it, a left-out key stays). A mode change applies at once.",
         "operationId": "putMetadataSettings",
         "requestBody": {
           "content": {
@@ -36319,6 +36323,64 @@
       }
     },
     "/api/v1/titles/{id}/leftovers/{fid}": {
+      "delete": {
+        "description": "Sends one leftover copy of a title (a found video kept for a reason, not left alone) to the holding folder, where Recently deleted can restore it. The title's own files and searches are not touched.",
+        "operationId": "deleteLeftover",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "fid",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The delete plan, carried out."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No such title or file."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The file is kept (not a leftover copy, protected, look-only or hands-off), with the plan."
+          }
+        },
+        "summary": "Deletes one leftover copy",
+        "x-holyarrs-part": "title",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "write"
+      },
       "put": {
         "description": "Sets whether one leftover file is dismissed from the list.",
         "operationId": "dismissLeftover",

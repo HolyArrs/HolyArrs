@@ -14,6 +14,21 @@ import (
 // "S01", "Specials", "Staffel 2", "Saison 3", "Temporada 1".
 var reSeasonFolder = regexp.MustCompile(`(?i)^(season|series|staffel|saison|temporada|stagione|seizoen|sezon|s)[ ._-]*\d+|^specials?$|^extras?$`)
 
+// reTitledSeason is the end of a season folder that carries the show's
+// name first, as the season folder pattern may: "Breaking Bad Season 01".
+var reTitledSeason = regexp.MustCompile(`(?i)^[ ._-]+(season|series|staffel|saison|temporada|stagione|seizoen|sezon|s)[ ._-]*\d+$`)
+
+var reShowYearTag = regexp.MustCompile(` *[(\[{].*$`)
+
+// seasonFolderOf says sub is a season folder inside the show folder show.
+func seasonFolderOf(show, sub string) bool {
+	if reSeasonFolder.MatchString(sub) {
+		return true
+	}
+	name := reShowYearTag.ReplaceAllString(show, "")
+	return name != "" && len(sub) > len(name) && strings.EqualFold(sub[:len(name)], name) && reTitledSeason.MatchString(sub[len(name):])
+}
+
 // ShowFolders lists the show folders of a show Library folder as paths
 // under it, sorted. A folder that groups shows (a letter such as O, 0-9
 // or #, or a genre or language folder whose folders hold seasons) is read
@@ -57,7 +72,7 @@ func showGroupOf(dir, name string) ([]string, bool) {
 		if !ScanWants(e, "") {
 			continue
 		}
-		if reSeasonFolder.MatchString(e.Name()) {
+		if seasonFolderOf(name, e.Name()) {
 			return nil, false
 		}
 		subs = append(subs, e.Name())
@@ -75,7 +90,7 @@ func showGroupOf(dir, name string) ([]string, bool) {
 			continue
 		}
 		for _, e := range inner {
-			if e.IsDir() && reSeasonFolder.MatchString(e.Name()) {
+			if e.IsDir() && seasonFolderOf(s, e.Name()) {
 				return subs, true
 			}
 		}

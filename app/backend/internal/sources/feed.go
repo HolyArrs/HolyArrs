@@ -42,6 +42,8 @@ const (
 	SettingRefuseEarly = "refuse_early_releases"
 	SettingEarlyGrace  = "early_release_grace_hours"
 	SettingRefuseTiny  = "refuse_tiny_releases"
+	// A download whose audio lacks the Version's languages is turned down and searched again. Off unless "true".
+	SettingTurnDownAudio = "turn_down_wrong_audio"
 
 	// SettingHoldUnknown holds a Release of unknown size or date for a person to choose in automatic searches. Off by default, so such a Release only gets a warning.
 	SettingHoldUnknown = "hold_unknown_releases"

@@ -633,5 +633,7 @@
 	"requests.add.mainFolder": "La mateixa carpeta que la còpia principal",
 	"requests.add.pickInGroup": "El grup d'emmagatzematge {group} està en Manual: tria una de les seves carpetes.",
 	"requests.add.autoGoes": "Va a {folder} ({group}).",
-	"requests.add.autoNone": "Ara cap grup d'emmagatzematge té una carpeta amb espai."
+	"requests.add.autoNone": "Ara cap grup d'emmagatzematge té una carpeta amb espai.",
+	"requests.lists.simkl": "Llista de Simkl",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

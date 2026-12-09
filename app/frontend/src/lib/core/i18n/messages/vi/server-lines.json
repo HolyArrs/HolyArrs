@@ -244,6 +244,7 @@
 	"server.discover.too-many-lookups-try-again-in": "quá nhiều lượt tra cứu; hãy thử lại sau một phút",
 	"server.discover.type-must-be-all-movies-or": "type phải là all, movies hoặc shows",
 	"server.discover.type-must-be-all-movies-or-2": "type phải là all, movies hoặc shows và region là mã quốc gia",
+	"server.downloads.no-file-is-in-the-way": "không còn tệp nào chắn lượt tải này nữa; hãy nhập lại",
 	"server.downloads.a-tracker-is-an-http-https": "tracker là một địa chỉ http, https hoặc udp trên internet (địa chỉ cục bộ cần Trình tải được truy cập mạng cục bộ): {u}",
 	"server.downloads.add-500-torrents-at-most-at": "mỗi lần chỉ thêm tối đa 500 torrent",
 	"server.downloads.added": "Đã thêm",
@@ -2534,5 +2535,16 @@
 	"server.migrate.the-default-languages-for-shows-are": "các ngôn ngữ mặc định cho phim bộ đã trở lại như cũ",
 	"server.discover.send-an-api-key-with-the": "hãy gửi khóa API có phạm vi {scopemetrics}",
 	"server.requests.the-owner-has-not-turned-on-favourites": "chủ sở hữu chưa bật mục yêu thích trong Quy tắc yêu cầu",
-	"server.requests.link-your-jellyfin-or-emby-account": "hãy liên kết tài khoản Jellyfin hoặc Emby trước"
+	"server.requests.link-your-jellyfin-or-emby-account": "hãy liên kết tài khoản Jellyfin hoặc Emby trước",
+	"server.requests.the-owner-has-not-added-a": "chủ sở hữu chưa thêm ứng dụng Trakt trong Cài đặt > Danh sách bên ngoài",
+	"server.requests.your-account-may-not-use-trakt": "tài khoản của bạn không thể dùng Trakt ở đây",
+	"server.requests.only-the-owner-signs-in-with": "Ở đây chỉ chủ sở hữu đăng nhập Trakt. Hãy đăng nhập Trakt của bạn trong Tài khoản của tôi.",
+	"server.requests.send-key-simkl-app-client-id": "gửi {\"key\": \"<Simkl app client id>\"}",
+	"server.requests.the-owner-has-not-added-a-2": "chủ sở hữu chưa thêm ứng dụng Simkl trong Cài đặt > Danh sách bên ngoài",
+	"server.requests.your-account-may-not-use-simkl": "tài khoản của bạn không thể dùng Simkl ở đây",
+	"server.metadata.add-your-simkl-app-s-client": "hãy thêm client id của ứng dụng Simkl trước",
+	"server.metadata.start-the-simkl-sign-in-first": "hãy bắt đầu đăng nhập Simkl trước",
+	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl đã kết thúc phiên đăng nhập; hãy đăng nhập Simkl lại trong Tài khoản của tôi",
+	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl đã từ chối client id của ứng dụng Simkl; hãy kiểm tra trong Cài đặt > Danh sách bên ngoài",
+	"server.metadata.simkl-is-not-answering-right-now": "Simkl hiện không phản hồi; hãy thử lại sau giây lát"
 }

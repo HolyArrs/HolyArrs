@@ -633,5 +633,7 @@
 	"requests.add.mainFolder": "Същата папка като основното копие",
 	"requests.add.pickInGroup": "Групата за съхранение {group} е на ръчен избор: изберете една от папките ѝ.",
 	"requests.add.autoGoes": "Отива в {folder} ({group}).",
-	"requests.add.autoNone": "В момента никоя група за съхранение няма папка с място."
+	"requests.add.autoNone": "В момента никоя група за съхранение няма папка с място.",
+	"requests.lists.simkl": "Списък от Simkl",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

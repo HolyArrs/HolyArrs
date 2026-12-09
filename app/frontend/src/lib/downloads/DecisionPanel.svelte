@@ -80,6 +80,25 @@
 		}
 	}
 
+	// Replace it: the file HolyArrs did not place goes to Recently deleted and the download takes its place; it comes back if the import fails.
+	// Keep the one there: a rescan links that file to the movie or episode, and nothing on disk changes.
+	async function inTheWay(d: Decision, key: string, action: 'replace_in_the_way' | 'keep_in_the_way') {
+		const replace = action === 'replace_in_the_way';
+		if (replace && !(await askSure(t('downloads.dp.askReplaceInTheWay', { name: decisionName(d) }), { yes: t('downloads.dp.replaceIt') }))) return;
+		busy = key;
+		try {
+			await api.post(`/needs-decision/${d.slot_id}/decide`, { action });
+			toasts.push(t(replace ? 'downloads.dp.replacedInTheWay' : 'downloads.dp.keptInTheWay', { name: decisionName(d) }), 'ok');
+			await refreshDecisions();
+			ondone?.();
+		} catch (e) {
+			toasts.push(t('downloads.dp.importFailed'), 'fail', { body: reasonWords(plainReason(message(e)).text) });
+			await refreshDecisions();
+		} finally {
+			busy = '';
+		}
+	}
+
 	// Import again: the folder, the mount or the permission the reason names is fixed, so the same download is imported once more.
 	async function importAgain(d: Decision, key: string) {
 		busy = key;
@@ -210,6 +229,9 @@
 					<Button size="sm" variant="primary" href={to('/settings/downloaders')} data-testid="decision-fix">{t('downloads.dp.openDownloaders')}</Button>
 				{:else if fix === 'import'}
 					<Button size="sm" variant="primary" onclick={() => importFile(d, key)} disabled={busy === key} busy={busy === key} data-testid="decision-fix">{t('downloads.dp.importFile')}</Button>
+				{:else if fix === 'replace'}
+					<Button size="sm" variant="primary" onclick={() => inTheWay(d, key, 'replace_in_the_way')} disabled={busy === key} busy={busy === key} data-testid="decision-fix">{t('downloads.dp.replaceIt')}</Button>
+					<Button size="sm" onclick={() => inTheWay(d, key, 'keep_in_the_way')} disabled={busy === key} data-testid="decision-keep-there">{t('downloads.dp.keepThere')}</Button>
 				{:else if fix === 'again'}
 					<Button size="sm" variant="primary" onclick={() => importAgain(d, key)} disabled={busy === key || !!d.reading} busy={busy === key} data-testid="decision-fix">{t('downloads.act.importAgain')}</Button>
 				{:else if fix === 'match'}

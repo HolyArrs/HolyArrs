@@ -633,5 +633,7 @@
 	"requests.add.mainFolder": "A mesma pasta da cópia principal",
 	"requests.add.pickInGroup": "O grupo de armazenamento {group} está em Manual: escolha uma das suas pastas.",
 	"requests.add.autoGoes": "Vai para {folder} ({group}).",
-	"requests.add.autoNone": "Nenhum grupo de armazenamento tem agora uma pasta com espaço."
+	"requests.add.autoNone": "Nenhum grupo de armazenamento tem agora uma pasta com espaço.",
+	"requests.lists.simkl": "Lista do Simkl",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

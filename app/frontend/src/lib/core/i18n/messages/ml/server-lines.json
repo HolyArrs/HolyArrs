@@ -239,6 +239,7 @@
 	"server.discover.too-many-lookups-try-again-in": "വളരെയധികം തിരയലുകൾ; ഒരു മിനിറ്റിന് ശേഷം വീണ്ടും ശ്രമിക്കുക",
 	"server.discover.type-must-be-all-movies-or": "type all, movies അല്ലെങ്കിൽ shows ആയിരിക്കണം",
 	"server.discover.type-must-be-all-movies-or-2": "type all, movies അല്ലെങ്കിൽ shows ആയിരിക്കണം, region ഒരു രാജ്യ കോഡും",
+	"server.downloads.no-file-is-in-the-way": "ഈ ഡൗൺലോഡിന് തടസ്സമായി ഇനി ഫയലൊന്നുമില്ല; വീണ്ടും ഇമ്പോർട്ട് ചെയ്യുക",
 	"server.downloads.a-tracker-is-an-http-https": "tracker എന്നത് ഇന്റർനെറ്റിലെ http, https അല്ലെങ്കിൽ udp വിലാസമാണ് (ലോക്കലായവയ്ക്ക് ഡൗൺലോഡറിന്റെ ലോക്കൽ നെറ്റ്‌വർക്ക് ആക്സസ് വേണം): {u}",
 	"server.downloads.add-500-torrents-at-most-at": "ഒരേസമയം പരമാവധി 500 torrent-കൾ ചേർക്കുക",
 	"server.downloads.added": "ചേർത്തു",
@@ -2534,5 +2535,16 @@
 	"server.migrate.the-default-languages-for-shows-are": "ഷോകളുടെ ഡിഫോൾട്ട് ഭാഷകൾ പഴയതുപോലെ ആക്കി",
 	"server.discover.send-an-api-key-with-the": "{scopemetrics} സ്കോപ്പുള്ള ഒരു API കീ അയയ്ക്കുക",
 	"server.requests.the-owner-has-not-turned-on-favourites": "അഭ്യർത്ഥന നിയമങ്ങളിൽ പ്രിയപ്പെട്ടവ ഉടമ ഓണാക്കിയിട്ടില്ല",
-	"server.requests.link-your-jellyfin-or-emby-account": "ആദ്യം നിങ്ങളുടെ Jellyfin അല്ലെങ്കിൽ Emby അക്കൗണ്ട് ലിങ്ക് ചെയ്യുക"
+	"server.requests.link-your-jellyfin-or-emby-account": "ആദ്യം നിങ്ങളുടെ Jellyfin അല്ലെങ്കിൽ Emby അക്കൗണ്ട് ലിങ്ക് ചെയ്യുക",
+	"server.requests.the-owner-has-not-added-a": "ഉടമ ക്രമീകരണങ്ങൾ > പുറത്തെ ലിസ്റ്റുകളിൽ Trakt ആപ്പ് ചേർത്തിട്ടില്ല",
+	"server.requests.your-account-may-not-use-trakt": "നിങ്ങളുടെ അക്കൗണ്ടിന് ഇവിടെ Trakt ഉപയോഗിക്കാനാവില്ല",
+	"server.requests.only-the-owner-signs-in-with": "ഇവിടെ ഉടമ മാത്രമാണ് Trakt-ൽ സൈൻ ഇൻ ചെയ്യുന്നത്. നിങ്ങളുടെ സ്വന്തം Trakt എന്റെ അക്കൗണ്ട്-ൽ സൈൻ ഇൻ ചെയ്യുക.",
+	"server.requests.send-key-simkl-app-client-id": "അയയ്ക്കുക {\"key\": \"<Simkl app client id>\"}",
+	"server.requests.the-owner-has-not-added-a-2": "ഉടമ ക്രമീകരണങ്ങൾ > പുറത്തെ ലിസ്റ്റുകളിൽ Simkl ആപ്പ് ചേർത്തിട്ടില്ല",
+	"server.requests.your-account-may-not-use-simkl": "നിങ്ങളുടെ അക്കൗണ്ടിന് ഇവിടെ Simkl ഉപയോഗിക്കാനാവില്ല",
+	"server.metadata.add-your-simkl-app-s-client": "ആദ്യം നിങ്ങളുടെ Simkl ആപ്പിന്റെ client id ചേർക്കുക",
+	"server.metadata.start-the-simkl-sign-in-first": "ആദ്യം Simkl സൈൻ ഇൻ തുടങ്ങുക",
+	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl സൈൻ ഇൻ അവസാനിപ്പിച്ചു; എന്റെ അക്കൗണ്ടിൽ വീണ്ടും Simkl-ൽ സൈൻ ഇൻ ചെയ്യുക",
+	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl, Simkl ആപ്പിന്റെ client id നിരസിച്ചു; ക്രമീകരണങ്ങൾ > പുറത്തെ ലിസ്റ്റുകളിൽ അത് പരിശോധിക്കുക",
+	"server.metadata.simkl-is-not-answering-right-now": "Simkl ഇപ്പോൾ മറുപടി നൽകുന്നില്ല; അൽപ്പം കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക"
 }

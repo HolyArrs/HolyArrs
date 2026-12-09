@@ -633,5 +633,7 @@
 	"requests.add.mainFolder": "Cùng thư mục với bản chính",
 	"requests.add.pickInGroup": "Nhóm lưu trữ {group} đang ở chế độ Thủ công: hãy chọn một thư mục của nhóm.",
 	"requests.add.autoGoes": "Sẽ vào {folder} ({group}).",
-	"requests.add.autoNone": "Hiện không nhóm lưu trữ nào có thư mục còn chỗ."
+	"requests.add.autoNone": "Hiện không nhóm lưu trữ nào có thư mục còn chỗ.",
+	"requests.lists.simkl": "Danh sách Simkl",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

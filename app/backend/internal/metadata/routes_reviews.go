@@ -109,7 +109,7 @@ func (h *ReviewHandlers) traktKeys(ctx context.Context) (string, string) {
 	if token == "" && h.Trakt != nil {
 		// No saved token: use the Trakt sign-in (a VIP account opens the tab).
 		// A token Trakt already refused (not VIP) keeps the tab hidden.
-		if _, access, err := h.Trakt.Access(ctx); err == nil && !h.Trakt.IsNotVIP(access) {
+		if _, access, err := h.Trakt.Access(ctx, h.Trakt.Owner(ctx)); err == nil && !h.Trakt.IsNotVIP(access) {
 			token = access
 		}
 	}

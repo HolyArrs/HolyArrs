@@ -87,6 +87,7 @@
 	"sources.uses.feed": "lista dos mais novos",
 	"sources.uses.hand": "busca manual",
 	"sources.uses.none": "não usada",
+	"sources.uses.onlyIfEmpty": "só quando as outras não encontram nada",
 	"sources.bridge.removeTitle": "Remover {name}?",
 	"sources.bridge.find": "Procurar {name} na minha rede",
 	"sources.bridge.noneFound": "Nenhum {name} respondeu na sua rede.",

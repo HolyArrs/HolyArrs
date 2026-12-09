@@ -244,6 +244,7 @@
 	"server.discover.too-many-lookups-try-again-in": "pārāk daudz meklējumu; pēc minūtes mēģini vēlreiz",
 	"server.discover.type-must-be-all-movies-or": "type jābūt all, movies vai shows",
 	"server.discover.type-must-be-all-movies-or-2": "type jābūt all, movies vai shows un region valsts kodam",
+	"server.downloads.no-file-is-in-the-way": "šai lejupielādei vairs netraucē neviens fails; importējiet vēlreiz",
 	"server.downloads.a-tracker-is-an-http-https": "trakeris ir http, https vai udp adrese internetā (vietējiem vajadzīga Lejupielādētāja piekļuve vietējam tīklam): {u}",
 	"server.downloads.add-500-torrents-at-most-at": "vienlaikus pievieno ne vairāk kā 500 torrentus",
 	"server.downloads.added": "Pievienots",
@@ -2534,5 +2535,16 @@
 	"server.migrate.the-default-languages-for-shows-are": "seriālu noklusējuma valodas ir atpakaļ, kādas bija",
 	"server.discover.send-an-api-key-with-the": "nosūtiet API atslēgu ar darbības jomu {scopemetrics}",
 	"server.requests.the-owner-has-not-turned-on-favourites": "īpašnieks nav ieslēdzis izlasi sadaļā Pieprasījumu noteikumi",
-	"server.requests.link-your-jellyfin-or-emby-account": "vispirms piesaistiet savu Jellyfin vai Emby kontu"
+	"server.requests.link-your-jellyfin-or-emby-account": "vispirms piesaistiet savu Jellyfin vai Emby kontu",
+	"server.requests.the-owner-has-not-added-a": "īpašnieks nav pievienojis Trakt lietotni sadaļā Iestatījumi > Ārējie saraksti",
+	"server.requests.your-account-may-not-use-trakt": "jūsu konts šeit nevar izmantot Trakt",
+	"server.requests.only-the-owner-signs-in-with": "Šeit Trakt pakalpojumā pierakstās tikai īpašnieks. Pierakstieties ar savu Trakt sadaļā Mans konts.",
+	"server.requests.send-key-simkl-app-client-id": "sūti {\"key\": \"<Simkl app client id>\"}",
+	"server.requests.the-owner-has-not-added-a-2": "īpašnieks nav pievienojis Simkl lietotni sadaļā Iestatījumi > Ārējie saraksti",
+	"server.requests.your-account-may-not-use-simkl": "jūsu konts šeit nevar izmantot Simkl",
+	"server.metadata.add-your-simkl-app-s-client": "vispirms pievienojiet savas Simkl lietotnes client id",
+	"server.metadata.start-the-simkl-sign-in-first": "vispirms sāciet pierakstīšanos Simkl pakalpojumā",
+	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl pakalpojums beidza pierakstīšanos; pierakstieties vēlreiz sadaļā Mans konts",
+	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl pakalpojums noraidīja Simkl lietotnes client id; pārbaudiet to sadaļā Iestatījumi > Ārējie saraksti",
+	"server.metadata.simkl-is-not-answering-right-now": "Simkl pakalpojums pašlaik neatbild; mēģiniet vēlreiz pēc brīža"
 }

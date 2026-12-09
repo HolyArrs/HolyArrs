@@ -174,6 +174,7 @@
 	"library.import.askScanRestOne": "Одна отмеченная папка ещё не принята. Если сканировать остальное, её отметка пропадёт. Сканировать остальное?",
 	"library.import.askScanRestMany": "Отмеченных папок, которые ещё не приняты: {n}. Если сканировать остальное, их отметки пропадут. Сканировать остальное?",
 	"library.import.notCount": "Не принято: {n}. Причины — в списке ниже.",
+	"library.import.extraCount": "Записано как дополнительные копии того, что уже есть в Медиатеке: {n}.",
 	"library.import.first": "Первые папки: {limit}, до {next}.",
 	"library.import.adoptFolder": "Принять {folder}",
 	"library.import.orOne": "Или один из этих",

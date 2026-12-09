@@ -244,6 +244,7 @@
 	"server.discover.too-many-lookups-try-again-in": "trop de recherches ; réessayez dans une minute",
 	"server.discover.type-must-be-all-movies-or": "type doit valoir all, movies ou shows",
 	"server.discover.type-must-be-all-movies-or-2": "type doit valoir all, movies ou shows et region un code de pays",
+	"server.downloads.no-file-is-in-the-way": "plus aucun fichier ne bloque ce téléchargement ; importez à nouveau",
 	"server.downloads.a-tracker-is-an-http-https": "un tracker est une adresse http, https ou udp sur Internet (les adresses locales demandent l'accès au réseau local du client de téléchargement) : {u}",
 	"server.downloads.add-500-torrents-at-most-at": "ajoutez 500 torrents au plus à la fois",
 	"server.downloads.added": "Ajouté",
@@ -2534,5 +2535,16 @@
 	"server.migrate.the-default-languages-for-shows-are": "les langues par défaut des séries sont revenues comme avant",
 	"server.discover.send-an-api-key-with-the": "envoyez une clé d'API avec la portée {scopemetrics}",
 	"server.requests.the-owner-has-not-turned-on-favourites": "le propriétaire n'a pas activé les favoris dans les règles de demande",
-	"server.requests.link-your-jellyfin-or-emby-account": "associez d'abord votre compte Jellyfin ou Emby"
+	"server.requests.link-your-jellyfin-or-emby-account": "associez d'abord votre compte Jellyfin ou Emby",
+	"server.requests.the-owner-has-not-added-a": "le propriétaire n'a pas ajouté d'application Trakt dans Réglages > Listes externes",
+	"server.requests.your-account-may-not-use-trakt": "votre compte ne peut pas utiliser Trakt ici",
+	"server.requests.only-the-owner-signs-in-with": "Ici, seul le propriétaire se connecte à Trakt. Connectez votre propre Trakt dans Mon compte.",
+	"server.requests.send-key-simkl-app-client-id": "envoyez {\"key\": \"<Simkl app client id>\"}",
+	"server.requests.the-owner-has-not-added-a-2": "le propriétaire n'a pas ajouté d'application Simkl dans Réglages > Listes externes",
+	"server.requests.your-account-may-not-use-simkl": "votre compte ne peut pas utiliser Simkl ici",
+	"server.metadata.add-your-simkl-app-s-client": "ajoutez d'abord le client id de votre application Simkl",
+	"server.metadata.start-the-simkl-sign-in-first": "lancez d'abord la connexion à Simkl",
+	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl a mis fin à la connexion ; reconnectez-vous à Simkl dans Mon compte",
+	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl a refusé le client id de l'application Simkl ; vérifiez-le dans Réglages > Listes externes",
+	"server.metadata.simkl-is-not-answering-right-now": "Simkl ne répond pas pour le moment ; réessayez dans un instant"
 }
