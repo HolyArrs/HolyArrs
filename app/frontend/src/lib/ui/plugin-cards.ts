@@ -19,6 +19,16 @@ export interface PluginPageEntry {
 	plugin: string;
 	id: string;
 	title: string;
+	/** Who besides the owner may open it (told to the owner only). */
+	for?: 'admins' | 'everyone';
+	kids?: boolean;
+}
+
+/** The owner's four choices for a page, as one value. */
+export type PageAudience = 'owner' | 'admins' | 'everyone' | 'kids';
+export function pageAudience(p: Pick<PluginPageEntry, 'for' | 'kids'>): PageAudience {
+	if (p.for === 'everyone') return p.kids ? 'kids' : 'everyone';
+	return p.for === 'admins' ? 'admins' : 'owner';
 }
 
 // A row's link: a page inside HolyArrs, or a website the owner approved for the plugin.

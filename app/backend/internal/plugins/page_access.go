@@ -2,7 +2,6 @@ package plugins
 
 import (
 	"encoding/json"
-	"errors"
 	"fmt"
 	"net/http"
 
@@ -59,19 +58,16 @@ func (h *Handlers) pageAccess(w http.ResponseWriter, r *http.Request) {
 	var a PageAccess
 	page := r.PathValue("page")
 	if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 4<<10)).Decode(&a); err != nil || len(page) > 64 || a.For != "owner" && a.For != "admins" && a.For != "everyone" {
-		webserver.Fail(w, http.StatusBadRequest, `send {"for": "owner", "admins" or "everyone", "kids": false}`)
+		webserver.Fail(w, http.StatusBadRequest, `send {"for": "owner"} or {"for": "everyone", "kids": true}`)
 		return
 	}
 	err := h.Engine.init()
 	if err == nil {
 		err = h.Engine.store.SetPageAccess(r.PathValue("id"), page, a)
 	}
-	switch {
-	case errors.Is(err, ErrNotInstalled):
-		webserver.Fail(w, http.StatusNotFound, "no such plugin")
-	case err != nil:
-		webserver.Internal(w, "plugins", err)
-	default:
-		w.WriteHeader(http.StatusNoContent)
+	if err != nil {
+		fail(w, err)
+		return
 	}
+	w.WriteHeader(http.StatusNoContent)
 }

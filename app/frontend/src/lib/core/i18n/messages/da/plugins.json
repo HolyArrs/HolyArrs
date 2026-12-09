@@ -402,5 +402,10 @@
 	"plugins.remoteFunnelError": "Tailscale tillod det ikke: {error}",
 	"plugins.remoteFunnelUpdate": "Opdater Tailscale-pluginnet for at bruge dette.",
 	"plugins.remoteFunnelAIOff": "AI-forbindelser er slået fra, så AI-apps kan ikke forbinde endnu.",
-	"plugins.remoteFunnelAIOn": "Slå AI-forbindelser til"
+	"plugins.remoteFunnelAIOn": "Slå AI-forbindelser til",
+	"plugins.pageWho": "Hvem kan åbne {title}",
+	"plugins.pageForOwner": "Kun mig",
+	"plugins.pageForAdmins": "Administratorer",
+	"plugins.pageForEveryone": "Alle, der er logget ind",
+	"plugins.pageForKids": "Alle, også børn"
 }

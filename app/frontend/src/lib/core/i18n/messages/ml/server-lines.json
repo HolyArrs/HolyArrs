@@ -2518,5 +2518,6 @@
 	"server.library.deleted-for-good": "{path} സ്ഥിരമായി ഇല്ലാതാക്കി",
 	"server.library.send-kind-movie-show-or-music": "?kind=movie, show അല്ലെങ്കിൽ music അയയ്ക്കുക",
 	"server.library.this-version-s-file-is-back": "ഈ പതിപ്പിന്റെ ഫയൽ വീണ്ടും ഡിസ്കിലുണ്ട്; ആദ്യം ടൈറ്റിൽ റീസ്കാൻ ചെയ്യുക",
-	"server.library.version-library-folder-unread": "ഈ പതിപ്പിന്റെ ലൈബ്രറി ഫോൾഡർ വായിക്കാനാകുന്നില്ല അല്ലെങ്കിൽ അത് ശൂന്യമാണ്; അതിന്റെ ഡ്രൈവ് കണക്റ്റ് ചെയ്തിട്ടുണ്ടോ എന്ന് പരിശോധിക്കുക"
+	"server.library.version-library-folder-unread": "ഈ പതിപ്പിന്റെ ലൈബ്രറി ഫോൾഡർ വായിക്കാനാകുന്നില്ല അല്ലെങ്കിൽ അത് ശൂന്യമാണ്; അതിന്റെ ഡ്രൈവ് കണക്റ്റ് ചെയ്തിട്ടുണ്ടോ എന്ന് പരിശോധിക്കുക",
+	"server.plugins.send-for-owner-or-for-everyone": "{\"for\": \"owner\"} അല്ലെങ്കിൽ {\"for\": \"everyone\", \"kids\": true} അയയ്ക്കുക"
 }

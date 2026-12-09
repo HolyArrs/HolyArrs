@@ -2518,5 +2518,6 @@
 	"server.library.deleted-for-good": "Datoteka {path} je dokončno izbrisana",
 	"server.library.send-kind-movie-show-or-music": "pošlji ?kind=movie, show ali music",
 	"server.library.this-version-s-file-is-back": "datoteka te različice je spet na disku; najprej znova preglej naslov",
-	"server.library.version-library-folder-unread": "mape knjižnice te različice ni mogoče prebrati ali je prazna; preveri, ali je njen pogon priključen"
+	"server.library.version-library-folder-unread": "mape knjižnice te različice ni mogoče prebrati ali je prazna; preveri, ali je njen pogon priključen",
+	"server.plugins.send-for-owner-or-for-everyone": "pošlji {\"for\": \"owner\"} ali {\"for\": \"everyone\", \"kids\": true}"
 }

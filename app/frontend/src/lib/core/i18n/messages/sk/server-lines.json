@@ -2518,5 +2518,6 @@
 	"server.library.deleted-for-good": "{path} bolo zmazané natrvalo",
 	"server.library.send-kind-movie-show-or-music": "pošli ?kind=movie, show alebo music",
 	"server.library.this-version-s-file-is-back": "súbor tejto Verzie je znova na disku; najprv titul znova preskenujte",
-	"server.library.version-library-folder-unread": "priečinok knižnice tejto Verzie sa nedá prečítať alebo je prázdny; skontrolujte, či je jeho disk pripojený"
+	"server.library.version-library-folder-unread": "priečinok knižnice tejto Verzie sa nedá prečítať alebo je prázdny; skontrolujte, či je jeho disk pripojený",
+	"server.plugins.send-for-owner-or-for-everyone": "pošli {\"for\": \"owner\"} alebo {\"for\": \"everyone\", \"kids\": true}"
 }
