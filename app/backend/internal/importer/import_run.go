@@ -174,7 +174,7 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 	if ti.OriginalLanguage != nil {
 		original = *ti.OriginalLanguage
 	}
-	up, err := checkUpgrade(ctx, db, sl, ver, d, root, plan, cands, im.refuseFakes(ctx, db), minutes, original)
+	up, err := checkUpgrade(ctx, db, sl, ver, d, root, plan, cands, im.refuseFakes(ctx, db).sparingHandPicks(ctx, im.Store, d.ReleaseID, by), minutes, original)
 	if err != nil {
 		return nil, err
 	}
@@ -203,10 +203,12 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 		im.publish("import", imp)
 		// The download is named here, not read back from the Slot: reject
 		// cleared the Slot's active download in the same write.
-		if im.OnDownloadRejected != nil {
+		// A download with no Release was added outside HolyArrs: it stays in
+		// its Downloader and nothing is searched because of it.
+		if d.ReleaseID != nil && im.OnDownloadRejected != nil {
 			im.OnDownloadRejected(ctx, d.ID)
 		}
-		if im.OnRejected != nil {
+		if d.ReleaseID != nil && im.OnRejected != nil {
 			im.OnRejected(ctx, sl.ID)
 		}
 		return imp, nil

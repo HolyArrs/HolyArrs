@@ -72,6 +72,7 @@
 	"settings.libraryFolders.newAudioHint": "言語コード（例: it）。ここに追加する新しい映画と番組は、メインのコピーにこの言語が設定されます。空欄ならどの音声でも可。",
 	"settings.libraryFolders.lookOnly": "表示のみ: ここのファイルは一切変更しない",
 	"settings.libraryFolders.lookOnlyHint": "HolyArrs はこのフォルダーの中身を表示して持っていることがわかるようにしますが、ダウンロード、名前の変更、移動、削除は一切行いません。.strm リンクなど、別のアプリが管理するファイル向けです。",
+	"settings.libraryFolders.lookOnlyOneFile": "1つのファイルだけを置き換えられないようにするには、代わりに作品ページの「{label}」を使います。",
 	"settings.libraryFolders.lookOnlyState": "表示のみ",
 	"settings.libraryFolders.flat": "映画はこのフォルダーに直接ファイルとして置く",
 	"settings.libraryFolders.flatHint": "映画を1本ずつのフォルダーなしでファイルとしてここに置いている場合はオンにします。新しい映画もここにファイルとして保存されます。変更してもファイルが移動することはありません。",

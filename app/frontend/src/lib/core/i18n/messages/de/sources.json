@@ -87,6 +87,7 @@
 	"sources.uses.feed": "Liste der Neuesten",
 	"sources.uses.hand": "Suche von Hand",
 	"sources.uses.none": "nicht verwendet",
+	"sources.uses.onlyIfEmpty": "Nur wenn die anderen nichts finden",
 	"sources.bridge.removeTitle": "{name} entfernen?",
 	"sources.bridge.find": "{name} in meinem Netzwerk suchen",
 	"sources.bridge.noneFound": "Kein {name} hat in deinem Netzwerk geantwortet.",

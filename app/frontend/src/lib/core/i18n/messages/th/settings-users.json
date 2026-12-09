@@ -140,5 +140,10 @@
 	"settings.users.showFolder": "โฟลเดอร์รายการ",
 	"settings.users.musicFolder": "โฟลเดอร์เพลง",
 	"settings.users.sameAsSettings": "ค่าเริ่มต้น",
-	"settings.users.foldersHint": "ที่บันทึกคำขอที่อนุมัติของบุคคลนี้ เขาจะไม่เห็นส่วนนี้ ค่าเริ่มต้นใช้กฎการขอ"
+	"settings.users.foldersHint": "ที่บันทึกคำขอที่อนุมัติของบุคคลนี้ เขาจะไม่เห็นส่วนนี้ ค่าเริ่มต้นใช้กฎการขอ",
+	"settings.users.libraryAccess": "การเข้าถึงคลัง",
+	"settings.users.libraryAccessHint": "เมื่อปิด คนนี้จะไม่เห็นเลย",
+	"settings.users.accessMovies": "ภาพยนตร์",
+	"settings.users.accessShows": "รายการทีวี",
+	"settings.users.accessMusic": "เพลง"
 }

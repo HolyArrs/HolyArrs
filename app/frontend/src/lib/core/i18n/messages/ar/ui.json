@@ -234,5 +234,6 @@
 	"ui.ask.turnOff": "إيقاف التشغيل",
 	"ui.ask.markFailed": "تعليم كفاشل",
 	"ui.ask.reset": "إعادة تعيين",
-	"ui.ask.import": "استيراد"
+	"ui.ask.import": "استيراد",
+	"ui.chip.excluded": "مستبعد"
 }

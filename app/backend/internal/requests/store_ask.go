@@ -37,7 +37,7 @@ const (
 		SELECT 1 FROM slots sl JOIN items i ON i.id = sl.item_id WHERE i.title_id = asks.title_id AND sl.state IN ('in_library', 'better_wanted')) ORDER BY id`
 	copyReadySQL   = "SELECT count(*) FROM slots WHERE version_id = ? AND state IN ('in_library', 'better_wanted')"
 	checkReadySQL2 = "UPDATE asks SET state = 'available', available_at = ?, updated_at = ? WHERE id = ? AND state = 'approved'"
-	peopleSQL      = `SELECT u.id, u.name, coalesce(x.email, ''), coalesce(x.discord_id, ''), p.asked_at,
+	peopleSQL      = `SELECT u.id, u.name, coalesce(x.email, ''), coalesce(x.discord_id, ''), coalesce(x.pushover_key, ''), p.asked_at,
 			EXISTS (SELECT 1 FROM plex_watchlist_items w WHERE w.user_id = p.user_id AND w.ask_id = p.ask_id AND w.state IN ('asked', 'joined'))
 		FROM ask_people p JOIN users u ON u.id = p.user_id LEFT JOIN user_ask_settings x ON x.user_id = u.id
 		WHERE p.ask_id = ? AND u.removed_at = '' ORDER BY p.asked_at, u.id`

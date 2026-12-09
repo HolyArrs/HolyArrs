@@ -87,6 +87,7 @@
 	"sources.uses.feed": "λίστα νεότερων",
 	"sources.uses.hand": "αναζήτηση με το χέρι",
 	"sources.uses.none": "δεν χρησιμοποιείται",
+	"sources.uses.onlyIfEmpty": "μόνο όταν οι άλλες δεν βρίσκουν τίποτα",
 	"sources.bridge.removeTitle": "Αφαίρεση του {name};",
 	"sources.bridge.find": "Εύρεση του {name} στο δίκτυό μου",
 	"sources.bridge.noneFound": "Κανένα {name} δεν απάντησε στο δίκτυό σας.",

@@ -166,7 +166,7 @@ type cleanupSnap struct {
 	folderCount map[int64]int
 }
 
-// SetLinker hands the media server links used for the Plex label.
+// SetLinker hands the media server links used to show Leaving soon.
 func (c *Cleanup) SetLinker(l *Linker) { c.linker.Store(l) }
 
 // Handle is the job handler of the daily run.
@@ -267,7 +267,10 @@ func (c *Cleanup) Run(ctx context.Context, by domain.Actor) (CleanupRunResult, e
 		return res, err
 	}
 	if len(marks) == 0 && !slices.ContainsFunc(rules, func(r CleanupRule) bool { return r.State == "on" }) {
-		return res, nil // nothing to do: no reads, no Plex calls
+		// Marks of the last rule are gone, but a server may still show them.
+		if shown, err := leavingShown(ctx, c.Store.Read()); err != nil || !shown {
+			return res, err // nothing to do: no media server calls
+		}
 	}
 	snap, err := c.snapshot(ctx)
 	if err != nil {
@@ -378,8 +381,9 @@ func (c *Cleanup) removeDue(ctx context.Context, by domain.Actor, marks map[int6
 	}
 }
 
-// label puts the Leaving soon label on marked titles of rules that ask for
-// it, and takes it off the others. Plex being away never blocks a run.
+// label shows the marked titles of rules that ask for it as leaving soon on
+// the media servers, and unmarks the others. A server being away never
+// blocks a run.
 func (c *Cleanup) label(ctx context.Context, marks map[int64]cleanupMark, rules map[int64]CleanupRule) {
 	l := c.linker.Load()
 	if l == nil {
@@ -392,7 +396,7 @@ func (c *Cleanup) label(ctx context.Context, marks map[int64]cleanupMark, rules 
 		}
 	}
 	if err := l.LeavingSoonLabels(ctx, want); err != nil {
-		log.Printf("clean-up rules: Plex label: %v", err)
+		log.Printf("clean-up rules: Leaving soon on media servers: %v", err)
 	}
 }
 

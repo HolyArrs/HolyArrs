@@ -402,5 +402,10 @@
 	"plugins.remoteFunnelError": "Tailscale to nepovolil: {error}",
 	"plugins.remoteFunnelUpdate": "Pro použití aktualizujte plugin Tailscale.",
 	"plugins.remoteFunnelAIOff": "Připojení AI jsou vypnutá, takže se aplikace AI zatím nemohou připojit.",
-	"plugins.remoteFunnelAIOn": "Zapnout připojení AI"
+	"plugins.remoteFunnelAIOn": "Zapnout připojení AI",
+	"plugins.pageWho": "Kdo může otevřít {title}",
+	"plugins.pageForOwner": "Jen já",
+	"plugins.pageForAdmins": "Správci",
+	"plugins.pageForEveryone": "Všichni přihlášení",
+	"plugins.pageForKids": "Všichni, i děti"
 }

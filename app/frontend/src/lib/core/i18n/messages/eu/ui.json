@@ -234,5 +234,6 @@
 	"ui.ask.turnOff": "Itzali",
 	"ui.ask.markFailed": "Markatu huts egindako gisa",
 	"ui.ask.reset": "Berrezarri",
-	"ui.ask.import": "Inportatu"
+	"ui.ask.import": "Inportatu",
+	"ui.chip.excluded": "kanpoan utzita"
 }

@@ -95,5 +95,11 @@
 	"settings.outsideLists.traktSignOut": "Von Trakt abmelden",
 	"settings.outsideLists.traktSignedIn": "Bei Trakt angemeldet",
 	"settings.outsideLists.traktSignedOut": "Von Trakt abgemeldet",
-	"settings.outsideLists.traktClientSecretLabel": "Client Secret (nur wenn deine Trakt-App eins hat)"
+	"settings.outsideLists.traktClientSecretLabel": "Client Secret (nur wenn deine Trakt-App eins hat)",
+	"settings.outsideLists.traktOwnerOnly": "Hier meldet sich nur der Besitzer bei Trakt an. Melde dich mit deinem eigenen Trakt unter <a>Mein Konto</a> an.",
+	"settings.outsideLists.simklKey": "Simkl-Schlüssel",
+	"settings.outsideLists.simklKeySaved": "Simkl-Schlüssel gespeichert",
+	"settings.outsideLists.simklInfo": "Simkl-Listen brauchen die Client-ID einer Simkl-App, die du auf simkl.com erstellst. Sie wird verschlüsselt gespeichert und nie wieder vollständig angezeigt.",
+	"settings.outsideLists.pasteSimklKey": "Deinen Simkl-API-Schlüssel einfügen",
+	"settings.outsideLists.replaceSimklKey": "Den Simkl-Schlüssel ersetzen"
 }

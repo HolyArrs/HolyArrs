@@ -23,6 +23,8 @@
 	"settings.search.refuseEarlyHint": "Kemungkinan palsu. Pilih rilis tetap menampilkannya, dengan peringatan.",
 	"settings.search.refuseTiny": "Sisihkan yang palsu berdasarkan ukuran dan jenis file",
 	"settings.search.refuseTinyHint": "Rilis yang terlalu kecil, file kosong, video terpotong, dan .wmv atau .asf dengan nama HD",
+	"settings.search.wrongAudio": "Tolak unduhan dengan audio yang salah",
+	"settings.search.wrongAudioHint": "Jika bahasa yang diminta Versi tidak ada, rilis ditolak dan dicari lagi. Trek tanpa nama bahasa tetap menunggu di Tinjauan.",
 	"settings.search.grace": "Jam sebuah Rilis boleh lebih awal",
 	"settings.search.graceHint": "Untuk zona waktu. Bawaan 24.",
 	"settings.search.floors": "Periksa ukuran file saat impor",

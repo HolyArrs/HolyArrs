@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "Meddelanden från tillägg",
 	"requests.moment.plugin_message.body": "Ett tillägg du tillåtit skickar ett meddelande.",
+	"requests.moment.daily_summary.title": "Daglig sammanfattning",
+	"requests.moment.daily_summary.body": "Till personalen: varje morgon, vad som kom in och vad som misslyckades.",
 	"requests.words.via": "{who} via {plugin}",
 	"requests.moment.ask_waiting.title": "Ny förfrågan",
 	"requests.moment.ask_waiting.body": "Till personalen: en film, serie eller artist väntar på godkännande.",
@@ -253,6 +255,8 @@
 	"requests.add.followHint": "Visa den i min kalender.",
 	"requests.add.cancel": "Avbryt",
 	"requests.add.submit": "Lägg till i Biblioteket",
+	"requests.add.laterHint": "Lägger till i biblioteket utan att ladda ner. Välj Ladda ner nu när det finns plats.",
+	"requests.add.later": "Lägg till för senare",
 	"requests.add.submitChoose": "Lägg till och välj en utgåva",
 	"requests.addArtist.albums": "Album som ska hållas uppdaterade",
 	"requests.addArtist.newAlbums": "Nya album",
@@ -631,5 +635,7 @@
 	"requests.add.mainFolder": "Samma mapp som huvudkopian",
 	"requests.add.pickInGroup": "Lagringsgruppen {group} är inställd på Manuell: välj en av dess mappar.",
 	"requests.add.autoGoes": "Hamnar i {folder} ({group}).",
-	"requests.add.autoNone": "Ingen lagringsgrupp har en mapp med plats just nu."
+	"requests.add.autoNone": "Ingen lagringsgrupp har en mapp med plats just nu.",
+	"requests.lists.simkl": "Simkl-lista",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

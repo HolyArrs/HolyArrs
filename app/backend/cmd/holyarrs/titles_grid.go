@@ -28,6 +28,12 @@ type gridTitle struct {
 	Versions      []gridVersion `json:"versions"`
 	Slots         []gridSlot    `json:"slots"`
 	Show          *gridShow     `json:"show,omitempty"`
+	// Resolutions are a show's episode file resolutions, for the Resolution
+	// filter (a movie's come from its Slots' files).
+	Resolutions []int `json:"resolutions,omitempty"`
+	// ExtraCopies is how many extra copies of the title were found on disk,
+	// for the Library's "More than one copy" filter.
+	ExtraCopies int `json:"extra_copies,omitempty"`
 }
 
 type gridVersion struct {
@@ -64,6 +70,8 @@ type gridSeason struct {
 	Number       int  `json:"number"`
 	KeepUpToDate bool `json:"keep_up_to_date"`
 	Aired        int  `json:"aired"`
+	Episodes     int  `json:"episodes"`       // with kept, tells a fully ticked season from a partly ticked one
+	Kept         int  `json:"kept,omitempty"` // episodes kept up to date on their own, so a show off as a whole reads as partly kept
 	Dropped      bool `json:"dropped,omitempty"`
 }
 
@@ -83,7 +91,7 @@ func gridOf(v discover.TitleView) gridTitle {
 	if v.Show != nil {
 		gs := &gridShow{Info: *v.Show, Seasons: make([]gridSeason, 0, len(v.Show.Seasons))}
 		for _, s := range v.Show.Seasons {
-			gs.Seasons = append(gs.Seasons, gridSeason{Number: s.Number, KeepUpToDate: s.KeepUpToDate, Aired: s.Aired, Dropped: s.Dropped})
+			gs.Seasons = append(gs.Seasons, gridSeason{Number: s.Number, KeepUpToDate: s.KeepUpToDate, Aired: s.Aired, Episodes: s.Episodes, Kept: s.Kept, Dropped: s.Dropped})
 		}
 		g.Show = gs
 	}

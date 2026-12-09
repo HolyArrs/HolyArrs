@@ -234,5 +234,6 @@
 	"ui.ask.turnOff": "Kapat",
 	"ui.ask.markFailed": "Başarısız olarak işaretle",
 	"ui.ask.reset": "Sıfırla",
-	"ui.ask.import": "İçe aktar"
+	"ui.ask.import": "İçe aktar",
+	"ui.chip.excluded": "hariç"
 }

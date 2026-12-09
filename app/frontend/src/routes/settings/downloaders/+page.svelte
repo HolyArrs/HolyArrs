@@ -18,7 +18,7 @@
 	import LoadError from '#lib/ui/LoadError.svelte';
 	import TestTag from '#lib/ui/TestTag.svelte';
 	import ConnectHelp from '#lib/ui/ConnectHelp.svelte';
-	import { AppTiles, FailedNothingField, KindCategories, ImportedCategories, MissingCategory, emptyForm, samePathPair, formBody, formFrom, testBody, healthLabel, healthTone, kindWords, pendingAttempts, seedingFields, deadRuleOn, type DownloaderAttempt, type DownloaderForm, type DownloaderHealth, type DownloaderSettings, type DownloaderView } from '#lib/downloads/index.ts';
+	import { AppTiles, FailedNothingField, StallFields, KindCategories, ImportedCategories, MissingCategory, emptyForm, samePathPair, formBody, formFrom, testBody, healthLabel, healthTone, kindWords, pendingAttempts, seedingFields, deadRuleOn, type DownloaderAttempt, type DownloaderForm, type DownloaderHealth, type DownloaderSettings, type DownloaderView } from '#lib/downloads/index.ts';
 	import { onMount } from 'svelte';
 	import { api } from '#lib/core/api.ts';
 	import { fetchSabKey } from '#lib/downloads/index.ts';
@@ -58,7 +58,9 @@
 		remove_turn_down: false,
 		remove_search_again: true,
 		downloads_auto_add: false,
-		downloads_sab_outside: true
+		downloads_auto_import: false,
+		downloads_sab_outside: true,
+		auto_downloads: true
 	});
 	// The dead torrent rule shows its numbers only while on; off saves zeros.
 	// Kept open while on, so typing a 0 into one box does not hide the boxes mid-edit.
@@ -74,6 +76,7 @@
 	let saved = $state('');
 	const dirty = $derived(!!saved && JSON.stringify(settings) !== saved);
 	let setError = $state('');
+	let stallFields = $state<ReturnType<typeof StallFields>>();
 	let setLoadError = $state('');
 	let setLoading = $state(false);
 
@@ -286,7 +289,7 @@
 			crawl_hours: Number(settings.crawl_hours) || 0
 		};
 		if (body.stalled_act_hours < body.stalled_after_hours) {
-			setError = t('settings.downloaders.actSooner');
+			await stallFields?.refuse(t('settings.downloaders.actSooner'));
 			return;
 		}
 		setBusy = true;
@@ -560,6 +563,12 @@
 {:else}
 <form class="sc-form settings" id="wrong-form" onsubmit={saveSettings} aria-labelledby="h-wrong">
 	<span id="h-wrong" class="sr-only">{t('settings.downloaders.wrong')}</span>
+	<SettingsCard id="auto-card" title={t('settings.downloaders.auto')}>
+		<label class="checkline">
+			<input id="auto-downloads" type="checkbox" bind:checked={settings.auto_downloads} />
+			<span><b>{t('settings.downloaders.autoGrab')}</b><br /><span class="hint">{t('settings.downloaders.autoGrabHint')}</span></span>
+		</label>
+	</SettingsCard>
 	<SettingsCard id="wrong-card" title={t('settings.downloaders.wrong')}>
 		<label class="checkline">
 			<input id="remove-failed" type="checkbox" bind:checked={settings.remove_failed} />
@@ -569,6 +578,10 @@
 		<label class="checkline">
 			<input id="auto-add" type="checkbox" bind:checked={settings.downloads_auto_add} />
 			<span><b>{t('settings.downloaders.autoAdd')}</b><br /><span class="hint">{t('settings.downloaders.autoAddHint')}</span></span>
+		</label>
+		<label class="checkline">
+			<input id="auto-import" type="checkbox" bind:checked={settings.downloads_auto_import} />
+			<span><b>{t('settings.downloaders.autoImport')}</b><br /><span class="hint">{t('settings.downloaders.autoImportHint')}</span></span>
 		</label>
 		<label class="checkline">
 			<input id="sab-outside" type="checkbox" bind:checked={settings.downloads_sab_outside} />
@@ -590,14 +603,7 @@
 		</label>
 		</fieldset>
 		{#snippet advanced()}
-			<div class="two">
-				<Field id="st-stall" label={t('settings.downloaders.stalledAfter')} hint={t('settings.downloaders.stalledAfterHint')}>
-					<input id="st-stall" class="input" type="number" min="0.1" max="168" step="any" bind:value={settings.stalled_after_hours} />
-				</Field>
-				<Field id="st-act" label={t('settings.downloaders.tryNext')} hint={t('settings.downloaders.tryNextHint')}>
-					<input id="st-act" class="input" type="number" min="0.1" max="720" step="any" bind:value={settings.stalled_act_hours} />
-				</Field>
-			</div>
+			<div class="two"><StallFields bind:this={stallFields} bind:after={settings.stalled_after_hours} bind:act={settings.stalled_act_hours} savedAct={saved ? (JSON.parse(saved) as DownloaderSettings).stalled_act_hours : undefined} /></div>
 			<label class="checkline">
 				<input id="dead-rule" type="checkbox" checked={deadOn} onchange={(e) => setDead(e.currentTarget.checked)} />
 				<span><b>{t('settings.downloaders.deadRule')}</b><br /><span class="hint">{t('settings.downloaders.deadRuleHint')}</span></span>
@@ -641,7 +647,7 @@
 	</SettingsCard>
 	{#if setError}<p class="form-error" role="alert">{setError}</p>{/if}
 </form>
-<SaveBar {dirty} form="wrong-form" saving={setBusy} ondiscard={() => (settings = JSON.parse(saved))} />
+<SaveBar {dirty} form="wrong-form" saving={setBusy} ondiscard={() => ((settings = JSON.parse(saved)), stallFields?.clear())} />
 {/if}
 
 <style>

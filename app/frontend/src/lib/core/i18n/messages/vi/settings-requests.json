@@ -83,5 +83,9 @@
 	"settings.requests.cleanupOn": "Trên {service} · {size}",
 	"settings.requests.cleanupRemove": "Xóa",
 	"settings.requests.plexAdd": "Thêm các tựa được yêu cầu vào danh sách xem Plex",
-	"settings.requests.plexAddHint": "Mỗi người tự bật cho mình trong Tài khoản của tôi. Tựa họ tự thêm sẽ không bao giờ bị gỡ."
+	"settings.requests.plexAddHint": "Mỗi người tự bật cho mình trong Tài khoản của tôi. Tựa họ tự thêm sẽ không bao giờ bị gỡ.",
+	"settings.requests.favourites": "Mục yêu thích trên Jellyfin và Emby",
+	"settings.requests.favouritesDesc": "Hai máy chủ này không có danh sách xem, nên tựa được đánh dấu khi về.",
+	"settings.requests.favouritesOn": "Đánh dấu yêu thích các tựa được yêu cầu",
+	"settings.requests.favouritesOnHint": "Mỗi người tự bật cho mình trong Tài khoản của tôi. Mục họ tự đánh dấu sẽ không bao giờ bị gỡ."
 }

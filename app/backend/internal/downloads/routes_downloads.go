@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
@@ -95,6 +96,13 @@ type DownloadRow struct {
 	DownloaderID int64  `json:"downloader_id,omitempty"`
 	Hash         string `json:"hash,omitempty"`
 	Category     string `json:"category,omitempty"`
+	// Tags are the torrent client's own tags. Automatic says HolyArrs started
+	// this download itself, not a person.
+	Tags      []string `json:"tags,omitempty"`
+	Automatic bool     `json:"automatic,omitempty"`
+	// Group joins the torrents of one Downloader that seed the same data
+	// (cross-seeds); "" for a torrent with no twin.
+	Group string `json:"group,omitempty"`
 	// RequestedBy names who added the row's Library title ("Added in
 	// <client>" for an outside item whose title nobody added by hand).
 	// SourceName and SourceID are the Source the release came from, for
@@ -351,6 +359,12 @@ func (a *Web) DownloadsView(w http.ResponseWriter, r *http.Request) {
 			JOIN asks a ON a.title_id = i.title_id JOIN ask_people p ON p.ask_id = a.id WHERE p.user_id = ?)`
 		args = append(args, who.UserID)
 	}
+	// Downloads of a Library part hidden from the person stay out (#1346).
+	if hide := (metadata.View{Hidden: who.HiddenParts}).HiddenKinds(); len(hide) > 0 {
+		where += ` AND NOT EXISTS (SELECT 1 FROM json_each(downloads.slot_ids) j JOIN slots s ON s.id = j.value JOIN items i ON i.id = s.item_id
+			JOIN titles t ON t.id = i.title_id WHERE t.kind IN (?` + strings.Repeat(",?", len(hide)-1) + `))`
+		args = append(args, hide...)
+	}
 	// ?client=<id> reads one client's rows only (the page lost that client's
 	// patches). Its rev is taken before the rows, so the rows are at least as
 	// new as the rev and the patches after it apply on top.
@@ -427,6 +441,9 @@ func (a *Web) DownloadsView(w http.ResponseWriter, r *http.Request) {
 		}
 		n := names[d.DownloaderID]
 		row.Downloader, row.DownloaderKind, row.Protocol = n.Name, n.Adapter, n.Protocol
+		if manage {
+			a.storeLabels(&row, d.DownloaderID, d.ExternalID)
+		}
 		// A torrent of HolyArrs' own is also addressed by Downloader and hash,
 		// so a selection can act on it together with outside torrents.
 		if h := strings.ToLower(d.ExternalID); n.Protocol == "torrent" && validHash(h) {
@@ -525,6 +542,9 @@ func (a *Web) DownloadsView(w http.ResponseWriter, r *http.Request) {
 			row.Text = "The import could not finish on its own; see Needs a decision."
 		case "import_refused":
 			row.Text = "The files were not what the name said; HolyArrs looks for another copy."
+			if d.ReleaseID == nil {
+				row.Text = "The files were not what the name said; they stay in the Downloader."
+			}
 			if row.SlotState == string(mediafiles.SlotInLibrary) {
 				row.Text = "The files were not what the name said; the copy already in the library stays."
 			}
@@ -567,6 +587,19 @@ func (a *Web) DownloadsView(w http.ResponseWriter, r *http.Request) {
 			}
 		}
 		a.markFilesStay(ctx, rows, names)
+		if a.DLSync != nil {
+			all := make([]*DownloadRow, 0, len(rows)+len(outside))
+			for i := range rows {
+				all = append(all, &rows[i])
+			}
+			for i := range outside {
+				all = append(all, &outside[i])
+			}
+			markGroups(all, func(id int64, hash string) (Job, bool) {
+				j, ok := a.DLSync.Store.Current(id).Items[strings.ToLower(hash)]
+				return j, ok
+			})
+		}
 	}
 	// Totals count every row, before the outside rows are paged: download
 	// speed from what is moving, upload from everything that sends (seeding

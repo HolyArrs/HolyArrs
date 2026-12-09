@@ -31,6 +31,10 @@ func (a *handlers) wireExplore() {
 	e.KnownRating = a.knownRating
 	e.LookupRating = a.lookupRating
 	e.QueueCardArt = e.Cards.QueuePool
+	if a.s.MetadataModes != nil {
+		// A Top 10 that was off a moment ago is asked again at once.
+		a.s.MetadataModes.AlsoOnSet(a.serviceTop.ForgetMisses)
+	}
 	e.LookupsOff = func() bool { return a.s.MetadataModes != nil && a.s.MetadataModes.Current() == metadata.ModeOff }
 }
 
@@ -164,7 +168,7 @@ func (h trailerHost) Warm(lang string, titles [][2]string) { h.a.warmTitles(lang
 
 // fillTrailerKeys sets trailer_key on Explore cards whose key is kept.
 func (a *handlers) fillTrailerKeys(r *http.Request, items []discover.ItemView) {
-	discover.FillTrailerKeys(r, items, a.kidMax(r) != "", a.warmTitles, a.trailers.KnownKey)
+	discover.FillTrailerKeys(r, items, a.kidMax(r).Max != "", a.warmTitles, a.trailers.KnownKey)
 }
 
 // trailerPassLanguages are the languages the trailer pass fills.

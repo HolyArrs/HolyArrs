@@ -174,6 +174,7 @@
 	"library.import.askScanRestOne": "1 märgitud kausta pole veel üle võetud. Ülejäänute skannimine kustutab selle märke. Kas skannid ülejäänud?",
 	"library.import.askScanRestMany": "{n} märgitud kausta pole veel üle võetud. Ülejäänute skannimine kustutab nende märked. Kas skannid ülejäänud?",
 	"library.import.notCount": "{n} jäi üle võtmata. Põhjused on allolevas loendis.",
+	"library.import.extraCount": "Märgitud meediakogus juba olevate pealkirjade lisakoopiateks: {n}.",
 	"library.import.first": "Esimesed {limit} kausta, kuni {next}.",
 	"library.import.adoptFolder": "Võta üle {folder}",
 	"library.import.orOne": "Või üks neist",

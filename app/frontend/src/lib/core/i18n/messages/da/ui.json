@@ -234,5 +234,6 @@
 	"ui.ask.turnOff": "Slå fra",
 	"ui.ask.markFailed": "Markér som mislykket",
 	"ui.ask.reset": "Nulstil",
-	"ui.ask.import": "Importér"
+	"ui.ask.import": "Importér",
+	"ui.chip.excluded": "udeladt"
 }

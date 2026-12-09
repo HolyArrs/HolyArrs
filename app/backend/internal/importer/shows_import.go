@@ -213,12 +213,15 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 	}
 	olds := map[int][]mediafiles.File{}
 	inspected := map[string]map[string]any{}
-	fakes := im.refuseFakes(ctx, db)
+	fakes := im.refuseFakes(ctx, db).sparingHandPicks(ctx, im.Store, d.ReleaseID, by)
 	var claimed int64
 	if d.ReleaseID != nil {
 		_ = db.QueryRowContext(ctx, "SELECT COALESCE(size, 0) FROM releases WHERE id = ?", *d.ReleaseID).Scan(&claimed)
 	}
 	mismatch := fakes.claimMismatch(claimed, claimSet(d, cands))
+	pack := !music && relName != "" && videoFiles(claimSet(d, cands)) > 1 &&
+		(len(d.SlotIDs) > 1 || mediafiles.IsPack(releasename.Parse(relName, releasename.Hints{Show: true})))
+	lower := map[int]int{} // plan step to the real size of a pack's lower file
 	for i := range plan {
 		if plan[i].Method != "hardlink" {
 			continue
@@ -257,6 +260,10 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			copyWhy = unreadOr(copyRefusal(ver, filepath.Base(plan[i].SourceFile), relName, "", facts), facts, plan[i].SourceFile)
 		}
 		if copyWhy != "" {
+			if w := fakes.wrongAudioWhy(copyWhy, plan[i].SourceFile, inspected[plan[i].SourceFile], ver.AudioLanguages); w != "" {
+				copyWhy = w
+				markLied(slots, plan[i].TargetSlotIDs, w)
+			}
 			plan[i].Method, plan[i].TargetPath = "refuse", ""
 			plan[i].Why = append(plan[i].Why, copyWhy)
 			delete(olds, i)
@@ -286,9 +293,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			why = mismatch
 		}
 		if why != "" {
-			for _, id := range plan[i].TargetSlotIDs {
-				slots[id].lie = why
-			}
+			markLied(slots, plan[i].TargetSlotIDs, why)
 			plan[i].Method, plan[i].TargetPath = "refuse", ""
 			plan[i].Why = append(plan[i].Why, why)
 			continue
@@ -299,13 +304,19 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			oldName = fileName(olds[i][0])
 		}
 		why = lieOf(name, relName, len(olds[i]) > 0, oldName, pr.Body, inspected[plan[i].SourceFile])
+		if why != "" && pack {
+			_, p := t.episodeName(plan[i].SourceFile, releasename.Parse(filepath.Base(plan[i].SourceFile), releasename.Hints{Show: true}))
+			if real, step := packLower(p, pr.Body, inspected[plan[i].SourceFile]); real > 0 && beatsCopies(pr.Body, step, olds[i]) {
+				why, lower[i] = "", real
+				plan[i].TargetPath = sizedPath(plan[i].TargetPath, real)
+				plan[i].Why = append(plan[i].Why, fmt.Sprintf("imported as %dp, the pack's name says more", real))
+			}
+		}
 		if why == "" && music && len(olds[i]) > 0 {
 			why = lossyOverLossless(plan[i].SourceFile, relName, olds[i][0], filepath.Join(lf.Path, filepath.FromSlash(olds[i][0].RelativePath)), pr.Body)
 		}
 		if why != "" {
-			for _, id := range plan[i].TargetSlotIDs {
-				slots[id].lie = why
-			}
+			markLied(slots, plan[i].TargetSlotIDs, why)
 			plan[i].Method, plan[i].TargetPath = "refuse", ""
 			plan[i].Why = append(plan[i].Why, why)
 			delete(olds, i)
@@ -614,6 +625,9 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			} else if !music {
 				name, p = t.episodeName(step.SourceFile, p)
 				p = withInspectedResolution(p, inspected[step.SourceFile])
+				if real := lower[i]; real > 0 {
+					name, p.Resolution.Value = sizedName(name, real), real
+				}
 			}
 			f := &mediafiles.File{SlotIDs: step.TargetSlotIDs, VersionID: ver.ID, RelativePath: filepath.ToSlash(rel), Size: size, AddedAt: now,
 				Quality:   mediafiles.Quality{Resolution: p.Resolution.Value, Source: p.Source.Value, Codec: p.Codec.Value, HDR: p.HDR.Value},
@@ -669,6 +683,12 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 				}
 			}
 		}
+		var short []int64
+		for i, r := range imp.Result {
+			if lower[i] > 0 && r.Outcome == "placed" {
+				short = append(short, plan[i].TargetSlotIDs...)
+			}
+		}
 		var downFor []int64
 		for _, id := range d.SlotIDs {
 			ss := slots[id]
@@ -685,6 +705,9 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 				switch {
 				case ss.outcome == "lied" && !hasFile:
 					ss.to = mediafiles.SlotRejected
+					if d.ReleaseID == nil {
+						ss.to = mediafiles.SlotWanted // added outside: nothing would take it out of Rejected
+					}
 				case ss.outcome == "lied":
 					ss.to = mediafiles.SlotInLibrary
 				case hasFile:
@@ -724,6 +747,11 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 		}
 		if len(downFor) > 0 && d.ReleaseID != nil {
 			if err := turnDownForTx(tx, *d.ReleaseID, downFor, by); err != nil {
+				return err
+			}
+		}
+		if len(short) > 0 && d.ReleaseID != nil {
+			if err := notAgainForTx(tx, *d.ReleaseID, short); err != nil {
 				return err
 			}
 		}
@@ -785,10 +813,10 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 	// leave its Downloader (a placed file or a pack still arriving keeps it).
 	// Only a refusal on quality counts: an episode the download did not seem
 	// to hold may be there under an odd name, for an import by hand.
-	if imp.State == "rejected" && !dryRun && len(waiting) == 0 && !anyMissing(d.SlotIDs, slots) && im.OnDownloadRejected != nil {
+	if imp.State == "rejected" && !dryRun && len(waiting) == 0 && !anyMissing(d.SlotIDs, slots) && d.ReleaseID != nil && im.OnDownloadRejected != nil {
 		im.OnDownloadRejected(ctx, d.ID)
 	}
-	if im.OnRejected != nil {
+	if d.ReleaseID != nil && im.OnRejected != nil {
 		for _, id := range lookAgain {
 			im.OnRejected(ctx, id)
 		}

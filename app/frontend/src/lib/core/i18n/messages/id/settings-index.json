@@ -223,6 +223,8 @@
 	"settings.index.downloaders.remove-defaults.what-removing-a-download-does-by-default.words": "hapus file ditolak cari lagi remove delete files turned down search again",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.label": "Coba Pengunduh berikutnya",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.words": "pengunduh cadangan fallback downloader",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.label": "Unduh sendiri",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.words": "hentikan unduhan otomatis manual",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.label": "Detik antar pengiriman ke satu Pengunduh",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.words": "jeda detik kirim delay seconds send",
 	"settings.index.pick-rules.pick-rules-card.quality.label": "Kualitas",

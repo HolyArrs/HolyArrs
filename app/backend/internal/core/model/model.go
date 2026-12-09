@@ -70,6 +70,8 @@ type SourceLimits struct {
 	WindowSeconds     int `json:"window_seconds,omitempty"`
 	GapMS             int `json:"gap_ms,omitempty"`
 	TimeoutMS         int `json:"timeout_ms,omitempty"`
+	// FreeleechOnly refuses torrents the site counts against the ratio.
+	FreeleechOnly bool `json:"freeleech_only,omitempty"`
 	// SeedGoal is when a torrent from this Source has seeded enough; nil uses the Downloader's goal.
 	SeedGoal *SourceSeedGoal `json:"seed_goal,omitempty"`
 }

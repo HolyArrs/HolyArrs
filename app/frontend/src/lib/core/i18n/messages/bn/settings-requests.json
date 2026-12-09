@@ -83,5 +83,9 @@
 	"settings.requests.cleanupOn": "{service}-এ · {size}",
 	"settings.requests.cleanupRemove": "সরান",
 	"settings.requests.plexAdd": "রিকোয়েস্ট করা টাইটেল Plex ওয়াচলিস্টে যোগ করুন",
-	"settings.requests.plexAddHint": "প্রত্যেকে আমার অ্যাকাউন্টে নিজের জন্য এটি চালু করেন। নিজে হাতে যোগ করা টাইটেল কখনো সরানো হয় না।"
+	"settings.requests.plexAddHint": "প্রত্যেকে আমার অ্যাকাউন্টে নিজের জন্য এটি চালু করেন। নিজে হাতে যোগ করা টাইটেল কখনো সরানো হয় না।",
+	"settings.requests.favourites": "Jellyfin ও Emby ফেভারিট",
+	"settings.requests.favouritesDesc": "এগুলোতে ওয়াচলিস্ট নেই, তাই টাইটেল পৌঁছালে চিহ্নিত করা হয়।",
+	"settings.requests.favouritesOn": "রিকোয়েস্ট করা টাইটেল ফেভারিট করুন",
+	"settings.requests.favouritesOnHint": "প্রত্যেকে আমার অ্যাকাউন্টে নিজের জন্য এটি চালু করেন। নিজে হাতে করা ফেভারিট কখনো সরানো হয় না।"
 }

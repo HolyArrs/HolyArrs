@@ -72,6 +72,7 @@
 	"settings.libraryFolders.newAudioHint": "语言代码，如 it。在此新加的电影和剧集，其主副本会带上这些语言。留空则接受任何音轨。",
 	"settings.libraryFolders.lookOnly": "仅查看：从不更改此处文件",
 	"settings.libraryFolders.lookOnlyHint": "HolyArrs 会显示此文件夹中的内容，让你知道已经拥有，但绝不会下载到这里，也不会重命名、移动或删除任何内容。适用于由其他应用管理的文件，例如 .strm 链接。",
+	"settings.libraryFolders.lookOnlyOneFile": "如果只想让某一个文件不被替换，请改用作品页面上的“{label}”。",
 	"settings.libraryFolders.lookOnlyState": "仅查看",
 	"settings.libraryFolders.flat": "电影直接以文件形式放在此文件夹中",
 	"settings.libraryFolders.flatHint": "如果你的电影在这里以文件形式存放、没有各自的文件夹，请打开。新电影也会以文件形式保存在这里。更改此项绝不会移动任何文件。",

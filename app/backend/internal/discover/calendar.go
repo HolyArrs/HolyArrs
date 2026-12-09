@@ -58,7 +58,7 @@ func (h *Handlers) calendar(w http.ResponseWriter, r *http.Request) {
 		webserver.Internal(w, "api", err)
 		return
 	}
-	if max := h.KidMax(r); max != "" {
+	if max := h.KidMax(r); max.Limited() {
 		ids := make([]int64, len(es))
 		for i, e := range es {
 			ids[i] = e.TitleID

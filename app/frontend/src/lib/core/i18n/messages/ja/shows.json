@@ -1,4 +1,10 @@
 {
+	"shows.versions.newSeasons": "新しいシーズンを別のフォルダーへ",
+	"shows.versions.newSeasonsIntro": "すでにあるエピソードは今の場所のままです。新しいフォルダーには足りないエピソードとこれから出るものだけが入ります。",
+	"shows.versions.newSeasonsLabel": "新しいシーズン",
+	"shows.versions.newSeasonsGo": "足りないエピソードを入手",
+	"shows.versions.newSeasonsSearching": "{name} の足りないエピソードを探しています",
+	"shows.versions.newSeasonsNoFolder": "先に HolyArrs が書き込める別の番組フォルダーを追加してください（設定 > ライブラリフォルダー）。",
 	"shows.seasonChoice.pilot": "第1話のみ（S01E01）",
 	"shows.seasonChoice.pilotHelp": "シーズン1の第1話のみ。新しいシーズンは無効のままです。ほかのエピソードは後から有効にできます。",
 "shows.seasonChoice.all": "すべてのシーズン",

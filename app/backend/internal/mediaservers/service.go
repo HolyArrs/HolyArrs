@@ -280,11 +280,17 @@ type Linker struct {
 
 	// watch keeps each server's movie and series lists for WatchLinks.
 	watch watchCache
+	// Favs says which arrived titles become Jellyfin or Emby favourites.
+	Favs      Favourites
+	favouring sync.Mutex
 	// Asked lists asked-for titles for Plex labels (nil: no labels).
 	Asked AskedFunc
 	// Trakt, when someone signed in with Trakt, adds their Trakt watch
 	// history to the watch history read (nil: no Trakt).
 	Trakt *metadata.TraktAuth
+	// Simkl keeps each person's Simkl sign-in; their watched marks there
+	// count in their own Watched marks only.
+	Simkl *metadata.SimklAuth
 	// labelling lets one label pass run at a time; stopLabel ends a
 	// background one.
 	labelling sync.Mutex
@@ -334,6 +340,15 @@ func ChangeOf(e domain.Event) string {
 // Watch listens to stored Events and gathers the folders to tell about.
 func (l *Linker) Watch(ctx context.Context) {
 	l.Store.OnEvent(func(e domain.Event) {
+		if old, _ := e.Data["old_folder"].(string); e.Kind == domain.EventTitleMoved && old != "" && e.TitleID != nil {
+			// A show folder a rename moved: the old one is gone, the new one is new.
+			kind := mediafiles.TitleKind(ctx, l.Store.Read(), *e.TitleID)
+			l.queue(ctx, old, Deleted, kind)
+			for _, f := range l.Folders(ctx, *e.TitleID) {
+				l.queue(ctx, f, Modified, kind)
+			}
+			return
+		}
 		ch := ChangeOf(e)
 		if ch == "" || e.TitleID == nil {
 			return

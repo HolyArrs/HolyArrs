@@ -151,7 +151,7 @@ A torrent whose import was refused goes the same way once seeding is over, with 
 
 **Also delete its files** deletes the downloaded files too. HolyArrs keeps them when your Library folder is inside the download (or the download is inside your Library), when the download is a whole save folder, or when another torrent in the same app uses the same files. Every removal shows in History.
 
-A cross-seed twin in a second torrent app is not detected, so leave **Also delete its files** off if you cross-seed between apps.
+Any removal works this way, by hand or on its own: while another torrent in the same app (a cross-seed) still uses the files, they stay and History says why. Remove every copy at once to delete them. On the Downloads page, cross-seeds of the same files show as one row with a ×2 (or more) mark; its details list each tracker's torrent. A cross-seed twin in a second torrent app is not detected, so leave **Also delete its files** off if you cross-seed between apps.
 
 This choice needs **HolyArrs can change this Downloader** on.
 
@@ -255,6 +255,12 @@ More in [Troubleshooting](../../help/troubleshooting/).
 
 </details>
 
+<details class="ha-more"><summary>Stop all automatic downloads</summary>
+
+On **Settings > Downloaders**, turn off **Download on its own** and press **Save**. Searches, feed checks and Keep up to date still list what they find, but nothing is sent until you choose a release yourself. Downloads already running carry on.
+
+</details>
+
 <details class="ha-more"><summary>When downloads go wrong: what counts, and the settings</summary>
 
 HolyArrs treats these like **Mark failed**:
@@ -273,11 +279,12 @@ These settings sit under **When downloads go wrong** on **Settings > Downloaders
 | Remove failed downloads from the Downloader | on | You want to inspect failures (off). On also deletes their files |
 | When a download fails and nothing else passes | Ask me | You want HolyArrs to keep looking on its own (**Keep waiting**). Only when no copy is in place |
 | Add matched titles to your Library | off | You want a sure match already in a Downloader added without searching |
+| Automatically import matched external downloads | off | You add torrents in your client yourself, in a HolyArrs category, and want them imported once finished. They need a title match, fill only copies you do not have, and stay in the client. Hands-off mode and Look only folders are respected |
 | When you remove a download: **Delete its files** | on | You want the files kept |
 | When you remove a download: **Turn down its Release** | off | You never want that Release picked again for the title |
 | When you remove a download: **Search again** | on | Off if you pick the next Release yourself. Needs **Turn down its Release** |
 | Stalled after (hours) | 6 | Your downloads are slow by nature. Range 0.1 to 168 (6 minutes to 7 days). The stall clock pauses while the Downloader is unreachable or checking the torrent, for 10 minutes after it comes back or HolyArrs starts, and across a gap in polling (the computer slept, or HolyArrs was down). |
-| Try the next Release after (hours) | 24 | You prefer waiting over replacing. Counted from the last progress. Range: the stalled time up to 720 |
+| Try the next Release after (hours) | 24 | You prefer waiting over replacing. Counted from the last progress. Range: the stalled time up to 720. While you leave it as it was, it follows a higher **Stalled after (hours)** as you type, and goes back when you lower that again. If you changed it yourself and it is still lower, the save is refused and points to it |
 | Fail downloads that hold programs or fakes | on | Rarely. Off lets them reach the import |
 | Replace downloads removed outside HolyArrs | on | You remove downloads on purpose. Off makes the title wait for you |
 | Try the next Downloader | on | You want one Downloader only |

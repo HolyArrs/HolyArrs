@@ -140,5 +140,10 @@
 	"settings.users.showFolder": "Folder ng palabas",
 	"settings.users.musicFolder": "Folder ng musika",
 	"settings.users.sameAsSettings": "Default",
-	"settings.users.foldersHint": "Kung saan sine-save ang mga naaprubahang request ng taong ito. Hindi nila ito nakikita. Ang Default ay gagamit ng Mga panuntunan sa request."
+	"settings.users.foldersHint": "Kung saan sine-save ang mga naaprubahang request ng taong ito. Hindi nila ito nakikita. Ang Default ay gagamit ng Mga panuntunan sa request.",
+	"settings.users.libraryAccess": "Access sa Library",
+	"settings.users.libraryAccessHint": "Kapag naka-off, hindi ito kailanman makikita ng taong ito.",
+	"settings.users.accessMovies": "Mga pelikula",
+	"settings.users.accessShows": "Mga TV show",
+	"settings.users.accessMusic": "Musika"
 }

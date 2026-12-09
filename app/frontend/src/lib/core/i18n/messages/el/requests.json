@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "Μηνύματα πρόσθετων",
 	"requests.moment.plugin_message.body": "Ένα πρόσθετο που επιτρέψατε στέλνει μήνυμα.",
+	"requests.moment.daily_summary.title": "Ημερήσια σύνοψη",
+	"requests.moment.daily_summary.body": "Προς το προσωπικό: κάθε πρωί, τι ήρθε και τι απέτυχε.",
 	"requests.words.via": "{who} μέσω {plugin}",
 	"requests.moment.ask_waiting.title": "Νέο αίτημα",
 	"requests.moment.ask_waiting.body": "Προς το προσωπικό: μια ταινία, σειρά ή καλλιτέχνης περιμένει έγκριση.",
@@ -253,6 +255,8 @@
 	"requests.add.followHint": "Εμφάνιση στο ημερολόγιό μου.",
 	"requests.add.cancel": "Ακύρωση",
 	"requests.add.submit": "Προσθήκη στη Βιβλιοθήκη",
+	"requests.add.laterHint": "Το προσθέτει στη βιβλιοθήκη χωρίς λήψη. Επιλέξτε Λήψη τώρα όταν έχετε χώρο.",
+	"requests.add.later": "Προσθήκη για αργότερα",
 	"requests.add.submitChoose": "Προσθήκη και επιλογή κυκλοφορίας",
 	"requests.addArtist.albums": "Άλμπουμ προς διατήρηση ενημερωμένων",
 	"requests.addArtist.newAlbums": "Νέα άλμπουμ",
@@ -631,5 +635,7 @@
 	"requests.add.mainFolder": "Ίδιος φάκελος με το κύριο αντίγραφο",
 	"requests.add.pickInGroup": "Η ομάδα αποθήκευσης {group} είναι σε χειροκίνητη επιλογή: διαλέξτε έναν από τους φακέλους της.",
 	"requests.add.autoGoes": "Πηγαίνει στο {folder} ({group}).",
-	"requests.add.autoNone": "Καμία ομάδα αποθήκευσης δεν έχει φάκελο με χώρο αυτή τη στιγμή."
+	"requests.add.autoNone": "Καμία ομάδα αποθήκευσης δεν έχει φάκελο με χώρο αυτή τη στιγμή.",
+	"requests.lists.simkl": "Λίστα Simkl",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

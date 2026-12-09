@@ -1,6 +1,6 @@
 import { type MenuItem } from '#lib/ui/Menu.svelte';
 import { ShowVersions } from '#lib/shows/index.ts';
-import { airedEpisodes, leftInDownloader, qualityBadges } from '#lib/mediafiles/index.ts';
+import { airedEpisodes, keepWords, leftInDownloader, qualityBadges } from '#lib/mediafiles/index.ts';
 import { MovieVersions } from '#lib/movies/index.ts';
 import { replaceState } from '$app/navigation';
 import { page } from '$app/state';
@@ -8,6 +8,7 @@ import { tick } from 'svelte';
 import { to } from '#lib/core/paths.ts';
 import { api, message } from '#lib/core/api.ts';
 import { session } from '#lib/core/session.svelte.ts';
+import { views } from '#lib/core/views.svelte.ts';
 import { toasts } from '#lib/core/toasts.svelte.ts';
 import type { EventRecord, TitleView } from '#lib/core/types.ts';
 import { live } from '#lib/core/live.svelte.ts';
@@ -44,13 +45,30 @@ export function createOwnedTitle() {
 			}
 		}
 		let ownedFailed = $state(false);
-		let ownTab = $state<'overview' | 'library'>(typeof location !== 'undefined' && ['episodes', 'library'].includes(new URLSearchParams(location.search).get('tab') ?? '') ? 'library' : 'overview');
-		// Keeps the open tab in the address, so reload and Back land on the same tab.
+		// The tab a title opens on: the one in the address (links from the Library always carry one), else the person's choice for titles opened from other pages.
+		const otherDefault = (): 'overview' | 'library' => (views.get('title.open') === 'library' ? 'library' : 'overview');
+		const askedTab = typeof location === 'undefined' ? null : new URLSearchParams(location.search).get('tab');
+		let ownTab = $state<'overview' | 'library'>(askedTab === 'episodes' || askedTab === 'library' ? 'library' : askedTab === 'overview' ? 'overview' : otherDefault());
+		// Opened on the Library tab by that choice (no tab in the address): the page scrolls to it as a Library link does.
+		const landOnOpen = askedTab === null && ownTab === 'library';
+		// A question to ask before leaving the Library tab (the show switch's remembered partly kept
+		// selection); it answers whether to go.
+		let leaveLibrary: (() => Promise<boolean>) | null = null;
+		function guardTab(fn: (() => Promise<boolean>) | null) {
+			leaveLibrary = fn;
+		}
 		function setTab(v: typeof ownTab) {
+			const ask = ownTab === 'library' && v !== 'library' ? leaveLibrary : null;
+			if (ask) return void ask().then((go) => go && showTab(v));
+			showTab(v);
+		}
+		// Keeps the open tab in the address, so reload and Back land on the same tab.
+		function showTab(v: typeof ownTab) {
 			ownTab = v;
 			const url = new URL(location.href);
-			if (v === 'overview') url.searchParams.delete('tab');
+			if (v === otherDefault()) url.searchParams.delete('tab');
 			else url.searchParams.set('tab', v);
+			if (v === 'overview' && url.hash === '#h-library') url.hash = '';
 			replaceState(url, page.state);
 		}
 		// The tabs of an owned title: Overview (this page) and Library (status, seasons and episodes, files, activity, settings).
@@ -113,7 +131,7 @@ export function createOwnedTitle() {
 			}
 		}
 		// Every manager tool, grouped; all of them open on this page (sheets, or the Library tab).
-		type OwnTool = { label: string; icon: 'search' | 'list' | 'copy' | 'plus' | 'tools' | 'check' | 'refresh' | 'clock' | 'trash'; href?: string; run?: () => void; busy?: boolean; danger?: boolean };
+		type OwnTool = { label: string; icon: 'search' | 'list' | 'copy' | 'plus' | 'tools' | 'check' | 'refresh' | 'clock' | 'trash'; href?: string; run?: () => void; busy?: boolean; danger?: boolean; sub?: string };
 		const ownTools = $derived.by((): { group: string; items: OwnTool[] }[] => {
 			const o = owned;
 			if (!o) return [];
@@ -128,7 +146,7 @@ export function createOwnedTitle() {
 					{ label: t('discover.titleOwned.settings'), icon: 'tools', run: () => setTab('library') }
 				] },
 				{ group: t('discover.titleOwned.groupKeep'), items: [
-					{ label: o.keep_up_to_date ? t('discover.titleOwned.stopKeeping') : t('discover.titleOwned.keepUpToDate'), icon: 'check', run: () => ownRun('keep'), busy: busyAction === 'keep' },
+					{ label: o.keep_up_to_date ? t('discover.titleOwned.stopKeeping') : t('discover.titleOwned.keepUpToDate'), icon: 'check', run: () => ownRun('keep'), busy: busyAction === 'keep', sub: keepWords(o) },
 					{ label: t('discover.titleOwned.refreshDetails'), icon: 'refresh', run: () => ownRun('refresh'), busy: busyAction === 'refresh' },
 					{ label: t('discover.titleOwned.allHistory'), icon: 'clock', href: to(`/downloads/history?title=${o.id}`) },
 					{ label: o.kind === 'show' ? t('discover.titleOwned.deleteShow') : t('discover.titleOwned.deleteMovie'), icon: 'trash', run: () => (deleteOpen = true), danger: true }
@@ -171,7 +189,7 @@ export function createOwnedTitle() {
 				offs.forEach((off) => off());
 			};
 		});
-		const ownMenu = $derived<MenuItem[]>(ownTools.flatMap((g, i) => [...(i ? [{ kind: 'separator' as const }] : []), ...g.items.map((t) => ({ label: t.label, icon: t.icon, href: t.href, onselect: t.run, destructive: t.danger, disabled: t.busy }))]));
+		const ownMenu = $derived<MenuItem[]>(ownTools.flatMap((g, i) => [...(i ? [{ kind: 'separator' as const }] : []), ...g.items.map((t) => ({ label: t.label, icon: t.icon, href: t.href, onselect: t.run, destructive: t.danger, disabled: t.busy, sub: t.sub }))]));
 		// Report a problem: anyone, on a title with files in the Library; members get it as their only More item.
 		let reportOpen = $state(false);
 		const mayReport = $derived(!!owned && (ownFiles.length > 0 || (owned.show?.in_library ?? 0) > 0));
@@ -198,6 +216,9 @@ export function createOwnedTitle() {
 		},
 		set busyAction(v) {
 			busyAction = v;
+		},
+		get landOnOpen() {
+			return landOnOpen;
 		},
 		get ownTab() {
 			return ownTab;
@@ -282,6 +303,7 @@ export function createOwnedTitle() {
 		},
 		loadOwned,
 		setTab,
+		guardTab,
 		openPick,
 		ownRun,
 		addVersion

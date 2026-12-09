@@ -87,6 +87,7 @@
 "sources.uses.feed": "新着リスト",
 "sources.uses.hand": "手動で検索",
 "sources.uses.none": "未使用",
+	"sources.uses.onlyIfEmpty": "ほかで何も見つからないときだけ",
 "sources.bridge.removeTitle": "{name} を削除しますか？",
 	"sources.bridge.find": "ネットワーク上の {name} を探す",
 	"sources.bridge.noneFound": "ネットワーク上で応答した {name} はありませんでした。",

@@ -125,6 +125,7 @@ type Manager struct {
 	caps             map[int64]speedCap      // speed caps set by a person, by Downloader id
 	crawl            map[int64]crawlMark     // speed windows of the crawling torrent rule, by download id
 	relinkTried      map[int64]time.Time     // last look for a removed Downloader's download in the others, by download id
+	adoptedAt        time.Time               // last look for outside torrents to import
 	rereading        map[int64]bool          // downloads whose Import again reads their folder now
 	walking          map[int64]bool          // downloads whose folder walk has not returned yet, even after Import again gave up on it
 	retried          map[int64]retryMark     // downloads whose waiting import is tried again on its own: how often, and the last try
@@ -413,7 +414,9 @@ func (m *Manager) engine(ctx context.Context, d domain.Downloader) (Engine, erro
 			if m.Store != nil {
 				instance = m.Store.Dir()
 			}
-			e = protectEngine(e, d, instance)
+			g := protectEngine(e, d, instance).(*guardedEngine)
+			g.keep = func(ctx context.Context, id string) string { return m.sharedKeep(ctx, g, d, []string{id})[id] }
+			e = g
 		}
 	}
 	if err != nil {

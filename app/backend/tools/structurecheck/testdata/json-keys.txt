@@ -22,6 +22,7 @@ IPv6
 Id
 IsAdministrator
 IsDisabled
+IsFavorite
 ItemId
 Items
 LastPlayedDate
@@ -136,6 +137,7 @@ airtime
 album
 albumId
 album_artist
+album_artist_id
 album_choice
 album_extra_files
 album_folder_pattern
@@ -263,6 +265,7 @@ author_details
 authorization_endpoint
 auto_approved
 auto_browser
+auto_downloads
 auto_search
 auto_update_safe
 autoplay_trailers
@@ -603,6 +606,7 @@ downloaders
 downloading
 downloads
 downloads_auto_add
+downloads_auto_import
 downloads_per_day
 downloads_reset_at
 downloads_sab_outside
@@ -705,6 +709,7 @@ externals
 extra
 extra_folders
 extract
+extras
 f
 f14
 f60
@@ -720,6 +725,9 @@ failures
 failures_24h
 family
 fans
+favourite
+favourite_server
+favourites_on
 fd
 feature_details
 feed
@@ -768,6 +776,7 @@ flatrate
 folder
 folderName
 folderPath
+folder_from
 folder_id
 folder_kept
 folder_moved
@@ -775,12 +784,14 @@ folder_name
 folder_path
 folder_pattern
 folder_titles
+folder_to
 folders
 follow
 followedBy
 followed_at
 followers
 following
+for
 for_work
 force
 forced
@@ -900,6 +911,8 @@ hh
 hi
 hi_suffix
 hidden
+hidden_for_you
+hidden_parts
 hides
 hint
 hints
@@ -1024,6 +1037,7 @@ keys
 keywords
 kicker
 kid
+kids
 kind
 kind_label
 kinds
@@ -1097,6 +1111,7 @@ length
 lengthSeconds
 length_min
 length_ms
+letter_keep_articles
 level
 lib
 libraries
@@ -1203,6 +1218,7 @@ me
 media
 mediaInfo
 mediaServerType
+media_favourites
 media_item_id
 media_libraries
 media_server
@@ -1433,6 +1449,7 @@ on_import
 on_rename
 one_way
 only
+only_if_empty
 only_show
 only_tagged_sources
 op
@@ -1661,6 +1678,7 @@ proxy_url
 public_client
 publishDate
 published_at
+pushover_key
 qbittorrent
 qid
 qualities
@@ -1788,6 +1806,7 @@ required
 res
 reset_time_utc
 resolution
+resolutions
 resource
 resources
 restart_needed
@@ -1941,10 +1960,12 @@ show_anime_library_folder_id
 show_colon
 show_days
 show_folder_pattern
+show_folders
 show_four_k_library_folder_id
 show_four_k_pick_rules_id
 show_group_by_letter
 show_illegal
+show_languages
 show_library_folder_id
 show_limit
 show_limit_set
@@ -2260,6 +2281,7 @@ trusted_proxies
 try_next_downloader
 tsnet_name
 turn_down
+turn_down_wrong_audio
 turned_down_for
 tvDbId
 tvMazeId
@@ -2359,6 +2381,7 @@ values
 various
 vbr
 verdict
+verification_uri
 verification_url
 version
 version_audio_languages
@@ -2394,6 +2417,7 @@ was_owner
 wasted
 watch_folders
 watch_history
+watched_at
 watched_edition
 watching
 watchlist

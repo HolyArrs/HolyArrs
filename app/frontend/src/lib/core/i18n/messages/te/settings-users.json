@@ -140,5 +140,10 @@
 	"settings.users.couldntDelete": "తొలగించలేకపోయాం",
 	"settings.users.confirmDeleteKeys": "వారు తయారు చేసిన Seerr కీలు కొత్తది తయారు చేసేవరకు అందరికీ పనిచేయవు.",
 	"settings.users.qualities": "నాణ్యతలు",
-	"settings.users.qualitiesHint": "ఆన్‌లో ఉన్నవాటినే వారు ఎంచుకోగలరు. అన్నీ ఆన్‌లో ఉంటే, కొత్తవి కూడా అందుబాటులోకి వస్తాయి."
+	"settings.users.qualitiesHint": "ఆన్‌లో ఉన్నవాటినే వారు ఎంచుకోగలరు. అన్నీ ఆన్‌లో ఉంటే, కొత్తవి కూడా అందుబాటులోకి వస్తాయి.",
+	"settings.users.libraryAccess": "లైబ్రరీ యాక్సెస్",
+	"settings.users.libraryAccessHint": "ఆఫ్ చేస్తే ఈ వ్యక్తి దీన్ని ఎప్పుడూ చూడరు.",
+	"settings.users.accessMovies": "సినిమాలు",
+	"settings.users.accessShows": "టీవీ షోలు",
+	"settings.users.accessMusic": "సంగీతం"
 }
