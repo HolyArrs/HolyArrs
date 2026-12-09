@@ -402,5 +402,10 @@
 	"plugins.remoteFunnelError": "Tailscale hat es nicht erlaubt: {error}",
 	"plugins.remoteFunnelUpdate": "Aktualisiere das Tailscale-Plugin, um dies zu nutzen.",
 	"plugins.remoteFunnelAIOff": "KI-Verbindungen sind aus, daher können sich KI-Apps noch nicht verbinden.",
-	"plugins.remoteFunnelAIOn": "KI-Verbindungen einschalten"
+	"plugins.remoteFunnelAIOn": "KI-Verbindungen einschalten",
+	"plugins.pageWho": "Wer {title} öffnen darf",
+	"plugins.pageForOwner": "Nur ich",
+	"plugins.pageForAdmins": "Admins",
+	"plugins.pageForEveryone": "Alle Angemeldeten",
+	"plugins.pageForKids": "Alle, auch Kinder"
 }

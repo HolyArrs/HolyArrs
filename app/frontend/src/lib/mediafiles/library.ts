@@ -70,8 +70,8 @@ export function ofKind(t: Pick<TitleView, 'kind'>, k: Kind): boolean {
 	return k === 'all' || t.kind === k;
 }
 
-// Shows and artists use their totals; movies read their slots.
-export function filterStatuses(t: TitleView): Record<Filter, boolean> {
+// Shows and artists use their totals; movies read their slots, only those of the given Versions when set (a Library folder's).
+export function filterStatuses(t: TitleView, versions?: Set<number>): Record<Filter, boolean> {
 	const status = { all: true, missing: false, file_missing: false, not_out_yet: false, better: false, have: false };
 	if (t.kind === 'show' || t.kind === 'artist') {
 		const totals = t.kind === 'show' ? t.show : t.artist;
@@ -84,6 +84,7 @@ export function filterStatuses(t: TitleView): Record<Filter, boolean> {
 		return status;
 	}
 	for (const slot of t.slots) {
+		if (versions && !versions.has(slot.version_id)) continue;
 		status.have ||= haveStates.includes(slot.state);
 		status.better ||= slot.state === 'better_wanted';
 		status.not_out_yet ||= slot.state === 'not_out_yet';
@@ -93,8 +94,8 @@ export function filterStatuses(t: TitleView): Record<Filter, boolean> {
 	return status;
 }
 
-export function matches(t: TitleView, f: Filter): boolean {
-	return f === 'all' || filterStatuses(t)[f];
+export function matches(t: TitleView, f: Filter, versions?: Set<number>): boolean {
+	return f === 'all' || filterStatuses(t, versions)[f];
 }
 
 export function counts(ts: TitleView[]): Record<Filter, number> {

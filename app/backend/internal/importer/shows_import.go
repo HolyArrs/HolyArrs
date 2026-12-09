@@ -685,6 +685,9 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 				switch {
 				case ss.outcome == "lied" && !hasFile:
 					ss.to = mediafiles.SlotRejected
+					if d.ReleaseID == nil {
+						ss.to = mediafiles.SlotWanted // added outside: nothing would take it out of Rejected
+					}
 				case ss.outcome == "lied":
 					ss.to = mediafiles.SlotInLibrary
 				case hasFile:
@@ -785,10 +788,10 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 	// leave its Downloader (a placed file or a pack still arriving keeps it).
 	// Only a refusal on quality counts: an episode the download did not seem
 	// to hold may be there under an odd name, for an import by hand.
-	if imp.State == "rejected" && !dryRun && len(waiting) == 0 && !anyMissing(d.SlotIDs, slots) && im.OnDownloadRejected != nil {
+	if imp.State == "rejected" && !dryRun && len(waiting) == 0 && !anyMissing(d.SlotIDs, slots) && d.ReleaseID != nil && im.OnDownloadRejected != nil {
 		im.OnDownloadRejected(ctx, d.ID)
 	}
-	if im.OnRejected != nil {
+	if d.ReleaseID != nil && im.OnRejected != nil {
 		for _, id := range lookAgain {
 			im.OnRejected(ctx, id)
 		}

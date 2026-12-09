@@ -26,6 +26,9 @@ const (
 	// ScopeCompat is held only by arr API keys; no other key can be made
 	// with it, and all does not include it.
 	ScopeCompat = "compat"
+	// ScopeApp is a phone or TV app's sign-in (#1676): it reaches only the
+	// everyday routes its person may use, and all does not include it.
+	ScopeApp = "app"
 )
 
 // Caller is the signed-in person behind a request, with how they got in.
@@ -72,6 +75,10 @@ type Caller struct {
 	// PluginID names the plugin a request came from (Via "plugin"); its
 	// Scopes are then plugin scopes, which never match the key scopes.
 	PluginID string
+	// PageViewer marks a plugin page call made for the person who has the
+	// page open: their own role, permissions and age limit, with the
+	// plugin's scopes.
+	PageViewer bool
 }
 
 type callerKey struct{}
@@ -128,7 +135,7 @@ func RequireStrong(w http.ResponseWriter, r *http.Request) bool {
 
 // IsPlugin says the caller is a plugin's token. It holds scopes, not a
 // person's permissions, so a list its scope opens shows it every row.
-func (c Caller) IsPlugin() bool { return c.Via == "plugin" }
+func (c Caller) IsPlugin() bool { return c.Via == "plugin" && !c.PageViewer }
 
 // HasScope reports whether the request's key holds scope; a session or the
 // local network holds every scope. ScopeAll covers read, write and admin.
@@ -147,7 +154,7 @@ func ScopesCover(held []string, scope string) bool {
 	if scope == ScopeHealthRead && slices.Contains(held, ScopeRead) {
 		return true
 	}
-	return scope != ScopeControl && scope != ScopeMCP && scope != ScopeCompat && slices.Contains(held, ScopeAll)
+	return scope != ScopeControl && scope != ScopeMCP && scope != ScopeCompat && scope != ScopeApp && slices.Contains(held, ScopeAll)
 }
 
 // MaySeeAudit reports whether the person may read audit events (sign-ins,

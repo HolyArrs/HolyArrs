@@ -295,6 +295,10 @@
 	"accounts.account.signsOut": "Đăng xuất các thiết bị khác của bạn.",
 	"accounts.account.keepsWorking": "Đăng nhập {method} của bạn vẫn hoạt động.",
 	"accounts.account.preferences": "Tùy chọn",
+	"accounts.account.titleOpening": "Nội dung trong Thư viện mở tại",
+	"accounts.account.titleOpeningHint": "Khi bạn mở phim hoặc chương trình từ Thư viện",
+	"accounts.account.titleOpeningOther": "Nội dung khác mở tại",
+	"accounts.account.titleOpeningOtherHint": "Khi bạn mở phim hoặc chương trình từ trang khác",
 	"accounts.account.trailers": "Trailer",
 	"accounts.account.trailersHint": "Tự động tôn trọng Giảm chuyển động và tiết kiệm dữ liệu",
 	"accounts.account.trailersMinimal": "Tắt ở giao diện tối giản",
@@ -441,5 +445,12 @@
 	"accounts.language.retry": "Thử lại",
 	"accounts.language.dismiss": "Đóng",
 	"accounts.account.watchAdd": "Thêm những gì tôi yêu cầu vào danh sách xem Plex của tôi",
-	"accounts.account.watchAddHint": "Sẽ bị gỡ lại nếu yêu cầu bị từ chối hoặc rút lại."
+	"accounts.account.watchAddHint": "Sẽ bị gỡ lại nếu yêu cầu bị từ chối hoặc rút lại.",
+	"accounts.appTokens.title": "Ứng dụng điện thoại và TV",
+	"accounts.appTokens.notUsed": "Chưa dùng",
+	"accounts.appTokens.ends": "Hết hạn {when} nếu không dùng",
+	"accounts.appTokens.remove": "Gỡ",
+	"accounts.appTokens.removeLabel": "Gỡ đăng nhập ứng dụng trên {device}",
+	"accounts.appTokens.removed": "{device} đã đăng xuất",
+	"accounts.appTokens.failed": "Không gỡ được đăng nhập ứng dụng"
 }

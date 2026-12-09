@@ -155,14 +155,14 @@ func (im *Importer) checkBeforeImport(ctx context.Context, d domain.Download, dr
 			}
 			im.publish("slot", map[string]any{"id": s.ID, "state": to, "reason": lie})
 			im.publish("import", i)
-			if im.OnRejected != nil {
+			if d.ReleaseID != nil && im.OnRejected != nil {
 				im.OnRejected(ctx, s.ID)
 			}
 		}
 		if imp == nil {
 			return nil, false, nil
 		}
-		if im.OnDownloadRejected != nil {
+		if d.ReleaseID != nil && im.OnDownloadRejected != nil {
 			im.OnDownloadRejected(ctx, d.ID)
 		}
 		return imp, true, nil

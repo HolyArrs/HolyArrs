@@ -24,6 +24,8 @@ You need the **Change settings** permission. First-run setup adds one folder; ad
 
 To manage which titles appear on **Leaving soon**, search Settings for **Leaving soon** and open **Clean-up rules**.
 
+A rule with **Show them as Leaving soon in Plex, Jellyfin and Emby** turned on puts a `Leaving soon` label on its titles in Plex and adds them to a `Leaving soon` collection in Jellyfin and Emby. HolyArrs takes off only what it put on. Both happen on the daily clean-up run, so a title you keep, or a rule you turn off, clears on the next run.
+
 :::tip
 For instant moves, keep downloads and media under one shared parent folder on one disk, such as `/data/downloads` and `/data/media/movies`. Separate `/movies`, `/tv`, `/music` and `/downloads` mounts make every import a full copy. The layout is in [Folders and hardlinks](../start/folders.md). To switch an existing setup, see [Move to one data folder](move-to-one-folder.md).
 :::
@@ -73,12 +75,12 @@ Storage groups put Library folders on different drives together, so new titles f
 3. Select **Add a group**.
 4. Enter a **Name**, such as `Main storage`.
 5. Under **How a folder is picked**, choose one:
-   - **Most free space**: the folder with the most free bytes.
-   - **Highest free space percentage**: the folder whose drive is the least full.
-   - **Round robin**: the folders in turn, in the group's **Order**.
+   - **Most free space (GB)**: the folder whose drive has the most gigabytes free, whatever the drive's size. 1 TB free on a 4 TB drive beats 500 GB free on a 1 TB drive. Best when the drives are about the same size.
+   - **Largest share free (%)**: the folder whose drive has the largest share of its size still free. 500 GB free on a 1 TB drive (50%) beats 1 TB free on a 4 TB drive (25%). Drives of different sizes fill up evenly.
+   - **Round robin**: the folders in turn, in the group's **Order**, then from the top again. It spreads titles by count, not by size.
    - **Manual: you pick**: HolyArrs asks you to choose one of the group's folders. The add box then starts on the group's first folder and names the group under **Library folder**.
 6. Set **Free space to keep (GB)**. A folder whose drive would have less left is skipped.
-7. Tick the **Folders** that belong to the group, then select **Save**.
+7. Under **Folders**, tick the ones that belong to the group, then select **Save**. With folders of more than one kind, a tab for each kind (**Movies**, **Shows**, **Music**) shows its folders and their **Order**; the number on a tab counts the folders ticked there.
 
 A new group is tried after the others. The chip on each group shows its priority: groups are tried from 1 up. Use **Up** and **Down** on a group to change its place. No two groups share a priority.
 
@@ -88,7 +90,7 @@ With **Automatic (storage groups)** picked, the add box shows under the folder w
 
 Under the groups, **Where a new title goes now** names the folder the next movie, show or artist would get.
 
-For example, **Main storage** with priority 1 holds `H:` and `I:` with **Most free space**, and **Secondary storage** with priority 2 holds `K:` and `E:` with **Manual: you pick**. New movies go to `H:` or `I:`, whichever has more room. Once neither keeps enough free space, HolyArrs asks you to pick `K:` or `E:`.
+For example, **Main storage** with priority 1 holds `H:` and `I:` with **Most free space (GB)**, and **Secondary storage** with priority 2 holds `K:` and `E:` with **Manual: you pick**. New movies go to `H:` or `I:`, whichever has more room. Once neither keeps enough free space, HolyArrs asks you to pick `K:` or `E:`.
 
 A folder is skipped when it is missing, read-only or look-only, when its drive is short of space after the downloads still running into it, or when it has its own quality and the title asks for another. If no group has a folder left, the add stops and the message names each folder and why.
 

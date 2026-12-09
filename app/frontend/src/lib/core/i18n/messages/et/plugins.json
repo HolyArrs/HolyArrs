@@ -402,5 +402,10 @@
 	"plugins.remoteFunnelError": "Tailscale ei lubanud seda: {error}",
 	"plugins.remoteFunnelUpdate": "Selle kasutamiseks uuenda Tailscale'i pistikprogrammi.",
 	"plugins.remoteFunnelAIOff": "Tehisintellekti ühendused on välja lülitatud, seega ei saa tehisintellekti rakendused veel ühenduda.",
-	"plugins.remoteFunnelAIOn": "Lülita tehisintellekti ühendused sisse"
+	"plugins.remoteFunnelAIOn": "Lülita tehisintellekti ühendused sisse",
+	"plugins.pageWho": "Kes saab avada {title}",
+	"plugins.pageForOwner": "Ainult mina",
+	"plugins.pageForAdmins": "Administraatorid",
+	"plugins.pageForEveryone": "Kõik sisselogitud",
+	"plugins.pageForKids": "Kõik, ka lapsed"
 }

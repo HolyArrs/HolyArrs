@@ -455,7 +455,9 @@ func (s *Searcher) HandleSearchMissing(ctx context.Context, r *jobs.Run) error {
 	only, _ := r.Job.Params["kind"].(string)
 
 	// The shows and music switches apply to nightly and bulk searches. A search kept to one Title always covers its shows and music.
-	filter := missingFilter{States: states, Only: only, TitleID: int64(titleID)}
+	// A bulk search may also be kept to one Library folder, as the Library's folder filter shows it.
+	folder, _ := r.Job.Params["library_folder_id"].(float64)
+	filter := missingFilter{States: states, Only: only, TitleID: int64(titleID), Folder: int64(folder)}
 	shows := titleID > 0 || Setting(ctx, db, SettingMissingShows) != "false"
 	music := titleID > 0 || Setting(ctx, db, SettingMissingMusic) != "false"
 

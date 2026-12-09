@@ -105,6 +105,8 @@
 "settings.downloaders.failedWait": "待ち続ける",
 "settings.downloaders.autoAdd": "一致した作品をライブラリに追加",
 "settings.downloaders.autoAddHint": "ダウンローダーにすでにある確実な一致は、検索せずに追加します",
+"settings.downloaders.autoImport": "一致した外部ダウンロードを自動でインポート",
+"settings.downloaders.autoImportHint": "HolyArrs のカテゴリーにある完了済みのトレントで、ライブラリの作品と一致するものをインポートします。すでにあるファイルは置き換えません",
 "settings.downloaders.sabOutside": "他のアプリが送った Usenet ジョブを表示",
 "settings.downloaders.sabOutsideHint": "共有の SABnzbd や NZBGet にある他のカテゴリのジョブを、ダウンロードに閲覧専用で表示します。HolyArrs が照合することはありません。",
 "settings.downloaders.whenRemove": "ダウンロードを削除したとき",

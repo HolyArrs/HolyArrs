@@ -497,6 +497,12 @@
 	"server.metadata.war-politics": "Karš un politika",
 	"server.metadata.whodunit": "Detektīvs",
 	"server.metadata.witty": "Atjautīgs",
+	"server.migrate.bazarr-does-not-search-subtitles-for": "Bazarr tiem nemeklē subtitrus",
+	"server.migrate.no-subtitle-search-for-movies": "bez subtitru meklēšanas filmām",
+	"server.migrate.no-subtitle-search-for-shows": "bez subtitru meklēšanas seriāliem",
+	"server.migrate.subtitle-search-is-already-off-for": "subtitru meklēšana tiem jau ir izslēgta",
+	"server.migrate.subtitle-search-is-back-as-it": "subtitru meklēšana atkal ir kā agrāk",
+	"server.migrate.subtitle-search-off": "Subtitru meklēšana izslēgta",
 	"server.migrate.on-titles": "{k} (nosaukumos: {k2})",
 	"server.migrate.into-added-paused-every-hours": "{kind} {norm} uz {lib}; pievienots apturēts ({was}), ik pēc {synceveryhours} stundām",
 	"server.migrate.the-availability-delay-days-is-set": "{kind}: pieejamības aizkave ({delay} dienas) tiek iestatīta katrai importētajai filmai; šī servera noklusējums jaunām filmām paliek, kāds bija",
@@ -2512,5 +2518,6 @@
 	"server.library.deleted-for-good": "{path} neatgriezeniski dzēsts",
 	"server.library.send-kind-movie-show-or-music": "sūtiet ?kind=movie, show vai music",
 	"server.library.this-version-s-file-is-back": "šīs Versijas fails atkal ir diskā; vispirms vēlreiz skenējiet nosaukumu",
-	"server.library.version-library-folder-unread": "šīs Versijas bibliotēkas mapi nevar nolasīt vai tā ir tukša; pārbaudiet, vai tās disks ir pievienots"
+	"server.library.version-library-folder-unread": "šīs Versijas bibliotēkas mapi nevar nolasīt vai tā ir tukša; pārbaudiet, vai tās disks ir pievienots",
+	"server.plugins.send-for-owner-or-for-everyone": "sūti {\"for\": \"owner\"} vai {\"for\": \"everyone\", \"kids\": true}"
 }

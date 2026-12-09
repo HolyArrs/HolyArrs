@@ -497,6 +497,12 @@
 	"server.metadata.war-politics": "युद्ध और राजनीति",
 	"server.metadata.whodunit": "मर्डर मिस्ट्री",
 	"server.metadata.witty": "चुटीली",
+	"server.migrate.bazarr-does-not-search-subtitles-for": "Bazarr इनके लिए सबटाइटल नहीं खोजता",
+	"server.migrate.no-subtitle-search-for-movies": "फ़िल्मों के लिए सबटाइटल खोज नहीं",
+	"server.migrate.no-subtitle-search-for-shows": "शो के लिए सबटाइटल खोज नहीं",
+	"server.migrate.subtitle-search-is-already-off-for": "इनके लिए सबटाइटल खोज पहले से बंद है",
+	"server.migrate.subtitle-search-is-back-as-it": "सबटाइटल खोज पहले जैसी हो गई",
+	"server.migrate.subtitle-search-off": "सबटाइटल खोज बंद",
 	"server.migrate.on-titles": "{k} ({k2} टाइटल पर)",
 	"server.migrate.into-added-paused-every-hours": "{kind} {norm} को {lib} में लाया गया; रुका हुआ जोड़ा गया ({was}), हर {synceveryhours} घंटे में",
 	"server.migrate.the-availability-delay-days-is-set": "{kind}: उपलब्धता की देरी ({delay} दिन) हर लाई गई फ़िल्म पर सेट है; नई फ़िल्मों के लिए इस सर्वर का डिफ़ॉल्ट जैसा है वैसा ही रहेगा",
@@ -2512,5 +2518,6 @@
 	"server.library.deleted-for-good": "{path} हमेशा के लिए मिटाया गया",
 	"server.library.send-kind-movie-show-or-music": "?kind=movie, show या music भेजें",
 	"server.library.this-version-s-file-is-back": "इस वर्ज़न की फ़ाइल फिर से डिस्क पर है; पहले टाइटल को दोबारा स्कैन करें",
-	"server.library.version-library-folder-unread": "इस वर्ज़न का लाइब्रेरी फ़ोल्डर पढ़ा नहीं जा सकता या खाली है; जाँचें कि उसकी ड्राइव जुड़ी है"
+	"server.library.version-library-folder-unread": "इस वर्ज़न का लाइब्रेरी फ़ोल्डर पढ़ा नहीं जा सकता या खाली है; जाँचें कि उसकी ड्राइव जुड़ी है",
+	"server.plugins.send-for-owner-or-for-everyone": "भेजें {\"for\": \"owner\"} या {\"for\": \"everyone\", \"kids\": true}"
 }
