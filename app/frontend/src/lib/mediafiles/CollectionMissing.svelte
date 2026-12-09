@@ -36,7 +36,7 @@
 			<span class="sm-note">{t('mediafiles.missing.loading')}</span>
 		{:else if info.unread}
 			<span class="sm-note">{t('mediafiles.missing.unread')}</span>
-		{:else}
+		{:else if info.parts.length || info.coming}
 			<span class="sm-note">{t('mediafiles.missing.count', { n: info.parts.length })}{#if info.coming}{` · ${t('mediafiles.missing.coming', { n: info.coming })}`}{/if}</span>
 			{#if open.length >= 2}<Button size="sm" onclick={() => flow?.askAll(name, open)} data-testid="series-add-all">{t(adds ? 'requests.addAll.button' : 'requests.askAll.button')}</Button>{/if}
 		{/if}
