@@ -33,6 +33,8 @@
 	"settings.sources.priority": "Priority",
 	"settings.sources.priorityHint": "1–50, lowest first and wins ties",
 	"settings.sources.seeders": "Fewest seeders",
+	"settings.sources.freeleech": "Freeleech only",
+	"settings.sources.freeleechHint": "Takes only releases the site marks as freeleech. You can still pick others by hand.",
 	"settings.sources.tags": "Tags",
 	"settings.sources.tagsHint": "Only titles with a matching tag use it",
 	"settings.sources.seedGoal": "Seeding goal",

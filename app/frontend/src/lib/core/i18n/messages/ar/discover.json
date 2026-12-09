@@ -743,6 +743,7 @@
 	"discover.leftovers.rescanFailed": "تعذّرت إعادة فحص المجلد",
 	"discover.leftovers.title": "ملفات متبقية",
 	"discover.leftovers.intro": "ملفات في هذا المجلد لا تطابق أي حلقة. المطابقة تُبقيها في مكانها.",
+	"discover.leftovers.introMovie": "ملفات في هذا المجلد ليست ملف الفيلم. المطابقة تبقيها في مكانها.",
 	"discover.leftovers.countOne": "ملف متبقٍ واحد",
 	"discover.leftovers.countOther": "{n} ملفات متبقية",
 	"discover.leftovers.none": "لا توجد ملفات متبقية",
@@ -814,5 +815,16 @@
 	"discover.titleOwned.downloaded": "تم التنزيل",
 	"discover.titleLibrary.leftInDownloader": "تبقى الملفات في برنامج التنزيل.",
 	"discover.titleLibrary.leftInDownloaderShort": "تم التنزيل · بقي في برنامج التنزيل",
-	"discover.titleLibrary.onItsWayDownloader": "يُنزَّل في برنامج التنزيل"
+	"discover.titleLibrary.onItsWayDownloader": "يُنزَّل في برنامج التنزيل",
+	"discover.leftovers.reason.extra": "إضافة، مثل إعلان تشويقي",
+	"discover.leftovers.copyOfMovie": "نسخة أخرى من هذا الفيلم",
+	"discover.leftovers.copyOfEpisode": "نسخة أخرى من {ep}",
+	"discover.leftovers.copiesOne": "نسخة إضافية واحدة",
+	"discover.leftovers.copiesOther": "{n} نسخ إضافية",
+	"discover.leftovers.delete": "حذف",
+	"discover.leftovers.deleteTitle": "حذف هذه النسخة؟",
+	"discover.leftovers.deleteBody": "تنتقل إلى المحذوفة مؤخرًا. يبقى الملف الذي تشاهده.",
+	"discover.leftovers.deleteCopy": "حذف النسخة",
+	"discover.leftovers.copyDeleted": "حُذفت النسخة",
+	"discover.leftovers.deleteFailed": "تعذّر حذف النسخة"
 }

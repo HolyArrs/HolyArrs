@@ -174,6 +174,7 @@
 	"library.import.askScanRestOne": "İşaretli 1 klasör henüz sahiplenilmedi. Kalanı taramak onun işaretini siler. Kalanı taransın mı?",
 	"library.import.askScanRestMany": "İşaretli {n} klasör henüz sahiplenilmedi. Kalanı taramak onların işaretlerini siler. Kalanı taransın mı?",
 	"library.import.notCount": "{n} sahiplenilmedi. Nedenleri aşağıdaki listede.",
+	"library.import.extraCount": "Kütüphanede zaten olan başlıkların ek kopyaları olarak kaydedildi: {n}.",
 	"library.import.first": "İlk {limit} klasör, {next} noktasına kadar.",
 	"library.import.adoptFolder": "{folder} sahiplen",
 	"library.import.orOne": "Ya da bunlardan biri",

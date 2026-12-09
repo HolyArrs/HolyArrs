@@ -33,6 +33,8 @@
 	"settings.sources.priority": "Prioriteet",
 	"settings.sources.priorityHint": "1–50, väikseim esimesena ja võidab viigi",
 	"settings.sources.seeders": "Vähim külvajaid",
+	"settings.sources.freeleech": "Ainult freeleech",
+	"settings.sources.freeleechHint": "Võtab ainult väljalasked, mille sait märgib freeleech'iks. Teisi saad ikka käsitsi valida.",
 	"settings.sources.tags": "Sildid",
 	"settings.sources.tagsHint": "Seda kasutavad ainult sobiva sildiga pealkirjad",
 	"settings.sources.seedGoal": "Jagamise eesmärk",

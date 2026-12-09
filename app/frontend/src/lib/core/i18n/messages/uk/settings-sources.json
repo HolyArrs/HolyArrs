@@ -33,6 +33,8 @@
 	"settings.sources.priority": "Пріоритет",
 	"settings.sources.priorityHint": "1–50, найменше йде першим і перемагає при рівності",
 	"settings.sources.seeders": "Найменше сідерів",
+	"settings.sources.freeleech": "Лише freeleech",
+	"settings.sources.freeleechHint": "Бере лише релізи, які сайт позначає як freeleech. Інші все одно можна вибрати вручну.",
 	"settings.sources.tags": "Теги",
 	"settings.sources.tagsHint": "Його використовують лише тайтли з відповідним тегом",
 	"settings.sources.seedGoal": "Мета роздачі",

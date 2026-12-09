@@ -33,6 +33,8 @@
 	"settings.sources.priority": "Prioritet",
 	"settings.sources.priorityHint": "1–50, lägst först och vinner vid lika",
 	"settings.sources.seeders": "Minsta antal seeders",
+	"settings.sources.freeleech": "Endast freeleech",
+	"settings.sources.freeleechHint": "Tar bara utgåvor som sidan märker som freeleech. Du kan fortfarande välja andra för hand.",
 	"settings.sources.tags": "Taggar",
 	"settings.sources.tagsHint": "Bara titlar med en matchande tagg använder den",
 	"settings.sources.seedGoal": "Seedmål",

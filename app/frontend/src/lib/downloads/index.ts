@@ -68,7 +68,7 @@ export { reachWords } from '#lib/core/settings.ts';
 export { refreshActiveDownloads } from './active.svelte.ts';
 export { refreshDecisions } from './decisions.svelte.ts';
 export { removeBody } from './downloaders.ts';
-export { removeFilesWords, removeDeletesFiles, removeSent, doneLine, doneInLibrary, finishedOwn } from './downloaders.ts';
+export { removeFilesWords, removeDeletesFiles, removeTitle, removeSent, doneLine, doneInLibrary, finishedOwn } from './downloaders.ts';
 export { removeStart } from './downloaders.ts';
 export { resetActiveDownloads } from './active.svelte.ts';
 export { rowName } from './downloaders.ts';

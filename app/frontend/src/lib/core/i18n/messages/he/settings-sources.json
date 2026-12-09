@@ -33,6 +33,8 @@
 	"settings.sources.priority": "עדיפות",
 	"settings.sources.priorityHint": "1–50, הנמוך ראשון ומכריע בתיקו",
 	"settings.sources.seeders": "מספר סידרים מינימלי",
+	"settings.sources.freeleech": "Freeleech בלבד",
+	"settings.sources.freeleechHint": "לוקח רק שחרורים שהאתר מסמן כ-freeleech. עדיין אפשר לבחור אחרים ידנית.",
 	"settings.sources.tags": "תגיות",
 	"settings.sources.tagsHint": "רק כותרים עם תגית תואמת משתמשים בו",
 	"settings.sources.seedGoal": "יעד שיתוף",

@@ -33,6 +33,8 @@
 	"settings.sources.priority": "முன்னுரிமை",
 	"settings.sources.priorityHint": "1–50, குறைந்தது முதலில்; சமநிலையில் வெல்லும்",
 	"settings.sources.seeders": "குறைந்தபட்ச சீடர்கள்",
+	"settings.sources.freeleech": "ஃப்ரீலீச் மட்டும்",
+	"settings.sources.freeleechHint": "தளம் ஃப்ரீலீச் எனக் குறிக்கும் வெளியீடுகளை மட்டுமே எடுக்கும். மற்றவற்றை நீங்கள் கைமுறையாகத் தேர்வு செய்யலாம்.",
 	"settings.sources.tags": "குறிச்சொற்கள்",
 	"settings.sources.tagsHint": "பொருந்தும் குறிச்சொல் கொண்ட தலைப்புகள் மட்டுமே இதைப் பயன்படுத்தும்",
 	"settings.sources.seedGoal": "சீடிங் இலக்கு",

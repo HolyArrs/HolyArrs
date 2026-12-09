@@ -25,6 +25,7 @@ type ReleaseFacts struct {
 	InfoHash       string
 	Files          []string
 	SourcePriority int // lower wins
+	Freeleech      bool
 	// Dangerous: a Download of this Release (by info hash or name) failed
 	// before because its files were a program.
 	Dangerous bool
@@ -92,6 +93,7 @@ type SlotSet struct {
 	RuntimeMinutes int
 	Out            bool // the ReleaseFacts gate is open (movies) or the air date passed
 	MinSeeders     *int
+	FreeleechOnly  bool
 	TurnedDown     []string // names or info hashes turned down for these Slots
 	Current        *Current
 	HandSearch     bool // a person started a single-Item search
@@ -611,6 +613,13 @@ func Judge(rel ReleaseFacts, set SlotSet, rules PickRulesBody) Verdict {
 			v.add("hard", "seeders", "fail", seedersLine(n, *set.MinSeeders, true), 0)
 		} else {
 			v.add("hard", "seeders", "pass", seedersLine(n, *set.MinSeeders, false), 0)
+		}
+	}
+	if rel.Protocol == "torrent" && set.FreeleechOnly {
+		if rel.Freeleech {
+			v.add("hard", "freeleech", "pass", "freeleech", 0)
+		} else {
+			v.add("hard", "freeleech", "fail", "not freeleech, and this Source takes only freeleech", 0)
 		}
 	}
 	if rel.Protocol == "torrent" && rel.Seeders != nil && rel.ClaimedSeeders != nil && (seedersFar(*rel.ClaimedSeeders, *rel.Seeders) || (*rel.ClaimedSeeders == 0 && *rel.Seeders > 0) || (*rel.Seeders == 0 && *rel.ClaimedSeeders > 0)) {

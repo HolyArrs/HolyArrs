@@ -33,6 +33,8 @@
 	"settings.sources.priority": "Prioritet",
 	"settings.sources.priorityHint": "1–50, najmanji ide prvi i pobjeđuje kod izjednačenja",
 	"settings.sources.seeders": "Najmanje seedera",
+	"settings.sources.freeleech": "Samo freeleech",
+	"settings.sources.freeleechHint": "Uzima samo izdanja koja stranica označi kao freeleech. Ostala i dalje možete odabrati ručno.",
 	"settings.sources.tags": "Oznake",
 	"settings.sources.tagsHint": "Koriste ga samo naslovi s odgovarajućom oznakom",
 	"settings.sources.seedGoal": "Cilj seedanja",

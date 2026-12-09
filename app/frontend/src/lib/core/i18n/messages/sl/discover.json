@@ -743,6 +743,7 @@
 	"discover.leftovers.rescanFailed": "Mape ni bilo mogoče znova pregledati",
 	"discover.leftovers.title": "Preostale datoteke",
 	"discover.leftovers.intro": "Datoteke v tej mapi, ki ne zapolnijo nobene epizode. Ujemanje jih pusti, kjer so.",
+	"discover.leftovers.introMovie": "Datoteke v tej mapi, ki niso datoteka filma. Ujemanje jih pusti, kjer so.",
 	"discover.leftovers.countOne": "1 preostala datoteka",
 	"discover.leftovers.countOther": "Preostale datoteke: {n}",
 	"discover.leftovers.none": "Ni preostalih datotek",
@@ -814,5 +815,16 @@
 	"discover.titleOwned.downloaded": "Preneseno",
 	"discover.titleLibrary.leftInDownloader": "Datoteke ostanejo v prenašalniku.",
 	"discover.titleLibrary.leftInDownloaderShort": "Preneseno · ostalo v prenašalniku",
-	"discover.titleLibrary.onItsWayDownloader": "Prenaša se v prenašalniku"
+	"discover.titleLibrary.onItsWayDownloader": "Prenaša se v prenašalniku",
+	"discover.leftovers.reason.extra": "Dodatek, na primer napovednik",
+	"discover.leftovers.copyOfMovie": "Še ena kopija tega filma",
+	"discover.leftovers.copyOfEpisode": "Še ena kopija {ep}",
+	"discover.leftovers.copiesOne": "1 dodatna kopija",
+	"discover.leftovers.copiesOther": "Dodatne kopije: {n}",
+	"discover.leftovers.delete": "Izbriši",
+	"discover.leftovers.deleteTitle": "Želite izbrisati to kopijo?",
+	"discover.leftovers.deleteBody": "Gre med Nedavno izbrisano. Datoteka, ki jo gledate, ostane.",
+	"discover.leftovers.deleteCopy": "Izbriši kopijo",
+	"discover.leftovers.copyDeleted": "Kopija izbrisana",
+	"discover.leftovers.deleteFailed": "Kopije ni bilo mogoče izbrisati"
 }
