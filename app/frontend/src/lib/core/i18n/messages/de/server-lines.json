@@ -2547,5 +2547,7 @@
 	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl hat die Anmeldung beendet; melde dich unter Mein Konto erneut bei Simkl an",
 	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl hat die Client-ID der Simkl-App abgelehnt; prüfe sie unter Einstellungen > Externe Listen",
 	"server.metadata.simkl-is-not-answering-right-now": "Simkl antwortet gerade nicht; versuche es gleich noch einmal",
-	"server.library.renamed-the-folder-to": "Ordner {old} in {torel} umbenannt"
+	"server.library.renamed-the-folder-to": "Ordner {old} in {torel} umbenannt",
+	"server.sources.group-is-a-followed-group-id": "group ist die ID einer gefolgten Gruppe",
+	"server.sources.type-a-release-group-name": "gib den Namen einer Release-Gruppe ein"
 }

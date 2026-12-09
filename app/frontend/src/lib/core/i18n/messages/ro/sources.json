@@ -103,5 +103,19 @@
 	"sources.bridge.brings.stays": "Indexatorii tăi rămân configurați în {name}.",
 	"sources.bridge.brings.had": "{n} indexatori deja aici",
 	"sources.bridge.brings.hadFrom": "Importați prin {apps}",
-	"sources.bridge.brings.keyKept": "Lasă cheia goală ca să o folosească pe cea pe care o au deja."
+	"sources.bridge.brings.keyKept": "Lasă cheia goală ca să o folosească pe cea pe care o au deja.",
+	"sources.groups.title": "Grupuri urmărite",
+	"sources.groups.subtitle": "Lansări noi de la grupurile pe care le urmărești, așa cum le citește verificarea fluxului.",
+	"sources.groups.placeholder": "Grup de lansare, de ex. FLUX",
+	"sources.groups.follow": "Urmărește",
+	"sources.groups.auto": "Descarcă singur",
+	"sources.groups.none": "Nu urmărești încă niciun grup.",
+	"sources.groups.emptyTitle": "Încă nu sunt lansări",
+	"sources.groups.emptyText": "Lansările grupurilor urmărite apar aici de la următoarea verificare a fluxului. Verificările rulează la fiecare 15 minute.",
+	"sources.groups.seeders": "Seederi: {n}",
+	"sources.groups.inLibrary": "În bibliotecă: {name}",
+	"sources.groups.add": "Adaugă",
+	"sources.groups.download": "Descarcă",
+	"sources.groups.sent": "Trimis",
+	"sources.groups.sentTo": "Trimis la {name}"
 }

@@ -103,5 +103,19 @@
 	"sources.bridge.brings.stays": "మీ ఇండెక్సర్‌లు {name}లో సెటప్ అయి ఉంటాయి.",
 	"sources.bridge.brings.had": "ఇప్పటికే {n} ఇండెక్సర్‌లు ఇక్కడ ఉన్నాయి",
 	"sources.bridge.brings.hadFrom": "{apps} ద్వారా దిగుమతి అయ్యాయి",
-	"sources.bridge.brings.keyKept": "వాటికి ఇప్పటికే ఉన్న కీ వాడటానికి కీ ఖాళీగా వదలండి."
+	"sources.bridge.brings.keyKept": "వాటికి ఇప్పటికే ఉన్న కీ వాడటానికి కీ ఖాళీగా వదలండి.",
+	"sources.groups.title": "అనుసరిస్తున్న గ్రూపులు",
+	"sources.groups.subtitle": "మీరు అనుసరించే రిలీజ్ గ్రూపుల కొత్త రిలీజ్‌లు, ఫీడ్ తనిఖీ చదివినట్లు.",
+	"sources.groups.placeholder": "రిలీజ్ గ్రూప్, ఉదా. FLUX",
+	"sources.groups.follow": "అనుసరించు",
+	"sources.groups.auto": "తనంతట తాను డౌన్‌లోడ్",
+	"sources.groups.none": "మీరు ఇంకా ఏ గ్రూప్‌నూ అనుసరించడం లేదు.",
+	"sources.groups.emptyTitle": "ఇంకా రిలీజ్‌లు లేవు",
+	"sources.groups.emptyText": "తదుపరి ఫీడ్ తనిఖీ నుంచి మీరు అనుసరించే గ్రూపుల రిలీజ్‌లు ఇక్కడ కనిపిస్తాయి. ఫీడ్ తనిఖీ ప్రతి 15 నిమిషాలకు జరుగుతుంది.",
+	"sources.groups.seeders": "సీడర్లు: {n}",
+	"sources.groups.inLibrary": "లైబ్రరీలో: {name}",
+	"sources.groups.add": "జోడించు",
+	"sources.groups.download": "డౌన్‌లోడ్",
+	"sources.groups.sent": "పంపబడింది",
+	"sources.groups.sentTo": "{name}కి పంపబడింది"
 }

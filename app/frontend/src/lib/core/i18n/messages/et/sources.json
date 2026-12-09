@@ -103,5 +103,19 @@
 	"sources.bridge.brings.stays": "Sinu indekseerijad jäävad seadistatuks rakendusse {name}.",
 	"sources.bridge.brings.had": "{n} indekseerijat juba siin",
 	"sources.bridge.brings.hadFrom": "Imporditud kaudu: {apps}",
-	"sources.bridge.brings.keyKept": "Jäta võti tühjaks, et kasutada neil juba olemasolevat."
+	"sources.bridge.brings.keyKept": "Jäta võti tühjaks, et kasutada neil juba olemasolevat.",
+	"sources.groups.title": "Jälgitavad grupid",
+	"sources.groups.subtitle": "Jälgitavate gruppide uued väljalasked, nagu voo kontroll neid loeb.",
+	"sources.groups.placeholder": "Väljalaskegrupp, nt FLUX",
+	"sources.groups.follow": "Jälgi",
+	"sources.groups.auto": "Laadi ise alla",
+	"sources.groups.none": "Sa ei jälgi veel ühtegi gruppi.",
+	"sources.groups.emptyTitle": "Väljalaskeid veel pole",
+	"sources.groups.emptyText": "Jälgitavate gruppide väljalasked ilmuvad siia alates järgmisest voo kontrollist. Kontroll käib iga 15 minuti järel.",
+	"sources.groups.seeders": "Jagajad: {n}",
+	"sources.groups.inLibrary": "Kogus: {name}",
+	"sources.groups.add": "Lisa",
+	"sources.groups.download": "Laadi alla",
+	"sources.groups.sent": "Saadetud",
+	"sources.groups.sentTo": "Saadetud: {name}"
 }

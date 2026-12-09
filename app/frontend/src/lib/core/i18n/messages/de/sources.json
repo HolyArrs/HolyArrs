@@ -103,5 +103,19 @@
 	"sources.bridge.brings.stays": "Deine Indexer bleiben in {name} eingerichtet.",
 	"sources.bridge.brings.had": "{n} Indexer schon hier",
 	"sources.bridge.brings.hadFrom": "Importiert über {apps}",
-	"sources.bridge.brings.keyKept": "Lass den Schlüssel leer, um den vorhandenen zu nutzen."
+	"sources.bridge.brings.keyKept": "Lass den Schlüssel leer, um den vorhandenen zu nutzen.",
+	"sources.groups.title": "Gefolgte Gruppen",
+	"sources.groups.subtitle": "Neue Releases der Gruppen, denen du folgst, so wie die Feed-Prüfung sie liest.",
+	"sources.groups.placeholder": "Release-Gruppe, etwa FLUX",
+	"sources.groups.follow": "Folgen",
+	"sources.groups.auto": "Von selbst laden",
+	"sources.groups.none": "Du folgst noch keiner Gruppe.",
+	"sources.groups.emptyTitle": "Noch keine Releases",
+	"sources.groups.emptyText": "Releases der Gruppen, denen du folgst, erscheinen hier ab der nächsten Feed-Prüfung. Feed-Prüfungen laufen alle 15 Minuten.",
+	"sources.groups.seeders": "Seeder: {n}",
+	"sources.groups.inLibrary": "In der Mediathek: {name}",
+	"sources.groups.add": "Hinzufügen",
+	"sources.groups.download": "Laden",
+	"sources.groups.sent": "Gesendet",
+	"sources.groups.sentTo": "An {name} gesendet"
 }

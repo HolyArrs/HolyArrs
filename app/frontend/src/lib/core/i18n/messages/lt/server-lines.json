@@ -2547,5 +2547,7 @@
 	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl nutraukė prisijungimą; vėl prisijunkite prie Simkl skiltyje Mano paskyra",
 	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl atmetė Simkl programėlės client id; patikrinkite jį skiltyje Nustatymai > Išoriniai sąrašai",
 	"server.metadata.simkl-is-not-answering-right-now": "Simkl šiuo metu neatsako; netrukus bandykite dar kartą",
-	"server.library.renamed-the-folder-to": "Aplankas {old} pervadintas į {torel}"
+	"server.library.renamed-the-folder-to": "Aplankas {old} pervadintas į {torel}",
+	"server.sources.group-is-a-followed-group-id": "group yra sekamos grupės id",
+	"server.sources.type-a-release-group-name": "įrašykite leidimų grupės pavadinimą"
 }

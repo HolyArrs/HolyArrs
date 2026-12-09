@@ -2547,5 +2547,7 @@
 	"server.metadata.simkl-ended-the-sign-in-sign": "أنهت خدمة Simkl تسجيل الدخول؛ سجّل الدخول إلى Simkl مجددًا من حسابي",
 	"server.metadata.simkl-turned-down-the-simkl-app": "رفضت خدمة Simkl معرّف العميل لتطبيق Simkl؛ تحقّق منه في الإعدادات > القوائم الخارجية",
 	"server.metadata.simkl-is-not-answering-right-now": "خدمة Simkl لا تستجيب الآن؛ حاول مجددًا بعد قليل",
-	"server.library.renamed-the-folder-to": "أُعيدت تسمية المجلد {old} إلى {torel}"
+	"server.library.renamed-the-folder-to": "أُعيدت تسمية المجلد {old} إلى {torel}",
+	"server.sources.group-is-a-followed-group-id": "group هو رقم مجموعة متابَعة",
+	"server.sources.type-a-release-group-name": "اكتب اسم مجموعة إصدار"
 }

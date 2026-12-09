@@ -2547,5 +2547,7 @@
 	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl heeft de aanmelding beëindigd; meld je opnieuw aan bij Simkl onder Mijn account",
 	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl heeft de client id van de Simkl-app geweigerd; controleer die onder Instellingen > Externe lijsten",
 	"server.metadata.simkl-is-not-answering-right-now": "Simkl antwoordt nu niet; probeer het zo opnieuw",
-	"server.library.renamed-the-folder-to": "Map {old} hernoemd naar {torel}"
+	"server.library.renamed-the-folder-to": "Map {old} hernoemd naar {torel}",
+	"server.sources.group-is-a-followed-group-id": "group is het id van een gevolgde groep",
+	"server.sources.type-a-release-group-name": "typ de naam van een releasegroep"
 }

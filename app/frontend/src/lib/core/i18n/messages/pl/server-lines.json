@@ -2547,5 +2547,7 @@
 	"server.metadata.simkl-ended-the-sign-in-sign": "serwis Simkl zakończył logowanie; zaloguj się ponownie w sekcji Moje konto",
 	"server.metadata.simkl-turned-down-the-simkl-app": "serwis Simkl odrzucił client id aplikacji Simkl; sprawdź go w Ustawienia > Listy zewnętrzne",
 	"server.metadata.simkl-is-not-answering-right-now": "serwis Simkl teraz nie odpowiada; spróbuj ponownie za chwilę",
-	"server.library.renamed-the-folder-to": "Zmieniono nazwę folderu {old} na {torel}"
+	"server.library.renamed-the-folder-to": "Zmieniono nazwę folderu {old} na {torel}",
+	"server.sources.group-is-a-followed-group-id": "group to id obserwowanej grupy",
+	"server.sources.type-a-release-group-name": "wpisz nazwę grupy wydającej"
 }

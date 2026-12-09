@@ -103,5 +103,19 @@
 	"sources.bridge.brings.stays": "Leitarvélarnar þínar verða áfram uppsettar í {name}.",
 	"sources.bridge.brings.had": "{n} leitarvélar þegar hér",
 	"sources.bridge.brings.hadFrom": "Flutt inn í gegnum {apps}",
-	"sources.bridge.brings.keyKept": "Hafðu lykilinn tóman til að nota þann sem þau hafa nú þegar."
+	"sources.bridge.brings.keyKept": "Hafðu lykilinn tóman til að nota þann sem þau hafa nú þegar.",
+	"sources.groups.title": "Hópar sem þú fylgir",
+	"sources.groups.subtitle": "Nýjar útgáfur frá hópunum sem þú fylgir, eins og straumskoðunin les þær.",
+	"sources.groups.placeholder": "Útgáfuhópur, t.d. FLUX",
+	"sources.groups.follow": "Fylgja",
+	"sources.groups.auto": "Sækja sjálfkrafa",
+	"sources.groups.none": "Þú fylgir engum hópi enn.",
+	"sources.groups.emptyTitle": "Engar útgáfur enn",
+	"sources.groups.emptyText": "Útgáfur hópanna sem þú fylgir birtast hér frá næstu straumskoðun. Straumskoðun keyrir á 15 mínútna fresti.",
+	"sources.groups.seeders": "Deilendur: {n}",
+	"sources.groups.inLibrary": "Í safni: {name}",
+	"sources.groups.add": "Bæta við",
+	"sources.groups.download": "Sækja",
+	"sources.groups.sent": "Sent",
+	"sources.groups.sentTo": "Sent til {name}"
 }

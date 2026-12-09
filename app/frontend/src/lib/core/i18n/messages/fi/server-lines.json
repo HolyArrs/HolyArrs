@@ -2547,5 +2547,7 @@
 	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl-palvelu päätti kirjautumisen; kirjaudu uudelleen kohdassa Oma tili",
 	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl-palvelu hylkäsi Simkl-sovelluksen client id:n; tarkista se kohdassa Asetukset > Ulkoiset listat",
 	"server.metadata.simkl-is-not-answering-right-now": "Simkl-palvelu ei vastaa juuri nyt; yritä hetken päästä uudelleen",
-	"server.library.renamed-the-folder-to": "Kansio {old} nimettiin uudelleen: {torel}"
+	"server.library.renamed-the-folder-to": "Kansio {old} nimettiin uudelleen: {torel}",
+	"server.sources.group-is-a-followed-group-id": "group on seuratun ryhmän id",
+	"server.sources.type-a-release-group-name": "kirjoita julkaisuryhmän nimi"
 }

@@ -103,5 +103,19 @@
 	"sources.bridge.brings.stays": "Jūsų indeksuotojai lieka nustatyti {name}.",
 	"sources.bridge.brings.had": "Indeksuotojų jau čia: {n}",
 	"sources.bridge.brings.hadFrom": "Importuota per {apps}",
-	"sources.bridge.brings.keyKept": "Palikite raktą tuščią, kad būtų naudojamas jau turimas."
+	"sources.bridge.brings.keyKept": "Palikite raktą tuščią, kad būtų naudojamas jau turimas.",
+	"sources.groups.title": "Sekamos grupės",
+	"sources.groups.subtitle": "Naujos sekamų leidimų grupių laidos, kaip jas skaito sklaidos patikra.",
+	"sources.groups.placeholder": "Leidimų grupė, pvz., FLUX",
+	"sources.groups.follow": "Sekti",
+	"sources.groups.auto": "Atsisiųsti pačiam",
+	"sources.groups.none": "Dar nesekate jokios grupės.",
+	"sources.groups.emptyTitle": "Laidų dar nėra",
+	"sources.groups.emptyText": "Sekamų grupių laidos čia atsiras nuo kitos sklaidos patikros. Patikra vyksta kas 15 minučių.",
+	"sources.groups.seeders": "Dalytojai: {n}",
+	"sources.groups.inLibrary": "Bibliotekoje: {name}",
+	"sources.groups.add": "Pridėti",
+	"sources.groups.download": "Atsisiųsti",
+	"sources.groups.sent": "Išsiųsta",
+	"sources.groups.sentTo": "Išsiųsta į {name}"
 }

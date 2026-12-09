@@ -2547,5 +2547,7 @@
 	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl സൈൻ ഇൻ അവസാനിപ്പിച്ചു; എന്റെ അക്കൗണ്ടിൽ വീണ്ടും Simkl-ൽ സൈൻ ഇൻ ചെയ്യുക",
 	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl, Simkl ആപ്പിന്റെ client id നിരസിച്ചു; ക്രമീകരണങ്ങൾ > പുറത്തെ ലിസ്റ്റുകളിൽ അത് പരിശോധിക്കുക",
 	"server.metadata.simkl-is-not-answering-right-now": "Simkl ഇപ്പോൾ മറുപടി നൽകുന്നില്ല; അൽപ്പം കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക",
-	"server.library.renamed-the-folder-to": "{old} ഫോൾഡറിന്റെ പേര് {torel} എന്നാക്കി"
+	"server.library.renamed-the-folder-to": "{old} ഫോൾഡറിന്റെ പേര് {torel} എന്നാക്കി",
+	"server.sources.group-is-a-followed-group-id": "group പിന്തുടരുന്ന ഗ്രൂപ്പിന്റെ id ആണ്",
+	"server.sources.type-a-release-group-name": "ഒരു റിലീസ് ഗ്രൂപ്പിന്റെ പേര് നൽകുക"
 }
