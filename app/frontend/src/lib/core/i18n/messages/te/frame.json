@@ -103,5 +103,6 @@
 	"frame.feeds.clearNow": "ఇప్పుడే క్లియర్",
 	"frame.feeds.cleared": "డౌన్‌లోడర్ నుండి క్లియర్ అయింది",
 	"frame.feeds.clearStill": "ఇంకా క్లియర్ కాలేదు",
-	"frame.error.pageGone": "ఈ పేజీ లేదు. లింక్ పాతది లేదా తప్పుగా టైప్ చేసినది కావచ్చు."
+	"frame.error.pageGone": "ఈ పేజీ లేదు. లింక్ పాతది లేదా తప్పుగా టైప్ చేసినది కావచ్చు.",
+	"frame.layout.pluginPages": "ప్లగిన్ పేజీలు"
 }

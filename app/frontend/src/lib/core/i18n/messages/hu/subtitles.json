@@ -8,6 +8,8 @@
 	"subtitles.from.default": "az alapértelmezett nyelvek",
 	"subtitles.from.episode": "ehhez az epizódhoz beállítva",
 	"subtitles.from.movie": "ehhez a filmhez beállítva",
+	"subtitles.from.offMovies": "a keresés ki van kapcsolva a filmeknél",
+	"subtitles.from.offShows": "a keresés ki van kapcsolva a sorozatoknál",
 	"subtitles.from.show": "ehhez a sorozathoz beállítva",
 	"subtitles.from.version": "ehhez a Változathoz beállítva",
 	"subtitles.hi.either": "Mindegy",

@@ -497,6 +497,12 @@
 	"server.metadata.war-politics": "Krieg & Politik",
 	"server.metadata.whodunit": "Wer war's",
 	"server.metadata.witty": "Witzig",
+	"server.migrate.bazarr-does-not-search-subtitles-for": "Bazarr sucht für sie keine Untertitel",
+	"server.migrate.no-subtitle-search-for-movies": "keine Untertitelsuche für Filme",
+	"server.migrate.no-subtitle-search-for-shows": "keine Untertitelsuche für Serien",
+	"server.migrate.subtitle-search-is-already-off-for": "die Untertitelsuche ist für sie schon aus",
+	"server.migrate.subtitle-search-is-back-as-it": "die Untertitelsuche ist wieder wie vorher",
+	"server.migrate.subtitle-search-off": "Untertitelsuche aus",
 	"server.migrate.on-titles": "{k} (bei {k2} Titeln)",
 	"server.migrate.into-added-paused-every-hours": "{kind} {norm} in {lib}; pausiert hinzugefügt ({was}), alle {synceveryhours} Stunden",
 	"server.migrate.the-availability-delay-days-is-set": "{kind}: Die Verfügbarkeitsverzögerung ({delay} Tage) wird bei jedem umgezogenen Film gesetzt; der Standard dieses Servers für neue Filme bleibt, wie er ist",
@@ -2512,5 +2518,6 @@
 	"server.library.deleted-for-good": "{path} endgültig gelöscht",
 	"server.library.send-kind-movie-show-or-music": "sende ?kind=movie, show oder music",
 	"server.library.this-version-s-file-is-back": "die Datei dieser Variante liegt wieder auf dem Datenträger; erst den Titel neu einlesen",
-	"server.library.version-library-folder-unread": "der Bibliotheksordner dieser Variante ist nicht lesbar oder leer; prüfe, ob sein Laufwerk verbunden ist"
+	"server.library.version-library-folder-unread": "der Bibliotheksordner dieser Variante ist nicht lesbar oder leer; prüfe, ob sein Laufwerk verbunden ist",
+	"server.plugins.send-for-owner-or-for-everyone": "sende {\"for\": \"owner\"} oder {\"for\": \"everyone\", \"kids\": true}"
 }

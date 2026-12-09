@@ -50,6 +50,8 @@ const (
 var riskyRoutes = map[string]bool{
 	// Passwords and two-factor sign-in, mine and other people's.
 	"POST /api/v1/auth/password":                true,
+	// A new app sign-in lasts long, so it asks for a fresh password.
+	"POST /api/v1/auth/app-tokens": true,
 	"POST /api/v1/auth/two-factor/setup":        true,
 	"POST /api/v1/auth/two-factor/enable":       true,
 	"POST /api/v1/auth/two-factor/disable":      true,

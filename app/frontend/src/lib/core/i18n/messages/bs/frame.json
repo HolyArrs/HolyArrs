@@ -103,5 +103,6 @@
 	"frame.feeds.clearNow": "Očisti sada",
 	"frame.feeds.cleared": "Očišćeno iz Programa za preuzimanje",
 	"frame.feeds.clearStill": "Još nije očišćeno",
-	"frame.error.pageGone": "Ova stranica ne postoji. Link je možda star ili pogrešno upisan."
+	"frame.error.pageGone": "Ova stranica ne postoji. Link je možda star ili pogrešno upisan.",
+	"frame.layout.pluginPages": "Stranice dodataka"
 }

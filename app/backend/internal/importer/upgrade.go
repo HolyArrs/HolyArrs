@@ -345,6 +345,9 @@ func holdAside(libPath, rel string, now time.Time) (string, error) {
 func (im *Importer) reject(ctx context.Context, imp *mediafiles.Import, sl mediafiles.Slot, d domain.Download, why string, by domain.Actor,
 	hasFile, keepLooking bool) (mediafiles.SlotState, error) {
 	to := mediafiles.SlotRejected
+	if d.ReleaseID == nil {
+		to = mediafiles.SlotWanted // added outside: nothing would take it out of Rejected
+	}
 	if hasFile {
 		to = mediafiles.SlotInLibrary
 	}

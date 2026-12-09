@@ -83,6 +83,9 @@ type Installed struct {
 	// Approval is what the owner approved: hosts, folders and the real
 	// folders chosen. Installs from before 1.2.1 have none (see approvalFor).
 	Approval *Approval `json:"approval,omitempty"`
+	// Pages is who besides the owner may open each of its pages, by page id;
+	// a page not named here is the owner's alone.
+	Pages map[string]PageAccess `json:"pages,omitempty"`
 	// Pending is an update waiting for the owner's approval; this version
 	// keeps running meanwhile.
 	Pending *Pending `json:"pending,omitempty"`
@@ -223,6 +226,7 @@ func (s *Store) Install(a *Accepted) error {
 	if old != nil {
 		in.Approval = old.Approval // an update that asks for more is held at start until approved
 		in.Key = old.Key
+		in.Pages = old.Pages
 	}
 	// An update keeps a plugin the owner stopped stopped; one turned off by a
 	// check or a failed start gets its fresh chance.

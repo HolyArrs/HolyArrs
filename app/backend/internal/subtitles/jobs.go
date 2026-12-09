@@ -99,6 +99,11 @@ func (s *Service) handleMissing(ctx context.Context, r *jobs.Run) error {
 	return nil
 }
 
+// ofOffKinds selects the Files of the kinds switched off in settings. Its two
+// arguments are SearchMovies and SearchShows.
+const ofOffKinds = `SELECT s.file_id FROM slots s JOIN items i ON i.id = s.item_id
+		WHERE s.file_id IS NOT NULL AND ((i.kind = 'movie' AND NOT ?) OR (i.kind = 'episode' AND NOT ?))`
+
 // onRemoved matches the subtitles rows of Files whose title was removed.
 const onRemoved = `file_id IN (SELECT f.id FROM files f JOIN slots sl ON sl.id = json_extract(f.slot_ids, '$[0]')
 		JOIN items i ON i.id = sl.item_id JOIN titles t ON t.id = i.title_id WHERE t.state = 'removed')`

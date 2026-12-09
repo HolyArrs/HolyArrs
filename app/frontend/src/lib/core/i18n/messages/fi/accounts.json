@@ -295,6 +295,10 @@
 	"accounts.account.signsOut": "Kirjaa ulos muut laitteesi.",
 	"accounts.account.keepsWorking": "Sinun {method}-kirjautumisesi toimii edelleen.",
 	"accounts.account.preferences": "Asetukset",
+	"accounts.account.titleOpening": "Kirjaston nimikkeet avautuvat kohtaan",
+	"accounts.account.titleOpeningHint": "Kun avaat elokuvan tai sarjan kirjastostasi",
+	"accounts.account.titleOpeningOther": "Muut nimikkeet avautuvat kohtaan",
+	"accounts.account.titleOpeningOtherHint": "Kun avaat elokuvan tai sarjan miltä tahansa muulta sivulta",
 	"accounts.account.trailers": "Trailerit",
 	"accounts.account.trailersHint": "Auto kunnioittaa Vähennä liikettä- ja tiedonsäästöasetuksia",
 	"accounts.account.trailersMinimal": "Pois minimalistisessa ilmeessä",
@@ -441,5 +445,12 @@
 	"accounts.language.retry": "Yritä uudelleen",
 	"accounts.language.dismiss": "Sulje",
 	"accounts.account.watchAdd": "Lisää pyytämäni Plex-katselulistalleni",
-	"accounts.account.watchAddHint": "Poistetaan taas, jos pyyntö hylätään tai perutaan."
+	"accounts.account.watchAddHint": "Poistetaan taas, jos pyyntö hylätään tai perutaan.",
+	"accounts.appTokens.title": "Puhelin- ja TV-sovellukset",
+	"accounts.appTokens.notUsed": "Ei vielä käytetty",
+	"accounts.appTokens.ends": "Päättyy {when}, jos ei käytetä",
+	"accounts.appTokens.remove": "Poista",
+	"accounts.appTokens.removeLabel": "Poista sovelluksen kirjautuminen laitteelta {device}",
+	"accounts.appTokens.removed": "{device} on kirjattu ulos",
+	"accounts.appTokens.failed": "Sovelluksen kirjautumista ei voitu poistaa"
 }
