@@ -15,6 +15,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 )
 
@@ -274,13 +275,32 @@ func audioForSure(file string) bool {
 
 // provenWrongAudio reports whether this refusal turns the Release down: the
 // setting is on and the file itself shows the language is missing.
-func (fr fakeRules) provenWrongAudio(why, file string) bool {
-	return why == audioMissingWhy && fr.wrongAudio && audioForSure(file)
+// It returns the reason History shows, naming the languages found and missing,
+// or "" when the file stays for a person.
+func (fr fakeRules) wrongAudioWhy(why, file string, facts map[string]any, wanted []string) string {
+	if why != audioMissingWhy || !fr.wrongAudio || !audioForSure(file) {
+		return ""
+	}
+	have := stringList(facts["audio_languages"])
+	var missing []string
+	for _, l := range wanted {
+		if !slices.Contains(have, l) {
+			missing = append(missing, l)
+		}
+	}
+	return wrongAudioLead + strings.Join(have, ", ") + "; this Version asks for " + strings.Join(missing, ", ")
 }
+
+// wrongAudioLead starts the reason a Release was turned down for its audio.
+const wrongAudioLead = "wrong audio language: the file has "
 
 // sparingHandPicks leaves a Release a person chose to that person: its wrong
 // audio goes to Review, never turned down on its own.
-func (fr fakeRules) sparingHandPicks(ctx context.Context, s *database.Store, releaseID *int64) fakeRules {
+func (fr fakeRules) sparingHandPicks(ctx context.Context, s *database.Store, releaseID *int64, by domain.Actor) fakeRules {
+	// A person running the import again from Review decides for themselves.
+	if by.Kind == "user" {
+		fr.wrongAudio = false
+	}
 	if !fr.wrongAudio || releaseID == nil {
 		return fr
 	}

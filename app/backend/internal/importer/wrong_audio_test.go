@@ -3,7 +3,6 @@ package importer
 import (
 	"context"
 	"database/sql"
-	"strings"
 	"testing"
 	"time"
 
@@ -67,7 +66,7 @@ func TestWrongAudio_Movie(t *testing.T) {
 			}
 			ids, _ := rel.Verdict["turned_down_slot_ids"].([]any)
 			why, _ := rel.Verdict["turned_down_reason"].(string)
-			if state != mediafiles.SlotRejected || rel.State != "turned_down" || len(ids) != 1 || !strings.Contains(why, "inspected audio") ||
+			if state != mediafiles.SlotRejected || rel.State != "turned_down" || len(ids) != 1 || why != "wrong audio language: the file has ja; this Version asks for en" ||
 				len(again) != 1 || removed != 1 {
 				t.Fatalf("slot %s release %s %v again %v removed %d", state, rel.State, rel.Verdict, again, removed)
 			}
@@ -108,5 +107,26 @@ func TestWrongAudio_UpgradeKeepsTheCopy(t *testing.T) {
 	if sl := slotOf(t, w); old.State != "present" || sl.FileID == nil || *sl.FileID != oldID ||
 		sl.State != mediafiles.SlotInLibrary && sl.State != mediafiles.SlotBetterWanted {
 		t.Fatalf("file %s slot %+v", old.State, sl)
+	}
+}
+
+// A person who runs the import again from Review decides; nothing is turned down.
+func TestWrongAudio_PersonRetryStaysInReview(t *testing.T) {
+	const base = "Dune.Part.Two.2024.1080p.WEB.H264.MULTI-HOLYARRS"
+	w, releaseID, _ := upgradeWorld(t, base, base, "")
+	replaceDownloadWithAudioMP4(t, w, base, "ja")
+	setVersionAudio(t, w, "en")
+	turnDownWrongAudio(t, w.s)
+	removed := 0
+	im := &Importer{Store: w.s, OnDownloadRejected: func(context.Context, int64) { removed++ }}
+	if _, err := im.Import(context.Background(), w.dlID, false, domain.Actor{Kind: "user", ID: 1}); err != nil {
+		t.Fatal(err)
+	}
+	var rel domain.Release
+	if err := database.Get(context.Background(), w.s.Read(), "releases", releaseID, &rel); err != nil {
+		t.Fatal(err)
+	}
+	if st := slotOf(t, w).State; st != mediafiles.SlotNeedsADecision || rel.State == "turned_down" || removed != 0 {
+		t.Fatalf("slot %s release %s removed %d", st, rel.State, removed)
 	}
 }

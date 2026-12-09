@@ -213,7 +213,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 	}
 	olds := map[int][]mediafiles.File{}
 	inspected := map[string]map[string]any{}
-	fakes := im.refuseFakes(ctx, db).sparingHandPicks(ctx, im.Store, d.ReleaseID)
+	fakes := im.refuseFakes(ctx, db).sparingHandPicks(ctx, im.Store, d.ReleaseID, by)
 	var claimed int64
 	if d.ReleaseID != nil {
 		_ = db.QueryRowContext(ctx, "SELECT COALESCE(size, 0) FROM releases WHERE id = ?", *d.ReleaseID).Scan(&claimed)
@@ -257,8 +257,9 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			copyWhy = unreadOr(copyRefusal(ver, filepath.Base(plan[i].SourceFile), relName, "", facts), facts, plan[i].SourceFile)
 		}
 		if copyWhy != "" {
-			if fakes.provenWrongAudio(copyWhy, plan[i].SourceFile) {
-				markLied(slots, plan[i].TargetSlotIDs, copyWhy)
+			if w := fakes.wrongAudioWhy(copyWhy, plan[i].SourceFile, inspected[plan[i].SourceFile], ver.AudioLanguages); w != "" {
+				copyWhy = w
+				markLied(slots, plan[i].TargetSlotIDs, w)
 			}
 			plan[i].Method, plan[i].TargetPath = "refuse", ""
 			plan[i].Why = append(plan[i].Why, copyWhy)

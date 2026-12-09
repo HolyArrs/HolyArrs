@@ -101,8 +101,8 @@ func checkUpgrade(ctx context.Context, db *sql.DB, sl mediafiles.Slot, ver media
 			}
 		}
 		if why != "" {
-			if fakes.provenWrongAudio(why, plan[i].SourceFile) {
-				u.lie = why
+			if w := fakes.wrongAudioWhy(why, plan[i].SourceFile, facts, ver.AudioLanguages); w != "" {
+				why, u.lie = w, w
 			} else {
 				u.copyWhy = why
 			}
@@ -359,7 +359,7 @@ func (im *Importer) reject(ctx context.Context, imp *mediafiles.Import, sl media
 		}
 		if d.ReleaseID != nil {
 			// A wrong language is wrong for this Version only: another one may want the Release.
-			if why == audioMissingWhy {
+			if strings.HasPrefix(why, wrongAudioLead) {
 				if err := turnDownForTx(tx, *d.ReleaseID, []int64{sl.ID}, by); err != nil {
 					return err
 				}
