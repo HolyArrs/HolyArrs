@@ -302,9 +302,9 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			oldName = fileName(olds[i][0])
 		}
 		why = lieOf(name, relName, len(olds[i]) > 0, oldName, pr.Body, inspected[plan[i].SourceFile])
-		if why != "" && pack && len(olds[i]) == 0 {
+		if why != "" && pack {
 			_, p := t.episodeName(plan[i].SourceFile, releasename.Parse(filepath.Base(plan[i].SourceFile), releasename.Hints{Show: true}))
-			if real := packLower(p, pr.Body, inspected[plan[i].SourceFile]); real > 0 {
+			if real, step := packLower(p, pr.Body, inspected[plan[i].SourceFile]); real > 0 && beatsCopies(pr.Body, step, olds[i]) {
 				why, lower[i] = "", real
 				plan[i].TargetPath = sizedPath(plan[i].TargetPath, real)
 				plan[i].Why = append(plan[i].Why, fmt.Sprintf("imported as %dp, the pack's name says more", real))

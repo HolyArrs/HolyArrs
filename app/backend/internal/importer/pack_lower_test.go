@@ -118,3 +118,57 @@ func TestSizedName(t *testing.T) {
 		}
 	}
 }
+
+// putOld gives E1 a copy in place named old.
+func putOld(t *testing.T, w showWorld, old string) int64 {
+	t.Helper()
+	var id int64
+	err := w.s.Write(context.Background(), func(tx *sql.Tx) error {
+		rp := w.folder + "/Season 1/" + old + ".mkv"
+		write(t, filepath.Join(w.lib, filepath.FromSlash(rp)), 100)
+		f := &mediafiles.File{SlotIDs: []int64{w.slots[1]}, VersionID: w.vID, RelativePath: rp, Size: 100, Languages: []string{}, MediaInfo: map[string]any{},
+			ReleaseName: &old, Origin: "imported", PlacedBy: "hardlink", Role: "main", State: "present"}
+		var err error
+		if id, err = database.Insert(tx, "files", f, domain.System); err != nil {
+			return err
+		}
+		_, err = tx.Exec("UPDATE slots SET file_id = ? WHERE id = ?", id, w.slots[1])
+		return err
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	return id
+}
+
+// Like Sonarr, the lower file replaces a copy in place only when it is better
+// than that copy; an equal or better copy stays.
+func TestImportMixedPackReplacesOnlyAWorseCopy(t *testing.T) {
+	for _, c := range []struct {
+		old     string
+		replace bool
+	}{{"Copper.Valley.S01E01.TELESYNC-OLD", true}, {"Copper.Valley.S01E01.DVDRip-OLD", false}} {
+		t.Run(c.old, func(t *testing.T) {
+			w := mixedPack(t, true)
+			setFake(t, w.s, "import_size_floors", "false")
+			oldID := putOld(t, w, c.old)
+			if _, err := (&Importer{Store: w.s}).Import(context.Background(), w.dlID, false, domain.System); err != nil {
+				t.Fatal(err)
+			}
+			sl := w.slot(t, 1)
+			if replaced := sl.FileID != nil && *sl.FileID != oldID; replaced != c.replace {
+				t.Fatalf("replaced %v, want %v: %+v", replaced, c.replace, sl)
+			}
+		})
+	}
+}
+
+func TestBeatsCopiesUnknownStays(t *testing.T) {
+	rules := mediafiles.GoodEveryday()
+	if beatsCopies(rules, "sd_tv", []mediafiles.File{{RelativePath: "x/strange.mkv", MediaInfo: map[string]any{}}}) {
+		t.Fatal("a copy of unknown quality was replaced")
+	}
+	if !beatsCopies(rules, "sd_tv", nil) {
+		t.Fatal("an empty episode was not filled")
+	}
+}

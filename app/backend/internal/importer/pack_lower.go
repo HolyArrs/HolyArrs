@@ -16,24 +16,39 @@ import (
 
 // A long pack is named for its best episodes; the oldest may only exist in a
 // lower size. Such a file is honest enough when its real quality is a step the
-// Pick rules allow: it is imported as what it is (#1180). It only ever fills
-// an empty Slot, and single releases keep the refusal.
+// Pick rules allow: it is imported as what it is (#1180), as Sonarr reads a
+// file's real size over its name. It replaces a copy in place only when it
+// is better than that copy, and single releases keep the refusal.
 
 // packLower returns the size a pack's file really is when it is below the size
-// its names claim and the Pick rules allow it, else 0. p is the file's parse
-// with the release's quality filled in.
-func packLower(p releasename.Result, rules mediafiles.PickRulesBody, facts map[string]any) int {
+// its names claim and the Pick rules allow it, else 0, and the step it is. p
+// is the file's parse with the release's quality filled in.
+func packLower(p releasename.Result, rules mediafiles.PickRulesBody, facts map[string]any) (int, string) {
 	shown := mediafiles.Info{Width: factInt(facts, "width"), Height: factInt(facts, "height"), DisplayWidth: factInt(facts, "display_width")}
 	real := shown.Resolution()
 	if real <= 0 || p.Resolution.Value <= real {
-		return 0
+		return 0, ""
 	}
 	p.Resolution = releasename.Field[int]{Value: real, Conf: releasename.Sure}
 	step := mediafiles.StepFor(p)
 	if !slices.ContainsFunc(rules.Steps, func(s mediafiles.Step) bool { return s.Allowed && s.Quality == step }) {
-		return 0
+		return 0, ""
 	}
-	return real
+	return real, step
+}
+
+// beatsCopies reports whether step ranks above every copy in place, as
+// Sonarr replaces a file only with a better one. A copy of unknown quality
+// is never replaced this way.
+func beatsCopies(rules mediafiles.PickRulesBody, step string, olds []mediafiles.File) bool {
+	idx := slices.IndexFunc(rules.Steps, func(s mediafiles.Step) bool { return s.Quality == step })
+	for _, o := range olds {
+		_, oIdx := mediafiles.StepOf(mediafiles.JudgeName(fileName(o), o.MediaInfo), rules)
+		if idx < 0 || oIdx < 0 || mediafiles.RankStep(rules, idx) <= mediafiles.RankStep(rules, oIdx) {
+			return false
+		}
+	}
+	return true
 }
 
 var sizeWords = regexp.MustCompile(`(?i)(^|[^a-z0-9])(?:(?:2160|1440|1080|720)[pi]|4k|uhd|(?:3840|1920|1280)x(?:2160|1080|720))($|[^a-z0-9])`)
