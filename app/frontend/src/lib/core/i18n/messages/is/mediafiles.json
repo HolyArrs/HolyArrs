@@ -1,4 +1,6 @@
 {
+	"mediafiles.select.downloadNow": "Sækja núna ({n})",
+	"mediafiles.state.forLater": "Til síðari",
   "mediafiles.columns.moved": "{label} fært á sæti {place} af {total}",
   "mediafiles.columns.title": "Dálkar",
   "mediafiles.columns.hiddenAtWidth": "Sést ekki í þessari breidd. Dragðu hann ofar til að sýna hann",

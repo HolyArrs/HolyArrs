@@ -84,6 +84,7 @@
 		<div class="sf-chips">
 			<Chip label={t('mediafiles.sortFilter.kept')} icon="bellOn" count={loaded ? counts.kept.on : undefined} selected={filter.kept === 'on'} onclick={() => setFilter({ kept: filter.kept === 'on' ? 'any' : 'on' })} />
 			<Chip label={t('mediafiles.state.notKept')} icon="bell" count={loaded ? counts.kept.off : undefined} selected={filter.kept === 'off'} onclick={() => setFilter({ kept: filter.kept === 'off' ? 'any' : 'off' })} />
+			<Chip label={t('mediafiles.state.forLater')} icon="clock" count={loaded ? counts.kept.later : undefined} selected={filter.kept === 'later'} onclick={() => setFilter({ kept: filter.kept === 'later' ? 'any' : 'later' })} />
 		</div>
 		{#if askers.length || myId}
 			<h3 class="sf-h">{t('mediafiles.sortFilter.askedBy')}</h3>
