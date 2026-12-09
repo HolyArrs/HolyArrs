@@ -87,7 +87,7 @@
 		</div>
 		<h3 class="sf-h">{t('mediafiles.select.keep')}</h3>
 		<div class="sf-chips">
-			<Chip label={t('mediafiles.sortFilter.kept')} icon="bellOn" count={loaded ? counts.kept.on : undefined} selected={filter.kept === 'on'} onclick={() => setFilter({ kept: filter.kept === 'on' ? 'any' : 'on' })} />
+			<span class="sf-kept"><Chip label={t('mediafiles.sortFilter.kept')} icon="bellOn" count={loaded ? counts.kept.on : undefined} selected={filter.kept === 'on'} onclick={() => setFilter({ kept: filter.kept === 'on' ? 'any' : 'on' })} /></span>
 			<Chip label={t('mediafiles.state.notKept')} icon="bell" count={loaded ? counts.kept.off : undefined} selected={filter.kept === 'off'} onclick={() => setFilter({ kept: filter.kept === 'off' ? 'any' : 'off' })} />
 			<Chip label={t('mediafiles.state.forLater')} icon="clock" count={loaded ? counts.kept.later : undefined} selected={filter.kept === 'later'} onclick={() => setFilter({ kept: filter.kept === 'later' ? 'any' : 'later' })} />
 		</div>
@@ -183,6 +183,9 @@
 	.sf-chip:not(.t-all) :global(.main)::before { content: ''; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--dot, var(--text-faint)); }
 	.sf-chip.t-missing, .sf-chip.t-file_missing { --dot: var(--warn, #d9822b); }
 	.sf-chip.t-not_out_yet { --dot: var(--text-muted); }
+	/* the Kept chip's bell is green, as the kept bells in the list are. */
+	.sf-kept { display: inline-flex; }
+	.sf-kept :global(.main svg) { color: var(--ok, #2fa36b); }
 	.sf-chip.t-better { --dot: var(--info, #409cff); }
 	.sf-chip.t-have { --dot: var(--ok, #2fa36b); }
 	/* The series list is long: it scrolls inside its own well and takes the height the Sort column leaves. */

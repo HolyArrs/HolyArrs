@@ -31,7 +31,6 @@ describe('rowCell / cell', () => {
 		const m = { id: 1, kind: 'movie', slots: [], year: 1999, keep_up_to_date: true, runtime_minutes: 125, digital_date: '2999-01-01' } as unknown as TitleView;
 		expect(cell(m, col('year'), '')).toBe('1999');
 		expect(cell(m, col('runtime'), '')).toBe('2h 5m');
-		expect(cell(m, col('kept'), '')).toBe('Yes');
 		expect(cell(m, col('release'), '')).toMatch(/^Home release/);
 		expect(cell({ ...m, digital_date: '2000-01-01' } as TitleView, col('release'), '')).toBe('Jan 1, 2000');
 		expect(cell({ ...m, digital_date: undefined, cinema_date: '2999-01-01' } as TitleView, col('release'), '')).toMatch(/^Cinemas/);

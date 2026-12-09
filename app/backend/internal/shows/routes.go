@@ -205,7 +205,7 @@ func (h *SeasonHandlers) setSeason(w http.ResponseWriter, r *http.Request) {
 		webserver.Fail(w, http.StatusBadRequest, KeepHelp)
 		return
 	}
-	if err := New(h.Lib).SetSeason(r.Context(), t.ID, n, *body.KeepUpToDate, actor(r)); err != nil {
+	if err := New(h.Lib).TickSeason(r.Context(), t.ID, n, *body.KeepUpToDate, actor(r)); err != nil {
 		h.Fail(w, err)
 		return
 	}
