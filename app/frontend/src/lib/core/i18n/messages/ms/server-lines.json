@@ -2521,5 +2521,6 @@
 	"server.library.version-library-folder-unread": "folder pustaka Versi ini tidak boleh dibaca atau kosong; pastikan pemacunya disambungkan",
 	"server.plugins.send-for-owner-or-for-everyone": "hantar {\"for\": \"owner\"} atau {\"for\": \"everyone\", \"kids\": true}",
 	"server.requests.the-owner-has-not-added-a": "pemilik belum menambah aplikasi Trakt di Tetapan > Senarai luar",
-	"server.requests.your-account-may-not-use-trakt": "akaun anda tidak boleh menggunakan Trakt di sini"
+	"server.requests.your-account-may-not-use-trakt": "akaun anda tidak boleh menggunakan Trakt di sini",
+	"server.requests.only-the-owner-signs-in-with": "Di sini hanya pemilik yang log masuk ke Trakt. Log masuk dengan Trakt anda sendiri di Akaun saya."
 }

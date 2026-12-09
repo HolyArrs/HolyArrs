@@ -2521,5 +2521,6 @@
 	"server.library.version-library-folder-unread": "không đọc được thư mục thư viện của Phiên bản này hoặc thư mục trống; hãy kiểm tra ổ đĩa đã kết nối chưa",
 	"server.plugins.send-for-owner-or-for-everyone": "gửi {\"for\": \"owner\"} hoặc {\"for\": \"everyone\", \"kids\": true}",
 	"server.requests.the-owner-has-not-added-a": "chủ sở hữu chưa thêm ứng dụng Trakt trong Cài đặt > Danh sách bên ngoài",
-	"server.requests.your-account-may-not-use-trakt": "tài khoản của bạn không thể dùng Trakt ở đây"
+	"server.requests.your-account-may-not-use-trakt": "tài khoản của bạn không thể dùng Trakt ở đây",
+	"server.requests.only-the-owner-signs-in-with": "Ở đây chỉ chủ sở hữu đăng nhập Trakt. Hãy đăng nhập Trakt của bạn trong Tài khoản của tôi."
 }

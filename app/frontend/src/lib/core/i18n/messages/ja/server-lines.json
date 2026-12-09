@@ -2521,5 +2521,6 @@
 	"server.library.version-library-folder-unread": "このバージョンのライブラリフォルダーが読み取れないか空です。ドライブが接続されているか確認してください",
 	"server.plugins.send-for-owner-or-for-everyone": "送信: {\"for\": \"owner\"} または {\"for\": \"everyone\", \"kids\": true}",
 	"server.requests.the-owner-has-not-added-a": "所有者が「設定 > 外部リスト」で Trakt アプリを追加していません",
-	"server.requests.your-account-may-not-use-trakt": "このアカウントではここで Trakt を使えません"
+	"server.requests.your-account-may-not-use-trakt": "このアカウントではここで Trakt を使えません",
+	"server.requests.only-the-owner-signs-in-with": "ここで Trakt にサインインできるのは所有者だけです。自分の Trakt はマイアカウントでサインインしてください。"
 }

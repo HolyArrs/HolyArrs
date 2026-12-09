@@ -2521,5 +2521,6 @@
 	"server.library.version-library-folder-unread": "la carpeta de biblioteca d'aquesta Versió no es pot llegir o és buida; comprova que la unitat estigui connectada",
 	"server.plugins.send-for-owner-or-for-everyone": "envia {\"for\": \"owner\"} o {\"for\": \"everyone\", \"kids\": true}",
 	"server.requests.the-owner-has-not-added-a": "el propietari no ha afegit cap aplicació de Trakt a Configuració > Llistes externes",
-	"server.requests.your-account-may-not-use-trakt": "el teu compte no pot fer servir Trakt aquí"
+	"server.requests.your-account-may-not-use-trakt": "el teu compte no pot fer servir Trakt aquí",
+	"server.requests.only-the-owner-signs-in-with": "Aquí només el propietari inicia sessió a Trakt. Inicia sessió amb el teu Trakt a El meu compte."
 }

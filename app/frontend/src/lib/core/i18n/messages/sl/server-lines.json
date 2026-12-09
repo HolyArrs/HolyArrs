@@ -2521,5 +2521,6 @@
 	"server.library.version-library-folder-unread": "mape knjižnice te različice ni mogoče prebrati ali je prazna; preveri, ali je njen pogon priključen",
 	"server.plugins.send-for-owner-or-for-everyone": "pošlji {\"for\": \"owner\"} ali {\"for\": \"everyone\", \"kids\": true}",
 	"server.requests.the-owner-has-not-added-a": "lastnik ni dodal aplikacije Trakt v Nastavitve > Zunanji seznami",
-	"server.requests.your-account-may-not-use-trakt": "vaš račun tukaj ne more uporabljati Trakta"
+	"server.requests.your-account-may-not-use-trakt": "vaš račun tukaj ne more uporabljati Trakta",
+	"server.requests.only-the-owner-signs-in-with": "Tu se v storitev Trakt prijavi samo lastnik. S svojim računom Trakt se prijavite v razdelku Moj račun."
 }

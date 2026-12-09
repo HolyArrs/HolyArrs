@@ -110,6 +110,19 @@ func TestMyTraktOwnSignInOnly(t *testing.T) {
 	if !auth.SignedIn(ctx, 2) || !auth.Status(ctx, 2).On {
 		t.Fatal("a refused call changed Ana's sign-in")
 	}
+	// No signed-in person on the request (or person 0): nothing either.
+	for _, path := range []string{"/api/v1/my/trakt", "/api/v1/my/trakt/check"} {
+		for name, r := range map[string]*http.Request{
+			"none":     httptest.NewRequest("POST", path, nil),
+			"person 0": httptest.NewRequest("POST", path, nil).WithContext(webserver.ContextWith(context.Background(), webserver.Caller{Role: "member", Via: "session", Perms: asker})),
+		} {
+			w := httptest.NewRecorder()
+			m.ServeHTTP(w, r)
+			if w.Code != http.StatusForbidden {
+				t.Errorf("%s POST %s: %d, want 403", name, path, w.Code)
+			}
+		}
+	}
 }
 
 // traktPeople adds the owner (1), Ana (2) and Bo (3): a Trakt sign-in

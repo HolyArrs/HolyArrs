@@ -218,3 +218,54 @@ func TestTraktSignInRoutes(t *testing.T) {
 		t.Fatalf("watch history read asked for %d times after the sign-out, want 2", changed)
 	}
 }
+
+// TestTraktSettingsSignInIsTheOwners (#941): Settings > Outside lists shows
+// the owner's Trakt sign-in, and its buttons change only that one. An admin
+// who is not the owner sees it but cannot sign it in or out; their own
+// Trakt is under My account.
+func TestTraktSettingsSignInIsTheOwners(t *testing.T) {
+	e := setup(t)
+	ctx := context.Background()
+	traktPeople(t, e)
+	v, err := secrets.Open(ctx, e.s, make([]byte, secrets.KeySize))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var good atomic.Bool
+	good.Store(true)
+	var auths []string
+	srv := fakePrivateTrakt(t, &good, &auths)
+	auth := &metadata.TraktAuth{Secrets: v, Base: srv.URL, OwnerID: func(context.Context) int64 { return 1 }}
+	if err := v.SetSetting(ctx, metadata.TraktKeyGroup, metadata.TraktKeyName, fakeTraktClient, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	actor := int64(1)
+	h := &OutsideListHandlers{Store: e.s, Queue: e.q, Secrets: v, TraktAuth: auth,
+		Actor: func(*http.Request) domain.Actor { return domain.Actor{Kind: "user", ID: actor} }}
+	h.TraktChanged = func() {}
+	m := http.NewServeMux()
+	h.TraktSignInRoutes(m)
+	call := func(method, path string) (int, string) {
+		w := httptest.NewRecorder()
+		m.ServeHTTP(w, httptest.NewRequest(method, path, nil))
+		return w.Code, w.Body.String()
+	}
+	if code, body := call("POST", "/api/v1/settings/trakt-signin"); code != http.StatusOK {
+		t.Fatalf("owner starts: %d %s", code, body)
+	}
+	if code, body := call("POST", "/api/v1/settings/trakt-signin/check"); code != http.StatusOK || !strings.Contains(body, `"signed_in":true`) {
+		t.Fatalf("owner's check: %d %s", code, body)
+	}
+	actor = 2 // an admin, not the owner
+	for _, c := range [][2]string{{"POST", "/api/v1/settings/trakt-signin"}, {"POST", "/api/v1/settings/trakt-signin/check"}, {"DELETE", "/api/v1/settings/trakt-signin"}} {
+		if code, body := call(c[0], c[1]); code != http.StatusForbidden || !strings.Contains(body, "My account") {
+			t.Errorf("admin %s %s: %d %s, want 403", c[0], c[1], code, body)
+		}
+	}
+	if code, body := call("GET", "/api/v1/settings/trakt-signin"); code != http.StatusOK || !strings.Contains(body, `"signed_in":true`) {
+		t.Fatalf("admin sees the owner's sign-in: %d %s", code, body)
+	}
+	if !auth.SignedIn(ctx, 1) || auth.SignedIn(ctx, 2) {
+		t.Fatal("the admin's calls changed whose sign-in this is")
+	}
+}

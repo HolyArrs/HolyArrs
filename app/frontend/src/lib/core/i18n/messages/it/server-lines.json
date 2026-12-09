@@ -2521,5 +2521,6 @@
 	"server.library.version-library-folder-unread": "la cartella della libreria di questa Versione non si può leggere o è vuota; controlla che l'unità sia collegata",
 	"server.plugins.send-for-owner-or-for-everyone": "invia {\"for\": \"owner\"} o {\"for\": \"everyone\", \"kids\": true}",
 	"server.requests.the-owner-has-not-added-a": "il proprietario non ha aggiunto un'app Trakt in Impostazioni > Liste esterne",
-	"server.requests.your-account-may-not-use-trakt": "il tuo account non può usare Trakt qui"
+	"server.requests.your-account-may-not-use-trakt": "il tuo account non può usare Trakt qui",
+	"server.requests.only-the-owner-signs-in-with": "Qui solo il proprietario accede a Trakt. Accedi con il tuo Trakt in Il mio account."
 }

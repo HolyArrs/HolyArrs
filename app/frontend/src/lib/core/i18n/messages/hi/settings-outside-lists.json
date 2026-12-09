@@ -95,5 +95,6 @@
 	"settings.outsideLists.traktSignOut": "Trakt से साइन आउट करें",
 	"settings.outsideLists.traktSignedIn": "Trakt में साइन इन हो गया",
 	"settings.outsideLists.traktSignedOut": "Trakt से साइन आउट हो गया",
-	"settings.outsideLists.traktClientSecretLabel": "Client secret (सिर्फ़ अगर आपके Trakt ऐप में हो)"
+	"settings.outsideLists.traktClientSecretLabel": "Client secret (सिर्फ़ अगर आपके Trakt ऐप में हो)",
+	"settings.outsideLists.traktOwnerOnly": "यहाँ केवल मालिक Trakt में साइन इन करता है। अपने Trakt से <a>मेरा खाता</a> में साइन इन करें।"
 }

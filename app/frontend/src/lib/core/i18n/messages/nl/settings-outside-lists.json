@@ -95,5 +95,6 @@
 	"settings.outsideLists.traktSignOut": "Afmelden bij Trakt",
 	"settings.outsideLists.traktSignedIn": "Aangemeld bij Trakt",
 	"settings.outsideLists.traktSignedOut": "Afgemeld bij Trakt",
-	"settings.outsideLists.traktClientSecretLabel": "Client secret (alleen als je Trakt-app er een heeft)"
+	"settings.outsideLists.traktClientSecretLabel": "Client secret (alleen als je Trakt-app er een heeft)",
+	"settings.outsideLists.traktOwnerOnly": "Hier meldt alleen de eigenaar zich aan bij Trakt. Meld je aan met je eigen Trakt onder <a>Mijn account</a>."
 }

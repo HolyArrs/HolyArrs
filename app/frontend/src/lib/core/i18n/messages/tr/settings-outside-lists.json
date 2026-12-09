@@ -95,5 +95,6 @@
 	"settings.outsideLists.traktSignOut": "Trakt'tan çıkış yap",
 	"settings.outsideLists.traktSignedIn": "Trakt'a giriş yapıldı",
 	"settings.outsideLists.traktSignedOut": "Trakt'tan çıkış yapıldı",
-	"settings.outsideLists.traktClientSecretLabel": "Client secret (yalnızca Trakt uygulamanızda varsa)"
+	"settings.outsideLists.traktClientSecretLabel": "Client secret (yalnızca Trakt uygulamanızda varsa)",
+	"settings.outsideLists.traktOwnerOnly": "Burada Trakt'a yalnızca sahip giriş yapar. Kendi Trakt hesabınla <a>Hesabım</a> bölümünden giriş yap."
 }

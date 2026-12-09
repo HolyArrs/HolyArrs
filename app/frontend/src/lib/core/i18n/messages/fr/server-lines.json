@@ -2521,5 +2521,6 @@
 	"server.library.version-library-folder-unread": "le dossier de bibliothèque de cette version est illisible ou vide ; vérifiez que son disque est connecté",
 	"server.plugins.send-for-owner-or-for-everyone": "envoie {\"for\": \"owner\"} ou {\"for\": \"everyone\", \"kids\": true}",
 	"server.requests.the-owner-has-not-added-a": "le propriétaire n'a pas ajouté d'application Trakt dans Réglages > Listes externes",
-	"server.requests.your-account-may-not-use-trakt": "votre compte ne peut pas utiliser Trakt ici"
+	"server.requests.your-account-may-not-use-trakt": "votre compte ne peut pas utiliser Trakt ici",
+	"server.requests.only-the-owner-signs-in-with": "Ici, seul le propriétaire se connecte à Trakt. Connectez votre propre Trakt dans Mon compte."
 }

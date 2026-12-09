@@ -2521,5 +2521,6 @@
 	"server.library.version-library-folder-unread": "folderul de bibliotecă al acestei Versiuni nu poate fi citit sau este gol; verifică dacă unitatea lui este conectată",
 	"server.plugins.send-for-owner-or-for-everyone": "trimite {\"for\": \"owner\"} sau {\"for\": \"everyone\", \"kids\": true}",
 	"server.requests.the-owner-has-not-added-a": "proprietarul nu a adăugat o aplicație Trakt în Setări > Liste externe",
-	"server.requests.your-account-may-not-use-trakt": "contul tău nu poate folosi Trakt aici"
+	"server.requests.your-account-may-not-use-trakt": "contul tău nu poate folosi Trakt aici",
+	"server.requests.only-the-owner-signs-in-with": "Aici doar proprietarul se conectează la Trakt. Conectează-te cu propriul Trakt din Contul meu."
 }

@@ -2521,5 +2521,6 @@
 	"server.library.version-library-folder-unread": "تعذرت قراءة مجلد المكتبة لهذه النسخة أو أنه فارغ؛ تأكد من توصيل قرصه",
 	"server.plugins.send-for-owner-or-for-everyone": "أرسل {\"for\": \"owner\"} أو {\"for\": \"everyone\", \"kids\": true}",
 	"server.requests.the-owner-has-not-added-a": "لم يُضف المالك تطبيق Trakt بعد في الإعدادات > القوائم الخارجية",
-	"server.requests.your-account-may-not-use-trakt": "لا يمكن لحسابك استخدام Trakt هنا"
+	"server.requests.your-account-may-not-use-trakt": "لا يمكن لحسابك استخدام Trakt هنا",
+	"server.requests.only-the-owner-signs-in-with": "المالك وحده يسجّل الدخول إلى Trakt هنا. سجّل الدخول بحسابك في Trakt من حسابي."
 }

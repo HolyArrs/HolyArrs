@@ -2521,5 +2521,6 @@
 	"server.library.version-library-folder-unread": "šīs Versijas bibliotēkas mapi nevar nolasīt vai tā ir tukša; pārbaudiet, vai tās disks ir pievienots",
 	"server.plugins.send-for-owner-or-for-everyone": "sūti {\"for\": \"owner\"} vai {\"for\": \"everyone\", \"kids\": true}",
 	"server.requests.the-owner-has-not-added-a": "īpašnieks nav pievienojis Trakt lietotni sadaļā Iestatījumi > Ārējie saraksti",
-	"server.requests.your-account-may-not-use-trakt": "jūsu konts šeit nevar izmantot Trakt"
+	"server.requests.your-account-may-not-use-trakt": "jūsu konts šeit nevar izmantot Trakt",
+	"server.requests.only-the-owner-signs-in-with": "Šeit Trakt pakalpojumā pierakstās tikai īpašnieks. Pierakstieties ar savu Trakt sadaļā Mans konts."
 }

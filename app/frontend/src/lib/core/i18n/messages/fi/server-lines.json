@@ -2521,5 +2521,6 @@
 	"server.library.version-library-folder-unread": "tämän version kirjastokansiota ei voi lukea tai se on tyhjä; tarkista, että sen asema on kytketty",
 	"server.plugins.send-for-owner-or-for-everyone": "lähetä {\"for\": \"owner\"} tai {\"for\": \"everyone\", \"kids\": true}",
 	"server.requests.the-owner-has-not-added-a": "omistaja ei ole lisännyt Trakt-sovellusta kohtaan Asetukset > Ulkoiset listat",
-	"server.requests.your-account-may-not-use-trakt": "tilisi ei voi käyttää Traktia täällä"
+	"server.requests.your-account-may-not-use-trakt": "tilisi ei voi käyttää Traktia täällä",
+	"server.requests.only-the-owner-signs-in-with": "Täällä Trakt-palveluun kirjautuu vain omistaja. Kirjaudu omalla Trakt-tililläsi kohdassa Oma tili."
 }

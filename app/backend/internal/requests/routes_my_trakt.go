@@ -33,8 +33,8 @@ type myTraktView struct {
 // who may ask for titles, not a Kid, and not a plugin.
 func mayUseTrakt(r *http.Request) bool {
 	who, ok := webserver.From(r.Context())
-	if !ok {
-		return true
+	if !ok || who.UserID == 0 {
+		return false // no signed-in person: nobody's sign-in to act on
 	}
 	kid := who.Role == "member" && who.MaxRating != ""
 	return who.Has(webserver.PermAsk) && !kid && who.PluginID == "" && who.Via != "plugin"

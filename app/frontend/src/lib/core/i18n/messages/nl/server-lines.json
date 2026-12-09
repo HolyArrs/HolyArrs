@@ -2521,5 +2521,6 @@
 	"server.library.version-library-folder-unread": "de bibliotheekmap van deze variant is niet leesbaar of leeg; controleer of de schijf is aangesloten",
 	"server.plugins.send-for-owner-or-for-everyone": "stuur {\"for\": \"owner\"} of {\"for\": \"everyone\", \"kids\": true}",
 	"server.requests.the-owner-has-not-added-a": "de eigenaar heeft geen Trakt-app toegevoegd onder Instellingen > Externe lijsten",
-	"server.requests.your-account-may-not-use-trakt": "je account mag Trakt hier niet gebruiken"
+	"server.requests.your-account-may-not-use-trakt": "je account mag Trakt hier niet gebruiken",
+	"server.requests.only-the-owner-signs-in-with": "Hier meldt alleen de eigenaar zich aan bij Trakt. Meld je aan met je eigen Trakt onder Mijn account."
 }

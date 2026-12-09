@@ -2521,5 +2521,6 @@
 	"server.library.version-library-folder-unread": "selle versiooni teegikausta ei saa lugeda või see on tühi; kontrolli, et selle ketas on ühendatud",
 	"server.plugins.send-for-owner-or-for-everyone": "saada {\"for\": \"owner\"} või {\"for\": \"everyone\", \"kids\": true}",
 	"server.requests.the-owner-has-not-added-a": "omanik pole lisanud Trakti rakendust jaotises Seaded > Välised loendid",
-	"server.requests.your-account-may-not-use-trakt": "sinu konto ei saa siin Trakti kasutada"
+	"server.requests.your-account-may-not-use-trakt": "sinu konto ei saa siin Trakti kasutada",
+	"server.requests.only-the-owner-signs-in-with": "Siin logib Trakti sisse ainult omanik. Logi oma Traktiga sisse jaotises Minu konto."
 }

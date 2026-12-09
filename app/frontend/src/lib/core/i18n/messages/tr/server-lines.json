@@ -2521,5 +2521,6 @@
 	"server.library.version-library-folder-unread": "bu versiyonun kitaplık klasörü okunamıyor veya boş; sürücüsünün bağlı olduğunu kontrol edin",
 	"server.plugins.send-for-owner-or-for-everyone": "gönder {\"for\": \"owner\"} veya {\"for\": \"everyone\", \"kids\": true}",
 	"server.requests.the-owner-has-not-added-a": "sahip, Ayarlar > Dış listeler altında bir Trakt uygulaması eklemedi",
-	"server.requests.your-account-may-not-use-trakt": "hesabın burada Trakt kullanamaz"
+	"server.requests.your-account-may-not-use-trakt": "hesabın burada Trakt kullanamaz",
+	"server.requests.only-the-owner-signs-in-with": "Burada Trakt'a yalnızca sahip giriş yapar. Kendi Trakt hesabınla Hesabım bölümünden giriş yap."
 }

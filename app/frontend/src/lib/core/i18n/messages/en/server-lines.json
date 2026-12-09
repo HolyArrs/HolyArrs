@@ -2521,5 +2521,6 @@
 	"server.library.version-library-folder-unread": "the Library folder of this Version cannot be read or is empty; check that its drive is connected",
 	"server.plugins.send-for-owner-or-for-everyone": "send {\"for\": \"owner\"} or {\"for\": \"everyone\", \"kids\": true}",
 	"server.requests.the-owner-has-not-added-a": "the owner has not added a Trakt app under Settings > Outside lists",
-	"server.requests.your-account-may-not-use-trakt": "your account may not use Trakt here"
+	"server.requests.your-account-may-not-use-trakt": "your account may not use Trakt here",
+	"server.requests.only-the-owner-signs-in-with": "only the owner signs in with Trakt here; sign in with your own Trakt under My account"
 }

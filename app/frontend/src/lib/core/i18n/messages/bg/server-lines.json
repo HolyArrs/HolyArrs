@@ -2521,5 +2521,6 @@
 	"server.library.version-library-folder-unread": "папката в библиотеката на този вариант не може да се прочете или е празна; проверете дали дискът ѝ е свързан",
 	"server.plugins.send-for-owner-or-for-everyone": "изпрати {\"for\": \"owner\"} или {\"for\": \"everyone\", \"kids\": true}",
 	"server.requests.the-owner-has-not-added-a": "собственикът не е добавил Trakt приложение в Настройки > Външни списъци",
-	"server.requests.your-account-may-not-use-trakt": "вашият акаунт не може да използва Trakt тук"
+	"server.requests.your-account-may-not-use-trakt": "вашият акаунт не може да използва Trakt тук",
+	"server.requests.only-the-owner-signs-in-with": "Тук само собственикът влиза в Trakt. Влезте със своя Trakt от Моят акаунт."
 }

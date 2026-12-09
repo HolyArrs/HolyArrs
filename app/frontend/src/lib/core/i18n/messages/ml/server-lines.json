@@ -2521,5 +2521,6 @@
 	"server.library.version-library-folder-unread": "ഈ പതിപ്പിന്റെ ലൈബ്രറി ഫോൾഡർ വായിക്കാനാകുന്നില്ല അല്ലെങ്കിൽ അത് ശൂന്യമാണ്; അതിന്റെ ഡ്രൈവ് കണക്റ്റ് ചെയ്തിട്ടുണ്ടോ എന്ന് പരിശോധിക്കുക",
 	"server.plugins.send-for-owner-or-for-everyone": "{\"for\": \"owner\"} അല്ലെങ്കിൽ {\"for\": \"everyone\", \"kids\": true} അയയ്ക്കുക",
 	"server.requests.the-owner-has-not-added-a": "ഉടമ ക്രമീകരണങ്ങൾ > പുറത്തെ ലിസ്റ്റുകളിൽ Trakt ആപ്പ് ചേർത്തിട്ടില്ല",
-	"server.requests.your-account-may-not-use-trakt": "നിങ്ങളുടെ അക്കൗണ്ടിന് ഇവിടെ Trakt ഉപയോഗിക്കാനാവില്ല"
+	"server.requests.your-account-may-not-use-trakt": "നിങ്ങളുടെ അക്കൗണ്ടിന് ഇവിടെ Trakt ഉപയോഗിക്കാനാവില്ല",
+	"server.requests.only-the-owner-signs-in-with": "ഇവിടെ ഉടമ മാത്രമാണ് Trakt-ൽ സൈൻ ഇൻ ചെയ്യുന്നത്. നിങ്ങളുടെ സ്വന്തം Trakt എന്റെ അക്കൗണ്ട്-ൽ സൈൻ ഇൻ ചെയ്യുക."
 }

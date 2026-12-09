@@ -2521,5 +2521,6 @@
 	"server.library.version-library-folder-unread": "šios Versijos bibliotekos aplanko nepavyksta perskaityti arba jis tuščias; patikrinkite, ar jo diskas prijungtas",
 	"server.plugins.send-for-owner-or-for-everyone": "siųsk {\"for\": \"owner\"} arba {\"for\": \"everyone\", \"kids\": true}",
 	"server.requests.the-owner-has-not-added-a": "savininkas nepridėjo Trakt programėlės skiltyje Nustatymai > Išoriniai sąrašai",
-	"server.requests.your-account-may-not-use-trakt": "jūsų paskyra čia negali naudoti Trakt"
+	"server.requests.your-account-may-not-use-trakt": "jūsų paskyra čia negali naudoti Trakt",
+	"server.requests.only-the-owner-signs-in-with": "Čia prie Trakt jungiasi tik savininkas. Savo Trakt paskyra prisijunkite skiltyje Mano paskyra."
 }

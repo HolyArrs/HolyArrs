@@ -2521,5 +2521,6 @@
 	"server.library.version-library-folder-unread": "biblioteksmappen til denne Version kan ikke læses eller er tom; kontrollér at drevet er tilsluttet",
 	"server.plugins.send-for-owner-or-for-everyone": "send {\"for\": \"owner\"} eller {\"for\": \"everyone\", \"kids\": true}",
 	"server.requests.the-owner-has-not-added-a": "ejeren har ikke tilføjet en Trakt-app under Indstillinger > Lister udefra",
-	"server.requests.your-account-may-not-use-trakt": "din konto må ikke bruge Trakt her"
+	"server.requests.your-account-may-not-use-trakt": "din konto må ikke bruge Trakt her",
+	"server.requests.only-the-owner-signs-in-with": "Her logger kun ejeren ind med Trakt. Log ind med din egen Trakt under Min konto."
 }

@@ -2522,5 +2522,6 @@
 	"server.library.version-library-folder-unread": "bertsio honen liburutegiko karpeta ezin da irakurri edo hutsik dago; egiaztatu bere unitatea konektatuta dagoela",
 	"server.plugins.send-for-owner-or-for-everyone": "bidali {\"for\": \"owner\"} edo {\"for\": \"everyone\", \"kids\": true}",
 	"server.requests.the-owner-has-not-added-a": "jabeak ez du Trakt aplikaziorik gehitu Ezarpenak > Kanpoko zerrendak atalean",
-	"server.requests.your-account-may-not-use-trakt": "zure kontuak ezin du Trakt hemen erabili"
+	"server.requests.your-account-may-not-use-trakt": "zure kontuak ezin du Trakt hemen erabili",
+	"server.requests.only-the-owner-signs-in-with": "Hemen jabeak bakarrik hasten du saioa Trakt-en. Hasi saioa zure Trakt-ekin Nire kontua atalean."
 }

@@ -2521,5 +2521,6 @@
 	"server.library.version-library-folder-unread": "der Bibliotheksordner dieser Variante ist nicht lesbar oder leer; prüfe, ob sein Laufwerk verbunden ist",
 	"server.plugins.send-for-owner-or-for-everyone": "sende {\"for\": \"owner\"} oder {\"for\": \"everyone\", \"kids\": true}",
 	"server.requests.the-owner-has-not-added-a": "der Besitzer hat unter Einstellungen > Externe Listen keine Trakt-App hinzugefügt",
-	"server.requests.your-account-may-not-use-trakt": "dein Konto darf Trakt hier nicht nutzen"
+	"server.requests.your-account-may-not-use-trakt": "dein Konto darf Trakt hier nicht nutzen",
+	"server.requests.only-the-owner-signs-in-with": "Hier meldet sich nur der Besitzer bei Trakt an. Melde dich mit deinem eigenen Trakt unter Mein Konto an."
 }

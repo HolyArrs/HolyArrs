@@ -2521,5 +2521,6 @@
 	"server.library.version-library-folder-unread": "இந்தப் பதிப்பின் நூலகக் கோப்புறையைப் படிக்க முடியவில்லை அல்லது அது காலியாக உள்ளது; அதன் இயக்ககம் இணைக்கப்பட்டுள்ளதா எனப் பாருங்கள்",
 	"server.plugins.send-for-owner-or-for-everyone": "அனுப்பு {\"for\": \"owner\"} அல்லது {\"for\": \"everyone\", \"kids\": true}",
 	"server.requests.the-owner-has-not-added-a": "உரிமையாளர் அமைப்புகள் > வெளிப் பட்டியல்களில் Trakt செயலியைச் சேர்க்கவில்லை",
-	"server.requests.your-account-may-not-use-trakt": "உங்கள் கணக்கு இங்கே Trakt-ஐப் பயன்படுத்த முடியாது"
+	"server.requests.your-account-may-not-use-trakt": "உங்கள் கணக்கு இங்கே Trakt-ஐப் பயன்படுத்த முடியாது",
+	"server.requests.only-the-owner-signs-in-with": "இங்கே உரிமையாளர் மட்டுமே Trakt-இல் உள்நுழைவார். உங்கள் சொந்த Trakt-உடன் என் கணக்கு பகுதியில் உள்நுழையவும்."
 }

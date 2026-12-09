@@ -2521,5 +2521,6 @@
 	"server.library.version-library-folder-unread": "priečinok knižnice tejto Verzie sa nedá prečítať alebo je prázdny; skontrolujte, či je jeho disk pripojený",
 	"server.plugins.send-for-owner-or-for-everyone": "pošli {\"for\": \"owner\"} alebo {\"for\": \"everyone\", \"kids\": true}",
 	"server.requests.the-owner-has-not-added-a": "vlastník nepridal aplikáciu Trakt v Nastavenia > Vonkajšie zoznamy",
-	"server.requests.your-account-may-not-use-trakt": "váš účet tu nemôže používať Trakt"
+	"server.requests.your-account-may-not-use-trakt": "váš účet tu nemôže používať Trakt",
+	"server.requests.only-the-owner-signs-in-with": "Tu sa do služby Trakt prihlasuje len vlastník. Svoj Trakt pripojíte v sekcii Môj účet."
 }

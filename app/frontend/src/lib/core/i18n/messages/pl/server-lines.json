@@ -2521,5 +2521,6 @@
 	"server.library.version-library-folder-unread": "nie można odczytać folderu biblioteki tej Odmiany albo jest on pusty; sprawdź, czy jego dysk jest podłączony",
 	"server.plugins.send-for-owner-or-for-everyone": "wyślij {\"for\": \"owner\"} lub {\"for\": \"everyone\", \"kids\": true}",
 	"server.requests.the-owner-has-not-added-a": "właściciel nie dodał aplikacji Trakt w Ustawienia > Listy zewnętrzne",
-	"server.requests.your-account-may-not-use-trakt": "Twoje konto nie może tu używać Trakt"
+	"server.requests.your-account-may-not-use-trakt": "Twoje konto nie może tu używać Trakt",
+	"server.requests.only-the-owner-signs-in-with": "Tutaj do Trakt loguje się tylko właściciel. Zaloguj się własnym kontem Trakt w sekcji Moje konto."
 }

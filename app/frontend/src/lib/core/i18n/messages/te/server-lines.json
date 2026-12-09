@@ -2521,5 +2521,6 @@
 	"server.library.version-library-folder-unread": "ఈ వెర్షన్ లైబ్రరీ ఫోల్డర్‌ను చదవలేకపోతున్నాం లేదా అది ఖాళీగా ఉంది; దాని డ్రైవ్ కనెక్ట్ అయిందో లేదో చూడండి",
 	"server.plugins.send-for-owner-or-for-everyone": "{\"for\": \"owner\"} లేదా {\"for\": \"everyone\", \"kids\": true} పంపండి",
 	"server.requests.the-owner-has-not-added-a": "యజమాని సెట్టింగ్‌లు > బయటి జాబితాలలో Trakt యాప్‌ను జోడించలేదు",
-	"server.requests.your-account-may-not-use-trakt": "మీ ఖాతా ఇక్కడ Trakt‌ను ఉపయోగించలేదు"
+	"server.requests.your-account-may-not-use-trakt": "మీ ఖాతా ఇక్కడ Trakt‌ను ఉపయోగించలేదు",
+	"server.requests.only-the-owner-signs-in-with": "ఇక్కడ యజమాని మాత్రమే Trakt‌లో సైన్ ఇన్ చేస్తారు. మీ స్వంత Trakt‌తో నా ఖాతాలో సైన్ ఇన్ చేయండి."
 }

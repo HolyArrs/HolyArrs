@@ -2521,5 +2521,6 @@
 	"server.library.version-library-folder-unread": "無法讀取這個版本的媒體庫資料夾，或它是空的；請檢查它所在的磁碟是否已連接",
 	"server.plugins.send-for-owner-or-for-everyone": "傳送 {\"for\": \"owner\"} 或 {\"for\": \"everyone\", \"kids\": true}",
 	"server.requests.the-owner-has-not-added-a": "擁有者尚未在「設定 > 外部清單」中加入 Trakt 應用程式",
-	"server.requests.your-account-may-not-use-trakt": "你的帳號不能在這裡使用 Trakt"
+	"server.requests.your-account-may-not-use-trakt": "你的帳號不能在這裡使用 Trakt",
+	"server.requests.only-the-owner-signs-in-with": "這裡只有擁有者登入 Trakt。請在我的帳號中登入你自己的 Trakt。"
 }

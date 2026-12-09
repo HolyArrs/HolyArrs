@@ -2521,5 +2521,6 @@
 	"server.library.version-library-folder-unread": "无法读取这个版本的媒体库文件夹，或它是空的；请检查它所在的磁盘是否已连接",
 	"server.plugins.send-for-owner-or-for-everyone": "发送 {\"for\": \"owner\"} 或 {\"for\": \"everyone\", \"kids\": true}",
 	"server.requests.the-owner-has-not-added-a": "所有者尚未在“设置 > 外部列表”中添加 Trakt 应用",
-	"server.requests.your-account-may-not-use-trakt": "你的账号不能在这里使用 Trakt"
+	"server.requests.your-account-may-not-use-trakt": "你的账号不能在这里使用 Trakt",
+	"server.requests.only-the-owner-signs-in-with": "这里只有所有者登录 Trakt。请在我的账号中登录你自己的 Trakt。"
 }

@@ -2521,5 +2521,6 @@
 	"server.library.version-library-folder-unread": "इस वर्ज़न का लाइब्रेरी फ़ोल्डर पढ़ा नहीं जा सकता या खाली है; जाँचें कि उसकी ड्राइव जुड़ी है",
 	"server.plugins.send-for-owner-or-for-everyone": "भेजें {\"for\": \"owner\"} या {\"for\": \"everyone\", \"kids\": true}",
 	"server.requests.the-owner-has-not-added-a": "मालिक ने सेटिंग्स > बाहरी सूचियों में कोई Trakt ऐप नहीं जोड़ा है",
-	"server.requests.your-account-may-not-use-trakt": "आपका खाता यहाँ Trakt का उपयोग नहीं कर सकता"
+	"server.requests.your-account-may-not-use-trakt": "आपका खाता यहाँ Trakt का उपयोग नहीं कर सकता",
+	"server.requests.only-the-owner-signs-in-with": "यहाँ केवल मालिक Trakt में साइन इन करता है। अपने Trakt से मेरा खाता में साइन इन करें।"
 }

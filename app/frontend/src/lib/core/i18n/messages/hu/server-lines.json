@@ -2521,5 +2521,6 @@
 	"server.library.version-library-folder-unread": "ennek a Változatnak a könyvtármappája nem olvasható vagy üres; ellenőrizd, hogy a meghajtója csatlakoztatva van",
 	"server.plugins.send-for-owner-or-for-everyone": "küldd {\"for\": \"owner\"} vagy {\"for\": \"everyone\", \"kids\": true}",
 	"server.requests.the-owner-has-not-added-a": "a tulajdonos nem adott hozzá Trakt-alkalmazást a Beállítások > Külső listák alatt",
-	"server.requests.your-account-may-not-use-trakt": "a fiókod itt nem használhatja a Traktot"
+	"server.requests.your-account-may-not-use-trakt": "a fiókod itt nem használhatja a Traktot",
+	"server.requests.only-the-owner-signs-in-with": "Itt csak a tulajdonos jelentkezik be a Trakt szolgáltatásba. A saját Trakt-fiókodat a Saját fiók alatt kapcsolhatod be."
 }

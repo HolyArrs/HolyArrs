@@ -2521,5 +2521,6 @@
 	"server.library.version-library-folder-unread": "теку бібліотеки цього Варіанта не вдається прочитати або вона порожня; перевірте, чи під’єднано її диск",
 	"server.plugins.send-for-owner-or-for-everyone": "надішли {\"for\": \"owner\"} або {\"for\": \"everyone\", \"kids\": true}",
 	"server.requests.the-owner-has-not-added-a": "власник не додав застосунок Trakt у Налаштування > Зовнішні списки",
-	"server.requests.your-account-may-not-use-trakt": "ваш обліковий запис не може використовувати Trakt тут"
+	"server.requests.your-account-may-not-use-trakt": "ваш обліковий запис не може використовувати Trakt тут",
+	"server.requests.only-the-owner-signs-in-with": "Тут у Trakt входить лише власник. Увійдіть зі своїм Trakt у розділі Мій обліковий запис."
 }

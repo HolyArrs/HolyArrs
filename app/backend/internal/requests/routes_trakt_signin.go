@@ -51,8 +51,11 @@ func (h *OutsideListHandlers) startTraktSignIn(w http.ResponseWriter, r *http.Re
 	if !webserver.RequireStrong(w, r) {
 		return
 	}
-	by := h.Actor(r)
-	code, err := h.TraktAuth.StartSignIn(r.Context(), by.ID, by)
+	person, ok := h.settingsSignIn(w, r)
+	if !ok {
+		return
+	}
+	code, err := h.TraktAuth.StartSignIn(r.Context(), person, h.Actor(r))
 	if err != nil {
 		h.traktFail(w, err)
 		return
@@ -66,8 +69,12 @@ func (h *OutsideListHandlers) checkTraktSignIn(w http.ResponseWriter, r *http.Re
 	if !webserver.RequireStrong(w, r) {
 		return
 	}
+	person, ok := h.settingsSignIn(w, r)
+	if !ok {
+		return
+	}
 	// Signing in here keeps reading the owner's own watch history, as before #941.
-	state, err := h.TraktAuth.CheckSignIn(r.Context(), h.Actor(r).ID, true)
+	state, err := h.TraktAuth.CheckSignIn(r.Context(), person, true)
 	if err != nil {
 		h.traktFail(w, err)
 		return
@@ -83,7 +90,11 @@ func (h *OutsideListHandlers) endTraktSignIn(w http.ResponseWriter, r *http.Requ
 	if !webserver.RequireStrong(w, r) {
 		return
 	}
-	if err := h.TraktAuth.SignOut(r.Context(), h.Actor(r).ID, h.Actor(r)); err != nil {
+	person, ok := h.settingsSignIn(w, r)
+	if !ok {
+		return
+	}
+	if err := h.TraktAuth.SignOut(r.Context(), person, h.Actor(r)); err != nil {
 		webserver.Internal(w, "api", err)
 		return
 	}
@@ -99,6 +110,18 @@ func (h *OutsideListHandlers) settingsPerson(r *http.Request) int64 {
 		return id
 	}
 	return h.Actor(r).ID
+}
+
+// settingsSignIn is whose sign-in the page's buttons change: the one it
+// shows. Anyone else (an admin who is not the owner) only sees it, and
+// signs in with their own Trakt under My account.
+func (h *OutsideListHandlers) settingsSignIn(w http.ResponseWriter, r *http.Request) (int64, bool) {
+	person := h.settingsPerson(r)
+	if person == 0 || person != h.Actor(r).ID {
+		webserver.Fail(w, http.StatusForbidden, "only the owner signs in with Trakt here; sign in with your own Trakt under My account")
+		return 0, false
+	}
+	return person, true
 }
 
 // traktChanged starts a watch history read after a sign-in or sign-out.
