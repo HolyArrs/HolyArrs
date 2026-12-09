@@ -122,6 +122,11 @@ func TestNapiProjektSearchAndDownload(t *testing.T) {
 	if err != nil || !strings.Contains(string(b), "00:00:01,000 --> 00:00:02,000\nCześć") {
 		t.Fatalf("download %q %v", b, err)
 	}
+	// #1861: Download uses what Search already fetched; the site refuses a
+	// second call for the same hash soon after the first.
+	if len(f.asked) != 1 {
+		t.Fatalf("%d calls for one search and download, want 1: %v", len(f.asked), f.asked)
+	}
 
 	// No Polish asked, no file, or not on the site: nothing, and no call for the first two.
 	n := len(f.asked)
