@@ -364,6 +364,8 @@
 	"mediafiles.copy.versionName": "버전 이름",
 	"mediafiles.copy.pickRules": "선택 규칙",
 	"mediafiles.copy.libraryFolder": "라이브러리 폴더",
+	"mediafiles.sortFilter.anyFolder": "모든 폴더",
+	"mediafiles.sortFilter.folderId": "라이브러리 폴더 {id}",
 	"mediafiles.copy.editionWish": "원하는 에디션",
 	"mediafiles.copy.optional": "(선택 사항)",
 	"mediafiles.copy.editionExample": "극장판",

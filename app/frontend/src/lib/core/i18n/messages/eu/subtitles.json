@@ -8,6 +8,8 @@
 	"subtitles.from.default": "hizkuntza lehenetsiak",
 	"subtitles.from.episode": "atal honetarako ezarria",
 	"subtitles.from.movie": "film honetarako ezarria",
+	"subtitles.from.offMovies": "bilaketa desaktibatuta dago filmetarako",
+	"subtitles.from.offShows": "bilaketa desaktibatuta dago telesailetarako",
 	"subtitles.from.show": "telesail honetarako ezarria",
 	"subtitles.from.version": "bertsio honetarako ezarria",
 	"subtitles.hi.either": "Hobespenik ez",

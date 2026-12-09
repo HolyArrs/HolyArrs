@@ -500,6 +500,7 @@ func (h *Handlers) searchBrowseCategory(w http.ResponseWriter, r *http.Request) 
 	if len(views) > 0 && views[0].Items != nil {
 		out = views[0].Items
 	}
+	h.rowCardArt(r, out)
 	h.Caching(w, r, "private, no-cache")
 	webserver.WriteJSON(w, http.StatusOK, map[string]any{"type": sw, "id": c.ID, "name": c.Name, "section": c.Section, "items": out})
 }

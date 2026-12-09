@@ -286,6 +286,7 @@
   "POST /api/v1/downloads/matches/run": "downloads.change",
   "POST /api/v1/downloads/matches/{id}/pick": "downloads.change",
   "POST /api/v1/downloads/pause-all": "downloads.change",
+  "POST /api/v1/downloads/refresh": "downloads.read",
   "POST /api/v1/downloads/resume-all": "downloads.change",
   "POST /api/v1/downloads/{id}/cancel-removal": "downloads.change",
   "POST /api/v1/downloads/{id}/import": "downloads.change",

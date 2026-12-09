@@ -363,6 +363,8 @@
 	"mediafiles.copy.versionName": "Nom de la Versió",
 	"mediafiles.copy.pickRules": "Regles d'elecció",
 	"mediafiles.copy.libraryFolder": "Carpeta de la Biblioteca",
+	"mediafiles.sortFilter.anyFolder": "Qualsevol carpeta",
+	"mediafiles.sortFilter.folderId": "Carpeta de la Biblioteca {id}",
 	"mediafiles.copy.editionWish": "Edició desitjada",
 	"mediafiles.copy.optional": "(opcional)",
 	"mediafiles.copy.editionExample": "Estrena en cinemes",

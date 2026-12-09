@@ -363,6 +363,8 @@
 	"mediafiles.copy.versionName": "Numele Versiunii",
 	"mediafiles.copy.pickRules": "Reguli de alegere",
 	"mediafiles.copy.libraryFolder": "Dosarul Bibliotecii",
+	"mediafiles.sortFilter.anyFolder": "Orice dosar",
+	"mediafiles.sortFilter.folderId": "Dosarul Bibliotecii {id}",
 	"mediafiles.copy.editionWish": "Ediție dorită",
 	"mediafiles.copy.optional": "(opțional)",
 	"mediafiles.copy.editionExample": "Cinematografică",

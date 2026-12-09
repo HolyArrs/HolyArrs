@@ -9,7 +9,7 @@
 	import { KIND_TABS } from './size.ts';
 
 	// Download toolbar: actions on the left, Library and Sources filters on the right. On phones one compact bar replaces it.
-	type Act = { key: string; icon: IconName; label: string; hint: string; disabled: boolean; run?: () => void; href?: string; more?: { label: string; onselect: () => void }[] };
+	type Act = { key: string; icon: IconName; label: string; hint: string; disabled: boolean; busy?: boolean; run?: () => void; href?: string; more?: { label: string; onselect: () => void }[] };
 	let {
 		kindOn = $bindable(''),
 		srcOn = $bindable(''),
@@ -128,7 +128,7 @@
 			{#if a.href}
 				<a class="it act stk" href={a.href} aria-label={actionName(a)}><span class="ic"><Icon name={a.icon} size={20} /></span><span class="lb">{a.label}</span></a>
 			{:else}
-				<button type="button" class="it act stk" disabled={a.disabled} aria-label={actionName(a)} onclick={() => a.run?.()} data-testid="tb-{a.key}-btn"><span class="ic"><Icon name={a.icon} size={20} /></span><span class="lb">{a.label}</span></button>
+				<button type="button" class="it act stk" class:busy={a.busy} disabled={a.disabled} aria-busy={a.busy || undefined} aria-label={actionName(a)} onclick={() => a.run?.()} data-testid="tb-{a.key}-btn"><span class="ic"><Icon name={a.icon} size={20} /></span><span class="lb">{a.label}</span></button>
 			{/if}
 		</span>
 		{#if a.more}<TopMenu label={t('downloads.bar.moreActions', { key: a.key })} items={a.more} />{/if}
@@ -234,6 +234,10 @@
 	.it:disabled { cursor: not-allowed; }
 	.dlbar .it:disabled .ic, .dlbar .it:disabled .lb { color: color-mix(in srgb, var(--text) 38%, transparent); }
 	.it:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+	/* Busy: the icon turns until the action is done. */
+	.dlbar .it.busy { cursor: progress; }
+	.dlbar .it.busy .ic { animation: dlturn 0.8s linear infinite; }
+	@keyframes dlturn { to { transform: rotate(1turn); } }
 	.it.zero:not(.on) .ic { opacity: 0.55; }
 	.dlbar .it.on, .dlbar .it.on .lb { color: var(--text); font-weight: 500; }
 	.dlbar .it.on .ic { color: var(--text); }
@@ -285,7 +289,7 @@
 	.fbtn:disabled { opacity: 0.45; cursor: default; }
 	.fbtn.pri { flex: 1; border-color: transparent; background: var(--text); color: var(--bg); }
 	.fbtn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
-	@media (min-width: 641px) and (max-width: 1099px) {
+	@media (min-width: 641px) and (max-width: 1279px) {
 		.dlbar .it.stk { width: 56px; }
 		.row > :global(.dlfind) { min-width: 160px; }
 	}
@@ -298,6 +302,7 @@
 	@media (prefers-reduced-motion: reduce) {
 		.pbn { transition: none; }
 		.it, .it .ic, .plate, .dlbar .it.stk .lb { transition: none; }
+		.dlbar .it.busy .ic { animation: none; opacity: 0.55; }
 		.dlbar .it:active:not(:disabled) { transform: none; }
 	}
 </style>

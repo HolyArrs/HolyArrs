@@ -363,6 +363,8 @@
 	"mediafiles.copy.versionName": "Versijas nosaukums",
 	"mediafiles.copy.pickRules": "Izvēles noteikumi",
 	"mediafiles.copy.libraryFolder": "Bibliotēkas mape",
+	"mediafiles.sortFilter.anyFolder": "Jebkura mape",
+	"mediafiles.sortFilter.folderId": "Bibliotēkas mape {id}",
 	"mediafiles.copy.editionWish": "Vēlamais izdevums",
 	"mediafiles.copy.optional": "(neobligāti)",
 	"mediafiles.copy.editionExample": "Theatrical",
