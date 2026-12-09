@@ -400,6 +400,9 @@ var RoutePerms = map[string]webserver.Perm{
 	"POST /api/v1/titles/{id}/leftovers/match":    webserver.PermManageLibrary,
 	"POST /api/v1/titles/{id}/leftovers/unmatch":  webserver.PermManageLibrary,
 	"PUT /api/v1/titles/{id}/leftovers/{fid}":     webserver.PermManageLibrary,
+
+	"DELETE /api/v1/titles/{id}/leftovers/{fid}": webserver.PermManageLibrary,
+
 	"POST /api/v1/titles/{id}/rescan":             webserver.PermManageLibrary,
 	"GET /api/v1/rename":                          webserver.PermManageLibrary,
 	"POST /api/v1/rename":                         webserver.PermManageLibrary,

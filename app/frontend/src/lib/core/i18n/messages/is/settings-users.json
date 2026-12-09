@@ -140,5 +140,10 @@
 	"settings.users.showFolder": "Þáttamappa",
 	"settings.users.musicFolder": "Tónlistarmappa",
 	"settings.users.sameAsSettings": "Sjálfgefið",
-	"settings.users.foldersHint": "Hvar samþykktar beiðnir þessa aðila eru vistaðar. Viðkomandi sér það aldrei. Sjálfgefið notar Beiðnareglur."
+	"settings.users.foldersHint": "Hvar samþykktar beiðnir þessa aðila eru vistaðar. Viðkomandi sér það aldrei. Sjálfgefið notar Beiðnareglur.",
+	"settings.users.libraryAccess": "Aðgangur að safni",
+	"settings.users.libraryAccessHint": "Þegar slökkt er á þessu sér þessi manneskja það aldrei.",
+	"settings.users.accessMovies": "Kvikmyndir",
+	"settings.users.accessShows": "Þættir",
+	"settings.users.accessMusic": "Tónlist"
 }

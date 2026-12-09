@@ -22,6 +22,7 @@ const (
 	ListTMDB        = "tmdb_list"
 	ListTrakt       = "trakt_list"
 	ListMDBList     = "mdblist_list"
+	ListSimkl       = "simkl_list"
 	OutsideListSync = "sync_outside_lists"
 )
 
@@ -88,6 +89,10 @@ func NormalListRef(kind, ref string) (string, error) {
 		}
 		if m := traktPair.FindStringSubmatch(ref); m != nil {
 			return ref, nil
+		}
+	case ListSimkl:
+		if s := strings.ToLower(ref); simklStatus(s) {
+			return s, nil
 		}
 	case ListMDBList:
 		if m := mdblistURL.FindStringSubmatch(ref); m != nil {

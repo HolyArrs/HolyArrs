@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "Поруке додатака",
 	"requests.moment.plugin_message.body": "Додатак који сте дозволили шаље поруку.",
+	"requests.moment.daily_summary.title": "Дневни преглед",
+	"requests.moment.daily_summary.body": "Особљу: свако јутро шта је стигло и шта није успело.",
 	"requests.words.via": "{who} преко {plugin}",
 	"requests.moment.ask_waiting.title": "Нови захтев",
 	"requests.moment.ask_waiting.body": "За особље: филм, серија или извођач чека одобрење.",
@@ -633,5 +635,7 @@
 	"requests.add.mainFolder": "Иста фасцикла као главна копија",
 	"requests.add.pickInGroup": "Група складишта {group} је подешена на ручни избор: изабери једну од њених фасцикли.",
 	"requests.add.autoGoes": "Иде у {folder} ({group}).",
-	"requests.add.autoNone": "Тренутно ниједна група складишта нема фасциклу са местом."
+	"requests.add.autoNone": "Тренутно ниједна група складишта нема фасциклу са местом.",
+	"requests.lists.simkl": "Simkl листа",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "外掛訊息",
 	"requests.moment.plugin_message.body": "你允許的外掛傳送了一則訊息。",
+	"requests.moment.daily_summary.title": "每日摘要",
+	"requests.moment.daily_summary.body": "傳給管理人員：每天早上，新入庫與失敗的內容。",
 	"requests.words.via": "{who}（透過 {plugin}）",
 	"requests.moment.ask_waiting.title": "新請求",
 	"requests.moment.ask_waiting.body": "發給管理人員：有電影、影集或藝人在等待核准。",
@@ -633,5 +635,7 @@
 	"requests.add.mainFolder": "與主副本相同的資料夾",
 	"requests.add.pickInGroup": "儲存群組 {group} 設為手動：請從其資料夾中選一個。",
 	"requests.add.autoGoes": "將進入 {folder}（{group}）。",
-	"requests.add.autoNone": "目前沒有儲存群組的資料夾還有空間。"
+	"requests.add.autoNone": "目前沒有儲存群組的資料夾還有空間。",
+	"requests.lists.simkl": "Simkl 清單",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

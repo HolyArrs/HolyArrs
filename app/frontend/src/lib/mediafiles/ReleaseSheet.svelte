@@ -333,6 +333,7 @@
 							<p class="rs-facts">
 								<span>{bytes(r.size)}</span>
 								{#if r.seeders != null}<span class:low={r.seeders < 5}>{t('mediafiles.release.seeders', { n: r.seeders })}</span>{/if}
+								{#if r.freeleech}<span class="rs-free" data-testid="release-freeleech">{t('mediafiles.release.freeleech')}</span>{/if}
 								{#if r.protocol === 'torrent' && r.id > 0}<button type="button" class="rs-filesbtn" aria-expanded={filesId === r.id} aria-controls={filesId === r.id ? `rs-files-${r.id}` : undefined} onclick={() => toggleFiles(r)} data-testid="release-files">{fileCount(r) ? tn('mediafiles.unit.file', fileCount(r)) : t('mediafiles.releaseSheet.files')}<Icon name={filesId === r.id ? 'chevronUp' : 'chevronDown'} size={12} /></button>{:else if fileCount(r)}<span>{tn('mediafiles.unit.file', fileCount(r))}</span>{/if}
 								<span>{r.source_name}</span>
 								<span>{r.protocol === 'usenet' ? 'Usenet' : 'Torrent'}</span>
@@ -431,6 +432,7 @@
 	@media (pointer: coarse) { .rs-x { width: 44px; height: 44px; } .rs-choose, .rs-sort select, .rs-q { height: 44px; } .rs-chips button { height: 40px; } }
 	.rs-facts { display: flex; flex-wrap: wrap; gap: 4px 12px; color: var(--text-muted); font: 500 12.5px/1.2 var(--font-ui); }
 	.rs-facts .low { color: var(--wait-text); }
+	.rs-facts .rs-free { color: var(--ok-text); font-weight: 700; }
 	.rs-filesbtn { display: inline-flex; align-items: center; gap: 3px; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
 	.rs-filesbtn:hover { color: var(--text); text-decoration: underline; }
 	.rs-filesbtn:focus-visible { outline: 2px solid var(--focus, var(--text)); outline-offset: 2px; border-radius: 4px; }

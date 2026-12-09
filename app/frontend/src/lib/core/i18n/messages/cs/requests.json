@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "Zprávy pluginů",
 	"requests.moment.plugin_message.body": "Plugin, který jste povolili, pošle zprávu.",
+	"requests.moment.daily_summary.title": "Denní souhrn",
+	"requests.moment.daily_summary.body": "Správcům: každé ráno, co přibylo a co selhalo.",
 	"requests.words.via": "{who} přes {plugin}",
 	"requests.moment.ask_waiting.title": "Nová žádost",
 	"requests.moment.ask_waiting.body": "Pro personál: film, seriál nebo interpret čeká na schválení.",
@@ -633,5 +635,7 @@
 	"requests.add.mainFolder": "Stejná složka jako hlavní kopie",
 	"requests.add.pickInGroup": "Skupina úložišť {group} je nastavená na ruční výběr: vyberte jednu z jejích složek.",
 	"requests.add.autoGoes": "Půjde do {folder} ({group}).",
-	"requests.add.autoNone": "Žádná skupina úložišť teď nemá složku s místem."
+	"requests.add.autoNone": "Žádná skupina úložišť teď nemá složku s místem.",
+	"requests.lists.simkl": "Seznam Simkl",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

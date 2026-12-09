@@ -30,6 +30,8 @@ func ReadNaming(ctx context.Context, db database.Lister) (NamingSettings, error)
 			s.GroupByGenre = v == "true"
 		case "group_by_letter":
 			s.GroupByLetter = v == "true"
+		case "letter_keep_articles":
+			s.LetterKeepArticles = v == "true"
 		case "show_group_by_letter":
 			s.ShowGroupByLetter = v == "true"
 		case "colon":
@@ -158,7 +160,7 @@ func PutNamingSettings(ctx context.Context, st *database.Store, s NamingSettings
 		now := time.Now()
 		for k, v := range map[string]string{"file_pattern": s.FilePattern, "folder_pattern": s.FolderPattern, "colon": s.Colon,
 			"illegal": s.Illegal, "rename_on_import": fmt.Sprint(s.RenameOnImport), "group_by_genre": fmt.Sprint(s.GroupByGenre),
-			"group_by_letter": fmt.Sprint(s.GroupByLetter), "show_group_by_letter": fmt.Sprint(s.ShowGroupByLetter),
+			"group_by_letter": fmt.Sprint(s.GroupByLetter), "show_group_by_letter": fmt.Sprint(s.ShowGroupByLetter), "letter_keep_articles": fmt.Sprint(s.LetterKeepArticles),
 			"show_colon": s.ShowColon, "show_illegal": s.ShowIllegal, "show_rename_on_import": fmt.Sprint(s.ShowRenameOnImport),
 			"music_colon": s.MusicColon, "music_illegal": s.MusicIllegal, "music_rename_on_import": fmt.Sprint(s.MusicRenameOnImport),
 			"adopt_scan_limit": strconv.Itoa(s.AdoptScanLimit), "music_adopt_scan_limit": strconv.Itoa(s.MusicAdoptScanLimit), "show_folder_pattern": s.ShowFolderPattern, "season_folders": fmt.Sprint(s.SeasonFolders),

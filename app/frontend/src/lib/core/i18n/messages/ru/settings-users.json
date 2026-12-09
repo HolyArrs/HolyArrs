@@ -140,5 +140,10 @@
 	"settings.users.showFolder": "Папка сериалов",
 	"settings.users.musicFolder": "Папка музыки",
 	"settings.users.sameAsSettings": "По умолчанию",
-	"settings.users.foldersHint": "Куда сохраняются одобренные запросы этого человека. Он этого никогда не видит. По умолчанию действуют правила запросов."
+	"settings.users.foldersHint": "Куда сохраняются одобренные запросы этого человека. Он этого никогда не видит. По умолчанию действуют правила запросов.",
+	"settings.users.libraryAccess": "Доступ к библиотеке",
+	"settings.users.libraryAccessHint": "Если выключено, этот человек никогда этого не увидит.",
+	"settings.users.accessMovies": "Фильмы",
+	"settings.users.accessShows": "Сериалы",
+	"settings.users.accessMusic": "Музыка"
 }

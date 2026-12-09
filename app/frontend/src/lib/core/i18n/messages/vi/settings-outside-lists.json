@@ -95,5 +95,11 @@
 	"settings.outsideLists.traktSignOut": "Đăng xuất khỏi Trakt",
 	"settings.outsideLists.traktSignedIn": "Đã đăng nhập Trakt",
 	"settings.outsideLists.traktSignedOut": "Đã đăng xuất khỏi Trakt",
-	"settings.outsideLists.traktClientSecretLabel": "Client secret (chỉ khi ứng dụng Trakt của bạn có)"
+	"settings.outsideLists.traktClientSecretLabel": "Client secret (chỉ khi ứng dụng Trakt của bạn có)",
+	"settings.outsideLists.traktOwnerOnly": "Ở đây chỉ chủ sở hữu đăng nhập Trakt. Hãy đăng nhập Trakt của bạn trong <a>Tài khoản của tôi</a>.",
+	"settings.outsideLists.simklKey": "Khóa Simkl",
+	"settings.outsideLists.simklKeySaved": "Đã lưu khóa Simkl",
+	"settings.outsideLists.simklInfo": "Danh sách Simkl cần Client ID của một ứng dụng Simkl bạn tạo trên simkl.com. Nó được lưu mã hóa và không bao giờ hiển thị đầy đủ lại.",
+	"settings.outsideLists.pasteSimklKey": "Dán khóa API Simkl của bạn",
+	"settings.outsideLists.replaceSimklKey": "Thay khóa Simkl"
 }

@@ -91,6 +91,7 @@
 		set('resolution', filter.resolution ? String(filter.resolution) : null);
 		set('subs', filter.subs ? 'missing' : null);
 		set('watched', filter.watched ? 'anyone' : null);
+		set('copies', filter.copies ? '1' : null);
 		set('q', q || null);
 		const d = defaultSort(kind === 'all' ? 'all' : kind);
 		set('sort', sort.key === d.key ? null : sort.key);
@@ -835,6 +836,7 @@
 			{#if filter.resolution}<Chip label={resolutionLabel(filter.resolution)} selected onclick={() => setFilter({ resolution: 0 })} onremove={() => setFilter({ resolution: 0 })} />{/if}
 			{#if filter.subs}<Chip label={tr('library.page.missingSubs')} selected onclick={() => setFilter({ subs: false })} onremove={() => setFilter({ subs: false })} />{/if}
 			{#if filter.watched}<Chip label={tr('mediafiles.watched.byAnyone')} selected onclick={() => setFilter({ watched: false })} onremove={() => setFilter({ watched: false })} />{/if}
+			{#if filter.copies}<Chip label={tr('mediafiles.copies.moreThanOne')} selected onclick={() => setFilter({ copies: false })} onremove={() => setFilter({ copies: false })} />{/if}
 			{#if q}<Chip label={tr('library.page.searchChip', { q })} selected onclick={clearSearch} onremove={clearSearch} />{/if}
 			{#if grouped}<Chip label={tr('library.page.grouped')} selected onclick={() => { groupSets = false; syncUrl(); }} onremove={() => { groupSets = false; syncUrl(); }} />{/if}
 			{#if grouped && missingMode !== 'off'}<Chip label={tr(missingMode === 'only' ? 'mediafiles.sortFilter.onlyMissing' : 'mediafiles.sortFilter.showMissing')} selected onclick={() => { missingMode = 'off'; syncUrl(); }} onremove={() => { missingMode = 'off'; syncUrl(); }} />{/if}

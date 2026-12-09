@@ -100,7 +100,7 @@ export interface AskSettings {
 export interface OutsideList {
 	id: number;
 	name: string;
-	kind: 'tmdb_list' | 'trakt_list' | 'mdblist_list';
+	kind: 'tmdb_list' | 'trakt_list' | 'mdblist_list' | 'simkl_list';
 	/** What the list adds: movie or show. */
 	title_kind: 'movie' | 'show';
 	ref: string;

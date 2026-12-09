@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "プラグインのメッセージ",
 	"requests.moment.plugin_message.body": "許可したプラグインがメッセージを送ります。",
+	"requests.moment.daily_summary.title": "毎日のまとめ",
+	"requests.moment.daily_summary.body": "スタッフ向け：毎朝、追加されたものと失敗したもの。",
 	"requests.words.via": "{who}（{plugin} 経由）",
 	"requests.moment.ask_waiting.title": "新しいリクエスト",
 	"requests.moment.ask_waiting.body": "スタッフ向け: 映画、番組、アーティストが承認待ちです。",
@@ -633,5 +635,7 @@
 	"requests.add.mainFolder": "メインのコピーと同じフォルダー",
 	"requests.add.pickInGroup": "ストレージグループ {group} は手動選択です。そのフォルダーから 1 つ選んでください。",
 	"requests.add.autoGoes": "{folder} に入ります（{group}）。",
-	"requests.add.autoNone": "今は空きのあるフォルダーを持つストレージグループがありません。"
+	"requests.add.autoNone": "今は空きのあるフォルダーを持つストレージグループがありません。",
+	"requests.lists.simkl": "Simkl リスト",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

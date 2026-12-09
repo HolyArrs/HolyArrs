@@ -115,6 +115,34 @@ func (h *OrganiseHandlers) dismissLeftover(w http.ResponseWriter, r *http.Reques
 	webserver.WriteJSON(w, http.StatusOK, map[string]any{"file_id": fid, "dismissed": body.Dismissed})
 }
 
+// deleteLeftover deletes one leftover copy of a title: it goes to the
+// holding folder, where Recently deleted can restore it.
+func (h *OrganiseHandlers) deleteLeftover(w http.ResponseWriter, r *http.Request) {
+	t, ok := h.TitleID(w, r)
+	if !ok {
+		return
+	}
+	fid, err := strconv.ParseInt(r.PathValue("fid"), 10, 64)
+	if err != nil || fid <= 0 {
+		webserver.Fail(w, http.StatusNotFound, "not found")
+		return
+	}
+	p, err := h.Lib.RemoveLeftover(r.Context(), t.ID, fid, webserver.ActorOr(r, database.Actor{Kind: "user", ID: 1}))
+	var kept ErrFileKept
+	switch {
+	case errors.Is(err, ErrNoSuchFile):
+		webserver.Fail(w, http.StatusNotFound, "no such file in this title")
+	case errors.As(err, &kept), errors.Is(err, ErrProtectedFile):
+		webserver.WriteJSON(w, http.StatusConflict, map[string]any{"error": err.Error(), "plan": p})
+	case errors.Is(err, ErrAlreadyRemoved):
+		webserver.Fail(w, http.StatusConflict, err.Error())
+	case err != nil:
+		webserver.Internal(w, "api", err)
+	default:
+		webserver.WriteJSON(w, http.StatusOK, p)
+	}
+}
+
 // rescanTitle queues one Job that refreshes the title's episode list and
 // looks at its folder again; GET /api/v1/jobs/{id} gives the counts.
 func (h *OrganiseHandlers) rescanTitle(w http.ResponseWriter, r *http.Request) {

@@ -33,7 +33,7 @@ func (h *Handlers) LoadedDetails(kind, id string) *metadata.Details {
 // KidLimited counts one TMDB search, lookup or details page of a Kid
 // against the Explore minute limit; true when it answered 429.
 func (h *Handlers) KidLimited(w http.ResponseWriter, r *http.Request) bool {
-	if h.KidMax(r) == "" || h.Cache.Allow(h.UserID(r), time.Now()) {
+	if h.KidMax(r).Max == "" || h.Cache.Allow(h.UserID(r), time.Now()) {
 		return false
 	}
 	w.Header().Set("Retry-After", "60")
@@ -45,7 +45,7 @@ func (h *Handlers) KidLimited(w http.ResponseWriter, r *http.Request) bool {
 // sign-in, and a Kid's is never reused without asking again. Others get
 // cache ("" for none).
 func (h *Handlers) Caching(w http.ResponseWriter, r *http.Request, cache string) {
-	webserver.CacheHeaders(w, cache, h.KidMax(r) != "")
+	webserver.CacheHeaders(w, cache, h.KidMax(r).Limited())
 }
 
 // KindsOn are the asked kinds whose part is on.
@@ -328,12 +328,16 @@ func (h *Handlers) metadataDetails(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	max := h.KidMax(r)
-	if max != "" {
+	if max.Hides(kind) {
+		webserver.Fail(w, http.StatusNotFound, "not found")
+		return
+	}
+	if max.Limited() {
 		rating, inLibrary := h.LibraryRating(r.Context(), kind, id)
 		if !inLibrary {
 			rating = e.Details.Rating
 		}
-		if !metadata.RatingAllows(max, kind, rating) {
+		if !max.Allows(kind, rating) {
 			webserver.Fail(w, http.StatusForbidden, metadata.AboveLimit)
 			return
 		}
@@ -516,12 +520,16 @@ func (h *Handlers) metadataMoreFrom(w http.ResponseWriter, r *http.Request) {
 		h.Cache.Put(key, e)
 	}
 	max := h.KidMax(r)
-	if max != "" {
+	if max.Hides(kind) {
+		webserver.Fail(w, http.StatusNotFound, "not found")
+		return
+	}
+	if max.Limited() {
 		rating, inLibrary := h.LibraryRating(r.Context(), kind, id)
 		if !inLibrary {
 			rating = e.Details.Rating
 		}
-		if !metadata.RatingAllows(max, kind, rating) {
+		if !max.Allows(kind, rating) {
 			webserver.Fail(w, http.StatusForbidden, metadata.AboveLimit)
 			return
 		}
@@ -569,7 +577,7 @@ func (h *Handlers) metadataSeason(w http.ResponseWriter, r *http.Request) {
 		webserver.Fail(w, http.StatusNotImplemented, "Explore is not available here")
 		return
 	}
-	if max := h.KidMax(r); max != "" {
+	if max := h.KidMax(r); max.Limited() {
 		rating, inLibrary := h.LibraryRating(r.Context(), "show", id)
 		if !inLibrary {
 			d, ok := metadata.DiscovererFor(r.Context(), h.Metadata)
@@ -590,7 +598,7 @@ func (h *Handlers) metadataSeason(w http.ResponseWriter, r *http.Request) {
 			}
 			rating = e.Details.Rating
 		}
-		if !metadata.RatingAllows(max, "show", rating) {
+		if !max.Allows("show", rating) {
 			webserver.Fail(w, http.StatusForbidden, metadata.AboveLimit)
 			return
 		}

@@ -1,6 +1,6 @@
 import { type MenuItem } from '#lib/ui/Menu.svelte';
 import { ShowVersions } from '#lib/shows/index.ts';
-import { airedEpisodes, leftInDownloader, qualityBadges } from '#lib/mediafiles/index.ts';
+import { airedEpisodes, keepWords, leftInDownloader, qualityBadges } from '#lib/mediafiles/index.ts';
 import { MovieVersions } from '#lib/movies/index.ts';
 import { replaceState } from '$app/navigation';
 import { page } from '$app/state';
@@ -51,8 +51,19 @@ export function createOwnedTitle() {
 		let ownTab = $state<'overview' | 'library'>(askedTab === 'episodes' || askedTab === 'library' ? 'library' : askedTab === 'overview' ? 'overview' : otherDefault());
 		// Opened on the Library tab by that choice (no tab in the address): the page scrolls to it as a Library link does.
 		const landOnOpen = askedTab === null && ownTab === 'library';
-		// Keeps the open tab in the address, so reload and Back land on the same tab.
+		// A question to ask before leaving the Library tab (the show switch's remembered partly kept
+		// selection); it answers whether to go.
+		let leaveLibrary: (() => Promise<boolean>) | null = null;
+		function guardTab(fn: (() => Promise<boolean>) | null) {
+			leaveLibrary = fn;
+		}
 		function setTab(v: typeof ownTab) {
+			const ask = ownTab === 'library' && v !== 'library' ? leaveLibrary : null;
+			if (ask) return void ask().then((go) => go && showTab(v));
+			showTab(v);
+		}
+		// Keeps the open tab in the address, so reload and Back land on the same tab.
+		function showTab(v: typeof ownTab) {
 			ownTab = v;
 			const url = new URL(location.href);
 			if (v === otherDefault()) url.searchParams.delete('tab');
@@ -120,7 +131,7 @@ export function createOwnedTitle() {
 			}
 		}
 		// Every manager tool, grouped; all of them open on this page (sheets, or the Library tab).
-		type OwnTool = { label: string; icon: 'search' | 'list' | 'copy' | 'plus' | 'tools' | 'check' | 'refresh' | 'clock' | 'trash'; href?: string; run?: () => void; busy?: boolean; danger?: boolean };
+		type OwnTool = { label: string; icon: 'search' | 'list' | 'copy' | 'plus' | 'tools' | 'check' | 'refresh' | 'clock' | 'trash'; href?: string; run?: () => void; busy?: boolean; danger?: boolean; sub?: string };
 		const ownTools = $derived.by((): { group: string; items: OwnTool[] }[] => {
 			const o = owned;
 			if (!o) return [];
@@ -135,7 +146,7 @@ export function createOwnedTitle() {
 					{ label: t('discover.titleOwned.settings'), icon: 'tools', run: () => setTab('library') }
 				] },
 				{ group: t('discover.titleOwned.groupKeep'), items: [
-					{ label: o.keep_up_to_date ? t('discover.titleOwned.stopKeeping') : t('discover.titleOwned.keepUpToDate'), icon: 'check', run: () => ownRun('keep'), busy: busyAction === 'keep' },
+					{ label: o.keep_up_to_date ? t('discover.titleOwned.stopKeeping') : t('discover.titleOwned.keepUpToDate'), icon: 'check', run: () => ownRun('keep'), busy: busyAction === 'keep', sub: keepWords(o) },
 					{ label: t('discover.titleOwned.refreshDetails'), icon: 'refresh', run: () => ownRun('refresh'), busy: busyAction === 'refresh' },
 					{ label: t('discover.titleOwned.allHistory'), icon: 'clock', href: to(`/downloads/history?title=${o.id}`) },
 					{ label: o.kind === 'show' ? t('discover.titleOwned.deleteShow') : t('discover.titleOwned.deleteMovie'), icon: 'trash', run: () => (deleteOpen = true), danger: true }
@@ -178,7 +189,7 @@ export function createOwnedTitle() {
 				offs.forEach((off) => off());
 			};
 		});
-		const ownMenu = $derived<MenuItem[]>(ownTools.flatMap((g, i) => [...(i ? [{ kind: 'separator' as const }] : []), ...g.items.map((t) => ({ label: t.label, icon: t.icon, href: t.href, onselect: t.run, destructive: t.danger, disabled: t.busy }))]));
+		const ownMenu = $derived<MenuItem[]>(ownTools.flatMap((g, i) => [...(i ? [{ kind: 'separator' as const }] : []), ...g.items.map((t) => ({ label: t.label, icon: t.icon, href: t.href, onselect: t.run, destructive: t.danger, disabled: t.busy, sub: t.sub }))]));
 		// Report a problem: anyone, on a title with files in the Library; members get it as their only More item.
 		let reportOpen = $state(false);
 		const mayReport = $derived(!!owned && (ownFiles.length > 0 || (owned.show?.in_library ?? 0) > 0));
@@ -292,6 +303,7 @@ export function createOwnedTitle() {
 		},
 		loadOwned,
 		setTab,
+		guardTab,
 		openPick,
 		ownRun,
 		addVersion

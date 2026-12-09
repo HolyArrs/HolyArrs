@@ -50,6 +50,9 @@ func (s *Searcher) askAll(ctx context.Context, r *jobs.Run, q Query, hand, tv bo
 		note = folderTagsNote
 	}
 	for i, src := range srcs {
+		if !q.pass.takes(src) {
+			continue
+		}
 		has := strings.Join(src.Tags, ", ")
 		if !cp.takes(src.Tags, ruleTags) {
 			skipped = append(skipped, skippedSource{ID: src.ID, Name: src.Name, Why: tagsWhy + has + ") are not on this title"})

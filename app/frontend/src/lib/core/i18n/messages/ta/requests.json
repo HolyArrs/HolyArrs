@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "செருகுநிரல் செய்திகள்",
 	"requests.moment.plugin_message.body": "நீங்கள் அனுமதித்த செருகுநிரல் ஒரு செய்தியை அனுப்புகிறது.",
+	"requests.moment.daily_summary.title": "தினசரி சுருக்கம்",
+	"requests.moment.daily_summary.body": "பணியாளர்களுக்கு: தினமும் காலை, வந்தவை மற்றும் தோல்வியடைந்தவை.",
 	"requests.words.via": "{plugin} வழியாக {who}",
 	"requests.moment.ask_waiting.title": "புதிய கோரிக்கை",
 	"requests.moment.ask_waiting.body": "பணியாளர்களுக்கு: ஒரு திரைப்படம், தொடர் அல்லது கலைஞர் அங்கீகாரத்துக்குக் காத்திருக்கிறது.",
@@ -633,5 +635,7 @@
 	"requests.add.mainFolder": "முதன்மை நகலின் அதே கோப்புறை",
 	"requests.add.pickInGroup": "சேமிப்புக் குழு {group} கைமுறைத் தேர்வில் உள்ளது: அதன் கோப்புறைகளில் ஒன்றைத் தேர்ந்தெடுக்கவும்.",
 	"requests.add.autoGoes": "{folder} க்குச் செல்லும் ({group}).",
-	"requests.add.autoNone": "இப்போது எந்தச் சேமிப்புக் குழுவிலும் இடமுள்ள கோப்புறை இல்லை."
+	"requests.add.autoNone": "இப்போது எந்தச் சேமிப்புக் குழுவிலும் இடமுள்ள கோப்புறை இல்லை.",
+	"requests.lists.simkl": "Simkl பட்டியல்",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

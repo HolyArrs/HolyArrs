@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "Mesej pemalam",
 	"requests.moment.plugin_message.body": "Pemalam yang anda benarkan menghantar mesej.",
+	"requests.moment.daily_summary.title": "Ringkasan harian",
+	"requests.moment.daily_summary.body": "Kepada kakitangan: setiap pagi, apa yang masuk dan apa yang gagal.",
 	"requests.words.via": "{who} melalui {plugin}",
 	"requests.moment.ask_waiting.title": "Permintaan baharu",
 	"requests.moment.ask_waiting.body": "Kepada kakitangan: sebuah filem, siri atau artis menunggu kelulusan.",
@@ -633,5 +635,7 @@
 	"requests.add.mainFolder": "Folder yang sama dengan salinan utama",
 	"requests.add.pickInGroup": "Kumpulan storan {group} ditetapkan kepada Manual: pilih salah satu foldernya.",
 	"requests.add.autoGoes": "Masuk ke {folder} ({group}).",
-	"requests.add.autoNone": "Buat masa ini tiada kumpulan storan yang mempunyai folder dengan ruang."
+	"requests.add.autoNone": "Buat masa ini tiada kumpulan storan yang mempunyai folder dengan ruang.",
+	"requests.lists.simkl": "Senarai Simkl",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

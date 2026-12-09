@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "Poruke dodataka",
 	"requests.moment.plugin_message.body": "Dodatak koji si dopustio šalje poruku.",
+	"requests.moment.daily_summary.title": "Dnevni sažetak",
+	"requests.moment.daily_summary.body": "Osoblju: svako jutro šta je stiglo i šta nije uspjelo.",
 	"requests.words.via": "{who} preko {plugin}",
 	"requests.moment.ask_waiting.title": "Novi zahtjev",
 	"requests.moment.ask_waiting.body": "Osoblju: film, serija ili izvođač čeka odobrenje.",
@@ -633,5 +635,7 @@
 	"requests.add.mainFolder": "Isti folder kao glavna kopija",
 	"requests.add.pickInGroup": "Grupa pohrane {group} postavljena je na ručni odabir: odaberi jedan od njenih foldera.",
 	"requests.add.autoGoes": "Ide u {folder} ({group}).",
-	"requests.add.autoNone": "Trenutno nijedna grupa pohrane nema folder s mjestom."
+	"requests.add.autoNone": "Trenutno nijedna grupa pohrane nema folder s mjestom.",
+	"requests.lists.simkl": "Simkl lista",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

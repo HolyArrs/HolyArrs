@@ -1,7 +1,7 @@
 // Library table: column layout, sorting, filtering and saved views.
 import type { ShowInfo, TitleView } from '../core/types.ts';
 import { filters, filterStatuses, matches, ofKind, type Filter, type Kind } from './library.ts';
-import { libraryState } from './library-state.ts';
+import { airedEpisodes, keepLook, libraryState } from './library-state.ts';
 import { shownScore } from '../core/rating.ts';
 import { t as tr } from '../core/i18n/i18n.svelte.ts';
 
@@ -9,7 +9,7 @@ export type LibKind = 'movie' | 'show' | 'artist';
 
 export type ColumnId =
 	| 'status' | 'network' | 'rules' | 'next' | 'last' | 'seasons' | 'episodes' | 'added' | 'year' | 'size' | 'genres' | 'rating' | 'score' | 'path'
-	| 'release' | 'runtime' | 'series' | 'albums' | 'tracks' | 'latest' | 'requested' | 'quality' | 'kept' | 'showstate' | 'activity' | 'codec' | 'audio';
+	| 'release' | 'runtime' | 'series' | 'albums' | 'tracks' | 'latest' | 'requested' | 'quality' | 'showstate' | 'activity' | 'codec' | 'audio';
 
 export interface Column {
 	id: ColumnId;
@@ -49,6 +49,8 @@ export interface FilterState {
 	subs: boolean;
 	// Only titles anybody watched on a media server (owner and admins); ignored until that list is known.
 	watched: boolean;
+	// Only titles with more than one copy: extra copies found on disk, or files in several Versions.
+	copies: boolean;
 }
 
 export interface FilterContext {
@@ -71,6 +73,7 @@ export interface FilterCounts {
 	resolutions: Map<number, number>;
 	subs: number;
 	watched: number;
+	copies: number;
 }
 
 export interface SavedFilter {
@@ -93,7 +96,7 @@ export const columnSort: Partial<Record<ColumnId, SortKey>> = {
 	release: 'release', runtime: 'runtime', network: 'network', rules: 'rules', latest: 'next', score: 'score'
 };
 
-export const noFilter: FilterState = { status: 'all', kept: 'any', asker: 'anyone', series: 0, folder: 0, codec: '', resolution: 0, subs: false, watched: false };
+export const noFilter: FilterState = { status: 'all', kept: 'any', asker: 'anyone', series: 0, folder: 0, codec: '', resolution: 0, subs: false, watched: false, copies: false };
 
 // The label is the column's words in the current language at the time the columns are built.
 const col = (id: ColumnId, width: string, on: boolean, numeric = false): Column => ({ id, label: tr(`mediafiles.col.${id}`), width, on, numeric });
@@ -103,10 +106,10 @@ const time = (s?: string) => (s ? Date.parse(s) || 0 : 0);
 export function columnsFor(kind: LibKind): Column[] {
 	if (kind === 'show')
 		return [
-			col('status', '200px', true),
+			col('status', '150px', true),
+			col('rules', '120px', true),
 			col('episodes', '150px', true),
 			col('next', '118px', true, true),
-			col('rules', '120px', true),
 			col('size', '84px', true, true),
 			col('added', '104px', true, true),
 			col('network', '120px', false),
@@ -118,29 +121,27 @@ export function columnsFor(kind: LibKind): Column[] {
 			col('score', '84px', false, true),
 			col('requested', '130px', false),
 			col('quality', '130px', false),
-			col('kept', '72px', false),
 			col('showstate', '100px', false),
 			col('activity', '110px', false, true),
 			col('path', 'minmax(160px, 1fr)', false)
 		];
 	if (kind === 'artist')
 		return [
-			col('status', '200px', true),
+			col('status', '150px', true),
+			col('rules', '120px', true),
 			col('tracks', '150px', true),
 			col('latest', '118px', true, true),
 			col('size', '84px', true, true),
 			col('added', '104px', true, true),
-			col('rules', '120px', true),
 			col('albums', '84px', false, true),
 			col('requested', '130px', false),
-			col('kept', '72px', false),
 			col('activity', '110px', false, true),
 			col('path', 'minmax(160px, 1fr)', false)
 		];
 	return [
-		col('status', '200px', true),
-		col('release', '176px', true),
+		col('status', '150px', true),
 		col('rules', '120px', true),
+		col('release', '176px', true),
 		col('size', '84px', true, true),
 		col('added', '104px', true, true),
 		col('year', '64px', true, true),
@@ -153,7 +154,6 @@ export function columnsFor(kind: LibKind): Column[] {
 		col('quality', '130px', false),
 		col('codec', '84px', false),
 		col('audio', '150px', false),
-		col('kept', '72px', false),
 		col('activity', '110px', false, true),
 		col('path', 'minmax(160px, 1fr)', false)
 	];
@@ -242,10 +242,10 @@ export function sortName(name: string): string {
 }
 
 // A show's aired episodes, one rule for every count: specials only when kept up to date (as the episodes in the Library count them), and an episode whose air time has not passed is not aired yet.
-export function airedEpisodes(s: ShowInfo): number {
-	if (!s.seasons?.length) return Math.max(0, s.episodes - s.not_out_yet);
-	return s.seasons.reduce((n, x) => n + (x.number > 0 || x.keep_up_to_date ? x.aired : 0), 0);
-}
+export { airedEpisodes };
+
+// a show is kept when anything in it is ticked (keepLook), whatever its switch says.
+const isKept = (t: TitleView) => (t.kind === 'show' ? keepLook(t) !== 'off' : t.keep_up_to_date);
 
 // Episodes and tracks not out yet do not count against completeness.
 export function progressOf(t: TitleView): { have: number; total: number } {
@@ -299,7 +299,7 @@ export function passes(t: TitleView, f: FilterState, ctx: FilterContext, skip?: 
 }
 
 function passesOtherFilters(t: TitleView, f: FilterState, ctx: FilterContext, skip?: keyof FilterState): boolean {
-	if (skip !== 'kept' && f.kept !== 'any' && (f.kept === 'later' ? !forLater(t) : t.keep_up_to_date !== (f.kept === 'on'))) return false;
+	if (skip !== 'kept' && f.kept !== 'any' && (f.kept === 'later' ? !forLater(t) : isKept(t) !== (f.kept === 'on'))) return false;
 	if (skip !== 'asker' && f.asker !== 'anyone') {
 		const id = f.asker === 'me' ? ctx.me : Number(f.asker);
 		if (id === undefined || !ctx.askers(t).includes(id)) return false;
@@ -310,7 +310,15 @@ function passesOtherFilters(t: TitleView, f: FilterState, ctx: FilterContext, sk
 	if (skip !== 'resolution' && f.resolution && !titleResolutions(t).has(f.resolution)) return false;
 	if (skip !== 'subs' && f.subs && !ctx.subsMissing?.(t)) return false;
 	if (skip !== 'watched' && f.watched && ctx.watchedAnyone && !ctx.watchedAnyone(t)) return false;
+	if (skip !== 'copies' && f.copies && !moreThanOneCopy(t)) return false;
 	return true;
+}
+
+// A title has more than one copy with extra copies found on disk, or files in more than one Version.
+export function moreThanOneCopy(t: TitleView): boolean {
+	if ((t.extra_copies ?? 0) > 0) return true;
+	const withFile = new Set((t.slots ?? []).filter((s) => s.file && s.file.State === 'present').map((s) => s.version_id));
+	return withFile.size > 1;
 }
 
 // A movie with several copies, or a show with episodes at several resolutions, appears once in each resolution it has on disk.
@@ -349,7 +357,8 @@ export function filterCounts(ts: TitleView[], f: FilterState, ctx: FilterContext
 		codecs: new Map(),
 		resolutions: new Map(),
 		subs: 0,
-		watched: 0
+		watched: 0,
+		copies: 0
 	};
 	for (const t of ts) {
 		const status = filterStatuses(t, inFolder(t, f.folder));
@@ -361,7 +370,7 @@ export function filterCounts(ts: TitleView[], f: FilterState, ctx: FilterContext
 		if (!status[f.status]) continue;
 		if (passesOtherFilters(t, f, ctx, 'kept')) {
 			out.kept.any++;
-			out.kept[t.keep_up_to_date ? 'on' : 'off']++;
+			out.kept[isKept(t) ? 'on' : 'off']++;
 			if (forLater(t)) out.kept.later++;
 		}
 		if (passesOtherFilters(t, f, ctx, 'asker')) for (const id of new Set(ctx.askers(t))) out.askers.set(id, (out.askers.get(id) ?? 0) + 1);
@@ -373,16 +382,17 @@ export function filterCounts(ts: TitleView[], f: FilterState, ctx: FilterContext
 		if (passesOtherFilters(t, f, ctx, 'resolution')) for (const n of titleResolutions(t)) out.resolutions.set(n, (out.resolutions.get(n) ?? 0) + 1);
 		if (passesOtherFilters(t, f, ctx, 'subs') && ctx.subsMissing?.(t)) out.subs++;
 		if (passesOtherFilters(t, f, ctx, 'watched') && ctx.watchedAnyone?.(t)) out.watched++;
+		if (passesOtherFilters(t, f, ctx, 'copies') && moreThanOneCopy(t)) out.copies++;
 	}
 	return out;
 }
 
 // Whether two filters pick the same titles: marks the saved filter that is on.
 export const sameFilter = (a: FilterState, b: FilterState): boolean =>
-	a.status === b.status && a.kept === b.kept && a.asker === b.asker && a.series === b.series && (a.folder ?? 0) === (b.folder ?? 0) && (a.codec ?? '') === (b.codec ?? '') && (a.resolution ?? 0) === (b.resolution ?? 0) && !!a.subs === !!b.subs && !!a.watched === !!b.watched;
+	a.status === b.status && a.kept === b.kept && a.asker === b.asker && a.series === b.series && (a.folder ?? 0) === (b.folder ?? 0) && (a.codec ?? '') === (b.codec ?? '') && (a.resolution ?? 0) === (b.resolution ?? 0) && !!a.subs === !!b.subs && !!a.watched === !!b.watched && !!a.copies === !!b.copies;
 
 export function activeCount(f: FilterState): number {
-	return Number(f.status !== 'all') + Number(f.kept !== 'any') + Number(f.asker !== 'anyone') + Number(!!f.series) + Number(!!f.codec) + Number(!!f.resolution) + Number(!!f.subs) + Number(!!f.watched) + Number(!!f.folder);
+	return Number(f.status !== 'all') + Number(f.kept !== 'any') + Number(f.asker !== 'anyone') + Number(!!f.series) + Number(!!f.codec) + Number(!!f.resolution) + Number(!!f.subs) + Number(!!f.watched) + Number(!!f.copies) + Number(!!f.folder);
 }
 
 export function savedKey(member: number | undefined, kind: string): string {

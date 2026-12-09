@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "Eklenti mesajları",
 	"requests.moment.plugin_message.body": "İzin verdiğin bir eklenti mesaj gönderir.",
+	"requests.moment.daily_summary.title": "Günlük özet",
+	"requests.moment.daily_summary.body": "Ekibe: her sabah neyin geldiği ve neyin başarısız olduğu.",
 	"requests.words.via": "{who} ({plugin} üzerinden)",
 	"requests.moment.ask_waiting.title": "Yeni istek",
 	"requests.moment.ask_waiting.body": "Ekibe: bir film, dizi ya da sanatçı onay bekliyor.",
@@ -633,5 +635,7 @@
 	"requests.add.mainFolder": "Ana kopyayla aynı klasör",
 	"requests.add.pickInGroup": "{group} depolama grubu Elle olarak ayarlı: klasörlerinden birini seçin.",
 	"requests.add.autoGoes": "{folder} klasörüne gider ({group}).",
-	"requests.add.autoNone": "Şu anda hiçbir depolama grubunda yeri olan klasör yok."
+	"requests.add.autoNone": "Şu anda hiçbir depolama grubunda yeri olan klasör yok.",
+	"requests.lists.simkl": "Simkl listesi",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

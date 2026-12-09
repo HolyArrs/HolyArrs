@@ -162,6 +162,8 @@ export interface AdoptResult {
 	title_id?: number;
 	file?: string;
 	error?: string;
+	/** The folder's videos were recorded as extra copies of a title already in the Library. */
+	extra_copies?: boolean;
 	episodes?: number;
 	unknown?: string[];
 }
@@ -206,6 +208,8 @@ export interface NamingSettings {
 	group_by_letter?: boolean;
 	/** Show folders go in a folder of their first letter: O/The Office (2005)/ (off by default). */
 	show_group_by_letter?: boolean;
+	/** Letter folders use the name as written (T/The Matrix), not the sort title (M/The Matrix). */
+	letter_keep_articles?: boolean;
 	// Shows and music keep their own rename, colon and character rules.
 	show_rename_on_import?: boolean;
 	show_colon?: string;
@@ -283,7 +287,7 @@ export interface DeleteScope {
 	label?: string;
 }
 
-export const musicWords = ['artist', 'artist_sort', 'album', 'album_type', 'disc', 'track', 'track_title', 'track_artist', 'format'];
+export const musicWords = ['artist', 'artist_sort', 'album', 'album_type', 'disc', 'track', 'track_title', 'track_artist', 'format', 'medium_format'];
 
 export const showWords = ['season', 'season_padded', 'episode', 'episode_title', 'air_date', 'absolute'];
 
