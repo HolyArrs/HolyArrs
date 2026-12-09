@@ -628,7 +628,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 			pe.DeliverEvent(ev, id, p)
 		}
 	})
-	media := &mediaservers.Linker{Store: s, Vault: vault, Paused: c.SafeMode, Asked: requests.AskedForLabels(s),
+	media := &mediaservers.Linker{Store: s, Vault: vault, Paused: c.SafeMode, Asked: requests.AskedForLabels(s), Favs: requests.FavouriteList(s),
 		Langs: mediaservers.TrackLanguages{Norm: subtitles.NormLanguage, Match: subtitles.LangMatches, Three: subtitles.ThreeLetter}, Trakt: ol.TraktAuth}
 	reg.AlsoWait(func() { media.Stop(); media.Wait() })
 	au.SetMediaLinks(accounts.MediaLinks{Servers: media.LinkServers, Accounts: media.ServerAccounts, Linked: media.ReadWatchHistorySoon,
@@ -645,12 +645,13 @@ func serve(ctx context.Context, c config, o runOpts) error {
 		}
 		return media.AdvancePacks(ctx, ids, dm.Advance)
 	}})
-	optional(jobs.Loop{Name: "watch_history", Label: "Watch history read", Every: 30 * time.Minute, Run: media.CheckPeopleAndHistory}) // removed people; history only while it is on
-	optional(jobs.Loop{Name: "owned_titles", Label: "Owned titles read", Every: 30 * time.Minute, Run: media.ReadOwned})               // only libraries counted as owned
-	optional(jobs.Loop{Name: "plex_labels", Label: "Plex labels", Every: 15 * time.Minute, Run: media.LabelPass})                      // only while the owner keeps it on
-	optional(jobs.Loop{Name: "default_tracks", Label: "Default tracks", Every: 15 * time.Minute, Run: media.TracksPass})               // only while the owner keeps it on
+	optional(jobs.Loop{Name: "watch_history", Label: "Watch history read", Every: 30 * time.Minute, Run: media.CheckPeopleAndHistory})      // removed people; history only while it is on
+	optional(jobs.Loop{Name: "owned_titles", Label: "Owned titles read", Every: 30 * time.Minute, Run: media.ReadOwned})                    // only libraries counted as owned
+	optional(jobs.Loop{Name: "plex_labels", Label: "Plex labels", Every: 15 * time.Minute, Run: media.LabelPass})                           // only while the owner keeps it on
+	optional(jobs.Loop{Name: "default_tracks", Label: "Default tracks", Every: 15 * time.Minute, Run: media.TracksPass})                    // only while the owner keeps it on
+	optional(jobs.Loop{Name: "media_favourites", Label: "Jellyfin and Emby favourites", Every: 15 * time.Minute, Run: media.FavouritePass}) // only while the owner keeps it on
 	defer sender.Wait()
-	requestsSvc := &requests.Service{Store: s, Library: lib, Metadata: md, Alerts: sender, Live: hub, AnimeMap: hosted.Service.AnimeMap}
+	requestsSvc := &requests.Service{Store: s, Library: lib, Metadata: md, Alerts: sender, Live: hub, AnimeMap: hosted.Service.AnimeMap, Unfavourite: media.Unfavourite}
 	readyCheck.Store(requestsSvc)
 	optional(jobs.Loop{Name: "wishlist", Label: "Requests ready check", Every: 30 * time.Second, Run: func(ctx context.Context) error {
 		requestsSvc.FillAskDetailsLater() // imported asks' names, until found

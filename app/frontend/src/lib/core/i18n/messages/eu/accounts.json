@@ -452,5 +452,8 @@
 	"accounts.appTokens.remove": "Kendu",
 	"accounts.appTokens.removeLabel": "Kendu aplikazioaren saioa {device} gailuan",
 	"accounts.appTokens.removed": "{device} saioa itxi da",
-	"accounts.appTokens.failed": "Ezin izan da aplikazioaren saioa kendu"
+	"accounts.appTokens.failed": "Ezin izan da aplikazioaren saioa kendu",
+	"accounts.account.favourites": "{server} gogokoak",
+	"accounts.account.favouriteAdd": "Markatu nik eskatutakoa gogoko gisa",
+	"accounts.account.favouriteAddHint": "Iristen denean. Eskaera kentzen bada, berriro kentzen da."
 }

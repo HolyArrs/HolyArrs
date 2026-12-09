@@ -2531,5 +2531,8 @@
 	"server.migrate.holyarrs-has-default-languages-for-movies": "в HolyArrs есть языки по умолчанию для фильмов и сериалов и свой список у каждого тайтла; задайте этот у тайтлов, которые его использовали",
 	"server.migrate.new-movies-wish-for-these-languages": "новые фильмы ищутся на этих языках",
 	"server.migrate.new-shows-wish-for-these-languages": "новые сериалы ищутся на этих языках",
-	"server.migrate.the-default-languages-for-shows-are": "языки по умолчанию для сериалов возвращены как было"
+	"server.migrate.the-default-languages-for-shows-are": "языки по умолчанию для сериалов возвращены как было",
+	"server.discover.send-an-api-key-with-the": "отправьте ключ API с областью {scopemetrics}",
+	"server.requests.the-owner-has-not-turned-on-favourites": "владелец не включил избранное в правилах запросов",
+	"server.requests.link-your-jellyfin-or-emby-account": "сначала привяжите учётную запись Jellyfin или Emby"
 }

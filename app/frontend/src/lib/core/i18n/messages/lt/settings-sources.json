@@ -33,6 +33,8 @@
 	"settings.sources.priority": "Prioritetas",
 	"settings.sources.priorityHint": "1–50, mažiausias pirmas ir laimi lygiųjų atveju",
 	"settings.sources.seeders": "Mažiausiai sėjikų",
+	"settings.sources.freeleech": "Tik freeleech",
+	"settings.sources.freeleechHint": "Ima tik tas laidas, kurias svetainė pažymi kaip freeleech. Kitas vis tiek galite pasirinkti ranka.",
 	"settings.sources.tags": "Žymos",
 	"settings.sources.tagsHint": "Naudoja tik kūriniai su atitinkama žyma",
 	"settings.sources.seedGoal": "Dalijimosi tikslas",

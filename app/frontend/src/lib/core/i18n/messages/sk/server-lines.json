@@ -2531,5 +2531,8 @@
 	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs má predvolené jazyky pre filmy a seriály a zoznam na titul; tento nastavte na tituloch, ktoré ho používali",
 	"server.migrate.new-movies-wish-for-these-languages": "nové filmy požadujú tieto jazyky",
 	"server.migrate.new-shows-wish-for-these-languages": "nové seriály požadujú tieto jazyky",
-	"server.migrate.the-default-languages-for-shows-are": "predvolené jazyky pre seriály sú späť, ako boli"
+	"server.migrate.the-default-languages-for-shows-are": "predvolené jazyky pre seriály sú späť, ako boli",
+	"server.discover.send-an-api-key-with-the": "pošlite kľúč API s rozsahom {scopemetrics}",
+	"server.requests.the-owner-has-not-turned-on-favourites": "vlastník nezapol obľúbené v Pravidlách žiadostí",
+	"server.requests.link-your-jellyfin-or-emby-account": "najprv prepojte svoj účet Jellyfin alebo Emby"
 }

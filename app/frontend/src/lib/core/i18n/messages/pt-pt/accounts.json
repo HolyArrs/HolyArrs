@@ -452,5 +452,8 @@
 	"accounts.appTokens.remove": "Remover",
 	"accounts.appTokens.removeLabel": "Remover o início de sessão da app em {device}",
 	"accounts.appTokens.removed": "{device} terminou sessão",
-	"accounts.appTokens.failed": "Não foi possível remover o início de sessão da app"
+	"accounts.appTokens.failed": "Não foi possível remover o início de sessão da app",
+	"accounts.account.favourites": "Favoritos do {server}",
+	"accounts.account.favouriteAdd": "Marcar como favorito o que eu pedir",
+	"accounts.account.favouriteAddHint": "Quando chegar. É removido se o pedido for eliminado."
 }

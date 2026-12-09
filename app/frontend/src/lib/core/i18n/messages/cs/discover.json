@@ -743,6 +743,7 @@
 	"discover.leftovers.rescanFailed": "Složku se nepodařilo znovu prohledat",
 	"discover.leftovers.title": "Zbylé soubory",
 	"discover.leftovers.intro": "Soubory v této složce, které nepatří k žádné epizodě. Přiřazení je nechá na místě.",
+	"discover.leftovers.introMovie": "Soubory v této složce, které nejsou souborem filmu. Přiřazení je ponechá tam, kde jsou.",
 	"discover.leftovers.countOne": "1 zbylý soubor",
 	"discover.leftovers.countOther": "Zbylé soubory: {n}",
 	"discover.leftovers.none": "Žádné zbylé soubory",
@@ -814,5 +815,16 @@
 	"discover.titleOwned.downloaded": "Staženo",
 	"discover.titleLibrary.leftInDownloader": "Soubory zůstávají ve stahovači.",
 	"discover.titleLibrary.leftInDownloaderShort": "Staženo · ponecháno ve stahovači",
-	"discover.titleLibrary.onItsWayDownloader": "Stahuje se ve stahovači"
+	"discover.titleLibrary.onItsWayDownloader": "Stahuje se ve stahovači",
+	"discover.leftovers.reason.extra": "Bonus, například trailer",
+	"discover.leftovers.copyOfMovie": "Další kopie tohoto filmu",
+	"discover.leftovers.copyOfEpisode": "Další kopie {ep}",
+	"discover.leftovers.copiesOne": "1 kopie navíc",
+	"discover.leftovers.copiesOther": "Kopie navíc: {n}",
+	"discover.leftovers.delete": "Smazat",
+	"discover.leftovers.deleteTitle": "Smazat tuto kopii?",
+	"discover.leftovers.deleteBody": "Přesune se do Nedávno smazaných. Soubor, který sledujete, zůstane.",
+	"discover.leftovers.deleteCopy": "Smazat kopii",
+	"discover.leftovers.copyDeleted": "Kopie smazána",
+	"discover.leftovers.deleteFailed": "Kopii se nepodařilo smazat"
 }

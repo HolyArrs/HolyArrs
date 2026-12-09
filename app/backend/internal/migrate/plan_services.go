@@ -615,7 +615,7 @@ func musicPatterns(key, p string) (map[string]string, string) {
 
 // subtitleSiteKinds maps their subtitle site names to ours.
 var subtitleSiteKinds = map[string]string{"podnapisi": "podnapisi", "gestdown": "gestdown", "yifysubtitles": "yifysubtitles",
-	"tvsubtitles": "tvsubtitles", "bsplayer": "bsplayer", "napiprojekt": "napiprojekt", "titlovi": "titlovi"}
+	"tvsubtitles": "tvsubtitles", "bsplayer": "bsplayer", "napiprojekt": "napiprojekt", "titlovi": "titlovi", "soustitreseu": "soustitreseu"}
 
 // subtitleSitesWithAccount are their names for the sites we have that need
 // the person's own account, which an import does not bring.

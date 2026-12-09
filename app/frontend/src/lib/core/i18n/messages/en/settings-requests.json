@@ -83,5 +83,9 @@
 	"settings.requests.cleanupNothing": "None of your {total} titles with files are on your services.",
 	"settings.requests.cleanupFailed": "Could not check {n}; try again later.",
 	"settings.requests.cleanupOn": "On {service} · {size}",
-	"settings.requests.cleanupRemove": "Remove"
+	"settings.requests.cleanupRemove": "Remove",
+	"settings.requests.favourites": "Jellyfin and Emby favourites",
+	"settings.requests.favouritesDesc": "They have no watchlist, so a title is marked once it arrives.",
+	"settings.requests.favouritesOn": "Mark requested titles as favourites",
+	"settings.requests.favouritesOnHint": "Each person turns it on for themselves in My account. A favourite they marked by hand is never taken off."
 }

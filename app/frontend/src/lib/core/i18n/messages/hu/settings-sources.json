@@ -33,6 +33,8 @@
 	"settings.sources.priority": "Prioritás",
 	"settings.sources.priorityHint": "1–50, a legkisebb megy előre, és döntetlenkor nyer",
 	"settings.sources.seeders": "Legkevesebb seeder",
+	"settings.sources.freeleech": "Csak freeleech",
+	"settings.sources.freeleechHint": "Csak azokat a kiadásokat veszi, amelyeket az oldal freeleechnek jelöl. A többit továbbra is kiválaszthatod kézzel.",
 	"settings.sources.tags": "Címkék",
 	"settings.sources.tagsHint": "Csak a megfelelő címkéjű címek használják",
 	"settings.sources.seedGoal": "Megosztási cél",

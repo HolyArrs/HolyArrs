@@ -33,6 +33,8 @@
 	"settings.sources.priority": "優先順序",
 	"settings.sources.priorityHint": "1–50，數字小的優先，並在並列時勝出",
 	"settings.sources.seeders": "最少做種數",
+	"settings.sources.freeleech": "僅限免費種子",
+	"settings.sources.freeleechHint": "只取站台標示為免費（freeleech）的發布。其他發布仍可手動選擇。",
 	"settings.sources.tags": "標籤",
 	"settings.sources.tagsHint": "只有帶符合標籤的項目才會使用它",
 	"settings.sources.seedGoal": "做種目標",

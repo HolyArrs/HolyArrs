@@ -743,6 +743,7 @@
 	"discover.leftovers.rescanFailed": "Folder nije bilo moguće ponovo skenirati",
 	"discover.leftovers.title": "Preostale datoteke",
 	"discover.leftovers.intro": "Datoteke u ovom folderu koje ne popunjavaju nijednu epizodu. Povezivanje ih ostavlja na mjestu.",
+	"discover.leftovers.introMovie": "Datoteke u ovoj mapi koje nisu datoteka filma. Uparivanje ih ostavlja gdje jesu.",
 	"discover.leftovers.countOne": "1 preostala datoteka",
 	"discover.leftovers.countOther": "Preostale datoteke: {n}",
 	"discover.leftovers.none": "Nema preostalih datoteka",
@@ -814,5 +815,16 @@
 	"discover.titleOwned.downloaded": "Preuzeto",
 	"discover.titleLibrary.leftInDownloader": "Datoteke ostaju u programu za preuzimanje.",
 	"discover.titleLibrary.leftInDownloaderShort": "Preuzeto · ostavljeno u programu za preuzimanje",
-	"discover.titleLibrary.onItsWayDownloader": "Preuzima se u programu za preuzimanje"
+	"discover.titleLibrary.onItsWayDownloader": "Preuzima se u programu za preuzimanje",
+	"discover.leftovers.reason.extra": "Dodatak, poput trejlera",
+	"discover.leftovers.copyOfMovie": "Još jedna kopija ovog filma",
+	"discover.leftovers.copyOfEpisode": "Još jedna kopija {ep}",
+	"discover.leftovers.copiesOne": "1 dodatna kopija",
+	"discover.leftovers.copiesOther": "{n} dodatnih kopija",
+	"discover.leftovers.delete": "Izbriši",
+	"discover.leftovers.deleteTitle": "Izbrisati ovu kopiju?",
+	"discover.leftovers.deleteBody": "Ide u Nedavno izbrisano. Fajl koji gledate ostaje.",
+	"discover.leftovers.deleteCopy": "Izbriši kopiju",
+	"discover.leftovers.copyDeleted": "Kopija izbrisana",
+	"discover.leftovers.deleteFailed": "Kopija se ne može izbrisati"
 }

@@ -33,6 +33,8 @@
 	"settings.sources.priority": "অগ্রাধিকার",
 	"settings.sources.priorityHint": "১–৫০, ছোট সংখ্যা আগে এবং টাই হলে জেতে",
 	"settings.sources.seeders": "সর্বনিম্ন সিডার",
+	"settings.sources.freeleech": "শুধু ফ্রিলিচ",
+	"settings.sources.freeleechHint": "সাইট যেগুলোকে ফ্রিলিচ বলে চিহ্নিত করে শুধু সেই রিলিজগুলো নেয়। অন্যগুলো আপনি হাতে বেছে নিতে পারবেন।",
 	"settings.sources.tags": "ট্যাগ",
 	"settings.sources.tagsHint": "শুধু মিলে যাওয়া ট্যাগের টাইটেল এটি ব্যবহার করে",
 	"settings.sources.seedGoal": "সিডিং লক্ষ্য",

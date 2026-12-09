@@ -452,5 +452,8 @@
 	"accounts.appTokens.remove": "Odebrat",
 	"accounts.appTokens.removeLabel": "Odebrat přihlášení aplikace na {device}",
 	"accounts.appTokens.removed": "{device} je odhlášeno",
-	"accounts.appTokens.failed": "Přihlášení aplikace se nepodařilo odebrat"
+	"accounts.appTokens.failed": "Přihlášení aplikace se nepodařilo odebrat",
+	"accounts.account.favourites": "Oblíbené v {server}",
+	"accounts.account.favouriteAdd": "Označit, co si vyžádám, jako oblíbené",
+	"accounts.account.favouriteAddHint": "Jakmile dorazí. Při odebrání žádosti se označení zruší."
 }

@@ -410,16 +410,35 @@ func (a *Web) removeItem(w http.ResponseWriter, r *http.Request) {
 	if !a.itemChangeOK(w, r) {
 		return
 	}
-	a.itemAct(true, func(r *http.Request, e Engine, id string) error {
-		err := e.Remove(r.Context(), id, in.DeleteFiles)
-		if err == nil {
-			if did, perr := strconv.ParseInt(r.PathValue("id"), 10, 64); perr == nil {
-				a.forgetTorrents(r.Context(), did, []string{r.PathValue("hash")})
-				a.itemRemovedEvent(r, did, id, in.DeleteFiles)
+	kept := []FilesKept{}
+	err := a.onItem(r, true, func(e Engine, id string) error {
+		did, perr := strconv.ParseInt(r.PathValue("id"), 10, 64)
+		files, why := in.DeleteFiles, ""
+		if files && perr == nil {
+			if why = a.Manager().sharedKeepByID(r.Context(), e, did, []string{id})[id]; why != "" {
+				files = false
+				kept = append(kept, FilesKept{ID: id, Reason: why})
 			}
 		}
+		err := e.Remove(r.Context(), id, files)
+		if err == nil && perr == nil {
+			a.forgetTorrents(r.Context(), did, []string{r.PathValue("hash")})
+			a.itemRemovedEvent(r, did, id, files, why)
+		}
 		return err
-	})(w, r)
+	})
+	if err != nil {
+		itemError(w, err)
+		return
+	}
+	webserver.WriteJSON(w, http.StatusOK, map[string]any{"ok": true, "files_kept": kept})
+}
+
+// FilesKept is a torrent removed without its files because another torrent
+// still uses them.
+type FilesKept struct {
+	ID     string `json:"id"`
+	Reason string `json:"reason"`
 }
 
 // itemDetail is a client item's Info, read live; it has no HolyArrs log.

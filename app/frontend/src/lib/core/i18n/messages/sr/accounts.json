@@ -452,5 +452,8 @@
 	"accounts.appTokens.remove": "Уклони",
 	"accounts.appTokens.removeLabel": "Уклони пријаву апликације на {device}",
 	"accounts.appTokens.removed": "{device} је одјављен",
-	"accounts.appTokens.failed": "Пријава апликације није уклоњена"
+	"accounts.appTokens.failed": "Пријава апликације није уклоњена",
+	"accounts.account.favourites": "{server} омиљени",
+	"accounts.account.favouriteAdd": "Означи оно што затражим као омиљено",
+	"accounts.account.favouriteAddHint": "Кад стигне. Скида се ако се захтев уклони."
 }

@@ -743,6 +743,7 @@
 	"discover.leftovers.rescanFailed": "Klasör yeniden taranamadı",
 	"discover.leftovers.title": "Artan dosyalar",
 	"discover.leftovers.intro": "Bu klasörde hiçbir bölümü doldurmayan dosyalar. Eşleştirmek onları yerinde bırakır.",
+	"discover.leftovers.introMovie": "Bu klasörde filmin dosyası olmayan dosyalar. Eşleştirme onları oldukları yerde bırakır.",
 	"discover.leftovers.countOne": "1 artan dosya",
 	"discover.leftovers.countOther": "{n} artan dosya",
 	"discover.leftovers.none": "Artan dosya yok",
@@ -814,5 +815,16 @@
 	"discover.titleOwned.downloaded": "İndirildi",
 	"discover.titleLibrary.leftInDownloader": "Dosyalar indiricide kalır.",
 	"discover.titleLibrary.leftInDownloaderShort": "İndirildi · indiricide bırakıldı",
-	"discover.titleLibrary.onItsWayDownloader": "İndiricide iniyor"
+	"discover.titleLibrary.onItsWayDownloader": "İndiricide iniyor",
+	"discover.leftovers.reason.extra": "Fragman gibi bir ekstra",
+	"discover.leftovers.copyOfMovie": "Bu filmin başka bir kopyası",
+	"discover.leftovers.copyOfEpisode": "{ep} için başka bir kopya",
+	"discover.leftovers.copiesOne": "1 fazla kopya",
+	"discover.leftovers.copiesOther": "{n} fazla kopya",
+	"discover.leftovers.delete": "Sil",
+	"discover.leftovers.deleteTitle": "Bu kopya silinsin mi?",
+	"discover.leftovers.deleteBody": "Son silinenlere gider. İzlediğiniz dosya kalır.",
+	"discover.leftovers.deleteCopy": "Kopyayı sil",
+	"discover.leftovers.copyDeleted": "Kopya silindi",
+	"discover.leftovers.deleteFailed": "Kopya silinemedi"
 }

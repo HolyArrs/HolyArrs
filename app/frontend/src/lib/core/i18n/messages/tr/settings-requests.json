@@ -83,5 +83,9 @@
 	"settings.requests.cleanupOn": "{service} · {size}",
 	"settings.requests.cleanupRemove": "Kaldır",
 	"settings.requests.plexAdd": "İstenen başlıkları Plex izleme listelerine ekle",
-	"settings.requests.plexAddHint": "Herkes bunu kendisi için Hesabım'da açar. Elle eklenen bir başlık asla kaldırılmaz."
+	"settings.requests.plexAddHint": "Herkes bunu kendisi için Hesabım'da açar. Elle eklenen bir başlık asla kaldırılmaz.",
+	"settings.requests.favourites": "Jellyfin ve Emby favorileri",
+	"settings.requests.favouritesDesc": "İzleme listeleri olmadığından başlık geldiğinde işaretlenir.",
+	"settings.requests.favouritesOn": "İstenen başlıkları favori olarak işaretle",
+	"settings.requests.favouritesOnHint": "Herkes bunu kendisi için Hesabım'da açar. Elle işaretlenen bir favori asla kaldırılmaz."
 }

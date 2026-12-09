@@ -743,6 +743,7 @@
 	"discover.leftovers.rescanFailed": "Не удалось пересканировать папку",
 	"discover.leftovers.title": "Лишние файлы",
 	"discover.leftovers.intro": "Файлы в этой папке, которые не относятся ни к одной серии. При сопоставлении они остаются на месте.",
+	"discover.leftovers.introMovie": "Файлы в этой папке, которые не являются файлом фильма. При сопоставлении они остаются на месте.",
 	"discover.leftovers.countOne": "1 лишний файл",
 	"discover.leftovers.countOther": "Лишних файлов: {n}",
 	"discover.leftovers.none": "Лишних файлов нет",
@@ -814,5 +815,16 @@
 	"discover.titleOwned.downloaded": "Загружено",
 	"discover.titleLibrary.leftInDownloader": "Файлы остаются в загрузчике.",
 	"discover.titleLibrary.leftInDownloaderShort": "Загружено · оставлено в загрузчике",
-	"discover.titleLibrary.onItsWayDownloader": "Загружается в загрузчике"
+	"discover.titleLibrary.onItsWayDownloader": "Загружается в загрузчике",
+	"discover.leftovers.reason.extra": "Доп. материал, например трейлер",
+	"discover.leftovers.copyOfMovie": "Ещё одна копия этого фильма",
+	"discover.leftovers.copyOfEpisode": "Ещё одна копия {ep}",
+	"discover.leftovers.copiesOne": "1 лишняя копия",
+	"discover.leftovers.copiesOther": "Лишних копий: {n}",
+	"discover.leftovers.delete": "Удалить",
+	"discover.leftovers.deleteTitle": "Удалить эту копию?",
+	"discover.leftovers.deleteBody": "Попадёт в «Недавно удалённые». Файл, который вы смотрите, останется.",
+	"discover.leftovers.deleteCopy": "Удалить копию",
+	"discover.leftovers.copyDeleted": "Копия удалена",
+	"discover.leftovers.deleteFailed": "Не удалось удалить копию"
 }

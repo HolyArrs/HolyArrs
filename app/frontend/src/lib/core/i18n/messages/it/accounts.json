@@ -452,5 +452,8 @@
 	"accounts.appTokens.remove": "Rimuovi",
 	"accounts.appTokens.removeLabel": "Rimuovi l'accesso dell'app su {device}",
 	"accounts.appTokens.removed": "{device} è disconnesso",
-	"accounts.appTokens.failed": "Impossibile rimuovere l'accesso dell'app"
+	"accounts.appTokens.failed": "Impossibile rimuovere l'accesso dell'app",
+	"accounts.account.favourites": "Preferiti di {server}",
+	"accounts.account.favouriteAdd": "Segna come preferito ciò che richiedo",
+	"accounts.account.favouriteAddHint": "Quando arriva. Viene tolto se la richiesta è rimossa."
 }

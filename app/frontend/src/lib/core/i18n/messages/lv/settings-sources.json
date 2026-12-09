@@ -33,6 +33,8 @@
 	"settings.sources.priority": "Prioritāte",
 	"settings.sources.priorityHint": "1–50, mazākais pirmais un uzvar neizšķirtā",
 	"settings.sources.seeders": "Vismazāk sējēju",
+	"settings.sources.freeleech": "Tikai freeleech",
+	"settings.sources.freeleechHint": "Ņem tikai tos laidienus, ko vietne atzīmē kā freeleech. Citus joprojām varat izvēlēties ar roku.",
 	"settings.sources.tags": "Birkas",
 	"settings.sources.tagsHint": "To izmanto tikai nosaukumi ar atbilstošu birku",
 	"settings.sources.seedGoal": "Koplietošanas mērķis",

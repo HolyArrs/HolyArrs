@@ -2531,5 +2531,8 @@
 	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs té idiomes per defecte per a pel·lícules i sèries i una llista per títol; defineix aquesta als títols que la feien servir",
 	"server.migrate.new-movies-wish-for-these-languages": "les pel·lícules noves desitgen aquests idiomes",
 	"server.migrate.new-shows-wish-for-these-languages": "les sèries noves desitgen aquests idiomes",
-	"server.migrate.the-default-languages-for-shows-are": "els idiomes per defecte de les sèries han tornat a com eren"
+	"server.migrate.the-default-languages-for-shows-are": "els idiomes per defecte de les sèries han tornat a com eren",
+	"server.discover.send-an-api-key-with-the": "envia una clau d'API amb l'àmbit {scopemetrics}",
+	"server.requests.the-owner-has-not-turned-on-favourites": "el propietari no ha activat els preferits a les Regles de sol·licitud",
+	"server.requests.link-your-jellyfin-or-emby-account": "primer enllaça el teu compte de Jellyfin o Emby"
 }

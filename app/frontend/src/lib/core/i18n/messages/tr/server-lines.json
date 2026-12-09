@@ -2531,5 +2531,8 @@
 	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs'ta filmler ve diziler için varsayılan diller ve her başlık için bir liste var; bunu onu kullanan başlıklarda ayarla",
 	"server.migrate.new-movies-wish-for-these-languages": "yeni filmler bu dilleri ister",
 	"server.migrate.new-shows-wish-for-these-languages": "yeni diziler bu dilleri ister",
-	"server.migrate.the-default-languages-for-shows-are": "diziler için varsayılan diller eski haline döndü"
+	"server.migrate.the-default-languages-for-shows-are": "diziler için varsayılan diller eski haline döndü",
+	"server.discover.send-an-api-key-with-the": "{scopemetrics} kapsamlı bir API anahtarı gönderin",
+	"server.requests.the-owner-has-not-turned-on-favourites": "sahip İstek kurallarında favorileri açmamış",
+	"server.requests.link-your-jellyfin-or-emby-account": "önce Jellyfin veya Emby hesabınızı bağlayın"
 }

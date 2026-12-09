@@ -72,6 +72,7 @@
 	"settings.libraryFolders.newAudioHint": "Codis d'idioma, com it. Les pel·lícules i sèries noves aquí els reben a la còpia principal. Buit accepta qualsevol àudio.",
 	"settings.libraryFolders.lookOnly": "Només veure: no canviïs mai els fitxers d’aquí",
 	"settings.libraryFolders.lookOnlyHint": "HolyArrs mostra què hi ha en aquesta carpeta perquè sàpigues que ho tens, però mai hi baixa res, ni canvia noms, ni mou ni esborra res. Per a fitxers que gestiona una altra app, com enllaços .strm.",
+	"settings.libraryFolders.lookOnlyOneFile": "Per evitar que només se substitueixi un fitxer, fes servir {label} a la pàgina del títol.",
 	"settings.libraryFolders.lookOnlyState": "Només veure",
 	"settings.libraryFolders.flat": "Les pel·lícules són fitxers directament en aquesta carpeta",
 	"settings.libraryFolders.flatHint": "Activa-ho si les teves pel·lícules són aquí com a fitxers, sense una carpeta cadascuna. Les pel·lícules noves també s’hi desaran com a fitxers. Canviar això mai no mou cap fitxer.",

@@ -452,5 +452,8 @@
 	"accounts.appTokens.remove": "Удалить",
 	"accounts.appTokens.removeLabel": "Удалить вход приложения на {device}",
 	"accounts.appTokens.removed": "{device}: выход выполнен",
-	"accounts.appTokens.failed": "Не удалось удалить вход приложения"
+	"accounts.appTokens.failed": "Не удалось удалить вход приложения",
+	"accounts.account.favourites": "Избранное в {server}",
+	"accounts.account.favouriteAdd": "Добавлять то, что я запрашиваю, в избранное",
+	"accounts.account.favouriteAddHint": "Когда появится. Убирается, если запрос удалён."
 }

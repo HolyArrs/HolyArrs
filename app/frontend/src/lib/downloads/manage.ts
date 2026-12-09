@@ -35,7 +35,7 @@ export type SteerMode = 'seed' | 'location' | 'speed';
 /** Tracker filter: '' is all, host:<name> one tracker host, p:<problem> a problem. */
 export type TrackerProblem = 'error' | 'warning' | 'announce';
 
-type Tracked = { tracker?: string; tracker_problem?: TrackerProblem };
+type Tracked = { tracker?: string; tracker_problem?: TrackerProblem; members?: Tracked[] };
 
 /** What the toolbar's Start, Pause and Remove work on: the ticked rows if any, else the open row. */
 export type ToolTarget = { protocol?: string; downloader_kind?: string; state?: string; can_act: boolean; client_locked?: boolean; phase?: string };
@@ -167,6 +167,8 @@ export function trackerOptions(rows: Tracked[]): { key: string; label: string; c
 /** Whether a row passes the tracker filter; 'p:any' is any tracker problem. */
 export function byTracker(r: Tracked, key: string): boolean {
 	if (!key) return true;
+	// A cross-seed group passes when any of its torrents does.
+	if (r.members) return r.members.some((m) => byTracker(m, key));
 	if (key === 'p:any') return !!r.tracker_problem;
 	if (key.startsWith('p:')) return r.tracker_problem === key.slice(2);
 	return key.startsWith('host:') && r.tracker === key.slice(5);

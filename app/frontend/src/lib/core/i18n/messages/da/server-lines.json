@@ -2531,5 +2531,8 @@
 	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs har standardsprog for film og serier og en liste pr. titel. Sæt denne på de titler, der brugte den",
 	"server.migrate.new-movies-wish-for-these-languages": "nye film ønsker disse sprog",
 	"server.migrate.new-shows-wish-for-these-languages": "nye serier ønsker disse sprog",
-	"server.migrate.the-default-languages-for-shows-are": "standardsprogene for serier er tilbage, som de var"
+	"server.migrate.the-default-languages-for-shows-are": "standardsprogene for serier er tilbage, som de var",
+	"server.discover.send-an-api-key-with-the": "send en API-nøgle med omfanget {scopemetrics}",
+	"server.requests.the-owner-has-not-turned-on-favourites": "ejeren har ikke slået favoritter til under Anmodningsregler",
+	"server.requests.link-your-jellyfin-or-emby-account": "forbind først din Jellyfin- eller Emby-konto"
 }

@@ -83,5 +83,9 @@
 	"settings.requests.cleanupOn": "{service} · {size}",
 	"settings.requests.cleanupRemove": "削除",
 	"settings.requests.plexAdd": "リクエストされたタイトルを Plex ウォッチリストに追加",
-	"settings.requests.plexAddHint": "各自がマイアカウントで自分用にオンにします。自分で追加したタイトルが外されることはありません。"
+	"settings.requests.plexAddHint": "各自がマイアカウントで自分用にオンにします。自分で追加したタイトルが外されることはありません。",
+	"settings.requests.favourites": "Jellyfin と Emby のお気に入り",
+	"settings.requests.favouritesDesc": "ウォッチリストがないため、タイトルは届いた時点でマークされます。",
+	"settings.requests.favouritesOn": "リクエストされたタイトルをお気に入りにする",
+	"settings.requests.favouritesOnHint": "各自がマイアカウントで自分用にオンにします。自分で登録したお気に入りが外されることはありません。"
 }

@@ -2531,5 +2531,8 @@
 	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs-এ সিনেমা ও শো-এর ডিফল্ট ভাষা এবং প্রতি টাইটেলে একটি তালিকা আছে; যে টাইটেলগুলো এটি ব্যবহার করত তাদের জন্য এটি সেট করুন",
 	"server.migrate.new-movies-wish-for-these-languages": "নতুন সিনেমা এই ভাষাগুলো চায়",
 	"server.migrate.new-shows-wish-for-these-languages": "নতুন শো এই ভাষাগুলো চায়",
-	"server.migrate.the-default-languages-for-shows-are": "শো-এর ডিফল্ট ভাষা আগের মতো ফিরেছে"
+	"server.migrate.the-default-languages-for-shows-are": "শো-এর ডিফল্ট ভাষা আগের মতো ফিরেছে",
+	"server.discover.send-an-api-key-with-the": "{scopemetrics} স্কোপ সহ একটি API কী পাঠান",
+	"server.requests.the-owner-has-not-turned-on-favourites": "ওনার রিকোয়েস্টের নিয়মে ফেভারিট চালু করেননি",
+	"server.requests.link-your-jellyfin-or-emby-account": "আগে আপনার Jellyfin বা Emby অ্যাকাউন্ট লিংক করুন"
 }

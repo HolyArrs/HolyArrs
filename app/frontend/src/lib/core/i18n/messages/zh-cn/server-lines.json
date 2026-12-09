@@ -2531,5 +2531,8 @@
 	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs 为电影和剧集各有默认语言，每个条目另有各自的列表；请在用过这一项的条目上设置它",
 	"server.migrate.new-movies-wish-for-these-languages": "新电影希望使用这些语言",
 	"server.migrate.new-shows-wish-for-these-languages": "新剧集希望使用这些语言",
-	"server.migrate.the-default-languages-for-shows-are": "剧集的默认语言已恢复原样"
+	"server.migrate.the-default-languages-for-shows-are": "剧集的默认语言已恢复原样",
+	"server.discover.send-an-api-key-with-the": "请发送带有 {scopemetrics} 范围的 API 密钥",
+	"server.requests.the-owner-has-not-turned-on-favourites": "所有者没有在请求规则中开启收藏",
+	"server.requests.link-your-jellyfin-or-emby-account": "请先关联你的 Jellyfin 或 Emby 账户"
 }

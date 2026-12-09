@@ -2531,5 +2531,8 @@
 	"server.migrate.holyarrs-has-default-languages-for-movies": "HolyArrs에는 영화와 TV 시리즈의 기본 언어와 작품별 목록이 있습니다. 이 언어는 사용하던 작품에 설정하세요",
 	"server.migrate.new-movies-wish-for-these-languages": "새 영화가 이 언어를 원합니다",
 	"server.migrate.new-shows-wish-for-these-languages": "새 TV 시리즈가 이 언어를 원합니다",
-	"server.migrate.the-default-languages-for-shows-are": "TV 시리즈 기본 언어를 원래대로 되돌렸습니다"
+	"server.migrate.the-default-languages-for-shows-are": "TV 시리즈 기본 언어를 원래대로 되돌렸습니다",
+	"server.discover.send-an-api-key-with-the": "{scopemetrics} 범위의 API 키를 보내세요",
+	"server.requests.the-owner-has-not-turned-on-favourites": "소유자가 요청 규칙에서 즐겨찾기를 켜지 않았습니다",
+	"server.requests.link-your-jellyfin-or-emby-account": "먼저 Jellyfin 또는 Emby 계정을 연결하세요"
 }
