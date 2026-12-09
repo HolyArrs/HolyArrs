@@ -452,5 +452,21 @@
 	"accounts.appTokens.remove": "Alisin",
 	"accounts.appTokens.removeLabel": "Alisin ang sign-in ng app sa {device}",
 	"accounts.appTokens.removed": "Naka-sign out na ang {device}",
-	"accounts.appTokens.failed": "Hindi maalis ang sign-in ng app"
+	"accounts.appTokens.failed": "Hindi maalis ang sign-in ng app",
+	"accounts.account.favourites": "Mga paborito sa {server}",
+	"accounts.account.favouriteAdd": "Gawing paborito ang ni-request ko",
+	"accounts.account.favouriteAddHint": "Pagdating nito. Tatanggalin ulit kapag inalis ang request.",
+	"accounts.account.trakt": "Trakt",
+	"accounts.account.traktDesc": "Mag-sign in gamit ang sarili mong Trakt account para madala ang pinapanood mo roon.",
+	"accounts.account.traktBringIn": "Dalhin ang pinapanood ko sa ibang lugar",
+	"accounts.account.traktBringInHint": "Ang napanood mo sa Trakt ay lalabas bilang napanood sa iyong Library.",
+	"accounts.account.traktNotSignedIn": "Hindi naka-sign in sa Trakt",
+	"accounts.account.traktSignIn": "Mag-sign in gamit ang Trakt",
+	"accounts.account.traktSignedInAs": "Naka-sign in bilang {name}.",
+	"accounts.account.traktDeviceSteps": "Sa kahit anong device, buksan ang <a>{url}</a> at ilagay ang <code>{code}</code>. Maghihintay ang page na ito hanggang mag-apruba ka.",
+	"accounts.account.traktSignOut": "Mag-sign out sa Trakt",
+	"accounts.account.traktSignedIn": "Naka-sign in sa Trakt",
+	"accounts.account.traktSignedOut": "Naka-sign out sa Trakt",
+	"accounts.account.traktDenied": "Tinanggihan ang pag-sign in sa Trakt.",
+	"accounts.account.traktExpired": "Nag-expire ang code. Magsimula ulit."
 }

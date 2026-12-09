@@ -253,6 +253,8 @@
 	"requests.add.followHint": "Näita seda minu kalendris.",
 	"requests.add.cancel": "Tühista",
 	"requests.add.submit": "Lisa meediakogusse",
+	"requests.add.laterHint": "Lisab teeki ilma allalaadimiseta. Vali Laadi kohe alla, kui ruumi on.",
+	"requests.add.later": "Lisa hilisemaks",
 	"requests.add.submitChoose": "Lisa ja vali väljalase",
 	"requests.addArtist.albums": "Ajakohasena hoitavad albumid",
 	"requests.addArtist.newAlbums": "Uued albumid",

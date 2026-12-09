@@ -253,6 +253,8 @@
 	"requests.add.followHint": "Vis den i kalenderen min.",
 	"requests.add.cancel": "Avbryt",
 	"requests.add.submit": "Legg til i Biblioteket",
+	"requests.add.laterHint": "Legger den i biblioteket uten å laste ned. Velg Last ned nå når det er plass.",
+	"requests.add.later": "Legg til for senere",
 	"requests.add.submitChoose": "Legg til og velg en utgivelse",
 	"requests.addArtist.albums": "Album som holdes oppdatert",
 	"requests.addArtist.newAlbums": "Nye album",

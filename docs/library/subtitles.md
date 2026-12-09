@@ -14,8 +14,9 @@ Only staff see subtitles. Changing settings needs the **Change settings** permis
 1. Open **Settings > Subtitles**.
 2. Under the default languages, add each language you want, such as English and Spanish.
 3. For each language, set **Hearing-impaired** and **Forced only** (see [Languages](#languages)).
-4. Click **Save**. You should see **Library > Missing subtitles** fill in. HolyArrs reads every file you have and asks no site.
-5. Click **Add a Subtitle site**, pick the site, fill in **Your account** if it asks, and save. You should see the result of a test search right away.
+4. To use other languages for shows, tick **Use other languages for shows** and set them under **Shows**. The first list is then for movies only. An empty list means no subtitles for shows.
+5. Click **Save**. You should see **Library > Missing subtitles** fill in. HolyArrs reads every file you have and asks no site.
+6. Click **Add a Subtitle site**, pick the site, fill in **Your account** if it asks, and save. You should see the result of a test search right away.
 
 Files brought in with **Import a library** are read the same way.
 

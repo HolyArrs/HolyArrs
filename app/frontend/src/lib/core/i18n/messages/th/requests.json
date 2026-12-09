@@ -253,6 +253,8 @@
 	"requests.add.followHint": "แสดงในปฏิทินของฉัน",
 	"requests.add.cancel": "ยกเลิก",
 	"requests.add.submit": "เพิ่มเข้าไลบรารี",
+	"requests.add.laterHint": "เพิ่มลงคลังโดยไม่ดาวน์โหลด เลือกดาวน์โหลดเลยเมื่อมีพื้นที่",
+	"requests.add.later": "เพิ่มไว้ทีหลัง",
 	"requests.add.submitChoose": "เพิ่มและเลือกรีลีส",
 	"requests.addArtist.albums": "อัลบั้มที่จะอัปเดตให้ทันสมัย",
 	"requests.addArtist.newAlbums": "อัลบั้มใหม่",

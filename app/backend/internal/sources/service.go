@@ -93,6 +93,8 @@ type Input struct {
 	ProxyAllowLocal *bool                `json:"proxy_allow_local_network"`
 	// Tags limit the Source to titles that share one of them. Nil keeps the stored tags.
 	Tags []string `json:"tags"`
+	// OnlyIfEmpty keeps the Source back until the others give nothing. Nil keeps the stored choice.
+	OnlyIfEmpty *bool `json:"only_if_empty"`
 	// MultiLanguages are what MULTi means on this Source. Nil keeps the stored list.
 	MultiLanguages []string `json:"multi_languages"`
 	// NoLanguageLanguages are the audio languages a release here carries when
@@ -608,6 +610,7 @@ func fill(in Input, src *domain.Source, isNew bool) (key, proxyPass string, err 
 		if l.SeedGoal != nil && src.Protocol != "torrent" {
 			return "", "", ErrSeedGoal
 		}
+		l.FreeleechOnly = l.FreeleechOnly && src.Protocol == "torrent"
 		src.Limits = l
 	}
 	if in.Tags != nil || isNew || src.Tags == nil {
@@ -698,6 +701,16 @@ func fill(in Input, src *domain.Source, isNew bool) (key, proxyPass string, err 
 			} else {
 				src.Extra[extraSiteAgent] = agent
 			}
+		}
+	}
+	if in.OnlyIfEmpty != nil {
+		if src.Extra == nil {
+			src.Extra = map[string]string{}
+		}
+		if *in.OnlyIfEmpty {
+			src.Extra[extraOnlyIfEmpty] = "1"
+		} else {
+			delete(src.Extra, extraOnlyIfEmpty)
 		}
 	}
 	return key, proxyPass, nil

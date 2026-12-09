@@ -743,6 +743,7 @@
 	"discover.leftovers.rescanFailed": "Ezin izan da karpeta berreskaneatu",
 	"discover.leftovers.title": "Soberako fitxategiak",
 	"discover.leftovers.intro": "Karpeta honetako fitxategiak, inongo atal betetzen ez dutenak. Lotzeak dauden lekuan uzten ditu.",
+	"discover.leftovers.introMovie": "Karpeta honetako fitxategiak, filmaren fitxategia ez direnak. Lotzeak dauden lekuan uzten ditu.",
 	"discover.leftovers.countOne": "Soberako fitxategi 1",
 	"discover.leftovers.countOther": "{n} soberako fitxategi",
 	"discover.leftovers.none": "Ez dago soberako fitxategirik",
@@ -814,5 +815,16 @@
 	"discover.titleOwned.downloaded": "Deskargatuta",
 	"discover.titleLibrary.leftInDownloader": "Fitxategiak deskarga-kudeatzailean geratzen dira.",
 	"discover.titleLibrary.leftInDownloaderShort": "Deskargatuta · deskarga-kudeatzailean utzita",
-	"discover.titleLibrary.onItsWayDownloader": "Deskarga-kudeatzailean deskargatzen"
+	"discover.titleLibrary.onItsWayDownloader": "Deskarga-kudeatzailean deskargatzen",
+	"discover.leftovers.reason.extra": "Extra bat, trailer bat adibidez",
+	"discover.leftovers.copyOfMovie": "Film honen beste kopia bat",
+	"discover.leftovers.copyOfEpisode": "{ep}(r)en beste kopia bat",
+	"discover.leftovers.copiesOne": "Kopia gehigarri 1",
+	"discover.leftovers.copiesOther": "{n} kopia gehigarri",
+	"discover.leftovers.delete": "Ezabatu",
+	"discover.leftovers.deleteTitle": "Kopia hau ezabatu?",
+	"discover.leftovers.deleteBody": "Duela gutxi ezabatuak atalera doa. Ikusten duzun fitxategia geratzen da.",
+	"discover.leftovers.deleteCopy": "Ezabatu kopia",
+	"discover.leftovers.copyDeleted": "Kopia ezabatu da",
+	"discover.leftovers.deleteFailed": "Ezin izan da kopia ezabatu"
 }

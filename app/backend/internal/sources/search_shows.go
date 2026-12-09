@@ -356,7 +356,7 @@ func (s *Searcher) judgeShow(ctx context.Context, set showSet, all []found, hand
 	for i, f := range all {
 		p := parseItem(f.item, releasename.Hints{Size: f.item.Size, Show: true, MultiLanguages: f.src.MultiLanguages, NoLanguage: f.src.NoLanguageLanguages}, tref)
 		rels[i] = mediafiles.ReleaseFacts{Name: f.item.Title, Parse: p, Size: f.item.Size, Protocol: f.item.Protocol, Seeders: f.item.Seeders, ClaimedSeeders: f.item.ClaimedSeeders,
-			PublishedAt: f.item.Published, InfoHash: f.item.InfoHash, SourcePriority: f.src.Priority, Dangerous: bad.has(listingHash(f.item.InfoHash, f.item.Link), f.item.Title)}
+			PublishedAt: f.item.Published, InfoHash: f.item.InfoHash, SourcePriority: f.src.Priority, Freeleech: f.item.Freeleech, Dangerous: bad.has(listingHash(f.item.InfoHash, f.item.Link), f.item.Title)}
 		m := mediafiles.MatchRelease(p, []mediafiles.TitleRef{tref})
 		byID := m.Title == nil && (f.byID || set.sameID(f.item))
 		if byID {
@@ -388,7 +388,7 @@ func (s *Searcher) judgeShow(ctx context.Context, set showSet, all []found, hand
 		m, byID := ms[i], byIDs[i]
 		pv.prepare(i, &rels[i])
 		set.upgrades = pv.upgradesOf(i)
-		ss := mediafiles.SlotSet{Match: m, MinSeeders: f.src.MinSeeders, HandSearch: hand, Listing: set.listing, SkipGate: skipGate, Out: true,
+		ss := mediafiles.SlotSet{Match: m, MinSeeders: f.src.MinSeeders, FreeleechOnly: f.src.Limits.FreeleechOnly, HandSearch: hand, Listing: set.listing, SkipGate: skipGate, Out: true,
 			Checks: checks}
 		if byID {
 			// Kept with the Release, so it stays matched when it is judged again while it waits.

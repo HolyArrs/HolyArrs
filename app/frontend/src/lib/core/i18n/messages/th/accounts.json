@@ -452,5 +452,21 @@
 	"accounts.appTokens.remove": "ลบ",
 	"accounts.appTokens.removeLabel": "ลบการลงชื่อเข้าใช้ของแอปบน {device}",
 	"accounts.appTokens.removed": "{device} ออกจากระบบแล้ว",
-	"accounts.appTokens.failed": "ลบการลงชื่อเข้าใช้ของแอปไม่สำเร็จ"
+	"accounts.appTokens.failed": "ลบการลงชื่อเข้าใช้ของแอปไม่สำเร็จ",
+	"accounts.account.favourites": "รายการโปรดใน {server}",
+	"accounts.account.favouriteAdd": "เพิ่มสิ่งที่ฉันขอเป็นรายการโปรด",
+	"accounts.account.favouriteAddHint": "เมื่อมาถึง และจะนำออกหากลบคำขอ",
+	"accounts.account.trakt": "Trakt",
+	"accounts.account.traktDesc": "ลงชื่อเข้าใช้ด้วยบัญชี Trakt ของคุณเองเพื่อดึงสิ่งที่คุณดูที่นั่นเข้ามา",
+	"accounts.account.traktBringIn": "ดึงสิ่งที่ฉันดูจากที่อื่นเข้ามา",
+	"accounts.account.traktBringInHint": "สิ่งที่คุณดูบน Trakt จะแสดงว่าดูแล้วในคลังของคุณ",
+	"accounts.account.traktNotSignedIn": "ยังไม่ได้ลงชื่อเข้าใช้ Trakt",
+	"accounts.account.traktSignIn": "เข้าสู่ระบบด้วย Trakt",
+	"accounts.account.traktSignedInAs": "เข้าสู่ระบบเป็น {name} แล้ว",
+	"accounts.account.traktDeviceSteps": "บนอุปกรณ์ใดก็ได้ เปิด <a>{url}</a> แล้วป้อน <code>{code}</code> หน้านี้จะรอจนกว่าคุณจะอนุมัติ",
+	"accounts.account.traktSignOut": "ออกจากระบบ Trakt",
+	"accounts.account.traktSignedIn": "เข้าสู่ระบบ Trakt แล้ว",
+	"accounts.account.traktSignedOut": "ออกจากระบบ Trakt แล้ว",
+	"accounts.account.traktDenied": "การเข้าสู่ระบบ Trakt ถูกปฏิเสธ",
+	"accounts.account.traktExpired": "รหัสหมดอายุแล้ว เริ่มใหม่อีกครั้ง"
 }

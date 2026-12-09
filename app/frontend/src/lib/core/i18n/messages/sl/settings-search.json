@@ -23,6 +23,8 @@
 	"settings.search.refuseEarlyHint": "Verjetno ponaredki. »Izberi izdajo« jih še vedno prikaže, z opozorilom.",
 	"settings.search.refuseTiny": "Zavrni ponaredke po velikosti in vrsti datoteke",
 	"settings.search.refuseTinyHint": "Premajhne izdaje, prazne datoteke, odrezani videi ter .wmv ali .asf pod imeni HD",
+	"settings.search.wrongAudio": "Zavrni prenose z napačnim zvokom",
+	"settings.search.wrongAudioHint": "Če manjka jezik, ki ga zahteva Različica, se izdaja zavrne in iskanje ponovi. Neimenovane sledi še naprej čakajo na pregled.",
 	"settings.search.grace": "Koliko ur je izdaja lahko zgodnja",
 	"settings.search.graceHint": "Zaradi časovnih pasov. Privzeto 24.",
 	"settings.search.floors": "Preveri velikosti datotek ob uvozu",

@@ -95,5 +95,6 @@
 	"settings.outsideLists.traktSignOut": "Logg ut av Trakt",
 	"settings.outsideLists.traktSignedIn": "Logget inn på Trakt",
 	"settings.outsideLists.traktSignedOut": "Logget ut av Trakt",
-	"settings.outsideLists.traktClientSecretLabel": "Klienthemmelighet (bare hvis Trakt-appen din har en)"
+	"settings.outsideLists.traktClientSecretLabel": "Klienthemmelighet (bare hvis Trakt-appen din har en)",
+	"settings.outsideLists.traktOwnerOnly": "Her er det bare eieren som logger inn med Trakt. Logg inn med din egen Trakt under <a>Min konto</a>."
 }

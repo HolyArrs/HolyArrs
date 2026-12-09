@@ -13,6 +13,9 @@ const infoURLKey = "info_url"
 // stored Release.
 const fileCountKey = "file_count"
 
+// freeleechKey marks a stored torrent Release its Source called freeleech.
+const freeleechKey = "freeleech"
+
 // storedFileCount reads back the count kept with a Release: 0 when the Source
 // gave none. Usenet counts are not files on disk, so only torrents keep one.
 func storedFileCount(parsed map[string]any) int {

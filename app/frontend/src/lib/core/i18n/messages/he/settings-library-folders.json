@@ -72,6 +72,7 @@
 	"settings.libraryFolders.newAudioHint": "קודי שפה, למשל it. סרטים וסדרות חדשים כאן מקבלים אותם בעותק הראשי. ריק מקבל כל שמע.",
 	"settings.libraryFolders.lookOnly": "לצפייה בלבד: לעולם לא לשנות קבצים כאן",
 	"settings.libraryFolders.lookOnlyHint": "HolyArrs מציג מה יש בתיקייה הזו כדי שתדע שזה אצלך, אבל לעולם לא מוריד אליה, משנה שמות, מעביר או מוחק בה דבר. לקבצים שאפליקציה אחרת מנהלת, כמו קישורי .strm.",
+	"settings.libraryFolders.lookOnlyOneFile": "כדי למנוע החלפה של קובץ אחד בלבד, השתמשו במקום זאת ב-{label} בדף הכותר.",
 	"settings.libraryFolders.lookOnlyState": "לצפייה בלבד",
 	"settings.libraryFolders.flat": "הסרטים הם קבצים ישירות בתיקייה הזו",
 	"settings.libraryFolders.flatHint": "הפעל אם הסרטים שלך נמצאים כאן כקבצים, בלי תיקייה לכל אחד. גם סרטים חדשים יישמרו כאן כקבצים. שינוי ההגדרה אף פעם לא מזיז קובץ.",

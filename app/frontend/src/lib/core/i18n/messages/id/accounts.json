@@ -452,5 +452,21 @@
 	"accounts.appTokens.remove": "Hapus",
 	"accounts.appTokens.removeLabel": "Hapus login aplikasi di {device}",
 	"accounts.appTokens.removed": "{device} sudah keluar",
-	"accounts.appTokens.failed": "Login aplikasi tidak bisa dihapus"
+	"accounts.appTokens.failed": "Login aplikasi tidak bisa dihapus",
+	"accounts.account.favourites": "Favorit {server}",
+	"accounts.account.favouriteAdd": "Jadikan favorit apa yang saya minta",
+	"accounts.account.favouriteAddHint": "Begitu tiba. Dilepas lagi jika permintaan dihapus.",
+	"accounts.account.trakt": "Trakt",
+	"accounts.account.traktDesc": "Masuk dengan akun Trakt Anda sendiri untuk membawa apa yang Anda tonton di sana.",
+	"accounts.account.traktBringIn": "Bawa yang saya tonton di tempat lain",
+	"accounts.account.traktBringInHint": "Yang Anda tonton di Trakt tampil sebagai sudah ditonton di Pustaka Anda.",
+	"accounts.account.traktNotSignedIn": "Belum masuk ke Trakt",
+	"accounts.account.traktSignIn": "Masuk dengan Trakt",
+	"accounts.account.traktSignedInAs": "Masuk sebagai {name}.",
+	"accounts.account.traktDeviceSteps": "Di perangkat apa pun, buka <a>{url}</a> dan masukkan <code>{code}</code>. Halaman ini menunggu sampai kamu menyetujui.",
+	"accounts.account.traktSignOut": "Keluar dari Trakt",
+	"accounts.account.traktSignedIn": "Sudah masuk ke Trakt",
+	"accounts.account.traktSignedOut": "Sudah keluar dari Trakt",
+	"accounts.account.traktDenied": "Masuk ke Trakt ditolak.",
+	"accounts.account.traktExpired": "Kodenya kedaluwarsa. Mulai lagi."
 }

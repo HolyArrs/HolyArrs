@@ -83,5 +83,9 @@
 	"settings.requests.cleanupOn": "在 {service} · {size}",
 	"settings.requests.cleanupRemove": "移除",
 	"settings.requests.plexAdd": "把請求的作品加入 Plex 想看清單",
-	"settings.requests.plexAddHint": "每個人在「我的帳號」中為自己開啟。自己手動加入的作品永遠不會被移除。"
+	"settings.requests.plexAddHint": "每個人在「我的帳號」中為自己開啟。自己手動加入的作品永遠不會被移除。",
+	"settings.requests.favourites": "Jellyfin 與 Emby 最愛",
+	"settings.requests.favouritesDesc": "它們沒有想看清單，因此作品到達後才會標記。",
+	"settings.requests.favouritesOn": "將請求的作品標記為最愛",
+	"settings.requests.favouritesOnHint": "每個人在「我的帳號」中為自己開啟。自己手動加入的最愛永遠不會被移除。"
 }

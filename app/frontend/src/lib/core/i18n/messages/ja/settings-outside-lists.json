@@ -95,5 +95,6 @@
 	"settings.outsideLists.traktSignOut": "Trakt からサインアウト",
 	"settings.outsideLists.traktSignedIn": "Trakt にサインインしました",
 	"settings.outsideLists.traktSignedOut": "Trakt からサインアウトしました",
-	"settings.outsideLists.traktClientSecretLabel": "クライアントシークレット（Trakt アプリにある場合のみ）"
+	"settings.outsideLists.traktClientSecretLabel": "クライアントシークレット（Trakt アプリにある場合のみ）",
+	"settings.outsideLists.traktOwnerOnly": "ここで Trakt にサインインできるのは所有者だけです。自分の Trakt は<a>マイアカウント</a>でサインインしてください。"
 }

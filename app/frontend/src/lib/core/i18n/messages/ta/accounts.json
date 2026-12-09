@@ -452,5 +452,21 @@
 	"accounts.appTokens.remove": "நீக்கு",
 	"accounts.appTokens.removeLabel": "{device}-இல் ஆப் உள்நுழைவை நீக்கு",
 	"accounts.appTokens.removed": "{device} வெளியேறியது",
-	"accounts.appTokens.failed": "ஆப் உள்நுழைவை நீக்க முடியவில்லை"
+	"accounts.appTokens.failed": "ஆப் உள்நுழைவை நீக்க முடியவில்லை",
+	"accounts.account.favourites": "{server} பிடித்தவை",
+	"accounts.account.favouriteAdd": "நான் கோருவதைப் பிடித்தவையாகக் குறி",
+	"accounts.account.favouriteAddHint": "வந்தவுடன். கோரிக்கை நீக்கப்பட்டால் இதுவும் நீக்கப்படும்.",
+	"accounts.account.trakt": "Trakt",
+	"accounts.account.traktDesc": "அங்கு பார்ப்பதைக் கொண்டுவர உங்கள் சொந்த Trakt கணக்கில் உள்நுழையுங்கள்.",
+	"accounts.account.traktBringIn": "வேறு இடங்களில் பார்ப்பதைக் கொண்டுவா",
+	"accounts.account.traktBringInHint": "Trakt-இல் பார்த்தவை உங்கள் நூலகத்தில் பார்த்தவையாகக் காட்டப்படும்.",
+	"accounts.account.traktNotSignedIn": "Trakt-இல் உள்நுழையவில்லை",
+	"accounts.account.traktSignIn": "Trakt மூலம் உள்நுழை",
+	"accounts.account.traktSignedInAs": "{name} ஆக உள்நுழைந்துள்ளீர்கள்.",
+	"accounts.account.traktDeviceSteps": "எந்தச் சாதனத்திலும் <a>{url}</a> ஐத் திறந்து <code>{code}</code> ஐ உள்ளிடுங்கள். நீங்கள் அனுமதிக்கும் வரை இந்தப் பக்கம் காத்திருக்கும்.",
+	"accounts.account.traktSignOut": "Trakt இலிருந்து வெளியேறு",
+	"accounts.account.traktSignedIn": "Trakt இல் உள்நுழைந்தீர்கள்",
+	"accounts.account.traktSignedOut": "Trakt இலிருந்து வெளியேறினீர்கள்",
+	"accounts.account.traktDenied": "Trakt உள்நுழைவு மறுக்கப்பட்டது.",
+	"accounts.account.traktExpired": "குறியீடு காலாவதியானது. மீண்டும் தொடங்குங்கள்."
 }

@@ -452,5 +452,21 @@
 	"accounts.appTokens.remove": "Remover",
 	"accounts.appTokens.removeLabel": "Remover o login do app em {device}",
 	"accounts.appTokens.removed": "{device} foi desconectado",
-	"accounts.appTokens.failed": "Não foi possível remover o login do app"
+	"accounts.appTokens.failed": "Não foi possível remover o login do app",
+	"accounts.account.favourites": "Favoritos do {server}",
+	"accounts.account.favouriteAdd": "Marcar como favorito o que eu pedir",
+	"accounts.account.favouriteAddHint": "Quando chegar. É removido se o pedido for excluído.",
+	"accounts.account.trakt": "Trakt",
+	"accounts.account.traktDesc": "Entre com sua própria conta do Trakt para trazer o que você assiste lá.",
+	"accounts.account.traktBringIn": "Trazer o que assisto em outros lugares",
+	"accounts.account.traktBringInHint": "O que você assistiu no Trakt aparece como assistido na sua biblioteca.",
+	"accounts.account.traktNotSignedIn": "Não conectado ao Trakt",
+	"accounts.account.traktSignIn": "Entrar com o Trakt",
+	"accounts.account.traktSignedInAs": "Conectado como {name}.",
+	"accounts.account.traktDeviceSteps": "Em qualquer dispositivo, abra <a>{url}</a> e digite <code>{code}</code>. Esta página espera até você aprovar.",
+	"accounts.account.traktSignOut": "Sair do Trakt",
+	"accounts.account.traktSignedIn": "Conectado ao Trakt",
+	"accounts.account.traktSignedOut": "Desconectado do Trakt",
+	"accounts.account.traktDenied": "O login no Trakt foi recusado.",
+	"accounts.account.traktExpired": "O código expirou. Comece de novo."
 }

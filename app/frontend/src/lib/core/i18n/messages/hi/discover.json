@@ -743,6 +743,7 @@
 	"discover.leftovers.rescanFailed": "फ़ोल्डर फिर से स्कैन नहीं हो सका",
 	"discover.leftovers.title": "बची हुई फ़ाइलें",
 	"discover.leftovers.intro": "इस फ़ोल्डर की फ़ाइलें जो किसी एपिसोड से नहीं जुड़तीं। मिलाने पर वे अपनी जगह पर ही रहती हैं।",
+	"discover.leftovers.introMovie": "इस फ़ोल्डर की वे फ़ाइलें जो फ़िल्म की फ़ाइल नहीं हैं। मिलाने पर वे जहाँ हैं वहीं रहती हैं।",
 	"discover.leftovers.countOne": "1 बची हुई फ़ाइल",
 	"discover.leftovers.countOther": "{n} बची हुई फ़ाइलें",
 	"discover.leftovers.none": "कोई बची हुई फ़ाइल नहीं",
@@ -814,5 +815,16 @@
 	"discover.titleOwned.downloaded": "डाउनलोड हो गया",
 	"discover.titleLibrary.leftInDownloader": "फ़ाइलें डाउनलोडर में ही रहती हैं।",
 	"discover.titleLibrary.leftInDownloaderShort": "डाउनलोड हो गया · डाउनलोडर में छोड़ा गया",
-	"discover.titleLibrary.onItsWayDownloader": "डाउनलोडर में डाउनलोड हो रहा है"
+	"discover.titleLibrary.onItsWayDownloader": "डाउनलोडर में डाउनलोड हो रहा है",
+	"discover.leftovers.reason.extra": "एक एक्स्ट्रा, जैसे ट्रेलर",
+	"discover.leftovers.copyOfMovie": "इस फ़िल्म की एक और कॉपी",
+	"discover.leftovers.copyOfEpisode": "{ep} की एक और कॉपी",
+	"discover.leftovers.copiesOne": "1 अतिरिक्त कॉपी",
+	"discover.leftovers.copiesOther": "{n} अतिरिक्त कॉपी",
+	"discover.leftovers.delete": "मिटाएँ",
+	"discover.leftovers.deleteTitle": "यह कॉपी मिटाएँ?",
+	"discover.leftovers.deleteBody": "हाल ही में मिटाए गए में जाती है। जो फ़ाइल आप देखते हैं वह रहती है।",
+	"discover.leftovers.deleteCopy": "कॉपी मिटाएँ",
+	"discover.leftovers.copyDeleted": "कॉपी मिटा दी गई",
+	"discover.leftovers.deleteFailed": "कॉपी नहीं मिटाई जा सकी"
 }

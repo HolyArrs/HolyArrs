@@ -452,5 +452,21 @@
 	"accounts.appTokens.remove": "移除",
 	"accounts.appTokens.removeLabel": "移除 {device} 上的应用登录",
 	"accounts.appTokens.removed": "{device} 已退出登录",
-	"accounts.appTokens.failed": "无法移除应用登录"
+	"accounts.appTokens.failed": "无法移除应用登录",
+	"accounts.account.favourites": "{server} 收藏",
+	"accounts.account.favouriteAdd": "将我请求的内容加入收藏",
+	"accounts.account.favouriteAddHint": "到达后添加。请求被删除时会取消收藏。",
+	"accounts.account.trakt": "Trakt",
+	"accounts.account.traktDesc": "用你自己的 Trakt 账号登录，把你在那里看过的内容带进来。",
+	"accounts.account.traktBringIn": "带入我在别处看过的内容",
+	"accounts.account.traktBringInHint": "你在 Trakt 上看过的内容会在你的媒体库中显示为已看。",
+	"accounts.account.traktNotSignedIn": "未登录 Trakt",
+	"accounts.account.traktSignIn": "使用 Trakt 登录",
+	"accounts.account.traktSignedInAs": "已登录为 {name}。",
+	"accounts.account.traktDeviceSteps": "在任意设备上打开 <a>{url}</a> 并输入 <code>{code}</code>。此页面会等待你批准。",
+	"accounts.account.traktSignOut": "退出 Trakt",
+	"accounts.account.traktSignedIn": "已登录 Trakt",
+	"accounts.account.traktSignedOut": "已退出 Trakt",
+	"accounts.account.traktDenied": "Trakt 登录被拒绝。",
+	"accounts.account.traktExpired": "代码已过期。请重新开始。"
 }

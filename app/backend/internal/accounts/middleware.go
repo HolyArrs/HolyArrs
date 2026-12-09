@@ -146,7 +146,7 @@ func (a *Auth) Middleware(next http.Handler) http.Handler {
 				return
 			}
 		}
-		if wantsPage(r) {
+		if wantsPage(r) && r.URL.Path != "/metrics" {
 			http.Redirect(w, r, "/login", http.StatusSeeOther)
 			return
 		}
@@ -341,9 +341,10 @@ func requestKey(r *http.Request) string {
 	return ""
 }
 
-// bearerOffAI says the request's key came as a bearer token off the AI route.
+// bearerOffAI says the request's key came as a bearer token off the AI
+// route and off /metrics (Prometheus sends its key as a bearer token).
 func bearerOffAI(r *http.Request) bool {
-	return r.Header.Get(APIKeyHeader) == "" && !mcpPath(r.URL.Path)
+	return r.Header.Get(APIKeyHeader) == "" && !mcpPath(r.URL.Path) && r.URL.Path != "/metrics"
 }
 
 // mcpPath is the AI connection route, the only one a bearer key reaches.

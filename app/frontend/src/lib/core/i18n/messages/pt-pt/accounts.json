@@ -452,5 +452,21 @@
 	"accounts.appTokens.remove": "Remover",
 	"accounts.appTokens.removeLabel": "Remover o início de sessão da app em {device}",
 	"accounts.appTokens.removed": "{device} terminou sessão",
-	"accounts.appTokens.failed": "Não foi possível remover o início de sessão da app"
+	"accounts.appTokens.failed": "Não foi possível remover o início de sessão da app",
+	"accounts.account.favourites": "Favoritos do {server}",
+	"accounts.account.favouriteAdd": "Marcar como favorito o que eu pedir",
+	"accounts.account.favouriteAddHint": "Quando chegar. É removido se o pedido for eliminado.",
+	"accounts.account.trakt": "Trakt",
+	"accounts.account.traktDesc": "Inicie sessão com a sua própria conta Trakt para trazer o que lá vê.",
+	"accounts.account.traktBringIn": "Trazer o que vejo noutros sítios",
+	"accounts.account.traktBringInHint": "O que viu no Trakt aparece como visto na sua biblioteca.",
+	"accounts.account.traktNotSignedIn": "Sem sessão iniciada no Trakt",
+	"accounts.account.traktSignIn": "Iniciar sessão com o Trakt",
+	"accounts.account.traktSignedInAs": "Sessão iniciada como {name}.",
+	"accounts.account.traktDeviceSteps": "Em qualquer dispositivo, abra <a>{url}</a> e introduza <code>{code}</code>. Esta página espera até aprovar.",
+	"accounts.account.traktSignOut": "Terminar sessão no Trakt",
+	"accounts.account.traktSignedIn": "Sessão iniciada no Trakt",
+	"accounts.account.traktSignedOut": "Sessão terminada no Trakt",
+	"accounts.account.traktDenied": "O início de sessão no Trakt foi recusado.",
+	"accounts.account.traktExpired": "O código expirou. Comece de novo."
 }

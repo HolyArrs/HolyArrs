@@ -174,6 +174,7 @@
 	"library.import.askScanRestOne": "1 отметната папка още не е поета. Сканирането на останалите маха отметката ѝ. Да сканирам ли останалите?",
 	"library.import.askScanRestMany": "{n} отметнати папки още не са поети. Сканирането на останалите маха отметките им. Да сканирам ли останалите?",
 	"library.import.notCount": "{n} не са поети. Причините са в списъка по-долу.",
+	"library.import.extraCount": "Записани като допълнителни копия на заглавия, които вече са в библиотеката: {n}.",
 	"library.import.first": "Първите {limit} папки, до {next}.",
 	"library.import.adoptFolder": "Поемане на {folder}",
 	"library.import.orOne": "Или един от тези",

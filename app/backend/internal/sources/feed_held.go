@@ -44,6 +44,17 @@ func (s *Searcher) grabHeld(ctx context.Context, by domain.Actor, jobID *int64, 
 	if err != nil {
 		return 0, err
 	}
+	// While automatic downloads are off a wait that is over sends nothing: the
+	// Slot goes back to looking and says why, and a person can still choose.
+	if s.autoOff(ctx) {
+		for _, sl := range slots {
+			_ = s.Store.Write(ctx, func(tx *sql.Tx) error {
+				return unholdTx(tx, *sl.HeldReleaseID, autoOffWhy, by, sl.ID)
+			})
+			s.publish("slot", map[string]any{"id": sl.ID, "state": mediafiles.SlotWanted, "reason": autoOffWhy})
+		}
+		return 0, nil
+	}
 	n := 0
 	done := map[int64]bool{}
 	for _, sl := range slots {

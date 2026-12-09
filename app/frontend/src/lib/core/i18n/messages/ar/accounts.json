@@ -452,5 +452,21 @@
 	"accounts.appTokens.remove": "إزالة",
 	"accounts.appTokens.removeLabel": "إزالة تسجيل دخول التطبيق على {device}",
 	"accounts.appTokens.removed": "تم تسجيل خروج {device}",
-	"accounts.appTokens.failed": "تعذّرت إزالة تسجيل دخول التطبيق"
+	"accounts.appTokens.failed": "تعذّرت إزالة تسجيل دخول التطبيق",
+	"accounts.account.favourites": "مفضلات {server}",
+	"accounts.account.favouriteAdd": "أضِف ما أطلبه إلى المفضلة",
+	"accounts.account.favouriteAddHint": "عند وصوله. ويُزال إذا أُزيل الطلب.",
+	"accounts.account.trakt": "Trakt",
+	"accounts.account.traktDesc": "سجّل الدخول بحسابك الخاص في Trakt لجلب ما تشاهده هناك.",
+	"accounts.account.traktBringIn": "جلب ما أشاهده في أماكن أخرى",
+	"accounts.account.traktBringInHint": "ما شاهدته على Trakt يظهر كمُشاهَد في مكتبتك.",
+	"accounts.account.traktNotSignedIn": "لم تسجّل الدخول إلى Trakt",
+	"accounts.account.traktSignIn": "تسجيل الدخول عبر Trakt",
+	"accounts.account.traktSignedInAs": "تم تسجيل الدخول باسم {name}.",
+	"accounts.account.traktDeviceSteps": "على أي جهاز، افتح <a>{url}</a> وأدخل <code>{code}</code>. تنتظر هذه الصفحة حتى توافق.",
+	"accounts.account.traktSignOut": "تسجيل الخروج من Trakt",
+	"accounts.account.traktSignedIn": "تم تسجيل الدخول إلى Trakt",
+	"accounts.account.traktSignedOut": "تم تسجيل الخروج من Trakt",
+	"accounts.account.traktDenied": "تم رفض تسجيل الدخول إلى Trakt.",
+	"accounts.account.traktExpired": "انتهت صلاحية الرمز. ابدأ من جديد."
 }

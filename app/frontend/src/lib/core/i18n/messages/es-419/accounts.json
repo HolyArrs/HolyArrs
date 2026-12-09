@@ -452,5 +452,21 @@
 	"accounts.appTokens.remove": "Quitar",
 	"accounts.appTokens.removeLabel": "Quitar el inicio de sesión de la app en {device}",
 	"accounts.appTokens.removed": "{device} cerró sesión",
-	"accounts.appTokens.failed": "No se pudo quitar el inicio de sesión de la app"
+	"accounts.appTokens.failed": "No se pudo quitar el inicio de sesión de la app",
+	"accounts.account.favourites": "Favoritos de {server}",
+	"accounts.account.favouriteAdd": "Marcar como favorito lo que solicito",
+	"accounts.account.favouriteAddHint": "Cuando llega. Se quita si se elimina la solicitud.",
+	"accounts.account.trakt": "Trakt",
+	"accounts.account.traktDesc": "Inicia sesión con tu propia cuenta de Trakt para traer lo que ves allí.",
+	"accounts.account.traktBringIn": "Traer lo que veo en otros lugares",
+	"accounts.account.traktBringInHint": "Lo que viste en Trakt aparece como visto en tu biblioteca.",
+	"accounts.account.traktNotSignedIn": "No iniciaste sesión en Trakt",
+	"accounts.account.traktSignIn": "Iniciar sesión con Trakt",
+	"accounts.account.traktSignedInAs": "Sesión iniciada como {name}.",
+	"accounts.account.traktDeviceSteps": "En cualquier dispositivo, abre <a>{url}</a> e introduce <code>{code}</code>. Esta página espera hasta que lo apruebes.",
+	"accounts.account.traktSignOut": "Cerrar sesión en Trakt",
+	"accounts.account.traktSignedIn": "Sesión iniciada en Trakt",
+	"accounts.account.traktSignedOut": "Sesión de Trakt cerrada",
+	"accounts.account.traktDenied": "Se rechazó el inicio de sesión en Trakt.",
+	"accounts.account.traktExpired": "El código caducó. Vuelve a empezar."
 }

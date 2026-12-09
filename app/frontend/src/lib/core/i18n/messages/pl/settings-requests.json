@@ -83,5 +83,9 @@
 	"settings.requests.cleanupOn": "W {service} · {size}",
 	"settings.requests.cleanupRemove": "Usuń",
 	"settings.requests.plexAdd": "Dodawaj tytuły z próśb do list obserwowanych w Plex",
-	"settings.requests.plexAddHint": "Każdy włącza to dla siebie w Moje konto. Tytuł dodany ręcznie nigdy nie jest usuwany."
+	"settings.requests.plexAddHint": "Każdy włącza to dla siebie w Moje konto. Tytuł dodany ręcznie nigdy nie jest usuwany.",
+	"settings.requests.favourites": "Ulubione w Jellyfin i Emby",
+	"settings.requests.favouritesDesc": "Nie mają listy obserwowanych, więc tytuł jest oznaczany, gdy dotrze.",
+	"settings.requests.favouritesOn": "Oznaczaj proszone tytuły jako ulubione",
+	"settings.requests.favouritesOnHint": "Każdy włącza to dla siebie w Moje konto. Ulubione oznaczone ręcznie nigdy nie jest usuwane."
 }

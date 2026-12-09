@@ -452,5 +452,21 @@
 	"accounts.appTokens.remove": "Entfernen",
 	"accounts.appTokens.removeLabel": "App-Anmeldung auf {device} entfernen",
 	"accounts.appTokens.removed": "{device} ist abgemeldet",
-	"accounts.appTokens.failed": "App-Anmeldung konnte nicht entfernt werden"
+	"accounts.appTokens.failed": "App-Anmeldung konnte nicht entfernt werden",
+	"accounts.account.favourites": "{server}-Favoriten",
+	"accounts.account.favouriteAdd": "Was ich anfrage, als Favorit markieren",
+	"accounts.account.favouriteAddHint": "Sobald es da ist. Wird wieder entfernt, wenn die Anfrage entfernt wird.",
+	"accounts.account.trakt": "Trakt",
+	"accounts.account.traktDesc": "Melde dich mit deinem eigenen Trakt-Konto an, um zu übernehmen, was du dort schaust.",
+	"accounts.account.traktBringIn": "Übernehmen, was ich woanders schaue",
+	"accounts.account.traktBringInHint": "Was du auf Trakt geschaut hast, erscheint in deiner Bibliothek als gesehen.",
+	"accounts.account.traktNotSignedIn": "Nicht bei Trakt angemeldet",
+	"accounts.account.traktSignIn": "Mit Trakt anmelden",
+	"accounts.account.traktSignedInAs": "Angemeldet als {name}.",
+	"accounts.account.traktDeviceSteps": "Öffne auf einem beliebigen Gerät <a>{url}</a> und gib <code>{code}</code> ein. Diese Seite wartet, bis du zustimmst.",
+	"accounts.account.traktSignOut": "Von Trakt abmelden",
+	"accounts.account.traktSignedIn": "Bei Trakt angemeldet",
+	"accounts.account.traktSignedOut": "Von Trakt abgemeldet",
+	"accounts.account.traktDenied": "Die Trakt-Anmeldung wurde abgelehnt.",
+	"accounts.account.traktExpired": "Der Code ist abgelaufen. Fang neu an."
 }

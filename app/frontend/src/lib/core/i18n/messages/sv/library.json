@@ -174,6 +174,7 @@
 	"library.import.askScanRestOne": "1 markerad mapp är inte övertagen ännu. Skannar du resten försvinner markeringen. Skanna resten?",
 	"library.import.askScanRestMany": "{n} markerade mappar är inte övertagna ännu. Skannar du resten försvinner markeringarna. Skanna resten?",
 	"library.import.notCount": "{n} inte övertagna. Orsakerna står i listan nedan.",
+	"library.import.extraCount": "Registrerade som extra kopior av titlar som redan finns i Biblioteket: {n}.",
 	"library.import.first": "De första {limit} mapparna, till och med {next}.",
 	"library.import.adoptFolder": "Överta {folder}",
 	"library.import.orOne": "Eller en av dessa",

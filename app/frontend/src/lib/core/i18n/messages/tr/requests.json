@@ -257,6 +257,8 @@
 	"requests.add.followHint": "Takvimimde göster.",
 	"requests.add.cancel": "Vazgeç",
 	"requests.add.submit": "Kütüphaneye ekle",
+	"requests.add.laterHint": "İndirmeden kitaplığa ekler. Yer açılınca Şimdi indir'i seçin.",
+	"requests.add.later": "Sonrası için ekle",
 	"requests.add.submitChoose": "Ekle ve sürüm seç",
 	"requests.addArtist.albums": "Güncel tutulacak albümler",
 	"requests.addArtist.newAlbums": "Yeni albümler",

@@ -83,5 +83,9 @@
 	"settings.requests.cleanupOn": "{service} · {size}",
 	"settings.requests.cleanupRemove": "Pašalinti",
 	"settings.requests.plexAdd": "Pridėti užsakytus pavadinimus į Plex stebėjimo sąrašus",
-	"settings.requests.plexAddHint": "Kiekvienas tai įsijungia sau skiltyje Mano paskyra. Rankiniu būdu pridėtas pavadinimas niekada nepašalinamas."
+	"settings.requests.plexAddHint": "Kiekvienas tai įsijungia sau skiltyje Mano paskyra. Rankiniu būdu pridėtas pavadinimas niekada nepašalinamas.",
+	"settings.requests.favourites": "Jellyfin ir Emby mėgstami",
+	"settings.requests.favouritesDesc": "Jie neturi stebėjimo sąrašo, todėl pavadinimas pažymimas, kai atkeliauja.",
+	"settings.requests.favouritesOn": "Žymėti užsakytus pavadinimus kaip mėgstamus",
+	"settings.requests.favouritesOnHint": "Kiekvienas tai įsijungia sau skiltyje Mano paskyra. Rankiniu būdu pažymėtas mėgstamas niekada nenuimamas."
 }

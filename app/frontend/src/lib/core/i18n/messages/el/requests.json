@@ -253,6 +253,8 @@
 	"requests.add.followHint": "Εμφάνιση στο ημερολόγιό μου.",
 	"requests.add.cancel": "Ακύρωση",
 	"requests.add.submit": "Προσθήκη στη Βιβλιοθήκη",
+	"requests.add.laterHint": "Το προσθέτει στη βιβλιοθήκη χωρίς λήψη. Επιλέξτε Λήψη τώρα όταν έχετε χώρο.",
+	"requests.add.later": "Προσθήκη για αργότερα",
 	"requests.add.submitChoose": "Προσθήκη και επιλογή κυκλοφορίας",
 	"requests.addArtist.albums": "Άλμπουμ προς διατήρηση ενημερωμένων",
 	"requests.addArtist.newAlbums": "Νέα άλμπουμ",

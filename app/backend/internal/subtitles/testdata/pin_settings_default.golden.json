@@ -1,5 +1,6 @@
 {
   "languages": [],
+  "show_languages": null,
   "search_movies": true,
   "search_shows": true,
   "pass_mark_movie": 70,
