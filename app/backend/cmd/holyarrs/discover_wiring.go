@@ -31,6 +31,10 @@ func (a *handlers) wireExplore() {
 	e.KnownRating = a.knownRating
 	e.LookupRating = a.lookupRating
 	e.QueueCardArt = e.Cards.QueuePool
+	if a.s.MetadataModes != nil {
+		// A Top 10 that was off a moment ago is asked again at once.
+		a.s.MetadataModes.AlsoOnSet(a.serviceTop.ForgetMisses)
+	}
 	e.LookupsOff = func() bool { return a.s.MetadataModes != nil && a.s.MetadataModes.Current() == metadata.ModeOff }
 }
 

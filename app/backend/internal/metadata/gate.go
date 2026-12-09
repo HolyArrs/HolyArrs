@@ -288,6 +288,10 @@ func (g *Gate) allowed(req *http.Request) bool {
 	}
 	// The server's address may carry a path of its own.
 	path := req.URL.Path
+	// No climbing out of an allowed path ("/v1/anime/map/../tmdb").
+	if strings.Contains(path, "..") || strings.Contains(req.URL.RawPath, "%") {
+		return false
+	}
 	if i := strings.Index(path, "/v1/"); i >= 0 {
 		path = path[i:]
 	}

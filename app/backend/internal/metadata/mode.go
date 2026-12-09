@@ -66,6 +66,20 @@ type Modes struct {
 	extras atomic.Bool
 	// OnSet runs after a mode is picked in Settings; set once at start.
 	OnSet func()
+	also  []func()
+}
+
+// AlsoOnSet adds f to what runs after a mode or the extras switch is
+// picked in Settings; called at start only.
+func (m *Modes) AlsoOnSet(f func()) { m.also = append(m.also, f) }
+
+func (m *Modes) changed() {
+	if m.OnSet != nil {
+		m.OnSet()
+	}
+	for _, f := range m.also {
+		f()
+	}
 }
 
 // NewModes reads the Docker settings with getenv: EnvMode, else
@@ -124,9 +138,7 @@ func (m *Modes) Set(v Mode) error {
 		return errors.New("mode must be full, own or off")
 	}
 	m.cur.Store(v)
-	if m.OnSet != nil {
-		m.OnSet()
-	}
+	m.changed()
 	return nil
 }
 
@@ -140,9 +152,7 @@ func (m *Modes) SetExtras(on bool) error {
 		return ErrModeLocked
 	}
 	m.extras.Store(on)
-	if m.OnSet != nil {
-		m.OnSet()
-	}
+	m.changed()
 	return nil
 }
 
