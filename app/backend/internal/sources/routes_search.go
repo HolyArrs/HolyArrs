@@ -246,13 +246,14 @@ func SearchError(w http.ResponseWriter, err error) {
 
 // bulkSearch queues one search_missing Job for the whole Missing list or
 // the whole Better copy list; {"kind": "movie", "show" or "artist"} keeps it
-// to that kind.
+// to that kind, and "library_folder_id" to the Versions in one Library folder.
 func (h *Handlers) bulkSearch(which string) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		var in struct {
-			Kind string `json:"kind"`
+			Kind   string `json:"kind"`
+			Folder int64  `json:"library_folder_id"`
 		}
-		if r.ContentLength != 0 && !webserver.Decode(w, r, &in, `send nothing for everything, or {"kind": "movie", "show" or "artist"}`) {
+		if r.ContentLength != 0 && !webserver.Decode(w, r, &in, `send nothing for everything, or {"kind": "movie", "show" or "artist", "library_folder_id": <id>}`) {
 			return
 		}
 		params, key := map[string]any{"which": which}, "search_missing:"+which
@@ -263,6 +264,13 @@ func (h *Handlers) bulkSearch(which string) http.HandlerFunc {
 		default:
 			webserver.Fail(w, http.StatusBadRequest, `kind must be "movie", "show" or "artist"`)
 			return
+		}
+		if in.Folder < 0 {
+			webserver.Fail(w, http.StatusBadRequest, `library_folder_id must be a Library folder id`)
+			return
+		}
+		if in.Folder > 0 {
+			params["library_folder_id"], key = in.Folder, key+":folder:"+strconv.FormatInt(in.Folder, 10)
 		}
 		id, _, err := h.Queue.Enqueue(r.Context(), jobs.KindSearchMissing, nil, params, key, actorOf(r))
 		if err != nil {

@@ -81,6 +81,99 @@ func TestSourceIDsNeverReused(t *testing.T) {
 	}
 }
 
+func TestSourceIDsReserveDeletedImportHistory(t *testing.T) {
+	for _, tc := range []struct {
+		name           string
+		keptID, wantID int64
+		run187         bool
+		emptyAfter187  bool
+	}{
+		{"emptied before upgrade", 0, 84, false, false},
+		{"deleted newest before upgrade", 7, 84, false, false},
+		{"surviving newest", 120, 121, false, false},
+		{"already upgraded empty", 0, 84, true, false},
+		{"already upgraded populated", 7, 84, true, false},
+		{"already upgraded then emptied", 120, 121, true, true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			ctx := context.Background()
+			dir := t.TempDir()
+			old, err := Open(dir, Options{MainMigrations: upTo(t, 186)})
+			if err != nil {
+				t.Fatal(err)
+			}
+			err = old.Write(ctx, func(tx *sql.Tx) error {
+				for _, q := range []string{
+					`INSERT INTO sources(id,created_at,created_by,updated_at,updated_by,name,protocol,format,url) VALUES(83,'t','{}','t','{}','Deleted source','torrent','torznab','http://owned-source')`,
+					`INSERT INTO import_created(tbl,item_id,live) VALUES('sources',83,1),('downloaders',9999,0)`,
+					`DELETE FROM sources WHERE id=83`,
+				} {
+					if _, err := tx.Exec(q); err != nil {
+						return err
+					}
+				}
+				if tc.keptID != 0 {
+					_, err := tx.Exec(`INSERT INTO sources(id,created_at,created_by,updated_at,updated_by,name,protocol,format,url) VALUES(?,'t','{}','t','{}','Kept source','torrent','torznab','http://owned-source')`, tc.keptID)
+					return err
+				}
+				return nil
+			})
+			_ = old.Close()
+			if err != nil {
+				t.Fatal(err)
+			}
+			if tc.run187 {
+				migrated, err := Open(dir, Options{MainMigrations: upTo(t, 187)})
+				if err != nil {
+					t.Fatal(err)
+				}
+				if tc.emptyAfter187 {
+					if err := migrated.Write(ctx, func(tx *sql.Tx) error { _, err := tx.Exec(`DELETE FROM sources`); return err }); err != nil {
+						_ = migrated.Close()
+						t.Fatal(err)
+					}
+				}
+				if err := migrated.Close(); err != nil {
+					t.Fatal(err)
+				}
+			}
+			s, err := Open(dir, Options{})
+			if err != nil {
+				t.Fatal(err)
+			}
+			defer func() { _ = s.Close() }()
+			add := func(want int64) {
+				t.Helper()
+				if err := s.Write(ctx, func(tx *sql.Tx) error {
+					r, err := tx.Exec(`INSERT INTO sources(created_at,created_by,updated_at,updated_by,name,protocol,format,url) VALUES('t','{}','t','{}','New source','torrent','torznab','http://owned-source')`)
+					if err != nil {
+						return err
+					}
+					id, err := r.LastInsertId()
+					if err == nil && id != want {
+						t.Errorf("new Source id = %d, want %d", id, want)
+					}
+					return err
+				}); err != nil {
+					t.Fatal(err)
+				}
+			}
+			add(tc.wantID)
+			if err := s.Write(ctx, func(tx *sql.Tx) error { _, err := tx.Exec(`DELETE FROM sources`); return err }); err != nil {
+				t.Fatal(err)
+			}
+			if err := s.Close(); err != nil {
+				t.Fatal(err)
+			}
+			s, err = Open(dir, Options{})
+			if err != nil {
+				t.Fatal(err)
+			}
+			add(tc.wantID + 1)
+		})
+	}
+}
+
 func TestSourceIDsMigrationKeepsRows(t *testing.T) {
 	dir := t.TempDir()
 	ctx := context.Background()

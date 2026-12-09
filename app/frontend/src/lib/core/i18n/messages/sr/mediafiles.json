@@ -363,6 +363,8 @@
 	"mediafiles.copy.versionName": "Назив Верзије",
 	"mediafiles.copy.pickRules": "Правила избора",
 	"mediafiles.copy.libraryFolder": "Фасцикла библиотеке",
+	"mediafiles.sortFilter.anyFolder": "Било која фасцикла",
+	"mediafiles.sortFilter.folderId": "Фасцикла библиотеке {id}",
 	"mediafiles.copy.editionWish": "Жељено издање",
 	"mediafiles.copy.optional": "(опционо)",
 	"mediafiles.copy.editionExample": "Биоскопско",

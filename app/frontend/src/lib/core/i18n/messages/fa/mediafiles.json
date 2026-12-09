@@ -363,6 +363,8 @@
 	"mediafiles.copy.versionName": "نام نسخه",
 	"mediafiles.copy.pickRules": "قوانین انتخاب",
 	"mediafiles.copy.libraryFolder": "پوشه کتابخانه",
+	"mediafiles.sortFilter.anyFolder": "هر پوشه‌ای",
+	"mediafiles.sortFilter.folderId": "پوشه کتابخانه {id}",
 	"mediafiles.copy.editionWish": "ویرایش مورد نظر",
 	"mediafiles.copy.optional": "(اختیاری)",
 	"mediafiles.copy.editionExample": "سینمایی",
