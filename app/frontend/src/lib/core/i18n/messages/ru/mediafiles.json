@@ -364,6 +364,8 @@
 	"mediafiles.copy.versionName": "Название варианта",
 	"mediafiles.copy.pickRules": "Правила отбора",
 	"mediafiles.copy.libraryFolder": "Папка Медиатеки",
+	"mediafiles.sortFilter.anyFolder": "Любая папка",
+	"mediafiles.sortFilter.folderId": "Папка Медиатеки {id}",
 	"mediafiles.copy.editionWish": "Нужная версия фильма",
 	"mediafiles.copy.optional": "(необязательно)",
 	"mediafiles.copy.editionExample": "Theatrical",

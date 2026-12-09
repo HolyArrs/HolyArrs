@@ -363,6 +363,8 @@
 	"mediafiles.copy.versionName": "Názov Verzie",
 	"mediafiles.copy.pickRules": "Pravidlá výberu",
 	"mediafiles.copy.libraryFolder": "Priečinok Knižnice",
+	"mediafiles.sortFilter.anyFolder": "Ľubovoľný priečinok",
+	"mediafiles.sortFilter.folderId": "Priečinok Knižnice {id}",
 	"mediafiles.copy.editionWish": "Požadovaná edícia",
 	"mediafiles.copy.optional": "(nepovinné)",
 	"mediafiles.copy.editionExample": "Kinová verzia",

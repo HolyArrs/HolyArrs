@@ -363,6 +363,8 @@
   "mediafiles.copy.versionName": "Heiti afbrigðis",
   "mediafiles.copy.pickRules": "Valreglur",
   "mediafiles.copy.libraryFolder": "Safnmappa",
+  "mediafiles.sortFilter.anyFolder": "Hvaða mappa sem er",
+  "mediafiles.sortFilter.folderId": "Safnmappa {id}",
   "mediafiles.copy.editionWish": "Útgáfa sem óskað er eftir",
   "mediafiles.copy.optional": "(valfrjálst)",
   "mediafiles.copy.editionExample": "Bíóútgáfa",

@@ -31,6 +31,16 @@ A movie or TV show opened from the Library starts on its **Library** tab, at the
 
 Change either in **Settings → My account → Preferences**: **Library titles open at** and **Other titles open at**, each **Overview** or **Library**. The choices are saved on your account across devices. A title that is not in your Library yet always opens on Overview. Music pages are unchanged. Returning to the Library keeps your filters.
 
+## Filter by Library folder
+
+People who manage the Library can open **Sort & filter** and choose a **Library folder** when more than one folder exists for the shelf being shown. Folders use their label, or their path when no label is set.
+
+A title matches if any of its Versions is assigned to that folder, including Versions whose files have not arrived yet. A title with several Versions in the same folder counts once. The counts reflect your other filters.
+
+With a folder chosen, **Search all missing** and **Search all for a better copy** search only the Versions in that folder.
+
+The choice stays in the page address after a reload and is included when you save a filter. Choose **Any folder**, select the chosen folder again, or remove its active filter to clear it. A saved choice for a folder that was removed can still be cleared this way.
+
 ## Sorting the Library
 
 Open **Sort & filter**, pick a sort under **Sort by**, then **Ascending** or **Descending** under **Order**. A title with no value for the sort stays at the bottom either way.

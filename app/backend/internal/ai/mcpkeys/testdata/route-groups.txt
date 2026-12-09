@@ -512,6 +512,7 @@ POST /api/v1/downloads/clear-now delete
 POST /api/v1/downloads/matches/run control
 POST /api/v1/downloads/matches/{id}/pick control
 POST /api/v1/downloads/pause-all control
+POST /api/v1/downloads/refresh control
 POST /api/v1/downloads/resume-all control
 POST /api/v1/downloads/{id}/cancel-removal control
 POST /api/v1/downloads/{id}/import control

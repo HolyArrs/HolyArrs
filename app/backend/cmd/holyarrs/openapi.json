@@ -6695,6 +6695,14 @@
             "minimum": 1,
             "type": "integer"
           },
+          "search_movies": {
+            "description": "Off stops subtitle search for every movie, whatever its own wish says.",
+            "type": "boolean"
+          },
+          "search_shows": {
+            "description": "Off stops subtitle search for every show, whatever its own wish says.",
+            "type": "boolean"
+          },
           "sync_from_fps": {
             "description": "The frame rate a Sync fix offers to change from first (25).",
             "maximum": 120,
@@ -16603,6 +16611,20 @@
         "summary": "Pause everything in every Downloader",
         "x-holyarrs-part": "core",
         "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "write"
+      }
+    },
+    "/api/v1/downloads/refresh": {
+      "post": {
+        "description": "Reads every Downloader right away, also one waiting out a slow retry, and answers once those reads are done (at most 10 seconds). One that refused the sign-in stays stopped and is not waited for.",
+        "responses": {
+          "200": {
+            "description": "Every Downloader has been read, or 10 seconds passed. The page's next read shows the new rows."
+          }
+        },
+        "summary": "Read every Downloader now",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "signed_in",
         "x-holyarrs-scope": "write"
       }
     },
@@ -28824,7 +28846,7 @@
     },
     "/api/v1/search/better": {
       "post": {
-        "description": "Queues one Job that searches every Slot whose copy is below Good enough, oldest searched first, up to bulk_search_cap (default 500) a run, spaced a little apart. Send {\"kind\": \"movie\", \"show\" or \"artist\"} to search only that kind.",
+        "description": "Queues one Job that searches every Slot whose copy is below Good enough, oldest searched first, up to bulk_search_cap (default 500) a run, spaced a little apart. Send {\"kind\": \"movie\", \"show\" or \"artist\"} to search only that kind. Add {\"library_folder_id\": <id>} to search only the Versions in that Library folder.",
         "operationId": "searchBetter",
         "requestBody": {
           "content": {
@@ -28838,6 +28860,10 @@
                       "artist"
                     ],
                     "type": "string"
+                  },
+                  "library_folder_id": {
+                    "description": "Only the Versions in this Library folder; its own Job.",
+                    "type": "integer"
                   }
                 },
                 "type": "object"
@@ -28894,7 +28920,7 @@
     },
     "/api/v1/search/missing": {
       "post": {
-        "description": "Queues one Job that searches every Slot still missing, oldest searched first, up to bulk_search_cap (default 500) a run, spaced a little apart. Slots not out yet and busy Slots are skipped while bulk searches respect the Release gate. Send {\"kind\": \"movie\", \"show\" or \"artist\"} to search only that kind; it is its own Job.",
+        "description": "Queues one Job that searches every Slot still missing, oldest searched first, up to bulk_search_cap (default 500) a run, spaced a little apart. Slots not out yet and busy Slots are skipped while bulk searches respect the Release gate. Send {\"kind\": \"movie\", \"show\" or \"artist\"} to search only that kind; it is its own Job. Add {\"library_folder_id\": <id>} to search only the Versions in that Library folder.",
         "operationId": "searchMissing",
         "requestBody": {
           "content": {
@@ -28908,6 +28934,10 @@
                       "artist"
                     ],
                     "type": "string"
+                  },
+                  "library_folder_id": {
+                    "description": "Only the Versions in this Library folder; its own Job.",
+                    "type": "integer"
                   }
                 },
                 "type": "object"

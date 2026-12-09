@@ -364,6 +364,8 @@
 	"mediafiles.copy.versionName": "Назва Варіанта",
 	"mediafiles.copy.pickRules": "Правила вибору",
 	"mediafiles.copy.libraryFolder": "Тека бібліотеки",
+	"mediafiles.sortFilter.anyFolder": "Будь-яка тека",
+	"mediafiles.sortFilter.folderId": "Тека бібліотеки {id}",
 	"mediafiles.copy.editionWish": "Бажане видання",
 	"mediafiles.copy.optional": "(необов’язково)",
 	"mediafiles.copy.editionExample": "Theatrical",

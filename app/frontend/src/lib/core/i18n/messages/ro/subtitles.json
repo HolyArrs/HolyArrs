@@ -8,6 +8,8 @@
 	"subtitles.from.default": "limbile implicite",
 	"subtitles.from.episode": "setate pentru acest episod",
 	"subtitles.from.movie": "setate pentru acest film",
+	"subtitles.from.offMovies": "căutarea este oprită pentru filme",
+	"subtitles.from.offShows": "căutarea este oprită pentru seriale",
 	"subtitles.from.show": "setate pentru acest serial",
 	"subtitles.from.version": "setate pentru această Versiune",
 	"subtitles.hi.either": "Indiferent",

@@ -363,6 +363,8 @@
 	"mediafiles.copy.versionName": "Име на варианта",
 	"mediafiles.copy.pickRules": "Правила за избор",
 	"mediafiles.copy.libraryFolder": "Папка на библиотеката",
+	"mediafiles.sortFilter.anyFolder": "Всяка папка",
+	"mediafiles.sortFilter.folderId": "Папка на библиотеката {id}",
 	"mediafiles.copy.editionWish": "Желано издание",
 	"mediafiles.copy.optional": "(по избор)",
 	"mediafiles.copy.editionExample": "Кино версия",

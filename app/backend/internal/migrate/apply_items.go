@@ -292,6 +292,9 @@ func (r *run) subtitles(it Item) (string, string) {
 	}
 	cur := subtitles.ReadSettings(r.ctx, r.m.Store.Read())
 	next := cur
+	if len(sp.SearchOff) > 0 {
+		return r.subtitleSearchOff(it, cur)
+	}
 	next.Languages = nil
 	for _, w := range sp.Languages {
 		next.Languages = append(next.Languages, subtitles.Want{Language: w.Language, HearingImpaired: w.HearingImpaired, Forced: w.Forced})

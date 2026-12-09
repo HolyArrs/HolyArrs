@@ -363,6 +363,8 @@
 	"mediafiles.copy.versionName": "பதிப்பின் பெயர்",
 	"mediafiles.copy.pickRules": "தேர்வு விதிகள்",
 	"mediafiles.copy.libraryFolder": "நூலகக் கோப்புறை",
+	"mediafiles.sortFilter.anyFolder": "எந்தக் கோப்புறையும்",
+	"mediafiles.sortFilter.folderId": "நூலகக் கோப்புறை {id}",
 	"mediafiles.copy.editionWish": "விரும்பும் வெளியீட்டு வடிவம்",
 	"mediafiles.copy.optional": "(விருப்பம்)",
 	"mediafiles.copy.editionExample": "Theatrical",
