@@ -22,6 +22,10 @@ type SSOOptions struct {
 	// SavedLimits are the address rules for single sign-on set up in
 	// Settings. They come only from the environment, never from a browser.
 	SavedLimits OIDCLimits
+	// SavedRedirect is HOLYARRS_OIDC_REDIRECT_URL when single sign-on is set
+	// up in Settings: the callback offered there instead of this browser's
+	// address, for when a proxy hides the public one.
+	SavedRedirect string
 }
 
 // OIDCLimits say which provider addresses single sign-on may reach.
@@ -50,6 +54,7 @@ func SSOFromEnv(urlBase string) (SSOOptions, error) {
 	}
 	const prefix = "HOLYARRS_"
 	_, out.OIDCFromEnv = os.LookupEnv(prefix + "OIDC_ENABLED")
+	out.SavedRedirect = strings.TrimSpace(os.Getenv(prefix + "OIDC_REDIRECT_URL"))
 	// The address rules also apply to single sign-on set up in Settings.
 	var err error
 	if out.SavedLimits.AllowLocal, err = flag(prefix + "OIDC_ALLOW_LOCAL_NETWORK"); err != nil {

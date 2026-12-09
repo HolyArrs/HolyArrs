@@ -187,6 +187,9 @@ func ssoOwner(w http.ResponseWriter, r *http.Request) (webserver.Caller, bool) {
 // suggestedRedirect is the callback address as this browser reaches
 // HolyArrs; the owner registers it at the provider.
 func (a *Auth) suggestedRedirect(r *http.Request) string {
+	if a.ssoOpt.SavedRedirect != "" {
+		return a.ssoOpt.SavedRedirect
+	}
 	scheme := "http"
 	if r.TLS != nil || a.behindHTTPS(r) {
 		scheme = "https"

@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
+	"os"
 	"strings"
 	"testing"
 	"time"
@@ -347,5 +348,27 @@ func TestSSOChangeEndsTwoFactorSteps(t *testing.T) {
 	f.a.ssoMu.Unlock()
 	if code := <-done; code != 401 {
 		t.Fatalf("a dropped step finished: %d", code)
+	}
+}
+
+// HOLYARRS_OIDC_REDIRECT_URL sets the callback for single sign-on set up in
+// Settings too, so a new domain behind a proxy can be used (#1784).
+func TestSSOSavedCallbackFromEnvironment(t *testing.T) {
+	t.Setenv("HOLYARRS_OIDC_REDIRECT_URL", " https://new.example/api/v1/auth/oidc/callback ")
+	t.Setenv("HOLYARRS_OIDC_ENABLED", "")
+	os.Unsetenv("HOLYARRS_OIDC_ENABLED")
+	opt, err := SSOFromEnv("")
+	if err != nil || opt.OIDCFromEnv || opt.SavedRedirect != "https://new.example/api/v1/auth/oidc/callback" {
+		t.Fatalf("from env: %+v %v", opt, err)
+	}
+	idp := newFakeOIDC(t)
+	f := gated(t, Options{SSO: SSOOptions{SavedLimits: OIDCLimits{AllowLoopbackHTTP: true}, SavedRedirect: opt.SavedRedirect}})
+	own := ownerOf(t, f)
+	if _, out := own.do(t, f, "GET", "/api/v1/auth/sso", ""); !strings.Contains(out, `"suggested_redirect_url":"https://new.example/api/v1/auth/oidc/callback"`) {
+		t.Fatalf("view: %s", out)
+	}
+	save := map[string]any{"on": true, "issuer": idp.srv.URL, "client_id": "holyarrs", "client_secret": "s", "redirect_url": "https://new.example/api/v1/auth/oidc/callback"}
+	if resp, out := own.do(t, f, "PUT", "/api/v1/auth/sso", ssoBody(t, save)); resp.StatusCode != 200 || f.a.ssoNow().oidc.opt.RedirectURL != "https://new.example/api/v1/auth/oidc/callback" {
+		t.Fatalf("save: %d %s", resp.StatusCode, out)
 	}
 }
