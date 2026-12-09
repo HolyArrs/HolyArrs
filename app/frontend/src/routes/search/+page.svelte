@@ -504,10 +504,10 @@
 						{/each}
 					</Shelf>
 				{/if}
-				{#if plainCards.length}
-					<Shelf title={t('discover.search.moreLikeThat')} item="var(--title-item)" placeholder="wide" lines={1}>
-						{#each plainCards as { item, c } (c.key)}{@render discover(item, c)}{/each}
-					</Shelf>
+				{#if plainCards.length && !searchField.term.trim()}
+					<ul class="grid plain-grid">{#each plainCards as { item, c } (c.key)}<li>{@render discover(item, c)}</li>{/each}</ul>
+				{:else if plainCards.length}
+					<Shelf title={t('discover.search.moreLikeThat')} item="var(--title-item)" placeholder="wide" lines={1}>{#each plainCards as { item, c } (c.key)}{@render discover(item, c)}{/each}</Shelf>
 				{/if}
 			</section>
 		{/if}
@@ -776,6 +776,7 @@
 	.ghost { aspect-ratio: 3 / 4; border-radius: 16px; }
 	.more .tiles { width: 100%; }
 	.grid-sk { min-width: 0; }
+	.grid.plain-grid { margin-top: 16px; }
 	.results-sk { display: flex; flex-direction: column; gap: 32px; min-width: 0; }
 	.mood-head { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin-bottom: 8px; } .mood-head p { margin: 0; }
 	.mood { display: flex; flex-direction: column; gap: 16px; }
