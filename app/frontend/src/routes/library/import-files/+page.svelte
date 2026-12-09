@@ -255,7 +255,7 @@
 		if (!items.length) return;
 		const swaps = items.filter((x) => x.replace).length;
 		if (swaps) {
-			const atOnce = await api.get<{ delete_at_once: boolean }>('/settings/files').then((r) => r.delete_at_once, () => false);
+			const atOnce = scan?.delete_at_once === true;
 			const line = swaps === 1 ? (atOnce ? 'library.byHand.askReplaceOneForGood' : 'library.byHand.askReplaceOne') : atOnce ? 'library.byHand.askReplaceManyForGood' : 'library.byHand.askReplaceMany';
 			if (!(await ask(tr(line, { n: swaps }), { yes: tr('ui.ask.import') }))) return;
 		}
