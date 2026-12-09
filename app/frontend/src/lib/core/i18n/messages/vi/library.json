@@ -174,6 +174,7 @@
 	"library.import.askScanRestOne": "1 thư mục đã đánh dấu chưa được tiếp nhận. Quét phần còn lại sẽ xóa dấu của nó. Quét phần còn lại?",
 	"library.import.askScanRestMany": "{n} thư mục đã đánh dấu chưa được tiếp nhận. Quét phần còn lại sẽ xóa dấu của chúng. Quét phần còn lại?",
 	"library.import.notCount": "{n} mục chưa được tiếp nhận. Lý do có trong danh sách bên dưới.",
+	"library.import.extraCount": "Đã ghi nhận là bản sao thêm của mục đã có trong Thư viện: {n}.",
 	"library.import.first": "{limit} thư mục đầu tiên, tới {next}.",
 	"library.import.adoptFolder": "Tiếp nhận {folder}",
 	"library.import.orOne": "Hoặc một trong các mục này",

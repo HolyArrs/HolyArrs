@@ -538,6 +538,9 @@ type AdoptResult struct {
 	TitleID int64  `json:"title_id,omitempty"`
 	File    string `json:"file,omitempty"`
 	Error   string `json:"error,omitempty"`
+	// ExtraCopies: the folder's videos were recorded as extra copies of a
+	// title already in the Library, so the page does not count it as a failure.
+	ExtraCopies bool `json:"extra_copies,omitempty"`
 	// Waitable: the metadata server kept the folder out; a later try can bring it in.
 	Waitable bool `json:"-"`
 	// A show folder: the episodes its files filled and the files left alone.

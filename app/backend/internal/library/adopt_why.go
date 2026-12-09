@@ -65,5 +65,7 @@ func (s *Service) adoptFailed(ctx context.Context, lf mediafiles.LibraryFolder, 
 			return
 		}
 	}
+	var extra *ExtraCopiesError
+	r.ExtraCopies = errors.As(err, &extra)
 	r.Error = adoptWhy(ctx, s.Store.Read(), err)
 }
