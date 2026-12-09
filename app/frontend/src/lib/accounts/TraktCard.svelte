@@ -104,7 +104,7 @@
 				</label>
 			</div>
 		</div>
-		<div class="srow">
+		<div class="srow signin">
 			<div class="txt">
 				<span class="label" data-testid="trakt-me-state">{trakt.signed_in ? t('accounts.account.traktSignedInAs', { name: trakt.username || 'Trakt' }) : t('accounts.account.traktNotSignedIn')}</span>
 			</div>
@@ -127,6 +127,11 @@
 {/if}
 
 <style>
+	/* On a phone the sign-in button goes under the words, as on the media server link, so long words in any language keep the row's width. */
+	@media (max-width: 600px) {
+		.srow.signin { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
+		.srow.signin > .ctl { justify-self: start; }
+	}
 	/* The code to type at Trakt: big enough to read across the room. */
 	:global(.trakt-code) {
 		font-size: 1.4em;
