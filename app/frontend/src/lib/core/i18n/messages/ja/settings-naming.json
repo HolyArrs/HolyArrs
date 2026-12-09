@@ -97,6 +97,8 @@
 	"settings.naming.groupFlatNote": "映画をファイルのまま置くフォルダーの映画はグループ分けされません。",
 	"settings.naming.groupByLetter": "頭文字別にまとめる",
 	"settings.naming.groupByLetterHint": "各映画のフォルダーを頭文字のフォルダーに入れます（例: H/Heat (1995)）。新しい映画と名前の変更もこれに従います。",
+	"settings.naming.keepArticles": "先頭の The・A・An を文字に含める",
+	"settings.naming.keepArticlesHint": "名前の最初の文字をそのまま使います。The Matrix は M ではなく T になります。映画と番組が対象です。作成済みのフォルダーは名前変更のときだけ移動します。",
 	"settings.naming.showGroupByLetterHint": "新しい番組のフォルダーを頭文字のフォルダーに入れます（例: O/The Office (2005)）。",
 	"settings.naming.deletedMovies": "削除した映画",
 	"settings.naming.deletedEpisodes": "削除したエピソード",

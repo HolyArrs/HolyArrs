@@ -97,6 +97,8 @@
 	"settings.naming.groupFlatNote": "หนังในโฟลเดอร์ที่เก็บเป็นไฟล์จะไม่ถูกจัดกลุ่ม",
 	"settings.naming.groupByLetter": "จัดกลุ่มตามตัวอักษรแรก",
 	"settings.naming.groupByLetterHint": "วางโฟลเดอร์ของแต่ละหนังไว้ในโฟลเดอร์ตัวอักษรแรก เช่น H/Heat (1995) หนังใหม่และการเปลี่ยนชื่อจะทำตามนี้",
+	"settings.naming.keepArticles": "เก็บ The, A และ An ไว้ในตัวอักษร",
+	"settings.naming.keepArticlesHint": "ใช้ตัวอักษรแรกของชื่อตามที่เขียน: The Matrix เป็น T ไม่ใช่ M ใช้กับภาพยนตร์และรายการ โฟลเดอร์ที่สร้างแล้วจะย้ายเมื่อเปลี่ยนชื่อเท่านั้น",
 	"settings.naming.showGroupByLetterHint": "วางโฟลเดอร์ของแต่ละรายการใหม่ไว้ในโฟลเดอร์ตัวอักษรแรก เช่น O/The Office (2005)",
 	"settings.naming.deletedMovies": "ภาพยนตร์ที่ลบแล้ว",
 	"settings.naming.deletedEpisodes": "ตอนที่ลบแล้ว",

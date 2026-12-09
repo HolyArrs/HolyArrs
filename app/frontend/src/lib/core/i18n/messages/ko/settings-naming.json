@@ -97,6 +97,8 @@
 	"settings.naming.groupFlatNote": "영화를 파일로 두는 폴더의 영화는 묶이지 않습니다.",
 	"settings.naming.groupByLetter": "첫 글자별로 묶기",
 	"settings.naming.groupByLetterHint": "각 영화 폴더를 첫 글자 폴더에 넣습니다(예: H/Heat (1995)). 새 영화와 이름 바꾸기도 이를 따릅니다.",
+	"settings.naming.keepArticles": "글자에 The, A, An 유지",
+	"settings.naming.keepArticlesHint": "이름의 첫 글자를 쓰인 그대로 사용합니다. The Matrix는 M이 아니라 T입니다. 영화와 프로그램에 적용됩니다. 이미 만든 폴더는 이름을 바꿀 때만 옮겨집니다.",
 	"settings.naming.showGroupByLetterHint": "새 프로그램 폴더를 첫 글자 폴더에 넣습니다(예: O/The Office (2005)).",
 	"settings.naming.deletedMovies": "삭제한 영화",
 	"settings.naming.deletedEpisodes": "삭제한 에피소드",

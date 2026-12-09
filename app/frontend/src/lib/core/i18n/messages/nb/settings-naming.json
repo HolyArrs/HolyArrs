@@ -97,6 +97,8 @@
 	"settings.naming.groupFlatNote": "Filmer i en mappe som beholder dem som filer, blir aldri gruppert.",
 	"settings.naming.groupByLetter": "Grupper etter første bokstav",
 	"settings.naming.groupByLetterHint": "Legger mappen til hver film i en mappe med første bokstav, som H/Heat (1995). Nye filmer og omdøpinger følger det.",
+	"settings.naming.keepArticles": "Behold The, A og An i bokstaven",
+	"settings.naming.keepArticlesHint": "Bruker første bokstav i navnet slik det er skrevet: T for The Matrix, ikke M. For filmer og serier. Mapper som allerede er laget flyttes bare ved omdøping.",
 	"settings.naming.showGroupByLetterHint": "Legger mappen til hver nye serie i en mappe med første bokstav, som O/The Office (2005).",
 	"settings.naming.deletedMovies": "Slettede filmer",
 	"settings.naming.deletedEpisodes": "Slettede episoder",

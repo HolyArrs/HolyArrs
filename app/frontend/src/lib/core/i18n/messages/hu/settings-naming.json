@@ -97,6 +97,8 @@
 	"settings.naming.groupFlatNote": "A filmeket fájlként tartó mappában lévő filmek soha nincsenek csoportosítva.",
 	"settings.naming.groupByLetter": "Csoportosítás kezdőbetű szerint",
 	"settings.naming.groupByLetterHint": "Minden film mappája a kezdőbetűje mappájába kerül, például H/Heat (1995). Az új filmek és az átnevezések ezt követik.",
+	"settings.naming.keepArticles": "The, A és An megtartása a betűben",
+	"settings.naming.keepArticlesHint": "A név első betűjét használja úgy, ahogy írva van: T a The Matrixnál, nem M. Filmekhez és sorozatokhoz. A már létrehozott mappák csak átnevezéskor mozdulnak.",
 	"settings.naming.showGroupByLetterHint": "Minden új sorozat mappája a kezdőbetűje mappájába kerül, például O/The Office (2005).",
 	"settings.naming.deletedMovies": "Törölt filmek",
 	"settings.naming.deletedEpisodes": "Törölt epizódok",

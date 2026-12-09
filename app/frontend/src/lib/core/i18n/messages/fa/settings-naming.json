@@ -97,6 +97,8 @@
 	"settings.naming.groupFlatNote": "فیلم‌های پوشه‌ای که آن‌ها را به‌صورت فایل نگه می‌دارد هرگز گروه‌بندی نمی‌شوند.",
 	"settings.naming.groupByLetter": "گروه‌بندی بر اساس حرف اول",
 	"settings.naming.groupByLetterHint": "پوشهٔ هر فیلم در پوشه‌ای به نام حرف اولش قرار می‌گیرد، مانند H/Heat (1995). فیلم‌های جدید و تغییر نام‌ها از آن پیروی می‌کنند.",
+	"settings.naming.keepArticles": "حفظ The، A و An در حرف",
+	"settings.naming.keepArticlesHint": "اولین حرف نام را همان‌طور که نوشته شده استفاده می‌کند: T برای The Matrix، نه M. برای فیلم‌ها و سریال‌ها. پوشه‌های ساخته‌شده فقط هنگام تغییر نام جابه‌جا می‌شوند.",
 	"settings.naming.showGroupByLetterHint": "پوشهٔ هر سریال جدید در پوشه‌ای به نام حرف اولش قرار می‌گیرد، مانند O/The Office (2005).",
 	"settings.naming.deletedMovies": "فیلم‌های حذف‌شده",
 	"settings.naming.deletedEpisodes": "قسمت‌های حذف‌شده",

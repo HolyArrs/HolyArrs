@@ -97,6 +97,8 @@
 	"settings.naming.groupFlatNote": "திரைப்படங்களைக் கோப்புகளாக வைக்கும் கோப்புறையில் உள்ளவை ஒருபோதும் குழுவாக்கப்படாது.",
 	"settings.naming.groupByLetter": "முதல் எழுத்தின்படி குழுவாக்கு",
 	"settings.naming.groupByLetterHint": "ஒவ்வொரு படத்தின் கோப்புறையும் அதன் முதல் எழுத்துக் கோப்புறையில் வைக்கப்படும், எ.கா. H/Heat (1995). புதிய படங்களும் பெயர் மாற்றங்களும் இதைப் பின்பற்றும்.",
+	"settings.naming.keepArticles": "எழுத்தில் The, A, An ஐ வைத்திருங்கள்",
+	"settings.naming.keepArticlesHint": "பெயரின் முதல் எழுத்தை எழுதியபடியே பயன்படுத்தும்: The Matrix க்கு T, M அல்ல. திரைப்படங்கள் மற்றும் நிகழ்ச்சிகளுக்கு. உருவாக்கிய கோப்புறைகள் பெயர் மாற்றும்போது மட்டுமே நகரும்.",
 	"settings.naming.showGroupByLetterHint": "ஒவ்வொரு புதிய நிகழ்ச்சியின் கோப்புறையும் அதன் முதல் எழுத்துக் கோப்புறையில் வைக்கப்படும், எ.கா. O/The Office (2005).",
 	"settings.naming.deletedMovies": "நீக்கிய திரைப்படங்கள்",
 	"settings.naming.deletedEpisodes": "நீக்கிய எபிசோடுகள்",

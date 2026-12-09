@@ -97,6 +97,8 @@
 	"settings.naming.groupFlatNote": "الأفلام في مجلد يحفظها كملفات لا تُجمَّع أبدًا.",
 	"settings.naming.groupByLetter": "التجميع حسب الحرف الأول",
 	"settings.naming.groupByLetterHint": "ضع مجلد كل فيلم داخل مجلد بحرفه الأول، مثل H/Heat (1995). تتبعه الأفلام الجديدة وإعادة التسمية.",
+	"settings.naming.keepArticles": "إبقاء The وA وAn في الحرف",
+	"settings.naming.keepArticlesHint": "استخدم أول حرف من الاسم كما هو مكتوب: T لـ The Matrix وليس M. للأفلام والمسلسلات. المجلدات الموجودة لا تتحرك إلا عند إعادة التسمية.",
 	"settings.naming.showGroupByLetterHint": "ضع مجلد كل مسلسل جديد داخل مجلد بحرفه الأول، مثل O/The Office (2005).",
 	"settings.naming.deletedMovies": "الأفلام المحذوفة",
 	"settings.naming.deletedEpisodes": "الحلقات المحذوفة",

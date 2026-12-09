@@ -97,6 +97,8 @@
 	"settings.naming.groupFlatNote": "Filmas mapē, kas tās glabā kā failus, nekad netiek grupētas.",
 	"settings.naming.groupByLetter": "Grupēt pēc pirmā burta",
 	"settings.naming.groupByLetterHint": "Katras filmas mape tiek ielikta tās pirmā burta mapē, piemēram, H/Heat (1995). Jaunās filmas un pārdēvēšana to ievēro.",
+	"settings.naming.keepArticles": "Saglabāt The, A un An burtā",
+	"settings.naming.keepArticlesHint": "Izmanto nosaukuma pirmo burtu, kā uzrakstīts: The Matrix – T, nevis M. Filmām un seriāliem. Jau izveidotās mapes pārvietojas tikai pārdēvējot.",
 	"settings.naming.showGroupByLetterHint": "Katra jaunā seriāla mape tiek ielikta tā pirmā burta mapē, piemēram, O/The Office (2005).",
 	"settings.naming.deletedMovies": "Dzēstās filmas",
 	"settings.naming.deletedEpisodes": "Dzēstās sērijas",

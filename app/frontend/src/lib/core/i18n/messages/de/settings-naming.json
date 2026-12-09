@@ -97,6 +97,8 @@
 	"settings.naming.groupFlatNote": "Filme in einem Ordner, der sie als Dateien behält, werden nie gruppiert.",
 	"settings.naming.groupByLetter": "Nach Anfangsbuchstabe gruppieren",
 	"settings.naming.groupByLetterHint": "Legt jeden Filmordner in einen Ordner seines Anfangsbuchstabens, etwa H/Heat (1995). Neue Filme und Umbenennungen folgen dem.",
+	"settings.naming.keepArticles": "The, A und An im Buchstaben behalten",
+	"settings.naming.keepArticlesHint": "Nimmt den ersten Buchstaben des Namens wie geschrieben: T für The Matrix, nicht M. Für Filme und Serien. Bestehende Ordner ziehen nur bei einer Umbenennung um.",
 	"settings.naming.showGroupByLetterHint": "Legt jeden neuen Serienordner in einen Ordner seines Anfangsbuchstabens, etwa O/The Office (2005).",
 	"settings.naming.deletedMovies": "Gelöschte Filme",
 	"settings.naming.deletedEpisodes": "Gelöschte Folgen",

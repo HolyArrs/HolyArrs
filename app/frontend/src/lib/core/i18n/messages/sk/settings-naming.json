@@ -97,6 +97,8 @@
 	"settings.naming.groupFlatNote": "Filmy v priečinku, ktorý ich drží ako súbory, sa nikdy nezoskupujú.",
 	"settings.naming.groupByLetter": "Zoskupiť podľa prvého písmena",
 	"settings.naming.groupByLetterHint": "Priečinok každého filmu pôjde do priečinka s jeho prvým písmenom, napr. H/Heat (1995). Nové filmy a premenovania sa tým riadia.",
+	"settings.naming.keepArticles": "Ponechať The, A a An v písmene",
+	"settings.naming.keepArticlesHint": "Použije prvé písmeno názvu tak, ako je napísané: T pre The Matrix, nie M. Pre filmy a seriály. Už vytvorené priečinky sa presunú len pri premenovaní.",
 	"settings.naming.showGroupByLetterHint": "Priečinok každého nového seriálu pôjde do priečinka s jeho prvým písmenom, napr. O/The Office (2005).",
 	"settings.naming.deletedMovies": "Zmazané filmy",
 	"settings.naming.deletedEpisodes": "Zmazané diely",

@@ -97,6 +97,8 @@
 	"settings.naming.groupFlatNote": "Filmovi u folderu koji ih čuva kao datoteke nikad se ne grupišu.",
 	"settings.naming.groupByLetter": "Grupiši po prvom slovu",
 	"settings.naming.groupByLetterHint": "Folder svakog filma ide u folder njegovog prvog slova, npr. H/Heat (1995). Novi filmovi i preimenovanja to prate.",
+	"settings.naming.keepArticles": "Zadrži The, A i An u slovu",
+	"settings.naming.keepArticlesHint": "Koristi prvo slovo imena kako je napisano: T za The Matrix, ne M. Za filmove i serije. Postojeći folderi se premještaju samo pri preimenovanju.",
 	"settings.naming.showGroupByLetterHint": "Folder svake nove serije ide u folder njenog prvog slova, npr. O/The Office (2005).",
 	"settings.naming.deletedMovies": "Obrisani filmovi",
 	"settings.naming.deletedEpisodes": "Obrisane epizode",

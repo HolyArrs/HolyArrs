@@ -97,6 +97,8 @@
 	"settings.naming.groupFlatNote": "Filmovi u mapi koja ih čuva kao datoteke nikad se ne grupiraju.",
 	"settings.naming.groupByLetter": "Grupiraj po prvom slovu",
 	"settings.naming.groupByLetterHint": "Mapa svakog filma ide u mapu njegova prvog slova, npr. H/Heat (1995). Novi filmovi i preimenovanja to prate.",
+	"settings.naming.keepArticles": "Zadrži The, A i An u slovu",
+	"settings.naming.keepArticlesHint": "Koristi prvo slovo naziva kako je napisano: T za The Matrix, ne M. Za filmove i serije. Postojeće mape premještaju se samo pri preimenovanju.",
 	"settings.naming.showGroupByLetterHint": "Mapa svake nove serije ide u mapu njezina prvog slova, npr. O/The Office (2005).",
 	"settings.naming.deletedMovies": "Obrisani filmovi",
 	"settings.naming.deletedEpisodes": "Obrisane epizode",

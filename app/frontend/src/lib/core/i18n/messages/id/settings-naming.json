@@ -97,6 +97,8 @@
 	"settings.naming.groupFlatNote": "Film di folder yang menyimpannya sebagai file tidak pernah dikelompokkan.",
 	"settings.naming.groupByLetter": "Kelompokkan menurut huruf pertama",
 	"settings.naming.groupByLetterHint": "Taruh folder tiap film di folder huruf pertamanya, seperti H/Heat (1995). Film baru dan penggantian nama mengikutinya.",
+	"settings.naming.keepArticles": "Pertahankan The, A, dan An pada huruf",
+	"settings.naming.keepArticlesHint": "Pakai huruf pertama nama sesuai penulisan: T untuk The Matrix, bukan M. Untuk film dan acara. Folder yang sudah dibuat hanya pindah saat diganti nama.",
 	"settings.naming.showGroupByLetterHint": "Taruh folder tiap acara baru di folder huruf pertamanya, seperti O/The Office (2005).",
 	"settings.naming.deletedMovies": "Film yang dihapus",
 	"settings.naming.deletedEpisodes": "Episode yang dihapus",
