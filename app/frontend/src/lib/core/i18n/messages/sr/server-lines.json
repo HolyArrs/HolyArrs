@@ -244,6 +244,7 @@
 	"server.discover.too-many-lookups-try-again-in": "превише претрага; покушај поново за минут",
 	"server.discover.type-must-be-all-movies-or": "type мора бити all, movies или shows",
 	"server.discover.type-must-be-all-movies-or-2": "type мора бити all, movies или shows а region код земље",
+	"server.downloads.no-file-is-in-the-way": "ниједан фајл више не смета овом преузимању; увезите поново",
 	"server.downloads.a-tracker-is-an-http-https": "трекер је http, https или udp адреса на интернету (локалним је потребан приступ локалној мрежи Преузимача): {u}",
 	"server.downloads.add-500-torrents-at-most-at": "додај највише 500 торената одједном",
 	"server.downloads.added": "Додато",
@@ -2534,5 +2535,17 @@
 	"server.migrate.the-default-languages-for-shows-are": "подразумевани језици за серије су враћени како су били",
 	"server.discover.send-an-api-key-with-the": "pošaljite API ključ sa opsegom {scopemetrics}",
 	"server.requests.the-owner-has-not-turned-on-favourites": "власник није укључио омиљене у Правилима захтева",
-	"server.requests.link-your-jellyfin-or-emby-account": "прво повежите свој Jellyfin или Emby налог"
+	"server.requests.link-your-jellyfin-or-emby-account": "прво повежите свој Jellyfin или Emby налог",
+	"server.requests.the-owner-has-not-added-a": "власник није додао Trakt апликацију у Подешавања > Спољне листе",
+	"server.requests.your-account-may-not-use-trakt": "ваш налог овде не може да користи Trakt",
+	"server.requests.only-the-owner-signs-in-with": "Овде се у Trakt пријављује само власник. Пријавите се својим Trakt налогом у одељку Мој налог.",
+	"server.requests.send-key-simkl-app-client-id": "пошаљи {\"key\": \"<client id Simkl апликације>\"}",
+	"server.requests.the-owner-has-not-added-a-2": "власник није додао Simkl апликацију у Подешавања > Спољне листе",
+	"server.requests.your-account-may-not-use-simkl": "ваш налог овде не може да користи Simkl",
+	"server.metadata.add-your-simkl-app-s-client": "прво додајте client id своје Simkl апликације",
+	"server.metadata.start-the-simkl-sign-in-first": "прво покрените пријаву на сервис Simkl",
+	"server.metadata.simkl-ended-the-sign-in-sign": "сервис Simkl је прекинуо пријаву; поново се пријавите у одељку Мој налог",
+	"server.metadata.simkl-turned-down-the-simkl-app": "сервис Simkl је одбио client id Simkl апликације; проверите га у Подешавања > Спољне листе",
+	"server.metadata.simkl-is-not-answering-right-now": "сервис Simkl тренутно не одговара; покушајте поново за тренутак",
+	"server.library.renamed-the-folder-to": "Фасцикла {old} преименована у {torel}"
 }

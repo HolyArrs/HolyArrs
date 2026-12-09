@@ -87,6 +87,7 @@
 	"sources.uses.feed": "uusimpien lista",
 	"sources.uses.hand": "haku käsin",
 	"sources.uses.none": "ei käytössä",
+	"sources.uses.onlyIfEmpty": "vain kun muut eivät löydä mitään",
 	"sources.bridge.removeTitle": "Poistetaanko {name}?",
 	"sources.bridge.find": "Etsi {name} verkostani",
 	"sources.bridge.noneFound": "Yksikään {name} ei vastannut verkossasi.",

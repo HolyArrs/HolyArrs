@@ -244,6 +244,7 @@
 	"server.discover.too-many-lookups-try-again-in": "عمليات بحث كثيرة؛ حاول مرة أخرى بعد دقيقة",
 	"server.discover.type-must-be-all-movies-or": "يجب أن يكون type هو all أو movies أو shows",
 	"server.discover.type-must-be-all-movies-or-2": "يجب أن يكون type هو all أو movies أو shows وregion رمز بلد",
+	"server.downloads.no-file-is-in-the-way": "لم يعد هناك ملف يعيق هذا التنزيل؛ استورده مرة أخرى",
 	"server.downloads.a-tracker-is-an-http-https": "المتتبع عنوان http أو https أو udp على الإنترنت (المحلية منها تحتاج إلى وصول برنامج التنزيل إلى الشبكة المحلية): {u}",
 	"server.downloads.add-500-torrents-at-most-at": "أضف 500 تورنت كحد أقصى دفعة واحدة",
 	"server.downloads.added": "أُضيف",
@@ -2534,5 +2535,17 @@
 	"server.migrate.the-default-languages-for-shows-are": "عادت اللغات الافتراضية للمسلسلات كما كانت",
 	"server.discover.send-an-api-key-with-the": "أرسل مفتاح API بنطاق {scopemetrics}",
 	"server.requests.the-owner-has-not-turned-on-favourites": "لم يفعّل المالك المفضلات في قواعد الطلبات",
-	"server.requests.link-your-jellyfin-or-emby-account": "اربط حسابك في Jellyfin أو Emby أولًا"
+	"server.requests.link-your-jellyfin-or-emby-account": "اربط حسابك في Jellyfin أو Emby أولًا",
+	"server.requests.the-owner-has-not-added-a": "لم يُضف المالك تطبيق Trakt بعد في الإعدادات > القوائم الخارجية",
+	"server.requests.your-account-may-not-use-trakt": "لا يمكن لحسابك استخدام Trakt هنا",
+	"server.requests.only-the-owner-signs-in-with": "المالك وحده يسجّل الدخول إلى Trakt هنا. سجّل الدخول بحسابك في Trakt من حسابي.",
+	"server.requests.send-key-simkl-app-client-id": "أرسل {\"key\": \"<معرّف عميل تطبيق Simkl>\"}",
+	"server.requests.the-owner-has-not-added-a-2": "لم يُضف المالك تطبيق Simkl بعد في الإعدادات > القوائم الخارجية",
+	"server.requests.your-account-may-not-use-simkl": "لا يمكن لحسابك استخدام Simkl هنا",
+	"server.metadata.add-your-simkl-app-s-client": "أضف أولًا معرّف العميل لتطبيق Simkl",
+	"server.metadata.start-the-simkl-sign-in-first": "ابدأ تسجيل الدخول إلى Simkl أولًا",
+	"server.metadata.simkl-ended-the-sign-in-sign": "أنهت خدمة Simkl تسجيل الدخول؛ سجّل الدخول إلى Simkl مجددًا من حسابي",
+	"server.metadata.simkl-turned-down-the-simkl-app": "رفضت خدمة Simkl معرّف العميل لتطبيق Simkl؛ تحقّق منه في الإعدادات > القوائم الخارجية",
+	"server.metadata.simkl-is-not-answering-right-now": "خدمة Simkl لا تستجيب الآن؛ حاول مجددًا بعد قليل",
+	"server.library.renamed-the-folder-to": "أُعيدت تسمية المجلد {old} إلى {torel}"
 }

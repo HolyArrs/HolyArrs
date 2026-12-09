@@ -69,7 +69,7 @@ func (h *Handlers) missingOf(ctx context.Context, r *http.Request, src engine.So
 
 // missingFrom keeps the released movies the Library lacks; an unreleased
 // one is only counted. Never-add, hidden and over-limit movies drop out.
-func (h *Handlers) missingFrom(ctx context.Context, max string, me int64, id string, items []engine.Item, now time.Time) (CollectionMissing, error) {
+func (h *Handlers) missingFrom(ctx context.Context, view metadata.View, me int64, id string, items []engine.Item, now time.Time) (CollectionMissing, error) {
 	out := CollectionMissing{TMDBID: id, Parts: []ItemView{}}
 	today := now.Format("2006-01-02")
 	var released []metadata.DiscoverItem
@@ -84,8 +84,8 @@ func (h *Handlers) missingFrom(ctx context.Context, max string, me int64, id str
 		}
 		released = append(released, d)
 	}
-	if max != "" {
-		released = h.KidItems(ctx, max, released, 0)
+	if view.Limited() {
+		released = h.KidItems(ctx, view, released, 0)
 	}
 	views, err := h.JoinItems(ctx, released, me, len(released))
 	if err != nil {

@@ -710,6 +710,7 @@ externals
 extra
 extra_folders
 extract
+extras
 f
 f14
 f60
@@ -776,6 +777,7 @@ flatrate
 folder
 folderName
 folderPath
+folder_from
 folder_id
 folder_kept
 folder_moved
@@ -783,6 +785,7 @@ folder_name
 folder_path
 folder_pattern
 folder_titles
+folder_to
 folders
 follow
 followedBy
@@ -909,6 +912,8 @@ hh
 hi
 hi_suffix
 hidden
+hidden_for_you
+hidden_parts
 hides
 hint
 hints
@@ -1107,6 +1112,7 @@ length
 lengthSeconds
 length_min
 length_ms
+letter_keep_articles
 level
 lib
 libraries
@@ -1444,6 +1450,7 @@ on_import
 on_rename
 one_way
 only
+only_if_empty
 only_show
 only_tagged_sources
 op
@@ -1672,6 +1679,7 @@ proxy_url
 public_client
 publishDate
 published_at
+pushover_key
 qbittorrent
 qid
 qualities
@@ -1953,6 +1961,7 @@ show_anime_library_folder_id
 show_colon
 show_days
 show_folder_pattern
+show_folders
 show_four_k_library_folder_id
 show_four_k_pick_rules_id
 show_group_by_letter
@@ -2273,6 +2282,7 @@ trusted_proxies
 try_next_downloader
 tsnet_name
 turn_down
+turn_down_wrong_audio
 turned_down_for
 tvDbId
 tvMazeId
@@ -2372,6 +2382,7 @@ values
 various
 vbr
 verdict
+verification_uri
 verification_url
 version
 version_audio_languages
@@ -2407,6 +2418,7 @@ was_owner
 wasted
 watch_folders
 watch_history
+watched_at
 watched_edition
 watching
 watchlist

@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "Správy doplnkov",
 	"requests.moment.plugin_message.body": "Povolený doplnok pošle správu.",
+	"requests.moment.daily_summary.title": "Denný súhrn",
+	"requests.moment.daily_summary.body": "Správcom: každé ráno, čo pribudlo a čo zlyhalo.",
 	"requests.words.via": "{who} cez {plugin}",
 	"requests.moment.ask_waiting.title": "Nová žiadosť",
 	"requests.moment.ask_waiting.body": "Pre personál: film, seriál alebo interpret čaká na schválenie.",
@@ -633,5 +635,7 @@
 	"requests.add.mainFolder": "Rovnaký priečinok ako hlavná kópia",
 	"requests.add.pickInGroup": "Skupina úložísk {group} je nastavená na ručný výber: vyberte jeden z jej priečinkov.",
 	"requests.add.autoGoes": "Pôjde do {folder} ({group}).",
-	"requests.add.autoNone": "Žiadna skupina úložísk teraz nemá priečinok s miestom."
+	"requests.add.autoNone": "Žiadna skupina úložísk teraz nemá priečinok s miestom.",
+	"requests.lists.simkl": "Zoznam Simkl",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

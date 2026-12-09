@@ -7,6 +7,14 @@ import { describe, expect, it } from 'vitest';
 const dec = (o: Record<string, unknown>) => ({ kind: 'movie', why: 'conflict', download_id: 7, reason: '', ...o }) as Parameters<typeof decisionFix>[0];
 
 describe('decision fix', () => {
+	it('leads a file HolyArrs did not place in the way with Replace it (#1236)', () => {
+		const reason = 'A file with the same name that HolyArrs did not place is already in the folder; move it out of the folder, then import again.';
+		expect(decisionFix(dec({ reason, in_the_way: true }))).toBe('replace');
+		expect(decisionFix(dec({ kind: 'show', reason, in_the_way: true }))).toBe('replace');
+		// No download or nothing in the way any more: the old lead stays.
+		expect(decisionFix(dec({ reason, in_the_way: true, download_id: undefined }))).not.toBe('replace');
+		expect(decisionFix(dec({ reason }))).not.toBe('replace');
+	});
 	it('leads a refused outside file with Import by hand on the folder and names it', () => {
 		// The exact text /api/v1/needs-decision sends: capital first letter and a full stop.
 		const reason = 'HolyArrs refused Show.S01E01.mkv: the Downloader reported a file outside the download folder.';

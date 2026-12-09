@@ -239,6 +239,7 @@
 	"server.discover.too-many-lookups-try-again-in": "చాలా లుకప్‌లు; ఒక నిమిషంలో మళ్ళీ ప్రయత్నించండి",
 	"server.discover.type-must-be-all-movies-or": "type all, movies లేదా shows అయి ఉండాలి",
 	"server.discover.type-must-be-all-movies-or-2": "type all, movies లేదా shows అయి ఉండాలి మరియు region దేశ కోడ్",
+	"server.downloads.no-file-is-in-the-way": "ఈ డౌన్‌లోడ్‌కు ఇకపై ఏ ఫైల్ అడ్డు లేదు; మళ్లీ ఇంపోర్ట్ చేయండి",
 	"server.downloads.a-tracker-is-an-http-https": "tracker అంటే ఇంటర్నెట్‌లో http, https లేదా udp చిరునామా (లోకల్ వాటికి డౌన్‌లోడర్ లోకల్ నెట్‌వర్క్ యాక్సెస్ అవసరం): {u}",
 	"server.downloads.add-500-torrents-at-most-at": "ఒకేసారి గరిష్టంగా 500 torrentలు జోడించండి",
 	"server.downloads.added": "జోడించబడింది",
@@ -2534,5 +2535,17 @@
 	"server.migrate.the-default-languages-for-shows-are": "షోల డిఫాల్ట్ భాషలు మునుపటిలాగే తిరిగి వచ్చాయి",
 	"server.discover.send-an-api-key-with-the": "{scopemetrics} పరిధి ఉన్న API కీని పంపండి",
 	"server.requests.the-owner-has-not-turned-on-favourites": "యజమాని అభ్యర్థన నియమాలలో ఇష్టమైనవి ఆన్ చేయలేదు",
-	"server.requests.link-your-jellyfin-or-emby-account": "ముందుగా మీ Jellyfin లేదా Emby ఖాతాను లింక్ చేయండి"
+	"server.requests.link-your-jellyfin-or-emby-account": "ముందుగా మీ Jellyfin లేదా Emby ఖాతాను లింక్ చేయండి",
+	"server.requests.the-owner-has-not-added-a": "యజమాని సెట్టింగ్‌లు > బయటి జాబితాలలో Trakt యాప్‌ను జోడించలేదు",
+	"server.requests.your-account-may-not-use-trakt": "మీ ఖాతా ఇక్కడ Trakt‌ను ఉపయోగించలేదు",
+	"server.requests.only-the-owner-signs-in-with": "ఇక్కడ యజమాని మాత్రమే Trakt‌లో సైన్ ఇన్ చేస్తారు. మీ స్వంత Trakt‌తో నా ఖాతాలో సైన్ ఇన్ చేయండి.",
+	"server.requests.send-key-simkl-app-client-id": "పంపండి {\"key\": \"<Simkl app client id>\"}",
+	"server.requests.the-owner-has-not-added-a-2": "యజమాని సెట్టింగ్‌లు > బయటి జాబితాలలో Simkl యాప్‌ను జోడించలేదు",
+	"server.requests.your-account-may-not-use-simkl": "మీ ఖాతా ఇక్కడ Simkl‌ను ఉపయోగించలేదు",
+	"server.metadata.add-your-simkl-app-s-client": "ముందుగా మీ Simkl యాప్ client id‌ను జోడించండి",
+	"server.metadata.start-the-simkl-sign-in-first": "ముందుగా Simkl సైన్ ఇన్ ప్రారంభించండి",
+	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl సైన్ ఇన్‌ను ముగించింది; నా ఖాతాలో మళ్ళీ Simkl‌లో సైన్ ఇన్ చేయండి",
+	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl యాప్ client id‌ను Simkl తిరస్కరించింది; సెట్టింగ్‌లు > బయటి జాబితాలలో దాన్ని తనిఖీ చేయండి",
+	"server.metadata.simkl-is-not-answering-right-now": "Simkl ఇప్పుడు స్పందించడం లేదు; కాసేపట్లో మళ్ళీ ప్రయత్నించండి",
+	"server.library.renamed-the-folder-to": "{old} ఫోల్డర్ పేరు {torel}గా మార్చబడింది"
 }

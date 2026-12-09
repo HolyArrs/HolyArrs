@@ -87,6 +87,7 @@
 	"sources.uses.feed": "список найновішого",
 	"sources.uses.hand": "пошук вручну",
 	"sources.uses.none": "не використовується",
+	"sources.uses.onlyIfEmpty": "лише коли інші нічого не знаходять",
 	"sources.bridge.removeTitle": "Видалити {name}?",
 	"sources.bridge.find": "Знайти {name} у моїй мережі",
 	"sources.bridge.noneFound": "Жоден {name} не відповів у вашій мережі.",

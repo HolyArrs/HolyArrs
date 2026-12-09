@@ -50,7 +50,7 @@ func TestCollectionMissing(t *testing.T) {
 		{TMDBID: "14", Kind: "movie", Name: "Soon", Released: "2027-05-01"},
 		{TMDBID: "15", Kind: "movie", Name: "No date"},
 	}
-	got, err := h.missingFrom(ctx, "", 1, "119", items, now)
+	got, err := h.missingFrom(ctx, metadata.View{}, 1, "119", items, now)
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "Mensagens de plugins",
 	"requests.moment.plugin_message.body": "Um plugin que você permitiu envia uma mensagem.",
+	"requests.moment.daily_summary.title": "Resumo diário",
+	"requests.moment.daily_summary.body": "Para a equipe: toda manhã, o que chegou e o que falhou.",
 	"requests.words.via": "{who} via {plugin}",
 	"requests.moment.ask_waiting.title": "Novo pedido",
 	"requests.moment.ask_waiting.body": "Para a equipe: um filme, série ou artista aguarda aprovação.",
@@ -633,5 +635,7 @@
 	"requests.add.mainFolder": "A mesma pasta da cópia principal",
 	"requests.add.pickInGroup": "O grupo de armazenamento {group} está em Manual: escolha uma das pastas dele.",
 	"requests.add.autoGoes": "Vai para {folder} ({group}).",
-	"requests.add.autoNone": "Nenhum grupo de armazenamento tem uma pasta com espaço agora."
+	"requests.add.autoNone": "Nenhum grupo de armazenamento tem uma pasta com espaço agora.",
+	"requests.lists.simkl": "Lista do Simkl",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

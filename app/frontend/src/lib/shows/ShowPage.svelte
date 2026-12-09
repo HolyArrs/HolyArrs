@@ -697,7 +697,7 @@
 	{#if renameOpen}
 		<h2 id="rename-show-title" class="h2">{t('shows.page.renameTitle', { name: title.name })}</h2>
 		<p class="small muted">{t('shows.page.renameNote')}</p>
-		<RenamePreview titleId={title.id} onDone={() => void reload()} />
+		<RenamePreview titleId={title.id} show onDone={() => void reload()} />
 		<div class="row modal-actions">
 			<Button variant="plain" onclick={() => renameDialog?.close()}>{t('shows.page.close')}</Button>
 		</div>

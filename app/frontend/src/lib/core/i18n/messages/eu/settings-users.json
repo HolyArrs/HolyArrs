@@ -140,5 +140,10 @@
 	"settings.users.couldntDelete": "Ezin izan da ezabatu",
 	"settings.users.confirmDeleteKeys": "Sortu zituen Seerr gakoek ez dute inorentzat funtzionatuko berri bat sortu arte.",
 	"settings.users.qualities": "Kalitateak",
-	"settings.users.qualitiesHint": "Aktibatutakoak bakarrik aukera ditzakete. Denak aktibatuta, berriak ere eskaintzen dira."
+	"settings.users.qualitiesHint": "Aktibatutakoak bakarrik aukera ditzakete. Denak aktibatuta, berriak ere eskaintzen dira.",
+	"settings.users.libraryAccess": "Liburutegirako sarbidea",
+	"settings.users.libraryAccessHint": "Desaktibatuta, pertsona honek ez du inoiz ikusten.",
+	"settings.users.accessMovies": "Filmak",
+	"settings.users.accessShows": "Telesailak",
+	"settings.users.accessMusic": "Musika"
 }

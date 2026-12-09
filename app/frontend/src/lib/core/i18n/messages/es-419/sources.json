@@ -87,6 +87,7 @@
 	"sources.uses.feed": "lista de lo más reciente",
 	"sources.uses.hand": "búsqueda manual",
 	"sources.uses.none": "sin uso",
+	"sources.uses.onlyIfEmpty": "solo cuando las demás no encuentran nada",
 	"sources.bridge.removeTitle": "¿Quitar {name}?",
 	"sources.bridge.find": "Buscar {name} en mi red",
 	"sources.bridge.noneFound": "Ningún {name} respondió en tu red.",

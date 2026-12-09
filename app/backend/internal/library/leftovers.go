@@ -58,6 +58,10 @@ func (s *Service) Leftovers(ctx context.Context, titleID int64) ([]LeftoverView,
 		v := LeftoverView{FileID: f.ID, RelativePath: f.RelativePath, Size: f.Size, Resolution: f.Quality.Resolution, Dismissed: f.LeftoverDismissed, Reason: "episode_not_listed"}
 		if f.LeftoverReason != nil && *f.LeftoverReason != "" {
 			v.Reason = *f.LeftoverReason
+		} else if f.Origin == "found" && movieExtraIn(path.Dir(f.RelativePath), path.Base(f.RelativePath)) {
+			// An extra beside a movie (a trailer) noted before extras had
+			// their own reason: no episode is missing it.
+			v.Reason = "extra"
 		}
 		if f.Origin != "found" {
 			v.Reason = "episode_not_listed"

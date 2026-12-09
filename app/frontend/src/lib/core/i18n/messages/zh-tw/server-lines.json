@@ -244,6 +244,7 @@
 	"server.discover.too-many-lookups-try-again-in": "查詢太多；請一分鐘後再試",
 	"server.discover.type-must-be-all-movies-or": "type 必須是 all、movies 或 shows",
 	"server.discover.type-must-be-all-movies-or-2": "type 必須是 all、movies 或 shows，region 必須是國家代碼",
+	"server.downloads.no-file-is-in-the-way": "已沒有檔案擋住這個下載；請重新匯入",
 	"server.downloads.a-tracker-is-an-http-https": "tracker 必須是互聯網上的 http、https 或 udp 位址（本機位址需要下載器有區域網路存取權限）：{u}",
 	"server.downloads.add-500-torrents-at-most-at": "一次最多新增 500 個種子",
 	"server.downloads.added": "已新增",
@@ -2534,5 +2535,17 @@
 	"server.migrate.the-default-languages-for-shows-are": "影集的預設語言已還原原樣",
 	"server.discover.send-an-api-key-with-the": "請傳送具有 {scopemetrics} 範圍的 API 金鑰",
 	"server.requests.the-owner-has-not-turned-on-favourites": "擁有者沒有在請求規則中開啟最愛",
-	"server.requests.link-your-jellyfin-or-emby-account": "請先連結你的 Jellyfin 或 Emby 帳號"
+	"server.requests.link-your-jellyfin-or-emby-account": "請先連結你的 Jellyfin 或 Emby 帳號",
+	"server.requests.the-owner-has-not-added-a": "擁有者尚未在「設定 > 外部清單」中加入 Trakt 應用程式",
+	"server.requests.your-account-may-not-use-trakt": "你的帳號不能在這裡使用 Trakt",
+	"server.requests.only-the-owner-signs-in-with": "這裡只有擁有者登入 Trakt。請在我的帳號中登入你自己的 Trakt。",
+	"server.requests.send-key-simkl-app-client-id": "請傳送 {\"key\": \"<Simkl app client id>\"}",
+	"server.requests.the-owner-has-not-added-a-2": "擁有者尚未在「設定 > 外部清單」中加入 Simkl 應用程式",
+	"server.requests.your-account-may-not-use-simkl": "你的帳號不能在這裡使用 Simkl",
+	"server.metadata.add-your-simkl-app-s-client": "請先加入你的 Simkl 應用程式的 client id",
+	"server.metadata.start-the-simkl-sign-in-first": "請先開始登入 Simkl",
+	"server.metadata.simkl-ended-the-sign-in-sign": "Simkl 已結束登入；請在「我的帳號」中重新登入 Simkl",
+	"server.metadata.simkl-turned-down-the-simkl-app": "Simkl 拒絕了 Simkl 應用程式的 client id；請在「設定 > 外部清單」中檢查",
+	"server.metadata.simkl-is-not-answering-right-now": "Simkl 目前沒有回應；請稍後再試",
+	"server.library.renamed-the-folder-to": "已將資料夾 {old} 重新命名為 {torel}"
 }

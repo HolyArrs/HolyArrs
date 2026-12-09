@@ -87,6 +87,7 @@
 	"sources.uses.feed": "най-нов списък",
 	"sources.uses.hand": "търсене на ръка",
 	"sources.uses.none": "не се ползва",
+	"sources.uses.onlyIfEmpty": "само когато другите не намерят нищо",
 	"sources.bridge.removeTitle": "Да се премахне ли {name}?",
 	"sources.bridge.find": "Намери {name} в моята мрежа",
 	"sources.bridge.noneFound": "Нито един {name} не отговори във вашата мрежа.",

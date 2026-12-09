@@ -27,6 +27,8 @@ DELETE /api/v1/migrate/moves/{id} auth=users scope=admin assurance=false part=co
 DELETE /api/v1/migrate/saved-keys auth=owner scope=admin assurance=false part=core
 DELETE /api/v1/migrate/snapshots/{id} auth=users scope=admin assurance=false part=core
 DELETE /api/v1/my/plugin-links/{plugin} auth=self scope=write assurance=false part=core
+DELETE /api/v1/my/simkl auth=signed_in scope=write assurance=false part=core
+DELETE /api/v1/my/trakt auth=signed_in scope=write assurance=false part=core
 DELETE /api/v1/never-add/{id} auth=manage_library scope=write assurance=false part=media
 DELETE /api/v1/outside-lists/{id} auth=settings scope=write assurance=false part=media
 DELETE /api/v1/own-traits/{id} auth=settings scope=write assurance=false part=media
@@ -214,6 +216,8 @@ GET /api/v1/my/plex-watchlist auth=signed_in scope=read assurance=false part=wis
 GET /api/v1/my/plugin-links auth=self scope=admin assurance=false part=core
 GET /api/v1/my/plugin-links/code/{code} auth=self scope=admin assurance=false part=core
 GET /api/v1/my/profile auth=signed_in scope=read assurance=false part=core
+GET /api/v1/my/simkl auth=signed_in scope=read assurance=false part=core
+GET /api/v1/my/trakt auth=signed_in scope=read assurance=false part=core
 GET /api/v1/my/views auth=signed_in scope=read assurance=false part=core
 GET /api/v1/my/watched auth=signed_in scope=read assurance=false part=media
 GET /api/v1/needs-decision auth=manage_library scope=read assurance=false part=media
@@ -284,6 +288,7 @@ GET /api/v1/settings/release-gate auth=manage_library scope=read assurance=false
 GET /api/v1/settings/search auth=settings scope=read assurance=false part=media
 GET /api/v1/settings/shows auth=manage_library scope=read assurance=false part=shows
 GET /api/v1/settings/side-files auth=settings scope=read assurance=false part=media
+GET /api/v1/settings/simkl-key auth=settings scope=admin assurance=false part=core
 GET /api/v1/settings/status auth=settings scope=read assurance=false part=core
 GET /api/v1/settings/subtitles auth=settings scope=read assurance=false part=subtitles
 GET /api/v1/settings/subtitles/translator auth=settings scope=read assurance=false part=subtitles
@@ -574,6 +579,10 @@ POST /api/v1/migrate/probe auth=users scope=admin assurance=false part=core
 POST /api/v1/migrate/read auth=users scope=admin assurance=false part=core
 POST /api/v1/my/plex-watchlist/check auth=signed_in scope=write assurance=false part=wishlist
 POST /api/v1/my/plugin-links auth=self scope=write assurance=false part=core
+POST /api/v1/my/simkl auth=signed_in scope=write assurance=false part=core
+POST /api/v1/my/simkl/check auth=signed_in scope=write assurance=false part=core
+POST /api/v1/my/trakt auth=signed_in scope=write assurance=false part=core
+POST /api/v1/my/trakt/check auth=signed_in scope=write assurance=false part=core
 POST /api/v1/needs-decision/{id}/decide auth=manage_library scope=write assurance=false part=media
 POST /api/v1/never-add auth=manage_library scope=write assurance=false part=media
 POST /api/v1/outside-lists auth=settings scope=write assurance=false part=media
@@ -733,6 +742,8 @@ PUT /api/v1/my/language auth=signed_in scope=write assurance=false part=core
 PUT /api/v1/my/opens-on auth=signed_in scope=write assurance=false part=core
 PUT /api/v1/my/plex-watchlist auth=signed_in scope=write assurance=false part=wishlist
 PUT /api/v1/my/profile auth=signed_in scope=write assurance=false part=core
+PUT /api/v1/my/simkl auth=signed_in scope=write assurance=false part=core
+PUT /api/v1/my/trakt auth=signed_in scope=write assurance=false part=core
 PUT /api/v1/my/views auth=signed_in scope=write assurance=false part=core
 PUT /api/v1/outside-lists/{id} auth=settings scope=write assurance=false part=media
 PUT /api/v1/own-traits/{id} auth=settings scope=write assurance=false part=media
@@ -768,6 +779,7 @@ PUT /api/v1/settings/release-gate auth=settings scope=write assurance=false part
 PUT /api/v1/settings/search auth=settings scope=write assurance=false part=media
 PUT /api/v1/settings/shows auth=settings scope=write assurance=false part=shows
 PUT /api/v1/settings/side-files auth=settings scope=write assurance=false part=media
+PUT /api/v1/settings/simkl-key auth=settings scope=write assurance=false part=core
 PUT /api/v1/settings/subtitles auth=settings scope=write assurance=false part=subtitles
 PUT /api/v1/settings/subtitles/translator auth=settings scope=write assurance=false part=subtitles
 PUT /api/v1/settings/title-defaults auth=settings scope=write assurance=false part=media

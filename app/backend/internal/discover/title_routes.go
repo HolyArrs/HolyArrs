@@ -42,9 +42,9 @@ type TitleHandlers struct {
 	TitleID          func(http.ResponseWriter, *http.Request) (mediafiles.Title, bool)
 	TitleView        func(ctx context.Context, t mediafiles.Title) (TitleView, error)
 	PublishTitleView func(v TitleView)
-	KidMax           func(*http.Request) string
+	KidMax           func(*http.Request) metadata.View
 	KidLimited       func(http.ResponseWriter, *http.Request) bool
-	KidMovies        func(ctx context.Context, max string, ms []metadata.Movie) []metadata.Movie
+	KidMovies        func(ctx context.Context, max metadata.View, ms []metadata.Movie) []metadata.Movie
 	OpenAsk          func(ctx context.Context, tmdbID string, me int64) (*requests.AskBrief, error)
 	OpenMovieAsk     func(ctx context.Context, tmdbID string, me int64, fourK bool) (*requests.AskBrief, error)
 	// CardArt is the picked card art of search results by TMDB id; nil leaves it out.
@@ -235,9 +235,9 @@ func (h *TitleHandlers) moveTitle(w http.ResponseWriter, r *http.Request) {
 type LookupView struct {
 	metadata.Movie
 	// Card is the picked wide card art and logo, as Explore's cards have.
-	Card *metadata.CardArt `json:"card,omitempty"`
-	TitleID  int64 `json:"title_id,omitempty"` // set when already in the Library
-	NeverAdd bool  `json:"never_add"`
+	Card     *metadata.CardArt `json:"card,omitempty"`
+	TitleID  int64             `json:"title_id,omitempty"` // set when already in the Library
+	NeverAdd bool              `json:"never_add"`
 	// OwnedOn names the media servers holding it in a library counted as owned.
 	OwnedOn []string `json:"owned_on,omitempty"`
 	// Ask is the open request for it, if someone asked.

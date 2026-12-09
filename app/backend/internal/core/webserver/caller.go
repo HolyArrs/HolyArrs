@@ -69,6 +69,9 @@ type Caller struct {
 	// users row on every request, so a changed limit holds at once.
 	MaxRating     string
 	RatingCountry string
+	// HiddenParts are the Library parts (movies, shows, music) hidden from
+	// this person (#1346), read with MaxRating; always empty for the owner.
+	HiddenParts []string
 	// KeyID and KeyLabel name the API key a request came with (0 and "" for a
 	// session); AI connections write them into History.
 	KeyID    int64

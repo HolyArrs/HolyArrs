@@ -174,6 +174,7 @@
 	"library.import.askScanRestOne": "תיקייה מסומנת אחת עדיין לא נקלטה. סריקת השאר מנקה את הסימון שלה. לסרוק את השאר?",
 	"library.import.askScanRestMany": "{n} תיקיות מסומנות עדיין לא נקלטו. סריקת השאר מנקה את הסימונים שלהן. לסרוק את השאר?",
 	"library.import.notCount": "{n} לא נקלטו. הסיבות ברשימה למטה.",
+	"library.import.extraCount": "נרשמו כעותקים נוספים של כותרים שכבר בספרייה: {n}.",
 	"library.import.first": "{limit} התיקיות הראשונות, עד {next}.",
 	"library.import.adoptFolder": "קליטת {folder}",
 	"library.import.orOne": "או אחד מאלה",

@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "Berichten van plug-ins",
 	"requests.moment.plugin_message.body": "Een toegestane plug-in stuurt een bericht.",
+	"requests.moment.daily_summary.title": "Dagoverzicht",
+	"requests.moment.daily_summary.body": "Aan het team: elke ochtend wat binnenkwam en wat mislukte.",
 	"requests.words.via": "{who} via {plugin}",
 	"requests.moment.ask_waiting.title": "Nieuwe aanvraag",
 	"requests.moment.ask_waiting.body": "Aan de beheerders: een film, serie of artiest wacht op goedkeuring.",
@@ -633,5 +635,7 @@
 	"requests.add.mainFolder": "Dezelfde map als de hoofdkopie",
 	"requests.add.pickInGroup": "Opslaggroep {group} staat op Handmatig: kies een van de mappen.",
 	"requests.add.autoGoes": "Gaat naar {folder} ({group}).",
-	"requests.add.autoNone": "Geen enkele opslaggroep heeft nu een map met ruimte."
+	"requests.add.autoNone": "Geen enkele opslaggroep heeft nu een map met ruimte.",
+	"requests.lists.simkl": "Simkl-lijst",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

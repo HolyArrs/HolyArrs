@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "Pistikprogrammide teated",
 	"requests.moment.plugin_message.body": "Lubatud pistikprogramm saadab teate.",
+	"requests.moment.daily_summary.title": "Päevakokkuvõte",
+	"requests.moment.daily_summary.body": "Meeskonnale: igal hommikul, mis saabus ja mis ebaõnnestus.",
 	"requests.words.via": "{who} läbi {plugin}",
 	"requests.moment.ask_waiting.title": "Uus taotlus",
 	"requests.moment.ask_waiting.body": "Personalile: film, sari või artist ootab heakskiitu.",
@@ -633,5 +635,7 @@
 	"requests.add.mainFolder": "Sama kaust mis põhikoopial",
 	"requests.add.pickInGroup": "Salvestusrühm {group} on käsitsi valikul: vali üks selle kaustadest.",
 	"requests.add.autoGoes": "Läheb kausta {folder} ({group}).",
-	"requests.add.autoNone": "Praegu pole ühelgi salvestusrühmal ruumiga kausta."
+	"requests.add.autoNone": "Praegu pole ühelgi salvestusrühmal ruumiga kausta.",
+	"requests.lists.simkl": "Simkl-i nimekiri",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

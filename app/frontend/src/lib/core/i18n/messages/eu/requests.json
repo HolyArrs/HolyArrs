@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "Pluginen mezuak",
 	"requests.moment.plugin_message.body": "Baimendu duzun plugin batek mezu bat bidaltzen du.",
+	"requests.moment.daily_summary.title": "Eguneko laburpena",
+	"requests.moment.daily_summary.body": "Taldeari: goizero, zer sartu den eta zerk huts egin duen.",
 	"requests.words.via": "{who} ({plugin} bidez)",
 	"requests.moment.ask_waiting.title": "Eskaera berria",
 	"requests.moment.ask_waiting.body": "Arduradunei: film, telesail edo artista bat onarpenaren zain dago.",
@@ -633,5 +635,7 @@
 	"requests.add.mainFolder": "Kopia nagusiaren karpeta bera",
 	"requests.add.pickInGroup": "{group} biltegi-taldea Eskuzkoa moduan dago: aukeratu bere karpetetako bat.",
 	"requests.add.autoGoes": "Hona doa: {folder} ({group}).",
-	"requests.add.autoNone": "Une honetan ez dago lekua duen karpetarik biltegi-talde batean ere."
+	"requests.add.autoNone": "Une honetan ez dago lekua duen karpetarik biltegi-talde batean ere.",
+	"requests.lists.simkl": "Simkl zerrenda",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

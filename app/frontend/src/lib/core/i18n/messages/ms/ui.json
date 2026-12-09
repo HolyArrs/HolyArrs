@@ -234,5 +234,6 @@
 	"ui.ask.turnOff": "Matikan",
 	"ui.ask.markFailed": "Tandakan gagal",
 	"ui.ask.reset": "Tetap semula",
-	"ui.ask.import": "Import"
+	"ui.ask.import": "Import",
+	"ui.chip.excluded": "dikecualikan"
 }

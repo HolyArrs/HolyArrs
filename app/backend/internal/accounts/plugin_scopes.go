@@ -169,7 +169,7 @@ func PluginPageCaller(plugin string, scopes []string, viewer webserver.Caller, p
 	return webserver.Caller{
 		UserID: viewer.UserID, Name: viewer.Name + " via " + plugin, Role: viewer.Role, Perms: viewer.Perms,
 		TwoFactor: viewer.TwoFactor, MustTwoFactor: viewer.MustTwoFactor,
-		MaxRating: viewer.MaxRating, RatingCountry: viewer.RatingCountry,
+		MaxRating: viewer.MaxRating, RatingCountry: viewer.RatingCountry, HiddenParts: viewer.HiddenParts,
 		Via: "plugin", PluginID: plugin, Scopes: scopes, PageViewer: true,
 	}
 }

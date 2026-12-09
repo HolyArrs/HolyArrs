@@ -234,5 +234,6 @@
 	"ui.ask.turnOff": "बंद करें",
 	"ui.ask.markFailed": "विफल चिह्नित करें",
 	"ui.ask.reset": "रीसेट करें",
-	"ui.ask.import": "आयात करें"
+	"ui.ask.import": "आयात करें",
+	"ui.chip.excluded": "बाहर रखा गया"
 }

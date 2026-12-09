@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "ప్లగిన్ సందేశాలు",
 	"requests.moment.plugin_message.body": "మీరు అనుమతించిన ప్లగిన్ సందేశం పంపుతుంది.",
+	"requests.moment.daily_summary.title": "రోజువారీ సారాంశం",
+	"requests.moment.daily_summary.body": "సిబ్బందికి: ప్రతి ఉదయం, ఏమి వచ్చాయి, ఏమి విఫలమయ్యాయి.",
 	"requests.words.via": "{plugin} ద్వారా {who}",
 	"requests.moment.ask_waiting.title": "కొత్త అభ్యర్థన",
 	"requests.moment.ask_waiting.body": "సిబ్బందికి: సినిమా, షో లేదా కళాకారుడు ఆమోదం కోసం వేచి ఉంది.",
@@ -633,5 +635,7 @@
 	"requests.add.mainFolder": "ప్రధాన కాపీ ఉన్న అదే ఫోల్డర్",
 	"requests.add.pickInGroup": "స్టోరేజ్ గ్రూప్ {group} మాన్యువల్‌కు సెట్ చేయబడింది: దాని ఫోల్డర్‌లలో ఒకటి ఎంచుకోండి.",
 	"requests.add.autoGoes": "{folder}కి వెళ్తుంది ({group}).",
-	"requests.add.autoNone": "ప్రస్తుతం ఏ స్టోరేజ్ గ్రూప్‌లోనూ స్థలం ఉన్న ఫోల్డర్ లేదు."
+	"requests.add.autoNone": "ప్రస్తుతం ఏ స్టోరేజ్ గ్రూప్‌లోనూ స్థలం ఉన్న ఫోల్డర్ లేదు.",
+	"requests.lists.simkl": "Simkl జాబితా",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

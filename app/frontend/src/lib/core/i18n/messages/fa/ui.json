@@ -234,5 +234,6 @@
 	"ui.ask.turnOff": "خاموش کردن",
 	"ui.ask.markFailed": "علامت‌گذاری ناموفق",
 	"ui.ask.reset": "بازنشانی",
-	"ui.ask.import": "وارد کردن"
+	"ui.ask.import": "وارد کردن",
+	"ui.chip.excluded": "کنار گذاشته شده"
 }

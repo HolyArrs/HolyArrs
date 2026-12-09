@@ -23,6 +23,8 @@
 	"settings.search.refuseEarlyHint": "Ziurrenik faltsuak. Aukeratu argitalpen bat atalak oraindik erakusten ditu, abisu batekin.",
 	"settings.search.refuseTiny": "Ez onartu faltsuak tamainaren eta fitxategi-motaren arabera",
 	"settings.search.refuseTinyHint": "Txikiegiak, fitxategi hutsak, moztutako bideoak eta HD izenpeko .wmv edo .asf",
+	"settings.search.wrongAudio": "Baztertu audio okerreko deskargak",
+	"settings.search.wrongAudioHint": "Bertsioak eskatzen duen hizkuntzaren bat falta bada, argitalpena baztertu eta berriz bilatzen da. Hizkuntzarik gabeko pistak berrikusteko geratzen dira.",
 	"settings.search.grace": "Argitalpen bat goiztiar izan daitekeen orduak",
 	"settings.search.graceHint": "Ordu-zonetarako. Lehenetsia: 24.",
 	"settings.search.floors": "Egiaztatu fitxategien tamaina inportatzean",

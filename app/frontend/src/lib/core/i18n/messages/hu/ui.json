@@ -234,5 +234,6 @@
 	"ui.ask.turnOff": "Kikapcsolás",
 	"ui.ask.markFailed": "Megjelölés sikertelenként",
 	"ui.ask.reset": "Alaphelyzet",
-	"ui.ask.import": "Importálás"
+	"ui.ask.import": "Importálás",
+	"ui.chip.excluded": "kizárva"
 }

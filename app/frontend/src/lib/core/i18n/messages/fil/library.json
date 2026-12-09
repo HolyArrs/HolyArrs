@@ -174,6 +174,7 @@
 	"library.import.askScanRestOne": "1 naka-tick na folder ang hindi pa naisasama. Kapag in-scan ang iba, mawawala ang tick nito. I-scan ang iba?",
 	"library.import.askScanRestMany": "{n} naka-tick na folder ang hindi pa naisasama. Kapag in-scan ang iba, mawawala ang mga tick nito. I-scan ang iba?",
 	"library.import.notCount": "{n} ang hindi naisama. Nasa listahan sa ibaba ang mga dahilan.",
+	"library.import.extraCount": "Itinala bilang dagdag na kopya ng mga title na nasa Library na: {n}.",
 	"library.import.first": "Unang {limit} folder, hanggang {next}.",
 	"library.import.adoptFolder": "Isama ang {folder}",
 	"library.import.orOne": "O isa sa mga ito",
