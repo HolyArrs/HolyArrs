@@ -1340,6 +1340,7 @@
 	"downloads.noDl.add": "ഡൗൺലോഡർ ചേർക്കുക",
 	"downloads.hl.noUsenetDl": "Usenet ഡൗൺലോഡർ സജ്ജമാക്കിയിട്ടില്ല",
 	"downloads.hl.noTorrentDl": "torrent ഡൗൺലോഡർ സജ്ജമാക്കിയിട്ടില്ല",
+	"downloads.hl.autoOff": "ഓട്ടോമാറ്റിക് ഡൗൺലോഡുകൾ ഓഫാണ്",
 	"downloads.problem.waitingForFiles": "ഫയലുകൾക്കായി കാത്തിരിക്കുന്നു",
 	"downloads.problem.importBlocked": "ഇംപോർട്ട് തടഞ്ഞു",
 	"downloads.problem.missingArticles": "ആർട്ടിക്കിളുകൾ ലഭ്യമല്ല",

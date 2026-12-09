@@ -452,5 +452,8 @@
 	"accounts.appTokens.remove": "إزالة",
 	"accounts.appTokens.removeLabel": "إزالة تسجيل دخول التطبيق على {device}",
 	"accounts.appTokens.removed": "تم تسجيل خروج {device}",
-	"accounts.appTokens.failed": "تعذّرت إزالة تسجيل دخول التطبيق"
+	"accounts.appTokens.failed": "تعذّرت إزالة تسجيل دخول التطبيق",
+	"accounts.account.favourites": "مفضلات {server}",
+	"accounts.account.favouriteAdd": "أضِف ما أطلبه إلى المفضلة",
+	"accounts.account.favouriteAddHint": "عند وصوله. ويُزال إذا أُزيل الطلب."
 }

@@ -1340,6 +1340,7 @@
 	"downloads.noDl.add": "Додај преузимач",
 	"downloads.hl.noUsenetDl": "ниједан Usenet преузимач није подешен",
 	"downloads.hl.noTorrentDl": "ниједан торент преузимач није подешен",
+	"downloads.hl.autoOff": "аутоматска преузимања су искључена",
 	"downloads.problem.waitingForFiles": "Чекање датотека",
 	"downloads.problem.importBlocked": "Увоз блокиран",
 	"downloads.problem.missingArticles": "Недостају чланци",

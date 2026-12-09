@@ -83,5 +83,9 @@
 	"settings.requests.cleanupOn": "على {service} · {size}",
 	"settings.requests.cleanupRemove": "إزالة",
 	"settings.requests.plexAdd": "أضف العناوين المطلوبة إلى قوائم مشاهدة Plex",
-	"settings.requests.plexAddHint": "يفعّلها كل شخص لنفسه في حسابي. العنوان الذي أضافه بنفسه لا يُزال أبدًا."
+	"settings.requests.plexAddHint": "يفعّلها كل شخص لنفسه في حسابي. العنوان الذي أضافه بنفسه لا يُزال أبدًا.",
+	"settings.requests.favourites": "مفضلات Jellyfin وEmby",
+	"settings.requests.favouritesDesc": "ليس فيهما قائمة مشاهدة، لذا يُعلَّم العنوان عند وصوله.",
+	"settings.requests.favouritesOn": "وضع العناوين المطلوبة في المفضلة",
+	"settings.requests.favouritesOnHint": "يفعّلها كل شخص لنفسه في حسابي. المفضلة التي أضافها بنفسه لا تُزال أبدًا."
 }

@@ -83,5 +83,9 @@
 	"settings.requests.cleanupOn": "{service} पर · {size}",
 	"settings.requests.cleanupRemove": "हटाएँ",
 	"settings.requests.plexAdd": "रिक्वेस्ट किए गए टाइटल Plex वॉचलिस्ट में जोड़ें",
-	"settings.requests.plexAddHint": "हर व्यक्ति इसे मेरा अकाउंट में अपने लिए चालू करता है। खुद जोड़ा गया टाइटल कभी नहीं हटाया जाता।"
+	"settings.requests.plexAddHint": "हर व्यक्ति इसे मेरा अकाउंट में अपने लिए चालू करता है। खुद जोड़ा गया टाइटल कभी नहीं हटाया जाता।",
+	"settings.requests.favourites": "Jellyfin और Emby पसंदीदा",
+	"settings.requests.favouritesDesc": "इनमें वॉचलिस्ट नहीं होती, इसलिए टाइटल आने पर चिह्नित होता है।",
+	"settings.requests.favouritesOn": "रिक्वेस्ट किए गए टाइटल को पसंदीदा बनाएँ",
+	"settings.requests.favouritesOnHint": "हर व्यक्ति इसे मेरा अकाउंट में अपने लिए चालू करता है। खुद बनाया गया पसंदीदा कभी नहीं हटाया जाता।"
 }

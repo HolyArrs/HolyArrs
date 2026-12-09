@@ -253,6 +253,8 @@
 	"requests.add.followHint": "Ipakita ito sa kalendaryo ko.",
 	"requests.add.cancel": "Kanselahin",
 	"requests.add.submit": "Idagdag sa Library",
+	"requests.add.laterHint": "Idinadagdag sa Library nang hindi dina-download. Piliin ang I-download ngayon kapag may espasyo na.",
+	"requests.add.later": "Idagdag para mamaya",
 	"requests.add.submitChoose": "Idagdag at pumili ng release",
 	"requests.addArtist.albums": "Mga album na pananatilihing napapanahon",
 	"requests.addArtist.newAlbums": "Mga bagong album",

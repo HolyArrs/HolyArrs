@@ -452,5 +452,8 @@
 	"accounts.appTokens.remove": "Remover",
 	"accounts.appTokens.removeLabel": "Remover o login do app em {device}",
 	"accounts.appTokens.removed": "{device} foi desconectado",
-	"accounts.appTokens.failed": "Não foi possível remover o login do app"
+	"accounts.appTokens.failed": "Não foi possível remover o login do app",
+	"accounts.account.favourites": "Favoritos do {server}",
+	"accounts.account.favouriteAdd": "Marcar como favorito o que eu pedir",
+	"accounts.account.favouriteAddHint": "Quando chegar. É removido se o pedido for excluído."
 }

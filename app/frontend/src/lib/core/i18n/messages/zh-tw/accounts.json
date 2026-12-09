@@ -452,5 +452,8 @@
 	"accounts.appTokens.remove": "移除",
 	"accounts.appTokens.removeLabel": "移除 {device} 上的應用程式登入",
 	"accounts.appTokens.removed": "{device} 已登出",
-	"accounts.appTokens.failed": "無法移除應用程式登入"
+	"accounts.appTokens.failed": "無法移除應用程式登入",
+	"accounts.account.favourites": "{server} 最愛",
+	"accounts.account.favouriteAdd": "將我請求的內容加入最愛",
+	"accounts.account.favouriteAddHint": "到達後加入。請求被刪除時會移除。"
 }

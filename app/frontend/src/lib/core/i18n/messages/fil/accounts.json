@@ -452,5 +452,8 @@
 	"accounts.appTokens.remove": "Alisin",
 	"accounts.appTokens.removeLabel": "Alisin ang sign-in ng app sa {device}",
 	"accounts.appTokens.removed": "Naka-sign out na ang {device}",
-	"accounts.appTokens.failed": "Hindi maalis ang sign-in ng app"
+	"accounts.appTokens.failed": "Hindi maalis ang sign-in ng app",
+	"accounts.account.favourites": "Mga paborito sa {server}",
+	"accounts.account.favouriteAdd": "Gawing paborito ang ni-request ko",
+	"accounts.account.favouriteAddHint": "Pagdating nito. Tatanggalin ulit kapag inalis ang request."
 }

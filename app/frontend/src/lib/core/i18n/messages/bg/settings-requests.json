@@ -83,5 +83,9 @@
 	"settings.requests.cleanupOn": "В {service} · {size}",
 	"settings.requests.cleanupRemove": "Премахни",
 	"settings.requests.plexAdd": "Добавяй заявените заглавия в списъците за гледане в Plex",
-	"settings.requests.plexAddHint": "Всеки го включва за себе си в „Моят акаунт“. Заглавие, добавено ръчно, никога не се премахва."
+	"settings.requests.plexAddHint": "Всеки го включва за себе си в „Моят акаунт“. Заглавие, добавено ръчно, никога не се премахва.",
+	"settings.requests.favourites": "Любими в Jellyfin и Emby",
+	"settings.requests.favouritesDesc": "Те нямат списък за гледане, затова заглавието се отбелязва, щом пристигне.",
+	"settings.requests.favouritesOn": "Отбелязване на заявените заглавия като любими",
+	"settings.requests.favouritesOnHint": "Всеки го включва за себе си в „Моят акаунт“. Любимо, отбелязано ръчно, никога не се маха."
 }

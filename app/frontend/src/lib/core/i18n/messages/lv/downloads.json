@@ -1340,6 +1340,7 @@
 	"downloads.noDl.add": "Pievienot lejupielādētāju",
 	"downloads.hl.noUsenetDl": "nav iestatīts neviens Usenet lejupielādētājs",
 	"downloads.hl.noTorrentDl": "nav iestatīts neviens torrentu lejupielādētājs",
+	"downloads.hl.autoOff": "automātiskās lejupielādes ir izslēgtas",
 	"downloads.problem.waitingForFiles": "Gaida failus",
 	"downloads.problem.importBlocked": "Importēšana bloķēta",
 	"downloads.problem.missingArticles": "Trūkst rakstu",

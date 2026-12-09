@@ -83,5 +83,9 @@
 	"settings.requests.cleanupOn": "{service} · {size}",
 	"settings.requests.cleanupRemove": "Noņemt",
 	"settings.requests.plexAdd": "Pievienot pieprasītos nosaukumus Plex vēlmju sarakstiem",
-	"settings.requests.plexAddHint": "Katrs to ieslēdz sev sadaļā Mans konts. Paša pievienots nosaukums nekad netiek noņemts."
+	"settings.requests.plexAddHint": "Katrs to ieslēdz sev sadaļā Mans konts. Paša pievienots nosaukums nekad netiek noņemts.",
+	"settings.requests.favourites": "Jellyfin un Emby izlase",
+	"settings.requests.favouritesDesc": "Tajos nav vēlmju saraksta, tāpēc nosaukumu atzīmē, kad tas pienāk.",
+	"settings.requests.favouritesOn": "Atzīmēt pieprasītos nosaukumus kā izlasi",
+	"settings.requests.favouritesOnHint": "Katrs to ieslēdz sev sadaļā Mans konts. Paša atzīmēta izlase nekad netiek noņemta."
 }
