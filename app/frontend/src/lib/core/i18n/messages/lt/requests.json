@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "Papildinių žinutės",
 	"requests.moment.plugin_message.body": "Leistas papildinys siunčia žinutę.",
+	"requests.moment.daily_summary.title": "Dienos santrauka",
+	"requests.moment.daily_summary.body": "Personalui: kas rytą, kas atkeliavo ir kas nepavyko.",
 	"requests.words.via": "{who} per {plugin}",
 	"requests.moment.ask_waiting.title": "Naujas užsakymas",
 	"requests.moment.ask_waiting.body": "Darbuotojams: filmas, serialas ar atlikėjas laukia patvirtinimo.",
@@ -253,6 +255,8 @@
 	"requests.add.followHint": "Rodyti mano kalendoriuje.",
 	"requests.add.cancel": "Atšaukti",
 	"requests.add.submit": "Pridėti į Biblioteką",
+	"requests.add.laterHint": "Prideda į biblioteką neatsisiunčiant. Kai bus vietos, rinkitės Atsisiųsti dabar.",
+	"requests.add.later": "Pridėti vėlesniam laikui",
 	"requests.add.submitChoose": "Pridėti ir pasirinkti leidimą",
 	"requests.addArtist.albums": "Albumai, kuriuos laikyti naujausius",
 	"requests.addArtist.newAlbums": "Nauji albumai",
@@ -566,6 +570,7 @@
 	"requests.page.moreFor": "Daugiau: {name}",
 	"requests.page.takeBack": "Atsiimti",
 	"requests.page.askedFor": "Užsakyta: {what}",
+	"requests.board.folder": "Bibliotekos aplankas: {name}",
 	"requests.page.declineOne": "Atmesti: {name}?",
 	"requests.page.declineMany": "Atmesti užsakymus: {n}?",
 	"requests.page.undoFew": "Kelias sekundes tai galite atšaukti.",
@@ -631,5 +636,7 @@
 	"requests.add.mainFolder": "Tas pats aplankas kaip pagrindinės kopijos",
 	"requests.add.pickInGroup": "Saugyklų grupė {group} nustatyta rankiniu būdu: pasirinkite vieną jos aplankų.",
 	"requests.add.autoGoes": "Patenka į {folder} ({group}).",
-	"requests.add.autoNone": "Šiuo metu nė viena saugyklų grupė neturi aplanko su vieta."
+	"requests.add.autoNone": "Šiuo metu nė viena saugyklų grupė neturi aplanko su vieta.",
+	"requests.lists.simkl": "Simkl sąrašas",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

@@ -89,6 +89,7 @@
 	"arrapi.aiApprove.askShow": "Minta serial {name}",
 	"arrapi.aiApprove.pluginTool": "Gunakan alat plugin {tool}",
 	"arrapi.aiApprove.via": "Dari {client}",
+	"arrapi.aiApprove.folder": "Folder pustaka: {name}",
 	"arrapi.aiApprove.anApp": "aplikasi AI",
 	"arrapi.aiApprove.waits": "Menunggu {min} menit lagi",
 	"arrapi.aiApprove.approve": "Setujui",

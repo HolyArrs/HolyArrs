@@ -174,6 +174,7 @@
 	"library.import.askScanRestOne": "İşaretli 1 klasör henüz sahiplenilmedi. Kalanı taramak onun işaretini siler. Kalanı taransın mı?",
 	"library.import.askScanRestMany": "İşaretli {n} klasör henüz sahiplenilmedi. Kalanı taramak onların işaretlerini siler. Kalanı taransın mı?",
 	"library.import.notCount": "{n} sahiplenilmedi. Nedenleri aşağıdaki listede.",
+	"library.import.extraCount": "Kütüphanede zaten olan başlıkların ek kopyaları olarak kaydedildi: {n}.",
 	"library.import.first": "İlk {limit} klasör, {next} noktasına kadar.",
 	"library.import.adoptFolder": "{folder} sahiplen",
 	"library.import.orOne": "Ya da bunlardan biri",
@@ -414,6 +415,8 @@
 	"library.stats.unit.play.other": "{n} oynatma",
 	"library.byHand.askReplaceOne": "1 dosya, Kitaplıkta zaten olan bir dosyanın yerini alır. Eski dosya Yakında silinenler bölümüne gider. İçe aktarılsın mı?",
 	"library.byHand.askReplaceMany": "{n} dosya, Kitaplıkta zaten olan dosyaların yerini alır. Eski dosyalar Yakında silinenler bölümüne gider. İçe aktarılsın mı?",
+	"library.byHand.askReplaceOneForGood": "1 dosya, Kitaplıkta zaten olan bir dosyanın yerini alır. Eski dosya kalıcı olarak silinir, geri alınamaz. İçe aktarılsın mı?",
+	"library.byHand.askReplaceManyForGood": "{n} dosya, Kitaplıkta zaten olan dosyaların yerini alır. Eski dosyalar kalıcı olarak silinir, geri alınamaz. İçe aktarılsın mı?",
 	"library.import.interruptedLeft": "Bir içe aktarma, sayfasından ayrıldığın için {total} klasörün {done} tanesinde durdu. Kalanı sahiplenmek için yeniden tara; zaten sahiplenilmiş klasörler olduğu gibi kalır.",
 	"library.import.interruptedSignedOut": "Bir içe aktarma, oturumun sona erdiği için {total} klasörün {done} tanesinde durdu. Kalanı sahiplenmek için yeniden tara; zaten sahiplenilmiş klasörler olduğu gibi kalır.",
 	"library.import.stillTrying": "HolyArrs yanıt vermiyor; denemeye devam ediyor.",
@@ -514,5 +517,9 @@
 	"library.deleted.deleteFailed": "Dosyalar silinemedi",
 	"library.import.seasonsHave": "Elimdeki bölümler, artı gelecekler",
 	"library.import.seasonsHaveHelp": "Elinizdeki bölümler daha iyi kopyalar almaya devam eder, artı bugünden itibaren yayınlanan her şey. Eksik eski bölümler aranmaz.",
-	"library.import.keepOff": "<a>Film ve dizi varsayılanları</a> ayarına göre “Güncel tut” kapalı olarak eklenirler."
+	"library.import.keepOff": "<a>Film ve dizi varsayılanları</a> ayarına göre “Güncel tut” kapalı olarak eklenirler.",
+	"library.report.seasonFolders.one": "{n} başlıkta sezon klasörleri değiştirildi",
+	"library.report.seasonFolders.many": "{n} başlıkta sezon klasörleri değiştirildi",
+	"library.report.seasonFolders.partOne": "{total} başlıktan {ok} tanesinde sezon klasörleri değiştirildi",
+	"library.report.seasonFolders.partMany": "{total} başlıktan {ok} tanesinde sezon klasörleri değiştirildi"
 }

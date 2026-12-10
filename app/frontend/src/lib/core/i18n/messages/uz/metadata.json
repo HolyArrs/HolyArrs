@@ -1,0 +1,8 @@
+{
+	"metadata.details.tvShow": "Serial",
+	"metadata.details.movie": "Film",
+	"metadata.health.downTitle": "Metama'lumotlar oflayn",
+	"metadata.health.down": "Qidiruv va yangi rasmlar qaytguncha to'xtab turadi. Kutubxonangiz ishlayveradi.",
+	"metadata.health.back": "Metama'lumotlar yana onlayn",
+	"metadata.health.fakeIp": "Routeringiz yoki VPN HolyArrs ni soxta manzilga (198.18.x.x) yo'naltirmoqda. Bu odatda Clash yoki Surge dan keladi. {host} ni uning to'g'ridan-to'g'ri ro'yxatiga qo'shing. Agar yordam bermasa, HOLYARRS_ALLOW_FAKEIP=1 ni o'rnating va HolyArrs ni qayta ishga tushiring."
+}

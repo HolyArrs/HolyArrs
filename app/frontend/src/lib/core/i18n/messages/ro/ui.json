@@ -234,5 +234,6 @@
 	"ui.ask.turnOff": "Dezactivează",
 	"ui.ask.markFailed": "Marchează ca eșuat",
 	"ui.ask.reset": "Resetează",
-	"ui.ask.import": "Importă"
+	"ui.ask.import": "Importă",
+	"ui.chip.excluded": "exclus"
 }

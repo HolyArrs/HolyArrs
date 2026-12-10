@@ -70,6 +70,8 @@ type SourceLimits struct {
 	WindowSeconds     int `json:"window_seconds,omitempty"`
 	GapMS             int `json:"gap_ms,omitempty"`
 	TimeoutMS         int `json:"timeout_ms,omitempty"`
+	// FreeleechOnly refuses torrents the site counts against the ratio.
+	FreeleechOnly bool `json:"freeleech_only,omitempty"`
 	// SeedGoal is when a torrent from this Source has seeded enough; nil uses the Downloader's goal.
 	SeedGoal *SourceSeedGoal `json:"seed_goal,omitempty"`
 }
@@ -395,6 +397,9 @@ type Ask struct {
 	QualityExtra   bool   `db:"quality_extra"`
 	// ViaPlugin is the plugin that made the request for the person, nil for none.
 	ViaPlugin *string `db:"via_plugin"`
+	// LibraryFolderID is the Library folder chosen when asking (nil: the
+	// usual one); approving uses it unless the approver picks another.
+	LibraryFolderID *int64 `db:"library_folder_id"`
 }
 
 // Report states.

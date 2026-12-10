@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "Eklenti mesajları",
 	"requests.moment.plugin_message.body": "İzin verdiğin bir eklenti mesaj gönderir.",
+	"requests.moment.daily_summary.title": "Günlük özet",
+	"requests.moment.daily_summary.body": "Ekibe: her sabah neyin geldiği ve neyin başarısız olduğu.",
 	"requests.words.via": "{who} ({plugin} üzerinden)",
 	"requests.moment.ask_waiting.title": "Yeni istek",
 	"requests.moment.ask_waiting.body": "Ekibe: bir film, dizi ya da sanatçı onay bekliyor.",
@@ -257,6 +259,8 @@
 	"requests.add.followHint": "Takvimimde göster.",
 	"requests.add.cancel": "Vazgeç",
 	"requests.add.submit": "Kütüphaneye ekle",
+	"requests.add.laterHint": "İndirmeden kitaplığa ekler. Yer açılınca Şimdi indir'i seçin.",
+	"requests.add.later": "Sonrası için ekle",
 	"requests.add.submitChoose": "Ekle ve sürüm seç",
 	"requests.addArtist.albums": "Güncel tutulacak albümler",
 	"requests.addArtist.newAlbums": "Yeni albümler",
@@ -570,6 +574,7 @@
 	"requests.page.moreFor": "{name} için daha fazlası",
 	"requests.page.takeBack": "Geri çek",
 	"requests.page.askedFor": "{what} istendi",
+	"requests.board.folder": "Kütüphane klasörü: {name}",
 	"requests.page.declineOne": "{name} reddedilsin mi?",
 	"requests.page.declineMany": "{n} istek reddedilsin mi?",
 	"requests.page.undoFew": "Bunu birkaç saniye geri alabilirsin.",
@@ -631,5 +636,7 @@
 	"requests.add.mainFolder": "Ana kopyayla aynı klasör",
 	"requests.add.pickInGroup": "{group} depolama grubu Elle olarak ayarlı: klasörlerinden birini seçin.",
 	"requests.add.autoGoes": "{folder} klasörüne gider ({group}).",
-	"requests.add.autoNone": "Şu anda hiçbir depolama grubunda yeri olan klasör yok."
+	"requests.add.autoNone": "Şu anda hiçbir depolama grubunda yeri olan klasör yok.",
+	"requests.lists.simkl": "Simkl listesi",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

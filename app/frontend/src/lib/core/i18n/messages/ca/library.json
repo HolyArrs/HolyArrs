@@ -174,6 +174,7 @@
 	"library.import.askScanRestOne": "1 carpeta marcada encara no està adoptada. Si escaneges la resta, se li treu la marca. Vols escanejar la resta?",
 	"library.import.askScanRestMany": "{n} carpetes marcades encara no estan adoptades. Si escaneges la resta, se'ls treuen les marques. Vols escanejar la resta?",
 	"library.import.notCount": "{n} no adoptades. Els motius són a la llista de sota.",
+	"library.import.extraCount": "Registrades com a còpies addicionals de títols que ja són a la Biblioteca: {n}.",
 	"library.import.first": "Primeres {limit} carpetes, fins a {next}.",
 	"library.import.adoptFolder": "Adopta {folder}",
 	"library.import.orOne": "O una d'aquestes",
@@ -414,6 +415,8 @@
 	"library.stats.unit.play.other": "{n} reproduccions",
 	"library.byHand.askReplaceOne": "1 fitxer substitueix un fitxer que ja és a la Biblioteca. El fitxer antic va a Suprimits recentment. Vols importar?",
 	"library.byHand.askReplaceMany": "{n} fitxers substitueixen fitxers que ja són a la Biblioteca. Els fitxers antics van a Suprimits recentment. Vols importar?",
+	"library.byHand.askReplaceOneForGood": "1 fitxer substitueix un fitxer que ja és a la Biblioteca. El fitxer antic se suprimeix definitivament, sense desfer. Vols importar?",
+	"library.byHand.askReplaceManyForGood": "{n} fitxers substitueixen fitxers que ja són a la Biblioteca. Els fitxers antics se suprimeixen definitivament, sense desfer. Vols importar?",
 	"library.import.interruptedLeft": "Una importació s'ha aturat a {done} de {total} carpetes perquè has sortit de la seva pàgina. Torna a escanejar per adoptar la resta; les carpetes ja adoptades es queden tal com estan.",
 	"library.import.interruptedSignedOut": "Una importació s'ha aturat a {done} de {total} carpetes perquè la teva sessió ha acabat. Torna a escanejar per adoptar la resta; les carpetes ja adoptades es queden tal com estan.",
 	"library.import.stillTrying": "HolyArrs no respon; ho continua intentant.",
@@ -514,5 +517,9 @@
 	"library.deleted.deleteFailed": "No s'han pogut suprimir els fitxers",
 	"library.import.seasonsHave": "Els episodis que tinc, i els futurs",
 	"library.import.seasonsHaveHelp": "Els episodis que ja tens continuen rebent còpies millors, i tot el que s'emeti a partir d'avui. Els episodis antics que falten no es busquen.",
-	"library.import.keepOff": "Entren amb «Mantén al dia» desactivat, tal com està definit a <a>Valors per defecte de pel·lícules i sèries</a>."
+	"library.import.keepOff": "Entren amb «Mantén al dia» desactivat, tal com està definit a <a>Valors per defecte de pel·lícules i sèries</a>.",
+	"library.report.seasonFolders.one": "Carpetes de temporada canviades a {n} títol",
+	"library.report.seasonFolders.many": "Carpetes de temporada canviades a {n} títols",
+	"library.report.seasonFolders.partOne": "Carpetes de temporada canviades a {ok} de {total} títol",
+	"library.report.seasonFolders.partMany": "Carpetes de temporada canviades a {ok} de {total} títols"
 }

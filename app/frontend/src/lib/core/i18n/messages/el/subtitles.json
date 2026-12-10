@@ -8,6 +8,8 @@
 	"subtitles.from.default": "οι προεπιλεγμένες γλώσσες",
 	"subtitles.from.episode": "ορίστηκαν για αυτό το επεισόδιο",
 	"subtitles.from.movie": "ορίστηκαν για αυτήν την ταινία",
+	"subtitles.from.offMovies": "η αναζήτηση είναι ανενεργή για ταινίες",
+	"subtitles.from.offShows": "η αναζήτηση είναι ανενεργή για σειρές",
 	"subtitles.from.show": "ορίστηκαν για αυτήν τη σειρά",
 	"subtitles.from.version": "ορίστηκαν για αυτήν την Παραλλαγή",
 	"subtitles.hi.either": "Καμία προτίμηση",

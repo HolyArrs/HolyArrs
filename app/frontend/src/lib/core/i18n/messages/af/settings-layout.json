@@ -1,0 +1,15 @@
+{
+	"settings.layout.settings": "Instellings",
+	"settings.layout.home": "Tuis",
+	"settings.layout.sections": "Instellingsafdelings",
+	"settings.layout.needsAttention": "Het aandag nodig",
+	"settings.layout.needsAttentionLower": "het aandag nodig",
+	"settings.layout.blocked": "Jy kan dit nie verander nie",
+	"settings.layout.backToSettings": "Terug na Instellings",
+	"settings.layout.setPasswordFirst": "Stel eers 'n wagwoord",
+	"settings.layout.setPasswordDesc": "Sleutels, wagwoorde, mense en rugsteune het 'n HolyArrs-wagwoord nodig. Jy het nog nie een nie.",
+	"settings.layout.setPasswordLabel": "Stel 'n wagwoord",
+	"settings.layout.signInAgainTitle": "Meld eers weer aan",
+	"settings.layout.confirmPasswordLabel": "Bevestig jou wagwoord",
+	"settings.layout.confirmPasswordDesc": "Sleutels, wagwoorde, mense en rugsteune het jou wagwoord nodig. Geldig vir 10 minute."
+}

@@ -113,5 +113,9 @@
 	"settings.pickRuleEdit.device.fire_tv": "Fire TV",
 	"settings.pickRuleEdit.device.roku": "Roku",
 	"settings.pickRuleEdit.device.chromecast": "Chromecast",
-	"settings.pickRuleEdit.device.web_browser": "متصفح الويب"
+	"settings.pickRuleEdit.device.web_browser": "متصفح الويب",
+	"settings.pickRuleEdit.spanishVersions": "النسخ الإسبانية",
+	"settings.pickRuleEdit.spanishVersionsHint": "اختر الدبلجات الإسبانية التي تريدها: القشتالية من إسبانيا أو Latino من أمريكا اللاتينية. النسخة التي لا يذكر اسمها نسخة لا تحل أبدًا محل نسخة اخترتها. بلا اختيار: أي نسخة.",
+	"settings.pickRuleEdit.spanishCast": "القشتالية (إسبانيا)",
+	"settings.pickRuleEdit.spanishLat": "Latino"
 }

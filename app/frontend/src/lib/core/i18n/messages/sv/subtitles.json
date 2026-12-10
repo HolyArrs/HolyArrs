@@ -8,6 +8,8 @@
 	"subtitles.from.default": "standardspråken",
 	"subtitles.from.episode": "inställt för det här avsnittet",
 	"subtitles.from.movie": "inställt för den här filmen",
+	"subtitles.from.offMovies": "sökning är av för filmer",
+	"subtitles.from.offShows": "sökning är av för serier",
 	"subtitles.from.show": "inställt för den här serien",
 	"subtitles.from.version": "inställt för den här versionen",
 	"subtitles.hi.either": "Ingen preferens",

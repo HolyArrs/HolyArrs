@@ -23,9 +23,16 @@ const PageCSP = "sandbox allow-scripts allow-forms; default-src 'none'; script-s
 	"connect-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors 'self'"
 
 func (h *Handlers) pages(w http.ResponseWriter, r *http.Request) {
-	ps := h.Reg.Pages()
-	if ps == nil {
-		ps = []PluginPage{}
+	who, _ := webserver.From(r.Context())
+	ps := []PluginPage{}
+	for _, p := range h.Reg.Pages() {
+		if !h.mayOpen(who, p.Plugin, p.ID) {
+			continue
+		}
+		if who.Role == webserver.RoleOwner && h.Access != nil {
+			p.For, p.Kids = h.Access(p.Plugin, p.ID)
+		}
+		ps = append(ps, p)
 	}
 	webserver.WriteJSONNoStore(w, http.StatusOK, map[string]any{"pages": ps})
 }
@@ -35,7 +42,8 @@ func (h *Handlers) pages(w http.ResponseWriter, r *http.Request) {
 func (h *Handlers) openPage(w http.ResponseWriter, r *http.Request) {
 	pl, pg := r.PathValue("plugin"), r.PathValue("page")
 	p, ok := h.Reg.page(pl, pg)
-	if !ok || !h.Reg.granted(pl, "pages.add") {
+	who, _ := webserver.From(r.Context())
+	if !ok || !h.Reg.granted(pl, "pages.add") || !h.mayOpen(who, pl, pg) {
 		webserver.Fail(w, http.StatusNotFound, "no such plugin page")
 		return
 	}
@@ -63,7 +71,15 @@ func (h *Handlers) pageFile(w http.ResponseWriter, r *http.Request) {
 	}
 	w.Header().Set("Content-Security-Policy", PageCSP)
 	w.Header().Set("X-Content-Type-Options", "nosniff")
-	w.Header().Set("Cross-Origin-Resource-Policy", "same-origin")
+	// The sandbox gives the page an opaque origin, so to the browser every
+	// file the page loads from here is cross-origin: CORP same-origin would
+	// block its scripts, styles and pictures, and fonts and module scripts
+	// (CORS requests, Origin: null) need Allow-Origin. Opening these to any
+	// origin gives nothing away: the file is reached only through the
+	// short-lived token in the path, no cookie or session is read here, and
+	// the answer is the plugin's own page file, not anyone's data.
+	w.Header().Set("Cross-Origin-Resource-Policy", "cross-origin")
+	w.Header().Set("Access-Control-Allow-Origin", "*")
 	w.Header().Set("Referrer-Policy", "no-referrer")
 	w.Header().Set("Cache-Control", "no-store")
 	w.Header().Set("Content-Type", pageType(f))
@@ -105,7 +121,7 @@ func (h *Handlers) bridge(w http.ResponseWriter, r *http.Request) {
 		webserver.Fail(w, http.StatusForbidden, "plugin pages are used from a signed-in session")
 		return
 	}
-	if !h.hasPages(pl) || h.AsPlugin == nil || h.BridgeAllowed == nil {
+	if !h.hasPages(who, pl) || h.AsPlugin == nil || h.BridgeAllowed == nil {
 		webserver.Fail(w, http.StatusNotFound, "no such plugin page")
 		return
 	}
@@ -156,10 +172,27 @@ func (h *Handlers) bridge(w http.ResponseWriter, r *http.Request) {
 	webserver.WriteJSONNoStore(w, http.StatusOK, map[string]any{"status": resp.StatusCode, "body": v})
 }
 
-// hasPages says whether pl declared pages and still holds pages.add.
-func (h *Handlers) hasPages(pl string) bool {
+// mayOpen says whether who may open one page: the owner always; admins or
+// everyone signed in when the owner said so; someone with an age limit only
+// when the owner also let kids in.
+func (h *Handlers) mayOpen(who webserver.Caller, pl, pg string) bool {
+	if who.Role == webserver.RoleOwner {
+		return true
+	}
+	if who.Role == "" || h.Access == nil {
+		return false
+	}
+	allow, kids := h.Access(pl, pg)
+	if who.MaxRating != "" {
+		return allow == "everyone" && kids
+	}
+	return allow == "everyone" || allow == "admins" && who.Role == webserver.RoleAdmin
+}
+
+// hasPages says whether pl holds pages.add and has a page who may open.
+func (h *Handlers) hasPages(who webserver.Caller, pl string) bool {
 	for _, p := range h.Reg.Pages() {
-		if p.Plugin == pl {
+		if p.Plugin == pl && h.mayOpen(who, pl, p.ID) {
 			return true
 		}
 	}
@@ -179,7 +212,7 @@ func (h *Handlers) play(w http.ResponseWriter, r *http.Request) {
 		webserver.Fail(w, http.StatusForbidden, "plugin pages are used from a signed-in session")
 		return
 	}
-	if !h.hasPages(pl) || !h.Reg.granted(pl, "pages.add") || h.BridgeAllowed == nil {
+	if !h.hasPages(who, pl) || !h.Reg.granted(pl, "pages.add") || h.BridgeAllowed == nil {
 		webserver.Fail(w, http.StatusNotFound, "no such plugin page")
 		return
 	}

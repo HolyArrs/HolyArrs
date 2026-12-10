@@ -1,0 +1,10 @@
+{
+	"mediaservers.openIn": "{name} میں کھولیں",
+	"mediaservers.owned.title": "لائبریریوں کو ملکیت میں گنیں",
+	"mediaservers.owned.hint": "یہاں آن کی گئی لائبریری کی ہر فلم اور شو دریافت، ٹائٹل صفحات، تلاش اور درخواستوں میں ملکیت گنا جاتا ہے، اور دوبارہ نہیں مانگا جاتا۔ HolyArrs کو فائلوں کی ضرورت نہیں، اس لیے یہ debrid، .strm اور ریموٹ لائبریریوں کے لیے موزوں ہے۔",
+	"mediaservers.owned.none": "اس سرور پر فلموں یا ٹی وی کی کوئی لائبریری نہیں۔",
+	"mediaservers.owned.notRead": "ابھی پڑھا نہیں گیا",
+	"mediaservers.owned.saved": "محفوظ ہو گیا",
+	"mediaservers.owned.savedReading": "محفوظ ہو گیا۔ اب لائبریریاں پڑھی جا رہی ہیں",
+	"mediaservers.owned.saveFailed": "ملکیتی لائبریریاں محفوظ نہیں ہو سکیں"
+}

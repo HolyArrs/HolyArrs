@@ -8,6 +8,8 @@
 	"subtitles.from.default": "varsayılan diller",
 	"subtitles.from.episode": "bu bölüm için ayarlandı",
 	"subtitles.from.movie": "bu film için ayarlandı",
+	"subtitles.from.offMovies": "filmler için arama kapalı",
+	"subtitles.from.offShows": "diziler için arama kapalı",
 	"subtitles.from.show": "bu dizi için ayarlandı",
 	"subtitles.from.version": "bu versiyon için ayarlandı",
 	"subtitles.hi.either": "Fark etmez",

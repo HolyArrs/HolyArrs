@@ -234,5 +234,6 @@
 	"ui.ask.turnOff": "כבה",
 	"ui.ask.markFailed": "סמן כנכשל",
 	"ui.ask.reset": "אפס",
-	"ui.ask.import": "ייבא"
+	"ui.ask.import": "ייבא",
+	"ui.chip.excluded": "לא כלול"
 }

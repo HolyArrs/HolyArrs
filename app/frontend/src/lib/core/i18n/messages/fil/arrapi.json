@@ -89,6 +89,7 @@
 	"arrapi.aiApprove.askShow": "Hilingin ang palabas na {name}",
 	"arrapi.aiApprove.pluginTool": "Gamitin ang plugin tool na {tool}",
 	"arrapi.aiApprove.via": "Mula sa {client}",
+	"arrapi.aiApprove.folder": "Library folder: {name}",
 	"arrapi.aiApprove.anApp": "isang AI app",
 	"arrapi.aiApprove.waits": "Maghihintay pa ng {min} min",
 	"arrapi.aiApprove.approve": "Aprubahan",

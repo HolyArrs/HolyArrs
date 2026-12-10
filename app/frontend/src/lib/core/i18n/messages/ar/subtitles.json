@@ -8,6 +8,8 @@
 	"subtitles.from.default": "اللغات الافتراضية",
 	"subtitles.from.episode": "مُعيَّنة لهذه الحلقة",
 	"subtitles.from.movie": "مُعيَّنة لهذا الفيلم",
+	"subtitles.from.offMovies": "البحث متوقف للأفلام",
+	"subtitles.from.offShows": "البحث متوقف للمسلسلات",
 	"subtitles.from.show": "مُعيَّنة لهذا المسلسل",
 	"subtitles.from.version": "مُعيَّنة لهذه النسخة",
 	"subtitles.hi.either": "لا تفضيل",

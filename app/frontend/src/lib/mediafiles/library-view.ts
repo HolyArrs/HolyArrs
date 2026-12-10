@@ -430,7 +430,6 @@ export function cell(t: TitleView, c: Column, series: string): string {
 			const want = t.versions?.[0]?.label;
 			return have || want ? `${have ?? '—'} → ${want ?? '—'}` : '';
 		}
-		case 'kept': return t.keep_up_to_date ? tr('mediafiles.view.yes') : tr('mediafiles.view.no');
 		case 'showstate': return t.show?.status === 'ended' ? tr('mediafiles.view.ended') : t.show?.status ? tr('mediafiles.view.continuing') : '';
 		case 'activity': return date(t.last_activity);
 		default: return '';
@@ -455,7 +454,8 @@ export function posterFacts(t: TitleView): string[] {
 }
 
 /** The Library's rows: each movie, show or artist, with a heading before every series when grouped. */
-export function buildEntries(shown: TitleView[], grouped: boolean, seriesOfTitle: Map<number, number>, seriesName: (id: number) => string): Entry[] {
+/** onlyMissing (#1203): collection headings only, for the collections that hasMissing says still lack a movie; the movies in the Library are left out. */
+export function buildEntries(shown: TitleView[], grouped: boolean, seriesOfTitle: Map<number, number>, seriesName: (id: number) => string, onlyMissing = false, hasMissing: (id: number) => boolean = () => true): Entry[] {
 	if (!grouped) return shown.map((t) => ({ type: 'row', key: `r${t.id}`, kind: t.kind, t }));
 	const bySet = new Map<number, TitleView[]>();
 	const loose: TitleView[] = [];
@@ -466,10 +466,11 @@ export function buildEntries(shown: TitleView[], grouped: boolean, seriesOfTitle
 	}
 	const out: Entry[] = [];
 	for (const [id, ts] of [...bySet].sort((a, b) => seriesName(a[0]).localeCompare(seriesName(b[0])))) {
+		if (onlyMissing && !hasMissing(id)) continue;
 		out.push({ type: 'head', key: `h${id}`, id, name: seriesName(id), count: ts.length });
-		for (const t of ts) out.push({ type: 'row', key: `r${t.id}`, kind: t.kind, t });
+		if (!onlyMissing) for (const t of ts) out.push({ type: 'row', key: `r${t.id}`, kind: t.kind, t });
 	}
-	if (loose.length) {
+	if (loose.length && !onlyMissing) {
 		out.push({ type: 'head', key: 'h0', id: 0, name: tr('mediafiles.view.noCollection'), count: loose.length });
 		for (const t of loose) out.push({ type: 'row', key: `r${t.id}`, kind: t.kind, t });
 	}

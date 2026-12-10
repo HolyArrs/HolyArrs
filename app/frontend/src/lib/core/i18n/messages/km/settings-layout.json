@@ -1,0 +1,15 @@
+{
+	"settings.layout.settings": "ការកំណត់",
+	"settings.layout.home": "ទំព័រដើម",
+	"settings.layout.sections": "ផ្នែកការកំណត់",
+	"settings.layout.needsAttention": "ត្រូវការការយកចិត្តទុកដាក់",
+	"settings.layout.needsAttentionLower": "ត្រូវការការយកចិត្តទុកដាក់",
+	"settings.layout.blocked": "អ្នកមិនអាចប្តូររឿងនេះបានទេ",
+	"settings.layout.backToSettings": "ត្រឡប់ទៅការកំណត់",
+	"settings.layout.setPasswordFirst": "កំណត់ពាក្យសម្ងាត់ជាមុនសិន",
+	"settings.layout.setPasswordDesc": "កូនសោ ពាក្យសម្ងាត់ មនុស្ស និងច្បាប់បម្រុង ត្រូវការពាក្យសម្ងាត់ HolyArrs។ អ្នកមិនទាន់មានទេ។",
+	"settings.layout.setPasswordLabel": "កំណត់ពាក្យសម្ងាត់",
+	"settings.layout.signInAgainTitle": "ចូលម្តងទៀតជាមុនសិន",
+	"settings.layout.confirmPasswordLabel": "បញ្ជាក់ពាក្យសម្ងាត់របស់អ្នក",
+	"settings.layout.confirmPasswordDesc": "កូនសោ ពាក្យសម្ងាត់ មនុស្ស និងច្បាប់បម្រុង ត្រូវការពាក្យសម្ងាត់របស់អ្នក។ មានសុពលភាព 10 នាទី។"
+}

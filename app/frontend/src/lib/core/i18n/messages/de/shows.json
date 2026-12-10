@@ -101,6 +101,12 @@
 	"shows.versions.cancel": "Abbrechen",
 	"shows.versions.save": "Speichern",
 	"shows.versions.addButton": "Variante hinzufügen",
+	"shows.versions.newSeasons": "Neue Staffeln in einen anderen Ordner",
+	"shows.versions.newSeasonsIntro": "Folgen, die du schon hast, bleiben, wo sie sind. Der neue Ordner bekommt nur fehlende und kommende Folgen.",
+	"shows.versions.newSeasonsLabel": "Neue Staffeln",
+	"shows.versions.newSeasonsGo": "Fehlende Folgen holen",
+	"shows.versions.newSeasonsSearching": "Suche nach den fehlenden Folgen von {name}",
+	"shows.versions.newSeasonsNoFolder": "Füge zuerst einen anderen Serienordner hinzu, in den HolyArrs schreiben darf (Einstellungen > Bibliotheksordner).",
 	"shows.sheet.noSubs": "Keine Untertitel",
 	"shows.sheet.default": "Standard",
 	"shows.sheet.noneSet": "{head} · nichts festgelegt",
@@ -227,5 +233,10 @@
 	"shows.page.packAtATime": "{n} Folgen auf einmal",
 	"shows.tools.packNote": "Diese Staffel kommt aus ihrem Paket, {n} Folgen auf einmal.",
 	"shows.tools.getNext": "Die nächsten {n} Folgen holen",
-	"shows.page.packOneAtATime": "1 Folge auf einmal"
+	"shows.page.packOneAtATime": "1 Folge auf einmal",
+	"shows.page.seasonFolders": "Staffelordner",
+	"shows.page.seasonFoldersFollow": "Der Benennungseinstellung folgen",
+	"shows.page.seasonFoldersOn": "Ein Ordner pro Staffel",
+	"shows.page.seasonFoldersOff": "Folgen direkt im Serienordner",
+	"shows.page.seasonFoldersRename": "Jetzt wird nichts verschoben. Die Dateien wandern, wenn du sie umbenennst."
 }

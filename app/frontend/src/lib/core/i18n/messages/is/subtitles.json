@@ -8,6 +8,8 @@
 	"subtitles.from.default": "sjálfgefin tungumál",
 	"subtitles.from.episode": "stillt fyrir þennan þátt",
 	"subtitles.from.movie": "stillt fyrir þessa kvikmynd",
+	"subtitles.from.offMovies": "slökkt er á leit fyrir kvikmyndir",
+	"subtitles.from.offShows": "slökkt er á leit fyrir þætti",
 	"subtitles.from.show": "stillt fyrir þennan þátt",
 	"subtitles.from.version": "stillt fyrir þetta afbrigði",
 	"subtitles.hi.either": "Skiptir ekki máli",

@@ -277,10 +277,10 @@ type TitlePlan struct {
 	// app and oldRoot are the read's app address and the old folder the
 	// title's folder is in (never saved or sent).
 	app, oldRoot string
-	Kind     string            `json:"kind"` // movie, show, artist
-	ID       string            `json:"id"`   // tmdb:603, tvdb:81189, mbid:<id>
-	IDs      map[string]string `json:"ids"`
-	Year     int               `json:"year,omitempty"`
+	Kind         string            `json:"kind"` // movie, show, artist
+	ID           string            `json:"id"`   // tmdb:603, tvdb:81189, mbid:<id>
+	IDs          map[string]string `json:"ids"`
+	Year         int               `json:"year,omitempty"`
 	// Library is the Library folder's path here; Folder its folder in it.
 	Library      string `json:"library"`
 	Folder       string `json:"folder"`
@@ -303,6 +303,9 @@ type TitlePlan struct {
 	// is this server's default).
 	EpisodeOrder string `json:"episode_order,omitempty"`
 	NewSeasons   string `json:"new_seasons,omitempty"`
+	// SeasonFolders is the show's season folder choice from Sonarr's
+	// per-series switch (on, off; "": the naming setting).
+	SeasonFolders string `json:"season_folders,omitempty"`
 	// Qualities is the quality the old app recorded for each file, by the
 	// file's base name ("WEBDL-1080p").
 	Qualities map[string]string `json:"qualities,omitempty"`
@@ -417,8 +420,9 @@ type SourcePlan struct {
 	MinSeeders *int             `json:"min_seeders,omitempty"`
 	// MultiLanguages are the indexer's "Multi Languages": what MULTi means there.
 	MultiLanguages []string `json:"multi_languages,omitempty"`
-	Priority       int      `json:"priority"`
-	NeedsKey       bool     `json:"needs_key"`
+	Priority       int               `json:"priority"`
+	UseFor         *domain.SourceUse `json:"use_for,omitempty"`
+	NeedsKey       bool              `json:"needs_key"`
 	On             bool     `json:"on"`
 	// SameAs are the other old indexers that are this same Source (the
 	// same site through Prowlarr, or the same feed in another app); they
@@ -455,10 +459,14 @@ type DownloaderPlan struct {
 // SubtitlePlan is the default subtitle languages or one Subtitle site.
 type SubtitlePlan struct {
 	Languages []SubtitleWant `json:"languages,omitempty"`
-	SiteKind  string         `json:"site_kind,omitempty"`
-	SiteURL   string         `json:"site_url,omitempty"`
+	// Shows says Languages are the default for shows alone.
+	Shows    bool   `json:"shows,omitempty"`
+	SiteKind string `json:"site_kind,omitempty"`
+	SiteURL  string `json:"site_url,omitempty"`
 	// NeedsAccount says the site needs your account before it is used.
 	NeedsAccount bool `json:"needs_account,omitempty"`
+	// SearchOff names the kinds Bazarr does not search for: movies, shows.
+	SearchOff []string `json:"search_off,omitempty"`
 }
 
 // SubtitleWant is one wanted language (hearing impaired: normal, hi, either).

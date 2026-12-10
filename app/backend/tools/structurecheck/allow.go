@@ -108,6 +108,8 @@ var tableOwner = map[string]string{
 	"explore_pool":   "metadata",
 	"explore_titles": "metadata",
 	"card_art":       "metadata",
+	"trakt_people":   "metadata",
+	"simkl_people":   "metadata",
 
 	// mediafiles
 	"titles":                  "mediafiles",
@@ -160,7 +162,9 @@ var tableOwner = map[string]string{
 	"watch_state":        "mediaservers",
 	"media_labels":       "mediaservers",
 	"media_tracks":       "mediaservers",
+	"media_track_items":  "mediaservers",
 	"trakt_watch_state":  "mediaservers",
+	"simkl_watch_state":  "mediaservers",
 	"media_server_owned": "mediaservers",
 	"cleanup_rules":      "mediaservers",
 	"cleanup_marks":      "mediaservers",

@@ -89,6 +89,7 @@
 	"arrapi.aiApprove.askShow": "De serie {name} aanvragen",
 	"arrapi.aiApprove.pluginTool": "De plug-intool {tool} gebruiken",
 	"arrapi.aiApprove.via": "Van {client}",
+	"arrapi.aiApprove.folder": "Bibliotheekmap: {name}",
 	"arrapi.aiApprove.anApp": "een AI-app",
 	"arrapi.aiApprove.waits": "Wacht nog {min} min",
 	"arrapi.aiApprove.approve": "Goedkeuren",

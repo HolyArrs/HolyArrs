@@ -1,0 +1,16 @@
+{
+	"settings.danger.stopping": "HolyArrs ನಿಲ್ಲುತ್ತಿದೆ.",
+	"settings.danger.couldnt": "{action} ಮಾಡಲು ಆಗಲಿಲ್ಲ",
+	"settings.danger.title": "ಅಪಾಯ ವಲಯ",
+	"settings.danger.ownerOnly": "ಮಾಲೀಕರು ಮತ್ತು ನಿರ್ವಾಹಕರಿಗೆ ಮಾತ್ರ",
+	"settings.danger.ask": "{label}?",
+	"settings.danger.yes": "ಹೌದು, {action}",
+	"settings.danger.cancel": "ರದ್ದುಮಾಡಿ",
+	"settings.danger.expires": "60 ಸೆ. ನಲ್ಲಿ ಮುಗಿಯುತ್ತದೆ",
+	"settings.danger.wholeApp": "ಇಡೀ ಆ್ಯಪ್",
+	"settings.danger.intro": "ಇವು HolyArrs ಅನ್ನು ನಿಲ್ಲಿಸುತ್ತವೆ. Docker ನ ಮರುಪ್ರಾರಂಭ ನೀತಿ ಕೆಲವು ಸೆಕೆಂಡುಗಳಲ್ಲಿ ಮತ್ತೆ ಶುರುಮಾಡುತ್ತದೆ, ನೀತಿ <code>no</code> ಆಗಿದ್ದರೆ ಹೊರತು; ಆಗ ಕಂಟೇನರ್ ಅನ್ನು ನೀವೇ ಶುರುಮಾಡಿ. ಪ್ರತಿಯೊಂದೂ ಮೊದಲು ಕೇಳುತ್ತದೆ.",
+	"settings.danger.restart": "HolyArrs ಮರುಪ್ರಾರಂಭಿಸಿ",
+	"settings.danger.safe": "ಸುರಕ್ಷಿತ ಮೋಡ್‌ನಲ್ಲಿ ಮರುಪ್ರಾರಂಭಿಸಿ",
+	"settings.danger.shutdown": "ಸ್ಥಗಿತಗೊಳಿಸಿ",
+	"settings.danger.safeNote": "ಸೈನ್-ಇನ್, ಸೆಟ್ಟಿಂಗ್‌ಗಳು ಮತ್ತು ಲೈಬ್ರರಿಯೊಂದಿಗೆ ಮಾತ್ರ ಒಮ್ಮೆ ಶುರುವಾಗುತ್ತದೆ. ಒಂದು ಭಾಗ ಪ್ರಾರಂಭವನ್ನು ತಡೆದಾಗ ಬಳಸಿ."
+}

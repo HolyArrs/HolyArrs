@@ -108,5 +108,14 @@
 	@media (pointer: coarse), (max-width: 600px) { .get.ic { width: 44px; height: 44px; min-width: 44px; min-height: 44px; } }
 	.spin { width: 14px; height: 14px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: lspin 0.8s linear infinite; }
 	@keyframes lspin { to { transform: rotate(1turn); } }
+	/* 75 languages still fit one short desktop window: tighter tiles with a mouse. */
+	@media (pointer: fine) and (min-width: 901px) and (max-height: 920px) {
+		.ltiles { gap: 4px; }
+		.ltile { min-height: 34px; padding-block: 1px; }
+		.nm { gap: 0; }
+		.own { font-size: 13px; line-height: 1.15; }
+		.en { font-size: 10.5px; line-height: 1.2; }
+		.get.ic { width: 28px; height: 28px; min-width: 28px; min-height: 28px; }
+	}
 	@media (prefers-reduced-motion: reduce) { .spin { animation-duration: 2s; } }
 </style>

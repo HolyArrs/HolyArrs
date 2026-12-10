@@ -298,7 +298,7 @@ func (v *Verdict) better(rel ReleaseFacts, rules PickRulesBody, cur *Current, id
 		}
 	}
 	for _, r := range v.Reasons[n:] {
-		if r.Effect == "fail" && (r.Rule == "french_version" || r.Rule == "preferred_protocol") {
+		if r.Effect == "fail" && (r.Rule == "french_version" || r.Rule == "spanish_version" || r.Rule == "preferred_protocol") {
 			return
 		}
 	}
@@ -355,6 +355,16 @@ func (v *Verdict) betterStock(rel ReleaseFacts, rules PickRulesBody, cur *Curren
 		}
 	case -1:
 		v.add("better", "french_version", "fail", "the current file has a wanted French version; this one does not", 0)
+		return
+	}
+	switch spanishBetter(p, rules, cur) {
+	case 1:
+		if idx >= curIdx {
+			v.add("better", "spanish_version", "pass", "a wanted Spanish version; the current file is not", 0)
+			return
+		}
+	case -1:
+		v.add("better", "spanish_version", "fail", "the current file has a wanted Spanish version; this one does not", 0)
 		return
 	}
 	// Preferred protocol first: a file that came on the preferred protocol

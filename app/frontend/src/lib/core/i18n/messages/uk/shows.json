@@ -101,6 +101,12 @@
 	"shows.versions.cancel": "Скасувати",
 	"shows.versions.save": "Зберегти",
 	"shows.versions.addButton": "Додати Варіант",
+	"shows.versions.newSeasons": "Нові сезони в іншу теку",
+	"shows.versions.newSeasonsIntro": "Епізоди, які у вас уже є, лишаються на місці. Нова тека отримає лише відсутні й майбутні епізоди.",
+	"shows.versions.newSeasonsLabel": "Нові сезони",
+	"shows.versions.newSeasonsGo": "Отримати відсутні епізоди",
+	"shows.versions.newSeasonsSearching": "Шукаємо відсутні епізоди {name}",
+	"shows.versions.newSeasonsNoFolder": "Спершу додайте іншу теку серіалів, у яку HolyArrs може писати (Налаштування > Теки бібліотеки).",
 	"shows.sheet.noSubs": "Без субтитрів",
 	"shows.sheet.default": "Типово",
 	"shows.sheet.noneSet": "{head} · не задано",
@@ -227,5 +233,10 @@
 	"shows.page.packAtATime": "Серій за раз: {n}",
 	"shows.tools.packNote": "Цей сезон приходить із пакета, по {n} за раз.",
 	"shows.tools.getNext": "Завантажити наступні серії ({n})",
-	"shows.page.packOneAtATime": "По 1 серії за раз"
+	"shows.page.packOneAtATime": "По 1 серії за раз",
+	"shows.page.seasonFolders": "Теки сезонів",
+	"shows.page.seasonFoldersFollow": "Як у налаштуванні назв",
+	"shows.page.seasonFoldersOn": "Тека для кожного сезону",
+	"shows.page.seasonFoldersOff": "Епізоди просто в теці серіалу",
+	"shows.page.seasonFoldersRename": "Зараз нічого не переміститься. Файли переміщуються, коли ви їх перейменуєте."
 }

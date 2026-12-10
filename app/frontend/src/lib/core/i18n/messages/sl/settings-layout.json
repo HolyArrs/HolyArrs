@@ -1,0 +1,15 @@
+{
+	"settings.layout.settings": "Nastavitve",
+	"settings.layout.home": "Domov",
+	"settings.layout.sections": "Razdelki nastavitev",
+	"settings.layout.needsAttention": "Potrebuje pozornost",
+	"settings.layout.needsAttentionLower": "potrebuje pozornost",
+	"settings.layout.blocked": "Tega ne moreš spremeniti",
+	"settings.layout.backToSettings": "Nazaj na Nastavitve",
+	"settings.layout.setPasswordFirst": "Najprej nastavi geslo",
+	"settings.layout.setPasswordDesc": "Ključi, gesla, ljudje in varnostne kopije zahtevajo geslo za HolyArrs. Še ga nimaš.",
+	"settings.layout.setPasswordLabel": "Nastavi geslo",
+	"settings.layout.signInAgainTitle": "Najprej se znova prijavi",
+	"settings.layout.confirmPasswordLabel": "Potrdi svoje geslo",
+	"settings.layout.confirmPasswordDesc": "Ključi, gesla, ljudje in varnostne kopije zahtevajo tvoje geslo. Velja 10 minut."
+}

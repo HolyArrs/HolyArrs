@@ -174,6 +174,7 @@
 	"library.import.askScanRestOne": "1 zaznaczony folder nie jest jeszcze przejęty. Skanowanie reszty usuwa jego zaznaczenie. Skanować resztę?",
 	"library.import.askScanRestMany": "Zaznaczone foldery, które nie są jeszcze przejęte: {n}. Skanowanie reszty usuwa ich zaznaczenia. Skanować resztę?",
 	"library.import.notCount": "Nieprzejęte: {n}. Powody są na liście poniżej.",
+	"library.import.extraCount": "Zapisano jako dodatkowe kopie tytułów, które są już w Bibliotece: {n}.",
 	"library.import.first": "Pierwsze foldery: {limit}, do: {next}.",
 	"library.import.adoptFolder": "Przejmij: {folder}",
 	"library.import.orOne": "Albo jeden z tych",
@@ -414,6 +415,8 @@
 	"library.stats.unit.play.other": "Odtworzenia: {n}",
 	"library.byHand.askReplaceOne": "1 plik zastąpi plik, który już jest w Bibliotece. Stary plik trafi do „Ostatnio usunięte”. Importować?",
 	"library.byHand.askReplaceMany": "Pliki ({n}) zastąpią pliki, które już są w Bibliotece. Stare pliki trafią do „Ostatnio usunięte”. Importować?",
+	"library.byHand.askReplaceOneForGood": "1 plik zastąpi plik, który już jest w Bibliotece. Stary plik zostanie usunięty na zawsze, nie można cofnąć. Importować?",
+	"library.byHand.askReplaceManyForGood": "{n} plików zastąpi pliki, które już są w Bibliotece. Stare pliki zostaną usunięte na zawsze, nie można cofnąć. Importować?",
 	"library.import.interruptedLeft": "Import zatrzymał się na {done} z {total} folderów, bo opuszczono jego stronę. Skanuj ponownie, aby przejąć resztę; foldery już przejęte zostają bez zmian.",
 	"library.import.interruptedSignedOut": "Import zatrzymał się na {done} z {total} folderów, bo Twoje logowanie wygasło. Skanuj ponownie, aby przejąć resztę; foldery już przejęte zostają bez zmian.",
 	"library.import.stillTrying": "HolyArrs nie odpowiada; wciąż próbuje.",
@@ -514,5 +517,9 @@
 	"library.deleted.deleteFailed": "Nie udało się usunąć plików",
 	"library.import.seasonsHave": "Odcinki, które mam, i przyszłe",
 	"library.import.seasonsHaveHelp": "Odcinki, które już masz, dalej dostają lepsze kopie, plus wszystko, co wychodzi od dziś. Brakujące starsze odcinki nie są wyszukiwane.",
-	"library.import.keepOff": "Trafiają z wyłączonym „Śledź nowości”, tak jak ustawiono w <a>Domyślne dla filmów i seriali</a>."
+	"library.import.keepOff": "Trafiają z wyłączonym „Śledź nowości”, tak jak ustawiono w <a>Domyślne dla filmów i seriali</a>.",
+	"library.report.seasonFolders.one": "Zmieniono foldery sezonów dla {n} tytułu",
+	"library.report.seasonFolders.many": "Zmieniono foldery sezonów dla {n} tytułów",
+	"library.report.seasonFolders.partOne": "Zmieniono foldery sezonów dla {ok} z {total} tytułu",
+	"library.report.seasonFolders.partMany": "Zmieniono foldery sezonów dla {ok} z {total} tytułów"
 }

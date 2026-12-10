@@ -223,6 +223,8 @@
 	"settings.index.downloaders.remove-defaults.what-removing-a-download-does-by-default.words": "إزالة حذف ملفات استبعاد بحث مرة أخرى",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.label": "جرّب برنامج التنزيل التالي",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.words": "بديل برنامج تنزيل",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.label": "التنزيل تلقائيًا",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.words": "إيقاف تلقائي تنزيل يدوي",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.label": "ثوانٍ بين الإرسالات إلى برنامج تنزيل واحد",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.words": "تأخير ثوانٍ إرسال",
 	"settings.index.pick-rules.pick-rules-card.quality.label": "الجودة",

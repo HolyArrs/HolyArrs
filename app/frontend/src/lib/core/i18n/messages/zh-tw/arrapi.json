@@ -89,6 +89,7 @@
 	"arrapi.aiApprove.askShow": "請求影集《{name}》",
 	"arrapi.aiApprove.pluginTool": "使用外掛工具 {tool}",
 	"arrapi.aiApprove.via": "來自 {client}",
+	"arrapi.aiApprove.folder": "媒體庫資料夾：{name}",
 	"arrapi.aiApprove.anApp": "一個 AI 應用程式",
 	"arrapi.aiApprove.waits": "還會等待 {min} 分鐘",
 	"arrapi.aiApprove.approve": "核准",

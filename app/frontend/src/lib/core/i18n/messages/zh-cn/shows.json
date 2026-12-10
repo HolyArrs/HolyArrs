@@ -101,6 +101,12 @@
 	"shows.versions.cancel": "取消",
 	"shows.versions.save": "保存",
 	"shows.versions.addButton": "添加版本",
+	"shows.versions.newSeasons": "把新季放到另一个文件夹",
+	"shows.versions.newSeasonsIntro": "已有的剧集留在原处。新文件夹只放缺少的和以后播出的剧集。",
+	"shows.versions.newSeasonsLabel": "新季",
+	"shows.versions.newSeasonsGo": "获取缺少的剧集",
+	"shows.versions.newSeasonsSearching": "正在查找 {name} 缺少的剧集",
+	"shows.versions.newSeasonsNoFolder": "请先添加另一个 HolyArrs 可以写入的剧集文件夹（设置 > 媒体库文件夹）。",
 	"shows.sheet.noSubs": "没有字幕",
 	"shows.sheet.default": "默认",
 	"shows.sheet.noneSet": "{head} · 未设置",
@@ -227,5 +233,10 @@
 	"shows.page.packAtATime": "每次 {n} 集",
 	"shows.tools.packNote": "本季从整季包中每次获取 {n} 集。",
 	"shows.tools.getNext": "获取接下来的 {n} 集",
-	"shows.page.packOneAtATime": "每次 1 集"
+	"shows.page.packOneAtATime": "每次 1 集",
+	"shows.page.seasonFolders": "季文件夹",
+	"shows.page.seasonFoldersFollow": "跟随命名设置",
+	"shows.page.seasonFoldersOn": "每季一个文件夹",
+	"shows.page.seasonFoldersOff": "剧集直接放在剧集文件夹中",
+	"shows.page.seasonFoldersRename": "现在不会移动任何文件。重命名文件时才会移动。"
 }

@@ -21,8 +21,11 @@ export interface SourceForm {
 	hand_search: boolean;
 	kinds: string[];
 	min_seeders: number;
+	freeleech_only: boolean;
 	priority: number;
 	searches_per_window: number;
+	// grabs_per_window is kept as it came: the form has no field for it, and saving must not clear it.
+	grabs_per_window: number;
 	window_hours: number;
 	gap_ms: number;
 	timeout_s: number;
@@ -35,6 +38,7 @@ export interface SourceForm {
 	proxy_password: string;
 	proxy_allow_local_network: boolean;
 	tags: string[];
+	only_if_empty: boolean;
 	// multi_languages: what MULTi means on this Source, as typed ("fr, en").
 	multi_languages: string;
 	// no_language_languages: the audio languages a release here carries when its name shows none, as typed ("uk").
@@ -69,11 +73,12 @@ export function ms(n: number | null | undefined): string {
 	return `${(n / 1000).toFixed(1)} s`;
 }
 
-export function uses(s: Pick<SourceView, 'use_for'>): string {
+export function uses(s: Pick<SourceView, 'use_for' | 'only_if_empty'>): string {
 	const out: string[] = [];
 	if (s.use_for?.feed) out.push(t('sources.uses.feed'));
 	if (s.use_for?.auto_search) out.push(t('sources.uses.auto'));
 	if (s.use_for?.hand_search) out.push(t('sources.uses.hand'));
+	if (s.only_if_empty && (s.use_for?.auto_search || s.use_for?.hand_search)) out.push(t('sources.uses.onlyIfEmpty'));
 	return out.length ? out.join(' · ') : t('sources.uses.none');
 }
 
@@ -91,10 +96,13 @@ export function emptyForm(): SourceForm {
 		feed: true,
 		auto_search: true,
 		hand_search: true,
+		only_if_empty: false,
 		kinds: ['movie', 'tv', 'music'],
 		min_seeders: 1,
+		freeleech_only: false,
 		priority: 25,
 		searches_per_window: 0,
+		grabs_per_window: 0,
 		window_hours: 1,
 		gap_ms: 0,
 		timeout_s: 30,
@@ -128,10 +136,13 @@ export function formFrom(s: SourceView): SourceForm {
 		feed: s.use_for?.feed ?? false,
 		auto_search: s.use_for?.auto_search ?? false,
 		hand_search: s.use_for?.hand_search ?? false,
+		only_if_empty: s.only_if_empty ?? false,
 		kinds: s.kinds ?? [],
 		min_seeders: s.min_seeders ?? 0,
+		freeleech_only: s.limits?.freeleech_only ?? false,
 		priority: s.priority,
 		searches_per_window: s.limits?.searches_per_window ?? 0,
+		grabs_per_window: s.limits?.grabs_per_window ?? 0,
 		window_hours: s.limits?.window_seconds ? s.limits.window_seconds / 3600 : 1,
 		gap_ms: s.limits?.gap_ms ?? 0,
 		timeout_s: s.limits?.timeout_ms ? s.limits.timeout_ms / 1000 : 30,
@@ -159,7 +170,15 @@ export const builtInSites = [
 	{ id: 'subsplease', user: false, name: 'SubsPlease', url: 'https://subsplease.org', key: false, kinds: ['tv'], gap_ms: 2000, per_hour: 100, timeout_s: 20 },
 	{ id: 'nyaa', user: false, name: 'Nyaa', url: 'https://nyaa.si', key: false, kinds: ['movie', 'tv'], gap_ms: 5000, per_hour: 200, timeout_s: 20 },
 	{ id: 'yts', user: false, name: 'YTS', url: 'https://movies-api.accel.li', key: false, kinds: ['movie'], gap_ms: 2500, per_hour: 100, timeout_s: 20 },
-	{ id: 'iptorrents', user: true, name: 'IPTorrents', url: 'https://iptorrents.com', key: true, kinds: ['movie', 'tv', 'music'], gap_ms: 3000, per_hour: 60, timeout_s: 30 }
+	{ id: 'iptorrents', user: true, name: 'IPTorrents', url: 'https://iptorrents.com', key: true, kinds: ['movie', 'tv', 'music'], gap_ms: 3000, per_hour: 60, timeout_s: 30 },
+	{ id: 'thepiratebay', user: false, name: 'The Pirate Bay', url: 'https://apibay.org', key: false, kinds: ['movie', 'tv', 'music'], gap_ms: 2000, per_hour: 100, timeout_s: 20 },
+	{ id: 'limetorrents', user: false, name: 'LimeTorrents', url: 'https://www.limetorrents.lol', key: false, kinds: ['movie', 'tv', 'music'], gap_ms: 2000, per_hour: 100, timeout_s: 20 },
+	{ id: 'tokyotoshokan', user: false, name: 'Tokyo Toshokan', url: 'https://www.tokyotosho.info', key: false, kinds: ['movie', 'tv'], gap_ms: 2000, per_hour: 100, timeout_s: 20 },
+	{ id: 'bangumimoe', user: false, name: 'Bangumi Moe', url: 'https://bangumi.moe', key: false, kinds: ['movie', 'tv'], gap_ms: 2000, per_hour: 100, timeout_s: 20 },
+	{ id: 'torrentdownload', user: false, name: 'TorrentDownload', url: 'https://www.torrentdownload.info', key: false, kinds: ['movie', 'tv', 'music'], gap_ms: 2000, per_hour: 100, timeout_s: 20 },
+	{ id: '1337x', user: false, name: '1337x', url: 'https://1337x.to', key: false, kinds: ['movie', 'tv', 'music'], gap_ms: 2000, per_hour: 100, timeout_s: 20 },
+	{ id: 'torrent9', user: false, name: 'Torrent9', url: 'https://www7.torrent9.to', key: false, kinds: ['movie', 'tv'], gap_ms: 2000, per_hour: 100, timeout_s: 20 },
+	{ id: 'bigfangroup', user: false, name: 'BigFANGroup', url: 'https://bigfangroup.org', key: false, kinds: ['movie', 'tv', 'music'], gap_ms: 2000, per_hour: 100, timeout_s: 20 }
 ] as const;
 
 // pickSite fills a new form with a built-in site's address and limits.
@@ -202,14 +221,17 @@ export function formBody(f: SourceForm): Record<string, unknown> {
 		url: f.url.trim(),
 		api_key: f.api_key,
 		use_for: { feed: f.feed, auto_search: rss ? false : f.auto_search, hand_search: rss ? false : f.hand_search },
+		only_if_empty: rss ? false : f.only_if_empty,
 		kinds: f.kinds,
 		min_seeders: f.protocol === 'torrent' ? Number(f.min_seeders) || 0 : 0,
 		priority: Number(f.priority) || 25,
 		limits: {
 			searches_per_window: Number(f.searches_per_window) || 0,
+			...(f.grabs_per_window > 0 ? { grabs_per_window: f.grabs_per_window } : {}),
 			window_seconds: Math.round((Number(f.window_hours) || 0) * 3600),
 			gap_ms: Number(f.gap_ms) || 0,
 			timeout_ms: Math.round((Number(f.timeout_s) || 0) * 1000),
+			...(f.format === 'torznab' && f.protocol === 'torrent' && f.freeleech_only ? { freeleech_only: true } : {}),
 			seed_goal: f.protocol === 'torrent' || f.format === 'site' ? seedGoalOf(f) : {}
 		},
 		allow_local_network: f.allow_local_network,

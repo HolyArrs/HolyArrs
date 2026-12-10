@@ -8,6 +8,8 @@
 	"subtitles.from.default": "預設語言",
 	"subtitles.from.episode": "為這一集設定",
 	"subtitles.from.movie": "為這部電影設定",
+	"subtitles.from.offMovies": "電影的搜尋已關閉",
+	"subtitles.from.offShows": "影集的搜尋已關閉",
 	"subtitles.from.show": "為這部影集設定",
 	"subtitles.from.version": "為這個版本設定",
 	"subtitles.hi.either": "無偏好",

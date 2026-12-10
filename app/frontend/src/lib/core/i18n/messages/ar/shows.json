@@ -101,6 +101,12 @@
 	"shows.versions.cancel": "إلغاء",
 	"shows.versions.save": "حفظ",
 	"shows.versions.addButton": "أضف النسخة",
+	"shows.versions.newSeasons": "نزّل المواسم الجديدة في مجلد آخر",
+	"shows.versions.newSeasonsIntro": "تبقى الحلقات التي لديك في مكانها. يحصل المجلد الجديد على الحلقات الناقصة والقادمة فقط.",
+	"shows.versions.newSeasonsLabel": "مواسم جديدة",
+	"shows.versions.newSeasonsGo": "نزّل الحلقات الناقصة",
+	"shows.versions.newSeasonsSearching": "جارٍ البحث عن الحلقات الناقصة من {name}",
+	"shows.versions.newSeasonsNoFolder": "أضف أولًا مجلد مسلسلات آخر يمكن لـ HolyArrs الكتابة فيه (الإعدادات > مجلدات المكتبة).",
 	"shows.sheet.noSubs": "بلا ترجمات",
 	"shows.sheet.default": "الافتراضي",
 	"shows.sheet.noneSet": "{head} · لا شيء معيَّن",
@@ -227,5 +233,10 @@
 	"shows.page.packAtATime": "{n} حلقات في كل مرة",
 	"shows.tools.packNote": "يأتي هذا الموسم من حزمته، {n} حلقات في كل مرة.",
 	"shows.tools.getNext": "جلب الحلقات التالية ({n})",
-	"shows.page.packOneAtATime": "حلقة واحدة في كل مرة"
+	"shows.page.packOneAtATime": "حلقة واحدة في كل مرة",
+	"shows.page.seasonFolders": "مجلدات المواسم",
+	"shows.page.seasonFoldersFollow": "اتباع إعداد التسمية",
+	"shows.page.seasonFoldersOn": "مجلد لكل موسم",
+	"shows.page.seasonFoldersOff": "الحلقات مباشرة في مجلد المسلسل",
+	"shows.page.seasonFoldersRename": "لا يتحرك شيء الآن. تنتقل الملفات عند إعادة تسميتها."
 }

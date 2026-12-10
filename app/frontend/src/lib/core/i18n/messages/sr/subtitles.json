@@ -8,6 +8,8 @@
 	"subtitles.from.default": "подразумевани језици",
 	"subtitles.from.episode": "подешено за ову епизоду",
 	"subtitles.from.movie": "подешено за овај филм",
+	"subtitles.from.offMovies": "претрага је искључена за филмове",
+	"subtitles.from.offShows": "претрага је искључена за серије",
 	"subtitles.from.show": "подешено за ову серију",
 	"subtitles.from.version": "подешено за ову Верзију",
 	"subtitles.hi.either": "Свеједно",

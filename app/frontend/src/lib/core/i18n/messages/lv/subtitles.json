@@ -8,6 +8,8 @@
 	"subtitles.from.default": "noklusējuma valodas",
 	"subtitles.from.episode": "iestatīts šai epizodei",
 	"subtitles.from.movie": "iestatīts šai filmai",
+	"subtitles.from.offMovies": "meklēšana filmām ir izslēgta",
+	"subtitles.from.offShows": "meklēšana seriāliem ir izslēgta",
 	"subtitles.from.show": "iestatīts šim seriālam",
 	"subtitles.from.version": "iestatīts šai Versijai",
 	"subtitles.hi.either": "Vienalga",

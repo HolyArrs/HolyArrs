@@ -8,6 +8,8 @@
 	"subtitles.from.default": "the default languages",
 	"subtitles.from.episode": "set for this episode",
 	"subtitles.from.movie": "set for this movie",
+	"subtitles.from.offMovies": "search is off for movies",
+	"subtitles.from.offShows": "search is off for shows",
 	"subtitles.from.show": "set for this show",
 	"subtitles.from.version": "set for this Version",
 	"subtitles.hi.either": "No preference",

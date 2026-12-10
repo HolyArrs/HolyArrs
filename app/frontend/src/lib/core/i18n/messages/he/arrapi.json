@@ -89,6 +89,7 @@
 	"arrapi.aiApprove.askShow": "בקשת הסדרה {name}",
 	"arrapi.aiApprove.pluginTool": "שימוש בכלי התוסף {tool}",
 	"arrapi.aiApprove.via": "מאת {client}",
+	"arrapi.aiApprove.folder": "תיקיית ספרייה: {name}",
 	"arrapi.aiApprove.anApp": "אפליקציית בינה מלאכותית",
 	"arrapi.aiApprove.waits": "ממתין עוד {min} דק׳",
 	"arrapi.aiApprove.approve": "אישור",

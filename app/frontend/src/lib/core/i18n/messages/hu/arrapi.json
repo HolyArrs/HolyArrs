@@ -89,6 +89,7 @@
 	"arrapi.aiApprove.askShow": "A(z) {name} sorozat kérése",
 	"arrapi.aiApprove.pluginTool": "A(z) {tool} bővítményeszköz használata",
 	"arrapi.aiApprove.via": "Feladó: {client}",
+	"arrapi.aiApprove.folder": "Médiatár-mappa: {name}",
 	"arrapi.aiApprove.anApp": "egy MI-alkalmazás",
 	"arrapi.aiApprove.waits": "Még {min} percig vár",
 	"arrapi.aiApprove.approve": "Jóváhagyás",

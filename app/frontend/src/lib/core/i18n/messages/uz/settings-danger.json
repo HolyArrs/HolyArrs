@@ -1,0 +1,16 @@
+{
+	"settings.danger.stopping": "HolyArrs to'xtamoqda.",
+	"settings.danger.couldnt": "Bajarib bo'lmadi: {action}",
+	"settings.danger.title": "Xavfli hudud",
+	"settings.danger.ownerOnly": "Faqat egasi va adminlar",
+	"settings.danger.ask": "{label}?",
+	"settings.danger.yes": "Ha, {action}",
+	"settings.danger.cancel": "Bekor qilish",
+	"settings.danger.expires": "60 s ichida tugaydi",
+	"settings.danger.wholeApp": "Butun ilova",
+	"settings.danger.intro": "Bular HolyArrs ni to'xtatadi. Docker'ning qayta ishga tushirish siyosati uni bir necha soniyada yana ishga tushiradi, agar siyosat <code>no</code> bo'lmasa; unda konteynerni o'zingiz ishga tushiring. Har biri avval so'raydi.",
+	"settings.danger.restart": "HolyArrs ni qayta ishga tushirish",
+	"settings.danger.safe": "Xavfsiz rejimda qayta ishga tushirish",
+	"settings.danger.shutdown": "O'chirish",
+	"settings.danger.safeNote": "Bir marta faqat kirish, Sozlamalar va Kutubxona bilan ishga tushadi. Biror qism ishga tushishni to'sib qo'yganda foydalaning."
+}

@@ -8,6 +8,8 @@
 	"subtitles.from.default": "các ngôn ngữ mặc định",
 	"subtitles.from.episode": "được đặt cho tập này",
 	"subtitles.from.movie": "được đặt cho phim này",
+	"subtitles.from.offMovies": "đã tắt tìm kiếm cho phim lẻ",
+	"subtitles.from.offShows": "đã tắt tìm kiếm cho phim bộ",
 	"subtitles.from.show": "được đặt cho phim bộ này",
 	"subtitles.from.version": "được đặt cho Phiên bản này",
 	"subtitles.hi.either": "Không ưu tiên",

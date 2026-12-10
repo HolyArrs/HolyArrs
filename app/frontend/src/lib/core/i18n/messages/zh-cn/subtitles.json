@@ -8,6 +8,8 @@
 	"subtitles.from.default": "默认语言",
 	"subtitles.from.episode": "为这一集设置",
 	"subtitles.from.movie": "为这部电影设置",
+	"subtitles.from.offMovies": "电影的搜索已关闭",
+	"subtitles.from.offShows": "剧集的搜索已关闭",
 	"subtitles.from.show": "为这部剧集设置",
 	"subtitles.from.version": "为这个版本设置",
 	"subtitles.hi.either": "无偏好",

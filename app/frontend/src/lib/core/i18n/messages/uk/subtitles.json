@@ -8,6 +8,8 @@
 	"subtitles.from.default": "типові мови",
 	"subtitles.from.episode": "задано для цієї серії",
 	"subtitles.from.movie": "задано для цього фільму",
+	"subtitles.from.offMovies": "пошук для фільмів вимкнено",
+	"subtitles.from.offShows": "пошук для серіалів вимкнено",
 	"subtitles.from.show": "задано для цього серіалу",
 	"subtitles.from.version": "задано для цього Варіанта",
 	"subtitles.hi.either": "Байдуже",

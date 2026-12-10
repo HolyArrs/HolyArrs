@@ -113,5 +113,9 @@
 	"settings.pickRuleEdit.device.fire_tv": "Fire TV",
 	"settings.pickRuleEdit.device.roku": "Roku",
 	"settings.pickRuleEdit.device.chromecast": "Chromecast",
-	"settings.pickRuleEdit.device.web_browser": "Webböngésző"
+	"settings.pickRuleEdit.device.web_browser": "Webböngésző",
+	"settings.pickRuleEdit.spanishVersions": "Spanyol változatok",
+	"settings.pickRuleEdit.spanishVersionsHint": "Válaszd ki a kívánt spanyol szinkronokat: kasztíliai Spanyolországból vagy Latino Latin-Amerikából. A névben változat nélküli másolat soha nem cseréli le a választottat. Semmi: bármelyik.",
+	"settings.pickRuleEdit.spanishCast": "Kasztíliai (Spanyolország)",
+	"settings.pickRuleEdit.spanishLat": "Latino"
 }

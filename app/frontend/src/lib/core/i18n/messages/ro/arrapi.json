@@ -89,6 +89,7 @@
 	"arrapi.aiApprove.askShow": "Cere serialul {name}",
 	"arrapi.aiApprove.pluginTool": "Folosește instrumentul pluginului {tool}",
 	"arrapi.aiApprove.via": "De la {client}",
+	"arrapi.aiApprove.folder": "Dosar al Bibliotecii: {name}",
 	"arrapi.aiApprove.anApp": "o aplicație AI",
 	"arrapi.aiApprove.waits": "Mai așteaptă {min} min",
 	"arrapi.aiApprove.approve": "Aprobă",

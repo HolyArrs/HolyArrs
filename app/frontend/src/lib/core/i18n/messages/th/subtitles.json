@@ -8,6 +8,8 @@
 	"subtitles.from.default": "ภาษาเริ่มต้น",
 	"subtitles.from.episode": "ตั้งไว้สำหรับตอนนี้",
 	"subtitles.from.movie": "ตั้งไว้สำหรับภาพยนตร์เรื่องนี้",
+	"subtitles.from.offMovies": "ปิดการค้นหาสำหรับภาพยนตร์อยู่",
+	"subtitles.from.offShows": "ปิดการค้นหาสำหรับซีรีส์อยู่",
 	"subtitles.from.show": "ตั้งไว้สำหรับซีรีส์เรื่องนี้",
 	"subtitles.from.version": "ตั้งไว้สำหรับเวอร์ชันนี้",
 	"subtitles.hi.either": "ไม่ระบุ",

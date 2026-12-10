@@ -8,6 +8,8 @@
 	"subtitles.from.default": "die Standardsprachen",
 	"subtitles.from.episode": "für diese Folge festgelegt",
 	"subtitles.from.movie": "für diesen Film festgelegt",
+	"subtitles.from.offMovies": "Suche ist für Filme aus",
+	"subtitles.from.offShows": "Suche ist für Serien aus",
 	"subtitles.from.show": "für diese Serie festgelegt",
 	"subtitles.from.version": "für diese Variante festgelegt",
 	"subtitles.hi.either": "Egal",

@@ -22,6 +22,7 @@ IPv6
 Id
 IsAdministrator
 IsDisabled
+IsFavorite
 ItemId
 Items
 LastPlayedDate
@@ -68,6 +69,7 @@ Value
 Version
 _embedded
 _held
+_id
 _new_proof
 about
 absolute
@@ -137,6 +139,7 @@ airtime
 album
 albumId
 album_artist
+album_artist_id
 album_choice
 album_extra_files
 album_folder_pattern
@@ -264,8 +267,11 @@ author_details
 authorization_endpoint
 auto_approved
 auto_browser
+auto_download
+auto_downloads
 auto_search
 auto_update_safe
+automatic
 autoplay_trailers
 availability
 available
@@ -426,6 +432,7 @@ collection_id
 collection_known
 colon
 color
+coming
 commandName
 comment
 complete
@@ -488,6 +495,7 @@ cursor
 customFormatScore
 customFormats
 custom_formats
+custom_name
 cut
 cutoff
 cutoffFormatScore
@@ -520,10 +528,10 @@ default_pick_rules_id
 default_url
 defaults
 delay_profiles
-deleted
 deleteFiles
 delete_at_once
 delete_files
+deleted
 deleted_at
 delivery
 deluge
@@ -604,6 +612,7 @@ downloaders
 downloading
 downloads
 downloads_auto_add
+downloads_auto_import
 downloads_per_day
 downloads_reset_at
 downloads_sab_outside
@@ -704,12 +713,15 @@ external_id
 external_ids
 externals
 extra
+extra_copies
 extra_folders
 extract
+extras
 f
 f14
 f60
 f7
+f_l_piece_prio
 facts
 fail_dangerous
 fail_message
@@ -721,6 +733,9 @@ failures
 failures_24h
 family
 fans
+favourite
+favourite_server
+favourites_on
 fd
 feature_details
 feed
@@ -755,6 +770,7 @@ first-release-date
 firstAired
 first_air
 first_air_date
+first_last
 first_release_date
 first_tried_at
 first_year
@@ -769,6 +785,7 @@ flatrate
 folder
 folderName
 folderPath
+folder_from
 folder_id
 folder_kept
 folder_moved
@@ -776,12 +793,14 @@ folder_name
 folder_path
 folder_pattern
 folder_titles
+folder_to
 folders
 follow
 followedBy
 followed_at
 followers
 following
+for
 for_work
 force
 forced
@@ -802,6 +821,8 @@ fps
 free_bytes
 free_space
 free_space_on_disk
+freeleech
+freeleech_only
 french_versions
 fresh
 from
@@ -815,6 +836,9 @@ from_watchlist
 fullSeason
 full_season
 full_update
+funnel
+funnel_error
+funnel_wanted
 future_only
 g
 gain
@@ -853,6 +877,7 @@ group
 group_by_genre
 group_by_letter
 group_count
+group_id
 group_roles
 grouped
 groups
@@ -861,6 +886,7 @@ guess
 guid
 h
 hand_search
+hands_off
 hasFile
 has_4k
 has_account
@@ -898,6 +924,8 @@ hh
 hi
 hi_suffix
 hidden
+hidden_for_you
+hidden_parts
 hides
 hint
 hints
@@ -918,6 +946,7 @@ how
 how_it_works
 href
 html_url
+https
 hue
 i
 icon
@@ -950,6 +979,7 @@ import_size_floors
 imports
 inCinemas
 in_library
+in_the_way
 in_use
 inactive_minutes
 inactive_seeding_time_limit
@@ -982,6 +1012,7 @@ installed_version
 instanceName
 interval
 ip
+isAlias
 isAvailable
 isUpgrade
 is_finished
@@ -1010,6 +1041,7 @@ k
 kbpersec
 kdf
 keep
+keep_complete
 keep_edition
 keep_specials
 keep_up_to_date
@@ -1021,6 +1053,7 @@ keys
 keywords
 kicker
 kid
+kids
 kind
 kind_label
 kinds
@@ -1095,6 +1128,7 @@ length
 lengthSeconds
 length_min
 length_ms
+letter_keep_articles
 level
 lib
 libraries
@@ -1201,6 +1235,7 @@ me
 media
 mediaInfo
 mediaServerType
+media_favourites
 media_item_id
 media_libraries
 media_server
@@ -1235,6 +1270,7 @@ min_free_space
 min_from
 min_password_length
 min_points
+min_rating
 min_s
 min_score
 min_seeders
@@ -1324,6 +1360,7 @@ nameTranslations
 names
 naming
 naming_id
+naming_season_folders
 naming_sets
 naming_values
 native
@@ -1431,6 +1468,7 @@ on_import
 on_rename
 one_way
 only
+only_if_empty
 only_show
 only_tagged_sources
 op
@@ -1507,6 +1545,7 @@ parent_title
 parent_tmdb_id
 parsed
 parsed_name
+parsed_title
 parsed_year
 part
 part_fingerprint
@@ -1556,6 +1595,7 @@ physical
 physicalRelease
 physical_date
 pic_missed
+pick
 pick_many
 pick_rule_ids
 pick_rules
@@ -1659,7 +1699,9 @@ proxy_password
 proxy_url
 public_client
 publishDate
+publish_time
 published_at
+pushover_key
 qbittorrent
 qid
 qualities
@@ -1709,6 +1751,7 @@ recommendations
 recording
 recording_id
 recordings
+redirect_from_env
 redirect_uris
 redirect_url
 redirect_urls
@@ -1787,6 +1830,7 @@ required
 res
 reset_time_utc
 resolution
+resolutions
 resource
 resources
 restart_needed
@@ -1852,8 +1896,11 @@ searchForMissingEpisodes
 searchForMovie
 search_again
 search_hours
+search_movies
+search_off
 search_on_add
 search_on_approve
+search_shows
 searched_at
 searches_per_window
 season
@@ -1862,6 +1909,7 @@ seasonFolder
 seasonNumber
 season_choice
 season_count
+season_folder_name
 season_folder_pattern
 season_folders
 season_number
@@ -1903,6 +1951,9 @@ selected
 selections
 sendUpdatesToClient
 sending
+sent_at
+seq_dl
+sequential
 serial
 series
 seriesId
@@ -1937,10 +1988,12 @@ show_anime_library_folder_id
 show_colon
 show_days
 show_folder_pattern
+show_folders
 show_four_k_library_folder_id
 show_four_k_pick_rules_id
 show_group_by_letter
 show_illegal
+show_languages
 show_library_folder_id
 show_limit
 show_limit_set
@@ -1991,6 +2044,7 @@ skip_free_space_check
 skip_linked
 skip_login_local_network
 skip_on_services
+skip_owned
 skip_wait_at_good_enough
 skipped
 slot
@@ -2029,6 +2083,7 @@ source_id
 source_name
 sources
 spacing
+spanish_versions
 spec
 special
 specials_folder
@@ -2256,6 +2311,7 @@ trusted_proxies
 try_next_downloader
 tsnet_name
 turn_down
+turn_down_wrong_audio
 turned_down_for
 tvDbId
 tvMazeId
@@ -2287,6 +2343,7 @@ unknown
 unmarked
 unmatched
 unreachable
+unread
 unresolved
 unseen
 unset
@@ -2355,6 +2412,7 @@ values
 various
 vbr
 verdict
+verification_uri
 verification_url
 version
 version_audio_languages
@@ -2390,6 +2448,7 @@ was_owner
 wasted
 watch_folders
 watch_history
+watched_at
 watched_edition
 watching
 watchlist
@@ -2416,6 +2475,7 @@ window_seconds
 wins
 wish
 wishlist
+without
 won
 words
 world_rank

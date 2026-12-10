@@ -123,7 +123,7 @@ func homeArtOf(backdrop, logo string, artwork sql.NullString) homeArt {
 // Following, Coming soon).
 func (h *Handlers) home(w http.ResponseWriter, r *http.Request) {
 	who, signed := webserver.From(r.Context())
-	v := homeViewer{Owner: !signed || who.Has(webserver.PermManageLibrary), Approver: !signed || who.Has(webserver.PermApprove), Kid: h.KidMax(r) != ""}
+	v := homeViewer{Owner: !signed || who.Has(webserver.PermManageLibrary), Approver: !signed || who.Has(webserver.PermApprove), Kid: h.KidMax(r).Max != ""}
 	if v.Kid {
 		v.Owner, v.Approver = false, false
 	}
@@ -250,6 +250,8 @@ type homeLibraryKind struct {
 	Missing     int   `json:"missing"`
 	Downloading int   `json:"downloading"`
 	Size        int64 `json:"size"`
+	// Better counts items under Good enough, for /metrics only.
+	Better int `json:"-"`
 }
 
 // homeLibraryCounts counts the Library per kind in one query, for the kinds
@@ -276,7 +278,8 @@ func homeLibraryCounts(ctx context.Context, db *sql.DB, where string, args []any
 			COALESCE(sum(s.state IN ('in_library', 'better_wanted')), 0),
 			COALESCE(sum((s.state IN ('wanted', 'chosen') AND i.keep_up_to_date = 1 AND (i.kind != 'episode' OR i.air_date <= ?)) OR s.state IN ('searching', 'held', 'failed', 'needs_a_decision', 'rejected')), 0),
 			COALESCE(sum(s.state IN ('downloading', 'stalled', 'importing')), 0),
-			COALESCE(sum(CASE WHEN f.state = 'present' AND s.state IN ('in_library', 'better_wanted') THEN f.size END), 0)
+			COALESCE(sum(CASE WHEN f.state = 'present' AND s.state IN ('in_library', 'better_wanted') THEN f.size END), 0),
+			COALESCE(sum(s.state = 'better_wanted'), 0)
 		FROM titles t
 		LEFT JOIN gi i ON i.title_id = t.id
 		LEFT JOIN parts p ON p.id = i.part_id
@@ -292,7 +295,7 @@ func homeLibraryCounts(ctx context.Context, db *sql.DB, where string, args []any
 	for rows.Next() {
 		var kind string
 		var c homeLibraryKind
-		if err := rows.Scan(&kind, &c.Titles, &c.Parts, &c.Items, &c.OnDisk, &c.Missing, &c.Downloading, &c.Size); err != nil {
+		if err := rows.Scan(&kind, &c.Titles, &c.Parts, &c.Items, &c.OnDisk, &c.Missing, &c.Downloading, &c.Size, &c.Better); err != nil {
 			return nil, err
 		}
 		out[kind] = c
@@ -610,7 +613,7 @@ func homeComingSoon(ctx context.Context, db *sql.DB, where string, args []any, n
 // homeAirDay is the day an episode airs (YYYY-MM-DD) and the time Home sends
 // for it. A timed episode is shown on the server's local day and sent with
 // its offset, so its first ten characters are that day. A day-only episode
-// is stored as the day's end (midnight UTC after it), so its own air day is
+// is stored at the start of its day (midnight UTC), so its own air day is
 // used and sent as it is.
 func homeAirDay(at string, timed bool, airDay string, loc *time.Location) (day, sent string) {
 	t, err := time.Parse(time.RFC3339, at)
@@ -621,7 +624,7 @@ func homeAirDay(at string, timed bool, airDay string, loc *time.Location) (day, 
 	case !timed && len(airDay) >= 10:
 		return airDay[:10], airDay[:10]
 	case !timed && err == nil:
-		d := t.UTC().Add(-time.Second).Format("2006-01-02")
+		d := t.UTC().Format("2006-01-02")
 		return d, d
 	}
 	return at[:min(len(at), 10)], at

@@ -1,0 +1,15 @@
+{
+	"settings.layout.settings": "ਸੈਟਿੰਗਾਂ",
+	"settings.layout.home": "ਮੁੱਖ ਪੰਨਾ",
+	"settings.layout.sections": "ਸੈਟਿੰਗ ਭਾਗ",
+	"settings.layout.needsAttention": "ਧਿਆਨ ਚਾਹੀਦਾ ਹੈ",
+	"settings.layout.needsAttentionLower": "ਧਿਆਨ ਚਾਹੀਦਾ ਹੈ",
+	"settings.layout.blocked": "ਤੁਸੀਂ ਇਸ ਨੂੰ ਬਦਲ ਨਹੀਂ ਸਕਦੇ",
+	"settings.layout.backToSettings": "ਸੈਟਿੰਗਾਂ 'ਤੇ ਵਾਪਸ",
+	"settings.layout.setPasswordFirst": "ਪਹਿਲਾਂ ਪਾਸਵਰਡ ਬਣਾਓ",
+	"settings.layout.setPasswordDesc": "ਕੁੰਜੀਆਂ, ਪਾਸਵਰਡ, ਲੋਕ ਅਤੇ ਬੈਕਅੱਪ ਲਈ HolyArrs ਪਾਸਵਰਡ ਚਾਹੀਦਾ ਹੈ। ਤੁਹਾਡੇ ਕੋਲ ਅਜੇ ਨਹੀਂ ਹੈ।",
+	"settings.layout.setPasswordLabel": "ਪਾਸਵਰਡ ਬਣਾਓ",
+	"settings.layout.signInAgainTitle": "ਪਹਿਲਾਂ ਮੁੜ ਸਾਈਨ ਇਨ ਕਰੋ",
+	"settings.layout.confirmPasswordLabel": "ਆਪਣਾ ਪਾਸਵਰਡ ਪੁਸ਼ਟੀ ਕਰੋ",
+	"settings.layout.confirmPasswordDesc": "ਕੁੰਜੀਆਂ, ਪਾਸਵਰਡ, ਲੋਕ ਅਤੇ ਬੈਕਅੱਪ ਲਈ ਤੁਹਾਡਾ ਪਾਸਵਰਡ ਚਾਹੀਦਾ ਹੈ। 10 ਮਿੰਟ ਲਈ ਚੱਲਦਾ ਹੈ।"
+}

@@ -8,6 +8,8 @@
 "subtitles.from.default": "初期設定の言語",
 "subtitles.from.episode": "このエピソードに設定済み",
 "subtitles.from.movie": "この映画に設定済み",
+	"subtitles.from.offMovies": "映画の検索はオフ",
+	"subtitles.from.offShows": "番組の検索はオフ",
 "subtitles.from.show": "この番組に設定済み",
 "subtitles.from.version": "このバージョンに設定済み",
 "subtitles.hi.either": "指定なし",

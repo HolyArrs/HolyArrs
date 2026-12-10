@@ -267,17 +267,26 @@ func parsePlexParts(langs TrackLanguages, b []byte) ([]plexPart, error) {
 	return out, nil
 }
 
-// plexLeaves is the episode keys of one Plex show.
-func (l *Linker) plexLeaves(ctx context.Context, m domain.MediaServer, showKey string) ([]string, error) {
-	var keys []string
+// plexEpisode is one episode in a Plex TV library's episode list.
+type plexEpisode struct {
+	key, show, updatedAt string
+}
+
+// plexEpisodes reads every episode of one Plex TV library a page at a time,
+// with the show it belongs to and its updatedAt, which moves when its file is
+// replaced. One list per library, so a pass costs no request per show.
+func (l *Linker) plexEpisodes(ctx context.Context, m domain.MediaServer, section string) ([]plexEpisode, error) {
+	var out []plexEpisode
 	for start := 0; ; start += watchPage {
-		b, err := l.do(ctx, m, http.MethodGet, "/library/metadata/"+url.PathEscape(showKey)+"/allLeaves?"+strings.TrimPrefix(plexRange(start), "&"), nil)
+		b, err := l.do(ctx, m, http.MethodGet, "/library/sections/"+url.PathEscape(section)+"/all?type=4"+plexRange(start), nil)
 		if err != nil {
 			return nil, err
 		}
 		var mc struct {
 			Videos []struct {
 				RatingKey string `xml:"ratingKey,attr"`
+				Show      string `xml:"grandparentRatingKey,attr"`
+				UpdatedAt string `xml:"updatedAt,attr"`
 			} `xml:"Video"`
 		}
 		if err := outbound.UnmarshalXML(b, &mc); err != nil {
@@ -285,11 +294,11 @@ func (l *Linker) plexLeaves(ctx context.Context, m domain.MediaServer, showKey s
 		}
 		for _, v := range mc.Videos {
 			if v.RatingKey != "" {
-				keys = append(keys, v.RatingKey)
+				out = append(out, plexEpisode{key: v.RatingKey, show: v.Show, updatedAt: v.UpdatedAt})
 			}
 		}
 		if len(mc.Videos) < watchPage {
-			return keys, nil
+			return out, nil
 		}
 	}
 }
@@ -310,8 +319,17 @@ func (l *Linker) setPlexPart(ctx context.Context, m domain.MediaServer, partID, 
 
 // tracksPlex sets the tracks of every Library file on one Plex server that
 // was not set for these lists yet. It answers how many files changed.
+//
+// An item the server says has not changed since the last pass is left alone,
+// so a large library costs one list per library per pass instead of one
+// request per file. Episodes come from one list per TV library and are each
+// judged by their own stamp, so a replaced episode file is looked at again.
 func (l *Linker) tracksPlex(ctx context.Context, m domain.MediaServer, set TrackSettings) (int, error) {
 	done, err := tracksDone(ctx, l.Store.Read(), m.ID)
+	if err != nil {
+		return 0, err
+	}
+	looked, err := trackItemsDone(ctx, l.Store.Read(), m.ID)
 	if err != nil {
 		return 0, err
 	}
@@ -324,8 +342,24 @@ func (l *Linker) tracksPlex(ctx context.Context, m domain.MediaServer, set Track
 		return 0, err
 	}
 	choice := set.choice()
+	// seen: this item was looked at for these lists and its stamp has not
+	// moved since. A stamp the server did not give is never a match, so an
+	// item it says nothing about is looked at every pass.
+	seen := func(key, stamp string) bool {
+		if stamp == "" {
+			return false
+		}
+		mark, ok := looked[key]
+		return ok && mark.stamp == stamp && mark.choice == choice
+	}
+	mark := func(key, stamp string) error {
+		if stamp == "" {
+			return nil
+		}
+		return markTrackItem(ctx, l.Store, m.ID, key, stamp, choice)
+	}
 	n := 0
-	doItem := func(key string) error {
+	doItem := func(key, stamp string) error {
 		parts, err := l.plexParts(ctx, m, key)
 		if err != nil {
 			return err
@@ -351,24 +385,43 @@ func (l *Linker) tracksPlex(ctx context.Context, m domain.MediaServer, set Track
 				return err
 			}
 		}
-		return nil
+		// Last, so an item a pass was cut off inside is looked at again rather
+		// than remembered as finished.
+		return mark(key, stamp)
 	}
+	shows := map[string]map[string]bool{} // TV library -> matched show keys
+	var order []string
 	for _, it := range items {
 		if ctx.Err() != nil {
 			return n, ctx.Err()
 		}
-		if it.typ != "2" {
-			if err := doItem(it.ratingKey); err != nil {
-				return n, err
+		if it.typ == "2" {
+			if shows[it.section] == nil {
+				shows[it.section] = map[string]bool{}
+				order = append(order, it.section)
 			}
+			shows[it.section][it.ratingKey] = true
 			continue
 		}
-		eps, err := l.plexLeaves(ctx, m, it.ratingKey)
+		if !seen(it.ratingKey, it.updatedAt) {
+			if err := doItem(it.ratingKey, it.updatedAt); err != nil {
+				return n, err
+			}
+		}
+	}
+	for _, sec := range order {
+		eps, err := l.plexEpisodes(ctx, m, sec)
 		if err != nil {
 			return n, err
 		}
-		for _, k := range eps {
-			if err := doItem(k); err != nil {
+		for _, e := range eps {
+			if ctx.Err() != nil {
+				return n, ctx.Err()
+			}
+			if !shows[sec][e.show] || seen(e.key, e.updatedAt) {
+				continue
+			}
+			if err := doItem(e.key, e.updatedAt); err != nil {
 				return n, err
 			}
 		}

@@ -234,5 +234,6 @@
 	"ui.ask.turnOff": "Slå av",
 	"ui.ask.markFailed": "Merk som mislykket",
 	"ui.ask.reset": "Tilbakestill",
-	"ui.ask.import": "Importer"
+	"ui.ask.import": "Importer",
+	"ui.chip.excluded": "utelatt"
 }

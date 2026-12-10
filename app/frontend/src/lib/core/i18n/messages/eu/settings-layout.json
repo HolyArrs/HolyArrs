@@ -1,0 +1,15 @@
+{
+	"settings.layout.settings": "Ezarpenak",
+	"settings.layout.home": "Hasiera",
+	"settings.layout.sections": "Ezarpenen atalak",
+	"settings.layout.needsAttention": "Arreta behar du",
+	"settings.layout.needsAttentionLower": "arreta behar du",
+	"settings.layout.blocked": "Ezin duzu hau aldatu",
+	"settings.layout.backToSettings": "Itzuli Ezarpenetara",
+	"settings.layout.setPasswordFirst": "Ezarri pasahitz bat lehenik",
+	"settings.layout.setPasswordDesc": "Gakoek, pasahitzek, jendeak eta babeskopiek HolyArrs pasahitz bat behar dute. Oraindik ez duzu.",
+	"settings.layout.setPasswordLabel": "Ezarri pasahitza",
+	"settings.layout.signInAgainTitle": "Hasi saioa berriro lehenik",
+	"settings.layout.confirmPasswordLabel": "Berretsi pasahitza",
+	"settings.layout.confirmPasswordDesc": "Gakoek, pasahitzek, jendeak eta babeskopiek zure pasahitza behar dute. 10 minutuz balio du."
+}

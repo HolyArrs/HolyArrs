@@ -89,6 +89,7 @@
 	"arrapi.aiApprove.askShow": "Anmod om serien {name}",
 	"arrapi.aiApprove.pluginTool": "Brug plugin-værktøjet {tool}",
 	"arrapi.aiApprove.via": "Fra {client}",
+	"arrapi.aiApprove.folder": "Biblioteksmappe: {name}",
 	"arrapi.aiApprove.anApp": "en AI-app",
 	"arrapi.aiApprove.waits": "Venter {min} min mere",
 	"arrapi.aiApprove.approve": "Godkend",

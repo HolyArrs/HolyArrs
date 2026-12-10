@@ -8,6 +8,8 @@
 	"subtitles.from.default": "predvolené jazyky",
 	"subtitles.from.episode": "nastavené pre túto epizódu",
 	"subtitles.from.movie": "nastavené pre tento film",
+	"subtitles.from.offMovies": "hľadanie je pri filmoch vypnuté",
+	"subtitles.from.offShows": "hľadanie je pri seriáloch vypnuté",
 	"subtitles.from.show": "nastavené pre tento seriál",
 	"subtitles.from.version": "nastavené pre túto Verziu",
 	"subtitles.hi.either": "Bez preferencie",

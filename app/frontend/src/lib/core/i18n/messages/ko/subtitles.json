@@ -8,6 +8,8 @@
 	"subtitles.from.default": "기본 언어",
 	"subtitles.from.episode": "이 에피소드에 설정됨",
 	"subtitles.from.movie": "이 영화에 설정됨",
+	"subtitles.from.offMovies": "영화 검색이 꺼져 있음",
+	"subtitles.from.offShows": "TV 시리즈 검색이 꺼져 있음",
 	"subtitles.from.show": "이 TV 시리즈에 설정됨",
 	"subtitles.from.version": "이 버전에 설정됨",
 	"subtitles.hi.either": "상관없음",

@@ -101,6 +101,12 @@
 	"shows.versions.cancel": "ביטול",
 	"shows.versions.save": "שמירה",
 	"shows.versions.addButton": "הוספת גרסה",
+	"shows.versions.newSeasons": "עונות חדשות לתיקייה אחרת",
+	"shows.versions.newSeasonsIntro": "פרקים שכבר יש לך נשארים במקומם. התיקייה החדשה מקבלת רק פרקים חסרים ופרקים שעוד יגיעו.",
+	"shows.versions.newSeasonsLabel": "עונות חדשות",
+	"shows.versions.newSeasonsGo": "הורד פרקים חסרים",
+	"shows.versions.newSeasonsSearching": "מחפש את הפרקים החסרים של {name}",
+	"shows.versions.newSeasonsNoFolder": "קודם הוסף תיקיית סדרות אחרת ש-HolyArrs יכול לכתוב אליה (הגדרות > תיקיות ספרייה).",
 	"shows.sheet.noSubs": "אין כתוביות",
 	"shows.sheet.default": "ברירת מחדל",
 	"shows.sheet.noneSet": "{head} · לא הוגדר",
@@ -227,5 +233,10 @@
 	"shows.page.packAtATime": "{n} פרקים בכל פעם",
 	"shows.tools.packNote": "העונה הזו מגיעה מהחבילה שלה {n} פרקים בכל פעם.",
 	"shows.tools.getNext": "השגת {n} הפרקים הבאים",
-	"shows.page.packOneAtATime": "פרק אחד בכל פעם"
+	"shows.page.packOneAtATime": "פרק אחד בכל פעם",
+	"shows.page.seasonFolders": "תיקיות עונה",
+	"shows.page.seasonFoldersFollow": "לפי הגדרת השמות",
+	"shows.page.seasonFoldersOn": "תיקייה לכל עונה",
+	"shows.page.seasonFoldersOff": "הפרקים ישירות בתיקיית הסדרה",
+	"shows.page.seasonFoldersRename": "שום דבר לא זז עכשיו. הקבצים זזים כשמשנים את שמם."
 }

@@ -8,6 +8,8 @@
 	"subtitles.from.default": "языки по умолчанию",
 	"subtitles.from.episode": "задано для этой серии",
 	"subtitles.from.movie": "задано для этого фильма",
+	"subtitles.from.offMovies": "поиск для фильмов выключен",
+	"subtitles.from.offShows": "поиск для сериалов выключен",
 	"subtitles.from.show": "задано для этого сериала",
 	"subtitles.from.version": "задано для этого варианта",
 	"subtitles.hi.either": "Без разницы",

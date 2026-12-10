@@ -1,0 +1,21 @@
+{
+	"setup.reconnect": "ភ្ជាប់ឡើងវិញ",
+	"setup.testNow": "សាកល្បងឥឡូវ",
+	"setup.movies": "ភាពយន្ត",
+	"setup.tvShows": "កម្មវិធីទូរទស្សន៍",
+	"setup.music": "តន្ត្រី",
+	"setup.subtitles": "អក្សររត់",
+	"setup.fullPath": "ប្រើផ្លូវថតពេញលេញ ដូចជា {path}។",
+	"setup.folderUsed": "ថតនេះត្រូវបានប្រើរួចហើយ ឬស្ថិតនៅក្នុងថតដែលត្រូវបានប្រើ។",
+	"setup.folderMissing": "ថតនោះមិនមានទេ។ ពិនិត្យផ្លូវ។",
+	"setup.addFolderOrOff": "បន្ថែមថត ឬចុច រំលងសិន។",
+	"setup.notAnswering": "HolyArrs មិនឆ្លើយតបទេ។ សាកម្តងទៀតបន្តិចទៀត។",
+	"setup.addUserPasswordHint": "បន្ថែមឈ្មោះអ្នកប្រើ និងពាក្យសម្ងាត់។",
+	"setup.folders": "ថតឯកសារ",
+	"setup.downloader": "កម្មវិធីទាញយក",
+	"setup.source": "ប្រភព",
+	"setup.alertsNeedKeyOne": "ការជូនដំណឹង៖ 1 ត្រូវការសោ",
+	"setup.alertsNeedKey": "ការជូនដំណឹង៖ {n} ត្រូវការសោ",
+	"setup.folderNoAccess": "HolyArrs មិនអាចបើកថតនេះបានទេ។ ពិនិត្យសិទ្ធិរបស់វា។",
+	"setup.folderCantUse": "HolyArrs មិនអាចប្រើថតនេះបានទេ។ ពិនិត្យផ្លូវ។"
+}

@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "প্লাগইনের বার্তা",
 	"requests.moment.plugin_message.body": "আপনার অনুমতি দেওয়া প্লাগইন একটি বার্তা পাঠায়।",
+	"requests.moment.daily_summary.title": "দৈনিক সারসংক্ষেপ",
+	"requests.moment.daily_summary.body": "স্টাফদের কাছে: প্রতিদিন সকালে কী এলো আর কী ব্যর্থ হলো।",
 	"requests.words.via": "{plugin}-এর মাধ্যমে {who}",
 	"requests.moment.ask_waiting.title": "নতুন রিকোয়েস্ট",
 	"requests.moment.ask_waiting.body": "স্টাফদের জন্য: একটি সিনেমা, শো বা আর্টিস্ট অনুমোদনের অপেক্ষায়।",
@@ -253,6 +255,8 @@
 	"requests.add.followHint": "আমার ক্যালেন্ডারে দেখান।",
 	"requests.add.cancel": "বাতিল",
 	"requests.add.submit": "লাইব্রেরিতে যোগ করুন",
+	"requests.add.laterHint": "ডাউনলোড না করে লাইব্রেরিতে যোগ করে। জায়গা হলে এখনই ডাউনলোড বেছে নিন।",
+	"requests.add.later": "পরের জন্য যোগ করুন",
 	"requests.add.submitChoose": "যোগ করুন ও রিলিজ বাছুন",
 	"requests.addArtist.albums": "যে অ্যালবাম আপ-টু-ডেট রাখা হবে",
 	"requests.addArtist.newAlbums": "নতুন অ্যালবাম",
@@ -566,6 +570,7 @@
 	"requests.page.moreFor": "{name}-এর আরও",
 	"requests.page.takeBack": "ফিরিয়ে নিন",
 	"requests.page.askedFor": "{what} রিকোয়েস্ট করা হয়েছে",
+	"requests.board.folder": "লাইব্রেরি ফোল্ডার: {name}",
 	"requests.page.declineOne": "{name} বাতিল করবেন?",
 	"requests.page.declineMany": "{n}টি রিকোয়েস্ট বাতিল করবেন?",
 	"requests.page.undoFew": "কয়েক সেকেন্ড পর্যন্ত এটি আনডু করতে পারবেন।",
@@ -631,5 +636,7 @@
 	"requests.add.mainFolder": "মূল কপির একই ফোল্ডার",
 	"requests.add.pickInGroup": "স্টোরেজ গ্রুপ {group} ম্যানুয়ালে সেট করা: এর একটি ফোল্ডার বেছে নিন।",
 	"requests.add.autoGoes": "{folder}-এ যাবে ({group})।",
-	"requests.add.autoNone": "এখন কোনো স্টোরেজ গ্রুপে জায়গা থাকা ফোল্ডার নেই।"
+	"requests.add.autoNone": "এখন কোনো স্টোরেজ গ্রুপে জায়গা থাকা ফোল্ডার নেই।",
+	"requests.lists.simkl": "Simkl তালিকা",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

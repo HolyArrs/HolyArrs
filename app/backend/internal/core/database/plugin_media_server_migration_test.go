@@ -7,12 +7,12 @@ import (
 	"testing"
 )
 
-// 0187 rebuilds media_servers to add the plugin kind; every saved server,
+// 0205 rebuilds media_servers to add the plugin kind; every saved server,
 // its id and its columns stay as they were.
 func TestMediaServersKeptByPluginMigration(t *testing.T) {
 	dir := t.TempDir()
 	ctx := context.Background()
-	old, err := Open(dir, Options{MainMigrations: upTo(t, 186)})
+	old, err := Open(dir, Options{MainMigrations: upTo(t, 204)})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -34,7 +34,7 @@ func TestMediaServersKeptByPluginMigration(t *testing.T) {
 	before := downloaderRows(t, old.Read(), "SELECT * FROM media_servers ORDER BY id")
 	_ = old.Close()
 
-	s, err := Open(dir, Options{MainMigrations: upTo(t, 187)})
+	s, err := Open(dir, Options{MainMigrations: upTo(t, 205)})
 	if err != nil {
 		t.Fatal(err)
 	}

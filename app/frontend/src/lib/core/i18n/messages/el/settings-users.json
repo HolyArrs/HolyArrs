@@ -140,5 +140,10 @@
 	"settings.users.showFolder": "Φάκελος σειρών",
 	"settings.users.musicFolder": "Φάκελος μουσικής",
 	"settings.users.sameAsSettings": "Προεπιλογή",
-	"settings.users.foldersHint": "Πού αποθηκεύονται τα εγκεκριμένα αιτήματα αυτού του ατόμου. Δεν το βλέπει ποτέ. Η προεπιλογή ακολουθεί τους κανόνες αιτημάτων."
+	"settings.users.foldersHint": "Πού αποθηκεύονται τα εγκεκριμένα αιτήματα αυτού του ατόμου. Δεν το βλέπει ποτέ. Η προεπιλογή ακολουθεί τους κανόνες αιτημάτων.",
+	"settings.users.libraryAccess": "Πρόσβαση στη βιβλιοθήκη",
+	"settings.users.libraryAccessHint": "Όταν είναι κλειστό, αυτό το άτομο δεν το βλέπει ποτέ.",
+	"settings.users.accessMovies": "Ταινίες",
+	"settings.users.accessShows": "Σειρές",
+	"settings.users.accessMusic": "Μουσική"
 }

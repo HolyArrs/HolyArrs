@@ -247,8 +247,13 @@ func TestMoveFourKCopyOfTitleAlreadyHere(t *testing.T) {
 		t.Fatalf("move %+v", mv)
 	}
 	got := lineOf(t, mv.Report, "title:movie:tmdb:603")
-	if got.Result != ResAlready || got.Detail != "already in the Library; add its 4K copy on the title page" {
+	// #1884: it had no files, so its main copy takes the old app's file;
+	// the 4K copy, in a folder of its own, is still added by hand.
+	if got.Result != ResAdopted || !strings.HasSuffix(got.Detail, " where it is; add its 4K copy on the title page") {
 		t.Fatalf("title line %+v", got)
+	}
+	if n := l.count(t, "SELECT count(*) FROM files WHERE state = 'present' AND role = 'main'"); n != 1 {
+		t.Fatalf("%d files linked, want only the main copy's", n)
 	}
 	if n := l.count(t, "SELECT count(*) FROM versions"); n != 1 {
 		t.Fatalf("%d versions", n)

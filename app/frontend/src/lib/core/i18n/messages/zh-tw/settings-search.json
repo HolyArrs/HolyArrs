@@ -23,6 +23,8 @@
 	"settings.search.refuseEarlyHint": "很可能是假的。手動選資源時仍會顯示，並附帶警告。",
 	"settings.search.refuseTiny": "按大小和檔案類型排除虛假資源",
 	"settings.search.refuseTinyHint": "過小的資源、空檔案、被截斷的影片，以及名稱標著高清卻是 .wmv 或 .asf 的檔案",
+	"settings.search.wrongAudio": "拒絕音訊語言不符的下載",
+	"settings.search.wrongAudioHint": "若缺少版本要求的語言，將拒絕該發布並重新搜尋。未標示語言的音軌仍會等待人工檢查。",
 	"settings.search.grace": "資源可提前的小時數",
 	"settings.search.graceHint": "用於處理時區差異。預設 24。",
 	"settings.search.floors": "匯入時檢查檔案大小",

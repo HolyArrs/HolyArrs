@@ -8,6 +8,8 @@
 	"subtitles.from.default": "de standaardtalen",
 	"subtitles.from.episode": "ingesteld voor deze aflevering",
 	"subtitles.from.movie": "ingesteld voor deze film",
+	"subtitles.from.offMovies": "zoeken staat uit voor films",
+	"subtitles.from.offShows": "zoeken staat uit voor series",
 	"subtitles.from.show": "ingesteld voor deze serie",
 	"subtitles.from.version": "ingesteld voor deze variant",
 	"subtitles.hi.either": "Maakt niet uit",
