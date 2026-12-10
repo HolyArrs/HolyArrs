@@ -188,8 +188,29 @@ func LinkPaths(ctx context.Context, db database.Lister, path string, paths, tags
 	for _, p := range paths {
 		in[p] = true
 	}
-	drop, alone := map[string]bool{}, map[string]bool{}
+	// Usenet files are moved, never hardlinked (nothing seeds them), so a
+	// folder only Usenet Downloaders save into does not need hardlinks, as
+	// in Sonarr and Radarr (#1906).
+	usenet, linked := map[string]bool{}, map[string]bool{}
 	for _, d := range dls {
+		for _, m := range d.PathMap {
+			if d.Protocol == "usenet" {
+				usenet[m.Ours] = true
+			} else {
+				linked[m.Ours] = true
+			}
+		}
+	}
+	drop, alone := map[string]bool{}, map[string]bool{}
+	for p := range usenet {
+		if !linked[p] {
+			drop[p] = true
+		}
+	}
+	for _, d := range dls {
+		if d.Protocol == "usenet" {
+			continue
+		}
 		var own []string
 		for _, m := range d.PathMap {
 			if in[m.Ours] {
@@ -213,7 +234,7 @@ func LinkPaths(ctx context.Context, db database.Lister, path string, paths, tags
 	}
 	var out []string
 	for _, p := range paths {
-		if !drop[p] || alone[p] {
+		if !drop[p] || alone[p] && !usenet[p] {
 			out = append(out, p)
 		}
 	}
