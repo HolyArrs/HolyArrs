@@ -168,6 +168,9 @@ func TestMyThemeRoutes(t *testing.T) {
 	if resp, out := own.do(t, f, "PUT", "/api/v1/settings/theme", `{"id":"paper","mode":"light"}`); resp.StatusCode != 200 {
 		t.Fatalf("owner default: %d %s", resp.StatusCode, out)
 	}
+	if resp, out := own.do(t, f, "GET", "/api/v1/settings/theme", ""); resp.StatusCode != 200 || !strings.Contains(out, `"id":"paper"`) {
+		t.Fatalf("owner reads the default: %d %s", resp.StatusCode, out)
+	}
 	if _, out := own.do(t, f, "GET", "/api/v1/my/theme", ""); !strings.Contains(out, `"pick":{"id":"paper","mode":"light"`) {
 		t.Fatalf("owner without a pick gets the default: %s", out)
 	}
