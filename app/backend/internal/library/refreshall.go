@@ -3,6 +3,7 @@ package library
 import (
 	"context"
 	"database/sql"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"log"
@@ -561,7 +562,7 @@ func calendarAlbums(ctx context.Context, db Reader, from, to time.Time) ([]Calen
 	if len(parts) == 0 {
 		return []CalendarEntry{}, nil
 	}
-	var titleIDs, partIDs []any
+	var titleIDs, partIDs []int64
 	seenTitle := map[int64]bool{}
 	needNth := false
 	for _, p := range parts {
@@ -574,8 +575,10 @@ func calendarAlbums(ctx context.Context, db Reader, from, to time.Time) ([]Calen
 			needNth = true
 		}
 	}
+	rawTitleIDs, _ := json.Marshal(titleIDs)
+	rawPartIDs, _ := json.Marshal(partIDs)
 	artists := map[int64]mediafiles.Title{}
-	ts, err := database.Select[mediafiles.Title](ctx, db, "titles", "id IN ("+marks(len(titleIDs))+")", titleIDs...)
+	ts, err := database.Select[mediafiles.Title](ctx, db, "titles", "id IN (SELECT value FROM json_each(?))", string(rawTitleIDs))
 	if err != nil {
 		return nil, err
 	}
@@ -590,17 +593,25 @@ func calendarAlbums(ctx context.Context, db Reader, from, to time.Time) ([]Calen
 	sRows, err := db.QueryContext(ctx, `SELECT i.part_id, count(*), count(s.file_id), coalesce(sum(i.length_ms), 0)
 		FROM items i LEFT JOIN slots s ON s.item_id = i.id
 		AND s.version_id = (SELECT id FROM versions WHERE title_id = i.title_id AND is_main = 1)
-		WHERE i.part_id IN (`+marks(len(partIDs))+`) AND i.kind = 'track' AND i.dropped_at IS NULL
-		GROUP BY i.part_id`, partIDs...)
-	if err == nil {
-		for sRows.Next() {
-			var pid int64
-			var st albumStats
-			if err := sRows.Scan(&pid, &st.tracks, &st.have, &st.ms); err == nil {
-				stats[pid] = st
-			}
+		WHERE i.part_id IN (SELECT value FROM json_each(?)) AND i.kind = 'track' AND i.dropped_at IS NULL
+		GROUP BY i.part_id`, string(rawPartIDs))
+	if err != nil {
+		return nil, err
+	}
+	for sRows.Next() {
+		var pid int64
+		var st albumStats
+		if err := sRows.Scan(&pid, &st.tracks, &st.have, &st.ms); err != nil {
+			_ = sRows.Close()
+			return nil, err
 		}
-		_ = sRows.Close()
+		stats[pid] = st
+	}
+	if err := sRows.Close(); err != nil {
+		return nil, err
+	}
+	if err := sRows.Err(); err != nil {
+		return nil, err
 	}
 	type plainPart struct {
 		id          int64
@@ -612,16 +623,24 @@ func calendarAlbums(ctx context.Context, db Reader, from, to time.Time) ([]Calen
 	if needNth {
 		plainByTitle = map[int64][]plainPart{}
 		pRows, err := db.QueryContext(ctx, `SELECT id, title_id, coalesce(release_type, ''), release_date FROM parts
-			WHERE title_id IN (`+marks(len(titleIDs))+`) AND kind = 'album' AND dropped_at IS NULL
-			AND coalesce(secondary_types, '[]') = '[]' AND release_date IS NOT NULL`, titleIDs...)
-		if err == nil {
-			for pRows.Next() {
-				var pp plainPart
-				if err := pRows.Scan(&pp.id, &pp.titleID, &pp.releaseType, &pp.releaseDate); err == nil {
-					plainByTitle[pp.titleID] = append(plainByTitle[pp.titleID], pp)
-				}
+			WHERE title_id IN (SELECT value FROM json_each(?)) AND kind = 'album' AND dropped_at IS NULL
+			AND coalesce(secondary_types, '[]') = '[]' AND release_date IS NOT NULL`, string(rawTitleIDs))
+		if err != nil {
+			return nil, err
+		}
+		for pRows.Next() {
+			var pp plainPart
+			if err := pRows.Scan(&pp.id, &pp.titleID, &pp.releaseType, &pp.releaseDate); err != nil {
+				_ = pRows.Close()
+				return nil, err
 			}
-			_ = pRows.Close()
+			plainByTitle[pp.titleID] = append(plainByTitle[pp.titleID], pp)
+		}
+		if err := pRows.Close(); err != nil {
+			return nil, err
+		}
+		if err := pRows.Err(); err != nil {
+			return nil, err
 		}
 	}
 	out := []CalendarEntry{}
