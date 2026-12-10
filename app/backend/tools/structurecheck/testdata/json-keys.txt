@@ -1011,6 +1011,7 @@ installed_version
 instanceName
 interval
 ip
+isAlias
 isAvailable
 isUpgrade
 is_finished
