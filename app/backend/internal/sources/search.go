@@ -232,18 +232,18 @@ func revealLink(link string, keys []string) (string, error) {
 // GrabLink is the link to hand a Downloader for a release: the stored link
 // with the Source's key, read from the vault, put back.
 func GrabLink(ctx context.Context, s *database.Store, sec SecretReader, rel domain.Release) (string, error) {
-	if !strings.Contains(rel.LinkRef, hidden) {
+	hasHidden := strings.Contains(rel.LinkRef, hidden)
+	if !hasHidden && (strings.HasPrefix(rel.LinkRef, "magnet:") || rel.SourceID == 0 || s == nil) {
 		return rel.LinkRef, nil
 	}
 	var src domain.Source
 	if err := database.Get(ctx, s.Read(), "sources", rel.SourceID, &src); err != nil {
+		if !hasHidden && errors.Is(err, database.ErrNotFound) {
+			return rel.LinkRef, nil // a plain link never needed its Source, so it outlives it
+		}
 		return "", fmt.Errorf("the Release's Source: %w", err)
 	}
-	cfg, err := ConfigFor(ctx, src, sec)
-	if err != nil {
-		return "", err
-	}
-	return revealLink(rel.LinkRef, secretValues(cfg))
+	return grabWithSource(ctx, src, sec, rel.LinkRef, hasHidden)
 }
 
 func toMap(v any) map[string]any {

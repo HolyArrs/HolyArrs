@@ -1,11 +1,11 @@
 ---
 title: Built-in sites
-description: "Add Knaben, TorrentsCSV, SubsPlease, Nyaa, YTS, The Pirate Bay, LimeTorrents, Tokyo Toshokan, Bangumi Moe, TorrentDownload or IPTorrents as a Source, with no Jackett or Prowlarr in between."
+description: "Add Knaben, TorrentsCSV, SubsPlease, Nyaa, YTS, The Pirate Bay, LimeTorrents, Tokyo Toshokan, Bangumi Moe, TorrentDownload, 1337x or IPTorrents as a Source, with no Jackett or Prowlarr in between."
 level: Setup
 sidebar: { order: 4 }
 ---
 
-HolyArrs can read 11 torrent sites itself. You do not need Jackett or Prowlarr for them.
+HolyArrs can read 12 torrent sites itself. You do not need Jackett or Prowlarr for them.
 
 Each one becomes an ordinary Source. Priority, use and limits work as on any other Source. See [Sources](sources.md).
 
@@ -23,9 +23,10 @@ Each one becomes an ordinary Source. Priority, use and limits work as on any oth
 | Tokyo Toshokan | Shows and movies (anime) | Nothing | Yes |
 | Bangumi Moe | Shows and movies (anime) | Nothing | Yes |
 | TorrentDownload | Movies, shows, music | Nothing | Yes |
+| 1337x | Movies, shows, music | Nothing | Yes |
 | IPTorrents | Movies, shows, music | Your own user ID and passkey | Yes |
 
-All 11 hand out torrents, so you need a torrent Downloader. See [Downloaders](downloaders.md).
+All 12 hand out torrents, so you need a torrent Downloader. See [Downloaders](downloaders.md).
 
 ## Add a built-in site
 
@@ -66,6 +67,8 @@ After saving, you cannot change the site of a Source. To switch, add a new one.
 **Bangumi Moe** searches its anime JSON API by title and episode number, and reads the first page of latest uploads for its newest list.
 
 **TorrentDownload** searches `torrentdownload.info` by title across movies, shows and music, and reads the home page list for its newest uploads.
+
+**1337x** searches `1337x.to` by title across movies, shows and music, reads category listings for its newest list, and resolves the magnet link when grabbing a release.
 
 **IPTorrents** is a private site. It searches with your own account, through the site's own RSS. A search gives the 100 newest matches, with their seeders.
 
