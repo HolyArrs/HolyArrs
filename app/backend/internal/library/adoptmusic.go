@@ -718,9 +718,19 @@ func (s *Service) adoptAlbums(ctx context.Context, lf mediafiles.LibraryFolder, 
 			tracks = append(tracks, tr)
 		}
 		files, _ := mapTrackFiles(lf.Path, d.files, tracks, ns)
+		existing := make(map[string]bool)
+		if rows, qerr := s.Store.Read().QueryContext(ctx, "SELECT relative_path FROM files WHERE version_id = ? AND state != 'gone'", v.ID); qerr == nil {
+			for rows.Next() {
+				var rel string
+				if err := rows.Scan(&rel); err == nil {
+					existing[rel] = true
+				}
+			}
+			rows.Close()
+		}
 		formats := make(map[string]string, len(files))
 		for _, f := range files {
-			if f.slot != 0 {
+			if f.slot != 0 && !existing[f.Path] {
 				formats[f.Path] = adoptedFormat(filepath.Join(lf.Path, filepath.FromSlash(f.Path)), strings.ToLower(path.Ext(f.Path)))
 			}
 		}
@@ -739,7 +749,11 @@ func (s *Service) adoptAlbums(ctx context.Context, lf mediafiles.LibraryFolder, 
 					continue
 				}
 				ext := strings.ToLower(path.Ext(f.Path))
-				release := d.name + " [" + formats[f.Path] + "]"
+				format := formats[f.Path]
+				if format == "" {
+					format = adoptedFormat(filepath.Join(lf.Path, filepath.FromSlash(f.Path)), ext)
+				}
+				release := d.name + " [" + format + "]"
 				file := &mediafiles.File{SlotIDs: []int64{f.slot}, VersionID: v.ID, RelativePath: f.Path, Size: f.Size, AddedAt: s.now(),
 					Quality: mediafiles.Quality{Source: strings.TrimPrefix(ext, ".")}, Languages: []string{}, MediaInfo: map[string]any{},
 					ReleaseName: &release, Origin: "adopted", PlacedBy: "none", Role: "main", State: "present"}
