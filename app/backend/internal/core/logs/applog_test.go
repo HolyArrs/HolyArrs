@@ -136,3 +136,17 @@ func TestLevels(t *testing.T) {
 		}
 	}
 }
+
+// #1783: a vault value stays hidden even when a line names it as a checksum.
+func TestVaultSecretLabelledAsChecksum(t *testing.T) {
+	l, err := Open(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer l.Close()
+	sec := "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+	l.SetSecrets([]string{sec})
+	if got := l.redact("plugin: sha256 " + sec); strings.Contains(got, sec) {
+		t.Fatalf("vault secret shown: %q", got)
+	}
+}
