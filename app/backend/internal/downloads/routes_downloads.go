@@ -5,6 +5,7 @@ import (
 	"context"
 	"database/sql"
 	"net/http"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -258,19 +259,53 @@ func (a *Web) DownloadsView(w http.ResponseWriter, r *http.Request) {
 		args = append(args, only)
 	}
 	// ?asked=1 reads each download that matches an approved ask, with no
-	// 500-row cap, so the Requests page counts failed asks exactly.
-	n := limit(r, 100)
+	// cap, so the Requests page counts failed asks exactly.
+	n := viewLimit(r)
 	if asked {
 		where += ` AND EXISTS (SELECT 1 FROM asks a WHERE ` + strings.ReplaceAll(downloadMatchesAskSQL, "d.slot_ids", "downloads.slot_ids") + ` AND a.state = 'approved')`
 		n = -1
 	}
-	ds, err := database.Select[domain.Download](r.Context(), a.read(), "downloads", where+" ORDER BY id DESC LIMIT ?", append(args, n)...)
+	db := a.read()
+	ctx := r.Context()
+	q, qargs := where+" ORDER BY id DESC", append([]any{}, args...)
+	if n > 0 {
+		// The limit is for history only: a download openSQL picks is always
+		// sent, however old, so it never drops off Now or the counter. One row past the limit is read to learn whether older
+		// history is left out, with no extra query when there is none.
+		q = where + ` AND (id >= COALESCE((SELECT id FROM downloads WHERE ` + where + ` ORDER BY id DESC LIMIT 1 OFFSET ?), 0) OR ` + openSQL + `) ORDER BY id DESC`
+		qargs = append(append(append([]any{}, args...), args...), n)
+	}
+	ds, err := database.Select[domain.Download](ctx, db, "downloads", q, qargs...)
 	if err != nil {
 		webserver.Internal(w, "api", err)
 		return
 	}
-	db := a.read()
-	ctx := r.Context()
+	// The older history this answer leaves out is counted per stage, so the
+	// tabs show real totals and the list can ask for more.
+	var older []domain.Download
+	if n > 0 && len(ds) > n {
+		// ds is newest first and the older open downloads come last, so
+		// ds[n] is the first row past the limit.
+		past := ds[n]
+		// ?rest=0 (the sidebar counter) skips the count and only learns
+		// whether the row past the limit is history.
+		upTo, count := "id <= ?", r.URL.Query().Get("rest") != "0"
+		if !count {
+			upTo = "id = ?"
+		}
+		older, err = olderDownloads(ctx, db, where+` AND `+upTo+` AND NOT (`+openSQL+`)`, append(append([]any{}, args...), past.ID)...)
+		if err != nil {
+			webserver.Internal(w, "api", err)
+			return
+		}
+		// The row past the limit stays only when it is an open one.
+		if slices.ContainsFunc(older, func(d domain.Download) bool { return d.ID == past.ID }) {
+			ds = append(ds[:n:n], ds[n+1:]...)
+		}
+		if !count {
+			older = nil
+		}
+	}
 	// One read per related table for the whole page (no read per row).
 	names := a.downloaderNames(ctx)
 	relIDs, slotIDs, doneIDs, endIDs := []int64{}, []int64{}, []int64{}, []int64{}
@@ -346,7 +381,8 @@ func (a *Web) DownloadsView(w http.ResponseWriter, r *http.Request) {
 				}
 			}
 		}
-		row.Phase = phase(d, ownSlotState(d, slots))
+		own := ownStateOf(d, slots, refused)
+		row.Phase = own.phase
 		// The save folder on the host is for people who manage the Library.
 		if !manage {
 			row.Path = ""
@@ -363,7 +399,6 @@ func (a *Web) DownloadsView(w http.ResponseWriter, r *http.Request) {
 		if row.Kind == "show" || row.Kind == "artist" {
 			row.Episodes = linesOf(d.ID, d.SlotIDs, slots)
 			row.Covers = Covers(row.Episodes)
-			row.Phase = phaseOfMany(d, row.Episodes)
 		}
 		for _, id := range held[d.ID] {
 			label := row.Title
@@ -373,15 +408,12 @@ func (a *Web) DownloadsView(w http.ResponseWriter, r *http.Request) {
 			row.CleanupWait = append(row.CleanupWait, label)
 		}
 		if why, ok := refused[d.ID]; ok {
-			row.Phase, row.RefusedWhy = "import_refused", why
+			row.RefusedWhy = why
 			if manage {
 				row.ImportFolder = a.importer().ReviewFolder(ctx, d.ID)
 			}
 		}
-		pendingFiles := row.Phase == "needs_a_decision" && waitingForFiles(d, slots)
-		if pendingFiles {
-			row.Phase = "waiting_to_import"
-		}
+		pendingFiles := own.pending
 		// Its Release is gone (deleting a Source deletes its Releases): name
 		// it by what the Downloader held, else its Title, not by a hash.
 		if row.Name == d.ExternalID {
@@ -403,9 +435,7 @@ func (a *Web) DownloadsView(w http.ResponseWriter, r *http.Request) {
 			row.ClientLocked = true
 		}
 		row.CanImport = manage && ended && row.Phase == "waiting_to_import" && !pendingFiles
-		if (d.State == "failed" || d.State == "vanished") && row.SlotState != "" && row.SlotState != string(mediafiles.SlotFailed) && row.SlotState != string(mediafiles.SlotNeedsADecision) {
-			row.Replaced = true
-		}
+		row.Replaced = own.replaced
 		if d.State == "cleaned" && d.StateReason != nil {
 			row.Text = upperFirst(*d.StateReason) + "."
 		}
@@ -490,11 +520,17 @@ func (a *Web) DownloadsView(w http.ResponseWriter, r *http.Request) {
 		outside = keep
 	}
 	total := viewTotals(rows, outside)
+	// An older download of HolyArrs' own that its Downloader still holds is
+	// already an outside row, counted in outside_rest: it is not counted twice.
+	inClient := map[clientKey]bool{}
+	for _, row := range outside {
+		inClient[clientKey{row.DownloaderID, strings.ToLower(row.Hash)}] = true
+	}
 	cursor := r.URL.Query().Get("cursor")
 	page, next := pageOutside(outside, cursor, outsideLimit(r))
 	rows = append(rows, page...)
 	out := map[string]any{"downloads": rows, "totals": total, "clients": health, "outside_total": len(outside), "next_cursor": next,
-		"outside_rest": outsideRest(outside, cursor, len(page))}
+		"outside_rest": outsideRest(outside, cursor, len(page)), "own_rest": ownRest(ctx, db, older, names, inClient)}
 	if a.syncOn() {
 		// Someone is watching: the reader reads faster (no write, no call).
 		a.DLSync.Watched()
