@@ -1525,6 +1525,7 @@ path_to
 paths
 patterns
 pause_reason
+pause_said
 paused
 paused_until
 payload
