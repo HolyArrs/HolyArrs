@@ -8,9 +8,8 @@
 	import { decisionName, groupDecisions, manyWords, whyWords, type DecisionGroup } from './downloaders.ts';
 	import { importAgainBeside, retryMinutes, decisionFix, packImportAgain, noMatchKind, reasonKind, reasonWords, refusedLine, type Fix } from './decision-fix.ts';
 	import { refreshDecisions } from './decisions.svelte.ts';
-	import { editionDecisionBody } from '../mediafiles/index.ts';
-	import { readTags } from '../mediafiles/releases.ts';
-	import { to } from '../core/paths.ts';
+	import { editionDecisionBody, readTags } from '../mediafiles/index.ts';
+		import { to } from '../core/paths.ts';
 	import { api, message } from '../core/api.ts';
 	import { toasts } from '../core/toasts.svelte.ts';
 	import { ago, bytes } from '../core/format.ts';
