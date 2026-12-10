@@ -104,5 +104,7 @@
 	"frame.feeds.cleared": "Kusuliwe esiLandini",
 	"frame.feeds.clearStill": "Akukasulwa",
 	"frame.error.pageGone": "Leli khasi alikho. Isixhumanisi singase sibe sidala noma sithayiphwe kabi.",
-	"frame.layout.pluginPages": "Amakhasi ama-plugin"
+	"frame.layout.pluginPages": "Amakhasi ama-plugin",
+	"frame.layout.theme": "Itimu",
+	"frame.layout.allThemes": "Wonke amatimu…"
 }

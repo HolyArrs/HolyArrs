@@ -2557,5 +2557,12 @@
 	"server.importer.the-folder-is-empty": "ෆෝල්ඩරය හිස්ය",
 	"server.importer.the-folder-is-not-there": "ෆෝල්ඩරය නැත",
 	"server.mediaservers.plugin-not-running": "ප්ලගිනය ක්‍රියාත්මක නොවේ",
-	"server.mediaservers.the-plugin-gave-watch-history-rows": "ප්ලගිනය නැරඹුම් ඉතිහාස පේළි {n} ක් දුන්නේය, පෙර {had} ක් විය; පැරණි ඒවා තබාගෙන ඇත"
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "ප්ලගිනය නැරඹුම් ඉතිහාස පේළි {n} ක් දුන්නේය, පෙර {had} ක් විය; පැරණි ඒවා තබාගෙන ඇත",
+	"server.accounts.a-theme-file-can-be-up": "තේමා ගොනුවක් 8 KB දක්වා විය හැක.",
+	"server.accounts.bad-theme-id": "වැරදි තේමා හැඳුනුම්පත",
+	"server.accounts.custom-css-can-be-up-to": "අභිරුචි CSS 64 KB දක්වා විය හැක.",
+	"server.accounts.custom-css-can-t-contain-style": "අභිරුචි CSS හි </style> අඩංගු විය නොහැක.",
+	"server.accounts.no-such-theme": "එවැනි තේමාවක් නැත",
+	"server.accounts.this-is-not-a-theme-file": "මෙය HolyArrs හට කියවිය හැකි තේමා ගොනුවක් නොවේ ({error}).",
+	"server.accounts.you-can-keep-up-to-themes": "ඔබට තේමා {ownthemesmax} ක් දක්වා තබා ගත හැක. තවත් එකක් එක් කිරීමට එකක් මකන්න."
 }

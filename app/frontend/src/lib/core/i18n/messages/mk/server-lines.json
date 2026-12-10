@@ -2557,5 +2557,12 @@
 	"server.importer.the-folder-is-empty": "папката е празна",
 	"server.importer.the-folder-is-not-there": "папката не постои",
 	"server.mediaservers.plugin-not-running": "приклучокот не работи",
-	"server.mediaservers.the-plugin-gave-watch-history-rows": "приклучокот даде {n} редови историја на гледање, претходно {had}; старите се зачувани"
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "приклучокот даде {n} редови историја на гледање, претходно {had}; старите се зачувани",
+	"server.accounts.a-theme-file-can-be-up": "Датотеката со тема може да има најмногу 8 KB.",
+	"server.accounts.bad-theme-id": "погрешен ID на тема",
+	"server.accounts.custom-css-can-be-up-to": "Сопствениот CSS може да има најмногу 64 KB.",
+	"server.accounts.custom-css-can-t-contain-style": "Сопствениот CSS не смее да содржи </style>.",
+	"server.accounts.no-such-theme": "нема таква тема",
+	"server.accounts.this-is-not-a-theme-file": "Ова не е датотека со тема што HolyArrs може да ја прочита ({error}).",
+	"server.accounts.you-can-keep-up-to-themes": "Можете да чувате најмногу {ownthemesmax} теми. Избришете една за да додадете друга."
 }

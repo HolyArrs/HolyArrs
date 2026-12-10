@@ -2557,5 +2557,12 @@
 	"server.importer.the-folder-is-empty": "o cartafol está baleiro",
 	"server.importer.the-folder-is-not-there": "o cartafol non existe",
 	"server.mediaservers.plugin-not-running": "o complemento non está en execución",
-	"server.mediaservers.the-plugin-gave-watch-history-rows": "o complemento deu {n} filas do historial de visualización, antes había {had}; as antigas consérvanse"
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "o complemento deu {n} filas do historial de visualización, antes había {had}; as antigas consérvanse",
+	"server.accounts.a-theme-file-can-be-up": "Un ficheiro de tema pode ter ata 8 KB.",
+	"server.accounts.bad-theme-id": "id de tema non válido",
+	"server.accounts.custom-css-can-be-up-to": "O CSS personalizado pode ter ata 64 KB.",
+	"server.accounts.custom-css-can-t-contain-style": "O CSS personalizado non pode conter </style>.",
+	"server.accounts.no-such-theme": "non existe ese tema",
+	"server.accounts.this-is-not-a-theme-file": "Este non é un ficheiro de tema que HolyArrs poida ler ({error}).",
+	"server.accounts.you-can-keep-up-to-themes": "Podes ter ata {ownthemesmax} temas. Elimina un para engadir outro."
 }

@@ -2557,5 +2557,12 @@
 	"server.importer.the-folder-is-empty": "қалта бос",
 	"server.importer.the-folder-is-not-there": "қалта жоқ",
 	"server.mediaservers.plugin-not-running": "плагин жұмыс істеп тұрған жоқ",
-	"server.mediaservers.the-plugin-gave-watch-history-rows": "плагин көру тарихының {n} жолын берді, бұрын {had} болған; ескілері сақталды"
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "плагин көру тарихының {n} жолын берді, бұрын {had} болған; ескілері сақталды",
+	"server.accounts.a-theme-file-can-be-up": "Тақырып файлы 8 КБ-қа дейін болуы мүмкін.",
+	"server.accounts.bad-theme-id": "тақырып id қате",
+	"server.accounts.custom-css-can-be-up-to": "Өзіңіздің CSS 64 КБ-қа дейін болуы мүмкін.",
+	"server.accounts.custom-css-can-t-contain-style": "Өзіңіздің CSS ішінде </style> болмауы керек.",
+	"server.accounts.no-such-theme": "мұндай тақырып жоқ",
+	"server.accounts.this-is-not-a-theme-file": "Бұл HolyArrs оқи алатын тақырып файлы емес ({error}).",
+	"server.accounts.you-can-keep-up-to-themes": "{ownthemesmax} тақырыпқа дейін сақтай аласыз. Басқасын қосу үшін біреуін жойыңыз."
 }

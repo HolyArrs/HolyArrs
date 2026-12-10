@@ -104,5 +104,7 @@
 	"frame.feeds.cleared": "ჩამტვირთავიდან გასუფთავდა",
 	"frame.feeds.clearStill": "ჯერ არ გასუფთავებულა",
 	"frame.error.pageGone": "ეს გვერდი არ არსებობს. ბმული შეიძლება ძველი ან არასწორად აკრეფილი იყოს.",
-	"frame.layout.pluginPages": "დანამატის გვერდები"
+	"frame.layout.pluginPages": "დანამატის გვერდები",
+	"frame.layout.theme": "თემა",
+	"frame.layout.allThemes": "ყველა თემა…"
 }

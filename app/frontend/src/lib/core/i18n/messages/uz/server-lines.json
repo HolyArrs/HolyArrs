@@ -2557,5 +2557,12 @@
 	"server.importer.the-folder-is-empty": "papka bo'sh",
 	"server.importer.the-folder-is-not-there": "papka mavjud emas",
 	"server.mediaservers.plugin-not-running": "plagin ishlamayapti",
-	"server.mediaservers.the-plugin-gave-watch-history-rows": "plagin ko'rish tarixidan {n} qator berdi, avval {had} edi; eskilari saqlab qolindi"
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "plagin ko'rish tarixidan {n} qator berdi, avval {had} edi; eskilari saqlab qolindi",
+	"server.accounts.a-theme-file-can-be-up": "Mavzu fayli 8 KB gacha bo'lishi mumkin.",
+	"server.accounts.bad-theme-id": "noto'g'ri mavzu identifikatori",
+	"server.accounts.custom-css-can-be-up-to": "Maxsus CSS 64 KB gacha bo'lishi mumkin.",
+	"server.accounts.custom-css-can-t-contain-style": "Maxsus CSS tarkibida </style> bo'lishi mumkin emas.",
+	"server.accounts.no-such-theme": "bunday mavzu yo'q",
+	"server.accounts.this-is-not-a-theme-file": "Bu HolyArrs o'qiy oladigan mavzu fayli emas ({error}).",
+	"server.accounts.you-can-keep-up-to-themes": "Siz {ownthemesmax} tagacha mavzu saqlashingiz mumkin. Boshqasini qo'shish uchun bittasini o'chiring."
 }

@@ -2557,5 +2557,12 @@
 	"server.importer.the-folder-is-empty": "mae'r ffolder yn wag",
 	"server.importer.the-folder-is-not-there": "nid yw'r ffolder yno",
 	"server.mediaservers.plugin-not-running": "dydy'r ategyn ddim yn rhedeg",
-	"server.mediaservers.the-plugin-gave-watch-history-rows": "rhoddodd yr ategyn {n} rhes o hanes gwylio, i lawr o {had}; mae'r hen rai'n cael eu cadw"
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "rhoddodd yr ategyn {n} rhes o hanes gwylio, i lawr o {had}; mae'r hen rai'n cael eu cadw",
+	"server.accounts.a-theme-file-can-be-up": "Gall ffeil thema fod hyd at 8 KB.",
+	"server.accounts.bad-theme-id": "id thema annilys",
+	"server.accounts.custom-css-can-be-up-to": "Gall CSS personol fod hyd at 64 KB.",
+	"server.accounts.custom-css-can-t-contain-style": "Ni all CSS personol gynnwys </style>.",
+	"server.accounts.no-such-theme": "dim thema o'r fath",
+	"server.accounts.this-is-not-a-theme-file": "Nid yw hon yn ffeil thema y gall HolyArrs ei darllen ({error}).",
+	"server.accounts.you-can-keep-up-to-themes": "Gallwch gadw hyd at {ownthemesmax} thema. Dilëwch un i ychwanegu un arall."
 }

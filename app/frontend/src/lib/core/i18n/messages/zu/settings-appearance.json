@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "Ibhena eliphezulu",
 	"settings.appearance.motion": "Ukunyakaza",
 	"settings.appearance.motionNote": "Kulandela isilungiselelo sedivayisi yakho sokunciphisa ukunyakaza",
-	"settings.appearance.motionReduce": "Kuncishisiwe"
+	"settings.appearance.motionReduce": "Kuncishisiwe",
+	"settings.appearance.themeAdmin": "Kuwo wonke umuntu kule seva",
+	"settings.appearance.themeAdminDesc": "Ngumnikazi nabaphathi kuphela ababona lokhu.",
+	"settings.appearance.defaultTheme": "Itimu ezenzakalelayo",
+	"settings.appearance.defaultThemeDesc": "Lokho abantu abasha namakhasi okungena abakubonayo kuze kube yilapho umuntu ezikhethela eyakhe.",
+	"settings.appearance.defaultSaved": "Itimu ezenzakalelayo ilondoloziwe",
+	"settings.appearance.customCss": "I-CSS yakho",
+	"settings.appearance.customCssDesc": "Izitayela ezengeziwe zawo wonke amakhasi nawo wonke umuntu. Ivaliwe ngokuzenzakalelayo.",
+	"settings.appearance.customCssWarn": "Amakhasi angashintsha kunoma yisiphi isibuyekezo, ngakho i-CSS yakho ingayeka ukusebenza noma ifihle izinto. Amafayela amatimu abelwanayo awaphathi i-CSS.",
+	"settings.appearance.cssSave": "Londoloza i-CSS",
+	"settings.appearance.cssSaved": "I-CSS yakho ilondoloziwe"
 }

@@ -104,5 +104,7 @@
 	"frame.feeds.cleared": "ડાઉનલોડરમાંથી હટાવ્યું",
 	"frame.feeds.clearStill": "હજી હટાવાયું નથી",
 	"frame.error.pageGone": "આ પેજ અસ્તિત્વમાં નથી. લિંક જૂની કે ખોટી લખેલી હોઈ શકે.",
-	"frame.layout.pluginPages": "પ્લગઇન પેજ"
+	"frame.layout.pluginPages": "પ્લગઇન પેજ",
+	"frame.layout.theme": "થીમ",
+	"frame.layout.allThemes": "બધી થીમ્સ…"
 }

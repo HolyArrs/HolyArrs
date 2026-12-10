@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "Baner uchaf",
 	"settings.appearance.motion": "Symud",
 	"settings.appearance.motionNote": "Yn dilyn gosodiad Lleihau symud eich dyfais",
-	"settings.appearance.motionReduce": "Llai"
+	"settings.appearance.motionReduce": "Llai",
+	"settings.appearance.themeAdmin": "I bawb ar y gweinydd hwn",
+	"settings.appearance.themeAdminDesc": "Dim ond y perchennog a gweinyddwyr sy'n gweld hwn.",
+	"settings.appearance.defaultTheme": "Thema ddiofyn",
+	"settings.appearance.defaultThemeDesc": "Beth mae pobl newydd a'r tudalennau mewngofnodi yn ei weld nes bod rhywun yn dewis eu thema eu hunain.",
+	"settings.appearance.defaultSaved": "Thema ddiofyn wedi'i chadw",
+	"settings.appearance.customCss": "CSS personol",
+	"settings.appearance.customCssDesc": "Arddulliau ychwanegol ar gyfer pob tudalen a phob person. I ffwrdd yn ddiofyn.",
+	"settings.appearance.customCssWarn": "Gall tudalennau newid mewn unrhyw ddiweddariad, felly gall CSS personol roi'r gorau i weithio neu guddio pethau. Nid yw ffeiliau thema a rennir byth yn cario CSS.",
+	"settings.appearance.cssSave": "Cadw CSS",
+	"settings.appearance.cssSaved": "CSS personol wedi'i gadw"
 }

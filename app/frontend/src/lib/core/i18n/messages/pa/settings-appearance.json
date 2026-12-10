@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "ਉੱਪਰਲਾ ਬੈਨਰ",
 	"settings.appearance.motion": "ਹਿਲਜੁਲ",
 	"settings.appearance.motionNote": "ਤੁਹਾਡੀ ਡਿਵਾਈਸ ਦੀ ਘੱਟ ਹਿਲਜੁਲ ਸੈਟਿੰਗ ਮੁਤਾਬਕ",
-	"settings.appearance.motionReduce": "ਘੱਟ"
+	"settings.appearance.motionReduce": "ਘੱਟ",
+	"settings.appearance.themeAdmin": "ਇਸ ਸਰਵਰ 'ਤੇ ਸਭ ਲਈ",
+	"settings.appearance.themeAdminDesc": "ਇਹ ਸਿਰਫ਼ ਮਾਲਕ ਅਤੇ ਐਡਮਿਨ ਦੇਖਦੇ ਹਨ।",
+	"settings.appearance.defaultTheme": "ਮੂਲ ਥੀਮ",
+	"settings.appearance.defaultThemeDesc": "ਨਵੇਂ ਲੋਕ ਅਤੇ ਸਾਈਨ-ਇਨ ਪੰਨੇ ਇਹੀ ਦੇਖਦੇ ਹਨ, ਜਦੋਂ ਤੱਕ ਕੋਈ ਆਪਣੀ ਨਹੀਂ ਚੁਣਦਾ।",
+	"settings.appearance.defaultSaved": "ਮੂਲ ਥੀਮ ਸੇਵ ਹੋਈ",
+	"settings.appearance.customCss": "ਆਪਣੀ CSS",
+	"settings.appearance.customCssDesc": "ਹਰ ਪੰਨੇ ਅਤੇ ਹਰ ਵਿਅਕਤੀ ਲਈ ਵਾਧੂ ਸਟਾਈਲ। ਮੂਲ ਰੂਪ ਵਿੱਚ ਬੰਦ।",
+	"settings.appearance.customCssWarn": "ਕਿਸੇ ਵੀ ਅੱਪਡੇਟ ਵਿੱਚ ਪੰਨੇ ਬਦਲ ਸਕਦੇ ਹਨ, ਇਸ ਲਈ ਆਪਣੀ CSS ਕੰਮ ਕਰਨਾ ਬੰਦ ਕਰ ਸਕਦੀ ਹੈ ਜਾਂ ਚੀਜ਼ਾਂ ਲੁਕਾ ਸਕਦੀ ਹੈ। ਸਾਂਝੀਆਂ ਥੀਮ ਫ਼ਾਈਲਾਂ ਵਿੱਚ ਕਦੇ CSS ਨਹੀਂ ਹੁੰਦੀ।",
+	"settings.appearance.cssSave": "CSS ਸੇਵ ਕਰੋ",
+	"settings.appearance.cssSaved": "ਆਪਣੀ CSS ਸੇਵ ਹੋਈ"
 }

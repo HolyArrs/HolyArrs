@@ -104,5 +104,7 @@
 	"frame.feeds.cleared": "U pastrua nga Shkarkuesi",
 	"frame.feeds.clearStill": "Ende i papastruar",
 	"frame.error.pageGone": "Kjo faqe nuk ekziston. Lidhja mund të jetë e vjetër ose e shkruar gabim.",
-	"frame.layout.pluginPages": "Faqet e shtojcave"
+	"frame.layout.pluginPages": "Faqet e shtojcave",
+	"frame.layout.theme": "Tema",
+	"frame.layout.allThemes": "Të gjitha temat…"
 }

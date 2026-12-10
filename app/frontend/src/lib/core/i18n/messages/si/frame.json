@@ -104,5 +104,7 @@
 	"frame.feeds.cleared": "Downloader වෙතින් ඉවත් කළා",
 	"frame.feeds.clearStill": "තවම ඉවත් කර නැත",
 	"frame.error.pageGone": "මෙම පිටුව නොපවතී. සබැඳිය පැරණි හෝ වැරදියට ටයිප් කළ එකක් විය හැක.",
-	"frame.layout.pluginPages": "Plugin පිටු"
+	"frame.layout.pluginPages": "Plugin පිටු",
+	"frame.layout.theme": "තේමාව",
+	"frame.layout.allThemes": "සියලු තේමා…"
 }

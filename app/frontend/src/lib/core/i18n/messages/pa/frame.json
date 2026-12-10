@@ -104,5 +104,7 @@
 	"frame.feeds.cleared": "ਡਾਊਨਲੋਡਰ ਵਿੱਚੋਂ ਸਾਫ਼ ਹੋ ਗਿਆ",
 	"frame.feeds.clearStill": "ਅਜੇ ਸਾਫ਼ ਨਹੀਂ ਹੋਇਆ",
 	"frame.error.pageGone": "ਇਹ ਪੰਨਾ ਮੌਜੂਦ ਨਹੀਂ ਹੈ। ਲਿੰਕ ਪੁਰਾਣਾ ਜਾਂ ਗਲਤ ਲਿਖਿਆ ਹੋ ਸਕਦਾ ਹੈ।",
-	"frame.layout.pluginPages": "ਪਲੱਗਇਨ ਪੰਨੇ"
+	"frame.layout.pluginPages": "ਪਲੱਗਇਨ ਪੰਨੇ",
+	"frame.layout.theme": "ਥੀਮ",
+	"frame.layout.allThemes": "ਸਾਰੀਆਂ ਥੀਮਾਂ…"
 }

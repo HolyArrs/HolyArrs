@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "Վերին բաններ",
 	"settings.appearance.motion": "Շարժում",
 	"settings.appearance.motionNote": "Հետևում է ձեր սարքի Reduce motion կարգավորմանը",
-	"settings.appearance.motionReduce": "Նվազեցված"
+	"settings.appearance.motionReduce": "Նվազեցված",
+	"settings.appearance.themeAdmin": "Այս սերվերի բոլորի համար",
+	"settings.appearance.themeAdminDesc": "Սա տեսնում են միայն սեփականատերը և ադմինները։",
+	"settings.appearance.defaultTheme": "Լռելյայն թեմա",
+	"settings.appearance.defaultThemeDesc": "Այն, ինչ տեսնում են նոր մարդիկ և մուտքի էջերը, մինչև որևէ մեկն ընտրի իր թեման։",
+	"settings.appearance.defaultSaved": "Լռելյայն թեման պահպանվեց",
+	"settings.appearance.customCss": "Անհատական CSS",
+	"settings.appearance.customCssDesc": "Լրացուցիչ ոճեր յուրաքանչյուր էջի և յուրաքանչյուր մարդու համար։ Լռելյայն անջատված է։",
+	"settings.appearance.customCssWarn": "Էջերը կարող են փոխվել ցանկացած թարմացման ժամանակ, ուստի անհատական CSS-ը կարող է դադարել աշխատել կամ թաքցնել տարրեր։ Կիսված թեմայի ֆայլերը երբեք CSS չեն պարունակում։",
+	"settings.appearance.cssSave": "Պահպանել CSS-ը",
+	"settings.appearance.cssSaved": "Անհատական CSS-ը պահպանվեց"
 }

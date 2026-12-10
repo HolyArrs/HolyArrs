@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "Горен банер",
 	"settings.appearance.motion": "Движење",
 	"settings.appearance.motionNote": "Ја следи поставката Намалено движење на уредот",
-	"settings.appearance.motionReduce": "Намалено"
+	"settings.appearance.motionReduce": "Намалено",
+	"settings.appearance.themeAdmin": "За сите на овој сервер",
+	"settings.appearance.themeAdminDesc": "Ова го гледаат само сопственикот и администраторите.",
+	"settings.appearance.defaultTheme": "Стандардна тема",
+	"settings.appearance.defaultThemeDesc": "Што гледаат новите луѓе и страниците за најава додека некој не избере своја.",
+	"settings.appearance.defaultSaved": "Стандардната тема е зачувана",
+	"settings.appearance.customCss": "Сопствен CSS",
+	"settings.appearance.customCssDesc": "Дополнителни стилови за секоја страница и секого. Стандардно исклучено.",
+	"settings.appearance.customCssWarn": "Страниците може да се сменат со секое ажурирање, па сопствениот CSS може да престане да работи или да скрие нешта. Споделените датотеки со теми никогаш не носат CSS.",
+	"settings.appearance.cssSave": "Зачувај CSS",
+	"settings.appearance.cssSaved": "Сопствениот CSS е зачуван"
 }

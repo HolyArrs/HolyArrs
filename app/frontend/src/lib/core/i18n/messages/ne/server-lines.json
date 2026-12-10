@@ -2557,5 +2557,12 @@
 	"server.importer.the-folder-is-empty": "फोल्डर खाली छ",
 	"server.importer.the-folder-is-not-there": "फोल्डर छैन",
 	"server.mediaservers.plugin-not-running": "प्लगइन चलिरहेको छैन",
-	"server.mediaservers.the-plugin-gave-watch-history-rows": "प्लगइनले हेराइ इतिहासका {n} पङ्क्तिहरू दियो, पहिले {had} थिए; पुराना राखिएका छन्"
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "प्लगइनले हेराइ इतिहासका {n} पङ्क्तिहरू दियो, पहिले {had} थिए; पुराना राखिएका छन्",
+	"server.accounts.a-theme-file-can-be-up": "थिम फाइल बढीमा 8 KB सम्म हुन सक्छ।",
+	"server.accounts.bad-theme-id": "गलत थिम id",
+	"server.accounts.custom-css-can-be-up-to": "Custom CSS बढीमा 64 KB सम्म हुन सक्छ।",
+	"server.accounts.custom-css-can-t-contain-style": "Custom CSS मा </style> हुन सक्दैन।",
+	"server.accounts.no-such-theme": "यस्तो थिम छैन",
+	"server.accounts.this-is-not-a-theme-file": "यो HolyArrs ले पढ्न सक्ने थिम फाइल होइन ({error})।",
+	"server.accounts.you-can-keep-up-to-themes": "तपाईं बढीमा {ownthemesmax} थिम राख्न सक्नुहुन्छ। अर्को थप्न एउटा मेटाउनुहोस्।"
 }

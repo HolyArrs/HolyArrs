@@ -104,5 +104,7 @@
 	"frame.feeds.cleared": "له ډاونلوډر څخه پاک شو",
 	"frame.feeds.clearStill": "لا پاک شوی نه دی",
 	"frame.error.pageGone": "دا پاڼه نشته. کېدای شي لینک زوړ یا غلط لیکل شوی وي.",
-	"frame.layout.pluginPages": "د پلګین پاڼې"
+	"frame.layout.pluginPages": "د پلګین پاڼې",
+	"frame.layout.theme": "تیم",
+	"frame.layout.allThemes": "ټول تیمونه…"
 }

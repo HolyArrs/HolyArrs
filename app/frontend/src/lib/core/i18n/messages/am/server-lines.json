@@ -2557,5 +2557,12 @@
 	"server.importer.the-folder-is-empty": "አቃፊው ባዶ ነው",
 	"server.importer.the-folder-is-not-there": "አቃፊው የለም",
 	"server.mediaservers.plugin-not-running": "ተሰኪው እየሠራ አይደለም",
-	"server.mediaservers.the-plugin-gave-watch-history-rows": "ተሰኪው {n} የእይታ ታሪክ ረድፎችን ሰጠ፣ ቀድሞ {had} ነበሩ፤ የቆዩት ተጠብቀዋል"
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "ተሰኪው {n} የእይታ ታሪክ ረድፎችን ሰጠ፣ ቀድሞ {had} ነበሩ፤ የቆዩት ተጠብቀዋል",
+	"server.accounts.a-theme-file-can-be-up": "የገጽታ ፋይል እስከ 8 KB ሊሆን ይችላል።",
+	"server.accounts.bad-theme-id": "የተሳሳተ የገጽታ መለያ",
+	"server.accounts.custom-css-can-be-up-to": "ብጁ CSS እስከ 64 KB ሊሆን ይችላል።",
+	"server.accounts.custom-css-can-t-contain-style": "ብጁ CSS </style> ሊይዝ አይችልም።",
+	"server.accounts.no-such-theme": "እንደዚህ ያለ ገጽታ የለም",
+	"server.accounts.this-is-not-a-theme-file": "ይህ HolyArrs ሊያነበው የሚችል የገጽታ ፋይል አይደለም ({error})።",
+	"server.accounts.you-can-keep-up-to-themes": "እስከ {ownthemesmax} ገጽታዎች ማቆየት ይችላሉ። ሌላ ለማከል አንዱን ይሰርዙ።"
 }

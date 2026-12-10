@@ -104,5 +104,7 @@
 	"frame.feeds.cleared": "Limpo do Descargador",
 	"frame.feeds.clearStill": "Aínda sen limpar",
 	"frame.error.pageGone": "Esta páxina non existe. A ligazón pode ser antiga ou estar mal escrita.",
-	"frame.layout.pluginPages": "Páxinas de complementos"
+	"frame.layout.pluginPages": "Páxinas de complementos",
+	"frame.layout.theme": "Tema",
+	"frame.layout.allThemes": "Todos os temas…"
 }

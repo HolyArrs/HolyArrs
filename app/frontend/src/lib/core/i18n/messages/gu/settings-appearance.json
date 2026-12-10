@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "ટોચનું બેનર",
 	"settings.appearance.motion": "હલનચલન",
 	"settings.appearance.motionNote": "તમારા ડિવાઇસના Reduce motion સેટિંગને અનુસરે છે",
-	"settings.appearance.motionReduce": "ઓછું"
+	"settings.appearance.motionReduce": "ઓછું",
+	"settings.appearance.themeAdmin": "આ સર્વર પરના દરેક માટે",
+	"settings.appearance.themeAdminDesc": "ફક્ત માલિક અને એડમિન આ જુએ છે.",
+	"settings.appearance.defaultTheme": "ડિફૉલ્ટ થીમ",
+	"settings.appearance.defaultThemeDesc": "કોઈ પોતાની થીમ પસંદ ન કરે ત્યાં સુધી નવા લોકો અને સાઇન-ઇન પેજ શું જુએ છે.",
+	"settings.appearance.defaultSaved": "ડિફૉલ્ટ થીમ સાચવી",
+	"settings.appearance.customCss": "કસ્ટમ CSS",
+	"settings.appearance.customCssDesc": "દરેક પેજ અને દરેક વ્યક્તિ માટે વધારાની સ્ટાઇલ. ડિફૉલ્ટ રીતે બંધ.",
+	"settings.appearance.customCssWarn": "કોઈપણ અપડેટમાં પેજ બદલાઈ શકે, તેથી કસ્ટમ CSS કામ કરવાનું બંધ કરી શકે કે વસ્તુઓ છુપાવી શકે. શેર કરેલી થીમ ફાઇલોમાં ક્યારેય CSS હોતું નથી.",
+	"settings.appearance.cssSave": "CSS સાચવો",
+	"settings.appearance.cssSaved": "કસ્ટમ CSS સાચવ્યું"
 }

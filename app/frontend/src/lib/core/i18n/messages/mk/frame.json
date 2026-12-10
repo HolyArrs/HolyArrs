@@ -104,5 +104,7 @@
 	"frame.feeds.cleared": "Исчистено од Преземачот",
 	"frame.feeds.clearStill": "Сè уште не е исчистено",
 	"frame.error.pageGone": "Оваа страница не постои. Врската можеби е стара или погрешно напишана.",
-	"frame.layout.pluginPages": "Страници на приклучоци"
+	"frame.layout.pluginPages": "Страници на приклучоци",
+	"frame.layout.theme": "Тема",
+	"frame.layout.allThemes": "Сите теми…"
 }

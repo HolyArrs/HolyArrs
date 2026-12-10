@@ -104,5 +104,7 @@
 	"frame.feeds.cleared": "Жүктеушіден тазаланды",
 	"frame.feeds.clearStill": "Әлі тазаланбады",
 	"frame.error.pageGone": "Бұл бет жоқ. Сілтеме ескі не қате терілген болуы мүмкін.",
-	"frame.layout.pluginPages": "Плагин беттері"
+	"frame.layout.pluginPages": "Плагин беттері",
+	"frame.layout.theme": "Тақырып",
+	"frame.layout.allThemes": "Барлық тақырыптар…"
 }

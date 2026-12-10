@@ -2557,5 +2557,12 @@
 	"server.importer.the-folder-is-empty": "le dossier est vide",
 	"server.importer.the-folder-is-not-there": "le dossier n'existe pas",
 	"server.mediaservers.plugin-not-running": "le module d'extension ne fonctionne pas",
-	"server.mediaservers.the-plugin-gave-watch-history-rows": "le module d'extension a donné {n} lignes d'historique de visionnement, au lieu de {had}; les anciennes sont conservées"
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "le module d'extension a donné {n} lignes d'historique de visionnement, au lieu de {had}; les anciennes sont conservées",
+	"server.accounts.a-theme-file-can-be-up": "Un fichier de thème peut faire jusqu'à 8 Ko.",
+	"server.accounts.bad-theme-id": "identifiant de thème invalide",
+	"server.accounts.custom-css-can-be-up-to": "Le CSS personnalisé peut faire jusqu'à 64 Ko.",
+	"server.accounts.custom-css-can-t-contain-style": "Le CSS personnalisé ne peut pas contenir </style>.",
+	"server.accounts.no-such-theme": "thème introuvable",
+	"server.accounts.this-is-not-a-theme-file": "Ce n'est pas un fichier de thème que HolyArrs peut lire ({error}).",
+	"server.accounts.you-can-keep-up-to-themes": "Vous pouvez garder jusqu'à {ownthemesmax} thèmes. Supprimez-en un pour en ajouter un autre."
 }

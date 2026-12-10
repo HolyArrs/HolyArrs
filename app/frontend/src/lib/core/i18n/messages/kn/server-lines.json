@@ -2557,5 +2557,12 @@
 	"server.importer.the-folder-is-empty": "ಫೋಲ್ಡರ್ ಖಾಲಿಯಾಗಿದೆ",
 	"server.importer.the-folder-is-not-there": "ಫೋಲ್ಡರ್ ಇಲ್ಲ",
 	"server.mediaservers.plugin-not-running": "ಪ್ಲಗಿನ್ ಚಾಲನೆಯಲ್ಲಿಲ್ಲ",
-	"server.mediaservers.the-plugin-gave-watch-history-rows": "ಪ್ಲಗಿನ್ ವೀಕ್ಷಣೆ ಇತಿಹಾಸದ {n} ಸಾಲುಗಳನ್ನು ನೀಡಿತು, ಹಿಂದೆ {had} ಇದ್ದವು; ಹಳೆಯವನ್ನು ಉಳಿಸಲಾಗಿದೆ"
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "ಪ್ಲಗಿನ್ ವೀಕ್ಷಣೆ ಇತಿಹಾಸದ {n} ಸಾಲುಗಳನ್ನು ನೀಡಿತು, ಹಿಂದೆ {had} ಇದ್ದವು; ಹಳೆಯವನ್ನು ಉಳಿಸಲಾಗಿದೆ",
+	"server.accounts.a-theme-file-can-be-up": "ಥೀಮ್ ಫೈಲ್ ಗರಿಷ್ಠ 8 KB ಇರಬಹುದು.",
+	"server.accounts.bad-theme-id": "ತಪ್ಪಾದ ಥೀಮ್ ಐಡಿ",
+	"server.accounts.custom-css-can-be-up-to": "ಕಸ್ಟಮ್ CSS ಗರಿಷ್ಠ 64 KB ಇರಬಹುದು.",
+	"server.accounts.custom-css-can-t-contain-style": "ಕಸ್ಟಮ್ CSS ನಲ್ಲಿ </style> ಇರಬಾರದು.",
+	"server.accounts.no-such-theme": "ಅಂತಹ ಥೀಮ್ ಇಲ್ಲ",
+	"server.accounts.this-is-not-a-theme-file": "ಇದು HolyArrs ಓದಬಲ್ಲ ಥೀಮ್ ಫೈಲ್ ಅಲ್ಲ ({error}).",
+	"server.accounts.you-can-keep-up-to-themes": "ನೀವು ಗರಿಷ್ಠ {ownthemesmax} ಥೀಮ್‌ಗಳನ್ನು ಇರಿಸಬಹುದು. ಇನ್ನೊಂದನ್ನು ಸೇರಿಸಲು ಒಂದನ್ನು ಅಳಿಸಿ."
 }

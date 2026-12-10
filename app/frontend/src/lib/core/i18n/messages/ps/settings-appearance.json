@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "پورتنی بنر",
 	"settings.appearance.motion": "حرکت",
 	"settings.appearance.motionNote": "ستاسو د وسیلې د کم حرکت تنظیم تعقیبوي",
-	"settings.appearance.motionReduce": "کم شوی"
+	"settings.appearance.motionReduce": "کم شوی",
+	"settings.appearance.themeAdmin": "په دې سرور کې د ټولو لپاره",
+	"settings.appearance.themeAdminDesc": "یوازې مالک او اډمینان دا ویني.",
+	"settings.appearance.defaultTheme": "اصلي تیم",
+	"settings.appearance.defaultThemeDesc": "هغه څه چې نوي کسان او د ننوتو پاڼې یې ویني ترڅو څوک خپل وټاکي.",
+	"settings.appearance.defaultSaved": "اصلي تیم خوندي شو",
+	"settings.appearance.customCss": "خپل CSS",
+	"settings.appearance.customCssDesc": "د هرې پاڼې او هر چا لپاره اضافي سټایلونه. په اصل کې بند.",
+	"settings.appearance.customCssWarn": "پاڼې په هر تازه کولو کې بدلېدای شي، نو خپل CSS کېدای شي کار پرېږدي یا شیان پټ کړي. شریک شوي تیم فایلونه هیڅکله CSS نه لري.",
+	"settings.appearance.cssSave": "CSS خوندي کړئ",
+	"settings.appearance.cssSaved": "خپل CSS خوندي شو"
 }
