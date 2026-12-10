@@ -151,6 +151,7 @@
 	"accounts.sso.publicClient": "공개 클라이언트 (시크릿 없음, 제공자가 그렇게 설정된 경우)",
 	"accounts.sso.callbackAddress": "콜백 주소",
 	"accounts.sso.callbackHint": "이 주소를 제공자에 그대로 등록하세요.",
+	"accounts.sso.callbackFromEnv": "HOLYARRS_OIDC_REDIRECT_URL로 설정됨. 공급자에 등록하세요. 바꾸려면 거기서 바꾼 뒤 다시 시작하세요.",
 	"accounts.sso.callbackElsewhere": "이 페이지는 다른 주소에서 열려 있습니다. 이 주소의 콜백:",
 	"accounts.sso.callbackUse": "이 주소 사용",
 	"accounts.sso.callbackKeep": "저장된 주소 유지",

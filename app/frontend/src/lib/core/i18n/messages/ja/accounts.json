@@ -151,6 +151,7 @@
 	"accounts.sso.publicClient": "パブリッククライアント(シークレットなし。プロバイダー側でその設定にしてある場合)",
 	"accounts.sso.callbackAddress": "コールバックアドレス",
 	"accounts.sso.callbackHint": "このアドレスを、そのままプロバイダーに登録してください。",
+	"accounts.sso.callbackFromEnv": "HOLYARRS_OIDC_REDIRECT_URL で設定されています。プロバイダーに登録してください。変更する場合はそこで変更して再起動します。",
 	"accounts.sso.callbackElsewhere": "このページは別のアドレスで開かれています。このアドレスのコールバック:",
 	"accounts.sso.callbackUse": "このアドレスを使う",
 	"accounts.sso.callbackKeep": "保存済みのままにする",

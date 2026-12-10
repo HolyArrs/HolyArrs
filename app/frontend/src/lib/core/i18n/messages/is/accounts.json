@@ -151,6 +151,7 @@
   "accounts.sso.publicClient": "Public client (ekkert leyndarmál; þjónustan er sett upp fyrir það)",
   "accounts.sso.callbackAddress": "Callback-vistfang",
   "accounts.sso.callbackHint": "Skráðu þetta nákvæma vistfang hjá þjónustunni.",
+  "accounts.sso.callbackFromEnv": "Stillt með HOLYARRS_OIDC_REDIRECT_URL. Skráðu það hjá veitunni; breyttu því þar og endurræstu.",
   "accounts.sso.callbackElsewhere": "Þessi síða er á öðru vistfangi. Svarslóð hennar er:",
   "accounts.sso.callbackUse": "Nota þetta vistfang",
   "accounts.sso.callbackKeep": "Halda vistaða",

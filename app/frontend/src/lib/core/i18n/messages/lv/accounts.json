@@ -151,6 +151,7 @@
 	"accounts.sso.publicClient": "Publisks klients (bez noslēpuma; nodrošinātājs ir iestatīts tam)",
 	"accounts.sso.callbackAddress": "Atzvanīšanas adrese",
 	"accounts.sso.callbackHint": "Reģistrē tieši šo adresi nodrošinātājā.",
+	"accounts.sso.callbackFromEnv": "Iestatīts ar HOLYARRS_OIDC_REDIRECT_URL. Reģistrējiet to pie nodrošinātāja; mainiet to tur un restartējiet.",
 	"accounts.sso.callbackElsewhere": "Šī lapa ir citā adresē. Tās atzvana adrese ir:",
 	"accounts.sso.callbackUse": "Izmantot šo adresi",
 	"accounts.sso.callbackKeep": "Paturēt saglabāto",

@@ -151,6 +151,7 @@
 	"accounts.sso.publicClient": "পাবলিক ক্লায়েন্ট (সিক্রেট নেই; প্রোভাইডার সেভাবেই সেট করা)",
 	"accounts.sso.callbackAddress": "কলব্যাক ঠিকানা",
 	"accounts.sso.callbackHint": "প্রোভাইডারে ঠিক এই ঠিকানাটি রেজিস্টার করুন।",
+	"accounts.sso.callbackFromEnv": "HOLYARRS_OIDC_REDIRECT_URL দিয়ে সেট করা। প্রোভাইডারে এটি রেজিস্টার করুন; বদলাতে সেখানে বদলে রিস্টার্ট করুন।",
 	"accounts.sso.callbackElsewhere": "এই পেজটি অন্য ঠিকানায় আছে। এর কলব্যাক:",
 	"accounts.sso.callbackUse": "এই ঠিকানা ব্যবহার করুন",
 	"accounts.sso.callbackKeep": "সংরক্ষিতটি রাখুন",

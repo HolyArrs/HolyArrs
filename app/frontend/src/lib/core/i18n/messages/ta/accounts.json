@@ -151,6 +151,7 @@
 	"accounts.sso.publicClient": "பொது கிளையன்ட் (ரகசியம் இல்லை; வழங்குநர் அதற்கேற்ப அமைக்கப்பட்டுள்ளது)",
 	"accounts.sso.callbackAddress": "கால்பேக் முகவரி",
 	"accounts.sso.callbackHint": "இதே முகவரியை வழங்குநரிடம் பதிவுசெய்யுங்கள்.",
+	"accounts.sso.callbackFromEnv": "HOLYARRS_OIDC_REDIRECT_URL மூலம் அமைக்கப்பட்டது. இதை வழங்குநரிடம் பதிவு செய்யவும்; மாற்ற அங்கே மாற்றி மறுதொடக்கம் செய்யவும்.",
 	"accounts.sso.callbackElsewhere": "இந்தப் பக்கம் வேறு முகவரியில் உள்ளது. இதன் கால்பேக்:",
 	"accounts.sso.callbackUse": "இந்த முகவரியைப் பயன்படுத்து",
 	"accounts.sso.callbackKeep": "சேமித்ததையே வைத்திரு",

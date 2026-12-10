@@ -151,6 +151,7 @@
 	"accounts.sso.publicClient": "Avalik klient (saladust pole; pakkuja on selleks seadistatud)",
 	"accounts.sso.callbackAddress": "Tagasikutsumise aadress",
 	"accounts.sso.callbackHint": "Registreeri täpselt see aadress pakkujal.",
+	"accounts.sso.callbackFromEnv": "Määratud muutujaga HOLYARRS_OIDC_REDIRECT_URL. Registreeri see pakkuja juures; muuda seda seal ja taaskäivita.",
 	"accounts.sso.callbackElsewhere": "See leht on teisel aadressil. Selle tagasikutse aadress on:",
 	"accounts.sso.callbackUse": "Kasuta seda aadressi",
 	"accounts.sso.callbackKeep": "Jäta salvestatu",

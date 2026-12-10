@@ -151,6 +151,7 @@
 	"accounts.sso.publicClient": "Nyilvános kliens (nincs titok; a szolgáltató erre van beállítva)",
 	"accounts.sso.callbackAddress": "Visszahívási cím",
 	"accounts.sso.callbackHint": "Regisztrálja pontosan ezt a címet a szolgáltatónál.",
+	"accounts.sso.callbackFromEnv": "A(z) HOLYARRS_OIDC_REDIRECT_URL állítja be. Regisztrálja a szolgáltatónál; ott módosítsa, majd indítsa újra.",
 	"accounts.sso.callbackElsewhere": "Ez az oldal másik címen van. A visszahívási címe:",
 	"accounts.sso.callbackUse": "Ennek a címnek a használata",
 	"accounts.sso.callbackKeep": "A mentett megtartása",
