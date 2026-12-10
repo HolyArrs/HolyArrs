@@ -460,7 +460,7 @@ func values(f NameFacts) map[string]string {
 		qt = qualityTitle(f.Step, f.WebRip)
 	}
 	titleYear := f.Title
-	if year != "" && f.Title != "" {
+	if year != "" && f.Title != "" && !endsWithBracketedYear(f.Title, year) {
 		titleYear += " (" + year + ")"
 	}
 	return map[string]string{"title": f.Title, "sort_title": sortTitleIn(f.Title, f.lang), "title_first": titleFirstIn(f.Title, f.lang), "year": year, "quality": quality,
@@ -562,7 +562,7 @@ func dropEmptyGroups(pat string, vals map[string]string) string {
 		}
 		j += i + 1
 		inner := pat[i+1 : j]
-		if !strings.Contains(inner, "{") || !allEmpty(inner, vals) {
+		if !strings.Contains(inner, "{") || (!allEmpty(inner, vals) && !repeatedTitleYear(pat[:i], inner, vals)) {
 			continue
 		}
 		start, end := i, j+1
@@ -595,6 +595,38 @@ func allEmpty(text string, vals map[string]string) bool {
 		}
 		text = text[open+end+1:]
 	}
+}
+
+func endsWithBracketedYear(title, year string) bool {
+	if year == "" || title == "" {
+		return false
+	}
+	t := strings.TrimSpace(title)
+	return strings.HasSuffix(t, "("+year+")") || strings.HasSuffix(t, "["+year+"]")
+}
+
+// repeatedTitleYear reports whether a bracketed {year} group directly follows a
+// title token whose value already ends with that same year in brackets.
+func repeatedTitleYear(before, inner string, vals map[string]string) bool {
+	if !endsWithBracketedYear(vals["title"], vals["year"]) {
+		return false
+	}
+	if !strings.HasPrefix(inner, "{") || !strings.HasSuffix(inner, "}") || strings.Count(inner, "{") != 1 {
+		return false
+	}
+	if parseTok(inner[1:len(inner)-1]).word != "year" {
+		return false
+	}
+	trimmed := strings.TrimRight(before, " ._-")
+	if !strings.HasSuffix(trimmed, "}") {
+		return false
+	}
+	open := strings.LastIndexByte(trimmed, '{')
+	if open < 0 {
+		return false
+	}
+	w := parseTok(trimmed[open+1 : len(trimmed)-1]).word
+	return w == "title" || w == "sort_title" || w == "title_year"
 }
 
 // opensName reports whether text ends where a name or a bracket starts, so a
