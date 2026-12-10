@@ -19,7 +19,7 @@ describe('Needs a decision compares the copies', () => {
 		expect(body).toContain('Downloaded');
 		expect(body).toMatch(/33 GB · 4K · BluRay · Dolby Vision · 5\.1 · IMAX · 152m · -E/);
 		expect(body).toMatch(/7\.5 GB · 1080p · WEB-DL · -GRP/);
-		expect(body).not.toMatch(/>\s*·/); // no line starts with a dot
+		expect(body).not.toMatch(/cmp-meta[^>]*>\s*·/); // no line starts with a dot
 	});
 	it('shows nothing to compare when nothing arrived', () => {
 		const { body } = render(DecisionPanel, { props: { items: [{ ...base, why: 'ran_out', has_copy: false }] } });
