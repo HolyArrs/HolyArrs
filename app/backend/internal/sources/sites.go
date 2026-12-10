@@ -62,6 +62,7 @@ var Sites = []Site{
 	{ID: "nyaa", Name: "Nyaa", URL: "https://nyaa.si", Kinds: []string{"movie", "tv"}, GapMS: 5000, PerHour: 200, TimeoutMS: 20000},
 	{ID: "yts", Name: "YTS", URL: "https://movies-api.accel.li", Kinds: []string{"movie"}, GapMS: 2500, PerHour: 100, TimeoutMS: 20000},
 	{ID: "iptorrents", Name: "IPTorrents", URL: "https://iptorrents.com", Private: true, Kinds: []string{"movie", "tv", "music"}, GapMS: 3000, PerHour: 60, TimeoutMS: 30000},
+	{ID: "thepiratebay", Name: "The Pirate Bay", URL: "https://apibay.org", Kinds: []string{"movie", "tv", "music"}, GapMS: 2000, PerHour: 100, TimeoutMS: 20000},
 }
 
 // SiteByID finds a built-in site.
@@ -81,7 +82,7 @@ func (c *Client) siteCaps() (Caps, error) {
 	}
 	caps := Caps{Search: true, TVSearch: slices.Contains(s.Kinds, "tv"), MovieSearch: slices.Contains(s.Kinds, "movie"),
 		MusicSearch: slices.Contains(s.Kinds, "music"), Params: map[string][]string{"search": {"q"}}}
-	if s.ID == "yts" {
+	if s.ID == "yts" || s.ID == "thepiratebay" {
 		caps.Params["movie"] = []string{"q", "imdbid"}
 	}
 	for _, k := range s.Kinds {
@@ -153,6 +154,8 @@ func (c *Client) siteCall(ctx context.Context, base, text string, q Query) ([]It
 		return c.ytsSearch(ctx, base, q)
 	case "nyaa":
 		return c.nyaaSearch(ctx, base, q)
+	case "thepiratebay":
+		return c.tpbSearch(ctx, base, text, q)
 	case "knaben":
 		body := map[string]any{"search_type": "100%", "search_field": "title", "query": text, "size": 100,
 			"hide_unsafe": true, "hide_xxx": true, "order_by": "seeders", "order_direction": "desc"}
