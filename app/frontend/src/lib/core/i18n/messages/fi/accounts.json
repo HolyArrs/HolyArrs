@@ -151,6 +151,7 @@
 	"accounts.sso.publicClient": "Julkinen asiakas (ei salaisuutta; palveluntarjoaja on asetettu sitä varten)",
 	"accounts.sso.callbackAddress": "Paluuosoite",
 	"accounts.sso.callbackHint": "Rekisteröi täsmälleen tämä osoite palveluntarjoajalla.",
+	"accounts.sso.callbackFromEnv": "Asetettu muuttujalla HOLYARRS_OIDC_REDIRECT_URL. Rekisteröi se palveluntarjoajalle; vaihda se siellä ja käynnistä uudelleen.",
 	"accounts.sso.callbackElsewhere": "Tämä sivu on eri osoitteessa. Sen paluuosoite on:",
 	"accounts.sso.callbackUse": "Käytä tätä osoitetta",
 	"accounts.sso.callbackKeep": "Pidä tallennettu",

@@ -151,6 +151,7 @@
 	"accounts.sso.publicClient": "Public client (secret yok; sağlayıcı bunun için ayarlı)",
 	"accounts.sso.callbackAddress": "Geri çağırma adresi",
 	"accounts.sso.callbackHint": "Bu adresi sağlayıcıya aynen kaydet.",
+	"accounts.sso.callbackFromEnv": "HOLYARRS_OIDC_REDIRECT_URL ile ayarlandı. Sağlayıcıya kaydedin; değiştirmek için orada değiştirip yeniden başlatın.",
 	"accounts.sso.callbackElsewhere": "Bu sayfa farklı bir adreste. Geri çağırma adresi:",
 	"accounts.sso.callbackUse": "Bu adresi kullan",
 	"accounts.sso.callbackKeep": "Kayıtlı olanı koru",

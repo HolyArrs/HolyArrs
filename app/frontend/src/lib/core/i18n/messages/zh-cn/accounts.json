@@ -151,6 +151,7 @@
 	"accounts.sso.publicClient": "公开客户端（无密钥；提供方已按此设置）",
 	"accounts.sso.callbackAddress": "回调地址",
 	"accounts.sso.callbackHint": "请在提供方处登记这个完全一致的地址。",
+	"accounts.sso.callbackFromEnv": "由 HOLYARRS_OIDC_REDIRECT_URL 设置。请在提供方登记此地址；如需更改，请在那里修改后重启。",
 	"accounts.sso.callbackElsewhere": "此页面使用的是另一个地址。它的回调地址是：",
 	"accounts.sso.callbackUse": "使用此地址",
 	"accounts.sso.callbackKeep": "保留已保存的地址",

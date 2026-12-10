@@ -151,6 +151,7 @@
 	"accounts.sso.publicClient": "Bezero publikoa (sekreturik gabe; hornitzailea horretarako konfiguratuta dago)",
 	"accounts.sso.callbackAddress": "Itzulera-helbidea",
 	"accounts.sso.callbackHint": "Erregistratu helbide hau zehazki hornitzailean.",
+	"accounts.sso.callbackFromEnv": "HOLYARRS_OIDC_REDIRECT_URL aldagaiak ezarria. Erregistratu hornitzailean; aldatu han eta berrabiarazi.",
 	"accounts.sso.callbackElsewhere": "Orri hau beste helbide batean dago. Bere itzulera-helbidea hau da:",
 	"accounts.sso.callbackUse": "Erabili helbide hau",
 	"accounts.sso.callbackKeep": "Mantendu gordetakoa",

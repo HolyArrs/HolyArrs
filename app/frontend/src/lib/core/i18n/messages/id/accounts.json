@@ -151,6 +151,7 @@
 	"accounts.sso.publicClient": "Client publik (tanpa secret; penyedia diatur untuk itu)",
 	"accounts.sso.callbackAddress": "Alamat callback",
 	"accounts.sso.callbackHint": "Daftarkan alamat persis ini di penyedia.",
+	"accounts.sso.callbackFromEnv": "Diatur oleh HOLYARRS_OIDC_REDIRECT_URL. Daftarkan di penyedia; ubah di sana lalu mulai ulang.",
 	"accounts.sso.callbackElsewhere": "Halaman ini berada di alamat lain. Callback-nya:",
 	"accounts.sso.callbackUse": "Gunakan alamat ini",
 	"accounts.sso.callbackKeep": "Pertahankan yang tersimpan",

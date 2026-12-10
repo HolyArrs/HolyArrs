@@ -151,6 +151,7 @@
 	"accounts.sso.publicClient": "Public client (సీక్రెట్ లేదు; ప్రొవైడర్ దానికి సెట్ అయి ఉంది)",
 	"accounts.sso.callbackAddress": "కాల్‌బ్యాక్ చిరునామా",
 	"accounts.sso.callbackHint": "ఇదే చిరునామాను ప్రొవైడర్ వద్ద నమోదు చేయండి.",
+	"accounts.sso.callbackFromEnv": "HOLYARRS_OIDC_REDIRECT_URL ద్వారా సెట్ చేయబడింది. దీన్ని ప్రొవైడర్ వద్ద నమోదు చేయండి; మార్చడానికి అక్కడ మార్చి రీస్టార్ట్ చేయండి.",
 	"accounts.sso.callbackElsewhere": "ఈ పేజీ వేరే చిరునామాలో ఉంది. దాని కాల్‌బ్యాక్:",
 	"accounts.sso.callbackUse": "ఈ చిరునామా వాడండి",
 	"accounts.sso.callbackKeep": "సేవ్ చేసినదే ఉంచు",
