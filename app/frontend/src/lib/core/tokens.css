@@ -277,8 +277,8 @@
 :root[data-border] { --theme-edge: 0 0 0 var(--border-w) var(--line-strong); }
 :root[data-shadow='hard'] { --theme-drop: 4px 4px 0 var(--text); }
 :root[data-glow] :is(h1, h2) { text-shadow: 0 0 18px color-mix(in srgb, var(--accent) 45%, transparent); }
-/* Page titles only (h1): case and tracking from the theme; the title font comes through --t-large-title and --t-title1. */
-:root[data-title-case] h1 { text-transform: var(--title-case); letter-spacing: var(--title-tracking); }
+/* Page titles only (h1, and .page-title for a title that is not the h1, like the Home greeting): case and tracking from the theme; the title font comes through --t-large-title and --t-title1. */
+:root[data-title-case] :is(h1, .page-title) { text-transform: var(--title-case); letter-spacing: var(--title-tracking); }
 /* Backdrop pattern behind every page, fixed so it never scrolls with text. */
 :root[data-pattern='grid'] body { background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 32px 32px; background-attachment: fixed; }
 :root[data-pattern='dots'] body { background-image: radial-gradient(var(--line-strong) 1px, transparent 1.5px); background-size: 20px 20px; background-attachment: fixed; }

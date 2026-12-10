@@ -363,7 +363,7 @@
 
 <div class="home">
 	<div class="top">
-		<p class="greet" data-testid="home-greeting">{greeting}</p>
+		<p class="greet page-title" data-testid="home-greeting">{greeting}</p>
 		<!-- The page's own heading, for screen readers and for the small title bar phones show once the greeting has scrolled away. -->
 		<PageHeader title={t('home.home')} />
 		<div class="top-row">
@@ -540,7 +540,7 @@
 
 	/* The tile is the flat Settings card: the panel colour and a hairline. */
 	.tile {
-		position: relative; isolation: isolate; min-width: 0; min-height: 0; display: flex; flex-direction: column; padding: 16px 18px; border: 0; border-radius: 20px; overflow: hidden;
+		position: relative; isolation: isolate; min-width: 0; min-height: 0; display: flex; flex-direction: column; padding: 16px 18px; border: 0; border-radius: calc(20px * var(--radius-scale)); overflow: hidden;
 		color: var(--text); text-align: start; font: inherit; background: linear-gradient(180deg, var(--sheet-a), var(--sheet-b)); box-shadow: var(--edge), var(--drop);
 		transition: transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
 	}
@@ -580,7 +580,7 @@
 	@container home (max-width: 900px) {
 		.tile.tall { grid-row: span 1; }
 		.tile.fill { grid-column: span 2; }
-		.tile { padding: 12px 14px; border-radius: 18px; }
+		.tile { padding: 12px 14px; border-radius: calc(18px * var(--radius-scale)); }
 		.pill { top: 10px; inset-inline-start: 10px; }
 		.pic .nm { font-size: 18px; }
 		.pic.big .nm { font-size: 26px; }
@@ -613,7 +613,7 @@
 	.up-more { position: relative; margin-inline-start: auto; display: inline-flex; align-items: center; gap: 2px; min-height: 32px; color: var(--accent-text); font: var(--t-subhead); font-weight: 600; border-radius: 8px; }
 	.up-more::after { content: ''; position: absolute; inset: -6px 0; }
 	.up-more:hover { text-decoration: underline; text-underline-offset: 3px; }
-	.up-list { list-style: none; margin: 0; padding: 6px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 6px; border-radius: 20px; background: linear-gradient(180deg, var(--sheet-a), var(--sheet-b)); box-shadow: var(--edge), var(--drop); }
+	.up-list { list-style: none; margin: 0; padding: 6px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 6px; border-radius: calc(20px * var(--radius-scale)); background: linear-gradient(180deg, var(--sheet-a), var(--sheet-b)); box-shadow: var(--edge), var(--drop); }
 	.up-list li { min-width: 0; }
 	.up-list li:nth-child(n + 3) { box-shadow: inset 0 1px 0 var(--line); }
 	/* An odd last line takes the whole width, so the sheet has no empty half. */
@@ -629,14 +629,14 @@
 	.up-when { flex: none; font: 600 12px / 1.2 var(--font-ui); color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 	.up-when.now { color: var(--accent-text); }
 	@container home (max-width: 700px) {
-		.up-list { grid-template-columns: minmax(0, 1fr); border-radius: 18px; }
+		.up-list { grid-template-columns: minmax(0, 1fr); border-radius: calc(18px * var(--radius-scale)); }
 		.up-list li:nth-child(n + 2) { box-shadow: inset 0 1px 0 var(--line); }
 		.up-list li:nth-child(n + 5) { display: none; }
 		.up-th { width: 60px; }
 }
 
 	/* The Welcome card and the first-ask prompt are the same sheet as the tiles. Before setup the card is compact: a head line, the bar and the steps side by side. */
-	.setup { display: flex; flex-direction: column; gap: 12px; padding: clamp(16px, 2.4vw, 22px); border-radius: 20px; background: linear-gradient(180deg, var(--sheet-a), var(--sheet-b)); box-shadow: var(--edge), var(--drop); }
+	.setup { display: flex; flex-direction: column; gap: 12px; padding: clamp(16px, 2.4vw, 22px); border-radius: calc(20px * var(--radius-scale)); background: linear-gradient(180deg, var(--sheet-a), var(--sheet-b)); box-shadow: var(--edge), var(--drop); }
 	.setup-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; }
 	.setup-title { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 	.kicker { color: var(--text-muted); font: var(--t-subhead); font-variant-numeric: tabular-nums; }
@@ -661,7 +661,7 @@
 		.welcome-acts :global(a) { flex: 1 0 auto; white-space: nowrap; }
 	}
 
-	.prompt { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: clamp(18px, 3vw, 28px); border-radius: 20px; background: linear-gradient(180deg, var(--sheet-a), var(--sheet-b)); box-shadow: var(--edge), var(--drop); }
+	.prompt { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: clamp(18px, 3vw, 28px); border-radius: calc(20px * var(--radius-scale)); background: linear-gradient(180deg, var(--sheet-a), var(--sheet-b)); box-shadow: var(--edge), var(--drop); }
 	.prompt h2 { font: var(--t-title2); letter-spacing: var(--t-title2-track); }
 	.prompt p { color: var(--text-muted); max-width: 56ch; margin-top: 4px; }
 

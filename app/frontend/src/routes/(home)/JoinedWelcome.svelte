@@ -68,7 +68,7 @@
 </section>
 
 <style>
-	.joined { display: flex; flex-direction: column; gap: 14px; padding: clamp(16px, 2.4vw, 22px); border-radius: 20px; background: linear-gradient(180deg, var(--sheet-a), var(--sheet-b)); box-shadow: var(--edge), var(--drop); }
+	.joined { display: flex; flex-direction: column; gap: 14px; padding: clamp(16px, 2.4vw, 22px); border-radius: calc(20px * var(--radius-scale)); background: linear-gradient(180deg, var(--sheet-a), var(--sheet-b)); box-shadow: var(--edge), var(--drop); }
 	h2 { font: var(--t-title2); letter-spacing: var(--t-title2-track); overflow-wrap: anywhere; }
 	ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; }
 	li { display: flex; align-items: flex-start; gap: 10px; min-width: 0; font: var(--t-subhead); color: var(--text); }

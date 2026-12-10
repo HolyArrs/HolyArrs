@@ -57,6 +57,11 @@ test('Retro has Anton titles and hard shadows; HolyArrs puts every value back', 
 	await own.goto('/');
 	expect(await own.locator('h1').first().evaluate((h) => getComputedStyle(h).fontFamily)).toContain('Anton');
 	expect(await own.getByRole('button').first().evaluate((b) => getComputedStyle(b).fontFamily)).not.toContain('Anton');
+	// Retro's uppercase is for page titles only (the greeting is Home's visible title); Retro's square corners reach the Home cards.
+	expect(await own.getByTestId('home-greeting').evaluate((g) => getComputedStyle(g).textTransform)).toBe('uppercase');
+	expect(await own.getByRole('button').first().evaluate((b) => getComputedStyle(b).textTransform)).toBe('none');
+	const card = own.locator('[data-testid=home-welcome], .tile').first();
+	if (await card.count()) expect(await card.evaluate((c) => getComputedStyle(c).borderTopLeftRadius)).not.toBe('20px');
 	await own.goto('/settings/appearance');
 	await own.getByRole('radiogroup', { name: 'Built in' }).getByRole('radio', { name: /HolyArrs/ }).click();
 	await expect(own.locator('html')).not.toHaveAttribute('data-shadow', /./);

@@ -287,6 +287,9 @@ func TestSigninThemeAndCustomCSS(t *testing.T) {
 	if resp, out := own.do(t, f, "PUT", "/api/v1/settings/theme/css", `{"css":"  .ui-sidebar { outline: 1px solid red }  "}`); resp.StatusCode != 200 || !strings.Contains(out, `"css":".ui-sidebar { outline: 1px solid red }"`) {
 		t.Fatalf("owner sets custom CSS: %d %s", resp.StatusCode, out)
 	}
+	if resp, out := own.do(t, f, "GET", "/api/v1/settings/theme/css", ""); resp.StatusCode != 200 || !strings.Contains(out, ".ui-sidebar") {
+		t.Fatalf("owner reads custom CSS: %d %s", resp.StatusCode, out)
+	}
 	resp, css := call(t, anon, "GET", f.srv.URL+"/api/v1/public/custom.css", "", nil)
 	if resp.StatusCode != 200 || resp.Header.Get("Content-Type") != "text/css; charset=utf-8" || resp.Header.Get("X-Content-Type-Options") != "nosniff" || css != ".ui-sidebar { outline: 1px solid red }" {
 		t.Fatalf("stylesheet: %d %q %q", resp.StatusCode, resp.Header.Get("Content-Type"), css)
