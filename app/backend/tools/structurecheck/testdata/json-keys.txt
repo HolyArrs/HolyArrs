@@ -266,9 +266,11 @@ author_details
 authorization_endpoint
 auto_approved
 auto_browser
+auto_download
 auto_downloads
 auto_search
 auto_update_safe
+automatic
 autoplay_trailers
 availability
 available
@@ -429,6 +431,7 @@ collection_id
 collection_known
 colon
 color
+coming
 commandName
 comment
 complete
@@ -709,6 +712,7 @@ external_id
 external_ids
 externals
 extra
+extra_copies
 extra_folders
 extract
 extras
@@ -816,6 +820,8 @@ fps
 free_bytes
 free_space
 free_space_on_disk
+freeleech
+freeleech_only
 french_versions
 fresh
 from
@@ -870,6 +876,7 @@ group
 group_by_genre
 group_by_letter
 group_count
+group_id
 group_roles
 grouped
 groups
@@ -878,6 +885,7 @@ guess
 guid
 h
 hand_search
+hands_off
 hasFile
 has_4k
 has_account
@@ -970,6 +978,7 @@ import_size_floors
 imports
 inCinemas
 in_library
+in_the_way
 in_use
 inactive_minutes
 inactive_seeding_time_limit
@@ -1030,6 +1039,7 @@ k
 kbpersec
 kdf
 keep
+keep_complete
 keep_edition
 keep_specials
 keep_up_to_date
@@ -1257,6 +1267,7 @@ min_free_space
 min_from
 min_password_length
 min_points
+min_rating
 min_s
 min_score
 min_seeders
@@ -1531,6 +1542,7 @@ parent_title
 parent_tmdb_id
 parsed
 parsed_name
+parsed_title
 parsed_year
 part
 part_fingerprint
@@ -1579,6 +1591,7 @@ physical
 physicalRelease
 physical_date
 pic_missed
+pick
 pick_many
 pick_rule_ids
 pick_rules
@@ -1734,6 +1747,7 @@ recommendations
 recording
 recording_id
 recordings
+redirect_from_env
 redirect_uris
 redirect_url
 redirect_urls
@@ -1933,6 +1947,7 @@ selected
 selections
 sendUpdatesToClient
 sending
+sent_at
 seq_dl
 sequential
 serial
@@ -2025,6 +2040,7 @@ skip_free_space_check
 skip_linked
 skip_login_local_network
 skip_on_services
+skip_owned
 skip_wait_at_good_enough
 skipped
 slot
@@ -2063,6 +2079,7 @@ source_id
 source_name
 sources
 spacing
+spanish_versions
 spec
 special
 specials_folder
@@ -2322,6 +2339,7 @@ unknown
 unmarked
 unmatched
 unreachable
+unread
 unresolved
 unseen
 unset
@@ -2453,6 +2471,7 @@ window_seconds
 wins
 wish
 wishlist
+without
 won
 words
 world_rank
