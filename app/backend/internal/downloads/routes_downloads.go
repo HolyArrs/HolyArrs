@@ -453,7 +453,7 @@ func (a *Web) DownloadsView(w http.ResponseWriter, r *http.Request) {
 				}
 			}
 		}
-		row.Phase = phase(d, row.SlotState)
+		row.Phase = phase(d, ownSlotState(d, slots))
 		// The save folder on the host is for people who manage the Library.
 		if !manage {
 			row.Path = ""
