@@ -9,6 +9,7 @@ import (
 	"log"
 	"os"
 	"path/filepath"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -89,9 +90,6 @@ type ByHandItem struct {
 	// fromDownload is the download Review imports from: its file is read
 	// where the download is, and the import is linked to it.
 	fromDownload int64
-	// oneVideo says that download holds a single video, so its release
-	// name is the file's name too (movieName, episodeName).
-	oneVideo bool
 }
 
 // ByHandResult is the outcome of importing one by-hand item.
@@ -550,9 +548,9 @@ func (im *Importer) importOneByHand(ctx context.Context, db *sql.DB, ns mediafil
 	// says, as the automatic import does (#1841): the placed name and the
 	// recorded name are read the same way, so Pick Rules judge the name the
 	// file carries.
-	relName := ""
-	if it.fromDownload > 0 && item.Kind != "track" {
-		relName = grabbedReleaseName(ctx, db, it.fromDownload)
+	relName, oneVideo := "", false
+	if item.Kind != "track" {
+		relName, oneVideo = im.grabFor(ctx, db, src, it.fromDownload, sl.ID)
 	}
 	release := releaseStem(src)
 	var target string
@@ -563,14 +561,14 @@ func (im *Importer) importOneByHand(ctx context.Context, db *sql.DB, ns mediafil
 		}
 	case "movie":
 		folder = movieFolder(ns, ver, lf, ti.Name, year)
-		t := Target{TitleName: ti.Name, Year: year, IDs: ti.SourceIDs, Naming: &ns, Edition: ver.Edition, ReleaseName: relName, oneVideo: it.oneVideo}
+		t := Target{TitleName: ti.Name, Year: year, IDs: ti.SourceIDs, Naming: &ns, Edition: ver.Edition, ReleaseName: relName, oneVideo: oneVideo}
 		target = filepath.Join(lf.Path, folder, t.fileName(p, src))
 		release, p = t.movieName(src, p)
 	default:
 		folder = showFolder(ns, ver.FolderName, ti.Name, year, ti.SourceIDs)
 		showNaming := ns.ForShow(ti)
 		t := ShowTarget{LibraryPath: lf.Path, FolderName: folder, Show: mediafiles.TitleRef{ID: ti.ID, Name: ti.Name, Year: year, Kind: "show"}, IDs: ti.SourceIDs, Order: mediafiles.OrderAired, Naming: &showNaming,
-			ByOrder: ti.EpisodeGroupID != nil && *ti.EpisodeGroupID != "", ReleaseName: relName, oneVideo: it.oneVideo}
+			ByOrder: ti.EpisodeGroupID != nil && *ti.EpisodeGroupID != "", ReleaseName: relName, oneVideo: oneVideo}
 		if ti.EpisodeOrder != nil && *ti.EpisodeOrder != "" {
 			t.Order = *ti.EpisodeOrder
 		}
@@ -824,10 +822,46 @@ func (im *Importer) recordByHand(ctx context.Context, r *ByHandResult, src, targ
 	return nil
 }
 
-// grabbedReleaseName is the name of the release a download was grabbed as,
-// or "" when the download has no release (one added outside HolyArrs).
-func grabbedReleaseName(ctx context.Context, db *sql.DB, download int64) string {
-	name := ""
-	_ = db.QueryRowContext(ctx, "SELECT r.name FROM downloads d JOIN releases r ON r.id = d.release_id WHERE d.id = ?", download).Scan(&name)
-	return name
+// grabFor gives the name of the release that the download src comes from
+// was grabbed as, and whether that download holds a single video. The
+// download is the one Review or a replace names, or else the finished
+// download HolyArrs sent whose own folder holds src (Import files by hand
+// on a download). Only a download grabbed for this slot counts: a file
+// taken from one movie's download into another keeps its own name.
+func (im *Importer) grabFor(ctx context.Context, db *sql.DB, src string, downloadID, slotID int64) (string, bool) {
+	var ds []domain.Download
+	if downloadID > 0 {
+		var d domain.Download
+		if database.Get(ctx, db, "downloads", downloadID, &d) == nil {
+			ds = append(ds, d)
+		}
+	} else {
+		ds, _ = database.Select[domain.Download](ctx, db, "downloads", "state IN ('finished', 'seeding') AND release_id IS NOT NULL")
+	}
+	for _, d := range ds {
+		if d.ReleaseID == nil || !slices.Contains(d.SlotIDs, slotID) {
+			continue
+		}
+		var dr domain.Downloader
+		if database.Get(ctx, db, "downloaders", d.DownloaderID, &dr) != nil {
+			continue
+		}
+		if downloadID == 0 {
+			p := im.downloadContent(d, dr)
+			if p == "" || (filepath.Clean(p) != src && !under(p, src)) {
+				continue
+			}
+		}
+		name := ""
+		if db.QueryRowContext(ctx, "SELECT name FROM releases WHERE id = ?", *d.ReleaseID).Scan(&name) != nil || name == "" {
+			return "", false
+		}
+		one := false
+		if root, ok := domain.MapPath(d.SavePath, dr.PathMap); ok {
+			cands, _ := candidates(root, d.FilesSeen)
+			one = videoFiles(cands) == 1
+		}
+		return name, one
+	}
+	return "", false
 }
