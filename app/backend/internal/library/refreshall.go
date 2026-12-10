@@ -558,15 +558,77 @@ func calendarAlbums(ctx context.Context, db Reader, from, to time.Time) ([]Calen
 	if err != nil {
 		return nil, err
 	}
+	if len(parts) == 0 {
+		return []CalendarEntry{}, nil
+	}
+	var titleIDs, partIDs []any
+	seenTitle := map[int64]bool{}
+	needNth := false
+	for _, p := range parts {
+		partIDs = append(partIDs, p.ID)
+		if !seenTitle[p.TitleID] {
+			seenTitle[p.TitleID] = true
+			titleIDs = append(titleIDs, p.TitleID)
+		}
+		if len(p.SecondaryTypes) == 0 {
+			needNth = true
+		}
+	}
 	artists := map[int64]mediafiles.Title{}
+	ts, err := database.Select[mediafiles.Title](ctx, db, "titles", "id IN ("+marks(len(titleIDs))+")", titleIDs...)
+	if err != nil {
+		return nil, err
+	}
+	for _, t := range ts {
+		artists[t.ID] = t
+	}
+	type albumStats struct {
+		tracks, have int
+		ms           int64
+	}
+	stats := map[int64]albumStats{}
+	sRows, err := db.QueryContext(ctx, `SELECT i.part_id, count(*), count(s.file_id), coalesce(sum(i.length_ms), 0)
+		FROM items i LEFT JOIN slots s ON s.item_id = i.id
+		AND s.version_id = (SELECT id FROM versions WHERE title_id = i.title_id AND is_main = 1)
+		WHERE i.part_id IN (`+marks(len(partIDs))+`) AND i.kind = 'track' AND i.dropped_at IS NULL
+		GROUP BY i.part_id`, partIDs...)
+	if err == nil {
+		for sRows.Next() {
+			var pid int64
+			var st albumStats
+			if err := sRows.Scan(&pid, &st.tracks, &st.have, &st.ms); err == nil {
+				stats[pid] = st
+			}
+		}
+		_ = sRows.Close()
+	}
+	type plainPart struct {
+		id          int64
+		titleID     int64
+		releaseType string
+		releaseDate string
+	}
+	var plainByTitle map[int64][]plainPart
+	if needNth {
+		plainByTitle = map[int64][]plainPart{}
+		pRows, err := db.QueryContext(ctx, `SELECT id, title_id, coalesce(release_type, ''), release_date FROM parts
+			WHERE title_id IN (`+marks(len(titleIDs))+`) AND kind = 'album' AND dropped_at IS NULL
+			AND coalesce(secondary_types, '[]') = '[]' AND release_date IS NOT NULL`, titleIDs...)
+		if err == nil {
+			for pRows.Next() {
+				var pp plainPart
+				if err := pRows.Scan(&pp.id, &pp.titleID, &pp.releaseType, &pp.releaseDate); err == nil {
+					plainByTitle[pp.titleID] = append(plainByTitle[pp.titleID], pp)
+				}
+			}
+			_ = pRows.Close()
+		}
+	}
 	out := []CalendarEntry{}
 	for _, p := range parts {
-		t, seen := artists[p.TitleID]
-		if !seen {
-			if err := database.Get(ctx, db, "titles", p.TitleID, &t); err != nil {
-				return nil, err
-			}
-			artists[p.TitleID] = t
+		t, ok := artists[p.TitleID]
+		if !ok {
+			return nil, database.ErrNotFound
 		}
 		e := CalendarEntry{TitleID: t.ID, Name: t.Name, Kind: "album", Date: p.ReleaseDate.UTC(), PartID: p.ID, Album: p.Name, KeepUpToDate: p.KeepUpToDate && t.KeepUpToDate,
 			Poster: posterOf(t), Backdrop: t.Backdrop}
@@ -575,18 +637,24 @@ func calendarAlbums(ctx context.Context, db Reader, from, to time.Time) ([]Calen
 		}
 		y := p.ReleaseDate.Year()
 		e.Year = &y
-		var ms int64
-		_ = db.QueryRowContext(ctx, `SELECT count(*), count(s.file_id), coalesce(sum(i.length_ms), 0) FROM items i LEFT JOIN slots s ON s.item_id = i.id
-			AND s.version_id = (SELECT id FROM versions WHERE title_id = i.title_id AND is_main = 1)
-			WHERE i.part_id = ? AND i.kind = 'track' AND i.dropped_at IS NULL`, p.ID).Scan(&e.Tracks, &e.Have, &ms)
-		e.LengthMin = int((ms + 30000) / 60000)
+		st := stats[p.ID]
+		e.Tracks, e.Have, e.LengthMin = st.tracks, st.have, int((st.ms+30000)/60000)
 		e.ArtistMBID = strings.ToLower(t.SourceIDs["musicbrainz"])
 		// Its place among the artist's releases of the same kind, by day
 		// (a plain album, EP or single; live, compilation and the like are not counted).
 		if len(p.SecondaryTypes) == 0 {
-			_ = db.QueryRowContext(ctx, `SELECT 1 + count(*) FROM parts WHERE title_id = ? AND kind = 'album' AND dropped_at IS NULL
-				AND coalesce(release_type, '') = coalesce(?, '') AND coalesce(secondary_types, '[]') = '[]'
-				AND release_date IS NOT NULL AND release_date < ? AND id != ?`, p.TitleID, p.ReleaseType, database.FormatTime(*p.ReleaseDate), p.ID).Scan(&e.Nth)
+			rt := ""
+			if p.ReleaseType != nil {
+				rt = *p.ReleaseType
+			}
+			rd := database.FormatTime(*p.ReleaseDate)
+			nth := 1
+			for _, pp := range plainByTitle[p.TitleID] {
+				if pp.id != p.ID && pp.releaseType == rt && pp.releaseDate < rd {
+					nth++
+				}
+			}
+			e.Nth = nth
 		}
 		out = append(out, e)
 	}
