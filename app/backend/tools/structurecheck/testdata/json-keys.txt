@@ -985,6 +985,7 @@ inactive_minutes
 inactive_seeding_time_limit
 include
 included
+incoming
 incomplete
 index
 indexer
@@ -1866,6 +1867,7 @@ rules
 running
 runtime
 runtime_minutes
+runtime_seconds
 s
 sabnzbd
 salt

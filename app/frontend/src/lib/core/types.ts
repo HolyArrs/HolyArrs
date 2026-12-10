@@ -715,12 +715,7 @@ export interface EpisodeLine {
 	track?: boolean;
 }
 
-export interface DecisionCopy {
-	name?: string;
-	size?: number;
-	read?: ReleaseRead;
-	runtime?: number;
-}
+export type DecisionCopy = { name?: string; size?: number; read?: ReleaseRead; runtime?: number };
 
 export interface Decision {
 	slot_id: number;
