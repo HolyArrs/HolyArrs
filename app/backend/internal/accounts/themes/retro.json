@@ -1,0 +1,43 @@
+{
+	"format": 1,
+	"id": "retro",
+	"name": "Retro",
+	"author": "HolyArrs",
+	"version": "1",
+	"light": {
+		"bg": "#f3efe4",
+		"surface-1": "#fbf8f0",
+		"surface-2": "#ebe5d6",
+		"surface-3": "#e0d8c5",
+		"line": "rgb(20 16 10 / 22%)",
+		"line-strong": "rgb(20 16 10 / 60%)",
+		"text": "#14100a",
+		"text-muted": "#5a5246",
+		"text-faint": "#7a7162",
+		"accent": "#d62b1f",
+		"accent-text": "#b8231a",
+		"ok": "#1f7a35",
+		"wait": "#9a4a00",
+		"fail": "#b3000f",
+		"info": "#0060c0",
+		"scrim": "rgb(20 16 10 / 45%)"
+	},
+	"type": {
+		"display": "anton",
+		"ui": "geist",
+		"weight": 400,
+		"uppercase": true,
+		"tracking": 0.08
+	},
+	"shape": {
+		"radius": 2,
+		"border": 2,
+		"shadow": "hard"
+	},
+	"effects": {
+		"glass": false,
+		"glow": false,
+		"pattern": "none",
+		"motion": "normal"
+	}
+}

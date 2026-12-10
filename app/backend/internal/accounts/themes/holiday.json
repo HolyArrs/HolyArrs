@@ -1,0 +1,43 @@
+{
+	"format": 1,
+	"id": "holiday",
+	"name": "Holiday",
+	"author": "HolyArrs",
+	"version": "1",
+	"dark": {
+		"bg": "#0c1a12",
+		"surface-1": "#13261b",
+		"surface-2": "#1a3123",
+		"surface-3": "#24402f",
+		"line": "rgb(232 196 104 / 16%)",
+		"line-strong": "rgb(232 196 104 / 32%)",
+		"text": "#fbf4e6",
+		"text-muted": "#c2bba6",
+		"text-faint": "#959a86",
+		"accent": "#e23b3b",
+		"accent-text": "#ff6b5e",
+		"ok": "#4fd17e",
+		"wait": "#e8c468",
+		"fail": "#ff7a6b",
+		"info": "#6cb8ff",
+		"scrim": "rgb(0 0 0 / 60%)"
+	},
+	"type": {
+		"display": "geist",
+		"ui": "geist",
+		"weight": 700,
+		"uppercase": false,
+		"tracking": 0
+	},
+	"shape": {
+		"radius": 12,
+		"border": 1,
+		"shadow": "soft"
+	},
+	"effects": {
+		"glass": false,
+		"glow": true,
+		"pattern": "none",
+		"motion": "normal"
+	}
+}

@@ -1,0 +1,43 @@
+{
+	"format": 1,
+	"id": "oled-black",
+	"name": "OLED Black",
+	"author": "HolyArrs",
+	"version": "1",
+	"dark": {
+		"bg": "#000000",
+		"surface-1": "#0a0a0a",
+		"surface-2": "#141414",
+		"surface-3": "#1f1f1f",
+		"line": "rgb(255 255 255 / 10%)",
+		"line-strong": "rgb(255 255 255 / 20%)",
+		"text": "#f5f5f7",
+		"text-muted": "#a1a1a6",
+		"text-faint": "#7c7c80",
+		"accent": "#ff453a",
+		"accent-text": "#ff453a",
+		"ok": "#30d158",
+		"wait": "#ffb340",
+		"fail": "#ff6961",
+		"info": "#409cff",
+		"scrim": "rgb(0 0 0 / 70%)"
+	},
+	"type": {
+		"display": "geist",
+		"ui": "geist",
+		"weight": 700,
+		"uppercase": false,
+		"tracking": 0
+	},
+	"shape": {
+		"radius": 12,
+		"border": 1,
+		"shadow": "soft"
+	},
+	"effects": {
+		"glass": false,
+		"glow": false,
+		"pattern": "none",
+		"motion": "normal"
+	}
+}

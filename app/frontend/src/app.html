@@ -125,23 +125,42 @@
 			})();
 		</script>
 		<script>
-			// Theme (lib/accounts/theme.svelte.ts) before the first paint. A theme id
-			// names a mode; only the built-in light and dark exist today. The phone's
-			// top bar takes the theme's bg (tokens.css --bg).
+			// Theme (lib/accounts/theme.svelte.ts) before the first paint. holyarrs-theme-v2 keeps the
+			// picked theme as ready CSS values per mode; the older holyarrs-theme kept only light or dark.
+			// The phone's top bar takes the theme's bg (tokens.css --bg).
 			(function () {
 				var themes = { light: { mode: 'light', bg: '#ffffff' }, dark: { mode: 'dark', bg: '#0b0b0c' } };
-				var apply = function (id) {
-					var th = themes[id] || themes[matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'];
-					document.documentElement.dataset.theme = th.mode;
+				var sys = function () { return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; };
+				var apply = function (id, v2) {
+					var th = themes[id] || themes[sys()];
+					var root = document.documentElement, bg = th.bg;
+					if (v2 && v2.vars) {
+						var mode = v2.mode === 'light' || v2.mode === 'dark' ? v2.mode : sys();
+						if (!v2.vars[mode]) mode = v2.vars.light ? 'light' : 'dark';
+						var vars = v2.vars[mode] || {};
+						th = themes[mode];
+						bg = th.bg;
+						for (var k in vars) {
+							// Only custom properties with plain values: a theme never brings code or addresses.
+							if (/^--[a-z0-9-]+$/.test(k) && typeof vars[k] === 'string' && !/url\(|expression|[;{}<>]/i.test(vars[k])) root.style.setProperty(k, vars[k]);
+						}
+						if (/^#[0-9a-f]{6}$/i.test(vars['--bg'] || '')) bg = vars['--bg'];
+						var f = v2.flags || {};
+						for (var n in f) if (/^(glass|glow|pattern|themeMotion|colourBlind)$/.test(n)) root.dataset[n] = String(f[n]).slice(0, 12);
+					}
+					root.dataset.theme = th.mode;
 					var meta = document.querySelector('meta[name=theme-color]');
-					if (meta) meta.setAttribute('content', th.bg);
+					if (meta) meta.setAttribute('content', bg);
 				};
 				try {
 					var requested = new URLSearchParams(location.search).get('theme');
 					var t = requested === 'light' || requested === 'dark' ? requested : localStorage.getItem('holyarrs-theme');
 					if (requested === 'light' || requested === 'dark') localStorage.setItem('holyarrs-theme', t);
 					if (requested === 'system') localStorage.removeItem('holyarrs-theme');
-					apply(t === 'light' || t === 'dark' ? t : '');
+					var v2 = null;
+					try { v2 = JSON.parse(localStorage.getItem('holyarrs-theme-v2') || 'null'); } catch (e) {}
+					if (v2 && requested) v2.mode = requested === 'light' || requested === 'dark' ? requested : 'system';
+					apply(t === 'light' || t === 'dark' ? t : '', v2 && typeof v2 === 'object' ? v2 : null);
 				} catch (e) {}
 			})();
 			// Reduce motion switch (lib/core/motion-pref.svelte.ts): still from the first frame.

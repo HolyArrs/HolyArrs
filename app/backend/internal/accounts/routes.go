@@ -31,6 +31,7 @@ func (a *Auth) Routes(m *http.ServeMux) {
 	a.userRoutes(m)
 	a.avatarRoutes(m)
 	a.profileRoutes(m)
+	a.themeRoutes(m)
 	a.pluginLinkRoutes(m)
 	a.savedViewRoutes(m)
 	a.sessionRoutes(m)

@@ -25808,6 +25808,281 @@
         "x-holyarrs-scope": "write"
       }
     },
+    "/api/v1/my/theme": {
+      "get": {
+        "description": "My theme pick (or the server default when I have none), the server default, and my own theme file when the pick is one of mine.",
+        "operationId": "getMyTheme",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "My pick."
+          }
+        },
+        "summary": "Get my theme",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "read"
+      },
+      "put": {
+        "description": "Saves my theme pick: a built-in theme id or one of my own themes (mine), light, dark or system, an optional accent colour and colour-blind status colours.",
+        "operationId": "putMyTheme",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "accent": {
+                    "example": "#e5352b",
+                    "type": "string"
+                  },
+                  "colour_blind": {
+                    "type": "boolean"
+                  },
+                  "id": {
+                    "example": "holiday",
+                    "type": "string"
+                  },
+                  "mine": {
+                    "type": "integer"
+                  },
+                  "mode": {
+                    "enum": [
+                      "light",
+                      "dark",
+                      "system"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Saved."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unknown theme, mode or accent."
+          }
+        },
+        "summary": "Set my theme",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "write"
+      }
+    },
+    "/api/v1/my/themes": {
+      "get": {
+        "description": "The themes I made or imported, newest change first, and how many I may keep.",
+        "operationId": "listMyThemes",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "My themes."
+          }
+        },
+        "summary": "List my themes",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "read"
+      },
+      "post": {
+        "description": "Checks and keeps a theme file. Unknown keys are dropped, colours parsed, numbers clamped, and text nudged until it reads at 4.5:1; nudged lists what changed.",
+        "operationId": "addMyTheme",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "description": "A theme file (format 1): id, name, author, version, light and/or dark palettes, type, shape, effects. Up to 8 KB.",
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Kept."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not a theme file."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Already at the most themes one person may keep."
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Over 8 KB."
+          }
+        },
+        "summary": "Add a theme",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "write"
+      }
+    },
+    "/api/v1/my/themes/{id}": {
+      "delete": {
+        "description": "Deletes one of my themes. A pick that used it falls back to the server default.",
+        "operationId": "deleteMyTheme",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Deleted."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not one of my themes."
+          }
+        },
+        "summary": "Delete a theme",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "write"
+      },
+      "put": {
+        "description": "Replaces one of my themes with a checked theme file.",
+        "operationId": "putMyThemeFile",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "description": "A theme file (format 1): id, name, author, version, light and/or dark palettes, type, shape, effects. Up to 8 KB.",
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Saved."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not a theme file."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not one of my themes."
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Over 8 KB."
+          }
+        },
+        "summary": "Change a theme",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "write"
+      }
+    },
     "/api/v1/my/trakt": {
       "delete": {
         "description": "My Trakt watched marks go at the next watch history read.",
@@ -32659,6 +32934,92 @@
         "x-holyarrs-part": "subtitles",
         "x-holyarrs-permission": "settings",
         "x-holyarrs-scope": "write"
+      }
+    },
+    "/api/v1/settings/theme": {
+      "get": {
+        "description": "The theme new people and the sign-in page get.",
+        "operationId": "getDefaultTheme",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The default pick."
+          }
+        },
+        "summary": "Get the default theme",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "users",
+        "x-holyarrs-scope": "admin"
+      },
+      "put": {
+        "description": "Sets the theme new people and the sign-in page get: built-in themes only.",
+        "operationId": "putDefaultTheme",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "accent": {
+                    "example": "#e5352b",
+                    "type": "string"
+                  },
+                  "colour_blind": {
+                    "type": "boolean"
+                  },
+                  "id": {
+                    "example": "holiday",
+                    "type": "string"
+                  },
+                  "mine": {
+                    "type": "integer"
+                  },
+                  "mode": {
+                    "enum": [
+                      "light",
+                      "dark",
+                      "system"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Saved."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unknown theme, mode or accent."
+          }
+        },
+        "summary": "Set the default theme",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "users",
+        "x-holyarrs-scope": "admin"
       }
     },
     "/api/v1/settings/title-defaults": {

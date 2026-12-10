@@ -1,0 +1,30 @@
+{
+	"format": 1,
+	"maxBytes": 8192,
+	"idPattern": "^[a-z0-9][a-z0-9-]{0,39}$",
+	"nameMax": 40,
+	"authorMax": 40,
+	"versionMax": 16,
+	"palette": ["bg", "surface-1", "surface-2", "surface-3", "line", "line-strong", "text", "text-muted", "text-faint", "accent", "accent-text", "ok", "wait", "fail", "info", "scrim"],
+	"mustRead": ["text", "text-muted", "accent-text"],
+	"readOn": ["bg", "surface-1"],
+	"minContrast": 4.5,
+	"type": {
+		"display": ["geist", "anton", "system"],
+		"ui": ["geist", "system"],
+		"weight": [400, 900, 700],
+		"uppercase": false,
+		"tracking": [-0.05, 0.2, 0]
+	},
+	"shape": {
+		"radius": [0, 24, 12],
+		"border": [1, 2, 1],
+		"shadow": ["soft", "none", "hard"]
+	},
+	"effects": {
+		"glass": false,
+		"glow": false,
+		"pattern": ["none", "grid", "dots"],
+		"motion": ["normal", "calm", "lively"]
+	}
+}

@@ -1,0 +1,61 @@
+{
+	"format": 1,
+	"id": "holyarrs",
+	"name": "HolyArrs",
+	"author": "HolyArrs",
+	"version": "1",
+	"light": {
+		"bg": "#ffffff",
+		"surface-1": "#ffffff",
+		"surface-2": "#f2f2f4",
+		"surface-3": "#e9e9ec",
+		"line": "rgb(0 0 0 / 8%)",
+		"line-strong": "rgb(0 0 0 / 16%)",
+		"text": "#1d1d1f",
+		"text-muted": "#6e6e73",
+		"text-faint": "#8e8e93",
+		"accent": "#e5352b",
+		"accent-text": "#cf2c23",
+		"ok": "#248a3d",
+		"wait": "#b25000",
+		"fail": "#d70015",
+		"info": "#0071e3",
+		"scrim": "rgb(0 0 0 / 40%)"
+	},
+	"dark": {
+		"bg": "#0b0b0c",
+		"surface-1": "#161618",
+		"surface-2": "#1e1e21",
+		"surface-3": "#2a2a2e",
+		"line": "rgb(255 255 255 / 9%)",
+		"line-strong": "rgb(255 255 255 / 18%)",
+		"text": "#f5f5f7",
+		"text-muted": "#a1a1a6",
+		"text-faint": "#7c7c80",
+		"accent": "#ff453a",
+		"accent-text": "#ff453a",
+		"ok": "#30d158",
+		"wait": "#ffb340",
+		"fail": "#ff6961",
+		"info": "#409cff",
+		"scrim": "rgb(0 0 0 / 60%)"
+	},
+	"type": {
+		"display": "geist",
+		"ui": "geist",
+		"weight": 700,
+		"uppercase": false,
+		"tracking": 0
+	},
+	"shape": {
+		"radius": 12,
+		"border": 1,
+		"shadow": "soft"
+	},
+	"effects": {
+		"glass": false,
+		"glow": false,
+		"pattern": "none",
+		"motion": "normal"
+	}
+}
