@@ -30,14 +30,19 @@
 	let vNew = $state<VersionView['new_episodes']>('follow');
 	let vError = $state('');
 	let vBusy = $state(false);
+	// Get new seasons into another folder (#1620): a Version in another folder that wants only the episodes no copy holds yet, then a search for them.
+	let newSeasons = $state(false);
 
 	const showFolders = $derived(folders.filter((f) => f.kind === 'show'));
+	// New seasons go to a folder HolyArrs may write to, other than the ones the show's copies sit in.
+	const newSeasonFolders = $derived(showFolders.filter((f) => !f.look_only && !title.versions.some((v) => v.library_folder_id === f.id)));
 	// Main Version, or the first when none is flagged.
 	const lead = $derived((title.versions.find((v) => v.main) ?? title.versions[0])?.id);
 
 	// Suggests a second Version that does not clash with an existing label.
 	export async function openAdd() {
 		editing = null;
+		newSeasons = false;
 		vError = '';
 		try {
 			await choices();
@@ -55,8 +60,30 @@
 		dialog?.showModal();
 	}
 
+	export async function openNewSeasons() {
+		editing = null;
+		newSeasons = true;
+		vError = '';
+		try {
+			await choices();
+			const used = new Set(title.versions.map((v) => v.label.toLowerCase()));
+			const label = t('shows.versions.newSeasonsLabel');
+			vLabel = used.has(label.toLowerCase()) ? '' : label;
+			vRules = title.versions.find((v) => v.main)?.pick_rules_id ?? rules[0]?.id ?? 0;
+			vFolder = newSeasonFolders[0]?.id ?? 0;
+			vKeep = true;
+			vNew = 'want';
+			vAudio = '';
+			if (!vFolder) vError = t('shows.versions.newSeasonsNoFolder');
+		} catch (e) {
+			vError = message(e);
+		}
+		dialog?.showModal();
+	}
+
 	async function openEdit(v: VersionView) {
 		editing = v;
+		newSeasons = false;
 		vError = '';
 		vLabel = v.label;
 		vRules = v.pick_rules_id;
@@ -81,8 +108,17 @@
 				await api.put(`/titles/${title.id}/versions/${editing.id}`, { label, pick_rules_id: vRules, keep_up_to_date: vKeep, new_episodes: vNew, audio_languages: vAudio.split(/[,\s]+/).filter(Boolean) });
 				toasts.push(t('shows.versions.saved', { label }), 'ok');
 			} else {
-				await api.post(`/titles/${title.id}/versions`, { label, pick_rules_id: vRules, library_folder_id: vFolder, keep_up_to_date: vKeep, new_episodes: vNew, audio_languages: vAudio.split(/[,\s]+/).filter(Boolean) });
+				const v = await api.post<VersionView>(`/titles/${title.id}/versions`, { label, pick_rules_id: vRules, library_folder_id: vFolder, keep_up_to_date: vKeep, new_episodes: vNew, audio_languages: vAudio.split(/[,\s]+/).filter(Boolean), ...(newSeasons ? { skip_owned: true } : {}) });
 				all = true;
+				if (newSeasons) {
+					try {
+						await api.post(`/titles/${title.id}/search`, { version_id: v.id });
+						toasts.push(t('shows.versions.newSeasonsSearching', { name: title.name }), 'info');
+					} catch (err) {
+						// The Version is there and kept up to date; the nightly search finds the episodes if this one could not start.
+						toasts.push(t('discover.titleLibrary.couldntStartSearch'), 'fail', { body: message(err) });
+					}
+				}
 			}
 			dialog?.close();
 			await onchange();
@@ -121,6 +157,7 @@
 				<Button variant="plain" aria-expanded={all} aria-controls="show-versions-list" onclick={() => (all = !all)}>{all ? t('shows.versions.showLess') : t('shows.versions.seeAll', { count: title.versions.length })}</Button>
 			{/if}
 			{#if staff}
+				<Button onclick={openNewSeasons} data-testid="new-seasons-folder">{t('shows.versions.newSeasons')}</Button>
 				<Button icon="plus" onclick={openAdd}>{t('shows.versions.add')}</Button>
 			{/if}
 		</div>
@@ -152,8 +189,8 @@
 
 <dialog bind:this={dialog} aria-labelledby="show-version-title" class="modal">
 	<form onsubmit={save}>
-		<h2 id="show-version-title" class="h2">{editing ? t('shows.versions.changeTitle', { label: editing.label }) : t('shows.versions.addOf', { name: title.name })}</h2>
-		{#if !editing}<p class="small muted">{t('shows.versions.addIntro')}</p>{/if}
+		<h2 id="show-version-title" class="h2">{editing ? t('shows.versions.changeTitle', { label: editing.label }) : newSeasons ? t('shows.versions.newSeasons') : t('shows.versions.addOf', { name: title.name })}</h2>
+		{#if newSeasons}<p class="small muted">{t('shows.versions.newSeasonsIntro')}</p>{:else if !editing}<p class="small muted">{t('shows.versions.addIntro')}</p>{/if}
 		<div class="field" style="margin-top: var(--s-5)">
 			<label for="sv-label">{t('shows.versions.name')}</label>
 			<input id="sv-label" class="input" bind:value={vLabel} maxlength="40" required />
@@ -173,11 +210,12 @@
 			<div class="field">
 				<label for="sv-folder">{t('shows.versions.folderLabel')}</label>
 				<select id="sv-folder" class="input" bind:value={vFolder}>
-					{#each showFolders as f (f.id)}<option value={f.id}>{f.label || f.path} ({f.path})</option>{/each}
+					{#each newSeasons ? newSeasonFolders : showFolders as f (f.id)}<option value={f.id}>{f.label || f.path} ({f.path})</option>{/each}
 				</select>
 				<span class="hint">{t('shows.versions.folderHint')}</span>
 			</div>
 		{/if}
+		{#if !newSeasons}
 		<label class="checkline">
 			<input type="checkbox" bind:checked={vKeep} />
 			<span><b>{t('shows.versions.keep')}</b><br /><span class="hint">{t('shows.versions.keepHint')}</span></span>
@@ -191,10 +229,11 @@
 			</select>
 			<span class="hint">{t('shows.versions.newEpisodesHint')}</span>
 		</div>
+		{/if}
 		{#if vError}<p class="form-error" role="alert">{vError}</p>{/if}
 		<div class="row modal-actions">
 			<Button variant="plain" onclick={() => dialog?.close()}>{t('shows.versions.cancel')}</Button>
-			<Button variant="primary" type="submit" disabled={vBusy || !vLabel.trim()} busy={vBusy}>{editing ? t('shows.versions.save') : t('shows.versions.addButton')}</Button>
+			<Button variant="primary" type="submit" disabled={vBusy || !vLabel.trim() || (newSeasons && !vFolder)} busy={vBusy}>{editing ? t('shows.versions.save') : newSeasons ? t('shows.versions.newSeasonsGo') : t('shows.versions.addButton')}</Button>
 		</div>
 	</form>
 </dialog>

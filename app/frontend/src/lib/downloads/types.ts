@@ -37,7 +37,7 @@ export interface PickRulesBody {
 	/** By step; "*" is every step. */
 	size_limits: Record<string, PickRulesSize>;
 	protocol: { prefer: 'torrent' | 'usenet' | 'either'; wait_minutes_torrent: number; wait_minutes_usenet: number; skip_wait_at_good_enough: boolean; first?: boolean };
-	language: { wanted: string[]; original_ok: boolean; wait_days?: number; french_versions?: string[] };
+	language: { wanted: string[]; original_ok: boolean; wait_days?: number; french_versions?: string[]; spanish_versions?: string[] };
 	order: 'quality_then_points' | 'points_then_quality';
 	upgrade_min_points: number;
 	/** Counts a file below its step's smallest size as worth replacing. */
@@ -54,7 +54,7 @@ export interface OwnTrait {
 	id: number;
 	key: string;
 	name: string;
-	match: 'name' | 'group' | 'size';
+	match: 'name' | 'group' | 'size' | 'specs';
 	/** Plain words (any case) or /pattern/. */
 	terms: string[];
 	/** "trash" for a trait synced from TRaSH Guides, "import" for one brought from an old app, "arrapi" for one an app sent through the arr API: it tests specs, which only a sync or an import changes. */
@@ -64,10 +64,10 @@ export interface OwnTrait {
 	specs?: OwnSpec[];
 }
 
-/** One test of a synced trait. */
+/** One test (condition) of a trait: synced, imported or built by hand. */
 export interface OwnSpec {
 	name: string;
-	kind: 'name' | 'group' | 'source' | 'resolution';
+	kind: 'name' | 'group' | 'edition' | 'language' | 'source' | 'modifier' | 'resolution' | 'size' | 'release_type' | 'year';
 	value: string;
 	negate?: boolean;
 	required?: boolean;

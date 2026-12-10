@@ -1,0 +1,21 @@
+{
+	"setup.reconnect": "Дахин холбох",
+	"setup.testNow": "Одоо шалгах",
+	"setup.movies": "Кино",
+	"setup.tvShows": "ТВ цуврал",
+	"setup.music": "Хөгжим",
+	"setup.subtitles": "Хадмал",
+	"setup.fullPath": "Хавтасны бүтэн замыг ашиглана уу, жишээ нь {path}.",
+	"setup.folderUsed": "Энэ хавтас аль хэдийн ашиглагдаж байна, эсвэл ашиглагдаж буй хавтас дотор байна.",
+	"setup.folderMissing": "Тэр хавтас байхгүй. Замаа шалгана уу.",
+	"setup.addFolderOrOff": "Хавтас нэмэх, эсвэл Одоохондоо алгасах дарна уу.",
+	"setup.notAnswering": "HolyArrs хариу өгөхгүй байна. Түр хүлээгээд дахин оролдоно уу.",
+	"setup.addUserPasswordHint": "Хэрэглэгчийн нэр, нууц үгээ нэмнэ үү.",
+	"setup.folders": "Хавтаснууд",
+	"setup.downloader": "Татагч",
+	"setup.source": "Эх сурвалж",
+	"setup.alertsNeedKeyOne": "Мэдэгдэл: 1-д түлхүүр хэрэгтэй",
+	"setup.alertsNeedKey": "Мэдэгдэл: {n}-д түлхүүр хэрэгтэй",
+	"setup.folderNoAccess": "HolyArrs энэ хавтсыг нээж чадахгүй байна. Эрхүүдийг шалгана уу.",
+	"setup.folderCantUse": "HolyArrs энэ хавтсыг ашиглаж чадахгүй байна. Замаа шалгана уу."
+}

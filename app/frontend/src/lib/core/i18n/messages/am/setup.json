@@ -1,0 +1,21 @@
+{
+	"setup.reconnect": "እንደገና አገናኝ",
+	"setup.testNow": "አሁን ሞክር",
+	"setup.movies": "ፊልሞች",
+	"setup.tvShows": "የቲቪ ትዕይንቶች",
+	"setup.music": "ሙዚቃ",
+	"setup.subtitles": "ንዑስ ርዕሶች",
+	"setup.fullPath": "እንደ {path} ያለ ሙሉ የአቃፊ መንገድ ይጠቀሙ።",
+	"setup.folderUsed": "ይህ አቃፊ አስቀድሞ ጥቅም ላይ ውሏል፣ ወይም ጥቅም ላይ ባለ አቃፊ ውስጥ ነው።",
+	"setup.folderMissing": "ያ አቃፊ የለም። መንገዱን ያረጋግጡ።",
+	"setup.addFolderOrOff": "አቃፊ ያክሉ፣ ወይም ለአሁን ዝለልን ይጫኑ።",
+	"setup.notAnswering": "HolyArrs መልስ እየሰጠ አይደለም። ትንሽ ቆይተው እንደገና ይሞክሩ።",
+	"setup.addUserPasswordHint": "የተጠቃሚ ስሙን እና የይለፍ ቃሉን ያክሉ።",
+	"setup.folders": "አቃፊዎች",
+	"setup.downloader": "አውራጅ",
+	"setup.source": "ምንጭ",
+	"setup.alertsNeedKeyOne": "ማንቂያዎች፦ 1 ቁልፍ ያስፈልገዋል",
+	"setup.alertsNeedKey": "ማንቂያዎች፦ {n} ቁልፍ ያስፈልጋቸዋል",
+	"setup.folderNoAccess": "HolyArrs ይህን አቃፊ መክፈት አይችልም። ፈቃዶቹን ያረጋግጡ።",
+	"setup.folderCantUse": "HolyArrs ይህን አቃፊ መጠቀም አይችልም። መንገዱን ያረጋግጡ።"
+}

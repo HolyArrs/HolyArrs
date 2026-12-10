@@ -140,5 +140,10 @@
 	"settings.users.showFolder": "শো-এর ফোল্ডার",
 	"settings.users.musicFolder": "গানের ফোল্ডার",
 	"settings.users.sameAsSettings": "ডিফল্ট",
-	"settings.users.foldersHint": "এই ব্যক্তির অনুমোদিত অনুরোধ কোথায় রাখা হবে। তিনি এটি কখনো দেখেন না। ডিফল্ট রিকোয়েস্টের নিয়ম মেনে চলে।"
+	"settings.users.foldersHint": "এই ব্যক্তির অনুমোদিত অনুরোধ কোথায় রাখা হবে। তিনি এটি কখনো দেখেন না। ডিফল্ট রিকোয়েস্টের নিয়ম মেনে চলে।",
+	"settings.users.libraryAccess": "লাইব্রেরিতে প্রবেশ",
+	"settings.users.libraryAccessHint": "বন্ধ থাকলে এই ব্যক্তি এটি কখনও দেখেন না।",
+	"settings.users.accessMovies": "সিনেমা",
+	"settings.users.accessShows": "টিভি শো",
+	"settings.users.accessMusic": "সংগীত"
 }

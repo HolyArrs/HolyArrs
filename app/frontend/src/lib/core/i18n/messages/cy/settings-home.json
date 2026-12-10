@@ -1,0 +1,10 @@
+{
+	"settings.home.advanced": "Uwch",
+	"settings.home.page": "{group} · tudalen",
+	"settings.home.title": "Gosodiadau",
+	"settings.home.search": "Chwilio gosodiadau",
+	"settings.home.matching": "Gosodiadau cyfatebol",
+	"settings.home.noMatch": "Dim gosodiadau cyfatebol",
+	"settings.home.noMatchText": "Rhowch gynnig ar air arall, fel ffolder, allwedd neu gyfrinair.",
+	"settings.home.clear": "Clirio'r chwiliad"
+}

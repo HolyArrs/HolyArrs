@@ -40,6 +40,7 @@
 	"frame.feeds.updateLabel": "Actualización",
 	"frame.shell.closeSidebar": "Cerrar barra lateral",
 	"frame.tabs.main": "Principal",
+	"frame.tabs.quick": "Accesos rápidos",
 	"frame.tabs.attention": ", hay elementos que requieren atención",
 	"frame.sidebar.label": "Barra lateral",
 	"frame.sidebar.home": "Inicio de HolyArrs",
@@ -103,5 +104,6 @@
 	"frame.feeds.clearNow": "Quitar ahora",
 	"frame.feeds.cleared": "Quitada del gestor de descargas",
 	"frame.feeds.clearStill": "Aún sin quitar",
-	"frame.error.pageGone": "Esta página no existe. Puede que el enlace sea antiguo o esté mal escrito."
+	"frame.error.pageGone": "Esta página no existe. Puede que el enlace sea antiguo o esté mal escrito.",
+	"frame.layout.pluginPages": "Páginas de complementos"
 }

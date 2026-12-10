@@ -87,6 +87,7 @@
 	"sources.uses.feed": "רשימת החדשים",
 	"sources.uses.hand": "חיפוש ידני",
 	"sources.uses.none": "לא בשימוש",
+	"sources.uses.onlyIfEmpty": "רק כשהאחרים לא מוצאים כלום",
 	"sources.bridge.removeTitle": "להסיר את {name}?",
 	"sources.bridge.find": "חיפוש {name} ברשת שלי",
 	"sources.bridge.noneFound": "אף {name} לא ענה ברשת שלכם.",
@@ -102,5 +103,19 @@
 	"sources.bridge.brings.stays": "האינדקסרים שלכם נשארים מוגדרים ב-{name}.",
 	"sources.bridge.brings.had": "אינדקסרים שכבר כאן: {n}",
 	"sources.bridge.brings.hadFrom": "יובאו דרך {apps}",
-	"sources.bridge.brings.keyKept": "השאירו את המפתח ריק כדי להשתמש בזה שכבר יש להם."
+	"sources.bridge.brings.keyKept": "השאירו את המפתח ריק כדי להשתמש בזה שכבר יש להם.",
+	"sources.groups.title": "קבוצות במעקב",
+	"sources.groups.subtitle": "שחרורים חדשים מהקבוצות שאתה עוקב אחריהן, כפי שבדיקת הפיד קוראת אותם.",
+	"sources.groups.placeholder": "קבוצת שחרור, למשל FLUX",
+	"sources.groups.follow": "מעקב",
+	"sources.groups.auto": "הורדה אוטומטית",
+	"sources.groups.none": "אינך עוקב עדיין אחרי אף קבוצה.",
+	"sources.groups.emptyTitle": "אין שחרורים עדיין",
+	"sources.groups.emptyText": "שחרורים מהקבוצות שבמעקב יופיעו כאן מבדיקת הפיד הבאה. בדיקות פיד רצות כל 15 דקות.",
+	"sources.groups.seeders": "זורעים: {n}",
+	"sources.groups.inLibrary": "בספרייה: {name}",
+	"sources.groups.add": "הוספה",
+	"sources.groups.download": "הורדה",
+	"sources.groups.sent": "נשלח",
+	"sources.groups.sentTo": "נשלח אל {name}"
 }

@@ -1,0 +1,8 @@
+{
+	"metadata.details.tvShow": "Serija",
+	"metadata.details.movie": "Film",
+	"metadata.health.downTitle": "Metapodaci nisu dostupni",
+	"metadata.health.down": "Pretraga i nove naslovnice čekaju dok se ne vrate. Tvoja biblioteka i dalje radi.",
+	"metadata.health.back": "Metapodaci su ponovo dostupni",
+	"metadata.health.fakeIp": "Tvoj ruter ili VPN šalje HolyArrs na lažnu adresu (198.18.x.x). To obično dolazi od Clasha ili Surgea. Dodaj {host} na njegovu listu direktnih veza."
+}

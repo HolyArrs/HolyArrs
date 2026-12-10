@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { ask } from '#lib/ui/ask.svelte.ts';
-	import { t } from '#lib/core/i18n/i18n.svelte.ts';
+	import { t, tn } from '#lib/core/i18n/i18n.svelte.ts';
 	import { libraryBrief } from '#lib/mediafiles/index.ts';
-	import { decisionName, manyWords, removeBody, removeFilesWords, removeDeletesFiles, doneLine, doneInLibrary, finishedOwn, removeStart, rowName, rowPath, type DownloaderSettings, type DownloaderView, type RemoveChoice, applyPatch, fromAnswer, isDl, mergeClient, wentStale, type Sync, dlPush, decisions, refreshDecisions, DlSections, ConfirmMatch, byDownload, AddTorrents, SteerSheet, BULK_DONE, byClient, type BulkAction, showsReview, mayRemove } from '#lib/downloads/index.ts';
+	import { decisionName, manyWords, mergeRest, removeBody, removeFilesWords, removeDeletesFiles, removeTitle, doneLine, doneInLibrary, finishedOwn, removeStart, rowName, rowPath, type DownloaderSettings, type DownloaderView, type RemoveChoice, applyPatch, fromAnswer, isDl, mergeClient, wentStale, type Sync, dlPush, decisions, refreshDecisions, DlSections, ConfirmMatch, byDownload, AddTorrents, SteerSheet, BULK_DONE, byClient, type BulkAction, showsReview, mayRemove, expand, groupRows } from '#lib/downloads/index.ts';
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import { to } from '#lib/core/paths.ts';
@@ -13,7 +13,7 @@
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import { type Decision, type DownloadRow } from '#lib/core/types.ts';
 	type ClientHealth = { id: number; name: string; health: 'ok' | 'slow' | 'offline' | 'waiting' | 'checking' | 'degraded' | (string & {}); stale?: boolean; seen_at?: string };
-	type ViewAnswer = { downloads: DownloadRow[]; totals?: { speed: number; up_speed: number }; clients?: ClientHealth[]; outside_total?: number; outside_rest?: Rest; next_cursor?: string; boot?: string; revs?: Record<string, number> };
+	type ViewAnswer = { downloads: DownloadRow[]; totals?: { speed: number; up_speed: number }; clients?: ClientHealth[]; outside_total?: number; outside_rest?: Rest; own_rest?: Rest; next_cursor?: string; boot?: string; revs?: Record<string, number> };
 	import { session } from '#lib/core/session.svelte.ts';
 	import Button from '#lib/ui/Button.svelte';
 	import Sheet from '#lib/ui/Sheet.svelte';
@@ -45,6 +45,13 @@
 	let outsideRest = $state<Rest>({});
 	// The most torrents the server sends that it did not add (outsideMax in routes_downloads.go); the tabs still count the rest.
 	const outsideMax = 5000;
+	// HolyArrs' own finished history comes 100 rows at first, more as the list scrolls (ViewMax in routes_downloads.go); every download still in a Downloader comes whatever its age.
+	const ownMax = 5000;
+	let ownLimit = $state(100);
+	// HolyArrs' own older downloads this page has not loaded, per Downloader and stage: the tabs count them too.
+	let ownRest = $state<Rest>({});
+	const ownLeft = $derived(Object.values(ownRest).some((e) => Object.values(e.stages ?? {}).some((n) => (n ?? 0) > 0)));
+	const viewQuery = (client = 0) => `/downloads/view?limit=${ownLimit}${client ? `&client=${client}` : ''}${outsideLimit > 200 ? `&outside_limit=${outsideLimit}` : ''}`;
 	const clientNotes = $derived(
 		clientHealth
 			.filter((c) => c.health !== 'ok')
@@ -120,7 +127,7 @@
 		heldTimer = setTimeout(() => (held = null), 60_000);
 	}
 	const baseRows = $derived([
-		...rows.map((r) => (showsReview(r, decisionsByDownload.has(r.id)) ? { ...r, phase: 'needs_a_decision', label: t('downloads.status.review') } : r)),
+		...groupRows(rows).map((r) => (showsReview(r, decisionsByDownload.has(r.id)) ? { ...r, phase: 'needs_a_decision', label: t('downloads.status.review') } : r)),
 		...decisions.items.filter((d) => !(d.download_id && rowIds.has(d.download_id))).map(decisionRow)
 	]);
 	const allRows = $derived(held && openId === held.id && !baseRows.some((r) => r.id === held!.id) ? [...baseRows, held] : baseRows);
@@ -206,9 +213,12 @@
 	let moreBusy = false;
 	// all: a tab is empty only because its torrents are not loaded yet, so load every one left at once.
 	async function showMore(all = false) {
-		if (moreBusy || outsideLimit >= outsideMax) return;
+		const ownMore = ownLeft && ownLimit < ownMax;
+		const outsideMore = moreOutside && outsideLimit < outsideMax;
+		if (moreBusy || (!ownMore && !outsideMore)) return;
 		moreBusy = true;
-		outsideLimit = all ? outsideMax : Math.min(outsideLimit + 2000, outsideMax);
+		if (ownMore) ownLimit = all ? ownMax : Math.min(ownLimit + 500, ownMax);
+		if (outsideMore) outsideLimit = all ? outsideMax : Math.min(outsideLimit + 2000, outsideMax);
 		await load();
 		moreBusy = false;
 	}
@@ -219,7 +229,7 @@
 		const seq = ++loadSeq;
 		try {
 			const [d, i] = await Promise.all([
-				api.get<ViewAnswer>(`/downloads/view?limit=100${outsideLimit > 200 ? `&outside_limit=${outsideLimit}` : ''}`),
+				api.get<ViewAnswer>(viewQuery()),
 				watch ? Promise.resolve({ imports: [] as ImportRecord[] }) : api.get<{ imports: ImportRecord[] }>('/imports?limit=100')
 			]);
 			if (seq !== loadSeq) return;
@@ -228,6 +238,7 @@
 			upTotal = d.totals?.up_speed;
 			moreOutside = !!d.next_cursor;
 			outsideRest = d.outside_rest ?? {};
+			ownRest = d.own_rest ?? {};
 			const was = sync;
 			sync = fromAnswer(d);
 			dlPush.on = sync !== null;
@@ -248,7 +259,7 @@
 		if (rereading.has(id)) return;
 		rereading.add(id);
 		api
-			.get<ViewAnswer>(`/downloads/view?limit=100&client=${id}${outsideLimit > 200 ? `&outside_limit=${outsideLimit}` : ''}`)
+			.get<ViewAnswer>(viewQuery(id))
 			.then((d) => {
 				if (!sync) return;
 				if (d.boot && sync.boot && d.boot !== sync.boot) return soon();
@@ -259,6 +270,7 @@
 				if (d.next_cursor) moreOutside = true;
 				// Only that client's left-out torrents changed.
 				if (d.outside_rest) outsideRest = { ...outsideRest, [String(id)]: d.outside_rest[String(id)] ?? {} };
+				if (d.own_rest) ownRest = { ...ownRest, [String(id)]: d.own_rest[String(id)] ?? {} };
 			})
 			.catch(() => soon())
 			.finally(() => rereading.delete(id));
@@ -361,8 +373,8 @@
 	function askRemove(r: DownloadRow, withFiles = false) {
 		askRemoveMany([r], withFiles);
 	}
-	function askRemoveMany(rows: DownloadRow[], withFiles = false) {
-		const ok = rows.filter(mayRemove);
+	function askRemoveMany(picked: DownloadRow[], withFiles = false) {
+		const ok = expand(picked).filter(mayRemove);
 		if (!ok.length) {
 			toasts.push(t('downloads.page.cantRemove'), 'info', { body: t('downloads.list.notFromHere') });
 			return;
@@ -378,6 +390,17 @@
 		removeError = '';
 		removeOpen = true;
 	}
+	// Cross-seeds of the targets that stay: their files stay while they still use them.
+	const twinsLeft = $derived.by(() => {
+		const keys = new Set(targets.filter((r) => r.group && r.downloader_id).map((r) => `${r.downloader_id}|${r.group}`));
+		const ids = new Set(targets.map((r) => r.id));
+		return keys.size ? rows.filter((r) => r.group && keys.has(`${r.downloader_id}|${r.group}`) && !ids.has(r.id) && mayRemove(r)) : [];
+	});
+	// One copy whose files other copies still use: Remove keeps the files.
+	const shared = $derived(targets.length === 1 && twinsLeft.length > 0);
+	function removeAllCopies() {
+		targets = [...targets, ...twinsLeft];
+	}
 	async function remove(e: SubmitEvent) {
 		e.preventDefault();
 		const list = targets.filter((r) => !blocked.includes(r));
@@ -389,12 +412,15 @@
 		const failed = new Set<DownloadRow>();
 		// Removed in HolyArrs, but the Downloader refused: said at once, and HolyArrs asks it again.
 		const notes: string[] = [];
+		const left = choice.delete_files ? twinsLeft.length : 0;
+		let kept = 0;
 		try {
 			// Client items go in one call per Downloader; HolyArrs' own each through HolyArrs.
 			const outsideRows = list.filter((r) => r.client_item);
 			for (const [id, rows] of byClient(outsideRows)) {
 				try {
-					await api.post(`/downloaders/${id}/bulk`, { action: 'remove', hashes: rows.map((r) => r.hash), delete_files: choice.delete_files });
+					const res = await api.post<{ files_kept?: unknown[] }>(`/downloaders/${id}/bulk`, { action: 'remove', hashes: rows.map((r) => r.hash), delete_files: choice.delete_files });
+					kept += res?.files_kept?.length ?? 0;
 				} catch (err) {
 					bad.push(message(err));
 					rows.forEach((r) => failed.add(r));
@@ -403,7 +429,8 @@
 			// Usenet client items have no torrent bulk call: one call each.
 			for (const r of outsideRows.filter((x) => x.protocol && x.protocol !== 'torrent' && x.downloader_id && x.hash)) {
 				try {
-					await api.post(`/downloaders/${r.downloader_id}/items/${encodeURIComponent(r.hash!)}/remove`, { delete_files: choice.delete_files });
+					const res = await api.post<{ files_kept?: unknown[] }>(`/downloaders/${r.downloader_id}/items/${encodeURIComponent(r.hash!)}/remove`, { delete_files: choice.delete_files });
+					kept += res?.files_kept?.length ?? 0;
 				} catch (err) {
 					bad.push(`${who(r)}: ${message(err)}`);
 					failed.add(r);
@@ -427,6 +454,7 @@
 				const searching = one && choice.turn_down && choice.search_again;
 				toasts.push(list.length > 1 ? t('downloads.page.nRemoved', { count: list.length }) : t('downloads.page.removed'), 'ok', searching ? { body: t('downloads.page.nextRelease') } : {});
 				if (notes.length) toasts.push(t('downloads.rm.clientRefused'), 'fail', { body: notes.join(' · ') });
+				if (kept || left) toasts.push(t('downloads.rm.filesKept'), 'info', { body: tn('downloads.rm.filesKeptBody', left || kept) });
 			}
 			await load();
 		} finally {
@@ -483,13 +511,14 @@
 	let steerOpen = $state(false);
 	let steerMode = $state<SteerMode>('seed');
 	let steerRows = $state<DownloadRow[]>([]);
-	function steer(rows: DownloadRow[], mode: SteerMode) {
-		steerRows = rows;
+	function steer(picked: DownloadRow[], mode: SteerMode) {
+		steerRows = expand(picked);
 		steerMode = mode;
 		steerOpen = true;
 	}
 	// A selection action: one call per torrent Downloader for every row it holds.
-	async function bulk(list: DownloadRow[], action: BulkAction) {
+	async function bulk(picked: DownloadRow[], action: BulkAction) {
+		const list = expand(picked);
 		const groups = byClient(list);
 		const left = list.length - [...groups.values()].reduce((n, g) => n + g.length, 0);
 		if (!groups.size) {
@@ -520,6 +549,21 @@
 			await load();
 		} catch (e) {
 			toasts.push(t(pause ? 'downloads.page.cantPauseAll' : 'downloads.page.cantStartAll'), 'fail', { body: message(e) });
+		}
+	}
+
+	// Reads every Downloader now, also one waiting out a slow retry. The server answers once those reads are done, so the next load shows them.
+	let refreshing = $state(false);
+	async function refreshNow() {
+		if (refreshing) return;
+		refreshing = true;
+		try {
+			await api.post('/downloads/refresh');
+			await load();
+		} catch (e) {
+			toasts.push(t('library.page.refreshFailed'), 'fail', { body: message(e) });
+		} finally {
+			refreshing = false;
 		}
 	}
 
@@ -594,19 +638,19 @@
 	{:else}
 	<EmptyState icon="download" title={t('downloads.page.noDownloads')} text={t('downloads.page.liveText')} action={{ label: t('downloads.page.addMedia'), href: to('/search'), icon: 'search' }} />
 	{/if}
-	{#if !watch}<div class="aside-link"><Button href={to('/settings/downloaders')}>{t('downloads.page.downloaders')}</Button>{#if torrentClients.length}<Button onclick={() => (addOpen = true)} data-testid="dl-add-empty">{t('downloads.page.addTorrent')}</Button>{/if}<Button href={to('/library/held')}>{t('downloads.all.held')}</Button></div>{/if}
+	{#if !watch}<div class="aside-link"><Button href={to('/settings/downloaders')}>{t('downloads.page.downloaders')}</Button>{#if torrentClients.length}<Button onclick={() => (addOpen = true)} data-testid="dl-add-empty">{t('downloads.page.addTorrent')}</Button>{/if}<Button icon="refresh" busy={refreshing} onclick={refreshNow} data-testid="dl-refresh-empty">{t('downloads.act.checkAgain')}</Button><Button href={to('/library/held')}>{t('downloads.all.held')}</Button></div>{/if}
 	</div>
 {:else}
 	{#if error}<div class="pad"><LoadError hasData message={t('downloads.page.couldNotLoad')} onretry={load} /></div>{/if}
 	{#if notes.length}<ul class="notes" aria-live="polite" data-testid="dl-notes">{#each notes as n (n)}<li>{n}</li>{/each}</ul>{/if}
 	{#if !watch && loaded}<div class="matchpad"><ConfirmMatch refresh={reads} onchange={() => void load()} /></div>{/if}
-	<DlSections loading={!loaded} changeOutside={session.can('settings')} rows={allRows} {importOf} titles={titleById} {titlesReady} {busy} {torrent} {decisionsOf} onsearch={holdSearch} bind:openId onfail={markFailed} onremove={askRemove} ondone={() => void load()} onact={act} onall={(p) => batch(() => all(p))} onlimit={openLimit} onadd={torrentClients.length ? () => (addOpen = true) : undefined} onbulk={(l, a) => batch(() => bulk(l, a))} onsteer={steer} onremovemany={askRemoveMany} onretry={(l) => batch(() => retryMany(l))} {batchBusy} {watch} {upTotal} {notes} outside={{ rest: outsideRest, canMore: moreOutside && outsideLimit < outsideMax, capMax: outsideMax, onmore: showMore }} />
+	<DlSections loading={!loaded} changeOutside={session.can('settings')} rows={allRows} {importOf} titles={titleById} {titlesReady} {busy} {torrent} {decisionsOf} onsearch={holdSearch} bind:openId onfail={markFailed} onremove={askRemove} ondone={() => void load()} onact={act} onall={(p) => batch(() => all(p))} onlimit={openLimit} onrefresh={refreshNow} {refreshing} onadd={torrentClients.length ? () => (addOpen = true) : undefined} onbulk={(l, a) => batch(() => bulk(l, a))} onsteer={steer} onremovemany={askRemoveMany} onretry={(l) => batch(() => retryMany(l))} {batchBusy} {watch} {upTotal} {notes} outside={{ rest: mergeRest(outsideRest, ownRest), canMore: (moreOutside && outsideLimit < outsideMax) || (ownLeft && ownLimit < ownMax), capMax: outsideMax, onmore: showMore }} />
 {/if}
 
 <SteerSheet bind:open={steerOpen} mode={steerMode} rows={steerRows} ondone={() => void load()} />
 <AddTorrents bind:open={addOpen} clients={torrentClients} ondone={() => void load()} />
 
-<Sheet bind:open={removeOpen} title={targets.length > 1 ? t('downloads.page.removeN', { count: targets.length }) : t('downloads.page.removeOne')} size="sm">
+<Sheet bind:open={removeOpen} title={removeTitle(targets, shared)} size="sm">
 	{#if targets.length}
 		<form id="remove-form" onsubmit={remove} data-testid="dl-remove-form">
 			{#if target}
@@ -619,8 +663,12 @@
 			{#if !targets.every((r) => r.downloader_gone)}
 			<label class="checkline">
 				<input type="checkbox" bind:checked={choice.delete_files} data-testid="dl-remove-files" />
-				<span><b>{t('downloads.page.alsoDelete')}</b><br /><span class="hint" data-testid="dl-remove-files-hint">{choice.delete_files ? removeFilesWords(targets) + (targets.some((r) => doneInLibrary(r)) ? ' ' + t('downloads.rm.libraryStays') : '') : t('downloads.page.offKeeps', { name: target?.downloader || t('downloads.rm.theDownloader') })}</span></span>
+				<span><b>{t('downloads.page.alsoDelete')}</b><br /><span class="hint" data-testid="dl-remove-files-hint">{choice.delete_files ? (shared ? '' : removeFilesWords(targets) + (targets.some((r) => doneInLibrary(r)) ? ' ' + t('downloads.rm.libraryStays') : '')) : t('downloads.page.offKeeps', { name: target?.downloader || t('downloads.rm.theDownloader') })}</span></span>
 			</label>
+			{/if}
+			{#if choice.delete_files && twinsLeft.length}
+			<p class="hint" data-testid="dl-remove-twins">{tn('downloads.rm.twinsStay', twinsLeft.length)}</p>
+			<div><Button onclick={removeAllCopies} data-testid="dl-remove-all-copies">{t('downloads.rm.removeAllCopies', { n: twinsLeft.length + targets.length })}</Button></div>
 			{/if}
 			{#if target && !target.client_item && !doneInLibrary(target)}
 			<label class="checkline">
@@ -639,7 +687,7 @@
 	{#snippet footer()}
 		{@const n = targets.length - blocked.length}
 		<Button variant="plain" onclick={() => (removeOpen = false)}>{t('downloads.sel.cancel')}</Button>
-		<Button variant="destructive" type="submit" form="remove-form" busy={removeBusy} disabled={removeBusy || n === 0} data-testid="dl-remove-confirm">{n > 1 ? t('downloads.page.removeCount', { count: n }) : t('downloads.act.remove')}{removeDeletesFiles(choice.delete_files, targets.filter((r) => !blocked.includes(r))) ? t('downloads.page.andDeleteFiles') : ''}</Button>
+		<Button variant="destructive" type="submit" form="remove-form" busy={removeBusy} disabled={removeBusy || n === 0} data-testid="dl-remove-confirm">{n > 1 ? t('downloads.page.removeCount', { count: n }) : t('downloads.act.remove')}{removeDeletesFiles(choice.delete_files, targets.filter((r) => !blocked.includes(r)), shared) ? t('downloads.page.andDeleteFiles') : ''}</Button>
 	{/snippet}
 </Sheet>
 

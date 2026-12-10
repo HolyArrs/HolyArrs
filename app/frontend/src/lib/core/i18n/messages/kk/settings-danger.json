@@ -1,0 +1,16 @@
+{
+	"settings.danger.stopping": "HolyArrs тоқтап жатыр.",
+	"settings.danger.couldnt": "Мүмкін болмады: {action}",
+	"settings.danger.title": "Қауіпті аймақ",
+	"settings.danger.ownerOnly": "Тек иесі мен әкімшілер",
+	"settings.danger.ask": "{label}?",
+	"settings.danger.yes": "Иә, {action}",
+	"settings.danger.cancel": "Бас тарту",
+	"settings.danger.expires": "60 с ішінде өтеді",
+	"settings.danger.wholeApp": "Бүкіл қолданба",
+	"settings.danger.intro": "Бұлар HolyArrs-ты тоқтатады. Docker-дің қайта іске қосу саясаты оны бірнеше секундта қайта қосады, егер саясат <code>no</code> болмаса; ондайда контейнерді өзіңіз іске қосыңыз. Әрқайсысы алдымен сұрайды.",
+	"settings.danger.restart": "HolyArrs қайта іске қосу",
+	"settings.danger.safe": "Қауіпсіз режимде қайта іске қосу",
+	"settings.danger.shutdown": "Өшіру",
+	"settings.danger.safeNote": "Бір рет тек кіру, Баптаулар және Кітапханамен іске қосылады. Қандай да бір Бөлік іске қосылуға кедергі болғанда қолданыңыз."
+}

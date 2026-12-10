@@ -40,6 +40,7 @@
 	"frame.feeds.updateLabel": "Aktualizácia",
 	"frame.shell.closeSidebar": "Zavrieť bočný panel",
 	"frame.tabs.main": "Hlavné",
+	"frame.tabs.quick": "Rýchle odkazy",
 	"frame.tabs.attention": ", položky vyžadujú pozornosť",
 	"frame.sidebar.label": "Bočný panel",
 	"frame.sidebar.home": "Domov HolyArrs",
@@ -103,5 +104,6 @@
 	"frame.feeds.clearNow": "Vyčistiť teraz",
 	"frame.feeds.cleared": "Vyčistené zo Sťahovača",
 	"frame.feeds.clearStill": "Zatiaľ nevyčistené",
-	"frame.error.pageGone": "Táto stránka neexistuje. Odkaz môže byť starý alebo zle napísaný."
+	"frame.error.pageGone": "Táto stránka neexistuje. Odkaz môže byť starý alebo zle napísaný.",
+	"frame.layout.pluginPages": "Stránky doplnkov"
 }

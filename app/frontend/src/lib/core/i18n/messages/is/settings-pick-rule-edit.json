@@ -113,5 +113,9 @@
 	"settings.pickRuleEdit.device.fire_tv": "Fire TV",
 	"settings.pickRuleEdit.device.roku": "Roku",
 	"settings.pickRuleEdit.device.chromecast": "Chromecast",
-	"settings.pickRuleEdit.device.web_browser": "Vafri"
+	"settings.pickRuleEdit.device.web_browser": "Vafri",
+	"settings.pickRuleEdit.spanishVersions": "Spænskar útgáfur",
+	"settings.pickRuleEdit.spanishVersionsHint": "Veldu spænsku talsetningarnar: kastilísk frá Spáni eða Latino frá Rómönsku Ameríku. Afrit án útgáfu í nafninu kemur aldrei í stað valinnar. Ekkert valið: hvaða sem er.",
+	"settings.pickRuleEdit.spanishCast": "Kastilísk (Spánn)",
+	"settings.pickRuleEdit.spanishLat": "Latino"
 }

@@ -86,5 +86,9 @@
 	"settings.mediaServers.plexAddress": "ব্যবহারের ঠিকানা",
 	"settings.mediaServers.plexRelay": "রিলে, ধীর",
 	"settings.mediaServers.plexNotLinked": "আপনার সার্ভার থেকে বেছে নিতে সেটিংস > সাইন-ইন এ আপনার Plex অ্যাকাউন্ট যুক্ত করুন।",
-	"settings.mediaServers.plexUsesSignIn": "আপনার Plex সাইন-ইন ব্যবহার করে, তাই টোকেন লাগে না।"
+	"settings.mediaServers.plexUsesSignIn": "আপনার Plex সাইন-ইন ব্যবহার করে, তাই টোকেন লাগে না।",
+	"settings.mediaServers.pluginLabel": "প্লাগইন",
+	"settings.mediaServers.pluginPick": "একটি প্লাগইন বেছে নিন",
+	"settings.mediaServers.pluginHint": "প্লাগইন নিজেই তার সার্ভারের সাথে কথা বলে, তাই এখানে কোনো ঠিকানা বা কী লিখতে হবে না।",
+	"settings.mediaServers.pluginNone": "আপনার ইনস্টল করা কোনো প্লাগইন এখনও মিডিয়া সার্ভার হিসেবে কাজ করতে পারে না। প্লাগইন পাতা থেকে একটি যোগ করুন এবং তাকে মিডিয়া সার্ভার হিসেবে কাজ করার অনুমতি দিন।"
 }

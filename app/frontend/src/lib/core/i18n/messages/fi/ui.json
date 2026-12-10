@@ -89,7 +89,7 @@
 	"ui.titleReviews.someone": "Joku",
 	"ui.titleReviews.watchingNow": "{count} katsoo nyt",
 	"ui.titleReviews.noScoreYet": "Ei vielä arvosanaa.",
-	"ui.titleReviews.nothingHereYet": "Täällä ei ole vielä mitään.",
+	"ui.titleReviews.nothingHereYet": "Täällä ei ole vielä mitään",
 	"ui.titleReviews.showIt": "Näytä",
 	"ui.titleReviews.more": "Lisää",
 	"ui.titleReviews.fromAuthor": "kirjoittanut {author}",
@@ -210,6 +210,7 @@
 	"ui.titleStatus.missing": "Puuttuu",
 	"ui.titleStatus.waiting": "Odottaa",
 	"ui.titleStatus.approved": "Hyväksytty",
+	"ui.titleStatus.approvedLooking": "Hyväksytty · etsitään kopiota",
 	"ui.titleStatus.declined": "Hylätty",
 	"ui.titleStatus.failed": "Epäonnistui",
 	"ui.titleStatus.comingSoon": "Tulossa pian",
@@ -234,5 +235,6 @@
 	"ui.ask.turnOff": "Poista käytöstä",
 	"ui.ask.markFailed": "Merkitse epäonnistuneeksi",
 	"ui.ask.reset": "Nollaa",
-	"ui.ask.import": "Tuo"
+	"ui.ask.import": "Tuo",
+	"ui.chip.excluded": "jätetty pois"
 }

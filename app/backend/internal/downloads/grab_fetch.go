@@ -116,6 +116,9 @@ func fetchGrabLinkHeader(ctx context.Context, raw string, limit int64, rt http.R
 	if resp.StatusCode == http.StatusNotFound || resp.StatusCode == http.StatusGone {
 		return nil, "", releaseRefused{"the Source has no such Release file"}
 	}
+	if resp.StatusCode == http.StatusTooManyRequests {
+		return nil, "", sources.ErrLinkSlowDown
+	}
 	if resp.StatusCode < 200 || resp.StatusCode > 299 {
 		return nil, "", errors.New("the Source refused the Release file")
 	}

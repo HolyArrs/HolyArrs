@@ -36,9 +36,13 @@ type LibraryFolder struct {
 // Title is one movie, show or artist in the Library.
 type Title struct {
 	database.Meta
-	Kind             string            `db:"kind"` // movie, show, artist
-	Name             string            `db:"name"`
-	SortName         string            `db:"sort_name"`
+	Kind     string `db:"kind"` // movie, show, artist
+	Name     string `db:"name"`
+	SortName string `db:"sort_name"`
+	// CustomName is the user's own title; Name is then CustomName
+	// and ProviderName the metadata source's name, which searches use.
+	ProviderName     string            `db:"provider_name"`
+	CustomName       *string           `db:"custom_name"`
 	OriginalName     *string           `db:"original_name"`
 	Year             *int              `db:"year"`
 	Overview         *string           `db:"overview"`
@@ -76,10 +80,13 @@ type Title struct {
 	FutureFrom *time.Time `db:"future_from"`
 	// PackWindow is how many episodes ahead a season pack fetches (shows);
 	// 0 fetches the whole season.
-	PackWindow int     `db:"pack_window"`
-	Network    *string `db:"network"`
-	AirTime    *string `db:"air_time"`  // local, HH:MM
-	TimeZone   *string `db:"time_zone"` // IANA name
+	PackWindow int `db:"pack_window"`
+	// SeasonFolders is a show's own season folder choice: SeasonFoldersOn,
+	// SeasonFoldersOff, or "" to follow the naming setting (see ForShow).
+	SeasonFolders string  `db:"season_folders"`
+	Network       *string `db:"network"`
+	AirTime       *string `db:"air_time"`  // local, HH:MM
+	TimeZone      *string `db:"time_zone"` // IANA name
 	// Artists: the album choice made at add time (all, future, missing,
 	// latest, first, none), the extra album kinds and Pressing statuses
 	// that count (MusicTypes holds the main kinds), and details.
@@ -191,7 +198,7 @@ type Item struct {
 	// listing it.
 	AirDay *string `db:"air_day"`
 	// Episodes: AirDate is the exact air time; false when only the day is
-	// known and AirDate stands in for the day's end.
+	// known and AirDate stands in for the day's start (older rows: its end).
 	AirTimed  bool              `db:"air_timed"`
 	SourceIDs map[string]string `db:"source_ids,json"`
 	DroppedAt *time.Time        `db:"dropped_at"`

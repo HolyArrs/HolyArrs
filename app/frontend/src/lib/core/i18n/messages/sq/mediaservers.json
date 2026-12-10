@@ -1,0 +1,10 @@
+{
+	"mediaservers.openIn": "Hap në {name}",
+	"mediaservers.owned.title": "Llogarit bibliotekat si të zotëruara",
+	"mediaservers.owned.hint": "Çdo film dhe serial në një bibliotekë të ndezur këtu llogaritet si i zotëruar te Eksploro, faqet e titujve, kërkimi dhe Kërkesat, dhe nuk kërkohet sërish. HolyArrs nuk i do skedarët, ndaj kjo i përshtatet debrid, .strm dhe bibliotekave në distancë.",
+	"mediaservers.owned.none": "Ky server nuk ka biblioteka filmash ose serialesh.",
+	"mediaservers.owned.notRead": "Ende i palexuar",
+	"mediaservers.owned.saved": "U ruajt",
+	"mediaservers.owned.savedReading": "U ruajt. Po lexohen bibliotekat tani",
+	"mediaservers.owned.saveFailed": "Bibliotekat e zotëruara nuk u ruajtën dot"
+}

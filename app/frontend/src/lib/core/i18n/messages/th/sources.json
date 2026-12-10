@@ -87,6 +87,7 @@
 	"sources.uses.feed": "รายการใหม่สุด",
 	"sources.uses.hand": "ค้นหาด้วยตัวเอง",
 	"sources.uses.none": "ไม่ได้ใช้",
+	"sources.uses.onlyIfEmpty": "เฉพาะเมื่อแหล่งอื่นไม่พบอะไร",
 	"sources.bridge.removeTitle": "ลบ {name} ไหม",
 	"sources.bridge.find": "ค้นหา {name} ในเครือข่ายของฉัน",
 	"sources.bridge.noneFound": "ไม่มี {name} ตอบกลับในเครือข่ายของคุณ",
@@ -102,5 +103,19 @@
 	"sources.bridge.brings.stays": "ตัวทำดัชนีของคุณยังตั้งค่าอยู่ใน {name}",
 	"sources.bridge.brings.had": "มีตัวทำดัชนีอยู่แล้ว {n} ตัว",
 	"sources.bridge.brings.hadFrom": "นำเข้าผ่าน {apps}",
-	"sources.bridge.brings.keyKept": "เว้นคีย์ว่างไว้เพื่อใช้คีย์ที่มีอยู่แล้ว"
+	"sources.bridge.brings.keyKept": "เว้นคีย์ว่างไว้เพื่อใช้คีย์ที่มีอยู่แล้ว",
+	"sources.groups.title": "กลุ่มที่ติดตาม",
+	"sources.groups.subtitle": "รีลีสใหม่จากกลุ่มรีลีสที่คุณติดตาม ตามที่การตรวจฟีดอ่านได้",
+	"sources.groups.placeholder": "กลุ่มรีลีส เช่น FLUX",
+	"sources.groups.follow": "ติดตาม",
+	"sources.groups.auto": "ดาวน์โหลดเอง",
+	"sources.groups.none": "คุณยังไม่ได้ติดตามกลุ่มใด",
+	"sources.groups.emptyTitle": "ยังไม่มีรีลีส",
+	"sources.groups.emptyText": "รีลีสจากกลุ่มที่คุณติดตามจะแสดงที่นี่ตั้งแต่การตรวจฟีดครั้งถัดไป การตรวจฟีดทำงานทุก 15 นาที",
+	"sources.groups.seeders": "ผู้ปล่อย: {n}",
+	"sources.groups.inLibrary": "ในคลัง: {name}",
+	"sources.groups.add": "เพิ่ม",
+	"sources.groups.download": "ดาวน์โหลด",
+	"sources.groups.sent": "ส่งแล้ว",
+	"sources.groups.sentTo": "ส่งไปที่ {name} แล้ว"
 }

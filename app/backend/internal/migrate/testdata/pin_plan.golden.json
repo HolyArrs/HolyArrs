@@ -187,6 +187,7 @@
             "gate_delay_days": 7,
             "episode_order": "s",
             "new_seasons": "s",
+            "season_folders": "s",
             "qualities": {
               "s": "s"
             },
@@ -273,6 +274,11 @@
               "s"
             ],
             "priority": 7,
+            "use_for": {
+              "feed": true,
+              "auto_search": true,
+              "hand_search": true
+            },
             "needs_key": true,
             "on": true,
             "same_as": [
@@ -315,9 +321,13 @@
                 "forced": true
               }
             ],
+            "shows": true,
             "site_kind": "s",
             "site_url": "s",
-            "needs_account": true
+            "needs_account": true,
+            "search_off": [
+              "s"
+            ]
           },
           "person": {
             "app": "s",

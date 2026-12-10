@@ -174,6 +174,7 @@
 	"library.import.askScanRestOne": "Одну позначену теку ще не прийнято. Якщо сканувати решту, її позначка зникне. Сканувати решту?",
 	"library.import.askScanRestMany": "Позначених тек, які ще не прийнято: {n}. Якщо сканувати решту, їхні позначки зникнуть. Сканувати решту?",
 	"library.import.notCount": "Не прийнято: {n}. Причини — у списку нижче.",
+	"library.import.extraCount": "Записано як додаткові копії того, що вже є в бібліотеці: {n}.",
 	"library.import.first": "Перші {limit} тек, до {next}.",
 	"library.import.adoptFolder": "Прийняти {folder}",
 	"library.import.orOne": "Або один із цих",
@@ -414,6 +415,8 @@
 	"library.stats.unit.play.other": "Переглядів: {n}",
 	"library.byHand.askReplaceOne": "1 файл замінить файл, який уже є в Бібліотеці. Старий файл потрапить до «Нещодавно видалені». Імпортувати?",
 	"library.byHand.askReplaceMany": "Файли ({n}) замінять файли, які вже є в Бібліотеці. Старі файли потраплять до «Нещодавно видалені». Імпортувати?",
+	"library.byHand.askReplaceOneForGood": "1 файл замінить файл, який уже є в Бібліотеці. Старий файл буде видалено назавжди, скасувати не можна. Імпортувати?",
+	"library.byHand.askReplaceManyForGood": "{n} файли замінять файли, які вже є в Бібліотеці. Старі файли буде видалено назавжди, скасувати не можна. Імпортувати?",
 	"library.import.interruptedLeft": "Імпорт зупинився на {done} із {total} тек, бо ви пішли з його сторінки. Скануйте знову, щоб прийняти решту; уже прийняті теки лишаються як є.",
 	"library.import.interruptedSignedOut": "Імпорт зупинився на {done} із {total} тек, бо ваш вхід закінчився. Скануйте знову, щоб прийняти решту; уже прийняті теки лишаються як є.",
 	"library.import.stillTrying": "HolyArrs не відповідає; пробує знову.",
@@ -514,5 +517,9 @@
 	"library.deleted.deleteFailed": "Не вдалося видалити файли",
 	"library.import.seasonsHave": "Мої епізоди та майбутні",
 	"library.import.seasonsHaveHelp": "Епізоди, які у вас уже є, далі отримують кращі копії, плюс усе, що виходить від сьогодні. Відсутні старі епізоди не шукаються.",
-	"library.import.keepOff": "Вони додаються з вимкненим «Стежити за оновленнями», як задано в <a>Типові для фільмів і серіалів</a>."
+	"library.import.keepOff": "Вони додаються з вимкненим «Стежити за оновленнями», як задано в <a>Типові для фільмів і серіалів</a>.",
+	"library.report.seasonFolders.one": "Теки сезонів змінено для {n} назви",
+	"library.report.seasonFolders.many": "Теки сезонів змінено для {n} назв",
+	"library.report.seasonFolders.partOne": "Теки сезонів змінено для {ok} з {total} назви",
+	"library.report.seasonFolders.partMany": "Теки сезонів змінено для {ok} з {total} назв"
 }

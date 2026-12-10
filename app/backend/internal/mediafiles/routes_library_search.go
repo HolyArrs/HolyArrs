@@ -1,7 +1,6 @@
 package mediafiles
 
 import (
-	"encoding/json"
 	"errors"
 	"net/http"
 	"slices"
@@ -145,8 +144,7 @@ func (h *Handlers) libraryAlbums(r *http.Request, words []string, visible func(T
 
 	flush := func() error {
 		if len(needIDs) > 0 {
-			raw, _ := json.Marshal(needIDs)
-			ts, err := database.Select[Title](r.Context(), h.Store.Read(), "titles", "id IN (SELECT value FROM json_each(?))", string(raw))
+			ts, err := titlesByID(r.Context(), h.Store.Read(), needIDs)
 			if err != nil {
 				return err
 			}

@@ -1,0 +1,30 @@
+package mediafiles
+
+import (
+	"context"
+	"database/sql"
+
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+)
+
+// KnownFilesIn counts the Files the Library knows in a Library folder: the
+// present ones and the ones held under holdingPrefix (#1848, #1850).
+func KnownFilesIn(ctx context.Context, db database.Querier, libraryFolderID int64, holdingPrefix string) (int, error) {
+	var n int
+	err := db.QueryRowContext(ctx, `SELECT count(*) FROM files WHERE version_id IN (SELECT id FROM versions WHERE library_folder_id = ?)
+		AND (state = 'present' OR state IN ('gone', 'replaced') AND substr(relative_path, 1, ?) = ?)`,
+		libraryFolderID, len(holdingPrefix), holdingPrefix).Scan(&n)
+	return n, err
+}
+
+// MarkStuckHoldTx points an old copy that could not be put back at where it
+// waits in the holding folder, marked so the clean-up keeps it, and frees the
+// Slots that still named it (#1849).
+func MarkStuckHoldTx(tx *sql.Tx, fileID int64, rel, now, who string) error {
+	if _, err := tx.Exec("UPDATE files SET state = 'replaced', relative_path = ?, hold_unresolved = 1, updated_at = ?, updated_by = ? WHERE id = ?",
+		rel, now, who, fileID); err != nil {
+		return err
+	}
+	_, err := tx.Exec("UPDATE slots SET file_id = NULL, updated_at = ?, updated_by = ? WHERE file_id = ?", now, who, fileID)
+	return err
+}

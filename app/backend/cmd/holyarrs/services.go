@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/plugins/hooks"
+	"os"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/downloads"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/plugins"
@@ -107,6 +108,8 @@ type services struct {
 	// Empty skips it.
 	ImageBase    string
 	ExtraRatings func(ctx context.Context, kind, id string) (metadata.ServerRatings, error)
+	// PluginDetails asks the metadata plugins for a Library title's texts (nil: none).
+	PluginDetails func(ctx context.Context, kind string, ids map[string]string) (metadata.DetailsFallback, bool)
 	// WikiTitle and WikiPerson read awards and the Wikipedia bio from the
 	// metadata server; AwardWinners its award-winning TMDB IDs (the Award
 	// winners collection). nil hides them.
@@ -191,7 +194,11 @@ func (s *services) fill() {
 		s.Lists = &requests.OutsideLists{Store: s.Store, Queue: s.Queue, Library: s.Library, Metadata: s.Metadata}
 	}
 	if s.Lists.TraktAuth == nil && s.Secrets != nil {
-		s.Lists.TraktAuth = &metadata.TraktAuth{Secrets: s.Secrets, Base: s.TraktBase}
+		s.Lists.TraktAuth = &metadata.TraktAuth{Secrets: s.Secrets, Base: s.TraktBase,
+			OwnerID: func(ctx context.Context) int64 { return accounts.OwnerID(ctx, s.Store.Read()) }}
+	}
+	if s.Lists.SimklAuth == nil && s.Secrets != nil {
+		s.Lists.SimklAuth = &metadata.SimklAuth{Secrets: s.Secrets, Base: os.Getenv("HOLYARRS_SIMKL_URL")}
 	}
 	if s.Alerts == nil && s.Secrets != nil {
 		s.Alerts = &alerts.Sender{Store: s.Store, Vault: s.Secrets, Lang: func(ctx context.Context) string { return accounts.OwnerLanguage(ctx, s.Store.Read()) }}
@@ -224,7 +231,7 @@ func (s *services) fill() {
 		WireUpdateChecks(s.Health, s.Updates)
 	}
 	if s.Media == nil && s.Secrets != nil {
-		s.Media = &mediaservers.Linker{Store: s.Store, Vault: s.Secrets, Asked: requests.AskedForLabels(s.Store), Trakt: s.Lists.TraktAuth}
+		s.Media = &mediaservers.Linker{Store: s.Store, Vault: s.Secrets, Asked: requests.AskedForLabels(s.Store), Favs: requests.FavouriteList(s.Store), Trakt: s.Lists.TraktAuth, Simkl: s.Lists.SimklAuth}
 	}
 	if s.Subtitles == nil {
 		s.Subtitles = subtitles.NewService(s.Store, s.Secrets, s.Live, s.Queue)
@@ -248,6 +255,7 @@ func (s *services) fill() {
 		if s.Downloads != nil {
 			s.Search.PackReady = s.Downloads.PackReady
 			s.Search.HasDownloader = s.Downloads.HasDownloader
+			s.Search.SendOutside = sendOutside(s.Downloads)
 		}
 	}
 }

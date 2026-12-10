@@ -1,0 +1,10 @@
+{
+	"mediaservers.openIn": "Maak oop in {name}",
+	"mediaservers.owned.title": "Tel biblioteke as besit",
+	"mediaservers.owned.hint": "Elke fliek en program in 'n biblioteek wat hier aangeskakel is, tel as besit op Verken, titelbladsye, soek en Aanvrae, en word nie weer aangevra nie. HolyArrs het nie die lêers nodig nie, so dit pas by debrid-, .strm- en afgeleë biblioteke.",
+	"mediaservers.owned.none": "Hierdie bediener het geen fliek- of TV-biblioteke nie.",
+	"mediaservers.owned.notRead": "Nog nie gelees nie",
+	"mediaservers.owned.saved": "Gestoor",
+	"mediaservers.owned.savedReading": "Gestoor. Lees nou die biblioteke",
+	"mediaservers.owned.saveFailed": "Kon nie die besitte biblioteke stoor nie"
+}

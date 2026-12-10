@@ -101,6 +101,12 @@
 	"shows.versions.cancel": "ยกเลิก",
 	"shows.versions.save": "บันทึก",
 	"shows.versions.addButton": "เพิ่มเวอร์ชัน",
+	"shows.versions.newSeasons": "ซีซันใหม่ไปอีกโฟลเดอร์",
+	"shows.versions.newSeasonsIntro": "ตอนที่คุณมีอยู่แล้วจะอยู่ที่เดิม โฟลเดอร์ใหม่จะได้เฉพาะตอนที่ขาดและตอนที่กำลังจะมา",
+	"shows.versions.newSeasonsLabel": "ซีซันใหม่",
+	"shows.versions.newSeasonsGo": "ดาวน์โหลดตอนที่ขาด",
+	"shows.versions.newSeasonsSearching": "กำลังหาตอนที่ขาดของ {name}",
+	"shows.versions.newSeasonsNoFolder": "เพิ่มโฟลเดอร์ซีรีส์อื่นที่ HolyArrs เขียนได้ก่อน (การตั้งค่า > โฟลเดอร์คลัง)",
 	"shows.sheet.noSubs": "ไม่มีคำบรรยาย",
 	"shows.sheet.default": "ค่าเริ่มต้น",
 	"shows.sheet.noneSet": "{head} · ยังไม่ได้ตั้ง",
@@ -227,5 +233,10 @@
 	"shows.page.packAtATime": "ทีละ {n} ตอน",
 	"shows.tools.packNote": "ซีซันนี้มาจากแพ็ก ทีละ {n} ตอน",
 	"shows.tools.getNext": "รับ {n} ตอนถัดไป",
-	"shows.page.packOneAtATime": "ทีละ 1 ตอน"
+	"shows.page.packOneAtATime": "ทีละ 1 ตอน",
+	"shows.page.seasonFolders": "โฟลเดอร์ซีซัน",
+	"shows.page.seasonFoldersFollow": "ตามการตั้งค่าชื่อ",
+	"shows.page.seasonFoldersOn": "โฟลเดอร์สำหรับแต่ละซีซัน",
+	"shows.page.seasonFoldersOff": "ตอนอยู่ในโฟลเดอร์ซีรีส์โดยตรง",
+	"shows.page.seasonFoldersRename": "ตอนนี้ยังไม่มีอะไรย้าย ไฟล์จะย้ายเมื่อคุณเปลี่ยนชื่อ"
 }

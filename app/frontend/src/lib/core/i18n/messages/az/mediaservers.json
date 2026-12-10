@@ -1,0 +1,10 @@
+{
+	"mediaservers.openIn": "{name} ilə aç",
+	"mediaservers.owned.title": "Kitabxanaları sahib olunan say",
+	"mediaservers.owned.hint": "Burada açılan kitabxanadakı hər film və serial Kəşf et, başlıq səhifələri, axtarış və İstəklərdə sahib olunan sayılır və yenidən istənilmir. HolyArrs-a fayllar lazım deyil, buna görə bu debrid, .strm və uzaq kitabxanalar üçün uyğundur.",
+	"mediaservers.owned.none": "Bu serverdə film və ya serial kitabxanası yoxdur.",
+	"mediaservers.owned.notRead": "Hələ oxunmayıb",
+	"mediaservers.owned.saved": "Saxlanıldı",
+	"mediaservers.owned.savedReading": "Saxlanıldı. Kitabxanalar indi oxunur",
+	"mediaservers.owned.saveFailed": "Sahib olunan kitabxanaları saxlamaq olmadı"
+}

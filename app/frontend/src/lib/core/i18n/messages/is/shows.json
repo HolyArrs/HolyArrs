@@ -101,6 +101,12 @@
 	"shows.versions.cancel": "Hætta við",
 	"shows.versions.save": "Vista",
 	"shows.versions.addButton": "Bæta við afbrigði",
+	"shows.versions.newSeasons": "Nýjar þáttaraðir í aðra möppu",
+	"shows.versions.newSeasonsIntro": "Þættir sem þú átt verða áfram þar sem þeir eru. Nýja mappan fær aðeins þætti sem vantar og þá sem eru væntanlegir.",
+	"shows.versions.newSeasonsLabel": "Nýjar þáttaraðir",
+	"shows.versions.newSeasonsGo": "Sækja þætti sem vantar",
+	"shows.versions.newSeasonsSearching": "Leitar að þáttum sem vantar í {name}",
+	"shows.versions.newSeasonsNoFolder": "Bættu fyrst við annarri þáttamöppu sem HolyArrs má skrifa í (Stillingar > Möppur safns).",
 	"shows.sheet.noSubs": "Engir skjátextar",
 	"shows.sheet.default": "Sjálfgefið",
 	"shows.sheet.noneSet": "{head} · ekkert stillt",
@@ -227,5 +233,10 @@
 	"shows.page.packAtATime": "{n} þættir í einu",
 	"shows.tools.packNote": "Þessi þáttaröð kemur úr pakka sínum {n} þætti í einu.",
 	"shows.tools.getNext": "Sækja næstu {n} þætti",
-	"shows.page.packOneAtATime": "1 þáttur í einu"
+	"shows.page.packOneAtATime": "1 þáttur í einu",
+	"shows.page.seasonFolders": "Þáttaraðamöppur",
+	"shows.page.seasonFoldersFollow": "Fylgja nafnastillingunni",
+	"shows.page.seasonFoldersOn": "Mappa fyrir hverja þáttaröð",
+	"shows.page.seasonFoldersOff": "Þættir beint í möppu þáttaraðarinnar",
+	"shows.page.seasonFoldersRename": "Ekkert færist núna. Skrár færast þegar þú endurnefnir þær."
 }

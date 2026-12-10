@@ -40,6 +40,7 @@
 	"frame.feeds.updateLabel": "Actualització",
 	"frame.shell.closeSidebar": "Tanca la barra lateral",
 	"frame.tabs.main": "Principal",
+	"frame.tabs.quick": "Enllaços ràpids",
 	"frame.tabs.attention": ", hi ha elements que requereixen atenció",
 	"frame.sidebar.label": "Barra lateral",
 	"frame.sidebar.home": "Inici de HolyArrs",
@@ -103,5 +104,6 @@
 	"frame.feeds.clearNow": "Neteja ara",
 	"frame.feeds.cleared": "Netejat del Gestor de baixades",
 	"frame.feeds.clearStill": "Encara no netejat",
-	"frame.error.pageGone": "Aquesta pàgina no existeix. Potser l'enllaç és antic o està mal escrit."
+	"frame.error.pageGone": "Aquesta pàgina no existeix. Potser l'enllaç és antic o està mal escrit.",
+	"frame.layout.pluginPages": "Pàgines de connectors"
 }

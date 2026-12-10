@@ -1,0 +1,15 @@
+{
+	"settings.layout.settings": "Mipangilio",
+	"settings.layout.home": "Nyumbani",
+	"settings.layout.sections": "Sehemu za mipangilio",
+	"settings.layout.needsAttention": "Inahitaji kuangaliwa",
+	"settings.layout.needsAttentionLower": "inahitaji kuangaliwa",
+	"settings.layout.blocked": "Huwezi kubadilisha hili",
+	"settings.layout.backToSettings": "Rudi kwenye Mipangilio",
+	"settings.layout.setPasswordFirst": "Weka nenosiri kwanza",
+	"settings.layout.setPasswordDesc": "Funguo, manenosiri, watu na nakala rudufu zinahitaji nenosiri la HolyArrs. Bado huna.",
+	"settings.layout.setPasswordLabel": "Weka nenosiri",
+	"settings.layout.signInAgainTitle": "Ingia tena kwanza",
+	"settings.layout.confirmPasswordLabel": "Thibitisha nenosiri lako",
+	"settings.layout.confirmPasswordDesc": "Funguo, manenosiri, watu na nakala rudufu zinahitaji nenosiri lako. Linafaa kwa dakika 10."
+}

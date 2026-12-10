@@ -87,6 +87,7 @@
 	"sources.uses.feed": "список найновішого",
 	"sources.uses.hand": "пошук вручну",
 	"sources.uses.none": "не використовується",
+	"sources.uses.onlyIfEmpty": "лише коли інші нічого не знаходять",
 	"sources.bridge.removeTitle": "Видалити {name}?",
 	"sources.bridge.find": "Знайти {name} у моїй мережі",
 	"sources.bridge.noneFound": "Жоден {name} не відповів у вашій мережі.",
@@ -102,5 +103,19 @@
 	"sources.bridge.brings.stays": "Ваші індексатори залишаються налаштованими в {name}.",
 	"sources.bridge.brings.had": "Індексаторів уже тут: {n}",
 	"sources.bridge.brings.hadFrom": "Імпортовано через {apps}",
-	"sources.bridge.brings.keyKept": "Залиште ключ порожнім, щоб використати вже наявний."
+	"sources.bridge.brings.keyKept": "Залиште ключ порожнім, щоб використати вже наявний.",
+	"sources.groups.title": "Відстежувані групи",
+	"sources.groups.subtitle": "Нові релізи груп, за якими ви стежите, як їх читає перевірка стрічки.",
+	"sources.groups.placeholder": "Реліз-група, наприклад FLUX",
+	"sources.groups.follow": "Стежити",
+	"sources.groups.auto": "Завантажувати саме",
+	"sources.groups.none": "Ви ще не стежите за жодною групою.",
+	"sources.groups.emptyTitle": "Релізів ще немає",
+	"sources.groups.emptyText": "Релізи відстежуваних груп з'являться тут з наступної перевірки стрічки. Перевірка триває кожні 15 хвилин.",
+	"sources.groups.seeders": "Сиди: {n}",
+	"sources.groups.inLibrary": "У бібліотеці: {name}",
+	"sources.groups.add": "Додати",
+	"sources.groups.download": "Завантажити",
+	"sources.groups.sent": "Надіслано",
+	"sources.groups.sentTo": "Надіслано до {name}"
 }

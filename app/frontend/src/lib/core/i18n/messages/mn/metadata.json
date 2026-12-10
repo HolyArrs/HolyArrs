@@ -1,0 +1,8 @@
+{
+	"metadata.details.tvShow": "ТВ цуврал",
+	"metadata.details.movie": "Кино",
+	"metadata.health.downTitle": "Мета өгөгдөл холбогдоогүй",
+	"metadata.health.down": "Буцаж ирэх хүртэл хайлт болон шинэ зураг түр зогсоно. Таны Сан ажилласаар байна.",
+	"metadata.health.back": "Мета өгөгдөл дахин холбогдлоо",
+	"metadata.health.fakeIp": "Таны рүүтер эсвэл VPN HolyArrs-г хуурамч хаяг руу (198.18.x.x) илгээж байна. Энэ ихэвчлэн Clash эсвэл Surge-ээс үүсдэг. {host}-г шууд жагсаалтад нь нэмнэ үү. Тус болохгүй бол HOLYARRS_ALLOW_FAKEIP=1 тохируулаад HolyArrs-г дахин эхлүүлнэ үү."
+}

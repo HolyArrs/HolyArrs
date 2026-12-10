@@ -140,5 +140,10 @@
 	"settings.users.showFolder": "Priečinok seriálov",
 	"settings.users.musicFolder": "Priečinok hudby",
 	"settings.users.sameAsSettings": "Predvolené",
-	"settings.users.foldersHint": "Kam sa ukladajú schválené žiadosti tejto osoby. Nikdy to nevidí. Predvolené použije Pravidlá žiadostí."
+	"settings.users.foldersHint": "Kam sa ukladajú schválené žiadosti tejto osoby. Nikdy to nevidí. Predvolené použije Pravidlá žiadostí.",
+	"settings.users.libraryAccess": "Prístup ku knižnici",
+	"settings.users.libraryAccessHint": "Keď je vypnuté, tento človek to nikdy neuvidí.",
+	"settings.users.accessMovies": "Filmy",
+	"settings.users.accessShows": "Seriály",
+	"settings.users.accessMusic": "Hudba"
 }

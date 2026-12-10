@@ -80,6 +80,7 @@ export interface AskSettings {
 	plex_watchlists_everyone?: boolean;
 	/** What people ask for is added to their Plex watchlist, when they turn it on. */
 	plex_watchlist_add?: boolean;
+	media_favourites?: boolean;
 	/** Also read the watchlists of people imported from Plex, with the owner's Plex link. */
 	plex_friends?: boolean;
 	/** The owner's own requests, Plex watchlist ones too, are approved straight away. */
@@ -99,7 +100,7 @@ export interface AskSettings {
 export interface OutsideList {
 	id: number;
 	name: string;
-	kind: 'tmdb_list' | 'trakt_list' | 'mdblist_list';
+	kind: 'tmdb_list' | 'trakt_list' | 'mdblist_list' | 'simkl_list';
 	/** What the list adds: movie or show. */
 	title_kind: 'movie' | 'show';
 	ref: string;

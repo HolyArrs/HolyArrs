@@ -1,0 +1,15 @@
+{
+	"settings.layout.settings": "సెట్టింగ్‌లు",
+	"settings.layout.home": "హోమ్",
+	"settings.layout.sections": "సెట్టింగ్‌ల విభాగాలు",
+	"settings.layout.needsAttention": "శ్రద్ధ అవసరం",
+	"settings.layout.needsAttentionLower": "శ్రద్ధ అవసరం",
+	"settings.layout.blocked": "మీరు దీన్ని మార్చలేరు",
+	"settings.layout.backToSettings": "సెట్టింగ్‌లకు తిరిగి",
+	"settings.layout.setPasswordFirst": "ముందు పాస్‌వర్డ్ సెట్ చేయండి",
+	"settings.layout.setPasswordDesc": "కీలు, పాస్‌వర్డ్‌లు, వ్యక్తులు, బ్యాకప్‌లకు HolyArrs పాస్‌వర్డ్ అవసరం. మీకు ఇంకా అది లేదు.",
+	"settings.layout.setPasswordLabel": "పాస్‌వర్డ్ సెట్ చేయండి",
+	"settings.layout.signInAgainTitle": "ముందు మళ్లీ సైన్ ఇన్ చేయండి",
+	"settings.layout.confirmPasswordLabel": "మీ పాస్‌వర్డ్ నిర్ధారించండి",
+	"settings.layout.confirmPasswordDesc": "కీలు, పాస్‌వర్డ్‌లు, వ్యక్తులు, బ్యాకప్‌లకు మీ పాస్‌వర్డ్ అవసరం. 10 నిమిషాలు చెల్లుతుంది."
+}

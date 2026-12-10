@@ -1,0 +1,15 @@
+{
+	"settings.layout.settings": "Баптаулар",
+	"settings.layout.home": "Басты бет",
+	"settings.layout.sections": "Баптаулар бөлімдері",
+	"settings.layout.needsAttention": "Назар қажет",
+	"settings.layout.needsAttentionLower": "назар қажет",
+	"settings.layout.blocked": "Мұны өзгерте алмайсыз",
+	"settings.layout.backToSettings": "Баптауларға оралу",
+	"settings.layout.setPasswordFirst": "Алдымен құпиясөз орнатыңыз",
+	"settings.layout.setPasswordDesc": "Кілттер, құпиясөздер, адамдар мен сақтық көшірмелер үшін HolyArrs құпиясөзі керек. Сізде әлі жоқ.",
+	"settings.layout.setPasswordLabel": "Құпиясөз орнату",
+	"settings.layout.signInAgainTitle": "Алдымен қайта кіріңіз",
+	"settings.layout.confirmPasswordLabel": "Құпиясөзіңізді растаңыз",
+	"settings.layout.confirmPasswordDesc": "Кілттер, құпиясөздер, адамдар мен сақтық көшірмелер үшін құпиясөзіңіз керек. 10 минутқа жарамды."
+}

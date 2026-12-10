@@ -128,7 +128,7 @@ func (fc *fileCtx) video() string {
 }
 
 func (fc *fileCtx) videoFacts() Video {
-	v := Video{Kind: fc.item.Kind, Title: fc.title.Name, Aliases: fc.title.Aliases}
+	v := Video{Kind: fc.item.Kind, Title: fc.title.SearchName(), Aliases: fc.title.SearchAliases()}
 	if fc.title.Year != nil {
 		v.Year = *fc.title.Year
 	}

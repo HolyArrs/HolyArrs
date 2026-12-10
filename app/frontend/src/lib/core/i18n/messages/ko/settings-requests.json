@@ -35,7 +35,7 @@
 	"settings.requests.plexFriends": "Plex 친구 포함",
 	"settings.requests.plexFriendsHint": "Plex에서 가져온 친구입니다. 친구들의 워치리스트는 내 Plex 연결로 읽으며 친구마다 한도가 적용됩니다.",
 	"settings.requests.plexFriendsNoLink": "먼저 설정 › 로그인에서 Plex를 연결하세요.",
-	"settings.requests.plexFriendsNone": "아직 Plex에서 가져온 사람이 없습니다.",
+	"settings.requests.plexFriendsNone": "아직 Plex에서 가져온 사람이 없습니다",
 	"settings.requests.plexFriendsRead": "워치리스트 확인 {when}",
 	"settings.requests.plexFriendsNotYet": "워치리스트를 아직 확인하지 않음",
 	"settings.requests.plexFriendsAsked": "요청: {n}",
@@ -83,5 +83,9 @@
 	"settings.requests.cleanupOn": "{service} · {size}",
 	"settings.requests.cleanupRemove": "삭제",
 	"settings.requests.plexAdd": "요청된 작품을 Plex 워치리스트에 추가",
-	"settings.requests.plexAddHint": "각자 내 계정에서 직접 켭니다. 직접 추가한 작품은 절대 빠지지 않습니다."
+	"settings.requests.plexAddHint": "각자 내 계정에서 직접 켭니다. 직접 추가한 작품은 절대 빠지지 않습니다.",
+	"settings.requests.favourites": "Jellyfin 및 Emby 즐겨찾기",
+	"settings.requests.favouritesDesc": "워치리스트가 없어서 작품이 도착하면 표시합니다.",
+	"settings.requests.favouritesOn": "요청한 작품을 즐겨찾기로 표시",
+	"settings.requests.favouritesOnHint": "각자 내 계정에서 직접 켭니다. 직접 추가한 즐겨찾기는 절대 빠지지 않습니다."
 }

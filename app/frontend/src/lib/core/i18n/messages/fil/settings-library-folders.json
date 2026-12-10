@@ -72,6 +72,7 @@
 	"settings.libraryFolders.newAudioHint": "Mga code ng wika, gaya ng it. Ang mga bagong pelikula at palabas dito ay nagsisimula sa mga ito sa pangunahing kopya. Kapag walang laman, tinatanggap ang anumang audio.",
 	"settings.libraryFolders.lookOnly": "Tingin lang: hindi kailanman babaguhin ang mga file dito",
 	"settings.libraryFolders.lookOnlyHint": "Ipinapakita ng HolyArrs ang laman ng folder na ito para alam mong mayroon ka na nito, pero hindi ito kailanman magda-download dito, magpapalit ng pangalan, maglilipat o magbubura. Para sa mga file na hawak ng ibang app, gaya ng .strm links.",
+	"settings.libraryFolders.lookOnlyOneFile": "Kung isang file lang ang ayaw mong mapalitan, gamitin na lang ang {label} sa pahina ng pamagat nito.",
 	"settings.libraryFolders.lookOnlyState": "Tingin lang",
 	"settings.libraryFolders.flat": "File mismo sa folder na ito ang mga pelikula",
 	"settings.libraryFolders.flatHint": "I-on kung nandito ang mga pelikula mo bilang file, walang sariling folder. Dito rin ise-save bilang file ang mga bagong pelikula. Hindi kailanman naglilipat ng file ang pagbago nito.",

@@ -87,6 +87,7 @@
 	"sources.uses.feed": "legújabbak listája",
 	"sources.uses.hand": "kézi keresés",
 	"sources.uses.none": "nincs használatban",
+	"sources.uses.onlyIfEmpty": "csak ha a többi semmit sem talál",
 	"sources.bridge.removeTitle": "Eltávolítod: {name}?",
 	"sources.bridge.find": "{name} keresése a hálózatomon",
 	"sources.bridge.noneFound": "Egy {name} sem válaszolt a hálózatodon.",
@@ -102,5 +103,19 @@
 	"sources.bridge.brings.stays": "Az indexereid a(z) {name} alkalmazásban maradnak beállítva.",
 	"sources.bridge.brings.had": "{n} indexer már itt van",
 	"sources.bridge.brings.hadFrom": "Importálva innen: {apps}",
-	"sources.bridge.brings.keyKept": "Hagyd üresen a kulcsot, hogy a meglévőt használja."
+	"sources.bridge.brings.keyKept": "Hagyd üresen a kulcsot, hogy a meglévőt használja.",
+	"sources.groups.title": "Követett csoportok",
+	"sources.groups.subtitle": "A követett kiadócsoportok új kiadásai, ahogy a hírcsatorna-ellenőrzés olvassa őket.",
+	"sources.groups.placeholder": "Kiadócsoport, pl. FLUX",
+	"sources.groups.follow": "Követés",
+	"sources.groups.auto": "Letöltés magától",
+	"sources.groups.none": "Még nem követsz csoportot.",
+	"sources.groups.emptyTitle": "Még nincs kiadás",
+	"sources.groups.emptyText": "A követett csoportok kiadásai a következő hírcsatorna-ellenőrzéstől itt jelennek meg. Az ellenőrzés 15 percenként fut.",
+	"sources.groups.seeders": "Seederek: {n}",
+	"sources.groups.inLibrary": "A könyvtárban: {name}",
+	"sources.groups.add": "Hozzáadás",
+	"sources.groups.download": "Letöltés",
+	"sources.groups.sent": "Elküldve",
+	"sources.groups.sentTo": "Elküldve ide: {name}"
 }

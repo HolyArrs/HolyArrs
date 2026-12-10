@@ -72,6 +72,7 @@
 	"settings.libraryFolders.newAudioHint": "Tungumálakóðar, t.d. it. Nýjar kvikmyndir og þættir hér fá þá á aðaleintakið. Autt tekur hvaða hljóð sem er.",
 	"settings.libraryFolders.lookOnly": "Aðeins skoða: aldrei breyta skrám hér",
 	"settings.libraryFolders.lookOnlyHint": "HolyArrs sýnir hvað er í þessari möppu svo þú vitir að þú átt það, en sækir aldrei í hana, endurnefnir, færir eða eyðir neinu þar. Fyrir skrár sem annað forrit sér um, eins og .strm-tengla.",
+	"settings.libraryFolders.lookOnlyOneFile": "Til að koma aðeins í veg fyrir að einni skrá sé skipt út skaltu frekar nota {label} á síðu titilsins.",
 	"settings.libraryFolders.lookOnlyState": "Aðeins skoða",
 	"settings.libraryFolders.flat": "Myndir eru skrár beint í þessari möppu",
 	"settings.libraryFolders.flatHint": "Kveiktu á þessu ef myndirnar þínar eru hér sem skrár án sér möppu. Nýjar myndir vistast þá hér líka sem skrár. Breyting hér færir aldrei skrá.",

@@ -140,5 +140,10 @@
 	"settings.users.showFolder": "Sarjade kaust",
 	"settings.users.musicFolder": "Muusika kaust",
 	"settings.users.sameAsSettings": "Vaikimisi",
-	"settings.users.foldersHint": "Kuhu selle inimese kinnitatud päringud salvestatakse. Ta ei näe seda kunagi. Vaikimisi kasutab taotluste reegleid."
+	"settings.users.foldersHint": "Kuhu selle inimese kinnitatud päringud salvestatakse. Ta ei näe seda kunagi. Vaikimisi kasutab taotluste reegleid.",
+	"settings.users.libraryAccess": "Juurdepääs kogule",
+	"settings.users.libraryAccessHint": "Väljalülitatuna ei näe see inimene seda kunagi.",
+	"settings.users.accessMovies": "Filmid",
+	"settings.users.accessShows": "Sarjad",
+	"settings.users.accessMusic": "Muusika"
 }

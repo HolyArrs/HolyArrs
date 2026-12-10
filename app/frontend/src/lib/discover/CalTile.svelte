@@ -21,6 +21,7 @@
 		mode = 'library',
 		look = { ...DEFAULT_LOOK, region: 'global' },
 		onfollow,
+		compact = false
 	}: {
 		g: CalGroup;
 		today: string;
@@ -28,6 +29,7 @@
 		/** Everyone's follows names who follows the title. */ mode?: Follows;
 		/** Which caption each kind shows. */ look?: CaptionLook;
 		/** Follow or stop following the title (a bell on the art). */ onfollow?: (e: CalendarEntry, on: boolean) => void;
+		/** A slim row: small picture, name beside it (every day but today). */ compact?: boolean;
 	} = $props();
 
 	const e = $derived<CalendarEntry>(g.lead);
@@ -54,7 +56,7 @@
 
 </script>
 
-<article class="ct" class:album={e.kind === 'album'} class:stacked={n > 1} class:past={g.day < today} data-testid="cal-tile">
+<article class="ct" class:compact class:album={e.kind === 'album'} class:stacked={n > 1} class:past={g.day < today} data-testid="cal-tile">
 	<div class="pile">
 		{#if n > 1}<span class="layer l2" aria-hidden="true"></span><span class="layer l1" aria-hidden="true"></span>{/if}
 		<a class="art" href={page} onclick={show} aria-haspopup="dialog" aria-label={[entryTitle(e), groupTag(g), ...lines].filter(Boolean).join(', ')}>
@@ -76,6 +78,7 @@
 		{/if}
 	</div>
 	{#snippet capLines()}
+		{#if compact}<p class="cap cname">{entryTitle(e)}</p>{/if}
 		{#each lines as l, i (i)}<p class="cap" class:when={i === 0} data-testid="cal-cap">{l}{#if have && i === lines.length - 1}<span class="have"> {t('discover.calTile.inTheLibrary')}</span>{/if}</p>{/each}
 	{/snippet}
 	<button type="button" class="caps tap" onclick={() => (open = true)} aria-haspopup="dialog" data-testid="cal-open">{@render capLines()}</button>
@@ -110,6 +113,17 @@
 	.bell { position: absolute; top: 8px; right: 8px; }
 	.bell.on :global(.ui-ibtn) { color: var(--accent-text); background: color-mix(in srgb, var(--surface-1) 88%, transparent); }
 	.who { display: flex; min-width: 0; }
+	/* Compact: a slim row with a small picture and the name beside it, so a week of the same show doesn't fill the screen. */
+	.ct.compact { position: relative; display: grid; grid-template-columns: 128px minmax(0, 1fr); column-gap: 12px; align-items: center; padding-right: 44px; }
+	.compact .pile { position: static; padding-bottom: 0; }
+	.compact .layer, .compact .on-art .name { display: none; }
+	.compact .on-art { bottom: 6%; }
+	.compact .art { border-radius: 8px; }
+	.compact .caps { height: auto; max-height: 58px; }
+	.compact .bell { top: 50%; right: 0; translate: 0 -50%; }
+	.compact .who { grid-column: 2; }
+	.cap.cname { color: var(--text); font-weight: 600; white-space: normal; display: -webkit-box; -webkit-line-clamp: 1; line-clamp: 1; -webkit-box-orient: vertical; }
+	@media (max-width: 420px) { .ct.compact { grid-template-columns: 96px minmax(0, 1fr); } }
 	@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
 		.art:hover { transform: translateY(var(--lift)); box-shadow: var(--shadow-lift); }
 	}

@@ -101,6 +101,12 @@
 	"shows.versions.cancel": "Anuluj",
 	"shows.versions.save": "Zapisz",
 	"shows.versions.addButton": "Dodaj odmianę",
+	"shows.versions.newSeasons": "Nowe sezony do innego folderu",
+	"shows.versions.newSeasonsIntro": "Odcinki, które już masz, zostają na miejscu. Nowy folder dostaje tylko brakujące i nadchodzące odcinki.",
+	"shows.versions.newSeasonsLabel": "Nowe sezony",
+	"shows.versions.newSeasonsGo": "Pobierz brakujące odcinki",
+	"shows.versions.newSeasonsSearching": "Szukanie brakujących odcinków: {name}",
+	"shows.versions.newSeasonsNoFolder": "Najpierw dodaj inny folder seriali, do którego HolyArrs może zapisywać (Ustawienia > Foldery biblioteki).",
 	"shows.sheet.noSubs": "Brak napisów",
 	"shows.sheet.default": "Domyślne",
 	"shows.sheet.noneSet": "{head} · nic nie ustawiono",
@@ -227,5 +233,10 @@
 	"shows.page.packAtATime": "Odcinki: po {n} naraz",
 	"shows.tools.packNote": "Ten sezon przychodzi z paczki, po {n} naraz.",
 	"shows.tools.getNext": "Pobierz następne odcinki ({n})",
-	"shows.page.packOneAtATime": "Po 1 odcinku naraz"
+	"shows.page.packOneAtATime": "Po 1 odcinku naraz",
+	"shows.page.seasonFolders": "Foldery sezonów",
+	"shows.page.seasonFoldersFollow": "Według ustawienia nazw",
+	"shows.page.seasonFoldersOn": "Folder dla każdego sezonu",
+	"shows.page.seasonFoldersOff": "Odcinki bezpośrednio w folderze serialu",
+	"shows.page.seasonFoldersRename": "Teraz nic się nie przenosi. Pliki przeniosą się, gdy zmienisz ich nazwy."
 }

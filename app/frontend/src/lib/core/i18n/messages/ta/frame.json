@@ -40,6 +40,7 @@
 	"frame.feeds.updateLabel": "புதுப்பி",
 	"frame.shell.closeSidebar": "பக்கப்பட்டியை மூடு",
 	"frame.tabs.main": "முதன்மை",
+	"frame.tabs.quick": "விரைவு இணைப்புகள்",
 	"frame.tabs.attention": ", உருப்படிகளுக்குக் கவனம் தேவை",
 	"frame.sidebar.label": "பக்கப்பட்டி",
 	"frame.sidebar.home": "HolyArrs முகப்பு",
@@ -103,5 +104,6 @@
 	"frame.feeds.clearNow": "இப்போதே அழி",
 	"frame.feeds.cleared": "பதிவிறக்கியிலிருந்து அழிக்கப்பட்டது",
 	"frame.feeds.clearStill": "இன்னும் அழிக்கப்படவில்லை",
-	"frame.error.pageGone": "இந்தப் பக்கம் இல்லை. இணைப்பு பழையதாகவோ தவறாக எழுதப்பட்டதாகவோ இருக்கலாம்."
+	"frame.error.pageGone": "இந்தப் பக்கம் இல்லை. இணைப்பு பழையதாகவோ தவறாக எழுதப்பட்டதாகவோ இருக்கலாம்.",
+	"frame.layout.pluginPages": "செருகுநிரல் பக்கங்கள்"
 }

@@ -63,6 +63,29 @@ func (r *run) titleHere(t *TitlePlan) int64 {
 func (r *run) title(it Item) (string, string) {
 	t := it.Title
 	if id := r.titleHere(t); id != 0 {
+		// Added while this import ran (a list sync, downloads auto-add) and
+		// still empty: it takes the old app's files where they are, so they
+		// are not searched for again (#1884).
+		// A merged movie's main copy only when its 4K copy has a folder of
+		// its own; that 4K copy is added by hand, as for any title here.
+		if t.Music == nil && (t.FourK == nil || fourKOwnFolder(t)) {
+			if vid, lfID := r.emptyMain(id, t); vid != 0 {
+				dir := filepath.ToSlash(filepath.Join(filepath.FromSlash(t.Library), t.Folder))
+				if r.dry {
+					return ResAdopt, "uses the folder " + dir + " where it is; no file is moved or renamed"
+				}
+				if r.linkEmpty(id, vid, lfID, t) {
+					_ = r.recordQualities(id, t)
+					d := "uses the folder " + dir + " where it is"
+					if t.FourK != nil {
+						if _, fourK := r.copyVersions(id, t); fourK == 0 {
+							d += "; add its 4K copy on the title page"
+						}
+					}
+					return ResAdopted, d
+				}
+			}
+		}
 		if t.Music == nil {
 			// Moving again after reading the old app brings the quality it
 			// recorded for each file to titles moved before.
@@ -233,7 +256,7 @@ func (r *run) title(it Item) (string, string) {
 				// files wait for the person, never filling episodes by the
 				// old app's season numbers.
 				c.ID, c.SeasonsDiffer, other = sid, o != "", o
-				c.EpisodeOrder, c.NewSeasons = t.EpisodeOrder, t.NewSeasons
+				c.Seasons, c.EpisodeOrder, c.NewSeasons, c.SeasonFolders = library.SeasonsAll, t.EpisodeOrder, t.NewSeasons, t.SeasonFolders
 			}
 			var e error
 			actx := r.ctx
@@ -409,8 +432,8 @@ func (r *run) addNoFiles(lfID int64, t *TitlePlan, seasonsDiffer bool) (int64, e
 		return id, err
 	case "show":
 		id, _, err := shows.New(r.m.Library).AddShow(r.ctx, t.ID, shows.ShowAddOptions{LibraryFolderID: lfID, WhyAdded: "import",
-			Adopt: &shows.ShowAdoption{FolderName: t.Folder, LibraryPath: filepath.FromSlash(t.Library)}, SeasonsDiffer: seasonsDiffer,
-			EpisodeOrder: t.EpisodeOrder, NewSeasons: t.NewSeasons}, r.by)
+			Adopt: &shows.ShowAdoption{FolderName: t.Folder, LibraryPath: filepath.FromSlash(t.Library)}, Seasons: library.SeasonsAll, SeasonsDiffer: seasonsDiffer,
+			EpisodeOrder: t.EpisodeOrder, NewSeasons: t.NewSeasons, SeasonFolders: t.SeasonFolders}, r.by)
 		return id, err
 	case "artist":
 		id, _, err := r.m.Library.AddArtist(r.ctx, t.ID, library.ArtistAddOptions{LibraryFolderID: lfID, WhyAdded: "import",

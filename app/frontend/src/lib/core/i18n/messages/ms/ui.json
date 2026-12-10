@@ -89,7 +89,7 @@
 	"ui.titleReviews.someone": "Seseorang",
 	"ui.titleReviews.watchingNow": "{count} sedang menonton sekarang",
 	"ui.titleReviews.noScoreYet": "Belum ada skor.",
-	"ui.titleReviews.nothingHereYet": "Belum ada apa-apa di sini.",
+	"ui.titleReviews.nothingHereYet": "Belum ada apa-apa di sini",
 	"ui.titleReviews.showIt": "Tunjukkan",
 	"ui.titleReviews.more": "Lagi",
 	"ui.titleReviews.fromAuthor": "daripada {author}",
@@ -210,6 +210,7 @@
 	"ui.titleStatus.missing": "Hilang",
 	"ui.titleStatus.waiting": "Menunggu",
 	"ui.titleStatus.approved": "Diluluskan",
+	"ui.titleStatus.approvedLooking": "Diluluskan · mencari salinan",
 	"ui.titleStatus.declined": "Ditolak",
 	"ui.titleStatus.failed": "Gagal",
 	"ui.titleStatus.comingSoon": "Akan datang",
@@ -234,5 +235,6 @@
 	"ui.ask.turnOff": "Matikan",
 	"ui.ask.markFailed": "Tandakan gagal",
 	"ui.ask.reset": "Tetap semula",
-	"ui.ask.import": "Import"
+	"ui.ask.import": "Import",
+	"ui.chip.excluded": "dikecualikan"
 }

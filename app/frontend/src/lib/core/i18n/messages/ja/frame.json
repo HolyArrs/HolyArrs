@@ -40,6 +40,7 @@
 	"frame.feeds.updateLabel": "アップデート",
 	"frame.shell.closeSidebar": "サイドバーを閉じる",
 	"frame.tabs.main": "メイン",
+	"frame.tabs.quick": "クイックリンク",
 	"frame.tabs.attention": "、要確認の項目あり",
 	"frame.sidebar.label": "サイドバー",
 	"frame.sidebar.home": "HolyArrs のホーム",
@@ -103,5 +104,6 @@
 	"frame.feeds.clearNow": "今すぐ消去",
 	"frame.feeds.cleared": "ダウンローダーから消去しました",
 	"frame.feeds.clearStill": "まだ消去されていません",
-	"frame.error.pageGone": "このページはありません。リンクが古いか、入力が間違っている可能性があります。"
+	"frame.error.pageGone": "このページはありません。リンクが古いか、入力が間違っている可能性があります。",
+	"frame.layout.pluginPages": "プラグインのページ"
 }

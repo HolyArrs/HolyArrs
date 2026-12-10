@@ -123,7 +123,7 @@ func homeArtOf(backdrop, logo string, artwork sql.NullString) homeArt {
 // Following, Coming soon).
 func (h *Handlers) home(w http.ResponseWriter, r *http.Request) {
 	who, signed := webserver.From(r.Context())
-	v := homeViewer{Owner: !signed || who.Has(webserver.PermManageLibrary), Approver: !signed || who.Has(webserver.PermApprove), Kid: h.KidMax(r) != ""}
+	v := homeViewer{Owner: !signed || who.Has(webserver.PermManageLibrary), Approver: !signed || who.Has(webserver.PermApprove), Kid: h.KidMax(r).Max != ""}
 	if v.Kid {
 		v.Owner, v.Approver = false, false
 	}
@@ -250,6 +250,8 @@ type homeLibraryKind struct {
 	Missing     int   `json:"missing"`
 	Downloading int   `json:"downloading"`
 	Size        int64 `json:"size"`
+	// Better counts items under Good enough, for /metrics only.
+	Better int `json:"-"`
 }
 
 // homeLibraryCounts counts the Library per kind in one query, for the kinds
@@ -276,7 +278,8 @@ func homeLibraryCounts(ctx context.Context, db *sql.DB, where string, args []any
 			COALESCE(sum(s.state IN ('in_library', 'better_wanted')), 0),
 			COALESCE(sum((s.state IN ('wanted', 'chosen') AND i.keep_up_to_date = 1 AND (i.kind != 'episode' OR i.air_date <= ?)) OR s.state IN ('searching', 'held', 'failed', 'needs_a_decision', 'rejected')), 0),
 			COALESCE(sum(s.state IN ('downloading', 'stalled', 'importing')), 0),
-			COALESCE(sum(CASE WHEN f.state = 'present' AND s.state IN ('in_library', 'better_wanted') THEN f.size END), 0)
+			COALESCE(sum(CASE WHEN f.state = 'present' AND s.state IN ('in_library', 'better_wanted') THEN f.size END), 0),
+			COALESCE(sum(s.state = 'better_wanted'), 0)
 		FROM titles t
 		LEFT JOIN gi i ON i.title_id = t.id
 		LEFT JOIN parts p ON p.id = i.part_id
@@ -292,7 +295,7 @@ func homeLibraryCounts(ctx context.Context, db *sql.DB, where string, args []any
 	for rows.Next() {
 		var kind string
 		var c homeLibraryKind
-		if err := rows.Scan(&kind, &c.Titles, &c.Parts, &c.Items, &c.OnDisk, &c.Missing, &c.Downloading, &c.Size); err != nil {
+		if err := rows.Scan(&kind, &c.Titles, &c.Parts, &c.Items, &c.OnDisk, &c.Missing, &c.Downloading, &c.Size, &c.Better); err != nil {
 			return nil, err
 		}
 		out[kind] = c
@@ -568,16 +571,7 @@ func homeAskProgress(ctx context.Context, db *sql.DB, userID int64) (map[string]
 func homeComingSoon(ctx context.Context, db *sql.DB, where string, args []any, now time.Time) ([]HomeCard, error) {
 	from, until := database.FormatTime(now), database.FormatTime(now.AddDate(0, 0, homeSeasonDays))
 	day := func(v string) string { return v[:min(len(v), 10)] }
-	rows, err := db.QueryContext(ctx, `SELECT t.id, t.kind, t.name, t.year, t.backdrop, t.logo, t.artwork, min(x.at), x.season, x.episode, x.timed, x.air_day FROM (
-			SELECT i.title_id AS id, i.air_date AS at, json_extract(i.numbers, '$.season') AS season, json_extract(i.numbers, '$.episode') AS episode,
-					i.air_timed AS timed, i.air_day AS air_day
-				FROM items i WHERE i.kind = 'episode' AND i.air_date >= ? AND i.air_date <= ?
-			UNION ALL SELECT md.id, md.d, NULL, NULL, NULL, NULL FROM (
-				SELECT id, cinema_date AS d FROM titles UNION ALL SELECT id, digital_date FROM titles UNION ALL SELECT id, physical_date FROM titles) md
-				WHERE md.d >= ? AND md.d <= ? AND NOT EXISTS (SELECT 1 FROM items mi JOIN slots ms ON ms.item_id = mi.id
-					WHERE mi.title_id = md.id AND ms.state IN ('in_library', 'better_wanted'))
-		) x JOIN titles t ON t.id = x.id WHERE `+where+`
-		GROUP BY t.id ORDER BY min(x.at), t.id LIMIT ?`, append(append([]any{from, until, day(from), until}, args...), homeCardsMax)...)
+	rows, err := db.QueryContext(ctx, homeComingSoonSQL(where), append(append([]any{from, until, day(from), until}, args...), homeCardsMax)...)
 	if err != nil {
 		return nil, err
 	}
@@ -607,10 +601,26 @@ func homeComingSoon(ctx context.Context, db *sql.DB, where string, args []any, n
 	return out, rows.Err()
 }
 
+// homeComingSoonSQL is Coming soon's query. The CROSS JOIN keeps SQLite
+// reaching slots through items_title for each upcoming movie; a plain JOIN
+// let it scan slots_state instead (22 s on a 44,000-title Library).
+func homeComingSoonSQL(where string) string {
+	return `SELECT t.id, t.kind, t.name, t.year, t.backdrop, t.logo, t.artwork, min(x.at), x.season, x.episode, x.timed, x.air_day FROM (
+			SELECT i.title_id AS id, i.air_date AS at, json_extract(i.numbers, '$.season') AS season, json_extract(i.numbers, '$.episode') AS episode,
+					i.air_timed AS timed, i.air_day AS air_day
+				FROM items i WHERE i.kind = 'episode' AND i.air_date >= ? AND i.air_date <= ?
+			UNION ALL SELECT md.id, md.d, NULL, NULL, NULL, NULL FROM (
+				SELECT id, cinema_date AS d FROM titles UNION ALL SELECT id, digital_date FROM titles UNION ALL SELECT id, physical_date FROM titles) md
+				WHERE md.d >= ? AND md.d <= ? AND NOT EXISTS (SELECT 1 FROM items mi CROSS JOIN slots ms ON ms.item_id = mi.id
+					WHERE mi.title_id = md.id AND ms.state IN ('in_library', 'better_wanted'))
+		) x JOIN titles t ON t.id = x.id WHERE ` + where + `
+		GROUP BY t.id ORDER BY min(x.at), t.id LIMIT ?`
+}
+
 // homeAirDay is the day an episode airs (YYYY-MM-DD) and the time Home sends
 // for it. A timed episode is shown on the server's local day and sent with
 // its offset, so its first ten characters are that day. A day-only episode
-// is stored as the day's end (midnight UTC after it), so its own air day is
+// is stored at the start of its day (midnight UTC), so its own air day is
 // used and sent as it is.
 func homeAirDay(at string, timed bool, airDay string, loc *time.Location) (day, sent string) {
 	t, err := time.Parse(time.RFC3339, at)
@@ -621,7 +631,7 @@ func homeAirDay(at string, timed bool, airDay string, loc *time.Location) (day, 
 	case !timed && len(airDay) >= 10:
 		return airDay[:10], airDay[:10]
 	case !timed && err == nil:
-		d := t.UTC().Add(-time.Second).Format("2006-01-02")
+		d := t.UTC().Format("2006-01-02")
 		return d, d
 	}
 	return at[:min(len(at), 10)], at

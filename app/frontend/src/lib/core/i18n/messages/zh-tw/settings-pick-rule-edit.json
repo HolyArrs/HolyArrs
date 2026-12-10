@@ -113,5 +113,9 @@
 	"settings.pickRuleEdit.device.fire_tv": "Fire TV",
 	"settings.pickRuleEdit.device.roku": "Roku",
 	"settings.pickRuleEdit.device.chromecast": "Chromecast",
-	"settings.pickRuleEdit.device.web_browser": "網頁瀏覽器"
+	"settings.pickRuleEdit.device.web_browser": "網頁瀏覽器",
+	"settings.pickRuleEdit.spanishVersions": "西班牙語版本",
+	"settings.pickRuleEdit.spanishVersionsHint": "選擇想要的西班牙語配音：西班牙的卡斯提亞語或拉丁美洲的 Latino。名稱中沒有版本的副本絕不會取代你選的版本。不選：任意。",
+	"settings.pickRuleEdit.spanishCast": "卡斯提亞語（西班牙）",
+	"settings.pickRuleEdit.spanishLat": "Latino"
 }

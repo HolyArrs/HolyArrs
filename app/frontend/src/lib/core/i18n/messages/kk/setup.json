@@ -1,0 +1,21 @@
+{
+	"setup.reconnect": "Қайта қосылу",
+	"setup.testNow": "Қазір тексеру",
+	"setup.movies": "Фильмдер",
+	"setup.tvShows": "Сериалдар",
+	"setup.music": "Музыка",
+	"setup.subtitles": "Субтитрлер",
+	"setup.fullPath": "Қалтаның толық жолын жазыңыз, мысалы {path}.",
+	"setup.folderUsed": "Бұл қалта қолданылып тұр немесе қолданылып тұрған қалтаның ішінде.",
+	"setup.folderMissing": "Ондай қалта жоқ. Жолды тексеріңіз.",
+	"setup.addFolderOrOff": "Қалта қосыңыз немесе «Әзірге өткізу» басыңыз.",
+	"setup.notAnswering": "HolyArrs жауап бермей тұр. Сәлден соң қайталап көріңіз.",
+	"setup.addUserPasswordHint": "Пайдаланушы аты мен құпиясөзді қосыңыз.",
+	"setup.folders": "Қалталар",
+	"setup.downloader": "Жүктеуші",
+	"setup.source": "Дереккөз",
+	"setup.alertsNeedKeyOne": "Хабарламалар: 1-іне кілт керек",
+	"setup.alertsNeedKey": "Хабарламалар: {n}-іне кілт керек",
+	"setup.folderNoAccess": "HolyArrs бұл қалтаны аша алмайды. Оның рұқсаттарын тексеріңіз.",
+	"setup.folderCantUse": "HolyArrs бұл қалтаны қолдана алмайды. Жолды тексеріңіз."
+}

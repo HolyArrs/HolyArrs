@@ -87,6 +87,7 @@
 	"sources.uses.feed": "lista de lo más reciente",
 	"sources.uses.hand": "búsqueda manual",
 	"sources.uses.none": "sin uso",
+	"sources.uses.onlyIfEmpty": "solo cuando las demás no encuentran nada",
 	"sources.bridge.removeTitle": "¿Quitar {name}?",
 	"sources.bridge.find": "Buscar {name} en mi red",
 	"sources.bridge.noneFound": "Ningún {name} respondió en tu red.",
@@ -102,5 +103,19 @@
 	"sources.bridge.brings.stays": "Tus indexadores siguen configurados en {name}.",
 	"sources.bridge.brings.had": "{n} indexadores ya aquí",
 	"sources.bridge.brings.hadFrom": "Importados mediante {apps}",
-	"sources.bridge.brings.keyKept": "Deja la clave vacía para usar la que ya tienen."
+	"sources.bridge.brings.keyKept": "Deja la clave vacía para usar la que ya tienen.",
+	"sources.groups.title": "Grupos seguidos",
+	"sources.groups.subtitle": "Lanzamientos nuevos de los grupos que sigues, tal como los lee la revisión del feed.",
+	"sources.groups.placeholder": "Grupo de lanzamiento, como FLUX",
+	"sources.groups.follow": "Seguir",
+	"sources.groups.auto": "Descargar solo",
+	"sources.groups.none": "Todavía no sigues ningún grupo.",
+	"sources.groups.emptyTitle": "Todavía no hay lanzamientos",
+	"sources.groups.emptyText": "Los lanzamientos de los grupos que sigues aparecen aquí desde la próxima revisión del feed. Las revisiones se hacen cada 15 minutos.",
+	"sources.groups.seeders": "Semillas: {n}",
+	"sources.groups.inLibrary": "En la biblioteca: {name}",
+	"sources.groups.add": "Añadir",
+	"sources.groups.download": "Descargar",
+	"sources.groups.sent": "Enviado",
+	"sources.groups.sentTo": "Enviado a {name}"
 }
