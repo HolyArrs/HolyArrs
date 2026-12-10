@@ -35,7 +35,7 @@
 	"settings.requests.plexFriends": "Sertakan rakan Plex",
 	"settings.requests.plexFriendsHint": "Rakan yang anda import daripada Plex. Senarai tontonan mereka dibaca melalui pautan Plex anda, dan Had setiap rakan terpakai.",
 	"settings.requests.plexFriendsNoLink": "Pautkan Plex dahulu dalam Tetapan › Log masuk.",
-	"settings.requests.plexFriendsNone": "Belum ada sesiapa diimport daripada Plex.",
+	"settings.requests.plexFriendsNone": "Belum ada sesiapa diimport daripada Plex",
 	"settings.requests.plexFriendsRead": "Senarai tontonan disemak {when}",
 	"settings.requests.plexFriendsNotYet": "Senarai tontonan belum disemak",
 	"settings.requests.plexFriendsAsked": "Permintaan: {n}",

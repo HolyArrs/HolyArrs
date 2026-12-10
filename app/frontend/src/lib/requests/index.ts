@@ -38,7 +38,7 @@ export { hasFile } from './reports.ts';
 export { kindAsks, limitValue } from './ask-words.ts';
 export { libraryMoments } from './ask-words.ts';
 export { limitKinds } from './ask-words.ts';
-export { limitLines } from './ask-words.ts';
+export { limitLines, limitSummary } from './ask-words.ts';
 export { listKinds } from './lists.ts';
 export { listLink } from './lists.ts';
 export { listReports } from './reports.ts';

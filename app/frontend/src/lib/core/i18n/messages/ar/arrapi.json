@@ -57,6 +57,7 @@
 	"arrapi.keys.revoke": "إلغاء",
 	"arrapi.ai.title": "اربط تطبيق ذكاء اصطناعي",
 	"arrapi.ai.startAgain": "ابدأ من جديد من تطبيق الذكاء الاصطناعي.",
+	"arrapi.ai.linkGone": "انتهت صلاحية هذا الرابط أو أنه غير مكتمل.",
 	"arrapi.ai.loading": "جارٍ التحميل…",
 	"arrapi.ai.connected": "{name} متصل",
 	"arrapi.ai.connectedBody": "ارجع إلى {name}؛ يمكنك إغلاق هذه العلامة. لقطع الاتصال لاحقًا، ألغِ مفتاحه ضمن الإعدادات، تطبيقات الذكاء الاصطناعي.",

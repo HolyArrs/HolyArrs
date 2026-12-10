@@ -428,47 +428,6 @@ func planRename(ctx context.Context, db Reader, ns mediafiles.NamingSettings, ti
 	if err != nil {
 		return nil, err
 	}
-	if len(titles) == 0 {
-		return []RenameStep{}, nil
-	}
-	lfs, err := database.Select[mediafiles.LibraryFolder](ctx, db, "library_folders", "1=1")
-	if err != nil {
-		return nil, err
-	}
-	libFolders := make(map[int64]mediafiles.LibraryFolder, len(lfs))
-	for _, lf := range lfs {
-		libFolders[lf.ID] = lf
-	}
-	tIDs := make([]int64, len(titles))
-	for i, t := range titles {
-		tIDs[i] = t.ID
-	}
-	rawTIDs, _ := json.Marshal(tIDs)
-	vs, err := database.Select[mediafiles.Version](ctx, db, "versions", "title_id IN (SELECT value FROM json_each(?))", string(rawTIDs))
-	if err != nil {
-		return nil, err
-	}
-	versions := make(map[int64]mediafiles.Version, len(vs))
-	verIDs := make([]int64, len(vs))
-	for i, v := range vs {
-		versions[v.ID] = v
-		verIDs[i] = v.ID
-	}
-	filesByTitle := map[int64][]mediafiles.File{}
-	if len(verIDs) > 0 {
-		rawVIDs, _ := json.Marshal(verIDs)
-		allFiles, err := database.Select[mediafiles.File](ctx, db, "files",
-			"state = 'present' AND role = 'main' AND version_id IN (SELECT value FROM json_each(?)) ORDER BY id", string(rawVIDs))
-		if err != nil {
-			return nil, err
-		}
-		for _, f := range allFiles {
-			if v, ok := versions[f.VersionID]; ok {
-				filesByTitle[v.TitleID] = append(filesByTitle[v.TitleID], f)
-			}
-		}
-	}
-	batch := &renameBatch{versions: versions, folders: libFolders}
 	out := []RenameStep{}
 	claimed := map[string]int64{} // new movie folder -> the Version moving into it
 	var sf *showFolderPlan
@@ -477,17 +436,21 @@ func planRename(ctx context.Context, db Reader, ns mediafiles.NamingSettings, ti
 			return nil, err
 		}
 	}
+	filesByTitle, rows, err := mainFiles(ctx, db, titles)
+	if err != nil {
+		return nil, err
+	}
 	for _, t := range titles {
 		files := filesByTitle[t.ID]
 		if sf == nil || t.Kind != "show" {
-			steps, err := planTitle(ctx, db, ns, t, files, claimed, nil, batch)
+			steps, err := planTitle(ctx, db, ns, t, files, claimed, nil, rows)
 			if err != nil {
 				return nil, err
 			}
 			out = append(out, steps...)
 			continue
 		}
-		steps, err := sf.plan(ctx, db, ns, t, files, claimed, batch)
+		steps, err := sf.plan(ctx, db, ns, t, files, claimed, rows)
 		if err != nil {
 			return nil, err
 		}
@@ -496,26 +459,31 @@ func planRename(ctx context.Context, db Reader, ns mediafiles.NamingSettings, ti
 	return out, nil
 }
 
-type renameBatch struct {
-	versions map[int64]mediafiles.Version
-	folders  map[int64]mediafiles.LibraryFolder
-}
-
 // planTitle plans the main Files of one Title. folders, when set, holds
 // the new show folder of each Version (by id) or why it keeps its own.
-func planTitle(ctx context.Context, db Reader, ns mediafiles.NamingSettings, t mediafiles.Title, files []mediafiles.File, claimed map[string]int64, folders map[int64]folderChoice, batch *renameBatch) ([]RenameStep, error) {
+func planTitle(ctx context.Context, db Reader, ns mediafiles.NamingSettings, t mediafiles.Title, files []mediafiles.File, claimed map[string]int64, folders map[int64]folderChoice, rows planRows) ([]RenameStep, error) {
 	out := []RenameStep{}
 	{
 		taken := map[string]bool{}
 		albums := map[int64]albumFacts{}
+		versions, folderRows := rows.versions, rows.folders
+		if versions == nil {
+			versions, folderRows = map[int64]mediafiles.Version{}, map[int64]mediafiles.LibraryFolder{}
+		}
 		for _, f := range files {
-			v, ok := batch.versions[f.VersionID]
+			v, ok := versions[f.VersionID]
 			if !ok {
-				return nil, database.ErrNotFound
+				if err := database.Get(ctx, db, "versions", f.VersionID, &v); err != nil {
+					return nil, err
+				}
+				versions[f.VersionID] = v
 			}
-			lf, ok := batch.folders[v.LibraryFolderID]
+			lf, ok := folderRows[v.LibraryFolderID]
 			if !ok {
-				return nil, database.ErrNotFound
+				if err := database.Get(ctx, db, "library_folders", v.LibraryFolderID, &lf); err != nil {
+					return nil, err
+				}
+				folderRows[v.LibraryFolderID] = lf
 			}
 			if lf.LookOnly {
 				continue // HolyArrs never renames in a look-only folder

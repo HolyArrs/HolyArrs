@@ -37,7 +37,7 @@
 	"settings.requests.plexFriends": "د Plex ملګري شامل کړئ",
 	"settings.requests.plexFriendsHint": "هغه ملګري چې له Plex څخه مو وارد کړي. د هغوی د کتلو لیستونه ستاسو د Plex لینک له لارې لوستل کیږي، او د هر ملګري حدونه پلي کیږي.",
 	"settings.requests.plexFriendsNoLink": "لومړی Plex په ترتیبات › ننوتل کې وتړئ.",
-	"settings.requests.plexFriendsNone": "لا هیڅوک له Plex څخه نه دي وارد شوي.",
+	"settings.requests.plexFriendsNone": "لا هیڅوک له Plex څخه نه دي وارد شوي",
 	"settings.requests.plexFriendsRead": "د کتلو لیست {when} وکتل شو",
 	"settings.requests.plexFriendsNotYet": "د کتلو لیست لا نه دی کتل شوی",
 	"settings.requests.plexFriendsAsked": "غوښتنې: {n}",

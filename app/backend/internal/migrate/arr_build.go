@@ -153,12 +153,17 @@ func (r arrReader) build(in *arrRows) *Snapshot {
 			Reason: clip(str(m["message"]), 300), Episodes: blockedEpisodes(m["episodes"])})
 	}
 	if rows := in.sets["media"]; len(rows) > 0 {
-		v := first(rows[0], "autounmonitorpreviouslydownloadedmovies", "autounmonitorpreviouslydownloadedepisodes")
-		if v != nil {
+		setSetting := func(key string, val any) {
 			if s.Settings == nil {
 				s.Settings = map[string]any{}
 			}
-			s.Settings["unkeep_deleted"] = boolean(v)
+			s.Settings[key] = val
+		}
+		if v := first(rows[0], "autounmonitorpreviouslydownloadedmovies", "autounmonitorpreviouslydownloadedepisodes"); v != nil {
+			setSetting("unkeep_deleted", boolean(v))
+		}
+		if v := str(rows[0]["downloadpropersandrepacks"]); v != "" {
+			setSetting("download_propers_and_repacks", v)
 		}
 	}
 	for _, m := range in.sets["appprofiles"] {

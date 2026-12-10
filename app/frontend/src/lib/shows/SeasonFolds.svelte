@@ -3,6 +3,7 @@
 	// Season pills with a shelf of episode cards for the chosen season.
 	import Skeleton from '#lib/ui/Skeleton.svelte';
 	import Shelf from '#lib/ui/Shelf.svelte';
+	import { showFocused } from '#lib/ui/rove.ts';
 	import ArtPlaceholder from '#lib/ui/ArtPlaceholder.svelte';
 	import { runtimeWords } from '#lib/ui/TitleHero.svelte';
 	import { newSeason, newestSeason, seasonName } from './labels.ts';
@@ -76,7 +77,7 @@
 {#if seasons.length}
 	<section class="tp-section seasons" aria-labelledby="h-seasons" data-testid="season-row">
 		<h2 id="h-seasons" class="tp-h2">{t('shows.folds.seasons')}</h2>
-		<div class="pills" role="group" aria-label={t('shows.picker.season')}>
+		<div class="pills" role="group" aria-label={t('shows.picker.season')} onfocusin={showFocused}>
 			{#each ordered as s (s.number)}
 				<button type="button" class="pill" aria-pressed={shown === s.number} onclick={() => (picked = s.number)}>{seasonName(s.number)}{#if fresh === s.number}<span class="dot" aria-label={t('shows.picker.new')}></span>{/if}</button>
 			{/each}
