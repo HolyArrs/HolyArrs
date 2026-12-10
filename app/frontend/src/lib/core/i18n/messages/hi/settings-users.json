@@ -140,5 +140,10 @@
 	"settings.users.showFolder": "शो फ़ोल्डर",
 	"settings.users.musicFolder": "संगीत फ़ोल्डर",
 	"settings.users.sameAsSettings": "डिफ़ॉल्ट",
-	"settings.users.foldersHint": "इस व्यक्ति के स्वीकृत अनुरोध कहाँ सहेजे जाते हैं। वे इसे कभी नहीं देखते। डिफ़ॉल्ट रिक्वेस्ट नियमों का पालन करता है।"
+	"settings.users.foldersHint": "इस व्यक्ति के स्वीकृत अनुरोध कहाँ सहेजे जाते हैं। वे इसे कभी नहीं देखते। डिफ़ॉल्ट रिक्वेस्ट नियमों का पालन करता है।",
+	"settings.users.libraryAccess": "लाइब्रेरी तक पहुँच",
+	"settings.users.libraryAccessHint": "बंद होने पर यह व्यक्ति इसे कभी नहीं देखता।",
+	"settings.users.accessMovies": "फ़िल्में",
+	"settings.users.accessShows": "टीवी शो",
+	"settings.users.accessMusic": "संगीत"
 }

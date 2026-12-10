@@ -89,7 +89,7 @@
 	"ui.titleReviews.someone": "某人",
 	"ui.titleReviews.watchingNow": "{count} 人正在觀看",
 	"ui.titleReviews.noScoreYet": "暫無評分。",
-	"ui.titleReviews.nothingHereYet": "這裡還沒有內容。",
+	"ui.titleReviews.nothingHereYet": "這裡還沒有內容",
 	"ui.titleReviews.showIt": "顯示",
 	"ui.titleReviews.more": "更多",
 	"ui.titleReviews.fromAuthor": "來自 {author}",
@@ -210,6 +210,7 @@
 	"ui.titleStatus.missing": "缺少",
 	"ui.titleStatus.waiting": "等待中",
 	"ui.titleStatus.approved": "已核准",
+	"ui.titleStatus.approvedLooking": "已核准 · 正在尋找副本",
 	"ui.titleStatus.declined": "已拒絕",
 	"ui.titleStatus.failed": "失敗",
 	"ui.titleStatus.comingSoon": "即將推出",
@@ -234,5 +235,6 @@
 	"ui.ask.turnOff": "關閉",
 	"ui.ask.markFailed": "標記為失敗",
 	"ui.ask.reset": "重設",
-	"ui.ask.import": "匯入"
+	"ui.ask.import": "匯入",
+	"ui.chip.excluded": "已排除"
 }

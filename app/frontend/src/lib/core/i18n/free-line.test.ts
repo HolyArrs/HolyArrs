@@ -8,8 +8,8 @@ describe('free-space line', () => {
 		.map(([path, words]) => [path.split('/').at(-2)!, words['settings.libraryFolders.free']] as const)
 		.filter(([, line]) => line !== undefined);
 
-	it('exists in all 44 languages', () => {
-		expect(new Set(lines.map(([lang]) => lang)).size).toBe(44);
+	it('exists in all 75 languages', () => {
+		expect(new Set(lines.map(([lang]) => lang)).size).toBe(75);
 	});
 
 	it.each(lines)('%s has the size placeholder once', (_lang, line) => {

@@ -23,6 +23,8 @@
 	"settings.search.refuseEarlyHint": "Provavelmente falsos. Escolher um lançamento ainda os mostra, com um aviso.",
 	"settings.search.refuseTiny": "Descartar falsos por tamanho e tipo de ficheiro",
 	"settings.search.refuseTinyHint": "Lançamentos pequenos demais, ficheiros vazios, vídeos cortados e .wmv ou .asf com nomes de HD",
+	"settings.search.wrongAudio": "Recusar transferências com o áudio errado",
+	"settings.search.wrongAudioHint": "Se faltar uma língua que a Versão pede, o lançamento é recusado e a pesquisa é repetida. Faixas sem língua continuam a aguardar revisão.",
 	"settings.search.grace": "Horas que um lançamento pode vir antes",
 	"settings.search.graceHint": "Por causa dos fusos horários. Padrão: 24.",
 	"settings.search.floors": "Verificar tamanhos de ficheiro na importação",

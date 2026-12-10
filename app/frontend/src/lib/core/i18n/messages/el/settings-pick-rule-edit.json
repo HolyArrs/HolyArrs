@@ -113,5 +113,9 @@
 	"settings.pickRuleEdit.device.fire_tv": "Fire TV",
 	"settings.pickRuleEdit.device.roku": "Roku",
 	"settings.pickRuleEdit.device.chromecast": "Chromecast",
-	"settings.pickRuleEdit.device.web_browser": "Πρόγραμμα περιήγησης"
+	"settings.pickRuleEdit.device.web_browser": "Πρόγραμμα περιήγησης",
+	"settings.pickRuleEdit.spanishVersions": "Ισπανικές εκδοχές",
+	"settings.pickRuleEdit.spanishVersionsHint": "Διάλεξε τις ισπανικές μεταγλωττίσεις: καστιλιάνικη από την Ισπανία ή Latino από τη Λατινική Αμερική. Ένα αντίγραφο χωρίς εκδοχή στο όνομα δεν αντικαθιστά ποτέ μια επιλεγμένη. Καμία: οποιαδήποτε.",
+	"settings.pickRuleEdit.spanishCast": "Καστιλιάνικα (Ισπανία)",
+	"settings.pickRuleEdit.spanishLat": "Latino"
 }

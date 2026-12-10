@@ -1,0 +1,16 @@
+{
+	"settings.danger.stopping": "Mae HolyArrs yn stopio.",
+	"settings.danger.couldnt": "Methu {action}",
+	"settings.danger.title": "Parth perygl",
+	"settings.danger.ownerOnly": "Perchennog a gweinyddwyr yn unig",
+	"settings.danger.ask": "{label}?",
+	"settings.danger.yes": "Ie, {action}",
+	"settings.danger.cancel": "Canslo",
+	"settings.danger.expires": "Yn dod i ben mewn 60 e",
+	"settings.danger.wholeApp": "Yr ap cyfan",
+	"settings.danger.intro": "Mae'r rhain yn stopio HolyArrs. Mae polisi ailgychwyn Docker yn ei gychwyn eto mewn ychydig eiliadau, oni bai mai <code>no</code> yw'r polisi; yna cychwynnwch y cynhwysydd eich hun. Mae pob un yn gofyn yn gyntaf.",
+	"settings.danger.restart": "Ailgychwyn HolyArrs",
+	"settings.danger.safe": "Ailgychwyn yn y modd diogel",
+	"settings.danger.shutdown": "Diffodd",
+	"settings.danger.safeNote": "Yn cychwyn unwaith gyda mewngofnodi, Gosodiadau a'r Llyfrgell yn unig. Defnyddiwch ef pan fo Rhan yn rhwystro'r cychwyn."
+}

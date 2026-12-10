@@ -137,6 +137,18 @@ func TestCleanupWaiting(t *testing.T) {
 	if _, ok := got[dl3]; ok {
 		t.Errorf("dl3 (done) should be omitted, got %v", got[dl3])
 	}
+
+	// One read finds which downloads still wait, then one read per waiting
+	// download: the finished one (dl3) costs nothing.
+	c := countingReads(t, s)
+	n := c.reads(func() {
+		if _, err := CleanupWaiting(ctx, c.db, map[int64][]int64{dl1: {slotWanted, slotUnmonitored}, dl2: {slotFailedUnmonitored}, dl3: {slotDone}}); err != nil {
+			t.Fatal(err)
+		}
+	})
+	if n != 3 {
+		t.Errorf("CleanupWaiting ran %d reads for 3 downloads (2 waiting); want 3", n)
+	}
 }
 
 func intPtr(v int) *int { return &v }

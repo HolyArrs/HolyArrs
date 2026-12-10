@@ -1,0 +1,21 @@
+{
+	"setup.reconnect": "Unganisha tena",
+	"setup.testNow": "Jaribu sasa",
+	"setup.movies": "Filamu",
+	"setup.tvShows": "Vipindi vya TV",
+	"setup.music": "Muziki",
+	"setup.subtitles": "Manukuu",
+	"setup.fullPath": "Tumia njia kamili ya folda, kama {path}.",
+	"setup.folderUsed": "Folda hii tayari inatumika, au iko ndani ya inayotumika.",
+	"setup.folderMissing": "Folda hiyo haipo. Angalia njia.",
+	"setup.addFolderOrOff": "Ongeza folda, au bonyeza Ruka kwa sasa.",
+	"setup.notAnswering": "HolyArrs haijibu. Jaribu tena baada ya muda mfupi.",
+	"setup.addUserPasswordHint": "Ongeza jina la mtumiaji na nenosiri.",
+	"setup.folders": "Folda",
+	"setup.downloader": "Kipakuzi",
+	"setup.source": "Chanzo",
+	"setup.alertsNeedKeyOne": "Arifa: 1 inahitaji ufunguo",
+	"setup.alertsNeedKey": "Arifa: {n} zinahitaji ufunguo",
+	"setup.folderNoAccess": "HolyArrs haiwezi kufungua folda hii. Angalia ruhusa zake.",
+	"setup.folderCantUse": "HolyArrs haiwezi kutumia folda hii. Angalia njia."
+}

@@ -35,7 +35,7 @@
 	"settings.requests.plexFriends": "לכלול חברי Plex",
 	"settings.requests.plexFriendsHint": "חברים שייבאתם מ-Plex. רשימות הצפייה שלהם נקראות דרך הקישור שלכם ל-Plex, והמגבלות של כל חבר חלות.",
 	"settings.requests.plexFriendsNoLink": "קשרו קודם את Plex ב\"הגדרות\" › \"התחברות\".",
-	"settings.requests.plexFriendsNone": "עדיין לא יובא איש מ-Plex.",
+	"settings.requests.plexFriendsNone": "עדיין לא יובא איש מ-Plex",
 	"settings.requests.plexFriendsRead": "רשימת הצפייה נבדקה {when}",
 	"settings.requests.plexFriendsNotYet": "רשימת הצפייה עוד לא נבדקה",
 	"settings.requests.plexFriendsAsked": "בקשות: {n}",
@@ -83,5 +83,9 @@
 	"settings.requests.cleanupOn": "ב-{service} · {size}",
 	"settings.requests.cleanupRemove": "הסר",
 	"settings.requests.plexAdd": "הוספת כותרים מבוקשים לרשימות צפייה ב־Plex",
-	"settings.requests.plexAddHint": "כל אחד מפעיל את זה לעצמו בהחשבון שלי. כותר שנוסף ידנית לעולם לא יוסר."
+	"settings.requests.plexAddHint": "כל אחד מפעיל את זה לעצמו בהחשבון שלי. כותר שנוסף ידנית לעולם לא יוסר.",
+	"settings.requests.favourites": "מועדפים ב-Jellyfin וב-Emby",
+	"settings.requests.favouritesDesc": "אין בהם רשימת צפייה, לכן כותר מסומן כשהוא מגיע.",
+	"settings.requests.favouritesOn": "סימון כותרים שהתבקשו כמועדפים",
+	"settings.requests.favouritesOnHint": "כל אחד מפעיל את זה לעצמו בהחשבון שלי. מועדף שסומן ידנית לעולם לא יוסר."
 }

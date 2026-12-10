@@ -174,6 +174,7 @@
 	"library.import.askScanRestOne": "有 1 个已勾选的文件夹尚未接管。扫描剩余部分会清除它的勾选。要扫描剩余部分吗？",
 	"library.import.askScanRestMany": "有 {n} 个已勾选的文件夹尚未接管。扫描剩余部分会清除它们的勾选。要扫描剩余部分吗？",
 	"library.import.notCount": "{n} 个未接管。原因见下方列表。",
+	"library.import.extraCount": "已记为媒体库中已有作品的额外副本：{n} 个。",
 	"library.import.first": "前 {limit} 个文件夹，到 {next}。",
 	"library.import.adoptFolder": "接管 {folder}",
 	"library.import.orOne": "或者选其中之一",
@@ -414,6 +415,8 @@
 	"library.stats.unit.play.other": "{n} 次播放",
 	"library.byHand.askReplaceOne": "1 个文件将替换媒体库中已有的文件。旧文件会移到“最近删除”。要导入吗？",
 	"library.byHand.askReplaceMany": "{n} 个文件将替换媒体库中已有的文件。旧文件会移到“最近删除”。要导入吗？",
+	"library.byHand.askReplaceOneForGood": "1 个文件将替换媒体库中已有的文件。旧文件会被永久删除，无法撤销。要导入吗？",
+	"library.byHand.askReplaceManyForGood": "{n} 个文件将替换媒体库中已有的文件。旧文件会被永久删除，无法撤销。要导入吗？",
 	"library.import.interruptedLeft": "你离开了页面，一项导入停在了 {total} 个文件夹中的第 {done} 个。请重新扫描以接管剩余部分；已接管的文件夹保持原样。",
 	"library.import.interruptedSignedOut": "你的登录已结束，一项导入停在了 {total} 个文件夹中的第 {done} 个。请重新扫描以接管剩余部分；已接管的文件夹保持原样。",
 	"library.import.stillTrying": "HolyArrs 没有响应；仍在重试。",
@@ -514,5 +517,9 @@
 	"library.deleted.deleteFailed": "无法删除这些文件",
 	"library.import.seasonsHave": "我已有的剧集，加上以后的",
 	"library.import.seasonsHaveHelp": "已有的剧集会继续获取更好的版本，再加上从今天起播出的全部内容。缺少的旧剧集不会搜索。",
-	"library.import.keepOff": "按照<a>电影和剧集默认设置</a>中的设置，它们加入时“持续追踪”为关闭。"
+	"library.import.keepOff": "按照<a>电影和剧集默认设置</a>中的设置，它们加入时“持续追踪”为关闭。",
+	"library.report.seasonFolders.one": "已为 {n} 部作品更改季文件夹",
+	"library.report.seasonFolders.many": "已为 {n} 部作品更改季文件夹",
+	"library.report.seasonFolders.partOne": "已为 {total} 部中的 {ok} 部作品更改季文件夹",
+	"library.report.seasonFolders.partMany": "已为 {total} 部中的 {ok} 部作品更改季文件夹"
 }

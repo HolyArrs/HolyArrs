@@ -1,4 +1,4 @@
-// API keys, the update check and hides (split from types.ts for its size cap).
+// API keys, the update check, hides and health checks (split from types.ts for its size cap).
 
 export interface ApiKey {
 	id: number;
@@ -31,4 +31,16 @@ export interface Hide {
 	name?: string;
 	user_id: number;
 	created_at: string;
+}
+
+export interface HealthCheck {
+	id: number;
+	key: string;
+	kind: 'library_folder' | 'disk_space' | 'source' | 'downloader' | 'backups' | 'update' | 'config_disk' | 'config_folder' | 'waiting_downloads' | 'clear_waiting' | 'save_folder' | 'no_downloader' | 'same_downloader' | 'people_check' | 'plugin_import_check';
+	subject: string;
+	state: 'ok' | 'warning' | 'error';
+	message: string;
+	since: string;
+	checked_at: string;
+	confirmed?: 'ok' | 'warning' | 'error';
 }

@@ -1,0 +1,10 @@
+{
+	"settings.home.advanced": "એડવાન્સ્ડ",
+	"settings.home.page": "{group} · પેજ",
+	"settings.home.title": "સેટિંગ્સ",
+	"settings.home.search": "સેટિંગ્સ શોધો",
+	"settings.home.matching": "મેળ ખાતી સેટિંગ્સ",
+	"settings.home.noMatch": "કોઈ મેળ ખાતી સેટિંગ નથી",
+	"settings.home.noMatchText": "બીજો શબ્દ અજમાવો, જેમ કે ફોલ્ડર, કી કે પાસવર્ડ.",
+	"settings.home.clear": "શોધ સાફ કરો"
+}

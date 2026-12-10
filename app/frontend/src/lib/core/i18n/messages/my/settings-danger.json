@@ -1,0 +1,16 @@
+{
+	"settings.danger.stopping": "HolyArrs ရပ်နေသည်။",
+	"settings.danger.couldnt": "{action} မလုပ်နိုင်ပါ",
+	"settings.danger.title": "အန္တရာယ်ဇုန်",
+	"settings.danger.ownerOnly": "ပိုင်ရှင်နှင့် admin များသာ",
+	"settings.danger.ask": "{label}?",
+	"settings.danger.yes": "ဟုတ်ကဲ့၊ {action}",
+	"settings.danger.cancel": "မလုပ်တော့ပါ",
+	"settings.danger.expires": "60 s အတွင်း သက်တမ်းကုန်မည်",
+	"settings.danger.wholeApp": "app တစ်ခုလုံး",
+	"settings.danger.intro": "ဤအရာများက HolyArrs ကို ရပ်စေသည်။ Docker ၏ restart policy က စက္ကန့်အနည်းငယ်အတွင်း ပြန်စပေးမည်၊ policy သည် <code>no</code> ဖြစ်လျှင်မူ container ကို ကိုယ်တိုင် စပါ။ တစ်ခုစီက အရင်မေးမည်။",
+	"settings.danger.restart": "HolyArrs ပြန်စရန်",
+	"settings.danger.safe": "Safe mode ဖြင့် ပြန်စရန်",
+	"settings.danger.shutdown": "ပိတ်ရန်",
+	"settings.danger.safeNote": "ဝင်ရောက်မှု၊ ဆက်တင်များနှင့် Library သာဖြင့် တစ်ကြိမ် စသည်။ Part တစ်ခုက စတင်မှုကို ပိတ်ဆို့သည့်အခါ သုံးပါ။"
+}

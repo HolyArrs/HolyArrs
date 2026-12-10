@@ -87,6 +87,7 @@
 	"sources.uses.feed": "最新清單",
 	"sources.uses.hand": "手動搜尋",
 	"sources.uses.none": "未使用",
+	"sources.uses.onlyIfEmpty": "僅當其他來源找不到時",
 	"sources.bridge.removeTitle": "要移除 {name} 嗎？",
 	"sources.bridge.find": "在我的網路中尋找 {name}",
 	"sources.bridge.noneFound": "你的網路中沒有 {name} 回應。",
@@ -102,5 +103,19 @@
 	"sources.bridge.brings.stays": "你的索引器仍在 {name} 中設定。",
 	"sources.bridge.brings.had": "已有 {n} 個索引器",
 	"sources.bridge.brings.hadFrom": "透過 {apps} 匯入",
-	"sources.bridge.brings.keyKept": "金鑰留空即可使用他們已有的金鑰。"
+	"sources.bridge.brings.keyKept": "金鑰留空即可使用他們已有的金鑰。",
+	"sources.groups.title": "關注的發布組",
+	"sources.groups.subtitle": "你關注的發布組的新發布，即訂閱檢查讀到的內容。",
+	"sources.groups.placeholder": "發布組，例如 FLUX",
+	"sources.groups.follow": "關注",
+	"sources.groups.auto": "自動下載",
+	"sources.groups.none": "你還沒有關注任何發布組。",
+	"sources.groups.emptyTitle": "還沒有發布",
+	"sources.groups.emptyText": "從下一次訂閱檢查起，你關注的發布組的發布會顯示在這裡。訂閱檢查每 15 分鐘執行一次。",
+	"sources.groups.seeders": "做種數：{n}",
+	"sources.groups.inLibrary": "在媒體庫中：{name}",
+	"sources.groups.add": "新增",
+	"sources.groups.download": "下載",
+	"sources.groups.sent": "已傳送",
+	"sources.groups.sentTo": "已傳送到 {name}"
 }

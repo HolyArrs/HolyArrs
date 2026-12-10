@@ -1,0 +1,21 @@
+{
+	"setup.reconnect": "ಮರುಸಂಪರ್ಕಿಸಿ",
+	"setup.testNow": "ಈಗ ಪರೀಕ್ಷಿಸಿ",
+	"setup.movies": "ಸಿನಿಮಾಗಳು",
+	"setup.tvShows": "ಟಿವಿ ಶೋಗಳು",
+	"setup.music": "ಸಂಗೀತ",
+	"setup.subtitles": "ಉಪಶೀರ್ಷಿಕೆಗಳು",
+	"setup.fullPath": "ಪೂರ್ಣ ಫೋಲ್ಡರ್ ಪಾತ್ ಬಳಸಿ, ಉದಾ. {path}.",
+	"setup.folderUsed": "ಈ ಫೋಲ್ಡರ್ ಈಗಾಗಲೇ ಬಳಕೆಯಲ್ಲಿದೆ, ಅಥವಾ ಬಳಕೆಯಲ್ಲಿರುವ ಒಂದರ ಒಳಗಿದೆ.",
+	"setup.folderMissing": "ಆ ಫೋಲ್ಡರ್ ಇಲ್ಲ. ಪಾತ್ ಪರಿಶೀಲಿಸಿ.",
+	"setup.addFolderOrOff": "ಫೋಲ್ಡರ್ ಸೇರಿಸಿ, ಅಥವಾ ಸದ್ಯಕ್ಕೆ ಬಿಟ್ಟುಬಿಡಿ ಒತ್ತಿ.",
+	"setup.notAnswering": "HolyArrs ಉತ್ತರಿಸುತ್ತಿಲ್ಲ. ಸ್ವಲ್ಪ ಹೊತ್ತಿನ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+	"setup.addUserPasswordHint": "ಬಳಕೆದಾರ ಹೆಸರು ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ಸೇರಿಸಿ.",
+	"setup.folders": "ಫೋಲ್ಡರ್‌ಗಳು",
+	"setup.downloader": "ಡೌನ್‌ಲೋಡರ್",
+	"setup.source": "ಮೂಲ",
+	"setup.alertsNeedKeyOne": "ಎಚ್ಚರಿಕೆಗಳು: 1 ಕ್ಕೆ ಕೀ ಬೇಕು",
+	"setup.alertsNeedKey": "ಎಚ್ಚರಿಕೆಗಳು: {n} ಕ್ಕೆ ಕೀ ಬೇಕು",
+	"setup.folderNoAccess": "HolyArrs ಈ ಫೋಲ್ಡರ್ ತೆರೆಯಲು ಸಾಧ್ಯವಿಲ್ಲ. ಅದರ ಅನುಮತಿಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.",
+	"setup.folderCantUse": "HolyArrs ಈ ಫೋಲ್ಡರ್ ಬಳಸಲು ಸಾಧ್ಯವಿಲ್ಲ. ಪಾತ್ ಪರಿಶೀಲಿಸಿ."
+}

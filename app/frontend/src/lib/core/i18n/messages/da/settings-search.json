@@ -23,6 +23,8 @@
 	"settings.search.refuseEarlyHint": "Sandsynlige forfalskninger. Vælg en udgivelse viser dem stadig med en advarsel.",
 	"settings.search.refuseTiny": "Afvis forfalskninger efter størrelse og filtype",
 	"settings.search.refuseTinyHint": "For små Udgivelser, tomme filer, afbrudte videoer og .wmv eller .asf under HD-navne",
+	"settings.search.wrongAudio": "Afvis downloads med forkert lyd",
+	"settings.search.wrongAudioHint": "Mangler et sprog, som Versionen kræver, afvises udgivelsen, og der søges igen. Spor uden sprog venter stadig på gennemsyn.",
 	"settings.search.grace": "Timer, en Udgivelse må være for tidlig",
 	"settings.search.graceHint": "På grund af tidszoner. Standard 24.",
 	"settings.search.floors": "Tjek filstørrelser ved import",

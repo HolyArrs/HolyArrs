@@ -1,0 +1,10 @@
+{
+	"settings.home.advanced": "Kengaytirilgan",
+	"settings.home.page": "{group} · sahifa",
+	"settings.home.title": "Sozlamalar",
+	"settings.home.search": "Sozlamalarni qidirish",
+	"settings.home.matching": "Mos sozlamalar",
+	"settings.home.noMatch": "Mos sozlama yo'q",
+	"settings.home.noMatchText": "Boshqa so'zni sinab ko'ring, masalan papka, kalit yoki parol.",
+	"settings.home.clear": "Qidiruvni tozalash"
+}

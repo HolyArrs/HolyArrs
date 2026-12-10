@@ -1,0 +1,15 @@
+{
+	"settings.layout.settings": "ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
+	"settings.layout.home": "ಮುಖಪುಟ",
+	"settings.layout.sections": "ಸೆಟ್ಟಿಂಗ್ ವಿಭಾಗಗಳು",
+	"settings.layout.needsAttention": "ಗಮನ ಬೇಕು",
+	"settings.layout.needsAttentionLower": "ಗಮನ ಬೇಕು",
+	"settings.layout.blocked": "ನೀವು ಇದನ್ನು ಬದಲಿಸಲಾಗುವುದಿಲ್ಲ",
+	"settings.layout.backToSettings": "ಸೆಟ್ಟಿಂಗ್‌ಗಳಿಗೆ ಹಿಂತಿರುಗಿ",
+	"settings.layout.setPasswordFirst": "ಮೊದಲು ಪಾಸ್‌ವರ್ಡ್ ಹೊಂದಿಸಿ",
+	"settings.layout.setPasswordDesc": "ಕೀಗಳು, ಪಾಸ್‌ವರ್ಡ್‌ಗಳು, ಜನರು ಮತ್ತು ಬ್ಯಾಕಪ್‌ಗಳಿಗೆ HolyArrs ಪಾಸ್‌ವರ್ಡ್ ಬೇಕು. ನಿಮಗೆ ಇನ್ನೂ ಒಂದಿಲ್ಲ.",
+	"settings.layout.setPasswordLabel": "ಪಾಸ್‌ವರ್ಡ್ ಹೊಂದಿಸಿ",
+	"settings.layout.signInAgainTitle": "ಮೊದಲು ಮತ್ತೆ ಸೈನ್ ಇನ್ ಮಾಡಿ",
+	"settings.layout.confirmPasswordLabel": "ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್ ದೃಢೀಕರಿಸಿ",
+	"settings.layout.confirmPasswordDesc": "ಕೀಗಳು, ಪಾಸ್‌ವರ್ಡ್‌ಗಳು, ಜನರು ಮತ್ತು ಬ್ಯಾಕಪ್‌ಗಳಿಗೆ ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್ ಬೇಕು. 10 ನಿಮಿಷಗಳವರೆಗೆ ಮಾನ್ಯ."
+}

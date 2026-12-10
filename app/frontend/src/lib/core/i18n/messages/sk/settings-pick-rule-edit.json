@@ -113,5 +113,9 @@
 "settings.pickRuleEdit.device.fire_tv": "Fire TV",
 "settings.pickRuleEdit.device.roku": "Roku",
 "settings.pickRuleEdit.device.chromecast": "Chromecast",
-"settings.pickRuleEdit.device.web_browser": "Webový prehliadač"
+"settings.pickRuleEdit.device.web_browser": "Webový prehliadač",
+	"settings.pickRuleEdit.spanishVersions": "Španielske verzie",
+	"settings.pickRuleEdit.spanishVersionsHint": "Vyber španielske dabingy: kastílsky zo Španielska alebo Latino z Latinskej Ameriky. Kópia bez verzie v názve nikdy nenahradí vybranú. Nič nevybraté: akákoľvek.",
+	"settings.pickRuleEdit.spanishCast": "Kastílčina (Španielsko)",
+	"settings.pickRuleEdit.spanishLat": "Latino"
 }

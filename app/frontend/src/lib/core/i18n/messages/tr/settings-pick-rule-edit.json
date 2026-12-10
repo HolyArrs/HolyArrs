@@ -113,5 +113,9 @@
 	"settings.pickRuleEdit.device.fire_tv": "Fire TV",
 	"settings.pickRuleEdit.device.roku": "Roku",
 	"settings.pickRuleEdit.device.chromecast": "Chromecast",
-	"settings.pickRuleEdit.device.web_browser": "Web tarayıcı"
+	"settings.pickRuleEdit.device.web_browser": "Web tarayıcı",
+	"settings.pickRuleEdit.spanishVersions": "İspanyolca sürümler",
+	"settings.pickRuleEdit.spanishVersionsHint": "İstediğin İspanyolca dublajları seç: İspanya'dan Kastilya ya da Latin Amerika'dan Latino. Adında sürüm olmayan bir kopya seçtiğinin yerini asla almaz. Hiçbiri: hepsi.",
+	"settings.pickRuleEdit.spanishCast": "Kastilya (İspanya)",
+	"settings.pickRuleEdit.spanishLat": "Latino"
 }

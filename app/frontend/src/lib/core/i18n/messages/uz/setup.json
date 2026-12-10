@@ -1,0 +1,21 @@
+{
+	"setup.reconnect": "Qayta ulash",
+	"setup.testNow": "Hozir tekshirish",
+	"setup.movies": "Filmlar",
+	"setup.tvShows": "Seriallar",
+	"setup.music": "Musiqa",
+	"setup.subtitles": "Subtitrlar",
+	"setup.fullPath": "Papkaning to'liq yo'lini kiriting, masalan {path}.",
+	"setup.folderUsed": "Bu papka allaqachon ishlatilgan yoki ishlatilgan papka ichida joylashgan.",
+	"setup.folderMissing": "Bunday papka yo'q. Yo'lni tekshiring.",
+	"setup.addFolderOrOff": "Papka qo'shing yoki Hozircha o'tkazib yuborish tugmasini bosing.",
+	"setup.notAnswering": "HolyArrs javob bermayapti. Birozdan so'ng qayta urinib ko'ring.",
+	"setup.addUserPasswordHint": "Foydalanuvchi nomi va parolni qo'shing.",
+	"setup.folders": "Papkalar",
+	"setup.downloader": "Yuklovchi",
+	"setup.source": "Manba",
+	"setup.alertsNeedKeyOne": "Ogohlantirishlar: 1 tasiga kalit kerak",
+	"setup.alertsNeedKey": "Ogohlantirishlar: {n} tasiga kalit kerak",
+	"setup.folderNoAccess": "HolyArrs bu papkani ocha olmaydi. Uning ruxsatlarini tekshiring.",
+	"setup.folderCantUse": "HolyArrs bu papkadan foydalana olmaydi. Yo'lni tekshiring."
+}

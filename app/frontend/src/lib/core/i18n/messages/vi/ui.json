@@ -89,7 +89,7 @@
 	"ui.titleReviews.someone": "Ai đó",
 	"ui.titleReviews.watchingNow": "{count} đang xem",
 	"ui.titleReviews.noScoreYet": "Chưa có điểm.",
-	"ui.titleReviews.nothingHereYet": "Chưa có gì ở đây.",
+	"ui.titleReviews.nothingHereYet": "Chưa có gì ở đây",
 	"ui.titleReviews.showIt": "Hiện nó",
 	"ui.titleReviews.more": "Thêm",
 	"ui.titleReviews.fromAuthor": "từ {author}",
@@ -210,6 +210,7 @@
 	"ui.titleStatus.missing": "Thiếu",
 	"ui.titleStatus.waiting": "Đang chờ",
 	"ui.titleStatus.approved": "Đã duyệt",
+	"ui.titleStatus.approvedLooking": "Đã duyệt · đang tìm bản sao",
 	"ui.titleStatus.declined": "Đã từ chối",
 	"ui.titleStatus.failed": "Thất bại",
 	"ui.titleStatus.comingSoon": "Sắp ra mắt",
@@ -234,5 +235,6 @@
 	"ui.ask.turnOff": "Tắt",
 	"ui.ask.markFailed": "Đánh dấu thất bại",
 	"ui.ask.reset": "Đặt lại",
-	"ui.ask.import": "Nhập"
+	"ui.ask.import": "Nhập",
+	"ui.chip.excluded": "đã loại trừ"
 }

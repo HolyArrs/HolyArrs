@@ -101,6 +101,12 @@
 	"shows.versions.cancel": "Hủy",
 	"shows.versions.save": "Lưu",
 	"shows.versions.addButton": "Thêm Phiên bản",
+	"shows.versions.newSeasons": "Mùa mới vào thư mục khác",
+	"shows.versions.newSeasonsIntro": "Các tập bạn đã có vẫn ở chỗ cũ. Thư mục mới chỉ nhận các tập còn thiếu và các tập sắp ra.",
+	"shows.versions.newSeasonsLabel": "Mùa mới",
+	"shows.versions.newSeasonsGo": "Tải các tập còn thiếu",
+	"shows.versions.newSeasonsSearching": "Đang tìm các tập còn thiếu của {name}",
+	"shows.versions.newSeasonsNoFolder": "Hãy thêm trước một thư mục phim bộ khác mà HolyArrs được ghi vào (Cài đặt > Thư mục thư viện).",
 	"shows.sheet.noSubs": "Không có phụ đề",
 	"shows.sheet.default": "Mặc định",
 	"shows.sheet.noneSet": "{head} · chưa đặt",
@@ -227,5 +233,10 @@
 	"shows.page.packAtATime": "Mỗi lần {n} tập",
 	"shows.tools.packNote": "Mùa này đến từ gói của nó, mỗi lần {n} tập.",
 	"shows.tools.getNext": "Lấy {n} tập tiếp theo",
-	"shows.page.packOneAtATime": "Mỗi lần 1 tập"
+	"shows.page.packOneAtATime": "Mỗi lần 1 tập",
+	"shows.page.seasonFolders": "Thư mục mùa",
+	"shows.page.seasonFoldersFollow": "Theo cài đặt đặt tên",
+	"shows.page.seasonFoldersOn": "Một thư mục cho mỗi mùa",
+	"shows.page.seasonFoldersOff": "Các tập nằm thẳng trong thư mục phim",
+	"shows.page.seasonFoldersRename": "Bây giờ chưa có gì di chuyển. Tệp sẽ di chuyển khi bạn đổi tên."
 }

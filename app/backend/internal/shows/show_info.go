@@ -38,6 +38,12 @@ type Info struct {
 	LastAirDate *time.Time `json:"last_air_date,omitempty"`
 	// EpisodeGroup is the TMDB episode order the show follows; nil: TMDB's own.
 	EpisodeGroup *EpisodeGroupRef `json:"episode_group"`
+	// SeasonFolders is the show's own season folder choice (on, off, ""
+	// follows the naming setting); NamingSeasonFolders is that setting and
+	// SeasonFolderName the name season 1's folder gets, for the example.
+	SeasonFolders       string `json:"season_folders"`
+	NamingSeasonFolders bool   `json:"naming_season_folders"`
+	SeasonFolderName    string `json:"season_folder_name"`
 }
 
 // EpisodeGroupRef names a show's chosen TMDB episode order. Name is ""
@@ -73,6 +79,16 @@ func InfoOf(ctx context.Context, db database.Lister, t mediafiles.Title) (*Info,
 	}
 	si := &Info{DetailsSource: t.MetadataSource, EpisodeOrder: strOrEmpty(t.EpisodeOrder), SeasonChoice: strOrEmpty(t.SeasonChoice), NewSeasons: t.NewPartsPolicy, PackWindow: t.PackWindow,
 		Status: t.Status, Network: strOrEmpty(t.Network), AirTime: strOrEmpty(t.AirTime), TimeZone: strOrEmpty(t.TimeZone), Seasons: ss}
+	si.SeasonFolders = t.SeasonFolders
+	if ns, err := mediafiles.ReadNaming(ctx, db); err == nil {
+		si.NamingSeasonFolders = ns.SeasonFolders
+		ns.SeasonFolders = true
+		facts := mediafiles.NameFacts{Title: t.Name, TMDB: t.SourceIDs["tmdb"], TVDB: t.SourceIDs["tvdb"], IMDB: t.SourceIDs["imdb"]}
+		if t.Year != nil {
+			facts.Year = *t.Year
+		}
+		si.SeasonFolderName = mediafiles.SeasonFolder(ns, facts, 1)
+	}
 	if g := strOrEmpty(t.EpisodeGroupID); g != "" {
 		si.EpisodeGroup = &EpisodeGroupRef{ID: g}
 	}

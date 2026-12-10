@@ -1,0 +1,16 @@
+{
+	"settings.danger.stopping": "HolyArrs зогсож байна.",
+	"settings.danger.couldnt": "{action} чадсангүй",
+	"settings.danger.title": "Аюултай бүс",
+	"settings.danger.ownerOnly": "Зөвхөн эзэмшигч ба админ",
+	"settings.danger.ask": "{label}?",
+	"settings.danger.yes": "Тийм, {action}",
+	"settings.danger.cancel": "Цуцлах",
+	"settings.danger.expires": "60 с-д дуусна",
+	"settings.danger.wholeApp": "Бүх апп",
+	"settings.danger.intro": "Эдгээр нь HolyArrs-ыг зогсооно. Docker-ийн дахин эхлүүлэх бодлого хэдхэн секундэд дахин асаана, бодлого <code>no</code> бол контейнерээ өөрөө асаана уу. Тус бүр эхлээд асууна.",
+	"settings.danger.restart": "HolyArrs-ыг дахин эхлүүлэх",
+	"settings.danger.safe": "Аюулгүй горимд дахин эхлүүлэх",
+	"settings.danger.shutdown": "Унтраах",
+	"settings.danger.safeNote": "Зөвхөн нэвтрэлт, Тохиргоо, Сантай нэг удаа эхэлнэ. Хэсэг эхлэлийг саатуулбал ашигла."
+}

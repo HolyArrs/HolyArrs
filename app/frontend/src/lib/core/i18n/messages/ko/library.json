@@ -174,6 +174,7 @@
 	"library.import.askScanRestOne": "체크한 폴더 1개가 아직 편입되지 않았습니다. 나머지를 스캔하면 그 체크가 지워집니다. 나머지를 스캔할까요?",
 	"library.import.askScanRestMany": "체크한 폴더 {n}개가 아직 편입되지 않았습니다. 나머지를 스캔하면 그 체크가 지워집니다. 나머지를 스캔할까요?",
 	"library.import.notCount": "{n}개는 편입되지 않았습니다. 이유는 아래 목록에 있습니다.",
+	"library.import.extraCount": "라이브러리에 이미 있는 항목의 추가 사본으로 기록됨: {n}개.",
 	"library.import.first": "처음 {limit}개 폴더, {next}까지.",
 	"library.import.adoptFolder": "{folder} 편입",
 	"library.import.orOne": "또는 다음 중 하나",
@@ -414,6 +415,8 @@
 	"library.stats.unit.play.other": "재생 {n}회",
 	"library.byHand.askReplaceOne": "파일 1개가 라이브러리에 있는 파일을 바꿉니다. 이전 파일은 '최근 삭제됨'(으)로 갑니다. 가져올까요?",
 	"library.byHand.askReplaceMany": "파일 {n}개가 라이브러리에 있는 파일을 바꿉니다. 이전 파일은 '최근 삭제됨'(으)로 갑니다. 가져올까요?",
+	"library.byHand.askReplaceOneForGood": "파일 1개가 라이브러리에 있는 파일을 바꿉니다. 이전 파일은 영구 삭제되며 되돌릴 수 없습니다. 가져올까요?",
+	"library.byHand.askReplaceManyForGood": "파일 {n}개가 라이브러리에 있는 파일을 바꿉니다. 이전 파일은 영구 삭제되며 되돌릴 수 없습니다. 가져올까요?",
 	"library.import.interruptedLeft": "페이지를 떠나서 가져오기가 폴더 {total}개 중 {done}개에서 멈췄습니다. 다시 스캔해서 나머지를 편입하세요. 이미 편입된 폴더는 그대로 둡니다.",
 	"library.import.interruptedSignedOut": "로그인이 끝나서 가져오기가 폴더 {total}개 중 {done}개에서 멈췄습니다. 다시 스캔해서 나머지를 편입하세요. 이미 편입된 폴더는 그대로 둡니다.",
 	"library.import.stillTrying": "HolyArrs가 응답하지 않습니다. 계속 시도하는 중입니다.",
@@ -514,5 +517,9 @@
 	"library.deleted.deleteFailed": "파일을 삭제하지 못했습니다",
 	"library.import.seasonsHave": "가진 에피소드와 앞으로 나올 것",
 	"library.import.seasonsHaveHelp": "이미 가진 에피소드는 계속 더 좋은 사본을 받고, 오늘부터 방영되는 모든 것도 받습니다. 빠진 지난 에피소드는 찾지 않습니다.",
-	"library.import.keepOff": "<a>영화 및 TV 기본값</a>에서 설정한 대로 \"최신 상태 유지\"이(가) 꺼진 상태로 추가됩니다."
+	"library.import.keepOff": "<a>영화 및 TV 기본값</a>에서 설정한 대로 \"최신 상태 유지\"이(가) 꺼진 상태로 추가됩니다.",
+	"library.report.seasonFolders.one": "작품 {n}개의 시즌 폴더를 변경했습니다",
+	"library.report.seasonFolders.many": "작품 {n}개의 시즌 폴더를 변경했습니다",
+	"library.report.seasonFolders.partOne": "작품 {total}개 중 {ok}개의 시즌 폴더를 변경했습니다",
+	"library.report.seasonFolders.partMany": "작품 {total}개 중 {ok}개의 시즌 폴더를 변경했습니다"
 }

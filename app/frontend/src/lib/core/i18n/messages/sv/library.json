@@ -174,6 +174,7 @@
 	"library.import.askScanRestOne": "1 markerad mapp är inte övertagen ännu. Skannar du resten försvinner markeringen. Skanna resten?",
 	"library.import.askScanRestMany": "{n} markerade mappar är inte övertagna ännu. Skannar du resten försvinner markeringarna. Skanna resten?",
 	"library.import.notCount": "{n} inte övertagna. Orsakerna står i listan nedan.",
+	"library.import.extraCount": "Registrerade som extra kopior av titlar som redan finns i Biblioteket: {n}.",
 	"library.import.first": "De första {limit} mapparna, till och med {next}.",
 	"library.import.adoptFolder": "Överta {folder}",
 	"library.import.orOne": "Eller en av dessa",
@@ -414,6 +415,8 @@
 	"library.stats.unit.play.other": "{n} uppspelningar",
 	"library.byHand.askReplaceOne": "1 fil ersätter en fil som redan finns i Biblioteket. Den gamla filen hamnar i Nyligen raderade. Importera?",
 	"library.byHand.askReplaceMany": "{n} filer ersätter filer som redan finns i Biblioteket. De gamla filerna hamnar i Nyligen raderade. Importera?",
+	"library.byHand.askReplaceOneForGood": "1 fil ersätter en fil som redan finns i Biblioteket. Den gamla filen raderas permanent och kan inte ångras. Importera?",
+	"library.byHand.askReplaceManyForGood": "{n} filer ersätter filer som redan finns i Biblioteket. De gamla filerna raderas permanent och kan inte ångras. Importera?",
 	"library.import.interruptedLeft": "En import stannade vid {done} av {total} mappar eftersom du lämnade sidan. Skanna igen för att överta resten; mappar som redan är övertagna lämnas som de är.",
 	"library.import.interruptedSignedOut": "En import stannade vid {done} av {total} mappar eftersom din inloggning tog slut. Skanna igen för att överta resten; mappar som redan är övertagna lämnas som de är.",
 	"library.import.stillTrying": "HolyArrs svarar inte; försöker fortfarande.",
@@ -514,5 +517,9 @@
 	"library.deleted.deleteFailed": "Det gick inte att radera filerna",
 	"library.import.seasonsHave": "Avsnitt jag har, plus kommande",
 	"library.import.seasonsHaveHelp": "Avsnitt du redan har fortsätter få bättre kopior, plus allt som sänds från i dag. Saknade gamla avsnitt söks inte.",
-	"library.import.keepOff": "De läggs till med ”Håll uppdaterad” avstängt, som inställt i <a>Standard för filmer och serier</a>."
+	"library.import.keepOff": "De läggs till med ”Håll uppdaterad” avstängt, som inställt i <a>Standard för filmer och serier</a>.",
+	"library.report.seasonFolders.one": "Säsongsmappar ändrade för {n} titel",
+	"library.report.seasonFolders.many": "Säsongsmappar ändrade för {n} titlar",
+	"library.report.seasonFolders.partOne": "Säsongsmappar ändrade för {ok} av {total} titel",
+	"library.report.seasonFolders.partMany": "Säsongsmappar ändrade för {ok} av {total} titlar"
 }

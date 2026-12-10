@@ -101,6 +101,12 @@
 	"shows.versions.cancel": "Отказ",
 	"shows.versions.save": "Запазване",
 	"shows.versions.addButton": "Добавяне на вариант",
+	"shows.versions.newSeasons": "Нови сезони в друга папка",
+	"shows.versions.newSeasonsIntro": "Епизодите, които имате, остават където са. Новата папка получава само липсващите и предстоящите.",
+	"shows.versions.newSeasonsLabel": "Нови сезони",
+	"shows.versions.newSeasonsGo": "Вземи липсващите епизоди",
+	"shows.versions.newSeasonsSearching": "Търсят се липсващите епизоди на {name}",
+	"shows.versions.newSeasonsNoFolder": "Първо добавете друга папка за сериали, в която HolyArrs може да пише (Настройки > Папки на библиотеката).",
 	"shows.sheet.noSubs": "Без субтитри",
 	"shows.sheet.default": "По подразбиране",
 	"shows.sheet.noneSet": "{head} · няма зададени",
@@ -227,5 +233,10 @@
 	"shows.page.packAtATime": "По {n} епизода наведнъж",
 	"shows.tools.packNote": "Този сезон идва от пакета си по {n} епизода наведнъж.",
 	"shows.tools.getNext": "Вземане на следващите {n} епизода",
-	"shows.page.packOneAtATime": "По 1 епизод наведнъж"
+	"shows.page.packOneAtATime": "По 1 епизод наведнъж",
+	"shows.page.seasonFolders": "Папки за сезони",
+	"shows.page.seasonFoldersFollow": "Според настройката за имена",
+	"shows.page.seasonFoldersOn": "Папка за всеки сезон",
+	"shows.page.seasonFoldersOff": "Епизодите направо в папката на сериала",
+	"shows.page.seasonFoldersRename": "Сега нищо не се мести. Файловете се местят, когато ги преименувате."
 }

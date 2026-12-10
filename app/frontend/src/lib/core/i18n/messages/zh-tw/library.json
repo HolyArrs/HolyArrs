@@ -174,6 +174,7 @@
 	"library.import.askScanRestOne": "有 1 個已勾選的資料夾尚未接管。掃描剩餘部分會清除它的勾選。要掃描剩餘部分嗎？",
 	"library.import.askScanRestMany": "有 {n} 個已勾選的資料夾尚未接管。掃描剩餘部分會清除它們的勾選。要掃描剩餘部分嗎？",
 	"library.import.notCount": "{n} 個未接管。原因見下方清單。",
+	"library.import.extraCount": "已記為媒體庫中已有作品的額外副本：{n} 個。",
 	"library.import.first": "前 {limit} 個資料夾，到 {next}。",
 	"library.import.adoptFolder": "接管 {folder}",
 	"library.import.orOne": "或者選其中之一",
@@ -414,6 +415,8 @@
 	"library.stats.unit.play.other": "播放 {n} 次",
 	"library.byHand.askReplaceOne": "1 個檔案將取代媒體庫中已有的檔案。舊檔案會移到「最近刪除」。要匯入嗎？",
 	"library.byHand.askReplaceMany": "{n} 個檔案將取代媒體庫中已有的檔案。舊檔案會移到「最近刪除」。要匯入嗎？",
+	"library.byHand.askReplaceOneForGood": "1 個檔案將取代媒體庫中已有的檔案。舊檔案會被永久刪除，無法復原。要匯入嗎？",
+	"library.byHand.askReplaceManyForGood": "{n} 個檔案將取代媒體庫中已有的檔案。舊檔案會被永久刪除，無法復原。要匯入嗎？",
 	"library.import.interruptedLeft": "你離開了頁面，一項匯入停在了 {total} 個資料夾中的第 {done} 個。請重新掃描以接管剩餘部分；已接管的資料夾維持原樣。",
 	"library.import.interruptedSignedOut": "你的登入已結束，一項匯入停在了 {total} 個資料夾中的第 {done} 個。請重新掃描以接管剩餘部分；已接管的資料夾維持原樣。",
 	"library.import.stillTrying": "HolyArrs 沒有回應；仍在重試。",
@@ -514,5 +517,9 @@
 	"library.deleted.deleteFailed": "無法刪除這些檔案",
 	"library.import.seasonsHave": "我已有的集數，加上之後的",
 	"library.import.seasonsHaveHelp": "已有的集數會繼續取得更好的版本，再加上從今天起播出的全部內容。缺少的舊集數不會搜尋。",
-	"library.import.keepOff": "依照<a>電影和影集預設設定</a>中的設定，它們加入時「持續追蹤」為關閉。"
+	"library.import.keepOff": "依照<a>電影和影集預設設定</a>中的設定，它們加入時「持續追蹤」為關閉。",
+	"library.report.seasonFolders.one": "已為 {n} 部作品變更季資料夾",
+	"library.report.seasonFolders.many": "已為 {n} 部作品變更季資料夾",
+	"library.report.seasonFolders.partOne": "已為 {total} 部中的 {ok} 部作品變更季資料夾",
+	"library.report.seasonFolders.partMany": "已為 {total} 部中的 {ok} 部作品變更季資料夾"
 }

@@ -1,0 +1,8 @@
+{
+	"metadata.details.tvShow": "टीव्ही शो",
+	"metadata.details.movie": "चित्रपट",
+	"metadata.health.downTitle": "मेटाडेटा ऑफलाइन",
+	"metadata.health.down": "तो परत येईपर्यंत शोध आणि नवीन आर्टवर्क थांबतात. तुमची लायब्ररी चालू राहते.",
+	"metadata.health.back": "मेटाडेटा पुन्हा ऑनलाइन",
+	"metadata.health.fakeIp": "तुमचा राउटर किंवा VPN HolyArrs ला खोट्या पत्त्यावर (198.18.x.x) पाठवत आहे. हे सहसा Clash किंवा Surge मुळे होते. त्याच्या direct यादीत {host} जोडा. त्याने मदत न झाल्यास HOLYARRS_ALLOW_FAKEIP=1 सेट करा आणि HolyArrs पुन्हा सुरू करा."
+}

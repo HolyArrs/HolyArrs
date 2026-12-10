@@ -86,5 +86,9 @@
 	"settings.mediaServers.plexAddress": "Адреса для використання",
 	"settings.mediaServers.plexRelay": "ретранслятор, повільно",
 	"settings.mediaServers.plexNotLinked": "Пов'яжіть обліковий запис Plex у Налаштування > Вхід, щоб вибрати зі своїх серверів.",
-	"settings.mediaServers.plexUsesSignIn": "Використовує ваш вхід у Plex, тож токен не потрібен."
+	"settings.mediaServers.plexUsesSignIn": "Використовує ваш вхід у Plex, тож токен не потрібен.",
+	"settings.mediaServers.pluginLabel": "Плагін",
+	"settings.mediaServers.pluginPick": "Виберіть плагін",
+	"settings.mediaServers.pluginHint": "Плагін сам спілкується зі своїм сервером, тож тут не треба вводити адресу чи ключ.",
+	"settings.mediaServers.pluginNone": "Жоден встановлений плагін поки не може працювати як медіасервер. Додайте його на сторінці «Плагіни» й дозвольте йому працювати як медіасервер."
 }

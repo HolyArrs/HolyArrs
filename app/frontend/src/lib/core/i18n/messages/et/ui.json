@@ -89,7 +89,7 @@
 	"ui.titleReviews.someone": "Keegi",
 	"ui.titleReviews.watchingNow": "{count} vaatab praegu",
 	"ui.titleReviews.noScoreYet": "Hinnet veel pole.",
-	"ui.titleReviews.nothingHereYet": "Siin pole veel midagi.",
+	"ui.titleReviews.nothingHereYet": "Siin pole veel midagi",
 	"ui.titleReviews.showIt": "Näita",
 	"ui.titleReviews.more": "Rohkem",
 	"ui.titleReviews.fromAuthor": "autorilt {author}",
@@ -210,6 +210,7 @@
 	"ui.titleStatus.missing": "Puudub",
 	"ui.titleStatus.waiting": "Ootel",
 	"ui.titleStatus.approved": "Heaks kiidetud",
+	"ui.titleStatus.approvedLooking": "Kinnitatud · otsib koopiat",
 	"ui.titleStatus.declined": "Tagasi lükatud",
 	"ui.titleStatus.failed": "Ebaõnnestus",
 	"ui.titleStatus.comingSoon": "Tulekul",
@@ -234,5 +235,6 @@
 	"ui.ask.turnOff": "Lülita välja",
 	"ui.ask.markFailed": "Märgi nurjunuks",
 	"ui.ask.reset": "Lähtesta",
-	"ui.ask.import": "Impordi"
+	"ui.ask.import": "Impordi",
+	"ui.chip.excluded": "välja jäetud"
 }

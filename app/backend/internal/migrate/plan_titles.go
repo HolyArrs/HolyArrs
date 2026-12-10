@@ -9,6 +9,7 @@ import (
 	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
 // place finds the Library folder (here) and the one folder in it that hold
@@ -172,6 +173,12 @@ func (b *builder) showSettings(tp *TitlePlan, extra map[string]any, from, name s
 			} else {
 				b.not(GroupTitles, from+"."+f.key, clip(name, 140)+": "+f.key+" "+clip(v, 40), "unknown value "+clip(v, 40)+"; the show takes this server's default")
 			}
+		}
+	}
+	if v := anyKey(extra, "season_folder"); v != nil {
+		tp.SeasonFolders = mediafiles.SeasonFoldersOff
+		if boolean(v) {
+			tp.SeasonFolders = mediafiles.SeasonFoldersOn
 		}
 	}
 	note := ""

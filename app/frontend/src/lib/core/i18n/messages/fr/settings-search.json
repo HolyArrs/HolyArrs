@@ -23,6 +23,8 @@
 	"settings.search.refuseEarlyHint": "Probablement des fausses. Choisir une release les montre quand même, avec un avertissement.",
 	"settings.search.refuseTiny": "Écarter les fausses selon la taille et le type de fichier",
 	"settings.search.refuseTinyHint": "Releases trop petites, fichiers vides, vidéos coupées et .wmv ou .asf sous des noms HD",
+	"settings.search.wrongAudio": "Écarter les téléchargements au mauvais son",
+	"settings.search.wrongAudioHint": "S'il manque une langue demandée par la Version, la release est écartée et la recherche relancée. Les pistes sans langue attendent toujours votre vérification.",
 	"settings.search.grace": "Heures d'avance permises à une release",
 	"settings.search.graceHint": "Pour les fuseaux horaires. 24 par défaut.",
 	"settings.search.floors": "Vérifier la taille des fichiers à l'import",

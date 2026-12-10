@@ -223,6 +223,8 @@
 	"settings.index.downloaders.remove-defaults.what-removing-a-download-does-by-default.words": "הסרה מחיקת קבצים פסילה חיפוש חוזר",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.label": "ניסיון המוריד הבא",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.words": "מוריד גיבוי",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.label": "הורדה מעצמה",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.words": "עצירה הורדה אוטומטית ידני",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.label": "שניות בין שליחות למוריד אחד",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.words": "עיכוב שניות שליחה",
 	"settings.index.pick-rules.pick-rules-card.quality.label": "איכות",

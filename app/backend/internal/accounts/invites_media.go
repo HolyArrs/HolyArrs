@@ -178,7 +178,7 @@ func (a *Auth) inviteServers(ctx context.Context) ([]LinkServer, error) {
 	ms, err := a.linkServers(ctx)
 	out := ms[:0:0]
 	for _, m := range ms {
-		if m.Kind != ProviderSilo {
+		if m.Kind != ProviderSilo && !pluginLink(m.Kind) {
 			out = append(out, m)
 		}
 	}

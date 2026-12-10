@@ -35,7 +35,7 @@
 	"settings.requests.plexFriends": "Plex दोस्तों को शामिल करें",
 	"settings.requests.plexFriendsHint": "Plex से इंपोर्ट किए गए दोस्त। उनकी वॉचलिस्ट आपके Plex लिंक से पढ़ी जाती है, और हर दोस्त की अपनी सीमाएँ लागू होती हैं।",
 	"settings.requests.plexFriendsNoLink": "पहले सेटिंग्स › साइन-इन में Plex लिंक करें।",
-	"settings.requests.plexFriendsNone": "Plex से अभी तक कोई इंपोर्ट नहीं हुआ।",
+	"settings.requests.plexFriendsNone": "Plex से अभी तक कोई इंपोर्ट नहीं हुआ",
 	"settings.requests.plexFriendsRead": "वॉचलिस्ट जाँची गई {when}",
 	"settings.requests.plexFriendsNotYet": "वॉचलिस्ट अभी जाँची नहीं गई",
 	"settings.requests.plexFriendsAsked": "रिक्वेस्ट: {n}",
@@ -83,5 +83,9 @@
 	"settings.requests.cleanupOn": "{service} पर · {size}",
 	"settings.requests.cleanupRemove": "हटाएँ",
 	"settings.requests.plexAdd": "रिक्वेस्ट किए गए टाइटल Plex वॉचलिस्ट में जोड़ें",
-	"settings.requests.plexAddHint": "हर व्यक्ति इसे मेरा अकाउंट में अपने लिए चालू करता है। खुद जोड़ा गया टाइटल कभी नहीं हटाया जाता।"
+	"settings.requests.plexAddHint": "हर व्यक्ति इसे मेरा अकाउंट में अपने लिए चालू करता है। खुद जोड़ा गया टाइटल कभी नहीं हटाया जाता।",
+	"settings.requests.favourites": "Jellyfin और Emby पसंदीदा",
+	"settings.requests.favouritesDesc": "इनमें वॉचलिस्ट नहीं होती, इसलिए टाइटल आने पर चिह्नित होता है।",
+	"settings.requests.favouritesOn": "रिक्वेस्ट किए गए टाइटल को पसंदीदा बनाएँ",
+	"settings.requests.favouritesOnHint": "हर व्यक्ति इसे मेरा अकाउंट में अपने लिए चालू करता है। खुद बनाया गया पसंदीदा कभी नहीं हटाया जाता।"
 }

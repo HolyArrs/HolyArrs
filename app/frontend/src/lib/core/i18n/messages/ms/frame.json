@@ -40,6 +40,7 @@
 	"frame.feeds.updateLabel": "Kemas kini",
 	"frame.shell.closeSidebar": "Tutup bar sisi",
 	"frame.tabs.main": "Utama",
+	"frame.tabs.quick": "Pautan pantas",
 	"frame.tabs.attention": ", item perlu perhatian",
 	"frame.sidebar.label": "Bar sisi",
 	"frame.sidebar.home": "Utama HolyArrs",
@@ -103,5 +104,6 @@
 	"frame.feeds.clearNow": "Bersihkan sekarang",
 	"frame.feeds.cleared": "Dibersihkan daripada Pemuat turun",
 	"frame.feeds.clearStill": "Belum dibersihkan",
-	"frame.error.pageGone": "Halaman ini tidak wujud. Pautan mungkin lama atau salah taip."
+	"frame.error.pageGone": "Halaman ini tidak wujud. Pautan mungkin lama atau salah taip.",
+	"frame.layout.pluginPages": "Halaman pemalam"
 }

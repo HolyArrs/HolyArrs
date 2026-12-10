@@ -89,7 +89,7 @@
 	"ui.titleReviews.someone": "Valaki",
 	"ui.titleReviews.watchingNow": "{count} nézi most",
 	"ui.titleReviews.noScoreYet": "Még nincs pontszám.",
-	"ui.titleReviews.nothingHereYet": "Itt még nincs semmi.",
+	"ui.titleReviews.nothingHereYet": "Itt még nincs semmi",
 	"ui.titleReviews.showIt": "Megjelenítés",
 	"ui.titleReviews.more": "Továbbiak",
 	"ui.titleReviews.fromAuthor": "{author} tollából",
@@ -210,6 +210,7 @@
 	"ui.titleStatus.missing": "Hiányzik",
 	"ui.titleStatus.waiting": "Várakozik",
 	"ui.titleStatus.approved": "Jóváhagyva",
+	"ui.titleStatus.approvedLooking": "Jóváhagyva · másolatot keres",
 	"ui.titleStatus.declined": "Elutasítva",
 	"ui.titleStatus.failed": "Sikertelen",
 	"ui.titleStatus.comingSoon": "Hamarosan",
@@ -234,5 +235,6 @@
 	"ui.ask.turnOff": "Kikapcsolás",
 	"ui.ask.markFailed": "Megjelölés sikertelenként",
 	"ui.ask.reset": "Alaphelyzet",
-	"ui.ask.import": "Importálás"
+	"ui.ask.import": "Importálás",
+	"ui.chip.excluded": "kizárva"
 }

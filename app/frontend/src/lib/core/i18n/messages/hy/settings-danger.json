@@ -1,0 +1,16 @@
+{
+	"settings.danger.stopping": "HolyArrs-ը կանգ է առնում։",
+	"settings.danger.couldnt": "Չհաջողվեց՝ {action}",
+	"settings.danger.title": "Վտանգավոր գոտի",
+	"settings.danger.ownerOnly": "Միայն տիրոջ և ադմինների համար",
+	"settings.danger.ask": "{label}?",
+	"settings.danger.yes": "Այո, {action}",
+	"settings.danger.cancel": "Չեղարկել",
+	"settings.danger.expires": "Ավարտվում է 60 վ-ից",
+	"settings.danger.wholeApp": "Ամբողջ հավելվածը",
+	"settings.danger.intro": "Սրանք կանգնեցնում են HolyArrs-ը։ Docker-ի վերագործարկման կանոնը մի քանի վայրկյանում կրկին կգործարկի այն, եթե կանոնը <code>no</code> չէ․ այդ դեպքում ինքներդ գործարկեք կոնտեյները։ Յուրաքանչյուրը նախ հարցնում է։",
+	"settings.danger.restart": "Վերագործարկել HolyArrs-ը",
+	"settings.danger.safe": "Վերագործարկել անվտանգ ռեժիմում",
+	"settings.danger.shutdown": "Անջատել",
+	"settings.danger.safeNote": "Մեկ անգամ գործարկվում է միայն մուտքով, Կարգավորումներով և Գրադարանով։ Օգտագործեք, երբ որևէ Մաս խանգարում է մեկնարկին։"
+}

@@ -71,6 +71,7 @@ func (s *Searcher) ProbeFeed(ctx context.Context, now time.Time) (bool, any, err
 		showsWanted = showsWanted || ref.Kind == "show"
 		musicWanted = musicWanted || ref.Kind == "artist"
 	}
+	showsWanted = showsWanted || groupsFollowed(ctx, db)
 
 	// A failed read, a recovering Source or a changed Source list all count as work, so the real check can record them.
 	probeCtx, cancel := context.WithTimeout(ctx, feedProbeTimeout)
@@ -123,6 +124,7 @@ func (s *Searcher) ProbeFeed(ctx context.Context, now time.Time) (bool, any, err
 	}
 	prepared := &feedPrepared{answers: answers, fingerprint: feedSourceFingerprint(srcs), showsWanted: showsWanted, musicWanted: musicWanted}
 
+	groups := followedFolds(ctx, db)
 	hasShow := slices.ContainsFunc(refs, func(r mediafiles.TitleRef) bool { return r.Kind == "show" })
 	hasArtist := slices.ContainsFunc(refs, func(r mediafiles.TitleRef) bool { return r.Kind == "artist" })
 	for _, answer := range answers {
@@ -141,6 +143,10 @@ func (s *Searcher) ProbeFeed(ctx context.Context, now time.Time) (bool, any, err
 				continue
 			}
 			p := releasename.Parse(item.Title, releasename.Hints{Size: item.Size})
+			// A new Release from a followed group is work too: the check notes it.
+			if groups.isNew(ctx, db, answer.src.ID, item.Title, p) {
+				return true, prepared, nil
+			}
 			m := mediafiles.MatchRelease(p, refs)
 			if m.Title == nil && hasShow {
 				m = mediafiles.MatchRelease(mediafiles.ParseForLibrary(item.Title, releasename.Hints{Size: item.Size, Show: true}, refs), refs)

@@ -113,5 +113,9 @@
 	"settings.pickRuleEdit.device.fire_tv": "Fire TV",
 	"settings.pickRuleEdit.device.roku": "Roku",
 	"settings.pickRuleEdit.device.chromecast": "Chromecast",
-	"settings.pickRuleEdit.device.web_browser": "Navegador web"
+	"settings.pickRuleEdit.device.web_browser": "Navegador web",
+	"settings.pickRuleEdit.spanishVersions": "Versions castellanes",
+	"settings.pickRuleEdit.spanishVersionsHint": "Tria els doblatges castellans que vols: castellà d'Espanya o Latino d'Amèrica Llatina. Una còpia sense versió al nom mai substitueix una triada. Cap: qualsevol.",
+	"settings.pickRuleEdit.spanishCast": "Castellà (Espanya)",
+	"settings.pickRuleEdit.spanishLat": "Latino"
 }

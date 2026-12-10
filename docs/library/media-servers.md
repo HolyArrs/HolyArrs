@@ -42,6 +42,22 @@ People can [sign in with Silo](../users/sign-in.md#sign-in-with-silo-preview), a
 
 - **Watched**: Silo's API has no list of what each account marked as watched, so HolyArrs counts the plays Silo recorded as finished. A title marked as watched by hand in Silo, without playing it to the end, does not count.
 
+## Media servers from plugins
+
+A plugin can connect HolyArrs to a media server it knows how to talk to. The plugin needs the **Act as a media server** access, which you allow on the **Plugins** page.
+
+1. Install the plugin and allow its access on the **Plugins** page.
+2. In **Settings > Media servers**, select **Add a media server** and pick **From a plugin** as the **Kind**.
+3. Pick the **Plugin**. There is no address or key to type: the plugin talks to its server itself.
+4. Select **Save**, then **Test**. You should see the server's name and version as the plugin gives them.
+
+If no plugin is listed, none of your installed plugins can act as a media server yet; **Go to Plugins** opens the Plugins page.
+
+- **Choices**: [Update it after](#update-it-after), [Paths](#paths) and [Send updates](#send-updates) work as for the other kinds. There is no address for browsers: the plugin gives the **Open in** link for each title itself, named after the server.
+- **People**: the owner links people to their account on the server in **Settings > Users**. There is no sign-in with a plugin's server.
+- **Watched**: with **Read watch history** on, HolyArrs reads it from the plugin. If a read comes back empty, or with under half the rows the last read kept, HolyArrs keeps the old rows and the card says why, so a plugin that broke never wipes what you watched.
+- **Plugin stopped**: while the plugin isn't running, the card shows **plugin not running**, updates wait, and nothing read before is lost. Start the plugin again on the **Plugins** page.
+
 ## Choices
 
 ### Update it after

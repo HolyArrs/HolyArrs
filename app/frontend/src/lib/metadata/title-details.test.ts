@@ -3,6 +3,11 @@ import { ApiError } from '../core/api.ts';
 import { detailPath, fourKOffer, fromMetadata, loadDetails, metaLine } from './title-details.ts';
 
 describe('title details', () => {
+	it('keeps the partial mark a plugin-filled page carries', () => {
+		expect(fromMetadata('movie', '1', { name: 'Dune', partial: true }).partial).toBe(true);
+		expect(fromMetadata('movie', '1', { name: 'Dune' }).partial).toBeUndefined();
+	});
+
 	it('builds the detail path', () => {
 		expect(detailPath('movie', '438631')).toBe('/title/movie/438631');
 	});

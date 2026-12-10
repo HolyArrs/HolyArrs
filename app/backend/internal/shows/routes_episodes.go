@@ -261,7 +261,8 @@ func (h *EpisodeHandlers) setEpisode(w http.ResponseWriter, r *http.Request) {
 		it, one, ver, err = New(h.Lib).SetEpisodeInVersion(r.Context(), id, *body.VersionID, body.KeepUpToDate, actor(r))
 		sl = &one
 	} else {
-		it, err = New(h.Lib).SetEpisode(r.Context(), id, *body.KeepUpToDate, actor(r))
+		// The season and show follow the tick (keep_ticks.go).
+		it, err = New(h.Lib).TickEpisode(r.Context(), id, *body.KeepUpToDate, actor(r))
 	}
 	if errors.Is(err, database.ErrNotFound) {
 		webserver.Fail(w, http.StatusNotFound, "no such episode")

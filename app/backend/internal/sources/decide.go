@@ -38,12 +38,13 @@ var pickStates = []mediafiles.SlotState{mediafiles.SlotSearching, mediafiles.Slo
 
 // slotCtx is a Slot with the Version, Item, Title and pick rules it is judged against, and the copy it holds now.
 type slotCtx struct {
-	sl  mediafiles.Slot
-	ver mediafiles.Version
-	it  mediafiles.Item
-	ti  mediafiles.Title
-	pr  mediafiles.PickRules
-	cur *mediafiles.Current
+	sl      mediafiles.Slot
+	ver     mediafiles.Version
+	it      mediafiles.Item
+	ti      mediafiles.Title
+	pr      mediafiles.PickRules
+	cur     *mediafiles.Current
+	hasFile bool
 	// listing is a search that only lists Releases for a person to pick from.
 	listing bool
 	// from is how the Slot's copy picks its Sources; a feed sets it.
@@ -72,13 +73,13 @@ func (s *Searcher) loadSlot(ctx context.Context, slotID int64) (slotCtx, error) 
 		return c, err
 	}
 
-	c.cur = currentOf(ctx, db, c.ti, c.sl, c.pr)
+	c.cur, c.hasFile = currentOfFile(ctx, db, c.ti, c.sl, c.pr)
 	return c, nil
 }
 
 // ref describes the Slot's Title for matching release names.
 func (c slotCtx) ref() mediafiles.TitleRef {
-	ref := mediafiles.TitleRef{ID: c.ti.ID, Name: c.ti.Name, Aliases: c.ti.Aliases}
+	ref := mediafiles.TitleRef{ID: c.ti.ID, Name: c.ti.SearchName(), Aliases: c.ti.SearchAliases()}
 	if c.ti.Year != nil {
 		ref.Year = *c.ti.Year
 	}
@@ -92,17 +93,21 @@ func (c slotCtx) ref() mediafiles.TitleRef {
 }
 
 // dedupe drops repeats of one Release: the same info hash, the same item of one Source, or the same
-// name from two Sources when neither copy has a hash.
+// name and protocol from two Sources when the later copy has no hash.
 func dedupe(all []found) []found { return dedupeEach(all, nil) }
 
 // dedupeEach is dedupe that tells dropped about each repeat it leaves out.
 // Different torrents can share a name, so a name alone never merges two results that each carry a hash
 // or two items of one Source. Results with a hash are judged first, so the order of results never hides one.
+// The protocol is part of the name: a Usenet post is never a copy of a torrent of the same name, and
+// Usenet results carry no hash, so without it every post a tracker also lists would be dropped.
 func dedupeEach(all []found, dropped func(found)) []found {
 	seen := map[string]bool{}
-	names := map[string]int64{} // name -> Source of the first copy kept; -1 once two Sources kept it
+	names := map[string]int64{} // protocol and name -> Source of the first copy kept; -1 once two Sources kept it
 	drop := make([]bool, len(all))
-	nameOf := func(f found) string { return strings.ToLower(strings.TrimSpace(f.item.Title)) }
+	nameOf := func(f found) string {
+		return f.item.Protocol + "\x00" + strings.ToLower(strings.TrimSpace(f.item.Title))
+	}
 	itemOf := func(f found) string {
 		id := strings.TrimSpace(f.item.GUID)
 		if id == "" {
@@ -180,7 +185,7 @@ func (s *Searcher) judgeAll(ctx context.Context, c slotCtx, all []found, out, ha
 	for i, f := range all {
 		p := parseItem(f.item, releasename.Hints{Size: f.item.Size, MultiLanguages: f.src.MultiLanguages, NoLanguage: f.src.NoLanguageLanguages})
 		rels[i] = mediafiles.ReleaseFacts{Name: f.item.Title, Parse: p, Size: f.item.Size, Protocol: f.item.Protocol, Seeders: f.item.Seeders, ClaimedSeeders: f.item.ClaimedSeeders,
-			PublishedAt: f.item.Published, InfoHash: f.item.InfoHash, SourcePriority: f.src.Priority, Dangerous: bad.has(listingHash(f.item.InfoHash, f.item.Link), f.item.Title)}
+			PublishedAt: f.item.Published, InfoHash: f.item.InfoHash, SourcePriority: f.src.Priority, Freeleech: f.item.Freeleech, Dangerous: bad.has(listingHash(f.item.InfoHash, f.item.Link), f.item.Title)}
 		m := mediafiles.MatchRelease(p, []mediafiles.TitleRef{ref})
 		// A local name the matcher cannot read ("La Mummia Il Ritorno") is
 		// still this movie when the Source's id for it is this movie's.
@@ -203,7 +208,7 @@ func (s *Searcher) judgeAll(ctx context.Context, c slotCtx, all []found, out, ha
 		if up := pv.upgradesOf(i)[c.sl.ID]; up != "" {
 			rels[i].PolicyUpgrade = up
 		}
-		set := mediafiles.SlotSet{Match: m, RuntimeMinutes: ref.Runtime, Out: out, MinSeeders: f.src.MinSeeders, TurnedDown: turned,
+		set := mediafiles.SlotSet{Match: m, RuntimeMinutes: ref.Runtime, Out: out, MinSeeders: f.src.MinSeeders, FreeleechOnly: f.src.Limits.FreeleechOnly, TurnedDown: turned,
 			HandSearch: hand, Listing: c.listing, SkipGate: skipGate, Current: c.cur, OutSince: outSince, Checks: checks}
 		if byID {
 			set.MatchReasons = append(set.MatchReasons, mediafiles.Reason{Step: "match", Rule: sourceIDRule, Effect: "pass", Detail: "the Source's id for it is this movie's"})
@@ -360,6 +365,9 @@ func (s *Searcher) storeAll(ctx context.Context, by domain.Actor, jobID *int64, 
 			if f.item.Files > 0 && f.item.Protocol == "torrent" {
 				rel.Parsed[fileCountKey] = f.item.Files
 			}
+			if f.item.Freeleech && f.item.Protocol == "torrent" {
+				rel.Parsed[freeleechKey] = true
+			}
 			if len(f.item.Languages) > 0 {
 				rel.Parsed[sourceLanguagesKey] = f.item.Languages
 			}
@@ -512,6 +520,10 @@ func passOverHeldTx(tx *sql.Tx, slotID, keep int64, by domain.Actor) error {
 
 // restState returns the state a Slot goes back to when it stays unsettled.
 func restState(c slotCtx, from mediafiles.SlotState) mediafiles.SlotState {
+	return restSlotState(from, c.hasFile)
+}
+
+func restSlotState(from mediafiles.SlotState, hasFile bool) mediafiles.SlotState {
 	switch {
 	case from == mediafiles.SlotNotOutYet:
 		return mediafiles.SlotNotOutYet
@@ -519,10 +531,11 @@ func restState(c slotCtx, from mediafiles.SlotState) mediafiles.SlotState {
 	// in the library, so automatic searches still do not take it up.
 	case from == mediafiles.SlotInLibrary:
 		return mediafiles.SlotInLibrary
-	case c.cur != nil || from == mediafiles.SlotBetterWanted:
+	case hasFile || from == mediafiles.SlotBetterWanted:
 		return mediafiles.SlotBetterWanted
+	default:
+		return mediafiles.SlotWanted
 	}
-	return mediafiles.SlotWanted
 }
 
 // addEvent writes an event and publishes it. A failed write is not published.

@@ -4,6 +4,7 @@
 	import { episodeNamed } from '#lib/core/episodes.ts';
 	// Show detail page: episodes by season, staff tools, requests and history.
 	import Button from '#lib/ui/Button.svelte';
+	import { OwnTitleField, ownName } from '#lib/mediafiles/index.ts';
 	import AskedByLine from '#lib/ui/AskedByLine.svelte';
 	import { loadAskedBy, type AskedByAnswer } from '#lib/ui/asked-by.ts';
 	import TitleHero, { richMetadata, shortFolder, type RichMeta } from '#lib/ui/TitleHero.svelte';
@@ -13,6 +14,7 @@
 	import ActionMenu from '#lib/ui/ActionMenu.svelte';
 	import Menu, { type MenuItem } from '#lib/ui/Menu.svelte';
 	import IconButton from '#lib/ui/IconButton.svelte';
+	import SeasonFolderTree from './SeasonFolderTree.svelte';
 	import StatusPill from '#lib/ui/StatusPill.svelte';
 	import Chip from '#lib/ui/Chip.svelte';
 	import Skeleton from '#lib/ui/Skeleton.svelte';
@@ -112,7 +114,10 @@
 	let eNew = $state('all');
 	// Season packs: 0 gets the whole season, 1 to 10 that many episodes ahead.
 	let ePack = $state(0);
+	// Season folders: '' follows the naming setting; files move only with Rename files.
+	let eFolders = $state<'' | 'on' | 'off'>('');
 	let eSource = $state('tmdb');
+	let eName = $state('');
 	let editError = $state('');
 	let saving = $state(false);
 	let again: ReturnType<typeof setTimeout> | undefined;
@@ -121,6 +126,9 @@
 	const staff = $derived(session.can('manage_library'));
 	const show = $derived(title.show);
 	const order = $derived(show?.episode_order ?? 'aired');
+	// The example tree under the Season folders choice: what the show's folder looks like with it.
+	const foldersOn = $derived(eFolders === 'on' || (eFolders === '' && (show?.naming_season_folders ?? true)));
+	const showFolderName = $derived(title.versions.find((v) => v.main)?.folder_path.split(/[\\/]/).filter(Boolean).pop() || title.name);
 	// Routine events stay off this card; the History page lists them all.
 	const historyRows = $derived(groupDownloads(history.filter((e) => !isRoutine(e.Kind))).slice(0, 8));
 	const historyTitles = $derived(new Map([[title.id, title]]));
@@ -434,7 +442,9 @@
 		eOrder = show?.episode_order ?? 'aired';
 		eNew = show?.new_seasons ?? 'all';
 		ePack = show?.pack_window ?? 0;
+		eFolders = show?.season_folders ?? '';
 		eSource = show?.details_source ?? 'tmdb';
+		eName = title.custom_name ? title.name : '';
 		editDialog?.showModal();
 		if (!rules.length) {
 			try {
@@ -451,7 +461,7 @@
 		saving = true;
 		editError = '';
 		try {
-			const body: Record<string, unknown> = { episode_order: eOrder, new_seasons: eNew, pack_window: packWindowValue(ePack), details_source: eSource };
+			const body: Record<string, unknown> = { episode_order: eOrder, new_seasons: eNew, pack_window: packWindowValue(ePack), season_folders: eFolders, details_source: eSource, custom_name: ownName(eName, title) };
 			if (eRules) body.pick_rules_id = eRules;
 			onchange((await api.put<{ title: TitleView }>(`/titles/${title.id}`, body)).title);
 			editDialog?.close();
@@ -503,6 +513,7 @@
 <div class="tp">
 <TitleHero
 	title={title.name}
+	originalName={title.custom_name ? title.provider_name : undefined}
 	kind="show"
 	tmdb={realTmdb}
 	poster={title.artwork[0] ?? rich?.poster}
@@ -693,7 +704,7 @@
 	{#if renameOpen}
 		<h2 id="rename-show-title" class="h2">{t('shows.page.renameTitle', { name: title.name })}</h2>
 		<p class="small muted">{t('shows.page.renameNote')}</p>
-		<RenamePreview titleId={title.id} onDone={() => void reload()} />
+		<RenamePreview titleId={title.id} show onDone={() => void reload()} />
 		<div class="row modal-actions">
 			<Button variant="plain" onclick={() => renameDialog?.close()}>{t('shows.page.close')}</Button>
 		</div>
@@ -703,7 +714,8 @@
 <dialog bind:this={editDialog} aria-labelledby="edit-show-title" class="modal">
 	<form onsubmit={saveEdit}>
 		<h2 id="edit-show-title" class="h2">{t('shows.page.editTitle', { name: title.name })}</h2>
-		<div class="field" style="margin-top: var(--s-5)">
+		<div style="margin-top: var(--s-5)"><OwnTitleField bind:value={eName} original={title.provider_name || title.name} /></div>
+		<div class="field">
 			<label for="e-rules">{t('shows.page.pickRules')}{title.versions.length > 1 ? ` ${t('shows.page.mainVersionParen')}` : ''}</label>
 			<select id="e-rules" class="input" bind:value={eRules}>
 				{#each rules as r (r.id)}<option value={r.id}>{r.name}</option>{/each}
@@ -735,6 +747,16 @@
 				</label>
 				<span class="hint">{t('shows.page.packHint', { n: packWindowValue(ePack) })}</span>
 			{/if}
+		</div>
+		<div class="field">
+			<label for="e-folders">{t('shows.page.seasonFolders')}</label>
+			<select id="e-folders" class="input" bind:value={eFolders}>
+				<option value="">{t('shows.page.seasonFoldersFollow')}</option>
+				<option value="on">{t('shows.page.seasonFoldersOn')}</option>
+				<option value="off">{t('shows.page.seasonFoldersOff')}</option>
+			</select>
+			<SeasonFolderTree show={showFolderName} season={show?.season_folder_name ?? ''} on={foldersOn} />
+			<span class="hint">{t('shows.page.seasonFoldersRename')}</span>
 		</div>
 		<div class="field">
 			<label for="e-source">{t('shows.page.detailsFrom')}</label>

@@ -87,8 +87,8 @@
 			<span class="pill" class:on={pill.on} class:still={pill.still} style="transform: translateY({pill.top}px); height: {pill.height}px" aria-hidden="true"></span>
 			{#each sections as s (s.id)}
 				<div class="section">
-					{#if s.label}<h2 class="sec"><span class="t">{s.label}</span><span class="div" aria-hidden="true"></span></h2>{/if}
-					<ul>
+					{#if s.label}<div class="sec" id="{id}-sec-{s.id}"><span class="t">{s.label}</span><span class="div" aria-hidden="true"></span></div>{/if}
+					<ul aria-labelledby={s.label ? `${id}-sec-${s.id}` : undefined}>
 						{#each s.items as item (key(s, item))}
 							<li>
 								<SidebarItem href={link(item.href)} label={item.label} icon={item.icon} current={currentHref === item.href} {collapsed} badge={item.badge} badgeLabel={item.badgeLabel} ring={item.ring} dot={item.dot} {dotPanel} badgeTestid={item.href === '/downloads' ? 'nav-decide' : undefined} onclick={onpick} />
@@ -145,9 +145,19 @@
 	/* Icons only: a thin divider instead of a heading, so every row fits on a laptop screen. */
 	.collapsed .sec { height: 14px; padding-top: 0; }
 	.collapsed .div { top: 7px; }
-	.scroll.more { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent); }
+	.scroll.more { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 56px), transparent); }
+	/* Short windows: a scrollbar that always shows, so a cut-off menu reads as scrollable. */
+	@media (max-height: 800px) { .scroll.more { scrollbar-width: thin; scrollbar-color: var(--text-muted) transparent; } }
 	ul { display: flex; flex-direction: column; gap: 2px; }
 	li { position: relative; }
 	.foot { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+	/* Short windows (1366x768 and below, phones sideways): tighter rows so more of the menu shows above the account bar. */
+	@media (max-height: 800px) {
+		.ui-sidebar { padding-block: 6px; }
+		.top { margin-bottom: 2px; }
+		.section + .section { margin-top: 6px; }
+		.sec { height: 20px; padding-top: 3px; }
+		ul { gap: 0; }
+	}
 	@media (max-width: 767px) { .ui-sidebar { display: none; } }
 </style>

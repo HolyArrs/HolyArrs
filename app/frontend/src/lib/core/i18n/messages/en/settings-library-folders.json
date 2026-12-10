@@ -72,6 +72,7 @@
 	"settings.libraryFolders.newAudioHint": "Language codes, like it. New movies and shows here start with them on their main copy. Empty takes any audio.",
 	"settings.libraryFolders.lookOnly": "Look only: never change files here",
 	"settings.libraryFolders.lookOnlyHint": "HolyArrs lists what is in this folder so you know you have it, but never downloads into it, renames, moves or deletes anything there. For files another app manages, like .strm links.",
+	"settings.libraryFolders.lookOnlyOneFile": "To keep just one file from being replaced, use {label} on its title page instead.",
 	"settings.libraryFolders.lookOnlyState": "Look only",
 	"settings.libraryFolders.flat": "Movies are files right in this folder",
 	"settings.libraryFolders.flatHint": "Turn on when your movies sit here as files with no folder each. New movies are saved here as files too. Changing this never moves a file.",

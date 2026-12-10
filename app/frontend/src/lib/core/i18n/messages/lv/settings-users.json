@@ -140,5 +140,10 @@
 	"settings.users.showFolder": "Seriālu mape",
 	"settings.users.musicFolder": "Mūzikas mape",
 	"settings.users.sameAsSettings": "Noklusējums",
-	"settings.users.foldersHint": "Kur tiek saglabāti šīs personas apstiprinātie pieprasījumi. Viņš to nekad neredz. Noklusējums izmanto Pieprasījumu noteikumus."
+	"settings.users.foldersHint": "Kur tiek saglabāti šīs personas apstiprinātie pieprasījumi. Viņš to nekad neredz. Noklusējums izmanto Pieprasījumu noteikumus.",
+	"settings.users.libraryAccess": "Piekļuve bibliotēkai",
+	"settings.users.libraryAccessHint": "Izslēgtu šī persona to nekad neredz.",
+	"settings.users.accessMovies": "Filmas",
+	"settings.users.accessShows": "Seriāli",
+	"settings.users.accessMusic": "Mūzika"
 }

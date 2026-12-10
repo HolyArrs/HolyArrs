@@ -1,0 +1,10 @@
+{
+	"mediaservers.openIn": "Բացել {name}-ում",
+	"mediaservers.owned.title": "Գրադարանները համարել սեփական",
+	"mediaservers.owned.hint": "Այստեղ միացված գրադարանի յուրաքանչյուր ֆիլմ և սերիալ համարվում է սեփական Բացահայտում բաժնում, վերնագրերի էջերում, որոնման և Հարցումների մեջ, և նորից չի խնդրվում։ HolyArrs-ին ֆայլերը պետք չեն, ուստի սա հարմար է debrid, .strm և հեռավոր գրադարանների համար։",
+	"mediaservers.owned.none": "Այս սերվերը ֆիլմերի կամ սերիալների գրադարաններ չունի։",
+	"mediaservers.owned.notRead": "Դեռ կարդացված չէ",
+	"mediaservers.owned.saved": "Պահված է",
+	"mediaservers.owned.savedReading": "Պահված է։ Գրադարանները հիմա կարդացվում են",
+	"mediaservers.owned.saveFailed": "Չհաջողվեց պահել սեփական գրադարանները"
+}

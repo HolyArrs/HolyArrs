@@ -72,6 +72,7 @@
 	"settings.libraryFolders.newAudioHint": "Sprogkoder, fx it. Nye film og serier her får dem på deres hovedkopi. Tom tager al lyd.",
 	"settings.libraryFolders.lookOnly": "Kun visning: ændr aldrig filer her",
 	"settings.libraryFolders.lookOnlyHint": "HolyArrs viser, hvad der er i denne mappe, så du ved, du har det, men henter aldrig til den, omdøber, flytter eller sletter noget der. Til filer, som en anden app styrer, fx .strm-links.",
+	"settings.libraryFolders.lookOnlyOneFile": "Vil du kun forhindre, at én fil bliver erstattet, så brug i stedet {label} på titlens side.",
 	"settings.libraryFolders.lookOnlyState": "Kun visning",
 	"settings.libraryFolders.flat": "Film er filer direkte i denne mappe",
 	"settings.libraryFolders.flatHint": "Slå til, hvis dine film ligger her som filer uden en mappe hver. Nye film gemmes så også her som filer. En ændring her flytter aldrig en fil.",

@@ -1,0 +1,10 @@
+{
+	"settings.home.advanced": "Gevorderd",
+	"settings.home.page": "{group} · bladsy",
+	"settings.home.title": "Instellings",
+	"settings.home.search": "Soek instellings",
+	"settings.home.matching": "Passende instellings",
+	"settings.home.noMatch": "Geen passende instellings nie",
+	"settings.home.noMatchText": "Probeer 'n ander woord, soos vouer, sleutel of wagwoord.",
+	"settings.home.clear": "Maak die soektog skoon"
+}

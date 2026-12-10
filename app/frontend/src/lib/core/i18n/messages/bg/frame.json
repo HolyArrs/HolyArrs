@@ -40,6 +40,7 @@
 	"frame.feeds.updateLabel": "Актуализиране",
 	"frame.shell.closeSidebar": "Затваряне на страничната лента",
 	"frame.tabs.main": "Основно",
+	"frame.tabs.quick": "Бързи връзки",
 	"frame.tabs.attention": ", има елементи, които изискват внимание",
 	"frame.sidebar.label": "Странична лента",
 	"frame.sidebar.home": "Начало на HolyArrs",
@@ -103,5 +104,6 @@
 	"frame.feeds.clearNow": "Изчисти сега",
 	"frame.feeds.cleared": "Изчистено от Програмата за изтегляне",
 	"frame.feeds.clearStill": "Още не е изчистено",
-	"frame.error.pageGone": "Тази страница не съществува. Връзката може да е стара или сгрешена."
+	"frame.error.pageGone": "Тази страница не съществува. Връзката може да е стара или сгрешена.",
+	"frame.layout.pluginPages": "Страници на добавки"
 }
