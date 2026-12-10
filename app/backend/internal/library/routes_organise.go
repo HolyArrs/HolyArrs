@@ -1,7 +1,6 @@
 package library
 
 import (
-	"database/sql"
 	"errors"
 	"log"
 	"net/http"
@@ -385,9 +384,7 @@ func (h *OrganiseHandlers) putNaming(w http.ResponseWriter, r *http.Request) {
 	if !webserver.Decode(w, r, &ns, `send {"file_pattern","folder_pattern","colon","illegal","rename_on_import"}`) {
 		return
 	}
-	if err := mediafiles.PutNamingSettings(r.Context(), h.Store, ns, webserver.ActorOr(r, database.Actor{Kind: "user", ID: 1}), func(tx *sql.Tx) error {
-		return RepointMissingFolders(r.Context(), tx, ns)
-	}); err != nil {
+	if err := SaveNamingAndRepoint(r.Context(), h.Store, ns, webserver.ActorOr(r, database.Actor{Kind: "user", ID: 1})); err != nil {
 		webserver.Fail(w, http.StatusBadRequest, err.Error())
 		return
 	}
