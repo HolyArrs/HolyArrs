@@ -9,7 +9,7 @@ Plugins add extra features to HolyArrs, such as [remote access with Tailscale](r
 
 ## Before you start
 
-- Only the owner sees and manages **Plugins**.
+- Plugins are on the **Add-ons** page, **Plugins** tab (`/add-ons`; old `/plugins` links still work). Only the owner sees and manages them.
 - Plugins run only when HolyArrs runs on Linux. The Docker image counts.
 - HolyArrs installs only plugins signed by HolyArrs. You can't add a plugin from anywhere else.
 - Each plugin runs locked into its own data folder and can reach only the websites it lists. Each card shows the websites, folders and HolyArrs actions the plugin lists.

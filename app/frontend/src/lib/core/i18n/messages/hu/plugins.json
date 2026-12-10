@@ -13,6 +13,7 @@
 	"plugins.fromPluginFailed": "Nem sikerült hozzáadni",
 	"plugins.pageEnded": "Az oldal bezárult. Nyissa meg újra a Bővítményekből.",
 	"plugins.title": "Bővítmények",
+	"plugins.tabPlugins": "Pluginok",
 	"plugins.stateNotInstalled": "Nincs telepítve",
 	"plugins.stateRunning": "Fut",
 	"plugins.stateStopped": "Leállítva",

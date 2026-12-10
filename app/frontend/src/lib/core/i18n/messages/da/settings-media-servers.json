@@ -90,5 +90,5 @@
 	"settings.mediaServers.pluginLabel": "Plugin",
 	"settings.mediaServers.pluginPick": "Vælg et plugin",
 	"settings.mediaServers.pluginHint": "Pluginnet taler selv med sin server, så her er ingen adresse eller nøgle at skrive.",
-	"settings.mediaServers.pluginNone": "Ingen af dine installerede plugins kan fungere som medieserver endnu. Tilføj et på siden Plugins, og lad det fungere som medieserver."
+	"settings.mediaServers.pluginNone": "Ingen af dine installerede plugins kan fungere som medieserver endnu. Tilføj et på siden Tilføjelser, og lad det fungere som medieserver."
 }

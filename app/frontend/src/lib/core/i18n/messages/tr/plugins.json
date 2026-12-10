@@ -13,6 +13,7 @@
 	"plugins.fromPluginFailed": "Eklenti eklenemedi",
 	"plugins.pageEnded": "Bu sayfa kapandı. Eklentiler’den yeniden açın.",
 	"plugins.title": "Eklentiler",
+	"plugins.tabPlugins": "Pluginler",
 	"plugins.stateNotInstalled": "Yüklü değil",
 	"plugins.stateRunning": "Çalışıyor",
 	"plugins.stateStopped": "Durduruldu",

@@ -13,6 +13,7 @@
 	"plugins.fromPluginFailed": "Ekki tókst að bæta viðbótinni við",
 	"plugins.pageEnded": "Síðunni var lokað. Opnaðu hana aftur úr Viðbótum.",
 	"plugins.title": "Viðbætur",
+	"plugins.tabPlugins": "Tengiforrit",
 	"plugins.stateNotInstalled": "Ekki sett upp",
 	"plugins.stateRunning": "Í gangi",
 	"plugins.stateStopped": "Stöðvað",

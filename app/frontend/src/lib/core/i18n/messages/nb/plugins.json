@@ -13,6 +13,7 @@
 	"plugins.fromPluginFailed": "Kunne ikke legge til utvidelsen",
 	"plugins.pageEnded": "Siden er lukket. Åpne den igjen fra Utvidelser.",
 	"plugins.title": "Utvidelser",
+	"plugins.tabPlugins": "Programtillegg",
 	"plugins.stateNotInstalled": "Ikke installert",
 	"plugins.stateRunning": "Kjører",
 	"plugins.stateStopped": "Stoppet",

@@ -13,6 +13,7 @@
 	"plugins.fromPluginFailed": "Dodatak nije dodan",
 	"plugins.pageEnded": "Ova se stranica zatvorila. Otvorite je ponovno iz Dodataka.",
 	"plugins.title": "Dodaci",
+	"plugins.tabPlugins": "Plugini",
 	"plugins.stateNotInstalled": "Nije instalirano",
 	"plugins.stateRunning": "Radi",
 	"plugins.stateStopped": "Zaustavljeno",

@@ -13,6 +13,7 @@
 	"plugins.fromPluginFailed": "לא ניתן להוסיף את התוסף",
 	"plugins.pageEnded": "הדף נסגר. פתחו אותו שוב מתוך תוספים.",
 	"plugins.title": "תוספים",
+	"plugins.tabPlugins": "פלאגינים",
 	"plugins.stateNotInstalled": "לא מותקן",
 	"plugins.stateRunning": "פועל",
 	"plugins.stateStopped": "נעצר",

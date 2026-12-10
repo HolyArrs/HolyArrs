@@ -90,5 +90,5 @@
 	"settings.mediaServers.pluginLabel": "Plugin",
 	"settings.mediaServers.pluginPick": "Scegli un plugin",
 	"settings.mediaServers.pluginHint": "Il plugin parla da solo con il suo server, quindi qui non c'è indirizzo né chiave da scrivere.",
-	"settings.mediaServers.pluginNone": "Nessuno dei plugin installati può ancora fare da server multimediale. Aggiungine uno dalla pagina Plugin e lascialo fare da server multimediale."
+	"settings.mediaServers.pluginNone": "Nessuno dei plugin installati può ancora fare da server multimediale. Aggiungine uno dalla pagina Estensioni e lascialo fare da server multimediale."
 }

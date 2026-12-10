@@ -90,5 +90,5 @@
 	"settings.mediaServers.pluginLabel": "플러그인",
 	"settings.mediaServers.pluginPick": "플러그인 선택",
 	"settings.mediaServers.pluginHint": "플러그인이 직접 서버와 통신하므로 여기에 주소나 키를 입력할 필요가 없습니다.",
-	"settings.mediaServers.pluginNone": "아직 미디어 서버로 동작할 수 있는 설치된 플러그인이 없습니다. 플러그인 페이지에서 하나를 추가하고 미디어 서버로 동작하도록 허용하세요."
+	"settings.mediaServers.pluginNone": "아직 미디어 서버로 동작할 수 있는 설치된 플러그인이 없습니다. 애드온 페이지에서 하나를 추가하고 미디어 서버로 동작하도록 허용하세요."
 }

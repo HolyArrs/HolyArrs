@@ -90,5 +90,5 @@
 	"settings.mediaServers.pluginLabel": "Wtyczka",
 	"settings.mediaServers.pluginPick": "Wybierz wtyczkę",
 	"settings.mediaServers.pluginHint": "Wtyczka sama rozmawia ze swoim serwerem, więc nie trzeba tu wpisywać adresu ani klucza.",
-	"settings.mediaServers.pluginNone": "Żadna z zainstalowanych wtyczek nie może jeszcze działać jako serwer multimediów. Dodaj ją na stronie Wtyczki i pozwól jej działać jako serwer multimediów."
+	"settings.mediaServers.pluginNone": "Żadna z zainstalowanych wtyczek nie może jeszcze działać jako serwer multimediów. Dodaj ją na stronie Dodatki i pozwól jej działać jako serwer multimediów."
 }

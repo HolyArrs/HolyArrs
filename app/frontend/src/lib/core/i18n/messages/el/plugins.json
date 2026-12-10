@@ -13,6 +13,7 @@
 	"plugins.fromPluginFailed": "Δεν ήταν δυνατή η προσθήκη",
 	"plugins.pageEnded": "Η σελίδα έκλεισε. Ανοίξτε την ξανά από τα Πρόσθετα.",
 	"plugins.title": "Πρόσθετα",
+	"plugins.tabPlugins": "Plugins",
 	"plugins.stateNotInstalled": "Δεν έχει εγκατασταθεί",
 	"plugins.stateRunning": "Εκτελείται",
 	"plugins.stateStopped": "Σταματημένο",

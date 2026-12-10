@@ -13,6 +13,7 @@
 	"plugins.fromPluginFailed": "افزونه اضافه نشد",
 	"plugins.pageEnded": "این صفحه بسته شد. دوباره از افزونه‌ها بازش کنید.",
 	"plugins.title": "افزونه‌ها",
+	"plugins.tabPlugins": "پلاگین‌ها",
 	"plugins.stateNotInstalled": "نصب نشده",
 	"plugins.stateRunning": "در حال اجرا",
 	"plugins.stateStopped": "متوقف",

@@ -13,6 +13,7 @@
 	"plugins.fromPluginFailed": "Добавката не беше добавена",
 	"plugins.pageEnded": "Тази страница е затворена. Отворете я отново от Добавки.",
 	"plugins.title": "Добавки",
+	"plugins.tabPlugins": "Плъгини",
 	"plugins.stateNotInstalled": "Не е инсталирана",
 	"plugins.stateRunning": "Работи",
 	"plugins.stateStopped": "Спряна",

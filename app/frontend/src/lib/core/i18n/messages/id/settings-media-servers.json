@@ -90,5 +90,5 @@
 	"settings.mediaServers.pluginLabel": "Plugin",
 	"settings.mediaServers.pluginPick": "Pilih plugin",
 	"settings.mediaServers.pluginHint": "Plugin berbicara sendiri dengan servernya, jadi tidak ada alamat atau kunci yang perlu diketik di sini.",
-	"settings.mediaServers.pluginNone": "Belum ada plugin terpasang yang bisa berfungsi sebagai server media. Tambahkan satu di halaman Plugin dan izinkan berfungsi sebagai server media."
+	"settings.mediaServers.pluginNone": "Belum ada plugin terpasang yang bisa berfungsi sebagai server media. Tambahkan satu di halaman Add-on dan izinkan berfungsi sebagai server media."
 }

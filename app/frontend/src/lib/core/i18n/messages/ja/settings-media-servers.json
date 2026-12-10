@@ -90,5 +90,5 @@
 	"settings.mediaServers.pluginLabel": "プラグイン",
 	"settings.mediaServers.pluginPick": "プラグインを選択",
 	"settings.mediaServers.pluginHint": "プラグインが自分でサーバーとやり取りするので、ここで住所やキーを入力する必要はありません。",
-	"settings.mediaServers.pluginNone": "メディアサーバーとして動けるプラグインはまだインストールされていません。プラグインのページで追加し、メディアサーバーとして動くことを許可してください。"
+	"settings.mediaServers.pluginNone": "メディアサーバーとして動けるプラグインはまだインストールされていません。アドオンのページで追加し、メディアサーバーとして動くことを許可してください。"
 }

@@ -128,3 +128,19 @@ test('Import refuses a hostile file and Share gives a code that imports back', a
 	await own.getByTestId('theme-share').click();
 	await expect(own.getByTestId('theme-share-code')).toHaveValue(/^ha-theme:[A-Za-z0-9_-]+$/);
 });
+
+test('Add-ons › Themes lists the same themes, picks one, and the old Plugins address forwards', async () => {
+	await own.goto('/plugins');
+	await expect(own).toHaveURL(/\/add-ons$/);
+	await own.getByTestId('addons-tabs').getByRole('link', { name: 'Themes' }).click();
+	await expect(own).toHaveURL(/\/add-ons\/themes$/);
+	await expect(own.getByTestId('addons-tabs').getByRole('link', { name: 'Themes' })).toHaveAttribute('aria-current', 'page');
+	await expect(own.getByTestId('theme-ai')).toBeVisible();
+	await expect(own.getByTestId('theme-import')).toBeVisible();
+	await own.getByRole('radiogroup', { name: 'Built in' }).getByRole('radio', { name: /Neon/ }).click();
+	await expect(own.locator('html')).toHaveAttribute('data-glow', '');
+	await own.goto('/settings/appearance');
+	await expect(own.getByRole('radiogroup', { name: 'Built in' }).getByRole('radio', { name: /Neon/ })).toHaveAttribute('aria-checked', 'true');
+	await own.getByRole('radiogroup', { name: 'Built in' }).getByRole('radio', { name: /HolyArrs/ }).click();
+	await expect(own.locator('html')).not.toHaveAttribute('data-glow', /./);
+});

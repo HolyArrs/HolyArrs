@@ -51,7 +51,7 @@ A plugin can connect HolyArrs to a media server it knows how to talk to. The plu
 3. Pick the **Plugin**. There is no address or key to type: the plugin talks to its server itself.
 4. Select **Save**, then **Test**. You should see the server's name and version as the plugin gives them.
 
-If no plugin is listed, none of your installed plugins can act as a media server yet; **Go to Plugins** opens the Plugins page.
+If no plugin is listed, none of your installed plugins can act as a media server yet; **Go to Add-ons** opens the Add-ons page.
 
 - **Choices**: [Update it after](#update-it-after), [Paths](#paths) and [Send updates](#send-updates) work as for the other kinds. There is no address for browsers: the plugin gives the **Open in** link for each title itself, named after the server.
 - **People**: the owner links people to their account on the server in **Settings > Users**. There is no sign-in with a plugin's server.

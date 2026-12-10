@@ -19,7 +19,7 @@
 	"frame.nav.history": "History",
 	"frame.nav.status": "Status",
 	"frame.nav.settings": "Settings",
-	"frame.nav.plugins": "Plugins",
+	"frame.nav.plugins": "Add-ons",
 	"frame.nav.goTo": "Go to",
 	"frame.nav.active": "{n} active, {percent}%",
 	"frame.nav.decide": "{n} need a decision",
