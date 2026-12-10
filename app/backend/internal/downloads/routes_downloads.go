@@ -287,7 +287,13 @@ func (a *Web) DownloadsView(w http.ResponseWriter, r *http.Request) {
 		// ds is newest first and the older open downloads come last, so
 		// ds[n] is the first row past the limit.
 		past := ds[n]
-		older, err = database.Select[domain.Download](ctx, db, "downloads", where+` AND id <= ? AND NOT (`+openSQL+`)`, append(append([]any{}, args...), past.ID)...)
+		// ?rest=0 (the sidebar counter) skips the count and only learns
+		// whether the row past the limit is history.
+		upTo, count := "id <= ?", r.URL.Query().Get("rest") != "0"
+		if !count {
+			upTo = "id = ?"
+		}
+		older, err = olderDownloads(ctx, db, where+` AND `+upTo+` AND NOT (`+openSQL+`)`, append(append([]any{}, args...), past.ID)...)
 		if err != nil {
 			webserver.Internal(w, "api", err)
 			return
@@ -295,6 +301,9 @@ func (a *Web) DownloadsView(w http.ResponseWriter, r *http.Request) {
 		// The row past the limit stays only when it is an open one.
 		if slices.ContainsFunc(older, func(d domain.Download) bool { return d.ID == past.ID }) {
 			ds = append(ds[:n:n], ds[n+1:]...)
+		}
+		if !count {
+			older = nil
 		}
 	}
 	// One read per related table for the whole page (no read per row).

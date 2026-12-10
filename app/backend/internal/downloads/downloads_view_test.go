@@ -369,3 +369,19 @@ func TestDownloadsViewKeepsOldOpenDownloads(t *testing.T) {
 		}
 	}
 }
+
+// ?rest=0 (the sidebar counter) sends the same rows and counts no history.
+func TestDownloadsViewRestZeroSkipsTheCount(t *testing.T) {
+	x := seed41(t, mediafiles.SlotNeedsADecision, "finished")
+	copyDownloads(t, x, 120)
+	exec41(t, x.s, "UPDATE slots SET active_download_id = ? WHERE id = ?", x.dlID, x.slotID)
+	full := historyView(t, x.srv.URL+"/api/v1/downloads/view?limit=100")
+	bare := historyView(t, x.srv.URL+"/api/v1/downloads/view?limit=100&rest=0")
+	if len(bare.Downloads) != len(full.Downloads) || len(bare.OwnRest) != 0 || len(full.OwnRest) == 0 {
+		t.Fatalf("rest=0: %d rows, own_rest %v; full: %d rows, own_rest %v", len(bare.Downloads), bare.OwnRest, len(full.Downloads), full.OwnRest)
+	}
+	// The plain row past the limit is still left off.
+	if !slices.ContainsFunc(bare.Downloads, func(r DownloadRow) bool { return r.ID == x.dlID }) || len(bare.Downloads) != 101 {
+		t.Fatalf("rest=0: %d rows, open download on page %v", len(bare.Downloads), slices.ContainsFunc(bare.Downloads, func(r DownloadRow) bool { return r.ID == x.dlID }))
+	}
+}

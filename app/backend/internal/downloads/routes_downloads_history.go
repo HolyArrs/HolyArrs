@@ -3,7 +3,9 @@ package downloads
 import (
 	"context"
 	"database/sql"
+	"encoding/json"
 	"net/http"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -71,6 +73,29 @@ func ownStateOf(d domain.Download, slots map[int64]slotInfo, refused map[int64]s
 	return o
 }
 
+// olderDownloads reads the history a view answer leaves out, with only the
+// columns ownRest needs: a long history is counted on every view, and
+// reading whole rows made that the slowest part of it.
+func olderDownloads(ctx context.Context, db *sql.DB, where string, args ...any) ([]domain.Download, error) {
+	rs, err := db.QueryContext(ctx, `SELECT id, downloader_id, COALESCE(external_id, ''), state, COALESCE(slot_ids, '[]') FROM downloads WHERE `+where, args...)
+	if err != nil {
+		return nil, err
+	}
+	defer rs.Close()
+	var out []domain.Download
+	for rs.Next() {
+		var d domain.Download
+		var slots string
+		if err := rs.Scan(&d.ID, &d.DownloaderID, &d.ExternalID, &d.State, &slots); err != nil {
+			return nil, err
+		}
+		// A row whose Slot list does not read is counted with none.
+		_ = json.Unmarshal([]byte(slots), &d.SlotIDs)
+		out = append(out, d)
+	}
+	return out, rs.Err()
+}
+
 // ownRest counts, per Downloader id and stage, the downloads of HolyArrs'
 // own a view answer left out, in the shape of outsideRest so the page adds
 // them to its tabs the same way.
@@ -93,7 +118,9 @@ func ownRest(ctx context.Context, db *sql.DB, older []domain.Download, names map
 			doneIDs = append(doneIDs, d.ID)
 		}
 	}
-	slots := slotInfos(ctx, db, slotIDs)
+	// Many downloads share a Slot (every try of one episode), so each is read once.
+	slices.Sort(slotIDs)
+	slots := slotInfos(ctx, db, slices.Compact(slotIDs))
 	refused := map[int64]string{}
 	if len(doneIDs) > 0 {
 		refused, _ = mediafiles.RefusedDownloads(ctx, db, doneIDs)
