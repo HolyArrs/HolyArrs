@@ -6022,7 +6022,7 @@
             "type": "string"
           },
           "site": {
-            "description": "Built-in site for format site: knaben, torrentscsv, subsplease, nyaa, yts, iptorrents, thepiratebay, limetorrents, tokyotoshokan, bangumimoe, torrentdownload, 1337x or torrent9. Nyaa searches its anime categories through its RSS. YTS searches movies from yts.pw through its JSON API.",
+            "description": "Built-in site for format site: knaben, torrentscsv, subsplease, nyaa, yts, iptorrents, thepiratebay, limetorrents, tokyotoshokan, bangumimoe, torrentdownload, 1337x, torrent9 or bigfangroup. Nyaa searches its anime categories through its RSS. YTS searches movies from yts.pw through its JSON API.",
             "enum": [
               "knaben",
               "torrentscsv",
@@ -6036,7 +6036,8 @@
               "bangumimoe",
               "torrentdownload",
               "1337x",
-              "torrent9"
+              "torrent9",
+              "bigfangroup"
             ],
             "type": "string"
           },
@@ -6295,7 +6296,7 @@
             "type": "string"
           },
           "site": {
-            "description": "Built-in site for format site: knaben, torrentscsv, subsplease, nyaa, yts, iptorrents, thepiratebay, limetorrents, tokyotoshokan, bangumimoe, torrentdownload, 1337x or torrent9. Nyaa searches its anime categories through its RSS. YTS searches movies from yts.pw through its JSON API.",
+            "description": "Built-in site for format site: knaben, torrentscsv, subsplease, nyaa, yts, iptorrents, thepiratebay, limetorrents, tokyotoshokan, bangumimoe, torrentdownload, 1337x, torrent9 or bigfangroup. Nyaa searches its anime categories through its RSS. YTS searches movies from yts.pw through its JSON API.",
             "enum": [
               "knaben",
               "torrentscsv",
@@ -6309,7 +6310,8 @@
               "bangumimoe",
               "torrentdownload",
               "1337x",
-              "torrent9"
+              "torrent9",
+              "bigfangroup"
             ],
             "type": "string"
           },

@@ -1,11 +1,11 @@
 ---
 title: Built-in sites
-description: "Add Knaben, TorrentsCSV, SubsPlease, Nyaa, YTS, The Pirate Bay, LimeTorrents, Tokyo Toshokan, Bangumi Moe, TorrentDownload, 1337x, Torrent9 or IPTorrents as a Source, with no Jackett or Prowlarr in between."
+description: "Add Knaben, TorrentsCSV, SubsPlease, Nyaa, YTS, The Pirate Bay, LimeTorrents, Tokyo Toshokan, Bangumi Moe, TorrentDownload, 1337x, Torrent9, BigFANGroup or IPTorrents as a Source, with no Jackett or Prowlarr in between."
 level: Setup
 sidebar: { order: 4 }
 ---
 
-HolyArrs can read 13 torrent sites itself. You do not need Jackett or Prowlarr for them.
+HolyArrs can read 14 torrent sites itself. You do not need Jackett or Prowlarr for them.
 
 Each one becomes an ordinary Source. Priority, use and limits work as on any other Source. See [Sources](sources.md).
 
@@ -25,9 +25,10 @@ Each one becomes an ordinary Source. Priority, use and limits work as on any oth
 | TorrentDownload | Movies, shows, music | Nothing | Yes |
 | 1337x | Movies, shows, music | Nothing | Yes |
 | Torrent9 | Movies and shows | Nothing | Yes |
+| BigFANGroup | Movies, shows, music | Nothing | Yes |
 | IPTorrents | Movies, shows, music | Your own user ID and passkey | Yes |
 
-All 13 hand out torrents, so you need a torrent Downloader. See [Downloaders](downloaders.md).
+All 14 hand out torrents, so you need a torrent Downloader. See [Downloaders](downloaders.md).
 
 ## Add a built-in site
 
@@ -72,6 +73,8 @@ After saving, you cannot change the site of a Source. To switch, add a new one.
 **1337x** searches `1337x.to` by title across movies, shows and music, reads category listings for its newest list, and resolves the magnet link when grabbing a release.
 
 **Torrent9** searches `www7.torrent9.to` by title across movies and shows, reads `/home/` for its newest list, and resolves the magnet link when grabbing a release.
+
+**BigFANGroup** searches `bigfangroup.org`, a Russian-language site, by title across movies, shows and music, and reads recent uploads for its newest list.
 
 **IPTorrents** is a private site. It searches with your own account, through the site's own RSS. A search gives the 100 newest matches, with their seeders.
 
