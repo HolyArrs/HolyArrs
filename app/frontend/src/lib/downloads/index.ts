@@ -44,6 +44,7 @@ export { formFrom } from './downloaders.ts';
 export { seedGoalKinds, seedingBody, seedingFields, deadRuleOn } from './downloaders.ts';
 export { fromAnswer } from './dl-store.ts';
 export { groupDownloads } from './history.ts';
+export { expand, groupRows } from './groups.ts';
 export { groupLabel } from './history.ts';
 export { healthLabel, healthTone } from './downloaders.ts';
 export { isDl } from './dl-store.ts';
