@@ -360,29 +360,119 @@ export function filterCounts(ts: TitleView[], f: FilterState, ctx: FilterContext
 		watched: 0,
 		copies: 0
 	};
+	const needAsker = f.asker !== 'anyone';
+	const needAskerID = f.asker === 'me' ? ctx.me : Number(f.asker);
 	for (const t of ts) {
+		let failMask = 0;
+		let fails = 0;
+		if (f.kept !== 'any' && (f.kept === 'later' ? !forLater(t) : isKept(t) !== (f.kept === 'on'))) {
+			failMask |= 1;
+			fails++;
+		}
+		if (f.codec && t.copy?.codec !== f.codec) {
+			failMask |= 2;
+			fails++;
+		}
+		if (fails >= 2) continue;
+
+		if (f.folder && !t.versions?.some((v) => v.library_folder_id === f.folder)) {
+			failMask |= 64;
+			fails++;
+			if (fails >= 2) continue;
+		}
+
+		let seriesID: number | undefined;
+		let seriesLoaded = false;
+		if (f.series) {
+			seriesID = ctx.seriesOf(t);
+			seriesLoaded = true;
+			if (seriesID !== f.series) {
+				failMask |= 4;
+				fails++;
+				if (fails >= 2) continue;
+			}
+		}
+
+		let askerList: number[] | undefined;
+		if (needAsker) {
+			askerList = ctx.askers(t);
+			if (needAskerID === undefined || !askerList.includes(needAskerID)) {
+				failMask |= 8;
+				fails++;
+				if (fails >= 2) continue;
+			}
+		}
+
+		let resolutions: Set<number> | undefined;
+		if (f.resolution) {
+			resolutions = titleResolutions(t);
+			if (!resolutions.has(f.resolution)) {
+				failMask |= 128;
+				fails++;
+				if (fails >= 2) continue;
+			}
+		}
+
+		let subsVal: boolean | undefined;
+		if (f.subs) {
+			subsVal = !!ctx.subsMissing?.(t);
+			if (!subsVal) {
+				failMask |= 16;
+				fails++;
+				if (fails >= 2) continue;
+			}
+		}
+
+		let watchedVal: boolean | undefined;
+		if (f.watched && ctx.watchedAnyone) {
+			watchedVal = !!ctx.watchedAnyone(t);
+			if (!watchedVal) {
+				failMask |= 32;
+				fails++;
+				if (fails >= 2) continue;
+			}
+		}
+
+		let copiesVal: boolean | undefined;
+		if (f.copies) {
+			copiesVal = moreThanOneCopy(t);
+			if (!copiesVal) {
+				failMask |= 256;
+				fails++;
+				if (fails >= 2) continue;
+			}
+		}
+
 		const status = filterStatuses(t, inFolder(t, f.folder));
 		// Each folder counts the titles whose Versions there match the status.
-		if (passesOtherFilters(t, f, ctx, 'folder')) for (const id of new Set((t.versions ?? []).map((v) => v.library_folder_id).filter((id) => Number.isSafeInteger(id) && id > 0))) if (matches(t, f.status, inFolder(t, id))) out.folders.set(id, (out.folders.get(id) ?? 0) + 1);
-		if (passesOtherFilters(t, f, ctx)) {
+		if ((failMask & ~64) === 0) {
+			for (const id of new Set((t.versions ?? []).map((v) => v.library_folder_id).filter((id) => Number.isSafeInteger(id) && id > 0))) {
+				if (matches(t, f.status, inFolder(t, id))) out.folders.set(id, (out.folders.get(id) ?? 0) + 1);
+			}
+		}
+		if (fails === 0) {
 			for (const [key] of filters) if (status[key]) out.status[key]++;
 		}
 		if (!status[f.status]) continue;
-		if (passesOtherFilters(t, f, ctx, 'kept')) {
+		if ((failMask & ~1) === 0) {
 			out.kept.any++;
 			out.kept[isKept(t) ? 'on' : 'off']++;
 			if (forLater(t)) out.kept.later++;
 		}
-		if (passesOtherFilters(t, f, ctx, 'asker')) for (const id of new Set(ctx.askers(t))) out.askers.set(id, (out.askers.get(id) ?? 0) + 1);
-		if (passesOtherFilters(t, f, ctx, 'series')) {
-			const s = ctx.seriesOf(t);
-			if (s) out.series.set(s, (out.series.get(s) ?? 0) + 1);
+		if ((failMask & ~8) === 0) {
+			for (const id of new Set(askerList ?? ctx.askers(t))) out.askers.set(id, (out.askers.get(id) ?? 0) + 1);
 		}
-		if (t.copy && passesOtherFilters(t, f, ctx, 'codec')) out.codecs.set(t.copy.codec, (out.codecs.get(t.copy.codec) ?? 0) + 1);
-		if (passesOtherFilters(t, f, ctx, 'resolution')) for (const n of titleResolutions(t)) out.resolutions.set(n, (out.resolutions.get(n) ?? 0) + 1);
-		if (passesOtherFilters(t, f, ctx, 'subs') && ctx.subsMissing?.(t)) out.subs++;
-		if (passesOtherFilters(t, f, ctx, 'watched') && ctx.watchedAnyone?.(t)) out.watched++;
-		if (passesOtherFilters(t, f, ctx, 'copies') && moreThanOneCopy(t)) out.copies++;
+		if ((failMask & ~4) === 0) {
+			const sid = seriesLoaded ? seriesID : ctx.seriesOf(t);
+			if (sid) out.series.set(sid, (out.series.get(sid) ?? 0) + 1);
+		}
+		if ((failMask & ~2) === 0 && t.copy) out.codecs.set(t.copy.codec, (out.codecs.get(t.copy.codec) ?? 0) + 1);
+		if ((failMask & ~128) === 0) {
+			for (const n of resolutions ?? titleResolutions(t)) out.resolutions.set(n, (out.resolutions.get(n) ?? 0) + 1);
+		}
+		if ((failMask & ~16) === 0 && (subsVal ?? !!ctx.subsMissing?.(t))) out.subs++;
+		if ((failMask & ~32) === 0 && (watchedVal ?? !!ctx.watchedAnyone?.(t))) out.watched++;
+		if ((failMask & ~256) === 0 && (copiesVal ?? moreThanOneCopy(t))) out.copies++;
 	}
 	return out;
 }
