@@ -89,6 +89,9 @@ type ByHandItem struct {
 	// fromDownload is the download Review imports from: its file is read
 	// where the download is, and the import is linked to it.
 	fromDownload int64
+	// oneVideo says that download holds a single video, so its release
+	// name is the file's name too (movieName, episodeName).
+	oneVideo bool
 }
 
 // ByHandResult is the outcome of importing one by-hand item.
@@ -543,6 +546,15 @@ func (im *Importer) importOneByHand(ctx context.Context, db *sql.DB, ns mediafil
 	}
 	p := releasename.Parse(filepath.Base(src), releasename.Hints{Size: size, Show: item.Kind == "episode"})
 	folder := safeName(ver.FolderName)
+	// A file from a grabbed download keeps what the grab's release name
+	// says, as the automatic import does (#1841): the placed name and the
+	// recorded name are read the same way, so Pick Rules judge the name the
+	// file carries.
+	relName := ""
+	if it.fromDownload > 0 && item.Kind != "track" {
+		relName = grabbedReleaseName(ctx, db, it.fromDownload)
+	}
+	release := releaseStem(src)
 	var target string
 	switch item.Kind {
 	case "track":
@@ -551,13 +563,14 @@ func (im *Importer) importOneByHand(ctx context.Context, db *sql.DB, ns mediafil
 		}
 	case "movie":
 		folder = movieFolder(ns, ver, lf, ti.Name, year)
-		t := Target{TitleName: ti.Name, Year: year, IDs: ti.SourceIDs, Naming: &ns, Edition: ver.Edition}
+		t := Target{TitleName: ti.Name, Year: year, IDs: ti.SourceIDs, Naming: &ns, Edition: ver.Edition, ReleaseName: relName, oneVideo: it.oneVideo}
 		target = filepath.Join(lf.Path, folder, t.fileName(p, src))
+		release, p = t.movieName(src, p)
 	default:
 		folder = showFolder(ns, ver.FolderName, ti.Name, year, ti.SourceIDs)
 		showNaming := ns.ForShow(ti)
 		t := ShowTarget{LibraryPath: lf.Path, FolderName: folder, Show: mediafiles.TitleRef{ID: ti.ID, Name: ti.Name, Year: year, Kind: "show"}, IDs: ti.SourceIDs, Order: mediafiles.OrderAired, Naming: &showNaming,
-			ByOrder: ti.EpisodeGroupID != nil && *ti.EpisodeGroupID != ""}
+			ByOrder: ti.EpisodeGroupID != nil && *ti.EpisodeGroupID != "", ReleaseName: relName, oneVideo: it.oneVideo}
 		if ti.EpisodeOrder != nil && *ti.EpisodeOrder != "" {
 			t.Order = *ti.EpisodeOrder
 		}
@@ -566,6 +579,7 @@ func (im *Importer) importOneByHand(ctx context.Context, db *sql.DB, ns mediafil
 			e.Name = *item.Name
 		}
 		target = filepath.Join(lf.Path, filepath.FromSlash(t.episodePath(p, src, []Episode{e})))
+		release, p = t.episodeName(src, p)
 	}
 	if !under(lf.Path, target) || !insideReal(lf.Path, target) {
 		return refuse("the new path would leave the Library folder")
@@ -632,7 +646,7 @@ func (im *Importer) importOneByHand(ctx context.Context, db *sql.DB, ns mediafil
 		}
 	}
 	r.Outcome, r.PlacedBy, r.FellBack = "placed", placedBy, fellBack
-	rec := byHandRecord{old: old, held: held, download: it.fromDownload}
+	rec := byHandRecord{old: old, held: held, download: it.fromDownload, release: release}
 	if err := im.recordByHand(ctx, &r, src, target, lf, ver, item, ti, sl, p, rec, by); err != nil {
 		// The source is still there, so the new file this import made can
 		// go before the old one returns to its place.
@@ -660,6 +674,7 @@ type byHandRecord struct {
 	old      *mediafiles.File
 	held     string
 	download int64
+	release  string // the name the file is recorded and judged by
 }
 
 func (im *Importer) recordByHand(ctx context.Context, r *ByHandResult, src, target string, lf mediafiles.LibraryFolder, ver mediafiles.Version, item mediafiles.Item,
@@ -677,7 +692,10 @@ func (im *Importer) recordByHand(ctx context.Context, r *ByHandResult, src, targ
 	for k, v := range facts {
 		info[k] = v
 	}
-	release := releaseStem(src)
+	release := rec.release
+	if release == "" {
+		release = releaseStem(src)
+	}
 	if item.Kind == "track" {
 		// A track's file name carries no format, so add it the way adopted music does.
 		ext := strings.ToLower(filepath.Ext(src))
@@ -804,4 +822,12 @@ func (im *Importer) recordByHand(ctx context.Context, r *ByHandResult, src, targ
 	}
 	im.publish("import", imp)
 	return nil
+}
+
+// grabbedReleaseName is the name of the release a download was grabbed as,
+// or "" when the download has no release (one added outside HolyArrs).
+func grabbedReleaseName(ctx context.Context, db *sql.DB, download int64) string {
+	name := ""
+	_ = db.QueryRowContext(ctx, "SELECT r.name FROM downloads d JOIN releases r ON r.id = d.release_id WHERE d.id = ?", download).Scan(&name)
+	return name
 }
