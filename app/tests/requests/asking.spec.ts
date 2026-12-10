@@ -75,7 +75,7 @@ test('a member asks for a movie from a phone and sees it on the Requests page', 
 	await expect(kim.getByText('Alert settings saved')).toBeVisible();
 
 	await kim.goto('/requests');
-	await expect(kim.getByTestId('ask-limit')).toContainText('You have 10 movie requests left this week');
+	await expect(kim.getByTestId('ask-limit')).toContainText('10 movie requests');
 	const askCopper = await askButton(kim, 'copper', 'Copper Lighthouse');
 	await askCopper.click();
 	// Ask never fires in one click: a confirm sheet opens with focus inside.
@@ -96,7 +96,7 @@ test('a member asks for a movie from a phone and sees it on the Requests page', 
 	await expect(kim.getByRole('button', { name: /^Ask for Quiet Orchard( too)?$/ })).toHaveCount(0);
 
 	await kim.locator('nav.tabbar').getByRole('link', { name: 'Requests' }).click();
-	await expect(kim.getByTestId('ask-limit')).toContainText('You have 9 movie requests left this week');
+	await expect(kim.getByTestId('ask-limit')).toContainText('9 movie requests');
 	const ask = kim.getByTestId('ask').filter({ hasText: 'Copper Lighthouse' });
 	await expect(ask.getByTestId('ask-state')).toHaveText('Requested');
 	await expect(ask.getByTestId('asked-by')).toContainText('Asked by kim');

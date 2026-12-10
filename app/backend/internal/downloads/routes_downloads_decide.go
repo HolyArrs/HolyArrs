@@ -3,6 +3,7 @@ package downloads
 import (
 	"context"
 	"database/sql"
+	"encoding/json"
 	"errors"
 	"net/http"
 	"path/filepath"
@@ -102,18 +103,20 @@ func (a *Web) importDownload(w http.ResponseWriter, r *http.Request) {
 
 // DecisionView is one movie waiting for a person on Needs a decision.
 type DecisionView struct {
-	SlotID      int64     `json:"slot_id"`
-	TitleID     int64     `json:"title_id"`
-	Title       string    `json:"title"`
-	Year        *int      `json:"year,omitempty"`
-	Version     string    `json:"version"`
-	Versions    int       `json:"versions"` // how many Versions the Title has
-	Why         string    `json:"why"`      // ran_out, conflict, not_replaced, not_sent, link_refused, taken
-	Reason      string    `json:"reason"`
-	ReleaseID   *int64    `json:"release_id,omitempty"`
-	ReleaseName string    `json:"release_name,omitempty"`
-	HasCopy     bool      `json:"has_copy"`
-	Since       time.Time `json:"since"`
+	SlotID      int64         `json:"slot_id"`
+	TitleID     int64         `json:"title_id"`
+	Title       string        `json:"title"`
+	Year        *int          `json:"year,omitempty"`
+	Version     string        `json:"version"`
+	Versions    int           `json:"versions"` // how many Versions the Title has
+	Why         string        `json:"why"`      // ran_out, conflict, not_replaced, not_sent, link_refused, taken
+	Reason      string        `json:"reason"`
+	ReleaseID   *int64        `json:"release_id,omitempty"`
+	ReleaseName string        `json:"release_name,omitempty"`
+	HasCopy     bool          `json:"has_copy"`
+	Copy        *DecisionCopy `json:"copy,omitempty"`
+	Incoming    *DecisionCopy `json:"incoming,omitempty"`
+	Since       time.Time     `json:"since"`
 	// RetryAt is when the import is tried again on its own; absent when the
 	// card waits for a person.
 	RetryAt *time.Time `json:"retry_at,omitempty"`
@@ -141,6 +144,14 @@ type DecisionView struct {
 	InTheWay bool `json:"in_the_way,omitempty"`
 }
 
+// DecisionCopy summarizes an existing library file or incoming release for side-by-side comparison.
+type DecisionCopy struct {
+	Name    string               `json:"name,omitempty"`
+	Size    int64                `json:"size,omitempty"`
+	Read    *sources.ReleaseRead `json:"read,omitempty"`
+	Runtime int                  `json:"runtime,omitempty"`
+}
+
 // why sorts a Slot's last reason into the ways it ends up waiting.
 func why(reason string) string {
 	switch {
@@ -163,9 +174,15 @@ func why(reason string) string {
 	return "ran_out"
 }
 
+// downloaded says whether the card waits on files that arrived: a Release
+// that was never sent, or that failed, has nothing to compare.
+func downloaded(d DecisionView) bool {
+	return d.DownloadID != nil && (d.Why == "conflict" || d.Why == "not_replaced" || d.Why == "taken")
+}
+
 func (a *Web) decisions(ctx context.Context, slotID int64) ([]DecisionView, error) {
 	q := `SELECT s.id, t.id, t.name, t.year, v.label, (SELECT count(*) FROM versions v2 WHERE v2.title_id = t.id),
-		COALESCE(s.last_reason, ''), s.file_id IS NOT NULL, s.updated_at,
+		COALESCE(s.last_reason, ''), s.file_id, s.updated_at,
 		(SELECT d.release_id FROM downloads d WHERE EXISTS (SELECT 1 FROM json_each(d.slot_ids) WHERE value = s.id) ORDER BY d.id DESC LIMIT 1),
 		t.kind, (SELECT d.id FROM downloads d WHERE EXISTS (SELECT 1 FROM json_each(d.slot_ids) WHERE value = s.id) ORDER BY d.id DESC LIMIT 1)
 		FROM slots s JOIN items i ON i.id = s.item_id JOIN titles t ON t.id = i.title_id JOIN versions v ON v.id = s.version_id
@@ -181,13 +198,15 @@ func (a *Web) decisions(ctx context.Context, slotID int64) ([]DecisionView, erro
 	}
 	defer rows.Close()
 	out := []DecisionView{}
+	fileIDs := []sql.NullInt64{}
 	for rows.Next() {
 		var dv DecisionView
-		var year, rel, dl sql.NullInt64
+		var year, rel, dl, fid sql.NullInt64
 		var since string
-		if err := rows.Scan(&dv.SlotID, &dv.TitleID, &dv.Title, &year, &dv.Version, &dv.Versions, &dv.Reason, &dv.HasCopy, &since, &rel, &dv.Kind, &dl); err != nil {
+		if err := rows.Scan(&dv.SlotID, &dv.TitleID, &dv.Title, &year, &dv.Version, &dv.Versions, &dv.Reason, &fid, &since, &rel, &dv.Kind, &dl); err != nil {
 			return nil, err
 		}
+		fileIDs = append(fileIDs, fid)
 		if dl.Valid {
 			dv.DownloadID = &dl.Int64
 		}
@@ -227,8 +246,36 @@ func (a *Web) decisions(ctx context.Context, slotID int64) ([]DecisionView, erro
 				}
 			}
 		}
+		if fileIDs[i].Valid {
+			var relName, relPath, qualJSON, infoJSON, grp, state string
+			var size int64
+			if a.Store.Read().QueryRowContext(ctx, "SELECT COALESCE(release_name, ''), COALESCE(relative_path, ''), COALESCE(size, 0), COALESCE(quality, ''), COALESCE(media_info, ''), COALESCE(release_group, ''), COALESCE(state, '') FROM files WHERE id = ?", fileIDs[i].Int64).
+				Scan(&relName, &relPath, &size, &qualJSON, &infoJSON, &grp, &state) == nil && state == "present" {
+				out[i].HasCopy = true
+				if downloaded(out[i]) {
+					name := relName
+					if name == "" {
+						name = filepath.Base(relPath)
+					}
+					c := buildFileDecisionCopy(name, size, qualJSON, infoJSON, grp)
+					out[i].Copy = &c
+				}
+			}
+		}
 		if out[i].ReleaseID != nil {
-			_ = a.Store.Read().QueryRowContext(ctx, "SELECT name FROM releases WHERE id = ?", *out[i].ReleaseID).Scan(&out[i].ReleaseName)
+			var name, parsedJSON string
+			var size int64
+			if a.Store.Read().QueryRowContext(ctx, "SELECT name, COALESCE(size, 0), COALESCE(parsed, '') FROM releases WHERE id = ?", *out[i].ReleaseID).
+				Scan(&name, &size, &parsedJSON) == nil {
+				out[i].ReleaseName = name
+				var parsed map[string]any
+				if parsedJSON != "" {
+					_ = json.Unmarshal([]byte(parsedJSON), &parsed)
+				}
+				if downloaded(out[i]) {
+					out[i].Incoming = &DecisionCopy{Name: name, Size: size, Read: sources.ReadOf(parsed)}
+				}
+			}
 		}
 		if out[i].Kind == "movie" && out[i].DownloadID != nil {
 			if f := a.importer().ReviewFile(ctx, *out[i].DownloadID); f != "" {
@@ -540,4 +587,23 @@ func (a *Web) cancelRemoval(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	webserver.WriteJSON(w, http.StatusOK, map[string]bool{"cancelled": true})
+}
+
+// buildFileDecisionCopy reads a stored file's quality, edition, play length
+// and audio facts into the same short view a Release gets.
+func buildFileDecisionCopy(name string, size int64, qualJSON, infoJSON, group string) DecisionCopy {
+	var q mediafiles.Quality
+	_ = json.Unmarshal([]byte(qualJSON), &q)
+	var mi struct {
+		Edition  string `json:"edition"`
+		Seconds  int    `json:"runtime_seconds"`
+		Channels string `json:"audio_channels"`
+	}
+	_ = json.Unmarshal([]byte(infoJSON), &mi)
+	r := sources.ReleaseRead{Resolution: q.Resolution, Source: q.Source, Codec: q.Codec, HDR: q.HDR,
+		Audio: q.Audio, Channels: mi.Channels, Group: group}
+	if mi.Edition != "" {
+		r.Edition = []string{mi.Edition}
+	}
+	return DecisionCopy{Name: name, Size: size, Read: &r, Runtime: mi.Seconds / 60}
 }

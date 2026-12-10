@@ -477,6 +477,36 @@ export function buildEntries(shown: TitleView[], grouped: boolean, seriesOfTitle
 	return out;
 }
 
+export interface EntryIndexes {
+	rowById: Map<number, number>;
+	entryById: Map<number, number>;
+	entryByKey: Map<string, number>;
+	shownById: Map<number, number>;
+}
+
+/** Builds O(1) lookup maps for visible-row, scroll-target, and keyboard-focus lookups. */
+export function buildEntryIndexes(entries: Entry[], shown: TitleView[]): EntryIndexes {
+	const rowById = new Map<number, number>();
+	const entryById = new Map<number, number>();
+	const entryByKey = new Map<string, number>();
+	const shownById = new Map<number, number>();
+	let row = 0;
+	for (let i = 0; i < entries.length; i++) {
+		const e = entries[i];
+		if (!entryByKey.has(e.key)) entryByKey.set(e.key, i);
+		if (e.type === 'row') {
+			if (!rowById.has(e.t.id)) rowById.set(e.t.id, row);
+			if (!entryById.has(e.t.id)) entryById.set(e.t.id, i);
+			row++;
+		}
+	}
+	for (let i = 0; i < shown.length; i++) {
+		const id = shown[i].id;
+		if (!shownById.has(id)) shownById.set(id, i);
+	}
+	return { rowById, entryById, entryByKey, shownById };
+}
+
 /** A Svelte action that keeps each row's measured height in heights, under its key. One observer watches every row, so rows drawn together are measured in one go. */
 export function heightAction(heights: Map<string, number>) {
 	const keys = new Map<Element, string>();

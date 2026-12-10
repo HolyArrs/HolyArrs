@@ -57,6 +57,7 @@
 	"arrapi.keys.revoke": "Revogar",
 	"arrapi.ai.title": "Conectar um app de IA",
 	"arrapi.ai.startAgain": "Comece de novo a partir do seu app de IA.",
+	"arrapi.ai.linkGone": "Este link expirou ou está incompleto.",
 	"arrapi.ai.loading": "Carregando…",
 	"arrapi.ai.connected": "{name} está conectado",
 	"arrapi.ai.connectedBody": "Volte para o {name}; você pode fechar esta aba. Para desconectá-lo depois, revogue a chave dele em Configurações, Apps de IA.",

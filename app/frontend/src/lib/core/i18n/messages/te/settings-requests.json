@@ -37,7 +37,7 @@
 	"settings.requests.plexFriends": "Plex స్నేహితులను చేర్చండి",
 	"settings.requests.plexFriendsHint": "మీరు Plex నుండి దిగుమతి చేసిన స్నేహితులు. వారి వాచ్‌లిస్ట్‌లు మీ Plex లింక్ ద్వారా చదవబడతాయి, ప్రతి స్నేహితుడి పరిమితులు వర్తిస్తాయి.",
 	"settings.requests.plexFriendsNoLink": "ముందు సెట్టింగ్‌లు › సైన్ ఇన్‌లో Plex లింక్ చేయండి.",
-	"settings.requests.plexFriendsNone": "Plex నుండి ఇంకా ఎవరినీ దిగుమతి చేయలేదు.",
+	"settings.requests.plexFriendsNone": "Plex నుండి ఇంకా ఎవరినీ దిగుమతి చేయలేదు",
 	"settings.requests.plexFriendsRead": "వాచ్‌లిస్ట్ తనిఖీ {when}",
 	"settings.requests.plexFriendsNotYet": "వాచ్‌లిస్ట్ ఇంకా తనిఖీ కాలేదు",
 	"settings.requests.plexFriendsAsked": "అభ్యర్థనలు: {n}",
