@@ -172,6 +172,8 @@
 	"downloads.dp.editionUnknown": "Edicioni i panjohur, prandaj skedari nuk u vendos.",
 	"downloads.dp.copyInPlace": "Ky skedar nuk mund të zëvendësojë kopjen që është këtu. I përket një Versioni tjetër.",
 	"downloads.dp.hasCopy": "Një kopje është tashmë në Bibliotekë.",
+	"downloads.dp.onDisk": "Në disk",
+	"downloads.dp.incoming": "E shkarkuar",
 	"downloads.dp.lastRelease": "publikimi i tij i fundit",
 	"downloads.dp.more": "Më shumë",
 	"downloads.dp.moreChoices": "Më shumë zgjedhje",

@@ -172,6 +172,8 @@
 	"downloads.dp.editionUnknown": "Izdevums nav zināms, tāpēc failu nevarēja novietot.",
 	"downloads.dp.copyInPlace": "Šis fails nevar aizstāt jau esošo kopiju. Tas pieder citai Versijai.",
 	"downloads.dp.hasCopy": "Bibliotēkā jau ir kopija.",
+	"downloads.dp.onDisk": "Diskā",
+	"downloads.dp.incoming": "Lejupielādēts",
 	"downloads.dp.lastRelease": "tā pēdējais Izlaidums",
 	"downloads.dp.more": "Vairāk",
 	"downloads.dp.moreChoices": "Vairāk izvēļu",

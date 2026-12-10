@@ -172,6 +172,8 @@
 	"downloads.dp.editionUnknown": "版が不明なため、ファイルを配置できませんでした。",
 	"downloads.dp.copyInPlace": "このファイルは既存のコピーと置き換えられません。別のバージョン用のファイルです。",
 	"downloads.dp.hasCopy": "コピーはすでにライブラリにあります。",
+	"downloads.dp.onDisk": "ディスク上",
+	"downloads.dp.incoming": "ダウンロード済み",
 	"downloads.dp.lastRelease": "最後のリリース",
 	"downloads.dp.more": "その他",
 	"downloads.dp.moreChoices": "その他の選択肢",

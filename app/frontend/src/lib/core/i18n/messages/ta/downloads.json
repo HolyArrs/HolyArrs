@@ -172,6 +172,8 @@
 	"downloads.dp.editionUnknown": "வெளியீட்டு வடிவம் தெரியவில்லை; எனவே கோப்பை வைக்க முடியவில்லை.",
 	"downloads.dp.copyInPlace": "இந்தக் கோப்பால் ஏற்கெனவே இங்குள்ள பிரதியை மாற்ற முடியாது. இது வேறொரு பதிப்புக்கு உரியது.",
 	"downloads.dp.hasCopy": "ஒரு பிரதி ஏற்கெனவே நூலகத்தில் உள்ளது.",
+	"downloads.dp.onDisk": "வட்டில்",
+	"downloads.dp.incoming": "பதிவிறக்கப்பட்டது",
 	"downloads.dp.lastRelease": "அதன் கடைசி வெளியீடு",
 	"downloads.dp.more": "மேலும்",
 	"downloads.dp.moreChoices": "மேலும் தேர்வுகள்",

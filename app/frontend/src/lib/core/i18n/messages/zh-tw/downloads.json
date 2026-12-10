@@ -172,6 +172,8 @@
 	"downloads.dp.editionUnknown": "剪輯版未知，無法放置檔案。",
 	"downloads.dp.copyInPlace": "此檔案不能替換已有的副本。它屬於另一個版本。",
 	"downloads.dp.hasCopy": "媒體庫中已有一份副本。",
+	"downloads.dp.onDisk": "磁碟上",
+	"downloads.dp.incoming": "已下載",
 	"downloads.dp.lastRelease": "它的上一個資源",
 	"downloads.dp.more": "更多",
 	"downloads.dp.moreChoices": "更多選擇",

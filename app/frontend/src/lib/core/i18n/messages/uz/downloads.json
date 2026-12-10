@@ -172,6 +172,8 @@
 	"downloads.dp.editionUnknown": "Nashr noma’lum, shuning uchun faylni joylab bo‘lmadi.",
 	"downloads.dp.copyInPlace": "Bu fayl shu yerdagi nusxani almashtira olmaydi. U boshqa versiyaga tegishli.",
 	"downloads.dp.hasCopy": "Kutubxonada allaqachon nusxa bor.",
+	"downloads.dp.onDisk": "Diskda",
+	"downloads.dp.incoming": "Yuklab olingan",
 	"downloads.dp.lastRelease": "uning oxirgi relizi",
 	"downloads.dp.more": "Ko‘proq",
 	"downloads.dp.moreChoices": "Boshqa tanlovlar",

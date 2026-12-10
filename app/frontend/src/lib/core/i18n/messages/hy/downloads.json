@@ -172,6 +172,8 @@
 	"downloads.dp.editionUnknown": "Խմբագրությունն անհայտ է, ուստի ֆայլը չհաջողվեց տեղադրել։",
 	"downloads.dp.copyInPlace": "Այս ֆայլը չի կարող փոխարինել այստեղ արդեն եղած օրինակը։ Այն պատկանում է մեկ այլ Տարբերակի։",
 	"downloads.dp.hasCopy": "Գրադարանում արդեն օրինակ կա։",
+	"downloads.dp.onDisk": "Սկավառակի վրա",
+	"downloads.dp.incoming": "Ներբեռնված",
 	"downloads.dp.lastRelease": "դրա վերջին Թողարկումը",
 	"downloads.dp.more": "Ավելին",
 	"downloads.dp.moreChoices": "Այլ տարբերակներ",

@@ -172,6 +172,8 @@
 	"downloads.dp.editionUnknown": "Uitgawe onbekend, so die lêer kon nie geplaas word nie.",
 	"downloads.dp.copyInPlace": "Hierdie lêer kan nie die kopie wat reeds hier is vervang nie. Dit hoort in 'n ander Weergawe.",
 	"downloads.dp.hasCopy": "'n Kopie is reeds in die Biblioteek.",
+	"downloads.dp.onDisk": "Op skyf",
+	"downloads.dp.incoming": "Afgelaai",
 	"downloads.dp.lastRelease": "sy laaste Vrystelling",
 	"downloads.dp.more": "Meer",
 	"downloads.dp.moreChoices": "Meer keuses",

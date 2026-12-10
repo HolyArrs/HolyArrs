@@ -172,6 +172,8 @@
 	"downloads.dp.editionUnknown": "এডিশন অজানা, তাই ফাইল বসানো যায়নি।",
 	"downloads.dp.copyInPlace": "এই ফাইল এখানে থাকা কপির জায়গা নিতে পারে না। এটি অন্য একটি ভার্সনের।",
 	"downloads.dp.hasCopy": "লাইব্রেরিতে আগেই একটি কপি আছে।",
+	"downloads.dp.onDisk": "ডিস্কে",
+	"downloads.dp.incoming": "ডাউনলোড করা",
 	"downloads.dp.lastRelease": "এর শেষ রিলিজ",
 	"downloads.dp.more": "আরও",
 	"downloads.dp.moreChoices": "আরও পছন্দ",

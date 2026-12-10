@@ -172,6 +172,8 @@
 	"downloads.dp.editionUnknown": "Едицијата е непозната, па датотеката не можеше да се смести.",
 	"downloads.dp.copyInPlace": "Оваа датотека не може да ја замени копијата што е веќе тука. Припаѓа во друга Верзија.",
 	"downloads.dp.hasCopy": "Копија веќе постои во Библиотеката.",
+	"downloads.dp.onDisk": "На дискот",
+	"downloads.dp.incoming": "Преземено",
 	"downloads.dp.lastRelease": "неговото последно Издание",
 	"downloads.dp.more": "Повеќе",
 	"downloads.dp.moreChoices": "Повеќе избори",

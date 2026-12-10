@@ -172,6 +172,8 @@
 	"downloads.dp.editionUnknown": "გამოცემა უცნობია, ამიტომ ფაილი ვერ განთავსდა.",
 	"downloads.dp.copyInPlace": "ეს ფაილი ვერ ჩაანაცვლებს აქ არსებულ ასლს. ის სხვა ვერსიას ეკუთვნის.",
 	"downloads.dp.hasCopy": "ასლი უკვე ბიბლიოთეკაშია.",
+	"downloads.dp.onDisk": "დისკზე",
+	"downloads.dp.incoming": "ჩამოტვირთული",
 	"downloads.dp.lastRelease": "მისი ბოლო რელიზი",
 	"downloads.dp.more": "მეტი",
 	"downloads.dp.moreChoices": "მეტი არჩევანი",

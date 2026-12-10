@@ -172,6 +172,8 @@
 	"downloads.dp.editionUnknown": "Η έκδοση είναι άγνωστη, γι' αυτό δεν ήταν δυνατή η τοποθέτηση του αρχείου.",
 	"downloads.dp.copyInPlace": "Αυτό το αρχείο δεν μπορεί να αντικαταστήσει το αντίγραφο που υπάρχει ήδη εδώ. Ανήκει σε άλλη παραλλαγή.",
 	"downloads.dp.hasCopy": "Υπάρχει ήδη ένα αντίγραφο στη Βιβλιοθήκη.",
+	"downloads.dp.onDisk": "Στον δίσκο",
+	"downloads.dp.incoming": "Λήφθηκε",
 	"downloads.dp.lastRelease": "η τελευταία του κυκλοφορία",
 	"downloads.dp.more": "Περισσότερα",
 	"downloads.dp.moreChoices": "Περισσότερες επιλογές",

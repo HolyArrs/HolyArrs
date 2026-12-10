@@ -172,6 +172,8 @@
 	"downloads.dp.editionUnknown": "એડિશન અજાણ છે, તેથી ફાઇલ ગોઠવી ન શકાઈ.",
 	"downloads.dp.copyInPlace": "આ ફાઇલ અહીં પહેલેથી રહેલી નકલને બદલી શકતી નથી. તે બીજા વર્ઝનમાં જાય છે.",
 	"downloads.dp.hasCopy": "એક નકલ પહેલેથી લાઇબ્રેરીમાં છે.",
+	"downloads.dp.onDisk": "ડિસ્ક પર",
+	"downloads.dp.incoming": "ડાઉનલોડ થયેલ",
 	"downloads.dp.lastRelease": "તેની છેલ્લી રિલીઝ",
 	"downloads.dp.more": "વધુ",
 	"downloads.dp.moreChoices": "વધુ વિકલ્પો",

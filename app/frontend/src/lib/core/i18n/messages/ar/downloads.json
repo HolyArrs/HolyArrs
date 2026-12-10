@@ -172,6 +172,8 @@
 	"downloads.dp.editionUnknown": "الإصدار غير معروف، فتعذّر وضع الملف.",
 	"downloads.dp.copyInPlace": "لا يمكن لهذا الملف أن يحلّ محل النسخة الموجودة. مكانه في نسخة أخرى.",
 	"downloads.dp.hasCopy": "توجد نسخة في المكتبة بالفعل.",
+	"downloads.dp.onDisk": "على القرص",
+	"downloads.dp.incoming": "تم التنزيل",
 	"downloads.dp.lastRelease": "آخر إصدار له",
 	"downloads.dp.more": "المزيد",
 	"downloads.dp.moreChoices": "خيارات أخرى",

@@ -172,6 +172,8 @@
 	"downloads.dp.editionUnknown": "Хэвлэл тодорхойгүй тул файлыг байрлуулж чадсангүй.",
 	"downloads.dp.copyInPlace": "Энэ файл энд байгаа хуулбарыг сольж чадахгүй. Энэ өөр Хувилбарт хамаарна.",
 	"downloads.dp.hasCopy": "Санд аль хэдийн хуулбар байна.",
+	"downloads.dp.onDisk": "Дискэн дээр",
+	"downloads.dp.incoming": "Татсан",
 	"downloads.dp.lastRelease": "сүүлийн Хувилбар нь",
 	"downloads.dp.more": "Илүү",
 	"downloads.dp.moreChoices": "Бусад сонголт",

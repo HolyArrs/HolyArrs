@@ -172,6 +172,8 @@
 	"downloads.dp.editionUnknown": "המהדורה לא ידועה, ולכן אי אפשר היה למקם את הקובץ.",
 	"downloads.dp.copyInPlace": "הקובץ הזה לא יכול להחליף את העותק שכבר כאן. הוא שייך לגרסה אחרת.",
 	"downloads.dp.hasCopy": "עותק כבר נמצא בספרייה.",
+	"downloads.dp.onDisk": "בדיסק",
+	"downloads.dp.incoming": "הורד",
 	"downloads.dp.lastRelease": "הריליז האחרון שלו",
 	"downloads.dp.more": "עוד",
 	"downloads.dp.moreChoices": "עוד אפשרויות",

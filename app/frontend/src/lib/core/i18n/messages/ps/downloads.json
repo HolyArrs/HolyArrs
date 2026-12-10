@@ -172,6 +172,8 @@
 	"downloads.dp.editionUnknown": "بڼه نامعلومه ده، نو فایل ځای پر ځای نه شو.",
 	"downloads.dp.copyInPlace": "دا فایل هغه کاپي نه شي بدلولی چې دمخه دلته ده. دا په بله نسخه کې ځای لري.",
 	"downloads.dp.hasCopy": "یوه کاپي دمخه په کتابتون کې ده.",
+	"downloads.dp.onDisk": "په ډیسک کې",
+	"downloads.dp.incoming": "ډاونلوډ شوی",
 	"downloads.dp.lastRelease": "د هغه وروستۍ خپرونه",
 	"downloads.dp.more": "نور",
 	"downloads.dp.moreChoices": "نور انتخابونه",

@@ -147,6 +147,7 @@ export { offPartName } from './parts.ts';
 export { ofKind } from './library.ts';
 export { ownedLibrary } from './owned.ts';
 export { pager } from './releases.ts';
+export { readTags } from './releases.ts';
 export { partNeeds } from './parts.ts';
 export { partOff } from './parts.svelte.ts';
 export { partOn } from './parts.svelte.ts';

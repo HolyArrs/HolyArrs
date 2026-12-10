@@ -172,6 +172,8 @@
 	"downloads.dp.editionUnknown": "Изданието е неизвестно, затова файлът не можа да се постави.",
 	"downloads.dp.copyInPlace": "Този файл не може да замени копието, което вече е тук. Принадлежи на друг вариант.",
 	"downloads.dp.hasCopy": "Вече има копие в библиотеката.",
+	"downloads.dp.onDisk": "На диска",
+	"downloads.dp.incoming": "Изтеглено",
 	"downloads.dp.lastRelease": "последният му релийз",
 	"downloads.dp.more": "Още",
 	"downloads.dp.moreChoices": "Още възможности",

@@ -172,6 +172,8 @@
 	"downloads.dp.editionUnknown": "Edition unbekannt, deshalb konnte die Datei nicht abgelegt werden.",
 	"downloads.dp.copyInPlace": "Diese Datei kann die vorhandene Kopie nicht ersetzen. Sie gehört in eine andere Variante.",
 	"downloads.dp.hasCopy": "Eine Kopie ist schon in der Bibliothek.",
+	"downloads.dp.onDisk": "Auf Festplatte",
+	"downloads.dp.incoming": "Heruntergeladen",
 	"downloads.dp.lastRelease": "sein letztes Release",
 	"downloads.dp.more": "Mehr",
 	"downloads.dp.moreChoices": "Mehr Optionen",

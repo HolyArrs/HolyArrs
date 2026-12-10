@@ -172,6 +172,8 @@
 	"downloads.dp.editionUnknown": "ထုတ်ဝေမှု မသိ၍ ဖိုင်ကို နေရာချ၍မရပါ။",
 	"downloads.dp.copyInPlace": "ဤဖိုင်က ရှိပြီးသား မိတ္တူကို အစားထိုး၍မရပါ။ အခြား Version တွင် ပါဝင်သင့်သည်။",
 	"downloads.dp.hasCopy": "Library ထဲတွင် မိတ္တူ ရှိပြီး။",
+	"downloads.dp.onDisk": "ဒစ်ခ်ပေါ်တွင်",
+	"downloads.dp.incoming": "ဒေါင်းလုဒ်လုပ်ထားသည်",
 	"downloads.dp.lastRelease": "၎င်း၏ နောက်ဆုံး Release",
 	"downloads.dp.more": "ပိုမို",
 	"downloads.dp.moreChoices": "ရွေးချယ်စရာ ပိုမို",

@@ -172,6 +172,8 @@
 	"downloads.dp.editionUnknown": "Edició desconeguda, així que el fitxer no s'ha pogut col·locar.",
 	"downloads.dp.copyInPlace": "Aquest fitxer no pot substituir la còpia que ja hi ha. Pertany a una altra Versió.",
 	"downloads.dp.hasCopy": "Ja hi ha una còpia a la Biblioteca.",
+	"downloads.dp.onDisk": "Al disc",
+	"downloads.dp.incoming": "Baixat",
 	"downloads.dp.lastRelease": "el seu últim Llançament",
 	"downloads.dp.more": "Més",
 	"downloads.dp.moreChoices": "Més opcions",

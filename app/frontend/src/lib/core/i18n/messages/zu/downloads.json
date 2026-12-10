@@ -172,6 +172,8 @@
 	"downloads.dp.editionUnknown": "Uhlelo alwaziwa, ngakho ifayela alikwazanga ukubekwa.",
 	"downloads.dp.copyInPlace": "Leli fayela alikwazi ukufaka esikhundleni sekhophi esekhona lapha. Lingeyenye iNguqulo.",
 	"downloads.dp.hasCopy": "Ikhophi isivele ikhona eLabhulali.",
+	"downloads.dp.onDisk": "Kudiski",
+	"downloads.dp.incoming": "Okulandiwe",
 	"downloads.dp.lastRelease": "okukhishiwe kwayo kokugcina",
 	"downloads.dp.more": "Okwengeziwe",
 	"downloads.dp.moreChoices": "Ukukhetha okwengeziwe",

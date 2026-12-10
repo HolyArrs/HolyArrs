@@ -172,6 +172,8 @@
 	"downloads.dp.editionUnknown": "संस्करण थाहा नभएकाले फाइल राख्न सकिएन।",
 	"downloads.dp.copyInPlace": "यो फाइलले यहाँ भएको प्रति बदल्न सक्दैन। यो अर्को Version मा पर्छ।",
 	"downloads.dp.hasCopy": "लाइब्रेरीमा पहिल्यै एउटा प्रति छ।",
+	"downloads.dp.onDisk": "डिस्कमा",
+	"downloads.dp.incoming": "डाउनलोड गरिएको",
 	"downloads.dp.lastRelease": "यसको अन्तिम रिलिज",
 	"downloads.dp.more": "थप",
 	"downloads.dp.moreChoices": "थप विकल्पहरू",

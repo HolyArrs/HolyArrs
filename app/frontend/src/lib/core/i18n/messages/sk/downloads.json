@@ -172,6 +172,8 @@
 	"downloads.dp.editionUnknown": "Edícia je neznáma, takže súbor sa nepodarilo umiestniť.",
 	"downloads.dp.copyInPlace": "Tento súbor nemôže nahradiť kópiu, ktorá tu už je. Patrí do inej Verzie.",
 	"downloads.dp.hasCopy": "Kópia už je v Knižnici.",
+	"downloads.dp.onDisk": "Na disku",
+	"downloads.dp.incoming": "Stiahnuté",
 	"downloads.dp.lastRelease": "jeho posledné Vydanie",
 	"downloads.dp.more": "Viac",
 	"downloads.dp.moreChoices": "Ďalšie možnosti",

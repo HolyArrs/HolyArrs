@@ -172,6 +172,8 @@
 	"downloads.dp.editionUnknown": "Leidimas nežinomas, todėl failo padėti nepavyko.",
 	"downloads.dp.copyInPlace": "Šis failas negali pakeisti čia jau esančios kopijos. Jis priklauso kitai Versijai.",
 	"downloads.dp.hasCopy": "Kopija jau yra Bibliotekoje.",
+	"downloads.dp.onDisk": "Diske",
+	"downloads.dp.incoming": "Atsisiųsta",
 	"downloads.dp.lastRelease": "jo paskutinis Leidimas",
 	"downloads.dp.more": "Daugiau",
 	"downloads.dp.moreChoices": "Daugiau pasirinkimų",

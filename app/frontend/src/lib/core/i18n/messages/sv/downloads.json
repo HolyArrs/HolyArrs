@@ -172,6 +172,8 @@
 	"downloads.dp.editionUnknown": "Utgåvan är okänd, så filen kunde inte placeras.",
 	"downloads.dp.copyInPlace": "Den här filen kan inte ersätta kopian som redan finns här. Den hör hemma i en annan version.",
 	"downloads.dp.hasCopy": "En kopia finns redan i biblioteket.",
+	"downloads.dp.onDisk": "På disk",
+	"downloads.dp.incoming": "Nedladdad",
 	"downloads.dp.lastRelease": "dess senaste release",
 	"downloads.dp.more": "Mer",
 	"downloads.dp.moreChoices": "Fler val",

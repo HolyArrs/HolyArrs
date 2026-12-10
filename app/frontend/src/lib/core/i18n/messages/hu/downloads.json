@@ -172,6 +172,8 @@
 	"downloads.dp.editionUnknown": "A kiadás ismeretlen, ezért a fájlt nem lehetett elhelyezni.",
 	"downloads.dp.copyInPlace": "Ez a fájl nem helyettesítheti az itt már meglévő másolatot. Másik Változathoz tartozik.",
 	"downloads.dp.hasCopy": "Már van másolat a Médiatárban.",
+	"downloads.dp.onDisk": "Lemezre mentve",
+	"downloads.dp.incoming": "Letöltve",
 	"downloads.dp.lastRelease": "az utolsó release-e",
 	"downloads.dp.more": "Továbbiak",
 	"downloads.dp.moreChoices": "További lehetőségek",

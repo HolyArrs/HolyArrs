@@ -172,6 +172,8 @@
 	"downloads.dp.editionUnknown": "Edisi tidak diketahui, jadi fail tidak dapat diletakkan.",
 	"downloads.dp.copyInPlace": "Fail ini tidak boleh menggantikan salinan yang sudah ada di sini. Ia milik Versi lain.",
 	"downloads.dp.hasCopy": "Satu salinan sudah ada dalam Pustaka.",
+	"downloads.dp.onDisk": "Pada cakera",
+	"downloads.dp.incoming": "Dimuat turun",
 	"downloads.dp.lastRelease": "Keluaran terakhirnya",
 	"downloads.dp.more": "Lagi",
 	"downloads.dp.moreChoices": "Lagi pilihan",

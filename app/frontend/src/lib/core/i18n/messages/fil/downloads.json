@@ -172,6 +172,8 @@
 	"downloads.dp.editionUnknown": "Hindi alam ang edisyon, kaya hindi mailagay ang file.",
 	"downloads.dp.copyInPlace": "Hindi mapapalitan ng file na ito ang kopyang nandito na. Nabibilang ito sa ibang Bersyon.",
 	"downloads.dp.hasCopy": "May kopya na sa Library.",
+	"downloads.dp.onDisk": "Nasa disk",
+	"downloads.dp.incoming": "Na-download",
 	"downloads.dp.lastRelease": "ang huling Release nito",
 	"downloads.dp.more": "Higit pa",
 	"downloads.dp.moreChoices": "Higit pang mapipili",

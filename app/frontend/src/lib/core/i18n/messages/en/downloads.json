@@ -172,6 +172,8 @@
 	"downloads.dp.editionUnknown": "Edition unknown, so the file couldn't be placed.",
 	"downloads.dp.copyInPlace": "This file can't replace the copy already here. It belongs in another Version.",
 	"downloads.dp.hasCopy": "A copy is already in the Library.",
+	"downloads.dp.onDisk": "On disk",
+	"downloads.dp.incoming": "Downloaded",
 	"downloads.dp.lastRelease": "its last Release",
 	"downloads.dp.more": "More",
 	"downloads.dp.moreChoices": "More choices",

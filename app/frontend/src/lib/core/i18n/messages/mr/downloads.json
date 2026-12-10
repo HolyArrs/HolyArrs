@@ -172,6 +172,8 @@
 	"downloads.dp.editionUnknown": "एडिशन माहीत नाही, म्हणून फाइल ठेवता आली नाही.",
 	"downloads.dp.copyInPlace": "ही फाइल इथे आधीच असलेली प्रत बदलू शकत नाही. ती दुसऱ्या आवृत्तीत हवी.",
 	"downloads.dp.hasCopy": "एक प्रत आधीच लायब्ररीत आहे.",
+	"downloads.dp.onDisk": "डिस्कवर",
+	"downloads.dp.incoming": "डाउनलोड केलेले",
 	"downloads.dp.lastRelease": "त्याचे शेवटचे रिलीज",
 	"downloads.dp.more": "अधिक",
 	"downloads.dp.moreChoices": "अधिक पर्याय",

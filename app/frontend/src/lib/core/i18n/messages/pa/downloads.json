@@ -172,6 +172,8 @@
 	"downloads.dp.editionUnknown": "ਐਡੀਸ਼ਨ ਪਤਾ ਨਹੀਂ, ਇਸ ਲਈ ਫ਼ਾਈਲ ਰੱਖੀ ਨਹੀਂ ਜਾ ਸਕੀ।",
 	"downloads.dp.copyInPlace": "ਇਹ ਫ਼ਾਈਲ ਇੱਥੇ ਮੌਜੂਦ ਕਾਪੀ ਦੀ ਥਾਂ ਨਹੀਂ ਲੈ ਸਕਦੀ। ਇਹ ਕਿਸੇ ਹੋਰ ਵਰਜ਼ਨ ਦੀ ਹੈ।",
 	"downloads.dp.hasCopy": "ਲਾਇਬ੍ਰੇਰੀ ਵਿੱਚ ਪਹਿਲਾਂ ਹੀ ਇੱਕ ਕਾਪੀ ਹੈ।",
+	"downloads.dp.onDisk": "ਡਿਸਕ ਉੱਤੇ",
+	"downloads.dp.incoming": "ਡਾਊਨਲੋਡ ਕੀਤਾ",
 	"downloads.dp.lastRelease": "ਇਸ ਦੀ ਆਖ਼ਰੀ ਰਿਲੀਜ਼",
 	"downloads.dp.more": "ਹੋਰ",
 	"downloads.dp.moreChoices": "ਹੋਰ ਚੋਣਾਂ",

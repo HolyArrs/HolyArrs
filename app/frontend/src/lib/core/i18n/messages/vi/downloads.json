@@ -172,6 +172,8 @@
 	"downloads.dp.editionUnknown": "Chưa rõ ấn bản, nên không đặt được tệp.",
 	"downloads.dp.copyInPlace": "Tệp này không thể thay thế bản sao đã có ở đây. Nó thuộc một Phiên bản khác.",
 	"downloads.dp.hasCopy": "Thư viện đã có một bản sao.",
+	"downloads.dp.onDisk": "Trên đĩa",
+	"downloads.dp.incoming": "Đã tải xuống",
 	"downloads.dp.lastRelease": "Bản phát hành cuối cùng của nó",
 	"downloads.dp.more": "Thêm",
 	"downloads.dp.moreChoices": "Thêm lựa chọn",

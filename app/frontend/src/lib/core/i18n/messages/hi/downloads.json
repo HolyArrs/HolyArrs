@@ -172,6 +172,8 @@
 	"downloads.dp.editionUnknown": "एडिशन पता नहीं, इसलिए फ़ाइल रखी नहीं जा सकी।",
 	"downloads.dp.copyInPlace": "यह फ़ाइल यहाँ पहले से मौजूद कॉपी की जगह नहीं ले सकती। यह किसी दूसरे वर्ज़न में जाती है।",
 	"downloads.dp.hasCopy": "एक कॉपी पहले से लाइब्रेरी में है।",
+	"downloads.dp.onDisk": "डिस्क पर",
+	"downloads.dp.incoming": "डाउनलोड किया गया",
 	"downloads.dp.lastRelease": "इसकी आख़िरी रिलीज़",
 	"downloads.dp.more": "और",
 	"downloads.dp.moreChoices": "और विकल्प",

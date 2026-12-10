@@ -172,6 +172,8 @@
 	"downloads.dp.editionUnknown": "Nəşr bilinmir, ona görə fayl yerləşdirilmədi.",
 	"downloads.dp.copyInPlace": "Bu fayl buradakı nüsxəni əvəz edə bilməz. O başqa Versiyaya aiddir.",
 	"downloads.dp.hasCopy": "Kitabxanada artıq bir nüsxə var.",
+	"downloads.dp.onDisk": "Diskdə",
+	"downloads.dp.incoming": "Endirilib",
 	"downloads.dp.lastRelease": "onun son Buraxılışı",
 	"downloads.dp.more": "Daha çox",
 	"downloads.dp.moreChoices": "Daha çox seçim",

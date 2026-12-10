@@ -172,6 +172,8 @@
 	"downloads.dp.editionUnknown": "എഡിഷൻ അറിയില്ല, അതിനാൽ ഫയൽ സ്ഥാപിക്കാനായില്ല.",
 	"downloads.dp.copyInPlace": "ഇവിടെയുള്ള പകർപ്പിന് പകരം ഈ ഫയൽ വയ്ക്കാനാകില്ല. ഇത് മറ്റൊരു പതിപ്പിനുള്ളതാണ്.",
 	"downloads.dp.hasCopy": "ഒരു പകർപ്പ് ഇതിനകം ലൈബ്രറിയിലുണ്ട്.",
+	"downloads.dp.onDisk": "ഡിസ്‌കിൽ",
+	"downloads.dp.incoming": "ഡൗൺലോഡ് ചെയ്തത്",
 	"downloads.dp.lastRelease": "അതിന്റെ അവസാന റിലീസ്",
 	"downloads.dp.more": "കൂടുതൽ",
 	"downloads.dp.moreChoices": "കൂടുതൽ ഓപ്ഷനുകൾ",

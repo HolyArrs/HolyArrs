@@ -172,6 +172,8 @@
 	"downloads.dp.editionUnknown": "Väljaanne on teadmata, seega faili ei saanud paigutada.",
 	"downloads.dp.copyInPlace": "See fail ei saa asendada siin juba olemasolevat koopiat. See kuulub teise versiooni.",
 	"downloads.dp.hasCopy": "Meediakogus on koopia juba olemas.",
+	"downloads.dp.onDisk": "Kettal",
+	"downloads.dp.incoming": "Alla laaditud",
 	"downloads.dp.lastRelease": "selle viimane väljalase",
 	"downloads.dp.more": "Rohkem",
 	"downloads.dp.moreChoices": "Rohkem valikuid",

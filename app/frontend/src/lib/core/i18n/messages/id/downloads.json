@@ -172,6 +172,8 @@
 	"downloads.dp.editionUnknown": "Edisi tidak diketahui, jadi file tidak bisa ditempatkan.",
 	"downloads.dp.copyInPlace": "File ini tidak bisa menggantikan salinan yang sudah ada. Ia masuk ke Versi lain.",
 	"downloads.dp.hasCopy": "Sudah ada salinan di Pustaka.",
+	"downloads.dp.onDisk": "Di disk",
+	"downloads.dp.incoming": "Diunduh",
 	"downloads.dp.lastRelease": "Rilis terakhirnya",
 	"downloads.dp.more": "Lainnya",
 	"downloads.dp.moreChoices": "Pilihan lainnya",

@@ -172,6 +172,8 @@
 	"downloads.dp.editionUnknown": "Edizio ezezaguna, beraz fitxategia ezin izan da kokatu.",
 	"downloads.dp.copyInPlace": "Fitxategi honek ezin du hemen dagoen kopia ordeztu. Beste bertsio batekoa da.",
 	"downloads.dp.hasCopy": "Dagoeneko kopia bat dago Liburutegian.",
+	"downloads.dp.onDisk": "Diskoan",
+	"downloads.dp.incoming": "Deskargatuta",
 	"downloads.dp.lastRelease": "bere azken argitalpena",
 	"downloads.dp.more": "Gehiago",
 	"downloads.dp.moreChoices": "Aukera gehiago",

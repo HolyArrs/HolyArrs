@@ -172,6 +172,8 @@
 	"downloads.dp.editionUnknown": "Izdanje nije poznato pa se datoteka nije mogla smjestiti.",
 	"downloads.dp.copyInPlace": "Ova datoteka ne može zamijeniti kopiju koja je već ovdje. Pripada drugoj verziji.",
 	"downloads.dp.hasCopy": "Kopija je već u biblioteci.",
+	"downloads.dp.onDisk": "Na disku",
+	"downloads.dp.incoming": "Preuzeto",
 	"downloads.dp.lastRelease": "njegovo zadnje izdanje",
 	"downloads.dp.more": "Više",
 	"downloads.dp.moreChoices": "Više izbora",

@@ -172,6 +172,8 @@
 	"downloads.dp.editionUnknown": "Painos tuntematon, joten tiedostoa ei voitu sijoittaa.",
 	"downloads.dp.copyInPlace": "Tämä tiedosto ei voi korvata jo täällä olevaa kopiota. Se kuuluu toiseen versioon.",
 	"downloads.dp.hasCopy": "Kopio on jo Kirjastossa.",
+	"downloads.dp.onDisk": "Levyllä",
+	"downloads.dp.incoming": "Ladattu",
 	"downloads.dp.lastRelease": "sen viimeinen julkaisu",
 	"downloads.dp.more": "Lisää",
 	"downloads.dp.moreChoices": "Lisää vaihtoehtoja",

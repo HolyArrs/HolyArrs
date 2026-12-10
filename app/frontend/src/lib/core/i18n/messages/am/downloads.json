@@ -172,6 +172,8 @@
 	"downloads.dp.editionUnknown": "እትሙ ስላልታወቀ ፋይሉን ማስቀመጥ አልተቻለም።",
 	"downloads.dp.copyInPlace": "ይህ ፋይል እዚህ ያለውን ቅጂ መተካት አይችልም። የሌላ ስሪት ነው።",
 	"downloads.dp.hasCopy": "ቅጂ አስቀድሞ በቤተ-መጽሐፍቱ ውስጥ አለ።",
+	"downloads.dp.onDisk": "በዲስክ ላይ",
+	"downloads.dp.incoming": "የወረደ",
 	"downloads.dp.lastRelease": "የመጨረሻ ልቀቱ",
 	"downloads.dp.more": "ተጨማሪ",
 	"downloads.dp.moreChoices": "ተጨማሪ ምርጫዎች",

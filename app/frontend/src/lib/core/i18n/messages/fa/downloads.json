@@ -172,6 +172,8 @@
 	"downloads.dp.editionUnknown": "ویرایش نامعلوم است، پس فایل نتوانست قرار بگیرد.",
 	"downloads.dp.copyInPlace": "این فایل نمی‌تواند جای کپی موجود را بگیرد. به نسخه دیگری تعلق دارد.",
 	"downloads.dp.hasCopy": "از قبل یک کپی در کتابخانه هست.",
+	"downloads.dp.onDisk": "روی دیسک",
+	"downloads.dp.incoming": "دانلود شده",
 	"downloads.dp.lastRelease": "آخرین ریلیزش",
 	"downloads.dp.more": "بیشتر",
 	"downloads.dp.moreChoices": "گزینه‌های بیشتر",

@@ -172,6 +172,8 @@
 	"downloads.dp.editionUnknown": "Argraffiad anhysbys, felly ni ellid gosod y ffeil.",
 	"downloads.dp.copyInPlace": "Ni all y ffeil hon ddisodli'r copi sydd yma'n barod. Mae'n perthyn i Fersiwn arall.",
 	"downloads.dp.hasCopy": "Mae copi yn y Llyfrgell yn barod.",
+	"downloads.dp.onDisk": "Ar y ddisg",
+	"downloads.dp.incoming": "Wedi’i lwytho i lawr",
 	"downloads.dp.lastRelease": "ei Ryddhad olaf",
 	"downloads.dp.more": "Mwy",
 	"downloads.dp.moreChoices": "Mwy o ddewisiadau",

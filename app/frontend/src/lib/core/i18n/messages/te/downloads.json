@@ -172,6 +172,8 @@
 	"downloads.dp.editionUnknown": "ఎడిషన్ తెలియదు, కాబట్టి ఫైల్‌ను ఉంచలేకపోయాం.",
 	"downloads.dp.copyInPlace": "ఈ ఫైల్ ఇక్కడ ఉన్న కాపీని మార్చలేదు. ఇది వేరే వెర్షన్‌కు చెందినది.",
 	"downloads.dp.hasCopy": "లైబ్రరీలో ఇప్పటికే ఒక కాపీ ఉంది.",
+	"downloads.dp.onDisk": "డిస్క్‌లో",
+	"downloads.dp.incoming": "డౌన్‌లోడ్ చేసినది",
 	"downloads.dp.lastRelease": "దాని చివరి రిలీజ్",
 	"downloads.dp.more": "మరిన్ని",
 	"downloads.dp.moreChoices": "మరిన్ని ఎంపికలు",

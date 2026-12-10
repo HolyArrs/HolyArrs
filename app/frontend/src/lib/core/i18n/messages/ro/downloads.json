@@ -172,6 +172,8 @@
 	"downloads.dp.editionUnknown": "Ediție necunoscută, așa că fișierul nu a putut fi plasat.",
 	"downloads.dp.copyInPlace": "Acest fișier nu poate înlocui copia care e deja aici. Aparține altei Versiuni.",
 	"downloads.dp.hasCopy": "O copie e deja în Bibliotecă.",
+	"downloads.dp.onDisk": "Pe disc",
+	"downloads.dp.incoming": "Descărcat",
 	"downloads.dp.lastRelease": "ultima lui Lansare",
 	"downloads.dp.more": "Mai mult",
 	"downloads.dp.moreChoices": "Mai multe alegeri",

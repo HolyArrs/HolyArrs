@@ -172,6 +172,8 @@
 	"downloads.dp.editionUnknown": "Baskı bilinmiyor, bu yüzden dosya yerleştirilemedi.",
 	"downloads.dp.copyInPlace": "Bu dosya mevcut kopyanın yerini alamaz. Başka bir versiyona ait.",
 	"downloads.dp.hasCopy": "Kütüphanede zaten bir kopya var.",
+	"downloads.dp.onDisk": "Diskte",
+	"downloads.dp.incoming": "İndirilen",
 	"downloads.dp.lastRelease": "son sürüm adayı",
 	"downloads.dp.more": "Daha fazla",
 	"downloads.dp.moreChoices": "Daha fazla seçenek",

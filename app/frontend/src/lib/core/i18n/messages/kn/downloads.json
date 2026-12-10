@@ -172,6 +172,8 @@
 	"downloads.dp.editionUnknown": "ಆವೃತ್ತಿ ಪ್ರಕಾರ ತಿಳಿದಿಲ್ಲ, ಆದ್ದರಿಂದ ಫೈಲ್ ಇರಿಸಲಾಗಲಿಲ್ಲ.",
 	"downloads.dp.copyInPlace": "ಈ ಫೈಲ್ ಇಲ್ಲಿರುವ ಪ್ರತಿಯನ್ನು ಬದಲಿಸಲಾಗದು. ಇದು ಬೇರೆ ಆವೃತ್ತಿಗೆ ಸೇರಿದೆ.",
 	"downloads.dp.hasCopy": "ಒಂದು ಪ್ರತಿ ಈಗಾಗಲೇ ಲೈಬ್ರರಿಯಲ್ಲಿದೆ.",
+	"downloads.dp.onDisk": "ಡಿಸ್ಕ್‌ನಲ್ಲಿ",
+	"downloads.dp.incoming": "ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ",
 	"downloads.dp.lastRelease": "ಅದರ ಕೊನೆಯ ರಿಲೀಸ್",
 	"downloads.dp.more": "ಇನ್ನಷ್ಟು",
 	"downloads.dp.moreChoices": "ಇನ್ನಷ್ಟು ಆಯ್ಕೆಗಳು",

@@ -172,6 +172,8 @@
 	"downloads.dp.editionUnknown": "Edition ukendt, så filen kunne ikke lægges på plads.",
 	"downloads.dp.copyInPlace": "Denne fil kan ikke erstatte den kopi, der allerede er her. Den hører til i en anden Version.",
 	"downloads.dp.hasCopy": "Der er allerede en kopi i Biblioteket.",
+	"downloads.dp.onDisk": "På disk",
+	"downloads.dp.incoming": "Downloadet",
 	"downloads.dp.lastRelease": "dens sidste Udgivelse",
 	"downloads.dp.more": "Mere",
 	"downloads.dp.moreChoices": "Flere valg",

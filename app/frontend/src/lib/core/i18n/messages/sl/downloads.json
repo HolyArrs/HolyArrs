@@ -172,6 +172,8 @@
 	"downloads.dp.editionUnknown": "Izdaja filma ni znana, zato datoteke ni bilo mogoče namestiti.",
 	"downloads.dp.copyInPlace": "Ta datoteka ne more zamenjati kopije, ki je že tu. Spada v drugo različico.",
 	"downloads.dp.hasCopy": "Kopija je že v knjižnici.",
+	"downloads.dp.onDisk": "Na disku",
+	"downloads.dp.incoming": "Preneseno",
 	"downloads.dp.lastRelease": "njegova zadnja izdaja",
 	"downloads.dp.more": "Več",
 	"downloads.dp.moreChoices": "Več možnosti",

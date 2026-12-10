@@ -172,6 +172,8 @@
 	"downloads.dp.editionUnknown": "Басылым белгісіз, сондықтан файлды орналастыру мүмкін болмады.",
 	"downloads.dp.copyInPlace": "Бұл файл мұндағы көшірменің орнын баса алмайды. Ол басқа нұсқаға тиесілі.",
 	"downloads.dp.hasCopy": "Кітапханада көшірмесі бар.",
+	"downloads.dp.onDisk": "Дискіде",
+	"downloads.dp.incoming": "Жүктелген",
 	"downloads.dp.lastRelease": "оның соңғы релизі",
 	"downloads.dp.more": "Көбірек",
 	"downloads.dp.moreChoices": "Басқа нұсқалар",

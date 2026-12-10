@@ -172,6 +172,8 @@
 	"downloads.dp.editionUnknown": "ایڈیشن نامعلوم، اس لیے فائل رکھی نہیں جا سکی۔",
 	"downloads.dp.copyInPlace": "یہ فائل یہاں پہلے سے موجود کاپی کی جگہ نہیں لے سکتی۔ یہ کسی دوسرے ورژن کی ہے۔",
 	"downloads.dp.hasCopy": "ایک کاپی پہلے سے لائبریری میں ہے۔",
+	"downloads.dp.onDisk": "ڈسک پر",
+	"downloads.dp.incoming": "ڈاؤن لوڈ شدہ",
 	"downloads.dp.lastRelease": "اس کی آخری ریلیز",
 	"downloads.dp.more": "مزید",
 	"downloads.dp.moreChoices": "مزید انتخاب",

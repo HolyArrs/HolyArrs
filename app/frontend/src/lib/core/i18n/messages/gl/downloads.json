@@ -172,6 +172,8 @@
 	"downloads.dp.editionUnknown": "Edición descoñecida, así que non se puido colocar o ficheiro.",
 	"downloads.dp.copyInPlace": "Este ficheiro non pode substituír a copia que xa está aquí. Pertence a outra Versión.",
 	"downloads.dp.hasCopy": "Xa hai unha copia na Biblioteca.",
+	"downloads.dp.onDisk": "No disco",
+	"downloads.dp.incoming": "Descargado",
 	"downloads.dp.lastRelease": "o seu último lanzamento",
 	"downloads.dp.more": "Máis",
 	"downloads.dp.moreChoices": "Máis opcións",

@@ -172,6 +172,8 @@
 	"downloads.dp.editionUnknown": "Toleo maalum halijulikani, kwa hiyo faili haikuweza kuwekwa.",
 	"downloads.dp.copyInPlace": "Faili hii haiwezi kubadilisha nakala iliyopo hapa. Ni ya Toleo lingine.",
 	"downloads.dp.hasCopy": "Nakala tayari ipo kwenye Maktaba.",
+	"downloads.dp.onDisk": "Kwenye diski",
+	"downloads.dp.incoming": "Iliyopakuliwa",
 	"downloads.dp.lastRelease": "toleo lake la mwisho",
 	"downloads.dp.more": "Zaidi",
 	"downloads.dp.moreChoices": "Chaguo zaidi",
