@@ -2549,5 +2549,11 @@
 	"server.metadata.simkl-is-not-answering-right-now": "Simkl hiện không phản hồi; hãy thử lại sau giây lát",
 	"server.library.renamed-the-folder-to": "Đã đổi tên thư mục {old} thành {torel}",
 	"server.sources.group-is-a-followed-group-id": "group là id của nhóm đang theo dõi",
-	"server.sources.type-a-release-group-name": "nhập tên nhóm phát hành"
+	"server.sources.type-a-release-group-name": "nhập tên nhóm phát hành",
+	"server.discover.ids-needs-1-to-50-tmdb": "ids cần từ 1 đến 50 id bộ sưu tập TMDB, ngăn cách bằng dấu phẩy",
+	"server.importer.could-not-put-the-old-copy": "Không thể đặt lại bản cũ: {error}; bản đó đang chờ trong Đã xóa gần đây",
+	"server.importer.library-folder-cannot-be-reached-the": "Không truy cập được thư mục thư viện {label} ({reason}); việc nhập sẽ chờ đến khi thư mục trở lại",
+	"server.importer.moved-to-the-holding-folder": "Đã chuyển {from} vào thư mục lưu giữ",
+	"server.importer.the-folder-is-empty": "thư mục trống",
+	"server.importer.the-folder-is-not-there": "thư mục không tồn tại"
 }

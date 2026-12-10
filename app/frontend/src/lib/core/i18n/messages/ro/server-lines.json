@@ -2549,5 +2549,11 @@
 	"server.metadata.simkl-is-not-answering-right-now": "Simkl nu răspunde acum; încearcă din nou peste puțin timp",
 	"server.library.renamed-the-folder-to": "Dosarul {old} a fost redenumit în {torel}",
 	"server.sources.group-is-a-followed-group-id": "group este id-ul unui grup urmărit",
-	"server.sources.type-a-release-group-name": "scrie numele unui grup de lansare"
+	"server.sources.type-a-release-group-name": "scrie numele unui grup de lansare",
+	"server.discover.ids-needs-1-to-50-tmdb": "ids are nevoie de 1 până la 50 de id-uri de colecții TMDB, separate prin virgule",
+	"server.importer.could-not-put-the-old-copy": "Copia veche nu a putut fi pusă înapoi: {error}; așteaptă în Șterse recent",
+	"server.importer.library-folder-cannot-be-reached-the": "Dosarul Bibliotecii {label} nu poate fi accesat ({reason}); importul așteaptă până revine",
+	"server.importer.moved-to-the-holding-folder": "{from} a fost mutat în dosarul de păstrare",
+	"server.importer.the-folder-is-empty": "dosarul este gol",
+	"server.importer.the-folder-is-not-there": "dosarul nu există"
 }

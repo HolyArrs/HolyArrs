@@ -2549,5 +2549,11 @@
 	"server.metadata.simkl-is-not-answering-right-now": "Simkl ไม่ตอบในตอนนี้ ลองใหม่อีกครั้งในอีกสักครู่",
 	"server.library.renamed-the-folder-to": "เปลี่ยนชื่อโฟลเดอร์ {old} เป็น {torel} แล้ว",
 	"server.sources.group-is-a-followed-group-id": "group คือ id ของกลุ่มที่ติดตาม",
-	"server.sources.type-a-release-group-name": "พิมพ์ชื่อกลุ่มรีลีส"
+	"server.sources.type-a-release-group-name": "พิมพ์ชื่อกลุ่มรีลีส",
+	"server.discover.ids-needs-1-to-50-tmdb": "ids ต้องมีรหัสคอลเลกชัน TMDB 1 ถึง 50 รายการ คั่นด้วยจุลภาค",
+	"server.importer.could-not-put-the-old-copy": "ใส่สำเนาเก่ากลับคืนไม่ได้: {error}; สำเนารออยู่ในลบล่าสุด",
+	"server.importer.library-folder-cannot-be-reached-the": "เข้าถึงโฟลเดอร์ไลบรารี {label} ไม่ได้ ({reason}); การนำเข้าจะรอจนกว่าจะกลับมา",
+	"server.importer.moved-to-the-holding-folder": "ย้าย {from} ไปยังโฟลเดอร์พักไว้แล้ว",
+	"server.importer.the-folder-is-empty": "โฟลเดอร์ว่างเปล่า",
+	"server.importer.the-folder-is-not-there": "ไม่มีโฟลเดอร์นี้"
 }

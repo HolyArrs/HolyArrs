@@ -2549,5 +2549,11 @@
 	"server.metadata.simkl-is-not-answering-right-now": "Simkl şu anda yanıt vermiyor; birazdan yeniden dene",
 	"server.library.renamed-the-folder-to": "{old} klasörünün adı {torel} olarak değiştirildi",
 	"server.sources.group-is-a-followed-group-id": "group takip edilen bir grubun kimliğidir",
-	"server.sources.type-a-release-group-name": "bir sürüm grubu adı yaz"
+	"server.sources.type-a-release-group-name": "bir sürüm grubu adı yaz",
+	"server.discover.ids-needs-1-to-50-tmdb": "ids, virgülle ayrılmış 1 ile 50 arası TMDB koleksiyon kimliği ister",
+	"server.importer.could-not-put-the-old-copy": "Eski kopya geri konamadı: {error}; Yakında silinenler bölümünde bekliyor",
+	"server.importer.library-folder-cannot-be-reached-the": "{label} kütüphane klasörüne ulaşılamıyor ({reason}); içe aktarma klasör geri gelene kadar bekler",
+	"server.importer.moved-to-the-holding-folder": "{from} bekletme klasörüne taşındı",
+	"server.importer.the-folder-is-empty": "klasör boş",
+	"server.importer.the-folder-is-not-there": "klasör yok"
 }

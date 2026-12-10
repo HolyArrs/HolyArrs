@@ -2549,5 +2549,11 @@
 	"server.metadata.simkl-is-not-answering-right-now": "hindi sumasagot ang Simkl ngayon; subukan muli maya-maya",
 	"server.library.renamed-the-folder-to": "Pinalitan ang pangalan ng folder na {old} ng {torel}",
 	"server.sources.group-is-a-followed-group-id": "ang group ay id ng sinusundang grupo",
-	"server.sources.type-a-release-group-name": "mag-type ng pangalan ng release group"
+	"server.sources.type-a-release-group-name": "mag-type ng pangalan ng release group",
+	"server.discover.ids-needs-1-to-50-tmdb": "ang ids ay nangangailangan ng 1 hanggang 50 TMDB collection id, pinaghihiwalay ng kuwit",
+	"server.importer.could-not-put-the-old-copy": "Hindi maibalik ang lumang kopya: {error}; naghihintay ito sa Kamakailang na-delete",
+	"server.importer.library-folder-cannot-be-reached-the": "Hindi maabot ang Library folder na {label} ({reason}); maghihintay ang import hanggang bumalik ito",
+	"server.importer.moved-to-the-holding-folder": "Inilipat ang {from} sa holding folder",
+	"server.importer.the-folder-is-empty": "walang laman ang folder",
+	"server.importer.the-folder-is-not-there": "wala ang folder"
 }

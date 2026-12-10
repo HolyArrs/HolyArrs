@@ -2549,5 +2549,11 @@
 	"server.metadata.simkl-is-not-answering-right-now": "Simkl ఇప్పుడు స్పందించడం లేదు; కాసేపట్లో మళ్ళీ ప్రయత్నించండి",
 	"server.library.renamed-the-folder-to": "{old} ఫోల్డర్ పేరు {torel}గా మార్చబడింది",
 	"server.sources.group-is-a-followed-group-id": "group అనేది అనుసరిస్తున్న గ్రూప్ id",
-	"server.sources.type-a-release-group-name": "ఒక రిలీజ్ గ్రూప్ పేరు టైప్ చేయండి"
+	"server.sources.type-a-release-group-name": "ఒక రిలీజ్ గ్రూప్ పేరు టైప్ చేయండి",
+	"server.discover.ids-needs-1-to-50-tmdb": "ids కు కామాలతో వేరుచేసిన 1 నుండి 50 TMDB కలెక్షన్ ఐడీలు కావాలి",
+	"server.importer.could-not-put-the-old-copy": "పాత కాపీని తిరిగి ఉంచలేకపోయాం: {error}; అది ఇటీవల తొలగించినవిలో వేచి ఉంది",
+	"server.importer.library-folder-cannot-be-reached-the": "లైబ్రరీ ఫోల్డర్ {label} అందుబాటులో లేదు ({reason}); అది తిరిగి వచ్చే వరకు ఇంపోర్ట్ వేచి ఉంటుంది",
+	"server.importer.moved-to-the-holding-folder": "{from} ను హోల్డింగ్ ఫోల్డర్‌కు తరలించాం",
+	"server.importer.the-folder-is-empty": "ఫోల్డర్ ఖాళీగా ఉంది",
+	"server.importer.the-folder-is-not-there": "ఫోల్డర్ లేదు"
 }

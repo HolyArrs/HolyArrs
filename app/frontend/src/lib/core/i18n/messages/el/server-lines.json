@@ -2549,5 +2549,11 @@
 	"server.metadata.simkl-is-not-answering-right-now": "το Simkl δεν απαντά αυτή τη στιγμή· δοκιμάστε ξανά σε λίγο",
 	"server.library.renamed-the-folder-to": "Ο φάκελος {old} μετονομάστηκε σε {torel}",
 	"server.sources.group-is-a-followed-group-id": "το group είναι id ομάδας που ακολουθείς",
-	"server.sources.type-a-release-group-name": "γράψε όνομα ομάδας κυκλοφορίας"
+	"server.sources.type-a-release-group-name": "γράψε όνομα ομάδας κυκλοφορίας",
+	"server.discover.ids-needs-1-to-50-tmdb": "το ids χρειάζεται 1 έως 50 αναγνωριστικά συλλογών TMDB, χωρισμένα με κόμματα",
+	"server.importer.could-not-put-the-old-copy": "Το παλιό αντίγραφο δεν μπόρεσε να επιστρέψει: {error}· περιμένει στα Πρόσφατα διαγραμμένα",
+	"server.importer.library-folder-cannot-be-reached-the": "Ο φάκελος βιβλιοθήκης {label} δεν είναι προσβάσιμος ({reason})· η εισαγωγή περιμένει μέχρι να επιστρέψει",
+	"server.importer.moved-to-the-holding-folder": "Το {from} μετακινήθηκε στον φάκελο αναμονής",
+	"server.importer.the-folder-is-empty": "ο φάκελος είναι άδειος",
+	"server.importer.the-folder-is-not-there": "ο φάκελος δεν υπάρχει"
 }

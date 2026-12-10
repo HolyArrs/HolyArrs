@@ -2549,5 +2549,11 @@
 	"server.metadata.simkl-is-not-answering-right-now": "Simkl ne répond pas pour le moment ; réessayez dans un instant",
 	"server.library.renamed-the-folder-to": "Dossier {old} renommé en {torel}",
 	"server.sources.group-is-a-followed-group-id": "group est l'id d'un groupe suivi",
-	"server.sources.type-a-release-group-name": "saisis le nom d'un groupe de release"
+	"server.sources.type-a-release-group-name": "saisis le nom d'un groupe de release",
+	"server.discover.ids-needs-1-to-50-tmdb": "ids attend de 1 à 50 identifiants de collections TMDB, séparés par des virgules",
+	"server.importer.could-not-put-the-old-copy": "Impossible de remettre l'ancienne copie : {error} ; elle attend dans Supprimés récemment",
+	"server.importer.library-folder-cannot-be-reached-the": "Le dossier de bibliothèque {label} est inaccessible ({reason}) ; l'import attend son retour",
+	"server.importer.moved-to-the-holding-folder": "{from} déplacé vers le dossier de rétention",
+	"server.importer.the-folder-is-empty": "le dossier est vide",
+	"server.importer.the-folder-is-not-there": "le dossier n'existe pas"
 }

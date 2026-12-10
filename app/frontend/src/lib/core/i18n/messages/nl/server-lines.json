@@ -2549,5 +2549,11 @@
 	"server.metadata.simkl-is-not-answering-right-now": "Simkl antwoordt nu niet; probeer het zo opnieuw",
 	"server.library.renamed-the-folder-to": "Map {old} hernoemd naar {torel}",
 	"server.sources.group-is-a-followed-group-id": "group is het id van een gevolgde groep",
-	"server.sources.type-a-release-group-name": "typ de naam van een releasegroep"
+	"server.sources.type-a-release-group-name": "typ de naam van een releasegroep",
+	"server.discover.ids-needs-1-to-50-tmdb": "ids heeft 1 tot 50 TMDB-collectie-id's nodig, gescheiden door komma's",
+	"server.importer.could-not-put-the-old-copy": "De oude kopie kon niet worden teruggezet: {error}; die wacht in Onlangs verwijderd",
+	"server.importer.library-folder-cannot-be-reached-the": "Bibliotheekmap {label} is niet bereikbaar ({reason}); de import wacht tot die terug is",
+	"server.importer.moved-to-the-holding-folder": "{from} verplaatst naar de map voor vastgehouden bestanden",
+	"server.importer.the-folder-is-empty": "de map is leeg",
+	"server.importer.the-folder-is-not-there": "de map bestaat niet"
 }

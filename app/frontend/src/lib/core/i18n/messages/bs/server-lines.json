@@ -2549,5 +2549,11 @@
 	"server.metadata.simkl-is-not-answering-right-now": "servis Simkl trenutno ne odgovara; pokušajte ponovo za trenutak",
 	"server.library.renamed-the-folder-to": "Folder {old} preimenovan u {torel}",
 	"server.sources.group-is-a-followed-group-id": "group je id praćene grupe",
-	"server.sources.type-a-release-group-name": "upiši ime grupe izdanja"
+	"server.sources.type-a-release-group-name": "upiši ime grupe izdanja",
+	"server.discover.ids-needs-1-to-50-tmdb": "ids traži od 1 do 50 ID-ova TMDB zbirki, odvojenih zarezima",
+	"server.importer.could-not-put-the-old-copy": "Stara kopija nije mogla biti vraćena: {error}; čeka u Nedavno obrisano",
+	"server.importer.library-folder-cannot-be-reached-the": "Folder biblioteke {label} nije dostupan ({reason}); uvoz čeka dok se ne vrati",
+	"server.importer.moved-to-the-holding-folder": "{from} je premješten u folder za zadržavanje",
+	"server.importer.the-folder-is-empty": "folder je prazan",
+	"server.importer.the-folder-is-not-there": "folder ne postoji"
 }

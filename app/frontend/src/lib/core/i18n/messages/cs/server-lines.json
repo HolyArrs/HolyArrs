@@ -2549,5 +2549,11 @@
 	"server.metadata.simkl-is-not-answering-right-now": "služba Simkl teď neodpovídá; zkuste to za chvíli znovu",
 	"server.library.renamed-the-folder-to": "Složka {old} přejmenována na {torel}",
 	"server.sources.group-is-a-followed-group-id": "group je id sledované skupiny",
-	"server.sources.type-a-release-group-name": "napiš název skupiny"
+	"server.sources.type-a-release-group-name": "napiš název skupiny",
+	"server.discover.ids-needs-1-to-50-tmdb": "ids potřebuje 1 až 50 ID kolekcí z TMDB oddělených čárkami",
+	"server.importer.could-not-put-the-old-copy": "Starou kopii se nepodařilo vrátit: {error}; čeká v Nedávno smazané",
+	"server.importer.library-folder-cannot-be-reached-the": "Složka knihovny {label} není dostupná ({reason}); import počká, dokud nebude zpět",
+	"server.importer.moved-to-the-holding-folder": "{from} přesunuto do odkládací složky",
+	"server.importer.the-folder-is-empty": "složka je prázdná",
+	"server.importer.the-folder-is-not-there": "složka neexistuje"
 }

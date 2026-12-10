@@ -2549,5 +2549,11 @@
 	"server.metadata.simkl-is-not-answering-right-now": "Simkl-i teenus ei vasta praegu; proovi varsti uuesti",
 	"server.library.renamed-the-folder-to": "Kaust {old} nimetati ümber: {torel}",
 	"server.sources.group-is-a-followed-group-id": "group on jälgitava grupi id",
-	"server.sources.type-a-release-group-name": "sisesta väljalaskegrupi nimi"
+	"server.sources.type-a-release-group-name": "sisesta väljalaskegrupi nimi",
+	"server.discover.ids-needs-1-to-50-tmdb": "ids vajab 1 kuni 50 TMDB kollektsiooni ID-d, komadega eraldatud",
+	"server.importer.could-not-put-the-old-copy": "Vana koopiat ei saanud tagasi panna: {error}; see ootab jaotises Hiljuti kustutatud",
+	"server.importer.library-folder-cannot-be-reached-the": "Meediakogu kausta {label} ei saa kätte ({reason}); import ootab, kuni see tagasi on",
+	"server.importer.moved-to-the-holding-folder": "{from} teisaldati ooteruumi",
+	"server.importer.the-folder-is-empty": "kaust on tühi",
+	"server.importer.the-folder-is-not-there": "kausta pole olemas"
 }

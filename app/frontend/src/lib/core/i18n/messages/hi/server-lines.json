@@ -2549,5 +2549,11 @@
 	"server.metadata.simkl-is-not-answering-right-now": "Simkl अभी जवाब नहीं दे रहा; थोड़ी देर में फिर कोशिश करें",
 	"server.library.renamed-the-folder-to": "फ़ोल्डर {old} का नाम बदलकर {torel} किया गया",
 	"server.sources.group-is-a-followed-group-id": "group फ़ॉलो किए ग्रुप की आईडी है",
-	"server.sources.type-a-release-group-name": "रिलीज़ ग्रुप का नाम लिखें"
+	"server.sources.type-a-release-group-name": "रिलीज़ ग्रुप का नाम लिखें",
+	"server.discover.ids-needs-1-to-50-tmdb": "ids में 1 से 50 TMDB कलेक्शन आईडी चाहिए, कॉमा से अलग की हुई",
+	"server.importer.could-not-put-the-old-copy": "पुरानी कॉपी वापस नहीं रखी जा सकी: {error}; यह हाल में मिटाई गई में इंतज़ार कर रही है",
+	"server.importer.library-folder-cannot-be-reached-the": "लाइब्रेरी फ़ोल्डर {label} तक नहीं पहुँचा जा सकता ({reason}); इसके वापस आने तक इंपोर्ट इंतज़ार करेगा",
+	"server.importer.moved-to-the-holding-folder": "{from} को होल्डिंग फ़ोल्डर में ले जाया गया",
+	"server.importer.the-folder-is-empty": "फ़ोल्डर खाली है",
+	"server.importer.the-folder-is-not-there": "फ़ोल्डर मौजूद नहीं है"
 }

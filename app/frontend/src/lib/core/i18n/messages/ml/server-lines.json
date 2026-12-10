@@ -2549,5 +2549,11 @@
 	"server.metadata.simkl-is-not-answering-right-now": "Simkl ഇപ്പോൾ മറുപടി നൽകുന്നില്ല; അൽപ്പം കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക",
 	"server.library.renamed-the-folder-to": "{old} ഫോൾഡറിന്റെ പേര് {torel} എന്നാക്കി",
 	"server.sources.group-is-a-followed-group-id": "group പിന്തുടരുന്ന ഗ്രൂപ്പിന്റെ id ആണ്",
-	"server.sources.type-a-release-group-name": "ഒരു റിലീസ് ഗ്രൂപ്പിന്റെ പേര് നൽകുക"
+	"server.sources.type-a-release-group-name": "ഒരു റിലീസ് ഗ്രൂപ്പിന്റെ പേര് നൽകുക",
+	"server.discover.ids-needs-1-to-50-tmdb": "ids-ന് കോമ കൊണ്ട് വേർതിരിച്ച 1 മുതൽ 50 വരെ TMDB ശേഖര ഐഡികൾ വേണം",
+	"server.importer.could-not-put-the-old-copy": "പഴയ പകർപ്പ് തിരികെ വയ്ക്കാനായില്ല: {error}; അത് അടുത്തിടെ ഇല്ലാതാക്കിയവയിൽ കാത്തിരിക്കുന്നു",
+	"server.importer.library-folder-cannot-be-reached-the": "ലൈബ്രറി ഫോൾഡർ {label} ലഭ്യമല്ല ({reason}); അത് തിരികെ വരുന്നതുവരെ ഇമ്പോർട്ട് കാത്തിരിക്കും",
+	"server.importer.moved-to-the-holding-folder": "{from} ഹോൾഡിംഗ് ഫോൾഡറിലേക്ക് മാറ്റി",
+	"server.importer.the-folder-is-empty": "ഫോൾഡർ ശൂന്യമാണ്",
+	"server.importer.the-folder-is-not-there": "ഫോൾഡർ നിലവിലില്ല"
 }

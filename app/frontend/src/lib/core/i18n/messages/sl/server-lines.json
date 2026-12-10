@@ -2549,5 +2549,11 @@
 	"server.metadata.simkl-is-not-answering-right-now": "storitev Simkl trenutno ne odgovarja; poskusite znova čez trenutek",
 	"server.library.renamed-the-folder-to": "Mapa {old} preimenovana v {torel}",
 	"server.sources.group-is-a-followed-group-id": "group je id spremljane skupine",
-	"server.sources.type-a-release-group-name": "vpiši ime skupine izdaj"
+	"server.sources.type-a-release-group-name": "vpiši ime skupine izdaj",
+	"server.discover.ids-needs-1-to-50-tmdb": "ids potrebuje od 1 do 50 ID-jev zbirk TMDB, ločenih z vejicami",
+	"server.importer.could-not-put-the-old-copy": "Stare kopije ni bilo mogoče vrniti: {error}; čaka v Nedavno izbrisano",
+	"server.importer.library-folder-cannot-be-reached-the": "Mapa knjižnice {label} ni dosegljiva ({reason}); uvoz počaka, dokler ne bo spet na voljo",
+	"server.importer.moved-to-the-holding-folder": "{from} premaknjeno v mapo za zadržanje",
+	"server.importer.the-folder-is-empty": "mapa je prazna",
+	"server.importer.the-folder-is-not-there": "mapa ne obstaja"
 }

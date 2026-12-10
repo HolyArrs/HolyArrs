@@ -2549,5 +2549,11 @@
 	"server.metadata.simkl-is-not-answering-right-now": "сервис Simkl сейчас не отвечает; попробуйте чуть позже",
 	"server.library.renamed-the-folder-to": "Папка {old} переименована в {torel}",
 	"server.sources.group-is-a-followed-group-id": "group — это id отслеживаемой группы",
-	"server.sources.type-a-release-group-name": "введите название релиз-группы"
+	"server.sources.type-a-release-group-name": "введите название релиз-группы",
+	"server.discover.ids-needs-1-to-50-tmdb": "ids нужно от 1 до 50 ID коллекций TMDB через запятую",
+	"server.importer.could-not-put-the-old-copy": "Не удалось вернуть старую копию: {error}; она ждёт в разделе «Недавно удалённые»",
+	"server.importer.library-folder-cannot-be-reached-the": "Папка Медиатеки {label} недоступна ({reason}); импорт подождёт, пока она не вернётся",
+	"server.importer.moved-to-the-holding-folder": "{from} перемещён в папку отложенных",
+	"server.importer.the-folder-is-empty": "папка пуста",
+	"server.importer.the-folder-is-not-there": "папки нет"
 }

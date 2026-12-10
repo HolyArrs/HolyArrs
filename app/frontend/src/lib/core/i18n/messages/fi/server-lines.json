@@ -2549,5 +2549,11 @@
 	"server.metadata.simkl-is-not-answering-right-now": "Simkl-palvelu ei vastaa juuri nyt; yritä hetken päästä uudelleen",
 	"server.library.renamed-the-folder-to": "Kansio {old} nimettiin uudelleen: {torel}",
 	"server.sources.group-is-a-followed-group-id": "group on seuratun ryhmän id",
-	"server.sources.type-a-release-group-name": "kirjoita julkaisuryhmän nimi"
+	"server.sources.type-a-release-group-name": "kirjoita julkaisuryhmän nimi",
+	"server.discover.ids-needs-1-to-50-tmdb": "ids tarvitsee 1–50 TMDB-kokoelman tunnusta pilkuilla erotettuina",
+	"server.importer.could-not-put-the-old-copy": "Vanhaa kopiota ei voitu palauttaa: {error}; se odottaa kohdassa Äskettäin poistetut",
+	"server.importer.library-folder-cannot-be-reached-the": "Kirjastokansioon {label} ei saada yhteyttä ({reason}); tuonti odottaa, kunnes se palaa",
+	"server.importer.moved-to-the-holding-folder": "{from} siirrettiin säilytyskansioon",
+	"server.importer.the-folder-is-empty": "kansio on tyhjä",
+	"server.importer.the-folder-is-not-there": "kansiota ei ole"
 }

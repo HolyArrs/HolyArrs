@@ -2549,5 +2549,11 @@
 	"server.metadata.simkl-is-not-answering-right-now": "Simkl-ek ez du erantzuten orain; saiatu berriro laster",
 	"server.library.renamed-the-folder-to": "{old} karpetaren izena {torel} da orain",
 	"server.sources.group-is-a-followed-group-id": "group jarraitutako talde baten id-a da",
-	"server.sources.type-a-release-group-name": "idatzi argitalpen talde baten izena"
+	"server.sources.type-a-release-group-name": "idatzi argitalpen talde baten izena",
+	"server.discover.ids-needs-1-to-50-tmdb": "ids-ek 1 eta 50 arteko TMDB bilduma-ID behar ditu, komaz bereizita",
+	"server.importer.could-not-put-the-old-copy": "Ezin izan da kopia zaharra lekuan jarri: {error}; Berriki ezabatuak atalean zain dago",
+	"server.importer.library-folder-cannot-be-reached-the": "Ezin da {label} liburutegiko karpetara iritsi ({reason}); inportazioak itxarongo du itzuli arte",
+	"server.importer.moved-to-the-holding-folder": "{from} itxaron-karpetara eraman da",
+	"server.importer.the-folder-is-empty": "karpeta hutsik dago",
+	"server.importer.the-folder-is-not-there": "karpeta ez dago"
 }
