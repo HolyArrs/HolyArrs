@@ -174,7 +174,8 @@ export const builtInSites = [
 	{ id: 'thepiratebay', user: false, name: 'The Pirate Bay', url: 'https://apibay.org', key: false, kinds: ['movie', 'tv', 'music'], gap_ms: 2000, per_hour: 100, timeout_s: 20 },
 	{ id: 'limetorrents', user: false, name: 'LimeTorrents', url: 'https://www.limetorrents.lol', key: false, kinds: ['movie', 'tv', 'music'], gap_ms: 2000, per_hour: 100, timeout_s: 20 },
 	{ id: 'tokyotoshokan', user: false, name: 'Tokyo Toshokan', url: 'https://www.tokyotosho.info', key: false, kinds: ['movie', 'tv'], gap_ms: 2000, per_hour: 100, timeout_s: 20 },
-	{ id: 'bangumimoe', user: false, name: 'Bangumi Moe', url: 'https://bangumi.moe', key: false, kinds: ['movie', 'tv'], gap_ms: 2000, per_hour: 100, timeout_s: 20 }
+	{ id: 'bangumimoe', user: false, name: 'Bangumi Moe', url: 'https://bangumi.moe', key: false, kinds: ['movie', 'tv'], gap_ms: 2000, per_hour: 100, timeout_s: 20 },
+	{ id: 'torrentdownload', user: false, name: 'TorrentDownload', url: 'https://www.torrentdownload.info', key: false, kinds: ['movie', 'tv', 'music'], gap_ms: 2000, per_hour: 100, timeout_s: 20 }
 ] as const;
 
 // pickSite fills a new form with a built-in site's address and limits.
