@@ -151,6 +151,7 @@
 	"accounts.sso.publicClient": "Public client (không có secret; nhà cung cấp đã được thiết lập cho việc đó)",
 	"accounts.sso.callbackAddress": "Địa chỉ callback",
 	"accounts.sso.callbackHint": "Hãy đăng ký đúng địa chỉ này tại nhà cung cấp.",
+	"accounts.sso.callbackFromEnv": "Được đặt bởi HOLYARRS_OIDC_REDIRECT_URL. Đăng ký địa chỉ này tại nhà cung cấp; muốn đổi thì đổi ở đó rồi khởi động lại.",
 	"accounts.sso.callbackElsewhere": "Trang này đang ở một địa chỉ khác. Địa chỉ gọi lại của nó là:",
 	"accounts.sso.callbackUse": "Dùng địa chỉ này",
 	"accounts.sso.callbackKeep": "Giữ địa chỉ đã lưu",

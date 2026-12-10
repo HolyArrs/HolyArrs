@@ -420,6 +420,30 @@ async function confirmIfAsked(where: Locator) {
 	}
 }
 
+// HOLYARRS_OIDC_REDIRECT_URL set (faked here): Settings shows that callback and says it comes from the environment (#1784).
+test('single sign-on shows the callback set in the environment', async () => {
+	const fromEnv = 'https://new.example/api/v1/auth/oidc/callback';
+	await own.route('**/api/v1/auth/sso', async (route) => {
+		if (route.request().method() !== 'GET') return route.fallback();
+		const response = await route.fetch();
+		return route.fulfill({ response, json: { ...(await response.json()), redirect_url: fromEnv, suggested_redirect_url: fromEnv, redirect_from_env: true } });
+	});
+	await own.goto('/settings/sign-in');
+	const card = own.locator('section', { has: own.getByRole('heading', { name: 'Single sign-on' }) });
+	await confirmIfAsked(card);
+	const form = card.getByTestId('sso-form');
+	await expect(form.getByLabel('Callback address')).toHaveValue(fromEnv);
+	await expect(form).toContainText('Set by HOLYARRS_OIDC_REDIRECT_URL');
+	await expect(form.getByTestId('sso-callback-moved')).toBeHidden();
+	await own.screenshot({ path: test.info().outputPath('sso-callback-env.png'), fullPage: true });
+	await own.setViewportSize({ width: 390, height: 844 });
+	await form.getByLabel('Callback address').scrollIntoViewIfNeeded();
+	await expect(form).toContainText('Set by HOLYARRS_OIDC_REDIRECT_URL');
+	await own.screenshot({ path: test.info().outputPath('sso-callback-env-phone.png') });
+	await own.setViewportSize({ width: 1280, height: 720 });
+	await own.unroute('**/api/v1/auth/sso');
+});
+
 // A domain change: the saved callback is still the old address (faked here), and the owner moves it to this one.
 test('single sign-on offers this address when the saved callback is another one', async () => {
 	await own.route('**/api/v1/auth/sso', async (route) => {

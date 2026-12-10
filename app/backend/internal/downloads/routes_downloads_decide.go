@@ -36,7 +36,7 @@ func (a *Web) removeDownload(w http.ResponseWriter, r *http.Request) {
 		TurnDown    *bool `json:"turn_down"`
 		SearchAgain *bool `json:"search_again"`
 	}
-	if r.ContentLength != 0 && !webserver.Decode(w, r, &in, `body is {"delete_files": bool, "turn_down": bool, "search_again": bool}, each optional (defaults in Settings > Downloaders)`) {
+	if !webserver.DecodeOptional(w, r, &in, `body is {"delete_files": bool, "turn_down": bool, "search_again": bool}, each optional (defaults in Settings > Downloaders)`) {
 		return
 	}
 	c := RemoveChoice{DeleteFiles: st.RemoveDeleteFiles, TurnDown: st.RemoveTurnDown, SearchAgain: st.RemoveSearchAgain}

@@ -280,16 +280,31 @@ func (s *Store) Close() error {
 
 // Snapshot writes consistent copies of both databases into dir with
 // VACUUM INTO, which is safe while the app runs. It returns their paths.
+// Each copy runs on a connection of its own, not the writer's only one, so
+// writes go on while it copies. In WAL mode the copy is just a read. With a
+// rollback journal a read blocks commits, so the copy goes a few pages at a
+// time with pauses for writes in between (steppedCopy).
 func (s *Store) Snapshot(dir string) (mainCopy, eventsCopy string, err error) {
 	mainCopy, eventsCopy = filepath.Join(dir, MainFile), filepath.Join(dir, EventsFile)
 	for _, x := range []struct {
-		w   *writer
+		src string
 		dst string
-	}{{s.main, mainCopy}, {s.events, eventsCopy}} {
+	}{{filepath.Join(s.dir, MainFile), mainCopy}, {filepath.Join(s.dir, EventsFile), eventsCopy}} {
 		if _, err := os.Stat(x.dst); err == nil {
 			return "", "", fmt.Errorf("snapshot: %s already exists", x.dst)
 		}
-		if _, err := x.w.db.Exec("VACUUM INTO ?", x.dst); err != nil {
+		// Not the read pool: it is query_only, which VACUUM INTO refuses.
+		db, err := openPool(x.src, 2048, false, 1, s.rollback)
+		if err != nil {
+			return "", "", fmt.Errorf("snapshot: %w", err)
+		}
+		if s.rollback {
+			err = steppedCopy(db, x.dst)
+		} else {
+			_, err = db.Exec("VACUUM INTO ?", x.dst)
+		}
+		_ = db.Close()
+		if err != nil {
 			return "", "", fmt.Errorf("snapshot: %w", err)
 		}
 	}

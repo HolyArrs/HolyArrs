@@ -151,6 +151,7 @@
 	"accounts.sso.publicClient": "לקוח ציבורי (בלי סוד; הספק מוגדר לכך)",
 	"accounts.sso.callbackAddress": "כתובת callback",
 	"accounts.sso.callbackHint": "רשום את הכתובת המדויקת הזו אצל הספק.",
+	"accounts.sso.callbackFromEnv": "מוגדר על ידי HOLYARRS_OIDC_REDIRECT_URL. רשמו אותה אצל הספק; כדי לשנות, שנו שם והפעילו מחדש.",
 	"accounts.sso.callbackElsewhere": "הדף הזה נמצא בכתובת אחרת. כתובת החזרה שלו:",
 	"accounts.sso.callbackUse": "שימוש בכתובת הזו",
 	"accounts.sso.callbackKeep": "השארת השמורה",

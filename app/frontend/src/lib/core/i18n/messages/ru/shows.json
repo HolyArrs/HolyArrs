@@ -233,5 +233,10 @@
 	"shows.page.packAtATime": "Серий за раз: {n}",
 	"shows.tools.packNote": "Этот сезон приходит из пака, по {n} за раз.",
 	"shows.tools.getNext": "Скачать следующие серии ({n})",
-	"shows.page.packOneAtATime": "По 1 серии за раз"
+	"shows.page.packOneAtATime": "По 1 серии за раз",
+	"shows.page.seasonFolders": "Папки сезонов",
+	"shows.page.seasonFoldersFollow": "Как в настройке имён",
+	"shows.page.seasonFoldersOn": "Отдельная папка для каждого сезона",
+	"shows.page.seasonFoldersOff": "Эпизоды прямо в папке сериала",
+	"shows.page.seasonFoldersRename": "Сейчас ничего не переместится. Файлы переместятся, когда вы их переименуете."
 }

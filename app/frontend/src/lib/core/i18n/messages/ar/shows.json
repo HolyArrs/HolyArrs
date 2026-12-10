@@ -233,5 +233,10 @@
 	"shows.page.packAtATime": "{n} حلقات في كل مرة",
 	"shows.tools.packNote": "يأتي هذا الموسم من حزمته، {n} حلقات في كل مرة.",
 	"shows.tools.getNext": "جلب الحلقات التالية ({n})",
-	"shows.page.packOneAtATime": "حلقة واحدة في كل مرة"
+	"shows.page.packOneAtATime": "حلقة واحدة في كل مرة",
+	"shows.page.seasonFolders": "مجلدات المواسم",
+	"shows.page.seasonFoldersFollow": "اتباع إعداد التسمية",
+	"shows.page.seasonFoldersOn": "مجلد لكل موسم",
+	"shows.page.seasonFoldersOff": "الحلقات مباشرة في مجلد المسلسل",
+	"shows.page.seasonFoldersRename": "لا يتحرك شيء الآن. تنتقل الملفات عند إعادة تسميتها."
 }

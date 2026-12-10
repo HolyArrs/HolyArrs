@@ -151,6 +151,7 @@
 	"accounts.sso.publicClient": "പബ്ലിക് ക്ലയന്റ് (സീക്രട്ട് ഇല്ല; പ്രൊവൈഡർ അതിനായി സജ്ജമാണ്)",
 	"accounts.sso.callbackAddress": "കോൾബാക്ക് വിലാസം",
 	"accounts.sso.callbackHint": "ഇതേ വിലാസം പ്രൊവൈഡറിൽ രജിസ്റ്റർ ചെയ്യുക.",
+	"accounts.sso.callbackFromEnv": "HOLYARRS_OIDC_REDIRECT_URL വഴി സജ്ജമാക്കിയത്. ഇത് പ്രൊവൈഡറിൽ രജിസ്റ്റർ ചെയ്യുക; മാറ്റാൻ അവിടെ മാറ്റി റീസ്റ്റാർട്ട് ചെയ്യുക.",
 	"accounts.sso.callbackElsewhere": "ഈ പേജ് മറ്റൊരു വിലാസത്തിലാണ്. അതിന്റെ കോൾബാക്ക്:",
 	"accounts.sso.callbackUse": "ഈ വിലാസം ഉപയോഗിക്കുക",
 	"accounts.sso.callbackKeep": "സേവ് ചെയ്തത് നിലനിർത്തുക",

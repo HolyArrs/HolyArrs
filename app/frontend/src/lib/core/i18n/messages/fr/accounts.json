@@ -151,6 +151,7 @@
 	"accounts.sso.publicClient": "Client public (sans secret ; le fournisseur est configuré pour cela)",
 	"accounts.sso.callbackAddress": "Adresse de rappel",
 	"accounts.sso.callbackHint": "Enregistrez cette adresse exacte chez le fournisseur.",
+	"accounts.sso.callbackFromEnv": "Défini par HOLYARRS_OIDC_REDIRECT_URL. Enregistrez-la chez le fournisseur ; modifiez-la là et redémarrez.",
 	"accounts.sso.callbackElsewhere": "Cette page est à une autre adresse. Son adresse de rappel est :",
 	"accounts.sso.callbackUse": "Utiliser cette adresse",
 	"accounts.sso.callbackKeep": "Garder celle enregistrée",

@@ -151,6 +151,7 @@
 	"accounts.sso.publicClient": "Public client (ไม่มี secret ผู้ให้บริการตั้งค่าไว้เพื่อสิ่งนี้)",
 	"accounts.sso.callbackAddress": "ที่อยู่ callback",
 	"accounts.sso.callbackHint": "ลงทะเบียนที่อยู่นี้ตามที่เห็นกับผู้ให้บริการ",
+	"accounts.sso.callbackFromEnv": "ตั้งค่าโดย HOLYARRS_OIDC_REDIRECT_URL ลงทะเบียนที่ผู้ให้บริการ หากจะเปลี่ยน ให้เปลี่ยนที่นั่นแล้วรีสตาร์ต",
 	"accounts.sso.callbackElsewhere": "หน้านี้อยู่ที่ที่อยู่อื่น คอลแบ็กของที่อยู่นี้คือ:",
 	"accounts.sso.callbackUse": "ใช้ที่อยู่นี้",
 	"accounts.sso.callbackKeep": "ใช้ที่บันทึกไว้ต่อ",

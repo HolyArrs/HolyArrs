@@ -151,6 +151,7 @@
 	"accounts.sso.publicClient": "Публічний клієнт (без секрету; провайдер налаштовано для цього)",
 	"accounts.sso.callbackAddress": "Адреса зворотного виклику",
 	"accounts.sso.callbackHint": "Зареєструй саме цю адресу в провайдера.",
+	"accounts.sso.callbackFromEnv": "Задано через HOLYARRS_OIDC_REDIRECT_URL. Зареєструйте її в постачальника; змінюйте її там і перезапустіть.",
 	"accounts.sso.callbackElsewhere": "Ця сторінка відкрита за іншою адресою. Її адреса зворотного виклику:",
 	"accounts.sso.callbackUse": "Використати цю адресу",
 	"accounts.sso.callbackKeep": "Залишити збережену",

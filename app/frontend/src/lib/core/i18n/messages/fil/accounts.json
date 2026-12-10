@@ -151,6 +151,7 @@
 	"accounts.sso.publicClient": "Public client (walang secret; naka-set up ang provider para doon)",
 	"accounts.sso.callbackAddress": "Callback address",
 	"accounts.sso.callbackHint": "I-register ang eksaktong address na ito sa provider.",
+	"accounts.sso.callbackFromEnv": "Itinakda ng HOLYARRS_OIDC_REDIRECT_URL. I-register ito sa provider; palitan ito doon at i-restart.",
 	"accounts.sso.callbackElsewhere": "Nasa ibang address ang page na ito. Ang callback nito ay:",
 	"accounts.sso.callbackUse": "Gamitin ang address na ito",
 	"accounts.sso.callbackKeep": "Panatilihin ang naka-save",

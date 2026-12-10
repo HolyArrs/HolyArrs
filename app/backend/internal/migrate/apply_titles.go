@@ -233,7 +233,7 @@ func (r *run) title(it Item) (string, string) {
 				// files wait for the person, never filling episodes by the
 				// old app's season numbers.
 				c.ID, c.SeasonsDiffer, other = sid, o != "", o
-				c.Seasons, c.EpisodeOrder, c.NewSeasons = library.SeasonsAll, t.EpisodeOrder, t.NewSeasons
+				c.Seasons, c.EpisodeOrder, c.NewSeasons, c.SeasonFolders = library.SeasonsAll, t.EpisodeOrder, t.NewSeasons, t.SeasonFolders
 			}
 			var e error
 			actx := r.ctx
@@ -410,7 +410,7 @@ func (r *run) addNoFiles(lfID int64, t *TitlePlan, seasonsDiffer bool) (int64, e
 	case "show":
 		id, _, err := shows.New(r.m.Library).AddShow(r.ctx, t.ID, shows.ShowAddOptions{LibraryFolderID: lfID, WhyAdded: "import",
 			Adopt: &shows.ShowAdoption{FolderName: t.Folder, LibraryPath: filepath.FromSlash(t.Library)}, Seasons: library.SeasonsAll, SeasonsDiffer: seasonsDiffer,
-			EpisodeOrder: t.EpisodeOrder, NewSeasons: t.NewSeasons}, r.by)
+			EpisodeOrder: t.EpisodeOrder, NewSeasons: t.NewSeasons, SeasonFolders: t.SeasonFolders}, r.by)
 		return id, err
 	case "artist":
 		id, _, err := r.m.Library.AddArtist(r.ctx, t.ID, library.ArtistAddOptions{LibraryFolderID: lfID, WhyAdded: "import",

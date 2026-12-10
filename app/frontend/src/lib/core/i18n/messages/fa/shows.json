@@ -233,5 +233,10 @@
 	"shows.page.packAtATime": "{n} قسمت در هر بار",
 	"shows.tools.packNote": "این فصل از بسته‌اش، {n} قسمت در هر بار می‌آید.",
 	"shows.tools.getNext": "گرفتن {n} قسمت بعدی",
-	"shows.page.packOneAtATime": "1 قسمت در هر بار"
+	"shows.page.packOneAtATime": "1 قسمت در هر بار",
+	"shows.page.seasonFolders": "پوشه‌های فصل",
+	"shows.page.seasonFoldersFollow": "پیروی از تنظیم نام‌گذاری",
+	"shows.page.seasonFoldersOn": "یک پوشه برای هر فصل",
+	"shows.page.seasonFoldersOff": "قسمت‌ها مستقیم در پوشه سریال",
+	"shows.page.seasonFoldersRename": "اکنون چیزی جابه‌جا نمی‌شود. فایل‌ها هنگام تغییر نام جابه‌جا می‌شوند."
 }

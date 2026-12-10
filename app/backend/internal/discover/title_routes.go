@@ -144,7 +144,7 @@ func (h *TitleHandlers) editTitle(w http.ResponseWriter, r *http.Request) {
 		library.TitleChange
 		DetailsSource *string `json:"details_source"`
 	}
-	if !webserver.Decode(w, r, &c, "send any of keep_up_to_date, pick_rules_id, library_folder_id, tags, custom_name; for movies release_gate, gate_delay_days; for shows episode_order, episode_group_id, new_seasons, season_choice, details_source") {
+	if !webserver.Decode(w, r, &c, "send any of keep_up_to_date, pick_rules_id, library_folder_id, tags, custom_name; for movies release_gate, gate_delay_days; for shows episode_order, episode_group_id, new_seasons, season_choice, season_folders, details_source") {
 		return
 	}
 	dry := r.URL.Query().Get("dry_run") == "1" || r.URL.Query().Get("dry_run") == "true"
@@ -374,7 +374,7 @@ func (h *TitleHandlers) refreshTitles(w http.ResponseWriter, r *http.Request) {
 	var body struct {
 		TitleIDs []int64 `json:"title_ids"`
 	}
-	if r.ContentLength != 0 && !webserver.Decode(w, r, &body, `send {} for every movie or {"title_ids": [1, 2]}`) {
+	if !webserver.DecodeOptional(w, r, &body, `send {} for every movie or {"title_ids": [1, 2]}`) {
 		return
 	}
 	ids := []int64{}

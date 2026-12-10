@@ -233,5 +233,10 @@
 	"shows.page.packAtATime": "{n} episode sekaligus",
 	"shows.tools.packNote": "Musim ini diambil dari paketnya {n} episode sekaligus.",
 	"shows.tools.getNext": "Ambil {n} episode berikutnya",
-	"shows.page.packOneAtATime": "1 episode sekaligus"
+	"shows.page.packOneAtATime": "1 episode sekaligus",
+	"shows.page.seasonFolders": "Folder musim",
+	"shows.page.seasonFoldersFollow": "Ikuti pengaturan nama",
+	"shows.page.seasonFoldersOn": "Folder untuk setiap musim",
+	"shows.page.seasonFoldersOff": "Episode langsung di folder acara",
+	"shows.page.seasonFoldersRename": "Tidak ada yang dipindah sekarang. File dipindah saat Anda mengganti namanya."
 }

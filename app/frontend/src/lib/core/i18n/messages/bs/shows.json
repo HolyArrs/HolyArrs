@@ -233,5 +233,10 @@
 	"shows.page.packAtATime": "Epizoda odjednom: {n}",
 	"shows.tools.packNote": "Ova sezona dolazi iz svog paketa, epizoda odjednom: {n}.",
 	"shows.tools.getNext": "Uzmi sljedeće epizode ({n})",
-	"shows.page.packOneAtATime": "1 epizoda odjednom"
+	"shows.page.packOneAtATime": "1 epizoda odjednom",
+	"shows.page.seasonFolders": "Folderi sezona",
+	"shows.page.seasonFoldersFollow": "Prati postavku imenovanja",
+	"shows.page.seasonFoldersOn": "Folder za svaku sezonu",
+	"shows.page.seasonFoldersOff": "Epizode direktno u folderu serije",
+	"shows.page.seasonFoldersRename": "Sada se ništa ne pomjera. Datoteke se pomjeraju kada ih preimenujete."
 }

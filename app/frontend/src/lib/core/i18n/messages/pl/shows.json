@@ -233,5 +233,10 @@
 	"shows.page.packAtATime": "Odcinki: po {n} naraz",
 	"shows.tools.packNote": "Ten sezon przychodzi z paczki, po {n} naraz.",
 	"shows.tools.getNext": "Pobierz następne odcinki ({n})",
-	"shows.page.packOneAtATime": "Po 1 odcinku naraz"
+	"shows.page.packOneAtATime": "Po 1 odcinku naraz",
+	"shows.page.seasonFolders": "Foldery sezonów",
+	"shows.page.seasonFoldersFollow": "Według ustawienia nazw",
+	"shows.page.seasonFoldersOn": "Folder dla każdego sezonu",
+	"shows.page.seasonFoldersOff": "Odcinki bezpośrednio w folderze serialu",
+	"shows.page.seasonFoldersRename": "Teraz nic się nie przenosi. Pliki przeniosą się, gdy zmienisz ich nazwy."
 }
