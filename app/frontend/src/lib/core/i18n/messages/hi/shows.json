@@ -233,5 +233,10 @@
 	"shows.page.packAtATime": "एक बार में {n} एपिसोड",
 	"shows.tools.packNote": "यह सीज़न अपने पैक से एक बार में {n} एपिसोड करके आता है।",
 	"shows.tools.getNext": "अगले {n} एपिसोड लें",
-	"shows.page.packOneAtATime": "एक बार में 1 एपिसोड"
+	"shows.page.packOneAtATime": "एक बार में 1 एपिसोड",
+	"shows.page.seasonFolders": "सीज़न फ़ोल्डर",
+	"shows.page.seasonFoldersFollow": "नाम वाली सेटिंग के अनुसार",
+	"shows.page.seasonFoldersOn": "हर सीज़न के लिए एक फ़ोल्डर",
+	"shows.page.seasonFoldersOff": "एपिसोड सीधे शो के फ़ोल्डर में",
+	"shows.page.seasonFoldersRename": "अभी कुछ नहीं हिलेगा। नाम बदलने पर फ़ाइलें जाएँगी।"
 }

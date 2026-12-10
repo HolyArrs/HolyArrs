@@ -138,14 +138,24 @@ func WishFor(ctx context.Context, db *sql.DB, titleID, versionID, itemID int64) 
 	if err != nil {
 		return Resolved{}, err
 	}
+	return pickWish(rows, kind, st, versionID, itemID), nil
+}
+
+// pickWish resolves from a title's wish rows: the episode's own, else the
+// Version's, else the title's, else the default for the kind.
+func pickWish(rows []Wish, kind string, st Settings, versionID, itemID int64) Resolved {
 	var item, ver, title *Wish
 	for i := range rows {
 		w := &rows[i]
 		switch {
 		case w.ItemID != nil:
-			item = w
+			if *w.ItemID == itemID {
+				item = w
+			}
 		case w.VersionID != nil:
-			ver = w
+			if *w.VersionID == versionID {
+				ver = w
+			}
 		default:
 			title = w
 		}
@@ -155,10 +165,54 @@ func WishFor(ctx context.Context, db *sql.DB, titleID, versionID, itemID int64) 
 		from string
 	}{{item, FromItem}, {ver, FromVersion}, {title, FromTitle}} {
 		if x.w != nil {
-			return Resolved{Wants: nonNil(x.w.Languages), From: x.from}, nil
+			return Resolved{Wants: nonNil(x.w.Languages), From: x.from}
 		}
 	}
-	return Resolved{Wants: nonNil(st.DefaultWants(kind)), From: FromDefault}, nil
+	return Resolved{Wants: nonNil(st.DefaultWants(kind)), From: FromDefault}
+}
+
+// wishResolver resolves many wishes in one pass: it reads the settings once
+// and each title's kind and wish rows once, instead of three queries per Item.
+type wishResolver struct {
+	db     *sql.DB
+	st     Settings
+	titles map[int64]*titleWishes
+	loads  int // titles read, for tests
+}
+
+type titleWishes struct {
+	kind string
+	rows []Wish
+	err  error
+}
+
+func newWishResolver(ctx context.Context, db *sql.DB) *wishResolver {
+	return &wishResolver{db: db, st: ReadSettings(ctx, db), titles: map[int64]*titleWishes{}}
+}
+
+// For gives the same answer as WishFor.
+func (r *wishResolver) For(ctx context.Context, titleID, versionID, itemID int64) (Resolved, error) {
+	t := r.titles[titleID]
+	if t == nil {
+		t = &titleWishes{}
+		r.loads++
+		t.kind, t.err = titleKind(ctx, r.db, titleID)
+		if t.err == nil && !r.off(t.kind) {
+			t.rows, t.err = database.Select[Wish](ctx, r.db, "subtitle_wishes", "title_id = ?", titleID)
+		}
+		r.titles[titleID] = t
+	}
+	if t.err != nil {
+		return Resolved{}, t.err
+	}
+	if r.off(t.kind) {
+		return Resolved{Wants: []Want{}, From: FromOff}, nil
+	}
+	return pickWish(t.rows, t.kind, r.st, versionID, itemID), nil
+}
+
+func (r *wishResolver) off(kind string) bool {
+	return (kind == "movie" && !r.st.SearchMovies) || (kind == "show" && !r.st.SearchShows)
 }
 
 func nonNil(ws []Want) []Want {

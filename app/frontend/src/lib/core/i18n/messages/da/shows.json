@@ -233,5 +233,10 @@
 	"shows.page.packAtATime": "{n} episoder ad gangen",
 	"shows.tools.packNote": "Denne sæson hentes fra sin pakke {n} episoder ad gangen.",
 	"shows.tools.getNext": "Hent de næste {n} episoder",
-	"shows.page.packOneAtATime": "1 episode ad gangen"
+	"shows.page.packOneAtATime": "1 episode ad gangen",
+	"shows.page.seasonFolders": "Sæsonmapper",
+	"shows.page.seasonFoldersFollow": "Følg navngivningsindstillingen",
+	"shows.page.seasonFoldersOn": "En mappe til hver sæson",
+	"shows.page.seasonFoldersOff": "Afsnit direkte i seriens mappe",
+	"shows.page.seasonFoldersRename": "Intet flyttes nu. Filerne flyttes, når du omdøber dem."
 }

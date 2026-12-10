@@ -233,5 +233,10 @@
 	"shows.page.packAtATime": "{n} atal aldi bakoitzean",
 	"shows.tools.packNote": "Denboraldi hau bere paketetik dator, {n} atal aldi bakoitzean.",
 	"shows.tools.getNext": "Lortu hurrengo {n} atalak",
-	"shows.page.packOneAtATime": "Atal 1 aldi bakoitzean"
+	"shows.page.packOneAtATime": "Atal 1 aldi bakoitzean",
+	"shows.page.seasonFolders": "Denboraldien karpetak",
+	"shows.page.seasonFoldersFollow": "Jarraitu izenen ezarpenari",
+	"shows.page.seasonFoldersOn": "Karpeta bat denboraldi bakoitzeko",
+	"shows.page.seasonFoldersOff": "Atalak zuzenean saioaren karpetan",
+	"shows.page.seasonFoldersRename": "Orain ez da ezer mugitzen. Fitxategiak izena aldatzean mugitzen dira."
 }

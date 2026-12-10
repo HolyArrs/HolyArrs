@@ -517,5 +517,9 @@
 	"library.deleted.deleteFailed": "Impossible de supprimer les fichiers",
 	"library.import.seasonsHave": "Épisodes que j'ai, plus les futurs",
 	"library.import.seasonsHaveHelp": "Les épisodes que vous avez déjà continuent de recevoir de meilleures copies, plus tout ce qui sort à partir d'aujourd'hui. Les anciens épisodes manquants ne sont pas recherchés.",
-	"library.import.keepOff": "Ils arrivent avec « Tenir à jour » désactivé, comme réglé dans <a>Valeurs par défaut des films et séries</a>."
+	"library.import.keepOff": "Ils arrivent avec « Tenir à jour » désactivé, comme réglé dans <a>Valeurs par défaut des films et séries</a>.",
+	"library.report.seasonFolders.one": "Dossiers de saison modifiés sur {n} titre",
+	"library.report.seasonFolders.many": "Dossiers de saison modifiés sur {n} titres",
+	"library.report.seasonFolders.partOne": "Dossiers de saison modifiés sur {ok} titre sur {total}",
+	"library.report.seasonFolders.partMany": "Dossiers de saison modifiés sur {ok} titres sur {total}"
 }

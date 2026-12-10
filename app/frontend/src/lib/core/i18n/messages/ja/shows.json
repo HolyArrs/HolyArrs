@@ -233,5 +233,10 @@
 "shows.page.packAtATime": "{n} 話ずつ",
 "shows.tools.packNote": "このシーズンはパックから {n} 話ずつ取得します。",
 "shows.tools.getNext": "次の {n} 話を取得",
-"shows.page.packOneAtATime": "1 話ずつ"
+"shows.page.packOneAtATime": "1 話ずつ",
+"shows.page.seasonFolders": "シーズンフォルダー",
+"shows.page.seasonFoldersFollow": "名前の設定に従う",
+"shows.page.seasonFoldersOn": "シーズンごとにフォルダーを作る",
+"shows.page.seasonFoldersOff": "エピソードを番組フォルダーに直接置く",
+"shows.page.seasonFoldersRename": "今は何も移動しません。ファイル名を変更したときに移動します。"
 }

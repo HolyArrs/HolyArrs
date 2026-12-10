@@ -233,5 +233,10 @@
 "shows.page.packAtATime": "{n} epizód naraz",
 "shows.tools.packNote": "Táto séria prichádza z balíka po {n} epizódach naraz.",
 "shows.tools.getNext": "Získať ďalších {n} epizód",
-"shows.page.packOneAtATime": "1 epizóda naraz"
+"shows.page.packOneAtATime": "1 epizóda naraz",
+"shows.page.seasonFolders": "Priečinky sérií",
+"shows.page.seasonFoldersFollow": "Podľa nastavenia názvov",
+"shows.page.seasonFoldersOn": "Priečinok pre každú sériu",
+"shows.page.seasonFoldersOff": "Epizódy priamo v priečinku seriálu",
+"shows.page.seasonFoldersRename": "Teraz sa nič nepresunie. Súbory sa presunú, keď ich premenujete."
 }

@@ -233,5 +233,10 @@
 	"shows.page.packAtATime": "{n} פרקים בכל פעם",
 	"shows.tools.packNote": "העונה הזו מגיעה מהחבילה שלה {n} פרקים בכל פעם.",
 	"shows.tools.getNext": "השגת {n} הפרקים הבאים",
-	"shows.page.packOneAtATime": "פרק אחד בכל פעם"
+	"shows.page.packOneAtATime": "פרק אחד בכל פעם",
+	"shows.page.seasonFolders": "תיקיות עונה",
+	"shows.page.seasonFoldersFollow": "לפי הגדרת השמות",
+	"shows.page.seasonFoldersOn": "תיקייה לכל עונה",
+	"shows.page.seasonFoldersOff": "הפרקים ישירות בתיקיית הסדרה",
+	"shows.page.seasonFoldersRename": "שום דבר לא זז עכשיו. הקבצים זזים כשמשנים את שמם."
 }

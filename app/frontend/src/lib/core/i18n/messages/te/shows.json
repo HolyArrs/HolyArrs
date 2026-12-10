@@ -233,5 +233,10 @@
 	"shows.page.packAtATime": "ఒకసారికి {n} ఎపిసోడ్‌లు",
 	"shows.tools.packNote": "ఈ సీజన్ దాని ప్యాక్ నుండి ఒకసారికి {n} ఎపిసోడ్‌లుగా వస్తుంది.",
 	"shows.tools.getNext": "తదుపరి {n} ఎపిసోడ్‌లు పొందండి",
-	"shows.page.packOneAtATime": "ఒకసారికి 1 ఎపిసోడ్"
+	"shows.page.packOneAtATime": "ఒకసారికి 1 ఎపిసోడ్",
+	"shows.page.seasonFolders": "సీజన్ ఫోల్డర్‌లు",
+	"shows.page.seasonFoldersFollow": "పేరు సెట్టింగ్‌ను అనుసరించు",
+	"shows.page.seasonFoldersOn": "ప్రతి సీజన్‌కు ఒక ఫోల్డర్",
+	"shows.page.seasonFoldersOff": "ఎపిసోడ్‌లు నేరుగా షో ఫోల్డర్‌లో",
+	"shows.page.seasonFoldersRename": "ఇప్పుడు ఏదీ కదలదు. పేరు మార్చినప్పుడు ఫైల్‌లు కదులుతాయి."
 }

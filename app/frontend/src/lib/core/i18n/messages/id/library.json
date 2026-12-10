@@ -517,5 +517,9 @@
 	"library.deleted.deleteFailed": "File tidak dapat dihapus",
 	"library.import.seasonsHave": "Episode yang saya punya, plus yang akan datang",
 	"library.import.seasonsHaveHelp": "Episode yang sudah kamu punya tetap mendapat salinan lebih baik, plus semua yang tayang mulai hari ini. Episode lama yang hilang tidak dicari.",
-	"library.import.keepOff": "Semuanya masuk dengan \"Selalu terbaru\" mati, sesuai pengaturan di <a>Bawaan Film dan TV</a>."
+	"library.import.keepOff": "Semuanya masuk dengan \"Selalu terbaru\" mati, sesuai pengaturan di <a>Bawaan Film dan TV</a>.",
+	"library.report.seasonFolders.one": "Folder musim diubah pada {n} judul",
+	"library.report.seasonFolders.many": "Folder musim diubah pada {n} judul",
+	"library.report.seasonFolders.partOne": "Folder musim diubah pada {ok} dari {total} judul",
+	"library.report.seasonFolders.partMany": "Folder musim diubah pada {ok} dari {total} judul"
 }

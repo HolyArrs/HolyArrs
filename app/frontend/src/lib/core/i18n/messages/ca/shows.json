@@ -233,5 +233,10 @@
 	"shows.page.packAtATime": "{n} episodis cada vegada",
 	"shows.tools.packNote": "Aquesta temporada ve del seu paquet, {n} episodis cada vegada.",
 	"shows.tools.getNext": "Aconsegueix els propers {n} episodis",
-	"shows.page.packOneAtATime": "1 episodi cada vegada"
+	"shows.page.packOneAtATime": "1 episodi cada vegada",
+	"shows.page.seasonFolders": "Carpetes de temporada",
+	"shows.page.seasonFoldersFollow": "Segueix l'opció de noms",
+	"shows.page.seasonFoldersOn": "Una carpeta per a cada temporada",
+	"shows.page.seasonFoldersOff": "Episodis directament a la carpeta de la sèrie",
+	"shows.page.seasonFoldersRename": "Ara no es mou res. Els fitxers es mouen quan els canvieu el nom."
 }

@@ -2,6 +2,7 @@
 export type * from './types.ts';
 export { default as EpisodeSheet } from './EpisodeSheet.svelte';
 export { default as SeasonFolds } from './SeasonFolds.svelte';
+export { default as SeasonFolderTree } from './SeasonFolderTree.svelte';
 export { default as SeasonToolsSheet } from './SeasonToolsSheet.svelte';
 export { default as ShowPage } from './ShowPage.svelte';
 export { default as ShowSeasons } from './ShowSeasons.svelte';

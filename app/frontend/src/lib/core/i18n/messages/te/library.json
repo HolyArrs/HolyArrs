@@ -517,5 +517,9 @@
 	"library.deleted.deleteFailed": "ఫైల్‌లను తొలగించలేకపోయాం",
 	"library.import.seasonsHave": "నా దగ్గర ఉన్న ఎపిసోడ్‌లు, రాబోయేవి",
 	"library.import.seasonsHaveHelp": "మీ దగ్గర ఉన్న ఎపిసోడ్‌లకు మెరుగైన కాపీలు వస్తూనే ఉంటాయి, ఈరోజు నుండి ప్రసారమయ్యేవన్నీ కూడా. లేని పాత ఎపిసోడ్‌ల కోసం శోధించదు.",
-	"library.import.keepOff": "<a>సినిమాలు, TV డిఫాల్ట్‌లు</a>లో సెట్ చేసినట్లు, తాజాగా ఉంచు ఆఫ్‌తో వస్తాయి."
+	"library.import.keepOff": "<a>సినిమాలు, TV డిఫాల్ట్‌లు</a>లో సెట్ చేసినట్లు, తాజాగా ఉంచు ఆఫ్‌తో వస్తాయి.",
+	"library.report.seasonFolders.one": "{n} టైటిల్‌పై సీజన్ ఫోల్డర్‌లు మారాయి",
+	"library.report.seasonFolders.many": "{n} టైటిల్స్‌పై సీజన్ ఫోల్డర్‌లు మారాయి",
+	"library.report.seasonFolders.partOne": "{total}లో {ok} టైటిల్‌పై సీజన్ ఫోల్డర్‌లు మారాయి",
+	"library.report.seasonFolders.partMany": "{total}లో {ok} టైటిల్స్‌పై సీజన్ ఫోల్డర్‌లు మారాయి"
 }

@@ -233,5 +233,10 @@
 	"shows.page.packAtATime": "{n} episod pada satu masa",
 	"shows.tools.packNote": "Musim ini datang daripada paknya {n} episod pada satu masa.",
 	"shows.tools.getNext": "Dapatkan {n} episod seterusnya",
-	"shows.page.packOneAtATime": "1 episod pada satu masa"
+	"shows.page.packOneAtATime": "1 episod pada satu masa",
+	"shows.page.seasonFolders": "Folder musim",
+	"shows.page.seasonFoldersFollow": "Ikut tetapan nama",
+	"shows.page.seasonFoldersOn": "Satu folder bagi setiap musim",
+	"shows.page.seasonFoldersOff": "Episod terus dalam folder rancangan",
+	"shows.page.seasonFoldersRename": "Tiada apa yang dialih sekarang. Fail dialih apabila anda menamakannya semula."
 }
