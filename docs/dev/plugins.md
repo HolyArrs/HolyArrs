@@ -266,6 +266,8 @@ window.parent.postMessage({id: 7, open: "/library/412/albums/61208"}, "*");
 
 HolyArrs answers `{id, status: 200}` and opens the page, or `{id, status: 400}` and does nothing. It opens `/library`, `/downloads`, `/requests`, `/calendar`, `/explore`, `/popular`, `/search` and the pages under them, plus pages under `/title/`, `/music/`, `/people/` and `/plugins/`. Settings, account and sign-in pages are refused, and so are query strings, `#`, dots and outside addresses. Send it from a click or key press: a page can't move you on its own.
 
+A page can load its own files (scripts, module scripts, style sheets, pictures and fonts) by relative path, such as `app.js` or `fonts/body.woff2`; HolyArrs fetches each from your plugin. Nothing outside your plugin's files loads, and the page reaches HolyArrs only through the bridge.
+
 ## The sandbox
 
 Plugins run only when HolyArrs runs on Linux, which includes the Docker image. Each running plugin gets:
