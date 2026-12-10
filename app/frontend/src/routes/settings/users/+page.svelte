@@ -15,7 +15,7 @@
 	import MoreOptions from '#lib/ui/MoreOptions.svelte';
 	import { choosePreset, presetOf, presetOptions, tickPerm, type Mix, Sessions, AppTokens, UserMediaLink, DeletePersonAsk, focusAfterAsk, InviteLinks, InviteMediaPicker, NewPeopleCard, PermLine, type NewPeople, type Invite, kidLabel, ratingChoices } from '#lib/accounts/index.ts';
 	import type { AskSettings, LimitKind, LimitRow, PersonQualities, QualityLine } from '#lib/requests/index.ts';
-	import { PersonFolders, QualityPicker, kindAsks } from '#lib/requests/index.ts';
+	import { PersonFolders, QualityPicker, kindAsks, limitValue } from '#lib/requests/index.ts';
 	import { onMount } from 'svelte';
 	import { afterNavigate } from '$app/navigation';
 	import { to } from '#lib/core/paths.ts';
@@ -198,14 +198,6 @@
 			.catch(() => {});
 	}
 
-	/** Reads one box: '' is the default, otherwise 0 to 1000. */
-	function limitValue(v: string | number): number | null | undefined {
-		const s = String(v ?? '').trim();
-		if (s === '') return null;
-		const n = Number(s);
-		return Number.isInteger(n) && n >= 0 && n <= 1000 ? n : undefined;
-	}
-
 	function pickRole(r: 'admin' | 'member') {
 		role = r;
 		if (r === 'admin') {
@@ -215,10 +207,6 @@
 		mixes['invite-preset'] = null;
 		maxRating = '';
 		perms = (r === 'member' ? memberDefaults : defaults[r].filter((p) => session.can(p))).slice();
-	}
-
-	function toggle(list: Perm[], p: Perm, on: boolean): Perm[] {
-		return tickPerm(list, p, on);
 	}
 
 	function savedNewPeople(next: NewPeople) {
@@ -615,7 +603,7 @@
 			<fieldset class="field">
 				<legend class="label">{t('settings.users.may')}</legend>
 				{#each grantable as p (p)}
-					<PermLine perms={editPerms} {p} {permWord} onchange={(on) => { const next = toggle(editPerms, p, on); switched('edit-preset', editPerms, next, editMax); editPerms = next; }} />
+					<PermLine perms={editPerms} {p} {permWord} onchange={(on) => { const next = tickPerm(editPerms, p, on); switched('edit-preset', editPerms, next, editMax); editPerms = next; }} />
 				{/each}
 			</fieldset>
 			{@render libraryAccess(editHidden, (next) => (editHidden = next), 'edit-access')}
@@ -674,7 +662,7 @@
 			<fieldset class="field">
 				<legend class="label">{t('settings.users.may')}</legend>
 				{#each grantable as p (p)}
-					<PermLine {perms} {p} {permWord} onchange={(on) => { const next = toggle(perms, p, on); switched('invite-preset', perms, next, maxRating); perms = next; }} />
+					<PermLine {perms} {p} {permWord} onchange={(on) => { const next = tickPerm(perms, p, on); switched('invite-preset', perms, next, maxRating); perms = next; }} />
 				{/each}
 			</fieldset>
 			{@render libraryAccess(inviteHidden, (next) => (inviteHidden = next), 'invite-access')}

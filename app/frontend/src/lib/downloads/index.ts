@@ -35,6 +35,7 @@ export { showsReview } from './sections.ts';
 export { dlTop } from './dl-top.svelte.ts';
 export { downloadTone } from './downloaders.ts';
 export { emptyForm } from './downloaders.ts';
+export { addressPlaceholder, categoryHint } from './downloaders.ts';
 export { formChanged } from './downloaders.ts';
 export { testBody } from './downloaders.ts';
 export { fieldKey } from './pick-rules.ts';

@@ -1,6 +1,6 @@
 // Types and request helpers for reviewing and removing a movie collection.
 import { t } from '../core/i18n/i18n.svelte.ts';
-import type { ProviderItem } from '../ui/title-cards.ts';
+import { discoverCard, type ExploreCard, type ProviderItem } from '../ui/title-cards.ts';
 
 export interface MovieCollection {
 	id: number;
@@ -104,6 +104,31 @@ export async function loadMissing(get: <T>(path: string) => Promise<T>, ids: str
 			onChunk?.(new Map(out));
 		} catch {
 			// The rest still load; these show as not looked up.
+		}
+	}
+	return out;
+}
+
+/** Reads the movie collections and the collection each movie is in. The list carries each collection's movie ids; older servers need one read per collection. */
+export async function readCollections(get: <T>(path: string) => Promise<T>): Promise<{ list: MovieCollection[]; of: Map<number, number> }> {
+	const list = (await get<{ collections: MovieCollection[] }>('/collections')).collections;
+	const details = list.every((c) => c.title_ids) ? [] : await Promise.all(list.map((c) => get<CollectionDetail>(`/collections/${c.id}`).catch(() => null)));
+	const of = new Map<number, number>();
+	for (const c of list) for (const id of c.title_ids ?? []) of.set(id, c.id);
+	for (const d of details) for (const t of d?.titles ?? []) of.set(t.id, d!.id);
+	return { list, of };
+}
+
+/** Every missing movie that can still be added or requested, once each, for Add all missing. */
+export function missingToAdd(series: MovieCollection[], missing: Map<string, MissingParts>, flow: { live: (c: ExploreCard) => ExploreCard; action: (c: ExploreCard) => unknown }): ExploreCard[] {
+	const seen = new Set<string>();
+	const out: ExploreCard[] = [];
+	for (const c of series) {
+		for (const p of missing.get(collectionTmdb(c))?.parts ?? []) {
+			if (seen.has(p.tmdb_id)) continue;
+			seen.add(p.tmdb_id);
+			const card = flow.live(discoverCard(p, 'missing'));
+			if (!card.titleId && flow.action(card)) out.push(card);
 		}
 	}
 	return out;

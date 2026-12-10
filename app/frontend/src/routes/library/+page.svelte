@@ -5,17 +5,17 @@
 	import Chip from '#lib/ui/Chip.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import { QuickAsk } from '#lib/requests/index.ts';
-	import { discoverCard, type ExploreCard } from '#lib/ui/title-cards.ts';
+	import { type ExploreCard } from '#lib/ui/title-cards.ts';
 	import IconButton from '#lib/ui/IconButton.svelte';
 	import type { MenuItem } from '#lib/ui/Menu.svelte';
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import { audienceOf } from '#lib/ui/title-status.ts';
 	import { densityLabels, loadDensity, loadPosterSize, posterLabels, saveDensity, savePosterSize, type Density, type PosterSize } from '#lib/ui/library-art.ts';
-	import { libraryGrid, libraryGridPath, createReloader, filters, kinds, matchesTitleQuery, ofKind, titleQuery, type Kind, readFilter, activeCount, filterCounts, loadColumns, loadSaved, loadSort, saveSort, passes, saveColumns, saveSaved, sortTitles, sortsFor, startDir, chosenColumns, columnsFor, defaultSort, type Column, type FilterContext, type FilterState, type LibKind, type SavedFilter, type SortDir, type SortKey, detailLabels, flipFrom, loadPosterDetail, savePosterDetail, loadPosterDates, savePosterDates, type PosterDetail, rememberLibraryKind, partsNow, codecLabel, resolutionLabel, type CopySearchPreview, type CopySearchResult, statusCount, bulkSearchBody, folderFor, type BulkRemove, type RelinkResult, collectionTmdb, loadMissing, type MissingParts, forLater } from '#lib/mediafiles/index.ts';
+	import { libraryGrid, libraryGridPath, createReloader, filters, matchesTitleQuery, ofKind, titleQuery, type Kind, readFilter, activeCount, filterCounts, loadColumns, loadSaved, saveSort, passes, saveColumns, saveSaved, sortTitles, sortsFor, startDir, chosenColumns, columnsFor, defaultSort, type Column, type FilterContext, type FilterState, type LibKind, type SavedFilter, type SortDir, type SortKey, detailLabels, loadPosterDetail, savePosterDetail, loadPosterDates, savePosterDates, type PosterDetail, rememberLibraryKind, partsNow, codecLabel, resolutionLabel, type CopySearchPreview, type CopySearchResult, statusCount, bulkSearchBody, folderFor, type BulkRemove, type RelinkResult, collectionTmdb, loadMissing, type MissingParts, forLater } from '#lib/mediafiles/index.ts';
 	import { episodeLabel, showProgress } from '#lib/shows/index.ts';
 	import { artistProgress, artistHref, UnmatchedMusicNote } from '#lib/music/index.ts';
 	import { DlFind, searchShortcut, dlTop } from '#lib/downloads/index.ts';
-	import type { MovieCollection, CollectionDetail } from '#lib/mediafiles/index.ts';
+	import type { MovieCollection } from '#lib/mediafiles/index.ts';
 	import { onMount, tick, untrack } from 'svelte';
 	import { page } from '$app/state';
 	import { beforeNavigate, goto } from '$app/navigation';
@@ -31,7 +31,7 @@
 	import type { TitleView } from '#lib/core/types.ts';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import { appLocale, t as tr } from '#lib/core/i18n/i18n.svelte.ts';
-	import { shelfEntries } from '#lib/mediafiles/index.ts';
+	import { shelfEntries, readKind, readLibrarySort, readLibraryView, readMissing, libraryAddress, glidePosters, readCollections, missingToAdd, eachTitle, bulkReport as report, refreshTitle, relinkReport } from '#lib/mediafiles/index.ts';
 	let titles = $state<TitleView[]>([]);
 	let loaded = $state(false);
 	let error = $state('');
@@ -49,25 +49,12 @@
 	function params() {
 		return (page.shallow?.url ?? page.url).searchParams;
 	}
-	function readKind(v: string | null): Kind {
-		return kinds.some(([k]) => k === v) ? (v as Kind) : 'all';
-	}
-	function readSort(p: Pick<URLSearchParams, 'get'>, k: Kind): { key: SortKey; dir: SortDir } {
-		// With no sort in the address, the sort picked last in this library is used.
-		const mine = p.get('sort') ? null : loadSort(session.s?.id, k);
-		const key = (p.get('sort') ?? mine?.key) as SortKey;
-		const d = defaultSort(k === 'all' ? 'all' : k);
-		const ok = sortsFor(k === 'all' ? 'all' : k).includes(key) ? key : d.key;
-		const dir = p.get('sort') ? p.get('dir') : mine?.dir;
-		return { key: ok, dir: dir === 'asc' || dir === 'desc' ? dir : ok === d.key ? d.dir : startDir(ok) };
-	}
+	const readSort = (p: Pick<URLSearchParams, 'get'>, k: Kind) => readLibrarySort(p, k, session.s?.id);
 	let kind = $state<Kind>(readKind(page.url.searchParams.get('kind')));
 	let filter = $state<FilterState>(readFilter(page.url.searchParams));
 	let sort = $state(readSort(page.url.searchParams, readKind(page.url.searchParams.get('kind'))));
 	let q = $state(page.url.searchParams.get('q')?.slice(0, 256) ?? '');
 	let groupSets = $state(page.url.searchParams.get('group') === 'series');
-	// Show missing (#1203): a collection's movies the Library lacks, under its heading; only = the headings and those movies.
-	const readMissing = (v: string | null): 'off' | 'on' | 'only' => (v === 'on' || v === 'only' ? v : 'off');
 	let missingMode = $state(readMissing(page.url.searchParams.get('missing')));
 	$effect(() => {
 		const p = params();
@@ -79,27 +66,7 @@
 		missingMode = readMissing(p.get('missing'));
 	});
 	function syncUrl() {
-		const url = new URL((page.shallow?.url ?? page.url).href);
-		const set = (k: string, v: string | null) => (v ? url.searchParams.set(k, v) : url.searchParams.delete(k));
-		set('kind', kind === 'all' ? null : kind);
-		set('show', filter.status === 'all' ? null : filter.status);
-		set('kept', filter.kept === 'any' ? null : filter.kept);
-		set('requester', filter.asker === 'anyone' ? null : filter.asker);
-		set('series', filter.series ? String(filter.series) : null);
-		set('folder', filter.folder ? String(filter.folder) : null);
-		set('codec', filter.codec || null);
-		set('resolution', filter.resolution ? String(filter.resolution) : null);
-		set('subs', filter.subs ? 'missing' : null);
-		set('watched', filter.watched ? 'anyone' : null);
-		set('copies', filter.copies ? '1' : null);
-		set('q', q || null);
-		const d = defaultSort(kind === 'all' ? 'all' : kind);
-		set('sort', sort.key === d.key ? null : sort.key);
-		set('dir', sort.dir === (sort.key === d.key ? d.dir : startDir(sort.key)) ? null : sort.dir);
-		set('group', groupSets ? 'series' : null);
-		set('missing', groupSets && missingMode !== 'off' ? missingMode : null);
-		url.searchParams.delete('layout');
-		void goto(url, { replace: true, shallow: true, reset: false });
+		void goto(libraryAddress(page.shallow?.url ?? page.url, { kind, filter, q, sort, groupSets, missingMode }), { replace: true, shallow: true, reset: false });
 	}
 	const libKind = $derived<LibKind>(kind === 'all' ? 'movie' : (kind as LibKind));
 	const query = $derived(titleQuery(q));
@@ -109,16 +76,7 @@
 	const kindLabel: Record<string, string> = { movie: 'Movie', show: 'Show', artist: 'Artist' };
 	const kindTitle = $derived(kind === 'movie' ? tr('mediafiles.kinds.movie') : kind === 'show' ? tr('mediafiles.kinds.show') : kind === 'artist' ? tr('mediafiles.kinds.artist') : tr('library.page.library'));
 
-	function readView(k: Kind, fromUrl = false): View {
-		const asked = fromUrl ? page.url.searchParams.get('layout') : null;
-		if (asked === 'rows') return 'rows';
-		if (asked === 'list' || asked === 'table' || asked === 'banners') return 'table';
-		if (asked === 'grid' || asked === 'posters') return 'posters';
-		if (asked === 'overview') return 'overview';
-		// The view picked last on this page, saved to the account so every device opens on it. Rows is the view everyone starts on; a view picked before that default was set is not carried over.
-		const v = savedViews.get(`library.view.${k}`);
-		return v === 'posters' || v === 'overview' || v === 'table' ? v : 'rows';
-	}
+	const readView = (k: Kind, fromUrl = false): View => readLibraryView(fromUrl ? page.url.searchParams.get('layout') : null, () => savedViews.get(`library.view.${k}`));
 	let view = $state<View>(untrack(() => readView(kind, true)));
 	let viewKind = untrack(() => kind);
 	$effect(() => {
@@ -165,21 +123,8 @@
 		saveDensity(myId, d);
 	}
 	let gridEl = $state<HTMLElement>();
-	/** Glide the posters on screen from where they were to where they land (size changes). */
-	async function glide(change: () => void) {
-		const items = gridEl && !reducedMotion() ? [...gridEl.children].filter((el): el is HTMLElement => el instanceof HTMLElement) : [];
-		const vh = window.innerHeight;
-		const before = new Map(items.map((el) => [el, el.getBoundingClientRect()] as const).filter(([, r]) => r.bottom > -200 && r.top < vh + 200));
-		change();
-		await tick();
-		for (const [el, a] of before) {
-			const b = el.getBoundingClientRect();
-			const from = flipFrom(a, b);
-			if (from) el.animate([{ transform: from, transformOrigin: '0 0' }, { transform: 'none', transformOrigin: '0 0' }], { duration: DUR.base, easing: EASE.out });
-		}
-	}
 	function setPosterSize(z: PosterSize) {
-		void glide(() => (posterSize = z));
+		void glidePosters(gridEl, () => (posterSize = z));
 		savePosterSize(myId, z);
 	}
 	function setPosterDetail(d: PosterDetail) {
@@ -214,16 +159,7 @@
 	async function loadSets() {
 		if (seriesLoaded || !moviesOn) return;
 		seriesLoaded = true;
-		await reading(waiting, 'sets', (async () => {
-			const list = (await api.get<{ collections: MovieCollection[] }>('/collections')).collections;
-			// The list carries each series' movie ids; older servers need one read per series.
-			const details = list.every((c) => c.title_ids) ? [] : await Promise.all(list.map((c) => api.get<CollectionDetail>(`/collections/${c.id}`).catch(() => null)));
-			const map = new Map<number, number>();
-			for (const c of list) for (const id of c.title_ids ?? []) map.set(id, c.id);
-			for (const d of details) for (const t of d?.titles ?? []) map.set(t.id, d!.id);
-			series = list;
-			seriesOfTitle = map;
-		})()).catch(() => (seriesLoaded = false));
+		await reading(waiting, 'sets', readCollections(api.get).then((r) => ((series = r.list), (seriesOfTitle = r.of)))).catch(() => (seriesLoaded = false));
 	}
 	$effect(() => {
 		if (mounted && (kind === 'movie' || kind === 'all')) void loadSets();
@@ -257,20 +193,7 @@
 	}
 	let flow: ReturnType<typeof QuickAsk> | undefined = $state();
 	// Every missing movie that can still be added or requested, once each, for Add all missing.
-	const allMissing = $derived.by(() => {
-		if (!grouped || missingMode === 'off' || !flow) return [] as ExploreCard[];
-		const seen = new Set<string>();
-		const out: ExploreCard[] = [];
-		for (const c of series) {
-			for (const p of missingByTmdb.get(collectionTmdb(c))?.parts ?? []) {
-				if (seen.has(p.tmdb_id)) continue;
-				seen.add(p.tmdb_id);
-				const card = flow.live(discoverCard(p, 'missing'));
-				if (!card.titleId && flow.action(card)) out.push(card);
-			}
-		}
-		return out;
-	});
+	const allMissing = $derived.by(() => (!grouped || missingMode === 'off' || !flow ? ([] as ExploreCard[]) : missingToAdd(series, missingByTmdb, flow)));
 
 	// Titles with subtitles still wanted (movies and TV shows), from the same list the subtitles search uses.
 	let subsTitles = $state<Set<number> | null>(null);
@@ -426,22 +349,6 @@
 	function pickAll() {
 		picked = allPicked ? new Set() : new Set(shown.map((t) => t.id));
 	}
-	async function eachTitle(ids: number[], run: (id: number) => Promise<unknown>): Promise<number> {
-		let failed = 0;
-		for (const id of ids) {
-			try {
-				await run(id);
-			} catch {
-				failed++;
-			}
-		}
-		return failed;
-	}
-	function report(action: string, failed: number, total: number, note?: string, vars: Record<string, string> = {}) {
-		const base = `library.report.${action}`;
-		if (failed) toasts.push(tr(`${base}.${total === 1 ? 'partOne' : 'partMany'}`, { ok: total - failed, total, ...vars }), 'info', { body: tr('library.report.failedBody', { n: failed }) });
-		else toasts.push(tr(`${base}.${total === 1 ? 'one' : 'many'}`, { n: total.toLocaleString(appLocale()), ...vars }), 'ok', note ? { body: note } : undefined);
-	}
 	async function setKeep(ids: number[], keep: boolean) {
 		busy = true;
 		const failed = await eachTitle(ids, (id) => api.put(`/titles/${id}`, { keep_up_to_date: keep }));
@@ -556,14 +463,6 @@
 			subsSearching = false;
 		}
 	}
-	async function refreshTitle(t: TitleView) {
-		try {
-			await api.post(`/titles/${t.id}/refresh`, {});
-			toasts.push(tr('library.page.refreshing', { name: t.name }), 'info');
-		} catch (e) {
-			toasts.push(tr('library.page.refreshFailed'), 'fail', { body: plainReason(message(e)).text });
-		}
-	}
 	// Missing list: one search for every missing title of this kind, after a confirm.
 	let missingDialog = $state<HTMLDialogElement | null>(null);
 	let searchingAll = $state(false);
@@ -619,13 +518,7 @@
 		if (ids.length) relinkDialog?.open(ids);
 	}
 	async function relinked(rs: RelinkResult[] | null) {
-		if (!rs) toasts.push(tr('mediafiles.bulk.relinkError'), 'info');
-		else {
-			const bad = rs.filter((r) => r.error);
-			const ok = rs.length - bad.length;
-			if (bad.length) toasts.push(tr('mediafiles.bulk.relinkDone', { n: ok.toLocaleString(appLocale()) }), 'info', { body: tr('mediafiles.bulk.relinkFailed', { names: bad.map((r) => `${r.name || '#' + r.title_id}: ${r.error}`).join('; ') }) });
-			else toasts.push(tr('mediafiles.bulk.relinkDone', { n: ok.toLocaleString(appLocale()) }), 'ok');
-		}
+		relinkReport(rs);
 		stopSelecting();
 		await load();
 	}
