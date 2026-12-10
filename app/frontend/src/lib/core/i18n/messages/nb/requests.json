@@ -570,6 +570,7 @@
 	"requests.page.moreFor": "Mer for {name}",
 	"requests.page.takeBack": "Trekk tilbake",
 	"requests.page.askedFor": "Ba om {what}",
+	"requests.board.folder": "Bibliotekmappe: {name}",
 	"requests.page.declineOne": "Avslå {name}?",
 	"requests.page.declineMany": "Avslå {n} forespørsler?",
 	"requests.page.undoFew": "Du kan angre dette i noen sekunder.",

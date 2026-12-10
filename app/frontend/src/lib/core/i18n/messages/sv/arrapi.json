@@ -89,6 +89,7 @@
 	"arrapi.aiApprove.askShow": "Begär serien {name}",
 	"arrapi.aiApprove.pluginTool": "Använd tilläggsverktyget {tool}",
 	"arrapi.aiApprove.via": "Från {client}",
+	"arrapi.aiApprove.folder": "Biblioteksmapp: {name}",
 	"arrapi.aiApprove.anApp": "en AI-app",
 	"arrapi.aiApprove.waits": "Väntar {min} min till",
 	"arrapi.aiApprove.approve": "Godkänn",

@@ -89,6 +89,7 @@
 	"arrapi.aiApprove.askShow": "Serie {name} anfragen",
 	"arrapi.aiApprove.pluginTool": "Plugin-Werkzeug {tool} verwenden",
 	"arrapi.aiApprove.via": "Von {client}",
+	"arrapi.aiApprove.folder": "Bibliotheksordner: {name}",
 	"arrapi.aiApprove.anApp": "einer KI-App",
 	"arrapi.aiApprove.waits": "Wartet noch {min} Min.",
 	"arrapi.aiApprove.approve": "Freigeben",

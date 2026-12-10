@@ -89,6 +89,7 @@
 	"arrapi.aiApprove.askShow": "Запросити серіал {name}",
 	"arrapi.aiApprove.pluginTool": "Використати інструмент плагіна {tool}",
 	"arrapi.aiApprove.via": "Від {client}",
+	"arrapi.aiApprove.folder": "Тека бібліотеки: {name}",
 	"arrapi.aiApprove.anApp": "застосунок ШІ",
 	"arrapi.aiApprove.waits": "Чекає ще {min} хв",
 	"arrapi.aiApprove.approve": "Схвалити",

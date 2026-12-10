@@ -89,6 +89,7 @@
 	"arrapi.aiApprove.askShow": "Zahtevaj serijo {name}",
 	"arrapi.aiApprove.pluginTool": "Uporabi orodje vtičnika {tool}",
 	"arrapi.aiApprove.via": "Od {client}",
+	"arrapi.aiApprove.folder": "Mapa knjižnice: {name}",
 	"arrapi.aiApprove.anApp": "aplikacija UI",
 	"arrapi.aiApprove.waits": "Čaka še {min} min",
 	"arrapi.aiApprove.approve": "Odobri",

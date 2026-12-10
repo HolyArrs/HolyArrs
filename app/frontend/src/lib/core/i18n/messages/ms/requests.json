@@ -570,6 +570,7 @@
 	"requests.page.moreFor": "Lagi untuk {name}",
 	"requests.page.takeBack": "Tarik balik",
 	"requests.page.askedFor": "Meminta {what}",
+	"requests.board.folder": "Folder pustaka: {name}",
 	"requests.page.declineOne": "Tolak {name}?",
 	"requests.page.declineMany": "Tolak {n} permintaan?",
 	"requests.page.undoFew": "Anda boleh membuat asal ini selama beberapa saat.",

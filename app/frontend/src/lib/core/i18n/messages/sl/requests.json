@@ -574,6 +574,7 @@
 	"requests.page.moreFor": "Več za {name}",
 	"requests.page.takeBack": "Prekliči zahtevo",
 	"requests.page.askedFor": "Zahtevano {what}",
+	"requests.board.folder": "Mapa knjižnice: {name}",
 	"requests.page.declineOne": "Zavrnem {name}?",
 	"requests.page.declineMany": "Zavrnem zahteve ({n})?",
 	"requests.page.undoFew": "To lahko razveljaviš še nekaj sekund.",

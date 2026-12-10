@@ -570,6 +570,7 @@
 	"requests.page.moreFor": "Daugiau: {name}",
 	"requests.page.takeBack": "Atsiimti",
 	"requests.page.askedFor": "Užsakyta: {what}",
+	"requests.board.folder": "Bibliotekos aplankas: {name}",
 	"requests.page.declineOne": "Atmesti: {name}?",
 	"requests.page.declineMany": "Atmesti užsakymus: {n}?",
 	"requests.page.undoFew": "Kelias sekundes tai galite atšaukti.",

@@ -574,6 +574,7 @@
 	"requests.page.moreFor": "Meer voor {name}",
 	"requests.page.takeBack": "Intrekken",
 	"requests.page.askedFor": "Aangevraagd: {what}",
+	"requests.board.folder": "Bibliotheekmap: {name}",
 	"requests.page.declineOne": "{name} weigeren?",
 	"requests.page.declineMany": "{n} aanvragen weigeren?",
 	"requests.page.undoFew": "Je kunt dit een paar seconden ongedaan maken.",

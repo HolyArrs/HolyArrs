@@ -89,6 +89,7 @@
 	"arrapi.aiApprove.askShow": "Затражи серију {name}",
 	"arrapi.aiApprove.pluginTool": "Користи алат додатка {tool}",
 	"arrapi.aiApprove.via": "Од {client}",
+	"arrapi.aiApprove.folder": "Фасцикла библиотеке: {name}",
 	"arrapi.aiApprove.anApp": "апликација вештачке интелигенције",
 	"arrapi.aiApprove.waits": "Чека још {min} мин",
 	"arrapi.aiApprove.approve": "Одобри",

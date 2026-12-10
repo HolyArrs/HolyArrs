@@ -115,6 +115,7 @@
       "people": [],
       "plain": "bool",
       "text": "string",
+      "without": [],
       "words": []
     },
     "titles": []

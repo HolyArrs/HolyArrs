@@ -570,6 +570,7 @@
 	"requests.page.moreFor": "Více pro {name}",
 	"requests.page.takeBack": "Vzít zpět",
 	"requests.page.askedFor": "Požádáno o {what}",
+	"requests.board.folder": "Složka knihovny: {name}",
 	"requests.page.declineOne": "Zamítnout {name}?",
 	"requests.page.declineMany": "Zamítnout žádosti: {n}?",
 	"requests.page.undoFew": "Několik sekund to můžete vrátit zpět.",

@@ -570,6 +570,7 @@
 	"requests.page.moreFor": "Lisää: {name}",
 	"requests.page.takeBack": "Peru pyyntö",
 	"requests.page.askedFor": "Pyydetty: {what}",
+	"requests.board.folder": "Kirjastokansio: {name}",
 	"requests.page.declineOne": "Hylätäänkö {name}?",
 	"requests.page.declineMany": "Hylätäänkö {n} pyyntöä?",
 	"requests.page.undoFew": "Voit perua tämän muutaman sekunnin ajan.",

@@ -570,6 +570,7 @@
 	"requests.page.moreFor": "עוד של {name}",
 	"requests.page.takeBack": "משיכת הבקשה",
 	"requests.page.askedFor": "ביקשת {what}",
+	"requests.board.folder": "תיקיית ספרייה: {name}",
 	"requests.page.declineOne": "לדחות את {name}?",
 	"requests.page.declineMany": "לדחות {n} בקשות?",
 	"requests.page.undoFew": "אפשר לבטל את זה למשך כמה שניות.",

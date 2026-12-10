@@ -570,6 +570,7 @@
 	"requests.page.moreFor": "Thêm cho {name}",
 	"requests.page.takeBack": "Rút lại",
 	"requests.page.askedFor": "Đã yêu cầu {what}",
+	"requests.board.folder": "Thư mục thư viện: {name}",
 	"requests.page.declineOne": "Từ chối {name}?",
 	"requests.page.declineMany": "Từ chối {n} yêu cầu?",
 	"requests.page.undoFew": "Bạn có thể hoàn tác trong vài giây.",

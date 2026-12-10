@@ -570,6 +570,7 @@
 	"requests.page.moreFor": "بیشتر برای {name}",
 	"requests.page.takeBack": "پس گرفتن",
 	"requests.page.askedFor": "درخواست {what}",
+	"requests.board.folder": "پوشه کتابخانه: {name}",
 	"requests.page.declineOne": "{name} رد شود؟",
 	"requests.page.declineMany": "{n} درخواست رد شوند؟",
 	"requests.page.undoFew": "چند ثانیه می‌توانی این را برگردانی.",

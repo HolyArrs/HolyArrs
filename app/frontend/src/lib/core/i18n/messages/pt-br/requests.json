@@ -574,6 +574,7 @@
 	"requests.page.moreFor": "Mais para {name}",
 	"requests.page.takeBack": "Retirar",
 	"requests.page.askedFor": "Pediu {what}",
+	"requests.board.folder": "Pasta da Biblioteca: {name}",
 	"requests.page.declineOne": "Recusar {name}?",
 	"requests.page.declineMany": "Recusar {n} pedidos?",
 	"requests.page.undoFew": "Você pode desfazer por alguns segundos.",

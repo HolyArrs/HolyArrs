@@ -570,6 +570,7 @@
 	"requests.page.moreFor": "Més per a {name}",
 	"requests.page.takeBack": "Retira",
 	"requests.page.askedFor": "Sol·licitat {what}",
+	"requests.board.folder": "Carpeta de la Biblioteca: {name}",
 	"requests.page.declineOne": "Descartar {name}?",
 	"requests.page.declineMany": "Descartar {n} sol·licituds?",
 	"requests.page.undoFew": "Ho pots desfer durant uns segons.",

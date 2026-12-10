@@ -570,6 +570,7 @@
 	"requests.page.moreFor": "Више за {name}",
 	"requests.page.takeBack": "Повуци",
 	"requests.page.askedFor": "Затражено: {what}",
+	"requests.board.folder": "Фасцикла библиотеке: {name}",
 	"requests.page.declineOne": "Одбити {name}?",
 	"requests.page.declineMany": "Одбити {n} захтева?",
 	"requests.page.undoFew": "Ово можеш да поништиш неколико секунди.",

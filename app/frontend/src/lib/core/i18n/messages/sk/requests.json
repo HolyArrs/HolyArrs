@@ -570,6 +570,7 @@
 	"requests.page.moreFor": "Viac pre {name}",
 	"requests.page.takeBack": "Stiahnuť",
 	"requests.page.askedFor": "Vyžiadané: {what}",
+	"requests.board.folder": "Priečinok Knižnice: {name}",
 	"requests.page.declineOne": "Zamietnuť {name}?",
 	"requests.page.declineMany": "Zamietnuť žiadosti ({n})?",
 	"requests.page.undoFew": "Toto môžete niekoľko sekúnd vrátiť.",

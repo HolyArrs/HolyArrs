@@ -258,9 +258,23 @@ func (h *AskHandlers) makeAsk(w http.ResponseWriter, r *http.Request) {
 		// 4k; GET /asks/limit lists the ones the person may use). Empty:
 		// the 4K line with four_k, else the person's first line.
 		Quality string `json:"quality"`
+		// LibraryFolderID chooses the Library folder of its kind the title
+		// lands in when approved (#992); people who manage the Library only.
+		LibraryFolderID int64 `json:"library_folder_id"`
 	}
 	if !webserver.Decode(w, r, &body, askHelp) {
 		return
+	}
+	if body.LibraryFolderID != 0 {
+		if who, ok := webserver.From(r.Context()); ok && !who.Has(webserver.PermManageLibrary) {
+			webserver.Fail(w, http.StatusForbidden, "choosing a Library folder needs the manage library permission; ask without library_folder_id")
+			return
+		}
+		if err := CheckAskFolder(r.Context(), h.Store.Read(), body.Kind, body.LibraryFolderID); err != nil {
+			webserver.Fail(w, http.StatusBadRequest, err.Error())
+			return
+		}
+		r = r.WithContext(WithAskFolder(r.Context(), body.LibraryFolderID))
 	}
 	if (len(body.Editions) > 0 && body.Kind != "artist") || ((body.FourK || body.Quality != "") && body.Kind == "artist") ||
 		(body.FourK && body.Quality != "" && body.Quality != QualityFourK) || len(body.Quality) > 40 {
@@ -346,7 +360,7 @@ func (h *AskHandlers) makeAsk(w http.ResponseWriter, r *http.Request) {
 	h.answerAsk(w, r, code, res.Ask.ID, map[string]any{"joined": res.Joined, "already": res.Already})
 }
 
-const askHelp = `send {"id": "tmdb:<number>"} for a movie, {"kind": "show", "id": "tmdb:<n>" (or tvdb:, tvmaze:, imdb:), "seasons": [1, 2]} for a show (no seasons: the whole show; "episodes": [{"season": 2, "episodes": [1, 2, 5]}] adds single episodes of other seasons; "future_only": true instead of seasons: the future seasons only), or {"kind": "artist", "id": "mbid:<MusicBrainz artist id>", "albums": ["<MusicBrainz album id>"], "editions": {"<album id>": "<release id>"}} for music (no albums: the whole artist; editions optional); any ask may add "follow": false to leave the title off your calendar; a movie or show ask may add "four_k": true to ask for a 4K copy`
+const askHelp = `send {"id": "tmdb:<number>"} for a movie, {"kind": "show", "id": "tmdb:<n>" (or tvdb:, tvmaze:, imdb:), "seasons": [1, 2]} for a show (no seasons: the whole show; "episodes": [{"season": 2, "episodes": [1, 2, 5]}] adds single episodes of other seasons; "future_only": true instead of seasons: the future seasons only), or {"kind": "artist", "id": "mbid:<MusicBrainz artist id>", "albums": ["<MusicBrainz album id>"], "editions": {"<album id>": "<release id>"}} for music (no albums: the whole artist; editions optional); any ask may add "follow": false to leave the title off your calendar; a movie or show ask may add "four_k": true to ask for a 4K copy; people who manage the Library may add "library_folder_id" (a Library folder of the title's kind) for where it lands when approved`
 
 func (h *AskHandlers) askLimit(w http.ResponseWriter, r *http.Request) {
 	l, err := h.Svc.LimitOf(r.Context(), h.Person(r))

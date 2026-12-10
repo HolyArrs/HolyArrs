@@ -89,6 +89,7 @@
 	"arrapi.aiApprove.askShow": "番組「{name}」をリクエスト",
 	"arrapi.aiApprove.pluginTool": "プラグインのツール {tool} を使う",
 	"arrapi.aiApprove.via": "{client} から",
+	"arrapi.aiApprove.folder": "ライブラリフォルダー：{name}",
 	"arrapi.aiApprove.anApp": "AI アプリ",
 	"arrapi.aiApprove.waits": "あと {min} 分待機",
 	"arrapi.aiApprove.approve": "承認",

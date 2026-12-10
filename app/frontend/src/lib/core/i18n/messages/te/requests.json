@@ -574,6 +574,7 @@
 	"requests.page.moreFor": "{name} కోసం మరిన్ని",
 	"requests.page.takeBack": "వెనక్కి తీసుకో",
 	"requests.page.askedFor": "అభ్యర్థించారు: {what}",
+	"requests.board.folder": "లైబ్రరీ ఫోల్డర్: {name}",
 	"requests.page.declineOne": "{name} తిరస్కరించాలా?",
 	"requests.page.declineMany": "{n} అభ్యర్థనలు తిరస్కరించాలా?",
 	"requests.page.undoFew": "కొన్ని సెకన్ల పాటు దీన్ని రద్దు చేయవచ్చు.",

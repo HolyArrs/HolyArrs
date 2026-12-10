@@ -89,6 +89,7 @@
 	"arrapi.aiApprove.askShow": "طلب المسلسل {name}",
 	"arrapi.aiApprove.pluginTool": "استخدام أداة الإضافة {tool}",
 	"arrapi.aiApprove.via": "من {client}",
+	"arrapi.aiApprove.folder": "مجلد المكتبة: {name}",
 	"arrapi.aiApprove.anApp": "تطبيق ذكاء اصطناعي",
 	"arrapi.aiApprove.waits": "ينتظر {min} دقيقة أخرى",
 	"arrapi.aiApprove.approve": "موافقة",

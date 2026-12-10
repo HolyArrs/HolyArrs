@@ -574,6 +574,7 @@
 	"requests.page.moreFor": "Więcej dla: {name}",
 	"requests.page.takeBack": "Wycofaj",
 	"requests.page.askedFor": "Poproszono o: {what}",
+	"requests.board.folder": "Folder biblioteki: {name}",
 	"requests.page.declineOne": "Odrzucić: {name}?",
 	"requests.page.declineMany": "Odrzucić prośby: {n}?",
 	"requests.page.undoFew": "Możesz to cofnąć przez kilka sekund.",

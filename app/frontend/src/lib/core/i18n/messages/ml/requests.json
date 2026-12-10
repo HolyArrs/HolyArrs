@@ -574,6 +574,7 @@
 	"requests.page.moreFor": "{name}-ന് കൂടുതൽ",
 	"requests.page.takeBack": "പിൻവലിക്കുക",
 	"requests.page.askedFor": "അഭ്യർത്ഥിച്ചത്: {what}",
+	"requests.board.folder": "ലൈബ്രറി ഫോൾഡർ: {name}",
 	"requests.page.declineOne": "{name} നിരസിക്കണോ?",
 	"requests.page.declineMany": "{n} അഭ്യർത്ഥനകൾ നിരസിക്കണോ?",
 	"requests.page.undoFew": "കുറച്ച് സെക്കൻഡുകൾക്കുള്ളിൽ ഇത് പഴയപടിയാക്കാം.",

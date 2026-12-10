@@ -570,6 +570,7 @@
 	"requests.page.moreFor": "Mai multe pentru {name}",
 	"requests.page.takeBack": "Retrage",
 	"requests.page.askedFor": "A cerut {what}",
+	"requests.board.folder": "Dosar al Bibliotecii: {name}",
 	"requests.page.declineOne": "Respingi {name}?",
 	"requests.page.declineMany": "Respingi {n} cereri?",
 	"requests.page.undoFew": "Poți anula asta câteva secunde.",
