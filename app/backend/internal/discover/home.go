@@ -577,7 +577,7 @@ func homeComingSoon(ctx context.Context, db *sql.DB, where string, args []any, n
 				FROM items i WHERE i.kind = 'episode' AND i.air_date >= ? AND i.air_date <= ?
 			UNION ALL SELECT md.id, md.d, NULL, NULL, NULL, NULL FROM (
 				SELECT id, cinema_date AS d FROM titles UNION ALL SELECT id, digital_date FROM titles UNION ALL SELECT id, physical_date FROM titles) md
-				WHERE md.d >= ? AND md.d <= ? AND NOT EXISTS (SELECT 1 FROM items mi JOIN slots ms ON ms.item_id = mi.id
+				WHERE md.d >= ? AND md.d <= ? AND NOT EXISTS (SELECT 1 FROM items mi CROSS JOIN slots ms ON ms.item_id = mi.id
 					WHERE mi.title_id = md.id AND ms.state IN ('in_library', 'better_wanted'))
 		) x JOIN titles t ON t.id = x.id WHERE `+where+`
 		GROUP BY t.id ORDER BY min(x.at), t.id LIMIT ?`, append(append([]any{from, until, day(from), until}, args...), homeCardsMax)...)
