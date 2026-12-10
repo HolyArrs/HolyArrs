@@ -718,6 +718,12 @@ func (s *Service) adoptAlbums(ctx context.Context, lf mediafiles.LibraryFolder, 
 			tracks = append(tracks, tr)
 		}
 		files, _ := mapTrackFiles(lf.Path, d.files, tracks, ns)
+		formats := make(map[string]string, len(files))
+		for _, f := range files {
+			if f.slot != 0 {
+				formats[f.Path] = adoptedFormat(filepath.Join(lf.Path, filepath.FromSlash(f.Path)), strings.ToLower(path.Ext(f.Path)))
+			}
+		}
 		adopted := 0
 		err = s.Store.Write(ctx, func(tx *sql.Tx) error {
 			for _, f := range files {
@@ -733,7 +739,7 @@ func (s *Service) adoptAlbums(ctx context.Context, lf mediafiles.LibraryFolder, 
 					continue
 				}
 				ext := strings.ToLower(path.Ext(f.Path))
-				release := d.name + " [" + adoptedFormat(filepath.Join(lf.Path, filepath.FromSlash(f.Path)), ext) + "]"
+				release := d.name + " [" + formats[f.Path] + "]"
 				file := &mediafiles.File{SlotIDs: []int64{f.slot}, VersionID: v.ID, RelativePath: f.Path, Size: f.Size, AddedAt: s.now(),
 					Quality: mediafiles.Quality{Source: strings.TrimPrefix(ext, ".")}, Languages: []string{}, MediaInfo: map[string]any{},
 					ReleaseName: &release, Origin: "adopted", PlacedBy: "none", Role: "main", State: "present"}

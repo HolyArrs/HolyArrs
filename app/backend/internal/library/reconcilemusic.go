@@ -92,6 +92,12 @@ func (s *Service) reconcileFoundTracksOf(ctx context.Context, lf mediafiles.Libr
 			}
 		}
 	}
+	formats := make(map[string]string, len(files))
+	for _, ff := range files {
+		if ff.SlotID != 0 {
+			formats[ff.Path] = adoptedFormat(ff.Path, strings.ToLower(path.Ext(ff.Path)))
+		}
+	}
 	linked, unmatched, newly := 0, 0, 0
 	targets := map[int64]mediafiles.Version{}
 	err = s.Store.Write(ctx, func(tx *sql.Tx) error {
@@ -144,7 +150,7 @@ func (s *Service) reconcileFoundTracksOf(ctx context.Context, lf mediafiles.Libr
 				continue
 			}
 			dir := path.Base(path.Dir(f.RelativePath))
-			release := dir + " [" + adoptedFormat(ff.Path, strings.ToLower(path.Ext(f.RelativePath))) + "]"
+			release := dir + " [" + formats[ff.Path] + "]"
 			if err := mediafiles.SetReleaseNameTx(ctx, tx, f.ID, release); err != nil {
 				return err
 			}
