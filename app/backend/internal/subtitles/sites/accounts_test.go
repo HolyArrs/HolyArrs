@@ -193,8 +193,8 @@ func TestSiteSaid(t *testing.T) {
 		`{"error":"  too   many\nrequests "}`:           "too many requests",
 		`{"status":403}`:                                "",
 		"<html><title>Denied</title></html>":            "",
-		"Forbidden\nmore lines":                        "Forbidden",
-		"\xff\xfe":                                    "",
+		"Forbidden\nmore lines":                         "Forbidden",
+		"\xff\xfe":                                      "",
 		"":                                              "",
 		long:                                            strings.Repeat("é", 100) + "…",
 	} {

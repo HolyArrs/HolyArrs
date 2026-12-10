@@ -160,7 +160,8 @@ func TestOpenSubtitles_TurnedAwayIsNotLoginRefused(t *testing.T) {
 		t.Fatalf("events %d", len(es))
 	}
 	d := es[0].Data
-	if d["reason"] != "refused" || fmt.Sprint(d["status"]) != "403" || d["said"] != "403 Forbidden: You cannot consume this service" {
+	if d["reason"] != "refused" || fmt.Sprint(d["status"]) != "403" || d["said"] != "403 Forbidden: You cannot consume this service" ||
+		d["message"] != "the site turned the call away for now (403 Forbidden)" {
 		t.Errorf("event data %v", d)
 	}
 	if strings.Contains(fmt.Sprint(d), mkKey) || strings.Contains(es[0].Summary, mkKey) {
@@ -186,6 +187,47 @@ func TestOpenSubtitles_TurnedAwayIsNotLoginRefused(t *testing.T) {
 	}
 	if st, _, _ := siteState(t, f, id); st != "enabled" {
 		t.Errorf("state %s", st)
+	}
+}
+
+// A site that never answers has no status or message of its own, so the
+// pause Event keeps HolyArrs's words for the failure, without the account
+// details.
+func TestOpenSubtitles_NoAnswerKeepsMessage(t *testing.T) {
+	f := newFix(t)
+	wishAll(t, f, Want{Language: "en"})
+	site := osLab()
+	srv := httptest.NewServer(site)
+	gone := srv.URL
+	srv.Close()
+	v, err := secrets.Open(context.Background(), f.st, make([]byte, secrets.KeySize))
+	if err != nil {
+		t.Fatal(err)
+	}
+	s := &Service{Store: f.st, Vault: v}
+	s.Enqueue = func(context.Context, string, *domain.Subject, map[string]any, string) error { return nil }
+	r, err := AddSite(context.Background(), f.st, v, SiteInput{Kind: "opensubtitles", URL: gone + "/api/v1", AllowLocalNetwork: true,
+		APIKey: mkKey, Username: mkUser, Password: mkPass, Limits: &SiteLimits{GapMS: 1, PerWindow: 1000, WindowSeconds: 3600}}, domain.System)
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, _ = s.Search(context.Background(), f.movieFile, SearchOptions{}, domain.System)
+	if st, reason, _ := siteState(t, f, r.ID); st != "paused" || reason != "down" {
+		t.Fatalf("%s %s", st, reason)
+	}
+	es := eventsOf(t, f.st, EventSitePaused)
+	if len(es) != 1 {
+		t.Fatalf("events %d", len(es))
+	}
+	d := es[0].Data
+	msg, _ := d["message"].(string)
+	if msg == "" || d["status"] != nil || d["said"] != nil {
+		t.Fatalf("event data %v", d)
+	}
+	for _, secret := range []string{mkKey, mkUser, mkPass, "/api/v1"} {
+		if strings.Contains(msg, secret) {
+			t.Errorf("message holds %q: %s", secret, msg)
+		}
 	}
 }
 

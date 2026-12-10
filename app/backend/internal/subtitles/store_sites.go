@@ -533,6 +533,13 @@ func (s *Service) pause(ctx context.Context, r SiteRow, cause error) {
 	if said.Valid {
 		data["said"] = said.String
 	}
+	// HolyArrs's own words for the failure are often the only clue when the
+	// site never answered, such as a timeout or a refused connection. A site
+	// error never holds the URL or the account details, so it is safe to keep.
+	var se *sites.Error
+	if errors.As(cause, &se) && se.Msg != "" {
+		data["message"] = se.Msg
+	}
 	s.event(ctx, &domain.Event{Kind: EventSitePaused, Summary: fmt.Sprintf("Paused Subtitle site %s until %s (%s)", r.Name, until.Format(time.RFC3339), kind),
 		Data: data})
 }
