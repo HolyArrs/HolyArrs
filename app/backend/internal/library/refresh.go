@@ -85,7 +85,10 @@ func (s *Service) RefreshTitle(ctx context.Context, titleID int64, by domain.Act
 	if err != nil {
 		return out, err
 	}
-	unlock := s.Store.LockFiles()
+	unlock, err := s.Store.LockFilesCtx(ctx)
+	if err != nil {
+		return out, err
+	}
 	defer unlock()
 	var opened, closed []int64
 	err = s.Store.Write(ctx, func(tx *sql.Tx) error {

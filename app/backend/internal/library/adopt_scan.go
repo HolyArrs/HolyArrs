@@ -180,8 +180,6 @@ type RescanResult struct {
 // leftover folder, a pool that lost a disk), is a warning, and none of its
 // Files becomes missing.
 func (s *Service) Rescan(ctx context.Context, by domain.Actor) (RescanResult, error) {
-	unlock := s.Store.LockFiles()
-	defer unlock()
 	var res RescanResult
 	backfillLeft := backfillPerRescan
 	db := s.Store.Read()
@@ -190,8 +188,14 @@ func (s *Service) Rescan(ctx context.Context, by domain.Actor) (RescanResult, er
 		return res, err
 	}
 	for _, lf := range lfs {
+		unlock, err := s.Store.LockFilesCtx(ctx)
+		if err != nil {
+			return res, err
+		}
 		res.Folders++
-		if err := s.rescanFolder(ctx, lf, 0, &res, &backfillLeft, by); err != nil {
+		err = s.rescanFolder(ctx, lf, 0, &res, &backfillLeft, by)
+		unlock()
+		if err != nil {
 			return res, err
 		}
 	}
