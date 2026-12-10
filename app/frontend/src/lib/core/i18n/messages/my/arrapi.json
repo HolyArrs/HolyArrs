@@ -57,6 +57,7 @@
 	"arrapi.keys.revoke": "ရုပ်သိမ်းရန်",
 	"arrapi.ai.title": "AI အက်ပ် ချိတ်ရန်",
 	"arrapi.ai.startAgain": "သင့် AI အက်ပ်မှ ပြန်စပါ။",
+	"arrapi.ai.linkGone": "ဤလင့်ခ် သက်တမ်းကုန်သွားပြီ သို့မဟုတ် မပြည့်စုံပါ။",
 	"arrapi.ai.loading": "ဖွင့်နေသည်…",
 	"arrapi.ai.connected": "{name} ချိတ်ဆက်ပြီး",
 	"arrapi.ai.connectedBody": "{name} သို့ ပြန်သွားပါ၊ ဤ tab ကို ပိတ်နိုင်သည်။ နောက်မှ ဖြုတ်လိုလျှင် ဆက်တင်များ, AI apps အောက်တွင် ၎င်း၏ key ကို ရုပ်သိမ်းပါ။",

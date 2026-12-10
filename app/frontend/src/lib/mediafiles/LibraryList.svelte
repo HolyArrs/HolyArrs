@@ -327,7 +327,7 @@
 			<LoadError hasData={false} message={plainReason(error).text} onretry={retryLoad} />
 		{:else if titles.length === 0 || (shown.length === 0 && !q && !filtersOn)}
 			{@const [firstAdd, ...moreAdds] = emptyAdds(kind, partOff)}
-			<EmptyState icon="library" title={tr('mediafiles.list.nothingYet')} action={firstAdd ? { label: addWords[firstAdd.kind], href: to(firstAdd.href), icon: 'search' } : undefined}>
+			<EmptyState icon="library" title={tr(kind === 'movie' ? 'mediafiles.list.noMovies' : kind === 'show' ? 'mediafiles.list.noShows' : kind === 'artist' ? 'mediafiles.list.noMusic' : 'mediafiles.list.nothingYet')} text={session.can('settings') ? tr('mediafiles.list.emptyHint') : undefined} action={firstAdd ? { label: addWords[firstAdd.kind], href: to(firstAdd.href), icon: 'search' } : undefined}>
 				{#each moreAdds as a (a.kind)}<Button href={to(a.href)}>{addWords[a.kind]}</Button>{/each}
 				{#if session.can('settings')}<Button href={to('/settings/library-folders')}>{tr('mediafiles.list.folders')}</Button>{/if}
 			</EmptyState>
@@ -580,7 +580,8 @@
 	.lp { position: relative; display: block; width: 32px; margin-inline-start: 10px; border-radius: 5px; overflow: hidden; box-shadow: 0 0 0 1px var(--line); }
 	.lp.round { border-radius: 50%; }
 	.lpick { display: block; margin: 0 auto; }
-	.lt { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+	/* A long title wraps and its year drops under it, instead of floating in a column of its own. */
+	.lt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; min-width: 0; }
 	.lt a { min-width: 0; color: var(--text); font: 600 14px/1.25 var(--font-ui); text-decoration: none; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
 	.lt small { flex: none; color: var(--text-muted); font: 500 12.5px/1 var(--font-ui); }
 	.ls { display: inline-flex; align-items: center; gap: 7px; min-width: 0; color: var(--text); font: var(--t-callout); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

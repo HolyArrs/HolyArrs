@@ -57,6 +57,7 @@
 	"arrapi.keys.revoke": "ដកហូត",
 	"arrapi.ai.title": "ភ្ជាប់កម្មវិធី AI",
 	"arrapi.ai.startAgain": "ចាប់ផ្ដើមម្ដងទៀតពីកម្មវិធី AI របស់អ្នក។",
+	"arrapi.ai.linkGone": "តំណនេះផុតកំណត់ ឬមិនពេញលេញ។",
 	"arrapi.ai.loading": "កំពុងផ្ទុក…",
 	"arrapi.ai.connected": "{name} បានភ្ជាប់",
 	"arrapi.ai.connectedBody": "ត្រឡប់ទៅ {name}; អ្នកអាចបិទផ្ទាំងនេះបាន។ ដើម្បីផ្ដាច់នៅពេលក្រោយ សូមដកហូត key របស់វានៅក្រោម ការកំណត់ កម្មវិធី AI។",

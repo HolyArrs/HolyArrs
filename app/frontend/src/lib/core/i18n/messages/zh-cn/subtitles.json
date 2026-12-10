@@ -70,7 +70,7 @@
 	"subtitles.panel.noSite": "没有字幕站（请在“设置 > 字幕”中添加）",
 	"subtitles.panel.noWished": "这个文件没有设定想要的语言。请先在上面设置。",
 	"subtitles.panel.noneMissing": "没有缺失。每一集都有自己的字幕。",
-	"subtitles.panel.noneYet": "还没有字幕。",
+	"subtitles.panel.noneYet": "还没有字幕",
 	"subtitles.panel.nothingFound": "没有找到这种语言的字幕。",
 	"subtitles.panel.offsetLine": "{words}。前后最多 10 分钟。",
 	"subtitles.panel.oldInHolding": "旧文件在暂存文件夹中",

@@ -222,7 +222,15 @@
 		if (focusedOnce || session.s.state === 'unknown' || !panelEl || (editAcct && !editReady)) return;
 		if (focusFirstField(panelEl)) focusedOnce = true;
 	});
+	// The session ended while the app was open: say so once, in the sign-in box.
+	let wasOut = $state(false);
 	onMount(() => {
+		try {
+			wasOut = sessionStorage.getItem('holyarrs-signed-out') === '1';
+			sessionStorage.removeItem('holyarrs-signed-out');
+		} catch {
+			wasOut = false;
+		}
 		if (fromSetup && page.url.searchParams.get('out') === '1')
 			void session.logout().then(() => {
 				outDone = true;
@@ -458,6 +466,7 @@
 					{:else if acctView !== 'none'}
 						<!-- One person: their face and name lead; the heading stays for screen readers. -->
 						<h1 class="title" class:sr-only={acctView === 'person'}>{acctView === 'list' ? t('accounts.login.who') : t('accounts.signin.signIn')}</h1>
+						{#if wasOut && mode === 'login'}<p class="lead" role="status">{t('accounts.login.signedOutNote')}</p>{/if}
 						{#if acctView === 'list'}
 							<SigninRecent {shown} {editing} {wayName} {dropPerson} {openPerson} {another} />
 							<!-- Single sign-on sent the browser back here (?sso=failed or elsewhere): say so on the list too. -->
@@ -470,6 +479,7 @@
 						{#if formOn}<SigninHelp {calm} onforgot={openForgot} />{/if}
 					{:else}
 						<h1 class="title">{mode === 'setup' ? (setup.setupWay === 'choose' ? t('welcome.pickServer') : setup.setupWay === 'password' ? t('welcome.account.title') : t('accounts.signin.signInWith', { way: setup.setupName(setup.setupWay) })) : mode === 'code' ? t('accounts.login.twoStep') : via === 'jellyfin' || via === 'emby' || via === 'silo' ? t('accounts.signin.signInWith', { way: wayWord[via] }) : setupSignin ? t('welcome.account.title') : t('accounts.signin.signIn')}</h1>
+						{#if wasOut && mode === 'login'}<p class="lead" role="status">{t('accounts.login.signedOutNote')}</p>{/if}
 						{#if mode === 'setup'}
 							<p class="lead">{setup.setupWay === 'choose' ? t('welcome.pickServerLead') : setup.setupWay === 'plex' ? t('welcome.plexLead') : setup.setupServer ? t('accounts.login.useAdmin', { way: wayWord[setup.setupServer] }) : t('welcome.account.lead')}</p>
 							{#if session.s.configUnmapped}

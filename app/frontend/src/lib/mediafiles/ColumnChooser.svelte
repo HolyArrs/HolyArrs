@@ -47,7 +47,7 @@
 						ondrop={(e) => { e.preventDefault(); drop(i); }}
 						ondragend={() => (dragFrom = dragOver = null)}
 					>
-						<label><input type="checkbox" checked={c.on} onchange={() => toggle(i)} /> <span class="lab"><span>{c.label}</span>{#if c.on && cut.includes(c.id)}<small class="cut">{t('mediafiles.columns.hiddenAtWidth')}</small>{/if}</span></label>
+						<label><input type="checkbox" aria-label={c.label} checked={c.on} onchange={() => toggle(i)} /> <span class="lab"><span>{c.label}</span>{#if c.on && cut.includes(c.id)}<small class="cut">{t('mediafiles.columns.hiddenAtWidth')}</small>{/if}</span></label>
 						<button type="button" class="grip" aria-label={t('mediafiles.columns.move', { label: c.label })} onkeydown={(e) => handleKey(e, i)}><Icon name="menu" size={15} /></button>
 					</li>
 				{/each}

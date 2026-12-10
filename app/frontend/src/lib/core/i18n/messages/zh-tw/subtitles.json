@@ -70,7 +70,7 @@
 	"subtitles.panel.noSite": "沒有字幕站（請在「設定 > 字幕」中新增）",
 	"subtitles.panel.noWished": "這個檔案沒有設定想要的語言。請先在上面設定。",
 	"subtitles.panel.noneMissing": "沒有缺少。每一集都有自己的字幕。",
-	"subtitles.panel.noneYet": "還沒有字幕。",
+	"subtitles.panel.noneYet": "還沒有字幕",
 	"subtitles.panel.nothingFound": "沒有找到這種語言的字幕。",
 	"subtitles.panel.offsetLine": "{words}。前後最多 10 分鐘。",
 	"subtitles.panel.oldInHolding": "舊檔案在暫存資料夾中",

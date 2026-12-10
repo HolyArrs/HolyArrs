@@ -57,6 +57,7 @@
 	"arrapi.keys.revoke": "Atšaukti",
 	"arrapi.ai.title": "Prijungti DI programą",
 	"arrapi.ai.startAgain": "Pradėkite iš naujo savo DI programoje.",
+	"arrapi.ai.linkGone": "Ši nuoroda nebegalioja arba yra neišsami.",
 	"arrapi.ai.loading": "Įkeliama…",
 	"arrapi.ai.connected": "{name} prijungta",
 	"arrapi.ai.connectedBody": "Grįžkite į {name}; šį skirtuką galite uždaryti. Norėdami vėliau atjungti, atšaukite jos raktą skiltyje Nustatymai, DI programos.",

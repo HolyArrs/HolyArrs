@@ -274,7 +274,7 @@
 			: k === 'have' && o.show ? [t('discover.titleLibrary.fullSeasons', { n: o.show.seasons.filter((x) => x.number > 0 && x.episodes && x.in_library >= x.episodes).length }), o.size_bytes ? bytes(o.size_bytes) : ''].filter(Boolean).join(' · ')
 			: k === 'have' ? [ownBadges.join(' · '), main?.Size ? bytes(main.Size) : '', o.added_at ? t('discover.titleLibrary.addedAgo', { when: ago(o.added_at) }) : ''].filter(Boolean).join(' · ')
 			: k === 'downloading' ? t('discover.titleLibrary.onItsWay')
-			: k === 'failed' ? t('discover.titleLibrary.lastTryFailed')
+			: k === 'failed' ? (ownState.reason ?? t('discover.titleLibrary.lastTryFailed'))
 			: o.keep_up_to_date ? t('discover.titleLibrary.downloadsWhenGood') : t('discover.titleLibrary.notKeptNothing');
 		const action = !manage ? null : k === 'failed' ? { label: t('discover.titleLibrary.tryAgain'), icon: 'refresh' as const } : k === 'missing' ? { label: t('discover.titleLibrary.searchNow'), icon: 'search' as const } : null;
 		return { kind: k, title: k === 'have' ? (o.show || leftThere ? ownState.label : t('discover.titleLibrary.inYourLibrary')) : ownState.label, sub, pct, action };
@@ -416,7 +416,7 @@
 								{#if manage}<button type="button" class="lib-keep" class:on={seasonLook(se) === 'on'} class:part={seasonLook(se) === 'part'} aria-pressed={seasonLook(se) === 'on' ? 'true' : seasonLook(se) === 'part' ? 'mixed' : 'false'} title={seasonLook(se) === 'on' ? t('discover.titleLibrary.keptUpToDate') : seasonLook(se) === 'part' ? t('mediafiles.keep.part') : t('discover.titleLibrary.notKeptUpToDate')} aria-label={t('discover.titleLibrary.keepSeasonUpTo', { number: se.number })} disabled={busyAction === `k${se.number}`} onclick={() => keepSeason(o.id, se.number, seasonLook(se) !== 'on')}><Icon name={seasonLook(se) === 'part' ? 'dash' : 'check'} size={13} /></button>{/if}
 								<button type="button" class="lib-sr-main" aria-expanded={isOpen} onclick={() => sl.toggle(o.id, se.number)}>
 									<b>{se.number === 0 ? t('discover.titleLibrary.specials') : t('discover.titleLibrary.seasonN', { n: se.number })}</b>
-									<span class="lib-count" class:full class:part={!full && se.in_library > 0} class:none={!se.in_library && se.missing > 0}>{se.in_library} / {se.episodes}</span>
+									<span class="lib-count" class:full class:part={!full && se.in_library > 0} class:none={!se.in_library && se.missing > 0 && se.aired > 0}>{se.in_library} / {se.episodes}</span>
 									{#if se.downloading}<span class="lib-sr-note dl">{t('discover.titleLibrary.downloading', { downloading: se.downloading })}</span>{/if}
 									{#if se.failed}<span class="lib-sr-note fail">{t('discover.titleLibrary.failed', { failed: se.failed })}</span>{/if}
 									{#if se.next_air_date}<span class="lib-sr-note">{t('discover.titleLibrary.next', { v: airWords(se.next_air_day, se.next_air_date) })}</span>{/if}
@@ -427,6 +427,7 @@
 										<button type="button" class="lib-ico" title={t('discover.titleLibrary.getTheMissingEpisodes')} aria-label={t('discover.titleLibrary.getTheMissingEpisodes2', { number: se.number })} disabled={!se.missing || busyAction === `s${se.number}`} onclick={() => epSearch({ season: se.number }, `s${se.number}`, t('discover.titleOwned.searchingFor', { name: o.name }), { body: t('discover.titleLibrary.seasonN', { n: se.number }), season: se.number })}><Icon name="search" size={15} /></button>
 										<button type="button" class="lib-ico" title={t('discover.titleLibrary.chooseAReleaseFor')} aria-label={t('discover.titleLibrary.chooseAReleaseFor2', { number: se.number })} onclick={() => own.openPick({ label: se.number === 0 ? t('discover.titleLibrary.specials') : t('discover.titleLibrary.seasonN', { n: se.number }), query: `season=${se.number}`, body: { season: se.number } })}><Icon name="grid" size={15} /></button>
 										<button type="button" class="lib-ico" title={t('discover.titleLibrary.seasonTools')} aria-label={t('discover.titleLibrary.seasonTools2', { number: se.number })} onclick={() => openTools(o.id, se.number)}><Icon name="more" size={15} /></button>
+										<span class="lib-sr-more"><Menu label={t('discover.titleLibrary.seasonTools2', { number: se.number })} variant="icon" icon="more" align="end" width={240} items={[{ label: t('discover.titleLibrary.getTheMissingEpisodes'), icon: 'search', disabled: !se.missing || busyAction === `s${se.number}`, onselect: () => epSearch({ season: se.number }, `s${se.number}`, t('discover.titleOwned.searchingFor', { name: o.name }), { body: t('discover.titleLibrary.seasonN', { n: se.number }), season: se.number }) }, { label: t('discover.titleLibrary.chooseAReleaseFor'), icon: 'grid', onselect: () => own.openPick({ label: se.number === 0 ? t('discover.titleLibrary.specials') : t('discover.titleLibrary.seasonN', { n: se.number }), query: `season=${se.number}`, body: { season: se.number } }) }, { label: t('discover.titleLibrary.seasonTools'), icon: 'more', onselect: () => openTools(o.id, se.number) }]} /></span>
 									</span>
 								{/if}
 							</div>
@@ -664,6 +665,14 @@
 	.lib-chev { margin-left: auto; display: grid; color: var(--text-muted); transition: transform var(--dur-fast) var(--ease-out); }
 	.lib-sr.open .lib-chev { transform: rotate(180deg); }
 	.lib-sr-acts, .lib-ep-acts { display: flex; gap: 2px; }
+	/* Phones: tick box and one ⋯ (search and choose live inside it), both 36px+, so a thumb can't hit the wrong icon. */
+	.lib-sr-more { display: none; }
+	@media (max-width: 639px) {
+		.lib-sr-acts > .lib-ico { display: none; }
+		.lib-sr-more { display: inline-flex; }
+		.lib-sr-more :global(.trigger) { min-width: 36px; min-height: 36px; }
+		.lib-sr-head > .lib-keep { width: 28px; height: 28px; margin: 4px; }
+	}
 	.lib-ico { display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 99px; background: none; color: var(--text-muted); cursor: pointer; }
 	.lib-ico:hover:not(:disabled) { background: color-mix(in srgb, var(--text) 9%, transparent); color: var(--text); }
 	.lib-ico:disabled { opacity: .3; cursor: default; }

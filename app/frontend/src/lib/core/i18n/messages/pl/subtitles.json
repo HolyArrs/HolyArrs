@@ -70,7 +70,7 @@
 	"subtitles.panel.noSite": "brak serwisu z napisami (dodaj go w Ustawienia > Napisy)",
 	"subtitles.panel.noWished": "Dla tego pliku nie wybrano żadnych języków. Najpierw ustaw jakieś powyżej.",
 	"subtitles.panel.noneMissing": "Niczego nie brakuje. Każdy odcinek ma własne Napisy.",
-	"subtitles.panel.noneYet": "Brak jeszcze napisów.",
+	"subtitles.panel.noneYet": "Brak jeszcze napisów",
 	"subtitles.panel.nothingFound": "Nic nie znaleziono dla tego języka.",
 	"subtitles.panel.offsetLine": "{words}. Najwyżej 10 minut w każdą stronę.",
 	"subtitles.panel.oldInHolding": "Stary plik w folderze przechowywania",

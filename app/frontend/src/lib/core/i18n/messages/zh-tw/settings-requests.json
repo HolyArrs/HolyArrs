@@ -35,7 +35,7 @@
 	"settings.requests.plexFriends": "包含 Plex 朋友",
 	"settings.requests.plexFriendsHint": "你從 Plex 匯入的朋友。他們的想看清單透過你的 Plex 連結讀取，每位朋友的限制仍然適用。",
 	"settings.requests.plexFriendsNoLink": "請先在「設定」›「登入」中連結 Plex。",
-	"settings.requests.plexFriendsNone": "還沒有從 Plex 匯入任何人。",
+	"settings.requests.plexFriendsNone": "還沒有從 Plex 匯入任何人",
 	"settings.requests.plexFriendsRead": "想看清單上次檢查：{when}",
 	"settings.requests.plexFriendsNotYet": "尚未檢查想看清單",
 	"settings.requests.plexFriendsAsked": "請求：{n}",

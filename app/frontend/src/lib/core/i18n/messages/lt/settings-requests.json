@@ -35,7 +35,7 @@
 	"settings.requests.plexFriends": "Įtraukti Plex draugus",
 	"settings.requests.plexFriendsHint": "Draugai, kuriuos importavote iš Plex. Jų stebėjimo sąrašai skaitomi per jūsų Plex nuorodą, ir taikomi kiekvieno draugo Limitai.",
 	"settings.requests.plexFriendsNoLink": "Pirmiausia susiekite Plex Nustatymai › Prisijungimas.",
-	"settings.requests.plexFriendsNone": "Iš Plex dar niekas neimportuotas.",
+	"settings.requests.plexFriendsNone": "Iš Plex dar niekas neimportuotas",
 	"settings.requests.plexFriendsRead": "Stebėjimo sąrašas patikrintas {when}",
 	"settings.requests.plexFriendsNotYet": "Stebėjimo sąrašas dar nepatikrintas",
 	"settings.requests.plexFriendsAsked": "Užsakymai: {n}",

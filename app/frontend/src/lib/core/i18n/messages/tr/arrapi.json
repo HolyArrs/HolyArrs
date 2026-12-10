@@ -57,6 +57,7 @@
 	"arrapi.keys.revoke": "İptal et",
 	"arrapi.ai.title": "Yapay zekâ uygulaması bağla",
 	"arrapi.ai.startAgain": "Yapay zekâ uygulamandan baştan başla.",
+	"arrapi.ai.linkGone": "Bu bağlantının süresi dolmuş veya bağlantı eksik.",
 	"arrapi.ai.loading": "Yükleniyor…",
 	"arrapi.ai.connected": "{name} bağlandı",
 	"arrapi.ai.connectedBody": "{name} uygulamasına dön; bu sekmeyi kapatabilirsin. Bağlantıyı sonra kesmek için Ayarlar, Yapay zekâ uygulamaları altında anahtarını iptal et.",

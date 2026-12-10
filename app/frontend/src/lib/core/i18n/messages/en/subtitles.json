@@ -70,7 +70,7 @@
 	"subtitles.panel.noSite": "no Subtitle site (add one in Settings > Subtitles)",
 	"subtitles.panel.noWished": "No languages are wished for this file. Set some above first.",
 	"subtitles.panel.noneMissing": "None missing. Each episode has its own Subtitles.",
-	"subtitles.panel.noneYet": "No subtitles yet.",
+	"subtitles.panel.noneYet": "No subtitles yet",
 	"subtitles.panel.nothingFound": "Nothing found for this language.",
 	"subtitles.panel.offsetLine": "{words}. At most 10 minutes either way.",
 	"subtitles.panel.oldInHolding": "Old file in the holding folder",
