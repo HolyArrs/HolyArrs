@@ -170,6 +170,14 @@ func RoutedPaths(ctx context.Context, db database.Lister, paths, tags []string) 
 	return out
 }
 
+// MayMove says HolyArrs may change a Downloader's files. main sets it to
+// the importer's own rule; the default is the Downloader's own setting.
+var MayMove = func(d domain.Downloader) bool { return d.Writable }
+
+// movesFiles says imports from d move the files instead of linking them,
+// as the importer decides: a Usenet Downloader HolyArrs may change.
+func movesFiles(d domain.Downloader) bool { return d.Protocol == "usenet" && MayMove(d) }
+
 // LinkPaths is RoutedPaths for the Library folder at path, with one more
 // step: when one Downloader saves into several folders (often one per kind
 // of title, each on its own disk), the Library folder only needs hardlinks
@@ -188,13 +196,14 @@ func LinkPaths(ctx context.Context, db database.Lister, path string, paths, tags
 	for _, p := range paths {
 		in[p] = true
 	}
-	// Usenet files are moved, never hardlinked (nothing seeds them), so a
-	// folder only Usenet Downloaders save into does not need hardlinks, as
-	// in Sonarr and Radarr (#1906).
+	// Usenet files are moved, not hardlinked (nothing seeds them), so a
+	// folder only such Downloaders save into does not need hardlinks, as in
+	// Sonarr and Radarr (#1906). A read-only one keeps its files, so its
+	// imports still link and its folders still count.
 	usenet, linked := map[string]bool{}, map[string]bool{}
 	for _, d := range dls {
 		for _, m := range d.PathMap {
-			if d.Protocol == "usenet" {
+			if movesFiles(d) {
 				usenet[m.Ours] = true
 			} else {
 				linked[m.Ours] = true
@@ -208,7 +217,7 @@ func LinkPaths(ctx context.Context, db database.Lister, path string, paths, tags
 		}
 	}
 	for _, d := range dls {
-		if d.Protocol == "usenet" {
+		if movesFiles(d) {
 			continue
 		}
 		var own []string

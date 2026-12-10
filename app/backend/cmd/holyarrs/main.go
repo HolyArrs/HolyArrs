@@ -353,6 +353,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	// Finished Usenet files move into the Library unless HolyArrs may not
 	// change that Downloader.
 	im.MayMove = func(d domain.Downloader) bool { return !downloads.ReadOnlyFor(d) }
+	library.MayMove = im.MayMove
 	// A failed Download: search its Slot for the next Release (a failed
 	// season pack: one season search for its episodes).
 	dm.OnFailed = func(ctx context.Context, slotID int64) {

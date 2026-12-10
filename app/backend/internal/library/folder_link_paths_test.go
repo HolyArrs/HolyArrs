@@ -99,42 +99,53 @@ func startsGone(rel string) bool { return len(rel) >= 5 && rel[:5] == "gone/" }
 
 // A folder only a Usenet Downloader saves into needs no hardlinks: Usenet
 // files are moved, so it must not mark the Library folder as copying
-// (#1906). A folder a torrent Downloader also uses still counts.
+// (#1906). It still counts when a torrent Downloader also uses it, or when
+// the Usenet Downloader is read-only (its files stay, so imports link).
 func TestLinkPathsSkipsUsenet(t *testing.T) {
-	for _, shared := range []bool{false, true} {
-		s := open(t)
-		ctx := context.Background()
-		root := t.TempDir()
-		lib := filepath.Join(root, "data", "media", "movies")
-		dl := filepath.Join(root, "data", "downloads")
-		other := filepath.Join(root, "gone", "usenet")
-		for _, p := range []string{lib, dl} {
-			if err := os.MkdirAll(p, 0o755); err != nil {
+	cases := []struct {
+		name             string
+		shared, readOnly bool
+		want             string
+	}{
+		{"usenet only", false, false, "ok"},
+		{"shared with a torrent Downloader", true, false, "no_hardlink"},
+		{"read-only usenet keeps its files", false, true, "no_hardlink"},
+	}
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			s := open(t)
+			ctx := context.Background()
+			root := t.TempDir()
+			lib := filepath.Join(root, "data", "media", "movies")
+			dl := filepath.Join(root, "data", "downloads")
+			other := filepath.Join(root, "gone", "usenet")
+			for _, p := range []string{lib, dl} {
+				if err := os.MkdirAll(p, 0o755); err != nil {
+					t.Fatal(err)
+				}
+			}
+			addMappedDownloader(t, s, "qbit", []string{dl})
+			if c.shared {
+				addMappedDownloader(t, s, "qbit2", []string{other})
+			}
+			addMappedDownloader(t, s, "nzbget", []string{other})
+			writable := 1
+			if c.readOnly {
+				writable = 0
+			}
+			if err := s.Write(ctx, func(tx *sql.Tx) error {
+				_, err := tx.Exec(`UPDATE downloaders SET protocol = 'usenet', writable = ? WHERE name = 'nzbget'`, writable)
+				return err
+			}); err != nil {
 				t.Fatal(err)
 			}
-		}
-		addMappedDownloader(t, s, "qbit", []string{dl})
-		nzb := []string{other}
-		if shared {
-			addMappedDownloader(t, s, "qbit2", []string{other})
-		}
-		addMappedDownloader(t, s, "nzbget", nzb)
-		if err := s.Write(ctx, func(tx *sql.Tx) error {
-			_, err := tx.Exec(`UPDATE downloaders SET protocol = 'usenet' WHERE name = 'nzbget'`)
-			return err
-		}); err != nil {
-			t.Fatal(err)
-		}
-		all, err := DownloadPaths(ctx, s.Read())
-		if err != nil {
-			t.Fatal(err)
-		}
-		want := "ok"
-		if shared {
-			want = "no_hardlink"
-		}
-		if got := CheckFolder(lib, LinkPaths(ctx, s.Read(), lib, all, nil)); got.State != want {
-			t.Fatalf("shared=%v: state %q (%s), want %q", shared, got.State, got.Reason, want)
-		}
+			all, err := DownloadPaths(ctx, s.Read())
+			if err != nil {
+				t.Fatal(err)
+			}
+			if got := CheckFolder(lib, LinkPaths(ctx, s.Read(), lib, all, nil)); got.State != c.want {
+				t.Fatalf("state %q (%s), want %q", got.State, got.Reason, c.want)
+			}
+		})
 	}
 }
