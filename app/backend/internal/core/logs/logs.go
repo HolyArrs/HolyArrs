@@ -84,6 +84,11 @@ var (
 	longTok = regexp.MustCompile(`\b[A-Za-z0-9_-]{32,}\b`)
 	// a hex checksum (sha1 or sha256)
 	shaHex = regexp.MustCompile(`^(?:[0-9a-fA-F]{40}|[0-9a-fA-F]{64})$`)
+	// the checksum's name as a whole word just before it ("sha256 ", "sha256: ",
+	// "(sha256 "); never "sha256=", the form signatures use
+	shaLabel = regexp.MustCompile(`(?i)(?:^|[^A-Za-z0-9_-])(?:sha-?256|sha1|checksum):? +$`)
+	// the store's pre-update backup name, up to its milliseconds
+	backupName = regexp.MustCompile(`^[a-z]{1,16}-pre-update-\d{4}-to-\d{4}-\d{8}T\d{6}$`)
 	// an owner reset code (accounts.newResetCode): six groups of four from
 	// its look-alike-free alphabet. It belongs on the program's output and in
 	// its 0600 file only, never in the stored log an admin can read, so it is
@@ -667,14 +672,7 @@ func redactPatterns(s string) string {
 // one just before it ("sha256 <hex>", #1783), or a backup file name from
 // the store's pre-update backup.
 func publicTok(before, m string) bool {
-	if strings.Contains(m, "-pre-update-") {
-		return true
-	}
-	if !shaHex.MatchString(m) {
-		return false
-	}
-	before = strings.ToLower(strings.TrimRight(before, " :=("))
-	return strings.HasSuffix(before, "sha256") || strings.HasSuffix(before, "sha-256") || strings.HasSuffix(before, "sha1") || strings.HasSuffix(before, "checksum")
+	return backupName.MatchString(m) || shaHex.MatchString(m) && shaLabel.MatchString(before)
 }
 
 func rank(level string) int {
