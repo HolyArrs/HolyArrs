@@ -70,7 +70,7 @@
 	"subtitles.panel.noSite": "aucun site de sous-titres (ajoutez-en un dans Réglages > Sous-titres)",
 	"subtitles.panel.noWished": "Aucune langue n'est souhaitée pour ce fichier. Définissez-en d'abord ci-dessus.",
 	"subtitles.panel.noneMissing": "Aucun manquant. Chaque épisode a ses propres sous-titres.",
-	"subtitles.panel.noneYet": "Aucun sous-titre pour l'instant.",
+	"subtitles.panel.noneYet": "Aucun sous-titre pour l'instant",
 	"subtitles.panel.nothingFound": "Rien trouvé pour cette langue.",
 	"subtitles.panel.offsetLine": "{words}. Au plus 10 minutes dans un sens ou dans l'autre.",
 	"subtitles.panel.oldInHolding": "Ancien fichier dans le dossier d'attente",

@@ -662,6 +662,8 @@
 	/* While the bar shows, the small month and picked days sit below it. */
 	.cal-body.barred .side { top: calc(var(--topbar) + 76px); }
 	:global(html:has(.slim-wrap.on)) { scroll-padding-top: calc(var(--topbar) + 68px); }
+	/* Tabbing back up to the week arrows clears the sticky week bar above them. */
+	.range-nav :global(button) { scroll-margin-top: 76px; }
 	.view-in { animation: view-in var(--dur-slow) var(--ease-out) both; }
 	@keyframes view-in { from { opacity: 0; transform: translateY(8px); } }
 	.endless { height: 1px; }

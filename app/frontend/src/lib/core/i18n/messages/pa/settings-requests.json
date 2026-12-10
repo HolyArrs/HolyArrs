@@ -37,7 +37,7 @@
 	"settings.requests.plexFriends": "Plex ਦੋਸਤ ਸ਼ਾਮਲ ਕਰੋ",
 	"settings.requests.plexFriendsHint": "Plex ਤੋਂ ਇੰਪੋਰਟ ਕੀਤੇ ਦੋਸਤ। ਉਨ੍ਹਾਂ ਦੀਆਂ ਵਾਚਲਿਸਟਾਂ ਤੁਹਾਡੇ Plex ਲਿੰਕ ਰਾਹੀਂ ਪੜ੍ਹੀਆਂ ਜਾਂਦੀਆਂ ਹਨ, ਅਤੇ ਹਰ ਦੋਸਤ ਦੀਆਂ ਹੱਦਾਂ ਲਾਗੂ ਹੁੰਦੀਆਂ ਹਨ।",
 	"settings.requests.plexFriendsNoLink": "ਪਹਿਲਾਂ ਸੈਟਿੰਗਾਂ › ਸਾਈਨ ਇਨ ਵਿੱਚ Plex ਜੋੜੋ।",
-	"settings.requests.plexFriendsNone": "ਹਾਲੇ Plex ਤੋਂ ਕੋਈ ਇੰਪੋਰਟ ਨਹੀਂ ਹੋਇਆ।",
+	"settings.requests.plexFriendsNone": "ਹਾਲੇ Plex ਤੋਂ ਕੋਈ ਇੰਪੋਰਟ ਨਹੀਂ ਹੋਇਆ",
 	"settings.requests.plexFriendsRead": "ਵਾਚਲਿਸਟ ਜਾਂਚੀ {when}",
 	"settings.requests.plexFriendsNotYet": "ਵਾਚਲਿਸਟ ਹਾਲੇ ਨਹੀਂ ਜਾਂਚੀ",
 	"settings.requests.plexFriendsAsked": "ਬੇਨਤੀਆਂ: {n}",

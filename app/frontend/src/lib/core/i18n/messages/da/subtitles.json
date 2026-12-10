@@ -70,7 +70,7 @@
 	"subtitles.panel.noSite": "ingen Undertekstsite (tilføj en under Indstillinger > Undertekster)",
 	"subtitles.panel.noWished": "Der er ikke ønsket nogen sprog til denne fil. Vælg nogle ovenfor først.",
 	"subtitles.panel.noneMissing": "Ingen mangler. Hver episode har sine egne undertekster.",
-	"subtitles.panel.noneYet": "Ingen undertekster endnu.",
+	"subtitles.panel.noneYet": "Ingen undertekster endnu",
 	"subtitles.panel.nothingFound": "Intet fundet til dette sprog.",
 	"subtitles.panel.offsetLine": "{words}. Højst 10 minutter i hver retning.",
 	"subtitles.panel.oldInHolding": "Gammel fil i holdemappen",

@@ -70,7 +70,7 @@
 	"subtitles.panel.noSite": "nenhum site de legendas (adicione um em Definições > Legendas)",
 	"subtitles.panel.noWished": "Nenhum idioma desejado para este ficheiro. Defina alguns acima primeiro.",
 	"subtitles.panel.noneMissing": "Nenhuma em falta. Cada episódio tem as próprias Legendas.",
-	"subtitles.panel.noneYet": "Ainda sem legendas.",
+	"subtitles.panel.noneYet": "Ainda sem legendas",
 	"subtitles.panel.nothingFound": "Nada encontrado para este idioma.",
 	"subtitles.panel.offsetLine": "{words}. No máximo 10 minutos para cada lado.",
 	"subtitles.panel.oldInHolding": "Ficheiro antigo na pasta de retenção",

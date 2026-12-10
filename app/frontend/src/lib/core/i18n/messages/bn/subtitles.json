@@ -70,7 +70,7 @@
 	"subtitles.panel.noSite": "কোনো সাবটাইটেল সাইট নেই (সেটিংস > সাবটাইটেলে একটি যোগ করুন)",
 	"subtitles.panel.noWished": "এই ফাইলের জন্য কোনো ভাষা চাওয়া হয়নি। আগে ওপরে কিছু সেট করুন।",
 	"subtitles.panel.noneMissing": "কোনোটি নেই এমন নয়। প্রতিটি এপিসোডের নিজস্ব সাবটাইটেল আছে।",
-	"subtitles.panel.noneYet": "এখনো কোনো সাবটাইটেল নেই।",
+	"subtitles.panel.noneYet": "এখনো কোনো সাবটাইটেল নেই",
 	"subtitles.panel.nothingFound": "এই ভাষার জন্য কিছু পাওয়া যায়নি।",
 	"subtitles.panel.offsetLine": "{words}। উভয় দিকে সর্বোচ্চ ১০ মিনিট।",
 	"subtitles.panel.oldInHolding": "হোল্ডিং ফোল্ডারে পুরোনো ফাইল",

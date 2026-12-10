@@ -37,7 +37,7 @@
 	"settings.requests.plexFriends": "Plex dostlarını daxil et",
 	"settings.requests.plexFriendsHint": "Plex-dən idxal etdiyiniz dostlar. Onların izləmə siyahıları Plex bağlantınız vasitəsilə oxunur və hər dostun limitləri tətbiq olunur.",
 	"settings.requests.plexFriendsNoLink": "Əvvəlcə Ayarlar › Giriş bölməsində Plex-i bağlayın.",
-	"settings.requests.plexFriendsNone": "Hələ Plex-dən heç kim idxal olunmayıb.",
+	"settings.requests.plexFriendsNone": "Hələ Plex-dən heç kim idxal olunmayıb",
 	"settings.requests.plexFriendsRead": "İzləmə siyahısı yoxlandı {when}",
 	"settings.requests.plexFriendsNotYet": "İzləmə siyahısı hələ yoxlanmayıb",
 	"settings.requests.plexFriendsAsked": "İstəklər: {n}",

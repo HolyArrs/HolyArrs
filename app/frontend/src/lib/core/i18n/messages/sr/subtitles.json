@@ -70,7 +70,7 @@
 	"subtitles.panel.noSite": "нема сајта титлова (додај један у Подешавања > Титлови)",
 	"subtitles.panel.noWished": "За ову датотеку нису жељени језици. Прво подеси неке изнад.",
 	"subtitles.panel.noneMissing": "Ништа не недостаје. Свака епизода има своје Титлове.",
-	"subtitles.panel.noneYet": "Још нема титлова.",
+	"subtitles.panel.noneYet": "Још нема титлова",
 	"subtitles.panel.nothingFound": "Ништа није пронађено за овај језик.",
 	"subtitles.panel.offsetLine": "{words}. Највише 10 минута у било ком смеру.",
 	"subtitles.panel.oldInHolding": "Стара датотека у фасцикли за задржавање",

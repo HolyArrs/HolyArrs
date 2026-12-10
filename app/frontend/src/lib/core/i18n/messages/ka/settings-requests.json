@@ -37,7 +37,7 @@
 	"settings.requests.plexFriends": "Plex-ის მეგობრების ჩართვა",
 	"settings.requests.plexFriendsHint": "Plex-იდან იმპორტირებული მეგობრები. მათი საყურებელი სიები თქვენი Plex-ის კავშირით იკითხება და თითოეული მეგობრის ლიმიტები მოქმედებს.",
 	"settings.requests.plexFriendsNoLink": "ჯერ დააკავშირეთ Plex: პარამეტრები › შესვლა.",
-	"settings.requests.plexFriendsNone": "Plex-იდან ჯერ არავინ იმპორტირებულა.",
+	"settings.requests.plexFriendsNone": "Plex-იდან ჯერ არავინ იმპორტირებულა",
 	"settings.requests.plexFriendsRead": "საყურებელი სია შემოწმდა {when}",
 	"settings.requests.plexFriendsNotYet": "საყურებელი სია ჯერ არ შემოწმებულა",
 	"settings.requests.plexFriendsAsked": "მოთხოვნები: {n}",

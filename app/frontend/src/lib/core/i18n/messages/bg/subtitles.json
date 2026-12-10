@@ -70,7 +70,7 @@
 	"subtitles.panel.noSite": "няма сайт за субтитри (добавете един в Настройки › Субтитри)",
 	"subtitles.panel.noWished": "За този файл не са желани езици. Първо задайте някои по-горе.",
 	"subtitles.panel.noneMissing": "Няма липсващи. Всеки епизод има свои субтитри.",
-	"subtitles.panel.noneYet": "Още няма субтитри.",
+	"subtitles.panel.noneYet": "Още няма субтитри",
 	"subtitles.panel.nothingFound": "Нищо не е намерено за този език.",
 	"subtitles.panel.offsetLine": "{words}. До 10 минути в една или друга посока.",
 	"subtitles.panel.oldInHolding": "Стар файл в папката за задържане",

@@ -70,7 +70,7 @@
 	"subtitles.panel.noSite": "немає сайту субтитрів (додай у «Налаштування > Субтитри»)",
 	"subtitles.panel.noWished": "Для цього файлу не задано бажаних мов. Спершу задай їх вище.",
 	"subtitles.panel.noneMissing": "Нічого не бракує. Кожна серія має власні субтитри.",
-	"subtitles.panel.noneYet": "Субтитрів ще немає.",
+	"subtitles.panel.noneYet": "Субтитрів ще немає",
 	"subtitles.panel.nothingFound": "Для цієї мови нічого не знайдено.",
 	"subtitles.panel.offsetLine": "{words}. Щонайбільше 10 хвилин в обидва боки.",
 	"subtitles.panel.oldInHolding": "Старий файл у теці очікування",

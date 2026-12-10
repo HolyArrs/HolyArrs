@@ -70,7 +70,7 @@
 	"subtitles.panel.noSite": "لا يوجد موقع ترجمات (أضف واحدًا في الإعدادات › الترجمات)",
 	"subtitles.panel.noWished": "لا لغات مطلوبة لهذا الملف. عيّن بعضها أعلاه أولًا.",
 	"subtitles.panel.noneMissing": "لا شيء ناقص. لكل حلقة ترجماتها الخاصة.",
-	"subtitles.panel.noneYet": "لا توجد ترجمات بعد.",
+	"subtitles.panel.noneYet": "لا توجد ترجمات بعد",
 	"subtitles.panel.nothingFound": "لم يُعثر على شيء لهذه اللغة.",
 	"subtitles.panel.offsetLine": "{words}. بحد أقصى 10 دقائق في أي اتجاه.",
 	"subtitles.panel.oldInHolding": "الملف القديم في مجلد الاحتفاظ",

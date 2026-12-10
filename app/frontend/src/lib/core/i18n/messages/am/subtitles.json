@@ -70,7 +70,7 @@
 	"subtitles.panel.noSite": "የንዑስ ርዕስ ጣቢያ የለም (በቅንብሮች > ንዑስ ርዕሶች ውስጥ አንድ ያክሉ)",
 	"subtitles.panel.noWished": "ለዚህ ፋይል የተፈለጉ ቋንቋዎች የሉም። መጀመሪያ ከላይ ያዘጋጁ።",
 	"subtitles.panel.noneMissing": "የጎደለ የለም። እያንዳንዱ ክፍል የራሱ ንዑስ ርዕሶች አሉት።",
-	"subtitles.panel.noneYet": "እስካሁን ንዑስ ርዕሶች የሉም።",
+	"subtitles.panel.noneYet": "እስካሁን ንዑስ ርዕሶች የሉም",
 	"subtitles.panel.nothingFound": "ለዚህ ቋንቋ ምንም አልተገኘም።",
 	"subtitles.panel.offsetLine": "{words}። በሁለቱም አቅጣጫ ቢበዛ 10 ደቂቃ።",
 	"subtitles.panel.oldInHolding": "የድሮው ፋይል በማቆያ አቃፊው ውስጥ",

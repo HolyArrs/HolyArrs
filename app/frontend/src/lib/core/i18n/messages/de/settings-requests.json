@@ -35,7 +35,7 @@
 	"settings.requests.plexFriends": "Plex-Freunde einbeziehen",
 	"settings.requests.plexFriendsHint": "Freunde, die du aus Plex importiert hast. Ihre Merklisten werden über deine Plex-Verknüpfung gelesen, und für jeden Freund gelten seine Limits.",
 	"settings.requests.plexFriendsNoLink": "Verknüpfe zuerst Plex unter Einstellungen › Anmeldung.",
-	"settings.requests.plexFriendsNone": "Noch niemand aus Plex importiert.",
+	"settings.requests.plexFriendsNone": "Noch niemand aus Plex importiert",
 	"settings.requests.plexFriendsRead": "Merkliste {when} geprüft",
 	"settings.requests.plexFriendsNotYet": "Merkliste noch nicht geprüft",
 	"settings.requests.plexFriendsAsked": "Anfragen: {n}",

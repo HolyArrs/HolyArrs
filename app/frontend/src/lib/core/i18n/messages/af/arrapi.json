@@ -57,6 +57,7 @@
 	"arrapi.keys.revoke": "Herroep",
 	"arrapi.ai.title": "Koppel ’n KI-app",
 	"arrapi.ai.startAgain": "Begin weer vanuit jou KI-app.",
+	"arrapi.ai.linkGone": "Hierdie skakel het verval of is onvolledig.",
 	"arrapi.ai.loading": "Laai…",
 	"arrapi.ai.connected": "{name} is gekoppel",
 	"arrapi.ai.connectedBody": "Gaan terug na {name}; jy kan hierdie oortjie toemaak. Om dit later te ontkoppel, herroep sy sleutel onder Instellings, KI-apps.",

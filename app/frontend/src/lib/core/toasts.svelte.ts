@@ -85,7 +85,12 @@ export function createToasts(ms = 6000) {
 		if (past.length > KEEP) past.length = KEEP;
 	}
 
+	// Right after the session ends, the failed action's own error stays quiet: the sign-in page says what happened.
+	let hushUntil = 0;
+	const hush = (ms: number) => (hushUntil = Date.now() + ms);
+
 	function push(text: string, tone: ToastTone = 'info', opts: { action?: ToastAction; ms?: number; body?: string; href?: string } = {}): number {
+		if (tone === 'fail' && Date.now() < hushUntil) return 0;
 		const left = life(tone, text + (opts.body ?? ''), opts.ms);
 		const alike = (t: { text: string; body?: string; tone: ToastTone; action?: ToastAction; href?: string }) => t.text === text && t.body === opts.body && t.tone === tone && t.href === opts.href && !t.action && !opts.action;
 		// Repeats of a toast on screen only bump its count and restart its timer.
@@ -170,7 +175,7 @@ export function createToasts(ms = 6000) {
 	}
 	const unseen = () => past.filter((p) => p.fresh).length;
 
-	return { list, past, counts, push, record, dismiss, pause, resume, seeAll, forget, forgetAll, runPast, unseen };
+	return { list, past, counts, push, hush, record, dismiss, pause, resume, seeAll, forget, forgetAll, runPast, unseen };
 }
 
 export const toasts = createToasts();

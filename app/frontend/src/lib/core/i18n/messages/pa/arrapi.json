@@ -57,6 +57,7 @@
 	"arrapi.keys.revoke": "ਰੱਦ ਕਰੋ",
 	"arrapi.ai.title": "AI ਐਪ ਜੋੜੋ",
 	"arrapi.ai.startAgain": "ਆਪਣੀ AI ਐਪ ਤੋਂ ਦੁਬਾਰਾ ਸ਼ੁਰੂ ਕਰੋ।",
+	"arrapi.ai.linkGone": "ਇਸ ਲਿੰਕ ਦੀ ਮਿਆਦ ਖਤਮ ਹੋ ਗਈ ਹੈ ਜਾਂ ਇਹ ਅਧੂਰਾ ਹੈ।",
 	"arrapi.ai.loading": "ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ…",
 	"arrapi.ai.connected": "{name} ਜੁੜ ਗਿਆ ਹੈ",
 	"arrapi.ai.connectedBody": "{name} 'ਤੇ ਵਾਪਸ ਜਾਓ; ਤੁਸੀਂ ਇਹ ਟੈਬ ਬੰਦ ਕਰ ਸਕਦੇ ਹੋ। ਬਾਅਦ ਵਿੱਚ ਵੱਖ ਕਰਨ ਲਈ, ਸੈਟਿੰਗਾਂ, AI ਐਪਾਂ ਹੇਠ ਇਸ ਦੀ ਕੁੰਜੀ ਰੱਦ ਕਰੋ।",

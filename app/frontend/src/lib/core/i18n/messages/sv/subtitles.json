@@ -70,7 +70,7 @@
 	"subtitles.panel.noSite": "ingen undertextsajt (lägg till en under Inställningar > Undertexter)",
 	"subtitles.panel.noWished": "Inga språk önskas för den här filen. Ange några ovan först.",
 	"subtitles.panel.noneMissing": "Inga saknas. Varje avsnitt har sina egna undertexter.",
-	"subtitles.panel.noneYet": "Inga undertexter ännu.",
+	"subtitles.panel.noneYet": "Inga undertexter ännu",
 	"subtitles.panel.nothingFound": "Inget hittades för det här språket.",
 	"subtitles.panel.offsetLine": "{words}. Högst 10 minuter åt vardera hållet.",
 	"subtitles.panel.oldInHolding": "Gammal fil i väntemappen",

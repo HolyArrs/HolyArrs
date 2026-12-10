@@ -70,7 +70,7 @@
 	"subtitles.panel.noSite": "ei tekstityssivustoa (lisää yksi kohdassa Asetukset > Tekstitykset)",
 	"subtitles.panel.noWished": "Tälle tiedostolle ei ole toivottu kieliä. Aseta ensin joitakin yllä.",
 	"subtitles.panel.noneMissing": "Mitään ei puutu. Jokaisella jaksolla on omat tekstityksensä.",
-	"subtitles.panel.noneYet": "Ei vielä tekstityksiä.",
+	"subtitles.panel.noneYet": "Ei vielä tekstityksiä",
 	"subtitles.panel.nothingFound": "Tälle kielelle ei löytynyt mitään.",
 	"subtitles.panel.offsetLine": "{words}. Enintään 10 minuuttia kumpaankin suuntaan.",
 	"subtitles.panel.oldInHolding": "Vanha tiedosto säilytyskansiossa",

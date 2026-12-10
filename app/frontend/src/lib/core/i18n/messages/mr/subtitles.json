@@ -70,7 +70,7 @@
 	"subtitles.panel.noSite": "कोणतीही सबटायटल साइट नाही (सेटिंग्ज > सबटायटल मध्ये जोडा)",
 	"subtitles.panel.noWished": "या फाइलसाठी कोणत्याही भाषा हव्या नाहीत. आधी वर काही सेट करा.",
 	"subtitles.panel.noneMissing": "काहीही गहाळ नाही. प्रत्येक भागाचे स्वतःचे सबटायटल आहेत.",
-	"subtitles.panel.noneYet": "अजून सबटायटल नाहीत.",
+	"subtitles.panel.noneYet": "अजून सबटायटल नाहीत",
 	"subtitles.panel.nothingFound": "या भाषेसाठी काहीही सापडले नाही.",
 	"subtitles.panel.offsetLine": "{words}. कोणत्याही बाजूने जास्तीत जास्त 10 मिनिटे.",
 	"subtitles.panel.oldInHolding": "जुनी फाइल राखीव फोल्डरमध्ये",

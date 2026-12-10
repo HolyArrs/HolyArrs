@@ -70,7 +70,7 @@
 	"subtitles.panel.noSite": "სუბტიტრების საიტი არ არის (დაამატეთ პარამეტრები > სუბტიტრებში)",
 	"subtitles.panel.noWished": "ამ ფაილისთვის ენები არ არის არჩეული. ჯერ ზემოთ დააყენეთ.",
 	"subtitles.panel.noneMissing": "არაფერი აკლია. თითო ეპიზოდს საკუთარი სუბტიტრები აქვს.",
-	"subtitles.panel.noneYet": "სუბტიტრები ჯერ არ არის.",
+	"subtitles.panel.noneYet": "სუბტიტრები ჯერ არ არის",
 	"subtitles.panel.nothingFound": "ამ ენისთვის ვერაფერი მოიძებნა.",
 	"subtitles.panel.offsetLine": "{words}. მაქსიმუმ 10 წუთი ორივე მხარეს.",
 	"subtitles.panel.oldInHolding": "ძველი ფაილი შესანახ საქაღალდეშია",
