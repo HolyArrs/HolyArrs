@@ -291,7 +291,7 @@ func (a *Auth) editUser(w http.ResponseWriter, r *http.Request) {
 		}
 		if body.HiddenParts != nil {
 			hidden, _ := json.Marshal(metadata.CleanHidden(*body.HiddenParts))
-			if _, err := tx.ExecContext(r.Context(), "UPDATE users SET hidden_parts = ? WHERE id = ?", string(hidden), id); err != nil {
+			if err := setUserHidden(r.Context(), tx, string(hidden), id); err != nil {
 				return err
 			}
 		}
