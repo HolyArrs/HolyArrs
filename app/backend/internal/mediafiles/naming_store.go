@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"fmt"
 	"strconv"
+	"sync/atomic"
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
@@ -143,6 +144,13 @@ func ReadNaming(ctx context.Context, db database.Lister) (NamingSettings, error)
 	return s, nil
 }
 
+// namingGen counts naming saves; it moves inside each save's write, so
+// work planned from older settings can tell a newer save came in (#1880).
+var namingGen atomic.Int64
+
+// NamingGen is the naming save count; read it inside a write to compare.
+func NamingGen() int64 { return namingGen.Load() }
+
 // PutNamingSettings stores valid naming settings. then, when given, runs in the same
 // transaction (the move tool marks its change there).
 func PutNamingSettings(ctx context.Context, st *database.Store, s NamingSettings, by database.Actor, then ...func(tx *sql.Tx) error) error {
@@ -157,6 +165,7 @@ func PutNamingSettings(ctx context.Context, st *database.Store, s NamingSettings
 		s.MusicAdoptScanLimit = DefaultMusicAdoptScanLimit
 	}
 	return st.Write(ctx, func(tx *sql.Tx) error {
+		namingGen.Add(1)
 		now := time.Now()
 		for k, v := range map[string]string{"file_pattern": s.FilePattern, "folder_pattern": s.FolderPattern, "colon": s.Colon,
 			"illegal": s.Illegal, "rename_on_import": fmt.Sprint(s.RenameOnImport), "group_by_genre": fmt.Sprint(s.GroupByGenre),
