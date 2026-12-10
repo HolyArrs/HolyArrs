@@ -4,6 +4,7 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 		<meta name="color-scheme" content="dark light" />
+		<meta name="theme-color" content="#ffffff" />
 		<meta name="referrer" content="no-referrer" />
 		<link rel="icon" href="/brand/favicon.svg" type="image/svg+xml" />
 		<link rel="icon" href="/favicon.ico" sizes="any" />
@@ -124,14 +125,25 @@
 			})();
 		</script>
 		<script>
-			try {
-				var requested = new URLSearchParams(location.search).get('theme');
-				var t = requested === 'light' || requested === 'dark' ? requested : localStorage.getItem('holyarrs-theme');
-				if (requested === 'light' || requested === 'dark') localStorage.setItem('holyarrs-theme', t);
-				if (requested === 'system') localStorage.removeItem('holyarrs-theme');
-				if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-				document.documentElement.dataset.theme = t;
-			} catch (e) {}
+			// Theme (lib/accounts/theme.svelte.ts) before the first paint. A theme id
+			// names a mode; only the built-in light and dark exist today. The phone's
+			// top bar takes the theme's bg (tokens.css --bg).
+			(function () {
+				var themes = { light: { mode: 'light', bg: '#ffffff' }, dark: { mode: 'dark', bg: '#0b0b0c' } };
+				var apply = function (id) {
+					var th = themes[id] || themes[matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'];
+					document.documentElement.dataset.theme = th.mode;
+					var meta = document.querySelector('meta[name=theme-color]');
+					if (meta) meta.setAttribute('content', th.bg);
+				};
+				try {
+					var requested = new URLSearchParams(location.search).get('theme');
+					var t = requested === 'light' || requested === 'dark' ? requested : localStorage.getItem('holyarrs-theme');
+					if (requested === 'light' || requested === 'dark') localStorage.setItem('holyarrs-theme', t);
+					if (requested === 'system') localStorage.removeItem('holyarrs-theme');
+					apply(t === 'light' || t === 'dark' ? t : '');
+				} catch (e) {}
+			})();
 			// Reduce motion switch (lib/core/motion-pref.svelte.ts): still from the first frame.
 			try { if (localStorage.getItem('holyarrs-motion') === 'reduce') document.documentElement.dataset.motion = 'reduce'; } catch (e) {}
 			// The minimal look (lib/core/look.svelte.ts): plain headers from the first frame.
