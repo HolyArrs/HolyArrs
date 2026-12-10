@@ -134,7 +134,7 @@ var Kinds = []Kind{
 	{Kind: "napiprojekt", Name: "NapiProjekt", DefaultURL: "https://napiprojekt.pl", Movies: true, Shows: true,
 		Note: "Polish only. Movies and shows, matched by the video file's own hash, so it needs the file on disk. No account. Only the file's hash is sent, over https."},
 	{Kind: "napisy24", Name: "Napisy24", DefaultURL: "https://napisy24.pl", Movies: true, Shows: true, NeedsAccount: true, Account: []string{"username", "password"},
-		Note: "Polish only. Movies and shows, matched by the video file's hash and size, so it needs the file on disk. Needs your account: your Napisy24 user name and password."},
+		Note: "Polish only. Movies and shows, matched by the video file's hash and size, so it needs the file on disk. Needs your account: your Napisy24 user name and password, and the account needs API access, which the Napisy24 admins turn on when asked."},
 	{Kind: "assrt", Name: "Assrt", DefaultURL: "https://api.assrt.net/v1", Movies: true, Shows: true, NeedsAccount: true, Account: []string{"api_key"},
 		Note: "Chinese subtitles, some with English. Needs your account: the free token from your assrt.net user page goes in API key. Searches by name, so it works best with release names in English. One call every 3 seconds at most by default."},
 	{Kind: "plugin", Name: "Plugin", Movies: true, Shows: true,
