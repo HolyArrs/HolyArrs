@@ -71,7 +71,7 @@
 <style>
 	.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 168px), 1fr)); gap: 12px; }
 	@media (max-width: 420px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
-	.tcard { display: grid; align-content: start; align-self: stretch; gap: 8px; min-width: 0; padding: 6px 6px 10px; border: 0; border-radius: var(--r-card); background: var(--surface-1); box-shadow: 0 0 0 1px var(--line); color: var(--text); font: inherit; text-align: start; cursor: pointer; transition: box-shadow 150ms ease, transform 150ms ease; }
+	.tcard { display: grid; align-content: start; align-self: stretch; gap: 8px; min-width: 0; padding: 6px 6px 10px; border: 0; border-radius: var(--r-card); background: var(--surface-1); box-shadow: var(--theme-card, 0 0 0 1px var(--line)); color: var(--text); font: inherit; text-align: start; cursor: pointer; transition: box-shadow 150ms ease, transform 150ms ease; }
 	.tcard:hover { box-shadow: 0 0 0 1px var(--line-strong); }
 	.tcard.on { box-shadow: 0 0 0 2px var(--accent); }
 	.tcard:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }

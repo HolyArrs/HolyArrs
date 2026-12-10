@@ -370,8 +370,8 @@
 
 	/* The tile is the flat Settings card: the panel colour and a hairline. */
 	.tile {
-		position: relative; isolation: isolate; min-width: 0; min-height: 0; display: flex; flex-direction: column; padding: 16px 18px; border: 0; border-radius: 20px; overflow: hidden;
-		color: var(--text); text-align: start; font: inherit; background: linear-gradient(180deg, var(--sheet-a), var(--sheet-b)); box-shadow: var(--edge), var(--drop);
+		position: relative; isolation: isolate; min-width: 0; min-height: 0; display: flex; flex-direction: column; padding: 16px 18px; border: 0; border-radius: calc(20px * var(--radius-scale)); overflow: hidden;
+		color: var(--text); text-align: start; font: inherit; background: linear-gradient(180deg, var(--sheet-a), var(--sheet-b)); box-shadow: var(--theme-card, var(--edge), var(--drop));
 		transition: transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
 	}
 	a.tile, button.tile { cursor: pointer; }
@@ -477,7 +477,7 @@
 		.tile.tall { grid-row: span 1; }
 		/* The Calendar keeps its two rows here too; the eight-tile shape leaves room for it. */
 		.tile.tall.keep { grid-row: span 2; }
-		.tile { padding: 12px 14px; border-radius: 18px; }
+		.tile { padding: 12px 14px; border-radius: calc(18px * var(--radius-scale)); }
 		.head { gap: 8px; }
 		.lab { font-size: 13px; }
 		.num { font-size: 30px; }

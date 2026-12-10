@@ -6,6 +6,7 @@
 	import Button from '#lib/ui/Button.svelte';
 	import IconButton from '#lib/ui/IconButton.svelte';
 	import SegmentedControl from '#lib/ui/SegmentedControl.svelte';
+	import ThemeCards from './ThemeCards.svelte';
 	import { ask } from '#lib/ui/ask.svelte.ts';
 	import { untrack } from 'svelte';
 	import { checkTheme, contrast, formatColour, parseColour, SCHEMA, type Mode, type ThemeFile } from './theme-file.ts';
@@ -24,6 +25,11 @@
 	let panel = $state<HTMLElement | null>(null);
 
 	const modes = $derived(themeModes(draft));
+	// The small preview shows only the mode being edited; the page itself stays in the mode in use.
+	const shownDraft = $derived.by(() => {
+		const d = $state.snapshot(draft) as ThemeFile;
+		return { ...d, light: editMode === 'light' ? d.light : undefined, dark: editMode === 'dark' ? d.dark : undefined };
+	});
 	const modeTabs = $derived(modes.map((m) => ({ value: m, label: t(m === 'light' ? 'accounts.theme.light' : 'accounts.theme.dark') })));
 
 	// Opening takes a fresh copy of the theme in use; closing puts the picked theme back on the page.
@@ -128,6 +134,7 @@
 			<section aria-labelledby="th-ed-c">
 				<h3 id="th-ed-c">{t('accounts.theme.colours')}</h3>
 				{#if modes.length > 1}<SegmentedControl label={t('accounts.theme.colours')} options={modeTabs} bind:value={editMode} size="sm" />{/if}
+				<div class="preview" data-testid="theme-editor-preview" data-mode={editMode}><ThemeCards themes={[{ key: 'draft', file: shownDraft }]} selected="draft" onpick={() => {}} label={t('accounts.theme.editorTitle')} /></div>
 				<ul class="colours">
 					{#each SCHEMA.palette as key (key)}
 						{@const r = READ.has(key) ? ratio(key) : 0}
@@ -196,6 +203,7 @@
 	h3 { margin: 0; color: var(--text-muted); font: 600 11px/1.2 var(--font-ui); letter-spacing: .08em; text-transform: uppercase; }
 	.field { display: grid; gap: 4px; font: var(--t-subhead); }
 	.field input { height: 38px; padding: 0 10px; border: 0; border-radius: var(--r-btn); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--text); font: var(--t-body); }
+	.preview { max-width: 220px; }
 	.colours { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; margin: 0; padding: 0; list-style: none; }
 	.colours li { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; }
 	.col { display: flex; align-items: center; gap: 8px; min-width: 0; cursor: pointer; }

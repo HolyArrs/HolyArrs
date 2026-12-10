@@ -44,14 +44,16 @@ export function paint(t: ThemeFile, o: ApplyOptions = {}): Painted {
 	}
 	const shared: Record<string, string> = {};
 	if (!plain) {
-		shared['--font-display'] = FONTS[t.type.display] ?? FONTS.geist;
+		// The display font is for page titles only (--t-large-title, --t-title1); cards, buttons and text over art keep the UI font.
+		shared['--font-title'] = FONTS[t.type.display] ?? FONTS.geist;
 		shared['--font-ui'] = FONTS[t.type.ui] ?? FONTS.geist;
 		shared['--radius-scale'] = String(Math.round((t.shape.radius / 12) * 1000) / 1000);
 		shared['--border-w'] = `${t.shape.border}px`;
 		shared['--shadow-style'] = t.shape.shadow;
 		shared['--title-weight'] = String(t.type.weight);
 		shared['--title-case'] = t.type.uppercase ? 'uppercase' : 'none';
-		shared['--title-tracking'] = `${t.type.tracking}em`;
+		// Anton is tall and tight: its titles always get a little air.
+		shared['--title-tracking'] = `${t.type.display === 'anton' ? 0.02 : t.type.tracking}em`;
 	}
 	for (const mode of themeModes(t)) Object.assign(vars[mode]!, shared);
 	const flags: Record<string, string> = {};

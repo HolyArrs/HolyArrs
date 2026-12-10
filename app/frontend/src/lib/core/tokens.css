@@ -40,11 +40,11 @@
   --mark-ring: rgb(0 0 0 / 22%);
 
   /* Type scale (spec). Each is a font shorthand; pair with its tracking. */
-  --t-large-title: var(--title-weight, 700) 34px / 1.12 var(--font-display);
+  --t-large-title: var(--title-weight, 700) 34px / 1.12 var(--font-title, var(--font-display));
   --t-large-title-track: -0.022em;
-  --t-title1: var(--title-weight, 700) 28px / 1.15 var(--font-display);
+  --t-title1: var(--title-weight, 700) 28px / 1.15 var(--font-title, var(--font-display));
   --t-title1-track: -0.02em;
-  --t-title2: var(--title-weight, 700) 22px / 1.2 var(--font-display);
+  --t-title2: 700 22px / 1.2 var(--font-display);
   --t-title2-track: -0.018em;
   --t-title3: 600 19px / 1.25 var(--font-display);
   --t-title3-track: -0.014em;
@@ -263,7 +263,6 @@
 /* Theme shape and effects (lib/accounts/theme-apply.ts sets these flags on
    <html>). With no flag set, nothing below applies, so the HolyArrs look is
    exactly tokens.css. */
-:root[data-glass] { --glass: 1; --sidebar-bg: color-mix(in srgb, var(--sidebar-solid) 62%, transparent); }
 :root[data-glow] { --glow: 1; }
 /* A 2px edge drawn as a ring, so no layout moves. */
 :root[data-border] { --ring-dark: 0 0 0 var(--border-w) var(--line-strong); }
@@ -272,14 +271,30 @@
 /* Hard offset shadows in the text colour, like a printed sticker. */
 :root[data-shadow='hard'] { --shadow-card: 3px 3px 0 var(--text), var(--ring-dark); --shadow-lift: 5px 5px 0 var(--text), var(--ring-dark); --shadow-modal: 8px 8px 0 var(--text), var(--ring-dark); }
 :root[data-glow] { --shadow-card: 0 0 0 1px color-mix(in srgb, var(--accent) 28%, transparent), 0 0 18px color-mix(in srgb, var(--accent) 22%, transparent); --shadow-lift: 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent), 0 0 28px color-mix(in srgb, var(--accent) 32%, transparent); }
+/* --theme-card: the edge and drop of the main cards and tiles (settings cards, Home tiles, theme cards).
+   Unset without a shape flag, so those parts keep their own look; set, it replaces it. */
+:root[data-border], :root[data-shadow] { --theme-card: var(--theme-drop, 0 0 0 0 transparent), var(--theme-edge, 0 0 0 1px var(--line)); }
+:root[data-border] { --theme-edge: 0 0 0 var(--border-w) var(--line-strong); }
+:root[data-shadow='hard'] { --theme-drop: 4px 4px 0 var(--text); }
 :root[data-glow] :is(h1, h2) { text-shadow: 0 0 18px color-mix(in srgb, var(--accent) 45%, transparent); }
-/* Big titles: weight, case and tracking from the theme. */
-:root[data-title-case] :is(h1, h2, h3) { text-transform: var(--title-case); letter-spacing: var(--title-tracking); }
-/* Page parts set their own title font, so a theme that asks for display titles has to win here. */
-:root[data-title-case] :is(h1, h2) { font-family: var(--font-display) !important; font-weight: var(--title-weight) !important; }
+/* Page titles only (h1): case and tracking from the theme; the title font comes through --t-large-title and --t-title1. */
+:root[data-title-case] h1 { text-transform: var(--title-case); letter-spacing: var(--title-tracking); }
 /* Backdrop pattern behind every page, fixed so it never scrolls with text. */
 :root[data-pattern='grid'] body { background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 32px 32px; background-attachment: fixed; }
 :root[data-pattern='dots'] body { background-image: radial-gradient(var(--line-strong) 1px, transparent 1.5px); background-size: 20px 20px; background-attachment: fixed; }
+/* Glass: see-through bars, menus and sheets. Never in the minimal look or when the device asks for less transparency. */
+:root[data-glass]:not([data-look='minimal']) { --glass: 1; --sidebar-bg: color-mix(in srgb, var(--sidebar-solid) 62%, transparent); }
+:root[data-glass]:not([data-look='minimal']) :is(.ui-topbar, .ui-tabbar, .ui-menu, .ui-pop, .ui-sheet) {
+  background-color: color-mix(in srgb, var(--surface-1) 68%, transparent) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.5); backdrop-filter: blur(20px) saturate(1.5);
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root[data-glass]:not([data-look='minimal']) { --glass: 0; --sidebar-bg: var(--sidebar-solid); }
+  :root[data-glass]:not([data-look='minimal']) :is(.ui-topbar, .ui-tabbar, .ui-menu, .ui-pop, .ui-sheet) { background-color: var(--surface-1) !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+/* Theme motion: calm and lively scale every duration; calm drops the spring. Reduce motion (below) still turns it all off. */
+:root[data-theme-motion='calm'] { --dur-instant: 54ms; --dur-fast: 90ms; --dur: 144ms; --dur-slow: 216ms; --dur-page: 180ms; --dur-glide: 252ms; --dur-hero: 540ms; --ease-spring: var(--ease-out); }
+:root[data-theme-motion='lively'] { --dur-instant: 113ms; --dur-fast: 188ms; --dur: 300ms; --dur-slow: 450ms; --dur-page: 375ms; --dur-glide: 525ms; --dur-hero: 1125ms; }
 
 /* A pixel font is never set tight: the tracking is forced here, not by a theme. */
 [data-font-pixel], [data-font-pixel] * { letter-spacing: var(--pixel-tracking) !important; word-spacing: .2em; }

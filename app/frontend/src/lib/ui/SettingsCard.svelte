@@ -85,7 +85,7 @@
 </section>
 
 <style>
-	.ui-settings { border-radius: var(--r-panel); background: var(--surface-1); box-shadow: 0 0 0 1px var(--line); overflow: hidden; scroll-margin-top: calc(var(--topbar, 56px) + 16px); }
+	.ui-settings { border-radius: var(--r-panel); background: var(--surface-1); box-shadow: var(--theme-card, 0 0 0 1px var(--line)); overflow: hidden; scroll-margin-top: calc(var(--topbar, 56px) + 16px); }
 	.ui-settings:focus { outline: none; }
 	.ui-settings:focus-visible { box-shadow: var(--focus-ring); }
 	/* Red ring marks destructive cards. */

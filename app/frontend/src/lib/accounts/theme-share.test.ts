@@ -89,7 +89,9 @@ describe('accent colour', () => {
 		expect(paint(BUILT_IN[0])).toEqual({ vars: { light: {}, dark: {} }, flags: {} });
 		const retro = paint(BUILT_IN.find((t) => t.id === 'retro')!);
 		expect(retro.flags).toEqual({ shadow: 'hard', border: '2', titleCase: '' });
-		expect(retro.vars.light!['--font-display']).toContain('Anton');
+		expect(retro.vars.light!['--font-title']).toContain('Anton');
+		expect(retro.vars.light!['--title-tracking']).toBe('0.02em');
+		expect(retro.vars.light!['--radius-scale']).toBe('0.167');
 		const neon = paint(BUILT_IN.find((t) => t.id === 'neon')!);
 		expect(neon.flags).toMatchObject({ glow: '', pattern: 'grid' });
 	});

@@ -53,7 +53,11 @@ test('Retro has Anton titles and hard shadows; HolyArrs puts every value back', 
 	await own.getByRole('radiogroup', { name: 'Built in' }).getByRole('radio', { name: /Retro/ }).click();
 	await expect(own.locator('html')).toHaveAttribute('data-shadow', 'hard');
 	await expect(own.locator('html')).toHaveAttribute('data-theme', 'light');
+	// Anton is for page titles only (the Home greeting); card values and buttons keep the app font.
+	await own.goto('/');
 	expect(await own.locator('h1').first().evaluate((h) => getComputedStyle(h).fontFamily)).toContain('Anton');
+	expect(await own.getByRole('button').first().evaluate((b) => getComputedStyle(b).fontFamily)).not.toContain('Anton');
+	await own.goto('/settings/appearance');
 	await own.getByRole('radiogroup', { name: 'Built in' }).getByRole('radio', { name: /HolyArrs/ }).click();
 	await expect(own.locator('html')).not.toHaveAttribute('data-shadow', /./);
 	expect(await own.evaluate(() => document.documentElement.style.getPropertyValue('--bg'))).toBe('');
