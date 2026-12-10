@@ -16,6 +16,10 @@ type Registry struct {
 	// nil, or a nil answer, means the plugin is not running.
 	Alive func(plugin string) context.Context
 
+	// detailsMissed is when the plugins last had no details for a title
+	// (kind|tmdb id); it is not asked again within detailsRetry.
+	detailsMissed sync.Map
+
 	mu      sync.Mutex
 	tools   map[string][]Tool
 	widgets map[string]Card

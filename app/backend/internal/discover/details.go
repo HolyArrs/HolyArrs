@@ -304,6 +304,7 @@ func (h *Handlers) metadataDetails(w http.ResponseWriter, r *http.Request) {
 	// Details kept before titles carried their texts are read again now
 	// for a person who reads another language than English.
 	lang := metadata.TextLanguage(r)
+	var fromPlugin bool
 	text, textKnown := keptText(r.Context(), h.Metadata, kind, id, lang)
 	if cached && e.Details != nil && time.Since(e.At) >= DetailsTTL(e) && textKnown {
 		// Stale but kept: served now, refreshed in the background.
@@ -323,8 +324,14 @@ func (h *Handlers) metadataDetails(w http.ResponseWriter, r *http.Request) {
 			text, _ = keptText(r.Context(), h.Metadata, kind, id, lang)
 		// A kept page asked again only for its texts stays, in English.
 		case !(cached && (e.Details != nil || StaleOK(err))):
-			Fail(w, err)
-			return
+			fb, ok := h.libraryDetails(r.Context(), kind, id)
+			if !ok {
+				Fail(w, err)
+				return
+			}
+			// Not kept, and marked partial: the page asks again once the
+			// metadata server is back.
+			e, fromPlugin = Entry{At: time.Now(), Details: fb}, true
 		}
 	}
 	max := h.KidMax(r)
@@ -360,7 +367,7 @@ func (h *Handlers) metadataDetails(w http.ResponseWriter, r *http.Request) {
 	if det.People == nil {
 		det.People = []metadata.DetailPerson{}
 	}
-	if src, ok := metadata.TitleLogoerFor(r.Context(), h.Metadata); ok && readerLogo(r.Context(), src, &det, kind, id, lang) {
+	if src, ok := metadata.TitleLogoerFor(r.Context(), h.Metadata); ok && !fromPlugin && readerLogo(r.Context(), src, &det, kind, id, lang) {
 		kept := *e.Details
 		kept.Logos = det.Logos
 		h.Cache.Put(key, Entry{At: e.At, Details: &kept})
@@ -425,7 +432,8 @@ func (h *Handlers) metadataDetails(w http.ResponseWriter, r *http.Request) {
 		OwnedOn    []string                `json:"owned_on,omitempty"`
 		Ask        *requests.AskBrief      `json:"ask"`
 		NeverAdd   bool                    `json:"never_add"`
-	}{Details: det, Hidden: hidden, Hides: hides, Quality: quality, Streaming: streaming, Collection: coll, Similar: similar, InLibrary: head.InLibrary, TitleID: head.TitleID, OwnedOn: head.OwnedOn, Ask: head.Ask, NeverAdd: never})
+		Partial    bool                    `json:"partial,omitempty"`
+	}{Details: det, Hidden: hidden, Hides: hides, Quality: quality, Streaming: streaming, Collection: coll, Similar: similar, InLibrary: head.InLibrary, TitleID: head.TitleID, OwnedOn: head.OwnedOn, Ask: head.Ask, NeverAdd: never, Partial: fromPlugin})
 }
 
 // rowCardArt gives a title page row its card pictures and logos from the

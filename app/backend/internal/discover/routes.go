@@ -40,6 +40,10 @@ type Deps struct {
 	Parts         *parts.Control
 	TitleAllowed  func(*http.Request, mediafiles.Title) bool
 	LibraryRating func(ctx context.Context, kind, tmdbID string) (string, bool)
+	// PluginDetails asks the metadata plugins for a Library title's texts
+	// from the owner's media server (nil: none). Used only when there is no
+	// saved copy and the lookup failed.
+	PluginDetails func(ctx context.Context, kind string, ids map[string]string) (metadata.DetailsFallback, bool)
 	KidItems      func(ctx context.Context, max metadata.View, items []metadata.DiscoverItem, n int) []metadata.DiscoverItem
 	CardFresh     func(ctx context.Context, it metadata.DiscoverItem, titleID int64) (*engine.Fresh, error)
 	WithFreshRow  func(ctx context.Context, row string) context.Context

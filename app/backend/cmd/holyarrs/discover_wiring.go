@@ -63,7 +63,7 @@ func (a *handlers) newDiscover() *discover.Handlers {
 	return &discover.Handlers{Deps: discover.Deps{Store: a.s.Store, Metadata: a.s.Metadata, Secrets: a.s.Secrets, TraktBase: a.s.TraktBase, Trakt: a.s.Lists.TraktAuth, Modes: a.s.MetadataModes,
 		ShowSource: func(name string) (metadata.ShowProvider, error) { return a.shows.ShowSource(name) },
 		Cache:      &a.discover, Explore: &a.explore, KidMax: a.kidMax, UserID: func(r *http.Request) int64 { return a.person(r).UserID }, Actor: actor,
-		PartOn: a.partIsOn, Parts: a.s.Parts, TitleAllowed: a.titleAllowed, LibraryRating: a.libraryRating, KidItems: a.kidItems,
+		PartOn: a.partIsOn, Parts: a.s.Parts, TitleAllowed: a.titleAllowed, LibraryRating: a.libraryRating, PluginDetails: a.s.PluginDetails, KidItems: a.kidItems,
 		CardFresh: func(ctx context.Context, it metadata.DiscoverItem, titleID int64) (*engine.Fresh, error) {
 			return discover.CardFresh(ctx, a.s.Store, a.explore.Now(), it, titleID)
 		},
