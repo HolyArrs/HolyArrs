@@ -1,11 +1,11 @@
 ---
 title: Built-in sites
-description: "Add Knaben, TorrentsCSV, SubsPlease, Nyaa, YTS, The Pirate Bay or IPTorrents as a Source, with no Jackett or Prowlarr in between."
+description: "Add Knaben, TorrentsCSV, SubsPlease, Nyaa, YTS, The Pirate Bay, LimeTorrents or IPTorrents as a Source, with no Jackett or Prowlarr in between."
 level: Setup
 sidebar: { order: 4 }
 ---
 
-HolyArrs can read 7 torrent sites itself. You do not need Jackett or Prowlarr for them.
+HolyArrs can read 8 torrent sites itself. You do not need Jackett or Prowlarr for them.
 
 Each one becomes an ordinary Source. Priority, use and limits work as on any other Source. See [Sources](sources.md).
 
@@ -19,9 +19,10 @@ Each one becomes an ordinary Source. Priority, use and limits work as on any oth
 | Nyaa | Shows and movies (anime) | Nothing | Yes |
 | YTS | Movies | Nothing | Yes |
 | The Pirate Bay | Movies, shows, music | Nothing | Yes |
+| LimeTorrents | Movies, shows, music | Nothing | Yes |
 | IPTorrents | Movies, shows, music | Your own user ID and passkey | Yes |
 
-All 7 hand out torrents, so you need a torrent Downloader. See [Downloaders](downloaders.md).
+All 8 hand out torrents, so you need a torrent Downloader. See [Downloaders](downloaders.md).
 
 ## Add a built-in site
 
@@ -54,6 +55,8 @@ After saving, you cannot change the site of a Source. To switch, add a new one.
 **YTS** searches the movies on `yts.pw`, by IMDb ID when available or by title. Each encode is a separate Release with its quality, codec, size and seeders. Its newest list shows recent uploads. YTS moved its JSON API to `https://movies-api.accel.li`, which is the default Address; no API key or account is needed.
 
 **The Pirate Bay** searches `apibay.org` by IMDb ID for movies when available or by title across movies, shows and music, and reads recent audio and video uploads for its newest list.
+
+**LimeTorrents** searches its RSS feed by title across movies, shows and music, and reads recent uploads for its newest list.
 
 **IPTorrents** is a private site. It searches with your own account, through the site's own RSS. A search gives the 100 newest matches, with their seeders.
 
