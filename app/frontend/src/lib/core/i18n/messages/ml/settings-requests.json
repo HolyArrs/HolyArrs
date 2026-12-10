@@ -37,7 +37,7 @@
 	"settings.requests.plexFriends": "Plex സുഹൃത്തുക്കളെയും ഉൾപ്പെടുത്തുക",
 	"settings.requests.plexFriendsHint": "Plex-ൽ നിന്ന് നിങ്ങൾ ഇംപോർട്ട് ചെയ്ത സുഹൃത്തുക്കൾ. അവരുടെ വാച്ച്‌ലിസ്റ്റുകൾ നിങ്ങളുടെ Plex ലിങ്ക് വഴി വായിക്കും, ഓരോ സുഹൃത്തിന്റെയും പരിധികൾ ബാധകമാണ്.",
 	"settings.requests.plexFriendsNoLink": "ആദ്യം ക്രമീകരണങ്ങൾ › സൈൻ ഇൻ എന്നതിൽ Plex ലിങ്ക് ചെയ്യുക.",
-	"settings.requests.plexFriendsNone": "ഇതുവരെ Plex-ൽ നിന്ന് ആരെയും ഇംപോർട്ട് ചെയ്തിട്ടില്ല.",
+	"settings.requests.plexFriendsNone": "ഇതുവരെ Plex-ൽ നിന്ന് ആരെയും ഇംപോർട്ട് ചെയ്തിട്ടില്ല",
 	"settings.requests.plexFriendsRead": "വാച്ച്‌ലിസ്റ്റ് പരിശോധിച്ചത് {when}",
 	"settings.requests.plexFriendsNotYet": "വാച്ച്‌ലിസ്റ്റ് ഇതുവരെ പരിശോധിച്ചിട്ടില്ല",
 	"settings.requests.plexFriendsAsked": "അഭ്യർത്ഥനകൾ: {n}",

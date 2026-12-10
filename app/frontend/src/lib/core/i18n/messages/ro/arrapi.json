@@ -57,6 +57,7 @@
 	"arrapi.keys.revoke": "Revocă",
 	"arrapi.ai.title": "Conectează o aplicație AI",
 	"arrapi.ai.startAgain": "Începe din nou din aplicația ta AI.",
+	"arrapi.ai.linkGone": "Acest link a expirat sau este incomplet.",
 	"arrapi.ai.loading": "Se încarcă…",
 	"arrapi.ai.connected": "{name} este conectat",
 	"arrapi.ai.connectedBody": "Întoarce-te la {name}; poți închide această filă. Ca să-l deconectezi mai târziu, revocă-i cheia în Setări, Aplicații AI.",

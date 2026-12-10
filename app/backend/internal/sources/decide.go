@@ -93,17 +93,21 @@ func (c slotCtx) ref() mediafiles.TitleRef {
 }
 
 // dedupe drops repeats of one Release: the same info hash, the same item of one Source, or the same
-// name from two Sources when neither copy has a hash.
+// name and protocol from two Sources when the later copy has no hash.
 func dedupe(all []found) []found { return dedupeEach(all, nil) }
 
 // dedupeEach is dedupe that tells dropped about each repeat it leaves out.
 // Different torrents can share a name, so a name alone never merges two results that each carry a hash
 // or two items of one Source. Results with a hash are judged first, so the order of results never hides one.
+// The protocol is part of the name: a Usenet post is never a copy of a torrent of the same name, and
+// Usenet results carry no hash, so without it every post a tracker also lists would be dropped.
 func dedupeEach(all []found, dropped func(found)) []found {
 	seen := map[string]bool{}
-	names := map[string]int64{} // name -> Source of the first copy kept; -1 once two Sources kept it
+	names := map[string]int64{} // protocol and name -> Source of the first copy kept; -1 once two Sources kept it
 	drop := make([]bool, len(all))
-	nameOf := func(f found) string { return strings.ToLower(strings.TrimSpace(f.item.Title)) }
+	nameOf := func(f found) string {
+		return f.item.Protocol + "\x00" + strings.ToLower(strings.TrimSpace(f.item.Title))
+	}
 	itemOf := func(f found) string {
 		id := strings.TrimSpace(f.item.GUID)
 		if id == "" {

@@ -35,7 +35,7 @@
 	"settings.requests.plexFriends": "شامل دوستان Plex",
 	"settings.requests.plexFriendsHint": "دوستانی که از Plex وارد کرده‌اید. فهرست‌های تماشای آن‌ها از طریق پیوند Plex شما خوانده می‌شود و سقف‌های هر دوست اعمال می‌شود.",
 	"settings.requests.plexFriendsNoLink": "ابتدا Plex را در تنظیمات › ورود پیوند دهید.",
-	"settings.requests.plexFriendsNone": "هنوز کسی از Plex وارد نشده است.",
+	"settings.requests.plexFriendsNone": "هنوز کسی از Plex وارد نشده است",
 	"settings.requests.plexFriendsRead": "فهرست تماشا {when} بررسی شد",
 	"settings.requests.plexFriendsNotYet": "فهرست تماشا هنوز بررسی نشده",
 	"settings.requests.plexFriendsAsked": "درخواست‌ها: {n}",

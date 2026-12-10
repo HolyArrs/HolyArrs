@@ -37,7 +37,7 @@
 	"settings.requests.plexFriends": "Plex මිතුරන් ඇතුළත් කරන්න",
 	"settings.requests.plexFriendsHint": "ඔබ Plex වෙතින් ආයාත කළ මිතුරන්. ඔවුන්ගේ නැරඹුම් ලැයිස්තු ඔබේ Plex සබැඳිය හරහා කියවෙන අතර, සෑම මිතුරෙකුගේම සීමා අදාළ වේ.",
 	"settings.requests.plexFriendsNoLink": "පළමුව සැකසුම් › පිවිසුම හි Plex සම්බන්ධ කරන්න.",
-	"settings.requests.plexFriendsNone": "තවම කිසිවෙකු Plex වෙතින් ආයාත කර නැත.",
+	"settings.requests.plexFriendsNone": "තවම කිසිවෙකු Plex වෙතින් ආයාත කර නැත",
 	"settings.requests.plexFriendsRead": "නැරඹුම් ලැයිස්තුව {when} පරීක්ෂා කළා",
 	"settings.requests.plexFriendsNotYet": "නැරඹුම් ලැයිස්තුව තවම පරීක්ෂා කර නැත",
 	"settings.requests.plexFriendsAsked": "ඉල්ලීම්: {n}",

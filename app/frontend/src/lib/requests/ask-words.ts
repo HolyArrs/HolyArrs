@@ -67,7 +67,7 @@ export function limitLine(l: AskLimit | null, kind: LimitKind, now = Date.now())
 	if (!l || l.no_limit) return '';
 	const k = l[kind];
 	if (!k || k.no_limit) return '';
-	if (k.left > 0) return t('requests.limit.left', { asks: kindAsks(kind, k.left), limit: k.per_week });
+	if (k.left > 0) return t('requests.limit.leftAll', { list: kindAsks(kind, k.left) });
 	const wait = k.retry_at ? waitWords(Date.parse(k.retry_at) - now) : t('requests.wait.fewDays');
 	return t('requests.limit.used', { asks: kindAsks(kind, k.per_week), wait });
 }
@@ -75,6 +75,19 @@ export function limitLine(l: AskLimit | null, kind: LimitKind, now = Date.now())
 /** limitLine for each of the kinds, leaving out kinds with no limit. */
 export function limitLines(l: AskLimit | null, kinds: LimitKind[] = limitKinds, now = Date.now()): { kind: LimitKind; text: string }[] {
 	return kinds.map((kind) => ({ kind, text: limitLine(l, kind, now) })).filter((x) => x.text);
+}
+
+/** The limits on as few lines as possible: what is left on one line ("9 movie requests · 10 show requests left this week"), then each used-up kind. */
+export function limitSummary(l: AskLimit | null, kinds: LimitKind[] = limitKinds, now = Date.now()): string[] {
+	const left: string[] = [];
+	const used: string[] = [];
+	for (const kind of kinds) {
+		const k = l && !l.no_limit ? l[kind] : null;
+		if (!k || k.no_limit) continue;
+		if (k.left > 0) left.push(kindAsks(kind, k.left));
+		else used.push(limitLine(l, kind, now));
+	}
+	return [...(left.length ? [t('requests.limit.leftAll', { list: left.join(' · ') })] : []), ...used];
 }
 
 export const momentWords: Record<string, [string, string]> = {

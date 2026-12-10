@@ -57,6 +57,7 @@
 	"arrapi.keys.revoke": "Batalkan",
 	"arrapi.ai.title": "Sambungkan apl AI",
 	"arrapi.ai.startAgain": "Mula semula daripada apl AI anda.",
+	"arrapi.ai.linkGone": "Pautan ini telah tamat tempoh atau tidak lengkap.",
 	"arrapi.ai.loading": "Memuatkan…",
 	"arrapi.ai.connected": "{name} bersambung",
 	"arrapi.ai.connectedBody": "Kembali ke {name}; anda boleh menutup tab ini. Untuk memutuskan sambungannya kemudian, batalkan kuncinya di bawah Tetapan, Apl AI.",

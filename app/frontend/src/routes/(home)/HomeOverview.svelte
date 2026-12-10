@@ -2,6 +2,7 @@
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import type { Snippet } from 'svelte';
 	import { to } from '#lib/core/paths.ts';
+	import { session } from '#lib/core/session.svelte.ts';
 	import { bytes, percent, agoLong, duration } from '#lib/core/format.ts';
 	import { n, tileWord, uncheckedLine, type HomeAnswer, type HomeCard } from './home.ts';
 	import { sized } from '#lib/core/tmdb-image.ts';
@@ -209,7 +210,7 @@
 				<a class="tile stat {cls}" href={to('/explore')}>
 					{@render head('compass', 'green', t('home.explore'))}
 					<span class="word">{t('home.findSomethingNew')}</span>
-					<span class="sm">{t('home.pickWhatToAsk')}</span>
+					{#if session.can('ask')}<span class="sm">{t('home.pickWhatToAsk')}</span>{/if}
 				</a>
 			{:else if key === 'popular'}
 				<a class="tile stat {cls}" class:art={!!popArt} href={to('/popular')}>

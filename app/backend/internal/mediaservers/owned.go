@@ -134,6 +134,12 @@ func (l *Linker) ReadOwnedSoon() {
 	if l.Paused {
 		return
 	}
+	l.mu.Lock()
+	stopped := l.stopped
+	l.mu.Unlock()
+	if stopped { // shutting down: Wait would wait for it
+		return
+	}
 	l.owned.mu.Lock()
 	if l.owned.stop != nil {
 		l.owned.stop() // a newer read replaces one still going

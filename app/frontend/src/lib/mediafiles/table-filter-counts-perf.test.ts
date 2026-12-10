@@ -49,4 +49,17 @@ describe('filterCounts single-pass', () => {
 		expect(got.subs).toBe(2);
 		expect(got.watched).toBe(1);
 	});
+	it('runs each lookup once per title even when every filter is on', () => {
+		const titles = Array.from({ length: 50 }, (_, i) => ({ id: i + 1, kind: 'movie', name: 'T' + i, state: 'active', keep_up_to_date: i % 2 === 0, copy: { codec: 'hevc' }, slots: [] })) as unknown as TitleView[];
+		const calls = { askers: 0, seriesOf: 0, subsMissing: 0, watchedAnyone: 0 };
+		const ctx: FilterContext = {
+			me: 7,
+			askers: (t) => (calls.askers++, t.id % 3 ? [7] : [9]),
+			seriesOf: (t) => (calls.seriesOf++, t.id % 4 ? 1 : undefined),
+			subsMissing: (t) => (calls.subsMissing++, t.id % 5 !== 0),
+			watchedAnyone: (t) => (calls.watchedAnyone++, t.id % 2 === 0)
+		};
+		filterCounts(titles, { ...noFilter, asker: 'me', series: 1, subs: true, watched: true }, ctx);
+		for (const n of Object.values(calls)) expect(n).toBeLessThanOrEqual(titles.length);
+	});
 });

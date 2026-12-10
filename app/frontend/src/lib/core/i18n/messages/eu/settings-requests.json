@@ -37,7 +37,7 @@
 	"settings.requests.plexFriends": "Sartu Plex-eko lagunak",
 	"settings.requests.plexFriendsHint": "Plex-etik inportatutako lagunak. Haien ikusteko zerrendak zure Plex loturaren bidez irakurtzen dira, eta lagun bakoitzaren mugak aplikatzen dira.",
 	"settings.requests.plexFriendsNoLink": "Lotu Plex lehenik Ezarpenak › Saio-hasiera atalean.",
-	"settings.requests.plexFriendsNone": "Oraindik ez da inor inportatu Plex-etik.",
+	"settings.requests.plexFriendsNone": "Oraindik ez da inor inportatu Plex-etik",
 	"settings.requests.plexFriendsRead": "Ikusteko zerrenda egiaztatuta: {when}",
 	"settings.requests.plexFriendsNotYet": "Ikusteko zerrenda oraindik egiaztatu gabe",
 	"settings.requests.plexFriendsAsked": "Eskaerak: {n}",
