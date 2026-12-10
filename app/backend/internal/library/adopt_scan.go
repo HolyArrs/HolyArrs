@@ -188,13 +188,15 @@ func (s *Service) Rescan(ctx context.Context, by domain.Actor) (RescanResult, er
 		return res, err
 	}
 	for _, lf := range lfs {
-		unlock, err := s.Store.LockFilesCtx(ctx)
-		if err != nil {
-			return res, err
-		}
-		res.Folders++
-		err = s.rescanFolder(ctx, lf, 0, &res, &backfillLeft, by)
-		unlock()
+		err := func() error {
+			unlock, err := s.Store.LockFilesCtx(ctx)
+			if err != nil {
+				return err
+			}
+			defer unlock()
+			res.Folders++
+			return s.rescanFolder(ctx, lf, 0, &res, &backfillLeft, by)
+		}()
 		if err != nil {
 			return res, err
 		}
