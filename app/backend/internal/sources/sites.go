@@ -66,6 +66,7 @@ var Sites = []Site{
 	{ID: "limetorrents", Name: "LimeTorrents", URL: "https://www.limetorrents.lol", Kinds: []string{"movie", "tv", "music"}, GapMS: 2000, PerHour: 100, TimeoutMS: 20000},
 	{ID: "tokyotoshokan", Name: "Tokyo Toshokan", URL: "https://www.tokyotosho.info", Kinds: []string{"movie", "tv"}, GapMS: 2000, PerHour: 100, TimeoutMS: 20000},
 	{ID: "bangumimoe", Name: "Bangumi Moe", URL: "https://bangumi.moe", Kinds: []string{"movie", "tv"}, GapMS: 2000, PerHour: 100, TimeoutMS: 20000},
+	{ID: "torrentdownload", Name: "TorrentDownload", URL: "https://www.torrentdownload.info", Kinds: []string{"movie", "tv", "music"}, GapMS: 2000, PerHour: 100, TimeoutMS: 20000},
 }
 
 // SiteByID finds a built-in site.
@@ -165,6 +166,8 @@ func (c *Client) siteCall(ctx context.Context, base, text string, q Query) ([]It
 		return c.tokyoToshokanSearch(ctx, base, q)
 	case "bangumimoe":
 		return c.bangumiMoeSearch(ctx, base, q)
+	case "torrentdownload":
+		return c.torrentDownloadSearch(ctx, base, text, q)
 	case "knaben":
 		body := map[string]any{"search_type": "100%", "search_field": "title", "query": text, "size": 100,
 			"hide_unsafe": true, "hide_xxx": true, "order_by": "seeders", "order_direction": "desc"}
