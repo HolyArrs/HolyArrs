@@ -4,6 +4,7 @@ import (
 	"cmp"
 	"context"
 	"database/sql"
+	"encoding/json"
 	"net/http"
 	"slices"
 	"strconv"
@@ -162,22 +163,47 @@ type EpisodeLine struct {
 
 // episodeLines reads the episodes of a show download's Slots, in order.
 func episodeLines(ctx context.Context, db *sql.DB, slotIDs []int64) []EpisodeLine {
-	out := []EpisodeLine{}
+	byID := episodeLinesMap(ctx, db, slotIDs)
+	out := make([]EpisodeLine, 0, len(byID))
+	seen := map[int64]bool{}
 	for _, id := range slotIDs {
+		if seen[id] {
+			continue
+		}
+		seen[id] = true
+		if e, ok := byID[id]; ok {
+			out = append(out, e)
+		}
+	}
+	SortLines(out)
+	return out
+}
+
+func episodeLinesMap(ctx context.Context, db *sql.DB, slotIDs []int64) map[int64]EpisodeLine {
+	out := map[int64]EpisodeLine{}
+	if len(slotIDs) == 0 {
+		return out
+	}
+	raw, _ := json.Marshal(slotIDs)
+	rows, err := db.QueryContext(ctx, `SELECT s.id, s.state, i.kind, CASE i.kind WHEN 'track' THEN COALESCE(json_extract(i.numbers, '$.disc'), 1) ELSE json_extract(i.numbers, '$.season') END,
+		CASE i.kind WHEN 'track' THEN json_extract(i.numbers, '$.track') ELSE json_extract(i.numbers, '$.episode') END, i.name
+		FROM slots s JOIN items i ON i.id = s.item_id WHERE s.id IN (SELECT value FROM json_each(?))`, string(raw))
+	if err != nil {
+		return out
+	}
+	defer rows.Close()
+	for rows.Next() {
 		var e EpisodeLine
 		var season, episode sql.NullInt64
 		var name sql.NullString
 		var kind string
-		if db.QueryRowContext(ctx, `SELECT s.id, s.state, i.kind, CASE i.kind WHEN 'track' THEN COALESCE(json_extract(i.numbers, '$.disc'), 1) ELSE json_extract(i.numbers, '$.season') END,
-			CASE i.kind WHEN 'track' THEN json_extract(i.numbers, '$.track') ELSE json_extract(i.numbers, '$.episode') END, i.name
-			FROM slots s JOIN items i ON i.id = s.item_id WHERE s.id = ?`, id).Scan(&e.SlotID, &e.State, &kind, &season, &episode, &name) != nil {
+		if rows.Scan(&e.SlotID, &e.State, &kind, &season, &episode, &name) != nil {
 			continue
 		}
 		e.Season, e.Episode, e.Name = int(season.Int64), int(episode.Int64), name.String
 		labelLine(&e, kind)
-		out = append(out, e)
+		out[e.SlotID] = e
 	}
-	SortLines(out)
 	return out
 }
 
