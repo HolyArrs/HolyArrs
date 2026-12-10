@@ -586,6 +586,13 @@ func place(s mediafiles.PlanStep, ops Ops, resumeFrom time.Time) mediafiles.Plac
 		return r
 	}
 	if errors.Is(linkErr, fs.ErrExist) {
+		if s.Move && sameFile(s.SourceFile, s.TargetPath) {
+			// The move linked the target but could not drop the source
+			// (#1847): the file is in place, the download keeps its name.
+			r.Outcome, r.PlacedBy = "placed", "hardlink"
+			r.Error = moveNote
+			return r
+		}
 		r.Outcome, r.Error = "refused", "a file appeared at the target"
 		return r
 	}
