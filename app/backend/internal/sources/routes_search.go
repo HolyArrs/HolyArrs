@@ -90,7 +90,7 @@ func releaseView(x domain.Release) ReleaseView {
 			v.SlotID = &id
 		}
 	}
-	v.Read = readOf(x.Parsed)
+	v.Read = ReadOf(x.Parsed)
 	v.Outcome, _ = x.Verdict["outcome"].(string)
 	v.Passed, _ = x.Verdict["passed"].(bool)
 	v.GoodEnough, _ = x.Verdict["good_enough"].(bool)

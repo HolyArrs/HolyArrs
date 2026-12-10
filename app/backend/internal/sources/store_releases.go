@@ -271,8 +271,9 @@ func passOverHeldReleaseTx(tx *sql.Tx, releaseID int64, by domain.Actor) error {
 // for the Slot, whole or for it alone.
 func turnedDownNames(ctx context.Context, db *sql.DB, slotID int64) ([]string, error) {
 	rows, err := db.QueryContext(ctx, `SELECT name, COALESCE(info_hash, '') FROM releases
-		WHERE state = 'turned_down' AND EXISTS (SELECT 1 FROM json_each(COALESCE(json_extract(verdict, '$.turned_down_slot_ids'), matched_slot_ids))
-			WHERE value = ?) OR EXISTS (SELECT 1 FROM json_each(json_extract(verdict, '$.turned_down_slot_ids')) WHERE value = ?)`, slotID, slotID)
+		WHERE (state = 'turned_down' AND EXISTS (SELECT 1 FROM json_each(COALESCE(json_extract(verdict, '$.turned_down_slot_ids'), matched_slot_ids))
+			WHERE value = ?))
+		OR (json_extract(verdict, '$.turned_down_slot_ids') IS NOT NULL AND EXISTS (SELECT 1 FROM json_each(json_extract(verdict, '$.turned_down_slot_ids')) WHERE value = ?))`, slotID, slotID)
 	if err != nil {
 		return nil, err
 	}

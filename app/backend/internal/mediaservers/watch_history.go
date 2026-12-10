@@ -166,6 +166,10 @@ func (l *Linker) ReadWatchHistorySoon() {
 		return
 	}
 	l.mu.Lock()
+	if l.stopped { // shutting down: Wait would wait for it
+		l.mu.Unlock()
+		return
+	}
 	if l.stopRead != nil {
 		l.stopRead() // a newer read replaces one still going
 	}

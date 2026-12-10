@@ -172,6 +172,8 @@
 	"downloads.dp.editionUnknown": "មិនស្គាល់បោះពុម្ព ដូច្នេះមិនអាចដាក់ឯកសារបានទេ។",
 	"downloads.dp.copyInPlace": "ឯកសារនេះមិនអាចជំនួសច្បាប់ចម្លងដែលមាននៅទីនេះបានទេ។ វាជារបស់កំណែផ្សេង។",
 	"downloads.dp.hasCopy": "មានច្បាប់ចម្លងក្នុងបណ្ណាល័យរួចហើយ។",
+	"downloads.dp.onDisk": "នៅលើថាស",
+	"downloads.dp.incoming": "បានទាញយក",
 	"downloads.dp.lastRelease": "ការចេញផ្សាយចុងក្រោយរបស់វា",
 	"downloads.dp.more": "ច្រើនទៀត",
 	"downloads.dp.moreChoices": "ជម្រើសច្រើនទៀត",
