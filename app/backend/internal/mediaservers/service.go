@@ -308,6 +308,9 @@ type Linker struct {
 	stopLabel context.CancelFunc
 	// stopScanLabel ends the tries LabelAfterScan is waiting on.
 	stopScanLabel context.CancelFunc
+	// stopped is set by Stop: a send still running after it starts no new
+	// label tries, so shutdown never waits on them.
+	stopped bool
 	// Langs reads language codes for default tracks.
 	Langs TrackLanguages
 	// tracking lets one default track pass run at a time; stopTracks ends
@@ -483,6 +486,7 @@ func (l *Linker) Wait() { l.wg.Wait() }
 func (l *Linker) Stop() {
 	l.mu.Lock()
 	defer l.mu.Unlock()
+	l.stopped = true
 	if l.stopRead != nil {
 		l.stopRead()
 	}
