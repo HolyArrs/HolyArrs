@@ -399,6 +399,10 @@ func TestDedupe_SameNameDifferentHash(t *testing.T) {
 			mkp(2, "A", "g1", "", "usenet"), mkp(1, "a", "g2", "", "torrent")}, []string{"g1", "g2"}},
 		{"two Usenet Sources, same name", []found{
 			mkp(2, "A", "g1", "", "usenet"), mkp(3, "a", "g2", "", "usenet")}, []string{"g1"}},
+		{"two torrents, one hashless, from two Sources", []found{
+			mkp(1, "A", "g1", "aa", "torrent"), mkp(2, "a", "g2", "", "torrent")}, []string{"g1"}},
+		{"no protocol given still merges same names", []found{
+			mk(1, "A", "g1", ""), mk(2, "a", "g2", "")}, []string{"g1"}},
 		{"empty", nil, nil},
 	}
 	for _, c := range cases {
