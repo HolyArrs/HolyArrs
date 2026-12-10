@@ -10,7 +10,7 @@ import (
 // listInviteViews lists the newest 200 invites with who made and used them.
 func listInviteViews(ctx context.Context, q conn) ([]InviteView, error) {
 	rows, err := q.QueryContext(ctx, `SELECT i.hash, i.role, i.perms, i.note, c.name, i.created_at, i.expires_at, i.used_at, u.name,
-		i.max_rating, i.rating_country, i.max_uses, i.uses, i.media_server_id
+		i.max_rating, i.rating_country, i.hidden_parts, i.max_uses, i.uses, i.media_server_id
 		FROM invites i JOIN users c ON c.id = i.created_by LEFT JOIN users u ON u.id = i.used_by ORDER BY i.created_at DESC LIMIT 200`)
 	if err != nil {
 		return nil, err
@@ -21,7 +21,7 @@ func listInviteViews(ctx context.Context, q conn) ([]InviteView, error) {
 		var v InviteView
 		var perms string
 		var usedAt, usedBy sql.NullString
-		if err := rows.Scan(&v.ID, &v.Role, &perms, &v.Note, &v.CreatedBy, &v.CreatedAt, &v.ExpiresAt, &usedAt, &usedBy, &v.MaxRating, &v.RatingCountry, &v.MaxUses, &v.Uses, &v.MediaServer); err != nil {
+		if err := rows.Scan(&v.ID, &v.Role, &perms, &v.Note, &v.CreatedBy, &v.CreatedAt, &v.ExpiresAt, &usedAt, &usedBy, &v.MaxRating, &v.RatingCountry, hiddenParts{&v.HiddenParts}, &v.MaxUses, &v.Uses, &v.MediaServer); err != nil {
 			return nil, err
 		}
 		v.Perms = parsePerms(perms)
@@ -144,4 +144,16 @@ func markInviteUsed(ctx context.Context, q conn, now string, userID int64, hash 
 	}
 	_, err = q.ExecContext(ctx, "INSERT INTO invite_uses(hash, user_id, used_at) VALUES (?, ?, ?)", hash, userID, now)
 	return n, err
+}
+
+// setInviteHidden saves the Library parts the invite's new people never see.
+func setInviteHidden(ctx context.Context, q conn, hidden, hash string) error {
+	_, err := q.ExecContext(ctx, "UPDATE invites SET hidden_parts = ? WHERE hash = ?", hidden, hash)
+	return err
+}
+
+// copyInviteHidden gives the new person id the invite's Library access.
+func copyInviteHidden(ctx context.Context, q conn, hash string, id int64) error {
+	_, err := q.ExecContext(ctx, "UPDATE users SET hidden_parts = (SELECT hidden_parts FROM invites WHERE hash = ?) WHERE id = ?", hash, id)
+	return err
 }

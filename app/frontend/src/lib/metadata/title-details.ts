@@ -108,6 +108,7 @@ export function fromMetadata(kind: DetailKind, tmdb: string, raw: Raw): TitleDet
 		titleId: num(raw.title_id),
 		ownedOn: Array.isArray(raw.owned_on) && raw.owned_on.length ? raw.owned_on.filter((x): x is string => typeof x === 'string') : undefined,
 		hidden: raw.hidden === true || undefined,
+		partial: raw.partial === true || undefined,
 		hides: Array.isArray(raw.hides) ? (raw.hides as Hide[]) : undefined
 	};
 }

@@ -13,9 +13,9 @@
 	import LoadError from '#lib/ui/LoadError.svelte';
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import MoreOptions from '#lib/ui/MoreOptions.svelte';
-	import { choosePreset, presetOf, presetOptions, tickPerm, type Mix, Sessions, UserMediaLink, DeletePersonAsk, focusAfterAsk, InviteLinks, InviteMediaPicker, NewPeopleCard, PermLine, type NewPeople, type Invite, kidLabel, ratingChoices } from '#lib/accounts/index.ts';
+	import { choosePreset, presetOf, presetOptions, tickPerm, type Mix, Sessions, AppTokens, UserMediaLink, DeletePersonAsk, focusAfterAsk, InviteLinks, InviteMediaPicker, NewPeopleCard, PermLine, type NewPeople, type Invite, kidLabel, ratingChoices } from '#lib/accounts/index.ts';
 	import type { AskSettings, LimitKind, LimitRow, PersonQualities, QualityLine } from '#lib/requests/index.ts';
-	import { PersonFolders, QualityPicker, kindAsks } from '#lib/requests/index.ts';
+	import { PersonFolders, QualityPicker, kindAsks, limitValue } from '#lib/requests/index.ts';
 	import { onMount } from 'svelte';
 	import { afterNavigate } from '$app/navigation';
 	import { to } from '#lib/core/paths.ts';
@@ -43,6 +43,7 @@
 		max_rating?: string;
 		rating_country?: string;
 		off_reason?: string;
+		hidden_parts?: string[];
 	}
 
 	const permWord = $derived<Record<Perm, string>>({
@@ -103,6 +104,7 @@
 	let role = $state<'admin' | 'member'>('member'); // new invite
 	let perms = $state<Perm[]>([...defaults.member]);
 	let maxRating = $state('');
+	let inviteHidden = $state<string[]>([]); // Library parts the new people never see
 	let note = $state('');
 	let days = $state(7);
 	// A link takes one person and ends unless asked otherwise: 0 days is no end date, 0 people no limit. An admin link always takes one and ends.
@@ -129,6 +131,7 @@
 	let editRole = $state<'admin' | 'member'>('member');
 	let editPerms = $state<Perm[]>([]);
 	let editMax = $state('');
+	let editHidden = $state<string[]>([]);
 	let saving = $state(false);
 	let dialog: HTMLDialogElement | undefined = $state();
 
@@ -195,14 +198,6 @@
 			.catch(() => {});
 	}
 
-	/** Reads one box: '' is the default, otherwise 0 to 1000. */
-	function limitValue(v: string | number): number | null | undefined {
-		const s = String(v ?? '').trim();
-		if (s === '') return null;
-		const n = Number(s);
-		return Number.isInteger(n) && n >= 0 && n <= 1000 ? n : undefined;
-	}
-
 	function pickRole(r: 'admin' | 'member') {
 		role = r;
 		if (r === 'admin') {
@@ -212,10 +207,6 @@
 		mixes['invite-preset'] = null;
 		maxRating = '';
 		perms = (r === 'member' ? memberDefaults : defaults[r].filter((p) => session.can(p))).slice();
-	}
-
-	function toggle(list: Perm[], p: Perm, on: boolean): Perm[] {
-		return tickPerm(list, p, on);
 	}
 
 	function savedNewPeople(next: NewPeople) {
@@ -230,7 +221,7 @@
 		e.preventDefault();
 		making = true;
 		try {
-			const r = await api.post<{ path: string; max_uses: number }>('/users/invites', { role, perms, note: note.trim(), days, max_uses: uses, max_rating: maxRating, rating_country: 'US', ...(role === 'member' && mediaPick ? mediaPick : {}) });
+			const r = await api.post<{ path: string; max_uses: number }>('/users/invites', { role, perms, note: note.trim(), days, max_uses: uses, max_rating: maxRating, rating_country: 'US', hidden_parts: inviteHidden, ...(role === 'member' && mediaPick ? mediaPick : {}) });
 			link = location.origin + to(r.path);
 			linkOnce = r.max_uses === 1;
 			note = '';
@@ -297,6 +288,7 @@
 		editRole = u.role === 'admin' ? 'admin' : 'member';
 		editPerms = [...u.perms];
 		editMax = u.max_rating ?? '';
+		editHidden = [...(u.hidden_parts ?? [])];
 		const l = limits[u.id];
 		editLimits = {
 			movies: l?.movies_per_week == null ? '' : String(l.movies_per_week),
@@ -326,7 +318,7 @@
 	async function saveEdit(e: SubmitEvent) {
 		e.preventDefault();
 		if (!editing) return;
-		const body: Record<string, unknown> = { perms: editPerms, max_rating: editRole === 'admin' ? '' : editMax, rating_country: 'US' };
+		const body: Record<string, unknown> = { perms: editPerms, max_rating: editRole === 'admin' ? '' : editMax, rating_country: 'US', hidden_parts: editHidden };
 		if (isOwner) body.role = editRole;
 		const u = editing;
 		const row = limits[u.id];
@@ -513,6 +505,17 @@
 	<InviteLinks {invites} {roleWord} onchange={load} />
 {/if}
 
+<!-- Library access (#1346): a part turned off here is never shown to the person. Never offered for the owner. -->
+{#snippet libraryAccess(hidden: string[], set: (next: string[]) => void, name: string)}
+	<fieldset class="field" aria-describedby="{name}-hint">
+		<legend class="label">{t('settings.users.libraryAccess')}</legend>
+		{#each [['movies', t('settings.users.accessMovies')], ['shows', t('settings.users.accessShows')], ['music', t('settings.users.accessMusic')]] as [part, label] (part)}
+			<label class="checkline"><input type="checkbox" data-testid="{name}-{part}" checked={!hidden.includes(part)} onchange={(e) => set(e.currentTarget.checked ? hidden.filter((x) => x !== part) : [...hidden, part])} /><span>{label}</span></label>
+		{/each}
+		<span id="{name}-hint" class="hint">{t('settings.users.libraryAccessHint')}</span>
+	</fieldset>
+{/snippet}
+
 {#snippet presetPicker(list: Perm[], set: (next: Perm[]) => void, name: string, max: string, setMax: (m: string) => void)}
 	{@const current = presetOf(list, grantable, max)}
 	<div class="field">
@@ -555,6 +558,7 @@
 	{#if devicesOf}
 		<h2 id="h-devices" class="h2">{t('settings.users.devicesOf', { name: devicesOf.name })}</h2>
 		<Sessions path="/users/{devicesOf.id}/sessions" name={devicesOf.name} />
+		<AppTokens path="/users/{devicesOf.id}/app-tokens" />
 		<div class="row end" style="margin-top: var(--s-4)">
 			<Button variant="plain" type="button" onclick={() => devDialog?.close()}>{t('settings.users.close')}</Button>
 		</div>
@@ -599,9 +603,10 @@
 			<fieldset class="field">
 				<legend class="label">{t('settings.users.may')}</legend>
 				{#each grantable as p (p)}
-					<PermLine perms={editPerms} {p} {permWord} onchange={(on) => { const next = toggle(editPerms, p, on); switched('edit-preset', editPerms, next, editMax); editPerms = next; }} />
+					<PermLine perms={editPerms} {p} {permWord} onchange={(on) => { const next = tickPerm(editPerms, p, on); switched('edit-preset', editPerms, next, editMax); editPerms = next; }} />
 				{/each}
 			</fieldset>
+			{@render libraryAccess(editHidden, (next) => (editHidden = next), 'edit-access')}
 			{#if limits[editing.id] && !limits[editing.id].no_limit}
 				<fieldset class="field" aria-describedby="limits-hint">
 					<legend class="label">{t('settings.users.weeklyLimit')}</legend>
@@ -657,9 +662,10 @@
 			<fieldset class="field">
 				<legend class="label">{t('settings.users.may')}</legend>
 				{#each grantable as p (p)}
-					<PermLine {perms} {p} {permWord} onchange={(on) => { const next = toggle(perms, p, on); switched('invite-preset', perms, next, maxRating); perms = next; }} />
+					<PermLine {perms} {p} {permWord} onchange={(on) => { const next = tickPerm(perms, p, on); switched('invite-preset', perms, next, maxRating); perms = next; }} />
 				{/each}
 			</fieldset>
+			{@render libraryAccess(inviteHidden, (next) => (inviteHidden = next), 'invite-access')}
 			<div class="row">
 				<div class="field grow">
 					<label for="inv-note">{t('settings.users.note')}</label>

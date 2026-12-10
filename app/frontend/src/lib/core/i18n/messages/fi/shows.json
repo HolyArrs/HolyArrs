@@ -101,6 +101,12 @@
 	"shows.versions.cancel": "Peruuta",
 	"shows.versions.save": "Tallenna",
 	"shows.versions.addButton": "Lisää versio",
+	"shows.versions.newSeasons": "Uudet kaudet toiseen kansioon",
+	"shows.versions.newSeasonsIntro": "Jaksot, jotka sinulla jo on, pysyvät paikallaan. Uusi kansio saa vain puuttuvat ja tulevat jaksot.",
+	"shows.versions.newSeasonsLabel": "Uudet kaudet",
+	"shows.versions.newSeasonsGo": "Hae puuttuvat jaksot",
+	"shows.versions.newSeasonsSearching": "Haetaan sarjan {name} puuttuvia jaksoja",
+	"shows.versions.newSeasonsNoFolder": "Lisää ensin toinen sarjakansio, johon HolyArrs saa kirjoittaa (Asetukset > Kirjaston kansiot).",
 	"shows.sheet.noSubs": "Ei tekstityksiä",
 	"shows.sheet.default": "Oletus",
 	"shows.sheet.noneSet": "{head} · ei asetettu",
@@ -227,5 +233,10 @@
 	"shows.page.packAtATime": "{n} jaksoa kerrallaan",
 	"shows.tools.packNote": "Tämä kausi tulee paketistaan {n} jaksoa kerrallaan.",
 	"shows.tools.getNext": "Hae seuraavat {n} jaksoa",
-	"shows.page.packOneAtATime": "1 jakso kerrallaan"
+	"shows.page.packOneAtATime": "1 jakso kerrallaan",
+	"shows.page.seasonFolders": "Tuotantokausikansiot",
+	"shows.page.seasonFoldersFollow": "Noudata nimeämisasetusta",
+	"shows.page.seasonFoldersOn": "Kansio jokaiselle kaudelle",
+	"shows.page.seasonFoldersOff": "Jaksot suoraan sarjan kansioon",
+	"shows.page.seasonFoldersRename": "Mitään ei siirretä nyt. Tiedostot siirtyvät, kun nimeät ne uudelleen."
 }

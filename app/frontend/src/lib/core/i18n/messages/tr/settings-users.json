@@ -140,5 +140,10 @@
 	"settings.users.showFolder": "Dizi klasörü",
 	"settings.users.musicFolder": "Müzik klasörü",
 	"settings.users.sameAsSettings": "Varsayılan",
-	"settings.users.foldersHint": "Bu kişinin onaylanan isteklerinin kaydedildiği yer. Bunu hiç görmez. Varsayılan, İstek kurallarını kullanır."
+	"settings.users.foldersHint": "Bu kişinin onaylanan isteklerinin kaydedildiği yer. Bunu hiç görmez. Varsayılan, İstek kurallarını kullanır.",
+	"settings.users.libraryAccess": "Kütüphane erişimi",
+	"settings.users.libraryAccessHint": "Kapalıyken bu kişi onu hiç görmez.",
+	"settings.users.accessMovies": "Filmler",
+	"settings.users.accessShows": "Diziler",
+	"settings.users.accessMusic": "Müzik"
 }

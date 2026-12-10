@@ -140,5 +140,10 @@
 	"settings.users.showFolder": "番組フォルダー",
 	"settings.users.musicFolder": "音楽フォルダー",
 	"settings.users.sameAsSettings": "初期値",
-	"settings.users.foldersHint": "この人の承認されたリクエストの保存先です。本人には表示されません。初期値はリクエストのルールに従います。"
+	"settings.users.foldersHint": "この人の承認されたリクエストの保存先です。本人には表示されません。初期値はリクエストのルールに従います。",
+	"settings.users.libraryAccess": "ライブラリへのアクセス",
+	"settings.users.libraryAccessHint": "オフにすると、この人には表示されません。",
+	"settings.users.accessMovies": "映画",
+	"settings.users.accessShows": "テレビ番組",
+	"settings.users.accessMusic": "音楽"
 }

@@ -89,7 +89,7 @@
 	"ui.titleReviews.someone": "Noen",
 	"ui.titleReviews.watchingNow": "{count} ser på nå",
 	"ui.titleReviews.noScoreYet": "Ingen poeng ennå.",
-	"ui.titleReviews.nothingHereYet": "Ingenting her ennå.",
+	"ui.titleReviews.nothingHereYet": "Ingenting her ennå",
 	"ui.titleReviews.showIt": "Vis den",
 	"ui.titleReviews.more": "Mer",
 	"ui.titleReviews.fromAuthor": "fra {author}",
@@ -210,6 +210,7 @@
 	"ui.titleStatus.missing": "Mangler",
 	"ui.titleStatus.waiting": "Venter",
 	"ui.titleStatus.approved": "Godkjent",
+	"ui.titleStatus.approvedLooking": "Godkjent · leter etter en kopi",
 	"ui.titleStatus.declined": "Avslått",
 	"ui.titleStatus.failed": "Feilet",
 	"ui.titleStatus.comingSoon": "Kommer snart",
@@ -234,5 +235,6 @@
 	"ui.ask.turnOff": "Slå av",
 	"ui.ask.markFailed": "Merk som mislykket",
 	"ui.ask.reset": "Tilbakestill",
-	"ui.ask.import": "Importer"
+	"ui.ask.import": "Importer",
+	"ui.chip.excluded": "utelatt"
 }

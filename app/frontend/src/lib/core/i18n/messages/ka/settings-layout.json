@@ -1,0 +1,15 @@
+{
+	"settings.layout.settings": "პარამეტრები",
+	"settings.layout.home": "მთავარი",
+	"settings.layout.sections": "პარამეტრების განყოფილებები",
+	"settings.layout.needsAttention": "საჭიროებს ყურადღებას",
+	"settings.layout.needsAttentionLower": "საჭიროებს ყურადღებას",
+	"settings.layout.blocked": "ამის შეცვლა არ შეგიძლიათ",
+	"settings.layout.backToSettings": "პარამეტრებში დაბრუნება",
+	"settings.layout.setPasswordFirst": "ჯერ დააყენეთ პაროლი",
+	"settings.layout.setPasswordDesc": "გასაღებებს, პაროლებს, ხალხს და სარეზერვო ასლებს HolyArrs-ის პაროლი სჭირდება. ჯერ არ გაქვთ.",
+	"settings.layout.setPasswordLabel": "პაროლის დაყენება",
+	"settings.layout.signInAgainTitle": "ჯერ ხელახლა შედით",
+	"settings.layout.confirmPasswordLabel": "დაადასტურეთ პაროლი",
+	"settings.layout.confirmPasswordDesc": "გასაღებებს, პაროლებს, ხალხს და სარეზერვო ასლებს თქვენი პაროლი სჭირდება. მოქმედებს 10 წუთი."
+}

@@ -22,6 +22,7 @@ const (
 	ListTMDB        = "tmdb_list"
 	ListTrakt       = "trakt_list"
 	ListMDBList     = "mdblist_list"
+	ListSimkl       = "simkl_list"
 	OutsideListSync = "sync_outside_lists"
 )
 
@@ -88,6 +89,10 @@ func NormalListRef(kind, ref string) (string, error) {
 		}
 		if m := traktPair.FindStringSubmatch(ref); m != nil {
 			return ref, nil
+		}
+	case ListSimkl:
+		if s := strings.ToLower(ref); simklStatus(s) {
+			return s, nil
 		}
 	case ListMDBList:
 		if m := mdblistURL.FindStringSubmatch(ref); m != nil {
@@ -283,6 +288,9 @@ func describe(r OutsideListResult) string {
 	s := fmt.Sprintf("%d on the list, %d added, %d already in the Library, %d on the Never-add list", r.Found, r.Added, r.Already, r.NeverAdd)
 	if r.Failed > 0 {
 		s += fmt.Sprintf(", %d could not be added", r.Failed)
+	}
+	if r.Owned > 0 {
+		s += fmt.Sprintf(", %d skipped as already on a media server", r.Owned)
 	}
 	if r.Skipped > 0 {
 		s += fmt.Sprintf(", %d without an id to look up", r.Skipped)

@@ -1,0 +1,10 @@
+{
+	"settings.home.advanced": "అధునాతన",
+	"settings.home.page": "{group} · పేజీ",
+	"settings.home.title": "సెట్టింగ్‌లు",
+	"settings.home.search": "సెట్టింగ్‌లు శోధించు",
+	"settings.home.matching": "సరిపోయే సెట్టింగ్‌లు",
+	"settings.home.noMatch": "సరిపోయే సెట్టింగ్‌లు లేవు",
+	"settings.home.noMatchText": "ఫోల్డర్, కీ లేదా పాస్‌వర్డ్ లాంటి మరో పదం ప్రయత్నించండి.",
+	"settings.home.clear": "శోధన క్లియర్ చేయి"
+}

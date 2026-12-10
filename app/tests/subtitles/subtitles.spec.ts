@@ -279,6 +279,40 @@ test('Show page: the show follows the default languages', async () => {
 	await expect(showCard.getByTestId('subtitle-missing-link')).toContainText('2 subtitles missing');
 });
 
+test('Shows can have default languages of their own, and go back to following', async () => {
+	await page.goto('/settings/subtitles');
+	await page.getByTestId('subtitle-shows-own').check();
+	// The list for shows starts as a copy; take Spanish off it.
+	await expect(page.locator('#def-shows-lang-1')).toHaveValue('es');
+	await page.getByTestId('wish-editor').nth(1).getByTestId('wish-row').nth(1).getByRole('button', { name: /Spanish/ }).click();
+	await page.getByTestId('savebar').getByRole('button', { name: 'Save' }).click();
+	await expect(page.getByText('Subtitle settings saved')).toBeVisible();
+	await page.reload();
+	await expect(page.locator('#def-shows-lang-0')).toHaveValue('en');
+	await expect(page.locator('#def-lang-1')).toHaveValue('es');
+	await axe(page, 'settings subtitles, shows own');
+	// With search off for shows, their list does nothing, so it hides; switching back brings it back.
+	await page.getByTestId('subtitle-search-shows').uncheck();
+	await expect(page.locator('#def-shows-lang-0')).toHaveCount(0);
+	await expect(page.getByTestId('subtitle-shows-own')).toHaveCount(0);
+	await expect(page.locator('#def-lang-0')).toHaveValue('en');
+	await page.getByTestId('subtitle-search-movies').uncheck();
+	await page.getByTestId('subtitle-search-shows').check();
+	await expect(page.locator('#def-lang-0')).toHaveCount(0);
+	await expect(page.locator('#def-shows-lang-0')).toHaveValue('en');
+	await page.getByTestId('subtitle-search-movies').check();
+	await expect(page.locator('#def-lang-1')).toHaveValue('es');
+	await page.goto('/library?kind=show');
+	await page.getByRole('link', { name: /Fennel Clock/ }).first().click();
+	await expect((await openSubtitles(page)).getByTestId('subtitle-wish')).toContainText('English · the default languages');
+	await page.goto('/settings/subtitles');
+	await page.getByTestId('subtitle-shows-own').uncheck();
+	await page.getByTestId('savebar').getByRole('button', { name: 'Save' }).click();
+	await expect(page.getByText('Subtitle settings saved')).toBeVisible();
+	await page.reload();
+	await expect(page.getByTestId('subtitle-shows-own')).not.toBeChecked();
+});
+
 test('Show page: one episode gets its own subtitle languages in its sheet', async () => {
 	await page.goto('/library');
 	await page.getByRole('link', { name: /Fennel Clock/ }).first().click();
@@ -301,6 +335,31 @@ test('Show page: one episode gets its own subtitle languages in its sheet', asyn
 	await sheet.getByTestId('subtitle-search').click();
 	await expect(page.getByText('Searching for subtitles')).toBeVisible();
 	await page.keyboard.press('Escape');
+});
+
+test('search off for shows: the show wants nothing and leaves the missing list; on again it is back', async () => {
+	const save = async (on: boolean) => {
+		await page.goto('/settings/subtitles');
+		await page.getByTestId('subtitle-search-shows').setChecked(on);
+		await page.getByTestId('savebar').getByRole('button', { name: 'Save' }).click();
+		await expect(page.getByText('Subtitle settings saved').first()).toBeVisible();
+	};
+	const openShow = async () => {
+		await page.goto('/library?kind=show');
+		await page.getByRole('link', { name: /Fennel Clock/ }).first().click();
+		return openSubtitles(page);
+	};
+	await save(false);
+	await expect((await openShow()).getByTestId('subtitle-wish')).toContainText('None · search is off for shows');
+	await expect(page.getByTestId('subtitle-off-link')).toHaveAttribute('href', /\/settings\/subtitles$/);
+	await page.goto('/library/missing-subtitles');
+	await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+	await page.waitForLoadState('networkidle');
+	await expect(page.locator('main')).not.toContainText('Fennel Clock');
+	await save(true);
+	await expect(async () => {
+		await expect((await openShow()).getByTestId('subtitle-wish')).toContainText('English · set for this episode', { timeout: 2_000 });
+	}).toPass({ timeout: 30_000 });
 });
 
 test('the subtitle screens fit a phone and pass the accessibility scan', async ({ browser }) => {

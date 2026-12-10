@@ -95,5 +95,11 @@
 	"settings.outsideLists.traktSignOut": "Kirjaudu ulos Traktista",
 	"settings.outsideLists.traktSignedIn": "Kirjauduttu Traktiin",
 	"settings.outsideLists.traktSignedOut": "Kirjauduttu ulos Traktista",
-	"settings.outsideLists.traktClientSecretLabel": "Client secret (vain jos Trakt-sovelluksellasi on sellainen)"
+	"settings.outsideLists.traktClientSecretLabel": "Client secret (vain jos Trakt-sovelluksellasi on sellainen)",
+	"settings.outsideLists.traktOwnerOnly": "Täällä Trakt-palveluun kirjautuu vain omistaja. Kirjaudu omalla Trakt-tililläsi kohdassa <a>Oma tili</a>.",
+	"settings.outsideLists.simklKey": "Simkl-avain",
+	"settings.outsideLists.simklKeySaved": "Simkl-avain tallennettu",
+	"settings.outsideLists.simklInfo": "Simkl-listat tarvitsevat sellaisen Simkl-sovelluksen Client ID:n, jonka teet osoitteessa simkl.com. Se tallennetaan salattuna eikä näytetä enää kokonaan.",
+	"settings.outsideLists.pasteSimklKey": "Liitä Simkl-API-avaimesi",
+	"settings.outsideLists.replaceSimklKey": "Vaihda Simkl-avain"
 }

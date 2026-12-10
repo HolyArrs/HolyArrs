@@ -174,6 +174,7 @@
 	"library.import.askScanRestOne": "1 folder yang ditandakan belum diambil alih. Mengimbas yang selebihnya membuang tandanya. Imbas yang selebihnya?",
 	"library.import.askScanRestMany": "{n} folder yang ditandakan belum diambil alih. Mengimbas yang selebihnya membuang tanda mereka. Imbas yang selebihnya?",
 	"library.import.notCount": "{n} tidak diambil alih. Sebabnya ada dalam senarai di bawah.",
+	"library.import.extraCount": "Direkodkan sebagai salinan tambahan tajuk yang sudah ada dalam Pustaka: {n}.",
 	"library.import.first": "{limit} folder pertama, sehingga {next}.",
 	"library.import.adoptFolder": "Ambil alih {folder}",
 	"library.import.orOne": "Atau salah satu daripada ini",
@@ -414,6 +415,8 @@
 	"library.stats.unit.play.other": "{n} main",
 	"library.byHand.askReplaceOne": "1 fail menggantikan fail yang sudah ada dalam Pustaka. Fail lama pergi ke Baru dipadam. Import?",
 	"library.byHand.askReplaceMany": "{n} fail menggantikan fail yang sudah ada dalam Pustaka. Fail lama pergi ke Baru dipadam. Import?",
+	"library.byHand.askReplaceOneForGood": "1 fail menggantikan fail yang sudah ada dalam Pustaka. Fail lama dipadam kekal, tiada buat asal. Import?",
+	"library.byHand.askReplaceManyForGood": "{n} fail menggantikan fail yang sudah ada dalam Pustaka. Fail lama dipadam kekal, tiada buat asal. Import?",
 	"library.import.interruptedLeft": "Satu import berhenti pada {done} daripada {total} folder kerana anda meninggalkan halamannya. Imbas semula untuk mengambil alih yang selebihnya; folder yang sudah diambil alih dibiarkan seperti sedia ada.",
 	"library.import.interruptedSignedOut": "Satu import berhenti pada {done} daripada {total} folder kerana sesi log masuk anda tamat. Imbas semula untuk mengambil alih yang selebihnya; folder yang sudah diambil alih dibiarkan seperti sedia ada.",
 	"library.import.stillTrying": "HolyArrs tidak menjawab; masih mencuba.",
@@ -514,5 +517,9 @@
 	"library.deleted.deleteFailed": "Fail tidak dapat dipadam",
 	"library.import.seasonsHave": "Episod yang saya ada, serta yang akan datang",
 	"library.import.seasonsHaveHelp": "Episod yang anda sudah ada terus mendapat salinan lebih baik, serta semua yang ditayangkan mulai hari ini. Episod lama yang tiada tidak dicari.",
-	"library.import.keepOff": "Semuanya masuk dengan \"Kekalkan terkini\" dimatikan, seperti yang ditetapkan dalam <a>Lalai filem dan TV</a>."
+	"library.import.keepOff": "Semuanya masuk dengan \"Kekalkan terkini\" dimatikan, seperti yang ditetapkan dalam <a>Lalai filem dan TV</a>.",
+	"library.report.seasonFolders.one": "Folder musim diubah pada {n} tajuk",
+	"library.report.seasonFolders.many": "Folder musim diubah pada {n} tajuk",
+	"library.report.seasonFolders.partOne": "Folder musim diubah pada {ok} daripada {total} tajuk",
+	"library.report.seasonFolders.partMany": "Folder musim diubah pada {ok} daripada {total} tajuk"
 }

@@ -86,5 +86,9 @@
 	"settings.mediaServers.plexAddress": "العنوان المستخدم",
 	"settings.mediaServers.plexRelay": "ترحيل، بطيء",
 	"settings.mediaServers.plexNotLinked": "اربط حساب Plex في الإعدادات > تسجيل الدخول لتختار من خوادمك.",
-	"settings.mediaServers.plexUsesSignIn": "يستخدم تسجيل دخولك إلى Plex، فلا حاجة إلى رمز."
+	"settings.mediaServers.plexUsesSignIn": "يستخدم تسجيل دخولك إلى Plex، فلا حاجة إلى رمز.",
+	"settings.mediaServers.pluginLabel": "الإضافة",
+	"settings.mediaServers.pluginPick": "اختر إضافة",
+	"settings.mediaServers.pluginHint": "تتصل الإضافة بخادمها بنفسها، فلا حاجة لكتابة عنوان أو مفتاح هنا.",
+	"settings.mediaServers.pluginNone": "لا توجد بعد إضافة مثبتة يمكنها العمل كخادم وسائط. أضف واحدة من صفحة الإضافات واسمح لها بالعمل كخادم وسائط."
 }

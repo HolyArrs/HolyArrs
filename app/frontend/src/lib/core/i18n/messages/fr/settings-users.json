@@ -140,5 +140,10 @@
 	"settings.users.showFolder": "Dossier des séries",
 	"settings.users.musicFolder": "Dossier de musique",
 	"settings.users.sameAsSettings": "Par défaut",
-	"settings.users.foldersHint": "Où sont enregistrées les demandes approuvées de cette personne. Elle ne le voit jamais. Par défaut : suit les règles de demande."
+	"settings.users.foldersHint": "Où sont enregistrées les demandes approuvées de cette personne. Elle ne le voit jamais. Par défaut : suit les règles de demande.",
+	"settings.users.libraryAccess": "Accès à la bibliothèque",
+	"settings.users.libraryAccessHint": "Désactivé, cette personne ne le voit jamais.",
+	"settings.users.accessMovies": "Films",
+	"settings.users.accessShows": "Séries",
+	"settings.users.accessMusic": "Musique"
 }

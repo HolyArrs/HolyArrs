@@ -51,7 +51,11 @@
 		const [a, b] = parts.filter(Boolean).concat(['', '']);
 		const sub = [a, b].filter(Boolean).join(' · ');
 		const chip = ep ? (channelShown(e.network, look) ? (e.network ?? '') : '') : e.kind === 'album' ? '' : (e.genres?.[0] ?? '');
-		return { w, sub, a, b, chip, dot: itemDot(e, today) };
+		// Narrow rows say "S36 E9" in place of "Season 36, Episode 9", so the episode number is never cut off.
+		const eps = ep ? [...g.entries].sort((x, y) => (x.season ?? 0) - (y.season ?? 0) || (x.episode ?? 0) - (y.episode ?? 0)) : [];
+		const last = eps.at(-1);
+		const short = ep && a === epw && eps[0] ? `S${eps[0].season ?? 0} E${eps[0].episode ?? 0}${last && last !== eps[0] ? (last.season === eps[0].season ? `–${last.episode ?? 0}` : `–S${last.season ?? 0} E${last.episode ?? 0}`) : ''}` : '';
+		return { w, sub, a, b, chip, short, dot: itemDot(e, today) };
 	};
 	const at = (day: string) => new Date(day + 'T00:00:00');
 </script>
@@ -78,7 +82,7 @@
 						<span class="pic"><CalThumb {e} w={layout === 3 ? 80 : 160} /></span>
 						<span class="main">
 							<span class="ttl">{c.w.title}</span>
-							<span class="sub" data-testid="cal-cap"><span class="s1"><span class="sd {c.dot}" title={dotWord[c.dot]} aria-hidden="true"></span><span class="sr-only">{dotWord[c.dot]}. </span>{#if layout === 2}<span class="tp">{c.w.when}&nbsp;·&nbsp;</span>{/if}{c.a}</span>{#if c.b}<span class="sep">&nbsp;·&nbsp;</span><span class="s2">{c.b}</span>{/if}{#if follows === 'everyone'}<span class="who"><FollowWho {e} size={14} /></span>{/if}</span>
+							<span class="sub" data-testid="cal-cap"><span class="s1"><span class="sd {c.dot}" title={dotWord[c.dot]} aria-hidden="true"></span><span class="sr-only">{dotWord[c.dot]}. </span>{#if layout === 2}<span class="tp">{c.w.when}&nbsp;·&nbsp;</span>{/if}{#if c.short}<span class="ep-long">{c.a}</span><span class="ep-short" aria-hidden="true">{c.short}</span>{:else}{c.a}{/if}</span>{#if c.b}<span class="sep">&nbsp;·&nbsp;</span><span class="s2">{c.b}</span>{/if}{#if follows === 'everyone'}<span class="who"><FollowWho {e} size={14} /></span>{/if}</span>
 						</span>
 						<span class="net">{#if c.chip}<span>{c.chip}</span>{/if}</span>
 						<span class="bell" class:on={e.following}>
@@ -203,6 +207,21 @@
 		.lay3 .s1, .lay3 .s2 { display: inline; }
 		.lay3 .sep { display: inline; }
 		.lay3 .bell { grid-column: 3; }
+	}
+	.ep-short { display: none; }
+	/* Very small phones (320px): no poster, so the show name and episode get the room and rows can be told apart. */
+	@container (max-width: 360px) {
+		.lay1 .rw { grid-template-columns: 52px minmax(0, 1fr) 36px; }
+		.lay2 .rw { grid-template-columns: minmax(0, 1fr) 36px; padding-left: 12px; }
+		.lay1 .pic, .lay2 .pic { display: none; }
+		.lay2 .main { grid-column: 1; }
+		.lay2 .bell { grid-column: 2; }
+		.lay1 .ttl, .lay2 .ttl, .lay3 .ttl { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; line-height: 18px; }
+		.lr.lay1, .lr.lay2, .lr.lay3 { --rh: auto; }
+		.lr .rw { min-height: 56px; padding-block: 6px; }
+		.ep-long { display: none; }
+		.ep-short { display: inline; }
+		.bell :global(.ui-ibtn) { min-width: 36px; min-height: 36px; }
 	}
 	@media (prefers-reduced-motion: reduce) { .bell :global(.ui-ibtn) { transition: none; } }
 </style>

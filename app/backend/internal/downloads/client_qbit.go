@@ -66,6 +66,7 @@ type qbitTorrent struct {
 	InfohashV1  string   `json:"infohash_v1"`
 	Name        string   `json:"name"`
 	Category    string   `json:"category"`
+	Tags        string   `json:"tags"` // comma separated
 	SavePath    string   `json:"save_path"`
 	ContentPath string   `json:"content_path"`
 	Size        int64    `json:"size"`
@@ -621,12 +622,23 @@ func jobFromTorrent(t qbitTorrent) Job {
 	if alt == strings.ToLower(t.Hash) {
 		alt = ""
 	}
-	return Job{ID: strings.ToLower(t.Hash), AltID: alt, Name: t.Name, Category: t.Category, SavePath: save, ContentPath: t.ContentPath,
+	return Job{ID: strings.ToLower(t.Hash), AltID: alt, Name: t.Name, Category: t.Category, Tags: splitTags(t.Tags), SavePath: save, ContentPath: t.ContentPath,
 		Size: t.Size, Progress: t.Progress, Speed: t.DLSpeed, UpSpeed: max(t.UPSpeed, 0), Seeds: max(t.NumSeeds, 0), Peers: max(t.NumLeechs, 0), SeedsTotal: max(t.NumComplete, 0), PeersTotal: max(t.NumIncompl, 0), ETA: eta, State: state, Detail: detail,
 		AddedAt: max(t.AddedOn, 0), Ratio: max(t.Ratio, 0), Limits: t.limits(),
 		DoneAt: max(t.DoneOn, 0), QueuePos: max(t.QueuePos, 0), Tracker: HostOnly(t.Tracker), TrackerProblem: t.problem(),
 		LimitDown: max(t.DLLimit, 0), LimitUp: max(t.UPLimit, 0),
 		LastActivity: max(t.LastAct, 0), SeedingTime: max(t.SeedTime, 0), SeenComplete: max(t.SeenDone, 0), Uploaded: max(t.Uploaded, 0), TimeActive: max(t.TimeActive, 0), Availability: t.avail()}
+}
+
+// splitTags reads qBittorrent's "a, b" tag list; nil when there are none.
+func splitTags(s string) []string {
+	var out []string
+	for _, v := range strings.Split(s, ",") {
+		if v = strings.TrimSpace(v); v != "" {
+			out = append(out, v)
+		}
+	}
+	return out
 }
 
 // moveWait is how long a finished torrent may sit in the temporary folder

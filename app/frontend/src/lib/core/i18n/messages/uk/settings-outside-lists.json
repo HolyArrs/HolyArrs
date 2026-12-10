@@ -95,5 +95,11 @@
 	"settings.outsideLists.traktSignOut": "Вийти з Trakt",
 	"settings.outsideLists.traktSignedIn": "Вхід у Trakt виконано",
 	"settings.outsideLists.traktSignedOut": "Вихід із Trakt виконано",
-	"settings.outsideLists.traktClientSecretLabel": "Client secret (лише якщо він є у вашого застосунку Trakt)"
+	"settings.outsideLists.traktClientSecretLabel": "Client secret (лише якщо він є у вашого застосунку Trakt)",
+	"settings.outsideLists.traktOwnerOnly": "Тут у Trakt входить лише власник. Увійдіть зі своїм Trakt у розділі <a>Мій обліковий запис</a>.",
+	"settings.outsideLists.simklKey": "Ключ Simkl",
+	"settings.outsideLists.simklKeySaved": "Ключ Simkl збережено",
+	"settings.outsideLists.simklInfo": "Спискам Simkl потрібен ідентифікатор клієнта (Client ID) застосунку Simkl, який ти створюєш на simkl.com. Він зберігається зашифрованим і більше не показується повністю.",
+	"settings.outsideLists.pasteSimklKey": "Встав свій ключ API Simkl",
+	"settings.outsideLists.replaceSimklKey": "Замінити ключ Simkl"
 }

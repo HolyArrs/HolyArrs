@@ -1,0 +1,8 @@
+{
+	"metadata.details.tvShow": "Kipindi cha TV",
+	"metadata.details.movie": "Filamu",
+	"metadata.health.downTitle": "Metadata haipatikani",
+	"metadata.health.down": "Utafutaji na picha mpya vimesitishwa hadi irudi. Maktaba yako bado inafanya kazi.",
+	"metadata.health.back": "Metadata imerudi mtandaoni",
+	"metadata.health.fakeIp": "Ruta au VPN yako inaelekeza HolyArrs kwenye anwani bandia (198.18.x.x). Hii kwa kawaida hutoka kwa Clash au Surge. Ongeza {host} kwenye orodha yake ya moja kwa moja. Isiposaidia, weka HOLYARRS_ALLOW_FAKEIP=1 na uanzishe HolyArrs upya."
+}

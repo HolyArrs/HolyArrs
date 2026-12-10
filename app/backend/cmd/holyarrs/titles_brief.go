@@ -5,7 +5,6 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/parts"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
-	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 )
 
 // listTitlesBrief writes GET /api/v1/titles?brief=1 (mediafiles.ListTitlesBrief).
@@ -21,7 +20,7 @@ func (a *handlers) listTitlesBrief(w http.ResponseWriter, r *http.Request, ts []
 // ownedHandlers serve the owned-title marks (mediafiles); the part switches,
 // the Kid limit and the age rating check come from here.
 func (a *handlers) ownedHandlers() *mediafiles.OwnedHandlers {
-	return &mediafiles.OwnedHandlers{Store: a.s.Store, KidMax: a.kidMax, RatingAllows: metadata.RatingAllows,
+	return &mediafiles.OwnedHandlers{Store: a.s.Store, KidMax: a.kidMax,
 		KindOn: func(kind string) bool {
 			p, ok := parts.ForTitleKind(kind)
 			return !ok || a.partIsOn(p) || a.s.Parts.SafeMode

@@ -1,0 +1,8 @@
+{
+	"metadata.details.tvShow": "टिभी शो",
+	"metadata.details.movie": "फिल्म",
+	"metadata.health.downTitle": "मेटाडाटा अफलाइन",
+	"metadata.health.down": "यो नफर्केसम्म खोज र नयाँ कलाकृति रोकिन्छन्। तपाईंको लाइब्रेरी अझै चल्छ।",
+	"metadata.health.back": "मेटाडाटा फेरि अनलाइन",
+	"metadata.health.fakeIp": "तपाईंको राउटर वा VPN ले HolyArrs लाई नक्कली ठेगाना (198.18.x.x) मा पठाउँदैछ। यो प्रायः Clash वा Surge बाट आउँछ। {host} लाई यसको direct सूचीमा थप्नुहोस्। त्यसले काम नगरे HOLYARRS_ALLOW_FAKEIP=1 सेट गरी HolyArrs पुनः सुरु गर्नुहोस्।"
+}

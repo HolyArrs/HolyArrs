@@ -232,7 +232,7 @@ func (t *TMDB) Show(ctx context.Context, id string) (Show, error) {
 				ep.Still = t.images() + "/w780" + e.Still
 			}
 			if e.AirDate != nil {
-				ep.AirDate, ep.AirDay = dayEnd(*e.AirDate)
+				ep.AirDate, ep.AirDay = dayStart(*e.AirDate)
 			}
 			out.Episodes = append(out.Episodes, ep)
 		}

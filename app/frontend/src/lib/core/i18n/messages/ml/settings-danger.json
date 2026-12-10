@@ -1,0 +1,16 @@
+{
+	"settings.danger.stopping": "HolyArrs നിർത്തുന്നു.",
+	"settings.danger.couldnt": "ചെയ്യാനായില്ല: {action}",
+	"settings.danger.title": "അപകട മേഖല",
+	"settings.danger.ownerOnly": "ഉടമയ്ക്കും അഡ്മിനുകൾക്കും മാത്രം",
+	"settings.danger.ask": "{label}?",
+	"settings.danger.yes": "അതെ, {action}",
+	"settings.danger.cancel": "റദ്ദാക്കുക",
+	"settings.danger.expires": "60 സെക്കൻഡിൽ കാലഹരണപ്പെടും",
+	"settings.danger.wholeApp": "മുഴുവൻ ആപ്പ്",
+	"settings.danger.intro": "ഇവ HolyArrs നിർത്തും. Docker-ന്റെ restart policy കുറച്ച് സെക്കൻഡിനുള്ളിൽ വീണ്ടും തുടങ്ങും, policy <code>no</code> ആണെങ്കിൽ ഒഴികെ; അപ്പോൾ container നിങ്ങൾ തന്നെ തുടങ്ങുക. ഓരോന്നും ആദ്യം ചോദിക്കും.",
+	"settings.danger.restart": "HolyArrs റീസ്റ്റാർട്ട്",
+	"settings.danger.safe": "സേഫ് മോഡിൽ റീസ്റ്റാർട്ട്",
+	"settings.danger.shutdown": "ഷട്ട് ഡൗൺ",
+	"settings.danger.safeNote": "സൈൻ ഇൻ, ക്രമീകരണങ്ങൾ, ലൈബ്രറി എന്നിവ മാത്രമായി ഒരിക്കൽ തുടങ്ങും. ഒരു ഭാഗം തുടക്കം തടയുമ്പോൾ ഉപയോഗിക്കുക."
+}

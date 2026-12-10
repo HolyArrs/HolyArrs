@@ -1,0 +1,10 @@
+{
+	"settings.home.advanced": "გაფართოებული",
+	"settings.home.page": "{group} · გვერდი",
+	"settings.home.title": "პარამეტრები",
+	"settings.home.search": "პარამეტრების ძებნა",
+	"settings.home.matching": "შესაბამისი პარამეტრები",
+	"settings.home.noMatch": "შესაბამისი პარამეტრები არ არის",
+	"settings.home.noMatchText": "სცადეთ სხვა სიტყვა, მაგ. საქაღალდე, გასაღები ან პაროლი.",
+	"settings.home.clear": "ძებნის გასუფთავება"
+}

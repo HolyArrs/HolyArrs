@@ -86,5 +86,9 @@
 	"settings.mediaServers.plexAddress": "כתובת לשימוש",
 	"settings.mediaServers.plexRelay": "ממסר, איטי",
 	"settings.mediaServers.plexNotLinked": "קשרו את חשבון ה-Plex בהגדרות > התחברות כדי לבחור מבין השרתים שלכם.",
-	"settings.mediaServers.plexUsesSignIn": "משתמש בהתחברות שלך ל-Plex, כך שאין צורך באסימון."
+	"settings.mediaServers.plexUsesSignIn": "משתמש בהתחברות שלך ל-Plex, כך שאין צורך באסימון.",
+	"settings.mediaServers.pluginLabel": "תוסף",
+	"settings.mediaServers.pluginPick": "בחרו תוסף",
+	"settings.mediaServers.pluginHint": "התוסף מדבר עם השרת שלו בעצמו, כך שאין כאן כתובת או מפתח להקליד.",
+	"settings.mediaServers.pluginNone": "אף תוסף מותקן עדיין לא יכול לפעול כשרת מדיה. הוסיפו אחד בעמוד התוספים ואפשרו לו לפעול כשרת מדיה."
 }

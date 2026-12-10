@@ -192,7 +192,16 @@ func (q *Queue) Enqueue(ctx context.Context, kind string, subject *database.Subj
 // means now). The time is part of the one insert, so no worker can claim
 // the Job before it is set.
 func (q *Queue) EnqueueAt(ctx context.Context, kind string, subject *database.Subject, params map[string]any, dedupeKey string, by database.Actor, runAfter time.Time) (id int64, created bool, err error) {
-	return q.enqueueAt(ctx, kind, subject, params, dedupeKey, by, runAfter, nil)
+	return q.enqueueAt(ctx, kind, subject, params, dedupeKey, by, runAfter, nil, "normal")
+}
+
+// EnqueueIdleAt is EnqueueAt for bulk follow-up work (one search per episode
+// after a season search came up empty): the Job runs after every "normal"
+// one, so a new request or a chosen Release waiting to be sent is not stuck
+// behind hundreds of episode searches. An existing Job with the same dedupe
+// key keeps its priority; a later normal ask for it raises it to normal.
+func (q *Queue) EnqueueIdleAt(ctx context.Context, kind string, subject *database.Subject, params map[string]any, dedupeKey string, by database.Actor, runAfter time.Time) (id int64, created bool, err error) {
+	return q.enqueueAt(ctx, kind, subject, params, dedupeKey, by, runAfter, nil, "idle")
 }
 
 // Start puts Jobs left running by a crash back in the queue and starts the
@@ -340,14 +349,14 @@ func (q *Queue) activeGate() Gate {
 	return q.gate
 }
 
-func (q *Queue) enqueueAt(ctx context.Context, kind string, subject *database.Subject, params map[string]any, dedupeKey string, by database.Actor, runAfter time.Time, prepared any) (id int64, created bool, err error) {
+func (q *Queue) enqueueAt(ctx context.Context, kind string, subject *database.Subject, params map[string]any, dedupeKey string, by database.Actor, runAfter time.Time, prepared any, priority string) (id int64, created bool, err error) {
 	if params == nil {
 		params = map[string]any{}
 	}
 	if runAfter.IsZero() {
 		runAfter = time.Now()
 	}
-	j := &Job{Kind: kind, Subject: subject, Params: params, Priority: "normal", State: "queued",
+	j := &Job{Kind: kind, Subject: subject, Params: params, Priority: priority, State: "queued",
 		MaxAttempts: q.opt.MaxAttempts, RunAfter: runAfter.UTC(), AskedBy: by}
 	if dedupeKey != "" {
 		j.DedupeKey = &dedupeKey
@@ -356,7 +365,12 @@ func (q *Queue) enqueueAt(ctx context.Context, kind string, subject *database.Su
 		if dedupeKey != "" {
 			err := tx.QueryRow("SELECT id FROM jobs WHERE dedupe_key = ? AND state IN ('queued', 'running')", dedupeKey).Scan(&id)
 			if err == nil {
-				return nil
+				// A normal ask for work already waiting idle (a re-search after
+				// a failed download) moves it back up instead of waiting with it.
+				if priority == "normal" {
+					_, err = tx.Exec("UPDATE jobs SET priority = 'normal' WHERE id = ? AND state = 'queued' AND priority = 'idle'", id)
+				}
+				return err
 			}
 			if !errors.Is(err, sql.ErrNoRows) {
 				return err
@@ -667,7 +681,14 @@ func (q *Queue) finish(j Job, result map[string]any, runErr error, code string, 
 		var fe interface{ Final() bool }
 		final := errors.As(runErr, &fe) && fe.Final()
 		if j.Attempt < j.MaxAttempts && code != "no_handler" && !final {
-			next := database.FormatTime(now.Add(q.backoff(j.Attempt)))
+			at := now.Add(q.backoff(j.Attempt))
+			// An error that knows when trying again can work (a Downloader resting
+			// until a set time) waits until then instead of the short backoff.
+			var ra interface{ RetryAt() time.Time }
+			if errors.As(runErr, &ra) && ra.RetryAt().After(at) {
+				at = ra.RetryAt().Add(time.Second)
+			}
+			next := database.FormatTime(at)
 			_, err := tx.Exec("UPDATE jobs SET state = 'queued', run_after = ?, error = ?, updated_at = ? WHERE id = ?", next, string(e), ts, j.ID)
 			return err
 		}

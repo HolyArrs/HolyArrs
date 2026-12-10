@@ -210,6 +210,7 @@
 	"ui.titleStatus.missing": "ขาด",
 	"ui.titleStatus.waiting": "กำลังรอ",
 	"ui.titleStatus.approved": "อนุมัติแล้ว",
+	"ui.titleStatus.approvedLooking": "อนุมัติแล้ว · กำลังหาสำเนา",
 	"ui.titleStatus.declined": "ปฏิเสธแล้ว",
 	"ui.titleStatus.failed": "ล้มเหลว",
 	"ui.titleStatus.comingSoon": "เร็ว ๆ นี้",
@@ -234,5 +235,6 @@
 	"ui.ask.turnOff": "ปิด",
 	"ui.ask.markFailed": "ทำเครื่องหมายว่าล้มเหลว",
 	"ui.ask.reset": "รีเซ็ต",
-	"ui.ask.import": "นำเข้า"
+	"ui.ask.import": "นำเข้า",
+	"ui.chip.excluded": "ไม่รวม"
 }

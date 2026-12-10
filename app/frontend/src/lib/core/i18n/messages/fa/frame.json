@@ -40,6 +40,7 @@
 	"frame.feeds.updateLabel": "به‌روزرسانی",
 	"frame.shell.closeSidebar": "بستن نوار کناری",
 	"frame.tabs.main": "اصلی",
+	"frame.tabs.quick": "پیوندهای سریع",
 	"frame.tabs.attention": "، مورد نیازمند توجه",
 	"frame.sidebar.label": "نوار کناری",
 	"frame.sidebar.home": "خانه HolyArrs",
@@ -103,5 +104,6 @@
 	"frame.feeds.clearNow": "همین حالا پاک شود",
 	"frame.feeds.cleared": "از دانلودر پاک شد",
 	"frame.feeds.clearStill": "هنوز پاک نشده",
-	"frame.error.pageGone": "این صفحه وجود ندارد. شاید پیوند قدیمی یا اشتباه باشد."
+	"frame.error.pageGone": "این صفحه وجود ندارد. شاید پیوند قدیمی یا اشتباه باشد.",
+	"frame.layout.pluginPages": "صفحه‌های افزونه"
 }

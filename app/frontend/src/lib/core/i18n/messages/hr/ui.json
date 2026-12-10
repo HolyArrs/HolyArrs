@@ -89,7 +89,7 @@
 	"ui.titleReviews.someone": "Netko",
 	"ui.titleReviews.watchingNow": "Trenutno gleda: {count}",
 	"ui.titleReviews.noScoreYet": "Još nema ocjene.",
-	"ui.titleReviews.nothingHereYet": "Ovdje još nema ničega.",
+	"ui.titleReviews.nothingHereYet": "Ovdje još nema ničega",
 	"ui.titleReviews.showIt": "Prikaži",
 	"ui.titleReviews.more": "Više",
 	"ui.titleReviews.fromAuthor": "od: {author}",
@@ -210,6 +210,7 @@
 	"ui.titleStatus.missing": "Nedostaje",
 	"ui.titleStatus.waiting": "Čeka",
 	"ui.titleStatus.approved": "Odobreno",
+	"ui.titleStatus.approvedLooking": "Odobreno · traži se kopija",
 	"ui.titleStatus.declined": "Odbijeno",
 	"ui.titleStatus.failed": "Nije uspjelo",
 	"ui.titleStatus.comingSoon": "Uskoro",
@@ -234,5 +235,6 @@
 	"ui.ask.turnOff": "Isključi",
 	"ui.ask.markFailed": "Označi kao neuspjelo",
 	"ui.ask.reset": "Poništi",
-	"ui.ask.import": "Uvezi"
+	"ui.ask.import": "Uvezi",
+	"ui.chip.excluded": "isključeno"
 }

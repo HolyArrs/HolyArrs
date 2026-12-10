@@ -101,6 +101,12 @@
 	"shows.versions.cancel": "Cancel·la",
 	"shows.versions.save": "Desa",
 	"shows.versions.addButton": "Afegeix la versió",
+	"shows.versions.newSeasons": "Nova temporada en una altra carpeta",
+	"shows.versions.newSeasonsIntro": "Els episodis que ja tens es queden on són. La carpeta nova rep només els que falten i els que han de venir.",
+	"shows.versions.newSeasonsLabel": "Temporades noves",
+	"shows.versions.newSeasonsGo": "Aconsegueix els episodis que falten",
+	"shows.versions.newSeasonsSearching": "Es busquen els episodis que falten de {name}",
+	"shows.versions.newSeasonsNoFolder": "Primer afegeix una altra carpeta de sèries on HolyArrs pugui escriure (Configuració > Carpetes de la biblioteca).",
 	"shows.sheet.noSubs": "Sense subtítols",
 	"shows.sheet.default": "Per defecte",
 	"shows.sheet.noneSet": "{head} · cap definit",
@@ -227,5 +233,10 @@
 	"shows.page.packAtATime": "{n} episodis cada vegada",
 	"shows.tools.packNote": "Aquesta temporada ve del seu paquet, {n} episodis cada vegada.",
 	"shows.tools.getNext": "Aconsegueix els propers {n} episodis",
-	"shows.page.packOneAtATime": "1 episodi cada vegada"
+	"shows.page.packOneAtATime": "1 episodi cada vegada",
+	"shows.page.seasonFolders": "Carpetes de temporada",
+	"shows.page.seasonFoldersFollow": "Segueix l'opció de noms",
+	"shows.page.seasonFoldersOn": "Una carpeta per a cada temporada",
+	"shows.page.seasonFoldersOff": "Episodis directament a la carpeta de la sèrie",
+	"shows.page.seasonFoldersRename": "Ara no es mou res. Els fitxers es mouen quan els canvieu el nom."
 }

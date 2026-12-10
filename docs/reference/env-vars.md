@@ -72,6 +72,7 @@ For installs made by a tool, with nobody to open the wizard. HolyArrs reads thes
 | Variable | What it does | Default | Example |
 | --- | --- | --- | --- |
 | `HOLYARRS_SAFE_MODE` | Start only the core: sign-in, Library, settings, backups and health. Remove it after the fix. | off | `1` |
+| `HOLYARRS_METRICS` | `1` switches on `/metrics` for Prometheus ([how](../run/probes.md#prometheus)). | off | `1` |
 | `HOLYARRS_LOW_MEMORY` | `1` forces low-memory mode on, `0` forces it off. Unset, it turns on at about 2.5 GiB of RAM or less. | by machine size | `1` |
 | `HOLYARRS_WRITE_CAP` | Advanced. How long one database write may run before HolyArrs stops it and rolls it back. Set it only if you keep seeing "a write took too long" in the log on a very large Library or a slow disk. While one write runs, the rest of HolyArrs waits for it, so a higher cap can make the app pause instead of showing the error. Takes `90s`, `5m` or plain seconds, from `20s` to `1h`. A lower or unreadable value keeps `20s`, a higher one is cut to `1h`, and the log says so at start. Big imports keep their own longer cap. | `20s` | `5m` |
 | `HOLYARRS_FOLLOW_LINKS` | `1` lets the Library scan, imports and subtitles (built-in tracks) use video and music files that are symlinks (libraries built from links into a mounted drive). A linked download is placed in the Library as a link. | off | `1` |
@@ -82,6 +83,7 @@ For installs made by a tool, with nobody to open the wizard. HolyArrs reads thes
 | `HOLYARRS_ALLOW_DESKTOP_FOLDER` | Start with `/config` in a Docker Desktop shared folder on a Mac, after you check file locks work there. HolyArrs warns on every start. | off | `1` |
 | `HOLYARRS_ALLOW_FUSE_FOLDER` | Start with `/config` on a FUSE folder that is refused, such as mergerfs. The database can be damaged there, so HolyArrs warns on every start. An Unraid user share under `/mnt/user` needs no setting: HolyArrs starts there in a slower, safer database mode with a warning. NFS and SMB stay refused. Status shows a warning while it is set. | off | `1` |
 | `HOLYARRS_ALLOW_FAKEIP` | For a router or VPN in fake-IP mode (Clash, Surge) when you cannot put the addresses on its direct list. Lets HolyArrs use 198.18.x.x for its built-in detail, picture and update addresses over HTTPS only. See [Fake-IP proxies](../run/outside-hosts.md#fake-ip-proxies). | off | `1` |
+| `HOLYARRS_FAKEIP_RANGES` | Your proxy's own fake-IP ranges, comma separated, on top of 198.18.0.0/15. Turns on the same exception as `HOLYARRS_ALLOW_FAKEIP`, for the same addresses. Each range must be a network address inside 100.64.0.0/10, 198.18.0.0/15, 240.0.0.0/4 or fc00::/7. | none | `100.64.0.0/10` |
 | `HOLYARRS_READONLY_DOWNLOADERS` | Downloaders HolyArrs must never change, by id or address, comma separated. | none | `3,http://qbit:8080` |
 | `HOLYARRS_HEALTH_URL` | Address the container health check calls. | `http://127.0.0.1:` and the port from `HOLYARRS_ADDR` or `HOLYARRS_PORT`, else `6262` | `http://127.0.0.1:6262/holyarrs` |
 
@@ -97,7 +99,7 @@ Set these before start. If `HOLYARRS_OIDC_ENABLED` is present at all, even as `f
 | `HOLYARRS_OIDC_ISSUER` | The provider's exact HTTPS issuer. | none |
 | `HOLYARRS_OIDC_CLIENT_ID` | Registered client id. | none |
 | `HOLYARRS_OIDC_CLIENT_SECRET_FILE` | File holding the client secret, at most 4096 bytes. Leave out for a public client. | none |
-| `HOLYARRS_OIDC_REDIRECT_URL` | Exact callback: your address, URL base if any, then `/api/v1/auth/oidc/callback`. | none |
+| `HOLYARRS_OIDC_REDIRECT_URL` | Exact callback: your address, URL base if any, then `/api/v1/auth/oidc/callback`. Also the callback for single sign-on set up in Settings: it wins over the saved one, so a domain change needs only this and a restart. There, a value that does not fit is logged and ignored. | none |
 | `HOLYARRS_OIDC_ALLOW_JOIN` | New people join as members with what [new people start with](../users/roles.md#choose-what-new-people-start-with), only asking unless changed. | `false` |
 | `HOLYARRS_OIDC_GROUPS_CLAIM` | Claim that carries the groups, often `groups`. Empty sets roles only in HolyArrs. | none |
 | `HOLYARRS_OIDC_GROUP_ROLES` | Group to role, like `admins=admin,family=member`. Each sign-in gives the highest role; people in none are members. Never makes or changes the owner; a missing claim leaves the role alone. | none |
@@ -128,7 +130,7 @@ What to do instead:
 
 | Variable | What it does | Default |
 | --- | --- | --- |
-| `HOLYARRS_METADATA_MODE` | Where details come from: `full` (the HolyArrs server), `own` (your own keys) or `off`. Set, it locks the choice in **Settings > Metadata**. A value HolyArrs does not understand turns lookups off and shows a red line in Health. | the choice in Settings, else `full` |
+| `HOLYARRS_METADATA_MODE` | Where details come from: `full` (the HolyArrs server), `own` (your own keys), `own+extras` (your own keys, and the HolyArrs server for all four extras), `own+` followed by some of `streaming`, `charts`, `wiki` and `anime` joined by `+` (for example `own+streaming+wiki`: just those extras) or `off`. Set, it locks the choice in **Settings > Metadata**. A value HolyArrs does not understand turns lookups off and shows a red line in Health. | the choice in Settings, else `full` |
 | `HOLYARRS_METADATA_URL` | The metadata server address. `off` means your own keys (before 1.1.0 it stopped HolyArrs at start). | `https://api.holyarrs.com` |
 | `HOLYARRS_TMDB_KEY` | Your own TMDB read access token. Set, TMDB reads go straight to TMDB instead of the metadata server. | none |
 | `HOLYARRS_TVDB_URL`, `HOLYARRS_FANART_URL`, `HOLYARRS_OMDB_URL` | Stand-in addresses for TheTVDB, fanart.tv and OMDb. For tests only. | none |

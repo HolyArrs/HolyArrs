@@ -35,7 +35,7 @@
 	"settings.requests.plexFriends": "Ta med Plex-vänner",
 	"settings.requests.plexFriendsHint": "Vänner du importerat från Plex. Deras bevakningslistor läses via din Plex-länk, och varje väns Gränser gäller.",
 	"settings.requests.plexFriendsNoLink": "Länka Plex i Inställningar › Inloggning först.",
-	"settings.requests.plexFriendsNone": "Ingen har importerats från Plex än.",
+	"settings.requests.plexFriendsNone": "Ingen har importerats från Plex än",
 	"settings.requests.plexFriendsRead": "Bevakningslista kollad {when}",
 	"settings.requests.plexFriendsNotYet": "Bevakningslistan inte kollad än",
 	"settings.requests.plexFriendsAsked": "Förfrågningar: {n}",
@@ -83,5 +83,9 @@
 	"settings.requests.cleanupOn": "På {service} · {size}",
 	"settings.requests.cleanupRemove": "Ta bort",
 	"settings.requests.plexAdd": "Lägg till efterfrågade titlar i Plex-bevakningslistor",
-	"settings.requests.plexAddHint": "Var och en slår på det för sig själv under Mitt konto. En titel som någon lagt till själv tas aldrig bort."
+	"settings.requests.plexAddHint": "Var och en slår på det för sig själv under Mitt konto. En titel som någon lagt till själv tas aldrig bort.",
+	"settings.requests.favourites": "Favoriter i Jellyfin och Emby",
+	"settings.requests.favouritesDesc": "De har ingen bevakningslista, så en titel markeras när den kommit.",
+	"settings.requests.favouritesOn": "Markera begärda titlar som favoriter",
+	"settings.requests.favouritesOnHint": "Var och en slår på det för sig själv under Mitt konto. En favorit som någon markerat själv tas aldrig bort."
 }

@@ -23,6 +23,8 @@
 	"settings.search.refuseEarlyHint": "Nhiều khả năng là bản giả. Chọn bản phát hành vẫn hiện chúng, kèm cảnh báo.",
 	"settings.search.refuseTiny": "Loại bản giả theo dung lượng và loại tệp",
 	"settings.search.refuseTinyHint": "Bản phát hành quá nhỏ, tệp rỗng, video bị cắt dở và .wmv hay .asf mang tên HD",
+	"settings.search.wrongAudio": "Từ chối bản tải có âm thanh sai",
+	"settings.search.wrongAudioHint": "Khi thiếu ngôn ngữ mà Phiên bản yêu cầu, bản phát hành bị từ chối và tìm lại. Luồng âm thanh không ghi ngôn ngữ vẫn chờ xem lại.",
 	"settings.search.grace": "Số giờ bản phát hành được phép sớm",
 	"settings.search.graceHint": "Cho múi giờ. Mặc định 24.",
 	"settings.search.floors": "Kiểm tra dung lượng tệp khi nhập",

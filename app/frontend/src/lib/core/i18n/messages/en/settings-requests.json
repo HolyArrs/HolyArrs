@@ -37,7 +37,7 @@
 	"settings.requests.plexFriends": "Include Plex friends",
 	"settings.requests.plexFriendsHint": "Friends you imported from Plex. Their watchlists are read through your Plex link, and each friend's Limits apply.",
 	"settings.requests.plexFriendsNoLink": "Link Plex in Settings › Sign-in first.",
-	"settings.requests.plexFriendsNone": "No one imported from Plex yet.",
+	"settings.requests.plexFriendsNone": "No one imported from Plex yet",
 	"settings.requests.plexFriendsRead": "Watchlist checked {when}",
 	"settings.requests.plexFriendsNotYet": "Watchlist not checked yet",
 	"settings.requests.plexFriendsAsked": "Requests: {n}",
@@ -83,5 +83,9 @@
 	"settings.requests.cleanupNothing": "None of your {total} titles with files are on your services.",
 	"settings.requests.cleanupFailed": "Could not check {n}; try again later.",
 	"settings.requests.cleanupOn": "On {service} · {size}",
-	"settings.requests.cleanupRemove": "Remove"
+	"settings.requests.cleanupRemove": "Remove",
+	"settings.requests.favourites": "Jellyfin and Emby favourites",
+	"settings.requests.favouritesDesc": "They have no watchlist, so a title is marked once it arrives.",
+	"settings.requests.favouritesOn": "Mark requested titles as favourites",
+	"settings.requests.favouritesOnHint": "Each person turns it on for themselves in My account. A favourite they marked by hand is never taken off."
 }

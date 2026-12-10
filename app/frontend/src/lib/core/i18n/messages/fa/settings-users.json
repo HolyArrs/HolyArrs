@@ -140,5 +140,10 @@
 	"settings.users.showFolder": "پوشهٔ سریال",
 	"settings.users.musicFolder": "پوشهٔ موسیقی",
 	"settings.users.sameAsSettings": "پیش‌فرض",
-	"settings.users.foldersHint": "جایی که درخواست‌های تأییدشدهٔ این شخص ذخیره می‌شوند. او هرگز آن را نمی‌بیند. پیش‌فرض از قوانین درخواست پیروی می‌کند."
+	"settings.users.foldersHint": "جایی که درخواست‌های تأییدشدهٔ این شخص ذخیره می‌شوند. او هرگز آن را نمی‌بیند. پیش‌فرض از قوانین درخواست پیروی می‌کند.",
+	"settings.users.libraryAccess": "دسترسی به کتابخانه",
+	"settings.users.libraryAccessHint": "وقتی خاموش باشد، این شخص هرگز آن را نمی‌بیند.",
+	"settings.users.accessMovies": "فیلم‌ها",
+	"settings.users.accessShows": "سریال‌ها",
+	"settings.users.accessMusic": "موسیقی"
 }

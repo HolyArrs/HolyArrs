@@ -35,7 +35,7 @@
 	"settings.requests.plexFriends": "Plex-barátok is",
 	"settings.requests.plexFriendsHint": "A Plexből importált barátok. A figyelőlistáikat a Plex-összekapcsolásoddal olvassuk, és minden barát Korlátai érvényesek.",
 	"settings.requests.plexFriendsNoLink": "Előbb kapcsold össze a Plexet a Beállítások › Bejelentkezés alatt.",
-	"settings.requests.plexFriendsNone": "Még senki sincs importálva a Plexből.",
+	"settings.requests.plexFriendsNone": "Még senki sincs importálva a Plexből",
 	"settings.requests.plexFriendsRead": "Figyelőlista ellenőrizve: {when}",
 	"settings.requests.plexFriendsNotYet": "A figyelőlista még nincs ellenőrizve",
 	"settings.requests.plexFriendsAsked": "Kérések: {n}",
@@ -83,5 +83,9 @@
 	"settings.requests.cleanupOn": "{service} · {size}",
 	"settings.requests.cleanupRemove": "Eltávolítás",
 	"settings.requests.plexAdd": "Kért címek felvétele a Plex-figyelőlistákra",
-	"settings.requests.plexAddHint": "Mindenki maga kapcsolja be a Saját fiókban. A kézzel felvett cím soha nem kerül le."
+	"settings.requests.plexAddHint": "Mindenki maga kapcsolja be a Saját fiókban. A kézzel felvett cím soha nem kerül le.",
+	"settings.requests.favourites": "Jellyfin- és Emby-kedvencek",
+	"settings.requests.favouritesDesc": "Ezekben nincs figyelőlista, ezért a cím érkezéskor kap jelölést.",
+	"settings.requests.favouritesOn": "A kért címek megjelölése kedvencként",
+	"settings.requests.favouritesOnHint": "Mindenki maga kapcsolja be a Saját fiókban. A kézzel jelölt kedvenc soha nem kerül le."
 }

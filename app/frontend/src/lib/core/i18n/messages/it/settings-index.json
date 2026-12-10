@@ -223,6 +223,8 @@
 	"settings.index.downloaders.remove-defaults.what-removing-a-download-does-by-default.words": "rimuovi elimina file scartata cerca di nuovo",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.label": "Prova il downloader successivo",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.words": "alternativa downloader fallback",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.label": "Scarica da solo",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.words": "ferma download automatico manuale",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.label": "Secondi tra un invio e l'altro a un downloader",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.words": "ritardo secondi invio delay",
 	"settings.index.pick-rules.pick-rules-card.quality.label": "Qualità",

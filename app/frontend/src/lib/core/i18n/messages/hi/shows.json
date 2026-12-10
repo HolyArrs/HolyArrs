@@ -101,6 +101,12 @@
 	"shows.versions.cancel": "रद्द करें",
 	"shows.versions.save": "सेव करें",
 	"shows.versions.addButton": "वर्ज़न जोड़ें",
+	"shows.versions.newSeasons": "नए सीज़न दूसरे फ़ोल्डर में",
+	"shows.versions.newSeasonsIntro": "जो एपिसोड आपके पास हैं वे वहीं रहेंगे। नए फ़ोल्डर में सिर्फ़ छूटे और आने वाले एपिसोड जाएँगे।",
+	"shows.versions.newSeasonsLabel": "नए सीज़न",
+	"shows.versions.newSeasonsGo": "छूटे एपिसोड लाएँ",
+	"shows.versions.newSeasonsSearching": "{name} के छूटे एपिसोड खोजे जा रहे हैं",
+	"shows.versions.newSeasonsNoFolder": "पहले कोई दूसरा शो फ़ोल्डर जोड़ें जिसमें HolyArrs लिख सके (Settings > Library folders)।",
 	"shows.sheet.noSubs": "कोई सबटाइटल नहीं",
 	"shows.sheet.default": "डिफ़ॉल्ट",
 	"shows.sheet.noneSet": "{head} · कोई तय नहीं",
@@ -227,5 +233,10 @@
 	"shows.page.packAtATime": "एक बार में {n} एपिसोड",
 	"shows.tools.packNote": "यह सीज़न अपने पैक से एक बार में {n} एपिसोड करके आता है।",
 	"shows.tools.getNext": "अगले {n} एपिसोड लें",
-	"shows.page.packOneAtATime": "एक बार में 1 एपिसोड"
+	"shows.page.packOneAtATime": "एक बार में 1 एपिसोड",
+	"shows.page.seasonFolders": "सीज़न फ़ोल्डर",
+	"shows.page.seasonFoldersFollow": "नाम वाली सेटिंग के अनुसार",
+	"shows.page.seasonFoldersOn": "हर सीज़न के लिए एक फ़ोल्डर",
+	"shows.page.seasonFoldersOff": "एपिसोड सीधे शो के फ़ोल्डर में",
+	"shows.page.seasonFoldersRename": "अभी कुछ नहीं हिलेगा। नाम बदलने पर फ़ाइलें जाएँगी।"
 }

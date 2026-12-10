@@ -92,7 +92,7 @@ func (l *Linker) ownedPass(ctx context.Context, m domain.MediaServer, keys []str
 			if !slices.Contains(keys, s.Key) {
 				continue
 			}
-			if err := l.plexWalk(ctx, m, s, func(kind, _, ratingKey string, ids []string) { add(kind, ratingKey, ids) }); err != nil {
+			if err := l.plexWalk(ctx, m, s, func(kind string, it plexItem, ids []string) { add(kind, it.ratingKey, ids) }); err != nil {
 				return nil, err
 			}
 		}
@@ -132,6 +132,12 @@ func (l *Linker) ownedPass(ctx context.Context, m domain.MediaServer, keys []str
 // a library on does not wait for the next scheduled read.
 func (l *Linker) ReadOwnedSoon() {
 	if l.Paused {
+		return
+	}
+	l.mu.Lock()
+	stopped := l.stopped
+	l.mu.Unlock()
+	if stopped { // shutting down: Wait would wait for it
 		return
 	}
 	l.owned.mu.Lock()

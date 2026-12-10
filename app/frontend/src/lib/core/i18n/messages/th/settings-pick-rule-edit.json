@@ -113,5 +113,9 @@
 	"settings.pickRuleEdit.device.fire_tv": "Fire TV",
 	"settings.pickRuleEdit.device.roku": "Roku",
 	"settings.pickRuleEdit.device.chromecast": "Chromecast",
-	"settings.pickRuleEdit.device.web_browser": "เว็บเบราว์เซอร์"
+	"settings.pickRuleEdit.device.web_browser": "เว็บเบราว์เซอร์",
+	"settings.pickRuleEdit.spanishVersions": "เวอร์ชันสเปน",
+	"settings.pickRuleEdit.spanishVersionsHint": "เลือกพากย์สเปนที่ต้องการ: คาสตีลจากสเปน หรือ Latino จากละตินอเมริกา สำเนาที่ไม่มีเวอร์ชันในชื่อจะไม่แทนที่เวอร์ชันที่เลือก ไม่เลือก: ได้ทุกเวอร์ชัน",
+	"settings.pickRuleEdit.spanishCast": "คาสตีล (สเปน)",
+	"settings.pickRuleEdit.spanishLat": "Latino"
 }

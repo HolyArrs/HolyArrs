@@ -113,5 +113,9 @@
 	"settings.pickRuleEdit.device.fire_tv": "Fire TV",
 	"settings.pickRuleEdit.device.roku": "Roku",
 	"settings.pickRuleEdit.device.chromecast": "Chromecast",
-	"settings.pickRuleEdit.device.web_browser": "Tīmekļa pārlūks"
+	"settings.pickRuleEdit.device.web_browser": "Tīmekļa pārlūks",
+	"settings.pickRuleEdit.spanishVersions": "Spāņu versijas",
+	"settings.pickRuleEdit.spanishVersionsHint": "Izvēlies vēlamos spāņu dublējumus: kastīliešu no Spānijas vai Latino no Latīņamerikas. Kopija bez versijas nosaukumā nekad neaizstāj izvēlēto. Nekas: jebkura.",
+	"settings.pickRuleEdit.spanishCast": "Kastīliešu (Spānija)",
+	"settings.pickRuleEdit.spanishLat": "Latino"
 }

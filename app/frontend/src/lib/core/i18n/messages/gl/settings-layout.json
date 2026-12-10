@@ -1,0 +1,15 @@
+{
+	"settings.layout.settings": "Axustes",
+	"settings.layout.home": "Inicio",
+	"settings.layout.sections": "Seccións de axustes",
+	"settings.layout.needsAttention": "Precisa atención",
+	"settings.layout.needsAttentionLower": "precisa atención",
+	"settings.layout.blocked": "Non podes cambiar isto",
+	"settings.layout.backToSettings": "Volver a Axustes",
+	"settings.layout.setPasswordFirst": "Primeiro pon un contrasinal",
+	"settings.layout.setPasswordDesc": "As chaves, os contrasinais, as persoas e as copias de seguranza precisan un contrasinal de HolyArrs. Aínda non tes un.",
+	"settings.layout.setPasswordLabel": "Pór un contrasinal",
+	"settings.layout.signInAgainTitle": "Primeiro inicia sesión de novo",
+	"settings.layout.confirmPasswordLabel": "Confirma o teu contrasinal",
+	"settings.layout.confirmPasswordDesc": "As chaves, os contrasinais, as persoas e as copias de seguranza precisan o teu contrasinal. Vale durante 10 minutos."
+}

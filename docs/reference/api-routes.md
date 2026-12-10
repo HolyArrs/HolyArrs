@@ -333,6 +333,7 @@ The Auth column is the permission a caller needs, as pinned in the snapshot. The
 | POST | `/api/v1/downloads/matches/run` | manage_library |  |
 | POST | `/api/v1/downloads/matches/{id}/pick` | manage_library |  |
 | POST | `/api/v1/downloads/pause-all` | manage_library |  |
+| POST | `/api/v1/downloads/refresh` | signed_in |  |
 | POST | `/api/v1/downloads/resume-all` | manage_library |  |
 | GET | `/api/v1/downloads/view` | signed_in |  |
 | GET | `/api/v1/downloads/{id}/detail` | manage_library |  |
@@ -341,6 +342,8 @@ The Auth column is the permission a caller needs, as pinned in the snapshot. The
 | PUT | `/api/v1/downloads/{id}/files` | manage_library |  |
 | POST | `/api/v1/downloads/{id}/mark-failed` | manage_library |  |
 | POST | `/api/v1/downloads/{id}/pause` | manage_library |  |
+| GET | `/api/v1/downloads/{id}/piece-order` | manage_library |  |
+| PUT | `/api/v1/downloads/{id}/piece-order` | manage_library |  |
 | POST | `/api/v1/downloads/{id}/reannounce` | manage_library |  |
 | POST | `/api/v1/downloads/{id}/recheck` | manage_library |  |
 | POST | `/api/v1/downloads/{id}/remove` | manage_library |  |

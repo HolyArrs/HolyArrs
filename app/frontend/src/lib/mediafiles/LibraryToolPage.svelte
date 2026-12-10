@@ -76,7 +76,7 @@
 	.tp :global(.tp-foot) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
 
 	@media (max-width: 639px) {
-		.tp-name { flex: 1 1 100%; font-size: 20px; }
+		.tp-name { flex: 1 1 100%; margin-top: 8px; white-space: normal; }
 		.tp :global(.tp-cap) { flex: 1 1 auto; }
 		.tp :global(.tp-gap) { display: none; }
 		.tp :global(.tp-pad) { padding: 14px 16px; }

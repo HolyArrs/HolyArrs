@@ -53,6 +53,20 @@ For cloud apps or browser sign-in from another computer: a reverse proxy with a 
 Cloud apps need HolyArrs with no login screen in front, which puts your sign-in page on the internet. Use a strong password and two-factor sign-in.
 :::
 
+### Cloud apps with no open port (Tailscale plugin)
+
+With the Tailscale plugin (1.1.0 or newer), cloud apps such as Claude can connect without putting the rest of HolyArrs on the internet. In **Settings > Remote access**, turn on **Let AI apps connect from the internet**. It is off until you turn it on.
+
+From the internet, only the AI address and the routes an app calls to sign in answer: `/mcp`, `/api/v1/mcp`, `/.well-known/oauth-*`, `/oauth/register` and `/oauth/token`. Everything else, including the sign-in page and the page where you allow an app, answers "not found". So when you add HolyArrs in a cloud app, open the sign-in link on a phone or computer connected to your tailnet. From the internet, only AI keys work.
+
+One-time setup in Tailscale's admin page:
+
+1. In **DNS**, turn on MagicDNS and **HTTPS Certificates**.
+2. In **Access controls**, give the HolyArrs device the `funnel` node attribute, for example `"nodeAttrs": [{"target": ["autogroup:member"], "attr": ["funnel"]}]`.
+3. Reconnect in Remote access. The card shows the public AI address (`https://<name>.<tailnet>.ts.net/mcp`) to paste into the app. The first time, the address can take up to 10 minutes to work.
+
+If Tailscale refuses, the card says which step is missing and HolyArrs stays on your tailnet only. Self-hosted Headscale has no Funnel. Your device name shows up in public certificate logs once HTTPS is on.
+
 ### What an app can do
 
 It acts as the person who connected it, with their permissions, request limit and kid account limits.
@@ -71,7 +85,8 @@ It acts as the person who connected it, with their permissions, request limit an
 | `needs_decision` | Movies, episodes and tracks waiting for a person to decide, and why | The person may manage the Library |
 | `my_asks` | Your requests and how many more you may make | Requests is on |
 | `health` | Whether HolyArrs and its apps work, and whether the metadata server answers (`metadata_server`) | The person may manage the Library |
-| `ask_for_title` | Requests a movie or show, after you agree | Requests is on and the person may request |
+| `library_folders` | Lists the Library folders titles can be added to, with their ids, for `ask_for_title` | Requests is on and the person may manage the Library |
+| `ask_for_title` | Requests a movie or show, after you agree. For a show it can name seasons and episodes, like season 1 or S01E01; the approve page lists them. Someone who manages the Library can also choose the Library folder it lands in, like Anime instead of TV Shows; the approve page shows it, and an approver can still pick another | Requests is on and the person may request |
 | `decide` | For a slot from `needs_decision`: search again, turn the release down and search again, import the finished file, or stop looking. Stopping, and an import that replaces the file a title has, wait for your OK, the same way as `ask_for_title` | The person may manage the Library |
 
 Only `ask_for_title` and `decide` change anything, plus plugin tools that change things, and those wait for your OK: `ask_for_title` always, `decide` when it stops looking or replaces a file. `ask_for_title` counts as your own request. Each request or decision counts toward the key's 5 actions an hour. An app can't approve requests, change settings, people or keys, see others' requests, or delete a file without your OK.
@@ -174,7 +189,7 @@ Send `Authorization: Bearer <key>` or `X-Api-Key: <key>`.
 - Registration is open: `client_name` and 1 to 10 `redirect_uris`, each `https`, `http` on loopback, or the app's own scheme. Apps are public, with no client secret.
 - Authorization code with PKCE `S256` (required). The only scope is `mcp`. The person clicks **Allow** on `/ai`.
 - The code works once, for 5 minutes. The `access_token` is the app's AI key: no expiry, no refresh token, valid until revoked.
-- `ask_for_title` takes 2 calls: the first returns a summary, a confirm token and a link to `/ai/approve`. You approve it there, signed in to HolyArrs in your browser; the app can't approve for you. Then the second call sends the token. It works once, for that title and that key, for 10 minutes. `decide` takes the same 2 calls when it stops looking or replaces a file, and its token works once, for that slot, choice and key. Lists are cut to 25 items.
+- `ask_for_title` takes 2 calls: the first returns a summary, a confirm token and a link to `/ai/approve`. You approve it there, signed in to HolyArrs in your browser; the app can't approve for you. Then the second call sends the token. It works once, for that title, those seasons and episodes, that folder and that key, for 10 minutes. `decide` takes the same 2 calls when it stops looking or replaces a file, and its token works once, for that slot, choice and key. Lists are cut to 25 items.
 - Plugin tools (`plugin.*`, only on keys with the plugin tools box) that need more than reading take the same 2 calls: the `/ai/approve` page shows the tool and every argument, and the token works once for exactly those. Plugin tools that only read run straight away.
 
 </details>

@@ -35,7 +35,7 @@
 	"settings.requests.plexFriends": "Plex நண்பர்களைச் சேர்",
 	"settings.requests.plexFriendsHint": "நீங்கள் Plex இலிருந்து இறக்குமதி செய்த நண்பர்கள். அவர்களின் வாட்ச்லிஸ்ட்கள் உங்கள் Plex இணைப்பின் மூலம் படிக்கப்படுகின்றன, ஒவ்வொரு நண்பரின் வரம்புகளும் பொருந்தும்.",
 	"settings.requests.plexFriendsNoLink": "முதலில் அமைப்புகள் › உள்நுழைவில் Plex ஐ இணையுங்கள்.",
-	"settings.requests.plexFriendsNone": "Plex இலிருந்து இன்னும் யாரும் இறக்குமதி செய்யப்படவில்லை.",
+	"settings.requests.plexFriendsNone": "Plex இலிருந்து இன்னும் யாரும் இறக்குமதி செய்யப்படவில்லை",
 	"settings.requests.plexFriendsRead": "வாட்ச்லிஸ்ட் சரிபார்க்கப்பட்டது {when}",
 	"settings.requests.plexFriendsNotYet": "வாட்ச்லிஸ்ட் இன்னும் சரிபார்க்கப்படவில்லை",
 	"settings.requests.plexFriendsAsked": "கோரிக்கைகள்: {n}",
@@ -83,5 +83,9 @@
 	"settings.requests.cleanupOn": "{service} இல் · {size}",
 	"settings.requests.cleanupRemove": "நீக்கு",
 	"settings.requests.plexAdd": "கோரப்பட்ட தலைப்புகளை Plex பார்வைப்பட்டியல்களில் சேர்",
-	"settings.requests.plexAddHint": "ஒவ்வொருவரும் எனது கணக்கில் தங்களுக்கென இதை இயக்குவார்கள். தாங்களே சேர்த்த தலைப்பு ஒருபோதும் நீக்கப்படாது."
+	"settings.requests.plexAddHint": "ஒவ்வொருவரும் எனது கணக்கில் தங்களுக்கென இதை இயக்குவார்கள். தாங்களே சேர்த்த தலைப்பு ஒருபோதும் நீக்கப்படாது.",
+	"settings.requests.favourites": "Jellyfin, Emby பிடித்தவை",
+	"settings.requests.favouritesDesc": "இவற்றில் பார்வைப்பட்டியல் இல்லை, எனவே தலைப்பு வந்தவுடன் குறிக்கப்படும்.",
+	"settings.requests.favouritesOn": "கோரிய தலைப்புகளைப் பிடித்தவையாகக் குறி",
+	"settings.requests.favouritesOnHint": "ஒவ்வொருவரும் எனது கணக்கில் தங்களுக்கென இதை இயக்குவார்கள். தாங்களே குறித்த பிடித்தவை ஒருபோதும் நீக்கப்படாது."
 }

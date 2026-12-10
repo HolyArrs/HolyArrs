@@ -86,5 +86,9 @@
 	"settings.mediaServers.plexAddress": "ที่อยู่ที่จะใช้",
 	"settings.mediaServers.plexRelay": "รีเลย์ ช้า",
 	"settings.mediaServers.plexNotLinked": "เชื่อมบัญชี Plex ใน การตั้งค่า > ลงชื่อเข้าใช้ เพื่อเลือกจากเซิร์ฟเวอร์ของคุณ",
-	"settings.mediaServers.plexUsesSignIn": "ใช้การลงชื่อเข้าใช้ Plex ของคุณ จึงไม่ต้องใช้โทเค็น"
+	"settings.mediaServers.plexUsesSignIn": "ใช้การลงชื่อเข้าใช้ Plex ของคุณ จึงไม่ต้องใช้โทเค็น",
+	"settings.mediaServers.pluginLabel": "ปลั๊กอิน",
+	"settings.mediaServers.pluginPick": "เลือกปลั๊กอิน",
+	"settings.mediaServers.pluginHint": "ปลั๊กอินคุยกับเซิร์ฟเวอร์ของตัวเองได้เอง จึงไม่ต้องพิมพ์ที่อยู่หรือคีย์ที่นี่",
+	"settings.mediaServers.pluginNone": "ยังไม่มีปลั๊กอินที่ติดตั้งไว้ตัวใดทำงานเป็นเซิร์ฟเวอร์สื่อได้ เพิ่มปลั๊กอินในหน้าปลั๊กอิน แล้วอนุญาตให้ทำงานเป็นเซิร์ฟเวอร์สื่อ"
 }

@@ -35,7 +35,7 @@
 	"settings.requests.plexFriends": "Zahrnout přátele z Plexu",
 	"settings.requests.plexFriendsHint": "Přátelé, které jste naimportovali z Plexu. Jejich seznamy ke zhlédnutí se čtou přes vaše propojení s Plexem a platí Limity každého z nich.",
 	"settings.requests.plexFriendsNoLink": "Nejdřív propojte Plex v Nastavení › Přihlášení.",
-	"settings.requests.plexFriendsNone": "Z Plexu zatím nikdo není naimportován.",
+	"settings.requests.plexFriendsNone": "Z Plexu zatím nikdo není naimportován",
 	"settings.requests.plexFriendsRead": "Seznam ke zhlédnutí zkontrolován {when}",
 	"settings.requests.plexFriendsNotYet": "Seznam ke zhlédnutí zatím nezkontrolován",
 	"settings.requests.plexFriendsAsked": "Žádosti: {n}",
@@ -83,5 +83,9 @@
 	"settings.requests.cleanupOn": "Na {service} · {size}",
 	"settings.requests.cleanupRemove": "Odstranit",
 	"settings.requests.plexAdd": "Přidávat požadované tituly do seznamů Plex",
-	"settings.requests.plexAddHint": "Každý si to zapne sám v Můj účet. Titul přidaný ručně se nikdy neodebere."
+	"settings.requests.plexAddHint": "Každý si to zapne sám v Můj účet. Titul přidaný ručně se nikdy neodebere.",
+	"settings.requests.favourites": "Oblíbené v Jellyfin a Emby",
+	"settings.requests.favouritesDesc": "Nemají seznam ke zhlédnutí, takže se titul označí, jakmile dorazí.",
+	"settings.requests.favouritesOn": "Označovat vyžádané tituly jako oblíbené",
+	"settings.requests.favouritesOnHint": "Každý si to zapne sám v Můj účet. Ručně označený oblíbený titul se nikdy neodznačí."
 }

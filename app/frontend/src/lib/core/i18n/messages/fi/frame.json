@@ -40,6 +40,7 @@
 	"frame.feeds.updateLabel": "Päivitys",
 	"frame.shell.closeSidebar": "Sulje sivupalkki",
 	"frame.tabs.main": "Päävalikko",
+	"frame.tabs.quick": "Pikalinkit",
 	"frame.tabs.attention": ", kohteet vaativat huomiota",
 	"frame.sidebar.label": "Sivupalkki",
 	"frame.sidebar.home": "HolyArrsin etusivu",
@@ -103,5 +104,6 @@
 	"frame.feeds.clearNow": "Poista nyt",
 	"frame.feeds.cleared": "Poistettu Lataajasta",
 	"frame.feeds.clearStill": "Ei vielä poistettu",
-	"frame.error.pageGone": "Tätä sivua ei ole. Linkki voi olla vanha tai kirjoitettu väärin."
+	"frame.error.pageGone": "Tätä sivua ei ole. Linkki voi olla vanha tai kirjoitettu väärin.",
+	"frame.layout.pluginPages": "Laajennusten sivut"
 }

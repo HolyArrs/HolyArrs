@@ -92,7 +92,7 @@ func (s *Service) reconcileFoundTracksOf(ctx context.Context, lf mediafiles.Libr
 			}
 		}
 	}
-	empty, err := emptySlotIDs(ctx, db, v.ID)
+	empty, err := mediafiles.EmptySlotIDs(ctx, db, v.ID)
 	if err != nil {
 		return 0, err
 	}

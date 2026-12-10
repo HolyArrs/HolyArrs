@@ -35,7 +35,7 @@
 	"settings.requests.plexFriends": "包含 Plex 朋友",
 	"settings.requests.plexFriendsHint": "你從 Plex 匯入的朋友。他們的想看清單透過你的 Plex 連結讀取，每位朋友的限制仍然適用。",
 	"settings.requests.plexFriendsNoLink": "請先在「設定」›「登入」中連結 Plex。",
-	"settings.requests.plexFriendsNone": "還沒有從 Plex 匯入任何人。",
+	"settings.requests.plexFriendsNone": "還沒有從 Plex 匯入任何人",
 	"settings.requests.plexFriendsRead": "想看清單上次檢查：{when}",
 	"settings.requests.plexFriendsNotYet": "尚未檢查想看清單",
 	"settings.requests.plexFriendsAsked": "請求：{n}",
@@ -83,5 +83,9 @@
 	"settings.requests.cleanupOn": "在 {service} · {size}",
 	"settings.requests.cleanupRemove": "移除",
 	"settings.requests.plexAdd": "把請求的作品加入 Plex 想看清單",
-	"settings.requests.plexAddHint": "每個人在「我的帳號」中為自己開啟。自己手動加入的作品永遠不會被移除。"
+	"settings.requests.plexAddHint": "每個人在「我的帳號」中為自己開啟。自己手動加入的作品永遠不會被移除。",
+	"settings.requests.favourites": "Jellyfin 與 Emby 最愛",
+	"settings.requests.favouritesDesc": "它們沒有想看清單，因此作品到達後才會標記。",
+	"settings.requests.favouritesOn": "將請求的作品標記為最愛",
+	"settings.requests.favouritesOnHint": "每個人在「我的帳號」中為自己開啟。自己手動加入的最愛永遠不會被移除。"
 }

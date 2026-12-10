@@ -1,0 +1,21 @@
+{
+	"setup.reconnect": "ပြန်ချိတ်ရန်",
+	"setup.testNow": "ယခု စမ်းရန်",
+	"setup.movies": "ရုပ်ရှင်များ",
+	"setup.tvShows": "TV ရှိုးများ",
+	"setup.music": "ဂီတ",
+	"setup.subtitles": "စာတန်းထိုးများ",
+	"setup.fullPath": "{path} ကဲ့သို့ ဖိုဒါလမ်းကြောင်းအပြည့်ကို သုံးပါ။",
+	"setup.folderUsed": "ဤဖိုဒါကို သုံးထားပြီး သို့မဟုတ် သုံးထားသောဖိုဒါအတွင်း ရှိနေသည်။",
+	"setup.folderMissing": "ထိုဖိုဒါ မရှိပါ။ လမ်းကြောင်းကို စစ်ပါ။",
+	"setup.addFolderOrOff": "ဖိုဒါတစ်ခု ထည့်ပါ၊ သို့မဟုတ် ယခုအတွက် ကျော်ရန် နှိပ်ပါ။",
+	"setup.notAnswering": "HolyArrs မဖြေပါ။ ခဏနေ ထပ်စမ်းပါ။",
+	"setup.addUserPasswordHint": "အသုံးပြုသူအမည်နှင့် စကားဝှက် ထည့်ပါ။",
+	"setup.folders": "ဖိုဒါများ",
+	"setup.downloader": "ဒေါင်းလုဒ်ဆွဲသူ",
+	"setup.source": "ရင်းမြစ်",
+	"setup.alertsNeedKeyOne": "သတိပေးချက်များ: 1 ခု ကီးလိုသည်",
+	"setup.alertsNeedKey": "သတိပေးချက်များ: {n} ခု ကီးလိုသည်",
+	"setup.folderNoAccess": "HolyArrs သည် ဤဖိုဒါကို ဖွင့်၍မရပါ။ ခွင့်ပြုချက်များကို စစ်ပါ။",
+	"setup.folderCantUse": "HolyArrs သည် ဤဖိုဒါကို သုံး၍မရပါ။ လမ်းကြောင်းကို စစ်ပါ။"
+}

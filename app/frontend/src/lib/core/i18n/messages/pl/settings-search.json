@@ -23,6 +23,8 @@
 	"settings.search.refuseEarlyHint": "Prawdopodobnie fałszywki. Wybór release'u nadal je pokazuje, z ostrzeżeniem.",
 	"settings.search.refuseTiny": "Odrzucaj fałszywki według rozmiaru i typu pliku",
 	"settings.search.refuseTinyHint": "Zbyt małe release'y, puste pliki, urwane filmy oraz .wmv lub .asf pod nazwami HD",
+	"settings.search.wrongAudio": "Odrzucaj pobrania ze złym dźwiękiem",
+	"settings.search.wrongAudioHint": "Gdy brakuje języka wymaganego przez Wersję, wydanie jest odrzucane i szukanie rusza ponownie. Ścieżki bez języka nadal czekają na sprawdzenie.",
 	"settings.search.grace": "O ile godzin release może być wcześniejszy",
 	"settings.search.graceHint": "Ze względu na strefy czasowe. Domyślnie 24.",
 	"settings.search.floors": "Sprawdzaj rozmiary plików przy imporcie",

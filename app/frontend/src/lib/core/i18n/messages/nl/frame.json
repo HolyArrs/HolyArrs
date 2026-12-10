@@ -40,6 +40,7 @@
 	"frame.feeds.updateLabel": "Update",
 	"frame.shell.closeSidebar": "Zijbalk sluiten",
 	"frame.tabs.main": "Hoofd",
+	"frame.tabs.quick": "Snelle links",
 	"frame.tabs.attention": ", items hebben aandacht nodig",
 	"frame.sidebar.label": "Zijbalk",
 	"frame.sidebar.home": "Startpagina van HolyArrs",
@@ -103,5 +104,6 @@
 	"frame.feeds.clearNow": "Nu opruimen",
 	"frame.feeds.cleared": "Uit de downloader opgeruimd",
 	"frame.feeds.clearStill": "Nog niet opgeruimd",
-	"frame.error.pageGone": "Deze pagina bestaat niet. De link is misschien oud of verkeerd getypt."
+	"frame.error.pageGone": "Deze pagina bestaat niet. De link is misschien oud of verkeerd getypt.",
+	"frame.layout.pluginPages": "Pluginpagina's"
 }

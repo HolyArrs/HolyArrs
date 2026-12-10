@@ -174,6 +174,7 @@
 	"library.import.askScanRestOne": "1 angehakter Ordner ist noch nicht übernommen. Wenn du den Rest scannst, geht sein Haken verloren. Den Rest scannen?",
 	"library.import.askScanRestMany": "{n} angehakte Ordner sind noch nicht übernommen. Wenn du den Rest scannst, gehen ihre Haken verloren. Den Rest scannen?",
 	"library.import.notCount": "{n} nicht übernommen. Die Gründe stehen in der Liste unten.",
+	"library.import.extraCount": "Als zusätzliche Kopien von Titeln erfasst, die schon in der Bibliothek sind: {n}.",
 	"library.import.first": "Die ersten {limit} Ordner, bis {next}.",
 	"library.import.adoptFolder": "{folder} übernehmen",
 	"library.import.orOne": "Oder eine davon",
@@ -414,6 +415,8 @@
 	"library.stats.unit.play.other": "{n} Wiedergaben",
 	"library.byHand.askReplaceOne": "1 Datei ersetzt eine Datei, die schon in der Bibliothek ist. Die alte Datei kommt in „Kürzlich gelöscht“. Importieren?",
 	"library.byHand.askReplaceMany": "{n} Dateien ersetzen Dateien, die schon in der Bibliothek sind. Die alten Dateien kommen in „Kürzlich gelöscht“. Importieren?",
+	"library.byHand.askReplaceOneForGood": "1 Datei ersetzt eine Datei, die schon in der Bibliothek ist. Die alte Datei wird endgültig gelöscht, nicht rückgängig zu machen. Importieren?",
+	"library.byHand.askReplaceManyForGood": "{n} Dateien ersetzen Dateien, die schon in der Bibliothek sind. Die alten Dateien werden endgültig gelöscht, nicht rückgängig zu machen. Importieren?",
 	"library.import.interruptedLeft": "Ein Import ist bei {done} von {total} Ordnern stehen geblieben, weil du seine Seite verlassen hast. Scanne erneut, um den Rest zu übernehmen; schon übernommene Ordner bleiben wie sie sind.",
 	"library.import.interruptedSignedOut": "Ein Import ist bei {done} von {total} Ordnern stehen geblieben, weil deine Anmeldung abgelaufen ist. Scanne erneut, um den Rest zu übernehmen; schon übernommene Ordner bleiben wie sie sind.",
 	"library.import.stillTrying": "HolyArrs antwortet nicht; versucht es weiter.",
@@ -514,5 +517,9 @@
 	"library.deleted.deleteFailed": "Die Dateien konnten nicht gelöscht werden",
 	"library.import.seasonsHave": "Vorhandene Folgen, plus künftige",
 	"library.import.seasonsHaveHelp": "Folgen, die du schon hast, bekommen weiter bessere Kopien, dazu alles, was ab heute läuft. Fehlende ältere Folgen werden nicht gesucht.",
-	"library.import.keepOff": "Sie kommen mit „Aktuell halten“ aus herein, wie in <a>Standards für Filme und Serien</a> eingestellt."
+	"library.import.keepOff": "Sie kommen mit „Aktuell halten“ aus herein, wie in <a>Standards für Filme und Serien</a> eingestellt.",
+	"library.report.seasonFolders.one": "Staffelordner für {n} Titel geändert",
+	"library.report.seasonFolders.many": "Staffelordner für {n} Titel geändert",
+	"library.report.seasonFolders.partOne": "Staffelordner für {ok} von {total} Titel geändert",
+	"library.report.seasonFolders.partMany": "Staffelordner für {ok} von {total} Titeln geändert"
 }

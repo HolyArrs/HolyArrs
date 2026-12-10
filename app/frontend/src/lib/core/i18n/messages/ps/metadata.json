@@ -1,0 +1,8 @@
+{
+	"metadata.details.tvShow": "تلویزیوني خپرونه",
+	"metadata.details.movie": "فلم",
+	"metadata.health.downTitle": "میټاډاټا آفلاین ده",
+	"metadata.health.down": "لټون او نوي انځورونه تر هغه ځنډېږي چې بېرته راشي. ستاسو کتابتون لا هم کار کوي.",
+	"metadata.health.back": "میټاډاټا بېرته آنلاین ده",
+	"metadata.health.fakeIp": "ستاسو روټر یا VPN HolyArrs یوې جعلي پتې (198.18.x.x) ته لېږي. دا معمولاً له Clash یا Surge څخه راځي. {host} د هغه مستقیم لیست ته ورزیات کړئ. که مرسته یې ونه کړه، HOLYARRS_ALLOW_FAKEIP=1 وټاکئ او HolyArrs بیا پیل کړئ."
+}

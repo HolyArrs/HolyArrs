@@ -140,7 +140,7 @@ func TestEmptySlotIDs(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	empty, err := emptySlotIDs(ctx, s.Read(), versionID)
+	empty, err := mediafiles.EmptySlotIDs(ctx, s.Read(), versionID)
 	if err != nil {
 		t.Fatal(err)
 	}

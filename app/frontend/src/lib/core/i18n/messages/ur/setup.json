@@ -1,0 +1,21 @@
+{
+	"setup.reconnect": "دوبارہ جوڑیں",
+	"setup.testNow": "ابھی جانچیں",
+	"setup.movies": "فلمیں",
+	"setup.tvShows": "ٹی وی شوز",
+	"setup.music": "موسیقی",
+	"setup.subtitles": "سب ٹائٹلز",
+	"setup.fullPath": "فولڈر کا پورا راستہ لکھیں، جیسے {path}۔",
+	"setup.folderUsed": "یہ فولڈر پہلے سے استعمال میں ہے، یا کسی استعمال شدہ فولڈر کے اندر ہے۔",
+	"setup.folderMissing": "یہ فولڈر موجود نہیں۔ راستہ دیکھیں۔",
+	"setup.addFolderOrOff": "فولڈر شامل کریں، یا ابھی کے لیے چھوڑیں دبائیں۔",
+	"setup.notAnswering": "HolyArrs جواب نہیں دے رہا۔ تھوڑی دیر میں دوبارہ کوشش کریں۔",
+	"setup.addUserPasswordHint": "صارف نام اور پاس ورڈ شامل کریں۔",
+	"setup.folders": "فولڈر",
+	"setup.downloader": "ڈاؤن لوڈر",
+	"setup.source": "ذریعہ",
+	"setup.alertsNeedKeyOne": "الرٹس: 1 کو کلید چاہیے",
+	"setup.alertsNeedKey": "الرٹس: {n} کو کلید چاہیے",
+	"setup.folderNoAccess": "HolyArrs یہ فولڈر نہیں کھول سکتا۔ اس کی اجازتیں دیکھیں۔",
+	"setup.folderCantUse": "HolyArrs یہ فولڈر استعمال نہیں کر سکتا۔ راستہ دیکھیں۔"
+}

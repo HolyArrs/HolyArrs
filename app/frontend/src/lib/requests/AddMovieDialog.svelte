@@ -144,8 +144,11 @@
 		rulesId = startChoices({ ...d, movie: { ...d.movie, library_folder_id: fid } }, folders, rules, 'movie').rulesId;
 	}
 
+	// Add for later (#1527): into the Library with nothing kept up to date and no search, so nothing downloads until Download now.
+	let later = $state(false);
 	async function add(e: SubmitEvent) {
 		e.preventDefault();
+		const forLater = later;
 		if (!picked) return;
 		adding = true;
 		addError = '';
@@ -157,12 +160,12 @@
 				library_folder_id: folderToSend(fid),
 				pick_rules_id: rulesId,
 				release_gate: gate,
-				keep_up_to_date: keep,
-				search_on_add: choose ? false : searchOnAdd,
+				keep_up_to_date: forLater ? false : keep,
+				search_on_add: choose || forLater ? false : searchOnAdd,
 				more_versions: more ? [{ label: moreLabel.trim(), pick_rules_id: moreRules, library_folder_id: folderToSend(moreFolder) }] : [],
 				tags
 			}), folderId, byPlace);
-			if (!choose) void saveSearchChoice('movie', searchOnAdd);
+			if (!choose && !forLater) void saveSearchChoice('movie', searchOnAdd);
 			saveChoices({ release_gate: gate });
 			addOpen = false;
 			onadded(picked, r.title, choose);
@@ -176,6 +179,7 @@
 				byPlace = false;
 			} else addError = message(err);
 		} finally {
+			later = false;
 			adding = false;
 		}
 	}
@@ -278,6 +282,7 @@
 	{/if}
 	{#snippet footer()}
 		<Button variant="plain" onclick={() => (addOpen = false)}>{t('requests.add.cancel')}</Button>
+		{#if !choose}<Button variant="secondary" type="submit" form="add-movie" data-testid="add-later" title={t('requests.add.laterHint')} disabled={noFolder || !ready} busy={adding && later} onclick={() => (later = true)}>{t('requests.add.later')}</Button>{/if}
 		<Button variant="primary" type="submit" form="add-movie" disabled={noFolder || !ready} busy={adding}>{choose ? t('requests.add.submitChoose') : t('requests.add.submit')}</Button>
 	{/snippet}
 </Sheet>

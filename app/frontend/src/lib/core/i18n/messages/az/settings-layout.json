@@ -1,0 +1,15 @@
+{
+	"settings.layout.settings": "Ayarlar",
+	"settings.layout.home": "Ana səhifə",
+	"settings.layout.sections": "Ayar bölmələri",
+	"settings.layout.needsAttention": "Diqqət tələb edir",
+	"settings.layout.needsAttentionLower": "diqqət tələb edir",
+	"settings.layout.blocked": "Bunu dəyişə bilməzsiniz",
+	"settings.layout.backToSettings": "Ayarlara qayıt",
+	"settings.layout.setPasswordFirst": "Əvvəlcə parol təyin edin",
+	"settings.layout.setPasswordDesc": "Açarlar, parollar, insanlar və ehtiyat nüsxələr üçün HolyArrs parolu lazımdır. Hələ parolunuz yoxdur.",
+	"settings.layout.setPasswordLabel": "Parol təyin et",
+	"settings.layout.signInAgainTitle": "Əvvəlcə yenidən daxil olun",
+	"settings.layout.confirmPasswordLabel": "Parolunuzu təsdiqləyin",
+	"settings.layout.confirmPasswordDesc": "Açarlar, parollar, insanlar və ehtiyat nüsxələr üçün parolunuz lazımdır. 10 dəqiqə etibarlıdır."
+}

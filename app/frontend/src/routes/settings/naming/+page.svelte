@@ -70,6 +70,7 @@
 			group_by_genre: ns.group_by_genre ?? false,
 			group_by_letter: ns.group_by_letter ?? false,
 			show_group_by_letter: ns.show_group_by_letter ?? false,
+			letter_keep_articles: ns.letter_keep_articles ?? false,
 			show_colon: ns.show_colon,
 			show_illegal: ns.show_illegal,
 			music_colon: ns.music_colon,
@@ -278,6 +279,10 @@
 			<label class="checkline" data-testid="group-by-letter">
 				<input id="group-by-letter" type="checkbox" bind:checked={ns.group_by_letter} onchange={() => ns.group_by_letter && (ns.group_by_genre = false)} />
 				<span><b>{t('settings.naming.groupByLetter')}</b><br /><span class="hint">{t('settings.naming.groupByLetterHint')}</span></span>
+			</label>
+			<label class="checkline" data-testid="keep-articles">
+				<input id="keep-articles" type="checkbox" bind:checked={ns.letter_keep_articles} disabled={!ns.group_by_letter && !ns.show_group_by_letter} />
+				<span><b>{t('settings.naming.keepArticles')}</b><br /><span class="hint">{t('settings.naming.keepArticlesHint')}</span></span>
 			</label>
 			<Field id="title-language" label={t('settings.naming.titleLanguage')} hint={t('settings.naming.titleLanguageHint')}>
 				<select id="title-language" class="input" bind:value={ns.title_language}>

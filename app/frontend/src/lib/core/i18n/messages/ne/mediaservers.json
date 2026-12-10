@@ -1,0 +1,10 @@
+{
+	"mediaservers.openIn": "{name} मा खोल्नुहोस्",
+	"mediaservers.owned.title": "लाइब्रेरीलाई आफ्नो मान्नुहोस्",
+	"mediaservers.owned.hint": "यहाँ खोलिएको लाइब्रेरीका हरेक फिल्म र शो खोज्नुहोस्, शीर्षक पृष्ठ, खोज र मागहरूमा आफ्नो मानिन्छ, र फेरि माग गरिँदैन। HolyArrs लाई फाइल चाहिँदैन, त्यसैले यो debrid, .strm र टाढाका लाइब्रेरीका लागि उपयुक्त छ।",
+	"mediaservers.owned.none": "यो सर्भरमा फिल्म वा टिभी लाइब्रेरी छैन।",
+	"mediaservers.owned.notRead": "अझै पढिएको छैन",
+	"mediaservers.owned.saved": "सुरक्षित गरियो",
+	"mediaservers.owned.savedReading": "सुरक्षित गरियो। अहिले लाइब्रेरीहरू पढ्दै",
+	"mediaservers.owned.saveFailed": "आफ्ना लाइब्रेरी सुरक्षित गर्न सकिएन"
+}

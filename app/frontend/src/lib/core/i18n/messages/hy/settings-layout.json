@@ -1,0 +1,15 @@
+{
+	"settings.layout.settings": "Կարգավորումներ",
+	"settings.layout.home": "Գլխավոր",
+	"settings.layout.sections": "Կարգավորումների բաժիններ",
+	"settings.layout.needsAttention": "Ուշադրություն է պահանջում",
+	"settings.layout.needsAttentionLower": "ուշադրություն է պահանջում",
+	"settings.layout.blocked": "Դուք չեք կարող սա փոխել",
+	"settings.layout.backToSettings": "Վերադառնալ Կարգավորումներ",
+	"settings.layout.setPasswordFirst": "Նախ սահմանեք գաղտնաբառ",
+	"settings.layout.setPasswordDesc": "Բանալիների, գաղտնաբառերի, մարդկանց և պահուստների համար պետք է HolyArrs-ի գաղտնաբառ։ Դուք դեռ չունեք այն։",
+	"settings.layout.setPasswordLabel": "Սահմանել գաղտնաբառ",
+	"settings.layout.signInAgainTitle": "Նախ կրկին մուտք գործեք",
+	"settings.layout.confirmPasswordLabel": "Հաստատեք ձեր գաղտնաբառը",
+	"settings.layout.confirmPasswordDesc": "Բանալիների, գաղտնաբառերի, մարդկանց և պահուստների համար պետք է ձեր գաղտնաբառը։ Գործում է 10 րոպե։"
+}

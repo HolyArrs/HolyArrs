@@ -154,7 +154,7 @@ func (s *Service) linkAlbumFolder(ctx context.Context, partID int64, folder stri
 		}
 		return out, nil
 	}
-	empty, err := emptySlotIDs(ctx, s.Store.Read(), v.ID)
+	empty, err := mediafiles.EmptySlotIDs(ctx, s.Store.Read(), v.ID)
 	if err != nil {
 		return out, err
 	}
@@ -288,22 +288,4 @@ func folderFileRow(ctx context.Context, tx *sql.Tx, versionID int64, rel string,
 		Quality: mediafiles.Quality{Source: strings.TrimPrefix(strings.ToLower(path.Ext(rel)), ".")}, Languages: []string{}, MediaInfo: map[string]any{},
 		ReleaseName: &release, Origin: "adopted", PlacedBy: "none", Role: "main", State: "present"}
 	return database.Insert(tx, "files", f, by)
-}
-
-// emptySlotIDs returns the slot IDs for versionID that are still open to receive a file.
-func emptySlotIDs(ctx context.Context, db *sql.DB, versionID int64) (map[int64]bool, error) {
-	rows, err := db.QueryContext(ctx, "SELECT id FROM slots WHERE version_id = ? AND file_id IS NULL AND state != 'removed'", versionID)
-	if err != nil {
-		return nil, err
-	}
-	defer rows.Close()
-	empty := make(map[int64]bool)
-	for rows.Next() {
-		var id int64
-		if err := rows.Scan(&id); err != nil {
-			return nil, err
-		}
-		empty[id] = true
-	}
-	return empty, rows.Err()
 }

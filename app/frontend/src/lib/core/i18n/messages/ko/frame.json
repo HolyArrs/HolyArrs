@@ -40,6 +40,7 @@
 	"frame.feeds.updateLabel": "업데이트",
 	"frame.shell.closeSidebar": "사이드바 닫기",
 	"frame.tabs.main": "메인",
+	"frame.tabs.quick": "빠른 링크",
 	"frame.tabs.attention": ", 확인이 필요한 항목 있음",
 	"frame.sidebar.label": "사이드바",
 	"frame.sidebar.home": "HolyArrs 홈",
@@ -103,5 +104,6 @@
 	"frame.feeds.clearNow": "지금 정리",
 	"frame.feeds.cleared": "다운로더에서 정리됨",
 	"frame.feeds.clearStill": "아직 정리되지 않음",
-	"frame.error.pageGone": "이 페이지는 없습니다. 링크가 오래되었거나 잘못 입력되었을 수 있습니다."
+	"frame.error.pageGone": "이 페이지는 없습니다. 링크가 오래되었거나 잘못 입력되었을 수 있습니다.",
+	"frame.layout.pluginPages": "플러그인 페이지"
 }

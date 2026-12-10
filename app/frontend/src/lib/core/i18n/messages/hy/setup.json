@@ -1,0 +1,21 @@
+{
+	"setup.reconnect": "Նորից միանալ",
+	"setup.testNow": "Ստուգել հիմա",
+	"setup.movies": "Ֆիլմեր",
+	"setup.tvShows": "Սերիալներ",
+	"setup.music": "Երաժշտություն",
+	"setup.subtitles": "Ենթագրեր",
+	"setup.fullPath": "Օգտագործեք թղթապանակի ամբողջական ուղին, օրինակ՝ {path}։",
+	"setup.folderUsed": "Այս թղթապանակն արդեն օգտագործվում է կամ գտնվում է օգտագործվողի ներսում։",
+	"setup.folderMissing": "Այդ թղթապանակը գոյություն չունի։ Ստուգեք ուղին։",
+	"setup.addFolderOrOff": "Ավելացրեք թղթապանակ կամ սեղմեք «Բաց թողնել առայժմ»։",
+	"setup.notAnswering": "HolyArrs-ը չի պատասխանում։ Մի պահ անց նորից փորձեք։",
+	"setup.addUserPasswordHint": "Ավելացրեք օգտանունը և գաղտնաբառը։",
+	"setup.folders": "Թղթապանակներ",
+	"setup.downloader": "Ներբեռնիչ",
+	"setup.source": "Աղբյուր",
+	"setup.alertsNeedKeyOne": "Ծանուցումներ՝ 1-ին պետք է բանալի",
+	"setup.alertsNeedKey": "Ծանուցումներ՝ {n}-ին պետք է բանալի",
+	"setup.folderNoAccess": "HolyArrs-ը չի կարող բացել այս թղթապանակը։ Ստուգեք դրա թույլտվությունները։",
+	"setup.folderCantUse": "HolyArrs-ը չի կարող օգտագործել այս թղթապանակը։ Ստուգեք ուղին։"
+}

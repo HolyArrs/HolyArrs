@@ -323,6 +323,7 @@ func (m *Manager) downloaderOK(ctx context.Context, d domain.Downloader) {
 		return err
 	})
 	m.publish("downloader", map[string]any{"id": d.ID, "state": "ok"})
+	m.wantResend(d.ID)
 	if d.FailCount > 0 && m.OnAnswering != nil {
 		m.OnAnswering(ctx)
 	}

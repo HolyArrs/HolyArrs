@@ -35,7 +35,7 @@
 	"settings.requests.plexFriends": "Uključi Plex prijatelje",
 	"settings.requests.plexFriendsHint": "Prijatelji koje ste uvezli iz Plexa. Njihovi popisi za gledanje čitaju se preko vaše Plex veze i vrijede Ograničenja svakog prijatelja.",
 	"settings.requests.plexFriendsNoLink": "Najprije povežite Plex u Postavke › Prijava.",
-	"settings.requests.plexFriendsNone": "Još nitko nije uvezen iz Plexa.",
+	"settings.requests.plexFriendsNone": "Još nitko nije uvezen iz Plexa",
 	"settings.requests.plexFriendsRead": "Popis za gledanje provjeren {when}",
 	"settings.requests.plexFriendsNotYet": "Popis za gledanje još nije provjeren",
 	"settings.requests.plexFriendsAsked": "Zahtjevi: {n}",
@@ -83,5 +83,9 @@
 	"settings.requests.cleanupOn": "Na {service} · {size}",
 	"settings.requests.cleanupRemove": "Ukloni",
 	"settings.requests.plexAdd": "Dodaj zatražene naslove na Plex popise za gledanje",
-	"settings.requests.plexAddHint": "Svatko to uključuje za sebe u Moj račun. Naslov koji je netko sam dodao nikad se ne uklanja."
+	"settings.requests.plexAddHint": "Svatko to uključuje za sebe u Moj račun. Naslov koji je netko sam dodao nikad se ne uklanja.",
+	"settings.requests.favourites": "Jellyfin i Emby favoriti",
+	"settings.requests.favouritesDesc": "Nemaju popis za gledanje, pa se naslov označi kad stigne.",
+	"settings.requests.favouritesOn": "Označi zatražene naslove kao favorite",
+	"settings.requests.favouritesOnHint": "Svatko to uključuje za sebe u Moj račun. Favorit koji je netko sam označio nikad se ne uklanja."
 }

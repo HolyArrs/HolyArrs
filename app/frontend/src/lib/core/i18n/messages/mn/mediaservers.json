@@ -1,0 +1,10 @@
+{
+	"mediaservers.openIn": "{name}-д нээх",
+	"mediaservers.owned.title": "Санг эзэмшилд тооцох",
+	"mediaservers.owned.hint": "Энд асаасан санд байгаа бүх кино, цуврал Судлах, гарчгийн хуудас, хайлт, Хүсэлтүүд дээр эзэмшилд тооцогдож, дахин хүсэгдэхгүй. HolyArrs-д файл хэрэггүй тул debrid, .strm болон алсын санд тохиромжтой.",
+	"mediaservers.owned.none": "Энэ серверт кино эсвэл ТВ сан алга.",
+	"mediaservers.owned.notRead": "Хараахан уншаагүй",
+	"mediaservers.owned.saved": "Хадгалагдлаа",
+	"mediaservers.owned.savedReading": "Хадгалагдлаа. Сангуудыг одоо уншиж байна",
+	"mediaservers.owned.saveFailed": "Эзэмшлийн сангуудыг хадгалж чадсангүй"
+}

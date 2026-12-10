@@ -1,0 +1,10 @@
+{
+	"mediaservers.openIn": "په {name} کې پرانیزئ",
+	"mediaservers.owned.title": "کتابتونونه د خپلو په توګه وشمېرئ",
+	"mediaservers.owned.hint": "په هغه کتابتون کې چې دلته روښانه وي هر فلم او خپرونه په سپړنه، د سرلیک پاڼو، لټون او غوښتنو کې ستاسو ګڼل کېږي، او بیا نه غوښتل کېږي. HolyArrs فایلونو ته اړتیا نه لري، نو دا د debrid، .strm او لرې کتابتونونو لپاره ښه دی.",
+	"mediaservers.owned.none": "دا سرور د فلم یا تلویزیون کتابتونونه نه لري.",
+	"mediaservers.owned.notRead": "تر اوسه نه دی لوستل شوی",
+	"mediaservers.owned.saved": "خوندي شو",
+	"mediaservers.owned.savedReading": "خوندي شو. کتابتونونه اوس لوستل کېږي",
+	"mediaservers.owned.saveFailed": "خپل کتابتونونه خوندي نه شول"
+}
