@@ -9,10 +9,11 @@
 	import { importAgainBeside, retryMinutes, decisionFix, packImportAgain, noMatchKind, reasonKind, reasonWords, refusedLine, type Fix } from './decision-fix.ts';
 	import { refreshDecisions } from './decisions.svelte.ts';
 	import { editionDecisionBody } from '../mediafiles/index.ts';
+	import { readTags } from '../mediafiles/releases.ts';
 	import { to } from '../core/paths.ts';
 	import { api, message } from '../core/api.ts';
 	import { toasts } from '../core/toasts.svelte.ts';
-	import { ago } from '../core/format.ts';
+	import { ago, bytes } from '../core/format.ts';
 	import { type Decision } from '../core/types.ts';
 	import { session } from '../core/session.svelte.ts';
 	import { plainReason } from '../core/plain.ts';
@@ -198,6 +199,41 @@
 			<span class="sub">· {d.version} · {ago(d.since)}</span>
 			{#if mins !== null}<span class="sub" data-testid="decision-retry">· {t('downloads.dp.retryIn', { count: mins })}</span>{/if}
 		</p>
+		{#if d.copy || d.incoming}
+			<dl class="cmp" data-testid="decision-compare">
+				{#if d.copy}
+					{@const tags = readTags(d.copy)}
+					<div class="cmp-row">
+						<dt>{t('downloads.dp.onDisk')}</dt>
+						<dd>
+							<span class="cmp-meta">
+								{#if d.copy.size}{bytes(d.copy.size)}{/if}
+								{#if tags.length} · {tags.join(' · ')}{/if}
+								{#if d.copy.read?.edition?.length} · {d.copy.read.edition.join(', ')}{/if}
+								{#if d.copy.runtime} · {d.copy.runtime}m{/if}
+								{#if d.copy.read?.group} · -{d.copy.read.group}{/if}
+							</span>
+							{#if d.copy.name}<span class="cmp-name mono">{d.copy.name}</span>{/if}
+						</dd>
+					</div>
+				{/if}
+				{#if d.incoming}
+					{@const tags = readTags(d.incoming)}
+					<div class="cmp-row">
+						<dt>{t('downloads.dp.incoming')}</dt>
+						<dd>
+							<span class="cmp-meta">
+								{#if d.incoming.size}{bytes(d.incoming.size)}{/if}
+								{#if tags.length} · {tags.join(' · ')}{/if}
+								{#if d.incoming.read?.edition?.length} · {d.incoming.read.edition.join(', ')}{/if}
+								{#if d.incoming.read?.group} · -{d.incoming.read.group}{/if}
+							</span>
+							{#if d.incoming.name}<span class="cmp-name mono">{d.incoming.name}</span>{/if}
+						</dd>
+					</div>
+				{/if}
+			</dl>
+		{/if}
 		{#if done[key]}
 			<p class="state" role="status" data-testid="decision-done">{done[key]}</p>
 		{:else}
@@ -281,6 +317,12 @@
 	.raw { display: grid; gap: 4px; padding: 8px 10px; border-radius: var(--r-btn); background: var(--surface-2); color: var(--text-muted); font: var(--t-footnote); overflow-wrap: anywhere; }
 	.raw[hidden] { display: none; }
 	.mono { font-family: var(--font-mono); }
+	.cmp { display: grid; gap: 4px; margin: 0; padding: 8px 10px; border-radius: var(--r-btn); background: var(--surface-2); font: var(--t-footnote); }
+	.cmp-row { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 8px; align-items: baseline; }
+	.cmp-row dt { color: var(--text-muted); font-weight: 600; }
+	.cmp-row dd { margin: 0; display: grid; gap: 2px; min-width: 0; }
+	.cmp-meta { color: var(--text); font-weight: 500; }
+	.cmp-name { color: var(--text-muted); overflow-wrap: anywhere; }
 	.ed { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 	.ed .input { flex: 1 1 180px; min-width: 0; height: 32px; }
 	.err { color: var(--fail-text); font: var(--t-footnote); }

@@ -3,6 +3,7 @@ package downloads
 import (
 	"context"
 	"database/sql"
+	"encoding/json"
 	"errors"
 	"net/http"
 	"path/filepath"
@@ -109,10 +110,12 @@ type DecisionView struct {
 	Versions    int       `json:"versions"` // how many Versions the Title has
 	Why         string    `json:"why"`      // ran_out, conflict, not_replaced, not_sent, link_refused, taken
 	Reason      string    `json:"reason"`
-	ReleaseID   *int64    `json:"release_id,omitempty"`
-	ReleaseName string    `json:"release_name,omitempty"`
-	HasCopy     bool      `json:"has_copy"`
-	Since       time.Time `json:"since"`
+	ReleaseID   *int64        `json:"release_id,omitempty"`
+	ReleaseName string        `json:"release_name,omitempty"`
+	HasCopy     bool          `json:"has_copy"`
+	Copy        *DecisionCopy `json:"copy,omitempty"`
+	Incoming    *DecisionCopy `json:"incoming,omitempty"`
+	Since       time.Time     `json:"since"`
 	// RetryAt is when the import is tried again on its own; absent when the
 	// card waits for a person.
 	RetryAt *time.Time `json:"retry_at,omitempty"`
@@ -134,6 +137,14 @@ type DecisionView struct {
 	ImportFolder string `json:"import_folder,omitempty"`
 	// Reading: Import again reads the download's folder right now.
 	Reading bool `json:"reading,omitempty"`
+}
+
+// DecisionCopy summarizes an existing library file or incoming release for side-by-side comparison.
+type DecisionCopy struct {
+	Name    string               `json:"name,omitempty"`
+	Size    int64                `json:"size,omitempty"`
+	Read    *sources.ReleaseRead `json:"read,omitempty"`
+	Runtime int                  `json:"runtime,omitempty"`
 }
 
 // why sorts a Slot's last reason into the ways it ends up waiting.
@@ -160,7 +171,7 @@ func why(reason string) string {
 
 func (a *Web) decisions(ctx context.Context, slotID int64) ([]DecisionView, error) {
 	q := `SELECT s.id, t.id, t.name, t.year, v.label, (SELECT count(*) FROM versions v2 WHERE v2.title_id = t.id),
-		COALESCE(s.last_reason, ''), s.file_id IS NOT NULL, s.updated_at,
+		COALESCE(s.last_reason, ''), s.file_id, s.updated_at,
 		(SELECT d.release_id FROM downloads d WHERE EXISTS (SELECT 1 FROM json_each(d.slot_ids) WHERE value = s.id) ORDER BY d.id DESC LIMIT 1),
 		t.kind, (SELECT d.id FROM downloads d WHERE EXISTS (SELECT 1 FROM json_each(d.slot_ids) WHERE value = s.id) ORDER BY d.id DESC LIMIT 1)
 		FROM slots s JOIN items i ON i.id = s.item_id JOIN titles t ON t.id = i.title_id JOIN versions v ON v.id = s.version_id
@@ -176,13 +187,16 @@ func (a *Web) decisions(ctx context.Context, slotID int64) ([]DecisionView, erro
 	}
 	defer rows.Close()
 	out := []DecisionView{}
+	fileIDs := []sql.NullInt64{}
 	for rows.Next() {
 		var dv DecisionView
-		var year, rel, dl sql.NullInt64
+		var year, rel, dl, fid sql.NullInt64
 		var since string
-		if err := rows.Scan(&dv.SlotID, &dv.TitleID, &dv.Title, &year, &dv.Version, &dv.Versions, &dv.Reason, &dv.HasCopy, &since, &rel, &dv.Kind, &dl); err != nil {
+		if err := rows.Scan(&dv.SlotID, &dv.TitleID, &dv.Title, &year, &dv.Version, &dv.Versions, &dv.Reason, &fid, &since, &rel, &dv.Kind, &dl); err != nil {
 			return nil, err
 		}
+		dv.HasCopy = false
+		fileIDs = append(fileIDs, fid)
 		if dl.Valid {
 			dv.DownloadID = &dl.Int64
 		}
@@ -222,8 +236,32 @@ func (a *Web) decisions(ctx context.Context, slotID int64) ([]DecisionView, erro
 				}
 			}
 		}
+		if fileIDs[i].Valid {
+			var relName, relPath, qualJSON, infoJSON, grp, state string
+			var size int64
+			if a.Store.Read().QueryRowContext(ctx, "SELECT COALESCE(release_name, ''), COALESCE(relative_path, ''), COALESCE(size, 0), COALESCE(quality, ''), COALESCE(media_info, ''), COALESCE(release_group, ''), COALESCE(state, '') FROM files WHERE id = ?", fileIDs[i].Int64).
+				Scan(&relName, &relPath, &size, &qualJSON, &infoJSON, &grp, &state) == nil && state == "present" {
+				out[i].HasCopy = true
+				name := relName
+				if name == "" {
+					name = filepath.Base(relPath)
+				}
+				c := buildFileDecisionCopy(name, size, qualJSON, infoJSON, grp)
+				out[i].Copy = &c
+			}
+		}
 		if out[i].ReleaseID != nil {
-			_ = a.Store.Read().QueryRowContext(ctx, "SELECT name FROM releases WHERE id = ?", *out[i].ReleaseID).Scan(&out[i].ReleaseName)
+			var name, parsedJSON string
+			var size int64
+			if a.Store.Read().QueryRowContext(ctx, "SELECT name, COALESCE(size, 0), COALESCE(parsed, '') FROM releases WHERE id = ?", *out[i].ReleaseID).
+				Scan(&name, &size, &parsedJSON) == nil {
+				out[i].ReleaseName = name
+				var parsed map[string]any
+				if parsedJSON != "" {
+					_ = json.Unmarshal([]byte(parsedJSON), &parsed)
+				}
+				out[i].Incoming = &DecisionCopy{Name: name, Size: size, Read: sources.ReadOf(parsed)}
+			}
 		}
 		if out[i].Kind == "movie" && out[i].DownloadID != nil {
 			if f := a.importer().ReviewFile(ctx, *out[i].DownloadID); f != "" {
@@ -479,4 +517,47 @@ func (a *Web) cancelRemoval(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	webserver.WriteJSON(w, http.StatusOK, map[string]bool{"cancelled": true})
+}
+
+func buildFileDecisionCopy(name string, size int64, qualJSON, infoJSON, group string) DecisionCopy {
+	out := DecisionCopy{Name: name, Size: size}
+	r := &sources.ReleaseRead{Group: group}
+	if qualJSON != "" {
+		var q struct {
+			Resolution int      `json:"resolution"`
+			Source     string   `json:"source"`
+			Codec      string   `json:"codec"`
+			HDR        []string `json:"hdr"`
+			Audio      struct {
+				Format   string `json:"format"`
+				Channels string `json:"channels"`
+				Atmos    bool   `json:"atmos"`
+			} `json:"audio"`
+		}
+		if json.Unmarshal([]byte(qualJSON), &q) == nil {
+			r.Resolution, r.Source, r.Codec, r.HDR = q.Resolution, q.Source, q.Codec, q.HDR
+			r.Audio, r.Channels, r.Atmos = q.Audio.Format, q.Audio.Channels, q.Audio.Atmos
+		}
+	}
+	if infoJSON != "" {
+		var mi struct {
+			Edition string `json:"edition"`
+			Runtime int    `json:"runtime_minutes"`
+			AltRun  int    `json:"runtime"`
+		}
+		if json.Unmarshal([]byte(infoJSON), &mi) == nil {
+			if mi.Edition != "" {
+				r.Edition = []string{mi.Edition}
+			}
+			if mi.Runtime > 0 {
+				out.Runtime = mi.Runtime
+			} else if mi.AltRun > 0 {
+				out.Runtime = mi.AltRun
+			}
+		}
+	}
+	if r.Resolution > 0 || r.Source != "" || r.Codec != "" || len(r.HDR) > 0 || r.Audio != "" || len(r.Edition) > 0 || r.Group != "" {
+		out.Read = r
+	}
+	return out
 }
