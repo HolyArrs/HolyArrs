@@ -58,6 +58,21 @@ func TestTVDBShowOtherNames(t *testing.T) {
 		// An English show keeps its name; other languages are other names.
 		{"Lab Show", "eng", `["eng","fra"]`, `{"nameTranslations":[{"language":"eng","name":"Lab Show"},{"language":"fra","name":"Le Show"}]}`, `[]`, ``,
 			"Lab Show", "orig", []string{"Le Show"}, false},
+		// #1907: TVDB lists English aliases as their own entries after the
+		// English name; the show keeps the English name, aliases become
+		// other names.
+		{"メイドインアビス", "jpn", `["jpn","eng"]`,
+			`{"nameTranslations":[{"language":"jpn","name":"メイドインアビス"},{"language":"eng","name":"Made in Abyss","isAlias":null},{"language":"eng","name":"Meido in Abisu","isAlias":true},{"language":"eng","name":"mia","isAlias":true}]}`,
+			`[]`, ``, "Made in Abyss", "orig", []string{"メイドインアビス", "Meido in Abisu", "mia"}, false},
+		{"鋼の錬金術師 FULLMETAL ALCHEMIST", "jpn", `["jpn","eng"]`,
+			`{"nameTranslations":[{"language":"eng","name":"Fullmetal Alchemist: Brotherhood"},{"language":"eng","name":"FMAB","isAlias":true}]}`,
+			`[]`, ``, "Fullmetal Alchemist: Brotherhood", "orig", []string{"鋼の錬金術師 FULLMETAL ALCHEMIST", "FMAB"}, false},
+		{"ポケットモンスター", "jpn", `["jpn","eng"]`,
+			`{"nameTranslations":[{"language":"eng","name":"Pokémon"},{"language":"eng","name":"Pokémon Horizons","isAlias":true},{"language":"eng","name":"Pokémon Horizons: Season 3 - Rising Hope","isAlias":true}]}`,
+			`[]`, ``, "Pokémon", "orig", []string{"ポケットモンスター", "Pokémon Horizons", "Pokémon Horizons: Season 3 - Rising Hope"}, false},
+		{"ONE PIECE", "jpn", `["jpn","eng"]`,
+			`{"nameTranslations":[{"language":"eng","name":"One Piece"},{"language":"eng","name":"One Piece: Egghead Island (1089-Current)","isAlias":true}]}`,
+			`[]`, ``, "One Piece", "orig", []string{"One Piece: Egghead Island (1089-Current)"}, false},
 		// No texts with the details: the English name is one more request.
 		{"夜桜さんちの大作戦", "jpn", `["jpn","eng"]`, ``, `[{"language":"jpn","name":"Yozakura-san Chi no Daisakusen"}]`,
 			`{"data":{"name":"Mission: Yozakura Family","overview":"A spy family.","aliases":["Mission Yozakura Family"],"language":"eng"}}`,

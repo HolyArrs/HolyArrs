@@ -402,6 +402,9 @@ type tvdbText struct {
 	Name     string   `json:"name"`
 	Overview string   `json:"overview"`
 	Aliases  []string `json:"aliases"`
+	// IsAlias marks an extra name TVDB lists as its own entry ("mia" for
+	// Made in Abyss); it never names the show.
+	IsAlias bool `json:"isAlias"`
 }
 
 // names sets the show's name and other names. TVDB's main name is the
@@ -415,8 +418,9 @@ type tvdbText struct {
 func (d *TVDB) names(ctx context.Context, out *Show, id, original string, langs []string, texts, overviews []tvdbText, aliases []tvdbAlias) {
 	var eng *tvdbText
 	for i := range texts {
-		if texts[i].Language == "eng" {
+		if texts[i].Language == "eng" && !texts[i].IsAlias {
 			eng = &texts[i]
+			break
 		}
 	}
 	if eng == nil && original != "eng" && slices.Contains(langs, "eng") {
@@ -459,6 +463,11 @@ func (d *TVDB) names(ctx context.Context, out *Show, id, original string, langs 
 	}
 	if eng != nil {
 		more = append(more, eng.Aliases...)
+	}
+	for _, t := range texts {
+		if t.Language == "eng" && t.IsAlias {
+			more = append(more, t.Name)
+		}
 	}
 	// Other languages first: they are the names local trackers use, and the
 	// list is capped, so a long list of other spellings must not push them out.
