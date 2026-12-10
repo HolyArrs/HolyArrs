@@ -23,6 +23,12 @@ func TestRedactPatterns(t *testing.T) {
 		"blob 9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822c":  "blob <H>",
 		"Movie.Name.2026.1080p.WEB-DL.x264-GROUP imported":       "Movie.Name.2026.1080p.WEB-DL.x264-GROUP imported",
 		"auth: user 1 changed their password":                    "auth: user 1 changed their password",
+		// #1783: a named checksum and the pre-update backup name stay visible
+		"store: backup before the main update 0184 -> 0186: /config/backups/main-pre-update-0184-to-0186-20261208T175516.691Z.db (sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855)": "store: backup before the main update 0184 -> 0186: /config/backups/main-pre-update-0184-to-0186-20261208T175516.691Z.db (sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855)",
+		// the same hex without a checksum name, and secrets next to a checksum, stay hidden
+		"blob e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855":    "blob <H>",
+		"sha256 abcdefghijklmnopqrstuvwxyz0123456789ABCDEFGH token=XXXX_TOKEN":     "sha256 <H> token=<H>",
+		"api key 9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08": "api key <H>",
 	} {
 		if want = strings.ReplaceAll(want, "<H>", Hidden); RedactPatterns(in) != want {
 			got := RedactPatterns(in)
