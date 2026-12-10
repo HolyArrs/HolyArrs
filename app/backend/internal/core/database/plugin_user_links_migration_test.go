@@ -7,12 +7,12 @@ import (
 	"testing"
 )
 
-// 0187 rebuilds user_links to add plugin providers; every link, its token
+// 0205 rebuilds user_links to add plugin providers; every link, its token
 // and the index on user_id stay as they were.
 func TestUserLinksKeptByPluginMigration(t *testing.T) {
 	dir := t.TempDir()
 	ctx := context.Background()
-	old, err := Open(dir, Options{MainMigrations: upTo(t, 186)})
+	old, err := Open(dir, Options{MainMigrations: upTo(t, 204)})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -36,7 +36,7 @@ func TestUserLinksKeptByPluginMigration(t *testing.T) {
 	before := downloaderRows(t, old.Read(), "SELECT * FROM user_links ORDER BY provider")
 	_ = old.Close()
 
-	s, err := Open(dir, Options{MainMigrations: upTo(t, 187)})
+	s, err := Open(dir, Options{MainMigrations: upTo(t, 205)})
 	if err != nil {
 		t.Fatal(err)
 	}

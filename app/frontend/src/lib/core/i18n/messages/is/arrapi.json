@@ -89,6 +89,7 @@
 	"arrapi.aiApprove.askShow": "Biðja um þáttaröðina {name}",
 	"arrapi.aiApprove.pluginTool": "Nota viðbótartólið {tool}",
 	"arrapi.aiApprove.via": "Frá {client}",
+	"arrapi.aiApprove.folder": "Safnmappa: {name}",
 	"arrapi.aiApprove.anApp": "gervigreindarforrit",
 	"arrapi.aiApprove.waits": "Bíður í {min} mín. í viðbót",
 	"arrapi.aiApprove.approve": "Samþykkja",

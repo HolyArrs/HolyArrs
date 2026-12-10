@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "Messaggi dei plugin",
 	"requests.moment.plugin_message.body": "Un plugin che hai consentito invia un messaggio.",
+	"requests.moment.daily_summary.title": "Riepilogo giornaliero",
+	"requests.moment.daily_summary.body": "Allo staff: ogni mattina, cosa è arrivato e cosa è fallito.",
 	"requests.words.via": "{who} tramite {plugin}",
 	"requests.moment.ask_waiting.title": "Nuova richiesta",
 	"requests.moment.ask_waiting.body": "Allo staff: un film, una serie o un artista aspetta l'approvazione.",
@@ -257,6 +259,8 @@
 	"requests.add.followHint": "Mostralo nel mio calendario.",
 	"requests.add.cancel": "Annulla",
 	"requests.add.submit": "Aggiungi alla Libreria",
+	"requests.add.laterHint": "Lo aggiunge alla libreria senza scaricarlo. Scegli Scarica ora quando hai spazio.",
+	"requests.add.later": "Aggiungi per dopo",
 	"requests.add.submitChoose": "Aggiungi e scegli una release",
 	"requests.addArtist.albums": "Album da tenere aggiornati",
 	"requests.addArtist.newAlbums": "Nuovi album",
@@ -570,6 +574,7 @@
 	"requests.page.moreFor": "Altro per {name}",
 	"requests.page.takeBack": "Ritira",
 	"requests.page.askedFor": "Richiesto {what}",
+	"requests.board.folder": "Cartella della Libreria: {name}",
 	"requests.page.declineOne": "Rifiutare {name}?",
 	"requests.page.declineMany": "Rifiutare {n} richieste?",
 	"requests.page.undoFew": "Puoi annullare per qualche secondo.",
@@ -631,5 +636,7 @@
 	"requests.add.mainFolder": "Stessa cartella della copia principale",
 	"requests.add.pickInGroup": "Il gruppo di archiviazione {group} è impostato su Manuale: scegli una delle sue cartelle.",
 	"requests.add.autoGoes": "Va in {folder} ({group}).",
-	"requests.add.autoNone": "Al momento nessun gruppo di archiviazione ha una cartella con spazio."
+	"requests.add.autoNone": "Al momento nessun gruppo di archiviazione ha una cartella con spazio.",
+	"requests.lists.simkl": "Lista Simkl",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

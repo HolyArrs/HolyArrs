@@ -87,6 +87,7 @@
 "sources.uses.feed": "zoznam najnovších",
 "sources.uses.hand": "ručné hľadanie",
 "sources.uses.none": "nepoužíva sa",
+	"sources.uses.onlyIfEmpty": "len keď ostatné nič nenájdu",
 "sources.bridge.removeTitle": "Odstrániť {name}?",
 	"sources.bridge.find": "Nájsť {name} v mojej sieti",
 	"sources.bridge.noneFound": "Vo vašej sieti neodpovedal žiadny {name}.",
@@ -102,5 +103,19 @@
 	"sources.bridge.brings.stays": "Vaše indexery zostanú nastavené v {name}.",
 	"sources.bridge.brings.had": "Indexerov už tu: {n}",
 	"sources.bridge.brings.hadFrom": "Importované cez {apps}",
-	"sources.bridge.brings.keyKept": "Nechajte kľúč prázdny, aby sa použil ten, ktorý už majú."
+	"sources.bridge.brings.keyKept": "Nechajte kľúč prázdny, aby sa použil ten, ktorý už majú.",
+	"sources.groups.title": "Sledované skupiny",
+	"sources.groups.subtitle": "Nové vydania od skupín, ktoré sleduješ, ako ich číta kontrola feedu.",
+	"sources.groups.placeholder": "Skupina, napr. FLUX",
+	"sources.groups.follow": "Sledovať",
+	"sources.groups.auto": "Sťahovať samo",
+	"sources.groups.none": "Zatiaľ nesleduješ žiadnu skupinu.",
+	"sources.groups.emptyTitle": "Zatiaľ žiadne vydania",
+	"sources.groups.emptyText": "Vydania sledovaných skupín sa tu objavia od ďalšej kontroly feedu. Kontroly bežia každých 15 minút.",
+	"sources.groups.seeders": "Seederi: {n}",
+	"sources.groups.inLibrary": "V knižnici: {name}",
+	"sources.groups.add": "Pridať",
+	"sources.groups.download": "Stiahnuť",
+	"sources.groups.sent": "Odoslané",
+	"sources.groups.sentTo": "Odoslané do {name}"
 }

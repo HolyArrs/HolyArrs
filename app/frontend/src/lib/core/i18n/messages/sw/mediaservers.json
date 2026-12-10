@@ -1,0 +1,10 @@
+{
+	"mediaservers.openIn": "Fungua kwenye {name}",
+	"mediaservers.owned.title": "Hesabu maktaba kuwa zinamilikiwa",
+	"mediaservers.owned.hint": "Kila filamu na kipindi kwenye maktaba iliyowashwa hapa kinahesabiwa kuwa unakimiliki kwenye Explore, kurasa za vichwa, utafutaji na Maombi, na hakiombwi tena. HolyArrs haihitaji faili, kwa hivyo hii inafaa maktaba za debrid, .strm na za mbali.",
+	"mediaservers.owned.none": "Seva hii haina maktaba za filamu wala TV.",
+	"mediaservers.owned.notRead": "Bado haijasomwa",
+	"mediaservers.owned.saved": "Imehifadhiwa",
+	"mediaservers.owned.savedReading": "Imehifadhiwa. Inasoma maktaba sasa",
+	"mediaservers.owned.saveFailed": "Imeshindwa kuhifadhi maktaba zinazomilikiwa"
+}

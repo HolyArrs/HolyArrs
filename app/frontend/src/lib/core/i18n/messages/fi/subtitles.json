@@ -8,6 +8,8 @@
 	"subtitles.from.default": "oletuskielet",
 	"subtitles.from.episode": "asetettu tälle jaksolle",
 	"subtitles.from.movie": "asetettu tälle elokuvalle",
+	"subtitles.from.offMovies": "haku on pois päältä elokuville",
+	"subtitles.from.offShows": "haku on pois päältä sarjoille",
 	"subtitles.from.show": "asetettu tälle sarjalle",
 	"subtitles.from.version": "asetettu tälle versiolle",
 	"subtitles.hi.either": "Ei väliä",

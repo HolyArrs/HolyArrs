@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "הודעות תוספים",
 	"requests.moment.plugin_message.body": "תוסף שאישרתם שולח הודעה.",
+	"requests.moment.daily_summary.title": "סיכום יומי",
+	"requests.moment.daily_summary.body": "לצוות: בכל בוקר, מה הגיע ומה נכשל.",
 	"requests.words.via": "{who} דרך {plugin}",
 	"requests.moment.ask_waiting.title": "בקשה חדשה",
 	"requests.moment.ask_waiting.body": "לצוות: סרט, סדרה או אמן ממתינים לאישור.",
@@ -253,6 +255,8 @@
 	"requests.add.followHint": "הצגה בלוח השנה שלי.",
 	"requests.add.cancel": "ביטול",
 	"requests.add.submit": "הוספה לספרייה",
+	"requests.add.laterHint": "מוסיף לספרייה בלי להוריד. בחר „הורד עכשיו” כשיש מקום.",
+	"requests.add.later": "הוסף למועד מאוחר",
 	"requests.add.submitChoose": "הוסף ובחר גרסה",
 	"requests.addArtist.albums": "אלבומים לשמור מעודכנים",
 	"requests.addArtist.newAlbums": "אלבומים חדשים",
@@ -566,6 +570,7 @@
 	"requests.page.moreFor": "עוד של {name}",
 	"requests.page.takeBack": "משיכת הבקשה",
 	"requests.page.askedFor": "ביקשת {what}",
+	"requests.board.folder": "תיקיית ספרייה: {name}",
 	"requests.page.declineOne": "לדחות את {name}?",
 	"requests.page.declineMany": "לדחות {n} בקשות?",
 	"requests.page.undoFew": "אפשר לבטל את זה למשך כמה שניות.",
@@ -631,5 +636,7 @@
 	"requests.add.mainFolder": "אותה תיקייה כמו העותק הראשי",
 	"requests.add.pickInGroup": "קבוצת האחסון {group} מוגדרת לבחירה ידנית: בחרו אחת מהתיקיות שלה.",
 	"requests.add.autoGoes": "עובר אל {folder} ({group}).",
-	"requests.add.autoNone": "כרגע לאף קבוצת אחסון אין תיקייה עם מקום."
+	"requests.add.autoNone": "כרגע לאף קבוצת אחסון אין תיקייה עם מקום.",
+	"requests.lists.simkl": "רשימת Simkl",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

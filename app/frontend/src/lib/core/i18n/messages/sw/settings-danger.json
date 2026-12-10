@@ -1,0 +1,16 @@
+{
+	"settings.danger.stopping": "HolyArrs inasimama.",
+	"settings.danger.couldnt": "Imeshindwa: {action}",
+	"settings.danger.title": "Eneo la hatari",
+	"settings.danger.ownerOnly": "Mmiliki na wasimamizi pekee",
+	"settings.danger.ask": "{label}?",
+	"settings.danger.yes": "Ndiyo, {action}",
+	"settings.danger.cancel": "Ghairi",
+	"settings.danger.expires": "Inaisha baada ya sekunde 60",
+	"settings.danger.wholeApp": "Programu nzima",
+	"settings.danger.intro": "Hizi husimamisha HolyArrs. Sera ya kuanzisha upya ya Docker huianzisha tena baada ya sekunde chache, isipokuwa sera ikiwa <code>no</code>; basi anzisha kontena mwenyewe. Kila moja huuliza kwanza.",
+	"settings.danger.restart": "Anzisha HolyArrs upya",
+	"settings.danger.safe": "Anzisha upya katika hali salama",
+	"settings.danger.shutdown": "Zima",
+	"settings.danger.safeNote": "Huanza mara moja ikiwa na kuingia, Mipangilio na Maktaba tu. Itumie Sehemu inapozuia uanzishaji."
+}

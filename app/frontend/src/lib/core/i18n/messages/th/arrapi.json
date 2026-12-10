@@ -89,6 +89,7 @@
 	"arrapi.aiApprove.askShow": "ขอซีรีส์ {name}",
 	"arrapi.aiApprove.pluginTool": "ใช้เครื่องมือปลั๊กอิน {tool}",
 	"arrapi.aiApprove.via": "จาก {client}",
+	"arrapi.aiApprove.folder": "โฟลเดอร์ไลบรารี: {name}",
 	"arrapi.aiApprove.anApp": "แอป AI",
 	"arrapi.aiApprove.waits": "รออีก {min} นาที",
 	"arrapi.aiApprove.approve": "อนุมัติ",

@@ -16,6 +16,10 @@ type Registry struct {
 	// nil, or a nil answer, means the plugin is not running.
 	Alive func(plugin string) context.Context
 
+	// detailsMissed is when the plugins last had no details for a title
+	// (kind|tmdb id); it is not asked again within detailsRetry.
+	detailsMissed sync.Map
+
 	mu      sync.Mutex
 	tools   map[string][]Tool
 	widgets map[string]Card
@@ -98,6 +102,10 @@ func (r *Registry) Widgets() []Widget {
 type PluginPage struct {
 	Plugin string `json:"plugin"`
 	Page
+	// For and Kids are the owner's choice of who else may open it, told to
+	// the owner only.
+	For  string `json:"for,omitempty"`
+	Kids bool   `json:"kids,omitempty"`
 }
 
 // Pages lists the pages of plugins that still hold pages.add.

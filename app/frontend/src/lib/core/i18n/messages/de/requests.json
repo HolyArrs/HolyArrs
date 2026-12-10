@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "Plugin-Nachrichten",
 	"requests.moment.plugin_message.body": "Ein erlaubtes Plugin sendet eine Nachricht.",
+	"requests.moment.daily_summary.title": "Tägliche Übersicht",
+	"requests.moment.daily_summary.body": "An das Team: jeden Morgen, was ankam und was fehlschlug.",
 	"requests.words.via": "{who} über {plugin}",
 	"requests.moment.ask_waiting.title": "Neue Anfrage",
 	"requests.moment.ask_waiting.body": "An das Team: Ein Film, eine Serie oder ein Künstler wartet auf Genehmigung.",
@@ -257,6 +259,8 @@
 	"requests.add.followHint": "In meinem Kalender anzeigen.",
 	"requests.add.cancel": "Abbrechen",
 	"requests.add.submit": "Zur Bibliothek hinzufügen",
+	"requests.add.laterHint": "Fügt es der Bibliothek hinzu, ohne herunterzuladen. Wähle Jetzt herunterladen, sobald Platz frei ist.",
+	"requests.add.later": "Für später hinzufügen",
 	"requests.add.submitChoose": "Hinzufügen und Release auswählen",
 	"requests.addArtist.albums": "Alben, die aktuell gehalten werden",
 	"requests.addArtist.newAlbums": "Neue Alben",
@@ -570,6 +574,7 @@
 	"requests.page.moreFor": "Mehr für {name}",
 	"requests.page.takeBack": "Zurückziehen",
 	"requests.page.askedFor": "{what} angefragt",
+	"requests.board.folder": "Bibliotheksordner: {name}",
 	"requests.page.declineOne": "{name} ablehnen?",
 	"requests.page.declineMany": "{n} Anfragen ablehnen?",
 	"requests.page.undoFew": "Du kannst das einige Sekunden lang rückgängig machen.",
@@ -631,5 +636,7 @@
 	"requests.add.mainFolder": "Gleicher Ordner wie die Hauptkopie",
 	"requests.add.pickInGroup": "Die Speichergruppe {group} ist auf Manuell gestellt: Wähle einen ihrer Ordner.",
 	"requests.add.autoGoes": "Kommt nach {folder} ({group}).",
-	"requests.add.autoNone": "Gerade hat keine Speichergruppe einen Ordner mit Platz."
+	"requests.add.autoNone": "Gerade hat keine Speichergruppe einen Ordner mit Platz.",
+	"requests.lists.simkl": "Simkl-Liste",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

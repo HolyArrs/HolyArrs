@@ -1,0 +1,16 @@
+{
+	"settings.danger.stopping": "HolyArrs gelditzen ari da.",
+	"settings.danger.couldnt": "Ezin izan da egin: {action}",
+	"settings.danger.title": "Arrisku-eremua",
+	"settings.danger.ownerOnly": "Jabea eta administratzaileak soilik",
+	"settings.danger.ask": "{label}?",
+	"settings.danger.yes": "Bai: {action}",
+	"settings.danger.cancel": "Utzi",
+	"settings.danger.expires": "60 s barru iraungiko da",
+	"settings.danger.wholeApp": "Aplikazio osoa",
+	"settings.danger.intro": "Hauek HolyArrs gelditzen dute. Docker-en berrabiarazte-politikak segundo gutxitan abiarazten du berriro, politika <code>no</code> ez bada; kasu horretan, abiarazi edukiontzia zuk zeuk. Bakoitzak lehenik galdetzen du.",
+	"settings.danger.restart": "Berrabiarazi HolyArrs",
+	"settings.danger.safe": "Berrabiarazi modu seguruan",
+	"settings.danger.shutdown": "Itzali",
+	"settings.danger.safeNote": "Behin abiarazten da, saio-hasiera, Ezarpenak eta Liburutegia soilik dituela. Erabili Atal batek abiaraztea eragozten duenean."
+}

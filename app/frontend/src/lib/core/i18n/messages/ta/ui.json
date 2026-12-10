@@ -234,5 +234,6 @@
 	"ui.ask.turnOff": "அணை",
 	"ui.ask.markFailed": "தோல்வி எனக் குறி",
 	"ui.ask.reset": "மீட்டமைப்பு",
-	"ui.ask.import": "இறக்குமதி"
+	"ui.ask.import": "இறக்குமதி",
+	"ui.chip.excluded": "விலக்கப்பட்டது"
 }

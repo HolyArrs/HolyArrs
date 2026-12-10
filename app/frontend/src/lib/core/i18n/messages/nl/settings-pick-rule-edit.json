@@ -113,5 +113,9 @@
 	"settings.pickRuleEdit.device.fire_tv": "Fire TV",
 	"settings.pickRuleEdit.device.roku": "Roku",
 	"settings.pickRuleEdit.device.chromecast": "Chromecast",
-	"settings.pickRuleEdit.device.web_browser": "Webbrowser"
+	"settings.pickRuleEdit.device.web_browser": "Webbrowser",
+	"settings.pickRuleEdit.spanishVersions": "Spaanse versies",
+	"settings.pickRuleEdit.spanishVersionsHint": "Kies de Spaanse nasynchronisaties die je wilt: Castiliaans uit Spanje of Latino uit Latijns-Amerika. Een kopie zonder versie in de naam vervangt nooit een gekozen versie. Geen: elke.",
+	"settings.pickRuleEdit.spanishCast": "Castiliaans (Spanje)",
+	"settings.pickRuleEdit.spanishLat": "Latino"
 }

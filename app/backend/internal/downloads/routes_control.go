@@ -36,9 +36,12 @@ func (a *Web) downloadControlRoutes(m *http.ServeMux) {
 	m.HandleFunc("GET /api/v1/downloads/{id}/detail", a.downloadDetail)
 	m.HandleFunc("GET /api/v1/downloads/{id}/files", a.downloadFiles)
 	m.HandleFunc("PUT /api/v1/downloads/{id}/files", a.setDownloadFiles)
+	m.HandleFunc("GET /api/v1/downloads/{id}/piece-order", a.downloadPieceOrder)
+	m.HandleFunc("PUT /api/v1/downloads/{id}/piece-order", a.setDownloadPieceOrder)
 	m.HandleFunc("GET /api/v1/downloads/clients", a.downloadClients)
 	m.HandleFunc("POST /api/v1/downloads/pause-all", a.allAct(true))
 	m.HandleFunc("POST /api/v1/downloads/resume-all", a.allAct(false))
+	m.HandleFunc("POST /api/v1/downloads/refresh", a.refreshDownloads)
 	m.HandleFunc("PUT /api/v1/downloaders/{id}/speed-limit", a.speedLimit)
 	a.clientItemRoutes(m)
 	a.usenetRoutes(m)
@@ -342,6 +345,22 @@ func (a *Web) downloadClients(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	webserver.WriteJSON(w, http.StatusOK, map[string]any{"clients": out})
+}
+
+// refreshWait is the longest the Refresh button waits for the reads.
+const refreshWait = 10 * time.Second
+
+// refreshDownloads reads every Downloader now, including one waiting out a
+// slow retry, and answers once those reads are done (at most refreshWait), so
+// the page's next read shows them.
+func (a *Web) refreshDownloads(w http.ResponseWriter, r *http.Request) {
+	if a.DLSync != nil {
+		ctx, cancel := context.WithTimeout(r.Context(), refreshWait)
+		a.DLSync.Refresh(ctx)
+		cancel()
+	}
+	a.Manager().Poke()
+	webserver.WriteJSON(w, http.StatusOK, map[string]any{"ok": true})
 }
 
 // allAct pauses or resumes everything in every Downloader that can.

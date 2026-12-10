@@ -14,7 +14,7 @@
 	import { api, message } from '../core/api.ts';
 	import { toasts } from '../core/toasts.svelte.ts';
 	import { ago, bytes } from '../core/format.ts';
-	import { type Decision } from '../core/types.ts';
+	import { type Decision, type DecisionCopy } from '../core/types.ts';
 	import { session } from '../core/session.svelte.ts';
 	import { plainReason } from '../core/plain.ts';
 
@@ -23,6 +23,18 @@
 	let { items, ondone, onsearch, compact = false }: { items: Decision[]; ondone?: () => void; onsearch?: (slotID: number) => void; compact?: boolean } = $props();
 	const groups = $derived(groupDecisions(items));
 	const admin = $derived(session.can('settings'));
+	// What is on disk beside what arrived, each as one line of facts.
+	const sides = (d: Decision) => [['downloads.dp.onDisk', d.copy], ['downloads.dp.incoming', d.incoming]] as const;
+	const facts = (x: DecisionCopy) =>
+		[
+			x.size ? bytes(x.size) : '',
+			...readTags(x),
+			...(x.read?.edition ?? []),
+			x.runtime ? t('mediafiles.releaseSheet.minutes', { n: x.runtime }) : '',
+			x.read?.group ? `-${x.read.group}` : ''
+		]
+			.filter(Boolean)
+			.join(' · ');
 
 	type Action = 'search' | 'turn_down' | 'stop';
 	let busy = $state('');
@@ -63,14 +75,34 @@
 		}
 	}
 
-	// Import this file: the person says the download's one video is this movie. A movie with a file swaps it; the old one goes to Recently deleted.
+	// Import this file: the person says the download's one video is this movie. A movie with a file swaps it; the old one goes to Recently deleted, or is deleted for good when Delete files at once is on.
 	async function importFile(d: Decision, key: string) {
-		const ask = d.has_copy ? 'downloads.dp.askImportReplace' : 'downloads.dp.askImport';
+		const atOnce = d.has_copy && (await api.get<{ delete_at_once: boolean }>('/settings/files').then((r) => r.delete_at_once, () => false));
+		const ask = d.has_copy ? (atOnce ? 'downloads.dp.askImportReplaceForGood' : 'downloads.dp.askImportReplace') : 'downloads.dp.askImport';
 		if (!(await askSure(t(ask, { file: d.import_file ?? '', name: decisionName(d) }), { yes: t('ui.ask.import') }))) return;
 		busy = key;
 		try {
 			await api.post(`/needs-decision/${d.slot_id}/decide`, { action: 'import', replace: d.has_copy });
 			toasts.push(t('downloads.dp.imported', { name: decisionName(d) }), 'ok');
+			await refreshDecisions();
+			ondone?.();
+		} catch (e) {
+			toasts.push(t('downloads.dp.importFailed'), 'fail', { body: reasonWords(plainReason(message(e)).text) });
+			await refreshDecisions();
+		} finally {
+			busy = '';
+		}
+	}
+
+	// Replace it: the file HolyArrs did not place goes to Recently deleted and the download takes its place; it comes back if the import fails.
+	// Keep the one there: a rescan links that file to the movie or episode, and nothing on disk changes.
+	async function inTheWay(d: Decision, key: string, action: 'replace_in_the_way' | 'keep_in_the_way') {
+		const replace = action === 'replace_in_the_way';
+		if (replace && !(await askSure(t('downloads.dp.askReplaceInTheWay', { name: decisionName(d) }), { yes: t('downloads.dp.replaceIt') }))) return;
+		busy = key;
+		try {
+			await api.post(`/needs-decision/${d.slot_id}/decide`, { action });
+			toasts.push(t(replace ? 'downloads.dp.replacedInTheWay' : 'downloads.dp.keptInTheWay', { name: decisionName(d) }), 'ok');
 			await refreshDecisions();
 			ondone?.();
 		} catch (e) {
@@ -201,37 +233,17 @@
 		</p>
 		{#if d.copy || d.incoming}
 			<dl class="cmp" data-testid="decision-compare">
-				{#if d.copy}
-					{@const tags = readTags(d.copy)}
-					<div class="cmp-row">
-						<dt>{t('downloads.dp.onDisk')}</dt>
-						<dd>
-							<span class="cmp-meta">
-								{#if d.copy.size}{bytes(d.copy.size)}{/if}
-								{#if tags.length} · {tags.join(' · ')}{/if}
-								{#if d.copy.read?.edition?.length} · {d.copy.read.edition.join(', ')}{/if}
-								{#if d.copy.runtime} · {d.copy.runtime}m{/if}
-								{#if d.copy.read?.group} · -{d.copy.read.group}{/if}
-							</span>
-							{#if d.copy.name}<span class="cmp-name mono">{d.copy.name}</span>{/if}
-						</dd>
-					</div>
-				{/if}
-				{#if d.incoming}
-					{@const tags = readTags(d.incoming)}
-					<div class="cmp-row">
-						<dt>{t('downloads.dp.incoming')}</dt>
-						<dd>
-							<span class="cmp-meta">
-								{#if d.incoming.size}{bytes(d.incoming.size)}{/if}
-								{#if tags.length} · {tags.join(' · ')}{/if}
-								{#if d.incoming.read?.edition?.length} · {d.incoming.read.edition.join(', ')}{/if}
-								{#if d.incoming.read?.group} · -{d.incoming.read.group}{/if}
-							</span>
-							{#if d.incoming.name}<span class="cmp-name mono">{d.incoming.name}</span>{/if}
-						</dd>
-					</div>
-				{/if}
+				{#each sides(d) as [label, side] (label)}
+					{#if side}
+						<div class="cmp-row">
+							<dt>{t(label)}</dt>
+							<dd>
+								<span class="cmp-meta">{facts(side)}</span>
+								{#if side.name}<span class="cmp-name mono">{side.name}</span>{/if}
+							</dd>
+						</div>
+					{/if}
+				{/each}
 			</dl>
 		{/if}
 		{#if done[key]}
@@ -246,6 +258,9 @@
 					<Button size="sm" variant="primary" href={to('/settings/downloaders')} data-testid="decision-fix">{t('downloads.dp.openDownloaders')}</Button>
 				{:else if fix === 'import'}
 					<Button size="sm" variant="primary" onclick={() => importFile(d, key)} disabled={busy === key} busy={busy === key} data-testid="decision-fix">{t('downloads.dp.importFile')}</Button>
+				{:else if fix === 'replace'}
+					<Button size="sm" variant="primary" onclick={() => inTheWay(d, key, 'replace_in_the_way')} disabled={busy === key} busy={busy === key} data-testid="decision-fix">{t('downloads.dp.replaceIt')}</Button>
+					<Button size="sm" onclick={() => inTheWay(d, key, 'keep_in_the_way')} disabled={busy === key} data-testid="decision-keep-there">{t('downloads.dp.keepThere')}</Button>
 				{:else if fix === 'again'}
 					<Button size="sm" variant="primary" onclick={() => importAgain(d, key)} disabled={busy === key || !!d.reading} busy={busy === key} data-testid="decision-fix">{t('downloads.act.importAgain')}</Button>
 				{:else if fix === 'match'}

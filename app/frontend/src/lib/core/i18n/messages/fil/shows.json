@@ -101,6 +101,12 @@
 	"shows.versions.cancel": "Kanselahin",
 	"shows.versions.save": "I-save",
 	"shows.versions.addButton": "Idagdag ang Bersyon",
+	"shows.versions.newSeasons": "Mga bagong season sa ibang folder",
+	"shows.versions.newSeasonsIntro": "Mananatili kung nasaan ang mga episode na mayroon ka na. Ang bagong folder ay kukuha lang ng mga kulang at mga darating pa.",
+	"shows.versions.newSeasonsLabel": "Mga bagong season",
+	"shows.versions.newSeasonsGo": "Kunin ang mga kulang na episode",
+	"shows.versions.newSeasonsSearching": "Hinahanap ang mga kulang na episode ng {name}",
+	"shows.versions.newSeasonsNoFolder": "Magdagdag muna ng ibang show folder na puwedeng sulatan ng HolyArrs (Settings > Library folders).",
 	"shows.sheet.noSubs": "Walang subtitle",
 	"shows.sheet.default": "Default",
 	"shows.sheet.noneSet": "{head} · wala pang naitakda",
@@ -227,5 +233,10 @@
 	"shows.page.packAtATime": "{n} episode sa bawat pagkakataon",
 	"shows.tools.packNote": "Ang season na ito ay kinukuha mula sa pack nito nang {n} episode sa bawat pagkakataon.",
 	"shows.tools.getNext": "Kunin ang susunod na {n} episode",
-	"shows.page.packOneAtATime": "1 episode sa bawat pagkakataon"
+	"shows.page.packOneAtATime": "1 episode sa bawat pagkakataon",
+	"shows.page.seasonFolders": "Mga folder ng season",
+	"shows.page.seasonFoldersFollow": "Sundin ang setting ng pangalan",
+	"shows.page.seasonFoldersOn": "Isang folder kada season",
+	"shows.page.seasonFoldersOff": "Mga episode diretso sa folder ng palabas",
+	"shows.page.seasonFoldersRename": "Walang lilipat ngayon. Lilipat ang mga file kapag pinalitan mo ang pangalan nila."
 }

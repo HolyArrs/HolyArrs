@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "Pistikprogrammide teated",
 	"requests.moment.plugin_message.body": "Lubatud pistikprogramm saadab teate.",
+	"requests.moment.daily_summary.title": "Päevakokkuvõte",
+	"requests.moment.daily_summary.body": "Meeskonnale: igal hommikul, mis saabus ja mis ebaõnnestus.",
 	"requests.words.via": "{who} läbi {plugin}",
 	"requests.moment.ask_waiting.title": "Uus taotlus",
 	"requests.moment.ask_waiting.body": "Personalile: film, sari või artist ootab heakskiitu.",
@@ -253,6 +255,8 @@
 	"requests.add.followHint": "Näita seda minu kalendris.",
 	"requests.add.cancel": "Tühista",
 	"requests.add.submit": "Lisa meediakogusse",
+	"requests.add.laterHint": "Lisab teeki ilma allalaadimiseta. Vali Laadi kohe alla, kui ruumi on.",
+	"requests.add.later": "Lisa hilisemaks",
 	"requests.add.submitChoose": "Lisa ja vali väljalase",
 	"requests.addArtist.albums": "Ajakohasena hoitavad albumid",
 	"requests.addArtist.newAlbums": "Uued albumid",
@@ -566,6 +570,7 @@
 	"requests.page.moreFor": "Rohkem: {name}",
 	"requests.page.takeBack": "Võta tagasi",
 	"requests.page.askedFor": "Taotletud: {what}",
+	"requests.board.folder": "Meediakogu kaust: {name}",
 	"requests.page.declineOne": "Kas lükata tagasi {name}?",
 	"requests.page.declineMany": "Kas lükata tagasi {n} taotlust?",
 	"requests.page.undoFew": "Selle saad paari sekundi jooksul tagasi võtta.",
@@ -631,5 +636,7 @@
 	"requests.add.mainFolder": "Sama kaust mis põhikoopial",
 	"requests.add.pickInGroup": "Salvestusrühm {group} on käsitsi valikul: vali üks selle kaustadest.",
 	"requests.add.autoGoes": "Läheb kausta {folder} ({group}).",
-	"requests.add.autoNone": "Praegu pole ühelgi salvestusrühmal ruumiga kausta."
+	"requests.add.autoNone": "Praegu pole ühelgi salvestusrühmal ruumiga kausta.",
+	"requests.lists.simkl": "Simkl-i nimekiri",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

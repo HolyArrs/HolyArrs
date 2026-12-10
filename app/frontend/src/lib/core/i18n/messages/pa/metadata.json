@@ -1,0 +1,8 @@
+{
+	"metadata.details.tvShow": "ਟੀਵੀ ਸ਼ੋਅ",
+	"metadata.details.movie": "ਫ਼ਿਲਮ",
+	"metadata.health.downTitle": "ਮੈਟਾਡਾਟਾ ਔਫ਼ਲਾਈਨ",
+	"metadata.health.down": "ਇਸ ਦੇ ਵਾਪਸ ਆਉਣ ਤੱਕ ਖੋਜ ਅਤੇ ਨਵੀਂ ਆਰਟਵਰਕ ਰੁਕੀ ਹੈ। ਤੁਹਾਡੀ ਲਾਇਬ੍ਰੇਰੀ ਫਿਰ ਵੀ ਕੰਮ ਕਰਦੀ ਹੈ।",
+	"metadata.health.back": "ਮੈਟਾਡਾਟਾ ਵਾਪਸ ਔਨਲਾਈਨ",
+	"metadata.health.fakeIp": "ਤੁਹਾਡਾ ਰਾਊਟਰ ਜਾਂ VPN HolyArrs ਨੂੰ ਨਕਲੀ ਪਤੇ (198.18.x.x) 'ਤੇ ਭੇਜ ਰਿਹਾ ਹੈ। ਇਹ ਆਮ ਤੌਰ 'ਤੇ Clash ਜਾਂ Surge ਤੋਂ ਹੁੰਦਾ ਹੈ। {host} ਨੂੰ ਇਸ ਦੀ direct ਸੂਚੀ ਵਿੱਚ ਜੋੜੋ। ਜੇ ਇਸ ਨਾਲ ਮਦਦ ਨਾ ਹੋਵੇ, ਤਾਂ HOLYARRS_ALLOW_FAKEIP=1 ਸੈੱਟ ਕਰੋ ਅਤੇ HolyArrs ਮੁੜ ਚਾਲੂ ਕਰੋ।"
+}

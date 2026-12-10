@@ -288,7 +288,9 @@ func (r arrReader) title(m map[string]any, profileName map[int64]string, labels 
 	case Sonarr:
 		t.Kind, t.Name, t.Year = "show", str(m["title"]), int(num(m["year"]))
 		t.Extra["show_type"] = str(m["seriestype"])
-		t.Extra["season_folder"] = boolean(m["seasonfolder"])
+		if v, ok := m["seasonfolder"]; ok && v != nil {
+			t.Extra["season_folder"] = boolean(v)
+		}
 		if v := str(m["monitornewitems"]); v != "" {
 			t.Extra["new_seasons"] = v
 		}

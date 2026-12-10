@@ -1,0 +1,15 @@
+{
+	"settings.layout.settings": "සැකසුම්",
+	"settings.layout.home": "මුල් පිටුව",
+	"settings.layout.sections": "සැකසුම් කොටස්",
+	"settings.layout.needsAttention": "අවධානය අවශ්‍යයි",
+	"settings.layout.needsAttentionLower": "අවධානය අවශ්‍යයි",
+	"settings.layout.blocked": "ඔබට මෙය වෙනස් කළ නොහැක",
+	"settings.layout.backToSettings": "සැකසුම් වෙත ආපසු",
+	"settings.layout.setPasswordFirst": "මුලින්ම මුරපදයක් සකසන්න",
+	"settings.layout.setPasswordDesc": "යතුරු, මුරපද, පුද්ගලයන් සහ උපස්ථ සඳහා HolyArrs මුරපදයක් අවශ්‍යයි. ඔබට තවම එකක් නැත.",
+	"settings.layout.setPasswordLabel": "මුරපදයක් සකසන්න",
+	"settings.layout.signInAgainTitle": "මුලින්ම නැවත පුරනය වන්න",
+	"settings.layout.confirmPasswordLabel": "ඔබේ මුරපදය තහවුරු කරන්න",
+	"settings.layout.confirmPasswordDesc": "යතුරු, මුරපද, පුද්ගලයන් සහ උපස්ථ සඳහා ඔබේ මුරපදය අවශ්‍යයි. මිනිත්තු 10ක් වලංගුයි."
+}

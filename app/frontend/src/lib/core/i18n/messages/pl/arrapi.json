@@ -89,6 +89,7 @@
 	"arrapi.aiApprove.askShow": "Poproś o serial {name}",
 	"arrapi.aiApprove.pluginTool": "Użyj narzędzia wtyczki {tool}",
 	"arrapi.aiApprove.via": "Od {client}",
+	"arrapi.aiApprove.folder": "Folder biblioteki: {name}",
 	"arrapi.aiApprove.anApp": "aplikacja AI",
 	"arrapi.aiApprove.waits": "Czeka jeszcze {min} min",
 	"arrapi.aiApprove.approve": "Zatwierdź",

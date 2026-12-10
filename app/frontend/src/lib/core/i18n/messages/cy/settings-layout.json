@@ -1,0 +1,15 @@
+{
+	"settings.layout.settings": "Gosodiadau",
+	"settings.layout.home": "Hafan",
+	"settings.layout.sections": "Adrannau gosodiadau",
+	"settings.layout.needsAttention": "Angen sylw",
+	"settings.layout.needsAttentionLower": "angen sylw",
+	"settings.layout.blocked": "Allwch chi ddim newid hwn",
+	"settings.layout.backToSettings": "Yn ôl i'r Gosodiadau",
+	"settings.layout.setPasswordFirst": "Gosodwch gyfrinair yn gyntaf",
+	"settings.layout.setPasswordDesc": "Mae angen cyfrinair HolyArrs ar gyfer allweddi, cyfrineiriau, pobl a chopïau wrth gefn. Does gennych chi ddim un eto.",
+	"settings.layout.setPasswordLabel": "Gosod cyfrinair",
+	"settings.layout.signInAgainTitle": "Mewngofnodwch eto yn gyntaf",
+	"settings.layout.confirmPasswordLabel": "Cadarnhewch eich cyfrinair",
+	"settings.layout.confirmPasswordDesc": "Mae angen eich cyfrinair ar gyfer allweddi, cyfrineiriau, pobl a chopïau wrth gefn. Yn ddilys am 10 munud."
+}

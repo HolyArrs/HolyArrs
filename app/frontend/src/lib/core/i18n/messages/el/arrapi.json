@@ -89,6 +89,7 @@
 	"arrapi.aiApprove.askShow": "Αίτημα για τη σειρά {name}",
 	"arrapi.aiApprove.pluginTool": "Χρήση του εργαλείου πρόσθετου {tool}",
 	"arrapi.aiApprove.via": "Από {client}",
+	"arrapi.aiApprove.folder": "Φάκελος βιβλιοθήκης: {name}",
 	"arrapi.aiApprove.anApp": "μια εφαρμογή ΤΝ",
 	"arrapi.aiApprove.waits": "Περιμένει ακόμη {min} λεπ.",
 	"arrapi.aiApprove.approve": "Έγκριση",

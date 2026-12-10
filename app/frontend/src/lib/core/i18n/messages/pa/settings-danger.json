@@ -1,0 +1,16 @@
+{
+	"settings.danger.stopping": "HolyArrs ਬੰਦ ਹੋ ਰਿਹਾ ਹੈ।",
+	"settings.danger.couldnt": "{action} ਨਹੀਂ ਹੋ ਸਕਿਆ",
+	"settings.danger.title": "ਖ਼ਤਰੇ ਵਾਲਾ ਖੇਤਰ",
+	"settings.danger.ownerOnly": "ਸਿਰਫ਼ ਮਾਲਕ ਅਤੇ ਐਡਮਿਨ",
+	"settings.danger.ask": "{label}?",
+	"settings.danger.yes": "ਹਾਂ, {action}",
+	"settings.danger.cancel": "ਰੱਦ ਕਰੋ",
+	"settings.danger.expires": "60 ਸਕਿੰਟ ਵਿੱਚ ਖ਼ਤਮ",
+	"settings.danger.wholeApp": "ਪੂਰਾ ਐਪ",
+	"settings.danger.intro": "ਇਹ HolyArrs ਨੂੰ ਰੋਕਦੇ ਹਨ। Docker ਦੀ ਮੁੜ-ਚਾਲੂ ਨੀਤੀ ਇਸ ਨੂੰ ਕੁਝ ਸਕਿੰਟਾਂ ਵਿੱਚ ਫਿਰ ਚਾਲੂ ਕਰਦੀ ਹੈ, ਜਦ ਤੱਕ ਨੀਤੀ <code>no</code> ਨਾ ਹੋਵੇ; ਫਿਰ ਕੰਟੇਨਰ ਆਪ ਚਾਲੂ ਕਰੋ। ਹਰ ਇੱਕ ਪਹਿਲਾਂ ਪੁੱਛਦਾ ਹੈ।",
+	"settings.danger.restart": "HolyArrs ਮੁੜ ਚਾਲੂ ਕਰੋ",
+	"settings.danger.safe": "ਸੁਰੱਖਿਅਤ ਮੋਡ ਵਿੱਚ ਮੁੜ ਚਾਲੂ ਕਰੋ",
+	"settings.danger.shutdown": "ਬੰਦ ਕਰੋ",
+	"settings.danger.safeNote": "ਇੱਕ ਵਾਰ ਸਿਰਫ਼ ਸਾਈਨ-ਇਨ, ਸੈਟਿੰਗਾਂ ਅਤੇ ਲਾਇਬ੍ਰੇਰੀ ਨਾਲ ਚਾਲੂ ਹੁੰਦਾ ਹੈ। ਜਦੋਂ ਕੋਈ ਹਿੱਸਾ ਸ਼ੁਰੂਆਤ ਰੋਕੇ ਤਾਂ ਵਰਤੋ।"
+}

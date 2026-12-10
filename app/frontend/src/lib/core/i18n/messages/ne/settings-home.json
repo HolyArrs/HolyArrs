@@ -1,0 +1,10 @@
+{
+	"settings.home.advanced": "उन्नत",
+	"settings.home.page": "{group} · पेज",
+	"settings.home.title": "सेटिङ",
+	"settings.home.search": "सेटिङ खोज्नुहोस्",
+	"settings.home.matching": "मिल्ने सेटिङ",
+	"settings.home.noMatch": "मिल्ने सेटिङ छैन",
+	"settings.home.noMatchText": "अर्को शब्द प्रयास गर्नुहोस्, जस्तै फोल्डर, कुञ्जी वा पासवर्ड।",
+	"settings.home.clear": "खोजी खाली गर्नुहोस्"
+}

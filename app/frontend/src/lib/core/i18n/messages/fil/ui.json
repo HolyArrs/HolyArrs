@@ -234,5 +234,6 @@
 	"ui.ask.turnOff": "I-off",
 	"ui.ask.markFailed": "Markahang bigo",
 	"ui.ask.reset": "I-reset",
-	"ui.ask.import": "I-import"
+	"ui.ask.import": "I-import",
+	"ui.chip.excluded": "hindi kasama"
 }

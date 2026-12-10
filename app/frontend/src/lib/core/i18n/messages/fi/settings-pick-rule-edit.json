@@ -113,5 +113,9 @@
 	"settings.pickRuleEdit.device.fire_tv": "Fire TV",
 	"settings.pickRuleEdit.device.roku": "Roku",
 	"settings.pickRuleEdit.device.chromecast": "Chromecast",
-	"settings.pickRuleEdit.device.web_browser": "Verkkoselain"
+	"settings.pickRuleEdit.device.web_browser": "Verkkoselain",
+	"settings.pickRuleEdit.spanishVersions": "Espanjankieliset versiot",
+	"settings.pickRuleEdit.spanishVersionsHint": "Valitse haluamasi espanjalaiset dubbaukset: kastilia Espanjasta tai Latino Latinalaisesta Amerikasta. Kopio, jonka nimessä ei ole versiota, ei koskaan korvaa valittua. Ei valintaa: mikä tahansa.",
+	"settings.pickRuleEdit.spanishCast": "Kastilia (Espanja)",
+	"settings.pickRuleEdit.spanishLat": "Latino"
 }

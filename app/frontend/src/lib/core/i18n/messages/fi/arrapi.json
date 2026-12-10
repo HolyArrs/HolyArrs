@@ -89,6 +89,7 @@
 	"arrapi.aiApprove.askShow": "Pyydä sarjaa {name}",
 	"arrapi.aiApprove.pluginTool": "Käytä laajennuksen työkalua {tool}",
 	"arrapi.aiApprove.via": "Lähettäjä {client}",
+	"arrapi.aiApprove.folder": "Kirjastokansio: {name}",
 	"arrapi.aiApprove.anApp": "tekoälysovellus",
 	"arrapi.aiApprove.waits": "Odottaa vielä {min} min",
 	"arrapi.aiApprove.approve": "Hyväksy",

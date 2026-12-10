@@ -101,6 +101,12 @@
 	"shows.versions.cancel": "Atcelt",
 	"shows.versions.save": "Saglabāt",
 	"shows.versions.addButton": "Pievienot Versiju",
+	"shows.versions.newSeasons": "Jaunas sezonas citā mapē",
+	"shows.versions.newSeasonsIntro": "Jau esošās sērijas paliek savā vietā. Jaunā mape saņem tikai trūkstošās un gaidāmās sērijas.",
+	"shows.versions.newSeasonsLabel": "Jaunas sezonas",
+	"shows.versions.newSeasonsGo": "Iegūt trūkstošās sērijas",
+	"shows.versions.newSeasonsSearching": "Meklē {name} trūkstošās sērijas",
+	"shows.versions.newSeasonsNoFolder": "Vispirms pievienojiet citu seriālu mapi, kurā HolyArrs drīkst rakstīt (Iestatījumi > Bibliotēkas mapes).",
 	"shows.sheet.noSubs": "Bez subtitriem",
 	"shows.sheet.default": "Noklusējums",
 	"shows.sheet.noneSet": "{head} · nav iestatīts",
@@ -227,5 +233,10 @@
 	"shows.page.packAtATime": "Epizodes vienlaikus: {n}",
 	"shows.tools.packNote": "Šī sezona tiek iegūta no savas pakas pa {n} epizodēm vienlaikus.",
 	"shows.tools.getNext": "Iegūt nākamās {n} epizodes",
-	"shows.page.packOneAtATime": "1 epizode vienlaikus"
+	"shows.page.packOneAtATime": "1 epizode vienlaikus",
+	"shows.page.seasonFolders": "Sezonu mapes",
+	"shows.page.seasonFoldersFollow": "Sekot nosaukumu iestatījumam",
+	"shows.page.seasonFoldersOn": "Mape katrai sezonai",
+	"shows.page.seasonFoldersOff": "Epizodes tieši seriāla mapē",
+	"shows.page.seasonFoldersRename": "Tagad nekas netiek pārvietots. Faili pārvietojas, kad tos pārdēvējat."
 }

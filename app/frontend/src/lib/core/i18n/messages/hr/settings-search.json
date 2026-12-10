@@ -23,6 +23,8 @@
 	"settings.search.refuseEarlyHint": "Vjerojatno su lažna. Ručni odabir izdanja ih i dalje prikazuje, s upozorenjem.",
 	"settings.search.refuseTiny": "Odbaci lažna izdanja po veličini i vrsti datoteke",
 	"settings.search.refuseTinyHint": "Premala izdanja, prazne datoteke, prekinuti videozapisi i .wmv ili .asf pod HD nazivima",
+	"settings.search.wrongAudio": "Odbij preuzimanja s pogrešnim zvukom",
+	"settings.search.wrongAudioHint": "Kada nedostaje jezik koji Verzija traži, izdanje se odbija i ponovno se traži. Neimenovani zapisi i dalje čekaju pregled.",
 	"settings.search.grace": "Sati koliko izdanje smije biti rano",
 	"settings.search.graceHint": "Zbog vremenskih zona. Zadano 24.",
 	"settings.search.floors": "Provjeri veličine datoteka pri uvozu",

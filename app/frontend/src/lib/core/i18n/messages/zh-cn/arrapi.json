@@ -89,6 +89,7 @@
 	"arrapi.aiApprove.askShow": "请求剧集《{name}》",
 	"arrapi.aiApprove.pluginTool": "使用插件工具 {tool}",
 	"arrapi.aiApprove.via": "来自 {client}",
+	"arrapi.aiApprove.folder": "媒体库文件夹：{name}",
 	"arrapi.aiApprove.anApp": "一个 AI 应用",
 	"arrapi.aiApprove.waits": "还会等待 {min} 分钟",
 	"arrapi.aiApprove.approve": "批准",

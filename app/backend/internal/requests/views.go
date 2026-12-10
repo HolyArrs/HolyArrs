@@ -90,6 +90,9 @@ type View struct {
 	Mine bool `json:"mine"`
 	// ViaPlugin is the plugin that made the request for the person.
 	ViaPlugin string `json:"via_plugin,omitempty"`
+	// LibraryFolderID is the Library folder chosen when asking,
+	// used when approved unless the approver picks another.
+	LibraryFolderID *int64 `json:"library_folder_id,omitempty"`
 	// OwnedOn names the media servers that already hold an open plain ask's
 	// title in a library counted as owned, so it need not be approved.
 	OwnedOn []string `json:"owned_on,omitempty"`
@@ -136,6 +139,7 @@ func (s *Service) Views(ctx context.Context, where string, args ...any) ([]View,
 		if a.ViaPlugin != nil {
 			v.ViaPlugin = *a.ViaPlugin
 		}
+		v.LibraryFolderID = a.LibraryFolderID
 		if v.Seasons == nil {
 			v.Seasons = []int{}
 		}

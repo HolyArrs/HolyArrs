@@ -113,5 +113,9 @@
 	"settings.pickRuleEdit.device.fire_tv": "Fire TV",
 	"settings.pickRuleEdit.device.roku": "Roku",
 	"settings.pickRuleEdit.device.chromecast": "Chromecast",
-	"settings.pickRuleEdit.device.web_browser": "இணைய உலாவி"
+	"settings.pickRuleEdit.device.web_browser": "இணைய உலாவி",
+	"settings.pickRuleEdit.spanishVersions": "ஸ்பானிஷ் பதிப்புகள்",
+	"settings.pickRuleEdit.spanishVersionsHint": "வேண்டிய ஸ்பானிஷ் டப்பிங்கைத் தேர்வுசெய்க: ஸ்பெயினின் காஸ்டிலியன் அல்லது லத்தீன் அமெரிக்காவின் Latino. பெயரில் பதிப்பு இல்லாத நகல் தேர்ந்ததை ஒருபோதும் மாற்றாது. எதுவும் இல்லை: எதுவும்.",
+	"settings.pickRuleEdit.spanishCast": "காஸ்டிலியன் (ஸ்பெயின்)",
+	"settings.pickRuleEdit.spanishLat": "Latino"
 }

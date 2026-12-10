@@ -46,6 +46,13 @@ func SetWatchHistory(ctx context.Context, s *database.Store, on bool, by domain.
 		if _, err := tx.Exec("DELETE FROM trakt_watch_state"); err != nil {
 			return err
 		}
+		if _, err := tx.Exec("DELETE FROM simkl_watch_state"); err != nil {
+			return err
+		}
+		// Every Simkl read is forgotten too, so turning it back on reads again.
+		if err := database.PutSetting(tx, watchGroup, simklSeenKey, "", by, time.Now().UTC()); err != nil {
+			return err
+		}
 		var read []string
 		if err := database.EachSetting(ctx, tx, watchGroup, func(k, _ string) {
 			if strings.HasPrefix(k, watchReadKey) {
@@ -153,7 +160,7 @@ type watchReader interface {
 func watchedRows(ctx context.Context, q watchReader) (WatchedSummary, error) {
 	out := WatchedSummary{Enabled: WatchHistoryOn(ctx, q), People: []WatchedPerson{}}
 	var readAt sql.NullString
-	if err := q.QueryRowContext(ctx, "SELECT max(read_at) FROM (SELECT read_at FROM watch_state UNION ALL SELECT read_at FROM trakt_watch_state)").Scan(&readAt); err != nil {
+	if err := q.QueryRowContext(ctx, "SELECT max(read_at) FROM (SELECT read_at FROM watch_state UNION ALL SELECT read_at FROM trakt_watch_state WHERE user_id = ?)", traktOwner(ctx, q)).Scan(&readAt); err != nil {
 		return out, err
 	}
 	// The newest whole read of a server still here, rows or not.
@@ -248,7 +255,7 @@ func WatchedByAnyone(ctx context.Context, q watchReader) (AnyoneWatched, error) 
 	if !out.Enabled {
 		return out, nil
 	}
-	rows, err := q.QueryContext(ctx, "SELECT title_id FROM watch_state UNION SELECT title_id FROM trakt_watch_state ORDER BY title_id")
+	rows, err := q.QueryContext(ctx, "SELECT title_id FROM watch_state UNION SELECT title_id FROM trakt_watch_state WHERE user_id = ? ORDER BY title_id", traktOwner(ctx, q))
 	if err != nil {
 		return out, err
 	}

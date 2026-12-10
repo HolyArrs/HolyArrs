@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "Spraudņu ziņas",
 	"requests.moment.plugin_message.body": "Atļauts spraudnis sūta ziņu.",
+	"requests.moment.daily_summary.title": "Dienas kopsavilkums",
+	"requests.moment.daily_summary.body": "Personālam: katru rītu, kas ienāca un kas neizdevās.",
 	"requests.words.via": "{who} caur {plugin}",
 	"requests.moment.ask_waiting.title": "Jauns pieprasījums",
 	"requests.moment.ask_waiting.body": "Darbiniekiem: filma, seriāls vai izpildītājs gaida apstiprinājumu.",
@@ -253,6 +255,8 @@
 	"requests.add.followHint": "Rādīt to manā kalendārā.",
 	"requests.add.cancel": "Atcelt",
 	"requests.add.submit": "Pievienot Bibliotēkai",
+	"requests.add.laterHint": "Pievieno bibliotēkai bez lejupielādes. Kad ir vieta, izvēlieties Lejupielādēt tagad.",
+	"requests.add.later": "Pievienot vēlākam",
 	"requests.add.submitChoose": "Pievienot un izvēlēties laidienu",
 	"requests.addArtist.albums": "Albumi, kurus uzturēt aktuālus",
 	"requests.addArtist.newAlbums": "Jauni albumi",
@@ -566,6 +570,7 @@
 	"requests.page.moreFor": "Vairāk: {name}",
 	"requests.page.takeBack": "Atsaukt",
 	"requests.page.askedFor": "Pieprasīts: {what}",
+	"requests.board.folder": "Bibliotēkas mape: {name}",
 	"requests.page.declineOne": "Noraidīt {name}?",
 	"requests.page.declineMany": "Noraidīt pieprasījumus: {n}?",
 	"requests.page.undoFew": "Dažas sekundes to vari atsaukt.",
@@ -631,5 +636,7 @@
 	"requests.add.mainFolder": "Tā pati mape kā galvenajai kopijai",
 	"requests.add.pickInGroup": "Krātuves grupa {group} ir iestatīta uz manuālu izvēli: izvēlieties vienu no tās mapēm.",
 	"requests.add.autoGoes": "Nonāk mapē {folder} ({group}).",
-	"requests.add.autoNone": "Pašlaik nevienai krātuves grupai nav mapes ar vietu."
+	"requests.add.autoNone": "Pašlaik nevienai krātuves grupai nav mapes ar vietu.",
+	"requests.lists.simkl": "Simkl saraksts",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

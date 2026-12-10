@@ -89,6 +89,7 @@
 	"arrapi.aiApprove.askShow": "Pieprasīt seriālu {name}",
 	"arrapi.aiApprove.pluginTool": "Izmantot spraudņa rīku {tool}",
 	"arrapi.aiApprove.via": "No {client}",
+	"arrapi.aiApprove.folder": "Bibliotēkas mape: {name}",
 	"arrapi.aiApprove.anApp": "MI lietotne",
 	"arrapi.aiApprove.waits": "Gaidīs vēl {min} min",
 	"arrapi.aiApprove.approve": "Apstiprināt",

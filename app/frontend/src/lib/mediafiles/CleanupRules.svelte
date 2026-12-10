@@ -126,7 +126,7 @@
 					<li class="rule" data-testid="cleanup-rule">
 						<div class="head">
 							<b class="name">{r.name}</b>
-							<span class="chip {r.state}">{stateWord(r.state)}</span>
+							<span class="chip {r.state === 'on' ? 'ok' : ''}">{stateWord(r.state)}</span>
 						</div>
 						<p class="xs muted">{ruleLine(r)}</p>
 						<div class="acts">
@@ -192,8 +192,8 @@
 			<p class="xs muted">{t('mediafiles.cleanup.allMust')}</p>
 		</fieldset>
 		<label class="row-f">{t('mediafiles.cleanup.grace')}<input class="input num" type="number" min="0" max="365" inputmode="numeric" bind:value={draft.grace} /></label>
-		<label class="cond"><input type="checkbox" bind:checked={draft.neverAdd} /> {t('mediafiles.cleanup.neverAdd')}</label>
-		<label class="cond"><input type="checkbox" bind:checked={draft.plexLabel} /> {t('mediafiles.cleanup.plexLabel')}</label>
+		<label class="cond tick"><input type="checkbox" bind:checked={draft.neverAdd} /> {t('mediafiles.cleanup.neverAdd')}</label>
+		<label class="cond tick"><input type="checkbox" bind:checked={draft.plexLabel} /> {t('mediafiles.cleanup.serverMark')}</label>
 		<p class="xs muted">{t('mediafiles.cleanup.safety')}</p>
 		<div class="acts">
 			<Button variant="primary" type="submit" disabled={!draftReady(draft) || saving} busy={saving}>{t('mediafiles.cleanup.save')}</Button>
@@ -232,14 +232,15 @@
 	.rule { border: 1px solid var(--line); border-radius: var(--r-2, 10px); padding: var(--s-3); display: grid; gap: var(--s-2); min-width: 0; }
 	.head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); min-width: 0; }
 	.name { overflow-wrap: anywhere; min-width: 0; }
-	.chip { flex: none; font-size: 12px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); }
-	.chip.on { border-color: var(--ok, currentColor); }
+	.chip { flex: none; }
 	.acts { display: flex; flex-wrap: wrap; gap: var(--s-2); }
 	.editor { display: grid; gap: var(--s-3); min-width: 0; }
 	.row-f { display: grid; gap: 4px; min-width: 0; }
 	fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: var(--s-2); min-width: 0; }
 	legend { padding: 0; margin-bottom: var(--s-1); font-weight: 600; }
 	.cond { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; overflow-wrap: anywhere; }
+	.tick { flex-wrap: nowrap; }
+	.tick input { flex: none; }
 	.num { width: 6em; }
 	.people { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-3); padding-left: var(--s-4); min-width: 0; }
 	.who { display: inline-flex; align-items: center; gap: 6px; overflow-wrap: anywhere; }

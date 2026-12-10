@@ -1,0 +1,15 @@
+{
+	"settings.layout.settings": "Sozlamalar",
+	"settings.layout.home": "Bosh sahifa",
+	"settings.layout.sections": "Sozlamalar bo‘limlari",
+	"settings.layout.needsAttention": "E’tibor talab qiladi",
+	"settings.layout.needsAttentionLower": "e’tibor talab qiladi",
+	"settings.layout.blocked": "Buni o‘zgartira olmaysiz",
+	"settings.layout.backToSettings": "Sozlamalarga qaytish",
+	"settings.layout.setPasswordFirst": "Avval parol o‘rnating",
+	"settings.layout.setPasswordDesc": "Kalitlar, parollar, odamlar va zaxira nusxalar uchun HolyArrs paroli kerak. Sizda hali u yo‘q.",
+	"settings.layout.setPasswordLabel": "Parol o‘rnatish",
+	"settings.layout.signInAgainTitle": "Avval qayta kiring",
+	"settings.layout.confirmPasswordLabel": "Parolingizni tasdiqlang",
+	"settings.layout.confirmPasswordDesc": "Kalitlar, parollar, odamlar va zaxira nusxalar uchun parolingiz kerak. 10 daqiqa amal qiladi."
+}

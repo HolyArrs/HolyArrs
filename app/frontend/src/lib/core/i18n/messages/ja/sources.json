@@ -87,6 +87,7 @@
 "sources.uses.feed": "新着リスト",
 "sources.uses.hand": "手動で検索",
 "sources.uses.none": "未使用",
+	"sources.uses.onlyIfEmpty": "ほかで何も見つからないときだけ",
 "sources.bridge.removeTitle": "{name} を削除しますか？",
 	"sources.bridge.find": "ネットワーク上の {name} を探す",
 	"sources.bridge.noneFound": "ネットワーク上で応答した {name} はありませんでした。",
@@ -102,5 +103,19 @@
 	"sources.bridge.brings.stays": "インデクサーは {name} に設定されたままです。",
 	"sources.bridge.brings.had": "すでに {n} 件のインデクサーがあります",
 	"sources.bridge.brings.hadFrom": "{apps} から取り込み済み",
-	"sources.bridge.brings.keyKept": "キーを空にすると、すでにあるキーを使います。"
+	"sources.bridge.brings.keyKept": "キーを空にすると、すでにあるキーを使います。",
+	"sources.groups.title": "フォロー中のグループ",
+	"sources.groups.subtitle": "フォロー中のリリースグループの新しいリリース（フィードチェックが読んだもの）。",
+	"sources.groups.placeholder": "リリースグループ（例: FLUX）",
+	"sources.groups.follow": "フォロー",
+	"sources.groups.auto": "自動でダウンロード",
+	"sources.groups.none": "まだグループをフォローしていません。",
+	"sources.groups.emptyTitle": "まだリリースはありません",
+	"sources.groups.emptyText": "フォロー中のグループのリリースは、次のフィードチェックからここに表示されます。フィードチェックは15分ごとに実行されます。",
+	"sources.groups.seeders": "シーダー: {n}",
+	"sources.groups.inLibrary": "ライブラリ: {name}",
+	"sources.groups.add": "追加",
+	"sources.groups.download": "ダウンロード",
+	"sources.groups.sent": "送信済み",
+	"sources.groups.sentTo": "{name} に送信しました"
 }

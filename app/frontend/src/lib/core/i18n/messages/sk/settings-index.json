@@ -223,6 +223,8 @@
 	"settings.index.downloaders.remove-defaults.what-removing-a-download-does-by-default.words": "odstrániť zmazať súbory zamietnuté hľadať znova",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.label": "Skúsiť ďalší Sťahovač",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.words": "náhradný sťahovač",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.label": "Sťahovať samostatne",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.words": "zastaviť automatické sťahovanie ručne",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.label": "Sekundy medzi odoslaniami do jedného Sťahovača",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.words": "oneskorenie sekundy odoslať",
 	"settings.index.pick-rules.pick-rules-card.quality.label": "Kvalita",

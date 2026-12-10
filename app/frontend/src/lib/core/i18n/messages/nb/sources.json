@@ -87,6 +87,7 @@
 	"sources.uses.feed": "nyeste-liste",
 	"sources.uses.hand": "søk for hånd",
 	"sources.uses.none": "ikke i bruk",
+	"sources.uses.onlyIfEmpty": "bare når de andre ikke finner noe",
 	"sources.bridge.removeTitle": "Fjerne {name}?",
 	"sources.bridge.find": "Finn {name} på nettverket mitt",
 	"sources.bridge.noneFound": "Ingen {name} svarte på nettverket ditt.",
@@ -102,5 +103,19 @@
 	"sources.bridge.brings.stays": "Indekserne dine forblir satt opp i {name}.",
 	"sources.bridge.brings.had": "{n} indeksere allerede her",
 	"sources.bridge.brings.hadFrom": "Importert via {apps}",
-	"sources.bridge.brings.keyKept": "La nøkkelen stå tom for å bruke den de allerede har."
+	"sources.bridge.brings.keyKept": "La nøkkelen stå tom for å bruke den de allerede har.",
+	"sources.groups.title": "Fulgte grupper",
+	"sources.groups.subtitle": "Nye utgivelser fra gruppene du følger, slik feed-sjekken leser dem.",
+	"sources.groups.placeholder": "Utgivelsesgruppe, f.eks. FLUX",
+	"sources.groups.follow": "Følg",
+	"sources.groups.auto": "Last ned av seg selv",
+	"sources.groups.none": "Du følger ingen grupper ennå.",
+	"sources.groups.emptyTitle": "Ingen utgivelser ennå",
+	"sources.groups.emptyText": "Utgivelser fra gruppene du følger vises her fra neste feed-sjekk. Feed-sjekken går hvert 15. minutt.",
+	"sources.groups.seeders": "Delere: {n}",
+	"sources.groups.inLibrary": "I biblioteket: {name}",
+	"sources.groups.add": "Legg til",
+	"sources.groups.download": "Last ned",
+	"sources.groups.sent": "Sendt",
+	"sources.groups.sentTo": "Sendt til {name}"
 }

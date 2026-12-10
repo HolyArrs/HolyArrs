@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "Messages des plugins",
 	"requests.moment.plugin_message.body": "Un plugin autorisé envoie un message.",
+	"requests.moment.daily_summary.title": "Résumé quotidien",
+	"requests.moment.daily_summary.body": "À l’équipe : chaque matin, ce qui est arrivé et ce qui a échoué.",
 	"requests.words.via": "{who} via {plugin}",
 	"requests.moment.ask_waiting.title": "Nouvelle demande",
 	"requests.moment.ask_waiting.body": "À l'équipe : un film, une série ou un artiste attend d'être approuvé.",
@@ -257,6 +259,8 @@
 	"requests.add.followHint": "L'afficher dans mon calendrier.",
 	"requests.add.cancel": "Annuler",
 	"requests.add.submit": "Ajouter à la Bibliothèque",
+	"requests.add.laterHint": "L'ajoute à la bibliothèque sans le télécharger. Choisissez Télécharger maintenant quand vous avez de la place.",
+	"requests.add.later": "Ajouter pour plus tard",
 	"requests.add.submitChoose": "Ajouter et choisir une version",
 	"requests.addArtist.albums": "Albums à tenir à jour",
 	"requests.addArtist.newAlbums": "Nouveaux albums",
@@ -570,6 +574,7 @@
 	"requests.page.moreFor": "Plus pour {name}",
 	"requests.page.takeBack": "Retirer",
 	"requests.page.askedFor": "Demandé : {what}",
+	"requests.board.folder": "Dossier de bibliothèque : {name}",
 	"requests.page.declineOne": "Refuser {name} ?",
 	"requests.page.declineMany": "Refuser {n} demandes ?",
 	"requests.page.undoFew": "Vous pouvez annuler pendant quelques secondes.",
@@ -631,5 +636,7 @@
 	"requests.add.mainFolder": "Même dossier que la copie principale",
 	"requests.add.pickInGroup": "Le groupe de stockage {group} est en mode manuel : choisissez un de ses dossiers.",
 	"requests.add.autoGoes": "Va dans {folder} ({group}).",
-	"requests.add.autoNone": "Aucun groupe de stockage n'a de dossier avec de la place pour l'instant."
+	"requests.add.autoNone": "Aucun groupe de stockage n'a de dossier avec de la place pour l'instant.",
+	"requests.lists.simkl": "Liste Simkl",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

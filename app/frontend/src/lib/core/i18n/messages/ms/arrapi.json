@@ -89,6 +89,7 @@
 	"arrapi.aiApprove.askShow": "Minta rancangan {name}",
 	"arrapi.aiApprove.pluginTool": "Guna alat pemalam {tool}",
 	"arrapi.aiApprove.via": "Daripada {client}",
+	"arrapi.aiApprove.folder": "Folder pustaka: {name}",
 	"arrapi.aiApprove.anApp": "aplikasi AI",
 	"arrapi.aiApprove.waits": "Menunggu {min} min lagi",
 	"arrapi.aiApprove.approve": "Luluskan",

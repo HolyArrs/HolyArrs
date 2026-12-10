@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "Plugin messages",
 	"requests.moment.plugin_message.body": "A plugin you allowed sends a message.",
+	"requests.moment.daily_summary.title": "Daily summary",
+	"requests.moment.daily_summary.body": "To the staff: each morning, what came in and what failed.",
 	"requests.words.via": "{who} via {plugin}",
 	"requests.moment.ask_waiting.title": "New request",
 	"requests.moment.ask_waiting.body": "To the staff: a movie, show or artist waits for approval.",
@@ -257,6 +259,8 @@
 	"requests.add.followHint": "Show it on my calendar.",
 	"requests.add.cancel": "Cancel",
 	"requests.add.submit": "Add to Library",
+	"requests.add.laterHint": "Adds it to the Library without downloading. Pick Download now when you have room.",
+	"requests.add.later": "Add for later",
 	"requests.add.submitChoose": "Add and choose a release",
 	"requests.addArtist.albums": "Albums to keep up to date",
 	"requests.addArtist.newAlbums": "New albums",
@@ -570,6 +574,7 @@
 	"requests.page.moreFor": "More for {name}",
 	"requests.page.takeBack": "Take back",
 	"requests.page.askedFor": "Asked for {what}",
+	"requests.board.folder": "Library folder: {name}",
 	"requests.page.declineOne": "Decline {name}?",
 	"requests.page.declineMany": "Decline {n} asks?",
 	"requests.page.undoFew": "You can undo this for a few seconds.",
@@ -631,5 +636,7 @@
 	"requests.add.mainFolder": "Same folder as the main copy",
 	"requests.add.pickInGroup": "The storage group {group} is set to Manual: pick one of its folders.",
 	"requests.add.autoGoes": "Goes to {folder} ({group}).",
-	"requests.add.autoNone": "No storage group has a folder with room right now."
+	"requests.add.autoNone": "No storage group has a folder with room right now.",
+	"requests.lists.simkl": "Simkl list",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

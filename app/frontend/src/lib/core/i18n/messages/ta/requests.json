@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "செருகுநிரல் செய்திகள்",
 	"requests.moment.plugin_message.body": "நீங்கள் அனுமதித்த செருகுநிரல் ஒரு செய்தியை அனுப்புகிறது.",
+	"requests.moment.daily_summary.title": "தினசரி சுருக்கம்",
+	"requests.moment.daily_summary.body": "பணியாளர்களுக்கு: தினமும் காலை, வந்தவை மற்றும் தோல்வியடைந்தவை.",
 	"requests.words.via": "{plugin} வழியாக {who}",
 	"requests.moment.ask_waiting.title": "புதிய கோரிக்கை",
 	"requests.moment.ask_waiting.body": "பணியாளர்களுக்கு: ஒரு திரைப்படம், தொடர் அல்லது கலைஞர் அங்கீகாரத்துக்குக் காத்திருக்கிறது.",
@@ -253,6 +255,8 @@
 	"requests.add.followHint": "என் நாட்காட்டியில் காட்டு.",
 	"requests.add.cancel": "ரத்து செய்",
 	"requests.add.submit": "நூலகத்தில் சேர்",
+	"requests.add.laterHint": "பதிவிறக்காமல் நூலகத்தில் சேர்க்கும். இடம் இருக்கும்போது இப்போது பதிவிறக்கு என்பதைத் தேர்ந்தெடுக்கவும்.",
+	"requests.add.later": "பின்னருக்குச் சேர்",
 	"requests.add.submitChoose": "சேர்த்து வெளியீட்டைத் தேர்வுசெய்",
 	"requests.addArtist.albums": "புதுப்பித்தபடி வைக்க வேண்டிய ஆல்பங்கள்",
 	"requests.addArtist.newAlbums": "புதிய ஆல்பங்கள்",
@@ -566,6 +570,7 @@
 	"requests.page.moreFor": "{name} க்கு மேலும்",
 	"requests.page.takeBack": "திரும்பப் பெறு",
 	"requests.page.askedFor": "{what} கோரப்பட்டது",
+	"requests.board.folder": "நூலகக் கோப்புறை: {name}",
 	"requests.page.declineOne": "{name} ஐ நிராகரிக்கவா?",
 	"requests.page.declineMany": "{n} கோரிக்கைகளை நிராகரிக்கவா?",
 	"requests.page.undoFew": "சில விநாடிகளுக்கு இதைச் செயல்தவிர்க்கலாம்.",
@@ -631,5 +636,7 @@
 	"requests.add.mainFolder": "முதன்மை நகலின் அதே கோப்புறை",
 	"requests.add.pickInGroup": "சேமிப்புக் குழு {group} கைமுறைத் தேர்வில் உள்ளது: அதன் கோப்புறைகளில் ஒன்றைத் தேர்ந்தெடுக்கவும்.",
 	"requests.add.autoGoes": "{folder} க்குச் செல்லும் ({group}).",
-	"requests.add.autoNone": "இப்போது எந்தச் சேமிப்புக் குழுவிலும் இடமுள்ள கோப்புறை இல்லை."
+	"requests.add.autoNone": "இப்போது எந்தச் சேமிப்புக் குழுவிலும் இடமுள்ள கோப்புறை இல்லை.",
+	"requests.lists.simkl": "Simkl பட்டியல்",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

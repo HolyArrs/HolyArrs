@@ -1,0 +1,8 @@
+{
+	"metadata.details.tvShow": "სერიალი",
+	"metadata.details.movie": "ფილმი",
+	"metadata.health.downTitle": "მეტამონაცემები ხაზგარეშეა",
+	"metadata.health.down": "ძებნა და ახალი სურათები შეჩერებულია, სანამ არ დაბრუნდება. თქვენი ბიბლიოთეკა ისევ მუშაობს.",
+	"metadata.health.back": "მეტამონაცემები ისევ ხაზზეა",
+	"metadata.health.fakeIp": "თქვენი როუტერი ან VPN HolyArrs-ს ყალბ მისამართზე აგზავნის (198.18.x.x). ეს ჩვეულებრივ Clash-ის ან Surge-ისგან მოდის. დაამატეთ {host} მის პირდაპირ სიაში. თუ არ უშველის, დააყენეთ HOLYARRS_ALLOW_FAKEIP=1 და გადატვირთეთ HolyArrs."
+}

@@ -87,6 +87,7 @@
 	"sources.uses.feed": "قائمة الأحدث",
 	"sources.uses.hand": "بحث يدوي",
 	"sources.uses.none": "غير مستخدم",
+	"sources.uses.onlyIfEmpty": "فقط عندما لا تجد المصادر الأخرى شيئًا",
 	"sources.bridge.removeTitle": "إزالة {name}؟",
 	"sources.bridge.find": "البحث عن {name} في شبكتي",
 	"sources.bridge.noneFound": "لم يستجب أي {name} في شبكتك.",
@@ -102,5 +103,19 @@
 	"sources.bridge.brings.stays": "تبقى مفهرساتك مُعدّة في {name}.",
 	"sources.bridge.brings.had": "المفهرسات الموجودة هنا مسبقًا: {n}",
 	"sources.bridge.brings.hadFrom": "مستوردة عبر {apps}",
-	"sources.bridge.brings.keyKept": "اترك المفتاح فارغًا لاستخدام المفتاح الموجود لديهم."
+	"sources.bridge.brings.keyKept": "اترك المفتاح فارغًا لاستخدام المفتاح الموجود لديهم.",
+	"sources.groups.title": "المجموعات المتابَعة",
+	"sources.groups.subtitle": "الإصدارات الجديدة من مجموعات الإصدار التي تتابعها، كما يقرؤها فحص الخلاصة.",
+	"sources.groups.placeholder": "مجموعة إصدار، مثل FLUX",
+	"sources.groups.follow": "متابعة",
+	"sources.groups.auto": "تنزيل تلقائي",
+	"sources.groups.none": "لا تتابع أي مجموعة إصدار بعد.",
+	"sources.groups.emptyTitle": "لا توجد إصدارات بعد",
+	"sources.groups.emptyText": "تظهر هنا إصدارات المجموعات التي تتابعها بدءًا من فحص الخلاصة التالي. يعمل فحص الخلاصة كل 15 دقيقة.",
+	"sources.groups.seeders": "المصادر: {n}",
+	"sources.groups.inLibrary": "في المكتبة: {name}",
+	"sources.groups.add": "إضافة",
+	"sources.groups.download": "تنزيل",
+	"sources.groups.sent": "أُرسل",
+	"sources.groups.sentTo": "أُرسل إلى {name}"
 }

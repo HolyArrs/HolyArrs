@@ -618,7 +618,7 @@ func (h *handler) addOneMovie(ctx context.Context, in movieIn, by domain.Actor) 
 }
 
 // putMovie changes a movie already in the Library. The id comes from the
-// path or the body. Only monitored, the quality profile and the minimum
+// path or the body. Monitored, the quality profile, tags and the minimum
 // stage are taken. The folder stays as it is, because moves are done in
 // HolyArrs. An app sends a search as its own command.
 func (h *handler) putMovie(w http.ResponseWriter, r *http.Request) {
@@ -675,13 +675,18 @@ func (h *handler) putMovieOne(ctx context.Context, t mediafiles.Title, in movieI
 			return nil, err
 		}
 	}
+	if in.Tags != nil {
+		if err := applyTags(ctx, h.Store, []int64{t.ID}, tagIDs(in.Tags), "replace"); err != nil {
+			return nil, err
+		}
+	}
 	return nil, nil
 }
 
 // movieDetails fills the details Radarr always sends from what HolyArrs
 // keeps of a movie.
 func movieDetails(m *movie, t mediafiles.Title) {
-	m.OriginalTitle, m.CleanTitle, m.Certification, m.Studio = t.Name, cleanTitle(t.Name), t.Rating, t.Studio
+	m.OriginalTitle, m.CleanTitle, m.Certification, m.Studio = t.SearchName(), cleanTitle(t.SearchName()), t.Rating, t.Studio
 	if t.OriginalName != nil && *t.OriginalName != "" {
 		m.OriginalTitle = *t.OriginalName
 	}

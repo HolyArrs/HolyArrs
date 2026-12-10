@@ -87,6 +87,7 @@
 	"sources.uses.feed": "най-нов списък",
 	"sources.uses.hand": "търсене на ръка",
 	"sources.uses.none": "не се ползва",
+	"sources.uses.onlyIfEmpty": "само когато другите не намерят нищо",
 	"sources.bridge.removeTitle": "Да се премахне ли {name}?",
 	"sources.bridge.find": "Намери {name} в моята мрежа",
 	"sources.bridge.noneFound": "Нито един {name} не отговори във вашата мрежа.",
@@ -102,5 +103,19 @@
 	"sources.bridge.brings.stays": "Индексаторите ви остават настроени в {name}.",
 	"sources.bridge.brings.had": "Индексатори вече тук: {n}",
 	"sources.bridge.brings.hadFrom": "Внесени чрез {apps}",
-	"sources.bridge.brings.keyKept": "Оставете ключа празен, за да се ползва този, който вече имат."
+	"sources.bridge.brings.keyKept": "Оставете ключа празен, за да се ползва този, който вече имат.",
+	"sources.groups.title": "Следвани групи",
+	"sources.groups.subtitle": "Нови издания от групите, които следваш, както ги чете проверката на емисиите.",
+	"sources.groups.placeholder": "Група, например FLUX",
+	"sources.groups.follow": "Следвай",
+	"sources.groups.auto": "Сваляй автоматично",
+	"sources.groups.none": "Още не следваш групи.",
+	"sources.groups.emptyTitle": "Още няма издания",
+	"sources.groups.emptyText": "Изданията от групите, които следваш, се появяват тук от следващата проверка на емисиите. Проверките вървят на всеки 15 минути.",
+	"sources.groups.seeders": "Сийдъри: {n}",
+	"sources.groups.inLibrary": "В библиотеката: {name}",
+	"sources.groups.add": "Добави",
+	"sources.groups.download": "Свали",
+	"sources.groups.sent": "Изпратено",
+	"sources.groups.sentTo": "Изпратено към {name}"
 }

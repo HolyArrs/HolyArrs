@@ -1,0 +1,8 @@
+{
+	"metadata.details.tvShow": "កម្មវិធីទូរទស្សន៍",
+	"metadata.details.movie": "ភាពយន្ត",
+	"metadata.health.downTitle": "ទិន្នន័យមេតាក្រៅបណ្ដាញ",
+	"metadata.health.down": "ការស្វែងរក និងរូបភាពថ្មីផ្អាករហូតដល់វាត្រឡប់មកវិញ។ បណ្ណាល័យរបស់អ្នកនៅតែដំណើរការ។",
+	"metadata.health.back": "ទិន្នន័យមេតាត្រឡប់មកលើបណ្ដាញវិញ",
+	"metadata.health.fakeIp": "រ៉ោតទ័រ ឬ VPN របស់អ្នកកំពុងបញ្ជូន HolyArrs ទៅអាសយដ្ឋានក្លែងក្លាយ (198.18.x.x)។ ជាធម្មតាវាមកពី Clash ឬ Surge។ បន្ថែម {host} ទៅបញ្ជីផ្ទាល់របស់វា។ បើមិនជួយទេ កំណត់ HOLYARRS_ALLOW_FAKEIP=1 ហើយចាប់ផ្ដើម HolyArrs ឡើងវិញ។"
+}

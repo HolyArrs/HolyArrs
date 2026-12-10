@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "Berichten van plug-ins",
 	"requests.moment.plugin_message.body": "Een toegestane plug-in stuurt een bericht.",
+	"requests.moment.daily_summary.title": "Dagoverzicht",
+	"requests.moment.daily_summary.body": "Aan het team: elke ochtend wat binnenkwam en wat mislukte.",
 	"requests.words.via": "{who} via {plugin}",
 	"requests.moment.ask_waiting.title": "Nieuwe aanvraag",
 	"requests.moment.ask_waiting.body": "Aan de beheerders: een film, serie of artiest wacht op goedkeuring.",
@@ -257,6 +259,8 @@
 	"requests.add.followHint": "Toon het in mijn agenda.",
 	"requests.add.cancel": "Annuleren",
 	"requests.add.submit": "Aan Bibliotheek toevoegen",
+	"requests.add.laterHint": "Voegt het toe aan de bibliotheek zonder te downloaden. Kies Nu downloaden als er ruimte is.",
+	"requests.add.later": "Toevoegen voor later",
 	"requests.add.submitChoose": "Toevoegen en release kiezen",
 	"requests.addArtist.albums": "Albums om actueel te houden",
 	"requests.addArtist.newAlbums": "Nieuwe albums",
@@ -570,6 +574,7 @@
 	"requests.page.moreFor": "Meer voor {name}",
 	"requests.page.takeBack": "Intrekken",
 	"requests.page.askedFor": "Aangevraagd: {what}",
+	"requests.board.folder": "Bibliotheekmap: {name}",
 	"requests.page.declineOne": "{name} weigeren?",
 	"requests.page.declineMany": "{n} aanvragen weigeren?",
 	"requests.page.undoFew": "Je kunt dit een paar seconden ongedaan maken.",
@@ -631,5 +636,7 @@
 	"requests.add.mainFolder": "Dezelfde map als de hoofdkopie",
 	"requests.add.pickInGroup": "Opslaggroep {group} staat op Handmatig: kies een van de mappen.",
 	"requests.add.autoGoes": "Gaat naar {folder} ({group}).",
-	"requests.add.autoNone": "Geen enkele opslaggroep heeft nu een map met ruimte."
+	"requests.add.autoNone": "Geen enkele opslaggroep heeft nu een map met ruimte.",
+	"requests.lists.simkl": "Simkl-lijst",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

@@ -21,7 +21,7 @@ describe('buildNav', () => {
 			[null, ['Home', 'Explore', 'New & Popular']],
 			['Library', ['Movies', 'TV shows', 'Music', 'Stats']],
 			['Your stuff', ['Calendar', 'Requests']],
-			['Activity', ['Downloads', 'History']],
+			['Activity', ['Downloads', 'History', 'Followed groups']],
 			['System', ['Status', 'Plugins', 'Settings']]
 		]);
 	});

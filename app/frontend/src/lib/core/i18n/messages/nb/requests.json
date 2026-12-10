@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "Meldinger fra utvidelser",
 	"requests.moment.plugin_message.body": "En utvidelse du har tillatt, sender en melding.",
+	"requests.moment.daily_summary.title": "Daglig sammendrag",
+	"requests.moment.daily_summary.body": "Til personalet: hver morgen, hva som kom inn og hva som feilet.",
 	"requests.words.via": "{who} via {plugin}",
 	"requests.moment.ask_waiting.title": "Ny forespørsel",
 	"requests.moment.ask_waiting.body": "Til staben: en film, serie eller artist venter på godkjenning.",
@@ -253,6 +255,8 @@
 	"requests.add.followHint": "Vis den i kalenderen min.",
 	"requests.add.cancel": "Avbryt",
 	"requests.add.submit": "Legg til i Biblioteket",
+	"requests.add.laterHint": "Legger den i biblioteket uten å laste ned. Velg Last ned nå når det er plass.",
+	"requests.add.later": "Legg til for senere",
 	"requests.add.submitChoose": "Legg til og velg en utgivelse",
 	"requests.addArtist.albums": "Album som holdes oppdatert",
 	"requests.addArtist.newAlbums": "Nye album",
@@ -566,6 +570,7 @@
 	"requests.page.moreFor": "Mer for {name}",
 	"requests.page.takeBack": "Trekk tilbake",
 	"requests.page.askedFor": "Ba om {what}",
+	"requests.board.folder": "Bibliotekmappe: {name}",
 	"requests.page.declineOne": "Avslå {name}?",
 	"requests.page.declineMany": "Avslå {n} forespørsler?",
 	"requests.page.undoFew": "Du kan angre dette i noen sekunder.",
@@ -631,5 +636,7 @@
 	"requests.add.mainFolder": "Samme mappe som hovedkopien",
 	"requests.add.pickInGroup": "Lagringsgruppen {group} er satt til Manuell: velg en av mappene.",
 	"requests.add.autoGoes": "Havner i {folder} ({group}).",
-	"requests.add.autoNone": "Ingen lagringsgruppe har en mappe med plass akkurat nå."
+	"requests.add.autoNone": "Ingen lagringsgruppe har en mappe med plass akkurat nå.",
+	"requests.lists.simkl": "Simkl-liste",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

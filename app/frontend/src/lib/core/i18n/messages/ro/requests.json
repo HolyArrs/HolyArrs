@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "Mesaje de la pluginuri",
 	"requests.moment.plugin_message.body": "Un plugin permis trimite un mesaj.",
+	"requests.moment.daily_summary.title": "Rezumat zilnic",
+	"requests.moment.daily_summary.body": "Către echipă: în fiecare dimineață, ce a intrat și ce a eșuat.",
 	"requests.words.via": "{who} prin {plugin}",
 	"requests.moment.ask_waiting.title": "Cerere nouă",
 	"requests.moment.ask_waiting.body": "Pentru personal: un film, serial sau artist așteaptă aprobarea.",
@@ -253,6 +255,8 @@
 	"requests.add.followHint": "Arată-l în calendarul meu.",
 	"requests.add.cancel": "Anulează",
 	"requests.add.submit": "Adaugă în Bibliotecă",
+	"requests.add.laterHint": "Îl adaugă în bibliotecă fără descărcare. Alege Descarcă acum când ai spațiu.",
+	"requests.add.later": "Adaugă pentru mai târziu",
 	"requests.add.submitChoose": "Adaugă și alege o lansare",
 	"requests.addArtist.albums": "Albume de ținut la zi",
 	"requests.addArtist.newAlbums": "Albume noi",
@@ -566,6 +570,7 @@
 	"requests.page.moreFor": "Mai multe pentru {name}",
 	"requests.page.takeBack": "Retrage",
 	"requests.page.askedFor": "A cerut {what}",
+	"requests.board.folder": "Dosar al Bibliotecii: {name}",
 	"requests.page.declineOne": "Respingi {name}?",
 	"requests.page.declineMany": "Respingi {n} cereri?",
 	"requests.page.undoFew": "Poți anula asta câteva secunde.",
@@ -631,5 +636,7 @@
 	"requests.add.mainFolder": "Același dosar ca și copia principală",
 	"requests.add.pickInGroup": "Grupul de stocare {group} este pe Manual: alege unul dintre dosarele lui.",
 	"requests.add.autoGoes": "Merge în {folder} ({group}).",
-	"requests.add.autoNone": "Acum niciun grup de stocare nu are un dosar cu loc."
+	"requests.add.autoNone": "Acum niciun grup de stocare nu are un dosar cu loc.",
+	"requests.lists.simkl": "Listă Simkl",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

@@ -8,6 +8,8 @@
 	"subtitles.from.default": "standardsprogene",
 	"subtitles.from.episode": "valgt til denne episode",
 	"subtitles.from.movie": "valgt til denne film",
+	"subtitles.from.offMovies": "søgning er slået fra for film",
+	"subtitles.from.offShows": "søgning er slået fra for serier",
 	"subtitles.from.show": "valgt til denne serie",
 	"subtitles.from.version": "valgt til denne Version",
 	"subtitles.hi.either": "Ingen præference",

@@ -140,5 +140,10 @@
 	"settings.users.showFolder": "תיקיית סדרות",
 	"settings.users.musicFolder": "תיקיית מוזיקה",
 	"settings.users.sameAsSettings": "ברירת מחדל",
-	"settings.users.foldersHint": "היכן נשמרות הבקשות המאושרות של אדם זה. הוא אף פעם לא רואה זאת. ברירת מחדל משתמשת בכללי הבקשות."
+	"settings.users.foldersHint": "היכן נשמרות הבקשות המאושרות של אדם זה. הוא אף פעם לא רואה זאת. ברירת מחדל משתמשת בכללי הבקשות.",
+	"settings.users.libraryAccess": "גישה לספרייה",
+	"settings.users.libraryAccessHint": "כשזה כבוי, האדם הזה לעולם לא רואה את זה.",
+	"settings.users.accessMovies": "סרטים",
+	"settings.users.accessShows": "סדרות",
+	"settings.users.accessMusic": "מוזיקה"
 }

@@ -1,0 +1,8 @@
+{
+	"metadata.details.tvShow": "ٹی وی شو",
+	"metadata.details.movie": "فلم",
+	"metadata.health.downTitle": "میٹا ڈیٹا آف لائن",
+	"metadata.health.down": "واپس آنے تک تلاش اور نیا آرٹ ورک رکا ہوا ہے۔ آپ کی لائبریری کام کرتی رہتی ہے۔",
+	"metadata.health.back": "میٹا ڈیٹا دوبارہ آن لائن",
+	"metadata.health.fakeIp": "آپ کا راؤٹر یا VPN HolyArrs کو ایک جعلی پتے (198.18.x.x) پر بھیج رہا ہے۔ یہ عموماً Clash یا Surge سے ہوتا ہے۔ {host} کو اس کی ڈائریکٹ فہرست میں شامل کریں۔ اگر اس سے مدد نہ ملے تو HOLYARRS_ALLOW_FAKEIP=1 مقرر کریں اور HolyArrs دوبارہ شروع کریں۔"
+}

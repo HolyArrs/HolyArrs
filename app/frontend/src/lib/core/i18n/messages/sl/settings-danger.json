@@ -1,0 +1,16 @@
+{
+	"settings.danger.stopping": "HolyArrs se ustavlja.",
+	"settings.danger.couldnt": "Ni bilo mogoče: {action}",
+	"settings.danger.title": "Nevarno območje",
+	"settings.danger.ownerOnly": "Samo lastnik in skrbniki",
+	"settings.danger.ask": "{label}?",
+	"settings.danger.yes": "Da, {action}",
+	"settings.danger.cancel": "Prekliči",
+	"settings.danger.expires": "Poteče čez 60 s",
+	"settings.danger.wholeApp": "Celotna aplikacija",
+	"settings.danger.intro": "Ti ustavijo HolyArrs. Pravilo ponovnega zagona v Dockerju ga znova zažene v nekaj sekundah, razen če je pravilo <code>no</code>; takrat vsebnik zaženi sam. Vsak najprej vpraša.",
+	"settings.danger.restart": "Znova zaženi HolyArrs",
+	"settings.danger.safe": "Znova zaženi v varnem načinu",
+	"settings.danger.shutdown": "Zaustavi",
+	"settings.danger.safeNote": "Enkrat se zažene samo s prijavo, Nastavitvami in Knjižnico. Uporabi, ko kak del blokira zagon."
+}

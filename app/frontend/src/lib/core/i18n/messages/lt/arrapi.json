@@ -89,6 +89,7 @@
 	"arrapi.aiApprove.askShow": "Prašyti serialo {name}",
 	"arrapi.aiApprove.pluginTool": "Naudoti papildinio įrankį {tool}",
 	"arrapi.aiApprove.via": "Nuo {client}",
+	"arrapi.aiApprove.folder": "Bibliotekos aplankas: {name}",
 	"arrapi.aiApprove.anApp": "DI programa",
 	"arrapi.aiApprove.waits": "Lauks dar {min} min.",
 	"arrapi.aiApprove.approve": "Patvirtinti",

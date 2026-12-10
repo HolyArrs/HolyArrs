@@ -113,5 +113,9 @@
 	"settings.pickRuleEdit.device.fire_tv": "Fire TV",
 	"settings.pickRuleEdit.device.roku": "Roku",
 	"settings.pickRuleEdit.device.chromecast": "Chromecast",
-	"settings.pickRuleEdit.device.web_browser": "Interneto naršyklė"
+	"settings.pickRuleEdit.device.web_browser": "Interneto naršyklė",
+	"settings.pickRuleEdit.spanishVersions": "Ispaniškos versijos",
+	"settings.pickRuleEdit.spanishVersionsHint": "Pasirink norimus ispaniškus dubliažus: kastiliečių iš Ispanijos arba Latino iš Lotynų Amerikos. Kopija be versijos pavadinime niekada nepakeičia pasirinktos. Nieko: bet kuri.",
+	"settings.pickRuleEdit.spanishCast": "Kastiliečių (Ispanija)",
+	"settings.pickRuleEdit.spanishLat": "Latino"
 }

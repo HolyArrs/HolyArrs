@@ -1,6 +1,8 @@
 {
 	"requests.moment.plugin_message.title": "प्लगइन संदेश",
 	"requests.moment.plugin_message.body": "आपका अनुमति दिया प्लगइन संदेश भेजता है।",
+	"requests.moment.daily_summary.title": "दैनिक सारांश",
+	"requests.moment.daily_summary.body": "स्टाफ़ को: हर सुबह, क्या आया और क्या विफल हुआ।",
 	"requests.words.via": "{plugin} के ज़रिए {who}",
 	"requests.moment.ask_waiting.title": "नई रिक्वेस्ट",
 	"requests.moment.ask_waiting.body": "स्टाफ़ को: कोई फ़िल्म, शो या कलाकार मंज़ूरी का इंतज़ार कर रहा है।",
@@ -257,6 +259,8 @@
 	"requests.add.followHint": "इसे मेरे कैलेंडर में दिखाएं।",
 	"requests.add.cancel": "रद्द करें",
 	"requests.add.submit": "लाइब्रेरी में जोड़ें",
+	"requests.add.laterHint": "डाउनलोड किए बिना लाइब्रेरी में जोड़ता है। जगह होने पर अभी डाउनलोड करें चुनें।",
+	"requests.add.later": "बाद के लिए जोड़ें",
 	"requests.add.submitChoose": "जोड़ें और रिलीज़ चुनें",
 	"requests.addArtist.albums": "अप-टू-डेट रखने के एल्बम",
 	"requests.addArtist.newAlbums": "नए एल्बम",
@@ -570,6 +574,7 @@
 	"requests.page.moreFor": "{name} के लिए और",
 	"requests.page.takeBack": "वापस लें",
 	"requests.page.askedFor": "{what} रिक्वेस्ट किया",
+	"requests.board.folder": "लाइब्रेरी फ़ोल्डर: {name}",
 	"requests.page.declineOne": "{name} को नामंज़ूर करें?",
 	"requests.page.declineMany": "{n} रिक्वेस्ट नामंज़ूर करें?",
 	"requests.page.undoFew": "आप कुछ सेकंड तक इसे वापस ले सकते हैं।",
@@ -631,5 +636,7 @@
 	"requests.add.mainFolder": "मुख्य कॉपी वाला ही फ़ोल्डर",
 	"requests.add.pickInGroup": "स्टोरेज समूह {group} मैनुअल पर है: इसके फ़ोल्डरों में से एक चुनें।",
 	"requests.add.autoGoes": "{folder} में जाएगा ({group})।",
-	"requests.add.autoNone": "अभी किसी स्टोरेज समूह में जगह वाला फ़ोल्डर नहीं है।"
+	"requests.add.autoNone": "अभी किसी स्टोरेज समूह में जगह वाला फ़ोल्डर नहीं है।",
+	"requests.lists.simkl": "Simkl सूची",
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
 }

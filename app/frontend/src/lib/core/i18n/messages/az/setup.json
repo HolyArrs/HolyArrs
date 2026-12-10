@@ -1,0 +1,21 @@
+{
+	"setup.reconnect": "Yenidən qoşul",
+	"setup.testNow": "İndi yoxla",
+	"setup.movies": "Filmlər",
+	"setup.tvShows": "Seriallar",
+	"setup.music": "Musiqi",
+	"setup.subtitles": "Altyazılar",
+	"setup.fullPath": "Tam qovluq yolunu istifadə edin, məsələn {path}.",
+	"setup.folderUsed": "Bu qovluq artıq istifadə olunur və ya istifadə olunan qovluğun içindədir.",
+	"setup.folderMissing": "Bu qovluq mövcud deyil. Yolu yoxlayın.",
+	"setup.addFolderOrOff": "Qovluq əlavə edin və ya İndilik keç düyməsini basın.",
+	"setup.notAnswering": "HolyArrs cavab vermir. Bir azdan yenidən cəhd edin.",
+	"setup.addUserPasswordHint": "İstifadəçi adı və şifrəni əlavə edin.",
+	"setup.folders": "Qovluqlar",
+	"setup.downloader": "Endirici",
+	"setup.source": "Mənbə",
+	"setup.alertsNeedKeyOne": "Bildirişlər: 1-nə açar lazımdır",
+	"setup.alertsNeedKey": "Bildirişlər: {n} üçün açar lazımdır",
+	"setup.folderNoAccess": "HolyArrs bu qovluğu aça bilmir. İcazələrini yoxlayın.",
+	"setup.folderCantUse": "HolyArrs bu qovluğu istifadə edə bilmir. Yolu yoxlayın."
+}

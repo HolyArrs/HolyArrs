@@ -140,5 +140,10 @@
 	"settings.users.showFolder": "Carpeta de series",
 	"settings.users.musicFolder": "Carpeta de música",
 	"settings.users.sameAsSettings": "Por defecto",
-	"settings.users.foldersHint": "Dónde se guardan las solicitudes aprobadas de esta persona. Nunca lo ve. Por defecto usa las Reglas de solicitudes."
+	"settings.users.foldersHint": "Dónde se guardan las solicitudes aprobadas de esta persona. Nunca lo ve. Por defecto usa las Reglas de solicitudes.",
+	"settings.users.libraryAccess": "Acceso a la biblioteca",
+	"settings.users.libraryAccessHint": "Si está desactivado, esta persona nunca lo ve.",
+	"settings.users.accessMovies": "Películas",
+	"settings.users.accessShows": "Series",
+	"settings.users.accessMusic": "Música"
 }

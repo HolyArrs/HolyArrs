@@ -89,6 +89,7 @@
 	"arrapi.aiApprove.askShow": "Запросить сериал {name}",
 	"arrapi.aiApprove.pluginTool": "Использовать инструмент плагина {tool}",
 	"arrapi.aiApprove.via": "От {client}",
+	"arrapi.aiApprove.folder": "Папка Медиатеки: {name}",
 	"arrapi.aiApprove.anApp": "ИИ-приложение",
 	"arrapi.aiApprove.waits": "Ждёт ещё {min} мин",
 	"arrapi.aiApprove.approve": "Одобрить",

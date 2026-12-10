@@ -1,0 +1,21 @@
+{
+	"setup.reconnect": "بیا وصل کول",
+	"setup.testNow": "اوس ازموینه",
+	"setup.movies": "فلمونه",
+	"setup.tvShows": "تلویزیوني سریالونه",
+	"setup.music": "موسیقي",
+	"setup.subtitles": "ژباړې لیکونه",
+	"setup.fullPath": "د فولډر بشپړه لار وکاروئ، لکه {path}.",
+	"setup.folderUsed": "دا فولډر دمخه کارول شوی، یا په داسې یوه کې دی چې کارول شوی.",
+	"setup.folderMissing": "دا فولډر شتون نه لري. لار وګورئ.",
+	"setup.addFolderOrOff": "یو فولډر زیات کړئ، یا اوس لپاره پرېښودل کېکاږئ.",
+	"setup.notAnswering": "HolyArrs ځواب نه ورکوي. یوه شېبه وروسته بیا هڅه وکړئ.",
+	"setup.addUserPasswordHint": "د کاروونکي نوم او پټنوم زیات کړئ.",
+	"setup.folders": "فولډرونه",
+	"setup.downloader": "ډاونلوډر",
+	"setup.source": "سرچینه",
+	"setup.alertsNeedKeyOne": "خبرتیاوې: 1 کیلي ته اړتیا لري",
+	"setup.alertsNeedKey": "خبرتیاوې: {n} کیلي ته اړتیا لري",
+	"setup.folderNoAccess": "HolyArrs دا فولډر نه شي پرانیستلی. اجازې یې وګورئ.",
+	"setup.folderCantUse": "HolyArrs دا فولډر نه شي کارولی. لار وګورئ."
+}

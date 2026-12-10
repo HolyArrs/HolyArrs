@@ -72,6 +72,7 @@
 	"settings.libraryFolders.newAudioHint": "Dil kodları, ör. it. Buradaki yeni filmler ve diziler ana kopyalarında bunlarla başlar. Boş, her sesi kabul eder.",
 	"settings.libraryFolders.lookOnly": "Yalnızca görüntüle: buradaki dosyalar asla değişmez",
 	"settings.libraryFolders.lookOnlyHint": "HolyArrs bu klasörde ne olduğunu gösterir, böylece sende olduğunu bilirsin; ama oraya asla indirme yapmaz, ad değiştirmez, taşımaz ya da silmez. .strm bağlantıları gibi başka bir uygulamanın yönettiği dosyalar için.",
+	"settings.libraryFolders.lookOnlyOneFile": "Yalnızca tek bir dosyanın değiştirilmesini önlemek için bunun yerine başlık sayfasında {label} seçeneğini kullanın.",
 	"settings.libraryFolders.lookOnlyState": "Yalnızca görüntüle",
 	"settings.libraryFolders.flat": "Filmler doğrudan bu klasörde dosya olarak durur",
 	"settings.libraryFolders.flatHint": "Filmlerin burada her biri için klasör olmadan dosya olarak duruyorsa aç. Yeni filmler de buraya dosya olarak kaydedilir. Bunu değiştirmek hiçbir dosyayı taşımaz.",
