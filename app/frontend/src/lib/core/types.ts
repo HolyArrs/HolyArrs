@@ -305,7 +305,7 @@ export interface Ask extends ServerOwned {
 	title_id?: number;
 	// via_plugin is the plugin that made the request for the person.
 	via_plugin?: string;
-	// library_folder_id is the Library folder chosen when asking (#992), used when approved unless the approver picks another.
+	// library_folder_id is the Library folder chosen when asking, used when approved unless the approver picks another.
 	library_folder_id?: number;
 	asked_by: Who;
 	asked_at: string;

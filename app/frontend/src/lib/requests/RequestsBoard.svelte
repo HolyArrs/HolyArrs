@@ -187,7 +187,7 @@
 	// What the ask is for, in words that fit a card.
 	const kindOf = (a: Ask) => t(a.kind === 'show' ? 'requests.kind.show' : a.kind === 'artist' ? 'requests.kind.artist' : 'requests.kind.movie');
 	const wants = (a: Ask) => askedFor(a, { seasons: ctx.info(a)?.seasons.length });
-	// The Library folder chosen when asking (#992), while the request waits; approving uses it unless another is picked.
+	// The Library folder chosen when asking, while the request waits; approving uses it unless another is picked.
 	const folderWord = (a: Ask) => {
 		const f = a.state === 'asked' && a.library_folder_id ? ctx.foldersFor(a).find((x) => x.id === a.library_folder_id) : undefined;
 		return f ? t('requests.board.folder', { name: f.label || f.path }) : '';

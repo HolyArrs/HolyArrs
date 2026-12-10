@@ -9,7 +9,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 )
 
-// TestHandMadeConditions (#457): a person builds a trait from conditions
+// TestHandMadeConditions: a person builds a trait from conditions
 // of every kind; bad ones are answered, never dropped.
 func TestHandMadeConditions(t *testing.T) {
 	good := OwnTrait{Name: "Kids Spain", Match: MatchSpecs, Terms: []string{"stale"}, Specs: []OwnSpec{
@@ -54,7 +54,7 @@ func TestHandMadeConditions(t *testing.T) {
 	}
 }
 
-// TestHandMadeConditionsJudge (#457, #627): VO and Kids built by hand.
+// TestHandMadeConditionsJudge: VO and Kids built by hand.
 func TestHandMadeConditionsJudge(t *testing.T) {
 	t.Cleanup(func() { SetOwnTraits(nil) })
 	SetOwnTraits([]OwnTrait{
@@ -90,7 +90,7 @@ func TestHandMadeConditionsJudge(t *testing.T) {
 	}
 }
 
-// TestAudioDescriptionTrait (#627): audio description is a trait for
+// TestAudioDescriptionTrait: audio description is a trait for
 // points, Never and Must have.
 func TestAudioDescriptionTrait(t *testing.T) {
 	for name, want := range map[string]bool{
@@ -109,7 +109,7 @@ func TestAudioDescriptionTrait(t *testing.T) {
 	}
 }
 
-// TestSpanishVersions (#627): Kids wants Spain's Spanish, not Latino.
+// TestSpanishVersions: Kids wants Spain's Spanish, not Latino.
 func TestSpanishVersions(t *testing.T) {
 	for name, want := range map[string]string{
 		"Movie.2020.CASTELLANO.1080p":             releasename.SpanishSpain,

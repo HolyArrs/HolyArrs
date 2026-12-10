@@ -7,7 +7,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
-// Indexers are asked for the source's name; the user's own title (#794)
+// Indexers are asked for the source's name; the user's own title
 // only joins as another name.
 func TestOwnTitleSearchesSourceName(t *testing.T) {
 	own := "Dom z papieru"

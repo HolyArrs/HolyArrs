@@ -7,7 +7,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 )
 
-// TestOldProfileLatino (#627): a Radarr profile set to Spanish (Latino)
+// TestOldProfileLatino: a Radarr profile set to Spanish (Latino)
 // wants Spanish in its Latin American version, not any language.
 func TestOldProfileLatino(t *testing.T) {
 	body, notes := OldProfileRules(OldProfile{Qualities: []string{"Bluray-1080p"}, CutoffQualities: []string{"Bluray-1080p"}, Language: "Spanish (Latino)"})

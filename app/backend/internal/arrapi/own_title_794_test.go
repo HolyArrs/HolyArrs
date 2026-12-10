@@ -7,7 +7,7 @@ import (
 )
 
 // Other apps get the source's name as the clean title, not the user's own
-// title (#794).
+// title.
 func TestOwnTitleCleanTitleIsSourceName(t *testing.T) {
 	own := "Ojciec chrzestny"
 	var m movie

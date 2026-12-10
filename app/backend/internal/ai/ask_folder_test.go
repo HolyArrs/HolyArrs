@@ -30,7 +30,7 @@ func folderRig(t *testing.T) *rig {
 }
 
 // An AI app finds the folders and asks for a show into one of them; the
-// person sees the folder before approving and the token binds it (#992).
+// person sees the folder before approving and the token binds it.
 func TestAskForTitleIntoFolder(t *testing.T) {
 	g := folderRig(t)
 	sent := askBodies(g)
