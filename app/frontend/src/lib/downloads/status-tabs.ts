@@ -131,15 +131,25 @@ export function pick<T extends RowBits>(rows: T[], tabs: Tab[], show: string, su
 	return rows.filter((r) => stages.has(stageOf(r)));
 }
 
+/** Count of rows per stage in one pass. */
+function stageCounts(rows: RowBits[]): Map<Stage, number> {
+	const byStage = new Map<Stage, number>();
+	for (const r of rows) {
+		const s = stageOf(r);
+		byStage.set(s, (byStage.get(s) ?? 0) + 1);
+	}
+	return byStage;
+}
+
 /** Every tab with its row count. */
 export function counts(rows: RowBits[], tabs: Tab[]): Counted[] {
-	const stages = rows.map(stageOf);
-	const out: Counted[] = [];
-	for (const t of tabs) {
-		const k: Counted = { key: t.key, label: t.label, count: stages.filter((s) => t.stages.includes(s)).length, hint: t.hint };
-		out.push(k);
-	}
-	return out;
+	const byStage = stageCounts(rows);
+	return tabs.map((t) => ({
+		key: t.key,
+		label: t.label,
+		count: t.stages.reduce((a, s) => a + (byStage.get(s) ?? 0), 0),
+		hint: t.hint
+	}));
 }
 
 /** Torrents a view answer left out, per Downloader id: its protocol and how many per stage (its outside_rest). */
@@ -186,8 +196,13 @@ export function moreOf(o: { rest: Rest; src: '' | 'usenet' | 'torrent'; partial:
 /** A tab's sub-tabs with their counts. */
 export function subCounts(rows: RowBits[], tab: Tab | undefined): Counted[] {
 	if (!tab) return [];
-	const stages = rows.map(stageOf);
-	return tab.subs.map((s) => ({ key: s.key, label: s.label, count: stages.filter((x) => s.stages.includes(x)).length, hint: s.hint }));
+	const byStage = stageCounts(rows);
+	return tab.subs.map((s) => ({
+		key: s.key,
+		label: s.label,
+		count: s.stages.reduce((a, st) => a + (byStage.get(st) ?? 0), 0),
+		hint: s.hint
+	}));
 }
 
 /** True for a season pack that still has episodes it has not taken yet. */
