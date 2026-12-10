@@ -407,5 +407,6 @@
 	"plugins.pageForOwner": "Ni bakarrik",
 	"plugins.pageForAdmins": "Administratzaileak",
 	"plugins.pageForEveryone": "Saioa hasi duten guztiak",
-	"plugins.pageForKids": "Denek, haurrek ere bai"
+	"plugins.pageForKids": "Denek, haurrek ere bai",
+	"plugins.scope.mediaServersProvider": "Multimedia-zerbitzari gisa aritu: bere liburutegia freskatu, bere pertsonak zerrendatu eta ikusi dutena partekatu"
 }

@@ -86,5 +86,9 @@
 	"settings.mediaServers.plexAddress": "Naslov za uporabo",
 	"settings.mediaServers.plexRelay": "posrednik, počasno",
 	"settings.mediaServers.plexNotLinked": "Poveži svoj račun Plex v Nastavitve > Prijava, da izbiraš med svojimi strežniki.",
-	"settings.mediaServers.plexUsesSignIn": "Uporablja tvojo prijavo v Plex, zato žeton ni potreben."
+	"settings.mediaServers.plexUsesSignIn": "Uporablja tvojo prijavo v Plex, zato žeton ni potreben.",
+	"settings.mediaServers.pluginLabel": "Vtičnik",
+	"settings.mediaServers.pluginPick": "Izberi vtičnik",
+	"settings.mediaServers.pluginHint": "Vtičnik se s svojim strežnikom pogovarja sam, zato tukaj ni treba vpisati naslova ali ključa.",
+	"settings.mediaServers.pluginNone": "Noben od tvojih nameščenih vtičnikov še ne more delovati kot medijski strežnik. Dodaj enega na strani Vtičniki in mu dovoli, da deluje kot medijski strežnik."
 }

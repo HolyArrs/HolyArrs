@@ -86,5 +86,9 @@
 	"settings.mediaServers.plexAddress": "ഉപയോഗിക്കേണ്ട വിലാസം",
 	"settings.mediaServers.plexRelay": "റിലേ, വേഗം കുറവ്",
 	"settings.mediaServers.plexNotLinked": "നിങ്ങളുടെ സെർവറുകളിൽ നിന്ന് തിരഞ്ഞെടുക്കാൻ ക്രമീകരണങ്ങൾ > സൈൻ ഇൻ എന്നതിൽ Plex അക്കൗണ്ട് ലിങ്ക് ചെയ്യുക.",
-	"settings.mediaServers.plexUsesSignIn": "നിങ്ങളുടെ Plex സൈൻ ഇൻ ഉപയോഗിക്കുന്നു, ടോക്കൺ വേണ്ട."
+	"settings.mediaServers.plexUsesSignIn": "നിങ്ങളുടെ Plex സൈൻ ഇൻ ഉപയോഗിക്കുന്നു, ടോക്കൺ വേണ്ട.",
+	"settings.mediaServers.pluginLabel": "പ്ലഗിൻ",
+	"settings.mediaServers.pluginPick": "ഒരു പ്ലഗിൻ തിരഞ്ഞെടുക്കുക",
+	"settings.mediaServers.pluginHint": "പ്ലഗിൻ സ്വന്തം സെർവറുമായി നേരിട്ട് സംസാരിക്കുന്നു, അതിനാൽ ഇവിടെ വിലാസമോ കീയോ ടൈപ്പ് ചെയ്യേണ്ടതില്ല.",
+	"settings.mediaServers.pluginNone": "നിങ്ങൾ ഇൻസ്റ്റാൾ ചെയ്ത പ്ലഗിനുകളിൽ ഒന്നിനും ഇതുവരെ മീഡിയ സെർവറായി പ്രവർത്തിക്കാൻ കഴിയില്ല. പ്ലഗിനുകൾ പേജിൽ ഒന്ന് ചേർത്ത് അതിനെ മീഡിയ സെർവറായി പ്രവർത്തിക്കാൻ അനുവദിക്കുക."
 }

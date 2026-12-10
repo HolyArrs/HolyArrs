@@ -2555,5 +2555,7 @@
 	"server.importer.library-folder-cannot-be-reached-the": "లైబ్రరీ ఫోల్డర్ {label} అందుబాటులో లేదు ({reason}); అది తిరిగి వచ్చే వరకు ఇంపోర్ట్ వేచి ఉంటుంది",
 	"server.importer.moved-to-the-holding-folder": "{from} ను హోల్డింగ్ ఫోల్డర్‌కు తరలించాం",
 	"server.importer.the-folder-is-empty": "ఫోల్డర్ ఖాళీగా ఉంది",
-	"server.importer.the-folder-is-not-there": "ఫోల్డర్ లేదు"
+	"server.importer.the-folder-is-not-there": "ఫోల్డర్ లేదు",
+	"server.mediaservers.plugin-not-running": "ప్లగిన్ రన్ అవ్వడం లేదు",
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "ప్లగిన్ {n} చూసిన చరిత్ర వరుసలు ఇచ్చింది, ఇంతకుముందు {had}; పాతవి ఉంచబడ్డాయి"
 }

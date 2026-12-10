@@ -407,5 +407,6 @@
 	"plugins.pageForOwner": "ഞാൻ മാത്രം",
 	"plugins.pageForAdmins": "അഡ്മിൻമാർ",
 	"plugins.pageForEveryone": "സൈൻ ഇൻ ചെയ്ത എല്ലാവരും",
-	"plugins.pageForKids": "എല്ലാവരും, കുട്ടികളും"
+	"plugins.pageForKids": "എല്ലാവരും, കുട്ടികളും",
+	"plugins.scope.mediaServersProvider": "ഒരു മീഡിയ സെർവറായി പ്രവർത്തിക്കുക: അതിന്റെ ലൈബ്രറി പുതുക്കുക, അതിലെ ആളുകളെ പട്ടികപ്പെടുത്തുക, അവർ കണ്ടത് പങ്കിടുക"
 }

@@ -2555,5 +2555,7 @@
 	"server.importer.library-folder-cannot-be-reached-the": "Mapa knjižnice {label} ni dosegljiva ({reason}); uvoz počaka, dokler ne bo spet na voljo",
 	"server.importer.moved-to-the-holding-folder": "{from} premaknjeno v mapo za zadržanje",
 	"server.importer.the-folder-is-empty": "mapa je prazna",
-	"server.importer.the-folder-is-not-there": "mapa ne obstaja"
+	"server.importer.the-folder-is-not-there": "mapa ne obstaja",
+	"server.mediaservers.plugin-not-running": "vtičnik ne teče",
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "vtičnik je dal {n} vrstic zgodovine ogledov, prej {had}; stare so ohranjene"
 }

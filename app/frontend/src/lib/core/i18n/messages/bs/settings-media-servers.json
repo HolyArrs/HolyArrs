@@ -86,5 +86,9 @@
 	"settings.mediaServers.plexAddress": "Adresa za korištenje",
 	"settings.mediaServers.plexRelay": "relej, sporo",
 	"settings.mediaServers.plexNotLinked": "Poveži Plex račun u Postavke > Prijava da bi birao među svojim serverima.",
-	"settings.mediaServers.plexUsesSignIn": "Koristi tvoju Plex prijavu, pa token nije potreban."
+	"settings.mediaServers.plexUsesSignIn": "Koristi tvoju Plex prijavu, pa token nije potreban.",
+	"settings.mediaServers.pluginLabel": "Dodatak",
+	"settings.mediaServers.pluginPick": "Odaberi dodatak",
+	"settings.mediaServers.pluginHint": "Dodatak sam razgovara sa svojim serverom, pa ovdje ne treba upisivati adresu ni ključ.",
+	"settings.mediaServers.pluginNone": "Nijedan od tvojih instaliranih dodataka još ne može raditi kao medijski server. Dodaj jedan na stranici Dodaci i dozvoli mu da radi kao medijski server."
 }

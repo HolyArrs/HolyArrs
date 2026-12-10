@@ -2555,5 +2555,7 @@
 	"server.importer.library-folder-cannot-be-reached-the": "Folder biblioteke {label} nije dostupan ({reason}); uvoz čeka dok se ne vrati",
 	"server.importer.moved-to-the-holding-folder": "{from} je premješten u folder za zadržavanje",
 	"server.importer.the-folder-is-empty": "folder je prazan",
-	"server.importer.the-folder-is-not-there": "folder ne postoji"
+	"server.importer.the-folder-is-not-there": "folder ne postoji",
+	"server.mediaservers.plugin-not-running": "dodatak nije pokrenut",
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "dodatak je dao {n} redova historije gledanja, prije {had}; stari se zadržavaju"
 }

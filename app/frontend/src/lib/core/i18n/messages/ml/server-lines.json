@@ -2555,5 +2555,7 @@
 	"server.importer.library-folder-cannot-be-reached-the": "ലൈബ്രറി ഫോൾഡർ {label} ലഭ്യമല്ല ({reason}); അത് തിരികെ വരുന്നതുവരെ ഇമ്പോർട്ട് കാത്തിരിക്കും",
 	"server.importer.moved-to-the-holding-folder": "{from} ഹോൾഡിംഗ് ഫോൾഡറിലേക്ക് മാറ്റി",
 	"server.importer.the-folder-is-empty": "ഫോൾഡർ ശൂന്യമാണ്",
-	"server.importer.the-folder-is-not-there": "ഫോൾഡർ നിലവിലില്ല"
+	"server.importer.the-folder-is-not-there": "ഫോൾഡർ നിലവിലില്ല",
+	"server.mediaservers.plugin-not-running": "പ്ലഗിൻ പ്രവർത്തിക്കുന്നില്ല",
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "പ്ലഗിൻ {n} കണ്ട ചരിത്ര വരികൾ നൽകി, മുമ്പ് {had}; പഴയവ സൂക്ഷിച്ചിരിക്കുന്നു"
 }

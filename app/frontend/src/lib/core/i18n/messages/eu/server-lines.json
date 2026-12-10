@@ -2555,5 +2555,7 @@
 	"server.importer.library-folder-cannot-be-reached-the": "Ezin da {label} liburutegiko karpetara iritsi ({reason}); inportazioak itxarongo du itzuli arte",
 	"server.importer.moved-to-the-holding-folder": "{from} itxaron-karpetara eraman da",
 	"server.importer.the-folder-is-empty": "karpeta hutsik dago",
-	"server.importer.the-folder-is-not-there": "karpeta ez dago"
+	"server.importer.the-folder-is-not-there": "karpeta ez dago",
+	"server.mediaservers.plugin-not-running": "plugina ez dago martxan",
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "pluginak ikusitakoen historiaren {n} errenkada eman ditu, lehen {had}; zaharrak gordetzen dira"
 }

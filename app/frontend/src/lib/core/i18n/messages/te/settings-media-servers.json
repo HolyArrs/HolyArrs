@@ -86,5 +86,9 @@
 	"settings.mediaServers.plexAddress": "వాడాల్సిన చిరునామా",
 	"settings.mediaServers.plexRelay": "రిలే, నెమ్మది",
 	"settings.mediaServers.plexNotLinked": "మీ సర్వర్‌ల నుండి ఎంచుకోవడానికి సెట్టింగ్‌లు > సైన్ ఇన్‌లో మీ Plex ఖాతాను లింక్ చేయండి.",
-	"settings.mediaServers.plexUsesSignIn": "మీ Plex సైన్ ఇన్ వాడుతుంది, కాబట్టి టోకెన్ అవసరం లేదు."
+	"settings.mediaServers.plexUsesSignIn": "మీ Plex సైన్ ఇన్ వాడుతుంది, కాబట్టి టోకెన్ అవసరం లేదు.",
+	"settings.mediaServers.pluginLabel": "ప్లగిన్",
+	"settings.mediaServers.pluginPick": "ఒక ప్లగిన్‌ను ఎంచుకోండి",
+	"settings.mediaServers.pluginHint": "ప్లగిన్ తన సర్వర్‌తో తానే మాట్లాడుతుంది, కాబట్టి ఇక్కడ చిరునామా లేదా కీ టైప్ చేయాల్సిన అవసరం లేదు.",
+	"settings.mediaServers.pluginNone": "మీరు ఇన్‌స్టాల్ చేసిన ప్లగిన్‌లలో ఏదీ ఇంకా మీడియా సర్వర్‌లా పనిచేయలేదు. ప్లగిన్‌లు పేజీలో ఒకదాన్ని జోడించి, దాన్ని మీడియా సర్వర్‌లా పనిచేయనివ్వండి."
 }

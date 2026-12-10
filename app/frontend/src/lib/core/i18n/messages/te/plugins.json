@@ -407,5 +407,6 @@
 	"plugins.pageForOwner": "నేను మాత్రమే",
 	"plugins.pageForAdmins": "అడ్మిన్‌లు",
 	"plugins.pageForEveryone": "సైన్ ఇన్ అయిన అందరూ",
-	"plugins.pageForKids": "అందరూ, పిల్లలు కూడా"
+	"plugins.pageForKids": "అందరూ, పిల్లలు కూడా",
+	"plugins.scope.mediaServersProvider": "మీడియా సర్వర్‌లా పనిచేయడం: దాని లైబ్రరీని రిఫ్రెష్ చేయడం, దాని వ్యక్తులను జాబితా చేయడం, వారు చూసినదాన్ని పంచుకోవడం"
 }

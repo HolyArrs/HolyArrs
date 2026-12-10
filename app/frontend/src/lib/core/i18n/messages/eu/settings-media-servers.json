@@ -86,5 +86,9 @@
 	"settings.mediaServers.plexAddress": "Erabili beharreko helbidea",
 	"settings.mediaServers.plexRelay": "relay, motela",
 	"settings.mediaServers.plexNotLinked": "Lotu zure Plex kontua Ezarpenak > Saio-hasiera atalean zure zerbitzarien artean aukeratzeko.",
-	"settings.mediaServers.plexUsesSignIn": "Zure Plex saio-hasiera erabiltzen du, beraz ez da tokenik behar."
+	"settings.mediaServers.plexUsesSignIn": "Zure Plex saio-hasiera erabiltzen du, beraz ez da tokenik behar.",
+	"settings.mediaServers.pluginLabel": "Plugina",
+	"settings.mediaServers.pluginPick": "Aukeratu plugin bat",
+	"settings.mediaServers.pluginHint": "Pluginak berak hitz egiten du bere zerbitzariarekin, beraz hemen ez dago helbiderik edo gakorik idazteko.",
+	"settings.mediaServers.pluginNone": "Instalatutako pluginetako batek ere ezin du oraindik multimedia-zerbitzari gisa aritu. Gehitu bat Pluginak orrian eta utzi multimedia-zerbitzari gisa aritzen."
 }
