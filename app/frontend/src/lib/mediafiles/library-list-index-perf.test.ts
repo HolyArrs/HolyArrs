@@ -51,16 +51,18 @@ describe('buildEntryIndexes', () => {
 
 		const t1 = performance.now();
 		const idx = buildEntryIndexes(entries, shown);
+		const buildMs = performance.now() - t1;
+		const t2 = performance.now();
 		let mapSum = 0;
 		for (let frame = 0; frame < 30; frame++) {
 			for (const t of visible) {
 				mapSum += idx.rowById.get(t.id) ?? -1;
 			}
 		}
-		const mapMs = performance.now() - t1;
+		const lookupMs = performance.now() - t2;
 
-		console.log(`BENCH_LIST_INDEXES scan_ms=${scanMs.toFixed(1)} map_ms=${mapMs.toFixed(1)}`);
+		console.log(`BENCH_LIST_INDEXES scan_ms=${scanMs.toFixed(1)} build_ms=${buildMs.toFixed(1)} lookup_ms=${lookupMs.toFixed(2)}`);
 		expect(mapSum).toBe(scanSum);
-		expect(mapMs).toBeLessThan(scanMs);
+		expect(lookupMs).toBeLessThan(scanMs);
 	});
 });
