@@ -90,5 +90,5 @@
 	"settings.mediaServers.pluginLabel": "Inprop",
 	"settings.mediaServers.pluginPick": "Kies 'n inprop",
 	"settings.mediaServers.pluginHint": "Die inprop praat self met sy bediener, so daar is geen adres of sleutel om hier in te tik nie.",
-	"settings.mediaServers.pluginNone": "Nie een van jou geïnstalleerde inproppe kan al as 'n mediabediener optree nie. Voeg een by op die Inproppe-bladsy en laat dit as 'n mediabediener optree."
+	"settings.mediaServers.pluginNone": "Nie een van jou geïnstalleerde inproppe kan nog as 'n mediabediener optree nie. Voeg een by op die Byvoegings-bladsy en laat dit as 'n mediabediener optree."
 }

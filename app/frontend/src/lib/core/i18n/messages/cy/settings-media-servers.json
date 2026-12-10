@@ -90,5 +90,5 @@
 	"settings.mediaServers.pluginLabel": "Ategyn",
 	"settings.mediaServers.pluginPick": "Dewis ategyn",
 	"settings.mediaServers.pluginHint": "Mae'r ategyn yn siarad â'i weinydd ei hun, felly does dim cyfeiriad nac allwedd i'w teipio yma.",
-	"settings.mediaServers.pluginNone": "Does dim un o'ch ategion wedi'u gosod yn gallu gweithredu fel gweinydd cyfryngau eto. Ychwanegwch un ar y dudalen Ategion a gadewch iddo weithredu fel gweinydd cyfryngau."
+	"settings.mediaServers.pluginNone": "Ni all yr un o'ch ategion gosodedig weithredu fel gweinydd cyfryngau eto. Ychwanegwch un ar y dudalen Ychwanegion a gadewch iddo weithredu fel gweinydd cyfryngau."
 }

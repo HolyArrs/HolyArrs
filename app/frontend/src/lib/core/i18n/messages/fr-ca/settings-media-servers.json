@@ -90,5 +90,5 @@
 	"settings.mediaServers.pluginLabel": "Module d'extension",
 	"settings.mediaServers.pluginPick": "Choisir un module d'extension",
 	"settings.mediaServers.pluginHint": "Le module d'extension communique lui-même avec son serveur, alors il n'y a ni adresse ni clé à taper ici.",
-	"settings.mediaServers.pluginNone": "Aucun de vos modules d'extension installés ne peut encore agir comme serveur multimédia. Ajoutez-en un dans la page Modules d'extension et laissez-le agir comme serveur multimédia."
+	"settings.mediaServers.pluginNone": "Aucun de vos plugiciels installés ne peut encore servir de serveur multimédia. Ajoutez-en un dans la page Compléments et laissez-le agir comme serveur multimédia."
 }
