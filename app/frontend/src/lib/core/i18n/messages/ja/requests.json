@@ -574,6 +574,7 @@
 	"requests.page.moreFor": "{name} のその他の操作",
 	"requests.page.takeBack": "取り下げる",
 	"requests.page.askedFor": "{what} をリクエスト",
+	"requests.board.folder": "ライブラリフォルダー：{name}",
 	"requests.page.declineOne": "{name} を却下しますか?",
 	"requests.page.declineMany": "{n} 件のリクエストを却下しますか?",
 	"requests.page.undoFew": "数秒間は元に戻せます。",

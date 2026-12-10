@@ -570,6 +570,7 @@
 	"requests.page.moreFor": "Още за {name}",
 	"requests.page.takeBack": "Оттегляне",
 	"requests.page.askedFor": "Заявено {what}",
+	"requests.board.folder": "Папка на библиотеката: {name}",
 	"requests.page.declineOne": "Да се отхвърли ли {name}?",
 	"requests.page.declineMany": "Да се отхвърлят ли {n} заявки?",
 	"requests.page.undoFew": "Можете да отмените това за няколко секунди.",

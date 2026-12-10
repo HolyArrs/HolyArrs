@@ -574,6 +574,7 @@
 	"requests.page.moreFor": "{name} 的更多操作",
 	"requests.page.takeBack": "撤回",
 	"requests.page.askedFor": "请求了{what}",
+	"requests.board.folder": "媒体库文件夹：{name}",
 	"requests.page.declineOne": "拒绝 {name}？",
 	"requests.page.declineMany": "拒绝 {n} 条请求？",
 	"requests.page.undoFew": "几秒钟内你可以撤销。",

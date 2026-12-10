@@ -574,6 +574,7 @@
 	"requests.page.moreFor": "{name} के लिए और",
 	"requests.page.takeBack": "वापस लें",
 	"requests.page.askedFor": "{what} रिक्वेस्ट किया",
+	"requests.board.folder": "लाइब्रेरी फ़ोल्डर: {name}",
 	"requests.page.declineOne": "{name} को नामंज़ूर करें?",
 	"requests.page.declineMany": "{n} रिक्वेस्ट नामंज़ूर करें?",
 	"requests.page.undoFew": "आप कुछ सेकंड तक इसे वापस ले सकते हैं।",

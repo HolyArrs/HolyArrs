@@ -89,6 +89,7 @@
 	"arrapi.aiApprove.askShow": "Požádat o seriál {name}",
 	"arrapi.aiApprove.pluginTool": "Použít nástroj pluginu {tool}",
 	"arrapi.aiApprove.via": "Od {client}",
+	"arrapi.aiApprove.folder": "Složka knihovny: {name}",
 	"arrapi.aiApprove.anApp": "aplikace AI",
 	"arrapi.aiApprove.waits": "Čeká ještě {min} min",
 	"arrapi.aiApprove.approve": "Schválit",

@@ -574,6 +574,7 @@
 	"requests.page.moreFor": "المزيد لـ {name}",
 	"requests.page.takeBack": "اسحب الطلب",
 	"requests.page.askedFor": "طُلب {what}",
+	"requests.board.folder": "مجلد المكتبة: {name}",
 	"requests.page.declineOne": "رفض {name}؟",
 	"requests.page.declineMany": "رفض {n} طلبات؟",
 	"requests.page.undoFew": "يمكنك التراجع عن هذا لبضع ثوانٍ.",

@@ -601,7 +601,7 @@ func (s *Service) ask(ctx context.Context, p Person, tmdbID string, q QualityLin
 		if err := s.checkLimit(ctx, tx, p, KindMovies); err != nil {
 			return err
 		}
-		if _, err := database.Insert(tx, "asks", viaPlugin(ctx, &a), p.actor()); err != nil {
+		if _, err := database.Insert(tx, "asks", viaPlugin(ctx, withFolder(ctx, &a)), p.actor()); err != nil {
 			return err
 		}
 		_, err = tx.Exec(askSQL3, a.ID, p.UserID, database.FormatTime(now))
@@ -632,6 +632,14 @@ func (s *Service) join(ctx context.Context, p Person, id int64) (Result, error) 
 	a, err := get(ctx, s.Store.Read(), id)
 	if err != nil {
 		return Result{}, err
+	}
+	if f := askFolder(ctx); f != 0 && a.LibraryFolderID == nil && a.State == domain.AskAsked {
+		// A folder chosen by the one joining fills an ask that has none;
+		// a folder chosen first stays.
+		if err := s.Store.Write(ctx, func(tx *sql.Tx) error { _, err := tx.Exec(joinFolderSQL, f, id); return err }); err != nil {
+			return Result{}, err
+		}
+		a.LibraryFolderID = &f
 	}
 	var n int
 	if err := s.Store.Read().QueryRowContext(ctx, joinSQL, id, p.UserID).Scan(&n); err != nil {

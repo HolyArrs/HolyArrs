@@ -570,6 +570,7 @@
 	"requests.page.moreFor": "Mere til {name}",
 	"requests.page.takeBack": "Træk tilbage",
 	"requests.page.askedFor": "Anmodet om {what}",
+	"requests.board.folder": "Biblioteksmappe: {name}",
 	"requests.page.declineOne": "Afvis {name}?",
 	"requests.page.declineMany": "Afvis {n} anmodninger?",
 	"requests.page.undoFew": "Du kan fortryde dette i nogle få sekunder.",

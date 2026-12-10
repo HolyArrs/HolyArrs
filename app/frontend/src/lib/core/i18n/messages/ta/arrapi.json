@@ -89,6 +89,7 @@
 	"arrapi.aiApprove.askShow": "{name} தொடரைக் கோரு",
 	"arrapi.aiApprove.pluginTool": "செருகுநிரல் கருவி {tool} ஐப் பயன்படுத்து",
 	"arrapi.aiApprove.via": "{client} இலிருந்து",
+	"arrapi.aiApprove.folder": "நூலகக் கோப்புறை: {name}",
 	"arrapi.aiApprove.anApp": "ஒரு AI செயலி",
 	"arrapi.aiApprove.waits": "இன்னும் {min} நிமி. காத்திருக்கும்",
 	"arrapi.aiApprove.approve": "அனுமதி",

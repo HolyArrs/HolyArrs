@@ -574,6 +574,7 @@
 	"requests.page.moreFor": "Ещё для {name}",
 	"requests.page.takeBack": "Отозвать",
 	"requests.page.askedFor": "Запрошено: {what}",
+	"requests.board.folder": "Папка Медиатеки: {name}",
 	"requests.page.declineOne": "Отклонить {name}?",
 	"requests.page.declineMany": "Отклонить запросы ({n})?",
 	"requests.page.undoFew": "Несколько секунд это можно отменить.",

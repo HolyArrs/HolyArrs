@@ -574,6 +574,7 @@
 	"requests.page.moreFor": "More for {name}",
 	"requests.page.takeBack": "Take back",
 	"requests.page.askedFor": "Asked for {what}",
+	"requests.board.folder": "Library folder: {name}",
 	"requests.page.declineOne": "Decline {name}?",
 	"requests.page.declineMany": "Decline {n} asks?",
 	"requests.page.undoFew": "You can undo this for a few seconds.",

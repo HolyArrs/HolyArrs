@@ -89,6 +89,7 @@
 	"arrapi.aiApprove.askShow": "시리즈 {name} 요청",
 	"arrapi.aiApprove.pluginTool": "플러그인 도구 {tool} 사용",
 	"arrapi.aiApprove.via": "{client}에서",
+	"arrapi.aiApprove.folder": "라이브러리 폴더: {name}",
 	"arrapi.aiApprove.anApp": "AI 앱",
 	"arrapi.aiApprove.waits": "{min}분 더 대기",
 	"arrapi.aiApprove.approve": "승인",

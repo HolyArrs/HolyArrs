@@ -397,6 +397,9 @@ type Ask struct {
 	QualityExtra   bool   `db:"quality_extra"`
 	// ViaPlugin is the plugin that made the request for the person, nil for none.
 	ViaPlugin *string `db:"via_plugin"`
+	// LibraryFolderID is the Library folder chosen when asking (nil: the
+	// usual one); approving uses it unless the approver picks another.
+	LibraryFolderID *int64 `db:"library_folder_id"`
 }
 
 // Report states.

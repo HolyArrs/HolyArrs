@@ -89,6 +89,7 @@
 	"arrapi.aiApprove.askShow": "ഷോ അഭ്യർത്ഥിക്കുക: {name}",
 	"arrapi.aiApprove.pluginTool": "പ്ലഗിൻ ടൂൾ ഉപയോഗിക്കുക: {tool}",
 	"arrapi.aiApprove.via": "അയച്ചത്: {client}",
+	"arrapi.aiApprove.folder": "ലൈബ്രറി ഫോൾഡർ: {name}",
 	"arrapi.aiApprove.anApp": "ഒരു AI ആപ്പ്",
 	"arrapi.aiApprove.waits": "ഇനി {min} മിനിറ്റ് കാത്തിരിക്കും",
 	"arrapi.aiApprove.approve": "അംഗീകരിക്കുക",

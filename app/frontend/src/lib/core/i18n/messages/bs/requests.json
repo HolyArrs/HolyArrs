@@ -574,6 +574,7 @@
 	"requests.page.moreFor": "Više za {name}",
 	"requests.page.takeBack": "Povuci",
 	"requests.page.askedFor": "Zatraženo: {what}",
+	"requests.board.folder": "Folder biblioteke: {name}",
 	"requests.page.declineOne": "Odbiti: {name}?",
 	"requests.page.declineMany": "Odbiti zahtjeve ({n})?",
 	"requests.page.undoFew": "Ovo možeš poništiti nekoliko sekundi.",

@@ -89,6 +89,7 @@
 	"arrapi.aiApprove.askShow": "Pedir a série {name}",
 	"arrapi.aiApprove.pluginTool": "Usar a ferramenta do plugin {tool}",
 	"arrapi.aiApprove.via": "De {client}",
+	"arrapi.aiApprove.folder": "Pasta da Biblioteca: {name}",
 	"arrapi.aiApprove.anApp": "uma app de IA",
 	"arrapi.aiApprove.waits": "Aguarda mais {min} min",
 	"arrapi.aiApprove.approve": "Aprovar",

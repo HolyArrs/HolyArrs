@@ -570,6 +570,7 @@
 	"requests.page.moreFor": "További: {name}",
 	"requests.page.takeBack": "Visszavonás",
 	"requests.page.askedFor": "Kérte: {what}",
+	"requests.board.folder": "Médiatár-mappa: {name}",
 	"requests.page.declineOne": "Elutasítja: {name}?",
 	"requests.page.declineMany": "Elutasít {n} kérést?",
 	"requests.page.undoFew": "Ezt néhány másodpercig visszavonhatja.",

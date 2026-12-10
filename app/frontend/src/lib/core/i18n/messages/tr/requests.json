@@ -574,6 +574,7 @@
 	"requests.page.moreFor": "{name} için daha fazlası",
 	"requests.page.takeBack": "Geri çek",
 	"requests.page.askedFor": "{what} istendi",
+	"requests.board.folder": "Kütüphane klasörü: {name}",
 	"requests.page.declineOne": "{name} reddedilsin mi?",
 	"requests.page.declineMany": "{n} istek reddedilsin mi?",
 	"requests.page.undoFew": "Bunu birkaç saniye geri alabilirsin.",

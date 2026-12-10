@@ -570,6 +570,7 @@
 	"requests.page.moreFor": "Higit pa para sa {name}",
 	"requests.page.takeBack": "Bawiin",
 	"requests.page.askedFor": "Humiling ng {what}",
+	"requests.board.folder": "Library folder: {name}",
 	"requests.page.declineOne": "Tanggihan ang {name}?",
 	"requests.page.declineMany": "Tanggihan ang {n} hiling?",
 	"requests.page.undoFew": "Puwede mo itong i-undo sa loob ng ilang segundo.",

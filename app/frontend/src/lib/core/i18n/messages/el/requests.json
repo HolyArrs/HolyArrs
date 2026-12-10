@@ -570,6 +570,7 @@
 	"requests.page.moreFor": "Περισσότερα για: {name}",
 	"requests.page.takeBack": "Ανάκληση",
 	"requests.page.askedFor": "Ζητήθηκε: {what}",
+	"requests.board.folder": "Φάκελος βιβλιοθήκης: {name}",
 	"requests.page.declineOne": "Να απορριφθεί το «{name}»;",
 	"requests.page.declineMany": "Να απορριφθούν {n} αιτήματα;",
 	"requests.page.undoFew": "Μπορείτε να το αναιρέσετε για λίγα δευτερόλεπτα.",

@@ -570,6 +570,7 @@
 	"requests.page.moreFor": "{name} 的更多操作",
 	"requests.page.takeBack": "撤回",
 	"requests.page.askedFor": "請求了{what}",
+	"requests.board.folder": "媒體庫資料夾：{name}",
 	"requests.page.declineOne": "拒絕 {name}？",
 	"requests.page.declineMany": "拒絕 {n} 條請求？",
 	"requests.page.undoFew": "幾秒鐘內你可以復原。",

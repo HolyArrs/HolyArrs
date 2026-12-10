@@ -574,6 +574,7 @@
 	"requests.page.moreFor": "Altro per {name}",
 	"requests.page.takeBack": "Ritira",
 	"requests.page.askedFor": "Richiesto {what}",
+	"requests.board.folder": "Cartella della Libreria: {name}",
 	"requests.page.declineOne": "Rifiutare {name}?",
 	"requests.page.declineMany": "Rifiutare {n} richieste?",
 	"requests.page.undoFew": "Puoi annullare per qualche secondo.",

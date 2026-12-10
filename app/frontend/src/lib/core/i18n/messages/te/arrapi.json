@@ -89,6 +89,7 @@
 	"arrapi.aiApprove.askShow": "షోను అభ్యర్థించు: {name}",
 	"arrapi.aiApprove.pluginTool": "ప్లగిన్ టూల్ వాడు: {tool}",
 	"arrapi.aiApprove.via": "నుండి: {client}",
+	"arrapi.aiApprove.folder": "లైబ్రరీ ఫోల్డర్: {name}",
 	"arrapi.aiApprove.anApp": "ఒక AI యాప్",
 	"arrapi.aiApprove.waits": "ఇంకా {min} ని. వేచి ఉంటుంది",
 	"arrapi.aiApprove.approve": "ఆమోదించండి",

@@ -570,6 +570,7 @@
 	"requests.page.moreFor": "{name}-এর আরও",
 	"requests.page.takeBack": "ফিরিয়ে নিন",
 	"requests.page.askedFor": "{what} রিকোয়েস্ট করা হয়েছে",
+	"requests.board.folder": "লাইব্রেরি ফোল্ডার: {name}",
 	"requests.page.declineOne": "{name} বাতিল করবেন?",
 	"requests.page.declineMany": "{n}টি রিকোয়েস্ট বাতিল করবেন?",
 	"requests.page.undoFew": "কয়েক সেকেন্ড পর্যন্ত এটি আনডু করতে পারবেন।",

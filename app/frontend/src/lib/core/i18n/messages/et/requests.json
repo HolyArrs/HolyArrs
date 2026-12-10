@@ -570,6 +570,7 @@
 	"requests.page.moreFor": "Rohkem: {name}",
 	"requests.page.takeBack": "Võta tagasi",
 	"requests.page.askedFor": "Taotletud: {what}",
+	"requests.board.folder": "Meediakogu kaust: {name}",
 	"requests.page.declineOne": "Kas lükata tagasi {name}?",
 	"requests.page.declineMany": "Kas lükata tagasi {n} taotlust?",
 	"requests.page.undoFew": "Selle saad paari sekundi jooksul tagasi võtta.",

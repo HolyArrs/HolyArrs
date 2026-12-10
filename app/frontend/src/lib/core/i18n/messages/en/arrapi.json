@@ -89,6 +89,7 @@
 	"arrapi.aiApprove.askShow": "Ask for the show {name}",
 	"arrapi.aiApprove.pluginTool": "Use the plugin tool {tool}",
 	"arrapi.aiApprove.via": "From {client}",
+	"arrapi.aiApprove.folder": "Library folder: {name}",
 	"arrapi.aiApprove.anApp": "an AI app",
 	"arrapi.aiApprove.waits": "Waits {min} more min",
 	"arrapi.aiApprove.approve": "Approve",

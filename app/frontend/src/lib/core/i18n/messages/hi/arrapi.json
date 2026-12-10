@@ -89,6 +89,7 @@
 	"arrapi.aiApprove.askShow": "शो {name} माँगें",
 	"arrapi.aiApprove.pluginTool": "प्लगइन टूल {tool} का उपयोग करें",
 	"arrapi.aiApprove.via": "{client} से",
+	"arrapi.aiApprove.folder": "लाइब्रेरी फ़ोल्डर: {name}",
 	"arrapi.aiApprove.anApp": "एक एआई ऐप",
 	"arrapi.aiApprove.waits": "{min} मिनट और इंतज़ार करेगा",
 	"arrapi.aiApprove.approve": "मंज़ूर करें",

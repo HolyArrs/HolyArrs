@@ -574,6 +574,7 @@
 	"requests.page.moreFor": "{name} 더 보기",
 	"requests.page.takeBack": "요청 취소",
 	"requests.page.askedFor": "{what} 요청함",
+	"requests.board.folder": "라이브러리 폴더: {name}",
 	"requests.page.declineOne": "{name}을(를) 거절할까요?",
 	"requests.page.declineMany": "요청 {n}건을 거절할까요?",
 	"requests.page.undoFew": "몇 초 동안은 실행 취소할 수 있습니다.",

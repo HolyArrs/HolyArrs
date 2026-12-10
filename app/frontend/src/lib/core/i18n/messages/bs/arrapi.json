@@ -89,6 +89,7 @@
 	"arrapi.aiApprove.askShow": "Zatraži seriju {name}",
 	"arrapi.aiApprove.pluginTool": "Koristi alat dodatka {tool}",
 	"arrapi.aiApprove.via": "Od {client}",
+	"arrapi.aiApprove.folder": "Folder biblioteke: {name}",
 	"arrapi.aiApprove.anApp": "AI aplikacija",
 	"arrapi.aiApprove.waits": "Čeka još {min} min",
 	"arrapi.aiApprove.approve": "Odobri",

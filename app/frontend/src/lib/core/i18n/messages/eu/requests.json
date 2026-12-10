@@ -574,6 +574,7 @@
 	"requests.page.moreFor": "Gehiago: {name}",
 	"requests.page.takeBack": "Atzera bota",
 	"requests.page.askedFor": "Eskatua: {what}",
+	"requests.board.folder": "Liburutegiko karpeta: {name}",
 	"requests.page.declineOne": "{name} baztertu?",
 	"requests.page.declineMany": "{n} eskaera baztertu?",
 	"requests.page.undoFew": "Segundo batzuetan desegin dezakezu.",

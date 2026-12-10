@@ -574,6 +574,7 @@
 	"requests.page.moreFor": "Більше для {name}",
 	"requests.page.takeBack": "Відкликати",
 	"requests.page.askedFor": "Запрошено: {what}",
+	"requests.board.folder": "Тека бібліотеки: {name}",
 	"requests.page.declineOne": "Відхилити {name}?",
 	"requests.page.declineMany": "Відхилити запити ({n})?",
 	"requests.page.undoFew": "Протягом кількох секунд це можна скасувати.",

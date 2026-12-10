@@ -570,6 +570,7 @@
 	"requests.page.moreFor": "{name} க்கு மேலும்",
 	"requests.page.takeBack": "திரும்பப் பெறு",
 	"requests.page.askedFor": "{what} கோரப்பட்டது",
+	"requests.board.folder": "நூலகக் கோப்புறை: {name}",
 	"requests.page.declineOne": "{name} ஐ நிராகரிக்கவா?",
 	"requests.page.declineMany": "{n} கோரிக்கைகளை நிராகரிக்கவா?",
 	"requests.page.undoFew": "சில விநாடிகளுக்கு இதைச் செயல்தவிர்க்கலாம்.",

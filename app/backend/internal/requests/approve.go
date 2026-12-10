@@ -109,6 +109,9 @@ func (s *Service) decideAsk(ctx context.Context, id int64, by Person, opt Approv
 	} else if err := library.CheckAudioLanguages(a.Kind, opt.AudioLanguages); err != nil {
 		return a, false, err
 	}
+	// The folder chosen when asking counts as the approver's pick, unless
+	// they picked one themselves.
+	opt.LibraryFolderID = askedFolder(ctx, db, a, opt.LibraryFolderID)
 	narrowed, err := s.narrow(ctx, a, opt)
 	if err != nil {
 		return a, false, err

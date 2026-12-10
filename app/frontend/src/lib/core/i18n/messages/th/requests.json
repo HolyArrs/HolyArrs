@@ -570,6 +570,7 @@
 	"requests.page.moreFor": "เพิ่มเติมสำหรับ {name}",
 	"requests.page.takeBack": "ถอนคืน",
 	"requests.page.askedFor": "ขอ {what}",
+	"requests.board.folder": "โฟลเดอร์ไลบรารี: {name}",
 	"requests.page.declineOne": "ปฏิเสธ {name} ไหม",
 	"requests.page.declineMany": "ปฏิเสธ {n} คำขอไหม",
 	"requests.page.undoFew": "คุณเลิกทำได้ภายในไม่กี่วินาที",

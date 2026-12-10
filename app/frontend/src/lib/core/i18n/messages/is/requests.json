@@ -570,6 +570,7 @@
 	"requests.page.moreFor": "Meira fyrir {name}",
 	"requests.page.takeBack": "Taka til baka",
 	"requests.page.askedFor": "Beðið um {what}",
+	"requests.board.folder": "Safnmappa: {name}",
 	"requests.page.declineOne": "Hafna {name}?",
 	"requests.page.declineMany": "Hafna {n} beiðnum?",
 	"requests.page.undoFew": "Þú getur afturkallað þetta í nokkrar sekúndur.",

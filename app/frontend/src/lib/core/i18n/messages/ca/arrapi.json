@@ -89,6 +89,7 @@
 	"arrapi.aiApprove.askShow": "Demanar la sèrie {name}",
 	"arrapi.aiApprove.pluginTool": "Fer servir l'eina del connector {tool}",
 	"arrapi.aiApprove.via": "De {client}",
+	"arrapi.aiApprove.folder": "Carpeta de la Biblioteca: {name}",
 	"arrapi.aiApprove.anApp": "una app d'IA",
 	"arrapi.aiApprove.waits": "Espera {min} min més",
 	"arrapi.aiApprove.approve": "Aprova",

@@ -89,6 +89,7 @@
 	"arrapi.aiApprove.askShow": "Eskatu telesaila: {name}",
 	"arrapi.aiApprove.pluginTool": "Erabili pluginaren tresna: {tool}",
 	"arrapi.aiApprove.via": "Nondik: {client}",
+	"arrapi.aiApprove.folder": "Liburutegiko karpeta: {name}",
 	"arrapi.aiApprove.anApp": "AA aplikazio bat",
 	"arrapi.aiApprove.waits": "Beste {min} min itxarongo du",
 	"arrapi.aiApprove.approve": "Onartu",

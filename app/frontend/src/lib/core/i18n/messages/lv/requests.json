@@ -570,6 +570,7 @@
 	"requests.page.moreFor": "Vairāk: {name}",
 	"requests.page.takeBack": "Atsaukt",
 	"requests.page.askedFor": "Pieprasīts: {what}",
+	"requests.board.folder": "Bibliotēkas mape: {name}",
 	"requests.page.declineOne": "Noraidīt {name}?",
 	"requests.page.declineMany": "Noraidīt pieprasījumus: {n}?",
 	"requests.page.undoFew": "Dažas sekundes to vari atsaukt.",
