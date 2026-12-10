@@ -95,7 +95,7 @@ func TestSubtitleRoutes(t *testing.T) {
 		Languages []struct{ Code string } `json:"languages"`
 	}
 	decodeJSON(t, do(t, "GET", u+"/subtitles/languages", "", 200), &langs)
-	if len(langs.Languages) < 50 {
+	if len(langs.Languages) < 75 {
 		t.Fatalf("languages %d", len(langs.Languages))
 	}
 	// Settings: defaults, a change, a refusal.

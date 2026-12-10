@@ -56,10 +56,35 @@ var keyNotInConfig = map[string]string{
 	"sl":     "HolyArrs je iskal v /config in tam ni našel glavnega ključa. Preveri, ali mapa, povezana na /config, še vedno vsebuje datoteke HolyArrs in ni bila premaknjena.",
 	"ml":     "HolyArrs /config-ൽ നോക്കിയെങ്കിലും അവിടെ മാസ്റ്റർ കീ കണ്ടെത്തിയില്ല. /config-ലേക്ക് മാപ്പ് ചെയ്ത ഫോൾഡറിൽ HolyArrs-ന്റെ ഫയലുകൾ ഇപ്പോഴും ഉണ്ടെന്നും അത് നീക്കിയിട്ടില്ലെന്നും പരിശോധിക്കുക.",
 	"te":     "HolyArrs /config‌లో వెతికింది, కానీ అక్కడ మాస్టర్ కీ కనబడలేదు. /config‌కు మ్యాప్ చేసిన ఫోల్డర్‌లో HolyArrs ఫైళ్లు ఇంకా ఉన్నాయని, దాన్ని వేరే చోటికి తరలించలేదని సరిచూడండి.",
+	"ur":     "HolyArrs نے /config میں دیکھا لیکن وہاں کوئی ماسٹر کی نہیں ملی۔ چیک کریں کہ /config سے جڑے فولڈر میں ابھی بھی HolyArrs کی فائلیں موجود ہیں اور اسے منتقل نہیں کیا گیا۔",
+	"ps":     "HolyArrs په /config کې وکتل خو هلته یې اصلي کیلي ونه موندله. وګورئ چې هغه فولډر چې له /config سره تړل شوی لا هم د HolyArrs فایلونه لري او نه دی لېږدول شوی.",
+	"mr":     "HolyArrs ने /config मध्ये पाहिले पण तिथे मास्टर की सापडली नाही. /config शी जोडलेल्या फोल्डरमध्ये अजूनही HolyArrs च्या फाइल्स आहेत आणि तो हलवलेला नाही हे तपासा.",
+	"gu":     "HolyArrs એ /config માં જોયું પણ ત્યાં માસ્ટર કી મળી નહીં. /config સાથે જોડાયેલા ફોલ્ડરમાં હજી પણ HolyArrs ની ફાઇલો છે અને તે ખસેડાયું નથી તે તપાસો.",
+	"kn":     "HolyArrs /config ನಲ್ಲಿ ಹುಡುಕಿತು ಆದರೆ ಅಲ್ಲಿ ಮಾಸ್ಟರ್ ಕೀ ಸಿಗಲಿಲ್ಲ. /config ಗೆ ಜೋಡಿಸಿದ ಫೋಲ್ಡರ್‌ನಲ್ಲಿ ಇನ್ನೂ HolyArrs ಫೈಲ್‌ಗಳಿವೆ ಮತ್ತು ಅದನ್ನು ಸರಿಸಲಾಗಿಲ್ಲ ಎಂದು ಪರಿಶೀಲಿಸಿ.",
+	"pa":     "HolyArrs ਨੇ /config ਵਿੱਚ ਦੇਖਿਆ ਪਰ ਉੱਥੇ ਕੋਈ ਮਾਸਟਰ ਕੁੰਜੀ ਨਹੀਂ ਮਿਲੀ। ਜਾਂਚ ਕਰੋ ਕਿ /config ਨਾਲ ਜੋੜਿਆ ਫੋਲਡਰ ਅਜੇ ਵੀ HolyArrs ਦੀਆਂ ਫਾਈਲਾਂ ਰੱਖਦਾ ਹੈ ਅਤੇ ਹਿਲਾਇਆ ਨਹੀਂ ਗਿਆ।",
+	"ne":     "HolyArrs ले /config मा हेर्‍यो तर त्यहाँ कुनै मास्टर कुञ्जी भेटिएन। /config सँग जोडिएको फोल्डरमा अझै HolyArrs का फाइलहरू छन् र त्यो सारिएको छैन भनी जाँच गर्नुहोस्।",
+	"si":     "HolyArrs /config තුළ සෙව්වා, නමුත් එහි ප්‍රධාන යතුරක් හමු නොවීය. /config වෙත සම්බන්ධ කළ ෆෝල්ඩරයේ තවමත් HolyArrs ගොනු ඇති බවත් එය ගෙන නොගිය බවත් පරීක්ෂා කරන්න.",
+	"my":     "HolyArrs သည် /config ထဲတွင် ရှာဖွေခဲ့သော်လည်း master key မတွေ့ပါ။ /config နှင့် ချိတ်ထားသော ဖိုင်တွဲတွင် HolyArrs ၏ ဖိုင်များ ရှိနေဆဲဖြစ်ပြီး ရွှေ့မထားကြောင်း စစ်ဆေးပါ။",
+	"km":     "HolyArrs បានរកមើលក្នុង /config ប៉ុន្តែមិនឃើញសោមេនៅទីនោះទេ។ សូមពិនិត្យថាថតដែលភ្ជាប់ទៅ /config នៅតែមានឯកសាររបស់ HolyArrs ហើយមិនត្រូវបានផ្លាស់ទីទេ។",
+	"am":     "HolyArrs በ /config ውስጥ ፈልጎ ዋና ቁልፍ አላገኘም። ከ /config ጋር የተገናኘው አቃፊ አሁንም የ HolyArrs ፋይሎችን እንደያዘ እና እንዳልተዛወረ ያረጋግጡ።",
+	"sw":     "HolyArrs ilitafuta katika /config na haikupata ufunguo mkuu hapo. Hakikisha kwamba folda iliyounganishwa na /config bado ina faili za HolyArrs na haijahamishwa.",
+	"zu":     "I-HolyArrs ibheke ku-/config kodwa ayitholanga ukhiye omkhulu lapho. Hlola ukuthi ifolda exhunywe ku-/config isenawo amafayela e-HolyArrs futhi ayisuswanga.",
+	"af":     "HolyArrs het in /config gekyk en geen hoofsleutel daar gevind nie. Maak seker dat die vouer wat aan /config gekoppel is steeds HolyArrs se lêers bevat en nie geskuif is nie.",
+	"uz":     "HolyArrs /config ichidan qidirdi, lekin u yerda asosiy kalit topilmadi. /config ga ulangan jildda HolyArrs fayllari hali ham borligini va u koʻchirilmaganini tekshiring.",
+	"kk":     "HolyArrs /config қалтасынан басты кілтті таппады. /config-қа қосылған қалта әлі де HolyArrs файлдарын сақтайтынын және жылжытылмағанын тексеріңіз.",
+	"az":     "HolyArrs /config qovluğunda baxdı və orada əsas açar tapmadı. /config ilə bağlanan qovluğun hələ də HolyArrs fayllarını saxladığını və köçürülmədiyini yoxlayın.",
+	"ka":     "HolyArrs-მა /config-ში მთავარი გასაღები ვერ იპოვა. შეამოწმეთ, რომ /config-ზე მიბმული საქაღალდე ისევ ინახავს HolyArrs-ის ფაილებს და არ არის გადატანილი.",
+	"hy":     "HolyArrs-ը /config-ում գլխավոր բանալի չգտավ։ Ստուգեք, որ /config-ին կապված թղթապանակը դեռ պահում է HolyArrs-ի ֆայլերը և տեղափոխված չէ։",
+	"mn":     "HolyArrs /config дотроос үндсэн түлхүүр олсонгүй. /config-д холбосон хавтас HolyArrs-ийн файлуудыг хадгалсаар байгаа бөгөөд зөөгдөөгүй эсэхийг шалгана уу.",
+	"sq":     "HolyArrs kërkoi në /config dhe nuk gjeti asnjë çelës kryesor atje. Kontrolloni që dosja e lidhur me /config ende mban skedarët e HolyArrs dhe nuk është zhvendosur.",
+	"mk":     "HolyArrs провери во /config и таму не најде главен клуч. Проверете дали папката поврзана со /config сè уште ги содржи датотеките на HolyArrs и дали не е преместена.",
+	"gl":     "HolyArrs mirou en /config e non atopou ningunha chave mestra alí. Comproba que o cartafol asociado a /config aínda garda os ficheiros de HolyArrs e que non se moveu.",
+	"cy":     "Edrychodd HolyArrs yn /config ac ni ddaeth o hyd i brif allwedd yno. Gwiriwch fod y ffolder sydd wedi'i fapio i /config yn dal i gynnwys ffeiliau HolyArrs ac nad yw wedi'i symud.",
+	"fr-ca":  "HolyArrs a cherché dans /config et n’y a trouvé aucune clé principale. Vérifiez que le dossier associé à /config contient toujours les fichiers de HolyArrs et qu’il n’a pas été déplacé.",
 }
 
 // rightToLeft are the app languages written right to left.
-var rightToLeft = map[string]bool{"ar": true, "fa": true, "he": true}
+var rightToLeft = map[string]bool{"ar": true, "fa": true, "he": true, "ur": true, "ps": true}
 
 // keyLine is the /config line for an app language, English when there is
 // none. The page is plain text, which browsers lay out left to right, so a
