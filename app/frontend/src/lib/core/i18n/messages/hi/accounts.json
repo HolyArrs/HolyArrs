@@ -488,6 +488,8 @@
 	"accounts.theme.themesDesc": "HolyArrs आपको कैसा दिखे। आपकी पसंद हर डिवाइस पर साथ रहती है।",
 	"accounts.theme.builtIn": "बिल्ट-इन",
 	"accounts.theme.mine": "मेरी थीम",
+	"accounts.theme.fromPlugins": "प्लगइन से",
+	"accounts.theme.byPlugin": "{name} से",
 	"accounts.theme.mineEmpty": "आपकी बनाई या इंपोर्ट की गई थीम यहाँ दिखती हैं।",
 	"accounts.theme.inUse": "इस्तेमाल में",
 	"accounts.theme.lightDark": "लाइट और डार्क",

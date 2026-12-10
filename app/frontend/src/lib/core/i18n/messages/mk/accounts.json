@@ -488,6 +488,8 @@
 	"accounts.theme.themesDesc": "Како изгледа HolyArrs за вас. Вашиот избор ве следи на секој уред.",
 	"accounts.theme.builtIn": "Вградени",
 	"accounts.theme.mine": "Мои теми",
+	"accounts.theme.fromPlugins": "Од приклучоци",
+	"accounts.theme.byPlugin": "Од {name}",
 	"accounts.theme.mineEmpty": "Темите што ќе ги направите или увезете се прикажуваат тука.",
 	"accounts.theme.inUse": "Во употреба",
 	"accounts.theme.lightDark": "Светла и темна",

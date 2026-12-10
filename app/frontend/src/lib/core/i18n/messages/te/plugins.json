@@ -15,6 +15,7 @@
 	"plugins.pageEnded": "ఈ పేజీ మూసివేయబడింది. యాడ్-ఆన్‌ల నుండి మళ్ళీ తెరవండి.",
 	"plugins.title": "యాడ్-ఆన్‌లు",
 	"plugins.tabPlugins": "ప్లగిన్‌లు",
+	"plugins.themesSkipped": "ఈ ప్లగిన్‌లోని కొన్ని థీమ్‌లు దాటవేయబడ్డాయి:",
 	"plugins.stateNotInstalled": "ఇన్‌స్టాల్ కాలేదు",
 	"plugins.stateRunning": "నడుస్తోంది",
 	"plugins.stateStopped": "ఆగిపోయింది",

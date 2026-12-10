@@ -15,6 +15,7 @@
 	"plugins.pageEnded": "ይህ ገጽ ተዘግቷል። ከተጨማሪዎች እንደገና ይክፈቱት።",
 	"plugins.title": "ተጨማሪዎች",
 	"plugins.tabPlugins": "ተሰኪዎች",
+	"plugins.themesSkipped": "ከዚህ ተሰኪ ገጽታዎች አንዳንዶቹ ተዘለዋል፦",
 	"plugins.stateNotInstalled": "አልተጫነም",
 	"plugins.stateRunning": "እየሠራ ነው",
 	"plugins.stateStopped": "ቆሟል",

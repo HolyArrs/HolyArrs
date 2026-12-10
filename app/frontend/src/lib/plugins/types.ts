@@ -65,6 +65,8 @@ export interface Plugin {
 	install_step?: 'downloading' | 'checking' | 'starting';
 	/** Why the last install failed, until the next try. */
 	install_error?: string;
+	/** Theme files of the installed version that were skipped, and why (plain server words). */
+	theme_warnings?: string[];
 	/** What the installed version may reach, when a newer version is listed. */
 	installed_access?: PluginAccess;
 	/** The app version the listed version needs, when newer than this app. */

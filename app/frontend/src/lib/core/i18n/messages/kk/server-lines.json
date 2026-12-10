@@ -2564,5 +2564,10 @@
 	"server.accounts.custom-css-can-t-contain-style": "Өзіңіздің CSS ішінде </style> болмауы керек.",
 	"server.accounts.no-such-theme": "мұндай тақырып жоқ",
 	"server.accounts.this-is-not-a-theme-file": "Бұл HolyArrs оқи алатын тақырып файлы емес ({error}).",
-	"server.accounts.you-can-keep-up-to-themes": "{ownthemesmax} тақырыпқа дейін сақтай аласыз. Басқасын қосу үшін біреуін жойыңыз."
+	"server.accounts.you-can-keep-up-to-themes": "{ownthemesmax} тақырыпқа дейін сақтай аласыз. Басқасын қосу үшін біреуін жойыңыз.",
+	"server.plugins.only-the-first-theme-files-are": "Тек алғашқы {maxthemes} тақырып файлы пайдаланылады; {list} тізімделген еді.",
+	"server.plugins.skipped-theme-it-could-not-be": "{rel} тақырыбы өткізіп жіберілді: оны оқу мүмкін болмады.",
+	"server.plugins.skipped-theme-it-is-not-a": "{rel} тақырыбы өткізіп жіберілді: бұл жарамды тақырып файлы емес ({err}).",
+	"server.plugins.skipped-theme-its-id-is-already": "{rel} тақырыбы өткізіп жіберілді: оның {id} идентификаторы бос емес.",
+	"server.plugins.theme-files-were-not-all-read": "Тақырып файлдарының бәрі уақытында оқылмады; қайталау үшін қайта орнатыңыз."
 }

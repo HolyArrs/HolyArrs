@@ -2564,5 +2564,10 @@
 	"server.accounts.custom-css-can-t-contain-style": "CSS מותאם אישית לא יכול להכיל </style>.",
 	"server.accounts.no-such-theme": "אין ערכת נושא כזו",
 	"server.accounts.this-is-not-a-theme-file": "זה לא קובץ ערכת נושא ש־HolyArrs יכול לקרוא ({error}).",
-	"server.accounts.you-can-keep-up-to-themes": "אפשר לשמור עד {ownthemesmax} ערכות נושא. מחקו אחת כדי להוסיף אחרת."
+	"server.accounts.you-can-keep-up-to-themes": "אפשר לשמור עד {ownthemesmax} ערכות נושא. מחקו אחת כדי להוסיף אחרת.",
+	"server.plugins.only-the-first-theme-files-are": "רק {maxthemes} קובצי ערכות העיצוב הראשונים בשימוש; נרשמו {list}.",
+	"server.plugins.skipped-theme-it-could-not-be": "ערכת העיצוב {rel} דולגה: לא ניתן היה לקרוא אותה.",
+	"server.plugins.skipped-theme-it-is-not-a": "ערכת העיצוב {rel} דולגה: זה לא קובץ ערכת עיצוב תקין ({err}).",
+	"server.plugins.skipped-theme-its-id-is-already": "ערכת העיצוב {rel} דולגה: המזהה {id} כבר תפוס.",
+	"server.plugins.theme-files-were-not-all-read": "לא כל קובצי ערכות העיצוב נקראו בזמן; התקינו שוב."
 }

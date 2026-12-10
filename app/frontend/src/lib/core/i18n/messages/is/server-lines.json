@@ -2564,5 +2564,10 @@
 	"server.accounts.custom-css-can-t-contain-style": "Eigið CSS má ekki innihalda </style>.",
 	"server.accounts.no-such-theme": "þetta þema er ekki til",
 	"server.accounts.this-is-not-a-theme-file": "Þetta er ekki þemaskrá sem HolyArrs getur lesið ({error}).",
-	"server.accounts.you-can-keep-up-to-themes": "Þú getur haft allt að {ownthemesmax} þemu. Eyddu einu til að bæta öðru við."
+	"server.accounts.you-can-keep-up-to-themes": "Þú getur haft allt að {ownthemesmax} þemu. Eyddu einu til að bæta öðru við.",
+	"server.plugins.only-the-first-theme-files-are": "Aðeins fyrstu {maxthemes} þemaskrárnar eru notaðar; {list} voru skráðar.",
+	"server.plugins.skipped-theme-it-could-not-be": "Þema {rel} sleppt: ekki tókst að lesa það.",
+	"server.plugins.skipped-theme-it-is-not-a": "Þema {rel} sleppt: þetta er ekki gild þemaskrá ({err}).",
+	"server.plugins.skipped-theme-its-id-is-already": "Þema {rel} sleppt: auðkennið {id} er þegar í notkun.",
+	"server.plugins.theme-files-were-not-all-read": "Ekki tókst að lesa allar þemaskrár í tíma; settu upp aftur."
 }

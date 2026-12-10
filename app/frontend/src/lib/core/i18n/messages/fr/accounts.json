@@ -488,6 +488,8 @@
 	"accounts.theme.themesDesc": "L'apparence de HolyArrs pour vous. Votre choix vous suit sur tous vos appareils.",
 	"accounts.theme.builtIn": "Inclus",
 	"accounts.theme.mine": "Mes thèmes",
+	"accounts.theme.fromPlugins": "Des plugins",
+	"accounts.theme.byPlugin": "De {name}",
 	"accounts.theme.mineEmpty": "Les thèmes que vous créez ou importez apparaissent ici.",
 	"accounts.theme.inUse": "Utilisé",
 	"accounts.theme.lightDark": "Clair et sombre",

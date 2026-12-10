@@ -488,6 +488,8 @@
 	"accounts.theme.themesDesc": "HolyArrs siz uchun qanday ko'rinishi. Tanlovingiz barcha qurilmalaringizda saqlanadi.",
 	"accounts.theme.builtIn": "O'rnatilgan",
 	"accounts.theme.mine": "Mening mavzularim",
+	"accounts.theme.fromPlugins": "Plaginlardan",
+	"accounts.theme.byPlugin": "{name} dan",
 	"accounts.theme.mineEmpty": "Siz yaratgan yoki import qilgan mavzular shu yerda ko'rinadi.",
 	"accounts.theme.inUse": "Ishlatilmoqda",
 	"accounts.theme.lightDark": "Yorug' va qorong'i",

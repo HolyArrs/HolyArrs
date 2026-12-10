@@ -14,6 +14,7 @@
 	"plugins.pageEnded": "此页面已关闭。请从“扩展”中重新打开。",
 	"plugins.title": "扩展",
 	"plugins.tabPlugins": "插件",
+	"plugins.themesSkipped": "已跳过此插件的部分主题：",
 	"plugins.stateNotInstalled": "未安装",
 	"plugins.stateRunning": "运行中",
 	"plugins.stateStopped": "已停止",

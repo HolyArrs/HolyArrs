@@ -1648,6 +1648,7 @@ plex_watchlists
 plex_watchlists_everyone
 plugin
 plugin_file
+plugin_name
 plugins
 points
 policy_badge
@@ -2214,6 +2215,8 @@ text
 theaters
 theirs
 theme
+theme_warnings
+themes
 thetvdb
 thread_id
 through

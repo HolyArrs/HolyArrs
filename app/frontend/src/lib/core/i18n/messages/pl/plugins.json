@@ -14,6 +14,7 @@
 	"plugins.pageEnded": "Ta strona została zamknięta. Otwórz ją ponownie z Dodatków.",
 	"plugins.title": "Dodatki",
 	"plugins.tabPlugins": "Wtyczki",
+	"plugins.themesSkipped": "Pominięto niektóre motywy tej wtyczki:",
 	"plugins.stateNotInstalled": "Niezainstalowana",
 	"plugins.stateRunning": "Działa",
 	"plugins.stateStopped": "Zatrzymana",

@@ -2564,5 +2564,10 @@
 	"server.accounts.custom-css-can-t-contain-style": "ብጁ CSS </style> ሊይዝ አይችልም።",
 	"server.accounts.no-such-theme": "እንደዚህ ያለ ገጽታ የለም",
 	"server.accounts.this-is-not-a-theme-file": "ይህ HolyArrs ሊያነበው የሚችል የገጽታ ፋይል አይደለም ({error})።",
-	"server.accounts.you-can-keep-up-to-themes": "እስከ {ownthemesmax} ገጽታዎች ማቆየት ይችላሉ። ሌላ ለማከል አንዱን ይሰርዙ።"
+	"server.accounts.you-can-keep-up-to-themes": "እስከ {ownthemesmax} ገጽታዎች ማቆየት ይችላሉ። ሌላ ለማከል አንዱን ይሰርዙ።",
+	"server.plugins.only-the-first-theme-files-are": "የመጀመሪያዎቹ {maxthemes} የገጽታ ፋይሎች ብቻ ጥቅም ላይ ይውላሉ፤ {list} ተዘርዝረው ነበር።",
+	"server.plugins.skipped-theme-it-could-not-be": "ገጽታ {rel} ተዘሏል፦ ሊነበብ አልቻለም።",
+	"server.plugins.skipped-theme-it-is-not-a": "ገጽታ {rel} ተዘሏል፦ ትክክለኛ የገጽታ ፋይል አይደለም ({err})።",
+	"server.plugins.skipped-theme-its-id-is-already": "ገጽታ {rel} ተዘሏል፦ መለያው {id} አስቀድሞ ተይዟል።",
+	"server.plugins.theme-files-were-not-all-read": "ሁሉም የገጽታ ፋይሎች በጊዜ አልተነበቡም፤ እንደገና ለመሞከር ዳግም ይጫኑ።"
 }

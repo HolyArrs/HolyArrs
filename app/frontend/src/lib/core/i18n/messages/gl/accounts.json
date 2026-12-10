@@ -488,6 +488,8 @@
 	"accounts.theme.themesDesc": "Como se ve HolyArrs para ti. A túa escolla acompáñate en todos os dispositivos.",
 	"accounts.theme.builtIn": "Incluídos",
 	"accounts.theme.mine": "Os meus temas",
+	"accounts.theme.fromPlugins": "Dos complementos",
+	"accounts.theme.byPlugin": "De {name}",
 	"accounts.theme.mineEmpty": "Os temas que crees ou importes aparecen aquí.",
 	"accounts.theme.inUse": "En uso",
 	"accounts.theme.lightDark": "Claro e escuro",

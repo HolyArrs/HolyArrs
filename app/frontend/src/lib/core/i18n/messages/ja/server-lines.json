@@ -2564,5 +2564,10 @@
 	"server.accounts.custom-css-can-t-contain-style": "カスタム CSS に </style> は含められません。",
 	"server.accounts.no-such-theme": "そのテーマはありません",
 	"server.accounts.this-is-not-a-theme-file": "HolyArrs で読めるテーマファイルではありません ({error})。",
-	"server.accounts.you-can-keep-up-to-themes": "テーマは {ownthemesmax} 個まで保存できます。追加するには 1 つ削除してください。"
+	"server.accounts.you-can-keep-up-to-themes": "テーマは {ownthemesmax} 個まで保存できます。追加するには 1 つ削除してください。",
+	"server.plugins.only-the-first-theme-files-are": "使われるのは最初の {maxthemes} 個のテーマファイルだけです（{list} 個が指定されていました）。",
+	"server.plugins.skipped-theme-it-could-not-be": "テーマ {rel} をスキップしました: 読み込めませんでした。",
+	"server.plugins.skipped-theme-it-is-not-a": "テーマ {rel} をスキップしました: 有効なテーマファイルではありません（{err}）。",
+	"server.plugins.skipped-theme-its-id-is-already": "テーマ {rel} をスキップしました: ID {id} はすでに使われています。",
+	"server.plugins.theme-files-were-not-all-read": "すべてのテーマファイルを時間内に読み込めませんでした。もう一度インストールしてください。"
 }

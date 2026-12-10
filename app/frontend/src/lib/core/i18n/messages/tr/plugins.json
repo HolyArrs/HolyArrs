@@ -14,6 +14,7 @@
 	"plugins.pageEnded": "Bu sayfa kapandı. Eklentiler’den yeniden açın.",
 	"plugins.title": "Eklentiler",
 	"plugins.tabPlugins": "Pluginler",
+	"plugins.themesSkipped": "Bu pluginin bazı temaları atlandı:",
 	"plugins.stateNotInstalled": "Yüklü değil",
 	"plugins.stateRunning": "Çalışıyor",
 	"plugins.stateStopped": "Durduruldu",

@@ -488,6 +488,8 @@
 	"accounts.theme.themesDesc": "Miltä HolyArrs näyttää sinulle. Valintasi seuraa sinua kaikille laitteille.",
 	"accounts.theme.builtIn": "Valmiit",
 	"accounts.theme.mine": "Omat teemat",
+	"accounts.theme.fromPlugins": "Laajennuksista",
+	"accounts.theme.byPlugin": "Lähde: {name}",
 	"accounts.theme.mineEmpty": "Luomasi tai tuomasi teemat näkyvät tässä.",
 	"accounts.theme.inUse": "Käytössä",
 	"accounts.theme.lightDark": "Vaalea ja tumma",

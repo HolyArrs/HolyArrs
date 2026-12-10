@@ -488,6 +488,8 @@
 	"accounts.theme.themesDesc": "Πώς φαίνεται το HolyArrs για εσάς. Η επιλογή σας σας ακολουθεί σε κάθε συσκευή.",
 	"accounts.theme.builtIn": "Ενσωματωμένα",
 	"accounts.theme.mine": "Τα θέματά μου",
+	"accounts.theme.fromPlugins": "Από plugins",
+	"accounts.theme.byPlugin": "Από {name}",
 	"accounts.theme.mineEmpty": "Τα θέματα που φτιάχνετε ή εισάγετε εμφανίζονται εδώ.",
 	"accounts.theme.inUse": "Σε χρήση",
 	"accounts.theme.lightDark": "Φωτεινό και σκούρο",

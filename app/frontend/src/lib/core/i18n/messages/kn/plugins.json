@@ -15,6 +15,7 @@
 	"plugins.pageEnded": "ಈ ಪುಟ ಮುಚ್ಚಿದೆ. ಅದನ್ನು ಆಡ್-ಆನ್‌ಗಳಿಂದ ಮತ್ತೆ ತೆರೆಯಿರಿ.",
 	"plugins.title": "ಆಡ್-ಆನ್‌ಗಳು",
 	"plugins.tabPlugins": "ಪ್ಲಗಿನ್‌ಗಳು",
+	"plugins.themesSkipped": "ಈ ಪ್ಲಗಿನ್‌ನ ಕೆಲವು ಥೀಮ್‌ಗಳನ್ನು ಬಿಡಲಾಗಿದೆ:",
 	"plugins.stateNotInstalled": "ಸ್ಥಾಪಿಸಿಲ್ಲ",
 	"plugins.stateRunning": "ಚಾಲನೆಯಲ್ಲಿದೆ",
 	"plugins.stateStopped": "ನಿಂತಿದೆ",

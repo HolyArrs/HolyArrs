@@ -2564,5 +2564,10 @@
 	"server.accounts.custom-css-can-t-contain-style": "కస్టమ్ CSSలో </style> ఉండకూడదు.",
 	"server.accounts.no-such-theme": "అలాంటి థీమ్ లేదు",
 	"server.accounts.this-is-not-a-theme-file": "ఇది HolyArrs చదవగలిగే థీమ్ ఫైల్ కాదు ({error}).",
-	"server.accounts.you-can-keep-up-to-themes": "మీరు {ownthemesmax} థీమ్‌ల వరకు ఉంచుకోవచ్చు. మరొకటి జోడించడానికి ఒకటి తొలగించండి."
+	"server.accounts.you-can-keep-up-to-themes": "మీరు {ownthemesmax} థీమ్‌ల వరకు ఉంచుకోవచ్చు. మరొకటి జోడించడానికి ఒకటి తొలగించండి.",
+	"server.plugins.only-the-first-theme-files-are": "మొదటి {maxthemes} థీమ్ ఫైల్‌లు మాత్రమే వాడబడతాయి; {list} ఇవ్వబడ్డాయి.",
+	"server.plugins.skipped-theme-it-could-not-be": "థీమ్ {rel} దాటవేయబడింది: చదవలేకపోయాం.",
+	"server.plugins.skipped-theme-it-is-not-a": "థీమ్ {rel} దాటవేయబడింది: ఇది సరైన థీమ్ ఫైల్ కాదు ({err}).",
+	"server.plugins.skipped-theme-its-id-is-already": "థీమ్ {rel} దాటవేయబడింది: దీని ఐడీ {id} ఇప్పటికే వాడుకలో ఉంది.",
+	"server.plugins.theme-files-were-not-all-read": "అన్ని థీమ్ ఫైల్‌లు సమయానికి చదవబడలేదు; మళ్ళీ ఇన్‌స్టాల్ చేయండి."
 }

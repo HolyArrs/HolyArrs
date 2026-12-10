@@ -488,6 +488,8 @@
 	"accounts.theme.themesDesc": "So sieht HolyArrs für dich aus. Deine Wahl folgt dir auf jedes Gerät.",
 	"accounts.theme.builtIn": "Mitgeliefert",
 	"accounts.theme.mine": "Meine Designs",
+	"accounts.theme.fromPlugins": "Aus Plugins",
+	"accounts.theme.byPlugin": "Aus {name}",
 	"accounts.theme.mineEmpty": "Designs, die du erstellst oder importierst, erscheinen hier.",
 	"accounts.theme.inUse": "Aktiv",
 	"accounts.theme.lightDark": "Hell und dunkel",

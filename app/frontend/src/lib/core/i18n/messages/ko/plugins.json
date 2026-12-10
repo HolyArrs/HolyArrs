@@ -14,6 +14,7 @@
 	"plugins.pageEnded": "이 페이지가 닫혔습니다. 애드온에서 다시 여세요.",
 	"plugins.title": "애드온",
 	"plugins.tabPlugins": "플러그인",
+	"plugins.themesSkipped": "이 플러그인의 일부 테마를 건너뛰었습니다:",
 	"plugins.stateNotInstalled": "설치 안 됨",
 	"plugins.stateRunning": "실행 중",
 	"plugins.stateStopped": "중지됨",

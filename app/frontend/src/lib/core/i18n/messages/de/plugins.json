@@ -14,6 +14,7 @@
 	"plugins.pageEnded": "Diese Seite wurde geschlossen. Öffne sie erneut unter Add-ons.",
 	"plugins.title": "Add-ons",
 	"plugins.tabPlugins": "Plugins",
+	"plugins.themesSkipped": "Einige Themes dieses Plugins wurden übersprungen:",
 	"plugins.stateNotInstalled": "Nicht installiert",
 	"plugins.stateRunning": "Läuft",
 	"plugins.stateStopped": "Gestoppt",

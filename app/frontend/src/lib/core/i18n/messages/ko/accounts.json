@@ -488,6 +488,8 @@
 	"accounts.theme.themesDesc": "나에게 보이는 HolyArrs의 모습. 선택은 모든 기기에서 따라옵니다.",
 	"accounts.theme.builtIn": "기본 제공",
 	"accounts.theme.mine": "내 테마",
+	"accounts.theme.fromPlugins": "플러그인에서",
+	"accounts.theme.byPlugin": "{name}에서",
 	"accounts.theme.mineEmpty": "직접 만들거나 가져온 테마가 여기에 표시됩니다.",
 	"accounts.theme.inUse": "사용 중",
 	"accounts.theme.lightDark": "라이트와 다크",

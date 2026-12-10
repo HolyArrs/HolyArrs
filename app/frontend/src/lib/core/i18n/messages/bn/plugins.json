@@ -14,6 +14,7 @@
 	"plugins.pageEnded": "এই পাতাটি বন্ধ হয়ে গেছে। অ্যাড-অন থেকে আবার খুলুন।",
 	"plugins.title": "অ্যাড-অন",
 	"plugins.tabPlugins": "প্লাগইন",
+	"plugins.themesSkipped": "এই প্লাগইনের কিছু থিম বাদ দেওয়া হয়েছে:",
 	"plugins.stateNotInstalled": "ইনস্টল করা নেই",
 	"plugins.stateRunning": "চলছে",
 	"plugins.stateStopped": "থামানো",

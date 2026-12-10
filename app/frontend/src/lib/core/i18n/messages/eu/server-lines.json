@@ -2564,5 +2564,10 @@
 	"server.accounts.custom-css-can-t-contain-style": "CSS pertsonalizatuak ezin du </style> eduki.",
 	"server.accounts.no-such-theme": "gai hori ez dago",
 	"server.accounts.this-is-not-a-theme-file": "Hau ez da HolyArrs-ek irakur dezakeen gai-fitxategi bat ({error}).",
-	"server.accounts.you-can-keep-up-to-themes": "Gehienez {ownthemesmax} gai gorde ditzakezu. Ezabatu bat beste bat gehitzeko."
+	"server.accounts.you-can-keep-up-to-themes": "Gehienez {ownthemesmax} gai gorde ditzakezu. Ezabatu bat beste bat gehitzeko.",
+	"server.plugins.only-the-first-theme-files-are": "Lehen {maxthemes} gai-fitxategiak bakarrik erabiltzen dira; {list} zerrendatu dira.",
+	"server.plugins.skipped-theme-it-could-not-be": "{rel} gaia saltatu da: ezin izan da irakurri.",
+	"server.plugins.skipped-theme-it-is-not-a": "{rel} gaia saltatu da: ez da gai-fitxategi baliozkoa ({err}).",
+	"server.plugins.skipped-theme-its-id-is-already": "{rel} gaia saltatu da: {id} IDa hartuta dago.",
+	"server.plugins.theme-files-were-not-all-read": "Gai-fitxategi guztiak ez dira garaiz irakurri; instalatu berriro."
 }

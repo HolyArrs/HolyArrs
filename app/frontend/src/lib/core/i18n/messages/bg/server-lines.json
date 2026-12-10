@@ -2564,5 +2564,10 @@
 	"server.accounts.custom-css-can-t-contain-style": "Собственият CSS не може да съдържа </style>.",
 	"server.accounts.no-such-theme": "няма такава тема",
 	"server.accounts.this-is-not-a-theme-file": "Това не е файл с тема, който HolyArrs може да прочете ({error}).",
-	"server.accounts.you-can-keep-up-to-themes": "Може да пазите до {ownthemesmax} теми. Изтрийте една, за да добавите друга."
+	"server.accounts.you-can-keep-up-to-themes": "Може да пазите до {ownthemesmax} теми. Изтрийте една, за да добавите друга.",
+	"server.plugins.only-the-first-theme-files-are": "Използват се само първите {maxthemes} файла с теми; посочени са {list}.",
+	"server.plugins.skipped-theme-it-could-not-be": "Темата {rel} е пропусната: не можа да се прочете.",
+	"server.plugins.skipped-theme-it-is-not-a": "Темата {rel} е пропусната: не е валиден файл с тема ({err}).",
+	"server.plugins.skipped-theme-its-id-is-already": "Темата {rel} е пропусната: идентификаторът {id} вече е зает.",
+	"server.plugins.theme-files-were-not-all-read": "Не всички файлове с теми бяха прочетени навреме; инсталирайте отново."
 }

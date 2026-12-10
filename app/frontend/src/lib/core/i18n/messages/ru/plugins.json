@@ -14,6 +14,7 @@
 	"plugins.pageEnded": "Страница закрылась. Откройте её снова в разделе «Дополнения».",
 	"plugins.title": "Дополнения",
 	"plugins.tabPlugins": "Плагины",
+	"plugins.themesSkipped": "Некоторые темы этого плагина пропущены:",
 	"plugins.stateNotInstalled": "Не установлен",
 	"plugins.stateRunning": "Работает",
 	"plugins.stateStopped": "Остановлен",

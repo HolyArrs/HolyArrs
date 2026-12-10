@@ -2564,5 +2564,10 @@
 	"server.accounts.custom-css-can-t-contain-style": "কাস্টম CSS-এ </style> থাকতে পারে না।",
 	"server.accounts.no-such-theme": "এমন কোনো থিম নেই",
 	"server.accounts.this-is-not-a-theme-file": "এটা এমন থিম ফাইল নয় যা HolyArrs পড়তে পারে ({error})।",
-	"server.accounts.you-can-keep-up-to-themes": "আপনি সর্বোচ্চ {ownthemesmax}টি থিম রাখতে পারেন। নতুন যোগ করতে একটি মুছুন।"
+	"server.accounts.you-can-keep-up-to-themes": "আপনি সর্বোচ্চ {ownthemesmax}টি থিম রাখতে পারেন। নতুন যোগ করতে একটি মুছুন।",
+	"server.plugins.only-the-first-theme-files-are": "শুধু প্রথম {maxthemes}টি থিম ফাইল ব্যবহার হয়; {list}টি দেওয়া ছিল।",
+	"server.plugins.skipped-theme-it-could-not-be": "থিম {rel} বাদ দেওয়া হয়েছে: এটি পড়া যায়নি।",
+	"server.plugins.skipped-theme-it-is-not-a": "থিম {rel} বাদ দেওয়া হয়েছে: এটি বৈধ থিম ফাইল নয় ({err})।",
+	"server.plugins.skipped-theme-its-id-is-already": "থিম {rel} বাদ দেওয়া হয়েছে: এর আইডি {id} আগেই নেওয়া।",
+	"server.plugins.theme-files-were-not-all-read": "সময়ের মধ্যে সব থিম ফাইল পড়া যায়নি; আবার ইনস্টল করুন।"
 }

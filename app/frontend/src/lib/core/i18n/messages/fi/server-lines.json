@@ -2564,5 +2564,10 @@
 	"server.accounts.custom-css-can-t-contain-style": "Oma CSS ei saa sisältää merkkijonoa </style>.",
 	"server.accounts.no-such-theme": "teemaa ei ole",
 	"server.accounts.this-is-not-a-theme-file": "Tämä ei ole teematiedosto, jonka HolyArrs pystyy lukemaan ({error}).",
-	"server.accounts.you-can-keep-up-to-themes": "Voit pitää enintään {ownthemesmax} teemaa. Poista yksi lisätäksesi uuden."
+	"server.accounts.you-can-keep-up-to-themes": "Voit pitää enintään {ownthemesmax} teemaa. Poista yksi lisätäksesi uuden.",
+	"server.plugins.only-the-first-theme-files-are": "Vain ensimmäiset {maxthemes} teematiedostoa käytetään; lueteltu {list}.",
+	"server.plugins.skipped-theme-it-could-not-be": "Teema {rel} ohitettiin: sitä ei voitu lukea.",
+	"server.plugins.skipped-theme-it-is-not-a": "Teema {rel} ohitettiin: se ei ole kelvollinen teematiedosto ({err}).",
+	"server.plugins.skipped-theme-its-id-is-already": "Teema {rel} ohitettiin: sen tunnus {id} on jo käytössä.",
+	"server.plugins.theme-files-were-not-all-read": "Kaikkia teematiedostoja ei luettu ajoissa; asenna uudelleen."
 }

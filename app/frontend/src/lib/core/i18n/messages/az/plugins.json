@@ -15,6 +15,7 @@
 	"plugins.pageEnded": "Bu səhifə bağlandı. Onu Əlavələr bölməsindən yenidən açın.",
 	"plugins.title": "Əlavələr",
 	"plugins.tabPlugins": "Plaginlər",
+	"plugins.themesSkipped": "Bu plaginin bəzi mövzuları ötürüldü:",
 	"plugins.stateNotInstalled": "Quraşdırılmayıb",
 	"plugins.stateRunning": "İşləyir",
 	"plugins.stateStopped": "Dayanıb",

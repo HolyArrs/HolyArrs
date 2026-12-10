@@ -14,6 +14,7 @@
 	"plugins.pageEnded": "Trang này đã đóng. Hãy mở lại từ Tiện ích.",
 	"plugins.title": "Tiện ích",
 	"plugins.tabPlugins": "Plugin",
+	"plugins.themesSkipped": "Đã bỏ qua một số chủ đề của plugin này:",
 	"plugins.stateNotInstalled": "Chưa cài đặt",
 	"plugins.stateRunning": "Đang chạy",
 	"plugins.stateStopped": "Đã dừng",

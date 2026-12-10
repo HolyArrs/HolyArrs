@@ -488,6 +488,8 @@
 	"accounts.theme.themesDesc": "HolyArrs ඔබට පෙනෙන ආකාරය. ඔබේ තේරීම ඔබේ සෑම උපාංගයකටම යයි.",
 	"accounts.theme.builtIn": "ඇතුළත් කර ඇති",
 	"accounts.theme.mine": "මගේ තේමා",
+	"accounts.theme.fromPlugins": "ප්ලගින වලින්",
+	"accounts.theme.byPlugin": "{name} වෙතින්",
 	"accounts.theme.mineEmpty": "ඔබ සාදන හෝ ආයාත කරන තේමා මෙහි පෙන්වයි.",
 	"accounts.theme.inUse": "භාවිතයේ",
 	"accounts.theme.lightDark": "ආලෝකමත් සහ අඳුරු",

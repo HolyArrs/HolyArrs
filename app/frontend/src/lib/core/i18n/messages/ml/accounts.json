@@ -488,6 +488,8 @@
 	"accounts.theme.themesDesc": "HolyArrs നിങ്ങൾക്ക് എങ്ങനെ കാണപ്പെടുന്നു. നിങ്ങളുടെ തിരഞ്ഞെടുപ്പ് എല്ലാ ഉപകരണങ്ങളിലും കൂടെ വരും.",
 	"accounts.theme.builtIn": "ബിൽറ്റ്-ഇൻ",
 	"accounts.theme.mine": "എന്റെ തീമുകൾ",
+	"accounts.theme.fromPlugins": "പ്ലഗിനുകളിൽ നിന്ന്",
+	"accounts.theme.byPlugin": "{name}-ൽ നിന്ന്",
 	"accounts.theme.mineEmpty": "നിങ്ങൾ ഉണ്ടാക്കുന്നതോ ഇംപോർട്ട് ചെയ്യുന്നതോ ആയ തീമുകൾ ഇവിടെ കാണാം.",
 	"accounts.theme.inUse": "ഉപയോഗത്തിൽ",
 	"accounts.theme.lightDark": "ലൈറ്റും ഡാർക്കും",

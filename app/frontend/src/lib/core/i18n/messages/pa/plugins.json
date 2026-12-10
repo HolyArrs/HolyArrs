@@ -15,6 +15,7 @@
 	"plugins.pageEnded": "ਇਹ ਪੰਨਾ ਬੰਦ ਹੋ ਗਿਆ ਹੈ। ਇਸਨੂੰ ਐਡ-ਆਨ ਤੋਂ ਦੁਬਾਰਾ ਖੋਲ੍ਹੋ।",
 	"plugins.title": "ਐਡ-ਆਨ",
 	"plugins.tabPlugins": "ਪਲੱਗਇਨ",
+	"plugins.themesSkipped": "ਇਸ ਪਲੱਗਇਨ ਦੀਆਂ ਕੁਝ ਥੀਮਾਂ ਛੱਡ ਦਿੱਤੀਆਂ ਗਈਆਂ:",
 	"plugins.stateNotInstalled": "ਇੰਸਟਾਲ ਨਹੀਂ",
 	"plugins.stateRunning": "ਚੱਲ ਰਿਹਾ ਹੈ",
 	"plugins.stateStopped": "ਰੁਕਿਆ ਹੋਇਆ",

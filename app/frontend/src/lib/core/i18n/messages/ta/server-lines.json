@@ -2564,5 +2564,10 @@
 	"server.accounts.custom-css-can-t-contain-style": "தனிப்பயன் CSS-ல் </style> இருக்கக்கூடாது.",
 	"server.accounts.no-such-theme": "அப்படி ஒரு தீம் இல்லை",
 	"server.accounts.this-is-not-a-theme-file": "இது HolyArrs படிக்கக்கூடிய தீம் கோப்பு அல்ல ({error}).",
-	"server.accounts.you-can-keep-up-to-themes": "{ownthemesmax} தீம்கள் வரை வைத்திருக்கலாம். இன்னொன்றைச் சேர்க்க ஒன்றை நீக்கவும்."
+	"server.accounts.you-can-keep-up-to-themes": "{ownthemesmax} தீம்கள் வரை வைத்திருக்கலாம். இன்னொன்றைச் சேர்க்க ஒன்றை நீக்கவும்.",
+	"server.plugins.only-the-first-theme-files-are": "முதல் {maxthemes} தீம் கோப்புகள் மட்டுமே பயன்படும்; {list} பட்டியலிடப்பட்டன.",
+	"server.plugins.skipped-theme-it-could-not-be": "தீம் {rel} தவிர்க்கப்பட்டது: படிக்க முடியவில்லை.",
+	"server.plugins.skipped-theme-it-is-not-a": "தீம் {rel} தவிர்க்கப்பட்டது: இது சரியான தீம் கோப்பு அல்ல ({err}).",
+	"server.plugins.skipped-theme-its-id-is-already": "தீம் {rel} தவிர்க்கப்பட்டது: இதன் ஐடி {id} ஏற்கனவே பயன்பாட்டில் உள்ளது.",
+	"server.plugins.theme-files-were-not-all-read": "எல்லா தீம் கோப்புகளும் நேரத்தில் படிக்கப்படவில்லை; மீண்டும் நிறுவவும்."
 }

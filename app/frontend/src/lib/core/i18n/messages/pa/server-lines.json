@@ -2564,5 +2564,10 @@
 	"server.accounts.custom-css-can-t-contain-style": "ਆਪਣੀ CSS ਵਿੱਚ </style> ਨਹੀਂ ਹੋ ਸਕਦਾ।",
 	"server.accounts.no-such-theme": "ਅਜਿਹੀ ਕੋਈ ਥੀਮ ਨਹੀਂ",
 	"server.accounts.this-is-not-a-theme-file": "ਇਹ ਅਜਿਹੀ ਥੀਮ ਫ਼ਾਈਲ ਨਹੀਂ ਜੋ HolyArrs ਪੜ੍ਹ ਸਕੇ ({error})।",
-	"server.accounts.you-can-keep-up-to-themes": "ਤੁਸੀਂ ਵੱਧ ਤੋਂ ਵੱਧ {ownthemesmax} ਥੀਮਾਂ ਰੱਖ ਸਕਦੇ ਹੋ। ਹੋਰ ਜੋੜਨ ਲਈ ਇੱਕ ਮਿਟਾਓ।"
+	"server.accounts.you-can-keep-up-to-themes": "ਤੁਸੀਂ ਵੱਧ ਤੋਂ ਵੱਧ {ownthemesmax} ਥੀਮਾਂ ਰੱਖ ਸਕਦੇ ਹੋ। ਹੋਰ ਜੋੜਨ ਲਈ ਇੱਕ ਮਿਟਾਓ।",
+	"server.plugins.only-the-first-theme-files-are": "ਸਿਰਫ਼ ਪਹਿਲੀਆਂ {maxthemes} ਥੀਮ ਫ਼ਾਈਲਾਂ ਵਰਤੀਆਂ ਜਾਂਦੀਆਂ ਹਨ; {list} ਸੂਚੀ ਵਿੱਚ ਸਨ।",
+	"server.plugins.skipped-theme-it-could-not-be": "ਥੀਮ {rel} ਛੱਡੀ ਗਈ: ਇਸਨੂੰ ਪੜ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ।",
+	"server.plugins.skipped-theme-it-is-not-a": "ਥੀਮ {rel} ਛੱਡੀ ਗਈ: ਇਹ ਸਹੀ ਥੀਮ ਫ਼ਾਈਲ ਨਹੀਂ ਹੈ ({err})।",
+	"server.plugins.skipped-theme-its-id-is-already": "ਥੀਮ {rel} ਛੱਡੀ ਗਈ: ਇਸਦੀ id {id} ਪਹਿਲਾਂ ਹੀ ਵਰਤੀ ਜਾ ਰਹੀ ਹੈ।",
+	"server.plugins.theme-files-were-not-all-read": "ਸਾਰੀਆਂ ਥੀਮ ਫ਼ਾਈਲਾਂ ਸਮੇਂ ਸਿਰ ਨਹੀਂ ਪੜ੍ਹੀਆਂ ਗਈਆਂ; ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰਨ ਲਈ ਫਿਰ ਇੰਸਟਾਲ ਕਰੋ।"
 }

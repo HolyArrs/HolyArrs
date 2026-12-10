@@ -2564,5 +2564,10 @@
 	"server.accounts.custom-css-can-t-contain-style": "Egen CSS kan ikke inneholde </style>.",
 	"server.accounts.no-such-theme": "temaet finnes ikke",
 	"server.accounts.this-is-not-a-theme-file": "Dette er ikke en temafil HolyArrs kan lese ({error}).",
-	"server.accounts.you-can-keep-up-to-themes": "Du kan ha opptil {ownthemesmax} temaer. Slett ett for å legge til et nytt."
+	"server.accounts.you-can-keep-up-to-themes": "Du kan ha opptil {ownthemesmax} temaer. Slett ett for å legge til et nytt.",
+	"server.plugins.only-the-first-theme-files-are": "Bare de første {maxthemes} temafilene brukes; {list} var oppført.",
+	"server.plugins.skipped-theme-it-could-not-be": "Temaet {rel} ble hoppet over: det kunne ikke leses.",
+	"server.plugins.skipped-theme-it-is-not-a": "Temaet {rel} ble hoppet over: det er ikke en gyldig temafil ({err}).",
+	"server.plugins.skipped-theme-its-id-is-already": "Temaet {rel} ble hoppet over: id-en {id} er allerede tatt.",
+	"server.plugins.theme-files-were-not-all-read": "Ikke alle temafilene ble lest i tide; installer på nytt."
 }

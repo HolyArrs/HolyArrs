@@ -15,6 +15,7 @@
 	"plugins.pageEnded": "Orri hau itxi da. Ireki berriro Gehigarriak ataletik.",
 	"plugins.title": "Gehigarriak",
 	"plugins.tabPlugins": "Pluginak",
+	"plugins.themesSkipped": "Plugin honen gai batzuk saltatu dira:",
 	"plugins.stateNotInstalled": "Instalatu gabe",
 	"plugins.stateRunning": "Martxan",
 	"plugins.stateStopped": "Geldituta",

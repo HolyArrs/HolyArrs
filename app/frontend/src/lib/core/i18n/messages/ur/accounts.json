@@ -488,6 +488,8 @@
 	"accounts.theme.themesDesc": "HolyArrs آپ کو کیسا دکھائی دے۔ آپ کا انتخاب ہر ڈیوائس پر آپ کے ساتھ رہتا ہے۔",
 	"accounts.theme.builtIn": "پہلے سے موجود",
 	"accounts.theme.mine": "میری تھیمز",
+	"accounts.theme.fromPlugins": "پلگ اِنز سے",
+	"accounts.theme.byPlugin": "{name} سے",
 	"accounts.theme.mineEmpty": "جو تھیمز آپ بنائیں یا امپورٹ کریں وہ یہاں دکھائی دیں گی۔",
 	"accounts.theme.inUse": "زیرِ استعمال",
 	"accounts.theme.lightDark": "روشن اور گہرا",

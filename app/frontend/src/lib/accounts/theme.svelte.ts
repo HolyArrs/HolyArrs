@@ -12,6 +12,8 @@ export type ThemeChoice = Theme | 'system';
 export interface ThemePick {
 	id: string;
 	mine?: number;
+	/** The plugin that brings the theme, for a plugin's theme. */
+	plugin?: string;
 	mode: ThemeChoice;
 	accent: string;
 	colourBlind: boolean;
@@ -21,6 +23,7 @@ export interface ThemePick {
 export interface StoredTheme extends Painted {
 	id: string;
 	mine?: number;
+	plugin?: string;
 	mode: ThemeChoice;
 	accent?: string;
 	colourBlind?: boolean;
@@ -37,9 +40,16 @@ export interface OwnTheme {
 	theme: ThemeFile;
 }
 
+/** A theme an installed plugin brings (read-only), as /my/themes lists it. */
+export interface PluginTheme {
+	plugin: string;
+	plugin_name: string;
+	theme: ThemeFile;
+}
+
 /** The account's answer from GET /my/theme. */
 interface MyThemeView {
-	pick: { id: string; mine?: number; mode: ThemeChoice; accent: string; colour_blind: boolean };
+	pick: { id: string; mine?: number; plugin?: string; mode: ThemeChoice; accent: string; colour_blind: boolean };
 	default: MyThemeView['pick'];
 	saved: boolean;
 	theme?: unknown;
@@ -56,6 +66,7 @@ export const theme = $state<{
 	choice: ThemeChoice;
 	id: string;
 	mine: number;
+	plugin: string;
 	accent: string;
 	colourBlind: boolean;
 	deviceOnly: boolean;
@@ -65,6 +76,7 @@ export const theme = $state<{
 	choice: initial?.mode ?? (typeof document === 'undefined' ? 'system' : storedChoice()),
 	id: initial?.id ?? 'holyarrs',
 	mine: initial?.mine ?? 0,
+	plugin: initial?.plugin ?? '',
 	accent: initial?.accent ?? '',
 	colourBlind: initial?.colourBlind ?? false,
 	deviceOnly: initial?.deviceOnly ?? false,
@@ -72,7 +84,7 @@ export const theme = $state<{
 });
 
 /** The person's own themes, loaded with loadOwnThemes. */
-export const ownThemes = $state<{ list: OwnTheme[]; max: number; loaded: boolean }>({ list: [], max: 50, loaded: false });
+export const ownThemes = $state<{ list: OwnTheme[]; max: number; loaded: boolean; plugins: PluginTheme[] }>({ list: [], max: 50, loaded: false, plugins: [] });
 
 // Themes the person made, found by id; built-ins are always known.
 const known = new Map<string, ThemeFile>();
@@ -101,6 +113,7 @@ export function setThemePick(p: Partial<ThemePick> & { file?: unknown; deviceOnl
 	if (p.id !== undefined) {
 		theme.id = p.id;
 		theme.mine = p.mine ?? 0;
+		theme.plugin = p.plugin ?? '';
 	}
 	if (p.mode !== undefined) theme.choice = p.mode;
 	if (p.accent !== undefined) theme.accent = /^#[0-9a-f]{6}$/i.test(p.accent) ? p.accent.toLowerCase() : '';
@@ -113,12 +126,12 @@ export function setThemePick(p: Partial<ThemePick> & { file?: unknown; deviceOnl
 /** The account's saved pick, after sign-in. A device-only pick on this device wins. */
 export function useAccountPick(p: ThemePick | null | undefined, file?: unknown) {
 	if (!p || theme.deviceOnly) return;
-	setThemePick({ ...p, mine: p.mine ?? 0, file });
+	setThemePick({ ...p, mine: p.mine ?? 0, plugin: p.plugin ?? '', file });
 }
 
 /** The pick as the account keeps it. */
 export function currentPick(): ThemePick {
-	return { id: theme.id, mine: theme.mine || undefined, mode: theme.choice, accent: theme.accent, colourBlind: theme.colourBlind };
+	return { id: theme.id, mine: theme.mine || undefined, plugin: theme.plugin || undefined, mode: theme.choice, accent: theme.accent, colourBlind: theme.colourBlind };
 }
 
 /** The theme file in use: a built-in, one passed to setThemePick, or HolyArrs when unknown. */
@@ -203,7 +216,7 @@ export async function loadAccountTheme(): Promise<void> {
 	try {
 		const v = await api.get<MyThemeView>('/my/theme');
 		if (!v.saved) return;
-		useAccountPick({ id: v.pick.id, mine: v.pick.mine, mode: v.pick.mode, accent: v.pick.accent, colourBlind: v.pick.colour_blind }, v.theme);
+		useAccountPick({ id: v.pick.id, mine: v.pick.mine, plugin: v.pick.plugin, mode: v.pick.mode, accent: v.pick.accent, colourBlind: v.pick.colour_blind }, v.theme);
 	} catch {
 		// Offline or an older server: the copy on this device stays.
 	}
@@ -223,10 +236,13 @@ export function useSigninTheme(p: { id: string; mode: ThemeChoice; accent?: stri
 /** Loads the person's own themes and makes them known, so a pick of one can be shown. */
 export async function loadOwnThemes(): Promise<void> {
 	try {
-		const r = await api.get<{ themes: OwnTheme[]; max: number }>('/my/themes');
+		const r = await api.get<{ themes: OwnTheme[]; max: number; plugins?: PluginTheme[] }>('/my/themes');
 		ownThemes.list = r.themes ?? [];
 		ownThemes.max = r.max ?? 50;
-		for (const o of ownThemes.list) {
+		ownThemes.plugins = r.plugins ?? [];
+		// A plugin theme in use whose plugin was stopped or removed: the account's answer (the default) takes over.
+		if (theme.plugin && !ownThemes.plugins.some((p) => p.plugin === theme.plugin && p.theme.id === theme.id)) await loadAccountTheme();
+		for (const o of [...ownThemes.list, ...ownThemes.plugins]) {
 			const c = checkTheme(o.theme);
 			if (c.ok) known.set(c.theme.id, c.theme);
 		}
@@ -273,6 +289,7 @@ function show(keep = true) {
 	const p = accent === theme.accent ? shown : paint(t, { accent: theme.accent || undefined, colourBlind: theme.colourBlind });
 	const copy: StoredTheme = { id: t.id, mode: theme.choice, ...p };
 	if (theme.mine) copy.mine = theme.mine;
+	if (theme.plugin) copy.plugin = theme.plugin;
 	if (theme.accent) copy.accent = theme.accent;
 	if (theme.colourBlind) copy.colourBlind = true;
 	if (theme.deviceOnly) copy.deviceOnly = true;
@@ -292,7 +309,7 @@ function show(keep = true) {
 function saveToAccount() {
 	if (session.s.state !== 'signed_in' || theme.deviceOnly) return;
 	const p = currentPick();
-	void api.put('/my/theme', { id: p.id, mine: p.mine ?? 0, mode: p.mode, accent: p.accent, colour_blind: p.colourBlind }).catch(() => {});
+	void api.put('/my/theme', { id: p.id, mine: p.mine ?? 0, plugin: p.plugin ?? '', mode: p.mode, accent: p.accent, colour_blind: p.colourBlind }).catch(() => {});
 }
 
 function remember(id: string) {

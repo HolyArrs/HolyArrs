@@ -15,6 +15,7 @@
 	"plugins.pageEnded": "මෙම පිටුව වැසී ඇත. ඇඩෝන වෙතින් එය නැවත විවෘත කරන්න.",
 	"plugins.title": "ඇඩෝන",
 	"plugins.tabPlugins": "ප්ලගින",
+	"plugins.themesSkipped": "මෙම ප්ලගිනයේ තේමා කිහිපයක් මඟ හරින ලදී:",
 	"plugins.stateNotInstalled": "ස්ථාපනය කර නැත",
 	"plugins.stateRunning": "ක්‍රියාත්මකයි",
 	"plugins.stateStopped": "නැවතී ඇත",

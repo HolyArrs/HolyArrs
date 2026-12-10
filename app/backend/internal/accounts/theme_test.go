@@ -307,3 +307,39 @@ func TestSigninThemeAndCustomCSS(t *testing.T) {
 		t.Fatalf("custom CSS off: %d", resp.StatusCode)
 	}
 }
+
+// A plugin's theme can be picked while the plugin is on; once it is stopped or removed the person gets the server default.
+func TestPluginThemePickFallsBack(t *testing.T) {
+	f := gated(t, Options{})
+	own := ownerOf(t, f)
+	b, _ := json.Marshal(map[string]any{"id": "sunset", "name": "Sunset", "light": map[string]any{"bg": "#fff8f0", "text": "#201010", "accent": "#d04020"}})
+	sunset, _, err := CheckTheme(b)
+	if err != nil {
+		t.Fatal(err)
+	}
+	on := []PluginTheme{{Plugin: "sun-pack", PluginName: "Sun pack", Theme: sunset}}
+	f.a.SetPluginThemes(func() []PluginTheme { return on })
+	if _, out := own.do(t, f, "GET", "/api/v1/my/themes", ""); !strings.Contains(out, `"plugins":[{"plugin":"sun-pack","plugin_name":"Sun pack","theme":{`) {
+		t.Fatalf("listed: %s", out)
+	}
+	if resp, out := own.do(t, f, "PUT", "/api/v1/my/theme", `{"id":"sunset","plugin":"sun-pack","mode":"light"}`); resp.StatusCode != 200 || !strings.Contains(out, `"plugin":"sun-pack"`) || !strings.Contains(out, `"theme":{`) {
+		t.Fatalf("pick: %d %s", resp.StatusCode, out)
+	}
+	for _, bad := range []string{`{"id":"sunset","plugin":"other"}`, `{"id":"neon","plugin":"sun-pack"}`} {
+		if resp, _ := own.do(t, f, "PUT", "/api/v1/my/theme", bad); resp.StatusCode != 400 {
+			t.Errorf("%s: %d", bad, resp.StatusCode)
+		}
+	}
+	// Nobody's default can be a plugin's theme.
+	if resp, _ := own.do(t, f, "PUT", "/api/v1/settings/theme", `{"id":"sunset","plugin":"sun-pack"}`); resp.StatusCode != 400 {
+		t.Fatalf("plugin theme as default: %d", resp.StatusCode)
+	}
+	// The plugin is stopped: its themes are gone and the pick falls back to the default.
+	f.a.SetPluginThemes(func() []PluginTheme { return nil })
+	if _, out := own.do(t, f, "GET", "/api/v1/my/theme", ""); !strings.Contains(out, `"pick":{"id":"holyarrs","mode":"system"`) || strings.Contains(out, "sun-pack") {
+		t.Fatalf("after the plugin went: %s", out)
+	}
+	if _, out := own.do(t, f, "GET", "/api/v1/my/themes", ""); !strings.Contains(out, `"plugins":[]`) {
+		t.Fatalf("list after the plugin went: %s", out)
+	}
+}

@@ -2564,5 +2564,10 @@
 	"server.accounts.custom-css-can-t-contain-style": "CSS-ja e personalizuar nuk mund të përmbajë </style>.",
 	"server.accounts.no-such-theme": "nuk ka temë të tillë",
 	"server.accounts.this-is-not-a-theme-file": "Ky nuk është një skedar teme që HolyArrs mund ta lexojë ({error}).",
-	"server.accounts.you-can-keep-up-to-themes": "Mund të mbash deri në {ownthemesmax} tema. Fshi një për të shtuar tjetër."
+	"server.accounts.you-can-keep-up-to-themes": "Mund të mbash deri në {ownthemesmax} tema. Fshi një për të shtuar tjetër.",
+	"server.plugins.only-the-first-theme-files-are": "Përdoren vetëm {maxthemes} skedarët e parë të temave; u listuan {list}.",
+	"server.plugins.skipped-theme-it-could-not-be": "Tema {rel} u anashkalua: nuk mund të lexohej.",
+	"server.plugins.skipped-theme-it-is-not-a": "Tema {rel} u anashkalua: nuk është skedar teme i vlefshëm ({err}).",
+	"server.plugins.skipped-theme-its-id-is-already": "Tema {rel} u anashkalua: id-ja e saj {id} është e zënë.",
+	"server.plugins.theme-files-were-not-all-read": "Skedarët e temave nuk u lexuan të gjithë në kohë; instaloje sërish për të provuar përsëri."
 }

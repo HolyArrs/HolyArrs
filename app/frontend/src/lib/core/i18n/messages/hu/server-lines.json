@@ -2564,5 +2564,10 @@
 	"server.accounts.custom-css-can-t-contain-style": "Az egyéni CSS nem tartalmazhat </style> részt.",
 	"server.accounts.no-such-theme": "nincs ilyen téma",
 	"server.accounts.this-is-not-a-theme-file": "Ez nem olyan témafájl, amit a HolyArrs be tud olvasni ({error}).",
-	"server.accounts.you-can-keep-up-to-themes": "Legfeljebb {ownthemesmax} témát tarthatsz meg. Törölj egyet, hogy újat adhass hozzá."
+	"server.accounts.you-can-keep-up-to-themes": "Legfeljebb {ownthemesmax} témát tarthatsz meg. Törölj egyet, hogy újat adhass hozzá.",
+	"server.plugins.only-the-first-theme-files-are": "Csak az első {maxthemes} témafájl kerül használatba; {list} volt megadva.",
+	"server.plugins.skipped-theme-it-could-not-be": "A(z) {rel} téma kimaradt: nem olvasható.",
+	"server.plugins.skipped-theme-it-is-not-a": "A(z) {rel} téma kimaradt: nem érvényes témafájl ({err}).",
+	"server.plugins.skipped-theme-its-id-is-already": "A(z) {rel} téma kimaradt: a(z) {id} azonosító már foglalt.",
+	"server.plugins.theme-files-were-not-all-read": "Nem minden témafájl olvasható be időben; telepítsd újra."
 }

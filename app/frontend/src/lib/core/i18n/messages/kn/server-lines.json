@@ -2564,5 +2564,10 @@
 	"server.accounts.custom-css-can-t-contain-style": "ಕಸ್ಟಮ್ CSS ನಲ್ಲಿ </style> ಇರಬಾರದು.",
 	"server.accounts.no-such-theme": "ಅಂತಹ ಥೀಮ್ ಇಲ್ಲ",
 	"server.accounts.this-is-not-a-theme-file": "ಇದು HolyArrs ಓದಬಲ್ಲ ಥೀಮ್ ಫೈಲ್ ಅಲ್ಲ ({error}).",
-	"server.accounts.you-can-keep-up-to-themes": "ನೀವು ಗರಿಷ್ಠ {ownthemesmax} ಥೀಮ್‌ಗಳನ್ನು ಇರಿಸಬಹುದು. ಇನ್ನೊಂದನ್ನು ಸೇರಿಸಲು ಒಂದನ್ನು ಅಳಿಸಿ."
+	"server.accounts.you-can-keep-up-to-themes": "ನೀವು ಗರಿಷ್ಠ {ownthemesmax} ಥೀಮ್‌ಗಳನ್ನು ಇರಿಸಬಹುದು. ಇನ್ನೊಂದನ್ನು ಸೇರಿಸಲು ಒಂದನ್ನು ಅಳಿಸಿ.",
+	"server.plugins.only-the-first-theme-files-are": "ಮೊದಲ {maxthemes} ಥೀಮ್ ಫೈಲ್‌ಗಳನ್ನು ಮಾತ್ರ ಬಳಸಲಾಗುತ್ತದೆ; {list} ಪಟ್ಟಿ ಮಾಡಲಾಗಿತ್ತು.",
+	"server.plugins.skipped-theme-it-could-not-be": "ಥೀಮ್ {rel} ಬಿಡಲಾಗಿದೆ: ಅದನ್ನು ಓದಲು ಆಗಲಿಲ್ಲ.",
+	"server.plugins.skipped-theme-it-is-not-a": "ಥೀಮ್ {rel} ಬಿಡಲಾಗಿದೆ: ಇದು ಮಾನ್ಯ ಥೀಮ್ ಫೈಲ್ ಅಲ್ಲ ({err}).",
+	"server.plugins.skipped-theme-its-id-is-already": "ಥೀಮ್ {rel} ಬಿಡಲಾಗಿದೆ: ಅದರ ಐಡಿ {id} ಈಗಾಗಲೇ ಬಳಕೆಯಲ್ಲಿದೆ.",
+	"server.plugins.theme-files-were-not-all-read": "ಎಲ್ಲಾ ಥೀಮ್ ಫೈಲ್‌ಗಳನ್ನು ಸಮಯಕ್ಕೆ ಓದಲಾಗಲಿಲ್ಲ; ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಲು ಮರು ಸ್ಥಾಪಿಸಿ."
 }

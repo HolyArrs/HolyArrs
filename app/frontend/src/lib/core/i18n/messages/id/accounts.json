@@ -488,6 +488,8 @@
 	"accounts.theme.themesDesc": "Tampilan HolyArrs untukmu. Pilihanmu ikut ke setiap perangkat.",
 	"accounts.theme.builtIn": "Bawaan",
 	"accounts.theme.mine": "Tema saya",
+	"accounts.theme.fromPlugins": "Dari plugin",
+	"accounts.theme.byPlugin": "Dari {name}",
 	"accounts.theme.mineEmpty": "Tema yang kamu buat atau impor muncul di sini.",
 	"accounts.theme.inUse": "Dipakai",
 	"accounts.theme.lightDark": "Terang dan gelap",

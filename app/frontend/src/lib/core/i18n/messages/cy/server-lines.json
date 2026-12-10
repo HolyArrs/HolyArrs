@@ -2564,5 +2564,10 @@
 	"server.accounts.custom-css-can-t-contain-style": "Ni all CSS personol gynnwys </style>.",
 	"server.accounts.no-such-theme": "dim thema o'r fath",
 	"server.accounts.this-is-not-a-theme-file": "Nid yw hon yn ffeil thema y gall HolyArrs ei darllen ({error}).",
-	"server.accounts.you-can-keep-up-to-themes": "Gallwch gadw hyd at {ownthemesmax} thema. Dilëwch un i ychwanegu un arall."
+	"server.accounts.you-can-keep-up-to-themes": "Gallwch gadw hyd at {ownthemesmax} thema. Dilëwch un i ychwanegu un arall.",
+	"server.plugins.only-the-first-theme-files-are": "Dim ond y {maxthemes} ffeil thema gyntaf sy'n cael eu defnyddio; rhestrwyd {list}.",
+	"server.plugins.skipped-theme-it-could-not-be": "Hepgorwyd thema {rel}: nid oedd modd ei darllen.",
+	"server.plugins.skipped-theme-it-is-not-a": "Hepgorwyd thema {rel}: nid yw'n ffeil thema ddilys ({err}).",
+	"server.plugins.skipped-theme-its-id-is-already": "Hepgorwyd thema {rel}: mae ei id {id} eisoes yn cael ei ddefnyddio.",
+	"server.plugins.theme-files-were-not-all-read": "Ni ddarllenwyd pob ffeil thema mewn pryd; gosodwch eto i roi cynnig arall arni."
 }

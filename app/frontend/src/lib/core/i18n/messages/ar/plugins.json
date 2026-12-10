@@ -14,6 +14,7 @@
 	"plugins.pageEnded": "أُغلقت هذه الصفحة. افتحها مرة أخرى من الإضافات.",
 	"plugins.title": "الإضافات",
 	"plugins.tabPlugins": "المكوّنات الإضافية",
+	"plugins.themesSkipped": "تم تخطي بعض سمات هذا المكوّن الإضافي:",
 	"plugins.stateNotInstalled": "غير مثبّتة",
 	"plugins.stateRunning": "تعمل",
 	"plugins.stateStopped": "متوقفة",

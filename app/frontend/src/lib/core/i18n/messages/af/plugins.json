@@ -15,6 +15,7 @@
 	"plugins.pageEnded": "Hierdie bladsy is gesluit. Maak dit weer oop vanaf Byvoegings.",
 	"plugins.title": "Byvoegings",
 	"plugins.tabPlugins": "Inproppe",
+	"plugins.themesSkipped": "Sommige van hierdie inprop se temas is oorgeslaan:",
 	"plugins.stateNotInstalled": "Nie geïnstalleer nie",
 	"plugins.stateRunning": "Loop",
 	"plugins.stateStopped": "Gestop",

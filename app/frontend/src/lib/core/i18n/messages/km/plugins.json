@@ -15,6 +15,7 @@
 	"plugins.pageEnded": "ទំព័រនេះបានបិទហើយ។ បើកវាម្តងទៀតពីផ្នែកបន្ថែម។",
 	"plugins.title": "ផ្នែកបន្ថែម",
 	"plugins.tabPlugins": "កម្មវិធីជំនួយ",
+	"plugins.themesSkipped": "រចនាប័ទ្មខ្លះរបស់កម្មវិធីជំនួយនេះត្រូវបានរំលង៖",
 	"plugins.stateNotInstalled": "មិនទាន់ដំឡើង",
 	"plugins.stateRunning": "កំពុងដំណើរការ",
 	"plugins.stateStopped": "បានបញ្ឈប់",

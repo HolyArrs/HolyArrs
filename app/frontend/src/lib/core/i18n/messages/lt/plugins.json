@@ -14,6 +14,7 @@
 	"plugins.pageEnded": "Šis puslapis uždarytas. Atidarykite jį iš naujo per Priedus.",
 	"plugins.title": "Priedai",
 	"plugins.tabPlugins": "Papildiniai",
+	"plugins.themesSkipped": "Kai kurios šio papildinio temos praleistos:",
 	"plugins.stateNotInstalled": "Neįdiegtas",
 	"plugins.stateRunning": "Veikia",
 	"plugins.stateStopped": "Sustabdytas",

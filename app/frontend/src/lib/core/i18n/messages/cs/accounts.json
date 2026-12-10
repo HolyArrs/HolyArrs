@@ -488,6 +488,8 @@
 	"accounts.theme.themesDesc": "Jak HolyArrs vypadá pro vás. Vaše volba vás následuje na všechna zařízení.",
 	"accounts.theme.builtIn": "Vestavěné",
 	"accounts.theme.mine": "Moje motivy",
+	"accounts.theme.fromPlugins": "Z pluginů",
+	"accounts.theme.byPlugin": "Z {name}",
 	"accounts.theme.mineEmpty": "Motivy, které vytvoříte nebo importujete, se zobrazí tady.",
 	"accounts.theme.inUse": "Používá se",
 	"accounts.theme.lightDark": "Světlý i tmavý",

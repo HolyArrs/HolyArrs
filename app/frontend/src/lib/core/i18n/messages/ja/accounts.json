@@ -488,6 +488,8 @@
 	"accounts.theme.themesDesc": "あなたに見える HolyArrs の見た目。選んだものはどのデバイスにも引き継がれます。",
 	"accounts.theme.builtIn": "標準",
 	"accounts.theme.mine": "マイテーマ",
+	"accounts.theme.fromPlugins": "プラグインから",
+	"accounts.theme.byPlugin": "{name} から",
 	"accounts.theme.mineEmpty": "作成または読み込んだテーマはここに表示されます。",
 	"accounts.theme.inUse": "使用中",
 	"accounts.theme.lightDark": "ライトとダーク",

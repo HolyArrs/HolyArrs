@@ -2564,5 +2564,10 @@
 	"server.accounts.custom-css-can-t-contain-style": "CSS tersuai tidak boleh mengandungi </style>.",
 	"server.accounts.no-such-theme": "tema tidak wujud",
 	"server.accounts.this-is-not-a-theme-file": "Ini bukan fail tema yang boleh dibaca oleh HolyArrs ({error}).",
-	"server.accounts.you-can-keep-up-to-themes": "Anda boleh menyimpan sehingga {ownthemesmax} tema. Padam satu untuk menambah yang lain."
+	"server.accounts.you-can-keep-up-to-themes": "Anda boleh menyimpan sehingga {ownthemesmax} tema. Padam satu untuk menambah yang lain.",
+	"server.plugins.only-the-first-theme-files-are": "Hanya {maxthemes} fail tema pertama digunakan; {list} disenaraikan.",
+	"server.plugins.skipped-theme-it-could-not-be": "Tema {rel} dilangkau: tidak dapat dibaca.",
+	"server.plugins.skipped-theme-it-is-not-a": "Tema {rel} dilangkau: bukan fail tema yang sah ({err}).",
+	"server.plugins.skipped-theme-its-id-is-already": "Tema {rel} dilangkau: id {id} sudah digunakan.",
+	"server.plugins.theme-files-were-not-all-read": "Bukan semua fail tema dibaca tepat pada masanya; pasang semula."
 }

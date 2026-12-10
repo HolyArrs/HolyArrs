@@ -2564,5 +2564,10 @@
 	"server.accounts.custom-css-can-t-contain-style": "O CSS personalizado não pode conter </style>.",
 	"server.accounts.no-such-theme": "esse tema não existe",
 	"server.accounts.this-is-not-a-theme-file": "Este não é um ficheiro de tema que o HolyArrs consiga ler ({error}).",
-	"server.accounts.you-can-keep-up-to-themes": "Pode ter até {ownthemesmax} temas. Elimine um para adicionar outro."
+	"server.accounts.you-can-keep-up-to-themes": "Pode ter até {ownthemesmax} temas. Elimine um para adicionar outro.",
+	"server.plugins.only-the-first-theme-files-are": "Só os primeiros {maxthemes} ficheiros de tema são usados; foram listados {list}.",
+	"server.plugins.skipped-theme-it-could-not-be": "Tema {rel} ignorado: não foi possível lê-lo.",
+	"server.plugins.skipped-theme-it-is-not-a": "Tema {rel} ignorado: não é um ficheiro de tema válido ({err}).",
+	"server.plugins.skipped-theme-its-id-is-already": "Tema {rel} ignorado: o id {id} já está em uso.",
+	"server.plugins.theme-files-were-not-all-read": "Nem todos os ficheiros de tema foram lidos a tempo; instale de novo."
 }

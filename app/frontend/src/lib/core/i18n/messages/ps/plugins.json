@@ -15,6 +15,7 @@
 	"plugins.pageEnded": "دا پاڼه وتړل شوه. له ضمیمو څخه یې بیا پرانیزئ.",
 	"plugins.title": "ضمیمې",
 	"plugins.tabPlugins": "پلګ‌انونه",
+	"plugins.themesSkipped": "د دې پلګ‌ان ځینې تیمونه پرېښودل شول:",
 	"plugins.stateNotInstalled": "نه دی نصب",
 	"plugins.stateRunning": "روان دی",
 	"plugins.stateStopped": "ودرېدلی",

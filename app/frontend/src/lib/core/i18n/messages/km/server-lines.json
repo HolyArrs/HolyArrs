@@ -2564,5 +2564,10 @@
 	"server.accounts.custom-css-can-t-contain-style": "CSS ផ្ទាល់ខ្លួនមិនអាចមាន </style> បានទេ។",
 	"server.accounts.no-such-theme": "គ្មានរចនាប័ទ្មនេះទេ",
 	"server.accounts.this-is-not-a-theme-file": "នេះមិនមែនជាឯកសាររចនាប័ទ្មដែល HolyArrs អាចអានបានទេ ({error})។",
-	"server.accounts.you-can-keep-up-to-themes": "អ្នកអាចរក្សាទុករចនាប័ទ្មបានរហូតដល់ {ownthemesmax}។ លុបមួយដើម្បីបន្ថែមមួយទៀត។"
+	"server.accounts.you-can-keep-up-to-themes": "អ្នកអាចរក្សាទុករចនាប័ទ្មបានរហូតដល់ {ownthemesmax}។ លុបមួយដើម្បីបន្ថែមមួយទៀត។",
+	"server.plugins.only-the-first-theme-files-are": "មានតែឯកសាររចនាប័ទ្ម {maxthemes} ដំបូងប៉ុណ្ណោះដែលត្រូវបានប្រើ; {list} ត្រូវបានរាយ។",
+	"server.plugins.skipped-theme-it-could-not-be": "បានរំលងរចនាប័ទ្ម {rel}៖ មិនអាចអានវាបានទេ។",
+	"server.plugins.skipped-theme-it-is-not-a": "បានរំលងរចនាប័ទ្ម {rel}៖ វាមិនមែនជាឯកសាររចនាប័ទ្មត្រឹមត្រូវទេ ({err})។",
+	"server.plugins.skipped-theme-its-id-is-already": "បានរំលងរចនាប័ទ្ម {rel}៖ id {id} របស់វាត្រូវបានប្រើរួចហើយ។",
+	"server.plugins.theme-files-were-not-all-read": "ឯកសាររចនាប័ទ្មមិនត្រូវបានអានទាំងអស់ទាន់ពេលទេ; ដំឡើងម្តងទៀតដើម្បីសាកល្បងឡើងវិញ។"
 }

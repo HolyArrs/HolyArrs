@@ -2564,5 +2564,10 @@
 	"server.accounts.custom-css-can-t-contain-style": "കസ്റ്റം CSS-ൽ </style> പാടില്ല.",
 	"server.accounts.no-such-theme": "അങ്ങനെയൊരു തീം ഇല്ല",
 	"server.accounts.this-is-not-a-theme-file": "ഇത് HolyArrs-ന് വായിക്കാനാകുന്ന തീം ഫയലല്ല ({error}).",
-	"server.accounts.you-can-keep-up-to-themes": "{ownthemesmax} തീമുകൾ വരെ സൂക്ഷിക്കാം. മറ്റൊന്ന് ചേർക്കാൻ ഒന്ന് ഇല്ലാതാക്കുക."
+	"server.accounts.you-can-keep-up-to-themes": "{ownthemesmax} തീമുകൾ വരെ സൂക്ഷിക്കാം. മറ്റൊന്ന് ചേർക്കാൻ ഒന്ന് ഇല്ലാതാക്കുക.",
+	"server.plugins.only-the-first-theme-files-are": "ആദ്യത്തെ {maxthemes} തീം ഫയലുകൾ മാത്രമേ ഉപയോഗിക്കൂ; {list} എണ്ണം നൽകിയിരുന്നു.",
+	"server.plugins.skipped-theme-it-could-not-be": "തീം {rel} ഒഴിവാക്കി: വായിക്കാനായില്ല.",
+	"server.plugins.skipped-theme-it-is-not-a": "തീം {rel} ഒഴിവാക്കി: ഇത് സാധുവായ തീം ഫയലല്ല ({err}).",
+	"server.plugins.skipped-theme-its-id-is-already": "തീം {rel} ഒഴിവാക്കി: ഇതിന്റെ ഐഡി {id} ഇതിനകം ഉപയോഗത്തിലാണ്.",
+	"server.plugins.theme-files-were-not-all-read": "എല്ലാ തീം ഫയലുകളും സമയത്ത് വായിക്കാനായില്ല; വീണ്ടും ഇൻസ്റ്റാൾ ചെയ്യുക."
 }

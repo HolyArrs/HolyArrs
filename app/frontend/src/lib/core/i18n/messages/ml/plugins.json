@@ -15,6 +15,7 @@
 	"plugins.pageEnded": "ഈ പേജ് അടച്ചു. ആഡ്-ഓണുകളിൽ നിന്ന് വീണ്ടും തുറക്കുക.",
 	"plugins.title": "ആഡ്-ഓണുകൾ",
 	"plugins.tabPlugins": "പ്ലഗിനുകൾ",
+	"plugins.themesSkipped": "ഈ പ്ലഗിനിലെ ചില തീമുകൾ ഒഴിവാക്കി:",
 	"plugins.stateNotInstalled": "ഇൻസ്റ്റാൾ ചെയ്തിട്ടില്ല",
 	"plugins.stateRunning": "പ്രവർത്തിക്കുന്നു",
 	"plugins.stateStopped": "നിർത്തി",

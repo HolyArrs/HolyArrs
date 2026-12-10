@@ -488,6 +488,8 @@
 	"accounts.theme.themesDesc": "Hoe HolyArrs vir jou lyk. Jou keuse volg jou na elke toestel.",
 	"accounts.theme.builtIn": "Ingebou",
 	"accounts.theme.mine": "My temas",
+	"accounts.theme.fromPlugins": "Uit inproppe",
+	"accounts.theme.byPlugin": "Uit {name}",
 	"accounts.theme.mineEmpty": "Temas wat jy maak of invoer, verskyn hier.",
 	"accounts.theme.inUse": "In gebruik",
 	"accounts.theme.lightDark": "Lig en donker",

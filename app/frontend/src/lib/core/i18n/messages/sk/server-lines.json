@@ -2564,5 +2564,10 @@
 	"server.accounts.custom-css-can-t-contain-style": "Vlastné CSS nesmie obsahovať </style>.",
 	"server.accounts.no-such-theme": "taký motív neexistuje",
 	"server.accounts.this-is-not-a-theme-file": "Toto nie je súbor motívu, ktorý HolyArrs vie prečítať ({error}).",
-	"server.accounts.you-can-keep-up-to-themes": "Môžete mať najviac {ownthemesmax} motívov. Odstráňte jeden, aby ste mohli pridať ďalší."
+	"server.accounts.you-can-keep-up-to-themes": "Môžete mať najviac {ownthemesmax} motívov. Odstráňte jeden, aby ste mohli pridať ďalší.",
+	"server.plugins.only-the-first-theme-files-are": "Použije sa len prvých {maxthemes} súborov motívov; uvedených je {list}.",
+	"server.plugins.skipped-theme-it-could-not-be": "Motív {rel} preskočený: nepodarilo sa ho prečítať.",
+	"server.plugins.skipped-theme-it-is-not-a": "Motív {rel} preskočený: nie je to platný súbor motívu ({err}).",
+	"server.plugins.skipped-theme-its-id-is-already": "Motív {rel} preskočený: jeho id {id} je už obsadené.",
+	"server.plugins.theme-files-were-not-all-read": "Nie všetky súbory motívov sa načítali včas; nainštalujte znova."
 }

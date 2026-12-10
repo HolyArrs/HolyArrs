@@ -2564,5 +2564,10 @@
 	"server.accounts.custom-css-can-t-contain-style": "CSS maalum haiwezi kuwa na </style>.",
 	"server.accounts.no-such-theme": "mandhari hiyo haipo",
 	"server.accounts.this-is-not-a-theme-file": "Hili si faili la mandhari ambalo HolyArrs inaweza kusoma ({error}).",
-	"server.accounts.you-can-keep-up-to-themes": "Unaweza kuweka hadi mandhari {ownthemesmax}. Futa moja ili kuongeza nyingine."
+	"server.accounts.you-can-keep-up-to-themes": "Unaweza kuweka hadi mandhari {ownthemesmax}. Futa moja ili kuongeza nyingine.",
+	"server.plugins.only-the-first-theme-files-are": "Faili {maxthemes} za kwanza za mandhari pekee ndizo zinatumika; {list} ziliorodheshwa.",
+	"server.plugins.skipped-theme-it-could-not-be": "Mandhari {rel} imerukwa: haikuweza kusomwa.",
+	"server.plugins.skipped-theme-it-is-not-a": "Mandhari {rel} imerukwa: si faili halali ya mandhari ({err}).",
+	"server.plugins.skipped-theme-its-id-is-already": "Mandhari {rel} imerukwa: kitambulisho chake {id} tayari kimechukuliwa.",
+	"server.plugins.theme-files-were-not-all-read": "Si faili zote za mandhari zilisomwa kwa wakati; sakinisha tena ili kujaribu upya."
 }

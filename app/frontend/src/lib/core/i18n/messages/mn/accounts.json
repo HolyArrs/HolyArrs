@@ -488,6 +488,8 @@
 	"accounts.theme.themesDesc": "HolyArrs танд хэрхэн харагдах вэ. Таны сонголт бүх төхөөрөмж дээр тань дагана.",
 	"accounts.theme.builtIn": "Суурилагдсан",
 	"accounts.theme.mine": "Миний загварууд",
+	"accounts.theme.fromPlugins": "Плагинуудаас",
+	"accounts.theme.byPlugin": "{name}-аас",
 	"accounts.theme.mineEmpty": "Таны хийсэн эсвэл импортолсон загварууд энд харагдана.",
 	"accounts.theme.inUse": "Ашиглагдаж байна",
 	"accounts.theme.lightDark": "Цайвар ба бараан",

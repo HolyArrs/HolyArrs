@@ -14,6 +14,7 @@
 	"plugins.pageEnded": "Siden er lukket. Åbn den igen fra Tilføjelser.",
 	"plugins.title": "Tilføjelser",
 	"plugins.tabPlugins": "Plugins",
+	"plugins.themesSkipped": "Nogle af dette plugins temaer blev sprunget over:",
 	"plugins.stateNotInstalled": "Ikke installeret",
 	"plugins.stateRunning": "Kører",
 	"plugins.stateStopped": "Stoppet",

@@ -15,6 +15,7 @@
 	"plugins.pageEnded": "Leli khasi livaliwe. Livule futhi kusuka ku-Izengezo.",
 	"plugins.title": "Izengezo",
 	"plugins.tabPlugins": "Ama-plugin",
+	"plugins.themesSkipped": "Ezinye zezindikimba zale plugin zeqiwe:",
 	"plugins.stateNotInstalled": "Akufakiwe",
 	"plugins.stateRunning": "Iyasebenza",
 	"plugins.stateStopped": "Imisiwe",

@@ -488,6 +488,8 @@
 	"accounts.theme.themesDesc": "HolyArrs 在你眼中的樣子。你的選擇會跟著你到每台裝置。",
 	"accounts.theme.builtIn": "內建",
 	"accounts.theme.mine": "我的主題",
+	"accounts.theme.fromPlugins": "來自外掛",
+	"accounts.theme.byPlugin": "來自 {name}",
 	"accounts.theme.mineEmpty": "你建立或匯入的主題會顯示在這裡。",
 	"accounts.theme.inUse": "使用中",
 	"accounts.theme.lightDark": "淺色與深色",

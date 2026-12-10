@@ -488,6 +488,8 @@
 	"accounts.theme.themesDesc": "HolyArrs আপনার কাছে কেমন দেখায়। আপনার পছন্দ সব ডিভাইসে সঙ্গে থাকে।",
 	"accounts.theme.builtIn": "বিল্ট-ইন",
 	"accounts.theme.mine": "আমার থিম",
+	"accounts.theme.fromPlugins": "প্লাগইন থেকে",
+	"accounts.theme.byPlugin": "{name} থেকে",
 	"accounts.theme.mineEmpty": "আপনার বানানো বা ইমপোর্ট করা থিম এখানে দেখাবে।",
 	"accounts.theme.inUse": "ব্যবহারে",
 	"accounts.theme.lightDark": "লাইট ও ডার্ক",

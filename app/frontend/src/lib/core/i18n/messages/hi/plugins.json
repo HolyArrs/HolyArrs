@@ -14,6 +14,7 @@
 	"plugins.pageEnded": "यह पेज बंद हो गया। इसे ऐड-ऑन से फिर खोलें।",
 	"plugins.title": "ऐड-ऑन",
 	"plugins.tabPlugins": "प्लगइन",
+	"plugins.themesSkipped": "इस प्लगइन की कुछ थीम छोड़ दी गईं:",
 	"plugins.stateNotInstalled": "इंस्टॉल नहीं है",
 	"plugins.stateRunning": "चल रहा है",
 	"plugins.stateStopped": "रुका हुआ",

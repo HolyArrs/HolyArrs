@@ -488,6 +488,8 @@
 	"accounts.theme.themesDesc": "Kā HolyArrs izskatās tev. Tava izvēle seko tev uz katru ierīci.",
 	"accounts.theme.builtIn": "Iebūvētie",
 	"accounts.theme.mine": "Mani motīvi",
+	"accounts.theme.fromPlugins": "No spraudņiem",
+	"accounts.theme.byPlugin": "No {name}",
 	"accounts.theme.mineEmpty": "Šeit parādās motīvi, ko izveido vai importē.",
 	"accounts.theme.inUse": "Lietošanā",
 	"accounts.theme.lightDark": "Gaišs un tumšs",

@@ -2564,5 +2564,10 @@
 	"server.accounts.custom-css-can-t-contain-style": "საკუთარი CSS ვერ შეიცავს </style>-ს.",
 	"server.accounts.no-such-theme": "ასეთი თემა არ არსებობს",
 	"server.accounts.this-is-not-a-theme-file": "ეს არ არის თემის ფაილი, რომლის წაკითხვაც HolyArrs-ს შეუძლია ({error}).",
-	"server.accounts.you-can-keep-up-to-themes": "შეგიძლიათ შეინახოთ მაქსიმუმ {ownthemesmax} თემა. სხვის დასამატებლად ერთი წაშალეთ."
+	"server.accounts.you-can-keep-up-to-themes": "შეგიძლიათ შეინახოთ მაქსიმუმ {ownthemesmax} თემა. სხვის დასამატებლად ერთი წაშალეთ.",
+	"server.plugins.only-the-first-theme-files-are": "გამოიყენება მხოლოდ პირველი {maxthemes} თემის ფაილი; ჩამოთვლილი იყო {list}.",
+	"server.plugins.skipped-theme-it-could-not-be": "თემა {rel} გამოტოვებულია: მისი წაკითხვა ვერ მოხერხდა.",
+	"server.plugins.skipped-theme-it-is-not-a": "თემა {rel} გამოტოვებულია: ეს არ არის სწორი თემის ფაილი ({err}).",
+	"server.plugins.skipped-theme-its-id-is-already": "თემა {rel} გამოტოვებულია: მისი id {id} უკვე დაკავებულია.",
+	"server.plugins.theme-files-were-not-all-read": "თემის ყველა ფაილი დროულად ვერ წაიკითხა; ხელახლა საცდელად თავიდან დააინსტალირეთ."
 }

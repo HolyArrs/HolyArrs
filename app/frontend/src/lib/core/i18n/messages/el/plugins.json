@@ -14,6 +14,7 @@
 	"plugins.pageEnded": "Η σελίδα έκλεισε. Ανοίξτε την ξανά από τα Πρόσθετα.",
 	"plugins.title": "Πρόσθετα",
 	"plugins.tabPlugins": "Plugins",
+	"plugins.themesSkipped": "Ορισμένα θέματα αυτού του plugin παραλείφθηκαν:",
 	"plugins.stateNotInstalled": "Δεν έχει εγκατασταθεί",
 	"plugins.stateRunning": "Εκτελείται",
 	"plugins.stateStopped": "Σταματημένο",

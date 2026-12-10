@@ -15,6 +15,7 @@
 	"plugins.pageEnded": "ဤစာမျက်နှာ ပိတ်သွားပါပြီ။ အပိုဆောင်းများမှ ပြန်ဖွင့်ပါ။",
 	"plugins.title": "အပိုဆောင်းများ",
 	"plugins.tabPlugins": "ပလပ်အင်များ",
+	"plugins.themesSkipped": "ဤပလပ်အင်၏ အပြင်အဆင်အချို့ကို ကျော်ခဲ့သည်-",
 	"plugins.stateNotInstalled": "မထည့်သွင်းရသေး",
 	"plugins.stateRunning": "အလုပ်လုပ်နေ",
 	"plugins.stateStopped": "ရပ်ထား",

@@ -488,6 +488,8 @@
 	"accounts.theme.themesDesc": "HolyArrs ਤੁਹਾਨੂੰ ਕਿਵੇਂ ਦਿਸਦਾ ਹੈ। ਤੁਹਾਡੀ ਚੋਣ ਹਰ ਡਿਵਾਈਸ 'ਤੇ ਤੁਹਾਡੇ ਨਾਲ ਜਾਂਦੀ ਹੈ।",
 	"accounts.theme.builtIn": "ਪਹਿਲਾਂ ਤੋਂ ਮੌਜੂਦ",
 	"accounts.theme.mine": "ਮੇਰੀਆਂ ਥੀਮਾਂ",
+	"accounts.theme.fromPlugins": "ਪਲੱਗਇਨਾਂ ਤੋਂ",
+	"accounts.theme.byPlugin": "{name} ਤੋਂ",
 	"accounts.theme.mineEmpty": "ਜੋ ਥੀਮਾਂ ਤੁਸੀਂ ਬਣਾਉਂਦੇ ਜਾਂ ਇੰਪੋਰਟ ਕਰਦੇ ਹੋ, ਉਹ ਇੱਥੇ ਦਿਸਣਗੀਆਂ।",
 	"accounts.theme.inUse": "ਵਰਤੋਂ ਵਿੱਚ",
 	"accounts.theme.lightDark": "ਹਲਕਾ ਅਤੇ ਗੂੜ੍ਹਾ",

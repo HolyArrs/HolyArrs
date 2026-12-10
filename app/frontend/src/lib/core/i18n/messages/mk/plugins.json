@@ -15,6 +15,7 @@
 	"plugins.pageEnded": "Оваа страница е затворена. Отвори ја повторно од Додатоци.",
 	"plugins.title": "Додатоци",
 	"plugins.tabPlugins": "Приклучоци",
+	"plugins.themesSkipped": "Некои теми од овој приклучок беа прескокнати:",
 	"plugins.stateNotInstalled": "Не е инсталиран",
 	"plugins.stateRunning": "Работи",
 	"plugins.stateStopped": "Запрен",

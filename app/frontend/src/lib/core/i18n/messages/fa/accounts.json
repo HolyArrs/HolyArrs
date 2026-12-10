@@ -488,6 +488,8 @@
 	"accounts.theme.themesDesc": "HolyArrs برای شما چه شکلی است. انتخاب شما در همهٔ دستگاه‌ها همراهتان است.",
 	"accounts.theme.builtIn": "داخلی",
 	"accounts.theme.mine": "پوسته‌های من",
+	"accounts.theme.fromPlugins": "از پلاگین‌ها",
+	"accounts.theme.byPlugin": "از {name}",
 	"accounts.theme.mineEmpty": "پوسته‌هایی که می‌سازید یا وارد می‌کنید اینجا نشان داده می‌شوند.",
 	"accounts.theme.inUse": "در حال استفاده",
 	"accounts.theme.lightDark": "روشن و تیره",

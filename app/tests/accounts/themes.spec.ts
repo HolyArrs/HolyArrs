@@ -144,3 +144,16 @@ test('Add-ons › Themes lists the same themes, picks one, and the old Plugins a
 	await own.getByRole('radiogroup', { name: 'Built in' }).getByRole('radio', { name: /HolyArrs/ }).click();
 	await expect(own.locator('html')).not.toHaveAttribute('data-glow', /./);
 });
+
+test('a plugin\'s themes show under From plugins with its name', async () => {
+	const sunset = { format: 1, id: 'sunset', name: 'Sunset', author: '', version: '', light: { bg: '#fff8f0', 'surface-1': '#ffffff', 'surface-2': '#f2f2f4', 'surface-3': '#e9e9ec', line: '#e0e0e0', 'line-strong': '#cccccc', text: '#201010', 'text-muted': '#6e6e73', 'text-faint': '#8e8e93', accent: '#d04020', 'accent-text': '#b03010', ok: '#248a3d', wait: '#b25000', fail: '#d70015', info: '#0071e3', scrim: 'rgb(0 0 0 / 40%)' }, type: { display: 'geist', ui: 'geist', weight: 700, uppercase: false, tracking: 0 }, shape: { radius: 12, border: 1, shadow: 'soft' }, effects: { glass: false, glow: false, pattern: 'none', motion: 'normal' } };
+	await own.route('**/api/v1/my/themes', async (r) => {
+		if (r.request().method() !== 'GET') return r.continue();
+		const res = await r.fetch();
+		await r.fulfill({ response: res, json: { ...(await res.json()), plugins: [{ plugin: 'sun-pack', plugin_name: 'Sun pack', theme: sunset }] } });
+	});
+	await own.goto('/add-ons/themes');
+	const group = own.getByRole('radiogroup', { name: 'From plugins' });
+	await expect(group.getByRole('radio', { name: /Sunset/ })).toContainText('From Sun pack');
+	await own.unroute('**/api/v1/my/themes');
+});

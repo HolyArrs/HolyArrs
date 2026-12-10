@@ -488,6 +488,8 @@
 	"accounts.theme.themesDesc": "Kuidas HolyArrs sinu jaoks välja näeb. Sinu valik järgneb sulle igasse seadmesse.",
 	"accounts.theme.builtIn": "Sisseehitatud",
 	"accounts.theme.mine": "Minu teemad",
+	"accounts.theme.fromPlugins": "Pluginatelt",
+	"accounts.theme.byPlugin": "Allikas: {name}",
 	"accounts.theme.mineEmpty": "Siin näed teemasid, mille lood või impordid.",
 	"accounts.theme.inUse": "Kasutusel",
 	"accounts.theme.lightDark": "Hele ja tume",

@@ -15,6 +15,7 @@
 	"plugins.pageEnded": "یہ صفحہ بند ہو گیا ہے۔ اسے ایڈ آنز سے دوبارہ کھولیں۔",
 	"plugins.title": "ایڈ آنز",
 	"plugins.tabPlugins": "پلگ اِنز",
+	"plugins.themesSkipped": "اس پلگ اِن کی کچھ تھیمز چھوڑ دی گئیں:",
 	"plugins.stateNotInstalled": "انسٹال نہیں",
 	"plugins.stateRunning": "چل رہا ہے",
 	"plugins.stateStopped": "رکا ہوا",

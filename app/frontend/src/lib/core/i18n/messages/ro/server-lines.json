@@ -2564,5 +2564,10 @@
 	"server.accounts.custom-css-can-t-contain-style": "CSS-ul personalizat nu poate conține </style>.",
 	"server.accounts.no-such-theme": "tema nu există",
 	"server.accounts.this-is-not-a-theme-file": "Acesta nu este un fișier de temă pe care HolyArrs îl poate citi ({error}).",
-	"server.accounts.you-can-keep-up-to-themes": "Poți păstra cel mult {ownthemesmax} teme. Șterge una ca să adaugi alta."
+	"server.accounts.you-can-keep-up-to-themes": "Poți păstra cel mult {ownthemesmax} teme. Șterge una ca să adaugi alta.",
+	"server.plugins.only-the-first-theme-files-are": "Se folosesc doar primele {maxthemes} fișiere de temă; au fost listate {list}.",
+	"server.plugins.skipped-theme-it-could-not-be": "Tema {rel} a fost omisă: nu a putut fi citită.",
+	"server.plugins.skipped-theme-it-is-not-a": "Tema {rel} a fost omisă: nu este un fișier de temă valid ({err}).",
+	"server.plugins.skipped-theme-its-id-is-already": "Tema {rel} a fost omisă: id-ul {id} este deja folosit.",
+	"server.plugins.theme-files-were-not-all-read": "Nu toate fișierele de temă au fost citite la timp; instalează din nou."
 }

@@ -29,11 +29,13 @@ const customCSSMax = 64 << 10
 
 var accentRe = regexp.MustCompile(`^#[0-9a-f]{6}$`)
 
-// ThemePick is what a person picked: a built-in theme by id, or one of
-// their own themes (Mine), shown light, dark or following the system.
+// ThemePick is what a person picked: a built-in theme by id, one of
+// their own themes (Mine) or a theme a plugin brings (Plugin and ID),
+// shown light, dark or following the system.
 type ThemePick struct {
 	ID          string `json:"id"`
 	Mine        int64  `json:"mine,omitempty"`
+	Plugin      string `json:"plugin,omitempty"`
 	Mode        string `json:"mode"`
 	Accent      string `json:"accent"`
 	ColourBlind bool   `json:"colour_blind"`
@@ -74,6 +76,14 @@ func (a *Auth) getMyTheme(w http.ResponseWriter, r *http.Request) {
 	v.Pick = v.Default
 	if s != "" && json.Unmarshal([]byte(s), &v.Pick) == nil {
 		v.Saved = true
+	}
+	if v.Pick.Plugin != "" {
+		if t, ok := a.pluginTheme(v.Pick.Plugin, v.Pick.ID); ok {
+			v.Theme = &t
+		} else {
+			// The plugin was stopped or removed: the server default takes over.
+			v.Pick = v.Default
+		}
 	}
 	if v.Pick.Mine > 0 {
 		js, err := ownThemeJSON(r.Context(), a.s.Read(), me.UserID, v.Pick.Mine)
@@ -119,7 +129,11 @@ func (a *Auth) listMyThemes(w http.ResponseWriter, r *http.Request) {
 	for i := range list {
 		_ = json.Unmarshal([]byte(list[i].raw), &list[i].Theme)
 	}
-	writeJSON(w, http.StatusOK, map[string]any{"themes": list, "max": ownThemesMax})
+	plugins := a.pluginThemes()
+	if plugins == nil {
+		plugins = []PluginTheme{}
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"themes": list, "max": ownThemesMax, "plugins": plugins})
 }
 
 func (a *Auth) addMyTheme(w http.ResponseWriter, r *http.Request) {
@@ -307,6 +321,16 @@ func (a *Auth) checkPick(r *http.Request, p *ThemePick, userID int64) string {
 	if p.Accent != "" && !accentRe.MatchString(p.Accent) {
 		return "pick an accent colour like #e5352b, or leave it empty"
 	}
+	if p.Plugin != "" {
+		if userID == 0 {
+			return "pick one of the built-in themes"
+		}
+		if _, ok := a.pluginTheme(p.Plugin, p.ID); !ok {
+			return "no such theme"
+		}
+		p.Mine = 0
+		return ""
+	}
 	if p.Mine > 0 {
 		if userID == 0 {
 			return "pick one of the built-in themes"
@@ -349,4 +373,32 @@ func nudgedOrEmpty(n []ThemeNudge) []ThemeNudge {
 		return []ThemeNudge{}
 	}
 	return n
+}
+
+// PluginTheme is a theme an installed plugin that is on brings; read-only,
+// listed with the plugin's name.
+type PluginTheme struct {
+	Plugin     string    `json:"plugin"`
+	PluginName string    `json:"plugin_name"`
+	Theme      ThemeFile `json:"theme"`
+}
+
+// SetPluginThemes hands Auth the plugin engine's theme list; set once at start.
+func (a *Auth) SetPluginThemes(f func() []PluginTheme) { a.pluginThemeList.Store(&f) }
+
+func (a *Auth) pluginThemes() []PluginTheme {
+	if f := a.pluginThemeList.Load(); f != nil && *f != nil {
+		return (*f)()
+	}
+	return nil
+}
+
+// pluginTheme finds one plugin theme; false once its plugin is off or gone.
+func (a *Auth) pluginTheme(plugin, id string) (ThemeFile, bool) {
+	for _, t := range a.pluginThemes() {
+		if t.Plugin == plugin && t.Theme.ID == id {
+			return t.Theme, true
+		}
+	}
+	return ThemeFile{}, false
 }

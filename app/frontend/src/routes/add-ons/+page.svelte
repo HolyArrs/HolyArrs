@@ -24,6 +24,7 @@
 	import { abilities, newAbilities, noLockNotice, categories, categoryLabel, categoryOf, developers, findPlugins, hasUpdate, inTab, notices, pluginAbout, pluginState, pluginBadge as badge, showsNoLockCard, showsNoNetLockCard, showsNoLockTag, shownName, shownVersion, sortPlugins, stateLabel, canStart, foldersMissing, isNew, freshUpdate, trendingIds, shortCount, shortDate as shortDay, numDate as numDay, pluginIcon, devPicture, isProject, brokenPics as broken, settingsPage, readPluginsLook, savePluginsLook, type PluginsLook, type Plugin, type PluginOverview, type PluginSort, type PluginTab } from '#lib/plugins/index.ts';
 	import Avatar from '#lib/ui/Avatar.svelte';
 	import AddOnsTabs from './AddOnsTabs.svelte';
+	import { serverWords } from '#lib/core/i18n/server-words.ts';
 	import { DlFind } from '#lib/downloads/index.ts';
 	import { barTools, barLead, pluginScope } from '#lib/core/search-field.svelte.ts';
 	import Menu, { type MenuItem } from '#lib/ui/Menu.svelte';
@@ -469,6 +470,7 @@
 	{/if}
 	<DevActions {sel} {ov} {busy} {removing} {act} {askRemove} part="test" />
 	{#if sel.install_error && !sel.install_step && sel.installed}<p class="xs ierr dlg" data-testid="plugin-install-error"><Icon name="alert" size={13} /><span>{sel.install_error}</span></p>{/if}
+	{#if sel.installed && sel.theme_warnings?.length}<div class="xs muted dlg" data-testid="plugin-theme-warnings"><p>{t('plugins.themesSkipped')}</p><ul>{#each sel.theme_warnings as w (w)}<li dir="auto">{serverWords(w)}</li>{/each}</ul></div>{/if}
 {/snippet}
 
 {#if owner}<AddOnsTabs />{/if}
