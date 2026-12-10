@@ -14,7 +14,7 @@
 	"settings.alerts.removeFailed": "Alert ہٹایا نہیں جا سکا",
 	"settings.alerts.title": "الرٹس",
 	"settings.alerts.add": "الرٹ شامل کریں",
-	"settings.alerts.lead": "ہر کسی کو یہ پیغامات HolyArrs کے اندر ان کے Requests صفحے پر بھی ملتے ہیں۔ ای میل اور Discord کے لیے، ہر شخص My account میں اپنا پتہ یا Discord user ID شامل کرتا ہے۔",
+	"settings.alerts.lead": "ہر کسی کو یہ پیغامات HolyArrs کے اندر ان کے درخواستیں صفحے پر بھی ملتے ہیں۔ ای میل اور Discord کے لیے، ہر شخص My account میں اپنا پتہ یا Discord user ID شامل کرتا ہے۔",
 	"settings.alerts.change": "{name} بدلیں",
 	"settings.alerts.name": "نام",
 	"settings.alerts.kind": "قسم",

@@ -29,7 +29,7 @@
 	"settings.thisApp.saveFolder": "Downloader သိမ်းဆည်း folder",
 	"settings.thisApp.confirmPasswordLabel": "path များ ကြည့်ရန် My account တွင် သင့်စကားဝှက်ကို အတည်ပြုပါ",
 	"settings.thisApp.openAccount": "My account ကို ဖွင့်ရန်",
-	"settings.thisApp.needsPermission": "Settings ခွင့်ပြုချက် လိုသည်",
+	"settings.thisApp.needsPermission": "ဆက်တင်များ ခွင့်ပြုချက် လိုသည်",
 	"settings.thisApp.urlBase": "URL base",
 	"settings.thisApp.urlBaseDesc": "reverse proxy များအတွက်၊ ဥပမာ /holyarrs။ မလိုလျှင် အလွတ်။",
 	"settings.thisApp.inUse": "ယခု သုံးနေသည်: {value}",

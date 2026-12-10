@@ -127,7 +127,7 @@
 	"settings.subtitles.cleanOverlapHint": "ਹਰ ਲਾਈਨ ਅਗਲੀ ਦੇ ਸ਼ੁਰੂ ਹੋਣ ਤੋਂ ਦੋ ਫ਼ਰੇਮ ਪਹਿਲਾਂ ਖ਼ਤਮ ਹੁੰਦੀ ਹੈ।",
 	"settings.subtitles.cleanNote": "ਸਿਰਫ਼ SRT ਸਬਟਾਈਟਲ ਸਾਫ਼ ਹੁੰਦੇ ਹਨ। ਲਿਆਂਦਾ ਗਿਆ ਅਸਲ ਸਬਟਾਈਟਲ ਹੋਲਡਿੰਗ ਫੋਲਡਰ ਵਿੱਚ ਰਹਿੰਦਾ ਹੈ, ਅਤੇ History ਦਿਖਾਉਂਦੀ ਹੈ ਕਿ ਕੀ ਬਦਲਿਆ।",
 	"settings.subtitles.cleanAll": "ਹੁਣੇ ਹਰ ਸਬਟਾਈਟਲ ਸਾਫ਼ ਕਰੋ",
-	"settings.subtitles.cleanAllQueued": "Library ਦਾ ਹਰ ਸਬਟਾਈਟਲ ਸਾਫ਼ ਹੋ ਰਿਹਾ ਹੈ",
+	"settings.subtitles.cleanAllQueued": "ਲਾਇਬ੍ਰੇਰੀ ਦਾ ਹਰ ਸਬਟਾਈਟਲ ਸਾਫ਼ ਹੋ ਰਿਹਾ ਹੈ",
 	"settings.subtitles.cleanAllFailed": "ਸਫ਼ਾਈ ਸ਼ੁਰੂ ਨਹੀਂ ਹੋ ਸਕੀ",
 	"settings.subtitles.cleanFound": "ਹੋਰ ਐਪਾਂ ਦੇ ਸਬਟਾਈਟਲ ਵੀ ਸਾਫ਼ ਕਰੋ",
 	"settings.subtitles.cleanFoundAsk": "ਹੋਰ ਐਪਾਂ ਵੱਲੋਂ ਤੁਹਾਡੀਆਂ ਵੀਡੀਓਜ਼ ਕੋਲ ਸੇਵ ਕੀਤੇ ਸਬਟਾਈਟਲ, ਜਿਵੇਂ Bazarr ਦੇ, ਵੀ ਸਾਫ਼ ਕਰਨੇ ਹਨ? ਉਨ੍ਹਾਂ ਦੇ ਅਸਲ ਹੋਲਡਿੰਗ ਫੋਲਡਰ ਵਿੱਚ ਜਾਂਦੇ ਹਨ।",

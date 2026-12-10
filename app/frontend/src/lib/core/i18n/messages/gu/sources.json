@@ -113,7 +113,7 @@
 	"sources.groups.emptyTitle": "હજી કોઈ releases નથી",
 	"sources.groups.emptyText": "તમે અનુસરો છો તે ગ્રુપના releases આગલી ફીડ તપાસથી અહીં દેખાશે. ફીડ તપાસ દર 15 મિનિટે ચાલે છે.",
 	"sources.groups.seeders": "Seeders: {n}",
-	"sources.groups.inLibrary": "Library માં: {name}",
+	"sources.groups.inLibrary": "લાઇબ્રેરી માં: {name}",
 	"sources.groups.add": "ઉમેરો",
 	"sources.groups.download": "ડાઉનલોડ કરો",
 	"sources.groups.sent": "મોકલ્યું",

@@ -125,7 +125,7 @@
 	"settings.subtitles.cleanSpacing": "अंतर आणि विरामचिन्हे दुरुस्त करा",
 	"settings.subtitles.cleanOverlap": "एकमेकांवर येणाऱ्या ओळी दुरुस्त करा",
 	"settings.subtitles.cleanOverlapHint": "प्रत्येक ओळ पुढची सुरू होण्याच्या दोन फ्रेम आधी संपते.",
-	"settings.subtitles.cleanNote": "फक्त SRT सबटायटल्स साफ होतात. आणलेले मूळ सबटायटल holding फोल्डरमध्ये राहते, आणि History मध्ये काय बदलले ते दिसते.",
+	"settings.subtitles.cleanNote": "फक्त SRT सबटायटल्स साफ होतात. आणलेले मूळ सबटायटल holding फोल्डरमध्ये राहते, आणि इतिहासमध्ये काय बदलले ते दिसते.",
 	"settings.subtitles.cleanAll": "आता प्रत्येक सबटायटल साफ करा",
 	"settings.subtitles.cleanAllQueued": "लायब्ररीतील प्रत्येक सबटायटल साफ होत आहे",
 	"settings.subtitles.cleanAllFailed": "साफसफाई सुरू करता आली नाही",

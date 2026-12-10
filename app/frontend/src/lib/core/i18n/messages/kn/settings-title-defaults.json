@@ -4,7 +4,7 @@
 	"settings.titleDefaults.titleReadOnly": "ಚಲನಚಿತ್ರ ಮತ್ತು ಟಿವಿ ಡೀಫಾಲ್ಟ್‌ಗಳು, ಓದಲು ಮಾತ್ರ",
 	"settings.titleDefaults.readOnly": "ಇವನ್ನು ಬದಲಾಯಿಸಲು ಸೆಟ್ಟಿಂಗ್ಸ್ ಅನುಮತಿ ಬೇಕು.",
 	"settings.titleDefaults.movies": "ಚಲನಚಿತ್ರಗಳು",
-	"settings.titleDefaults.folder": "Library ಫೋಲ್ಡರ್",
+	"settings.titleDefaults.folder": "ಲೈಬ್ರರಿ ಫೋಲ್ಡರ್",
 	"settings.titleDefaults.firstMovie": "ಮೊದಲ ಚಲನಚಿತ್ರ ಫೋಲ್ಡರ್",
 	"settings.titleDefaults.quality": "ಗುಣಮಟ್ಟ",
 	"settings.titleDefaults.folderQuality": "ಫೋಲ್ಡರ್‌ನ ಸ್ವಂತ ಗುಣಮಟ್ಟ",
@@ -24,5 +24,5 @@
 	"settings.titleDefaults.order": "ಎಪಿಸೋಡ್ ಕ್ರಮ",
 	"settings.titleDefaults.details": "ವಿವರಗಳು ಇಲ್ಲಿಂದ",
 	"settings.titleDefaults.tvdbKey": "TheTVDB ಗೆ ನಿಮ್ಮದೇ ಕೀ ಬೇಕು. ಬಳಸಲು <a>ಒಂದನ್ನು ಸೇರಿಸಿ</a>.",
-	"settings.titleDefaults.where": "ಪ್ರತಿ <a>Library ಫೋಲ್ಡರ್</a> ಗೆ ತನ್ನದೇ ಗುಣಮಟ್ಟ ಸೆಟ್ ಇದೆ. <a2>ವಿನಂತಿ ನಿಯಮಗಳು</a2> ಮತ್ತು <a3>ಹೊರಗಿನ ಪಟ್ಟಿಗಳು</a3> ತಮ್ಮದೇ ಆಯ್ಕೆಗಳನ್ನು ಇಡುತ್ತವೆ."
+	"settings.titleDefaults.where": "ಪ್ರತಿ <a>ಲೈಬ್ರರಿ ಫೋಲ್ಡರ್</a> ಗೆ ತನ್ನದೇ ಗುಣಮಟ್ಟ ಸೆಟ್ ಇದೆ. <a2>ವಿನಂತಿ ನಿಯಮಗಳು</a2> ಮತ್ತು <a3>ಹೊರಗಿನ ಪಟ್ಟಿಗಳು</a3> ತಮ್ಮದೇ ಆಯ್ಕೆಗಳನ್ನು ಇಡುತ್ತವೆ."
 }

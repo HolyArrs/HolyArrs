@@ -106,7 +106,7 @@
 	"shows.versions.newSeasonsLabel": "አዳዲስ ምዕራፎች",
 	"shows.versions.newSeasonsGo": "የጎደሉ ክፍሎችን አምጣ",
 	"shows.versions.newSeasonsSearching": "የ{name} የጎደሉ ክፍሎችን በመፈለግ ላይ",
-	"shows.versions.newSeasonsNoFolder": "መጀመሪያ HolyArrs ሊጽፍበት የሚችል ሌላ የትዕይንት አቃፊ ያክሉ (Settings > Library folders)።",
+	"shows.versions.newSeasonsNoFolder": "መጀመሪያ HolyArrs ሊጽፍበት የሚችል ሌላ የትዕይንት አቃፊ ያክሉ (ቅንብሮች > የቤተ-መጽሐፍት አቃፊዎች)።",
 	"shows.sheet.noSubs": "ንዑስ ርዕሶች የሉም",
 	"shows.sheet.default": "ነባሪ",
 	"shows.sheet.noneSet": "{head} · ምንም አልተዘጋጀም",

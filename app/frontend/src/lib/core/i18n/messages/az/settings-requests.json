@@ -40,7 +40,7 @@
 	"settings.requests.plexFriendsNone": "Hələ Plex-dən heç kim idxal olunmayıb.",
 	"settings.requests.plexFriendsRead": "İzləmə siyahısı yoxlandı {when}",
 	"settings.requests.plexFriendsNotYet": "İzləmə siyahısı hələ yoxlanmayıb",
-	"settings.requests.plexFriendsAsked": "Sorğular: {n}",
+	"settings.requests.plexFriendsAsked": "İstəklər: {n}",
 	"settings.requests.fourK": "4K nüsxə",
 	"settings.requests.fourKDesc": "Təsdiqlənmiş 4K sorğuları hara gedir və necə seçilir",
 	"settings.requests.fourKSameFolder": "Digər sorğular kimi",

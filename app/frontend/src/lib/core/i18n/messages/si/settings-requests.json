@@ -76,7 +76,7 @@
 	"settings.requests.streamingSkipHint": "ඔබේ සේවාවකින් එකක ඇති චිත්‍රපට හෝ දර්ශන ඉල්ලීමක් එය ස්ට්‍රීම් වන තැන කියන සටහනක් සමඟ ප්‍රතික්ෂේප වේ. කෙසේ වෙතත් බාගැනීමට එය නැවත අනුමත කරන්න.",
 	"settings.requests.cleanup": "මගේ සේවාවල ඇති බාගැනීම්",
 	"settings.requests.cleanupDesc": "ඔබේ සේවාවල ස්ට්‍රීම් වන ගොනු ඇති චිත්‍රපට සහ දර්ශන සොයයි. ඔබ එක් එක් එක තහවුරු කරන තුරු කිසිවක් ඉවත් නොවේ.",
-	"settings.requests.cleanupCheck": "මගේ Library පරීක්ෂා කරන්න",
+	"settings.requests.cleanupCheck": "මගේ පුස්තකාලය පරීක්ෂා කරන්න",
 	"settings.requests.cleanupSaveFirst": "පළමුව ඔබේ වෙනස්කම් සුරකින්න.",
 	"settings.requests.cleanupRunning": "{total} න් {n}ක් පරීක්ෂා කළා…",
 	"settings.requests.cleanupFound": "ඔබේ සේවාවල: {n}, {size} භාවිත කරයි.",

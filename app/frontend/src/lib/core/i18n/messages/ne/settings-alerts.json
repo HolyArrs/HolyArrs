@@ -1,7 +1,7 @@
 {
 	"settings.alerts.groupRequests": "माग",
 	"settings.alerts.groupRequestsHint": "नयाँ माग र निर्णय",
-	"settings.alerts.groupLibrary": "Library",
+	"settings.alerts.groupLibrary": "लाइब्रेरी",
 	"settings.alerts.groupLibraryHint": "डाउनलोड, import र समस्या। इमेल स्टाफलाई जान्छ।",
 	"settings.alerts.email": "इमेल",
 	"settings.alerts.packSaved": "प्याक Alert सेभ गरियो",
@@ -14,7 +14,7 @@
 	"settings.alerts.removeFailed": "Alert हटाउन सकिएन",
 	"settings.alerts.title": "Alert",
 	"settings.alerts.add": "Alert थप्नुहोस्",
-	"settings.alerts.lead": "सबैले यी सन्देश HolyArrs भित्र आफ्नो Requests पेजमा पनि पाउँछन्। इमेल र Discord का लागि, प्रत्येक व्यक्तिले My account मा आफ्नो ठेगाना वा Discord user ID थप्छन्।",
+	"settings.alerts.lead": "सबैले यी सन्देश HolyArrs भित्र आफ्नो अनुरोधहरू पेजमा पनि पाउँछन्। इमेल र Discord का लागि, प्रत्येक व्यक्तिले My account मा आफ्नो ठेगाना वा Discord user ID थप्छन्।",
 	"settings.alerts.change": "{name} बदल्नुहोस्",
 	"settings.alerts.name": "नाम",
 	"settings.alerts.kind": "प्रकार",

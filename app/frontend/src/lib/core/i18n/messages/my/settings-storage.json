@@ -6,7 +6,7 @@
 	"settings.storage.total": "စုစုပေါင်း",
 	"settings.storage.diskFree": "ဤ disk တွင် {free} လွတ်သည်",
 	"settings.storage.part.metadata": "ပြင်ပဝန်ဆောင်မှုများမှ အသေးစိတ်",
-	"settings.storage.part.explore": "Explore အကြံပြုချက်များ",
+	"settings.storage.part.explore": "ရှာဖွေကြည့်ရန် အကြံပြုချက်များ",
 	"settings.storage.part.artwork": "ပုံများ",
 	"settings.storage.part.history": "မှတ်တမ်း",
 	"settings.storage.part.backups": "Backup များ",

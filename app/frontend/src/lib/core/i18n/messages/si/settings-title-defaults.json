@@ -4,7 +4,7 @@
 	"settings.titleDefaults.titleReadOnly": "චිත්‍රපට සහ TV පෙරනිමි, කියවීමට පමණි",
 	"settings.titleDefaults.readOnly": "මේවා වෙනස් කිරීමට settings අවසරය අවශ්‍යයි.",
 	"settings.titleDefaults.movies": "චිත්‍රපට",
-	"settings.titleDefaults.folder": "Library ෆෝල්ඩරය",
+	"settings.titleDefaults.folder": "පුස්තකාල ෆෝල්ඩරය",
 	"settings.titleDefaults.firstMovie": "පළමු චිත්‍රපට ෆෝල්ඩරය",
 	"settings.titleDefaults.quality": "ගුණාත්මකභාවය",
 	"settings.titleDefaults.folderQuality": "ෆෝල්ඩරයේම ගුණාත්මකභාවය",
@@ -24,5 +24,5 @@
 	"settings.titleDefaults.order": "කථාංග අනුපිළිවෙල",
 	"settings.titleDefaults.details": "විස්තර ලබා ගන්නේ",
 	"settings.titleDefaults.tvdbKey": "TheTVDB සඳහා ඔබේම යතුරක් අවශ්‍යයි. එය භාවිත කිරීමට <a>එකක් එක් කරන්න</a>.",
-	"settings.titleDefaults.where": "සෑම <a>Library ෆෝල්ඩරයකටම</a> තමන්ගේම ගුණාත්මක කට්ටලයක් ඇත. <a2>ඉල්ලීම් නීති</a2> සහ <a3>පිටත ලැයිස්තු</a3> තමන්ගේම තේරීම් තබා ගනී."
+	"settings.titleDefaults.where": "සෑම <a>පුස්තකාල ෆෝල්ඩරයකටම</a> තමන්ගේම ගුණාත්මක කට්ටලයක් ඇත. <a2>ඉල්ලීම් නීති</a2> සහ <a3>පිටත ලැයිස්තු</a3> තමන්ගේම තේරීම් තබා ගනී."
 }

@@ -127,7 +127,7 @@
 	"settings.subtitles.cleanOverlapHint": "Әр жол келесісі басталардан екі кадр бұрын аяқталады.",
 	"settings.subtitles.cleanNote": "Тек SRT субтитрлері тазаланады. Алынған күйдегі субтитр сақтау қалтасында күтеді, ал History не өзгергенін көрсетеді.",
 	"settings.subtitles.cleanAll": "Барлық субтитрді қазір тазалау",
-	"settings.subtitles.cleanAllQueued": "Library-дегі барлық субтитр тазалануда",
+	"settings.subtitles.cleanAllQueued": "Кітапханадағы барлық субтитр тазалануда",
 	"settings.subtitles.cleanAllFailed": "Тазалау басталмады",
 	"settings.subtitles.cleanFound": "Басқа қолданбалардың субтитрлерін де тазалау",
 	"settings.subtitles.cleanFoundAsk": "Басқа қолданбалар бейнелеріңіздің жанына сақтаған субтитрлерді, мысалы Bazarr-дікін, де тазалау керек пе? Олардың түпнұсқалары сақтау қалтасына барады.",

@@ -1,7 +1,7 @@
 {
 	"mediaservers.openIn": "Agor yn {name}",
 	"mediaservers.owned.title": "Cyfrif llyfrgelloedd fel rhai sy'n eiddo i chi",
-	"mediaservers.owned.hint": "Mae pob ffilm a sioe mewn llyfrgell sydd wedi'i throi ymlaen yma yn cyfrif fel un sy'n eiddo i chi ar Explore, tudalennau teitlau, chwilio a Cheisiadau, a dydy hi ddim yn cael ei cheisio eto. Dydy HolyArrs ddim angen y ffeiliau, felly mae hyn yn addas ar gyfer llyfrgelloedd debrid, .strm a rhai o bell.",
+	"mediaservers.owned.hint": "Mae pob ffilm a sioe mewn llyfrgell sydd wedi'i throi ymlaen yma yn cyfrif fel un sy'n eiddo i chi ar Archwilio, tudalennau teitlau, chwilio a Cheisiadau, a dydy hi ddim yn cael ei cheisio eto. Dydy HolyArrs ddim angen y ffeiliau, felly mae hyn yn addas ar gyfer llyfrgelloedd debrid, .strm a rhai o bell.",
 	"mediaservers.owned.none": "Does gan y gweinydd hwn ddim llyfrgelloedd ffilmiau na theledu.",
 	"mediaservers.owned.notRead": "Heb ei ddarllen eto",
 	"mediaservers.owned.saved": "Wedi'i gadw",

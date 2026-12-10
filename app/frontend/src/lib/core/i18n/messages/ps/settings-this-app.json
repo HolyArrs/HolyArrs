@@ -29,7 +29,7 @@
 	"settings.thisApp.saveFolder": "د Downloader د خوندي کولو فولډر",
 	"settings.thisApp.confirmPasswordLabel": "د لارو لیدلو لپاره په My account کې خپل پټنوم تایید کړه",
 	"settings.thisApp.openAccount": "My account پرانیزه",
-	"settings.thisApp.needsPermission": "د Settings اجازې ته اړتیا لري",
+	"settings.thisApp.needsPermission": "د تنظیماتو اجازې ته اړتیا لري",
 	"settings.thisApp.urlBase": "URL base",
 	"settings.thisApp.urlBaseDesc": "د ریورس پراکسي لپاره، لکه /holyarrs. د هېڅ لپاره تش.",
 	"settings.thisApp.inUse": "اوس کارېږي: {value}",

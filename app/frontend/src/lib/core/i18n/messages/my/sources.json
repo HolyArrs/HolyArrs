@@ -22,7 +22,7 @@
 	"sources.bridge.keepStop": "Source များ ထားပြီး sync ရပ်ရန်",
 	"sources.bridge.keyAgain": "သိမ်းရန် ထပ်ထည့်ပါ။",
 	"sources.bridge.keyJackett": "Jackett ၏ ပင်မစာမျက်နှာတွင်",
-	"sources.bridge.keyProwlarr": "Prowlarr › Settings › General",
+	"sources.bridge.keyProwlarr": "Prowlarr › ဆက်တင်များ › General",
 	"sources.bridge.link": "ချိတ်ရန်",
 	"sources.bridge.linkName": "{name} ကို ချိတ်ရန်",
 	"sources.bridge.movieKey": "ရုပ်ရှင်ကီး (Radarr ဘက်)",

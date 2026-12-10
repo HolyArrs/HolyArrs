@@ -29,7 +29,7 @@
 	"settings.thisApp.saveFolder": "Downloader کا محفوظ فولڈر",
 	"settings.thisApp.confirmPasswordLabel": "راستے دیکھنے کے لیے My account میں اپنا پاس ورڈ تصدیق کریں",
 	"settings.thisApp.openAccount": "My account کھولیں",
-	"settings.thisApp.needsPermission": "Settings کی اجازت چاہیے",
+	"settings.thisApp.needsPermission": "ترتیبات کی اجازت چاہیے",
 	"settings.thisApp.urlBase": "URL base",
 	"settings.thisApp.urlBaseDesc": "reverse proxies کے لیے، مثلاً /holyarrs۔ کوئی نہیں تو خالی۔",
 	"settings.thisApp.inUse": "ابھی استعمال میں: {value}",

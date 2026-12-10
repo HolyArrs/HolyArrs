@@ -35,7 +35,7 @@
 	"movies.versions.existingFolder": "भइरहेको चलचित्र फोल्डर (वैकल्पिक)",
 	"movies.versions.existingFolderHint": "तपाईंसँग भएको प्रति प्रयोग गर्न, यसको फोल्डरको नाम दिनुहोस्। नयाँका लागि खाली छोड्नुहोस्।",
 	"movies.versions.rulesLabel": "यो संस्करणका Pick नियमहरू",
-	"movies.versions.folderLabel": "यो संस्करणको Library फोल्डर",
+	"movies.versions.folderLabel": "यो संस्करणको लाइब्रेरी फोल्डर",
 	"movies.versions.cancel": "रद्द गर्नुहोस्",
 	"movies.versions.addButton": "संस्करण थप्नुहोस्",
 	"movies.versions.setEdition": "एडिसन सेट गर्नुहोस्",

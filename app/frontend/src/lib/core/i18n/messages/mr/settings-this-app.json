@@ -29,7 +29,7 @@
 	"settings.thisApp.saveFolder": "Downloader सेव्ह फोल्डर",
 	"settings.thisApp.confirmPasswordLabel": "पाथ पाहण्यासाठी My account मध्ये तुमच्या पासवर्डची पुष्टी करा",
 	"settings.thisApp.openAccount": "My account उघडा",
-	"settings.thisApp.needsPermission": "Settings परवानगी लागते",
+	"settings.thisApp.needsPermission": "सेटिंग्ज परवानगी लागते",
 	"settings.thisApp.urlBase": "URL base",
 	"settings.thisApp.urlBaseDesc": "रिव्हर्स प्रॉक्सीसाठी, उदा. /holyarrs. नसल्यास रिकामे.",
 	"settings.thisApp.inUse": "सध्या वापरात: {value}",

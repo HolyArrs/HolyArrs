@@ -669,7 +669,7 @@
 	"downloads.ht.routine.scans.label": "Ukuskena",
 	"downloads.ht.routine.searches.hint": "Ukusesha ama-Release nokuhlola ama-feed.",
 	"downloads.ht.routine.searches.label": "Ukusesha",
-	"downloads.import.copy": "Kukopishelwe eLabhulalini (kusebenzisa isikhala esengeziwe)",
+	"downloads.import.copy": "Kukopishelwe ku-Ilabhulali (kusebenzisa isikhala esengeziwe)",
 	"downloads.import.hardlink": "Kungezwe eLabhulalini (asikho isikhala esengeziwe)",
 	"downloads.import.move": "Kuthuthelwe eLabhulalini",
 	"downloads.import.noFile": "alikho ifayela elingabekwa",

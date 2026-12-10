@@ -35,7 +35,7 @@
 	"movies.versions.existingFolder": "ფილმის არსებული საქაღალდე (არასავალდებულო)",
 	"movies.versions.existingFolderHint": "არსებული ასლის გამოსაყენებლად მიუთითეთ მისი საქაღალდე. ახლისთვის დატოვეთ ცარიელი.",
 	"movies.versions.rulesLabel": "არჩევის წესები ამ ვერსიისთვის",
-	"movies.versions.folderLabel": "Library საქაღალდე ამ ვერსიისთვის",
+	"movies.versions.folderLabel": "ბიბლიოთეკის საქაღალდე ამ ვერსიისთვის",
 	"movies.versions.cancel": "გაუქმება",
 	"movies.versions.addButton": "ვერსიის დამატება",
 	"movies.versions.setEdition": "გამოცემის დაყენება",

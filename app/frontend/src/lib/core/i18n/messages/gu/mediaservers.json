@@ -1,7 +1,7 @@
 {
 	"mediaservers.openIn": "{name} માં ખોલો",
 	"mediaservers.owned.title": "લાઇબ્રેરીઓને પોતાની ગણો",
-	"mediaservers.owned.hint": "અહીં ચાલુ કરેલી લાઇબ્રેરીમાંની દરેક ફિલ્મ અને શો Explore, ટાઇટલ પેજ, શોધ અને Requests માં પોતાની ગણાય છે, અને ફરી માગવામાં આવતી નથી. HolyArrs ને ફાઇલોની જરૂર નથી, તેથી આ debrid, .strm અને remote લાઇબ્રેરીઓ માટે યોગ્ય છે.",
+	"mediaservers.owned.hint": "અહીં ચાલુ કરેલી લાઇબ્રેરીમાંની દરેક ફિલ્મ અને શો શોધખોળ, ટાઇટલ પેજ, શોધ અને વિનંતીઓ માં પોતાની ગણાય છે, અને ફરી માગવામાં આવતી નથી. HolyArrs ને ફાઇલોની જરૂર નથી, તેથી આ debrid, .strm અને remote લાઇબ્રેરીઓ માટે યોગ્ય છે.",
 	"mediaservers.owned.none": "આ સર્વર પર કોઈ ફિલ્મ કે TV લાઇબ્રેરી નથી.",
 	"mediaservers.owned.notRead": "હજુ વાંચ્યું નથી",
 	"mediaservers.owned.saved": "સાચવ્યું",

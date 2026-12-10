@@ -127,7 +127,7 @@
 	"settings.subtitles.cleanOverlapHint": "દરેક લાઇન આગલી શરૂ થાય તેના બે ફ્રેમ પહેલાં પૂરી થાય છે.",
 	"settings.subtitles.cleanNote": "ફક્ત SRT સબટાઇટલ સાફ થાય છે. મેળવેલું મૂળ સબટાઇટલ holding ફોલ્ડરમાં રહે છે, અને History બતાવે છે શું બદલાયું.",
 	"settings.subtitles.cleanAll": "હમણાં દરેક સબટાઇટલ સાફ કરો",
-	"settings.subtitles.cleanAllQueued": "Library માંનું દરેક સબટાઇટલ સાફ થાય છે",
+	"settings.subtitles.cleanAllQueued": "લાઇબ્રેરી માંનું દરેક સબટાઇટલ સાફ થાય છે",
 	"settings.subtitles.cleanAllFailed": "સફાઈ શરૂ ન થઈ શકી",
 	"settings.subtitles.cleanFound": "બીજી ઍપ્સનાં સબટાઇટલ પણ સાફ કરો",
 	"settings.subtitles.cleanFoundAsk": "બીજી ઍપ્સે તમારા વીડિયો પાસે સેવ કરેલાં સબટાઇટલ, જેમ કે Bazarr નાં, પણ સાફ કરવાં? તેમનાં મૂળ holding ફોલ્ડરમાં જાય છે.",

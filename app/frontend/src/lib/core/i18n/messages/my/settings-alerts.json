@@ -14,7 +14,7 @@
 	"settings.alerts.removeFailed": "Alert ကို မဖယ်ရှားနိုင်ပါ",
 	"settings.alerts.title": "Alert များ",
 	"settings.alerts.add": "Alert ထည့်ရန်",
-	"settings.alerts.lead": "လူတိုင်းသည် ဤမက်ဆေ့ချ်များကို HolyArrs အတွင်း ၎င်းတို့၏ Requests စာမျက်နှာတွင်လည်း ရသည်။ အီးမေးလ်နှင့် Discord အတွက် လူတစ်ဦးစီသည် My account တွင် ၎င်းတို့၏ လိပ်စာ သို့မဟုတ် Discord user ID ကို ထည့်သည်။",
+	"settings.alerts.lead": "လူတိုင်းသည် ဤမက်ဆေ့ချ်များကို HolyArrs အတွင်း ၎င်းတို့၏ တောင်းဆိုချက်များ စာမျက်နှာတွင်လည်း ရသည်။ အီးမေးလ်နှင့် Discord အတွက် လူတစ်ဦးစီသည် My account တွင် ၎င်းတို့၏ လိပ်စာ သို့မဟုတ် Discord user ID ကို ထည့်သည်။",
 	"settings.alerts.change": "{name} ကို ပြောင်းရန်",
 	"settings.alerts.name": "အမည်",
 	"settings.alerts.kind": "အမျိုးအစား",

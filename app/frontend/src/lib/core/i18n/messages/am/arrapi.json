@@ -59,7 +59,7 @@
 	"arrapi.ai.startAgain": "ከAI መተግበሪያዎ እንደገና ይጀምሩ።",
 	"arrapi.ai.loading": "በመጫን ላይ…",
 	"arrapi.ai.connected": "{name} ተገናኝቷል",
-	"arrapi.ai.connectedBody": "ወደ {name} ይመለሱ፤ ይህን ትር መዝጋት ይችላሉ። በኋላ ለማቋረጥ ቁልፉን በSettings፣ AI apps ስር ይሰርዙ።",
+	"arrapi.ai.connectedBody": "ወደ {name} ይመለሱ፤ ይህን ትር መዝጋት ይችላሉ። በኋላ ለማቋረጥ ቁልፉን በቅንብሮች፣ AI apps ስር ይሰርዙ።",
 	"arrapi.ai.notConnected": "አልተገናኘም",
 	"arrapi.ai.noAccess": "{name} ፈቃድ አላገኘም። ይህን ትር መዝጋት ይችላሉ።",
 	"arrapi.ai.wants": "{host} HolyArrsን እንደ {name} መጠቀም ይፈልጋል",

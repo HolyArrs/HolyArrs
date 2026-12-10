@@ -125,7 +125,7 @@
 	"settings.subtitles.cleanSpacing": "အကွာအဝေးနှင့် ပုဒ်ဖြတ်များ ပြင်ရန်",
 	"settings.subtitles.cleanOverlap": "ထပ်နေသော စာကြောင်းများ ပြင်ရန်",
 	"settings.subtitles.cleanOverlapHint": "စာကြောင်းတိုင်း နောက်တစ်ကြောင်း မစမီ frame နှစ်ခု အလိုတွင် ပြီးသည်။",
-	"settings.subtitles.cleanNote": "SRT စာတန်းထိုးများကိုသာ သန့်ရှင်းသည်။ ရယူထားသော မူရင်းစာတန်းထိုးသည် holding folder တွင် စောင့်နေပြီး History က ပြောင်းလဲမှုများကို ပြသည်။",
+	"settings.subtitles.cleanNote": "SRT စာတန်းထိုးများကိုသာ သန့်ရှင်းသည်။ ရယူထားသော မူရင်းစာတန်းထိုးသည် holding folder တွင် စောင့်နေပြီး မှတ်တမ်း က ပြောင်းလဲမှုများကို ပြသည်။",
 	"settings.subtitles.cleanAll": "စာတန်းထိုးအားလုံးကို ယခု သန့်ရှင်းရန်",
 	"settings.subtitles.cleanAllQueued": "Library ရှိ စာတန်းထိုးအားလုံးကို သန့်ရှင်းနေသည်",
 	"settings.subtitles.cleanAllFailed": "သန့်ရှင်းရေးကို မစနိုင်ပါ",

@@ -35,7 +35,7 @@
 	"movies.versions.existingFolder": "පවතින චිත්‍රපට ෆෝල්ඩරය (විකල්ප)",
 	"movies.versions.existingFolderHint": "ඔබ සතු පිටපතක් භාවිත කිරීමට, එහි ෆෝල්ඩරය නම් කරන්න. අලුත් එකක් සඳහා හිස්ව තබන්න.",
 	"movies.versions.rulesLabel": "මෙම අනුවාදය සඳහා තේරීම් නීති",
-	"movies.versions.folderLabel": "මෙම අනුවාදය සඳහා Library ෆෝල්ඩරය",
+	"movies.versions.folderLabel": "මෙම අනුවාදය සඳහා පුස්තකාල ෆෝල්ඩරය",
 	"movies.versions.cancel": "අවලංගු කරන්න",
 	"movies.versions.addButton": "අනුවාදය එක් කරන්න",
 	"movies.versions.setEdition": "සංස්කරණය සකසන්න",

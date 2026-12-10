@@ -4,7 +4,7 @@
 	"settings.titleDefaults.titleReadOnly": "Фильмдер мен ТВ әдепкі мәндері, тек оқу",
 	"settings.titleDefaults.readOnly": "Бұларды өзгерту үшін баптаулар рұқсаты керек.",
 	"settings.titleDefaults.movies": "Фильмдер",
-	"settings.titleDefaults.folder": "Library қалтасы",
+	"settings.titleDefaults.folder": "Кітапхана қалтасы",
 	"settings.titleDefaults.firstMovie": "Бірінші фильм қалтасы",
 	"settings.titleDefaults.quality": "Сапа",
 	"settings.titleDefaults.folderQuality": "Қалтаның өз сапасы",
@@ -24,5 +24,5 @@
 	"settings.titleDefaults.order": "Эпизодтар реті",
 	"settings.titleDefaults.details": "Мәліметтер көзі",
 	"settings.titleDefaults.tvdbKey": "TheTVDB үшін өз кілтіңіз керек. Қолдану үшін <a>біреуін қосыңыз</a>.",
-	"settings.titleDefaults.where": "Әр <a>Library қалтасының</a> өз сапа жиыны бар. <a2>Сұрау ережелері</a2> мен <a3>Сыртқы тізімдер</a3> өз таңдауларын сақтайды."
+	"settings.titleDefaults.where": "Әр <a>Кітапхана қалтасының</a> өз сапа жиыны бар. <a2>Сұрау ережелері</a2> мен <a3>Сыртқы тізімдер</a3> өз таңдауларын сақтайды."
 }

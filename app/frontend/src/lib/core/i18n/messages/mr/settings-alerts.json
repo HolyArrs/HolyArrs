@@ -14,7 +14,7 @@
 	"settings.alerts.removeFailed": "Alert काढता आला नाही",
 	"settings.alerts.title": "Alerts",
 	"settings.alerts.add": "Alert जोडा",
-	"settings.alerts.lead": "प्रत्येकाला हे संदेश HolyArrs मध्येही, त्यांच्या Requests पेजवर मिळतात. ईमेल आणि Discord साठी, प्रत्येक व्यक्ती My account मध्ये आपला पत्ता किंवा Discord user ID जोडते.",
+	"settings.alerts.lead": "प्रत्येकाला हे संदेश HolyArrs मध्येही, त्यांच्या विनंत्या पेजवर मिळतात. ईमेल आणि Discord साठी, प्रत्येक व्यक्ती My account मध्ये आपला पत्ता किंवा Discord user ID जोडते.",
 	"settings.alerts.change": "{name} बदला",
 	"settings.alerts.name": "नाव",
 	"settings.alerts.kind": "प्रकार",

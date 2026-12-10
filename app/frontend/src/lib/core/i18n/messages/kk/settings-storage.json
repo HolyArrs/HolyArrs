@@ -6,7 +6,7 @@
 	"settings.storage.total": "барлығы",
 	"settings.storage.diskFree": "Бұл дискте {free} бос",
 	"settings.storage.part.metadata": "Сыртқы қызметтерден мәліметтер",
-	"settings.storage.part.explore": "Explore ұсыныстары",
+	"settings.storage.part.explore": "Шолу ұсыныстары",
 	"settings.storage.part.artwork": "Суреттер",
 	"settings.storage.part.history": "Тарих",
 	"settings.storage.part.backups": "Сақтық көшірмелер",

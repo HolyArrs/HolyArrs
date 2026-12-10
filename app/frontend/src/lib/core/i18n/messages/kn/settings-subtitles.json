@@ -127,7 +127,7 @@
 	"settings.subtitles.cleanOverlapHint": "ಪ್ರತಿ ಸಾಲು ಮುಂದಿನದು ಆರಂಭವಾಗುವ ಎರಡು ಫ್ರೇಮ್ ಮೊದಲು ಮುಗಿಯುತ್ತದೆ.",
 	"settings.subtitles.cleanNote": "SRT ಉಪಶೀರ್ಷಿಕೆಗಳನ್ನು ಮಾತ್ರ ಸ್ವಚ್ಛಗೊಳಿಸಲಾಗುತ್ತದೆ. ಪಡೆದಂತೆಯೇ ಇರುವ ಉಪಶೀರ್ಷಿಕೆ ಹಿಡಿದಿಡುವ ಫೋಲ್ಡರ್‌ನಲ್ಲಿ ಕಾಯುತ್ತದೆ, ಏನು ಬದಲಾಯಿತು ಎಂದು History ತೋರಿಸುತ್ತದೆ.",
 	"settings.subtitles.cleanAll": "ಈಗ ಎಲ್ಲಾ ಉಪಶೀರ್ಷಿಕೆಗಳನ್ನು ಸ್ವಚ್ಛಗೊಳಿಸಿ",
-	"settings.subtitles.cleanAllQueued": "Library ಯ ಎಲ್ಲಾ ಉಪಶೀರ್ಷಿಕೆಗಳನ್ನು ಸ್ವಚ್ಛಗೊಳಿಸಲಾಗುತ್ತಿದೆ",
+	"settings.subtitles.cleanAllQueued": "ಲೈಬ್ರರಿಯ ಎಲ್ಲಾ ಉಪಶೀರ್ಷಿಕೆಗಳನ್ನು ಸ್ವಚ್ಛಗೊಳಿಸಲಾಗುತ್ತಿದೆ",
 	"settings.subtitles.cleanAllFailed": "ಸ್ವಚ್ಛಗೊಳಿಸುವಿಕೆ ಪ್ರಾರಂಭಿಸಲಾಗಲಿಲ್ಲ",
 	"settings.subtitles.cleanFound": "ಇತರ ಆ್ಯಪ್‌ಗಳ ಉಪಶೀರ್ಷಿಕೆಗಳನ್ನೂ ಸ್ವಚ್ಛಗೊಳಿಸಿ",
 	"settings.subtitles.cleanFoundAsk": "ಇತರ ಆ್ಯಪ್‌ಗಳು ನಿಮ್ಮ ವೀಡಿಯೊಗಳ ಪಕ್ಕ ಉಳಿಸಿದ ಉಪಶೀರ್ಷಿಕೆಗಳನ್ನು, ಉದಾ Bazarr ನವು, ಸಹ ಸ್ವಚ್ಛಗೊಳಿಸಬೇಕೇ? ಅವುಗಳ ಮೂಲಗಳು ಹಿಡಿದಿಡುವ ಫೋಲ್ಡರ್‌ಗೆ ಹೋಗುತ್ತವೆ.",

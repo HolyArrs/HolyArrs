@@ -25,7 +25,7 @@
 	"settings.thisApp.countHint": "Бұл орнатуды ел бойынша жалпы санға қосады. Басқа ештеңе жіберілмейді.",
 	"settings.thisApp.storage": "Қойма",
 	"settings.thisApp.storageDesc": "Контейнер ішіндегі жолдар. HolyArrs деректері config ішінде.",
-	"settings.thisApp.libraryFolder": "Library қалтасы",
+	"settings.thisApp.libraryFolder": "Кітапхана қалтасы",
 	"settings.thisApp.saveFolder": "Downloader сақтау қалтасы",
 	"settings.thisApp.confirmPasswordLabel": "Жолдарды көру үшін My account ішінде құпия сөзіңізді растаңыз",
 	"settings.thisApp.openAccount": "My account ашу",

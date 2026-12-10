@@ -15,7 +15,7 @@
 	"settings.ai.copy": "कपी",
 	"settings.ai.close": "बन्द",
 	"settings.ai.title": "AI एप",
-	"settings.ai.intro": "Claude, ChatGPT वा Cursor जस्ता AI एपले तपाईंको library, क्यालेन्डर र डाउनलोड जाँच्न र तपाईंका लागि शीर्षक माग्न सक्छन्। तिनले तपाईंले दिएको अनुमति मात्र गर्न सक्छन्, र तिनका हरेक माग History मा देखिन्छ।",
+	"settings.ai.intro": "Claude, ChatGPT वा Cursor जस्ता AI एपले तपाईंको library, क्यालेन्डर र डाउनलोड जाँच्न र तपाईंका लागि शीर्षक माग्न सक्छन्। तिनले तपाईंले दिएको अनुमति मात्र गर्न सक्छन्, र तिनका हरेक माग इतिहासमा देखिन्छ।",
 	"settings.ai.letConnect": "AI एपलाई जोडिन दिनुहोस्",
 	"settings.ai.ownerOnly": "यसलाई मालिकले मात्र खोल्न वा बन्द गर्न सक्छन्।",
 	"settings.ai.fact1": "AI एपले तपाईंकै अनुमति र Limits सहित तपाईंको रूपमा काम गर्छन्",

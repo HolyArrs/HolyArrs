@@ -14,7 +14,7 @@
 	"settings.alerts.removeFailed": "Alert દૂર થઈ શક્યો નહીં",
 	"settings.alerts.title": "Alerts",
 	"settings.alerts.add": "Alert ઉમેરો",
-	"settings.alerts.lead": "દરેકને આ સંદેશા HolyArrs માં, તેમના Requests પેજ પર પણ મળે છે. ઇમેઇલ અને Discord માટે, દરેક વ્યક્તિ મારું એકાઉન્ટમાં પોતાનું સરનામું કે Discord user ID ઉમેરે છે.",
+	"settings.alerts.lead": "દરેકને આ સંદેશા HolyArrs માં, તેમના વિનંતીઓ પેજ પર પણ મળે છે. ઇમેઇલ અને Discord માટે, દરેક વ્યક્તિ મારું એકાઉન્ટમાં પોતાનું સરનામું કે Discord user ID ઉમેરે છે.",
 	"settings.alerts.change": "{name} બદલો",
 	"settings.alerts.name": "નામ",
 	"settings.alerts.kind": "પ્રકાર",

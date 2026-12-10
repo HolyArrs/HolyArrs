@@ -4,7 +4,7 @@
 	"settings.titleDefaults.titleReadOnly": "የፊልሞችና ቲቪ ነባሪዎች፣ ለንባብ ብቻ",
 	"settings.titleDefaults.readOnly": "እነዚህን መቀየር የቅንብሮች ፈቃድ ያስፈልገዋል።",
 	"settings.titleDefaults.movies": "ፊልሞች",
-	"settings.titleDefaults.folder": "የLibrary አቃፊ",
+	"settings.titleDefaults.folder": "የቤተ-መጽሐፍት አቃፊ",
 	"settings.titleDefaults.firstMovie": "የመጀመሪያው የፊልም አቃፊ",
 	"settings.titleDefaults.quality": "ጥራት",
 	"settings.titleDefaults.folderQuality": "የአቃፊው የራሱ ጥራት",
@@ -24,5 +24,5 @@
 	"settings.titleDefaults.order": "የክፍል ቅደም ተከተል",
 	"settings.titleDefaults.details": "ዝርዝሮች ከ",
 	"settings.titleDefaults.tvdbKey": "TheTVDB የራስዎ ቁልፍ ይፈልጋል። ለመጠቀም <a>አንዱን ያክሉ</a>።",
-	"settings.titleDefaults.where": "እያንዳንዱ <a>Library አቃፊ</a> የራሱ የጥራት ስብስብ አለው። <a2>የጥያቄ ደንቦች</a2> እና <a3>የውጭ ዝርዝሮች</a3> የራሳቸውን ምርጫዎች ይይዛሉ።"
+	"settings.titleDefaults.where": "እያንዳንዱ <a>የቤተ-መጽሐፍት አቃፊ</a> የራሱ የጥራት ስብስብ አለው። <a2>የጥያቄ ደንቦች</a2> እና <a3>የውጭ ዝርዝሮች</a3> የራሳቸውን ምርጫዎች ይይዛሉ።"
 }

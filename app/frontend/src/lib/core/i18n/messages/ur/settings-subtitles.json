@@ -125,7 +125,7 @@
 	"settings.subtitles.cleanSpacing": "وقفے اور رموز اوقاف درست کریں",
 	"settings.subtitles.cleanOverlap": "ایک دوسرے پر چڑھی لائنیں درست کریں",
 	"settings.subtitles.cleanOverlapHint": "ہر لائن اگلی کے شروع ہونے سے دو فریم پہلے ختم ہوتی ہے۔",
-	"settings.subtitles.cleanNote": "صرف SRT سب ٹائٹلز صاف ہوتے ہیں۔ اصل لایا گیا سب ٹائٹل ہولڈنگ فولڈر میں رہتا ہے، اور History دکھاتی ہے کیا بدلا۔",
+	"settings.subtitles.cleanNote": "صرف SRT سب ٹائٹلز صاف ہوتے ہیں۔ اصل لایا گیا سب ٹائٹل ہولڈنگ فولڈر میں رہتا ہے، اور تاریخچہ دکھاتا ہے کیا بدلا۔",
 	"settings.subtitles.cleanAll": "ابھی ہر سب ٹائٹل صاف کریں",
 	"settings.subtitles.cleanAllQueued": "لائبریری کا ہر سب ٹائٹل صاف ہو رہا ہے",
 	"settings.subtitles.cleanAllFailed": "صفائی شروع نہیں ہو سکی",

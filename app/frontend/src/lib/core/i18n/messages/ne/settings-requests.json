@@ -76,7 +76,7 @@
 	"settings.requests.streamingSkipHint": "तपाईंका सेवामध्ये एकमा भएको फिल्म वा सो अनुरोध कहाँ स्ट्रिम हुन्छ भन्ने टिप्पणीसहित अस्वीकार हुन्छ। जसरी पनि डाउनलोड गर्न फेरि स्वीकृत गर्नुहोस्।",
 	"settings.requests.cleanup": "मेरा सेवामा भएका डाउनलोडहरू",
 	"settings.requests.cleanupDesc": "तपाईंका सेवामा स्ट्रिम हुने फाइल भएका फिल्म र सोहरू भेट्छ। हरेकलाई तपाईंले पुष्टि नगरेसम्म केही हटाइँदैन।",
-	"settings.requests.cleanupCheck": "मेरो Library जाँच्नुहोस्",
+	"settings.requests.cleanupCheck": "मेरो लाइब्रेरी जाँच्नुहोस्",
 	"settings.requests.cleanupSaveFirst": "पहिले आफ्ना परिवर्तन सेभ गर्नुहोस्।",
 	"settings.requests.cleanupRunning": "{total} मध्ये {n} जाँचियो…",
 	"settings.requests.cleanupFound": "तपाईंका सेवामा: {n}, {size} प्रयोग गर्दै।",

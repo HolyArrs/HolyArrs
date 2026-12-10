@@ -6,7 +6,7 @@
 	"settings.storage.total": "ټول",
 	"settings.storage.diskFree": "په دې ډیسک {free} خالي",
 	"settings.storage.part.metadata": "له بهرنیو خدمتونو جزئیات",
-	"settings.storage.part.explore": "د Explore وړاندیزونه",
+	"settings.storage.part.explore": "د سپړنې وړاندیزونه",
 	"settings.storage.part.artwork": "انځورونه",
 	"settings.storage.part.history": "تاریخ",
 	"settings.storage.part.backups": "بیک اپونه",

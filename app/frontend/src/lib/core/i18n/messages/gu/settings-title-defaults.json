@@ -24,5 +24,5 @@
 	"settings.titleDefaults.order": "એપિસોડ ક્રમ",
 	"settings.titleDefaults.details": "વિગતો ક્યાંથી",
 	"settings.titleDefaults.tvdbKey": "TheTVDB ને તમારી પોતાની કી જોઈએ. તેને વાપરવા <a>એક ઉમેરો</a>.",
-	"settings.titleDefaults.where": "દરેક <a>Library folder</a> નો પોતાનો ગુણવત્તા સેટ છે. <a2>Request rules</a2> અને <a3>Outside lists</a3> પોતાની પસંદગી રાખે છે."
+	"settings.titleDefaults.where": "દરેક <a>લાઇબ્રેરી folder</a> નો પોતાનો ગુણવત્તા સેટ છે. <a2>Request rules</a2> અને <a3>Outside lists</a3> પોતાની પસંદગી રાખે છે."
 }

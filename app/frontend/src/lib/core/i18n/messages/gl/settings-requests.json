@@ -40,7 +40,7 @@
 	"settings.requests.plexFriendsNone": "Aínda non se importou ninguén de Plex.",
 	"settings.requests.plexFriendsRead": "Lista de seguimento revisada {when}",
 	"settings.requests.plexFriendsNotYet": "Lista de seguimento aínda sen revisar",
-	"settings.requests.plexFriendsAsked": "Solicitudes: {n}",
+	"settings.requests.plexFriendsAsked": "Peticións: {n}",
 	"settings.requests.fourK": "Copia 4K",
 	"settings.requests.fourKDesc": "Onde van as solicitudes 4K aprobadas e como se escollen",
 	"settings.requests.fourKSameFolder": "Igual que as outras solicitudes",

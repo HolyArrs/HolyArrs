@@ -73,7 +73,7 @@
 	"accounts.signin.selected": "وټاکل شو. د کاپي لپاره Ctrl+C کېکاږئ.",
 	"accounts.signin.cant": "نه شئ ننوتلی؟",
 	"accounts.signin.useServer": "تاسو دا سرور کاروئ",
-	"accounts.signin.askOwner": "له مالک څخه وپوښتئ. هغه کولی شي تاسو ته په Settings › Users کې نوی پټنوم درکړي.",
+	"accounts.signin.askOwner": "له مالک څخه وپوښتئ. هغه کولی شي تاسو ته په تنظیماتو › کاروونکو کې نوی پټنوم درکړي.",
 	"accounts.signin.runServer": "تاسو دا سرور چلوئ",
 	"accounts.signin.runThis": "دا هلته وچلوئ چېرې چې HolyArrs چلېږي:",
 	"accounts.signin.copied": "کاپي شو",

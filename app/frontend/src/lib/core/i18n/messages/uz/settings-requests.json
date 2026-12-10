@@ -40,7 +40,7 @@
 	"settings.requests.plexFriendsNone": "Plex dan hali hech kim import qilinmagan.",
 	"settings.requests.plexFriendsRead": "Ko‘rish ro‘yxati {when} tekshirildi",
 	"settings.requests.plexFriendsNotYet": "Ko‘rish ro‘yxati hali tekshirilmagan",
-	"settings.requests.plexFriendsAsked": "So‘rovlar: {n}",
+	"settings.requests.plexFriendsAsked": "So'rovlar: {n}",
 	"settings.requests.fourK": "4K nusxa",
 	"settings.requests.fourKDesc": "Tasdiqlangan 4K so‘rovlar qayerga boradi va qanday tanlanadi",
 	"settings.requests.fourKSameFolder": "Boshqa so‘rovlar bilan bir xil",

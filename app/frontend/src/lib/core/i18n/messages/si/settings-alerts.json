@@ -14,7 +14,7 @@
 	"settings.alerts.removeFailed": "Alert ඉවත් කළ නොහැකි වුණා",
 	"settings.alerts.title": "Alerts",
 	"settings.alerts.add": "Alert එකක් එක් කරන්න",
-	"settings.alerts.lead": "සැමට මෙම පණිවිඩ HolyArrs තුළ, ඔවුන්ගේ Requests පිටුවේද ලැබේ. ඊමේල් සහ Discord සඳහා, එක් එක් පුද්ගලයා My account හි තම ලිපිනය හෝ Discord පරිශීලක ID එක් කරයි.",
+	"settings.alerts.lead": "සැමට මෙම පණිවිඩ HolyArrs තුළ, ඔවුන්ගේ ඉල්ලීම් පිටුවේද ලැබේ. ඊමේල් සහ Discord සඳහා, එක් එක් පුද්ගලයා My account හි තම ලිපිනය හෝ Discord පරිශීලක ID එක් කරයි.",
 	"settings.alerts.change": "{name} වෙනස් කරන්න",
 	"settings.alerts.name": "නම",
 	"settings.alerts.kind": "වර්ගය",

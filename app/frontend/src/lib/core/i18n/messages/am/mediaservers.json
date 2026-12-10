@@ -1,7 +1,7 @@
 {
 	"mediaservers.openIn": "በ{name} ክፈት",
 	"mediaservers.owned.title": "ቤተ-መጽሐፍቶችን እንደ ተያዙ ቁጠር",
-	"mediaservers.owned.hint": "እዚህ በበራ ቤተ-መጽሐፍት ውስጥ ያለ እያንዳንዱ ፊልምና ትዕይንት በExplore፣ በርዕስ ገጾች፣ በፍለጋና በጥያቄዎች ላይ እንደ ተያዘ ይቆጠራል፣ እንደገናም አይጠየቅም። HolyArrs ፋይሎቹን አያስፈልጉትም፣ ስለዚህ ይህ ለdebrid፣ .strm እና ለሩቅ ቤተ-መጽሐፍቶች ይስማማል።",
+	"mediaservers.owned.hint": "እዚህ በበራ ቤተ-መጽሐፍት ውስጥ ያለ እያንዳንዱ ፊልምና ትዕይንት በአስስ፣ በርዕስ ገጾች፣ በፍለጋና በጥያቄዎች ላይ እንደ ተያዘ ይቆጠራል፣ እንደገናም አይጠየቅም። HolyArrs ፋይሎቹን አያስፈልጉትም፣ ስለዚህ ይህ ለdebrid፣ .strm እና ለሩቅ ቤተ-መጽሐፍቶች ይስማማል።",
 	"mediaservers.owned.none": "ይህ አገልጋይ የፊልም ወይም የቲቪ ቤተ-መጽሐፍቶች የሉትም።",
 	"mediaservers.owned.notRead": "ገና አልተነበበም",
 	"mediaservers.owned.saved": "ተቀምጧል",

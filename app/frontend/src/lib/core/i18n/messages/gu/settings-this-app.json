@@ -29,7 +29,7 @@
 	"settings.thisApp.saveFolder": "Downloader સેવ ફોલ્ડર",
 	"settings.thisApp.confirmPasswordLabel": "પાથ જોવા My account માં તમારો પાસવર્ડ પુષ્ટિ કરો",
 	"settings.thisApp.openAccount": "My account ખોલો",
-	"settings.thisApp.needsPermission": "Settings પરવાનગી જોઈએ",
+	"settings.thisApp.needsPermission": "સેટિંગ્સ પરવાનગી જોઈએ",
 	"settings.thisApp.urlBase": "URL base",
 	"settings.thisApp.urlBaseDesc": "reverse proxy માટે, દા.ત. /holyarrs. કોઈ નહીં માટે ખાલી.",
 	"settings.thisApp.inUse": "હમણાં વપરાશમાં: {value}",

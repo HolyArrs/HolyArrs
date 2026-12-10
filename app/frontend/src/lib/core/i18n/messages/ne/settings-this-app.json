@@ -29,7 +29,7 @@
 	"settings.thisApp.saveFolder": "Downloader सेभ फोल्डर",
 	"settings.thisApp.confirmPasswordLabel": "path हेर्न My account मा आफ्नो पासवर्ड पुष्टि गर्नुहोस्",
 	"settings.thisApp.openAccount": "My account खोल्नुहोस्",
-	"settings.thisApp.needsPermission": "Settings अनुमति चाहिन्छ",
+	"settings.thisApp.needsPermission": "सेटिङ अनुमति चाहिन्छ",
 	"settings.thisApp.urlBase": "URL base",
 	"settings.thisApp.urlBaseDesc": "रिभर्स प्रोक्सीका लागि, जस्तै /holyarrs। नचाहिए खाली।",
 	"settings.thisApp.inUse": "अहिले प्रयोगमा: {value}",

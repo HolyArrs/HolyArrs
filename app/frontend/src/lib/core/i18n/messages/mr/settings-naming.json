@@ -11,7 +11,7 @@
 	"settings.naming.title": "नावे आणि फाइल्स",
 	"settings.naming.where": "फाइल्स कुठे जातात",
 	"settings.naming.holdingDays": "हटवलेल्या फाइल्स किती दिवस ठेवायच्या",
-	"settings.naming.holdingTitle": "हटवलेल्या आणि बदललेल्या फाइल्स त्यांच्या Library फोल्डरमधील .holyarrs-replaced मध्ये थांबतात, मग कायमच्या काढल्या जातात.",
+	"settings.naming.holdingTitle": "हटवलेल्या आणि बदललेल्या फाइल्स त्यांच्या लायब्ररी फोल्डरमधील .holyarrs-replaced मध्ये थांबतात, मग कायमच्या काढल्या जातात.",
 	"settings.naming.holdingHint": "हटवलेल्या फाइल्स आधी .holyarrs-replaced मध्ये थांबतात; 0 त्या ठेवते",
 	"settings.naming.deleteAtOnce": "फाइल्स लगेच हटवा",
 	"settings.naming.deleteAtOnceHint": "हटवलेल्या आणि बदललेल्या फाइल्स कायमच्या काढल्या जातात, राखीव फोल्डर नाही आणि परत आणता येत नाही",

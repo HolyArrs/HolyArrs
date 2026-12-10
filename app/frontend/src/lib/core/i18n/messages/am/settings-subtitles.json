@@ -127,7 +127,7 @@
 	"settings.subtitles.cleanOverlapHint": "እያንዳንዱ መስመር ቀጣዩ ከመጀመሩ ሁለት frame በፊት ያበቃል።",
 	"settings.subtitles.cleanNote": "የሚጸዱት SRT ንዑስ ርዕሶች ብቻ ናቸው። እንደመጣ ያለው ንዑስ ርዕስ በማቆያ አቃፊ ውስጥ ይጠብቃል፣ History ምን እንደተቀየረ ያሳያል።",
 	"settings.subtitles.cleanAll": "እያንዳንዱን ንዑስ ርዕስ አሁን አጽዳ",
-	"settings.subtitles.cleanAllQueued": "በLibrary ውስጥ ያለ እያንዳንዱ ንዑስ ርዕስ እየጸዳ ነው",
+	"settings.subtitles.cleanAllQueued": "በቤተ-መጽሐፍት ውስጥ ያለ እያንዳንዱ ንዑስ ርዕስ እየጸዳ ነው",
 	"settings.subtitles.cleanAllFailed": "ማጽዳቱን መጀመር አልተቻለም",
 	"settings.subtitles.cleanFound": "ከሌሎች መተግበሪያዎች የመጡ ንዑስ ርዕሶችንም አጽዳ",
 	"settings.subtitles.cleanFoundAsk": "ሌሎች መተግበሪያዎች ከቪዲዮዎችዎ አጠገብ ያስቀመጧቸውን ንዑስ ርዕሶች፣ እንደ የBazarr፣ እንዲሁ ይጽዱ? ዋናዎቹ ወደ ማቆያ አቃፊ ይሄዳሉ።",
