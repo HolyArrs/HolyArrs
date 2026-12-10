@@ -82,6 +82,9 @@ func (im *Importer) ReplaceTaken(ctx context.Context, slotID, downloadID int64, 
 	if lf.LookOnly {
 		return refuse(mediafiles.ErrLookOnly.Error())
 	}
+	if err := FolderThere(ctx, db, lf); err != nil {
+		return refuse(err.Error())
+	}
 	target := filepath.Clean(st.TargetPath)
 	rel, err := filepath.Rel(lf.Path, target)
 	if err != nil || !under(lf.Path, target) || !insideReal(lf.Path, filepath.Dir(target)) {

@@ -628,6 +628,12 @@ func (s *Service) CleanHolding(ctx context.Context, by domain.Actor) (int, error
 		if fi, err := os.Lstat(hold); err != nil || !fi.IsDir() {
 			continue
 		}
+		// A holding folder seen while the share is not mounted is a local
+		// one: removing from it and marking the share's entries gone would
+		// lose them (#1850). Leave it all until the folder is there.
+		if importer.FolderThere(ctx, db, lf) != nil {
+			continue
+		}
 		ents, err := os.ReadDir(hold)
 		if err != nil {
 			continue
@@ -639,7 +645,9 @@ func (s *Service) CleanHolding(ctx context.Context, by domain.Actor) (int, error
 			}
 			prefix := importer.HoldingDir + "/" + e.Name() + "/"
 			var protected int
-			if err := db.QueryRowContext(ctx, `SELECT count(*) FROM files WHERE protected = 1 AND substr(relative_path, 1, ?) = ?
+			// A protected copy, or an old copy that could not be put back
+			// (often the only one, #1849), keeps its whole day.
+			if err := db.QueryRowContext(ctx, `SELECT count(*) FROM files WHERE (protected = 1 OR hold_unresolved = 1 AND state IN ('gone', 'replaced')) AND substr(relative_path, 1, ?) = ?
 				AND version_id IN (SELECT id FROM versions WHERE library_folder_id = ?)`, len(prefix), prefix, lf.ID).Scan(&protected); err != nil {
 				return n, err
 			}
