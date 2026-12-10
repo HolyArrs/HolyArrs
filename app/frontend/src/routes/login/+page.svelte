@@ -3,7 +3,7 @@
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import IconButton from '#lib/ui/IconButton.svelte';
 	import Confirm from '#lib/ui/Confirm.svelte';
-	import { SigninBrand, SigninTheme, liftAboveKeyboard, SigninCode, SigninHelp, SigninForgot, SigninLoginForm, SigninPerson, SigninRecent, SigninServerForm, SigninTiles, SigninWait, signInNext, takeHandoff, staggerParts, focusFirstField, focusStepIn, SigninBackdrop, SigninPortals, SIGNIN_GL_EVENT, createSigninWays, providerTiles, type Way, forgetPerson, keepPersonPic, recentPeople, rememberPerson, type RecentPerson, type RecentWay, pixelIn, blockDissolve, siteCell, theme } from '#lib/accounts/index.ts';
+	import { SigninBrand, SigninTheme, liftAboveKeyboard, SigninCode, SigninHelp, SigninForgot, SigninLoginForm, SigninPerson, SigninRecent, SigninServerForm, SigninTiles, SigninWait, signInNext, takeHandoff, staggerParts, focusFirstField, focusStepIn, SigninBackdrop, SigninPortals, SIGNIN_GL_EVENT, createSigninWays, providerTiles, type Way, forgetPerson, keepPersonPic, recentPeople, rememberPerson, type RecentPerson, type RecentWay, wayName, pixelIn, blockDissolve, siteCell, theme } from '#lib/accounts/index.ts';
 	import { SetupBar, phasesFor, PickLanguage, createSetupSignin, setupSaved, forgetSetup, passwordProblem, uploadAvatar, saveAccount, SetupIntro } from '#lib/setup/index.ts';
 	import { onMount, tick, untrack } from 'svelte';
 	import { goto } from '$app/navigation';
@@ -22,8 +22,6 @@
 	// Which account view: 'auto' (one person: their step; more: the list), the list, another account (the usual form), or one person by index.
 	let acct = $state<'auto' | 'list' | 'new' | number>('auto');
 	let editing = $state(false);
-	// The way's name for people: Password, Plex, Jellyfin, Emby, Single sign-on.
-	const wayName = (w: RecentWay) => (w === 'oidc' ? t('accounts.tiles.sso') : w === 'password' ? t('accounts.signin.passwordLabel') : w.slice(0, 1).toUpperCase() + w.slice(1));
 	const focusStep = () => focusStepIn(() => panelEl);
 	function openPerson(i: number) {
 		editing = false;
@@ -197,6 +195,7 @@
 	});
 	let leaving = $state(false);
 	let importPaused = $state(false);
+	let wasOut = $state(false);
 	let panelEl = $state<HTMLDivElement>();
 	let coverEl = $state<HTMLDivElement>();
 	let left = false;
@@ -222,22 +221,14 @@
 		if (focusedOnce || session.s.state === 'unknown' || !panelEl || (editAcct && !editReady)) return;
 		if (focusFirstField(panelEl)) focusedOnce = true;
 	});
-	// The session ended while the app was open: say so once, in the sign-in box.
-	let wasOut = $state(false);
 	onMount(() => {
-		try {
-			wasOut = sessionStorage.getItem('holyarrs-signed-out') === '1';
-			sessionStorage.removeItem('holyarrs-signed-out');
-		} catch {
-			wasOut = false;
-		}
 		if (fromSetup && page.url.searchParams.get('out') === '1')
 			void session.logout().then(() => {
 				outDone = true;
 				history.replaceState(history.state, '', to('/login'));
 			});
 		const handed = takeHandoff();
-		[ticket, importPaused] = [handed.ticket || ticket, handed.importPaused];
+		[ticket, importPaused, wasOut] = [handed.ticket || ticket, handed.importPaused, handed.signedOut];
 		calm = reducedMotion();
 		recent = recentPeople();
 		const go = () => (glWait = false);
@@ -713,7 +704,6 @@
 }
 	.link:active { background: rgb(255 255 255 / 0.14); }
 	.light .link:active { background: rgb(0 0 0 / 0.09); }
-	@keyframes orbit { to { transform: rotate(360deg); } }
 
 	@media (prefers-reduced-motion: reduce) {
 		.panel { transition: none; }
