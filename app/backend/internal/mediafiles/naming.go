@@ -543,6 +543,19 @@ func dropEmptyGroups(pat string, vals map[string]string) string {
 		if c == '{' {
 			// A bracket inside a word's braces ({[Quality Full]}) is the word's own.
 			if k := strings.IndexByte(pat[i:], '}'); k > 0 {
+				if repeatedTitleYear(pat[:i], pat[i:i+k+1], vals, true) {
+					start, end := i, i+k+1
+					if start > 0 && pat[start-1] == ' ' {
+						start--
+					} else if end < len(pat) && pat[end] == ' ' {
+						end++
+					} else if start > 0 && end < len(pat) && pat[end] == pat[start-1] && strings.IndexByte("._-", pat[end]) >= 0 {
+						end++
+					}
+					pat = pat[:start] + pat[end:]
+					i = start - 1
+					continue
+				}
 				i += k
 			}
 			continue
@@ -562,7 +575,7 @@ func dropEmptyGroups(pat string, vals map[string]string) string {
 		}
 		j += i + 1
 		inner := pat[i+1 : j]
-		if !strings.Contains(inner, "{") || (!allEmpty(inner, vals) && !repeatedTitleYear(pat[:i], inner, vals)) {
+		if !strings.Contains(inner, "{") || (!allEmpty(inner, vals) && !repeatedTitleYear(pat[:i], inner, vals, false)) {
 			continue
 		}
 		start, end := i, j+1
@@ -605,16 +618,18 @@ func endsWithBracketedYear(title, year string) bool {
 	return strings.HasSuffix(t, "("+year+")") || strings.HasSuffix(t, "["+year+"]")
 }
 
-// repeatedTitleYear reports whether a bracketed {year} group directly follows a
-// title token whose value already ends with that same year in brackets.
-func repeatedTitleYear(before, inner string, vals map[string]string) bool {
-	if !endsWithBracketedYear(vals["title"], vals["year"]) {
-		return false
-	}
+// repeatedTitleYear reports whether a bracketed {year} group (or a wrapped
+// {(year)} / {[year]} token when wrapped is true) directly follows a title
+// token whose rendered value already ends with that same year in brackets.
+func repeatedTitleYear(before, inner string, vals map[string]string, wrapped bool) bool {
 	if !strings.HasPrefix(inner, "{") || !strings.HasSuffix(inner, "}") || strings.Count(inner, "{") != 1 {
 		return false
 	}
-	if parseTok(inner[1:len(inner)-1]).word != "year" {
+	yt := parseTok(inner[1 : len(inner)-1])
+	if yt.word != "year" {
+		return false
+	}
+	if wrapped && !((yt.pre == "(" && yt.suf == ")") || (yt.pre == "[" && yt.suf == "]")) {
 		return false
 	}
 	trimmed := strings.TrimRight(before, " ._-")
@@ -625,8 +640,11 @@ func repeatedTitleYear(before, inner string, vals map[string]string) bool {
 	if open < 0 {
 		return false
 	}
-	w := parseTok(trimmed[open+1 : len(trimmed)-1]).word
-	return w == "title" || w == "sort_title" || w == "title_year"
+	pt := parseTok(trimmed[open+1 : len(trimmed)-1])
+	if pt.word != "title" && pt.word != "sort_title" && pt.word != "title_year" {
+		return false
+	}
+	return endsWithBracketedYear(tokValue(pt, vals), vals["year"])
 }
 
 // opensName reports whether text ends where a name or a bracket starts, so a

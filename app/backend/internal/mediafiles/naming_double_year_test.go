@@ -20,6 +20,12 @@ func TestNamingAvoidsDoubledYearSuffix(t *testing.T) {
 	if got := Folder(NamingSettings{FolderPattern: "{year} - {title}"}, dw); got != "2005 - Doctor Who (2005)" {
 		t.Fatalf("separate year = %q, want %q", got, "2005 - Doctor Who (2005)")
 	}
+	if got := Folder(NamingSettings{FolderPattern: "{title} {(year)}"}, dw); got != "Doctor Who (2005)" {
+		t.Fatalf("wrapped year = %q, want %q", got, "Doctor Who (2005)")
+	}
+	if got := Folder(NamingSettings{FolderPattern: "{title:10} ({year})"}, dw); got != "Doctor Who (2005)" {
+		t.Fatalf("truncated title keeps year = %q, want %q", got, "Doctor Who (2005)")
+	}
 
 	// Non-year disambiguation keeps the year, and a different year is still added.
 	office := NameFacts{Title: "The Office (US)", Year: 2005}
