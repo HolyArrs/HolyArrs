@@ -1,0 +1,16 @@
+{
+	"settings.danger.stopping": "HolyArrs po ndalet.",
+	"settings.danger.couldnt": "Nuk u arrit: {action}",
+	"settings.danger.title": "Zona e rrezikut",
+	"settings.danger.ownerOnly": "Vetëm pronari dhe administratorët",
+	"settings.danger.ask": "{label}?",
+	"settings.danger.yes": "Po, {action}",
+	"settings.danger.cancel": "Anulo",
+	"settings.danger.expires": "Skadon për 60 s",
+	"settings.danger.wholeApp": "I gjithë aplikacioni",
+	"settings.danger.intro": "Këto ndalin HolyArrs. Rregulli i rinisjes së Docker e nis përsëri pas pak sekondash, përveç kur rregulli është <code>no</code>; atëherë nise vetë kontejnerin. Secili pyet më parë.",
+	"settings.danger.restart": "Rinis HolyArrs",
+	"settings.danger.safe": "Rinis në modalitet të sigurt",
+	"settings.danger.shutdown": "Fike",
+	"settings.danger.safeNote": "Niset një herë vetëm me hyrjen, Cilësimet dhe Bibliotekën. Përdore kur një Pjesë bllokon nisjen."
+}

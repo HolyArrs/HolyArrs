@@ -1,0 +1,10 @@
+{
+	"settings.home.advanced": "Ընդլայնված",
+	"settings.home.page": "{group} · էջ",
+	"settings.home.title": "Կարգավորումներ",
+	"settings.home.search": "Որոնել կարգավորումներում",
+	"settings.home.matching": "Համապատասխան կարգավորումներ",
+	"settings.home.noMatch": "Համապատասխան կարգավորումներ չկան",
+	"settings.home.noMatchText": "Փորձեք այլ բառ, օրինակ՝ թղթապանակ, բանալի կամ գաղտնաբառ։",
+	"settings.home.clear": "Մաքրել որոնումը"
+}

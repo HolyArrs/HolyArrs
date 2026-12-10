@@ -1,0 +1,8 @@
+{
+	"metadata.details.tvShow": "ТВ серија",
+	"metadata.details.movie": "Филм",
+	"metadata.health.downTitle": "Метаподатоците се недостапни",
+	"metadata.health.down": "Пребарувањето и новите слики се паузирани додека не се вратат. Вашата Библиотека и понатаму работи.",
+	"metadata.health.back": "Метаподатоците повторно се достапни",
+	"metadata.health.fakeIp": "Вашиот рутер или VPN го праќа HolyArrs на лажна адреса (198.18.x.x). Ова обично доаѓа од Clash или Surge. Додајте {host} во неговата директна листа. Ако не помогне, поставете HOLYARRS_ALLOW_FAKEIP=1 и рестартирајте го HolyArrs."
+}

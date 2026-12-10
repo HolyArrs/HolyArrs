@@ -1,0 +1,15 @@
+{
+	"settings.layout.settings": "Тохиргоо",
+	"settings.layout.home": "Нүүр",
+	"settings.layout.sections": "Тохиргооны хэсгүүд",
+	"settings.layout.needsAttention": "Анхаарал шаардлагатай",
+	"settings.layout.needsAttentionLower": "анхаарал шаардлагатай",
+	"settings.layout.blocked": "Та үүнийг өөрчлөх боломжгүй",
+	"settings.layout.backToSettings": "Тохиргоо руу буцах",
+	"settings.layout.setPasswordFirst": "Эхлээд нууц үг тохируулна уу",
+	"settings.layout.setPasswordDesc": "Түлхүүр, нууц үг, хүмүүс, нөөцөд HolyArrs нууц үг хэрэгтэй. Танд одоогоор алга.",
+	"settings.layout.setPasswordLabel": "Нууц үг тохируулах",
+	"settings.layout.signInAgainTitle": "Эхлээд дахин нэвтэрнэ үү",
+	"settings.layout.confirmPasswordLabel": "Нууц үгээ баталгаажуулна уу",
+	"settings.layout.confirmPasswordDesc": "Түлхүүр, нууц үг, хүмүүс, нөөцөд таны нууц үг хэрэгтэй. 10 минут хүчинтэй."
+}

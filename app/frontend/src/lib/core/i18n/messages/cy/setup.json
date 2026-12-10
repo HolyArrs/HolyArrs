@@ -1,0 +1,21 @@
+{
+	"setup.reconnect": "Ailgysylltu",
+	"setup.testNow": "Profi nawr",
+	"setup.movies": "Ffilmiau",
+	"setup.tvShows": "Sioeau teledu",
+	"setup.music": "Cerddoriaeth",
+	"setup.subtitles": "Isdeitlau",
+	"setup.fullPath": "Defnyddiwch lwybr llawn y ffolder, fel {path}.",
+	"setup.folderUsed": "Mae'r ffolder hwn eisoes yn cael ei ddefnyddio, neu mae y tu mewn i un sydd.",
+	"setup.folderMissing": "Nid yw'r ffolder yna'n bodoli. Gwiriwch y llwybr.",
+	"setup.addFolderOrOff": "Ychwanegwch ffolder, neu pwyswch Hepgor am nawr.",
+	"setup.notAnswering": "Nid yw HolyArrs yn ateb. Ceisiwch eto mewn eiliad.",
+	"setup.addUserPasswordHint": "Ychwanegwch yr enw defnyddiwr a'r cyfrinair.",
+	"setup.folders": "Ffolderi",
+	"setup.downloader": "Lawrlwythwr",
+	"setup.source": "Ffynhonnell",
+	"setup.alertsNeedKeyOne": "Rhybuddion: 1 angen allwedd",
+	"setup.alertsNeedKey": "Rhybuddion: {n} angen allwedd",
+	"setup.folderNoAccess": "Ni all HolyArrs agor y ffolder hwn. Gwiriwch ei ganiatâd.",
+	"setup.folderCantUse": "Ni all HolyArrs ddefnyddio'r ffolder hwn. Gwiriwch y llwybr."
+}

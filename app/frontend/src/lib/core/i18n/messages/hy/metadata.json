@@ -1,0 +1,8 @@
+{
+	"metadata.details.tvShow": "Սերիալ",
+	"metadata.details.movie": "Ֆիլմ",
+	"metadata.health.downTitle": "Մետատվյալներն անհասանելի են",
+	"metadata.health.down": "Որոնումը և նոր նկարները դադարեցված են, մինչև վերադառնա։ Ձեր Գրադարանը շարունակում է աշխատել։",
+	"metadata.health.back": "Մետատվյալները կրկին հասանելի են",
+	"metadata.health.fakeIp": "Ձեր ռոութերը կամ VPN-ը HolyArrs-ը ուղարկում է կեղծ հասցե (198.18.x.x)։ Սովորաբար դա Clash-ից կամ Surge-ից է։ Ավելացրեք {host}-ը դրա ուղիղ ցանկին։ Եթե չօգնի, սահմանեք HOLYARRS_ALLOW_FAKEIP=1 և վերագործարկեք HolyArrs-ը։"
+}

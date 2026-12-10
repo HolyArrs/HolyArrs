@@ -1,0 +1,10 @@
+{
+	"settings.home.advanced": "प्रगत",
+	"settings.home.page": "{group} · पान",
+	"settings.home.title": "सेटिंग्ज",
+	"settings.home.search": "सेटिंग्ज शोधा",
+	"settings.home.matching": "जुळणाऱ्या सेटिंग्ज",
+	"settings.home.noMatch": "जुळणाऱ्या सेटिंग्ज नाहीत",
+	"settings.home.noMatchText": "दुसरा शब्द वापरून पाहा, जसे फोल्डर, की किंवा पासवर्ड.",
+	"settings.home.clear": "शोध साफ करा"
+}

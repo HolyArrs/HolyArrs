@@ -1,0 +1,16 @@
+{
+	"settings.danger.stopping": "HolyArrs بند ہو رہا ہے۔",
+	"settings.danger.couldnt": "{action} نہیں ہو سکا",
+	"settings.danger.title": "خطرے کا علاقہ",
+	"settings.danger.ownerOnly": "صرف مالک اور ایڈمنز",
+	"settings.danger.ask": "{label}؟",
+	"settings.danger.yes": "ہاں، {action}",
+	"settings.danger.cancel": "منسوخ",
+	"settings.danger.expires": "60 سیکنڈ میں ختم",
+	"settings.danger.wholeApp": "پوری ایپ",
+	"settings.danger.intro": "یہ HolyArrs کو روک دیتے ہیں۔ Docker کی ری اسٹارٹ پالیسی اسے چند سیکنڈ میں دوبارہ شروع کر دیتی ہے، سوائے اس کے کہ پالیسی <code>no</code> ہو؛ تب کنٹینر خود شروع کریں۔ ہر ایک پہلے پوچھتا ہے۔",
+	"settings.danger.restart": "HolyArrs دوبارہ شروع کریں",
+	"settings.danger.safe": "محفوظ موڈ میں دوبارہ شروع کریں",
+	"settings.danger.shutdown": "بند کریں",
+	"settings.danger.safeNote": "ایک بار صرف سائن اِن، سیٹنگز اور لائبریری کے ساتھ شروع ہوتا ہے۔ جب کوئی حصہ شروع ہونے میں رکاوٹ بنے تب استعمال کریں۔"
+}

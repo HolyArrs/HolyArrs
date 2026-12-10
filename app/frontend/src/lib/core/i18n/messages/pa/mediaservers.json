@@ -1,0 +1,10 @@
+{
+	"mediaservers.openIn": "{name} ਵਿੱਚ ਖੋਲ੍ਹੋ",
+	"mediaservers.owned.title": "ਲਾਇਬ੍ਰੇਰੀਆਂ ਨੂੰ ਆਪਣੀਆਂ ਗਿਣੋ",
+	"mediaservers.owned.hint": "ਇੱਥੇ ਚਾਲੂ ਕੀਤੀ ਲਾਇਬ੍ਰੇਰੀ ਦੀ ਹਰ ਫ਼ਿਲਮ ਅਤੇ ਸ਼ੋਅ Explore, ਟਾਈਟਲ ਪੰਨਿਆਂ, ਖੋਜ ਅਤੇ ਮੰਗਾਂ ਵਿੱਚ ਆਪਣਾ ਗਿਣਿਆ ਜਾਂਦਾ ਹੈ, ਅਤੇ ਦੁਬਾਰਾ ਨਹੀਂ ਮੰਗਿਆ ਜਾਂਦਾ। HolyArrs ਨੂੰ ਫ਼ਾਈਲਾਂ ਦੀ ਲੋੜ ਨਹੀਂ, ਇਸ ਲਈ ਇਹ debrid, .strm ਅਤੇ ਰਿਮੋਟ ਲਾਇਬ੍ਰੇਰੀਆਂ ਲਈ ਢੁਕਵਾਂ ਹੈ।",
+	"mediaservers.owned.none": "ਇਸ ਸਰਵਰ 'ਤੇ ਕੋਈ ਫ਼ਿਲਮ ਜਾਂ ਟੀਵੀ ਲਾਇਬ੍ਰੇਰੀ ਨਹੀਂ।",
+	"mediaservers.owned.notRead": "ਅਜੇ ਪੜ੍ਹਿਆ ਨਹੀਂ",
+	"mediaservers.owned.saved": "ਸੰਭਾਲਿਆ",
+	"mediaservers.owned.savedReading": "ਸੰਭਾਲਿਆ। ਹੁਣ ਲਾਇਬ੍ਰੇਰੀਆਂ ਪੜ੍ਹ ਰਿਹਾ ਹੈ",
+	"mediaservers.owned.saveFailed": "ਆਪਣੀਆਂ ਲਾਇਬ੍ਰੇਰੀਆਂ ਸੰਭਾਲੀਆਂ ਨਹੀਂ ਜਾ ਸਕੀਆਂ"
+}

@@ -1,0 +1,10 @@
+{
+	"settings.home.advanced": "Кеңейтілген",
+	"settings.home.page": "{group} · бет",
+	"settings.home.title": "Баптаулар",
+	"settings.home.search": "Баптауларды іздеу",
+	"settings.home.matching": "Сәйкес баптаулар",
+	"settings.home.noMatch": "Сәйкес баптаулар жоқ",
+	"settings.home.noMatchText": "Басқа сөзді байқаңыз, мысалы қалта, кілт немесе құпиясөз.",
+	"settings.home.clear": "Іздеуді тазарту"
+}

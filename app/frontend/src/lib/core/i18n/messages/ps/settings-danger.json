@@ -1,0 +1,16 @@
+{
+	"settings.danger.stopping": "HolyArrs درېږي.",
+	"settings.danger.couldnt": "{action} ونه شو",
+	"settings.danger.title": "خطرناکه سیمه",
+	"settings.danger.ownerOnly": "یوازې مالک او اډمینان",
+	"settings.danger.ask": "{label}؟",
+	"settings.danger.yes": "هو، {action}",
+	"settings.danger.cancel": "لغوه",
+	"settings.danger.expires": "په ۶۰ ثانیو کې پای ته رسېږي",
+	"settings.danger.wholeApp": "ټول اپ",
+	"settings.danger.intro": "دا HolyArrs دروي. د Docker د بیا پیل پالیسي یې په څو ثانیو کې بیا پیلوي، مګر دا چې پالیسي <code>no</code> وي؛ بیا کانټینر پخپله پیل کړئ. هر یو لومړی پوښتنه کوي.",
+	"settings.danger.restart": "HolyArrs بیا پیل کړئ",
+	"settings.danger.safe": "په خوندي حالت کې بیا پیل",
+	"settings.danger.shutdown": "بندول",
+	"settings.danger.safeNote": "یو ځل یوازې د ننوتو، تنظیماتو او کتابتون سره پیلېږي. کله چې یوه برخه پیل بندوي، دا وکاروئ."
+}

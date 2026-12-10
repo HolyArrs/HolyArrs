@@ -1,0 +1,10 @@
+{
+	"mediaservers.openIn": "გახსნა {name}-ში",
+	"mediaservers.owned.title": "ბიბლიოთეკების საკუთრებად ჩათვლა",
+	"mediaservers.owned.hint": "აქ ჩართული ბიბლიოთეკის ყველა ფილმი და სერიალი საკუთრებად ითვლება Explore-ში, სათაურის გვერდებზე, ძებნასა და მოთხოვნებში და აღარ მოითხოვება. HolyArrs-ს ფაილები არ სჭირდება, ამიტომ ეს უხდება debrid, .strm და დისტანციურ ბიბლიოთეკებს.",
+	"mediaservers.owned.none": "ამ სერვერს არ აქვს ფილმების ან სერიალების ბიბლიოთეკები.",
+	"mediaservers.owned.notRead": "ჯერ არ წაკითხულა",
+	"mediaservers.owned.saved": "შენახულია",
+	"mediaservers.owned.savedReading": "შენახულია. ბიბლიოთეკები იკითხება",
+	"mediaservers.owned.saveFailed": "საკუთარი ბიბლიოთეკების შენახვა ვერ მოხერხდა"
+}

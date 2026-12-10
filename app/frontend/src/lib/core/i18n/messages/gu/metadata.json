@@ -1,0 +1,8 @@
+{
+	"metadata.details.tvShow": "TV શો",
+	"metadata.details.movie": "ફિલ્મ",
+	"metadata.health.downTitle": "મેટાડેટા ઑફલાઇન",
+	"metadata.health.down": "તે પાછું આવે ત્યાં સુધી શોધ અને નવી આર્ટવર્ક થોભે છે. તમારી Library હજુ કામ કરે છે.",
+	"metadata.health.back": "મેટાડેટા ફરી ઑનલાઇન",
+	"metadata.health.fakeIp": "તમારું રાઉટર કે VPN HolyArrs ને ખોટા સરનામે (198.18.x.x) મોકલે છે. આ સામાન્ય રીતે Clash કે Surge થી આવે છે. {host} ને તેની direct યાદીમાં ઉમેરો. તેનાથી ન ચાલે તો HOLYARRS_ALLOW_FAKEIP=1 સેટ કરો અને HolyArrs ફરી શરૂ કરો."
+}
