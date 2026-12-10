@@ -464,11 +464,6 @@ func (d *TVDB) names(ctx context.Context, out *Show, id, original string, langs 
 	if eng != nil {
 		more = append(more, eng.Aliases...)
 	}
-	for _, t := range texts {
-		if t.Language == "eng" && t.IsAlias {
-			more = append(more, t.Name)
-		}
-	}
 	// Other languages first: they are the names local trackers use, and the
 	// list is capped, so a long list of other spellings must not push them out.
 	for _, t := range texts {
@@ -483,6 +478,13 @@ func (d *TVDB) names(ctx context.Context, out *Show, id, original string, langs 
 	}
 	for _, a := range aliases {
 		more = append(more, a.Name)
+	}
+	// TVDB's English aliases listed as their own entries come last: a long
+	// show has dozens ("Pokémon Horizons: Season 3"), and the list is capped.
+	for _, t := range texts {
+		if t.Language == "eng" && t.IsAlias {
+			more = append(more, t.Name)
+		}
 	}
 	seen := map[string]bool{strings.ToLower(out.Name): true}
 	var kept []string
