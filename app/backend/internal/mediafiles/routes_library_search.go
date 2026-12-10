@@ -1,6 +1,7 @@
 package mediafiles
 
 import (
+	"encoding/json"
 	"errors"
 	"net/http"
 	"slices"
@@ -135,24 +136,40 @@ func (h *Handlers) libraryAlbums(r *http.Request, words []string, visible func(T
 	if err != nil {
 		return nil, err
 	}
-	artists := map[int64]*Title{}
-	out := []LibraryAlbum{}
-	var names []AlbumName
+	var matched []Part
+	var titleIDs []int64
+	seen := map[int64]bool{}
 	for _, p := range ps {
-		if len(out) == librarySearchMax {
-			break
-		}
 		if !FoldMatch(p.Name, words) {
 			continue
 		}
-		t, seen := artists[p.TitleID]
-		if !seen {
-			var x Title
-			if err := database.Get(r.Context(), h.Store.Read(), "titles", p.TitleID, &x); err == nil && visible(x) {
-				t = &x
-			}
-			artists[p.TitleID] = t
+		matched = append(matched, p)
+		if !seen[p.TitleID] {
+			seen[p.TitleID] = true
+			titleIDs = append(titleIDs, p.TitleID)
 		}
+	}
+	artists := map[int64]*Title{}
+	if len(titleIDs) > 0 {
+		raw, _ := json.Marshal(titleIDs)
+		ts, err := database.Select[Title](r.Context(), h.Store.Read(), "titles", "id IN (SELECT value FROM json_each(?))", string(raw))
+		if err != nil {
+			return nil, err
+		}
+		for i := range ts {
+			if visible(ts[i]) {
+				t := ts[i]
+				artists[t.ID] = &t
+			}
+		}
+	}
+	out := []LibraryAlbum{}
+	var names []AlbumName
+	for _, p := range matched {
+		if len(out) == librarySearchMax {
+			break
+		}
+		t := artists[p.TitleID]
 		if t == nil {
 			continue
 		}
