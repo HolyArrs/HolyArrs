@@ -304,7 +304,7 @@ func TestSiteSourceAdd(t *testing.T) {
 		Sites []Site `json:"sites"`
 	}
 	_ = json.Unmarshal(do(t, "GET", srv.URL+"/api/v1/sources/sites", "", 200), &sites)
-	if len(sites.Sites) != 12 {
+	if len(sites.Sites) != 13 {
 		t.Fatalf("sites %+v", sites)
 	}
 	var x SourceView
