@@ -24,7 +24,7 @@ var (
 )
 
 func needsDetailResolve(site string) bool {
-	return site == "1337x"
+	return site == "1337x" || site == "torrent9"
 }
 
 func (c *Client) resolveDetailLink(ctx context.Context, detailURL string) (string, error) {
