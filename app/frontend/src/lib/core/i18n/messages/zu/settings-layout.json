@@ -1,0 +1,15 @@
+{
+	"settings.layout.settings": "Izilungiselelo",
+	"settings.layout.home": "Ekhaya",
+	"settings.layout.sections": "Izingxenye zezilungiselelo",
+	"settings.layout.needsAttention": "Kudinga ukunakwa",
+	"settings.layout.needsAttentionLower": "kudinga ukunakwa",
+	"settings.layout.blocked": "Awukwazi ukushintsha lokhu",
+	"settings.layout.backToSettings": "Buyela ku-Izilungiselelo",
+	"settings.layout.setPasswordFirst": "Setha iphasiwedi kuqala",
+	"settings.layout.setPasswordDesc": "Okhiye, amaphasiwedi, abantu nezipele kudinga iphasiwedi ye-HolyArrs. Awukabi nayo.",
+	"settings.layout.setPasswordLabel": "Setha iphasiwedi",
+	"settings.layout.signInAgainTitle": "Ngena futhi kuqala",
+	"settings.layout.confirmPasswordLabel": "Qinisekisa iphasiwedi yakho",
+	"settings.layout.confirmPasswordDesc": "Okhiye, amaphasiwedi, abantu nezipele kudinga iphasiwedi yakho. Isebenza imizuzu eyi-10."
+}

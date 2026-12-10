@@ -56,7 +56,7 @@ describe('free space choices in every language', () => {
 			for (const k of ['most_free', 'most_free_percent']) if (!/4/.test(w[`mediafiles.storage.strategyHint.${k}`] ?? '')) wrong.push(`${l} ${k}`);
 			if (!/50\s?[%٪]|[%٪]\s?50/.test(w['mediafiles.storage.strategyHint.most_free_percent'] ?? '')) wrong.push(`${l} percent example`);
 		}
-		expect(langs.length).toBeGreaterThanOrEqual(50);
+		expect(langs.length).toBeGreaterThanOrEqual(75);
 		expect(wrong).toEqual([]);
 	});
 });

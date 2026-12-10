@@ -1,0 +1,10 @@
+{
+	"settings.home.advanced": "የላቀ",
+	"settings.home.page": "{group} · ገጽ",
+	"settings.home.title": "ቅንብሮች",
+	"settings.home.search": "ቅንብሮችን ፈልግ",
+	"settings.home.matching": "የሚዛመዱ ቅንብሮች",
+	"settings.home.noMatch": "የሚዛመድ ቅንብር የለም",
+	"settings.home.noMatchText": "ሌላ ቃል ይሞክሩ፣ ለምሳሌ አቃፊ፣ ቁልፍ ወይም የይለፍ ቃል።",
+	"settings.home.clear": "ፍለጋውን አጽዳ"
+}

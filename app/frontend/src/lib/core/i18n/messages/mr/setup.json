@@ -1,0 +1,21 @@
+{
+	"setup.reconnect": "पुन्हा जोडा",
+	"setup.testNow": "आता तपासा",
+	"setup.movies": "चित्रपट",
+	"setup.tvShows": "टीव्ही शो",
+	"setup.music": "संगीत",
+	"setup.subtitles": "सबटायटल",
+	"setup.fullPath": "पूर्ण फोल्डर पाथ वापरा, जसे {path}.",
+	"setup.folderUsed": "हा फोल्डर आधीच वापरात आहे, किंवा वापरातील फोल्डरच्या आत आहे.",
+	"setup.folderMissing": "तो फोल्डर अस्तित्वात नाही. पाथ तपासा.",
+	"setup.addFolderOrOff": "फोल्डर जोडा, किंवा आत्तासाठी वगळा दाबा.",
+	"setup.notAnswering": "HolyArrs उत्तर देत नाही. थोड्या वेळाने पुन्हा प्रयत्न करा.",
+	"setup.addUserPasswordHint": "वापरकर्तानाव आणि पासवर्ड जोडा.",
+	"setup.folders": "फोल्डर",
+	"setup.downloader": "डाउनलोडर",
+	"setup.source": "स्रोत",
+	"setup.alertsNeedKeyOne": "सूचना: 1 ला की लागते",
+	"setup.alertsNeedKey": "सूचना: {n} ना की लागते",
+	"setup.folderNoAccess": "HolyArrs हा फोल्डर उघडू शकत नाही. त्याच्या परवानग्या तपासा.",
+	"setup.folderCantUse": "HolyArrs हा फोल्डर वापरू शकत नाही. पाथ तपासा."
+}

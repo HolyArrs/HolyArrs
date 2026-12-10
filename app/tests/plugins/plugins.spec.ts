@@ -1137,7 +1137,7 @@ for (const [width, height] of [[1280, 800], [390, 844]] as const) {
 }
 
 // The Language Packs sheet: all the languages fit one desktop window without scrolling (4 across); phones scroll.
-const langCodes = ['ar', 'bg', 'bn', 'bs', 'ca', 'cs', 'da', 'de', 'el', 'en', 'es', 'es-419', 'et', 'eu', 'fa', 'fi', 'fil', 'fr', 'he', 'hi', 'hr', 'hu', 'id', 'is', 'it', 'ja', 'ko', 'lt', 'lv', 'ml', 'ms', 'nb', 'nl', 'pl', 'pt-br', 'pt-pt', 'ro', 'ru', 'sk', 'sl', 'sr', 'sv', 'ta', 'te', 'th', 'tr', 'uk', 'vi', 'zh-cn', 'zh-tw'];
+const langCodes = ['ar', 'bg', 'bn', 'bs', 'ca', 'cs', 'da', 'de', 'el', 'en', 'es', 'es-419', 'et', 'eu', 'fa', 'fi', 'fil', 'fr', 'he', 'hi', 'hr', 'hu', 'id', 'is', 'it', 'ja', 'ko', 'lt', 'lv', 'ml', 'ms', 'nb', 'nl', 'pl', 'pt-br', 'pt-pt', 'ro', 'ru', 'sk', 'sl', 'sr', 'sv', 'ta', 'te', 'th', 'tr', 'uk', 'vi', 'zh-cn', 'zh-tw', 'ur', 'ps', 'mr', 'gu', 'kn', 'pa', 'ne', 'si', 'my', 'km', 'am', 'sw', 'zu', 'af', 'uz', 'kk', 'az', 'ka', 'hy', 'mn', 'sq', 'mk', 'gl', 'cy', 'fr-ca'];
 for (const [width, height, fits] of [[1440, 900, true], [1280, 800, true], [390, 844, false]] as const) {
 	test(`plugins: Language Packs sheet at ${width}x${height}`, async ({ browser }) => {
 		const page = await (await browser.newContext({ viewport: { width, height } })).newPage();

@@ -12,7 +12,7 @@ describe('freeleech mark in the release sheet', () => {
 	it('has the word in every language', () => {
 		const dir = new URL('../core/i18n/messages/', import.meta.url);
 		const langs = readdirSync(dir).filter((d) => statSync(new URL(d, dir)).isDirectory());
-		expect(langs.length).toBe(50);
+		expect(langs.length).toBe(75);
 		for (const l of langs) {
 			const m = JSON.parse(readFileSync(new URL(`${l}/mediafiles.json`, dir), 'utf8'));
 			expect(m['mediafiles.release.freeleech'], l).toBeTruthy();

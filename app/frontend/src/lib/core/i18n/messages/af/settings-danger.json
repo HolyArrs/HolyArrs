@@ -1,0 +1,16 @@
+{
+	"settings.danger.stopping": "HolyArrs stop.",
+	"settings.danger.couldnt": "Kon nie {action} nie",
+	"settings.danger.title": "Gevaarsone",
+	"settings.danger.ownerOnly": "Net eienaar en administrateurs",
+	"settings.danger.ask": "{label}?",
+	"settings.danger.yes": "Ja, {action}",
+	"settings.danger.cancel": "Kanselleer",
+	"settings.danger.expires": "Verval oor 60 s",
+	"settings.danger.wholeApp": "Die hele app",
+	"settings.danger.intro": "Hierdie stop HolyArrs. Docker se herbeginbeleid begin dit binne 'n paar sekondes weer, tensy die beleid <code>no</code> is; begin dan self die houer. Elkeen vra eers.",
+	"settings.danger.restart": "Herbegin HolyArrs",
+	"settings.danger.safe": "Herbegin in veilige modus",
+	"settings.danger.shutdown": "Skakel af",
+	"settings.danger.safeNote": "Begin een keer met net aanmelding, Instellings en Biblioteek. Gebruik dit wanneer 'n Deel die begin blokkeer."
+}

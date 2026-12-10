@@ -1,0 +1,8 @@
+{
+	"metadata.details.tvShow": "ТВ шоу",
+	"metadata.details.movie": "Фильм",
+	"metadata.health.downTitle": "Метадерек желіден тыс",
+	"metadata.health.down": "Іздеу мен жаңа суреттер ол қайтқанша тоқтайды. Кітапханаңыз жұмыс істей береді.",
+	"metadata.health.back": "Метадерек қайта желіде",
+	"metadata.health.fakeIp": "Роутеріңіз не VPN HolyArrs-ты жалған мекенжайға (198.18.x.x) жіберіп жатыр. Бұл әдетте Clash не Surge-тен болады. {host} оның тікелей тізіміне қосыңыз. Көмектеспесе, HOLYARRS_ALLOW_FAKEIP=1 орнатып, HolyArrs-ты қайта іске қосыңыз."
+}

@@ -43,7 +43,7 @@ func (x TitleText) Apply(it *DiscoverItem) {
 // textLanguages are the languages the app is shown in.
 var textLanguages = []string{"ar", "bg", "bn", "bs", "ca", "cs", "da", "de", "el", "en", "es", "es-419", "et", "eu", "fa", "fi", "fil", "fr", "he", "hi", "hr", "hu",
 	"id", "is", "it", "ja", "ko", "lt", "lv", "ml", "ms", "nb", "nl", "pl", "pt-br", "pt-pt", "ro", "ru", "sk", "sl", "sr", "sv", "ta", "te", "th", "tr", "uk", "vi",
-	"zh-cn", "zh-tw"}
+	"zh-cn", "zh-tw", "ur", "ps", "mr", "gu", "kn", "pa", "ne", "si", "my", "km", "am", "sw", "zu", "af", "uz", "kk", "az", "ka", "hy", "mn", "sq", "mk", "gl", "cy", "fr-ca"}
 
 // IsTextLanguage says whether lang is one of the app languages titles have
 // texts in (de, pt-br, zh-tw).
@@ -54,7 +54,7 @@ func IsTextLanguage(lang string) bool { return slices.Contains(textLanguages, la
 var tmdbRegion = map[string]string{"en": "US", "es": "ES", "es-419": "MX", "eu": "ES", "pt-br": "BR", "pt-pt": "PT", "zh-cn": "CN", "zh-tw": "TW", "nb": "NO",
 	"ar": "SA", "ja": "JP", "uk": "UA", "he": "IL", "el": "GR", "cs": "CZ", "da": "DK", "sv": "SE", "vi": "VN", "hi": "IN", "ko": "KR",
 	"fil": "PH", "ca": "ES", "fa": "IR", "bn": "BD", "ta": "IN", "te": "IN", "ml": "IN", "ms": "MY", "sr": "RS", "et": "EE",
-	"bs": "BA", "sl": "SI"}
+	"bs": "BA", "sl": "SI", "ur": "PK", "ps": "AF", "mr": "IN", "gu": "IN", "kn": "IN", "pa": "IN", "ne": "NP", "si": "LK", "my": "MM", "km": "KH", "am": "ET", "sw": "KE", "zu": "ZA", "af": "ZA", "uz": "UZ", "kk": "KZ", "az": "AZ", "ka": "GE", "hy": "AM", "mn": "MN", "sq": "AL", "mk": "MK", "gl": "ES", "cy": "GB", "fr-ca": "CA"}
 
 // tmdbNext is the country read second, before the language's others.
 var tmdbNext = map[string]string{"zh-cn": "SG", "zh-tw": "HK"}
@@ -70,6 +70,11 @@ func appLanguage(tag string) string {
 			return "es"
 		}
 		return "es-419"
+	case "fr":
+		if slices.Contains(parts[1:], "ca") {
+			return "fr-ca"
+		}
+		return "fr"
 	case "pt":
 		if slices.Contains(parts[1:], "pt") {
 			return "pt-pt"

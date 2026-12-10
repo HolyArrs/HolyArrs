@@ -5,7 +5,8 @@ import { to } from '#lib/core/paths.ts';
 export type Locale =
 	| 'en' | 'es' | 'es-419' | 'pt-br' | 'pt-pt' | 'fr' | 'de' | 'it' | 'nl' | 'sv' | 'nb' | 'da' | 'fi' | 'ru' | 'uk' | 'pl' | 'cs' | 'hu' | 'ro' | 'el'
 	| 'sk' | 'bg' | 'sr' | 'hr' | 'bs' | 'sl' | 'ca' | 'eu' | 'lt' | 'lv' | 'et' | 'is'
-	| 'zh-cn' | 'zh-tw' | 'ja' | 'ko' | 'hi' | 'bn' | 'ta' | 'te' | 'ml' | 'id' | 'ms' | 'fil' | 'vi' | 'th' | 'tr' | 'he' | 'fa' | 'ar';
+	| 'zh-cn' | 'zh-tw' | 'ja' | 'ko' | 'hi' | 'bn' | 'ta' | 'te' | 'ml' | 'id' | 'ms' | 'fil' | 'vi' | 'th' | 'tr' | 'he' | 'fa' | 'ar'
+	| 'ur' | 'ps' | 'mr' | 'gu' | 'kn' | 'pa' | 'ne' | 'si' | 'my' | 'km' | 'am' | 'sw' | 'zu' | 'af' | 'uz' | 'kk' | 'az' | 'ka' | 'hy' | 'mn' | 'sq' | 'mk' | 'gl' | 'cy' | 'fr-ca';
 export type LocaleChoice = Locale | 'auto';
 
 /** Each language named in itself, in the same order as holyarrs.com. */
@@ -59,11 +60,36 @@ export const LOCALES: { code: Locale; name: string }[] = [
 	{ code: 'tr', name: 'Türkçe' },
 	{ code: 'he', name: 'עברית' },
 	{ code: 'fa', name: 'فارسی' },
-	{ code: 'ar', name: 'العربية' }
+	{ code: 'ar', name: 'العربية' },
+	{ code: 'ur', name: 'اردو' },
+	{ code: 'ps', name: 'پښتو' },
+	{ code: 'mr', name: 'मराठी' },
+	{ code: 'gu', name: 'ગુજરાતી' },
+	{ code: 'kn', name: 'ಕನ್ನಡ' },
+	{ code: 'pa', name: 'ਪੰਜਾਬੀ' },
+	{ code: 'ne', name: 'नेपाली' },
+	{ code: 'si', name: 'සිංහල' },
+	{ code: 'my', name: 'မြန်မာ' },
+	{ code: 'km', name: 'ខ្មែរ' },
+	{ code: 'am', name: 'አማርኛ' },
+	{ code: 'sw', name: 'Kiswahili' },
+	{ code: 'zu', name: 'isiZulu' },
+	{ code: 'af', name: 'Afrikaans' },
+	{ code: 'uz', name: 'Oʻzbekcha' },
+	{ code: 'kk', name: 'Қазақ тілі' },
+	{ code: 'az', name: 'Azərbaycanca' },
+	{ code: 'ka', name: 'ქართული' },
+	{ code: 'hy', name: 'Հայերեն' },
+	{ code: 'mn', name: 'Монгол' },
+	{ code: 'sq', name: 'Shqip' },
+	{ code: 'mk', name: 'Македонски' },
+	{ code: 'gl', name: 'Galego' },
+	{ code: 'cy', name: 'Cymraeg' },
+	{ code: 'fr-ca', name: 'Français (Canada)' }
 ];
 
 const KEY = 'holyarrs-lang';
-const RTL = new Set<Locale>(['ar', 'he', 'fa']);
+const RTL = new Set<Locale>(['ar', 'he', 'fa', 'ur', 'ps']);
 type Words = Record<string, string>;
 // One file per module per language (messages/<lang>/<module>.json), so the words sit beside each other but never collide.
 const en: Words = merge(import.meta.glob<{ default: Words }>('./messages/en/*.json', { eager: true }));

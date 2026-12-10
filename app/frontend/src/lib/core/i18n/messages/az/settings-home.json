@@ -1,0 +1,10 @@
+{
+	"settings.home.advanced": "Ətraflı",
+	"settings.home.page": "{group} · səhifə",
+	"settings.home.title": "Ayarlar",
+	"settings.home.search": "Ayarlarda axtar",
+	"settings.home.matching": "Uyğun ayarlar",
+	"settings.home.noMatch": "Uyğun ayar yoxdur",
+	"settings.home.noMatchText": "Başqa söz sınayın, məsələn qovluq, açar və ya parol.",
+	"settings.home.clear": "Axtarışı təmizlə"
+}

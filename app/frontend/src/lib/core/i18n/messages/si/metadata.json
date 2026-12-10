@@ -1,0 +1,8 @@
+{
+	"metadata.details.tvShow": "TV වැඩසටහන",
+	"metadata.details.movie": "චිත්‍රපටය",
+	"metadata.health.downTitle": "Metadata නොබැඳි",
+	"metadata.health.down": "එය නැවත පැමිණෙන තුරු සෙවීම සහ නව රූප නතර වේ. ඔබේ පුස්තකාලය තවමත් ක්‍රියා කරයි.",
+	"metadata.health.back": "Metadata නැවත සබැඳි",
+	"metadata.health.fakeIp": "ඔබේ router හෝ VPN එක HolyArrs ව ව්‍යාජ ලිපිනයකට (198.18.x.x) යවයි. මෙය සාමාන්‍යයෙන් Clash හෝ Surge නිසා සිදු වේ. {host} එහි direct ලැයිස්තුවට එක් කරන්න. එයින් සාර්ථක නොවේ නම්, HOLYARRS_ALLOW_FAKEIP=1 සකසා HolyArrs නැවත ආරම්භ කරන්න."
+}

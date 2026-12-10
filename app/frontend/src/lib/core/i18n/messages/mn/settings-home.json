@@ -1,0 +1,10 @@
+{
+	"settings.home.advanced": "Нарийвчилсан",
+	"settings.home.page": "{group} · хуудас",
+	"settings.home.title": "Тохиргоо",
+	"settings.home.search": "Тохиргоо хайх",
+	"settings.home.matching": "Тохирох тохиргоо",
+	"settings.home.noMatch": "Тохирох тохиргоо алга",
+	"settings.home.noMatchText": "Хавтас, түлхүүр, нууц үг гэх мэт өөр үг оролдоно уу.",
+	"settings.home.clear": "Хайлтыг цэвэрлэх"
+}

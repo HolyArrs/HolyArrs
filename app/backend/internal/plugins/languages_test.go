@@ -362,7 +362,7 @@ func TestLanguageHandlers(t *testing.T) {
 		Languages []plugins.LanguageRow `json:"languages"`
 	}
 	w = do("GET", "/api/v1/languages")
-	if err := json.Unmarshal(w.Body.Bytes(), &got); err != nil || len(got.Languages) != 50 {
+	if err := json.Unmarshal(w.Body.Bytes(), &got); err != nil || len(got.Languages) != 75 {
 		t.Fatalf("list: %v %d", err, len(got.Languages))
 	}
 	if w := do("DELETE", "/api/v1/languages/de"); w.Code != http.StatusOK {
