@@ -35,7 +35,7 @@
 	"settings.requests.plexFriends": "Isama ang mga kaibigan sa Plex",
 	"settings.requests.plexFriendsHint": "Mga kaibigang na-import mo mula sa Plex. Binabasa ang kanilang mga watchlist sa pamamagitan ng iyong Plex link, at nalalapat ang Mga limit ng bawat kaibigan.",
 	"settings.requests.plexFriendsNoLink": "I-link muna ang Plex sa Mga Setting › Pag-sign in.",
-	"settings.requests.plexFriendsNone": "Wala pang na-import mula sa Plex.",
+	"settings.requests.plexFriendsNone": "Wala pang na-import mula sa Plex",
 	"settings.requests.plexFriendsRead": "Na-check ang watchlist {when}",
 	"settings.requests.plexFriendsNotYet": "Hindi pa na-check ang watchlist",
 	"settings.requests.plexFriendsAsked": "Mga request: {n}",
@@ -83,5 +83,9 @@
 	"settings.requests.cleanupOn": "Nasa {service} · {size}",
 	"settings.requests.cleanupRemove": "Tanggalin",
 	"settings.requests.plexAdd": "Idagdag ang mga ni-request na title sa mga Plex watchlist",
-	"settings.requests.plexAddHint": "Bawat tao ang mag-o-on nito para sa sarili sa Ang account ko. Hindi kailanman tinatanggal ang title na sila mismo ang nagdagdag."
+	"settings.requests.plexAddHint": "Bawat tao ang mag-o-on nito para sa sarili sa Ang account ko. Hindi kailanman tinatanggal ang title na sila mismo ang nagdagdag.",
+	"settings.requests.favourites": "Mga paborito sa Jellyfin at Emby",
+	"settings.requests.favouritesDesc": "Wala silang watchlist, kaya minamarkahan ang title pagdating nito.",
+	"settings.requests.favouritesOn": "Markahan bilang paborito ang mga ni-request na title",
+	"settings.requests.favouritesOnHint": "Bawat tao ang mag-o-on nito para sa sarili sa Ang account ko. Hindi kailanman tinatanggal ang paboritong sila mismo ang nagmarka."
 }

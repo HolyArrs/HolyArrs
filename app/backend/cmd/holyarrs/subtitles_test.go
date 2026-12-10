@@ -95,7 +95,7 @@ func TestSubtitleRoutes(t *testing.T) {
 		Languages []struct{ Code string } `json:"languages"`
 	}
 	decodeJSON(t, do(t, "GET", u+"/subtitles/languages", "", 200), &langs)
-	if len(langs.Languages) < 50 {
+	if len(langs.Languages) < 75 {
 		t.Fatalf("languages %d", len(langs.Languages))
 	}
 	// Settings: defaults, a change, a refusal.
@@ -131,7 +131,7 @@ func TestSubtitleRoutes(t *testing.T) {
 		Kinds []struct{ Kind string } `json:"kinds"`
 	}
 	decodeJSON(t, do(t, "GET", u+"/subtitle-sites/kinds", "", 200), &kinds)
-	if len(kinds.Kinds) != 15 { // 12 sites, the plugin kind and the two lab sites
+	if len(kinds.Kinds) != 16 { // 13 sites, the plugin kind and the two lab sites
 		t.Fatalf("%v", kinds)
 	}
 	do(t, "POST", u+"/subtitle-sites", `{"kind": "nope"}`, 400)

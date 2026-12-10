@@ -3,11 +3,13 @@
 	// only by postMessage; each call runs as the plugin and needs both its scope and your own permission.
 	// Video is the app's own: the page says play({file_id}) and HolyArrs shows its player over the page with
 	// your own sign-in, sending back events (time, ended, error). The page never gets a stream address.
+	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { api } from '#lib/core/api.ts';
+	import { to } from '#lib/core/paths.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import IconButton from '#lib/ui/IconButton.svelte';
-	import { bridgeCall, playerCall, pluginPages, type PlayerCall } from '#lib/ui/plugin-cards.ts';
+	import { bridgeCall, openCall, playerCall, pluginPages, type PlayerCall } from '#lib/ui/plugin-cards.ts';
 
 	const plugin = $derived(page.params.plugin ?? '');
 	const pageId = $derived(page.params.page ?? '');
@@ -71,6 +73,14 @@
 			const win = frame?.contentWindow;
 			const play = playerCall(e, win);
 			if (play) return void runPlayer(play);
+			const open = openCall(e, win);
+			if (open) {
+				// Only right after a click or key press, so a page can't send you elsewhere on its own.
+				const ok = !!open.path && navigator.userActivation?.isActive !== false;
+				tell({ id: open.id, status: ok ? 200 : 400, body: null });
+				if (ok) void goto(to(open.path!));
+				return;
+			}
 			const call = bridgeCall(e, win);
 			if (!call || !win) return;
 			api.post<{ status: number; body: unknown }>(`/plugin-pages/${encodeURIComponent(plugin)}/call`, { method: call.method, path: call.path, body: call.body })

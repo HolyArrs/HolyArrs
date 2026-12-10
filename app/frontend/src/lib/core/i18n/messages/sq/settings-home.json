@@ -1,0 +1,10 @@
+{
+	"settings.home.advanced": "Të avancuara",
+	"settings.home.page": "{group} · faqe",
+	"settings.home.title": "Cilësimet",
+	"settings.home.search": "Kërko cilësimet",
+	"settings.home.matching": "Cilësimet që përputhen",
+	"settings.home.noMatch": "Asnjë cilësim që përputhet",
+	"settings.home.noMatchText": "Provo një fjalë tjetër, si dosje, çelës ose fjalëkalim.",
+	"settings.home.clear": "Pastro kërkimin"
+}

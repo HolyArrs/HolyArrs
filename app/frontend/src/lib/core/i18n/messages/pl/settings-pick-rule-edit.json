@@ -113,5 +113,9 @@
 	"settings.pickRuleEdit.device.fire_tv": "Fire TV",
 	"settings.pickRuleEdit.device.roku": "Roku",
 	"settings.pickRuleEdit.device.chromecast": "Chromecast",
-	"settings.pickRuleEdit.device.web_browser": "Przeglądarka"
+	"settings.pickRuleEdit.device.web_browser": "Przeglądarka",
+	"settings.pickRuleEdit.spanishVersions": "Wersje hiszpańskie",
+	"settings.pickRuleEdit.spanishVersionsHint": "Wybierz hiszpańskie dubbingi: kastylijski z Hiszpanii lub Latino z Ameryki Łacińskiej. Kopia bez wersji w nazwie nigdy nie zastąpi wybranej. Brak wyboru: dowolna.",
+	"settings.pickRuleEdit.spanishCast": "Kastylijski (Hiszpania)",
+	"settings.pickRuleEdit.spanishLat": "Latino"
 }

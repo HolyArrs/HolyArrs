@@ -86,5 +86,9 @@
 	"settings.mediaServers.plexAddress": "نشانی مورد استفاده",
 	"settings.mediaServers.plexRelay": "رله، کند",
 	"settings.mediaServers.plexNotLinked": "حساب Plex خود را در تنظیمات > ورود پیوند دهید تا از میان سرورهایتان انتخاب کنید.",
-	"settings.mediaServers.plexUsesSignIn": "از ورود Plex شما استفاده می‌کند، پس توکن لازم نیست."
+	"settings.mediaServers.plexUsesSignIn": "از ورود Plex شما استفاده می‌کند، پس توکن لازم نیست.",
+	"settings.mediaServers.pluginLabel": "افزونه",
+	"settings.mediaServers.pluginPick": "یک افزونه انتخاب کنید",
+	"settings.mediaServers.pluginHint": "افزونه خودش با سرورش ارتباط می‌گیرد، پس اینجا نشانی یا کلیدی برای نوشتن نیست.",
+	"settings.mediaServers.pluginNone": "هنوز هیچ‌کدام از افزونه‌های نصب‌شده نمی‌تواند به‌عنوان سرور رسانه کار کند. یکی را از صفحهٔ افزونه‌ها اضافه کنید و اجازه دهید به‌عنوان سرور رسانه کار کند."
 }

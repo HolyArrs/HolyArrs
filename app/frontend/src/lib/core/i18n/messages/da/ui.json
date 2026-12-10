@@ -89,7 +89,7 @@
 	"ui.titleReviews.someone": "Nogen",
 	"ui.titleReviews.watchingNow": "{count} ser med nu",
 	"ui.titleReviews.noScoreYet": "Ingen karakter endnu.",
-	"ui.titleReviews.nothingHereYet": "Intet her endnu.",
+	"ui.titleReviews.nothingHereYet": "Intet her endnu",
 	"ui.titleReviews.showIt": "Vis den",
 	"ui.titleReviews.more": "Mere",
 	"ui.titleReviews.fromAuthor": "fra {author}",
@@ -210,6 +210,7 @@
 	"ui.titleStatus.missing": "Mangler",
 	"ui.titleStatus.waiting": "Venter",
 	"ui.titleStatus.approved": "Godkendt",
+	"ui.titleStatus.approvedLooking": "Godkendt · leder efter en kopi",
 	"ui.titleStatus.declined": "Afvist",
 	"ui.titleStatus.failed": "Mislykkedes",
 	"ui.titleStatus.comingSoon": "Kommer snart",
@@ -234,5 +235,6 @@
 	"ui.ask.turnOff": "Slå fra",
 	"ui.ask.markFailed": "Markér som mislykket",
 	"ui.ask.reset": "Nulstil",
-	"ui.ask.import": "Importér"
+	"ui.ask.import": "Importér",
+	"ui.chip.excluded": "udeladt"
 }

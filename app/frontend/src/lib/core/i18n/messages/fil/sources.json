@@ -87,6 +87,7 @@
 	"sources.uses.feed": "listahan ng pinakabago",
 	"sources.uses.hand": "manu-manong paghahanap",
 	"sources.uses.none": "hindi ginagamit",
+	"sources.uses.onlyIfEmpty": "kapag walang nahanap ang iba",
 	"sources.bridge.removeTitle": "Alisin ang {name}?",
 	"sources.bridge.find": "Hanapin ang {name} sa network ko",
 	"sources.bridge.noneFound": "Walang {name} na sumagot sa network mo.",
@@ -102,5 +103,19 @@
 	"sources.bridge.brings.stays": "Mananatiling naka-set up ang mga indexer mo sa {name}.",
 	"sources.bridge.brings.had": "{n} indexer na ang narito",
 	"sources.bridge.brings.hadFrom": "Na-import sa pamamagitan ng {apps}",
-	"sources.bridge.brings.keyKept": "Iwanang blangko ang key para gamitin ang key na mayroon na sila."
+	"sources.bridge.brings.keyKept": "Iwanang blangko ang key para gamitin ang key na mayroon na sila.",
+	"sources.groups.title": "Mga sinusundang grupo",
+	"sources.groups.subtitle": "Mga bagong release mula sa mga grupong sinusundan mo, ayon sa basa ng feed check.",
+	"sources.groups.placeholder": "Release group, gaya ng FLUX",
+	"sources.groups.follow": "Sundan",
+	"sources.groups.auto": "Kusang i-download",
+	"sources.groups.none": "Wala ka pang sinusundang grupo.",
+	"sources.groups.emptyTitle": "Wala pang release",
+	"sources.groups.emptyText": "Lalabas dito ang mga release ng mga grupong sinusundan mo mula sa susunod na feed check. Tumatakbo ang feed check kada 15 minuto.",
+	"sources.groups.seeders": "Mga seeder: {n}",
+	"sources.groups.inLibrary": "Nasa Library: {name}",
+	"sources.groups.add": "Idagdag",
+	"sources.groups.download": "I-download",
+	"sources.groups.sent": "Naipadala",
+	"sources.groups.sentTo": "Naipadala sa {name}"
 }

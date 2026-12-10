@@ -259,6 +259,7 @@
 				{#if form.format !== 'rss'}
 					<label class="checkline"><input type="checkbox" bind:checked={form.auto_search} /><span><b>{t('settings.sources.auto')}</b></span></label>
 					<label class="checkline"><input type="checkbox" bind:checked={form.hand_search} /><span><b>{t('settings.sources.hand')}</b></span></label>
+					<label class="checkline"><input type="checkbox" bind:checked={form.only_if_empty} data-testid="so-only-if-empty" /><span><b>{t('settings.sources.onlyIfEmpty')}</b><br /><span class="hint">{t('settings.sources.onlyIfEmptyHint')}</span></span></label>
 				{/if}
 			</fieldset>
 			<fieldset class="group">
@@ -277,6 +278,9 @@
 					</Field>
 				{/if}
 			</div>
+			{#if form.protocol === 'torrent' && form.format === 'torznab'}
+				<label class="checkline"><input type="checkbox" bind:checked={form.freeleech_only} data-testid="so-freeleech" /><span><b>{t('settings.sources.freeleech')}</b><br /><span class="hint">{t('settings.sources.freeleechHint')}</span></span></label>
+			{/if}
 			<Field id="so-tags" label={t('settings.sources.tags')} hint={t('settings.sources.tagsHint')}>
 				<TagInput id="so-tags" bind:value={form.tags} describedby="so-tags-hint" testid="so-tags" />
 			</Field>

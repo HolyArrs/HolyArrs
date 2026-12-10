@@ -223,6 +223,8 @@
 	"settings.index.downloaders.remove-defaults.what-removing-a-download-does-by-default.words": "eemalda kustuta failid tagasi lükatud otsi uuesti",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.label": "Proovi järgmist allalaadijat",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.words": "varuvariant allalaadija",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.label": "Laadi ise alla",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.words": "peata automaatne allalaadimine käsitsi",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.label": "Sekundeid ühe allalaadijani saatmiste vahel",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.words": "viivitus sekundid saatmine",
 	"settings.index.pick-rules.pick-rules-card.quality.label": "Kvaliteet",

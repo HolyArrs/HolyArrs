@@ -1,0 +1,15 @@
+{
+	"settings.layout.settings": "Cilësimet",
+	"settings.layout.home": "Kreu",
+	"settings.layout.sections": "Seksionet e cilësimeve",
+	"settings.layout.needsAttention": "Kërkon vëmendje",
+	"settings.layout.needsAttentionLower": "kërkon vëmendje",
+	"settings.layout.blocked": "Nuk mund ta ndryshosh këtë",
+	"settings.layout.backToSettings": "Kthehu te Cilësimet",
+	"settings.layout.setPasswordFirst": "Vendos fillimisht një fjalëkalim",
+	"settings.layout.setPasswordDesc": "Çelësat, fjalëkalimet, njerëzit dhe kopjet rezervë kërkojnë një fjalëkalim HolyArrs. Ende nuk ke një.",
+	"settings.layout.setPasswordLabel": "Vendos një fjalëkalim",
+	"settings.layout.signInAgainTitle": "Hyr përsëri fillimisht",
+	"settings.layout.confirmPasswordLabel": "Konfirmo fjalëkalimin",
+	"settings.layout.confirmPasswordDesc": "Çelësat, fjalëkalimet, njerëzit dhe kopjet rezervë kërkojnë fjalëkalimin tënd. Vlen për 10 minuta."
+}

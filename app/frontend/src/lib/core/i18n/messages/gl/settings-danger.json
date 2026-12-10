@@ -1,0 +1,16 @@
+{
+	"settings.danger.stopping": "HolyArrs estase a deter.",
+	"settings.danger.couldnt": "Non se puido {action}",
+	"settings.danger.title": "Zona de perigo",
+	"settings.danger.ownerOnly": "Só propietario e administradores",
+	"settings.danger.ask": "{label}?",
+	"settings.danger.yes": "Si, {action}",
+	"settings.danger.cancel": "Cancelar",
+	"settings.danger.expires": "Caduca en 60 s",
+	"settings.danger.wholeApp": "Toda a app",
+	"settings.danger.intro": "Isto detén HolyArrs. A política de reinicio de Docker volve inicialo nuns segundos, salvo que a política sexa <code>no</code>; nese caso inicia ti o contedor. Cada un pregunta antes.",
+	"settings.danger.restart": "Reiniciar HolyArrs",
+	"settings.danger.safe": "Reiniciar en modo seguro",
+	"settings.danger.shutdown": "Apagar",
+	"settings.danger.safeNote": "Inicia unha vez só co acceso, Axustes e Biblioteca. Úsao cando unha Parte bloquea o inicio."
+}

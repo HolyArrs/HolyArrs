@@ -1,0 +1,8 @@
+{
+	"metadata.details.tvShow": "ടിവി ഷോ",
+	"metadata.details.movie": "സിനിമ",
+	"metadata.health.downTitle": "മെറ്റാഡാറ്റ ഓഫ്‌ലൈൻ",
+	"metadata.health.down": "ഇത് തിരികെ വരുന്നത് വരെ തിരയലും പുതിയ ചിത്രങ്ങളും നിൽക്കും. നിങ്ങളുടെ ലൈബ്രറി ഇപ്പോഴും പ്രവർത്തിക്കും.",
+	"metadata.health.back": "മെറ്റാഡാറ്റ വീണ്ടും ഓൺലൈനിൽ",
+	"metadata.health.fakeIp": "നിങ്ങളുടെ റൂട്ടറോ VPN-ഓ HolyArrs-നെ ഒരു വ്യാജ വിലാസത്തിലേക്ക് (198.18.x.x) അയയ്ക്കുന്നു. ഇത് സാധാരണയായി Clash അല്ലെങ്കിൽ Surge കാരണമാണ്. അതിന്റെ direct ലിസ്റ്റിൽ {host} ചേർക്കുക."
+}

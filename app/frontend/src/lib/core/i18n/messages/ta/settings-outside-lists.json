@@ -95,5 +95,11 @@
 	"settings.outsideLists.traktSignOut": "Trakt இலிருந்து வெளியேறு",
 	"settings.outsideLists.traktSignedIn": "Trakt இல் உள்நுழைந்தீர்கள்",
 	"settings.outsideLists.traktSignedOut": "Trakt இலிருந்து வெளியேறினீர்கள்",
-	"settings.outsideLists.traktClientSecretLabel": "Client secret (உங்கள் Trakt செயலியில் இருந்தால் மட்டும்)"
+	"settings.outsideLists.traktClientSecretLabel": "Client secret (உங்கள் Trakt செயலியில் இருந்தால் மட்டும்)",
+	"settings.outsideLists.traktOwnerOnly": "இங்கே உரிமையாளர் மட்டுமே Trakt-இல் உள்நுழைவார். உங்கள் சொந்த Trakt-உடன் <a>என் கணக்கு</a> பகுதியில் உள்நுழையவும்.",
+	"settings.outsideLists.simklKey": "Simkl விசை",
+	"settings.outsideLists.simklKeySaved": "Simkl விசை சேமிக்கப்பட்டது",
+	"settings.outsideLists.simklInfo": "Simkl பட்டியல்களுக்கு, simkl.com இல் நீங்கள் உருவாக்கும் Simkl ஆப்பின் Client ID தேவை. அது மறைகுறியாக்கி சேமிக்கப்படும்; முழுமையாக மீண்டும் காட்டப்படாது.",
+	"settings.outsideLists.pasteSimklKey": "உங்கள் Simkl API விசையை ஒட்டுங்கள்",
+	"settings.outsideLists.replaceSimklKey": "Simkl விசையை மாற்று"
 }

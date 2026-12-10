@@ -177,6 +177,16 @@ func (m *Manager) RemoveSaid(ctx context.Context, downloadID int64, c RemoveChoi
 				c.DeleteFiles = false
 			}
 		}
+	} else if c.DeleteFiles && !gone && d.ExternalID != "" {
+		// A cross-seed twin still in the client keeps the files.
+		if e, err := m.engine(ctx, dr); err == nil {
+			// A client that cannot list now is asked again when the removal is retried.
+			if kept = m.sharedKeep(ctx, e, dr, []string{d.ExternalID})[d.ExternalID]; kept == cantCheckShared {
+				kept = ""
+			} else if kept != "" {
+				c.DeleteFiles = false
+			}
+		}
 	}
 	reason := "removed"
 	if who != "" {
@@ -527,7 +537,16 @@ func (m *Manager) failed(ctx context.Context, dr domain.Downloader, old, next do
 		if e, err := m.engine(ctx, dr); err == nil {
 			// Keep the files when the client itself reported the failure, so the user can look at them.
 			// A stall keeps them too: the download may only have paused.
-			deleteFiles := !strings.HasPrefix(reason, clientSaysPrefix) && !stalled
+			deleteFiles, kept := !strings.HasPrefix(reason, clientSaysPrefix) && !stalled, ""
+			if deleteFiles {
+				if kept = m.sharedKeep(ctx, e, dr, []string{next.ExternalID})[next.ExternalID]; kept != "" {
+					deleteFiles = false
+				}
+			}
+			if kept != "" {
+				why := kept
+				m.event(ctx, &next, "download_changed", "Download removed; its files were kept: "+why)
+			}
 			if err := e.Remove(ctx, next.ExternalID, deleteFiles); err != nil && !errors.Is(err, ErrNotFound) {
 				m.event(ctx, &next, "download_not_removed", fmt.Sprintf("Could not remove the failed download from %s: %v", dr.Name, firstLine(err.Error())))
 			}

@@ -1,0 +1,21 @@
+{
+	"setup.reconnect": "Herkoppel",
+	"setup.testNow": "Toets nou",
+	"setup.movies": "Flieks",
+	"setup.tvShows": "TV-reekse",
+	"setup.music": "Musiek",
+	"setup.subtitles": "Onderskrifte",
+	"setup.fullPath": "Gebruik die volle vouerpad, soos {path}.",
+	"setup.folderUsed": "Hierdie vouer word reeds gebruik, of is binne een wat gebruik word.",
+	"setup.folderMissing": "Daardie vouer bestaan nie. Kyk na die pad.",
+	"setup.addFolderOrOff": "Voeg 'n vouer by, of druk Slaan nou oor.",
+	"setup.notAnswering": "HolyArrs antwoord nie. Probeer weer oor 'n oomblik.",
+	"setup.addUserPasswordHint": "Voeg die gebruikersnaam en wagwoord by.",
+	"setup.folders": "Vouers",
+	"setup.downloader": "Aflaaier",
+	"setup.source": "Bron",
+	"setup.alertsNeedKeyOne": "Kennisgewings: 1 het 'n sleutel nodig",
+	"setup.alertsNeedKey": "Kennisgewings: {n} het 'n sleutel nodig",
+	"setup.folderNoAccess": "HolyArrs kan nie hierdie vouer oopmaak nie. Kyk na sy toestemmings.",
+	"setup.folderCantUse": "HolyArrs kan nie hierdie vouer gebruik nie. Kyk na die pad."
+}

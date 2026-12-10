@@ -113,5 +113,9 @@
 	"settings.pickRuleEdit.device.fire_tv": "Fire TV",
 	"settings.pickRuleEdit.device.roku": "Roku",
 	"settings.pickRuleEdit.device.chromecast": "Chromecast",
-	"settings.pickRuleEdit.device.web_browser": "웹 브라우저"
+	"settings.pickRuleEdit.device.web_browser": "웹 브라우저",
+	"settings.pickRuleEdit.spanishVersions": "스페인어 버전",
+	"settings.pickRuleEdit.spanishVersionsHint": "원하는 스페인어 더빙을 고르세요: 스페인의 카스티야어 또는 중남미의 Latino. 이름에 버전이 없는 사본은 고른 버전을 대체하지 않습니다. 선택 없음: 아무거나.",
+	"settings.pickRuleEdit.spanishCast": "카스티야어(스페인)",
+	"settings.pickRuleEdit.spanishLat": "Latino"
 }

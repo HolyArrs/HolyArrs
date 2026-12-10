@@ -89,7 +89,7 @@
 	"ui.titleReviews.someone": "Jemand",
 	"ui.titleReviews.watchingNow": "{count} schauen gerade",
 	"ui.titleReviews.noScoreYet": "Noch keine Wertung.",
-	"ui.titleReviews.nothingHereYet": "Noch nichts hier.",
+	"ui.titleReviews.nothingHereYet": "Noch nichts hier",
 	"ui.titleReviews.showIt": "Anzeigen",
 	"ui.titleReviews.more": "Mehr",
 	"ui.titleReviews.fromAuthor": "von {author}",
@@ -210,6 +210,7 @@
 	"ui.titleStatus.missing": "Fehlt",
 	"ui.titleStatus.waiting": "Wartet",
 	"ui.titleStatus.approved": "Genehmigt",
+	"ui.titleStatus.approvedLooking": "Freigegeben · sucht eine Kopie",
 	"ui.titleStatus.declined": "Abgelehnt",
 	"ui.titleStatus.failed": "Fehlgeschlagen",
 	"ui.titleStatus.comingSoon": "Bald verfügbar",
@@ -234,5 +235,6 @@
 	"ui.ask.turnOff": "Ausschalten",
 	"ui.ask.markFailed": "Als fehlgeschlagen markieren",
 	"ui.ask.reset": "Zurücksetzen",
-	"ui.ask.import": "Importieren"
+	"ui.ask.import": "Importieren",
+	"ui.chip.excluded": "ausgeschlossen"
 }

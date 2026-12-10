@@ -223,6 +223,8 @@
 	"settings.index.downloaders.remove-defaults.what-removing-a-download-does-by-default.words": "šalinti trinti failus atmesti ieškoti dar kartą remove delete",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.label": "Bandyti kitą Atsisiuntėją",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.words": "atsarginis atsisiuntėjas fallback",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.label": "Atsisiųsti savarankiškai",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.words": "stabdyti automatinis atsisiuntimas rankinis",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.label": "Sekundžių tarp siuntimų į vieną Atsisiuntėją",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.words": "pauzė sekundės siuntimas delay",
 	"settings.index.pick-rules.pick-rules-card.quality.label": "Kokybė",

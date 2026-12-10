@@ -40,6 +40,7 @@
 	"frame.feeds.updateLabel": "Uppfæra",
 	"frame.shell.closeSidebar": "Loka hliðarstiku",
 	"frame.tabs.main": "Aðal",
+	"frame.tabs.quick": "Flýtileiðir",
 	"frame.tabs.attention": "; atriði þarfnast athygli",
 	"frame.sidebar.label": "Hliðarstika",
 	"frame.sidebar.home": "HolyArrs heim",
@@ -103,5 +104,6 @@
 	"frame.feeds.clearNow": "Hreinsa núna",
 	"frame.feeds.cleared": "Hreinsað úr Niðurhalaranum",
 	"frame.feeds.clearStill": "Ekki hreinsað enn",
-	"frame.error.pageGone": "Þessi síða er ekki til. Tengillinn gæti verið gamall eða rangt skrifaður."
+	"frame.error.pageGone": "Þessi síða er ekki til. Tengillinn gæti verið gamall eða rangt skrifaður.",
+	"frame.layout.pluginPages": "Síður viðbóta"
 }

@@ -25,6 +25,7 @@ type ReleaseFacts struct {
 	InfoHash       string
 	Files          []string
 	SourcePriority int // lower wins
+	Freeleech      bool
 	// Dangerous: a Download of this Release (by info hash or name) failed
 	// before because its files were a program.
 	Dangerous bool
@@ -92,6 +93,7 @@ type SlotSet struct {
 	RuntimeMinutes int
 	Out            bool // the ReleaseFacts gate is open (movies) or the air date passed
 	MinSeeders     *int
+	FreeleechOnly  bool
 	TurnedDown     []string // names or info hashes turned down for these Slots
 	Current        *Current
 	HandSearch     bool // a person started a single-Item search
@@ -352,6 +354,8 @@ func traitMatches(trait string, p releasename.Result) (bool, string) {
 		return p.Has("upscaled"), "marked as upscaled"
 	case "dubbed_only":
 		return p.Has("dubbed"), "dubbed only"
+	case "audio_description":
+		return p.Has("audio_description"), "has audio description (a narrated track for blind viewers)"
 	case "hardcoded_subs":
 		return p.Has("hardcoded_subs"), "has hardcoded subtitles"
 	case "3d":
@@ -600,6 +604,7 @@ func Judge(rel ReleaseFacts, set SlotSet, rules PickRulesBody) Verdict {
 	} else {
 		v.language(p, rules, title)
 		v.frenchVersion(p, rules)
+		v.spanishVersion(p, rules)
 	}
 	if rel.Protocol == "torrent" && set.MinSeeders != nil && rel.Seeders != nil {
 		// Trackers undercount old torrents that live on DHT/PEX, so a real 0 under a listing that claimed seeders never refuses: the claim stands for this rule, and the real 0 only ranks it low.
@@ -611,6 +616,13 @@ func Judge(rel ReleaseFacts, set SlotSet, rules PickRulesBody) Verdict {
 			v.add("hard", "seeders", "fail", seedersLine(n, *set.MinSeeders, true), 0)
 		} else {
 			v.add("hard", "seeders", "pass", seedersLine(n, *set.MinSeeders, false), 0)
+		}
+	}
+	if rel.Protocol == "torrent" && set.FreeleechOnly {
+		if rel.Freeleech {
+			v.add("hard", "freeleech", "pass", "freeleech", 0)
+		} else {
+			v.add("hard", "freeleech", "fail", "not freeleech, and this Source takes only freeleech", 0)
 		}
 	}
 	if rel.Protocol == "torrent" && rel.Seeders != nil && rel.ClaimedSeeders != nil && (seedersFar(*rel.ClaimedSeeders, *rel.Seeders) || (*rel.ClaimedSeeders == 0 && *rel.Seeders > 0) || (*rel.Seeders == 0 && *rel.ClaimedSeeders > 0)) {

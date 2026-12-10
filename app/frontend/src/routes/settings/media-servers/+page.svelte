@@ -22,10 +22,14 @@
 	import { ago } from '#lib/core/format.ts';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import { session } from '#lib/core/session.svelte.ts';
+	import { to } from '#lib/core/paths.ts';
+	import { servesAs, type Plugin, type PluginOverview } from '#lib/plugins/index.ts';
 
 	type Kind = MediaServerView['kind'];
-	const kindWord: Record<Kind, string> = { plex: 'Plex', jellyfin: 'Jellyfin', emby: 'Emby', subsonic: 'Navidrome / Subsonic', kodi: 'Kodi', silo: 'Silo' };
-	const portHint: Record<Kind, string> = { plex: 'http://192.168.1.10:32400', jellyfin: 'http://192.168.1.10:8096', emby: 'http://192.168.1.10:8096', subsonic: 'http://192.168.1.10:4533', kodi: 'http://192.168.1.10:8080', silo: 'http://192.168.1.10:8090' };
+	const kindWord: Record<Kind, string> = { plex: 'Plex', jellyfin: 'Jellyfin', emby: 'Emby', subsonic: 'Navidrome / Subsonic', kodi: 'Kodi', silo: 'Silo', plugin: '' };
+	// A plugin's server reads "From a plugin" in the page's language.
+	const kindName = (k: Kind) => (k === 'plugin' ? t('plugins.fromPlugin') : kindWord[k]);
+	const portHint: Record<Kind, string> = { plex: 'http://192.168.1.10:32400', jellyfin: 'http://192.168.1.10:8096', emby: 'http://192.168.1.10:8096', subsonic: 'http://192.168.1.10:4533', kodi: 'http://192.168.1.10:8080', silo: 'http://192.168.1.10:8090', plugin: '' };
 
 	let servers = $state<MediaServerView[]>([]);
 	let loaded = $state(false);
@@ -207,10 +211,30 @@
 		}
 	}
 
+	// From a plugin: the installed plugins allowed to act as a media server, loaded when that kind is picked.
+	let providers = $state<Plugin[] | null>(null);
+	let pluginPick = $state('');
+	$effect(() => {
+		if (isNew && form.kind === 'plugin' && providers === null) {
+			providers = [];
+			void api.get<PluginOverview>('/plugins').then(
+				(ov) => (providers = (ov.plugins ?? []).filter((p) => servesAs(p, 'mediaserver'))),
+				() => (providers = [])
+			);
+		}
+	});
+	function pickPlugin() {
+		const p = providers?.find((x) => x.id === pluginPick);
+		form.url = p ? `plugin://${p.id}` : '';
+		if (p && !form.name.trim()) form.name = p.name ?? p.id;
+	}
+
 	function startAdd() {
 		isNew = true;
 		editing = { ...blank(), id: 0 } as MediaServerView;
 		form = blank();
+		pluginPick = '';
+		providers = null;
 		formError = '';
 	}
 
@@ -302,21 +326,38 @@
 						<option value="subsonic">Navidrome / Subsonic</option>
 						<option value="kodi">Kodi</option>
 						<option value="silo">Silo</option>
+						<option value="plugin">{t('plugins.fromPlugin')}</option>
 					</select>
 				</Field>
+			{/if}
+			{#if isNew && form.kind === 'plugin'}
+				{#if providers?.length}
+					<Field id="ms-plugin" label={t('settings.mediaServers.pluginLabel')}>
+						<select id="ms-plugin" class="input" bind:value={pluginPick} onchange={pickPlugin} required data-testid="ms-plugin">
+							<option value="">{t('settings.mediaServers.pluginPick')}</option>
+							{#each providers as p (p.id)}<option value={p.id}>{p.name ?? p.id}</option>{/each}
+						</select>
+						<span class="hint">{t('settings.mediaServers.pluginHint')}</span>
+					</Field>
+				{:else if providers}
+					<p class="hint" data-testid="ms-plugin-none">{t('settings.mediaServers.pluginNone')}</p>
+					<div class="row"><Button href={to('/plugins')} icon="plug">{t('plugins.remoteOpenPlugins')}</Button></div>
+				{/if}
 			{/if}
 			{#if isNew && isOwner && form.kind === 'plex'}
 				<PlexServerPick bind:url={form.url} bind:name={form.name} bind:usePlex={form.use_plex_sign_in} />
 			{/if}
+			{#if form.kind !== 'plugin'}
 			<Field id="ms-url" label={t('settings.mediaServers.address')}>
 				<input id="ms-url" class="input mono" bind:value={form.url} autocomplete="off" spellcheck="false" placeholder={portHint[form.kind]} />
 			</Field>
+			{/if}
 			{#if form.kind === 'subsonic' || form.kind === 'kodi'}
 				<Field id="ms-user" label={t('settings.mediaServers.userLabel')}>
 					<input id="ms-user" class="input" bind:value={form.username} autocomplete="off" spellcheck="false" />
 				</Field>
 			{/if}
-			{#if !(form.kind === 'plex' && form.use_plex_sign_in)}
+			{#if !(form.kind === 'plex' && form.use_plex_sign_in) && form.kind !== 'plugin'}
 			<Field
 				id="ms-token"
 				label={form.kind === 'plex' ? t('settings.mediaServers.plexTokenLabel') : form.kind === 'subsonic' || form.kind === 'kodi' ? t('settings.mediaServers.passwordLabel') : t('settings.mediaServers.apiKeyLabel')}
@@ -341,7 +382,7 @@
 					<span><b>{t('settings.mediaServers.plain')}</b><br /><span class="hint">{t('settings.mediaServers.plainHint')}</span></span>
 				</label>
 			{/if}
-			{#if form.kind !== 'plex' && form.kind !== 'subsonic' && form.kind !== 'kodi'}
+			{#if form.kind !== 'plex' && form.kind !== 'subsonic' && form.kind !== 'kodi' && form.kind !== 'plugin'}
 				<Field id="ms-web" label={t('settings.mediaServers.webUrl')}>
 					<input id="ms-web" class="input mono" type="url" bind:value={form.web_url} autocomplete="off" spellcheck="false" placeholder="https://jellyfin.example.com" />
 					<span class="hint">{t('settings.mediaServers.webUrlHint')}</span>
@@ -364,17 +405,19 @@
 				</div>
 				<p class="hint">{t('settings.mediaServers.pathHint')}</p>
 			{/if}
+			{#if form.kind !== 'plugin'}
 			<label class="checkline">
 				<input type="checkbox" bind:checked={form.allow_local_network} />
 				<span><b>{t('settings.mediaServers.local')}</b></span>
 			</label>
+			{/if}
 			<label class="checkline">
 				<input type="checkbox" bind:checked={form.enabled} />
 				<span><b>{t('settings.mediaServers.send')}</b></span>
 			</label>
 			{#if formError}<p class="form-error" role="alert">{formError}</p>{/if}
 			<div class="row" style="margin-top: var(--s-5)">
-				<Button variant="primary" type="submit" disabled={busy || !form.name.trim()} aria-busy={busy}>{t('settings.mediaServers.save')}</Button>
+				<Button variant="primary" type="submit" disabled={busy || !form.name.trim() || (isNew && form.kind === 'plugin' && !form.url)} aria-busy={busy}>{t('settings.mediaServers.save')}</Button>
 				<Button variant="plain" type="button" onclick={() => (editing = null)}>{t('settings.mediaServers.cancel')}</Button>
 			</div>
 		</SettingsCard>
@@ -395,9 +438,9 @@
 			<li class="card" data-testid="media-server" data-edit-row={m.id}>
 				<div class="head">
 					<h2 class="h3">{m.name}</h2>
-					<span class="chip">{kindWord[m.kind]}</span>
+					<span class="chip">{kindName(m.kind)}</span>
 					{#if !m.enabled}<span class="chip">{t('settings.mediaServers.off')}</span>{/if}
-					{#if results[m.id]}<TestTag ok={results[m.id].ok} text={results[m.id].text} hover={results[m.id].hover} app={kindWord[m.kind]} extra={results[m.id].extra} testid="media-test" />{/if}
+					{#if results[m.id]}<TestTag ok={results[m.id].ok} text={results[m.id].text} hover={results[m.id].hover} app={kindName(m.kind)} extra={results[m.id].extra} testid="media-test" />{/if}
 				</div>
 				<p class="small muted mono addr">{m.url}</p>
 				<p class="small muted">{moments(m)}{m.path_from ? ` · ${t('settings.mediaServers.pathMap', { from: m.path_from, to: m.path_to })}` : ''}</p>

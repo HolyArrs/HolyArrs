@@ -41,7 +41,7 @@ func viewOfOwnTrait(t mediafiles.OwnTrait) OwnTraitView {
 	return v
 }
 
-const ownTraitHelp = `send {"name": "...", "match": "name", "group" or "size", "terms": ["word", "/pattern/"] or one size range in GB like ["60-"], ["-8"] or ["2-8"]}`
+const ownTraitHelp = `send {"name": "...", "match": "name", "group", "size" or "specs", "terms": ["word", "/pattern/"] or one size range in GB like ["60-"], ["-8"] or ["2-8"]; for "specs", "specs": [{"kind": "language", "value": "original", "negate": false, "required": false}]}`
 
 func (h *Handlers) ownTraitID(w http.ResponseWriter, r *http.Request) (int64, bool) {
 	id, err := strconv.ParseInt(r.PathValue("id"), 10, 64)

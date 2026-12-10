@@ -146,3 +146,77 @@ func initialsOf(name []string, word string) bool {
 	}
 	return true
 }
+
+// markLied notes on each Slot why its file is not what the Release said.
+func markLied(slots map[int64]*showSlot, ids []int64, why string) {
+	for _, id := range ids {
+		if ss := slots[id]; ss != nil {
+			ss.lie = why
+		}
+	}
+}
+
+// readShowSlots reads the Slots a download fills, with the Version and
+// show they belong to; they must all be of one show and one Version.
+func readShowSlots(ctx context.Context, db *sql.DB, d domain.Download) (map[int64]*showSlot, mediafiles.Version, mediafiles.Title, error) {
+	slots := map[int64]*showSlot{}
+	var ver mediafiles.Version
+	var ti mediafiles.Title
+	for i, id := range d.SlotIDs {
+		ss := &showSlot{step: -1}
+		if err := database.Get(ctx, db, "slots", id, &ss.sl); err != nil {
+			return nil, ver, ti, err
+		}
+		if err := database.Get(ctx, db, "items", ss.sl.ItemID, &ss.it); err != nil {
+			return nil, ver, ti, err
+		}
+		if i == 0 {
+			if err := database.Get(ctx, db, "versions", ss.sl.VersionID, &ver); err != nil {
+				return nil, ver, ti, err
+			}
+			if err := database.Get(ctx, db, "titles", ss.it.TitleID, &ti); err != nil {
+				return nil, ver, ti, err
+			}
+		}
+		if ss.sl.VersionID != ver.ID || ss.it.TitleID != ti.ID {
+			return nil, ver, ti, fmt.Errorf("download %d fills Slots of more than one show or Version", d.ID)
+		}
+		// A Slot another download now fills (a replacement grab) does not wait for this one.
+		ss.live = (ss.sl.State == mediafiles.SlotDownloading || ss.sl.State == mediafiles.SlotImporting) &&
+			(ss.sl.ActiveDownloadID == nil || *ss.sl.ActiveDownloadID == d.ID)
+		slots[id] = ss
+	}
+	return slots, ver, ti, nil
+}
+
+// showEpisodes lists the show's episodes for the import plan; an episode
+// whose Slot waits for this download (or any, in a dry run) is wanted.
+func showEpisodes(items []mediafiles.Item, slotOf map[int64]int64, slots map[int64]*showSlot, dryRun bool) []Episode {
+	var out []Episode
+	for _, it := range items {
+		e := Episode{Ref: mediafiles.EpisodeRef{ItemID: it.ID}, SlotID: slotOf[it.ID]}
+		if it.Numbers.Season != nil {
+			e.Ref.Season = *it.Numbers.Season
+		}
+		if it.Numbers.Episode != nil {
+			e.Ref.Episode = *it.Numbers.Episode
+		}
+		if it.Numbers.Absolute != nil {
+			e.Ref.Absolute = *it.Numbers.Absolute
+		}
+		if it.Numbers.AltSeason != nil && it.Numbers.AltEpisode != nil {
+			e.Ref.AltSeason, e.Ref.AltEpisode = *it.Numbers.AltSeason, *it.Numbers.AltEpisode
+		}
+		if it.AirDay != nil {
+			e.Ref.AirDay = *it.AirDay
+		}
+		if it.Name != nil {
+			e.Name, e.Ref.Name = *it.Name, *it.Name
+		}
+		if ss := slots[e.SlotID]; ss != nil && (ss.live || dryRun) {
+			e.Wanted = true
+		}
+		out = append(out, e)
+	}
+	return out
+}

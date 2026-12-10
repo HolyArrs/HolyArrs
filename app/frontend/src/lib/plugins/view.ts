@@ -1,8 +1,8 @@
 // Pure helpers for the Plugins page: row state, names, notices and what each plugin can reach, in plain words.
-import { t } from '#lib/core/i18n/i18n.svelte.ts';
+import { englishLine, t } from '#lib/core/i18n/i18n.svelte.ts';
 import { toOwn } from '#lib/core/paths.ts';
 import { SvelteSet } from 'svelte/reactivity';
-import type { Plugin, PluginOverview, PluginResources, ScopeGroup } from './types.ts';
+import type { Plugin, PluginOverview, PluginResources, ScopeGroup, TailscaleStatus } from './types.ts';
 
 export type PluginState = 'not_installed' | 'running' | 'stopped' | 'off';
 
@@ -120,9 +120,11 @@ const known = new Set(['tailscale']);
 /** Whether the owner may add servers of their own for the plugin: every plugin may (#1272), e.g. a self-hosted Headscale, FlareSolverr, Whisper, media server or downloader. The box stays empty by default. */
 export const takesOwnerHosts = (_p: Pick<Plugin, 'id' | 'access'>): boolean => true;
 
-/** The plugin's description: our own words for plugins we ship, else the signed manifest's. */
+/** The plugin's description: our own words for plugins we ship; for other listed plugins our translated line,
+ * only while their signed description is still the English we translated; else the signed manifest's. */
 export function pluginAbout(p: Plugin): string {
-	return known.has(p.id) ? t(`plugins.about.${p.id}`) : (p.description ?? '');
+	const key = `plugins.about.${p.id}`;
+	return known.has(p.id) || (p.description && englishLine(key) === p.description) ? t(key) : (p.description ?? '');
 }
 
 /** Actions with our own plain words; any other shows as the manifest wrote it. */
@@ -166,8 +168,12 @@ export function groupLine(g: ScopeGroup): string {
 	return t(`plugins.group.${g.id}.${g.change ? 'change' : 'read'}`);
 }
 
-/** One granted scope in plain words: its group's line for reading or changing. */
+// Scopes that do more than their group's line says get a line of their own.
+const ownScopeLine: Record<string, string> = { 'media-servers.provider': 'plugins.scope.mediaServersProvider' };
+
+/** One granted scope in plain words: its own line, or its group's line for reading or changing. */
 export function scopeLine(scope: string, groupId: string): string {
+	if (ownScopeLine[scope]) return t(ownScopeLine[scope]);
 	return t(`plugins.group.${groupId}.${scope.endsWith('.read') ? 'read' : 'change'}`);
 }
 
@@ -446,4 +452,23 @@ export const showsSigned = (p: Pick<Plugin, 'dev'>): boolean => !p.dev;
 // A number box hands back a number, or null once emptied, so each limit is read as text first.
 export function approveSnapshot(folders: string[], hosts: string, hold: boolean, limits: (string | number | null | undefined)[]): string {
 	return JSON.stringify({ f: folders.map((x) => x.trim()), h: hosts.split(/[\s,]+/).filter(Boolean), hold, l: limits.map((x) => String(x ?? '').trim()) });
+}
+
+/** The address a cloud AI app is given when Funnel is on: https://<ts.net name>/mcp. */
+export function publicAIAddress(st: Pick<TailscaleStatus, 'tsnet_name'> | null | undefined): string {
+	const n = st?.tsnet_name ?? '';
+	return /^[a-z0-9.-]+\.ts\.net$/i.test(n) ? `https://${n}/mcp` : '';
+}
+
+/** Why Funnel is not on although the owner turned it on, or ''. */
+export function funnelProblem(st: Pick<TailscaleStatus, 'funnel' | 'funnel_error'>): string {
+	switch (st.funnel) {
+		case 'not_allowed':
+			return t('plugins.remoteFunnelNotAllowed');
+		case 'https_off':
+			return t('plugins.remoteFunnelHttpsOff');
+		case 'failed':
+			return t('plugins.remoteFunnelError', { error: st.funnel_error || '?' });
+	}
+	return '';
 }

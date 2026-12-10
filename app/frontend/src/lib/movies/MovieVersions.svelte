@@ -162,7 +162,8 @@
 			relink: { label: t('mediafiles.copy.relink'), icon: 'folder', onselect: () => relinker?.open(v) },
 			remove: { label: t('movies.versions.remove', { label: v.label }), icon: 'trash', destructive: true, onselect: () => remove(v) }
 		};
-		return copyActions(v, file, title.versions.length > 1).map((a) => items[a]);
+		const filledElsewhere = title.versions.some((o) => { const f = o.id !== v.id && slotOf(o)?.file; return !!f && f.State !== 'missing'; });
+		return copyActions(v, file, title.versions.length > 1, filledElsewhere).map((a) => items[a]);
 	}
 
 	const slotOf = (v: VersionView) => title.slots.find((s) => s.version_id === v.id);

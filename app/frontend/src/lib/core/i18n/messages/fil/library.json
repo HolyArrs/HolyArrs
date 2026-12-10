@@ -174,6 +174,7 @@
 	"library.import.askScanRestOne": "1 naka-tick na folder ang hindi pa naisasama. Kapag in-scan ang iba, mawawala ang tick nito. I-scan ang iba?",
 	"library.import.askScanRestMany": "{n} naka-tick na folder ang hindi pa naisasama. Kapag in-scan ang iba, mawawala ang mga tick nito. I-scan ang iba?",
 	"library.import.notCount": "{n} ang hindi naisama. Nasa listahan sa ibaba ang mga dahilan.",
+	"library.import.extraCount": "Itinala bilang dagdag na kopya ng mga title na nasa Library na: {n}.",
 	"library.import.first": "Unang {limit} folder, hanggang {next}.",
 	"library.import.adoptFolder": "Isama ang {folder}",
 	"library.import.orOne": "O isa sa mga ito",
@@ -414,6 +415,8 @@
 	"library.stats.unit.play.other": "{n} play",
 	"library.byHand.askReplaceOne": "Papalitan ng 1 file ang isang file na nasa Library na. Mapupunta ang lumang file sa Kamakailang na-delete. I-import?",
 	"library.byHand.askReplaceMany": "Papalitan ng {n} file ang mga file na nasa Library na. Mapupunta ang mga lumang file sa Kamakailang na-delete. I-import?",
+	"library.byHand.askReplaceOneForGood": "Papalitan ng 1 file ang isang file na nasa Library na. Tuluyang made-delete ang lumang file, walang undo. I-import?",
+	"library.byHand.askReplaceManyForGood": "Papalitan ng {n} file ang mga file na nasa Library na. Tuluyang made-delete ang mga lumang file, walang undo. I-import?",
 	"library.import.interruptedLeft": "Huminto ang isang import sa {done} sa {total} na folder dahil umalis ka sa pahina nito. Mag-scan ulit para maisama ang iba; ang mga folder na naisama na ay mananatiling gaya ng dati.",
 	"library.import.interruptedSignedOut": "Huminto ang isang import sa {done} sa {total} na folder dahil natapos ang pag-sign in mo. Mag-scan ulit para maisama ang iba; ang mga folder na naisama na ay mananatiling gaya ng dati.",
 	"library.import.stillTrying": "Hindi sumasagot ang HolyArrs; sinusubukan pa rin.",
@@ -514,5 +517,9 @@
 	"library.deleted.deleteFailed": "Hindi natanggal ang mga file",
 	"library.import.seasonsHave": "Mga episode na meron ako, at ang mga susunod",
 	"library.import.seasonsHaveHelp": "Patuloy na makakakuha ng mas magandang kopya ang mga episode na meron ka na, pati lahat ng ipapalabas simula ngayon. Hindi hinahanap ang mga lumang episode na kulang.",
-	"library.import.keepOff": "Papasok ang mga ito nang naka-off ang \"Panatilihing napapanahon\", gaya ng nakatakda sa <a>Mga default ng Pelikula at TV</a>."
+	"library.import.keepOff": "Papasok ang mga ito nang naka-off ang \"Panatilihing napapanahon\", gaya ng nakatakda sa <a>Mga default ng Pelikula at TV</a>.",
+	"library.report.seasonFolders.one": "Nabago ang mga folder ng season sa {n} title",
+	"library.report.seasonFolders.many": "Nabago ang mga folder ng season sa {n} title",
+	"library.report.seasonFolders.partOne": "Nabago ang mga folder ng season sa {ok} sa {total} title",
+	"library.report.seasonFolders.partMany": "Nabago ang mga folder ng season sa {ok} sa {total} title"
 }

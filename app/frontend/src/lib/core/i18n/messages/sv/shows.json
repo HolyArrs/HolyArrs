@@ -101,6 +101,12 @@
 	"shows.versions.cancel": "Avbryt",
 	"shows.versions.save": "Spara",
 	"shows.versions.addButton": "Lägg till version",
+	"shows.versions.newSeasons": "Nya säsonger i en annan mapp",
+	"shows.versions.newSeasonsIntro": "Avsnitt du redan har stannar där de är. Den nya mappen får bara saknade och kommande avsnitt.",
+	"shows.versions.newSeasonsLabel": "Nya säsonger",
+	"shows.versions.newSeasonsGo": "Hämta saknade avsnitt",
+	"shows.versions.newSeasonsSearching": "Letar efter saknade avsnitt av {name}",
+	"shows.versions.newSeasonsNoFolder": "Lägg först till en annan seriemapp som HolyArrs får skriva i (Inställningar > Biblioteksmappar).",
 	"shows.sheet.noSubs": "Inga undertexter",
 	"shows.sheet.default": "Standard",
 	"shows.sheet.noneSet": "{head} · ingen angiven",
@@ -227,5 +233,10 @@
 	"shows.page.packAtATime": "{n} avsnitt åt gången",
 	"shows.tools.packNote": "Den här säsongen kommer från sitt paket, {n} avsnitt åt gången.",
 	"shows.tools.getNext": "Hämta de nästa {n} avsnitten",
-	"shows.page.packOneAtATime": "1 avsnitt åt gången"
+	"shows.page.packOneAtATime": "1 avsnitt åt gången",
+	"shows.page.seasonFolders": "Säsongsmappar",
+	"shows.page.seasonFoldersFollow": "Följ namninställningen",
+	"shows.page.seasonFoldersOn": "En mapp för varje säsong",
+	"shows.page.seasonFoldersOff": "Avsnitt direkt i seriens mapp",
+	"shows.page.seasonFoldersRename": "Inget flyttas nu. Filerna flyttas när du byter namn på dem."
 }

@@ -35,7 +35,7 @@
 	"settings.requests.plexFriends": "Incluir amigos do Plex",
 	"settings.requests.plexFriendsHint": "Amigos que importaste do Plex. As watchlists deles são lidas através da tua ligação ao Plex, e os Limites de cada amigo aplicam-se.",
 	"settings.requests.plexFriendsNoLink": "Liga primeiro o Plex em Definições › Início de sessão.",
-	"settings.requests.plexFriendsNone": "Ainda ninguém foi importado do Plex.",
+	"settings.requests.plexFriendsNone": "Ainda ninguém foi importado do Plex",
 	"settings.requests.plexFriendsRead": "Watchlist verificada {when}",
 	"settings.requests.plexFriendsNotYet": "Watchlist ainda não verificada",
 	"settings.requests.plexFriendsAsked": "Pedidos: {n}",
@@ -83,5 +83,9 @@
 	"settings.requests.cleanupOn": "No {service} · {size}",
 	"settings.requests.cleanupRemove": "Remover",
 	"settings.requests.plexAdd": "Adicionar títulos pedidos às watchlists do Plex",
-	"settings.requests.plexAddHint": "Cada pessoa ativa para si em A minha conta. Um título que adicionou à mão nunca é removido."
+	"settings.requests.plexAddHint": "Cada pessoa ativa para si em A minha conta. Um título que adicionou à mão nunca é removido.",
+	"settings.requests.favourites": "Favoritos do Jellyfin e Emby",
+	"settings.requests.favouritesDesc": "Não têm watchlist, por isso o título é marcado quando chega.",
+	"settings.requests.favouritesOn": "Marcar títulos pedidos como favoritos",
+	"settings.requests.favouritesOnHint": "Cada pessoa ativa para si em A minha conta. Um favorito que marcou à mão nunca é removido."
 }

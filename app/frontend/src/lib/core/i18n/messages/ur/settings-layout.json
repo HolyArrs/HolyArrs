@@ -1,0 +1,15 @@
+{
+	"settings.layout.settings": "ترتیبات",
+	"settings.layout.home": "ہوم",
+	"settings.layout.sections": "ترتیبات کے حصے",
+	"settings.layout.needsAttention": "توجہ چاہیے",
+	"settings.layout.needsAttentionLower": "توجہ چاہیے",
+	"settings.layout.blocked": "آپ اسے نہیں بدل سکتے",
+	"settings.layout.backToSettings": "ترتیبات پر واپس",
+	"settings.layout.setPasswordFirst": "پہلے پاس ورڈ بنائیں",
+	"settings.layout.setPasswordDesc": "کلیدوں، پاس ورڈ، لوگوں اور بیک اپ کے لیے HolyArrs پاس ورڈ چاہیے۔ آپ کا ابھی کوئی پاس ورڈ نہیں۔",
+	"settings.layout.setPasswordLabel": "پاس ورڈ بنائیں",
+	"settings.layout.signInAgainTitle": "پہلے دوبارہ سائن اِن کریں",
+	"settings.layout.confirmPasswordLabel": "اپنے پاس ورڈ کی تصدیق کریں",
+	"settings.layout.confirmPasswordDesc": "کلیدوں، پاس ورڈ، لوگوں اور بیک اپ کے لیے آپ کا پاس ورڈ چاہیے۔ 10 منٹ تک کارآمد۔"
+}

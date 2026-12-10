@@ -1,0 +1,16 @@
+{
+	"settings.danger.stopping": "HolyArrs रोकिँदैछ।",
+	"settings.danger.couldnt": "{action} गर्न सकिएन",
+	"settings.danger.title": "खतरा क्षेत्र",
+	"settings.danger.ownerOnly": "मालिक र एडमिन मात्र",
+	"settings.danger.ask": "{label}?",
+	"settings.danger.yes": "हो, {action}",
+	"settings.danger.cancel": "रद्द गर्नुहोस्",
+	"settings.danger.expires": "६० से मा समाप्त हुन्छ",
+	"settings.danger.wholeApp": "सम्पूर्ण एप",
+	"settings.danger.intro": "यिनले HolyArrs रोक्छन्। Docker को restart नीतिले केही सेकेन्डमा फेरि सुरु गर्छ, नीति <code>no</code> भए बाहेक; त्यस्तो भए कन्टेनर आफैं सुरु गर्नुहोस्। हरेकले पहिले सोध्छ।",
+	"settings.danger.restart": "HolyArrs फेरि सुरु गर्नुहोस्",
+	"settings.danger.safe": "सुरक्षित मोडमा फेरि सुरु गर्नुहोस्",
+	"settings.danger.shutdown": "बन्द गर्नुहोस्",
+	"settings.danger.safeNote": "एक पटक साइन-इन, सेटिङ र लाइब्रेरी मात्र लिएर सुरु हुन्छ। कुनै भागले सुरु हुन रोक्दा प्रयोग गर्नुहोस्।"
+}

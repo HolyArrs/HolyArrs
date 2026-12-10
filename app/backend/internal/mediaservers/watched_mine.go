@@ -64,6 +64,13 @@ func WatchedBy(ctx context.Context, q watchReader, userID int64) (MyWatched, err
 	}); err != nil {
 		return out, err
 	}
+	// What the person marked watched on Simkl.
+	if err := eachSimklWatchedBy(ctx, q, userID, func(title int64, season, episode int) {
+		out.Linked = true
+		add(title, season, episode)
+	}); err != nil {
+		return out, err
+	}
 	for _, a := range mine {
 		if err := eachWatchedBy(ctx, q, a, add); err != nil {
 			return out, err
@@ -91,7 +98,7 @@ func accountsOf(ctx context.Context, q watchReader, userID int64) ([]watchAccoun
 	for _, m := range ms {
 		linked := false
 		for _, l := range links {
-			if l.Provider == m.Kind {
+			if l.Provider == linkKind(m) {
 				linked = true
 				out = append(out, watchAccount{m.ID, l.ExtID})
 			}

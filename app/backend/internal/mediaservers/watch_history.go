@@ -80,13 +80,21 @@ func (l *Linker) ReadWatchHistory(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
-	trakt := l.Trakt.Person(ctx)
-	if trakt == 0 {
-		if err := clearTraktWatchState(ctx, l.Store); err != nil {
-			return err
-		}
+	trakt, err := l.Trakt.Readers(ctx)
+	if err != nil {
+		return err
 	}
-	if len(ms) == 0 && trakt == 0 {
+	if err := keepTraktWatchState(ctx, l.Store, trakt); err != nil {
+		return err
+	}
+	simkl, err := l.Simkl.Readers(ctx)
+	if err != nil {
+		return err
+	}
+	if err := keepSimklWatchState(ctx, l.Store, simkl); err != nil {
+		return err
+	}
+	if len(ms) == 0 && len(trakt) == 0 && len(simkl) == 0 {
 		return nil
 	}
 	keys, err := mediafiles.TitlesBySourceID(ctx, l.Store.Read())
@@ -95,6 +103,16 @@ func (l *Linker) ReadWatchHistory(ctx context.Context) error {
 	}
 	var errs []error
 	for _, m := range ms {
+		if isPlugin(m) {
+			if err := l.readPluginWatch(ctx, m, keys); err != nil {
+				if ctx.Err() != nil {
+					return ctx.Err()
+				}
+				log.Printf("media servers: %s: watch history: %v", m.Name, err)
+				errs = append(errs, fmt.Errorf("%s: %w", m.Name, err))
+			}
+			continue
+		}
 		if m.TokenSecretID == nil || refreshOnly(m) {
 			continue
 		}
@@ -117,13 +135,24 @@ func (l *Linker) ReadWatchHistory(ctx context.Context) error {
 			errs = append(errs, fmt.Errorf("%s: %w", m.Name, err))
 		}
 	}
-	if trakt != 0 {
-		if err := l.readTraktHistory(ctx, trakt, keys); err != nil {
+	// Each person's Trakt history on its own: one person's failure keeps
+	// everyone else's rows.
+	for _, person := range trakt {
+		if err := l.readTraktHistory(ctx, person, keys); err != nil {
 			if ctx.Err() != nil {
 				return ctx.Err()
 			}
-			log.Printf("media servers: Trakt: watch history: %v", err)
+			log.Printf("media servers: Trakt (person %d): watch history: %v", person, err)
 			errs = append(errs, fmt.Errorf("Trakt: %w", err))
+		}
+	}
+	for _, person := range simkl {
+		if err := l.readSimklHistory(ctx, person, keys); err != nil {
+			if ctx.Err() != nil {
+				return ctx.Err()
+			}
+			log.Printf("media servers: Simkl (person %d): watch history: %v", person, err)
+			errs = append(errs, fmt.Errorf("Simkl: %w", err))
 		}
 	}
 	return errors.Join(errs...)
@@ -137,6 +166,10 @@ func (l *Linker) ReadWatchHistorySoon() {
 		return
 	}
 	l.mu.Lock()
+	if l.stopped { // shutting down: Wait would wait for it
+		l.mu.Unlock()
+		return
+	}
 	if l.stopRead != nil {
 		l.stopRead() // a newer read replaces one still going
 	}
@@ -176,12 +209,12 @@ func Watched(ctx context.Context, q watchReader) (WatchedSummary, error) {
 			p.UserName = names[*p.UserID]
 			continue
 		}
-		byID, ok := links[p.ServerKind]
+		byID, ok := links[p.provider]
 		if !ok {
-			if byID, err = accounts.LinkedPeople(ctx, q, p.ServerKind); err != nil {
+			if byID, err = accounts.LinkedPeople(ctx, q, p.provider); err != nil {
 				return out, err
 			}
-			links[p.ServerKind] = byID
+			links[p.provider] = byID
 		}
 		lp, ok := byID[p.account]
 		if !ok && p.ServerKind == "plex" && p.account == "1" {

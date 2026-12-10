@@ -760,7 +760,7 @@ func (b *builder) titleList(s *Snapshot) {
 		}
 		for k := range t.Extra {
 			if s.Kind == Lidarr && (k == "new_albums" || k == "metadata_profile_id") || s.Kind == Radarr && k == "minimum_availability" ||
-				s.Kind == Sonarr && (k == "show_type" || k == "new_seasons") {
+				s.Kind == Sonarr && (k == "show_type" || k == "new_seasons" || k == "season_folder") {
 				continue
 			}
 			extras[k]++

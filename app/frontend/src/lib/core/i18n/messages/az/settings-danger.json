@@ -1,0 +1,16 @@
+{
+	"settings.danger.stopping": "HolyArrs dayanır.",
+	"settings.danger.couldnt": "Alınmadı: {action}",
+	"settings.danger.title": "Təhlükəli zona",
+	"settings.danger.ownerOnly": "Yalnız sahib və adminlər",
+	"settings.danger.ask": "{label}?",
+	"settings.danger.yes": "Bəli, {action}",
+	"settings.danger.cancel": "Ləğv et",
+	"settings.danger.expires": "60 san sonra bitir",
+	"settings.danger.wholeApp": "Bütün tətbiq",
+	"settings.danger.intro": "Bunlar HolyArrs-ı dayandırır. Docker-in yenidən başlatma siyasəti onu bir neçə saniyəyə yenidən işə salır, əgər siyasət <code>no</code> deyilsə; elə olduqda konteyneri özünüz başladın. Hər biri əvvəlcə soruşur.",
+	"settings.danger.restart": "HolyArrs-ı yenidən başlat",
+	"settings.danger.safe": "Təhlükəsiz rejimdə yenidən başlat",
+	"settings.danger.shutdown": "Söndür",
+	"settings.danger.safeNote": "Bir dəfə yalnız giriş, Ayarlar və Kitabxana ilə başlayır. Bir Hissə başlanğıcı əngəllədikdə istifadə edin."
+}

@@ -1,0 +1,21 @@
+{
+	"setup.reconnect": "Reconectar",
+	"setup.testNow": "Probar agora",
+	"setup.movies": "Películas",
+	"setup.tvShows": "Series",
+	"setup.music": "Música",
+	"setup.subtitles": "Subtítulos",
+	"setup.fullPath": "Usa a ruta completa do cartafol, como {path}.",
+	"setup.folderUsed": "Este cartafol xa se usa, ou está dentro dun que se usa.",
+	"setup.folderMissing": "Ese cartafol non existe. Comproba a ruta.",
+	"setup.addFolderOrOff": "Engade un cartafol, ou preme Omitir polo de agora.",
+	"setup.notAnswering": "HolyArrs non responde. Téntao de novo nun momento.",
+	"setup.addUserPasswordHint": "Engade o nome de usuario e o contrasinal.",
+	"setup.folders": "Cartafoles",
+	"setup.downloader": "Descargador",
+	"setup.source": "Fonte",
+	"setup.alertsNeedKeyOne": "Alertas: 1 precisa unha clave",
+	"setup.alertsNeedKey": "Alertas: {n} precisan unha clave",
+	"setup.folderNoAccess": "HolyArrs non pode abrir este cartafol. Comproba os seus permisos.",
+	"setup.folderCantUse": "HolyArrs non pode usar este cartafol. Comproba a ruta."
+}

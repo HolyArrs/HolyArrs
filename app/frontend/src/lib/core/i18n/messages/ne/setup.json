@@ -1,0 +1,21 @@
+{
+	"setup.reconnect": "फेरि जोड्नुहोस्",
+	"setup.testNow": "अहिले जाँच्नुहोस्",
+	"setup.movies": "चलचित्रहरू",
+	"setup.tvShows": "टिभी शोहरू",
+	"setup.music": "संगीत",
+	"setup.subtitles": "उपशीर्षकहरू",
+	"setup.fullPath": "पूरा फोल्डर पथ प्रयोग गर्नुहोस्, जस्तै {path}।",
+	"setup.folderUsed": "यो फोल्डर पहिले नै प्रयोगमा छ, वा प्रयोगमा भएको फोल्डरभित्र छ।",
+	"setup.folderMissing": "त्यो फोल्डर छैन। पथ जाँच्नुहोस्।",
+	"setup.addFolderOrOff": "फोल्डर थप्नुहोस्, वा अहिलेलाई छोड्नुहोस् थिच्नुहोस्।",
+	"setup.notAnswering": "HolyArrs ले जवाफ दिइरहेको छैन। केही बेरमा फेरि प्रयास गर्नुहोस्।",
+	"setup.addUserPasswordHint": "प्रयोगकर्ता नाम र पासवर्ड थप्नुहोस्।",
+	"setup.folders": "फोल्डरहरू",
+	"setup.downloader": "डाउनलोडर",
+	"setup.source": "स्रोत",
+	"setup.alertsNeedKeyOne": "सूचनाहरू: 1 लाई कुञ्जी चाहिन्छ",
+	"setup.alertsNeedKey": "सूचनाहरू: {n} लाई कुञ्जी चाहिन्छ",
+	"setup.folderNoAccess": "HolyArrs ले यो फोल्डर खोल्न सक्दैन। यसको अनुमतिहरू जाँच्नुहोस्।",
+	"setup.folderCantUse": "HolyArrs ले यो फोल्डर प्रयोग गर्न सक्दैन। पथ जाँच्नुहोस्।"
+}

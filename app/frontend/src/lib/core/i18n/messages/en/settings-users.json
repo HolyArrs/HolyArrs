@@ -140,5 +140,10 @@
 	"settings.users.couldntDelete": "Couldn't delete",
 	"settings.users.confirmDeleteKeys": "Any Seerr keys they made stop working for everyone until a new one is made.",
 	"settings.users.qualities": "Qualities",
-	"settings.users.qualitiesHint": "They can pick only the ones on. With all on, new ones are offered too."
+	"settings.users.qualitiesHint": "They can pick only the ones on. With all on, new ones are offered too.",
+	"settings.users.libraryAccess": "Library access",
+	"settings.users.libraryAccessHint": "Turned off, this person never sees it.",
+	"settings.users.accessMovies": "Movies",
+	"settings.users.accessShows": "TV shows",
+	"settings.users.accessMusic": "Music"
 }

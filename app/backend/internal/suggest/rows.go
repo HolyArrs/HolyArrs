@@ -91,6 +91,8 @@ type Item struct {
 	Vote     float64  `json:"vote,omitempty"`
 	Votes    int      `json:"votes,omitempty"`
 	Released string   `json:"released,omitempty"`
+	// Lang is the original language, when the list gave it.
+	Lang string `json:"lang,omitempty"`
 	// Collection is the TMDB collection, the franchise, when known.
 	Collection int64 `json:"collection,omitempty"`
 	Owned      bool  `json:"owned,omitempty"`

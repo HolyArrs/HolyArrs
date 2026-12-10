@@ -1,0 +1,10 @@
+{
+	"mediaservers.openIn": "Odpri v {name}",
+	"mediaservers.owned.title": "Štej knjižnice kot v lasti",
+	"mediaservers.owned.hint": "Vsak film in serija v knjižnici, ki je tukaj vklopljena, šteje kot v lasti v Raziskuj, na straneh naslovov, v iskanju in Zahtevah ter se ne zahteva znova. HolyArrs ne potrebuje datotek, zato to ustreza knjižnicam debrid, .strm in oddaljenim knjižnicam.",
+	"mediaservers.owned.none": "Ta strežnik nima knjižnic filmov ali TV.",
+	"mediaservers.owned.notRead": "Še ni prebrano",
+	"mediaservers.owned.saved": "Shranjeno",
+	"mediaservers.owned.savedReading": "Shranjeno. Zdaj berem knjižnice",
+	"mediaservers.owned.saveFailed": "Knjižnic v lasti ni bilo mogoče shraniti"
+}

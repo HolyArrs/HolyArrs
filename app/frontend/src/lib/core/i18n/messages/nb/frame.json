@@ -40,6 +40,7 @@
 	"frame.feeds.updateLabel": "Oppdatering",
 	"frame.shell.closeSidebar": "Lukk sidepanelet",
 	"frame.tabs.main": "Hoved",
+	"frame.tabs.quick": "Hurtiglenker",
 	"frame.tabs.attention": ", elementer trenger oppmerksomhet",
 	"frame.sidebar.label": "Sidepanel",
 	"frame.sidebar.home": "HolyArrs-hjem",
@@ -103,5 +104,6 @@
 	"frame.feeds.clearNow": "Rydd bort nå",
 	"frame.feeds.cleared": "Ryddet bort fra Nedlasteren",
 	"frame.feeds.clearStill": "Ikke ryddet bort ennå",
-	"frame.error.pageGone": "Denne siden finnes ikke. Lenken kan være gammel eller skrevet feil."
+	"frame.error.pageGone": "Denne siden finnes ikke. Lenken kan være gammel eller skrevet feil.",
+	"frame.layout.pluginPages": "Programtilleggssider"
 }

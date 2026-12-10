@@ -543,7 +543,7 @@ func (t *TMDB) SeasonEpisodes(ctx context.Context, tmdbID string, season int) ([
 			ep.Still = t.images() + "/w780" + e.Still
 		}
 		if e.AirDate != nil {
-			_, ep.AirDay = dayEnd(*e.AirDate)
+			_, ep.AirDay = dayStart(*e.AirDate)
 		}
 		out = append(out, ep)
 	}

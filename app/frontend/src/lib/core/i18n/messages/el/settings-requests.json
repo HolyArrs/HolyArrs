@@ -35,7 +35,7 @@
 	"settings.requests.plexFriends": "Συμπερίληψη φίλων του Plex",
 	"settings.requests.plexFriendsHint": "Φίλοι που εισαγάγατε από το Plex. Οι λίστες παρακολούθησής τους διαβάζονται μέσω της σύνδεσής σας στο Plex και ισχύουν τα Όρια κάθε φίλου.",
 	"settings.requests.plexFriendsNoLink": "Συνδέστε πρώτα το Plex στις Ρυθμίσεις › Σύνδεση.",
-	"settings.requests.plexFriendsNone": "Κανείς δεν έχει εισαχθεί ακόμα από το Plex.",
+	"settings.requests.plexFriendsNone": "Κανείς δεν έχει εισαχθεί ακόμα από το Plex",
 	"settings.requests.plexFriendsRead": "Η λίστα παρακολούθησης ελέγχθηκε {when}",
 	"settings.requests.plexFriendsNotYet": "Η λίστα παρακολούθησης δεν έχει ελεγχθεί ακόμα",
 	"settings.requests.plexFriendsAsked": "Αιτήματα: {n}",
@@ -83,5 +83,9 @@
 	"settings.requests.cleanupOn": "Στο {service} · {size}",
 	"settings.requests.cleanupRemove": "Αφαίρεση",
 	"settings.requests.plexAdd": "Προσθήκη ζητούμενων τίτλων στις λίστες παρακολούθησης Plex",
-	"settings.requests.plexAddHint": "Ο καθένας το ενεργοποιεί για τον εαυτό του στο Ο λογαριασμός μου. Ένας τίτλος που πρόσθεσε μόνος του δεν αφαιρείται ποτέ."
+	"settings.requests.plexAddHint": "Ο καθένας το ενεργοποιεί για τον εαυτό του στο Ο λογαριασμός μου. Ένας τίτλος που πρόσθεσε μόνος του δεν αφαιρείται ποτέ.",
+	"settings.requests.favourites": "Αγαπημένα σε Jellyfin και Emby",
+	"settings.requests.favouritesDesc": "Δεν έχουν λίστα παρακολούθησης, οπότε ο τίτλος σημειώνεται μόλις φτάσει.",
+	"settings.requests.favouritesOn": "Σήμανση των ζητούμενων τίτλων ως αγαπημένων",
+	"settings.requests.favouritesOnHint": "Ο καθένας το ενεργοποιεί για τον εαυτό του στο Ο λογαριασμός μου. Ένα αγαπημένο που σημείωσε μόνος του δεν αφαιρείται ποτέ."
 }

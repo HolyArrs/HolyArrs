@@ -86,5 +86,9 @@
 	"settings.mediaServers.plexAddress": "Käytettävä osoite",
 	"settings.mediaServers.plexRelay": "välitys, hidas",
 	"settings.mediaServers.plexNotLinked": "Yhdistä Plex-tilisi kohdassa Asetukset > Kirjautuminen valitaksesi palvelimistasi.",
-	"settings.mediaServers.plexUsesSignIn": "Käyttää Plex-kirjautumistasi, joten tunnusta ei tarvita."
+	"settings.mediaServers.plexUsesSignIn": "Käyttää Plex-kirjautumistasi, joten tunnusta ei tarvita.",
+	"settings.mediaServers.pluginLabel": "Laajennus",
+	"settings.mediaServers.pluginPick": "Valitse laajennus",
+	"settings.mediaServers.pluginHint": "Laajennus puhuu palvelimensa kanssa itse, joten tähän ei tarvitse kirjoittaa osoitetta eikä avainta.",
+	"settings.mediaServers.pluginNone": "Mikään asennetuista laajennuksistasi ei vielä voi toimia mediapalvelimena. Lisää sellainen Laajennukset-sivulla ja anna sen toimia mediapalvelimena."
 }

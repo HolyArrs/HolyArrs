@@ -86,5 +86,9 @@
 	"settings.mediaServers.plexAddress": "Vistfang sem er notað",
 	"settings.mediaServers.plexRelay": "endurvarp, hægt",
 	"settings.mediaServers.plexNotLinked": "Tengdu Plex-aðganginn þinn í Stillingar > Innskráning til að velja úr þjónunum þínum.",
-	"settings.mediaServers.plexUsesSignIn": "Notar Plex-innskráninguna þína, svo ekki þarf tóka."
+	"settings.mediaServers.plexUsesSignIn": "Notar Plex-innskráninguna þína, svo ekki þarf tóka.",
+	"settings.mediaServers.pluginLabel": "Viðbót",
+	"settings.mediaServers.pluginPick": "Veldu viðbót",
+	"settings.mediaServers.pluginHint": "Viðbótin talar sjálf við netþjóninn sinn, svo hér þarf ekki að slá inn vistfang eða lykil.",
+	"settings.mediaServers.pluginNone": "Engin uppsett viðbót getur enn virkað sem miðlaraþjónn. Bættu einni við á síðunni Viðbætur og leyfðu henni að virka sem miðlaraþjónn."
 }

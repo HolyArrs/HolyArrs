@@ -1,0 +1,8 @@
+{
+	"metadata.details.tvShow": "TV-program",
+	"metadata.details.movie": "Fliek",
+	"metadata.health.downTitle": "Metadata vanlyn",
+	"metadata.health.down": "Soek en nuwe kunswerk word gepouseer totdat dit terug is. Jou Biblioteek werk steeds.",
+	"metadata.health.back": "Metadata weer aanlyn",
+	"metadata.health.fakeIp": "Jou roeteerder of VPN stuur HolyArrs na 'n vals adres (198.18.x.x). Dit kom gewoonlik van Clash of Surge. Voeg {host} by sy direkte lys. As dit nie help nie, stel HOLYARRS_ALLOW_FAKEIP=1 en herbegin HolyArrs."
+}

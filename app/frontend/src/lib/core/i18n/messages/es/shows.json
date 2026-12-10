@@ -101,6 +101,12 @@
 	"shows.versions.cancel": "Cancelar",
 	"shows.versions.save": "Guardar",
 	"shows.versions.addButton": "Añadir Versión",
+	"shows.versions.newSeasons": "Temporadas nuevas en otra carpeta",
+	"shows.versions.newSeasonsIntro": "Los episodios que ya tienes se quedan donde están. La carpeta nueva recibe solo los que faltan y los que vendrán.",
+	"shows.versions.newSeasonsLabel": "Temporadas nuevas",
+	"shows.versions.newSeasonsGo": "Conseguir episodios que faltan",
+	"shows.versions.newSeasonsSearching": "Buscando los episodios que faltan de {name}",
+	"shows.versions.newSeasonsNoFolder": "Primero añade otra carpeta de series en la que HolyArrs pueda escribir (Ajustes > Carpetas de la biblioteca).",
 	"shows.sheet.noSubs": "Sin subtítulos",
 	"shows.sheet.default": "Por defecto",
 	"shows.sheet.noneSet": "{head} · ninguno definido",
@@ -227,5 +233,10 @@
 	"shows.page.packAtATime": "{n} episodios cada vez",
 	"shows.tools.packNote": "Esta temporada llega de su paquete, {n} episodios cada vez.",
 	"shows.tools.getNext": "Descargar los siguientes {n} episodios",
-	"shows.page.packOneAtATime": "1 episodio cada vez"
+	"shows.page.packOneAtATime": "1 episodio cada vez",
+	"shows.page.seasonFolders": "Carpetas de temporada",
+	"shows.page.seasonFoldersFollow": "Seguir el ajuste de nombres",
+	"shows.page.seasonFoldersOn": "Una carpeta por temporada",
+	"shows.page.seasonFoldersOff": "Episodios directamente en la carpeta de la serie",
+	"shows.page.seasonFoldersRename": "Ahora no se mueve nada. Los archivos se mueven cuando los renombras."
 }

@@ -87,6 +87,7 @@
 	"sources.uses.feed": "popis najnovijih",
 	"sources.uses.hand": "ručna pretraga",
 	"sources.uses.none": "ne koristi se",
+	"sources.uses.onlyIfEmpty": "samo kada ostali ne nađu ništa",
 	"sources.bridge.removeTitle": "Ukloniti {name}?",
 	"sources.bridge.find": "Pronađi {name} na mojoj mreži",
 	"sources.bridge.noneFound": "Nijedan {name} se nije javio na vašoj mreži.",
@@ -102,5 +103,19 @@
 	"sources.bridge.brings.stays": "Vaši indekseri ostaju postavljeni u {name}.",
 	"sources.bridge.brings.had": "Indeksera već ovdje: {n}",
 	"sources.bridge.brings.hadFrom": "Uvezeno preko {apps}",
-	"sources.bridge.brings.keyKept": "Ostavite ključ prazan za korištenje onoga koji već imaju."
+	"sources.bridge.brings.keyKept": "Ostavite ključ prazan za korištenje onoga koji već imaju.",
+	"sources.groups.title": "Praćene grupe",
+	"sources.groups.subtitle": "Nova izdanja grupa koje pratiš, kako ih čita provjera feeda.",
+	"sources.groups.placeholder": "Grupa izdanja, npr. FLUX",
+	"sources.groups.follow": "Prati",
+	"sources.groups.auto": "Preuzmi samo",
+	"sources.groups.none": "Još ne pratiš nijednu grupu.",
+	"sources.groups.emptyTitle": "Još nema izdanja",
+	"sources.groups.emptyText": "Izdanja grupa koje pratiš pojavljuju se ovdje od sljedeće provjere feeda. Provjere se rade svakih 15 minuta.",
+	"sources.groups.seeders": "Seederi: {n}",
+	"sources.groups.inLibrary": "U knjižnici: {name}",
+	"sources.groups.add": "Dodaj",
+	"sources.groups.download": "Preuzmi",
+	"sources.groups.sent": "Poslano",
+	"sources.groups.sentTo": "Poslano u {name}"
 }

@@ -1,0 +1,16 @@
+{
+	"settings.danger.stopping": "I-HolyArrs iyama.",
+	"settings.danger.couldnt": "Akukwazanga ukwenza: {action}",
+	"settings.danger.title": "Indawo eyingozi",
+	"settings.danger.ownerOnly": "Umnikazi nabaphathi kuphela",
+	"settings.danger.ask": "{label}?",
+	"settings.danger.yes": "Yebo, {action}",
+	"settings.danger.cancel": "Khansela",
+	"settings.danger.expires": "Iphelelwa yisikhathi emizuzwaneni engama-60",
+	"settings.danger.wholeApp": "Uhlelo lonke",
+	"settings.danger.intro": "Lokhu kumisa i-HolyArrs. Inqubomgomo yokuqala kabusha ye-Docker iyayiqala futhi emizuzwaneni embalwa, ngaphandle uma inqubomgomo ithi <code>no</code>; bese uqala isiqukathi wena. Ngakunye kubuza kuqala.",
+	"settings.danger.restart": "Qala kabusha i-HolyArrs",
+	"settings.danger.safe": "Qala kabusha kumodi ephephile",
+	"settings.danger.shutdown": "Vala",
+	"settings.danger.safeNote": "Iqala kanye kuphela nokungena, Izilungiselelo noMtapo. Yisebenzise uma Ingxenye ivimba ukuqala."
+}

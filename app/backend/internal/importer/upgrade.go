@@ -101,7 +101,11 @@ func checkUpgrade(ctx context.Context, db *sql.DB, sl mediafiles.Slot, ver media
 			}
 		}
 		if why != "" {
-			u.copyWhy = why
+			if w := fakes.wrongAudioWhy(why, plan[i].SourceFile, facts, ver.AudioLanguages); w != "" {
+				why, u.lie = w, w
+			} else {
+				u.copyWhy = why
+			}
 			plan[i].Method, plan[i].TargetPath = "refuse", ""
 			plan[i].Why = append(plan[i].Why, why)
 			continue
@@ -302,6 +306,8 @@ func holdPath(libPath, rel string, now time.Time) (string, error) {
 	for n := 1; ; n++ {
 		if _, err := os.Lstat(to); errors.Is(err, os.ErrNotExist) {
 			return to, nil
+		} else if err != nil {
+			return "", err
 		}
 		to = fmt.Sprintf("%s.%d", base, n)
 	}
@@ -345,6 +351,9 @@ func holdAside(libPath, rel string, now time.Time) (string, error) {
 func (im *Importer) reject(ctx context.Context, imp *mediafiles.Import, sl mediafiles.Slot, d domain.Download, why string, by domain.Actor,
 	hasFile, keepLooking bool) (mediafiles.SlotState, error) {
 	to := mediafiles.SlotRejected
+	if d.ReleaseID == nil {
+		to = mediafiles.SlotWanted // added outside: nothing would take it out of Rejected
+	}
 	if hasFile {
 		to = mediafiles.SlotInLibrary
 	}
@@ -354,6 +363,12 @@ func (im *Importer) reject(ctx context.Context, imp *mediafiles.Import, sl media
 			return err
 		}
 		if d.ReleaseID != nil {
+			// A wrong language is wrong for this Version only: another one may want the Release.
+			if strings.HasPrefix(why, wrongAudioLead) {
+				if err := turnDownForTx(tx, *d.ReleaseID, []int64{sl.ID}, by); err != nil {
+					return err
+				}
+			}
 			if _, err := tx.Exec(`UPDATE releases SET state = 'turned_down', verdict = json_set(COALESCE(verdict, '{}'), '$.turned_down_reason', ?),
 				updated_at = ?, updated_by = ? WHERE id = ?`, why, database.FormatTime(time.Now()), actorText(by), *d.ReleaseID); err != nil {
 				return err

@@ -82,6 +82,13 @@ var (
 	hak = regexp.MustCompile(`\bhak_[A-Za-z0-9_-]+`)
 	// long token-like runs: 32+ letters, digits, - or _ holding both letters and digits
 	longTok = regexp.MustCompile(`\b[A-Za-z0-9_-]{32,}\b`)
+	// a hex checksum (sha1 or sha256)
+	shaHex = regexp.MustCompile(`^(?:[0-9a-fA-F]{40}|[0-9a-fA-F]{64})$`)
+	// the checksum's name as a whole word just before it ("sha256 ", "sha256: ",
+	// "(sha256 "); never "sha256=", the form signatures use
+	shaLabel = regexp.MustCompile(`(?i)(?:^|[^A-Za-z0-9_-])(?:sha-?256|sha1|checksum):? +$`)
+	// the store's pre-update backup name, up to its milliseconds
+	backupName = regexp.MustCompile(`^[a-z]{1,16}-pre-update-\d{4}-to-\d{4}-\d{8}T\d{6}$`)
 	// an owner reset code (accounts.newResetCode): six groups of four from
 	// its look-alike-free alphabet. It belongs on the program's output and in
 	// its 0600 file only, never in the stored log an admin can read, so it is
@@ -646,13 +653,26 @@ func redactPatterns(s string) string {
 		return sm[1] + sm[2] + Hidden
 	})
 	s = hak.ReplaceAllString(s, "hak_"+Hidden)
-	s = longTok.ReplaceAllStringFunc(s, func(m string) string {
-		if strings.ContainsAny(m, "0123456789") && strings.ContainsFunc(m, func(r rune) bool { return r >= 'a' && r <= 'z' || r >= 'A' && r <= 'Z' }) {
-			return Hidden
+	var b strings.Builder
+	last := 0
+	for _, ix := range longTok.FindAllStringIndex(s, -1) {
+		m := s[ix[0]:ix[1]]
+		if !strings.ContainsAny(m, "0123456789") || !strings.ContainsFunc(m, func(r rune) bool { return r >= 'a' && r <= 'z' || r >= 'A' && r <= 'Z' }) || publicTok(s[:ix[0]], m) {
+			continue
 		}
-		return m
-	})
-	return s
+		b.WriteString(s[last:ix[0]])
+		b.WriteString(Hidden)
+		last = ix[1]
+	}
+	b.WriteString(s[last:])
+	return b.String()
+}
+
+// publicTok reports a long token that is not a secret: a checksum named as
+// one just before it ("sha256 <hex>", #1783), or a backup file name from
+// the store's pre-update backup.
+func publicTok(before, m string) bool {
+	return backupName.MatchString(m) || shaHex.MatchString(m) && shaLabel.MatchString(before)
 }
 
 func rank(level string) int {

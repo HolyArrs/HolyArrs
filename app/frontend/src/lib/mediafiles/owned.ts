@@ -2,6 +2,7 @@
 
 import { api, ApiError, type Client } from '../core/api.ts';
 import type { AskState, SlotView, TitleView } from '../core/types.ts';
+import type { Kind } from './library.ts';
 
 // One row of the light owned list.
 export interface OwnedItem {
@@ -21,9 +22,13 @@ export async function libraryTitles(client: Client = api): Promise<TitleView[]> 
 	return (await client.warm<{ titles?: TitleView[] }>('/titles', LIBRARY_KEEP)).titles ?? [];
 }
 
+export function libraryGridPath(kind?: Kind): string {
+	return kind && kind !== 'all' ? '/titles?grid=1&kind=' + kind : '/titles?grid=1';
+}
+
 // The Library page's list: every title with what the grid draws, sorts and filters by; a title's own page reads the rest.
-export async function libraryGrid(client: Client = api): Promise<TitleView[]> {
-	return (await client.warm<{ titles?: TitleView[] }>('/titles?grid=1', LIBRARY_KEEP)).titles ?? [];
+export async function libraryGrid(client: Client = api, kind?: Kind): Promise<TitleView[]> {
+	return (await client.warm<{ titles?: TitleView[] }>(libraryGridPath(kind), LIBRARY_KEEP)).titles ?? [];
 }
 
 export async function libraryBrief(client: Client = api): Promise<TitleView[]> {

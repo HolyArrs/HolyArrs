@@ -41,6 +41,7 @@ func (h *Handlers) Routes(m *webserver.Router) {
 	h.sourceRoutes(m)
 	h.searchRoutes(m)
 	h.bridgeRoutes(m)
+	h.followedGroupRoutes(m)
 }
 
 func (h *Handlers) sourceRoutes(m *webserver.Router) {

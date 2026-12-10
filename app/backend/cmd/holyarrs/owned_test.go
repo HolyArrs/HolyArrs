@@ -90,7 +90,7 @@ func TestTitlesOwnedAsksArePerPerson(t *testing.T) {
 		req = req.WithContext(webserver.ContextWith(req.Context(), who))
 		rec := httptest.NewRecorder()
 		m := http.NewServeMux()
-		(&mediafiles.OwnedHandlers{Store: r.st, KidMax: accounts.KidMax, RatingAllows: metadata.RatingAllows, KindOn: func(string) bool { return true }}).Routes(m)
+		(&mediafiles.OwnedHandlers{Store: r.st, KidMax: accounts.KidMax, KindOn: func(string) bool { return true }}).Routes(m)
 		m.ServeHTTP(rec, req)
 		var got struct {
 			Items []mediafiles.OwnedItem `json:"items"`

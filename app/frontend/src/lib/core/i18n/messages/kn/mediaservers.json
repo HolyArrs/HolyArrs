@@ -1,0 +1,10 @@
+{
+	"mediaservers.openIn": "{name} ನಲ್ಲಿ ತೆರೆಯಿರಿ",
+	"mediaservers.owned.title": "ಲೈಬ್ರರಿಗಳನ್ನು ಸ್ವಂತದ್ದೆಂದು ಎಣಿಸಿ",
+	"mediaservers.owned.hint": "ಇಲ್ಲಿ ಆನ್ ಮಾಡಿದ ಲೈಬ್ರರಿಯಲ್ಲಿನ ಪ್ರತಿ ಚಲನಚಿತ್ರ ಮತ್ತು ಶೋ, ಎಕ್ಸ್‌ಪ್ಲೋರ್, ಶೀರ್ಷಿಕೆ ಪುಟಗಳು, ಹುಡುಕಾಟ ಮತ್ತು ವಿನಂತಿಗಳಲ್ಲಿ ಸ್ವಂತದ್ದೆಂದು ಎಣಿಕೆಯಾಗುತ್ತದೆ ಮತ್ತು ಮತ್ತೆ ವಿನಂತಿಸಲಾಗುವುದಿಲ್ಲ. HolyArrs ಗೆ ಫೈಲ್‌ಗಳು ಬೇಕಿಲ್ಲ, ಹಾಗಾಗಿ ಇದು debrid, .strm ಮತ್ತು ದೂರದ ಲೈಬ್ರರಿಗಳಿಗೆ ಸೂಕ್ತ.",
+	"mediaservers.owned.none": "ಈ ಸರ್ವರ್‌ನಲ್ಲಿ ಚಲನಚಿತ್ರ ಅಥವಾ ಟಿವಿ ಲೈಬ್ರರಿಗಳಿಲ್ಲ.",
+	"mediaservers.owned.notRead": "ಇನ್ನೂ ಓದಿಲ್ಲ",
+	"mediaservers.owned.saved": "ಉಳಿಸಲಾಗಿದೆ",
+	"mediaservers.owned.savedReading": "ಉಳಿಸಲಾಗಿದೆ. ಈಗ ಲೈಬ್ರರಿಗಳನ್ನು ಓದುತ್ತಿದೆ",
+	"mediaservers.owned.saveFailed": "ಸ್ವಂತ ಲೈಬ್ರರಿಗಳನ್ನು ಉಳಿಸಲಾಗಲಿಲ್ಲ"
+}

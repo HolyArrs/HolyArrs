@@ -40,6 +40,7 @@
 	"frame.feeds.updateLabel": "আপডেট",
 	"frame.shell.closeSidebar": "সাইডবার বন্ধ করুন",
 	"frame.tabs.main": "প্রধান",
+	"frame.tabs.quick": "দ্রুত লিঙ্ক",
 	"frame.tabs.attention": ", কিছু আইটেম দেখা দরকার",
 	"frame.sidebar.label": "সাইডবার",
 	"frame.sidebar.home": "HolyArrs হোম",
@@ -103,5 +104,6 @@
 	"frame.feeds.clearNow": "এখনই মুছুন",
 	"frame.feeds.cleared": "ডাউনলোডার থেকে মোছা হয়েছে",
 	"frame.feeds.clearStill": "এখনও মোছা হয়নি",
-	"frame.error.pageGone": "এই পেজটি নেই। লিংকটি পুরনো বা ভুল লেখা হতে পারে।"
+	"frame.error.pageGone": "এই পেজটি নেই। লিংকটি পুরনো বা ভুল লেখা হতে পারে।",
+	"frame.layout.pluginPages": "প্লাগইনের পাতা"
 }

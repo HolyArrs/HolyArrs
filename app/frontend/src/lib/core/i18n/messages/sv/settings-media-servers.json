@@ -86,5 +86,9 @@
 	"settings.mediaServers.plexAddress": "Adress som används",
 	"settings.mediaServers.plexRelay": "relä, långsamt",
 	"settings.mediaServers.plexNotLinked": "Koppla ditt Plex-konto under Inställningar > Inloggning för att välja bland dina servrar.",
-	"settings.mediaServers.plexUsesSignIn": "Använder din Plex-inloggning, så ingen token behövs."
+	"settings.mediaServers.plexUsesSignIn": "Använder din Plex-inloggning, så ingen token behövs.",
+	"settings.mediaServers.pluginLabel": "Tillägg",
+	"settings.mediaServers.pluginPick": "Välj ett tillägg",
+	"settings.mediaServers.pluginHint": "Tillägget pratar själv med sin server, så här finns ingen adress eller nyckel att skriva in.",
+	"settings.mediaServers.pluginNone": "Inget av dina installerade tillägg kan fungera som medieserver än. Lägg till ett på sidan Tillägg och låt det fungera som medieserver."
 }

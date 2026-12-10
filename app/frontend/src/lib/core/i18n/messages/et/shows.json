@@ -101,6 +101,12 @@
 	"shows.versions.cancel": "Tühista",
 	"shows.versions.save": "Salvesta",
 	"shows.versions.addButton": "Lisa versioon",
+	"shows.versions.newSeasons": "Uued hooajad teise kausta",
+	"shows.versions.newSeasonsIntro": "Osad, mis sul juba on, jäävad oma kohale. Uus kaust saab ainult puuduvad ja tulevad osad.",
+	"shows.versions.newSeasonsLabel": "Uued hooajad",
+	"shows.versions.newSeasonsGo": "Too puuduvad osad",
+	"shows.versions.newSeasonsSearching": "Otsitakse sarja {name} puuduvaid osi",
+	"shows.versions.newSeasonsNoFolder": "Lisa esmalt teine sarjade kaust, kuhu HolyArrs tohib kirjutada (Seaded > Kogu kaustad).",
 	"shows.sheet.noSubs": "Subtiitreid pole",
 	"shows.sheet.default": "Vaikimisi",
 	"shows.sheet.noneSet": "{head} · pole määratud",
@@ -227,5 +233,10 @@
 	"shows.page.packAtATime": "{n} episoodi korraga",
 	"shows.tools.packNote": "See hooaeg tuleb oma paki seest {n} episoodi korraga.",
 	"shows.tools.getNext": "Hangi järgmised {n} episoodi",
-	"shows.page.packOneAtATime": "1 episood korraga"
+	"shows.page.packOneAtATime": "1 episood korraga",
+	"shows.page.seasonFolders": "Hooaja kaustad",
+	"shows.page.seasonFoldersFollow": "Järgi nimede seadet",
+	"shows.page.seasonFoldersOn": "Kaust iga hooaja jaoks",
+	"shows.page.seasonFoldersOff": "Osad otse sarja kaustas",
+	"shows.page.seasonFoldersRename": "Praegu ei liigu midagi. Failid liiguvad, kui need ümber nimetad."
 }

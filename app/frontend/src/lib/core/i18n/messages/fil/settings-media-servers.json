@@ -86,5 +86,9 @@
 	"settings.mediaServers.plexAddress": "Address na gagamitin",
 	"settings.mediaServers.plexRelay": "relay, mabagal",
 	"settings.mediaServers.plexNotLinked": "I-link ang Plex account mo sa Settings > Sign-in para pumili mula sa mga server mo.",
-	"settings.mediaServers.plexUsesSignIn": "Ginagamit ang Plex sign-in mo, kaya hindi kailangan ng token."
+	"settings.mediaServers.plexUsesSignIn": "Ginagamit ang Plex sign-in mo, kaya hindi kailangan ng token.",
+	"settings.mediaServers.pluginLabel": "Plugin",
+	"settings.mediaServers.pluginPick": "Pumili ng plugin",
+	"settings.mediaServers.pluginHint": "Ang plugin mismo ang kumakausap sa server nito, kaya walang address o key na kailangang i-type dito.",
+	"settings.mediaServers.pluginNone": "Wala pang naka-install na plugin mo na puwedeng gumana bilang media server. Magdagdag ng isa sa page ng Plugins at payagan itong gumana bilang media server."
 }

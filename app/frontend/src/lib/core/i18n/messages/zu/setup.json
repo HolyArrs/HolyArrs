@@ -1,0 +1,21 @@
+{
+	"setup.reconnect": "Xhuma futhi",
+	"setup.testNow": "Hlola manje",
+	"setup.movies": "Amamuvi",
+	"setup.tvShows": "Izinhlelo ze-TV",
+	"setup.music": "Umculo",
+	"setup.subtitles": "Imibhalo engezansi",
+	"setup.fullPath": "Sebenzisa indlela egcwele yefolda, njenge-{path}.",
+	"setup.folderUsed": "Le folda isivele isetshenziswa, noma ingaphakathi kwesetshenziswayo.",
+	"setup.folderMissing": "Leyo folda ayikho. Hlola indlela.",
+	"setup.addFolderOrOff": "Engeza ifolda, noma ucindezele u-Yeqa okwamanje.",
+	"setup.notAnswering": "I-HolyArrs ayiphenduli. Zama futhi ngemuva kwesikhashana.",
+	"setup.addUserPasswordHint": "Engeza igama lomsebenzisi nephasiwedi.",
+	"setup.folders": "Amafolda",
+	"setup.downloader": "Isilandi",
+	"setup.source": "Umthombo",
+	"setup.alertsNeedKeyOne": "Izexwayiso: 1 sidinga ukhiye",
+	"setup.alertsNeedKey": "Izexwayiso: {n} zidinga ukhiye",
+	"setup.folderNoAccess": "I-HolyArrs ayikwazi ukuvula le folda. Hlola izimvume zayo.",
+	"setup.folderCantUse": "I-HolyArrs ayikwazi ukusebenzisa le folda. Hlola indlela."
+}

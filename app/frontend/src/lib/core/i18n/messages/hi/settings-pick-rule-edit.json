@@ -113,5 +113,9 @@
 	"settings.pickRuleEdit.device.fire_tv": "Fire TV",
 	"settings.pickRuleEdit.device.roku": "Roku",
 	"settings.pickRuleEdit.device.chromecast": "Chromecast",
-	"settings.pickRuleEdit.device.web_browser": "वेब ब्राउज़र"
+	"settings.pickRuleEdit.device.web_browser": "वेब ब्राउज़र",
+	"settings.pickRuleEdit.spanishVersions": "स्पैनिश संस्करण",
+	"settings.pickRuleEdit.spanishVersionsHint": "अपनी पसंद की स्पैनिश डबिंग चुनें: स्पेन की कास्टिलियन या लैटिन अमेरिका की Latino। जिस कॉपी के नाम में संस्करण नहीं है, वह चुने हुए संस्करण की जगह कभी नहीं लेती। कुछ नहीं चुना: कोई भी।",
+	"settings.pickRuleEdit.spanishCast": "कास्टिलियन (स्पेन)",
+	"settings.pickRuleEdit.spanishLat": "Latino"
 }

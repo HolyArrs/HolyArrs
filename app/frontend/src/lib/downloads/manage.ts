@@ -1,4 +1,5 @@
 // Helpers for steering a torrent Downloader by hand from the Downloads page: the Add sheet, the selection, the seeding rules and the row actions. Pure, so they can be tested.
+import { personText } from '../core/plain.ts';
 import { t } from '#lib/core/i18n/i18n.svelte.ts';
 
 /** One add's answer from the server. */
@@ -34,7 +35,7 @@ export type SteerMode = 'seed' | 'location' | 'speed';
 /** Tracker filter: '' is all, host:<name> one tracker host, p:<problem> a problem. */
 export type TrackerProblem = 'error' | 'warning' | 'announce';
 
-type Tracked = { tracker?: string; tracker_problem?: TrackerProblem };
+type Tracked = { tracker?: string; tracker_problem?: TrackerProblem; members?: Tracked[] };
 
 /** What the toolbar's Start, Pause and Remove work on: the ticked rows if any, else the open row. */
 export type ToolTarget = { protocol?: string; downloader_kind?: string; state?: string; can_act: boolean; client_locked?: boolean; phase?: string };
@@ -166,9 +167,67 @@ export function trackerOptions(rows: Tracked[]): { key: string; label: string; c
 /** Whether a row passes the tracker filter; 'p:any' is any tracker problem. */
 export function byTracker(r: Tracked, key: string): boolean {
 	if (!key) return true;
+	// A cross-seed group passes when any of its torrents does.
+	if (r.members) return r.members.some((m) => byTracker(m, key));
 	if (key === 'p:any') return !!r.tracker_problem;
 	if (key.startsWith('p:')) return r.tracker_problem === key.slice(2);
 	return key.startsWith('host:') && r.tracker === key.slice(5);
+}
+
+type Labelled = { requested_by?: string; category?: string; tags?: string[]; automatic?: boolean };
+export type LabelKind = 'who' | 'category' | 'tag';
+export type LabelPick = Record<LabelKind, string>;
+export const NO_LABELS: LabelPick = { who: '', category: '', tag: '' };
+
+/** The picker key for downloads HolyArrs started itself. */
+export const AUTOMATIC = 'auto';
+/** The picker key for rows with no category, or no tags (as qBittorrent's Uncategorized and Untagged). */
+export const NONE = '-';
+
+// A row's keys per filter. Names carry "=" so none can read as a fixed key.
+const labelKeys: Record<LabelKind, (r: Labelled) => string[]> = {
+	who: (r) => [...(r.automatic ? [AUTOMATIC] : []), ...(r.requested_by ? [`=${r.requested_by}`] : [])],
+	category: (r) => [r.category ? `=${r.category}` : NONE],
+	tag: (r) => (r.tags?.length ? r.tags.map((x) => `=${x}`) : [NONE])
+};
+const fixedWord = (kind: LabelKind, key: string) =>
+	key === AUTOMATIC ? t('downloads.bar.automatic') : key === NONE ? t(kind === 'tag' ? 'downloads.bar.noTags' : 'downloads.bar.noCategory') : '';
+
+/** The people, categories or tags in these rows, with counts, by name; "added automatically" and "no category/tags" come first. None when no row has a real one. */
+export function labelOptions(rows: Labelled[], kind: LabelKind): { key: string; label: string; count: number }[] {
+	const seen = new Map<string, number>();
+	for (const r of rows) for (const k of labelKeys[kind](r)) seen.set(k, (seen.get(k) ?? 0) + 1);
+	if (![...seen.keys()].some((k) => k.startsWith('='))) return [];
+	return [...seen]
+		.map(([key, count]) => ({ key, label: fixedWord(kind, key) || (kind === 'who' ? personText(key.slice(1)) : key.slice(1)), count }))
+		.sort((a, b) => Number(!b.key.startsWith('=')) - Number(!a.key.startsWith('=')) || a.label.localeCompare(b.label));
+}
+
+const PARAM: Record<LabelKind, [name: string, fixed: string, flag: string]> = { who: ['who', AUTOMATIC, 'auto'], category: ['cat', NONE, 'nocat'], tag: ['tag', NONE, 'notag'] };
+
+/** The picks kept in the page address (auto=1, nocat=1 and notag=1 for the fixed choices), so a reload or a shared link keeps them. */
+export function labelsFrom(q: Pick<URLSearchParams, 'get'>): LabelPick {
+	const one = (k: LabelKind) => {
+		const [name, fixed, flag] = PARAM[k];
+		return q.get(flag) === '1' ? fixed : q.get(name) ? `=${q.get(name)}` : '';
+	};
+	return { who: one('who'), category: one('category'), tag: one('tag') };
+}
+
+/** Writes the picks into the address; empty picks leave no trace. */
+export function labelsInto(q: URLSearchParams, pick: LabelPick): void {
+	for (const k of Object.keys(PARAM) as LabelKind[]) {
+		const [name, fixed, flag] = PARAM[k];
+		q.delete(name);
+		q.delete(flag);
+		if (pick[k] === fixed) q.set(flag, '1');
+		else if (pick[k].startsWith('=')) q.set(name, pick[k].slice(1));
+	}
+}
+
+/** Whether a row passes every picked person, category and tag. */
+export function byLabels(r: Labelled, pick: LabelPick): boolean {
+	return (Object.keys(labelKeys) as LabelKind[]).every((k) => !pick[k] || labelKeys[k](r).includes(pick[k]));
 }
 
 /** Reads the Add trackers box: one address per line. */

@@ -14,9 +14,9 @@ A Source is a feed HolyArrs asks for Releases. It reads 4 kinds itself:
 | Torznab | Torrents (Jackett and Prowlarr give these) | Yes |
 | Newznab | Usenet | Yes |
 | RSS | Newest Releases only | No |
-| Built-in site | Knaben, TorrentsCSV, SubsPlease, Nyaa, YTS or IPTorrents, read directly | Yes |
+| Built-in site | Knaben, TorrentsCSV, SubsPlease, Nyaa, YTS, IPTorrents, The Pirate Bay, LimeTorrents, Tokyo Toshokan, Bangumi Moe, TorrentDownload, 1337x, Torrent9 or BigFANGroup, read directly | Yes |
 
-Six torrent sites are built in, so you need no Jackett or Prowlarr for them. See [Built-in sites](built-in-sites.md). Pick **Built-in site** under **Kind of feed** when you add a Source.
+Thirteen torrent sites are built in, so you need no Jackett or Prowlarr for them. See [Built-in sites](built-in-sites.md). Pick **Built-in site** under **Kind of feed** when you add a Source.
 
 Most other torrent sites have no feed of their own. For those, run Jackett or Prowlarr next to HolyArrs. They sign in to the sites and give HolyArrs one feed per site.
 
@@ -32,7 +32,7 @@ Already run one of them? Linking brings in every site at once.
 
    You should see how many Sources were added.
 
-   With Prowlarr, each indexer becomes a Source for shows, movies or music, going by the categories it has.
+   With Prowlarr, each indexer becomes one Source serving shows, movies and music, going by the categories it has.
 
 :::caution
 Prowlarr needs a HolyArrs password on your account first. The card links to your account page if you have none.
@@ -97,6 +97,26 @@ To keep the checks away from your home address, set `HOLYARRS_SCRAPE_RELAY` to t
 
 A failing Source is retried by itself: after 1 minute at first, then at double the wait each time, up to 6 hours. The Source shows the next try. **Try now** tries at once.
 
+## Follow a release group
+
+Follow a release group, like FLUX, to see every new release it puts out on your Sources, even for titles you have not added. Only the owner and admins see this page.
+
+1. Open **Downloads**.
+2. Open **Followed groups**.
+3. Type the group's name and press **Follow**.
+
+   Case and dots do not matter: **qxr** finds **QxR**, and **F.L.U.X** finds **FLUX**.
+
+New releases from the group show up from the next feed check on. Feed checks run every 15 minutes. HolyArrs only looks at what the feed check already reads, so following a group never asks your Sources for more.
+
+Each release shows its size, seeders, Source and age, and the Library title it names, if you have it.
+
+- **Add** opens Search with the name and year from the release, so you can add the title.
+- **Download** sends the release to your first Downloader for it. It goes in with no category, as a download of your own: HolyArrs does not import it.
+- **Download on its own**, set per group, sends each new release from that group at once. It is off at first, and it stays quiet while automatic downloads are off.
+
+Releases are kept 30 days, 500 at most. Stop following a group with the **×** on its name; its releases go with it.
+
 ## If it does not work
 
 | Symptom | Fix |
@@ -120,6 +140,7 @@ More in [Troubleshooting](../../help/troubleshooting/).
 |---|---|---|---|
 | Use it for | **Newest list** reads new Releases now and then. **Automatic searches** lets HolyArrs ask it on its own. **Choose a release** lets you ask it from a title page. RSS only does the newest list | | A Source is slow or noisy |
 | Media | Which kinds of title it is asked about: movies, TV shows, music | | A site carries one kind only |
+| Only when the others find nothing | Movie, episode, season and album searches ask this Source only when your other Sources give no Release that passes the Pick rules, or none of them answers. Check releases, the newest list and a list you open in Choose a release still ask it. Sonarr, Radarr and Prowlarr have no such choice: priority there only breaks ties | off | The Source allows few searches a day |
 | Priority | 1 to 50. Lower is asked first and wins ties between equal Releases | 25 | You trust one Source more |
 | Fewest seeders | Torrents with fewer seeders are skipped. Uses the count the trackers report, not the site's, when they answer | 1 | You want healthier torrents |
 | Tags | Only titles with a matching tag use it. Empty means all titles. A title without tags uses only Sources without tags. A title gets its tags from its Library folder, from Tags when it is added, or from the Tags row on its Library tab | Empty | A Source is for some titles only |

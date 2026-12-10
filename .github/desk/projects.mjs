@@ -21,7 +21,7 @@ export const isRelease = (m) => !!m && m.state === 'OPEN' && /^\d+\.\d+\.\d+$/.t
 // (its Issues view groups by Desk) and on the Roadmap only with a Roadmap value. Pull requests and issues in the other repos have no fields: they live
 // on the Dashboard by Status as before.
 export const MAIN_REPO = `${ORG}/HolyArrs`;
-// Small repos Luis handles himself: kept off both boards.
+// Small repos handled by hand: kept off both boards.
 export const OFF_BOARD_REPOS = new Set([`${ORG}/HolyArrs-Templates`, `${ORG}/.github`]);
 
 // Labels that say nothing about what part of HolyArrs a pull request touches.
@@ -59,8 +59,9 @@ export function place(item) {
   if (item.isPR) {
     const status = prStatus(item);
     if (!status) return { dashboard: null, roadmap: null, fieldOnly: false };
-    return { dashboard: status, roadmap: item.private ? null : isRelease(item.milestone) ? 'Scheduled' : 'New', fieldOnly: false };
+    return { dashboard: status, roadmap: !item.private && isRelease(item.milestone) ? 'Scheduled' : null, fieldOnly: false };
   }
+  // A PR is on the public Roadmap only while it is in a release; otherwise its linked issue shows the idea.
   // The public Roadmap shows every open issue: untriaged ones under New.
   // Private repos (security-advisory forks and the like) never reach the public Roadmap.
   const roadmap = item.private ? null : item.roadmap ?? 'New';

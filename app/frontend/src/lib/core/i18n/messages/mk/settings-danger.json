@@ -1,0 +1,16 @@
+{
+	"settings.danger.stopping": "HolyArrs се запира.",
+	"settings.danger.couldnt": "Не можеше: {action}",
+	"settings.danger.title": "Опасна зона",
+	"settings.danger.ownerOnly": "Само сопственик и администратори",
+	"settings.danger.ask": "{label}?",
+	"settings.danger.yes": "Да, {action}",
+	"settings.danger.cancel": "Откажи",
+	"settings.danger.expires": "Истекува за 60 s",
+	"settings.danger.wholeApp": "Целата апликација",
+	"settings.danger.intro": "Овие го запираат HolyArrs. Docker политиката за рестарт повторно го пушта за неколку секунди, освен ако политиката е <code>no</code>; тогаш сами стартувајте го контејнерот. Секоја прво прашува.",
+	"settings.danger.restart": "Рестартирај HolyArrs",
+	"settings.danger.safe": "Рестартирај во безбеден режим",
+	"settings.danger.shutdown": "Исклучи",
+	"settings.danger.safeNote": "Стартува еднаш само со најава, Поставки и Библиотека. Користете го кога некој Дел го блокира стартувањето."
+}

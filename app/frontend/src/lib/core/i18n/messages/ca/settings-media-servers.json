@@ -86,5 +86,9 @@
 	"settings.mediaServers.plexAddress": "Adreça que s'usarà",
 	"settings.mediaServers.plexRelay": "relé, lent",
 	"settings.mediaServers.plexNotLinked": "Enllaça el teu compte de Plex a Configuració > Inici de sessió per triar entre els teus servidors.",
-	"settings.mediaServers.plexUsesSignIn": "Fa servir el teu inici de sessió de Plex, així que no cal cap token."
+	"settings.mediaServers.plexUsesSignIn": "Fa servir el teu inici de sessió de Plex, així que no cal cap token.",
+	"settings.mediaServers.pluginLabel": "Complement",
+	"settings.mediaServers.pluginPick": "Tria un complement",
+	"settings.mediaServers.pluginHint": "El complement parla amb el seu servidor tot sol, així que aquí no cal escriure cap adreça ni clau.",
+	"settings.mediaServers.pluginNone": "Encara cap complement instal·lat no pot fer de servidor multimèdia. Afegeix-ne un a la pàgina de Complements i deixa'l fer de servidor multimèdia."
 }

@@ -87,6 +87,7 @@
 	"sources.uses.feed": "সবচেয়ে নতুনের তালিকা",
 	"sources.uses.hand": "হাতে খোঁজা",
 	"sources.uses.none": "ব্যবহার হয় না",
+	"sources.uses.onlyIfEmpty": "শুধু যখন অন্যগুলো কিছু পায় না",
 	"sources.bridge.removeTitle": "{name} সরাবেন?",
 	"sources.bridge.find": "আমার নেটওয়ার্কে {name} খুঁজুন",
 	"sources.bridge.noneFound": "আপনার নেটওয়ার্কে কোনো {name} সাড়া দেয়নি।",
@@ -102,5 +103,19 @@
 	"sources.bridge.brings.stays": "আপনার ইনডেক্সারগুলো {name}-এ সেট করা থাকবে।",
 	"sources.bridge.brings.had": "{n}টি ইনডেক্সার আগে থেকেই আছে",
 	"sources.bridge.brings.hadFrom": "{apps}-এর মাধ্যমে ইমপোর্ট করা",
-	"sources.bridge.brings.keyKept": "তাদের কাছে থাকা কী ব্যবহার করতে কী ফাঁকা রাখুন।"
+	"sources.bridge.brings.keyKept": "তাদের কাছে থাকা কী ব্যবহার করতে কী ফাঁকা রাখুন।",
+	"sources.groups.title": "অনুসৃত গ্রুপ",
+	"sources.groups.subtitle": "আপনি যে রিলিজ গ্রুপগুলো অনুসরণ করেন তাদের নতুন রিলিজ, ফিড চেক যেভাবে পড়ে।",
+	"sources.groups.placeholder": "রিলিজ গ্রুপ, যেমন FLUX",
+	"sources.groups.follow": "অনুসরণ করুন",
+	"sources.groups.auto": "নিজে থেকে ডাউনলোড",
+	"sources.groups.none": "আপনি এখনও কোনো রিলিজ গ্রুপ অনুসরণ করেন না।",
+	"sources.groups.emptyTitle": "এখনও কোনো রিলিজ নেই",
+	"sources.groups.emptyText": "পরের ফিড চেক থেকে আপনার অনুসৃত গ্রুপগুলোর রিলিজ এখানে দেখা যাবে। ফিড চেক প্রতি 15 মিনিটে চলে।",
+	"sources.groups.seeders": "সিডার: {n}",
+	"sources.groups.inLibrary": "লাইব্রেরিতে: {name}",
+	"sources.groups.add": "যোগ করুন",
+	"sources.groups.download": "ডাউনলোড",
+	"sources.groups.sent": "পাঠানো হয়েছে",
+	"sources.groups.sentTo": "{name}-এ পাঠানো হয়েছে"
 }
