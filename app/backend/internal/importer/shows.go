@@ -251,6 +251,12 @@ func PlanEpisodes(cands []Candidate, t ShowTarget) []mediafiles.PlanStep {
 				}
 			}
 		}
+		packed := ""
+		if !p.IsShow() {
+			if packed = t.packNumbered(c.Path); packed != "" {
+				p = releasename.Parse(packed, releasename.Hints{Size: c.Size, Show: true})
+			}
+		}
 		switch {
 		case programExt[ext] || p.Has("executable") || p.Has("double_extension"):
 			s.Method, s.Why = "refuse", []string{"a program file, not a video"}
@@ -332,6 +338,9 @@ func PlanEpisodes(cands []Candidate, t ShowTarget) []mediafiles.PlanStep {
 			s.Why = []string{m.Detail, "holds " + labels(eps)}
 			if grabbedAs != "" {
 				s.Why[1] += " (grabbed as " + grabbedAs + ")"
+			}
+			if packed != "" {
+				s.Why[1] += " (numbered in the season pack)"
 			}
 			if s.Confidence < MinConfidence {
 				s.Method = "refuse"

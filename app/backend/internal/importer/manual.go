@@ -325,7 +325,7 @@ func (im *Importer) guessByHand(ctx context.Context, db *sql.DB, cache map[int64
 	if p.Title.Value == "" {
 		p = releasename.Parse(filepath.Base(filepath.Dir(f.Path)), releasename.Hints{Size: f.Size})
 	}
-	f.Quality = mediafiles.StepFor(p)
+	f.Quality = packStep(f.Path, p)
 	if isSample(f.Path, p) {
 		f.Note = "a sample, not the full video"
 	}
@@ -362,7 +362,7 @@ func (im *Importer) guessByHand(ctx context.Context, db *sql.DB, cache map[int64
 		if bt.t.EpisodeOrder != nil && *bt.t.EpisodeOrder != "" {
 			order = *bt.t.EpisodeOrder
 		}
-		sp := releasename.Parse(filepath.Base(f.Path), releasename.Hints{Size: f.Size, Show: true})
+		sp := packGuess(f.Path, f.Size, bt.refs)
 		found, _, why := mediafiles.MatchRun(sp, order, bt.refs)
 		if len(found) == 0 {
 			f.Guess.Detail = why
@@ -537,7 +537,7 @@ func (im *Importer) importOneByHand(ctx context.Context, db *sql.DB, ns mediafil
 	}
 	p := releasename.Parse(filepath.Base(src), releasename.Hints{Size: size, Show: item.Kind == "episode"})
 	folder := safeName(ver.FolderName)
-	var target string
+	target, release := "", releaseStem(src)
 	switch item.Kind {
 	case "track":
 		if target, err = trackTarget(ctx, db, ns, lf, ver, ti, item, src); err != nil {
@@ -558,7 +558,7 @@ func (im *Importer) importOneByHand(ctx context.Context, db *sql.DB, ns mediafil
 		if item.Name != nil {
 			e.Name = *item.Name
 		}
-		target = filepath.Join(lf.Path, filepath.FromSlash(t.episodePath(p, src, []Episode{e})))
+		target, release, p = t.byHandEpisode(lf.Path, src, e, p)
 	}
 	if !under(lf.Path, target) || !insideReal(lf.Path, target) {
 		return refuse("the new path would leave the Library folder")
@@ -624,7 +624,7 @@ func (im *Importer) importOneByHand(ctx context.Context, db *sql.DB, ns mediafil
 		}
 	}
 	r.Outcome, r.PlacedBy, r.FellBack = "placed", placedBy, fellBack
-	rec := byHandRecord{old: old, held: held, download: it.fromDownload}
+	rec := byHandRecord{old: old, held: held, download: it.fromDownload, release: release}
 	if err := im.recordByHand(ctx, &r, src, target, lf, ver, item, ti, sl, p, rec, by); err != nil {
 		// The source is still there, so the new file this import made can
 		// go before the old one returns to its place.
@@ -652,6 +652,7 @@ type byHandRecord struct {
 	old      *mediafiles.File
 	held     string
 	download int64
+	release  string // the name recorded for the file
 }
 
 func (im *Importer) recordByHand(ctx context.Context, r *ByHandResult, src, target string, lf mediafiles.LibraryFolder, ver mediafiles.Version, item mediafiles.Item,
@@ -669,7 +670,7 @@ func (im *Importer) recordByHand(ctx context.Context, r *ByHandResult, src, targ
 	for k, v := range facts {
 		info[k] = v
 	}
-	release := releaseStem(src)
+	release := rec.release
 	if item.Kind == "track" {
 		// A track's file name carries no format, so add it the way adopted music does.
 		ext := strings.ToLower(filepath.Ext(src))

@@ -20,7 +20,8 @@ import (
 // A download of a one-episode release with a single video in it keeps the
 // release name as the file's name, as Sonarr keeps the scene name: the
 // Library judges and names a file by it later. A pack keeps each file's own
-// name, because the pack's name does not say which episode a file holds.
+// name, because the pack's name does not say which episode a file holds,
+// unless that name gives no episode numbers at all (packNumbered).
 func (t ShowTarget) episodeName(source string, p releasename.Result) (string, releasename.Result) {
 	name := releaseStem(source)
 	if t.ReleaseName == "" {
@@ -30,6 +31,12 @@ func (t ShowTarget) episodeName(source string, p releasename.Result) (string, re
 	p = withReleaseQuality(p, rel)
 	if t.oneVideo && rel.IsShow() && !mediafiles.IsPack(rel) {
 		name = t.ReleaseName
+		p = withReleaseHDR(p, rel)
+	} else if packed := t.packNumbered(source); packed != "" {
+		// A file of a one-season pack named only "01. Title" keeps the
+		// pack's name with its episode in it, so the Library judges it by
+		// the pack's quality instead of seeking a better copy.
+		name = packed
 		p = withReleaseHDR(p, rel)
 	}
 	return name, p
