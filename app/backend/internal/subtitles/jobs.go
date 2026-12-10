@@ -172,6 +172,7 @@ func (s *Service) staleFiles(ctx context.Context, limit int, out []int64, seen m
 		}
 	}
 	rows.Close()
+	res := newWishResolver(ctx, db)
 	for _, c := range cs {
 		if len(out) >= limit {
 			break
@@ -179,7 +180,7 @@ func (s *Service) staleFiles(ctx context.Context, limit int, out []int64, seen m
 		if seen[c.file] {
 			continue
 		}
-		w, err := WishFor(ctx, db, c.title, c.version, c.item)
+		w, err := res.For(ctx, c.title, c.version, c.item)
 		if err != nil || len(w.Wants) == 0 {
 			continue
 		}

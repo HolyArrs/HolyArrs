@@ -402,7 +402,7 @@ func (a *Web) removeItem(w http.ResponseWriter, r *http.Request) {
 	var in struct {
 		DeleteFiles bool `json:"delete_files"`
 	}
-	if r.ContentLength != 0 && !webserver.Decode(w, r, &in, `body is {"delete_files": true or false}`) {
+	if !webserver.DecodeOptional(w, r, &in, `body is {"delete_files": true or false}`) {
 		return
 	}
 	// Removing a torrent HolyArrs did not send is a Downloader owner's call:

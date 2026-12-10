@@ -233,5 +233,10 @@
 	"shows.page.packAtATime": "{n} episoodi korraga",
 	"shows.tools.packNote": "See hooaeg tuleb oma paki seest {n} episoodi korraga.",
 	"shows.tools.getNext": "Hangi järgmised {n} episoodi",
-	"shows.page.packOneAtATime": "1 episood korraga"
+	"shows.page.packOneAtATime": "1 episood korraga",
+	"shows.page.seasonFolders": "Hooaja kaustad",
+	"shows.page.seasonFoldersFollow": "Järgi nimede seadet",
+	"shows.page.seasonFoldersOn": "Kaust iga hooaja jaoks",
+	"shows.page.seasonFoldersOff": "Osad otse sarja kaustas",
+	"shows.page.seasonFoldersRename": "Praegu ei liigu midagi. Failid liiguvad, kui need ümber nimetad."
 }

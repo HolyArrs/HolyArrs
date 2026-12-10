@@ -517,5 +517,9 @@
 	"library.deleted.deleteFailed": "Tiedostoja ei voitu poistaa",
 	"library.import.seasonsHave": "Omat jaksot ja tulevat",
 	"library.import.seasonsHaveHelp": "Jo olemassa olevat jaksot saavat yhä parempia kopioita, ja lisäksi kaikki tästä päivästä alkaen esitettävä. Puuttuvia vanhoja jaksoja ei haeta.",
-	"library.import.keepOff": "Ne tuodaan niin, että ”Pidä ajan tasalla” on pois päältä, kuten kohdassa <a>Elokuvien ja sarjojen oletukset</a> on asetettu."
+	"library.import.keepOff": "Ne tuodaan niin, että ”Pidä ajan tasalla” on pois päältä, kuten kohdassa <a>Elokuvien ja sarjojen oletukset</a> on asetettu.",
+	"library.report.seasonFolders.one": "Kausikansioita muutettu {n} nimikkeelle",
+	"library.report.seasonFolders.many": "Kausikansioita muutettu {n} nimikkeelle",
+	"library.report.seasonFolders.partOne": "Kausikansioita muutettu {ok}/{total} nimikkeelle",
+	"library.report.seasonFolders.partMany": "Kausikansioita muutettu {ok}/{total} nimikkeelle"
 }

@@ -233,5 +233,10 @@
 	"shows.page.packAtATime": "{n} jaksoa kerrallaan",
 	"shows.tools.packNote": "Tämä kausi tulee paketistaan {n} jaksoa kerrallaan.",
 	"shows.tools.getNext": "Hae seuraavat {n} jaksoa",
-	"shows.page.packOneAtATime": "1 jakso kerrallaan"
+	"shows.page.packOneAtATime": "1 jakso kerrallaan",
+	"shows.page.seasonFolders": "Tuotantokausikansiot",
+	"shows.page.seasonFoldersFollow": "Noudata nimeämisasetusta",
+	"shows.page.seasonFoldersOn": "Kansio jokaiselle kaudelle",
+	"shows.page.seasonFoldersOff": "Jaksot suoraan sarjan kansioon",
+	"shows.page.seasonFoldersRename": "Mitään ei siirretä nyt. Tiedostot siirtyvät, kun nimeät ne uudelleen."
 }

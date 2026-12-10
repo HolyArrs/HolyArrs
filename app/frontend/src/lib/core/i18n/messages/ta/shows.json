@@ -233,5 +233,10 @@
 	"shows.page.packAtATime": "ஒரு நேரத்தில் {n} எபிசோட்கள்",
 	"shows.tools.packNote": "இந்தப் பருவம் அதன் தொகுப்பிலிருந்து ஒரு நேரத்தில் {n} எபிசோட்களாக வருகிறது.",
 	"shows.tools.getNext": "அடுத்த {n} எபிசோட்களை எடு",
-	"shows.page.packOneAtATime": "ஒரு நேரத்தில் 1 எபிசோட்"
+	"shows.page.packOneAtATime": "ஒரு நேரத்தில் 1 எபிசோட்",
+	"shows.page.seasonFolders": "சீசன் கோப்புறைகள்",
+	"shows.page.seasonFoldersFollow": "பெயரிடல் அமைப்பைப் பின்பற்று",
+	"shows.page.seasonFoldersOn": "ஒவ்வொரு பருவத்துக்கும் ஒரு கோப்புறை",
+	"shows.page.seasonFoldersOff": "எபிசோடுகள் நேரடியாக நிகழ்ச்சிக் கோப்புறையில்",
+	"shows.page.seasonFoldersRename": "இப்போது எதுவும் நகராது. மறுபெயரிடும்போது கோப்புகள் நகரும்."
 }

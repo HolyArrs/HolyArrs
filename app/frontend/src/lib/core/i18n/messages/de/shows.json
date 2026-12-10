@@ -233,5 +233,10 @@
 	"shows.page.packAtATime": "{n} Folgen auf einmal",
 	"shows.tools.packNote": "Diese Staffel kommt aus ihrem Paket, {n} Folgen auf einmal.",
 	"shows.tools.getNext": "Die nächsten {n} Folgen holen",
-	"shows.page.packOneAtATime": "1 Folge auf einmal"
+	"shows.page.packOneAtATime": "1 Folge auf einmal",
+	"shows.page.seasonFolders": "Staffelordner",
+	"shows.page.seasonFoldersFollow": "Der Benennungseinstellung folgen",
+	"shows.page.seasonFoldersOn": "Ein Ordner pro Staffel",
+	"shows.page.seasonFoldersOff": "Folgen direkt im Serienordner",
+	"shows.page.seasonFoldersRename": "Jetzt wird nichts verschoben. Die Dateien wandern, wenn du sie umbenennst."
 }

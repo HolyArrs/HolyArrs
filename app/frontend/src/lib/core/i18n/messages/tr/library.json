@@ -517,5 +517,9 @@
 	"library.deleted.deleteFailed": "Dosyalar silinemedi",
 	"library.import.seasonsHave": "Elimdeki bölümler, artı gelecekler",
 	"library.import.seasonsHaveHelp": "Elinizdeki bölümler daha iyi kopyalar almaya devam eder, artı bugünden itibaren yayınlanan her şey. Eksik eski bölümler aranmaz.",
-	"library.import.keepOff": "<a>Film ve dizi varsayılanları</a> ayarına göre “Güncel tut” kapalı olarak eklenirler."
+	"library.import.keepOff": "<a>Film ve dizi varsayılanları</a> ayarına göre “Güncel tut” kapalı olarak eklenirler.",
+	"library.report.seasonFolders.one": "{n} başlıkta sezon klasörleri değiştirildi",
+	"library.report.seasonFolders.many": "{n} başlıkta sezon klasörleri değiştirildi",
+	"library.report.seasonFolders.partOne": "{total} başlıktan {ok} tanesinde sezon klasörleri değiştirildi",
+	"library.report.seasonFolders.partMany": "{total} başlıktan {ok} tanesinde sezon klasörleri değiştirildi"
 }

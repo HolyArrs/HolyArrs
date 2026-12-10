@@ -1345,6 +1345,7 @@ nameTranslations
 names
 naming
 naming_id
+naming_season_folders
 naming_sets
 naming_values
 native
@@ -1888,6 +1889,7 @@ seasonFolder
 seasonNumber
 season_choice
 season_count
+season_folder_name
 season_folder_pattern
 season_folders
 season_number

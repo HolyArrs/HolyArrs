@@ -161,6 +161,10 @@ export interface ShowInfo {
 	new_seasons: string;
 	// Episodes ahead a season pack fetches; 0 or missing gets the whole season.
 	pack_window?: number;
+	// The show's own season folder choice ('' follows the naming setting), that setting, and season 1's folder name.
+	season_folders?: '' | 'on' | 'off';
+	naming_season_folders?: boolean;
+	season_folder_name?: string;
 	status: string;
 	network?: string;
 	air_time?: string;

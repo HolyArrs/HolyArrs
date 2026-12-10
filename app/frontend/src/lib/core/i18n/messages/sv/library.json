@@ -517,5 +517,9 @@
 	"library.deleted.deleteFailed": "Det gick inte att radera filerna",
 	"library.import.seasonsHave": "Avsnitt jag har, plus kommande",
 	"library.import.seasonsHaveHelp": "Avsnitt du redan har fortsätter få bättre kopior, plus allt som sänds från i dag. Saknade gamla avsnitt söks inte.",
-	"library.import.keepOff": "De läggs till med ”Håll uppdaterad” avstängt, som inställt i <a>Standard för filmer och serier</a>."
+	"library.import.keepOff": "De läggs till med ”Håll uppdaterad” avstängt, som inställt i <a>Standard för filmer och serier</a>.",
+	"library.report.seasonFolders.one": "Säsongsmappar ändrade för {n} titel",
+	"library.report.seasonFolders.many": "Säsongsmappar ändrade för {n} titlar",
+	"library.report.seasonFolders.partOne": "Säsongsmappar ändrade för {ok} av {total} titel",
+	"library.report.seasonFolders.partMany": "Säsongsmappar ändrade för {ok} av {total} titlar"
 }

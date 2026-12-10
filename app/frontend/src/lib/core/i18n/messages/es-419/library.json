@@ -517,5 +517,9 @@
 	"library.deleted.deleteFailed": "No se pudieron eliminar los archivos",
 	"library.import.seasonsHave": "Episodios que tengo, y los futuros",
 	"library.import.seasonsHaveHelp": "Los episodios que ya tienes siguen recibiendo copias mejores, y todo lo que se emita desde hoy. Los episodios pasados que faltan no se buscan.",
-	"library.import.keepOff": "Entran con «Mantener al día» desactivado, como se indica en <a>Valores de películas y series</a>."
+	"library.import.keepOff": "Entran con «Mantener al día» desactivado, como se indica en <a>Valores de películas y series</a>.",
+	"library.report.seasonFolders.one": "Carpetas de temporada cambiadas en {n} título",
+	"library.report.seasonFolders.many": "Carpetas de temporada cambiadas en {n} títulos",
+	"library.report.seasonFolders.partOne": "Carpetas de temporada cambiadas en {ok} de {total} título",
+	"library.report.seasonFolders.partMany": "Carpetas de temporada cambiadas en {ok} de {total} títulos"
 }

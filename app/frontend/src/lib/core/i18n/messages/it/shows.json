@@ -233,5 +233,10 @@
 	"shows.page.packAtATime": "{n} episodi alla volta",
 	"shows.tools.packNote": "Questa stagione arriva dal suo pacchetto, {n} episodi alla volta.",
 	"shows.tools.getNext": "Scarica i prossimi {n} episodi",
-	"shows.page.packOneAtATime": "1 episodio alla volta"
+	"shows.page.packOneAtATime": "1 episodio alla volta",
+	"shows.page.seasonFolders": "Cartelle delle stagioni",
+	"shows.page.seasonFoldersFollow": "Segui l'impostazione dei nomi",
+	"shows.page.seasonFoldersOn": "Una cartella per ogni stagione",
+	"shows.page.seasonFoldersOff": "Episodi direttamente nella cartella della serie",
+	"shows.page.seasonFoldersRename": "Ora non si sposta nulla. I file si spostano quando li rinomini."
 }
