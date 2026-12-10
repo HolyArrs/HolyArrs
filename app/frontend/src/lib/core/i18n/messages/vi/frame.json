@@ -40,6 +40,7 @@
 	"frame.feeds.updateLabel": "Cập nhật",
 	"frame.shell.closeSidebar": "Đóng thanh bên",
 	"frame.tabs.main": "Chính",
+	"frame.tabs.quick": "Liên kết nhanh",
 	"frame.tabs.attention": "; có mục cần chú ý",
 	"frame.sidebar.label": "Thanh bên",
 	"frame.sidebar.home": "Trang chủ HolyArrs",
@@ -103,5 +104,6 @@
 	"frame.feeds.clearNow": "Dọn ngay",
 	"frame.feeds.cleared": "Đã dọn khỏi Trình tải",
 	"frame.feeds.clearStill": "Chưa dọn",
-	"frame.error.pageGone": "Trang này không tồn tại. Liên kết có thể đã cũ hoặc gõ sai."
+	"frame.error.pageGone": "Trang này không tồn tại. Liên kết có thể đã cũ hoặc gõ sai.",
+	"frame.layout.pluginPages": "Trang của plugin"
 }

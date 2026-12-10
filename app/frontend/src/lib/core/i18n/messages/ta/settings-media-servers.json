@@ -86,5 +86,9 @@
 	"settings.mediaServers.plexAddress": "பயன்படுத்தும் முகவரி",
 	"settings.mediaServers.plexRelay": "ரிலே, மெதுவானது",
 	"settings.mediaServers.plexNotLinked": "உங்கள் சர்வர்களில் இருந்து தேர்வு செய்ய அமைப்புகள் > உள்நுழைவு பகுதியில் Plex கணக்கை இணைக்கவும்.",
-	"settings.mediaServers.plexUsesSignIn": "உங்கள் Plex உள்நுழைவைப் பயன்படுத்துகிறது, எனவே டோக்கன் தேவையில்லை."
+	"settings.mediaServers.plexUsesSignIn": "உங்கள் Plex உள்நுழைவைப் பயன்படுத்துகிறது, எனவே டோக்கன் தேவையில்லை.",
+	"settings.mediaServers.pluginLabel": "செருகுநிரல்",
+	"settings.mediaServers.pluginPick": "ஒரு செருகுநிரலைத் தேர்ந்தெடுக்கவும்",
+	"settings.mediaServers.pluginHint": "செருகுநிரல் தன் சேவையகத்துடன் தானே பேசுகிறது, எனவே இங்கே முகவரியோ சாவியோ தட்டச்சு செய்ய வேண்டியதில்லை.",
+	"settings.mediaServers.pluginNone": "நிறுவிய செருகுநிரல்களில் எதுவும் இன்னும் மீடியா சேவையகமாகச் செயல்பட முடியாது. செருகுநிரல்கள் பக்கத்தில் ஒன்றைச் சேர்த்து, அதை மீடியா சேவையகமாகச் செயல்பட அனுமதிக்கவும்."
 }

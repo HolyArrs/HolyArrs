@@ -140,7 +140,7 @@ func (h *Handlers) PoolPage(p engine.Pool, member int64, sw, region string, m en
 // their minimum go.
 func (h *Handlers) ExploreViews(ctx context.Context, r *http.Request, rows []engine.Row) ([]ExploreRowView, error) {
 	rows = h.partsOnPage(engine.Page{Head: rows}).Head
-	if max := h.KidMax(r); max != "" {
+	if max := h.KidMax(r); max.Limited() {
 		var all []metadata.DiscoverItem
 		for _, row := range rows {
 			for _, it := range row.Items {

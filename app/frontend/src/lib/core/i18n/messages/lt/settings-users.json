@@ -140,5 +140,10 @@
 	"settings.users.showFolder": "Serialų aplankas",
 	"settings.users.musicFolder": "Muzikos aplankas",
 	"settings.users.sameAsSettings": "Numatytasis",
-	"settings.users.foldersHint": "Kur saugomos patvirtintos šio žmogaus užklausos. Jis to niekada nemato. Numatytasis naudoja Užsakymų taisykles."
+	"settings.users.foldersHint": "Kur saugomos patvirtintos šio žmogaus užklausos. Jis to niekada nemato. Numatytasis naudoja Užsakymų taisykles.",
+	"settings.users.libraryAccess": "Prieiga prie bibliotekos",
+	"settings.users.libraryAccessHint": "Išjungus šis žmogus to niekada nemato.",
+	"settings.users.accessMovies": "Filmai",
+	"settings.users.accessShows": "Serialai",
+	"settings.users.accessMusic": "Muzika"
 }

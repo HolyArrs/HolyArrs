@@ -101,6 +101,12 @@
 	"shows.versions.cancel": "Atšaukti",
 	"shows.versions.save": "Išsaugoti",
 	"shows.versions.addButton": "Pridėti versiją",
+	"shows.versions.newSeasons": "Nauji sezonai į kitą aplanką",
+	"shows.versions.newSeasonsIntro": "Jau turimos serijos lieka savo vietoje. Naujas aplankas gauna tik trūkstamas ir būsimas serijas.",
+	"shows.versions.newSeasonsLabel": "Nauji sezonai",
+	"shows.versions.newSeasonsGo": "Gauti trūkstamas serijas",
+	"shows.versions.newSeasonsSearching": "Ieškoma trūkstamų {name} serijų",
+	"shows.versions.newSeasonsNoFolder": "Pirmiausia pridėkite kitą serialų aplanką, į kurį HolyArrs gali rašyti (Nustatymai > Bibliotekos aplankai).",
 	"shows.sheet.noSubs": "Subtitrų nėra",
 	"shows.sheet.default": "Numatyta",
 	"shows.sheet.noneSet": "{head} · nenustatyta",
@@ -227,5 +233,10 @@
 	"shows.page.packAtATime": "Po {n} epizodus",
 	"shows.tools.packNote": "Šis sezonas gaunamas iš savo paketo po {n} epizodus.",
 	"shows.tools.getNext": "Gauti kitus {n} epizodus",
-	"shows.page.packOneAtATime": "Po 1 epizodą"
+	"shows.page.packOneAtATime": "Po 1 epizodą",
+	"shows.page.seasonFolders": "Sezonų aplankai",
+	"shows.page.seasonFoldersFollow": "Pagal pavadinimų nustatymą",
+	"shows.page.seasonFoldersOn": "Aplankas kiekvienam sezonui",
+	"shows.page.seasonFoldersOff": "Epizodai tiesiai serialo aplanke",
+	"shows.page.seasonFoldersRename": "Dabar niekas nejuda. Failai perkeliami, kai juos pervardijate."
 }

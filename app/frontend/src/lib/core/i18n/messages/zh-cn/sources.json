@@ -87,6 +87,7 @@
 	"sources.uses.feed": "最新列表",
 	"sources.uses.hand": "手动搜索",
 	"sources.uses.none": "未使用",
+	"sources.uses.onlyIfEmpty": "仅当其他来源找不到时",
 	"sources.bridge.removeTitle": "移除 {name}？",
 	"sources.bridge.find": "在我的网络中查找 {name}",
 	"sources.bridge.noneFound": "你的网络中没有 {name} 响应。",
@@ -102,5 +103,19 @@
 	"sources.bridge.brings.stays": "你的索引器仍在 {name} 中设置。",
 	"sources.bridge.brings.had": "已有 {n} 个索引器",
 	"sources.bridge.brings.hadFrom": "通过 {apps} 导入",
-	"sources.bridge.brings.keyKept": "密钥留空即可使用他们已有的密钥。"
+	"sources.bridge.brings.keyKept": "密钥留空即可使用他们已有的密钥。",
+	"sources.groups.title": "关注的发布组",
+	"sources.groups.subtitle": "你关注的发布组的新发布，即订阅检查读到的内容。",
+	"sources.groups.placeholder": "发布组，例如 FLUX",
+	"sources.groups.follow": "关注",
+	"sources.groups.auto": "自动下载",
+	"sources.groups.none": "你还没有关注任何发布组。",
+	"sources.groups.emptyTitle": "还没有发布",
+	"sources.groups.emptyText": "从下一次订阅检查起，你关注的发布组的发布会显示在这里。订阅检查每 15 分钟运行一次。",
+	"sources.groups.seeders": "做种数：{n}",
+	"sources.groups.inLibrary": "在媒体库中：{name}",
+	"sources.groups.add": "添加",
+	"sources.groups.download": "下载",
+	"sources.groups.sent": "已发送",
+	"sources.groups.sentTo": "已发送到 {name}"
 }

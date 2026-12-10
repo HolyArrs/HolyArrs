@@ -1,0 +1,21 @@
+{
+	"setup.reconnect": "Znova poveži",
+	"setup.testNow": "Preizkusi zdaj",
+	"setup.movies": "Filmi",
+	"setup.tvShows": "TV-serije",
+	"setup.music": "Glasba",
+	"setup.subtitles": "Podnapisi",
+	"setup.fullPath": "Uporabi celotno pot do mape, npr. {path}.",
+	"setup.folderUsed": "Ta mapa je že v uporabi ali je znotraj mape, ki je.",
+	"setup.folderMissing": "Ta mapa ne obstaja. Preveri pot.",
+	"setup.addFolderOrOff": "Dodaj mapo ali pritisni Zaenkrat preskoči.",
+	"setup.notAnswering": "HolyArrs se ne odziva. Poskusi znova čez trenutek.",
+	"setup.addUserPasswordHint": "Dodaj uporabniško ime in geslo.",
+	"setup.folders": "Mape",
+	"setup.downloader": "Prenašalnik",
+	"setup.source": "Vir",
+	"setup.alertsNeedKeyOne": "Opozorila: 1 potrebuje ključ",
+	"setup.alertsNeedKey": "Opozorila, ki potrebujejo ključ: {n}",
+	"setup.folderNoAccess": "HolyArrs ne more odpreti te mape. Preveri njena dovoljenja.",
+	"setup.folderCantUse": "HolyArrs ne more uporabiti te mape. Preveri pot."
+}

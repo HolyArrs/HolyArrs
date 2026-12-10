@@ -101,6 +101,12 @@
 	"shows.versions.cancel": "انصراف",
 	"shows.versions.save": "ذخیره",
 	"shows.versions.addButton": "افزودن نسخه",
+	"shows.versions.newSeasons": "فصل‌های تازه در پوشه‌ای دیگر",
+	"shows.versions.newSeasonsIntro": "قسمت‌هایی که دارید سر جایشان می‌مانند. پوشه تازه فقط قسمت‌های جاافتاده و آینده را می‌گیرد.",
+	"shows.versions.newSeasonsLabel": "فصل‌های تازه",
+	"shows.versions.newSeasonsGo": "گرفتن قسمت‌های جاافتاده",
+	"shows.versions.newSeasonsSearching": "در حال جست‌وجوی قسمت‌های جاافتاده {name}",
+	"shows.versions.newSeasonsNoFolder": "اول یک پوشه سریال دیگر که HolyArrs اجازه نوشتن در آن را دارد اضافه کنید (تنظیمات > پوشه‌های کتابخانه).",
 	"shows.sheet.noSubs": "بدون زیرنویس",
 	"shows.sheet.default": "پیش‌فرض",
 	"shows.sheet.noneSet": "{head} · تنظیم نشده",
@@ -227,5 +233,10 @@
 	"shows.page.packAtATime": "{n} قسمت در هر بار",
 	"shows.tools.packNote": "این فصل از بسته‌اش، {n} قسمت در هر بار می‌آید.",
 	"shows.tools.getNext": "گرفتن {n} قسمت بعدی",
-	"shows.page.packOneAtATime": "1 قسمت در هر بار"
+	"shows.page.packOneAtATime": "1 قسمت در هر بار",
+	"shows.page.seasonFolders": "پوشه‌های فصل",
+	"shows.page.seasonFoldersFollow": "پیروی از تنظیم نام‌گذاری",
+	"shows.page.seasonFoldersOn": "یک پوشه برای هر فصل",
+	"shows.page.seasonFoldersOff": "قسمت‌ها مستقیم در پوشه سریال",
+	"shows.page.seasonFoldersRename": "اکنون چیزی جابه‌جا نمی‌شود. فایل‌ها هنگام تغییر نام جابه‌جا می‌شوند."
 }

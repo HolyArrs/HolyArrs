@@ -145,6 +145,20 @@ export function counts(rows: RowBits[], tabs: Tab[]): Counted[] {
 /** Torrents a view answer left out, per Downloader id: its protocol and how many per stage (its outside_rest). */
 export type Rest = Record<string, { protocol?: string; stages?: Partial<Record<Stage, number>> }>;
 
+/** Two left-out sets added together per Downloader: the outside torrents and HolyArrs' own older downloads (own_rest) count on the tabs the same way. */
+export function mergeRest(a: Rest, b: Rest): Rest {
+	const out: Rest = {};
+	for (const part of [a, b]) {
+		for (const [id, e] of Object.entries(part)) {
+			const into = (out[id] ??= { protocol: e.protocol, stages: {} });
+			into.protocol ??= e.protocol;
+			const stages = (into.stages ??= {});
+			for (const [s, n] of Object.entries(e.stages ?? {}) as [Stage, number][]) stages[s] = (stages[s] ?? 0) + n;
+		}
+	}
+	return out;
+}
+
 /** The left-out torrents of every Downloader, per stage; with src only those of that protocol. */
 export function restSum(rest: Rest, src = ''): Partial<Record<Stage, number>> {
 	const out: Partial<Record<Stage, number>> = {};
@@ -315,9 +329,10 @@ const KIND_NOUN: Record<string, string> = {
 };
 
 /** The empty-state card for the list as filtered: a search with no hits, a kind filter with no rows, or the tab (or sub-tab) itself. */
-export function emptyOf(tab: string, sub = '', term = '', kind = '', tabs: Tab[] = TABS, source = ''): Empty {
+export function emptyOf(tab: string, sub = '', term = '', kind = '', tabs: Tab[] = TABS, source = '', filtersHideAll = false): Empty {
 	const q = term.trim();
 	if (q) return { title: t('downloads.empty.noMatches', { q }), text: '', glyph: 'search', action: { label: t('downloads.list.clearSearch'), act: 'clear' } };
+	if (filtersHideAll) return { title: t('mediafiles.releaseSheet.noFilterMatches').replace(/[.。]$/, ''), text: '', glyph: 'filter', action: { label: t('downloads.empty.showAll'), act: 'all' } };
 	if (kind && KIND_NOUN[kind]) {
 		return { title: t('downloads.empty.noKind', { kind: KIND_NOUN[kind] }), text: '', glyph: 'filter', action: { label: t('downloads.empty.showAll'), act: 'all' } };
 	}

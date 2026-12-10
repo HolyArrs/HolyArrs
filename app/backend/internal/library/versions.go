@@ -80,6 +80,16 @@ type VersionInput struct {
 	// as another app named it (a colon or a question mark included), as
 	// adopting a folder does. Only the move from other apps sets it.
 	ExistingFolder bool `json:"-"`
+	// SkipOwned is for a show's new Version in another Library folder
+	// (#1620): each episode a present file of another Version already holds
+	// is switched off for this Version, every other episode is wanted
+	// whatever its season's switch says, and the show is kept up to date.
+	// The new folder then gets only what is missing and what comes later.
+	SkipOwned bool `json:"skip_owned"`
+	// SharedWith is the Version of the same movie whose folder this one
+	// shares (#1790): two cuts in one folder. Both then own only their own
+	// file. Only a leftover made its own Version sets it.
+	SharedWith int64 `json:"-"`
 }
 
 // VersionChange is an edit of one Version.
@@ -224,9 +234,20 @@ func AddVersionTx(ctx context.Context, tx *sql.Tx, t mediafiles.Title, in Versio
 			return v, ErrVersionFolder
 		}
 	}
+	share := false
+	if in.SharedWith != 0 {
+		with, err := versionOf(ctx, tx, t.ID, in.SharedWith)
+		if err != nil {
+			return v, err
+		}
+		if t.Kind != "movie" || with.FolderName == "" || with.LibraryFolderID != in.LibraryFolderID {
+			return v, ErrVersionFolder
+		}
+		folder, share = with.FolderName, true
+	}
 	// A flat Library folder keeps every copy as a file directly in it: no
 	// folder of its own, told apart by file name.
-	if flat && in.FolderName == "" {
+	if flat && in.FolderName == "" && !share {
 		folder = ""
 	}
 	// Every Version gets a separate folder within a Library folder.
@@ -238,8 +259,16 @@ func AddVersionTx(ctx context.Context, tx *sql.Tx, t mediafiles.Title, in Versio
 		// A removed title's Versions no longer hold their folders, as an undone
 		// import leaves them, so the folder can be used again.
 	} else if err := tx.QueryRow(`SELECT count(*) FROM versions WHERE library_folder_id = ? AND lower(folder_name) = lower(?)
-		AND title_id IN (SELECT id FROM titles WHERE state != 'removed')`, in.LibraryFolderID, folder).Scan(&clash); err != nil {
+		AND title_id IN (SELECT id FROM titles WHERE state != 'removed') AND (? = 0 OR title_id != ?)`, in.LibraryFolderID, folder, share, t.ID).Scan(&clash); err != nil {
 		return v, err
+	}
+	if share && clash == 0 {
+		// Every Version of this movie in the folder now owns only its file,
+		// so a rescan or a rename never takes the other cut for its own.
+		if _, err := tx.ExecContext(ctx, `UPDATE versions SET shared_folder = 1 WHERE title_id = ? AND library_folder_id = ? AND lower(folder_name) = lower(?)`,
+			t.ID, in.LibraryFolderID, folder); err != nil {
+			return v, err
+		}
 	}
 	if clash > 0 {
 		return v, ErrVersionFolder
@@ -256,7 +285,7 @@ func AddVersionTx(ctx context.Context, tx *sql.Tx, t mediafiles.Title, in Versio
 		keep = false // look-only: never searched
 	}
 	v = mediafiles.Version{TitleID: t.ID, Label: label, PickRulesID: in.PickRulesID, LibraryFolderID: in.LibraryFolderID,
-		FolderName: folder, KeepUpToDate: keep, Edition: edition, AudioLanguages: audio, FourK: fourK, AskLine: in.AskLine, NewEpisodes: later}
+		FolderName: folder, KeepUpToDate: keep, Edition: edition, AudioLanguages: audio, FourK: fourK, AskLine: in.AskLine, NewEpisodes: later, SharedFolder: share}
 	if _, err := database.Insert(tx, "versions", &v, by); err != nil {
 		return v, err
 	}
@@ -287,7 +316,22 @@ func AddVersionTx(ctx context.Context, tx *sql.Tx, t mediafiles.Title, in Versio
 			}
 		}
 		sl := &mediafiles.Slot{ItemID: it.ID, VersionID: v.ID, State: state, LastReason: &reason}
+		if in.SkipOwned && t.Kind == "show" && it.Kind == "episode" {
+			var owned int
+			if err := tx.QueryRow(`SELECT count(*) FROM slots s JOIN files f ON f.id = s.file_id
+				WHERE s.item_id = ? AND s.version_id != ? AND f.state = 'present'`, it.ID, v.ID).Scan(&owned); err != nil {
+				return v, err
+			}
+			want := owned == 0
+			sl.KeepUpToDate = &want
+		}
 		if _, err := database.Insert(tx, "slots", sl, by); err != nil {
+			return v, err
+		}
+	}
+	if in.SkipOwned && t.Kind == "show" && keep {
+		// A show that is not kept up to date is never searched, whatever its Versions want.
+		if _, err := tx.Exec("UPDATE titles SET keep_up_to_date = 1 WHERE id = ?", t.ID); err != nil {
 			return v, err
 		}
 	}
@@ -421,7 +465,8 @@ func RemoveVersion(ctx context.Context, s *database.Store, titleID, versionID in
 // RemoveVersionByHand is RemoveVersion for a person who asked: files that
 // are really gone from a readable Library folder no longer hold the Version.
 // A main Version with such a file may go when the title has another; the
-// oldest one holding a file, else the oldest, becomes main.
+// oldest one holding a file, else the oldest, becomes main. A main Version
+// that never held a file may go when another one holds a file present.
 func RemoveVersionByHand(ctx context.Context, s *database.Store, titleID, versionID int64, by domain.Actor) error {
 	return removeVersion(ctx, s, titleID, versionID, true, by)
 }
@@ -441,11 +486,17 @@ func removeVersion(ctx context.Context, s *database.Store, titleID, versionID in
 			}
 		}
 		if v.IsMain {
-			var others int
-			if err := tx.QueryRow("SELECT count(*) FROM versions WHERE title_id = ? AND id != ?", titleID, v.ID).Scan(&others); err != nil {
+			var others, filled, own int
+			if err := tx.QueryRow(`SELECT count(*), coalesce(sum(EXISTS (SELECT 1 FROM files f WHERE f.version_id = v.id AND f.state = 'present')), 0)
+				FROM versions v WHERE v.title_id = ? AND v.id != ?`, titleID, v.ID).Scan(&others, &filled); err != nil {
 				return err
 			}
-			if len(gone) == 0 || others == 0 {
+			if err := tx.QueryRow("SELECT count(*) FROM files WHERE version_id = ?", v.ID).Scan(&own); err != nil {
+				return err
+			}
+			// A main that never held a file gives way to one that holds a file.
+			empty := byHand && own == 0 && filled > 0
+			if !empty && (len(gone) == 0 || others == 0) {
 				return ErrMainVersion
 			}
 		}

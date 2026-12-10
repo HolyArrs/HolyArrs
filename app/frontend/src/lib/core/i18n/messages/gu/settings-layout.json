@@ -1,0 +1,15 @@
+{
+	"settings.layout.settings": "સેટિંગ્સ",
+	"settings.layout.home": "હોમ",
+	"settings.layout.sections": "સેટિંગ્સ વિભાગો",
+	"settings.layout.needsAttention": "ધ્યાન જરૂરી",
+	"settings.layout.needsAttentionLower": "ધ્યાન જરૂરી",
+	"settings.layout.blocked": "તમે આ બદલી શકતા નથી",
+	"settings.layout.backToSettings": "સેટિંગ્સ પર પાછા",
+	"settings.layout.setPasswordFirst": "પહેલાં પાસવર્ડ સેટ કરો",
+	"settings.layout.setPasswordDesc": "કી, પાસવર્ડ, લોકો અને બેકઅપ માટે HolyArrs પાસવર્ડ જરૂરી છે. તમારી પાસે હજી એક નથી.",
+	"settings.layout.setPasswordLabel": "પાસવર્ડ સેટ કરો",
+	"settings.layout.signInAgainTitle": "પહેલાં ફરી સાઇન ઇન કરો",
+	"settings.layout.confirmPasswordLabel": "તમારો પાસવર્ડ પુષ્ટિ કરો",
+	"settings.layout.confirmPasswordDesc": "કી, પાસવર્ડ, લોકો અને બેકઅપ માટે તમારો પાસવર્ડ જરૂરી છે. 10 મિનિટ માટે માન્ય."
+}

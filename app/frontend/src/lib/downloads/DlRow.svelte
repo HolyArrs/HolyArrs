@@ -9,6 +9,7 @@
 	import type { MenuItem } from '#lib/ui/Menu.svelte';
 	import { quality, ratioText, swarmNum, type ColId } from './columns.ts';
 	import { rowItems } from './rowmenu.ts';
+	import { trackerLine } from './groups.ts';
 	import { tip } from './tip.ts';
 	import { clientMark, swarmTotal } from './panel-words.ts';
 	import { size as bytes, categoryWords, protocolOf, KIND_WORD } from './size.ts';
@@ -69,7 +70,7 @@
 		<span class="pcell" class:ph class:named={cols.srcName} data-col="proto">{#if p}{@const cm = clientMark(r.downloader_kind)}{@const pw = p === 'torrent' ? 'Torrent' : 'Usenet'}{@const logo = CLIENT_ICONS.has(r.downloader_kind ?? '')}<span class="pm" class:logo class:cmk={!logo && !!cm.mark} data-tone={logo ? undefined : cm.tone || undefined} data-testid="dl-protocol" data-protocol={p} data-kind={r.downloader_kind} use:tip={`${dlName(r)} · ${pw}`} role="img" aria-label="{dlName(r)} · {pw}">{#if logo}<img class="cico" src={to(`/clients/${r.downloader_kind}.svg`)} alt="" width="24" height="24" decoding="async" />{:else if cm.mark}{cm.mark}{:else}<Icon name={p === 'torrent' ? 'torrent' : 'usenet'} size={14} />{/if}</span>{#if cols.srcName}<span class="pnm" title={dlName(r)}>{dlKind(r) || dlName(r)}</span>{/if}{/if}</span>
 	{:else if id === 'title'}
 		<span class="nm" class:ph data-col="title">
-			<span class="tt" title={rowName(r)}><span class="tn" dir="auto">{rowName(r)}</span><span class="tphone" dir="auto">{phoneTitle(r)}</span>{#if r.version && r.version !== 'Main'}<span class="ver">{r.version}</span>{/if}</span>
+			<span class="tt" title={rowName(r)}><span class="tn" dir="auto">{rowName(r)}</span><span class="tphone" dir="auto">{phoneTitle(r)}</span>{#if r.version && r.version !== 'Main'}<span class="ver">{r.version}</span>{/if}{#if r.members}<span class="ver" title={t('downloads.group.tip', { n: r.members.length })} data-testid="dl-group">×{r.members.length}</span>{/if}</span>
 			<!-- A season pack taken a few episodes at a time says which ones, ahead of the Release name. -->
 			<span class="rel" title={r.name}>{#if r.pack}<span class="pkc" data-testid="dl-pack">{packLine(r)}</span>{/if}<bdi>{sub2(r)}</bdi></span>
 			{#if r.pack || subLine(r)}<span class="ep" data-testid="dl-epline">{r.pack ? packLine(r) : subLine(r)}</span>{/if}
@@ -116,7 +117,7 @@
 			<span class="sw1" class:ph data-col="swarm" title={t('downloads.row.ratio', { tip: tipText, ratio: r.ratio != null ? r.ratio.toFixed(2) : '–' })}><span class="n"><i class="dot s" aria-hidden="true"></i>{swarmNum(r.seeds)}</span><span class="n"><i class="dot p" aria-hidden="true"></i>{swarmNum(r.peers)}</span>{#if r.ratio != null}<b class="rp" class:good={r.ratio >= 1}>{ratioText(r.ratio)}</b>{/if}</span>
 		{/if}
 	{:else if id === 'tracker'}
-		<span class="txt" class:ph data-col="tracker" title={r.tracker ?? ''}>{r.tracker || dash}</span>
+		<span class="txt" class:ph data-col="tracker" title={r.members ? r.members.map((m) => m.tracker).filter(Boolean).join(', ') : (r.tracker ?? '')}>{trackerLine(r) || dash}</span>
 	{:else if id === 'requested'}
 		<!-- A person, HolyArrs itself (a title it grabbed on its own), or Outside (added in the client). -->
 		{@const person = !r.outside && r.requested_by ? shownPerson(r.requested_by) : ''}

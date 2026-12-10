@@ -86,5 +86,9 @@
 	"settings.mediaServers.plexAddress": "Endereço a usar",
 	"settings.mediaServers.plexRelay": "relay, lento",
 	"settings.mediaServers.plexNotLinked": "Associa a tua conta Plex em Definições > Início de sessão para escolheres entre os teus servidores.",
-	"settings.mediaServers.plexUsesSignIn": "Usa o teu início de sessão do Plex, por isso não é preciso token."
+	"settings.mediaServers.plexUsesSignIn": "Usa o teu início de sessão do Plex, por isso não é preciso token.",
+	"settings.mediaServers.pluginLabel": "Plugin",
+	"settings.mediaServers.pluginPick": "Escolha um plugin",
+	"settings.mediaServers.pluginHint": "O plugin fala sozinho com o seu servidor, por isso não há endereço nem chave para escrever aqui.",
+	"settings.mediaServers.pluginNone": "Nenhum dos plugins instalados pode ainda funcionar como servidor multimédia. Adicione um na página Plugins e permita que funcione como servidor multimédia."
 }

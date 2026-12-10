@@ -40,6 +40,7 @@
 	"frame.feeds.updateLabel": "Ажурирање",
 	"frame.shell.closeSidebar": "Затвори бочну траку",
 	"frame.tabs.main": "Главно",
+	"frame.tabs.quick": "Брзе везе",
 	"frame.tabs.attention": ", ставке захтевају пажњу",
 	"frame.sidebar.label": "Бочна трака",
 	"frame.sidebar.home": "HolyArrs почетна",
@@ -103,5 +104,6 @@
 	"frame.feeds.clearNow": "Очисти сада",
 	"frame.feeds.cleared": "Очишћено из Преузимача",
 	"frame.feeds.clearStill": "Још није очишћено",
-	"frame.error.pageGone": "Ова страница не постоји. Веза је можда стара или погрешно унета."
+	"frame.error.pageGone": "Ова страница не постоји. Веза је можда стара или погрешно унета.",
+	"frame.layout.pluginPages": "Странице додатака"
 }

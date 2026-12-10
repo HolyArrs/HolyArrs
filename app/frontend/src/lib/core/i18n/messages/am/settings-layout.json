@@ -1,0 +1,15 @@
+{
+	"settings.layout.settings": "ቅንብሮች",
+	"settings.layout.home": "መነሻ",
+	"settings.layout.sections": "የቅንብሮች ክፍሎች",
+	"settings.layout.needsAttention": "ትኩረት ይፈልጋል",
+	"settings.layout.needsAttentionLower": "ትኩረት ይፈልጋል",
+	"settings.layout.blocked": "ይህንን መቀየር አትችልም",
+	"settings.layout.backToSettings": "ወደ ቅንብሮች ተመለስ",
+	"settings.layout.setPasswordFirst": "መጀመሪያ የይለፍ ቃል አዘጋጅ",
+	"settings.layout.setPasswordDesc": "ቁልፎች፣ የይለፍ ቃሎች፣ ሰዎች እና ምትኬዎች የHolyArrs የይለፍ ቃል ይፈልጋሉ። እስካሁን የለህም።",
+	"settings.layout.setPasswordLabel": "የይለፍ ቃል አዘጋጅ",
+	"settings.layout.signInAgainTitle": "መጀመሪያ እንደገና ግባ",
+	"settings.layout.confirmPasswordLabel": "የይለፍ ቃልህን አረጋግጥ",
+	"settings.layout.confirmPasswordDesc": "ቁልፎች፣ የይለፍ ቃሎች፣ ሰዎች እና ምትኬዎች የይለፍ ቃልህን ይፈልጋሉ። ለ10 ደቂቃ ያገለግላል።"
+}

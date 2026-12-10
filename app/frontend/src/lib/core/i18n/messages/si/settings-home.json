@@ -1,0 +1,10 @@
+{
+	"settings.home.advanced": "උසස්",
+	"settings.home.page": "{group} · පිටුව",
+	"settings.home.title": "සැකසුම්",
+	"settings.home.search": "සැකසුම් සොයන්න",
+	"settings.home.matching": "ගැළපෙන සැකසුම්",
+	"settings.home.noMatch": "ගැළපෙන සැකසුම් නැත",
+	"settings.home.noMatchText": "ෆෝල්ඩරය, යතුර හෝ මුරපදය වැනි වෙනත් වචනයක් උත්සාහ කරන්න.",
+	"settings.home.clear": "සෙවීම හිස් කරන්න"
+}

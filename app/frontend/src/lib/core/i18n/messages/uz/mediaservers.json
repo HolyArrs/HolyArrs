@@ -1,0 +1,10 @@
+{
+	"mediaservers.openIn": "{name} da ochish",
+	"mediaservers.owned.title": "Kutubxonalarni mavjud deb hisoblash",
+	"mediaservers.owned.hint": "Bu yerda yoqilgan kutubxonadagi har bir film va serial Kashf etish, nom sahifalari, qidiruv va So'rovlarda mavjud hisoblanadi va qayta so'ralmaydi. HolyArrs ga fayllar kerak emas, shuning uchun bu debrid, .strm va masofaviy kutubxonalarga mos.",
+	"mediaservers.owned.none": "Bu serverda film yoki serial kutubxonalari yo'q.",
+	"mediaservers.owned.notRead": "Hali o'qilmagan",
+	"mediaservers.owned.saved": "Saqlandi",
+	"mediaservers.owned.savedReading": "Saqlandi. Kutubxonalar hozir o'qilmoqda",
+	"mediaservers.owned.saveFailed": "Mavjud kutubxonalarni saqlab bo'lmadi"
+}

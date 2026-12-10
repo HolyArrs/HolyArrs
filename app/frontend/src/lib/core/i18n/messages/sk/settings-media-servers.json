@@ -86,5 +86,9 @@
 	"settings.mediaServers.plexAddress": "Adresa na použitie",
 	"settings.mediaServers.plexRelay": "relay, pomalé",
 	"settings.mediaServers.plexNotLinked": "Prepojte účet Plex v Nastavenia > Prihlásenie a vyberte zo svojich serverov.",
-	"settings.mediaServers.plexUsesSignIn": "Používa vaše prihlásenie do Plexu, takže token netreba."
+	"settings.mediaServers.plexUsesSignIn": "Používa vaše prihlásenie do Plexu, takže token netreba.",
+	"settings.mediaServers.pluginLabel": "Doplnok",
+	"settings.mediaServers.pluginPick": "Vyberte doplnok",
+	"settings.mediaServers.pluginHint": "Doplnok sa so svojím serverom dohovorí sám, takže sem netreba písať adresu ani kľúč.",
+	"settings.mediaServers.pluginNone": "Žiadny z nainštalovaných doplnkov zatiaľ nevie fungovať ako mediálny server. Pridajte ho na stránke Doplnky a povoľte mu fungovať ako mediálny server."
 }

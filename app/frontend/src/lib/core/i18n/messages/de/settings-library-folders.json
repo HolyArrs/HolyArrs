@@ -72,6 +72,7 @@
 	"settings.libraryFolders.newAudioHint": "Sprachcodes, z. B. it. Neue Filme und Serien hier bekommen sie für ihre Hauptkopie. Leer nimmt jedes Audio.",
 	"settings.libraryFolders.lookOnly": "Nur ansehen: Dateien hier nie ändern",
 	"settings.libraryFolders.lookOnlyHint": "HolyArrs zeigt, was in diesem Ordner liegt, damit du weißt, dass du es hast, lädt aber nie hinein, benennt nichts um, verschiebt und löscht nichts. Für Dateien, die eine andere App verwaltet, etwa .strm-Links.",
+	"settings.libraryFolders.lookOnlyOneFile": "Soll nur eine einzelne Datei nicht ersetzt werden, nutze stattdessen {label} auf der Titelseite.",
 	"settings.libraryFolders.lookOnlyState": "Nur ansehen",
 	"settings.libraryFolders.flat": "Filme liegen als Dateien direkt in diesem Ordner",
 	"settings.libraryFolders.flatHint": "Einschalten, wenn deine Filme hier als Dateien ohne eigenen Ordner liegen. Neue Filme werden hier dann auch als Dateien gespeichert. Beim Ändern wird nie eine Datei verschoben.",

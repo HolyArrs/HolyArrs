@@ -140,5 +140,10 @@
 	"settings.users.showFolder": "Dosar seriale",
 	"settings.users.musicFolder": "Dosar muzică",
 	"settings.users.sameAsSettings": "Implicit",
-	"settings.users.foldersHint": "Unde se salvează cererile aprobate ale acestei persoane. Nu vede niciodată asta. Implicit folosește Regulile pentru cereri."
+	"settings.users.foldersHint": "Unde se salvează cererile aprobate ale acestei persoane. Nu vede niciodată asta. Implicit folosește Regulile pentru cereri.",
+	"settings.users.libraryAccess": "Acces la bibliotecă",
+	"settings.users.libraryAccessHint": "Dezactivat, această persoană nu îl vede niciodată.",
+	"settings.users.accessMovies": "Filme",
+	"settings.users.accessShows": "Seriale",
+	"settings.users.accessMusic": "Muzică"
 }

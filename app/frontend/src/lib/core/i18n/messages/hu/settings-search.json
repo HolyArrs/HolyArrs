@@ -23,6 +23,8 @@
 	"settings.search.refuseEarlyHint": "Valószínű hamisítványok. A Release kiválasztása ezeket is megmutatja, figyelmeztetéssel.",
 	"settings.search.refuseTiny": "Hamisítványok elvetése méret és fájltípus alapján",
 	"settings.search.refuseTinyHint": "Túl kicsi release-ek, üres fájlok, megszakadt videók, valamint HD nevű .wmv vagy .asf fájlok",
+	"settings.search.wrongAudio": "Rossz hangú letöltések elutasítása",
+	"settings.search.wrongAudioHint": "Ha hiányzik a Változat által kért nyelv, a kiadás elutasításra kerül, és új keresés indul. A nyelv nélküli sávok ellenőrzésre várnak.",
 	"settings.search.grace": "Ennyi órával lehet korai egy release",
 	"settings.search.graceHint": "Időzónák miatt. Alapértelmezés: 24.",
 	"settings.search.floors": "Fájlméretek ellenőrzése importáláskor",

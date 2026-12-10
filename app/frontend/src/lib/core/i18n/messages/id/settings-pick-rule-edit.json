@@ -113,5 +113,9 @@
 	"settings.pickRuleEdit.device.fire_tv": "Fire TV",
 	"settings.pickRuleEdit.device.roku": "Roku",
 	"settings.pickRuleEdit.device.chromecast": "Chromecast",
-	"settings.pickRuleEdit.device.web_browser": "Browser web"
+	"settings.pickRuleEdit.device.web_browser": "Browser web",
+	"settings.pickRuleEdit.spanishVersions": "Versi Spanyol",
+	"settings.pickRuleEdit.spanishVersionsHint": "Pilih sulih suara Spanyol yang diinginkan: Kastilia dari Spanyol atau Latino dari Amerika Latin. Salinan tanpa versi di namanya tidak pernah menggantikan versi pilihan. Tidak dipilih: apa saja.",
+	"settings.pickRuleEdit.spanishCast": "Kastilia (Spanyol)",
+	"settings.pickRuleEdit.spanishLat": "Latino"
 }

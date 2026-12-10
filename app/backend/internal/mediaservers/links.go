@@ -85,6 +85,19 @@ func (l *Linker) WatchLinks(ctx context.Context, titleID int64) ([]WatchLink, er
 	}
 	shown := map[string]bool{}
 	for _, m := range ms {
+		if isPlugin(m) {
+			u, err := l.pluginItemLink(ctx, m, t.Kind, ids)
+			if err != nil {
+				if ctx.Err() != nil {
+					return nil, ctx.Err()
+				}
+				log.Printf("media servers: %s: open link: %v", m.Name, err)
+			} else if u != "" && !shown[u] {
+				shown[u] = true
+				out = append(out, WatchLink{Server: m.Name, Kind: m.Kind, URL: u})
+			}
+			continue
+		}
 		if m.Kind != "plex" {
 			m.WebURL = browserAddress(m)
 		}

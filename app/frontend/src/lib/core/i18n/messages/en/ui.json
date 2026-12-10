@@ -89,7 +89,7 @@
 	"ui.titleReviews.someone": "Someone",
 	"ui.titleReviews.watchingNow": "{count} watching now",
 	"ui.titleReviews.noScoreYet": "No score yet.",
-	"ui.titleReviews.nothingHereYet": "Nothing here yet.",
+	"ui.titleReviews.nothingHereYet": "Nothing here yet",
 	"ui.titleReviews.showIt": "Show it",
 	"ui.titleReviews.more": "More",
 	"ui.titleReviews.fromAuthor": "from {author}",
@@ -187,7 +187,7 @@
 	"ui.titleCards.ownedOn": "On {server}",
 	"ui.titleCards.declined": "Declined",
 	"ui.titleCards.downloadingPercent": "Downloading {percent}%",
-	"ui.titleCards.approvedWaiting": "Approved, waiting for a copy",
+	"ui.titleCards.approvedWaiting": "Approved · looking for a copy",
 	"ui.titleCards.waitingForCopy": "Waiting for a copy",
 	"ui.titleInfo.collection": "Collection",
 	"ui.contentNotes.nudity": "Nudity",
@@ -210,6 +210,7 @@
 	"ui.titleStatus.missing": "Missing",
 	"ui.titleStatus.waiting": "Waiting",
 	"ui.titleStatus.approved": "Approved",
+	"ui.titleStatus.approvedLooking": "Approved · looking for a copy",
 	"ui.titleStatus.declined": "Declined",
 	"ui.titleStatus.failed": "Failed",
 	"ui.titleStatus.comingSoon": "Coming soon",
@@ -234,5 +235,6 @@
 	"ui.ask.turnOff": "Turn off",
 	"ui.ask.markFailed": "Mark failed",
 	"ui.ask.reset": "Reset",
-	"ui.ask.import": "Import"
+	"ui.ask.import": "Import",
+	"ui.chip.excluded": "left out"
 }

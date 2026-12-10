@@ -1,0 +1,16 @@
+{
+	"settings.danger.stopping": "HolyArrs កំពុងបញ្ឈប់។",
+	"settings.danger.couldnt": "មិនអាច {action} បាន",
+	"settings.danger.title": "តំបន់គ្រោះថ្នាក់",
+	"settings.danger.ownerOnly": "សម្រាប់តែម្ចាស់ និងអ្នកគ្រប់គ្រង",
+	"settings.danger.ask": "{label}?",
+	"settings.danger.yes": "បាទ/ចាស {action}",
+	"settings.danger.cancel": "បោះបង់",
+	"settings.danger.expires": "ផុតកំណត់ក្នុង 60 វិ",
+	"settings.danger.wholeApp": "កម្មវិធីទាំងមូល",
+	"settings.danger.intro": "ទាំងនេះបញ្ឈប់ HolyArrs។ គោលការណ៍ restart របស់ Docker ចាប់ផ្ដើមវាម្ដងទៀតក្នុងប៉ុន្មានវិនាទី លើកលែងតែគោលការណ៍គឺ <code>no</code>; ពេលនោះសូមចាប់ផ្ដើម container ដោយខ្លួនឯង។ នីមួយៗសួរជាមុន។",
+	"settings.danger.restart": "ចាប់ផ្ដើម HolyArrs ឡើងវិញ",
+	"settings.danger.safe": "ចាប់ផ្ដើមឡើងវិញក្នុងរបៀបសុវត្ថិភាព",
+	"settings.danger.shutdown": "បិទ",
+	"settings.danger.safeNote": "ចាប់ផ្ដើមម្ដងដោយមានតែការចូល ការកំណត់ និងបណ្ណាល័យ។ ប្រើវាពេលផ្នែកមួយរារាំងការចាប់ផ្ដើម។"
+}

@@ -140,5 +140,10 @@
 	"settings.users.showFolder": "影集資料夾",
 	"settings.users.musicFolder": "音樂資料夾",
 	"settings.users.sameAsSettings": "預設",
-	"settings.users.foldersHint": "此人獲准請求的儲存位置。對方永遠看不到。預設使用請求規則。"
+	"settings.users.foldersHint": "此人獲准請求的儲存位置。對方永遠看不到。預設使用請求規則。",
+	"settings.users.libraryAccess": "媒體庫存取",
+	"settings.users.libraryAccessHint": "關閉後，此人永遠看不到。",
+	"settings.users.accessMovies": "電影",
+	"settings.users.accessShows": "影集",
+	"settings.users.accessMusic": "音樂"
 }

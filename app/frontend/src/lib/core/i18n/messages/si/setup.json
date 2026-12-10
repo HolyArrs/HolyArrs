@@ -1,0 +1,21 @@
+{
+	"setup.reconnect": "නැවත සම්බන්ධ කරන්න",
+	"setup.testNow": "දැන් පරීක්ෂා කරන්න",
+	"setup.movies": "චිත්‍රපට",
+	"setup.tvShows": "TV වැඩසටහන්",
+	"setup.music": "සංගීතය",
+	"setup.subtitles": "උපසිරැසි",
+	"setup.fullPath": "{path} වැනි සම්පූර්ණ ෆෝල්ඩර මාර්ගය භාවිත කරන්න.",
+	"setup.folderUsed": "මෙම ෆෝල්ඩරය දැනටමත් භාවිතයේ ඇත, නැතිනම් භාවිතයේ ඇති එකක් ඇතුළත ඇත.",
+	"setup.folderMissing": "එම ෆෝල්ඩරය නැත. මාර්ගය බලන්න.",
+	"setup.addFolderOrOff": "ෆෝල්ඩරයක් එක් කරන්න, නැතිනම් දැනට මඟ හරින්න ඔබන්න.",
+	"setup.notAnswering": "HolyArrs පිළිතුරු නොදෙයි. මොහොතකින් නැවත උත්සාහ කරන්න.",
+	"setup.addUserPasswordHint": "පරිශීලක නාමය සහ මුරපදය එක් කරන්න.",
+	"setup.folders": "ෆෝල්ඩර",
+	"setup.downloader": "බාගන්නා",
+	"setup.source": "මූලාශ්‍රය",
+	"setup.alertsNeedKeyOne": "දැනුම්දීම්: 1 කට යතුරක් අවශ්‍යයි",
+	"setup.alertsNeedKey": "දැනුම්දීම්: {n} කට යතුරක් අවශ්‍යයි",
+	"setup.folderNoAccess": "HolyArrs ට මෙම ෆෝල්ඩරය විවෘත කළ නොහැක. එහි අවසර බලන්න.",
+	"setup.folderCantUse": "HolyArrs ට මෙම ෆෝල්ඩරය භාවිත කළ නොහැක. මාර්ගය බලන්න."
+}

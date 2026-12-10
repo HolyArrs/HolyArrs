@@ -115,6 +115,9 @@ type NamingSettings struct {
 	// ShowGroupByLetter does the same for show folders: Shows/O/The Office/
 	// sits under O, as the sort title starts with Office.
 	ShowGroupByLetter bool `json:"show_group_by_letter"`
+	// LetterKeepArticles takes the letter of a letter folder from the name
+	// as written (T/The Matrix), not from the sort title (M/The Matrix).
+	LetterKeepArticles bool `json:"letter_keep_articles"`
 	// Colon, Illegal and RenameOnImport above are for movies; shows and
 	// music keep their own, as Sonarr, Radarr and Lidarr each do.
 	// Use For to get the settings one part names files with.
@@ -379,9 +382,18 @@ func MovieFolder(s NamingSettings, f NameFacts) string {
 func MovieGroupFolderFor(s NamingSettings, f NameFacts) string {
 	if s.GroupByLetter {
 		f = inLanguage(s, "movie", f)
-		return titleFirstIn(f.Title, f.lang)
+		return s.letterOf(f)
 	}
 	return GenreFolder(s, f.Genre)
+}
+
+// letterOf is the letter of a letter folder for a title already in the
+// naming language.
+func (s NamingSettings) letterOf(f NameFacts) string {
+	if s.LetterKeepArticles {
+		return letterOf(f.Title)
+	}
+	return titleFirstIn(f.Title, f.lang)
 }
 
 // LetterFolder is the folder a title sits in when grouped by first letter:
@@ -394,7 +406,7 @@ func LetterFolder(title string) string {
 // under the first letter when ShowGroupByLetter is on.
 func ShowFolderIn(s NamingSettings, f NameFacts) string {
 	named := inLanguage(s, "show", f)
-	if l := titleFirstIn(named.Title, named.lang); s.ShowGroupByLetter && l != "" {
+	if l := s.letterOf(named); s.ShowGroupByLetter && l != "" {
 		return l + "/" + ShowFolder(s, f)
 	}
 	return ShowFolder(s, f)
@@ -465,7 +477,7 @@ func values(f NameFacts) map[string]string {
 	}
 	return map[string]string{"title": f.Title, "sort_title": sortTitleIn(f.Title, f.lang), "title_first": titleFirstIn(f.Title, f.lang), "year": year, "quality": quality,
 		"resolution": res, "source": src, "audio": f.Audio, "hdr": f.HDR, "edition": f.Edition, "group": f.Group,
-		"tmdb": f.TMDB, "tvdb": f.TVDB, "imdb": f.IMDB, "release": f.Release, "release_torrent": torrentOr(f),
+		"tmdb": f.TMDB, "tvdb": f.TVDB, "imdb": f.IMDB, "release": siteless(f.Release), "release_torrent": siteless(torrentOr(f)),
 		"title_year": titleYear, "quality_title": qt, "quality_full": strings.TrimSpace(qt + " " + f.Proper),
 		"proper": f.Proper, "video_codec": f.VideoCodec, "audio_channels": f.Channels, "bit_depth": f.BitDepth, "hdr_type": hdrType(f.HDR),
 		"audio_languages": audioLanguages(f.Languages), "three_d": f.ThreeD, "french_version": f.FrenchVersion}
@@ -610,43 +622,6 @@ func allEmpty(text string, vals map[string]string) bool {
 	}
 }
 
-func endsWithBracketedYear(title, year string) bool {
-	if year == "" || title == "" {
-		return false
-	}
-	t := strings.TrimSpace(title)
-	return strings.HasSuffix(t, "("+year+")") || strings.HasSuffix(t, "["+year+"]")
-}
-
-// repeatedTitleYear reports whether a bracketed {year} group (or a wrapped
-// {(year)} / {[year]} token when wrapped is true) directly follows a title
-// token whose rendered value already ends with that same year in brackets.
-func repeatedTitleYear(before, inner string, vals map[string]string, wrapped bool) bool {
-	if !strings.HasPrefix(inner, "{") || !strings.HasSuffix(inner, "}") || strings.Count(inner, "{") != 1 {
-		return false
-	}
-	yt := parseTok(inner[1 : len(inner)-1])
-	if yt.word != "year" {
-		return false
-	}
-	if wrapped && !((yt.pre == "(" && yt.suf == ")") || (yt.pre == "[" && yt.suf == "]")) {
-		return false
-	}
-	trimmed := strings.TrimRight(before, " ._-")
-	if !strings.HasSuffix(trimmed, "}") {
-		return false
-	}
-	open := strings.LastIndexByte(trimmed, '{')
-	if open < 0 {
-		return false
-	}
-	pt := parseTok(trimmed[open+1 : len(trimmed)-1])
-	if pt.word != "title" && pt.word != "sort_title" && pt.word != "title_year" {
-		return false
-	}
-	return endsWithBracketedYear(tokValue(pt, vals), vals["year"])
-}
-
 // opensName reports whether text ends where a name or a bracket starts, so a
 // separator after an empty word there has nothing to join.
 func opensName(text string) bool {
@@ -712,8 +687,12 @@ func sortTitleIn(t, lang string) string {
 func titleFirst(t string) string { return titleFirstIn(t, "") }
 
 // titleFirstIn is titleFirst for a title in lang (see sortTitleIn).
-func titleFirstIn(t, lang string) string {
-	r, _ := utf8.DecodeRuneInString(sortTitleIn(strings.TrimSpace(t), lang))
+func titleFirstIn(t, lang string) string { return letterOf(sortTitleIn(strings.TrimSpace(t), lang)) }
+
+// letterOf is the first letter of t as written: without accents, 0-9 for
+// a digit, # for anything else, "" when t is empty.
+func letterOf(t string) string {
+	r, _ := utf8.DecodeRuneInString(strings.TrimSpace(t))
 	switch {
 	case r == utf8.RuneError:
 		return ""

@@ -89,7 +89,7 @@
 	"ui.titleReviews.someone": "Κάποιος",
 	"ui.titleReviews.watchingNow": "{count} παρακολουθούν τώρα",
 	"ui.titleReviews.noScoreYet": "Καμία βαθμολογία ακόμη.",
-	"ui.titleReviews.nothingHereYet": "Τίποτα εδώ ακόμη.",
+	"ui.titleReviews.nothingHereYet": "Τίποτα εδώ ακόμη",
 	"ui.titleReviews.showIt": "Εμφάνιση",
 	"ui.titleReviews.more": "Περισσότερα",
 	"ui.titleReviews.fromAuthor": "από {author}",
@@ -210,6 +210,7 @@
 	"ui.titleStatus.missing": "Λείπει",
 	"ui.titleStatus.waiting": "Αναμονή",
 	"ui.titleStatus.approved": "Εγκρίθηκε",
+	"ui.titleStatus.approvedLooking": "Εγκρίθηκε · αναζητείται αντίγραφο",
 	"ui.titleStatus.declined": "Απορρίφθηκε",
 	"ui.titleStatus.failed": "Απέτυχε",
 	"ui.titleStatus.comingSoon": "Σύντομα",
@@ -234,5 +235,6 @@
 	"ui.ask.turnOff": "Απενεργοποίηση",
 	"ui.ask.markFailed": "Σήμανση ως αποτυχία",
 	"ui.ask.reset": "Επαναφορά ρυθμίσεων",
-	"ui.ask.import": "Εισαγωγή"
+	"ui.ask.import": "Εισαγωγή",
+	"ui.chip.excluded": "εξαιρείται"
 }

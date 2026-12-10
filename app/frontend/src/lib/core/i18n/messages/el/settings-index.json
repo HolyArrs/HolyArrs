@@ -223,6 +223,8 @@
 	"settings.index.downloaders.remove-defaults.what-removing-a-download-does-by-default.words": "αφαίρεση διαγραφή αρχείων απόρριψη νέα αναζήτηση",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.label": "Δοκιμή του επόμενου Προγράμματος λήψης",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.words": "εναλλακτικό πρόγραμμα λήψης",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.label": "Λήψη από μόνο του",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.words": "διακοπή αυτόματη λήψη χειροκίνητα",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.label": "Δευτερόλεπτα μεταξύ αποστολών σε ένα Πρόγραμμα λήψης",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.words": "καθυστέρηση δευτερόλεπτα αποστολή",
 	"settings.index.pick-rules.pick-rules-card.quality.label": "Ποιότητα",

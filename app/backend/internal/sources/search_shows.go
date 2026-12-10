@@ -46,8 +46,9 @@ type epSlot struct {
 	ref mediafiles.EpisodeRef
 	it  mediafiles.Item
 	// sl is nil when the episode has no Slot in this Version.
-	sl  *mediafiles.Slot
-	cur *mediafiles.Current
+	sl      *mediafiles.Slot
+	cur     *mediafiles.Current
+	hasFile bool
 	// kept means the show is kept up to date and the Slot is wanted (mediafiles.SlotKept).
 	kept bool
 	// soon means aired, or airing within a day, when season packs may be taken.
@@ -108,15 +109,14 @@ func EpisodeLabel(it mediafiles.Item) string {
 	return fmt.Sprintf("S%02dE%02d", s, e)
 }
 
-// currentOf describes the file a Slot of Title ti holds for the
-// better-than-what-we-have step, or nil when it holds none.
-func currentOf(ctx context.Context, db *sql.DB, ti mediafiles.Title, sl mediafiles.Slot, pr mediafiles.PickRules) *mediafiles.Current {
+// currentOfFile describes the file a Slot of Title ti holds and whether that file is present.
+func currentOfFile(ctx context.Context, db *sql.DB, ti mediafiles.Title, sl mediafiles.Slot, pr mediafiles.PickRules) (*mediafiles.Current, bool) {
 	if sl.FileID == nil {
-		return nil
+		return nil, false
 	}
 	var f mediafiles.File
 	if err := mediafiles.LoadFile(ctx, db, *sl.FileID, &f); err != nil || f.State != "present" {
-		return nil
+		return nil, false
 	}
 	name := strings.TrimSuffix(path.Base(f.RelativePath), path.Ext(f.RelativePath))
 	if f.ReleaseName != nil && *f.ReleaseName != "" {
@@ -126,17 +126,17 @@ func currentOf(ctx context.Context, db *sql.DB, ti mediafiles.Title, sl mediafil
 	_ = database.Get(ctx, db, "versions", sl.VersionID, &ver)
 	audio := mediafiles.FileLanguages(f.MediaInfo, ver.AudioLanguages)
 	if cur := mediafiles.CurrentOfOwnedFile(f, name, audio, ti, pr.Body); cur.Step != "" {
-		return &cur
+		return &cur, true
 	}
 	if mediafiles.IsMusicRules(pr.Body) {
 		if word := trackFormat(ctx, db, f); word != "" {
 			if cur := mediafiles.CurrentOf(name+" ["+word+"]", f.Size, f.AddedAt, pr.Body); cur.Step != "" {
 				cur.Protocol, _ = f.MediaInfo["protocol"].(string)
-				return &cur
+				return &cur, true
 			}
 		}
 	}
-	return nil
+	return nil, true
 }
 
 // trackFormat is the format word of a track file: its extension, or for a file
@@ -209,7 +209,7 @@ func (s *Searcher) loadShow(ctx context.Context, ti mediafiles.Title, ver mediaf
 			e.kept = ti.KeepUpToDate && (it.PartID == nil || partLive[*it.PartID]) && mediafiles.SlotKept(*e.sl, itemKept, ver.KeepUpToDate)
 		}
 		if e.sl != nil {
-			e.cur = currentOf(ctx, db, ti, *e.sl, set.pr)
+			e.cur, e.hasFile = currentOfFile(ctx, db, ti, *e.sl, set.pr)
 		}
 		set.eps = append(set.eps, e)
 	}
@@ -253,7 +253,7 @@ func (s *Searcher) loadShow(ctx context.Context, ti mediafiles.Title, ver mediaf
 }
 
 func (set showSet) ref() mediafiles.TitleRef {
-	r := mediafiles.TitleRef{ID: set.ti.ID, Name: set.ti.Name, Aliases: set.ti.Aliases, Kind: "show", SeasonNames: set.seasonNames}
+	r := mediafiles.TitleRef{ID: set.ti.ID, Name: set.ti.SearchName(), Aliases: set.ti.SearchAliases(), Kind: "show", SeasonNames: set.seasonNames}
 	if set.ti.Year != nil {
 		r.Year = *set.ti.Year
 	}
@@ -356,7 +356,7 @@ func (s *Searcher) judgeShow(ctx context.Context, set showSet, all []found, hand
 	for i, f := range all {
 		p := parseItem(f.item, releasename.Hints{Size: f.item.Size, Show: true, MultiLanguages: f.src.MultiLanguages, NoLanguage: f.src.NoLanguageLanguages}, tref)
 		rels[i] = mediafiles.ReleaseFacts{Name: f.item.Title, Parse: p, Size: f.item.Size, Protocol: f.item.Protocol, Seeders: f.item.Seeders, ClaimedSeeders: f.item.ClaimedSeeders,
-			PublishedAt: f.item.Published, InfoHash: f.item.InfoHash, SourcePriority: f.src.Priority, Dangerous: bad.has(listingHash(f.item.InfoHash, f.item.Link), f.item.Title)}
+			PublishedAt: f.item.Published, InfoHash: f.item.InfoHash, SourcePriority: f.src.Priority, Freeleech: f.item.Freeleech, Dangerous: bad.has(listingHash(f.item.InfoHash, f.item.Link), f.item.Title)}
 		m := mediafiles.MatchRelease(p, []mediafiles.TitleRef{tref})
 		byID := m.Title == nil && (f.byID || set.sameID(f.item))
 		if byID {
@@ -388,7 +388,7 @@ func (s *Searcher) judgeShow(ctx context.Context, set showSet, all []found, hand
 		m, byID := ms[i], byIDs[i]
 		pv.prepare(i, &rels[i])
 		set.upgrades = pv.upgradesOf(i)
-		ss := mediafiles.SlotSet{Match: m, MinSeeders: f.src.MinSeeders, HandSearch: hand, Listing: set.listing, SkipGate: skipGate, Out: true,
+		ss := mediafiles.SlotSet{Match: m, MinSeeders: f.src.MinSeeders, FreeleechOnly: f.src.Limits.FreeleechOnly, HandSearch: hand, Listing: set.listing, SkipGate: skipGate, Out: true,
 			Checks: checks}
 		if byID {
 			// Kept with the Release, so it stays matched when it is judged again while it waits.

@@ -632,6 +632,8 @@
 	.slim .slim-view { margin-right: auto; }
 	/* One line, never squeezed: each control keeps its size; on narrower screens the extras step out (Cards or List first, then the kinds). */
 	@media (min-width: 1024px) { .slim > :global(*) { flex: none; } .slim .range { overflow: visible; } }
+	/* Long words (Malayalam, German) made the bar wider than the window: the type tabs give way and scroll, the rest keeps its size. */
+	@media (min-width: 1024px) { .slim { min-width: 0; } .slim > .slim-seg { flex: 0 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; } }
 	@media (max-width: 1320px) { .slim .slim-view { display: none; } .slim .slim-seg { margin-right: auto; } }
 	/* Up to 1140px the type picker leaves the bar (it stays in the header) so the search icon fits. */
 	@media (min-width: 1024px) and (max-width: 1140px) { .slim .slim-seg { display: none; } .slim :global(.range-nav) { margin-right: auto; } }
@@ -660,6 +662,8 @@
 	/* While the bar shows, the small month and picked days sit below it. */
 	.cal-body.barred .side { top: calc(var(--topbar) + 76px); }
 	:global(html:has(.slim-wrap.on)) { scroll-padding-top: calc(var(--topbar) + 68px); }
+	/* Tabbing back up to the week arrows clears the sticky week bar above them. */
+	.range-nav :global(button) { scroll-margin-top: 76px; }
 	.view-in { animation: view-in var(--dur-slow) var(--ease-out) both; }
 	@keyframes view-in { from { opacity: 0; transform: translateY(8px); } }
 	.endless { height: 1px; }

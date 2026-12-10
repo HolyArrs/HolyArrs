@@ -101,6 +101,12 @@
 	"shows.versions.cancel": "Odustani",
 	"shows.versions.save": "Spremi",
 	"shows.versions.addButton": "Dodaj verziju",
+	"shows.versions.newSeasons": "Nove sezone u drugu mapu",
+	"shows.versions.newSeasonsIntro": "Epizode koje već imate ostaju gdje jesu. Nova mapa dobiva samo epizode koje nedostaju i one koje tek dolaze.",
+	"shows.versions.newSeasonsLabel": "Nove sezone",
+	"shows.versions.newSeasonsGo": "Preuzmi epizode koje nedostaju",
+	"shows.versions.newSeasonsSearching": "Traže se epizode koje nedostaju za {name}",
+	"shows.versions.newSeasonsNoFolder": "Prvo dodajte drugu mapu serija u koju HolyArrs smije pisati (Postavke > Mape knjižnice).",
 	"shows.sheet.noSubs": "Nema titlova",
 	"shows.sheet.default": "Zadano",
 	"shows.sheet.noneSet": "{head} · nijedan nije postavljen",
@@ -227,5 +233,10 @@
 	"shows.page.packAtATime": "{n} epizoda odjednom",
 	"shows.tools.packNote": "Ova sezona dolazi iz svog paketa, {n} epizoda odjednom.",
 	"shows.tools.getNext": "Uzmi sljedećih {n} epizoda",
-	"shows.page.packOneAtATime": "1 epizoda odjednom"
+	"shows.page.packOneAtATime": "1 epizoda odjednom",
+	"shows.page.seasonFolders": "Mape sezona",
+	"shows.page.seasonFoldersFollow": "Prati postavku imenovanja",
+	"shows.page.seasonFoldersOn": "Mapa za svaku sezonu",
+	"shows.page.seasonFoldersOff": "Epizode izravno u mapi serije",
+	"shows.page.seasonFoldersRename": "Sada se ništa ne premješta. Datoteke se premještaju kad ih preimenujete."
 }

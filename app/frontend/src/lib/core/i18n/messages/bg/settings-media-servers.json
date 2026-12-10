@@ -86,5 +86,9 @@
 	"settings.mediaServers.plexAddress": "Адрес за използване",
 	"settings.mediaServers.plexRelay": "препредаване, бавно",
 	"settings.mediaServers.plexNotLinked": "Свържете своя Plex акаунт в Настройки > Вход, за да избирате от сървърите си.",
-	"settings.mediaServers.plexUsesSignIn": "Използва вашия вход в Plex, затова не е нужен токен."
+	"settings.mediaServers.plexUsesSignIn": "Използва вашия вход в Plex, затова не е нужен токен.",
+	"settings.mediaServers.pluginLabel": "Добавка",
+	"settings.mediaServers.pluginPick": "Изберете добавка",
+	"settings.mediaServers.pluginHint": "Добавката сама се свързва със своя сървър, затова тук няма адрес или ключ за въвеждане.",
+	"settings.mediaServers.pluginNone": "Още нито една инсталирана добавка не може да работи като медиен сървър. Добавете такава от страницата „Добавки“ и ѝ позволете да работи като медиен сървър."
 }

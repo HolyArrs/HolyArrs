@@ -101,6 +101,12 @@
 	"shows.versions.cancel": "Annullér",
 	"shows.versions.save": "Gem",
 	"shows.versions.addButton": "Tilføj Version",
+	"shows.versions.newSeasons": "Nye sæsoner i en anden mappe",
+	"shows.versions.newSeasonsIntro": "Afsnit du allerede har, bliver hvor de er. Den nye mappe får kun de manglende afsnit og dem, der kommer.",
+	"shows.versions.newSeasonsLabel": "Nye sæsoner",
+	"shows.versions.newSeasonsGo": "Hent manglende afsnit",
+	"shows.versions.newSeasonsSearching": "Leder efter de manglende afsnit af {name}",
+	"shows.versions.newSeasonsNoFolder": "Tilføj først en anden seriemappe, som HolyArrs må skrive i (Indstillinger > Biblioteksmapper).",
 	"shows.sheet.noSubs": "Ingen undertekster",
 	"shows.sheet.default": "Standard",
 	"shows.sheet.noneSet": "{head} · ingen valgt",
@@ -227,5 +233,10 @@
 	"shows.page.packAtATime": "{n} episoder ad gangen",
 	"shows.tools.packNote": "Denne sæson hentes fra sin pakke {n} episoder ad gangen.",
 	"shows.tools.getNext": "Hent de næste {n} episoder",
-	"shows.page.packOneAtATime": "1 episode ad gangen"
+	"shows.page.packOneAtATime": "1 episode ad gangen",
+	"shows.page.seasonFolders": "Sæsonmapper",
+	"shows.page.seasonFoldersFollow": "Følg navngivningsindstillingen",
+	"shows.page.seasonFoldersOn": "En mappe til hver sæson",
+	"shows.page.seasonFoldersOff": "Afsnit direkte i seriens mappe",
+	"shows.page.seasonFoldersRename": "Intet flyttes nu. Filerne flyttes, når du omdøber dem."
 }

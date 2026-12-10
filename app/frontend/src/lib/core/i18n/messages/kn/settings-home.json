@@ -1,0 +1,10 @@
+{
+	"settings.home.advanced": "ಸುಧಾರಿತ",
+	"settings.home.page": "{group} · ಪುಟ",
+	"settings.home.title": "ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
+	"settings.home.search": "ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಹುಡುಕಿ",
+	"settings.home.matching": "ಹೊಂದುವ ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
+	"settings.home.noMatch": "ಹೊಂದುವ ಸೆಟ್ಟಿಂಗ್‌ಗಳಿಲ್ಲ",
+	"settings.home.noMatchText": "ಫೋಲ್ಡರ್, ಕೀ ಅಥವಾ ಪಾಸ್‌ವರ್ಡ್‌ನಂತಹ ಬೇರೆ ಪದ ಪ್ರಯತ್ನಿಸಿ.",
+	"settings.home.clear": "ಹುಡುಕಾಟ ತೆರವುಗೊಳಿಸಿ"
+}

@@ -1,0 +1,16 @@
+{
+	"settings.danger.stopping": "HolyArrs ჩერდება.",
+	"settings.danger.couldnt": "ვერ მოხერხდა: {action}",
+	"settings.danger.title": "საშიში ზონა",
+	"settings.danger.ownerOnly": "მხოლოდ მფლობელი და ადმინები",
+	"settings.danger.ask": "{label}?",
+	"settings.danger.yes": "დიახ, {action}",
+	"settings.danger.cancel": "გაუქმება",
+	"settings.danger.expires": "ვადა იწურება 60 წამში",
+	"settings.danger.wholeApp": "მთელი აპი",
+	"settings.danger.intro": "ესენი აჩერებენ HolyArrs-ს. Docker-ის გადატვირთვის წესი მას რამდენიმე წამში ხელახლა გაუშვებს, თუ წესი <code>no</code> არ არის; მაშინ კონტეინერი თავად გაუშვით. თითოეული ჯერ გეკითხებათ.",
+	"settings.danger.restart": "HolyArrs-ის გადატვირთვა",
+	"settings.danger.safe": "გადატვირთვა უსაფრთხო რეჟიმში",
+	"settings.danger.shutdown": "გამორთვა",
+	"settings.danger.safeNote": "ერთხელ ეშვება მხოლოდ შესვლით, პარამეტრებით და ბიბლიოთეკით. გამოიყენეთ, როცა რომელიმე ნაწილი გაშვებას უშლის."
+}

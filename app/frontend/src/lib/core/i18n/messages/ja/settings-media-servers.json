@@ -86,5 +86,9 @@
 "settings.mediaServers.plexAddress": "使用するアドレス",
 "settings.mediaServers.plexRelay": "リレー（低速）",
 "settings.mediaServers.plexNotLinked": "設定 > サインイン で Plex アカウントを連携すると、自分のサーバーから選べます。",
-"settings.mediaServers.plexUsesSignIn": "Plex のサインインを使うため、トークンは不要です。"
+"settings.mediaServers.plexUsesSignIn": "Plex のサインインを使うため、トークンは不要です。",
+	"settings.mediaServers.pluginLabel": "プラグイン",
+	"settings.mediaServers.pluginPick": "プラグインを選択",
+	"settings.mediaServers.pluginHint": "プラグインが自分でサーバーとやり取りするので、ここで住所やキーを入力する必要はありません。",
+	"settings.mediaServers.pluginNone": "メディアサーバーとして動けるプラグインはまだインストールされていません。プラグインのページで追加し、メディアサーバーとして動くことを許可してください。"
 }

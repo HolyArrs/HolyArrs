@@ -191,6 +191,8 @@ func (b *builder) people(s *Snapshot) {
 	recognized["availability_delay"] = s.Kind == Radarr
 	// The "unmonitor deleted" switch is a file rule (fileRules).
 	recognized["unkeep_deleted"] = s.Kind == Radarr || s.Kind == Sonarr
+	// Propers and repacks policy is applied to imported Pick rules (importedRules).
+	recognized["download_propers_and_repacks"] = s.Kind == Radarr || s.Kind == Sonarr
 	keys := make([]string, 0, len(s.Settings))
 	for k := range s.Settings {
 		keys = append(keys, k)

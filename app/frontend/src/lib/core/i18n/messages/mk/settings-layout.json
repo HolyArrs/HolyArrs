@@ -1,0 +1,15 @@
+{
+	"settings.layout.settings": "Поставки",
+	"settings.layout.home": "Почетна",
+	"settings.layout.sections": "Делови на поставките",
+	"settings.layout.needsAttention": "Бара внимание",
+	"settings.layout.needsAttentionLower": "бара внимание",
+	"settings.layout.blocked": "Не можете да го промените ова",
+	"settings.layout.backToSettings": "Назад кон Поставки",
+	"settings.layout.setPasswordFirst": "Прво поставете лозинка",
+	"settings.layout.setPasswordDesc": "Клучевите, лозинките, луѓето и резервните копии бараат HolyArrs лозинка. Сè уште немате.",
+	"settings.layout.setPasswordLabel": "Постави лозинка",
+	"settings.layout.signInAgainTitle": "Прво најавете се повторно",
+	"settings.layout.confirmPasswordLabel": "Потврдете ја лозинката",
+	"settings.layout.confirmPasswordDesc": "Клучевите, лозинките, луѓето и резервните копии бараат ваша лозинка. Важи 10 минути."
+}

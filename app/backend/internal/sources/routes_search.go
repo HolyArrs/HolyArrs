@@ -40,6 +40,7 @@ type ReleaseView struct {
 	SourceName string `json:"source_name"`
 	InfoURL    string `json:"info_url,omitempty"` // the release's page on its Source
 	Files      int    `json:"files,omitempty"`    // torrents: how many files its Source says it holds
+	Freeleech  bool   `json:"freeleech,omitempty"`
 	SlotID     *int64 `json:"slot_id,omitempty"`
 	Version    string `json:"version,omitempty"`
 	TitleID    *int64 `json:"title_id,omitempty"`
@@ -72,7 +73,7 @@ func releaseView(x domain.Release) ReleaseView {
 	v := ReleaseView{ID: x.ID, Name: x.Name, Size: x.Size, Seeders: x.Seeders, Peers: x.Peers, Protocol: x.Protocol, State: x.State, FoundBy: x.FoundBy,
 		JobID: x.JobID, SourceID: x.SourceID, Published: x.PublishedAt, HoldUntil: x.HoldUntil, Verdict: x.Verdict, CreatedAt: x.CreatedAt,
 		Reasons: []Reason{}, NeedsForce: x.State == "refused" || x.State == "turned_down" || RefusedByRules(x),
-		InfoURL: storedInfoURL(x.Parsed), Files: storedFileCount(x.Parsed)}
+		InfoURL: storedInfoURL(x.Parsed), Files: storedFileCount(x.Parsed), Freeleech: x.Parsed[freeleechKey] == true}
 	if len(x.MatchedSlotIDs) > 0 {
 		id := x.MatchedSlotIDs[0]
 		v.SlotID = &id
@@ -89,7 +90,7 @@ func releaseView(x domain.Release) ReleaseView {
 			v.SlotID = &id
 		}
 	}
-	v.Read = readOf(x.Parsed)
+	v.Read = ReadOf(x.Parsed)
 	v.Outcome, _ = x.Verdict["outcome"].(string)
 	v.Passed, _ = x.Verdict["passed"].(bool)
 	v.GoodEnough, _ = x.Verdict["good_enough"].(bool)
@@ -246,13 +247,14 @@ func SearchError(w http.ResponseWriter, err error) {
 
 // bulkSearch queues one search_missing Job for the whole Missing list or
 // the whole Better copy list; {"kind": "movie", "show" or "artist"} keeps it
-// to that kind.
+// to that kind, and "library_folder_id" to the Versions in one Library folder.
 func (h *Handlers) bulkSearch(which string) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		var in struct {
-			Kind string `json:"kind"`
+			Kind   string `json:"kind"`
+			Folder int64  `json:"library_folder_id"`
 		}
-		if r.ContentLength != 0 && !webserver.Decode(w, r, &in, `send nothing for everything, or {"kind": "movie", "show" or "artist"}`) {
+		if !webserver.DecodeOptional(w, r, &in, `send nothing for everything, or {"kind": "movie", "show" or "artist", "library_folder_id": <id>}`) {
 			return
 		}
 		params, key := map[string]any{"which": which}, "search_missing:"+which
@@ -263,6 +265,13 @@ func (h *Handlers) bulkSearch(which string) http.HandlerFunc {
 		default:
 			webserver.Fail(w, http.StatusBadRequest, `kind must be "movie", "show" or "artist"`)
 			return
+		}
+		if in.Folder < 0 {
+			webserver.Fail(w, http.StatusBadRequest, `library_folder_id must be a Library folder id`)
+			return
+		}
+		if in.Folder > 0 {
+			params["library_folder_id"], key = in.Folder, key+":folder:"+strconv.FormatInt(in.Folder, 10)
 		}
 		id, _, err := h.Queue.Enqueue(r.Context(), jobs.KindSearchMissing, nil, params, key, actorOf(r))
 		if err != nil {

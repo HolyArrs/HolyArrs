@@ -8,14 +8,17 @@
 	import SaveBar from '#lib/ui/SaveBar.svelte';
 	import SegmentedControl from '#lib/ui/SegmentedControl.svelte';
 	import Sessions from './Sessions.svelte';
+	import AppTokens from './AppTokens.svelte';
 	import PluginLinks from './PluginLinks.svelte';
+	import TraktCard from './TraktCard.svelte';
+	import SimklCard from './SimklCard.svelte';
 	import LanguagePicker from './LanguagePicker.svelte';
 	import LanguageRetry from './LanguageRetry.svelte';
 	import AccountSecurity from './AccountSecurity.svelte';
 	import { strong } from './strong-error.ts';
 	import { profile, loadProfile, saveDisplayName, saveOpensOn } from './profile.svelte.ts';
 	import { displayNameError, roleWord, shownName } from './profile.ts';
-	import { showWatchlistCard, watchlistStateWord, type PlexWatchlist } from './watchlist.ts';
+	import { showFavouritesCard, showWatchlistCard, watchlistStateWord, type PlexWatchlist } from './watchlist.ts';
 	import { detailPath } from '../metadata/index.ts';
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
@@ -29,6 +32,10 @@
 	import { to } from '../core/paths.ts';
 	import { autoplayPref, previewPref, setAutoplayPref, setPreviewPref, type AutoplayPref, type PreviewPref } from '../core/trailer/trailer.ts';
 	import { minimalLook } from '../core/look.svelte.ts';
+	import { views } from '#lib/core/views.svelte.ts';
+	// Where a movie or show opens: from the Library (Library tab unless chosen otherwise) and from every other page (Overview unless chosen otherwise).
+	const titleOpening = $derived(views.get('library.title.open') === 'overview' ? 'overview' : 'library');
+	const otherOpening = $derived(views.get('title.open') === 'library' ? 'library' : 'overview');
 
 	// Display name: edited inline; Save is on once it differs.
 	let nameDraft = $state('');
@@ -70,7 +77,7 @@
 
 	// Where Alerts reach this person (email, Discord).
 	let emailReady = $state(true);
-	let targets = $state<{ email: string; discord_id: string; new_episodes?: boolean }>({ email: '', discord_id: '', new_episodes: true });
+	let targets = $state<{ email: string; discord_id: string; pushover_key?: string; new_episodes?: boolean }>({ email: '', discord_id: '', pushover_key: '', new_episodes: true });
 	// Follow: everything I follow. Library titles, movies and shows not in it yet (by TMDB id, named here), and albums. `unfollow` is the address that stops one.
 	type Followed = { title_id: number; kind: string; name: string; year?: number; tmdb_id?: string; mbid?: string; artist?: string; unfollow: string };
 	let follows = $state<Followed[]>([]);
@@ -130,6 +137,18 @@
 			watchBusy = false;
 		}
 	}
+	async function setFavourite(on: boolean) {
+		watchBusy = true;
+		try {
+			watch = await api.put<PlexWatchlist>('/my/plex-watchlist', { favourite: on });
+			toasts.push(t('accounts.account.settingsSaved'), 'ok');
+		} catch (err) {
+			toasts.push(t('accounts.account.saveFailed'), 'fail', { body: message(err) });
+			watch = await api.get<PlexWatchlist>('/my/plex-watchlist').catch(() => watch);
+		} finally {
+			watchBusy = false;
+		}
+	}
 	async function checkWatch() {
 		watchBusy = true;
 		try {
@@ -149,7 +168,7 @@
 	onMount(() => {
 		void loadProfile();
 		api
-			.get<{ email: string; discord_id: string; new_episodes?: boolean }>('/my/alerts')
+			.get<{ email: string; discord_id: string; pushover_key?: string; new_episodes?: boolean }>('/my/alerts')
 			.then((r) => {
 				targets = r;
 				savedTargets = JSON.stringify(r);
@@ -402,6 +421,14 @@
 		<div class="ctl"><SegmentedControl size="sm" label={t('accounts.account.opensOn')} options={[{ value: 'home', label: t('frame.nav.home') }, { value: 'explore', label: t('frame.nav.explore') }, { value: 'popular', label: t('frame.nav.newPopular') }, { value: 'library', label: t('frame.nav.library') }] as { value: OpensOn; label: string }[]} bind:value={opensOn} onchange={(v) => void pickOpensOn(v)} /></div>
 	</div>
 	<div class="srow">
+		<div class="txt"><span class="label">{t('accounts.account.titleOpening')}</span><span class="hint" title={t('accounts.account.titleOpeningHint')}>{t('accounts.account.titleOpeningHint')}</span></div>
+		<div class="ctl"><SegmentedControl size="sm" label={t('accounts.account.titleOpening')} options={[{ value: 'overview', label: t('discover.titleOwned.overview') }, { value: 'library', label: t('frame.nav.library') }]} value={titleOpening} onchange={(v) => views.set('library.title.open', v)} /></div>
+	</div>
+	<div class="srow">
+		<div class="txt"><span class="label">{t('accounts.account.titleOpeningOther')}</span><span class="hint" title={t('accounts.account.titleOpeningOtherHint')}>{t('accounts.account.titleOpeningOtherHint')}</span></div>
+		<div class="ctl"><SegmentedControl size="sm" label={t('accounts.account.titleOpeningOther')} options={[{ value: 'overview', label: t('discover.titleOwned.overview') }, { value: 'library', label: t('frame.nav.library') }]} value={otherOpening} onchange={(v) => views.set('title.open', v)} /></div>
+	</div>
+	<div class="srow">
 		<div class="txt"><span class="label">{t('accounts.account.trailers')}</span>{#if minimalLook()}<span class="hint">{t('accounts.account.trailersMinimal')}</span>{:else}<span class="hint" title={t('accounts.account.trailersHint')}>{t('accounts.account.trailersHint')}</span>{/if}</div>
 		<div class="ctl"><SegmentedControl size="sm" label={t('accounts.account.playTrailers')} options={[{ value: 'auto', label: t('accounts.account.auto') }, { value: 'always', label: t('accounts.account.always') }, { value: 'never', label: t('accounts.account.never') }] as { value: AutoplayPref; label: string }[]} value={pref} onchange={(v) => { pref = v; setAutoplayPref(v); location.reload(); }} /></div>
 	</div>
@@ -425,6 +452,10 @@
 		<div class="srow">
 			<div class="txt"><label for="tg-discord">{t('accounts.account.discord')}</label><span class="hint" title={t('accounts.account.discordTip')}>{t('accounts.account.discordHint')}</span></div>
 			<div class="ctl"><input id="tg-discord" class="input mono" inputmode="numeric" bind:value={targets.discord_id} autocomplete="off" placeholder={t('accounts.account.discordPlaceholder')} /></div>
+		</div>
+		<div class="srow">
+			<div class="txt"><label for="tg-pushover">{t('accounts.account.pushover')}</label><span class="hint">{t('accounts.account.pushoverHint')}</span></div>
+			<div class="ctl"><input id="tg-pushover" class="input mono" bind:value={targets.pushover_key} autocomplete="off" spellcheck="false" maxlength="50" /></div>
 		</div>
 		<div class="srow">
 			<div class="txt"><span class="label">{t('accounts.account.newEpisodes')}</span><span class="hint">{t('accounts.account.newEpisodesHint')}</span></div>
@@ -514,7 +545,24 @@
 	</SettingsCard>
 {/if}
 
-{#snippet devicesBody()}<Sessions path="/auth/sessions" first={5} />{/snippet}
+{#if showFavouritesCard(watch) && watch}
+	<SettingsCard id="favourites-me" title={t('accounts.account.favourites', { server: watch.favourite_server ?? '' })} icon="requests">
+		<div class="srow">
+			<div class="txt"><span class="label">{t('accounts.account.favouriteAdd')}</span><span class="hint">{t('accounts.account.favouriteAddHint')}</span></div>
+			<div class="ctl">
+				<label class="switch">
+					<input type="checkbox" checked={!!watch.favourite} disabled={watchBusy} onchange={(e) => setFavourite(e.currentTarget.checked)} data-testid="favourite-add" />
+					<span class="sw" aria-hidden="true"></span><span class="sr-only">{t('accounts.account.favouriteAdd')}</span>
+				</label>
+			</div>
+		</div>
+	</SettingsCard>
+{/if}
+
+<TraktCard />
+<SimklCard />
+
+{#snippet devicesBody()}<Sessions path="/auth/sessions" first={5} /><AppTokens path="/auth/app-tokens" />{/snippet}
 <SettingsCard id="sessions-me" title={t('accounts.account.devices')} description={t('accounts.account.devicesDesc')} icon="tv" children={plain ? undefined : devicesBody} advanced={plain ? devicesBody : undefined} />
 
 {#snippet pluginsBody()}<PluginLinks />{/snippet}

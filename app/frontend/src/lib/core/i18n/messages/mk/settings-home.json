@@ -1,0 +1,10 @@
+{
+	"settings.home.advanced": "Напредно",
+	"settings.home.page": "{group} · страница",
+	"settings.home.title": "Поставки",
+	"settings.home.search": "Пребарај поставки",
+	"settings.home.matching": "Соодветни поставки",
+	"settings.home.noMatch": "Нема соодветни поставки",
+	"settings.home.noMatchText": "Пробајте друг збор, како папка, клуч или лозинка.",
+	"settings.home.clear": "Исчисти го пребарувањето"
+}

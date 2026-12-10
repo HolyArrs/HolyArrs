@@ -140,5 +140,10 @@
 	"settings.users.showFolder": "Thư mục chương trình",
 	"settings.users.musicFolder": "Thư mục nhạc",
 	"settings.users.sameAsSettings": "Mặc định",
-	"settings.users.foldersHint": "Nơi lưu các yêu cầu đã duyệt của người này. Họ không bao giờ thấy mục này. Mặc định dùng Quy tắc yêu cầu."
+	"settings.users.foldersHint": "Nơi lưu các yêu cầu đã duyệt của người này. Họ không bao giờ thấy mục này. Mặc định dùng Quy tắc yêu cầu.",
+	"settings.users.libraryAccess": "Quyền xem thư viện",
+	"settings.users.libraryAccessHint": "Khi tắt, người này không bao giờ thấy mục đó.",
+	"settings.users.accessMovies": "Phim",
+	"settings.users.accessShows": "Chương trình TV",
+	"settings.users.accessMusic": "Âm nhạc"
 }

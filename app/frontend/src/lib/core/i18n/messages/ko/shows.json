@@ -101,6 +101,12 @@
 	"shows.versions.cancel": "취소",
 	"shows.versions.save": "저장",
 	"shows.versions.addButton": "버전 추가",
+	"shows.versions.newSeasons": "새 시즌을 다른 폴더로",
+	"shows.versions.newSeasonsIntro": "이미 있는 에피소드는 그대로 둡니다. 새 폴더에는 빠진 에피소드와 앞으로 나올 에피소드만 들어갑니다.",
+	"shows.versions.newSeasonsLabel": "새 시즌",
+	"shows.versions.newSeasonsGo": "빠진 에피소드 받기",
+	"shows.versions.newSeasonsSearching": "{name}의 빠진 에피소드를 찾는 중",
+	"shows.versions.newSeasonsNoFolder": "먼저 HolyArrs가 쓸 수 있는 다른 프로그램 폴더를 추가하세요(설정 > 라이브러리 폴더).",
 	"shows.sheet.noSubs": "자막 없음",
 	"shows.sheet.default": "기본",
 	"shows.sheet.noneSet": "{head} · 설정 안 됨",
@@ -227,5 +233,10 @@
 	"shows.page.packAtATime": "한 번에 {n}개씩",
 	"shows.tools.packNote": "이 시즌은 팩에서 에피소드를 한 번에 {n}개씩 받습니다.",
 	"shows.tools.getNext": "다음 에피소드 {n}개 받기",
-	"shows.page.packOneAtATime": "한 번에 1개씩"
+	"shows.page.packOneAtATime": "한 번에 1개씩",
+	"shows.page.seasonFolders": "시즌 폴더",
+	"shows.page.seasonFoldersFollow": "이름 설정 따르기",
+	"shows.page.seasonFoldersOn": "시즌마다 폴더 만들기",
+	"shows.page.seasonFoldersOff": "에피소드를 프로그램 폴더에 바로 두기",
+	"shows.page.seasonFoldersRename": "지금은 아무것도 옮기지 않습니다. 파일 이름을 바꿀 때 옮겨집니다."
 }

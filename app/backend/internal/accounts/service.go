@@ -78,7 +78,7 @@ const SetupCodeFile = "setup-code.txt"
 const maxChecks = 4
 
 // userCols are the users columns fill reads, prefixed with u.
-const userCols = "u.id, u.name, u.role, u.perms, u.totp_secret_id IS NOT NULL, u.max_rating, u.rating_country"
+const userCols = "u.id, u.name, u.role, u.perms, u.totp_secret_id IS NOT NULL, u.max_rating, u.rating_country, u.hidden_parts"
 
 // Auth guards every route.
 type Auth struct {

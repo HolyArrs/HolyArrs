@@ -223,6 +223,8 @@
 	"settings.index.downloaders.remove-defaults.what-removing-a-download-does-by-default.words": "हटाएं मिटाएं फ़ाइलें ठुकराई दोबारा खोजें",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.label": "अगला डाउनलोडर आज़माएं",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.words": "फ़ॉलबैक डाउनलोडर",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.label": "अपने आप डाउनलोड करें",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.words": "रोकें स्वचालित डाउनलोड मैन्युअल",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.label": "एक डाउनलोडर को भेजने के बीच सेकंड",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.words": "देरी सेकंड भेजना",
 	"settings.index.pick-rules.pick-rules-card.quality.label": "क्वालिटी",

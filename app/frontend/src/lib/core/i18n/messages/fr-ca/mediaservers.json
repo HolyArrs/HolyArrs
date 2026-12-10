@@ -1,0 +1,10 @@
+{
+	"mediaservers.openIn": "Ouvrir dans {name}",
+	"mediaservers.owned.title": "Compter les bibliothèques comme possédées",
+	"mediaservers.owned.hint": "Chaque film et série d'une bibliothèque activée ici compte comme possédé dans Explorer, les pages de titres, la recherche et les Demandes, et n'est plus demandé. HolyArrs n'a pas besoin des fichiers, ce qui convient aux bibliothèques debrid, .strm et distantes.",
+	"mediaservers.owned.none": "Ce serveur n'a aucune bibliothèque de films ou de télé.",
+	"mediaservers.owned.notRead": "Pas encore lu",
+	"mediaservers.owned.saved": "Enregistré",
+	"mediaservers.owned.savedReading": "Enregistré. Lecture des bibliothèques en cours",
+	"mediaservers.owned.saveFailed": "Impossible d'enregistrer les bibliothèques possédées"
+}

@@ -89,10 +89,12 @@
 	"arrapi.aiApprove.askShow": "Požiadať o seriál {name}",
 	"arrapi.aiApprove.pluginTool": "Použiť nástroj doplnku {tool}",
 	"arrapi.aiApprove.via": "Od {client}",
+	"arrapi.aiApprove.folder": "Priečinok Knižnice: {name}",
 	"arrapi.aiApprove.anApp": "aplikácia AI",
 	"arrapi.aiApprove.waits": "Čaká ešte {min} min",
 	"arrapi.aiApprove.approve": "Schváliť",
 	"arrapi.aiApprove.deny": "Zamietnuť",
 	"arrapi.aiApprove.approved": "Schválené. Povedzte aplikácii AI, nech pokračuje.",
-	"arrapi.aiApprove.denied": "Zamietnuté. Aplikácia AI to nemôže urobiť."
+	"arrapi.aiApprove.denied": "Zamietnuté. Aplikácia AI to nemôže urobiť.",
+	"arrapi.ai.linkGone": "Tento odkaz vypršal alebo je neúplný."
 }

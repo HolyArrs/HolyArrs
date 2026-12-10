@@ -1,0 +1,15 @@
+{
+	"settings.layout.settings": "ترتیبات",
+	"settings.layout.home": "کور",
+	"settings.layout.sections": "د ترتیباتو برخې",
+	"settings.layout.needsAttention": "پاملرنې ته اړتیا لري",
+	"settings.layout.needsAttentionLower": "پاملرنې ته اړتیا لري",
+	"settings.layout.blocked": "تاسو دا نشئ بدلولی",
+	"settings.layout.backToSettings": "بېرته ترتیباتو ته",
+	"settings.layout.setPasswordFirst": "لومړی پاسورډ وټاکئ",
+	"settings.layout.setPasswordDesc": "کیلي، پاسورډونه، خلک او بیک اپونه د HolyArrs پاسورډ ته اړتیا لري. تاسو لا یو نه لرئ.",
+	"settings.layout.setPasswordLabel": "پاسورډ وټاکئ",
+	"settings.layout.signInAgainTitle": "لومړی بیا ننوځئ",
+	"settings.layout.confirmPasswordLabel": "خپل پاسورډ تایید کړئ",
+	"settings.layout.confirmPasswordDesc": "کیلي، پاسورډونه، خلک او بیک اپونه ستاسو پاسورډ ته اړتیا لري. تر ۱۰ دقیقو اعتبار لري."
+}

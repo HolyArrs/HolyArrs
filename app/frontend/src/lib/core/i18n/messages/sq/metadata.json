@@ -1,0 +1,8 @@
+{
+	"metadata.details.tvShow": "Serial",
+	"metadata.details.movie": "Film",
+	"metadata.health.downTitle": "Metadata jashtë linje",
+	"metadata.health.down": "Kërkimi dhe imazhet e reja ndalen derisa të kthehet. Biblioteka jote funksionon ende.",
+	"metadata.health.back": "Metadata u kthye në linjë",
+	"metadata.health.fakeIp": "Ruteri ose VPN-ja jote po e dërgon HolyArrs te një adresë e rreme (198.18.x.x). Kjo vjen zakonisht nga Clash ose Surge. Shto {host} në listën e tij direkte. Nëse s'ndihmon, cakto HOLYARRS_ALLOW_FAKEIP=1 dhe rinis HolyArrs."
+}

@@ -19,9 +19,9 @@ const MAIN = 'HolyArrs/HolyArrs';
 const pr = (over = {}) => ({ isPR: true, title: 'Shows: fix a thing', headRef: 'fix/1-thing', isDraft: false, assignees: ['CoderLuii'], labels: ['📺 Shows', '🧪 Testing'], milestone: null, comments: [], reviews: [], ...over });
 const at = (h) => `2026-12-0${h}T00:00:00Z`;
 
-test('test_pr_shows_on_both_projects', () => {
-  assert.deepEqual(place(pr()), { dashboard: 'Planned', roadmap: 'New', fieldOnly: false });
-  assert.deepEqual(place(pr({ milestone: { title: 'Later', state: 'OPEN' } })), { dashboard: 'Planned', roadmap: 'New', fieldOnly: false });
+test('test_pr_on_roadmap_only_in_a_release', () => {
+  assert.deepEqual(place(pr()), { dashboard: 'Planned', roadmap: null, fieldOnly: false });
+  assert.deepEqual(place(pr({ milestone: { title: 'Later', state: 'OPEN' } })), { dashboard: 'Planned', roadmap: null, fieldOnly: false });
   assert.deepEqual(place(pr({ milestone: rel })), { dashboard: 'Scheduled', roadmap: 'Scheduled', fieldOnly: false });
 });
 
@@ -157,7 +157,7 @@ test('test_sync_writes_both_projects', async () => {
   const gh = fake();
   const r = await syncProjects(gh, { log: () => {} });
   // Dashboard: the PR and the issue; the closed issue still in Reply keeps its card, Status Reply. Roadmap: only the open issue.
-  assert.deepEqual(r, { Dashboard: { added: 2, moved: 1, archived: 0 }, Roadmap: { added: 2, moved: 0, archived: 1 } });
+  assert.deepEqual(r, { Dashboard: { added: 2, moved: 1, archived: 0 }, Roadmap: { added: 1, moved: 0, archived: 1 } });
   assert.ok(gh.writes.some((w) => w[0] === 'updateProjectV2ItemFieldValue' && w[2] === '1-Reply'));
   assert.ok(gh.writes.some((w) => w[0] === 'updateProjectV2ItemFieldValue' && /Bugs/.test(w[2])));
   assert.ok(gh.writes.some((w) => w[0] === 'updateProjectV2ItemFieldValue' && w[2] === '1-New'));

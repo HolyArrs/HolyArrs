@@ -1,0 +1,8 @@
+{
+	"metadata.details.tvShow": "Sioe deledu",
+	"metadata.details.movie": "Ffilm",
+	"metadata.health.downTitle": "Metadata all-lein",
+	"metadata.health.down": "Mae chwilio a gwaith celf newydd yn oedi nes ei fod yn ôl. Mae eich Llyfrgell yn dal i weithio.",
+	"metadata.health.back": "Metadata yn ôl ar-lein",
+	"metadata.health.fakeIp": "Mae eich llwybrydd neu VPN yn anfon HolyArrs i gyfeiriad ffug (198.18.x.x). Mae hyn fel arfer yn dod o Clash neu Surge. Ychwanegwch {host} at ei restr uniongyrchol. Os nad yw hynny'n helpu, gosodwch HOLYARRS_ALLOW_FAKEIP=1 ac ailgychwyn HolyArrs."
+}

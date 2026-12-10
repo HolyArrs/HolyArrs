@@ -27,6 +27,7 @@ func (m *Manager) SyncOnce(ctx context.Context) (int, error) {
 	m.retryClears(ctx)
 	m.relinkOrphans(ctx)
 	m.releaseStuckDecisions(ctx)
+	m.adoptOutside(ctx)
 	db := m.Store.Read()
 	dls, err := database.Select[domain.Download](ctx, db, "downloads", "state IN ("+activeStates+") ORDER BY id")
 	if err != nil {
@@ -245,6 +246,7 @@ func (m *Manager) Run(ctx context.Context) {
 			m.tidy(ctx)
 			m.settleAttempts(ctx)
 			m.settleLostChoices(ctx)
+			m.resendAfterRecovery(ctx)
 			m.retryWaitingImports(ctx)
 			checked = time.Now()
 		}

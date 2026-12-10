@@ -7,9 +7,10 @@
 	import { tip } from './tip.ts';
 	import { actionName } from './action-name.ts';
 	import { KIND_TABS } from './size.ts';
+	import { NO_LABELS, type LabelKind, type LabelPick } from './manage.ts';
 
 	// Download toolbar: actions on the left, Library and Sources filters on the right. On phones one compact bar replaces it.
-	type Act = { key: string; icon: IconName; label: string; hint: string; disabled: boolean; run?: () => void; href?: string; more?: { label: string; onselect: () => void }[] };
+	type Act = { key: string; icon: IconName; label: string; hint: string; disabled: boolean; busy?: boolean; run?: () => void; href?: string; more?: { label: string; onselect: () => void }[] };
 	let {
 		kindOn = $bindable(''),
 		srcOn = $bindable(''),
@@ -17,6 +18,9 @@
 		trackAll = 0,
 		trackHosts = [],
 		trackProblems = 0,
+		labelOn = $bindable({ ...NO_LABELS }),
+		labelOpts = { who: [], category: [], tag: [] },
+		filteredCount,
 		kindCount,
 		srcCount,
 		actions,
@@ -36,6 +40,11 @@
 		trackAll?: number;
 		trackHosts?: { key: string; label: string; count: number }[];
 		trackProblems?: number;
+		labelOn?: LabelPick;
+		/** The people, categories and tags that can be picked. */
+		labelOpts?: Record<LabelKind, { key: string; label: string; count: number }[]>;
+		/** Rows left after every filter, for the Filters panel's Show button. */
+		filteredCount?: number;
 		kindCount: (k: string) => number;
 		srcCount: (k: string) => number;
 		actions: Act[];
@@ -74,21 +83,33 @@
 
 	// Phones use one compact bar. Start, Pause and Remove act on a picked row, so they live in its details.
 	let fOpen = $state(false);
-	// The Filters sheet closes once the screen grows past 640px.
+	// Wider screens keep Library and Network in the bar, so their Filters panel holds only the rest.
+	let phone = $state(false);
 	$effect(() => {
 		const mq = matchMedia('(max-width: 640px)');
-		const off = () => {
-			if (!mq.matches) fOpen = false;
+		const set = () => {
+			if (phone !== mq.matches) fOpen = false;
+			phone = mq.matches;
 		};
-		mq.addEventListener('change', off);
-		return () => mq.removeEventListener('change', off);
+		phone = mq.matches;
+		mq.addEventListener('change', set);
+		return () => mq.removeEventListener('change', set);
 	});
-	const fCount = $derived((kindOn ? 1 : 0) + (srcOn ? 1 : 0) + (trackOn ? 1 : 0));
+	const groups = $derived(
+		([
+			{ id: 'who', title: t('downloads.col.requested') },
+			{ id: 'category', title: t('downloads.col.category') },
+			{ id: 'tag', title: t('downloads.bar.tags') }
+		] as { id: LabelKind; title: string }[]).filter((g) => labelOpts[g.id].length)
+	);
+	const lCount = $derived(groups.filter((g) => labelOpts[g.id].some((o) => o.key === labelOn[g.id])).length);
+	const fCount = $derived((kindOn ? 1 : 0) + (srcOn ? 1 : 0) + (trackOn ? 1 : 0) + lCount);
 	const addAct = $derived(actions.find((a) => a.key === 'add'));
 	const clearAll = () => {
 		kindOn = '';
 		srcOn = '';
 		trackOn = '';
+		labelOn = { ...NO_LABELS };
 	};
 
 	// Moves one shared plate to the picked segment.
@@ -128,7 +149,7 @@
 			{#if a.href}
 				<a class="it act stk" href={a.href} aria-label={actionName(a)}><span class="ic"><Icon name={a.icon} size={20} /></span><span class="lb">{a.label}</span></a>
 			{:else}
-				<button type="button" class="it act stk" disabled={a.disabled} aria-label={actionName(a)} onclick={() => a.run?.()} data-testid="tb-{a.key}-btn"><span class="ic"><Icon name={a.icon} size={20} /></span><span class="lb">{a.label}</span></button>
+				<button type="button" class="it act stk" class:busy={a.busy} disabled={a.disabled} aria-busy={a.busy || undefined} aria-label={actionName(a)} onclick={() => a.run?.()} data-testid="tb-{a.key}-btn"><span class="ic"><Icon name={a.icon} size={20} /></span><span class="lb">{a.label}</span></button>
 			{/if}
 		</span>
 		{#if a.more}<TopMenu label={t('downloads.bar.moreActions', { key: a.key })} items={a.more} />{/if}
@@ -168,6 +189,11 @@
 		{#if showSide || !watch}<div class="cap" class:sidecap={watch}>{#if showSide}{@render sideBtn()}{#if !watch}<span class="vr ph" aria-hidden="true"></span>{/if}{/if}{@render acts()}</div>{/if}
 		<DlFind bind:term {shown} {total} {searchKey} />
 		<div class="cap">{@render library()}</div><div class="cap">{@render srcs()}</div>
+		{#if groups.length}
+			<div class="cap"><button type="button" class="it fl stk more" class:on={lCount > 0} aria-haspopup="dialog" aria-label={lCount ? t('downloads.bar.filtersOn', { count: lCount }) : t('downloads.bar.filters')} onclick={() => (fOpen = true)} data-testid="dl-more-filters">
+				<span class="ic"><Icon name="sliders" size={20} />{#if lCount}<b class="fc dot">{lCount}</b>{/if}</span><span class="lb">{t('downloads.bar.filters')}</span>
+			</button></div>
+		{/if}
 	</div>
 	<div class="pbar" data-testid="dl-phonebar">
 		<button type="button" class="pbn" class:has={fCount > 0} aria-haspopup="dialog" aria-label={fCount ? t('downloads.bar.filtersOn', { count: fCount }) : t('downloads.bar.filters')} onclick={() => (fOpen = true)} data-testid="dl-filters-btn">
@@ -183,8 +209,9 @@
 	<button type="button" class="fo" class:on class:bad aria-pressed={on} onclick={pick} data-testid={tid} data-key={key}><span class="fl2">{label}</span>{#if n !== undefined}<b>{n}</b>{/if}<span class="ck" aria-hidden="true">{#if on}<Icon name="check" size={16} />{/if}</span></button>
 {/snippet}
 
-<Sheet bind:open={fOpen} title={t('downloads.bar.filters')} size="sm" placement="bottom">
+<Sheet bind:open={fOpen} title={t('downloads.bar.filters')} size="sm" placement={phone ? 'bottom' : 'center'}>
 	<div class="fs" data-testid="dl-filters-sheet">
+		{#if phone}
 		<section aria-label={t('downloads.bar.library')}><h3>{t('downloads.bar.library')}</h3><div class="fg">
 			{@render opt(!kindOn, t('downloads.bar.everything'), undefined, () => (kindOn = ''), 'dl-f-kind', '')}
 			{#each kinds as k (k.key)}{@render opt(kindOn === k.key, k.label, kindCount(k.key), () => (kindOn = k.key), 'dl-f-kind', k.key)}{/each}
@@ -200,10 +227,17 @@
 				{#if trackProblems}{@render opt(trackOn === 'p:any', t('downloads.bar.trackerProblems'), trackProblems, () => (trackOn = 'p:any'), 'dl-f-trk', 'p:any', true)}{/if}
 			</div></section>
 		{/if}
+		{/if}
+		{#each groups as g (g.id)}
+			<section aria-label={g.title}><h3>{g.title}</h3><div class="fg">
+				{@render opt(!labelOn[g.id], t('downloads.bar.everything'), undefined, () => (labelOn = { ...labelOn, [g.id]: '' }), `dl-f-${g.id}`, '')}
+				{#each labelOpts[g.id] as o (o.key)}{@render opt(labelOn[g.id] === o.key, o.label, o.count, () => (labelOn = { ...labelOn, [g.id]: o.key }), `dl-f-${g.id}`, o.key)}{/each}
+			</div></section>
+		{/each}
 	</div>
 	{#snippet footer()}
 		<button type="button" class="fbtn" disabled={!fCount} onclick={clearAll} data-testid="dl-filters-clear">{t('downloads.bar.clear')}</button>
-		<button type="button" class="fbtn pri" onclick={() => (fOpen = false)} data-testid="dl-filters-done">{t('downloads.bar.show', { count: shown })}</button>
+		<button type="button" class="fbtn pri" onclick={() => (fOpen = false)} data-testid="dl-filters-done">{t('downloads.bar.show', { count: filteredCount ?? shown })}</button>
 	{/snippet}
 </Sheet>
 
@@ -234,6 +268,10 @@
 	.it:disabled { cursor: not-allowed; }
 	.dlbar .it:disabled .ic, .dlbar .it:disabled .lb { color: color-mix(in srgb, var(--text) 38%, transparent); }
 	.it:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+	/* Busy: the icon turns until the action is done. */
+	.dlbar .it.busy { cursor: progress; }
+	.dlbar .it.busy .ic { animation: dlturn 0.8s linear infinite; }
+	@keyframes dlturn { to { transform: rotate(1turn); } }
 	.it.zero:not(.on) .ic { opacity: 0.55; }
 	.dlbar .it.on, .dlbar .it.on .lb { color: var(--text); font-weight: 500; }
 	.dlbar .it.on .ic { color: var(--text); }
@@ -269,6 +307,7 @@
 	.pbn.ico { justify-content: center; width: 44px; padding: 0; }
 	.pbn.has { border-color: var(--line-strong); background: var(--surface-2); }
 	.fc { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 999px; background: var(--text); color: var(--bg); font: 600 12px/1 var(--font-ui); font-variant-numeric: tabular-nums; }
+	.fc.dot { position: absolute; top: -4px; left: 14px; min-width: 16px; height: 16px; font-size: 10px; }
 	.fs { display: grid; gap: 18px; }
 	.fs section { display: grid; gap: 6px; }
 	.fs h3 { margin: 0; color: var(--text-muted); font: 600 13px/1.2 var(--font-ui); }
@@ -285,7 +324,7 @@
 	.fbtn:disabled { opacity: 0.45; cursor: default; }
 	.fbtn.pri { flex: 1; border-color: transparent; background: var(--text); color: var(--bg); }
 	.fbtn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
-	@media (min-width: 641px) and (max-width: 1099px) {
+	@media (min-width: 641px) and (max-width: 1279px) {
 		.dlbar .it.stk { width: 56px; }
 		.row > :global(.dlfind) { min-width: 160px; }
 	}
@@ -298,6 +337,7 @@
 	@media (prefers-reduced-motion: reduce) {
 		.pbn { transition: none; }
 		.it, .it .ic, .plate, .dlbar .it.stk .lb { transition: none; }
+		.dlbar .it.busy .ic { animation: none; opacity: 0.55; }
 		.dlbar .it:active:not(:disabled) { transform: none; }
 	}
 </style>

@@ -40,6 +40,7 @@
 	"frame.feeds.updateLabel": "Ενημέρωση",
 	"frame.shell.closeSidebar": "Κλείσιμο πλαϊνής στήλης",
 	"frame.tabs.main": "Κύριο",
+	"frame.tabs.quick": "Γρήγοροι σύνδεσμοι",
 	"frame.tabs.attention": ", υπάρχουν στοιχεία που θέλουν προσοχή",
 	"frame.sidebar.label": "Πλαϊνή στήλη",
 	"frame.sidebar.home": "Αρχική του HolyArrs",
@@ -103,5 +104,6 @@
 	"frame.feeds.clearNow": "Καθαρισμός τώρα",
 	"frame.feeds.cleared": "Καθαρίστηκε από το Πρόγραμμα λήψης",
 	"frame.feeds.clearStill": "Δεν έχει καθαριστεί ακόμα",
-	"frame.error.pageGone": "Αυτή η σελίδα δεν υπάρχει. Ο σύνδεσμος ίσως είναι παλιός ή λάθος."
+	"frame.error.pageGone": "Αυτή η σελίδα δεν υπάρχει. Ο σύνδεσμος ίσως είναι παλιός ή λάθος.",
+	"frame.layout.pluginPages": "Σελίδες πρόσθετων"
 }

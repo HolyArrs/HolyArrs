@@ -174,7 +174,7 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 	if ti.OriginalLanguage != nil {
 		original = *ti.OriginalLanguage
 	}
-	up, err := checkUpgrade(ctx, db, sl, ver, d, root, plan, cands, im.refuseFakes(ctx, db), minutes, original)
+	up, err := checkUpgrade(ctx, db, sl, ver, d, root, plan, cands, im.refuseFakes(ctx, db).sparingHandPicks(ctx, im.Store, d.ReleaseID, by), minutes, original)
 	if err != nil {
 		return nil, err
 	}
@@ -203,10 +203,12 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 		im.publish("import", imp)
 		// The download is named here, not read back from the Slot: reject
 		// cleared the Slot's active download in the same write.
-		if im.OnDownloadRejected != nil {
+		// A download with no Release was added outside HolyArrs: it stays in
+		// its Downloader and nothing is searched because of it.
+		if d.ReleaseID != nil && im.OnDownloadRejected != nil {
 			im.OnDownloadRejected(ctx, d.ID)
 		}
-		if im.OnRejected != nil {
+		if d.ReleaseID != nil && im.OnRejected != nil {
 			im.OnRejected(ctx, sl.ID)
 		}
 		return imp, nil
@@ -256,6 +258,9 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 	}
 	if moved {
 		im.publish("slot", map[string]any{"id": sl.ID, "state": mediafiles.SlotImporting})
+	}
+	if err := im.folderThere(ctx, lf, len(prior) == 0, d.ID, by); err != nil {
+		return imp, err
 	}
 
 	swept := map[string]bool{}
@@ -312,12 +317,14 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 		}
 	}
 	replacedTo := heldEarly
+	var stuckErr error // the old copy could not be put back (#1849)
 	if up.old != nil {
 		placedAny := placedSome(imp.Result)
 		switch {
 		case !placedAny && heldEarly != "":
 			if err := moveFile(heldEarly, oldAbs); err != nil {
 				log.Printf("importer: putting the old copy back from %s: %v", heldEarly, err)
+				stuckErr = err
 			} else {
 				replacedTo = ""
 				imp.Result[sameIdx].HeldAside = ""
@@ -413,7 +420,14 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 	}
 	newName := ""
 	now := time.Now().UTC()
+	stuckRel := ""
 	err = im.Store.Write(ctx, func(tx *sql.Tx) error {
+		if stuckErr != nil {
+			var err error
+			if stuckRel, err = recordStuckHoldTx(tx, lf.Path, heldEarly, up.old.ID, by); err != nil {
+				return err
+			}
+		}
 		if up.old != nil && placedSome(imp.Result) {
 			relPath := up.old.RelativePath
 			if replacedTo != "" {
@@ -506,6 +520,9 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 	})
 	if err != nil {
 		return imp, err
+	}
+	if stuckErr != nil {
+		im.stuckHoldEvents(ctx, ti.ID, sl.ID, up.old.ID, up.old.RelativePath, stuckRel, stuckErr, by)
 	}
 	im.publish("slot", map[string]any{"id": sl.ID, "state": slotTo, "reason": reason})
 	summary := fmt.Sprintf("Import %s: %d placed", imp.State, placed)

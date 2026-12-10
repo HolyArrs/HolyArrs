@@ -223,6 +223,8 @@
 	"settings.index.downloaders.remove-defaults.what-removing-a-download-does-by-default.words": "제거 삭제 파일 거부 다시 검색 remove delete files turned down search again",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.label": "다음 다운로더 시도",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.words": "대체 다운로더 fallback downloader",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.label": "알아서 다운로드",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.words": "중지 자동 다운로드 수동",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.label": "한 다운로더로 보내는 간격(초)",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.words": "지연 초 전송 delay seconds send",
 	"settings.index.pick-rules.pick-rules-card.quality.label": "품질",

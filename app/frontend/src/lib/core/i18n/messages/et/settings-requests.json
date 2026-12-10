@@ -35,7 +35,7 @@
 	"settings.requests.plexFriends": "Kaasa Plexi sõbrad",
 	"settings.requests.plexFriendsHint": "Sõbrad, kelle importisid Plexist. Nende vaatamisnimekirju loetakse sinu Plexi lingi kaudu ja iga sõbra Piirangud kehtivad.",
 	"settings.requests.plexFriendsNoLink": "Seo kõigepealt Plex jaotises Seaded › Sisselogimine.",
-	"settings.requests.plexFriendsNone": "Plexist pole veel kedagi imporditud.",
+	"settings.requests.plexFriendsNone": "Plexist pole veel kedagi imporditud",
 	"settings.requests.plexFriendsRead": "Vaatamisnimekiri kontrollitud {when}",
 	"settings.requests.plexFriendsNotYet": "Vaatamisnimekirja pole veel kontrollitud",
 	"settings.requests.plexFriendsAsked": "Taotlused: {n}",
@@ -83,5 +83,9 @@
 	"settings.requests.cleanupOn": "Teenuses {service} · {size}",
 	"settings.requests.cleanupRemove": "Eemalda",
 	"settings.requests.plexAdd": "Lisa taotletud pealkirjad Plexi vaatamisnimekirjadesse",
-	"settings.requests.plexAddHint": "Igaüks lülitab selle enda jaoks sisse lehel Minu konto. Käsitsi lisatud pealkirja ei eemaldata kunagi."
+	"settings.requests.plexAddHint": "Igaüks lülitab selle enda jaoks sisse lehel Minu konto. Käsitsi lisatud pealkirja ei eemaldata kunagi.",
+	"settings.requests.favourites": "Jellyfini ja Emby lemmikud",
+	"settings.requests.favouritesDesc": "Neil pole vaatamisnimekirja, seega märgitakse pealkiri saabumisel.",
+	"settings.requests.favouritesOn": "Märgi taotletud pealkirjad lemmikuks",
+	"settings.requests.favouritesOnHint": "Igaüks lülitab selle enda jaoks sisse lehel Minu konto. Käsitsi märgitud lemmikut ei eemaldata kunagi."
 }

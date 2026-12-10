@@ -1,0 +1,8 @@
+{
+	"metadata.details.tvShow": "የቲቪ ትዕይንት",
+	"metadata.details.movie": "ፊልም",
+	"metadata.health.downTitle": "ሜታዳታ ከመስመር ውጭ ነው",
+	"metadata.health.down": "እስኪመለስ ድረስ ፍለጋና አዲስ ምስሎች ይቆማሉ። ቤተ-መጽሐፍትዎ አሁንም ይሰራል።",
+	"metadata.health.back": "ሜታዳታ ተመልሶ በመስመር ላይ ነው",
+	"metadata.health.fakeIp": "ራውተርዎ ወይም VPNዎ HolyArrsን ወደ የውሸት አድራሻ (198.18.x.x) እየላከ ነው። ይህ ብዙውን ጊዜ ከClash ወይም Surge ይመጣል። {host}ን ወደ ቀጥተኛ ዝርዝሩ ያክሉ። ያ ካልረዳ፣ HOLYARRS_ALLOW_FAKEIP=1 ያዘጋጁና HolyArrsን እንደገና ያስጀምሩ።"
+}

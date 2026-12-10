@@ -140,5 +140,10 @@
 	"settings.users.showFolder": "நிகழ்ச்சி கோப்புறை",
 	"settings.users.musicFolder": "இசை கோப்புறை",
 	"settings.users.sameAsSettings": "இயல்புநிலை",
-	"settings.users.foldersHint": "இந்த நபரின் ஏற்கப்பட்ட கோரிக்கைகள் சேமிக்கப்படும் இடம். அவர் இதை ஒருபோதும் பார்ப்பதில்லை. இயல்புநிலை கோரிக்கை விதிகளைப் பின்பற்றும்."
+	"settings.users.foldersHint": "இந்த நபரின் ஏற்கப்பட்ட கோரிக்கைகள் சேமிக்கப்படும் இடம். அவர் இதை ஒருபோதும் பார்ப்பதில்லை. இயல்புநிலை கோரிக்கை விதிகளைப் பின்பற்றும்.",
+	"settings.users.libraryAccess": "நூலக அணுகல்",
+	"settings.users.libraryAccessHint": "அணைத்தால் இவர் இதை ஒருபோதும் பார்க்க மாட்டார்.",
+	"settings.users.accessMovies": "திரைப்படங்கள்",
+	"settings.users.accessShows": "டிவி நிகழ்ச்சிகள்",
+	"settings.users.accessMusic": "இசை"
 }

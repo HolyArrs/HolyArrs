@@ -86,5 +86,9 @@
 	"settings.mediaServers.plexAddress": "Alamat yang dipakai",
 	"settings.mediaServers.plexRelay": "relay, lambat",
 	"settings.mediaServers.plexNotLinked": "Tautkan akun Plex kamu di Setelan > Masuk untuk memilih dari server kamu.",
-	"settings.mediaServers.plexUsesSignIn": "Memakai login Plex kamu, jadi tidak perlu token."
+	"settings.mediaServers.plexUsesSignIn": "Memakai login Plex kamu, jadi tidak perlu token.",
+	"settings.mediaServers.pluginLabel": "Plugin",
+	"settings.mediaServers.pluginPick": "Pilih plugin",
+	"settings.mediaServers.pluginHint": "Plugin berbicara sendiri dengan servernya, jadi tidak ada alamat atau kunci yang perlu diketik di sini.",
+	"settings.mediaServers.pluginNone": "Belum ada plugin terpasang yang bisa berfungsi sebagai server media. Tambahkan satu di halaman Plugin dan izinkan berfungsi sebagai server media."
 }

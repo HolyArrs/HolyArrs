@@ -40,6 +40,7 @@
 	"frame.feeds.updateLabel": "Update",
 	"frame.shell.closeSidebar": "Close sidebar",
 	"frame.tabs.main": "Main",
+	"frame.tabs.quick": "Quick links",
 	"frame.tabs.attention": ", items need attention",
 	"frame.sidebar.label": "Sidebar",
 	"frame.sidebar.home": "HolyArrs home",
@@ -103,5 +104,6 @@
 	"frame.feeds.clearNow": "Clear now",
 	"frame.feeds.cleared": "Cleared from the Downloader",
 	"frame.feeds.clearStill": "Not cleared yet",
-	"frame.error.pageGone": "This page doesn't exist. The link may be old or mistyped."
+	"frame.error.pageGone": "This page doesn't exist. The link may be old or mistyped.",
+	"frame.layout.pluginPages": "Plugin pages"
 }

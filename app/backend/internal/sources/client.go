@@ -10,6 +10,7 @@ import (
 	"net"
 	"net/http"
 	"net/url"
+	"slices"
 	"strconv"
 	"strings"
 	"sync"
@@ -17,7 +18,6 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/doctor"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
-	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 )
 
 const (
@@ -498,6 +498,7 @@ type Query struct {
 	// hand is a person's search: an id answer is topped up by a search by
 	// words, so a release the site did not tag with the id is still listed.
 	hand bool
+	pass askPass // which Sources, see ask_reserve.go
 	// drops, when set, counts the id answers a Source sent that were not
 	// for the title, by Source name.
 	drops *dropTally
@@ -514,9 +515,11 @@ type Item struct {
 	// ClaimedSeeders is the count the site gave, kept when trackers gave a different one (see realSeeders). nil: Seeders is still the site's.
 	ClaimedSeeders *int
 	Peers          *int
-	Published      time.Time
-	InfoHash       string
-	Files          int
+	// Freeleech: the site said the download does not count against the ratio.
+	Freeleech bool
+	Published time.Time
+	InfoHash  string
+	Files     int
 	// InfoURL is the release's own page on the Source; "" when it gives none.
 	InfoURL string
 	// TVDB, TMDb and IMDb are the ids the Source gives for the release's
@@ -658,8 +661,9 @@ func searchValues(q Query, caps Caps, withIDs bool) (url.Values, bool, error) {
 
 func (c *Client) searchWith(ctx context.Context, q Query, caps Caps, v url.Values) ([]Item, error) {
 	if len(q.Categories) > 0 {
-		cs := make([]string, len(q.Categories))
-		for i, n := range q.Categories {
+		cats := withSubCategories(q.Categories, caps.Categories)
+		cs := make([]string, len(cats))
+		for i, n := range cats {
 			cs[i] = strconv.Itoa(n)
 		}
 		v.Set("cat", strings.Join(cs, ","))
@@ -672,6 +676,26 @@ func (c *Client) searchWith(ctx context.Context, q Query, caps Caps, v url.Value
 		return nil, err
 	}
 	return parseItems(body, c.cfg.Protocol)
+}
+
+// withSubCategories adds to each parent category asked (2000, 5000: a whole
+// thousand) the sub-categories the Source lists under it. Some sites match
+// categories exactly, so asking only for Movies misses a release filed under
+// Movies/SD; the older apps send the whole range for the same reason.
+// Sub-categories a person chose stay as chosen.
+func withSubCategories(asked, offered []int) []int {
+	out := slices.Clone(asked)
+	for _, p := range asked {
+		if p <= 0 || p%1000 != 0 || p >= 100000 {
+			continue
+		}
+		for _, c := range offered {
+			if c > p && c < p+1000 && !slices.Contains(out, c) {
+				out = append(out, c)
+			}
+		}
+	}
+	return out
 }
 
 // Feed reads the newest releases: an rss Source's feed as it is, or a
@@ -721,79 +745,4 @@ func (c *Client) Test(ctx context.Context) (int, error) {
 	}
 	_, err := c.Caps(ctx)
 	return 0, err
-}
-
-func parseItems(body []byte, protocol string) ([]Item, error) {
-	var x rssXML
-	if err := outbound.UnmarshalNamesXML(body, &x); err != nil {
-		return nil, &Error{Kind: KindBroken, Msg: "results are not valid XML: " + err.Error()}
-	}
-	out := make([]Item, 0, len(x.Items))
-	for _, it := range x.Items {
-		i := Item{Title: strings.TrimSpace(it.Title), GUID: it.GUID, Link: it.Enclosure.URL, Size: it.Enclosure.Length, Protocol: protocol,
-			InfoURL: itemInfoURL(it.Comments, it.GUID)}
-		if i.Link == "" {
-			i.Link = strings.TrimSpace(it.Link)
-		}
-		if i.Size == 0 {
-			i.Size = it.Size
-		}
-		switch it.Enclosure.Type {
-		case "application/x-nzb":
-			i.Protocol = "usenet"
-		case "application/x-bittorrent":
-			i.Protocol = "torrent"
-		}
-		pd := strings.TrimSpace(it.PubDate)
-		if t, err := time.Parse(time.RFC1123Z, pd); err == nil {
-			i.Published = t.UTC()
-		} else if t, err := time.Parse(time.RFC1123, pd); err == nil {
-			i.Published = t.UTC()
-		}
-		for _, a := range it.Attrs {
-			switch strings.ToLower(a.Name) {
-			case "seeders":
-				if n, err := strconv.Atoi(a.Value); err == nil {
-					i.Seeders = &n
-				}
-			case "peers":
-				if n, err := strconv.Atoi(a.Value); err == nil {
-					i.Peers = &n
-				}
-			case "infohash":
-				if h := strings.ToLower(strings.TrimSpace(a.Value)); releasename.ValidInfoHash(h) {
-					i.InfoHash = h
-				}
-			case "magneturl":
-				// Prowlarr gives magnet-only indexers (Knaben) a download address but the magnet here; its hash needs no download.
-				if h := MagnetHash(strings.TrimSpace(a.Value)); h != "" && i.InfoHash == "" {
-					i.InfoHash = h
-				}
-			case "files":
-				if n, err := strconv.Atoi(a.Value); err == nil && n > 0 {
-					i.Files = n
-				}
-			case "tvdbid":
-				i.TVDB, _ = strconv.Atoi(strings.TrimSpace(a.Value))
-			case "tmdbid", "tmdb":
-				i.TMDb, _ = strconv.Atoi(strings.TrimSpace(a.Value))
-			case "imdb", "imdbid":
-				i.IMDb = strings.TrimLeft(strings.TrimPrefix(strings.TrimSpace(a.Value), "tt"), "0")
-			case "language":
-				i.Languages = addLanguages(i.Languages, a.Value)
-			case "size":
-				if i.Size == 0 {
-					i.Size, _ = strconv.ParseInt(a.Value, 10, 64)
-				}
-			}
-		}
-		if len(i.Languages) == 0 {
-			i.Languages = addLanguages(nil, it.Language)
-		}
-		if i.Title == "" || i.Link == "" {
-			continue
-		}
-		out = append(out, i)
-	}
-	return out, nil
 }

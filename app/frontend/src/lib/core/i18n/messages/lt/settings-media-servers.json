@@ -86,5 +86,9 @@
 	"settings.mediaServers.plexAddress": "Naudojamas adresas",
 	"settings.mediaServers.plexRelay": "retransliacija, lėta",
 	"settings.mediaServers.plexNotLinked": "Susiekite Plex paskyrą skiltyje Nustatymai > Prisijungimas, kad galėtumėte rinktis iš savo serverių.",
-	"settings.mediaServers.plexUsesSignIn": "Naudoja jūsų Plex prisijungimą, todėl žetono nereikia."
+	"settings.mediaServers.plexUsesSignIn": "Naudoja jūsų Plex prisijungimą, todėl žetono nereikia.",
+	"settings.mediaServers.pluginLabel": "Papildinys",
+	"settings.mediaServers.pluginPick": "Pasirinkite papildinį",
+	"settings.mediaServers.pluginHint": "Papildinys pats bendrauja su savo serveriu, todėl čia nereikia rašyti adreso ar rakto.",
+	"settings.mediaServers.pluginNone": "Nė vienas įdiegtas papildinys dar negali veikti kaip medijos serveris. Pridėkite jį puslapyje „Papildiniai“ ir leiskite jam veikti kaip medijos serveriui."
 }

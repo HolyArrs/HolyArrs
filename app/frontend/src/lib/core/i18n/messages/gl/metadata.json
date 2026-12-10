@@ -1,0 +1,8 @@
+{
+	"metadata.details.tvShow": "Serie",
+	"metadata.details.movie": "Película",
+	"metadata.health.downTitle": "Metadatos sen conexión",
+	"metadata.health.down": "A busca e as imaxes novas páranse ata que volva. A túa Biblioteca segue funcionando.",
+	"metadata.health.back": "Metadatos de novo en liña",
+	"metadata.health.fakeIp": "O teu router ou VPN está a enviar HolyArrs a un enderezo falso (198.18.x.x). Isto adoita vir de Clash ou Surge. Engade {host} á súa lista directa. Se iso non axuda, define HOLYARRS_ALLOW_FAKEIP=1 e reinicia HolyArrs."
+}

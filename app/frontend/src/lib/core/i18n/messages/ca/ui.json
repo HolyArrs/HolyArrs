@@ -89,7 +89,7 @@
 	"ui.titleReviews.someone": "Algú",
 	"ui.titleReviews.watchingNow": "{count} mirant ara",
 	"ui.titleReviews.noScoreYet": "Encara no hi ha puntuació.",
-	"ui.titleReviews.nothingHereYet": "Encara no hi ha res aquí.",
+	"ui.titleReviews.nothingHereYet": "Encara no hi ha res aquí",
 	"ui.titleReviews.showIt": "Mostra-ho",
 	"ui.titleReviews.more": "Més",
 	"ui.titleReviews.fromAuthor": "de {author}",
@@ -210,6 +210,7 @@
 	"ui.titleStatus.missing": "Falta",
 	"ui.titleStatus.waiting": "En espera",
 	"ui.titleStatus.approved": "Aprovat",
+	"ui.titleStatus.approvedLooking": "Aprovat · cercant una còpia",
 	"ui.titleStatus.declined": "Rebutjat",
 	"ui.titleStatus.failed": "Fallit",
 	"ui.titleStatus.comingSoon": "Properament",
@@ -234,5 +235,6 @@
 	"ui.ask.turnOff": "Desactiva",
 	"ui.ask.markFailed": "Marca com a fallida",
 	"ui.ask.reset": "Restableix",
-	"ui.ask.import": "Importa"
+	"ui.ask.import": "Importa",
+	"ui.chip.excluded": "exclòs"
 }

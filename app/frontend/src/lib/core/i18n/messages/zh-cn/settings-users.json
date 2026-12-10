@@ -140,5 +140,10 @@
 	"settings.users.showFolder": "剧集文件夹",
 	"settings.users.musicFolder": "音乐文件夹",
 	"settings.users.sameAsSettings": "默认",
-	"settings.users.foldersHint": "此人获批请求的保存位置。对方永远看不到。默认使用请求规则。"
+	"settings.users.foldersHint": "此人获批请求的保存位置。对方永远看不到。默认使用请求规则。",
+	"settings.users.libraryAccess": "媒体库访问",
+	"settings.users.libraryAccessHint": "关闭后，此人永远看不到。",
+	"settings.users.accessMovies": "电影",
+	"settings.users.accessShows": "剧集",
+	"settings.users.accessMusic": "音乐"
 }

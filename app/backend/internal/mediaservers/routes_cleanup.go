@@ -13,7 +13,6 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
-	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 )
 
 // LeavingTitle is one title on the Leaving soon list.
@@ -204,7 +203,7 @@ func (h *Handlers) leavingSoon(w http.ResponseWriter, r *http.Request) {
 	out := []LeavingTitle{}
 	for _, id := range ids {
 		b, ok := briefs[id]
-		if !ok || !metadata.RatingAllows(max, b.Kind, b.Rating) {
+		if !ok || !max.Allows(b.Kind, b.Rating) {
 			continue
 		}
 		m := marks[id]
@@ -235,7 +234,7 @@ func (h *Handlers) getKeep(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	b, found := briefs[id]
-	if !found || !metadata.RatingAllows(accounts.KidMax(r), b.Kind, b.Rating) {
+	if !found || !accounts.KidMax(r).Allows(b.Kind, b.Rating) {
 		webserver.Fail(w, http.StatusNotFound, mediafiles.ErrNoTitle.Error())
 		return
 	}

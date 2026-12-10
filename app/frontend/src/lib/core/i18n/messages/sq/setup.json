@@ -1,0 +1,21 @@
+{
+	"setup.reconnect": "Rilidhu",
+	"setup.testNow": "Testo tani",
+	"setup.movies": "Filma",
+	"setup.tvShows": "Seriale",
+	"setup.music": "Muzikë",
+	"setup.subtitles": "Titra",
+	"setup.fullPath": "Përdor shtegun e plotë të dosjes, si {path}.",
+	"setup.folderUsed": "Kjo dosje përdoret tashmë, ose ndodhet brenda një dosjeje që përdoret.",
+	"setup.folderMissing": "Ajo dosje nuk ekziston. Kontrollo shtegun.",
+	"setup.addFolderOrOff": "Shto një dosje, ose shtyp Kapërce tani për tani.",
+	"setup.notAnswering": "HolyArrs nuk po përgjigjet. Provo përsëri pas pak.",
+	"setup.addUserPasswordHint": "Shto emrin e përdoruesit dhe fjalëkalimin.",
+	"setup.folders": "Dosjet",
+	"setup.downloader": "Shkarkuesi",
+	"setup.source": "Burimi",
+	"setup.alertsNeedKeyOne": "Njoftimet: 1 kërkon çelës",
+	"setup.alertsNeedKey": "Njoftimet: {n} kërkojnë çelës",
+	"setup.folderNoAccess": "HolyArrs nuk mund ta hapë këtë dosje. Kontrollo lejet e saj.",
+	"setup.folderCantUse": "HolyArrs nuk mund ta përdorë këtë dosje. Kontrollo shtegun."
+}

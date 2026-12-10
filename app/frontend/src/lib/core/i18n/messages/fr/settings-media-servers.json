@@ -86,5 +86,9 @@
 	"settings.mediaServers.plexAddress": "Adresse à utiliser",
 	"settings.mediaServers.plexRelay": "relais, lent",
 	"settings.mediaServers.plexNotLinked": "Relie ton compte Plex dans Réglages > Connexion pour choisir parmi tes serveurs.",
-	"settings.mediaServers.plexUsesSignIn": "Utilise ta connexion Plex, aucun jeton n'est donc nécessaire."
+	"settings.mediaServers.plexUsesSignIn": "Utilise ta connexion Plex, aucun jeton n'est donc nécessaire.",
+	"settings.mediaServers.pluginLabel": "Plugin",
+	"settings.mediaServers.pluginPick": "Choisir un plugin",
+	"settings.mediaServers.pluginHint": "Le plugin parle lui-même à son serveur, il n'y a donc ni adresse ni clé à saisir ici.",
+	"settings.mediaServers.pluginNone": "Aucun de vos plugins installés ne peut encore servir de serveur multimédia. Ajoutez-en un depuis la page Plugins et autorisez-le à servir de serveur multimédia."
 }

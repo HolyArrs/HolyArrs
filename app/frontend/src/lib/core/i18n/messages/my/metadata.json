@@ -1,0 +1,8 @@
+{
+	"metadata.details.tvShow": "TV ရှိုး",
+	"metadata.details.movie": "ရုပ်ရှင်",
+	"metadata.health.downTitle": "Metadata အော့ဖ်လိုင်း",
+	"metadata.health.down": "၎င်းပြန်လာသည်အထိ ရှာဖွေမှုနှင့် ပုံအသစ်များ ရပ်ထားမည်။ သင့် Library ဆက်အလုပ်လုပ်သည်။",
+	"metadata.health.back": "Metadata အွန်လိုင်း ပြန်ရောက်ပြီ",
+	"metadata.health.fakeIp": "သင့် router သို့မဟုတ် VPN က HolyArrs ကို လိပ်စာအတု (198.18.x.x) သို့ ပို့နေသည်။ ၎င်းသည် များသောအားဖြင့် Clash သို့မဟုတ် Surge မှ ဖြစ်သည်။ {host} ကို ၎င်း၏ direct list ထဲ ထည့်ပါ။ မရသေးလျှင် HOLYARRS_ALLOW_FAKEIP=1 သတ်မှတ်ပြီး HolyArrs ကို ပြန်စပါ။"
+}
