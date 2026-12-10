@@ -569,6 +569,7 @@ func parseShow(r *Result, h showHit, pre, post string, trailing []string, anime 
 	if h.note != "" {
 		r.Notes = append(r.Notes, h.note)
 	}
+	pre, post = tagBracketsOut(pre, post)
 	toks := reSeparators.Split(strings.Trim(strings.TrimSpace(pre), "-"), -1)
 	toks = slices.DeleteFunc(toks, func(t string) bool { return t == "" || t == "-" })
 	r.Year.Conf = Unknown
@@ -659,3 +660,25 @@ var months = map[string]int{"jan": 1, "feb": 2, "mar": 3, "apr": 4, "may": 5, "j
 
 // isYearNum says a number reads as a year (1900 to 2099).
 func isYearNum(v string) bool { return reYear.MatchString(v) }
+
+// tagBracketsOut moves square brackets of tags that come after the title and
+// before the episode numbers ("Los testamentos [HDTV 720p][Cap.110]") from
+// the title to the tags (#1828). A bracket at the start, or one without a
+// tag ("[Kanji]"), stays where it is.
+func tagBracketsOut(pre, post string) (string, string) {
+	for i := strings.Index(pre, "["); i > 0; {
+		j := strings.Index(pre[i:], "]")
+		if j < 0 {
+			break
+		}
+		if slices.ContainsFunc(splitTagPairs(reSeparators.Split(pre[i+1:i+j], -1)), isTag) && strings.TrimSpace(pre[:i]) != "" {
+			return pre[:i], pre[i:] + " " + post
+		}
+		k := strings.Index(pre[i+j:], "[")
+		if k < 0 {
+			break
+		}
+		i += j + k
+	}
+	return pre, post
+}
