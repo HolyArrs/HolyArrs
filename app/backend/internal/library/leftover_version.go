@@ -8,7 +8,6 @@ import (
 	"path"
 	"strings"
 
-	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
@@ -26,11 +25,11 @@ var ErrNotACut = errors.New("only a leftover movie video in this movie's folder 
 func (s *Service) LeftoverVersion(ctx context.Context, titleID, fileID int64, label string, by domain.Actor) (mediafiles.Version, error) {
 	var v mediafiles.Version
 	var t mediafiles.Title
-	if err := database.Get(ctx, s.Store.Read(), "titles", titleID, &t); err != nil {
+	if err := mediafiles.LoadTitle(ctx, s.Store.Read(), titleID, &t); err != nil {
 		return v, err
 	}
 	var f mediafiles.File
-	if err := database.Get(ctx, s.Store.Read(), "files", fileID, &f); err != nil {
+	if err := mediafiles.LoadFile(ctx, s.Store.Read(), fileID, &f); err != nil {
 		return v, ErrNoSuchFile
 	}
 	from, err := versionOf(ctx, s.Store.Read(), titleID, f.VersionID)
@@ -56,8 +55,7 @@ func (s *Service) LeftoverVersion(ctx context.Context, titleID, fileID int64, la
 	}
 	unlock := s.Store.LockFiles()
 	err = s.Store.Write(ctx, func(tx *sql.Tx) error {
-		_, err := tx.ExecContext(ctx, "UPDATE files SET version_id = ?, leftover_reason = NULL, leftover_dismissed = 0 WHERE id = ? AND version_id = ?", v.ID, f.ID, from.ID)
-		return err
+		return mediafiles.MoveFoundNoteTx(ctx, tx, f.ID, from.ID, v.ID)
 	})
 	if err == nil {
 		_, err = s.adoptMovieCopy(ctx, titleID, v.ID, CopyAdoption{RelativePath: f.RelativePath, ConfirmedEdition: edition}, true, by)
@@ -65,9 +63,7 @@ func (s *Service) LeftoverVersion(ctx context.Context, titleID, fileID int64, la
 	if err != nil {
 		// Put the note back and drop the empty Version: nothing half done.
 		_ = s.Store.Write(ctx, func(tx *sql.Tx) error {
-			_, err := tx.ExecContext(ctx, "UPDATE files SET version_id = ?, leftover_reason = ?, leftover_dismissed = ? WHERE id = ? AND version_id = ? AND origin = 'found'",
-				from.ID, f.LeftoverReason, f.LeftoverDismissed, f.ID, v.ID)
-			return err
+			return mediafiles.PutFoundNoteBackTx(ctx, tx, f, v.ID)
 		})
 		unlock()
 		_ = RemoveVersion(ctx, s.Store, titleID, v.ID, by)
@@ -81,13 +77,10 @@ func (s *Service) LeftoverVersion(ctx context.Context, titleID, fileID int64, la
 
 // linkLastCut links the one cut left on Version from when it has no copy.
 func (s *Service) linkLastCut(ctx context.Context, titleID int64, from mediafiles.Version, by domain.Actor) {
-	var filled int
-	_ = s.Store.Read().QueryRowContext(ctx, "SELECT count(*) FROM files WHERE version_id = ? AND origin != 'found' AND state = 'present'", from.ID).Scan(&filled)
-	if filled > 0 {
+	if mediafiles.VersionHasLinkedFile(ctx, s.Store.Read(), from.ID) {
 		return
 	}
-	notes, err := database.Select[mediafiles.File](ctx, s.Store.Read(), "files",
-		"version_id = ? AND origin = 'found' AND state = 'present' AND leftover_reason = 'movie_more_than_one'", from.ID)
+	notes, err := mediafiles.MoreThanOneNotes(ctx, s.Store.Read(), from.ID)
 	if err != nil || len(notes) != 1 {
 		return
 	}
@@ -109,30 +102,4 @@ func CutName(name string) string {
 		return e
 	}
 	return "Other cut"
-}
-
-// cutsFolderScanner says the shared Version v still looks for new videos
-// in its folder: the folder holds cuts of one movie only (#1790), at least
-// two Versions of it, and v is the first of them, so one Version records a
-// new cut. A folder shared with other movies (a collection) is left alone,
-// as before.
-func (s *Service) cutsFolderScanner(ctx context.Context, v mediafiles.Version) bool {
-	var first int64
-	var mine, others int
-	err := s.Store.Read().QueryRowContext(ctx, `SELECT coalesce(min(CASE WHEN title_id = ? THEN id END), 0), count(CASE WHEN title_id = ? THEN 1 END), count(CASE WHEN title_id != ? THEN 1 END)
-		FROM versions WHERE library_folder_id = ? AND lower(folder_name) = lower(?) AND title_id IN (SELECT id FROM titles WHERE state != 'removed')`,
-		v.TitleID, v.TitleID, v.TitleID, v.LibraryFolderID, v.FolderName).Scan(&first, &mine, &others)
-	if err != nil || first != v.ID || mine < 2 || others > 0 {
-		return false
-	}
-	var foreign int
-	err = s.Store.Read().QueryRowContext(ctx, `SELECT count(*) FROM files f JOIN versions o ON o.id = f.version_id JOIN titles t ON t.id = o.title_id
-		WHERE o.library_folder_id = ? AND o.title_id != ? AND t.state != 'removed' AND f.state IN ('present','missing') AND lower(f.relative_path) LIKE lower(?) ESCAPE '\'`,
-		v.LibraryFolderID, v.TitleID, likePrefix(v.FolderName)+"/%").Scan(&foreign)
-	return err == nil && foreign == 0
-}
-
-// likePrefix escapes a folder name for a LIKE pattern.
-func likePrefix(s string) string {
-	return strings.NewReplacer(`\`, `\`, `%`, `\%`, `_`, `\_`).Replace(s)
 }
