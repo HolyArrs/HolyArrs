@@ -349,6 +349,10 @@ func (l *Linker) LabelPlexSoon() {
 		return
 	}
 	l.mu.Lock()
+	if l.stopped { // shutting down: Wait would wait for it
+		l.mu.Unlock()
+		return
+	}
 	if l.stopLabel != nil {
 		l.stopLabel()
 	}

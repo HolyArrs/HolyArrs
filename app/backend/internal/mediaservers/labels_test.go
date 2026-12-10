@@ -411,3 +411,25 @@ func TestStopKeepsASendFromStartingLabelTries(t *testing.T) {
 		}
 	}
 }
+
+// After Stop, a button press during shutdown (labels, default tracks, watch
+// history, owned titles) starts no background work Wait would wait for.
+func TestStopKeepsButtonsFromStartingWork(t *testing.T) {
+	w, _, _, _ := labelWorld(t)
+	l := &Linker{Store: w.s, Vault: w.v}
+	l.Stop()
+	l.LabelPlexSoon()
+	l.SetDefaultTracksSoon()
+	l.ReadWatchHistorySoon()
+	l.ReadOwnedSoon()
+	l.mu.Lock()
+	started := l.stopLabel != nil || l.stopTracks != nil || l.stopRead != nil
+	l.mu.Unlock()
+	l.owned.mu.Lock()
+	started = started || l.owned.stop != nil
+	l.owned.mu.Unlock()
+	if started {
+		t.Fatal("work started after Stop")
+	}
+	l.Wait()
+}
