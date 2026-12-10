@@ -2557,5 +2557,12 @@
 	"server.importer.the-folder-is-empty": "mappan er tóm",
 	"server.importer.the-folder-is-not-there": "mappan er ekki til",
 	"server.mediaservers.plugin-not-running": "viðbótin er ekki í gangi",
-	"server.mediaservers.the-plugin-gave-watch-history-rows": "viðbótin skilaði {n} línum af áhorfssögu, áður {had}; þær gömlu eru geymdar"
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "viðbótin skilaði {n} línum af áhorfssögu, áður {had}; þær gömlu eru geymdar",
+	"server.accounts.a-theme-file-can-be-up": "Þemaskrá má vera allt að 8 KB.",
+	"server.accounts.bad-theme-id": "ógilt auðkenni þema",
+	"server.accounts.custom-css-can-be-up-to": "Eigið CSS má vera allt að 64 KB.",
+	"server.accounts.custom-css-can-t-contain-style": "Eigið CSS má ekki innihalda </style>.",
+	"server.accounts.no-such-theme": "þetta þema er ekki til",
+	"server.accounts.this-is-not-a-theme-file": "Þetta er ekki þemaskrá sem HolyArrs getur lesið ({error}).",
+	"server.accounts.you-can-keep-up-to-themes": "Þú getur haft allt að {ownthemesmax} þemu. Eyddu einu til að bæta öðru við."
 }

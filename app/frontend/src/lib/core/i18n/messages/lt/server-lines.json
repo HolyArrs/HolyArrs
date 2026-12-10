@@ -2557,5 +2557,12 @@
 	"server.importer.the-folder-is-empty": "aplankas tuščias",
 	"server.importer.the-folder-is-not-there": "aplanko nėra",
 	"server.mediaservers.plugin-not-running": "papildinys neveikia",
-	"server.mediaservers.the-plugin-gave-watch-history-rows": "papildinys pateikė {n} žiūrėjimo istorijos eil., anksčiau {had}; senos paliekamos"
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "papildinys pateikė {n} žiūrėjimo istorijos eil., anksčiau {had}; senos paliekamos",
+	"server.accounts.a-theme-file-can-be-up": "Temos failas gali būti iki 8 KB.",
+	"server.accounts.bad-theme-id": "netinkamas temos id",
+	"server.accounts.custom-css-can-be-up-to": "Savas CSS gali būti iki 64 KB.",
+	"server.accounts.custom-css-can-t-contain-style": "Savas CSS negali turėti </style>.",
+	"server.accounts.no-such-theme": "tokios temos nėra",
+	"server.accounts.this-is-not-a-theme-file": "Tai ne temos failas, kurį HolyArrs gali perskaityti ({error}).",
+	"server.accounts.you-can-keep-up-to-themes": "Galite turėti iki {ownthemesmax} temų. Ištrinkite vieną, kad pridėtumėte kitą."
 }

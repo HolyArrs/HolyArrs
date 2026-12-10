@@ -104,5 +104,7 @@
 	"frame.feeds.cleared": "Quitada del gestor de descargas",
 	"frame.feeds.clearStill": "Aún sin quitar",
 	"frame.error.pageGone": "Esta página no existe. Puede que el enlace sea antiguo o esté mal escrito.",
-	"frame.layout.pluginPages": "Páginas de complementos"
+	"frame.layout.pluginPages": "Páginas de complementos",
+	"frame.layout.theme": "Tema",
+	"frame.layout.allThemes": "Todos los temas…"
 }

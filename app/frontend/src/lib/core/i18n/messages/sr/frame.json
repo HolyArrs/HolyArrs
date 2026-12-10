@@ -104,5 +104,7 @@
 	"frame.feeds.cleared": "Очишћено из Преузимача",
 	"frame.feeds.clearStill": "Још није очишћено",
 	"frame.error.pageGone": "Ова страница не постоји. Веза је можда стара или погрешно унета.",
-	"frame.layout.pluginPages": "Странице додатака"
+	"frame.layout.pluginPages": "Странице додатака",
+	"frame.layout.theme": "Тема",
+	"frame.layout.allThemes": "Све теме…"
 }

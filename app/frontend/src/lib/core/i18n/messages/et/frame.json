@@ -104,5 +104,7 @@
 	"frame.feeds.cleared": "Allalaadijast tühjendatud",
 	"frame.feeds.clearStill": "Pole veel tühjendatud",
 	"frame.error.pageGone": "Seda lehte pole olemas. Link võib olla vana või valesti kirjutatud.",
-	"frame.layout.pluginPages": "Pistikprogrammide lehed"
+	"frame.layout.pluginPages": "Pistikprogrammide lehed",
+	"frame.layout.theme": "Teema",
+	"frame.layout.allThemes": "Kõik teemad…"
 }

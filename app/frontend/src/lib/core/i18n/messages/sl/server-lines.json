@@ -2557,5 +2557,12 @@
 	"server.importer.the-folder-is-empty": "mapa je prazna",
 	"server.importer.the-folder-is-not-there": "mapa ne obstaja",
 	"server.mediaservers.plugin-not-running": "vtičnik ne teče",
-	"server.mediaservers.the-plugin-gave-watch-history-rows": "vtičnik je dal {n} vrstic zgodovine ogledov, prej {had}; stare so ohranjene"
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "vtičnik je dal {n} vrstic zgodovine ogledov, prej {had}; stare so ohranjene",
+	"server.accounts.a-theme-file-can-be-up": "Datoteka teme ima lahko največ 8 KB.",
+	"server.accounts.bad-theme-id": "neveljaven id teme",
+	"server.accounts.custom-css-can-be-up-to": "CSS po meri ima lahko največ 64 KB.",
+	"server.accounts.custom-css-can-t-contain-style": "CSS po meri ne sme vsebovati </style>.",
+	"server.accounts.no-such-theme": "ta tema ne obstaja",
+	"server.accounts.this-is-not-a-theme-file": "To ni datoteka teme, ki jo HolyArrs lahko prebere ({error}).",
+	"server.accounts.you-can-keep-up-to-themes": "Hranite lahko največ {ownthemesmax} tem. Izbrišite eno, da dodate drugo."
 }

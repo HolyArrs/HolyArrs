@@ -2557,5 +2557,12 @@
 	"server.importer.the-folder-is-empty": "the folder is empty",
 	"server.importer.the-folder-is-not-there": "the folder is not there",
 	"server.mediaservers.plugin-not-running": "plugin not running",
-	"server.mediaservers.the-plugin-gave-watch-history-rows": "the plugin gave {n} watch history rows, down from {had}; the old ones are kept"
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "the plugin gave {n} watch history rows, down from {had}; the old ones are kept",
+	"server.accounts.a-theme-file-can-be-up": "A theme file can be up to 8 KB.",
+	"server.accounts.bad-theme-id": "bad theme id",
+	"server.accounts.custom-css-can-be-up-to": "Custom CSS can be up to 64 KB.",
+	"server.accounts.custom-css-can-t-contain-style": "Custom CSS can't contain </style>.",
+	"server.accounts.no-such-theme": "no such theme",
+	"server.accounts.this-is-not-a-theme-file": "This is not a theme file HolyArrs can read ({error}).",
+	"server.accounts.you-can-keep-up-to-themes": "You can keep up to {ownthemesmax} themes. Delete one to add another."
 }

@@ -104,5 +104,7 @@
 	"frame.feeds.cleared": "Uit de downloader opgeruimd",
 	"frame.feeds.clearStill": "Nog niet opgeruimd",
 	"frame.error.pageGone": "Deze pagina bestaat niet. De link is misschien oud of verkeerd getypt.",
-	"frame.layout.pluginPages": "Pluginpagina's"
+	"frame.layout.pluginPages": "Pluginpagina's",
+	"frame.layout.theme": "Thema",
+	"frame.layout.allThemes": "Alle thema's…"
 }

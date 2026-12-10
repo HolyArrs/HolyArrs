@@ -2557,5 +2557,12 @@
 	"server.importer.the-folder-is-empty": "kaust on tühi",
 	"server.importer.the-folder-is-not-there": "kausta pole olemas",
 	"server.mediaservers.plugin-not-running": "pistikprogramm ei tööta",
-	"server.mediaservers.the-plugin-gave-watch-history-rows": "pistikprogramm andis {n} vaatamisajaloo rida, varem {had}; vanad jäetakse alles"
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "pistikprogramm andis {n} vaatamisajaloo rida, varem {had}; vanad jäetakse alles",
+	"server.accounts.a-theme-file-can-be-up": "Teemafail võib olla kuni 8 KB.",
+	"server.accounts.bad-theme-id": "vigane teema id",
+	"server.accounts.custom-css-can-be-up-to": "Oma CSS võib olla kuni 64 KB.",
+	"server.accounts.custom-css-can-t-contain-style": "Oma CSS ei tohi sisaldada </style>.",
+	"server.accounts.no-such-theme": "sellist teemat pole",
+	"server.accounts.this-is-not-a-theme-file": "See pole teemafail, mida HolyArrs lugeda suudab ({error}).",
+	"server.accounts.you-can-keep-up-to-themes": "Saad hoida kuni {ownthemesmax} teemat. Kustuta üks, et uus lisada."
 }

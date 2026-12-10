@@ -1,12 +1,14 @@
 package accounts
 
 import (
+	"context"
 	"database/sql"
 	"encoding/json"
 	"io"
 	"net/http"
 	"regexp"
 	"strconv"
+	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
@@ -18,6 +20,12 @@ const ownThemesMax = 50
 
 // settingDefaultTheme (this_app group) is the pick new people and the sign-in page get.
 const settingDefaultTheme = "theme_default"
+
+// settingCustomCSS (this_app group) is the admin's extra stylesheet; empty means off.
+const settingCustomCSS = "theme_custom_css"
+
+// customCSSMax keeps the stylesheet small enough to send on every page load.
+const customCSSMax = 64 << 10
 
 var accentRe = regexp.MustCompile(`^#[0-9a-f]{6}$`)
 
@@ -49,6 +57,10 @@ func (a *Auth) themeRoutes(m *http.ServeMux) {
 	m.HandleFunc("DELETE /api/v1/my/themes/{id}", a.deleteMyTheme)
 	m.HandleFunc("GET /api/v1/settings/theme", a.getDefaultTheme)
 	m.HandleFunc("PUT /api/v1/settings/theme", a.putDefaultTheme)
+	m.HandleFunc("GET /api/v1/settings/theme/css", a.getCustomCSS)
+	m.HandleFunc("PUT /api/v1/settings/theme/css", a.putCustomCSS)
+	// Admin custom CSS as its own stylesheet, so it never mixes with theme files.
+	m.HandleFunc("GET /api/v1/public/custom.css", a.serveCustomCSS)
 }
 
 func (a *Auth) getMyTheme(w http.ResponseWriter, r *http.Request) {
@@ -217,6 +229,57 @@ func (a *Auth) putDefaultTheme(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	writeJSON(w, http.StatusOK, p)
+}
+
+func (a *Auth) getCustomCSS(w http.ResponseWriter, r *http.Request) {
+	writeJSON(w, http.StatusOK, map[string]string{"css": a.customCSS(r.Context())})
+}
+
+// putCustomCSS keeps the admin's stylesheet; an empty one turns it off.
+func (a *Auth) putCustomCSS(w http.ResponseWriter, r *http.Request) {
+	var in struct {
+		CSS string `json:"css"`
+	}
+	r.Body = http.MaxBytesReader(w, r.Body, customCSSMax+1024)
+	if !webserver.Decode(w, r, &in, `send {"css": "body { ... }"}`) {
+		return
+	}
+	css := strings.TrimSpace(in.CSS)
+	if len(css) > customCSSMax {
+		fail(w, http.StatusRequestEntityTooLarge, "Custom CSS can be up to 64 KB.")
+		return
+	}
+	// A closing style tag would end the stylesheet early where a page inlines it; it is never needed in CSS.
+	if strings.Contains(strings.ToLower(css), "</style") {
+		fail(w, http.StatusBadRequest, "Custom CSS can't contain </style>.")
+		return
+	}
+	me, _ := webserver.From(r.Context())
+	err := a.s.WriteCore(r.Context(), func(tx *sql.Tx) error {
+		return database.PutSetting(tx, settingsGroup, settingCustomCSS, css, domain.Actor{Kind: "user", ID: me.UserID}, a.now())
+	})
+	if err != nil {
+		webserver.Internal(w, "accounts", err)
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]string{"css": css})
+}
+
+// serveCustomCSS sends the stylesheet as CSS only; with none set there is nothing to send.
+func (a *Auth) serveCustomCSS(w http.ResponseWriter, r *http.Request) {
+	css := a.customCSS(r.Context())
+	if css == "" {
+		w.WriteHeader(http.StatusNoContent)
+		return
+	}
+	w.Header().Set("Content-Type", "text/css; charset=utf-8")
+	w.Header().Set("X-Content-Type-Options", "nosniff")
+	w.Header().Set("Cache-Control", "no-cache")
+	_, _ = io.WriteString(w, css)
+}
+
+func (a *Auth) customCSS(ctx context.Context) string {
+	return database.SettingOr(ctx, a.s.Read(), settingsGroup, settingCustomCSS, "")
 }
 
 // defaultTheme is the server default pick: HolyArrs following the system unless an admin chose another.

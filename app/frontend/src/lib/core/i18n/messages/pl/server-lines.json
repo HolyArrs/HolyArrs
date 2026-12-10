@@ -2557,5 +2557,12 @@
 	"server.importer.the-folder-is-empty": "folder jest pusty",
 	"server.importer.the-folder-is-not-there": "folderu nie ma",
 	"server.mediaservers.plugin-not-running": "wtyczka nie działa",
-	"server.mediaservers.the-plugin-gave-watch-history-rows": "wtyczka podała {n} wierszy historii oglądania, wcześniej {had}; stare zostają"
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "wtyczka podała {n} wierszy historii oglądania, wcześniej {had}; stare zostają",
+	"server.accounts.a-theme-file-can-be-up": "Plik motywu może mieć do 8 KB.",
+	"server.accounts.bad-theme-id": "nieprawidłowy id motywu",
+	"server.accounts.custom-css-can-be-up-to": "Własny CSS może mieć do 64 KB.",
+	"server.accounts.custom-css-can-t-contain-style": "Własny CSS nie może zawierać </style>.",
+	"server.accounts.no-such-theme": "nie ma takiego motywu",
+	"server.accounts.this-is-not-a-theme-file": "To nie jest plik motywu, który HolyArrs potrafi odczytać ({error}).",
+	"server.accounts.you-can-keep-up-to-themes": "Możesz mieć do {ownthemesmax} motywów. Usuń jeden, aby dodać kolejny."
 }

@@ -104,5 +104,7 @@
 	"frame.feeds.cleared": "Καθαρίστηκε από το Πρόγραμμα λήψης",
 	"frame.feeds.clearStill": "Δεν έχει καθαριστεί ακόμα",
 	"frame.error.pageGone": "Αυτή η σελίδα δεν υπάρχει. Ο σύνδεσμος ίσως είναι παλιός ή λάθος.",
-	"frame.layout.pluginPages": "Σελίδες πρόσθετων"
+	"frame.layout.pluginPages": "Σελίδες πρόσθετων",
+	"frame.layout.theme": "Θέμα",
+	"frame.layout.allThemes": "Όλα τα θέματα…"
 }

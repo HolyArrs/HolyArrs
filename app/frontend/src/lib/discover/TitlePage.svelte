@@ -38,6 +38,8 @@
 	import { goto, replaceState, snapshot } from '$app/navigation';
 	import { page } from '$app/state';
 	import { untrack } from 'svelte';
+	import { theme as look, usePoster } from '#lib/accounts/index.ts';
+	import { sized } from '#lib/core/tmdb-image.ts';
 	import { to } from '#lib/core/paths.ts';
 	import { api, message, ApiError } from '#lib/core/api.ts';
 	import { session } from '#lib/core/session.svelte.ts';
@@ -86,6 +88,19 @@
 	const own = createOwnedTitle();
 	const manage = $derived(own.manage);
 	const owned = $derived(own.owned);
+	// "Accent from the poster": this title's poster colours the buttons and links while the page is open.
+	$effect(() => {
+		const src = look.posterAccent && details?.poster ? sized(details.poster, 'poster', 92) : '';
+		if (!src) return;
+		const img = new Image();
+		img.crossOrigin = 'anonymous';
+		img.onload = () => usePoster(img);
+		img.src = src;
+		return () => {
+			img.onload = null;
+			usePoster(null);
+		};
+	});
 	const ownState = $derived(own.ownState);
 	const ownBadges = $derived(own.ownBadges);
 	const ownTab = $derived(own.ownTab);

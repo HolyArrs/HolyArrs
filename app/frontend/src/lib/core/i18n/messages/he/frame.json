@@ -104,5 +104,7 @@
 	"frame.feeds.cleared": "נוקתה מהמוריד",
 	"frame.feeds.clearStill": "עדיין לא נוקתה",
 	"frame.error.pageGone": "הדף הזה לא קיים. ייתכן שהקישור ישן או שגוי.",
-	"frame.layout.pluginPages": "דפי תוספים"
+	"frame.layout.pluginPages": "דפי תוספים",
+	"frame.layout.theme": "ערכת נושא",
+	"frame.layout.allThemes": "כל ערכות הנושא…"
 }

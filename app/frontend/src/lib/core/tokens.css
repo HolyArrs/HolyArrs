@@ -40,11 +40,11 @@
   --mark-ring: rgb(0 0 0 / 22%);
 
   /* Type scale (spec). Each is a font shorthand; pair with its tracking. */
-  --t-large-title: 700 34px / 1.12 var(--font-display);
+  --t-large-title: var(--title-weight, 700) 34px / 1.12 var(--font-display);
   --t-large-title-track: -0.022em;
-  --t-title1: 700 28px / 1.15 var(--font-display);
+  --t-title1: var(--title-weight, 700) 28px / 1.15 var(--font-display);
   --t-title1-track: -0.02em;
-  --t-title2: 700 22px / 1.2 var(--font-display);
+  --t-title2: var(--title-weight, 700) 22px / 1.2 var(--font-display);
   --t-title2-track: -0.018em;
   --t-title3: 600 19px / 1.25 var(--font-display);
   --t-title3-track: -0.014em;
@@ -260,9 +260,26 @@
 :root[data-theme='dark'], [data-theme='dark'] { --sk-hi-mix: 8%; }
 [data-theme='light'] { --sk-hi-mix: 10%; }
 
-/* Effect hooks (theme engine): set on <html>, read by nothing yet. */
-:root[data-glass] { --glass: 1; }
+/* Theme shape and effects (lib/accounts/theme-apply.ts sets these flags on
+   <html>). With no flag set, nothing below applies, so the HolyArrs look is
+   exactly tokens.css. */
+:root[data-glass] { --glass: 1; --sidebar-bg: color-mix(in srgb, var(--sidebar-solid) 62%, transparent); }
 :root[data-glow] { --glow: 1; }
+/* A 2px edge drawn as a ring, so no layout moves. */
+:root[data-border] { --ring-dark: 0 0 0 var(--border-w) var(--line-strong); }
+:root[data-border] { --shadow-card: 0 1px 2px rgb(0 0 0 / 12%), var(--ring-dark); --shadow-lift: 0 2px 4px rgb(0 0 0 / 16%), 0 12px 28px rgb(0 0 0 / 22%), var(--ring-dark); }
+:root[data-shadow='none'] { --shadow-card: var(--ring-dark); --shadow-lift: var(--ring-dark); --shadow-modal: 0 0 0 1px var(--line-strong), var(--ring-dark); }
+/* Hard offset shadows in the text colour, like a printed sticker. */
+:root[data-shadow='hard'] { --shadow-card: 3px 3px 0 var(--text), var(--ring-dark); --shadow-lift: 5px 5px 0 var(--text), var(--ring-dark); --shadow-modal: 8px 8px 0 var(--text), var(--ring-dark); }
+:root[data-glow] { --shadow-card: 0 0 0 1px color-mix(in srgb, var(--accent) 28%, transparent), 0 0 18px color-mix(in srgb, var(--accent) 22%, transparent); --shadow-lift: 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent), 0 0 28px color-mix(in srgb, var(--accent) 32%, transparent); }
+:root[data-glow] :is(h1, h2) { text-shadow: 0 0 18px color-mix(in srgb, var(--accent) 45%, transparent); }
+/* Big titles: weight, case and tracking from the theme. */
+:root[data-title-case] :is(h1, h2, h3) { text-transform: var(--title-case); letter-spacing: var(--title-tracking); }
+/* Page parts set their own title font, so a theme that asks for display titles has to win here. */
+:root[data-title-case] :is(h1, h2) { font-family: var(--font-display) !important; font-weight: var(--title-weight) !important; }
+/* Backdrop pattern behind every page, fixed so it never scrolls with text. */
+:root[data-pattern='grid'] body { background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 32px 32px; background-attachment: fixed; }
+:root[data-pattern='dots'] body { background-image: radial-gradient(var(--line-strong) 1px, transparent 1.5px); background-size: 20px 20px; background-attachment: fixed; }
 
 /* A pixel font is never set tight: the tracking is forced here, not by a theme. */
 [data-font-pixel], [data-font-pixel] * { letter-spacing: var(--pixel-tracking) !important; word-spacing: .2em; }

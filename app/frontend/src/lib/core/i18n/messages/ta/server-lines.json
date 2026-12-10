@@ -2557,5 +2557,12 @@
 	"server.importer.the-folder-is-empty": "கோப்புறை காலியாக உள்ளது",
 	"server.importer.the-folder-is-not-there": "கோப்புறை இல்லை",
 	"server.mediaservers.plugin-not-running": "செருகுநிரல் இயங்கவில்லை",
-	"server.mediaservers.the-plugin-gave-watch-history-rows": "செருகுநிரல் பார்த்த வரலாற்றின் {n} வரிசைகளைத் தந்தது, முன்பு {had}; பழையவை வைக்கப்படுகின்றன"
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "செருகுநிரல் பார்த்த வரலாற்றின் {n} வரிசைகளைத் தந்தது, முன்பு {had}; பழையவை வைக்கப்படுகின்றன",
+	"server.accounts.a-theme-file-can-be-up": "தீம் கோப்பு 8 KB வரை இருக்கலாம்.",
+	"server.accounts.bad-theme-id": "தவறான தீம் id",
+	"server.accounts.custom-css-can-be-up-to": "தனிப்பயன் CSS 64 KB வரை இருக்கலாம்.",
+	"server.accounts.custom-css-can-t-contain-style": "தனிப்பயன் CSS-ல் </style> இருக்கக்கூடாது.",
+	"server.accounts.no-such-theme": "அப்படி ஒரு தீம் இல்லை",
+	"server.accounts.this-is-not-a-theme-file": "இது HolyArrs படிக்கக்கூடிய தீம் கோப்பு அல்ல ({error}).",
+	"server.accounts.you-can-keep-up-to-themes": "{ownthemesmax} தீம்கள் வரை வைத்திருக்கலாம். இன்னொன்றைச் சேர்க்க ஒன்றை நீக்கவும்."
 }

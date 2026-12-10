@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "Banner sa itaas",
 	"settings.appearance.motion": "Galaw",
 	"settings.appearance.motionNote": "Sumusunod sa setting na Reduce motion ng device mo",
-	"settings.appearance.motionReduce": "Binawasan"
+	"settings.appearance.motionReduce": "Binawasan",
+	"settings.appearance.themeAdmin": "Para sa lahat sa server na ito",
+	"settings.appearance.themeAdminDesc": "Ang owner at mga admin lang ang nakakakita nito.",
+	"settings.appearance.defaultTheme": "Default na tema",
+	"settings.appearance.defaultThemeDesc": "Ang nakikita ng mga bagong tao at ng mga sign-in page hangga't wala pang pumipili ng sarili nila.",
+	"settings.appearance.defaultSaved": "Na-save ang default na tema",
+	"settings.appearance.customCss": "Custom CSS",
+	"settings.appearance.customCssDesc": "Dagdag na style para sa bawat page at bawat tao. Naka-off bilang default.",
+	"settings.appearance.customCssWarn": "Puwedeng magbago ang mga page sa kahit anong update, kaya puwedeng tumigil gumana o magtago ng mga bagay ang custom CSS. Hindi kailanman may CSS ang mga ibinahaging file ng tema.",
+	"settings.appearance.cssSave": "I-save ang CSS",
+	"settings.appearance.cssSaved": "Na-save ang custom CSS"
 }

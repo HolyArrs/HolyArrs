@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "Верхний баннер",
 	"settings.appearance.motion": "Анимация",
 	"settings.appearance.motionNote": "Следует настройке «Уменьшить движение» на вашем устройстве",
-	"settings.appearance.motionReduce": "Уменьшено"
+	"settings.appearance.motionReduce": "Уменьшено",
+	"settings.appearance.themeAdmin": "Для всех на этом сервере",
+	"settings.appearance.themeAdminDesc": "Это видят только владелец и администраторы.",
+	"settings.appearance.defaultTheme": "Тема по умолчанию",
+	"settings.appearance.defaultThemeDesc": "Что видят новые люди и страницы входа, пока кто-то не выберет свою.",
+	"settings.appearance.defaultSaved": "Тема по умолчанию сохранена",
+	"settings.appearance.customCss": "Свой CSS",
+	"settings.appearance.customCssDesc": "Дополнительные стили для всех страниц и всех людей. По умолчанию выключено.",
+	"settings.appearance.customCssWarn": "Страницы могут меняться в любом обновлении, поэтому свой CSS может перестать работать или что-то скрыть. Файлы тем, которыми делятся, никогда не содержат CSS.",
+	"settings.appearance.cssSave": "Сохранить CSS",
+	"settings.appearance.cssSaved": "Свой CSS сохранён"
 }

@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "بنر بالا",
 	"settings.appearance.motion": "حرکت",
 	"settings.appearance.motionNote": "از تنظیم «کاهش حرکت» دستگاهت پیروی می‌کند",
-	"settings.appearance.motionReduce": "کاهش‌یافته"
+	"settings.appearance.motionReduce": "کاهش‌یافته",
+	"settings.appearance.themeAdmin": "برای همه در این سرور",
+	"settings.appearance.themeAdminDesc": "فقط مالک و مدیران این را می‌بینند.",
+	"settings.appearance.defaultTheme": "پوستهٔ پیش‌فرض",
+	"settings.appearance.defaultThemeDesc": "آنچه افراد جدید و صفحه‌های ورود می‌بینند تا کسی پوستهٔ خودش را انتخاب کند.",
+	"settings.appearance.defaultSaved": "پوستهٔ پیش‌فرض ذخیره شد",
+	"settings.appearance.customCss": "CSS سفارشی",
+	"settings.appearance.customCssDesc": "سبک‌های اضافه برای هر صفحه و هر نفر. به‌طور پیش‌فرض خاموش.",
+	"settings.appearance.customCssWarn": "صفحه‌ها ممکن است در هر به‌روزرسانی تغییر کنند، پس CSS سفارشی ممکن است از کار بیفتد یا چیزهایی را پنهان کند. فایل‌های پوستهٔ اشتراکی هرگز CSS ندارند.",
+	"settings.appearance.cssSave": "ذخیرهٔ CSS",
+	"settings.appearance.cssSaved": "CSS سفارشی ذخیره شد"
 }

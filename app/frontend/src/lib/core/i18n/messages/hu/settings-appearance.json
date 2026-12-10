@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "Felső sáv",
 	"settings.appearance.motion": "Mozgás",
 	"settings.appearance.motionNote": "Követi az eszköz Kevesebb mozgás beállítását",
-	"settings.appearance.motionReduce": "Csökkentett"
+	"settings.appearance.motionReduce": "Csökkentett",
+	"settings.appearance.themeAdmin": "Mindenkinek ezen a szerveren",
+	"settings.appearance.themeAdminDesc": "Ezt csak a tulajdonos és az adminok látják.",
+	"settings.appearance.defaultTheme": "Alapértelmezett téma",
+	"settings.appearance.defaultThemeDesc": "Amit az új emberek és a bejelentkezési oldalak látnak, amíg valaki nem választ sajátot.",
+	"settings.appearance.defaultSaved": "Alapértelmezett téma mentve",
+	"settings.appearance.customCss": "Egyéni CSS",
+	"settings.appearance.customCssDesc": "Extra stílusok minden oldalra és mindenkinek. Alapból ki van kapcsolva.",
+	"settings.appearance.customCssWarn": "Az oldalak bármelyik frissítéssel változhatnak, így az egyéni CSS leállhat vagy elrejthet dolgokat. A megosztott témafájlok soha nem tartalmaznak CSS-t.",
+	"settings.appearance.cssSave": "CSS mentése",
+	"settings.appearance.cssSaved": "Egyéni CSS mentve"
 }

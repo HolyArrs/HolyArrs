@@ -104,5 +104,7 @@
 	"frame.feeds.cleared": "Limpo do Gestor de downloads",
 	"frame.feeds.clearStill": "Ainda não limpo",
 	"frame.error.pageGone": "Esta página não existe. A ligação pode estar desatualizada ou mal escrita.",
-	"frame.layout.pluginPages": "Páginas de plugins"
+	"frame.layout.pluginPages": "Páginas de plugins",
+	"frame.layout.theme": "Tema",
+	"frame.layout.allThemes": "Todos os temas…"
 }

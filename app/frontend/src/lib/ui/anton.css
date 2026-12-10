@@ -1,4 +1,4 @@
-/* Anton, the tall headline face of the category tiles. Only the woff2 file:
+/* Anton, the tall headline face of the category tiles and of themes with Anton titles. Only the woff2 file:
    every browser the app supports reads it, so the older woff copy stays out. */
 @font-face {
 	font-family: 'Anton';

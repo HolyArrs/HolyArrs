@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "Bannerul de sus",
 	"settings.appearance.motion": "Mișcare",
 	"settings.appearance.motionNote": "Urmează setarea Reducerea mișcării a dispozitivului tău",
-	"settings.appearance.motionReduce": "Redus"
+	"settings.appearance.motionReduce": "Redus",
+	"settings.appearance.themeAdmin": "Pentru toți de pe acest server",
+	"settings.appearance.themeAdminDesc": "Doar proprietarul și administratorii văd asta.",
+	"settings.appearance.defaultTheme": "Temă implicită",
+	"settings.appearance.defaultThemeDesc": "Ce văd persoanele noi și paginile de conectare până când cineva își alege propria temă.",
+	"settings.appearance.defaultSaved": "Tema implicită a fost salvată",
+	"settings.appearance.customCss": "CSS personalizat",
+	"settings.appearance.customCssDesc": "Stiluri în plus pentru fiecare pagină și fiecare persoană. Oprit implicit.",
+	"settings.appearance.customCssWarn": "Paginile se pot schimba la orice actualizare, deci CSS-ul personalizat poate înceta să funcționeze sau poate ascunde lucruri. Fișierele de temă distribuite nu conțin niciodată CSS.",
+	"settings.appearance.cssSave": "Salvează CSS",
+	"settings.appearance.cssSaved": "CSS personalizat salvat"
 }

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { serverWords } from '#lib/core/i18n/server-words.ts';
-	import './anton.css';
+	import '#lib/ui/anton.css';
 	import Shelf from '#lib/ui/Shelf.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import { browseHref, type BrowseTile } from './search-browse.ts';

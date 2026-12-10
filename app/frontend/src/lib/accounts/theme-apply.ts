@@ -21,6 +21,9 @@ const COLOUR_BLIND: Record<Mode, Record<string, string>> = {
 	dark: { ok: '#56b4e9', wait: '#f0e442', fail: '#ff8c42', info: '#e19ccb' }
 };
 
+/** Every <html> switch a theme may set; app.html allows only these. */
+export const FLAGS = ['glass', 'glow', 'pattern', 'themeMotion', 'colourBlind', 'shadow', 'border', 'titleCase'];
+
 const FONTS: Record<string, string> = {
 	geist: "'Geist Variable', 'Geist', -apple-system, BlinkMacSystemFont, ui-sans-serif, system-ui, sans-serif",
 	anton: "'Anton', Impact, 'Arial Narrow', sans-serif",
@@ -56,6 +59,9 @@ export function paint(t: ThemeFile, o: ApplyOptions = {}): Painted {
 	if (t.effects.glow) flags.glow = '';
 	if (t.effects.pattern !== 'none') flags.pattern = t.effects.pattern;
 	if (t.effects.motion !== 'normal') flags.themeMotion = t.effects.motion;
+	if (t.shape.shadow !== 'soft') flags.shadow = t.shape.shadow;
+	if (t.shape.border > 1) flags.border = String(t.shape.border);
+	if (t.type.uppercase) flags.titleCase = '';
 	if (o.colourBlind) flags.colourBlind = '';
 	return { vars, flags };
 }
@@ -72,7 +78,7 @@ export function applyPainted(el: HTMLElement, p: Painted, mode: Mode) {
 	for (const name of [...el.style]) if (name.startsWith('--')) el.style.removeProperty(name);
 	for (const [k, v] of Object.entries(p.vars[mode] ?? {})) el.style.setProperty(k, v);
 	el.dataset.theme = mode;
-	for (const k of ['glass', 'glow', 'pattern', 'themeMotion', 'colourBlind']) delete el.dataset[k];
+	for (const k of FLAGS) delete el.dataset[k];
 	for (const [k, v] of Object.entries(p.flags)) el.dataset[k] = v;
 	const meta = el.ownerDocument.querySelector('meta[name=theme-color]');
 	const bg = p.vars[mode]?.['--bg'] ?? (mode === 'dark' ? '#0b0b0c' : '#ffffff');

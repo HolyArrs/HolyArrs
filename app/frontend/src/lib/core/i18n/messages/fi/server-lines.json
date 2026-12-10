@@ -2557,5 +2557,12 @@
 	"server.importer.the-folder-is-empty": "kansio on tyhjä",
 	"server.importer.the-folder-is-not-there": "kansiota ei ole",
 	"server.mediaservers.plugin-not-running": "laajennus ei ole käynnissä",
-	"server.mediaservers.the-plugin-gave-watch-history-rows": "laajennus antoi {n} katseluhistorian riviä, aiemmin {had}; vanhat säilytetään"
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "laajennus antoi {n} katseluhistorian riviä, aiemmin {had}; vanhat säilytetään",
+	"server.accounts.a-theme-file-can-be-up": "Teematiedosto voi olla enintään 8 KB.",
+	"server.accounts.bad-theme-id": "virheellinen teeman tunnus",
+	"server.accounts.custom-css-can-be-up-to": "Oma CSS voi olla enintään 64 KB.",
+	"server.accounts.custom-css-can-t-contain-style": "Oma CSS ei saa sisältää merkkijonoa </style>.",
+	"server.accounts.no-such-theme": "teemaa ei ole",
+	"server.accounts.this-is-not-a-theme-file": "Tämä ei ole teematiedosto, jonka HolyArrs pystyy lukemaan ({error}).",
+	"server.accounts.you-can-keep-up-to-themes": "Voit pitää enintään {ownthemesmax} teemaa. Poista yksi lisätäksesi uuden."
 }

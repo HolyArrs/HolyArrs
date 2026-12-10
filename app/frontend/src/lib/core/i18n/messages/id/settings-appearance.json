@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "Banner atas",
 	"settings.appearance.motion": "Gerakan",
 	"settings.appearance.motionNote": "Mengikuti pengaturan Kurangi gerakan di perangkatmu",
-	"settings.appearance.motionReduce": "Dikurangi"
+	"settings.appearance.motionReduce": "Dikurangi",
+	"settings.appearance.themeAdmin": "Untuk semua orang di server ini",
+	"settings.appearance.themeAdminDesc": "Hanya pemilik dan admin yang melihat ini.",
+	"settings.appearance.defaultTheme": "Tema bawaan",
+	"settings.appearance.defaultThemeDesc": "Yang dilihat orang baru dan halaman masuk sampai seseorang memilih temanya sendiri.",
+	"settings.appearance.defaultSaved": "Tema bawaan disimpan",
+	"settings.appearance.customCss": "CSS kustom",
+	"settings.appearance.customCssDesc": "Gaya tambahan untuk setiap halaman dan setiap orang. Mati secara bawaan.",
+	"settings.appearance.customCssWarn": "Halaman bisa berubah di pembaruan mana pun, jadi CSS kustom bisa berhenti bekerja atau menyembunyikan sesuatu. File tema yang dibagikan tidak pernah membawa CSS.",
+	"settings.appearance.cssSave": "Simpan CSS",
+	"settings.appearance.cssSaved": "CSS kustom disimpan"
 }

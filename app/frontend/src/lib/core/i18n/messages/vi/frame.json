@@ -104,5 +104,7 @@
 	"frame.feeds.cleared": "Đã dọn khỏi Trình tải",
 	"frame.feeds.clearStill": "Chưa dọn",
 	"frame.error.pageGone": "Trang này không tồn tại. Liên kết có thể đã cũ hoặc gõ sai.",
-	"frame.layout.pluginPages": "Trang của plugin"
+	"frame.layout.pluginPages": "Trang của plugin",
+	"frame.layout.theme": "Chủ đề",
+	"frame.layout.allThemes": "Tất cả chủ đề…"
 }

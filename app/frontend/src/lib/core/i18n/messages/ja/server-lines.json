@@ -2557,5 +2557,12 @@
 	"server.importer.the-folder-is-empty": "フォルダーが空です",
 	"server.importer.the-folder-is-not-there": "フォルダーがありません",
 	"server.mediaservers.plugin-not-running": "プラグインが動いていません",
-	"server.mediaservers.the-plugin-gave-watch-history-rows": "プラグインの視聴履歴が {n} 行でした（以前は {had} 行）。古い行はそのまま残します"
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "プラグインの視聴履歴が {n} 行でした（以前は {had} 行）。古い行はそのまま残します",
+	"server.accounts.a-theme-file-can-be-up": "テーマファイルは 8 KB までです。",
+	"server.accounts.bad-theme-id": "テーマ ID が正しくありません",
+	"server.accounts.custom-css-can-be-up-to": "カスタム CSS は 64 KB までです。",
+	"server.accounts.custom-css-can-t-contain-style": "カスタム CSS に </style> は含められません。",
+	"server.accounts.no-such-theme": "そのテーマはありません",
+	"server.accounts.this-is-not-a-theme-file": "HolyArrs で読めるテーマファイルではありません ({error})。",
+	"server.accounts.you-can-keep-up-to-themes": "テーマは {ownthemesmax} 個まで保存できます。追加するには 1 つ削除してください。"
 }

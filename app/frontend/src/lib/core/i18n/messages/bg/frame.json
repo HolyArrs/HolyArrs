@@ -104,5 +104,7 @@
 	"frame.feeds.cleared": "Изчистено от Програмата за изтегляне",
 	"frame.feeds.clearStill": "Още не е изчистено",
 	"frame.error.pageGone": "Тази страница не съществува. Връзката може да е стара или сгрешена.",
-	"frame.layout.pluginPages": "Страници на добавки"
+	"frame.layout.pluginPages": "Страници на добавки",
+	"frame.layout.theme": "Тема",
+	"frame.layout.allThemes": "Всички теми…"
 }

@@ -104,5 +104,7 @@
 	"frame.feeds.cleared": "Usunięto z klienta pobierania",
 	"frame.feeds.clearStill": "Jeszcze nieusunięte",
 	"frame.error.pageGone": "Ta strona nie istnieje. Link może być stary lub błędnie wpisany.",
-	"frame.layout.pluginPages": "Strony wtyczek"
+	"frame.layout.pluginPages": "Strony wtyczek",
+	"frame.layout.theme": "Motyw",
+	"frame.layout.allThemes": "Wszystkie motywy…"
 }

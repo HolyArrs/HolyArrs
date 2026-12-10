@@ -2557,5 +2557,12 @@
 	"server.importer.the-folder-is-empty": "폴더가 비어 있습니다",
 	"server.importer.the-folder-is-not-there": "폴더가 없습니다",
 	"server.mediaservers.plugin-not-running": "플러그인이 실행 중이 아닙니다",
-	"server.mediaservers.the-plugin-gave-watch-history-rows": "플러그인이 시청 기록 {n}행을 보냈습니다(이전 {had}행). 이전 기록은 유지됩니다"
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "플러그인이 시청 기록 {n}행을 보냈습니다(이전 {had}행). 이전 기록은 유지됩니다",
+	"server.accounts.a-theme-file-can-be-up": "테마 파일은 최대 8 KB입니다.",
+	"server.accounts.bad-theme-id": "잘못된 테마 ID",
+	"server.accounts.custom-css-can-be-up-to": "사용자 지정 CSS는 최대 64 KB입니다.",
+	"server.accounts.custom-css-can-t-contain-style": "사용자 지정 CSS에는 </style>을 넣을 수 없습니다.",
+	"server.accounts.no-such-theme": "그런 테마가 없습니다",
+	"server.accounts.this-is-not-a-theme-file": "HolyArrs가 읽을 수 있는 테마 파일이 아닙니다 ({error}).",
+	"server.accounts.you-can-keep-up-to-themes": "테마는 최대 {ownthemesmax}개까지 둘 수 있습니다. 새로 추가하려면 하나를 삭제하세요."
 }

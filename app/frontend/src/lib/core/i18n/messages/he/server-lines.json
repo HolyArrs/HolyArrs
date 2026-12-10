@@ -2557,5 +2557,12 @@
 	"server.importer.the-folder-is-empty": "התיקייה ריקה",
 	"server.importer.the-folder-is-not-there": "התיקייה לא קיימת",
 	"server.mediaservers.plugin-not-running": "התוסף לא פועל",
-	"server.mediaservers.the-plugin-gave-watch-history-rows": "התוסף החזיר {n} שורות היסטוריית צפייה, לעומת {had}; השורות הישנות נשמרות"
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "התוסף החזיר {n} שורות היסטוריית צפייה, לעומת {had}; השורות הישנות נשמרות",
+	"server.accounts.a-theme-file-can-be-up": "קובץ ערכת נושא יכול להגיע עד 8 KB.",
+	"server.accounts.bad-theme-id": "מזהה ערכת נושא לא תקין",
+	"server.accounts.custom-css-can-be-up-to": "CSS מותאם אישית יכול להגיע עד 64 KB.",
+	"server.accounts.custom-css-can-t-contain-style": "CSS מותאם אישית לא יכול להכיל </style>.",
+	"server.accounts.no-such-theme": "אין ערכת נושא כזו",
+	"server.accounts.this-is-not-a-theme-file": "זה לא קובץ ערכת נושא ש־HolyArrs יכול לקרוא ({error}).",
+	"server.accounts.you-can-keep-up-to-themes": "אפשר לשמור עד {ownthemesmax} ערכות נושא. מחקו אחת כדי להוסיף אחרת."
 }

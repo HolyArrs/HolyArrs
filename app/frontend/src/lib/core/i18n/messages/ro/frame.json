@@ -104,5 +104,7 @@
 	"frame.feeds.cleared": "Șters din Programul de descărcare",
 	"frame.feeds.clearStill": "Încă neșters",
 	"frame.error.pageGone": "Această pagină nu există. Linkul poate fi vechi sau greșit scris.",
-	"frame.layout.pluginPages": "Paginile pluginurilor"
+	"frame.layout.pluginPages": "Paginile pluginurilor",
+	"frame.layout.theme": "Temă",
+	"frame.layout.allThemes": "Toate temele…"
 }

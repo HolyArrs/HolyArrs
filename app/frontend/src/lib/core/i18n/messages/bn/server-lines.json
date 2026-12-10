@@ -2557,5 +2557,12 @@
 	"server.importer.the-folder-is-empty": "ফোল্ডারটি খালি",
 	"server.importer.the-folder-is-not-there": "ফোল্ডারটি নেই",
 	"server.mediaservers.plugin-not-running": "প্লাগইন চলছে না",
-	"server.mediaservers.the-plugin-gave-watch-history-rows": "প্লাগইন দেখার ইতিহাসের {n}টি সারি দিয়েছে, আগে ছিল {had}টি; পুরোনোগুলো রাখা হয়েছে"
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "প্লাগইন দেখার ইতিহাসের {n}টি সারি দিয়েছে, আগে ছিল {had}টি; পুরোনোগুলো রাখা হয়েছে",
+	"server.accounts.a-theme-file-can-be-up": "থিম ফাইল সর্বোচ্চ 8 KB হতে পারে।",
+	"server.accounts.bad-theme-id": "থিম id ভুল",
+	"server.accounts.custom-css-can-be-up-to": "কাস্টম CSS সর্বোচ্চ 64 KB হতে পারে।",
+	"server.accounts.custom-css-can-t-contain-style": "কাস্টম CSS-এ </style> থাকতে পারে না।",
+	"server.accounts.no-such-theme": "এমন কোনো থিম নেই",
+	"server.accounts.this-is-not-a-theme-file": "এটা এমন থিম ফাইল নয় যা HolyArrs পড়তে পারে ({error})।",
+	"server.accounts.you-can-keep-up-to-themes": "আপনি সর্বোচ্চ {ownthemesmax}টি থিম রাখতে পারেন। নতুন যোগ করতে একটি মুছুন।"
 }

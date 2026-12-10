@@ -104,5 +104,7 @@
 	"frame.feeds.cleared": "Notīrīts no Lejupielādētāja",
 	"frame.feeds.clearStill": "Vēl nav notīrīts",
 	"frame.error.pageGone": "Šīs lapas nav. Saite var būt veca vai nepareizi ierakstīta.",
-	"frame.layout.pluginPages": "Spraudņu lapas"
+	"frame.layout.pluginPages": "Spraudņu lapas",
+	"frame.layout.theme": "Motīvs",
+	"frame.layout.allThemes": "Visi motīvi…"
 }

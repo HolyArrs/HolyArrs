@@ -104,5 +104,7 @@
 	"frame.feeds.cleared": "ডাউনলোডার থেকে মোছা হয়েছে",
 	"frame.feeds.clearStill": "এখনও মোছা হয়নি",
 	"frame.error.pageGone": "এই পেজটি নেই। লিংকটি পুরনো বা ভুল লেখা হতে পারে।",
-	"frame.layout.pluginPages": "প্লাগইনের পাতা"
+	"frame.layout.pluginPages": "প্লাগইনের পাতা",
+	"frame.layout.theme": "থিম",
+	"frame.layout.allThemes": "সব থিম…"
 }

@@ -250,3 +250,57 @@ func merge(a, b map[string]string) map[string]string {
 	}
 	return out
 }
+
+// The sign-in pages see the server default theme before anyone signs in, and
+// the admin's custom CSS is its own public stylesheet, sent only when set.
+func TestSigninThemeAndCustomCSS(t *testing.T) {
+	f := gated(t, Options{})
+	own := ownerOf(t, f)
+	ana := join(t, f, invite(t, f, own, `{}`), "ana")
+	anon := client(t)
+
+	if _, st := call(t, anon, "GET", f.srv.URL+"/api/v1/auth/state", "", nil); !strings.Contains(st, `"theme":{"id":"holyarrs","mode":"system"`) || strings.Contains(st, `"custom_css"`) {
+		t.Fatalf("state before a default: %s", st)
+	}
+	if resp, out := own.do(t, f, "PUT", "/api/v1/settings/theme", `{"id":"holiday","mode":"dark"}`); resp.StatusCode != 200 {
+		t.Fatalf("owner default: %d %s", resp.StatusCode, out)
+	}
+	if _, st := call(t, anon, "GET", f.srv.URL+"/api/v1/auth/state", "", nil); !strings.Contains(st, `"theme":{"id":"holiday","mode":"dark"`) {
+		t.Fatalf("sign-in pages get the default: %s", st)
+	}
+	if resp, _ := call(t, anon, "GET", f.srv.URL+"/api/v1/public/custom.css", "", nil); resp.StatusCode != 204 {
+		t.Fatalf("no custom CSS: %d", resp.StatusCode)
+	}
+
+	// Only the owner or an admin reads or sets it.
+	if resp, _ := ana.do(t, f, "PUT", "/api/v1/settings/theme/css", `{"css":"body{color:red}"}`); resp.StatusCode != 403 {
+		t.Fatalf("member set custom CSS: %d", resp.StatusCode)
+	}
+	if resp, _ := ana.do(t, f, "GET", "/api/v1/settings/theme/css", ""); resp.StatusCode != 403 {
+		t.Fatalf("member read custom CSS: %d", resp.StatusCode)
+	}
+	for _, bad := range []string{`{"css":"a{}</style><script>alert(1)</script>"}`, `{"css":"` + strings.Repeat("a", customCSSMax+1) + `"}`} {
+		if resp, _ := own.do(t, f, "PUT", "/api/v1/settings/theme/css", bad); resp.StatusCode != 400 && resp.StatusCode != 413 {
+			t.Errorf("bad css %.30q: %d", bad, resp.StatusCode)
+		}
+	}
+	if resp, out := own.do(t, f, "PUT", "/api/v1/settings/theme/css", `{"css":"  .ui-sidebar { outline: 1px solid red }  "}`); resp.StatusCode != 200 || !strings.Contains(out, `"css":".ui-sidebar { outline: 1px solid red }"`) {
+		t.Fatalf("owner sets custom CSS: %d %s", resp.StatusCode, out)
+	}
+	resp, css := call(t, anon, "GET", f.srv.URL+"/api/v1/public/custom.css", "", nil)
+	if resp.StatusCode != 200 || resp.Header.Get("Content-Type") != "text/css; charset=utf-8" || resp.Header.Get("X-Content-Type-Options") != "nosniff" || css != ".ui-sidebar { outline: 1px solid red }" {
+		t.Fatalf("stylesheet: %d %q %q", resp.StatusCode, resp.Header.Get("Content-Type"), css)
+	}
+	if _, st := call(t, anon, "GET", f.srv.URL+"/api/v1/auth/state", "", nil); !strings.Contains(st, `"custom_css":true`) {
+		t.Fatalf("state says custom CSS is on: %s", st)
+	}
+	if _, me := ana.do(t, f, "GET", "/api/v1/auth/me", ""); !strings.Contains(me, `"custom_css":true`) {
+		t.Fatalf("me says custom CSS is on: %s", me)
+	}
+	if resp, _ := own.do(t, f, "PUT", "/api/v1/settings/theme/css", `{"css":""}`); resp.StatusCode != 200 {
+		t.Fatalf("turn off: %d", resp.StatusCode)
+	}
+	if resp, _ := call(t, anon, "GET", f.srv.URL+"/api/v1/public/custom.css", "", nil); resp.StatusCode != 204 {
+		t.Fatalf("custom CSS off: %d", resp.StatusCode)
+	}
+}

@@ -104,5 +104,7 @@
 	"frame.feeds.cleared": "ล้างออกจากตัวดาวน์โหลดแล้ว",
 	"frame.feeds.clearStill": "ยังไม่ได้ล้าง",
 	"frame.error.pageGone": "ไม่มีหน้านี้ ลิงก์อาจเก่าหรือพิมพ์ผิด",
-	"frame.layout.pluginPages": "หน้าของปลั๊กอิน"
+	"frame.layout.pluginPages": "หน้าของปลั๊กอิน",
+	"frame.layout.theme": "ธีม",
+	"frame.layout.allThemes": "ธีมทั้งหมด…"
 }

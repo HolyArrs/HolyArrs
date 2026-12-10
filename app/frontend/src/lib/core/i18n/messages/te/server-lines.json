@@ -2557,5 +2557,12 @@
 	"server.importer.the-folder-is-empty": "ఫోల్డర్ ఖాళీగా ఉంది",
 	"server.importer.the-folder-is-not-there": "ఫోల్డర్ లేదు",
 	"server.mediaservers.plugin-not-running": "ప్లగిన్ రన్ అవ్వడం లేదు",
-	"server.mediaservers.the-plugin-gave-watch-history-rows": "ప్లగిన్ {n} చూసిన చరిత్ర వరుసలు ఇచ్చింది, ఇంతకుముందు {had}; పాతవి ఉంచబడ్డాయి"
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "ప్లగిన్ {n} చూసిన చరిత్ర వరుసలు ఇచ్చింది, ఇంతకుముందు {had}; పాతవి ఉంచబడ్డాయి",
+	"server.accounts.a-theme-file-can-be-up": "థీమ్ ఫైల్ 8 KB వరకు ఉండవచ్చు.",
+	"server.accounts.bad-theme-id": "తప్పు థీమ్ id",
+	"server.accounts.custom-css-can-be-up-to": "కస్టమ్ CSS 64 KB వరకు ఉండవచ్చు.",
+	"server.accounts.custom-css-can-t-contain-style": "కస్టమ్ CSSలో </style> ఉండకూడదు.",
+	"server.accounts.no-such-theme": "అలాంటి థీమ్ లేదు",
+	"server.accounts.this-is-not-a-theme-file": "ఇది HolyArrs చదవగలిగే థీమ్ ఫైల్ కాదు ({error}).",
+	"server.accounts.you-can-keep-up-to-themes": "మీరు {ownthemesmax} థీమ్‌ల వరకు ఉంచుకోవచ్చు. మరొకటి జోడించడానికి ఒకటి తొలగించండి."
 }

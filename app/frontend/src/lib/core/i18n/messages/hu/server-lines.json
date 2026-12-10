@@ -2557,5 +2557,12 @@
 	"server.importer.the-folder-is-empty": "a mappa üres",
 	"server.importer.the-folder-is-not-there": "a mappa nem létezik",
 	"server.mediaservers.plugin-not-running": "a bővítmény nem fut",
-	"server.mediaservers.the-plugin-gave-watch-history-rows": "a bővítmény {n} sornyi megtekintési előzményt adott, korábban {had}; a régiek megmaradnak"
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "a bővítmény {n} sornyi megtekintési előzményt adott, korábban {had}; a régiek megmaradnak",
+	"server.accounts.a-theme-file-can-be-up": "Egy témafájl legfeljebb 8 KB lehet.",
+	"server.accounts.bad-theme-id": "érvénytelen témaazonosító",
+	"server.accounts.custom-css-can-be-up-to": "Az egyéni CSS legfeljebb 64 KB lehet.",
+	"server.accounts.custom-css-can-t-contain-style": "Az egyéni CSS nem tartalmazhat </style> részt.",
+	"server.accounts.no-such-theme": "nincs ilyen téma",
+	"server.accounts.this-is-not-a-theme-file": "Ez nem olyan témafájl, amit a HolyArrs be tud olvasni ({error}).",
+	"server.accounts.you-can-keep-up-to-themes": "Legfeljebb {ownthemesmax} témát tarthatsz meg. Törölj egyet, hogy újat adhass hozzá."
 }

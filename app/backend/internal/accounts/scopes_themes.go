@@ -16,4 +16,10 @@ func init() {
 	RoutePerms["GET /api/v1/settings/theme"] = webserver.NeedUsers
 	RouteScopes["GET /api/v1/settings/theme"] = webserver.ScopeAdmin
 	RoutePerms["PUT /api/v1/settings/theme"] = webserver.NeedUsers
+	RoutePerms["GET /api/v1/settings/theme/css"] = webserver.NeedUsers
+	RouteScopes["GET /api/v1/settings/theme/css"] = webserver.ScopeAdmin
+	RoutePerms["PUT /api/v1/settings/theme/css"] = webserver.NeedUsers
+	// The custom stylesheet is public: the sign-in pages use it too, and it holds no secrets.
+	RoutePerms["GET /api/v1/public/custom.css"] = webserver.NeedPublic
+	RouteScopes["GET /api/v1/public/custom.css"] = webserver.ScopeAdmin
 }

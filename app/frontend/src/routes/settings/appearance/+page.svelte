@@ -5,7 +5,7 @@
 	import SegmentedControl from '#lib/ui/SegmentedControl.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import { DEFAULT_RATINGS, MAX_RATINGS, RATING_SOURCES, ratingPicks, resetRatingPicks, setRatingPick } from '#lib/ui/rating-picks.svelte.ts';
-	import { theme, setTheme, type ThemeChoice, motionPref, setMotionPref, type MotionChoice, backdrop, setBackdrop, type Backdrop, ABOUT_ITEMS, aboutIsDefault, aboutPicks, resetAboutPicks, setAboutPick, Table, LanguagePicker, LanguageRetry } from '#lib/accounts/index.ts';
+	import { ThemePicker, ThemeAdmin, motionPref, setMotionPref, type MotionChoice, backdrop, setBackdrop, type Backdrop, ABOUT_ITEMS, aboutIsDefault, aboutPicks, resetAboutPicks, setAboutPick, Table, LanguagePicker, LanguageRetry } from '#lib/accounts/index.ts';
 	import { onMount } from 'svelte';
 	import { api } from '#lib/core/api.ts';
 	import { plainMessage as message } from '#lib/core/settings.ts';
@@ -18,7 +18,6 @@
 	const aboutGroups = ['Information', 'Production', 'Links', 'Ratings', 'Feel'] as const;
 	const isDefault = $derived(!ratingPicks.custom && ratingPicks.list.length === DEFAULT_RATINGS.length && DEFAULT_RATINGS.every((r) => ratingPicks.list.includes(r)));
 
-	let themeChoice = $state<ThemeChoice>(theme.choice);
 	let backdropChoice = $state<Backdrop>(backdrop.value);
 	const backdrops = $derived<{ value: Backdrop; label: string }[]>([
 		{ value: 'plain', label: t('settings.appearance.plain') },
@@ -33,11 +32,6 @@
 	const looks = $derived<{ value: Look; label: string }[]>([
 		{ value: 'full', label: t('settings.appearance.lookFull') },
 		{ value: 'minimal', label: t('settings.appearance.lookMinimal') }
-	]);
-	const themes = $derived<{ value: ThemeChoice; label: string; icon: 'sun' | 'moon' | 'settings' }[]>([
-		{ value: 'light', label: t('settings.appearance.light'), icon: 'sun' },
-		{ value: 'dark', label: t('settings.appearance.dark'), icon: 'moon' },
-		{ value: 'system', label: t('settings.appearance.automatic'), icon: 'settings' }
 	]);
 
 	// App-wide looks (settings people only): trailers and the sign-in page.
@@ -124,11 +118,15 @@
 
 <PageHeader title={t('settings.appearance.title')} />
 
-<SettingsCard id="theme-card" title={t('settings.appearance.theme')} description={t('settings.appearance.savedHere')} icon="appearance">
-	<div id="theme" tabindex="-1">
-		<SegmentedControl label={t('settings.appearance.theme')} options={themes} bind:value={themeChoice} onchange={(v) => setTheme(v)} />
-	</div>
+<SettingsCard id="theme-card" title={t('accounts.theme.themesTitle')} description={t('accounts.theme.themesDesc')} icon="appearance">
+	<div id="theme" tabindex="-1"><ThemePicker /></div>
 </SettingsCard>
+
+{#if session.s.role === 'owner' || session.s.role === 'admin'}
+	<SettingsCard id="theme-admin-card" title={t('settings.appearance.themeAdmin')} description={t('settings.appearance.themeAdminDesc')} icon="appearance">
+		<ThemeAdmin />
+	</SettingsCard>
+{/if}
 
 <SettingsCard id="look-card" title={t('settings.appearance.look')} description={t('settings.appearance.lookDesc')} icon="appearance">
 	<div id="look" tabindex="-1">

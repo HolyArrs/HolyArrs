@@ -2557,5 +2557,12 @@
 	"server.importer.the-folder-is-empty": "資料夾是空的",
 	"server.importer.the-folder-is-not-there": "資料夾不存在",
 	"server.mediaservers.plugin-not-running": "外掛未執行",
-	"server.mediaservers.the-plugin-gave-watch-history-rows": "外掛給出了 {n} 列觀看紀錄，之前為 {had} 列；舊紀錄已保留"
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "外掛給出了 {n} 列觀看紀錄，之前為 {had} 列；舊紀錄已保留",
+	"server.accounts.a-theme-file-can-be-up": "主題檔案最大 8 KB。",
+	"server.accounts.bad-theme-id": "主題 ID 無效",
+	"server.accounts.custom-css-can-be-up-to": "自訂 CSS 最大 64 KB。",
+	"server.accounts.custom-css-can-t-contain-style": "自訂 CSS 不能包含 </style>。",
+	"server.accounts.no-such-theme": "沒有這個主題",
+	"server.accounts.this-is-not-a-theme-file": "這不是 HolyArrs 能讀取的主題檔案({error})。",
+	"server.accounts.you-can-keep-up-to-themes": "最多可保留 {ownthemesmax} 個主題。刪除一個才能新增。"
 }

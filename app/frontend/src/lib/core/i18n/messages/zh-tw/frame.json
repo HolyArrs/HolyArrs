@@ -104,5 +104,7 @@
 	"frame.feeds.cleared": "已從下載器清除",
 	"frame.feeds.clearStill": "尚未清除",
 	"frame.error.pageGone": "此頁面不存在。連結可能已過期或輸入錯誤。",
-	"frame.layout.pluginPages": "外掛頁面"
+	"frame.layout.pluginPages": "外掛頁面",
+	"frame.layout.theme": "主題",
+	"frame.layout.allThemes": "所有主題…"
 }

@@ -2557,5 +2557,12 @@
 	"server.importer.the-folder-is-empty": "ഫോൾഡർ ശൂന്യമാണ്",
 	"server.importer.the-folder-is-not-there": "ഫോൾഡർ നിലവിലില്ല",
 	"server.mediaservers.plugin-not-running": "പ്ലഗിൻ പ്രവർത്തിക്കുന്നില്ല",
-	"server.mediaservers.the-plugin-gave-watch-history-rows": "പ്ലഗിൻ {n} കണ്ട ചരിത്ര വരികൾ നൽകി, മുമ്പ് {had}; പഴയവ സൂക്ഷിച്ചിരിക്കുന്നു"
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "പ്ലഗിൻ {n} കണ്ട ചരിത്ര വരികൾ നൽകി, മുമ്പ് {had}; പഴയവ സൂക്ഷിച്ചിരിക്കുന്നു",
+	"server.accounts.a-theme-file-can-be-up": "ഒരു തീം ഫയൽ 8 KB വരെ ആകാം.",
+	"server.accounts.bad-theme-id": "തെറ്റായ തീം id",
+	"server.accounts.custom-css-can-be-up-to": "കസ്റ്റം CSS 64 KB വരെ ആകാം.",
+	"server.accounts.custom-css-can-t-contain-style": "കസ്റ്റം CSS-ൽ </style> പാടില്ല.",
+	"server.accounts.no-such-theme": "അങ്ങനെയൊരു തീം ഇല്ല",
+	"server.accounts.this-is-not-a-theme-file": "ഇത് HolyArrs-ന് വായിക്കാനാകുന്ന തീം ഫയലല്ല ({error}).",
+	"server.accounts.you-can-keep-up-to-themes": "{ownthemesmax} തീമുകൾ വരെ സൂക്ഷിക്കാം. മറ്റൊന്ന് ചേർക്കാൻ ഒന്ന് ഇല്ലാതാക്കുക."
 }

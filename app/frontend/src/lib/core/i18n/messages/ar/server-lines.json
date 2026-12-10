@@ -2557,5 +2557,12 @@
 	"server.importer.the-folder-is-empty": "المجلد فارغ",
 	"server.importer.the-folder-is-not-there": "المجلد غير موجود",
 	"server.mediaservers.plugin-not-running": "الإضافة لا تعمل",
-	"server.mediaservers.the-plugin-gave-watch-history-rows": "أعطت الإضافة {n} من صفوف سجل المشاهدة بعد أن كانت {had}؛ تم الاحتفاظ بالصفوف القديمة"
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "أعطت الإضافة {n} من صفوف سجل المشاهدة بعد أن كانت {had}؛ تم الاحتفاظ بالصفوف القديمة",
+	"server.accounts.a-theme-file-can-be-up": "يمكن أن يصل ملف السمة إلى 8 KB.",
+	"server.accounts.bad-theme-id": "معرّف سمة غير صالح",
+	"server.accounts.custom-css-can-be-up-to": "يمكن أن يصل CSS المخصص إلى 64 KB.",
+	"server.accounts.custom-css-can-t-contain-style": "لا يمكن أن يحتوي CSS المخصص على </style>.",
+	"server.accounts.no-such-theme": "لا توجد سمة كهذه",
+	"server.accounts.this-is-not-a-theme-file": "هذا ليس ملف سمة يستطيع HolyArrs قراءته ({error}).",
+	"server.accounts.you-can-keep-up-to-themes": "يمكنك الاحتفاظ بما يصل إلى {ownthemesmax} سمة. احذف واحدة لإضافة أخرى."
 }

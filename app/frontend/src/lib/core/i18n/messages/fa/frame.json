@@ -104,5 +104,7 @@
 	"frame.feeds.cleared": "از دانلودر پاک شد",
 	"frame.feeds.clearStill": "هنوز پاک نشده",
 	"frame.error.pageGone": "این صفحه وجود ندارد. شاید پیوند قدیمی یا اشتباه باشد.",
-	"frame.layout.pluginPages": "صفحه‌های افزونه"
+	"frame.layout.pluginPages": "صفحه‌های افزونه",
+	"frame.layout.theme": "پوسته",
+	"frame.layout.allThemes": "همهٔ پوسته‌ها…"
 }
