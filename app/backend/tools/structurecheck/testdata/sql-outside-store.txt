@@ -7,6 +7,7 @@ app/backend/internal/alerts/shows.go
 app/backend/internal/core/jobs/jobs.go
 app/backend/internal/core/jobs/schedule.go
 app/backend/internal/core/parts/control.go
+app/backend/internal/core/parts/import_pause.go
 app/backend/internal/core/secrets/secrets.go
 app/backend/internal/discover/calendar.go
 app/backend/internal/discover/calendar_waiting.go
@@ -126,6 +127,7 @@ app/backend/internal/migrate/apply_items.go
 app/backend/internal/migrate/apply_settings.go
 app/backend/internal/migrate/apply_titles.go
 app/backend/internal/migrate/backup_files.go
+app/backend/internal/migrate/link_empty.go
 app/backend/internal/migrate/moves.go
 app/backend/internal/migrate/past_history.go
 app/backend/internal/movies/collections.go
