@@ -35,7 +35,7 @@
 	"settings.requests.plexFriends": "Zahrnúť priateľov z Plexu",
 	"settings.requests.plexFriendsHint": "Priatelia, ktorých ste naimportovali z Plexu. Ich zoznamy na pozeranie sa čítajú cez vaše prepojenie s Plexom a platia Limity každého z nich.",
 	"settings.requests.plexFriendsNoLink": "Najprv prepojte Plex v Nastavenia › Prihlásenie.",
-	"settings.requests.plexFriendsNone": "Z Plexu zatiaľ nikto nie je naimportovaný.",
+	"settings.requests.plexFriendsNone": "Z Plexu zatiaľ nikto nie je naimportovaný",
 	"settings.requests.plexFriendsRead": "Zoznam na pozeranie skontrolovaný {when}",
 	"settings.requests.plexFriendsNotYet": "Zoznam na pozeranie zatiaľ neskontrolovaný",
 	"settings.requests.plexFriendsAsked": "Žiadosti: {n}",

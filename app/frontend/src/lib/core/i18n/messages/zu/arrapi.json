@@ -57,6 +57,7 @@
 	"arrapi.keys.revoke": "Hoxisa",
 	"arrapi.ai.title": "Xhuma uhlelo lwe-AI",
 	"arrapi.ai.startAgain": "Qala futhi ohlelweni lwakho lwe-AI.",
+	"arrapi.ai.linkGone": "Lesi sixhumanisi siphelelwe yisikhathi noma asiphelele.",
 	"arrapi.ai.loading": "Iyalayisha…",
 	"arrapi.ai.connected": "I-{name} ixhunyiwe",
 	"arrapi.ai.connectedBody": "Buyela ku-{name}; ungavala le thebhu. Ukuze uyinqamule kamuva, hoxisa ukhiye wayo ngaphansi kwe-Izilungiselelo, Izinhlelo ze-AI.",

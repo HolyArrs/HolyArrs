@@ -37,7 +37,7 @@
 	"settings.requests.plexFriends": "Plex دوست شامل کریں",
 	"settings.requests.plexFriendsHint": "وہ دوست جنہیں آپ نے Plex سے درآمد کیا۔ ان کی واچ لسٹس آپ کے Plex لنک سے پڑھی جاتی ہیں، اور ہر دوست کی حدیں لاگو ہوتی ہیں۔",
 	"settings.requests.plexFriendsNoLink": "پہلے ترتیبات › سائن ان میں Plex جوڑیں۔",
-	"settings.requests.plexFriendsNone": "ابھی Plex سے کوئی درآمد نہیں ہوا۔",
+	"settings.requests.plexFriendsNone": "ابھی Plex سے کوئی درآمد نہیں ہوا",
 	"settings.requests.plexFriendsRead": "واچ لسٹ جانچی گئی {when}",
 	"settings.requests.plexFriendsNotYet": "واچ لسٹ ابھی نہیں جانچی گئی",
 	"settings.requests.plexFriendsAsked": "درخواستیں: {n}",

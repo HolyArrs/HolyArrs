@@ -37,7 +37,7 @@
 	"settings.requests.plexFriends": "Përfshi miqtë e Plex",
 	"settings.requests.plexFriendsHint": "Miqtë që importuat nga Plex. Listat e tyre të shikimit lexohen përmes lidhjes suaj Plex, dhe zbatohen Kufijtë e secilit mik.",
 	"settings.requests.plexFriendsNoLink": "Lidhni së pari Plex te Cilësimet › Hyrja.",
-	"settings.requests.plexFriendsNone": "Ende askush i importuar nga Plex.",
+	"settings.requests.plexFriendsNone": "Ende askush i importuar nga Plex",
 	"settings.requests.plexFriendsRead": "Lista e shikimit u kontrollua {when}",
 	"settings.requests.plexFriendsNotYet": "Lista e shikimit ende e pakontrolluar",
 	"settings.requests.plexFriendsAsked": "Kërkesa: {n}",

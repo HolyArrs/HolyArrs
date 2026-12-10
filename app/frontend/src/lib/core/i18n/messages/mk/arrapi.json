@@ -57,6 +57,7 @@
 	"arrapi.keys.revoke": "Поништи",
 	"arrapi.ai.title": "Поврзи AI апликација",
 	"arrapi.ai.startAgain": "Почнете одново од вашата AI апликација.",
+	"arrapi.ai.linkGone": "Оваа врска е истечена или е нецелосна.",
 	"arrapi.ai.loading": "Се вчитува…",
 	"arrapi.ai.connected": "{name} е поврзан",
 	"arrapi.ai.connectedBody": "Вратете се во {name}; може да го затворите ова јазиче. За подоцна да го исклучите, поништете го неговиот клуч под Поставки, AI апликации.",

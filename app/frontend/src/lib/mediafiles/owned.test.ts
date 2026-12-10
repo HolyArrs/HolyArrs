@@ -27,7 +27,7 @@ describe('stubTitle', () => {
 		expect(markFor('partial')?.state).toBe('partial');
 		expect(markFor('downloading', 42)).toEqual({ state: 'downloading', label: 'Downloading 42%' });
 		expect(markFor('requested')?.state).toBe('requested');
-		expect(markFor('approved')?.label).toBe('Approved, waiting for a copy');
+		expect(markFor('approved')?.label).toBe('Approved · looking for a copy');
 		expect(markFor('declined')?.state).toBe('declined');
 		expect(markFor('missing')?.label).toBe('Waiting for a copy');
 	});

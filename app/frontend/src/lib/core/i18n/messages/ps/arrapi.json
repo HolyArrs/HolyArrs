@@ -57,6 +57,7 @@
 	"arrapi.keys.revoke": "لغوه کول",
 	"arrapi.ai.title": "AI اپ وصل کړئ",
 	"arrapi.ai.startAgain": "له خپل AI اپ څخه بیا پیل کړئ.",
+	"arrapi.ai.linkGone": "د دې لېنک موده پوره شوې یا نیمګړی دی.",
 	"arrapi.ai.loading": "پورته کېږي…",
 	"arrapi.ai.connected": "{name} وصل دی",
 	"arrapi.ai.connectedBody": "بېرته {name} ته لاړ شئ؛ دا ټب بندولی شئ. د وروسته بېلولو لپاره یې کیلي په تنظیماتو، AI اپونو کې لغوه کړئ.",

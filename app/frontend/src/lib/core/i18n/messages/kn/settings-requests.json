@@ -37,7 +37,7 @@
 	"settings.requests.plexFriends": "Plex ಸ್ನೇಹಿತರನ್ನು ಸೇರಿಸಿ",
 	"settings.requests.plexFriendsHint": "ನೀವು Plex ನಿಂದ ಆಮದು ಮಾಡಿದ ಸ್ನೇಹಿತರು. ಅವರ ವಾಚ್‌ಲಿಸ್ಟ್‌ಗಳನ್ನು ನಿಮ್ಮ Plex ಲಿಂಕ್ ಮೂಲಕ ಓದಲಾಗುತ್ತದೆ, ಮತ್ತು ಪ್ರತಿ ಸ್ನೇಹಿತರ ಮಿತಿಗಳು ಅನ್ವಯಿಸುತ್ತವೆ.",
 	"settings.requests.plexFriendsNoLink": "ಮೊದಲು ಸೆಟ್ಟಿಂಗ್‌ಗಳು › ಸೈನ್ ಇನ್ ನಲ್ಲಿ Plex ಲಿಂಕ್ ಮಾಡಿ.",
-	"settings.requests.plexFriendsNone": "ಇನ್ನೂ Plex ನಿಂದ ಯಾರನ್ನೂ ಆಮದು ಮಾಡಿಲ್ಲ.",
+	"settings.requests.plexFriendsNone": "ಇನ್ನೂ Plex ನಿಂದ ಯಾರನ್ನೂ ಆಮದು ಮಾಡಿಲ್ಲ",
 	"settings.requests.plexFriendsRead": "ವಾಚ್‌ಲಿಸ್ಟ್ ಪರಿಶೀಲಿಸಿದ್ದು {when}",
 	"settings.requests.plexFriendsNotYet": "ವಾಚ್‌ಲಿಸ್ಟ್ ಇನ್ನೂ ಪರಿಶೀಲಿಸಿಲ್ಲ",
 	"settings.requests.plexFriendsAsked": "ವಿನಂತಿಗಳು: {n}",

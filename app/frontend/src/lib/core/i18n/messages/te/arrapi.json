@@ -57,6 +57,7 @@
 	"arrapi.keys.revoke": "రద్దు",
 	"arrapi.ai.title": "AI యాప్‌ను కనెక్ట్ చేయండి",
 	"arrapi.ai.startAgain": "మీ AI యాప్ నుండి మళ్లీ ప్రారంభించండి.",
+	"arrapi.ai.linkGone": "ఈ లింక్ గడువు ముగిసింది లేదా అసంపూర్ణంగా ఉంది.",
 	"arrapi.ai.loading": "లోడ్ అవుతోంది…",
 	"arrapi.ai.connected": "{name} కనెక్ట్ అయింది",
 	"arrapi.ai.connectedBody": "{name}కి తిరిగి వెళ్లండి; ఈ ట్యాబ్ మూసివేయవచ్చు. తర్వాత డిస్‌కనెక్ట్ చేయడానికి, సెట్టింగ్‌లు, AI యాప్‌లలో దాని కీని రద్దు చేయండి.",

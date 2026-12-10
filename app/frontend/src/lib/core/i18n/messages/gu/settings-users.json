@@ -100,7 +100,7 @@
 	"settings.users.preset": "પ્રીસેટ",
 	"settings.users.comingSoon": "જલ્દી આવી રહ્યું છે",
 	"settings.users.custom": "કસ્ટમ",
-	"settings.users.customHint": "નીચેની સ્વિચનું તમારું પોતાનું મિશ્રણ. પ્રીસેટ પસંદ કરવાથી તે બદલાય છે; પાછું મેળવવા ફરી Custom પસંદ કરો.",
+	"settings.users.customHint": "નીચેની સ્વિચનું તમારું પોતાનું મિશ્રણ. પ્રીસેટ પસંદ કરવાથી તે બદલાય છે; પાછું મેળવવા ફરી કસ્ટમ પસંદ કરો.",
 	"settings.users.ageRating": "ઉંમર રેટિંગ",
 	"settings.users.newPasswordFor": "{name} માટે નવો પાસવર્ડ",
 	"settings.users.passwordNote": "જ્યારે {name} પોતાનો પાસવર્ડ ભૂલી જાય ત્યારે આ વાપરો. તેઓ બધે સાઇન આઉટ થાય છે અને નવા સાથે ફરી સાઇન ઇન કરે છે. તેમને રૂબરૂ કહો.",
