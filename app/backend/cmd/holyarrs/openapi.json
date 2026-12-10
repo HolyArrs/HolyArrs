@@ -6022,7 +6022,7 @@
             "type": "string"
           },
           "site": {
-            "description": "Built-in site for format site: knaben, torrentscsv, subsplease, nyaa, yts, iptorrents or thepiratebay. Nyaa searches its anime categories through its RSS. YTS searches movies from yts.pw through its JSON API.",
+            "description": "Built-in site for format site: knaben, torrentscsv, subsplease, nyaa, yts, iptorrents, thepiratebay or limetorrents. Nyaa searches its anime categories through its RSS. YTS searches movies from yts.pw through its JSON API.",
             "enum": [
               "knaben",
               "torrentscsv",
@@ -6030,7 +6030,8 @@
               "nyaa",
               "yts",
               "iptorrents",
-              "thepiratebay"
+              "thepiratebay",
+              "limetorrents"
             ],
             "type": "string"
           },
@@ -6289,7 +6290,7 @@
             "type": "string"
           },
           "site": {
-            "description": "Built-in site for format site: knaben, torrentscsv, subsplease, nyaa, yts, iptorrents or thepiratebay. Nyaa searches its anime categories through its RSS. YTS searches movies from yts.pw through its JSON API.",
+            "description": "Built-in site for format site: knaben, torrentscsv, subsplease, nyaa, yts, iptorrents, thepiratebay or limetorrents. Nyaa searches its anime categories through its RSS. YTS searches movies from yts.pw through its JSON API.",
             "enum": [
               "knaben",
               "torrentscsv",
@@ -6297,7 +6298,8 @@
               "nyaa",
               "yts",
               "iptorrents",
-              "thepiratebay"
+              "thepiratebay",
+              "limetorrents"
             ],
             "type": "string"
           },
