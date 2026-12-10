@@ -564,7 +564,7 @@ func (s *Service) recordFound(ctx context.Context, lf mediafiles.LibraryFolder, 
 	}
 	n := 0
 	for _, v := range vs {
-		if v.SharedFolder || v.FolderName == "" || !filepath.IsLocal(v.FolderName) {
+		if v.FolderName == "" || !filepath.IsLocal(v.FolderName) || v.SharedFolder && !s.cutsFolderScanner(ctx, v) {
 			continue
 		}
 		if lf.Kind == "music" {
@@ -600,7 +600,10 @@ func (s *Service) recordFound(ctx context.Context, lf mediafiles.LibraryFolder, 
 				continue
 			}
 			var exists int
-			_ = s.Store.Read().QueryRowContext(ctx, "SELECT count(*) FROM files WHERE version_id = ? AND relative_path = ?", v.ID, vid.Path).Scan(&exists)
+			// Two cuts sharing a folder (#1790): a file another cut's Version
+			// has is not new.
+			_ = s.Store.Read().QueryRowContext(ctx, "SELECT count(*) FROM files WHERE relative_path = ? AND (version_id = ? OR ? AND version_id IN (SELECT id FROM versions WHERE title_id = ?))",
+				vid.Path, v.ID, v.SharedFolder, v.TitleID).Scan(&exists)
 			if exists > 0 {
 				continue
 			}

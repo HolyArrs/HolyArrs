@@ -13,6 +13,7 @@ DELETE /api/v1/backups/{name} auth=owner scope=admin assurance=true part=core
 DELETE /api/v1/bridges/{id} auth=settings scope=write assurance=false part=core
 DELETE /api/v1/downloaders/{id} auth=settings scope=write assurance=false part=core
 DELETE /api/v1/explore/strip/counts auth=signed_in scope=write assurance=false part=media
+DELETE /api/v1/followed-groups/{id} auth=settings scope=write assurance=false part=core
 DELETE /api/v1/held auth=manage_library scope=write assurance=false part=media
 DELETE /api/v1/held/{id} auth=manage_library scope=write assurance=false part=media
 DELETE /api/v1/hidden/{id} auth=users scope=admin assurance=false part=media
@@ -41,6 +42,7 @@ DELETE /api/v1/sources/{id} auth=settings scope=write assurance=false part=core
 DELETE /api/v1/storage-groups/{id} auth=settings scope=write assurance=false part=core
 DELETE /api/v1/subtitle-sites/{id} auth=settings scope=write assurance=false part=subtitles
 DELETE /api/v1/titles/{id}/follow auth=signed_in scope=write assurance=false part=title
+DELETE /api/v1/titles/{id}/leftovers/{fid} auth=manage_library scope=write assurance=false part=title
 DELETE /api/v1/titles/{id}/versions/{vid} auth=manage_library scope=write assurance=false part=title
 DELETE /api/v1/turned-down auth=manage_library scope=write assurance=false part=media
 DELETE /api/v1/turned-down/{id} auth=manage_library scope=write assurance=false part=media
@@ -112,6 +114,7 @@ GET /api/v1/backups/{name} auth=owner scope=admin assurance=true part=core
 GET /api/v1/bridges auth=manage_library scope=read assurance=false part=core
 GET /api/v1/calendar auth=signed_in scope=read assurance=false part=media
 GET /api/v1/collections auth=signed_in scope=read assurance=false part=movies
+GET /api/v1/collections/missing auth=signed_in scope=read assurance=false part=movies
 GET /api/v1/collections/{id} auth=signed_in scope=read assurance=false part=movies
 GET /api/v1/data-packs auth=owner scope=admin assurance=false part=core
 GET /api/v1/data-packs/{id} auth=owner scope=admin assurance=false part=core
@@ -153,6 +156,8 @@ GET /api/v1/explore/tail auth=signed_in scope=read assurance=false part=media
 GET /api/v1/explore/title-stats auth=owner scope=admin assurance=false part=media
 GET /api/v1/explore/top auth=signed_in scope=read assurance=false part=media
 GET /api/v1/extras/{kind}/{id} auth=signed_in scope=read assurance=false part=media
+GET /api/v1/followed-groups auth=settings scope=admin assurance=false part=core
+GET /api/v1/followed-groups/releases auth=settings scope=admin assurance=false part=core
 GET /api/v1/health auth=manage_library scope=read assurance=false part=core
 GET /api/v1/health/checks auth=manage_library scope=read assurance=false part=core
 GET /api/v1/health/disks auth=manage_library scope=read assurance=false part=core
@@ -540,6 +545,8 @@ POST /api/v1/explore/strip/counts auth=signed_in scope=write assurance=false par
 POST /api/v1/files/{id}/subtitles/choices auth=manage_library scope=write assurance=false part=subtitles
 POST /api/v1/files/{id}/subtitles/choose auth=manage_library scope=write assurance=false part=subtitles
 POST /api/v1/files/{id}/subtitles/translate auth=manage_library scope=write assurance=false part=subtitles
+POST /api/v1/followed-groups auth=settings scope=write assurance=false part=core
+POST /api/v1/followed-groups/releases/{id}/download auth=settings scope=write assurance=false part=core
 POST /api/v1/health/checks/run auth=manage_library scope=write assurance=false part=core
 POST /api/v1/hidden auth=users scope=admin assurance=false part=media
 POST /api/v1/holding/clean auth=manage_library scope=write assurance=false part=media
@@ -670,11 +677,15 @@ POST /api/v1/subtitles/{id}/sync/undo auth=manage_library scope=write assurance=
 POST /api/v1/subtitles/{id}/turn-down auth=manage_library scope=write assurance=false part=subtitles
 POST /api/v1/system/key-kit auth=owner scope=admin assurance=true part=core
 POST /api/v1/titles auth=manage_library scope=write assurance=false part=movies
+POST /api/v1/titles/delete auth=manage_library scope=write assurance=false part=media
 POST /api/v1/titles/refresh auth=manage_library scope=write assurance=false part=media
+POST /api/v1/titles/relink auth=manage_library scope=write assurance=false part=media
+POST /api/v1/titles/relink/suggest auth=manage_library scope=write assurance=false part=media
 POST /api/v1/titles/{id}/delete auth=manage_library scope=write assurance=false part=title
 POST /api/v1/titles/{id}/files/{fid}/keep-and-add auth=manage_library scope=write assurance=false part=title
 POST /api/v1/titles/{id}/leftovers/match auth=manage_library scope=write assurance=false part=title
 POST /api/v1/titles/{id}/leftovers/unmatch auth=manage_library scope=write assurance=false part=title
+POST /api/v1/titles/{id}/leftovers/{fid}/version auth=manage_library scope=write assurance=false part=title
 POST /api/v1/titles/{id}/move auth=manage_library scope=write assurance=false part=title
 POST /api/v1/titles/{id}/refresh auth=manage_library scope=write assurance=false part=title
 POST /api/v1/titles/{id}/rename auth=manage_library scope=write assurance=false part=title
@@ -722,6 +733,7 @@ PUT /api/v1/auth/settings auth=owner scope=admin assurance=true part=core
 PUT /api/v1/auth/setup/account auth=owner scope=admin assurance=false part=core
 PUT /api/v1/auth/sso auth=owner scope=admin assurance=true part=core
 PUT /api/v1/backups/settings auth=settings scope=write assurance=false part=core
+PUT /api/v1/collections/{id}/keep auth=manage_library scope=write assurance=false part=movies
 PUT /api/v1/downloaders/{id} auth=settings scope=write assurance=false part=core
 PUT /api/v1/downloaders/{id}/items/{hash}/files auth=manage_library scope=admin assurance=false part=core
 PUT /api/v1/downloaders/{id}/items/{hash}/trackers auth=manage_library scope=write assurance=false part=core
@@ -730,6 +742,7 @@ PUT /api/v1/downloads/{id}/edition auth=manage_library scope=write assurance=fal
 PUT /api/v1/downloads/{id}/files auth=manage_library scope=admin assurance=false part=core
 PUT /api/v1/downloads/{id}/piece-order auth=manage_library scope=admin assurance=false part=core
 PUT /api/v1/episodes/{id} auth=manage_library scope=write assurance=false part=shows
+PUT /api/v1/followed-groups/{id} auth=settings scope=write assurance=false part=core
 PUT /api/v1/library-folders/{id} auth=settings scope=write assurance=false part=core
 PUT /api/v1/library-folders/{id}/path auth=settings scope=write assurance=false part=core
 PUT /api/v1/library/cleanup-rules/{id} auth=users scope=admin assurance=false part=media
