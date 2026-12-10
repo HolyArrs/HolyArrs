@@ -1,0 +1,21 @@
+{
+	"setup.reconnect": "ਮੁੜ ਜੋੜੋ",
+	"setup.testNow": "ਹੁਣੇ ਜਾਂਚੋ",
+	"setup.movies": "ਫ਼ਿਲਮਾਂ",
+	"setup.tvShows": "TV ਸ਼ੋਅ",
+	"setup.music": "ਸੰਗੀਤ",
+	"setup.subtitles": "ਸਬਟਾਈਟਲ",
+	"setup.fullPath": "ਪੂਰਾ ਫੋਲਡਰ ਪਾਥ ਵਰਤੋ, ਜਿਵੇਂ {path}।",
+	"setup.folderUsed": "ਇਹ ਫੋਲਡਰ ਪਹਿਲਾਂ ਹੀ ਵਰਤਿਆ ਜਾ ਰਿਹਾ ਹੈ, ਜਾਂ ਕਿਸੇ ਵਰਤੇ ਜਾ ਰਹੇ ਫੋਲਡਰ ਦੇ ਅੰਦਰ ਹੈ।",
+	"setup.folderMissing": "ਉਹ ਫੋਲਡਰ ਮੌਜੂਦ ਨਹੀਂ। ਪਾਥ ਜਾਂਚੋ।",
+	"setup.addFolderOrOff": "ਫੋਲਡਰ ਜੋੜੋ, ਜਾਂ ਹੁਣ ਲਈ ਛੱਡੋ ਦਬਾਓ।",
+	"setup.notAnswering": "HolyArrs ਜਵਾਬ ਨਹੀਂ ਦੇ ਰਿਹਾ। ਥੋੜ੍ਹੀ ਦੇਰ ਬਾਅਦ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+	"setup.addUserPasswordHint": "ਯੂਜ਼ਰਨੇਮ ਅਤੇ ਪਾਸਵਰਡ ਪਾਓ।",
+	"setup.folders": "ਫੋਲਡਰ",
+	"setup.downloader": "ਡਾਊਨਲੋਡਰ",
+	"setup.source": "ਸਰੋਤ",
+	"setup.alertsNeedKeyOne": "ਅਲਰਟ: 1 ਨੂੰ ਕੁੰਜੀ ਚਾਹੀਦੀ ਹੈ",
+	"setup.alertsNeedKey": "ਅਲਰਟ: {n} ਨੂੰ ਕੁੰਜੀ ਚਾਹੀਦੀ ਹੈ",
+	"setup.folderNoAccess": "HolyArrs ਇਹ ਫੋਲਡਰ ਨਹੀਂ ਖੋਲ੍ਹ ਸਕਦਾ। ਇਸਦੀਆਂ ਇਜਾਜ਼ਤਾਂ ਜਾਂਚੋ।",
+	"setup.folderCantUse": "HolyArrs ਇਹ ਫੋਲਡਰ ਨਹੀਂ ਵਰਤ ਸਕਦਾ। ਪਾਥ ਜਾਂਚੋ।"
+}

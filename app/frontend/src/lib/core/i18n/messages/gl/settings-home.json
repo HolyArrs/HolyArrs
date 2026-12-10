@@ -1,0 +1,10 @@
+{
+	"settings.home.advanced": "Avanzado",
+	"settings.home.page": "{group} · páxina",
+	"settings.home.title": "Axustes",
+	"settings.home.search": "Buscar axustes",
+	"settings.home.matching": "Axustes coincidentes",
+	"settings.home.noMatch": "Ningún axuste coincide",
+	"settings.home.noMatchText": "Proba outra palabra, como cartafol, clave ou contrasinal.",
+	"settings.home.clear": "Limpar a busca"
+}

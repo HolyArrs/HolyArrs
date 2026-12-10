@@ -23,6 +23,8 @@
 	"settings.search.refuseEarlyHint": "Probablement són falsos. Tria un llançament els continua mostrant, amb un avís.",
 	"settings.search.refuseTiny": "Descarta els falsos per mida i tipus de fitxer",
 	"settings.search.refuseTinyHint": "Llançaments massa petits, fitxers buits, vídeos tallats i .wmv o .asf amb noms d'HD",
+	"settings.search.wrongAudio": "Rebutja les baixades amb l'àudio equivocat",
+	"settings.search.wrongAudioHint": "Si falta un idioma que demana la Versió, es rebutja el llançament i es torna a cercar. Les pistes sense idioma esperen a Revisió.",
 	"settings.search.grace": "Hores que un Llançament pot ser anticipat",
 	"settings.search.graceHint": "Per als fusos horaris. Per defecte, 24.",
 	"settings.search.floors": "Comprova la mida dels fitxers en importar",

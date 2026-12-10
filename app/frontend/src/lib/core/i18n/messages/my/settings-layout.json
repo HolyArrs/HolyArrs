@@ -1,0 +1,15 @@
+{
+	"settings.layout.settings": "ဆက်တင်များ",
+	"settings.layout.home": "ပင်မ",
+	"settings.layout.sections": "ဆက်တင် အပိုင်းများ",
+	"settings.layout.needsAttention": "ဂရုပြုရန် လိုသည်",
+	"settings.layout.needsAttentionLower": "ဂရုပြုရန် လိုသည်",
+	"settings.layout.blocked": "၎င်းကို သင် မပြောင်းနိုင်ပါ",
+	"settings.layout.backToSettings": "ဆက်တင်များသို့ ပြန်သွားရန်",
+	"settings.layout.setPasswordFirst": "စကားဝှက် အရင်သတ်မှတ်ပါ",
+	"settings.layout.setPasswordDesc": "ကီးများ၊ စကားဝှက်များ၊ လူများနှင့် backup များအတွက် HolyArrs စကားဝှက် လိုအပ်သည်။ သင့်တွင် မရှိသေးပါ။",
+	"settings.layout.setPasswordLabel": "စကားဝှက် သတ်မှတ်ရန်",
+	"settings.layout.signInAgainTitle": "အရင် ပြန်ဝင်ပါ",
+	"settings.layout.confirmPasswordLabel": "သင့်စကားဝှက်ကို အတည်ပြုပါ",
+	"settings.layout.confirmPasswordDesc": "ကီးများ၊ စကားဝှက်များ၊ လူများနှင့် backup များအတွက် သင့်စကားဝှက် လိုအပ်သည်။ ၁၀ မိနစ် အသုံးဝင်သည်။"
+}

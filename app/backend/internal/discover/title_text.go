@@ -55,7 +55,8 @@ func FillText(r *http.Request, p metadata.Provider, items []ItemView) {
 }
 
 func applyTitleText(v *TitleView, x metadata.TitleText) {
-	if x.Name != "" {
+	// The user's own title stays in every language.
+	if x.Name != "" && !v.CustomName {
 		v.Name = x.Name
 	}
 	if x.Overview != "" {

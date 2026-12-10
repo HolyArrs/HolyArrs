@@ -223,6 +223,8 @@
 	"settings.index.downloaders.remove-defaults.what-removing-a-download-does-by-default.words": "alisin i-delete ang mga file tinanggihan maghanap ulit remove delete files turned down search again",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.label": "Subukan ang susunod na Downloader",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.words": "fallback downloader fallback downloader",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.label": "Mag-download nang kusa",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.words": "itigil awtomatiko download mano-mano",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.label": "Mga segundo sa pagitan ng mga padala sa isang Downloader",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.words": "pagkaantala segundo ipadala delay seconds send",
 	"settings.index.pick-rules.pick-rules-card.quality.label": "Kalidad",

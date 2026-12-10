@@ -35,7 +35,7 @@
 	"settings.requests.plexFriends": "Inclou els amics de Plex",
 	"settings.requests.plexFriendsHint": "Amics que has importat de Plex. Les seves llistes de seguiment es llegeixen amb el teu enllaç de Plex, i s'apliquen els Límits de cada amic.",
 	"settings.requests.plexFriendsNoLink": "Enllaça primer Plex a Configuració › Inici de sessió.",
-	"settings.requests.plexFriendsNone": "Encara no s'ha importat ningú de Plex.",
+	"settings.requests.plexFriendsNone": "Encara no s'ha importat ningú de Plex",
 	"settings.requests.plexFriendsRead": "Llista de seguiment revisada {when}",
 	"settings.requests.plexFriendsNotYet": "Llista de seguiment encara no revisada",
 	"settings.requests.plexFriendsAsked": "Sol·licituds: {n}",
@@ -83,5 +83,9 @@
 	"settings.requests.cleanupOn": "A {service} · {size}",
 	"settings.requests.cleanupRemove": "Elimina",
 	"settings.requests.plexAdd": "Afegeix els títols sol·licitats a les llistes de seguiment de Plex",
-	"settings.requests.plexAddHint": "Cadascú ho activa per a si mateix a El meu compte. Un títol afegit a mà no es treu mai."
+	"settings.requests.plexAddHint": "Cadascú ho activa per a si mateix a El meu compte. Un títol afegit a mà no es treu mai.",
+	"settings.requests.favourites": "Preferits de Jellyfin i Emby",
+	"settings.requests.favouritesDesc": "No tenen llista de seguiment, així que el títol es marca quan arriba.",
+	"settings.requests.favouritesOn": "Marca els títols sol·licitats com a preferits",
+	"settings.requests.favouritesOnHint": "Cadascú ho activa per a si mateix a El meu compte. Un preferit marcat a mà no es treu mai."
 }

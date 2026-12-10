@@ -183,3 +183,13 @@ export interface ReleaseCheck {
 	/** Adds the movie and sends the release; rejects to keep the sheet open. */
 	pick(r: ReleaseView): Promise<void>;
 }
+
+// Rough age words for a release row: minutes under 1 hour, hours under 72 hours, then days, months and years.
+export function releaseAge(iso: string, now: number = Date.now()): string {
+	const ms = Math.max(0, now - Date.parse(iso));
+	const h = ms / 36e5;
+	if (h < 1) return t('mediafiles.releaseSheet.minutes', { n: Math.floor(ms / 6e4) });
+	if (h < 72) return t('mediafiles.releaseSheet.hours', { n: Math.floor(h) });
+	const d = h / 24;
+	return d < 60 ? t('mediafiles.releaseSheet.days', { n: Math.round(d) }) : d < 365 ? t('mediafiles.releaseSheet.months', { n: Math.round(d / 30) }) : t('mediafiles.releaseSheet.years', { n: Math.round(d / 365) });
+}

@@ -113,5 +113,9 @@
 	"settings.pickRuleEdit.device.fire_tv": "Fire TV",
 	"settings.pickRuleEdit.device.roku": "Roku",
 	"settings.pickRuleEdit.device.chromecast": "Chromecast",
-	"settings.pickRuleEdit.device.web_browser": "مرورگر وب"
+	"settings.pickRuleEdit.device.web_browser": "مرورگر وب",
+	"settings.pickRuleEdit.spanishVersions": "نسخه‌های اسپانیایی",
+	"settings.pickRuleEdit.spanishVersionsHint": "دوبله‌های اسپانیایی دلخواه را انتخاب کنید: کاستیلی از اسپانیا یا Latino از آمریکای لاتین. نسخه‌ای که در نامش نسخه ندارد هرگز جای نسخهٔ انتخابی را نمی‌گیرد. هیچ: هر کدام.",
+	"settings.pickRuleEdit.spanishCast": "کاستیلی (اسپانیا)",
+	"settings.pickRuleEdit.spanishLat": "Latino"
 }

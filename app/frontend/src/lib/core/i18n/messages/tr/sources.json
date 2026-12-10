@@ -87,6 +87,7 @@
 	"sources.uses.feed": "en yenilerin listesi",
 	"sources.uses.hand": "elle arama",
 	"sources.uses.none": "kullanılmıyor",
+	"sources.uses.onlyIfEmpty": "yalnızca diğerleri bir şey bulamazsa",
 	"sources.bridge.removeTitle": "{name} kaldırılsın mı?",
 	"sources.bridge.find": "Ağımda {name} bul",
 	"sources.bridge.noneFound": "Ağında hiçbir {name} yanıt vermedi.",
@@ -102,5 +103,19 @@
 	"sources.bridge.brings.stays": "İndeksleyicilerin {name} içinde kurulu kalır.",
 	"sources.bridge.brings.had": "{n} indeksleyici zaten burada",
 	"sources.bridge.brings.hadFrom": "{apps} üzerinden içe aktarıldı",
-	"sources.bridge.brings.keyKept": "Zaten kullandıkları anahtar için alanı boş bırak."
+	"sources.bridge.brings.keyKept": "Zaten kullandıkları anahtar için alanı boş bırak.",
+	"sources.groups.title": "Takip edilen gruplar",
+	"sources.groups.subtitle": "Takip ettiğin sürüm gruplarının yeni sürümleri, akış denetiminin okuduğu şekliyle.",
+	"sources.groups.placeholder": "Sürüm grubu, ör. FLUX",
+	"sources.groups.follow": "Takip et",
+	"sources.groups.auto": "Kendiliğinden indir",
+	"sources.groups.none": "Henüz hiçbir grubu takip etmiyorsun.",
+	"sources.groups.emptyTitle": "Henüz sürüm yok",
+	"sources.groups.emptyText": "Takip ettiğin grupların sürümleri bir sonraki akış denetiminden itibaren burada görünür. Akış denetimi 15 dakikada bir çalışır.",
+	"sources.groups.seeders": "Gönderenler: {n}",
+	"sources.groups.inLibrary": "Kitaplıkta: {name}",
+	"sources.groups.add": "Ekle",
+	"sources.groups.download": "İndir",
+	"sources.groups.sent": "Gönderildi",
+	"sources.groups.sentTo": "{name} uygulamasına gönderildi"
 }

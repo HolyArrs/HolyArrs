@@ -187,6 +187,11 @@
 	// What the ask is for, in words that fit a card.
 	const kindOf = (a: Ask) => t(a.kind === 'show' ? 'requests.kind.show' : a.kind === 'artist' ? 'requests.kind.artist' : 'requests.kind.movie');
 	const wants = (a: Ask) => askedFor(a, { seasons: ctx.info(a)?.seasons.length });
+	// The Library folder chosen when asking, while the request waits; approving uses it unless another is picked.
+	const folderWord = (a: Ask) => {
+		const f = a.state === 'asked' && a.library_folder_id ? ctx.foldersFor(a).find((x) => x.id === a.library_folder_id) : undefined;
+		return f ? t('requests.board.folder', { name: f.label || f.path }) : '';
+	};
 
 	// Approving shows its answer on the card for a beat, then the card leaves (Undo stays in the toast).
 	let approving = $state(new Set<number>());
@@ -409,7 +414,7 @@
 						{#if wide}<img class="ban-img" src={wide} alt="" loading="lazy" decoding="async" />{:else if photo}<span class="ban-img" aria-hidden="true" style:background-image={`url("${photo}")`}></span>{:else if a.poster}<span class="ban-img soft" aria-hidden="true" style:background-image={`url("${proxied(a.poster)}")`}></span>{/if}
 					</div>
 					<div class="top">
-						<div class="ban-cap">{#if ctx.isNew(a.id)}<span class="new-mark" data-testid="ask-new">{t('requests.board.new')}</span>{/if}<h2 class="ban-t">{a.name}</h2><span class="ban-f">{#if qualityTag(a)}<span class="ap4k-tag" title={t('requests.board.qualityTitle', { quality: qualityTag(a) })}>{qualityTag(a)}</span>{/if}{[kindOf(a), a.year, wants(a)].filter(Boolean).join(' · ')}</span></div>
+						<div class="ban-cap">{#if ctx.isNew(a.id)}<span class="new-mark" data-testid="ask-new">{t('requests.board.new')}</span>{/if}<h2 class="ban-t">{a.name}</h2><span class="ban-f">{#if qualityTag(a)}<span class="ap4k-tag" title={t('requests.board.qualityTitle', { quality: qualityTag(a) })}>{qualityTag(a)}</span>{/if}{[kindOf(a), a.year, wants(a)].filter(Boolean).join(' · ')}{#if folderWord(a)}<span class="ban-folder" data-testid="ask-folder">{` · ${folderWord(a)}`}</span>{/if}</span></div>
 					</div>
 					<div class="sheet-b">
 					<div class="body">

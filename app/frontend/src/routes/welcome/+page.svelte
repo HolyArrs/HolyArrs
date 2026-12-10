@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
-	import { SetupBar, firstOpen, stepsFor, phaseOf, phasesFor, stepFromName, resumeStep, nextStep, prevStep, type Plan, type Step } from '#lib/setup/index.ts';
+	import { SetupBar, firstOpen, stepsFor, phaseOf, phasesFor, stepFromName, resumeStep, nextStep, prevStep, type Phase, type Plan, type Step } from '#lib/setup/index.ts';
 	import { LinkServers, type Library, type ServerKind } from '#lib/setup/index.ts';
 	import { trailButtons } from '#lib/setup/index.ts';
 	import { createWelcomeParts } from '#lib/setup/index.ts';
@@ -381,6 +381,8 @@
 	});
 	let linkOpen = $state<ServerKind | null>(null); // Hands-off needs no folders, so that to-do is neither counted nor shown.
 	const todoLeft = $derived(sourcesStep.todo.filter((i) => !(handsOff && i.path === '/settings/library-folders')));
+	// Steps left unset show an empty circle in the step bar, not a tick.
+	const skippedPhases = $derived<Phase[]>(todoLeft.flatMap((i) => (i.path === '/settings/library-folders' ? ['folders'] : i.path === '/settings/downloaders' ? ['downloads'] : i.path === '/settings/sources' ? ['sources'] : [])));
 	const head = $derived(welcomeHead({ firstRun, step, linkOpen, linkSub, chooseSub, importing: bring.importing, importName: bring.headKind ? appName(bring.headKind as AppKind) : '', readOpen: sourcesStep.moveStep === 'read', todo: todoLeft.length, bringFolders: !!bring.pending }));
 </script>
 <svelte:head><title>{head.h} · HolyArrs</title></svelte:head>
@@ -395,7 +397,7 @@
 		<span class="corner"><IconButton icon="chevronLeft" variant="glass" label={t('welcome.back')} onclick={back} disabled={busy} /></span>
 	{/if}
 	{#if firstRun}
-		<SetupBar current={phaseOf(step)} phases={phasesFor(plan)} reach={phaseOf(reached)} onpick={(p) => !busy && go(p as Step)} />
+		<SetupBar current={phaseOf(step)} phases={phasesFor(plan)} reach={phaseOf(reached)} skipped={skippedPhases} onpick={(p) => !busy && go(p as Step)} />
 	{/if}
 	<header class="head">
 		<h1 id="welcome-title" tabindex="-1">{head.h}</h1>

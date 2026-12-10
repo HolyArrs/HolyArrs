@@ -174,6 +174,7 @@
 	"library.import.askScanRestOne": "1 folder bifat nu e încă preluat. Dacă scanezi restul, bifa lui dispare. Scanezi restul?",
 	"library.import.askScanRestMany": "{n} foldere bifate nu sunt încă preluate. Dacă scanezi restul, bifele lor dispar. Scanezi restul?",
 	"library.import.notCount": "{n} nepreluate. Motivele sunt în lista de mai jos.",
+	"library.import.extraCount": "Înregistrate ca copii în plus ale unor titluri deja în Bibliotecă: {n}.",
 	"library.import.first": "Primele {limit} dosare, până la {next}.",
 	"library.import.adoptFolder": "Preia {folder}",
 	"library.import.orOne": "Sau unul dintre acestea",
@@ -414,6 +415,8 @@
 	"library.stats.unit.play.other": "{n} redări",
 	"library.byHand.askReplaceOne": "1 fișier înlocuiește un fișier aflat deja în Bibliotecă. Fișierul vechi merge în Șterse recent. Importi?",
 	"library.byHand.askReplaceMany": "{n} fișiere înlocuiesc fișiere aflate deja în Bibliotecă. Fișierele vechi merg în Șterse recent. Importi?",
+	"library.byHand.askReplaceOneForGood": "1 fișier înlocuiește un fișier aflat deja în Bibliotecă. Fișierul vechi este șters definitiv, fără anulare. Importi?",
+	"library.byHand.askReplaceManyForGood": "{n} fișiere înlocuiesc fișiere aflate deja în Bibliotecă. Fișierele vechi sunt șterse definitiv, fără anulare. Importi?",
 	"library.import.interruptedLeft": "Un import s-a oprit la {done} din {total} foldere pentru că ai părăsit pagina lui. Scanează din nou ca să preiei restul; folderele deja preluate rămân cum sunt.",
 	"library.import.interruptedSignedOut": "Un import s-a oprit la {done} din {total} foldere pentru că autentificarea ta a expirat. Scanează din nou ca să preiei restul; folderele deja preluate rămân cum sunt.",
 	"library.import.stillTrying": "HolyArrs nu răspunde; încă încearcă.",
@@ -514,5 +517,9 @@
 	"library.deleted.deleteFailed": "Fișierele nu au putut fi șterse",
 	"library.import.seasonsHave": "Episoadele pe care le am, plus cele viitoare",
 	"library.import.seasonsHaveHelp": "Episoadele pe care le ai deja primesc în continuare copii mai bune, plus tot ce apare de azi încolo. Episoadele vechi lipsă nu sunt căutate.",
-	"library.import.keepOff": "Intră cu „Menține la zi” oprit, așa cum este setat în <a>Valori implicite pentru filme și seriale</a>."
+	"library.import.keepOff": "Intră cu „Menține la zi” oprit, așa cum este setat în <a>Valori implicite pentru filme și seriale</a>.",
+	"library.report.seasonFolders.one": "Dosare de sezon schimbate pe {n} titlu",
+	"library.report.seasonFolders.many": "Dosare de sezon schimbate pe {n} titluri",
+	"library.report.seasonFolders.partOne": "Dosare de sezon schimbate pe {ok} din {total} titlu",
+	"library.report.seasonFolders.partMany": "Dosare de sezon schimbate pe {ok} din {total} titluri"
 }

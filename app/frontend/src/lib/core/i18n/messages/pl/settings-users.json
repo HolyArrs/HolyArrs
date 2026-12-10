@@ -140,5 +140,10 @@
 	"settings.users.showFolder": "Folder seriali",
 	"settings.users.musicFolder": "Folder muzyki",
 	"settings.users.sameAsSettings": "Domyślny",
-	"settings.users.foldersHint": "Gdzie zapisywane są zatwierdzone prośby tej osoby. Nigdy tego nie widzi. Domyślny używa Reguł próśb."
+	"settings.users.foldersHint": "Gdzie zapisywane są zatwierdzone prośby tej osoby. Nigdy tego nie widzi. Domyślny używa Reguł próśb.",
+	"settings.users.libraryAccess": "Dostęp do biblioteki",
+	"settings.users.libraryAccessHint": "Po wyłączeniu ta osoba nigdy tego nie zobaczy.",
+	"settings.users.accessMovies": "Filmy",
+	"settings.users.accessShows": "Seriale",
+	"settings.users.accessMusic": "Muzyka"
 }

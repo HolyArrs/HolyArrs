@@ -89,7 +89,7 @@
 	"ui.titleReviews.someone": "Isang tao",
 	"ui.titleReviews.watchingNow": "{count} ang nanonood ngayon",
 	"ui.titleReviews.noScoreYet": "Wala pang score.",
-	"ui.titleReviews.nothingHereYet": "Wala pa rito.",
+	"ui.titleReviews.nothingHereYet": "Wala pa rito",
 	"ui.titleReviews.showIt": "Ipakita",
 	"ui.titleReviews.more": "Higit pa",
 	"ui.titleReviews.fromAuthor": "mula kay {author}",
@@ -210,6 +210,7 @@
 	"ui.titleStatus.missing": "Nawawala",
 	"ui.titleStatus.waiting": "Naghihintay",
 	"ui.titleStatus.approved": "Naaprubahan",
+	"ui.titleStatus.approvedLooking": "Naaprubahan · naghahanap ng kopya",
 	"ui.titleStatus.declined": "Tinanggihan",
 	"ui.titleStatus.failed": "Nabigo",
 	"ui.titleStatus.comingSoon": "Malapit na",
@@ -234,5 +235,6 @@
 	"ui.ask.turnOff": "I-off",
 	"ui.ask.markFailed": "Markahang bigo",
 	"ui.ask.reset": "I-reset",
-	"ui.ask.import": "I-import"
+	"ui.ask.import": "I-import",
+	"ui.chip.excluded": "hindi kasama"
 }

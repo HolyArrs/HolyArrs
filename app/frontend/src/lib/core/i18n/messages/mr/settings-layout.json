@@ -1,0 +1,15 @@
+{
+	"settings.layout.settings": "सेटिंग्ज",
+	"settings.layout.home": "मुख्यपृष्ठ",
+	"settings.layout.sections": "सेटिंग्ज विभाग",
+	"settings.layout.needsAttention": "लक्ष द्यायला हवे",
+	"settings.layout.needsAttentionLower": "लक्ष द्यायला हवे",
+	"settings.layout.blocked": "तुम्ही हे बदलू शकत नाही",
+	"settings.layout.backToSettings": "सेटिंग्जकडे परत",
+	"settings.layout.setPasswordFirst": "आधी पासवर्ड सेट करा",
+	"settings.layout.setPasswordDesc": "की, पासवर्ड, लोक आणि बॅकअपसाठी HolyArrs पासवर्ड लागतो. तुमच्याकडे अजून तो नाही.",
+	"settings.layout.setPasswordLabel": "पासवर्ड सेट करा",
+	"settings.layout.signInAgainTitle": "आधी पुन्हा साइन इन करा",
+	"settings.layout.confirmPasswordLabel": "तुमचा पासवर्ड पुष्टी करा",
+	"settings.layout.confirmPasswordDesc": "की, पासवर्ड, लोक आणि बॅकअपसाठी तुमचा पासवर्ड लागतो. 10 मिनिटे वैध."
+}

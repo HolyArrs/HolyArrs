@@ -101,6 +101,12 @@
 	"shows.versions.cancel": "Zrušit",
 	"shows.versions.save": "Uložit",
 	"shows.versions.addButton": "Přidat Verzi",
+	"shows.versions.newSeasons": "Nové řady do jiné složky",
+	"shows.versions.newSeasonsIntro": "Díly, které už máte, zůstanou, kde jsou. Nová složka dostane jen chybějící a budoucí díly.",
+	"shows.versions.newSeasonsLabel": "Nové řady",
+	"shows.versions.newSeasonsGo": "Stáhnout chybějící díly",
+	"shows.versions.newSeasonsSearching": "Hledají se chybějící díly seriálu {name}",
+	"shows.versions.newSeasonsNoFolder": "Nejdřív přidejte jinou složku seriálů, do které HolyArrs smí zapisovat (Nastavení > Složky knihovny).",
 	"shows.sheet.noSubs": "Bez titulků",
 	"shows.sheet.default": "Výchozí",
 	"shows.sheet.noneSet": "{head} · nenastaveno",
@@ -227,5 +233,10 @@
 	"shows.page.packAtATime": "Epizod najednou: {n}",
 	"shows.tools.packNote": "Tato sezóna se bere z balíčku po {n} epizodách.",
 	"shows.tools.getNext": "Stáhnout dalších {n} epizod",
-	"shows.page.packOneAtATime": "1 epizoda najednou"
+	"shows.page.packOneAtATime": "1 epizoda najednou",
+	"shows.page.seasonFolders": "Složky sérií",
+	"shows.page.seasonFoldersFollow": "Podle nastavení názvů",
+	"shows.page.seasonFoldersOn": "Složka pro každou řadu",
+	"shows.page.seasonFoldersOff": "Epizody přímo ve složce seriálu",
+	"shows.page.seasonFoldersRename": "Teď se nic nepřesune. Soubory se přesunou, až je přejmenujete."
 }

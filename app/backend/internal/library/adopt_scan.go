@@ -59,6 +59,9 @@ func (s *Service) handleScanLibrary(ctx context.Context, r *jobs.Run) error {
 	if err != nil {
 		return err
 	}
+	if lf.Kind != "music" {
+		s.recordPlanCopies(ctx, lf, &p, JobActor(r))
+	}
 	r.SetResult(map[string]any{"dry_run": true, "plan": p})
 	s.Emit(ctx, &domain.Event{Actor: JobActor(r), Kind: domain.EventLibraryScanned, JobID: &r.Job.ID,
 		Summary: fmt.Sprintf("Scanned %s: %d matched, %d unsure, %d unmatched", p.Path, p.Counts["matched"], p.Counts["unsure"], p.Counts["unmatched"]),
@@ -561,7 +564,7 @@ func (s *Service) recordFound(ctx context.Context, lf mediafiles.LibraryFolder, 
 	}
 	n := 0
 	for _, v := range vs {
-		if v.SharedFolder || v.FolderName == "" || !filepath.IsLocal(v.FolderName) {
+		if v.FolderName == "" || !filepath.IsLocal(v.FolderName) || v.SharedFolder && !mediafiles.CutsFolderScanner(ctx, s.Store.Read(), v) {
 			continue
 		}
 		if lf.Kind == "music" {
@@ -596,9 +599,9 @@ func (s *Service) recordFound(ctx context.Context, lf mediafiles.LibraryFolder, 
 			if known[strings.ToLower(vid.Path)] {
 				continue
 			}
-			var exists int
-			_ = s.Store.Read().QueryRowContext(ctx, "SELECT count(*) FROM files WHERE version_id = ? AND relative_path = ?", v.ID, vid.Path).Scan(&exists)
-			if exists > 0 {
+			// Two cuts sharing a folder (#1790): a file another cut's Version
+			// has is not new.
+			if mediafiles.TitleHasFile(ctx, s.Store.Read(), vid.Path, v.ID, v.TitleID, v.SharedFolder) {
 				continue
 			}
 			release := strings.TrimSuffix(path.Base(vid.Path), path.Ext(vid.Path))
@@ -616,7 +619,7 @@ func (s *Service) recordFound(ctx context.Context, lf mediafiles.LibraryFolder, 
 			n++
 			known[strings.ToLower(vid.Path)] = true
 		}
-		if err := s.linkFoundMovie(ctx, v, by); err != nil {
+		if err := s.linkFoundMovie(ctx, lf, v, by); err != nil {
 			return n, err
 		}
 	}
@@ -627,18 +630,37 @@ func (s *Service) recordFound(ctx context.Context, lf mediafiles.LibraryFolder, 
 // its slot when the slot has no file and no running download, as Radarr does
 // with a file another app placed: once the file is there the movie is no
 // longer wanted. A file that does not fit (edition, audio) stays a note.
-func (s *Service) linkFoundMovie(ctx context.Context, v mediafiles.Version, by domain.Actor) error {
+func (s *Service) linkFoundMovie(ctx context.Context, lf mediafiles.LibraryFolder, v mediafiles.Version, by domain.Actor) error {
 	notes, err := database.Select[mediafiles.File](ctx, s.Store.Read(), "files", "version_id = ? AND origin = 'found' AND state = 'present'", v.ID)
 	if err != nil {
 		return err
 	}
-	var only []mediafiles.File
+	var linked int
+	_ = s.Store.Read().QueryRowContext(ctx, "SELECT count(*) FROM files WHERE version_id = ? AND origin != 'found' AND state = 'present'", v.ID).Scan(&linked)
+	var only, extras, parts []mediafiles.File
 	for _, f := range notes {
-		// An extra (a trailer, a featurette) is never the movie, so it is
-		// never linked as its copy; it stays a note beside it.
-		if len(f.SlotIDs) == 0 && !f.Protected && !movieExtraIn(v.FolderName, strings.TrimPrefix(f.RelativePath, v.FolderName+"/")) {
+		if len(f.SlotIDs) > 0 || f.Protected {
+			continue
+		}
+		rel := strings.TrimPrefix(f.RelativePath, v.FolderName+"/")
+		switch {
+		case movieExtraIn(v.FolderName, rel):
+			// An extra (a trailer, a featurette) is never the movie, so it is
+			// never linked as its copy; it stays a note beside it.
+			extras = append(extras, f)
+		case linked > 0 && (partFile(v.FolderName, rel) || s.linkedTwin(ctx, lf, v.ID, f.RelativePath)):
+			// A second part of a split movie (cd2) or a hard link of the
+			// linked file is not another copy of it.
+			parts = append(parts, f)
+		default:
 			only = append(only, f)
 		}
+	}
+	if err := s.markLeftovers(ctx, extras, "extra"); err != nil {
+		return err
+	}
+	if err := s.markLeftovers(ctx, parts, ""); err != nil {
+		return err
 	}
 	if len(only) > 1 {
 		return s.markLeftovers(ctx, only, "movie_more_than_one")

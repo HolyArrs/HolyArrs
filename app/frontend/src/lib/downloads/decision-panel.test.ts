@@ -67,4 +67,9 @@ describe('decision panel', () => {
 		expect(caught).toContain('await refreshDecisions()');
 		expect(caught).toContain('reasonWords(plainReason(message(e)).text)');
 	});
+	it('says the replaced file is deleted for good when Delete files at once is on', () => {
+		const fn = src.split('async function importFile')[1]?.split('\n\t}\n')[0] ?? '';
+		expect(fn).toContain("api.get<{ delete_at_once: boolean }>('/settings/files')");
+		expect(fn).toContain("atOnce ? 'downloads.dp.askImportReplaceForGood' : 'downloads.dp.askImportReplace'");
+	});
 });

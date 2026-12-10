@@ -1,0 +1,21 @@
+{
+	"setup.reconnect": "Поврзи повторно",
+	"setup.testNow": "Тестирај сега",
+	"setup.movies": "Филмови",
+	"setup.tvShows": "ТВ серии",
+	"setup.music": "Музика",
+	"setup.subtitles": "Преводи",
+	"setup.fullPath": "Користете ја целата патека до папката, како {path}.",
+	"setup.folderUsed": "Оваа папка веќе се користи или е во папка што се користи.",
+	"setup.folderMissing": "Таа папка не постои. Проверете ја патеката.",
+	"setup.addFolderOrOff": "Додајте папка или притиснете Прескокни засега.",
+	"setup.notAnswering": "HolyArrs не одговара. Обидете се пак за момент.",
+	"setup.addUserPasswordHint": "Додајте корисничко име и лозинка.",
+	"setup.folders": "Папки",
+	"setup.downloader": "Преземач",
+	"setup.source": "Извор",
+	"setup.alertsNeedKeyOne": "Известувања: на 1 му треба клуч",
+	"setup.alertsNeedKey": "Известувања: на {n} им треба клуч",
+	"setup.folderNoAccess": "HolyArrs не може да ја отвори оваа папка. Проверете ги дозволите.",
+	"setup.folderCantUse": "HolyArrs не може да ја користи оваа папка. Проверете ја патеката."
+}

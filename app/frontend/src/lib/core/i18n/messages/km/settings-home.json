@@ -1,0 +1,10 @@
+{
+	"settings.home.advanced": "កម្រិតខ្ពស់",
+	"settings.home.page": "{group} · ទំព័រ",
+	"settings.home.title": "ការកំណត់",
+	"settings.home.search": "ស្វែងរកការកំណត់",
+	"settings.home.matching": "ការកំណត់ដែលត្រូវគ្នា",
+	"settings.home.noMatch": "គ្មានការកំណត់ដែលត្រូវគ្នា",
+	"settings.home.noMatchText": "សាកពាក្យផ្សេង ដូចជា ថត key ឬពាក្យសម្ងាត់។",
+	"settings.home.clear": "សម្អាតការស្វែងរក"
+}

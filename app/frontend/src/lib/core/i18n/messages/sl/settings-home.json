@@ -1,0 +1,10 @@
+{
+	"settings.home.advanced": "Napredno",
+	"settings.home.page": "{group} · stran",
+	"settings.home.title": "Nastavitve",
+	"settings.home.search": "Išči v nastavitvah",
+	"settings.home.matching": "Ujemajoče se nastavitve",
+	"settings.home.noMatch": "Ni ujemajočih se nastavitev",
+	"settings.home.noMatchText": "Poskusi z drugo besedo, na primer mapa, ključ ali geslo.",
+	"settings.home.clear": "Počisti iskanje"
+}

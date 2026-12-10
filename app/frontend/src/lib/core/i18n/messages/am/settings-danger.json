@@ -1,0 +1,16 @@
+{
+	"settings.danger.stopping": "HolyArrs እየቆመ ነው።",
+	"settings.danger.couldnt": "{action} አልተቻለም",
+	"settings.danger.title": "የአደጋ ቀጠና",
+	"settings.danger.ownerOnly": "ለባለቤቱ እና ለአስተዳዳሪዎች ብቻ",
+	"settings.danger.ask": "{label}?",
+	"settings.danger.yes": "አዎ፣ {action}",
+	"settings.danger.cancel": "ሰርዝ",
+	"settings.danger.expires": "በ60 ሰከንድ ጊዜው ያልፋል",
+	"settings.danger.wholeApp": "መተግበሪያው በሙሉ",
+	"settings.danger.intro": "እነዚህ HolyArrsን ያቆማሉ። የDocker ዳግም ማስጀመሪያ ፖሊሲ በጥቂት ሰከንዶች ውስጥ እንደገና ያስጀምረዋል፣ ፖሊሲው <code>no</code> ካልሆነ በስተቀር፤ ያኔ ኮንቴይነሩን እራስዎ ያስጀምሩ። እያንዳንዱ መጀመሪያ ይጠይቃል።",
+	"settings.danger.restart": "HolyArrsን እንደገና አስጀምር",
+	"settings.danger.safe": "በደህንነት ሁነታ እንደገና አስጀምር",
+	"settings.danger.shutdown": "አጥፋ",
+	"settings.danger.safeNote": "አንድ ጊዜ በመግቢያ፣ በቅንብሮች እና በቤተ መጽሐፍት ብቻ ይጀምራል። አንድ ክፍል ጅምሩን ሲያግድ ይጠቀሙበት።"
+}

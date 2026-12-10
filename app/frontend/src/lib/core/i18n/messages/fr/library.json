@@ -174,6 +174,7 @@
 	"library.import.askScanRestOne": "1 dossier coché n'est pas encore adopté. Analyser le reste efface sa coche. Analyser le reste ?",
 	"library.import.askScanRestMany": "{n} dossiers cochés ne sont pas encore adoptés. Analyser le reste efface leurs coches. Analyser le reste ?",
 	"library.import.notCount": "{n} non adoptés. Les raisons figurent dans la liste ci-dessous.",
+	"library.import.extraCount": "Enregistrés comme copies supplémentaires de titres déjà dans la Bibliothèque : {n}.",
 	"library.import.first": "Les {limit} premiers dossiers, jusqu'à {next}.",
 	"library.import.adoptFolder": "Adopter {folder}",
 	"library.import.orOne": "Ou l'un de ceux-ci",
@@ -414,6 +415,8 @@
 	"library.stats.unit.play.other": "{n} lectures",
 	"library.byHand.askReplaceOne": "1 fichier remplace un fichier déjà dans la Bibliothèque. L'ancien fichier va dans Supprimés récemment. Importer ?",
 	"library.byHand.askReplaceMany": "{n} fichiers remplacent des fichiers déjà dans la Bibliothèque. Les anciens fichiers vont dans Supprimés récemment. Importer ?",
+	"library.byHand.askReplaceOneForGood": "1 fichier remplace un fichier déjà dans la Bibliothèque. L'ancien fichier est supprimé définitivement, sans annulation. Importer ?",
+	"library.byHand.askReplaceManyForGood": "{n} fichiers remplacent des fichiers déjà dans la Bibliothèque. Les anciens fichiers sont supprimés définitivement, sans annulation. Importer ?",
 	"library.import.interruptedLeft": "Un import s'est arrêté à {done} dossiers sur {total} parce que vous avez quitté sa page. Relancez l'analyse pour adopter le reste ; les dossiers déjà adoptés restent tels quels.",
 	"library.import.interruptedSignedOut": "Un import s'est arrêté à {done} dossiers sur {total} parce que votre connexion a pris fin. Relancez l'analyse pour adopter le reste ; les dossiers déjà adoptés restent tels quels.",
 	"library.import.stillTrying": "HolyArrs ne répond pas ; nouvel essai en cours.",
@@ -514,5 +517,9 @@
 	"library.deleted.deleteFailed": "Impossible de supprimer les fichiers",
 	"library.import.seasonsHave": "Épisodes que j'ai, plus les futurs",
 	"library.import.seasonsHaveHelp": "Les épisodes que vous avez déjà continuent de recevoir de meilleures copies, plus tout ce qui sort à partir d'aujourd'hui. Les anciens épisodes manquants ne sont pas recherchés.",
-	"library.import.keepOff": "Ils arrivent avec « Tenir à jour » désactivé, comme réglé dans <a>Valeurs par défaut des films et séries</a>."
+	"library.import.keepOff": "Ils arrivent avec « Tenir à jour » désactivé, comme réglé dans <a>Valeurs par défaut des films et séries</a>.",
+	"library.report.seasonFolders.one": "Dossiers de saison modifiés sur {n} titre",
+	"library.report.seasonFolders.many": "Dossiers de saison modifiés sur {n} titres",
+	"library.report.seasonFolders.partOne": "Dossiers de saison modifiés sur {ok} titre sur {total}",
+	"library.report.seasonFolders.partMany": "Dossiers de saison modifiés sur {ok} titres sur {total}"
 }

@@ -40,6 +40,7 @@
 	"frame.feeds.updateLabel": "Naujinys",
 	"frame.shell.closeSidebar": "Uždaryti šoninę juostą",
 	"frame.tabs.main": "Pagrindinė",
+	"frame.tabs.quick": "Greitosios nuorodos",
 	"frame.tabs.attention": ", yra elementų, kuriems reikia dėmesio",
 	"frame.sidebar.label": "Šoninė juosta",
 	"frame.sidebar.home": "HolyArrs pradžia",
@@ -103,5 +104,6 @@
 	"frame.feeds.clearNow": "Išvalyti dabar",
 	"frame.feeds.cleared": "Išvalyta iš Atsisiuntėjo",
 	"frame.feeds.clearStill": "Dar neišvalyta",
-	"frame.error.pageGone": "Šio puslapio nėra. Nuoroda gali būti sena arba neteisingai įvesta."
+	"frame.error.pageGone": "Šio puslapio nėra. Nuoroda gali būti sena arba neteisingai įvesta.",
+	"frame.layout.pluginPages": "Papildinių puslapiai"
 }

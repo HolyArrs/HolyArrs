@@ -87,6 +87,7 @@
 	"sources.uses.feed": "lista più recente",
 	"sources.uses.hand": "ricerca a mano",
 	"sources.uses.none": "non usata",
+	"sources.uses.onlyIfEmpty": "solo quando le altre non trovano nulla",
 	"sources.bridge.removeTitle": "Rimuovere {name}?",
 	"sources.bridge.find": "Cerca {name} nella mia rete",
 	"sources.bridge.noneFound": "Nessun {name} ha risposto nella tua rete.",
@@ -102,5 +103,19 @@
 	"sources.bridge.brings.stays": "I tuoi indexer restano configurati in {name}.",
 	"sources.bridge.brings.had": "{n} indexer già qui",
 	"sources.bridge.brings.hadFrom": "Importati tramite {apps}",
-	"sources.bridge.brings.keyKept": "Lascia la chiave vuota per usare quella che hanno già."
+	"sources.bridge.brings.keyKept": "Lascia la chiave vuota per usare quella che hanno già.",
+	"sources.groups.title": "Gruppi seguiti",
+	"sources.groups.subtitle": "Nuove release dei gruppi che segui, come le legge il controllo del feed.",
+	"sources.groups.placeholder": "Gruppo di release, come FLUX",
+	"sources.groups.follow": "Segui",
+	"sources.groups.auto": "Scarica da solo",
+	"sources.groups.none": "Non segui ancora nessun gruppo.",
+	"sources.groups.emptyTitle": "Ancora nessuna release",
+	"sources.groups.emptyText": "Le release dei gruppi che segui compaiono qui dal prossimo controllo del feed. I controlli girano ogni 15 minuti.",
+	"sources.groups.seeders": "Seeder: {n}",
+	"sources.groups.inLibrary": "Nella libreria: {name}",
+	"sources.groups.add": "Aggiungi",
+	"sources.groups.download": "Scarica",
+	"sources.groups.sent": "Inviato",
+	"sources.groups.sentTo": "Inviato a {name}"
 }

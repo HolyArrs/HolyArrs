@@ -77,7 +77,7 @@ func (a *handlers) Routes(rt *webserver.Router) {
 	(&requests.TitleDefaultsHandlers{Store: a.s.Store, Actor: actor}).Routes(m)
 	a.dlh.Routes(m)
 	(&library.FolderHandlers{Store: a.s.Store, DownloadPaths: a.downloadPaths, Actor: actor, Fail: library.WriteError}).Routes(m)
-	lists := &requests.OutsideListHandlers{Store: a.s.Store, Queue: a.s.Queue, Secrets: a.s.Secrets, TraktAuth: a.s.Lists.TraktAuth, Actor: actor, LibraryError: library.WriteError}
+	lists := &requests.OutsideListHandlers{Store: a.s.Store, Queue: a.s.Queue, Secrets: a.s.Secrets, TraktAuth: a.s.Lists.TraktAuth, SimklAuth: a.s.Lists.SimklAuth, Actor: actor, LibraryError: library.WriteError}
 	if a.s.Media != nil {
 		lists.TraktChanged = a.s.Media.ReadWatchHistorySoon
 	}
@@ -130,6 +130,8 @@ func (a *handlers) Routes(rt *webserver.Router) {
 		lists.MDBListKeyRoutes(m)
 		lists.TraktKeyRoutes(m)
 		lists.TraktSignInRoutes(m)
+		lists.MyTraktRoutes(m)
+		lists.SimklRoutes(m)
 		a.disc.TokenRoutes(m)
 	}
 	a.askHandlers().Routes(m)
@@ -186,10 +188,10 @@ func (a *handlers) Chain(rt *webserver.Router) http.Handler {
 	m := rt.Mux()
 	if a.s.Auth != nil {
 		a.ai.Inner = a.kidGate(m, a.controls.PartGate(m, accounts.Gate(m)))
-		return webserver.SecureHeaders(a.arr().Gate(a.s.Auth.Middleware(wrapMux(accounts.LiveRecheck(a.s.Live, a.settingsLog().Wrap(a.status.ForgetOnWrite(a.kidGate(m, a.controls.PartGate(m, accounts.Gate(m))))))))))
+		return webserver.SecureHeaders(accounts.FunnelWall(a.arr().Gate(a.s.Auth.Middleware(wrapMux(accounts.LiveRecheck(a.s.Live, a.settingsLog().Wrap(a.status.ForgetOnWrite(a.kidGate(m, a.controls.PartGate(m, accounts.Gate(m)))))))))))
 	}
 	a.ai.Inner = a.controls.PartGate(m, m)
-	return webserver.SecureHeaders(a.arr().Gate(wrapMux(a.settingsLog().Wrap(a.status.ForgetOnWrite(a.controls.PartGate(m, m))))))
+	return webserver.SecureHeaders(accounts.FunnelWall(a.arr().Gate(wrapMux(a.settingsLog().Wrap(a.status.ForgetOnWrite(a.controls.PartGate(m, m)))))))
 }
 
 // wrapMux lets tests record which routes the mux served.

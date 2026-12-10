@@ -21,6 +21,8 @@ Meta Meta ``
 Kind string `db:"kind"`
 Name string `db:"name"`
 SortName string `db:"sort_name"`
+ProviderName string `db:"provider_name"`
+CustomName *string `db:"custom_name"`
 OriginalName *string `db:"original_name"`
 Year *int `db:"year"`
 Overview *string `db:"overview"`
@@ -49,6 +51,7 @@ DroppedAt *time.Time `db:"dropped_at"`
 SeasonChoice *string `db:"season_choice"`
 FutureFrom *time.Time `db:"future_from"`
 PackWindow int `db:"pack_window"`
+SeasonFolders string `db:"season_folders"`
 Network *string `db:"network"`
 AirTime *string `db:"air_time"`
 TimeZone *string `db:"time_zone"`

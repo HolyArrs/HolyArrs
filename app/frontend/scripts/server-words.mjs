@@ -26,9 +26,11 @@ const notWords = new Set(['dash', 'each', 'range', 'smart', 'remove', 'normal', 
 	'COMPLETE.BLURAY',
 	// Language names Gestdown is asked by (subtitles/sites/adapters.go langNames): sent to the site, never shown.
 	'Bulgarian', 'Catalan', 'Chinese (Simplified)', 'Chinese (Traditional)', 'Croatian', 'Euskera', 'Galego', 'Portuguese (Brazilian)', 'Romanian', 'Serbian', 'Slovenian',
-	'podnapisi', 'titlovi', 'gestdown', 'yifysubtitles', 'tvsubtitles', 'bsplayer', 'napiprojekt', 'napisy24', 'assrt', 'qBittorrent', 'Jackett', 'subtitles:languages', 'subtitle site ', 'tmdb:{v}', 'mbid:{v}',
+	'podnapisi', 'titlovi', 'gestdown', 'yifysubtitles', 'tvsubtitles', 'soustitreseu', 'bsplayer', 'napiprojekt', 'napisy24', 'assrt', 'qBittorrent', 'Jackett', 'subtitles:languages', 'subtitle site ', 'tmdb:{v}', 'mbid:{v}',
 	// migrate past_history.go: the old app's column names, never shown.
 	'movieid', 'seriesid',
+	// The bulk Library routes' size limits: the Library page never sends past them.
+	'send 1 to {bulkmax} ids', 'send 1 to {bulkmax} links',
 	// Answers only a plugin program reads (its token, hook and bridge routes) and scope names: for plugin authors, never shown in the app.
 	"hands-off mode is on, so plugins can't change media files", "plugin token not accepted", "this acts for a person, and no one has linked this plugin to their account", "this plugin is calling too often; try again in a minute", "bad title id", "could not read the body", "could not read the people list", "downloads.read", "library.read", "method must be GET, POST, PUT or DELETE", "no such file", "no such plugin page", "not available", "only a running plugin calls this", "plugin pages are used from a signed-in session", "requests.read", "send {\"job\": \"...\", \"data\": ...} or {\"job\": \"...\", \"error\": \"...\"}", "send {\"method\": \"GET\", \"path\": \"/api/v1/...\"}", "system.health.read", "this link has ended", "this page has ended; open it again", "this plugin was not given the {scope} permission",
 	"a plugin acts for a person only on requests and follows", "only you can remove your plugin links", "only you can see your plugin links", "send {\"external\": \"<who this is in your service>\"}", "that person may not do this", "this acts for a person: send {pluginforuserheader} for someone who linked this plugin", "plugins may only use folders the owner gave them",
@@ -72,6 +74,11 @@ const handLines = { 'Because you have {name}': 'suggest',
 	"No Source this search can use has this folder's tags, so Sources without tags were asked too.": 'sources', 'No Downloader has confirmed this Release yet. You can choose another one.': 'sources', 'Deleted by hand': 'downloads', 'Marked bad': 'downloads',
 	'{name} paused the stage {stage}': 'accounts', '{name} resumed the stage {stage}': 'accounts',
 	'{name} restarted the stage {stage}': 'accounts', 'Download removed': 'downloads', 'Download removed by {name}': 'downloads',
+	// metadata Simkl sign-in errors (#1469): sent through simklFail as err.Error(), or kept as the sign-in's problem.
+	"add your Simkl app's client id first": 'metadata', 'start the Simkl sign-in first': 'metadata',
+	'Simkl ended the sign-in; sign in with Simkl again under My account': 'metadata',
+	"Simkl turned down the Simkl app's client id; check it under Settings > Outside lists": 'metadata',
+	'Simkl is not answering right now; try again in a moment': 'metadata',
 	// metadata ErrTraktWantsSecret: sent through traktFail as err.Error(), so the scan cannot see it.
 	"Trakt wants this app's client secret; save it under Settings > Outside lists and sign in again": 'metadata',
 	// outbound.FakeIPMessage: a name that resolved to 198.18.x.x (Clash or Surge fake-IP mode).

@@ -101,6 +101,12 @@
 	"shows.versions.cancel": "Anulează",
 	"shows.versions.save": "Salvează",
 	"shows.versions.addButton": "Adaugă Versiunea",
+	"shows.versions.newSeasons": "Sezoane noi în alt dosar",
+	"shows.versions.newSeasonsIntro": "Episoadele pe care le ai rămân unde sunt. Dosarul nou primește doar episoadele lipsă și pe cele care urmează.",
+	"shows.versions.newSeasonsLabel": "Sezoane noi",
+	"shows.versions.newSeasonsGo": "Ia episoadele lipsă",
+	"shows.versions.newSeasonsSearching": "Se caută episoadele lipsă din {name}",
+	"shows.versions.newSeasonsNoFolder": "Adaugă mai întâi alt dosar de seriale în care HolyArrs poate scrie (Setări > Dosarele bibliotecii).",
 	"shows.sheet.noSubs": "Fără subtitrări",
 	"shows.sheet.default": "Implicit",
 	"shows.sheet.noneSet": "{head} · niciuna setată",
@@ -227,5 +233,10 @@
 	"shows.page.packAtATime": "{n} episoade odată",
 	"shows.tools.packNote": "Acest sezon vine din pachetul lui, {n} episoade odată.",
 	"shows.tools.getNext": "Ia următoarele {n} episoade",
-	"shows.page.packOneAtATime": "1 episod odată"
+	"shows.page.packOneAtATime": "1 episod odată",
+	"shows.page.seasonFolders": "Dosare de sezon",
+	"shows.page.seasonFoldersFollow": "Urmează setarea pentru nume",
+	"shows.page.seasonFoldersOn": "Un dosar pentru fiecare sezon",
+	"shows.page.seasonFoldersOff": "Episoade direct în dosarul serialului",
+	"shows.page.seasonFoldersRename": "Acum nu se mută nimic. Fișierele se mută când le redenumiți."
 }

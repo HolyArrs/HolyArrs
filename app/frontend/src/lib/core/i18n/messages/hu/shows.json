@@ -101,6 +101,12 @@
 	"shows.versions.cancel": "Mégse",
 	"shows.versions.save": "Mentés",
 	"shows.versions.addButton": "Változat hozzáadása",
+	"shows.versions.newSeasons": "Új évadok másik mappába",
+	"shows.versions.newSeasonsIntro": "A meglévő részek a helyükön maradnak. Az új mappába csak a hiányzó és a jövőbeli részek kerülnek.",
+	"shows.versions.newSeasonsLabel": "Új évadok",
+	"shows.versions.newSeasonsGo": "Hiányzó részek letöltése",
+	"shows.versions.newSeasonsSearching": "{name} hiányzó részeinek keresése",
+	"shows.versions.newSeasonsNoFolder": "Előbb adj hozzá egy másik sorozatmappát, amelybe a HolyArrs írhat (Beállítások > Könyvtármappák).",
 	"shows.sheet.noSubs": "Nincs felirat",
 	"shows.sheet.default": "Alapértelmezett",
 	"shows.sheet.noneSet": "{head} · nincs beállítva",
@@ -227,5 +233,10 @@
 	"shows.page.packAtATime": "{n} epizód egyszerre",
 	"shows.tools.packNote": "Ez az évad a csomagjából jön, egyszerre {n} epizód.",
 	"shows.tools.getNext": "A következő {n} epizód megszerzése",
-	"shows.page.packOneAtATime": "1 epizód egyszerre"
+	"shows.page.packOneAtATime": "1 epizód egyszerre",
+	"shows.page.seasonFolders": "Évadmappák",
+	"shows.page.seasonFoldersFollow": "A névadási beállítás szerint",
+	"shows.page.seasonFoldersOn": "Külön mappa minden évadnak",
+	"shows.page.seasonFoldersOff": "Epizódok közvetlenül a sorozat mappájában",
+	"shows.page.seasonFoldersRename": "Most semmi sem mozdul. A fájlok átnevezéskor kerülnek át."
 }

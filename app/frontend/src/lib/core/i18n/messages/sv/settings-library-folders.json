@@ -72,6 +72,7 @@
 	"settings.libraryFolders.newAudioHint": "Språkkoder, t.ex. it. Nya filmer och serier här får dem på sin huvudkopia. Tomt tar allt ljud.",
 	"settings.libraryFolders.lookOnly": "Endast visning: ändra aldrig filer här",
 	"settings.libraryFolders.lookOnlyHint": "HolyArrs visar vad som finns i mappen så att du vet att du har det, men laddar aldrig ner till den, byter namn, flyttar eller raderar något där. För filer som en annan app sköter, som .strm-länkar.",
+	"settings.libraryFolders.lookOnlyOneFile": "Vill du bara hindra att en enda fil ersätts, använd i stället {label} på titelsidan.",
 	"settings.libraryFolders.lookOnlyState": "Endast visning",
 	"settings.libraryFolders.flat": "Filmer är filer direkt i den här mappen",
 	"settings.libraryFolders.flatHint": "Slå på om dina filmer ligger här som filer utan egen mapp. Nya filmer sparas då också här som filer. En ändring här flyttar aldrig någon fil.",

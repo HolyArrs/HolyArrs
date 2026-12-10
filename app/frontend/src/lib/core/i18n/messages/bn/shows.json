@@ -101,6 +101,12 @@
 	"shows.versions.cancel": "বাতিল",
 	"shows.versions.save": "সেভ করুন",
 	"shows.versions.addButton": "ভার্সন যোগ করুন",
+	"shows.versions.newSeasons": "নতুন সিজন অন্য ফোল্ডারে আনুন",
+	"shows.versions.newSeasonsIntro": "যে পর্বগুলো আছে সেগুলো যেখানে আছে সেখানেই থাকবে। নতুন ফোল্ডারে শুধু অনুপস্থিত ও আসন্ন পর্বগুলো যাবে।",
+	"shows.versions.newSeasonsLabel": "নতুন সিজন",
+	"shows.versions.newSeasonsGo": "অনুপস্থিত পর্ব আনুন",
+	"shows.versions.newSeasonsSearching": "{name}-এর অনুপস্থিত পর্ব খোঁজা হচ্ছে",
+	"shows.versions.newSeasonsNoFolder": "আগে এমন আরেকটি শো ফোল্ডার যোগ করুন যেখানে HolyArrs লিখতে পারে (Settings > Library folders)।",
 	"shows.sheet.noSubs": "কোনো সাবটাইটেল নেই",
 	"shows.sheet.default": "ডিফল্ট",
 	"shows.sheet.noneSet": "{head} · কিছু সেট করা নেই",
@@ -227,5 +233,10 @@
 	"shows.page.packAtATime": "একবারে {n}টি এপিসোড",
 	"shows.tools.packNote": "এই সিজন তার প্যাক থেকে একবারে {n}টি এপিসোড করে আসে।",
 	"shows.tools.getNext": "পরের {n}টি এপিসোড নিন",
-	"shows.page.packOneAtATime": "একবারে ১টি এপিসোড"
+	"shows.page.packOneAtATime": "একবারে ১টি এপিসোড",
+	"shows.page.seasonFolders": "সিজন ফোল্ডার",
+	"shows.page.seasonFoldersFollow": "নামকরণের সেটিং মেনে চলুন",
+	"shows.page.seasonFoldersOn": "প্রতিটি সিজনের জন্য একটি ফোল্ডার",
+	"shows.page.seasonFoldersOff": "পর্বগুলো সরাসরি শোয়ের ফোল্ডারে",
+	"shows.page.seasonFoldersRename": "এখন কিছুই সরবে না। নাম বদলালে ফাইলগুলো সরবে।"
 }

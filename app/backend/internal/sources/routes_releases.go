@@ -21,7 +21,7 @@ func (h *Handlers) chooseRelease(w http.ResponseWriter, r *http.Request) {
 		Force  bool  `json:"force"`
 		SlotID int64 `json:"slot_id"`
 	}
-	if r.ContentLength != 0 && !webserver.Decode(w, r, &in, `body is {"force": bool, "slot_id": int}, both optional`) {
+	if !webserver.DecodeOptional(w, r, &in, `body is {"force": bool, "slot_id": int}, both optional`) {
 		return
 	}
 	ch, err := h.search().Choose(r.Context(), id, in.SlotID, in.Force, actorOf(r))
@@ -46,7 +46,7 @@ func (h *Handlers) turnDownRelease(w http.ResponseWriter, r *http.Request) {
 		SlotID     int64  `json:"slot_id"`
 		BlockGroup bool   `json:"block_group"`
 	}
-	if r.ContentLength != 0 && !webserver.Decode(w, r, &in, `body is {"reason": text, "slot_id": int, "block_group": bool}, all optional`) {
+	if !webserver.DecodeOptional(w, r, &in, `body is {"reason": text, "slot_id": int, "block_group": bool}, all optional`) {
 		return
 	}
 	if len(in.Reason) > 500 {

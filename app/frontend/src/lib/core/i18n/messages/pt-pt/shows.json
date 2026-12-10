@@ -101,6 +101,12 @@
 	"shows.versions.cancel": "Cancelar",
 	"shows.versions.save": "Guardar",
 	"shows.versions.addButton": "Adicionar versão",
+	"shows.versions.newSeasons": "Novas temporadas noutra pasta",
+	"shows.versions.newSeasonsIntro": "Os episódios que já tem ficam onde estão. A nova pasta recebe só os que faltam e os que ainda vêm.",
+	"shows.versions.newSeasonsLabel": "Novas temporadas",
+	"shows.versions.newSeasonsGo": "Obter episódios em falta",
+	"shows.versions.newSeasonsSearching": "A procurar os episódios em falta de {name}",
+	"shows.versions.newSeasonsNoFolder": "Primeiro adicione outra pasta de séries onde o HolyArrs possa escrever (Definições > Pastas da biblioteca).",
 	"shows.sheet.noSubs": "Sem legendas",
 	"shows.sheet.default": "Padrão",
 	"shows.sheet.noneSet": "{head} · nenhuma definida",
@@ -227,5 +233,10 @@
 	"shows.page.packAtATime": "{n} episódios de cada vez",
 	"shows.tools.packNote": "Esta temporada vem do pacote, {n} episódios de cada vez.",
 	"shows.tools.getNext": "Transferir os próximos {n} episódios",
-	"shows.page.packOneAtATime": "1 episódio de cada vez"
+	"shows.page.packOneAtATime": "1 episódio de cada vez",
+	"shows.page.seasonFolders": "Pastas de temporada",
+	"shows.page.seasonFoldersFollow": "Seguir a definição de nomes",
+	"shows.page.seasonFoldersOn": "Uma pasta para cada temporada",
+	"shows.page.seasonFoldersOff": "Episódios diretamente na pasta da série",
+	"shows.page.seasonFoldersRename": "Nada muda de lugar agora. Os ficheiros mudam quando os renomeia."
 }

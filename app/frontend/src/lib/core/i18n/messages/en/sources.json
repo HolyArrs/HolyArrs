@@ -87,6 +87,7 @@
 	"sources.uses.feed": "newest list",
 	"sources.uses.hand": "search by hand",
 	"sources.uses.none": "not used",
+	"sources.uses.onlyIfEmpty": "only when the others find nothing",
 	"sources.bridge.removeTitle": "Remove {name}?",
 	"sources.bridge.find": "Find {name} on my network",
 	"sources.bridge.noneFound": "No {name} answered on your network.",
@@ -102,5 +103,19 @@
 	"sources.bridge.brings.stays": "Your indexers stay set up in {name}.",
 	"sources.bridge.brings.had": "{n} indexers already here",
 	"sources.bridge.brings.hadFrom": "Imported through {apps}",
-	"sources.bridge.brings.keyKept": "Leave the key empty to use the one they already have."
+	"sources.bridge.brings.keyKept": "Leave the key empty to use the one they already have.",
+	"sources.groups.title": "Followed groups",
+	"sources.groups.subtitle": "New releases from the release groups you follow, as the feed check reads them.",
+	"sources.groups.placeholder": "Release group, like FLUX",
+	"sources.groups.follow": "Follow",
+	"sources.groups.auto": "Download on its own",
+	"sources.groups.none": "You follow no release groups yet.",
+	"sources.groups.emptyTitle": "No releases yet",
+	"sources.groups.emptyText": "Releases from the groups you follow show up here from the next feed check on. Feed checks run every 15 minutes.",
+	"sources.groups.seeders": "Seeders: {n}",
+	"sources.groups.inLibrary": "In Library: {name}",
+	"sources.groups.add": "Add",
+	"sources.groups.download": "Download",
+	"sources.groups.sent": "Sent",
+	"sources.groups.sentTo": "Sent to {name}"
 }

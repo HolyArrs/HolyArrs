@@ -140,5 +140,10 @@
 	"settings.users.showFolder": "Složka seriálů",
 	"settings.users.musicFolder": "Složka hudby",
 	"settings.users.sameAsSettings": "Výchozí",
-	"settings.users.foldersHint": "Kam se ukládají schválené žádosti této osoby. Nikdy to nevidí. Výchozí použije Pravidla žádostí."
+	"settings.users.foldersHint": "Kam se ukládají schválené žádosti této osoby. Nikdy to nevidí. Výchozí použije Pravidla žádostí.",
+	"settings.users.libraryAccess": "Přístup ke knihovně",
+	"settings.users.libraryAccessHint": "Když je vypnuto, tento člověk to nikdy neuvidí.",
+	"settings.users.accessMovies": "Filmy",
+	"settings.users.accessShows": "Seriály",
+	"settings.users.accessMusic": "Hudba"
 }

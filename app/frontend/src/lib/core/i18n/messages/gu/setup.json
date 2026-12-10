@@ -1,0 +1,21 @@
+{
+	"setup.reconnect": "ફરી કનેક્ટ કરો",
+	"setup.testNow": "હમણાં ચકાસો",
+	"setup.movies": "મૂવી",
+	"setup.tvShows": "TV શો",
+	"setup.music": "મ્યુઝિક",
+	"setup.subtitles": "સબટાઇટલ",
+	"setup.fullPath": "આખો ફોલ્ડર પાથ વાપરો, જેમ કે {path}.",
+	"setup.folderUsed": "આ ફોલ્ડર પહેલેથી વપરાય છે, અથવા વપરાતા ફોલ્ડરની અંદર છે.",
+	"setup.folderMissing": "તે ફોલ્ડર અસ્તિત્વમાં નથી. પાથ તપાસો.",
+	"setup.addFolderOrOff": "ફોલ્ડર ઉમેરો, અથવા હમણાં માટે Skip દબાવો.",
+	"setup.notAnswering": "HolyArrs જવાબ આપતું નથી. થોડી વારમાં ફરી પ્રયાસ કરો.",
+	"setup.addUserPasswordHint": "વપરાશકર્તા નામ અને પાસવર્ડ ઉમેરો.",
+	"setup.folders": "ફોલ્ડર",
+	"setup.downloader": "ડાઉનલોડર",
+	"setup.source": "સ્રોત",
+	"setup.alertsNeedKeyOne": "ચેતવણીઓ: 1 ને કી જોઈએ",
+	"setup.alertsNeedKey": "ચેતવણીઓ: {n} ને કી જોઈએ",
+	"setup.folderNoAccess": "HolyArrs આ ફોલ્ડર ખોલી શકતું નથી. તેની પરવાનગીઓ તપાસો.",
+	"setup.folderCantUse": "HolyArrs આ ફોલ્ડર વાપરી શકતું નથી. પાથ તપાસો."
+}

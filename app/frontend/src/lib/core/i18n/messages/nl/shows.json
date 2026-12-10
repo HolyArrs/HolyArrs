@@ -101,6 +101,12 @@
 	"shows.versions.cancel": "Annuleren",
 	"shows.versions.save": "Opslaan",
 	"shows.versions.addButton": "Variant toevoegen",
+	"shows.versions.newSeasons": "Nieuwe seizoenen in een andere map",
+	"shows.versions.newSeasonsIntro": "Afleveringen die je al hebt blijven waar ze zijn. De nieuwe map krijgt alleen ontbrekende en komende afleveringen.",
+	"shows.versions.newSeasonsLabel": "Nieuwe seizoenen",
+	"shows.versions.newSeasonsGo": "Ontbrekende afleveringen ophalen",
+	"shows.versions.newSeasonsSearching": "Zoeken naar de ontbrekende afleveringen van {name}",
+	"shows.versions.newSeasonsNoFolder": "Voeg eerst een andere seriemap toe waarin HolyArrs mag schrijven (Instellingen > Bibliotheekmappen).",
 	"shows.sheet.noSubs": "Geen ondertitels",
 	"shows.sheet.default": "Standaard",
 	"shows.sheet.noneSet": "{head} · geen ingesteld",
@@ -227,5 +233,10 @@
 	"shows.page.packAtATime": "{n} afleveringen tegelijk",
 	"shows.tools.packNote": "Dit seizoen komt uit zijn pakket, {n} afleveringen tegelijk.",
 	"shows.tools.getNext": "Volgende {n} afleveringen ophalen",
-	"shows.page.packOneAtATime": "1 aflevering tegelijk"
+	"shows.page.packOneAtATime": "1 aflevering tegelijk",
+	"shows.page.seasonFolders": "Seizoensmappen",
+	"shows.page.seasonFoldersFollow": "Volg de naamgevingsinstelling",
+	"shows.page.seasonFoldersOn": "Een map voor elk seizoen",
+	"shows.page.seasonFoldersOff": "Afleveringen direct in de map van de serie",
+	"shows.page.seasonFoldersRename": "Er wordt nu niets verplaatst. Bestanden verhuizen als je ze hernoemt."
 }

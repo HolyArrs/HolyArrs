@@ -71,6 +71,7 @@ func labelsFor(set LabelSettings, a AskedTitle) []string {
 // plexItem is one movie or show on a Plex server.
 type plexItem struct {
 	section, ratingKey, typ string // typ is Plex's 1 (movie) or 2 (show)
+	updatedAt               string // as the library list gave it, "" when it gave none
 }
 
 // plexItems walks every movie and show on the server matched to a Library
@@ -87,10 +88,10 @@ func (l *Linker) plexItemsOf(ctx context.Context, m domain.MediaServer, keys map
 		return err
 	}
 	for _, s := range secs {
-		err := l.plexList(ctx, m, s, newest, func(kind, typ, ratingKey string, ids []string) {
+		err := l.plexList(ctx, m, s, newest, func(kind string, it plexItem, ids []string) {
 			for _, id := range ids {
 				if title := keys[kind+"|"+id]; title != 0 {
-					each(kind, plexItem{section: s.Key, ratingKey: ratingKey, typ: typ}, title)
+					each(kind, it, title)
 					return
 				}
 			}
@@ -105,13 +106,13 @@ func (l *Linker) plexItemsOf(ctx context.Context, m domain.MediaServer, keys map
 // plexWalk reads every movie or show in one Plex movie or TV library, a
 // page at a time, with the ids (tmdb:1, tvdb:2, imdb:tt3) in its Guid tags
 // and old agents' guid. Other libraries are skipped.
-func (l *Linker) plexWalk(ctx context.Context, m domain.MediaServer, s plexSection, each func(kind, typ, ratingKey string, ids []string)) error {
+func (l *Linker) plexWalk(ctx context.Context, m domain.MediaServer, s plexSection, each func(kind string, it plexItem, ids []string)) error {
 	return l.plexList(ctx, m, s, 0, each)
 }
 
 // plexList is plexWalk; newest > 0 reads only one page of that many, the
 // ones Plex added last.
-func (l *Linker) plexList(ctx context.Context, m domain.MediaServer, s plexSection, newest int, each func(kind, typ, ratingKey string, ids []string)) error {
+func (l *Linker) plexList(ctx context.Context, m domain.MediaServer, s plexSection, newest int, each func(kind string, it plexItem, ids []string)) error {
 	kind, typ := "movie", "1"
 	switch s.Type {
 	case "movie":
@@ -131,6 +132,7 @@ func (l *Linker) plexList(ctx context.Context, m domain.MediaServer, s plexSecti
 		}
 		type entry struct {
 			RatingKey string `xml:"ratingKey,attr"`
+			UpdatedAt string `xml:"updatedAt,attr"`
 			GUID      string `xml:"guid,attr"`
 			Guids     []struct {
 				ID string `xml:"id,attr"`
@@ -151,7 +153,7 @@ func (l *Linker) plexList(ctx context.Context, m domain.MediaServer, s plexSecti
 					ids = append(ids, id)
 				}
 			}
-			each(kind, typ, d.RatingKey, ids)
+			each(kind, plexItem{section: s.Key, ratingKey: d.RatingKey, typ: typ, updatedAt: d.UpdatedAt}, ids)
 		}
 		if newest > 0 || len(list) < watchPage {
 			return nil

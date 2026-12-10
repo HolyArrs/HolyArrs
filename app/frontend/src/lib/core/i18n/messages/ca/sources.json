@@ -87,6 +87,7 @@
 	"sources.uses.feed": "llista del més nou",
 	"sources.uses.hand": "cerca a mà",
 	"sources.uses.none": "no s'utilitza",
+	"sources.uses.onlyIfEmpty": "només quan les altres no troben res",
 	"sources.bridge.removeTitle": "Vols eliminar {name}?",
 	"sources.bridge.find": "Cerca {name} a la meva xarxa",
 	"sources.bridge.noneFound": "Cap {name} ha respost a la teva xarxa.",
@@ -102,5 +103,19 @@
 	"sources.bridge.brings.stays": "Els teus indexadors continuen configurats a {name}.",
 	"sources.bridge.brings.had": "{n} indexadors ja aquí",
 	"sources.bridge.brings.hadFrom": "Importats mitjançant {apps}",
-	"sources.bridge.brings.keyKept": "Deixa la clau buida per fer servir la que ja tenen."
+	"sources.bridge.brings.keyKept": "Deixa la clau buida per fer servir la que ja tenen.",
+	"sources.groups.title": "Grups seguits",
+	"sources.groups.subtitle": "Llançaments nous dels grups que segueixes, tal com els llegeix la comprovació del feed.",
+	"sources.groups.placeholder": "Grup de llançament, com FLUX",
+	"sources.groups.follow": "Segueix",
+	"sources.groups.auto": "Baixa sol",
+	"sources.groups.none": "Encara no segueixes cap grup.",
+	"sources.groups.emptyTitle": "Encara no hi ha llançaments",
+	"sources.groups.emptyText": "Els llançaments dels grups que segueixes apareixen aquí a partir de la propera comprovació del feed. Les comprovacions es fan cada 15 minuts.",
+	"sources.groups.seeders": "Sembradors: {n}",
+	"sources.groups.inLibrary": "A la biblioteca: {name}",
+	"sources.groups.add": "Afegeix",
+	"sources.groups.download": "Baixa",
+	"sources.groups.sent": "Enviat",
+	"sources.groups.sentTo": "Enviat a {name}"
 }

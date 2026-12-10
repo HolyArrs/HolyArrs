@@ -1,0 +1,15 @@
+{
+	"settings.layout.settings": "सेटिङहरू",
+	"settings.layout.home": "गृह",
+	"settings.layout.sections": "सेटिङ खण्डहरू",
+	"settings.layout.needsAttention": "ध्यान चाहिन्छ",
+	"settings.layout.needsAttentionLower": "ध्यान चाहिन्छ",
+	"settings.layout.blocked": "तपाईं यो बदल्न सक्नुहुन्न",
+	"settings.layout.backToSettings": "सेटिङहरूमा फर्कनुहोस्",
+	"settings.layout.setPasswordFirst": "पहिले पासवर्ड राख्नुहोस्",
+	"settings.layout.setPasswordDesc": "कुञ्जी, पासवर्ड, मानिस र ब्याकअपका लागि HolyArrs पासवर्ड चाहिन्छ। तपाईंसँग अझै छैन।",
+	"settings.layout.setPasswordLabel": "पासवर्ड राख्नुहोस्",
+	"settings.layout.signInAgainTitle": "पहिले फेरि साइन इन गर्नुहोस्",
+	"settings.layout.confirmPasswordLabel": "आफ्नो पासवर्ड पुष्टि गर्नुहोस्",
+	"settings.layout.confirmPasswordDesc": "कुञ्जी, पासवर्ड, मानिस र ब्याकअपका लागि तपाईंको पासवर्ड चाहिन्छ। १० मिनेटसम्म मान्य।"
+}

@@ -82,6 +82,9 @@ func fits(o domain.Ask, want []int, wantEps []domain.AskEpisodes, futureOnly boo
 }
 
 func (s *Service) askShow(ctx context.Context, p Person, id string, seasons []int, asked []domain.AskEpisodes, futureOnly bool, q QualityLine, retried bool) (Result, error) {
+	if err := partHidden(p, "show"); err != nil {
+		return Result{}, err
+	}
 	db := s.Store.Read()
 	fourK := q.ID == QualityFourK
 	if fourK && p.NoFourK {
@@ -226,7 +229,7 @@ func (s *Service) askShow(ctx context.Context, p Person, id string, seasons []in
 		if err := s.checkLimit(ctx, tx, p, KindShows); err != nil {
 			return err
 		}
-		if _, err := database.Insert(tx, "asks", viaPlugin(ctx, &a), p.actor()); err != nil {
+		if _, err := database.Insert(tx, "asks", viaPlugin(ctx, withFolder(ctx, &a)), p.actor()); err != nil {
 			return err
 		}
 		_, err = tx.Exec(askShowSQL2, a.ID, p.UserID, database.FormatTime(now))
@@ -354,6 +357,7 @@ func (s *Service) joinWiderWith(ctx context.Context, p Person, o domain.Ask, kin
 			}
 		}
 		grow(&cur)
+		withFolder(ctx, &cur)
 		if err := database.Update(tx, "asks", &cur, p.actor()); err != nil {
 			return err
 		}

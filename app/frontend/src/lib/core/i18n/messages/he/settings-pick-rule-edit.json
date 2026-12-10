@@ -113,5 +113,9 @@
 	"settings.pickRuleEdit.device.fire_tv": "Fire TV",
 	"settings.pickRuleEdit.device.roku": "Roku",
 	"settings.pickRuleEdit.device.chromecast": "Chromecast",
-	"settings.pickRuleEdit.device.web_browser": "דפדפן אינטרנט"
+	"settings.pickRuleEdit.device.web_browser": "דפדפן אינטרנט",
+	"settings.pickRuleEdit.spanishVersions": "גרסאות ספרדיות",
+	"settings.pickRuleEdit.spanishVersionsHint": "בחרו את הדיבובים הספרדיים הרצויים: קסטיליאנית מספרד או Latino מאמריקה הלטינית. עותק בלי גרסה בשם לעולם לא מחליף גרסה שבחרתם. בלי בחירה: כל גרסה.",
+	"settings.pickRuleEdit.spanishCast": "קסטיליאנית (ספרד)",
+	"settings.pickRuleEdit.spanishLat": "Latino"
 }

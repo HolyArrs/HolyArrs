@@ -174,6 +174,7 @@
 	"library.import.askScanRestOne": "1 označený priečinok ešte nie je prevzatý. Skenovanie zvyšku zruší jeho označenie. Skenovať zvyšok?",
 	"library.import.askScanRestMany": "Označených priečinkov, ktoré ešte nie sú prevzaté: {n}. Skenovanie zvyšku zruší ich označenia. Skenovať zvyšok?",
 	"library.import.notCount": "Neprevzaté: {n}. Dôvody sú v zozname nižšie.",
+	"library.import.extraCount": "Zaznamenané ako ďalšie kópie titulov, ktoré už sú v Knižnici: {n}.",
 	"library.import.first": "Prvých {limit} priečinkov, až po {next}.",
 	"library.import.adoptFolder": "Prevziať {folder}",
 	"library.import.orOne": "Alebo jedno z týchto",
@@ -414,6 +415,8 @@
 	"library.stats.unit.play.other": "{n} prehratí",
 	"library.byHand.askReplaceOne": "1 súbor nahradí súbor, ktorý už je v Knižnici. Starý súbor pôjde do sekcie Nedávno odstránené. Importovať?",
 	"library.byHand.askReplaceMany": "Súbory ({n}) nahradia súbory, ktoré už sú v Knižnici. Staré súbory pôjdu do sekcie Nedávno odstránené. Importovať?",
+	"library.byHand.askReplaceOneForGood": "1 súbor nahradí súbor, ktorý už je v Knižnici. Starý súbor sa zmaže natrvalo, nedá sa vrátiť. Importovať?",
+	"library.byHand.askReplaceManyForGood": "{n} súborov nahradí súbory, ktoré už sú v Knižnici. Staré súbory sa zmažú natrvalo, nedá sa to vrátiť. Importovať?",
 	"library.import.interruptedLeft": "Import sa zastavil na {done} z {total} priečinkov, pretože ste odišli z jeho stránky. Skenujte znova a prevezmite zvyšok; už prevzaté priečinky zostanú, ako sú.",
 	"library.import.interruptedSignedOut": "Import sa zastavil na {done} z {total} priečinkov, pretože vaše prihlásenie skončilo. Skenujte znova a prevezmite zvyšok; už prevzaté priečinky zostanú, ako sú.",
 	"library.import.stillTrying": "HolyArrs neodpovedá; stále to skúša.",
@@ -514,5 +517,9 @@
 	"library.deleted.deleteFailed": "Súbory sa nepodarilo zmazať",
 	"library.import.seasonsHave": "Diely, ktoré mám, a budúce",
 	"library.import.seasonsHaveHelp": "Diely, ktoré už máte, naďalej dostávajú lepšie kópie, plus všetko, čo sa vysiela od dnes. Chýbajúce staršie diely sa nehľadajú.",
-	"library.import.keepOff": "Pridajú sa s vypnutým „Udržiavať aktuálne“, ako je nastavené v <a>Predvolené pre filmy a seriály</a>."
+	"library.import.keepOff": "Pridajú sa s vypnutým „Udržiavať aktuálne“, ako je nastavené v <a>Predvolené pre filmy a seriály</a>.",
+	"library.report.seasonFolders.one": "Priečinky sérií zmenené pre {n} titul",
+	"library.report.seasonFolders.many": "Priečinky sérií zmenené pre {n} titulov",
+	"library.report.seasonFolders.partOne": "Priečinky sérií zmenené pre {ok} z {total} titulu",
+	"library.report.seasonFolders.partMany": "Priečinky sérií zmenené pre {ok} z {total} titulov"
 }

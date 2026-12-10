@@ -1,0 +1,21 @@
+{
+	"setup.reconnect": "ხელახლა დაკავშირება",
+	"setup.testNow": "ახლავე შემოწმება",
+	"setup.movies": "ფილმები",
+	"setup.tvShows": "სერიალები",
+	"setup.music": "მუსიკა",
+	"setup.subtitles": "სუბტიტრები",
+	"setup.fullPath": "გამოიყენეთ საქაღალდის სრული გზა, მაგ. {path}.",
+	"setup.folderUsed": "ეს საქაღალდე უკვე გამოიყენება, ან გამოყენებულის შიგნითაა.",
+	"setup.folderMissing": "ეს საქაღალდე არ არსებობს. შეამოწმეთ გზა.",
+	"setup.addFolderOrOff": "დაამატეთ საქაღალდე, ან დააჭირეთ „ახლა გამოტოვება“.",
+	"setup.notAnswering": "HolyArrs არ პასუხობს. ცოტა ხანში სცადეთ.",
+	"setup.addUserPasswordHint": "დაამატეთ მომხმარებლის სახელი და პაროლი.",
+	"setup.folders": "საქაღალდეები",
+	"setup.downloader": "ჩამომტვირთავი",
+	"setup.source": "წყარო",
+	"setup.alertsNeedKeyOne": "შეტყობინებები: 1-ს გასაღები სჭირდება",
+	"setup.alertsNeedKey": "შეტყობინებები: {n}-ს გასაღები სჭირდება",
+	"setup.folderNoAccess": "HolyArrs ვერ ხსნის ამ საქაღალდეს. შეამოწმეთ ნებართვები.",
+	"setup.folderCantUse": "HolyArrs ვერ იყენებს ამ საქაღალდეს. შეამოწმეთ გზა."
+}

@@ -1,6 +1,7 @@
 DELETE /api/v1/account/avatar delete
 DELETE /api/v1/alerts/{id} delete
 DELETE /api/v1/asks/{id} delete
+DELETE /api/v1/auth/app-tokens/{tid} admin
 DELETE /api/v1/auth/keys/{id} admin
 DELETE /api/v1/auth/media-link/{kind} admin
 DELETE /api/v1/auth/plex/link admin
@@ -12,6 +13,7 @@ DELETE /api/v1/backups/{name} admin
 DELETE /api/v1/bridges/{id} delete
 DELETE /api/v1/downloaders/{id} delete
 DELETE /api/v1/explore/strip/counts delete
+DELETE /api/v1/followed-groups/{id} delete
 DELETE /api/v1/held delete
 DELETE /api/v1/held/{id} delete
 DELETE /api/v1/hidden/{id} delete
@@ -26,6 +28,8 @@ DELETE /api/v1/migrate/moves/{id} admin
 DELETE /api/v1/migrate/saved-keys admin
 DELETE /api/v1/migrate/snapshots/{id} admin
 DELETE /api/v1/my/plugin-links/{plugin} delete
+DELETE /api/v1/my/simkl delete
+DELETE /api/v1/my/trakt delete
 DELETE /api/v1/never-add/{id} delete
 DELETE /api/v1/outside-lists/{id} delete
 DELETE /api/v1/own-traits/{id} delete
@@ -38,11 +42,13 @@ DELETE /api/v1/sources/{id} delete
 DELETE /api/v1/storage-groups/{id} delete
 DELETE /api/v1/subtitle-sites/{id} delete
 DELETE /api/v1/titles/{id}/follow delete
+DELETE /api/v1/titles/{id}/leftovers/{fid} delete
 DELETE /api/v1/titles/{id}/versions/{vid} delete
 DELETE /api/v1/turned-down delete
 DELETE /api/v1/turned-down/{id} delete
 DELETE /api/v1/users/invites/{id} admin
 DELETE /api/v1/users/{id} admin
+DELETE /api/v1/users/{id}/app-tokens/{tid} admin
 DELETE /api/v1/users/{id}/media-link/{kind} admin
 DELETE /api/v1/users/{id}/sessions/{sid} admin
 DELETE /blocklist/bulk delete
@@ -89,6 +95,7 @@ GET /api/v1/asks/limit see
 GET /api/v1/asks/{id} see
 GET /api/v1/asks/{id}/parts see
 GET /api/v1/auth/ai-connect admin
+GET /api/v1/auth/app-tokens admin
 GET /api/v1/auth/invites/{token} admin
 GET /api/v1/auth/keys admin
 GET /api/v1/auth/me see
@@ -107,6 +114,7 @@ GET /api/v1/backups/{name} admin
 GET /api/v1/bridges see
 GET /api/v1/calendar see
 GET /api/v1/collections see
+GET /api/v1/collections/missing see
 GET /api/v1/collections/{id} see
 GET /api/v1/data-packs admin
 GET /api/v1/data-packs/{id} admin
@@ -125,6 +133,7 @@ GET /api/v1/downloads/matches see
 GET /api/v1/downloads/view see
 GET /api/v1/downloads/{id}/detail see
 GET /api/v1/downloads/{id}/files see
+GET /api/v1/downloads/{id}/piece-order see
 GET /api/v1/downloads/{id}/swarm see
 GET /api/v1/downloads/{id}/usenet see
 GET /api/v1/events see
@@ -147,6 +156,8 @@ GET /api/v1/explore/tail see
 GET /api/v1/explore/title-stats see
 GET /api/v1/explore/top see
 GET /api/v1/extras/{kind}/{id} see
+GET /api/v1/followed-groups see
+GET /api/v1/followed-groups/releases see
 GET /api/v1/health see
 GET /api/v1/health/checks see
 GET /api/v1/health/disks see
@@ -211,6 +222,8 @@ GET /api/v1/my/plex-watchlist see
 GET /api/v1/my/plugin-links see
 GET /api/v1/my/plugin-links/code/{code} see
 GET /api/v1/my/profile see
+GET /api/v1/my/simkl see
+GET /api/v1/my/trakt see
 GET /api/v1/my/views see
 GET /api/v1/my/watched see
 GET /api/v1/needs-decision see
@@ -282,6 +295,7 @@ GET /api/v1/settings/release-gate settings
 GET /api/v1/settings/search settings
 GET /api/v1/settings/shows settings
 GET /api/v1/settings/side-files settings
+GET /api/v1/settings/simkl-key settings
 GET /api/v1/settings/status settings
 GET /api/v1/settings/subtitles settings
 GET /api/v1/settings/subtitles/translator settings
@@ -336,6 +350,7 @@ GET /api/v1/users admin
 GET /api/v1/users/invite-media admin
 GET /api/v1/users/invites admin
 GET /api/v1/users/media-accounts admin
+GET /api/v1/users/{id}/app-tokens admin
 GET /api/v1/users/{id}/avatar admin
 GET /api/v1/users/{id}/sessions admin
 GET /api/v1/watch-services see
@@ -377,6 +392,7 @@ GET /log see
 GET /login admin
 GET /mcp see
 GET /mediacover/{id}/{file} see
+GET /metrics admin
 GET /movie see
 GET /movie/lookup see
 GET /movie/lookup/imdb see
@@ -430,6 +446,7 @@ POST /api/v1/asks/remove delete
 POST /api/v1/asks/{id}/approve approve
 POST /api/v1/asks/{id}/turn-down approve
 POST /api/v1/auth/ai-connect admin
+POST /api/v1/auth/app-tokens admin
 POST /api/v1/auth/forward/link admin
 POST /api/v1/auth/forward/login admin
 POST /api/v1/auth/import/{kind} admin
@@ -513,6 +530,7 @@ POST /api/v1/downloads/clear-now delete
 POST /api/v1/downloads/matches/run control
 POST /api/v1/downloads/matches/{id}/pick control
 POST /api/v1/downloads/pause-all control
+POST /api/v1/downloads/refresh control
 POST /api/v1/downloads/resume-all control
 POST /api/v1/downloads/{id}/cancel-removal control
 POST /api/v1/downloads/{id}/import control
@@ -528,6 +546,8 @@ POST /api/v1/explore/strip/counts see
 POST /api/v1/files/{id}/subtitles/choices add
 POST /api/v1/files/{id}/subtitles/choose add
 POST /api/v1/files/{id}/subtitles/translate add
+POST /api/v1/followed-groups add
+POST /api/v1/followed-groups/releases/{id}/download add
 POST /api/v1/health/checks/run settings
 POST /api/v1/hidden add
 POST /api/v1/holding/clean delete
@@ -568,6 +588,10 @@ POST /api/v1/migrate/probe admin
 POST /api/v1/migrate/read admin
 POST /api/v1/my/plex-watchlist/check settings
 POST /api/v1/my/plugin-links settings
+POST /api/v1/my/simkl settings
+POST /api/v1/my/simkl/check settings
+POST /api/v1/my/trakt settings
+POST /api/v1/my/trakt/check settings
 POST /api/v1/needs-decision/{id}/decide control
 POST /api/v1/never-add add
 POST /api/v1/outside-lists settings
@@ -601,6 +625,7 @@ POST /api/v1/plugins/refresh admin
 POST /api/v1/plugins/{id}/approve admin
 POST /api/v1/plugins/{id}/dev-install admin
 POST /api/v1/plugins/{id}/install admin
+POST /api/v1/plugins/{id}/remote/funnel admin
 POST /api/v1/plugins/{id}/remote/name admin
 POST /api/v1/plugins/{id}/remote/signout admin
 POST /api/v1/plugins/{id}/start admin
@@ -654,11 +679,15 @@ POST /api/v1/subtitles/{id}/sync/undo control
 POST /api/v1/subtitles/{id}/turn-down control
 POST /api/v1/system/key-kit admin
 POST /api/v1/titles add
+POST /api/v1/titles/delete delete
 POST /api/v1/titles/refresh add
+POST /api/v1/titles/relink add
+POST /api/v1/titles/relink/suggest add
 POST /api/v1/titles/{id}/delete delete
 POST /api/v1/titles/{id}/files/{fid}/keep-and-add add
 POST /api/v1/titles/{id}/leftovers/match add
 POST /api/v1/titles/{id}/leftovers/unmatch add
+POST /api/v1/titles/{id}/leftovers/{fid}/version add
 POST /api/v1/titles/{id}/move add
 POST /api/v1/titles/{id}/refresh add
 POST /api/v1/titles/{id}/rename add
@@ -706,13 +735,16 @@ PUT /api/v1/auth/settings admin
 PUT /api/v1/auth/setup/account admin
 PUT /api/v1/auth/sso admin
 PUT /api/v1/backups/settings admin
+PUT /api/v1/collections/{id}/keep add
 PUT /api/v1/downloaders/{id} settings
 PUT /api/v1/downloaders/{id}/items/{hash}/files control
 PUT /api/v1/downloaders/{id}/items/{hash}/trackers control
 PUT /api/v1/downloaders/{id}/speed-limit control
 PUT /api/v1/downloads/{id}/edition control
 PUT /api/v1/downloads/{id}/files control
+PUT /api/v1/downloads/{id}/piece-order control
 PUT /api/v1/episodes/{id} add
+PUT /api/v1/followed-groups/{id} add
 PUT /api/v1/library-folders/{id} settings
 PUT /api/v1/library-folders/{id}/path settings
 PUT /api/v1/library/cleanup-rules/{id} settings
@@ -727,6 +759,8 @@ PUT /api/v1/my/language settings
 PUT /api/v1/my/opens-on settings
 PUT /api/v1/my/plex-watchlist settings
 PUT /api/v1/my/profile settings
+PUT /api/v1/my/simkl settings
+PUT /api/v1/my/trakt settings
 PUT /api/v1/my/views settings
 PUT /api/v1/outside-lists/{id} settings
 PUT /api/v1/own-traits/{id} settings
@@ -738,6 +772,7 @@ PUT /api/v1/plugins/dev-mode admin
 PUT /api/v1/plugins/file-lock admin
 PUT /api/v1/plugins/net-lock admin
 PUT /api/v1/plugins/{id}/owner-hosts admin
+PUT /api/v1/plugins/{id}/pages/{page} admin
 PUT /api/v1/plugins/{id}/settings admin
 PUT /api/v1/plugins/{id}/test-versions admin
 PUT /api/v1/schedules/{kind} settings
@@ -761,6 +796,7 @@ PUT /api/v1/settings/release-gate settings
 PUT /api/v1/settings/search control
 PUT /api/v1/settings/shows settings
 PUT /api/v1/settings/side-files settings
+PUT /api/v1/settings/simkl-key settings
 PUT /api/v1/settings/subtitles settings
 PUT /api/v1/settings/subtitles/translator settings
 PUT /api/v1/settings/title-defaults settings

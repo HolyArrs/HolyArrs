@@ -35,7 +35,7 @@
 	"settings.requests.plexFriends": "Sertakan teman Plex",
 	"settings.requests.plexFriendsHint": "Teman yang Anda impor dari Plex. Watchlist mereka dibaca melalui tautan Plex Anda, dan Batas tiap teman berlaku.",
 	"settings.requests.plexFriendsNoLink": "Tautkan Plex dulu di Pengaturan › Masuk.",
-	"settings.requests.plexFriendsNone": "Belum ada yang diimpor dari Plex.",
+	"settings.requests.plexFriendsNone": "Belum ada yang diimpor dari Plex",
 	"settings.requests.plexFriendsRead": "Watchlist diperiksa {when}",
 	"settings.requests.plexFriendsNotYet": "Watchlist belum diperiksa",
 	"settings.requests.plexFriendsAsked": "Permintaan: {n}",
@@ -83,5 +83,9 @@
 	"settings.requests.cleanupOn": "Di {service} · {size}",
 	"settings.requests.cleanupRemove": "Hapus",
 	"settings.requests.plexAdd": "Tambahkan judul yang diminta ke watchlist Plex",
-	"settings.requests.plexAddHint": "Setiap orang menyalakannya sendiri di Akunku. Judul yang mereka tambahkan sendiri tidak pernah dihapus."
+	"settings.requests.plexAddHint": "Setiap orang menyalakannya sendiri di Akunku. Judul yang mereka tambahkan sendiri tidak pernah dihapus.",
+	"settings.requests.favourites": "Favorit Jellyfin dan Emby",
+	"settings.requests.favouritesDesc": "Keduanya tidak punya watchlist, jadi judul ditandai begitu tiba.",
+	"settings.requests.favouritesOn": "Tandai judul yang diminta sebagai favorit",
+	"settings.requests.favouritesOnHint": "Setiap orang menyalakannya sendiri di Akunku. Favorit yang mereka tandai sendiri tidak pernah dihapus."
 }

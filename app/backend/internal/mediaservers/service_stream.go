@@ -137,3 +137,58 @@ func withoutAddress(err error) error {
 	}
 	return err
 }
+
+func (l *Linker) token(ctx context.Context, m domain.MediaServer) (string, error) {
+	if m.TokenSecretID == nil || l.Vault == nil {
+		return "", ErrNoKey
+	}
+	t, err := l.Vault.Get(ctx, *m.TokenSecretID)
+	if err != nil {
+		if ctx.Err() != nil {
+			return "", ctx.Err()
+		}
+		return "", errors.New("the token could not be read")
+	}
+	return t, nil
+}
+
+// client never follows redirects (the token stays with the server) and
+// reaches the local network only when the server may.
+func client(m domain.MediaServer) *http.Client {
+	t := http.DefaultTransport.(*http.Transport).Clone()
+	t.Proxy = nil
+	t.DialContext = dialer(m)
+	return &http.Client{Timeout: 20 * time.Second, Transport: t,
+		CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
+}
+
+// dialer connects under m's network rule: the local network only when
+// allowed, and never link-local or cloud metadata.
+func dialer(m domain.MediaServer) doctor.Dial {
+	if m.AllowLocal {
+		return outbound.PolicyDialer(outbound.NotMetadata).DialContext
+	}
+	return outbound.PolicyDialer(outbound.PublicOnly).DialContext
+}
+
+// maxAnswer is the most bytes of one media server answer read.
+const maxAnswer = 4 << 20
+
+// ownAlso is the app that may answer for a kind as well: Jellyfin grew out
+// of Emby and still names it.
+var ownAlso = map[string]string{"jellyfin": "emby", "emby": "jellyfin"}
+
+// do sends one request with the server's token and returns the body. The
+// error never holds the address or the token.
+func (l *Linker) do(ctx context.Context, m domain.MediaServer, method, path string, body []byte) ([]byte, error) {
+	var b []byte
+	err := l.doStream(ctx, m, method, path, body, maxAnswer, func(r io.Reader) error {
+		var err error
+		b, err = io.ReadAll(r)
+		return err
+	})
+	if err != nil {
+		return nil, err
+	}
+	return b, nil
+}

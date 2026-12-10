@@ -223,6 +223,8 @@
 	"settings.index.downloaders.remove-defaults.what-removing-a-download-does-by-default.words": "уклони обриши датотеке одбијено тражи поново",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.label": "Покушај следећег Преузимача",
 	"settings.index.downloaders.try-next-dl.try-the-next-downloader.words": "резерва преузимач",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.label": "Преузимај самостално",
+	"settings.index.downloaders.auto-downloads.download-on-its-own.words": "заустави аутоматско преузимање ручно",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.label": "Секунди између слања једном Преузимачу",
 	"settings.index.downloaders.st-gap.seconds-between-sends-to-one-downloader.words": "кашњење секунди слање",
 	"settings.index.pick-rules.pick-rules-card.quality.label": "Квалитет",
