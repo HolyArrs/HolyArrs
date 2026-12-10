@@ -86,5 +86,9 @@
   "settings.mediaServers.plexAddress": "Adresse som brukes",
   "settings.mediaServers.plexRelay": "relé, tregt",
   "settings.mediaServers.plexNotLinked": "Koble Plex-kontoen din under Innstillinger > Pålogging for å velge blant serverne dine.",
-  "settings.mediaServers.plexUsesSignIn": "Bruker Plex-påloggingen din, så du trenger ingen token."
+  "settings.mediaServers.plexUsesSignIn": "Bruker Plex-påloggingen din, så du trenger ingen token.",
+	"settings.mediaServers.pluginLabel": "Utvidelse",
+	"settings.mediaServers.pluginPick": "Velg en utvidelse",
+	"settings.mediaServers.pluginHint": "Utvidelsen snakker selv med serveren sin, så her er det ingen adresse eller nøkkel å skrive inn.",
+	"settings.mediaServers.pluginNone": "Ingen av de installerte utvidelsene dine kan fungere som medieserver ennå. Legg til en på siden Utvidelser og la den fungere som medieserver."
 }

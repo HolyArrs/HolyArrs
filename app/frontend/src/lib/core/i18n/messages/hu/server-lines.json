@@ -2555,5 +2555,7 @@
 	"server.importer.library-folder-cannot-be-reached-the": "A(z) {label} médiatár-mappa nem érhető el ({reason}); az importálás megvárja, amíg visszatér",
 	"server.importer.moved-to-the-holding-folder": "{from} áthelyezve a megőrzési mappába",
 	"server.importer.the-folder-is-empty": "a mappa üres",
-	"server.importer.the-folder-is-not-there": "a mappa nem létezik"
+	"server.importer.the-folder-is-not-there": "a mappa nem létezik",
+	"server.mediaservers.plugin-not-running": "a bővítmény nem fut",
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "a bővítmény {n} sornyi megtekintési előzményt adott, korábban {had}; a régiek megmaradnak"
 }

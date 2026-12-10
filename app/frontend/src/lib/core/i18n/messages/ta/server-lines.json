@@ -2555,5 +2555,7 @@
 	"server.importer.library-folder-cannot-be-reached-the": "நூலகக் கோப்புறை {label}-ஐ அணுக முடியவில்லை ({reason}); அது திரும்பும் வரை இறக்குமதி காத்திருக்கும்",
 	"server.importer.moved-to-the-holding-folder": "{from} நிறுத்தி வைக்கும் கோப்புறைக்கு நகர்த்தப்பட்டது",
 	"server.importer.the-folder-is-empty": "கோப்புறை காலியாக உள்ளது",
-	"server.importer.the-folder-is-not-there": "கோப்புறை இல்லை"
+	"server.importer.the-folder-is-not-there": "கோப்புறை இல்லை",
+	"server.mediaservers.plugin-not-running": "செருகுநிரல் இயங்கவில்லை",
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "செருகுநிரல் பார்த்த வரலாற்றின் {n} வரிசைகளைத் தந்தது, முன்பு {had}; பழையவை வைக்கப்படுகின்றன"
 }

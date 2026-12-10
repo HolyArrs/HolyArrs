@@ -2555,5 +2555,7 @@
 	"server.importer.library-folder-cannot-be-reached-the": "Meediakogu kausta {label} ei saa kätte ({reason}); import ootab, kuni see tagasi on",
 	"server.importer.moved-to-the-holding-folder": "{from} teisaldati ooteruumi",
 	"server.importer.the-folder-is-empty": "kaust on tühi",
-	"server.importer.the-folder-is-not-there": "kausta pole olemas"
+	"server.importer.the-folder-is-not-there": "kausta pole olemas",
+	"server.mediaservers.plugin-not-running": "pistikprogramm ei tööta",
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "pistikprogramm andis {n} vaatamisajaloo rida, varem {had}; vanad jäetakse alles"
 }

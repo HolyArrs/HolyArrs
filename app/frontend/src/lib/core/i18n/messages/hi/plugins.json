@@ -407,5 +407,6 @@
 	"plugins.pageForOwner": "सिर्फ़ मैं",
 	"plugins.pageForAdmins": "एडमिन",
 	"plugins.pageForEveryone": "साइन इन किए सभी लोग",
-	"plugins.pageForKids": "सभी, बच्चे भी"
+	"plugins.pageForKids": "सभी, बच्चे भी",
+	"plugins.scope.mediaServersProvider": "मीडिया सर्वर की तरह काम करना: अपनी लाइब्रेरी ताज़ा करना, अपने लोगों की सूची देना और उन्होंने क्या देखा यह बताना"
 }

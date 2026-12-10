@@ -2555,5 +2555,7 @@
 	"server.importer.library-folder-cannot-be-reached-the": "เข้าถึงโฟลเดอร์ไลบรารี {label} ไม่ได้ ({reason}); การนำเข้าจะรอจนกว่าจะกลับมา",
 	"server.importer.moved-to-the-holding-folder": "ย้าย {from} ไปยังโฟลเดอร์พักไว้แล้ว",
 	"server.importer.the-folder-is-empty": "โฟลเดอร์ว่างเปล่า",
-	"server.importer.the-folder-is-not-there": "ไม่มีโฟลเดอร์นี้"
+	"server.importer.the-folder-is-not-there": "ไม่มีโฟลเดอร์นี้",
+	"server.mediaservers.plugin-not-running": "ปลั๊กอินไม่ได้ทำงาน",
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "ปลั๊กอินส่งประวัติการดู {n} แถว ลดลงจาก {had} แถว จึงเก็บแถวเดิมไว้"
 }

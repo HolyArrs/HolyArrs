@@ -59,8 +59,9 @@ export function place(item) {
   if (item.isPR) {
     const status = prStatus(item);
     if (!status) return { dashboard: null, roadmap: null, fieldOnly: false };
-    return { dashboard: status, roadmap: item.private ? null : isRelease(item.milestone) ? 'Scheduled' : 'New', fieldOnly: false };
+    return { dashboard: status, roadmap: !item.private && isRelease(item.milestone) ? 'Scheduled' : null, fieldOnly: false };
   }
+  // A PR is on the public Roadmap only while it is in a release; otherwise its linked issue shows the idea.
   // The public Roadmap shows every open issue: untriaged ones under New.
   // Private repos (security-advisory forks and the like) never reach the public Roadmap.
   const roadmap = item.private ? null : item.roadmap ?? 'New';

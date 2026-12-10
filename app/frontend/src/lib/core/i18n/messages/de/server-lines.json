@@ -2555,5 +2555,7 @@
 	"server.importer.library-folder-cannot-be-reached-the": "Bibliotheksordner {label} ist nicht erreichbar ({reason}); der Import wartet, bis er wieder da ist",
 	"server.importer.moved-to-the-holding-folder": "{from} in den Ordner für Zurückgehaltenes verschoben",
 	"server.importer.the-folder-is-empty": "der Ordner ist leer",
-	"server.importer.the-folder-is-not-there": "den Ordner gibt es nicht"
+	"server.importer.the-folder-is-not-there": "den Ordner gibt es nicht",
+	"server.mediaservers.plugin-not-running": "Plugin läuft nicht",
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "das Plugin lieferte {n} Zeilen Wiedergabeverlauf, vorher {had}; die alten bleiben erhalten"
 }

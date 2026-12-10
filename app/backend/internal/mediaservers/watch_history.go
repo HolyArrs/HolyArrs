@@ -103,6 +103,16 @@ func (l *Linker) ReadWatchHistory(ctx context.Context) error {
 	}
 	var errs []error
 	for _, m := range ms {
+		if isPlugin(m) {
+			if err := l.readPluginWatch(ctx, m, keys); err != nil {
+				if ctx.Err() != nil {
+					return ctx.Err()
+				}
+				log.Printf("media servers: %s: watch history: %v", m.Name, err)
+				errs = append(errs, fmt.Errorf("%s: %w", m.Name, err))
+			}
+			continue
+		}
 		if m.TokenSecretID == nil || refreshOnly(m) {
 			continue
 		}
@@ -195,12 +205,12 @@ func Watched(ctx context.Context, q watchReader) (WatchedSummary, error) {
 			p.UserName = names[*p.UserID]
 			continue
 		}
-		byID, ok := links[p.ServerKind]
+		byID, ok := links[p.provider]
 		if !ok {
-			if byID, err = accounts.LinkedPeople(ctx, q, p.ServerKind); err != nil {
+			if byID, err = accounts.LinkedPeople(ctx, q, p.provider); err != nil {
 				return out, err
 			}
-			links[p.ServerKind] = byID
+			links[p.provider] = byID
 		}
 		lp, ok := byID[p.account]
 		if !ok && p.ServerKind == "plex" && p.account == "1" {

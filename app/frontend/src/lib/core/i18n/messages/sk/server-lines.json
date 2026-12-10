@@ -2555,5 +2555,7 @@
 	"server.importer.library-folder-cannot-be-reached-the": "Priečinok Knižnice {label} nie je dostupný ({reason}); import počká, kým bude späť",
 	"server.importer.moved-to-the-holding-folder": "{from} presunuté do priečinka na uchovanie",
 	"server.importer.the-folder-is-empty": "priečinok je prázdny",
-	"server.importer.the-folder-is-not-there": "priečinok neexistuje"
+	"server.importer.the-folder-is-not-there": "priečinok neexistuje",
+	"server.mediaservers.plugin-not-running": "doplnok nebeží",
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "doplnok vrátil {n} riadkov histórie pozerania, predtým {had}; staré zostávajú"
 }

@@ -2555,5 +2555,7 @@
 	"server.importer.library-folder-cannot-be-reached-the": "Không truy cập được thư mục thư viện {label} ({reason}); việc nhập sẽ chờ đến khi thư mục trở lại",
 	"server.importer.moved-to-the-holding-folder": "Đã chuyển {from} vào thư mục lưu giữ",
 	"server.importer.the-folder-is-empty": "thư mục trống",
-	"server.importer.the-folder-is-not-there": "thư mục không tồn tại"
+	"server.importer.the-folder-is-not-there": "thư mục không tồn tại",
+	"server.mediaservers.plugin-not-running": "plugin không chạy",
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "plugin trả về {n} dòng lịch sử xem, giảm từ {had}; các dòng cũ được giữ lại"
 }

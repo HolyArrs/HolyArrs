@@ -2555,5 +2555,7 @@
 	"server.importer.library-folder-cannot-be-reached-the": "無法存取媒體庫資料夾 {label}（{reason}）；匯入會等到它恢復",
 	"server.importer.moved-to-the-holding-folder": "已將 {from} 移到暫存資料夾",
 	"server.importer.the-folder-is-empty": "資料夾是空的",
-	"server.importer.the-folder-is-not-there": "資料夾不存在"
+	"server.importer.the-folder-is-not-there": "資料夾不存在",
+	"server.mediaservers.plugin-not-running": "外掛未執行",
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "外掛給出了 {n} 列觀看紀錄，之前為 {had} 列；舊紀錄已保留"
 }

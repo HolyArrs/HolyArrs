@@ -86,5 +86,9 @@
 	"settings.mediaServers.plexAddress": "Address to use",
 	"settings.mediaServers.plexRelay": "relay, slow",
 	"settings.mediaServers.plexNotLinked": "Link your Plex account in Settings > Sign-in to pick from your servers.",
-	"settings.mediaServers.plexUsesSignIn": "Uses your Plex sign-in, so no token is needed."
+	"settings.mediaServers.plexUsesSignIn": "Uses your Plex sign-in, so no token is needed.",
+	"settings.mediaServers.pluginLabel": "Plugin",
+	"settings.mediaServers.pluginPick": "Choose a plugin",
+	"settings.mediaServers.pluginHint": "The plugin talks to its server itself, so there's no address or key to type here.",
+	"settings.mediaServers.pluginNone": "None of your installed plugins can act as a media server yet. Add one on the Plugins page and let it act as a media server."
 }

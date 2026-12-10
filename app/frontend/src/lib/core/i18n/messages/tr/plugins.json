@@ -407,5 +407,6 @@
 	"plugins.pageForOwner": "Yalnızca ben",
 	"plugins.pageForAdmins": "Yöneticiler",
 	"plugins.pageForEveryone": "Oturum açmış herkes",
-	"plugins.pageForKids": "Herkes, çocuklar da"
+	"plugins.pageForKids": "Herkes, çocuklar da",
+	"plugins.scope.mediaServersProvider": "Medya sunucusu olarak çalışmak: kitaplığını yenilemek, kişilerini listelemek ve ne izlediklerini paylaşmak"
 }

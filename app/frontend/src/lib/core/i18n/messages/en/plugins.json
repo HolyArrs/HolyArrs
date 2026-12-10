@@ -407,5 +407,6 @@
 	"plugins.pageForOwner": "Only me",
 	"plugins.pageForAdmins": "Admins",
 	"plugins.pageForEveryone": "Everyone signed in",
-	"plugins.pageForKids": "Everyone, kids too"
+	"plugins.pageForKids": "Everyone, kids too",
+	"plugins.scope.mediaServersProvider": "Act as a media server: refresh its library, list its people and share what they watched"
 }

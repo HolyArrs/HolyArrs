@@ -2555,5 +2555,7 @@
 	"server.importer.library-folder-cannot-be-reached-the": "लाइब्रेरी फ़ोल्डर {label} तक नहीं पहुँचा जा सकता ({reason}); इसके वापस आने तक इंपोर्ट इंतज़ार करेगा",
 	"server.importer.moved-to-the-holding-folder": "{from} को होल्डिंग फ़ोल्डर में ले जाया गया",
 	"server.importer.the-folder-is-empty": "फ़ोल्डर खाली है",
-	"server.importer.the-folder-is-not-there": "फ़ोल्डर मौजूद नहीं है"
+	"server.importer.the-folder-is-not-there": "फ़ोल्डर मौजूद नहीं है",
+	"server.mediaservers.plugin-not-running": "प्लगइन नहीं चल रहा",
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "प्लगइन ने देखने के इतिहास की {n} पंक्तियाँ दीं, पहले {had} थीं; पुरानी रखी गई हैं"
 }

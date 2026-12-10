@@ -2555,5 +2555,7 @@
 	"server.importer.library-folder-cannot-be-reached-the": "Le dossier de bibliothèque {label} est inaccessible ({reason}) ; l'import attend son retour",
 	"server.importer.moved-to-the-holding-folder": "{from} déplacé vers le dossier de rétention",
 	"server.importer.the-folder-is-empty": "le dossier est vide",
-	"server.importer.the-folder-is-not-there": "le dossier n'existe pas"
+	"server.importer.the-folder-is-not-there": "le dossier n'existe pas",
+	"server.mediaservers.plugin-not-running": "le plugin ne tourne pas",
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "le plugin a donné {n} lignes d'historique de visionnage, contre {had} avant ; les anciennes sont gardées"
 }

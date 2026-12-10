@@ -407,5 +407,6 @@
 	"plugins.pageForOwner": "Tikai es",
 	"plugins.pageForAdmins": "Administratori",
 	"plugins.pageForEveryone": "Visi pierakstījušies",
-	"plugins.pageForKids": "Visi, arī bērni"
+	"plugins.pageForKids": "Visi, arī bērni",
+	"plugins.scope.mediaServersProvider": "Darboties kā multivides serveris: atsvaidzināt savu bibliotēku, uzskaitīt savus cilvēkus un dalīties ar to, ko viņi skatījās"
 }

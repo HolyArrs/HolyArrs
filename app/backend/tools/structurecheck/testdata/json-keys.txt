@@ -81,6 +81,7 @@ access
 accessToken
 access_token
 account
+account_name
 accounts
 acknowledge_protection
 action
@@ -1093,6 +1094,7 @@ last_job_s
 last_ok_at
 last_pass
 last_picked
+last_played
 last_release
 last_result
 last_run

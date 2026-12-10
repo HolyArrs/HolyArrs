@@ -407,5 +407,6 @@
 	"plugins.pageForOwner": "Bare meg",
 	"plugins.pageForAdmins": "Administratorer",
 	"plugins.pageForEveryone": "Alle som er logget inn",
-	"plugins.pageForKids": "Alle, også barn"
+	"plugins.pageForKids": "Alle, også barn",
+	"plugins.scope.mediaServersProvider": "Fungere som medieserver: oppdatere biblioteket sitt, vise personene sine og dele hva de har sett"
 }

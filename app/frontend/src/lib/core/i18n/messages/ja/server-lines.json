@@ -2555,5 +2555,7 @@
 	"server.importer.library-folder-cannot-be-reached-the": "ライブラリフォルダー {label} にアクセスできません ({reason})。戻るまでインポートは待機します",
 	"server.importer.moved-to-the-holding-folder": "{from} を保留フォルダーに移動しました",
 	"server.importer.the-folder-is-empty": "フォルダーが空です",
-	"server.importer.the-folder-is-not-there": "フォルダーがありません"
+	"server.importer.the-folder-is-not-there": "フォルダーがありません",
+	"server.mediaservers.plugin-not-running": "プラグインが動いていません",
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "プラグインの視聴履歴が {n} 行でした（以前は {had} 行）。古い行はそのまま残します"
 }

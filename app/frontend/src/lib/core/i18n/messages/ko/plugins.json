@@ -407,5 +407,6 @@
 	"plugins.pageForOwner": "나만",
 	"plugins.pageForAdmins": "관리자",
 	"plugins.pageForEveryone": "로그인한 모든 사람",
-	"plugins.pageForKids": "모두, 아이들도"
+	"plugins.pageForKids": "모두, 아이들도",
+	"plugins.scope.mediaServersProvider": "미디어 서버로 동작: 라이브러리 새로 고침, 사람 목록 제공, 시청한 항목 공유"
 }

@@ -2555,5 +2555,7 @@
 	"server.importer.library-folder-cannot-be-reached-the": "{label} kütüphane klasörüne ulaşılamıyor ({reason}); içe aktarma klasör geri gelene kadar bekler",
 	"server.importer.moved-to-the-holding-folder": "{from} bekletme klasörüne taşındı",
 	"server.importer.the-folder-is-empty": "klasör boş",
-	"server.importer.the-folder-is-not-there": "klasör yok"
+	"server.importer.the-folder-is-not-there": "klasör yok",
+	"server.mediaservers.plugin-not-running": "eklenti çalışmıyor",
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "eklenti {n} satır izleme geçmişi verdi, önceden {had}; eskileri korunuyor"
 }

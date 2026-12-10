@@ -407,5 +407,6 @@
 	"plugins.pageForOwner": "רק אני",
 	"plugins.pageForAdmins": "מנהלים",
 	"plugins.pageForEveryone": "כל המחוברים",
-	"plugins.pageForKids": "כולם, גם ילדים"
+	"plugins.pageForKids": "כולם, גם ילדים",
+	"plugins.scope.mediaServersProvider": "לפעול כשרת מדיה: לרענן את הספרייה שלו, להציג את האנשים שלו ולשתף מה הם צפו"
 }

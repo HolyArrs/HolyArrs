@@ -407,5 +407,6 @@
 	"plugins.pageForOwner": "Jen já",
 	"plugins.pageForAdmins": "Správci",
 	"plugins.pageForEveryone": "Všichni přihlášení",
-	"plugins.pageForKids": "Všichni, i děti"
+	"plugins.pageForKids": "Všichni, i děti",
+	"plugins.scope.mediaServersProvider": "Fungovat jako mediální server: obnovit knihovnu, vypsat lidi a sdílet, co sledovali"
 }

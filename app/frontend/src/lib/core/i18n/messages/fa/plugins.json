@@ -407,5 +407,6 @@
 	"plugins.pageForOwner": "فقط من",
 	"plugins.pageForAdmins": "مدیران",
 	"plugins.pageForEveryone": "همه افراد واردشده",
-	"plugins.pageForKids": "همه، کودکان هم"
+	"plugins.pageForKids": "همه، کودکان هم",
+	"plugins.scope.mediaServersProvider": "کار به‌عنوان سرور رسانه: تازه‌کردن کتابخانه‌اش، فهرست افرادش و اشتراک آنچه تماشا کرده‌اند"
 }

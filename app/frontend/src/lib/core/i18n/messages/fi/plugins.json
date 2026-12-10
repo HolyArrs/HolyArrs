@@ -407,5 +407,6 @@
 	"plugins.pageForOwner": "Vain minä",
 	"plugins.pageForAdmins": "Ylläpitäjät",
 	"plugins.pageForEveryone": "Kaikki kirjautuneet",
-	"plugins.pageForKids": "Kaikki, myös lapset"
+	"plugins.pageForKids": "Kaikki, myös lapset",
+	"plugins.scope.mediaServersProvider": "Toimia mediapalvelimena: päivittää kirjastonsa, listata ihmisensä ja kertoa, mitä he katsoivat"
 }

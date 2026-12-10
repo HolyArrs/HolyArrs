@@ -15,6 +15,7 @@ var RouteScopes = map[string]string{
 	"GET /api/v1/library/cleanup-rules":              webserver.ScopeAdmin,
 	"GET /api/v1/library/cleanup-rules/{id}/preview": webserver.ScopeAdmin,
 	"GET /api/v1/plugin-hooks/botcheck":              webserver.ScopeAdmin,
+	"GET /api/v1/plugin-hooks/mediaserver":           webserver.ScopeAdmin,
 	"GET /api/v1/plugin-hooks/metadata":              webserver.ScopeAdmin,
 	"GET /api/v1/plugin-hooks/release-policy":        webserver.ScopeAdmin,
 	"GET /api/v1/plugin-hooks/subtitles":             webserver.ScopeAdmin,

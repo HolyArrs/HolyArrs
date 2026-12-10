@@ -86,5 +86,9 @@
 	"settings.mediaServers.plexAddress": "Adresse der bruges",
 	"settings.mediaServers.plexRelay": "relæ, langsom",
 	"settings.mediaServers.plexNotLinked": "Forbind din Plex-konto under Indstillinger > Log ind for at vælge blandt dine servere.",
-	"settings.mediaServers.plexUsesSignIn": "Bruger dit Plex-login, så der skal ikke bruges en token."
+	"settings.mediaServers.plexUsesSignIn": "Bruger dit Plex-login, så der skal ikke bruges en token.",
+	"settings.mediaServers.pluginLabel": "Plugin",
+	"settings.mediaServers.pluginPick": "Vælg et plugin",
+	"settings.mediaServers.pluginHint": "Pluginnet taler selv med sin server, så her er ingen adresse eller nøgle at skrive.",
+	"settings.mediaServers.pluginNone": "Ingen af dine installerede plugins kan fungere som medieserver endnu. Tilføj et på siden Plugins, og lad det fungere som medieserver."
 }

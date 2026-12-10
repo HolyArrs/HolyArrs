@@ -407,5 +407,6 @@
 	"plugins.pageForOwner": "Само аз",
 	"plugins.pageForAdmins": "Администратори",
 	"plugins.pageForEveryone": "Всички влезли",
-	"plugins.pageForKids": "Всички, и децата"
+	"plugins.pageForKids": "Всички, и децата",
+	"plugins.scope.mediaServersProvider": "Работа като медиен сървър: опресняване на библиотеката, списък на хората и споделяне на това, което са гледали"
 }

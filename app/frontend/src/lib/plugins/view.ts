@@ -166,8 +166,12 @@ export function groupLine(g: ScopeGroup): string {
 	return t(`plugins.group.${g.id}.${g.change ? 'change' : 'read'}`);
 }
 
-/** One granted scope in plain words: its group's line for reading or changing. */
+// Scopes that do more than their group's line says get a line of their own.
+const ownScopeLine: Record<string, string> = { 'media-servers.provider': 'plugins.scope.mediaServersProvider' };
+
+/** One granted scope in plain words: its own line, or its group's line for reading or changing. */
 export function scopeLine(scope: string, groupId: string): string {
+	if (ownScopeLine[scope]) return t(ownScopeLine[scope]);
 	return t(`plugins.group.${groupId}.${scope.endsWith('.read') ? 'read' : 'change'}`);
 }
 

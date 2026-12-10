@@ -407,5 +407,6 @@
 	"plugins.pageForOwner": "仅我自己",
 	"plugins.pageForAdmins": "管理员",
 	"plugins.pageForEveryone": "所有已登录的人",
-	"plugins.pageForKids": "所有人，包括儿童"
+	"plugins.pageForKids": "所有人，包括儿童",
+	"plugins.scope.mediaServersProvider": "充当媒体服务器：刷新媒体库、列出用户并分享他们看过的内容"
 }

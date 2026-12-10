@@ -2555,5 +2555,7 @@
 	"server.importer.library-folder-cannot-be-reached-the": "Ekki næst í safnmöppuna {label} ({reason}); innflutningurinn bíður þar til hún kemur aftur",
 	"server.importer.moved-to-the-holding-folder": "Færði {from} í biðmöppuna",
 	"server.importer.the-folder-is-empty": "mappan er tóm",
-	"server.importer.the-folder-is-not-there": "mappan er ekki til"
+	"server.importer.the-folder-is-not-there": "mappan er ekki til",
+	"server.mediaservers.plugin-not-running": "viðbótin er ekki í gangi",
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "viðbótin skilaði {n} línum af áhorfssögu, áður {had}; þær gömlu eru geymdar"
 }

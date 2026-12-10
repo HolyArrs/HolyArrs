@@ -2555,5 +2555,7 @@
 	"server.importer.library-folder-cannot-be-reached-the": "Folder biblioteki {label} jest nieosiągalny ({reason}); import poczeka, aż wróci",
 	"server.importer.moved-to-the-holding-folder": "Przeniesiono {from} do folderu przechowywania",
 	"server.importer.the-folder-is-empty": "folder jest pusty",
-	"server.importer.the-folder-is-not-there": "folderu nie ma"
+	"server.importer.the-folder-is-not-there": "folderu nie ma",
+	"server.mediaservers.plugin-not-running": "wtyczka nie działa",
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "wtyczka podała {n} wierszy historii oglądania, wcześniej {had}; stare zostają"
 }

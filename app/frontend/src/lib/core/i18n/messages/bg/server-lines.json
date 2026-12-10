@@ -2555,5 +2555,7 @@
 	"server.importer.library-folder-cannot-be-reached-the": "Папката на библиотеката {label} е недостъпна ({reason}); вносът ще изчака, докато се върне",
 	"server.importer.moved-to-the-holding-folder": "{from} е преместен в папката за задържане",
 	"server.importer.the-folder-is-empty": "папката е празна",
-	"server.importer.the-folder-is-not-there": "папката я няма"
+	"server.importer.the-folder-is-not-there": "папката я няма",
+	"server.mediaservers.plugin-not-running": "добавката не работи",
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "добавката даде {n} реда от историята на гледане, при {had} преди; старите са запазени"
 }

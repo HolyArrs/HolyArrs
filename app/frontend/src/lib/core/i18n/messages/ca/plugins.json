@@ -407,5 +407,6 @@
 	"plugins.pageForOwner": "Només jo",
 	"plugins.pageForAdmins": "Administradors",
 	"plugins.pageForEveryone": "Tothom que hagi iniciat sessió",
-	"plugins.pageForKids": "Tothom, també els infants"
+	"plugins.pageForKids": "Tothom, també els infants",
+	"plugins.scope.mediaServersProvider": "Fer de servidor multimèdia: actualitzar la seva biblioteca, llistar-ne les persones i compartir què han mirat"
 }

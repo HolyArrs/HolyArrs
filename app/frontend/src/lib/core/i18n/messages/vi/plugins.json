@@ -407,5 +407,6 @@
 	"plugins.pageForOwner": "Chỉ mình tôi",
 	"plugins.pageForAdmins": "Quản trị viên",
 	"plugins.pageForEveryone": "Mọi người đã đăng nhập",
-	"plugins.pageForKids": "Mọi người, cả trẻ em"
+	"plugins.pageForKids": "Mọi người, cả trẻ em",
+	"plugins.scope.mediaServersProvider": "Làm máy chủ media: làm mới thư viện, liệt kê người dùng và chia sẻ những gì họ đã xem"
 }

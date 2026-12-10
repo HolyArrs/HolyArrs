@@ -407,5 +407,6 @@
 	"plugins.pageForOwner": "自分だけ",
 	"plugins.pageForAdmins": "管理者",
 	"plugins.pageForEveryone": "サインインしている全員",
-	"plugins.pageForKids": "全員（子どもも含む）"
+	"plugins.pageForKids": "全員（子どもも含む）",
+	"plugins.scope.mediaServersProvider": "メディアサーバーとして動く: ライブラリの更新、ユーザーの一覧、視聴したものの共有"
 }

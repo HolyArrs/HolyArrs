@@ -407,5 +407,6 @@
 	"plugins.pageForOwner": "Saya sahaja",
 	"plugins.pageForAdmins": "Pentadbir",
 	"plugins.pageForEveryone": "Semua yang log masuk",
-	"plugins.pageForKids": "Semua, termasuk kanak-kanak"
+	"plugins.pageForKids": "Semua, termasuk kanak-kanak",
+	"plugins.scope.mediaServersProvider": "Bertindak sebagai pelayan media: segar semula pustakanya, senaraikan orangnya dan kongsi apa yang mereka tonton"
 }

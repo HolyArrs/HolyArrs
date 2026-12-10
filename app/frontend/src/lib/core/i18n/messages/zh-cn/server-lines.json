@@ -2555,5 +2555,7 @@
 	"server.importer.library-folder-cannot-be-reached-the": "无法访问媒体库文件夹 {label}（{reason}）；导入会等到它恢复",
 	"server.importer.moved-to-the-holding-folder": "已将 {from} 移到暂存文件夹",
 	"server.importer.the-folder-is-empty": "文件夹是空的",
-	"server.importer.the-folder-is-not-there": "文件夹不存在"
+	"server.importer.the-folder-is-not-there": "文件夹不存在",
+	"server.mediaservers.plugin-not-running": "插件未运行",
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "插件给出了 {n} 行观看记录，之前为 {had} 行；旧记录已保留"
 }

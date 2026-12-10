@@ -717,6 +717,8 @@ The Auth column is the permission a caller needs, as pinned in the snapshot. The
 | POST | `/api/v1/plugin-hooks/link` | owner |  |
 | GET | `/api/v1/plugin-hooks/links` | owner |  |
 | DELETE | `/api/v1/plugin-hooks/links/{user}` | owner |  |
+| GET | `/api/v1/plugin-hooks/mediaserver` | owner |  |
+| POST | `/api/v1/plugin-hooks/mediaserver` | owner |  |
 | GET | `/api/v1/plugin-hooks/metadata` | owner |  |
 | POST | `/api/v1/plugin-hooks/metadata` | owner |  |
 | POST | `/api/v1/plugin-hooks/notify` | owner |  |

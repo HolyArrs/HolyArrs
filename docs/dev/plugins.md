@@ -254,6 +254,37 @@ The rules:
 
 For each `details` job the plugin looks the title up on the owner's media server by the asked id (Jellyfin `GET /Items?AnyProviderIdEquals=tmdb.438631&Fields=Overview,People,Genres,Taglines,ProviderIds`, Plex `GET /library/all?guid=tmdb://438631`, using the token kept in the plugin's settings), reads the first item, and answers with its `ProviderIds` as `ids` and its texts. When the server holds no such item the plugin answers `error`, and the page fails as before.
 
+## Media server hook
+
+A plugin can be a media server that HolyArrs tells about new files, reads libraries, people and watch history from, and links titles to, like Plex or Jellyfin.
+
+The plugin asks for the `media-servers.provider` action. The Plugins page shows it as "Act as a media server: refresh its library, list its people and share what they watched". The owner then adds a media server of kind **From a plugin** (`"kind": "plugin"`) with the address `plugin://<id>`. It has no token, address for browsers or local network switch: the plugin holds whatever its server needs.
+
+The plugin polls for work with its token and answers each job:
+
+- `GET /api/v1/plugin-hooks/mediaserver` waits up to 25 seconds and answers `200` with a job `{"id": "<id>", "op": "<op>", "payload": {...}}`, or `204` when none came. Ask again.
+- `POST /api/v1/plugin-hooks/mediaserver` with `{"job": "<id>", "data": <answer>}`, or `{"job": "<id>", "error": "<why>"}`.
+
+HolyArrs waits up to 30 seconds for each answer. A plugin that has not asked for work in 90 seconds counts as not running: the server's card then says **plugin not running**, and nothing read before is lost.
+
+| Op | Payload | Answer |
+| --- | --- | --- |
+| `health` | none | `{"name": "My server", "version": "2.1"}` |
+| `libraries` | none | `[{"key": "1", "title": "Movies", "kind": "movie", "paths": ["/media/movies"]}]` |
+| `refresh` | `{"folders": [{"path": "/media/movies/Arrival (2016)", "change": "Created", "kind": "movie"}]}` | anything; only an `error` counts |
+| `people` | none | `[{"id": "u1", "name": "Ana"}]` |
+| `watch_history` | `{"cursor": ""}` | `{"plays": [...], "next": "<cursor>"}` |
+| `item_link` | `{"kind": "movie", "ids": ["tmdb:329865", "imdb:tt2543164"]}` | `{"url": "https://media.example.com/item/42"}` |
+
+- **health**: answers **Test**. Name and version are cut to 60 characters each.
+- **libraries**: `kind` is `movie`, `show` or `music`; other kinds and empty keys are skipped. At most 200 libraries with 50 paths each; a longer list is turned down whole. Keys are up to 200 characters.
+- **refresh**: `change` is `Created`, `Modified` or `Deleted`, `kind` is `movie`, `show` or `artist`. Paths are on the server's side, after the owner's [path pair](../library/media-servers.md#paths). A library scan the owner starts sends each folder of the picked libraries as `Modified`.
+- **people**: up to 5000 accounts; ids up to 200 characters, repeats dropped. The owner links each person in **Settings > Users**. Plugin servers never offer sign-in, and a person's link shows as `plugin:<id>`.
+- **watch_history**: pages of up to 5000 `plays`, each `{"account": "u1", "account_name": "Ana", "kind": "movie" | "episode", "ids": ["tmdb:329865"], "season": 1, "episode": 2, "plays": 3, "last_played": "2026-11-30T20:15:00Z"}`. `ids` are `tmdb:`, `tvdb:` or `imdb:` ids, at most 5 used, the show's ids for an episode. An episode needs `episode` 1 or more; `last_played` is RFC 3339 or a plain date. Give `next` for the next page, or `""` on the last; the cursor is up to 500 characters, and a pass reads at most 200 pages. Rows for titles not in the Library are skipped.
+- **item_link**: the title's page on the server, `http` or `https` only, up to 2000 characters. Answer `{"url": ""}` when the server doesn't have the title. The **Open in** button is named after the media server.
+
+A watch history pass that comes back empty, or with under half the rows the last pass kept, is not saved: the old rows stay and the card says how many came back. So send the whole history in every pass, never only what changed.
+
 ## Plugin pages
 
 A plugin with the `pages.add` scope can add its own pages; each opens in a sandboxed frame. The frame fills the whole area under the top bar, edge to edge, and on phones it runs down to the tab bar. HolyArrs adds no padding around it, so give your page its own padding, and let the page itself scroll when its content is taller than the window.

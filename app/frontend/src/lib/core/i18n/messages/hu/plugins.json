@@ -407,5 +407,6 @@
 	"plugins.pageForOwner": "Csak én",
 	"plugins.pageForAdmins": "Rendszergazdák",
 	"plugins.pageForEveryone": "Minden bejelentkezett",
-	"plugins.pageForKids": "Mindenki, a gyerekek is"
+	"plugins.pageForKids": "Mindenki, a gyerekek is",
+	"plugins.scope.mediaServersProvider": "Médiaszerverként működni: frissíteni a könyvtárát, listázni az embereit és megosztani, mit néztek"
 }

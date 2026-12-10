@@ -2555,5 +2555,7 @@
 	"server.importer.library-folder-cannot-be-reached-the": "Ο φάκελος βιβλιοθήκης {label} δεν είναι προσβάσιμος ({reason})· η εισαγωγή περιμένει μέχρι να επιστρέψει",
 	"server.importer.moved-to-the-holding-folder": "Το {from} μετακινήθηκε στον φάκελο αναμονής",
 	"server.importer.the-folder-is-empty": "ο φάκελος είναι άδειος",
-	"server.importer.the-folder-is-not-there": "ο φάκελος δεν υπάρχει"
+	"server.importer.the-folder-is-not-there": "ο φάκελος δεν υπάρχει",
+	"server.mediaservers.plugin-not-running": "το πρόσθετο δεν εκτελείται",
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "το πρόσθετο έδωσε {n} γραμμές ιστορικού προβολής, από {had}· οι παλιές διατηρούνται"
 }

@@ -407,5 +407,6 @@
 	"plugins.pageForOwner": "Alleen ik",
 	"plugins.pageForAdmins": "Beheerders",
 	"plugins.pageForEveryone": "Iedereen die is ingelogd",
-	"plugins.pageForKids": "Iedereen, ook kinderen"
+	"plugins.pageForKids": "Iedereen, ook kinderen",
+	"plugins.scope.mediaServersProvider": "Als mediaserver werken: de bibliotheek vernieuwen, de mensen opsommen en delen wat ze hebben gekeken"
 }

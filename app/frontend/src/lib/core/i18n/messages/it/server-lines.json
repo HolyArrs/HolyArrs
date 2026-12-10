@@ -2555,5 +2555,7 @@
 	"server.importer.library-folder-cannot-be-reached-the": "La cartella della Libreria {label} non è raggiungibile ({reason}); l'importazione attende che torni",
 	"server.importer.moved-to-the-holding-folder": "{from} spostato nella cartella di attesa",
 	"server.importer.the-folder-is-empty": "la cartella è vuota",
-	"server.importer.the-folder-is-not-there": "la cartella non esiste"
+	"server.importer.the-folder-is-not-there": "la cartella non esiste",
+	"server.mediaservers.plugin-not-running": "il plugin non è in esecuzione",
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "il plugin ha dato {n} righe di cronologia visione, prima {had}; quelle vecchie restano"
 }

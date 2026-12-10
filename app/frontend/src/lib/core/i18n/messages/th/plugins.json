@@ -407,5 +407,6 @@
 	"plugins.pageForOwner": "เฉพาะฉัน",
 	"plugins.pageForAdmins": "ผู้ดูแล",
 	"plugins.pageForEveryone": "ทุกคนที่ลงชื่อเข้าใช้",
-	"plugins.pageForKids": "ทุกคน รวมถึงเด็ก"
+	"plugins.pageForKids": "ทุกคน รวมถึงเด็ก",
+	"plugins.scope.mediaServersProvider": "ทำงานเป็นเซิร์ฟเวอร์สื่อ: รีเฟรชคลัง แสดงรายชื่อผู้ใช้ และบอกว่าพวกเขาดูอะไรไปแล้ว"
 }

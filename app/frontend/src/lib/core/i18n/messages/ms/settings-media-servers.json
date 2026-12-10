@@ -86,5 +86,9 @@
 	"settings.mediaServers.plexAddress": "Alamat untuk digunakan",
 	"settings.mediaServers.plexRelay": "geganti, perlahan",
 	"settings.mediaServers.plexNotLinked": "Pautkan akaun Plex anda dalam Tetapan > Log masuk untuk memilih daripada pelayan anda.",
-	"settings.mediaServers.plexUsesSignIn": "Menggunakan log masuk Plex anda, jadi token tidak diperlukan."
+	"settings.mediaServers.plexUsesSignIn": "Menggunakan log masuk Plex anda, jadi token tidak diperlukan.",
+	"settings.mediaServers.pluginLabel": "Pemalam",
+	"settings.mediaServers.pluginPick": "Pilih pemalam",
+	"settings.mediaServers.pluginHint": "Pemalam bercakap dengan pelayannya sendiri, jadi tiada alamat atau kunci untuk ditaip di sini.",
+	"settings.mediaServers.pluginNone": "Belum ada pemalam terpasang yang boleh bertindak sebagai pelayan media. Tambah satu di halaman Pemalam dan benarkan ia bertindak sebagai pelayan media."
 }

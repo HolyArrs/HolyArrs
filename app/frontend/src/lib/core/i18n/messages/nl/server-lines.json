@@ -2555,5 +2555,7 @@
 	"server.importer.library-folder-cannot-be-reached-the": "Bibliotheekmap {label} is niet bereikbaar ({reason}); de import wacht tot die terug is",
 	"server.importer.moved-to-the-holding-folder": "{from} verplaatst naar de map voor vastgehouden bestanden",
 	"server.importer.the-folder-is-empty": "de map is leeg",
-	"server.importer.the-folder-is-not-there": "de map bestaat niet"
+	"server.importer.the-folder-is-not-there": "de map bestaat niet",
+	"server.mediaservers.plugin-not-running": "plug-in draait niet",
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "de plug-in gaf {n} rijen kijkgeschiedenis, eerst {had}; de oude blijven bewaard"
 }

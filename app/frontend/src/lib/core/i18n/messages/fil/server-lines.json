@@ -2555,5 +2555,7 @@
 	"server.importer.library-folder-cannot-be-reached-the": "Hindi maabot ang Library folder na {label} ({reason}); maghihintay ang import hanggang bumalik ito",
 	"server.importer.moved-to-the-holding-folder": "Inilipat ang {from} sa holding folder",
 	"server.importer.the-folder-is-empty": "walang laman ang folder",
-	"server.importer.the-folder-is-not-there": "wala ang folder"
+	"server.importer.the-folder-is-not-there": "wala ang folder",
+	"server.mediaservers.plugin-not-running": "hindi tumatakbo ang plugin",
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "nagbigay ang plugin ng {n} row ng watch history, mula sa {had}; itinatago ang mga luma"
 }

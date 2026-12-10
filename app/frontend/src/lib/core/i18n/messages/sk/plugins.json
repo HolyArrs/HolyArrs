@@ -407,5 +407,6 @@
 	"plugins.pageForOwner": "Iba ja",
 	"plugins.pageForAdmins": "Správcovia",
 	"plugins.pageForEveryone": "Všetci prihlásení",
-	"plugins.pageForKids": "Všetci, aj deti"
+	"plugins.pageForKids": "Všetci, aj deti",
+	"plugins.scope.mediaServersProvider": "Fungovať ako mediálny server: obnoviť svoju knižnicu, vypísať svojich ľudí a zdieľať, čo pozerali"
 }

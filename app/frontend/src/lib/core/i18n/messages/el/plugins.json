@@ -407,5 +407,6 @@
 	"plugins.pageForOwner": "Μόνο εγώ",
 	"plugins.pageForAdmins": "Διαχειριστές",
 	"plugins.pageForEveryone": "Όλοι οι συνδεδεμένοι",
-	"plugins.pageForKids": "Όλοι, και τα παιδιά"
+	"plugins.pageForKids": "Όλοι, και τα παιδιά",
+	"plugins.scope.mediaServersProvider": "Λειτουργία ως διακομιστής πολυμέσων: ανανέωση της βιβλιοθήκης του, λίστα των ατόμων του και κοινή χρήση του τι παρακολούθησαν"
 }

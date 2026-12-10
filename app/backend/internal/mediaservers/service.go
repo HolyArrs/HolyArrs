@@ -27,6 +27,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/secrets"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/downloads"
 )
 
 // Changes a folder can have.
@@ -40,7 +41,7 @@ const (
 var (
 	ErrName     = errors.New("a media server needs a name of at most 80 characters")
 	ErrNameUsed = errors.New("another media server has that name")
-	ErrKind     = errors.New("kind must be plex, jellyfin, emby, subsonic, kodi or silo")
+	ErrKind     = errors.New("kind must be plex, jellyfin, emby, subsonic, kodi, silo or plugin")
 	ErrURL      = errors.New("the address must be an http or https link with a host, like http://192.168.1.10:32400")
 	ErrNoKey    = errors.New("paste the server's token (Plex) or API key (Jellyfin, Emby, Silo)")
 	ErrPathMap  = errors.New("give both sides of the path map, or neither")
@@ -51,7 +52,7 @@ var (
 
 // IsInputError says err is a refusal of what was sent.
 func IsInputError(err error) bool {
-	for _, e := range []error{ErrName, ErrNoUser, ErrNoKodiUser, ErrPlainHTTP, ErrKind, ErrURL, ErrNoKey, ErrPathMap, ErrWebURL, ErrKeyAgain} {
+	for _, e := range []error{ErrName, ErrNoUser, ErrNoKodiUser, ErrPlainHTTP, ErrPluginAddress, ErrKind, ErrURL, ErrNoKey, ErrPathMap, ErrWebURL, ErrKeyAgain} {
 		if errors.Is(err, e) {
 			return true
 		}
@@ -106,19 +107,23 @@ func fill(in Input, m *domain.MediaServer, isNew bool) error {
 		return ErrName
 	}
 	if isNew {
-		if in.Kind != "plex" && in.Kind != "jellyfin" && in.Kind != "emby" && in.Kind != "subsonic" && in.Kind != "kodi" && in.Kind != "silo" {
+		if in.Kind != "plex" && in.Kind != "jellyfin" && in.Kind != "emby" && in.Kind != "subsonic" && in.Kind != "kodi" && in.Kind != "silo" && in.Kind != "plugin" {
 			return ErrKind
 		}
 		m.Kind = in.Kind
 		m.Enabled, m.OnImport, m.OnRename, m.OnDelete, m.AllowLocal = true, true, true, true, true
 	}
 	if isNew || in.URL != "" {
-		if err := checkURL(in.URL); err != nil {
+		if isPlugin(*m) {
+			if _, ok := downloads.PluginID(strings.TrimSpace(in.URL)); !ok {
+				return ErrPluginAddress
+			}
+		} else if err := checkURL(in.URL); err != nil {
 			return err
 		}
 		m.URL = strings.TrimRight(strings.TrimSpace(in.URL), "/")
 	}
-	if isNew && in.Token == "" {
+	if isNew && in.Token == "" && !isPlugin(*m) {
 		return ErrNoKey
 	}
 	from, to := strings.TrimSpace(in.PathFrom), strings.TrimSpace(in.PathTo)
@@ -154,6 +159,9 @@ func Add(ctx context.Context, s *database.Store, v *secrets.Vault, in Input, by 
 		if err := nameUsed(tx, m.Name, 0); err != nil {
 			return err
 		}
+		if isPlugin(m) {
+			return insertServer(tx, &m, by) // the plugin holds what its server needs
+		}
 		id, err := v.PutTx(tx, "media_server_token", secret, by)
 		if err != nil {
 			return err
@@ -175,7 +183,10 @@ func Change(ctx context.Context, s *database.Store, v *secrets.Vault, id int64, 
 	if err := fill(in, &m, false); err != nil {
 		return old, err
 	}
-	if in.Token == "" && originOf(m.URL) != originOf(old.URL) {
+	if isPlugin(m) {
+		in.Token, in.Username = "", ""
+	}
+	if in.Token == "" && !isPlugin(m) && originOf(m.URL) != originOf(old.URL) {
 		return old, ErrKeyAgain
 	}
 	if in.Token == "" && strings.TrimSpace(in.Username) != "" {
@@ -269,6 +280,12 @@ type Linker struct {
 	Delay time.Duration
 	// Paused (safe mode) keeps ReadWatchHistorySoon from reading.
 	Paused bool
+	// PluginServer is the media server the plugin with this id serves; nil
+	// (or a nil answer) means plugin servers are not running.
+	PluginServer func(id string) Provider
+	// refusedWatch keeps, per plugin server id, the row count of the last
+	// watch history pass that was refused as too small.
+	refusedWatch sync.Map
 
 	// reading lets one watch history pass run at a time; stopRead ends a
 	// background one.
@@ -657,6 +674,9 @@ func (l *Linker) Tell(ctx context.Context, m domain.MediaServer, us []Update) er
 	if m.Kind == "kodi" {
 		return l.kodiTell(ctx, m, us)
 	}
+	if isPlugin(m) {
+		return l.pluginTell(ctx, m, us)
+	}
 	if m.Kind == "silo" {
 		return l.siloTell(ctx, m, us)
 	}
@@ -731,6 +751,8 @@ func (l *Linker) Test(ctx context.Context, m domain.MediaServer) (string, error)
 		res, err = l.kodiTest(ctx, m)
 	} else if m.Kind == "silo" {
 		res, err = l.siloTest(ctx, m)
+	} else if isPlugin(m) {
+		res, err = l.pluginTest(ctx, m)
 	} else if m.Kind == "plex" {
 		var secs []plexSection
 		secs, err = l.plexSections(ctx, m)
@@ -778,7 +800,7 @@ func (l *Linker) Test(ctx context.Context, m domain.MediaServer) (string, error)
 		}
 		return res, &held{doctor.Mark(doctor.Timeout, nil)}
 	}
-	if c := doctor.Of(err); err != nil {
+	if c := doctor.Of(err); err != nil && !isPlugin(m) {
 		// Only a Test looks at what the name turned into; background calls
 		// stay quick.
 		if line := doctor.NameLine(c, m.URL, dialer(m)); line != "" {

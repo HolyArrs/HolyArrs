@@ -98,7 +98,7 @@ func accountsOf(ctx context.Context, q watchReader, userID int64) ([]watchAccoun
 	for _, m := range ms {
 		linked := false
 		for _, l := range links {
-			if l.Provider == m.Kind {
+			if l.Provider == linkKind(m) {
 				linked = true
 				out = append(out, watchAccount{m.ID, l.ExtID})
 			}

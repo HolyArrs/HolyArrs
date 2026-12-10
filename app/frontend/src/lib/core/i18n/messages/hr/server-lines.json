@@ -2555,5 +2555,7 @@
 	"server.importer.library-folder-cannot-be-reached-the": "Mapa biblioteke {label} nije dostupna ({reason}); uvoz čeka dok se ne vrati",
 	"server.importer.moved-to-the-holding-folder": "{from} premješteno u mapu za zadržavanje",
 	"server.importer.the-folder-is-empty": "mapa je prazna",
-	"server.importer.the-folder-is-not-there": "mapa ne postoji"
+	"server.importer.the-folder-is-not-there": "mapa ne postoji",
+	"server.mediaservers.plugin-not-running": "dodatak nije pokrenut",
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "dodatak je dao {n} redaka povijesti gledanja, prije {had}; stari se čuvaju"
 }

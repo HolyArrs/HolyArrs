@@ -2555,5 +2555,7 @@
 	"server.importer.library-folder-cannot-be-reached-the": "پوشه کتابخانه {label} در دسترس نیست ({reason})؛ وارد کردن تا برگشتن آن منتظر می‌ماند",
 	"server.importer.moved-to-the-holding-folder": "{from} به پوشه نگه‌داری منتقل شد",
 	"server.importer.the-folder-is-empty": "پوشه خالی است",
-	"server.importer.the-folder-is-not-there": "پوشه وجود ندارد"
+	"server.importer.the-folder-is-not-there": "پوشه وجود ندارد",
+	"server.mediaservers.plugin-not-running": "افزونه در حال اجرا نیست",
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "افزونه {n} ردیف تاریخچهٔ تماشا داد، پیش‌تر {had}؛ ردیف‌های قدیمی نگه داشته شدند"
 }

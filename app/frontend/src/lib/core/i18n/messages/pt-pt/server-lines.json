@@ -2555,5 +2555,7 @@
 	"server.importer.library-folder-cannot-be-reached-the": "A pasta da Biblioteca {label} não está acessível ({reason}); a importação aguarda até que volte",
 	"server.importer.moved-to-the-holding-folder": "{from} movido para a pasta de retenção",
 	"server.importer.the-folder-is-empty": "a pasta está vazia",
-	"server.importer.the-folder-is-not-there": "a pasta não existe"
+	"server.importer.the-folder-is-not-there": "a pasta não existe",
+	"server.mediaservers.plugin-not-running": "o plugin não está a correr",
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "o plugin deu {n} linhas de histórico de visualização, antes {had}; as antigas são mantidas"
 }

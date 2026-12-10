@@ -2555,5 +2555,7 @@
 	"server.importer.library-folder-cannot-be-reached-the": "Folder pustaka {label} tidak bisa dijangkau ({reason}); impor menunggu sampai folder itu kembali",
 	"server.importer.moved-to-the-holding-folder": "{from} dipindahkan ke folder penampungan",
 	"server.importer.the-folder-is-empty": "folder kosong",
-	"server.importer.the-folder-is-not-there": "folder tidak ada"
+	"server.importer.the-folder-is-not-there": "folder tidak ada",
+	"server.mediaservers.plugin-not-running": "plugin tidak berjalan",
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "plugin memberi {n} baris riwayat tontonan, turun dari {had}; yang lama tetap disimpan"
 }

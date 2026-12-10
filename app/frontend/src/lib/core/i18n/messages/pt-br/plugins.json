@@ -407,5 +407,6 @@
 	"plugins.pageForOwner": "Só eu",
 	"plugins.pageForAdmins": "Administradores",
 	"plugins.pageForEveryone": "Todos que entraram",
-	"plugins.pageForKids": "Todos, crianças também"
+	"plugins.pageForKids": "Todos, crianças também",
+	"plugins.scope.mediaServersProvider": "Funcionar como servidor de mídia: atualizar a biblioteca, listar as pessoas e compartilhar o que elas assistiram"
 }

@@ -2555,5 +2555,7 @@
 	"server.importer.library-folder-cannot-be-reached-the": "Kirjastokansioon {label} ei saada yhteyttä ({reason}); tuonti odottaa, kunnes se palaa",
 	"server.importer.moved-to-the-holding-folder": "{from} siirrettiin säilytyskansioon",
 	"server.importer.the-folder-is-empty": "kansio on tyhjä",
-	"server.importer.the-folder-is-not-there": "kansiota ei ole"
+	"server.importer.the-folder-is-not-there": "kansiota ei ole",
+	"server.mediaservers.plugin-not-running": "laajennus ei ole käynnissä",
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "laajennus antoi {n} katseluhistorian riviä, aiemmin {had}; vanhat säilytetään"
 }

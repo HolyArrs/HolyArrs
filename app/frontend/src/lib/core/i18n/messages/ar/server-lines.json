@@ -2555,5 +2555,7 @@
 	"server.importer.library-folder-cannot-be-reached-the": "لا يمكن الوصول إلى مجلد المكتبة {label} ({reason})؛ سينتظر الاستيراد حتى يعود",
 	"server.importer.moved-to-the-holding-folder": "نُقل {from} إلى مجلد الاحتفاظ",
 	"server.importer.the-folder-is-empty": "المجلد فارغ",
-	"server.importer.the-folder-is-not-there": "المجلد غير موجود"
+	"server.importer.the-folder-is-not-there": "المجلد غير موجود",
+	"server.mediaservers.plugin-not-running": "الإضافة لا تعمل",
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "أعطت الإضافة {n} من صفوف سجل المشاهدة بعد أن كانت {had}؛ تم الاحتفاظ بالصفوف القديمة"
 }

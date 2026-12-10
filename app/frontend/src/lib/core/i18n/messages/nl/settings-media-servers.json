@@ -86,5 +86,9 @@
 	"settings.mediaServers.plexAddress": "Te gebruiken adres",
 	"settings.mediaServers.plexRelay": "relay, traag",
 	"settings.mediaServers.plexNotLinked": "Koppel je Plex-account bij Instellingen > Inloggen om uit je servers te kiezen.",
-	"settings.mediaServers.plexUsesSignIn": "Gebruikt je Plex-aanmelding, dus er is geen token nodig."
+	"settings.mediaServers.plexUsesSignIn": "Gebruikt je Plex-aanmelding, dus er is geen token nodig.",
+	"settings.mediaServers.pluginLabel": "Plug-in",
+	"settings.mediaServers.pluginPick": "Kies een plug-in",
+	"settings.mediaServers.pluginHint": "De plug-in praat zelf met zijn server, dus hier hoef je geen adres of sleutel in te vullen.",
+	"settings.mediaServers.pluginNone": "Nog geen van je geïnstalleerde plug-ins kan als mediaserver werken. Voeg er een toe op de pagina Plug-ins en laat hem als mediaserver werken."
 }

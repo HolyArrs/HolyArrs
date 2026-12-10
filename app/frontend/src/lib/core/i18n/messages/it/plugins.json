@@ -407,5 +407,6 @@
 	"plugins.pageForOwner": "Solo io",
 	"plugins.pageForAdmins": "Amministratori",
 	"plugins.pageForEveryone": "Tutti gli utenti connessi",
-	"plugins.pageForKids": "Tutti, anche i bambini"
+	"plugins.pageForKids": "Tutti, anche i bambini",
+	"plugins.scope.mediaServersProvider": "Fare da server multimediale: aggiornare la sua libreria, elencare le sue persone e condividere cosa hanno guardato"
 }

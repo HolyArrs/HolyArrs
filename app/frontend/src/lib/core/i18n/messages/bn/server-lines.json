@@ -2555,5 +2555,7 @@
 	"server.importer.library-folder-cannot-be-reached-the": "লাইব্রেরি ফোল্ডার {label}-এ পৌঁছানো যাচ্ছে না ({reason}); এটি ফিরে না আসা পর্যন্ত ইমপোর্ট অপেক্ষা করবে",
 	"server.importer.moved-to-the-holding-folder": "{from} হোল্ডিং ফোল্ডারে সরানো হয়েছে",
 	"server.importer.the-folder-is-empty": "ফোল্ডারটি খালি",
-	"server.importer.the-folder-is-not-there": "ফোল্ডারটি নেই"
+	"server.importer.the-folder-is-not-there": "ফোল্ডারটি নেই",
+	"server.mediaservers.plugin-not-running": "প্লাগইন চলছে না",
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "প্লাগইন দেখার ইতিহাসের {n}টি সারি দিয়েছে, আগে ছিল {had}টি; পুরোনোগুলো রাখা হয়েছে"
 }

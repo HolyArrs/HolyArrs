@@ -407,5 +407,6 @@
 	"plugins.pageForOwner": "Hanya saya",
 	"plugins.pageForAdmins": "Admin",
 	"plugins.pageForEveryone": "Semua yang masuk",
-	"plugins.pageForKids": "Semua, termasuk anak-anak"
+	"plugins.pageForKids": "Semua, termasuk anak-anak",
+	"plugins.scope.mediaServersProvider": "Berfungsi sebagai server media: menyegarkan pustakanya, menampilkan orang-orangnya, dan membagikan apa yang mereka tonton"
 }

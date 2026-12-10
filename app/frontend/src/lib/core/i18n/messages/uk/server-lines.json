@@ -2555,5 +2555,7 @@
 	"server.importer.library-folder-cannot-be-reached-the": "Тека бібліотеки {label} недоступна ({reason}); імпорт чекатиме, доки вона повернеться",
 	"server.importer.moved-to-the-holding-folder": "{from} переміщено до теки очікування",
 	"server.importer.the-folder-is-empty": "тека порожня",
-	"server.importer.the-folder-is-not-there": "теки немає"
+	"server.importer.the-folder-is-not-there": "теки немає",
+	"server.mediaservers.plugin-not-running": "плагін не запущено",
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "плагін віддав {n} рядків історії перегляду замість {had}; старі збережено"
 }

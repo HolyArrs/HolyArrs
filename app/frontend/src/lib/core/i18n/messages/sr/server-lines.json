@@ -2555,5 +2555,7 @@
 	"server.importer.library-folder-cannot-be-reached-the": "Фасцикла библиотеке {label} није доступна ({reason}); увоз чека док се не врати",
 	"server.importer.moved-to-the-holding-folder": "{from} премештено у фасциклу за задржавање",
 	"server.importer.the-folder-is-empty": "фасцикла је празна",
-	"server.importer.the-folder-is-not-there": "фасцикла не постоји"
+	"server.importer.the-folder-is-not-there": "фасцикла не постоји",
+	"server.mediaservers.plugin-not-running": "додатак није покренут",
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "додатак је дао {n} редова историје гледања, пре {had}; стари се чувају"
 }

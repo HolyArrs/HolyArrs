@@ -2555,5 +2555,7 @@
 	"server.importer.library-folder-cannot-be-reached-the": "Bibliotekmappen {label} kan ikke nås ({reason}); importen venter til den er tilbake",
 	"server.importer.moved-to-the-holding-folder": "Flyttet {from} til oppbevaringsmappen",
 	"server.importer.the-folder-is-empty": "mappen er tom",
-	"server.importer.the-folder-is-not-there": "mappen finnes ikke"
+	"server.importer.the-folder-is-not-there": "mappen finnes ikke",
+	"server.mediaservers.plugin-not-running": "utvidelsen kjører ikke",
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "utvidelsen ga {n} rader med visningshistorikk, ned fra {had}; de gamle beholdes"
 }

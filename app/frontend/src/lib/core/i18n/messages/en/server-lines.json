@@ -2555,5 +2555,7 @@
 	"server.importer.library-folder-cannot-be-reached-the": "Library folder {label} cannot be reached ({reason}); the import waits until it is back",
 	"server.importer.moved-to-the-holding-folder": "Moved {from} to the holding folder",
 	"server.importer.the-folder-is-empty": "the folder is empty",
-	"server.importer.the-folder-is-not-there": "the folder is not there"
+	"server.importer.the-folder-is-not-there": "the folder is not there",
+	"server.mediaservers.plugin-not-running": "plugin not running",
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "the plugin gave {n} watch history rows, down from {had}; the old ones are kept"
 }

@@ -2555,5 +2555,7 @@
 	"server.importer.library-folder-cannot-be-reached-the": "Dosarul Bibliotecii {label} nu poate fi accesat ({reason}); importul așteaptă până revine",
 	"server.importer.moved-to-the-holding-folder": "{from} a fost mutat în dosarul de păstrare",
 	"server.importer.the-folder-is-empty": "dosarul este gol",
-	"server.importer.the-folder-is-not-there": "dosarul nu există"
+	"server.importer.the-folder-is-not-there": "dosarul nu există",
+	"server.mediaservers.plugin-not-running": "pluginul nu rulează",
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "pluginul a dat {n} rânduri din istoricul de vizionare, față de {had}; cele vechi sunt păstrate"
 }

@@ -2555,5 +2555,7 @@
 	"server.importer.library-folder-cannot-be-reached-the": "אין גישה לתיקיית הספרייה {label} ({reason}); הייבוא ימתין עד שתחזור",
 	"server.importer.moved-to-the-holding-folder": "{from} הועבר לתיקיית ההמתנה",
 	"server.importer.the-folder-is-empty": "התיקייה ריקה",
-	"server.importer.the-folder-is-not-there": "התיקייה לא קיימת"
+	"server.importer.the-folder-is-not-there": "התיקייה לא קיימת",
+	"server.mediaservers.plugin-not-running": "התוסף לא פועל",
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "התוסף החזיר {n} שורות היסטוריית צפייה, לעומת {had}; השורות הישנות נשמרות"
 }

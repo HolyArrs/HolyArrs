@@ -407,5 +407,6 @@
 	"plugins.pageForOwner": "Bara jag",
 	"plugins.pageForAdmins": "Administratörer",
 	"plugins.pageForEveryone": "Alla som är inloggade",
-	"plugins.pageForKids": "Alla, även barn"
+	"plugins.pageForKids": "Alla, även barn",
+	"plugins.scope.mediaServersProvider": "Fungera som medieserver: uppdatera sitt bibliotek, lista sina personer och dela vad de har tittat på"
 }

@@ -2555,5 +2555,7 @@
 	"server.importer.library-folder-cannot-be-reached-the": "라이브러리 폴더 {label}에 접근할 수 없습니다 ({reason}); 다시 연결될 때까지 가져오기가 기다립니다",
 	"server.importer.moved-to-the-holding-folder": "{from}을(를) 보관 폴더로 옮겼습니다",
 	"server.importer.the-folder-is-empty": "폴더가 비어 있습니다",
-	"server.importer.the-folder-is-not-there": "폴더가 없습니다"
+	"server.importer.the-folder-is-not-there": "폴더가 없습니다",
+	"server.mediaservers.plugin-not-running": "플러그인이 실행 중이 아닙니다",
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "플러그인이 시청 기록 {n}행을 보냈습니다(이전 {had}행). 이전 기록은 유지됩니다"
 }

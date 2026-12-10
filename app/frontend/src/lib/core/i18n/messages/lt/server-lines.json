@@ -2555,5 +2555,7 @@
 	"server.importer.library-folder-cannot-be-reached-the": "Bibliotekos aplankas {label} nepasiekiamas ({reason}); importas lauks, kol jis grįš",
 	"server.importer.moved-to-the-holding-folder": "{from} perkeltas į laikymo aplanką",
 	"server.importer.the-folder-is-empty": "aplankas tuščias",
-	"server.importer.the-folder-is-not-there": "aplanko nėra"
+	"server.importer.the-folder-is-not-there": "aplanko nėra",
+	"server.mediaservers.plugin-not-running": "papildinys neveikia",
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "papildinys pateikė {n} žiūrėjimo istorijos eil., anksčiau {had}; senos paliekamos"
 }

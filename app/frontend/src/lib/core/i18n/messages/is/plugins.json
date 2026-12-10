@@ -407,5 +407,6 @@
 	"plugins.pageForOwner": "Bara ég",
 	"plugins.pageForAdmins": "Stjórnendur",
 	"plugins.pageForEveryone": "Allir innskráðir",
-	"plugins.pageForKids": "Allir, líka börn"
+	"plugins.pageForKids": "Allir, líka börn",
+	"plugins.scope.mediaServersProvider": "Virka sem miðlaraþjónn: uppfæra safnið sitt, telja upp fólkið sitt og deila því sem það horfði á"
 }

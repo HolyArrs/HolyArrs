@@ -2555,5 +2555,7 @@
 	"server.importer.library-folder-cannot-be-reached-the": "Bibliotēkas mape {label} nav sasniedzama ({reason}); imports gaidīs, līdz tā atgriezīsies",
 	"server.importer.moved-to-the-holding-folder": "{from} pārvietots uz aizturēšanas mapi",
 	"server.importer.the-folder-is-empty": "mape ir tukša",
-	"server.importer.the-folder-is-not-there": "mapes nav"
+	"server.importer.the-folder-is-not-there": "mapes nav",
+	"server.mediaservers.plugin-not-running": "spraudnis nedarbojas",
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "spraudnis deva {n} skatīšanās vēstures rindas, iepriekš {had}; vecās tiek saglabātas"
 }

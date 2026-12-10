@@ -407,5 +407,6 @@
 	"plugins.pageForOwner": "Doar eu",
 	"plugins.pageForAdmins": "Administratori",
 	"plugins.pageForEveryone": "Toți cei conectați",
-	"plugins.pageForKids": "Toată lumea, și copiii"
+	"plugins.pageForKids": "Toată lumea, și copiii",
+	"plugins.scope.mediaServersProvider": "Funcționare drept server media: reîmprospătarea bibliotecii, lista persoanelor și ce au urmărit acestea"
 }

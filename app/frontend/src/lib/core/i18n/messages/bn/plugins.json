@@ -407,5 +407,6 @@
 	"plugins.pageForOwner": "শুধু আমি",
 	"plugins.pageForAdmins": "অ্যাডমিন",
 	"plugins.pageForEveryone": "সাইন ইন করা সবাই",
-	"plugins.pageForKids": "সবাই, বাচ্চারাও"
+	"plugins.pageForKids": "সবাই, বাচ্চারাও",
+	"plugins.scope.mediaServersProvider": "মিডিয়া সার্ভার হিসেবে কাজ করা: লাইব্রেরি রিফ্রেশ করা, মানুষদের তালিকা দেখানো এবং তারা কী দেখেছে তা জানানো"
 }

@@ -2555,5 +2555,7 @@
 	"server.importer.library-folder-cannot-be-reached-the": "No es pot accedir a la carpeta de la Biblioteca {label} ({reason}); la importació espera fins que torni",
 	"server.importer.moved-to-the-holding-folder": "S'ha mogut {from} a la carpeta de retenció",
 	"server.importer.the-folder-is-empty": "la carpeta és buida",
-	"server.importer.the-folder-is-not-there": "la carpeta no hi és"
+	"server.importer.the-folder-is-not-there": "la carpeta no hi és",
+	"server.mediaservers.plugin-not-running": "el complement no s'està executant",
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "el complement ha donat {n} files de l'historial de visualització, abans {had}; es conserven les antigues"
 }

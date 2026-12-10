@@ -2555,5 +2555,7 @@
 	"server.importer.library-folder-cannot-be-reached-the": "Папка Медиатеки {label} недоступна ({reason}); импорт подождёт, пока она не вернётся",
 	"server.importer.moved-to-the-holding-folder": "{from} перемещён в папку отложенных",
 	"server.importer.the-folder-is-empty": "папка пуста",
-	"server.importer.the-folder-is-not-there": "папки нет"
+	"server.importer.the-folder-is-not-there": "папки нет",
+	"server.mediaservers.plugin-not-running": "плагин не запущен",
+	"server.mediaservers.the-plugin-gave-watch-history-rows": "плагин отдал {n} строк истории просмотра вместо {had}; старые сохранены"
 }

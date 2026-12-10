@@ -407,5 +407,6 @@
 	"plugins.pageForOwner": "Tik aš",
 	"plugins.pageForAdmins": "Administratoriai",
 	"plugins.pageForEveryone": "Visi prisijungę",
-	"plugins.pageForKids": "Visi, ir vaikai"
+	"plugins.pageForKids": "Visi, ir vaikai",
+	"plugins.scope.mediaServersProvider": "Veikti kaip medijos serveris: atnaujinti savo biblioteką, išvardyti savo žmones ir pasidalyti, ką jie žiūrėjo"
 }

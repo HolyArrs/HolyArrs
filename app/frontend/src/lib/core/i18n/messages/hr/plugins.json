@@ -407,5 +407,6 @@
 	"plugins.pageForOwner": "Samo ja",
 	"plugins.pageForAdmins": "Administratori",
 	"plugins.pageForEveryone": "Svi prijavljeni",
-	"plugins.pageForKids": "Svi, i djeca"
+	"plugins.pageForKids": "Svi, i djeca",
+	"plugins.scope.mediaServersProvider": "Raditi kao medijski poslužitelj: osvježiti svoju biblioteku, popisati svoje ljude i podijeliti što su gledali"
 }

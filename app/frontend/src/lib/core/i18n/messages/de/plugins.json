@@ -407,5 +407,6 @@
 	"plugins.pageForOwner": "Nur ich",
 	"plugins.pageForAdmins": "Admins",
 	"plugins.pageForEveryone": "Alle Angemeldeten",
-	"plugins.pageForKids": "Alle, auch Kinder"
+	"plugins.pageForKids": "Alle, auch Kinder",
+	"plugins.scope.mediaServersProvider": "Als Medienserver arbeiten: seine Bibliothek aktualisieren, seine Personen auflisten und teilen, was sie geschaut haben"
 }
