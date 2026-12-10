@@ -571,16 +571,7 @@ func homeAskProgress(ctx context.Context, db *sql.DB, userID int64) (map[string]
 func homeComingSoon(ctx context.Context, db *sql.DB, where string, args []any, now time.Time) ([]HomeCard, error) {
 	from, until := database.FormatTime(now), database.FormatTime(now.AddDate(0, 0, homeSeasonDays))
 	day := func(v string) string { return v[:min(len(v), 10)] }
-	rows, err := db.QueryContext(ctx, `SELECT t.id, t.kind, t.name, t.year, t.backdrop, t.logo, t.artwork, min(x.at), x.season, x.episode, x.timed, x.air_day FROM (
-			SELECT i.title_id AS id, i.air_date AS at, json_extract(i.numbers, '$.season') AS season, json_extract(i.numbers, '$.episode') AS episode,
-					i.air_timed AS timed, i.air_day AS air_day
-				FROM items i WHERE i.kind = 'episode' AND i.air_date >= ? AND i.air_date <= ?
-			UNION ALL SELECT md.id, md.d, NULL, NULL, NULL, NULL FROM (
-				SELECT id, cinema_date AS d FROM titles UNION ALL SELECT id, digital_date FROM titles UNION ALL SELECT id, physical_date FROM titles) md
-				WHERE md.d >= ? AND md.d <= ? AND NOT EXISTS (SELECT 1 FROM items mi CROSS JOIN slots ms ON ms.item_id = mi.id
-					WHERE mi.title_id = md.id AND ms.state IN ('in_library', 'better_wanted'))
-		) x JOIN titles t ON t.id = x.id WHERE `+where+`
-		GROUP BY t.id ORDER BY min(x.at), t.id LIMIT ?`, append(append([]any{from, until, day(from), until}, args...), homeCardsMax)...)
+	rows, err := db.QueryContext(ctx, homeComingSoonSQL(where), append(append([]any{from, until, day(from), until}, args...), homeCardsMax)...)
 	if err != nil {
 		return nil, err
 	}
@@ -608,6 +599,22 @@ func homeComingSoon(ctx context.Context, db *sql.DB, where string, args []any, n
 		out = append(out, c)
 	}
 	return out, rows.Err()
+}
+
+// homeComingSoonSQL is Coming soon's query. The CROSS JOIN keeps SQLite
+// reaching slots through items_title for each upcoming movie; a plain JOIN
+// let it scan slots_state instead (22 s on a 44,000-title Library).
+func homeComingSoonSQL(where string) string {
+	return `SELECT t.id, t.kind, t.name, t.year, t.backdrop, t.logo, t.artwork, min(x.at), x.season, x.episode, x.timed, x.air_day FROM (
+			SELECT i.title_id AS id, i.air_date AS at, json_extract(i.numbers, '$.season') AS season, json_extract(i.numbers, '$.episode') AS episode,
+					i.air_timed AS timed, i.air_day AS air_day
+				FROM items i WHERE i.kind = 'episode' AND i.air_date >= ? AND i.air_date <= ?
+			UNION ALL SELECT md.id, md.d, NULL, NULL, NULL, NULL FROM (
+				SELECT id, cinema_date AS d FROM titles UNION ALL SELECT id, digital_date FROM titles UNION ALL SELECT id, physical_date FROM titles) md
+				WHERE md.d >= ? AND md.d <= ? AND NOT EXISTS (SELECT 1 FROM items mi CROSS JOIN slots ms ON ms.item_id = mi.id
+					WHERE mi.title_id = md.id AND ms.state IN ('in_library', 'better_wanted'))
+		) x JOIN titles t ON t.id = x.id WHERE ` + where + `
+		GROUP BY t.id ORDER BY min(x.at), t.id LIMIT ?`
 }
 
 // homeAirDay is the day an episode airs (YYYY-MM-DD) and the time Home sends
