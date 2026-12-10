@@ -5,6 +5,7 @@ import (
 	"context"
 	"database/sql"
 	"net/http"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -268,11 +269,10 @@ func (a *Web) DownloadsView(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 	q, qargs := where+" ORDER BY id DESC", append([]any{}, args...)
 	if n > 0 {
-		// The limit is for history only: a download still in its Downloader
-		// is always sent, however old, so it never drops off Now or the
-		// counter. One row past the limit is read to learn whether older
+		// The limit is for history only: a download openSQL picks is always
+		// sent, however old, so it never drops off Now or the counter. One row past the limit is read to learn whether older
 		// history is left out, with no extra query when there is none.
-		q = where + ` AND (id >= COALESCE((SELECT id FROM downloads WHERE ` + where + ` ORDER BY id DESC LIMIT 1 OFFSET ?), 0) OR state IN (` + liveStatesSQL + `)) ORDER BY id DESC`
+		q = where + ` AND (id >= COALESCE((SELECT id FROM downloads WHERE ` + where + ` ORDER BY id DESC LIMIT 1 OFFSET ?), 0) OR ` + openSQL + `) ORDER BY id DESC`
 		qargs = append(append(append([]any{}, args...), args...), n)
 	}
 	ds, err := database.Select[domain.Download](ctx, db, "downloads", q, qargs...)
@@ -284,16 +284,17 @@ func (a *Web) DownloadsView(w http.ResponseWriter, r *http.Request) {
 	// tabs show real totals and the list can ask for more.
 	var older []domain.Download
 	if n > 0 && len(ds) > n {
-		// ds is newest first and the older live downloads come last, so
+		// ds is newest first and the older open downloads come last, so
 		// ds[n] is the first row past the limit.
 		past := ds[n]
-		if !liveState(past.State) {
-			ds = append(ds[:n:n], ds[n+1:]...)
-		}
-		older, err = database.Select[domain.Download](ctx, db, "downloads", where+` AND id <= ? AND state NOT IN (`+liveStatesSQL+`)`, append(append([]any{}, args...), past.ID)...)
+		older, err = database.Select[domain.Download](ctx, db, "downloads", where+` AND id <= ? AND NOT (`+openSQL+`)`, append(append([]any{}, args...), past.ID)...)
 		if err != nil {
 			webserver.Internal(w, "api", err)
 			return
+		}
+		// The row past the limit stays only when it is an open one.
+		if slices.ContainsFunc(older, func(d domain.Download) bool { return d.ID == past.ID }) {
+			ds = append(ds[:n:n], ds[n+1:]...)
 		}
 	}
 	// One read per related table for the whole page (no read per row).

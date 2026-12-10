@@ -15,17 +15,14 @@ import (
 // liveStatesSQL are the download states still in a Downloader's hands.
 const liveStatesSQL = `'sent', 'queued', 'downloading', 'stalled', 'paused'`
 
-// liveState says whether a download state is one of liveStatesSQL.
-func liveState(state string) bool {
-	switch state {
-	case "sent", "queued", "downloading", "stalled", "paused":
-		return true
-	}
-	return false
-}
+// openSQL picks the downloads a view answer always carries, however old: one
+// still in its Downloader, and a finished one a Slot still waits on (waiting
+// to import, importing, or asking the person to decide).
+const openSQL = `state IN (` + liveStatesSQL + `) OR id IN (SELECT active_download_id FROM slots
+	WHERE active_download_id IS NOT NULL AND state IN ('chosen', 'downloading', 'stalled', 'importing', 'needs_a_decision'))`
 
 // ViewMax is the most downloads of HolyArrs' own one view answer carries
-// besides those still in a Downloader; the page asks for more as it scrolls.
+// besides those openSQL picks; the page asks for more as it scrolls.
 const ViewMax = 5000
 
 // viewLimit reads ?limit= for the view: 100 by default, and a bigger number

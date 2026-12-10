@@ -9,6 +9,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"path/filepath"
+	"slices"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -345,5 +346,26 @@ func TestDownloadsViewAskedExcludesUnmatchedDownload(t *testing.T) {
 				t.Fatalf("got %d rows on the Requests page, want %d: %+v", len(out.Downloads), c.want, out.Downloads)
 			}
 		})
+	}
+}
+
+// An old finished download a Slot still waits on is sent however far back it
+// is, and is not counted a second time in own_rest.
+func TestDownloadsViewKeepsOldOpenDownloads(t *testing.T) {
+	for _, state := range []mediafiles.SlotState{mediafiles.SlotImporting, mediafiles.SlotDownloading, mediafiles.SlotNeedsADecision} {
+		x := seed41(t, state, "finished")
+		copyDownloads(t, x, 120)
+		exec41(t, x.s, "UPDATE slots SET active_download_id = ? WHERE id = ?", x.dlID, x.slotID)
+		v := historyView(t, x.srv.URL+"/api/v1/downloads/view?limit=100")
+		rest := 0
+		for _, e := range v.OwnRest {
+			for _, n := range e.Stages {
+				rest += n
+			}
+		}
+		found := slices.ContainsFunc(v.Downloads, func(r DownloadRow) bool { return r.ID == x.dlID })
+		if !found || len(v.Downloads) != 101 || rest != 20 {
+			t.Errorf("slot %s: on page %v, %d rows, %d counted; want true, 101, 20", state, found, len(v.Downloads), rest)
+		}
 	}
 }
