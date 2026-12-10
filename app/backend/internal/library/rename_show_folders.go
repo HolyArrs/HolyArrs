@@ -72,7 +72,7 @@ func (p *showFolderPlan) usedByOther(lf, version int64, folder string) bool {
 }
 
 // plan plans one show's Files with its folders moved where they can be.
-func (p *showFolderPlan) plan(ctx context.Context, db Reader, ns mediafiles.NamingSettings, t mediafiles.Title, files []mediafiles.File, claimed map[string]int64) ([]RenameStep, error) {
+func (p *showFolderPlan) plan(ctx context.Context, db Reader, ns mediafiles.NamingSettings, t mediafiles.Title, files []mediafiles.File, claimed map[string]int64, batch *renameBatch) ([]RenameStep, error) {
 	vs, err := mediafiles.TitleVersions(ctx, db, t.ID)
 	if err != nil {
 		return nil, err
@@ -88,7 +88,7 @@ func (p *showFolderPlan) plan(ctx context.Context, db Reader, ns mediafiles.Nami
 			choices[v.ID], roots[v.ID] = c, root
 		}
 	}
-	steps, err := planTitle(ctx, db, ns, t, files, claimed, choices)
+	steps, err := planTitle(ctx, db, ns, t, files, claimed, choices, batch)
 	if err != nil {
 		return nil, err
 	}
@@ -104,7 +104,7 @@ func (p *showFolderPlan) plan(ctx context.Context, db Reader, ns mediafiles.Nami
 		}
 	}
 	if redo {
-		if steps, err = planTitle(ctx, db, ns, t, files, claimed, choices); err != nil {
+		if steps, err = planTitle(ctx, db, ns, t, files, claimed, choices, batch); err != nil {
 			return nil, err
 		}
 	}
