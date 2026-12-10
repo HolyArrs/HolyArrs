@@ -56,6 +56,7 @@ func (h *OrganiseHandlers) Routes(m *http.ServeMux) {
 	m.HandleFunc("POST /api/v1/titles/{id}/leftovers/unmatch", h.unmatchLeftovers)
 	m.HandleFunc("PUT /api/v1/titles/{id}/leftovers/{fid}", h.dismissLeftover)
 	m.HandleFunc("DELETE /api/v1/titles/{id}/leftovers/{fid}", h.deleteLeftover)
+	m.HandleFunc("POST /api/v1/titles/{id}/leftovers/{fid}/version", h.leftoverVersion)
 	m.HandleFunc("POST /api/v1/titles/{id}/rescan", h.rescanTitle)
 	m.HandleFunc("POST /api/v1/library/stats/check", h.checkFiles)
 	m.HandleFunc("POST /api/v1/titles/{id}/versions/{vid}/relink", h.relinkFolder)

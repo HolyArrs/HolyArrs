@@ -37064,6 +37064,81 @@
         "x-holyarrs-scope": "write"
       }
     },
+    "/api/v1/titles/{id}/leftovers/{fid}/version": {
+      "post": {
+        "description": "Makes a leftover cut of a movie its own Version in the same folder, for two cuts kept side by side. Nothing on disk moves. An empty label names it from the file.",
+        "operationId": "leftoverVersion",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "fid",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "label": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": false
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The new Version: version_id, label and edition."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No such title or file."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not a leftover cut, or the label or folder is taken."
+          }
+        },
+        "summary": "Makes a leftover cut its own Version",
+        "x-holyarrs-part": "title",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "write"
+      }
+    },
     "/api/v1/titles/{id}/move": {
       "post": {
         "description": "Plans (apply false) or carries out (apply true) moving the main Version to another Library folder.",

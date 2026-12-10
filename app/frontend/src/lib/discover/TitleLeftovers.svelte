@@ -4,13 +4,14 @@
 	import Icon from '#lib/ui/Icon.svelte';
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import Button from '#lib/ui/Button.svelte';
+	import Field from '#lib/ui/Field.svelte';
 	import { api, message } from '#lib/core/api.ts';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import { session } from '#lib/core/session.svelte.ts';
 	import { bytes } from '#lib/core/format.ts';
 	import { followJob, type JobView } from '#lib/mediafiles/index.ts';
 	import type { OwnedTitle } from './title-owned.svelte.ts';
-	import { copyLine, fileName, isCopy, namePick, reasonKey, shiftGuess, type Leftover, type MatchEpisode, type ShiftGuess } from './leftovers.ts';
+	import { canOwnVersion, copyLine, cutName, fileName, isCopy, namePick, reasonKey, shiftGuess, type Leftover, type MatchEpisode, type ShiftGuess } from './leftovers.ts';
 
 	let { own }: { own: OwnedTitle } = $props();
 	const o = $derived(own.owned);
@@ -27,6 +28,9 @@
 	let doomed = $state<Leftover | null>(null);
 	let deleteOpen = $state(false);
 	let season = $state(1);
+	let cut = $state<Leftover | null>(null);
+	let cutOpen = $state(false);
+	let cutLabel = $state('');
 	const chosen = $state<number[]>([]);
 
 	const open = $derived(list.filter((l) => !l.dismissed));
@@ -189,6 +193,31 @@
 		}
 	}
 
+	function askCut(l: Leftover) {
+		cut = l;
+		cutLabel = cutName(l.relative_path);
+		cutOpen = true;
+	}
+
+	// Makes a second cut of the movie its own Version in the same folder (#1790); nothing moves on disk.
+	async function makeVersion() {
+		const x = o;
+		const l = cut;
+		if (!x || !l) return;
+		busy = 'cut';
+		try {
+			const v = await api.post<{ label: string }>(`/titles/${x.id}/leftovers/${l.file_id}/version`, { label: cutLabel.trim() });
+			cutOpen = false;
+			await Promise.all([load(x.id), own.loadOwned(x.id, true)]);
+			if (!list.some((y) => !y.dismissed)) listOpen = false;
+			toasts.push(t('discover.leftovers.cutDone', { name: v.label }), 'ok', { body: t('discover.leftovers.cutDoneBody') });
+		} catch (e) {
+			toasts.push(t('discover.leftovers.cutFailed'), 'fail', { body: message(e) });
+		} finally {
+			busy = '';
+		}
+	}
+
 	function startMatch(l: Leftover) {
 		picked = l;
 		chosen.length = 0;
@@ -242,6 +271,7 @@
 					<span class="lo-acts">
 						<Button size="sm" variant="secondary" onclick={() => dismiss(l, true)}>{t('discover.leftovers.leaveAlone')}</Button>
 						<Button size="sm" variant="primary" busy={busy === 'match' && picked?.file_id === l.file_id} onclick={() => startMatch(l)}>{t('discover.leftovers.match')}</Button>
+						{#if canOwnVersion(l, o.kind) && !session.s.handsOff}<Button size="sm" variant="secondary" data-testid="leftover-cut" onclick={() => askCut(l)}>{t('discover.leftovers.cut')}</Button>{/if}
 						{#if isCopy(l) && !session.s.handsOff}<Button size="sm" variant="secondary" icon="trash" onclick={() => askDelete(l)}>{t('discover.leftovers.delete')}</Button>{/if}
 					</span>
 				</li>
@@ -269,6 +299,16 @@
 				<Button variant="secondary" full onclick={() => (deleteOpen = false)}>{t('mediafiles.delete.cancel')}</Button>
 				<Button variant="destructive" full busy={busy === 'delete'} onclick={deleteCopy}>{busy === 'delete' ? t('mediafiles.delete.deleting') : t('discover.leftovers.deleteCopy')}</Button>
 			</div>
+		{/snippet}
+	</Sheet>
+
+	<Sheet bind:open={cutOpen} title={t('discover.leftovers.cutTitle')} description={cut ? fileName(cut.relative_path) : undefined}>
+		<p class="lo-hint">{t('discover.leftovers.cutBody')}</p>
+		<Field id="lo-cut-name" label={t('discover.leftovers.cutName')}>
+			<input id="lo-cut-name" class="input" bind:value={cutLabel} maxlength="40" placeholder={t('discover.leftovers.cutNamePlaceholder')} autocomplete="off" />
+		</Field>
+		{#snippet footer()}
+			<Button variant="primary" full busy={busy === 'cut'} data-testid="leftover-cut-save" onclick={makeVersion}>{t('discover.leftovers.cutSave')}</Button>
 		{/snippet}
 	</Sheet>
 

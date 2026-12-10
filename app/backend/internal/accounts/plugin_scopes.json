@@ -374,6 +374,7 @@
   "POST /api/v1/titles/{id}/files/{fid}/keep-and-add": "library.change",
   "POST /api/v1/titles/{id}/leftovers/match": "library.change",
   "POST /api/v1/titles/{id}/leftovers/unmatch": "library.change",
+  "POST /api/v1/titles/{id}/leftovers/{fid}/version": "library.change",
   "POST /api/v1/titles/{id}/move": "library.change",
   "POST /api/v1/titles/{id}/refresh": "library.change",
   "POST /api/v1/titles/{id}/rename": "library.change",
