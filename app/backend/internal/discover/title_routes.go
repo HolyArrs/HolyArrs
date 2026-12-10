@@ -374,7 +374,7 @@ func (h *TitleHandlers) refreshTitles(w http.ResponseWriter, r *http.Request) {
 	var body struct {
 		TitleIDs []int64 `json:"title_ids"`
 	}
-	if r.ContentLength != 0 && !webserver.Decode(w, r, &body, `send {} for every movie or {"title_ids": [1, 2]}`) {
+	if !webserver.DecodeOptional(w, r, &body, `send {} for every movie or {"title_ids": [1, 2]}`) {
 		return
 	}
 	ids := []int64{}
