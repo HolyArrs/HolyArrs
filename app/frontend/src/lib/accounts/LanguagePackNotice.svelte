@@ -11,15 +11,26 @@
 	const failed = $derived(hidden ? null : packs.failed);
 	// The pack on the server is for an older version than this app: English shows until the matching pack is published.
 	const stale = $derived(hidden || packs.failed || packs.offer ? null : langPack.stale);
+	// The question is asked in English, so it names the language in English with its own name next to it: "German (Deutsch)".
+	function offered(code: string): string {
+		const own = languageName(code);
+		let english = '';
+		try {
+			english = new Intl.DisplayNames(['en'], { type: 'language' }).of(code) ?? '';
+		} catch {
+			english = '';
+		}
+		return english && english !== own ? `${english} (${own})` : own;
+	}
 </script>
 
 {#if packs.offer}
 	<div class="lpn" role="dialog" aria-labelledby="lpn-q" data-testid="language-offer">
 		<Icon name="globe" size={20} />
-		<p id="lpn-q" class="q">{t('accounts.language.offer', { language: languageName(packs.offer) })}</p>
+		<p id="lpn-q" class="q">{t('accounts.language.offer', { language: offered(packs.offer) })}</p>
 		<div class="acts">
 			<Button size="sm" variant="plain" onclick={() => answerOffer(false)}>{t('accounts.language.offerKeep')}</Button>
-			<Button size="sm" variant="primary" busy={packs.busy === packs.offer} onclick={() => answerOffer(true)}>{t('accounts.language.offerInstall')}</Button>
+			<Button size="sm" variant="primary" busy={packs.busy === packs.offer} onclick={() => answerOffer(true)}>{t('accounts.language.offerInstall', { language: languageName(packs.offer) })}</Button>
 		</div>
 	</div>
 {:else if failed}

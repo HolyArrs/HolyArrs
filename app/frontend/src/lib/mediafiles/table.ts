@@ -298,20 +298,58 @@ export function passes(t: TitleView, f: FilterState, ctx: FilterContext, skip?: 
 	return (skip === 'status' || matches(t, f.status, inFolder(t, f.folder))) && passesOtherFilters(t, f, ctx, skip);
 }
 
-function passesOtherFilters(t: TitleView, f: FilterState, ctx: FilterContext, skip?: keyof FilterState): boolean {
-	if (skip !== 'kept' && f.kept !== 'any' && (f.kept === 'later' ? !forLater(t) : isKept(t) !== (f.kept === 'on'))) return false;
-	if (skip !== 'asker' && f.asker !== 'anyone') {
-		const id = f.asker === 'me' ? ctx.me : Number(f.asker);
-		if (id === undefined || !ctx.askers(t).includes(id)) return false;
+// Whether the title passes one filter other than the status.
+function fits(key: OtherFilter, t: TitleView, f: FilterState, ctx: FilterContext): boolean {
+	switch (key) {
+		case 'kept':
+			return f.kept === 'any' || (f.kept === 'later' ? forLater(t) : isKept(t) === (f.kept === 'on'));
+		case 'asker': {
+			if (f.asker === 'anyone') return true;
+			const id = f.asker === 'me' ? ctx.me : Number(f.asker);
+			return id !== undefined && ctx.askers(t).includes(id);
+		}
+		case 'series':
+			return !f.series || ctx.seriesOf(t) === f.series;
+		case 'folder':
+			return !f.folder || !!t.versions?.some((v) => v.library_folder_id === f.folder);
+		case 'codec':
+			return !f.codec || t.copy?.codec === f.codec;
+		case 'resolution':
+			return !f.resolution || titleResolutions(t).has(f.resolution);
+		case 'subs':
+			return !f.subs || !!ctx.subsMissing?.(t);
+		case 'watched':
+			return !f.watched || !ctx.watchedAnyone || ctx.watchedAnyone(t);
+		case 'copies':
+			return !f.copies || moreThanOneCopy(t);
 	}
-	if (skip !== 'series' && f.series && ctx.seriesOf(t) !== f.series) return false;
-	if (skip !== 'folder' && f.folder && !t.versions?.some((v) => v.library_folder_id === f.folder)) return false;
-	if (skip !== 'codec' && f.codec && t.copy?.codec !== f.codec) return false;
-	if (skip !== 'resolution' && f.resolution && !titleResolutions(t).has(f.resolution)) return false;
-	if (skip !== 'subs' && f.subs && !ctx.subsMissing?.(t)) return false;
-	if (skip !== 'watched' && f.watched && ctx.watchedAnyone && !ctx.watchedAnyone(t)) return false;
-	if (skip !== 'copies' && f.copies && !moreThanOneCopy(t)) return false;
-	return true;
+}
+
+const otherFilters = ['kept', 'asker', 'series', 'folder', 'codec', 'resolution', 'subs', 'watched', 'copies'] as const;
+type OtherFilter = (typeof otherFilters)[number];
+
+function passesOtherFilters(t: TitleView, f: FilterState, ctx: FilterContext, skip?: keyof FilterState): boolean {
+	return otherFilters.every((key) => key === skip || fits(key, t, f, ctx));
+}
+
+// once keeps each lookup's answer per title for one count, so none runs twice.
+function once<T>(fn: (t: TitleView) => T): (t: TitleView) => T {
+	const seen = new Map<TitleView, T>();
+	return (t) => {
+		if (!seen.has(t)) seen.set(t, fn(t));
+		return seen.get(t) as T;
+	};
+}
+
+// The one other filter a title fails, '' when it fails none, undefined when it fails two or more (it counts nowhere then).
+function failedFilter(t: TitleView, f: FilterState, ctx: FilterContext): OtherFilter | '' | undefined {
+	let failed: OtherFilter | '' = '';
+	for (const key of otherFilters) {
+		if (fits(key, t, f, ctx)) continue;
+		if (failed) return undefined;
+		failed = key;
+	}
+	return failed;
 }
 
 // A title has more than one copy with extra copies found on disk, or files in more than one Version.
@@ -360,29 +398,32 @@ export function filterCounts(ts: TitleView[], f: FilterState, ctx: FilterContext
 		watched: 0,
 		copies: 0
 	};
+	ctx = { ...ctx, askers: once(ctx.askers), seriesOf: once(ctx.seriesOf), subsMissing: ctx.subsMissing && once(ctx.subsMissing), watchedAnyone: ctx.watchedAnyone && once(ctx.watchedAnyone) };
 	for (const t of ts) {
+		const failed = failedFilter(t, f, ctx);
+		if (failed === undefined) continue;
+		// A filter's own counts leave that filter out.
+		const counts = (key: OtherFilter) => !failed || failed === key;
 		const status = filterStatuses(t, inFolder(t, f.folder));
 		// Each folder counts the titles whose Versions there match the status.
-		if (passesOtherFilters(t, f, ctx, 'folder')) for (const id of new Set((t.versions ?? []).map((v) => v.library_folder_id).filter((id) => Number.isSafeInteger(id) && id > 0))) if (matches(t, f.status, inFolder(t, id))) out.folders.set(id, (out.folders.get(id) ?? 0) + 1);
-		if (passesOtherFilters(t, f, ctx)) {
-			for (const [key] of filters) if (status[key]) out.status[key]++;
-		}
+		if (counts('folder')) for (const id of new Set((t.versions ?? []).map((v) => v.library_folder_id).filter((id) => Number.isSafeInteger(id) && id > 0))) if (matches(t, f.status, inFolder(t, id))) out.folders.set(id, (out.folders.get(id) ?? 0) + 1);
+		if (!failed) for (const [key] of filters) if (status[key]) out.status[key]++;
 		if (!status[f.status]) continue;
-		if (passesOtherFilters(t, f, ctx, 'kept')) {
+		if (counts('kept')) {
 			out.kept.any++;
 			out.kept[isKept(t) ? 'on' : 'off']++;
 			if (forLater(t)) out.kept.later++;
 		}
-		if (passesOtherFilters(t, f, ctx, 'asker')) for (const id of new Set(ctx.askers(t))) out.askers.set(id, (out.askers.get(id) ?? 0) + 1);
-		if (passesOtherFilters(t, f, ctx, 'series')) {
-			const s = ctx.seriesOf(t);
-			if (s) out.series.set(s, (out.series.get(s) ?? 0) + 1);
+		if (counts('asker')) for (const id of new Set(ctx.askers(t))) out.askers.set(id, (out.askers.get(id) ?? 0) + 1);
+		if (counts('series')) {
+			const series = ctx.seriesOf(t);
+			if (series) out.series.set(series, (out.series.get(series) ?? 0) + 1);
 		}
-		if (t.copy && passesOtherFilters(t, f, ctx, 'codec')) out.codecs.set(t.copy.codec, (out.codecs.get(t.copy.codec) ?? 0) + 1);
-		if (passesOtherFilters(t, f, ctx, 'resolution')) for (const n of titleResolutions(t)) out.resolutions.set(n, (out.resolutions.get(n) ?? 0) + 1);
-		if (passesOtherFilters(t, f, ctx, 'subs') && ctx.subsMissing?.(t)) out.subs++;
-		if (passesOtherFilters(t, f, ctx, 'watched') && ctx.watchedAnyone?.(t)) out.watched++;
-		if (passesOtherFilters(t, f, ctx, 'copies') && moreThanOneCopy(t)) out.copies++;
+		if (t.copy && counts('codec')) out.codecs.set(t.copy.codec, (out.codecs.get(t.copy.codec) ?? 0) + 1);
+		if (counts('resolution')) for (const n of titleResolutions(t)) out.resolutions.set(n, (out.resolutions.get(n) ?? 0) + 1);
+		if (counts('subs') && ctx.subsMissing?.(t)) out.subs++;
+		if (counts('watched') && ctx.watchedAnyone?.(t)) out.watched++;
+		if (counts('copies') && moreThanOneCopy(t)) out.copies++;
 	}
 	return out;
 }

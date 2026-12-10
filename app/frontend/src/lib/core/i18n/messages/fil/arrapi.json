@@ -57,6 +57,7 @@
 	"arrapi.keys.revoke": "I-revoke",
 	"arrapi.ai.title": "Mag-connect ng AI app",
 	"arrapi.ai.startAgain": "Magsimula ulit mula sa AI app mo.",
+	"arrapi.ai.linkGone": "Nag-expire na o kulang ang link na ito.",
 	"arrapi.ai.loading": "Naglo-load…",
 	"arrapi.ai.connected": "Nakakonekta ang {name}",
 	"arrapi.ai.connectedBody": "Bumalik sa {name}; puwede mo nang isara ang tab na ito. Para madiskonekta ito sa susunod, i-revoke ang key nito sa Mga Setting, Mga AI app.",

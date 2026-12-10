@@ -228,22 +228,6 @@ func matchAlbums(dirs []albumDir, artist string, refs []albumRef) ([]*albumRef, 
 	return out, scores, second
 }
 
-// pickPressing chooses the Pressing whose track count is the number of
-// audio files (by the Pressing rule among those), else by the rule alone.
-func pickPressing(ps []domain.AlbumPressing, files int, statuses []string, rule string) int {
-	var fit []domain.AlbumPressing
-	var at []int
-	for i, p := range ps {
-		if p.TrackCount == files {
-			fit, at = append(fit, p), append(at, i)
-		}
-	}
-	if i := ChoosePressing(fit, statuses, rule); i >= 0 {
-		return at[i]
-	}
-	return ChoosePressing(ps, statuses, rule)
-}
-
 // mapTrackFiles matches the audio files of an album folder to tracks with
 // the album import's own matching (numbers, CD folders, names, and tags
 // when names do not settle it). Tracks carry their Slot (in a scan, a
@@ -725,6 +709,13 @@ func (s *Service) adoptAlbums(ctx context.Context, lf mediafiles.LibraryFolder, 
 			tracks = append(tracks, tr)
 		}
 		files, _ := mapTrackFiles(lf.Path, d.files, tracks, ns)
+		existing, _ := mediafiles.KnownPaths(ctx, s.Store.Read(), v.ID) // on an error every format is read
+		formats := make(map[string]string, len(files))
+		for _, f := range files {
+			if f.slot != 0 && !existing[f.Path] {
+				formats[f.Path] = adoptedFormat(filepath.Join(lf.Path, filepath.FromSlash(f.Path)), strings.ToLower(path.Ext(f.Path)))
+			}
+		}
 		adopted := 0
 		err = s.Store.Write(ctx, func(tx *sql.Tx) error {
 			for _, f := range files {
@@ -740,7 +731,11 @@ func (s *Service) adoptAlbums(ctx context.Context, lf mediafiles.LibraryFolder, 
 					continue
 				}
 				ext := strings.ToLower(path.Ext(f.Path))
-				release := d.name + " [" + adoptedFormat(filepath.Join(lf.Path, filepath.FromSlash(f.Path)), ext) + "]"
+				format := formats[f.Path]
+				if format == "" {
+					format = adoptedFormat(filepath.Join(lf.Path, filepath.FromSlash(f.Path)), ext)
+				}
+				release := d.name + " [" + format + "]"
 				file := &mediafiles.File{SlotIDs: []int64{f.slot}, VersionID: v.ID, RelativePath: f.Path, Size: f.Size, AddedAt: s.now(),
 					Quality: mediafiles.Quality{Source: strings.TrimPrefix(ext, ".")}, Languages: []string{}, MediaInfo: map[string]any{},
 					ReleaseName: &release, Origin: "adopted", PlacedBy: "none", Role: "main", State: "present"}

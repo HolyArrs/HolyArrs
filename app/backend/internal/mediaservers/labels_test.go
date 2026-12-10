@@ -26,6 +26,10 @@ type plexLabelServer struct {
 	fourK  bool                // a second movie section holds the movie too (key 51)
 	puts   []url.Values
 	lists  []string // "full" or "newest" for each read of the TV library
+	// scanning, when set, gets a value as a scan reaches Plex, which then
+	// answers only once release is closed, so a test can act mid-send.
+	scanning chan struct{}
+	release  chan struct{}
 }
 
 func newPlexLabelServer(t *testing.T) *plexLabelServer {
@@ -34,6 +38,10 @@ func newPlexLabelServer(t *testing.T) *plexLabelServer {
 		if r.Header.Get("X-Plex-Token") != tok {
 			w.WriteHeader(http.StatusUnauthorized)
 			return
+		}
+		if p.scanning != nil && strings.HasSuffix(r.URL.Path, "/refresh") {
+			p.scanning <- struct{}{}
+			<-p.release
 		}
 		p.mu.Lock()
 		defer p.mu.Unlock()
@@ -361,4 +369,67 @@ func TestPlexLabelsAfterScanOffOrPaused(t *testing.T) {
 			t.Fatalf("paused %v: puts %d reads %v", paused, puts, p.lists)
 		}
 	}
+}
+
+// Shutdown calls Stop and then Wait. A send that runs after Stop, because it
+// was already under way or because Stop sent the gathered batch itself, must
+// not start label tries that Wait would sit through for 15 minutes.
+func TestStopKeepsASendFromStartingLabelTries(t *testing.T) {
+	for _, running := range []bool{true, false} {
+		w, p, l, _ := labelWorld(t)
+		labelsOn(t, w, LabelSettings{Enabled: true, Label: "holyarrs"})
+		ctx := context.Background()
+		if err := w.s.Write(ctx, func(tx *sql.Tx) error {
+			_, err := tx.ExecContext(ctx, "UPDATE media_servers SET on_import = 1")
+			return err
+		}); err != nil {
+			t.Fatal(err)
+		}
+		if running {
+			p.scanning, p.release = make(chan struct{}, 1), make(chan struct{})
+			l.Delay = time.Millisecond
+			l.Queue(ctx, "/media/TV/Show", Created)
+			<-p.scanning // the send is under way
+			l.Stop()
+			close(p.release)
+		} else {
+			l.Delay = time.Hour
+			l.Queue(ctx, "/media/TV/Show", Created)
+			l.Stop() // sends the gathered batch now
+		}
+		done := make(chan struct{})
+		go func() { l.Wait(); close(done) }()
+		select {
+		case <-done:
+		case <-time.After(5 * time.Second):
+			t.Fatalf("running %v: Wait still waits after Stop", running)
+		}
+		var sent int
+		_ = w.s.Read().QueryRow("SELECT COUNT(*) FROM media_servers WHERE last_ok_at IS NOT NULL").Scan(&sent)
+		if sent != 1 {
+			t.Fatalf("running %v: the batch was not sent to Plex", running)
+		}
+	}
+}
+
+// After Stop, a button press during shutdown (labels, default tracks, watch
+// history, owned titles) starts no background work Wait would wait for.
+func TestStopKeepsButtonsFromStartingWork(t *testing.T) {
+	w, _, _, _ := labelWorld(t)
+	l := &Linker{Store: w.s, Vault: w.v}
+	l.Stop()
+	l.LabelPlexSoon()
+	l.SetDefaultTracksSoon()
+	l.ReadWatchHistorySoon()
+	l.ReadOwnedSoon()
+	l.mu.Lock()
+	started := l.stopLabel != nil || l.stopTracks != nil || l.stopRead != nil
+	l.mu.Unlock()
+	l.owned.mu.Lock()
+	started = started || l.owned.stop != nil
+	l.owned.mu.Unlock()
+	if started {
+		t.Fatal("work started after Stop")
+	}
+	l.Wait()
 }

@@ -57,6 +57,7 @@
 	"arrapi.keys.revoke": "Återkalla",
 	"arrapi.ai.title": "Anslut en AI-app",
 	"arrapi.ai.startAgain": "Börja om från din AI-app.",
+	"arrapi.ai.linkGone": "Den här länken har gått ut eller är ofullständig.",
 	"arrapi.ai.loading": "Laddar…",
 	"arrapi.ai.connected": "{name} är ansluten",
 	"arrapi.ai.connectedBody": "Gå tillbaka till {name}; du kan stänga den här fliken. För att koppla från den senare, återkalla dess nyckel under Inställningar, AI-appar.",

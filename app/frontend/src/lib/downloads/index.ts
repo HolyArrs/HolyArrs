@@ -79,7 +79,7 @@ export { samePathPair } from './downloaders.ts';
 export { rowPath } from './downloaders.ts';
 export { searchShortcut } from './keys.ts';
 export { sizeFields } from './pick-rules.ts';
-export { stageOf, type Rest } from './status-tabs.ts';
+export { mergeRest, stageOf, type Rest } from './status-tabs.ts';
 export { stepLabel } from './pick-rules.ts';
 export { stepSizeRows } from './pick-rules.ts';
 export { stepSizes } from './pick-rules.ts';

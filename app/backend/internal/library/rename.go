@@ -436,21 +436,21 @@ func planRename(ctx context.Context, db Reader, ns mediafiles.NamingSettings, ti
 			return nil, err
 		}
 	}
+	filesByTitle, rows, err := mainFiles(ctx, db, titles)
+	if err != nil {
+		return nil, err
+	}
 	for _, t := range titles {
-		files, err := database.Select[mediafiles.File](ctx, db, "files",
-			"state = 'present' AND role = 'main' AND version_id IN (SELECT id FROM versions WHERE title_id = ?) ORDER BY id", t.ID)
-		if err != nil {
-			return nil, err
-		}
+		files := filesByTitle[t.ID]
 		if sf == nil || t.Kind != "show" {
-			steps, err := planTitle(ctx, db, ns, t, files, claimed, nil)
+			steps, err := planTitle(ctx, db, ns, t, files, claimed, nil, rows)
 			if err != nil {
 				return nil, err
 			}
 			out = append(out, steps...)
 			continue
 		}
-		steps, err := sf.plan(ctx, db, ns, t, files, claimed)
+		steps, err := sf.plan(ctx, db, ns, t, files, claimed, rows)
 		if err != nil {
 			return nil, err
 		}
@@ -461,19 +461,29 @@ func planRename(ctx context.Context, db Reader, ns mediafiles.NamingSettings, ti
 
 // planTitle plans the main Files of one Title. folders, when set, holds
 // the new show folder of each Version (by id) or why it keeps its own.
-func planTitle(ctx context.Context, db Reader, ns mediafiles.NamingSettings, t mediafiles.Title, files []mediafiles.File, claimed map[string]int64, folders map[int64]folderChoice) ([]RenameStep, error) {
+func planTitle(ctx context.Context, db Reader, ns mediafiles.NamingSettings, t mediafiles.Title, files []mediafiles.File, claimed map[string]int64, folders map[int64]folderChoice, rows planRows) ([]RenameStep, error) {
 	out := []RenameStep{}
 	{
 		taken := map[string]bool{}
 		albums := map[int64]albumFacts{}
+		versions, folderRows := rows.versions, rows.folders
+		if versions == nil {
+			versions, folderRows = map[int64]mediafiles.Version{}, map[int64]mediafiles.LibraryFolder{}
+		}
 		for _, f := range files {
-			var v mediafiles.Version
-			var lf mediafiles.LibraryFolder
-			if err := database.Get(ctx, db, "versions", f.VersionID, &v); err != nil {
-				return nil, err
+			v, ok := versions[f.VersionID]
+			if !ok {
+				if err := database.Get(ctx, db, "versions", f.VersionID, &v); err != nil {
+					return nil, err
+				}
+				versions[f.VersionID] = v
 			}
-			if err := database.Get(ctx, db, "library_folders", v.LibraryFolderID, &lf); err != nil {
-				return nil, err
+			lf, ok := folderRows[v.LibraryFolderID]
+			if !ok {
+				if err := database.Get(ctx, db, "library_folders", v.LibraryFolderID, &lf); err != nil {
+					return nil, err
+				}
+				folderRows[v.LibraryFolderID] = lf
 			}
 			if lf.LookOnly {
 				continue // HolyArrs never renames in a look-only folder

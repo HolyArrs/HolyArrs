@@ -35,7 +35,7 @@
 	"settings.requests.plexFriends": "Gồm bạn bè Plex",
 	"settings.requests.plexFriendsHint": "Bạn bè bạn đã nhập từ Plex. Danh sách xem của họ được đọc qua liên kết Plex của bạn, và Giới hạn của từng người bạn vẫn áp dụng.",
 	"settings.requests.plexFriendsNoLink": "Hãy liên kết Plex trong Cài đặt › Đăng nhập trước.",
-	"settings.requests.plexFriendsNone": "Chưa nhập ai từ Plex.",
+	"settings.requests.plexFriendsNone": "Chưa nhập ai từ Plex",
 	"settings.requests.plexFriendsRead": "Đã kiểm tra danh sách xem {when}",
 	"settings.requests.plexFriendsNotYet": "Chưa kiểm tra danh sách xem",
 	"settings.requests.plexFriendsAsked": "Yêu cầu: {n}",
