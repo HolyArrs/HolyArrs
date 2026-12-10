@@ -564,7 +564,7 @@ func (s *Service) recordFound(ctx context.Context, lf mediafiles.LibraryFolder, 
 	}
 	n := 0
 	for _, v := range vs {
-		if v.SharedFolder || v.FolderName == "" || !filepath.IsLocal(v.FolderName) {
+		if v.FolderName == "" || !filepath.IsLocal(v.FolderName) || v.SharedFolder && !mediafiles.CutsFolderScanner(ctx, s.Store.Read(), v) {
 			continue
 		}
 		if lf.Kind == "music" {
@@ -599,9 +599,9 @@ func (s *Service) recordFound(ctx context.Context, lf mediafiles.LibraryFolder, 
 			if known[strings.ToLower(vid.Path)] {
 				continue
 			}
-			var exists int
-			_ = s.Store.Read().QueryRowContext(ctx, "SELECT count(*) FROM files WHERE version_id = ? AND relative_path = ?", v.ID, vid.Path).Scan(&exists)
-			if exists > 0 {
+			// Two cuts sharing a folder (#1790): a file another cut's Version
+			// has is not new.
+			if mediafiles.TitleHasFile(ctx, s.Store.Read(), vid.Path, v.ID, v.TitleID, v.SharedFolder) {
 				continue
 			}
 			release := strings.TrimSuffix(path.Base(vid.Path), path.Ext(vid.Path))

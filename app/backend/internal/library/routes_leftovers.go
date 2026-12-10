@@ -231,3 +231,34 @@ func (h *OrganiseHandlers) slotPoints(w http.ResponseWriter, r *http.Request) {
 	}
 	webserver.WriteJSON(w, http.StatusOK, p)
 }
+
+// leftoverVersion makes a leftover cut of a movie its own Version, sharing
+// the movie's folder (#1790). Nothing on disk moves.
+func (h *OrganiseHandlers) leftoverVersion(w http.ResponseWriter, r *http.Request) {
+	t, ok := h.TitleID(w, r)
+	if !ok {
+		return
+	}
+	fid, err := strconv.ParseInt(r.PathValue("fid"), 10, 64)
+	if err != nil || fid <= 0 {
+		webserver.Fail(w, http.StatusNotFound, "not found")
+		return
+	}
+	var body struct {
+		Label string `json:"label"`
+	}
+	if r.ContentLength != 0 && !webserver.Decode(w, r, &body, `send {"label": "<Version name>"}, or nothing to name it from the file`) {
+		return
+	}
+	v, err := h.Lib.LeftoverVersion(r.Context(), t.ID, fid, body.Label, h.actor(r))
+	switch {
+	case errors.Is(err, ErrNoSuchFile):
+		webserver.Fail(w, http.StatusNotFound, "no such file in this title")
+	case errors.Is(err, ErrNotACut), errors.Is(err, ErrVersionLabel), errors.Is(err, ErrVersionFolder):
+		webserver.Fail(w, http.StatusConflict, err.Error())
+	case err != nil:
+		h.Fail(w, err)
+	default:
+		webserver.WriteJSON(w, http.StatusCreated, map[string]any{"version_id": v.ID, "label": v.Label, "edition": v.Edition})
+	}
+}

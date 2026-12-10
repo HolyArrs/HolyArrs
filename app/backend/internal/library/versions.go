@@ -86,6 +86,10 @@ type VersionInput struct {
 	// whatever its season's switch says, and the show is kept up to date.
 	// The new folder then gets only what is missing and what comes later.
 	SkipOwned bool `json:"skip_owned"`
+	// SharedWith is the Version of the same movie whose folder this one
+	// shares (#1790): two cuts in one folder. Both then own only their own
+	// file. Only a leftover made its own Version sets it.
+	SharedWith int64 `json:"-"`
 }
 
 // VersionChange is an edit of one Version.
@@ -230,9 +234,20 @@ func AddVersionTx(ctx context.Context, tx *sql.Tx, t mediafiles.Title, in Versio
 			return v, ErrVersionFolder
 		}
 	}
+	share := false
+	if in.SharedWith != 0 {
+		with, err := versionOf(ctx, tx, t.ID, in.SharedWith)
+		if err != nil {
+			return v, err
+		}
+		if t.Kind != "movie" || with.FolderName == "" || with.LibraryFolderID != in.LibraryFolderID {
+			return v, ErrVersionFolder
+		}
+		folder, share = with.FolderName, true
+	}
 	// A flat Library folder keeps every copy as a file directly in it: no
 	// folder of its own, told apart by file name.
-	if flat && in.FolderName == "" {
+	if flat && in.FolderName == "" && !share {
 		folder = ""
 	}
 	// Every Version gets a separate folder within a Library folder.
@@ -244,8 +259,16 @@ func AddVersionTx(ctx context.Context, tx *sql.Tx, t mediafiles.Title, in Versio
 		// A removed title's Versions no longer hold their folders, as an undone
 		// import leaves them, so the folder can be used again.
 	} else if err := tx.QueryRow(`SELECT count(*) FROM versions WHERE library_folder_id = ? AND lower(folder_name) = lower(?)
-		AND title_id IN (SELECT id FROM titles WHERE state != 'removed')`, in.LibraryFolderID, folder).Scan(&clash); err != nil {
+		AND title_id IN (SELECT id FROM titles WHERE state != 'removed') AND (? = 0 OR title_id != ?)`, in.LibraryFolderID, folder, share, t.ID).Scan(&clash); err != nil {
 		return v, err
+	}
+	if share && clash == 0 {
+		// Every Version of this movie in the folder now owns only its file,
+		// so a rescan or a rename never takes the other cut for its own.
+		if _, err := tx.ExecContext(ctx, `UPDATE versions SET shared_folder = 1 WHERE title_id = ? AND library_folder_id = ? AND lower(folder_name) = lower(?)`,
+			t.ID, in.LibraryFolderID, folder); err != nil {
+			return v, err
+		}
 	}
 	if clash > 0 {
 		return v, ErrVersionFolder
@@ -262,7 +285,7 @@ func AddVersionTx(ctx context.Context, tx *sql.Tx, t mediafiles.Title, in Versio
 		keep = false // look-only: never searched
 	}
 	v = mediafiles.Version{TitleID: t.ID, Label: label, PickRulesID: in.PickRulesID, LibraryFolderID: in.LibraryFolderID,
-		FolderName: folder, KeepUpToDate: keep, Edition: edition, AudioLanguages: audio, FourK: fourK, AskLine: in.AskLine, NewEpisodes: later}
+		FolderName: folder, KeepUpToDate: keep, Edition: edition, AudioLanguages: audio, FourK: fourK, AskLine: in.AskLine, NewEpisodes: later, SharedFolder: share}
 	if _, err := database.Insert(tx, "versions", &v, by); err != nil {
 		return v, err
 	}
