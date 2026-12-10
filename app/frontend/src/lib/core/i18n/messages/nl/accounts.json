@@ -151,6 +151,7 @@
 	"accounts.sso.publicClient": "Openbare client (geen geheim; de provider is daarvoor ingesteld)",
 	"accounts.sso.callbackAddress": "Callback-adres",
 	"accounts.sso.callbackHint": "Registreer precies dit adres bij de provider.",
+	"accounts.sso.callbackFromEnv": "Ingesteld door HOLYARRS_OIDC_REDIRECT_URL. Registreer het bij de provider; wijzig het daar en herstart.",
 	"accounts.sso.callbackElsewhere": "Deze pagina staat op een ander adres. De callback hiervan is:",
 	"accounts.sso.callbackUse": "Dit adres gebruiken",
 	"accounts.sso.callbackKeep": "Opgeslagen adres houden",

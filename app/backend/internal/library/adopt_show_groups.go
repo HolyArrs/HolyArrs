@@ -8,6 +8,8 @@ import (
 	"sort"
 	"strings"
 	"unicode/utf8"
+
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
 // reSeasonFolder is a folder a show keeps its episodes in: "Season 1",
@@ -19,6 +21,38 @@ var reSeasonFolder = regexp.MustCompile(`(?i)^(season|series|staffel|saison|temp
 var reTitledSeason = regexp.MustCompile(`(?i)^[ ._-]+(season|series|staffel|saison|temporada|stagione|seizoen|sezon|s)[ ._-]*\d+$`)
 
 var reShowYearTag = regexp.MustCompile(` *[(\[{].*$`)
+
+// SeasonFoldersOnDisk reads a show folder's layout from its videos (paths
+// inside the Library folder): all in season folders is on, all straight in
+// the show folder is off, and anything else (mixed, none) is "", which
+// follows the naming setting.
+func SeasonFoldersOnDisk(folder string, files []AdoptEpisodeFile) string {
+	show := path.Base(filepath.ToSlash(folder))
+	prefix := strings.TrimSuffix(filepath.ToSlash(folder), "/") + "/"
+	in, top := 0, 0
+	for _, f := range files {
+		rel, ok := strings.CutPrefix(filepath.ToSlash(f.Path), prefix)
+		if !ok {
+			return ""
+		}
+		dir, _, nested := strings.Cut(rel, "/")
+		switch {
+		case !nested:
+			top++
+		case seasonFolderOf(show, dir):
+			in++
+		default:
+			return ""
+		}
+	}
+	switch {
+	case in > 0 && top == 0:
+		return mediafiles.SeasonFoldersOn
+	case top > 0 && in == 0:
+		return mediafiles.SeasonFoldersOff
+	}
+	return ""
+}
 
 // seasonFolderOf says sub is a season folder inside the show folder show.
 func seasonFolderOf(show, sub string) bool {

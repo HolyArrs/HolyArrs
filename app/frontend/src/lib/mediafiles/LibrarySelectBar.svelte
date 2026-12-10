@@ -25,6 +25,8 @@
 		moveItems: MenuItem[];
 		rulesItems: MenuItem[];
 		musicItems?: MenuItem[];
+		/** Shows: Follow the naming setting / On / Off for their season folders. */
+		folderItems?: MenuItem[];
 		tagsItems: MenuItem[];
 		pickAll: () => void;
 		setKeep: (ids: number[], keep: boolean) => void;
@@ -36,7 +38,7 @@
 		askDelete: (ids: number[]) => void;
 		stopSelecting: () => void;
 	};
-	let { selecting, phone, kind, busy, pickedCount, pickedIds, shownCount, allPicked, copyPicksCount, phoneActs, moveItems, rulesItems, musicItems = [], tagsItems, pickAll, setKeep, searchTitles, laterIds = [], downloadNow, reviewCopies, renameTitles, relinkTitles, relinkOn = true, askDelete, stopSelecting }: Props = $props();
+	let { selecting, phone, kind, busy, pickedCount, pickedIds, shownCount, allPicked, copyPicksCount, phoneActs, moveItems, rulesItems, musicItems = [], folderItems = [], tagsItems, pickAll, setKeep, searchTitles, laterIds = [], downloadNow, reviewCopies, renameTitles, relinkTitles, relinkOn = true, askDelete, stopSelecting }: Props = $props();
 	// Phones: the actions open as a bottom sheet with full-size rows, not a dropdown over the list and the tab bar.
 	let sheetOpen = $state(false);
 	type Act = Extract<MenuItem, { label: string; kind?: 'item' }>;
@@ -72,6 +74,7 @@
 			<Button size="md" icon="bell" disabled={busy || !pickedCount} onclick={() => setKeep(pickedIds, false)}>{t('mediafiles.select.stopKeeping')}</Button>
 			{#if moveItems.length > 1}<Menu label={t('mediafiles.select.moveLabel')} variant="button" text={t('mediafiles.select.move')} icon="folder" items={moveItems} width={260} placement="above" portal />{/if}
 			{#if kind === 'artist' && musicItems.length}<Menu label={t('mediafiles.select.musicDefaults')} variant="button" text={t('mediafiles.select.musicDefaults')} icon="music" items={musicItems} width={300} placement="above" portal />{/if}
+			{#if kind === 'show' && folderItems.length}<span class="bar-menu" title={t('shows.page.seasonFolders')} data-testid="select-season-folders"><Menu label={t('shows.page.seasonFolders')} variant="button" items={folderItems} width={260} placement="above" portal>{#snippet trigger()}<Icon name="folder" size={16} /><span>{t('shows.page.seasonFolders')}</span>{/snippet}</Menu></span>{/if}
 			{#if rulesItems.length}<Menu label={t('mediafiles.select.qualityLabel')} variant="button" text={t('mediafiles.select.quality')} icon="star" items={rulesItems} width={220} placement="above" portal />{/if}
 			<Menu label={t('mediafiles.select.tags')} variant="button" text={t('mediafiles.select.tags')} icon="tag" items={tagsItems} width={200} placement="above" portal />
 			<Button size="md" icon="search" disabled={busy || !pickedCount} onclick={() => searchTitles(pickedIds)}>{t('mediafiles.select.searchNow')}</Button>
@@ -110,6 +113,7 @@
 {/if}
 
 <style>
+	.bar-menu { display: contents; }
 	.select-bar { position: sticky; bottom: 16px; z-index: 20; container-type: inline-size; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; margin-top: 8px; padding: 10px 12px; border-radius: var(--r-panel); background: color-mix(in srgb, var(--sheet-a) 90%, transparent); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: var(--shadow-card), inset 0 1px 0 rgb(255 255 255 / 6%), 0 8px 28px rgb(0 0 0 / 25%); }
 	/* Narrow: the bar's buttons fold to their icons (Remove keeps its word), the toolbar's own trick. */
 	@container (max-width: 1000px) {

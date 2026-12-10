@@ -151,6 +151,7 @@
 	"accounts.sso.publicClient": "Javni klijent (bez tajne; provajder je tako postavljen)",
 	"accounts.sso.callbackAddress": "Adresa povratnog poziva",
 	"accounts.sso.callbackHint": "Registruj tačno ovu adresu kod provajdera.",
+	"accounts.sso.callbackFromEnv": "Postavljeno preko HOLYARRS_OIDC_REDIRECT_URL. Registruj je kod provajdera; promijeni je tamo i ponovo pokreni.",
 	"accounts.sso.callbackElsewhere": "Ova stranica je na drugoj adresi. Njena povratna adresa je:",
 	"accounts.sso.callbackUse": "Koristi ovu adresu",
 	"accounts.sso.callbackKeep": "Zadrži sačuvanu",

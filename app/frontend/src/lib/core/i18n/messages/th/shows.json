@@ -233,5 +233,10 @@
 	"shows.page.packAtATime": "ทีละ {n} ตอน",
 	"shows.tools.packNote": "ซีซันนี้มาจากแพ็ก ทีละ {n} ตอน",
 	"shows.tools.getNext": "รับ {n} ตอนถัดไป",
-	"shows.page.packOneAtATime": "ทีละ 1 ตอน"
+	"shows.page.packOneAtATime": "ทีละ 1 ตอน",
+	"shows.page.seasonFolders": "โฟลเดอร์ซีซัน",
+	"shows.page.seasonFoldersFollow": "ตามการตั้งค่าชื่อ",
+	"shows.page.seasonFoldersOn": "โฟลเดอร์สำหรับแต่ละซีซัน",
+	"shows.page.seasonFoldersOff": "ตอนอยู่ในโฟลเดอร์ซีรีส์โดยตรง",
+	"shows.page.seasonFoldersRename": "ตอนนี้ยังไม่มีอะไรย้าย ไฟล์จะย้ายเมื่อคุณเปลี่ยนชื่อ"
 }

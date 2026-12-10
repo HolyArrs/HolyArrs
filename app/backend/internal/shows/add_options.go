@@ -12,13 +12,17 @@ type ShowAddOptions struct {
 	LibraryFolderID int64  `json:"library_folder_id"`
 	PickRulesID     int64  `json:"pick_rules_id"`
 	KeepUpToDate    *bool  `json:"keep_up_to_date"`
-	Seasons         string `json:"seasons"`        // all, future, latest, pilot, none
+	Seasons         string `json:"seasons"` // all, future, latest, pilot, none
 	// KeepHave keeps the adopted episodes up to date as well (import's
 	// "Episodes I have, plus what airs from now on").
-	KeepHave bool `json:"-"`
-	NewSeasons      string `json:"new_seasons"`    // all, none
-	EpisodeOrder    string `json:"episode_order"`  // aired, daily, absolute
-	Source          string `json:"details_source"` // tmdb, tvmaze, tvdb
+	KeepHave     bool   `json:"-"`
+	NewSeasons   string `json:"new_seasons"`    // all, none
+	EpisodeOrder string `json:"episode_order"`  // aired, daily, absolute
+	Source       string `json:"details_source"` // tmdb, tvmaze, tvdb
+	// SeasonFolders is the show's own season folder choice: on, off, or
+	// "" to follow the naming setting. An adopted folder left at "" takes
+	// the layout found on disk when it is clear.
+	SeasonFolders string `json:"season_folders"`
 	// SearchOnAdd searches the whole show after the folder scan, the same
 	// search POST /titles/{id}/search starts for a show.
 	SearchOnAdd bool `json:"search_on_add"`

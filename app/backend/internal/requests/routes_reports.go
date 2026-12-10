@@ -143,7 +143,7 @@ func (h *ReportHandlers) fixReport(w http.ResponseWriter, r *http.Request) {
 	var body struct {
 		Reply string `json:"reply"`
 	}
-	if r.ContentLength != 0 && !webserver.Decode(w, r, &body, `send {} or {"reply": "what was done"}`) {
+	if !webserver.DecodeOptional(w, r, &body, `send {} or {"reply": "what was done"}`) {
 		return
 	}
 	v, err := h.Svc.FixReport(r.Context(), h.Person(r), id, body.Reply)

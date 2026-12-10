@@ -151,6 +151,7 @@
 	"accounts.sso.publicClient": "Viešas klientas (be paslapties; teikėjas taip sukonfigūruotas)",
 	"accounts.sso.callbackAddress": "Atgalinio iškvietimo adresas",
 	"accounts.sso.callbackHint": "Užregistruokite būtent šį adresą teikėjui.",
+	"accounts.sso.callbackFromEnv": "Nustatyta per HOLYARRS_OIDC_REDIRECT_URL. Užregistruokite ją pas teikėją; pakeiskite ten ir paleiskite iš naujo.",
 	"accounts.sso.callbackElsewhere": "Šis puslapis atidarytas kitu adresu. Jo grįžimo adresas:",
 	"accounts.sso.callbackUse": "Naudoti šį adresą",
 	"accounts.sso.callbackKeep": "Palikti įrašytą",

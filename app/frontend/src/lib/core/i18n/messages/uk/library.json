@@ -517,5 +517,9 @@
 	"library.deleted.deleteFailed": "Не вдалося видалити файли",
 	"library.import.seasonsHave": "Мої епізоди та майбутні",
 	"library.import.seasonsHaveHelp": "Епізоди, які у вас уже є, далі отримують кращі копії, плюс усе, що виходить від сьогодні. Відсутні старі епізоди не шукаються.",
-	"library.import.keepOff": "Вони додаються з вимкненим «Стежити за оновленнями», як задано в <a>Типові для фільмів і серіалів</a>."
+	"library.import.keepOff": "Вони додаються з вимкненим «Стежити за оновленнями», як задано в <a>Типові для фільмів і серіалів</a>.",
+	"library.report.seasonFolders.one": "Теки сезонів змінено для {n} назви",
+	"library.report.seasonFolders.many": "Теки сезонів змінено для {n} назв",
+	"library.report.seasonFolders.partOne": "Теки сезонів змінено для {ok} з {total} назви",
+	"library.report.seasonFolders.partMany": "Теки сезонів змінено для {ok} з {total} назв"
 }

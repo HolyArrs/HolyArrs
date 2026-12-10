@@ -87,7 +87,7 @@ func (h *TitleSearchHandlers) searchTitle(w http.ResponseWriter, r *http.Request
 		return
 	}
 	var in TitleSearchIn
-	if r.ContentLength != 0 && !webserver.Decode(w, r, &in, `body is {"choose": bool, "slot_id": int, "words": string}, all optional; for a show also "item_id", "season" and "version_id"; for an artist "album_id", "item_id" and "version_id"`) {
+	if !webserver.DecodeOptional(w, r, &in, `body is {"choose": bool, "slot_id": int, "words": string}, all optional; for a show also "item_id", "season" and "version_id"; for an artist "album_id", "item_id" and "version_id"`) {
 		return
 	}
 	// Nothing is downloaded into a look-only folder, so a search that may pick

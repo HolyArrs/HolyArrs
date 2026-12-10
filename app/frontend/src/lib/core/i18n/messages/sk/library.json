@@ -517,5 +517,9 @@
 	"library.deleted.deleteFailed": "Súbory sa nepodarilo zmazať",
 	"library.import.seasonsHave": "Diely, ktoré mám, a budúce",
 	"library.import.seasonsHaveHelp": "Diely, ktoré už máte, naďalej dostávajú lepšie kópie, plus všetko, čo sa vysiela od dnes. Chýbajúce staršie diely sa nehľadajú.",
-	"library.import.keepOff": "Pridajú sa s vypnutým „Udržiavať aktuálne“, ako je nastavené v <a>Predvolené pre filmy a seriály</a>."
+	"library.import.keepOff": "Pridajú sa s vypnutým „Udržiavať aktuálne“, ako je nastavené v <a>Predvolené pre filmy a seriály</a>.",
+	"library.report.seasonFolders.one": "Priečinky sérií zmenené pre {n} titul",
+	"library.report.seasonFolders.many": "Priečinky sérií zmenené pre {n} titulov",
+	"library.report.seasonFolders.partOne": "Priečinky sérií zmenené pre {ok} z {total} titulu",
+	"library.report.seasonFolders.partMany": "Priečinky sérií zmenené pre {ok} z {total} titulov"
 }

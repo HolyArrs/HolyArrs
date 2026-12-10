@@ -151,6 +151,7 @@
   "accounts.sso.publicClient": "Verejný klient (bez tajného kľúča; poskytovateľ je na to nastavený)",
   "accounts.sso.callbackAddress": "Adresa spätného volania",
   "accounts.sso.callbackHint": "Zaregistrujte presne túto adresu u poskytovateľa.",
+  "accounts.sso.callbackFromEnv": "Nastavené cez HOLYARRS_OIDC_REDIRECT_URL. Zaregistrujte ju u poskytovateľa; zmeňte ju tam a reštartujte.",
   "accounts.sso.callbackElsewhere": "Táto stránka je na inej adrese. Jej callback je:",
   "accounts.sso.callbackUse": "Použiť túto adresu",
   "accounts.sso.callbackKeep": "Ponechať uloženú",

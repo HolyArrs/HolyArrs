@@ -130,8 +130,9 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 	if d.ReleaseID != nil {
 		_ = db.QueryRowContext(ctx, "SELECT name FROM releases WHERE id = ?", *d.ReleaseID).Scan(&relName)
 	}
+	showNaming := ns.ForShow(ti)
 	t := ShowTarget{LibraryPath: lf.Path, Show: mediafiles.TitleRef{ID: ti.ID, Name: ti.Name, Aliases: OtherNames(ti), Year: year, Kind: "show"},
-		IDs: ti.SourceIDs, Order: mediafiles.OrderAired, ReleaseName: relName, Protocol: dr.Protocol, Naming: &ns, ByOrder: ti.EpisodeGroupID != nil && *ti.EpisodeGroupID != ""}
+		IDs: ti.SourceIDs, Order: mediafiles.OrderAired, ReleaseName: relName, Protocol: dr.Protocol, Naming: &showNaming, ByOrder: ti.EpisodeGroupID != nil && *ti.EpisodeGroupID != ""}
 	if ti.EpisodeOrder != nil && *ti.EpisodeOrder != "" {
 		t.Order = *ti.EpisodeOrder
 	}
@@ -403,6 +404,9 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 	for _, id := range moved {
 		im.publish("slot", map[string]any{"id": id, "state": mediafiles.SlotImporting})
 	}
+	if err := im.folderThere(ctx, lf, len(prior) == 0, d.ID, by); err != nil {
+		return imp, err
+	}
 	swept := map[string]bool{}
 	for _, st := range plan {
 		if st.Method == "hardlink" && !swept[filepath.Dir(st.TargetPath)] {
@@ -462,6 +466,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 	placedSlot := placedSlots(plan, imp.Result)
 	wholePlaced := func(f mediafiles.File) bool { return allIn(f.SlotIDs, placedSlot) }
 	replacedTo := map[int64]string{}
+	var stuck []stuckHold // old copies that could not be put back (#1849)
 	oldRels := map[int64]string{} // where each replaced copy was, for a restore later
 	for i, fs := range olds {
 		placed := imp.Result[i].Outcome == "placed"
@@ -475,6 +480,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 				if to := heldFirst[i]; to != "" {
 					if err := moveFile(to, abs(f)); err != nil {
 						log.Printf("importer: putting the old copy back from %s: %v", to, err)
+						stuck = append(stuck, stuckHold{f.ID, f.RelativePath, to, err})
 					} else {
 						imp.Result[i].HeldAside = ""
 					}
@@ -770,6 +776,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 	if err != nil {
 		return imp, err
 	}
+	im.recordStuckHolds(ctx, lf.Path, ti.ID, firstSlot, stuck, by)
 	titleID, dlID := ti.ID, d.ID
 	group := "download:" + strconv.FormatInt(d.ID, 10)
 	im.publishSlotOutcomes(ctx, d, slots, imp.ID, titleID, by)

@@ -517,5 +517,9 @@
 	"library.deleted.deleteFailed": "Datotek ni bilo mogoče izbrisati",
 	"library.import.seasonsHave": "Epizode, ki jih imam, in prihodnje",
 	"library.import.seasonsHaveHelp": "Epizode, ki jih že imaš, še naprej dobivajo boljše kopije, poleg tega vse, kar se predvaja od danes naprej. Manjkajoče pretekle epizode se ne iščejo.",
-	"library.import.keepOff": "Pridejo z izklopljenim Posodabljaj, kot je nastavljeno v <a>Privzetih za filme in TV</a>."
+	"library.import.keepOff": "Pridejo z izklopljenim Posodabljaj, kot je nastavljeno v <a>Privzetih za filme in TV</a>.",
+	"library.report.seasonFolders.one": "Mape sezon spremenjene za {n} naslov",
+	"library.report.seasonFolders.many": "Mape sezon spremenjene za naslove: {n}",
+	"library.report.seasonFolders.partOne": "Mape sezon spremenjene za {ok} od {total} naslova",
+	"library.report.seasonFolders.partMany": "Mape sezon spremenjene za {ok} od {total} naslovov"
 }

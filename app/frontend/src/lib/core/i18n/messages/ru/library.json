@@ -517,5 +517,9 @@
 	"library.deleted.deleteFailed": "Не удалось удалить файлы",
 	"library.import.seasonsHave": "Мои эпизоды и будущие",
 	"library.import.seasonsHaveHelp": "Эпизоды, которые у вас уже есть, продолжают получать лучшие копии, плюс всё, что выходит с сегодняшнего дня. Недостающие старые эпизоды не ищутся.",
-	"library.import.keepOff": "Они добавляются с выключенным «Держать актуальным», как задано в <a>Фильмы и сериалы: по умолчанию</a>."
+	"library.import.keepOff": "Они добавляются с выключенным «Держать актуальным», как задано в <a>Фильмы и сериалы: по умолчанию</a>.",
+	"library.report.seasonFolders.one": "Папки сезонов изменены для {n} названия",
+	"library.report.seasonFolders.many": "Папки сезонов изменены для {n} названий",
+	"library.report.seasonFolders.partOne": "Папки сезонов изменены для {ok} из {total} названия",
+	"library.report.seasonFolders.partMany": "Папки сезонов изменены для {ok} из {total} названий"
 }

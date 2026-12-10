@@ -511,6 +511,8 @@ func (im *Importer) importOneByHand(ctx context.Context, db *sql.DB, ns mediafil
 		return refuse("the title was removed")
 	case lf.LookOnly:
 		return refuse(mediafiles.ErrLookOnly.Error())
+	case FolderThere(ctx, db, lf) != nil: // a share not mounted (#1848)
+		return refuse(FolderThere(ctx, db, lf).Error())
 	case item.Kind != "movie" && item.Kind != "episode" && item.Kind != "track":
 		return refuse("this is not a movie, an episode or a track")
 	case item.Kind == "track" && !audioExt[ext]:
@@ -553,7 +555,8 @@ func (im *Importer) importOneByHand(ctx context.Context, db *sql.DB, ns mediafil
 		target = filepath.Join(lf.Path, folder, t.fileName(p, src))
 	default:
 		folder = showFolder(ns, ver.FolderName, ti.Name, year, ti.SourceIDs)
-		t := ShowTarget{LibraryPath: lf.Path, FolderName: folder, Show: mediafiles.TitleRef{ID: ti.ID, Name: ti.Name, Year: year, Kind: "show"}, IDs: ti.SourceIDs, Order: mediafiles.OrderAired, Naming: &ns,
+		showNaming := ns.ForShow(ti)
+		t := ShowTarget{LibraryPath: lf.Path, FolderName: folder, Show: mediafiles.TitleRef{ID: ti.ID, Name: ti.Name, Year: year, Kind: "show"}, IDs: ti.SourceIDs, Order: mediafiles.OrderAired, Naming: &showNaming,
 			ByOrder: ti.EpisodeGroupID != nil && *ti.EpisodeGroupID != ""}
 		if ti.EpisodeOrder != nil && *ti.EpisodeOrder != "" {
 			t.Order = *ti.EpisodeOrder
@@ -588,6 +591,7 @@ func (im *Importer) importOneByHand(ctx context.Context, db *sql.DB, ns mediafil
 		if held != "" {
 			if err := moveFile(held, filepath.Join(lf.Path, filepath.FromSlash(oldRel))); err != nil {
 				log.Printf("importer: putting the current file back from %s: %v", held, err)
+				im.recordStuckHolds(ctx, lf.Path, ti.ID, sl.ID, []stuckHold{{old.ID, oldRel, held, err}}, by)
 			}
 		}
 	}

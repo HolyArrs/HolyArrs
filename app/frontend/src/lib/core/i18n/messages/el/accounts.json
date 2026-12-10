@@ -151,6 +151,7 @@
 	"accounts.sso.publicClient": "Δημόσιος πελάτης (χωρίς secret· ο πάροχος είναι ρυθμισμένος για αυτό)",
 	"accounts.sso.callbackAddress": "Διεύθυνση callback",
 	"accounts.sso.callbackHint": "Καταχωρίστε ακριβώς αυτή τη διεύθυνση στον πάροχο.",
+	"accounts.sso.callbackFromEnv": "Ορίζεται από το HOLYARRS_OIDC_REDIRECT_URL. Καταχωρίστε τη στον πάροχο· αλλάξτε την εκεί και κάντε επανεκκίνηση.",
 	"accounts.sso.callbackElsewhere": "Αυτή η σελίδα βρίσκεται σε άλλη διεύθυνση. Η διεύθυνση επιστροφής της είναι:",
 	"accounts.sso.callbackUse": "Χρήση αυτής της διεύθυνσης",
 	"accounts.sso.callbackKeep": "Διατήρηση της αποθηκευμένης",

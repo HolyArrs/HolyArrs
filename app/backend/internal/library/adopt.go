@@ -513,6 +513,9 @@ type AdoptChoice struct {
 	ReleaseGate              string `json:"release_gate,omitempty"`
 	GateDelayDays            *int   `json:"gate_delay_days,omitempty"`
 	EpisodeOrder, NewSeasons string `json:"-"` // a show's, from Sonarr by the move ("": this server's defaults)
+	// SeasonFolders is a show's season folder choice from Sonarr by the
+	// move (on, off; "": read from the folder, else the naming setting).
+	SeasonFolders string `json:"-"`
 	// Seasons is the season choice a show folder is added with: which of
 	// its episodes are kept up to date, so searched while missing ("" is
 	// the show settings' choice). The import page sends future by default:

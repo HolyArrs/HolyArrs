@@ -517,5 +517,9 @@
 	"library.deleted.deleteFailed": "Nie udało się usunąć plików",
 	"library.import.seasonsHave": "Odcinki, które mam, i przyszłe",
 	"library.import.seasonsHaveHelp": "Odcinki, które już masz, dalej dostają lepsze kopie, plus wszystko, co wychodzi od dziś. Brakujące starsze odcinki nie są wyszukiwane.",
-	"library.import.keepOff": "Trafiają z wyłączonym „Śledź nowości”, tak jak ustawiono w <a>Domyślne dla filmów i seriali</a>."
+	"library.import.keepOff": "Trafiają z wyłączonym „Śledź nowości”, tak jak ustawiono w <a>Domyślne dla filmów i seriali</a>.",
+	"library.report.seasonFolders.one": "Zmieniono foldery sezonów dla {n} tytułu",
+	"library.report.seasonFolders.many": "Zmieniono foldery sezonów dla {n} tytułów",
+	"library.report.seasonFolders.partOne": "Zmieniono foldery sezonów dla {ok} z {total} tytułu",
+	"library.report.seasonFolders.partMany": "Zmieniono foldery sezonów dla {ok} z {total} tytułów"
 }

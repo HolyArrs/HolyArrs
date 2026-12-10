@@ -222,7 +222,7 @@ func (h *Handlers) downloadGroupRelease(w http.ResponseWriter, r *http.Request) 
 	var in struct {
 		DownloaderID int64 `json:"downloader_id"`
 	}
-	if r.ContentLength != 0 && !webserver.Decode(w, r, &in, `body is {"downloader_id": 0} (0 or left out: the first that takes it)`) {
+	if !webserver.DecodeOptional(w, r, &in, `body is {"downloader_id": 0} (0 or left out: the first that takes it)`) {
 		return
 	}
 	dl, err := h.search().SendGroupRelease(r.Context(), id, in.DownloaderID)

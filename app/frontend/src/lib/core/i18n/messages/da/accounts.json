@@ -151,6 +151,7 @@
 	"accounts.sso.publicClient": "Offentlig klient (ingen hemmelighed; udbyderen er sat op til det)",
 	"accounts.sso.callbackAddress": "Callback-adresse",
 	"accounts.sso.callbackHint": "Registrér præcis denne adresse hos udbyderen.",
+	"accounts.sso.callbackFromEnv": "Sat af HOLYARRS_OIDC_REDIRECT_URL. Registrer den hos udbyderen; skift den dér og genstart.",
 	"accounts.sso.callbackElsewhere": "Denne side er på en anden adresse. Dens callback er:",
 	"accounts.sso.callbackUse": "Brug denne adresse",
 	"accounts.sso.callbackKeep": "Behold den gemte",

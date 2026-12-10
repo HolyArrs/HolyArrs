@@ -233,5 +233,10 @@
 	"shows.page.packAtATime": "{n} episoade odată",
 	"shows.tools.packNote": "Acest sezon vine din pachetul lui, {n} episoade odată.",
 	"shows.tools.getNext": "Ia următoarele {n} episoade",
-	"shows.page.packOneAtATime": "1 episod odată"
+	"shows.page.packOneAtATime": "1 episod odată",
+	"shows.page.seasonFolders": "Dosare de sezon",
+	"shows.page.seasonFoldersFollow": "Urmează setarea pentru nume",
+	"shows.page.seasonFoldersOn": "Un dosar pentru fiecare sezon",
+	"shows.page.seasonFoldersOff": "Episoade direct în dosarul serialului",
+	"shows.page.seasonFoldersRename": "Acum nu se mută nimic. Fișierele se mută când le redenumiți."
 }
