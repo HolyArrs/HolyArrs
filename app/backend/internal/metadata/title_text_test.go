@@ -26,8 +26,8 @@ func TestTextLanguage(t *testing.T) {
 		{"no", "", "nb"},
 		{"en", "de-DE,de;q=0.9", "en"},
 		// The header names what the page shows; an odd one falls back to the browser's.
-		{"xx", "fr-CA,fr;q=0.9", "fr"},
-		{"", "gl,es;q=0.9", "es"},
+		{"xx", "fr-CA,fr;q=0.9", "fr-ca"},
+		{"", "gl,es;q=0.9", "gl"},
 		// Every app language has its texts, old tags included.
 		{"ca", "", "ca"},
 		{"fil", "", "fil"},
