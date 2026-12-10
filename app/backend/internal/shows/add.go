@@ -428,7 +428,7 @@ func (s *Service) searchShow(ctx context.Context, titleID int64, by domain.Actor
 
 func countWanted(ctx context.Context, db database.Querier, titleID int64) int {
 	var n int
-	_ = db.QueryRowContext(ctx, "SELECT count(*) FROM slots WHERE state = 'wanted' AND item_id IN (SELECT id FROM items WHERE title_id = ?)", titleID).Scan(&n)
+	_ = db.QueryRowContext(ctx, "SELECT count(*) FROM items i CROSS JOIN slots sl ON sl.item_id = i.id WHERE i.title_id = ? AND sl.state = 'wanted'", titleID).Scan(&n)
 	return n
 }
 
