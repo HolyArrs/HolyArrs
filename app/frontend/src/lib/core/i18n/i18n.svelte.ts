@@ -106,6 +106,9 @@ export const lang = $state<{ value: Locale; choice: LocaleChoice; words: Record<
 /** A language asked for whose pack is not installed on the server yet (it shows in English meanwhile); null when none. */
 export const langPack = $state<{ missing: Locale | null; stale: Locale | null }>({ missing: null, stale: null });
 
+/** The English line for `key`; undefined when there is none. */
+export const englishLine = (key: string): string | undefined => en[key];
+
 /** The line for `key` in the current language, with {name} filled from `vars`. */
 export function t(key: string, vars?: Record<string, string | number>): string {
 	const line = lang.words[key] ?? en[key] ?? key;

@@ -715,6 +715,8 @@ export interface EpisodeLine {
 	track?: boolean;
 }
 
+export type DecisionCopy = { name?: string; size?: number; read?: ReleaseRead; runtime?: number };
+
 export interface Decision {
 	slot_id: number;
 	title_id: number;
@@ -727,6 +729,8 @@ export interface Decision {
 	release_id?: number;
 	release_name?: string;
 	has_copy: boolean;
+	copy?: DecisionCopy;
+	incoming?: DecisionCopy;
 	since: string;
 	// When the import is tried again on its own; absent when the card waits for a person.
 	retry_at?: string;

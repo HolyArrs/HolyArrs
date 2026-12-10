@@ -81,7 +81,7 @@
 		</div>
 		<div class="pane" role="tabpanel" id="pk-panel" aria-labelledby="pk-tab-{current.id}">
 			<h3>
-				{current.label}<span class="pl">{line(current)}</span>
+				{current.label}{#if current.rows.length}<span class="pl">{line(current)}</span>{/if}
 				{#if canAct && current.rows.length}<span class="end"><Button variant="secondary" href={to(meta(current).add)}>{t('health.parts.manage')}</Button></span>{/if}
 			</h3>
 			{#if current.rows.length}

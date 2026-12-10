@@ -3,6 +3,7 @@ package arrapi
 import (
 	"context"
 	"errors"
+	"fmt"
 	"net/http"
 	"path/filepath"
 	"strconv"
@@ -230,7 +231,20 @@ func mediaInfoOf(f mediafiles.File) map[string]any {
 	if len(f.Quality.HDR) > 0 {
 		info["videoDynamicRange"], info["videoDynamicRangeType"] = "HDR", strings.ToUpper(strings.Join(f.Quality.HDR, " "))
 	}
+	if secs := int(num("runtime_seconds")); secs > 0 {
+		info["runTime"] = runTimeText(secs)
+	}
 	return info
+}
+
+// runTimeText is a play length as the old apps write mediaInfo.runTime:
+// "1:26:20", or "48:00" under an hour.
+func runTimeText(secs int) string {
+	h, m, s := secs/3600, secs/60%60, secs%60
+	if h > 0 {
+		return fmt.Sprintf("%d:%02d:%02d", h, m, s)
+	}
+	return fmt.Sprintf("%d:%02d", m, s)
 }
 
 // qualityName is the old apps' quality name for a parser source and a

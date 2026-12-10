@@ -35,7 +35,7 @@
 	"settings.requests.plexFriends": "Incluir amigos do Plex",
 	"settings.requests.plexFriendsHint": "Amigos que importaste do Plex. As watchlists deles são lidas através da tua ligação ao Plex, e os Limites de cada amigo aplicam-se.",
 	"settings.requests.plexFriendsNoLink": "Liga primeiro o Plex em Definições › Início de sessão.",
-	"settings.requests.plexFriendsNone": "Ainda ninguém foi importado do Plex.",
+	"settings.requests.plexFriendsNone": "Ainda ninguém foi importado do Plex",
 	"settings.requests.plexFriendsRead": "Watchlist verificada {when}",
 	"settings.requests.plexFriendsNotYet": "Watchlist ainda não verificada",
 	"settings.requests.plexFriendsAsked": "Pedidos: {n}",

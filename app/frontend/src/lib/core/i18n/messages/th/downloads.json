@@ -172,6 +172,8 @@
 	"downloads.dp.editionUnknown": "ไม่ทราบเอดิชัน จึงวางไฟล์ไม่ได้",
 	"downloads.dp.copyInPlace": "ไฟล์นี้แทนที่สำเนาที่มีอยู่ไม่ได้ ไฟล์นี้ควรอยู่ในอีกเวอร์ชัน",
 	"downloads.dp.hasCopy": "มีสำเนาอยู่ในไลบรารีแล้ว",
+	"downloads.dp.onDisk": "บนดิสก์",
+	"downloads.dp.incoming": "ดาวน์โหลดแล้ว",
 	"downloads.dp.lastRelease": "รีลีสล่าสุดของมัน",
 	"downloads.dp.more": "เพิ่มเติม",
 	"downloads.dp.moreChoices": "ตัวเลือกเพิ่มเติม",

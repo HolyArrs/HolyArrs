@@ -56,7 +56,8 @@ func ownStateOf(d domain.Download, slots map[int64]slotInfo, refused map[int64]s
 			o.slot, kind = si.line.State, si.kind
 		}
 	}
-	o.phase = phase(d, o.slot)
+	// An upgrade reuses the Slot: an earlier download does not take its state (#1933).
+	o.phase = phase(d, ownSlotState(d, slots))
 	if kind == "show" || kind == "artist" {
 		o.phase = phaseOfMany(d, linesOf(d.ID, d.SlotIDs, slots))
 	}

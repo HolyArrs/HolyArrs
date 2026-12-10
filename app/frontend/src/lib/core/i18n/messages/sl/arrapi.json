@@ -57,6 +57,7 @@
 	"arrapi.keys.revoke": "Prekliči",
 	"arrapi.ai.title": "Poveži aplikacijo UI",
 	"arrapi.ai.startAgain": "Začni znova iz svoje aplikacije UI.",
+	"arrapi.ai.linkGone": "Ta povezava je potekla ali je nepopolna.",
 	"arrapi.ai.loading": "Nalaganje…",
 	"arrapi.ai.connected": "{name} je povezan",
 	"arrapi.ai.connectedBody": "Vrni se v {name}; ta zavihek lahko zapreš. Za poznejšo prekinitev povezave prekliči njegov ključ v Nastavitve, Aplikacije UI.",

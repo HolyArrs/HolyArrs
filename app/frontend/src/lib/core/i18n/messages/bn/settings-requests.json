@@ -35,7 +35,7 @@
 	"settings.requests.plexFriends": "Plex বন্ধুদের অন্তর্ভুক্ত করুন",
 	"settings.requests.plexFriendsHint": "যে বন্ধুদের আপনি Plex থেকে ইমপোর্ট করেছেন। তাঁদের ওয়াচলিস্ট আপনার Plex লিংক দিয়ে পড়া হয়, আর প্রতিটি বন্ধুর সীমা প্রযোজ্য।",
 	"settings.requests.plexFriendsNoLink": "আগে সেটিংস › সাইন-ইন-এ Plex লিংক করুন।",
-	"settings.requests.plexFriendsNone": "Plex থেকে এখনও কেউ ইমপোর্ট হয়নি।",
+	"settings.requests.plexFriendsNone": "Plex থেকে এখনও কেউ ইমপোর্ট হয়নি",
 	"settings.requests.plexFriendsRead": "ওয়াচলিস্ট দেখা হয়েছে {when}",
 	"settings.requests.plexFriendsNotYet": "ওয়াচলিস্ট এখনও দেখা হয়নি",
 	"settings.requests.plexFriendsAsked": "রিকোয়েস্ট: {n}",

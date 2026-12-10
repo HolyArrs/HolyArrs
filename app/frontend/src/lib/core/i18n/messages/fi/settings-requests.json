@@ -35,7 +35,7 @@
 	"settings.requests.plexFriends": "Sisällytä Plex-ystävät",
 	"settings.requests.plexFriendsHint": "Plexistä tuomasi ystävät. Heidän katselulistansa luetaan Plex-linkkisi kautta, ja kunkin ystävän Rajat pätevät.",
 	"settings.requests.plexFriendsNoLink": "Linkitä ensin Plex kohdassa Asetukset › Kirjautuminen.",
-	"settings.requests.plexFriendsNone": "Plexistä ei ole vielä tuotu ketään.",
+	"settings.requests.plexFriendsNone": "Plexistä ei ole vielä tuotu ketään",
 	"settings.requests.plexFriendsRead": "Katselulista tarkistettu {when}",
 	"settings.requests.plexFriendsNotYet": "Katselulistaa ei ole vielä tarkistettu",
 	"settings.requests.plexFriendsAsked": "Pyynnöt: {n}",

@@ -339,6 +339,10 @@ A test version lets a few people try a plugin before everyone gets it. It is sig
 - On the Plugins page, an owner opens the plugin and selects **Get test versions**. From then on, its update offers the newest test version when it is newer than the newest normal one. **Stop test versions** goes back to normal versions at the next update.
 - Apps before 1.3.1 never read the test lists.
 
+## Languages
+
+Translating your plugin is not required, but it is encouraged. Write it in English; when a plugin is listed, its catalog description is translated into every HolyArrs language for you. If you'd like, you can also translate your plugin's own text; anything left untranslated shows in English.
+
 ## How publishing works
 
 Plugins are served from `https://plugins.holyarrs.com`, the Cloudflare R2 bucket `holyarrs-plugins`. The `HolyArrs/HolyArrs-Plugins` repo holds the workflows that fill it. The bucket holds:

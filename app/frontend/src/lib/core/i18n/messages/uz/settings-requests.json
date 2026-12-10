@@ -37,7 +37,7 @@
 	"settings.requests.plexFriends": "Plex do‘stlarini qo‘shish",
 	"settings.requests.plexFriendsHint": "Plex dan import qilgan do‘stlaringiz. Ularning ko‘rish ro‘yxatlari Plex bog‘lanishingiz orqali o‘qiladi va har do‘stning cheklovlari amal qiladi.",
 	"settings.requests.plexFriendsNoLink": "Avval Sozlamalar › Kirish bo‘limida Plex ni bog‘lang.",
-	"settings.requests.plexFriendsNone": "Plex dan hali hech kim import qilinmagan.",
+	"settings.requests.plexFriendsNone": "Plex dan hali hech kim import qilinmagan",
 	"settings.requests.plexFriendsRead": "Ko‘rish ro‘yxati {when} tekshirildi",
 	"settings.requests.plexFriendsNotYet": "Ko‘rish ro‘yxati hali tekshirilmagan",
 	"settings.requests.plexFriendsAsked": "So'rovlar: {n}",
