@@ -305,7 +305,7 @@ export interface Ask extends ServerOwned {
 	title_id?: number;
 	// via_plugin is the plugin that made the request for the person.
 	via_plugin?: string;
-	// library_folder_id is the Library folder chosen when asking (#992), used when approved unless the approver picks another.
+	// library_folder_id is the Library folder chosen when asking, used when approved unless the approver picks another.
 	library_folder_id?: number;
 	asked_by: Who;
 	asked_at: string;
@@ -541,18 +541,6 @@ export interface EventPage {
 	total: number;
 	limit: number;
 	offset: number;
-}
-
-export interface HealthCheck {
-	id: number;
-	key: string;
-	kind: 'library_folder' | 'disk_space' | 'source' | 'downloader' | 'backups' | 'update' | 'config_disk' | 'config_folder' | 'waiting_downloads' | 'clear_waiting' | 'save_folder' | 'no_downloader' | 'same_downloader' | 'people_check' | 'plugin_import_check';
-	subject: string;
-	state: 'ok' | 'warning' | 'error';
-	message: string;
-	since: string;
-	checked_at: string;
-	confirmed?: 'ok' | 'warning' | 'error';
 }
 
 export interface CalendarEntry {
@@ -802,5 +790,5 @@ export interface LookupShow extends ServerOwned {
 	hidden?: boolean; // hidden from browsing; managers still find it to add it
 }
 
-// API keys, update check and hides live in types-system.ts; re-exported here so imports stay the same.
-export type { ApiKey, UpdateInfo, Hide } from './types-system.ts';
+// API keys, update check, hides and health checks live in types-system.ts; re-exported here so imports stay the same.
+export type { ApiKey, UpdateInfo, Hide, HealthCheck } from './types-system.ts';

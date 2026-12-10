@@ -367,3 +367,36 @@ func TestDefaultTracksPlexUnchangedItems(t *testing.T) {
 		t.Fatalf("settled: %d %v meta %v lists %d", n, err, p.meta, p.lists)
 	}
 }
+
+// An item where no language on the lists matches is marked too, so it is not
+// read again on the next pass, and a changed list looks at it once more (#1799).
+func TestDefaultTracksPlexNoMatchMarked(t *testing.T) {
+	w := newWorld(t)
+	watchTitles(t, w)
+	p := newPlexTrackServer(t)
+	if _, err := Add(context.Background(), w.s, w.v, Input{Name: "Plex", Kind: "plex", URL: p.URL, Token: tok}, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	l := &Linker{Store: w.s, Vault: w.v, Langs: testLangs}
+	ctx := context.Background()
+	set := TrackSettings{Enabled: true, Audio: []string{"fr"}, Subtitles: []string{"de"}}
+	if err := SaveTrackSettings(ctx, w.s, set, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	if n, err := l.SetDefaultTracks(ctx); err != nil || n != 0 || p.meta["50"] != 1 || p.meta["70"] != 1 || len(p.puts) != 0 {
+		t.Fatalf("first: %d %v meta %v puts %v", n, err, p.meta, p.puts)
+	}
+	if n, err := l.SetDefaultTracks(ctx); err != nil || n != 0 || p.meta["50"] != 1 || p.meta["70"] != 1 {
+		t.Fatalf("again: %d %v meta %v", n, err, p.meta)
+	}
+	set.Audio = []string{"it"}
+	if err := SaveTrackSettings(ctx, w.s, set, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	if n, err := l.SetDefaultTracks(ctx); err != nil || n != 0 || p.meta["50"] != 2 || p.meta["70"] != 2 {
+		t.Fatalf("new list: %d %v meta %v", n, err, p.meta)
+	}
+	if n, err := l.SetDefaultTracks(ctx); err != nil || n != 0 || p.meta["50"] != 2 || p.meta["70"] != 2 {
+		t.Fatalf("settled: %d %v meta %v", n, err, p.meta)
+	}
+}

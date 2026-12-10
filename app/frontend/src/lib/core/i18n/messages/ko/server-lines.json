@@ -2549,5 +2549,11 @@
 	"server.metadata.simkl-is-not-answering-right-now": "Simkl이 지금 응답하지 않습니다. 잠시 후 다시 시도하세요",
 	"server.library.renamed-the-folder-to": "폴더 {old}의 이름을 {torel}(으)로 바꿨습니다",
 	"server.sources.group-is-a-followed-group-id": "group은 팔로우한 그룹의 ID입니다",
-	"server.sources.type-a-release-group-name": "릴리스 그룹 이름을 입력하세요"
+	"server.sources.type-a-release-group-name": "릴리스 그룹 이름을 입력하세요",
+	"server.discover.ids-needs-1-to-50-tmdb": "ids에는 쉼표로 구분한 TMDB 컬렉션 ID가 1~50개 필요합니다",
+	"server.importer.could-not-put-the-old-copy": "이전 사본을 되돌리지 못했습니다: {error}; 최근 삭제됨에서 기다리고 있습니다",
+	"server.importer.library-folder-cannot-be-reached-the": "라이브러리 폴더 {label}에 접근할 수 없습니다 ({reason}); 다시 연결될 때까지 가져오기가 기다립니다",
+	"server.importer.moved-to-the-holding-folder": "{from}을(를) 보관 폴더로 옮겼습니다",
+	"server.importer.the-folder-is-empty": "폴더가 비어 있습니다",
+	"server.importer.the-folder-is-not-there": "폴더가 없습니다"
 }

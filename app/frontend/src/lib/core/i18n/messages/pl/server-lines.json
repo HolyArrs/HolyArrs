@@ -2549,5 +2549,11 @@
 	"server.metadata.simkl-is-not-answering-right-now": "serwis Simkl teraz nie odpowiada; spróbuj ponownie za chwilę",
 	"server.library.renamed-the-folder-to": "Zmieniono nazwę folderu {old} na {torel}",
 	"server.sources.group-is-a-followed-group-id": "group to id obserwowanej grupy",
-	"server.sources.type-a-release-group-name": "wpisz nazwę grupy wydającej"
+	"server.sources.type-a-release-group-name": "wpisz nazwę grupy wydającej",
+	"server.discover.ids-needs-1-to-50-tmdb": "ids wymaga od 1 do 50 identyfikatorów kolekcji TMDB oddzielonych przecinkami",
+	"server.importer.could-not-put-the-old-copy": "Nie udało się przywrócić starej kopii: {error}; czeka w Ostatnio usunięte",
+	"server.importer.library-folder-cannot-be-reached-the": "Folder biblioteki {label} jest nieosiągalny ({reason}); import poczeka, aż wróci",
+	"server.importer.moved-to-the-holding-folder": "Przeniesiono {from} do folderu przechowywania",
+	"server.importer.the-folder-is-empty": "folder jest pusty",
+	"server.importer.the-folder-is-not-there": "folderu nie ma"
 }

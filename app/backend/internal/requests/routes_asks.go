@@ -259,7 +259,7 @@ func (h *AskHandlers) makeAsk(w http.ResponseWriter, r *http.Request) {
 		// the 4K line with four_k, else the person's first line.
 		Quality string `json:"quality"`
 		// LibraryFolderID chooses the Library folder of its kind the title
-		// lands in when approved (#992); people who manage the Library only.
+		// lands in when approved; people who manage the Library only.
 		LibraryFolderID int64 `json:"library_folder_id"`
 	}
 	if !webserver.Decode(w, r, &body, askHelp) {

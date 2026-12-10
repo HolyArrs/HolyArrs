@@ -63,6 +63,29 @@ func (r *run) titleHere(t *TitlePlan) int64 {
 func (r *run) title(it Item) (string, string) {
 	t := it.Title
 	if id := r.titleHere(t); id != 0 {
+		// Added while this import ran (a list sync, downloads auto-add) and
+		// still empty: it takes the old app's files where they are, so they
+		// are not searched for again (#1884).
+		// A merged movie's main copy only when its 4K copy has a folder of
+		// its own; that 4K copy is added by hand, as for any title here.
+		if t.Music == nil && (t.FourK == nil || fourKOwnFolder(t)) {
+			if vid, lfID := r.emptyMain(id, t); vid != 0 {
+				dir := filepath.ToSlash(filepath.Join(filepath.FromSlash(t.Library), t.Folder))
+				if r.dry {
+					return ResAdopt, "uses the folder " + dir + " where it is; no file is moved or renamed"
+				}
+				if r.linkEmpty(id, vid, lfID, t) {
+					_ = r.recordQualities(id, t)
+					d := "uses the folder " + dir + " where it is"
+					if t.FourK != nil {
+						if _, fourK := r.copyVersions(id, t); fourK == 0 {
+							d += "; add its 4K copy on the title page"
+						}
+					}
+					return ResAdopted, d
+				}
+			}
+		}
 		if t.Music == nil {
 			// Moving again after reading the old app brings the quality it
 			// recorded for each file to titles moved before.

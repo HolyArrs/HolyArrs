@@ -96,7 +96,7 @@ export { readMonthHidden } from './calendar.ts';
 export { readMood } from './search-browse.ts';
 export { readOffsets } from './explore-return.ts';
 export { readRecent } from './search-address.ts';
-export { readScope } from './search-address.ts';
+export { readScope, scopeTabs, searchSectionTitle } from './search-address.ts';
 export { readServices } from './explore-services.ts';
 export { readView } from './calendar.ts';
 export { rebaseBar } from './scroll-bar.svelte.ts';

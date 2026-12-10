@@ -2549,5 +2549,11 @@
 	"server.metadata.simkl-is-not-answering-right-now": "Simkl pakalpojums pašlaik neatbild; mēģiniet vēlreiz pēc brīža",
 	"server.library.renamed-the-folder-to": "Mape {old} pārdēvēta par {torel}",
 	"server.sources.group-is-a-followed-group-id": "group ir sekotās grupas id",
-	"server.sources.type-a-release-group-name": "ieraksti izlaidumu grupas nosaukumu"
+	"server.sources.type-a-release-group-name": "ieraksti izlaidumu grupas nosaukumu",
+	"server.discover.ids-needs-1-to-50-tmdb": "ids vajag no 1 līdz 50 TMDB kolekciju ID, atdalītus ar komatiem",
+	"server.importer.could-not-put-the-old-copy": "Veco kopiju neizdevās nolikt atpakaļ: {error}; tā gaida sadaļā Nesen dzēstie",
+	"server.importer.library-folder-cannot-be-reached-the": "Bibliotēkas mape {label} nav sasniedzama ({reason}); imports gaidīs, līdz tā atgriezīsies",
+	"server.importer.moved-to-the-holding-folder": "{from} pārvietots uz aizturēšanas mapi",
+	"server.importer.the-folder-is-empty": "mape ir tukša",
+	"server.importer.the-folder-is-not-there": "mapes nav"
 }

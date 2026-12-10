@@ -2549,5 +2549,11 @@
 	"server.metadata.simkl-is-not-answering-right-now": "služba Simkl teraz neodpovedá; skúste to o chvíľu znova",
 	"server.library.renamed-the-folder-to": "Priečinok {old} premenovaný na {torel}",
 	"server.sources.group-is-a-followed-group-id": "group je id sledovanej skupiny",
-	"server.sources.type-a-release-group-name": "napíš názov skupiny"
+	"server.sources.type-a-release-group-name": "napíš názov skupiny",
+	"server.discover.ids-needs-1-to-50-tmdb": "ids potrebuje 1 až 50 ID kolekcií z TMDB oddelených čiarkami",
+	"server.importer.could-not-put-the-old-copy": "Starú kópiu sa nepodarilo vrátiť: {error}; čaká v Nedávno odstránené",
+	"server.importer.library-folder-cannot-be-reached-the": "Priečinok Knižnice {label} nie je dostupný ({reason}); import počká, kým bude späť",
+	"server.importer.moved-to-the-holding-folder": "{from} presunuté do priečinka na uchovanie",
+	"server.importer.the-folder-is-empty": "priečinok je prázdny",
+	"server.importer.the-folder-is-not-there": "priečinok neexistuje"
 }

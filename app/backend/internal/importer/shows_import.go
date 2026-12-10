@@ -32,32 +32,9 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 		}
 	}
 	db := im.Store.Read()
-	slots := map[int64]*showSlot{}
-	var ver mediafiles.Version
-	var ti mediafiles.Title
-	for i, id := range d.SlotIDs {
-		ss := &showSlot{step: -1}
-		if err := database.Get(ctx, db, "slots", id, &ss.sl); err != nil {
-			return nil, err
-		}
-		if err := database.Get(ctx, db, "items", ss.sl.ItemID, &ss.it); err != nil {
-			return nil, err
-		}
-		if i == 0 {
-			if err := database.Get(ctx, db, "versions", ss.sl.VersionID, &ver); err != nil {
-				return nil, err
-			}
-			if err := database.Get(ctx, db, "titles", ss.it.TitleID, &ti); err != nil {
-				return nil, err
-			}
-		}
-		if ss.sl.VersionID != ver.ID || ss.it.TitleID != ti.ID {
-			return nil, fmt.Errorf("download %d fills Slots of more than one show or Version", d.ID)
-		}
-		// A Slot another download now fills (a replacement grab) does not wait for this one.
-		ss.live = (ss.sl.State == mediafiles.SlotDownloading || ss.sl.State == mediafiles.SlotImporting) &&
-			(ss.sl.ActiveDownloadID == nil || *ss.sl.ActiveDownloadID == d.ID)
-		slots[id] = ss
+	slots, ver, ti, err := readShowSlots(ctx, db, d)
+	if err != nil {
+		return nil, err
 	}
 	files, waiting := packReady(d)
 	for id := range waiting {
@@ -142,31 +119,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			return nil, err
 		}
 	}
-	for _, it := range items {
-		e := Episode{Ref: mediafiles.EpisodeRef{ItemID: it.ID}, SlotID: slotOf[it.ID]}
-		if it.Numbers.Season != nil {
-			e.Ref.Season = *it.Numbers.Season
-		}
-		if it.Numbers.Episode != nil {
-			e.Ref.Episode = *it.Numbers.Episode
-		}
-		if it.Numbers.Absolute != nil {
-			e.Ref.Absolute = *it.Numbers.Absolute
-		}
-		if it.Numbers.AltSeason != nil && it.Numbers.AltEpisode != nil {
-			e.Ref.AltSeason, e.Ref.AltEpisode = *it.Numbers.AltSeason, *it.Numbers.AltEpisode
-		}
-		if it.AirDay != nil {
-			e.Ref.AirDay = *it.AirDay
-		}
-		if it.Name != nil {
-			e.Name, e.Ref.Name = *it.Name, *it.Name
-		}
-		if ss := slots[e.SlotID]; ss != nil && (ss.live || dryRun) {
-			e.Wanted = true
-		}
-		t.Episodes = append(t.Episodes, e)
-	}
+	t.Episodes = append(t.Episodes, showEpisodes(items, slotOf, slots, dryRun)...)
 	root, rootOK := domain.MapPath(d.SavePath, dr.PathMap)
 	cands, bad := candidates(root, files)
 	if !rootOK {
@@ -466,7 +419,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 	placedSlot := placedSlots(plan, imp.Result)
 	wholePlaced := func(f mediafiles.File) bool { return allIn(f.SlotIDs, placedSlot) }
 	replacedTo := map[int64]string{}
-	var stuck []stuckHold // old copies that could not be put back (#1849)
+	var stuck []stuckHold         // old copies that could not be put back (#1849)
 	oldRels := map[int64]string{} // where each replaced copy was, for a restore later
 	for i, fs := range olds {
 		placed := imp.Result[i].Outcome == "placed"

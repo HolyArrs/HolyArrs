@@ -2549,5 +2549,11 @@
 	"server.metadata.simkl-is-not-answering-right-now": "Simkl no respon ara mateix; torna-ho a provar d'aquí a un moment",
 	"server.library.renamed-the-folder-to": "S'ha canviat el nom de la carpeta {old} a {torel}",
 	"server.sources.group-is-a-followed-group-id": "group és l'id d'un grup seguit",
-	"server.sources.type-a-release-group-name": "escriu el nom d'un grup de llançament"
+	"server.sources.type-a-release-group-name": "escriu el nom d'un grup de llançament",
+	"server.discover.ids-needs-1-to-50-tmdb": "ids necessita d'1 a 50 identificadors de col·leccions de TMDB, separats per comes",
+	"server.importer.could-not-put-the-old-copy": "No s'ha pogut tornar a posar la còpia antiga: {error}; espera a Suprimits recentment",
+	"server.importer.library-folder-cannot-be-reached-the": "No es pot accedir a la carpeta de la Biblioteca {label} ({reason}); la importació espera fins que torni",
+	"server.importer.moved-to-the-holding-folder": "S'ha mogut {from} a la carpeta de retenció",
+	"server.importer.the-folder-is-empty": "la carpeta és buida",
+	"server.importer.the-folder-is-not-there": "la carpeta no hi és"
 }

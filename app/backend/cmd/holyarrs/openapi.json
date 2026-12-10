@@ -6022,14 +6022,22 @@
             "type": "string"
           },
           "site": {
-            "description": "Built-in site for format site: knaben, torrentscsv, subsplease, nyaa, yts or iptorrents. Nyaa searches its anime categories through its RSS. YTS searches movies from yts.pw through its JSON API.",
+            "description": "Built-in site for format site: knaben, torrentscsv, subsplease, nyaa, yts, iptorrents, thepiratebay, limetorrents, tokyotoshokan, bangumimoe, torrentdownload, 1337x, torrent9 or bigfangroup. Nyaa searches its anime categories through its RSS. YTS searches movies from yts.pw through its JSON API.",
             "enum": [
               "knaben",
               "torrentscsv",
               "subsplease",
               "nyaa",
               "yts",
-              "iptorrents"
+              "iptorrents",
+              "thepiratebay",
+              "limetorrents",
+              "tokyotoshokan",
+              "bangumimoe",
+              "torrentdownload",
+              "1337x",
+              "torrent9",
+              "bigfangroup"
             ],
             "type": "string"
           },
@@ -6288,14 +6296,22 @@
             "type": "string"
           },
           "site": {
-            "description": "Built-in site for format site: knaben, torrentscsv, subsplease, nyaa, yts or iptorrents. Nyaa searches its anime categories through its RSS. YTS searches movies from yts.pw through its JSON API.",
+            "description": "Built-in site for format site: knaben, torrentscsv, subsplease, nyaa, yts, iptorrents, thepiratebay, limetorrents, tokyotoshokan, bangumimoe, torrentdownload, 1337x, torrent9 or bigfangroup. Nyaa searches its anime categories through its RSS. YTS searches movies from yts.pw through its JSON API.",
             "enum": [
               "knaben",
               "torrentscsv",
               "subsplease",
               "nyaa",
               "yts",
-              "iptorrents"
+              "iptorrents",
+              "thepiratebay",
+              "limetorrents",
+              "tokyotoshokan",
+              "bangumimoe",
+              "torrentdownload",
+              "1337x",
+              "torrent9",
+              "bigfangroup"
             ],
             "type": "string"
           },
@@ -6958,6 +6974,7 @@
               "addic7ed",
               "yifysubtitles",
               "tvsubtitles",
+              "soustitreseu",
               "bsplayer",
               "napiprojekt",
               "napisy24",
@@ -25454,29 +25471,255 @@
     },
     "/api/v1/my/simkl": {
       "delete": {
-        "responses": {},
-        "summary": "",
+        "description": "My Simkl watched marks go at the next watch history read.",
+        "operationId": "endMySimkl",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "allowed": {
+                      "type": "boolean"
+                    },
+                    "client_id": {
+                      "type": "boolean"
+                    },
+                    "on": {
+                      "type": "boolean"
+                    },
+                    "problem": {
+                      "type": "string"
+                    },
+                    "signed_in": {
+                      "type": "boolean"
+                    },
+                    "waiting": {
+                      "type": "boolean"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Signed out."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "My account may not use Simkl here (restricted, Kid or plugin)."
+          }
+        },
+        "summary": "Sign me out of Simkl",
+        "tags": [
+          "Requests"
+        ],
         "x-holyarrs-part": "core",
         "x-holyarrs-permission": "signed_in",
         "x-holyarrs-scope": "write"
       },
       "get": {
-        "responses": {},
-        "summary": "",
+        "description": "Whether I may use Simkl here, whether I am signed in and whether what I watch there counts as watched. Never holds a token.",
+        "operationId": "getMySimkl",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "allowed": {
+                      "type": "boolean"
+                    },
+                    "client_id": {
+                      "type": "boolean"
+                    },
+                    "on": {
+                      "type": "boolean"
+                    },
+                    "problem": {
+                      "type": "string"
+                    },
+                    "signed_in": {
+                      "type": "boolean"
+                    },
+                    "waiting": {
+                      "type": "boolean"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "My Simkl card."
+          }
+        },
+        "summary": "My Simkl sign-in",
+        "tags": [
+          "Requests"
+        ],
         "x-holyarrs-part": "core",
         "x-holyarrs-permission": "signed_in",
         "x-holyarrs-scope": "read"
       },
       "post": {
-        "responses": {},
-        "summary": "",
+        "description": "Answers a code to type at Simkl's address; ask /my/simkl/check until it is approved.",
+        "operationId": "startMySimkl",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "expires_in": {
+                      "type": "integer"
+                    },
+                    "interval": {
+                      "type": "integer"
+                    },
+                    "user_code": {
+                      "type": "string"
+                    },
+                    "verification_url": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The code and where to type it."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "My account may not use Simkl here (restricted, Kid or plugin)."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The owner has not added a Simkl app yet."
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Simkl did not answer."
+          }
+        },
+        "summary": "Start my Simkl sign-in",
+        "tags": [
+          "Requests"
+        ],
         "x-holyarrs-part": "core",
         "x-holyarrs-permission": "signed_in",
         "x-holyarrs-scope": "write"
       },
       "put": {
-        "responses": {},
-        "summary": "",
+        "description": "Saves whether what I watch on Simkl counts as watched for me.",
+        "operationId": "putMySimkl",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "on": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "on"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "allowed": {
+                      "type": "boolean"
+                    },
+                    "client_id": {
+                      "type": "boolean"
+                    },
+                    "on": {
+                      "type": "boolean"
+                    },
+                    "problem": {
+                      "type": "string"
+                    },
+                    "signed_in": {
+                      "type": "boolean"
+                    },
+                    "waiting": {
+                      "type": "boolean"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Saved."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No on value."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "My account may not use Simkl here (restricted, Kid or plugin)."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The owner has not added a Simkl app yet."
+          }
+        },
+        "summary": "Turn bringing in what I watch on Simkl on or off",
+        "tags": [
+          "Requests"
+        ],
         "x-holyarrs-part": "core",
         "x-holyarrs-permission": "signed_in",
         "x-holyarrs-scope": "write"
@@ -25484,8 +25727,82 @@
     },
     "/api/v1/my/simkl/check": {
       "post": {
-        "responses": {},
-        "summary": "",
+        "description": "state is waiting, signed_in, denied or expired.",
+        "operationId": "checkMySimkl",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "state": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "properties": {
+                        "allowed": {
+                          "type": "boolean"
+                        },
+                        "client_id": {
+                          "type": "boolean"
+                        },
+                        "on": {
+                          "type": "boolean"
+                        },
+                        "problem": {
+                          "type": "string"
+                        },
+                        "signed_in": {
+                          "type": "boolean"
+                        },
+                        "waiting": {
+                          "type": "boolean"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The state and my Simkl card."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "My account may not use Simkl here (restricted, Kid or plugin)."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No Simkl app, or no device sign-in is waiting."
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Simkl did not answer."
+          }
+        },
+        "summary": "Ask whether my Simkl sign-in was approved",
+        "tags": [
+          "Requests"
+        ],
         "x-holyarrs-part": "core",
         "x-holyarrs-permission": "signed_in",
         "x-holyarrs-scope": "write"
@@ -25493,29 +25810,294 @@
     },
     "/api/v1/my/trakt": {
       "delete": {
-        "responses": {},
-        "summary": "",
+        "description": "My Trakt watched marks go at the next watch history read.",
+        "operationId": "endMyTrakt",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "allowed": {
+                      "type": "boolean"
+                    },
+                    "client_id": {
+                      "type": "boolean"
+                    },
+                    "client_secret": {
+                      "type": "boolean"
+                    },
+                    "expires_at": {
+                      "format": "date-time",
+                      "type": "string"
+                    },
+                    "on": {
+                      "type": "boolean"
+                    },
+                    "person_id": {
+                      "type": "integer"
+                    },
+                    "problem": {
+                      "type": "string"
+                    },
+                    "signed_in": {
+                      "type": "boolean"
+                    },
+                    "username": {
+                      "type": "string"
+                    },
+                    "waiting": {
+                      "type": "boolean"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Signed out."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "My account may not use Trakt here (restricted, Kid or plugin)."
+          }
+        },
+        "summary": "Sign me out of Trakt",
+        "tags": [
+          "Requests"
+        ],
         "x-holyarrs-part": "core",
         "x-holyarrs-permission": "signed_in",
         "x-holyarrs-scope": "write"
       },
       "get": {
-        "responses": {},
-        "summary": "",
+        "description": "Whether I may use Trakt here, whether I am signed in and whether what I watch there counts as watched. Never holds a token.",
+        "operationId": "getMyTrakt",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "allowed": {
+                      "type": "boolean"
+                    },
+                    "client_id": {
+                      "type": "boolean"
+                    },
+                    "client_secret": {
+                      "type": "boolean"
+                    },
+                    "expires_at": {
+                      "format": "date-time",
+                      "type": "string"
+                    },
+                    "on": {
+                      "type": "boolean"
+                    },
+                    "person_id": {
+                      "type": "integer"
+                    },
+                    "problem": {
+                      "type": "string"
+                    },
+                    "signed_in": {
+                      "type": "boolean"
+                    },
+                    "username": {
+                      "type": "string"
+                    },
+                    "waiting": {
+                      "type": "boolean"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "My Trakt card."
+          }
+        },
+        "summary": "My Trakt sign-in",
+        "tags": [
+          "Requests"
+        ],
         "x-holyarrs-part": "core",
         "x-holyarrs-permission": "signed_in",
         "x-holyarrs-scope": "read"
       },
       "post": {
-        "responses": {},
-        "summary": "",
+        "description": "Answers a code to type at Trakt's address; ask /my/trakt/check until it is approved.",
+        "operationId": "startMyTrakt",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "expires_in": {
+                      "type": "integer"
+                    },
+                    "interval": {
+                      "type": "integer"
+                    },
+                    "user_code": {
+                      "type": "string"
+                    },
+                    "verification_url": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The code and where to type it."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "My account may not use Trakt here (restricted, Kid or plugin)."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The owner has not added a Trakt app yet."
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Trakt did not answer."
+          }
+        },
+        "summary": "Start my Trakt sign-in",
+        "tags": [
+          "Requests"
+        ],
         "x-holyarrs-part": "core",
         "x-holyarrs-permission": "signed_in",
         "x-holyarrs-scope": "write"
       },
       "put": {
-        "responses": {},
-        "summary": "",
+        "description": "Saves whether what I watch on Trakt counts as watched for me.",
+        "operationId": "putMyTrakt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "on": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "on"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "allowed": {
+                      "type": "boolean"
+                    },
+                    "client_id": {
+                      "type": "boolean"
+                    },
+                    "client_secret": {
+                      "type": "boolean"
+                    },
+                    "expires_at": {
+                      "format": "date-time",
+                      "type": "string"
+                    },
+                    "on": {
+                      "type": "boolean"
+                    },
+                    "person_id": {
+                      "type": "integer"
+                    },
+                    "problem": {
+                      "type": "string"
+                    },
+                    "signed_in": {
+                      "type": "boolean"
+                    },
+                    "username": {
+                      "type": "string"
+                    },
+                    "waiting": {
+                      "type": "boolean"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Saved."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No on value."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "My account may not use Trakt here (restricted, Kid or plugin)."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The owner has not added a Trakt app yet."
+          }
+        },
+        "summary": "Turn bringing in what I watch on Trakt on or off",
+        "tags": [
+          "Requests"
+        ],
         "x-holyarrs-part": "core",
         "x-holyarrs-permission": "signed_in",
         "x-holyarrs-scope": "write"
@@ -25523,8 +26105,95 @@
     },
     "/api/v1/my/trakt/check": {
       "post": {
-        "responses": {},
-        "summary": "",
+        "description": "state is waiting, signed_in, denied or expired.",
+        "operationId": "checkMyTrakt",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "state": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "properties": {
+                        "allowed": {
+                          "type": "boolean"
+                        },
+                        "client_id": {
+                          "type": "boolean"
+                        },
+                        "client_secret": {
+                          "type": "boolean"
+                        },
+                        "expires_at": {
+                          "format": "date-time",
+                          "type": "string"
+                        },
+                        "on": {
+                          "type": "boolean"
+                        },
+                        "person_id": {
+                          "type": "integer"
+                        },
+                        "problem": {
+                          "type": "string"
+                        },
+                        "signed_in": {
+                          "type": "boolean"
+                        },
+                        "username": {
+                          "type": "string"
+                        },
+                        "waiting": {
+                          "type": "boolean"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The state and my Trakt card."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "My account may not use Trakt here (restricted, Kid or plugin)."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No device sign-in is waiting."
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Trakt did not answer."
+          }
+        },
+        "summary": "Ask whether my Trakt sign-in was approved",
+        "tags": [
+          "Requests"
+        ],
         "x-holyarrs-part": "core",
         "x-holyarrs-permission": "signed_in",
         "x-holyarrs-scope": "write"
@@ -31669,15 +32338,85 @@
     },
     "/api/v1/settings/simkl-key": {
       "get": {
-        "responses": {},
-        "summary": "",
+        "description": "Never sent in full.",
+        "operationId": "getSimklKey",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MaskedKey"
+                }
+              }
+            },
+            "description": "Masked key."
+          }
+        },
+        "summary": "The Simkl key, masked",
+        "tags": [
+          "Settings"
+        ],
         "x-holyarrs-part": "core",
         "x-holyarrs-permission": "settings",
         "x-holyarrs-scope": "admin"
       },
       "put": {
-        "responses": {},
-        "summary": "",
+        "description": "The client id of your own Simkl app, kept encrypted; an empty key removes it. Needs a password sign-in, not an API key.",
+        "operationId": "putSimklKey",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "key": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "key"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MaskedKey"
+                }
+              }
+            },
+            "description": "Saved (masked)."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No key."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Sign in with a password first."
+          }
+        },
+        "summary": "Store the Simkl key",
+        "tags": [
+          "Settings"
+        ],
         "x-holyarrs-part": "core",
         "x-holyarrs-permission": "settings",
         "x-holyarrs-scope": "write"

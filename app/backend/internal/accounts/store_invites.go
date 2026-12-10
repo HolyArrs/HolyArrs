@@ -145,3 +145,15 @@ func markInviteUsed(ctx context.Context, q conn, now string, userID int64, hash 
 	_, err = q.ExecContext(ctx, "INSERT INTO invite_uses(hash, user_id, used_at) VALUES (?, ?, ?)", hash, userID, now)
 	return n, err
 }
+
+// setInviteHidden saves the Library parts the invite's new people never see.
+func setInviteHidden(ctx context.Context, q conn, hidden, hash string) error {
+	_, err := q.ExecContext(ctx, "UPDATE invites SET hidden_parts = ? WHERE hash = ?", hidden, hash)
+	return err
+}
+
+// copyInviteHidden gives the new person id the invite's Library access.
+func copyInviteHidden(ctx context.Context, q conn, hash string, id int64) error {
+	_, err := q.ExecContext(ctx, "UPDATE users SET hidden_parts = (SELECT hidden_parts FROM invites WHERE hash = ?) WHERE id = ?", hash, id)
+	return err
+}

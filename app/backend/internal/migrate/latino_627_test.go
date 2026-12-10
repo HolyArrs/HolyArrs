@@ -2,7 +2,7 @@ package migrate
 
 import "testing"
 
-// TestLatinoFormatKeptApart (#627): an imported "Spanish (Latino)" language
+// TestLatinoFormatKeptApart: an imported "Spanish (Latino)" language
 // test stays Latin American Spanish, not every Spanish release.
 func TestLatinoFormatKeptApart(t *testing.T) {
 	if got := formatLanguage("Spanish (Latino)"); got != "es-419" {

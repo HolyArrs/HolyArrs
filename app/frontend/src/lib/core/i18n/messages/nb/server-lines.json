@@ -2549,5 +2549,11 @@
 	"server.metadata.simkl-is-not-answering-right-now": "Simkl svarer ikke akkurat nå; prøv igjen om litt",
 	"server.library.renamed-the-folder-to": "Mappen {old} har fått nytt navn: {torel}",
 	"server.sources.group-is-a-followed-group-id": "group er id-en til en fulgt gruppe",
-	"server.sources.type-a-release-group-name": "skriv navnet på en utgivelsesgruppe"
+	"server.sources.type-a-release-group-name": "skriv navnet på en utgivelsesgruppe",
+	"server.discover.ids-needs-1-to-50-tmdb": "ids trenger 1 til 50 TMDB-samlings-ID-er, skilt med komma",
+	"server.importer.could-not-put-the-old-copy": "Kunne ikke legge tilbake den gamle kopien: {error}; den venter i Nylig slettet",
+	"server.importer.library-folder-cannot-be-reached-the": "Bibliotekmappen {label} kan ikke nås ({reason}); importen venter til den er tilbake",
+	"server.importer.moved-to-the-holding-folder": "Flyttet {from} til oppbevaringsmappen",
+	"server.importer.the-folder-is-empty": "mappen er tom",
+	"server.importer.the-folder-is-not-there": "mappen finnes ikke"
 }

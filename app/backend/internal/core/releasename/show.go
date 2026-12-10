@@ -56,8 +56,10 @@ var (
 	// "2of6", "2.of.6".
 	reOf = regexp.MustCompile(`(?i)\b(\d{1,2})` + sep + `?of` + sep + `?(\d{1,2})\b`)
 	// Spanish "[Cap.105]" (season 1, episode 05), Turkish "1.Sezon.05.Bolum".
-	reCap   = regexp.MustCompile(`(?i)\bCap[.\s]?(\d{1,2})(\d\d)\b`)
-	reSezon = regexp.MustCompile(`(?i)\b(\d{1,2})` + sep + `Sezon` + sep + `(\d{1,4})` + sep + `B[oö]l[uü]m\b`)
+	reCap = regexp.MustCompile(`(?i)\bCap[.\s]?(\d{1,2})(\d\d)(?:[_\s](\d{1,2})(\d\d))?\b`)
+	// "Title - Temporada 1 [HDTV][Cap.101]": the season word before the brackets.
+	reTemporadaEnd = regexp.MustCompile(`(?i)[-_.\s]+Temporada[-_.\s]+\d{1,2}[-_.\s]*$`)
+	reSezon        = regexp.MustCompile(`(?i)\b(\d{1,2})` + sep + `Sezon` + sep + `(\d{1,4})` + sep + `B[oö]l[uü]m\b`)
 	// A season alone; a year is a season only after an S (S2016), never
 	// after a word ("The Season 2019" is a movie).
 	reSeason = regexp.MustCompile(`(?i)\b(?:S(\d{1,2}|(?:19|20)\d\d)|(?:Season|Stagione|Saison|Temporada|Staffel|S[eé]ri[ea]|Sez[oó]na|Řada)` + sep + `?(\d{1,2}))\b`)
@@ -368,7 +370,15 @@ func findNumbers(s string, anime, show bool) (showHit, int, int, bool) {
 		}
 	}
 	if m := reCap.FindStringSubmatchIndex(s); m != nil {
-		return episodeHit(atoi(s[m[2]:m[3]]), []int{atoi(s[m[4]:m[5]])}), m[0], m[1], true
+		season, ep := atoi(s[m[2]:m[3]]), atoi(s[m[4]:m[5]])
+		eps := []int{ep}
+		// "[Cap.111_120]": episodes 11 to 20 of season 1.
+		if m[6] >= 0 && atoi(s[m[6]:m[7]]) == season {
+			if sp := span(ep, atoi(s[m[8]:m[9]])); sp != nil {
+				eps = sp
+			}
+		}
+		return episodeHit(season, eps), m[0], m[1], true
 	}
 	if m := reSezon.FindStringSubmatchIndex(s); m != nil {
 		return episodeHit(atoi(s[m[2]:m[3]]), []int{atoi(s[m[4]:m[5]])}), m[0], m[1], true
@@ -569,6 +579,10 @@ func parseShow(r *Result, h showHit, pre, post string, trailing []string, anime 
 	if h.note != "" {
 		r.Notes = append(r.Notes, h.note)
 	}
+	pre, post = tagBracketsOut(pre, post)
+	if loc := reTemporadaEnd.FindStringIndex(pre); loc != nil && loc[0] > 0 {
+		pre = pre[:loc[0]]
+	}
 	toks := reSeparators.Split(strings.Trim(strings.TrimSpace(pre), "-"), -1)
 	toks = slices.DeleteFunc(toks, func(t string) bool { return t == "" || t == "-" })
 	r.Year.Conf = Unknown
@@ -659,3 +673,25 @@ var months = map[string]int{"jan": 1, "feb": 2, "mar": 3, "apr": 4, "may": 5, "j
 
 // isYearNum says a number reads as a year (1900 to 2099).
 func isYearNum(v string) bool { return reYear.MatchString(v) }
+
+// tagBracketsOut moves square brackets of tags that come after the title and
+// before the episode numbers ("Los testamentos [HDTV 720p][Cap.110]") from
+// the title to the tags (#1828). A bracket at the start, or one without a
+// tag ("[Kanji]"), stays where it is.
+func tagBracketsOut(pre, post string) (string, string) {
+	for i := strings.Index(pre, "["); i > 0; {
+		j := strings.Index(pre[i:], "]")
+		if j < 0 {
+			break
+		}
+		if slices.ContainsFunc(splitTagPairs(reSeparators.Split(pre[i+1:i+j], -1)), isTag) && strings.TrimSpace(pre[:i]) != "" {
+			return pre[:i], pre[i:] + " " + post
+		}
+		k := strings.Index(pre[i+j:], "[")
+		if k < 0 {
+			break
+		}
+		i += j + k
+	}
+	return pre, post
+}

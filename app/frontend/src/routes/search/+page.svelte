@@ -12,10 +12,8 @@
 <script lang="ts">
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { serverWords } from '#lib/core/i18n/server-words.ts';
-	import { createSearchEntry, createSearchArtists, createSearchRecent, createSearchBrowse, SearchShowCard } from '#lib/discover/index.ts';
-	import { SearchFilters, createSearchFiltered, writeFilters } from '#lib/discover/index.ts';
+	import { createSearchEntry, createSearchArtists, createSearchRecent, createSearchBrowse, SearchShowCard, SearchFilters, createSearchFiltered, writeFilters, scopeTabs, searchSectionTitle as sectionTitle } from '#lib/discover/index.ts';
 	import { artistCard, inLibrary, movieCard, personCard, showCard, type Card, type LibraryAnswer } from '#lib/discover/index.ts';
-	import { type IconName } from '#lib/ui/Icon.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import LoadError from '#lib/ui/LoadError.svelte';
 	import SegmentedControl from '#lib/ui/SegmentedControl.svelte';
@@ -27,9 +25,8 @@
 	import IconButton from '#lib/ui/IconButton.svelte';
 	import { discoverCard, followsByTmdb, ownedMark, type ExploreCard, type ProviderItem } from '#lib/ui/title-cards.ts';
 	import { audienceOf } from '#lib/ui/title-status.ts';
-	import { MusicTileGrid, musicCardHref, musicImage, showWhileFilling } from '#lib/music/index.ts';
+	import { MusicTileGrid, musicCardHref, musicImage, showWhileFilling, type LookupArtist, type MusicSettings } from '#lib/music/index.ts';
 	import { MetadataNotice, detailPath, metadataDownText, metadataHealth } from '#lib/metadata/index.ts';
-	import type { LookupArtist, MusicSettings } from '#lib/music/index.ts';
 	import { AddArtistDialog, AskArtistDialog, QuickAsk } from '#lib/requests/index.ts';
 	import { createLatestOnly } from '#lib/downloads/index.ts';
 	import { partOn, partsNow, refreshParts, posterStatus } from '#lib/mediafiles/index.ts';
@@ -42,8 +39,7 @@
 	import { session } from '#lib/core/session.svelte.ts';
 	import { reducedMotion } from '#lib/core/motion.ts';
 	import { plainReason } from '#lib/core/plain.ts';
-	import type { Ask, LibraryFolder, LookupMovie, PickRulesView, TitleView } from '#lib/core/types.ts';
-	import type { LookupShow } from '#lib/core/types.ts';
+	import type { Ask, LibraryFolder, LookupMovie, LookupShow, PickRulesView, TitleView } from '#lib/core/types.ts';
 
 	// Search is a page; its one field is the top bar's (on phones, where the top bar is hidden, a copy sits at the page top). The words and the scope live in the address (?q=, ?kind=). Before typing it shows recent searches (this device, per user) and the Browse grid (genres and their moods, per tab); a mood tile opens a mood view here (?mood=&genre=&type=). Results come in as you type. Kid limits are applied by the server on every lookup.
 
@@ -86,18 +82,7 @@
 	const who = $derived(audienceOf(session.can));
 	const manage = $derived(session.can('manage_library'));
 
-	const scopeOptions = $derived(
-		([
-			{ value: 'all', label: t('discover.search.all'), icon: 'grid' },
-			{ value: 'people', label: t('discover.search.people'), icon: 'people' },
-			{ value: 'movie', label: t('discover.search.movies'), icon: 'film' },
-			{ value: 'show', label: t('discover.search.tvShows'), icon: 'tv' },
-			{ value: 'music', label: t('discover.search.music'), icon: 'music' }
-		] as { value: SearchScope; label: string; icon: IconName }[]).filter((o) => (o.value === 'show' ? partOn('shows') : o.value === 'movie' ? partOn('movies') : o.value === 'music' ? partOn('music') : true))
-	);
-	// The Browse sections' headings come from the server in English; known ones show in the app's language.
-	const SECTION_KEYS: Record<string, string> = { genres: 'discover.searchSections.genres', moods: 'discover.searchSections.moods', stories: 'discover.searchSections.stories', worlds: 'discover.searchSections.worlds', eras: 'discover.searchSections.eras', world: 'discover.searchSections.world', collections: 'discover.searchSections.collections' };
-	const sectionTitle = (s: { id: string; title: string }) => (SECTION_KEYS[s.id] ? t(SECTION_KEYS[s.id]) : s.title);
+	const scopeOptions = $derived(scopeTabs().filter((o) => (o.value === 'show' ? partOn('shows') : o.value === 'movie' ? partOn('movies') : o.value === 'music' ? partOn('music') : true)));
 	const labels = $derived<Record<Card['type'], string>>({ show: t('discover.search.tvShows'), movie: t('discover.search.movies'), music: t('discover.search.music'), people: t('discover.search.people') });
 	const order = $derived(scopeOptions.map((o) => o.value).filter((v): v is Card['type'] => v !== 'all'));
 

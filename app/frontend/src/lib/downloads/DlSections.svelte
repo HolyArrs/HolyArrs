@@ -1,16 +1,18 @@
 <script lang="ts">
-	import { bareNames } from '#lib/core/plain.ts'; import { t } from '#lib/core/i18n/i18n.svelte.ts';
+	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	// Downloads page body: a header strip with speed and time left, status tabs with sub-options, the list, the detail pane and the selection bars.
 	import Poster from '#lib/ui/Poster.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import Menu, { type MenuItem } from '#lib/ui/Menu.svelte';
-	import { COL, MAX_W, MIN_W, move, quality, sortRows, visible, type ColId } from './columns.ts';
+	import { COL, MAX_W, MIN_W, move, sortRows, visible } from './columns.ts';
 	import { PRIORITIES, byHandPath, clientOk, mayRemove, paneExtras, paneKeys, rowItems, opensDownloaders, saysCannotChange, usenetQueued, type Priority, type RowItem } from './rowmenu.ts';
 	import DlBar from './DlBar.svelte';
 	import Chip from '#lib/ui/Chip.svelte';
 	import DlStatus from './DlStatus.svelte';
 	import DlMorePop from './DlMorePop.svelte';
 	import { createColumns } from './columns-grid.svelte.ts';
+	import { sortKey } from './sort-key.ts';
+	import { grow, xIn, xOut } from './dl-transitions.ts';
 	import DlColumnPicker from './DlColumnPicker.svelte';
 	import DlSelBars from './DlSelBars.svelte';
 	import DlRow from './DlRow.svelte';
@@ -23,10 +25,10 @@
 	import { listEsc, reviewShown, searchShortcut } from './keys.ts';
 	import { overlayScroll } from './overlay-scroll.ts';
 	import { dlTop } from './dl-top.svelte.ts';
-	import { size as bytes, freeSize, categoryWords, protocolOf, type KindKey } from './size.ts';
-	import { kindOf, rowName } from './downloaders.ts';
+	import { size as bytes, freeSize, protocolOf, type KindKey } from './size.ts';
+	import { kindOf } from './downloaders.ts';
 	import type { ImportRecord } from './types.ts';
-	import { ALL, counts, emptyOf, moreOf, pick, showOf, statusWord, subCounts, tabsFor, withRest, type Rest } from './status-tabs.ts';
+	import { ALL, counts, emptyOf, moreOf, pick, showOf, subCounts, tabsFor, withRest, type Rest } from './status-tabs.ts';
 	import { controllable, pausable } from './usenet.ts';
 	import { poster, who } from './row-art.ts';
 	import { NO_LABELS, byLabels, byTracker, countLabel, labelOptions, labelsFrom, labelsInto, pickRange, problemWords, toolbarTargets, trackerOptions, type BulkAction, type LabelKind, type LabelPick, type SteerMode } from './manage.ts';
@@ -35,17 +37,13 @@
 	import { tick, untrack } from 'svelte';
 	import { page } from '$app/state';
 	import { goto, replaceState } from '$app/navigation';
-	import { slide, fade, type TransitionConfig } from 'svelte/transition';
 	import { to } from '../core/paths.ts';
 	import { dlScope } from '../core/search-field.svelte.ts';
 	import { toasts } from '../core/toasts.svelte.ts';
 	import { api, message } from '../core/api.ts';
 	import { duration } from '../core/format.ts';
 	import { session } from '../core/session.svelte.ts';
-	import { reducedMotion } from '../core/motion.ts';
-	import { DUR, easeIn, easeOut } from '../core/transitions.ts';
-	import { type Decision, type DownloadRow } from '../core/types.ts';
-	import type { TitleView } from '../core/types.ts';
+	import { type Decision, type DownloadRow, type TitleView } from '../core/types.ts';
 	type ClientAction = 'pause' | 'resume' | 'top' | 'recheck' | 'reannounce' | 'retry';
 	let {
 		rows: everyRow,
@@ -199,35 +197,10 @@
 	const newest = (a: DownloadRow, b: DownloadRow) => (b.finished_at || b.updated_at).localeCompare(a.finished_at || a.updated_at);
 	const tabOrder = $derived(isDone ? [...shown].sort(newest) : shown);
 	// A sorted column overrides the tab's own order.
-	const time = (v: string | undefined) => (v ? Date.parse(v) : undefined);
 	const list = $derived.by(() => {
 		const so = cols.layout.sort;
-		return so && cols.vis.includes(so.id) ? sortRows(tabOrder, (r) => sortKey(r, so.id), so.desc) : tabOrder;
+		return so && cols.vis.includes(so.id) ? sortRows(tabOrder, (r) => sortKey(r, so.id, so.facet ?? 'seeds'), so.desc) : tabOrder;
 	});
-	function sortKey(r: DownloadRow, id: ColId): number | string | undefined {
-		const tor = r.protocol === 'torrent';
-		switch (id) {
-			case 'title': return rowName(r);
-			case 'kind': return kindOf(r) || categoryWords(r.category) || '';
-			case 'proto': return protocolOf(r);
-			case 'progress': return r.progress;
-			case 'status': return statusWord(r);
-			case 'size': return r.size || undefined;
-			case 'quality': return quality(r.name);
-			case 'added': return time(r.started_at);
-			// Swarm sorts by the facet picked in its header.
-			case 'swarm': {
-				if (!tor) return undefined;
-				const f = cols.layout.sort?.facet ?? 'seeds';
-				return f === 'ratio' ? (r.ratio ?? undefined) : f === 'peers' ? (r.peers ?? 0) : (r.seeds ?? 0);
-			}
-			case 'tracker': return r.tracker;
-			case 'requested': return r.requested_by ? bareNames(r.requested_by) : undefined;
-			case 'source': return r.source_name;
-			case 'category': return categoryWords(r.category);
-		}
-		return undefined;
-	}
 	const sum = $derived(totals(allQueue));
 	// Falls back to the Downloaders' own reports, which cover seeding with no downloading row.
 	const upSum = $derived(dls.reporting.length ? dls.sumOf('up_speed') : (upTotal ?? sum.up));
@@ -497,21 +470,7 @@
 			row?.scrollIntoView({ block: 'nearest' });
 		});
 	}
-	function xIn(node: Element): TransitionConfig {
-		return reducedMotion() ? fade(node, { duration: DUR.fast }) : slide(node, { duration: DUR.base, easing: easeOut });
-	}
-	// The open row's poster grows from the row's small one into the details (FLIP).
-	function grow(node: Element, opts: { from: () => Element | null | undefined; dur: number; ease: (t: number) => number }): TransitionConfig {
-		const a = opts.from()?.getBoundingClientRect();
-		const b = node.getBoundingClientRect();
-		if (!a || !b.width || reducedMotion()) return { duration: reducedMotion() ? DUR.fast : 0, css: (t) => `opacity: ${t}` };
-		const dx = a.left - b.left, dy = a.top - b.top, sx = a.width / b.width, sy = a.height / b.height;
-		return { duration: opts.dur, easing: opts.ease, css: (t, u) => `transform-origin: 0 0; transform: translate(${dx * u}px, ${dy * u}px) scale(${sx + (1 - sx) * t}, ${sy + (1 - sy) * t})` };
-	}
 	const small = (id: number) => () => cols.grid?.querySelector(`[data-dl-id="${id}"] > .dline .post`);
-	function xOut(node: Element): TransitionConfig {
-		return reducedMotion() ? fade(node, { duration: DUR.fast }) : slide(node, { duration: DUR.fast, easing: easeIn });
-	}
 	const cols = createColumns({ isDone: () => isDone, list: () => list });
 	// Select mode ends when the screen leaves phone width or watch mode starts.
 	let wasPhone = false;

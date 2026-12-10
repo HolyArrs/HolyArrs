@@ -2549,5 +2549,11 @@
 	"server.metadata.simkl-is-not-answering-right-now": "Simkl এখন সাড়া দিচ্ছে না; একটু পরে আবার চেষ্টা করুন",
 	"server.library.renamed-the-folder-to": "{old} ফোল্ডারের নাম বদলে {torel} করা হয়েছে",
 	"server.sources.group-is-a-followed-group-id": "group হলো একটি অনুসৃত গ্রুপের আইডি",
-	"server.sources.type-a-release-group-name": "একটি রিলিজ গ্রুপের নাম লিখুন"
+	"server.sources.type-a-release-group-name": "একটি রিলিজ গ্রুপের নাম লিখুন",
+	"server.discover.ids-needs-1-to-50-tmdb": "ids-এ ১ থেকে ৫০টি TMDB কালেকশন আইডি লাগবে, কমা দিয়ে আলাদা করা",
+	"server.importer.could-not-put-the-old-copy": "পুরোনো কপিটি ফিরিয়ে রাখা যায়নি: {error}; এটি সম্প্রতি মোছা-তে অপেক্ষা করছে",
+	"server.importer.library-folder-cannot-be-reached-the": "লাইব্রেরি ফোল্ডার {label}-এ পৌঁছানো যাচ্ছে না ({reason}); এটি ফিরে না আসা পর্যন্ত ইমপোর্ট অপেক্ষা করবে",
+	"server.importer.moved-to-the-holding-folder": "{from} হোল্ডিং ফোল্ডারে সরানো হয়েছে",
+	"server.importer.the-folder-is-empty": "ফোল্ডারটি খালি",
+	"server.importer.the-folder-is-not-there": "ফোল্ডারটি নেই"
 }

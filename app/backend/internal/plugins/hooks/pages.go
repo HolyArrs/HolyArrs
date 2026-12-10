@@ -71,7 +71,15 @@ func (h *Handlers) pageFile(w http.ResponseWriter, r *http.Request) {
 	}
 	w.Header().Set("Content-Security-Policy", PageCSP)
 	w.Header().Set("X-Content-Type-Options", "nosniff")
-	w.Header().Set("Cross-Origin-Resource-Policy", "same-origin")
+	// The sandbox gives the page an opaque origin, so to the browser every
+	// file the page loads from here is cross-origin: CORP same-origin would
+	// block its scripts, styles and pictures, and fonts and module scripts
+	// (CORS requests, Origin: null) need Allow-Origin. Opening these to any
+	// origin gives nothing away: the file is reached only through the
+	// short-lived token in the path, no cookie or session is read here, and
+	// the answer is the plugin's own page file, not anyone's data.
+	w.Header().Set("Cross-Origin-Resource-Policy", "cross-origin")
+	w.Header().Set("Access-Control-Allow-Origin", "*")
 	w.Header().Set("Referrer-Policy", "no-referrer")
 	w.Header().Set("Cache-Control", "no-store")
 	w.Header().Set("Content-Type", pageType(f))

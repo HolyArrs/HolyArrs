@@ -2549,5 +2549,11 @@
 	"server.metadata.simkl-is-not-answering-right-now": "Simkl is not answering right now; try again in a moment",
 	"server.library.renamed-the-folder-to": "Renamed the folder {old} to {torel}",
 	"server.sources.group-is-a-followed-group-id": "group is a followed group id",
-	"server.sources.type-a-release-group-name": "type a release group name"
+	"server.sources.type-a-release-group-name": "type a release group name",
+	"server.discover.ids-needs-1-to-50-tmdb": "ids needs 1 to 50 TMDB collection ids, joined by commas",
+	"server.importer.could-not-put-the-old-copy": "Could not put the old copy back: {error}; it waits in Recently deleted",
+	"server.importer.library-folder-cannot-be-reached-the": "Library folder {label} cannot be reached ({reason}); the import waits until it is back",
+	"server.importer.moved-to-the-holding-folder": "Moved {from} to the holding folder",
+	"server.importer.the-folder-is-empty": "the folder is empty",
+	"server.importer.the-folder-is-not-there": "the folder is not there"
 }

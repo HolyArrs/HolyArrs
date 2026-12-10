@@ -2549,5 +2549,11 @@
 	"server.metadata.simkl-is-not-answering-right-now": "Simkl 目前沒有回應；請稍後再試",
 	"server.library.renamed-the-folder-to": "已將資料夾 {old} 重新命名為 {torel}",
 	"server.sources.group-is-a-followed-group-id": "group 是一個已關注發布組的 id",
-	"server.sources.type-a-release-group-name": "請輸入發布組名稱"
+	"server.sources.type-a-release-group-name": "請輸入發布組名稱",
+	"server.discover.ids-needs-1-to-50-tmdb": "ids 需要 1 到 50 個 TMDB 系列 id，以逗號分隔",
+	"server.importer.could-not-put-the-old-copy": "無法放回舊副本：{error}；它在「最近刪除」中等待",
+	"server.importer.library-folder-cannot-be-reached-the": "無法存取媒體庫資料夾 {label}（{reason}）；匯入會等到它恢復",
+	"server.importer.moved-to-the-holding-folder": "已將 {from} 移到暫存資料夾",
+	"server.importer.the-folder-is-empty": "資料夾是空的",
+	"server.importer.the-folder-is-not-there": "資料夾不存在"
 }

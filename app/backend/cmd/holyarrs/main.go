@@ -752,16 +752,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	if err := <-served; err != nil && !errors.Is(err, http.ErrServerClosed) {
 		return err
 	}
-	if restarting.Load() {
-		return errRestart
-	}
-	if switching.Load() {
-		return errSwitch
-	}
-	if code := exitCode.Load(); code >= 0 {
-		return errAppExit{int(code)}
-	}
-	return nil
+	return stopReason(&restarting, switching, &exitCode)
 }
 
 func main() {

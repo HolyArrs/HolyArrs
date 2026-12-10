@@ -2549,5 +2549,11 @@
 	"server.metadata.simkl-is-not-answering-right-now": "o Simkl não está a responder agora; tente de novo daqui a pouco",
 	"server.library.renamed-the-folder-to": "Pasta {old} mudou de nome para {torel}",
 	"server.sources.group-is-a-followed-group-id": "group é o id de um grupo seguido",
-	"server.sources.type-a-release-group-name": "escreve o nome de um grupo de lançamento"
+	"server.sources.type-a-release-group-name": "escreve o nome de um grupo de lançamento",
+	"server.discover.ids-needs-1-to-50-tmdb": "ids precisa de 1 a 50 ids de coleções do TMDB, separados por vírgulas",
+	"server.importer.could-not-put-the-old-copy": "Não foi possível repor a cópia antiga: {error}; aguarda em Apagados recentemente",
+	"server.importer.library-folder-cannot-be-reached-the": "A pasta da Biblioteca {label} não está acessível ({reason}); a importação aguarda até que volte",
+	"server.importer.moved-to-the-holding-folder": "{from} movido para a pasta de retenção",
+	"server.importer.the-folder-is-empty": "a pasta está vazia",
+	"server.importer.the-folder-is-not-there": "a pasta não existe"
 }

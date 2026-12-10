@@ -184,3 +184,11 @@ export function approverSort<T extends Pick<Ask, 'state' | 'title_id' | 'asked_a
 	if (tab === 'processing') return out.sort((x, y) => Number(askTab(y) === 'failed') - Number(askTab(x) === 'failed') || decidedAt(y) - decidedAt(x));
 	return out.sort((x, y) => decidedAt(y) - decidedAt(x));
 }
+
+/** Reads one weekly limit box: '' is the default (null), otherwise 0 to 1000; anything else is undefined. */
+export function limitValue(v: string | number): number | null | undefined {
+	const s = String(v ?? '').trim();
+	if (s === '') return null;
+	const n = Number(s);
+	return Number.isInteger(n) && n >= 0 && n <= 1000 ? n : undefined;
+}

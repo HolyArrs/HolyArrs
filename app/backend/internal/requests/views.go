@@ -90,7 +90,7 @@ type View struct {
 	Mine bool `json:"mine"`
 	// ViaPlugin is the plugin that made the request for the person.
 	ViaPlugin string `json:"via_plugin,omitempty"`
-	// LibraryFolderID is the Library folder chosen when asking (#992),
+	// LibraryFolderID is the Library folder chosen when asking,
 	// used when approved unless the approver picks another.
 	LibraryFolderID *int64 `json:"library_folder_id,omitempty"`
 	// OwnedOn names the media servers that already hold an open plain ask's

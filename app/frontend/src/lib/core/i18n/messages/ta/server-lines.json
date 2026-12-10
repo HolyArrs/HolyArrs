@@ -2549,5 +2549,11 @@
 	"server.metadata.simkl-is-not-answering-right-now": "Simkl இப்போது பதிலளிக்கவில்லை; சிறிது நேரத்தில் மீண்டும் முயலவும்",
 	"server.library.renamed-the-folder-to": "{old} கோப்புறையின் பெயர் {torel} என மாற்றப்பட்டது",
 	"server.sources.group-is-a-followed-group-id": "group என்பது பின்தொடரும் குழுவின் id",
-	"server.sources.type-a-release-group-name": "ஒரு வெளியீட்டுக் குழுவின் பெயரை உள்ளிடவும்"
+	"server.sources.type-a-release-group-name": "ஒரு வெளியீட்டுக் குழுவின் பெயரை உள்ளிடவும்",
+	"server.discover.ids-needs-1-to-50-tmdb": "ids-க்கு காற்புள்ளியால் பிரிக்கப்பட்ட 1 முதல் 50 TMDB தொகுப்பு ஐடிகள் தேவை",
+	"server.importer.could-not-put-the-old-copy": "பழைய நகலைத் திரும்ப வைக்க முடியவில்லை: {error}; அது சமீபத்தில் நீக்கியவை பகுதியில் காத்திருக்கிறது",
+	"server.importer.library-folder-cannot-be-reached-the": "நூலகக் கோப்புறை {label}-ஐ அணுக முடியவில்லை ({reason}); அது திரும்பும் வரை இறக்குமதி காத்திருக்கும்",
+	"server.importer.moved-to-the-holding-folder": "{from} நிறுத்தி வைக்கும் கோப்புறைக்கு நகர்த்தப்பட்டது",
+	"server.importer.the-folder-is-empty": "கோப்புறை காலியாக உள்ளது",
+	"server.importer.the-folder-is-not-there": "கோப்புறை இல்லை"
 }

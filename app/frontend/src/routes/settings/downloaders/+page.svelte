@@ -18,7 +18,7 @@
 	import LoadError from '#lib/ui/LoadError.svelte';
 	import TestTag from '#lib/ui/TestTag.svelte';
 	import ConnectHelp from '#lib/ui/ConnectHelp.svelte';
-	import { AppTiles, FailedNothingField, StallFields, KindCategories, ImportedCategories, MissingCategory, emptyForm, samePathPair, formBody, formFrom, testBody, healthLabel, healthTone, kindWords, pendingAttempts, seedingFields, deadRuleOn, type DownloaderAttempt, type DownloaderForm, type DownloaderHealth, type DownloaderSettings, type DownloaderView } from '#lib/downloads/index.ts';
+	import { AppTiles, FailedNothingField, StallFields, KindCategories, ImportedCategories, MissingCategory, emptyForm, samePathPair, formBody, formFrom, testBody, healthLabel, healthTone, kindWords, pendingAttempts, seedingFields, deadRuleOn, addressPlaceholder, categoryHint, type DownloaderAttempt, type DownloaderForm, type DownloaderHealth, type DownloaderSettings, type DownloaderView } from '#lib/downloads/index.ts';
 	import { onMount } from 'svelte';
 	import { api } from '#lib/core/api.ts';
 	import { fetchSabKey } from '#lib/downloads/index.ts';
@@ -171,35 +171,6 @@
 
 	function hasUsername(kind: DownloaderForm['kind']): boolean {
 		return kind === 'transmission' || kind === 'nzbget' || kind === 'rtorrent' || (kind === 'qbittorrent' && qbitWay === 'login');
-	}
-
-	function addressPlaceholder(kind: DownloaderForm['kind']): string {
-		switch (kind) {
-			case 'sabnzbd':
-				return 'http://192.168.1.10:8080';
-			case 'transmission':
-				return 'http://192.168.1.10:9091';
-			case 'nzbget':
-				return 'http://192.168.1.10:6789';
-			case 'deluge':
-				return 'http://192.168.1.10:8112';
-			case 'rtorrent':
-				return 'http://192.168.1.10:8000/RPC2';
-			case 'aria2':
-				return 'http://192.168.1.10:6800/jsonrpc';
-			default:
-				return 'http://192.168.1.10:8090';
-		}
-	}
-
-	function categoryHint(kind: DownloaderForm['kind']): string {
-		if (kind === 'sabnzbd') return t('settings.downloaders.catSab');
-		if (kind === 'transmission') return t('settings.downloaders.catTransmission');
-		if (kind === 'deluge') return t('settings.downloaders.catDeluge');
-		if (kind === 'rtorrent') return t('settings.downloaders.catRtorrent');
-		if (kind === 'aria2') return t('settings.downloaders.catAria2');
-		if (kind === 'nzbget') return t('settings.downloaders.catNzbget');
-		return t('settings.downloaders.catQbit');
 	}
 
 	async function save(e?: SubmitEvent) {

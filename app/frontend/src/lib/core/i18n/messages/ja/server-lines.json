@@ -2549,5 +2549,11 @@
 	"server.metadata.simkl-is-not-answering-right-now": "Simkl が今は応答していません。少ししてからもう一度お試しください",
 	"server.library.renamed-the-folder-to": "フォルダー {old} を {torel} に変更しました",
 	"server.sources.group-is-a-followed-group-id": "group はフォロー中のグループの ID です",
-	"server.sources.type-a-release-group-name": "リリースグループ名を入力してください"
+	"server.sources.type-a-release-group-name": "リリースグループ名を入力してください",
+	"server.discover.ids-needs-1-to-50-tmdb": "ids には TMDB コレクション ID を 1〜50 個、カンマ区切りで指定してください",
+	"server.importer.could-not-put-the-old-copy": "古いコピーを元に戻せませんでした: {error}。最近削除したものに残っています",
+	"server.importer.library-folder-cannot-be-reached-the": "ライブラリフォルダー {label} にアクセスできません ({reason})。戻るまでインポートは待機します",
+	"server.importer.moved-to-the-holding-folder": "{from} を保留フォルダーに移動しました",
+	"server.importer.the-folder-is-empty": "フォルダーが空です",
+	"server.importer.the-folder-is-not-there": "フォルダーがありません"
 }

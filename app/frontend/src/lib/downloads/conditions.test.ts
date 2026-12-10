@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { blankSpec, checkSpecs, specOf, specRow } from './pick-rules.ts';
 
-// #457: conditions a person builds go to the server as the imported ones are stored.
+// conditions a person builds go to the server as the imported ones are stored.
 describe('trait conditions', () => {
 	it('round-trips size and year rows', () => {
 		expect(specOf(specRow({ kind: 'size', value: '1-5' }))).toMatchObject({ kind: 'size', value: '1-5' });

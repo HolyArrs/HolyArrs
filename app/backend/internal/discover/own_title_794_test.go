@@ -7,7 +7,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 )
 
-// A viewer in another language sees the user's own title (#794); the
+// A viewer in another language sees the user's own title; the
 // synopsis is still translated.
 func TestOwnTitleShownInEveryLanguage(t *testing.T) {
 	r := httptest.NewRequest("GET", "/api/v1/titles/1", nil)

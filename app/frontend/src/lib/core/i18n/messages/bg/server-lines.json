@@ -2549,5 +2549,11 @@
 	"server.metadata.simkl-is-not-answering-right-now": "Simkl не отговаря в момента; опитайте отново след малко",
 	"server.library.renamed-the-folder-to": "Папката {old} е преименувана на {torel}",
 	"server.sources.group-is-a-followed-group-id": "group е номер на следвана група",
-	"server.sources.type-a-release-group-name": "въведи име на група"
+	"server.sources.type-a-release-group-name": "въведи име на група",
+	"server.discover.ids-needs-1-to-50-tmdb": "ids изисква от 1 до 50 ID на колекции от TMDB, разделени със запетаи",
+	"server.importer.could-not-put-the-old-copy": "Старото копие не можа да бъде върнато: {error}; то чака в Наскоро изтрити",
+	"server.importer.library-folder-cannot-be-reached-the": "Папката на библиотеката {label} е недостъпна ({reason}); вносът ще изчака, докато се върне",
+	"server.importer.moved-to-the-holding-folder": "{from} е преместен в папката за задържане",
+	"server.importer.the-folder-is-empty": "папката е празна",
+	"server.importer.the-folder-is-not-there": "папката я няма"
 }

@@ -417,11 +417,6 @@ var RoutePerms = map[string]webserver.Perm{
 	"PUT /api/v1/settings/files":           webserver.PermSettings,
 	"POST /api/v1/titles/{id}/delete":      webserver.PermManageLibrary,
 
-	// Several titles at once from the Library.
-	"POST /api/v1/titles/delete":         webserver.PermManageLibrary,
-	"POST /api/v1/titles/relink/suggest": webserver.PermManageLibrary,
-	"POST /api/v1/titles/relink":         webserver.PermManageLibrary,
-
 	"POST /api/v1/holding/clean":                  webserver.PermManageLibrary,
 	"GET /api/v1/holding":                         webserver.PermManageLibrary,
 	"POST /api/v1/holding/restore":                webserver.PermManageLibrary,
@@ -499,12 +494,6 @@ var RoutePerms = map[string]webserver.Perm{
 	"GET /api/v1/imports":                                        webserver.PermManageLibrary,
 	"GET /api/v1/events":                                         webserver.PermManageLibrary,
 	"GET /api/v1/jobs":                                           webserver.PermManageLibrary,
-	"GET /api/v1/followed-groups":                                webserver.PermSettings,
-	"POST /api/v1/followed-groups":                               webserver.PermSettings,
-	"PUT /api/v1/followed-groups/{id}":                           webserver.PermSettings,
-	"DELETE /api/v1/followed-groups/{id}":                        webserver.PermSettings,
-	"GET /api/v1/followed-groups/releases":                       webserver.PermSettings,
-	"POST /api/v1/followed-groups/releases/{id}/download":        webserver.PermSettings,
 	"GET /api/v1/sources":                                        webserver.PermManageLibrary,
 	"GET /api/v1/sources/sites":                                  webserver.PermManageLibrary,
 	"GET /api/v1/sources/{id}/stats":                             webserver.PermManageLibrary,

@@ -8,7 +8,7 @@ import (
 )
 
 // A release named with the source's English name still finds a show the
-// user gave a Polish title (#794).
+// user gave a Polish title.
 func TestOwnTitleShowMatchesSourceName(t *testing.T) {
 	own := "Dom z papieru"
 	ti := mediafiles.Title{Name: own, CustomName: &own, ProviderName: "Money Heist", Kind: "show"}

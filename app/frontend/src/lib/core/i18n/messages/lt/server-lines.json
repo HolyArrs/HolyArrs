@@ -2549,5 +2549,11 @@
 	"server.metadata.simkl-is-not-answering-right-now": "Simkl šiuo metu neatsako; netrukus bandykite dar kartą",
 	"server.library.renamed-the-folder-to": "Aplankas {old} pervadintas į {torel}",
 	"server.sources.group-is-a-followed-group-id": "group yra sekamos grupės id",
-	"server.sources.type-a-release-group-name": "įrašykite leidimų grupės pavadinimą"
+	"server.sources.type-a-release-group-name": "įrašykite leidimų grupės pavadinimą",
+	"server.discover.ids-needs-1-to-50-tmdb": "ids reikia nuo 1 iki 50 TMDB kolekcijų ID, atskirtų kableliais",
+	"server.importer.could-not-put-the-old-copy": "Senos kopijos nepavyko grąžinti: {error}; ji laukia skiltyje Neseniai ištrinta",
+	"server.importer.library-folder-cannot-be-reached-the": "Bibliotekos aplankas {label} nepasiekiamas ({reason}); importas lauks, kol jis grįš",
+	"server.importer.moved-to-the-holding-folder": "{from} perkeltas į laikymo aplanką",
+	"server.importer.the-folder-is-empty": "aplankas tuščias",
+	"server.importer.the-folder-is-not-there": "aplanko nėra"
 }

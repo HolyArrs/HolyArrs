@@ -15,7 +15,7 @@ var ErrAskFolder = errors.New("library_folder_id is not a Library folder for thi
 
 type askFolderKey struct{}
 
-// WithAskFolder marks ctx with the Library folder a request chose (#992);
+// WithAskFolder marks ctx with the Library folder a request chose;
 // a request made under it keeps the folder, and approving it uses it
 // unless the approver picks another. 0 leaves ctx as it is.
 func WithAskFolder(ctx context.Context, id int64) context.Context {

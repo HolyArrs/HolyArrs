@@ -542,3 +542,34 @@ export function doneLine(r: DoneBits): string {
 	if (part) return t(seeding ? 'downloads.rm.partSeeding' : 'downloads.rm.partIdle', { name });
 	return t(seeding ? 'downloads.rm.doneSeeding' : 'downloads.rm.doneIdle', { name });
 }
+
+/** An example address for a Downloader of this kind. */
+export function addressPlaceholder(kind: DownloaderForm['kind']): string {
+	switch (kind) {
+		case 'sabnzbd':
+			return 'http://192.168.1.10:8080';
+		case 'transmission':
+			return 'http://192.168.1.10:9091';
+		case 'nzbget':
+			return 'http://192.168.1.10:6789';
+		case 'deluge':
+			return 'http://192.168.1.10:8112';
+		case 'rtorrent':
+			return 'http://192.168.1.10:8000/RPC2';
+		case 'aria2':
+			return 'http://192.168.1.10:6800/jsonrpc';
+		default:
+			return 'http://192.168.1.10:8090';
+	}
+}
+
+/** What the category means for a Downloader of this kind. */
+export function categoryHint(kind: DownloaderForm['kind']): string {
+	if (kind === 'sabnzbd') return t('settings.downloaders.catSab');
+	if (kind === 'transmission') return t('settings.downloaders.catTransmission');
+	if (kind === 'deluge') return t('settings.downloaders.catDeluge');
+	if (kind === 'rtorrent') return t('settings.downloaders.catRtorrent');
+	if (kind === 'aria2') return t('settings.downloaders.catAria2');
+	if (kind === 'nzbget') return t('settings.downloaders.catNzbget');
+	return t('settings.downloaders.catQbit');
+}

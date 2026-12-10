@@ -2549,5 +2549,11 @@
 	"server.metadata.simkl-is-not-answering-right-now": "сервіс Simkl зараз не відповідає; спробуйте трохи згодом",
 	"server.library.renamed-the-folder-to": "Теку {old} перейменовано на {torel}",
 	"server.sources.group-is-a-followed-group-id": "group — це id відстежуваної групи",
-	"server.sources.type-a-release-group-name": "введіть назву реліз-групи"
+	"server.sources.type-a-release-group-name": "введіть назву реліз-групи",
+	"server.discover.ids-needs-1-to-50-tmdb": "ids потребує від 1 до 50 ID колекцій TMDB через кому",
+	"server.importer.could-not-put-the-old-copy": "Не вдалося повернути стару копію: {error}; вона чекає в розділі «Нещодавно видалені»",
+	"server.importer.library-folder-cannot-be-reached-the": "Тека бібліотеки {label} недоступна ({reason}); імпорт чекатиме, доки вона повернеться",
+	"server.importer.moved-to-the-holding-folder": "{from} переміщено до теки очікування",
+	"server.importer.the-folder-is-empty": "тека порожня",
+	"server.importer.the-folder-is-not-there": "теки немає"
 }

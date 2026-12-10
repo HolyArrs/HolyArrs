@@ -15,7 +15,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
 )
 
-// A Library folder chosen when asking (#992) is kept on the request and
+// A Library folder chosen when asking is kept on the request and
 // used when it is approved: over the person's own folder, not over the
 // approver's pick, and never once it is gone.
 func TestAskFolderChosenWhenAsking(t *testing.T) {

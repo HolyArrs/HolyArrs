@@ -10,7 +10,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 )
 
-// A user's own title (#794) survives a refresh, and an empty one brings the
+// A user's own title survives a refresh, and an empty one brings the
 // source's name back; the source's name is kept all along.
 func TestOwnTitleKeptByRefreshAndReset(t *testing.T) {
 	s := open(t)

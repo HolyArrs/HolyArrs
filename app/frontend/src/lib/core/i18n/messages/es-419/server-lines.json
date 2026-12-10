@@ -2549,5 +2549,11 @@
 	"server.metadata.simkl-is-not-answering-right-now": "Simkl no responde en este momento; inténtalo de nuevo en un momento",
 	"server.library.renamed-the-folder-to": "Carpeta {old} renombrada a {torel}",
 	"server.sources.group-is-a-followed-group-id": "group es el id de un grupo seguido",
-	"server.sources.type-a-release-group-name": "escribe el nombre de un grupo de lanzamiento"
+	"server.sources.type-a-release-group-name": "escribe el nombre de un grupo de lanzamiento",
+	"server.discover.ids-needs-1-to-50-tmdb": "ids necesita de 1 a 50 ids de colecciones de TMDB, separados por comas",
+	"server.importer.could-not-put-the-old-copy": "No se pudo devolver la copia anterior: {error}; espera en Eliminados recientemente",
+	"server.importer.library-folder-cannot-be-reached-the": "No se puede acceder a la carpeta de la Biblioteca {label} ({reason}); la importación espera hasta que vuelva",
+	"server.importer.moved-to-the-holding-folder": "Se movió {from} a la carpeta de espera",
+	"server.importer.the-folder-is-empty": "la carpeta está vacía",
+	"server.importer.the-folder-is-not-there": "la carpeta no existe"
 }

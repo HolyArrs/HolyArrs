@@ -209,8 +209,7 @@ func (a *Auth) makeInvite(w http.ResponseWriter, r *http.Request) {
 		if err := insertInvite(r.Context(), tx, sum(tok), database.FormatTime(now), by.UserID, body.Role, permsJSON(perms), body.Note, expires, maxRating, country, maxUses, body.MediaServer, mediaLibs); err != nil {
 			return err
 		}
-		_, err := tx.ExecContext(r.Context(), "UPDATE invites SET hidden_parts = ? WHERE hash = ?", string(hidden), sum(tok))
-		return err
+		return setInviteHidden(r.Context(), tx, string(hidden), sum(tok))
 	})
 	if err != nil {
 		serverError(w, "invite", err)
@@ -321,8 +320,7 @@ func (a *Auth) useInvite(tx *sql.Tx, tok string, id int64) error {
 		return errInviteGone
 	}
 	// The new person gets the link's Library access (#1346).
-	_, err = tx.Exec("UPDATE users SET hidden_parts = (SELECT hidden_parts FROM invites WHERE hash = ?) WHERE id = ?", sum(tok), id)
-	return err
+	return copyInviteHidden(context.Background(), tx, sum(tok), id)
 }
 
 func (a *Auth) acceptInvite(w http.ResponseWriter, r *http.Request) {

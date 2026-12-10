@@ -2549,5 +2549,11 @@
 	"server.metadata.simkl-is-not-answering-right-now": "a Simkl szolgáltatás most nem válaszol; próbáld újra egy kicsit később",
 	"server.library.renamed-the-folder-to": "A(z) {old} mappa új neve: {torel}",
 	"server.sources.group-is-a-followed-group-id": "a group egy követett csoport azonosítója",
-	"server.sources.type-a-release-group-name": "írd be egy kiadócsoport nevét"
+	"server.sources.type-a-release-group-name": "írd be egy kiadócsoport nevét",
+	"server.discover.ids-needs-1-to-50-tmdb": "az ids 1–50 TMDB-gyűjteményazonosítót vár, vesszővel elválasztva",
+	"server.importer.could-not-put-the-old-copy": "A régi példányt nem sikerült visszatenni: {error}; a Nemrég törölt alatt vár",
+	"server.importer.library-folder-cannot-be-reached-the": "A(z) {label} médiatár-mappa nem érhető el ({reason}); az importálás megvárja, amíg visszatér",
+	"server.importer.moved-to-the-holding-folder": "{from} áthelyezve a megőrzési mappába",
+	"server.importer.the-folder-is-empty": "a mappa üres",
+	"server.importer.the-folder-is-not-there": "a mappa nem létezik"
 }

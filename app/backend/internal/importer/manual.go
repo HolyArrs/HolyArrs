@@ -9,6 +9,7 @@ import (
 	"log"
 	"os"
 	"path/filepath"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -23,86 +24,6 @@ import (
 
 // ByHandMax caps how many files one by-hand scan returns.
 const ByHandMax = 2000
-
-// ByHandGuess is the match the server guesses for a by-hand file.
-type ByHandGuess struct {
-	TitleID    int64   `json:"title_id,omitempty"`
-	TitleName  string  `json:"title_name,omitempty"`
-	TitleKind  string  `json:"title_kind,omitempty"`
-	Year       int     `json:"year,omitempty"`
-	VersionID  int64   `json:"version_id,omitempty"`
-	Season     *int    `json:"season,omitempty"`
-	Episode    *int    `json:"episode,omitempty"`
-	SlotID     int64   `json:"slot_id,omitempty"`
-	HasFile    bool    `json:"has_file,omitempty"`
-	Confidence float64 `json:"confidence"`
-	Detail     string  `json:"detail,omitempty"`
-
-	// Music: the album and track the file is, or Reason (a Music* word) when there is none.
-	AlbumID   int64  `json:"album_id,omitempty"`
-	AlbumName string `json:"album_name,omitempty"`
-	AlbumYear int    `json:"album_year,omitempty"`
-	Disc      int    `json:"disc,omitempty"`
-	Track     int    `json:"track,omitempty"`
-	TrackName string `json:"track_name,omitempty"`
-	Reason    string `json:"reason,omitempty"`
-}
-
-// ByHandFile is one file found by a by-hand scan.
-type ByHandFile struct {
-	Path      string      `json:"path"`
-	Name      string      `json:"name"`
-	Size      int64       `json:"size"`
-	Kind      string      `json:"kind"`
-	Quality   string      `json:"quality,omitempty"`
-	Guess     ByHandGuess `json:"guess"`
-	Note      string      `json:"note,omitempty"`
-	InLibrary bool        `json:"in_library,omitempty"`
-	// The play length read from the file's headers, once asked for.
-	lengthMS   int
-	lengthRead bool
-}
-
-// ByHandScan is the result of scanning a path by hand.
-type ByHandScan struct {
-	Path  string       `json:"path"`
-	Files []ByHandFile `json:"files"`
-	More  bool         `json:"more"`
-	// DeleteAtOnce: a file this import replaces is deleted for good, not
-	// held in Recently deleted, so the screen can say so before it asks.
-	DeleteAtOnce bool `json:"delete_at_once"`
-}
-
-// ByHandItem is one file the user chose to import by hand.
-type ByHandItem struct {
-	Path      string `json:"path"`
-	SlotID    int64  `json:"slot_id"`
-	TitleID   int64  `json:"title_id"`
-	VersionID int64  `json:"version_id"`
-	Season    *int   `json:"season"`
-	Episode   *int   `json:"episode"`
-	Mode      string `json:"mode"`
-	// Replace puts the file in place of the one the Slot has; the old file
-	// goes to the holding folder (Recently deleted).
-	Replace bool `json:"replace"`
-
-	// fromDownload is the download Review imports from: its file is read
-	// where the download is, and the import is linked to it.
-	fromDownload int64
-}
-
-// ByHandResult is the outcome of importing one by-hand item.
-type ByHandResult struct {
-	Path     string `json:"path"`
-	Outcome  string `json:"outcome"`
-	PlacedBy string `json:"placed_by,omitempty"`
-	FellBack bool   `json:"fell_back,omitempty"`
-	Target   string `json:"target,omitempty"`
-	TitleID  int64  `json:"title_id,omitempty"`
-	SlotID   int64  `json:"slot_id,omitempty"`
-	FileID   int64  `json:"file_id,omitempty"`
-	Error    string `json:"error,omitempty"`
-}
 
 // ErrByHandPath is returned when a by-hand path is not usable.
 var ErrByHandPath = errors.New("give the full path of a folder or file the server can read")
@@ -543,6 +464,15 @@ func (im *Importer) importOneByHand(ctx context.Context, db *sql.DB, ns mediafil
 	}
 	p := releasename.Parse(filepath.Base(src), releasename.Hints{Size: size, Show: item.Kind == "episode"})
 	folder := safeName(ver.FolderName)
+	// A file from a grabbed download keeps what the grab's release name
+	// says, as the automatic import does (#1841): the placed name and the
+	// recorded name are read the same way, so Pick Rules judge the name the
+	// file carries.
+	relName, oneVideo := "", false
+	if item.Kind != "track" {
+		relName, oneVideo = im.grabFor(ctx, db, src, it.fromDownload, sl.ID)
+	}
+	release := releaseStem(src)
 	var target string
 	switch item.Kind {
 	case "track":
@@ -551,13 +481,14 @@ func (im *Importer) importOneByHand(ctx context.Context, db *sql.DB, ns mediafil
 		}
 	case "movie":
 		folder = movieFolder(ns, ver, lf, ti.Name, year)
-		t := Target{TitleName: ti.Name, Year: year, IDs: ti.SourceIDs, Naming: &ns, Edition: ver.Edition}
+		t := Target{TitleName: ti.Name, Year: year, IDs: ti.SourceIDs, Naming: &ns, Edition: ver.Edition, ReleaseName: relName, oneVideo: oneVideo}
 		target = filepath.Join(lf.Path, folder, t.fileName(p, src))
+		release, p = t.movieName(src, p)
 	default:
 		folder = showFolder(ns, ver.FolderName, ti.Name, year, ti.SourceIDs)
 		showNaming := ns.ForShow(ti)
 		t := ShowTarget{LibraryPath: lf.Path, FolderName: folder, Show: mediafiles.TitleRef{ID: ti.ID, Name: ti.Name, Year: year, Kind: "show"}, IDs: ti.SourceIDs, Order: mediafiles.OrderAired, Naming: &showNaming,
-			ByOrder: ti.EpisodeGroupID != nil && *ti.EpisodeGroupID != ""}
+			ByOrder: ti.EpisodeGroupID != nil && *ti.EpisodeGroupID != "", ReleaseName: relName, oneVideo: oneVideo}
 		if ti.EpisodeOrder != nil && *ti.EpisodeOrder != "" {
 			t.Order = *ti.EpisodeOrder
 		}
@@ -566,6 +497,7 @@ func (im *Importer) importOneByHand(ctx context.Context, db *sql.DB, ns mediafil
 			e.Name = *item.Name
 		}
 		target = filepath.Join(lf.Path, filepath.FromSlash(t.episodePath(p, src, []Episode{e})))
+		release, p = t.episodeName(src, p)
 	}
 	if !under(lf.Path, target) || !insideReal(lf.Path, target) {
 		return refuse("the new path would leave the Library folder")
@@ -632,7 +564,7 @@ func (im *Importer) importOneByHand(ctx context.Context, db *sql.DB, ns mediafil
 		}
 	}
 	r.Outcome, r.PlacedBy, r.FellBack = "placed", placedBy, fellBack
-	rec := byHandRecord{old: old, held: held, download: it.fromDownload}
+	rec := byHandRecord{old: old, held: held, download: it.fromDownload, release: release}
 	if err := im.recordByHand(ctx, &r, src, target, lf, ver, item, ti, sl, p, rec, by); err != nil {
 		// The source is still there, so the new file this import made can
 		// go before the old one returns to its place.
@@ -660,6 +592,7 @@ type byHandRecord struct {
 	old      *mediafiles.File
 	held     string
 	download int64
+	release  string // the name the file is recorded and judged by
 }
 
 func (im *Importer) recordByHand(ctx context.Context, r *ByHandResult, src, target string, lf mediafiles.LibraryFolder, ver mediafiles.Version, item mediafiles.Item,
@@ -677,7 +610,10 @@ func (im *Importer) recordByHand(ctx context.Context, r *ByHandResult, src, targ
 	for k, v := range facts {
 		info[k] = v
 	}
-	release := releaseStem(src)
+	release := rec.release
+	if release == "" {
+		release = releaseStem(src)
+	}
 	if item.Kind == "track" {
 		// A track's file name carries no format, so add it the way adopted music does.
 		ext := strings.ToLower(filepath.Ext(src))
@@ -804,4 +740,48 @@ func (im *Importer) recordByHand(ctx context.Context, r *ByHandResult, src, targ
 	}
 	im.publish("import", imp)
 	return nil
+}
+
+// grabFor gives the name of the release that the download src comes from
+// was grabbed as, and whether that download holds a single video. The
+// download is the one Review or a replace names, or else the finished
+// download HolyArrs sent whose own folder holds src (Import files by hand
+// on a download). Only a download grabbed for this slot counts: a file
+// taken from one movie's download into another keeps its own name.
+func (im *Importer) grabFor(ctx context.Context, db *sql.DB, src string, downloadID, slotID int64) (string, bool) {
+	var ds []domain.Download
+	if downloadID > 0 {
+		var d domain.Download
+		if database.Get(ctx, db, "downloads", downloadID, &d) == nil {
+			ds = append(ds, d)
+		}
+	} else {
+		ds, _ = database.Select[domain.Download](ctx, db, "downloads", "state IN ('finished', 'seeding') AND release_id IS NOT NULL")
+	}
+	for _, d := range ds {
+		if d.ReleaseID == nil || !slices.Contains(d.SlotIDs, slotID) {
+			continue
+		}
+		var dr domain.Downloader
+		if database.Get(ctx, db, "downloaders", d.DownloaderID, &dr) != nil {
+			continue
+		}
+		if downloadID == 0 {
+			p := im.downloadContent(d, dr)
+			if p == "" || (filepath.Clean(p) != src && !under(p, src)) {
+				continue
+			}
+		}
+		name := ""
+		if db.QueryRowContext(ctx, "SELECT name FROM releases WHERE id = ?", *d.ReleaseID).Scan(&name) != nil || name == "" {
+			return "", false
+		}
+		one := false
+		if root, ok := domain.MapPath(d.SavePath, dr.PathMap); ok {
+			cands, _ := candidates(root, d.FilesSeen)
+			one = videoFiles(cands) == 1
+		}
+		return name, one
+	}
+	return "", false
 }

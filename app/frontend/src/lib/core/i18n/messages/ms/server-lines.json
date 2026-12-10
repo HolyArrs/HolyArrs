@@ -2549,5 +2549,11 @@
 	"server.metadata.simkl-is-not-answering-right-now": "Simkl tidak menjawab sekarang; cuba lagi sebentar nanti",
 	"server.library.renamed-the-folder-to": "Folder {old} dinamakan semula kepada {torel}",
 	"server.sources.group-is-a-followed-group-id": "group ialah id kumpulan yang diikuti",
-	"server.sources.type-a-release-group-name": "taip nama kumpulan keluaran"
+	"server.sources.type-a-release-group-name": "taip nama kumpulan keluaran",
+	"server.discover.ids-needs-1-to-50-tmdb": "ids memerlukan 1 hingga 50 id koleksi TMDB, dipisahkan dengan koma",
+	"server.importer.could-not-put-the-old-copy": "Salinan lama tidak dapat diletakkan semula: {error}; ia menunggu dalam Baru dipadam",
+	"server.importer.library-folder-cannot-be-reached-the": "Folder pustaka {label} tidak dapat dicapai ({reason}); import menunggu sehingga ia kembali",
+	"server.importer.moved-to-the-holding-folder": "{from} dialihkan ke folder penahan",
+	"server.importer.the-folder-is-empty": "folder kosong",
+	"server.importer.the-folder-is-not-there": "folder tiada"
 }

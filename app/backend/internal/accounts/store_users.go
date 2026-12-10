@@ -270,3 +270,9 @@ func setMemberPerms(ctx context.Context, q conn, id int64, perms, now, by string
 	_, err := q.ExecContext(ctx, "UPDATE users SET perms = ?, updated_at = ?, updated_by = ? WHERE id = ? AND role = 'member' AND max_rating = '' AND removed_at = ''", perms, now, by, id)
 	return err
 }
+
+// setUserHidden saves the Library parts person id never sees.
+func setUserHidden(ctx context.Context, q conn, hidden string, id int64) error {
+	_, err := q.ExecContext(ctx, "UPDATE users SET hidden_parts = ? WHERE id = ?", hidden, id)
+	return err
+}
