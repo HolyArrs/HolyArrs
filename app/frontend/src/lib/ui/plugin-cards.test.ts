@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bridgeCall, cardLink, playerCall } from './plugin-cards.ts';
+import { bridgeCall, cardLink, playerCall, themedPage } from './plugin-cards.ts';
 
 describe('plugin cards', () => {
 	it.each([
@@ -60,5 +60,12 @@ describe('plugin page player messages', () => {
 		['no id', msg({ player: 'pause' }), null]
 	])('%s', (_, e, want) => {
 		expect(playerCall(e, frame)).toEqual(want);
+	});
+});
+
+describe('themedPage', () => {
+	it('adds the theme picked in HolyArrs to the page address', () => {
+		expect(themedPage('/api/v1/plugin-page-files/tok/index.html', 'dark')).toBe('/api/v1/plugin-page-files/tok/index.html?theme=dark');
+		expect(themedPage('/api/v1/plugin-page-files/tok/index.html?v=2', 'light')).toBe('/api/v1/plugin-page-files/tok/index.html?v=2&theme=light');
 	});
 });

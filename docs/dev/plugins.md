@@ -244,6 +244,23 @@ A watch history pass that comes back empty, or with under half the rows the last
 
 A plugin with the `pages.add` scope can add its own pages; each opens in a sandboxed frame. The frame fills the whole area under the top bar, edge to edge, and on phones it runs down to the tab bar. HolyArrs adds no padding around it, so give your page its own padding, and let the page itself scroll when its content is taller than the window.
 
+Your page is told the theme the person picked in HolyArrs, `light` or `dark`. Use it rather than `prefers-color-scheme`: inside the sandboxed frame that always follows the device, so it is wrong for anyone who picked a theme in HolyArrs that differs from their device's.
+
+- The page's address ends in `?theme=light` or `?theme=dark`, so you can draw in the right theme from the first paint.
+- The page gets a `{"theme": "dark"}` message when it has loaded and each time the person switches theme. The page is not reloaded.
+
+```html
+<script>
+  function setTheme(t) { document.documentElement.dataset.theme = t; document.documentElement.style.colorScheme = t; }
+  setTheme(new URLSearchParams(location.search).get('theme') === 'dark' ? 'dark' : 'light');
+  addEventListener('message', (e) => {
+    if (e.source === parent && (e.data?.theme === 'light' || e.data?.theme === 'dark')) setTheme(e.data.theme);
+  });
+</script>
+```
+
+Then style both with `:root[data-theme='dark'] { ... }`.
+
 ## The sandbox
 
 Plugins run only when HolyArrs runs on Linux, which includes the Docker image. Each running plugin gets:

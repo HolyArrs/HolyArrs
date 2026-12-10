@@ -114,3 +114,10 @@ export function playerCall(e: { source: unknown; origin: string; data: unknown }
 	}
 	return { id: d.id, op };
 }
+
+// A plugin page's address with the theme picked in HolyArrs. A sandboxed page's prefers-color-scheme always
+// follows the device, and browsers don't pass the frame's color-scheme in, so the page is told the theme instead:
+// here for its first paint, and by a { theme } message when it changes.
+export function themedPage(url: string, theme: 'light' | 'dark'): string {
+	return `${url}${url.includes('?') ? '&' : '?'}theme=${theme}`;
+}
