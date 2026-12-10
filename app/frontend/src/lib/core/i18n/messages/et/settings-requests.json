@@ -35,7 +35,7 @@
 	"settings.requests.plexFriends": "Kaasa Plexi sõbrad",
 	"settings.requests.plexFriendsHint": "Sõbrad, kelle importisid Plexist. Nende vaatamisnimekirju loetakse sinu Plexi lingi kaudu ja iga sõbra Piirangud kehtivad.",
 	"settings.requests.plexFriendsNoLink": "Seo kõigepealt Plex jaotises Seaded › Sisselogimine.",
-	"settings.requests.plexFriendsNone": "Plexist pole veel kedagi imporditud.",
+	"settings.requests.plexFriendsNone": "Plexist pole veel kedagi imporditud",
 	"settings.requests.plexFriendsRead": "Vaatamisnimekiri kontrollitud {when}",
 	"settings.requests.plexFriendsNotYet": "Vaatamisnimekirja pole veel kontrollitud",
 	"settings.requests.plexFriendsAsked": "Taotlused: {n}",

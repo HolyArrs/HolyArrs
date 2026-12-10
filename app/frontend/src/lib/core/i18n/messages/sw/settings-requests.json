@@ -37,7 +37,7 @@
 	"settings.requests.plexFriends": "Jumuisha marafiki wa Plex",
 	"settings.requests.plexFriendsHint": "Marafiki uliowaingiza kutoka Plex. Orodha zao za kutazama husomwa kupitia kiungo chako cha Plex, na Vikomo vya kila rafiki hutumika.",
 	"settings.requests.plexFriendsNoLink": "Unganisha Plex katika Mipangilio › Kuingia kwanza.",
-	"settings.requests.plexFriendsNone": "Bado hakuna aliyeingizwa kutoka Plex.",
+	"settings.requests.plexFriendsNone": "Bado hakuna aliyeingizwa kutoka Plex",
 	"settings.requests.plexFriendsRead": "Orodha ya kutazama imekaguliwa {when}",
 	"settings.requests.plexFriendsNotYet": "Orodha ya kutazama bado haijakaguliwa",
 	"settings.requests.plexFriendsAsked": "Maombi: {n}",

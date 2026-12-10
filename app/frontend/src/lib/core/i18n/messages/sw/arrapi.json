@@ -57,6 +57,7 @@
 	"arrapi.keys.revoke": "Batilisha",
 	"arrapi.ai.title": "Unganisha programu ya AI",
 	"arrapi.ai.startAgain": "Anza tena kutoka programu yako ya AI.",
+	"arrapi.ai.linkGone": "Kiungo hiki kimeisha muda au hakijakamilika.",
 	"arrapi.ai.loading": "Inapakia…",
 	"arrapi.ai.connected": "{name} imeunganishwa",
 	"arrapi.ai.connectedBody": "Rudi kwa {name}; unaweza kufunga kichupo hiki. Ili kuitenganisha baadaye, batilisha ufunguo wake chini ya Mipangilio, Programu za AI.",

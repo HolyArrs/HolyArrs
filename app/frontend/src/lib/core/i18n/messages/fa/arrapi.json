@@ -57,6 +57,7 @@
 	"arrapi.keys.revoke": "باطل کردن",
 	"arrapi.ai.title": "اتصال یک برنامه هوش مصنوعی",
 	"arrapi.ai.startAgain": "دوباره از برنامه هوش مصنوعی‌ات شروع کن.",
+	"arrapi.ai.linkGone": "این پیوند منقضی شده یا ناقص است.",
 	"arrapi.ai.loading": "در حال بارگیری…",
 	"arrapi.ai.connected": "{name} متصل است",
 	"arrapi.ai.connectedBody": "به {name} برگرد؛ می‌توانی این تب را ببندی. برای قطع اتصال بعداً، کلیدش را در تنظیمات، برنامه‌های هوش مصنوعی باطل کن.",

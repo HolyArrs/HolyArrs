@@ -35,7 +35,7 @@
 	"settings.requests.plexFriends": "Включи приятелите от Plex",
 	"settings.requests.plexFriendsHint": "Приятели, внесени от Plex. Списъците им за гледане се четат през вашата връзка с Plex и важат Лимитите на всеки приятел.",
 	"settings.requests.plexFriendsNoLink": "Първо свържете Plex в Настройки › Вход.",
-	"settings.requests.plexFriendsNone": "Още никой не е внесен от Plex.",
+	"settings.requests.plexFriendsNone": "Още никой не е внесен от Plex",
 	"settings.requests.plexFriendsRead": "Списъкът за гледане е проверен {when}",
 	"settings.requests.plexFriendsNotYet": "Списъкът за гледане още не е проверен",
 	"settings.requests.plexFriendsAsked": "Заявки: {n}",

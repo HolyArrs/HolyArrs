@@ -7,7 +7,8 @@
 	// phases: the stops this person gets (see phasesFor); the rest are left out, not shown as skipped.
 	// onpick: go to a done stop (only setup steps; Language, Welcome and Account come before sign-in).
 	// reach: the furthest stop this person got to; stops up to it can be clicked (back, or forward again).
-	let { current, phases = PHASES, onpick, reach }: { current: Phase; phases?: Phase[]; onpick?: (p: Phase) => void; reach?: Phase } = $props();
+	// skipped: stops passed but left unset; they show an empty circle, not a tick.
+	let { current, phases = PHASES, onpick, reach, skipped = [] }: { current: Phase; phases?: Phase[]; onpick?: (p: Phase) => void; reach?: Phase; skipped?: Phase[] } = $props();
 	const far = $derived(Math.max(phases.indexOf(current), reach ? phases.indexOf(reach) : -1));
 	const pickable = (p: Phase) => !!onpick && (STEPS as string[]).includes(p);
 	const labels = $derived<Record<Phase, string>>({
@@ -29,10 +30,11 @@
 <nav class="stepbar" aria-label={t('welcome.bar.steps')} data-testid="setup-bar" data-phase={current}>
 	<ol>
 		{#each phases as p, i (p)}
-			<li class:done={i < at} class:now={i === at} class:been={i > at && i <= far} aria-current={i === at ? 'step' : undefined}>
+			{@const ticked = i < at && !skipped.includes(p)}
+			<li class:done={ticked} class:skip={i < at && !ticked} class:now={i === at} class:been={i > at && i <= far} aria-current={i === at ? 'step' : undefined}>
 				{#if i !== at && i <= far && pickable(p)}<button type="button" class="hit" onclick={() => onpick?.(p)} aria-label={t('welcome.bar.goTo', { step: labels[p] })} data-testid="setup-bar-{p}"></button>{/if}
-				<span class="mark" aria-hidden="true">{#if i < at}<Icon name="check" size={12} stroke={3} />{:else}{i + 1}{/if}</span>
-				<span class="label">{labels[p]}</span>{#if i < at}<span class="sr-only">{t('welcome.bar.doneStep')}</span>{/if}
+				<span class="mark" aria-hidden="true">{#if ticked}<Icon name="check" size={12} stroke={3} />{:else if i > at}{i + 1}{/if}</span>
+				<span class="label">{labels[p]}</span>{#if ticked}<span class="sr-only">{t('welcome.bar.doneStep')}</span>{/if}
 			</li>
 		{/each}
 	</ol>
@@ -105,6 +107,9 @@
 		li + li { margin-inline-start: 4px; }
 		li + li::before { display: none; }
 		li.done, li.now { background: var(--accent); }
+		/* A 32px tap area around the thin segment; the look stays the same. */
+		.hit { inset: -14px 0; }
+		.hit:hover { background: none; }
 		.mark, .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 		.compact { display: block; margin: 0; color: var(--text); font: 600 13px/1.3 var(--font-ui); text-align: center; }
 	}

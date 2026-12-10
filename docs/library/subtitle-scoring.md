@@ -39,7 +39,7 @@ Sites are asked lowest priority number first.
 |---|---|
 | **On** | Asked on every search. |
 | **Paused** | You paused it. Click **Turn on** to bring it back. |
-| **Resting until** | It failed. HolyArrs tries again after that time. |
+| **Resting until** | It failed. HolyArrs tries again after that time. When the site answered, the line ends with what the site said. |
 | **Needs your account** | It will not run until you fill in your details. |
 
 **Test** runs one search for a known title. A failed test never pauses the site.
@@ -53,6 +53,10 @@ Some sites only work with your own account. Account details are stored encrypted
 **Symptom:** a site says **Resting until**.
 **Cause:** it failed. The rest time depends on why, see How long a site rests below.
 **Fix:** wait, or fix your account details and save. Saving turns the site back on.
+
+**Symptom:** OpenSubtitles.com rests because it turned HolyArrs away for now.
+**Cause:** the site refused a search or download while the sign-in still works, for example because it is limiting your API key. Your username and password are not the problem.
+**Fix:** wait. If it keeps happening, check the API key on the site's consumer page.
 
 **Symptom:** a site says **Needs your account**.
 **Fix:** open the site and fill in the details it asks for.
@@ -111,6 +115,7 @@ A better subtitle must score higher than the one it replaces.
 | Asked HolyArrs to slow down | the time the site gives, up to a day, or 1 hour |
 | Reached its download limit | until the site's reset, or midnight UTC |
 | Sent an answer HolyArrs could not read | 6 hours |
+| Turned HolyArrs away for now (OpenSubtitles.com refusing a search or download, not the sign-in) | 1 hour, doubling up to 6 hours |
 | Refused your account details, or showed an anti-bot check | 12 hours |
 
 </details>

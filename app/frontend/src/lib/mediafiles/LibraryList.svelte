@@ -36,7 +36,7 @@
 	import { keepLook, keepWords, libraryState } from './library-state.ts';
 	import KeepBell from './KeepBell.svelte';
 	import { partOff } from './parts.svelte.ts';
-	import { buildEntries, cell, cellTitle, colPx, drawRange, grow, heightAction, holdFocus, isProgressCol, lineTops, placeKeeper, posterCols, posterRowGuess, posterRowKey, posterExtra, posterFacts, requestedBy, RowHeights, rowCell, scoreText, shrink, tone, type Entry } from './library-view.ts';
+	import { buildEntries, buildEntryIndexes, cell, cellTitle, colPx, drawRange, grow, heightAction, holdFocus, isProgressCol, lineTops, placeKeeper, posterCols, posterRowGuess, posterRowKey, posterExtra, posterFacts, requestedBy, RowHeights, rowCell, scoreText, shrink, tone, type Entry } from './library-view.ts';
 	import { needsAttention, barOf, flipFrom, posterNote, posterYear } from './poster.ts';
 	import { columnSort, columnsFor, fitColumns, progressOf, sortName, sortsFor, tableMinWidth, type Column } from './table.ts';
 	import { artName, slotKind } from './title-page.ts';
@@ -100,6 +100,7 @@
 
 	const entries = $derived(buildEntries(shown, grouped, seriesOfTitle, seriesName, missing === 'only', (id) => { const m = missingOfSet(id); return !m || m.unread || m.parts.length > 0; }));
 	const rowEntries = $derived(entries.filter((e): e is Extract<Entry, { type: 'row' }> => e.type === 'row'));
+	const idx = $derived(buildEntryIndexes(entries, shown));
 	/** The movie series a title is in, as its column prints it. */
 	const seriesOf = (t: TitleView) => {
 		const id = seriesOfTitle.get(t.id);
@@ -172,7 +173,7 @@
 	});
 	// The first title on screen stays where it was when the rows change shape (columns, size, details, a live update above it).
 	const keeper = placeKeeper(() => (view === 'posters' ? gridEl : undefined), (p) => {
-		const i = shown.findIndex((t) => t.id === p.id);
+		const i = idx.shownById.get(p.id) ?? -1;
 		return i < 0 || Math.abs(i - p.at) > cols ? null : listTop + offsets[Math.floor(i / cols)] - window.scrollY;
 	});
 	$effect.pre(() => { void cardRows; untrack(keeper.note); });
@@ -222,7 +223,7 @@
 		const key = rowEntries[active].key;
 		let el = listEl?.querySelector<HTMLElement>(`[data-key="${key}"]`);
 		if (!el) {
-			const at = entries.findIndex((e) => e.key === key);
+			const at = idx.entryByKey.get(key) ?? -1;
 			window.scrollTo({ top: listTop + offsets[at] - 120, behavior: 'instant' });
 			scrollY = window.scrollY;
 			await tick();
@@ -233,7 +234,7 @@
 	}
 	function rowKey(e: KeyboardEvent, t: TitleView) {
 		if (e.target !== e.currentTarget) return;
-		const i = rowEntries.findIndex((r) => r.t.id === t.id);
+		const i = idx.rowById.get(t.id) ?? -1;
 		if (e.key === 'ArrowDown') { e.preventDefault(); void focusRow(i + 1); }
 		else if (e.key === 'ArrowUp') { e.preventDefault(); void focusRow(i - 1); }
 		else if (e.key === 'Home') { e.preventDefault(); void focusRow(0); }
@@ -262,7 +263,7 @@
 	const railOn = $derived(sort.key === 'name' && !grouped && shown.length > 12);
 	let railFocus = $state('A');
 	/** Where a title's line starts on the page (Posters: the row it sits in), or null when it is not shown (Rows and Banners start under the list's heading line): the letter rail goes there, and so does a place saved at another width. */
-	export function topOf(id: number) { const at = view === 'posters' ? Math.floor(shown.findIndex((t) => t.id === id) / cols) : entries.findIndex((e) => e.type === 'row' && e.t.id === id); const b = view === 'posters' ? null : listEl?.querySelector('.body'); return at < 0 ? null : listTop + (b && listEl ? b.getBoundingClientRect().top - listEl.getBoundingClientRect().top : 0) + offsets[at]; }
+	export function topOf(id: number) { const si = idx.shownById.get(id); const at = view === 'posters' ? (si === undefined ? -1 : Math.floor(si / cols)) : (idx.entryById.get(id) ?? -1); const b = view === 'posters' ? null : listEl?.querySelector('.body'); return at < 0 ? null : listTop + (b && listEl ? b.getBoundingClientRect().top - listEl.getBoundingClientRect().top : 0) + offsets[at]; }
 	async function jump(letter: string) {
 		let id = jumps.get(letter);
 		if (id === undefined) return;
@@ -271,7 +272,7 @@
 		const top = topOf(id);
 		if (top !== null) window.scrollTo({ top: top - 120, behavior: reducedMotion() || virtual ? 'instant' : 'smooth' });
 		scrollY = window.scrollY;
-		active = rowEntries.findIndex((r) => r.t.id === id);
+		active = idx.rowById.get(id) ?? -1;
 	}
 	$effect(() => {
 		if (!jumps.has(railFocus)) railFocus = letters.find((l) => jumps.has(l)) ?? 'A';
@@ -327,7 +328,7 @@
 			<LoadError hasData={false} message={plainReason(error).text} onretry={retryLoad} />
 		{:else if titles.length === 0 || (shown.length === 0 && !q && !filtersOn)}
 			{@const [firstAdd, ...moreAdds] = emptyAdds(kind, partOff)}
-			<EmptyState icon="library" title={tr('mediafiles.list.nothingYet')} action={firstAdd ? { label: addWords[firstAdd.kind], href: to(firstAdd.href), icon: 'search' } : undefined}>
+			<EmptyState icon="library" title={tr(kind === 'movie' ? 'mediafiles.list.noMovies' : kind === 'show' ? 'mediafiles.list.noShows' : kind === 'artist' ? 'mediafiles.list.noMusic' : 'mediafiles.list.nothingYet')} text={session.can('settings') ? tr('mediafiles.list.emptyHint') : undefined} action={firstAdd ? { label: addWords[firstAdd.kind], href: to(firstAdd.href), icon: 'search' } : undefined}>
 				{#each moreAdds as a (a.kind)}<Button href={to(a.href)}>{addWords[a.kind]}</Button>{/each}
 				{#if session.can('settings')}<Button href={to('/settings/library-folders')}>{tr('mediafiles.list.folders')}</Button>{/if}
 			</EmptyState>
@@ -406,7 +407,7 @@
 								{@const p = progressOf(t)}
 								{@const requester = requestedBy(t)}
 								{@const fold = filter.status === 'missing' && t.kind === 'show' && (t.show?.missing ?? 0) > 0}
-								{@const ri = rowEntries.findIndex((r) => r.t.id === t.id)}
+								{@const ri = idx.rowById.get(t.id) ?? -1}
 								{@const wm = titleWatched(t, watchedNow.ix)}
 								<!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
 								<div
@@ -580,7 +581,8 @@
 	.lp { position: relative; display: block; width: 32px; margin-inline-start: 10px; border-radius: 5px; overflow: hidden; box-shadow: 0 0 0 1px var(--line); }
 	.lp.round { border-radius: 50%; }
 	.lpick { display: block; margin: 0 auto; }
-	.lt { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+	/* A long title wraps and its year drops under it, instead of floating in a column of its own. */
+	.lt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; min-width: 0; }
 	.lt a { min-width: 0; color: var(--text); font: 600 14px/1.25 var(--font-ui); text-decoration: none; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
 	.lt small { flex: none; color: var(--text-muted); font: 500 12.5px/1 var(--font-ui); }
 	.ls { display: inline-flex; align-items: center; gap: 7px; min-width: 0; color: var(--text); font: var(--t-callout); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
