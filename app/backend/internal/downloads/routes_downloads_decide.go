@@ -3,6 +3,7 @@ package downloads
 import (
 	"context"
 	"database/sql"
+	"encoding/json"
 	"errors"
 	"net/http"
 	"path/filepath"
@@ -206,30 +207,8 @@ func (a *Web) decisions(ctx context.Context, slotID int64) ([]DecisionView, erro
 		return nil, err
 	}
 	a.retryTimes(ctx, out)
+	a.fillDecisionDetails(ctx, out)
 	for i := range out {
-		if out[i].Kind == "artist" {
-			_ = a.Store.Read().QueryRowContext(ctx, `SELECT p.name FROM slots s JOIN items i ON i.id = s.item_id JOIN parts p ON p.id = i.part_id
-				WHERE s.id = ?`, out[i].SlotID).Scan(&out[i].Album)
-		}
-		if out[i].Kind == "show" || out[i].Kind == "artist" {
-			if eps := episodeLines(ctx, a.Store.Read(), []int64{out[i].SlotID}); len(eps) == 1 {
-				out[i].Episode = &eps[0]
-			}
-			if out[i].DownloadID != nil {
-				var d domain.Download
-				if database.Get(ctx, a.Store.Read(), "downloads", *out[i].DownloadID, &d) == nil && len(d.SlotIDs) > 1 {
-					out[i].Pack = episodeLines(ctx, a.Store.Read(), d.SlotIDs)
-					for _, e := range out[i].Pack {
-						if e.State == string(mediafiles.SlotNeedsADecision) {
-							out[i].PackSlotIDs = append(out[i].PackSlotIDs, e.SlotID)
-						}
-					}
-				}
-			}
-		}
-		if out[i].ReleaseID != nil {
-			_ = a.Store.Read().QueryRowContext(ctx, "SELECT name FROM releases WHERE id = ?", *out[i].ReleaseID).Scan(&out[i].ReleaseName)
-		}
 		if out[i].Kind == "movie" && out[i].DownloadID != nil {
 			if f := a.importer().ReviewFile(ctx, *out[i].DownloadID); f != "" {
 				out[i].ImportFile = filepath.Base(f)
@@ -247,6 +226,105 @@ func (a *Web) decisions(ctx context.Context, slotID int64) ([]DecisionView, erro
 		}
 	}
 	return out, nil
+}
+
+func (a *Web) fillDecisionDetails(ctx context.Context, out []DecisionView) {
+	if len(out) == 0 {
+		return
+	}
+	db := a.Store.Read()
+	var artistSlotIDs, dlIDs, relIDs, epSlotIDs []int64
+	for _, dv := range out {
+		if dv.Kind == "artist" {
+			artistSlotIDs = append(artistSlotIDs, dv.SlotID)
+		}
+		if dv.Kind == "show" || dv.Kind == "artist" {
+			epSlotIDs = append(epSlotIDs, dv.SlotID)
+			if dv.DownloadID != nil {
+				dlIDs = append(dlIDs, *dv.DownloadID)
+			}
+		}
+		if dv.ReleaseID != nil {
+			relIDs = append(relIDs, *dv.ReleaseID)
+		}
+	}
+	albums := map[int64]string{}
+	if len(artistSlotIDs) > 0 {
+		raw, _ := json.Marshal(artistSlotIDs)
+		if rows, err := db.QueryContext(ctx, `SELECT s.id, p.name FROM slots s JOIN items i ON i.id = s.item_id JOIN parts p ON p.id = i.part_id
+			WHERE s.id IN (SELECT value FROM json_each(?))`, string(raw)); err == nil {
+			for rows.Next() {
+				var sid int64
+				var name string
+				if rows.Scan(&sid, &name) == nil {
+					albums[sid] = name
+				}
+			}
+			_ = rows.Close()
+		}
+	}
+	dls := map[int64]domain.Download{}
+	if len(dlIDs) > 0 {
+		raw, _ := json.Marshal(dlIDs)
+		if list, err := database.Select[domain.Download](ctx, db, "downloads", "id IN (SELECT value FROM json_each(?))", string(raw)); err == nil {
+			for _, d := range list {
+				dls[d.ID] = d
+				if len(d.SlotIDs) > 1 {
+					epSlotIDs = append(epSlotIDs, d.SlotIDs...)
+				}
+			}
+		}
+	}
+	eps := episodeLinesMap(ctx, db, epSlotIDs)
+	relNames := map[int64]string{}
+	if len(relIDs) > 0 {
+		raw, _ := json.Marshal(relIDs)
+		if rows, err := db.QueryContext(ctx, "SELECT id, name FROM releases WHERE id IN (SELECT value FROM json_each(?))", string(raw)); err == nil {
+			for rows.Next() {
+				var rid int64
+				var name string
+				if rows.Scan(&rid, &name) == nil {
+					relNames[rid] = name
+				}
+			}
+			_ = rows.Close()
+		}
+	}
+	for i := range out {
+		if out[i].Kind == "artist" {
+			out[i].Album = albums[out[i].SlotID]
+		}
+		if out[i].Kind == "show" || out[i].Kind == "artist" {
+			if e, ok := eps[out[i].SlotID]; ok {
+				out[i].Episode = &e
+			}
+			if out[i].DownloadID != nil {
+				if d, ok := dls[*out[i].DownloadID]; ok && len(d.SlotIDs) > 1 {
+					pack := make([]EpisodeLine, 0, len(d.SlotIDs))
+					seen := map[int64]bool{}
+					for _, sid := range d.SlotIDs {
+						if seen[sid] {
+							continue
+						}
+						seen[sid] = true
+						if e, ok := eps[sid]; ok {
+							pack = append(pack, e)
+						}
+					}
+					SortLines(pack)
+					out[i].Pack = pack
+					for _, e := range pack {
+						if e.State == string(mediafiles.SlotNeedsADecision) {
+							out[i].PackSlotIDs = append(out[i].PackSlotIDs, e.SlotID)
+						}
+					}
+				}
+			}
+		}
+		if out[i].ReleaseID != nil {
+			out[i].ReleaseName = relNames[*out[i].ReleaseID]
+		}
+	}
 }
 
 func (a *Web) needsDecision(w http.ResponseWriter, r *http.Request) {
