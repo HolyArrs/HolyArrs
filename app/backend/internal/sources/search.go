@@ -401,6 +401,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 	var rels []mediafiles.ReleaseFacts
 	var vs []mediafiles.Verdict
 	c.listing, shows.listing = show, show
+	c.searched = true
 	judge := func(all []found) error {
 		var err error
 		if isShow {

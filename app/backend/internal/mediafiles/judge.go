@@ -236,6 +236,16 @@ func MatchTitle(p releasename.Result, lib []TitleRef) Match {
 	if p.IsShow() {
 		cands = withTaggedShows(p, name, lib, cands)
 	}
+	if len(cands) == 0 && !p.IsShow() {
+		r, bracketed := readAgain(p.Original)
+		native := strings.IndexFunc(p.Original, func(c rune) bool { return c > unicode.MaxLatin1 && unicode.IsLetter(c) }) >= 0
+		for i := range lib {
+			t := &lib[i]
+			if t.Kind != "show" && t.Kind != "artist" && (bracketed && r.names(t) || native && nativeThenSubtitle(t, p.Original)) {
+				cands = append(cands, t)
+			}
+		}
+	}
 	if len(cands) == 0 {
 		return Match{Conf: releasename.Unknown, Detail: fmt.Sprintf("no Title in the library is called %q", p.Title.Value)}
 	}
