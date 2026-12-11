@@ -115,12 +115,16 @@ func (a *handlers) listTitles(w http.ResponseWriter, r *http.Request) {
 	manage := !signed || who.Has(webserver.PermManageLibrary)
 	ctx, err := discover.WithTitleFacts(discover.WithLookupMemo(r.Context()), a.s.Store.Read(), selection)
 	if err == nil {
-		ctx, err = a.tv().WithTitleBatch(ctx, selection)
+		if wantGrid {
+			ctx, err = a.tv().WithTitleBatchGrid(ctx, selection)
+		} else {
+			ctx, err = a.tv().WithTitleBatch(ctx, selection)
+		}
 	}
 	if err == nil {
 		ctx, err = discover.WithShowBatch(ctx, a.s.Store.Read(), ts)
 	}
-	if err == nil && wantGrid {
+	if err == nil && wantGrid && (kind == "" || kind == "show") {
 		err = discover.WithShowResolutions(ctx, a.s.Store.Read(), selection)
 	}
 	if err != nil {

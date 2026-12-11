@@ -3,6 +3,7 @@ package discover
 import (
 	"context"
 	"database/sql"
+	"encoding/json"
 	"strings"
 	"time"
 
@@ -70,13 +71,33 @@ func WithTitleFacts(ctx context.Context, db database.Lister, selection mediafile
 	if err := rows.Err(); err != nil {
 		return ctx, err
 	}
-	vs, err := database.Select[mediafiles.Version](ctx, db, "versions", "1 = 1"+selection.And("title_id")+" ORDER BY title_id, is_main DESC, id", selection.Args()...)
+	vRows, err := db.QueryContext(ctx, `SELECT id, title_id, label, is_main, pick_rules_id, library_folder_id, folder_name, keep_up_to_date, edition, COALESCE(audio_languages, ''), new_episodes
+		FROM versions WHERE 1 = 1`+selection.And("title_id")+` ORDER BY title_id, is_main DESC, id`, selection.Args()...)
 	if err != nil {
 		return ctx, err
 	}
-	for _, v := range vs {
+	for vRows.Next() {
+		var v mediafiles.Version
+		var langs string
+		var newEp sql.NullString
+		if err := vRows.Scan(&v.ID, &v.TitleID, &v.Label, &v.IsMain, &v.PickRulesID, &v.LibraryFolderID, &v.FolderName, &v.KeepUpToDate, &v.Edition, &langs, &newEp); err != nil {
+			vRows.Close()
+			return ctx, err
+		}
+		if langs != "" && langs != "[]" {
+			_ = json.Unmarshal([]byte(langs), &v.AudioLanguages)
+		}
+		if newEp.Valid {
+			s := newEp.String
+			v.NewEpisodes = &s
+		}
 		f.versions[v.TitleID] = append(f.versions[v.TitleID], v)
 	}
+	if err := vRows.Err(); err != nil {
+		vRows.Close()
+		return ctx, err
+	}
+	vRows.Close()
 	if f.copies, err = mediafiles.TitleCopies(ctx, db, selection); err != nil {
 		return ctx, err
 	}
