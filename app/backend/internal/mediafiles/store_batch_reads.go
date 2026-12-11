@@ -66,3 +66,61 @@ func MainFilesOf(ctx context.Context, q database.Lister, titleIDs []int64) ([]Ve
 		"state = 'present' AND role = 'main' AND version_id IN (SELECT id FROM versions WHERE title_id IN (SELECT value FROM json_each(?))) ORDER BY id", string(raw))
 	return vs, lfs, files, err
 }
+
+// SlotItemsOf reads the Item behind each given Slot id in two queries instead
+// of two per slot. Missing slots are omitted from the returned map.
+func SlotItemsOf(ctx context.Context, q database.Lister, slotIDs []int64) (map[int64]Item, error) {
+	out := map[int64]Item{}
+	if len(slotIDs) == 0 {
+		return out, nil
+	}
+	rawSlots, err := json.Marshal(slotIDs)
+	if err != nil {
+		return nil, err
+	}
+	rows, err := q.QueryContext(ctx, "SELECT id, item_id FROM slots WHERE id IN (SELECT value FROM json_each(?))", string(rawSlots))
+	if err != nil {
+		return nil, err
+	}
+	slotToItem := make(map[int64]int64, len(slotIDs))
+	seenItem := map[int64]bool{}
+	var itemIDs []int64
+	for rows.Next() {
+		var sid, iid int64
+		if err := rows.Scan(&sid, &iid); err != nil {
+			rows.Close()
+			return nil, err
+		}
+		slotToItem[sid] = iid
+		if !seenItem[iid] {
+			seenItem[iid] = true
+			itemIDs = append(itemIDs, iid)
+		}
+	}
+	if err := rows.Err(); err != nil {
+		rows.Close()
+		return nil, err
+	}
+	rows.Close()
+	if len(itemIDs) == 0 {
+		return out, nil
+	}
+	rawItems, err := json.Marshal(itemIDs)
+	if err != nil {
+		return nil, err
+	}
+	items, err := database.Select[Item](ctx, q, "items", "id IN (SELECT value FROM json_each(?))", string(rawItems))
+	if err != nil {
+		return nil, err
+	}
+	byID := make(map[int64]Item, len(items))
+	for _, it := range items {
+		byID[it.ID] = it
+	}
+	for sid, iid := range slotToItem {
+		if it, ok := byID[iid]; ok {
+			out[sid] = it
+		}
+	}
+	return out, nil
+}

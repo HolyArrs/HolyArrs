@@ -85,10 +85,22 @@ type SubtitleMove struct {
 // the same name, listed .idx first; a .sub with no .idx goes alone only
 // when it is clearly text, else it is left where it is.
 func besideSubtitles(root, rel string) [][]string {
+	return besideSubtitlesWith(root, rel, nil)
+}
+
+func besideSubtitlesWith(root, rel string, readDir func(string) ([]os.DirEntry, bool)) [][]string {
 	dir := filepath.Join(root, filepath.FromSlash(path.Dir(rel)))
-	ents, err := os.ReadDir(dir)
-	if err != nil {
-		return nil
+	var ents []os.DirEntry
+	if readDir != nil {
+		var ok bool
+		if ents, ok = readDir(dir); !ok {
+			return nil
+		}
+	} else {
+		var err error
+		if ents, err = os.ReadDir(dir); err != nil {
+			return nil
+		}
 	}
 	base := strings.TrimSuffix(path.Base(rel), path.Ext(rel))
 	idx := map[string]string{} // lower-case stem of each .idx: its name
@@ -150,11 +162,11 @@ func textSub(p string) bool {
 // planSubtitles works out where each subtitle beside a renamed video goes:
 // the video's new name, then the same language and tags. The files of a
 // pair are skipped together when either cannot move.
-func planSubtitles(root, from, to string, taken map[string]bool) []SubtitleMove {
+func planSubtitles(root, from, to string, taken map[string]bool, readDir func(string) ([]os.DirEntry, bool)) []SubtitleMove {
 	oldBase := strings.TrimSuffix(path.Base(from), path.Ext(from))
 	newBase := strings.TrimSuffix(path.Base(to), path.Ext(to))
 	var out []SubtitleMove
-	for _, group := range besideSubtitles(root, from) {
+	for _, group := range besideSubtitlesWith(root, from, readDir) {
 		ms := make([]SubtitleMove, len(group))
 		skip := ""
 		for i, sub := range group {
@@ -244,16 +256,23 @@ func fileFacts(t mediafiles.Title, f mediafiles.File) mediafiles.NameFacts {
 }
 
 // fileEpisodes lists the episodes a File holds, in episode order.
-func fileEpisodes(ctx context.Context, db Reader, f mediafiles.File) ([]importer.Episode, error) {
+func fileEpisodes(ctx context.Context, db Reader, f mediafiles.File, slotItems map[int64]mediafiles.Item) ([]importer.Episode, error) {
 	var out []importer.Episode
 	for _, sid := range f.SlotIDs {
 		var it mediafiles.Item
-		var itemID int64
-		if err := db.QueryRowContext(ctx, "SELECT item_id FROM slots WHERE id = ?", sid).Scan(&itemID); err != nil {
-			continue
-		}
-		if err := database.Get(ctx, db, "items", itemID, &it); err != nil {
-			return nil, err
+		if slotItems != nil {
+			var ok bool
+			if it, ok = slotItems[sid]; !ok {
+				continue
+			}
+		} else {
+			var itemID int64
+			if err := db.QueryRowContext(ctx, "SELECT item_id FROM slots WHERE id = ?", sid).Scan(&itemID); err != nil {
+				continue
+			}
+			if err := database.Get(ctx, db, "items", itemID, &it); err != nil {
+				return nil, err
+			}
 		}
 		e := importer.Episode{Ref: mediafiles.EpisodeRef{ItemID: it.ID}, SlotID: sid}
 		if it.Numbers.Season != nil {
@@ -325,17 +344,24 @@ type albumFacts struct {
 // trackFacts are the naming facts of a track File in the Library: its
 // track (the first Slot's), album (and its id) and artist. ok is false for
 // a File that holds no track.
-func trackFacts(ctx context.Context, db Reader, t mediafiles.Title, f mediafiles.File, cache map[int64]albumFacts) (mediafiles.TrackFacts, int64, bool, error) {
+func trackFacts(ctx context.Context, db Reader, t mediafiles.Title, f mediafiles.File, cache map[int64]albumFacts, slotItems map[int64]mediafiles.Item) (mediafiles.TrackFacts, int64, bool, error) {
 	if len(f.SlotIDs) == 0 {
 		return mediafiles.TrackFacts{}, 0, false, nil
 	}
 	var it mediafiles.Item
-	var itemID int64
-	if err := db.QueryRowContext(ctx, "SELECT item_id FROM slots WHERE id = ?", f.SlotIDs[0]).Scan(&itemID); err != nil {
-		return mediafiles.TrackFacts{}, 0, false, nil
-	}
-	if err := database.Get(ctx, db, "items", itemID, &it); err != nil {
-		return mediafiles.TrackFacts{}, 0, false, err
+	if slotItems != nil {
+		var ok bool
+		if it, ok = slotItems[f.SlotIDs[0]]; !ok {
+			return mediafiles.TrackFacts{}, 0, false, nil
+		}
+	} else {
+		var itemID int64
+		if err := db.QueryRowContext(ctx, "SELECT item_id FROM slots WHERE id = ?", f.SlotIDs[0]).Scan(&itemID); err != nil {
+			return mediafiles.TrackFacts{}, 0, false, nil
+		}
+		if err := database.Get(ctx, db, "items", itemID, &it); err != nil {
+			return mediafiles.TrackFacts{}, 0, false, err
+		}
 	}
 	if it.Kind != "track" || it.PartID == nil {
 		return mediafiles.TrackFacts{}, 0, false, nil
@@ -517,7 +543,7 @@ func planTitle(ctx context.Context, db Reader, ns mediafiles.NamingSettings, t m
 			if t.Kind == "show" {
 				// An episode file: show folder, season folder, episode name,
 				// the same function the import uses.
-				eps, err := fileEpisodes(ctx, db, f)
+				eps, err := fileEpisodes(ctx, db, f, rows.slotItems)
 				if err != nil {
 					return nil, err
 				}
@@ -546,7 +572,7 @@ func planTitle(ctx context.Context, db Reader, ns mediafiles.NamingSettings, t m
 			if t.Kind == "artist" {
 				// A track file: artist folder, album folder, disc folder,
 				// track name, the same function the album import uses.
-				tf, partID, ok, err := trackFacts(ctx, db, t, f, albums)
+				tf, partID, ok, err := trackFacts(ctx, db, t, f, albums, rows.slotItems)
 				if err != nil {
 					return nil, err
 				}
@@ -571,15 +597,15 @@ func planTitle(ctx context.Context, db Reader, ns mediafiles.NamingSettings, t m
 				st.Skip = "another file in this rename gets the same name"
 			case importer.PathTooLong(toAbs) != "":
 				st.Skip = importer.PathTooLong(toAbs)
-			case !importer.InsideReal(lf.Path, filepath.Dir(fromAbs)) || !importer.InsideReal(lf.Path, filepath.Dir(toAbs)):
+			case !rows.insideReal(lf.Path, filepath.Dir(fromAbs)) || !rows.insideReal(lf.Path, filepath.Dir(toAbs)):
 				st.Skip = "a link leads the file or its new name outside the Library folder"
 			default:
-				if _, err := os.Stat(lf.Path); err != nil {
+				if !rows.statRootOK(lf.Path) {
 					st.Skip = "the Library folder cannot be reached"
-				} else if _, err := os.Stat(fromAbs); err != nil {
+				} else if self, err := os.Stat(fromAbs); err != nil {
 					st.Skip = "the file is not on disk"
 				} else if other, err := os.Stat(toAbs); err == nil {
-					if self, _ := os.Stat(fromAbs); !os.SameFile(self, other) {
+					if !os.SameFile(self, other) {
 						st.Skip = "a file named " + path.Base(to) + " is already there"
 					}
 				}
@@ -588,7 +614,7 @@ func planTitle(ctx context.Context, db Reader, ns mediafiles.NamingSettings, t m
 				st.To = to
 				taken[strings.ToLower(to)] = true
 				if t.Kind != "artist" { // music has no subtitles
-					st.Subtitles = planSubtitles(lf.Path, f.RelativePath, to, taken)
+					st.Subtitles = planSubtitles(lf.Path, f.RelativePath, to, taken, rows.readDir)
 				}
 			}
 			out = append(out, st)
