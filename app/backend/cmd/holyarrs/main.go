@@ -340,9 +340,9 @@ func serve(ctx context.Context, c config, o runOpts) error {
 		dm.ClearFinished(ctx, downloadID)
 		dm.MoveAfterImport(ctx, downloadID)
 	}
-	// An upgrade replaced a Library file: the torrent that gave it may move
-	// to its category for replaced torrents.
-	im.OnReplaced = dm.MoveReplaced
+	// An upgrade replaced Library files: the torrents that gave them (including
+	// cross-seeds and adopted files) may move to their category for replaced torrents.
+	im.OnReplacedFiles = wireReplaced(dm)
 	// Another app took a download's files before its import: a Library
 	// rescan links the copy that app placed in the Title's folder (one found
 	// movie video, or episode files by their numbers).

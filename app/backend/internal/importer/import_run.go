@@ -546,12 +546,17 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 			Summary: "Replaced " + up.oldName + " with a better copy", Data: map[string]any{"old_file_id": up.old.ID, "new_file_id": fileID, "moved_to": replacedTo, "from": oldRel},
 			GroupKey: "slot:" + strconv.FormatInt(slotID, 10)}
 		im.upgradeFacts(ctx, e.Data, up.old.ID, fileID)
+		oldInfo := statHeldOrRel(lf.Path, replacedTo, oldRel)
+		oldSize := up.old.Size
+		if oldInfo != nil {
+			oldSize = oldInfo.Size()
+		}
 		dropReplaced(ctx, im.Store, up.old.ID, e.Data, by)
 		if im.Store.AddEvent(ctx, e) == nil {
 			im.publish("event", e)
 		}
-		if !dryRun && im.OnReplaced != nil {
-			im.OnReplaced(ctx, lf.Path, oldRel)
+		if !dryRun {
+			im.notifyReplaced(ctx, []ReplacedFile{{Root: lf.Path, Rel: oldRel, TitleID: titleID, Size: oldSize, Info: oldInfo}})
 		}
 	}
 	im.publish("import", imp)
