@@ -712,7 +712,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			}
 		}
 		if len(downFor) > 0 && d.ReleaseID != nil {
-			if err := turnDownForTx(tx, *d.ReleaseID, downFor, by); err != nil {
+			if err := turnDownForTx(tx, *d.ReleaseID, downFor, downReason(slots, downFor, music), by); err != nil {
 				return err
 			}
 		}

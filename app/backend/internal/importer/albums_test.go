@@ -630,8 +630,11 @@ func (w albumWorld) wholeAlbumRefused(t *testing.T, want string) {
 			t.Fatalf("track %d: %s, want rejected (%+v)", i+1, st, imp.Plan)
 		}
 	}
-	var state string
-	_ = w.s.Read().QueryRow("SELECT state FROM releases WHERE id = ?", w.relID).Scan(&state)
+	var state, reason string
+	_ = w.s.Read().QueryRow("SELECT state, COALESCE(json_extract(verdict, '$.turned_down_reason'), '') FROM releases WHERE id = ?", w.relID).Scan(&state, &reason)
+	if !strings.Contains(reason, want) {
+		t.Fatalf("release turned down saying %q, want one holding %q", reason, want)
+	}
 	var n int
 	_ = w.s.Read().QueryRow("SELECT count(*) FROM imports WHERE download_id = ? AND state = 'rejected' AND instr(CAST(plan AS TEXT), ?) > 0", w.dlID, want).Scan(&n)
 	if state != "turned_down" || n == 0 {
