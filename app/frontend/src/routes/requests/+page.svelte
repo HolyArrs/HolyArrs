@@ -15,7 +15,7 @@
 	import Menu from '#lib/ui/Menu.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import LoadError from '#lib/ui/LoadError.svelte';
-	import { SearchOutcomeLine, approverCounts as approverCountsOf, totalCounts, statesToFill, approverSort, approverTab as approverTabOf, askTab, askTabs, firstTab, limitLines, limitKinds, tabCounts, type ApproverTab, type AskTab, markRead, listReports, liveFacts, stepFacts, askHref, type BoardCtx, type DecideOptions, type Member, artistPhoto, askDetails, askInfo, seasonEpisodes, wantDetails, askedByOne, askers, RequestsBoard } from '#lib/requests/index.ts';
+	import { SearchOutcomeLine, approverCounts as approverCountsOf, totalCounts, statesToFill, approverSort, approverTab as approverTabOf, askTab, askTabs, firstTab, limitSummary, limitKinds, tabCounts, type ApproverTab, type AskTab, markRead, listReports, liveFacts, stepFacts, askHref, type BoardCtx, type DecideOptions, type Member, artistPhoto, askDetails, askInfo, seasonEpisodes, wantDetails, askedByOne, askers, RequestsBoard } from '#lib/requests/index.ts';
 	import { loadProfile, kidLabel, watchlistLine } from '#lib/accounts/index.ts';
 	import { partsNow } from '#lib/mediafiles/index.ts';
 	import type { AskLimit } from '#lib/requests/index.ts';
@@ -453,9 +453,9 @@
 		</div>
 {/if}
 
-{#if limitLines(limit, onKinds).length}
+{#if limitSummary(limit, onKinds).length}
 	<ul class="limit" data-testid="ask-limit">
-		{#each limitLines(limit, onKinds) as l (l.kind)}<li>{l.text}</li>{/each}
+		{#each limitSummary(limit, onKinds) as l (l)}<li>{l}</li>{/each}
 	</ul>
 {/if}
 
@@ -592,10 +592,7 @@
 					<EmptyState
 						icon="wish"
 						title={t('requests.page.emptyTitle')}
-						text={session.can('ask')
-							? t('requests.page.emptyAsk')
-							: t('requests.page.emptyNoAsk')}
-						action={{ label: t('requests.page.search'), href: to('/search') }}
+						text={t('requests.page.emptyOwner')}
 					/>
 				{:else}
 					<!-- Approvers: Cards (every width). -->

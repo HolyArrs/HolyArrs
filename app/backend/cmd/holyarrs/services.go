@@ -257,6 +257,9 @@ func (s *services) fill() {
 			s.Search.HasDownloader = s.Downloads.HasDownloader
 			s.Search.SendOutside = sendOutside(s.Downloads)
 		}
+		if s.Metadata != nil {
+			s.Search.SearchMovies = s.Metadata.Search
+		}
 	}
 }
 

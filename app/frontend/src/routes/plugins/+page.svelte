@@ -300,7 +300,6 @@
 		<button type="button" class="open" aria-label={t('plugins.openDetails', { name })} onclick={() => show(p)}></button>
 		<span class="lg">{@render logo(p, cv === 9 ? 64 : 36)}</span>
 		<h2 class="pname" dir="auto" use:tagRoom>{name}<span class="tin">{@render tags(p)}</span></h2>
-		<span class="cat">{categoryLabel(categoryOf(p))}</span>
 		<p class="one small" dir="auto"><span class="tdown" aria-hidden="true">{@render tags(p, true)}</span><span class="otext">{pluginAbout(p)}</span></p>
 		<span class="by xs"><Avatar name={dev || p.author || 'HolyArrs'} src={devPicture(dev || p.author || 'HolyArrs')} bare={isProject(dev || p.author || 'HolyArrs')} size={16} /><span class="bn" dir="auto">{p.author || 'HolyArrs'}</span></span>
 		{#if hasUpdate(p) && p.installed}<span class="udot" role="img" aria-label={t('plugins.stateUpdate')} title={t('plugins.stateUpdate')} data-testid="plugin-update-dot"></span>{/if}
@@ -348,7 +347,8 @@
 {/snippet}
 
 {#snippet tags(p: Plugin, down = false)}
-	{#if isNew(p)}<span class="tag new" data-testid={down ? 'plugin-new-down' : 'plugin-new'}>{t('plugins.tagNew')}</span>{/if}
+	<!-- One highlight at most: Trending wins over New. -->
+	{#if isNew(p) && !trending.has(p.id)}<span class="tag new" data-testid={down ? 'plugin-new-down' : 'plugin-new'}>{t('plugins.tagNew')}</span>{/if}
 	{#if trending.has(p.id)}<span class="tag hot" data-testid={down ? 'plugin-trending-down' : 'plugin-trending'}>{t('plugins.tagTrending')}</span>{/if}
 {/snippet}
 

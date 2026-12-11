@@ -557,6 +557,11 @@ func isTag(tok string) bool {
 	return false
 }
 
+// HasTag says one of the words of s is a quality, source or language tag.
+func HasTag(s string) bool {
+	return slices.ContainsFunc(reSeparators.Split(s, -1), isTag)
+}
+
 func reNumber(s string) bool {
 	if s == "" {
 		return false

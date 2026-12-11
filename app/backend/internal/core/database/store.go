@@ -79,9 +79,10 @@ type Store struct {
 	main   *writer
 	events *writer
 	// hooks are told about every Event after it is stored.
-	hookMu  sync.RWMutex
-	hooks   []func(Event)
-	filesMu sync.Mutex
+	hookMu    sync.RWMutex
+	hooks     []func(Event)
+	filesOnce sync.Once
+	filesCh   chan struct{}
 	// rollback is true on an Unraid user share, where both files use a
 	// rollback journal (DELETE) with full sync instead of WAL.
 	rollback bool
@@ -117,12 +118,32 @@ func (e *NetShareError) Error() string {
 // Unwrap makes errors.Is(err, ErrNetworkShare) true.
 func (e *NetShareError) Unwrap() error { return ErrNetworkShare }
 
+func (s *Store) lockFilesCh() chan struct{} {
+	s.filesOnce.Do(func() { s.filesCh = make(chan struct{}, 1) })
+	return s.filesCh
+}
+
 // LockFiles coordinates protection changes with replacement and removal.
 // Hold it before reading a plan and until its disk and database work ends.
 // It does not hold the database writer while files are being placed.
 func (s *Store) LockFiles() func() {
-	s.filesMu.Lock()
-	return s.filesMu.Unlock
+	ch := s.lockFilesCh()
+	ch <- struct{}{}
+	return func() { <-ch }
+}
+
+// LockFilesCtx is LockFiles that stops waiting when ctx ends.
+func (s *Store) LockFilesCtx(ctx context.Context) (func(), error) {
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
+	ch := s.lockFilesCh()
+	select {
+	case ch <- struct{}{}:
+		return func() { <-ch }, nil
+	case <-ctx.Done():
+		return nil, ctx.Err()
+	}
 }
 
 // Open opens (and creates) both databases in dir and runs pending migrations.

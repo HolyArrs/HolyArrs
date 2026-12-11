@@ -35,7 +35,7 @@
 	"settings.requests.plexFriends": "Включить друзей из Plex",
 	"settings.requests.plexFriendsHint": "Друзья, импортированные из Plex. Их списки «Смотреть позже» читаются через вашу привязку Plex, и действуют лимиты каждого друга.",
 	"settings.requests.plexFriendsNoLink": "Сначала привяжите Plex в Настройки › Вход.",
-	"settings.requests.plexFriendsNone": "Из Plex ещё никто не импортирован.",
+	"settings.requests.plexFriendsNone": "Из Plex ещё никто не импортирован",
 	"settings.requests.plexFriendsRead": "Список «Смотреть позже» проверен {when}",
 	"settings.requests.plexFriendsNotYet": "Список «Смотреть позже» ещё не проверен",
 	"settings.requests.plexFriendsAsked": "Запросы: {n}",

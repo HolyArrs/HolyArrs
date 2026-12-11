@@ -57,6 +57,7 @@
 	"arrapi.keys.revoke": "Intrekken",
 	"arrapi.ai.title": "Een AI-app verbinden",
 	"arrapi.ai.startAgain": "Begin opnieuw vanuit je AI-app.",
+	"arrapi.ai.linkGone": "Deze link is verlopen of onvolledig.",
 	"arrapi.ai.loading": "Laden…",
 	"arrapi.ai.connected": "{name} is verbonden",
 	"arrapi.ai.connectedBody": "Ga terug naar {name}; je kunt dit tabblad sluiten. Om de verbinding later te verbreken, trek je de sleutel in onder Instellingen, AI-apps.",

@@ -243,6 +243,9 @@ func findNumbers(s string, anime, show bool) (showHit, int, int, bool) {
 		if ep == 264 || ep == 265 { // "5.1x264": channels then a codec
 			continue
 		}
+		if i := m[2]; season == 0 && i >= 2 && s[i-1] == '.' && s[i-2] >= '1' && s[i-2] <= '9' { // "2.0x2": two 2.0 tracks
+			continue
+		}
 		h := showHit{kind: KindEpisode, n: ShowNumbers{Seasons: []int{season}, Episodes: []int{ep}}}
 		// "1x01-02" / "1x01x02": the file holds every episode up to the last.
 		if last := reCrossMore.FindString(s[m[6]:m[7]]); last != "" {
