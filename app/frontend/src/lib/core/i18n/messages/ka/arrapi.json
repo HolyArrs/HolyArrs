@@ -57,6 +57,7 @@
 	"arrapi.keys.revoke": "გაუქმება",
 	"arrapi.ai.title": "AI აპის დაკავშირება",
 	"arrapi.ai.startAgain": "დაიწყეთ თავიდან თქვენი AI აპიდან.",
+	"arrapi.ai.linkGone": "ამ ბმულს ვადა გაუვიდა ან არასრულია.",
 	"arrapi.ai.loading": "იტვირთება…",
 	"arrapi.ai.connected": "{name} დაკავშირებულია",
 	"arrapi.ai.connectedBody": "დაბრუნდით {name}-ში; შეგიძლიათ დახუროთ ეს ჩანართი. მოგვიანებით გასათიშად გააუქმეთ მისი გასაღები: პარამეტრები, AI აპები.",

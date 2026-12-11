@@ -60,7 +60,7 @@
 	"accounts.tiles.sso": "Jednotné prihlásenie",
 	"accounts.tiles.proxy": "Dôveryhodné proxy",
 	"accounts.tiles.continueWith": "Pokračovať cez {name}",
-	"accounts.table.empty": "Zatiaľ tu nič nie je.",
+	"accounts.table.empty": "Zatiaľ tu nič nie je",
 	"accounts.signin.dark": "Tmavý vzhľad",
 	"accounts.signin.light": "Svetlý vzhľad",
 	"accounts.signin.waitTitle": "Čaká sa na Plex",
@@ -441,7 +441,7 @@
 	"accounts.plexDone.title": "Prihlásenie cez Plex",
 	"accounts.plexDone.closeTab": "Prihlásené. Túto kartu môžete zavrieť.",
 	"accounts.language.offer": "Používať HolyArrs v jazyku {language}?",
-	"accounts.language.offerInstall": "Nainštalovať",
+	"accounts.language.offerInstall": "Prepnúť na {language}",
 	"accounts.language.offerKeep": "Ponechať angličtinu",
 	"accounts.language.stale": "Balík {language} je pre staršiu verziu HolyArrs, preto HolyArrs zobrazuje angličtinu. Nový ešte nevyšiel.",
 	"accounts.language.failed": "Váš jazyk sa nepodarilo stiahnuť, preto je HolyArrs v angličtine. Skúsi to znova automaticky.",
@@ -577,5 +577,6 @@
 	"accounts.theme.c.wait": "Čaká",
 	"accounts.theme.c.fail": "Zlyhalo",
 	"accounts.theme.c.info": "Info",
-	"accounts.theme.c.scrim": "Stmavenie"
+	"accounts.theme.c.scrim": "Stmavenie",
+	"accounts.login.signedOutNote": "Boli ste odhlásení. Prihláste sa a vrátime vás späť."
 }

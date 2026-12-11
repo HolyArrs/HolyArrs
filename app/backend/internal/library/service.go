@@ -37,6 +37,12 @@ const (
 
 // Service runs the library's Jobs and the work behind the API.
 type Service struct {
+	// adoptGate keeps a rescan of a Library folder and the adopting of one
+	// folder apart: they run on separate workers, and a rescan seeing a title
+	// half adopted records its files as found before adoption takes them.
+	adoptGateOnce sync.Once
+	adoptGate     chan struct{}
+
 	Store    *database.Store
 	Queue    *jobs.Queue
 	Metadata metadata.Provider

@@ -57,6 +57,7 @@
 	"arrapi.keys.revoke": "Bekor qilish",
 	"arrapi.ai.title": "AI ilovasini ulash",
 	"arrapi.ai.startAgain": "AI ilovangizdan qaytadan boshlang.",
+	"arrapi.ai.linkGone": "Bu havolaning muddati o‘tgan yoki u to‘liq emas.",
 	"arrapi.ai.loading": "Yuklanmoqda…",
 	"arrapi.ai.connected": "{name} ulandi",
 	"arrapi.ai.connectedBody": "{name} ga qayting; bu varaqni yopishingiz mumkin. Keyinroq uzish uchun uning kalitini Sozlamalar, AI ilovalari bo‘limida bekor qiling.",

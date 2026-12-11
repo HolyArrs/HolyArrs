@@ -37,7 +37,7 @@
 	"settings.requests.plexFriends": "Include Plex friends",
 	"settings.requests.plexFriendsHint": "Friends you imported from Plex. Their watchlists are read through your Plex link, and each friend's Limits apply.",
 	"settings.requests.plexFriendsNoLink": "Link Plex in Settings › Sign-in first.",
-	"settings.requests.plexFriendsNone": "No one imported from Plex yet.",
+	"settings.requests.plexFriendsNone": "No one imported from Plex yet",
 	"settings.requests.plexFriendsRead": "Watchlist checked {when}",
 	"settings.requests.plexFriendsNotYet": "Watchlist not checked yet",
 	"settings.requests.plexFriendsAsked": "Requests: {n}",

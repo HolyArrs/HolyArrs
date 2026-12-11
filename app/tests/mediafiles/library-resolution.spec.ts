@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { owner, signIn } from '../helpers/helpers.ts';
 
 const film = (id: number, name: string, resolutions: number[]) => ({
 	id, kind: 'movie', name, year: 2024, ids: { tmdb: String(id) }, keep_up_to_date: true,
@@ -17,6 +18,8 @@ const tvShow = (id: number, name: string, resolutions: number[]) => ({
 });
 
 test.beforeEach(async ({ page }) => {
+	// The server sends a signed-out page load to /login, so sign in for real; the API answers below are this test's own.
+	await signIn(page, owner());
 	await page.route('**/api/v1/**', async (route) => {
 		const path = new URL(route.request().url()).pathname.replace('/api/v1', '');
 		const answers: Record<string, unknown> = {

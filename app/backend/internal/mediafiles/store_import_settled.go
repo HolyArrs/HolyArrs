@@ -88,15 +88,41 @@ func ImportsAtWork(ctx context.Context, db *sql.DB) (int, error) {
 // its Slots. Downloads with nothing waiting are left out.
 func CleanupWaiting(ctx context.Context, db *sql.DB, slots map[int64][]int64) (map[int64][]int64, error) {
 	out := map[int64][]int64{}
-	for id, slotIDs := range slots {
+	if len(slots) == 0 {
+		return out, nil
+	}
+	dlIDs := make([]int64, 0, len(slots))
+	for id := range slots {
+		dlIDs = append(dlIDs, id)
+	}
+	latestRows, err := db.QueryContext(ctx, `SELECT i.download_id, i.state
+		FROM imports i
+		JOIN (
+			SELECT download_id, max(id) AS max_id
+			FROM imports
+			WHERE download_id IN (SELECT value FROM json_each(?))
+			GROUP BY download_id
+		) latest ON latest.max_id = i.id
+		WHERE i.state IN ('partly_done', 'failed')`, slotList(dlIDs))
+	if err != nil {
+		return out, err
+	}
+	states := map[int64]string{}
+	for latestRows.Next() {
+		var id int64
 		var st string
-		err := db.QueryRowContext(ctx, `SELECT state FROM imports WHERE download_id = ? ORDER BY id DESC LIMIT 1`, id).Scan(&st)
-		if err == sql.ErrNoRows || err == nil && st != "partly_done" && st != "failed" {
-			continue
-		}
-		if err != nil {
+		if err := latestRows.Scan(&id, &st); err != nil {
+			latestRows.Close()
 			return out, err
 		}
+		states[id] = st
+	}
+	latestRows.Close()
+	if err := latestRows.Err(); err != nil {
+		return out, err
+	}
+	for id, st := range states {
+		slotIDs := slots[id]
 		q := waitingSlotsSQL
 		if st == "failed" {
 			q = unfilledSlotsSQL

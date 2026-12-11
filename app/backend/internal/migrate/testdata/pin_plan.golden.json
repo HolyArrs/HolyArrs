@@ -226,6 +226,15 @@
               "folder": "s",
               "pick_rules": "s",
               "keep_up_to_date": true,
+              "seasons_off": [
+                0
+              ],
+              "episodes_off": [
+                {
+                  "season": 0,
+                  "episode": 0
+                }
+              ],
               "qualities": {
                 "": ""
               },
@@ -234,7 +243,10 @@
               },
               "file": "s",
               "unresolved": "s",
-              "from": "s"
+              "from": "s",
+              "old_episodes": {
+                "": null
+              }
             },
             "file": "s"
           },

@@ -37,7 +37,7 @@
 	"settings.requests.plexFriends": "Вклучи ги Plex пријателите",
 	"settings.requests.plexFriendsHint": "Пријатели увезени од Plex. Нивните листи за гледање се читаат преку вашата Plex врска и важат ограничувањата на секој пријател.",
 	"settings.requests.plexFriendsNoLink": "Прво поврзете Plex во Поставки › Најава.",
-	"settings.requests.plexFriendsNone": "Сè уште никој не е увезен од Plex.",
+	"settings.requests.plexFriendsNone": "Сè уште никој не е увезен од Plex",
 	"settings.requests.plexFriendsRead": "Листата за гледање проверена {when}",
 	"settings.requests.plexFriendsNotYet": "Листата за гледање сè уште не е проверена",
 	"settings.requests.plexFriendsAsked": "Барања: {n}",

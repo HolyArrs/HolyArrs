@@ -13,6 +13,7 @@
     "next_cursor": "string",
     "outside_rest": {},
     "outside_total": "number",
+    "own_rest": {},
     "totals": {
       "speed": "number",
       "up_speed": "number"

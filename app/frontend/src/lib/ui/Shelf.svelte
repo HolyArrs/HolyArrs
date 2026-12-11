@@ -27,6 +27,7 @@
 		lines = 2,
 		whole = false,
 		centerFew = false,
+		waiting = false,
 		children
 	}: {
 		title: string;
@@ -45,6 +46,8 @@
 		lines?: 1 | 2;
 		whole?: boolean;
 		centerFew?: boolean;
+		/** Cards are still coming: keep the placeholder at the row's final height so nothing below moves. */
+		waiting?: boolean;
 		children?: Snippet;
 	} = $props();
 
@@ -129,7 +132,7 @@
 		{:else if onseeall}<button class="all" type="button" aria-haspopup="dialog" onclick={onseeall}>{seeAll}<Icon name="chevronRight" size={15} /><span class="sr-only"> {title}</span></button>{/if}
 		{#if tools}<div class="tools">{@render tools()}</div>{/if}
 	</header>
-	{#if !mounted}
+	{#if !mounted || (waiting && !items?.length)}
 		<div class="sk {placeholder}" class:one={lines === 1} aria-hidden="true"></div>
 	{:else}
 	<div class="wrap" class:whole class:few={whole && centerFew && few} style={whole && per ? `--per: ${per}` : undefined}>

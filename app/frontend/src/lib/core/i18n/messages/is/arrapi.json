@@ -57,6 +57,7 @@
 	"arrapi.keys.revoke": "Afturkalla",
 	"arrapi.ai.title": "Tengja gervigreindarforrit",
 	"arrapi.ai.startAgain": "Byrjaðu aftur í gervigreindarforritinu þínu.",
+	"arrapi.ai.linkGone": "Þessi tengill er útrunninn eða ófullgerður.",
 	"arrapi.ai.loading": "Hleð…",
 	"arrapi.ai.connected": "{name} er tengt",
 	"arrapi.ai.connectedBody": "Farðu aftur í {name}; þú getur lokað þessum flipa. Til að aftengja það síðar skaltu afturkalla lykil þess undir Stillingar, gervigreindarforrit.",

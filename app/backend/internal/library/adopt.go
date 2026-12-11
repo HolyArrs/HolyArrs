@@ -578,8 +578,25 @@ func (s *Service) Adopt(ctx context.Context, folderID int64, choices []AdoptChoi
 	return out, nil
 }
 
+// lockAdopt takes the adopt gate, or stops waiting when ctx ends. Take it
+// before the file lock, never while holding that.
+func (s *Service) lockAdopt(ctx context.Context) (func(), error) {
+	s.adoptGateOnce.Do(func() { s.adoptGate = make(chan struct{}, 1) })
+	select {
+	case s.adoptGate <- struct{}{}:
+		return func() { <-s.adoptGate }, nil
+	case <-ctx.Done():
+		return nil, ctx.Err()
+	}
+}
+
 // adoptChoice brings in one folder of any kind.
 func (s *Service) adoptChoice(ctx context.Context, lf mediafiles.LibraryFolder, c AdoptChoice, by domain.Actor) (AdoptResult, error) {
+	open, err := s.lockAdopt(ctx)
+	if err != nil {
+		return AdoptResult{Folder: c.Folder}, err
+	}
+	defer open()
 	switch lf.Kind {
 	case "music":
 		return s.adoptArtistOne(ctx, lf, c, by)

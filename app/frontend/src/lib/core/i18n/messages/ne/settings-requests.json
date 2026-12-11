@@ -37,7 +37,7 @@
 	"settings.requests.plexFriends": "Plex साथीहरू समावेश गर्नुहोस्",
 	"settings.requests.plexFriendsHint": "Plex बाट इम्पोर्ट गरेका साथीहरू। तिनका वाचलिस्ट तपाईंको Plex लिङ्कबाट पढिन्छन्, र हरेक साथीका सीमा लागू हुन्छन्।",
 	"settings.requests.plexFriendsNoLink": "पहिले सेटिङ › साइन इनमा Plex जोड्नुहोस्।",
-	"settings.requests.plexFriendsNone": "Plex बाट अझै कसैलाई इम्पोर्ट गरिएको छैन।",
+	"settings.requests.plexFriendsNone": "Plex बाट अझै कसैलाई इम्पोर्ट गरिएको छैन",
 	"settings.requests.plexFriendsRead": "वाचलिस्ट {when} जाँचियो",
 	"settings.requests.plexFriendsNotYet": "वाचलिस्ट अझै जाँचिएको छैन",
 	"settings.requests.plexFriendsAsked": "अनुरोधहरू: {n}",
