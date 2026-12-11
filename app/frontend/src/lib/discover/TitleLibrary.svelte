@@ -563,7 +563,7 @@
 							<button type="button" role="radio" aria-checked={subsMode === 'default'} class:on={subsMode === 'default'} disabled={busyAction === 'subs'} onclick={() => setSubs('default')}>{t('discover.titleLibrary.default')}</button>
 							<button type="button" role="radio" aria-checked={subsMode === 'off'} class:on={subsMode === 'off'} disabled={busyAction === 'subs'} onclick={() => setSubs('off')}>{t('discover.titleLibrary.off')}</button>
 							<div class="q-more" class:on={subsMode === 'custom'}>
-								<Menu label={t('discover.titleLibrary.subtitleOptions')} variant="button" width={230} items={subsMenu}>{#snippet trigger()}<i>{subsMode === 'custom' ? subsCodes(subsOwn?.languages ?? []) : t('discover.titleLibrary.pickCustom')}</i><Icon name="chevronDown" size={13} />{/snippet}</Menu>
+								<Menu label={t('discover.titleLibrary.subtitleOptions')} variant="button" width={230} items={subsMenu}>{#snippet trigger()}<i title={subsMode === 'custom' ? subsCodes(subsOwn?.languages ?? []) : undefined}>{subsMode === 'custom' ? subsCodes(subsOwn?.languages ?? []) : t('discover.titleLibrary.pickCustom')}</i><Icon name="chevronDown" size={13} />{/snippet}</Menu>
 							</div>
 						</div>
 					</div>
@@ -767,12 +767,13 @@
 	.lib-move-path { margin: 0 0 16px; color: var(--text-muted); font: 500 13px/1.4 var(--font-mono, ui-monospace, monospace); overflow-wrap: anywhere; }
 	.lib-move-actions { display: flex; justify-content: flex-end; gap: 8px; }
 	.lib-rows :global(.lib-row.q-row) { display: grid; gap: 10px; justify-content: stretch; }
-	.q-seg { display: flex; gap: 2px; padding: 3px; border-radius: 10px; background: color-mix(in srgb, var(--text) 7%, transparent); min-width: 0; }
+	/* Presets keep their text width; a custom name that does not fit moves to its own full-width line. */
+	.q-seg { display: flex; flex-wrap: wrap; gap: 2px; padding: 3px; border-radius: 10px; background: color-mix(in srgb, var(--text) 7%, transparent); min-width: 0; }
 	.q-seg > button, .q-more :global(.trigger) { flex: 1 1 auto; min-width: 0; display: inline-flex; align-items: center; justify-content: center; gap: 3px; height: 32px; padding: 0 8px; border: 0; border-radius: 8px; background: none; color: color-mix(in srgb, var(--text) 82%, transparent); font: 600 13px/1 var(--font-ui); white-space: nowrap; cursor: pointer; }
 	.q-seg > button { flex: 1 0 auto; }
 	.q-seg > button:hover:not(.on), .q-more:not(.on) :global(.trigger:hover) { color: var(--text); }
 	.q-seg > button.on, .q-more.on :global(.trigger) { background: var(--surface-1, var(--bg)); color: var(--text); box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 10%, transparent), 0 1px 2px rgb(0 0 0 / .2); }
-	.q-more { flex: 0 1 auto; min-width: 0; display: flex; }
+	.q-more { flex: 1 1 auto; min-width: 0; max-width: 100%; display: flex; }
 	.q-more :global(.ui-pop) { display: flex; flex: 1 1 auto; min-width: 0; }
 	.q-more :global(.trigger) { width: 100%; }
 	/* The shared menu button has a taller minimum; match the other segments so Custom sits on the same line. */
