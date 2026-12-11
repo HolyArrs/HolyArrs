@@ -50,3 +50,10 @@ func FoldedIDs(ctx context.Context, q database.Querier, id int64) ([]int64, erro
 	}
 	return out, err
 }
+
+// SourceName is a Source's name, "" when it cannot be read.
+func SourceName(ctx context.Context, q database.Querier, id int64) string {
+	var name string
+	_ = q.QueryRowContext(ctx, "SELECT name FROM sources WHERE id = ?", id).Scan(&name)
+	return name
+}
