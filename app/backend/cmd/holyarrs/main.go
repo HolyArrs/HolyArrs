@@ -177,8 +177,8 @@ func serve(ctx context.Context, c config, o runOpts) error {
 		return fmt.Errorf("part switches: %w", err)
 	}
 	// A base saved in Settings is used when the start setting is left
-	// unset; HOLYARRS_URL_BASE=/ forces none.
-	if _, set := os.LookupEnv(webserver.URLBaseEnv); !set && !c.urlBaseFlag && c.URLBase == "" {
+	// unset or empty; HOLYARRS_URL_BASE=/ forces none.
+	if os.Getenv(webserver.URLBaseEnv) == "" && !c.urlBaseFlag && c.URLBase == "" {
 		if saved := webserver.SavedURLBase(ctx, s.Read()); saved != "" {
 			c.URLBase = saved
 			log.Printf("holyarrs: URL base %s (saved in Settings)", saved)
