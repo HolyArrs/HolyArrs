@@ -74,11 +74,9 @@ func (h *Handlers) librarySearch(w http.ResponseWriter, r *http.Request) {
 		return t.State != "removed" && h.TitleAllowed(r, t)
 	}
 	ctx := r.Context()
-	if h.TitleBatch != nil {
-		ctx = h.TitleBatch(ctx)
-	}
 	if kind != "people" {
-		ts, err := SearchTitles(ctx, h.Store, term)
+		want := map[string]string{"movie": "movie", "show": "show", "music": "artist"}[kind]
+		ts, err := SearchTitlesOfKind(ctx, h.Store, term, want)
 		if errors.Is(err, ErrTitleSearchQuery) {
 			webserver.Fail(w, http.StatusBadRequest, err.Error())
 			return
@@ -87,15 +85,24 @@ func (h *Handlers) librarySearch(w http.ResponseWriter, r *http.Request) {
 			webserver.Internal(w, "api", err)
 			return
 		}
-		want := map[string]string{"movie": "movie", "show": "show", "music": "artist"}[kind]
-		views := []any{}
+		picked := make([]Title, 0, min(len(ts), librarySearchMax))
 		for _, t := range ts {
-			if len(views) == librarySearchMax {
+			if len(picked) == librarySearchMax {
 				break
 			}
-			if (want != "" && t.Kind != want) || !visible(t) {
+			if !visible(t) {
 				continue
 			}
+			picked = append(picked, t)
+		}
+		if len(picked) > 0 && h.TitleBatch != nil {
+			if ctx, err = h.TitleBatch(ctx, picked); err != nil {
+				webserver.Internal(w, "api", err)
+				return
+			}
+		}
+		views := make([]any, 0, len(picked))
+		for _, t := range picked {
 			v, err := h.TitleView(ctx, t)
 			if err != nil {
 				webserver.Internal(w, "api", err)

@@ -27,9 +27,9 @@ type Deps struct {
 	// TitleView is how a Library title is shown (api's title view until
 	// the join step).
 	TitleView func(ctx context.Context, t Title) (any, error)
-	// TitleBatch readies ctx for many TitleView calls (api's lookup memo);
-	// nil for none.
-	TitleBatch func(ctx context.Context) context.Context
+	// TitleBatch readies ctx for many TitleView calls (facts and batch reads
+	// scoped to the matched titles); nil for none.
+	TitleBatch func(ctx context.Context, ts []Title) (context.Context, error)
 	// AlbumNames hands the albums a search matched to the music picture
 	// warmer; nil for none.
 	AlbumNames func([]AlbumName)
