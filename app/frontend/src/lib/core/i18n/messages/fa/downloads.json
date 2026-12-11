@@ -972,7 +972,7 @@
 	"downloads.pr.proper.prefer_only.label": "ترجیح نسخه‌های اصلاح‌شده، بدون جایگزینی به‌خاطر آن‌ها",
 	"downloads.pr.proper.same_group_only.desc": "فقط نسخه اصلاح‌شده از گروهی که فایل فعلی را ساخته جایش را می‌گیرد.",
 	"downloads.pr.proper.same_group_only.label": "فقط اصلاحیه از همان گروه",
-	"downloads.pr.proper.take_any.desc": "بازانتشار اصلاح‌شده با همان مرحله جای فایل را می‌گیرد، حتی وقتی به‌اندازه کافی خوب شده باشد.",
+	"downloads.pr.proper.take_any.desc": "بازانتشار اصلاح‌شده با همان مرحله جای فایل را می‌گیرد، حتی وقتی به‌اندازه کافی خوب شده باشد. نسخه گروهی دیگر باید دست‌کم همان امتیاز را هم داشته باشد.",
 	"downloads.pr.proper.take_any.label": "جایگزینی با هر نسخه اصلاح‌شده",
 	"downloads.pr.removedTrait": "یکی از ویژگی‌های خودت که حذف شده",
 	"downloads.pr.steps.1080p_bluray": "1080p Blu-ray",

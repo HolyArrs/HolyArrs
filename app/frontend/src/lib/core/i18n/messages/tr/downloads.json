@@ -1021,7 +1021,7 @@
 	"downloads.pr.proper.prefer_only.label": "Düzeltilmiş kopyayı tercih et, onun için asla değiştirme",
 	"downloads.pr.proper.same_group_only.desc": "Mevcut dosyayı yapan gruptan gelen düzeltilmiş kopya onun yerini alır.",
 	"downloads.pr.proper.same_group_only.label": "Yalnızca aynı gruptan düzeltme",
-	"downloads.pr.proper.take_any.desc": "Aynı adımdaki düzeltilmiş yeniden çıkış, yeterince iyi olsa bile dosyanın yerini alır.",
+	"downloads.pr.proper.take_any.desc": "Aynı adımdaki düzeltilmiş yeniden çıkış, yeterince iyi olsa bile dosyanın yerini alır. Başka bir grubun kopyasının puanı da en az o kadar olmalıdır.",
 	"downloads.pr.proper.take_any.label": "Her düzeltilmiş kopyayla değiştir",
 	"downloads.pr.removedTrait": "Kaldırılmış bir özelliğin",
 	"downloads.pr.steps.1080p_bluray": "1080p Blu-ray",

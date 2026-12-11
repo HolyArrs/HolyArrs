@@ -1021,7 +1021,7 @@
 	"downloads.pr.proper.prefer_only.label": "Prefero kopjet e rregulluara, mos zëvendëso kurrë për to",
 	"downloads.pr.proper.same_group_only.desc": "Vetëm një kopje e rregulluar nga grupi që bëri skedarin aktual e zëvendëson atë.",
 	"downloads.pr.proper.same_group_only.label": "Vetëm një rregullim nga i njëjti grup",
-	"downloads.pr.proper.take_any.desc": "Një ripublikim i rregulluar i të njëjtit hap e zëvendëson skedarin, edhe kur ai është mjaft i mirë.",
+	"downloads.pr.proper.take_any.desc": "Një ripublikim i rregulluar i të njëjtit hap e zëvendëson skedarin, edhe kur ai është mjaft i mirë. Një kopje nga një grup tjetër duhet të ketë edhe të paktën po aq pikë.",
 	"downloads.pr.proper.take_any.label": "Zëvendëso me çdo kopje të rregulluar",
 	"downloads.pr.removedTrait": "Një tipar yti që u hoq",
 	"downloads.pr.steps.1080p_bluray": "1080p Blu-ray",

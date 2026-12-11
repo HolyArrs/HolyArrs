@@ -972,7 +972,7 @@
 	"downloads.pr.proper.prefer_only.label": "Uprednostniť opravené kópie, nikdy kvôli nim nenahrádzať",
 	"downloads.pr.proper.same_group_only.desc": "Aktuálny súbor nahradí iba opravená kópia od skupiny, ktorá ho vytvorila.",
 	"downloads.pr.proper.same_group_only.label": "Iba oprava od tej istej skupiny",
-	"downloads.pr.proper.take_any.desc": "Opravené nové vydanie rovnakého stupňa nahradí súbor, aj keď je už dosť dobrý.",
+	"downloads.pr.proper.take_any.desc": "Opravené nové vydanie rovnakého stupňa nahradí súbor, aj keď je už dosť dobrý. Kópia od inej skupiny musí mať aj aspoň rovnako veľa bodov.",
 	"downloads.pr.proper.take_any.label": "Nahradiť akoukoľvek opravenou kópiou",
 	"downloads.pr.removedTrait": "Vaša odstránená vlastnosť",
 	"downloads.pr.steps.1080p_bluray": "1080p Blu-ray",

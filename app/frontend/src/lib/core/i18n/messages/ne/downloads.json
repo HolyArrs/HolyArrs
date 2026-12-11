@@ -1021,7 +1021,7 @@
 	"downloads.pr.proper.prefer_only.label": "सुधारिएका प्रति रोज्नुहोस्, तिनका लागि कहिल्यै नबदल्नुहोस्",
 	"downloads.pr.proper.same_group_only.desc": "हालको फाइल बनाउने समूहकै सुधारिएको प्रतिले मात्र यसलाई बदल्छ।",
 	"downloads.pr.proper.same_group_only.label": "एउटै समूहको सुधार मात्र",
-	"downloads.pr.proper.take_any.desc": "एउटै चरणको सुधारिएको पुनः रिलिजले फाइल बदल्छ, पर्याप्त राम्रो भइसकेपछि पनि।",
+	"downloads.pr.proper.take_any.desc": "एउटै चरणको सुधारिएको पुनः रिलिजले फाइल बदल्छ, पर्याप्त राम्रो भइसकेपछि पनि। अर्को समूहको प्रतिले कम्तीमा त्यति नै अंक पनि पाउनुपर्छ।",
 	"downloads.pr.proper.take_any.label": "जुनसुकै सुधारिएको प्रतिले बदल्नुहोस्",
 	"downloads.pr.removedTrait": "हटाइएको तपाईंको एउटा विशेषता",
 	"downloads.pr.steps.1080p_bluray": "1080p Blu-ray",

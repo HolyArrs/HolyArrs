@@ -1005,7 +1005,7 @@
 	"downloads.pr.proper.prefer_only.label": "सुधारी हुई कॉपी को तरजीह दें, पर उसके लिए बदलें नहीं",
 	"downloads.pr.proper.same_group_only.desc": "सिर्फ़ उसी ग्रुप की सुधारी हुई कॉपी मौजूदा फ़ाइल की जगह लेती है जिसने वह फ़ाइल बनाई थी।",
 	"downloads.pr.proper.same_group_only.label": "सिर्फ़ उसी ग्रुप का सुधार",
-	"downloads.pr.proper.take_any.desc": "उसी स्टेप की सुधारी हुई नई रिलीज़ फ़ाइल बदल देती है, चाहे फ़ाइल काफ़ी अच्छी हो चुकी हो।",
+	"downloads.pr.proper.take_any.desc": "उसी स्टेप की सुधारी हुई नई रिलीज़ फ़ाइल बदल देती है, चाहे फ़ाइल काफ़ी अच्छी हो चुकी हो। दूसरे ग्रुप की कॉपी के पॉइंट भी कम से कम उतने ही होने चाहिए।",
 	"downloads.pr.proper.take_any.label": "किसी भी सुधारी हुई कॉपी से बदलें",
 	"downloads.pr.removedTrait": "आपकी एक हटाई गई विशेषता",
 	"downloads.pr.steps.1080p_bluray": "1080p ब्लू-रे",

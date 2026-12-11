@@ -972,7 +972,7 @@
 	"downloads.pr.proper.prefer_only.label": "העדפת עותקים מתוקנים, בלי להחליף בשבילם",
 	"downloads.pr.proper.same_group_only.desc": "רק עותק מתוקן מהקבוצה שיצרה את הקובץ הנוכחי מחליף אותו.",
 	"downloads.pr.proper.same_group_only.label": "רק תיקון מאותה קבוצה",
-	"downloads.pr.proper.take_any.desc": "הוצאה מחדש מתוקנת של אותו שלב מחליפה את הקובץ, גם כשהוא כבר מספיק טוב.",
+	"downloads.pr.proper.take_any.desc": "הוצאה מחדש מתוקנת של אותו שלב מחליפה את הקובץ, גם כשהוא כבר מספיק טוב. עותק מקבוצה אחרת חייב גם לקבל לפחות אותו מספר נקודות.",
 	"downloads.pr.proper.take_any.label": "החלפה בכל עותק מתוקן",
 	"downloads.pr.removedTrait": "מאפיין שלך שהוסר",
 	"downloads.pr.steps.1080p_bluray": "‏1080p Blu-ray",

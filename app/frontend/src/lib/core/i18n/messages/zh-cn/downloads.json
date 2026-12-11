@@ -1005,7 +1005,7 @@
 	"downloads.pr.proper.prefer_only.label": "优先选修正版，但绝不为它替换文件",
 	"downloads.pr.proper.same_group_only.desc": "只有来自制作当前文件的发布组的修正版才会替换它。",
 	"downloads.pr.proper.same_group_only.label": "只接受同一发布组的修正版",
-	"downloads.pr.proper.take_any.desc": "同一档位的修正重发版会替换文件，即使文件已经达标。",
+	"downloads.pr.proper.take_any.desc": "同一档位的修正重发版会替换文件，即使文件已经达标。来自其他发布组的版本，得分还必须不低于当前文件。",
 	"downloads.pr.proper.take_any.label": "用任何修正版替换",
 	"downloads.pr.removedTrait": "你已移除的特征",
 	"downloads.pr.steps.1080p_bluray": "1080p 蓝光",

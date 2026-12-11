@@ -1021,7 +1021,7 @@
 	"downloads.pr.proper.prefer_only.label": "Hobetsi kopia zuzenduak, ez ordeztu inoiz horregatik",
 	"downloads.pr.proper.same_group_only.desc": "Uneko fitxategia egin zuen taldearen kopia zuzendu batek bakarrik ordezten du.",
 	"downloads.pr.proper.same_group_only.label": "Talde bereko zuzenketa soilik",
-	"downloads.pr.proper.take_any.desc": "Urrats bereko berrargitalpen zuzendu batek fitxategia ordezten du, nahikoa ona izan arren.",
+	"downloads.pr.proper.take_any.desc": "Urrats bereko berrargitalpen zuzendu batek fitxategia ordezten du, nahikoa ona izan arren. Beste talde batekoak gutxienez puntu berak ere lortu behar ditu.",
 	"downloads.pr.proper.take_any.label": "Ordeztu edozein kopia zuzendurekin",
 	"downloads.pr.removedTrait": "Kendutako zure ezaugarri bat",
 	"downloads.pr.steps.1080p_bluray": "1080p Blu-ray",

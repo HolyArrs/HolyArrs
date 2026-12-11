@@ -1021,7 +1021,7 @@
 	"downloads.pr.proper.prefer_only.label": "Preferir copias corrixidas, nunca substituír por unha",
 	"downloads.pr.proper.same_group_only.desc": "Só unha copia corrixida do grupo que fixo o ficheiro actual o substitúe.",
 	"downloads.pr.proper.same_group_only.label": "Só unha corrección do mesmo grupo",
-	"downloads.pr.proper.take_any.desc": "Un relanzamento corrixido do mesmo chanzo substitúe o ficheiro, aínda que xa sexa bo abondo.",
+	"downloads.pr.proper.take_any.desc": "Un relanzamento corrixido do mesmo chanzo substitúe o ficheiro, aínda que xa sexa bo abondo. Se é doutro grupo, tamén debe sumar polo menos os mesmos puntos.",
 	"downloads.pr.proper.take_any.label": "Substituír por calquera copia corrixida",
 	"downloads.pr.removedTrait": "Un trazo teu que foi quitado",
 	"downloads.pr.steps.1080p_bluray": "1080p Blu-ray",

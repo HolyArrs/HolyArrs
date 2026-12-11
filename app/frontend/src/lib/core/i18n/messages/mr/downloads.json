@@ -1021,7 +1021,7 @@
 	"downloads.pr.proper.prefer_only.label": "दुरुस्त प्रतींना पसंती, त्यासाठी कधीच बदलू नका",
 	"downloads.pr.proper.same_group_only.desc": "सध्याची फाइल बनवणाऱ्या ग्रुपची दुरुस्त प्रतच ती बदलते.",
 	"downloads.pr.proper.same_group_only.label": "फक्त त्याच ग्रुपची दुरुस्ती",
-	"downloads.pr.proper.take_any.desc": "त्याच पायरीचे दुरुस्त पुनर्प्रकाशन फाइल बदलते, ती पुरेशी चांगली झाली तरीही.",
+	"downloads.pr.proper.take_any.desc": "त्याच पायरीचे दुरुस्त पुनर्प्रकाशन फाइल बदलते, ती पुरेशी चांगली झाली तरीही. दुसऱ्या ग्रुपच्या प्रतीला किमान तेवढेच पॉइंटही मिळायला हवेत.",
 	"downloads.pr.proper.take_any.label": "कोणत्याही दुरुस्त प्रतीने बदला",
 	"downloads.pr.removedTrait": "तुमचा काढलेला एक गुणधर्म",
 	"downloads.pr.steps.1080p_bluray": "1080p Blu-ray",

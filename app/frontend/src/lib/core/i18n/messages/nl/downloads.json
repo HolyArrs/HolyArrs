@@ -1021,7 +1021,7 @@
 	"downloads.pr.proper.prefer_only.label": "Gecorrigeerde kopieën voorkeur geven, er nooit voor vervangen",
 	"downloads.pr.proper.same_group_only.desc": "Alleen een gecorrigeerde kopie van de groep die het huidige bestand maakte, vervangt het.",
 	"downloads.pr.proper.same_group_only.label": "Alleen een correctie van dezelfde groep",
-	"downloads.pr.proper.take_any.desc": "Een gecorrigeerde heruitgave van dezelfde stap vervangt het bestand, zelfs als het al goed genoeg is.",
+	"downloads.pr.proper.take_any.desc": "Een gecorrigeerde heruitgave van dezelfde stap vervangt het bestand, zelfs als het al goed genoeg is. Een kopie van een andere groep moet ook minstens evenveel punten halen.",
 	"downloads.pr.proper.take_any.label": "Vervangen door elke gecorrigeerde kopie",
 	"downloads.pr.removedTrait": "Een kenmerk van jou dat is verwijderd",
 	"downloads.pr.steps.1080p_bluray": "1080p Blu-ray",

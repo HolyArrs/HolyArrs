@@ -972,7 +972,7 @@
 	"downloads.pr.proper.prefer_only.label": "Kjósa leiðrétt eintök, aldrei skipta út fyrir eitt",
 	"downloads.pr.proper.same_group_only.desc": "Aðeins leiðrétt eintak frá hópnum sem gerði núverandi skrá kemur í hennar stað.",
 	"downloads.pr.proper.same_group_only.label": "Aðeins lagfæring frá sama hópi",
-	"downloads.pr.proper.take_any.desc": "Leiðrétt endurútgáfa af sama þrepi kemur í stað skrárinnar, jafnvel þegar hún er nógu góð.",
+	"downloads.pr.proper.take_any.desc": "Leiðrétt endurútgáfa af sama þrepi kemur í stað skrárinnar, jafnvel þegar hún er nógu góð. Eintak frá öðrum hópi þarf líka að fá að minnsta kosti jafnmörg stig.",
 	"downloads.pr.proper.take_any.label": "Skipta út fyrir hvaða leiðrétta eintak sem er",
 	"downloads.pr.removedTrait": "Eiginleiki frá þér sem var fjarlægður",
 	"downloads.pr.steps.1080p_bluray": "1080p Blu-ray",

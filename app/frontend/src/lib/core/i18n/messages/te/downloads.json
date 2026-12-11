@@ -1021,7 +1021,7 @@
 	"downloads.pr.proper.prefer_only.label": "సరిచేసిన కాపీలు మేలు, వాటి కోసం మార్చవద్దు",
 	"downloads.pr.proper.same_group_only.desc": "ప్రస్తుత ఫైల్ చేసిన గ్రూప్ నుండి వచ్చిన సరిచేసిన కాపీ మాత్రమే దాన్ని మారుస్తుంది.",
 	"downloads.pr.proper.same_group_only.label": "అదే గ్రూప్ సవరణ మాత్రమే",
-	"downloads.pr.proper.take_any.desc": "అదే దశ సరిచేసిన రీ-రిలీజ్, సరిపోయిన తర్వాత కూడా ఫైల్‌ను మారుస్తుంది.",
+	"downloads.pr.proper.take_any.desc": "అదే దశ సరిచేసిన రీ-రిలీజ్, సరిపోయిన తర్వాత కూడా ఫైల్‌ను మారుస్తుంది. వేరే గ్రూప్ కాపీకి కనీసం అన్నే పాయింట్లు కూడా ఉండాలి.",
 	"downloads.pr.proper.take_any.label": "ఏ సరిచేసిన కాపీతోనైనా మార్చు",
 	"downloads.pr.removedTrait": "తీసివేసిన మీ లక్షణం",
 	"downloads.pr.steps.1080p_bluray": "1080p Blu-ray",

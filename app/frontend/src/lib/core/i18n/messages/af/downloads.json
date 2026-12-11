@@ -1021,7 +1021,7 @@
 	"downloads.pr.proper.prefer_only.label": "Verkies reggemaakte kopieë, vervang nooit vir een nie",
 	"downloads.pr.proper.same_group_only.desc": "Net 'n reggemaakte kopie van die groep wat die huidige lêer gemaak het, vervang dit.",
 	"downloads.pr.proper.same_group_only.label": "Net 'n regstelling van dieselfde groep",
-	"downloads.pr.proper.take_any.desc": "'n Reggemaakte hervrystelling van dieselfde stap vervang die lêer, selfs as dit reeds goed genoeg is.",
+	"downloads.pr.proper.take_any.desc": "'n Reggemaakte hervrystelling van dieselfde stap vervang die lêer, selfs as dit reeds goed genoeg is. Een van 'n ander groep moet ook ten minste ewe veel punte kry.",
 	"downloads.pr.proper.take_any.label": "Vervang met enige reggemaakte kopie",
 	"downloads.pr.removedTrait": "'n Eienskap van jou wat verwyder is",
 	"downloads.pr.steps.1080p_bluray": "1080p Blu-ray",

@@ -1021,7 +1021,7 @@
 	"downloads.pr.proper.prefer_only.label": "سمې شوې کاپي ګانې غوره کړه، خو د هغو لپاره هېڅکله مه بدلوه",
 	"downloads.pr.proper.same_group_only.desc": "یوازې د هماغې ډلې سمه شوې کاپي چې اوسنی فایل یې جوړ کړی، هغه بدلوي.",
 	"downloads.pr.proper.same_group_only.label": "یوازې د هماغې ډلې سمون",
-	"downloads.pr.proper.take_any.desc": "د هماغه پړاو سمه شوې بیا خپرونه فایل بدلوي، حتی که کافي ښه هم وي.",
+	"downloads.pr.proper.take_any.desc": "د هماغه پړاو سمه شوې بیا خپرونه فایل بدلوي، حتی که کافي ښه هم وي. د بلې ډلې کاپي باید لږ تر لږه همدومره نمرې هم ولري.",
 	"downloads.pr.proper.take_any.label": "په هره سمه شوې کاپي یې بدل کړه",
 	"downloads.pr.removedTrait": "ستاسو یوه ځانګړنه چې لرې شوې",
 	"downloads.pr.steps.1080p_bluray": "1080p Blu-ray",

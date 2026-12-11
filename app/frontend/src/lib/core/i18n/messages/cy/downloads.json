@@ -1021,7 +1021,7 @@
 	"downloads.pr.proper.prefer_only.label": "Ffafrio copïau wedi'u trwsio, byth disodli am un",
 	"downloads.pr.proper.same_group_only.desc": "Dim ond copi wedi'i drwsio gan y grŵp a wnaeth y ffeil bresennol sy'n ei disodli.",
 	"downloads.pr.proper.same_group_only.label": "Dim ond trwsiad gan yr un grŵp",
-	"downloads.pr.proper.take_any.desc": "Mae ail-ryddhad wedi'i drwsio o'r un cam yn disodli'r ffeil, hyd yn oed pan fo'n ddigon da.",
+	"downloads.pr.proper.take_any.desc": "Mae ail-ryddhad wedi'i drwsio o'r un cam yn disodli'r ffeil, hyd yn oed pan fo'n ddigon da. Rhaid i gopi gan grŵp arall hefyd sgorio o leiaf yr un nifer o bwyntiau.",
 	"downloads.pr.proper.take_any.label": "Disodli gydag unrhyw gopi wedi'i drwsio",
 	"downloads.pr.removedTrait": "Nodwedd o'ch eiddo a dynnwyd",
 	"downloads.pr.steps.1080p_bluray": "1080p Blu-ray",

@@ -1021,7 +1021,7 @@
 	"downloads.pr.proper.prefer_only.label": "Düzəldilmiş nüsxələri üstün tut, onun üçün əvəz etmə",
 	"downloads.pr.proper.same_group_only.desc": "Yalnız cari faylı hazırlayan qrupun düzəldilmiş nüsxəsi onu əvəz edir.",
 	"downloads.pr.proper.same_group_only.label": "Yalnız eyni qrupun düzəlişi",
-	"downloads.pr.proper.take_any.desc": "Eyni pillənin düzəldilmiş təkrar buraxılışı faylı əvəz edir, hətta kifayət qədər yaxşı olsa belə.",
+	"downloads.pr.proper.take_any.desc": "Eyni pillənin düzəldilmiş təkrar buraxılışı faylı əvəz edir, hətta kifayət qədər yaxşı olsa belə. Başqa qrupun nüsxəsi həm də ən azı o qədər xal toplamalıdır.",
 	"downloads.pr.proper.take_any.label": "İstənilən düzəldilmiş nüsxə ilə əvəz et",
 	"downloads.pr.removedTrait": "Silinmiş öz əlamətiniz",
 	"downloads.pr.steps.1080p_bluray": "1080p Blu-ray",

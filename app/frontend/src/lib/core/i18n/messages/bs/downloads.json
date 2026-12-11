@@ -1021,7 +1021,7 @@
 	"downloads.pr.proper.prefer_only.label": "Daj prednost ispravljenim kopijama, nikad ne zamjenjuj zbog njih",
 	"downloads.pr.proper.same_group_only.desc": "Samo ispravljena kopija iz grupe koja je napravila trenutnu datoteku zamjenjuje je.",
 	"downloads.pr.proper.same_group_only.label": "Samo ispravak iz iste grupe",
-	"downloads.pr.proper.take_any.desc": "Ispravljeno ponovo izdanje istog koraka zamjenjuje datoteku, čak i kad je već dovoljno dobra.",
+	"downloads.pr.proper.take_any.desc": "Ispravljeno ponovo izdanje istog koraka zamjenjuje datoteku, čak i kad je već dovoljno dobra. Kopija iz druge grupe mora imati i najmanje isto toliko bodova.",
 	"downloads.pr.proper.take_any.label": "Zamijeni bilo kojom ispravljenom kopijom",
 	"downloads.pr.removedTrait": "Tvoja osobina koja je uklonjena",
 	"downloads.pr.steps.1080p_bluray": "1080p Blu-ray",

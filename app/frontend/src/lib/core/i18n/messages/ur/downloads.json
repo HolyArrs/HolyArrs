@@ -1021,7 +1021,7 @@
 	"downloads.pr.proper.prefer_only.label": "درست شدہ کاپیاں ترجیح، مگر ان کے لیے کبھی نہ بدلیں",
 	"downloads.pr.proper.same_group_only.desc": "صرف اسی گروپ کی درست شدہ کاپی جس نے موجودہ فائل بنائی، اس کی جگہ لیتی ہے۔",
 	"downloads.pr.proper.same_group_only.label": "صرف اسی گروپ کی درستی",
-	"downloads.pr.proper.take_any.desc": "اسی درجے کی درست شدہ دوبارہ ریلیز فائل کی جگہ لیتی ہے، چاہے وہ کافی اچھی ہو چکی ہو۔",
+	"downloads.pr.proper.take_any.desc": "اسی درجے کی درست شدہ دوبارہ ریلیز فائل کی جگہ لیتی ہے، چاہے وہ کافی اچھی ہو چکی ہو۔ دوسرے گروپ کی کاپی کے پوائنٹس بھی کم از کم اتنے ہی ہونے چاہییں۔",
 	"downloads.pr.proper.take_any.label": "کسی بھی درست شدہ کاپی سے بدلیں",
 	"downloads.pr.removedTrait": "آپ کی ایک ہٹائی گئی خصوصیت",
 	"downloads.pr.steps.1080p_bluray": "1080p Blu-ray",

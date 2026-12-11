@@ -1021,7 +1021,7 @@
 	"downloads.pr.proper.prefer_only.label": "ပြင်ထားသော မိတ္တူကို ပိုနှစ်သက်၊ ၎င်းအတွက် အစားမထိုး",
 	"downloads.pr.proper.same_group_only.desc": "လက်ရှိဖိုင်ကို ပြုလုပ်သော group မှ ပြင်ထားသော မိတ္တူသာ အစားထိုးသည်။",
 	"downloads.pr.proper.same_group_only.label": "group တူမှ ပြင်ဆင်မှုသာ",
-	"downloads.pr.proper.take_any.desc": "အဆင့်တူ ပြင်ဆင်ပြီး ပြန်ထုတ်မှုက လုံလောက်ပြီးနောက်တွင်ပင် ဖိုင်ကို အစားထိုးသည်။",
+	"downloads.pr.proper.take_any.desc": "အဆင့်တူ ပြင်ဆင်ပြီး ပြန်ထုတ်မှုက လုံလောက်ပြီးနောက်တွင်ပင် ဖိုင်ကို အစားထိုးသည်။ အခြား group မှ မိတ္တူသည် အနည်းဆုံး ထိုမျှ ရမှတ်လည်း ရရမည်။",
 	"downloads.pr.proper.take_any.label": "ပြင်ထားသော မိတ္တူမည်သည်ဖြင့်မဆို အစားထိုး",
 	"downloads.pr.removedTrait": "ဖယ်ရှားထားသော သင့်လက္ခဏာ",
 	"downloads.pr.steps.1080p_bluray": "1080p Blu-ray",

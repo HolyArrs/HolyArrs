@@ -1021,7 +1021,7 @@
 	"downloads.pr.proper.prefer_only.label": "გასწორებული ასლების უპირატესობა, ჩანაცვლების გარეშე",
 	"downloads.pr.proper.same_group_only.desc": "მხოლოდ იმ ჯგუფის გასწორებული ასლი ცვლის ფაილს, რომელმაც მიმდინარე ფაილი შექმნა.",
 	"downloads.pr.proper.same_group_only.label": "მხოლოდ იმავე ჯგუფის გასწორება",
-	"downloads.pr.proper.take_any.desc": "იმავე საფეხურის გასწორებული ხელახალი რელიზი ცვლის ფაილს, მაშინაც კი, როცა ის საკმარისად კარგია.",
+	"downloads.pr.proper.take_any.desc": "იმავე საფეხურის გასწორებული ხელახალი რელიზი ცვლის ფაილს, მაშინაც კი, როცა ის საკმარისად კარგია. სხვა ჯგუფის ასლს ასევე სულ მცირე იმდენივე ქულა უნდა ჰქონდეს.",
 	"downloads.pr.proper.take_any.label": "ნებისმიერი გასწორებული ასლით ჩანაცვლება",
 	"downloads.pr.removedTrait": "თქვენი წაშლილი ნიშანი",
 	"downloads.pr.steps.1080p_bluray": "1080p Blu-ray",
