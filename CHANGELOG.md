@@ -12,6 +12,7 @@ All notable changes to HolyArrs are listed here. The format follows [Keep a Chan
 - The container log shows each step while HolyArrs updates its data. ([#1324](https://github.com/HolyArrs/HolyArrs/issues/1324))
 - Feed checks no longer grab movies that aren't kept up to date. ([#1705](https://github.com/HolyArrs/HolyArrs/issues/1705)) [@ahatzz11]
 - Renaming a file keeps its release group when the release name ends in an indexer tag. ([#1706](https://github.com/HolyArrs/HolyArrs/issues/1706)) [@ahatzz11]
+- Small look fixes: the page no longer shifts sideways while it loads, button labels never split mid-word, a cover that fails to load no longer leaves a broken box, "Today" in This week uses the theme's red, and reviewer initials are easier to read.
 
 ## [1.3.32] - 2026-12-08
 ### Added
