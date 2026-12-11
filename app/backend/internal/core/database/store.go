@@ -79,8 +79,8 @@ type Store struct {
 	main   *writer
 	events *writer
 	// hooks are told about every Event after it is stored.
-	hookMu  sync.RWMutex
-	hooks   []func(Event)
+	hookMu    sync.RWMutex
+	hooks     []func(Event)
 	filesOnce sync.Once
 	filesCh   chan struct{}
 	// rollback is true on an Unraid user share, where both files use a
