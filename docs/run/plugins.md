@@ -68,10 +68,8 @@ Developer mode is for people building their own plugin. It runs unsigned plugins
 
 - **Stop** shuts the plugin down. It stays installed and shows **Stopped**.
 - **Start** runs it again.
-- **Open** shows on a running plugin that adds its own page. It opens that page; the sidebar never lists plugin pages.
-- **Remove** asks what to do with its settings:
-  - **Keep for later** deletes the plugin but saves its settings, so a new install picks them up.
-  - **Sign out and delete** signs the plugin out of any account it uses and deletes everything it saved.
+- **Open** shows on a running plugin that adds its own page. It opens that page; the sidebar never lists plugin pages. HolyArrs tells the page which theme you picked, so a plugin page with light and dark colours follows your HolyArrs theme, not your device's.
+- **Remove** asks you to confirm, then deletes the plugin, its settings and everything it saved. A new install starts with fresh settings.
 
 ## Notices on the page
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bridgeCall, cardLink, openCall, playerCall } from './plugin-cards.ts';
+import { bridgeCall, cardLink, openCall, playerCall, themedPage } from './plugin-cards.ts';
 
 describe('plugin cards', () => {
 	it.each([
@@ -81,5 +81,14 @@ describe('plugin page open messages', () => {
 		expect(openCall(msg({ id: 1, open: '/library' }, frame, 'https://evil.example'), frame)).toBeNull();
 		expect(openCall(msg({ open: '/library' }), frame)).toBeNull();
 		expect(openCall(msg({ id: 1, method: 'GET', path: '/api/v1/titles' }), frame)).toBeNull();
+	});
+});
+
+describe('themedPage', () => {
+	it('adds the theme picked in HolyArrs to the page address', () => {
+		expect(themedPage('/api/v1/plugin-page-files/tok/index.html', 'dark')).toBe('/api/v1/plugin-page-files/tok/index.html?theme=dark');
+		expect(themedPage('/api/v1/plugin-page-files/tok/index.html?v=2', 'light')).toBe('/api/v1/plugin-page-files/tok/index.html?v=2&theme=light');
+		expect(themedPage('/p/index.html#top', 'dark')).toBe('/p/index.html?theme=dark#top');
+		expect(themedPage('/p/index.html?v=2#a#b', 'light')).toBe('/p/index.html?v=2&theme=light#a#b');
 	});
 });
