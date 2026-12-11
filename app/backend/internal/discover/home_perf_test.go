@@ -207,13 +207,7 @@ func TestHomeNewSeasonsUsesItemsAirIndex(t *testing.T) {
 	until := database.FormatTime(now.AddDate(0, 0, homeSeasonDays))
 	where := "t.state != 'removed' AND t.kind IN ('movie','show','artist')"
 
-	rows, err := s.Read().QueryContext(context.Background(), `EXPLAIN QUERY PLAN
-		SELECT t.id, t.name, t.year, t.backdrop, t.logo, t.artwork, p.number, min(i.air_date) AS first, i.air_timed, i.air_day
-		FROM parts p JOIN titles t ON t.id = p.title_id JOIN items i ON i.part_id = p.id
-		WHERE p.id IN (SELECT DISTINCT part_id FROM items WHERE kind = 'episode' AND part_id IS NOT NULL AND air_date >= ? AND air_date <= ?)
-		AND p.kind = 'season' AND p.number > 1 AND t.kind = 'show' AND i.air_date IS NOT NULL AND `+where+`
-		GROUP BY p.id HAVING first >= ? AND first <= ?
-		ORDER BY first DESC, t.id`, from, until, from, until)
+	rows, err := s.Read().QueryContext(context.Background(), "EXPLAIN QUERY PLAN "+homeNewSeasonsSQL(where), from, until, from, until)
 	if err != nil {
 		t.Fatal(err)
 	}

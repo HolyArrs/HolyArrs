@@ -502,12 +502,7 @@ func homeNewSeasons(ctx context.Context, db *sql.DB, where string, args []any, n
 	qArgs = append(qArgs, from, until)
 	qArgs = append(qArgs, args...)
 	qArgs = append(qArgs, from, until)
-	rows, err := db.QueryContext(ctx, `SELECT t.id, t.name, t.year, t.backdrop, t.logo, t.artwork, p.number, min(i.air_date) AS first, i.air_timed, i.air_day
-		FROM parts p JOIN titles t ON t.id = p.title_id JOIN items i ON i.part_id = p.id
-		WHERE p.id IN (SELECT DISTINCT part_id FROM items WHERE kind = 'episode' AND part_id IS NOT NULL AND air_date >= ? AND air_date <= ?)
-		AND p.kind = 'season' AND p.number > 1 AND t.kind = 'show' AND i.air_date IS NOT NULL AND `+where+`
-		GROUP BY p.id HAVING first >= ? AND first <= ?
-		ORDER BY first DESC, t.id`, qArgs...)
+	rows, err := db.QueryContext(ctx, homeNewSeasonsSQL(where), qArgs...)
 	if err != nil {
 		return nil, err
 	}
@@ -538,6 +533,17 @@ func homeNewSeasons(ctx context.Context, db *sql.DB, where string, args []any, n
 		out = append(out, c)
 	}
 	return out, rows.Err()
+}
+
+// homeNewSeasonsSQL is the query of homeNewSeasons, on its own so the test
+// reads the plan of the query that really runs.
+func homeNewSeasonsSQL(where string) string {
+	return `SELECT t.id, t.name, t.year, t.backdrop, t.logo, t.artwork, p.number, min(i.air_date) AS first, i.air_timed, i.air_day
+		FROM parts p JOIN titles t ON t.id = p.title_id JOIN items i ON i.part_id = p.id
+		WHERE p.id IN (SELECT DISTINCT part_id FROM items WHERE kind = 'episode' AND part_id IS NOT NULL AND air_date >= ? AND air_date <= ?)
+		AND p.kind = 'season' AND p.number > 1 AND t.kind = 'show' AND i.air_date IS NOT NULL AND ` + where + `
+		GROUP BY p.id HAVING first >= ? AND first <= ?
+		ORDER BY first DESC, t.id`
 }
 
 // homeFollows is Following: the shows and artists the person follows,
