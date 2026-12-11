@@ -47,6 +47,8 @@ type slotCtx struct {
 	hasFile bool
 	// listing is a search that only lists Releases for a person to pick from.
 	listing bool
+	// searched: the Releases came from a search for this Title, not a feed.
+	searched bool
 	// from is how the Slot's copy picks its Sources; a feed sets it.
 	from copySources
 	// note is what a feed pick for the Slot says about the Sources it was matched from.
@@ -187,6 +189,9 @@ func (s *Searcher) judgeAll(ctx context.Context, c slotCtx, all []found, out, ha
 		rels[i] = mediafiles.ReleaseFacts{Name: f.item.Title, Parse: p, Size: f.item.Size, Protocol: f.item.Protocol, Seeders: f.item.Seeders, ClaimedSeeders: f.item.ClaimedSeeders,
 			PublishedAt: f.item.Published, InfoHash: f.item.InfoHash, SourcePriority: f.src.Priority, Freeleech: f.item.Freeleech, Dangerous: bad.has(listingHash(f.item.InfoHash, f.item.Link), f.item.Title)}
 		m := mediafiles.MatchRelease(p, []mediafiles.TitleRef{ref})
+		if m.Conf == releasename.Guess && m.Title != nil && p.Year.Value == 0 && c.searched && !p.IsShow() && (c.ti.Kind == "" || c.ti.Kind == "movie") {
+			m = s.nameShared(ctx, c.ti.ID, p, m)
+		}
 		// A local name the matcher cannot read ("La Mummia Il Ritorno") is
 		// still this movie when the Source's id for it is this movie's.
 		byID := m.Title == nil && outSince != nil && (f.byID || sameMovieID(c.ti, f.item))
