@@ -139,3 +139,19 @@ func TestOneFileHoldsAlbum(t *testing.T) {
 		t.Error("a one-track release is not an image")
 	}
 }
+
+// TestAlbumSearch_OneFileTurnedDown checks the whole path of issue 2043: a release listed with one file for a five-track album is marked a single image and the default never rule turns it down, while the same name with a file per track is taken.
+func TestAlbumSearch_OneFileTurnedDown(t *testing.T) {
+	name := "Velvet Cartography - Low Tide Atlas (2019) [FLAC] [Vinyl] [24bit]"
+	for _, c := range []struct {
+		files string
+		never bool
+	}{{"#1", true}, {"#5", false}} {
+		ms := &musicServer{answer: func(url.Values) []string { return []string{name + c.files} }}
+		f := seedArtist(t, ms.start(t))
+		_ = f.albumJob(t, &Searcher{Store: f.s}, lta, nil)
+		if r := relByName(t, f.fixture, name); hasCode(r, "hard.never:single_image") != c.never {
+			t.Errorf("%s files: never rule %v, want %v: %v", c.files, !c.never, c.never, reasonCodes(r))
+		}
+	}
+}

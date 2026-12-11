@@ -67,10 +67,21 @@ func tooLongForTrack(fileMS, trackMS int) string {
 	return "the file plays " + lengthWords(fileMS/1000) + " but the track is " + lengthWords(trackMS/1000) + "; likely a whole album in one file"
 }
 
-// wholeAlbumFile is tooLongForTrack for a plan step: the file's play length against the length of the tracks it targets.
-func wholeAlbumFile(music bool, st mediafiles.PlanStep, slots map[int64]*showSlot) string {
+// wholeAlbumFile says why a music file is a whole album rather than the track it was matched to: one audio file with a cue sheet beside it for an album of three or more tracks, or a play length far over the tracks it targets.
+func wholeAlbumFile(music bool, st mediafiles.PlanStep, slots map[int64]*showSlot, cands []Candidate) string {
 	if !music {
 		return ""
+	}
+	audio, cue := 0, false
+	for _, c := range cands {
+		ext := strings.ToLower(filepath.Ext(c.Path))
+		if audioExt[ext] {
+			audio++
+		}
+		cue = cue || ext == ".cue"
+	}
+	if audio == 1 && cue && len(slots) >= 3 {
+		return "one audio file with a cue sheet: the whole album in one file, not one file per track"
 	}
 	want := 0
 	for _, id := range st.TargetSlotIDs {
@@ -79,4 +90,13 @@ func wholeAlbumFile(music bool, st mediafiles.PlanStep, slots map[int64]*showSlo
 		}
 	}
 	return tooLongForTrack(tags.LengthFile(st.SourceFile), want)
+}
+
+// allSlotIDs lists every Slot a download fills.
+func allSlotIDs(slots map[int64]*showSlot) []int64 {
+	ids := make([]int64, 0, len(slots))
+	for id := range slots {
+		ids = append(ids, id)
+	}
+	return ids
 }

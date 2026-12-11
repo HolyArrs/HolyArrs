@@ -237,8 +237,8 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			delete(olds, i)
 			continue
 		}
-		if w := wholeAlbumFile(music, plan[i], slots); w != "" {
-			markLied(slots, plan[i].TargetSlotIDs, w)
+		if w := wholeAlbumFile(music, plan[i], slots, cands); w != "" {
+			markLied(slots, allSlotIDs(slots), w) // the whole download is the wrong shape, not this one track
 			plan[i].Method, plan[i].TargetPath = "refuse", ""
 			plan[i].Why = append(plan[i].Why, w)
 			delete(olds, i)
