@@ -397,17 +397,17 @@
 	.fail, .sm.fail { color: var(--fail); }
 	.warn, .sm.warn { color: var(--wait); }
 	.sk { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
-	.sk i { display: block; height: 12px; border-radius: 6px; background: var(--sk-base); }
+	.sk i { display: block; height: 12px; border-radius: var(--r-sm); background: var(--sk-base); }
 	.sk i + i { width: 60%; }
 	.sk i + i + i { width: 40%; }
 
-	.life { position: absolute; left: 18px; right: 18px; bottom: 6px; display: flex; gap: 2px; height: 4px; border-radius: 4px; overflow: hidden; background: var(--track); }
+	.life { position: absolute; left: 18px; right: 18px; bottom: 6px; display: flex; gap: 2px; height: 4px; border-radius: calc(4px * var(--radius-scale, 1)); overflow: hidden; background: var(--track); }
 	.life i { display: block; min-width: 2px; flex-basis: 0; }
 	.life .used { flex: none; border-radius: inherit; background: #1ea9be; }
 	.life .used.warning { background: var(--wait); }
 	.life .used.error { background: var(--fail); }
 	.life.pips { gap: 3px; background: none; }
-	.life.pips i { flex: 1; border-radius: 4px; background: var(--ok); }
+	.life.pips i { flex: 1; border-radius: calc(4px * var(--radius-scale, 1)); background: var(--ok); }
 	.life.pips i.bad { background: var(--wait); }
 	.life.pips i.off { background: var(--track); }
 	.pic .sm { color: rgb(255 255 255 / 86%); font: 600 12px / 1.3 var(--font-ui); -webkit-line-clamp: 1; line-clamp: 1; }
@@ -422,18 +422,18 @@
 	.tile.art .sm { color: rgb(255 255 255 / 82%); }
 
 	.ask-stack { margin-top: auto; display: flex; align-items: center; }
-	.ask-stack img { width: 38px; height: auto; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 7px; margin-inline-start: -12px; background: var(--surface-3); box-shadow: 0 0 0 2.5px var(--sheet-b), 0 6px 14px -4px rgb(0 0 0 / 35%); }
+	.ask-stack img { width: 38px; height: auto; aspect-ratio: 2 / 3; object-fit: cover; border-radius: calc(7px * var(--radius-scale, 1)); margin-inline-start: -12px; background: var(--surface-3); box-shadow: 0 0 0 2.5px var(--sheet-b), 0 6px 14px -4px rgb(0 0 0 / 35%); }
 	.ask-stack img:first-child { margin-inline-start: 0; }
-	.ask-stack b { min-width: 30px; height: 30px; margin-inline-start: 10px; padding: 0 8px; display: grid; place-items: center; border-radius: 999px; background: var(--well); box-shadow: inset 0 0 0 1px var(--line); color: var(--text); font: var(--t-footnote); font-weight: 700; font-variant-numeric: tabular-nums; }
+	.ask-stack b { min-width: 30px; height: 30px; margin-inline-start: 10px; padding: 0 8px; display: grid; place-items: center; border-radius: var(--r-pill); background: var(--well); box-shadow: inset 0 0 0 1px var(--line); color: var(--text); font: var(--t-footnote); font-weight: 700; font-variant-numeric: tabular-nums; }
 
 	/* Coming this week: the count with the next posters beside it, each a fixed size so nothing moves as they load. */
 	.wk { margin-top: auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; min-width: 0; }
 	.wk .num { margin-top: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 	.wk-pics { flex: none; display: flex; }
-	.wk-pics img { width: 30px; height: 45px; object-fit: cover; border-radius: 6px; margin-inline-start: -10px; background: var(--surface-3); box-shadow: 0 0 0 2px var(--sheet-b), 0 6px 14px -4px rgb(0 0 0 / 35%); }
+	.wk-pics img { width: 30px; height: 45px; object-fit: cover; border-radius: var(--r-sm); margin-inline-start: -10px; background: var(--surface-3); box-shadow: 0 0 0 2px var(--sheet-b), 0 6px 14px -4px rgb(0 0 0 / 35%); }
 	.wk-pics img:first-child { margin-inline-start: 0; }
 	.dl .num, .dl > .word { margin-top: 14px; }
-	.flow { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-radius: 12px; background: var(--well); box-shadow: inset 0 0 0 1px var(--line); }
+	.flow { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-radius: var(--r-card); background: var(--well); box-shadow: inset 0 0 0 1px var(--line); }
 	.flow li { position: relative; min-width: 0; padding: 9px 12px; display: flex; flex-direction: column; gap: 2px; }
 	.flow li + li::before { content: ''; position: absolute; inset-inline-start: 0; top: 10px; bottom: 10px; width: 1px; background: var(--line); }
 	.flow b { font: 700 18px / 1.1 var(--font-display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
@@ -442,16 +442,16 @@
 	.dl-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 10px; font: var(--t-footnote); }
 	.dl-list b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.dl-list span { color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-	.pb { grid-column: 1 / -1; display: block; height: 4px; border-radius: 4px; background: var(--track); overflow: hidden; }
+	.pb { grid-column: 1 / -1; display: block; height: 4px; border-radius: calc(4px * var(--radius-scale, 1)); background: var(--track); overflow: hidden; }
 	.pb i { display: block; height: 100%; border-radius: inherit; background: var(--info); }
 	.quiet { margin-top: 14px; font: var(--t-callout); color: var(--text-muted); }
 
 	/* Dark theme's red and amber are light colours, so the digits go dark there to stay readable. */
-	.count { flex: none; min-width: 24px; height: 24px; padding: 0 7px; display: grid; place-items: center; border-radius: 999px; background: var(--fail); color: light-dark(#fff, #17171b); font: 700 12px / 1 var(--font-ui); font-variant-numeric: tabular-nums; }
+	.count { flex: none; min-width: 24px; height: 24px; padding: 0 7px; display: grid; place-items: center; border-radius: var(--r-pill); background: var(--fail); color: light-dark(#fff, #17171b); font: 700 12px / 1 var(--font-ui); font-variant-numeric: tabular-nums; }
 	.count.wait { background: var(--wait); }
 	.fixes { list-style: none; margin: 10px -8px 0; padding: 0; display: flex; flex-direction: column; min-height: 0; }
 	.fixes li + li { box-shadow: inset 0 1px 0 var(--line); }
-	.fix { display: flex; align-items: center; gap: 12px; min-height: 50px; padding: 0 8px; border-radius: 10px; color: inherit; transition: background var(--dur-fast) var(--ease-out); }
+	.fix { display: flex; align-items: center; gap: 12px; min-height: 50px; padding: 0 8px; border-radius: var(--r-btn); color: inherit; transition: background var(--dur-fast) var(--ease-out); }
 	.fix:hover { background: var(--well); }
 	.fix:focus-visible, .more:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 	.tone { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--fail); }
@@ -461,18 +461,26 @@
 	.ft b { font: 600 14px / 1.3 var(--font-ui); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.ft > span:last-child { font: var(--t-footnote); color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.fa { flex: none; display: inline-flex; align-items: center; gap: 2px; color: var(--text-muted); font: 500 13px / 1 var(--font-ui); white-space: nowrap; }
-	.more { position: relative; margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 2px; min-height: 28px; border-radius: 8px; color: var(--accent-text); font: 600 13px / 1 var(--font-ui); }
+	.more { position: relative; margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 2px; min-height: 28px; border-radius: calc(8px * var(--radius-scale, 1)); color: var(--accent-text); font: 600 13px / 1 var(--font-ui); }
 	.more::after { content: ''; position: absolute; inset: -8px 0; }
 	.more:hover { text-decoration: underline; text-underline-offset: 3px; }
 	.rest-ok { margin-top: auto; display: flex; align-items: center; gap: 8px; font: var(--t-footnote); color: var(--text-muted); }
 	.passed { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; overflow: hidden; }
-	.passed li { display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 10px 0 8px; border-radius: 999px; background: var(--well); box-shadow: inset 0 0 0 1px var(--line); font: var(--t-footnote); color: var(--text-muted); white-space: nowrap; }
+	.passed li { display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 10px 0 8px; border-radius: var(--r-pill); background: var(--well); box-shadow: inset 0 0 0 1px var(--line); font: var(--t-footnote); color: var(--text-muted); white-space: nowrap; }
 	.passed li :global(.icon) { color: var(--ok); }
 	.again { margin-top: 12px; }
 	.meta { display: flex; align-items: center; gap: 6px; margin-top: 0; }
 
 	/* Two columns (a narrow window, a tablet, a phone): the big tiles keep their two-by-two, the tall one becomes one row, an odd last tile spans the row, and everything inside a tile takes its compact size (the rows are 132px here). */
-	@container home (max-width: 900px) {
+	/* Four columns on a narrow area: smaller titles, so every tile name stays on one line. */
+	@container home (min-width: 761px) and (max-width: 1000px) {
+		.tile { padding-inline: 14px; }
+		.head { gap: 8px; }
+		.lab { font-size: 13px; }
+		.word { font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+		.num { font-size: 32px; }
+	}
+	@container home (max-width: 760px) {
 		.bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 132px; gap: 10px; }
 		.tile.tall { grid-row: span 1; }
 		/* The Calendar keeps its two rows here too; the eight-tile shape leaves room for it. */
@@ -485,7 +493,7 @@
 		.word { font-size: 17px; }
 		.life { left: 14px; right: 14px; bottom: 5px; height: 3px; }
 		.sm { line-height: 1.3; }
-		.ask-stack img { width: 32px; margin-inline-start: -10px; border-radius: 6px; }
+		.ask-stack img { width: 32px; margin-inline-start: -10px; border-radius: var(--r-sm); }
 		.ask-stack b { min-width: 26px; height: 26px; margin-inline-start: 8px; }
 		.wk-pics img { width: 26px; height: 39px; margin-inline-start: -8px; }
 		.dl .num, .dl > .word { margin-top: 10px; }
@@ -507,7 +515,7 @@
 		.stat:not(.dl, .big, .tall) > .num, .stat:not(.dl, .big, .tall) > .word { min-height: 38px; margin-top: 6px; }
 }
 	/* Two columns on a wide screen: a little taller, so pictures are not thin strips. */
-	@container home (min-width: 560px) and (max-width: 900px) {
+	@container home (min-width: 560px) and (max-width: 760px) {
 		.bento { grid-auto-rows: 150px; }
 }
 	/* Phones: smaller request posters, so a two-line note under them stays inside the tile in long languages. */
@@ -516,6 +524,10 @@
 		.ask-stack img:first-child { margin-inline-start: 0; }
 		.ask-stack b { min-width: 24px; height: 24px; margin-inline-start: 6px; }
 }
+	/* Phones: a tile's small line stays on one line, so the two tiles side by side line up. */
+	@container home (max-width: 760px) {
+		.sm { display: block; white-space: nowrap; text-overflow: ellipsis; }
+	}
 	/* A small phone (360): the tile names still fit. */
 	@container home (max-width: 340px) {
 		.tile { padding-inline: 12px; }
@@ -534,7 +546,7 @@
 	.up-t span { font: var(--t-footnote); color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	@container home (max-width: 700px) {
 }
-	.segs i { height: 4px; border-radius: 2px; background: var(--track); }
+	.segs i { height: 4px; border-radius: calc(2px * var(--radius-scale, 1)); background: var(--track); }
 	.steps a { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 10px; border-radius: var(--r-btn); color: var(--text); font: var(--t-callout); font-weight: 500; }
 	.steps a:hover { background: var(--well); }
 	.steps a:focus-visible { outline: none; box-shadow: var(--focus-ring); }

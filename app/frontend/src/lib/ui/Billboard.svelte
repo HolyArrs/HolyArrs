@@ -231,7 +231,7 @@
 <style>
 	.ui-billboard {
 		--hero-ink: var(--on-art-ink, #0b0b0c);
-		--hero-r: 24px;
+		--hero-r: calc(24px * var(--radius-scale, 1));
 		position: relative; isolation: isolate; overflow: hidden;
 		margin: 8px 0 0;
 		border-radius: var(--hero-r);
@@ -287,7 +287,7 @@
 	.ui-billboard :global(.ui-trailer + .shade) { z-index: 1; }
 	.ui-billboard :global(.ctl) { z-index: 4; }
 	@media (max-width: 767px) {
-		.ui-billboard { --hero-r: 16px; height: auto; min-height: min(560px, 120vw); }
+		.ui-billboard { --hero-r: calc(16px * var(--radius-scale, 1)); height: auto; min-height: min(560px, 120vw); }
 		.content { width: 100%; padding: 64px var(--gutter) 24px; }
 		.top { left: var(--gutter); }
 		/* Phones: the main button shares one row with the round buttons, as the trailer already does. */
@@ -298,7 +298,7 @@
 	}
 	/* Minimal look: a compact flat card with a small poster instead of the big art. */
 	.ui-billboard.minimal { --hero-ink: #161618; min-height: 0; overflow: visible; flex-direction: row; align-items: center; justify-content: flex-start; gap: clamp(16px, 2vw, 28px); padding: clamp(16px, 2vw, 28px); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 8%); }
-	.thumb { position: relative; flex: none; width: clamp(96px, 9vw, 148px); aspect-ratio: 2 / 3; overflow: hidden; border-radius: 10px; background: rgb(255 255 255 / 6%); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 10%); }
+	.thumb { position: relative; flex: none; width: clamp(96px, 9vw, 148px); aspect-ratio: 2 / 3; overflow: hidden; border-radius: var(--r-btn); background: rgb(255 255 255 / 6%); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 10%); }
 	.thumb.sq { aspect-ratio: 1; }
 	.thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 	.minimal .content { --title-h: clamp(32px, 3.6vw, 56px); flex: 1 1 auto; width: auto; min-width: 0; max-width: 640px; padding: 0; }
@@ -310,9 +310,9 @@
 	/* A wide title logo may ask for most of the screen; keep it inside the text column. */
 	.minimal .heading :global(.bb-logo img) { max-width: min(100%, 420px) !important; min-height: 0; }
 	@media (max-width: 767px) {
-		.ui-billboard.minimal { --hero-r: 16px; min-height: 0; align-items: flex-start; gap: 14px; padding: 16px; }
+		.ui-billboard.minimal { --hero-r: calc(16px * var(--radius-scale, 1)); min-height: 0; align-items: flex-start; gap: 14px; padding: 16px; }
 		.ui-billboard.minimal { gap: 12px; }
-		.minimal .thumb { width: 64px; border-radius: 8px; }
+		.minimal .thumb { width: 64px; border-radius: calc(8px * var(--radius-scale, 1)); }
 		.minimal .actions { --hero-btn: 38px; gap: 6px; }
 		.minimal .actions :global(.ui-act:not(.primary):not(.round)) { padding: 0 14px 0 12px; }
 		.minimal .content { width: auto; padding: 0; }

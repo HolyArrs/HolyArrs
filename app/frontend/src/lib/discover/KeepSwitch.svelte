@@ -129,10 +129,10 @@ asks first, and ticking seasons or episodes by hand replaces it. -->
 
 <style>
 	/* Segments of 34px (two for a movie, three for a show); the knob (24px) sits centred in the chosen one. */
-	.ksw { position: relative; flex: none; display: grid; grid-template-columns: repeat(var(--n), 34px); height: 30px; border-radius: 99px; background: var(--ok); transition: background var(--dur) var(--ease-out); }
+	.ksw { position: relative; flex: none; display: grid; grid-template-columns: repeat(var(--n), 34px); height: 30px; border-radius: calc(99px * var(--radius-scale, 1)); background: var(--ok); transition: background var(--dur) var(--ease-out); }
 	.ksw.off { background: color-mix(in srgb, var(--text) 18%, transparent); }
 	.ksw.working { opacity: 0.7; }
-	.seg { position: relative; display: grid; place-items: center; padding: 0; border: 0; border-radius: 99px; background: none; color: #fff; cursor: pointer; }
+	.seg { position: relative; display: grid; place-items: center; padding: 0; border: 0; border-radius: calc(99px * var(--radius-scale, 1)); background: none; color: #fff; cursor: pointer; }
 	.seg + .seg::before { content: ''; position: absolute; left: 0; top: 7px; bottom: 7px; width: 1px; background: rgb(255 255 255 / 32%); }
 	.seg[aria-disabled='true'] { cursor: not-allowed; }
 	.seg:focus-visible { outline: 2px solid var(--focus, var(--accent)); outline-offset: -2px; }

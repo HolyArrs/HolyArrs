@@ -11,7 +11,7 @@
 	import ScopeDetails from './ScopeDetails.svelte';
 	import PluginPagesLinks from './PluginPagesLinks.svelte';
 	import PluginActivity from './PluginActivity.svelte';
-	import { abilities, categoryLabel, categoryOf, developers, pluginAbout, pluginState, offReason, safeLink, noLockNotice, shownName, shownVersion, freshUpdate, shortCount, shortDate, pluginIcon, devPicture, devLink, isProject, brokenPics as broken, showsSigned } from './view.ts';
+	import { scopeLines, abilities, categoryLabel, categoryOf, developers, pluginAbout, pluginState, offReason, safeLink, noLockNotice, shownName, shownVersion, freshUpdate, shortCount, shortDate, pluginIcon, devPicture, devLink, isProject, brokenPics as broken, showsSigned } from './view.ts';
 	import Avatar from '#lib/ui/Avatar.svelte';
 	import ClampText from './ClampText.svelte';
 	import type { Plugin, PluginOverview } from './types.ts';
@@ -24,6 +24,7 @@
 	const name = $derived(shownName(p));
 	const devs = $derived(developers(p));
 	const can = $derived(canGiven ?? abilities(p));
+	const scopeCount = $derived(scopeLines(p.scope_groups).length);
 	const repo = $derived(safeLink(p.repo));
 	const shortRepo = $derived(repo ? repo.replace(/^https:\/\/(www\.)?(github\.com\/)?/, '') : '');
 	// The Source chip shows only the repo's own name (owner/name in its tooltip).
@@ -106,7 +107,8 @@
 		{#if noLockTag}<details class="xs nolock" data-testid="plugin-nolock"><summary><Icon name="info" size={13} />{t('plugins.noLockTag')}</summary><p class="small">{noLockNotice(noLockReason)} {t('plugins.noLockRisk')}</p><a class="small" href={NO_LOCK_DOCS} target="_blank" rel="noopener noreferrer" data-testid="plugin-nolock-docs">{t('plugins.noLockLearn')}<Icon name="arrowUpRight" size={13} /></a></details>{/if}
 	</div>
 	<section class="cell a-about"><h3>{t('plugins.secAbout')}</h3><ClampText lines={4}>{#each aboutParas as para, i (i)}<p class="small body" dir="auto">{para}</p>{/each}</ClampText></section>
-	<section class="cell a-reach" data-testid="plugin-reach"><h3>{t('plugins.secAccess')}</h3><ul class="can small fit-grid" style:--fit-col="230px">{#each can as c (c)}<li class:wide={c.length > 80}><Icon name="check" size={15} /><span dir="auto">{c}</span></li>{/each}</ul><ScopeDetails {p} {noCaps} />{#if p.installed}<PluginPagesLinks id={p.id} /><PluginActivity id={p.id} />{/if}</section>
+	<section class="cell a-reach" data-testid="plugin-reach"><h3>{t('plugins.secAccess')}</h3><ul class="can small fit-grid" style:--fit-col="230px">{#each can as c (c)}<li class:wide={c.length > 80}><Icon name="check" size={15} /><span dir="auto">{c}</span></li>{/each}</ul><ScopeDetails {p} {noCaps} part="warn" />{#if p.installed}<PluginPagesLinks id={p.id} /><PluginActivity id={p.id} />{/if}</section>
+	{#if scopeCount}<section class="cell a-scopes" data-testid="plugin-scope-table"><h3>{t('plugins.scopeDetails')}</h3><ScopeDetails {p} part="list" /></section>{/if}
 	<section class="cell a-facts"><h3>{t('plugins.secDetails')}</h3><dl class="facts xs chipfacts" data-testid="plugin-chips">{@render factRows()}</dl></section>
 	{#if extra}<div class="a-extra">{@render extra()}</div>{/if}
 </div>
@@ -147,19 +149,19 @@
 	.a-extra { grid-column: 1 / -1; min-width: 0; }
 	/* A long line (a list of hosts) spans the card instead of growing tall; it is never cut short. */
 	.can li.wide, .can li:only-child { grid-column: 1 / -1; }
-	.a-about { grid-area: ab; } .a-reach { grid-area: rc; } .a-facts { grid-area: fc; }
+	.a-about { grid-area: ab; } .a-reach { grid-area: rc; } .a-facts { grid-area: fc; } .a-scopes { grid-area: sc; }
 	.cell { display: grid; gap: var(--s-2); min-width: 0; align-content: start; }
 	.cell h3 { margin: 0; font-size: 12px; font-weight: 600; color: var(--text-muted); letter-spacing: normal; }
 	.dense .dname { font-size: 22px; }
 	.dense .facts { gap: 6px var(--s-3); }
 	.devlbl { flex-basis: 100%; font-size: 12px; }
 	.devlist { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-	.devlist .dev { padding: 2px 10px 2px 2px; border-radius: 999px; background: var(--surface-2); box-shadow: 0 0 0 1px var(--line); }
-	.ccat { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 16%, var(--surface-2)); color: var(--text); font-weight: 600; }
+	.devlist .dev { padding: 2px 10px 2px 2px; border-radius: var(--r-pill); background: var(--surface-2); box-shadow: 0 0 0 1px var(--line); }
+	.ccat { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: var(--r-pill); background: color-mix(in srgb, var(--accent) 16%, var(--surface-2)); color: var(--text); font-weight: 600; }
 	/* The buttons are pills, like the card's Install; every action button has the same size, padding, type and radius. */
 	.pills :global(.ui-btn) { box-sizing: border-box; height: 32px; min-height: 32px; min-width: 0; padding: 0 14px; gap: 5px; font-size: 13px; font-weight: 600; line-height: 1; }
 	.pills :global(.ui-btn svg) { width: 14px; height: 14px; }
-	.pills :global(.ui-btn) { border-radius: 999px; }
+	.pills :global(.ui-btn) { border-radius: var(--r-pill); }
 	/* Detail chips: always one row. Narrower dialogs get smaller chips; the repo name, then downloads, shorten with an ellipsis; Contact turns to its icon on a phone. */
 	.a-facts { container-type: inline-size; }
 	.dense .chipfacts { display: flex; flex-wrap: nowrap; gap: 6px; overflow: hidden; padding: 1px; --cfs: 12px; --cpx: 10px; }
@@ -177,15 +179,15 @@
 	.chipfacts dt { display: none; }
 	.chipfacts dd.fresh { background: color-mix(in srgb, var(--ok) 18%, var(--surface-2)); box-shadow: 0 0 0 1px color-mix(in srgb, var(--ok) 40%, var(--line)); }
 	.stars { display: inline-flex; align-items: center; gap: 3px; margin-left: 6px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
-	.chipfacts dd { display: inline-flex; align-items: center; min-height: 24px; padding: 2px var(--cpx); border-radius: 999px; background: var(--surface-2); box-shadow: 0 0 0 1px var(--line); }
+	.chipfacts dd { display: inline-flex; align-items: center; min-height: 24px; padding: 2px var(--cpx); border-radius: var(--r-pill); background: var(--surface-2); box-shadow: 0 0 0 1px var(--line); }
 	/* P6b square hero: a narrower dialog; the band holds logo, name, developer, category, Signed and the buttons under the name; then detail chips, About, Can access. */
-	.pv11 { position: relative; grid-template-columns: minmax(0, 1fr); grid-template-areas: 'hd' 'ac' 'fc' 'ab' 'rc'; row-gap: var(--s-4); }
-	.pv11::before { content: ''; grid-row: 1 / 3; grid-column: 1 / -1; align-self: stretch; margin: -4px; border-radius: 14px; background: var(--surface-2); }
+	.pv11 { position: relative; grid-template-columns: minmax(0, 1fr); grid-template-areas: 'hd' 'ac' 'fc' 'ab' 'rc' 'sc'; row-gap: var(--s-4); }
+	.pv11::before { content: ''; grid-row: 1 / 3; grid-column: 1 / -1; align-self: stretch; margin: -4px; border-radius: calc(14px * var(--radius-scale, 1)); background: var(--surface-2); }
 	.pv11 .dhead { grid-row: 1; z-index: 1; padding: var(--s-4) 48px 0 var(--s-4); align-items: flex-start; }
 	.pv11 .acts { grid-row: 2; z-index: 1; padding: 0 var(--s-4) var(--s-4); margin-top: calc(-1 * var(--s-2)); }
 	.pv11 .shut { position: absolute; top: 10px; inset-inline-end: 10px; z-index: 2; }
 	.pv11 .devlbl, .pv11 .a-facts h3 { display: none; }
-	.pv11 .devs .dev { padding: 2px 10px 2px 2px; border-radius: 999px; background: var(--surface-1); box-shadow: 0 0 0 1px var(--line); }
+	.pv11 .devs .dev { padding: 2px 10px 2px 2px; border-radius: var(--r-pill); background: var(--surface-1); box-shadow: 0 0 0 1px var(--line); }
 	.pv11 .devlist .dev { background: var(--surface-1); }
 	.pv11 .a-about .body { font-size: 14px; line-height: 1.5; }
 	.pv11 .can { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-4); }
@@ -193,13 +195,13 @@
 	.pills :global(.ui-btn:not(.primary)) { background: var(--surface-1); box-shadow: 0 0 0 1px var(--line-strong), 0 1px 2px rgb(0 0 0 / 0.10); }
 	.pills :global(.ui-btn:not(.primary):hover:not(:disabled)) { background: var(--surface-2); }
 	/* Why a plugin is off: a small chip, not loose text. */
-	.schip { align-self: center; display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 12px 0 10px; border-radius: 999px; background: color-mix(in srgb, var(--wait) 14%, var(--surface-1)); box-shadow: 0 0 0 1px color-mix(in srgb, var(--wait) 32%, var(--line)); color: var(--text); font-size: 12px; font-weight: 600; }
+	.schip { align-self: center; display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 12px 0 10px; border-radius: var(--r-pill); background: color-mix(in srgb, var(--wait) 14%, var(--surface-1)); box-shadow: 0 0 0 1px color-mix(in srgb, var(--wait) 32%, var(--line)); color: var(--text); font-size: 12px; font-weight: 600; }
 	.meta .schip { min-height: 22px; padding: 0 8px 0 7px; font-size: 11px; }
 	.schip > span { display: inline-block; }
 	.schip > span::first-letter { text-transform: uppercase; }
 	.schip :global(svg) { flex: none; color: var(--wait); }
 	/* Source chip: the one link to the plugin's repo, so it reads as a button. */
-	.src { font: inherit; border: 0; display: inline-flex; align-items: center; gap: 6px; min-height: 24px; max-width: 100%; padding: 0 var(--cpx, 10px); border-radius: 999px; background: var(--surface-1); font-size: var(--cfs, inherit); white-space: nowrap; box-shadow: 0 0 0 1px var(--line-strong); color: var(--text); font-weight: 600; text-decoration: none; cursor: pointer; transition: background-color 150ms ease, box-shadow 150ms ease; }
+	.src { font: inherit; border: 0; display: inline-flex; align-items: center; gap: 6px; min-height: 24px; max-width: 100%; padding: 0 var(--cpx, 10px); border-radius: var(--r-pill); background: var(--surface-1); font-size: var(--cfs, inherit); white-space: nowrap; box-shadow: 0 0 0 1px var(--line-strong); color: var(--text); font-weight: 600; text-decoration: none; cursor: pointer; transition: background-color 150ms ease, box-shadow 150ms ease; }
 	.src:hover { background: var(--surface-2); box-shadow: 0 0 0 1px var(--text-muted, var(--line-strong)); }
 	.src:focus-visible { outline: 2px solid var(--accent, currentColor); outline-offset: 2px; }
 	.src .rn { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -215,11 +217,11 @@
 	/* S1 soft material: the icon itself, blurred and enlarged, under a frosted layer, as behind an Apple TV app page. */
 	/* S2 tinted glass: the icon's colour washes the whole top of the dialog and fades into the page. */
 	/* S3 bezel tray: a tinted plate set in the grey tray; About and Can access sit in their own plates. */
-	.s3 .wash { margin: -4px; border-radius: 24px; background: radial-gradient(120% 120% at 0% 0%, color-mix(in srgb, var(--tint, var(--surface-2)) 22%, var(--surface-1)), var(--surface-1) 70%); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07), 0 0 0 1px var(--line), 0 14px 32px -20px rgb(0 0 0 / 0.5); }
-	.s3.pv11 .a-about, .s3.pv11 .a-reach, .s3.pv11 .a-extra :global(.approve) { padding: 14px 16px; border-radius: 20px; background: var(--surface-1); box-shadow: 0 0 0 1px var(--line); }
+	.s3 .wash { margin: -4px; border-radius: calc(24px * var(--radius-scale, 1)); background: radial-gradient(120% 120% at 0% 0%, color-mix(in srgb, var(--tint, var(--surface-2)) 22%, var(--surface-1)), var(--surface-1) 70%); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07), 0 0 0 1px var(--line), 0 14px 32px -20px rgb(0 0 0 / 0.5); }
+	.s3.pv11 .a-about, .s3.pv11 .a-reach, .s3.pv11 .a-scopes, .s3.pv11 .a-extra :global(.approve) { padding: 14px 16px; border-radius: var(--r-modal); background: var(--surface-1); box-shadow: 0 0 0 1px var(--line); }
 	.s3 .chipfacts dd { background: var(--surface-1); }
 	/* S4: S3's raised panels, with S2's wash of the icon colour across the header. */
-	.s4 .wash { margin: -4px; border-radius: 24px; background: linear-gradient(180deg, color-mix(in srgb, var(--tint, var(--surface-2)) 30%, var(--surface-1)) 0%, color-mix(in srgb, var(--tint, var(--surface-2)) 10%, var(--surface-1)) 75%, var(--surface-1) 100%); }
+	.s4 .wash { margin: -4px; border-radius: calc(24px * var(--radius-scale, 1)); background: linear-gradient(180deg, color-mix(in srgb, var(--tint, var(--surface-2)) 30%, var(--surface-1)) 0%, color-mix(in srgb, var(--tint, var(--surface-2)) 10%, var(--surface-1)) 75%, var(--surface-1) 100%); }
 	.s3 .dhead .pic { border-radius: 22%; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08), 0 12px 24px -10px rgb(0 0 0 / 0.5); }
 	.s3 .cell h3 { font-size: 12px; font-weight: 600; letter-spacing: 0.02em; color: var(--text-muted); }
 	/* The dialog's parts come in one after another the first time it opens. */
@@ -229,20 +231,23 @@
 		.s3 > .a-facts { animation-delay: 110ms; }
 		.s3 > .a-about { animation-delay: 160ms; }
 		.s3 > .a-reach { animation-delay: 210ms; }
+		.s3 > .a-scopes { animation-delay: 260ms; }
 	}
 	@keyframes part-in { from { opacity: 0; transform: translateY(8px); filter: blur(4px); } }
 	/* Wide window (fit-to-screen): About beside Can access, approvals across the bottom, so nothing scrolls on desktop. */
 	@media (min-width: 1100px) {
-		.dense.pv11.pv11 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: 'hd hd' 'ac ac' 'fc fc' 'ab rc' 'ex rc'; }
+		.dense.pv11.pv11 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: 'hd hd' 'ac ac' 'fc fc' 'ab rc' 'ex rc' 'sc sc'; }
 		/* The two columns end on one line: About (and Your choices under it, when a plugin waits for approval) is as tall as Can access. */
 		.pv11 .a-about, .pv11 .a-reach { align-self: stretch; }
 		/* Language Packs: its languages run across the whole window, under two cards of one height. */
-		.dense.pv11.pv11.wide-extra { grid-template-areas: 'hd hd' 'ac ac' 'fc fc' 'ab rc' 'ex ex'; }
+		/* No approvals under About: About takes the whole height beside Can access, so both cards end on one line. */
+		.dense.pv11.pv11:not(:has(> .a-extra > *)) { grid-template-areas: 'hd hd' 'ac ac' 'fc fc' 'ab rc' 'sc sc'; }
+		.dense.pv11.pv11.wide-extra { grid-template-areas: 'hd hd' 'ac ac' 'fc fc' 'ab rc' 'ex ex' 'sc sc'; }
 		.pv11 .a-extra { grid-area: ex; display: grid; align-self: stretch; }
-		.pv11 .can { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+		.pv11 .can { grid-template-columns: minmax(0, 1fr); }
 	}
 	@media (max-width: 860px) {
-		.dense.pv11.pv11 { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'hd' 'ac' 'fc' 'ab' 'rc'; }
+		.dense.pv11.pv11 { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'hd' 'ac' 'fc' 'ab' 'rc' 'sc'; }
 		.pv11 .can { grid-template-columns: minmax(0, 1fr); }
 	}
 </style>

@@ -2,6 +2,8 @@ package accounts
 
 import (
 	"bytes"
+	"context"
+	"database/sql"
 	"encoding/json"
 	"os"
 	"path/filepath"
@@ -21,8 +23,8 @@ func TestThemeFilesMatchWebApp(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(ents) != len(webEnts) || len(ents) != 9 {
-		t.Fatalf("theme files: server %d, web app %d, want 9", len(ents), len(webEnts))
+	if len(ents) != len(webEnts) || len(ents) != len(builtInIDs)+1 {
+		t.Fatalf("theme files: server %d, web app %d, want %d", len(ents), len(webEnts), len(builtInIDs)+1)
 	}
 	for _, e := range ents {
 		ours, _ := themeFiles.ReadFile("themes/" + e.Name())
@@ -34,7 +36,7 @@ func TestThemeFilesMatchWebApp(t *testing.T) {
 }
 
 func TestBuiltInThemesAreClean(t *testing.T) {
-	if len(builtIn) != 8 || builtIn[0].ID != "holyarrs" {
+	if len(builtIn) != 6 || builtIn[0].ID != "holyarrs" {
 		t.Fatalf("built-ins: %d, first %q", len(builtIn), builtIn[0].ID)
 	}
 	for _, th := range builtIn {
@@ -87,7 +89,7 @@ func TestCheckThemeHostileInput(t *testing.T) {
 	if th.Type.Weight != 900 || th.Type.Tracking != 0 || th.Type.Display != "geist" || th.Type.Uppercase {
 		t.Fatalf("type: %+v", th.Type)
 	}
-	if th.Shape != (themeShape{0, 2, "soft"}) || th.Effects.Glass || th.Effects.Pattern != "none" {
+	if th.Shape != (themeShape{0, 2, "soft", "modern"}) || th.Effects.Glass || th.Effects.Pattern != "none" {
 		t.Fatalf("shape/effects: %+v %+v", th.Shape, th.Effects)
 	}
 	out, _ := json.Marshal(th)
@@ -150,35 +152,45 @@ func TestMyThemeRoutes(t *testing.T) {
 		t.Fatalf("fresh: %d %s", resp.StatusCode, out)
 	}
 	// A Kid picks their own look.
-	if resp, out := kid.do(t, f, "PUT", "/api/v1/my/theme", `{"id":"holiday","mode":"dark","accent":"#00ff88","colour_blind":true}`); resp.StatusCode != 200 || !strings.Contains(out, `"id":"holiday"`) || !strings.Contains(out, `"saved":true`) {
+	if resp, out := kid.do(t, f, "PUT", "/api/v1/my/theme", `{"id":"christmas","mode":"dark","accent":"#00ff88","colour_blind":true}`); resp.StatusCode != 200 || !strings.Contains(out, `"id":"christmas"`) || !strings.Contains(out, `"saved":true`) {
 		t.Fatalf("kid pick: %d %s", resp.StatusCode, out)
 	}
-	for _, bad := range []string{`{"id":"nope"}`, `{"id":"neon","mode":"sepia"}`, `{"id":"neon","accent":"red"}`, `{"id":"neon","accent":"url(x)"}`, `{"id":"neon","mine":999}`} {
+	for _, bad := range []string{`{"id":"nope"}`, `{"id":"matrix","mode":"sepia"}`, `{"id":"matrix","accent":"red"}`, `{"id":"matrix","accent":"url(x)"}`, `{"id":"matrix","mine":999}`} {
 		if resp, _ := kid.do(t, f, "PUT", "/api/v1/my/theme", bad); resp.StatusCode != 400 {
 			t.Errorf("%s: %d", bad, resp.StatusCode)
 		}
 	}
 	// Only the owner or an admin sets the default.
-	if resp, _ := kid.do(t, f, "PUT", "/api/v1/settings/theme", `{"id":"neon"}`); resp.StatusCode != 403 {
+	if resp, _ := kid.do(t, f, "PUT", "/api/v1/settings/theme", `{"id":"matrix"}`); resp.StatusCode != 403 {
 		t.Fatalf("kid set the default: %d", resp.StatusCode)
 	}
 	if resp, _ := kid.do(t, f, "GET", "/api/v1/settings/theme", ""); resp.StatusCode != 403 {
 		t.Fatalf("kid read the default setting: %d", resp.StatusCode)
 	}
-	if resp, out := own.do(t, f, "PUT", "/api/v1/settings/theme", `{"id":"paper","mode":"light"}`); resp.StatusCode != 200 {
+	if resp, out := own.do(t, f, "PUT", "/api/v1/settings/theme", `{"id":"ocean","mode":"light"}`); resp.StatusCode != 200 {
 		t.Fatalf("owner default: %d %s", resp.StatusCode, out)
 	}
-	if resp, out := own.do(t, f, "GET", "/api/v1/settings/theme", ""); resp.StatusCode != 200 || !strings.Contains(out, `"id":"paper"`) {
+	if resp, out := own.do(t, f, "GET", "/api/v1/settings/theme", ""); resp.StatusCode != 200 || !strings.Contains(out, `"id":"ocean"`) {
 		t.Fatalf("owner reads the default: %d %s", resp.StatusCode, out)
 	}
-	if _, out := own.do(t, f, "GET", "/api/v1/my/theme", ""); !strings.Contains(out, `"pick":{"id":"paper","mode":"light"`) {
+	if _, out := own.do(t, f, "GET", "/api/v1/my/theme", ""); !strings.Contains(out, `"pick":{"id":"ocean","mode":"light"`) {
 		t.Fatalf("owner without a pick gets the default: %s", out)
 	}
-	if _, out := kid.do(t, f, "GET", "/api/v1/my/theme", ""); !strings.Contains(out, `"pick":{"id":"holiday"`) || !strings.Contains(out, `"default":{"id":"paper"`) {
+	if _, out := kid.do(t, f, "GET", "/api/v1/my/theme", ""); !strings.Contains(out, `"pick":{"id":"christmas"`) || !strings.Contains(out, `"default":{"id":"ocean"`) {
 		t.Fatalf("kid keeps their pick: %s", out)
 	}
-	if resp, _ := own.do(t, f, "PUT", "/api/v1/settings/theme", `{"id":"neon","mine":1}`); resp.StatusCode != 400 {
+	if resp, _ := own.do(t, f, "PUT", "/api/v1/settings/theme", `{"id":"matrix","mine":1}`); resp.StatusCode != 400 {
 		t.Fatalf("own theme as default: %d", resp.StatusCode)
+	}
+	// A pick of a built-in that was later removed (sakura, neon...) gets the server default, keeping its mode and colour-blind setting.
+	if err := f.s.WriteCore(context.Background(), func(tx *sql.Tx) error {
+		_, err := tx.Exec(`UPDATE user_profiles SET theme = '{"id":"sakura","mode":"dark","colour_blind":true}' WHERE theme LIKE '%christmas%'`)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if _, out := kid.do(t, f, "GET", "/api/v1/my/theme", ""); !strings.Contains(out, `"pick":{"id":"ocean","mode":"dark"`) || !strings.Contains(out, `"colour_blind":true`) || strings.Contains(out, "sakura") {
+		t.Fatalf("removed built-in falls back to the default: %s", out)
 	}
 }
 
@@ -262,10 +274,10 @@ func TestSigninThemeAndCustomCSS(t *testing.T) {
 	if _, st := call(t, anon, "GET", f.srv.URL+"/api/v1/auth/state", "", nil); !strings.Contains(st, `"theme":{"id":"holyarrs","mode":"system"`) || strings.Contains(st, `"custom_css"`) {
 		t.Fatalf("state before a default: %s", st)
 	}
-	if resp, out := own.do(t, f, "PUT", "/api/v1/settings/theme", `{"id":"holiday","mode":"dark"}`); resp.StatusCode != 200 {
+	if resp, out := own.do(t, f, "PUT", "/api/v1/settings/theme", `{"id":"christmas","mode":"dark"}`); resp.StatusCode != 200 {
 		t.Fatalf("owner default: %d %s", resp.StatusCode, out)
 	}
-	if _, st := call(t, anon, "GET", f.srv.URL+"/api/v1/auth/state", "", nil); !strings.Contains(st, `"theme":{"id":"holiday","mode":"dark"`) {
+	if _, st := call(t, anon, "GET", f.srv.URL+"/api/v1/auth/state", "", nil); !strings.Contains(st, `"theme":{"id":"christmas","mode":"dark"`) {
 		t.Fatalf("sign-in pages get the default: %s", st)
 	}
 	if resp, _ := call(t, anon, "GET", f.srv.URL+"/api/v1/public/custom.css", "", nil); resp.StatusCode != 204 {
@@ -325,7 +337,7 @@ func TestPluginThemePickFallsBack(t *testing.T) {
 	if resp, out := own.do(t, f, "PUT", "/api/v1/my/theme", `{"id":"sunset","plugin":"sun-pack","mode":"light"}`); resp.StatusCode != 200 || !strings.Contains(out, `"plugin":"sun-pack"`) || !strings.Contains(out, `"theme":{`) {
 		t.Fatalf("pick: %d %s", resp.StatusCode, out)
 	}
-	for _, bad := range []string{`{"id":"sunset","plugin":"other"}`, `{"id":"neon","plugin":"sun-pack"}`} {
+	for _, bad := range []string{`{"id":"sunset","plugin":"other"}`, `{"id":"matrix","plugin":"sun-pack"}`} {
 		if resp, _ := own.do(t, f, "PUT", "/api/v1/my/theme", bad); resp.StatusCode != 400 {
 			t.Errorf("%s: %d", bad, resp.StatusCode)
 		}
@@ -341,5 +353,17 @@ func TestPluginThemePickFallsBack(t *testing.T) {
 	}
 	if _, out := own.do(t, f, "GET", "/api/v1/my/themes", ""); !strings.Contains(out, `"plugins":[]`) {
 		t.Fatalf("list after the plugin went: %s", out)
+	}
+}
+
+func TestCheckThemeControls(t *testing.T) {
+	for in, want := range map[string]string{`"classic"`: "classic", `"square"`: "square", `"bevel"`: "modern", `7`: "modern", `null`: "modern"} {
+		th, _, err := CheckTheme([]byte(`{"id":"x","name":"x","light":{},"shape":{"controls":` + in + `}}`))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if th.Shape.Controls != want {
+			t.Errorf("controls %s: got %q, want %q", in, th.Shape.Controls, want)
+		}
 	}
 }

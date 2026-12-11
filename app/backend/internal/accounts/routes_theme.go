@@ -77,6 +77,13 @@ func (a *Auth) getMyTheme(w http.ResponseWriter, r *http.Request) {
 	if s != "" && json.Unmarshal([]byte(s), &v.Pick) == nil {
 		v.Saved = true
 	}
+	if _, ok := BuiltInTheme(v.Pick.ID); !ok && v.Pick.Plugin == "" && v.Pick.Mine <= 0 {
+		// A built-in that was removed (neon, holiday, paper): the server default takes over,
+		// keeping the person's light/dark choice and colour-blind setting.
+		mode, cb := v.Pick.Mode, v.Pick.ColourBlind
+		v.Pick = v.Default
+		v.Pick.Mode, v.Pick.ColourBlind = mode, cb
+	}
 	if v.Pick.Plugin != "" {
 		if t, ok := a.pluginTheme(v.Pick.Plugin, v.Pick.ID); ok {
 			v.Theme = &t

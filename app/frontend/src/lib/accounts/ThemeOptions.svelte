@@ -55,14 +55,14 @@
 	</div>
 	<div class="row">
 		<label class="switch">
-			<input type="checkbox" checked={theme.colourBlind} data-testid="theme-colour-blind" onchange={(e) => switchTheme({ colourBlind: e.currentTarget.checked })} />
+			<input type="checkbox" checked={theme.colourBlind} data-testid="theme-colour-blind" onchange={(e) => switchTheme({ colourBlind: e.currentTarget.checked }, false)} />
 			<span class="sw" aria-hidden="true"></span>
 			<span class="say"><b>{t('accounts.theme.colourBlind')}</b><span class="hint">{t('accounts.theme.colourBlindDesc')}</span></span>
 		</label>
 	</div>
 	<div class="row">
 		<label class="switch">
-			<input type="checkbox" checked={theme.deviceOnly} data-testid="theme-device-only" onchange={(e) => switchTheme({ deviceOnly: e.currentTarget.checked })} />
+			<input type="checkbox" checked={theme.deviceOnly} data-testid="theme-device-only" onchange={(e) => switchTheme({ deviceOnly: e.currentTarget.checked }, false)} />
 			<span class="sw" aria-hidden="true"></span>
 			<span class="say"><b>{t('accounts.theme.deviceOnly')}</b><span class="hint">{t('accounts.theme.deviceOnlyDesc')}</span></span>
 		</label>
@@ -70,7 +70,7 @@
 </div>
 
 <style>
-	.rows { display: grid; }
+	.rows { display: grid; padding-bottom: 4px; margin-bottom: 8px; box-shadow: inset 0 -1px 0 var(--line); }
 	.row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding-block: 12px; }
 	.row + .row { box-shadow: inset 0 1px 0 var(--line); }
 	.say { display: grid; gap: 2px; min-width: min(100%, 220px); flex: 1 1 220px; }

@@ -389,6 +389,8 @@
 	.hrow:first-child { border-top: 0; }
 	.hico { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--fail); color: #fff; font: 700 12px/1 var(--font-ui); }
 	.hico.wait { background: var(--wait); }
+	/* The dark-mode status colours are bright, so the mark on them is dark. */
+	:global([data-theme='dark']) .hico { color: #000; }
 	.hmsg { min-width: 0; font-size: 14px; color: var(--text); }
 	.hk { color: var(--text-muted); }
 	.hr { display: block; font-size: 13px; color: var(--text-muted); overflow-wrap: anywhere; }

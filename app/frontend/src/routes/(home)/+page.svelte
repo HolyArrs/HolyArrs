@@ -551,7 +551,7 @@
 	.sm { margin-top: 5px; font: var(--t-footnote); color: var(--text-muted); overflow: hidden; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; }
 	.sm.two > span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 	.sk { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
-	.sk i { display: block; height: 12px; border-radius: 6px; background: var(--sk-base); }
+	.sk i { display: block; height: 12px; border-radius: var(--r-sm); background: var(--sk-base); }
 	.sk i + i { width: 60%; }
 
 	/* Picture tiles: the picture fills the tile; a glass pill says what it is and the title sits on a dark fade at the foot (white in both themes). */
@@ -570,7 +570,7 @@
 	/* A dark wordmark (black letters made for light posters) is drawn white, its shape unchanged, like on the title page. */
 	.pic .logo:global(.dark) { filter: brightness(0) invert(1) drop-shadow(0 2px 10px rgb(0 0 0 / 50%)); }
 	.pic .sm { color: rgb(255 255 255 / 86%); font: 600 12px / 1.3 var(--font-ui); -webkit-line-clamp: 1; line-clamp: 1; }
-	.ask-stack img { width: 38px; height: auto; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 7px; margin-inline-start: -12px; background: var(--surface-3); box-shadow: 0 0 0 2.5px var(--sheet-b), 0 6px 14px -4px rgb(0 0 0 / 35%); }
+	.ask-stack img { width: 38px; height: auto; aspect-ratio: 2 / 3; object-fit: cover; border-radius: calc(7px * var(--radius-scale, 1)); margin-inline-start: -12px; background: var(--surface-3); box-shadow: 0 0 0 2.5px var(--sheet-b), 0 6px 14px -4px rgb(0 0 0 / 35%); }
 	.ask-stack img:first-child { margin-inline-start: 0; }
 	.flow span { font: var(--t-footnote); color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.dl-list span { color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -586,7 +586,7 @@
 		.pic.big .nm { font-size: 26px; }
 		.pic.big .logo { max-height: 72px; }
 		.sm { line-height: 1.3; }
-		.ask-stack img { width: 32px; margin-inline-start: -10px; border-radius: 6px; }
+		.ask-stack img { width: 32px; margin-inline-start: -10px; border-radius: var(--r-sm); }
 }
 	/* Phones: the big tiles have less room, so two downloads show and the problem rows keep only their arrow. */
 	@container home (max-width: 560px) {
@@ -610,7 +610,7 @@
 	.up { display: flex; flex-direction: column; gap: 12px; }
 	.up-head { display: flex; align-items: baseline; gap: 12px; }
 	.up-head h2 { font: var(--t-title2); letter-spacing: var(--t-title2-track); }
-	.up-more { position: relative; margin-inline-start: auto; display: inline-flex; align-items: center; gap: 2px; min-height: 32px; color: var(--accent-text); font: var(--t-subhead); font-weight: 600; border-radius: 8px; }
+	.up-more { position: relative; margin-inline-start: auto; display: inline-flex; align-items: center; gap: 2px; min-height: 32px; color: var(--accent-text); font: var(--t-subhead); font-weight: 600; border-radius: calc(8px * var(--radius-scale, 1)); }
 	.up-more::after { content: ''; position: absolute; inset: -6px 0; }
 	.up-more:hover { text-decoration: underline; text-underline-offset: 3px; }
 	.up-list { list-style: none; margin: 0; padding: 6px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 6px; border-radius: calc(20px * var(--radius-scale)); background: linear-gradient(180deg, var(--sheet-a), var(--sheet-b)); box-shadow: var(--edge), var(--drop); }
@@ -618,10 +618,10 @@
 	.up-list li:nth-child(n + 3) { box-shadow: inset 0 1px 0 var(--line); }
 	/* An odd last line takes the whole width, so the sheet has no empty half. */
 	.up-list li:last-child:nth-child(odd) { grid-column: 1 / -1; }
-	.up-line { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 0 10px; border-radius: 14px; color: inherit; transition: background var(--dur-fast) var(--ease-out); }
+	.up-line { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 0 10px; border-radius: calc(14px * var(--radius-scale, 1)); color: inherit; transition: background var(--dur-fast) var(--ease-out); }
 	.up-line:hover { background: var(--well); }
 	.up-line:focus-visible, .up-more:focus-visible { outline: none; box-shadow: var(--focus-ring); }
-	.up-th { flex: none; width: 68px; aspect-ratio: 16 / 9; display: grid; place-items: center; border-radius: 8px; overflow: hidden; background: var(--surface-3); color: var(--text-faint); box-shadow: 0 0 0 1px var(--line); }
+	.up-th { flex: none; width: 68px; aspect-ratio: 16 / 9; display: grid; place-items: center; border-radius: calc(8px * var(--radius-scale, 1)); overflow: hidden; background: var(--surface-3); color: var(--text-faint); box-shadow: 0 0 0 1px var(--line); }
 	.up-th img { width: 100%; height: 100%; object-fit: cover; object-position: center 28%; }
 	.up-t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
 	.up-t b { font: 600 14px / 1.3 var(--font-ui); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -642,7 +642,7 @@
 	.kicker { color: var(--text-muted); font: var(--t-subhead); font-variant-numeric: tabular-nums; }
 	.setup h2 { font: var(--t-title2); letter-spacing: var(--t-title2-track); }
 	.segs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; width: 100%; }
-	.segs i { height: 4px; border-radius: 2px; background: var(--track); }
+	.segs i { height: 4px; border-radius: calc(2px * var(--radius-scale, 1)); background: var(--track); }
 	.segs i.on { background: var(--ok); }
 	.steps { list-style: none; margin: 0 -10px -6px; padding: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 4px; }
 	.steps li { min-width: 0; }

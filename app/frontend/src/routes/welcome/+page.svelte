@@ -578,7 +578,7 @@
 	.sheet.glass {
 		--pad: clamp(22px, 4vw, 34px);
 		padding: var(--pad);
-		border-radius: 28px;
+		border-radius: calc(28px * var(--radius-scale, 1));
 		background: rgb(14 14 18 / 0.46);
 		-webkit-backdrop-filter: blur(40px) saturate(1.7) brightness(0.72);
 		backdrop-filter: blur(40px) saturate(1.7) brightness(0.72);
@@ -621,7 +621,7 @@
 	.sheet > :global(.card) {
 		position: relative;
 		border: 0;
-		border-radius: 24px;
+		border-radius: calc(24px * var(--radius-scale, 1));
 		background: var(--surface-1);
 		box-shadow: var(--shadow-card), 0 0 0 1px var(--line);
 		padding: clamp(18px, 4vw, 28px);
@@ -665,7 +665,7 @@
 	.head h1:focus { outline: none; }
 	/* Done with steps left: each one a row that opens its Settings page. */
 	.todo { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-	.todo a, .todo-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 0 16px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line); color: var(--text); font: 600 15px/1.2 var(--font-ui); text-decoration: none; }
+	.todo a, .todo-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 0 16px; border-radius: calc(14px * var(--radius-scale, 1)); background: var(--surface-2); border: 1px solid var(--line); color: var(--text); font: 600 15px/1.2 var(--font-ui); text-decoration: none; }
 	@media (hover: hover) { .todo a:hover { border-color: var(--line-strong); } }
 	.todo a:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 	.todo :global(svg) { color: var(--text-muted); }

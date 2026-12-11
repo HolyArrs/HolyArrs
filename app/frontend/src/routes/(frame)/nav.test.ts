@@ -118,7 +118,8 @@ describe('shell helpers', () => {
 	it('maps widths to shell modes', () => {
 		expect(shellMode(390)).toBe('phone');
 		expect(shellMode(834)).toBe('tablet');
-		expect(shellMode(1024)).toBe('desktop');
+		expect(shellMode(1024)).toBe('tablet');
+		expect(shellMode(1120)).toBe('desktop');
 	});
 	it('sends the logo Home for everyone', () => {
 		expect(homeHref()).toBe('/');

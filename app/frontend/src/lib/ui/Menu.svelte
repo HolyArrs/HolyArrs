@@ -124,7 +124,7 @@
 
 <style>
 	.ui-menu { display: flex; flex-direction: column; outline: none; }
-	.item { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 36px; padding-inline: 8px 10px; border-radius: 8px; color: var(--text); font: var(--t-callout); font-size: 15px; text-align: start; }
+	.item { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 36px; padding-inline: 8px 10px; border-radius: calc(8px * var(--radius-scale, 1)); color: var(--text); font: var(--t-callout); font-size: 15px; text-align: start; }
 	.item:hover, .item:focus-visible { background: var(--surface-3); outline: none; box-shadow: none; }
 	.item:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
 	.item[aria-disabled='true'] { opacity: var(--disabled-opacity); cursor: not-allowed; }

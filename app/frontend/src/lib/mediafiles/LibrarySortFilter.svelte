@@ -161,7 +161,7 @@
 	.sf-filter .sf-h { margin-inline: 2px; }
 	.sf-sort .sf-sep:first-of-type { margin-top: 10px; }
 	.sf-sep { height: 1px; margin: 6px 8px; background: var(--line); }
-	.sf-o { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 32px; padding: 0 8px; border-radius: 8px; color: var(--text); font: 500 13.5px/1.2 var(--font-ui); text-align: left; transition: background-color 120ms ease; }
+	.sf-o { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 32px; padding: 0 8px; border-radius: calc(8px * var(--radius-scale, 1)); color: var(--text); font: 500 13.5px/1.2 var(--font-ui); text-align: left; transition: background-color 120ms ease; }
 	.sf-o + .sf-o { margin-top: 2px; }
 	.sf-link { text-decoration: none; }
 	.sf-link .sf-tick { color: var(--text-muted); }

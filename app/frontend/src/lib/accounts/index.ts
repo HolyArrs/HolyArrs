@@ -77,6 +77,8 @@ export type { RecentWay } from './recent-people.ts';
 export type { ThemeChoice } from './theme.svelte.ts';
 export { motionPref, setMotionPref } from './motion-pref.svelte.ts';
 export type { MotionChoice } from './motion-pref.svelte.ts';
+export { particlesPref, setParticlesPref, setParticlesAmount } from './particles-pref.svelte.ts';
+export { default as ThemeParticles } from './ThemeParticles.svelte';
 export type { Way } from './signin-art.ts';
 export { createSigninWays } from './signin-ways.svelte.ts';
 export { default as NewPeopleCard } from './NewPeopleCard.svelte';

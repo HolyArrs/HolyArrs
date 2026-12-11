@@ -249,6 +249,7 @@ asked_by
 asked_names
 askers
 asks
+assets
 at
 atmos
 attemptedValue
@@ -527,6 +528,7 @@ deb
 decade
 decided_at
 decided_by
+decor
 deezer
 default
 default_off
@@ -579,6 +581,7 @@ diskspace1
 diskspace2
 dismissed
 display
+displayFont
 display_name
 display_priorities
 display_priority
@@ -637,6 +640,7 @@ duration
 each_limit
 early_release_grace_hours
 echoed
+edge
 edition
 edition_count
 editions
@@ -1522,6 +1526,8 @@ outside_lists
 outside_order
 outside_recent
 overlap
+overridable
+overrides
 overview
 overviewTranslations
 own_copy
@@ -1569,6 +1575,7 @@ part
 part_fingerprint
 part_id
 partial
+particles
 parts
 pass_mark_episode
 pass_mark_movie
@@ -1950,6 +1957,7 @@ secret
 secret_set
 secrets_set
 section
+sections
 secure_url
 security
 seed
@@ -2095,6 +2103,7 @@ sort-name
 sortName
 sortTitle
 sort_name
+sound
 source
 sourceName
 sourceTitle
@@ -2177,6 +2186,7 @@ summary
 support_email
 support_url
 sure
+surface
 switch
 symlink
 sync

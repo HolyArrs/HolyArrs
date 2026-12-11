@@ -113,7 +113,7 @@
 <style>
 	.pills { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
 	.pills::-webkit-scrollbar { display: none; }
-	.pill { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 4px 14px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--text); font: var(--t-subhead); font-weight: 600; cursor: pointer; }
+	.pill { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 4px 14px; border: 1px solid var(--line); border-radius: var(--r-pill); background: transparent; color: var(--text); font: var(--t-subhead); font-weight: 600; cursor: pointer; }
 	.pill[aria-pressed='true'] { background: var(--text); color: var(--bg); border-color: var(--text); }
 	.pill:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 	/* Touch targets grow by min-height because the scrolling row would clip extra padding. */
@@ -123,7 +123,7 @@
 	/* Hidden from view but kept for screen readers; the pills already name the row. */
 	.seasons :global(.ui-shelf header) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 	.ep { display: flex; flex-direction: column; gap: 4px; min-width: 0; align-self: start; }
-	.still { position: relative; display: block; aspect-ratio: 16 / 9; margin-bottom: 6px; border-radius: 10px; overflow: hidden; background: var(--surface-2); }
+	.still { position: relative; display: block; aspect-ratio: 16 / 9; margin-bottom: 6px; border-radius: var(--r-btn); overflow: hidden; background: var(--surface-2); }
 	.still img { position: relative; width: 100%; height: 100%; object-fit: cover; }
 	.ep-name { font: 600 15px/1.3 var(--font-ui); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.ep-text { margin: 2px 0 0; color: var(--text-muted); font: 400 13.5px/1.4 var(--font-ui); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }

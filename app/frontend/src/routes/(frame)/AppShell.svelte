@@ -46,6 +46,6 @@
 	}
 	.scrim { position: fixed; inset: 0; z-index: 39; background: var(--scrim); border: 0; animation: fade var(--dur-fast) var(--ease-out) both; }
 	@keyframes fade { from { opacity: 0; } }
-	@media (min-width: 768px) and (max-width: 1023px) { .ui-shell { --space: var(--sidebar-collapsed); } }
+	@media (min-width: 768px) and (max-width: 1119px) { .ui-shell { --space: var(--sidebar-collapsed); } }
 	@media (max-width: 767px) { .content { margin-inline-start: 0; } .scrim { display: none; } }
 </style>

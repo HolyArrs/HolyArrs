@@ -174,7 +174,7 @@
 {#if signedIn}<AlertsPanel before={feedPins.update ? [feedPins.update] : []} after={[...decisionPins(), ...(feedPins.clear ? [feedPins.clear] : [])]} />{/if}
 
 <style>
-	.alerts-demo { position: fixed; z-index: 89; inset-inline-end: 20px; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); padding: 8px 14px; border-radius: 999px; font: var(--t-subhead); font-weight: 600; color: #f5f5f7; background: rgb(30 30 34 / 80%); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: 0 6px 20px rgb(0 0 0 / 35%), inset 0 0 0 0.5px rgb(255 255 255 / 12%); }
+	.alerts-demo { position: fixed; z-index: 89; inset-inline-end: 20px; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); padding: 8px 14px; border-radius: var(--r-pill); font: var(--t-subhead); font-weight: 600; color: #f5f5f7; background: rgb(30 30 34 / 80%); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: 0 6px 20px rgb(0 0 0 / 35%), inset 0 0 0 0.5px rgb(255 255 255 / 12%); }
 	@media (max-width: 767px) { .alerts-demo { bottom: calc(var(--tabbar, 60px) + 12px + env(safe-area-inset-bottom, 0px)); } }
 	.toasts {
 		/* Undo the popover defaults: top right, just under the top bar. */
@@ -204,7 +204,7 @@
 	}
 	.slot { display: flex; flex-direction: column; }
 	/* "+N more": how many wait behind the two on screen; opens Recent alerts. */
-	.more { pointer-events: auto; align-self: center; padding: 6px 14px; border-radius: 999px; font: var(--t-footnote); font-weight: 600; color: #f5f5f7; background: rgb(28 28 32 / 86%); -webkit-backdrop-filter: blur(30px) saturate(180%); backdrop-filter: blur(30px) saturate(180%); box-shadow: 0 8px 24px rgb(0 0 0 / 32%), inset 0 0 0 0.5px rgb(255 255 255 / 12%); }
+	.more { pointer-events: auto; align-self: center; padding: 6px 14px; border-radius: var(--r-pill); font: var(--t-footnote); font-weight: 600; color: #f5f5f7; background: rgb(28 28 32 / 86%); -webkit-backdrop-filter: blur(30px) saturate(180%); backdrop-filter: blur(30px) saturate(180%); box-shadow: 0 8px 24px rgb(0 0 0 / 32%), inset 0 0 0 0.5px rgb(255 255 255 / 12%); }
 	.more:hover { background: rgb(44 44 50 / 86%); }
 	.more:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 	.toasts.in-win .slot { align-items: center; }

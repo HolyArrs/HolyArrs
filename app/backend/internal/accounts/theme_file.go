@@ -39,16 +39,30 @@ type themeSchema struct {
 		Tracking  []float64 `json:"tracking"`
 	} `json:"type"`
 	Shape struct {
-		Radius []float64 `json:"radius"`
-		Border []float64 `json:"border"`
-		Shadow []string  `json:"shadow"`
+		Radius   []float64 `json:"radius"`
+		Border   []float64 `json:"border"`
+		Shadow   []string  `json:"shadow"`
+		Controls []string  `json:"controls"`
 	} `json:"shape"`
 	Effects struct {
-		Glass   bool     `json:"glass"`
-		Glow    bool     `json:"glow"`
-		Pattern []string `json:"pattern"`
-		Motion  []string `json:"motion"`
+		Glass     bool      `json:"glass"`
+		Glow      bool      `json:"glow"`
+		Pattern   []string  `json:"pattern"`
+		Motion    []string  `json:"motion"`
+		Particles []string  `json:"particles"`
+		Amount    []float64 `json:"amount"`
+		Logo      []string  `json:"logo"`
 	} `json:"effects"`
+	// Sections are the optional engine blocks (surface, decor, backdrop...),
+	// each described the same way: a string list is a choice, a number list
+	// min/max/default, a bool a switch, and a string a kind of value
+	// ("colour", "asset:image", "dir", "text:40"). A nested object is a
+	// nested block.
+	Sections map[string]map[string]any `json:"sections"`
+	// Overridable are the sections light and dark may each change.
+	Overridable []string `json:"overridable"`
+	// Assets are the file kinds a theme may name, by extension.
+	Assets map[string][]string `json:"assets"`
 }
 
 // ThemeFile is a checked theme: data only, no CSS, code or addresses.
@@ -63,6 +77,18 @@ type ThemeFile struct {
 	Type    themeType         `json:"type"`
 	Shape   themeShape        `json:"shape"`
 	Effects themeEffects      `json:"effects"`
+	// The optional engine blocks (schema.json "sections"). Each keeps only
+	// the keys the theme set, cleaned; the app fills the rest from the
+	// schema defaults when it paints.
+	DisplayFont map[string]any `json:"displayFont,omitempty"`
+	Edge        map[string]any `json:"edge,omitempty"`
+	Surface     map[string]any `json:"surface,omitempty"`
+	Decor       map[string]any `json:"decor,omitempty"`
+	Particles   map[string]any `json:"particles,omitempty"`
+	Backdrop    map[string]any `json:"backdrop,omitempty"`
+	Sound       map[string]any `json:"sound,omitempty"`
+	// Overrides are per-mode changes to the overridable sections.
+	Overrides map[string]any `json:"overrides,omitempty"`
 }
 
 type themeType struct {
@@ -77,6 +103,9 @@ type themeShape struct {
 	Radius float64 `json:"radius"`
 	Border float64 `json:"border"`
 	Shadow string  `json:"shadow"`
+	// Controls is how buttons, toggles, tabs and fields are drawn: modern,
+	// square or classic, from a fixed list.
+	Controls string `json:"controls"`
 }
 
 type themeEffects struct {
@@ -84,6 +113,15 @@ type themeEffects struct {
 	Glow    bool   `json:"glow"`
 	Pattern string `json:"pattern"`
 	Motion  string `json:"motion"`
+	// Particles is a drawing the app's own code makes (snow, rain...),
+	// picked from a fixed list; a theme never brings its own.
+	Particles string `json:"particles"`
+	// Amount is how much of the particles, 0 to 100; 50 is the kind's own
+	// count, and a person's Particle amount scales it again.
+	Amount float64 `json:"amount"`
+	// Logo is a decoration the app draws on its own mark (a Santa hat),
+	// picked from a fixed list.
+	Logo string `json:"logo"`
 }
 
 // ThemeNudge is one value the check changed: text too faint to read, or a
@@ -155,15 +193,19 @@ func CheckTheme(b []byte) (ThemeFile, []ThemeNudge, error) {
 			Tracking:  math.Round(themeNum(ty["tracking"], themeRules.Type.Tracking)*1000) / 1000,
 		},
 		Shape: themeShape{
-			Radius: math.Round(themeNum(sh["radius"], themeRules.Shape.Radius)),
-			Border: math.Round(themeNum(sh["border"], themeRules.Shape.Border)),
-			Shadow: themePick(sh["shadow"], themeRules.Shape.Shadow),
+			Radius:   math.Round(themeNum(sh["radius"], themeRules.Shape.Radius)),
+			Border:   math.Round(themeNum(sh["border"], themeRules.Shape.Border)),
+			Shadow:   themePick(sh["shadow"], themeRules.Shape.Shadow),
+			Controls: themePick(sh["controls"], themeRules.Shape.Controls),
 		},
 		Effects: themeEffects{
-			Glass:   themeBool(ef["glass"], themeRules.Effects.Glass),
-			Glow:    themeBool(ef["glow"], themeRules.Effects.Glow),
-			Pattern: themePick(ef["pattern"], themeRules.Effects.Pattern),
-			Motion:  themePick(ef["motion"], themeRules.Effects.Motion),
+			Glass:     themeBool(ef["glass"], themeRules.Effects.Glass),
+			Glow:      themeBool(ef["glow"], themeRules.Effects.Glow),
+			Pattern:   themePick(ef["pattern"], themeRules.Effects.Pattern),
+			Motion:    themePick(ef["motion"], themeRules.Effects.Motion),
+			Particles: themePick(ef["particles"], themeRules.Effects.Particles),
+			Amount:    jsRound(themeNum(ef["amount"], themeRules.Effects.Amount)),
+			Logo:      themePick(ef["logo"], themeRules.Effects.Logo),
 		},
 	}
 	var nudged []ThemeNudge
@@ -175,6 +217,26 @@ func CheckTheme(b []byte) (ThemeFile, []ThemeNudge, error) {
 	}
 	if t.Light == nil && t.Dark == nil {
 		return ThemeFile{}, nil, errors.New("no colours")
+	}
+	sec := func(name string) map[string]any {
+		return cleanSection(themeObj(raw[name]), themeRules.Sections[name])
+	}
+	t.DisplayFont, t.Edge, t.Surface, t.Decor = sec("displayFont"), sec("edge"), sec("surface"), sec("decor")
+	t.Particles, t.Backdrop, t.Sound = sec("particles"), sec("backdrop"), sec("sound")
+	ov := map[string]any{}
+	for _, mode := range []string{"light", "dark"} {
+		m := map[string]any{}
+		for _, name := range themeRules.Overridable {
+			if c := cleanSection(themeObj(themeObj(themeObj(raw["overrides"])[mode])[name]), themeRules.Sections[name]); c != nil {
+				m[name] = c
+			}
+		}
+		if len(m) > 0 {
+			ov[mode] = m
+		}
+	}
+	if len(ov) > 0 {
+		t.Overrides = ov
 	}
 	return t, nudged, nil
 }
@@ -294,13 +356,14 @@ func themePalette(raw map[string]any, mode string, nudged *[]ThemeNudge) map[str
 		}
 		parsed[k] = c
 	}
-	// Backgrounds are read as solid: a see-through page colour would show whatever is behind the app.
+	// The page colour is read as solid: a see-through one would show whatever is behind the app.
+	page := parsed["bg"]
+	page[3] = 1
+	parsed["bg"] = page
+	// See-through surfaces (Glass) are read as they show: laid over the page colour.
 	var bgs []rgba
 	for _, k := range themeRules.ReadOn {
-		c := parsed[k]
-		c[3] = 1
-		parsed[k] = c
-		bgs = append(bgs, c)
+		bgs = append(bgs, over(parsed[k], page))
 	}
 	for _, k := range themeRules.MustRead {
 		fixed := nudgeColour(parsed[k], bgs, themeRules.MinContrast)
@@ -423,6 +486,102 @@ func themeObj(v any) map[string]any {
 	return m
 }
 
+// cleanSection keeps the keys of raw that spec knows and whose values check
+// out; nil when none do.
+func cleanSection(raw map[string]any, spec map[string]any) map[string]any {
+	if raw == nil || spec == nil {
+		return nil
+	}
+	out := map[string]any{}
+	for k, sv := range spec {
+		v, there := raw[k]
+		if !there {
+			continue
+		}
+		if c, ok := cleanValue(v, sv); ok {
+			out[k] = c
+		}
+	}
+	if len(out) == 0 {
+		return nil
+	}
+	return out
+}
+
+var (
+	themeAssetPathRe = regexp.MustCompile(`^([a-z0-9][a-z0-9-]{0,31}/)?[a-z0-9][a-z0-9_-]{0,63}\.([a-z0-9]{2,5})$`)
+	themeDirRe       = regexp.MustCompile(`^[a-z0-9][a-z0-9-]{0,31}/$`)
+)
+
+func cleanValue(v, spec any) (any, bool) {
+	switch s := spec.(type) {
+	case bool:
+		b, ok := v.(bool)
+		return b, ok
+	case map[string]any:
+		c := cleanSection(themeObj(v), s)
+		return c, c != nil
+	case []any:
+		if len(s) == 0 {
+			return nil, false
+		}
+		if _, isStr := s[0].(string); isStr {
+			str, _ := v.(string)
+			for _, x := range s {
+				if x == str {
+					return str, true
+				}
+			}
+			return nil, false
+		}
+		f, ok := v.(float64)
+		if !ok || math.IsNaN(f) || math.IsInf(f, 0) || len(s) != 3 {
+			return nil, false
+		}
+		lo, _ := s[0].(float64)
+		hi, _ := s[1].(float64)
+		return jsRound(clampF(f, lo, hi)*1000) / 1000, true
+	case string:
+		str, ok := v.(string)
+		if !ok {
+			return nil, false
+		}
+		switch {
+		case s == "colour":
+			c, ok := parseColour(str)
+			if !ok {
+				return nil, false
+			}
+			return formatColour(c), true
+		case s == "dir":
+			return str, themeDirRe.MatchString(str)
+		case strings.HasPrefix(s, "text:"):
+			n, _ := strconv.Atoi(strings.TrimPrefix(s, "text:"))
+			t := themeText(str, n)
+			return t, t != ""
+		case strings.HasPrefix(s, "asset:"):
+			return str, ThemeAssetOK(str, strings.TrimPrefix(s, "asset:"))
+		}
+	}
+	return nil, false
+}
+
+// ThemeAssetOK reports whether p is a file a theme may name for kind
+// (image, video, font or audio): relative, at most one folder deep, plain
+// lowercase names, and an extension from the schema's list for that kind.
+func ThemeAssetOK(p, kind string) bool {
+	m := themeAssetPathRe.FindStringSubmatch(p)
+	if m == nil {
+		return false
+	}
+	for _, ext := range themeRules.Assets[kind] {
+		if m[2] == ext {
+			return true
+		}
+	}
+	return false
+}
+
 func loadThemeSchema() themeSchema {
 	b, err := themeFiles.ReadFile("themes/schema.json")
 	if err != nil {
@@ -435,9 +594,15 @@ func loadThemeSchema() themeSchema {
 	return s
 }
 
+// builtInIDs is the built-in themes in picker order, HolyArrs first. The web
+// app keeps the same order in lib/accounts/theme-file.ts (and app.html for the
+// first paint). A saved pick of an id no longer here falls back to the server
+// default.
+var builtInIDs = []string{"holyarrs", "retro", "matrix", "glass", "christmas", "ocean"}
+
 func loadBuiltIns() []ThemeFile {
 	var out []ThemeFile
-	for _, id := range []string{"holyarrs", "oled-black", "neon", "emerald", "holiday", "retro", "paper", "high-contrast"} {
+	for _, id := range builtInIDs {
 		b, err := themeFiles.ReadFile("themes/" + id + ".json")
 		if err != nil {
 			panic("themes/" + id + ".json: " + err.Error())

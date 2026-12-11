@@ -121,7 +121,15 @@
 				].filter((x) => x.list.length)
 			: [{ key: 'all', title: '', list: shown }]
 	);
-	const notes = $derived(ov ? notices(ov) : []);
+	// The Linux-only note is information, not a fault: once closed it stays closed on this device.
+	const LINUX_SEEN = 'holyarrs-plugins-linux-seen';
+	let linuxSeen = $state(typeof localStorage !== 'undefined' && localStorage.getItem(LINUX_SEEN) === '1');
+	const linuxNote = $derived(t('plugins.linuxOnly'));
+	const notes = $derived((ov ? notices(ov) : []).filter((n) => !(linuxSeen && n === linuxNote)));
+	function closeLinux() {
+		linuxSeen = true;
+		try { localStorage.setItem(LINUX_SEEN, '1'); } catch {}
+	}
 	const canInstall = $derived(!!ov && ov.key_set && ov.can_run);
 	const sel = $derived(all.find((p) => p.id === openId) ?? null);
 	// List look V7 groups the rows under their category.
@@ -485,7 +493,7 @@
 {:else}
 	{#if error}<LoadError hasData={true} message={error} onretry={load} />{/if}
 	{#each notes as n (n)}
-		<p class="notice warn" role="status" data-testid="plugins-notice"><Icon name="info" size={18} /><span>{n}</span></p>
+		<p class="notice warn" role="status" data-testid="plugins-notice"><Icon name="info" size={18} /><span>{n}</span>{#if n === linuxNote}<IconButton icon="x" size="sm" style="margin: -6px -6px -6px auto; flex: none" label={t('accounts.language.dismiss')} onclick={closeLinux} data-testid="plugins-notice-close" />{/if}</p>
 	{/each}
 
 	<div class="settings-content" bind:clientWidth={pageWidth}>
@@ -588,14 +596,14 @@
 	/* From 768px the app's top search box searches plugins, so the page's own box steps out. */
 	.pfind { display: contents; }
 	@media (min-width: 768px) { .ptools { display: none; } }
-	.cap { display: flex; flex: none; align-items: center; gap: 2px; height: 52px; box-sizing: border-box; padding: 3px; border: 1px solid var(--line); border-radius: 14px; background: color-mix(in srgb, var(--surface-1) 72%, transparent); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 6px 20px -10px rgb(0 0 0 / 0.35); }
-	.cap :global(.ui-ibtn), .cap :global(.trigger) { width: 44px; height: 44px; border-radius: 10px; }
+	.cap { display: flex; flex: none; align-items: center; gap: 2px; height: 52px; box-sizing: border-box; padding: 3px; border: 1px solid var(--line); border-radius: calc(14px * var(--radius-scale, 1)); background: color-mix(in srgb, var(--surface-1) 72%, transparent); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 6px 20px -10px rgb(0 0 0 / 0.35); }
+	.cap :global(.ui-ibtn), .cap :global(.trigger) { width: 44px; height: 44px; border-radius: var(--r-btn); }
 	/* In the top bar every tool matches the search box: 44px pill, its background, ring and shadow; icon-only tools are 44px circles. */
-	:global(:is(.btools, .blead)) .cap { height: 44px; padding: 0; border: 1px solid transparent; border-radius: 999px; background: color-mix(in srgb, var(--surface-2) 70%, transparent); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); box-shadow: 0 8px 24px rgb(0 0 0 / 0.18), 0 0 0 0.5px color-mix(in srgb, var(--text) 14%, transparent); }
-	:global(:is(.btools, .blead)) .cap :global(.ui-ibtn), :global(:is(.btools, .blead)) .cap :global(.trigger) { width: 42px; height: 42px; border-radius: 999px; }
-	:global(:is(.btools, .blead)) .cap :global(.ui-btn) { height: 42px; padding-inline: 16px; border: 0; border-radius: 999px; background: none; box-shadow: none; }
+	:global(:is(.btools, .blead)) .cap { height: 44px; padding: 0; border: 1px solid transparent; border-radius: var(--r-pill); background: color-mix(in srgb, var(--surface-2) 70%, transparent); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); box-shadow: 0 8px 24px rgb(0 0 0 / 0.18), 0 0 0 0.5px color-mix(in srgb, var(--text) 14%, transparent); }
+	:global(:is(.btools, .blead)) .cap :global(.ui-ibtn), :global(:is(.btools, .blead)) .cap :global(.trigger) { width: 42px; height: 42px; border-radius: var(--r-pill); }
+	:global(:is(.btools, .blead)) .cap :global(.ui-btn) { height: 42px; padding-inline: 16px; border: 0; border-radius: var(--r-pill); background: none; box-shadow: none; }
 	/* On phones the tools match the page's own search box (52px, 14px corners); icon-only tools are square. */
-	.ptools .cap :global(.ui-btn) { height: 44px; border-radius: 10px; }
+	.ptools .cap :global(.ui-btn) { height: 44px; border-radius: var(--r-btn); }
 	.views :global(.ui-ibtn[aria-pressed='true']) { background: var(--surface-2); color: var(--text); box-shadow: 0 0 0 1px var(--line-strong); }
 	/* Tabs: one row of chips that scrolls sideways on a phone instead of wrapping into a wall. */
 	/* The chips scroll sideways; a soft fade at the right edge says there are more, and the last chip is never cut by a hard edge. */
@@ -609,7 +617,7 @@
 	.tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); }
 	@container (max-width: 900px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 	@container (max-width: 560px) { .tiles { grid-template-columns: minmax(0, 1fr); gap: var(--s-2); } }
-	.tile { position: relative; display: flex; align-items: flex-start; gap: var(--s-3); min-width: 0; padding: var(--s-4); border-radius: 12px; background: var(--surface-1); box-shadow: 0 0 0 1px var(--line); transition: box-shadow var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out); }
+	.tile { position: relative; display: flex; align-items: flex-start; gap: var(--s-3); min-width: 0; padding: var(--s-4); border-radius: var(--r-card); background: var(--surface-1); box-shadow: 0 0 0 1px var(--line); transition: box-shadow var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out); }
 	.tile:has(.open:focus-visible) { box-shadow: 0 0 0 2px var(--focus, var(--accent)); }
 	/* The whole tile opens the panel; the + sits above it. */
 	.open { position: absolute; inset: 0; z-index: 0; border: 0; padding: 0; background: none; border-radius: inherit; cursor: pointer; outline: none; }
@@ -631,7 +639,7 @@
 	@media (max-width: 640px) { .tiles.cards.large { grid-template-columns: minmax(0, 1fr); } }
 	.card.big { display: flex; flex-direction: column; align-items: stretch; gap: var(--s-3); padding: 0 var(--s-4) var(--s-4); }
 	.card.big .banner { display: block; height: 72px; margin: 0 calc(-1 * var(--s-4)); background: linear-gradient(135deg, color-mix(in srgb, var(--tint, var(--accent)) 42%, var(--surface-1)), color-mix(in srgb, var(--tint, var(--accent)) 14%, var(--surface-1))); }
-	.card.big .lg { margin-top: -44px; width: max-content; border-radius: 18px; box-shadow: 0 0 0 4px var(--surface-1); }
+	.card.big .lg { margin-top: -44px; width: max-content; border-radius: calc(18px * var(--radius-scale, 1)); box-shadow: 0 0 0 4px var(--surface-1); }
 	/* Every Large tile is one fixed template, so the footer sits at the same height on every tile: name 2 lines, words 4 lines, Can access 3 lines. */
 	.bhead { display: grid; grid-template-columns: minmax(0, max-content) auto; justify-content: start; align-items: center; gap: 4px var(--s-2); min-width: 0; }
 	.card.big .bhead > * { grid-area: auto; }
@@ -647,7 +655,7 @@
 	.bfoot { display: flex; flex-wrap: nowrap; align-items: center; gap: var(--s-2); min-width: 0; }
 	/* Footer chips (Cards and Large): one line that never wraps; the date keeps its year, the version then downloads shorten first. */
 	.chips { flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: nowrap; gap: 6px; height: 22px; overflow: hidden; }
-	.chips .chip { flex: none; display: inline-block; height: 22px; line-height: 22px; padding: 0 8px; border-radius: 999px; background: var(--surface-2); color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+	.chips .chip { flex: none; display: inline-block; height: 22px; line-height: 22px; padding: 0 8px; border-radius: var(--r-pill); background: var(--surface-2); color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 	.tiles.cards:not(.large) .chips { gap: 4px; }
 	.tiles.cards:not(.large) .chips .chip, .tiles.cards:not(.large) .st .nchip { padding: 0 6px; font-size: 11px; }
 	.chips .vchip, .chips .dlc, .chips .dchip { flex: none; text-overflow: clip; }
@@ -662,7 +670,7 @@
 	.ft .st, .bfoot .st { flex: none; max-width: 60%; margin-inline-start: auto; }
 	/* A "needs" note gives way to the version and date first; it keeps at least 30% and ends in an ellipsis. */
 	.card .ft .st:has(.need), .card .bfoot .st:has(.need) { flex: 0 100 auto; min-width: 30%; }
-	.st .nchip { display: inline-block; height: 22px; line-height: 22px; padding: 0 8px; border-radius: 999px; background: var(--surface-2); }
+	.st .nchip { display: inline-block; height: 22px; line-height: 22px; padding: 0 8px; border-radius: var(--r-pill); background: var(--surface-2); }
 	.st .need { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.get { min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
 	.card.big.s3 { padding: 0 var(--s-4) var(--s-4); }
@@ -689,11 +697,11 @@
 	:global(.card.tagdown) .one .tdown .tag:first-child { margin-left: 0; }
 	:global(.card.tagdown) .one .otext { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; line-clamp: 1; overflow: hidden; }
 	.card .cat { max-width: 100%; overflow: hidden; text-overflow: ellipsis; display: block; line-height: 20px; }
-	.cat { justify-self: start; display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 16%, var(--surface-2)); color: var(--text); font-size: 11px; font-weight: 600; line-height: 1; white-space: nowrap; }
+	.cat { justify-self: start; display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: var(--r-pill); background: color-mix(in srgb, var(--accent) 16%, var(--surface-2)); color: var(--text); font-size: 11px; font-weight: 600; line-height: 1; white-space: nowrap; }
 	.card .by { display: inline-flex; align-items: center; gap: 6px; margin: 0; color: var(--text-muted); }
 	.bn { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.ver { color: var(--text-muted); font-variant-numeric: tabular-nums; }
-	.get { display: inline-flex; align-items: center; justify-content: center; gap: 5px; height: 32px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--surface-2); box-shadow: 0 0 0 1px var(--line); color: var(--text); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+	.get { display: inline-flex; align-items: center; justify-content: center; gap: 5px; height: 32px; padding: 0 14px; border: 0; border-radius: var(--r-pill); background: var(--surface-2); box-shadow: 0 0 0 1px var(--line); color: var(--text); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
 	.get:hover { background: var(--surface-3, var(--line)); }
 	a.get { text-decoration: none; }
 	.st:has(.open-pg) { gap: 6px; }
@@ -727,16 +735,16 @@
 	@media (min-width: 1100px) { :global(.ui-sheet.lg:has(.info.pv11)), :global(.ui-sheet.lg:has(.ps)) { --w: 1180px; } }
 	/* Settings with many fields get a wider dialog, so the two-column form fits without scrolling. */
 	:global(.ui-sheet.lg:has(.ps .prow:nth-child(4))) { --w: 1240px; }
-	:global(.ui-sheet.lg:has(.info.s3)) { border-radius: 32px; background: var(--surface-2); }
+	:global(.ui-sheet.lg:has(.info.s3)) { border-radius: calc(32px * var(--radius-scale, 1)); background: var(--surface-2); }
 	@media (max-width: 600px) { :global(.ui-sheet.lg:has(.info.modal)) { border-radius: 0; } }
 
 	/* Surfaces S1-S3 on the cards: one material each.
 	   --tint is the icon's main colour (set from the icon); without it every look falls back to the plain surface. */
-	.card.s3 { --ease-tv: cubic-bezier(0.2, 0, 0, 1); border-radius: 20px; padding: 14px; }
+	.card.s3 { --ease-tv: cubic-bezier(0.2, 0, 0, 1); border-radius: var(--r-modal); padding: 14px; }
 	/* S1 soft material: a lit top edge, a hairline and a wide soft shadow, as on a tvOS shelf. */
 	/* S2 tinted glass: a faint wash of the icon's colour from the top corner, a tinted hairline. */
 	/* S3 bezel tray: an outer tray with the card set inside it; inner corners follow the outer ones. */
-	.card.s3 { border-radius: 22px; padding: 16px; background: var(--surface-1); box-shadow: inset 0 0 0 5px var(--surface-2), inset 0 0 0 6px var(--line), inset 0 7px 0 -1px rgb(255 255 255 / 0.05), 0 0 0 1px var(--line), 0 14px 32px -20px rgb(0 0 0 / 0.45); }
+	.card.s3 { border-radius: calc(22px * var(--radius-scale, 1)); padding: 16px; background: var(--surface-1); box-shadow: inset 0 0 0 5px var(--surface-2), inset 0 0 0 6px var(--line), inset 0 7px 0 -1px rgb(255 255 255 / 0.05), 0 0 0 1px var(--line), 0 14px 32px -20px rgb(0 0 0 / 0.45); }
 	/* S4: the S3 tray with a faint wash of the icon colour across the card top. */
 	.card.s4 { background: linear-gradient(180deg, color-mix(in srgb, var(--tint, var(--surface-1)) 12%, var(--surface-1)) 0%, var(--surface-1) 45%); }
 	/* Hover and keyboard focus (cards and list rows): a ring and soft glow in the icon's colour. Nothing moves, so neighbours stay put. */
@@ -746,7 +754,7 @@
 
 	/* List: one plugin per row. V1-V10 place the same parts differently (lab); release builds use V1. */
 	.lrows { list-style: none; margin: 0; padding: 4px; display: grid; gap: 6px; }
-	.lrow { position: relative; display: grid; align-items: center; gap: 2px var(--s-3); min-width: 0; padding: 10px 14px; border-radius: 12px; background: var(--surface-1); box-shadow: 0 0 0 1px var(--line); grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: 'lg nm st' 'lg ds st'; }
+	.lrow { position: relative; display: grid; align-items: center; gap: 2px var(--s-3); min-width: 0; padding: 10px 14px; border-radius: var(--r-card); background: var(--surface-1); box-shadow: 0 0 0 1px var(--line); grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: 'lg nm st' 'lg ds st'; }
 	.lrow > :not(.open) { position: relative; pointer-events: none; min-width: 0; }
 	.lrow .st { pointer-events: auto; z-index: 1; justify-self: end; display: inline-flex; }
 	.lrow .lg { grid-area: lg; display: inline-flex; } .lrow .pname { grid-area: nm; } .lrow .one { grid-area: ds; margin: 0; -webkit-line-clamp: 1; line-clamp: 1; } .lrow .cat { grid-area: ct; } .lrow .by { grid-area: by; display: inline-flex; align-items: center; gap: 6px; margin: 0; color: var(--text-muted); } .lrow .ver { grid-area: vr; } .lrow .stt { grid-area: tt; color: var(--text-muted); white-space: nowrap; } .lrow .st { grid-area: st; }
@@ -764,7 +772,7 @@
 	.v4 .cat, .v4 .ver, .v4 .by { display: inline-flex; }
 	.v4 .cat { grid-area: auto; grid-row: 3; grid-column: 2; justify-self: start; } .v4 .ver { grid-row: 3; grid-column: 2; justify-self: start; margin-inline-start: 90px; } .v4 .by { grid-row: 3; grid-column: 2; justify-self: start; margin-inline-start: 160px; }
 	/* V5 zebra rows: no boxes, every other row shaded. */
-	.lrows.v5 { gap: 0; } .lrow.v5 { border-radius: 8px; box-shadow: none; background: none; padding-block: 8px; } .lrow.v5:nth-child(even) { background: var(--surface-1); }
+	.lrows.v5 { gap: 0; } .lrow.v5 { border-radius: calc(8px * var(--radius-scale, 1)); box-shadow: none; background: none; padding-block: 8px; } .lrow.v5:nth-child(even) { background: var(--surface-1); }
 	/* V6 actions on the right: version and a full Install button at the end of the row. */
 	.lrow.v6 { grid-template-columns: auto minmax(0, 1fr) auto auto; grid-template-areas: 'lg nm vr st' 'lg ds vr st'; } .v6 .ver { display: inline-flex; color: var(--text-muted); }
 	/* V7 grouped by category: a heading over each group. */
@@ -784,7 +792,7 @@
 	.card.s3 :global(.pic) { box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08), 0 4px 10px -4px rgb(0 0 0 / 0.35); }
 	.card.s3 .get { background: var(--surface-1); box-shadow: 0 0 0 1px var(--line-strong), 0 1px 2px rgb(0 0 0 / 0.12); transition: background-color 150ms ease, scale 150ms ease; }
 	.card.s3 .get:active { scale: 0.96; }
-	.tag { display: inline-flex; align-items: center; height: 18px; margin-left: 6px; padding: 0 7px; border-radius: 999px; font-size: 11px; font-weight: 600; vertical-align: 2px; white-space: nowrap; }
+	.tag { display: inline-flex; align-items: center; height: 18px; margin-left: 6px; padding: 0 7px; border-radius: var(--r-pill); font-size: 11px; font-weight: 600; vertical-align: 2px; white-space: nowrap; }
 	.tag.new { background: color-mix(in srgb, var(--accent) 16%, var(--surface-2)); color: var(--text); }
 	.tag.hot { background: color-mix(in srgb, var(--wait) 18%, var(--surface-2)); color: var(--text); }
 	.dls { color: var(--text-muted); white-space: nowrap; }

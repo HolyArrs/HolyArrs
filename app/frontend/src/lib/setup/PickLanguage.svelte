@@ -216,7 +216,7 @@
 	.pick[aria-disabled="true"] { cursor: default; }
 	.pick { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; min-height: 30px; padding: 0 8px; border: 0; background: none; color: inherit; font: inherit; font-size: 13px; text-align: start; cursor: pointer; border-radius: inherit; }
 	.pick:focus-visible, .star:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-	.box { flex: none; display: grid; place-items: center; width: 16px; height: 16px; border-radius: 4px; border: 1.5px solid; }
+	.box { flex: none; display: grid; place-items: center; width: 16px; height: 16px; border-radius: calc(4px * var(--radius-scale, 1)); border: 1.5px solid; }
 	li.on .box { background: var(--accent); border-color: var(--accent); color: var(--on-accent, #fff); }
 	.nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.star { position: relative; flex: none; display: grid; place-items: center; width: 26px; height: 26px; margin-inline-end: 2px; border: 0; border-radius: 50%; background: none; color: inherit; opacity: 0.55; cursor: pointer; }

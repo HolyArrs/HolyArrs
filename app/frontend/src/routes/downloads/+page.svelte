@@ -706,7 +706,7 @@
 	.lim { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 12px; min-width: 0; }
 	.lim legend { font: var(--t-headline); margin-bottom: 6px; padding: 0; }
 	.lim label { display: flex; flex-direction: column; gap: 4px; font: var(--t-subhead); color: var(--text-muted); flex: 1 1 120px; min-width: 0; }
-	.lim input { min-height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--surface-2); color: var(--text); font: var(--t-callout); width: 100%; box-sizing: border-box; }
+	.lim input { min-height: 44px; padding: 0 12px; border-radius: var(--r-btn); border: 1px solid var(--line-strong); background: var(--surface-2); color: var(--text); font: var(--t-callout); width: 100%; box-sizing: border-box; }
 	.pad { padding: var(--s-6) var(--gutter); }
 	.matchpad { padding: 0 var(--gutter); }
 	.notes { list-style: none; margin: 0; padding: var(--s-2) var(--gutter) 0; display: grid; gap: 2px; color: var(--text-muted); font: var(--t-footnote); }
@@ -714,8 +714,10 @@
 	@media (min-width: 641px) { .notes { display: none; } }
 	.matchpad:empty { display: none; }
 	.aside-link { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: -20px; }
+	/* Phones: one column at one width, so an odd count never leaves a short last row. */
+	@media (max-width: 480px) { .aside-link { flex-direction: column; align-items: stretch; width: min(100%, 280px); margin-inline: auto; } }
 	.raw { color: var(--text-muted); font: var(--t-footnote); }
-	.raw summary { width: max-content; min-height: 24px; cursor: pointer; border-radius: 6px; }
+	.raw summary { width: max-content; min-height: 24px; cursor: pointer; border-radius: var(--r-sm); }
 	.raw summary:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 	.raw p { margin-top: 4px; font-family: var(--font-mono); overflow-wrap: anywhere; }
 	.many { margin: 0; padding-left: 18px; font: var(--t-callout); display: grid; gap: 2px; }

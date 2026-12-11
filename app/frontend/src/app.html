@@ -134,7 +134,12 @@
 				var apply = function (id, v2) {
 					var th = themes[id] || themes[sys()];
 					var root = document.documentElement, bg = th.bg;
-					if (v2 && v2.vars) {
+					if (v2 && !v2.vars) {
+						// A removed built-in: the default look, still in the person's light/dark and colour-blind picks.
+						if (v2.mode === 'light' || v2.mode === 'dark') th = themes[v2.mode];
+						bg = th.bg;
+						if (v2.flags && v2.flags.colourBlind !== undefined) root.dataset.colourBlind = '';
+					} else if (v2 && v2.vars) {
 						var mode = v2.mode === 'light' || v2.mode === 'dark' ? v2.mode : sys();
 						if (!v2.vars[mode]) mode = v2.vars.light ? 'light' : 'dark';
 						var vars = v2.vars[mode] || {};
@@ -146,7 +151,7 @@
 						}
 						if (/^#[0-9a-f]{6}$/i.test(vars['--bg'] || '')) bg = vars['--bg'];
 						var f = v2.flags || {};
-						for (var n in f) if (/^(glass|glow|pattern|themeMotion|colourBlind|shadow|border|titleCase)$/.test(n)) root.dataset[n] = String(f[n]).slice(0, 12);
+						for (var n in f) if (/^(glass|glow|pattern|themeMotion|colourBlind|shadow|border|titleCase|particles|particlesAmount|frosted|logo|controls|iconTiles|pickedStyle|shelfHalo|displayFit|glassLit|floatingBars)$/.test(n)) root.dataset[n] = String(f[n]).slice(0, 12);
 					}
 					root.dataset.theme = th.mode;
 					var meta = document.querySelector('meta[name=theme-color]');
@@ -159,6 +164,9 @@
 					if (requested === 'system') localStorage.removeItem('holyarrs-theme');
 					var v2 = null;
 					try { v2 = JSON.parse(localStorage.getItem('holyarrs-theme-v2') || 'null'); } catch (e) {}
+					// Only the built-ins kept in lib/accounts/theme-file.ts BUILT_IN_IDS paint; an unknown built-in id paints nothing
+					// but its light/dark and colour-blind picks, and the app then shows the account's pick or the server default.
+					if (v2 && !v2.mine && !v2.plugin && !v2.file && !/^(holyarrs|retro|matrix|glass|christmas|ocean)$/.test(v2.id)) v2 = { mode: v2.mode, vars: null, flags: v2.flags && v2.flags.colourBlind !== undefined ? { colourBlind: '' } : null };
 					if (v2 && requested) v2.mode = requested === 'light' || requested === 'dark' ? requested : 'system';
 					apply(t === 'light' || t === 'dark' ? t : '', v2 && typeof v2 === 'object' ? v2 : null);
 				} catch (e) {}
@@ -232,6 +240,7 @@
 		</script>
 		%sveltekit.head%
 		<style>
+			html{scrollbar-gutter:stable}
 			#hl{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#0b0b0c;transition:opacity .25s ease-out}
 			[data-theme='light'] #hl{background:#f5f5f7}
 			#hl[hidden]{display:none}
@@ -243,7 +252,13 @@
 			/* The ring and the pulse animate whole HTML-level boxes (outer <svg>s), so the compositor keeps them moving while the app's JS boots. */
 			#hl .hw{position:relative;width:104px;height:104px}
 			#hl .hw svg{position:absolute;inset:0;width:100%;height:100%}
+			#hl .hat{display:none;position:absolute;left:-1.97%;top:2.22%;width:113.1%;height:83.78%;pointer-events:none}
+			#hl .hat img{display:block;width:100%;height:100%}
+			[data-logo='santa-hat'] #hl .hat{display:block}
+			[data-motion='reduce'] #hl .hat img{content:url(/brand/xmas/hat_still.webp)}
 			#hl .rs{animation:hlr 1.17s linear infinite;will-change:transform}
+			/* Classic controls (Retro): a square track and a dash running round it in place of the ring. */
+			#hl .sq{display:none}[data-controls='classic'] #hl .sq{display:inline}[data-controls='classic'] #hl .rd{display:none}[data-controls='classic'] #hl .rs{animation:none}[data-controls='classic'] #hl .hlq{animation:hlq 1.6s linear infinite}@keyframes hlq{to{stroke-dashoffset:-100}}
 			#hl .ms{animation:hls 2.6s ease-in-out infinite;will-change:opacity}
 			#hl.nav{background:rgba(0,0,0,.32);animation:hlf .2s}
 			#hl.nav .hw{width:56px;height:56px}
@@ -276,7 +291,7 @@
 		<noscript>HolyArrs needs JavaScript.</noscript>
 		<div style="display: contents">%sveltekit.body%</div>
 		<div id="hl" role="status" aria-label="HolyArrs is loading">
-			<div class="hw"><svg class="ms" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="hlc"><rect x="17.5" y="17.5" width="65" height="65" rx="4" transform="rotate(45 50 50)" /></clipPath></defs><circle cx="50" cy="50" r="46" fill="none" stroke="#7c7c80" stroke-opacity=".3" stroke-width="1.6" /><g class="m"><g transform="translate(14 14) scale(.72)"><rect x="17.5" y="17.5" width="65" height="65" rx="4" transform="rotate(45 50 50)" fill="none" stroke="#3a3d44" stroke-width="2.2" /><g clip-path="url(#hlc)"><rect width="100" height="100" fill="#1c1d21" /><path d="M50 0C42 18 46 32 58 41C70 50 66 70 54 100L110 100L110 0Z" fill="#f23a2e" /><path d="M50 0C42 18 46 32 58 41C70 50 66 70 54 100L110 100L110 0Z" fill="#55585e" transform="rotate(180 50 50)" /></g><path d="M50 26.8Q54.5 44.3 72 48.8Q54.5 53.3 50 70.8Q45.5 53.3 28 48.8Q45.5 44.3 50 26.8Z" fill="#fff" /></g></g></svg><svg class="rs" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="#ff453a" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="60 229" /></svg></div>
+			<div class="hw"><svg class="ms" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="hlc"><rect x="17.5" y="17.5" width="65" height="65" rx="4" transform="rotate(45 50 50)" /></clipPath></defs><circle class="rd" cx="50" cy="50" r="46" fill="none" stroke="var(--logo-track,rgb(124 124 128 / 30%))" stroke-width="1.6" /><rect class="sq" x="4" y="4" width="92" height="92" fill="none" stroke="var(--logo-track,rgb(124 124 128 / 30%))" stroke-width="1.6" /><g class="m"><g transform="translate(14 14) scale(.72)"><rect x="17.5" y="17.5" width="65" height="65" rx="4" transform="rotate(45 50 50)" fill="none" stroke="var(--logo-edge,#3a3d44)" stroke-width="2.2" /><g clip-path="url(#hlc)"><rect width="100" height="100" fill="var(--logo-base,#1c1d21)" /><path d="M50 0C42 18 46 32 58 41C70 50 66 70 54 100L110 100L110 0Z" fill="var(--logo-red,#f23a2e)" /><path d="M50 0C42 18 46 32 58 41C70 50 66 70 54 100L110 100L110 0Z" fill="var(--logo-grey,#55585e)" transform="rotate(180 50 50)" /></g><path d="M50 26.8Q54.5 44.3 72 48.8Q54.5 53.3 50 70.8Q45.5 53.3 28 48.8Q45.5 44.3 50 26.8Z" fill="var(--logo-star,#fff)" /></g></g></svg><svg class="rs" viewBox="0 0 100 100" aria-hidden="true"><circle class="rd" cx="50" cy="50" r="46" fill="none" stroke="var(--logo-ring,#ff453a)" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="60 229" /><rect class="sq hlq" x="4" y="4" width="92" height="92" pathLength="100" fill="none" stroke="var(--logo-ring,#ff453a)" stroke-width="2.4" stroke-dasharray="20 80" /></svg><picture class="hat" aria-hidden="true"><source srcset="/brand/xmas/hat_still.webp" media="(prefers-reduced-motion: reduce)"><img src="/brand/xmas/hat_anim.webp" alt="" width="432" height="320" decoding="async" loading="lazy"></picture></div>
 			<p id="hlt"></p>
 			<button id="hlr" type="button" hidden>Reload</button>
 		</div>

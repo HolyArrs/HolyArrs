@@ -45,7 +45,7 @@ func TestPluginThemes(t *testing.T) {
 		"sunset.json": `{"id":"sunset","name":"Sunset","light":{"bg":"#fff8f0","text":"#201010","accent":"#d04020"}}`,
 		"big.json":    `{"id":"big","name":"Big","light":{"bg":"#ffffff"},"pad":"` + strings.Repeat("x", 9000) + `"}`,
 		"script.json": `{"id":"x","name":"<script>","light":{"bg":"url(https://evil.example)"},"css":"body{display:none}"}`,
-		"neon.json":   `{"id":"neon","name":"Fake Neon","light":{"bg":"#000000"}}`,
+		"neon.json":   `{"id":"holyarrs","name":"Fake HolyArrs","light":{"bg":"#000000"}}`,
 	}
 	inner := ls.srv.Config.Handler
 	ls.srv.Config.Handler = http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

@@ -232,7 +232,7 @@
 	/* The wall: this Library's posters, blurred, dimmed, still. */
 	.sx-wall { position: fixed; inset: 0 0 0 var(--space, 0px); z-index: -1; overflow: hidden; pointer-events: none; transition: opacity 500ms var(--ease-out); }
 	.sx-wall .tiles { position: absolute; inset: -60px; display: grid; grid-template-columns: repeat(8, 1fr); gap: 14px; transform: rotate(-8deg) scale(1.15); filter: blur(22px) saturate(1.15); }
-	.sx-wall img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 10px; display: block; }
+	.sx-wall img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: var(--r-btn); display: block; }
 	.sx-wall .veil { position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 58%, transparent), color-mix(in srgb, var(--bg) 70%, transparent)), radial-gradient(130% 90% at 50% 10%, transparent, color-mix(in srgb, var(--bg) 70%, transparent)); }
 	@media (max-width: 767px) { .sx-wall { left: 0; } .sx-wall .tiles { grid-template-columns: repeat(4, 1fr); } }
 
@@ -271,8 +271,8 @@
 	/* Content: the card grid from settings-content.css, plus the "flash" for search hits. */
 	/* Hand-built cards wear the same surface, corners and title as SettingsCards. */
 	/* One card look for Settings: every sheet, hand-built card and list reads these. */
-	.settings-content { --sheet-edge: 1px solid color-mix(in srgb, var(--text) 10%, transparent); --sheet-r: 20px; --sheet-bg: var(--surface-1); --sheet-shadow: none; }
-	@media (max-width: 767px) { .settings-content { --sheet-r: 16px; } }
+	.settings-content { --sheet-edge: 1px solid color-mix(in srgb, var(--text) 10%, transparent); --sheet-r: calc(20px * var(--radius-scale, 1)); --sheet-bg: var(--surface-1); --sheet-shadow: none; }
+	@media (max-width: 767px) { .settings-content { --sheet-r: calc(16px * var(--radius-scale, 1)); } }
 	.settings-content :global(.card) { border: var(--sheet-edge); border-radius: var(--sheet-r); background: var(--sheet-bg); box-shadow: var(--sheet-shadow); padding: 12px 14px; }
 	/* One focus ring on every control in Settings. */
 	.settings-content :global(:is(a, button, summary, select, [role='switch'], [role='tab'], input[type='checkbox'], input[type='radio'], [tabindex]:not([tabindex='-1'])):focus-visible) { outline: none; box-shadow: var(--focus-ring); }
@@ -287,7 +287,7 @@
 	.settings-content :global(.sc-form > :not(.ui-settings)) { grid-column: 1 / -1; }
 	.settings-content :global(.sc-form > section.ui-settings:last-of-type:nth-of-type(odd)) { grid-column: 1 / -1; }
 	@media (max-width: 760px) { .settings-content :global(.sc-form) { grid-template-columns: minmax(0, 1fr); } }
-	.settings-content :global(.flash-target) { border-radius: 10px; animation: flash 2.2s var(--ease-out); }
+	.settings-content :global(.flash-target) { border-radius: var(--r-btn); animation: flash 2.2s var(--ease-out); }
 	@keyframes flash { 0%, 30% { background: var(--accent-soft); box-shadow: 0 0 0 6px var(--accent-soft); } 100% { background: transparent; box-shadow: 0 0 0 6px transparent; } }
 	@media (prefers-reduced-motion: reduce) {
 		.settings-content :global(.flash-target) { animation: none; background: var(--accent-soft); box-shadow: 0 0 0 6px var(--accent-soft); }
@@ -296,7 +296,7 @@
 
 	/* Plain cards and buttons on the page. */
 	.look-fold {
-		--fin-r: 12px; --fin-card: var(--surface-1); --fin-edge: var(--line);
+		--fin-r: calc(12px * var(--radius-scale, 1)); --fin-card: var(--surface-1); --fin-edge: var(--line);
 		--fin-shadow: 0 1px 2px rgb(0 0 0 / 12%), 0 8px 24px -14px rgb(0 0 0 / 35%); --fin-btn-r: var(--r-btn); }
 	.look-fold :global(.ui-btn) { border-radius: var(--fin-btn-r); transition: background var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out); }
 	.look-fold :global(.ui-btn:active:not(:disabled)) { transform: scale(0.98); }
@@ -311,12 +311,12 @@
 	.settings-shell:not(.home) .settings-workspace { max-width: none; }
 	.group-name { margin: 2px 0 14px; font: var(--t-large-title); letter-spacing: var(--t-large-title-track, -0.022em); }
 	/* Section tabs: the Status tab track (one pill, the open tab lifted in white). A row too long for the screen (a phone, or long words in de, hu, fi, ar) wraps onto more lines instead of hiding its last tabs past the edge; the corners stay round on one line and soften on two. */
-	.caps { display: inline-flex; flex-wrap: wrap; gap: 2px; max-width: 100%; margin: 0 0 20px; padding: 2px; border-radius: 18px; background: var(--surface-2); overflow-x: visible; }
+	.caps { display: inline-flex; flex-wrap: wrap; gap: 2px; max-width: 100%; margin: 0 0 20px; padding: 2px; border-radius: calc(18px * var(--radius-scale, 1)); background: var(--surface-2); overflow-x: visible; }
 	/* A single label wider than the screen (long words in bg, ca, nl) breaks onto a second line inside its tab. */
 	.cap { min-height: 32px; height: auto; max-width: 100%; padding: 6px 16px; white-space: normal; background: none; box-shadow: none; color: color-mix(in srgb, var(--text) 76%, var(--bg)); font: var(--t-subhead); font-size: 14px; }
 	.cap:hover { background: none; color: var(--text); }
 	.cap[aria-current='page'] { background: var(--seg-thumb); color: var(--text); box-shadow: 0 0 0 1px var(--line-strong), 0 1px 2px rgb(0 0 0 / 0.12); }
-	@media (pointer: coarse) { .caps { border-radius: 22px; } .cap { min-height: 44px; } }
+	@media (pointer: coarse) { .caps { border-radius: calc(22px * var(--radius-scale, 1)); } .cap { min-height: 44px; } }
 	@media (max-width: 767px) {
 		.group-name { font-size: 30px; }
 		.caps { margin-bottom: 16px; }
@@ -335,7 +335,9 @@
 	.settings-content :global(section.ui-settings > header) { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 10px; padding: 0 6px 8px; border: 0; }
 	.settings-content :global(section.ui-settings > header > div) { display: contents; }
 	.settings-content :global(section.ui-settings > header h2) { color: var(--text-muted); font: 600 13px/1.2 var(--font-ui); letter-spacing: 0.02em; }
-	.settings-content :global(section.ui-settings > header p) { flex-basis: 100%; margin: 0; color: var(--text-muted); font: 400 12px/1.2 var(--font-ui); }
+	.settings-content :global(section.ui-settings > header p) { flex-basis: 100%; margin: 0; color: var(--text-muted); font: 400 12px/1.4 var(--font-ui); }
+	/* Particle themes: a section's name and note sit on a soft band of the page colour, so the drawing never runs through the words. */
+	:global(:root[data-particles]:not([data-particles-off], [data-particles-idle], [data-motion='reduce'])) .settings-content :global(section.ui-settings > header) { padding-top: 6px; border-radius: var(--r-sm); background: color-mix(in srgb, var(--bg) 88%, transparent); }
 	/* The sheet. */
 	.settings-content :global(:is(section.ui-settings > .body, ul.card, div.card)) {
 		border: var(--sheet-edge); border-radius: var(--sheet-r);
@@ -395,7 +397,7 @@
 	/* Status words in Settings: a dot and a word, no pill (as on Library folders). */
 	.settings-content :global(.chip) { background: none !important; box-shadow: none !important; padding-inline: 0 !important; font: 500 12px/1 var(--font-ui); color: var(--text-muted); }
 	/* One field style everywhere in Settings: soft fill, thin edge, 12px corners, 40px tall. */
-	.settings-content :global(:is(input.input:not([type='checkbox'], [type='radio']), select.input, textarea.input)) { min-height: 40px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--text) 10%, transparent); background: color-mix(in srgb, var(--text) 5%, transparent); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04); font: 400 14.5px/1.3 var(--font-ui); color: var(--text); }
+	.settings-content :global(:is(input.input:not([type='checkbox'], [type='radio']), select.input, textarea.input)) { min-height: 40px; border-radius: var(--r-card); border: 1px solid color-mix(in srgb, var(--text) 10%, transparent); background: color-mix(in srgb, var(--text) 5%, transparent); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04); font: 400 14.5px/1.3 var(--font-ui); color: var(--text); }
 	.settings-content :global(:is(input.input, select.input, textarea.input):focus-visible) { outline: none; border-color: color-mix(in srgb, var(--accent) 55%, transparent); box-shadow: var(--focus-ring); }
 	.settings-content :global(textarea.input) { padding-top: 10px; }
 	/* One width for every short number box in Settings. */
@@ -418,7 +420,7 @@
 		.settings-content :global(section.ui-settings .srow:has(> .ctl > input:is([type='text'], [type='url'], :not([type])):not(.narrow)) > .ctl) { width: 50%; max-width: none; flex: 0 0 50%; }
 	}
 	/* Inner panels (examples, notes) sit inside the row padding with their own soft fill. */
-	.settings-content :global(section.ui-settings > .body > :is(.example, .notice, .preview)) { margin: 12px 18px; padding: 12px 14px; border-radius: 12px; box-shadow: none !important; }
+	.settings-content :global(section.ui-settings > .body > :is(.example, .notice, .preview)) { margin: 12px 18px; padding: 12px 14px; border-radius: var(--r-card); box-shadow: none !important; }
 	/* Advanced, when open, continues the same sheet instead of starting a second box. */
 	.settings-content :global(section.ui-settings:has(> .advanced[open]) > .body) { border-bottom-left-radius: 0; border-bottom-right-radius: 0; border-bottom: 0; box-shadow: none; }
 	.settings-content :global(section.ui-settings:has(> .body) > .advanced[open]) { margin: 0; padding: 0; border: var(--sheet-edge); border-top: 0; border-radius: 0 0 var(--sheet-r) var(--sheet-r); background: var(--sheet-bg);  box-shadow: none; }

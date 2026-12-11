@@ -29,6 +29,8 @@ export interface StoredTheme extends Painted {
 	colourBlind?: boolean;
 	deviceOnly?: boolean;
 	posterAccent?: boolean;
+	/** Set on the stand-in for a kept pick of a removed built-in. */
+	removed?: boolean;
 	/** An own theme, kept so first paint and a reload can show it before the server answers. */
 	file?: ThemeFile;
 }
@@ -86,11 +88,20 @@ export const theme = $state<{
 /** The person's own themes, loaded with loadOwnThemes. */
 export const ownThemes = $state<{ list: OwnTheme[]; max: number; loaded: boolean; plugins: PluginTheme[] }>({ list: [], max: 50, loaded: false, plugins: [] });
 
-// Themes the person made, found by id; built-ins are always known.
+// Theme files the app was given, found by pick (pickKey): an own theme by its server number and a plugin's by plugin and id, so
+// one that shares an id with a built-in (an imported retro.json) never takes the built-in's place or the other way round.
 const known = new Map<string, ThemeFile>();
+
+/** The key a pick's theme file is kept under: own themes and plugin themes apart from built-ins and packs with the same id. */
+export function pickKey(p: { id: string; mine?: number; plugin?: string }): string {
+	if (p.mine) return `mine:${p.mine}`;
+	if (p.plugin) return `plugin:${p.plugin}:${p.id}`;
+	return p.id;
+}
+
 if (initial?.file) {
 	const c = checkTheme(initial.file);
-	if (c.ok) known.set(c.theme.id, c.theme);
+	if (c.ok) known.set(pickKey({ id: c.theme.id, mine: initial.mine, plugin: initial.plugin }), c.theme);
 }
 // The editor's draft, shown on the page while it is open and never kept.
 let preview: ThemeFile | null = null;
@@ -108,7 +119,7 @@ export function setTheme(t: ThemeChoice) {
 export function setThemePick(p: Partial<ThemePick> & { file?: unknown; deviceOnly?: boolean; posterAccent?: boolean }) {
 	if (p.file !== undefined) {
 		const c = checkTheme(p.file);
-		if (c.ok) known.set(c.theme.id, c.theme);
+		if (c.ok) known.set(pickKey({ id: c.theme.id, mine: p.id !== undefined ? p.mine : theme.mine, plugin: p.id !== undefined ? p.plugin : theme.plugin }), c.theme);
 	}
 	if (p.id !== undefined) {
 		theme.id = p.id;
@@ -136,12 +147,13 @@ export function currentPick(): ThemePick {
 
 /** The theme file in use: a built-in, one passed to setThemePick, or HolyArrs when unknown. */
 export function activeTheme(): ThemeFile {
-	return BUILT_IN.find((t) => t.id === theme.id) ?? known.get(theme.id) ?? BUILT_IN[0];
+	// A file given for this pick (an own theme, a plugin's, or a theme pack that replaces a built-in) wins; then the built-in.
+	return known.get(pickKey(theme)) ?? (theme.mine || theme.plugin ? undefined : BUILT_IN.find((t) => t.id === theme.id)) ?? BUILT_IN[0];
 }
 
 /** Any theme the app knows by id: built-ins, own themes and ones passed in. */
 export function knownTheme(id: string): ThemeFile | undefined {
-	return BUILT_IN.find((t) => t.id === id) ?? known.get(id);
+	return BUILT_IN.find((t) => t.id === id) ?? known.get(id) ?? [...known.values()].find((t) => t.id === id);
 }
 
 /** Shows a draft theme on the page without keeping it (the editor's live preview); null puts the picked theme back. */
@@ -184,9 +196,9 @@ export function usePoster(img: HTMLImageElement | null) {
 /**
  * Switches to another theme or option the way the picker does: a cross-fade (none with reduced motion),
  * saved on the account unless this device keeps its own, added to the recent list. Answers the pick before,
- * so an Undo can put it back.
+ * so an Undo can put it back. `fade` false applies at once (a switch flip should not move the page).
  */
-export function switchTheme(p: Partial<ThemePick> & { file?: unknown; deviceOnly?: boolean; posterAccent?: boolean }): ThemePick & { deviceOnly: boolean; posterAccent: boolean } {
+export function switchTheme(p: Partial<ThemePick> & { file?: unknown; deviceOnly?: boolean; posterAccent?: boolean }, fade = true): ThemePick & { deviceOnly: boolean; posterAccent: boolean } {
 	const before = { ...currentPick(), deviceOnly: theme.deviceOnly, posterAccent: theme.posterAccent };
 	// The account is saved once the new pick is in: a cross-fade runs the change a moment later.
 	const run = () => {
@@ -195,7 +207,7 @@ export function switchTheme(p: Partial<ThemePick> & { file?: unknown; deviceOnly
 	};
 	const doc = typeof document === 'undefined' ? undefined : (document as Document & { startViewTransition?: (cb: () => void) => unknown });
 	const reduce = typeof matchMedia !== 'undefined' && (matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.motion === 'reduce');
-	if (doc?.startViewTransition && !reduce) doc.startViewTransition(run);
+	if (fade && doc?.startViewTransition && !reduce) doc.startViewTransition(run);
 	else run();
 	if (p.id !== undefined) remember(p.id);
 	return before;
@@ -224,12 +236,14 @@ export async function loadAccountTheme(): Promise<void> {
 
 /** The server default for the sign-in pages, used only when this device has no pick of its own. */
 export function useSigninTheme(p: { id: string; mode: ThemeChoice; accent?: string; colour_blind?: boolean } | undefined) {
-	if (!p || stored()) return;
+	const own = stored();
+	// A kept pick of a removed built-in is no pick: the server default shows, in the person's light/dark choice.
+	if (!p || (own && !own.removed)) return;
 	if (!BUILT_IN.some((t) => t.id === p.id)) return;
 	theme.id = p.id;
-	theme.choice = p.mode;
+	theme.choice = own?.removed ? own.mode : p.mode;
 	theme.accent = p.accent ?? '';
-	theme.colourBlind = !!p.colour_blind;
+	theme.colourBlind = own?.removed ? !!own.colourBlind : !!p.colour_blind;
 	show(false);
 }
 
@@ -242,9 +256,13 @@ export async function loadOwnThemes(): Promise<void> {
 		ownThemes.plugins = r.plugins ?? [];
 		// A plugin theme in use whose plugin was stopped or removed: the account's answer (the default) takes over.
 		if (theme.plugin && !ownThemes.plugins.some((p) => p.plugin === theme.plugin && p.theme.id === theme.id)) await loadAccountTheme();
-		for (const o of [...ownThemes.list, ...ownThemes.plugins]) {
+		for (const o of ownThemes.list) {
 			const c = checkTheme(o.theme);
-			if (c.ok) known.set(c.theme.id, c.theme);
+			if (c.ok) known.set(pickKey({ id: c.theme.id, mine: o.id }), c.theme);
+		}
+		for (const o of ownThemes.plugins) {
+			const c = checkTheme(o.theme);
+			if (c.ok) known.set(pickKey({ id: c.theme.id, plugin: o.plugin }), c.theme);
 		}
 	} finally {
 		ownThemes.loaded = true;
@@ -254,7 +272,7 @@ export async function loadOwnThemes(): Promise<void> {
 /** Keeps a theme in My themes (a new one, or a change to `id`); answers its server id and what the check nudged. */
 export async function keepOwnTheme(t: ThemeFile, id = 0): Promise<{ id: number; theme: ThemeFile; nudged: unknown[] }> {
 	const r = id ? await api.put<{ id: number; theme: ThemeFile; nudged: unknown[] }>(`/my/themes/${id}`, t) : await api.post<{ id: number; theme: ThemeFile; nudged: unknown[] }>('/my/themes', t);
-	known.set(r.theme.id, r.theme);
+	known.set(pickKey({ id: r.theme.id, mine: r.id }), r.theme);
 	await loadOwnThemes();
 	return r;
 }
@@ -294,7 +312,8 @@ function show(keep = true) {
 	if (theme.colourBlind) copy.colourBlind = true;
 	if (theme.deviceOnly) copy.deviceOnly = true;
 	if (theme.posterAccent) copy.posterAccent = true;
-	if (!BUILT_IN.some((b) => b.id === t.id)) copy.file = t;
+	// Any file that is not the built-in itself comes along, so an own theme named like a built-in paints as itself on the next load.
+	if (theme.mine || theme.plugin || !BUILT_IN.includes(t)) copy.file = t;
 	try {
 		localStorage.setItem(KEY_V2, JSON.stringify(copy));
 		// Older builds (a rollback) still read the plain mode.
@@ -329,7 +348,11 @@ function systemTheme(): Theme {
 function stored(): StoredTheme | null {
 	try {
 		const v = JSON.parse(localStorage.getItem(KEY_V2) || 'null');
-		if (v && typeof v.id === 'string' && (v.mode === 'light' || v.mode === 'dark' || v.mode === 'system')) return v;
+		if (!v || typeof v.id !== 'string' || !(v.mode === 'light' || v.mode === 'dark' || v.mode === 'system')) return null;
+		// A built-in that was removed: the default look takes over (then the account's pick or the server default), still in the
+		// person's light/dark and colour-blind picks.
+		if (!v.mine && !v.plugin && !v.file && !BUILT_IN.some((t) => t.id === v.id)) return { id: 'holyarrs', mode: v.mode, colourBlind: v.colourBlind === true || undefined, removed: true } as StoredTheme;
+		return v;
 	} catch {
 		// A broken copy is dropped; the old key or the default takes over.
 	}

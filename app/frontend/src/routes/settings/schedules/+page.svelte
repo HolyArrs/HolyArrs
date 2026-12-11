@@ -365,11 +365,11 @@
 	.why { color: var(--text-muted); }
 	.why a { color: var(--accent-text); font-weight: 600; }
 	.took { color: var(--text-muted); }
-	.stale-note { padding: 8px 10px; border-radius: 10px; background: color-mix(in srgb, var(--wait) 10%, transparent); color: var(--text); }
+	.stale-note { padding: 8px 10px; border-radius: var(--r-btn); background: color-mix(in srgb, var(--wait) 10%, transparent); color: var(--text); }
 
 	/* The interval editor opens under its row, like an inset sheet. */
 	li.open { background: color-mix(in srgb, var(--surface-2) 55%, transparent); }
-	.editor { display: grid; gap: 12px; margin: 0 12px 12px 36px; padding: 14px 16px; border-radius: 12px; background: var(--surface-1); box-shadow: 0 0 0 1px var(--line), 0 6px 20px -12px rgb(0 0 0 / 30%); animation: open var(--dur-fast, 160ms) var(--ease-out); }
+	.editor { display: grid; gap: 12px; margin: 0 12px 12px 36px; padding: 14px 16px; border-radius: var(--r-card); background: var(--surface-1); box-shadow: 0 0 0 1px var(--line), 0 6px 20px -12px rgb(0 0 0 / 30%); animation: open var(--dur-fast, 160ms) var(--ease-out); }
 	@keyframes open { from { opacity: 0; transform: translateY(-4px); } }
 	.ed-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; justify-content: space-between; }
 	.ed-row + .ed-row { padding-top: 12px; border-top: 1px solid var(--line); }

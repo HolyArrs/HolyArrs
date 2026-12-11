@@ -36,6 +36,8 @@
 	.ui-head { margin-bottom: 24px; }
 	.row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 16px; }
 	.titles { min-width: 0; }
+	/* Particle themes: a soft halo of the page colour keeps the drawing from running through the page title. */
+	:global(:root[data-particles]:not([data-particles-off], [data-particles-idle], [data-motion='reduce'])) .titles { text-shadow: 0 0 6px var(--bg), 0 0 12px var(--bg), 0 0 18px var(--bg); }
 	/* Main page title: 30px/700 on every page (Settings pages set their own 20px/600). */
 	h1 { font: var(--t-large-title); font-size: 30px; letter-spacing: var(--t-large-title-track); text-wrap: balance; }
 	.title1 h1 { font: var(--t-title1); letter-spacing: var(--t-title1-track); }

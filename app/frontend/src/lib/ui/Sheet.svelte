@@ -185,14 +185,14 @@
 	.at-drawer.closing { animation: sink-out var(--dur-fast) var(--ease-in) both; }
 	@media (max-width: 767px) {
 		.at-drawer { width: 100%; max-height: 92dvh; }
-		.at-drawer .inner::before { content: ''; align-self: center; width: 36px; height: 5px; margin-top: 8px; border-radius: 3px; background: var(--line-strong); }
+		.at-drawer .inner::before { content: ''; align-self: center; width: 36px; height: 5px; margin-top: 8px; border-radius: calc(3px * var(--radius-scale, 1)); background: var(--line-strong); }
 		.at-auto, .at-bottom {
 			width: 100%; max-height: 92dvh; margin: auto 0 0; border-radius: var(--r-modal) var(--r-modal) 0 0;
 		}
 		.at-auto[open], .at-bottom[open] { animation: rise-in var(--dur) var(--ease-out) both; }
 		.at-auto.closing, .at-bottom.closing { animation: sink-out var(--dur-fast) var(--ease-in) both; }
 		.at-auto > .inner, .at-bottom > .inner, .at-drawer > .inner { touch-action: none; }
-		.at-auto .inner::before, .at-bottom .inner::before { content: ''; align-self: center; width: 36px; height: 5px; margin-top: 8px; border-radius: 3px; background: var(--line-strong); }
+		.at-auto .inner::before, .at-bottom .inner::before { content: ''; align-self: center; width: 36px; height: 5px; margin-top: 8px; border-radius: calc(3px * var(--radius-scale, 1)); background: var(--line-strong); }
 		.at-top { margin-top: 12px; }
 		.at-auto .body:last-child, .at-bottom .body:last-child, .at-right .body:last-child { padding-bottom: calc(22px + env(safe-area-inset-bottom)); }
 		.at-full { width: 100%; height: 100dvh; max-height: 100dvh; margin: 0; border-radius: 0; padding-top: env(safe-area-inset-top); }

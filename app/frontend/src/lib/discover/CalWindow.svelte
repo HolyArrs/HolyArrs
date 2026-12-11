@@ -95,11 +95,11 @@
 <style>
 	/* The description box is always two lines tall so every card in a row lines up. */
 	.ep-win { display: flex; flex-direction: column; gap: 12px; }
-	.ep-art { position: relative; border-radius: 10px; overflow: hidden; }
+	.ep-art { position: relative; border-radius: var(--r-btn); overflow: hidden; }
 	.ep-still { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 	.ep-art.album .ep-still { object-position: center 30%; }
 	.ep-art.album { aspect-ratio: 16 / 9; box-shadow: 0 20px 50px rgb(0 0 0 / .35); }
-	.ep-when.tag { align-self: flex-start; padding: 5px 10px; border-radius: 999px; background: var(--surface-2); font: 700 12px/1 var(--font-ui); text-transform: uppercase; letter-spacing: .06em; }
+	.ep-when.tag { align-self: flex-start; padding: 5px 10px; border-radius: var(--r-pill); background: var(--surface-2); font: 700 12px/1 var(--font-ui); text-transform: uppercase; letter-spacing: .06em; }
 	.ep-artist { margin: 0; color: var(--text); font: 700 20px/1.25 var(--font-display); letter-spacing: -.01em; }
 	.ep-when { margin: 0; color: var(--text); font: var(--t-subhead); font-weight: 700; font-variant-numeric: tabular-nums; }
 	.ep-one { display: flex; flex-direction: column; gap: 4px; }

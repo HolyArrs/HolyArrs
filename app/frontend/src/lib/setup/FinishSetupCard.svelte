@@ -15,9 +15,9 @@
 {/if}
 
 <style>
-	.finish { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 12px 16px; border-radius: 14px; background: var(--surface-1); box-shadow: 0 0 0 1px var(--line); color: var(--text); text-decoration: none; }
+	.finish { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 12px 16px; border-radius: calc(14px * var(--radius-scale, 1)); background: var(--surface-1); box-shadow: 0 0 0 1px var(--line); color: var(--text); text-decoration: none; }
 	.finish:hover { background: var(--surface-2); }
 	.finish:focus-visible { outline: 2px solid var(--focus, var(--accent)); outline-offset: 2px; }
-	.ic { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--surface-2); flex: none; }
+	.ic { display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--r-btn); background: var(--surface-2); flex: none; }
 	.tx { flex: 1; min-width: 0; display: grid; gap: 2px; }
 </style>

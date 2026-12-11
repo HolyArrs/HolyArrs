@@ -65,7 +65,7 @@
 	/* Sized to the day word, so a long one (TOMORROW, other languages) never runs under the card. */
 	.when { flex: none; min-width: 74px; width: max-content; display: flex; flex-direction: column; gap: 6px; padding-top: 2px; }
 	.big { white-space: nowrap; font: 400 30px/.92 Anton, var(--font-display, var(--font-ui)), sans-serif; letter-spacing: .01em; color: var(--text, #fff); text-transform: uppercase; }
-	.now .big { color: #ff4a52; }
+	.now .big { color: var(--accent-text); }
 	.past .big { color: color-mix(in srgb, var(--text, #fff) 62%, transparent); }
 	.small { font: 600 11px/1.2 var(--font-ui); color: var(--text-muted); letter-spacing: .02em; }
 	.titles { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--shelf-gap, 12px); }
