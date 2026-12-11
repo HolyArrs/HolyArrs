@@ -528,8 +528,7 @@ func (a *Web) DownloadsView(w http.ResponseWriter, r *http.Request) {
 				all = append(all, &outside[i])
 			}
 			markGroups(all, func(id int64, hash string) (Job, bool) {
-				j, ok := a.DLSync.Store.Current(id).Items[strings.ToLower(hash)]
-				return j, ok
+				return a.DLSync.Store.Item(id, strings.ToLower(hash))
 			})
 		}
 	}
