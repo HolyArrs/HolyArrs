@@ -14,6 +14,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 )
 
 // fourKDryWords says what the real run will do with a movie's 4K copy,
@@ -494,7 +495,21 @@ func (r *run) finishMovedTitle(id int64, key string, t *TitlePlan) string {
 		}
 		d += "; its 4K copy was not brought: " + why
 	}
-	note, kept := r.keepForFourK(id, t, fk, "")
+	// A show found here under another name keeps its title as the main
+	// copy had it, as the title's own step does.
+	other := ""
+	if t.Kind == "show" {
+		var name string
+		var year int
+		_ = r.m.Store.Read().QueryRowContext(r.ctx, "SELECT name, COALESCE(year, 0) FROM titles WHERE id = ?", id).Scan(&name, &year)
+		if !sameName(metadata.Show{Name: name, Year: year}, t.Folder, t.Year) {
+			other = name
+		}
+	}
+	note, kept := r.keepForFourK(id, t, fk, other)
+	if t.Kind == "show" && other == "" {
+		_ = r.applyFourKShowKeep(id, fk)
+	}
 	if kept {
 		note = fourKOnlyKept
 	}

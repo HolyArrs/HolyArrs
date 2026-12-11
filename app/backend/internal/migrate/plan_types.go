@@ -277,6 +277,8 @@ type TitlePlan struct {
 	// app and oldRoot are the read's app address and the old folder the
 	// title's folder is in (never saved or sent).
 	app, oldRoot string
+	// seasonsOn are the seasons the app lists as monitored (shows).
+	seasonsOn []int
 	Kind         string            `json:"kind"` // movie, show, artist
 	ID           string            `json:"id"`   // tmdb:603, tvdb:81189, mbid:<id>
 	IDs          map[string]string `json:"ids"`
@@ -356,6 +358,8 @@ type FourKPlan struct {
 	// copy is in, so a 4K folder found elsewhere can be suggested as a
 	// path rule for that app alone (SuggestRules; never saved or sent).
 	app, oldRoot string
+	// seasonsOn are the seasons the app lists as monitored (shows).
+	seasonsOn []int
 }
 
 // MusicPolicyPlan is the supported part of an artist's Lidarr monitoring

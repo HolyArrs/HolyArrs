@@ -715,8 +715,10 @@ func (r *run) keepForFourK(id int64, t *TitlePlan, fk *FourKPlan, other string) 
 
 // applyFourKShowKeep sets per-Slot Keep up to date overrides on a merged show's
 // 4K Version whenever the 4K app's season/episode choices differ from the main
-// copy's. When the 4K Version itself is off (or in a look-only folder), its
-// Version flag already keeps all inherited Slots off.
+// copy's. A season the 4K app does not list (newer than its data) is left to
+// follow the main copy. When the 4K Version itself is off (or in a look-only
+// folder), its Version flag already keeps all inherited Slots off. It is safe
+// to run again.
 func (r *run) applyFourKShowKeep(titleID int64, fk *FourKPlan) error {
 	if fk == nil || !fk.KeepUpToDate {
 		return nil
@@ -725,9 +727,13 @@ func (r *run) applyFourKShowKeep(titleID int64, fk *FourKPlan) error {
 	if vID == 0 {
 		return nil
 	}
+	listed := make(map[int]bool, len(fk.SeasonsOff)+len(fk.seasonsOn))
 	offSeason := make(map[int]bool, len(fk.SeasonsOff))
 	for _, s := range fk.SeasonsOff {
-		offSeason[s] = true
+		offSeason[s], listed[s] = true, true
+	}
+	for _, s := range fk.seasonsOn {
+		listed[s] = true
 	}
 	offEp := make(map[sources.EpisodeNumber]bool, len(fk.EpisodesOff))
 	for _, ep := range fk.EpisodesOff {
@@ -755,6 +761,9 @@ func (r *run) applyFourKShowKeep(titleID int64, fk *FourKPlan) error {
 			if err := rows.Scan(&sid, &season, &ep, &mainKept); err != nil {
 				_ = rows.Close()
 				return err
+			}
+			if !listed[season] {
+				continue
 			}
 			want4K := !offSeason[season] && !offEp[sources.EpisodeNumber{Season: season, Episode: ep}]
 			if want4K != mainKept {
