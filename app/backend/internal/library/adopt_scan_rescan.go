@@ -360,7 +360,7 @@ func (s *Service) recordFoundChunked(ctx context.Context, lf mediafiles.LibraryF
 				if mediafiles.TitleHasFile(ctx, db, vid.Path, curV.ID, curV.TitleID, curV.SharedFolder) {
 					continue
 				}
-				if _, err := os.Stat(filepath.Join(curLF.Path, filepath.FromSlash(vid.Path))); err != nil {
+				if _, fi := libraryFile(curLF.Path, vid.Path); fi == nil {
 					continue
 				}
 				release := strings.TrimSuffix(path.Base(vid.Path), path.Ext(vid.Path))
