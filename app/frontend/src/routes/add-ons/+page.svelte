@@ -122,14 +122,10 @@
 			: [{ key: 'all', title: '', list: shown }]
 	);
 	// The Linux-only note is information, not a fault: once closed it stays closed on this device.
-	const LINUX_SEEN = 'holyarrs-plugins-linux-seen';
+	const LINUX_SEEN = 'holyarrs-plugins-linux-seen', linuxNote = $derived(t('plugins.linuxOnly'));
 	let linuxSeen = $state(typeof localStorage !== 'undefined' && localStorage.getItem(LINUX_SEEN) === '1');
-	const linuxNote = $derived(t('plugins.linuxOnly'));
 	const notes = $derived((ov ? notices(ov) : []).filter((n) => !(linuxSeen && n === linuxNote)));
-	function closeLinux() {
-		linuxSeen = true;
-		try { localStorage.setItem(LINUX_SEEN, '1'); } catch {}
-	}
+	function closeLinux() { linuxSeen = true; try { localStorage.setItem(LINUX_SEEN, '1'); } catch {} }
 	const canInstall = $derived(!!ov && ov.key_set && ov.can_run);
 	const sel = $derived(all.find((p) => p.id === openId) ?? null);
 	// List look V7 groups the rows under their category.
