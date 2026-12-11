@@ -188,7 +188,7 @@ func (s *Service) Rescan(ctx context.Context, by domain.Actor) (RescanResult, er
 		return res, err
 	}
 	for _, lf := range lfs {
-		if err := s.rescanLocked(ctx, lf.ID, &res, &backfillLeft, by); err != nil {
+		if err := s.rescanFolderChunked(ctx, lf.ID, &res, &backfillLeft, by); err != nil {
 			return res, err
 		}
 	}
@@ -196,31 +196,6 @@ func (s *Service) Rescan(ctx context.Context, by domain.Actor) (RescanResult, er
 		Summary: fmt.Sprintf("Rescanned %d Library folders: %d missing, %d back, %d found, %d not reachable", res.Folders, res.Missing, res.Back, res.Found, res.Unreachable),
 		Data:    map[string]any{"folders": res.Folders, "missing": res.Missing, "back": res.Back, "found": res.Found, "unreachable": res.Unreachable}})
 	return res, nil
-}
-
-// rescanLocked rescans one Library folder under the locks, which are free
-// between folders. The folder is read again there: it may have been changed or
-// removed while the earlier ones were scanned.
-func (s *Service) rescanLocked(ctx context.Context, id int64, res *RescanResult, backfillLeft *int, by domain.Actor) error {
-	open, err := s.lockAdopt(ctx)
-	if err != nil {
-		return err
-	}
-	defer open()
-	unlock, err := s.Store.LockFilesCtx(ctx)
-	if err != nil {
-		return err
-	}
-	defer unlock()
-	var lf mediafiles.LibraryFolder
-	if err := database.Get(ctx, s.Store.Read(), "library_folders", id, &lf); err != nil {
-		if errors.Is(err, database.ErrNotFound) {
-			return nil
-		}
-		return err
-	}
-	res.Folders++
-	return s.rescanFolder(ctx, lf, 0, res, backfillLeft, by)
 }
 
 // rescanFolder is one Library folder's part of a rescan, or only titleID's
@@ -608,15 +583,7 @@ func (s *Service) recordFound(ctx context.Context, lf mediafiles.LibraryFolder, 
 			}
 			continue
 		}
-		vids := listVideos(lf.Path, v.FolderName)
-		// The read limit counts extras too, so the videos that are not
-		// extras are added when many extras filled the list before them;
-		// two cuts of the movie then still ask the person.
-		for _, feature := range listVideosWhere(lf.Path, v.FolderName, maxScanVideos, func(rel string) bool { return !movieExtraIn(v.FolderName, rel) }) {
-			if !slices.ContainsFunc(vids, func(x AdoptVideo) bool { return x.Path == feature.Path }) {
-				vids = append(vids, feature)
-			}
-		}
+		vids := movieFolderVideos(lf.Path, v.FolderName)
 		for _, vid := range vids {
 			if known[strings.ToLower(vid.Path)] {
 				continue
