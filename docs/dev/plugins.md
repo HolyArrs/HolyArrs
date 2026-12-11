@@ -299,6 +299,23 @@ HolyArrs answers `{id, status: 200}` and opens the page, or `{id, status: 400}` 
 
 A page can load its own files (scripts, module scripts, style sheets, pictures and fonts) by relative path, such as `app.js` or `fonts/body.woff2`; HolyArrs fetches each from your plugin. Nothing outside your plugin's files loads, and the page reaches HolyArrs only through the bridge.
 
+Your page is told the theme the person picked in HolyArrs, `light` or `dark`. Use it rather than `prefers-color-scheme`: inside the sandboxed frame that always follows the device, so it is wrong for anyone who picked a theme in HolyArrs that differs from their device's.
+
+- The page's address ends in `?theme=light` or `?theme=dark`, so you can draw in the right theme from the first paint.
+- The page gets a `{"theme": "dark"}` message when it has loaded and each time the person switches theme. The page is not reloaded.
+
+```html
+<script>
+  function setTheme(t) { document.documentElement.dataset.theme = t; document.documentElement.style.colorScheme = t; }
+  setTheme(new URLSearchParams(location.search).get('theme') === 'dark' ? 'dark' : 'light');
+  addEventListener('message', (e) => {
+    if (e.source === parent && (e.data?.theme === 'light' || e.data?.theme === 'dark')) setTheme(e.data.theme);
+  });
+</script>
+```
+
+Then style both with `:root[data-theme='dark'] { ... }`.
+
 ## The sandbox
 
 Plugins run only when HolyArrs runs on Linux, which includes the Docker image. Each running plugin gets:
