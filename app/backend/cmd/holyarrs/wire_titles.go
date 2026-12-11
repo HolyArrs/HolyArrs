@@ -3,20 +3,19 @@ package main
 import (
 	"context"
 	"errors"
-
-	"github.com/HolyArrs/holyarrs/app/backend/internal/discover"
-	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
-	"github.com/HolyArrs/holyarrs/app/backend/internal/shows"
-
+	"fmt"
 	"net/http"
 	"strconv"
 	"strings"
-
-	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
+	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/parts"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
-
+	"github.com/HolyArrs/holyarrs/app/backend/internal/discover"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/shows"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/subtitles"
 )
 
@@ -67,6 +66,21 @@ func (a *handlers) tv() *discover.ViewHandlers {
 // publishTitle sends the changed title to live pages (discover.PublishTitle).
 func (a *handlers) publishTitle(r *http.Request, id int64) { a.tv().PublishTitle(r.Context(), id) }
 
+func (a *handlers) titlesTag(r *http.Request) string {
+	who, signed := webserver.From(r.Context())
+	kid := a.kidMax(r)
+	return webserver.TagFor(
+		"titles",
+		a.s.Store.MainTag(),
+		r.URL.RawQuery,
+		fmt.Sprintf("%t:%d:%s:%d:%t:%t:%s", signed, who.UserID, who.Role, who.KeyID, who.Has(webserver.PermManageLibrary), who.Has(webserver.PermApprove), strings.Join(who.HiddenParts, ",")),
+		kid.Max,
+		metadata.TextLanguage(r),
+		fmt.Sprintf("%t:%t:%t:%t", a.s.Parts.SafeMode, a.partIsOn(parts.Movies), a.partIsOn(parts.Shows), a.partIsOn(parts.Music)),
+		strconv.FormatInt(time.Now().UTC().Truncate(time.Minute).Unix(), 10),
+	)
+}
+
 func (a *handlers) listTitles(w http.ResponseWriter, r *http.Request) {
 	query := r.URL.Query().Get("q")
 	kind := strings.TrimSpace(r.URL.Query().Get("kind"))
@@ -74,10 +88,23 @@ func (a *handlers) listTitles(w http.ResponseWriter, r *http.Request) {
 		webserver.Fail(w, http.StatusBadRequest, "kind must be movie, show or artist")
 		return
 	}
+	wantBrief := r.URL.Query().Has("brief")
+	var tag string
+	if !wantBrief {
+		tag = a.titlesTag(r)
+		webserver.CacheHeaders(w, "", false)
+		if webserver.NotModified(w, r, tag) {
+			return
+		}
+	}
 	if kind != "" {
 		if p, ok := parts.ForTitleKind(kind); ok && !a.partIsOn(p) && !a.s.Parts.SafeMode {
 			webserver.CacheHeaders(w, "", false)
-			webserver.WriteTaggedJSON(w, r, map[string]any{"titles": []TitleView{}})
+			if tag != "" {
+				webserver.WriteJSONWithTag(w, r, tag, map[string]any{"titles": []TitleView{}})
+			} else {
+				webserver.WriteTaggedJSON(w, r, map[string]any{"titles": []TitleView{}})
+			}
 			return
 		}
 	}
@@ -93,13 +120,13 @@ func (a *handlers) listTitles(w http.ResponseWriter, r *http.Request) {
 		webserver.Internal(w, "api", err)
 		return
 	}
-	if r.URL.Query().Has("brief") {
+	if wantBrief {
 		a.listTitlesBrief(w, r, ts)
 		return
 	}
 	if len(ts) == 0 {
 		webserver.CacheHeaders(w, "", false)
-		webserver.WriteTaggedJSON(w, r, map[string]any{"titles": []TitleView{}})
+		webserver.WriteJSONWithTag(w, r, tag, map[string]any{"titles": []TitleView{}})
 		return
 	}
 	// A narrow search reads facts for its matches only; a wide one (over
@@ -170,10 +197,10 @@ func (a *handlers) listTitles(w http.ResponseWriter, r *http.Request) {
 	}
 	webserver.CacheHeaders(w, "", false)
 	if wantGrid {
-		webserver.WriteTaggedJSON(w, r, map[string]any{"titles": grid})
+		webserver.WriteJSONWithTag(w, r, tag, map[string]any{"titles": grid})
 		return
 	}
-	webserver.WriteTaggedJSON(w, r, map[string]any{"titles": out})
+	webserver.WriteJSONWithTag(w, r, tag, map[string]any{"titles": out})
 }
 
 func (a *handlers) titleID(w http.ResponseWriter, r *http.Request) (mediafiles.Title, bool) {
