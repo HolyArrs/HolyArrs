@@ -71,7 +71,7 @@ func WithTitleFacts(ctx context.Context, db database.Lister, selection mediafile
 	if err := rows.Err(); err != nil {
 		return ctx, err
 	}
-	vRows, err := db.QueryContext(ctx, `SELECT id, title_id, label, is_main, pick_rules_id, library_folder_id, folder_name, keep_up_to_date, edition, COALESCE(audio_languages, ''), new_episodes
+	vRows, err := db.QueryContext(ctx, `SELECT id, title_id, label, is_main, pick_rules_id, library_folder_id, folder_name, keep_up_to_date, edition, COALESCE(audio_languages, ''), new_episodes, four_k, ask_line, shared_folder
 		FROM versions WHERE 1 = 1`+selection.And("title_id")+` ORDER BY title_id, is_main DESC, id`, selection.Args()...)
 	if err != nil {
 		return ctx, err
@@ -80,7 +80,7 @@ func WithTitleFacts(ctx context.Context, db database.Lister, selection mediafile
 		var v mediafiles.Version
 		var langs string
 		var newEp sql.NullString
-		if err := vRows.Scan(&v.ID, &v.TitleID, &v.Label, &v.IsMain, &v.PickRulesID, &v.LibraryFolderID, &v.FolderName, &v.KeepUpToDate, &v.Edition, &langs, &newEp); err != nil {
+		if err := vRows.Scan(&v.ID, &v.TitleID, &v.Label, &v.IsMain, &v.PickRulesID, &v.LibraryFolderID, &v.FolderName, &v.KeepUpToDate, &v.Edition, &langs, &newEp, &v.FourK, &v.AskLine, &v.SharedFolder); err != nil {
 			vRows.Close()
 			return ctx, err
 		}

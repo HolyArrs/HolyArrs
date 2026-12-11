@@ -90,7 +90,9 @@ func (h *ViewHandlers) withTitleBatch(ctx context.Context, selection mediafiles.
 				v := chosenRel.Int64
 				s.ChosenReleaseID = &v
 			}
-			if t, err := time.Parse(database.TimeLayout, updatedAt); err == nil {
+			// RFC3339Nano, like the shared row reader: it also takes times written
+			// with fewer fraction digits (SQL strftime), so a stuck pick still shows.
+			if t, err := time.Parse(time.RFC3339Nano, updatedAt); err == nil {
 				s.UpdatedAt = t
 			}
 			b.slots[titleID] = append(b.slots[titleID], s)
@@ -113,7 +115,8 @@ func (h *ViewHandlers) withTitleBatch(ctx context.Context, selection mediafiles.
 		}
 		if hasFiles {
 			if grid {
-				fileRows, err := db.QueryContext(ctx, `SELECT f.id, f.state, f.quality
+				fileRows, err := db.QueryContext(ctx, `SELECT f.id, f.state, f.quality,
+					CASE WHEN json_valid(f.media_info) THEN json_extract(f.media_info, '$.runtime_seconds') END
 					FROM files f WHERE f.id IN (SELECT s.file_id FROM slots s JOIN items i ON i.id = s.item_id JOIN titles t ON t.id = i.title_id
 						WHERE t.kind = 'movie'`+selection.And("t.id")+` AND s.file_id IS NOT NULL)`, args...)
 				if err != nil {
@@ -122,13 +125,15 @@ func (h *ViewHandlers) withTitleBatch(ctx context.Context, selection mediafiles.
 				for fileRows.Next() {
 					var f mediafiles.File
 					var qRaw string
-					if err := fileRows.Scan(&f.ID, &f.State, &qRaw); err != nil {
+					var runtime any // for the play-length mark (#1968)
+					if err := fileRows.Scan(&f.ID, &f.State, &qRaw, &runtime); err != nil {
 						fileRows.Close()
 						return ctx, err
 					}
 					if qRaw != "" {
 						_ = json.Unmarshal([]byte(qRaw), &f.Quality)
 					}
+					f.MediaInfo = map[string]any{"runtime_seconds": runtime}
 					b.files[f.ID] = f
 				}
 				if err := fileRows.Err(); err != nil {
