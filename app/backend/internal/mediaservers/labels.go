@@ -349,6 +349,10 @@ func (l *Linker) LabelPlexSoon() {
 		return
 	}
 	l.mu.Lock()
+	if l.stopped { // shutting down: Wait would wait for it
+		l.mu.Unlock()
+		return
+	}
 	if l.stopLabel != nil {
 		l.stopLabel()
 	}
@@ -385,12 +389,17 @@ var (
 
 // LabelAfterScan labels the newly asked-for titles once Plex has found them,
 // in the background. A try with nothing left to label costs no Plex call.
-// A newer scan starts the tries over; Stop ends them.
+// A newer scan starts the tries over; Stop ends them, and after Stop a scan
+// starts none.
 func (l *Linker) LabelAfterScan() {
 	if l.Paused {
 		return
 	}
 	l.mu.Lock()
+	if l.stopped {
+		l.mu.Unlock()
+		return
+	}
 	if l.stopScanLabel != nil {
 		l.stopScanLabel()
 	}

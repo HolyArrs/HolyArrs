@@ -37,7 +37,7 @@
 	"settings.requests.plexFriends": "Sluit Plex-vriende in",
 	"settings.requests.plexFriendsHint": "Vriende wat jy van Plex ingevoer het. Hul kyklyste word deur jou Plex-koppeling gelees, en elke vriend se Limiete geld.",
 	"settings.requests.plexFriendsNoLink": "Koppel eers Plex in Instellings › Aanmelding.",
-	"settings.requests.plexFriendsNone": "Nog niemand van Plex ingevoer nie.",
+	"settings.requests.plexFriendsNone": "Nog niemand van Plex ingevoer nie",
 	"settings.requests.plexFriendsRead": "Kyklys nagegaan {when}",
 	"settings.requests.plexFriendsNotYet": "Kyklys nog nie nagegaan nie",
 	"settings.requests.plexFriendsAsked": "Versoeke: {n}",

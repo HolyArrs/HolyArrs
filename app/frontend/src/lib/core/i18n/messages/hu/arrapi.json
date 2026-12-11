@@ -57,6 +57,7 @@
 	"arrapi.keys.revoke": "Visszavonás",
 	"arrapi.ai.title": "AI-alkalmazás csatlakoztatása",
 	"arrapi.ai.startAgain": "Kezdje újra az AI-alkalmazásból.",
+	"arrapi.ai.linkGone": "Ez a hivatkozás lejárt vagy hiányos.",
 	"arrapi.ai.loading": "Betöltés…",
 	"arrapi.ai.connected": "{name} csatlakoztatva",
 	"arrapi.ai.connectedBody": "Menjen vissza ide: {name}; ezt a lapot bezárhatja. A későbbi leválasztáshoz vonja vissza a kulcsát a Beállítások, AI-alkalmazások alatt.",

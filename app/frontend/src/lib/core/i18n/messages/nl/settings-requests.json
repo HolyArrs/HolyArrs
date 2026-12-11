@@ -35,7 +35,7 @@
 	"settings.requests.plexFriends": "Plex-vrienden meenemen",
 	"settings.requests.plexFriendsHint": "Vrienden die je uit Plex hebt geïmporteerd. Hun watchlists worden via je Plex-koppeling gelezen, en de limieten van elke vriend gelden.",
 	"settings.requests.plexFriendsNoLink": "Koppel eerst Plex in Instellingen › Inloggen.",
-	"settings.requests.plexFriendsNone": "Nog niemand uit Plex geïmporteerd.",
+	"settings.requests.plexFriendsNone": "Nog niemand uit Plex geïmporteerd",
 	"settings.requests.plexFriendsRead": "Watchlist {when} gecontroleerd",
 	"settings.requests.plexFriendsNotYet": "Watchlist nog niet gecontroleerd",
 	"settings.requests.plexFriendsAsked": "Aanvragen: {n}",

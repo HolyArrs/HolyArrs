@@ -8,11 +8,14 @@ import (
 )
 
 // KnownFilesIn counts the Files the Library knows in a Library folder: the
-// present ones and the ones held under holdingPrefix (#1848, #1850).
+// present ones and the ones held under holdingPrefix (#1848, #1850). A title
+// removed with its files left on disk no longer counts: the Library let go of
+// those files, and someone may delete them later.
 func KnownFilesIn(ctx context.Context, db database.Querier, libraryFolderID int64, holdingPrefix string) (int, error) {
 	var n int
 	err := db.QueryRowContext(ctx, `SELECT count(*) FROM files WHERE version_id IN (SELECT id FROM versions WHERE library_folder_id = ?)
-		AND (state = 'present' OR state IN ('gone', 'replaced') AND substr(relative_path, 1, ?) = ?)`,
+		AND (state = 'present' AND version_id NOT IN (SELECT v.id FROM versions v JOIN titles t ON t.id = v.title_id WHERE t.state = 'removed')
+			OR state IN ('gone', 'replaced') AND substr(relative_path, 1, ?) = ?)`,
 		libraryFolderID, len(holdingPrefix), holdingPrefix).Scan(&n)
 	return n, err
 }

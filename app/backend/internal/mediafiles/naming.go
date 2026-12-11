@@ -472,7 +472,7 @@ func values(f NameFacts) map[string]string {
 		qt = qualityTitle(f.Step, f.WebRip)
 	}
 	titleYear := f.Title
-	if year != "" && f.Title != "" {
+	if year != "" && f.Title != "" && !endsWithBracketedYear(f.Title, year) {
 		titleYear += " (" + year + ")"
 	}
 	return map[string]string{"title": f.Title, "sort_title": sortTitleIn(f.Title, f.lang), "title_first": titleFirstIn(f.Title, f.lang), "year": year, "quality": quality,
@@ -555,6 +555,19 @@ func dropEmptyGroups(pat string, vals map[string]string) string {
 		if c == '{' {
 			// A bracket inside a word's braces ({[Quality Full]}) is the word's own.
 			if k := strings.IndexByte(pat[i:], '}'); k > 0 {
+				if repeatedTitleYear(pat[:i], pat[i:i+k+1], vals, true) {
+					start, end := i, i+k+1
+					if start > 0 && pat[start-1] == ' ' {
+						start--
+					} else if end < len(pat) && pat[end] == ' ' {
+						end++
+					} else if start > 0 && end < len(pat) && pat[end] == pat[start-1] && strings.IndexByte("._-", pat[end]) >= 0 {
+						end++
+					}
+					pat = pat[:start] + pat[end:]
+					i = start - 1
+					continue
+				}
 				i += k
 			}
 			continue
@@ -574,7 +587,7 @@ func dropEmptyGroups(pat string, vals map[string]string) string {
 		}
 		j += i + 1
 		inner := pat[i+1 : j]
-		if !strings.Contains(inner, "{") || !allEmpty(inner, vals) {
+		if !strings.Contains(inner, "{") || (!allEmpty(inner, vals) && !repeatedTitleYear(pat[:i], inner, vals, false)) {
 			continue
 		}
 		start, end := i, j+1

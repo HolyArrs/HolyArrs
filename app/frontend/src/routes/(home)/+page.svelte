@@ -379,7 +379,7 @@
 			</div>
 		</div>
 	</div>
-	<div class="finish-setup"><FinishSetupCard /></div>
+	{#if !(welcomeOn && owner)}<div class="finish-setup"><FinishSetupCard /></div>{/if}
 
 	{#if failed && !home && loaded}
 		<LoadError hasData={false} message={t('home.couldNotLoadHome')} onretry={retry} busy={retrying} />

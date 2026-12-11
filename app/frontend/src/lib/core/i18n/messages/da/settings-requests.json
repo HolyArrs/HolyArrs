@@ -35,7 +35,7 @@
 	"settings.requests.plexFriends": "Medtag Plex-venner",
 	"settings.requests.plexFriendsHint": "Venner, du har importeret fra Plex. Deres ønskelister læses via dit Plex-link, og hver vens Grænser gælder.",
 	"settings.requests.plexFriendsNoLink": "Link Plex i Indstillinger › Log ind først.",
-	"settings.requests.plexFriendsNone": "Ingen er importeret fra Plex endnu.",
+	"settings.requests.plexFriendsNone": "Ingen er importeret fra Plex endnu",
 	"settings.requests.plexFriendsRead": "Ønskeliste tjekket {when}",
 	"settings.requests.plexFriendsNotYet": "Ønskeliste ikke tjekket endnu",
 	"settings.requests.plexFriendsAsked": "Anmodninger: {n}",

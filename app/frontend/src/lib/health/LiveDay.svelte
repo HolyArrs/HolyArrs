@@ -40,7 +40,7 @@
 			const s = t(j.started_at ?? j.queued_at);
 			const p = Math.min(1, Math.max(0, j.progress));
 			const top = Math.min(yNow - 4, Math.max(yNow - CH + 4, Number.isFinite(s) ? y(s) : yNow));
-			evs.push({ key: `r${j.id}`, at: s, top, name: j.label, time: Number.isFinite(s) ? hm(s) : say('health.until.now'), kind: 'run', c: 'var(--accent)', fill: p, label: p > 0 ? say('health.day.runningPct', { name: j.label, pct: Math.round(p * 100) }) : say('health.day.running', { name: j.label }), lane: 0, lanes: 1 });
+			evs.push({ key: `r${j.id}`, at: s, top, name: lj.nameOf(j.kind), time: Number.isFinite(s) ? hm(s) : say('health.until.now'), kind: 'run', c: 'var(--accent)', fill: p, label: p > 0 ? say('health.day.runningPct', { name: lj.nameOf(j.kind), pct: Math.round(p * 100) }) : say('health.day.running', { name: lj.nameOf(j.kind) }), lane: 0, lanes: 1 });
 		}
 		for (const j of lj.finished) {
 			const s = Number.isFinite(t(j.StartedAt)) ? t(j.StartedAt) : t(j.EndedAt);

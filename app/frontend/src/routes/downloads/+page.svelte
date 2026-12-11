@@ -2,7 +2,7 @@
 	import { ask } from '#lib/ui/ask.svelte.ts';
 	import { t, tn } from '#lib/core/i18n/i18n.svelte.ts';
 	import { libraryBrief } from '#lib/mediafiles/index.ts';
-	import { decisionName, manyWords, removeBody, removeFilesWords, removeDeletesFiles, removeTitle, doneLine, doneInLibrary, finishedOwn, removeStart, rowName, rowPath, type DownloaderSettings, type DownloaderView, type RemoveChoice, applyPatch, fromAnswer, isDl, mergeClient, wentStale, type Sync, dlPush, decisions, refreshDecisions, DlSections, ConfirmMatch, byDownload, AddTorrents, SteerSheet, BULK_DONE, byClient, type BulkAction, showsReview, mayRemove, expand, groupRows } from '#lib/downloads/index.ts';
+	import { decisionName, manyWords, mergeRest, removeBody, removeFilesWords, removeDeletesFiles, removeTitle, doneLine, doneInLibrary, finishedOwn, removeStart, rowName, rowPath, type DownloaderSettings, type DownloaderView, type RemoveChoice, applyPatch, fromAnswer, isDl, mergeClient, wentStale, type Sync, dlPush, decisions, refreshDecisions, DlSections, ConfirmMatch, byDownload, AddTorrents, SteerSheet, BULK_DONE, byClient, type BulkAction, showsReview, mayRemove, expand, groupRows } from '#lib/downloads/index.ts';
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import { to } from '#lib/core/paths.ts';
@@ -13,7 +13,7 @@
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import { type Decision, type DownloadRow } from '#lib/core/types.ts';
 	type ClientHealth = { id: number; name: string; health: 'ok' | 'slow' | 'offline' | 'waiting' | 'checking' | 'degraded' | (string & {}); stale?: boolean; seen_at?: string };
-	type ViewAnswer = { downloads: DownloadRow[]; totals?: { speed: number; up_speed: number }; clients?: ClientHealth[]; outside_total?: number; outside_rest?: Rest; next_cursor?: string; boot?: string; revs?: Record<string, number> };
+	type ViewAnswer = { downloads: DownloadRow[]; totals?: { speed: number; up_speed: number }; clients?: ClientHealth[]; outside_total?: number; outside_rest?: Rest; own_rest?: Rest; next_cursor?: string; boot?: string; revs?: Record<string, number> };
 	import { session } from '#lib/core/session.svelte.ts';
 	import Button from '#lib/ui/Button.svelte';
 	import Sheet from '#lib/ui/Sheet.svelte';
@@ -45,6 +45,13 @@
 	let outsideRest = $state<Rest>({});
 	// The most torrents the server sends that it did not add (outsideMax in routes_downloads.go); the tabs still count the rest.
 	const outsideMax = 5000;
+	// HolyArrs' own finished history comes 100 rows at first, more as the list scrolls (ViewMax in routes_downloads.go); every download still in a Downloader comes whatever its age.
+	const ownMax = 5000;
+	let ownLimit = $state(100);
+	// HolyArrs' own older downloads this page has not loaded, per Downloader and stage: the tabs count them too.
+	let ownRest = $state<Rest>({});
+	const ownLeft = $derived(Object.values(ownRest).some((e) => Object.values(e.stages ?? {}).some((n) => (n ?? 0) > 0)));
+	const viewQuery = (client = 0) => `/downloads/view?limit=${ownLimit}${client ? `&client=${client}` : ''}${outsideLimit > 200 ? `&outside_limit=${outsideLimit}` : ''}`;
 	const clientNotes = $derived(
 		clientHealth
 			.filter((c) => c.health !== 'ok')
@@ -206,9 +213,12 @@
 	let moreBusy = false;
 	// all: a tab is empty only because its torrents are not loaded yet, so load every one left at once.
 	async function showMore(all = false) {
-		if (moreBusy || outsideLimit >= outsideMax) return;
+		const ownMore = ownLeft && ownLimit < ownMax;
+		const outsideMore = moreOutside && outsideLimit < outsideMax;
+		if (moreBusy || (!ownMore && !outsideMore)) return;
 		moreBusy = true;
-		outsideLimit = all ? outsideMax : Math.min(outsideLimit + 2000, outsideMax);
+		if (ownMore) ownLimit = all ? ownMax : Math.min(ownLimit + 500, ownMax);
+		if (outsideMore) outsideLimit = all ? outsideMax : Math.min(outsideLimit + 2000, outsideMax);
 		await load();
 		moreBusy = false;
 	}
@@ -219,7 +229,7 @@
 		const seq = ++loadSeq;
 		try {
 			const [d, i] = await Promise.all([
-				api.get<ViewAnswer>(`/downloads/view?limit=100${outsideLimit > 200 ? `&outside_limit=${outsideLimit}` : ''}`),
+				api.get<ViewAnswer>(viewQuery()),
 				watch ? Promise.resolve({ imports: [] as ImportRecord[] }) : api.get<{ imports: ImportRecord[] }>('/imports?limit=100')
 			]);
 			if (seq !== loadSeq) return;
@@ -228,6 +238,7 @@
 			upTotal = d.totals?.up_speed;
 			moreOutside = !!d.next_cursor;
 			outsideRest = d.outside_rest ?? {};
+			ownRest = d.own_rest ?? {};
 			const was = sync;
 			sync = fromAnswer(d);
 			dlPush.on = sync !== null;
@@ -248,7 +259,7 @@
 		if (rereading.has(id)) return;
 		rereading.add(id);
 		api
-			.get<ViewAnswer>(`/downloads/view?limit=100&client=${id}${outsideLimit > 200 ? `&outside_limit=${outsideLimit}` : ''}`)
+			.get<ViewAnswer>(viewQuery(id))
 			.then((d) => {
 				if (!sync) return;
 				if (d.boot && sync.boot && d.boot !== sync.boot) return soon();
@@ -259,6 +270,7 @@
 				if (d.next_cursor) moreOutside = true;
 				// Only that client's left-out torrents changed.
 				if (d.outside_rest) outsideRest = { ...outsideRest, [String(id)]: d.outside_rest[String(id)] ?? {} };
+				if (d.own_rest) ownRest = { ...ownRest, [String(id)]: d.own_rest[String(id)] ?? {} };
 			})
 			.catch(() => soon())
 			.finally(() => rereading.delete(id));
@@ -632,7 +644,7 @@
 	{#if error}<div class="pad"><LoadError hasData message={t('downloads.page.couldNotLoad')} onretry={load} /></div>{/if}
 	{#if notes.length}<ul class="notes" aria-live="polite" data-testid="dl-notes">{#each notes as n (n)}<li>{n}</li>{/each}</ul>{/if}
 	{#if !watch && loaded}<div class="matchpad"><ConfirmMatch refresh={reads} onchange={() => void load()} /></div>{/if}
-	<DlSections loading={!loaded} changeOutside={session.can('settings')} rows={allRows} {importOf} titles={titleById} {titlesReady} {busy} {torrent} {decisionsOf} onsearch={holdSearch} bind:openId onfail={markFailed} onremove={askRemove} ondone={() => void load()} onact={act} onall={(p) => batch(() => all(p))} onlimit={openLimit} onrefresh={refreshNow} {refreshing} onadd={torrentClients.length ? () => (addOpen = true) : undefined} onbulk={(l, a) => batch(() => bulk(l, a))} onsteer={steer} onremovemany={askRemoveMany} onretry={(l) => batch(() => retryMany(l))} {batchBusy} {watch} {upTotal} {notes} outside={{ rest: outsideRest, canMore: moreOutside && outsideLimit < outsideMax, capMax: outsideMax, onmore: showMore }} />
+	<DlSections loading={!loaded} changeOutside={session.can('settings')} rows={allRows} {importOf} titles={titleById} {titlesReady} {busy} {torrent} {decisionsOf} onsearch={holdSearch} bind:openId onfail={markFailed} onremove={askRemove} ondone={() => void load()} onact={act} onall={(p) => batch(() => all(p))} onlimit={openLimit} onrefresh={refreshNow} {refreshing} onadd={torrentClients.length ? () => (addOpen = true) : undefined} onbulk={(l, a) => batch(() => bulk(l, a))} onsteer={steer} onremovemany={askRemoveMany} onretry={(l) => batch(() => retryMany(l))} {batchBusy} {watch} {upTotal} {notes} outside={{ rest: mergeRest(outsideRest, ownRest), canMore: (moreOutside && outsideLimit < outsideMax) || (ownLeft && ownLimit < ownMax), capMax: outsideMax, onmore: showMore }} />
 {/if}
 
 <SteerSheet bind:open={steerOpen} mode={steerMode} rows={steerRows} ondone={() => void load()} />

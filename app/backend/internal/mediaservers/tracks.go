@@ -580,6 +580,10 @@ func (l *Linker) SetDefaultTracksSoon() {
 		return
 	}
 	l.mu.Lock()
+	if l.stopped { // shutting down: Wait would wait for it
+		l.mu.Unlock()
+		return
+	}
 	if l.stopTracks != nil {
 		l.stopTracks()
 	}

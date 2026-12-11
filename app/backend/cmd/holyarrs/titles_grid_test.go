@@ -33,8 +33,11 @@ func TestTitlesGridKeepsWhatTheLibraryReads(t *testing.T) {
 			name := "Movie.mkv"
 			slot := add.Title.Slots[0]
 			id, err := database.Insert(tx, "files", &mediafiles.File{SlotIDs: []int64{slot.ID}, VersionID: slot.VersionID, RelativePath: name, Size: 4 << 30, AddedAt: time.Now().UTC(),
-				Languages: []string{"en"}, MediaInfo: map[string]any{}, ReleaseName: &name, Quality: mediafiles.Quality{Resolution: 1080, Source: "bluray", Codec: "x265"}, Origin: "imported", PlacedBy: "hardlink", Role: "main", State: "present"}, domain.System)
+				Languages: []string{"en"}, MediaInfo: map[string]any{"runtime_seconds": 5160, "container": "matroska"}, ReleaseName: &name, Quality: mediafiles.Quality{Resolution: 1080, Source: "bluray", Codec: "x265"}, Origin: "imported", PlacedBy: "hardlink", Role: "main", State: "present"}, domain.System)
 			if err != nil {
+				return err
+			}
+			if _, err = tx.Exec("UPDATE titles SET runtime_minutes = 167 WHERE id = ?", add.Title.ID); err != nil {
 				return err
 			}
 			_, err = tx.Exec("UPDATE slots SET file_id = ?, state = 'in_library' WHERE id = ?", id, slot.ID)
@@ -44,6 +47,14 @@ func TestTitlesGridKeepsWhatTheLibraryReads(t *testing.T) {
 			t.Fatal(err)
 		}
 		checkGrid(t, srv, 1)
+		// An 86 min file on a feature-length movie is marked, in both lists (#1968).
+		var got struct {
+			Titles []TitleView `json:"titles"`
+		}
+		_ = json.Unmarshal(do(t, "GET", srv.URL+"/api/v1/titles?grid=1", "", 200), &got)
+		if len(got.Titles) != 1 || got.Titles[0].RuntimeMinutes < 100 || got.Titles[0].Slots[0].LengthOff == "" {
+			t.Fatalf("grid: want the 86 min file marked, got %+v", got.Titles)
+		}
 	})
 	t.Run("show with seasons", func(t *testing.T) {
 		t.Parallel()
@@ -144,7 +155,7 @@ func checkGrid(t *testing.T, srv *httptest.Server, count int) {
 			t.Fatalf("title %d: %d slots in grid, %d in full", i, len(gs), len(fs))
 		}
 		for j := range fs {
-			for _, k := range []string{"id", "version_id", "state", "state_label", "reason", "download"} {
+			for _, k := range []string{"id", "version_id", "state", "state_label", "reason", "download", "length_off"} {
 				if !bytes.Equal(fs[j][k], gs[j][k]) {
 					t.Errorf("title %d slot %d key %s: full %s, grid %s", i, j, k, fs[j][k], gs[j][k])
 				}
@@ -343,3 +354,4 @@ func TestTitlesGridDropsExtraFields(t *testing.T) {
 		}
 	}
 }
+

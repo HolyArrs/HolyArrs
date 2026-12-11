@@ -37,7 +37,7 @@
 	"settings.requests.plexFriends": "Inclure les amis Plex",
 	"settings.requests.plexFriendsHint": "Les amis importés de Plex. Leurs listes de suivi sont lues par votre lien Plex, et les limites de chaque ami s'appliquent.",
 	"settings.requests.plexFriendsNoLink": "Liez d'abord Plex dans Réglages › Connexion.",
-	"settings.requests.plexFriendsNone": "Personne d'importé de Plex pour l'instant.",
+	"settings.requests.plexFriendsNone": "Personne d'importé de Plex pour l'instant",
 	"settings.requests.plexFriendsRead": "Liste de suivi vérifiée {when}",
 	"settings.requests.plexFriendsNotYet": "Liste de suivi pas encore vérifiée",
 	"settings.requests.plexFriendsAsked": "Demandes : {n}",

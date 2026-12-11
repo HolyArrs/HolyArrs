@@ -2,6 +2,7 @@
 
 import { api as defaultClient, ApiError, type Client } from './api';
 import { t } from '#lib/core/i18n/i18n.svelte.ts';
+import { toasts } from './toasts.svelte.ts';
 import { setHeld } from './settings.ts';
 import { views as accountViews } from './views.svelte.ts';
 
@@ -415,7 +416,14 @@ export function createSession(client: Client = defaultClient, views: Pick<typeof
 
 	// Called when the server says the session ended.
 	function lost() {
-		if (s.state === 'signed_in') void signedOutState(++generation);
+		if (s.state !== 'signed_in') return;
+		toasts.hush(3000);
+		try {
+			sessionStorage.setItem('holyarrs-signed-out', '1');
+		} catch {
+			// No storage: the sign-in page opens without the note.
+		}
+		void signedOutState(++generation);
 	}
 
 	// Owners can do anything; admins also manage users.
