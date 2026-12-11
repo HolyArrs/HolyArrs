@@ -162,11 +162,32 @@ func (l *assrtList[T]) UnmarshalJSON(b []byte) error {
 }
 
 type assrtSub struct {
-	ID        int64  `json:"id"`
-	VideoName string `json:"videoname"`
-	Lang      struct {
-		List map[string]any `json:"langlist"`
-	} `json:"lang"`
+	ID        int64     `json:"id"`
+	VideoName string    `json:"videoname"`
+	Lang      assrtLang `json:"lang"`
+}
+
+// assrtLang is a set's languages. The site's server sends an empty list as []
+// rather than {}, for the language list and for the lang field itself, so any
+// array reads as no languages instead of failing the whole search.
+type assrtLang struct {
+	List map[string]any `json:"langlist"`
+}
+
+func (l *assrtLang) UnmarshalJSON(b []byte) error {
+	var v struct {
+		List json.RawMessage `json:"langlist"`
+	}
+	if b = bytes.TrimSpace(b); len(b) > 0 && b[0] == '[' {
+		return nil
+	}
+	if err := json.Unmarshal(b, &v); err != nil {
+		return err
+	}
+	if v.List = bytes.TrimSpace(v.List); len(v.List) == 0 || v.List[0] == '[' {
+		return nil
+	}
+	return json.Unmarshal(v.List, &l.List)
 }
 
 // assrtCJK strips the Chinese title the site often puts before the release

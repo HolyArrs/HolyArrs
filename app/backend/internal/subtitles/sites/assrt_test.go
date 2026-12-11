@@ -276,3 +276,26 @@ func TestAssrtListShapes(t *testing.T) {
 		t.Fatal("a string is not a list")
 	}
 }
+
+func TestAssrtEmptyLanguagesAsArray(t *testing.T) {
+	for _, tc := range []struct {
+		in   string
+		want int
+	}{
+		{`{"id":5,"lang":{"langlist":{"langchs":true}}}`, 1},
+		{`{"id":5,"lang":{"langlist":[]}}`, 0},
+		{`{"id":5,"lang":[]}`, 0},
+		{`{"id":5,"lang":{"langlist":null}}`, 0},
+		{`{"id":5,"lang":null}`, 0},
+		{`{"id":5}`, 0},
+	} {
+		var s assrtSub
+		if err := json.Unmarshal([]byte(tc.in), &s); err != nil || len(s.Lang.List) != tc.want {
+			t.Fatalf("%s: %v %v", tc.in, s.Lang.List, err)
+		}
+	}
+	var s assrtSub
+	if err := json.Unmarshal([]byte(`{"id":5,"lang":{"langlist":"x"}}`), &s); err == nil {
+		t.Fatal("a string is not a language list")
+	}
+}
