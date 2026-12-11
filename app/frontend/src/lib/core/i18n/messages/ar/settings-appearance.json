@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "الشريط العلوي",
 	"settings.appearance.motion": "الحركة",
 	"settings.appearance.motionNote": "يتبع إعداد تقليل الحركة في جهازك",
-	"settings.appearance.motionReduce": "مخفّضة"
+	"settings.appearance.motionReduce": "مخفّضة",
+	"settings.appearance.themeAdmin": "لكل من على هذا الخادم",
+	"settings.appearance.themeAdminDesc": "يرى هذا المالك والمشرفون فقط.",
+	"settings.appearance.defaultTheme": "السمة الافتراضية",
+	"settings.appearance.defaultThemeDesc": "ما يراه الأشخاص الجدد وصفحات تسجيل الدخول حتى يختار أحدهم سمته.",
+	"settings.appearance.defaultSaved": "تم حفظ السمة الافتراضية",
+	"settings.appearance.customCss": "CSS مخصص",
+	"settings.appearance.customCssDesc": "أنماط إضافية لكل صفحة ولكل شخص. متوقف افتراضيًا.",
+	"settings.appearance.customCssWarn": "قد تتغير الصفحات في أي تحديث، لذا قد يتوقف CSS المخصص عن العمل أو يخفي أشياء. ملفات السمات المشتركة لا تحمل CSS أبدًا.",
+	"settings.appearance.cssSave": "حفظ CSS",
+	"settings.appearance.cssSaved": "تم حفظ CSS المخصص"
 }

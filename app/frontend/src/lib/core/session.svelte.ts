@@ -26,6 +26,8 @@ export interface Me {
 	name: string;
 	via: string;
 	csrf: string;
+	/** An admin set custom CSS; the app then loads it as its own stylesheet. */
+	custom_css?: boolean;
 	role?: Role;
 	perms?: Perm[];
 	two_factor?: boolean;
@@ -79,6 +81,16 @@ interface AuthState {
 	owner_reset?: boolean;
 	owner_reset_env?: boolean;
 	discreet_signin?: boolean;
+	// The server's default theme, shown on the sign-in pages; custom_css: an admin set extra styles.
+	theme?: SigninTheme;
+	custom_css?: boolean;
+}
+/** The server default theme as the public auth state shares it. */
+export interface SigninTheme {
+	id: string;
+	mode: 'light' | 'dark' | 'system';
+	accent?: string;
+	colour_blind?: boolean;
 }
 // One session store per client; the default one is exported below. The person's saved page views ride along with the session.
 export function createSession(client: Client = defaultClient, views: Pick<typeof accountViews, 'take' | 'forget'> = accountViews) {
@@ -116,6 +128,8 @@ export function createSession(client: Client = defaultClient, views: Pick<typeof
 		ownerReset: boolean;
 		ownerResetEnv: boolean;
 		discreetSignin: boolean;
+		signinTheme: SigninTheme | undefined;
+		customCss: boolean;
 	}>({
 		state: 'unknown',
 		id: undefined,
@@ -145,7 +159,9 @@ export function createSession(client: Client = defaultClient, views: Pick<typeof
 		minPassword: 8,
 		ownerReset: false,
 		ownerResetEnv: false,
-		discreetSignin: typeof document !== 'undefined' && document.documentElement?.dataset?.signinDiscreet === 'true'
+		discreetSignin: typeof document !== 'undefined' && document.documentElement?.dataset?.signinDiscreet === 'true',
+		signinTheme: undefined,
+		customCss: false
 	});
 
 	// Applies the public auth settings the server shares before and after sign-in.
@@ -161,6 +177,8 @@ export function createSession(client: Client = defaultClient, views: Pick<typeof
 		s.ownerReset = !!st.owner_reset;
 		s.ownerResetEnv = !!st.owner_reset_env;
 		s.discreetSignin = !!st.discreet_signin;
+		s.signinTheme = st.theme;
+		s.customCss = !!st.custom_css;
 	}
 
 	// Failure keeps the last value; the server checks the length again.
@@ -204,6 +222,7 @@ export function createSession(client: Client = defaultClient, views: Pick<typeof
 		s.safeMode = !!me.safe_mode;
 		s.handsOff = !!me.hands_off;
 		s.held = me.held ?? [];
+		s.customCss = !!me.custom_css;
 		setHeld((f) => s.held.includes(f));
 		views.take(me.views);
 		s.state = 'signed_in';

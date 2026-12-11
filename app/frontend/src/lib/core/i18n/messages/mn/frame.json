@@ -105,5 +105,7 @@
 	"frame.feeds.cleared": "Татагчаас цэвэрлэгдсэн",
 	"frame.feeds.clearStill": "Одоохондоо цэвэрлэгдээгүй",
 	"frame.error.pageGone": "Энэ хуудас байхгүй. Холбоос хуучирсан эсвэл буруу бичигдсэн байж магадгүй.",
-	"frame.layout.pluginPages": "Нэмэлтийн хуудаснууд"
+	"frame.layout.pluginPages": "Нэмэлтийн хуудаснууд",
+	"frame.layout.theme": "Загвар",
+	"frame.layout.allThemes": "Бүх загвар…"
 }

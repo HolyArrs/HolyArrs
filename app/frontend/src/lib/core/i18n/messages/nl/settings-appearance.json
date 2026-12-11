@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "Bovenste banner",
 	"settings.appearance.motion": "Beweging",
 	"settings.appearance.motionNote": "Volgt de instelling Beweging beperken van je apparaat",
-	"settings.appearance.motionReduce": "Beperkt"
+	"settings.appearance.motionReduce": "Beperkt",
+	"settings.appearance.themeAdmin": "Voor iedereen op deze server",
+	"settings.appearance.themeAdminDesc": "Alleen de eigenaar en admins zien dit.",
+	"settings.appearance.defaultTheme": "Standaardthema",
+	"settings.appearance.defaultThemeDesc": "Wat nieuwe mensen en de inlogpagina's zien tot iemand zijn eigen thema kiest.",
+	"settings.appearance.defaultSaved": "Standaardthema opgeslagen",
+	"settings.appearance.customCss": "Eigen CSS",
+	"settings.appearance.customCssDesc": "Extra stijlen voor elke pagina en elke persoon. Standaard uit.",
+	"settings.appearance.customCssWarn": "Pagina's kunnen bij elke update veranderen, dus eigen CSS kan stoppen met werken of dingen verbergen. Gedeelde themabestanden bevatten nooit CSS.",
+	"settings.appearance.cssSave": "CSS opslaan",
+	"settings.appearance.cssSaved": "Eigen CSS opgeslagen"
 }

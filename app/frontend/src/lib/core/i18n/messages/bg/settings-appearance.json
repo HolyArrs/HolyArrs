@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "Горен банер",
 	"settings.appearance.motion": "Движение",
 	"settings.appearance.motionNote": "Следва настройката на устройството за намалено движение",
-	"settings.appearance.motionReduce": "Намалено"
+	"settings.appearance.motionReduce": "Намалено",
+	"settings.appearance.themeAdmin": "За всички на този сървър",
+	"settings.appearance.themeAdminDesc": "Само собственикът и администраторите виждат това.",
+	"settings.appearance.defaultTheme": "Тема по подразбиране",
+	"settings.appearance.defaultThemeDesc": "Какво виждат новите хора и страниците за вход, докато някой не избере своя.",
+	"settings.appearance.defaultSaved": "Темата по подразбиране е запазена",
+	"settings.appearance.customCss": "Собствен CSS",
+	"settings.appearance.customCssDesc": "Допълнителни стилове за всяка страница и всеки човек. Изключено по подразбиране.",
+	"settings.appearance.customCssWarn": "Страниците може да се променят с всяка актуализация, затова собственият CSS може да спре да работи или да скрие неща. Споделените файлове с теми никога не съдържат CSS.",
+	"settings.appearance.cssSave": "Запазване на CSS",
+	"settings.appearance.cssSaved": "Собственият CSS е запазен"
 }

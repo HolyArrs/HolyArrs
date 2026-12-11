@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "Horní banner",
 	"settings.appearance.motion": "Pohyb",
 	"settings.appearance.motionNote": "Řídí se nastavením Omezit pohyb ve vašem zařízení",
-	"settings.appearance.motionReduce": "Omezený"
+	"settings.appearance.motionReduce": "Omezený",
+	"settings.appearance.themeAdmin": "Pro všechny na tomto serveru",
+	"settings.appearance.themeAdminDesc": "Vidí to jen vlastník a správci.",
+	"settings.appearance.defaultTheme": "Výchozí motiv",
+	"settings.appearance.defaultThemeDesc": "Co vidí noví lidé a přihlašovací stránky, dokud si někdo nevybere vlastní.",
+	"settings.appearance.defaultSaved": "Výchozí motiv uložen",
+	"settings.appearance.customCss": "Vlastní CSS",
+	"settings.appearance.customCssDesc": "Styly navíc pro každou stránku a každého. Ve výchozím stavu vypnuto.",
+	"settings.appearance.customCssWarn": "Stránky se mohou změnit s každou aktualizací, takže vlastní CSS může přestat fungovat nebo něco skrýt. Sdílené soubory motivů nikdy neobsahují CSS.",
+	"settings.appearance.cssSave": "Uložit CSS",
+	"settings.appearance.cssSaved": "Vlastní CSS uloženo"
 }

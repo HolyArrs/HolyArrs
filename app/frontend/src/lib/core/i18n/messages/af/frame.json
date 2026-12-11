@@ -105,5 +105,7 @@
 	"frame.feeds.cleared": "Uit die Aflaaier verwyder",
 	"frame.feeds.clearStill": "Nog nie skoongemaak nie",
 	"frame.error.pageGone": "Hierdie bladsy bestaan nie. Die skakel is dalk oud of verkeerd getik.",
-	"frame.layout.pluginPages": "Inpropbladsye"
+	"frame.layout.pluginPages": "Inpropbladsye",
+	"frame.layout.theme": "Tema",
+	"frame.layout.allThemes": "Alle temas…"
 }

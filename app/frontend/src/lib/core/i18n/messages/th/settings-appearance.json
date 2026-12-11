@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "แบนเนอร์ด้านบน",
 	"settings.appearance.motion": "การเคลื่อนไหว",
 	"settings.appearance.motionNote": "ตามการตั้งค่าลดการเคลื่อนไหวของอุปกรณ์คุณ",
-	"settings.appearance.motionReduce": "ลดลง"
+	"settings.appearance.motionReduce": "ลดลง",
+	"settings.appearance.themeAdmin": "สำหรับทุกคนในเซิร์ฟเวอร์นี้",
+	"settings.appearance.themeAdminDesc": "เฉพาะเจ้าของและแอดมินที่เห็นส่วนนี้",
+	"settings.appearance.defaultTheme": "ธีมเริ่มต้น",
+	"settings.appearance.defaultThemeDesc": "สิ่งที่คนใหม่และหน้าลงชื่อเข้าใช้เห็นจนกว่าจะมีคนเลือกธีมของตัวเอง",
+	"settings.appearance.defaultSaved": "บันทึกธีมเริ่มต้นแล้ว",
+	"settings.appearance.customCss": "CSS กำหนดเอง",
+	"settings.appearance.customCssDesc": "สไตล์เพิ่มเติมสำหรับทุกหน้าและทุกคน ปิดไว้เป็นค่าเริ่มต้น",
+	"settings.appearance.customCssWarn": "หน้าต่างๆ อาจเปลี่ยนได้ในทุกอัปเดต CSS กำหนดเองจึงอาจใช้ไม่ได้หรือซ่อนบางอย่าง ไฟล์ธีมที่แชร์จะไม่มี CSS เลย",
+	"settings.appearance.cssSave": "บันทึก CSS",
+	"settings.appearance.cssSaved": "บันทึก CSS กำหนดเองแล้ว"
 }

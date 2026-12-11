@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "Yuqori banner",
 	"settings.appearance.motion": "Harakat",
 	"settings.appearance.motionNote": "Qurilmangizdagi «Harakatni kamaytirish» sozlamasiga amal qiladi",
-	"settings.appearance.motionReduce": "Kamaytirilgan"
+	"settings.appearance.motionReduce": "Kamaytirilgan",
+	"settings.appearance.themeAdmin": "Shu serverdagi hamma uchun",
+	"settings.appearance.themeAdminDesc": "Buni faqat egasi va adminlar ko'radi.",
+	"settings.appearance.defaultTheme": "Standart mavzu",
+	"settings.appearance.defaultThemeDesc": "Kimdir o'zinikini tanlamaguncha yangi foydalanuvchilar va kirish sahifalari ko'radigan mavzu.",
+	"settings.appearance.defaultSaved": "Standart mavzu saqlandi",
+	"settings.appearance.customCss": "Maxsus CSS",
+	"settings.appearance.customCssDesc": "Har bir sahifa va har bir kishi uchun qo'shimcha uslublar. Standart holatda o'chiq.",
+	"settings.appearance.customCssWarn": "Sahifalar istalgan yangilanishda o'zgarishi mumkin, shuning uchun maxsus CSS ishlamay qolishi yoki narsalarni yashirishi mumkin. Ulashilgan mavzu fayllari hech qachon CSS olib yurmaydi.",
+	"settings.appearance.cssSave": "CSS'ni saqlash",
+	"settings.appearance.cssSaved": "Maxsus CSS saqlandi"
 }

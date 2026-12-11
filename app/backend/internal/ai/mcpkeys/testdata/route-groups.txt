@@ -265,6 +265,7 @@ GET /api/v1/plugins admin
 GET /api/v1/plugins/{id}/activity admin
 GET /api/v1/plugins/{id}/remote/status admin
 GET /api/v1/plugins/{id}/settings admin
+GET /api/v1/public/custom.css see
 GET /api/v1/public/languages see
 GET /api/v1/public/signin-art see
 GET /api/v1/public/signin-pic/t/p/{size}/{file} see
@@ -303,6 +304,7 @@ GET /api/v1/settings/status settings
 GET /api/v1/settings/subtitles settings
 GET /api/v1/settings/subtitles/translator settings
 GET /api/v1/settings/theme settings
+GET /api/v1/settings/theme/css settings
 GET /api/v1/settings/title-defaults settings
 GET /api/v1/settings/trakt-key settings
 GET /api/v1/settings/trakt-signin settings
@@ -807,6 +809,7 @@ PUT /api/v1/settings/simkl-key settings
 PUT /api/v1/settings/subtitles settings
 PUT /api/v1/settings/subtitles/translator settings
 PUT /api/v1/settings/theme settings
+PUT /api/v1/settings/theme/css settings
 PUT /api/v1/settings/title-defaults settings
 PUT /api/v1/settings/trakt-key settings
 PUT /api/v1/settings/trakt-secret settings

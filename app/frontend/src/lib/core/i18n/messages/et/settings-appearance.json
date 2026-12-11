@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "Ülemine bänner",
 	"settings.appearance.motion": "Liikumine",
 	"settings.appearance.motionNote": "Järgib sinu seadme liikumise vähendamise seadet",
-	"settings.appearance.motionReduce": "Vähendatud"
+	"settings.appearance.motionReduce": "Vähendatud",
+	"settings.appearance.themeAdmin": "Kõigile selles serveris",
+	"settings.appearance.themeAdminDesc": "Seda näevad ainult omanik ja administraatorid.",
+	"settings.appearance.defaultTheme": "Vaiketeema",
+	"settings.appearance.defaultThemeDesc": "Mida näevad uued inimesed ja sisselogimislehed, kuni keegi oma valib.",
+	"settings.appearance.defaultSaved": "Vaiketeema salvestatud",
+	"settings.appearance.customCss": "Oma CSS",
+	"settings.appearance.customCssDesc": "Lisastiilid igale lehele ja igale inimesele. Vaikimisi väljas.",
+	"settings.appearance.customCssWarn": "Lehed võivad iga uuendusega muutuda, nii et oma CSS võib lakata töötamast või asju peita. Jagatud teemafailid ei sisalda kunagi CSS-i.",
+	"settings.appearance.cssSave": "Salvesta CSS",
+	"settings.appearance.cssSaved": "Oma CSS salvestatud"
 }

@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "Yläbanneri",
 	"settings.appearance.motion": "Liike",
 	"settings.appearance.motionNote": "Noudattaa laitteesi Vähennä liikettä -asetusta",
-	"settings.appearance.motionReduce": "Vähennetty"
+	"settings.appearance.motionReduce": "Vähennetty",
+	"settings.appearance.themeAdmin": "Kaikille tällä palvelimella",
+	"settings.appearance.themeAdminDesc": "Vain omistaja ja ylläpitäjät näkevät tämän.",
+	"settings.appearance.defaultTheme": "Oletusteema",
+	"settings.appearance.defaultThemeDesc": "Mitä uudet ihmiset ja kirjautumissivut näkevät, kunnes joku valitsee omansa.",
+	"settings.appearance.defaultSaved": "Oletusteema tallennettu",
+	"settings.appearance.customCss": "Oma CSS",
+	"settings.appearance.customCssDesc": "Lisätyylit jokaiselle sivulle ja jokaiselle ihmiselle. Oletuksena pois.",
+	"settings.appearance.customCssWarn": "Sivut voivat muuttua missä tahansa päivityksessä, joten oma CSS voi lakata toimimasta tai piilottaa asioita. Jaetut teematiedostot eivät koskaan sisällä CSS:ää.",
+	"settings.appearance.cssSave": "Tallenna CSS",
+	"settings.appearance.cssSaved": "Oma CSS tallennettu"
 }

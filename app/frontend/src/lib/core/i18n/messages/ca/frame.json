@@ -105,5 +105,7 @@
 	"frame.feeds.cleared": "Netejat del Gestor de baixades",
 	"frame.feeds.clearStill": "Encara no netejat",
 	"frame.error.pageGone": "Aquesta pàgina no existeix. Potser l'enllaç és antic o està mal escrit.",
-	"frame.layout.pluginPages": "Pàgines de connectors"
+	"frame.layout.pluginPages": "Pàgines de connectors",
+	"frame.layout.theme": "Tema",
+	"frame.layout.allThemes": "Tots els temes…"
 }

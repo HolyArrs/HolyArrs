@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "Sepanduk atas",
 	"settings.appearance.motion": "Gerakan",
 	"settings.appearance.motionNote": "Mengikut tetapan Kurangkan gerakan pada peranti anda",
-	"settings.appearance.motionReduce": "Dikurangkan"
+	"settings.appearance.motionReduce": "Dikurangkan",
+	"settings.appearance.themeAdmin": "Untuk semua orang di pelayan ini",
+	"settings.appearance.themeAdminDesc": "Hanya pemilik dan pentadbir yang melihat ini.",
+	"settings.appearance.defaultTheme": "Tema lalai",
+	"settings.appearance.defaultThemeDesc": "Apa yang dilihat orang baharu dan halaman log masuk sehingga seseorang memilih tema sendiri.",
+	"settings.appearance.defaultSaved": "Tema lalai disimpan",
+	"settings.appearance.customCss": "CSS tersuai",
+	"settings.appearance.customCssDesc": "Gaya tambahan untuk setiap halaman dan setiap orang. Mati secara lalai.",
+	"settings.appearance.customCssWarn": "Halaman boleh berubah dalam mana-mana kemas kini, jadi CSS tersuai mungkin berhenti berfungsi atau menyembunyikan sesuatu. Fail tema yang dikongsi tidak pernah membawa CSS.",
+	"settings.appearance.cssSave": "Simpan CSS",
+	"settings.appearance.cssSaved": "CSS tersuai disimpan"
 }

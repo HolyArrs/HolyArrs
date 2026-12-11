@@ -105,5 +105,7 @@
 	"frame.feeds.cleared": "Počiščeno iz prenašalnika",
 	"frame.feeds.clearStill": "Še ni počiščeno",
 	"frame.error.pageGone": "Ta stran ne obstaja. Povezava je morda stara ali napačno vpisana.",
-	"frame.layout.pluginPages": "Strani vtičnikov"
+	"frame.layout.pluginPages": "Strani vtičnikov",
+	"frame.layout.theme": "Tema",
+	"frame.layout.allThemes": "Vse teme…"
 }

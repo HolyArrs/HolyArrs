@@ -105,5 +105,7 @@
 	"frame.feeds.cleared": "Imefutwa kwenye Kipakuaji",
 	"frame.feeds.clearStill": "Bado haijafutwa",
 	"frame.error.pageGone": "Ukurasa huu haupo. Kiungo kinaweza kuwa cha zamani au kimeandikwa vibaya.",
-	"frame.layout.pluginPages": "Kurasa za programu-jalizi"
+	"frame.layout.pluginPages": "Kurasa za programu-jalizi",
+	"frame.layout.theme": "Mandhari",
+	"frame.layout.allThemes": "Mandhari zote…"
 }

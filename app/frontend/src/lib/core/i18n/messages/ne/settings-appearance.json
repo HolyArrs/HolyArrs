@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "माथिको ब्यानर",
 	"settings.appearance.motion": "गति",
 	"settings.appearance.motionNote": "तपाईंको उपकरणको 'गति घटाउनुहोस्' सेटिङ पछ्याउँछ",
-	"settings.appearance.motionReduce": "घटाइएको"
+	"settings.appearance.motionReduce": "घटाइएको",
+	"settings.appearance.themeAdmin": "यो सर्भरका सबैका लागि",
+	"settings.appearance.themeAdminDesc": "मालिक र एडमिनहरूले मात्र यो देख्छन्।",
+	"settings.appearance.defaultTheme": "पूर्वनिर्धारित थिम",
+	"settings.appearance.defaultThemeDesc": "कसैले आफ्नै नछानेसम्म नयाँ मानिसहरू र साइन-इन पेजहरूले देख्ने थिम।",
+	"settings.appearance.defaultSaved": "पूर्वनिर्धारित थिम सेभ भयो",
+	"settings.appearance.customCss": "Custom CSS",
+	"settings.appearance.customCssDesc": "हरेक पेज र हरेक व्यक्तिका लागि थप शैलीहरू। सुरुमा बन्द हुन्छ।",
+	"settings.appearance.customCssWarn": "कुनै पनि अपडेटमा पेजहरू बदलिन सक्छन्, त्यसैले custom CSS ले काम गर्न छोड्न वा कुराहरू लुकाउन सक्छ। सेयर गरिएका थिम फाइलहरूमा कहिल्यै CSS हुँदैन।",
+	"settings.appearance.cssSave": "CSS सेभ गर्नुहोस्",
+	"settings.appearance.cssSaved": "Custom CSS सेभ भयो"
 }

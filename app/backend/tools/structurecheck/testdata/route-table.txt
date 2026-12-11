@@ -265,6 +265,7 @@ GET /api/v1/plugins auth=owner scope=admin assurance=false part=core
 GET /api/v1/plugins/{id}/activity auth=owner scope=admin assurance=false part=core
 GET /api/v1/plugins/{id}/remote/status auth=owner scope=admin assurance=false part=core
 GET /api/v1/plugins/{id}/settings auth=owner scope=admin assurance=false part=core
+GET /api/v1/public/custom.css auth=public scope=admin assurance=false part=core
 GET /api/v1/public/languages auth=public scope=admin assurance=false part=core
 GET /api/v1/public/signin-art auth=public scope=admin assurance=false part=core
 GET /api/v1/public/signin-pic/t/p/{size}/{file} auth=public scope=admin assurance=false part=core
@@ -303,6 +304,7 @@ GET /api/v1/settings/status auth=settings scope=read assurance=false part=core
 GET /api/v1/settings/subtitles auth=settings scope=read assurance=false part=subtitles
 GET /api/v1/settings/subtitles/translator auth=settings scope=read assurance=false part=subtitles
 GET /api/v1/settings/theme auth=users scope=admin assurance=false part=core
+GET /api/v1/settings/theme/css auth=users scope=admin assurance=false part=core
 GET /api/v1/settings/title-defaults auth=manage_library scope=read assurance=false part=media
 GET /api/v1/settings/trakt-key auth=settings scope=admin assurance=false part=core
 GET /api/v1/settings/trakt-signin auth=settings scope=admin assurance=false part=core
@@ -807,6 +809,7 @@ PUT /api/v1/settings/simkl-key auth=settings scope=write assurance=false part=co
 PUT /api/v1/settings/subtitles auth=settings scope=write assurance=false part=subtitles
 PUT /api/v1/settings/subtitles/translator auth=settings scope=write assurance=false part=subtitles
 PUT /api/v1/settings/theme auth=users scope=admin assurance=false part=core
+PUT /api/v1/settings/theme/css auth=users scope=admin assurance=false part=core
 PUT /api/v1/settings/title-defaults auth=settings scope=write assurance=false part=media
 PUT /api/v1/settings/trakt-key auth=settings scope=write assurance=false part=core
 PUT /api/v1/settings/trakt-secret auth=owner scope=admin assurance=false part=core

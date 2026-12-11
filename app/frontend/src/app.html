@@ -146,7 +146,7 @@
 						}
 						if (/^#[0-9a-f]{6}$/i.test(vars['--bg'] || '')) bg = vars['--bg'];
 						var f = v2.flags || {};
-						for (var n in f) if (/^(glass|glow|pattern|themeMotion|colourBlind)$/.test(n)) root.dataset[n] = String(f[n]).slice(0, 12);
+						for (var n in f) if (/^(glass|glow|pattern|themeMotion|colourBlind|shadow|border|titleCase)$/.test(n)) root.dataset[n] = String(f[n]).slice(0, 12);
 					}
 					root.dataset.theme = th.mode;
 					var meta = document.querySelector('meta[name=theme-color]');

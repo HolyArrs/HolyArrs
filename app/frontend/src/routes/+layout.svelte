@@ -6,6 +6,8 @@
 	setBase(resolve('/(home)'));
 	import { to, appPath } from '#lib/core/paths.ts';
 	import '../app.css';
+	// Retro and own themes may ask for Anton titles; the browser fetches the file only when a page uses it.
+	import '#lib/ui/anton.css';
 	import { onMount, tick, type Snippet } from 'svelte';
 	import { navigating, page, updated } from '$app/state';
 	import { afterNavigate, beforeNavigate, goto, onNavigate, preloadCode } from '$app/navigation';
@@ -17,7 +19,7 @@
 	import Theater from './(frame)/Theater.svelte';
 	import { theater } from '#lib/core/trailer/theater.svelte.ts';
 	import { session } from '#lib/core/session.svelte.ts';
-	import { keepPersonPic, theme, setTheme, type ThemeChoice, backdrop, loadProfile, forgetProfile, profile, LanguagePackNotice } from '#lib/accounts/index.ts';
+	import { keepPersonPic, theme, setTheme, type ThemeChoice, backdrop, loadProfile, forgetProfile, profile, LanguagePackNotice, loadAccountTheme, useSigninTheme, recentThemes, knownTheme, switchTheme, loadOwnThemes } from '#lib/accounts/index.ts';
 	import { fetchMissing } from '#lib/core/i18n/language-packs.svelte.ts';
 	import { live } from '#lib/core/live.svelte.ts';
 	import { dlPush, decisions, refreshDecisions, activeDownloads, refreshActiveDownloads, resetActiveDownloads, dlTop } from '#lib/downloads/index.ts';
@@ -202,6 +204,13 @@
 		if (session.s.state === 'signed_in' && session.s.id != null) void loadProfile();
 		else if (session.s.state === 'signed_out') forgetProfile();
 	});
+	// The account's theme follows the person to every device; before sign-in the server default shows, unless this device has its own pick.
+	$effect(() => {
+		if (session.s.state === 'signed_in' && session.s.id != null) {
+			void loadAccountTheme();
+			void loadOwnThemes().catch(() => {});
+		} else if (session.s.state === 'signed_out') useSigninTheme(session.s.signinTheme);
+	});
 	onMount(installArtistVideoPrefetch);
 	onMount(() => installHeroPrefetch(preloadHero));
 	// Music heroes on hover and focus, title heroes on focus, and the next card in a row.
@@ -334,6 +343,15 @@
 		void pluginPages().then((p) => (sharedPages = p));
 	});
 	const pageHref = (p: PluginPageEntry) => to(`/plugins/${encodeURIComponent(p.plugin)}/${encodeURIComponent(p.id)}`);
+	// The last three themes used here, the one in use first when it is not among them.
+	const recentMenu = $derived.by<MenuItem[]>(() => {
+		void theme.id;
+		const ids = [...new Set([theme.id, ...recentThemes()])].slice(0, 3);
+		return ids.flatMap((id) => {
+			const f = knownTheme(id);
+			return f ? [{ label: f.name, checked: theme.id === id, onselect: () => switchTheme({ id, file: f }) } as MenuItem] : [];
+		});
+	});
 	const accountItems = $derived<MenuItem[]>([
 		{ label: t('frame.layout.account'), icon: 'user', href: to('/account') },
 		...(sharedPages.length ? [{ kind: 'separator' } as MenuItem, { kind: 'heading', label: t('frame.layout.pluginPages') } as MenuItem, ...sharedPages.map((p): MenuItem => ({ label: p.title, icon: 'grid', href: pageHref(p) }))] : []),
@@ -344,6 +362,10 @@
 		{ label: t('frame.layout.light'), checked: theme.choice === 'light', onselect: () => setTheme('light') },
 		{ label: t('frame.layout.dark'), checked: theme.choice === 'dark', onselect: () => setTheme('dark') },
 		{ label: t('frame.layout.system'), checked: theme.choice === 'system', onselect: () => setTheme('system') },
+		{ kind: 'separator' },
+		{ kind: 'heading', label: t('frame.layout.theme') },
+		...recentMenu,
+		{ label: t('frame.layout.allThemes'), icon: 'appearance', href: to('/settings/appearance#theme') },
 		{ kind: 'separator' },
 		{ label: t('frame.layout.switch'), icon: 'user', onselect: () => void switchAccount() },
 		{ label: t('frame.layout.signOut'), icon: 'signout', onselect: () => void signOut() }
@@ -501,6 +523,9 @@
 </script>
 
 <svelte:window onkeydown={keys} />
+
+<!-- An admin's custom CSS: its own stylesheet, loaded last and only when one is set. -->
+<svelte:head>{#if session.s.customCss}<link rel="stylesheet" data-custom-css href={to('/api/v1/theme/custom.css')} />{/if}</svelte:head>
 
 {#snippet dotPanel(close: () => void)}<DotList reasons={settingsReasons} {link} lead onpick={() => { close(); void closeOverlay(false); }} />{/snippet}
 

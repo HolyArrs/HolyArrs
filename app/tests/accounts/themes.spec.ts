@@ -1,0 +1,130 @@
+import { expect, test, type Browser, type Page } from '@playwright/test';
+import { owner, signIn } from '../helpers/helpers.ts';
+
+// Themes: the owner picks one on Appearance, it shows before the app code runs on a reload (no flash),
+// follows the account to a new browser, and only the owner and admins see the server part.
+test.describe.configure({ mode: 'serial' });
+
+let own: Page;
+let member: Page;
+const memberPw = 'theme-member-pw-1';
+
+async function fresh(browser: Browser): Promise<Page> {
+	return (await browser.newContext()).newPage();
+}
+
+test.beforeAll(async ({ browser }) => {
+	own = await fresh(browser);
+	await signIn(own, owner());
+});
+test.afterAll(async () => {
+	await own.context().close();
+	await member?.context().close();
+});
+
+test('the owner picks Neon: the page changes at once, Undo is offered, and the account keeps it', async () => {
+	await own.goto('/settings/appearance');
+	const cards = own.getByRole('radiogroup', { name: 'Built in' });
+	await expect(cards.getByRole('radio', { name: /HolyArrs/ })).toHaveAttribute('aria-checked', 'true');
+	const saved = own.waitForRequest((r) => r.url().endsWith('/api/v1/my/theme') && r.method() === 'PUT');
+	await cards.getByRole('radio', { name: /Neon/ }).click();
+	expect((await saved).postDataJSON()).toMatchObject({ id: 'neon' });
+	await expect(own.locator('html')).toHaveAttribute('data-glow', '');
+	await expect(own.locator('html')).toHaveAttribute('data-pattern', 'grid');
+	await expect(own.getByText('Theme changed to Neon')).toBeVisible();
+	await expect(cards.getByRole('radio', { name: /Neon/ })).toHaveAttribute('aria-checked', 'true');
+	const meta = await own.locator('meta[name=theme-color]').getAttribute('content');
+	expect(meta).toBe(await own.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()));
+});
+
+test('a reload paints the theme before any app code runs', async () => {
+	// With the app's scripts blocked, only the first-paint script in the page head runs.
+	await own.route('**/_app/**/*.js', (r) => r.abort());
+	await own.reload({ waitUntil: 'domcontentloaded' });
+	await expect(own.locator('html')).toHaveAttribute('data-glow', '');
+	const bg = await own.evaluate(() => document.documentElement.style.getPropertyValue('--bg'));
+	expect(bg).toMatch(/^#[0-9a-f]{6}$/);
+	await own.unroute('**/_app/**/*.js');
+	await own.reload();
+});
+
+test('Retro has Anton titles and hard shadows; HolyArrs puts every value back', async () => {
+	await own.goto('/settings/appearance');
+	await own.getByRole('radiogroup', { name: 'Built in' }).getByRole('radio', { name: /Retro/ }).click();
+	await expect(own.locator('html')).toHaveAttribute('data-shadow', 'hard');
+	await expect(own.locator('html')).toHaveAttribute('data-theme', 'light');
+	// Anton is for page titles only (the Home greeting); card values and buttons keep the app font.
+	await own.goto('/');
+	expect(await own.locator('h1').first().evaluate((h) => getComputedStyle(h).fontFamily)).toContain('Anton');
+	expect(await own.getByRole('button').first().evaluate((b) => getComputedStyle(b).fontFamily)).not.toContain('Anton');
+	// Retro's uppercase is for page titles only (the greeting is Home's visible title); Retro's square corners reach the Home cards.
+	expect(await own.getByTestId('home-greeting').evaluate((g) => getComputedStyle(g).textTransform)).toBe('uppercase');
+	expect(await own.getByRole('button').first().evaluate((b) => getComputedStyle(b).textTransform)).toBe('none');
+	const card = own.locator('[data-testid=home-welcome], .tile').first();
+	if (await card.count()) expect(await card.evaluate((c) => getComputedStyle(c).borderTopLeftRadius)).not.toBe('20px');
+	await own.goto('/settings/appearance');
+	await own.getByRole('radiogroup', { name: 'Built in' }).getByRole('radio', { name: /HolyArrs/ }).click();
+	await expect(own.locator('html')).not.toHaveAttribute('data-shadow', /./);
+	expect(await own.evaluate(() => document.documentElement.style.getPropertyValue('--bg'))).toBe('');
+});
+
+test('the theme follows the account to another browser', async ({ browser }) => {
+	await own.goto('/settings/appearance');
+	await own.getByRole('radiogroup', { name: 'Built in' }).getByRole('radio', { name: /Holiday/ }).click();
+	await expect(own.locator('html')).toHaveAttribute('data-glow', '');
+	const other = await fresh(browser);
+	await signIn(other, owner());
+	await expect(other.locator('html')).toHaveAttribute('data-glow', '');
+	expect(await other.evaluate(() => JSON.parse(localStorage.getItem('holyarrs-theme-v2') || '{}').id)).toBe('holiday');
+	await other.context().close();
+});
+
+test('the profile menu offers the last themes and a link to all of them', async () => {
+	await own.goto('/');
+	await own.getByRole('button', { name: /account and appearance/ }).click();
+	await expect(own.getByRole('menuitemcheckbox', { name: 'Holiday' }).or(own.getByRole('menuitemradio', { name: 'Holiday' })).or(own.getByRole('menuitem', { name: 'Holiday' }))).toBeVisible();
+	await own.getByRole('menuitem', { name: 'All themes…' }).click();
+	await expect(own).toHaveURL(/\/settings\/appearance#theme$/);
+});
+
+test('owners see the server part; a member does not', async ({ browser }) => {
+	await own.goto('/settings/appearance');
+	await expect(own.getByTestId('theme-admin')).toBeVisible();
+	await expect(own.getByTestId('theme-default')).toHaveValue('holyarrs');
+
+	await own.goto('/settings/users');
+	await own.getByRole('button', { name: 'Invite someone' }).click();
+	await own.getByLabel('Note for yourself').fill('Mia');
+	await own.getByRole('button', { name: 'Make an invite link' }).click();
+	const link = (await own.locator('.fresh code').textContent())!.trim();
+	member = await fresh(browser);
+	await member.goto(new URL(link).pathname);
+	await member.getByLabel('Name').fill('mia_theme');
+	await member.getByLabel('Password', { exact: true }).fill(memberPw);
+	await member.getByLabel('Confirm password').fill(memberPw);
+	await member.getByRole('button', { name: 'Join and sign in' }).click();
+	await expect(member).toHaveURL(/\/$/);
+	await member.goto('/settings/appearance');
+	await expect(member.getByTestId('theme-picker')).toBeVisible();
+	await expect(member.getByTestId('theme-admin')).toHaveCount(0);
+	// A member's own pick never changes the owner's.
+	await member.getByRole('radiogroup', { name: 'Built in' }).getByRole('radio', { name: /Paper/ }).click();
+	await expect(member.locator('html')).toHaveAttribute('data-theme', 'light');
+	await own.goto('/settings/appearance');
+	await expect(own.locator('html')).toHaveAttribute('data-glow', '');
+	// Put the owner back on HolyArrs for the specs that run after this one.
+	await own.getByRole('radiogroup', { name: 'Built in' }).getByRole('radio', { name: /HolyArrs/ }).click();
+	await expect(own.locator('html')).not.toHaveAttribute('data-glow', /./);
+});
+
+test('Import refuses a hostile file and Share gives a code that imports back', async () => {
+	await own.goto('/settings/appearance');
+	await own.getByTestId('theme-import').click();
+	await own.getByTestId('theme-import-text').fill('{"id":"x","name":"<script>","light":{"bg":"url(https://example.com)"},"css":"body{display:none}"}');
+	await own.getByTestId('theme-import-go').click();
+	await expect(own.getByTestId('theme-import-nudges')).toBeVisible();
+	await expect(own.locator('html')).not.toHaveAttribute('style', /url\(/);
+	await own.keyboard.press('Escape');
+	await own.getByTestId('theme-share').click();
+	await expect(own.getByTestId('theme-share-code')).toHaveValue(/^ha-theme:[A-Za-z0-9_-]+$/);
+});

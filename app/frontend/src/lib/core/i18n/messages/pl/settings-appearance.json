@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "Górny baner",
 	"settings.appearance.motion": "Ruch",
 	"settings.appearance.motionNote": "Zgodnie z ustawieniem Ogranicz ruch na twoim urządzeniu",
-	"settings.appearance.motionReduce": "Ograniczony"
+	"settings.appearance.motionReduce": "Ograniczony",
+	"settings.appearance.themeAdmin": "Dla wszystkich na tym serwerze",
+	"settings.appearance.themeAdminDesc": "Widzą to tylko właściciel i administratorzy.",
+	"settings.appearance.defaultTheme": "Domyślny motyw",
+	"settings.appearance.defaultThemeDesc": "Co widzą nowe osoby i strony logowania, dopóki ktoś nie wybierze własnego.",
+	"settings.appearance.defaultSaved": "Domyślny motyw zapisany",
+	"settings.appearance.customCss": "Własny CSS",
+	"settings.appearance.customCssDesc": "Dodatkowe style dla każdej strony i każdej osoby. Domyślnie wyłączone.",
+	"settings.appearance.customCssWarn": "Strony mogą się zmienić w każdej aktualizacji, więc własny CSS może przestać działać albo coś ukryć. Udostępniane pliki motywów nigdy nie zawierają CSS.",
+	"settings.appearance.cssSave": "Zapisz CSS",
+	"settings.appearance.cssSaved": "Własny CSS zapisany"
 }

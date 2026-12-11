@@ -105,5 +105,7 @@
 	"frame.feeds.cleared": "Yükləyicidən təmizləndi",
 	"frame.feeds.clearStill": "Hələ təmizlənməyib",
 	"frame.error.pageGone": "Bu səhifə mövcud deyil. Keçid köhnə və ya səhv yazılmış ola bilər.",
-	"frame.layout.pluginPages": "Plagin səhifələri"
+	"frame.layout.pluginPages": "Plagin səhifələri",
+	"frame.layout.theme": "Mövzu",
+	"frame.layout.allThemes": "Bütün mövzular…"
 }

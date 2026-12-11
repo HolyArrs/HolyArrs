@@ -105,5 +105,7 @@
 	"frame.feeds.cleared": "Ryddet væk fra Downloaderen",
 	"frame.feeds.clearStill": "Endnu ikke ryddet væk",
 	"frame.error.pageGone": "Siden findes ikke. Linket kan være gammelt eller skrevet forkert.",
-	"frame.layout.pluginPages": "Plugin-sider"
+	"frame.layout.pluginPages": "Plugin-sider",
+	"frame.layout.theme": "Tema",
+	"frame.layout.allThemes": "Alle temaer…"
 }

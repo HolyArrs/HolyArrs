@@ -105,5 +105,7 @@
 	"frame.feeds.cleared": "Убрано из загрузчика",
 	"frame.feeds.clearStill": "Пока не убрано",
 	"frame.error.pageGone": "Такой страницы нет. Возможно, ссылка устарела или набрана с ошибкой.",
-	"frame.layout.pluginPages": "Страницы плагинов"
+	"frame.layout.pluginPages": "Страницы плагинов",
+	"frame.layout.theme": "Тема",
+	"frame.layout.allThemes": "Все темы…"
 }

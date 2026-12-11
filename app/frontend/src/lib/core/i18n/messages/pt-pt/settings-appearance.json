@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "Faixa do topo",
 	"settings.appearance.motion": "Movimento",
 	"settings.appearance.motionNote": "Segue a configuração Reduzir movimento do seu dispositivo",
-	"settings.appearance.motionReduce": "Reduzido"
+	"settings.appearance.motionReduce": "Reduzido",
+	"settings.appearance.themeAdmin": "Para todos neste servidor",
+	"settings.appearance.themeAdminDesc": "Só o dono e os administradores veem isto.",
+	"settings.appearance.defaultTheme": "Tema predefinido",
+	"settings.appearance.defaultThemeDesc": "O que as pessoas novas e as páginas de início de sessão veem até alguém escolher o seu.",
+	"settings.appearance.defaultSaved": "Tema predefinido guardado",
+	"settings.appearance.customCss": "CSS personalizado",
+	"settings.appearance.customCssDesc": "Estilos extra para todas as páginas e todas as pessoas. Desligado por predefinição.",
+	"settings.appearance.customCssWarn": "As páginas podem mudar em qualquer atualização, por isso o CSS personalizado pode deixar de funcionar ou esconder coisas. Os ficheiros de tema partilhados nunca levam CSS.",
+	"settings.appearance.cssSave": "Guardar CSS",
+	"settings.appearance.cssSaved": "CSS personalizado guardado"
 }

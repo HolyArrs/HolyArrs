@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "Zgornja pasica",
 	"settings.appearance.motion": "Gibanje",
 	"settings.appearance.motionNote": "Sledi nastavitvi Zmanjšaj gibanje tvoje naprave",
-	"settings.appearance.motionReduce": "Zmanjšano"
+	"settings.appearance.motionReduce": "Zmanjšano",
+	"settings.appearance.themeAdmin": "Za vse na tem strežniku",
+	"settings.appearance.themeAdminDesc": "To vidijo samo lastnik in skrbniki.",
+	"settings.appearance.defaultTheme": "Privzeta tema",
+	"settings.appearance.defaultThemeDesc": "Kar vidijo novi ljudje in strani za prijavo, dokler kdo ne izbere svoje.",
+	"settings.appearance.defaultSaved": "Privzeta tema shranjena",
+	"settings.appearance.customCss": "CSS po meri",
+	"settings.appearance.customCssDesc": "Dodatni slogi za vsako stran in vsako osebo. Privzeto izklopljeno.",
+	"settings.appearance.customCssWarn": "Strani se lahko spremenijo s katerokoli posodobitvijo, zato lahko CSS po meri neha delovati ali kaj skrije. Deljene datoteke tem nikoli ne vsebujejo CSS.",
+	"settings.appearance.cssSave": "Shrani CSS",
+	"settings.appearance.cssSaved": "CSS po meri shranjen"
 }

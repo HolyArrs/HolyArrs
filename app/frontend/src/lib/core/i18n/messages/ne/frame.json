@@ -105,5 +105,7 @@
 	"frame.feeds.cleared": "डाउनलोडरबाट हटाइयो",
 	"frame.feeds.clearStill": "अझै हटाइएको छैन",
 	"frame.error.pageGone": "यो पेज छैन। लिङ्क पुरानो वा गलत टाइप भएको हुन सक्छ।",
-	"frame.layout.pluginPages": "प्लगइन पेजहरू"
+	"frame.layout.pluginPages": "प्लगइन पेजहरू",
+	"frame.layout.theme": "थिम",
+	"frame.layout.allThemes": "सबै थिमहरू…"
 }

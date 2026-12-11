@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "បដាខាងលើ",
 	"settings.appearance.motion": "ចលនា",
 	"settings.appearance.motionNote": "ធ្វើតាមការកំណត់ កាត់បន្ថយចលនា នៃឧបករណ៍របស់អ្នក",
-	"settings.appearance.motionReduce": "កាត់បន្ថយ"
+	"settings.appearance.motionReduce": "កាត់បន្ថយ",
+	"settings.appearance.themeAdmin": "សម្រាប់អ្នកទាំងអស់គ្នានៅលើម៉ាស៊ីនមេនេះ",
+	"settings.appearance.themeAdminDesc": "មានតែម្ចាស់ និងអ្នកគ្រប់គ្រងប៉ុណ្ណោះដែលឃើញនេះ។",
+	"settings.appearance.defaultTheme": "រចនាប័ទ្មលំនាំដើម",
+	"settings.appearance.defaultThemeDesc": "អ្វីដែលអ្នកថ្មី និងទំព័រចូលឃើញ រហូតដល់នរណាម្នាក់ជ្រើសរចនាប័ទ្មផ្ទាល់ខ្លួន។",
+	"settings.appearance.defaultSaved": "បានរក្សាទុករចនាប័ទ្មលំនាំដើម",
+	"settings.appearance.customCss": "CSS ផ្ទាល់ខ្លួន",
+	"settings.appearance.customCssDesc": "រចនាបន្ថែមសម្រាប់គ្រប់ទំព័រ និងគ្រប់គ្នា។ បិទតាមលំនាំដើម។",
+	"settings.appearance.customCssWarn": "ទំព័រអាចផ្លាស់ប្តូរនៅក្នុងការអាប់ដេតណាមួយ ដូច្នេះ CSS ផ្ទាល់ខ្លួនអាចឈប់ដំណើរការ ឬលាក់អ្វីៗ។ ឯកសាររចនាប័ទ្មដែលបានចែករំលែកមិនដែលផ្ទុក CSS ទេ។",
+	"settings.appearance.cssSave": "រក្សាទុក CSS",
+	"settings.appearance.cssSaved": "បានរក្សាទុក CSS ផ្ទាល់ខ្លួន"
 }

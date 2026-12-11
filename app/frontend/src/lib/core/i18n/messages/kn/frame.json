@@ -105,5 +105,7 @@
 	"frame.feeds.cleared": "ಡೌನ್‌ಲೋಡರ್‌ನಿಂದ ತೆರವಾಗಿದೆ",
 	"frame.feeds.clearStill": "ಇನ್ನೂ ತೆರವಾಗಿಲ್ಲ",
 	"frame.error.pageGone": "ಈ ಪುಟ ಇಲ್ಲ. ಲಿಂಕ್ ಹಳೆಯದಾಗಿರಬಹುದು ಅಥವಾ ತಪ್ಪಾಗಿ ಟೈಪ್ ಆಗಿರಬಹುದು.",
-	"frame.layout.pluginPages": "ಪ್ಲಗಿನ್ ಪುಟಗಳು"
+	"frame.layout.pluginPages": "ಪ್ಲಗಿನ್ ಪುಟಗಳು",
+	"frame.layout.theme": "ಥೀಮ್",
+	"frame.layout.allThemes": "ಎಲ್ಲಾ ಥೀಮ್‌ಗಳು…"
 }

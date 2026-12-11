@@ -105,5 +105,7 @@
 	"frame.feeds.cleared": "डाउनलोडरमधून हटवले",
 	"frame.feeds.clearStill": "अजून हटवले नाही",
 	"frame.error.pageGone": "हे पान अस्तित्वात नाही. लिंक जुनी किंवा चुकीची असू शकते.",
-	"frame.layout.pluginPages": "प्लगइन पाने"
+	"frame.layout.pluginPages": "प्लगइन पाने",
+	"frame.layout.theme": "थीम",
+	"frame.layout.allThemes": "सर्व थीम…"
 }

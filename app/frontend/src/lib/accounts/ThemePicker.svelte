@@ -1,0 +1,67 @@
+<!-- The Themes section of Settings > Appearance: built-in and own theme cards, the option rows, and Customize, Build with AI, Import and Share. -->
+<script lang="ts">
+	import { onMount } from 'svelte';
+	import { t } from '#lib/core/i18n/i18n.svelte.ts';
+	import { toasts } from '#lib/core/toasts.svelte.ts';
+	import Button from '#lib/ui/Button.svelte';
+	import ThemeCards from './ThemeCards.svelte';
+	import ThemeOptions from './ThemeOptions.svelte';
+	import ThemeEditor from './ThemeEditor.svelte';
+	import ThemeSheets from './ThemeSheets.svelte';
+	import { BUILT_IN } from './theme-file.ts';
+	import { activeTheme, loadOwnThemes, ownThemes, switchTheme, theme } from './theme.svelte.ts';
+
+	let editing = $state(false);
+	let sheet = $state<'' | 'ai' | 'import' | 'share'>('');
+
+	const builtIns = $derived(BUILT_IN.map((f) => ({ key: f.id, file: f })));
+	const mine = $derived(ownThemes.list.map((o) => ({ key: `mine-${o.id}`, file: o.theme, mine: o.id })));
+	const selected = $derived(theme.mine ? `mine-${theme.mine}` : theme.id);
+
+	onMount(() => void loadOwnThemes().catch(() => {}));
+
+	function pick(key: string) {
+		if (key === selected) return;
+		const own = mine.find((m) => m.key === key);
+		const before = own ? switchTheme({ id: own.file.id, mine: own.mine, file: own.file }) : switchTheme({ id: key, mine: 0 });
+		undoToast(before, (own ?? builtIns.find((b) => b.key === key))?.file.name ?? '');
+	}
+
+	// Every switch can be taken back for 10 seconds.
+	function undoToast(before: ReturnType<typeof switchTheme>, name: string) {
+		toasts.push(t('accounts.theme.switched', { name }), 'info', { ms: 10_000, action: { label: t('accounts.theme.undo'), run: () => switchTheme(before) } });
+	}
+</script>
+
+<div class="picker" data-testid="theme-picker">
+	<h3 class="grp">{t('accounts.theme.builtIn')}</h3>
+	<ThemeCards themes={builtIns} {selected} onpick={pick} label={t('accounts.theme.builtIn')} />
+
+	<div class="mine-head">
+		<h3 class="grp">{t('accounts.theme.mine')}</h3>
+		<div class="tools">
+			<Button size="sm" variant="secondary" icon="pencil" onclick={() => (editing = true)} data-testid="theme-customize">{t('accounts.theme.customize')}</Button>
+			<Button size="sm" variant="secondary" icon="sparkle" onclick={() => (sheet = 'ai')} data-testid="theme-ai">{t('accounts.theme.buildAi')}</Button>
+			<Button size="sm" variant="secondary" icon="upload" onclick={() => (sheet = 'import')} data-testid="theme-import">{t('accounts.theme.import')}</Button>
+			<Button size="sm" variant="secondary" icon="arrowUpRight" onclick={() => (sheet = 'share')} data-testid="theme-share">{t('accounts.theme.share')}</Button>
+		</div>
+	</div>
+	{#if mine.length}
+		<ThemeCards themes={mine} {selected} onpick={pick} label={t('accounts.theme.mine')} />
+	{:else if ownThemes.loaded}
+		<p class="empty">{t('accounts.theme.mineEmpty')}</p>
+	{/if}
+
+	<ThemeOptions />
+</div>
+
+<ThemeEditor bind:open={editing} />
+<ThemeSheets bind:show={sheet} sharing={sheet === 'share' ? activeTheme() : null} />
+
+<style>
+	.picker { display: grid; gap: 12px; padding-block: 12px 4px; }
+	.grp { margin: 0; color: var(--text-muted); font: 600 11px/1.2 var(--font-ui); letter-spacing: .08em; text-transform: uppercase; }
+	.mine-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
+	.tools { display: flex; flex-wrap: wrap; gap: 6px; }
+	.empty { margin: 0; color: var(--text-muted); font: var(--t-subhead); }
+</style>

@@ -105,5 +105,7 @@
 	"frame.feeds.cleared": "Cleared from the Downloader",
 	"frame.feeds.clearStill": "Not cleared yet",
 	"frame.error.pageGone": "This page doesn't exist. The link may be old or mistyped.",
-	"frame.layout.pluginPages": "Plugin pages"
+	"frame.layout.pluginPages": "Plugin pages",
+	"frame.layout.theme": "Theme",
+	"frame.layout.allThemes": "All themes…"
 }

@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "Жоғарғы баннер",
 	"settings.appearance.motion": "Қозғалыс",
 	"settings.appearance.motionNote": "Құрылғыңыздың «Қозғалысты азайту» баптауына сай",
-	"settings.appearance.motionReduce": "Азайтылған"
+	"settings.appearance.motionReduce": "Азайтылған",
+	"settings.appearance.themeAdmin": "Осы сервердегі барлығы үшін",
+	"settings.appearance.themeAdminDesc": "Мұны тек иесі мен әкімшілер көреді.",
+	"settings.appearance.defaultTheme": "Әдепкі тақырып",
+	"settings.appearance.defaultThemeDesc": "Біреу өзінікін таңдағанша жаңа адамдар мен кіру беттері көретін тақырып.",
+	"settings.appearance.defaultSaved": "Әдепкі тақырып сақталды",
+	"settings.appearance.customCss": "Өзіңіздің CSS",
+	"settings.appearance.customCssDesc": "Әр бет пен әр адамға арналған қосымша стильдер. Әдепкіде өшірулі.",
+	"settings.appearance.customCssWarn": "Беттер кез келген жаңартуда өзгеруі мүмкін, сондықтан өзіңіздің CSS жұмысын тоқтатуы не бірдеңені жасыруы мүмкін. Бөлісілген тақырып файлдарында CSS ешқашан болмайды.",
+	"settings.appearance.cssSave": "CSS сақтау",
+	"settings.appearance.cssSaved": "Өзіңіздің CSS сақталды"
 }

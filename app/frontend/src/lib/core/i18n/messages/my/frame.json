@@ -105,5 +105,7 @@
 	"frame.feeds.cleared": "Downloader မှ ရှင်းပြီး",
 	"frame.feeds.clearStill": "မရှင်းရသေး",
 	"frame.error.pageGone": "ဤစာမျက်နှာ မရှိပါ။ လင့်ခ် ဟောင်းနေခြင်း သို့မဟုတ် စာလုံးမှားခြင်း ဖြစ်နိုင်သည်။",
-	"frame.layout.pluginPages": "Plugin စာမျက်နှာများ"
+	"frame.layout.pluginPages": "Plugin စာမျက်နှာများ",
+	"frame.layout.theme": "အပြင်အဆင်",
+	"frame.layout.allThemes": "အပြင်အဆင်အားလုံး…"
 }

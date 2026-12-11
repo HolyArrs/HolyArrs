@@ -105,5 +105,7 @@
 	"frame.feeds.cleared": "تمت الإزالة من برنامج التنزيل",
 	"frame.feeds.clearStill": "لم تتم الإزالة بعد",
 	"frame.error.pageGone": "هذه الصفحة غير موجودة. ربما الرابط قديم أو مكتوب بشكل خاطئ.",
-	"frame.layout.pluginPages": "صفحات الإضافات"
+	"frame.layout.pluginPages": "صفحات الإضافات",
+	"frame.layout.theme": "السمة",
+	"frame.layout.allThemes": "كل السمات…"
 }

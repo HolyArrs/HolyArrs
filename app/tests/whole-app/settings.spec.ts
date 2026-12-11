@@ -106,7 +106,7 @@ test('search by another word, and the keyboard reaches the result', async () => 
 	await expect(page.getByTestId('setting-result').first()).toBeFocused();
 	await page.keyboard.press('Enter');
 	await expect(page).toHaveURL(/\/settings\/appearance#theme$/);
-	await expect(page.getByRole('radiogroup', { name: 'Theme' })).toBeVisible();
+	await expect(page.getByRole('radiogroup', { name: 'Built in' })).toBeVisible();
 	await page.goto('/settings');
 	await page.getByTestId('search-box').fill('zebra crossing');
 	await expect(page.getByText('No matching settings')).toBeVisible();

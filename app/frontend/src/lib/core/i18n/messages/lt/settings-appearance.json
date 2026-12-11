@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "Viršutinė juosta",
 	"settings.appearance.motion": "Judesys",
 	"settings.appearance.motionNote": "Atitinka jūsų įrenginio nustatymą Sumažinti judesį",
-	"settings.appearance.motionReduce": "Sumažinta"
+	"settings.appearance.motionReduce": "Sumažinta",
+	"settings.appearance.themeAdmin": "Visiems šiame serveryje",
+	"settings.appearance.themeAdminDesc": "Tai mato tik savininkas ir administratoriai.",
+	"settings.appearance.defaultTheme": "Numatytoji tema",
+	"settings.appearance.defaultThemeDesc": "Ką mato nauji žmonės ir prisijungimo puslapiai, kol kas nors pasirenka savo.",
+	"settings.appearance.defaultSaved": "Numatytoji tema išsaugota",
+	"settings.appearance.customCss": "Savas CSS",
+	"settings.appearance.customCssDesc": "Papildomi stiliai kiekvienam puslapiui ir kiekvienam žmogui. Numatytai išjungta.",
+	"settings.appearance.customCssWarn": "Puslapiai gali pasikeisti per bet kurį atnaujinimą, todėl savas CSS gali nustoti veikti arba ką nors paslėpti. Bendrinami temų failai niekada neturi CSS.",
+	"settings.appearance.cssSave": "Išsaugoti CSS",
+	"settings.appearance.cssSaved": "Savas CSS išsaugotas"
 }

@@ -105,5 +105,7 @@
 	"frame.feeds.cleared": "Ryddet bort fra Nedlasteren",
 	"frame.feeds.clearStill": "Ikke ryddet bort ennå",
 	"frame.error.pageGone": "Denne siden finnes ikke. Lenken kan være gammel eller skrevet feil.",
-	"frame.layout.pluginPages": "Programtilleggssider"
+	"frame.layout.pluginPages": "Programtilleggssider",
+	"frame.layout.theme": "Tema",
+	"frame.layout.allThemes": "Alle temaer…"
 }

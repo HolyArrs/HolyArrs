@@ -105,5 +105,7 @@
 	"frame.feeds.cleared": "İndiriciden kaldırıldı",
 	"frame.feeds.clearStill": "Henüz kaldırılmadı",
 	"frame.error.pageGone": "Bu sayfa yok. Bağlantı eski ya da yanlış yazılmış olabilir.",
-	"frame.layout.pluginPages": "Eklenti sayfaları"
+	"frame.layout.pluginPages": "Eklenti sayfaları",
+	"frame.layout.theme": "Tema",
+	"frame.layout.allThemes": "Tüm temalar…"
 }

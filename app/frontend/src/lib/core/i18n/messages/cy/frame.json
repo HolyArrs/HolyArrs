@@ -105,5 +105,7 @@
 	"frame.feeds.cleared": "Wedi'i glirio o'r Lawrlwythwr",
 	"frame.feeds.clearStill": "Heb ei glirio eto",
 	"frame.error.pageGone": "Dydy'r dudalen hon ddim yn bodoli. Gall y ddolen fod yn hen neu wedi'i theipio'n anghywir.",
-	"frame.layout.pluginPages": "Tudalennau ategion"
+	"frame.layout.pluginPages": "Tudalennau ategion",
+	"frame.layout.theme": "Thema",
+	"frame.layout.allThemes": "Pob thema…"
 }

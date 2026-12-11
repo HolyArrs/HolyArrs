@@ -105,5 +105,7 @@
 	"frame.feeds.cleared": "Išvalyta iš Atsisiuntėjo",
 	"frame.feeds.clearStill": "Dar neišvalyta",
 	"frame.error.pageGone": "Šio puslapio nėra. Nuoroda gali būti sena arba neteisingai įvesta.",
-	"frame.layout.pluginPages": "Papildinių puslapiai"
+	"frame.layout.pluginPages": "Papildinių puslapiai",
+	"frame.layout.theme": "Tema",
+	"frame.layout.allThemes": "Visos temos…"
 }

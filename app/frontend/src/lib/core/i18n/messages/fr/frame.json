@@ -105,5 +105,7 @@
 	"frame.feeds.cleared": "Retiré du téléchargeur",
 	"frame.feeds.clearStill": "Pas encore retiré",
 	"frame.error.pageGone": "Cette page n'existe pas. Le lien est peut-être ancien ou mal saisi.",
-	"frame.layout.pluginPages": "Pages des extensions"
+	"frame.layout.pluginPages": "Pages des extensions",
+	"frame.layout.theme": "Thème",
+	"frame.layout.allThemes": "Tous les thèmes…"
 }

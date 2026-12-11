@@ -105,5 +105,7 @@
 	"frame.feeds.cleared": "Dibersihkan dari Pengunduh",
 	"frame.feeds.clearStill": "Belum dibersihkan",
 	"frame.error.pageGone": "Halaman ini tidak ada. Tautannya mungkin lama atau salah ketik.",
-	"frame.layout.pluginPages": "Halaman plugin"
+	"frame.layout.pluginPages": "Halaman plugin",
+	"frame.layout.theme": "Tema",
+	"frame.layout.allThemes": "Semua tema…"
 }

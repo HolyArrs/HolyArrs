@@ -105,5 +105,7 @@
 	"frame.feeds.cleared": "ከአውራጁ ጸድቷል",
 	"frame.feeds.clearStill": "ገና አልጸዳም",
 	"frame.error.pageGone": "ይህ ገጽ የለም። ሊንኩ የቆየ ወይም በስህተት የተጻፈ ሊሆን ይችላል።",
-	"frame.layout.pluginPages": "የተሰኪ ገጾች"
+	"frame.layout.pluginPages": "የተሰኪ ገጾች",
+	"frame.layout.theme": "ገጽታ",
+	"frame.layout.allThemes": "ሁሉም ገጽታዎች…"
 }

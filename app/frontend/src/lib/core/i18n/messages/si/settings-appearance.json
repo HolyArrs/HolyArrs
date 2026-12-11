@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "ඉහළ බැනරය",
 	"settings.appearance.motion": "චලනය",
 	"settings.appearance.motionNote": "ඔබේ උපාංගයේ චලනය අඩු කිරීමේ සැකසුම අනුගමනය කරයි",
-	"settings.appearance.motionReduce": "අඩු කළ"
+	"settings.appearance.motionReduce": "අඩු කළ",
+	"settings.appearance.themeAdmin": "මෙම සේවාදායකයේ සැමට",
+	"settings.appearance.themeAdminDesc": "මෙය දකින්නේ හිමිකරු සහ පරිපාලකයින් පමණි.",
+	"settings.appearance.defaultTheme": "පෙරනිමි තේමාව",
+	"settings.appearance.defaultThemeDesc": "කෙනෙකු තමන්ගේම තේමාවක් තෝරන තුරු නව අයට සහ පුරනය වීමේ පිටුවලට පෙනෙන දේ.",
+	"settings.appearance.defaultSaved": "පෙරනිමි තේමාව සුරැකුණා",
+	"settings.appearance.customCss": "අභිරුචි CSS",
+	"settings.appearance.customCssDesc": "සෑම පිටුවකටම සහ සෑම කෙනෙකුටම අමතර මෝස්තර. පෙරනිමියෙන් අක්‍රියයි.",
+	"settings.appearance.customCssWarn": "ඕනෑම යාවත්කාලීනයකදී පිටු වෙනස් විය හැකි බැවින්, අභිරුචි CSS ක්‍රියා නොකිරීමට හෝ දේවල් සැඟවීමට ඉඩ ඇත. බෙදාගත් තේමා ගොනුවල කිසිවිටෙක CSS නැත.",
+	"settings.appearance.cssSave": "CSS සුරකින්න",
+	"settings.appearance.cssSaved": "අභිරුචි CSS සුරැකුණා"
 }

@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "Banner superior",
 	"settings.appearance.motion": "Movimiento",
 	"settings.appearance.motionNote": "Sigue el ajuste Reducir movimiento de tu dispositivo",
-	"settings.appearance.motionReduce": "Reducido"
+	"settings.appearance.motionReduce": "Reducido",
+	"settings.appearance.themeAdmin": "Para todos en este servidor",
+	"settings.appearance.themeAdminDesc": "Solo el propietario y los administradores ven esto.",
+	"settings.appearance.defaultTheme": "Tema predeterminado",
+	"settings.appearance.defaultThemeDesc": "Lo que ven las personas nuevas y las páginas de inicio de sesión hasta que alguien elige el suyo.",
+	"settings.appearance.defaultSaved": "Tema predeterminado guardado",
+	"settings.appearance.customCss": "CSS personalizado",
+	"settings.appearance.customCssDesc": "Estilos extra para todas las páginas y todas las personas. Desactivado de forma predeterminada.",
+	"settings.appearance.customCssWarn": "Las páginas pueden cambiar en cualquier actualización, así que el CSS personalizado puede dejar de funcionar u ocultar cosas. Los archivos de tema compartidos nunca llevan CSS.",
+	"settings.appearance.cssSave": "Guardar CSS",
+	"settings.appearance.cssSaved": "CSS personalizado guardado"
 }

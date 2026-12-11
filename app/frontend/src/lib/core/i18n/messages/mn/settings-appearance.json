@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "Дээд баннер",
 	"settings.appearance.motion": "Хөдөлгөөн",
 	"settings.appearance.motionNote": "Төхөөрөмжийн Хөдөлгөөн багасгах тохиргоог дагана",
-	"settings.appearance.motionReduce": "Багасгасан"
+	"settings.appearance.motionReduce": "Багасгасан",
+	"settings.appearance.themeAdmin": "Энэ серверийн бүх хүнд",
+	"settings.appearance.themeAdminDesc": "Үүнийг зөвхөн эзэмшигч болон админууд харна.",
+	"settings.appearance.defaultTheme": "Үндсэн загвар",
+	"settings.appearance.defaultThemeDesc": "Шинэ хүмүүс болон нэвтрэх хуудсууд хэн нэгэн өөрийнхөө загварыг сонгох хүртэл харах загвар.",
+	"settings.appearance.defaultSaved": "Үндсэн загвар хадгалагдлаа",
+	"settings.appearance.customCss": "Өөрийн CSS",
+	"settings.appearance.customCssDesc": "Хуудас бүр, хүн бүрт зориулсан нэмэлт загварчлал. Анхдагчаар унтраастай.",
+	"settings.appearance.customCssWarn": "Хуудсууд аль ч шинэчлэлтэд өөрчлөгдөж болох тул өөрийн CSS ажиллахаа больж эсвэл зүйлсийг нууж болзошгүй. Хуваалцсан загварын файлууд хэзээ ч CSS агуулдаггүй.",
+	"settings.appearance.cssSave": "CSS хадгалах",
+	"settings.appearance.cssSaved": "Өөрийн CSS хадгалагдлаа"
 }

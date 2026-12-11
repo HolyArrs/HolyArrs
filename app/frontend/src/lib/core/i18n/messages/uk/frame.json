@@ -105,5 +105,7 @@
 	"frame.feeds.cleared": "Прибрано із завантажувача",
 	"frame.feeds.clearStill": "Ще не прибрано",
 	"frame.error.pageGone": "Такої сторінки немає. Можливо, посилання застаріле або набране з помилкою.",
-	"frame.layout.pluginPages": "Сторінки плагінів"
+	"frame.layout.pluginPages": "Сторінки плагінів",
+	"frame.layout.theme": "Тема",
+	"frame.layout.allThemes": "Усі теми…"
 }

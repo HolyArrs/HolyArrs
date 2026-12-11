@@ -1,14 +1,17 @@
 // The look: a theme (HolyArrs by default) shown light, dark or following the system. The first paint reads the same key in app.html, so the page never flashes the wrong colours. `value` is always the mode in use; `choice` is what the person picked.
 
-import { BUILT_IN, checkTheme, type ThemeFile } from './theme-file.ts';
+import { api } from '#lib/core/api.ts';
+import { session } from '#lib/core/session.svelte.ts';
+import { BUILT_IN, checkTheme, formatColour, rgbHsl, type ThemeFile } from './theme-file.ts';
 import { applyPainted, paint, pickMode, type Painted } from './theme-apply.ts';
 
 export type Theme = 'light' | 'dark';
 export type ThemeChoice = Theme | 'system';
 
-/** What a person picked; saved on the account, or on this device only. */
+/** What a person picked; saved on the account, or on this device only. `mine` is the server id of one of their own themes. */
 export interface ThemePick {
 	id: string;
+	mine?: number;
 	mode: ThemeChoice;
 	accent: string;
 	colourBlind: boolean;
@@ -17,58 +20,105 @@ export interface ThemePick {
 /** What first paint reads (app.html): the pick plus the CSS values ready to set. */
 export interface StoredTheme extends Painted {
 	id: string;
+	mine?: number;
 	mode: ThemeChoice;
 	accent?: string;
 	colourBlind?: boolean;
 	deviceOnly?: boolean;
+	posterAccent?: boolean;
+	/** An own theme, kept so first paint and a reload can show it before the server answers. */
+	file?: ThemeFile;
+}
+
+/** One of the person's own themes, as /my/themes lists it. */
+export interface OwnTheme {
+	id: number;
+	name: string;
+	theme: ThemeFile;
+}
+
+/** The account's answer from GET /my/theme. */
+interface MyThemeView {
+	pick: { id: string; mine?: number; mode: ThemeChoice; accent: string; colour_blind: boolean };
+	default: MyThemeView['pick'];
+	saved: boolean;
+	theme?: unknown;
 }
 
 export const KEY_V2 = 'holyarrs-theme-v2';
 const KEY = 'holyarrs-theme';
+const RECENT_KEY = 'holyarrs-theme-recent';
 
 const initial = typeof document === 'undefined' ? null : stored();
 
-export const theme = $state<{ value: Theme; choice: ThemeChoice; id: string; accent: string; colourBlind: boolean; deviceOnly: boolean }>({
+export const theme = $state<{
+	value: Theme;
+	choice: ThemeChoice;
+	id: string;
+	mine: number;
+	accent: string;
+	colourBlind: boolean;
+	deviceOnly: boolean;
+	posterAccent: boolean;
+}>({
 	value: current(),
 	choice: initial?.mode ?? (typeof document === 'undefined' ? 'system' : storedChoice()),
 	id: initial?.id ?? 'holyarrs',
+	mine: initial?.mine ?? 0,
 	accent: initial?.accent ?? '',
 	colourBlind: initial?.colourBlind ?? false,
-	deviceOnly: initial?.deviceOnly ?? false
+	deviceOnly: initial?.deviceOnly ?? false,
+	posterAccent: initial?.posterAccent ?? false
 });
+
+/** The person's own themes, loaded with loadOwnThemes. */
+export const ownThemes = $state<{ list: OwnTheme[]; max: number; loaded: boolean }>({ list: [], max: 50, loaded: false });
 
 // Themes the person made, found by id; built-ins are always known.
 const known = new Map<string, ThemeFile>();
+if (initial?.file) {
+	const c = checkTheme(initial.file);
+	if (c.ok) known.set(c.theme.id, c.theme);
+}
+// The editor's draft, shown on the page while it is open and never kept.
+let preview: ThemeFile | null = null;
+// The colour of the poster on the title page open now, when the accent follows the poster.
+let posterColour = '';
 
 /** Light, dark or system for the theme in use. */
 export function setTheme(t: ThemeChoice) {
 	theme.choice = t;
 	show();
+	saveToAccount();
 }
 
 /** Switches theme, accent or colour-blind status colours. A theme file that is not built in comes along so it can be shown. */
-export function setThemePick(p: Partial<ThemePick> & { file?: unknown; deviceOnly?: boolean }) {
+export function setThemePick(p: Partial<ThemePick> & { file?: unknown; deviceOnly?: boolean; posterAccent?: boolean }) {
 	if (p.file !== undefined) {
 		const c = checkTheme(p.file);
 		if (c.ok) known.set(c.theme.id, c.theme);
 	}
-	if (p.id !== undefined) theme.id = p.id;
+	if (p.id !== undefined) {
+		theme.id = p.id;
+		theme.mine = p.mine ?? 0;
+	}
 	if (p.mode !== undefined) theme.choice = p.mode;
 	if (p.accent !== undefined) theme.accent = /^#[0-9a-f]{6}$/i.test(p.accent) ? p.accent.toLowerCase() : '';
 	if (p.colourBlind !== undefined) theme.colourBlind = p.colourBlind;
 	if (p.deviceOnly !== undefined) theme.deviceOnly = p.deviceOnly;
+	if (p.posterAccent !== undefined) theme.posterAccent = p.posterAccent;
 	show();
 }
 
 /** The account's saved pick, after sign-in. A device-only pick on this device wins. */
 export function useAccountPick(p: ThemePick | null | undefined, file?: unknown) {
 	if (!p || theme.deviceOnly) return;
-	setThemePick({ ...p, file });
+	setThemePick({ ...p, mine: p.mine ?? 0, file });
 }
 
 /** The pick as the account keeps it. */
 export function currentPick(): ThemePick {
-	return { id: theme.id, mode: theme.choice, accent: theme.accent, colourBlind: theme.colourBlind };
+	return { id: theme.id, mine: theme.mine || undefined, mode: theme.choice, accent: theme.accent, colourBlind: theme.colourBlind };
 }
 
 /** The theme file in use: a built-in, one passed to setThemePick, or HolyArrs when unknown. */
@@ -76,34 +126,181 @@ export function activeTheme(): ThemeFile {
 	return BUILT_IN.find((t) => t.id === theme.id) ?? known.get(theme.id) ?? BUILT_IN[0];
 }
 
+/** Any theme the app knows by id: built-ins, own themes and ones passed in. */
+export function knownTheme(id: string): ThemeFile | undefined {
+	return BUILT_IN.find((t) => t.id === id) ?? known.get(id);
+}
+
+/** Shows a draft theme on the page without keeping it (the editor's live preview); null puts the picked theme back. */
+export function previewTheme(t: ThemeFile | null) {
+	preview = t;
+	show(false);
+}
+
+/** The title page's poster colour, used as the accent while "from the poster" is on; empty when the page closes. */
+export function setPosterColour(hex: string) {
+	const v = /^#[0-9a-f]{6}$/i.test(hex) ? hex.toLowerCase() : '';
+	if (v === posterColour) return;
+	posterColour = v;
+	if (theme.posterAccent) show(false);
+}
+
+/** Reads a loaded poster's main colour (the most colourful, well-lit pixels of a tiny copy) for "accent from the poster". */
+export function usePoster(img: HTMLImageElement | null) {
+	if (!theme.posterAccent) return;
+	if (!img) return setPosterColour('');
+	try {
+		const c = document.createElement('canvas');
+		c.width = c.height = 16;
+		const g = c.getContext('2d', { willReadFrequently: true });
+		if (!g) return;
+		g.drawImage(img, 0, 0, 16, 16);
+		const px = g.getImageData(0, 0, 16, 16).data;
+		let best = -1, hex = '';
+		for (let i = 0; i < px.length; i += 4) {
+			const [h, s, l] = rgbHsl([px[i], px[i + 1], px[i + 2]]);
+			const score = s * (1 - Math.abs(l - 0.5) * 2);
+			if (score > best && h >= 0) [best, hex] = [score, formatColour([px[i], px[i + 1], px[i + 2], 1])];
+		}
+		setPosterColour(best > 0.15 ? hex : '');
+	} catch {
+		// A picture from another site cannot be read; the person's own accent stays.
+	}
+}
+
+/**
+ * Switches to another theme or option the way the picker does: a cross-fade (none with reduced motion),
+ * saved on the account unless this device keeps its own, added to the recent list. Answers the pick before,
+ * so an Undo can put it back.
+ */
+export function switchTheme(p: Partial<ThemePick> & { file?: unknown; deviceOnly?: boolean; posterAccent?: boolean }): ThemePick & { deviceOnly: boolean; posterAccent: boolean } {
+	const before = { ...currentPick(), deviceOnly: theme.deviceOnly, posterAccent: theme.posterAccent };
+	// The account is saved once the new pick is in: a cross-fade runs the change a moment later.
+	const run = () => {
+		setThemePick(p);
+		saveToAccount();
+	};
+	const doc = typeof document === 'undefined' ? undefined : (document as Document & { startViewTransition?: (cb: () => void) => unknown });
+	const reduce = typeof matchMedia !== 'undefined' && (matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.motion === 'reduce');
+	if (doc?.startViewTransition && !reduce) doc.startViewTransition(run);
+	else run();
+	if (p.id !== undefined) remember(p.id);
+	return before;
+}
+
+/** The last three themes used on this device, newest first. */
+export function recentThemes(): string[] {
+	try {
+		const v = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
+		return Array.isArray(v) ? v.filter((x) => typeof x === 'string').slice(0, 3) : [];
+	} catch {
+		return [];
+	}
+}
+
+/** Loads the account's pick after sign-in; a device-only pick on this device wins. */
+export async function loadAccountTheme(): Promise<void> {
+	try {
+		const v = await api.get<MyThemeView>('/my/theme');
+		if (!v.saved) return;
+		useAccountPick({ id: v.pick.id, mine: v.pick.mine, mode: v.pick.mode, accent: v.pick.accent, colourBlind: v.pick.colour_blind }, v.theme);
+	} catch {
+		// Offline or an older server: the copy on this device stays.
+	}
+}
+
+/** The server default for the sign-in pages, used only when this device has no pick of its own. */
+export function useSigninTheme(p: { id: string; mode: ThemeChoice; accent?: string; colour_blind?: boolean } | undefined) {
+	if (!p || stored()) return;
+	if (!BUILT_IN.some((t) => t.id === p.id)) return;
+	theme.id = p.id;
+	theme.choice = p.mode;
+	theme.accent = p.accent ?? '';
+	theme.colourBlind = !!p.colour_blind;
+	show(false);
+}
+
+/** Loads the person's own themes and makes them known, so a pick of one can be shown. */
+export async function loadOwnThemes(): Promise<void> {
+	try {
+		const r = await api.get<{ themes: OwnTheme[]; max: number }>('/my/themes');
+		ownThemes.list = r.themes ?? [];
+		ownThemes.max = r.max ?? 50;
+		for (const o of ownThemes.list) {
+			const c = checkTheme(o.theme);
+			if (c.ok) known.set(c.theme.id, c.theme);
+		}
+	} finally {
+		ownThemes.loaded = true;
+	}
+}
+
+/** Keeps a theme in My themes (a new one, or a change to `id`); answers its server id and what the check nudged. */
+export async function keepOwnTheme(t: ThemeFile, id = 0): Promise<{ id: number; theme: ThemeFile; nudged: unknown[] }> {
+	const r = id ? await api.put<{ id: number; theme: ThemeFile; nudged: unknown[] }>(`/my/themes/${id}`, t) : await api.post<{ id: number; theme: ThemeFile; nudged: unknown[] }>('/my/themes', t);
+	known.set(r.theme.id, r.theme);
+	await loadOwnThemes();
+	return r;
+}
+
+/** Removes one of the person's own themes; when it is the one in use, HolyArrs takes over. */
+export async function dropOwnTheme(id: number): Promise<void> {
+	await api.del(`/my/themes/${id}`);
+	if (theme.mine === id) switchTheme({ id: 'holyarrs', mine: 0 });
+	await loadOwnThemes();
+}
+
 // Follow the system while the person has not picked light or dark.
 if (typeof matchMedia !== 'undefined') {
 	try {
 		matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
-			if (theme.choice === 'system') show();
+			if (theme.choice === 'system') show(false);
 		});
 	} catch {
 		// Old browsers without addEventListener on media queries keep the first answer.
 	}
 }
 
-function show() {
-	const t = activeTheme();
-	const p = paint(t, { accent: theme.accent || undefined, colourBlind: theme.colourBlind });
+function show(keep = true) {
+	const t = preview ?? activeTheme();
+	const accent = theme.posterAccent && posterColour ? posterColour : theme.accent;
+	const shown = paint(t, { accent: accent || undefined, colourBlind: theme.colourBlind });
 	const mode = pickMode(t, theme.choice, systemTheme());
 	theme.value = mode;
-	if (typeof document !== 'undefined') applyPainted(document.documentElement, p, mode);
-	const keep: StoredTheme = { id: t.id, mode: theme.choice, ...p };
-	if (theme.accent) keep.accent = theme.accent;
-	if (theme.colourBlind) keep.colourBlind = true;
-	if (theme.deviceOnly) keep.deviceOnly = true;
+	if (typeof document !== 'undefined') applyPainted(document.documentElement, shown, mode);
+	if (!keep || preview) return;
+	// The kept copy never carries a poster's colour: the next page load starts from the person's own accent.
+	const p = accent === theme.accent ? shown : paint(t, { accent: theme.accent || undefined, colourBlind: theme.colourBlind });
+	const copy: StoredTheme = { id: t.id, mode: theme.choice, ...p };
+	if (theme.mine) copy.mine = theme.mine;
+	if (theme.accent) copy.accent = theme.accent;
+	if (theme.colourBlind) copy.colourBlind = true;
+	if (theme.deviceOnly) copy.deviceOnly = true;
+	if (theme.posterAccent) copy.posterAccent = true;
+	if (!BUILT_IN.some((b) => b.id === t.id)) copy.file = t;
 	try {
-		localStorage.setItem(KEY_V2, JSON.stringify(keep));
+		localStorage.setItem(KEY_V2, JSON.stringify(copy));
 		// Older builds (a rollback) still read the plain mode.
 		if (theme.choice === 'system') localStorage.removeItem(KEY);
 		else localStorage.setItem(KEY, theme.choice);
 	} catch {
 		// Private windows may refuse storage; the choice then lasts this visit.
+	}
+}
+
+// Saves the pick on the account so it follows the person to other devices. A device-only pick stays here, and the account keeps its last shared pick.
+function saveToAccount() {
+	if (session.s.state !== 'signed_in' || theme.deviceOnly) return;
+	const p = currentPick();
+	void api.put('/my/theme', { id: p.id, mine: p.mine ?? 0, mode: p.mode, accent: p.accent, colour_blind: p.colourBlind }).catch(() => {});
+}
+
+function remember(id: string) {
+	try {
+		const list = [id, ...recentThemes().filter((x) => x !== id)].slice(0, 3);
+		localStorage.setItem(RECENT_KEY, JSON.stringify(list));
+	} catch {
+		// Without storage the menu shows the theme in use only.
 	}
 }
 

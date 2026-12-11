@@ -105,5 +105,7 @@
 	"frame.feeds.cleared": "Մաքրվեց Ներբեռնիչից",
 	"frame.feeds.clearStill": "Դեռ չի մաքրվել",
 	"frame.error.pageGone": "Այս էջը գոյություն չունի։ Հղումը կարող է հին լինել կամ սխալ գրված։",
-	"frame.layout.pluginPages": "Պլագինների էջեր"
+	"frame.layout.pluginPages": "Պլագինների էջեր",
+	"frame.layout.theme": "Թեմա",
+	"frame.layout.allThemes": "Բոլոր թեմաները…"
 }

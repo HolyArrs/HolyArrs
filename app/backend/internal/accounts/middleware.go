@@ -170,7 +170,7 @@ func public(r *http.Request) bool {
 		"POST /api/v1/auth/media-server/jellyfin", "POST /api/v1/auth/media-server/emby", "POST /api/v1/auth/media-server/silo",
 		"POST /api/v1/auth/setup/plex/start", "POST /api/v1/auth/setup/plex/finish",
 		"POST /api/v1/auth/setup/media-server/jellyfin", "POST /api/v1/auth/setup/media-server/emby",
-		"GET /api/v1/auth/setup/discover", "GET /api/v1/public/languages",
+		"GET /api/v1/auth/setup/discover", "GET /api/v1/public/languages", "GET /api/v1/public/custom.css",
 		"POST /api/v1/auth/owner-reset/code", "POST /api/v1/auth/owner-reset/check", "POST /api/v1/auth/owner-reset/finish":
 		return true
 	}

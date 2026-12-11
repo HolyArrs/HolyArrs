@@ -105,5 +105,7 @@
 	"frame.feeds.cleared": "ഡൗൺലോഡറിൽ നിന്ന് മായ്ച്ചു",
 	"frame.feeds.clearStill": "ഇതുവരെ മായ്ച്ചില്ല",
 	"frame.error.pageGone": "ഈ പേജ് നിലവിലില്ല. ലിങ്ക് പഴയതോ തെറ്റായി ടൈപ്പ് ചെയ്തതോ ആകാം.",
-	"frame.layout.pluginPages": "പ്ലഗിൻ പേജുകൾ"
+	"frame.layout.pluginPages": "പ്ലഗിൻ പേജുകൾ",
+	"frame.layout.theme": "തീം",
+	"frame.layout.allThemes": "എല്ലാ തീമുകളും…"
 }

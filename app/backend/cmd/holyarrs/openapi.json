@@ -29452,6 +29452,31 @@
         "x-holyarrs-scope": "admin"
       }
     },
+    "/api/v1/public/custom.css": {
+      "get": {
+        "description": "The admin's custom CSS as a stylesheet; 204 when none is set.",
+        "operationId": "serveCustomCSS",
+        "responses": {
+          "200": {
+            "content": {
+              "text/css": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "204": {
+            "description": "No custom CSS is set"
+          }
+        },
+        "summary": "Custom stylesheet",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "public",
+        "x-holyarrs-scope": "admin"
+      }
+    },
     "/api/v1/public/languages": {
       "get": {
         "description": "Lists the language codes this server can show (English and the installed packs), so the sign-in and first-run pickers offer only those. Needs no sign-in.",
@@ -33017,6 +33042,48 @@
           }
         },
         "summary": "Set the default theme",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "users",
+        "x-holyarrs-scope": "admin"
+      }
+    },
+    "/api/v1/settings/theme/css": {
+      "get": {
+        "description": "The admin's extra stylesheet for every page; empty when off.",
+        "operationId": "getCustomCSS",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Read the custom CSS",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "users",
+        "x-holyarrs-scope": "admin"
+      },
+      "put": {
+        "description": "Keeps the admin's extra stylesheet (up to 64 KB); an empty one turns it off.",
+        "operationId": "putCustomCSS",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Set the custom CSS",
         "x-holyarrs-part": "core",
         "x-holyarrs-permission": "users",
         "x-holyarrs-scope": "admin"

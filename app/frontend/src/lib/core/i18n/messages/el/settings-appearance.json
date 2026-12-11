@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "Πάνω μπάνερ",
 	"settings.appearance.motion": "Κίνηση",
 	"settings.appearance.motionNote": "Ακολουθεί τη ρύθμιση Μείωση κίνησης της συσκευής σας",
-	"settings.appearance.motionReduce": "Μειωμένη"
+	"settings.appearance.motionReduce": "Μειωμένη",
+	"settings.appearance.themeAdmin": "Για όλους σε αυτόν τον διακομιστή",
+	"settings.appearance.themeAdminDesc": "Αυτό το βλέπουν μόνο ο κάτοχος και οι διαχειριστές.",
+	"settings.appearance.defaultTheme": "Προεπιλεγμένο θέμα",
+	"settings.appearance.defaultThemeDesc": "Τι βλέπουν τα νέα άτομα και οι σελίδες σύνδεσης μέχρι κάποιος να διαλέξει το δικό του.",
+	"settings.appearance.defaultSaved": "Το προεπιλεγμένο θέμα αποθηκεύτηκε",
+	"settings.appearance.customCss": "Προσαρμοσμένο CSS",
+	"settings.appearance.customCssDesc": "Επιπλέον στυλ για κάθε σελίδα και κάθε άτομο. Απενεργοποιημένο από προεπιλογή.",
+	"settings.appearance.customCssWarn": "Οι σελίδες μπορεί να αλλάξουν σε οποιαδήποτε ενημέρωση, οπότε το προσαρμοσμένο CSS μπορεί να σταματήσει να λειτουργεί ή να κρύψει στοιχεία. Τα κοινόχρηστα αρχεία θεμάτων δεν περιέχουν ποτέ CSS.",
+	"settings.appearance.cssSave": "Αποθήκευση CSS",
+	"settings.appearance.cssSaved": "Το προσαρμοσμένο CSS αποθηκεύτηκε"
 }

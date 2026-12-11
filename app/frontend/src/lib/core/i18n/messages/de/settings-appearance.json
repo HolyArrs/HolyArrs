@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "Oberes Banner",
 	"settings.appearance.motion": "Bewegung",
 	"settings.appearance.motionNote": "Folgt der Einstellung deines Geräts für reduzierte Bewegung",
-	"settings.appearance.motionReduce": "Reduziert"
+	"settings.appearance.motionReduce": "Reduziert",
+	"settings.appearance.themeAdmin": "Für alle auf diesem Server",
+	"settings.appearance.themeAdminDesc": "Nur der Besitzer und Admins sehen das.",
+	"settings.appearance.defaultTheme": "Standard-Design",
+	"settings.appearance.defaultThemeDesc": "Was neue Leute und die Anmeldeseiten sehen, bis jemand sein eigenes wählt.",
+	"settings.appearance.defaultSaved": "Standard-Design gespeichert",
+	"settings.appearance.customCss": "Eigenes CSS",
+	"settings.appearance.customCssDesc": "Zusätzliche Styles für jede Seite und jede Person. Standardmäßig aus.",
+	"settings.appearance.customCssWarn": "Seiten können sich mit jedem Update ändern, daher kann eigenes CSS aufhören zu funktionieren oder Dinge verstecken. Geteilte Design-Dateien enthalten nie CSS.",
+	"settings.appearance.cssSave": "CSS speichern",
+	"settings.appearance.cssSaved": "Eigenes CSS gespeichert"
 }

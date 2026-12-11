@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "Biểu ngữ trên cùng",
 	"settings.appearance.motion": "Chuyển động",
 	"settings.appearance.motionNote": "Theo cài đặt Giảm chuyển động của thiết bị",
-	"settings.appearance.motionReduce": "Giảm"
+	"settings.appearance.motionReduce": "Giảm",
+	"settings.appearance.themeAdmin": "Cho mọi người trên máy chủ này",
+	"settings.appearance.themeAdminDesc": "Chỉ chủ sở hữu và quản trị viên thấy mục này.",
+	"settings.appearance.defaultTheme": "Chủ đề mặc định",
+	"settings.appearance.defaultThemeDesc": "Những gì người mới và các trang đăng nhập thấy cho đến khi ai đó tự chọn.",
+	"settings.appearance.defaultSaved": "Đã lưu chủ đề mặc định",
+	"settings.appearance.customCss": "CSS tùy chỉnh",
+	"settings.appearance.customCssDesc": "Kiểu bổ sung cho mọi trang và mọi người. Mặc định tắt.",
+	"settings.appearance.customCssWarn": "Trang có thể thay đổi trong bất kỳ bản cập nhật nào, nên CSS tùy chỉnh có thể ngừng hoạt động hoặc che mất thứ gì đó. Tệp chủ đề chia sẻ không bao giờ chứa CSS.",
+	"settings.appearance.cssSave": "Lưu CSS",
+	"settings.appearance.cssSaved": "Đã lưu CSS tùy chỉnh"
 }

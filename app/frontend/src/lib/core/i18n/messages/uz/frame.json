@@ -105,5 +105,7 @@
 	"frame.feeds.cleared": "Yuklovchidan tozalandi",
 	"frame.feeds.clearStill": "Hali tozalanmadi",
 	"frame.error.pageGone": "Bu sahifa mavjud emas. Havola eski yoki xato yozilgan bo'lishi mumkin.",
-	"frame.layout.pluginPages": "Plagin sahifalari"
+	"frame.layout.pluginPages": "Plagin sahifalari",
+	"frame.layout.theme": "Mavzu",
+	"frame.layout.allThemes": "Barcha mavzular…"
 }

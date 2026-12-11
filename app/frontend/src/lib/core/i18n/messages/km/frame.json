@@ -105,5 +105,7 @@
 	"frame.feeds.cleared": "បានសម្អាតចេញពីកម្មវិធីទាញយក",
 	"frame.feeds.clearStill": "មិនទាន់សម្អាតនៅឡើយ",
 	"frame.error.pageGone": "ទំព័រនេះមិនមានទេ។ តំណអាចចាស់ ឬវាយខុស។",
-	"frame.layout.pluginPages": "ទំព័រកម្មវិធីជំនួយ"
+	"frame.layout.pluginPages": "ទំព័រកម្មវិធីជំនួយ",
+	"frame.layout.theme": "រចនាប័ទ្ម",
+	"frame.layout.allThemes": "រចនាប័ទ្មទាំងអស់…"
 }
