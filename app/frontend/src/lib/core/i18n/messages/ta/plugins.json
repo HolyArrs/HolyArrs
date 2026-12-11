@@ -14,6 +14,7 @@
 	"plugins.pageEnded": "இந்தப் பக்கம் மூடப்பட்டது. துணை நிரல்களில் இருந்து மீண்டும் திறக்கவும்.",
 	"plugins.title": "துணை நிரல்கள்",
 	"plugins.tabPlugins": "செருகுநிரல்கள்",
+	"plugins.themesSkipped": "இந்தச் செருகுநிரலின் சில தீம்கள் தவிர்க்கப்பட்டன:",
 	"plugins.stateNotInstalled": "நிறுவப்படவில்லை",
 	"plugins.stateRunning": "இயங்குகிறது",
 	"plugins.stateStopped": "நிறுத்தப்பட்டது",

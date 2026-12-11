@@ -14,6 +14,7 @@
 	"plugins.pageEnded": "Halaman ini sudah ditutup. Buka lagi dari Add-on.",
 	"plugins.title": "Add-on",
 	"plugins.tabPlugins": "Plugin",
+	"plugins.themesSkipped": "Beberapa tema plugin ini dilewati:",
 	"plugins.stateNotInstalled": "Belum terpasang",
 	"plugins.stateRunning": "Berjalan",
 	"plugins.stateStopped": "Berhenti",

@@ -489,6 +489,8 @@
 	"accounts.theme.themesDesc": "Jak HolyArrs wygląda dla ciebie. Twój wybór idzie za tobą na każde urządzenie.",
 	"accounts.theme.builtIn": "Wbudowane",
 	"accounts.theme.mine": "Moje motywy",
+	"accounts.theme.fromPlugins": "Z wtyczek",
+	"accounts.theme.byPlugin": "Z {name}",
 	"accounts.theme.mineEmpty": "Tu pojawią się motywy, które utworzysz lub zaimportujesz.",
 	"accounts.theme.inUse": "W użyciu",
 	"accounts.theme.lightDark": "Jasny i ciemny",

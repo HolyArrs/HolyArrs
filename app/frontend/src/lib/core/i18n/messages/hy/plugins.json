@@ -15,6 +15,7 @@
 	"plugins.pageEnded": "Այս էջը փակվել է։ Բացեք այն նորից Հավելումներից։",
 	"plugins.title": "Հավելումներ",
 	"plugins.tabPlugins": "Պլագիններ",
+	"plugins.themesSkipped": "Այս պլագինի որոշ թեմաներ բաց են թողնվել՝",
 	"plugins.stateNotInstalled": "Տեղադրված չէ",
 	"plugins.stateRunning": "Աշխատում է",
 	"plugins.stateStopped": "Կանգնեցված է",

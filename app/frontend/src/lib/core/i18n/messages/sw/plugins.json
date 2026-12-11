@@ -15,6 +15,7 @@
 	"plugins.pageEnded": "Ukurasa huu umefungwa. Ufungue tena kutoka Nyongeza.",
 	"plugins.title": "Nyongeza",
 	"plugins.tabPlugins": "Programu-jalizi",
+	"plugins.themesSkipped": "Baadhi ya mandhari ya programu-jalizi hii yamerukwa:",
 	"plugins.stateNotInstalled": "Haijasakinishwa",
 	"plugins.stateRunning": "Inaendeshwa",
 	"plugins.stateStopped": "Imesimamishwa",

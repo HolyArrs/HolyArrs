@@ -489,6 +489,8 @@
 	"accounts.theme.themesDesc": "Kaip HolyArrs atrodo jums. Jūsų pasirinkimas seka jus į visus įrenginius.",
 	"accounts.theme.builtIn": "Įtaisytosios",
 	"accounts.theme.mine": "Mano temos",
+	"accounts.theme.fromPlugins": "Iš papildinių",
+	"accounts.theme.byPlugin": "Iš {name}",
 	"accounts.theme.mineEmpty": "Čia rodomos temos, kurias sukursite ar importuosite.",
 	"accounts.theme.inUse": "Naudojama",
 	"accounts.theme.lightDark": "Šviesi ir tamsi",

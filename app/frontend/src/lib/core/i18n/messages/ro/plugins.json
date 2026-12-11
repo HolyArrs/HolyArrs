@@ -14,6 +14,7 @@
 	"plugins.pageEnded": "Pagina s-a închis. Deschide-o din nou din Suplimente.",
 	"plugins.title": "Suplimente",
 	"plugins.tabPlugins": "Pluginuri",
+	"plugins.themesSkipped": "Unele teme ale acestui plugin au fost omise:",
 	"plugins.stateNotInstalled": "Neinstalat",
 	"plugins.stateRunning": "Rulează",
 	"plugins.stateStopped": "Oprit",

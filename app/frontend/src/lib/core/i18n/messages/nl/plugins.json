@@ -14,6 +14,7 @@
 	"plugins.pageEnded": "Deze pagina is gesloten. Open hem opnieuw via Add-ons.",
 	"plugins.title": "Add-ons",
 	"plugins.tabPlugins": "Plug-ins",
+	"plugins.themesSkipped": "Sommige thema’s van deze plug-in zijn overgeslagen:",
 	"plugins.stateNotInstalled": "Niet geïnstalleerd",
 	"plugins.stateRunning": "Actief",
 	"plugins.stateStopped": "Gestopt",

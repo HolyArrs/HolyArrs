@@ -489,6 +489,8 @@
 	"accounts.theme.themesDesc": "كيف يبدو HolyArrs لك. اختيارك يرافقك على كل أجهزتك.",
 	"accounts.theme.builtIn": "مدمجة",
 	"accounts.theme.mine": "سماتي",
+	"accounts.theme.fromPlugins": "من المكوّنات الإضافية",
+	"accounts.theme.byPlugin": "من {name}",
 	"accounts.theme.mineEmpty": "تظهر هنا السمات التي تصنعها أو تستوردها.",
 	"accounts.theme.inUse": "قيد الاستخدام",
 	"accounts.theme.lightDark": "فاتح وداكن",

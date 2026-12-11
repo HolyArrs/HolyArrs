@@ -4,7 +4,7 @@
 	import Icon from '#lib/ui/Icon.svelte';
 	import type { Mode, ThemeFile } from './theme-file.ts';
 
-	let { themes, selected, onpick, label }: { themes: { key: string; file: ThemeFile; mine?: number }[]; selected: string; onpick: (key: string) => void; label: string } = $props();
+	let { themes, selected, onpick, label }: { themes: { key: string; file: ThemeFile; mine?: number; by?: string }[]; selected: string; onpick: (key: string) => void; label: string } = $props();
 
 	const FONT: Record<string, string> = { anton: "'Anton', Impact, sans-serif", system: 'system-ui, sans-serif', geist: 'var(--font-ui)' };
 
@@ -61,7 +61,7 @@
 			</span>
 			<span class="meta">
 				<span class="name">{th.file.name}</span>
-				<span class="sub">{modesWord(th.file)}</span>
+				<span class="sub">{th.by ? t('accounts.theme.byPlugin', { name: th.by }) : modesWord(th.file)}</span>
 				{#if on}<span class="tick"><Icon name="check" size={14} label={t('accounts.theme.inUse')} /></span>{/if}
 			</span>
 		</button>

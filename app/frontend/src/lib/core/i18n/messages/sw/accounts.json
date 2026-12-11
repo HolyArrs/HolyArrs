@@ -489,6 +489,8 @@
 	"accounts.theme.themesDesc": "Jinsi HolyArrs inavyoonekana kwako. Chaguo lako linakufuata kwenye kila kifaa.",
 	"accounts.theme.builtIn": "Zilizojengwa ndani",
 	"accounts.theme.mine": "Mandhari zangu",
+	"accounts.theme.fromPlugins": "Kutoka kwa programu-jalizi",
+	"accounts.theme.byPlugin": "Kutoka {name}",
 	"accounts.theme.mineEmpty": "Mandhari unazotengeneza au kuingiza zitaonekana hapa.",
 	"accounts.theme.inUse": "Inatumika",
 	"accounts.theme.lightDark": "Angavu na giza",

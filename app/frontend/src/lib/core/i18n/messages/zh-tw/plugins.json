@@ -14,6 +14,7 @@
 	"plugins.pageEnded": "此頁面已關閉。請從「附加元件」重新開啟。",
 	"plugins.title": "附加元件",
 	"plugins.tabPlugins": "外掛",
+	"plugins.themesSkipped": "已略過此外掛的部分主題：",
 	"plugins.stateNotInstalled": "未安裝",
 	"plugins.stateRunning": "執行中",
 	"plugins.stateStopped": "已停止",

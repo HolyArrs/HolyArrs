@@ -14,6 +14,7 @@
 	"plugins.pageEnded": "Cette page s’est fermée. Rouvrez-la depuis Extensions.",
 	"plugins.title": "Extensions",
 	"plugins.tabPlugins": "Plugins",
+	"plugins.themesSkipped": "Certains thèmes de ce plugin ont été ignorés :",
 	"plugins.stateNotInstalled": "Non installé",
 	"plugins.stateRunning": "En cours",
 	"plugins.stateStopped": "Arrêté",

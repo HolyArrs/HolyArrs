@@ -489,6 +489,8 @@
 	"accounts.theme.themesDesc": "HolyArrs'ın sana nasıl göründüğü. Seçimin her cihazında seninle gelir.",
 	"accounts.theme.builtIn": "Yerleşik",
 	"accounts.theme.mine": "Temalarım",
+	"accounts.theme.fromPlugins": "Pluginlerden",
+	"accounts.theme.byPlugin": "Kaynak: {name}",
 	"accounts.theme.mineEmpty": "Oluşturduğun veya içe aktardığın temalar burada görünür.",
 	"accounts.theme.inUse": "Kullanımda",
 	"accounts.theme.lightDark": "Açık ve koyu",

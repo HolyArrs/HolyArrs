@@ -15,6 +15,7 @@
 	"plugins.pageEnded": "Ta stran se je zaprla. Ponovno jo odpri iz Dodatkov.",
 	"plugins.title": "Dodatki",
 	"plugins.tabPlugins": "Vtičniki",
+	"plugins.themesSkipped": "Nekatere teme tega vtičnika so bile preskočene:",
 	"plugins.stateNotInstalled": "Ni nameščen",
 	"plugins.stateRunning": "Teče",
 	"plugins.stateStopped": "Ustavljen",

@@ -1,4 +1,4 @@
-<!-- The Themes section of Settings > Appearance: built-in and own theme cards, the option rows, and Customize, Build with AI, Import and Share. -->
+<!-- The Themes section of Settings > Appearance and Add-ons › Themes: built-in, own and plugin theme cards, the option rows, and Customize, Build with AI, Import and Share. -->
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
@@ -16,15 +16,17 @@
 
 	const builtIns = $derived(BUILT_IN.map((f) => ({ key: f.id, file: f })));
 	const mine = $derived(ownThemes.list.map((o) => ({ key: `mine-${o.id}`, file: o.theme, mine: o.id })));
-	const selected = $derived(theme.mine ? `mine-${theme.mine}` : theme.id);
+	const fromPlugins = $derived(ownThemes.plugins.map((p) => ({ key: `plugin-${p.plugin}-${p.theme.id}`, file: p.theme, plugin: p.plugin, by: p.plugin_name })));
+	const selected = $derived(theme.mine ? `mine-${theme.mine}` : theme.plugin ? `plugin-${theme.plugin}-${theme.id}` : theme.id);
 
 	onMount(() => void loadOwnThemes().catch(() => {}));
 
 	function pick(key: string) {
 		if (key === selected) return;
 		const own = mine.find((m) => m.key === key);
-		const before = own ? switchTheme({ id: own.file.id, mine: own.mine, file: own.file }) : switchTheme({ id: key, mine: 0 });
-		undoToast(before, (own ?? builtIns.find((b) => b.key === key))?.file.name ?? '');
+		const pl = fromPlugins.find((m) => m.key === key);
+		const before = own ? switchTheme({ id: own.file.id, mine: own.mine, file: own.file }) : pl ? switchTheme({ id: pl.file.id, mine: 0, plugin: pl.plugin, file: pl.file }) : switchTheme({ id: key, mine: 0, plugin: '' });
+		undoToast(before, (own ?? pl ?? builtIns.find((b) => b.key === key))?.file.name ?? '');
 	}
 
 	// Every switch can be taken back for 10 seconds.
@@ -50,6 +52,11 @@
 		<ThemeCards themes={mine} {selected} onpick={pick} label={t('accounts.theme.mine')} />
 	{:else if ownThemes.loaded}
 		<p class="empty">{t('accounts.theme.mineEmpty')}</p>
+	{/if}
+
+	{#if fromPlugins.length}
+		<h3 class="grp">{t('accounts.theme.fromPlugins')}</h3>
+		<ThemeCards themes={fromPlugins} {selected} onpick={pick} label={t('accounts.theme.fromPlugins')} />
 	{/if}
 
 	<ThemeOptions />

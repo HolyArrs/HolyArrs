@@ -14,6 +14,7 @@
 	"plugins.pageEnded": "หน้านี้ปิดไปแล้ว เปิดอีกครั้งจากส่วนเสริม",
 	"plugins.title": "ส่วนเสริม",
 	"plugins.tabPlugins": "ปลั๊กอิน",
+	"plugins.themesSkipped": "ข้ามธีมบางรายการของปลั๊กอินนี้:",
 	"plugins.stateNotInstalled": "ยังไม่ได้ติดตั้ง",
 	"plugins.stateRunning": "กำลังทำงาน",
 	"plugins.stateStopped": "หยุดแล้ว",

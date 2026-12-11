@@ -489,6 +489,8 @@
 	"accounts.theme.themesDesc": "Ինչպես է HolyArrs-ը երևում Ձեզ համար։ Ձեր ընտրությունը հետևում է Ձեզ բոլոր սարքերում։",
 	"accounts.theme.builtIn": "Ներկառուցված",
 	"accounts.theme.mine": "Իմ թեմաները",
+	"accounts.theme.fromPlugins": "Պլագիններից",
+	"accounts.theme.byPlugin": "{name}-ից",
 	"accounts.theme.mineEmpty": "Ձեր ստեղծած կամ ներմուծած թեմաները կհայտնվեն այստեղ։",
 	"accounts.theme.inUse": "Օգտագործվում է",
 	"accounts.theme.lightDark": "Բաց և մուգ",

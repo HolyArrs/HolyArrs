@@ -14,6 +14,7 @@
 	"plugins.pageEnded": "Tato stránka se zavřela. Otevřete ji znovu z Doplňků.",
 	"plugins.title": "Doplňky",
 	"plugins.tabPlugins": "Pluginy",
+	"plugins.themesSkipped": "Některé motivy tohoto pluginu byly přeskočeny:",
 	"plugins.stateNotInstalled": "Nenainstalováno",
 	"plugins.stateRunning": "Běží",
 	"plugins.stateStopped": "Zastaveno",

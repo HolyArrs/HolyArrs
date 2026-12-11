@@ -489,6 +489,8 @@
 	"accounts.theme.themesDesc": "Indlela i-HolyArrs ebukeka ngayo kuwe. Okukhethile kukulandela kuyo yonke idivayisi.",
 	"accounts.theme.builtIn": "Akhelwe ngaphakathi",
 	"accounts.theme.mine": "Amatimu ami",
+	"accounts.theme.fromPlugins": "Kusuka kuma-plugin",
+	"accounts.theme.byPlugin": "Kusuka ku-{name}",
 	"accounts.theme.mineEmpty": "Amatimu owenzayo noma owangenisayo avela lapha.",
 	"accounts.theme.inUse": "Kuyasetshenziswa",
 	"accounts.theme.lightDark": "Okukhanyayo nokumnyama",

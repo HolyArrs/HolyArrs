@@ -489,6 +489,8 @@
 	"accounts.theme.themesDesc": "HolyArrs သင့်အတွက် ပုံပေါ်ပုံ။ သင်ရွေးထားသည်က စက်တိုင်းတွင် လိုက်ပါသည်။",
 	"accounts.theme.builtIn": "မူလပါဝင်",
 	"accounts.theme.mine": "ကျွန်ုပ်၏ အပြင်အဆင်များ",
+	"accounts.theme.fromPlugins": "ပလပ်အင်များမှ",
+	"accounts.theme.byPlugin": "{name} မှ",
 	"accounts.theme.mineEmpty": "သင်ပြုလုပ် သို့မဟုတ် တင်သွင်းသော အပြင်အဆင်များ ဤနေရာတွင် ပေါ်လာမည်။",
 	"accounts.theme.inUse": "အသုံးပြုနေသည်",
 	"accounts.theme.lightDark": "အလင်းနှင့် အမှောင်",

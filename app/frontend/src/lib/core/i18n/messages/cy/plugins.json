@@ -15,6 +15,7 @@
 	"plugins.pageEnded": "Mae'r dudalen hon wedi cau. Agorwch hi eto o Ychwanegion.",
 	"plugins.title": "Ychwanegion",
 	"plugins.tabPlugins": "Ategion",
+	"plugins.themesSkipped": "Cafodd rhai o themâu'r ategyn hwn eu hepgor:",
 	"plugins.stateNotInstalled": "Heb ei osod",
 	"plugins.stateRunning": "Yn rhedeg",
 	"plugins.stateStopped": "Wedi stopio",

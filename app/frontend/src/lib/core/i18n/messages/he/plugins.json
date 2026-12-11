@@ -14,6 +14,7 @@
 	"plugins.pageEnded": "הדף נסגר. פתחו אותו שוב מתוך תוספים.",
 	"plugins.title": "תוספים",
 	"plugins.tabPlugins": "פלאגינים",
+	"plugins.themesSkipped": "חלק מערכות העיצוב של הפלאגין הזה דולגו:",
 	"plugins.stateNotInstalled": "לא מותקן",
 	"plugins.stateRunning": "פועל",
 	"plugins.stateStopped": "נעצר",

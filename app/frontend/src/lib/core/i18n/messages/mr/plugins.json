@@ -15,6 +15,7 @@
 	"plugins.pageEnded": "हे पेज बंद झाले आहे. ते जोडण्या मधून पुन्हा उघडा.",
 	"plugins.title": "जोडण्या",
 	"plugins.tabPlugins": "प्लगइन्स",
+	"plugins.themesSkipped": "या प्लगइनच्या काही थीम वगळल्या गेल्या:",
 	"plugins.stateNotInstalled": "इन्स्टॉल केलेले नाही",
 	"plugins.stateRunning": "चालू आहे",
 	"plugins.stateStopped": "थांबले आहे",

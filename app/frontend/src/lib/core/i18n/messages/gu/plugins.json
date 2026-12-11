@@ -15,6 +15,7 @@
 	"plugins.pageEnded": "આ પેજ બંધ થઈ ગયું છે. તેને ઉમેરણોમાંથી ફરી ખોલો.",
 	"plugins.title": "ઉમેરણો",
 	"plugins.tabPlugins": "પ્લગઇન્સ",
+	"plugins.themesSkipped": "આ પ્લગઇનની કેટલીક થીમ છોડી દેવાઈ:",
 	"plugins.stateNotInstalled": "ઇન્સ્ટોલ નથી",
 	"plugins.stateRunning": "ચાલુ છે",
 	"plugins.stateStopped": "બંધ છે",

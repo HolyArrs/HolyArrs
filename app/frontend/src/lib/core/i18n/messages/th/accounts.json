@@ -489,6 +489,8 @@
 	"accounts.theme.themesDesc": "หน้าตาของ HolyArrs สำหรับคุณ ตัวเลือกของคุณจะตามไปทุกอุปกรณ์",
 	"accounts.theme.builtIn": "มีให้ในตัว",
 	"accounts.theme.mine": "ธีมของฉัน",
+	"accounts.theme.fromPlugins": "จากปลั๊กอิน",
+	"accounts.theme.byPlugin": "จาก {name}",
 	"accounts.theme.mineEmpty": "ธีมที่คุณสร้างหรือนำเข้าจะแสดงที่นี่",
 	"accounts.theme.inUse": "กำลังใช้",
 	"accounts.theme.lightDark": "สว่างและมืด",

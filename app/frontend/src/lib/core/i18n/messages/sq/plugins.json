@@ -15,6 +15,7 @@
 	"plugins.pageEnded": "Kjo faqe u mbyll. Hape sërish nga Shtesa.",
 	"plugins.title": "Shtesa",
 	"plugins.tabPlugins": "Shtojcat",
+	"plugins.themesSkipped": "Disa tema të kësaj shtojce u anashkaluan:",
 	"plugins.stateNotInstalled": "Nuk është instaluar",
 	"plugins.stateRunning": "Në punë",
 	"plugins.stateStopped": "Ndalur",

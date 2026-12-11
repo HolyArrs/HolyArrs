@@ -488,6 +488,8 @@
 	"accounts.theme.themesDesc": "Hvernig HolyArrs lítur út fyrir þig. Valið fylgir þér á öll tæki.",
 	"accounts.theme.builtIn": "Innbyggð",
 	"accounts.theme.mine": "Mín þemu",
+	"accounts.theme.fromPlugins": "Úr tengiforritum",
+	"accounts.theme.byPlugin": "Úr {name}",
 	"accounts.theme.mineEmpty": "Þemu sem þú býrð til eða flytur inn birtast hér.",
 	"accounts.theme.inUse": "Í notkun",
 	"accounts.theme.lightDark": "Ljóst og dökkt",

@@ -489,6 +489,8 @@
 	"accounts.theme.themesDesc": "HolyArrs ለእርስዎ እንዴት እንደሚታይ። ምርጫዎ ወደ እያንዳንዱ መሣሪያዎ ይከተልዎታል።",
 	"accounts.theme.builtIn": "አብሮ የተሰሩ",
 	"accounts.theme.mine": "የእኔ ገጽታዎች",
+	"accounts.theme.fromPlugins": "ከተሰኪዎች",
+	"accounts.theme.byPlugin": "ከ{name}",
 	"accounts.theme.mineEmpty": "የሚሰሯቸው ወይም የሚያስገቧቸው ገጽታዎች እዚህ ይታያሉ።",
 	"accounts.theme.inUse": "በጥቅም ላይ",
 	"accounts.theme.lightDark": "ብሩህ እና ጨለማ",

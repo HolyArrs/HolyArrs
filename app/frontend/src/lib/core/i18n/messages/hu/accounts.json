@@ -489,6 +489,8 @@
 	"accounts.theme.themesDesc": "Így néz ki neked a HolyArrs. A választásod minden eszközödre követ.",
 	"accounts.theme.builtIn": "Beépített",
 	"accounts.theme.mine": "Saját témák",
+	"accounts.theme.fromPlugins": "Pluginokból",
+	"accounts.theme.byPlugin": "Forrás: {name}",
 	"accounts.theme.mineEmpty": "Az általad készített vagy importált témák itt jelennek meg.",
 	"accounts.theme.inUse": "Használatban",
 	"accounts.theme.lightDark": "Világos és sötét",

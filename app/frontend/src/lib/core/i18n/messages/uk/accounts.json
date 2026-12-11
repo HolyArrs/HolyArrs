@@ -489,6 +489,8 @@
 	"accounts.theme.themesDesc": "Як HolyArrs виглядає для вас. Ваш вибір іде з вами на всі пристрої.",
 	"accounts.theme.builtIn": "Вбудовані",
 	"accounts.theme.mine": "Мої теми",
+	"accounts.theme.fromPlugins": "З плагінів",
+	"accounts.theme.byPlugin": "З {name}",
 	"accounts.theme.mineEmpty": "Тут з'являться теми, які ви створите або імпортуєте.",
 	"accounts.theme.inUse": "Використовується",
 	"accounts.theme.lightDark": "Світла і темна",

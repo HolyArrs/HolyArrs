@@ -15,6 +15,7 @@
 	"plugins.pageEnded": "यो पृष्ठ बन्द भयो। एड-अनहरूबाट फेरि खोल्नुहोस्।",
 	"plugins.title": "एड-अनहरू",
 	"plugins.tabPlugins": "प्लगइनहरू",
+	"plugins.themesSkipped": "यो प्लगइनका केही थिमहरू छोडिए:",
 	"plugins.stateNotInstalled": "इन्स्टल गरिएको छैन",
 	"plugins.stateRunning": "चलिरहेको",
 	"plugins.stateStopped": "रोकिएको",

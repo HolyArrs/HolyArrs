@@ -489,6 +489,8 @@
 	"accounts.theme.themesDesc": "HolyArrs сізге қалай көрінеді. Таңдауыңыз барлық құрылғыларыңызда сақталады.",
 	"accounts.theme.builtIn": "Кірістірілген",
 	"accounts.theme.mine": "Менің тақырыптарым",
+	"accounts.theme.fromPlugins": "Плагиндерден",
+	"accounts.theme.byPlugin": "{name} ұсынған",
 	"accounts.theme.mineEmpty": "Сіз жасаған не импорттаған тақырыптар осында көрінеді.",
 	"accounts.theme.inUse": "Қолданыста",
 	"accounts.theme.lightDark": "Ашық және қараңғы",

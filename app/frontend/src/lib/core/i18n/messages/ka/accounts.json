@@ -489,6 +489,8 @@
 	"accounts.theme.themesDesc": "როგორ გამოიყურება HolyArrs თქვენთვის. თქვენი არჩევანი ყველა მოწყობილობაზე გამოგყვებათ.",
 	"accounts.theme.builtIn": "ჩაშენებული",
 	"accounts.theme.mine": "ჩემი თემები",
+	"accounts.theme.fromPlugins": "პლაგინებიდან",
+	"accounts.theme.byPlugin": "{name}-დან",
 	"accounts.theme.mineEmpty": "თქვენ მიერ შექმნილი ან იმპორტირებული თემები აქ გამოჩნდება.",
 	"accounts.theme.inUse": "გამოიყენება",
 	"accounts.theme.lightDark": "ღია და მუქი",

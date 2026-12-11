@@ -489,6 +489,8 @@
 	"accounts.theme.themesDesc": "Sut mae HolyArrs yn edrych i chi. Mae eich dewis yn eich dilyn i bob dyfais.",
 	"accounts.theme.builtIn": "Wedi'u cynnwys",
 	"accounts.theme.mine": "Fy themâu",
+	"accounts.theme.fromPlugins": "O ategion",
+	"accounts.theme.byPlugin": "O {name}",
 	"accounts.theme.mineEmpty": "Mae themâu rydych chi'n eu creu neu'n eu mewnforio yn ymddangos yma.",
 	"accounts.theme.inUse": "Yn cael ei defnyddio",
 	"accounts.theme.lightDark": "Golau a thywyll",

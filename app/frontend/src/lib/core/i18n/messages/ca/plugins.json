@@ -14,6 +14,7 @@
 	"plugins.pageEnded": "Aquesta pàgina s’ha tancat. Torna-la a obrir des de Complements.",
 	"plugins.title": "Complements",
 	"plugins.tabPlugins": "Connectors",
+	"plugins.themesSkipped": "S'han omès alguns temes d'aquest connector:",
 	"plugins.stateNotInstalled": "No instal·lat",
 	"plugins.stateRunning": "En marxa",
 	"plugins.stateStopped": "Aturat",

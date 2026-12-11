@@ -489,6 +489,8 @@
 	"accounts.theme.themesDesc": "របៀបដែល HolyArrs បង្ហាញសម្រាប់អ្នក។ ជម្រើសរបស់អ្នកតាមអ្នកទៅគ្រប់ឧបករណ៍។",
 	"accounts.theme.builtIn": "មានស្រាប់",
 	"accounts.theme.mine": "រចនាប័ទ្មរបស់ខ្ញុំ",
+	"accounts.theme.fromPlugins": "ពីកម្មវិធីជំនួយ",
+	"accounts.theme.byPlugin": "ពី {name}",
 	"accounts.theme.mineEmpty": "រចនាប័ទ្មដែលអ្នកបង្កើត ឬនាំចូល នឹងបង្ហាញនៅទីនេះ។",
 	"accounts.theme.inUse": "កំពុងប្រើ",
 	"accounts.theme.lightDark": "ភ្លឺ និងងងឹត",

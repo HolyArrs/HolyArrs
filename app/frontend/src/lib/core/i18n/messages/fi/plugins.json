@@ -14,6 +14,7 @@
 	"plugins.pageEnded": "Sivu sulkeutui. Avaa se uudelleen Lisäosista.",
 	"plugins.title": "Lisäosat",
 	"plugins.tabPlugins": "Laajennukset",
+	"plugins.themesSkipped": "Osa tämän laajennuksen teemoista ohitettiin:",
 	"plugins.stateNotInstalled": "Ei asennettu",
 	"plugins.stateRunning": "Käynnissä",
 	"plugins.stateStopped": "Pysäytetty",

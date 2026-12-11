@@ -489,6 +489,8 @@
 	"accounts.theme.themesDesc": "HolyArrs உங்களுக்கு எப்படித் தெரிகிறது. உங்கள் தேர்வு எல்லா சாதனங்களிலும் உங்களைப் பின்தொடரும்.",
 	"accounts.theme.builtIn": "உள்ளமைந்தவை",
 	"accounts.theme.mine": "என் தீம்கள்",
+	"accounts.theme.fromPlugins": "செருகுநிரல்களிலிருந்து",
+	"accounts.theme.byPlugin": "{name} இலிருந்து",
 	"accounts.theme.mineEmpty": "நீங்கள் உருவாக்கும் அல்லது இறக்கும் தீம்கள் இங்கே தெரியும்.",
 	"accounts.theme.inUse": "பயன்பாட்டில்",
 	"accounts.theme.lightDark": "ஒளி மற்றும் இருண்ட",

@@ -15,6 +15,7 @@
 	"plugins.pageEnded": "Bu sahifa yopildi. Uni Qo'shimchalardan qayta oching.",
 	"plugins.title": "Qo'shimchalar",
 	"plugins.tabPlugins": "Plaginlar",
+	"plugins.themesSkipped": "Ushbu plaginning ba'zi mavzulari o'tkazib yuborildi:",
 	"plugins.stateNotInstalled": "O'rnatilmagan",
 	"plugins.stateRunning": "Ishlamoqda",
 	"plugins.stateStopped": "To'xtatilgan",

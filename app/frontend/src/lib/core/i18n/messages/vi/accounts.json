@@ -489,6 +489,8 @@
 	"accounts.theme.themesDesc": "Giao diện HolyArrs của bạn. Lựa chọn đi theo bạn trên mọi thiết bị.",
 	"accounts.theme.builtIn": "Có sẵn",
 	"accounts.theme.mine": "Chủ đề của tôi",
+	"accounts.theme.fromPlugins": "Từ plugin",
+	"accounts.theme.byPlugin": "Từ {name}",
 	"accounts.theme.mineEmpty": "Chủ đề bạn tạo hoặc nhập sẽ hiện ở đây.",
 	"accounts.theme.inUse": "Đang dùng",
 	"accounts.theme.lightDark": "Sáng và tối",

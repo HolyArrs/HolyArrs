@@ -489,6 +489,8 @@
 	"accounts.theme.themesDesc": "Как HolyArrs выглядит для вас. Ваш выбор следует за вами на все устройства.",
 	"accounts.theme.builtIn": "Встроенные",
 	"accounts.theme.mine": "Мои темы",
+	"accounts.theme.fromPlugins": "Из плагинов",
+	"accounts.theme.byPlugin": "Из {name}",
 	"accounts.theme.mineEmpty": "Здесь появятся темы, которые вы создадите или импортируете.",
 	"accounts.theme.inUse": "Используется",
 	"accounts.theme.lightDark": "Светлая и тёмная",

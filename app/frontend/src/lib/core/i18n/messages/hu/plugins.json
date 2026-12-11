@@ -14,6 +14,7 @@
 	"plugins.pageEnded": "Az oldal bezárult. Nyissa meg újra a Bővítményekből.",
 	"plugins.title": "Bővítmények",
 	"plugins.tabPlugins": "Pluginok",
+	"plugins.themesSkipped": "A plugin néhány témája kimaradt:",
 	"plugins.stateNotInstalled": "Nincs telepítve",
 	"plugins.stateRunning": "Fut",
 	"plugins.stateStopped": "Leállítva",

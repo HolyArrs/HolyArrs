@@ -489,6 +489,8 @@
 	"accounts.theme.themesDesc": "Cum arată HolyArrs pentru tine. Alegerea ta te urmează pe fiecare dispozitiv.",
 	"accounts.theme.builtIn": "Incluse",
 	"accounts.theme.mine": "Temele mele",
+	"accounts.theme.fromPlugins": "Din pluginuri",
+	"accounts.theme.byPlugin": "Din {name}",
 	"accounts.theme.mineEmpty": "Temele pe care le creezi sau le imporți apar aici.",
 	"accounts.theme.inUse": "În uz",
 	"accounts.theme.lightDark": "Luminos și întunecat",

@@ -15,6 +15,7 @@
 	"plugins.pageEnded": "Бұл бет жабылды. Оны Қондырмалардан қайта ашыңыз.",
 	"plugins.title": "Қондырмалар",
 	"plugins.tabPlugins": "Плагиндер",
+	"plugins.themesSkipped": "Бұл плагиннің кейбір тақырыптары өткізіп жіберілді:",
 	"plugins.stateNotInstalled": "Орнатылмаған",
 	"plugins.stateRunning": "Жұмыс істеп тұр",
 	"plugins.stateStopped": "Тоқтатылған",

@@ -14,6 +14,7 @@
 	"plugins.pageEnded": "Šī lapa ir aizvērta. Atveriet to vēlreiz no Papildinājumiem.",
 	"plugins.title": "Papildinājumi",
 	"plugins.tabPlugins": "Spraudņi",
+	"plugins.themesSkipped": "Dažas šī spraudņa tēmas tika izlaistas:",
 	"plugins.stateNotInstalled": "Nav instalēts",
 	"plugins.stateRunning": "Darbojas",
 	"plugins.stateStopped": "Apturēts",

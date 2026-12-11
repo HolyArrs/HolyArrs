@@ -489,6 +489,8 @@
 	"accounts.theme.themesDesc": "HolyArrs તમને કેવું દેખાય છે. તમારી પસંદ તમારા દરેક ઉપકરણ પર સાથે રહે છે.",
 	"accounts.theme.builtIn": "બિલ્ટ-ઇન",
 	"accounts.theme.mine": "મારી થીમ્સ",
+	"accounts.theme.fromPlugins": "પ્લગઇન્સમાંથી",
+	"accounts.theme.byPlugin": "{name} માંથી",
 	"accounts.theme.mineEmpty": "તમે બનાવેલી કે ઇમ્પોર્ટ કરેલી થીમ્સ અહીં દેખાશે.",
 	"accounts.theme.inUse": "ઉપયોગમાં",
 	"accounts.theme.lightDark": "લાઇટ અને ડાર્ક",

@@ -489,6 +489,8 @@
 	"accounts.theme.themesDesc": "Rupa HolyArrs untuk anda. Pilihan anda mengikut anda ke setiap peranti.",
 	"accounts.theme.builtIn": "Terbina",
 	"accounts.theme.mine": "Tema saya",
+	"accounts.theme.fromPlugins": "Daripada pemalam",
+	"accounts.theme.byPlugin": "Daripada {name}",
 	"accounts.theme.mineEmpty": "Tema yang anda buat atau import muncul di sini.",
 	"accounts.theme.inUse": "Digunakan",
 	"accounts.theme.lightDark": "Cerah dan gelap",

@@ -14,6 +14,7 @@
 	"plugins.pageEnded": "See leht suleti. Ava see uuesti jaotisest Lisad.",
 	"plugins.title": "Lisad",
 	"plugins.tabPlugins": "Pluginad",
+	"plugins.themesSkipped": "Mõned selle plugina teemad jäeti vahele:",
 	"plugins.stateNotInstalled": "Pole paigaldatud",
 	"plugins.stateRunning": "Töötab",
 	"plugins.stateStopped": "Peatatud",

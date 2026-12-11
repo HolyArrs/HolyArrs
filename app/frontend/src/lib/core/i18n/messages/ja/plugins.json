@@ -14,6 +14,7 @@
 	"plugins.pageEnded": "このページは閉じられました。アドオンからもう一度開いてください。",
 	"plugins.title": "アドオン",
 	"plugins.tabPlugins": "プラグイン",
+	"plugins.themesSkipped": "このプラグインの一部のテーマはスキップされました:",
 	"plugins.stateNotInstalled": "未インストール",
 	"plugins.stateRunning": "実行中",
 	"plugins.stateStopped": "停止中",

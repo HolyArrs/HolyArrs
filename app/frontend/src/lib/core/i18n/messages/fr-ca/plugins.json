@@ -15,6 +15,7 @@
 	"plugins.pageEnded": "Cette page s'est fermée. Rouvrez-la à partir de Compléments.",
 	"plugins.title": "Compléments",
 	"plugins.tabPlugins": "Plugiciels",
+	"plugins.themesSkipped": "Certains thèmes de ce plugiciel ont été ignorés :",
 	"plugins.stateNotInstalled": "Non installé",
 	"plugins.stateRunning": "En marche",
 	"plugins.stateStopped": "Arrêté",

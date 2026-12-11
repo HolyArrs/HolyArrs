@@ -489,6 +489,8 @@
 	"accounts.theme.themesDesc": "HolyArrs ستاسو لپاره څنګه ښکاري. ستاسو انتخاب هر وسیلې ته درسره ځي.",
 	"accounts.theme.builtIn": "جوړ شوي",
 	"accounts.theme.mine": "زما تیمونه",
+	"accounts.theme.fromPlugins": "له پلګ‌انونو څخه",
+	"accounts.theme.byPlugin": "له {name} څخه",
 	"accounts.theme.mineEmpty": "هغه تیمونه چې تاسو یې جوړوئ یا راوړئ دلته ښکاري.",
 	"accounts.theme.inUse": "په کارولو کې",
 	"accounts.theme.lightDark": "روښانه او تیاره",

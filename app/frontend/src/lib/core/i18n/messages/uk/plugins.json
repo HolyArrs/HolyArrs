@@ -14,6 +14,7 @@
 	"plugins.pageEnded": "Сторінку закрито. Відкрийте її знову в розділі «Доповнення».",
 	"plugins.title": "Доповнення",
 	"plugins.tabPlugins": "Плагіни",
+	"plugins.themesSkipped": "Деякі теми цього плагіна пропущено:",
 	"plugins.stateNotInstalled": "Не встановлено",
 	"plugins.stateRunning": "Працює",
 	"plugins.stateStopped": "Зупинено",

@@ -489,6 +489,8 @@
 	"accounts.theme.themesDesc": "HolyArrs మీకు ఎలా కనిపిస్తుందో. మీ ఎంపిక ప్రతి పరికరంలో మీ వెంటే ఉంటుంది.",
 	"accounts.theme.builtIn": "అంతర్నిర్మిత",
 	"accounts.theme.mine": "నా థీమ్‌లు",
+	"accounts.theme.fromPlugins": "ప్లగిన్‌ల నుండి",
+	"accounts.theme.byPlugin": "{name} నుండి",
 	"accounts.theme.mineEmpty": "మీరు తయారుచేసిన లేదా ఇంపోర్ట్ చేసిన థీమ్‌లు ఇక్కడ కనిపిస్తాయి.",
 	"accounts.theme.inUse": "వాడుకలో",
 	"accounts.theme.lightDark": "లైట్ మరియు డార్క్",

@@ -15,6 +15,7 @@
 	"plugins.pageEnded": "ეს გვერდი დაიხურა. გახსენით ისევ დანამატებიდან.",
 	"plugins.title": "დანამატები",
 	"plugins.tabPlugins": "პლაგინები",
+	"plugins.themesSkipped": "ამ პლაგინის ზოგიერთი თემა გამოტოვებულია:",
 	"plugins.stateNotInstalled": "არ არის დაყენებული",
 	"plugins.stateRunning": "მუშაობს",
 	"plugins.stateStopped": "გაჩერებულია",

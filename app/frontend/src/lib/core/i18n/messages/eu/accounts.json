@@ -489,6 +489,8 @@
 	"accounts.theme.themesDesc": "Nolakoa den HolyArrs zuretzat. Zure aukerak gailu guztietara jarraitzen dizu.",
 	"accounts.theme.builtIn": "Barnekoak",
 	"accounts.theme.mine": "Nire gaiak",
+	"accounts.theme.fromPlugins": "Pluginetatik",
+	"accounts.theme.byPlugin": "{name}-(e)tik",
 	"accounts.theme.mineEmpty": "Sortzen edo inportatzen dituzun gaiak hemen agertzen dira.",
 	"accounts.theme.inUse": "Erabiltzen",
 	"accounts.theme.lightDark": "Argia eta iluna",

@@ -489,6 +489,8 @@
 	"accounts.theme.themesDesc": "איך HolyArrs נראה אצלך. הבחירה שלך עוברת איתך לכל מכשיר.",
 	"accounts.theme.builtIn": "מובנות",
 	"accounts.theme.mine": "ערכות הנושא שלי",
+	"accounts.theme.fromPlugins": "מפלאגינים",
+	"accounts.theme.byPlugin": "מתוך {name}",
 	"accounts.theme.mineEmpty": "ערכות נושא שיצרת או ייבאת מופיעות כאן.",
 	"accounts.theme.inUse": "בשימוש",
 	"accounts.theme.lightDark": "בהיר וכהה",

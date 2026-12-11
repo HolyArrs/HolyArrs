@@ -489,6 +489,8 @@
 	"accounts.theme.themesDesc": "Si të duket HolyArrs për ty. Zgjedhja jote të ndjek në çdo pajisje.",
 	"accounts.theme.builtIn": "Të integruara",
 	"accounts.theme.mine": "Temat e mia",
+	"accounts.theme.fromPlugins": "Nga shtojcat",
+	"accounts.theme.byPlugin": "Nga {name}",
 	"accounts.theme.mineEmpty": "Temat që krijon ose importon shfaqen këtu.",
 	"accounts.theme.inUse": "Në përdorim",
 	"accounts.theme.lightDark": "E çelët dhe e errët",

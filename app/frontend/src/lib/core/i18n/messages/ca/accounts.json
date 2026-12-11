@@ -489,6 +489,8 @@
 	"accounts.theme.themesDesc": "Com es veu HolyArrs per a tu. La teva tria et segueix a tots els dispositius.",
 	"accounts.theme.builtIn": "Inclosos",
 	"accounts.theme.mine": "Els meus temes",
+	"accounts.theme.fromPlugins": "Dels connectors",
+	"accounts.theme.byPlugin": "De {name}",
 	"accounts.theme.mineEmpty": "Els temes que creïs o importis apareixen aquí.",
 	"accounts.theme.inUse": "En ús",
 	"accounts.theme.lightDark": "Clar i fosc",

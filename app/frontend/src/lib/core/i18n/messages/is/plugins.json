@@ -14,6 +14,7 @@
 	"plugins.pageEnded": "Síðunni var lokað. Opnaðu hana aftur úr Viðbótum.",
 	"plugins.title": "Viðbætur",
 	"plugins.tabPlugins": "Tengiforrit",
+	"plugins.themesSkipped": "Sumum þemum þessa tengiforrits var sleppt:",
 	"plugins.stateNotInstalled": "Ekki sett upp",
 	"plugins.stateRunning": "Í gangi",
 	"plugins.stateStopped": "Stöðvað",

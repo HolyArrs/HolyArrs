@@ -489,6 +489,8 @@
 	"accounts.theme.themesDesc": "Kung ano ang itsura ng HolyArrs para sa iyo. Sinusundan ka ng pinili mo sa bawat device.",
 	"accounts.theme.builtIn": "Kasama na",
 	"accounts.theme.mine": "Aking mga tema",
+	"accounts.theme.fromPlugins": "Mula sa mga plugin",
+	"accounts.theme.byPlugin": "Mula sa {name}",
 	"accounts.theme.mineEmpty": "Dito lalabas ang mga temang gagawin o ii-import mo.",
 	"accounts.theme.inUse": "Ginagamit",
 	"accounts.theme.lightDark": "Maliwanag at madilim",

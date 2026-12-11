@@ -15,6 +15,7 @@
 	"plugins.pageEnded": "Энэ хуудас хаагдсан. Нэмэлтүүд хэсгээс дахин нээнэ үү.",
 	"plugins.title": "Нэмэлтүүд",
 	"plugins.tabPlugins": "Плагинууд",
+	"plugins.themesSkipped": "Энэ плагины зарим загварыг алгассан:",
 	"plugins.stateNotInstalled": "Суулгаагүй",
 	"plugins.stateRunning": "Ажиллаж байна",
 	"plugins.stateStopped": "Зогссон",

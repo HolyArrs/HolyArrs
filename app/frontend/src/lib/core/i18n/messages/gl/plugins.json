@@ -15,6 +15,7 @@
 	"plugins.pageEnded": "Esta páxina pechouse. Ábrea de novo desde Extensións.",
 	"plugins.title": "Extensións",
 	"plugins.tabPlugins": "Complementos",
+	"plugins.themesSkipped": "Omitíronse algúns temas deste complemento:",
 	"plugins.stateNotInstalled": "Non instalado",
 	"plugins.stateRunning": "En execución",
 	"plugins.stateStopped": "Detido",

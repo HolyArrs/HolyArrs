@@ -14,6 +14,7 @@
 	"plugins.pageEnded": "Ова страница је затворена. Отворите је поново из Додатака.",
 	"plugins.title": "Додаци",
 	"plugins.tabPlugins": "Плагини",
+	"plugins.themesSkipped": "Неке теме овог плагина су прескочене:",
 	"plugins.stateNotInstalled": "Није инсталирано",
 	"plugins.stateRunning": "Ради",
 	"plugins.stateStopped": "Заустављено",

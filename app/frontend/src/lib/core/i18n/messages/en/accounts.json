@@ -489,6 +489,8 @@
 	"accounts.theme.themesDesc": "How HolyArrs looks for you. Your pick follows you to every device.",
 	"accounts.theme.builtIn": "Built in",
 	"accounts.theme.mine": "My themes",
+	"accounts.theme.fromPlugins": "From plugins",
+	"accounts.theme.byPlugin": "From {name}",
 	"accounts.theme.mineEmpty": "Themes you make or import show up here.",
 	"accounts.theme.inUse": "In use",
 	"accounts.theme.lightDark": "Light and dark",

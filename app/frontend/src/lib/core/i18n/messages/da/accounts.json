@@ -489,6 +489,8 @@
 	"accounts.theme.themesDesc": "Sådan ser HolyArrs ud for dig. Dit valg følger dig til alle enheder.",
 	"accounts.theme.builtIn": "Indbyggede",
 	"accounts.theme.mine": "Mine temaer",
+	"accounts.theme.fromPlugins": "Fra plugins",
+	"accounts.theme.byPlugin": "Fra {name}",
 	"accounts.theme.mineEmpty": "Temaer, du laver eller importerer, vises her.",
 	"accounts.theme.inUse": "I brug",
 	"accounts.theme.lightDark": "Lys og mørk",
