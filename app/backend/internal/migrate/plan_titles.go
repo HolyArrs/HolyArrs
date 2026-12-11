@@ -256,6 +256,7 @@ func titleDetail(tp *TitlePlan, monitored bool, gateNote string) string {
 // cannot keep, is not placed: the real run could not add it.
 func fourKPlanOf(main, tp *TitlePlan, from string) *FourKPlan {
 	fk := &FourKPlan{Library: tp.Library, Folder: tp.Folder, Preset: tp.Preset, KeepUpToDate: tp.KeepUpToDate,
+		SeasonsOff: tp.SeasonsOff, EpisodesOff: tp.EpisodesOff,
 		Qualities: tp.Qualities, Releases: tp.Releases, File: tp.File, Unresolved: tp.Unresolved, From: from, app: tp.app, oldRoot: tp.oldRoot}
 	switch {
 	case fk.Unresolved != "":

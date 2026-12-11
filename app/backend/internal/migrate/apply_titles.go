@@ -19,6 +19,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/shows"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/sources"
 )
 
 func (r *run) titleHere(t *TitlePlan) int64 {
@@ -324,6 +325,14 @@ func (r *run) title(it Item) (string, string) {
 		if err := SetKeepUpToDateTx(tx, id, t.KeepUpToDate && other == ""); err != nil {
 			return err
 		}
+		if t.Kind == "movie" && !t.KeepUpToDate {
+			if _, err := tx.Exec("UPDATE versions SET keep_up_to_date = 0 WHERE title_id = ? AND is_main = 1", id); err != nil {
+				return err
+			}
+			if _, err := tx.Exec("UPDATE items SET keep_up_to_date = 0 WHERE title_id = ?", id); err != nil {
+				return err
+			}
+		}
 		if t.Music != nil {
 			var err error
 			if musicSkipped, err = r.applyMusicPolicyTx(tx, id, t.Music); err != nil {
@@ -379,6 +388,9 @@ func (r *run) title(it Item) (string, string) {
 		}
 		for n, eps := range bySeason {
 			_ = shows.New(r.m.Library).SkipEpisodes(r.ctx, id, n, eps, r.by) // a season the show does not have is fine
+		}
+		if t.Kind == "show" && fk != nil {
+			_ = r.applyFourKShowKeep(id, fk)
 		}
 	}
 	d := "uses the folder " + filepath.ToSlash(dir) + " where it is"
@@ -672,8 +684,7 @@ const fourKOnlyKept = "; Keep up to date on for its 4K copy only"
 // the run that made the title takes it back. It returns what to add to the
 // line, and whether it kept the title up to date for its 4K copy alone.
 func (r *run) keepForFourK(id int64, t *TitlePlan, fk *FourKPlan, other string) (string, bool) {
-	// A show's episodes keep the 1080p app's choices.
-	if fk == nil || !fk.KeepUpToDate || other != "" || t.Kind != "movie" {
+	if fk == nil || !fk.KeepUpToDate || other != "" || (t.Kind != "movie" && t.Kind != "show") {
 		return "", false
 	}
 	// The 4K Version as saved: a look-only Library folder keeps it switched off.
@@ -681,9 +692,14 @@ func (r *run) keepForFourK(id int64, t *TitlePlan, fk *FourKPlan, other string) 
 		return "", false
 	}
 	alone := !t.KeepUpToDate
+	if t.Kind == "show" && !alone {
+		return "", false
+	}
 	err := r.m.Store.Write(r.ctx, func(tx *sql.Tx) error {
-		if _, err := tx.Exec("UPDATE items SET keep_up_to_date = 1 WHERE title_id = ?", id); err != nil || !alone {
-			return err
+		if t.Kind == "movie" {
+			if _, err := tx.Exec("UPDATE items SET keep_up_to_date = 1 WHERE title_id = ?", id); err != nil || !alone {
+				return err
+			}
 		}
 		if err := SetKeepUpToDateTx(tx, id, true); err != nil {
 			return err
@@ -695,4 +711,71 @@ func (r *run) keepForFourK(id int64, t *TitlePlan, fk *FourKPlan, other string) 
 		return "; its 4K copy is not kept up to date: " + err.Error(), false
 	}
 	return "", alone
+}
+
+// applyFourKShowKeep sets per-Slot Keep up to date overrides on a merged show's
+// 4K Version whenever the 4K app's season/episode choices differ from the main
+// copy's. When the 4K Version itself is off (or in a look-only folder), its
+// Version flag already keeps all inherited Slots off.
+func (r *run) applyFourKShowKeep(titleID int64, fk *FourKPlan) error {
+	if fk == nil || !fk.KeepUpToDate {
+		return nil
+	}
+	vID := r.id("SELECT id FROM versions WHERE title_id = ? AND four_k = 1 AND is_main = 0 AND keep_up_to_date = 1 LIMIT 1", titleID)
+	if vID == 0 {
+		return nil
+	}
+	offSeason := make(map[int]bool, len(fk.SeasonsOff))
+	for _, s := range fk.SeasonsOff {
+		offSeason[s] = true
+	}
+	offEp := make(map[sources.EpisodeNumber]bool, len(fk.EpisodesOff))
+	for _, ep := range fk.EpisodesOff {
+		offEp[ep] = true
+	}
+	return r.m.Store.Write(r.ctx, func(tx *sql.Tx) error {
+		rows, err := tx.Query(`SELECT s.id, COALESCE(json_extract(i.numbers, '$.season'), 0), COALESCE(json_extract(i.numbers, '$.episode'), 0),
+			(i.keep_up_to_date = 1 AND (p.id IS NULL OR p.keep_up_to_date = 1))
+			FROM slots s
+			JOIN items i ON i.id = s.item_id
+			LEFT JOIN parts p ON p.id = i.part_id
+			WHERE s.version_id = ?`, vID)
+		if err != nil {
+			return err
+		}
+		type slotUpdate struct {
+			id   int64
+			keep any
+		}
+		var updates []slotUpdate
+		for rows.Next() {
+			var sid int64
+			var season, ep int
+			var mainKept bool
+			if err := rows.Scan(&sid, &season, &ep, &mainKept); err != nil {
+				_ = rows.Close()
+				return err
+			}
+			want4K := !offSeason[season] && !offEp[sources.EpisodeNumber{Season: season, Episode: ep}]
+			if want4K != mainKept {
+				if want4K {
+					updates = append(updates, slotUpdate{id: sid, keep: 1})
+				} else {
+					updates = append(updates, slotUpdate{id: sid, keep: 0})
+				}
+			}
+		}
+		if err := rows.Close(); err != nil {
+			return err
+		}
+		if err := rows.Err(); err != nil {
+			return err
+		}
+		for _, u := range updates {
+			if _, err := tx.Exec("UPDATE slots SET keep_up_to_date = ? WHERE id = ?", u.keep, u.id); err != nil {
+				return err
+			}
+		}
+		return nil
+	})
 }

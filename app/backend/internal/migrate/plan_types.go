@@ -336,6 +336,10 @@ type FourKPlan struct {
 	Folder       string `json:"folder"`
 	Preset       string `json:"pick_rules,omitempty"`
 	KeepUpToDate bool   `json:"keep_up_to_date"`
+	// SeasonsOff and EpisodesOff carry the 4K show app's unmonitored seasons
+	// and episodes so the 4K Version's Slots can differ from the main copy's.
+	SeasonsOff  []int                   `json:"seasons_off,omitempty"`
+	EpisodesOff []sources.EpisodeNumber `json:"episodes_off,omitempty"`
 	// Qualities is the quality the 4K app recorded for each file, by the
 	// file's base name.
 	Qualities map[string]string `json:"qualities,omitempty"`
