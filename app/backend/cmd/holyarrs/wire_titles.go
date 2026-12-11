@@ -116,6 +116,9 @@ func (a *handlers) listTitles(w http.ResponseWriter, r *http.Request) {
 	if err == nil {
 		ctx, err = a.tv().WithTitleBatch(ctx, selection)
 	}
+	if err == nil {
+		ctx, err = discover.WithShowBatch(ctx, a.s.Store.Read(), ts)
+	}
 	if err == nil && wantGrid {
 		err = discover.WithShowResolutions(ctx, a.s.Store.Read(), selection)
 	}

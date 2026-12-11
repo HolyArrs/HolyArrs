@@ -71,52 +71,14 @@ func NameEpisodeGroup(ctx context.Context, src metadata.EpisodeGroupSource, t me
 	}
 }
 
-// InfoOf builds a show's Info from its seasons and episodes.
+// InfoOf builds a show's Info from its seasons and episodes. It shares
+// InfosOf's code so the title page and the Library list always agree.
 func InfoOf(ctx context.Context, db database.Lister, t mediafiles.Title) (*Info, error) {
-	ss, err := Seasons(ctx, db, t.ID, time.Now())
+	infos, err := InfosOf(ctx, db, []mediafiles.Title{t})
 	if err != nil {
 		return nil, err
 	}
-	si := &Info{DetailsSource: t.MetadataSource, EpisodeOrder: strOrEmpty(t.EpisodeOrder), SeasonChoice: strOrEmpty(t.SeasonChoice), NewSeasons: t.NewPartsPolicy, PackWindow: t.PackWindow,
-		Status: t.Status, Network: strOrEmpty(t.Network), AirTime: strOrEmpty(t.AirTime), TimeZone: strOrEmpty(t.TimeZone), Seasons: ss}
-	si.SeasonFolders = t.SeasonFolders
-	if ns, err := mediafiles.ReadNaming(ctx, db); err == nil {
-		si.NamingSeasonFolders = ns.SeasonFolders
-		ns.SeasonFolders = true
-		facts := mediafiles.NameFacts{Title: t.Name, TMDB: t.SourceIDs["tmdb"], TVDB: t.SourceIDs["tvdb"], IMDB: t.SourceIDs["imdb"]}
-		if t.Year != nil {
-			facts.Year = *t.Year
-		}
-		si.SeasonFolderName = mediafiles.SeasonFolder(ns, facts, 1)
-	}
-	if g := strOrEmpty(t.EpisodeGroupID); g != "" {
-		si.EpisodeGroup = &EpisodeGroupRef{ID: g}
-	}
-	for _, s := range ss {
-		if s.Number > 0 {
-			si.SeasonCount++
-		}
-		// Specials count toward "X of Y episodes" only when kept up to date.
-		if s.Number > 0 || s.KeepUpToDate {
-			si.Episodes += s.Episodes
-			si.NotOutYet += s.NotOutYet
-			si.InLibrary += s.InLibrary
-		}
-		si.Missing += s.Missing
-		si.BetterWanted += s.BetterWanted
-		si.Downloading += s.Downloading
-		si.Failed += s.Failed
-		for _, issue := range s.Issues {
-			si.Issues = addStatusIssue(si.Issues, issue.State, issue.Reason)
-		}
-		if s.NextAirDate != nil && (si.NextAirDate == nil || s.NextAirDate.Before(*si.NextAirDate)) {
-			si.NextAirDate = s.NextAirDate
-		}
-	}
-	if si.LastAirDate, err = LastAired(ctx, db, t.ID, time.Now()); err != nil {
-		return nil, err
-	}
-	return si, nil
+	return infos[t.ID], nil
 }
 
 func strOrEmpty(p *string) string {

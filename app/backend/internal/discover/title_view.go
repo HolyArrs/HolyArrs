@@ -250,8 +250,13 @@ func (h *ViewHandlers) View(ctx context.Context, t mediafiles.Title) (TitleView,
 		return h.Asks.TitleAsks(ctx, t.ID)
 	}
 	if t.Kind == "show" {
-		if v.Show, err = shows.InfoOf(ctx, h.Store.Read(), t); err != nil {
-			return v, err
+		if sb := showBatchOf(ctx); sb != nil {
+			v.Show = sb[t.ID]
+		}
+		if v.Show == nil {
+			if v.Show, err = shows.InfoOf(ctx, h.Store.Read(), t); err != nil {
+				return v, err
+			}
 		}
 		shows.NameEpisodeGroup(ctx, h.Groups, t, v.Show)
 		v.Asks, err = titleAsks()
