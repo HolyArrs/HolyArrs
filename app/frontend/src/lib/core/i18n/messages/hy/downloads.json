@@ -1021,7 +1021,7 @@
 	"downloads.pr.proper.prefer_only.label": "Նախընտրել ուղղված օրինակները, բայց չփոխարինել",
 	"downloads.pr.proper.same_group_only.desc": "Միայն ընթացիկ ֆայլը պատրաստած խմբի ուղղված օրինակն է այն փոխարինում։",
 	"downloads.pr.proper.same_group_only.label": "Միայն նույն խմբի ուղղումը",
-	"downloads.pr.proper.take_any.desc": "Նույն քայլի ուղղված վերաթողարկումը փոխարինում է ֆայլը, նույնիսկ եթե այն արդեն բավական լավն է։",
+	"downloads.pr.proper.take_any.desc": "Նույն քայլի ուղղված վերաթողարկումը փոխարինում է ֆայլը, նույնիսկ եթե այն արդեն բավական լավն է։ Այլ խմբի օրինակը պետք է նաև առնվազն նույնքան միավոր ունենա։",
 	"downloads.pr.proper.take_any.label": "Փոխարինել ցանկացած ուղղված օրինակով",
 	"downloads.pr.removedTrait": "Ձեր հեռացված հատկանիշը",
 	"downloads.pr.steps.1080p_bluray": "1080p Blu-ray",

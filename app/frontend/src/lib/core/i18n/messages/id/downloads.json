@@ -972,7 +972,7 @@
 	"downloads.pr.proper.prefer_only.label": "Utamakan salinan perbaikan, jangan pernah mengganti karenanya",
 	"downloads.pr.proper.same_group_only.desc": "Hanya salinan perbaikan dari grup yang membuat file saat ini yang menggantikannya.",
 	"downloads.pr.proper.same_group_only.label": "Hanya perbaikan dari grup yang sama",
-	"downloads.pr.proper.take_any.desc": "Rilis ulang perbaikan pada langkah yang sama menggantikan file, bahkan setelah cukup baik.",
+	"downloads.pr.proper.take_any.desc": "Rilis ulang perbaikan pada langkah yang sama menggantikan file, bahkan setelah cukup baik. Salinan dari grup lain juga harus meraih poin minimal sama.",
 	"downloads.pr.proper.take_any.label": "Ganti dengan salinan perbaikan apa pun",
 	"downloads.pr.removedTrait": "Ciri milikmu yang sudah dihapus",
 	"downloads.pr.steps.1080p_bluray": "Blu-ray 1080p",

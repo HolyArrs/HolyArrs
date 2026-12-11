@@ -1005,7 +1005,7 @@
 	"downloads.pr.proper.prefer_only.label": "Предпочитать исправленные копии, но не заменять ради них",
 	"downloads.pr.proper.same_group_only.desc": "Текущий файл заменяет только исправленная копия от той же группы, что его выпустила.",
 	"downloads.pr.proper.same_group_only.label": "Только исправление от той же группы",
-	"downloads.pr.proper.take_any.desc": "Исправленный перевыпуск той же ступени заменяет файл, даже если он уже достаточно хорош.",
+	"downloads.pr.proper.take_any.desc": "Исправленный перевыпуск той же ступени заменяет файл, даже если он уже достаточно хорош. Копия от другой группы должна к тому же набирать не меньше баллов.",
 	"downloads.pr.proper.take_any.label": "Заменять любой исправленной копией",
 	"downloads.pr.removedTrait": "Ваш удалённый признак",
 	"downloads.pr.steps.1080p_bluray": "1080p Blu-ray",

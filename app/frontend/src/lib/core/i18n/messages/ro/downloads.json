@@ -972,7 +972,7 @@
 	"downloads.pr.proper.prefer_only.label": "Preferă copiile corectate, nu înlocui niciodată pentru una",
 	"downloads.pr.proper.same_group_only.desc": "Doar o copie corectată de la grupul care a făcut fișierul curent îl înlocuiește.",
 	"downloads.pr.proper.same_group_only.label": "Doar o corecție de la același grup",
-	"downloads.pr.proper.take_any.desc": "O relansare corectată de pe același pas înlocuiește fișierul, chiar și când e deja suficient de bun.",
+	"downloads.pr.proper.take_any.desc": "O relansare corectată de pe același pas înlocuiește fișierul, chiar și când e deja suficient de bun. O copie de la alt grup trebuie să aibă și cel puțin la fel de multe puncte.",
 	"downloads.pr.proper.take_any.label": "Înlocuiește cu orice copie corectată",
 	"downloads.pr.removedTrait": "O trăsătură de-a ta care a fost eliminată",
 	"downloads.pr.steps.1080p_bluray": "1080p Blu-ray",

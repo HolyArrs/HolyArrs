@@ -1021,7 +1021,7 @@
 	"downloads.pr.proper.prefer_only.label": "തിരുത്തിയ പകർപ്പുകൾക്ക് മുൻഗണന, മാറ്റിവയ്ക്കില്ല",
 	"downloads.pr.proper.same_group_only.desc": "നിലവിലെ ഫയൽ ഉണ്ടാക്കിയ ഗ്രൂപ്പിന്റെ തിരുത്തിയ പകർപ്പ് മാത്രമേ അതിന് പകരം വരൂ.",
 	"downloads.pr.proper.same_group_only.label": "അതേ ഗ്രൂപ്പിന്റെ തിരുത്തൽ മാത്രം",
-	"downloads.pr.proper.take_any.desc": "അതേ ഘട്ടത്തിലെ തിരുത്തിയ പുനഃറിലീസ് ഫയലിന് പകരം വരും, മതിയായതായാലും.",
+	"downloads.pr.proper.take_any.desc": "അതേ ഘട്ടത്തിലെ തിരുത്തിയ പുനഃറിലീസ് ഫയലിന് പകരം വരും, മതിയായതായാലും. മറ്റൊരു ഗ്രൂപ്പിന്റെ പകർപ്പിന് കുറഞ്ഞത് അത്രതന്നെ പോയിന്റും വേണം.",
 	"downloads.pr.proper.take_any.label": "ഏത് തിരുത്തിയ പകർപ്പും പകരം വയ്ക്കുക",
 	"downloads.pr.removedTrait": "നീക്കം ചെയ്ത നിങ്ങളുടെ ഒരു സവിശേഷത",
 	"downloads.pr.steps.1080p_bluray": "1080p Blu-ray",

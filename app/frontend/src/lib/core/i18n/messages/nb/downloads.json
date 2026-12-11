@@ -972,7 +972,7 @@
 	"downloads.pr.proper.prefer_only.label": "Foretrekk rettede kopier, erstatt aldri for en",
 	"downloads.pr.proper.same_group_only.desc": "Bare en rettet kopi fra gruppen som laget den nåværende filen, erstatter den.",
 	"downloads.pr.proper.same_group_only.label": "Bare en rettelse fra samme gruppe",
-	"downloads.pr.proper.take_any.desc": "En rettet nyutgivelse på samme trinn erstatter filen, selv når den er bra nok.",
+	"downloads.pr.proper.take_any.desc": "En rettet nyutgivelse på samme trinn erstatter filen, selv når den er bra nok. En kopi fra en annen gruppe må også ha minst like mange poeng.",
 	"downloads.pr.proper.take_any.label": "Erstatt med en hvilken som helst rettet kopi",
 	"downloads.pr.removedTrait": "En egenskap du har fjernet",
 	"downloads.pr.steps.1080p_bluray": "1080p Blu-ray",

@@ -1021,7 +1021,7 @@
 	"downloads.pr.proper.prefer_only.label": "Prefer fixed copies, never replace for one",
 	"downloads.pr.proper.same_group_only.desc": "Only a fixed copy from the group that made the current file replaces it.",
 	"downloads.pr.proper.same_group_only.label": "Only a fix from the same group",
-	"downloads.pr.proper.take_any.desc": "A fixed re-release of the same step replaces the file, even once it is good enough.",
+	"downloads.pr.proper.take_any.desc": "A fixed re-release of the same step replaces the file, even once it is good enough. One from another group must also score at least as many points.",
 	"downloads.pr.proper.take_any.label": "Replace with any fixed copy",
 	"downloads.pr.removedTrait": "A trait of yours that was removed",
 	"downloads.pr.steps.1080p_bluray": "1080p Blu-ray",

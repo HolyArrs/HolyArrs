@@ -972,7 +972,7 @@
 	"downloads.pr.proper.prefer_only.label": "Teikti pirmenybę pataisytoms kopijoms, bet niekada dėl jų nekeisti",
 	"downloads.pr.proper.same_group_only.desc": "Dabartinį failą pakeičia tik pataisyta kopija iš jį sukūrusios grupės.",
 	"downloads.pr.proper.same_group_only.label": "Tik pataisymas iš tos pačios grupės",
-	"downloads.pr.proper.take_any.desc": "Pataisytas to paties žingsnio pakartotinis leidimas pakeičia failą, net kai jis jau pakankamai geras.",
+	"downloads.pr.proper.take_any.desc": "Pataisytas to paties žingsnio pakartotinis leidimas pakeičia failą, net kai jis jau pakankamai geras. Kitos grupės kopija taip pat turi surinkti bent tiek pat taškų.",
 	"downloads.pr.proper.take_any.label": "Pakeisti bet kuria pataisyta kopija",
 	"downloads.pr.removedTrait": "Jūsų pašalinta ypatybė",
 	"downloads.pr.steps.1080p_bluray": "1080p Blu-ray",

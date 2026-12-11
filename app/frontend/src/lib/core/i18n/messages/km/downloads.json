@@ -1021,7 +1021,7 @@
 	"downloads.pr.proper.prefer_only.label": "ចូលចិត្តច្បាប់ចម្លងដែលបានជួសជុល មិនជំនួសដោយសារវាទេ",
 	"downloads.pr.proper.same_group_only.desc": "មានតែច្បាប់ចម្លងដែលបានជួសជុលពីក្រុមដែលបង្កើតឯកសារបច្ចុប្បន្នទេ ទើបជំនួសវា។",
 	"downloads.pr.proper.same_group_only.label": "តែការជួសជុលពីក្រុមដូចគ្នា",
-	"downloads.pr.proper.take_any.desc": "ការចេញម្ដងទៀតដែលបានជួសជុលក្នុងកម្រិតដូចគ្នា ជំនួសឯកសារ ទោះបីវាល្អគ្រប់គ្រាន់ហើយក៏ដោយ។",
+	"downloads.pr.proper.take_any.desc": "ការចេញម្ដងទៀតដែលបានជួសជុលក្នុងកម្រិតដូចគ្នា ជំនួសឯកសារ ទោះបីវាល្អគ្រប់គ្រាន់ហើយក៏ដោយ។ ច្បាប់ចម្លងពីក្រុមផ្សេង ក៏ត្រូវមានពិន្ទុយ៉ាងហោចណាស់ស្មើគ្នាដែរ។",
 	"downloads.pr.proper.take_any.label": "ជំនួសដោយច្បាប់ចម្លងដែលបានជួសជុលណាមួយ",
 	"downloads.pr.removedTrait": "លក្ខណៈរបស់អ្នកដែលបានដកចេញ",
 	"downloads.pr.steps.1080p_bluray": "1080p Blu-ray",

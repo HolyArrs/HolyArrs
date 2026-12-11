@@ -972,7 +972,7 @@
 	"downloads.pr.proper.prefer_only.label": "Dot priekšroku labotām kopijām, nekad neaizstāt to dēļ",
 	"downloads.pr.proper.same_group_only.desc": "Pašreizējo failu aizstāj tikai labota kopija no tās pašas grupas, kas to izveidoja.",
 	"downloads.pr.proper.same_group_only.label": "Tikai labojums no tās pašas grupas",
-	"downloads.pr.proper.take_any.desc": "Labots tās pašas pakāpes atkārtots izlaidums aizstāj failu pat tad, kad tas jau ir pietiekami labs.",
+	"downloads.pr.proper.take_any.desc": "Labots tās pašas pakāpes atkārtots izlaidums aizstāj failu pat tad, kad tas jau ir pietiekami labs. Citas grupas kopijai jāiegūst arī vismaz tikpat daudz punktu.",
 	"downloads.pr.proper.take_any.label": "Aizstāt ar jebkuru labotu kopiju",
 	"downloads.pr.removedTrait": "Tava pazīme, kas tika noņemta",
 	"downloads.pr.steps.1080p_bluray": "1080p Blu-ray",

@@ -972,7 +972,7 @@
 	"downloads.pr.proper.prefer_only.label": "Ưu tiên bản sao đã sửa, không bao giờ thay thế vì nó",
 	"downloads.pr.proper.same_group_only.desc": "Chỉ bản sao đã sửa từ nhóm đã tạo tệp hiện tại mới thay thế nó.",
 	"downloads.pr.proper.same_group_only.label": "Chỉ bản sửa từ cùng nhóm",
-	"downloads.pr.proper.take_any.desc": "Một bản phát hành lại đã sửa cùng bậc sẽ thay thế tệp, kể cả khi nó đã đủ tốt.",
+	"downloads.pr.proper.take_any.desc": "Một bản phát hành lại đã sửa cùng bậc sẽ thay thế tệp, kể cả khi nó đã đủ tốt. Bản của nhóm khác còn phải đạt ít nhất cùng số điểm.",
 	"downloads.pr.proper.take_any.label": "Thay bằng mọi bản sao đã sửa",
 	"downloads.pr.removedTrait": "Một đặc điểm của bạn đã bị xóa",
 	"downloads.pr.steps.1080p_bluray": "1080p Blu-ray",

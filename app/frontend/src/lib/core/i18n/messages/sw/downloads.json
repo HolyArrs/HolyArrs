@@ -1021,7 +1021,7 @@
 	"downloads.pr.proper.prefer_only.label": "Pendelea nakala zilizorekebishwa, usibadilishe kwa ajili yake",
 	"downloads.pr.proper.same_group_only.desc": "Nakala iliyorekebishwa kutoka kikundi kilichotengeneza faili ya sasa pekee ndiyo inayoibadilisha.",
 	"downloads.pr.proper.same_group_only.label": "Marekebisho kutoka kikundi kilekile pekee",
-	"downloads.pr.proper.take_any.desc": "Toleo jipya lililorekebishwa la hatua ileile hubadilisha faili, hata ikishatosha.",
+	"downloads.pr.proper.take_any.desc": "Toleo jipya lililorekebishwa la hatua ileile hubadilisha faili, hata ikishatosha. Nakala kutoka kikundi kingine lazima pia ipate angalau alama sawa.",
 	"downloads.pr.proper.take_any.label": "Badilisha kwa nakala yoyote iliyorekebishwa",
 	"downloads.pr.removedTrait": "Sifa yako iliyoondolewa",
 	"downloads.pr.steps.1080p_bluray": "1080p Blu-ray",

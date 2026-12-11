@@ -1005,7 +1005,7 @@
 	"downloads.pr.proper.prefer_only.label": "فضّل النسخ المصحّحة، ولا تستبدل بها أبدًا",
 	"downloads.pr.proper.same_group_only.desc": "النسخة المصحّحة من المجموعة التي أنتجت الملف الحالي فقط تحل محله.",
 	"downloads.pr.proper.same_group_only.label": "تصحيح من المجموعة نفسها فقط",
-	"downloads.pr.proper.take_any.desc": "إعادة إصدار مصحّحة من الدرجة نفسها تحل محل الملف، حتى بعد بلوغ جودة كافية.",
+	"downloads.pr.proper.take_any.desc": "إعادة إصدار مصحّحة من الدرجة نفسها تحل محل الملف، حتى بعد بلوغ جودة كافية. ويجب أيضًا أن تحصل النسخة من مجموعة أخرى على النقاط نفسها على الأقل.",
 	"downloads.pr.proper.take_any.label": "استبدل بأي نسخة مصحّحة",
 	"downloads.pr.removedTrait": "سمة خاصة بك أُزيلت",
 	"downloads.pr.steps.1080p_bluray": "1080p Blu-ray",

@@ -972,7 +972,7 @@
 	"downloads.pr.proper.prefer_only.label": "சரிசெய்யப்பட்ட பிரதிகளை விரும்பு, அதற்காக மாற்றாதே",
 	"downloads.pr.proper.same_group_only.desc": "தற்போதைய கோப்பை உருவாக்கிய குழுவின் சரிசெய்யப்பட்ட பிரதி மட்டுமே அதை மாற்றும்.",
 	"downloads.pr.proper.same_group_only.label": "அதே குழுவின் சரிசெய்தல் மட்டும்",
-	"downloads.pr.proper.take_any.desc": "அதே படியின் சரிசெய்யப்பட்ட மறுவெளியீடு, கோப்பு போதுமான தரத்தில் இருந்தாலும் அதை மாற்றும்.",
+	"downloads.pr.proper.take_any.desc": "அதே படியின் சரிசெய்யப்பட்ட மறுவெளியீடு, கோப்பு போதுமான தரத்தில் இருந்தாலும் அதை மாற்றும். வேறு குழுவின் பிரதி குறைந்தது அதே அளவு புள்ளிகளையும் பெற வேண்டும்.",
 	"downloads.pr.proper.take_any.label": "எந்தச் சரிசெய்யப்பட்ட பிரதியாலும் மாற்று",
 	"downloads.pr.removedTrait": "நீக்கப்பட்ட உங்கள் பண்பு",
 	"downloads.pr.steps.1080p_bluray": "1080p Blu-ray",
