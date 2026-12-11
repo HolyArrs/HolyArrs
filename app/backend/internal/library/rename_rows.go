@@ -3,6 +3,8 @@ package library
 import (
 	"context"
 	"os"
+	"sort"
+	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
@@ -17,7 +19,7 @@ type planRows struct {
 	slotItems map[int64]mediafiles.Item
 	rootOK    map[string]bool
 	inside    map[string]bool
-	dirEnts   map[string][]os.DirEntry
+	dirs      map[string]*dirIndex
 }
 
 func (r *planRows) statRootOK(root string) bool {
@@ -46,20 +48,74 @@ func (r *planRows) insideReal(root, dir string) bool {
 	return ok
 }
 
-func (r *planRows) readDir(dir string) ([]os.DirEntry, bool) {
-	if r.dirEnts == nil {
-		r.dirEnts = map[string][]os.DirEntry{}
+// readDir lists the entries of dir that may belong to the video named
+// base: those whose name starts with base and a dot, in any case. Each
+// folder is read and indexed once per plan, so a folder of many videos is
+// not scanned again for each of them. Names outside ASCII get every entry,
+// as case folding there is not a plain lower-casing.
+func (r *planRows) readDir(dir, base string) ([]os.DirEntry, bool) {
+	if r.dirs == nil {
+		r.dirs = map[string]*dirIndex{}
 	}
-	if ents, seen := r.dirEnts[dir]; seen {
-		return ents, ents != nil
+	d, seen := r.dirs[dir]
+	if !seen {
+		ents, err := os.ReadDir(dir)
+		if err == nil {
+			d = newDirIndex(ents)
+		}
+		r.dirs[dir] = d
 	}
-	ents, err := os.ReadDir(dir)
-	if err != nil {
-		r.dirEnts[dir] = nil
+	if d == nil {
 		return nil, false
 	}
-	r.dirEnts[dir] = ents
-	return ents, true
+	return d.startingWith(base + "."), true
+}
+
+// dirIndex is a folder's entries with their lower-case names in order.
+type dirIndex struct {
+	ents  []os.DirEntry // name order, as read
+	order []int         // ents indexes by lower-case name
+	lower []string      // lower-case names, by ents index
+	ascii bool
+}
+
+func newDirIndex(ents []os.DirEntry) *dirIndex {
+	d := &dirIndex{ents: ents, order: make([]int, len(ents)), lower: make([]string, len(ents)), ascii: true}
+	for i, e := range ents {
+		d.order[i], d.lower[i] = i, strings.ToLower(e.Name())
+		d.ascii = d.ascii && isASCII(e.Name())
+	}
+	sort.Slice(d.order, func(a, b int) bool { return d.lower[d.order[a]] < d.lower[d.order[b]] })
+	return d
+}
+
+// startingWith is the entries whose name starts with prefix in any case,
+// in name order.
+func (d *dirIndex) startingWith(prefix string) []os.DirEntry {
+	if !d.ascii || !isASCII(prefix) {
+		return d.ents
+	}
+	p := strings.ToLower(prefix)
+	i := sort.Search(len(d.order), func(i int) bool { return d.lower[d.order[i]] >= p })
+	var hit []int
+	for ; i < len(d.order) && strings.HasPrefix(d.lower[d.order[i]], p); i++ {
+		hit = append(hit, d.order[i])
+	}
+	sort.Ints(hit)
+	out := make([]os.DirEntry, len(hit))
+	for j, k := range hit {
+		out[j] = d.ents[k]
+	}
+	return out
+}
+
+func isASCII(s string) bool {
+	for i := 0; i < len(s); i++ {
+		if s[i] >= 0x80 {
+			return false
+		}
+	}
+	return true
 }
 
 // mainFiles reads the main Files of the Titles in one go, by Title, in id
@@ -71,7 +127,6 @@ func mainFiles(ctx context.Context, db Reader, titles []mediafiles.Title) (map[i
 		folders:  map[int64]mediafiles.LibraryFolder{},
 		rootOK:   map[string]bool{},
 		inside:   map[string]bool{},
-		dirEnts:  map[string][]os.DirEntry{},
 	}
 	ids := make([]int64, len(titles))
 	kindByID := make(map[int64]string, len(titles))

@@ -88,12 +88,15 @@ func besideSubtitles(root, rel string) [][]string {
 	return besideSubtitlesWith(root, rel, nil)
 }
 
-func besideSubtitlesWith(root, rel string, readDir func(string) ([]os.DirEntry, bool)) [][]string {
+// readDir, when set, lists the entries of dir that may belong to the video
+// named base (a rename plan reads each folder once).
+func besideSubtitlesWith(root, rel string, readDir func(dir, base string) ([]os.DirEntry, bool)) [][]string {
 	dir := filepath.Join(root, filepath.FromSlash(path.Dir(rel)))
+	base := strings.TrimSuffix(path.Base(rel), path.Ext(rel))
 	var ents []os.DirEntry
 	if readDir != nil {
 		var ok bool
-		if ents, ok = readDir(dir); !ok {
+		if ents, ok = readDir(dir, base); !ok {
 			return nil
 		}
 	} else {
@@ -102,7 +105,6 @@ func besideSubtitlesWith(root, rel string, readDir func(string) ([]os.DirEntry, 
 			return nil
 		}
 	}
-	base := strings.TrimSuffix(path.Base(rel), path.Ext(rel))
 	idx := map[string]string{} // lower-case stem of each .idx: its name
 	var longer []string        // lower-case stems of other videos named base.something (a flat folder)
 	for _, e := range ents {
@@ -162,7 +164,7 @@ func textSub(p string) bool {
 // planSubtitles works out where each subtitle beside a renamed video goes:
 // the video's new name, then the same language and tags. The files of a
 // pair are skipped together when either cannot move.
-func planSubtitles(root, from, to string, taken map[string]bool, readDir func(string) ([]os.DirEntry, bool)) []SubtitleMove {
+func planSubtitles(root, from, to string, taken map[string]bool, readDir func(dir, base string) ([]os.DirEntry, bool)) []SubtitleMove {
 	oldBase := strings.TrimSuffix(path.Base(from), path.Ext(from))
 	newBase := strings.TrimSuffix(path.Base(to), path.Ext(to))
 	var out []SubtitleMove
