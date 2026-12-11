@@ -1,0 +1,43 @@
+{
+	"format": 1,
+	"id": "paper",
+	"name": "Paper",
+	"author": "HolyArrs",
+	"version": "1",
+	"light": {
+		"bg": "#f7f2e8",
+		"surface-1": "#fcf9f2",
+		"surface-2": "#efe8da",
+		"surface-3": "#e6ddcb",
+		"line": "rgb(60 40 20 / 10%)",
+		"line-strong": "rgb(60 40 20 / 20%)",
+		"text": "#2b241c",
+		"text-muted": "#6b5f50",
+		"text-faint": "#8c806f",
+		"accent": "#b5522e",
+		"accent-text": "#9c4424",
+		"ok": "#2f7a3a",
+		"wait": "#9a5200",
+		"fail": "#b0281c",
+		"info": "#2e62a8",
+		"scrim": "rgb(40 28 14 / 40%)"
+	},
+	"type": {
+		"display": "geist",
+		"ui": "geist",
+		"weight": 700,
+		"uppercase": false,
+		"tracking": 0
+	},
+	"shape": {
+		"radius": 10,
+		"border": 1,
+		"shadow": "soft"
+	},
+	"effects": {
+		"glass": false,
+		"glow": false,
+		"pattern": "none",
+		"motion": "calm"
+	}
+}

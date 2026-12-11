@@ -77,6 +77,7 @@ absoluteEpisodeNumber
 absoluteNumber
 absolute_digits
 absolute_from
+accent
 access
 accessToken
 access_token
@@ -263,6 +264,7 @@ authToken
 auth_method
 auth_time
 author
+authorMax
 author_details
 authorization_endpoint
 auto_approved
@@ -322,6 +324,7 @@ blocklist_stale
 blocks
 body
 boot
+border
 born
 bot_token
 both
@@ -433,6 +436,7 @@ collection_id
 collection_known
 colon
 color
+colour_blind
 coming
 commandName
 comment
@@ -505,6 +509,7 @@ cutoff_score
 cw
 d
 daily_pattern
+dark
 data
 data_compat
 date
@@ -573,6 +578,7 @@ disk_free
 diskspace1
 diskspace2
 dismissed
+display
 display_name
 display_priorities
 display_priority
@@ -636,6 +642,7 @@ edition_count
 editions
 editions_complete
 effect
+effects
 email
 emby
 emoji
@@ -861,6 +868,8 @@ genre_ids
 genre_name
 genres
 gid
+glass
+glow
 go
 good_enough
 good_enough_at
@@ -954,6 +963,7 @@ i
 icon
 icon_url
 id
+idPattern
 id_files
 ids
 ignore_picture_tracks
@@ -1147,6 +1157,7 @@ license
 license_url
 lidarr
 life-span
+light
 likes
 limit
 limit_down
@@ -1219,6 +1230,7 @@ matched_by_id
 matches
 matchingSubtitles
 max
+maxBytes
 max_age_days
 max_inactive_seeding_time
 max_inactive_seeding_time_enabled
@@ -1265,6 +1277,7 @@ migrates
 migration
 mimeType
 min
+minContrast
 minFormatScore
 minUpgradeFormatScore
 min_app_version
@@ -1310,6 +1323,7 @@ more
 more_by
 more_versions
 most_replayed
+motion
 move
 move_job_id
 move_mod
@@ -1357,9 +1371,11 @@ music_rename_on_import
 musicbrainz
 musicbrainz_allow_local_network
 musicbrainz_url
+mustRead
 must_have
 n
 name
+nameMax
 nameTranslations
 name_en
 names
@@ -1542,6 +1558,7 @@ pageInfo
 pages
 pagination
 pairs
+palette
 parameters
 params
 parent
@@ -1567,6 +1584,7 @@ path_map
 path_rules
 path_to
 paths
+pattern
 patterns
 pause_reason
 pause_said
@@ -1726,6 +1744,7 @@ queued_at
 quick
 r
 radarr
+radius
 rank
 rank_7d_ago
 ranked
@@ -1741,6 +1760,7 @@ ratio_limit
 reachable
 reaches_app
 read
+readOn
 read_at
 read_by_owner
 read_only
@@ -1985,6 +2005,7 @@ settings
 setup_recent
 severity
 sha256
+shadow
 shape
 share_limit_action
 share_ratio
@@ -2198,6 +2219,7 @@ test_versions
 text
 theaters
 theirs
+theme
 thetvdb
 thread_id
 through
@@ -2287,6 +2309,7 @@ tracker
 tracker_problem
 trackers
 trackers_count
+tracking
 tracklist
 tracks
 tracks_added
@@ -2335,6 +2358,7 @@ ty
 type
 types
 u
+ui
 undo
 undo_files
 undo_job_id
@@ -2380,6 +2404,7 @@ uploadSpeed
 upload_payload_rate
 uploaded
 uploader
+uppercase
 upsert
 upspeed
 uptime_s
@@ -2421,6 +2446,7 @@ verdict
 verification_uri
 verification_url
 version
+versionMax
 version_audio_languages
 version_id
 version_ids
@@ -2466,6 +2492,7 @@ webhook_auth
 webhook_url
 website
 week
+weight
 what
 whats_new
 where
