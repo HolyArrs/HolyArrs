@@ -426,9 +426,12 @@ func (s *Service) searchShow(ctx context.Context, titleID int64, by domain.Actor
 	return nil
 }
 
+// countWantedSQL starts from the title's items, not from every wanted Slot.
+const countWantedSQL = "SELECT count(*) FROM items i CROSS JOIN slots sl ON sl.item_id = i.id WHERE i.title_id = ? AND sl.state = 'wanted'"
+
 func countWanted(ctx context.Context, db database.Querier, titleID int64) int {
 	var n int
-	_ = db.QueryRowContext(ctx, "SELECT count(*) FROM items i CROSS JOIN slots sl ON sl.item_id = i.id WHERE i.title_id = ? AND sl.state = 'wanted'", titleID).Scan(&n)
+	_ = db.QueryRowContext(ctx, countWantedSQL, titleID).Scan(&n)
 	return n
 }
 
