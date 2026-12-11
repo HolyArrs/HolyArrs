@@ -399,6 +399,9 @@ func (s *Searcher) List(ctx context.Context, state string, limit, offset int) ([
 	seenSrc := make(map[int64]bool, len(rels))
 	slotIDs := make([]int64, 0, len(rels))
 	seenSlot := make(map[int64]bool, len(rels))
+	// named marks rows whose Slot is a matched one; a Slot turned down
+	// alone gets no Title, as before.
+	named := make([]bool, len(rels))
 	out := make([]ListedRelease, len(rels))
 	for i, r := range rels {
 		out[i] = ListedRelease{Release: r}
@@ -411,6 +414,7 @@ func (s *Searcher) List(ctx context.Context, state string, limit, offset int) ([
 		} else if len(r.MatchedSlotIDs) > 0 {
 			sid := r.MatchedSlotIDs[0]
 			out[i].SlotID = sid
+			named[i] = true
 			if !seenSlot[sid] {
 				seenSlot[sid] = true
 				slotIDs = append(slotIDs, sid)
@@ -427,7 +431,7 @@ func (s *Searcher) List(ctx context.Context, state string, limit, offset int) ([
 	}
 	for i := range out {
 		out[i].SourceName = srcMap[out[i].SourceID]
-		if sn, ok := slotMap[out[i].SlotID]; ok {
+		if sn, ok := slotMap[out[i].SlotID]; ok && named[i] {
 			out[i].TitleID, out[i].TitleName, out[i].Version = sn.TitleID, sn.Title, sn.Version
 		}
 	}
