@@ -2590,5 +2590,15 @@
 	"server.health.run-clean-up-rules": "Rhedeg rheolau clirio",
 	"server.health.search-for-missing": "Chwilio am y rhai ar goll",
 	"server.health.try-held-releases-again": "Ailgynnig rhyddhadau wedi'u dal",
-	"server.health.undo-import": "Dadwneud mewnforio"
+	"server.health.undo-import": "Dadwneud mewnforio",
+	"server.plugins.a-theme-file-can-be-up": "Gall ffeil thema fod hyd at 5 MB",
+	"server.plugins.send-the-theme-file-as-the": "Anfonwch y ffeil thema fel maes ffurflen \"file\" (hyd at 5 MB)",
+	"server.plugins.the-theme-couldn-t-be-downloaded": "Methu llwytho'r thema i lawr; gwiriwch gysylltiad rhyngrwyd y gweinydd hwn",
+	"server.plugins.the-theme-failed-its-safety-check": "Methodd y thema ei gwiriad diogelwch, felly ni chafodd ei gosod: {err}",
+	"server.plugins.theme-packs-are-not-set-up": "Nid yw pecynnau thema wedi'u gosod yn y fersiwn hon",
+	"server.plugins.themes-can-t-be-installed-this": "Methu gosod themâu: nid oes rhestr themâu yn y fersiwn hon",
+	"server.plugins.this-theme-file-is-not-signed": "Nid yw'r ffeil thema hon wedi'i llofnodi gan HolyArrs; gall gweinyddwr ei hychwanegu ar ôl cadarnhau",
+	"server.plugins.this-theme-is-not-installed": "Nid yw'r thema hon wedi'i gosod",
+	"server.plugins.this-theme-is-not-on-the": "Nid yw'r thema hon ar y rhestr themâu",
+	"server.plugins.this-theme-needs-a-newer-holyarrs": "Mae angen HolyArrs mwy newydd ar y thema hon"
 }

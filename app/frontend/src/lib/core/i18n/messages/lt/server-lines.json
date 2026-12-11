@@ -2590,5 +2590,15 @@
 	"server.health.run-clean-up-rules": "Vykdyti valymo taisykles",
 	"server.health.search-for-missing": "Ieškoti trūkstamų",
 	"server.health.try-held-releases-again": "Vėl bandyti sulaikytus leidimus",
-	"server.health.undo-import": "Atšaukti importą"
+	"server.health.undo-import": "Atšaukti importą",
+	"server.plugins.a-theme-file-can-be-up": "Temos failas gali būti iki 5 MB",
+	"server.plugins.send-the-theme-file-as-the": "Siųskite temos failą kaip formos lauką \"file\" (iki 5 MB)",
+	"server.plugins.the-theme-couldn-t-be-downloaded": "Nepavyko atsisiųsti temos; patikrinkite šio serverio interneto ryšį",
+	"server.plugins.the-theme-failed-its-safety-check": "Tema neperėjo saugumo patikros, todėl nebuvo įdiegta: {err}",
+	"server.plugins.theme-packs-are-not-set-up": "Temų paketai šioje versijoje nenustatyti",
+	"server.plugins.themes-can-t-be-installed-this": "Temų įdiegti negalima: šioje versijoje nėra temų sąrašo",
+	"server.plugins.this-theme-file-is-not-signed": "Šis temos failas nepasirašytas HolyArrs; administratorius vis tiek gali jį pridėti patvirtinęs",
+	"server.plugins.this-theme-is-not-installed": "Ši tema neįdiegta",
+	"server.plugins.this-theme-is-not-on-the": "Šios temos nėra temų sąraše",
+	"server.plugins.this-theme-needs-a-newer-holyarrs": "Šiai temai reikia naujesnės HolyArrs versijos"
 }

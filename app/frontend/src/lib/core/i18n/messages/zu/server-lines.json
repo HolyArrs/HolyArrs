@@ -2590,5 +2590,15 @@
 	"server.health.run-clean-up-rules": "Qalisa imithetho yokuhlanza",
 	"server.health.search-for-missing": "Sesha okungekho",
 	"server.health.try-held-releases-again": "Zama futhi Okukhishwayo okubanjiwe",
-	"server.health.undo-import": "Hlehlisa ukungenisa"
+	"server.health.undo-import": "Hlehlisa ukungenisa",
+	"server.plugins.a-theme-file-can-be-up": "Ifayela le-theme lingaba ngu-5 MB",
+	"server.plugins.send-the-theme-file-as-the": "Thumela ifayela le-theme njengenkambu yefomu ethi \"file\" (kufika ku-5 MB)",
+	"server.plugins.the-theme-couldn-t-be-downloaded": "I-theme ayikwazanga ukulandwa; hlola uxhumano lwe-inthanethi lwale seva",
+	"server.plugins.the-theme-failed-its-safety-check": "I-theme yehlulekile ekuhlolweni kokuphepha, ngakho ayifakwanga: {err}",
+	"server.plugins.theme-packs-are-not-set-up": "Amaphakethe e-theme awasethiwe kule nguqulo",
+	"server.plugins.themes-can-t-be-installed-this": "Ama-theme awakwazi ukufakwa: le nguqulo ayinalo uhlu lwama-theme",
+	"server.plugins.this-theme-file-is-not-signed": "Leli fayela le-theme alisayinwanga yi-HolyArrs; umlawuli angalingeza ngemva kokuqinisekisa",
+	"server.plugins.this-theme-is-not-installed": "Le theme ayifakiwe",
+	"server.plugins.this-theme-is-not-on-the": "Le theme ayikho ohlwini lwama-theme",
+	"server.plugins.this-theme-needs-a-newer-holyarrs": "Le theme idinga i-HolyArrs entsha"
 }

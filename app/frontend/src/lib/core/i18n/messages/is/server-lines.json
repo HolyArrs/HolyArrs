@@ -2590,5 +2590,15 @@
 	"server.health.run-clean-up-rules": "Keyra hreinsunarreglur",
 	"server.health.search-for-missing": "Leita að því sem vantar",
 	"server.health.try-held-releases-again": "Reyna aftur útgáfur í bið",
-	"server.health.undo-import": "Afturkalla innflutning"
+	"server.health.undo-import": "Afturkalla innflutning",
+	"server.plugins.a-theme-file-can-be-up": "Þemaskrá má vera allt að 5 MB",
+	"server.plugins.send-the-theme-file-as-the": "Sendu þemaskrána sem formreitinn \"file\" (allt að 5 MB)",
+	"server.plugins.the-theme-couldn-t-be-downloaded": "Ekki tókst að sækja þemað; athugaðu nettengingu þessa þjóns",
+	"server.plugins.the-theme-failed-its-safety-check": "Þemað stóðst ekki öryggisathugun og var því ekki sett upp: {err}",
+	"server.plugins.theme-packs-are-not-set-up": "Þemapakkar eru ekki settir upp í þessari útgáfu",
+	"server.plugins.themes-can-t-be-installed-this": "Ekki er hægt að setja upp þemu: þessi útgáfa hefur engan þemalista",
+	"server.plugins.this-theme-file-is-not-signed": "Þessi þemaskrá er ekki undirrituð af HolyArrs; stjórnandi getur samt bætt henni við eftir staðfestingu",
+	"server.plugins.this-theme-is-not-installed": "Þetta þema er ekki uppsett",
+	"server.plugins.this-theme-is-not-on-the": "Þetta þema er ekki á þemalistanum",
+	"server.plugins.this-theme-needs-a-newer-holyarrs": "Þetta þema þarf nýrri HolyArrs"
 }

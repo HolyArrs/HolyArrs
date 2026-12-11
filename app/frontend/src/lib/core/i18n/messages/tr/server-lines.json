@@ -2590,5 +2590,15 @@
 	"server.health.run-clean-up-rules": "Temizlik kurallarını çalıştır",
 	"server.health.search-for-missing": "Eksikleri ara",
 	"server.health.try-held-releases-again": "Bekletilen sürüm adaylarını yeniden dene",
-	"server.health.undo-import": "İçe aktarmayı geri al"
+	"server.health.undo-import": "İçe aktarmayı geri al",
+	"server.plugins.a-theme-file-can-be-up": "Bir tema dosyası en fazla 5 MB olabilir",
+	"server.plugins.send-the-theme-file-as-the": "Tema dosyasını \"file\" form alanı olarak gönderin (en fazla 5 MB)",
+	"server.plugins.the-theme-couldn-t-be-downloaded": "Tema indirilemedi; bu sunucunun internet bağlantısını kontrol edin",
+	"server.plugins.the-theme-failed-its-safety-check": "Tema güvenlik kontrolünü geçemedi, bu yüzden yüklenmedi: {err}",
+	"server.plugins.theme-packs-are-not-set-up": "Tema paketleri bu sürümde ayarlanmamış",
+	"server.plugins.themes-can-t-be-installed-this": "Temalar yüklenemez: bu sürümde tema listesi yok",
+	"server.plugins.this-theme-file-is-not-signed": "Bu tema dosyası HolyArrs tarafından imzalanmamış; bir yönetici onayladıktan sonra yine de ekleyebilir",
+	"server.plugins.this-theme-is-not-installed": "Bu tema yüklü değil",
+	"server.plugins.this-theme-is-not-on-the": "Bu tema tema listesinde yok",
+	"server.plugins.this-theme-needs-a-newer-holyarrs": "Bu tema daha yeni bir HolyArrs gerektiriyor"
 }

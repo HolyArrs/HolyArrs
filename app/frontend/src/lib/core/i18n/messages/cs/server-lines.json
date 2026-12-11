@@ -2590,5 +2590,15 @@
 	"server.health.run-clean-up-rules": "Spustit pravidla úklidu",
 	"server.health.search-for-missing": "Hledat chybějící",
 	"server.health.try-held-releases-again": "Znovu zkusit odložené release",
-	"server.health.undo-import": "Vrátit import"
+	"server.health.undo-import": "Vrátit import",
+	"server.plugins.a-theme-file-can-be-up": "Soubor motivu může mít až 5 MB",
+	"server.plugins.send-the-theme-file-as-the": "Pošlete soubor motivu jako pole formuláře \"file\" (až 5 MB)",
+	"server.plugins.the-theme-couldn-t-be-downloaded": "Motiv se nepodařilo stáhnout; zkontrolujte připojení tohoto serveru k internetu",
+	"server.plugins.the-theme-failed-its-safety-check": "Motiv neprošel bezpečnostní kontrolou, a proto nebyl nainstalován: {err}",
+	"server.plugins.theme-packs-are-not-set-up": "Balíčky motivů nejsou v této verzi nastaveny",
+	"server.plugins.themes-can-t-be-installed-this": "Motivy nelze instalovat: tato verze nemá seznam motivů",
+	"server.plugins.this-theme-file-is-not-signed": "Tento soubor motivu není podepsán HolyArrs; správce ho po potvrzení přesto může přidat",
+	"server.plugins.this-theme-is-not-installed": "Tento motiv není nainstalován",
+	"server.plugins.this-theme-is-not-on-the": "Tento motiv není v seznamu motivů",
+	"server.plugins.this-theme-needs-a-newer-holyarrs": "Tento motiv vyžaduje novější HolyArrs"
 }

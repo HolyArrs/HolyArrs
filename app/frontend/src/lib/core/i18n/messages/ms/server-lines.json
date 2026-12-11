@@ -2590,5 +2590,15 @@
 	"server.health.run-clean-up-rules": "Jalankan peraturan pembersihan",
 	"server.health.search-for-missing": "Cari yang hilang",
 	"server.health.try-held-releases-again": "Cuba semula keluaran yang ditahan",
-	"server.health.undo-import": "Buat asal import"
+	"server.health.undo-import": "Buat asal import",
+	"server.plugins.a-theme-file-can-be-up": "Fail tema boleh bersaiz sehingga 5 MB",
+	"server.plugins.send-the-theme-file-as-the": "Hantar fail tema sebagai medan borang \"file\" (sehingga 5 MB)",
+	"server.plugins.the-theme-couldn-t-be-downloaded": "Tema tidak dapat dimuat turun; semak sambungan internet pelayan ini",
+	"server.plugins.the-theme-failed-its-safety-check": "Tema gagal semakan keselamatan, jadi ia tidak dipasang: {err}",
+	"server.plugins.theme-packs-are-not-set-up": "Pek tema tidak disediakan dalam versi ini",
+	"server.plugins.themes-can-t-be-installed-this": "Tema tidak boleh dipasang: versi ini tiada senarai tema",
+	"server.plugins.this-theme-file-is-not-signed": "Fail tema ini tidak ditandatangani oleh HolyArrs; admin masih boleh menambahnya selepas mengesahkan",
+	"server.plugins.this-theme-is-not-installed": "Tema ini tidak dipasang",
+	"server.plugins.this-theme-is-not-on-the": "Tema ini tiada dalam senarai tema",
+	"server.plugins.this-theme-needs-a-newer-holyarrs": "Tema ini memerlukan HolyArrs yang lebih baharu"
 }

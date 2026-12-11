@@ -2590,5 +2590,15 @@
 	"server.health.run-clean-up-rules": "የማጽጃ ደንቦችን አስኪድ",
 	"server.health.search-for-missing": "የጎደሉትን ፈልግ",
 	"server.health.try-held-releases-again": "የተያዙ ልቀቶችን እንደገና ሞክር",
-	"server.health.undo-import": "ማስገባትን ቀልብስ"
+	"server.health.undo-import": "ማስገባትን ቀልብስ",
+	"server.plugins.a-theme-file-can-be-up": "የገጽታ ፋይል እስከ 5 MB ሊሆን ይችላል",
+	"server.plugins.send-the-theme-file-as-the": "የገጽታ ፋይሉን እንደ ቅጽ መስክ \"file\" ይላኩ (እስከ 5 MB)",
+	"server.plugins.the-theme-couldn-t-be-downloaded": "ገጽታው ሊወርድ አልቻለም፤ የዚህን አገልጋይ የበይነመረብ ግንኙነት ያረጋግጡ",
+	"server.plugins.the-theme-failed-its-safety-check": "ገጽታው የደህንነት ፍተሻውን ስላላለፈ አልተጫነም፦ {err}",
+	"server.plugins.theme-packs-are-not-set-up": "የገጽታ ጥቅሎች በዚህ ስሪት ውስጥ አልተዘጋጁም",
+	"server.plugins.themes-can-t-be-installed-this": "ገጽታዎች ሊጫኑ አይችሉም፦ ይህ ስሪት የገጽታ ዝርዝር የለውም",
+	"server.plugins.this-theme-file-is-not-signed": "ይህ የገጽታ ፋይል በHolyArrs አልተፈረመም፤ አስተዳዳሪ ካረጋገጠ በኋላ አሁንም ሊያክለው ይችላል",
+	"server.plugins.this-theme-is-not-installed": "ይህ ገጽታ አልተጫነም",
+	"server.plugins.this-theme-is-not-on-the": "ይህ ገጽታ በገጽታ ዝርዝሩ ላይ የለም",
+	"server.plugins.this-theme-needs-a-newer-holyarrs": "ይህ ገጽታ አዲስ HolyArrs ያስፈልገዋል"
 }

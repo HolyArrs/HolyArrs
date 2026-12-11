@@ -2590,5 +2590,15 @@
 	"server.health.run-clean-up-rules": "صفائی کے قواعد چلائیں",
 	"server.health.search-for-missing": "غائب چیزیں تلاش کریں",
 	"server.health.try-held-releases-again": "روکی گئی ریلیزز دوبارہ آزمائیں",
-	"server.health.undo-import": "درآمد واپس لیں"
+	"server.health.undo-import": "درآمد واپس لیں",
+	"server.plugins.a-theme-file-can-be-up": "تھیم فائل 5 MB تک ہو سکتی ہے",
+	"server.plugins.send-the-theme-file-as-the": "تھیم فائل کو فارم فیلڈ \"file\" کے طور پر بھیجیں (5 MB تک)",
+	"server.plugins.the-theme-couldn-t-be-downloaded": "تھیم ڈاؤن لوڈ نہیں ہو سکی؛ اس سرور کا انٹرنیٹ کنکشن چیک کریں",
+	"server.plugins.the-theme-failed-its-safety-check": "تھیم حفاظتی جانچ میں ناکام رہی، اس لیے انسٹال نہیں ہوئی: {err}",
+	"server.plugins.theme-packs-are-not-set-up": "اس بلڈ میں تھیم پیک سیٹ اپ نہیں ہیں",
+	"server.plugins.themes-can-t-be-installed-this": "تھیمز انسٹال نہیں ہو سکتیں: اس بلڈ میں کوئی تھیم فہرست نہیں",
+	"server.plugins.this-theme-file-is-not-signed": "اس تھیم فائل پر HolyArrs کے دستخط نہیں ہیں؛ ایڈمن تصدیق کے بعد پھر بھی اسے شامل کر سکتا ہے",
+	"server.plugins.this-theme-is-not-installed": "یہ تھیم انسٹال نہیں ہے",
+	"server.plugins.this-theme-is-not-on-the": "یہ تھیم تھیم فہرست میں نہیں ہے",
+	"server.plugins.this-theme-needs-a-newer-holyarrs": "اس تھیم کو نیا HolyArrs چاہیے"
 }
