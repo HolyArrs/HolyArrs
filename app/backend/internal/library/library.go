@@ -260,7 +260,10 @@ func AddMovie(ctx context.Context, s *database.Store, m metadata.Movie, opt AddO
 	if GateOpen(driver, opens, now) {
 		state = mediafiles.SlotWanted
 	}
-	unlock := s.LockFiles()
+	unlock, err := s.LockFilesCtx(ctx)
+	if err != nil {
+		return 0, err
+	}
 	defer unlock()
 	var titleID int64
 	fold := FoldsCase(lf.Path)

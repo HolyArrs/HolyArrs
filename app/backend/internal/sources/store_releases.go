@@ -79,8 +79,13 @@ func setTurnedDownSlotsTx(tx *sql.Tx, releaseID int64, ids []int64) error {
 }
 
 // heldReleaseIDsTx lists the held Releases, or just id when it is above 0.
-func heldReleaseIDsTx(tx *sql.Tx, id int64) ([]int64, error) {
-	q := "SELECT id FROM releases WHERE state = 'held'"
+type heldRef struct {
+	id   int64
+	name string
+}
+
+func heldReleaseIDsTx(tx *sql.Tx, id int64) ([]heldRef, error) {
+	q := "SELECT id, name FROM releases WHERE state = 'held'"
 	args := []any{}
 	if id > 0 {
 		q += " AND id = ?"
@@ -91,15 +96,15 @@ func heldReleaseIDsTx(tx *sql.Tx, id int64) ([]int64, error) {
 		return nil, err
 	}
 	defer rows.Close()
-	var ids []int64
+	var refs []heldRef
 	for rows.Next() {
-		var rid int64
-		if err := rows.Scan(&rid); err != nil {
+		var h heldRef
+		if err := rows.Scan(&h.id, &h.name); err != nil {
 			return nil, err
 		}
-		ids = append(ids, rid)
+		refs = append(refs, h)
 	}
-	return ids, rows.Err()
+	return refs, rows.Err()
 }
 
 // markRemovedByHandTx passes over a Release a person removed from the Held list.
@@ -271,8 +276,9 @@ func passOverHeldReleaseTx(tx *sql.Tx, releaseID int64, by domain.Actor) error {
 // for the Slot, whole or for it alone.
 func turnedDownNames(ctx context.Context, db *sql.DB, slotID int64) ([]string, error) {
 	rows, err := db.QueryContext(ctx, `SELECT name, COALESCE(info_hash, '') FROM releases
-		WHERE state = 'turned_down' AND EXISTS (SELECT 1 FROM json_each(COALESCE(json_extract(verdict, '$.turned_down_slot_ids'), matched_slot_ids))
-			WHERE value = ?) OR EXISTS (SELECT 1 FROM json_each(json_extract(verdict, '$.turned_down_slot_ids')) WHERE value = ?)`, slotID, slotID)
+		WHERE (state = 'turned_down' AND EXISTS (SELECT 1 FROM json_each(COALESCE(json_extract(verdict, '$.turned_down_slot_ids'), matched_slot_ids))
+			WHERE value = ?))
+		OR (json_extract(verdict, '$.turned_down_slot_ids') IS NOT NULL AND EXISTS (SELECT 1 FROM json_each(json_extract(verdict, '$.turned_down_slot_ids')) WHERE value = ?))`, slotID, slotID)
 	if err != nil {
 		return nil, err
 	}

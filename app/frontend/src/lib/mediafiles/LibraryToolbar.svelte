@@ -54,6 +54,13 @@
 	};
 	let { phone, kind, kindTitle, loaded, error, countText, shelfItems, sidebarCollapsed, sidebarButton, find, sortFilter, view, setView, sizeItems, posterSize, density, listWidth, filtersOn, sortOpen = $bindable(), findOpen = $bindable(), findWords, q = $bindable(), syncUrl, columns, cutIds = [], libKind, setColumns, canManage, shownCount, selecting, startSelecting, stopSelecting, addItems, deletedCount = null, leavingCount = 0 }: Props = $props();
 
+	// Phones: Leaving soon, Recently deleted and Add sit behind one ⋯ so the toolbar keeps to two rows.
+	const phoneMore = $derived<MenuItem[]>([
+		...(canManage ? addItems : []),
+		...(canManage && (leavingCount || deletedCount !== null) ? [{ kind: 'separator' } as const] : []),
+		...(leavingCount ? [{ label: t('mediafiles.cleanup.leavingN', { n: leavingCount }), icon: 'clock' as const, href: to('/library/leaving-soon') }] : []),
+		...(canManage && deletedCount !== null ? [{ label: deletedCount ? t('mediafiles.toolbar.deletedN', { n: deletedCount }) : t('mediafiles.sortFilter.recentlyDeleted'), icon: 'trash' as const, href: to('/library/deleted') }] : [])
+	]);
 	let toolbarEl = $state<HTMLElement>();
 	let stuck = $state(false);
 	function checkStuck() {
@@ -93,6 +100,9 @@
 	<span class="t-tools cap">
 	{#if view !== 'posters' && kind !== 'all'}<span class="t-cols"><ColumnChooser {columns} cut={cutIds} {phone} onchange={setColumns} onreset={() => setColumns(columnsFor(libKind))} /></span>{/if}
 	{#if canManage && shownCount}<span class="t-sel">{#if phone}<IconButton icon="check" variant={selecting ? 'filled' : 'tinted'} label={selecting ? t('mediafiles.toolbar.done') : t('mediafiles.toolbar.select')} onclick={() => (selecting ? stopSelecting() : startSelecting())} data-testid="library-select" />{:else}<Button variant={selecting ? 'primary' : 'secondary'} size="md" icon="check" onclick={() => (selecting ? stopSelecting() : startSelecting())} data-testid="library-select">{selecting ? t('mediafiles.toolbar.done') : t('mediafiles.toolbar.select')}</Button>{/if}</span>{/if}
+	{#if phone}
+		{#if phoneMore.length}<span class="t-add"><Menu label={t('discover.titlePage.moreActions')} variant="icon" icon="more" items={phoneMore} width={220} align="end" /></span>{/if}
+	{:else}
 	{#if leavingCount}
 		<span class="t-del"><IconButton icon="clock" href={to('/library/leaving-soon')} badge={leavingCount} label={t('mediafiles.cleanup.leavingN', { n: leavingCount })} tipSide="below-end" data-testid="library-leaving-top" /></span>
 	{/if}
@@ -100,7 +110,8 @@
 		<span class="t-del"><IconButton icon="trash" href={to('/library/deleted')} badge={deletedCount} label={deletedCount ? t('mediafiles.toolbar.deletedN', { n: deletedCount }) : t('mediafiles.sortFilter.recentlyDeleted')} tipSide="below-end" data-testid="library-deleted-top" /></span>
 	{/if}
 	{#if canManage}
-		<span class="t-add"><Menu label={t('mediafiles.toolbar.addTo')} variant={phone ? 'icon' : 'button'} text={phone ? undefined : t('mediafiles.toolbar.add')} icon="plus" items={addItems} width={190} align="end" /></span>
+		<span class="t-add"><Menu label={t('mediafiles.toolbar.addTo')} variant="button" text={t('mediafiles.toolbar.add')} icon="plus" items={addItems} width={190} align="end" /></span>
+	{/if}
 	{/if}
 	</span>
 	{#if phone && (findOpen || q)}

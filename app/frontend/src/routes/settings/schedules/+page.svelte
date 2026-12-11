@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Words from '#lib/ui/Words.svelte';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
+	import { serverWords } from '#lib/core/i18n/server-words.ts';
 	import { SkSettings } from '#lib/ui/sk/index.ts';
 	import PageHeader from '#lib/ui/PageHeader.svelte';
 	import Button from '#lib/ui/Button.svelte';
@@ -71,9 +72,9 @@
 		for (const s of list) {
 			if (!watching[s.kind] || inLine(s)) continue;
 			delete watching[s.kind];
-			if (s.last_job === 'failed') toasts.push(t('settings.schedules.runFailed', { label: s.label }), 'fail', s.last_job_error ? { body: s.last_job_error } : undefined);
-			else if (s.last_job_note) toasts.push(t('settings.schedules.nothingToDo', { label: s.label }), 'ok', { body: skipWords(s.kind, s.last_job_note) });
-			else if (s.last_job) toasts.push(t('settings.schedules.finished', { label: s.label }), 'ok');
+			if (s.last_job === 'failed') toasts.push(t('settings.schedules.runFailed', { label: serverWords(s.label) }), 'fail', s.last_job_error ? { body: s.last_job_error } : undefined);
+			else if (s.last_job_note) toasts.push(t('settings.schedules.nothingToDo', { label: serverWords(s.label) }), 'ok', { body: skipWords(s.kind, s.last_job_note) });
+			else if (s.last_job) toasts.push(t('settings.schedules.finished', { label: serverWords(s.label) }), 'ok');
 		}
 	}
 
@@ -81,11 +82,11 @@
 		busy = s.kind;
 		try {
 			const r = await api.post<{ job_id: number; already: boolean }>(`/schedules/${s.kind}/run`);
-			toasts.push(r.already ? t('settings.schedules.alreadyQueued', { label: s.label }) : t('settings.schedules.started', { label: s.label }), 'ok');
+			toasts.push(r.already ? t('settings.schedules.alreadyQueued', { label: serverWords(s.label) }) : t('settings.schedules.started', { label: serverWords(s.label) }), 'ok');
 			watching[s.kind] = true;
 			await load();
 		} catch (e) {
-			toasts.push(t('settings.schedules.couldntStart', { label: s.label }), 'fail', { body: message(e) });
+			toasts.push(t('settings.schedules.couldntStart', { label: serverWords(s.label) }), 'fail', { body: message(e) });
 		} finally {
 			busy = null;
 		}
@@ -95,7 +96,7 @@
 		busy = s.kind;
 		try {
 			await api.put(`/schedules/${s.kind}`, { enabled });
-			toasts.push(enabled ? t('settings.schedules.autoOn', { label: s.label }) : t('settings.schedules.autoOff', { label: s.label }), 'ok');
+			toasts.push(enabled ? t('settings.schedules.autoOn', { label: serverWords(s.label) }) : t('settings.schedules.autoOff', { label: serverWords(s.label) }), 'ok');
 			await load();
 		} catch (e) {
 			toasts.push(t('settings.schedules.couldntSave'), 'fail', { body: message(e) });
@@ -124,7 +125,7 @@
 		const secs = Math.round(Number(amount) * unit(s.step_s).size);
 		try {
 			await api.put(`/schedules/${s.kind}`, { every_s: secs });
-			toasts.push(t('settings.schedules.saved', { label: s.label }), 'ok', { body: t('settings.schedules.runs', { every: every(secs) }) });
+			toasts.push(t('settings.schedules.saved', { label: serverWords(s.label) }), 'ok', { body: t('settings.schedules.runs', { every: every(secs) }) });
 			editing = null;
 			await load();
 		} catch (err) {
@@ -166,7 +167,7 @@
 				{#each running as s (s.kind)}
 					<li>
 						<span class="dot busy" aria-hidden="true"></span>
-						<b>{s.label}</b>
+						<b>{serverWords(s.label)}</b>
 						<span class="now-state">{s.state === 'running' ? t('settings.schedules.running') : t('settings.schedules.waiting')}</span>
 					</li>
 				{/each}
@@ -191,7 +192,7 @@
 									<div class="name">
 										<span class="dot {dot(s)}" title={stateWords[s.state]}><span class="sr-only">{stateWords[s.state]}</span></span>
 										<span class="name-copy">
-											<b>{s.label}</b>
+											<b>{serverWords(s.label)}</b>
 											<span class="about" title={s.about}>{s.about}</span>
 										</span>
 									</div>
@@ -206,10 +207,10 @@
 									</div>
 									<div class="acts">
 										{#if canRun && mayRun(s)}
-											<Button type="button" busy={spinning(s)} disabled={busy === s.kind || spinning(s)} onclick={() => runNow(s)} aria-label={t('settings.schedules.runLabel', { label: s.label })}>{t('settings.schedules.runNow')}</Button>
+											<Button type="button" busy={spinning(s)} disabled={busy === s.kind || spinning(s)} onclick={() => runNow(s)} aria-label={t('settings.schedules.runLabel', { label: serverWords(s.label) })}>{t('settings.schedules.runNow')}</Button>
 										{/if}
 										{#if canChange && editing !== s.kind}
-											<Button type="button" id="change-{s.kind}" onclick={() => edit(s)} aria-label={t('settings.schedules.changeLabel', { label: s.label })} aria-expanded="false" aria-controls="ed-{s.kind}">{t('settings.schedules.change')}</Button>
+											<Button type="button" id="change-{s.kind}" onclick={() => edit(s)} aria-label={t('settings.schedules.changeLabel', { label: serverWords(s.label) })} aria-expanded="false" aria-controls="ed-{s.kind}">{t('settings.schedules.change')}</Button>
 										{/if}
 									</div>
 								</div>
@@ -235,7 +236,7 @@
 								{/if}
 
 								{#if editing === s.kind}
-									<form class="editor" id="ed-{s.kind}" aria-label={t('settings.schedules.howOftenRuns', { label: s.label })} onsubmit={(e) => save(e, s)}>
+									<form class="editor" id="ed-{s.kind}" aria-label={t('settings.schedules.howOftenRuns', { label: serverWords(s.label) })} onsubmit={(e) => save(e, s)}>
 										<div class="ed-row">
 											<div class="ed-copy">
 												<span class="ed-about">{s.about}</span>

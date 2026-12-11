@@ -37,7 +37,7 @@
 	"settings.requests.plexFriends": "Uključi Plex prijatelje",
 	"settings.requests.plexFriendsHint": "Prijatelji koje si uvezao iz Plexa. Njihove liste za gledanje čitaju se preko tvoje Plex veze i važe ograničenja svakog prijatelja.",
 	"settings.requests.plexFriendsNoLink": "Prvo poveži Plex u Postavke › Prijava.",
-	"settings.requests.plexFriendsNone": "Još niko nije uvezen iz Plexa.",
+	"settings.requests.plexFriendsNone": "Još niko nije uvezen iz Plexa",
 	"settings.requests.plexFriendsRead": "Lista za gledanje provjerena {when}",
 	"settings.requests.plexFriendsNotYet": "Lista za gledanje još nije provjerena",
 	"settings.requests.plexFriendsAsked": "Zahtjevi: {n}",

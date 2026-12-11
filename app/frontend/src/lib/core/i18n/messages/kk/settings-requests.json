@@ -37,7 +37,7 @@
 	"settings.requests.plexFriends": "Plex достарын қосу",
 	"settings.requests.plexFriendsHint": "Plex-тен импорттаған достарыңыз. Олардың көру тізімдері сіздің Plex байланысыңыз арқылы оқылады және әр доста өз шектеулері қолданылады.",
 	"settings.requests.plexFriendsNoLink": "Алдымен Баптаулар › Кіру бөлімінде Plex байланыстырыңыз.",
-	"settings.requests.plexFriendsNone": "Plex-тен әзірге ешкім импортталмаған.",
+	"settings.requests.plexFriendsNone": "Plex-тен әзірге ешкім импортталмаған",
 	"settings.requests.plexFriendsRead": "Көру тізімі тексерілді {when}",
 	"settings.requests.plexFriendsNotYet": "Көру тізімі әлі тексерілмеген",
 	"settings.requests.plexFriendsAsked": "Сұраныстар: {n}",

@@ -37,7 +37,7 @@
 	"settings.requests.plexFriends": "Faka abangane be-Plex",
 	"settings.requests.plexFriendsHint": "Abangane obangenise kusuka ku-Plex. Uhlu lwabo lokubuka lufundwa ngokuxhuma kwakho kwe-Plex, futhi imikhawulo yomngane ngamunye iyasebenza.",
 	"settings.requests.plexFriendsNoLink": "Qala uxhume i-Plex ku-Izilungiselelo › Ukungena.",
-	"settings.requests.plexFriendsNone": "Akekho ongenisiwe kusuka ku-Plex okwamanje.",
+	"settings.requests.plexFriendsNone": "Akekho ongenisiwe kusuka ku-Plex okwamanje",
 	"settings.requests.plexFriendsRead": "Uhlu lokubuka luhlolwe {when}",
 	"settings.requests.plexFriendsNotYet": "Uhlu lokubuka alukahlolwa",
 	"settings.requests.plexFriendsAsked": "Izicelo: {n}",

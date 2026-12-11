@@ -109,7 +109,7 @@ func (a *Web) storeRatio(downloaderID int64, hash string) *float64 {
 	if hash == "" {
 		return nil
 	}
-	j, ok := a.DLSync.Store.Current(downloaderID).Items[strings.ToLower(hash)]
+	j, ok := a.DLSync.Store.Item(downloaderID, strings.ToLower(hash))
 	if !ok {
 		return nil
 	}
@@ -123,7 +123,8 @@ func (a *Web) storeSize(downloaderID int64, hash string) int64 {
 	if hash == "" {
 		return 0
 	}
-	return a.DLSync.Store.Current(downloaderID).Items[strings.ToLower(hash)].Size
+	j, _ := a.DLSync.Store.Item(downloaderID, strings.ToLower(hash))
+	return j.Size
 }
 
 // storeLive marks one of HolyArrs' own finished torrents still seeding, and
@@ -133,7 +134,7 @@ func (a *Web) storeLive(r *DownloadRow) {
 	if r.Hash == "" || r.Protocol != "torrent" {
 		return
 	}
-	j, ok := a.DLSync.Store.Current(r.DownloaderID).Items[strings.ToLower(r.Hash)]
+	j, ok := a.DLSync.Store.Item(r.DownloaderID, strings.ToLower(r.Hash))
 	if !ok {
 		return
 	}
@@ -151,10 +152,11 @@ func (a *Web) storeLabels(r *DownloadRow, downloaderID int64, externalID string)
 	if a.DLSync == nil || externalID == "" {
 		return
 	}
-	items := a.DLSync.Store.Current(downloaderID).Items
-	j, ok := items[externalID]
+	j, ok := a.DLSync.Store.Item(downloaderID, externalID)
 	if !ok {
-		j, ok = items[strings.ToLower(externalID)]
+		if low := strings.ToLower(externalID); low != externalID {
+			j, ok = a.DLSync.Store.Item(downloaderID, low)
+		}
 	}
 	if ok {
 		r.Category, r.Tags = j.Category, j.Tags

@@ -180,8 +180,6 @@ type RescanResult struct {
 // leftover folder, a pool that lost a disk), is a warning, and none of its
 // Files becomes missing.
 func (s *Service) Rescan(ctx context.Context, by domain.Actor) (RescanResult, error) {
-	unlock := s.Store.LockFiles()
-	defer unlock()
 	var res RescanResult
 	backfillLeft := backfillPerRescan
 	db := s.Store.Read()
@@ -190,8 +188,7 @@ func (s *Service) Rescan(ctx context.Context, by domain.Actor) (RescanResult, er
 		return res, err
 	}
 	for _, lf := range lfs {
-		res.Folders++
-		if err := s.rescanFolder(ctx, lf, 0, &res, &backfillLeft, by); err != nil {
+		if err := s.rescanLocked(ctx, lf.ID, &res, &backfillLeft, by); err != nil {
 			return res, err
 		}
 	}
@@ -199,6 +196,31 @@ func (s *Service) Rescan(ctx context.Context, by domain.Actor) (RescanResult, er
 		Summary: fmt.Sprintf("Rescanned %d Library folders: %d missing, %d back, %d found, %d not reachable", res.Folders, res.Missing, res.Back, res.Found, res.Unreachable),
 		Data:    map[string]any{"folders": res.Folders, "missing": res.Missing, "back": res.Back, "found": res.Found, "unreachable": res.Unreachable}})
 	return res, nil
+}
+
+// rescanLocked rescans one Library folder under the locks, which are free
+// between folders. The folder is read again there: it may have been changed or
+// removed while the earlier ones were scanned.
+func (s *Service) rescanLocked(ctx context.Context, id int64, res *RescanResult, backfillLeft *int, by domain.Actor) error {
+	open, err := s.lockAdopt(ctx)
+	if err != nil {
+		return err
+	}
+	defer open()
+	unlock, err := s.Store.LockFilesCtx(ctx)
+	if err != nil {
+		return err
+	}
+	defer unlock()
+	var lf mediafiles.LibraryFolder
+	if err := database.Get(ctx, s.Store.Read(), "library_folders", id, &lf); err != nil {
+		if errors.Is(err, database.ErrNotFound) {
+			return nil
+		}
+		return err
+	}
+	res.Folders++
+	return s.rescanFolder(ctx, lf, 0, res, backfillLeft, by)
 }
 
 // rescanFolder is one Library folder's part of a rescan, or only titleID's

@@ -2,6 +2,7 @@
 	import { ask } from '#lib/ui/ask.svelte.ts';
 	import { serverWords } from '#lib/core/i18n/server-words.ts';
 	import Button from '#lib/ui/Button.svelte';
+	import Icon from '#lib/ui/Icon.svelte';
 	import Menu, { type MenuItem } from '#lib/ui/Menu.svelte';
 	import TitleSection from '#lib/ui/TitleSection.svelte';
 	import { shortFolder } from '#lib/ui/TitleHero.svelte';
@@ -192,6 +193,7 @@
 					{:else}
 						<span class="xs muted">{t('movies.versions.noFile')}</span>
 					{/if}
+					{#if f && s?.length_off}<span class="xs len-off" data-testid="length-off"><Icon name="alert" size={14} />{serverWords(s.length_off)}</span>{/if}
 					{#if f || v.folder_path}
 						<details class="tp-details">
 							<summary>{t('movies.versions.details')}</summary>
@@ -278,6 +280,8 @@
 
 <style>
 	.path { overflow-wrap: anywhere; }
+	.len-off { display: flex; align-items: flex-start; gap: 6px; color: var(--fail-text); }
+	.len-off :global(svg) { flex: none; margin-top: 2px; }
 	.tp-row[hidden] { display: none; }
 	.modal { width: min(480px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow: auto; padding: var(--s-6); border: 0; border-radius: var(--r-modal); background: var(--surface-1); color: var(--text); box-shadow: var(--shadow-modal); }
 	.modal::backdrop { background: var(--scrim); }

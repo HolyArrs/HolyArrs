@@ -35,7 +35,7 @@
 	"settings.requests.plexFriends": "Plex-barátok is",
 	"settings.requests.plexFriendsHint": "A Plexből importált barátok. A figyelőlistáikat a Plex-összekapcsolásoddal olvassuk, és minden barát Korlátai érvényesek.",
 	"settings.requests.plexFriendsNoLink": "Előbb kapcsold össze a Plexet a Beállítások › Bejelentkezés alatt.",
-	"settings.requests.plexFriendsNone": "Még senki sincs importálva a Plexből.",
+	"settings.requests.plexFriendsNone": "Még senki sincs importálva a Plexből",
 	"settings.requests.plexFriendsRead": "Figyelőlista ellenőrizve: {when}",
 	"settings.requests.plexFriendsNotYet": "A figyelőlista még nincs ellenőrizve",
 	"settings.requests.plexFriendsAsked": "Kérések: {n}",

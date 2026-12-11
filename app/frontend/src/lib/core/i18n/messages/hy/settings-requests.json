@@ -37,7 +37,7 @@
 	"settings.requests.plexFriends": "Ներառել Plex ընկերներին",
 	"settings.requests.plexFriendsHint": "Plex-ից ներմուծված ընկերները։ Նրանց դիտացանկերը կարդացվում են ձեր Plex կապի միջոցով, և կիրառվում են յուրաքանչյուր ընկերոջ սահմանները։",
 	"settings.requests.plexFriendsNoLink": "Նախ կապեք Plex-ը Կարգավորումներ › Մուտք բաժնում։",
-	"settings.requests.plexFriendsNone": "Դեռ ոչ ոք չի ներմուծվել Plex-ից։",
+	"settings.requests.plexFriendsNone": "Դեռ ոչ ոք չի ներմուծվել Plex-ից",
 	"settings.requests.plexFriendsRead": "Դիտացանկը ստուգվել է {when}",
 	"settings.requests.plexFriendsNotYet": "Դիտացանկը դեռ չի ստուգվել",
 	"settings.requests.plexFriendsAsked": "Հարցումներ՝ {n}",
