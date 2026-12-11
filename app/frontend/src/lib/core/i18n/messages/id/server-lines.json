@@ -2590,5 +2590,15 @@
 	"server.health.run-clean-up-rules": "Jalankan aturan pembersihan",
 	"server.health.search-for-missing": "Cari yang hilang",
 	"server.health.try-held-releases-again": "Coba lagi rilis yang ditahan",
-	"server.health.undo-import": "Urungkan impor"
+	"server.health.undo-import": "Urungkan impor",
+	"server.plugins.a-theme-file-can-be-up": "File tema bisa berukuran hingga 5 MB",
+	"server.plugins.send-the-theme-file-as-the": "Kirim file tema sebagai kolom formulir \"file\" (hingga 5 MB)",
+	"server.plugins.the-theme-couldn-t-be-downloaded": "Tema tidak bisa diunduh; periksa koneksi internet server ini",
+	"server.plugins.the-theme-failed-its-safety-check": "Tema gagal dalam pemeriksaan keamanan, jadi tidak dipasang: {err}",
+	"server.plugins.theme-packs-are-not-set-up": "Paket tema belum disiapkan di versi ini",
+	"server.plugins.themes-can-t-be-installed-this": "Tema tidak bisa dipasang: versi ini tidak punya daftar tema",
+	"server.plugins.this-theme-file-is-not-signed": "File tema ini tidak ditandatangani oleh HolyArrs; admin tetap bisa menambahkannya setelah konfirmasi",
+	"server.plugins.this-theme-is-not-installed": "Tema ini tidak terpasang",
+	"server.plugins.this-theme-is-not-on-the": "Tema ini tidak ada di daftar tema",
+	"server.plugins.this-theme-needs-a-newer-holyarrs": "Tema ini butuh HolyArrs yang lebih baru"
 }

@@ -2590,5 +2590,15 @@
 	"server.health.run-clean-up-rules": "Executa les regles de neteja",
 	"server.health.search-for-missing": "Cerca el que falta",
 	"server.health.try-held-releases-again": "Torna a provar els llançaments en espera",
-	"server.health.undo-import": "Desfés la importació"
+	"server.health.undo-import": "Desfés la importació",
+	"server.plugins.a-theme-file-can-be-up": "Un fitxer de tema pot ocupar fins a 5 MB",
+	"server.plugins.send-the-theme-file-as-the": "Envia el fitxer del tema com a camp de formulari \"file\" (fins a 5 MB)",
+	"server.plugins.the-theme-couldn-t-be-downloaded": "No s'ha pogut baixar el tema; comprova la connexió a internet d'aquest servidor",
+	"server.plugins.the-theme-failed-its-safety-check": "El tema no ha superat la comprovació de seguretat i no s'ha instal·lat: {err}",
+	"server.plugins.theme-packs-are-not-set-up": "Els paquets de temes no estan configurats en aquesta versió",
+	"server.plugins.themes-can-t-be-installed-this": "No es poden instal·lar temes: aquesta versió no té cap llista de temes",
+	"server.plugins.this-theme-file-is-not-signed": "Aquest fitxer de tema no està signat per HolyArrs; un administrador encara el pot afegir després de confirmar",
+	"server.plugins.this-theme-is-not-installed": "Aquest tema no està instal·lat",
+	"server.plugins.this-theme-is-not-on-the": "Aquest tema no és a la llista de temes",
+	"server.plugins.this-theme-needs-a-newer-holyarrs": "Aquest tema necessita un HolyArrs més nou"
 }

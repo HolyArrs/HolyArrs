@@ -2590,5 +2590,15 @@
 	"server.health.run-clean-up-rules": "Запустить правила очистки",
 	"server.health.search-for-missing": "Искать недостающее",
 	"server.health.try-held-releases-again": "Повторить Отложенные релизы",
-	"server.health.undo-import": "Отменить импорт"
+	"server.health.undo-import": "Отменить импорт",
+	"server.plugins.a-theme-file-can-be-up": "Файл темы может быть до 5 MB",
+	"server.plugins.send-the-theme-file-as-the": "Отправьте файл темы в поле формы \"file\" (до 5 MB)",
+	"server.plugins.the-theme-couldn-t-be-downloaded": "Не удалось скачать тему; проверьте подключение этого сервера к интернету",
+	"server.plugins.the-theme-failed-its-safety-check": "Тема не прошла проверку безопасности и не была установлена: {err}",
+	"server.plugins.theme-packs-are-not-set-up": "Пакеты тем не настроены в этой сборке",
+	"server.plugins.themes-can-t-be-installed-this": "Темы нельзя установить: в этой сборке нет списка тем",
+	"server.plugins.this-theme-file-is-not-signed": "Этот файл темы не подписан HolyArrs; администратор всё равно может добавить его после подтверждения",
+	"server.plugins.this-theme-is-not-installed": "Эта тема не установлена",
+	"server.plugins.this-theme-is-not-on-the": "Этой темы нет в списке тем",
+	"server.plugins.this-theme-needs-a-newer-holyarrs": "Этой теме нужен более новый HolyArrs"
 }

@@ -2590,5 +2590,15 @@
 	"server.health.run-clean-up-rules": "శుభ్రపరిచే నియమాలు అమలు",
 	"server.health.search-for-missing": "లేనివాటి కోసం వెతుకు",
 	"server.health.try-held-releases-again": "నిలిపివుంచిన రిలీజ్‌లు మళ్లీ ప్రయత్నించు",
-	"server.health.undo-import": "దిగుమతి అన్‌డూ"
+	"server.health.undo-import": "దిగుమతి అన్‌డూ",
+	"server.plugins.a-theme-file-can-be-up": "థీమ్ ఫైల్ 5 MB వరకు ఉండవచ్చు",
+	"server.plugins.send-the-theme-file-as-the": "థీమ్ ఫైల్‌ను ఫారమ్ ఫీల్డ్ \"file\"గా పంపండి (5 MB వరకు)",
+	"server.plugins.the-theme-couldn-t-be-downloaded": "థీమ్ డౌన్‌లోడ్ కాలేదు; ఈ సర్వర్ ఇంటర్నెట్ కనెక్షన్‌ను తనిఖీ చేయండి",
+	"server.plugins.the-theme-failed-its-safety-check": "థీమ్ భద్రతా తనిఖీలో విఫలమైంది, కాబట్టి ఇన్‌స్టాల్ కాలేదు: {err}",
+	"server.plugins.theme-packs-are-not-set-up": "ఈ బిల్డ్‌లో థీమ్ ప్యాక్‌లు సెటప్ కాలేదు",
+	"server.plugins.themes-can-t-be-installed-this": "థీమ్‌లను ఇన్‌స్టాల్ చేయలేరు: ఈ బిల్డ్‌లో థీమ్ జాబితా లేదు",
+	"server.plugins.this-theme-file-is-not-signed": "ఈ థీమ్ ఫైల్‌పై HolyArrs సంతకం లేదు; నిర్ధారించిన తర్వాత అడ్మిన్ దీన్ని ఇంకా జోడించవచ్చు",
+	"server.plugins.this-theme-is-not-installed": "ఈ థీమ్ ఇన్‌స్టాల్ కాలేదు",
+	"server.plugins.this-theme-is-not-on-the": "ఈ థీమ్ థీమ్ జాబితాలో లేదు",
+	"server.plugins.this-theme-needs-a-newer-holyarrs": "ఈ థీమ్‌కు కొత్త HolyArrs కావాలి"
 }

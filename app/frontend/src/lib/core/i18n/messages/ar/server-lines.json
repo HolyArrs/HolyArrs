@@ -2590,5 +2590,15 @@
 	"server.health.run-clean-up-rules": "تشغيل قواعد التنظيف",
 	"server.health.search-for-missing": "البحث عن الناقص",
 	"server.health.try-held-releases-again": "إعادة محاولة الإصدارات المؤجَّلة",
-	"server.health.undo-import": "التراجع عن الاستيراد"
+	"server.health.undo-import": "التراجع عن الاستيراد",
+	"server.plugins.a-theme-file-can-be-up": "يمكن أن يصل حجم ملف السمة إلى 5 MB",
+	"server.plugins.send-the-theme-file-as-the": "أرسل ملف السمة في حقل النموذج \"file\" (حتى 5 MB)",
+	"server.plugins.the-theme-couldn-t-be-downloaded": "تعذّر تنزيل السمة؛ تحقق من اتصال هذا الخادم بالإنترنت",
+	"server.plugins.the-theme-failed-its-safety-check": "فشلت السمة في فحص الأمان، لذا لم تُثبَّت: {err}",
+	"server.plugins.theme-packs-are-not-set-up": "حزم السمات غير مُعدّة في هذا الإصدار",
+	"server.plugins.themes-can-t-be-installed-this": "لا يمكن تثبيت السمات: لا توجد قائمة سمات في هذا الإصدار",
+	"server.plugins.this-theme-file-is-not-signed": "ملف السمة هذا غير موقّع من HolyArrs؛ يمكن للمسؤول إضافته بعد التأكيد",
+	"server.plugins.this-theme-is-not-installed": "هذه السمة غير مثبتة",
+	"server.plugins.this-theme-is-not-on-the": "هذه السمة ليست في قائمة السمات",
+	"server.plugins.this-theme-needs-a-newer-holyarrs": "تحتاج هذه السمة إلى إصدار أحدث من HolyArrs"
 }

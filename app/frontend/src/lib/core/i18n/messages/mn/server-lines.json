@@ -2590,5 +2590,15 @@
 	"server.health.run-clean-up-rules": "Цэвэрлэх дүрмийг ажиллуулах",
 	"server.health.search-for-missing": "Дутууг хайх",
 	"server.health.try-held-releases-again": "Түр барьсан гаргалтуудыг дахин оролдох",
-	"server.health.undo-import": "Импортыг буцаах"
+	"server.health.undo-import": "Импортыг буцаах",
+	"server.plugins.a-theme-file-can-be-up": "Загварын файл 5 MB хүртэл байж болно",
+	"server.plugins.send-the-theme-file-as-the": "Загварын файлыг \"file\" маягтын талбараар илгээнэ үү (5 MB хүртэл)",
+	"server.plugins.the-theme-couldn-t-be-downloaded": "Загварыг татаж чадсангүй; энэ серверийн интернэт холболтыг шалгана уу",
+	"server.plugins.the-theme-failed-its-safety-check": "Загвар аюулгүй байдлын шалгалтад тэнцээгүй тул суулгаагүй: {err}",
+	"server.plugins.theme-packs-are-not-set-up": "Энэ хувилбарт загварын багц тохируулаагүй байна",
+	"server.plugins.themes-can-t-be-installed-this": "Загвар суулгах боломжгүй: энэ хувилбарт загварын жагсаалт алга",
+	"server.plugins.this-theme-file-is-not-signed": "Энэ загварын файлыг HolyArrs гарын үсэг зураагүй; админ баталгаажуулсны дараа нэмж болно",
+	"server.plugins.this-theme-is-not-installed": "Энэ загвар суулгагдаагүй байна",
+	"server.plugins.this-theme-is-not-on-the": "Энэ загвар загварын жагсаалтад алга",
+	"server.plugins.this-theme-needs-a-newer-holyarrs": "Энэ загварт илүү шинэ HolyArrs хэрэгтэй"
 }

@@ -2590,5 +2590,15 @@
 	"server.health.run-clean-up-rules": "เรียกใช้กฎการล้าง",
 	"server.health.search-for-missing": "ค้นหารายการที่ขาด",
 	"server.health.try-held-releases-again": "ลองรีลีสที่พักไว้อีกครั้ง",
-	"server.health.undo-import": "เลิกทำการนำเข้า"
+	"server.health.undo-import": "เลิกทำการนำเข้า",
+	"server.plugins.a-theme-file-can-be-up": "ไฟล์ธีมมีขนาดได้สูงสุด 5 MB",
+	"server.plugins.send-the-theme-file-as-the": "ส่งไฟล์ธีมเป็นฟิลด์ฟอร์ม \"file\" (สูงสุด 5 MB)",
+	"server.plugins.the-theme-couldn-t-be-downloaded": "ดาวน์โหลดธีมไม่ได้ ตรวจสอบการเชื่อมต่ออินเทอร์เน็ตของเซิร์ฟเวอร์นี้",
+	"server.plugins.the-theme-failed-its-safety-check": "ธีมไม่ผ่านการตรวจความปลอดภัย จึงไม่ได้ติดตั้ง: {err}",
+	"server.plugins.theme-packs-are-not-set-up": "บิลด์นี้ไม่ได้ตั้งค่าแพ็กธีมไว้",
+	"server.plugins.themes-can-t-be-installed-this": "ติดตั้งธีมไม่ได้: บิลด์นี้ไม่มีรายการธีม",
+	"server.plugins.this-theme-file-is-not-signed": "ไฟล์ธีมนี้ไม่ได้ลงนามโดย HolyArrs ผู้ดูแลยังเพิ่มได้หลังจากยืนยัน",
+	"server.plugins.this-theme-is-not-installed": "ธีมนี้ยังไม่ได้ติดตั้ง",
+	"server.plugins.this-theme-is-not-on-the": "ธีมนี้ไม่อยู่ในรายการธีม",
+	"server.plugins.this-theme-needs-a-newer-holyarrs": "ธีมนี้ต้องใช้ HolyArrs เวอร์ชันใหม่กว่า"
 }

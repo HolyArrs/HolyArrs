@@ -2590,5 +2590,15 @@
 	"server.health.run-clean-up-rules": "Palaist tīrīšanas noteikumus",
 	"server.health.search-for-missing": "Meklēt trūkstošo",
 	"server.health.try-held-releases-again": "Vēlreiz mēģināt aizturētos izlaidumus",
-	"server.health.undo-import": "Atsaukt importu"
+	"server.health.undo-import": "Atsaukt importu",
+	"server.plugins.a-theme-file-can-be-up": "Tēmas fails var būt līdz 5 MB",
+	"server.plugins.send-the-theme-file-as-the": "Sūti tēmas failu kā formas lauku \"file\" (līdz 5 MB)",
+	"server.plugins.the-theme-couldn-t-be-downloaded": "Tēmu neizdevās lejupielādēt; pārbaudi šī servera interneta savienojumu",
+	"server.plugins.the-theme-failed-its-safety-check": "Tēma neizturēja drošības pārbaudi, tāpēc netika instalēta: {err}",
+	"server.plugins.theme-packs-are-not-set-up": "Tēmu pakotnes šajā versijā nav iestatītas",
+	"server.plugins.themes-can-t-be-installed-this": "Tēmas nevar instalēt: šajā versijā nav tēmu saraksta",
+	"server.plugins.this-theme-file-is-not-signed": "Šo tēmas failu nav parakstījis HolyArrs; administrators to joprojām var pievienot pēc apstiprināšanas",
+	"server.plugins.this-theme-is-not-installed": "Šī tēma nav instalēta",
+	"server.plugins.this-theme-is-not-on-the": "Šīs tēmas nav tēmu sarakstā",
+	"server.plugins.this-theme-needs-a-newer-holyarrs": "Šai tēmai vajag jaunāku HolyArrs"
 }

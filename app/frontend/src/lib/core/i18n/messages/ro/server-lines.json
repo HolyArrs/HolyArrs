@@ -2590,5 +2590,15 @@
 	"server.health.run-clean-up-rules": "Rulează regulile de curățare",
 	"server.health.search-for-missing": "Caută ce lipsește",
 	"server.health.try-held-releases-again": "Reîncearcă Lansările reținute",
-	"server.health.undo-import": "Anulează importul"
+	"server.health.undo-import": "Anulează importul",
+	"server.plugins.a-theme-file-can-be-up": "Un fișier de temă poate avea până la 5 MB",
+	"server.plugins.send-the-theme-file-as-the": "Trimite fișierul temei ca câmpul de formular \"file\" (până la 5 MB)",
+	"server.plugins.the-theme-couldn-t-be-downloaded": "Tema nu a putut fi descărcată; verifică conexiunea la internet a acestui server",
+	"server.plugins.the-theme-failed-its-safety-check": "Tema nu a trecut verificarea de siguranță, așa că nu a fost instalată: {err}",
+	"server.plugins.theme-packs-are-not-set-up": "Pachetele de teme nu sunt configurate în această versiune",
+	"server.plugins.themes-can-t-be-installed-this": "Temele nu pot fi instalate: această versiune nu are listă de teme",
+	"server.plugins.this-theme-file-is-not-signed": "Acest fișier de temă nu este semnat de HolyArrs; un admin îl poate adăuga totuși după confirmare",
+	"server.plugins.this-theme-is-not-installed": "Această temă nu este instalată",
+	"server.plugins.this-theme-is-not-on-the": "Această temă nu este în lista de teme",
+	"server.plugins.this-theme-needs-a-newer-holyarrs": "Această temă are nevoie de un HolyArrs mai nou"
 }

@@ -2590,5 +2590,15 @@
 	"server.health.run-clean-up-rules": "Käivita puhastusreeglid",
 	"server.health.search-for-missing": "Otsi puuduvat",
 	"server.health.try-held-releases-again": "Proovi ootel väljalaskeid uuesti",
-	"server.health.undo-import": "Võta import tagasi"
+	"server.health.undo-import": "Võta import tagasi",
+	"server.plugins.a-theme-file-can-be-up": "Teemafail võib olla kuni 5 MB",
+	"server.plugins.send-the-theme-file-as-the": "Saada teemafail vormiväljana \"file\" (kuni 5 MB)",
+	"server.plugins.the-theme-couldn-t-be-downloaded": "Teemat ei õnnestunud alla laadida; kontrolli selle serveri internetiühendust",
+	"server.plugins.the-theme-failed-its-safety-check": "Teema ei läbinud turvakontrolli ja seda ei paigaldatud: {err}",
+	"server.plugins.theme-packs-are-not-set-up": "Teemapakette pole selles versioonis seadistatud",
+	"server.plugins.themes-can-t-be-installed-this": "Teemasid ei saa paigaldada: selles versioonis pole teemade loendit",
+	"server.plugins.this-theme-file-is-not-signed": "See teemafail pole HolyArrsi allkirjastatud; admin saab selle pärast kinnitamist siiski lisada",
+	"server.plugins.this-theme-is-not-installed": "See teema pole paigaldatud",
+	"server.plugins.this-theme-is-not-on-the": "Seda teemat pole teemade loendis",
+	"server.plugins.this-theme-needs-a-newer-holyarrs": "See teema vajab uuemat HolyArrsi"
 }

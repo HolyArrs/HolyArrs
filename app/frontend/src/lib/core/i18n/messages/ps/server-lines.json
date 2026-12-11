@@ -2590,5 +2590,15 @@
 	"server.health.run-clean-up-rules": "د پاکولو قواعد وچلوئ",
 	"server.health.search-for-missing": "ورک توکي ولټوئ",
 	"server.health.try-held-releases-again": "ساتل شوې خپرونې بیا وازمویئ",
-	"server.health.undo-import": "راوړل بېرته واخلئ"
+	"server.health.undo-import": "راوړل بېرته واخلئ",
+	"server.plugins.a-theme-file-can-be-up": "د تیم فایل تر 5 MB پورې کېدای شي",
+	"server.plugins.send-the-theme-file-as-the": "د تیم فایل د فورم ساحې \"file\" په توګه ولېږئ (تر 5 MB پورې)",
+	"server.plugins.the-theme-couldn-t-be-downloaded": "تیم ښکته نه شو؛ د دې سرور انټرنیټ اړیکه وګورئ",
+	"server.plugins.the-theme-failed-its-safety-check": "تیم د خوندیتوب ازموینه پاس نه کړه، نو نصب نه شو: {err}",
+	"server.plugins.theme-packs-are-not-set-up": "په دې نسخه کې د تیم کڅوړې نه دي جوړې شوې",
+	"server.plugins.themes-can-t-be-installed-this": "تیمونه نصب نه شي: په دې نسخه کې د تیمونو لېست نشته",
+	"server.plugins.this-theme-file-is-not-signed": "دا تیم فایل د HolyArrs لخوا لاسلیک شوی نه دی؛ اډمین کولی شي له تایید وروسته یې بیا هم زیات کړي",
+	"server.plugins.this-theme-is-not-installed": "دا تیم نصب شوی نه دی",
+	"server.plugins.this-theme-is-not-on-the": "دا تیم د تیمونو په لېست کې نشته",
+	"server.plugins.this-theme-needs-a-newer-holyarrs": "دې تیم ته نوی HolyArrs پکار دی"
 }

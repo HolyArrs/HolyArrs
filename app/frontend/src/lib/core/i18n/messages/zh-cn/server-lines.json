@@ -2590,5 +2590,15 @@
 	"server.health.run-clean-up-rules": "运行清理规则",
 	"server.health.search-for-missing": "搜索缺失项",
 	"server.health.try-held-releases-again": "重试暂缓的资源",
-	"server.health.undo-import": "撤销导入"
+	"server.health.undo-import": "撤销导入",
+	"server.plugins.a-theme-file-can-be-up": "主题文件最大可为 5 MB",
+	"server.plugins.send-the-theme-file-as-the": "请以表单字段 \"file\" 发送主题文件（最大 5 MB）",
+	"server.plugins.the-theme-couldn-t-be-downloaded": "无法下载主题；请检查此服务器的网络连接",
+	"server.plugins.the-theme-failed-its-safety-check": "主题未通过安全检查，因此未安装：{err}",
+	"server.plugins.theme-packs-are-not-set-up": "此版本未设置主题包",
+	"server.plugins.themes-can-t-be-installed-this": "无法安装主题：此版本没有主题列表",
+	"server.plugins.this-theme-file-is-not-signed": "此主题文件未经 HolyArrs 签名；管理员确认后仍可添加",
+	"server.plugins.this-theme-is-not-installed": "此主题未安装",
+	"server.plugins.this-theme-is-not-on-the": "此主题不在主题列表中",
+	"server.plugins.this-theme-needs-a-newer-holyarrs": "此主题需要更新版本的 HolyArrs"
 }

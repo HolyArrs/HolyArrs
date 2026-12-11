@@ -2590,5 +2590,15 @@
 	"server.health.run-clean-up-rules": "Pokreni pravila čišćenja",
 	"server.health.search-for-missing": "Traži ono što nedostaje",
 	"server.health.try-held-releases-again": "Ponovno pokušaj zadržana izdanja",
-	"server.health.undo-import": "Poništi uvoz"
+	"server.health.undo-import": "Poništi uvoz",
+	"server.plugins.a-theme-file-can-be-up": "Datoteka teme može imati do 5 MB",
+	"server.plugins.send-the-theme-file-as-the": "Pošaljite datoteku teme kao polje obrasca \"file\" (do 5 MB)",
+	"server.plugins.the-theme-couldn-t-be-downloaded": "Tema se nije mogla preuzeti; provjerite internetsku vezu ovog poslužitelja",
+	"server.plugins.the-theme-failed-its-safety-check": "Tema nije prošla sigurnosnu provjeru pa nije instalirana: {err}",
+	"server.plugins.theme-packs-are-not-set-up": "Paketi tema nisu postavljeni u ovoj verziji",
+	"server.plugins.themes-can-t-be-installed-this": "Teme se ne mogu instalirati: ova verzija nema popis tema",
+	"server.plugins.this-theme-file-is-not-signed": "Ova datoteka teme nije potpisana od HolyArrs; administrator je ipak može dodati nakon potvrde",
+	"server.plugins.this-theme-is-not-installed": "Ova tema nije instalirana",
+	"server.plugins.this-theme-is-not-on-the": "Ova tema nije na popisu tema",
+	"server.plugins.this-theme-needs-a-newer-holyarrs": "Ova tema treba noviji HolyArrs"
 }

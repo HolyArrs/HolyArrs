@@ -2590,5 +2590,15 @@
 	"server.health.run-clean-up-rules": "ਸਫ਼ਾਈ ਨਿਯਮ ਚਲਾਓ",
 	"server.health.search-for-missing": "ਗੁੰਮ ਲੱਭੋ",
 	"server.health.try-held-releases-again": "ਰੋਕੀਆਂ ਰਿਲੀਜ਼ਾਂ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ",
-	"server.health.undo-import": "ਇੰਪੋਰਟ ਵਾਪਸ ਕਰੋ"
+	"server.health.undo-import": "ਇੰਪੋਰਟ ਵਾਪਸ ਕਰੋ",
+	"server.plugins.a-theme-file-can-be-up": "ਥੀਮ ਫਾਈਲ 5 MB ਤੱਕ ਹੋ ਸਕਦੀ ਹੈ",
+	"server.plugins.send-the-theme-file-as-the": "ਥੀਮ ਫਾਈਲ ਨੂੰ ਫਾਰਮ ਫੀਲਡ \"file\" ਵਜੋਂ ਭੇਜੋ (5 MB ਤੱਕ)",
+	"server.plugins.the-theme-couldn-t-be-downloaded": "ਥੀਮ ਡਾਊਨਲੋਡ ਨਹੀਂ ਹੋ ਸਕੀ; ਇਸ ਸਰਵਰ ਦਾ ਇੰਟਰਨੈੱਟ ਕਨੈਕਸ਼ਨ ਜਾਂਚੋ",
+	"server.plugins.the-theme-failed-its-safety-check": "ਥੀਮ ਸੁਰੱਖਿਆ ਜਾਂਚ ਵਿੱਚ ਫੇਲ੍ਹ ਹੋਈ, ਇਸ ਲਈ ਇੰਸਟਾਲ ਨਹੀਂ ਹੋਈ: {err}",
+	"server.plugins.theme-packs-are-not-set-up": "ਇਸ ਬਿਲਡ ਵਿੱਚ ਥੀਮ ਪੈਕ ਸੈੱਟ ਨਹੀਂ ਹਨ",
+	"server.plugins.themes-can-t-be-installed-this": "ਥੀਮਾਂ ਇੰਸਟਾਲ ਨਹੀਂ ਹੋ ਸਕਦੀਆਂ: ਇਸ ਬਿਲਡ ਵਿੱਚ ਕੋਈ ਥੀਮ ਸੂਚੀ ਨਹੀਂ",
+	"server.plugins.this-theme-file-is-not-signed": "ਇਹ ਥੀਮ ਫਾਈਲ HolyArrs ਵੱਲੋਂ ਦਸਤਖ਼ਤ ਕੀਤੀ ਨਹੀਂ ਹੈ; ਐਡਮਿਨ ਪੁਸ਼ਟੀ ਕਰਨ ਤੋਂ ਬਾਅਦ ਵੀ ਇਸਨੂੰ ਜੋੜ ਸਕਦਾ ਹੈ",
+	"server.plugins.this-theme-is-not-installed": "ਇਹ ਥੀਮ ਇੰਸਟਾਲ ਨਹੀਂ ਹੈ",
+	"server.plugins.this-theme-is-not-on-the": "ਇਹ ਥੀਮ ਥੀਮ ਸੂਚੀ ਵਿੱਚ ਨਹੀਂ ਹੈ",
+	"server.plugins.this-theme-needs-a-newer-holyarrs": "ਇਸ ਥੀਮ ਨੂੰ ਨਵਾਂ HolyArrs ਚਾਹੀਦਾ ਹੈ"
 }

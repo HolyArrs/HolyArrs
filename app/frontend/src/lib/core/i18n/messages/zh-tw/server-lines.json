@@ -2590,5 +2590,15 @@
 	"server.health.run-clean-up-rules": "執行清理規則",
 	"server.health.search-for-missing": "搜尋缺少的項目",
 	"server.health.try-held-releases-again": "重試暫緩的資源",
-	"server.health.undo-import": "復原匯入"
+	"server.health.undo-import": "復原匯入",
+	"server.plugins.a-theme-file-can-be-up": "主題檔案最大可為 5 MB",
+	"server.plugins.send-the-theme-file-as-the": "請以表單欄位 \"file\" 傳送主題檔案（最大 5 MB）",
+	"server.plugins.the-theme-couldn-t-be-downloaded": "無法下載主題；請檢查此伺服器的網路連線",
+	"server.plugins.the-theme-failed-its-safety-check": "主題未通過安全檢查，因此未安裝：{err}",
+	"server.plugins.theme-packs-are-not-set-up": "此版本未設定主題套件",
+	"server.plugins.themes-can-t-be-installed-this": "無法安裝主題：此版本沒有主題清單",
+	"server.plugins.this-theme-file-is-not-signed": "此主題檔案未經 HolyArrs 簽署；管理員確認後仍可新增",
+	"server.plugins.this-theme-is-not-installed": "此主題未安裝",
+	"server.plugins.this-theme-is-not-on-the": "此主題不在主題清單中",
+	"server.plugins.this-theme-needs-a-newer-holyarrs": "此主題需要更新版本的 HolyArrs"
 }

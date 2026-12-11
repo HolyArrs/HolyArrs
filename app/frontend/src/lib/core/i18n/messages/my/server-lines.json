@@ -2590,5 +2590,15 @@
 	"server.health.run-clean-up-rules": "ရှင်းလင်းရေး စည်းမျဉ်းများ လုပ်ဆောင်ရန်",
 	"server.health.search-for-missing": "ပျောက်နေသည်များကို ရှာရန်",
 	"server.health.try-held-releases-again": "ဆိုင်းထားသော ထုတ်ဝေမှုများ ထပ်ကြိုးစားရန်",
-	"server.health.undo-import": "Import ပြန်ဖျက်ရန်"
+	"server.health.undo-import": "Import ပြန်ဖျက်ရန်",
+	"server.plugins.a-theme-file-can-be-up": "အပြင်အဆင်ဖိုင်သည် 5 MB အထိ ဖြစ်နိုင်သည်",
+	"server.plugins.send-the-theme-file-as-the": "အပြင်အဆင်ဖိုင်ကို ဖောင်အကွက် \"file\" အဖြစ် ပို့ပါ (5 MB အထိ)",
+	"server.plugins.the-theme-couldn-t-be-downloaded": "အပြင်အဆင်ကို ဒေါင်းလုဒ်လုပ်၍ မရပါ; ဤဆာဗာ၏ အင်တာနက်ချိတ်ဆက်မှုကို စစ်ဆေးပါ",
+	"server.plugins.the-theme-failed-its-safety-check": "အပြင်အဆင်သည် ဘေးကင်းရေးစစ်ဆေးမှု မအောင်သဖြင့် ထည့်သွင်းမထားပါ: {err}",
+	"server.plugins.theme-packs-are-not-set-up": "ဤဗားရှင်းတွင် အပြင်အဆင်အစုများ သတ်မှတ်မထားပါ",
+	"server.plugins.themes-can-t-be-installed-this": "အပြင်အဆင်များ ထည့်သွင်း၍ မရပါ: ဤဗားရှင်းတွင် အပြင်အဆင်စာရင်း မရှိပါ",
+	"server.plugins.this-theme-file-is-not-signed": "ဤအပြင်အဆင်ဖိုင်ကို HolyArrs က လက်မှတ်မထိုးထားပါ; အက်ဒမင်က အတည်ပြုပြီးနောက် ထည့်နိုင်ပါသေးသည်",
+	"server.plugins.this-theme-is-not-installed": "ဤအပြင်အဆင်ကို ထည့်သွင်းမထားပါ",
+	"server.plugins.this-theme-is-not-on-the": "ဤအပြင်အဆင်သည် အပြင်အဆင်စာရင်းတွင် မရှိပါ",
+	"server.plugins.this-theme-needs-a-newer-holyarrs": "ဤအပြင်အဆင်အတွက် HolyArrs ဗားရှင်းအသစ် လိုအပ်သည်"
 }

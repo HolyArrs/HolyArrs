@@ -2590,5 +2590,15 @@
 	"server.health.run-clean-up-rules": "Exekutatu garbiketa-arauak",
 	"server.health.search-for-missing": "Bilatu falta dena",
 	"server.health.try-held-releases-again": "Saiatu berriro atxikitako argitalpenekin",
-	"server.health.undo-import": "Desegin inportazioa"
+	"server.health.undo-import": "Desegin inportazioa",
+	"server.plugins.a-theme-file-can-be-up": "Gai-fitxategi batek 5 MB izan ditzake gehienez",
+	"server.plugins.send-the-theme-file-as-the": "Bidali gai-fitxategia \"file\" inprimaki-eremu gisa (5 MB gehienez)",
+	"server.plugins.the-theme-couldn-t-be-downloaded": "Ezin izan da gaia deskargatu; egiaztatu zerbitzari honen interneteko konexioa",
+	"server.plugins.the-theme-failed-its-safety-check": "Gaiak ez du segurtasun-egiaztapena gainditu, eta ez da instalatu: {err}",
+	"server.plugins.theme-packs-are-not-set-up": "Gai-paketeak ez daude konfiguratuta bertsio honetan",
+	"server.plugins.themes-can-t-be-installed-this": "Ezin da gairik instalatu: bertsio honek ez du gai-zerrendarik",
+	"server.plugins.this-theme-file-is-not-signed": "Gai-fitxategi hau ez dago HolyArrs-ek sinatuta; administratzaile batek gehi dezake berretsi ondoren",
+	"server.plugins.this-theme-is-not-installed": "Gai hau ez dago instalatuta",
+	"server.plugins.this-theme-is-not-on-the": "Gai hau ez dago gai-zerrendan",
+	"server.plugins.this-theme-needs-a-newer-holyarrs": "Gai honek HolyArrs berriagoa behar du"
 }
