@@ -85,5 +85,6 @@ export { createSigninWays } from './signin-ways.svelte.ts';
 export { default as NewPeopleCard } from './NewPeopleCard.svelte';
 export type { NewPeople } from './NewPeopleCard.svelte';
 export { default as ThemePicker } from './ThemePicker.svelte';
+export { default as ThemeHub } from './ThemeHub.svelte';
 export { default as ThemeAdmin } from './ThemeAdmin.svelte';
 export { loadAccountTheme, useSigninTheme, recentThemes, knownTheme, switchTheme, setPosterColour, usePoster, loadOwnThemes } from './theme.svelte.ts';
