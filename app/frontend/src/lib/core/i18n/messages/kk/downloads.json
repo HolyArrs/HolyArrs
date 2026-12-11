@@ -1021,7 +1021,7 @@
 	"downloads.pr.proper.prefer_only.label": "Түзетілгенді артық көру, бірақ ол үшін алмастырмау",
 	"downloads.pr.proper.same_group_only.desc": "Ағымдағы файлды тек оны жасаған топтың түзетілген көшірмесі алмастырады.",
 	"downloads.pr.proper.same_group_only.label": "Тек сол топтың түзетуі",
-	"downloads.pr.proper.take_any.desc": "Сол сатының түзетілген қайта релизі файлды жеткілікті болса да алмастырады.",
+	"downloads.pr.proper.take_any.desc": "Сол сатының түзетілген қайта релизі файлды жеткілікті болса да алмастырады. Басқа топтың көшірмесі кемінде сонша ұпай жинауы да керек.",
 	"downloads.pr.proper.take_any.label": "Кез келген түзетілген көшірмемен алмастыру",
 	"downloads.pr.removedTrait": "Жойылған өз белгіңіз",
 	"downloads.pr.steps.1080p_bluray": "1080p Blu-ray",

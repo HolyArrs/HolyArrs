@@ -972,7 +972,7 @@
 	"downloads.pr.proper.prefer_only.label": "Piliin ang mga naayos na kopya, huwag palitan para sa isa",
 	"downloads.pr.proper.same_group_only.desc": "Ang naayos na kopya lang mula sa group na gumawa ng kasalukuyang file ang papalit dito.",
 	"downloads.pr.proper.same_group_only.label": "Ayos lang mula sa parehong group",
-	"downloads.pr.proper.take_any.desc": "Ang naayos na re-release ng parehong hakbang ay papalit sa file, kahit sapat na ito.",
+	"downloads.pr.proper.take_any.desc": "Ang naayos na re-release ng parehong hakbang ay papalit sa file, kahit sapat na ito. Kung galing sa ibang group, dapat hindi rin bababa ang puntos nito.",
 	"downloads.pr.proper.take_any.label": "Palitan ng anumang naayos na kopya",
 	"downloads.pr.removedTrait": "Katangian mo na naalis na",
 	"downloads.pr.steps.1080p_bluray": "1080p Blu-ray",

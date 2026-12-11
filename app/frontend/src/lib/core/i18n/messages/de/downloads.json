@@ -1005,7 +1005,7 @@
 	"downloads.pr.proper.prefer_only.label": "Korrigierte Kopien bevorzugen, nie dafür ersetzen",
 	"downloads.pr.proper.same_group_only.desc": "Eine Datei wird nur durch eine korrigierte Kopie von der Gruppe ersetzt, die sie gemacht hat.",
 	"downloads.pr.proper.same_group_only.label": "Nur eine Korrektur von derselben Gruppe",
-	"downloads.pr.proper.take_any.desc": "Ein korrigiertes Re-Release derselben Stufe ersetzt die Datei, auch wenn sie schon gut genug ist.",
+	"downloads.pr.proper.take_any.desc": "Ein korrigiertes Re-Release derselben Stufe ersetzt die Datei, auch wenn sie schon gut genug ist. Eine von einer anderen Gruppe muss außerdem mindestens ebenso viele Punkte erreichen.",
 	"downloads.pr.proper.take_any.label": "Durch jede korrigierte Kopie ersetzen",
 	"downloads.pr.removedTrait": "Ein entferntes eigenes Merkmal",
 	"downloads.pr.steps.1080p_bluray": "1080p Blu-ray",

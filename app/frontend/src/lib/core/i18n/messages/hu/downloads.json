@@ -972,7 +972,7 @@
 	"downloads.pr.proper.prefer_only.label": "A javított másolat előnyben, de nem cserél le miatta",
 	"downloads.pr.proper.same_group_only.desc": "Csak az aktuális fájlt készítő csoport javított másolata váltja le.",
 	"downloads.pr.proper.same_group_only.label": "Csak ugyanattól a csoporttól való javítás",
-	"downloads.pr.proper.take_any.desc": "Ugyanazon lépcső javított újrakiadása lecseréli a fájlt, akkor is, ha az már elég jó.",
+	"downloads.pr.proper.take_any.desc": "Ugyanazon lépcső javított újrakiadása lecseréli a fájlt, akkor is, ha az már elég jó. Más csoport példányának legalább ugyanannyi pontot is el kell érnie.",
 	"downloads.pr.proper.take_any.label": "Csere bármely javított másolattal",
 	"downloads.pr.removedTrait": "Egy eltávolított saját jellemzője",
 	"downloads.pr.steps.1080p_bluray": "1080p Blu-ray",

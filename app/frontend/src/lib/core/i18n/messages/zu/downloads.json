@@ -1021,7 +1021,7 @@
 	"downloads.pr.proper.prefer_only.label": "Khetha amakhophi alungisiwe, ungalokothi ushintshe ngawo",
 	"downloads.pr.proper.same_group_only.desc": "Kuphela ikhophi elungisiwe evela eqenjini elenze ifayela lamanje elithatha isikhundla salo.",
 	"downloads.pr.proper.same_group_only.label": "Kuphela ukulungisa okuvela eqenjini elifanayo",
-	"downloads.pr.proper.take_any.desc": "I-release elungisiwe yesinyathelo esifanayo ithatha isikhundla sefayela, ngisho noma selanele.",
+	"downloads.pr.proper.take_any.desc": "I-release elungisiwe yesinyathelo esifanayo ithatha isikhundla sefayela, ngisho noma selanele. Eyelinye iqembu kufanele futhi ithole okungenani amaphuzu alinganayo.",
 	"downloads.pr.proper.take_any.label": "Shintsha nganoma iyiphi ikhophi elungisiwe",
 	"downloads.pr.removedTrait": "Uphawu lwakho olususiwe",
 	"downloads.pr.steps.1080p_bluray": "1080p Blu-ray",

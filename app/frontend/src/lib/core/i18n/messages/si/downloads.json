@@ -1021,7 +1021,7 @@
 	"downloads.pr.proper.prefer_only.label": "නිවැරදි කළ පිටපත්වලට කැමති වන්න, ඒ සඳහා කිසි විටෙක ප්‍රතිස්ථාපනය නොකරන්න",
 	"downloads.pr.proper.same_group_only.desc": "වත්මන් ගොනුව සෑදූ කණ්ඩායමේ නිවැරදි කළ පිටපතක් පමණක් එය ප්‍රතිස්ථාපනය කරයි.",
 	"downloads.pr.proper.same_group_only.label": "එකම කණ්ඩායමේ නිවැරදි කිරීමක් පමණි",
-	"downloads.pr.proper.take_any.desc": "එකම පියවරේ නිවැරදි කළ නැවත නිකුතුවක් ගොනුව ප්‍රතිස්ථාපනය කරයි, එය ප්‍රමාණවත් වූ පසුවත්.",
+	"downloads.pr.proper.take_any.desc": "එකම පියවරේ නිවැරදි කළ නැවත නිකුතුවක් ගොනුව ප්‍රතිස්ථාපනය කරයි, එය ප්‍රමාණවත් වූ පසුවත්. වෙනත් කණ්ඩායමක පිටපතකට අවම වශයෙන් එම ලකුණු ගණනවත් තිබිය යුතුය.",
 	"downloads.pr.proper.take_any.label": "ඕනෑම නිවැරදි කළ පිටපතකින් ප්‍රතිස්ථාපනය කරන්න",
 	"downloads.pr.removedTrait": "ඉවත් කළ ඔබේ ලක්ෂණයක්",
 	"downloads.pr.steps.1080p_bluray": "1080p Blu-ray",

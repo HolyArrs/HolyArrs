@@ -1021,7 +1021,7 @@
 	"downloads.pr.proper.prefer_only.label": "સુધારેલી નકલો પસંદ કરો, તેના માટે ક્યારેય બદલો નહીં",
 	"downloads.pr.proper.same_group_only.desc": "વર્તમાન ફાઇલ બનાવનાર જૂથની સુધારેલી નકલ જ તેને બદલે છે.",
 	"downloads.pr.proper.same_group_only.label": "માત્ર એ જ જૂથનો સુધારો",
-	"downloads.pr.proper.take_any.desc": "એ જ પગલાની સુધારેલી ફરી-રિલીઝ ફાઇલને બદલે છે, પૂરતી સારી થયા પછી પણ.",
+	"downloads.pr.proper.take_any.desc": "એ જ પગલાની સુધારેલી ફરી-રિલીઝ ફાઇલને બદલે છે, પૂરતી સારી થયા પછી પણ. બીજા જૂથની નકલને ઓછામાં ઓછા એટલા જ પોઇન્ટ પણ મળવા જોઈએ.",
 	"downloads.pr.proper.take_any.label": "કોઈ પણ સુધારેલી નકલથી બદલો",
 	"downloads.pr.removedTrait": "તમારું દૂર કરેલું લક્ષણ",
 	"downloads.pr.steps.1080p_bluray": "1080p Blu-ray",

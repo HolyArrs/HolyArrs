@@ -1021,7 +1021,7 @@
 	"downloads.pr.proper.prefer_only.label": "የተስተካከሉ ቅጂዎችን ምረጥ፣ ለእነሱ በጭራሽ አትተካ",
 	"downloads.pr.proper.same_group_only.desc": "የአሁኑን ፋይል ከሠራው ቡድን የመጣ የተስተካከለ ቅጂ ብቻ ይተካዋል።",
 	"downloads.pr.proper.same_group_only.label": "ከተመሳሳይ ቡድን የመጣ ማስተካከያ ብቻ",
-	"downloads.pr.proper.take_any.desc": "የተመሳሳይ ደረጃ የተስተካከለ ዳግም ልቀት ፋይሉን ይተካል፣ በቂ ከሆነም በኋላ።",
+	"downloads.pr.proper.take_any.desc": "የተመሳሳይ ደረጃ የተስተካከለ ዳግም ልቀት ፋይሉን ይተካል፣ በቂ ከሆነም በኋላ። ከሌላ ቡድን የመጣ ቅጂ ደግሞ ቢያንስ እኩል ነጥብ ማግኘት አለበት።",
 	"downloads.pr.proper.take_any.label": "በማንኛውም የተስተካከለ ቅጂ ተካ",
 	"downloads.pr.removedTrait": "የተወገደ የእርስዎ ባሕሪ",
 	"downloads.pr.steps.1080p_bluray": "1080p Blu-ray",

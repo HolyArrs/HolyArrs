@@ -1021,7 +1021,7 @@
 	"downloads.pr.proper.prefer_only.label": "Preferisci le copie corrette, ma non sostituire per una",
 	"downloads.pr.proper.same_group_only.desc": "Solo una copia corretta dal gruppo che ha fatto il file attuale lo sostituisce.",
 	"downloads.pr.proper.same_group_only.label": "Solo una correzione dallo stesso gruppo",
-	"downloads.pr.proper.take_any.desc": "Una nuova uscita corretta della stessa fase sostituisce il file, anche se è già abbastanza buono.",
+	"downloads.pr.proper.take_any.desc": "Una nuova uscita corretta della stessa fase sostituisce il file, anche se è già abbastanza buono. Se è di un altro gruppo, deve anche avere almeno gli stessi punti.",
 	"downloads.pr.proper.take_any.label": "Sostituisci con qualsiasi copia corretta",
 	"downloads.pr.removedTrait": "Un tuo tratto che è stato rimosso",
 	"downloads.pr.steps.1080p_bluray": "Blu-ray 1080p",

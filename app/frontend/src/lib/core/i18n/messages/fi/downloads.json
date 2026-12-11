@@ -972,7 +972,7 @@
 	"downloads.pr.proper.prefer_only.label": "Suosi korjattuja kopioita, älä koskaan korvaa niiden vuoksi",
 	"downloads.pr.proper.same_group_only.desc": "Vain nykyisen tiedoston tehneen ryhmän korjattu kopio korvaa sen.",
 	"downloads.pr.proper.same_group_only.label": "Vain saman ryhmän korjaus",
-	"downloads.pr.proper.take_any.desc": "Saman portaan korjattu uudelleenjulkaisu korvaa tiedoston, vaikka se olisi jo riittävän hyvä.",
+	"downloads.pr.proper.take_any.desc": "Saman portaan korjattu uudelleenjulkaisu korvaa tiedoston, vaikka se olisi jo riittävän hyvä. Toisen ryhmän kopion pitää myös saada vähintään yhtä monta pistettä.",
 	"downloads.pr.proper.take_any.label": "Korvaa millä tahansa korjatulla kopiolla",
 	"downloads.pr.removedTrait": "Poistettu oma ominaisuutesi",
 	"downloads.pr.steps.1080p_bluray": "1080p Blu-ray",

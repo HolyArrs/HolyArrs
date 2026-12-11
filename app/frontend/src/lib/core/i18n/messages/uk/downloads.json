@@ -1005,7 +1005,7 @@
 	"downloads.pr.proper.prefer_only.label": "Віддавати перевагу виправленим копіям, але не замінювати через них",
 	"downloads.pr.proper.same_group_only.desc": "Поточний файл замінює лише виправлена копія від групи, що зробила його.",
 	"downloads.pr.proper.same_group_only.label": "Лише виправлення від тієї самої групи",
-	"downloads.pr.proper.take_any.desc": "Виправлений повторний випуск того самого кроку замінює файл, нави якщо він уже достатньо хороший.",
+	"downloads.pr.proper.take_any.desc": "Виправлений повторний випуск того самого кроку замінює файл, нави якщо він уже достатньо хороший. Копія від іншої групи має також набирати щонайменше стільки ж балів.",
 	"downloads.pr.proper.take_any.label": "Замінювати будь-якою виправленою копією",
 	"downloads.pr.removedTrait": "Видалена твоя ознака",
 	"downloads.pr.steps.1080p_bluray": "1080p Blu-ray",

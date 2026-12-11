@@ -972,7 +972,7 @@
 	"downloads.pr.proper.prefer_only.label": "ชอบสำเนาที่แก้ไขแล้ว ไม่แทนที่เพราะมัน",
 	"downloads.pr.proper.same_group_only.desc": "เฉพาะสำเนาที่แก้ไขแล้วจากกลุ่มที่ทำไฟล์ปัจจุบันเท่านั้นที่แทนที่",
 	"downloads.pr.proper.same_group_only.label": "เฉพาะการแก้ไขจากกลุ่มเดียวกัน",
-	"downloads.pr.proper.take_any.desc": "การวางจำหน่ายซ้ำที่แก้ไขแล้วในขั้นเดียวกันแทนที่ไฟล์ แม้ไฟล์จะดีพอแล้ว",
+	"downloads.pr.proper.take_any.desc": "การวางจำหน่ายซ้ำที่แก้ไขแล้วในขั้นเดียวกันแทนที่ไฟล์ แม้ไฟล์จะดีพอแล้ว สำเนาจากกลุ่มอื่นต้องได้คะแนนไม่น้อยกว่าเดิมด้วย",
 	"downloads.pr.proper.take_any.label": "แทนที่ด้วยสำเนาที่แก้ไขแล้วทุกชนิด",
 	"downloads.pr.removedTrait": "ลักษณะของคุณที่ถูกลบ",
 	"downloads.pr.steps.1080p_bluray": "1080p Blu-ray",

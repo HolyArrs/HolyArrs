@@ -972,7 +972,7 @@
 	"downloads.pr.proper.prefer_only.label": "Föredra rättade kopior, ersätt aldrig för en",
 	"downloads.pr.proper.same_group_only.desc": "Bara en rättad kopia från gruppen som gjorde den nuvarande filen ersätter den.",
 	"downloads.pr.proper.same_group_only.label": "Bara en rättning från samma grupp",
-	"downloads.pr.proper.take_any.desc": "En rättad nyutgåva på samma steg ersätter filen, även när den redan är tillräckligt bra.",
+	"downloads.pr.proper.take_any.desc": "En rättad nyutgåva på samma steg ersätter filen, även när den redan är tillräckligt bra. En kopia från en annan grupp måste också få minst lika många poäng.",
 	"downloads.pr.proper.take_any.label": "Ersätt med vilken rättad kopia som helst",
 	"downloads.pr.removedTrait": "En egenskap av dig som tagits bort",
 	"downloads.pr.steps.1080p_bluray": "1080p Blu-ray",

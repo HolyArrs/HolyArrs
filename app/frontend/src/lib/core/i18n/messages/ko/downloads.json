@@ -1005,7 +1005,7 @@
 	"downloads.pr.proper.prefer_only.label": "수정본 선호, 교체는 안 함",
 	"downloads.pr.proper.same_group_only.desc": "현재 파일을 만든 그룹의 수정본만 그 파일을 대체합니다.",
 	"downloads.pr.proper.same_group_only.label": "같은 그룹의 수정본만",
-	"downloads.pr.proper.take_any.desc": "같은 단계의 수정 재출시본은 충분한 품질이어도 파일을 대체합니다.",
+	"downloads.pr.proper.take_any.desc": "같은 단계의 수정 재출시본은 충분한 품질이어도 파일을 대체합니다. 다른 그룹의 것은 점수도 같거나 높아야 합니다.",
 	"downloads.pr.proper.take_any.label": "모든 수정본으로 교체",
 	"downloads.pr.removedTrait": "제거된 내 특성",
 	"downloads.pr.steps.1080p_bluray": "1080p 블루레이",

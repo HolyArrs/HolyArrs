@@ -1021,7 +1021,7 @@
 	"downloads.pr.proper.prefer_only.label": "Tuzatilgan nusxalarni afzal ko'rish, ular uchun almashtirmaslik",
 	"downloads.pr.proper.same_group_only.desc": "Faqat joriy faylni yaratgan guruhning tuzatilgan nusxasi uni almashtiradi.",
 	"downloads.pr.proper.same_group_only.label": "Faqat shu guruhdan tuzatish",
-	"downloads.pr.proper.take_any.desc": "Shu pog'onaning tuzatilgan qayta relizi faylni almashtiradi, hatto u yetarli bo'lsa ham.",
+	"downloads.pr.proper.take_any.desc": "Shu pog'onaning tuzatilgan qayta relizi faylni almashtiradi, hatto u yetarli bo'lsa ham. Boshqa guruhning nusxasi kamida shuncha ball ham to‘plashi kerak.",
 	"downloads.pr.proper.take_any.label": "Istalgan tuzatilgan nusxa bilan almashtirish",
 	"downloads.pr.removedTrait": "Olib tashlangan belgingiz",
 	"downloads.pr.steps.1080p_bluray": "1080p Blu-ray",

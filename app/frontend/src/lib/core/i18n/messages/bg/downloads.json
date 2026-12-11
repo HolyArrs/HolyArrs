@@ -972,7 +972,7 @@
 	"downloads.pr.proper.prefer_only.label": "Предпочитане на поправените копия, без замяна заради тях",
 	"downloads.pr.proper.same_group_only.desc": "Само поправено копие от групата, направила текущия файл, го замества.",
 	"downloads.pr.proper.same_group_only.label": "Само поправка от същата група",
-	"downloads.pr.proper.take_any.desc": "Поправено повторно издание на същата стъпка замества файла, дори когато е достатъчно добър.",
+	"downloads.pr.proper.take_any.desc": "Поправено повторно издание на същата стъпка замества файла, дори когато е достатъчно добър. Копие от друга група трябва и да събира поне толкова точки.",
 	"downloads.pr.proper.take_any.label": "Замяна с всяко поправено копие",
 	"downloads.pr.removedTrait": "Ваш признак, който е бил премахнат",
 	"downloads.pr.steps.1080p_bluray": "1080p Blu-ray",

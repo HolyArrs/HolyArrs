@@ -972,7 +972,7 @@
 	"downloads.pr.proper.prefer_only.label": "優先選修正版，但絕不為它替換檔案",
 	"downloads.pr.proper.same_group_only.desc": "只有來自製作目前檔案的發佈組的修正版才會替換它。",
 	"downloads.pr.proper.same_group_only.label": "只接受同一發佈組的修正版",
-	"downloads.pr.proper.take_any.desc": "同一檔位的修正重發版會替換檔案，即使檔案已經達標。",
+	"downloads.pr.proper.take_any.desc": "同一檔位的修正重發版會替換檔案，即使檔案已經達標。來自其他發佈組的版本，得分也不得低於目前檔案。",
 	"downloads.pr.proper.take_any.label": "用任何修正版替換",
 	"downloads.pr.removedTrait": "你已移除的特徵",
 	"downloads.pr.steps.1080p_bluray": "1080p 藍光",

@@ -972,7 +972,7 @@
 	"downloads.pr.proper.prefer_only.label": "Преферирај исправљене копије, никад не замењуј због њих",
 	"downloads.pr.proper.same_group_only.desc": "Тренутну датотеку замењује само исправљена копија од групе која је направила тренутну.",
 	"downloads.pr.proper.same_group_only.label": "Само исправка од исте групе",
-	"downloads.pr.proper.take_any.desc": "Исправљено поновно издање истог корака замењује датотеку, чак и кад је већ довољно добра.",
+	"downloads.pr.proper.take_any.desc": "Исправљено поновно издање истог корака замењује датотеку, чак и кад је већ довољно добра. Копија од друге групе мора имати и бар исто толико бодова.",
 	"downloads.pr.proper.take_any.label": "Замени било којом исправљеном копијом",
 	"downloads.pr.removedTrait": "Твоја особина која је уклоњена",
 	"downloads.pr.steps.1080p_bluray": "1080p Blu-ray",

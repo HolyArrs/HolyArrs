@@ -1021,7 +1021,7 @@
 	"downloads.pr.proper.prefer_only.label": "ಸರಿಪಡಿಸಿದ ಪ್ರತಿಗಳಿಗೆ ಆದ್ಯತೆ, ಅದಕ್ಕಾಗಿ ಎಂದಿಗೂ ಬದಲಿಸಬೇಡಿ",
 	"downloads.pr.proper.same_group_only.desc": "ಈಗಿನ ಫೈಲ್ ಮಾಡಿದ ಗುಂಪಿನ ಸರಿಪಡಿಸಿದ ಪ್ರತಿ ಮಾತ್ರ ಅದನ್ನು ಬದಲಿಸುತ್ತದೆ.",
 	"downloads.pr.proper.same_group_only.label": "ಅದೇ ಗುಂಪಿನ ಸರಿಪಡಿಕೆ ಮಾತ್ರ",
-	"downloads.pr.proper.take_any.desc": "ಅದೇ ಹಂತದ ಸರಿಪಡಿಸಿದ ಮರು-ರಿಲೀಸ್, ಸಾಕಷ್ಟು ಉತ್ತಮವಾದ ನಂತರವೂ, ಫೈಲ್ ಅನ್ನು ಬದಲಿಸುತ್ತದೆ.",
+	"downloads.pr.proper.take_any.desc": "ಅದೇ ಹಂತದ ಸರಿಪಡಿಸಿದ ಮರು-ರಿಲೀಸ್, ಸಾಕಷ್ಟು ಉತ್ತಮವಾದ ನಂತರವೂ, ಫೈಲ್ ಅನ್ನು ಬದಲಿಸುತ್ತದೆ. ಬೇರೆ ಗುಂಪಿನ ಪ್ರತಿಯು ಕನಿಷ್ಠ ಅಷ್ಟೇ ಅಂಕಗಳನ್ನೂ ಪಡೆಯಬೇಕು.",
 	"downloads.pr.proper.take_any.label": "ಯಾವುದೇ ಸರಿಪಡಿಸಿದ ಪ್ರತಿಯಿಂದ ಬದಲಿಸಿ",
 	"downloads.pr.removedTrait": "ತೆಗೆದುಹಾಕಿದ ನಿಮ್ಮ ಲಕ್ಷಣ",
 	"downloads.pr.steps.1080p_bluray": "1080p Blu-ray",

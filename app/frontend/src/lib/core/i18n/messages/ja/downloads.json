@@ -1005,7 +1005,7 @@
 	"downloads.pr.proper.prefer_only.label": "修正版を優先するが、置き換えはしない",
 	"downloads.pr.proper.same_group_only.desc": "現在のファイルを作ったグループの修正版だけが、それを置き換えます。",
 	"downloads.pr.proper.same_group_only.label": "同じグループの修正版のみ",
-	"downloads.pr.proper.take_any.desc": "同じステップの修正版が再リリースされたら、十分な品質になっていてもファイルを置き換えます。",
+	"downloads.pr.proper.take_any.desc": "同じステップの修正版が再リリースされたら、十分な品質になっていてもファイルを置き換えます。別のグループのものは、ポイントが同じ以上である必要もあります。",
 	"downloads.pr.proper.take_any.label": "どの修正版でも置き換える",
 	"downloads.pr.removedTrait": "削除された自分の特性",
 	"downloads.pr.steps.1080p_bluray": "1080p Blu-ray",
