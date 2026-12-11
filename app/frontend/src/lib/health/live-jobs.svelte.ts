@@ -58,6 +58,9 @@ export class LiveJobs {
 
 	// Falls back to the kind with spaces when no row names it.
 	nameOf(kind: string): string {
+		// A Job without a schedule has no row, and its finished runs carry only the kind.
+		if (kind === 'migrate_move') return say('core.settings.move.label');
+		if (kind === 'migrate_undo') return say('settings.move.undoMove');
 		return this.names[kind] ?? kind.replace(/_/g, ' ');
 	}
 	learn(rows: StatusRow[]) {
@@ -85,7 +88,7 @@ export class LiveJobs {
 	// Newest first.
 	finished = $derived(this.history.filter((j) => j.EndedAt && j.State !== 'running' && j.State !== 'queued').sort((a, b) => t(b.EndedAt) - t(a.EndedAt)));
 	log = $derived.by((): LogEntry[] => {
-		const now: LogEntry[] = this.running.map((j) => ({ key: `r${j.id}`, at: t(j.started_at ?? j.queued_at), name: j.label, text: j.note || say('health.live.working'), tone: 'info' }));
+		const now: LogEntry[] = this.running.map((j) => ({ key: `r${j.id}`, at: t(j.started_at ?? j.queued_at), name: this.nameOf(j.kind), text: j.note || say('health.live.working'), tone: 'info' }));
 		const past: LogEntry[] = this.finished.slice(0, 12).map((j) => ({
 			key: `h${j.ID}`,
 			at: t(j.EndedAt),
