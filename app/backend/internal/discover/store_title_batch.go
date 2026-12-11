@@ -8,6 +8,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/requests"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/shows"
 )
 
 // titleBatch holds the movie Slots (with their Downloads and Files) and the
@@ -52,34 +53,36 @@ func (h *ViewHandlers) WithTitleBatch(ctx context.Context, selection mediafiles.
 	if err := rows.Err(); err != nil {
 		return ctx, err
 	}
-	movieSlots := "item_id IN (SELECT i.id" + movieItems + ")"
-	ss, err := database.Select[mediafiles.Slot](ctx, db, "slots", movieSlots+" ORDER BY id", args...)
-	if err != nil {
-		return ctx, err
-	}
-	for _, s := range ss {
-		b.slots[itemTitle[s.ItemID]] = append(b.slots[itemTitle[s.ItemID]], s)
-	}
-	ds, err := database.Select[domain.Download](ctx, db, "downloads", "id IN (SELECT active_download_id FROM slots WHERE "+movieSlots+")", args...)
-	if err != nil {
-		return ctx, err
-	}
-	for _, d := range ds {
-		b.downloads[d.ID] = d
-	}
-	fs, err := database.Select[mediafiles.File](ctx, db, "files", "id IN (SELECT file_id FROM slots WHERE "+movieSlots+")", args...)
-	if err != nil {
-		return ctx, err
-	}
-	for _, f := range fs {
-		b.files[f.ID] = f
-	}
-	vs, err := database.Select[mediafiles.Version](ctx, db, "versions", "title_id IN (SELECT id FROM titles WHERE kind = 'movie')"+selection.And("title_id"), args...)
-	if err != nil {
-		return ctx, err
-	}
-	for _, v := range vs {
-		b.labels[v.ID] = v
+	if len(itemTitle) > 0 {
+		movieSlots := "item_id IN (SELECT i.id" + movieItems + ")"
+		ss, err := database.Select[mediafiles.Slot](ctx, db, "slots", movieSlots+" ORDER BY id", args...)
+		if err != nil {
+			return ctx, err
+		}
+		for _, s := range ss {
+			b.slots[itemTitle[s.ItemID]] = append(b.slots[itemTitle[s.ItemID]], s)
+		}
+		ds, err := database.Select[domain.Download](ctx, db, "downloads", "id IN (SELECT active_download_id FROM slots WHERE "+movieSlots+")", args...)
+		if err != nil {
+			return ctx, err
+		}
+		for _, d := range ds {
+			b.downloads[d.ID] = d
+		}
+		fs, err := database.Select[mediafiles.File](ctx, db, "files", "id IN (SELECT file_id FROM slots WHERE "+movieSlots+")", args...)
+		if err != nil {
+			return ctx, err
+		}
+		for _, f := range fs {
+			b.files[f.ID] = f
+		}
+		vs, err := database.Select[mediafiles.Version](ctx, db, "versions", "title_id IN (SELECT id FROM titles WHERE kind = 'movie')"+selection.And("title_id"), args...)
+		if err != nil {
+			return ctx, err
+		}
+		for _, v := range vs {
+			b.labels[v.ID] = v
+		}
 	}
 	// Asks: the same rules as titleAsks, in one read.
 	who, ok := webserver.From(ctx)
@@ -103,6 +106,32 @@ func (h *ViewHandlers) WithTitleBatch(ctx context.Context, selection mediafiles.
 		}
 	}
 	return context.WithValue(ctx, titleBatchKey{}, b), nil
+}
+
+type showBatchKey struct{}
+
+func showBatchOf(ctx context.Context) map[int64]*shows.Info {
+	m, _ := ctx.Value(showBatchKey{}).(map[int64]*shows.Info)
+	return m
+}
+
+// WithShowBatch reads show summaries for every show in ts in a fixed number of
+// queries and keeps them on ctx so View avoids per-show queries.
+func WithShowBatch(ctx context.Context, db database.Lister, ts []mediafiles.Title) (context.Context, error) {
+	var showTitles []mediafiles.Title
+	for _, t := range ts {
+		if t.Kind == "show" {
+			showTitles = append(showTitles, t)
+		}
+	}
+	if len(showTitles) == 0 {
+		return ctx, nil
+	}
+	infos, err := shows.InfosOf(ctx, db, showTitles)
+	if err != nil {
+		return ctx, err
+	}
+	return context.WithValue(ctx, showBatchKey{}, infos), nil
 }
 
 // asksFor answers a Title's asks from the batch (never nil, as Views).
