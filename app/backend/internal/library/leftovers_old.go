@@ -34,53 +34,74 @@ type OldEpisode struct {
 // On a fresh import the old app's list wins over the numbers in a file
 // name: a file it puts elsewhere moves, a file whose episode is another one
 // (other name, other day) is let go, and so is a file in the way. Otherwise
-// (the show was here already) only waiting files take empty episodes. It
-// returns how many files were placed.
-func (s *Service) PlaceByOldEpisodes(ctx context.Context, titleID, libraryFolderID int64, folder string, old map[string][]OldEpisode, fresh bool, by domain.Actor) (int, error) {
+// (the show was here already) waiting files take empty episodes, and only a
+// file nothing touched since it was adopted is corrected. It returns how many
+// files were placed, and how many were let go and still wait.
+func (s *Service) PlaceByOldEpisodes(ctx context.Context, titleID, libraryFolderID int64, folder string, old map[string][]OldEpisode, fresh bool, by domain.Actor) (placed, freed int, err error) {
 	if len(old) == 0 {
-		return 0, nil
+		return 0, 0, nil
 	}
 	files, err := database.Select[mediafiles.File](ctx, s.Store.Read(), "files", `state = 'present' AND role = 'main'
 		AND version_id IN (SELECT id FROM versions WHERE title_id = ? AND library_folder_id = ? AND folder_name = ?)
 		ORDER BY relative_path`, titleID, libraryFolderID, folder)
 	if err != nil {
-		return 0, err
+		return 0, 0, err
 	}
 	eps, err := database.Select[mediafiles.Item](ctx, s.Store.Read(), "items", "title_id = ? AND kind = 'episode' AND dropped_at IS NULL", titleID)
 	if err != nil {
-		return 0, err
+		return 0, 0, err
 	}
 	held, err := s.heldEpisodes(ctx, titleID)
 	if err != nil {
-		return 0, err
+		return 0, 0, err
 	}
 	want, free := planOldEpisodes(files, old, eps, held, fresh)
-	if len(free) > 0 {
-		unlock := s.Store.LockFiles()
-		err = s.Store.Write(ctx, func(tx *sql.Tx) error {
-			for _, id := range free {
-				if err := mediafiles.UnlinkFileTx(ctx, tx, id, "name_disagrees", s.now(), by); err != nil {
-					return err
-				}
-			}
-			return nil
-		})
-		unlock()
-		if err != nil {
-			return 0, err
+	if len(free) > 0 || fresh && len(want) > 0 {
+		if err := s.letGo(ctx, files, held, free, by); err != nil {
+			return 0, 0, err
 		}
 	}
 	if len(want) == 0 {
-		return 0, nil
+		return 0, len(free), nil
 	}
 	out, err := s.matchLeftovers(ctx, titleID, want, false, by, false)
-	n := 0
 	for _, o := range out {
 		if o.Linked {
-			n++
+			placed++
 		}
 	}
-	return n, err
+	// A file let go to move whose move was refused still counts as let go.
+	for _, id := range free {
+		if !slices.ContainsFunc(out, func(o MatchOutcome) bool { return o.FileID == id && o.Linked }) {
+			freed++
+		}
+	}
+	return placed, freed, err
+}
+
+// letGo frees the files in free, and marks them and every waiting file of
+// the show as numbered another way: the old app's list showed the numbers in
+// their names are not this show's, so no rescan links one by its number.
+func (s *Service) letGo(ctx context.Context, files []mediafiles.File, held map[int64][]int64, free []int64, by domain.Actor) error {
+	unlock := s.Store.LockFiles()
+	defer unlock()
+	return s.Store.Write(ctx, func(tx *sql.Tx) error {
+		for _, id := range free {
+			if err := mediafiles.UnlinkFileTx(ctx, tx, id, mediafiles.ReasonNumberedOtherwise, s.now(), by); err != nil {
+				return err
+			}
+		}
+		for _, f := range files {
+			// A file already waiting for the seasons keeps that reason, which
+			// no rescan links either.
+			if len(held[f.ID]) == 0 && !f.LeftoverDismissed && !personLetGo(f) && (f.LeftoverReason == nil || *f.LeftoverReason != "seasons_differ") {
+				if err := mediafiles.SetLeftoverReason(ctx, tx, f.ID, mediafiles.ReasonNumberedOtherwise); err != nil {
+					return err
+				}
+			}
+		}
+		return nil
+	})
 }
 
 // heldEpisodes is the episodes each file of the title fills now.
@@ -115,16 +136,27 @@ func planOldEpisodes(files []mediafiles.File, old map[string][]OldEpisode, eps [
 	for _, e := range eps {
 		byID[e.ID] = e
 	}
+	named := byName(eps)
 	found := map[int64][]int64{}
 	claims := map[int64]int{} // how many files the old list puts on each episode
 	for _, f := range files {
-		if ids := sameEpisodes(old[path.Base(f.RelativePath)], eps, names); ids != nil {
+		if ids := sameEpisodes(old[path.Base(f.RelativePath)], named, names); ids != nil {
 			found[f.ID] = ids
 			for _, id := range ids {
 				claims[id]++
 			}
 		}
 	}
+	// Names and days compare only when most files with an old list find
+	// their episode by them; else (dates a day off on a daily show, names
+	// written otherwise) no name proves a file is on another episode.
+	withOld := 0
+	for _, f := range files {
+		if len(old[path.Base(f.RelativePath)]) > 0 {
+			withOld++
+		}
+	}
+	comparable := len(found)*2 > withOld
 	taken := map[int64]bool{}
 	for id, ids := range found {
 		if slices.ContainsFunc(ids, func(e int64) bool { return claims[e] > 1 }) {
@@ -138,13 +170,13 @@ func planOldEpisodes(files []mediafiles.File, old map[string][]OldEpisode, eps [
 	for _, f := range files {
 		now, ids := held[f.ID], found[f.ID]
 		if len(now) == 0 {
-			if ids == nil || f.LeftoverDismissed || f.LeftoverReason != nil && *f.LeftoverReason == "replaced_by_hand" {
+			if ids == nil || f.LeftoverDismissed || personLetGo(f) {
 				continue
 			}
 			want = append(want, LeftoverMatch{FileID: f.ID, EpisodeIDs: ids})
 			continue
 		}
-		if !fresh {
+		if !fresh && !untouched(f) {
 			continue
 		}
 		switch {
@@ -154,11 +186,23 @@ func planOldEpisodes(files []mediafiles.File, old map[string][]OldEpisode, eps [
 				want = append(want, LeftoverMatch{FileID: f.ID, EpisodeIDs: ids})
 			}
 		case slices.ContainsFunc(now, func(e int64) bool { return taken[e] }),
-			slices.ContainsFunc(now, func(e int64) bool { return anotherEpisode(byID[e], old[path.Base(f.RelativePath)]) }):
+			comparable && slices.ContainsFunc(now, func(e int64) bool { return anotherEpisode(byID[e], old[path.Base(f.RelativePath)], eps) }):
 			free = append(free, f.ID)
 		}
 	}
 	return want, free
+}
+
+// untouched says the file still sits where adopting put it: no hand match,
+// rescan or import has written it since.
+func untouched(f mediafiles.File) bool {
+	d := f.UpdatedAt.Sub(f.CreatedAt)
+	return f.Origin == "adopted" && d < 2*time.Second && d > -2*time.Second
+}
+
+// personLetGo says a person took the file off its episode by hand.
+func personLetGo(f mediafiles.File) bool {
+	return f.LeftoverReason != nil && (*f.LeftoverReason == "replaced_by_hand" || *f.LeftoverReason == "unmatched")
 }
 
 func sameIDs(a, b []int64) bool {
@@ -169,16 +213,20 @@ func sameIDs(a, b []int64) bool {
 }
 
 // anotherEpisode says e is none of the old episodes a file holds: its name
-// is none of theirs and its day is more than one away from each. With a name
-// or a day missing it cannot be said.
-func anotherEpisode(e mediafiles.Item, old []OldEpisode) bool {
+// is none of theirs, it aired on another day than each, and that day is
+// either more than one away or another episode here aired on the old one's
+// (a daily show one off). With a name or a day missing it cannot be said.
+func anotherEpisode(e mediafiles.Item, old []OldEpisode, eps []mediafiles.Item) bool {
 	if len(old) == 0 || e.Name == nil {
 		return false
 	}
 	name, day := plainName(*e.Name), airDay(e)
 	for _, o := range old {
 		n := plainName(o.Title)
-		if n == "" || name == "" || day == "" || o.AirDate == "" || n == name || daysApart(o.AirDate, day) <= 1 {
+		if n == "" || name == "" || day == "" || o.AirDate == "" || n == name || o.AirDate == day {
+			return false
+		}
+		if daysApart(o.AirDate, day) <= 1 && !slices.ContainsFunc(eps, func(x mediafiles.Item) bool { return airDay(x) == o.AirDate }) {
 			return false
 		}
 	}
@@ -198,7 +246,7 @@ func daysApart(a, b string) int {
 
 // sameEpisodes is the episode here for each old one, or nil when any has
 // none for certain.
-func sameEpisodes(old []OldEpisode, eps []mediafiles.Item, names map[string]int) []int64 {
+func sameEpisodes(old []OldEpisode, eps map[string][]mediafiles.Item, names map[string]int) []int64 {
 	var ids []int64
 	for _, o := range old {
 		id := sameEpisode(o, eps, names)
@@ -210,6 +258,18 @@ func sameEpisodes(old []OldEpisode, eps []mediafiles.Item, names map[string]int)
 	return ids
 }
 
+// byName is the episodes under each plain name.
+func byName(eps []mediafiles.Item) map[string][]mediafiles.Item {
+	out := make(map[string][]mediafiles.Item, len(eps))
+	for _, e := range eps {
+		if e.Name != nil {
+			n := plainName(*e.Name)
+			out[n] = append(out[n], e)
+		}
+	}
+	return out
+}
+
 // reCountingName is a name that only counts, so it repeats between seasons.
 var reCountingName = regexp.MustCompile(`^(episode|part|chapter|day|show|week)?\d*$|^(tba|tbd)$`)
 
@@ -217,18 +277,16 @@ var reCountingName = regexp.MustCompile(`^(episode|part|chapter|day|show|week)?\
 // punctuation set aside) that aired the same day. Sources can date one
 // episode a day apart: then a name that is more than a count, and only one
 // episode's both here and in the old list, still tells it. 0 means unknown.
-func sameEpisode(o OldEpisode, eps []mediafiles.Item, names map[string]int) int64 {
+func sameEpisode(o OldEpisode, eps map[string][]mediafiles.Item, names map[string]int) int64 {
 	name := plainName(o.Title)
 	if o.AirDate == "" || name == "" {
 		return 0
 	}
-	var day, named []mediafiles.Item
-	for _, e := range eps {
-		if e.Name != nil && plainName(*e.Name) == name {
-			named = append(named, e)
-			if airDay(e) == o.AirDate {
-				day = append(day, e)
-			}
+	named := eps[name]
+	var day []mediafiles.Item
+	for _, e := range named {
+		if airDay(e) == o.AirDate {
+			day = append(day, e)
 		}
 	}
 	switch {

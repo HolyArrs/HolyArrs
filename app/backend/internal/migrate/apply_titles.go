@@ -7,7 +7,6 @@ import (
 	"errors"
 	"fmt"
 	"io/fs"
-	"log/slog"
 	"os"
 	"path"
 	"path/filepath"
@@ -77,8 +76,9 @@ func (r *run) title(it Item) (string, string) {
 					return ResAdopt, "uses the folder " + dir + " where it is; no file is moved or renamed"
 				}
 				if r.linkEmpty(id, vid, lfID, t) {
+					placedNote := placedWords(r.placeByOldEpisodes(id, lfID, t, true))
 					_ = r.recordQualities(id, t)
-					d := "uses the folder " + dir + " where it is"
+					d := "uses the folder " + dir + " where it is" + placedNote
 					if t.FourK != nil {
 						if _, fourK := r.copyVersions(id, t); fourK == 0 {
 							d += "; add its 4K copy on the title page"
@@ -96,10 +96,8 @@ func (r *run) title(it Item) (string, string) {
 				if n := r.recordQualities(id, t); n > 0 {
 					d = "already in the Library; the quality or release of " + strconv.Itoa(n) + " files was updated"
 				}
-				// Waiting files of a show imported before are placed too.
-				if n := r.placeWaiting(id, t); n > 0 {
-					d += "; " + strconv.Itoa(n) + " waiting files were placed by their air day and name"
-				}
+				// Files of a show imported before are placed again too.
+				d += r.placeWaiting(id, t)
 			}
 			if t.FourK != nil {
 				// Undo stays simple: a title that was already here keeps
@@ -373,15 +371,9 @@ func (r *run) title(it Item) (string, string) {
 		note, fourKKept = r.keepForFourK(id, t, fk, other)
 		fourKNote += note
 	}
-	placed := 0
+	placed, freed := 0, 0
 	if !noFiles && fallback == "" {
-		// The old app knows which episodes each file holds, and the details
-		// source here may number them otherwise: a file is tied only where an
-		// episode's air day and name agree.
-		var e error
-		if placed, e = r.m.Library.PlaceByOldEpisodes(r.ctx, id, lfID, t.Folder, t.OldEpisodes, true, r.by); e != nil {
-			slog.Warn("import: files not matched by the old app's episode list", "title", id, "error", e)
-		}
+		placed, freed = r.placeByOldEpisodes(id, lfID, t, true)
 	}
 	// The old app's season numbers are not this show's when its seasons
 	// differ, so its season choices are left out.
@@ -424,9 +416,7 @@ func (r *run) title(it Item) (string, string) {
 		r.attnTitle, r.here = id, other
 		d = seasonsNote(d, other, !noFiles && fallback == "")
 	}
-	if placed > 0 {
-		d = fmt.Sprintf("%s. %d of its files were placed, since their air day and name match an episode here", d, placed)
-	}
+	d += placedWords(placed, freed)
 	d += fourKNote
 	d = skippedNote(d, musicSkipped)
 	if noFiles {

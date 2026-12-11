@@ -3,6 +3,7 @@ package library
 import (
 	"slices"
 	"testing"
+	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
@@ -45,7 +46,7 @@ func TestSameEpisode(t *testing.T) {
 	}
 	for _, c := range cases {
 		names := map[string]int{plainName(c.old.Title): max(c.seen, 1)}
-		if got := sameEpisode(c.old, eps, names); got != c.want {
+		if got := sameEpisode(c.old, byName(eps), names); got != c.want {
 			t.Errorf("%s: got %d, want %d", c.name, got, c.want)
 		}
 	}
@@ -94,5 +95,65 @@ func TestPlanOldEpisodes(t *testing.T) {
 	want, free = planOldEpisodes(files, old, eps, held, false)
 	if got := placed(want); !slices.Equal(got, []int64{3, 1}) || free != nil {
 		t.Errorf("again placed = %v, freed = %v", got, free)
+	}
+}
+
+// A file stays on its episode unless that is surely another one.
+func TestAnotherEpisode(t *testing.T) {
+	eps := []mediafiles.Item{hereEp(1, "2020-01-01", "Alpha"), hereEp(2, "2020-01-02", "Bravo")}
+	for _, c := range []struct {
+		name string
+		old  OldEpisode
+		want bool
+	}{
+		{"daily show one off", oldEp("2020-01-01", "Guest Name"), true},
+		{"a day apart, nothing else that day", oldEp("2020-01-03", "Other words"), false},
+		{"far apart", oldEp("2020-03-01", "Guest Name"), true},
+		{"same name", oldEp("2020-03-01", "Bravo"), false},
+		{"same day", oldEp("2020-01-02", "Autre nom"), false},
+		{"no day", oldEp("", "Guest Name"), false},
+	} {
+		if got := anotherEpisode(eps[1], []OldEpisode{c.old}, eps); got != c.want {
+			t.Errorf("%s: got %v", c.name, got)
+		}
+	}
+}
+
+// Importing again corrects only a file nothing touched since adopting put
+// it there; a file a person matched stays.
+func TestPlanOldEpisodesAgainUntouched(t *testing.T) {
+	eps := []mediafiles.Item{hereEp(1, "2020-01-01", "Alpha"), hereEp(2, "2020-01-08", "Bravo")}
+	old := map[string][]OldEpisode{"a.mkv": {oldEp("2020-01-08", "Bravo")}, "b.mkv": {oldEp("2020-01-08", "Bravo")}}
+	at := time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC)
+	adopted := mediafiles.File{RelativePath: "s/a.mkv", Origin: "adopted"}
+	adopted.ID, adopted.CreatedAt, adopted.UpdatedAt = 1, at, at
+	byHand := adopted
+	byHand.ID, byHand.RelativePath, byHand.UpdatedAt = 2, "s/b.mkv", at.Add(time.Hour)
+	want, free := planOldEpisodes([]mediafiles.File{adopted}, old, eps, map[int64][]int64{1: {1}}, false)
+	if len(want) != 1 || want[0].EpisodeIDs[0] != 2 || !slices.Equal(free, []int64{1}) {
+		t.Errorf("untouched: want %v, free %v", want, free)
+	}
+	want, free = planOldEpisodes([]mediafiles.File{byHand}, old, eps, map[int64][]int64{2: {1}}, false)
+	if len(want) != 0 || len(free) != 0 {
+		t.Errorf("by hand: want %v, free %v", want, free)
+	}
+}
+
+// When most files find no episode by day and name (a daily show dated a
+// day off, names written otherwise), nothing is let go for its name alone.
+func TestPlanOldEpisodesNotComparable(t *testing.T) {
+	eps := []mediafiles.Item{hereEp(1, "2020-01-01", "Guest A"), hereEp(2, "2020-01-02", "Guest B"), hereEp(3, "2020-01-03", "Guest C")}
+	old := map[string][]OldEpisode{
+		"1.mkv": {oldEp("2019-12-31", "Guest A; Band")},
+		"2.mkv": {oldEp("2020-01-01", "Guest B; Band")},
+		"3.mkv": {oldEp("2020-01-02", "Guest C; Band")},
+	}
+	files := []mediafiles.File{{RelativePath: "s/1.mkv"}, {RelativePath: "s/2.mkv"}, {RelativePath: "s/3.mkv"}}
+	for i := range files {
+		files[i].ID = int64(i + 1)
+	}
+	want, free := planOldEpisodes(files, old, eps, map[int64][]int64{1: {1}, 2: {2}, 3: {3}}, true)
+	if len(want) != 0 || len(free) != 0 {
+		t.Errorf("want %v, free %v", want, free)
 	}
 }
