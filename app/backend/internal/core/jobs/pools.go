@@ -19,13 +19,16 @@ const (
 	// can take an hour (transcribing a film), so translations never wait
 	// behind one either.
 	PoolMake Pool = "make"
+	// PoolRescan runs full Library rescans, so per-title scans and imports
+	// never wait behind a multi-folder rescan.
+	PoolRescan Pool = "rescan"
 )
 
 // DefaultPools are the worker counts the app starts with.
-var DefaultPools = map[Pool]int{PoolCore: 1, PoolIO: 2, PoolHeavy: 1, PoolMigrate: 1, PoolTranslate: 1, PoolMake: 1}
+var DefaultPools = map[Pool]int{PoolCore: 1, PoolIO: 2, PoolHeavy: 1, PoolMigrate: 1, PoolTranslate: 1, PoolMake: 1, PoolRescan: 1}
 
 // AllPools lists every pool in start order.
-var AllPools = []Pool{PoolCore, PoolIO, PoolHeavy, PoolMigrate, PoolTranslate, PoolMake}
+var AllPools = []Pool{PoolCore, PoolIO, PoolHeavy, PoolMigrate, PoolTranslate, PoolMake, PoolRescan}
 
 // kindPools assigns every Job kind to a pool. A kind not listed runs in
 // the I/O pool; a test in cmd/holyarrs fails for a registered kind that
@@ -71,7 +74,7 @@ var kindPools = map[string]Pool{
 	"adopt_library":       PoolHeavy,
 	"migrate_move":        PoolMigrate,
 	"migrate_undo":        PoolMigrate,
-	"rescan_library":      PoolHeavy,
+	"rescan_library":      PoolRescan,
 	"subtitle_look":       PoolHeavy,
 	"subtitle_clean":      PoolHeavy,
 	"recheck_pick_rules":  PoolHeavy,
