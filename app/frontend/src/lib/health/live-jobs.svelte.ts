@@ -1,5 +1,6 @@
 // Live job feed for the Jobs tab: active jobs, recent runs and a one second clock, shared by the views.
 import { t as say } from '#lib/core/i18n/i18n.svelte.ts';
+import { serverWords } from '#lib/core/i18n/server-words.ts';
 import { api } from '../core/api.ts';
 import { live } from '../core/live.svelte.ts';
 import type { ActiveJob } from './types.ts';
@@ -61,7 +62,8 @@ export class LiveJobs {
 		// A Job without a schedule has no row, and its finished runs carry only the kind.
 		if (kind === 'migrate_move') return say('core.settings.move.label');
 		if (kind === 'migrate_undo') return say('settings.move.undoMove');
-		return this.names[kind] ?? kind.replace(/_/g, ' ');
+		// Names are kept as the server sends them and shown in the picked language.
+		return this.names[kind] ? serverWords(this.names[kind]) : kind.replace(/_/g, ' ');
 	}
 	learn(rows: StatusRow[]) {
 		for (const r of rows) {
