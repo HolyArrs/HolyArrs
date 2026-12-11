@@ -37,7 +37,7 @@
 	"settings.requests.plexFriends": "Plex મિત્રોને સામેલ કરો",
 	"settings.requests.plexFriendsHint": "તમે Plex માંથી આયાત કરેલા મિત્રો. તેમની વૉચલિસ્ટ તમારી Plex લિંકથી વંચાય છે, અને દરેક મિત્રની મર્યાદા લાગુ પડે છે.",
 	"settings.requests.plexFriendsNoLink": "પહેલા સેટિંગ્સ › સાઇન-ઇન માં Plex જોડો.",
-	"settings.requests.plexFriendsNone": "હજી Plex માંથી કોઈ આયાત થયું નથી.",
+	"settings.requests.plexFriendsNone": "હજી Plex માંથી કોઈ આયાત થયું નથી",
 	"settings.requests.plexFriendsRead": "વૉચલિસ્ટ તપાસી {when}",
 	"settings.requests.plexFriendsNotYet": "વૉચલિસ્ટ હજી તપાસી નથી",
 	"settings.requests.plexFriendsAsked": "વિનંતીઓ: {n}",

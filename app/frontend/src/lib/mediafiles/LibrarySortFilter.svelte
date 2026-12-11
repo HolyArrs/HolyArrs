@@ -129,6 +129,12 @@
 				<Chip label={t('mediafiles.copies.moreThanOne')} icon="copy" count={counts.copies} selected={!!filter.copies} onclick={() => setFilter({ copies: !filter.copies })} />
 			</div>
 		{/if}
+		{#if (kind === 'movie' || kind === 'all') && (counts.length || filter.length)}
+			<h3 class="sf-h">{t('mediafiles.sort.runtime')}</h3>
+			<div class="sf-chips">
+				<Chip label={t('mediafiles.sortFilter.lengthOff')} icon="alert" count={counts.length} selected={!!filter.length} onclick={() => setFilter({ length: !filter.length })} />
+			</div>
+		{/if}
 		{#if (kind === 'movie' || kind === 'all') && series.length}
 			<h3 class="sf-h">{t('mediafiles.col.series')}</h3>
 			<div class="sf-well">

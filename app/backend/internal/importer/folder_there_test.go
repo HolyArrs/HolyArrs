@@ -2,6 +2,7 @@ package importer
 
 import (
 	"context"
+	"database/sql"
 	"errors"
 	"os"
 	"path/filepath"
@@ -96,6 +97,36 @@ func TestFolderThereNewEmptyFolder(t *testing.T) {
 	}
 	if err := FolderThere(ctx, w.s.Read(), lf); err != nil {
 		t.Fatalf("new empty folder: %v", err)
+	}
+}
+
+// A title removed with its files left on disk lets go of them: once someone
+// deletes those files, the empty folder is not taken for an unmounted share.
+func TestFolderThereSkipsRemovedTitles(t *testing.T) {
+	w, _, oldID := upgradeWorld(t, "Dune.Part.Two.2024.2160p.WEB.H264-HOLYARRS", "Dune.Part.Two.2024.2160p.WEB.H264-HOLYARRS",
+		"Dune.Part.Two.2024.720p.WEB.H264-OTHER")
+	ctx := context.Background()
+	var lf mediafiles.LibraryFolder
+	if err := w.s.Read().QueryRowContext(ctx, "SELECT lf.id, lf.path FROM library_folders lf JOIN versions v ON v.library_folder_id = lf.id JOIN files f ON f.version_id = v.id WHERE f.id = ?", oldID).Scan(&lf.ID, &lf.Path); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.RemoveAll(lf.Path); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Mkdir(lf.Path, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := FolderThere(ctx, w.s.Read(), lf); !errors.Is(err, ErrFolderNotThere) {
+		t.Fatalf("title still in the Library: want ErrFolderNotThere, got %v", err)
+	}
+	if err := w.s.Write(ctx, func(tx *sql.Tx) error {
+		_, err := tx.Exec("UPDATE titles SET state = 'removed' WHERE id = (SELECT v.title_id FROM versions v JOIN files f ON f.version_id = v.id WHERE f.id = ?)", oldID)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if err := FolderThere(ctx, w.s.Read(), lf); err != nil {
+		t.Fatalf("removed title: %v", err)
 	}
 }
 

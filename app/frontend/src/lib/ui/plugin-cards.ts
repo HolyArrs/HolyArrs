@@ -143,3 +143,12 @@ export function openCall(e: { source: unknown; origin: string; data: unknown }, 
 	if (!d || typeof d !== 'object' || (typeof d.id !== 'string' && typeof d.id !== 'number') || typeof d.open !== 'string') return null;
 	return { id: d.id, path: openable.test(d.open) ? d.open : undefined };
 }
+
+// A plugin page's address with the theme picked in HolyArrs. A sandboxed page's prefers-color-scheme always
+// follows the device, and browsers don't pass the frame's color-scheme in, so the page is told the theme instead:
+// here for its first paint, and by a { theme } message when it changes.
+export function themedPage(url: string, theme: 'light' | 'dark'): string {
+	const at = url.includes('#') ? url.indexOf('#') : url.length;
+	const path = url.slice(0, at);
+	return `${path}${path.includes('?') ? '&' : '?'}theme=${theme}${url.slice(at)}`;
+}

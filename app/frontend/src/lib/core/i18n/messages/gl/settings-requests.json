@@ -37,7 +37,7 @@
 	"settings.requests.plexFriends": "Incluír amigos de Plex",
 	"settings.requests.plexFriendsHint": "Amigos que importaches de Plex. As súas listas de seguimento lense a través da túa ligazón de Plex, e aplícanse os Límites de cada amigo.",
 	"settings.requests.plexFriendsNoLink": "Liga primeiro Plex en Axustes › Inicio de sesión.",
-	"settings.requests.plexFriendsNone": "Aínda non se importou ninguén de Plex.",
+	"settings.requests.plexFriendsNone": "Aínda non se importou ninguén de Plex",
 	"settings.requests.plexFriendsRead": "Lista de seguimento revisada {when}",
 	"settings.requests.plexFriendsNotYet": "Lista de seguimento aínda sen revisar",
 	"settings.requests.plexFriendsAsked": "Peticións: {n}",

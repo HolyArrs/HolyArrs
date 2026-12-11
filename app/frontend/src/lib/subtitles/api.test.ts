@@ -110,6 +110,9 @@ describe('sites', () => {
 		expect(siteState({ ...base, state: 'paused', pause_reason: 'rate_limited', paused_until: 'noon' }, open, when).text).toBe(
 			'Resting until at noon: it asked HolyArrs to slow down. HolyArrs tries it again after that.'
 		);
+		expect(siteState({ ...base, state: 'paused', pause_reason: 'refused', paused_until: 'noon', pause_said: '403 Forbidden: You cannot consume this service' }, open, when).text).toBe(
+			'Resting until at noon: it turned HolyArrs away for now. HolyArrs tries it again after that. The site said: 403 Forbidden: You cannot consume this service'
+		);
 		expect(kindCovers(open)).toBe('movies only');
 	});
 	it('needs the account details before a save, and keeps stored ones', () => {

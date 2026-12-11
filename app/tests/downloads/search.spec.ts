@@ -285,7 +285,8 @@ test('a member sees none of the search screens', async ({ browser }) => {
 
 test('no serious accessibility issues on the filled search screens', async () => {
 	const scan = async (where: string) => {
-		await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => undefined))));
+		// The movie opens on its Library tab (#1737), where a running download's bar loops; endless animations never finish.
+		await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.effect?.getComputedTiming().iterations !== Infinity).map((a) => a.finished.catch(() => undefined))));
 		const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
 		const bad = r.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
 		expect.soft(bad.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).slice(0, 3).join(', ')}`), where).toEqual([]);

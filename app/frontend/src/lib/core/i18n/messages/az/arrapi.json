@@ -57,6 +57,7 @@
 	"arrapi.keys.revoke": "Ləğv et",
 	"arrapi.ai.title": "AI tətbiqi qoş",
 	"arrapi.ai.startAgain": "AI tətbiqinizdən yenidən başlayın.",
+	"arrapi.ai.linkGone": "Bu keçidin vaxtı bitib və ya natamamdır.",
 	"arrapi.ai.loading": "Yüklənir…",
 	"arrapi.ai.connected": "{name} qoşuldu",
 	"arrapi.ai.connectedBody": "{name} tətbiqinə qayıdın; bu tabı bağlaya bilərsiniz. Sonra ayırmaq üçün onun açarını Ayarlar, AI tətbiqləri bölməsində ləğv edin.",

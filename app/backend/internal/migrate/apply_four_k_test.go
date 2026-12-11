@@ -758,8 +758,10 @@ func TestMoveFourKCopyIntoAMissingLibraryFolder(t *testing.T) {
 	if n := l.count(t, "SELECT count(*) FROM titles WHERE state != 'removed' AND keep_up_to_date = 1"); n != 0 {
 		t.Fatal("the title is kept up to date for a 4K copy that never came")
 	}
-	if n := l.count(t, "SELECT count(*) FROM versions v JOIN titles t ON t.id = v.title_id WHERE t.state != 'removed' AND v.is_main = 1 AND v.keep_up_to_date = 0"); n != 0 {
-		t.Fatal("the main copy was switched off for a 4K copy that never came")
+	// The 1080p app had the movie unmonitored: its main copy is off, as
+	// turning the title off on its page leaves it (#1965).
+	if n := l.count(t, "SELECT count(*) FROM versions v JOIN titles t ON t.id = v.title_id WHERE t.state != 'removed' AND v.is_main = 1 AND v.keep_up_to_date = 1"); n != 0 {
+		t.Fatal("the main copy of an unmonitored movie is kept up to date")
 	}
 	// The folder comes back and the import runs again.
 	if err := os.MkdirAll(filepath.Dir(fourKFile), 0o755); err != nil {
@@ -1004,7 +1006,7 @@ func TestMoveFourKCopyAfterARefusedFolder(t *testing.T) {
 
 // TestMoveFourKCopyIntoALookOnlyLibraryFolder: a look-only 4K Library
 // folder keeps its 4K Version switched off, so the title is not switched to
-// kept up to date for it, and the main copy stays on, as the 1080p app had
+// kept up to date for it, and the main copy stays as the 1080p app had
 // the title.
 func TestMoveFourKCopyIntoALookOnlyLibraryFolder(t *testing.T) {
 	l, _, fourKLib := fourKLab(t, false)
@@ -1021,7 +1023,7 @@ func TestMoveFourKCopyIntoALookOnlyLibraryFolder(t *testing.T) {
 	if n := l.count(t, "SELECT count(*) FROM titles WHERE state != 'removed' AND keep_up_to_date = 1"); n != 0 {
 		t.Fatal("the title is kept up to date for a 4K Version that is switched off")
 	}
-	if n := l.count(t, "SELECT count(*) FROM versions v JOIN titles t ON t.id = v.title_id WHERE t.state != 'removed' AND v.is_main = 1 AND v.keep_up_to_date = 0"); n != 0 {
-		t.Fatal("the main copy was switched off for a 4K Version that is switched off")
+	if n := l.count(t, "SELECT count(*) FROM versions v JOIN titles t ON t.id = v.title_id WHERE t.state != 'removed' AND v.is_main = 1 AND v.keep_up_to_date = 1"); n != 0 {
+		t.Fatal("the main copy of an unmonitored movie is kept up to date")
 	}
 }

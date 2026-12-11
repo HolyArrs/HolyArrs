@@ -461,20 +461,60 @@ export function buildEntries(shown: TitleView[], grouped: boolean, seriesOfTitle
 	const loose: TitleView[] = [];
 	for (const t of shown) {
 		const s = seriesOfTitle.get(t.id);
-		if (s) bySet.set(s, [...(bySet.get(s) ?? []), t]);
-		else loose.push(t);
+		if (s) {
+			let list = bySet.get(s);
+			if (!list) {
+				list = [];
+				bySet.set(s, list);
+			}
+			list.push(t);
+		} else {
+			loose.push(t);
+		}
 	}
+	const groups = Array.from(bySet, ([id, ts]) => ({ id, name: seriesName(id), ts }));
+	groups.sort((a, b) => a.name.localeCompare(b.name));
 	const out: Entry[] = [];
-	for (const [id, ts] of [...bySet].sort((a, b) => seriesName(a[0]).localeCompare(seriesName(b[0])))) {
-		if (onlyMissing && !hasMissing(id)) continue;
-		out.push({ type: 'head', key: `h${id}`, id, name: seriesName(id), count: ts.length });
-		if (!onlyMissing) for (const t of ts) out.push({ type: 'row', key: `r${t.id}`, kind: t.kind, t });
+	for (const g of groups) {
+		if (onlyMissing && !hasMissing(g.id)) continue;
+		out.push({ type: 'head', key: `h${g.id}`, id: g.id, name: g.name, count: g.ts.length });
+		if (!onlyMissing) for (const t of g.ts) out.push({ type: 'row', key: `r${t.id}`, kind: t.kind, t });
 	}
 	if (loose.length && !onlyMissing) {
 		out.push({ type: 'head', key: 'h0', id: 0, name: tr('mediafiles.view.noCollection'), count: loose.length });
 		for (const t of loose) out.push({ type: 'row', key: `r${t.id}`, kind: t.kind, t });
 	}
 	return out;
+}
+
+export interface EntryIndexes {
+	rowById: Map<number, number>;
+	entryById: Map<number, number>;
+	entryByKey: Map<string, number>;
+	shownById: Map<number, number>;
+}
+
+/** Builds O(1) lookup maps for visible-row, scroll-target, and keyboard-focus lookups. */
+export function buildEntryIndexes(entries: Entry[], shown: TitleView[]): EntryIndexes {
+	const rowById = new Map<number, number>();
+	const entryById = new Map<number, number>();
+	const entryByKey = new Map<string, number>();
+	const shownById = new Map<number, number>();
+	let row = 0;
+	for (let i = 0; i < entries.length; i++) {
+		const e = entries[i];
+		if (!entryByKey.has(e.key)) entryByKey.set(e.key, i);
+		if (e.type === 'row') {
+			if (!rowById.has(e.t.id)) rowById.set(e.t.id, row);
+			if (!entryById.has(e.t.id)) entryById.set(e.t.id, i);
+			row++;
+		}
+	}
+	for (let i = 0; i < shown.length; i++) {
+		const id = shown[i].id;
+		if (!shownById.has(id)) shownById.set(id, i);
+	}
+	return { rowById, entryById, entryByKey, shownById };
 }
 
 /** A Svelte action that keeps each row's measured height in heights, under its key. One observer watches every row, so rows drawn together are measured in one go. */

@@ -57,6 +57,7 @@
 	"arrapi.keys.revoke": "폐기",
 	"arrapi.ai.title": "AI 앱 연결",
 	"arrapi.ai.startAgain": "AI 앱에서 다시 시작하세요.",
+	"arrapi.ai.linkGone": "이 링크는 만료되었거나 불완전합니다.",
 	"arrapi.ai.loading": "불러오는 중…",
 	"arrapi.ai.connected": "{name}이(가) 연결되었습니다",
 	"arrapi.ai.connectedBody": "{name}(으)로 돌아가세요. 이 탭은 닫아도 됩니다. 나중에 연결을 끊으려면 설정, AI 앱에서 해당 키를 폐기하세요.",

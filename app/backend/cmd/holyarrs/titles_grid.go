@@ -73,6 +73,7 @@ type gridSlot struct {
 	Reason     string                  `json:"reason,omitempty"`
 	Download   *downloads.DownloadView `json:"download,omitempty"`
 	File       *gridFile               `json:"file,omitempty"`
+	LengthOff  string                  `json:"length_off,omitempty"`
 }
 
 // gridFile keeps the fields of a file the Library page reads: its state and
@@ -190,7 +191,7 @@ func gridOf(v discover.TitleView) gridTitle {
 		g.Versions = append(g.Versions, gridVersion{ID: x.ID, Label: x.Label, Main: x.Main, LibraryFolderID: x.LibraryFolderID})
 	}
 	for _, s := range v.Slots {
-		o := gridSlot{ID: s.ID, VersionID: s.VersionID, State: s.State, StateLabel: s.StateLabel, Reason: s.Reason, Download: s.Download}
+		o := gridSlot{ID: s.ID, VersionID: s.VersionID, State: s.State, StateLabel: s.StateLabel, Reason: s.Reason, Download: s.Download, LengthOff: s.LengthOff}
 		if s.File != nil {
 			o.File = &gridFile{ID: s.File.ID, State: s.File.State, Quality: s.File.Quality}
 		}

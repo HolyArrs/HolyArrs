@@ -69,6 +69,7 @@ export { SIGNIN_GL_EVENT } from './signin-art.ts';
 export { siteCell } from './pixel-trail.ts';
 export { theme } from './theme.svelte.ts';
 export { watchlistLine } from './watchlist.ts';
+export { wayName } from './recent-people.ts';
 export type { Backdrop } from './backdrop.svelte.ts';
 export type { LocalSkip } from './LocalSkipCard.svelte';
 export type { Mix, PresetId } from './presets.ts';

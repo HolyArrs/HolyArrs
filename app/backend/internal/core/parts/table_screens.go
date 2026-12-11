@@ -110,6 +110,7 @@ var loopOwners = map[string]Owner{
 	"jobs_migrate":     Core,
 	"jobs_translate":   Core,
 	"jobs_make":        Core,
+	"jobs_rescan":      Core,
 	"stranded_imports": Media,
 	"watch_folders":    Media,
 	"pack_watched":     Media,

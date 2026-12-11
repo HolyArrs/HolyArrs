@@ -659,7 +659,12 @@ func (b *builder) titleList(s *Snapshot) {
 		tp.hasFiles = len(t.Files) > 0 || num(t.Extra["track_files"]) > 0
 		tp.History, tp.App = t.History, string(s.Kind)
 		for _, se := range t.Seasons {
-			if !se.Monitored && se.Number >= 0 && se.Number < 10000 {
+			if se.Number < 0 || se.Number >= 10000 {
+				continue
+			}
+			if se.Monitored {
+				tp.seasonsOn = append(tp.seasonsOn, se.Number)
+			} else {
 				tp.SeasonsOff = append(tp.SeasonsOff, se.Number)
 			}
 		}

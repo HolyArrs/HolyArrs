@@ -8,12 +8,12 @@
 	import { decisionName, groupDecisions, manyWords, whyWords, type DecisionGroup } from './downloaders.ts';
 	import { importAgainBeside, retryMinutes, decisionFix, packImportAgain, noMatchKind, reasonKind, reasonWords, refusedLine, type Fix } from './decision-fix.ts';
 	import { refreshDecisions } from './decisions.svelte.ts';
-	import { editionDecisionBody } from '../mediafiles/index.ts';
-	import { to } from '../core/paths.ts';
+	import { editionDecisionBody, readTags } from '../mediafiles/index.ts';
+		import { to } from '../core/paths.ts';
 	import { api, message } from '../core/api.ts';
 	import { toasts } from '../core/toasts.svelte.ts';
-	import { ago } from '../core/format.ts';
-	import { type Decision } from '../core/types.ts';
+	import { ago, bytes } from '../core/format.ts';
+	import { type Decision, type DecisionCopy } from '../core/types.ts';
 	import { session } from '../core/session.svelte.ts';
 	import { plainReason } from '../core/plain.ts';
 
@@ -22,6 +22,18 @@
 	let { items, ondone, onsearch, compact = false }: { items: Decision[]; ondone?: () => void; onsearch?: (slotID: number) => void; compact?: boolean } = $props();
 	const groups = $derived(groupDecisions(items));
 	const admin = $derived(session.can('settings'));
+	// What is on disk beside what arrived, each as one line of facts.
+	const sides = (d: Decision) => [['downloads.dp.onDisk', d.copy], ['downloads.dp.incoming', d.incoming]] as const;
+	const facts = (x: DecisionCopy) =>
+		[
+			x.size ? bytes(x.size) : '',
+			...readTags(x),
+			...(x.read?.edition ?? []),
+			x.runtime ? t('mediafiles.releaseSheet.minutes', { n: x.runtime }) : '',
+			x.read?.group ? `-${x.read.group}` : ''
+		]
+			.filter(Boolean)
+			.join(' · ');
 
 	type Action = 'search' | 'turn_down' | 'stop';
 	let busy = $state('');
@@ -218,6 +230,21 @@
 			<span class="sub">· {d.version} · {ago(d.since)}</span>
 			{#if mins !== null}<span class="sub" data-testid="decision-retry">· {t('downloads.dp.retryIn', { count: mins })}</span>{/if}
 		</p>
+		{#if d.copy || d.incoming}
+			<dl class="cmp" data-testid="decision-compare">
+				{#each sides(d) as [label, side] (label)}
+					{#if side}
+						<div class="cmp-row">
+							<dt>{t(label)}</dt>
+							<dd>
+								<span class="cmp-meta">{facts(side)}</span>
+								{#if side.name}<span class="cmp-name mono">{side.name}</span>{/if}
+							</dd>
+						</div>
+					{/if}
+				{/each}
+			</dl>
+		{/if}
 		{#if done[key]}
 			<p class="state" role="status" data-testid="decision-done">{done[key]}</p>
 		{:else}
@@ -304,6 +331,12 @@
 	.raw { display: grid; gap: 4px; padding: 8px 10px; border-radius: var(--r-btn); background: var(--surface-2); color: var(--text-muted); font: var(--t-footnote); overflow-wrap: anywhere; }
 	.raw[hidden] { display: none; }
 	.mono { font-family: var(--font-mono); }
+	.cmp { display: grid; gap: 4px; margin: 0; padding: 8px 10px; border-radius: var(--r-btn); background: var(--surface-2); font: var(--t-footnote); }
+	.cmp-row { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 8px; align-items: baseline; }
+	.cmp-row dt { color: var(--text-muted); font-weight: 600; }
+	.cmp-row dd { margin: 0; display: grid; gap: 2px; min-width: 0; }
+	.cmp-meta { color: var(--text); font-weight: 500; }
+	.cmp-name { color: var(--text-muted); overflow-wrap: anywhere; }
 	.ed { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 	.ed .input { flex: 1 1 180px; min-width: 0; height: 32px; }
 	.err { color: var(--fail-text); font: var(--t-footnote); }

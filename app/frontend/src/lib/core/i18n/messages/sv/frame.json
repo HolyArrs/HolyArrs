@@ -106,5 +106,6 @@
 	"frame.error.pageGone": "Sidan finns inte. Länken kan vara gammal eller felskriven.",
 	"frame.layout.pluginPages": "Tilläggssidor",
 	"frame.layout.theme": "Tema",
-	"frame.layout.allThemes": "Alla teman…"
+	"frame.layout.allThemes": "Alla teman…",
+	"frame.tabs.quick": "Snabblänkar"
 }

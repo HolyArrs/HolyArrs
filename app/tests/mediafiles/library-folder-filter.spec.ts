@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { owner, signIn } from '../helpers/helpers.ts';
 
 const title = (id: number, kind: string, name: string, folders: number[]) => ({
 	id, kind, name, year: 2024, ids: {}, keep_up_to_date: true, why_added: 'by_hand',
@@ -22,6 +23,8 @@ test('folder choices count titles and survive reload, saved filters and kind cha
 	let folderReads = 0;
 	const errors: string[] = [];
 	page.on('pageerror', (e) => errors.push(e.message));
+	// The server sends a signed-out page load to /login, so sign in for real; the API answers below are this test's own.
+	await signIn(page, owner());
 	await page.route('**/api/v1/**', async (route) => {
 		const path = new URL(route.request().url()).pathname.replace('/api/v1', '');
 		if (path === '/library-folders') folderReads++;

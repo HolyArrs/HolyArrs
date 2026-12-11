@@ -291,10 +291,16 @@
 		.content { width: 100%; padding: 64px var(--gutter) 24px; }
 		.top { left: var(--gutter); }
 		/* Phones: the main button shares one row with the round buttons, as the trailer already does. */
-		.actions :global(.ui-act.primary) { flex: 1 1 0; min-width: 0; }
+		.actions :global(.ui-act.primary) { flex: 1 1 auto; min-width: min-content; }
 		/* The buttons after the menu share one row in long languages too: they split the room and cut their words if they must. */
-		.actions :global(.ui-act:not(.primary):not(.round)) { flex: 1 1 96px; min-width: 0; padding-inline: 12px; }
+		/* Full width first so a row wraps before a caption is cut ("Followi…"); only a single long word still shortens. */
+		.actions :global(.ui-act:not(.primary):not(.round)) { flex: 0 1 auto; min-width: 0; padding-inline: 12px; }
 		.actions :global(.ui-act:not(.primary):not(.round) .cap) { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+	}
+	/* Short landscape windows (phones sideways): the hero never pushes its buttons below the fold. */
+	@media (max-height: 560px) and (orientation: landscape) {
+		.ui-billboard { min-height: min(70svh, 380px); }
+		.content { --title-h: clamp(48px, 14svh, 80px); padding-bottom: 16px; }
 	}
 	/* Minimal look: a compact flat card with a small poster instead of the big art. */
 	.ui-billboard.minimal { --hero-ink: #161618; min-height: 0; overflow: visible; flex-direction: row; align-items: center; justify-content: flex-start; gap: clamp(16px, 2vw, 28px); padding: clamp(16px, 2vw, 28px); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 8%); }
