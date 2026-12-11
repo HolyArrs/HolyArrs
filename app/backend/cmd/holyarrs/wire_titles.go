@@ -103,8 +103,9 @@ func (a *handlers) listTitles(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	// A narrow search reads facts for its matches only; a wide one (over
-	// 1000 titles) reads the whole Library, which is faster at that size.
-	var selection mediafiles.TitleSelection
+	// 1000 titles) reads every Title of the asked kind, which is faster at
+	// that size.
+	selection := mediafiles.SelectTitleKind(kind)
 	if (strings.TrimSpace(query) != "" || kind != "") && len(ts) <= 1000 {
 		selection = mediafiles.SelectTitleIDs(ts)
 	}
