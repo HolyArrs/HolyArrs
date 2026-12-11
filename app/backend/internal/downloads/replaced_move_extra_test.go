@@ -161,7 +161,7 @@ func TestMoveReplacedAdoptedHardlinkAndRemotePathMap(t *testing.T) {
 	if err := os.Link(dlFile, libFile); err != nil {
 		t.Fatal(err)
 	}
-	oldInfo, err := os.Stat(libFile)
+	oldInfo, err := statKeep(libFile)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -241,7 +241,7 @@ func TestMoveReplacedAdoptedSeasonPackWaitsForLastEpisode(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	ep1Info, _ := os.Stat(ep1Lib)
+	ep1Info, _ := statKeep(ep1Lib)
 	_ = os.Remove(ep1Lib)
 
 	hPack := strings.Repeat("a", 40)
@@ -265,7 +265,7 @@ func TestMoveReplacedAdoptedSeasonPackWaitsForLastEpisode(t *testing.T) {
 	}
 
 	// Now replace ep2 too: the season pack moves.
-	ep2Info, _ := os.Stat(ep2Lib)
+	ep2Info, _ := statKeep(ep2Lib)
 	_ = os.Remove(ep2Lib)
 	if err := execSQL(w, `UPDATE files SET state = 'replaced' WHERE relative_path = 'Severance/S01E02.mkv'`); err != nil {
 		t.Fatal(err)
@@ -306,7 +306,7 @@ func TestMoveReplacedBigListSingleListCallAndRestartRetry(t *testing.T) {
 		if err := os.Link(src, dst); err != nil {
 			t.Fatal(err)
 		}
-		fi, _ := os.Stat(dst)
+		fi, _ := statKeep(dst)
 		_ = os.Remove(dst)
 		batch = append(batch, ReplacedFile{Root: libDir, Rel: fmt.Sprintf("Daft Punk/Discovery/0%d - Track.flac", i), Size: sz, Info: fi})
 		albumFiles = append(albumFiles, File{Name: fmt.Sprintf("Daft.Punk.Discovery.FLAC/0%d - Track.flac", i), Size: sz})
@@ -352,4 +352,16 @@ func TestMoveReplacedBigListSingleListCallAndRestartRetry(t *testing.T) {
 	if len(me.moves) != 2 || me.moves[1] != h2+"|holyarrs-old" {
 		t.Fatalf("expected retry to move only h2, got %v", me.moves)
 	}
+}
+
+// statKeep stats p the way the importer does (through os.OpenRoot), which
+// reads the file's identity at once, so os.SameFile still works after p is
+// deleted. A plain os.Stat reads it lazily on Windows.
+func statKeep(p string) (os.FileInfo, error) {
+	r, err := os.OpenRoot(filepath.Dir(p))
+	if err != nil {
+		return nil, err
+	}
+	defer r.Close()
+	return r.Stat(filepath.Base(p))
 }

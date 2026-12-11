@@ -48,6 +48,16 @@ func statHeldOrRel(root, absHeld, rel string) os.FileInfo {
 	return statInRoot(root, rel)
 }
 
+// replacedFileBefore stats a Library file right before an upgrade drops it;
+// size is the stored size, used when the file cannot be read.
+func replacedFileBefore(root, held, rel string, titleID, size int64) ReplacedFile {
+	fi := statHeldOrRel(root, held, rel)
+	if fi != nil {
+		size = fi.Size()
+	}
+	return ReplacedFile{Root: root, Rel: rel, TitleID: titleID, Size: size, Info: fi}
+}
+
 func (im *Importer) notifyReplaced(ctx context.Context, files []ReplacedFile) {
 	if len(files) == 0 {
 		return
