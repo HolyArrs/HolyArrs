@@ -382,6 +382,7 @@
 	"mediafiles.copy.libraryFolder": "ბიბლიოთეკის საქაღალდე",
 	"mediafiles.sortFilter.anyFolder": "ნებისმიერი საქაღალდე",
 	"mediafiles.sortFilter.folderId": "ბიბლიოთეკის საქაღალდე {id}",
+	"mediafiles.sortFilter.lengthOff": "ფილმს არ ემთხვევა",
 	"mediafiles.copy.editionWish": "სასურველი გამოცემა",
 	"mediafiles.copy.optional": "(არასავალდებულო)",
 	"mediafiles.copy.editionExample": "კინოთეატრის ვერსია",

@@ -382,6 +382,7 @@
 	"mediafiles.copy.libraryFolder": "ലൈബ്രറി ഫോൾഡർ",
 	"mediafiles.sortFilter.anyFolder": "ഏത് ഫോൾഡറും",
 	"mediafiles.sortFilter.folderId": "ലൈബ്രറി ഫോൾഡർ {id}",
+	"mediafiles.sortFilter.lengthOff": "സിനിമയുമായി പൊരുത്തപ്പെടുന്നില്ല",
 	"mediafiles.copy.editionWish": "വേണ്ട എഡിഷൻ",
 	"mediafiles.copy.optional": "(ഐച്ഛികം)",
 	"mediafiles.copy.editionExample": "Theatrical",

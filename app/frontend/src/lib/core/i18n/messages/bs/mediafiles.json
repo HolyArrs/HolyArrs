@@ -382,6 +382,7 @@
 	"mediafiles.copy.libraryFolder": "Folder biblioteke",
 	"mediafiles.sortFilter.anyFolder": "Bilo koji folder",
 	"mediafiles.sortFilter.folderId": "Folder biblioteke {id}",
+	"mediafiles.sortFilter.lengthOff": "Ne odgovara filmu",
 	"mediafiles.copy.editionWish": "Željeno izdanje",
 	"mediafiles.copy.optional": "(neobavezno)",
 	"mediafiles.copy.editionExample": "Theatrical",

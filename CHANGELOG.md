@@ -7,6 +7,7 @@ All notable changes to HolyArrs are listed here. The format follows [Keep a Chan
 - HolyArrs is now in 75 languages, with 25 new ones: Urdu, Pashto, Marathi, Gujarati, Kannada, Punjabi, Nepali, Sinhala, Burmese, Khmer, Amharic, Swahili, Zulu, Afrikaans, Uzbek, Kazakh, Azerbaijani, Georgian, Armenian, Mongolian, Albanian, Macedonian, Galician, Welsh and French (Canada).
 ### Fixed
 - Shows on TheTVDB details work without a TheTVDB key of your own: HolyArrs reads TheTVDB through its metadata server, and shows imported from Sonarr come in on TheTVDB so their episode numbers match the file names. ([#482](https://github.com/HolyArrs/HolyArrs/issues/482)) [sittingmongoose]
+- Shows imported from Sonarr no longer leave files unattached, or put them on the wrong episode, when TheTVDB and TMDB number episodes differently. ([#2009](https://github.com/HolyArrs/HolyArrs/issues/2009)) [sittingmongoose]
 - A Source that fails now says why in the container log, so a failing Prowlarr site can be traced. ([#1871](https://github.com/HolyArrs/HolyArrs/issues/1871)) [@loadamasta]
 - The container log shows each step while HolyArrs updates its data. ([#1324](https://github.com/HolyArrs/HolyArrs/issues/1324))
 - Feed checks no longer grab movies that aren't kept up to date. ([#1705](https://github.com/HolyArrs/HolyArrs/issues/1705)) [@ahatzz11]

@@ -352,6 +352,8 @@ func (r *run) linkFourKEpisodes(titleID, vID int64, fk *FourKPlan) string {
 	if err != nil {
 		return "; its files were not linked: " + err.Error()
 	}
+	lfID := r.folderAt(filepath.Clean(filepath.FromSlash(fk.Library)))
+	_, _ = r.placeByOldEpisodes(titleID, lfID, &TitlePlan{Kind: "show", Folder: fk.Folder, OldEpisodes: fk.OldEpisodes}, true)
 	if len(fk.Qualities) > 0 || len(fk.Releases) > 0 {
 		_, _ = r.m.Library.SetVersionRecordedFiles(r.ctx, titleID, vID, fk.Qualities, fk.Releases, r.by)
 	}

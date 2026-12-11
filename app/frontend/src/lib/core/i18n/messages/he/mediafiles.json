@@ -381,6 +381,7 @@
 	"mediafiles.copy.libraryFolder": "תיקיית ספרייה",
 	"mediafiles.sortFilter.anyFolder": "כל תיקייה",
 	"mediafiles.sortFilter.folderId": "תיקיית ספרייה {id}",
+	"mediafiles.sortFilter.lengthOff": "לא תואם לסרט",
 	"mediafiles.copy.editionWish": "מהדורה רצויה",
 	"mediafiles.copy.optional": "(אופציונלי)",
 	"mediafiles.copy.editionExample": "תיאטרלית",

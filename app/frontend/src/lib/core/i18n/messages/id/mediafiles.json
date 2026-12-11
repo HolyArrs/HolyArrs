@@ -381,6 +381,7 @@
 	"mediafiles.copy.libraryFolder": "Folder pustaka",
 	"mediafiles.sortFilter.anyFolder": "Folder mana saja",
 	"mediafiles.sortFilter.folderId": "Folder pustaka {id}",
+	"mediafiles.sortFilter.lengthOff": "Tidak cocok dengan film",
 	"mediafiles.copy.editionWish": "Edisi yang diinginkan",
 	"mediafiles.copy.optional": "(opsional)",
 	"mediafiles.copy.editionExample": "Bioskop",

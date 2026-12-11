@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { TitleView } from '../core/types.ts';
 import { readFilter } from './library-url.ts';
-import { activeCount, applyLayout, bulkSearchBody, folderFor, chosenColumns, columnsFor, columnSort, fitColumns, filterCounts, loadColumns, loadSaved, moveColumn, noFilter, passes, sameFilter, saveColumns, saveSaved, sortLabel, sortLabels, sortsFor, sortTitles, startDir, statusCount, tableMinWidth, type FilterContext, type FilterState } from './table.ts';
+import { activeCount, applyLayout, bulkSearchBody, folderFor, chosenColumns, columnsFor, columnSort, fitColumns, filterCounts, loadColumns, loadSaved, moveColumn, noFilter, passes, playsFarOff, sameFilter, saveColumns, saveSaved, sortLabel, sortLabels, sortsFor, sortTitles, startDir, statusCount, tableMinWidth, type FilterContext, type FilterState } from './table.ts';
 
 function memory() {
 	const m = new Map<string, string>();
@@ -317,7 +317,7 @@ describe('saved filters', () => {
 	it('round-trip per member and library, filling choices added later', () => {
 		const store = memory();
 		saveSaved(3, 'show', [{ name: 'Missing, kept', filter: { ...noFilter, status: 'missing', kept: 'on' } }], store);
-		expect(loadSaved(3, 'show', store)).toEqual([{ name: 'Missing, kept', filter: { status: 'missing', kept: 'on', asker: 'anyone', series: 0, folder: 0, codec: '', resolution: 0, subs: false, watched: false, copies: false } }]);
+		expect(loadSaved(3, 'show', store)).toEqual([{ name: 'Missing, kept', filter: { status: 'missing', kept: 'on', asker: 'anyone', series: 0, folder: 0, codec: '', resolution: 0, subs: false, watched: false, copies: false, length: false } }]);
 		expect(loadSaved(3, 'movie', store)).toEqual([]);
 		store.setItem('holyarrs.library-filters.3.movie', JSON.stringify([{ name: 'Old', filter: { status: 'have' } }, { bad: 1 }]));
 		expect(loadSaved(3, 'movie', store)).toEqual([{ name: 'Old', filter: { ...noFilter, status: 'have' } }]);
@@ -402,5 +402,30 @@ describe('fitColumns (#483)', () => {
 			const all = columnsFor(k).map((c) => ({ ...c, on: true }));
 			expect(fitColumns(chosenColumns(all, 'name'), 99999, w).shown).toHaveLength(all.length);
 		}
+	});
+});
+
+describe('playsFarOff', () => {
+	const movie = (off: string | undefined, kind = 'movie') => ({ kind, slots: [{ length_off: off }] }) as unknown as TitleView;
+	it('follows the mark the server sets', () => {
+		expect(playsFarOff(movie('it plays 86 min but the title runs 39 min; check it is the right one'))).toBe(true);
+		expect(playsFarOff(movie(undefined))).toBe(false);
+		expect(playsFarOff(movie(''))).toBe(false);
+		expect(playsFarOff(movie('x', 'show'))).toBe(false);
+		expect(playsFarOff({ kind: 'movie' } as unknown as TitleView)).toBe(false);
+	});
+});
+
+describe('length filter', () => {
+	const t = (id: number, off: boolean) =>
+		({ id, kind: 'movie', keep_up_to_date: true, versions: [], slots: [{ state: 'in_library', length_off: off ? 'it plays 40 min' : undefined, file: { State: 'present' } }] }) as unknown as TitleView;
+	it('picks and counts only the movies that do not match', () => {
+		const ctx = { askers: () => [], seriesOf: () => undefined };
+		const list = [t(1, false), t(2, true)];
+		expect(list.filter((x) => passes(x, { ...noFilter, length: true }, ctx)).map((x) => x.id)).toEqual([2]);
+		expect(filterCounts(list, noFilter, ctx).length).toBe(1);
+		expect(activeCount({ ...noFilter, length: true })).toBe(1);
+		expect(readFilter(new URLSearchParams('kind=movie&length=off')).length).toBe(true);
+		expect(readFilter(new URLSearchParams('kind=show&length=off')).length).toBe(false);
 	});
 });

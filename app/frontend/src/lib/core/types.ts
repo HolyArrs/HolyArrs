@@ -11,6 +11,8 @@ export interface SlotView {
 	state: string;
 	state_label: string;
 	reason?: string;
+	/** The file plays far from the movie's runtime, in the server's words. */
+	length_off?: string;
 	active_download_id?: number;
 	download?: DownloadView;
 	file?: Omit<CopyFile, "ID" | "VersionID"> & Partial<Pick<CopyFile, "ID" | "VersionID">> | null;
@@ -150,6 +152,8 @@ export interface SeasonSummary {
 	next_air_date?: string;
 	next_air_day?: string;
 	dropped?: boolean;
+	// Each Version's own counts by Version id; only on one show's page, for a show with more than one.
+	by_version?: Record<string, Pick<SeasonSummary, 'in_library' | 'missing' | 'better_wanted' | 'downloading' | 'failed'>>;
 }
 
 export interface ShowInfo {

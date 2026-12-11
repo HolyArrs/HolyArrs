@@ -381,6 +381,7 @@
 	"mediafiles.copy.libraryFolder": "Pasta da Biblioteca",
 	"mediafiles.sortFilter.anyFolder": "Qualquer pasta",
 	"mediafiles.sortFilter.folderId": "Pasta da Biblioteca {id}",
+	"mediafiles.sortFilter.lengthOff": "Não corresponde ao filme",
 	"mediafiles.copy.editionWish": "Edição desejada",
 	"mediafiles.copy.optional": "(opcional)",
 	"mediafiles.copy.editionExample": "Cinema",

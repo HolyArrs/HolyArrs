@@ -382,6 +382,7 @@
 	"mediafiles.copy.libraryFolder": "Папка Медиатеки",
 	"mediafiles.sortFilter.anyFolder": "Любая папка",
 	"mediafiles.sortFilter.folderId": "Папка Медиатеки {id}",
+	"mediafiles.sortFilter.lengthOff": "Не соответствует фильму",
 	"mediafiles.copy.editionWish": "Нужная версия фильма",
 	"mediafiles.copy.optional": "(необязательно)",
 	"mediafiles.copy.editionExample": "Theatrical",

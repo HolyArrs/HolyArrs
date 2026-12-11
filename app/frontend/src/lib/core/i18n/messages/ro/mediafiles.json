@@ -381,6 +381,7 @@
 	"mediafiles.copy.libraryFolder": "Dosarul Bibliotecii",
 	"mediafiles.sortFilter.anyFolder": "Orice dosar",
 	"mediafiles.sortFilter.folderId": "Dosarul Bibliotecii {id}",
+	"mediafiles.sortFilter.lengthOff": "Nu se potrivește cu filmul",
 	"mediafiles.copy.editionWish": "Ediție dorită",
 	"mediafiles.copy.optional": "(opțional)",
 	"mediafiles.copy.editionExample": "Cinematografică",

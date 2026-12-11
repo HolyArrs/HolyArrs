@@ -193,3 +193,43 @@ func TestHomeComingSoonAndArrivalsPerf(t *testing.T) {
 		t.Errorf("Coming soon reaches slots through slots_state: %s", soonPlan)
 	}
 }
+
+func TestHomeNewSeasonsUsesItemsAirIndex(t *testing.T) {
+	t.Parallel()
+	s, err := database.Open(t.TempDir(), database.Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = s.Close() })
+
+	now := time.Date(2026, 12, 11, 12, 0, 0, 0, time.UTC)
+	from := database.FormatTime(now.AddDate(0, 0, -homeSeasonDays))
+	until := database.FormatTime(now.AddDate(0, 0, homeSeasonDays))
+	where := "t.state != 'removed' AND t.kind IN ('movie','show','artist')"
+
+	rows, err := s.Read().QueryContext(context.Background(), "EXPLAIN QUERY PLAN "+homeNewSeasonsSQL(where), from, until, from, until)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer rows.Close()
+
+	var plan []string
+	usesItemsAir := false
+	for rows.Next() {
+		var id, parent, notused int
+		var detail string
+		if err := rows.Scan(&id, &parent, &notused, &detail); err != nil {
+			t.Fatal(err)
+		}
+		plan = append(plan, detail)
+		if strings.Contains(detail, "USING INDEX items_air") {
+			usesItemsAir = true
+		}
+	}
+	if err := rows.Err(); err != nil {
+		t.Fatal(err)
+	}
+	if !usesItemsAir {
+		t.Fatalf("homeNewSeasons plan does not use items_air index:\n%s", strings.Join(plan, "\n"))
+	}
+}

@@ -381,6 +381,7 @@
 	"mediafiles.copy.libraryFolder": "پوشه کتابخانه",
 	"mediafiles.sortFilter.anyFolder": "هر پوشه‌ای",
 	"mediafiles.sortFilter.folderId": "پوشه کتابخانه {id}",
+	"mediafiles.sortFilter.lengthOff": "با فیلم هم‌خوانی ندارد",
 	"mediafiles.copy.editionWish": "ویرایش مورد نظر",
 	"mediafiles.copy.optional": "(اختیاری)",
 	"mediafiles.copy.editionExample": "سینمایی",

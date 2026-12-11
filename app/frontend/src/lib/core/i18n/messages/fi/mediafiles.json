@@ -381,6 +381,7 @@
 	"mediafiles.copy.libraryFolder": "Kirjastokansio",
 	"mediafiles.sortFilter.anyFolder": "Mikä tahansa kansio",
 	"mediafiles.sortFilter.folderId": "Kirjastokansio {id}",
+	"mediafiles.sortFilter.lengthOff": "Ei vastaa elokuvaa",
 	"mediafiles.copy.editionWish": "Toivottu painos",
 	"mediafiles.copy.optional": "(valinnainen)",
 	"mediafiles.copy.editionExample": "Theatrical",

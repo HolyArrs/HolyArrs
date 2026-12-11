@@ -382,6 +382,7 @@
 	"mediafiles.copy.libraryFolder": "Кітапхана қалтасы",
 	"mediafiles.sortFilter.anyFolder": "Кез келген қалта",
 	"mediafiles.sortFilter.folderId": "Кітапхана қалтасы {id}",
+	"mediafiles.sortFilter.lengthOff": "Фильмге сәйкес келмейді",
 	"mediafiles.copy.editionWish": "Қажет редакция",
 	"mediafiles.copy.optional": "(міндетті емес)",
 	"mediafiles.copy.editionExample": "Прокаттық",

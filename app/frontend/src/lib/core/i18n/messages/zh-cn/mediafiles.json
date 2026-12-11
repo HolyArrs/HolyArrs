@@ -382,6 +382,7 @@
 	"mediafiles.copy.libraryFolder": "媒体库文件夹",
 	"mediafiles.sortFilter.anyFolder": "任意文件夹",
 	"mediafiles.sortFilter.folderId": "媒体库文件夹 {id}",
+	"mediafiles.sortFilter.lengthOff": "与影片不符",
 	"mediafiles.copy.editionWish": "想要的剪辑版",
 	"mediafiles.copy.optional": "（可选）",
 	"mediafiles.copy.editionExample": "Theatrical",

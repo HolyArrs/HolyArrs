@@ -382,6 +382,7 @@
 	"mediafiles.copy.libraryFolder": "Папка на Библиотеката",
 	"mediafiles.sortFilter.anyFolder": "Било која папка",
 	"mediafiles.sortFilter.folderId": "Папка на Библиотеката {id}",
+	"mediafiles.sortFilter.lengthOff": "Не одговара на филмот",
 	"mediafiles.copy.editionWish": "Посакувано издание",
 	"mediafiles.copy.optional": "(незадолжително)",
 	"mediafiles.copy.editionExample": "Кино верзија",

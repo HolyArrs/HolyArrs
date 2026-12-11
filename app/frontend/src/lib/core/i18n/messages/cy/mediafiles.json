@@ -382,6 +382,7 @@
 	"mediafiles.copy.libraryFolder": "Ffolder y Llyfrgell",
 	"mediafiles.sortFilter.anyFolder": "Unrhyw ffolder",
 	"mediafiles.sortFilter.folderId": "Ffolder Llyfrgell {id}",
+	"mediafiles.sortFilter.lengthOff": "Ddim yn cyfateb i'r ffilm",
 	"mediafiles.copy.editionWish": "Argraffiad a ddymunir",
 	"mediafiles.copy.optional": "(dewisol)",
 	"mediafiles.copy.editionExample": "Theatrig",

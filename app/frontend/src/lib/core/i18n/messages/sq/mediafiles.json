@@ -382,6 +382,7 @@
 	"mediafiles.copy.libraryFolder": "Dosja e Bibliotekës",
 	"mediafiles.sortFilter.anyFolder": "Çdo dosje",
 	"mediafiles.sortFilter.folderId": "Dosja e Bibliotekës {id}",
+	"mediafiles.sortFilter.lengthOff": "Nuk përputhet me filmin",
 	"mediafiles.copy.editionWish": "Edicioni i dëshiruar",
 	"mediafiles.copy.optional": "(opsionale)",
 	"mediafiles.copy.editionExample": "Kinematografik",

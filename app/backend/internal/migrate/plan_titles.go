@@ -257,7 +257,7 @@ func titleDetail(tp *TitlePlan, monitored bool, gateNote string) string {
 func fourKPlanOf(main, tp *TitlePlan, from string) *FourKPlan {
 	fk := &FourKPlan{Library: tp.Library, Folder: tp.Folder, Preset: tp.Preset, KeepUpToDate: tp.KeepUpToDate,
 		SeasonsOff: tp.SeasonsOff, EpisodesOff: tp.EpisodesOff,
-		Qualities: tp.Qualities, Releases: tp.Releases, File: tp.File, Unresolved: tp.Unresolved, From: from, app: tp.app, oldRoot: tp.oldRoot, seasonsOn: tp.seasonsOn}
+		Qualities: tp.Qualities, Releases: tp.Releases, OldEpisodes: tp.OldEpisodes, File: tp.File, Unresolved: tp.Unresolved, From: from, app: tp.app, oldRoot: tp.oldRoot, seasonsOn: tp.seasonsOn}
 	switch {
 	case fk.Unresolved != "":
 	case main.Unresolved == "" && main.Folder != "" && main.Library == fk.Library && foldName(main.Folder) == foldName(fk.Folder):

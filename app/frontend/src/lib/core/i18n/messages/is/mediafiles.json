@@ -381,6 +381,7 @@
   "mediafiles.copy.libraryFolder": "Safnmappa",
   "mediafiles.sortFilter.anyFolder": "Hvaða mappa sem er",
   "mediafiles.sortFilter.folderId": "Safnmappa {id}",
+  "mediafiles.sortFilter.lengthOff": "Passar ekki við myndina",
   "mediafiles.copy.editionWish": "Útgáfa sem óskað er eftir",
   "mediafiles.copy.optional": "(valfrjálst)",
   "mediafiles.copy.editionExample": "Bíóútgáfa",

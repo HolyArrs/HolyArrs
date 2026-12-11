@@ -382,6 +382,7 @@
 	"mediafiles.copy.libraryFolder": "Carpeta de la Biblioteca",
 	"mediafiles.sortFilter.anyFolder": "Cualquier carpeta",
 	"mediafiles.sortFilter.folderId": "Carpeta de la Biblioteca {id}",
+	"mediafiles.sortFilter.lengthOff": "No coincide con la película",
 	"mediafiles.copy.editionWish": "Edición deseada",
 	"mediafiles.copy.optional": "(opcional)",
 	"mediafiles.copy.editionExample": "Cine",

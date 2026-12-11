@@ -382,6 +382,7 @@
 	"mediafiles.copy.libraryFolder": "Biblioteekvouer",
 	"mediafiles.sortFilter.anyFolder": "Enige vouer",
 	"mediafiles.sortFilter.folderId": "Biblioteekvouer {id}",
+	"mediafiles.sortFilter.lengthOff": "Stem nie ooreen met die fliek nie",
 	"mediafiles.copy.editionWish": "Uitgawe verlang",
 	"mediafiles.copy.optional": "(opsioneel)",
 	"mediafiles.copy.editionExample": "Teatraal",

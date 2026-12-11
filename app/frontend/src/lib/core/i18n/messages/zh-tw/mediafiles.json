@@ -381,6 +381,7 @@
 	"mediafiles.copy.libraryFolder": "媒體庫資料夾",
 	"mediafiles.sortFilter.anyFolder": "任何資料夾",
 	"mediafiles.sortFilter.folderId": "媒體庫資料夾 {id}",
+	"mediafiles.sortFilter.lengthOff": "與電影不符",
 	"mediafiles.copy.editionWish": "想要的剪輯版",
 	"mediafiles.copy.optional": "（可選）",
 	"mediafiles.copy.editionExample": "Theatrical",
