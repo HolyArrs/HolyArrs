@@ -69,14 +69,15 @@ func (a *handlers) publishTitle(r *http.Request, id int64) { a.tv().PublishTitle
 func (a *handlers) titlesTag(r *http.Request) string {
 	who, signed := webserver.From(r.Context())
 	kid := a.kidMax(r)
+	safeMode := a.s.Parts != nil && a.s.Parts.SafeMode
 	return webserver.TagFor(
 		"titles",
 		a.s.Store.MainTag(),
 		r.URL.RawQuery,
 		fmt.Sprintf("%t:%d:%s:%d:%t:%t:%s", signed, who.UserID, who.Role, who.KeyID, who.Has(webserver.PermManageLibrary), who.Has(webserver.PermApprove), strings.Join(who.HiddenParts, ",")),
-		kid.Max,
+		kid.Max+":"+strings.Join(kid.Hidden, ","),
 		metadata.TextLanguage(r),
-		fmt.Sprintf("%t:%t:%t:%t", a.s.Parts.SafeMode, a.partIsOn(parts.Movies), a.partIsOn(parts.Shows), a.partIsOn(parts.Music)),
+		fmt.Sprintf("%t:%t:%t:%t", safeMode, a.partIsOn(parts.Movies), a.partIsOn(parts.Shows), a.partIsOn(parts.Music)),
 		strconv.FormatInt(time.Now().UTC().Truncate(time.Minute).Unix(), 10),
 	)
 }

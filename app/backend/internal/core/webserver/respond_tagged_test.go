@@ -39,11 +39,14 @@ func TestTagForAndNotModified(t *testing.T) {
 		t.Fatal("expected NotModified=true on weak match")
 	}
 
-	// Stale tag -> 200.
+	// Stale tag -> 200 and leaves ETag unset so error paths never emit a bogus ETag.
 	rec4 := httptest.NewRecorder()
 	req4 := httptest.NewRequest(http.MethodGet, "/api/v1/titles?kind=movie", nil)
 	req4.Header.Set("If-None-Match", TagFor("titles", "boot-0", "kind=movie"))
 	if NotModified(rec4, req4, tag) {
 		t.Fatal("expected NotModified=false on stale tag")
+	}
+	if rec4.Header().Get("ETag") != "" {
+		t.Fatalf("expected empty ETag when NotModified=false, got %q", rec4.Header().Get("ETag"))
 	}
 }

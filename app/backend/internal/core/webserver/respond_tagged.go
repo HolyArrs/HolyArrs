@@ -36,11 +36,12 @@ func tagMatches(inm, tag string) bool {
 	return false
 }
 
-// NotModified sets ETag and the default Cache-Control header, and writes 304
-// Not Modified when If-None-Match matches tag so callers can skip building
-// expensive responses.
+// NotModified writes ETag, default Cache-Control, and 304 Not Modified when
+// If-None-Match matches tag so callers can skip building expensive responses.
+// When it returns false it leaves headers untouched so error paths do not emit
+// a bogus ETag.
 func NotModified(w http.ResponseWriter, r *http.Request, tag string) bool {
-	if tag == "" {
+	if !tagMatches(r.Header.Get("If-None-Match"), tag) {
 		return false
 	}
 	h := w.Header()
@@ -48,11 +49,8 @@ func NotModified(w http.ResponseWriter, r *http.Request, tag string) bool {
 	if h.Get("Cache-Control") == "" {
 		h.Set("Cache-Control", "private, no-cache")
 	}
-	if tagMatches(r.Header.Get("If-None-Match"), tag) {
-		w.WriteHeader(http.StatusNotModified)
-		return true
-	}
-	return false
+	w.WriteHeader(http.StatusNotModified)
+	return true
 }
 
 // WriteJSONWithTag writes v with a precomputed ETag without buffering and
@@ -62,6 +60,12 @@ func WriteJSONWithTag(w http.ResponseWriter, r *http.Request, tag string, v any)
 		return
 	}
 	h := w.Header()
+	if tag != "" {
+		h.Set("ETag", tag)
+	}
+	if h.Get("Cache-Control") == "" {
+		h.Set("Cache-Control", "private, no-cache")
+	}
 	h.Set("Content-Type", "application/json")
 	w.WriteHeader(http.StatusOK)
 	_ = json.NewEncoder(w).Encode(v)
@@ -82,6 +86,10 @@ func WriteTaggedJSON(w http.ResponseWriter, r *http.Request, v any) {
 		return
 	}
 	h := w.Header()
+	h.Set("ETag", tag)
+	if h.Get("Cache-Control") == "" {
+		h.Set("Cache-Control", "private, no-cache")
+	}
 	h.Set("Content-Type", "application/json")
 	w.WriteHeader(http.StatusOK)
 	_, _ = w.Write(buf.Bytes())
