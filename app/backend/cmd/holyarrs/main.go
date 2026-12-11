@@ -15,6 +15,7 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"strings"
 	"sync/atomic"
 	"time"
 
@@ -177,8 +178,8 @@ func serve(ctx context.Context, c config, o runOpts) error {
 		return fmt.Errorf("part switches: %w", err)
 	}
 	// A base saved in Settings is used when the start setting is left
-	// unset or empty; HOLYARRS_URL_BASE=/ forces none.
-	if os.Getenv(webserver.URLBaseEnv) == "" && !c.urlBaseFlag && c.URLBase == "" {
+	// unset or blank; HOLYARRS_URL_BASE=/ forces none.
+	if strings.TrimSpace(os.Getenv(webserver.URLBaseEnv)) == "" && !c.urlBaseFlag && c.URLBase == "" {
 		if saved := webserver.SavedURLBase(ctx, s.Read()); saved != "" {
 			c.URLBase = saved
 			log.Printf("holyarrs: URL base %s (saved in Settings)", saved)

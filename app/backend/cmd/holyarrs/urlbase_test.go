@@ -109,16 +109,32 @@ func TestSavedURLBaseAppliesAtNextStartAndEnvWins(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	// An empty variable counts as not set, so the saved base still applies
+	// A blank variable counts as not set, so the saved base still applies
 	// (a compose template can leave the variable blank).
-	t.Setenv("HOLYARRS_URL_BASE", "")
+	for _, blank := range []string{"", "  "} {
+		t.Setenv("HOLYARRS_URL_BASE", blank)
+		c, err = parseFlags([]string{"-config", dir}, io.Discard)
+		if err != nil {
+			t.Fatal(err)
+		}
+		addr, _, _, stop = runApp(t, c)
+		if got := status(addr, "/saved/api/v1/auth/state"); got != 200 {
+			t.Fatalf("saved base with HOLYARRS_URL_BASE=%q: %d", blank, got)
+		}
+		if err := stop(); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	// "/" forces no base over the saved one.
+	t.Setenv("HOLYARRS_URL_BASE", "/")
 	c, err = parseFlags([]string{"-config", dir}, io.Discard)
 	if err != nil {
 		t.Fatal(err)
 	}
 	addr, _, _, stop = runApp(t, c)
-	if got := status(addr, "/saved/api/v1/auth/state"); got != 200 {
-		t.Fatalf("saved base with an empty variable: %d", got)
+	if got := status(addr, "/api/v1/auth/state"); got != 200 {
+		t.Fatalf("root with HOLYARRS_URL_BASE=/: %d", got)
 	}
 	if err := stop(); err != nil {
 		t.Fatal(err)
