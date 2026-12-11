@@ -87,7 +87,7 @@ func seedShowForBatch(t *testing.T, s *database.Store, idx int, withSeasons bool
 			for epNum, ep := range []struct {
 				air   string
 				state string
-			}{{past, "wanted"}, {future, "wanted"}} {
+			}{{past, "failed"}, {future, "wanted"}} {
 				iRes, err := tx.Exec(`INSERT INTO items (title_id, part_id, kind, name, numbers, air_date, keep_up_to_date, source_ids, created_at, created_by, updated_at, updated_by)
 					VALUES (?, ?, 'episode', ?, ?, ?, ?, '{}', ?, '{"kind":"system"}', ?, '{"kind":"system"}')`,
 					titleID, partID, fmt.Sprintf("Ep %d", epNum+1), fmt.Sprintf(`{"season":%d,"episode":%d}`, sn.num, epNum+1), ep.air, sn.keep, now, now)
@@ -96,8 +96,8 @@ func seedShowForBatch(t *testing.T, s *database.Store, idx int, withSeasons bool
 				}
 				itemID, _ := iRes.LastInsertId()
 				for _, vid := range []int64{mainVer, otherVer} {
-					if _, err := tx.Exec(`INSERT INTO slots (item_id, version_id, state, created_at, created_by, updated_at, updated_by)
-						VALUES (?, ?, ?, ?, '{"kind":"system"}', ?, '{"kind":"system"}')`, itemID, vid, ep.state, now, now); err != nil {
+					if _, err := tx.Exec(`INSERT INTO slots (item_id, version_id, state, last_reason, created_at, created_by, updated_at, updated_by)
+						VALUES (?, ?, ?, 'no release found', ?, '{"kind":"system"}', ?, '{"kind":"system"}')`, itemID, vid, ep.state, now, now); err != nil {
 						return err
 					}
 				}
@@ -136,12 +136,18 @@ func TestInfosOfMatchesInfoOf(t *testing.T) {
 		t.Fatalf("got %d infos, want %d", len(got), len(ts))
 	}
 	for _, title := range ts {
-		want, err := InfoOf(context.Background(), s.Read(), title)
+		// InfoOf now goes through InfosOf, so check the batched seasons
+		// against the single-show Seasons path instead.
+		want, err := Seasons(context.Background(), s.Read(), title.ID, time.Now())
 		if err != nil {
-			t.Fatalf("InfoOf(%d): %v", title.ID, err)
+			t.Fatalf("Seasons(%d): %v", title.ID, err)
 		}
-		if !reflect.DeepEqual(got[title.ID], want) {
-			t.Fatalf("title %d mismatch:\n got: %+v\nwant: %+v", title.ID, got[title.ID], want)
+		if !reflect.DeepEqual(got[title.ID].Seasons, want) {
+			t.Fatalf("title %d seasons mismatch:\n got: %+v\nwant: %+v", title.ID, got[title.ID].Seasons, want)
+		}
+		one, err := InfoOf(context.Background(), s.Read(), title)
+		if err != nil || !reflect.DeepEqual(one, got[title.ID]) {
+			t.Fatalf("InfoOf(%d) differs from InfosOf: %v", title.ID, err)
 		}
 	}
 }
