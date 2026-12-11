@@ -122,7 +122,7 @@ export { keepLook, keepWords, libraryState, partlyKept, seasonLook, type KeepLoo
 export { keepWholeShow, nextShowKeep, restoreTicks, snapshotTicks, ticksKey, ticksMoved, type TickSnapshot } from './show-keep.ts';
 export { default as KeepBell } from './KeepBell.svelte';
 export { createReloader } from './reload.ts';
-export { libraryGrid, libraryGridPath, libraryTitles } from './owned.ts';
+export { gridWho, keptGrid, libraryGrid, libraryGridPath, libraryTitles } from './owned.ts';
 export { listedName } from './releases.ts';
 export { loadChoices } from './library.ts';
 export { loadColumns } from './table.ts';

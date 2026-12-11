@@ -3,6 +3,8 @@
 import { api, ApiError, type Client } from '../core/api.ts';
 import type { AskState, SlotView, TitleView } from '../core/types.ts';
 import type { Kind } from './library.ts';
+import { onSignedOut, session } from '../core/session.svelte.ts';
+import { appLanguage } from '../core/i18n/i18n.svelte.ts';
 
 // One row of the light owned list.
 export interface OwnedItem {
@@ -26,9 +28,33 @@ export function libraryGridPath(kind?: Kind): string {
 	return kind && kind !== 'all' ? '/titles?grid=1&kind=' + kind : '/titles?grid=1';
 }
 
+// The last grid read for each kind, so a switch between kinds shows its list at once.
+// A title is only ever held once: the whole Library replaces the kinds, and a kind replaces the whole.
+const grids = new Map<string, { titles: TitleView[]; who: string; at: number; changes: number }>();
+
+onSignedOut(() => grids.clear());
+
+export const gridWho = () => `${session.s.id} ${appLanguage()}`;
+
 // The Library page's list: every title with what the grid draws, sorts and filters by; a title's own page reads the rest.
-export async function libraryGrid(client: Client = api, kind?: Kind): Promise<TitleView[]> {
-	return (await client.warm<{ titles?: TitleView[] }>(libraryGridPath(kind), LIBRARY_KEEP)).titles ?? [];
+// who names the person and language the list was read for; without it nothing is kept.
+export async function libraryGrid(client: Client = api, kind?: Kind, who = ''): Promise<TitleView[]> {
+	const path = libraryGridPath(kind), at = Date.now(), changes = client.changes?.() ?? 0;
+	const titles = (await client.warm<{ titles?: TitleView[] }>(path, LIBRARY_KEEP)).titles ?? [];
+	if (who) {
+		if (path === libraryGridPath()) grids.clear();
+		else grids.delete(libraryGridPath());
+		grids.set(path, { titles, who, at, changes });
+	}
+	return titles;
+}
+
+// The kept list that holds a kind (its own or the whole Library), if any. fresh is false once
+// something changed or it is old, and the list then wants reading again.
+export function keptGrid(client: Client, kind: Kind, who: string): { titles: TitleView[]; fresh: boolean } | undefined {
+	const kept = grids.get(libraryGridPath(kind)) ?? grids.get(libraryGridPath());
+	if (!kept || kept.who !== who) return undefined;
+	return { titles: kept.titles, fresh: kept.changes === client.changes() && Date.now() - kept.at < LIBRARY_KEEP };
 }
 
 export async function libraryBrief(client: Client = api): Promise<TitleView[]> {

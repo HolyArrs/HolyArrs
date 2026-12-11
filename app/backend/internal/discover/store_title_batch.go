@@ -37,21 +37,24 @@ func (h *ViewHandlers) WithTitleBatch(ctx context.Context, selection mediafiles.
 	itemTitle := map[int64]int64{}
 	movieItems := " FROM items i JOIN titles t ON t.id = i.title_id WHERE t.kind = 'movie'" + selection.And("t.id")
 	args := selection.Args()
-	rows, err := db.QueryContext(ctx, "SELECT i.id, i.title_id"+movieItems, args...)
-	if err != nil {
-		return ctx, err
-	}
-	for rows.Next() {
-		var item, title int64
-		if err := rows.Scan(&item, &title); err != nil {
-			rows.Close()
+	var err error
+	if selection.Holds("movie") {
+		rows, err := db.QueryContext(ctx, "SELECT i.id, i.title_id"+movieItems, args...)
+		if err != nil {
 			return ctx, err
 		}
-		itemTitle[item] = title
-	}
-	rows.Close()
-	if err := rows.Err(); err != nil {
-		return ctx, err
+		for rows.Next() {
+			var item, title int64
+			if err := rows.Scan(&item, &title); err != nil {
+				rows.Close()
+				return ctx, err
+			}
+			itemTitle[item] = title
+		}
+		rows.Close()
+		if err := rows.Err(); err != nil {
+			return ctx, err
+		}
 	}
 	if len(itemTitle) > 0 {
 		movieSlots := "item_id IN (SELECT i.id" + movieItems + ")"
