@@ -364,20 +364,11 @@ export function moreThanOneCopy(t: TitleView): boolean {
 	return withFile.size > 1;
 }
 
-// A movie file that plays far from the movie's run time, often a wrong match
-// or a cut-off file: the same limits as the check on a download (heldWhy in
-// importer/file_checks.go), which files adopted from disk never pass.
+// A movie file that plays far from the movie's runtime: the server marks it
+// with the limits of the check on a download (importer.LengthOff), which
+// files adopted from disk never pass.
 export function playsFarOff(t: TitleView): boolean {
-	const minutes = t.runtime_minutes ?? 0;
-	if (t.kind !== 'movie' || minutes < 20) return false;
-	const want = minutes * 60;
-	const short = Math.max(Math.floor((want * 15) / 100), 12 * 60);
-	const long = Math.max(Math.floor((want * 50) / 100), 30 * 60);
-	return (t.slots ?? []).some((s) => {
-		if (!s.file || (s.file.State && s.file.State !== 'present')) return false;
-		const secs = Number(s.file.MediaInfo?.runtime_seconds);
-		return secs > 0 && (secs < want - short || secs > want + long);
-	});
+	return t.kind === 'movie' && (t.slots ?? []).some((s) => !!s.length_off);
 }
 
 // A movie with several copies, or a show with episodes at several resolutions, appears once in each resolution it has on disk.

@@ -37,6 +37,9 @@ func TestTitlesGridKeepsWhatTheLibraryReads(t *testing.T) {
 			if err != nil {
 				return err
 			}
+			if _, err = tx.Exec("UPDATE titles SET runtime_minutes = 167 WHERE id = ?", add.Title.ID); err != nil {
+				return err
+			}
 			_, err = tx.Exec("UPDATE slots SET file_id = ?, state = 'in_library' WHERE id = ?", id, slot.ID)
 			return err
 		})
@@ -44,6 +47,14 @@ func TestTitlesGridKeepsWhatTheLibraryReads(t *testing.T) {
 			t.Fatal(err)
 		}
 		checkGrid(t, srv, 1)
+		// An 86 min file on a feature-length movie is marked, in both lists (#1968).
+		var got struct {
+			Titles []TitleView `json:"titles"`
+		}
+		_ = json.Unmarshal(do(t, "GET", srv.URL+"/api/v1/titles?grid=1", "", 200), &got)
+		if len(got.Titles) != 1 || got.Titles[0].RuntimeMinutes < 100 || got.Titles[0].Slots[0].LengthOff == "" {
+			t.Fatalf("grid: want the 86 min file marked, got %+v", got.Titles)
+		}
 	})
 	t.Run("show with seasons", func(t *testing.T) {
 		t.Parallel()
@@ -144,7 +155,7 @@ func checkGrid(t *testing.T, srv *httptest.Server, count int) {
 			t.Fatalf("title %d: %d slots in grid, %d in full", i, len(gs), len(fs))
 		}
 		for j := range fs {
-			for _, k := range []string{"id", "version_id", "state", "state_label", "reason", "download"} {
+			for _, k := range []string{"id", "version_id", "state", "state_label", "reason", "download", "length_off"} {
 				if !bytes.Equal(fs[j][k], gs[j][k]) {
 					t.Errorf("title %d slot %d key %s: full %s, grid %s", i, j, k, fs[j][k], gs[j][k])
 				}
@@ -164,7 +175,7 @@ func checkGrid(t *testing.T, srv *httptest.Server, count int) {
 			var ff, gf map[string]json.RawMessage
 			_ = json.Unmarshal(fs[j]["file"], &ff)
 			_ = json.Unmarshal(gs[j]["file"], &gf)
-			if (ff == nil) != (gf == nil) || !bytes.Equal(ff["State"], gf["State"]) || !bytes.Equal(ff["Quality"], gf["Quality"]) || len(gf) > 4 || string(gf["MediaInfo"]) != runtimeOnly(ff["MediaInfo"]) {
+			if (ff == nil) != (gf == nil) || !bytes.Equal(ff["State"], gf["State"]) || !bytes.Equal(ff["Quality"], gf["Quality"]) || len(gf) > 3 {
 				t.Errorf("title %d slot %d file: grid %v, full state %s", i, j, gf, ff["State"])
 			}
 		}
@@ -344,11 +355,3 @@ func TestTitlesGridDropsExtraFields(t *testing.T) {
 	}
 }
 
-// runtimeOnly is the grid's cut of a file's media info: the play length, or nothing.
-func runtimeOnly(full json.RawMessage) string {
-	var m map[string]json.RawMessage
-	if json.Unmarshal(full, &m) != nil || m["runtime_seconds"] == nil {
-		return ""
-	}
-	return `{"runtime_seconds":` + string(m["runtime_seconds"]) + `}`
-}

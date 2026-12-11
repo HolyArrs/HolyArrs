@@ -406,31 +406,22 @@ describe('fitColumns (#483)', () => {
 });
 
 describe('playsFarOff', () => {
-	const movie = (minutes: number | undefined, secs: unknown, state = 'present', kind = 'movie') =>
-		({ kind, runtime_minutes: minutes, slots: [{ file: { State: state, MediaInfo: { runtime_seconds: secs } } }] }) as unknown as Parameters<typeof playsFarOff>[0];
-	it('takes the limits of the check on a download', () => {
-		expect(playsFarOff(movie(39, 86 * 60))).toBe(true);
-		expect(playsFarOff(movie(100, 85 * 60))).toBe(false);
-		expect(playsFarOff(movie(100, 85 * 60 - 1))).toBe(true);
-		expect(playsFarOff(movie(100, 150 * 60))).toBe(false);
-		expect(playsFarOff(movie(100, 150 * 60 + 1))).toBe(true);
-	});
-	it('skips what it cannot judge', () => {
-		expect(playsFarOff(movie(19, 60 * 60))).toBe(false);
-		expect(playsFarOff(movie(undefined, 60))).toBe(false);
-		expect(playsFarOff(movie(100, undefined))).toBe(false);
-		expect(playsFarOff(movie(100, 60, 'missing'))).toBe(false);
-		expect(playsFarOff(movie(100, 60, 'present', 'show'))).toBe(false);
-		expect(playsFarOff({ kind: 'movie', runtime_minutes: 100 } as unknown as Parameters<typeof playsFarOff>[0])).toBe(false);
+	const movie = (off: string | undefined, kind = 'movie') => ({ kind, slots: [{ length_off: off }] }) as unknown as TitleView;
+	it('follows the mark the server sets', () => {
+		expect(playsFarOff(movie('it plays 86 min but the title runs 39 min; check it is the right one'))).toBe(true);
+		expect(playsFarOff(movie(undefined))).toBe(false);
+		expect(playsFarOff(movie(''))).toBe(false);
+		expect(playsFarOff(movie('x', 'show'))).toBe(false);
+		expect(playsFarOff({ kind: 'movie' } as unknown as TitleView)).toBe(false);
 	});
 });
 
 describe('length filter', () => {
-	const t = (id: number, secs: number) =>
-		({ id, kind: 'movie', runtime_minutes: 100, keep_up_to_date: true, versions: [], slots: [{ state: 'in_library', file: { State: 'present', MediaInfo: { runtime_seconds: secs } } }] }) as unknown as TitleView;
+	const t = (id: number, off: boolean) =>
+		({ id, kind: 'movie', keep_up_to_date: true, versions: [], slots: [{ state: 'in_library', length_off: off ? 'it plays 40 min' : undefined, file: { State: 'present' } }] }) as unknown as TitleView;
 	it('picks and counts only the movies that do not match', () => {
 		const ctx = { askers: () => [], seriesOf: () => undefined };
-		const list = [t(1, 100 * 60), t(2, 40 * 60)];
+		const list = [t(1, false), t(2, true)];
 		expect(list.filter((x) => passes(x, { ...noFilter, length: true }, ctx)).map((x) => x.id)).toEqual([2]);
 		expect(filterCounts(list, noFilter, ctx).length).toBe(1);
 		expect(activeCount({ ...noFilter, length: true })).toBe(1);

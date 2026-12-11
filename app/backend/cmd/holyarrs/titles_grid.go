@@ -73,17 +73,15 @@ type gridSlot struct {
 	Reason     string                  `json:"reason,omitempty"`
 	Download   *downloads.DownloadView `json:"download,omitempty"`
 	File       *gridFile               `json:"file,omitempty"`
+	LengthOff  string                  `json:"length_off,omitempty"`
 }
 
-// gridFile keeps the fields of a file the Library page reads: its state, its
-// quality (the resolution shown beside "In library") and its play length (the
-// filter for a file that does not match the movie's run time).
+// gridFile keeps the fields of a file the Library page reads: its state and
+// its quality (the resolution shown beside "In library").
 type gridFile struct {
 	ID      int64
 	State   string
 	Quality mediafiles.Quality
-	// MediaInfo holds runtime_seconds alone.
-	MediaInfo map[string]any `json:",omitempty"`
 }
 
 type gridPerson struct {
@@ -193,12 +191,9 @@ func gridOf(v discover.TitleView) gridTitle {
 		g.Versions = append(g.Versions, gridVersion{ID: x.ID, Label: x.Label, Main: x.Main, LibraryFolderID: x.LibraryFolderID})
 	}
 	for _, s := range v.Slots {
-		o := gridSlot{ID: s.ID, VersionID: s.VersionID, State: s.State, StateLabel: s.StateLabel, Reason: s.Reason, Download: s.Download}
+		o := gridSlot{ID: s.ID, VersionID: s.VersionID, State: s.State, StateLabel: s.StateLabel, Reason: s.Reason, Download: s.Download, LengthOff: s.LengthOff}
 		if s.File != nil {
 			o.File = &gridFile{ID: s.File.ID, State: s.File.State, Quality: s.File.Quality}
-			if secs, ok := s.File.MediaInfo["runtime_seconds"]; ok {
-				o.File.MediaInfo = map[string]any{"runtime_seconds": secs}
-			}
 		}
 		g.Slots = append(g.Slots, o)
 	}
