@@ -26,7 +26,7 @@ const notWords = new Set(['dash', 'each', 'range', 'smart', 'remove', 'normal', 
 	'COMPLETE.BLURAY',
 	// Language names Gestdown is asked by (subtitles/sites/adapters.go langNames): sent to the site, never shown.
 	'Bulgarian', 'Catalan', 'Chinese (Simplified)', 'Chinese (Traditional)', 'Croatian', 'Euskera', 'Galego', 'Portuguese (Brazilian)', 'Romanian', 'Serbian', 'Slovenian',
-	'podnapisi', 'titlovi', 'gestdown', 'yifysubtitles', 'tvsubtitles', 'soustitreseu', 'bsplayer', 'napiprojekt', 'napisy24', 'assrt', 'qBittorrent', 'Jackett', 'subtitles:languages', 'subtitle site ', 'tmdb:{v}', 'mbid:{v}',
+	'podnapisi', 'titlovi', 'gestdown', 'yifysubtitles', 'tvsubtitles', 'soustitreseu', 'supersubtitles', 'bsplayer', 'napiprojekt', 'napisy24', 'assrt', 'qBittorrent', 'Jackett', 'subtitles:languages', 'subtitle site ', 'tmdb:{v}', 'mbid:{v}',
 	// migrate past_history.go: the old app's column names, never shown.
 	'movieid', 'seriesid',
 	// The bulk Library routes' size limits: the Library page never sends past them.
