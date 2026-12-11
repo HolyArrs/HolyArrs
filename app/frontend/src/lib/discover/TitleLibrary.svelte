@@ -50,7 +50,7 @@
 	const ver = $derived((owned?.versions?.length ?? 0) > 1 ? (owned!.versions.find((v) => v.id === verPick) ?? owned!.versions.find((v) => v.main) ?? owned!.versions[0]).id : 0);
 	const verLabel = $derived(owned?.versions?.find((v) => v.id === ver)?.label ?? '');
 	const sl = new SeasonLists(() => ({ id: owned?.id, seasons: owned?.show?.seasons, rev: own.episodesRev, manage }));
-	const below = $derived(manage ? Object.values(sl.eps).flat().filter(belowGoodEnough).length : 0);
+	const below = $derived(manage ? Object.values(sl.eps).flat().map((x) => onlyVersion(x, ver)).filter(belowGoodEnough).length : 0);
 
 	function toggleAll(o: TitleView) {
 		if (sl.open.size) return sl.open.clear();
@@ -440,7 +440,7 @@
 							{#if isOpen}
 								<div class="lib-eps">
 									{#if sl.failed.has(se.number) && !sl.eps[se.number]}<p class="form-error" role="alert">{t('discover.titleLibrary.couldnTLoadThis')} <button type="button" class="lib-link" onclick={() => sl.load(o.id, se.number)}>{t('discover.titleLibrary.retry')}</button></p>{/if}
-									{#each shownEpisodes(splitOutside(sl.eps[se.number] ?? []).inside, belowOnly).map((x) => onlyVersion(x, ver)) as e (e.id)}
+									{#each shownEpisodes(splitOutside(sl.eps[se.number] ?? []).inside.map((x) => onlyVersion(x, ver)), belowOnly) as e (e.id)}
 										{@const st = e.slots[0]}
 										{@const pts = manage ? pointsOf(e) : null}
 										{@const tone = epTone(st?.state ?? '', !!st?.file)}

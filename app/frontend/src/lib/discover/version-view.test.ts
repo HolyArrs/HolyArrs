@@ -23,5 +23,8 @@ describe('the Library tab', () => {
 	it('offers the Version switch and reads rows through it', () => {
 		expect(src).toContain('data-testid="version-switch"');
 		expect(src).toContain('onlyVersion(');
+		// The "Below good enough" filter and its count look at the Version on screen only.
+		expect(src).toContain('inside.map((x) => onlyVersion(x, ver)), belowOnly)');
+		expect(src).toContain('.map((x) => onlyVersion(x, ver)).filter(belowGoodEnough)');
 	});
 });
