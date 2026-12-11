@@ -2590,5 +2590,15 @@
 	"server.health.run-clean-up-rules": "ಸ್ವಚ್ಛತಾ ನಿಯಮಗಳನ್ನು ಚಲಾಯಿಸಿ",
 	"server.health.search-for-missing": "ಕಾಣೆಯಾದವನ್ನು ಹುಡುಕಿ",
 	"server.health.try-held-releases-again": "ತಡೆಹಿಡಿದ ಬಿಡುಗಡೆಗಳನ್ನು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
-	"server.health.undo-import": "ಆಮದು ರದ್ದುಗೊಳಿಸಿ"
+	"server.health.undo-import": "ಆಮದು ರದ್ದುಗೊಳಿಸಿ",
+	"server.plugins.a-theme-file-can-be-up": "ಥೀಮ್ ಫೈಲ್ 5 MB ವರೆಗೆ ಇರಬಹುದು",
+	"server.plugins.send-the-theme-file-as-the": "ಥೀಮ್ ಫೈಲ್ ಅನ್ನು ಫಾರ್ಮ್ ಫೀಲ್ಡ್ \"file\" ಆಗಿ ಕಳುಹಿಸಿ (5 MB ವರೆಗೆ)",
+	"server.plugins.the-theme-couldn-t-be-downloaded": "ಥೀಮ್ ಡೌನ್‌ಲೋಡ್ ಆಗಲಿಲ್ಲ; ಈ ಸರ್ವರ್‌ನ ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಿ",
+	"server.plugins.the-theme-failed-its-safety-check": "ಥೀಮ್ ಸುರಕ್ಷತಾ ಪರಿಶೀಲನೆಯಲ್ಲಿ ವಿಫಲವಾಯಿತು, ಆದ್ದರಿಂದ ಇನ್‌ಸ್ಟಾಲ್ ಆಗಿಲ್ಲ: {err}",
+	"server.plugins.theme-packs-are-not-set-up": "ಈ ಬಿಲ್ಡ್‌ನಲ್ಲಿ ಥೀಮ್ ಪ್ಯಾಕ್‌ಗಳನ್ನು ಹೊಂದಿಸಿಲ್ಲ",
+	"server.plugins.themes-can-t-be-installed-this": "ಥೀಮ್‌ಗಳನ್ನು ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಲಾಗುವುದಿಲ್ಲ: ಈ ಬಿಲ್ಡ್‌ನಲ್ಲಿ ಥೀಮ್ ಪಟ್ಟಿ ಇಲ್ಲ",
+	"server.plugins.this-theme-file-is-not-signed": "ಈ ಥೀಮ್ ಫೈಲ್‌ಗೆ HolyArrs ಸಹಿ ಮಾಡಿಲ್ಲ; ನಿರ್ವಾಹಕರು ದೃಢಪಡಿಸಿದ ನಂತರವೂ ಸೇರಿಸಬಹುದು",
+	"server.plugins.this-theme-is-not-installed": "ಈ ಥೀಮ್ ಇನ್‌ಸ್ಟಾಲ್ ಆಗಿಲ್ಲ",
+	"server.plugins.this-theme-is-not-on-the": "ಈ ಥೀಮ್ ಥೀಮ್ ಪಟ್ಟಿಯಲ್ಲಿ ಇಲ್ಲ",
+	"server.plugins.this-theme-needs-a-newer-holyarrs": "ಈ ಥೀಮ್‌ಗೆ ಹೊಸ HolyArrs ಬೇಕು"
 }

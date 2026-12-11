@@ -2590,5 +2590,15 @@
 	"server.health.run-clean-up-rules": "اجرای قوانین پاک‌سازی",
 	"server.health.search-for-missing": "جستجوی موارد کم‌شده",
 	"server.health.try-held-releases-again": "تلاش دوباره برای ریلیزهای نگه‌داشته",
-	"server.health.undo-import": "برگرداندن ورود"
+	"server.health.undo-import": "برگرداندن ورود",
+	"server.plugins.a-theme-file-can-be-up": "فایل پوسته می‌تواند تا 5 MB باشد",
+	"server.plugins.send-the-theme-file-as-the": "فایل پوسته را در فیلد فرم \"file\" بفرستید (تا 5 MB)",
+	"server.plugins.the-theme-couldn-t-be-downloaded": "پوسته دانلود نشد؛ اتصال اینترنت این سرور را بررسی کنید",
+	"server.plugins.the-theme-failed-its-safety-check": "پوسته از بررسی امنیتی رد شد، پس نصب نشد: {err}",
+	"server.plugins.theme-packs-are-not-set-up": "بسته‌های پوسته در این نسخه راه‌اندازی نشده‌اند",
+	"server.plugins.themes-can-t-be-installed-this": "پوسته‌ها نصب نمی‌شوند: این نسخه فهرست پوسته ندارد",
+	"server.plugins.this-theme-file-is-not-signed": "این فایل پوسته توسط HolyArrs امضا نشده است؛ مدیر پس از تأیید همچنان می‌تواند آن را اضافه کند",
+	"server.plugins.this-theme-is-not-installed": "این پوسته نصب نشده است",
+	"server.plugins.this-theme-is-not-on-the": "این پوسته در فهرست پوسته‌ها نیست",
+	"server.plugins.this-theme-needs-a-newer-holyarrs": "این پوسته به HolyArrs جدیدتری نیاز دارد"
 }

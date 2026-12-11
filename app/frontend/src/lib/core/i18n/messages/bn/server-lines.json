@@ -2590,5 +2590,15 @@
 	"server.health.run-clean-up-rules": "পরিষ্কারের নিয়ম চালান",
 	"server.health.search-for-missing": "যা নেই তা সার্চ করুন",
 	"server.health.try-held-releases-again": "আটকে রাখা রিলিজ আবার চেষ্টা করুন",
-	"server.health.undo-import": "ইমপোর্ট আনডু করুন"
+	"server.health.undo-import": "ইমপোর্ট আনডু করুন",
+	"server.plugins.a-theme-file-can-be-up": "থিম ফাইল সর্বোচ্চ 5 MB হতে পারে",
+	"server.plugins.send-the-theme-file-as-the": "থিম ফাইলটি ফর্ম ফিল্ড \"file\" হিসেবে পাঠান (সর্বোচ্চ 5 MB)",
+	"server.plugins.the-theme-couldn-t-be-downloaded": "থিম ডাউনলোড করা যায়নি; এই সার্ভারের ইন্টারনেট সংযোগ দেখুন",
+	"server.plugins.the-theme-failed-its-safety-check": "থিমটি নিরাপত্তা পরীক্ষায় ব্যর্থ হয়েছে, তাই ইনস্টল হয়নি: {err}",
+	"server.plugins.theme-packs-are-not-set-up": "এই বিল্ডে থিম প্যাক সেট আপ করা নেই",
+	"server.plugins.themes-can-t-be-installed-this": "থিম ইনস্টল করা যাবে না: এই বিল্ডে কোনো থিম তালিকা নেই",
+	"server.plugins.this-theme-file-is-not-signed": "এই থিম ফাইলটি HolyArrs দ্বারা স্বাক্ষরিত নয়; অ্যাডমিন নিশ্চিত করার পর তবুও যোগ করতে পারেন",
+	"server.plugins.this-theme-is-not-installed": "এই থিমটি ইনস্টল করা নেই",
+	"server.plugins.this-theme-is-not-on-the": "এই থিমটি থিম তালিকায় নেই",
+	"server.plugins.this-theme-needs-a-newer-holyarrs": "এই থিমের জন্য নতুন HolyArrs দরকার"
 }

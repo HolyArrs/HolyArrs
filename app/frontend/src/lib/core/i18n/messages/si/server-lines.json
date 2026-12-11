@@ -2590,5 +2590,15 @@
 	"server.health.run-clean-up-rules": "පිරිසිදු කිරීමේ නීති ධාවනය කරන්න",
 	"server.health.search-for-missing": "නැති දේ සොයන්න",
 	"server.health.try-held-releases-again": "රඳවා ඇති නිකුතු නැවත උත්සාහ කරන්න",
-	"server.health.undo-import": "ආයාතය අහෝසි කරන්න"
+	"server.health.undo-import": "ආයාතය අහෝසි කරන්න",
+	"server.plugins.a-theme-file-can-be-up": "තේමා ගොනුවක් 5 MB දක්වා විය හැක",
+	"server.plugins.send-the-theme-file-as-the": "තේමා ගොනුව \"file\" පෝරම ක්ෂේත්‍රය ලෙස යවන්න (5 MB දක්වා)",
+	"server.plugins.the-theme-couldn-t-be-downloaded": "තේමාව බාගත කළ නොහැකි විය; මෙම සේවාදායකයේ අන්තර්ජාල සම්බන්ධතාව පරීක්ෂා කරන්න",
+	"server.plugins.the-theme-failed-its-safety-check": "තේමාව ආරක්ෂක පරීක්ෂාව අසමත් වූ නිසා ස්ථාපනය නොකළේය: {err}",
+	"server.plugins.theme-packs-are-not-set-up": "මෙම නිකුතුවේ තේමා පැක් සකසා නැත",
+	"server.plugins.themes-can-t-be-installed-this": "තේමා ස්ථාපනය කළ නොහැක: මෙම නිකුතුවේ තේමා ලැයිස්තුවක් නැත",
+	"server.plugins.this-theme-file-is-not-signed": "මෙම තේමා ගොනුව HolyArrs විසින් අත්සන් කර නැත; තහවුරු කිරීමෙන් පසු පරිපාලකයෙකුට තවමත් එය එක් කළ හැක",
+	"server.plugins.this-theme-is-not-installed": "මෙම තේමාව ස්ථාපනය කර නැත",
+	"server.plugins.this-theme-is-not-on-the": "මෙම තේමාව තේමා ලැයිස්තුවේ නැත",
+	"server.plugins.this-theme-needs-a-newer-holyarrs": "මෙම තේමාවට නවතම HolyArrs අවශ්‍යයි"
 }

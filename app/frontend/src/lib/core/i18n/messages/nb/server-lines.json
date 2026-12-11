@@ -2590,5 +2590,15 @@
 	"server.health.run-clean-up-rules": "Kjør opprydningsregler",
 	"server.health.search-for-missing": "Søk etter manglende",
 	"server.health.try-held-releases-again": "Prøv tilbakeholdte utgivelser igjen",
-	"server.health.undo-import": "Angre import"
+	"server.health.undo-import": "Angre import",
+	"server.plugins.a-theme-file-can-be-up": "En temafil kan være opptil 5 MB",
+	"server.plugins.send-the-theme-file-as-the": "Send temafilen som skjemafeltet \"file\" (opptil 5 MB)",
+	"server.plugins.the-theme-couldn-t-be-downloaded": "Temaet kunne ikke lastes ned; sjekk internettforbindelsen til denne serveren",
+	"server.plugins.the-theme-failed-its-safety-check": "Temaet besto ikke sikkerhetssjekken og ble ikke installert: {err}",
+	"server.plugins.theme-packs-are-not-set-up": "Temapakker er ikke satt opp i denne versjonen",
+	"server.plugins.themes-can-t-be-installed-this": "Temaer kan ikke installeres: denne versjonen har ingen temaliste",
+	"server.plugins.this-theme-file-is-not-signed": "Denne temafilen er ikke signert av HolyArrs; en admin kan likevel legge den til etter å ha bekreftet",
+	"server.plugins.this-theme-is-not-installed": "Dette temaet er ikke installert",
+	"server.plugins.this-theme-is-not-on-the": "Dette temaet er ikke på temalisten",
+	"server.plugins.this-theme-needs-a-newer-holyarrs": "Dette temaet trenger en nyere HolyArrs"
 }

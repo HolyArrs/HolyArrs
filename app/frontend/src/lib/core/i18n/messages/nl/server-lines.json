@@ -2590,5 +2590,15 @@
 	"server.health.run-clean-up-rules": "Opruimregels uitvoeren",
 	"server.health.search-for-missing": "Ontbrekende zoeken",
 	"server.health.try-held-releases-again": "Vastgehouden releases opnieuw proberen",
-	"server.health.undo-import": "Import ongedaan maken"
+	"server.health.undo-import": "Import ongedaan maken",
+	"server.plugins.a-theme-file-can-be-up": "Een themabestand mag tot 5 MB groot zijn",
+	"server.plugins.send-the-theme-file-as-the": "Stuur het themabestand als formulierveld \"file\" (tot 5 MB)",
+	"server.plugins.the-theme-couldn-t-be-downloaded": "Het thema kon niet worden gedownload; controleer de internetverbinding van deze server",
+	"server.plugins.the-theme-failed-its-safety-check": "Het thema is niet door de veiligheidscontrole gekomen en is niet geïnstalleerd: {err}",
+	"server.plugins.theme-packs-are-not-set-up": "Themapakketten zijn niet ingesteld in deze versie",
+	"server.plugins.themes-can-t-be-installed-this": "Thema's kunnen niet worden geïnstalleerd: deze versie heeft geen themalijst",
+	"server.plugins.this-theme-file-is-not-signed": "Dit themabestand is niet ondertekend door HolyArrs; een admin kan het na bevestiging toch toevoegen",
+	"server.plugins.this-theme-is-not-installed": "Dit thema is niet geïnstalleerd",
+	"server.plugins.this-theme-is-not-on-the": "Dit thema staat niet op de themalijst",
+	"server.plugins.this-theme-needs-a-newer-holyarrs": "Dit thema heeft een nieuwere HolyArrs nodig"
 }

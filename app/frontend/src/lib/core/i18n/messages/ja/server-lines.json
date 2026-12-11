@@ -2590,5 +2590,15 @@
 	"server.health.run-clean-up-rules": "整理ルールを実行",
 	"server.health.search-for-missing": "不足分を検索",
 	"server.health.try-held-releases-again": "保留中のリリースを再試行",
-	"server.health.undo-import": "インポートを取り消す"
+	"server.health.undo-import": "インポートを取り消す",
+	"server.plugins.a-theme-file-can-be-up": "テーマファイルは最大 5 MB までです",
+	"server.plugins.send-the-theme-file-as-the": "テーマファイルはフォームフィールド \"file\" で送信してください（最大 5 MB）",
+	"server.plugins.the-theme-couldn-t-be-downloaded": "テーマをダウンロードできませんでした。このサーバーのインターネット接続を確認してください",
+	"server.plugins.the-theme-failed-its-safety-check": "テーマが安全チェックに通らなかったため、インストールされませんでした: {err}",
+	"server.plugins.theme-packs-are-not-set-up": "このビルドではテーマパックが設定されていません",
+	"server.plugins.themes-can-t-be-installed-this": "テーマをインストールできません: このビルドにはテーマリストがありません",
+	"server.plugins.this-theme-file-is-not-signed": "このテーマファイルは HolyArrs の署名がありません。管理者は確認のうえ追加できます",
+	"server.plugins.this-theme-is-not-installed": "このテーマはインストールされていません",
+	"server.plugins.this-theme-is-not-on-the": "このテーマはテーマリストにありません",
+	"server.plugins.this-theme-needs-a-newer-holyarrs": "このテーマには新しい HolyArrs が必要です"
 }

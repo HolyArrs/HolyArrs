@@ -2590,5 +2590,15 @@
 	"server.health.run-clean-up-rules": "Ekzekuto rregullat e pastrimit",
 	"server.health.search-for-missing": "Kërko ato që mungojnë",
 	"server.health.try-held-releases-again": "Riprovo Daljet e mbajtura",
-	"server.health.undo-import": "Zhbëj importin"
+	"server.health.undo-import": "Zhbëj importin",
+	"server.plugins.a-theme-file-can-be-up": "Një skedar teme mund të jetë deri në 5 MB",
+	"server.plugins.send-the-theme-file-as-the": "Dërgoje skedarin e temës si fushën e formularit \"file\" (deri në 5 MB)",
+	"server.plugins.the-theme-couldn-t-be-downloaded": "Tema nuk u shkarkua dot; kontrollo lidhjen me internetin të këtij serveri",
+	"server.plugins.the-theme-failed-its-safety-check": "Tema nuk kaloi kontrollin e sigurisë, prandaj nuk u instalua: {err}",
+	"server.plugins.theme-packs-are-not-set-up": "Paketat e temave nuk janë konfiguruar në këtë version",
+	"server.plugins.themes-can-t-be-installed-this": "Temat nuk mund të instalohen: ky version nuk ka listë temash",
+	"server.plugins.this-theme-file-is-not-signed": "Ky skedar teme nuk është nënshkruar nga HolyArrs; një admin mund ta shtojë gjithsesi pasi të konfirmojë",
+	"server.plugins.this-theme-is-not-installed": "Kjo temë nuk është e instaluar",
+	"server.plugins.this-theme-is-not-on-the": "Kjo temë nuk është në listën e temave",
+	"server.plugins.this-theme-needs-a-newer-holyarrs": "Kjo temë ka nevojë për një HolyArrs më të ri"
 }

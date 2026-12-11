@@ -2590,5 +2590,15 @@
 	"server.health.run-clean-up-rules": "ដំណើរការច្បាប់សម្អាត",
 	"server.health.search-for-missing": "ស្វែងរកអ្វីដែលខ្វះ",
 	"server.health.try-held-releases-again": "សាកល្បងការចេញផ្សាយដែលបានទុកម្ដងទៀត",
-	"server.health.undo-import": "មិនធ្វើការនាំចូលវិញ"
+	"server.health.undo-import": "មិនធ្វើការនាំចូលវិញ",
+	"server.plugins.a-theme-file-can-be-up": "ឯកសារស្បែកអាចមានទំហំរហូតដល់ 5 MB",
+	"server.plugins.send-the-theme-file-as-the": "ផ្ញើឯកសារស្បែកជាវាលទម្រង់ \"file\" (រហូតដល់ 5 MB)",
+	"server.plugins.the-theme-couldn-t-be-downloaded": "មិនអាចទាញយកស្បែកបានទេ; សូមពិនិត្យការតភ្ជាប់អ៊ីនធឺណិតរបស់ម៉ាស៊ីនមេនេះ",
+	"server.plugins.the-theme-failed-its-safety-check": "ស្បែកមិនបានឆ្លងការត្រួតពិនិត្យសុវត្ថិភាព ដូច្នេះមិនបានដំឡើងទេ: {err}",
+	"server.plugins.theme-packs-are-not-set-up": "កញ្ចប់ស្បែកមិនទាន់បានរៀបចំក្នុងកំណែនេះទេ",
+	"server.plugins.themes-can-t-be-installed-this": "មិនអាចដំឡើងស្បែកបានទេ: កំណែនេះគ្មានបញ្ជីស្បែក",
+	"server.plugins.this-theme-file-is-not-signed": "ឯកសារស្បែកនេះមិនត្រូវបានចុះហត្ថលេខាដោយ HolyArrs ទេ; អ្នកគ្រប់គ្រងនៅតែអាចបន្ថែមវាបន្ទាប់ពីបញ្ជាក់",
+	"server.plugins.this-theme-is-not-installed": "ស្បែកនេះមិនទាន់បានដំឡើងទេ",
+	"server.plugins.this-theme-is-not-on-the": "ស្បែកនេះមិននៅក្នុងបញ្ជីស្បែកទេ",
+	"server.plugins.this-theme-needs-a-newer-holyarrs": "ស្បែកនេះត្រូវការ HolyArrs ថ្មីជាងនេះ"
 }

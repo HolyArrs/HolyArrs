@@ -2590,5 +2590,15 @@
 	"server.health.run-clean-up-rules": "Chạy quy tắc dọn dẹp",
 	"server.health.search-for-missing": "Tìm mục còn thiếu",
 	"server.health.try-held-releases-again": "Thử lại bản phát hành đang giữ",
-	"server.health.undo-import": "Hoàn tác lần nhập"
+	"server.health.undo-import": "Hoàn tác lần nhập",
+	"server.plugins.a-theme-file-can-be-up": "Tệp giao diện có thể lên đến 5 MB",
+	"server.plugins.send-the-theme-file-as-the": "Gửi tệp giao diện dưới dạng trường biểu mẫu \"file\" (tối đa 5 MB)",
+	"server.plugins.the-theme-couldn-t-be-downloaded": "Không thể tải giao diện xuống; hãy kiểm tra kết nối internet của máy chủ này",
+	"server.plugins.the-theme-failed-its-safety-check": "Giao diện không qua được kiểm tra an toàn nên chưa được cài: {err}",
+	"server.plugins.theme-packs-are-not-set-up": "Gói giao diện chưa được thiết lập trong bản này",
+	"server.plugins.themes-can-t-be-installed-this": "Không thể cài giao diện: bản này không có danh sách giao diện",
+	"server.plugins.this-theme-file-is-not-signed": "Tệp giao diện này không được HolyArrs ký; quản trị viên vẫn có thể thêm sau khi xác nhận",
+	"server.plugins.this-theme-is-not-installed": "Giao diện này chưa được cài",
+	"server.plugins.this-theme-is-not-on-the": "Giao diện này không có trong danh sách giao diện",
+	"server.plugins.this-theme-needs-a-newer-holyarrs": "Giao diện này cần HolyArrs mới hơn"
 }

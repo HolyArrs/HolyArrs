@@ -2590,5 +2590,15 @@
 	"server.health.run-clean-up-rules": "Գործարկել մաքրման կանոնները",
 	"server.health.search-for-missing": "Փնտրել բացակաները",
 	"server.health.try-held-releases-again": "Կրկին փորձել պահված թողարկումները",
-	"server.health.undo-import": "Հետարկել ներմուծումը"
+	"server.health.undo-import": "Հետարկել ներմուծումը",
+	"server.plugins.a-theme-file-can-be-up": "Թեմայի ֆայլը կարող է լինել մինչև 5 MB",
+	"server.plugins.send-the-theme-file-as-the": "Ուղարկեք թեմայի ֆայլը որպես \"file\" ձևի դաշտ (մինչև 5 MB)",
+	"server.plugins.the-theme-couldn-t-be-downloaded": "Թեման չհաջողվեց ներբեռնել. ստուգեք այս սերվերի ինտերնետ կապը",
+	"server.plugins.the-theme-failed-its-safety-check": "Թեման չանցավ անվտանգության ստուգումը, ուստի չտեղադրվեց՝ {err}",
+	"server.plugins.theme-packs-are-not-set-up": "Թեմաների փաթեթները կարգավորված չեն այս տարբերակում",
+	"server.plugins.themes-can-t-be-installed-this": "Թեմաները հնարավոր չէ տեղադրել. այս տարբերակը թեմաների ցուցակ չունի",
+	"server.plugins.this-theme-file-is-not-signed": "Այս թեմայի ֆայլը ստորագրված չէ HolyArrs-ի կողմից. ադմինը հաստատելուց հետո դեռ կարող է ավելացնել այն",
+	"server.plugins.this-theme-is-not-installed": "Այս թեման տեղադրված չէ",
+	"server.plugins.this-theme-is-not-on-the": "Այս թեման թեմաների ցուցակում չէ",
+	"server.plugins.this-theme-needs-a-newer-holyarrs": "Այս թեմային պետք է ավելի նոր HolyArrs"
 }

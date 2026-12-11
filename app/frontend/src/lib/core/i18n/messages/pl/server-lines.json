@@ -2590,5 +2590,15 @@
 	"server.health.run-clean-up-rules": "Uruchom reguły czyszczenia",
 	"server.health.search-for-missing": "Szukaj brakujących",
 	"server.health.try-held-releases-again": "Ponów wstrzymane release'y",
-	"server.health.undo-import": "Cofnij import"
+	"server.health.undo-import": "Cofnij import",
+	"server.plugins.a-theme-file-can-be-up": "Plik motywu może mieć do 5 MB",
+	"server.plugins.send-the-theme-file-as-the": "Wyślij plik motywu jako pole formularza \"file\" (do 5 MB)",
+	"server.plugins.the-theme-couldn-t-be-downloaded": "Nie udało się pobrać motywu; sprawdź połączenie tego serwera z internetem",
+	"server.plugins.the-theme-failed-its-safety-check": "Motyw nie przeszedł kontroli bezpieczeństwa, więc nie został zainstalowany: {err}",
+	"server.plugins.theme-packs-are-not-set-up": "Pakiety motywów nie są skonfigurowane w tej wersji",
+	"server.plugins.themes-can-t-be-installed-this": "Nie można instalować motywów: ta wersja nie ma listy motywów",
+	"server.plugins.this-theme-file-is-not-signed": "Ten plik motywu nie jest podpisany przez HolyArrs; administrator może go dodać po potwierdzeniu",
+	"server.plugins.this-theme-is-not-installed": "Ten motyw nie jest zainstalowany",
+	"server.plugins.this-theme-is-not-on-the": "Tego motywu nie ma na liście motywów",
+	"server.plugins.this-theme-needs-a-newer-holyarrs": "Ten motyw wymaga nowszego HolyArrs"
 }

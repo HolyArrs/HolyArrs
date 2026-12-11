@@ -2590,5 +2590,15 @@
 	"server.health.run-clean-up-rules": "Patakbuhin ang mga panuntunan sa paglilinis",
 	"server.health.search-for-missing": "Hanapin ang nawawala",
 	"server.health.try-held-releases-again": "Subukang muli ang mga Naka-hold na release",
-	"server.health.undo-import": "I-undo ang import"
+	"server.health.undo-import": "I-undo ang import",
+	"server.plugins.a-theme-file-can-be-up": "Puwedeng hanggang 5 MB ang isang theme file",
+	"server.plugins.send-the-theme-file-as-the": "Ipadala ang theme file bilang form field na \"file\" (hanggang 5 MB)",
+	"server.plugins.the-theme-couldn-t-be-downloaded": "Hindi ma-download ang theme; tingnan ang internet connection ng server na ito",
+	"server.plugins.the-theme-failed-its-safety-check": "Hindi pumasa ang theme sa safety check, kaya hindi ito na-install: {err}",
+	"server.plugins.theme-packs-are-not-set-up": "Hindi naka-set up ang mga theme pack sa build na ito",
+	"server.plugins.themes-can-t-be-installed-this": "Hindi ma-install ang mga theme: walang theme list ang build na ito",
+	"server.plugins.this-theme-file-is-not-signed": "Hindi naka-sign ng HolyArrs ang theme file na ito; puwede pa rin itong idagdag ng admin pagkatapos kumpirmahin",
+	"server.plugins.this-theme-is-not-installed": "Hindi naka-install ang theme na ito",
+	"server.plugins.this-theme-is-not-on-the": "Wala sa theme list ang theme na ito",
+	"server.plugins.this-theme-needs-a-newer-holyarrs": "Kailangan ng theme na ito ang mas bagong HolyArrs"
 }

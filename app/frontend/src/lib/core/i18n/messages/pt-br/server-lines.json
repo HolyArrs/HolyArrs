@@ -2590,5 +2590,15 @@
 	"server.health.run-clean-up-rules": "Executar regras de limpeza",
 	"server.health.search-for-missing": "Buscar ausentes",
 	"server.health.try-held-releases-again": "Tentar Lançamentos em espera de novo",
-	"server.health.undo-import": "Desfazer importação"
+	"server.health.undo-import": "Desfazer importação",
+	"server.plugins.a-theme-file-can-be-up": "Um arquivo de tema pode ter até 5 MB",
+	"server.plugins.send-the-theme-file-as-the": "Envie o arquivo do tema como o campo de formulário \"file\" (até 5 MB)",
+	"server.plugins.the-theme-couldn-t-be-downloaded": "Não foi possível baixar o tema; verifique a conexão com a internet deste servidor",
+	"server.plugins.the-theme-failed-its-safety-check": "O tema falhou na verificação de segurança, então não foi instalado: {err}",
+	"server.plugins.theme-packs-are-not-set-up": "Os pacotes de temas não estão configurados nesta versão",
+	"server.plugins.themes-can-t-be-installed-this": "Não é possível instalar temas: esta versão não tem lista de temas",
+	"server.plugins.this-theme-file-is-not-signed": "Este arquivo de tema não é assinado pelo HolyArrs; um admin ainda pode adicioná-lo após confirmar",
+	"server.plugins.this-theme-is-not-installed": "Este tema não está instalado",
+	"server.plugins.this-theme-is-not-on-the": "Este tema não está na lista de temas",
+	"server.plugins.this-theme-needs-a-newer-holyarrs": "Este tema precisa de um HolyArrs mais novo"
 }

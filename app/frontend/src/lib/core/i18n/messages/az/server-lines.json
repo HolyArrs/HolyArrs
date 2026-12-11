@@ -2590,5 +2590,15 @@
 	"server.health.run-clean-up-rules": "Təmizləmə qaydalarını işlət",
 	"server.health.search-for-missing": "Çatışmayanları axtar",
 	"server.health.try-held-releases-again": "Saxlanılan buraxılışları yenidən sına",
-	"server.health.undo-import": "İdxalı geri al"
+	"server.health.undo-import": "İdxalı geri al",
+	"server.plugins.a-theme-file-can-be-up": "Mövzu faylı 5 MB-a qədər ola bilər",
+	"server.plugins.send-the-theme-file-as-the": "Mövzu faylını \"file\" form sahəsi kimi göndərin (5 MB-a qədər)",
+	"server.plugins.the-theme-couldn-t-be-downloaded": "Mövzu endirilə bilmədi; bu serverin internet bağlantısını yoxlayın",
+	"server.plugins.the-theme-failed-its-safety-check": "Mövzu təhlükəsizlik yoxlamasından keçmədi, ona görə quraşdırılmadı: {err}",
+	"server.plugins.theme-packs-are-not-set-up": "Bu versiyada mövzu paketləri qurulmayıb",
+	"server.plugins.themes-can-t-be-installed-this": "Mövzular quraşdırıla bilməz: bu versiyada mövzu siyahısı yoxdur",
+	"server.plugins.this-theme-file-is-not-signed": "Bu mövzu faylı HolyArrs tərəfindən imzalanmayıb; admin təsdiqlədikdən sonra yenə əlavə edə bilər",
+	"server.plugins.this-theme-is-not-installed": "Bu mövzu quraşdırılmayıb",
+	"server.plugins.this-theme-is-not-on-the": "Bu mövzu mövzu siyahısında yoxdur",
+	"server.plugins.this-theme-needs-a-newer-holyarrs": "Bu mövzu üçün daha yeni HolyArrs lazımdır"
 }

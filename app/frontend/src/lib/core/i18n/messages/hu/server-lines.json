@@ -2590,5 +2590,15 @@
 	"server.health.run-clean-up-rules": "Takarítási szabályok futtatása",
 	"server.health.search-for-missing": "Hiányzók keresése",
 	"server.health.try-held-releases-again": "Visszatartott release-ek újrapróbálása",
-	"server.health.undo-import": "Importálás visszavonása"
+	"server.health.undo-import": "Importálás visszavonása",
+	"server.plugins.a-theme-file-can-be-up": "Egy témafájl legfeljebb 5 MB lehet",
+	"server.plugins.send-the-theme-file-as-the": "Küldd el a témafájlt \"file\" űrlapmezőként (legfeljebb 5 MB)",
+	"server.plugins.the-theme-couldn-t-be-downloaded": "A témát nem sikerült letölteni; ellenőrizd a szerver internetkapcsolatát",
+	"server.plugins.the-theme-failed-its-safety-check": "A téma nem ment át a biztonsági ellenőrzésen, ezért nem lett telepítve: {err}",
+	"server.plugins.theme-packs-are-not-set-up": "A témacsomagok nincsenek beállítva ebben a verzióban",
+	"server.plugins.themes-can-t-be-installed-this": "Témák nem telepíthetők: ebben a verzióban nincs témalista",
+	"server.plugins.this-theme-file-is-not-signed": "Ezt a témafájlt nem a HolyArrs írta alá; egy admin megerősítés után így is hozzáadhatja",
+	"server.plugins.this-theme-is-not-installed": "Ez a téma nincs telepítve",
+	"server.plugins.this-theme-is-not-on-the": "Ez a téma nincs a témalistán",
+	"server.plugins.this-theme-needs-a-newer-holyarrs": "Ehhez a témához újabb HolyArrs kell"
 }

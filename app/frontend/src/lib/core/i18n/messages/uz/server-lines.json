@@ -2590,5 +2590,15 @@
 	"server.health.run-clean-up-rules": "Tozalash qoidalarini ishga tushirish",
 	"server.health.search-for-missing": "Yetishmayotganlarni qidirish",
 	"server.health.try-held-releases-again": "Ushlab turilgan relizlarni qayta urinish",
-	"server.health.undo-import": "Importni bekor qilish"
+	"server.health.undo-import": "Importni bekor qilish",
+	"server.plugins.a-theme-file-can-be-up": "Mavzu fayli 5 MB gacha bo‘lishi mumkin",
+	"server.plugins.send-the-theme-file-as-the": "Mavzu faylini \"file\" forma maydoni sifatida yuboring (5 MB gacha)",
+	"server.plugins.the-theme-couldn-t-be-downloaded": "Mavzuni yuklab bo‘lmadi; ushbu serverning internet aloqasini tekshiring",
+	"server.plugins.the-theme-failed-its-safety-check": "Mavzu xavfsizlik tekshiruvidan o‘tmadi, shuning uchun o‘rnatilmadi: {err}",
+	"server.plugins.theme-packs-are-not-set-up": "Bu versiyada mavzu to‘plamlari sozlanmagan",
+	"server.plugins.themes-can-t-be-installed-this": "Mavzularni o‘rnatib bo‘lmaydi: bu versiyada mavzular ro‘yxati yo‘q",
+	"server.plugins.this-theme-file-is-not-signed": "Bu mavzu fayli HolyArrs tomonidan imzolanmagan; admin tasdiqlagandan keyin baribir qo‘shishi mumkin",
+	"server.plugins.this-theme-is-not-installed": "Bu mavzu o‘rnatilmagan",
+	"server.plugins.this-theme-is-not-on-the": "Bu mavzu mavzular ro‘yxatida yo‘q",
+	"server.plugins.this-theme-needs-a-newer-holyarrs": "Bu mavzu uchun yangiroq HolyArrs kerak"
 }

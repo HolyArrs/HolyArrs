@@ -2590,5 +2590,15 @@
 	"server.health.run-clean-up-rules": "Spustiť pravidlá čistenia",
 	"server.health.search-for-missing": "Hľadať chýbajúce",
 	"server.health.try-held-releases-again": "Znova skúsiť Pozastavené vydania",
-	"server.health.undo-import": "Vrátiť import"
+	"server.health.undo-import": "Vrátiť import",
+	"server.plugins.a-theme-file-can-be-up": "Súbor motívu môže mať až 5 MB",
+	"server.plugins.send-the-theme-file-as-the": "Pošlite súbor motívu ako pole formulára \"file\" (až 5 MB)",
+	"server.plugins.the-theme-couldn-t-be-downloaded": "Motív sa nepodarilo stiahnuť; skontrolujte internetové pripojenie tohto servera",
+	"server.plugins.the-theme-failed-its-safety-check": "Motív neprešiel bezpečnostnou kontrolou, preto nebol nainštalovaný: {err}",
+	"server.plugins.theme-packs-are-not-set-up": "Balíky motívov nie sú v tejto verzii nastavené",
+	"server.plugins.themes-can-t-be-installed-this": "Motívy nemožno inštalovať: táto verzia nemá zoznam motívov",
+	"server.plugins.this-theme-file-is-not-signed": "Tento súbor motívu nie je podpísaný HolyArrs; správca ho po potvrdení aj tak môže pridať",
+	"server.plugins.this-theme-is-not-installed": "Tento motív nie je nainštalovaný",
+	"server.plugins.this-theme-is-not-on-the": "Tento motív nie je v zozname motívov",
+	"server.plugins.this-theme-needs-a-newer-holyarrs": "Tento motív potrebuje novší HolyArrs"
 }

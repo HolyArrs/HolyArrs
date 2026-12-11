@@ -2590,5 +2590,15 @@
 	"server.health.run-clean-up-rules": "ക്ലീൻ-അപ്പ് നിയമങ്ങൾ പ്രവർത്തിപ്പിക്കുക",
 	"server.health.search-for-missing": "ലഭ്യമല്ലാത്തവ തിരയുക",
 	"server.health.try-held-releases-again": "തടഞ്ഞുവെച്ച റിലീസുകൾ വീണ്ടും ശ്രമിക്കുക",
-	"server.health.undo-import": "ഇംപോർട്ട് പഴയപടിയാക്കുക"
+	"server.health.undo-import": "ഇംപോർട്ട് പഴയപടിയാക്കുക",
+	"server.plugins.a-theme-file-can-be-up": "തീം ഫയൽ 5 MB വരെ ആകാം",
+	"server.plugins.send-the-theme-file-as-the": "തീം ഫയൽ ഫോം ഫീൽഡ് \"file\" ആയി അയയ്ക്കുക (5 MB വരെ)",
+	"server.plugins.the-theme-couldn-t-be-downloaded": "തീം ഡൗൺലോഡ് ചെയ്യാനായില്ല; ഈ സെർവറിന്റെ ഇന്റർനെറ്റ് കണക്ഷൻ പരിശോധിക്കുക",
+	"server.plugins.the-theme-failed-its-safety-check": "തീം സുരക്ഷാ പരിശോധനയിൽ പരാജയപ്പെട്ടു, അതിനാൽ ഇൻസ്റ്റാൾ ചെയ്തില്ല: {err}",
+	"server.plugins.theme-packs-are-not-set-up": "ഈ ബിൽഡിൽ തീം പായ്ക്കുകൾ സജ്ജീകരിച്ചിട്ടില്ല",
+	"server.plugins.themes-can-t-be-installed-this": "തീമുകൾ ഇൻസ്റ്റാൾ ചെയ്യാനാകില്ല: ഈ ബിൽഡിൽ തീം ലിസ്റ്റ് ഇല്ല",
+	"server.plugins.this-theme-file-is-not-signed": "ഈ തീം ഫയൽ HolyArrs ഒപ്പിട്ടതല്ല; സ്ഥിരീകരിച്ചശേഷം അഡ്മിന് ഇപ്പോഴും ഇത് ചേർക്കാം",
+	"server.plugins.this-theme-is-not-installed": "ഈ തീം ഇൻസ്റ്റാൾ ചെയ്തിട്ടില്ല",
+	"server.plugins.this-theme-is-not-on-the": "ഈ തീം തീം ലിസ്റ്റിൽ ഇല്ല",
+	"server.plugins.this-theme-needs-a-newer-holyarrs": "ഈ തീമിന് പുതിയ HolyArrs വേണം"
 }

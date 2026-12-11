@@ -2590,5 +2590,15 @@
 	"server.health.run-clean-up-rules": "정리 규칙 실행",
 	"server.health.search-for-missing": "누락 항목 검색",
 	"server.health.try-held-releases-again": "보류된 릴리스 다시 시도",
-	"server.health.undo-import": "가져오기 되돌리기"
+	"server.health.undo-import": "가져오기 되돌리기",
+	"server.plugins.a-theme-file-can-be-up": "테마 파일은 최대 5 MB까지 가능합니다",
+	"server.plugins.send-the-theme-file-as-the": "테마 파일을 폼 필드 \"file\"로 보내세요(최대 5 MB)",
+	"server.plugins.the-theme-couldn-t-be-downloaded": "테마를 다운로드할 수 없습니다. 이 서버의 인터넷 연결을 확인하세요",
+	"server.plugins.the-theme-failed-its-safety-check": "테마가 안전 검사를 통과하지 못해 설치되지 않았습니다: {err}",
+	"server.plugins.theme-packs-are-not-set-up": "이 빌드에는 테마 팩이 설정되어 있지 않습니다",
+	"server.plugins.themes-can-t-be-installed-this": "테마를 설치할 수 없습니다: 이 빌드에는 테마 목록이 없습니다",
+	"server.plugins.this-theme-file-is-not-signed": "이 테마 파일은 HolyArrs 서명이 없습니다. 관리자가 확인 후 추가할 수 있습니다",
+	"server.plugins.this-theme-is-not-installed": "이 테마는 설치되어 있지 않습니다",
+	"server.plugins.this-theme-is-not-on-the": "이 테마는 테마 목록에 없습니다",
+	"server.plugins.this-theme-needs-a-newer-holyarrs": "이 테마는 더 새로운 HolyArrs가 필요합니다"
 }
