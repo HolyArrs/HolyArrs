@@ -237,6 +237,13 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			delete(olds, i)
 			continue
 		}
+		if w := wholeAlbumFile(music, plan[i], slots); w != "" {
+			markLied(slots, plan[i].TargetSlotIDs, w)
+			plan[i].Method, plan[i].TargetPath = "refuse", ""
+			plan[i].Why = append(plan[i].Why, w)
+			delete(olds, i)
+			continue
+		}
 		why, err := fakes.fakeFileOf(plan[i].SourceFile, music, max(minutes, 0), relName)
 		if err != nil {
 			plan[i].Method, plan[i].TargetPath = "refuse", ""

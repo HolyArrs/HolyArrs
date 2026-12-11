@@ -7,6 +7,8 @@ import (
 	"unicode"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/importer/tags"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
 func isSample(path string, p releasename.Result) bool {
@@ -55,4 +57,26 @@ func lengthWords(secs int) string {
 		return strconv.Itoa(secs) + " seconds"
 	}
 	return strconv.Itoa(secs/60) + " minutes"
+}
+
+// tooLongForTrack says why a music file cannot be the track it was matched to: it plays far longer (over 1.5 times and 2 minutes more), as a whole-album rip does. Either length unknown (0) passes.
+func tooLongForTrack(fileMS, trackMS int) string {
+	if fileMS <= 0 || trackMS <= 0 || fileMS*2 <= trackMS*3 || fileMS-trackMS <= 120_000 {
+		return ""
+	}
+	return "the file plays " + lengthWords(fileMS/1000) + " but the track is " + lengthWords(trackMS/1000) + "; likely a whole album in one file"
+}
+
+// wholeAlbumFile is tooLongForTrack for a plan step: the file's play length against the length of the tracks it targets.
+func wholeAlbumFile(music bool, st mediafiles.PlanStep, slots map[int64]*showSlot) string {
+	if !music {
+		return ""
+	}
+	want := 0
+	for _, id := range st.TargetSlotIDs {
+		if ss := slots[id]; ss != nil && ss.it.LengthMS != nil {
+			want += *ss.it.LengthMS
+		}
+	}
+	return tooLongForTrack(tags.LengthFile(st.SourceFile), want)
 }
