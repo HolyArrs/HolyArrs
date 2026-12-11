@@ -2590,5 +2590,15 @@
 	"server.health.run-clean-up-rules": "Изпълни правилата за почистване",
 	"server.health.search-for-missing": "Търси липсващото",
 	"server.health.try-held-releases-again": "Опитай отново задържаните релийзи",
-	"server.health.undo-import": "Отмяна на импорта"
+	"server.health.undo-import": "Отмяна на импорта",
+	"server.plugins.a-theme-file-can-be-up": "Файлът с тема може да е до 5 MB",
+	"server.plugins.send-the-theme-file-as-the": "Изпратете файла с темата като поле \"file\" във формата (до 5 MB)",
+	"server.plugins.the-theme-couldn-t-be-downloaded": "Темата не можа да се изтегли; проверете интернет връзката на този сървър",
+	"server.plugins.the-theme-failed-its-safety-check": "Темата не мина проверката за безопасност и не е инсталирана: {err}",
+	"server.plugins.theme-packs-are-not-set-up": "Пакетите с теми не са настроени в тази версия",
+	"server.plugins.themes-can-t-be-installed-this": "Темите не могат да се инсталират: тази версия няма списък с теми",
+	"server.plugins.this-theme-file-is-not-signed": "Този файл с тема не е подписан от HolyArrs; администратор може да го добави след потвърждение",
+	"server.plugins.this-theme-is-not-installed": "Тази тема не е инсталирана",
+	"server.plugins.this-theme-is-not-on-the": "Тази тема не е в списъка с теми",
+	"server.plugins.this-theme-needs-a-newer-holyarrs": "Тази тема изисква по-нов HolyArrs"
 }

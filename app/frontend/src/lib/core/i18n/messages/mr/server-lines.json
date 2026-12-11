@@ -2590,5 +2590,15 @@
 	"server.health.run-clean-up-rules": "साफसफाई नियम चालवा",
 	"server.health.search-for-missing": "उणे शोधा",
 	"server.health.try-held-releases-again": "रोखलेली प्रकाशने पुन्हा वापरून पहा",
-	"server.health.undo-import": "आयात पूर्ववत करा"
+	"server.health.undo-import": "आयात पूर्ववत करा",
+	"server.plugins.a-theme-file-can-be-up": "थीम फाइल 5 MB पर्यंत असू शकते",
+	"server.plugins.send-the-theme-file-as-the": "थीम फाइल फॉर्म फील्ड \"file\" म्हणून पाठवा (5 MB पर्यंत)",
+	"server.plugins.the-theme-couldn-t-be-downloaded": "थीम डाउनलोड होऊ शकली नाही; या सर्व्हरचे इंटरनेट कनेक्शन तपासा",
+	"server.plugins.the-theme-failed-its-safety-check": "थीम सुरक्षा तपासणीत अयशस्वी झाली, म्हणून इंस्टॉल झाली नाही: {err}",
+	"server.plugins.theme-packs-are-not-set-up": "या बिल्डमध्ये थीम पॅक सेट केलेले नाहीत",
+	"server.plugins.themes-can-t-be-installed-this": "थीम इंस्टॉल करता येत नाहीत: या बिल्डमध्ये थीम यादी नाही",
+	"server.plugins.this-theme-file-is-not-signed": "ही थीम फाइल HolyArrs ने स्वाक्षरी केलेली नाही; प्रशासक पुष्टी केल्यानंतरही ती जोडू शकतो",
+	"server.plugins.this-theme-is-not-installed": "ही थीम इंस्टॉल केलेली नाही",
+	"server.plugins.this-theme-is-not-on-the": "ही थीम थीम यादीत नाही",
+	"server.plugins.this-theme-needs-a-newer-holyarrs": "या थीमला नवीन HolyArrs लागते"
 }

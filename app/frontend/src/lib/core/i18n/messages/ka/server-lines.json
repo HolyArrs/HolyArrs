@@ -2590,5 +2590,15 @@
 	"server.health.run-clean-up-rules": "გასუფთავების წესების გაშვება",
 	"server.health.search-for-missing": "აკლებულის ძებნა",
 	"server.health.try-held-releases-again": "შეჩერებული გამოშვებების ხელახლა ცდა",
-	"server.health.undo-import": "იმპორტის გაუქმება"
+	"server.health.undo-import": "იმპორტის გაუქმება",
+	"server.plugins.a-theme-file-can-be-up": "თემის ფაილი შეიძლება იყოს 5 MB-მდე",
+	"server.plugins.send-the-theme-file-as-the": "გაგზავნეთ თემის ფაილი ფორმის ველად \"file\" (5 MB-მდე)",
+	"server.plugins.the-theme-couldn-t-be-downloaded": "თემის ჩამოტვირთვა ვერ მოხერხდა; შეამოწმეთ ამ სერვერის ინტერნეტ კავშირი",
+	"server.plugins.the-theme-failed-its-safety-check": "თემამ უსაფრთხოების შემოწმება ვერ გაიარა, ამიტომ არ დაინსტალირდა: {err}",
+	"server.plugins.theme-packs-are-not-set-up": "თემის პაკეტები ამ ვერსიაში არ არის მოწყობილი",
+	"server.plugins.themes-can-t-be-installed-this": "თემების დაინსტალირება შეუძლებელია: ამ ვერსიას თემების სია არ აქვს",
+	"server.plugins.this-theme-file-is-not-signed": "ეს თემის ფაილი HolyArrs-ის მიერ ხელმოწერილი არ არის; ადმინს დადასტურების შემდეგ მაინც შეუძლია დამატება",
+	"server.plugins.this-theme-is-not-installed": "ეს თემა დაინსტალირებული არ არის",
+	"server.plugins.this-theme-is-not-on-the": "ეს თემა თემების სიაში არ არის",
+	"server.plugins.this-theme-needs-a-newer-holyarrs": "ამ თემას უფრო ახალი HolyArrs სჭირდება"
 }

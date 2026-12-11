@@ -2590,5 +2590,15 @@
 	"server.health.run-clean-up-rules": "Aja siivoussäännöt",
 	"server.health.search-for-missing": "Etsi puuttuvia",
 	"server.health.try-held-releases-again": "Yritä pidätettyjä julkaisuja uudelleen",
-	"server.health.undo-import": "Kumoa tuonti"
+	"server.health.undo-import": "Kumoa tuonti",
+	"server.plugins.a-theme-file-can-be-up": "Teematiedosto voi olla enintään 5 MB",
+	"server.plugins.send-the-theme-file-as-the": "Lähetä teematiedosto lomakekenttänä \"file\" (enintään 5 MB)",
+	"server.plugins.the-theme-couldn-t-be-downloaded": "Teemaa ei voitu ladata; tarkista tämän palvelimen internetyhteys",
+	"server.plugins.the-theme-failed-its-safety-check": "Teema ei läpäissyt turvatarkistusta, joten sitä ei asennettu: {err}",
+	"server.plugins.theme-packs-are-not-set-up": "Teemapaketteja ei ole otettu käyttöön tässä versiossa",
+	"server.plugins.themes-can-t-be-installed-this": "Teemoja ei voi asentaa: tässä versiossa ei ole teemaluetteloa",
+	"server.plugins.this-theme-file-is-not-signed": "HolyArrs ei ole allekirjoittanut tätä teematiedostoa; ylläpitäjä voi silti lisätä sen vahvistuksen jälkeen",
+	"server.plugins.this-theme-is-not-installed": "Tätä teemaa ei ole asennettu",
+	"server.plugins.this-theme-is-not-on-the": "Tämä teema ei ole teemaluettelossa",
+	"server.plugins.this-theme-needs-a-newer-holyarrs": "Tämä teema vaatii uudemman HolyArrsin"
 }

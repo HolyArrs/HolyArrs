@@ -2590,5 +2590,15 @@
 	"server.health.run-clean-up-rules": "સફાઈના નિયમો ચલાવો",
 	"server.health.search-for-missing": "ખૂટતું શોધો",
 	"server.health.try-held-releases-again": "રોકેલી રિલીઝ ફરી પ્રયાસ કરો",
-	"server.health.undo-import": "ઇમ્પોર્ટ પૂર્વવત્ કરો"
+	"server.health.undo-import": "ઇમ્પોર્ટ પૂર્વવત્ કરો",
+	"server.plugins.a-theme-file-can-be-up": "થીમ ફાઇલ 5 MB સુધીની હોઈ શકે",
+	"server.plugins.send-the-theme-file-as-the": "થીમ ફાઇલને ફોર્મ ફીલ્ડ \"file\" તરીકે મોકલો (5 MB સુધી)",
+	"server.plugins.the-theme-couldn-t-be-downloaded": "થીમ ડાઉનલોડ થઈ શકી નહીં; આ સર્વરનું ઇન્ટરનેટ કનેક્શન તપાસો",
+	"server.plugins.the-theme-failed-its-safety-check": "થીમ સુરક્ષા તપાસમાં નિષ્ફળ ગઈ, તેથી ઇન્સ્ટોલ થઈ નથી: {err}",
+	"server.plugins.theme-packs-are-not-set-up": "આ બિલ્ડમાં થીમ પેક સેટ અપ નથી",
+	"server.plugins.themes-can-t-be-installed-this": "થીમ ઇન્સ્ટોલ થઈ શકતી નથી: આ બિલ્ડમાં કોઈ થીમ સૂચિ નથી",
+	"server.plugins.this-theme-file-is-not-signed": "આ થીમ ફાઇલ HolyArrs દ્વારા સહી કરેલી નથી; એડમિન પુષ્ટિ કર્યા પછી પણ તેને ઉમેરી શકે છે",
+	"server.plugins.this-theme-is-not-installed": "આ થીમ ઇન્સ્ટોલ નથી",
+	"server.plugins.this-theme-is-not-on-the": "આ થીમ થીમ સૂચિમાં નથી",
+	"server.plugins.this-theme-needs-a-newer-holyarrs": "આ થીમને નવા HolyArrsની જરૂર છે"
 }

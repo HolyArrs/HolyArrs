@@ -2590,5 +2590,15 @@
 	"server.health.run-clean-up-rules": "सफ़ाई नियम चलाएँ",
 	"server.health.search-for-missing": "बाकी चीज़ें खोजें",
 	"server.health.try-held-releases-again": "रोकी गई रिलीज़ फिर आज़माएँ",
-	"server.health.undo-import": "इंपोर्ट वापस लें"
+	"server.health.undo-import": "इंपोर्ट वापस लें",
+	"server.plugins.a-theme-file-can-be-up": "थीम फ़ाइल अधिकतम 5 MB की हो सकती है",
+	"server.plugins.send-the-theme-file-as-the": "थीम फ़ाइल को फ़ॉर्म फ़ील्ड \"file\" के रूप में भेजें (अधिकतम 5 MB)",
+	"server.plugins.the-theme-couldn-t-be-downloaded": "थीम डाउनलोड नहीं हो सकी; इस सर्वर का इंटरनेट कनेक्शन जांचें",
+	"server.plugins.the-theme-failed-its-safety-check": "थीम सुरक्षा जांच में विफल रही, इसलिए इंस्टॉल नहीं हुई: {err}",
+	"server.plugins.theme-packs-are-not-set-up": "इस बिल्ड में थीम पैक सेट अप नहीं हैं",
+	"server.plugins.themes-can-t-be-installed-this": "थीम इंस्टॉल नहीं हो सकतीं: इस बिल्ड में कोई थीम सूची नहीं है",
+	"server.plugins.this-theme-file-is-not-signed": "यह थीम फ़ाइल HolyArrs द्वारा साइन नहीं की गई है; एडमिन पुष्टि करने के बाद भी इसे जोड़ सकता है",
+	"server.plugins.this-theme-is-not-installed": "यह थीम इंस्टॉल नहीं है",
+	"server.plugins.this-theme-is-not-on-the": "यह थीम थीम सूची में नहीं है",
+	"server.plugins.this-theme-needs-a-newer-holyarrs": "इस थीम को नए HolyArrs की ज़रूरत है"
 }

@@ -2590,5 +2590,15 @@
 	"server.health.run-clean-up-rules": "Voer opruimreëls uit",
 	"server.health.search-for-missing": "Soek wat ontbreek",
 	"server.health.try-held-releases-again": "Probeer Teruggehou vrystellings weer",
-	"server.health.undo-import": "Ontdoen invoer"
+	"server.health.undo-import": "Ontdoen invoer",
+	"server.plugins.a-theme-file-can-be-up": "'n Temalêer kan tot 5 MB groot wees",
+	"server.plugins.send-the-theme-file-as-the": "Stuur die temalêer as die vormveld \"file\" (tot 5 MB)",
+	"server.plugins.the-theme-couldn-t-be-downloaded": "Die tema kon nie afgelaai word nie; kontroleer hierdie bediener se internetverbinding",
+	"server.plugins.the-theme-failed-its-safety-check": "Die tema het sy veiligheidstoets gedruip en is nie geïnstalleer nie: {err}",
+	"server.plugins.theme-packs-are-not-set-up": "Temapakke is nie in hierdie weergawe opgestel nie",
+	"server.plugins.themes-can-t-be-installed-this": "Temas kan nie geïnstalleer word nie: hierdie weergawe het geen temalys nie",
+	"server.plugins.this-theme-file-is-not-signed": "Hierdie temalêer is nie deur HolyArrs onderteken nie; 'n admin kan dit steeds byvoeg nadat hy bevestig het",
+	"server.plugins.this-theme-is-not-installed": "Hierdie tema is nie geïnstalleer nie",
+	"server.plugins.this-theme-is-not-on-the": "Hierdie tema is nie op die temalys nie",
+	"server.plugins.this-theme-needs-a-newer-holyarrs": "Hierdie tema het 'n nuwer HolyArrs nodig"
 }

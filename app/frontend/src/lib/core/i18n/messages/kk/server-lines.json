@@ -2590,5 +2590,15 @@
 	"server.health.run-clean-up-rules": "Тазалау ережелерін іске қосу",
 	"server.health.search-for-missing": "Жетіспейтіндерді іздеу",
 	"server.health.try-held-releases-again": "Ұсталған шығарылымдарды қайталау",
-	"server.health.undo-import": "Импортты болдырмау"
+	"server.health.undo-import": "Импортты болдырмау",
+	"server.plugins.a-theme-file-can-be-up": "Тақырып файлы 5 MB-қа дейін бола алады",
+	"server.plugins.send-the-theme-file-as-the": "Тақырып файлын \"file\" форма өрісі ретінде жіберіңіз (5 MB-қа дейін)",
+	"server.plugins.the-theme-couldn-t-be-downloaded": "Тақырыпты жүктеп алу мүмкін болмады; осы сервердің интернет байланысын тексеріңіз",
+	"server.plugins.the-theme-failed-its-safety-check": "Тақырып қауіпсіздік тексерісінен өтпеді, сондықтан орнатылмады: {err}",
+	"server.plugins.theme-packs-are-not-set-up": "Бұл нұсқада тақырып жинақтары бапталмаған",
+	"server.plugins.themes-can-t-be-installed-this": "Тақырыптарды орнату мүмкін емес: бұл нұсқада тақырыптар тізімі жоқ",
+	"server.plugins.this-theme-file-is-not-signed": "Бұл тақырып файлына HolyArrs қол қоймаған; әкімші растағаннан кейін бәрібір қоса алады",
+	"server.plugins.this-theme-is-not-installed": "Бұл тақырып орнатылмаған",
+	"server.plugins.this-theme-is-not-on-the": "Бұл тақырып тақырыптар тізімінде жоқ",
+	"server.plugins.this-theme-needs-a-newer-holyarrs": "Бұл тақырыпқа жаңарақ HolyArrs керек"
 }

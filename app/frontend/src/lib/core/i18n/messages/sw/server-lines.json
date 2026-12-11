@@ -2590,5 +2590,15 @@
 	"server.health.run-clean-up-rules": "Endesha kanuni za usafishaji",
 	"server.health.search-for-missing": "Tafuta yanayokosekana",
 	"server.health.try-held-releases-again": "Jaribu tena Matoleo yaliyoshikiliwa",
-	"server.health.undo-import": "Tendua uletaji"
+	"server.health.undo-import": "Tendua uletaji",
+	"server.plugins.a-theme-file-can-be-up": "Faili la mandhari linaweza kuwa hadi 5 MB",
+	"server.plugins.send-the-theme-file-as-the": "Tuma faili la mandhari kama sehemu ya fomu \"file\" (hadi 5 MB)",
+	"server.plugins.the-theme-couldn-t-be-downloaded": "Mandhari haikuweza kupakuliwa; angalia muunganisho wa intaneti wa seva hii",
+	"server.plugins.the-theme-failed-its-safety-check": "Mandhari imeshindwa ukaguzi wa usalama, kwa hivyo haikusakinishwa: {err}",
+	"server.plugins.theme-packs-are-not-set-up": "Vifurushi vya mandhari havijawekwa katika toleo hili",
+	"server.plugins.themes-can-t-be-installed-this": "Mandhari hayawezi kusakinishwa: toleo hili halina orodha ya mandhari",
+	"server.plugins.this-theme-file-is-not-signed": "Faili hili la mandhari halijasainiwa na HolyArrs; msimamizi bado anaweza kuliongeza baada ya kuthibitisha",
+	"server.plugins.this-theme-is-not-installed": "Mandhari hii haijasakinishwa",
+	"server.plugins.this-theme-is-not-on-the": "Mandhari hii haiko kwenye orodha ya mandhari",
+	"server.plugins.this-theme-needs-a-newer-holyarrs": "Mandhari hii inahitaji HolyArrs mpya zaidi"
 }

@@ -2590,5 +2590,15 @@
 	"server.health.run-clean-up-rules": "सफाइ नियमहरू चलाउनुहोस्",
 	"server.health.search-for-missing": "छुटेका खोज्नुहोस्",
 	"server.health.try-held-releases-again": "रोकिएका रिलिजहरू फेरि प्रयास गर्नुहोस्",
-	"server.health.undo-import": "आयात पूर्ववत गर्नुहोस्"
+	"server.health.undo-import": "आयात पूर्ववत गर्नुहोस्",
+	"server.plugins.a-theme-file-can-be-up": "थिम फाइल 5 MB सम्म हुन सक्छ",
+	"server.plugins.send-the-theme-file-as-the": "थिम फाइललाई फारम फिल्ड \"file\" को रूपमा पठाउनुहोस् (5 MB सम्म)",
+	"server.plugins.the-theme-couldn-t-be-downloaded": "थिम डाउनलोड हुन सकेन; यो सर्भरको इन्टरनेट जडान जाँच गर्नुहोस्",
+	"server.plugins.the-theme-failed-its-safety-check": "थिम सुरक्षा जाँचमा असफल भयो, त्यसैले स्थापना भएन: {err}",
+	"server.plugins.theme-packs-are-not-set-up": "यो बिल्डमा थिम प्याकहरू सेट अप गरिएका छैनन्",
+	"server.plugins.themes-can-t-be-installed-this": "थिमहरू स्थापना गर्न सकिँदैन: यो बिल्डमा थिम सूची छैन",
+	"server.plugins.this-theme-file-is-not-signed": "यो थिम फाइल HolyArrs ले हस्ताक्षर गरेको छैन; प्रशासकले पुष्टि गरेपछि पनि थप्न सक्छन्",
+	"server.plugins.this-theme-is-not-installed": "यो थिम स्थापना गरिएको छैन",
+	"server.plugins.this-theme-is-not-on-the": "यो थिम थिम सूचीमा छैन",
+	"server.plugins.this-theme-needs-a-newer-holyarrs": "यो थिमलाई नयाँ HolyArrs चाहिन्छ"
 }

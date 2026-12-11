@@ -816,6 +816,11 @@
   "PUT /api/v1/users/{id}/media-link",
   "PUT /lidarr/",
   "PUT /radarr/",
-  "PUT /sonarr/"
+  "PUT /sonarr/",
+  "GET /api/v1/theme-packs",
+  "POST /api/v1/theme-packs/import",
+  "POST /api/v1/theme-packs/{id}",
+  "DELETE /api/v1/theme-packs/{id}",
+  "GET /api/v1/public/theme-assets/{id}/{version}/{file...}"
  ]
 }

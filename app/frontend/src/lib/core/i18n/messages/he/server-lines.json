@@ -2590,5 +2590,15 @@
 	"server.health.run-clean-up-rules": "הרצת כללי ניקוי",
 	"server.health.search-for-missing": "חיפוש פריטים חסרים",
 	"server.health.try-held-releases-again": "ניסיון חוזר לריליזים מוחזקים",
-	"server.health.undo-import": "ביטול ייבוא"
+	"server.health.undo-import": "ביטול ייבוא",
+	"server.plugins.a-theme-file-can-be-up": "קובץ ערכת נושא יכול להיות עד 5 MB",
+	"server.plugins.send-the-theme-file-as-the": "שלחו את קובץ ערכת הנושא בשדה הטופס \"file\" (עד 5 MB)",
+	"server.plugins.the-theme-couldn-t-be-downloaded": "לא ניתן להוריד את ערכת הנושא; בדקו את חיבור האינטרנט של השרת הזה",
+	"server.plugins.the-theme-failed-its-safety-check": "ערכת הנושא נכשלה בבדיקת הבטיחות ולכן לא הותקנה: {err}",
+	"server.plugins.theme-packs-are-not-set-up": "חבילות ערכות נושא לא מוגדרות בגרסה הזו",
+	"server.plugins.themes-can-t-be-installed-this": "לא ניתן להתקין ערכות נושא: אין בגרסה הזו רשימת ערכות נושא",
+	"server.plugins.this-theme-file-is-not-signed": "קובץ ערכת הנושא הזה לא חתום על ידי HolyArrs; מנהל עדיין יכול להוסיף אותו אחרי אישור",
+	"server.plugins.this-theme-is-not-installed": "ערכת הנושא הזו לא מותקנת",
+	"server.plugins.this-theme-is-not-on-the": "ערכת הנושא הזו לא ברשימת ערכות הנושא",
+	"server.plugins.this-theme-needs-a-newer-holyarrs": "ערכת הנושא הזו צריכה HolyArrs חדש יותר"
 }

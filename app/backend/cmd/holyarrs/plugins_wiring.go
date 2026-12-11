@@ -62,6 +62,17 @@ func newLanguages(c config, pe *plugins.Engine, upgraded func() bool) *plugins.L
 	return &plugins.Languages{Dir: filepath.Join(c.ConfigDir, "languages"), Engine: pe, Upgraded: upgraded}
 }
 
+// defaultThemeListURL is where the signed theme list is fetched from; the
+// theme repo's address is not set yet, so packs come by import until it is.
+const defaultThemeListURL = ""
+
+// newThemePacks keeps the theme packs in <config>/themes, checked with the
+// plugin list's pinned keys. Nothing is fetched until someone opens the
+// theme list or installs.
+func newThemePacks(c config, pe *plugins.Engine) *plugins.ThemePacks {
+	return &plugins.ThemePacks{Dir: filepath.Join(c.ConfigDir, "themes"), ListURL: c.ThemeListURL, Engine: pe}
+}
+
 // languageWait is how long the first start of a new version waits for the
 // language packs before the app opens.
 const languageWait = 10 * time.Second
@@ -148,7 +159,7 @@ func newPluginEngine(c config) *plugins.Engine {
 	}
 	return &plugins.Engine{Dir: filepath.Join(c.ConfigDir, "plugins"), ListURL: c.PluginListURL, Keys: keys, Runner: run, NoFileLock: noLock, NoCaps: noCaps, FileLockReason: limits.FileLockReason,
 		NoNetLock: noNet, NetLockReason: limits.NetLockReason,
-		HTTP: &http.Client{Timeout: 5 * time.Minute, CheckRedirect: plugins.RedirectGuard(c.PluginListURL)}}
+		HTTP: &http.Client{Timeout: 5 * time.Minute, CheckRedirect: plugins.RedirectGuard(c.PluginListURL), Transport: labTransport()}}
 }
 
 // tellPlugins hands a Library message to the plugins that asked for its

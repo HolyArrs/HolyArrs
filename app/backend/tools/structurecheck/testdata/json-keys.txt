@@ -249,6 +249,7 @@ asked_by
 asked_names
 askers
 asks
+asset_base
 assets
 at
 atmos
@@ -2401,6 +2402,7 @@ up_limit
 up_rate_limit
 up_speed
 upcoming
+update
 updateScheduledTask
 update_check_default
 update_check_every_days
