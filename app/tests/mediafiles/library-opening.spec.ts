@@ -1,9 +1,10 @@
 import { expect, test } from '@playwright/test';
+import { owner, signIn } from '../helpers/helpers.ts';
 
 const movie = {
 	id: 1, kind: 'movie', name: 'Amber Harbour', year: 2024, ids: { tmdb: '1' },
 	keep_up_to_date: false, why_added: 'by_hand', stage: 'released', gate_open: true,
-	gate_reason: '', artwork: [], genres: [], versions: [{ id: 1, label: 'Main', main: true }], slots: []
+	gate_reason: '', artwork: [], genres: [], versions: [{ id: 1, label: 'Main', main: true, folder_path: '' }], slots: []
 };
 const show = { ...movie, id: 2, kind: 'show', name: 'Cedar Park', ids: { tmdb: '2' }, show: { seasons: [], episodes: 0, in_library: 0, missing: 0, downloading: 0, failed: 0 } };
 const titles = [movie, show, { ...movie, id: 3, name: 'Night Market', ids: {} }, { ...show, id: 4, name: 'Signal Hill', ids: {} }];
@@ -14,6 +15,8 @@ test('account preference opens Library titles at management and keeps the filter
 	const errors: string[] = [];
 	// The test's own page.goto can cut a page's navigation short, and browsers report a busy ResizeObserver; neither is a page fault.
 	page.on('pageerror', (error) => { if (!/^navigation aborted$|^ResizeObserver loop/.test(error.message)) errors.push(error.message); });
+	// The server sends a signed-out page load to /login, so sign in for real; the API answers below are this test's own.
+	await signIn(page, owner());
 	await page.route('**/api/v1/**', async (route) => {
 		const path = new URL(route.request().url()).pathname.replace('/api/v1', '');
 		if (path === '/my/views' && route.request().method() === 'PUT') Object.assign(saved, route.request().postDataJSON());

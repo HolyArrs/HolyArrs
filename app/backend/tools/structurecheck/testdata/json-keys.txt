@@ -1000,6 +1000,7 @@ inactive_minutes
 inactive_seeding_time_limit
 include
 included
+incoming
 incomplete
 index
 indexer
@@ -1590,6 +1591,7 @@ paths
 pattern
 patterns
 pause_reason
+pause_said
 paused
 paused_until
 payload
@@ -1895,6 +1897,7 @@ rules
 running
 runtime
 runtime_minutes
+runtime_seconds
 s
 sabnzbd
 salt

@@ -57,6 +57,7 @@
 	"arrapi.keys.revoke": "Цуцлах",
 	"arrapi.ai.title": "AI апп холбох",
 	"arrapi.ai.startAgain": "AI апп-аасаа дахин эхлүүлнэ үү.",
+	"arrapi.ai.linkGone": "Энэ холбоосын хугацаа дууссан эсвэл дутуу байна.",
 	"arrapi.ai.loading": "Ачаалж байна…",
 	"arrapi.ai.connected": "{name} холбогдлоо",
 	"arrapi.ai.connectedBody": "{name} руу буцна уу; энэ табыг хааж болно. Дараа салгахын тулд Тохиргоо, AI апп хэсэгт түүний түлхүүрийг цуцална уу.",

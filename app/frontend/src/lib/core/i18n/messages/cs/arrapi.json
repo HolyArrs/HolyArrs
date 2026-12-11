@@ -57,6 +57,7 @@
 	"arrapi.keys.revoke": "Zrušit",
 	"arrapi.ai.title": "Připojit aplikaci AI",
 	"arrapi.ai.startAgain": "Začněte znovu ze své aplikace AI.",
+	"arrapi.ai.linkGone": "Tento odkaz vypršel nebo je neúplný.",
 	"arrapi.ai.loading": "Načítá se…",
 	"arrapi.ai.connected": "{name} je připojeno",
 	"arrapi.ai.connectedBody": "Vraťte se do {name}; tuto kartu můžete zavřít. Pozdější odpojení: zrušte jeho klíč v Nastavení, Aplikace AI.",

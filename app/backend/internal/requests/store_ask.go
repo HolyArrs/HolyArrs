@@ -35,7 +35,7 @@ const (
 	withdrawSQL5   = "UPDATE ask_people SET counted = 1 WHERE ask_id = ? AND user_id = ?"
 	withdrawSQL6   = "DELETE FROM asks WHERE id = ? AND state = 'asked'"
 	checkReadySQL  = `kind = 'movie' AND state = 'approved' AND title_id IS NOT NULL AND EXISTS (
-		SELECT 1 FROM slots sl JOIN items i ON i.id = sl.item_id WHERE i.title_id = asks.title_id AND sl.state IN ('in_library', 'better_wanted')) ORDER BY id`
+		SELECT 1 FROM items i CROSS JOIN slots sl ON sl.item_id = i.id WHERE i.title_id = asks.title_id AND sl.state IN ('in_library', 'better_wanted')) ORDER BY id`
 	copyReadySQL   = "SELECT count(*) FROM slots WHERE version_id = ? AND state IN ('in_library', 'better_wanted')"
 	checkReadySQL2 = "UPDATE asks SET state = 'available', available_at = ?, updated_at = ? WHERE id = ? AND state = 'approved'"
 	peopleSQL      = `SELECT u.id, u.name, coalesce(x.email, ''), coalesce(x.discord_id, ''), coalesce(x.pushover_key, ''), p.asked_at,

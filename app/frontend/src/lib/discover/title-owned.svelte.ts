@@ -15,6 +15,7 @@ import { live } from '#lib/core/live.svelte.ts';
 import { date } from '#lib/core/format.ts';
 import { emptySearchKey } from './title-library-words.ts';
 import { t } from '#lib/core/i18n/i18n.svelte.ts';
+import { serverWords } from '#lib/core/i18n/server-words.ts';
 
 export type OwnedTitle = ReturnType<typeof createOwnedTitle>;
 
@@ -91,7 +92,7 @@ export function createOwnedTitle() {
 		const ownDownload = $derived((owned?.slots ?? []).find((x) => x.download?.active || x.state === 'downloading' || x.state === 'importing'));
 		const ownFailed = $derived((owned?.slots ?? []).some((x) => x.state === 'failed') || (owned?.show?.failed ?? 0) > 0);
 		// One state for the hero button and the status line: have, downloading, failed, missing.
-		const ownState = $derived.by((): { kind: 'have' | 'downloading' | 'failed' | 'missing'; label: string } => {
+		const ownState = $derived.by((): { kind: 'have' | 'downloading' | 'failed' | 'missing'; label: string; reason?: string } => {
 			const o = owned;
 			if (!o) return { kind: 'missing', label: '' };
 			if (o.show) {
@@ -105,6 +106,11 @@ export function createOwnedTitle() {
 			if (ownFiles.length) return { kind: 'have', label: t('discover.titleOwned.inLibrary') };
 			// Finished in hands-off mode: the file stays in the Downloader.
 			if ((o.slots ?? []).some(leftInDownloader)) return { kind: 'have', label: t('discover.titleOwned.downloaded') };
+			// A copy that is stuck or waits on a person says so, with the server's reason: never "Not downloaded yet".
+			const stuck = (o.slots ?? []).find((x) => x.state === 'stalled' || x.state === 'needs_a_decision' || x.state === 'rejected');
+			if (stuck) return { kind: 'failed', label: serverWords(stuck.state_label), reason: serverWords(stuck.reason) || undefined };
+			const failedSlot = (o.slots ?? []).find((x) => x.state === 'failed' && x.reason);
+			if (failedSlot) return { kind: 'failed', label: t('discover.titleOwned.downloadFailed'), reason: serverWords(failedSlot.reason) };
 			if (ownFailed) return { kind: 'failed', label: t('discover.titleOwned.downloadFailed') };
 			return { kind: 'missing', label: t('discover.titleOwned.notDownloaded') };
 		});

@@ -57,6 +57,7 @@
 	"arrapi.keys.revoke": "無効にする",
 	"arrapi.ai.title": "AI アプリを接続",
 	"arrapi.ai.startAgain": "AI アプリからやり直してください。",
+	"arrapi.ai.linkGone": "このリンクは期限切れか、不完全です。",
 	"arrapi.ai.loading": "読み込み中…",
 	"arrapi.ai.connected": "{name} を接続しました",
 	"arrapi.ai.connectedBody": "{name} に戻ってください。このタブは閉じて構いません。あとで接続を解除するには、設定の AI アプリでそのキーを無効にします。",

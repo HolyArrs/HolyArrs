@@ -258,7 +258,7 @@ export function buildRows(i: StatusInput): StatusRow[] {
 		rows.push({
 			group: 'jobs',
 			key: `job:${s.kind}`,
-			name: s.label,
+			name: serverWords(s.label),
 			...jobTone(s, i.now),
 			at: s.last_job_ended || s.last_run,
 			lastRun: lastSeen(s).at,

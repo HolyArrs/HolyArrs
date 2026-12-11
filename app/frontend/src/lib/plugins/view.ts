@@ -1,5 +1,5 @@
 // Pure helpers for the Plugins page: row state, names, notices and what each plugin can reach, in plain words.
-import { t } from '#lib/core/i18n/i18n.svelte.ts';
+import { englishLine, t } from '#lib/core/i18n/i18n.svelte.ts';
 import { toOwn } from '#lib/core/paths.ts';
 import { SvelteSet } from 'svelte/reactivity';
 import type { Plugin, PluginOverview, PluginResources, ScopeGroup, TailscaleStatus } from './types.ts';
@@ -120,9 +120,11 @@ const known = new Set(['tailscale']);
 /** Whether the owner may add servers of their own for the plugin: every plugin may (#1272), e.g. a self-hosted Headscale, FlareSolverr, Whisper, media server or downloader. The box stays empty by default. */
 export const takesOwnerHosts = (_p: Pick<Plugin, 'id' | 'access'>): boolean => true;
 
-/** The plugin's description: our own words for plugins we ship, else the signed manifest's. */
+/** The plugin's description: our own words for plugins we ship; for other listed plugins our translated line,
+ * only while their signed description is still the English we translated; else the signed manifest's. */
 export function pluginAbout(p: Plugin): string {
-	return known.has(p.id) ? t(`plugins.about.${p.id}`) : (p.description ?? '');
+	const key = `plugins.about.${p.id}`;
+	return known.has(p.id) || (p.description && englishLine(key) === p.description) ? t(key) : (p.description ?? '');
 }
 
 /** Actions with our own plain words; any other shows as the manifest wrote it. */

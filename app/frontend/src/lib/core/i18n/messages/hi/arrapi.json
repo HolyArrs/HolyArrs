@@ -57,6 +57,7 @@
 	"arrapi.keys.revoke": "रद्द करें",
 	"arrapi.ai.title": "AI ऐप जोड़ें",
 	"arrapi.ai.startAgain": "अपने AI ऐप से फिर शुरू करें।",
+	"arrapi.ai.linkGone": "यह लिंक समाप्त हो गया है या अधूरा है।",
 	"arrapi.ai.loading": "लोड हो रहा है…",
 	"arrapi.ai.connected": "{name} जुड़ गया है",
 	"arrapi.ai.connectedBody": "{name} पर वापस जाएं; आप यह टैब बंद कर सकते हैं। बाद में इसे हटाने के लिए सेटिंग, AI ऐप में इसकी कुंजी रद्द करें।",

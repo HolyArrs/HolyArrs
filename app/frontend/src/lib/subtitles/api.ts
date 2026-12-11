@@ -67,6 +67,8 @@ export interface SiteView {
 	state: 'enabled' | 'paused' | 'disabled';
 	pause_reason: string | null;
 	paused_until: string | null;
+	// What the site answered to the call that paused it; missing when it said nothing.
+	pause_said?: string | null;
 	failures: number;
 	limits: SiteLimits;
 	downloads_today: number;
@@ -245,6 +247,7 @@ export const hiWords: Record<HI, string> = {
 export const pauseWords: Record<string, string> = {
 	get down() { return t('subtitles.pause.down'); },
 	get rate_limited() { return t('subtitles.pause.rateLimited'); },
+	get refused() { return t('subtitles.pause.refused'); },
 	get download_limit() { return t('subtitles.pause.downloadLimit'); },
 	get login_refused() { return t('subtitles.pause.loginRefused'); },
 	get blocked() { return t('subtitles.pause.blocked'); },
@@ -376,12 +379,14 @@ export function missingQuery(f: { language?: string; kind?: string; title?: numb
 	return q.toString();
 }
 
-export function siteState(s: Pick<SiteView, 'state' | 'pause_reason' | 'paused_until' | 'has_account'>, k: SiteKind | undefined, when: (s: string) => string): { label: string; text: string; tone: 'ok' | 'wait' | 'fail' | 'idle' } {
+export function siteState(s: Pick<SiteView, 'state' | 'pause_reason' | 'paused_until' | 'pause_said' | 'has_account'>, k: SiteKind | undefined, when: (s: string) => string): { label: string; text: string; tone: 'ok' | 'wait' | 'fail' | 'idle' } {
 	if (k?.needs_account && !s.has_account) return { label: t('subtitles.site.needsAccount'), text: t('subtitles.site.needsAccountText'), tone: 'fail' };
 	if (s.state === 'disabled') return { label: t('subtitles.site.paused'), text: t('subtitles.site.pausedText'), tone: 'idle' };
 	if (s.state === 'paused') {
 		const why = (s.pause_reason && pauseWords[s.pause_reason]) || t('subtitles.pause.failed');
-		return { label: t('subtitles.site.resting'), text: s.paused_until ? t('subtitles.site.restingUntil', { when: when(s.paused_until), why }) : t('subtitles.site.restingText', { why }), tone: 'wait' };
+		let text = s.paused_until ? t('subtitles.site.restingUntil', { when: when(s.paused_until), why }) : t('subtitles.site.restingText', { why });
+		if (s.pause_said) text += ' ' + t('subtitles.site.siteSaid', { said: s.pause_said });
+		return { label: t('subtitles.site.resting'), text, tone: 'wait' };
 	}
 	return { label: t('subtitles.site.on'), text: t('subtitles.site.onText'), tone: 'ok' };
 }

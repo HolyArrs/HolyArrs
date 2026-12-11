@@ -12,7 +12,7 @@
 	let { items, label }: { items: Tab[]; label?: string } = $props();
 </script>
 
-<nav class="ui-tabbar tabbar" aria-label={label ?? t('frame.tabs.main')}>
+<nav class="ui-tabbar tabbar" aria-label={label ?? t('frame.tabs.quick')}>
 	{#each items as tab (tab.label)}
 		{#if tab.href}
 			<a class="tab" class:active={tab.current} href={tab.href} aria-current={tab.current ? 'page' : undefined} use:press={'round'}>
