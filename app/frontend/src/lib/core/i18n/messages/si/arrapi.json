@@ -57,6 +57,7 @@
 	"arrapi.keys.revoke": "අවලංගු කරන්න",
 	"arrapi.ai.title": "AI යෙදුමක් සම්බන්ධ කරන්න",
 	"arrapi.ai.startAgain": "ඔබේ AI යෙදුමෙන් නැවත අරඹන්න.",
+	"arrapi.ai.linkGone": "මෙම සබැඳිය කල් ඉකුත් වී ඇත හෝ අසම්පූර්ණයි.",
 	"arrapi.ai.loading": "පූරණය වෙමින්…",
 	"arrapi.ai.connected": "{name} සම්බන්ධයි",
 	"arrapi.ai.connectedBody": "{name} වෙත ආපසු යන්න; ඔබට මෙම ටැබය වැසිය හැක. පසුව විසන්ධි කිරීමට, සැකසුම්, AI apps යටතේ එහි යතුර අවලංගු කරන්න.",

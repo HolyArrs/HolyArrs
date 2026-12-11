@@ -60,7 +60,7 @@
 	"accounts.tiles.sso": "Einskráning",
 	"accounts.tiles.proxy": "Traustur milliþjónn",
 	"accounts.tiles.continueWith": "Halda áfram með {name}",
-	"accounts.table.empty": "Ekkert hér enn.",
+	"accounts.table.empty": "Ekkert hér enn",
 	"accounts.signin.dark": "Dökkt útlit",
 	"accounts.signin.light": "Ljóst útlit",
 	"accounts.signin.waitTitle": "Bíður eftir Plex",
@@ -441,7 +441,7 @@
 	"accounts.plexDone.title": "Innskráning með Plex",
 	"accounts.plexDone.closeTab": "Þú ert skráð(ur) inn. Þú mátt loka þessum flipa.",
 	"accounts.language.offer": "Nota HolyArrs á {language}?",
-	"accounts.language.offerInstall": "Setja upp",
+	"accounts.language.offerInstall": "Skipta yfir í {language}",
 	"accounts.language.offerKeep": "Halda ensku",
 	"accounts.language.stale": "Tungumálapakkinn fyrir {language} er fyrir eldri útgáfu af HolyArrs, svo HolyArrs birtist á ensku. Nýi pakkinn er ekki kominn út.",
 	"accounts.language.failed": "Ekki tókst að sækja tungumálið þitt, svo HolyArrs sýnir ensku. Það reynir aftur sjálfkrafa.",
@@ -579,5 +579,6 @@
 	"accounts.theme.c.wait": "Bíður",
 	"accounts.theme.c.fail": "Mistókst",
 	"accounts.theme.c.info": "Upplýsingar",
-	"accounts.theme.c.scrim": "Skygging"
+	"accounts.theme.c.scrim": "Skygging",
+	"accounts.login.signedOutNote": "Þú varst skráð(ur) út. Skráðu þig inn og við förum með þig til baka."
 }

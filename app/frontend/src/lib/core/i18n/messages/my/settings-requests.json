@@ -37,7 +37,7 @@
 	"settings.requests.plexFriends": "Plex သူငယ်ချင်းများ ပါဝင်စေရန်",
 	"settings.requests.plexFriendsHint": "Plex မှ သင်တင်သွင်းခဲ့သော သူငယ်ချင်းများ။ ၎င်းတို့၏ watchlist များကို သင့် Plex link မှ ဖတ်ပြီး သူငယ်ချင်းတစ်ဦးစီ၏ ကန့်သတ်ချက်များ သက်ရောက်သည်။",
 	"settings.requests.plexFriendsNoLink": "ဆက်တင်များ › ဝင်ရောက်ခြင်း တွင် Plex ကို အရင်ချိတ်ပါ။",
-	"settings.requests.plexFriendsNone": "Plex မှ မည်သူ့ကိုမျှ မတင်သွင်းရသေးပါ။",
+	"settings.requests.plexFriendsNone": "Plex မှ မည်သူ့ကိုမျှ မတင်သွင်းရသေးပါ",
 	"settings.requests.plexFriendsRead": "Watchlist ကို {when} စစ်ပြီး",
 	"settings.requests.plexFriendsNotYet": "Watchlist ကို မစစ်ရသေးပါ",
 	"settings.requests.plexFriendsAsked": "တောင်းဆိုမှုများ: {n}",

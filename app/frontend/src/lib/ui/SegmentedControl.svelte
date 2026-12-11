@@ -77,6 +77,8 @@
 	.wrap button[aria-checked='true'] { background: var(--seg-thumb); box-shadow: 0 1px 2px rgb(0 0 0 / 12%), 0 0 0 .5px rgb(0 0 0 / 4%); }
 	button[aria-disabled='true'] { opacity: 0.45; cursor: default; }
 	button[aria-checked='true'] { color: var(--text); font-weight: 600; }
+	/* Unpicked segments lighten under the mouse, like the other tab bars. */
+	@media (hover: hover) { button:not([aria-checked='true'], [aria-disabled='true']):hover { color: var(--text); } }
 	button:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 	/* Only the picked segment takes focus in a wrapping bar: it shows the ring over its own fill. */
 	.wrap button[aria-checked='true']:focus-visible { box-shadow: var(--focus-ring), 0 1px 2px rgb(0 0 0 / 12%); }

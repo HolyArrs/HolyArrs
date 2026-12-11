@@ -57,6 +57,7 @@
 	"arrapi.keys.revoke": "Отмяна",
 	"arrapi.ai.title": "Свързване на AI приложение",
 	"arrapi.ai.startAgain": "Започнете отново от вашето AI приложение.",
+	"arrapi.ai.linkGone": "Тази връзка е изтекла или е непълна.",
 	"arrapi.ai.loading": "Зарежда се…",
 	"arrapi.ai.connected": "{name} е свързано",
 	"arrapi.ai.connectedBody": "Върнете се в {name}; можете да затворите този раздел. За да го разкачите по-късно, отменете ключа му в Настройки, AI приложения.",

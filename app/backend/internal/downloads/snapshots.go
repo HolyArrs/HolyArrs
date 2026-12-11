@@ -88,6 +88,28 @@ func (s *Store) Current(id int64) Snapshot {
 		Stale: c.stale, Running: c.running, Fallback: c.fallback, Failed: c.failed, Shared: c.shared}
 }
 
+// Item returns one client item without copying the whole snapshot map.
+func (s *Store) Item(id int64, key string) (Job, bool) {
+	if s == nil || key == "" {
+		return Job{}, false
+	}
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	c := s.clients[id]
+	if c == nil {
+		return Job{}, false
+	}
+	v, ok := c.items[key]
+	if !ok {
+		return Job{}, false
+	}
+	if !s.fresh(c, s.now()) {
+		// These are last-known rows, so their speeds would be wrong.
+		v.Speed, v.UpSpeed, v.ETA = 0, 0, 0
+	}
+	return v, true
+}
+
 // View returns one client as Manager reads it. It is degraded
 // when no reader runs or the last good read is older than the bound.
 func (s *Store) View(id int64) SyncView {

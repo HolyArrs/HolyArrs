@@ -35,7 +35,7 @@
 	"settings.requests.plexFriends": "Plex arkadaşlarını dahil et",
 	"settings.requests.plexFriendsHint": "Plex'ten içe aktardığın arkadaşlar. İzleme listeleri Plex bağlantın üzerinden okunur ve her arkadaşın kendi sınırları geçerlidir.",
 	"settings.requests.plexFriendsNoLink": "Önce Ayarlar › Giriş'te Plex'i bağla.",
-	"settings.requests.plexFriendsNone": "Plex'ten henüz kimse içe aktarılmadı.",
+	"settings.requests.plexFriendsNone": "Plex'ten henüz kimse içe aktarılmadı",
 	"settings.requests.plexFriendsRead": "İzleme listesi kontrol edildi: {when}",
 	"settings.requests.plexFriendsNotYet": "İzleme listesi henüz kontrol edilmedi",
 	"settings.requests.plexFriendsAsked": "İstekler: {n}",

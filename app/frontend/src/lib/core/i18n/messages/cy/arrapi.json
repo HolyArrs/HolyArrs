@@ -57,6 +57,7 @@
 	"arrapi.keys.revoke": "Dirymu",
 	"arrapi.ai.title": "Cysylltu ap AI",
 	"arrapi.ai.startAgain": "Dechreuwch eto o'ch ap AI.",
+	"arrapi.ai.linkGone": "Mae'r ddolen hon wedi dod i ben neu mae'n anghyflawn.",
 	"arrapi.ai.loading": "Yn llwytho…",
 	"arrapi.ai.connected": "Mae {name} wedi'i gysylltu",
 	"arrapi.ai.connectedBody": "Ewch yn ôl i {name}; gallwch gau'r tab hwn. I'w ddatgysylltu'n nes ymlaen, dirymwch ei allwedd o dan Gosodiadau, Apiau AI.",

@@ -57,6 +57,7 @@
 	"arrapi.keys.revoke": "منسوخ کریں",
 	"arrapi.ai.title": "AI ایپ جوڑیں",
 	"arrapi.ai.startAgain": "اپنی AI ایپ سے دوبارہ شروع کریں۔",
+	"arrapi.ai.linkGone": "اس لنک کی میعاد ختم ہو گئی ہے یا یہ نامکمل ہے۔",
 	"arrapi.ai.loading": "لوڈ ہو رہا ہے…",
 	"arrapi.ai.connected": "{name} جڑ گئی",
 	"arrapi.ai.connectedBody": "{name} پر واپس جائیں؛ آپ یہ ٹیب بند کر سکتے ہیں۔ بعد میں الگ کرنے کے لیے ترتیبات، AI apps میں اس کی key منسوخ کریں۔",

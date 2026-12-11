@@ -210,6 +210,7 @@
 	"ui.titleStatus.missing": "បាត់",
 	"ui.titleStatus.waiting": "កំពុងរង់ចាំ",
 	"ui.titleStatus.approved": "បានអនុម័ត",
+	"ui.titleStatus.approvedLooking": "បានអនុម័ត · កំពុងរកច្បាប់ចម្លង",
 	"ui.titleStatus.declined": "បានបដិសេធ",
 	"ui.titleStatus.failed": "បរាជ័យ",
 	"ui.titleStatus.comingSoon": "ឆាប់ៗនេះ",

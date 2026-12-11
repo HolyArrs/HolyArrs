@@ -57,6 +57,7 @@
 	"arrapi.keys.revoke": "Thu hồi",
 	"arrapi.ai.title": "Kết nối ứng dụng AI",
 	"arrapi.ai.startAgain": "Hãy bắt đầu lại từ ứng dụng AI của bạn.",
+	"arrapi.ai.linkGone": "Liên kết này đã hết hạn hoặc không đầy đủ.",
 	"arrapi.ai.loading": "Đang tải…",
 	"arrapi.ai.connected": "Đã kết nối {name}",
 	"arrapi.ai.connectedBody": "Hãy quay lại {name}; bạn có thể đóng thẻ này. Để ngắt kết nối sau, hãy thu hồi khóa của nó trong Cài đặt, Ứng dụng AI.",

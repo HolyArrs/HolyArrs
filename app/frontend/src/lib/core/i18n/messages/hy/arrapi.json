@@ -57,6 +57,7 @@
 	"arrapi.keys.revoke": "Չեղարկել",
 	"arrapi.ai.title": "Միացնել AI հավելված",
 	"arrapi.ai.startAgain": "Սկսեք նորից ձեր AI հավելվածից։",
+	"arrapi.ai.linkGone": "Այս հղման ժամկետն անցել է կամ այն թերի է։",
 	"arrapi.ai.loading": "Բեռնվում է…",
 	"arrapi.ai.connected": "{name}-ը միացված է",
 	"arrapi.ai.connectedBody": "Վերադարձեք {name}-ին․ կարող եք փակել այս ներդիրը։ Հետագայում անջատելու համար չեղարկեք դրա բանալին Կարգավորումներ, AI հավելվածներ բաժնում։",

@@ -37,7 +37,7 @@
 	"settings.requests.plexFriends": "የPlex ጓደኞችን አካትት",
 	"settings.requests.plexFriendsHint": "ከPlex ያስገባሃቸው ጓደኞች። የመመልከቻ ዝርዝሮቻቸው በPlex ግንኙነትህ በኩል ይነበባሉ፣ እና የእያንዳንዱ ጓደኛ ገደቦች ይተገበራሉ።",
 	"settings.requests.plexFriendsNoLink": "መጀመሪያ Plexን በቅንብሮች › መግቢያ ውስጥ አገናኝ።",
-	"settings.requests.plexFriendsNone": "ገና ከPlex የገባ ማንም የለም።",
+	"settings.requests.plexFriendsNone": "ገና ከPlex የገባ ማንም የለም",
 	"settings.requests.plexFriendsRead": "የመመልከቻ ዝርዝር {when} ተፈትሿል",
 	"settings.requests.plexFriendsNotYet": "የመመልከቻ ዝርዝር ገና አልተፈተሸም",
 	"settings.requests.plexFriendsAsked": "ጥያቄዎች፦ {n}",
