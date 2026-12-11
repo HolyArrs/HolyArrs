@@ -20,3 +20,12 @@ export const shownEpisodes = <E extends { slots: PointsSlot[] }>(eps: E[], below
 
 // The episode as one Version sees it, so a row and its sheet show that copy; 0 (one Version) changes nothing.
 export const onlyVersion = <E extends { slots: { version_id?: number }[] }>(e: E, versionId: number): E => (versionId ? { ...e, slots: e.slots.filter((s) => s.version_id === versionId) } : e);
+
+// A season's rows as one Version sees them, then the "Below good enough" filter on that Version's copies.
+export const versionRows = <E extends { slots: (PointsSlot & { version_id?: number })[] }>(eps: E[], versionId: number, below: boolean): E[] => shownEpisodes(eps.map((e) => onlyVersion(e, versionId)), below);
+
+// A season's counts for one Version, when the server sent them; else the main Version's.
+export const seasonOf = <S extends { by_version?: Record<string, object> }>(se: S, versionId: number): S => (versionId && se.by_version?.[versionId] ? { ...se, ...se.by_version[versionId] } : se);
+
+// A season search or release list for the Version picked; every Version with none picked.
+export const versionScope = (body: Record<string, unknown>, versionId: number) => (versionId ? { ...body, version_id: versionId } : body);
