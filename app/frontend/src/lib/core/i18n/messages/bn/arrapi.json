@@ -57,6 +57,7 @@
 	"arrapi.keys.revoke": "বাতিল করুন",
 	"arrapi.ai.title": "একটি AI অ্যাপ যুক্ত করুন",
 	"arrapi.ai.startAgain": "আপনার AI অ্যাপ থেকে আবার শুরু করুন।",
+	"arrapi.ai.linkGone": "এই লিংকের মেয়াদ শেষ বা এটি অসম্পূর্ণ।",
 	"arrapi.ai.loading": "লোড হচ্ছে…",
 	"arrapi.ai.connected": "{name} যুক্ত হয়েছে",
 	"arrapi.ai.connectedBody": "{name}-এ ফিরে যান; এই ট্যাব বন্ধ করতে পারেন। পরে বিচ্ছিন্ন করতে সেটিংস, AI অ্যাপ থেকে এর কী বাতিল করুন।",

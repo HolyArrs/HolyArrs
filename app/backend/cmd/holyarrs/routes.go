@@ -107,7 +107,14 @@ func buildHandlers(s services) *handlers {
 	a.mf = &mediafiles.Handlers{Deps: mediafiles.Deps{Store: s.Store, Queue: s.Queue, Metadata: s.Metadata, KidMax: a.kidMax, RouteUsable: routeUsable}}
 	a.mf.DetailsRating = a.detailsRating
 	a.mf.KindShown = a.kindShown
-	a.mf.TitleBatch = discover.WithLookupMemo
+	a.mf.TitleBatch = func(ctx context.Context, ts []mediafiles.Title) (context.Context, error) {
+		sel := mediafiles.SelectTitleIDs(ts)
+		ctx, err := discover.WithTitleFacts(discover.WithLookupMemo(ctx), s.Store.Read(), sel)
+		if err != nil {
+			return ctx, err
+		}
+		return a.tv().WithTitleBatch(ctx, sel)
+	}
 	md := s.Metadata
 	mediafiles.TitleNamer = func(kind, tmdbID, lang string) string {
 		if md == nil {

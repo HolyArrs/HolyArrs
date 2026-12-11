@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
 // A plugin page is a sandboxed frame with no cookie and never sees a stream address. For video it says
 // play({file_id}); HolyArrs shows its own player over the page and plays the file with the person's own sign-in,
@@ -7,14 +7,22 @@ import { expect, test } from '@playwright/test';
 const pw = `e2e-${Math.random().toString(36).slice(2)}-pw`;
 const owner = { name: 'luis', password: pw };
 
-test('a plugin page asks the app to play: the app streams a range, the page gets events and never an address', async ({ page }) => {
-	test.setTimeout(300_000);
-	// The first-run wizard needs the part switches of the full program, which this app does not have:
-	// make the owner and finish setup the way the wizard's last step does.
+// The first-run wizard needs the part switches of the full program, which this app does not have:
+// the first test makes the owner and finishes setup the way the wizard's last step does; later ones sign in.
+async function signedIn(page: Page) {
 	const made = await page.request.post('/api/v1/auth/setup', { data: owner });
+	if (made.status() === 409) {
+		expect((await page.request.post('/api/v1/auth/login', { data: owner })).status()).toBe(200);
+		return;
+	}
 	expect(made.status()).toBe(201);
 	const { csrf } = await made.json();
 	expect((await page.request.post('/api/v1/auth/setup/done', { headers: { 'X-CSRF-Token': csrf } })).status()).toBe(200);
+}
+
+test('a plugin page asks the app to play: the app streams a range, the page gets events and never an address', async ({ page }) => {
+	test.setTimeout(300_000);
+	await signedIn(page);
 
 	const streams: { status: number; range?: string; cookie?: string }[] = [];
 	page.on('response', async (r) => {
@@ -72,4 +80,36 @@ test('a plugin page asks the app to play: the app streams a range, the page gets
 		expect(fit.radius).toBe('0px');
 	}
 
+});
+
+test('a plugin page is told the theme picked in HolyArrs, not the device', async ({ browser }) => {
+	test.setTimeout(300_000);
+	// The device is light; the person picked Dark in HolyArrs.
+	const ctx = await browser.newContext({ colorScheme: 'light' });
+	await ctx.addInitScript(() => localStorage.setItem('holyarrs-theme', 'dark'));
+	const page = await ctx.newPage();
+	await signedIn(page);
+	await page.goto('/plugins/player/player');
+	const frame = page.frameLocator('iframe');
+	// The stub page writes down every message it gets; the last { theme } one is the theme it was told.
+	const told = () => frame.locator('#out').evaluate((el) => (JSON.parse(el.textContent || '[]') as { theme?: string }[]).filter((m) => m && m.theme).at(-1)?.theme);
+
+	// Dark from the first paint, in the address, and again by message once the page has loaded.
+	expect(await frame.locator('html').evaluate(() => new URLSearchParams(location.search).get('theme'))).toBe('dark');
+	await expect.poll(told).toBe('dark');
+
+	// Picking Light while the page is open reaches the page without reloading it.
+	if (await page.getByTestId('plugin-player').isVisible()) await page.keyboard.press('Escape');
+	const src = await page.locator('iframe').getAttribute('src');
+	await page.getByRole('button', { name: /account and appearance/ }).click();
+	await page.getByRole('menuitemradio', { name: 'Light', exact: true }).click();
+	await expect.poll(told).toBe('light');
+	expect(await page.locator('iframe').getAttribute('src')).toBe(src);
+
+	// System follows the device again.
+	await page.emulateMedia({ colorScheme: 'dark' });
+	await page.getByRole('button', { name: /account and appearance/ }).click();
+	await page.getByRole('menuitemradio', { name: 'System', exact: true }).click();
+	await expect.poll(told).toBe('dark');
+	await ctx.close();
 });

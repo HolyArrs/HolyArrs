@@ -23,6 +23,21 @@
 
 	const tor = $derived(protocolOf(r) === 'torrent');
 	const d = $derived(pane.det.id === r.id ? pane.det.detail : undefined);
+
+	function dirAllSkipped(list: { name: string; priority: number }[]): Map<string, boolean> {
+		const out = new Map<string, boolean>();
+		for (const item of list) {
+			let idx = item.name.indexOf('/');
+			while (idx >= 0) {
+				if (idx > 0) {
+					const dir = item.name.slice(0, idx);
+					out.set(dir, (out.get(dir) ?? true) && item.priority === 0);
+				}
+				idx = item.name.indexOf('/', idx + 1);
+			}
+		}
+		return out;
+	}
 	const tt = $derived(d?.torrent);
 
 	function trNav(e: KeyboardEvent) {
@@ -75,6 +90,7 @@
 			{@const shownF = filterFiles(files, pane.fq)}
 			{@const rowsT = fileTree(shownF.map((f) => ({ name: f.name, size: f.size, done: f.size * f.progress })), (k) => !!pane.closed[`${r.id}|${k}`])}
 			{@const keys = rowsT.map((x) => x.key)}
+			{@const dirSkipped = dirAllSkipped(files)}
 			{#if pane.prioWait && pane.prioWait.r.id === r.id && !watch}
 				{@const w = pane.prioWait}
 				<div class="calm prf" data-testid="dl-files-proof">
@@ -113,8 +129,7 @@
 					{#each rowsT as x, ri (x.key)}
 						{@const pc = x.size ? Math.floor((x.done / x.size) * 100) : 0}
 						{@const f = x.dir ? undefined : shownF[x.i]}
-						{@const kids = x.dir ? files.filter((y) => y.name.startsWith(x.key + '/')) : []}
-						{@const skipped = f ? f.priority === 0 : kids.length > 0 && kids.every((y) => y.priority === 0)}
+						{@const skipped = f ? f.priority === 0 : (dirSkipped.get(x.key) ?? false)}
 						<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 						<tr class:sel={pane.sel[`${r.id}:f`] === x.key || pane.fsel.has(x.key)} class:off={skipped} tabindex={ri === 0 ? 0 : -1} aria-selected={pane.fsel.has(x.key)} onclick={(e) => pane.fileClick(e, r, keys, x.key)} onkeydown={(e) => { trNav(e); if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pane.fileClick(e, r, keys, x.key); } }} data-testid="dl-filerow">
 							<td class="c-chk"><input type="checkbox" checked={!skipped} disabled={watch || pane.filesBusy || !mayEdit(r)} aria-label={t('downloads.tv.downloadFile', { name: x.name })} onclick={(e) => e.stopPropagation()} onchange={(e) => pane.setPrio(r, fileIndexes(files, x.key), e.currentTarget.checked ? 1 : 0)} /></td>

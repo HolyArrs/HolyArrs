@@ -96,6 +96,8 @@ export function createClient(fetchFn: FetchFn = (i, o) => fetch(i, o), early: ()
 	let signedOut: (() => void) | null = null;
 	// Set after a hide or its Undo: browsing answers are kept by the browser for minutes, so they are asked for again with a fresh address.
 	let fresh = 0;
+	// Counts the changes made from this page (live events are counted by who listens to them).
+	let changes = 0;
 
 	function takeEarly(url: string): Promise<Response> | undefined {
 		const e = early();
@@ -225,6 +227,7 @@ export function createClient(fetchFn: FetchFn = (i, o) => fetch(i, o), early: ()
 	}
 
 	function change<T>(path: string, opts: RequestOptions): Promise<T> {
+		changes++;
 		shared.clear();
 		dropEarly();
 		return request<T>(path, opts)
@@ -236,7 +239,10 @@ export function createClient(fetchFn: FetchFn = (i, o) => fetch(i, o), early: ()
 				csrf = me.csrf;
 				return request<T>(path, opts);
 			})
-			.finally(() => shared.clear());
+			.finally(() => {
+				changes++;
+				shared.clear();
+			});
 	}
 
 	return {
@@ -258,6 +264,7 @@ export function createClient(fetchFn: FetchFn = (i, o) => fetch(i, o), early: ()
 			fresh = Date.now();
 			shared.clear();
 		},
+		changes: () => changes,
 		forget: () => {
 			shared.clear();
 			dropEarly();

@@ -277,6 +277,8 @@ type TitlePlan struct {
 	// app and oldRoot are the read's app address and the old folder the
 	// title's folder is in (never saved or sent).
 	app, oldRoot string
+	// seasonsOn are the seasons the app lists as monitored (shows).
+	seasonsOn []int
 	Kind         string            `json:"kind"` // movie, show, artist
 	ID           string            `json:"id"`   // tmdb:603, tvdb:81189, mbid:<id>
 	IDs          map[string]string `json:"ids"`
@@ -336,6 +338,10 @@ type FourKPlan struct {
 	Folder       string `json:"folder"`
 	Preset       string `json:"pick_rules,omitempty"`
 	KeepUpToDate bool   `json:"keep_up_to_date"`
+	// SeasonsOff and EpisodesOff carry the 4K show app's unmonitored seasons
+	// and episodes so the 4K Version's Slots can differ from the main copy's.
+	SeasonsOff  []int                   `json:"seasons_off,omitempty"`
+	EpisodesOff []sources.EpisodeNumber `json:"episodes_off,omitempty"`
 	// Qualities is the quality the 4K app recorded for each file, by the
 	// file's base name.
 	Qualities map[string]string `json:"qualities,omitempty"`
@@ -352,6 +358,10 @@ type FourKPlan struct {
 	// copy is in, so a 4K folder found elsewhere can be suggested as a
 	// path rule for that app alone (SuggestRules; never saved or sent).
 	app, oldRoot string
+	// seasonsOn are the seasons the app lists as monitored (shows).
+	seasonsOn []int
+	// OldEpisodes are the 4K show app's episodes in each file, by base name.
+	OldEpisodes map[string][]OldEpisode `json:"old_episodes,omitempty"`
 }
 
 // MusicPolicyPlan is the supported part of an artist's Lidarr monitoring

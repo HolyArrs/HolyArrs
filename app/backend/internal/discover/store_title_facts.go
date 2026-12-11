@@ -114,8 +114,10 @@ func WithShowResolutions(ctx context.Context, db database.Lister, selection medi
 		return nil
 	}
 	var err error
-	if f.resolutions, err = showResolutions(ctx, db, selection); err != nil {
-		return err
+	if selection.Holds("show") {
+		if f.resolutions, err = showResolutions(ctx, db, selection); err != nil {
+			return err
+		}
 	}
 	f.extraCopies, err = extraCopies(ctx, db, selection)
 	return err

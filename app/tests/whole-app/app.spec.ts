@@ -208,7 +208,7 @@ test('the desktop menu reaches every destination and Back works', async () => {
 
 test('empty pages say what to do next', async () => {
 	await page.goto('/library');
-	await expect(page.getByRole('heading', { name: 'Nothing here yet' })).toBeVisible();
+	await expect(page.getByRole('heading', { name: 'No movies yet' })).toBeVisible();
 	await page.goto('/downloads');
 	await expect(page.getByRole('heading', { name: 'No downloads yet' })).toBeVisible();
 	// With no download at all, Held files is still one click away (no status row, no phone bar).
@@ -310,7 +310,7 @@ test('search, add a movie, and the Library updates live', async ({ browser }) =>
 	const watcher = await browser.newPage();
 	await signIn(watcher, owner());
 	await watcher.goto('/library');
-	await expect(watcher.getByRole('heading', { name: 'Nothing here yet' })).toBeVisible();
+	await expect(watcher.getByRole('heading', { name: 'No movies yet' })).toBeVisible();
 
 	const dialog = await addFromSearch(page, 'Driftwood Moon', 'Driftwood Moon');
 	await dialog.getByLabel('Search when added').uncheck();

@@ -5,7 +5,7 @@
 	import { api } from '#lib/core/api.ts';
 	import { to } from '#lib/core/paths.ts';
 	import { views } from '#lib/core/views.svelte.ts';
-	import { limitLines, type AskLimit } from '#lib/requests/index.ts';
+	import { limitSummary, type AskLimit } from '#lib/requests/index.ts';
 	import type { AskKind } from './joined-welcome.ts';
 
 	// The first-visit card for a person who joined: how to find and ask, what they can ask for and their weekly limit. Got it hides it on every device.
@@ -23,7 +23,7 @@
 	});
 
 	const canAsk = $derived(kinds.length > 0);
-	const limits = $derived(limitLines(limit, kinds));
+	const limits = $derived(limitSummary(limit, kinds));
 
 	$effect(() => {
 		if (canAsk) void api.get<AskLimit>('/asks/limit').then((l) => (limit = l)).catch(() => {});
@@ -49,7 +49,7 @@
 				<li data-testid="joined-limits">
 					<span class="ic"><Icon name="clock" size={18} /></span>
 					<span class="col">
-						{#each limits as l (l.kind)}<span>{l.text}</span>{:else}<span>{t('home.joined.noLimit')}</span>{/each}
+						{#each limits as l (l)}<span>{l}</span>{:else}<span>{t('home.joined.noLimit')}</span>{/each}
 					</span>
 				</li>
 			{/if}

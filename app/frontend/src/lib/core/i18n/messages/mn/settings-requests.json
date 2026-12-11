@@ -37,7 +37,7 @@
 	"settings.requests.plexFriends": "Plex найзуудыг оруулах",
 	"settings.requests.plexFriendsHint": "Plex-ээс импортолсон найзууд. Тэдний үзэх жагсаалтыг таны Plex холбоосоор уншиж, найз бүрийн Хязгаар үйлчилнэ.",
 	"settings.requests.plexFriendsNoLink": "Эхлээд Тохиргоо › Нэвтрэлт хэсэгт Plex холбоно уу.",
-	"settings.requests.plexFriendsNone": "Plex-ээс одоохондоо хэн ч импортлогдоогүй.",
+	"settings.requests.plexFriendsNone": "Plex-ээс одоохондоо хэн ч импортлогдоогүй",
 	"settings.requests.plexFriendsRead": "Үзэх жагсаалтыг {when} шалгасан",
 	"settings.requests.plexFriendsNotYet": "Үзэх жагсаалтыг хараахан шалгаагүй",
 	"settings.requests.plexFriendsAsked": "Хүсэлт: {n}",

@@ -35,7 +35,7 @@
 	"settings.requests.plexFriends": "Uwzględnij znajomych z Plex",
 	"settings.requests.plexFriendsHint": "Znajomi zaimportowani z Plex. Ich listy obserwowanych są odczytywane przez Twoje połączenie z Plex i obowiązują limity każdego znajomego.",
 	"settings.requests.plexFriendsNoLink": "Najpierw połącz Plex w Ustawienia › Logowanie.",
-	"settings.requests.plexFriendsNone": "Nikt nie został jeszcze zaimportowany z Plex.",
+	"settings.requests.plexFriendsNone": "Nikt nie został jeszcze zaimportowany z Plex",
 	"settings.requests.plexFriendsRead": "Lista obserwowanych sprawdzona {when}",
 	"settings.requests.plexFriendsNotYet": "Lista obserwowanych jeszcze nie sprawdzona",
 	"settings.requests.plexFriendsAsked": "Prośby: {n}",

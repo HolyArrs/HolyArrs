@@ -236,6 +236,16 @@ func MatchTitle(p releasename.Result, lib []TitleRef) Match {
 	if p.IsShow() {
 		cands = withTaggedShows(p, name, lib, cands)
 	}
+	if len(cands) == 0 && !p.IsShow() {
+		r, bracketed := readAgain(p.Original)
+		native := strings.IndexFunc(p.Original, func(c rune) bool { return c > unicode.MaxLatin1 && unicode.IsLetter(c) }) >= 0
+		for i := range lib {
+			t := &lib[i]
+			if t.Kind != "show" && t.Kind != "artist" && (bracketed && r.names(t) || native && nativeThenSubtitle(t, p.Original)) {
+				cands = append(cands, t)
+			}
+		}
+	}
 	if len(cands) == 0 {
 		return Match{Conf: releasename.Unknown, Detail: fmt.Sprintf("no Title in the library is called %q", p.Title.Value)}
 	}
@@ -248,6 +258,13 @@ func MatchTitle(p releasename.Result, lib []TitleRef) Match {
 				Detail: fmt.Sprintf("%s (%d) by name only; the name gives no year", cands[0].Name, cands[0].Year)}
 		}
 		return Match{Conf: releasename.Unknown, Detail: fmt.Sprintf("%d Titles are called %q and the name gives no year", len(cands), p.Title.Value)}
+	}
+	// "Beast" and "The Beast" in one year: the one written like the release wins.
+	whole := releasename.WholeName(p.Title.Value)
+	for _, t := range cands {
+		if t.Year == p.Year.Value && releasename.WholeName(t.Name) == whole {
+			return Match{Title: t, Conf: releasename.Sure, Detail: fmt.Sprintf("%s (%d) by name and year", t.Name, t.Year)}
+		}
 	}
 	for _, t := range cands {
 		if t.Year == p.Year.Value {

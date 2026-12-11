@@ -57,6 +57,7 @@
 	"arrapi.keys.revoke": "Опозови",
 	"arrapi.ai.title": "Повежи AI апликацију",
 	"arrapi.ai.startAgain": "Почни поново из своје AI апликације.",
+	"arrapi.ai.linkGone": "Ова веза је истекла или је непотпуна.",
 	"arrapi.ai.loading": "Учитавам…",
 	"arrapi.ai.connected": "{name} је повезан",
 	"arrapi.ai.connectedBody": "Врати се на {name}; ову картицу можеш затворити. Да га касније прекинеш, опозови његов кључ у Подешавања, AI апликације.",

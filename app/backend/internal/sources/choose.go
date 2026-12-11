@@ -346,11 +346,14 @@ func (s *Searcher) RemoveHeld(ctx context.Context, id int64, by domain.Actor) (i
 		if id > 0 && len(ids) == 0 {
 			return ErrState
 		}
-		for _, rid := range ids {
-			if err := markRemovedByHandTx(tx, rid, by); err != nil {
+		for _, h := range ids {
+			if err := markRemovedByHandTx(tx, h.id, by); err != nil {
 				return err
 			}
-			if err := unholdTx(tx, rid, "Held Release removed by hand", by); err != nil {
+			if err := unholdTx(tx, h.id, "Held Release removed by hand", by); err != nil {
+				return err
+			}
+			if err := mediafiles.ClearStallTx(tx, h.name); err != nil {
 				return err
 			}
 			n++

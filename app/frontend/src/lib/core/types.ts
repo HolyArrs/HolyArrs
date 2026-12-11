@@ -11,6 +11,8 @@ export interface SlotView {
 	state: string;
 	state_label: string;
 	reason?: string;
+	/** The file plays far from the movie's runtime, in the server's words. */
+	length_off?: string;
 	active_download_id?: number;
 	download?: DownloadView;
 	file?: Omit<CopyFile, "ID" | "VersionID"> & Partial<Pick<CopyFile, "ID" | "VersionID">> | null;
@@ -150,6 +152,8 @@ export interface SeasonSummary {
 	next_air_date?: string;
 	next_air_day?: string;
 	dropped?: boolean;
+	// Each Version's own counts by Version id; only on one show's page, for a show with more than one.
+	by_version?: Record<string, Pick<SeasonSummary, 'in_library' | 'missing' | 'better_wanted' | 'downloading' | 'failed'>>;
 }
 
 export interface ShowInfo {
@@ -715,6 +719,8 @@ export interface EpisodeLine {
 	track?: boolean;
 }
 
+export type DecisionCopy = { name?: string; size?: number; read?: ReleaseRead; runtime?: number };
+
 export interface Decision {
 	slot_id: number;
 	title_id: number;
@@ -727,6 +733,8 @@ export interface Decision {
 	release_id?: number;
 	release_name?: string;
 	has_copy: boolean;
+	copy?: DecisionCopy;
+	incoming?: DecisionCopy;
 	since: string;
 	// When the import is tried again on its own; absent when the card waits for a person.
 	retry_at?: string;

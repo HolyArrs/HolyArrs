@@ -57,6 +57,7 @@
 	"arrapi.keys.revoke": "ಹಿಂಪಡೆಯಿರಿ",
 	"arrapi.ai.title": "AI ಆ್ಯಪ್ ಸಂಪರ್ಕಿಸಿ",
 	"arrapi.ai.startAgain": "ನಿಮ್ಮ AI ಆ್ಯಪ್‌ನಿಂದ ಮತ್ತೆ ಶುರುಮಾಡಿ.",
+	"arrapi.ai.linkGone": "ಈ ಲಿಂಕ್ ಅವಧಿ ಮೀರಿದೆ ಅಥವಾ ಅಪೂರ್ಣವಾಗಿದೆ.",
 	"arrapi.ai.loading": "ಲೋಡ್ ಆಗುತ್ತಿದೆ…",
 	"arrapi.ai.connected": "{name} ಸಂಪರ್ಕಗೊಂಡಿದೆ",
 	"arrapi.ai.connectedBody": "{name} ಗೆ ಹಿಂತಿರುಗಿ; ನೀವು ಈ ಟ್ಯಾಬ್ ಮುಚ್ಚಬಹುದು. ನಂತರ ಸಂಪರ್ಕ ಕಡಿಯಲು, ಸೆಟ್ಟಿಂಗ್‌ಗಳು, AI ಆ್ಯಪ್‌ಗಳು ಅಡಿಯಲ್ಲಿ ಅದರ ಕೀ ಹಿಂಪಡೆಯಿರಿ.",

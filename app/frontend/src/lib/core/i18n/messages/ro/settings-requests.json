@@ -35,7 +35,7 @@
 	"settings.requests.plexFriends": "Include prietenii Plex",
 	"settings.requests.plexFriendsHint": "Prieteni importați din Plex. Listele lor de urmărire se citesc prin conexiunea ta Plex, iar Limitele fiecărui prieten se aplică.",
 	"settings.requests.plexFriendsNoLink": "Conectează mai întâi Plex în Setări › Autentificare.",
-	"settings.requests.plexFriendsNone": "Încă nimeni nu a fost importat din Plex.",
+	"settings.requests.plexFriendsNone": "Încă nimeni nu a fost importat din Plex",
 	"settings.requests.plexFriendsRead": "Listă de urmărire verificată {when}",
 	"settings.requests.plexFriendsNotYet": "Lista de urmărire nu a fost verificată încă",
 	"settings.requests.plexFriendsAsked": "Cereri: {n}",

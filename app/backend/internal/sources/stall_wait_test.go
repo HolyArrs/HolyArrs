@@ -1,6 +1,7 @@
 package sources
 
 import (
+	"context"
 	"testing"
 	"time"
 
@@ -59,5 +60,58 @@ func TestStalledReleaseWaitsLongerEachTime(t *testing.T) {
 	stalled(1, 25*time.Hour)
 	if sl, _ := search(); sl.State != mediafiles.SlotChosen {
 		t.Fatalf("wait over: slot %s", sl.State)
+	}
+}
+
+// Clearing a Held Release (by id or all) also clears its stall record so the
+// next automatic search chooses it instead of holding it again.
+func TestRemoveHeldClearsStallRecord(t *testing.T) {
+	for _, tc := range []struct {
+		name string
+		all  bool
+	}{
+		{"single", false},
+		{"all", true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			old := time.Now().Add(-2 * time.Hour)
+			lf := &liveFeed{}
+			lf.set(feedOf(item(web1080, old, 50, "")))
+			f := seed(t, lf.url(t))
+			sr := &Searcher{Store: f.s}
+			slot := &domain.Subject{Type: "slot", ID: f.slotID}
+
+			exec(t, f, "INSERT INTO release_stalls (name, count, last_at) VALUES (?, ?, ?)", web1080, 2, database.FormatTime(time.Now()))
+			if j := runKind(t, f, sr, jobs.KindSearchSlot, slot, nil); j.State != "done" {
+				t.Fatalf("first search %s", j.State)
+			}
+			rel := relByName(t, f, web1080)
+			if rel.State != "held" {
+				t.Fatalf("want held before clear, got %s", rel.State)
+			}
+
+			clearID := rel.ID
+			if tc.all {
+				clearID = 0
+			}
+			if n, err := sr.RemoveHeld(context.Background(), clearID, domain.System); err != nil || n != 1 {
+				t.Fatalf("RemoveHeld(%d) = %d, %v; want 1, nil", clearID, n, err)
+			}
+			stalls, err := mediafiles.StallStreaks(context.Background(), f.s.Read(), []string{web1080})
+			if err != nil {
+				t.Fatal(err)
+			}
+			if len(stalls) != 0 {
+				t.Fatalf("release_stalls not cleared after RemoveHeld: %+v", stalls)
+			}
+
+			// The next automatic search should choose the release, not hold it again.
+			if j := runKind(t, f, sr, jobs.KindSearchSlot, slot, nil); j.State != "done" {
+				t.Fatalf("second search %s", j.State)
+			}
+			if sl := slotState(t, f); sl.State != mediafiles.SlotChosen {
+				t.Fatalf("after clearing Held, next search got slot state %s; want chosen", sl.State)
+			}
+		})
 	}
 }

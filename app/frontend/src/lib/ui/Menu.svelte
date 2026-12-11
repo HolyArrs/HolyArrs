@@ -43,6 +43,7 @@
 
 	// Set when the menu opens with ArrowUp so focus lands on the last entry.
 	let startAtEnd = false;
+	let pop = $state<ReturnType<typeof Popover>>();
 
 	// Focus the checked entry if there is one, so a radio menu opens on the current value.
 	function focusFirst(panel: HTMLElement) {
@@ -73,7 +74,8 @@
 		else if (e.key === 'ArrowUp') to = (i - 1 + list.length) % list.length;
 		else if (e.key === 'Home') to = 0;
 		else if (e.key === 'End') to = list.length - 1;
-		else if (e.key === 'Tab') open = false;
+		// Focus goes back to the menu button first, so Tab moves on from there and not from the top of the page.
+		else if (e.key === 'Tab') pop?.close();
 		if (to >= 0) {
 			e.preventDefault();
 			list[to]?.focus({ preventScroll: true });
@@ -91,7 +93,7 @@
 	}
 </script>
 
-<Popover {label} {icon} {text} {trigger} {variant} {align} {placement} {width} {tabindex} {portal} bind:open haspopup="menu" panelRole="none" onopen={focusFirst} ontriggerkey={triggerKey}>
+<Popover bind:this={pop} {label} {icon} {text} {trigger} {variant} {align} {placement} {width} {tabindex} {portal} bind:open haspopup="menu" panelRole="none" onopen={focusFirst} ontriggerkey={triggerKey}>
 	{#snippet children(close)}
 		<div class="ui-menu" role="menu" aria-label={label} tabindex="-1" onkeydown={nav}>
 			{#each items as item, i (i)}
