@@ -258,6 +258,12 @@ func (h *ViewHandlers) View(ctx context.Context, t mediafiles.Title) (TitleView,
 				return v, err
 			}
 		}
+		// One title's page counts each season per Version, for the Version picked there (#1973).
+		if showBatchOf(ctx) == nil && len(v.Versions) > 1 && v.Show != nil {
+			if err = shows.AddVersionCounts(ctx, h.Store.Read(), t, v.Show.Seasons, now); err != nil {
+				return v, err
+			}
+		}
 		shows.NameEpisodeGroup(ctx, h.Groups, t, v.Show)
 		v.Asks, err = titleAsks()
 		return TrimForViewer(ctx, v), err

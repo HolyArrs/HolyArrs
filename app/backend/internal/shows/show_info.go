@@ -134,14 +134,92 @@ type SeasonSummary struct {
 	NextAirDate  *time.Time    `json:"next_air_date,omitempty"`
 	NextAirDay   string        `json:"next_air_day,omitempty"` // the show's own air day of that episode
 	Dropped      bool          `json:"dropped,omitempty"`
+	// ByVersion has each Version's own counts, keyed by Version id; only for a show with more than one.
+	ByVersion map[int64]VersionCounts `json:"by_version,omitempty"`
+}
+
+// VersionCounts are one Version's counts for a season, as the main Version's are above.
+type VersionCounts struct {
+	InLibrary    int `json:"in_library"`
+	Missing      int `json:"missing"`
+	BetterWanted int `json:"better_wanted"`
+	Downloading  int `json:"downloading"`
+	Failed       int `json:"failed"`
 }
 
 // Seasons summarises a show's seasons from its episodes and the main
 // Version's Slots.
 func Seasons(ctx context.Context, db database.Lister, titleID int64, now time.Time) ([]SeasonSummary, error) {
+	out, _, err := mainSeasons(ctx, db, titleID, now)
+	return out, err
+}
+
+// AddVersionCounts adds each Version's counts to the seasons of a show with
+// more than one Version, so its page can show the counts of the Version
+// picked. Only the title page asks: Library lists keep their one query.
+// Seasons are numbered as the episode list numbers them (the episode order's
+// own numbers when one is chosen).
+func AddVersionCounts(ctx context.Context, db database.Lister, t mediafiles.Title, out []SeasonSummary, now time.Time) error {
+	if len(out) == 0 {
+		return nil
+	}
+	titleID := t.ID
+	// Each episode goes to the season the main counts put it in: its season's
+	// number, or with an episode order its number there (specials stay 0, an
+	// episode outside the order is left out). Every Version is counted for
+	// every episode, so one without a slot counts as missing, as the main one does.
+	season := "p.number"
+	if t.EpisodeGroupID != nil && *t.EpisodeGroupID != "" {
+		season = "CASE WHEN json_extract(i.numbers, '$.alt_season') > 0 THEN json_extract(i.numbers, '$.alt_season') WHEN p.number = 0 THEN 0 END"
+	}
+	rows, err := db.QueryContext(ctx, `SELECT `+season+`, v.id, i.air_date, COALESCE(i.air_day, ''), i.keep_up_to_date, COALESCE(s.state, ''), s.file_id IS NOT NULL
+		FROM items i JOIN parts p ON p.id = i.part_id AND p.kind = 'season'
+		JOIN versions v ON v.title_id = i.title_id
+		LEFT JOIN slots s ON s.item_id = i.id AND s.version_id = v.id
+		WHERE i.title_id = ? AND i.kind = 'episode' AND (SELECT count(*) FROM versions WHERE title_id = ?) > 1`, titleID, titleID)
+	if err != nil {
+		return err
+	}
+	defer rows.Close()
+	index := map[int]int{}
+	for i := range out {
+		index[out[i].Number] = i
+	}
+	tallies := map[[2]int64]*SeasonSummary{}
+	for rows.Next() {
+		var n sql.NullInt64
+		var ver int64
+		var air sql.NullString
+		var day, state string
+		var keep, hasFile bool
+		if err := rows.Scan(&n, &ver, &air, &day, &keep, &state, &hasFile); err != nil {
+			return err
+		}
+		idx, ok := index[int(n.Int64)]
+		if !n.Valid || !ok {
+			continue
+		}
+		k := [2]int64{int64(idx), ver}
+		if tallies[k] == nil {
+			tallies[k] = &SeasonSummary{}
+		}
+		tallies[k].tally(air, day, keep, state, hasFile, now)
+	}
+	for k, t := range tallies {
+		ss := &out[k[0]]
+		if ss.ByVersion == nil {
+			ss.ByVersion = map[int64]VersionCounts{}
+		}
+		ss.ByVersion[k[1]] = VersionCounts{InLibrary: t.InLibrary, Missing: t.Missing, BetterWanted: t.BetterWanted, Downloading: t.Downloading, Failed: t.Failed}
+	}
+	return rows.Err()
+}
+
+// mainSeasons counts each season from the main Version's Slots.
+func mainSeasons(ctx context.Context, db database.Lister, titleID int64, now time.Time) ([]SeasonSummary, bool, error) {
 	parts, err := database.Select[mediafiles.Part](ctx, db, "parts", "title_id = ? AND kind = 'season' ORDER BY number", titleID)
 	if err != nil {
-		return nil, err
+		return nil, false, err
 	}
 	out := make([]SeasonSummary, 0, len(parts))
 	index := map[int64]int{}
@@ -150,13 +228,14 @@ func Seasons(ctx context.Context, db database.Lister, titleID int64, now time.Ti
 		index[p.ID] = i
 	}
 	if len(parts) == 0 {
-		return out, nil
+		return out, false, nil
 	}
 	if grouped, err := library.HasEpisodeGroup(ctx, db, titleID); err != nil || grouped {
 		if err != nil {
-			return nil, err
+			return nil, false, err
 		}
-		return groupSeasons(ctx, db, titleID, now, parts)
+		out, err := groupSeasons(ctx, db, titleID, now, parts)
+		return out, true, err
 	}
 	// One query for every season of the show instead of one per season. The
 	// main Version is looked up once (by the show's id), not once per episode.
@@ -164,7 +243,7 @@ func Seasons(ctx context.Context, db database.Lister, titleID int64, now time.Ti
 		LEFT JOIN slots s ON s.item_id = i.id AND s.version_id = (SELECT id FROM versions WHERE title_id = ? ORDER BY is_main DESC, id LIMIT 1)
 		WHERE i.part_id IN (SELECT id FROM parts WHERE title_id = ? AND kind = 'season')`, titleID, titleID)
 	if err != nil {
-		return nil, err
+		return nil, false, err
 	}
 	defer rows.Close()
 	for rows.Next() {
@@ -175,7 +254,7 @@ func Seasons(ctx context.Context, db database.Lister, titleID int64, now time.Ti
 		var state, reason string
 		var hasFile bool
 		if err := rows.Scan(&part, &air, &day, &keep, &state, &hasFile, &reason); err != nil {
-			return nil, err
+			return nil, false, err
 		}
 		idx, ok := index[part]
 		if !ok {
@@ -185,9 +264,9 @@ func Seasons(ctx context.Context, db database.Lister, titleID int64, now time.Ti
 		out[idx].Issues = addStatusIssue(out[idx].Issues, state, reason)
 	}
 	if err := rows.Err(); err != nil {
-		return nil, err
+		return nil, false, err
 	}
-	return out, nil
+	return out, false, nil
 }
 
 // tally counts one episode of a season: its air date, its Keep up to date
