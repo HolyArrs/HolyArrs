@@ -382,6 +382,7 @@
 	"mediafiles.copy.libraryFolder": "පුස්තකාල ෆෝල්ඩරය",
 	"mediafiles.sortFilter.anyFolder": "ඕනෑම ෆෝල්ඩරයක්",
 	"mediafiles.sortFilter.folderId": "පුස්තකාල ෆෝල්ඩරය {id}",
+	"mediafiles.sortFilter.lengthOff": "චිත්‍රපටයට නොගැළපේ",
 	"mediafiles.copy.editionWish": "අවශ්‍ය සංස්කරණය",
 	"mediafiles.copy.optional": "(අත්‍යවශ්‍ය නොවේ)",
 	"mediafiles.copy.editionExample": "Theatrical",

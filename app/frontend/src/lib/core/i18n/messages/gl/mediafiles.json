@@ -382,6 +382,7 @@
 	"mediafiles.copy.libraryFolder": "Cartafol da Biblioteca",
 	"mediafiles.sortFilter.anyFolder": "Calquera cartafol",
 	"mediafiles.sortFilter.folderId": "Cartafol da Biblioteca {id}",
+	"mediafiles.sortFilter.lengthOff": "Non coincide coa película",
 	"mediafiles.copy.editionWish": "Edición desexada",
 	"mediafiles.copy.optional": "(opcional)",
 	"mediafiles.copy.editionExample": "Cine",

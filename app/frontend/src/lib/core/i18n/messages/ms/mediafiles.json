@@ -381,6 +381,7 @@
 	"mediafiles.copy.libraryFolder": "Folder pustaka",
 	"mediafiles.sortFilter.anyFolder": "Mana-mana folder",
 	"mediafiles.sortFilter.folderId": "Folder pustaka {id}",
+	"mediafiles.sortFilter.lengthOff": "Tidak sepadan dengan filem",
 	"mediafiles.copy.editionWish": "Edisi dikehendaki",
 	"mediafiles.copy.optional": "(pilihan)",
 	"mediafiles.copy.editionExample": "Theatrical",

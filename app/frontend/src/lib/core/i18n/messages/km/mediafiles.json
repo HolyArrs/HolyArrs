@@ -382,6 +382,7 @@
 	"mediafiles.copy.libraryFolder": "ថតបណ្ណាល័យ",
 	"mediafiles.sortFilter.anyFolder": "ថតណាក៏បាន",
 	"mediafiles.sortFilter.folderId": "ថតបណ្ណាល័យ {id}",
+	"mediafiles.sortFilter.lengthOff": "មិនត្រូវនឹងភាពយន្ត",
 	"mediafiles.copy.editionWish": "ការបោះពុម្ពដែលចង់បាន",
 	"mediafiles.copy.optional": "(ស្រេចចិត្ត)",
 	"mediafiles.copy.editionExample": "Theatrical",

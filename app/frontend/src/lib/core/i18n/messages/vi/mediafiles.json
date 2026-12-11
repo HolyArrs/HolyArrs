@@ -381,6 +381,7 @@
 	"mediafiles.copy.libraryFolder": "Thư mục thư viện",
 	"mediafiles.sortFilter.anyFolder": "Mọi thư mục",
 	"mediafiles.sortFilter.folderId": "Thư mục thư viện {id}",
+	"mediafiles.sortFilter.lengthOff": "Không khớp với phim",
 	"mediafiles.copy.editionWish": "Ấn bản mong muốn",
 	"mediafiles.copy.optional": "(không bắt buộc)",
 	"mediafiles.copy.editionExample": "Chiếu rạp",

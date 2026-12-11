@@ -382,6 +382,7 @@
 	"mediafiles.copy.libraryFolder": "Тека бібліотеки",
 	"mediafiles.sortFilter.anyFolder": "Будь-яка тека",
 	"mediafiles.sortFilter.folderId": "Тека бібліотеки {id}",
+	"mediafiles.sortFilter.lengthOff": "Не відповідає фільму",
 	"mediafiles.copy.editionWish": "Бажане видання",
 	"mediafiles.copy.optional": "(необов’язково)",
 	"mediafiles.copy.editionExample": "Theatrical",

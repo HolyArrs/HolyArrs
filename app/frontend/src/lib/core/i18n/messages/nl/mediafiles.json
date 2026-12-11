@@ -382,6 +382,7 @@
 	"mediafiles.copy.libraryFolder": "Bibliotheekmap",
 	"mediafiles.sortFilter.anyFolder": "Elke map",
 	"mediafiles.sortFilter.folderId": "Bibliotheekmap {id}",
+	"mediafiles.sortFilter.lengthOff": "Komt niet overeen met de film",
 	"mediafiles.copy.editionWish": "Gewenste editie",
 	"mediafiles.copy.optional": "(optioneel)",
 	"mediafiles.copy.editionExample": "Theatrical",

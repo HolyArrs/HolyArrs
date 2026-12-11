@@ -381,6 +381,7 @@
 	"mediafiles.copy.libraryFolder": "Meediakogu kaust",
 	"mediafiles.sortFilter.anyFolder": "Mis tahes kaust",
 	"mediafiles.sortFilter.folderId": "Meediakogu kaust {id}",
+	"mediafiles.sortFilter.lengthOff": "Ei vasta filmile",
 	"mediafiles.copy.editionWish": "Soovitud väljaanne",
 	"mediafiles.copy.optional": "(valikuline)",
 	"mediafiles.copy.editionExample": "Theatrical",

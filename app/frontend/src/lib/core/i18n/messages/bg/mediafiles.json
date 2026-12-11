@@ -381,6 +381,7 @@
 	"mediafiles.copy.libraryFolder": "Папка на библиотеката",
 	"mediafiles.sortFilter.anyFolder": "Всяка папка",
 	"mediafiles.sortFilter.folderId": "Папка на библиотеката {id}",
+	"mediafiles.sortFilter.lengthOff": "Не отговаря на филма",
 	"mediafiles.copy.editionWish": "Желано издание",
 	"mediafiles.copy.optional": "(по избор)",
 	"mediafiles.copy.editionExample": "Кино версия",

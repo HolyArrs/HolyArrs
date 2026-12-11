@@ -743,6 +743,7 @@
 			{#if filter.subs}<Chip label={tr('library.page.missingSubs')} selected onclick={() => setFilter({ subs: false })} onremove={() => setFilter({ subs: false })} />{/if}
 			{#if filter.watched}<Chip label={tr('mediafiles.watched.byAnyone')} selected onclick={() => setFilter({ watched: false })} onremove={() => setFilter({ watched: false })} />{/if}
 			{#if filter.copies}<Chip label={tr('mediafiles.copies.moreThanOne')} selected onclick={() => setFilter({ copies: false })} onremove={() => setFilter({ copies: false })} />{/if}
+			{#if filter.length}<Chip label={tr('mediafiles.sortFilter.lengthOff')} selected onclick={() => setFilter({ length: false })} onremove={() => setFilter({ length: false })} />{/if}
 			{#if q}<Chip label={tr('library.page.searchChip', { q })} selected onclick={clearSearch} onremove={clearSearch} />{/if}
 			{#if grouped}<Chip label={tr('library.page.grouped')} selected onclick={() => { groupSets = false; syncUrl(); }} onremove={() => { groupSets = false; syncUrl(); }} />{/if}
 			{#if grouped && missingMode !== 'off'}<Chip label={tr(missingMode === 'only' ? 'mediafiles.sortFilter.onlyMissing' : 'mediafiles.sortFilter.showMissing')} selected onclick={() => { missingMode = 'off'; syncUrl(); }} onremove={() => { missingMode = 'off'; syncUrl(); }} />{/if}

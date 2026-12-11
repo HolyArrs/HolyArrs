@@ -382,6 +382,7 @@
 	"mediafiles.copy.libraryFolder": "Kütüphane klasörü",
 	"mediafiles.sortFilter.anyFolder": "Tüm klasörler",
 	"mediafiles.sortFilter.folderId": "Kütüphane klasörü {id}",
+	"mediafiles.sortFilter.lengthOff": "Filmle uyuşmuyor",
 	"mediafiles.copy.editionWish": "İstenen baskı",
 	"mediafiles.copy.optional": "(isteğe bağlı)",
 	"mediafiles.copy.editionExample": "Theatrical",

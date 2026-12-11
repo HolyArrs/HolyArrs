@@ -33,7 +33,7 @@ func TestTitlesGridKeepsWhatTheLibraryReads(t *testing.T) {
 			name := "Movie.mkv"
 			slot := add.Title.Slots[0]
 			id, err := database.Insert(tx, "files", &mediafiles.File{SlotIDs: []int64{slot.ID}, VersionID: slot.VersionID, RelativePath: name, Size: 4 << 30, AddedAt: time.Now().UTC(),
-				Languages: []string{"en"}, MediaInfo: map[string]any{}, ReleaseName: &name, Quality: mediafiles.Quality{Resolution: 1080, Source: "bluray", Codec: "x265"}, Origin: "imported", PlacedBy: "hardlink", Role: "main", State: "present"}, domain.System)
+				Languages: []string{"en"}, MediaInfo: map[string]any{"runtime_seconds": 5160, "container": "matroska"}, ReleaseName: &name, Quality: mediafiles.Quality{Resolution: 1080, Source: "bluray", Codec: "x265"}, Origin: "imported", PlacedBy: "hardlink", Role: "main", State: "present"}, domain.System)
 			if err != nil {
 				return err
 			}
@@ -164,7 +164,7 @@ func checkGrid(t *testing.T, srv *httptest.Server, count int) {
 			var ff, gf map[string]json.RawMessage
 			_ = json.Unmarshal(fs[j]["file"], &ff)
 			_ = json.Unmarshal(gs[j]["file"], &gf)
-			if (ff == nil) != (gf == nil) || !bytes.Equal(ff["State"], gf["State"]) || !bytes.Equal(ff["Quality"], gf["Quality"]) || len(gf) > 3 {
+			if (ff == nil) != (gf == nil) || !bytes.Equal(ff["State"], gf["State"]) || !bytes.Equal(ff["Quality"], gf["Quality"]) || len(gf) > 4 || string(gf["MediaInfo"]) != runtimeOnly(ff["MediaInfo"]) {
 				t.Errorf("title %d slot %d file: grid %v, full state %s", i, j, gf, ff["State"])
 			}
 		}
@@ -342,4 +342,13 @@ func TestTitlesGridDropsExtraFields(t *testing.T) {
 			t.Errorf("grid ask still carries %s", k)
 		}
 	}
+}
+
+// runtimeOnly is the grid's cut of a file's media info: the play length, or nothing.
+func runtimeOnly(full json.RawMessage) string {
+	var m map[string]json.RawMessage
+	if json.Unmarshal(full, &m) != nil || m["runtime_seconds"] == nil {
+		return ""
+	}
+	return `{"runtime_seconds":` + string(m["runtime_seconds"]) + `}`
 }

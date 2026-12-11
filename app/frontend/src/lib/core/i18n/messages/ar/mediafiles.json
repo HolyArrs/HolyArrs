@@ -382,6 +382,7 @@
 	"mediafiles.copy.libraryFolder": "مجلد المكتبة",
 	"mediafiles.sortFilter.anyFolder": "أي مجلد",
 	"mediafiles.sortFilter.folderId": "مجلد المكتبة {id}",
+	"mediafiles.sortFilter.lengthOff": "لا تطابق مدة الفيلم",
 	"mediafiles.copy.editionWish": "الإصدار المطلوب",
 	"mediafiles.copy.optional": "(اختياري)",
 	"mediafiles.copy.editionExample": "Theatrical",

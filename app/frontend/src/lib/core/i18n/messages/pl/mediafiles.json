@@ -382,6 +382,7 @@
 	"mediafiles.copy.libraryFolder": "Folder biblioteki",
 	"mediafiles.sortFilter.anyFolder": "Dowolny folder",
 	"mediafiles.sortFilter.folderId": "Folder biblioteki {id}",
+	"mediafiles.sortFilter.lengthOff": "Nie pasuje do filmu",
 	"mediafiles.copy.editionWish": "Pożądane wydanie",
 	"mediafiles.copy.optional": "(opcjonalnie)",
 	"mediafiles.copy.editionExample": "Kinowe",

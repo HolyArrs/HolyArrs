@@ -382,6 +382,7 @@
 	"mediafiles.copy.libraryFolder": "Kutubxona papkasi",
 	"mediafiles.sortFilter.anyFolder": "Istalgan papka",
 	"mediafiles.sortFilter.folderId": "Kutubxona papkasi {id}",
+	"mediafiles.sortFilter.lengthOff": "Filmga mos emas",
 	"mediafiles.copy.editionWish": "Kerakli nashr",
 	"mediafiles.copy.optional": "(ixtiyoriy)",
 	"mediafiles.copy.editionExample": "Kinoteatr",

@@ -382,6 +382,7 @@
 	"mediafiles.copy.libraryFolder": "Liburutegiko karpeta",
 	"mediafiles.sortFilter.anyFolder": "Edozein karpeta",
 	"mediafiles.sortFilter.folderId": "Liburutegiko karpeta {id}",
+	"mediafiles.sortFilter.lengthOff": "Ez dator bat filmarekin",
 	"mediafiles.copy.editionWish": "Nahi den edizioa",
 	"mediafiles.copy.optional": "(aukerakoa)",
 	"mediafiles.copy.editionExample": "Theatrical",

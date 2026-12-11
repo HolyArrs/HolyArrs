@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { TitleView } from '../core/types.ts';
 import { readFilter } from './library-url.ts';
-import { activeCount, applyLayout, bulkSearchBody, folderFor, chosenColumns, columnsFor, columnSort, fitColumns, filterCounts, loadColumns, loadSaved, moveColumn, noFilter, passes, sameFilter, saveColumns, saveSaved, sortLabel, sortLabels, sortsFor, sortTitles, startDir, statusCount, tableMinWidth, type FilterContext, type FilterState } from './table.ts';
+import { activeCount, applyLayout, bulkSearchBody, folderFor, chosenColumns, columnsFor, columnSort, fitColumns, filterCounts, loadColumns, loadSaved, moveColumn, noFilter, passes, playsFarOff, sameFilter, saveColumns, saveSaved, sortLabel, sortLabels, sortsFor, sortTitles, startDir, statusCount, tableMinWidth, type FilterContext, type FilterState } from './table.ts';
 
 function memory() {
 	const m = new Map<string, string>();
@@ -317,7 +317,7 @@ describe('saved filters', () => {
 	it('round-trip per member and library, filling choices added later', () => {
 		const store = memory();
 		saveSaved(3, 'show', [{ name: 'Missing, kept', filter: { ...noFilter, status: 'missing', kept: 'on' } }], store);
-		expect(loadSaved(3, 'show', store)).toEqual([{ name: 'Missing, kept', filter: { status: 'missing', kept: 'on', asker: 'anyone', series: 0, folder: 0, codec: '', resolution: 0, subs: false, watched: false, copies: false } }]);
+		expect(loadSaved(3, 'show', store)).toEqual([{ name: 'Missing, kept', filter: { status: 'missing', kept: 'on', asker: 'anyone', series: 0, folder: 0, codec: '', resolution: 0, subs: false, watched: false, copies: false, length: false } }]);
 		expect(loadSaved(3, 'movie', store)).toEqual([]);
 		store.setItem('holyarrs.library-filters.3.movie', JSON.stringify([{ name: 'Old', filter: { status: 'have' } }, { bad: 1 }]));
 		expect(loadSaved(3, 'movie', store)).toEqual([{ name: 'Old', filter: { ...noFilter, status: 'have' } }]);
@@ -402,5 +402,39 @@ describe('fitColumns (#483)', () => {
 			const all = columnsFor(k).map((c) => ({ ...c, on: true }));
 			expect(fitColumns(chosenColumns(all, 'name'), 99999, w).shown).toHaveLength(all.length);
 		}
+	});
+});
+
+describe('playsFarOff', () => {
+	const movie = (minutes: number | undefined, secs: unknown, state = 'present', kind = 'movie') =>
+		({ kind, runtime_minutes: minutes, slots: [{ file: { State: state, MediaInfo: { runtime_seconds: secs } } }] }) as unknown as Parameters<typeof playsFarOff>[0];
+	it('takes the limits of the check on a download', () => {
+		expect(playsFarOff(movie(39, 86 * 60))).toBe(true);
+		expect(playsFarOff(movie(100, 85 * 60))).toBe(false);
+		expect(playsFarOff(movie(100, 85 * 60 - 1))).toBe(true);
+		expect(playsFarOff(movie(100, 150 * 60))).toBe(false);
+		expect(playsFarOff(movie(100, 150 * 60 + 1))).toBe(true);
+	});
+	it('skips what it cannot judge', () => {
+		expect(playsFarOff(movie(19, 60 * 60))).toBe(false);
+		expect(playsFarOff(movie(undefined, 60))).toBe(false);
+		expect(playsFarOff(movie(100, undefined))).toBe(false);
+		expect(playsFarOff(movie(100, 60, 'missing'))).toBe(false);
+		expect(playsFarOff(movie(100, 60, 'present', 'show'))).toBe(false);
+		expect(playsFarOff({ kind: 'movie', runtime_minutes: 100 } as unknown as Parameters<typeof playsFarOff>[0])).toBe(false);
+	});
+});
+
+describe('length filter', () => {
+	const t = (id: number, secs: number) =>
+		({ id, kind: 'movie', runtime_minutes: 100, keep_up_to_date: true, versions: [], slots: [{ state: 'in_library', file: { State: 'present', MediaInfo: { runtime_seconds: secs } } }] }) as unknown as TitleView;
+	it('picks and counts only the movies that do not match', () => {
+		const ctx = { askers: () => [], seriesOf: () => undefined };
+		const list = [t(1, 100 * 60), t(2, 40 * 60)];
+		expect(list.filter((x) => passes(x, { ...noFilter, length: true }, ctx)).map((x) => x.id)).toEqual([2]);
+		expect(filterCounts(list, noFilter, ctx).length).toBe(1);
+		expect(activeCount({ ...noFilter, length: true })).toBe(1);
+		expect(readFilter(new URLSearchParams('kind=movie&length=off')).length).toBe(true);
+		expect(readFilter(new URLSearchParams('kind=show&length=off')).length).toBe(false);
 	});
 });

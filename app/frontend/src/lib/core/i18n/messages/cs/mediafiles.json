@@ -381,6 +381,7 @@
 	"mediafiles.copy.libraryFolder": "Složka knihovny",
 	"mediafiles.sortFilter.anyFolder": "Libovolná složka",
 	"mediafiles.sortFilter.folderId": "Složka knihovny {id}",
+	"mediafiles.sortFilter.lengthOff": "Neodpovídá filmu",
 	"mediafiles.copy.editionWish": "Požadovaná edice",
 	"mediafiles.copy.optional": "(volitelné)",
 	"mediafiles.copy.editionExample": "Kinová",

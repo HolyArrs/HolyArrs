@@ -382,6 +382,7 @@
 	"mediafiles.copy.libraryFolder": "Գրադարանի թղթապանակ",
 	"mediafiles.sortFilter.anyFolder": "Ցանկացած թղթապանակ",
 	"mediafiles.sortFilter.folderId": "Գրադարանի թղթապանակ {id}",
+	"mediafiles.sortFilter.lengthOff": "Չի համապատասխանում ֆիլմին",
 	"mediafiles.copy.editionWish": "Ցանկալի խմբագրություն",
 	"mediafiles.copy.optional": "(ըստ ցանկության)",
 	"mediafiles.copy.editionExample": "Կինոթատրոնային",

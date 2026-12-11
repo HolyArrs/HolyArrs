@@ -382,6 +382,7 @@
 	"mediafiles.copy.libraryFolder": "Library ဖိုင်တွဲ",
 	"mediafiles.sortFilter.anyFolder": "မည်သည့်ဖိုင်တွဲမဆို",
 	"mediafiles.sortFilter.folderId": "Library ဖိုင်တွဲ {id}",
+	"mediafiles.sortFilter.lengthOff": "ရုပ်ရှင်နှင့် မကိုက်ညီပါ",
 	"mediafiles.copy.editionWish": "လိုချင်သော Edition",
 	"mediafiles.copy.optional": "(ရွေးချယ်နိုင်)",
 	"mediafiles.copy.editionExample": "Theatrical",

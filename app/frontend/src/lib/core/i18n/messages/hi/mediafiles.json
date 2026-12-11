@@ -382,6 +382,7 @@
 	"mediafiles.copy.libraryFolder": "लाइब्रेरी फ़ोल्डर",
 	"mediafiles.sortFilter.anyFolder": "कोई भी फ़ोल्डर",
 	"mediafiles.sortFilter.folderId": "लाइब्रेरी फ़ोल्डर {id}",
+	"mediafiles.sortFilter.lengthOff": "फ़िल्म से मेल नहीं खाता",
 	"mediafiles.copy.editionWish": "चाहिए वाला एडिशन",
 	"mediafiles.copy.optional": "(वैकल्पिक)",
 	"mediafiles.copy.editionExample": "Theatrical",

@@ -382,6 +382,7 @@
 	"mediafiles.copy.libraryFolder": "የቤተ-መጽሐፍት አቃፊ",
 	"mediafiles.sortFilter.anyFolder": "ማንኛውም አቃፊ",
 	"mediafiles.sortFilter.folderId": "የቤተ-መጽሐፍት አቃፊ {id}",
+	"mediafiles.sortFilter.lengthOff": "ከፊልሙ ጋር አይዛመድም",
 	"mediafiles.copy.editionWish": "የሚፈለግ እትም",
 	"mediafiles.copy.optional": "(አማራጭ)",
 	"mediafiles.copy.editionExample": "የሲኒማ እትም",
