@@ -37,6 +37,9 @@ func (h HostedTVDB) Show(ctx context.Context, id string) (Show, error) {
 	if err := h.get(ctx, "/v1/shows/tvdb/"+v, nil, &sh); err != nil {
 		return Show{}, err
 	}
+	if strconv.FormatInt(sh.ID, 10) != v {
+		return Show{}, ErrServiceInvalid
+	}
 	var eps struct {
 		Episodes []struct {
 			ID       int64  `json:"tvdb_id"`
@@ -54,12 +57,20 @@ func (h HostedTVDB) Show(ctx context.Context, id string) (Show, error) {
 		// A cut-short list would make a refresh delete real episodes.
 		return Show{}, ErrServiceInvalid
 	}
-	out := sh.show()
+	out, err := sh.show()
+	if err != nil {
+		return Show{}, err
+	}
+	seen := map[[2]int]bool{}
 	for _, e := range eps.Episodes {
-		if e.Season < 0 || e.Episode < 0 {
+		// An odd entry (bad numbers, a repeat, unreadable name) is left out
+		// rather than failing the whole show.
+		name, err := serviceTitleText(e.Name, false)
+		if err != nil || e.Season < 0 || e.Episode < 0 || e.ID <= 0 || e.Absolute < 0 || seen[[2]int{e.Season, e.Episode}] {
 			continue
 		}
-		ep := Episode{Season: e.Season, Number: e.Episode, Absolute: e.Absolute, Name: strings.TrimSpace(e.Name), ID: strconv.FormatInt(e.ID, 10)}
+		seen[[2]int{e.Season, e.Episode}] = true
+		ep := Episode{Season: e.Season, Number: e.Episode, Absolute: e.Absolute, Name: name, ID: strconv.FormatInt(e.ID, 10)}
 		if e.Season == 0 {
 			ep.Absolute = 0
 		}
@@ -92,8 +103,9 @@ func (h HostedTVDB) SearchShows(ctx context.Context, query string) ([]Show, erro
 	}
 	out := make([]Show, 0, len(res.Results))
 	for _, r := range res.Results {
-		if r.ID > 0 {
-			out = append(out, r.show())
+		// A result that fails the checks is left out; the rest still count.
+		if sh, err := r.show(); r.ID > 0 && err == nil {
+			out = append(out, sh)
 		}
 	}
 	return out, nil
@@ -122,14 +134,34 @@ type hostedTVDBShow struct {
 
 // show maps the server's answer as TVDB with a key of one's own does: the
 // English name names the show, the original one becomes another name.
-func (r hostedTVDBShow) show() Show {
-	out := Show{Source: "tvdb", Name: strings.TrimSpace(r.Name), Year: yearOf(r.Year), Status: tvdbStatus(r.Status), Poster: r.Poster,
+// Text is checked as the other server sources check it; a poster that is
+// not an https address is dropped.
+func (r hostedTVDBShow) show() (Show, error) {
+	var err error
+	for _, f := range []*string{&r.Name, &r.NameEn, &r.Language, &r.Network, &r.Year, &r.FirstAired, &r.Status, &r.IMDb} {
+		if *f, err = serviceTitleText(*f, false); err != nil {
+			return Show{}, err
+		}
+	}
+	if r.Overview, err = serviceTitleText(r.Overview, true); err != nil {
+		return Show{}, err
+	}
+	if r.Name == "" && r.NameEn == "" || r.ID <= 0 || r.Runtime < 0 {
+		return Show{}, ErrServiceInvalid
+	}
+	if r.Name == "" {
+		r.Name = r.NameEn
+	}
+	if !servicePictureURL(r.Poster) {
+		r.Poster = ""
+	}
+	out := Show{Source: "tvdb", Name: r.Name, Year: yearOf(r.Year), Status: tvdbStatus(r.Status), Poster: r.Poster,
 		Overview: r.Overview, OriginalLanguage: lang(r.Language), Network: r.Network, Runtime: r.Runtime,
 		IDs: map[string]string{"tvdb": strconv.FormatInt(r.ID, 10)}}
 	if out.Year == 0 {
 		out.Year = yearOf(r.FirstAired)
 	}
-	if strings.HasPrefix(r.IMDb, "tt") {
+	if strings.HasPrefix(r.IMDb, "tt") && serviceExternalID(r.IMDb) {
 		out.IDs["imdb"] = r.IMDb
 	}
 	if r.TMDB > 0 {
@@ -142,12 +174,15 @@ func (r hostedTVDBShow) show() Show {
 	}
 	seen := map[string]bool{strings.ToLower(out.Name): true}
 	for _, n := range more {
-		if n = strings.TrimSpace(n); n != "" && !seen[strings.ToLower(n)] && !reSpamName.MatchString(n) {
+		if n, err = serviceTitleText(n, false); err != nil {
+			continue
+		}
+		if n != "" && !seen[strings.ToLower(n)] && !reSpamName.MatchString(n) {
 			seen[strings.ToLower(n)] = true
 			out.OtherNames = append(out.OtherNames, n)
 		}
 	}
-	return out
+	return out, nil
 }
 
 // get reads one server answer into out. 404 source_disabled (no key on the

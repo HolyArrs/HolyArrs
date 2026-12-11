@@ -29,7 +29,7 @@ func TestHostedTVDBShow(t *testing.T) {
 		case "/v1/shows/tvdb/121361":
 			_, _ = w.Write([]byte(`{"tvdb_id":121361,"name":"Juego de Tronos","name_en":"Game of Thrones","aliases":["GoT","Mira gratis en : vercineo.net",""],"year":"2011","status":"Ended","imdb_id":"tt0944947","tmdb_id":1399,"attribution":"x"}`))
 		case "/v1/shows/tvdb/121361/episodes":
-			_, _ = w.Write([]byte(`{"episodes":[{"tvdb_id":2,"season":1,"episode":2,"absolute":2,"air_date":"2011-04-24","name":"The Kingsroad"},{"tvdb_id":1,"season":1,"episode":1,"absolute":1,"air_date":"2011-04-17","name":"Winter Is Coming"},{"tvdb_id":9,"season":0,"episode":1,"absolute":5,"name":"Making of"}]}`))
+			_, _ = w.Write([]byte(`{"episodes":[{"tvdb_id":2,"season":1,"episode":2,"absolute":2,"air_date":"2011-04-24","name":"The Kingsroad"},{"tvdb_id":1,"season":1,"episode":1,"absolute":1,"air_date":"2011-04-17","name":"Winter Is Coming"},{"tvdb_id":9,"season":0,"episode":1,"absolute":5,"name":"Making of"},{"tvdb_id":3,"season":1,"episode":1,"name":"Repeat"},{"tvdb_id":0,"season":1,"episode":9,"name":"No id"}]}`))
 		default:
 			http.NotFound(w, r)
 		}
@@ -70,6 +70,17 @@ func TestHostedTVDBErrors(t *testing.T) {
 		code, body = c.code, c.body
 		if _, err := p.Show(context.Background(), "tvdb:5"); !errors.Is(err, c.want) {
 			t.Errorf("%d %s: got %v want %v", c.code, c.body, err, c.want)
+		}
+	}
+	code = 200
+	for _, b := range []string{
+		`{"tvdb_id":6,"name":"Other show"}`,    // not the show asked for
+		`{"tvdb_id":5,"name":"bad\u0007name"}`, // control character
+		`{"tvdb_id":5,"name":""}`,              // no name
+	} {
+		body = b
+		if _, err := p.Show(context.Background(), "tvdb:5"); !errors.Is(err, ErrServiceInvalid) {
+			t.Errorf("%s: got %v want invalid", b, err)
 		}
 	}
 	if _, err := p.Show(context.Background(), "tmdb:5"); !errors.Is(err, errTVDBServerOff) {
