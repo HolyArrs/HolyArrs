@@ -360,6 +360,8 @@ type FourKPlan struct {
 	app, oldRoot string
 	// seasonsOn are the seasons the app lists as monitored (shows).
 	seasonsOn []int
+	// OldEpisodes are the 4K show app's episodes in each file, by base name.
+	OldEpisodes map[string][]OldEpisode `json:"old_episodes,omitempty"`
 }
 
 // MusicPolicyPlan is the supported part of an artist's Lidarr monitoring
