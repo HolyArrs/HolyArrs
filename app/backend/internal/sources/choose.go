@@ -395,17 +395,41 @@ func (s *Searcher) List(ctx context.Context, state string, limit, offset int) ([
 	if err != nil {
 		return nil, 0, err
 	}
-	out := make([]ListedRelease, 0, len(rels))
-	for _, r := range rels {
-		l := ListedRelease{Release: r}
-		l.SourceName = sourceName(ctx, db, r.SourceID)
-		if only := TurnedDownSlots(r); state == "turned_down" && len(only) > 0 {
-			l.SlotID = only[0]
-		} else if len(r.MatchedSlotIDs) > 0 {
-			l.SlotID = r.MatchedSlotIDs[0]
-			l.TitleID, l.TitleName, l.Version, _ = mediafiles.SlotNames(ctx, db, l.SlotID)
+	srcIDs := make([]int64, 0, len(rels))
+	seenSrc := make(map[int64]bool, len(rels))
+	slotIDs := make([]int64, 0, len(rels))
+	seenSlot := make(map[int64]bool, len(rels))
+	out := make([]ListedRelease, len(rels))
+	for i, r := range rels {
+		out[i] = ListedRelease{Release: r}
+		if r.SourceID != 0 && !seenSrc[r.SourceID] {
+			seenSrc[r.SourceID] = true
+			srcIDs = append(srcIDs, r.SourceID)
 		}
-		out = append(out, l)
+		if only := TurnedDownSlots(r); state == "turned_down" && len(only) > 0 {
+			out[i].SlotID = only[0]
+		} else if len(r.MatchedSlotIDs) > 0 {
+			sid := r.MatchedSlotIDs[0]
+			out[i].SlotID = sid
+			if !seenSlot[sid] {
+				seenSlot[sid] = true
+				slotIDs = append(slotIDs, sid)
+			}
+		}
+	}
+	srcMap, err := sourceNames(ctx, db, srcIDs)
+	if err != nil {
+		return nil, 0, err
+	}
+	slotMap, err := mediafiles.SlotNamesBatch(ctx, db, slotIDs)
+	if err != nil {
+		return nil, 0, err
+	}
+	for i := range out {
+		out[i].SourceName = srcMap[out[i].SourceID]
+		if sn, ok := slotMap[out[i].SlotID]; ok {
+			out[i].TitleID, out[i].TitleName, out[i].Version = sn.TitleID, sn.Title, sn.Version
+		}
 	}
 	return out, total, nil
 }
