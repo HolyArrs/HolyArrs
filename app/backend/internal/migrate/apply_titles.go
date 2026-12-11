@@ -78,7 +78,8 @@ func (r *run) title(it Item) (string, string) {
 				if r.linkEmpty(id, vid, lfID, t) {
 					placedNote := placedWords(r.placeByOldEpisodes(id, lfID, t, true))
 					_ = r.recordQualities(id, t)
-					d := "uses the folder " + dir + " where it is" + placedNote
+					d := "uses the folder " + dir + " where it is"
+					d += placedNote
 					if t.FourK != nil {
 						if _, fourK := r.copyVersions(id, t); fourK == 0 {
 							d += "; add its 4K copy on the title page"
@@ -442,7 +443,7 @@ func (r *run) addNoFiles(lfID int64, t *TitlePlan, seasonsDiffer bool) (int64, e
 			ReleaseGate: t.ReleaseGate, GateDelayDays: t.GateDelayDays, Adopt: &library.Adoption{FolderName: t.Folder}}, r.by)
 		return id, err
 	case "show":
-		id, _, err := shows.New(r.m.Library).AddShow(r.ctx, t.ID, shows.ShowAddOptions{LibraryFolderID: lfID, WhyAdded: "import",
+		id, _, err := shows.New(r.m.Library).AddShow(r.ctx, t.ID, shows.ShowAddOptions{LibraryFolderID: lfID, WhyAdded: "import", Source: r.importSource(t.ID, ""),
 			Adopt: &shows.ShowAdoption{FolderName: t.Folder, LibraryPath: filepath.FromSlash(t.Library)}, Seasons: library.SeasonsAll, SeasonsDiffer: seasonsDiffer,
 			EpisodeOrder: t.EpisodeOrder, NewSeasons: t.NewSeasons, SeasonFolders: t.SeasonFolders}, r.by)
 		return id, err

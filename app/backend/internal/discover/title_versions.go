@@ -94,8 +94,20 @@ func (m *lookupMemo) folder(ctx context.Context, db database.Querier, id int64) 
 	}
 	return memoRead(seen, id, func() (string, bool) {
 		var lf mediafiles.LibraryFolder
-		err := database.Get(ctx, db, "library_folders", id, &lf)
-		return lf.Path, err == nil
+		if err := database.Get(ctx, db, "library_folders", id, &lf); err != nil {
+			if m != nil {
+				m.looks[id] = nil
+			}
+			return "", false
+		}
+		if m != nil {
+			flag := ""
+			if lf.LookOnly {
+				flag = "1"
+			}
+			m.looks[id] = &flag
+		}
+		return lf.Path, true
 	})
 }
 

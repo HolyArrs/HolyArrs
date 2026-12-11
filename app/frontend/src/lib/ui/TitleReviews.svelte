@@ -171,7 +171,7 @@
 	.star, .their [aria-hidden] { color: #f5c518; }
 	.of { color: var(--text-muted); font-weight: 500; font-size: 0.55em; }
 	.who { display: flex; align-items: center; gap: 10px; min-width: 0; }
-	.av { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: hsl(var(--h) 45% 38%); color: #fff; font: 700 14px/1 var(--font-ui); }
+	.av { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: hsl(var(--h) 45% 30%); color: #fff; font: 700 14px/1 var(--font-ui); }
 	.id { display: flex; flex-direction: column; gap: 2px; min-width: 0; font: var(--t-subhead); }
 	.id b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.id .muted { font: var(--t-footnote); }

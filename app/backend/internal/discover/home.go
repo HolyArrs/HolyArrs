@@ -143,6 +143,16 @@ func (h *Handlers) home(w http.ResponseWriter, r *http.Request) {
 	now := time.Now()
 	me := h.UserID(r)
 	kinds := h.homeKinds()
+	tag := webserver.TagFor(
+		"home",
+		h.Store.MainTag(),
+		fmt.Sprintf("%t:%d:%t:%t:%t:%t:%s:%s", signed, me, v.Owner, v.Approver, v.Kid, !signed || who.Has(webserver.PermSettings), h.KidMax(r).Max, strings.Join(who.HiddenParts, ",")),
+		strings.Join(kinds, ","),
+		fmt.Sprintf("%d", now.UTC().Truncate(time.Minute).Unix()),
+	)
+	if webserver.Unchanged(w, r, tag) {
+		return
+	}
 	run := func(f func() error) {
 		wg.Add(1)
 		go func() {
@@ -197,7 +207,7 @@ func (h *Handlers) home(w http.ResponseWriter, r *http.Request) {
 	}
 	soon = kept
 	has := homeHas{Empty: titles == 0 && asked == 0, Attention: failed > 0, Arrived: len(arrived) > 0, NewSeason: len(seasons) > 0, Following: len(following) > 0, Soon: len(soon) > 0}
-	webserver.WriteTaggedJSON(w, r, map[string]any{
+	webserver.WriteKeyedJSON(w, r, tag, map[string]any{
 		"rows": homeRows(v, has), "owner": v.Owner, "kid": v.Kid,
 		"arrived": arrived, "new_seasons": seasons, "following": following, "soon": soon,
 		"ask_progress": progress, "library": library,
