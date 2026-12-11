@@ -51,3 +51,39 @@ func PresentFileAt(ctx context.Context, q database.Querier, rel string) (bool, e
 	err := q.QueryRowContext(ctx, "SELECT count(*) FROM files WHERE relative_path = ? AND state = 'present'", rel).Scan(&n)
 	return n > 0, err
 }
+
+// TitleFileRef is the relative path and stored byte size of a present File.
+type TitleFileRef struct {
+	RelativePath string
+	SizeBytes    int64
+}
+
+// PresentTitleFiles returns the present Files belonging to titleID inside
+// libraryFolderPath, used when checking whether a multi-file torrent still
+// feeds another Library file.
+func PresentTitleFiles(ctx context.Context, q database.Lister, titleID int64, libraryFolderPath string) ([]TitleFileRef, error) {
+	if titleID == 0 || libraryFolderPath == "" {
+		return nil, nil
+	}
+	rows, err := q.QueryContext(ctx, `SELECT f.relative_path, f.size
+		FROM files f
+		JOIN versions v ON v.id = f.version_id
+		JOIN library_folders lf ON lf.id = v.library_folder_id
+		WHERE v.title_id = ? AND lf.path = ? AND f.state = 'present' AND f.role = 'main'`, titleID, libraryFolderPath)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var out []TitleFileRef
+	for rows.Next() {
+		var r TitleFileRef
+		if err := rows.Scan(&r.RelativePath, &r.SizeBytes); err != nil {
+			return nil, err
+		}
+		out = append(out, r)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return out, nil
+}

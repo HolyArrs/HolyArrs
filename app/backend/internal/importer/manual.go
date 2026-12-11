@@ -727,13 +727,16 @@ func (im *Importer) recordByHand(ctx context.Context, r *ByHandResult, src, targ
 		replaced := &domain.Event{Actor: by, Kind: "file_replaced", TitleID: &titleID, SlotID: &slotID, Summary: "Replaced " + path + " by hand",
 			Data:     map[string]any{"old_file_id": rec.old.ID, "new_file_id": r.FileID, "moved_to": rec.held, "by_hand": true, "from": rec.old.RelativePath},
 			GroupKey: "slot:" + strconv.FormatInt(slotID, 10)}
+		oldInfo := statHeldOrRel(lf.Path, rec.held, rec.old.RelativePath)
+		oldSize := rec.old.Size
+		if oldInfo != nil {
+			oldSize = oldInfo.Size()
+		}
 		dropReplaced(ctx, im.Store, rec.old.ID, replaced.Data, by)
 		if im.Store.AddEvent(ctx, replaced) == nil {
 			im.publish("event", replaced)
 		}
-		if im.OnReplaced != nil {
-			im.OnReplaced(ctx, lf.Path, rec.old.RelativePath)
-		}
+		im.notifyReplaced(ctx, []ReplacedFile{{Root: lf.Path, Rel: rec.old.RelativePath, TitleID: titleID, Size: oldSize, Info: oldInfo}})
 		if rec.held != "" {
 			im.noteAside(ctx, titleID, rec.old.ID, rec.old.RelativePath, heldRel, replaced.Data["deleted"] == true, by)
 		}
