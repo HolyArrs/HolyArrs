@@ -13,6 +13,7 @@
 	"plugins.fromPluginFailed": "Kunde inte lägga till tillägget",
 	"plugins.pageEnded": "Sidan har stängts. Öppna den igen från Tillägg.",
 	"plugins.title": "Tillägg",
+	"plugins.tabPlugins": "Plugin",
 	"plugins.stateNotInstalled": "Inte installerat",
 	"plugins.stateRunning": "Körs",
 	"plugins.stateStopped": "Stoppat",

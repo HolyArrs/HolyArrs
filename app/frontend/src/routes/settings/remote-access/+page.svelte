@@ -49,7 +49,7 @@
 {:else}
 	<section class="card" data-testid="remote-needs-plugin">
 		<p class="small">{t('plugins.remoteNeedsPlugin')}</p>
-		<Button href={to('/plugins')} icon="plug">{t('plugins.remoteOpenPlugins')}</Button>
+		<Button href={to('/add-ons')} icon="plug">{t('plugins.remoteOpenPlugins')}</Button>
 	</section>
 {/if}
 

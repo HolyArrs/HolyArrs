@@ -14,6 +14,7 @@
 	"plugins.fromPluginFailed": "დანამატის დამატება ვერ მოხერხდა",
 	"plugins.pageEnded": "ეს გვერდი დაიხურა. გახსენით ისევ დანამატებიდან.",
 	"plugins.title": "დანამატები",
+	"plugins.tabPlugins": "პლაგინები",
 	"plugins.stateNotInstalled": "არ არის დაყენებული",
 	"plugins.stateRunning": "მუშაობს",
 	"plugins.stateStopped": "გაჩერებულია",

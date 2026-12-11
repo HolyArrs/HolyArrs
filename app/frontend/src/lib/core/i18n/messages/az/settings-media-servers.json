@@ -90,5 +90,5 @@
 	"settings.mediaServers.pluginLabel": "Plagin",
 	"settings.mediaServers.pluginPick": "Plagin seçin",
 	"settings.mediaServers.pluginHint": "Plagin öz serveri ilə özü danışır, ona görə də burada ünvan və ya açar yazmaq lazım deyil.",
-	"settings.mediaServers.pluginNone": "Quraşdırdığınız plaginlərdən heç biri hələ media server kimi işləyə bilmir. Plaginlər səhifəsində birini əlavə edin və ona media server kimi işləməyə icazə verin."
+	"settings.mediaServers.pluginNone": "Quraşdırdığınız plaginlərdən heç biri hələ media server kimi işləyə bilmir. Əlavələr səhifəsində birini əlavə edin və ona media server kimi işləməyə icazə verin."
 }

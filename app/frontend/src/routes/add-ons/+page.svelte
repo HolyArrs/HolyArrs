@@ -23,6 +23,7 @@
 	import { listLanguages, packList } from '#lib/core/i18n/language-packs.svelte.ts';
 	import { abilities, newAbilities, noLockNotice, categories, categoryLabel, categoryOf, developers, findPlugins, hasUpdate, inTab, notices, pluginAbout, pluginState, pluginBadge as badge, showsNoLockCard, showsNoNetLockCard, showsNoLockTag, shownName, shownVersion, sortPlugins, stateLabel, canStart, foldersMissing, isNew, freshUpdate, trendingIds, shortCount, shortDate as shortDay, numDate as numDay, pluginIcon, devPicture, isProject, brokenPics as broken, settingsPage, readPluginsLook, savePluginsLook, type PluginsLook, type Plugin, type PluginOverview, type PluginSort, type PluginTab } from '#lib/plugins/index.ts';
 	import Avatar from '#lib/ui/Avatar.svelte';
+	import AddOnsTabs from './AddOnsTabs.svelte';
 	import { DlFind } from '#lib/downloads/index.ts';
 	import { barTools, barLead, pluginScope } from '#lib/core/search-field.svelte.ts';
 	import Menu, { type MenuItem } from '#lib/ui/Menu.svelte';
@@ -33,7 +34,7 @@
 	// Running plugins' own pages: each opens from its card, never from the sidebar (#1453).
 	let pages = $state<PluginPageEntry[]>([]);
 	const firstPage = (p: Plugin) => pages.find((x) => x.plugin === p.id);
-	const pageHref = (pg: PluginPageEntry) => to(`/plugins/${encodeURIComponent(pg.plugin)}/${encodeURIComponent(pg.id)}`);
+	const pageHref = (pg: PluginPageEntry) => to(`/add-ons/${encodeURIComponent(pg.plugin)}/${encodeURIComponent(pg.id)}`);
 	let loaded = $state(false);
 	let error = $state('');
 	let missing = $state(false);
@@ -135,7 +136,7 @@
 		try {
 			[ov, pages] = await Promise.all([api.get<PluginOverview>('/plugins'), pluginPages()]);
 			error = '';
-			// A link to /plugins#<id> opens that plugin's dialog once.
+			// A link to /add-ons#<id> opens that plugin's dialog once.
 			if (!linked) {
 				linked = true;
 				const id = decodeURIComponent(location.hash.slice(1));
@@ -149,14 +150,14 @@
 			loaded = true;
 		}
 	}
-	// A /plugins#<id> link followed while on the page opens that plugin too.
+	// A /add-ons#<id> link followed while on the page opens that plugin too.
 	function onHash() {
 		const id = decodeURIComponent(location.hash.slice(1));
 		const p = id && ov?.plugins.find((x) => x.id === id);
 		if (p) {
 			if (!(modalOpen && openId === p.id)) show(p);
 		}
-		// Back from a followed /plugins#<id> link drops the hash, and a link to an unknown plugin opens nothing: close the dialog too.
+		// Back from a followed /add-ons#<id> link drops the hash, and a link to an unknown plugin opens nothing: close the dialog too.
 		else if (modalOpen) void close();
 	}
 	onMount(() => {
@@ -470,6 +471,7 @@
 	{#if sel.install_error && !sel.install_step && sel.installed}<p class="xs ierr dlg" data-testid="plugin-install-error"><Icon name="alert" size={13} /><span>{sel.install_error}</span></p>{/if}
 {/snippet}
 
+{#if owner}<AddOnsTabs />{/if}
 {#if !owner}
 	<EmptyState icon="shield" title={t('plugins.title')} text={t('plugins.ownerOnly')} />
 {:else if !loaded}

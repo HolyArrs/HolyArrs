@@ -19,7 +19,7 @@
 	// On Downloads the field searches that list (a chip says so); removing the chip searches all of HolyArrs again.
 	const dlScoped = $derived(dlScope.on && !dlScope.off && appPath(page.url.pathname).startsWith('/downloads'));
 	// On Plugins it filters the plugin grid as you type.
-	const plScoped = $derived(pluginScope.on && appPath(page.url.pathname).startsWith('/plugins'));
+	const plScoped = $derived(pluginScope.on && appPath(page.url.pathname).startsWith('/add-ons'));
 	const scoped = $derived(dlScoped || plScoped);
 	const scope = $derived(plScoped ? pluginScope : dlScope);
 	// In Settings the field searches settings instead, with results on the Settings home.

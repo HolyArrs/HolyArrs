@@ -13,6 +13,7 @@
 	"plugins.fromPluginFailed": "تعذّرت إضافة الإضافة",
 	"plugins.pageEnded": "أُغلقت هذه الصفحة. افتحها مرة أخرى من الإضافات.",
 	"plugins.title": "الإضافات",
+	"plugins.tabPlugins": "المكوّنات الإضافية",
 	"plugins.stateNotInstalled": "غير مثبّتة",
 	"plugins.stateRunning": "تعمل",
 	"plugins.stateStopped": "متوقفة",

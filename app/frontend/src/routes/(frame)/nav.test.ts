@@ -22,7 +22,7 @@ describe('buildNav', () => {
 			['Library', ['Movies', 'TV shows', 'Music', 'Stats']],
 			['Your stuff', ['Calendar', 'Requests']],
 			['Activity', ['Downloads', 'History', 'Followed groups']],
-			['System', ['Status', 'Plugins', 'Settings']]
+			['System', ['Status', 'Add-ons', 'Settings']]
 		]);
 	});
 	it('lists Library stats only for people who manage the Library', () => {
@@ -127,9 +127,11 @@ describe('shell helpers', () => {
 
 describe('plugin pages (#1453)', () => {
 	const items = (i: NavInput) => buildNav(i).flatMap((s) => s.items);
-	it('are never listed in the sidebar; Plugins stays current on them', () => {
+	it('are never listed in the sidebar; Add-ons stays current on them and on its Themes tab', () => {
 		const list = items(owner);
-		expect(list.filter((x) => x.href.startsWith('/plugins'))).toHaveLength(1);
-		expect(currentHref(list, '/plugins/player/watch', new URLSearchParams())).toBe('/plugins');
+		expect(list.filter((x) => x.href.startsWith('/add-ons'))).toHaveLength(1);
+		expect(list.some((x) => x.href.startsWith('/plugins'))).toBe(false);
+		expect(currentHref(list, '/add-ons/player/watch', new URLSearchParams())).toBe('/add-ons');
+		expect(currentHref(list, '/add-ons/themes', new URLSearchParams())).toBe('/add-ons');
 	});
 });

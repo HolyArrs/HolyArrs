@@ -90,5 +90,5 @@
 	"settings.mediaServers.pluginLabel": "Plugin",
 	"settings.mediaServers.pluginPick": "Alegeți un plugin",
 	"settings.mediaServers.pluginHint": "Pluginul vorbește singur cu serverul său, așa că aici nu e nevoie de adresă sau cheie.",
-	"settings.mediaServers.pluginNone": "Niciunul dintre pluginurile instalate nu poate funcționa încă drept server media. Adăugați unul din pagina Pluginuri și lăsați-l să funcționeze drept server media."
+	"settings.mediaServers.pluginNone": "Niciunul dintre pluginurile instalate nu poate funcționa încă drept server media. Adăugați unul din pagina Suplimente și lăsați-l să funcționeze drept server media."
 }
