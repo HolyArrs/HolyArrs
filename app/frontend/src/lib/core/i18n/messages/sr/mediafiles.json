@@ -381,6 +381,7 @@
 	"mediafiles.copy.libraryFolder": "Фасцикла библиотеке",
 	"mediafiles.sortFilter.anyFolder": "Било која фасцикла",
 	"mediafiles.sortFilter.folderId": "Фасцикла библиотеке {id}",
+	"mediafiles.sortFilter.lengthOff": "Не одговара филму",
 	"mediafiles.copy.editionWish": "Жељено издање",
 	"mediafiles.copy.optional": "(опционо)",
 	"mediafiles.copy.editionExample": "Биоскопско",

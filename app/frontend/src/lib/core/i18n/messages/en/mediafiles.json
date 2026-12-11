@@ -382,6 +382,7 @@
 	"mediafiles.copy.libraryFolder": "Library folder",
 	"mediafiles.sortFilter.anyFolder": "Any folder",
 	"mediafiles.sortFilter.folderId": "Library folder {id}",
+	"mediafiles.sortFilter.lengthOff": "Doesn't match the movie",
 	"mediafiles.copy.editionWish": "Edition wanted",
 	"mediafiles.copy.optional": "(optional)",
 	"mediafiles.copy.editionExample": "Theatrical",

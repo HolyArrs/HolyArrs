@@ -381,6 +381,7 @@
 	"mediafiles.copy.libraryFolder": "Médiatár-mappa",
 	"mediafiles.sortFilter.anyFolder": "Bármelyik mappa",
 	"mediafiles.sortFilter.folderId": "Médiatár-mappa {id}",
+	"mediafiles.sortFilter.lengthOff": "Nem egyezik a filmmel",
 	"mediafiles.copy.editionWish": "Kívánt kiadás",
 	"mediafiles.copy.optional": "(nem kötelező)",
 	"mediafiles.copy.editionExample": "Mozis változat",

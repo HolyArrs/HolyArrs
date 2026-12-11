@@ -382,6 +382,7 @@
 	"mediafiles.copy.libraryFolder": "Ifolda ye-Ilabhulali",
 	"mediafiles.sortFilter.anyFolder": "Noma iyiphi ifolda",
 	"mediafiles.sortFilter.folderId": "Ifolda ye-Ilabhulali {id}",
+	"mediafiles.sortFilter.lengthOff": "Ayihambisani nefilimu",
 	"mediafiles.copy.editionWish": "Uhlelo olufunwayo",
 	"mediafiles.copy.optional": "(akuphoqelekile)",
 	"mediafiles.copy.editionExample": "Theatrical",

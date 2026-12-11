@@ -277,6 +277,7 @@
 		}
 	}
 
+	const lengthOff = $derived(owned && !owned.show ? (owned.slots ?? []).find((x) => x.length_off)?.length_off : undefined); // a movie file far from its runtime (#1968), in the server's words
 	const activeDownloads = $derived((owned?.slots ?? []).filter((x) => x.download?.active));
 
 	// One status card, the files as cards, recent activity, then settings with delete last.
@@ -410,6 +411,7 @@
 				<div class="lib-st-text">
 					<p class="lib-st-title"><span class="own-dot {libHead.kind}" aria-hidden="true"></span>{libHead.title}</p>
 					{#if libHead.sub}<p class="lib-st-sub">{libHead.sub}</p>{/if}
+					{#if lengthOff}<p class="lib-st-warn" data-testid="length-off"><Icon name="alert" size={14} />{serverWords(lengthOff)}</p>{/if}
 						<p class="lib-facts">{#each libFacts as f (f.k)}<span class="lib-fact" title={f.title ?? f.v} style:color={f.k === 'keep' && owned && keepLook(owned) !== 'off' ? 'var(--ok-text, var(--ok))' : undefined}>{#if f.k === 'keep' && owned}<KeepBell look={keepLook(owned)} size={13} bare />{:else}<Icon name={f.icon} size={13} />{/if}{f.v}</span>{/each}</p>
 					{#if libHead.pct != null}<div class="lib-bar" role="progressbar" aria-label={t('discover.titleLibrary.downloadProgress')} aria-valuenow={libHead.pct} aria-valuemin="0" aria-valuemax="100"><span style:transform="translateX({libHead.pct - 100}%)"></span></div>{/if}
 				</div>
@@ -665,6 +667,7 @@
 	.lib-st-title { display: flex; align-items: center; gap: 10px; margin: 0; font: 700 22px/1.2 var(--font-ui); letter-spacing: -.01em; }
 	.lib-facts { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0 20px; }
 	.lib-fact { display: inline-flex; align-items: center; gap: 6px; max-width: 260px; height: 26px; padding: 0 10px; border-radius: 8px; background: var(--surface-2); color: var(--text-muted); font: 600 12.5px/1 var(--font-ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+	.lib-st-warn { display: flex; align-items: flex-start; gap: 6px; margin: 6px 0 0 20px; color: var(--fail-text); font: 500 14px/1.4 var(--font-ui); } .lib-st-warn :global(svg) { flex: none; margin-top: 3px; }
 	.lib-st-sub { margin: 6px 0 0 20px; color: var(--text-muted); font: 500 14px/1.4 var(--font-ui); }
 	.lib-bar { height: 6px; margin: 12px 0 0 20px; border-radius: 99px; background: color-mix(in srgb, var(--text) 10%, transparent); overflow: hidden; }
 	.lib-bar span { display: block; width: 100%; height: 100%; border-radius: 99px; background: var(--info); transition: transform var(--dur-slow) var(--ease-out); }

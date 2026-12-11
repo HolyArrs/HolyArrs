@@ -382,6 +382,7 @@
 	"mediafiles.copy.libraryFolder": "د کتابتون فولډر",
 	"mediafiles.sortFilter.anyFolder": "هر فولډر",
 	"mediafiles.sortFilter.folderId": "د کتابتون فولډر {id}",
+	"mediafiles.sortFilter.lengthOff": "له فلم سره سمون نه خوري",
 	"mediafiles.copy.editionWish": "غوښتل شوې ګڼه",
 	"mediafiles.copy.optional": "(اختیاري)",
 	"mediafiles.copy.editionExample": "سینمايي",

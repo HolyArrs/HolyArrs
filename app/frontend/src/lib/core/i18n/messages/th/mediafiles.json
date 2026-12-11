@@ -381,6 +381,7 @@
 	"mediafiles.copy.libraryFolder": "โฟลเดอร์ไลบรารี",
 	"mediafiles.sortFilter.anyFolder": "ทุกโฟลเดอร์",
 	"mediafiles.sortFilter.folderId": "โฟลเดอร์ไลบรารี {id}",
+	"mediafiles.sortFilter.lengthOff": "ไม่ตรงกับภาพยนตร์",
 	"mediafiles.copy.editionWish": "เอดิชันที่ต้องการ",
 	"mediafiles.copy.optional": "(ไม่บังคับ)",
 	"mediafiles.copy.editionExample": "ฉบับฉายโรง",

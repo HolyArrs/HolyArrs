@@ -382,6 +382,7 @@
 	"mediafiles.copy.libraryFolder": "ਲਾਇਬ੍ਰੇਰੀ ਫ਼ੋਲਡਰ",
 	"mediafiles.sortFilter.anyFolder": "ਕੋਈ ਵੀ ਫ਼ੋਲਡਰ",
 	"mediafiles.sortFilter.folderId": "ਲਾਇਬ੍ਰੇਰੀ ਫ਼ੋਲਡਰ {id}",
+	"mediafiles.sortFilter.lengthOff": "ਫ਼ਿਲਮ ਨਾਲ ਮੇਲ ਨਹੀਂ ਖਾਂਦਾ",
 	"mediafiles.copy.editionWish": "ਚਾਹੀਦਾ ਐਡੀਸ਼ਨ",
 	"mediafiles.copy.optional": "(ਚੋਣਵਾਂ)",
 	"mediafiles.copy.editionExample": "ਥੀਏਟਰੀਕਲ",

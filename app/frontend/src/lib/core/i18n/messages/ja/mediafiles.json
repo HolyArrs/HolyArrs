@@ -382,6 +382,7 @@
 	"mediafiles.copy.libraryFolder": "ライブラリフォルダー",
 	"mediafiles.sortFilter.anyFolder": "すべてのフォルダー",
 	"mediafiles.sortFilter.folderId": "ライブラリフォルダー {id}",
+	"mediafiles.sortFilter.lengthOff": "映画と一致しない",
 	"mediafiles.copy.editionWish": "希望する版",
 	"mediafiles.copy.optional": "(任意)",
 	"mediafiles.copy.editionExample": "劇場公開版",

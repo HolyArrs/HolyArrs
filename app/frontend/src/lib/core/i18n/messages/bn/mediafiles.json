@@ -381,6 +381,7 @@
 	"mediafiles.copy.libraryFolder": "লাইব্রেরি ফোল্ডার",
 	"mediafiles.sortFilter.anyFolder": "যেকোনো ফোল্ডার",
 	"mediafiles.sortFilter.folderId": "লাইব্রেরি ফোল্ডার {id}",
+	"mediafiles.sortFilter.lengthOff": "সিনেমার সঙ্গে মেলে না",
 	"mediafiles.copy.editionWish": "চাওয়া এডিশন",
 	"mediafiles.copy.optional": "(ঐচ্ছিক)",
 	"mediafiles.copy.editionExample": "থিয়েট্রিক্যাল",

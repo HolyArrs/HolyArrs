@@ -382,6 +382,7 @@
 	"mediafiles.copy.libraryFolder": "Cartella della Libreria",
 	"mediafiles.sortFilter.anyFolder": "Qualsiasi cartella",
 	"mediafiles.sortFilter.folderId": "Cartella della Libreria {id}",
+	"mediafiles.sortFilter.lengthOff": "Non corrisponde al film",
 	"mediafiles.copy.editionWish": "Edizione desiderata",
 	"mediafiles.copy.optional": "(facoltativo)",
 	"mediafiles.copy.editionExample": "Theatrical",

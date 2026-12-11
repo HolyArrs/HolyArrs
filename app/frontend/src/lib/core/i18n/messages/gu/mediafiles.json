@@ -382,6 +382,7 @@
 	"mediafiles.copy.libraryFolder": "લાઇબ્રેરી ફોલ્ડર",
 	"mediafiles.sortFilter.anyFolder": "કોઈપણ ફોલ્ડર",
 	"mediafiles.sortFilter.folderId": "લાઇબ્રેરી ફોલ્ડર {id}",
+	"mediafiles.sortFilter.lengthOff": "ફિલ્મ સાથે મેળ ખાતું નથી",
 	"mediafiles.copy.editionWish": "જોઈતી આવૃત્તિ",
 	"mediafiles.copy.optional": "(વૈકલ્પિક)",
 	"mediafiles.copy.editionExample": "Theatrical",

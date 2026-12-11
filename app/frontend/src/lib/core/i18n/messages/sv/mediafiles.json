@@ -381,6 +381,7 @@
 	"mediafiles.copy.libraryFolder": "Biblioteksmapp",
 	"mediafiles.sortFilter.anyFolder": "Alla mappar",
 	"mediafiles.sortFilter.folderId": "Biblioteksmapp {id}",
+	"mediafiles.sortFilter.lengthOff": "Stämmer inte med filmen",
 	"mediafiles.copy.editionWish": "Önskad utgåva",
 	"mediafiles.copy.optional": "(valfritt)",
 	"mediafiles.copy.editionExample": "Biograf",

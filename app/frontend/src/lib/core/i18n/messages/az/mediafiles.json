@@ -382,6 +382,7 @@
 	"mediafiles.copy.libraryFolder": "Kitabxana qovluğu",
 	"mediafiles.sortFilter.anyFolder": "İstənilən qovluq",
 	"mediafiles.sortFilter.folderId": "Kitabxana qovluğu {id}",
+	"mediafiles.sortFilter.lengthOff": "Filmə uyğun gəlmir",
 	"mediafiles.copy.editionWish": "İstənilən nəşr",
 	"mediafiles.copy.optional": "(istəyə bağlı)",
 	"mediafiles.copy.editionExample": "Kinoteatr versiyası",

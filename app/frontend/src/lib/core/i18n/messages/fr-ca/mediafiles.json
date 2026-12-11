@@ -382,6 +382,7 @@
 	"mediafiles.copy.libraryFolder": "Dossier de la Bibliothèque",
 	"mediafiles.sortFilter.anyFolder": "N'importe quel dossier",
 	"mediafiles.sortFilter.folderId": "Dossier de la Bibliothèque {id}",
+	"mediafiles.sortFilter.lengthOff": "Ne correspond pas au film",
 	"mediafiles.copy.editionWish": "Édition voulue",
 	"mediafiles.copy.optional": "(facultatif)",
 	"mediafiles.copy.editionExample": "Version cinéma",

@@ -382,6 +382,7 @@
 	"mediafiles.copy.libraryFolder": "ಲೈಬ್ರರಿ ಫೋಲ್ಡರ್",
 	"mediafiles.sortFilter.anyFolder": "ಯಾವುದೇ ಫೋಲ್ಡರ್",
 	"mediafiles.sortFilter.folderId": "ಲೈಬ್ರರಿ ಫೋಲ್ಡರ್ {id}",
+	"mediafiles.sortFilter.lengthOff": "ಚಲನಚಿತ್ರಕ್ಕೆ ಹೊಂದುವುದಿಲ್ಲ",
 	"mediafiles.copy.editionWish": "ಬೇಕಾದ ಎಡಿಷನ್",
 	"mediafiles.copy.optional": "(ಐಚ್ಛಿಕ)",
 	"mediafiles.copy.editionExample": "ಥಿಯೇಟ್ರಿಕಲ್",

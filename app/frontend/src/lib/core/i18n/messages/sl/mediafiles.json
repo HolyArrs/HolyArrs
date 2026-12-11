@@ -382,6 +382,7 @@
 	"mediafiles.copy.libraryFolder": "Mapa knjižnice",
 	"mediafiles.sortFilter.anyFolder": "Katera koli mapa",
 	"mediafiles.sortFilter.folderId": "Mapa knjižnice {id}",
+	"mediafiles.sortFilter.lengthOff": "Se ne ujema s filmom",
 	"mediafiles.copy.editionWish": "Želena izdaja",
 	"mediafiles.copy.optional": "(neobvezno)",
 	"mediafiles.copy.editionExample": "Kinematografska izdaja",

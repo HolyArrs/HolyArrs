@@ -382,6 +382,7 @@
 	"mediafiles.copy.libraryFolder": "لائبریری فولڈر",
 	"mediafiles.sortFilter.anyFolder": "کوئی بھی فولڈر",
 	"mediafiles.sortFilter.folderId": "لائبریری فولڈر {id}",
+	"mediafiles.sortFilter.lengthOff": "فلم سے میل نہیں کھاتا",
 	"mediafiles.copy.editionWish": "مطلوبہ ایڈیشن",
 	"mediafiles.copy.optional": "(اختیاری)",
 	"mediafiles.copy.editionExample": "تھیٹریکل",

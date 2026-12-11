@@ -382,6 +382,7 @@
 	"mediafiles.copy.libraryFolder": "Сангийн хавтас",
 	"mediafiles.sortFilter.anyFolder": "Дурын хавтас",
 	"mediafiles.sortFilter.folderId": "Сангийн хавтас {id}",
+	"mediafiles.sortFilter.lengthOff": "Кинотой таарахгүй",
 	"mediafiles.copy.editionWish": "Хүссэн хувилбар",
 	"mediafiles.copy.optional": "(заавал биш)",
 	"mediafiles.copy.editionExample": "Театрын",

@@ -382,6 +382,7 @@
 	"mediafiles.copy.libraryFolder": "Folda ya Maktaba",
 	"mediafiles.sortFilter.anyFolder": "Folda yoyote",
 	"mediafiles.sortFilter.folderId": "Folda ya Maktaba {id}",
+	"mediafiles.sortFilter.lengthOff": "Hailingani na filamu",
 	"mediafiles.copy.editionWish": "Toleo maalum linalotakiwa",
 	"mediafiles.copy.optional": "(si lazima)",
 	"mediafiles.copy.editionExample": "Theatrical",

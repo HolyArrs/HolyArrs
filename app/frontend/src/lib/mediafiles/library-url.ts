@@ -21,6 +21,7 @@ export function readFilter(p: Pick<URLSearchParams, 'get'>): FilterState {
 		subs: (k === 'movie' || k === 'show') && p.get('subs') === 'missing',
 		watched: k !== 'artist' && p.get('watched') === 'anyone',
 		copies: k !== 'artist' && p.get('copies') === '1',
+		length: (k === null || k === 'all' || k === 'movie') && p.get('length') === 'off',
 		status: filters.some(([f]) => f === status) ? status : 'all',
 		kept: kept === 'on' || kept === 'off' || kept === 'later' ? kept : 'any',
 		asker: asker === 'me' || (asker && /^[1-9]\d*$/.test(asker)) ? asker : 'anyone',
@@ -72,6 +73,7 @@ export function libraryAddress(from: { href: string }, s: { kind: Kind; filter: 
 	set('subs', filter.subs ? 'missing' : null);
 	set('watched', filter.watched ? 'anyone' : null);
 	set('copies', filter.copies ? '1' : null);
+	set('length', filter.length ? 'off' : null);
 	set('q', q || null);
 	const d = defaultSort(kind === 'all' ? 'all' : kind);
 	set('sort', sort.key === d.key ? null : sort.key);

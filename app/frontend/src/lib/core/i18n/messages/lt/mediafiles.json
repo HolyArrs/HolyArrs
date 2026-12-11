@@ -381,6 +381,7 @@
 	"mediafiles.copy.libraryFolder": "Bibliotekos aplankas",
 	"mediafiles.sortFilter.anyFolder": "Bet kuris aplankas",
 	"mediafiles.sortFilter.folderId": "Bibliotekos aplankas {id}",
+	"mediafiles.sortFilter.lengthOff": "Neatitinka filmo",
 	"mediafiles.copy.editionWish": "Pageidaujamas leidimas",
 	"mediafiles.copy.optional": "(neprivaloma)",
 	"mediafiles.copy.editionExample": "Theatrical",
