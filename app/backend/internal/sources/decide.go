@@ -184,6 +184,7 @@ func (s *Searcher) judgeAll(ctx context.Context, c slotCtx, all []found, out, ha
 	ms := make([]mediafiles.Match, len(all))
 	byIDs := make([]bool, len(all))
 	var asks []policyAsk
+	films := map[string]filmLookup{}
 	for i, f := range all {
 		p := parseItem(f.item, releasename.Hints{Size: f.item.Size, MultiLanguages: f.src.MultiLanguages, NoLanguage: f.src.NoLanguageLanguages})
 		rels[i] = mediafiles.ReleaseFacts{Name: f.item.Title, Parse: p, Size: f.item.Size, Protocol: f.item.Protocol, Seeders: f.item.Seeders, ClaimedSeeders: f.item.ClaimedSeeders,
@@ -191,6 +192,9 @@ func (s *Searcher) judgeAll(ctx context.Context, c slotCtx, all []found, out, ha
 		m := mediafiles.MatchRelease(p, []mediafiles.TitleRef{ref})
 		if m.Conf == releasename.Guess && m.Title != nil && p.Year.Value == 0 && c.searched && !p.IsShow() && (c.ti.Kind == "" || c.ti.Kind == "movie") {
 			m = s.nameShared(ctx, c.ti.ID, p, m)
+		}
+		if m.Title != nil && outSince != nil && !f.byID {
+			m = s.sameNameFilm(ctx, films, c.ti, f.item, p, m)
 		}
 		// A local name the matcher cannot read ("La Mummia Il Ritorno") is
 		// still this movie when the Source's id for it is this movie's.
@@ -244,6 +248,13 @@ func sameMovieID(ti mediafiles.Title, it Item) bool {
 	tmdb, _ := strconv.Atoi(ti.SourceIDs["tmdb"])
 	imdb := strings.TrimLeft(strings.TrimPrefix(ti.SourceIDs["imdb"], "tt"), "0")
 	return it.TMDb > 0 && it.TMDb == tmdb || it.IMDb != "" && it.IMDb == imdb
+}
+
+// otherMovieID says a Source's TMDb or IMDb id for a release names a different movie.
+func otherMovieID(ti mediafiles.Title, it Item) bool {
+	tmdb, _ := strconv.Atoi(ti.SourceIDs["tmdb"])
+	imdb := strings.TrimLeft(strings.TrimPrefix(ti.SourceIDs["imdb"], "tt"), "0")
+	return !sameMovieID(ti, it) && (it.TMDb > 0 && tmdb > 0 || it.IMDb != "" && imdb != "")
 }
 
 // overGrabLimit reports whether the Source has already given its picks for the current window, and says why in plain words. Picks not yet sent to a downloader count too, so a burst cannot pass the limit.

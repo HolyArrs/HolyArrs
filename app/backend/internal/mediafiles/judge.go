@@ -259,6 +259,13 @@ func MatchTitle(p releasename.Result, lib []TitleRef) Match {
 		}
 		return Match{Conf: releasename.Unknown, Detail: fmt.Sprintf("%d Titles are called %q and the name gives no year", len(cands), p.Title.Value)}
 	}
+	// "Beast" and "The Beast" in one year: the one written like the release wins.
+	whole := releasename.WholeName(p.Title.Value)
+	for _, t := range cands {
+		if t.Year == p.Year.Value && releasename.WholeName(t.Name) == whole {
+			return Match{Title: t, Conf: releasename.Sure, Detail: fmt.Sprintf("%s (%d) by name and year", t.Name, t.Year)}
+		}
+	}
 	for _, t := range cands {
 		if t.Year == p.Year.Value {
 			return Match{Title: t, Conf: releasename.Sure, Detail: fmt.Sprintf("%s (%d) by clean name and year", t.Name, t.Year)}
