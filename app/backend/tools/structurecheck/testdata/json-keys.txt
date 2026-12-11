@@ -337,6 +337,7 @@ by_id
 by_name
 by_person
 by_title
+by_version
 bypass
 bypass_if_above_score
 bypass_if_highest_quality
@@ -770,6 +771,7 @@ first-release-date
 firstAired
 first_air
 first_air_date
+first_aired
 first_last
 first_release_date
 first_tried_at
@@ -1129,6 +1131,7 @@ length
 lengthSeconds
 length_min
 length_ms
+length_off
 letter_keep_articles
 level
 lib
@@ -1358,6 +1361,7 @@ must_have
 n
 name
 nameTranslations
+name_en
 names
 naming
 naming_id
