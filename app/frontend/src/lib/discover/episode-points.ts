@@ -17,3 +17,6 @@ export function pointsOf(e: { slots: PointsSlot[] }): { text: string; label: str
 
 // The episodes a season shows: only those below good enough while the filter is on.
 export const shownEpisodes = <E extends { slots: PointsSlot[] }>(eps: E[], below: boolean): E[] => (below ? eps.filter(belowGoodEnough) : eps);
+
+// The episode as one Version sees it, so a row and its sheet show that copy; 0 (one Version) changes nothing.
+export const onlyVersion = <E extends { slots: { version_id?: number }[] }>(e: E, versionId: number): E => (versionId ? { ...e, slots: e.slots.filter((s) => s.version_id === versionId) } : e);

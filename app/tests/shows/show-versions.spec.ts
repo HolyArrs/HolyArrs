@@ -126,6 +126,11 @@ test('the Versions card on a phone', async ({ browser }) => {
 	await signIn(phone, owner());
 	await openShow(phone);
 	await expect(phone.getByTestId('show-versions').getByTestId('version')).toHaveCount(2);
+	// The episode rows and sheet show one Version at a time, the main one first (#1973).
+	const sw = phone.getByTestId('version-switch');
+	await expect(sw.getByRole('radio', { name: 'Main' })).toBeChecked();
+	await sw.getByRole('radio', { name: '4K' }).click();
+	await expect(sw.getByRole('radio', { name: '4K' })).toBeChecked();
 	await noSidewaysScroll(phone);
 	await axe(phone, 'show Versions on a phone');
 	await ctx.close();
