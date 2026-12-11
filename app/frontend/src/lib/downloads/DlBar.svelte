@@ -243,7 +243,7 @@
 
 <style>
 	.trw { position: relative; display: flex; align-items: stretch; }
-	.trk { display: grid; place-items: center; width: 32px; min-height: 32px; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--text-muted); font-size: 11px; cursor: pointer; }
+	.trk { display: grid; place-items: center; width: 32px; min-height: 32px; padding: 0; border: 0; border-radius: var(--r-sm); background: none; color: var(--text-muted); font-size: 11px; cursor: pointer; }
 	.trk:hover, .trk.on { color: var(--text); background: var(--surface-3); }
 	.trk:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 	.dlbar { --ez: cubic-bezier(0.32, 0.72, 0, 1); flex: 1 1 0; min-width: 0; display: grid; gap: 4px; }
@@ -252,14 +252,14 @@
 	.grp, .seg { display: flex; flex: none; align-items: center; gap: 2px; padding: 0; margin: 0; border: 0; background: none; }
 	.aw, .tw2 { display: inline-flex; align-items: center; flex: none; }
 
-	.cap { display: flex; flex: none; align-items: center; height: 52px; box-sizing: border-box; padding: 3px; border: 1px solid var(--line); border-radius: 14px; background: color-mix(in srgb, var(--surface-1) 72%, transparent); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 6px 20px -10px rgb(0 0 0 / 0.35); }
+	.cap { display: flex; flex: none; align-items: center; height: 52px; box-sizing: border-box; padding: 3px; border: 1px solid var(--line); border-radius: calc(14px * var(--radius-scale, 1)); background: color-mix(in srgb, var(--surface-1) 72%, transparent); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 6px 20px -10px rgb(0 0 0 / 0.35); }
 	.cap > .grp, .cap > .seg { height: 44px; min-height: 0; align-items: stretch; }
 	.dlbar .seg > .it, .dlbar .grp > .aw { margin: 0; }
 
 	.it { position: relative; z-index: 1; display: inline-flex; align-items: center; flex: none; gap: 6px; padding: 0 10px; border: 0; border-radius: var(--r-btn); background: none; color: var(--text); font: var(--t-footnote); white-space: nowrap; text-decoration: none; cursor: pointer; transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), transform 180ms var(--ez); }
 	.it .ic { position: relative; display: grid; place-items: center; color: inherit; transition: transform 180ms var(--ez); }
 	.it .lb { display: inline-flex; align-items: center; gap: 4px; }
-	.dlbar .it.stk { display: grid; grid-template-rows: 18px 12px; align-content: center; justify-items: center; gap: 3px; width: 68px; min-width: 0; height: 44px; padding: 0; border-radius: 10px; }
+	.dlbar .it.stk { display: grid; grid-template-rows: 18px 12px; align-content: center; justify-items: center; gap: 3px; width: 68px; min-width: 0; height: 44px; padding: 0; border-radius: var(--r-btn); }
 	.dlbar .it.stk .ic { height: 18px; }
 	.dlbar .it.stk .lb { font: 500 11px/1 var(--font-ui); letter-spacing: 0; color: var(--text-muted); transition: color 160ms var(--ease-out); }
 	.it:hover:not(:disabled) .lb { color: var(--text); }
@@ -277,15 +277,15 @@
 	.dlbar .it.on .ic { color: var(--text); }
 
 	.seg { position: relative; }
-	.plate { position: absolute; z-index: 0; left: 0; top: 0; width: var(--iw, 0); height: var(--ih, 0); border-radius: 10px; background: var(--seg-thumb); box-shadow: 0 0 0 1px var(--line-strong), 0 1px 2px rgb(0 0 0 / 0.12), 0 2px 8px rgb(0 0 0 / 0.08); opacity: var(--io, 0); transform: translate(var(--ix, 0), var(--iy, 0)); transition: transform 320ms var(--ez), width 320ms var(--ez), opacity 160ms var(--ease-out); pointer-events: none; }
+	.plate { position: absolute; z-index: 0; left: 0; top: 0; width: var(--iw, 0); height: var(--ih, 0); border-radius: var(--r-btn); background: var(--seg-thumb); box-shadow: 0 0 0 1px var(--line-strong), 0 1px 2px rgb(0 0 0 / 0.12), 0 2px 8px rgb(0 0 0 / 0.08); opacity: var(--io, 0); transform: translate(var(--ix, 0), var(--iy, 0)); transition: transform 320ms var(--ez), width 320ms var(--ez), opacity 160ms var(--ease-out); pointer-events: none; }
 	.dlbar .seg .it.on:hover { background: none; }
 	.dlbar .aw { position: relative; }
 	/* The corner caret keeps a 24px target (WCAG 2.2 target size); its arrow stays small. */
-	.dlbar .aw :global(.caret) { position: absolute; top: -1px; right: -1px; z-index: 2; width: 24px; height: 24px; min-width: 0; margin: 0; padding: 0; border-radius: 7px; opacity: 0.55; }
+	.dlbar .aw :global(.caret) { position: absolute; top: -1px; right: -1px; z-index: 2; width: 24px; height: 24px; min-width: 0; margin: 0; padding: 0; border-radius: calc(7px * var(--radius-scale, 1)); opacity: 0.55; }
 	.dlbar .aw :global(.caret:hover) { opacity: 1; background: color-mix(in srgb, var(--text) 10%, transparent); }
 	.dlbar .aw :global(.caret svg) { width: 11px; height: 11px; }
 
-	.dlbar .it.side { justify-content: center; width: 44px; height: 44px; padding: 0; border-radius: 10px; }
+	.dlbar .it.side { justify-content: center; width: 44px; height: 44px; padding: 0; border-radius: var(--r-btn); }
 	.vr { flex: none; align-self: center; width: 1px; height: 26px; margin: 0 4px; background: var(--line); }
 
 	@media (min-width: 1100px) {
@@ -301,17 +301,17 @@
 		.row > :global(.dlfind), .sidecap, .dlbar .it.side, .vr.ph { display: none; }
 	}
 	.pbar { display: none; }
-	.pbn { display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: color-mix(in srgb, var(--surface-1) 72%, transparent); color: var(--text); font: 500 15px/1 var(--font-ui); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background 160ms var(--ease-out), transform 160ms var(--ez); }
+	.pbn { display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: var(--r-pill); background: color-mix(in srgb, var(--surface-1) 72%, transparent); color: var(--text); font: 500 15px/1 var(--font-ui); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background 160ms var(--ease-out), transform 160ms var(--ez); }
 	.pbn:active { transform: scale(0.97); }
 	.pbn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 	.pbn.ico { justify-content: center; width: 44px; padding: 0; }
 	.pbn.has { border-color: var(--line-strong); background: var(--surface-2); }
-	.fc { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 999px; background: var(--text); color: var(--bg); font: 600 12px/1 var(--font-ui); font-variant-numeric: tabular-nums; }
+	.fc { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: var(--r-pill); background: var(--text); color: var(--bg); font: 600 12px/1 var(--font-ui); font-variant-numeric: tabular-nums; }
 	.fc.dot { position: absolute; top: -4px; left: 14px; min-width: 16px; height: 16px; font-size: 10px; }
 	.fs { display: grid; gap: 18px; }
 	.fs section { display: grid; gap: 6px; }
 	.fs h3 { margin: 0; color: var(--text-muted); font: 600 13px/1.2 var(--font-ui); }
-	.fg { display: grid; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); overflow: hidden; }
+	.fg { display: grid; border: 1px solid var(--line); border-radius: var(--r-card); background: var(--surface-2); overflow: hidden; }
 	.fo { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 14px; border: 0; border-top: 1px solid var(--line); background: none; color: var(--text); font: var(--t-callout); text-align: left; cursor: pointer; }
 	.fo:first-child { border-top: 0; }
 	.fo:focus-visible { outline: none; box-shadow: inset var(--focus-ring); }
@@ -320,7 +320,7 @@
 	.fo .ck { display: grid; place-items: center; width: 18px; color: var(--accent-text, var(--text)); }
 	.fo.on { font-weight: 600; }
 	.fo.bad .fl2 { color: var(--fail-text); }
-	.fbtn { min-height: 44px; padding: 0 18px; border: 1px solid var(--line); border-radius: 12px; background: none; color: var(--text); font: 500 15px/1 var(--font-ui); cursor: pointer; }
+	.fbtn { min-height: 44px; padding: 0 18px; border: 1px solid var(--line); border-radius: var(--r-card); background: none; color: var(--text); font: 500 15px/1 var(--font-ui); cursor: pointer; }
 	.fbtn:disabled { opacity: 0.45; cursor: default; }
 	.fbtn.pri { flex: 1; border-color: transparent; background: var(--text); color: var(--bg); }
 	.fbtn:focus-visible { outline: none; box-shadow: var(--focus-ring); }

@@ -263,7 +263,7 @@
 	.tred { display: flex; flex-direction: column; gap: 8px; padding: 10px 0 2px; min-width: 0; }
 	.tred .tl { margin: 0; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; font: var(--t-footnote); }
 	.trow { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; min-width: 0; }
-	.tfld { flex: 1 1 200px; min-width: 0; box-sizing: border-box; min-height: 36px; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface-2); color: var(--text); font: var(--t-footnote); resize: vertical; }
+	.tfld { flex: 1 1 200px; min-width: 0; box-sizing: border-box; min-height: 36px; padding: 7px 10px; border-radius: calc(8px * var(--radius-scale, 1)); border: 1px solid var(--line-strong); background: var(--surface-2); color: var(--text); font: var(--t-footnote); resize: vertical; }
 	.tfld.tier { flex: 0 0 72px; }
 	.tfld:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 	tr.fixed td { color: var(--text-muted); }
@@ -274,16 +274,16 @@
 	.lg li { overflow-wrap: anywhere; }
 	.lg time { color: var(--text-muted); font-variant-numeric: tabular-nums; margin-right: 6px; }
 	.lg .bad { color: var(--fail-text); }
-	.tblw { margin-top: 10px; max-width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+	.tblw { margin-top: 10px; max-width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: calc(8px * var(--radius-scale, 1)); }
 	.fnm { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; min-width: 0; }
-	.fold { flex: none; display: inline-grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 4px; background: none; color: var(--text-muted); cursor: pointer; }
+	.fold { flex: none; display: inline-grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: calc(4px * var(--radius-scale, 1)); background: none; color: var(--text-muted); cursor: pointer; }
 	.fold.sp0 { cursor: default; }
 	.fold :global(svg) { transition: transform var(--dur-fast) var(--ease-out); }
 	.fold.shut :global(svg) { transform: rotate(-90deg); }
-	.pbar { display: inline-block; vertical-align: middle; width: 56px; height: 5px; border-radius: 3px; background: var(--surface-3); overflow: hidden; }
+	.pbar { display: inline-block; vertical-align: middle; width: 56px; height: 5px; border-radius: calc(3px * var(--radius-scale, 1)); background: var(--surface-3); overflow: hidden; }
 	.pbar i { display: block; height: 100%; background: var(--ok); }
 	.pv { display: inline-block; min-width: 34px; margin-left: 6px; text-align: right; }
-	.pick { max-width: 88px; padding: 2px 4px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface-1); color: var(--text); font: var(--t-footnote); }
+	.pick { max-width: 88px; padding: 2px 4px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface-1); color: var(--text); font: var(--t-footnote); }
 	.pick:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 	:global(.pb) .t2 { font: var(--t-callout); }
 	:global(.pb) .t2 th { padding: 3px 8px; }
@@ -320,7 +320,7 @@
 	:global(.pb) .t2 tbody tr:hover td { background: var(--surface-3); }
 	:global(.pb) .t2 tbody tr.sel td { background: color-mix(in srgb, var(--accent) 10%, var(--surface-2)); }
 	:global(.pb) .t2 tbody tr { animation: fadein var(--dur) var(--ease-out); }
-	:global(.pb) .t2 td.c-chk input[type='checkbox'] { appearance: none; display: inline-grid; place-content: center; width: 16px; height: 16px; margin: 0; border: 1.5px solid var(--line-strong); border-radius: 5px; background: var(--surface-1); cursor: pointer; transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out); }
+	:global(.pb) .t2 td.c-chk input[type='checkbox'] { appearance: none; display: inline-grid; place-content: center; width: 16px; height: 16px; margin: 0; border: 1.5px solid var(--line-strong); border-radius: calc(5px * var(--radius-scale, 1)); background: var(--surface-1); cursor: pointer; transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out); }
 	:global(.pb) .t2 td.c-chk input[type='checkbox']::after { content: ''; width: 8px; height: 4px; border: solid #fff; border-width: 0 0 2px 2px; transform: translateY(-1px) rotate(-45deg) scale(0); transition: transform var(--dur-fast) var(--ease-out); }
 	:global(.pb) .t2 td.c-chk input[type='checkbox']:checked { border-color: var(--accent); background: var(--accent); }
 	:global(.pb) .t2 td.c-chk input[type='checkbox']:checked::after { transform: translateY(-1px) rotate(-45deg) scale(1); }
@@ -380,10 +380,10 @@
 	.calm.slim { margin: 4px 8px 4px; padding: 4px 4px 4px 10px; gap: 8px; border-color: var(--line); background: color-mix(in srgb, var(--surface-3) 50%, var(--surface-2)); font: var(--t-caption); }
 	.calm.slim .xbn { min-height: 24px; }
 	.tblw::-webkit-scrollbar, .lg::-webkit-scrollbar { width: 12px; height: 12px; background: transparent; }
-	.tblw::-webkit-scrollbar-track, .lg::-webkit-scrollbar-track { margin: 4px; border: 3px solid transparent; border-radius: 12px; background: color-mix(in srgb, var(--text) 6%, transparent) padding-box; }
+	.tblw::-webkit-scrollbar-track, .lg::-webkit-scrollbar-track { margin: 4px; border: 3px solid transparent; border-radius: var(--r-card); background: color-mix(in srgb, var(--text) 6%, transparent) padding-box; }
 	.tblw::-webkit-scrollbar-corner { background: transparent; }
 	.tblw::-webkit-scrollbar-button, .lg::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
-	.tblw::-webkit-scrollbar-thumb, .lg::-webkit-scrollbar-thumb { border: 3px solid transparent; border-radius: 12px; background: color-mix(in srgb, var(--text) 26%, transparent) padding-box; }
+	.tblw::-webkit-scrollbar-thumb, .lg::-webkit-scrollbar-thumb { border: 3px solid transparent; border-radius: var(--r-card); background: color-mix(in srgb, var(--text) 26%, transparent) padding-box; }
 	.tblw::-webkit-scrollbar-thumb:hover, .lg::-webkit-scrollbar-thumb:hover { background: color-mix(in srgb, var(--text) 40%, transparent) padding-box; }
 	.facts { width: auto; justify-self: stretch; padding: 2px 0; border-color: var(--line); border-radius: var(--r-card); background: color-mix(in srgb, var(--surface-1) 72%, transparent); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 6px 20px -10px rgb(0 0 0 / 0.35); }
 	.fcols { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); align-items: start; overflow: hidden; }

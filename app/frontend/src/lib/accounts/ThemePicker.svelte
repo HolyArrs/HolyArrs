@@ -36,6 +36,8 @@
 </script>
 
 <div class="picker" data-testid="theme-picker">
+	<ThemeOptions />
+
 	<h3 class="grp">{t('accounts.theme.builtIn')}</h3>
 	<ThemeCards themes={builtIns} {selected} onpick={pick} label={t('accounts.theme.builtIn')} />
 
@@ -59,7 +61,6 @@
 		<ThemeCards themes={fromPlugins} {selected} onpick={pick} label={t('accounts.theme.fromPlugins')} />
 	{/if}
 
-	<ThemeOptions />
 </div>
 
 <ThemeEditor bind:open={editing} />

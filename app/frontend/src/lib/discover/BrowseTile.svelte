@@ -23,11 +23,11 @@
 </a>
 
 <style>
-	.ui-btile { display: block; min-width: 0; border-radius: 16px; color: #fff; }
+	.ui-btile { display: block; min-width: 0; border-radius: var(--r-panel); color: #fff; }
 	.ui-btile:focus-visible { outline: none; }
 	.ui-btile:focus-visible .art { box-shadow: var(--focus-ring); }
 	.art {
-		position: relative; display: block; aspect-ratio: 3 / 4; border-radius: 16px; overflow: hidden; isolation: isolate;
+		position: relative; display: block; aspect-ratio: 3 / 4; border-radius: var(--r-panel); overflow: hidden; isolation: isolate;
 		background: color-mix(in srgb, var(--hue) 70%, #000); box-shadow: var(--shadow-card);
 		transition: transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out);
 	}

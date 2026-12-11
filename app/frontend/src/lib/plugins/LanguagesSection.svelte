@@ -89,7 +89,7 @@
 	.langs { container-type: inline-size; }
 	/* Compact rows so all languages fit one desktop window: 4 across from about 1000px, 3, 2, then 1 on a phone. */
 	.ltiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr)); gap: 6px; }
-	.ltile { display: flex; align-items: center; gap: var(--s-2); min-width: 0; min-height: 40px; padding: 3px 4px 3px 12px; border-radius: 10px; background: var(--surface-1); box-shadow: 0 0 0 1px var(--line); }
+	.ltile { display: flex; align-items: center; gap: var(--s-2); min-width: 0; min-height: 40px; padding: 3px 4px 3px 12px; border-radius: var(--r-btn); background: var(--surface-1); box-shadow: 0 0 0 1px var(--line); }
 	.nm { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 	/* Names are never cut short: a long one wraps inside its cell. */
 	.own { font-size: 14px; line-height: 1.2; font-weight: 600; letter-spacing: normal; color: var(--text); overflow-wrap: anywhere; }
@@ -98,7 +98,7 @@
 	.st { display: inline-flex; align-items: center; gap: 4px; font: var(--t-footnote); white-space: nowrap; }
 	.st.ok { color: var(--ok, var(--text)); }
 	.st.bad { color: var(--fail); }
-	.get { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; min-width: 44px; padding: 0 var(--s-3); border: 0; border-radius: 999px; background: var(--surface-2); color: var(--text); font: var(--t-footnote); font-weight: 600; cursor: pointer; white-space: nowrap; }
+	.get { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; min-width: 44px; padding: 0 var(--s-3); border: 0; border-radius: var(--r-pill); background: var(--surface-2); color: var(--text); font: var(--t-footnote); font-weight: 600; cursor: pointer; white-space: nowrap; }
 	.get:hover:not([aria-disabled='true']) { filter: brightness(1.08); }
 	.get[aria-disabled='true'] { cursor: default; opacity: 0.6; }
 	.get:focus-visible { outline: 2px solid var(--focus, var(--accent)); outline-offset: 2px; }

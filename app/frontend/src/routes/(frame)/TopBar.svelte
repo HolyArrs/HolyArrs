@@ -108,7 +108,7 @@
 	/* Where you are, in quiet text after the arrows; hidden where the bar is narrow. */
 	/* A glass pill, so the trail stays readable over any hero frame, bright or black, in both themes. */
 	/* Same glass as the search field: translucent, blurred, soft shadow. */
-	.glass, .crumbs { border-radius: 999px; background: color-mix(in srgb, var(--surface-2) 70%, transparent); box-shadow: 0 8px 24px rgb(0 0 0 / 0.18), 0 0 0 0.5px color-mix(in srgb, var(--text) 14%, transparent); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
+	.glass, .crumbs { border-radius: var(--r-pill); background: color-mix(in srgb, var(--surface-2) 70%, transparent); box-shadow: 0 8px 24px rgb(0 0 0 / 0.18), 0 0 0 0.5px color-mix(in srgb, var(--text) 14%, transparent); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
 	.nav { display: flex; align-items: center; height: 44px; padding: 0 2px; }
 	.crumbs { display: flex; align-items: center; flex: 0 1 auto; min-width: 0; max-width: 100%; margin-inline-start: 8px; height: 44px; padding: 0 18px; font: 500 13px/1 var(--font-ui); color: var(--text-muted); white-space: nowrap; }
 	/* The place you came from gives way (with an ellipsis) before this page's name collapses. */

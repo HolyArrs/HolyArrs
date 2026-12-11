@@ -66,7 +66,7 @@
 		max-width: calc(100% - 12px);
 		height: 17px; padding: 0 6px;
 		display: inline-flex; align-items: center;
-		border-radius: 2px 2px 0 0;
+		border-radius: calc(2px * var(--radius-scale, 1)) calc(2px * var(--radius-scale, 1)) 0 0;
 		background: var(--accent-fill);
 		color: var(--accent-ink, #fff);
 		font: 700 11px/1 var(--font-ui);

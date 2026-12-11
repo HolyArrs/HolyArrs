@@ -40,15 +40,15 @@
 </div>
 
 <style>
-	.dlfind { --ez: cubic-bezier(0.32, 0.72, 0, 1); --ring: color-mix(in srgb, var(--accent) 55%, transparent); display: flex; flex: 1 1 260px; min-width: 220px; height: 52px; box-sizing: border-box; margin: 0; padding: 3px; border: 1px solid var(--line); border-radius: 14px; background: color-mix(in srgb, var(--surface-1) 72%, transparent); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 6px 20px -10px rgb(0 0 0 / 0.35); transition: border-color 220ms var(--ez), background 220ms var(--ez), box-shadow 260ms var(--ez) }
+	.dlfind { --ez: cubic-bezier(0.32, 0.72, 0, 1); --ring: color-mix(in srgb, var(--accent) 55%, transparent); display: flex; flex: 1 1 260px; min-width: 220px; height: 52px; box-sizing: border-box; margin: 0; padding: 3px; border: 1px solid var(--line); border-radius: calc(14px * var(--radius-scale, 1)); background: color-mix(in srgb, var(--surface-1) 72%, transparent); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 6px 20px -10px rgb(0 0 0 / 0.35); transition: border-color 220ms var(--ez), background 220ms var(--ez), box-shadow 260ms var(--ez) }
 	.dlfind > *, .well > * { margin: 0; }
-	.well { position: relative; display: flex; flex: 1; align-items: center; gap: 8px; min-width: 0; height: 44px; padding: 0 8px 0 12px; border-radius: 10px; transition: background 220ms var(--ez), box-shadow 220ms var(--ez); }
+	.well { position: relative; display: flex; flex: 1; align-items: center; gap: 8px; min-width: 0; height: 44px; padding: 0 8px 0 12px; border-radius: var(--r-btn); transition: background 220ms var(--ez), box-shadow 220ms var(--ez); }
 	.mag { display: grid; place-items: center; flex: none; color: var(--text-muted); transition: color 180ms var(--ez); }
 	input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; background: none; color: var(--text); font: var(--t-callout); outline: none; }
 	input::placeholder { color: var(--text-muted); }
 	.note { flex: none; color: var(--text-muted); font: var(--t-footnote); font-variant-numeric: tabular-nums; white-space: nowrap; }
-	.kb { flex: none; padding: 2px 7px; border: 1px solid var(--line); border-radius: 6px; color: var(--text-muted); font: 500 11px/1.4 var(--font-ui); white-space: nowrap; transition: opacity 160ms var(--ez); }
-	.clr { display: grid; place-items: center; flex: none; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 8px; background: color-mix(in srgb, var(--text) 8%, transparent); color: var(--text); cursor: pointer; animation: pop 160ms var(--ez); }
+	.kb { flex: none; padding: 2px 7px; border: 1px solid var(--line); border-radius: var(--r-sm); color: var(--text-muted); font: 500 11px/1.4 var(--font-ui); white-space: nowrap; transition: opacity 160ms var(--ez); }
+	.clr { display: grid; place-items: center; flex: none; width: 28px; height: 28px; padding: 0; border: 0; border-radius: calc(8px * var(--radius-scale, 1)); background: color-mix(in srgb, var(--text) 8%, transparent); color: var(--text); cursor: pointer; animation: pop 160ms var(--ez); }
 	.clr:hover { background: color-mix(in srgb, var(--text) 14%, transparent); }
 	.clr:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 	.dlfind:focus-within .mag { color: var(--text); }

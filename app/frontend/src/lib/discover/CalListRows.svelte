@@ -136,7 +136,7 @@
 	.who { margin-left: 8px; }
 	.tp { display: none; font-weight: 600; color: var(--text); }
 	.net { min-width: 0; text-align: right; }
-	.net > span { display: inline-block; max-width: 100%; padding: 2px 9px; border-radius: 999px; background: var(--surface-2); color: var(--text-muted); font: var(--t-caption); line-height: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; vertical-align: middle; }
+	.net > span { display: inline-block; max-width: 100%; padding: 2px 9px; border-radius: var(--r-pill); background: var(--surface-2); color: var(--text-muted); font: var(--t-caption); line-height: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; vertical-align: middle; }
 	.pic { display: block; overflow: hidden; }
 	.rw:hover .ttl { text-decoration: underline; text-underline-offset: 3px; }
 
@@ -145,7 +145,7 @@
 	.lay1 .dh { background: var(--surface-1); border-radius: var(--r-panel) var(--r-panel) 0 0; border-bottom: 1px solid var(--line); }
 	.lay1 .rw { grid-template-columns: 76px 80px minmax(0, 1fr) 128px 40px; gap: 14px; padding: 0 6px 0 14px; }
 	.lay1 .rw + .rw { border-top: 1px solid var(--line); }
-	.lay1 .pic { width: 80px; height: 45px; border-radius: 6px; }
+	.lay1 .pic { width: 80px; height: 45px; border-radius: var(--r-sm); }
 	.lay1 .rw:last-child { border-radius: 0 0 var(--r-panel) var(--r-panel); }
 	.lay1 .rw:hover { background: var(--surface-2); }
 
@@ -158,9 +158,9 @@
 	.lay2 .dh .tag { margin-top: 6px; }
 	.lay2 .dh .n { display: none; }
 	.lay2 .rws { grid-column: 2; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
-	.lay2 .rw { grid-template-columns: 96px minmax(0, 1fr) 64px 40px; gap: 12px; padding: 0 4px 0 0; border-radius: 12px; background: var(--surface-1); outline: 1px solid var(--line); box-shadow: var(--shadow-card); }
+	.lay2 .rw { grid-template-columns: 96px minmax(0, 1fr) 64px 40px; gap: 12px; padding: 0 4px 0 0; border-radius: var(--r-card); background: var(--surface-1); outline: 1px solid var(--line); box-shadow: var(--shadow-card); }
 	.lay2 .rw:hover { background: var(--surface-2); }
-	.lay2 .pic { grid-column: 1; grid-row: 1; width: 96px; height: 100%; border-radius: 12px 0 0 12px; }
+	.lay2 .pic { grid-column: 1; grid-row: 1; width: 96px; height: 100%; border-radius: var(--r-card) 0 0 var(--r-card); }
 	.lay2 .main { grid-column: 2; grid-row: 1; }
 	.lay2 .time { grid-column: 3; grid-row: 1; text-align: right; font-size: 13px; }
 	.lay2 .net { display: none; }
@@ -170,9 +170,9 @@
 	.lr.lay3 { --rh: 46px; gap: 6px; }
 	.lay3 .dh { border-bottom: 1px solid var(--line); padding: 0 8px; }
 	.lay3 .dh .dow { color: var(--text-muted); }
-	.lay3 .rw { grid-template-columns: 76px 36px minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1.4fr) 128px 40px; gap: 14px; padding: 0 0 0 8px; border-radius: 8px; }
+	.lay3 .rw { grid-template-columns: 76px 36px minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1.4fr) 128px 40px; gap: 14px; padding: 0 0 0 8px; border-radius: calc(8px * var(--radius-scale, 1)); }
 	.lay3 .rw:hover { background: var(--surface-1); }
-	.lay3 .pic { width: 36px; height: 20px; border-radius: 4px; }
+	.lay3 .pic { width: 36px; height: 20px; border-radius: calc(4px * var(--radius-scale, 1)); }
 	.lay3 .main { display: contents; }
 	.lay3 .ttl { grid-column: 3; }
 	.lay3 .time { grid-column: 1; }

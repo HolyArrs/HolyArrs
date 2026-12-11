@@ -1,14 +1,6 @@
 // A theme file is data only: colours, a few numbers and choices from fixed lists. checkTheme cleans one the way the server does (internal/accounts/theme_file.go, same schema.json): unknown keys dropped, colours parsed, numbers clamped, and text nudged until it can be read.
 
 import schema from './themes/schema.json';
-import holyarrs from './themes/holyarrs.json';
-import oledBlack from './themes/oled-black.json';
-import neon from './themes/neon.json';
-import emerald from './themes/emerald.json';
-import holiday from './themes/holiday.json';
-import retro from './themes/retro.json';
-import paper from './themes/paper.json';
-import highContrast from './themes/high-contrast.json';
 
 export type Mode = 'light' | 'dark';
 export type Palette = Record<string, string>;
@@ -22,9 +14,24 @@ export interface ThemeFile {
 	light?: Palette;
 	dark?: Palette;
 	type: { display: string; ui: string; weight: number; uppercase: boolean; tracking: number };
-	shape: { radius: number; border: number; shadow: string };
-	effects: { glass: boolean; glow: boolean; pattern: string; motion: string };
+	shape: { radius: number; border: number; shadow: string; controls: string };
+	effects: { glass: boolean; glow: boolean; pattern: string; motion: string; particles: string; amount: number; logo: string };
+	// The optional engine blocks (schema.json "sections"). Each keeps only the keys the theme set, cleaned; paint fills the rest
+	// from the schema defaults (sectionValue).
+	displayFont?: Section;
+	edge?: Section;
+	surface?: Section;
+	decor?: Section;
+	particles?: Section;
+	backdrop?: Partial<Record<Mode, Section>>;
+	sound?: Section;
+	/** Per-mode changes to the overridable sections (schema.json "overridable"). */
+	overrides?: Partial<Record<Mode, Record<string, Section>>>;
 }
+
+export type Section = Record<string, string | number | boolean>;
+export type SectionName = 'displayFont' | 'edge' | 'surface' | 'decor' | 'particles' | 'backdrop' | 'sound';
+const SECTIONS: SectionName[] = ['displayFont', 'edge', 'surface', 'decor', 'particles', 'backdrop', 'sound'];
 
 /** One value the check changed: a colour too faint to read, or one it could not read at all. */
 export interface Nudge {
@@ -40,8 +47,13 @@ type Rgba = [number, number, number, number];
 
 export const SCHEMA = schema;
 
+/** The built-in theme ids in picker order, HolyArrs first; the server keeps the same list (internal/accounts/theme_file.go) and app.html keeps it for the first paint. A pick of an id no longer here falls back to the server default. */
+export const BUILT_IN_IDS = ['holyarrs', 'retro', 'matrix', 'glass', 'christmas', 'ocean'];
+
+const files = import.meta.glob<ThemeFile>('./themes/*.json', { eager: true, import: 'default' });
+
 /** The built-in themes, HolyArrs first. */
-export const BUILT_IN = [holyarrs, oledBlack, neon, emerald, holiday, retro, paper, highContrast] as unknown as ThemeFile[];
+export const BUILT_IN = BUILT_IN_IDS.map((id) => files[`./themes/${id}.json`]);
 
 /** Cleans a theme file (text or already parsed). */
 export function checkTheme(input: unknown): Checked {
@@ -83,13 +95,19 @@ export function checkTheme(input: unknown): Checked {
 		shape: {
 			radius: Math.round(num(obj(raw.shape).radius, schema.shape.radius)),
 			border: Math.round(num(obj(raw.shape).border, schema.shape.border)),
-			shadow: pick(obj(raw.shape).shadow, schema.shape.shadow)
+			shadow: pick(obj(raw.shape).shadow, schema.shape.shadow),
+			// How buttons, toggles, tabs and fields are drawn: modern (rounded), square (flat, crisp edges) or classic (bevels, offset shadows, striped title bars).
+			controls: pick(obj(raw.shape).controls, schema.shape.controls)
 		},
 		effects: {
 			glass: bool(obj(raw.effects).glass, schema.effects.glass),
 			glow: bool(obj(raw.effects).glow, schema.effects.glow),
 			pattern: pick(obj(raw.effects).pattern, schema.effects.pattern),
-			motion: pick(obj(raw.effects).motion, schema.effects.motion)
+			motion: pick(obj(raw.effects).motion, schema.effects.motion),
+			particles: pick(obj(raw.effects).particles, schema.effects.particles),
+			// How much of the particles: 50 is the kind's own count; a person's Particle amount scales it again.
+			amount: Math.round(num(obj(raw.effects).amount, schema.effects.amount)),
+			logo: pick(obj(raw.effects).logo, schema.effects.logo)
 		}
 	};
 	const nudged: Nudge[] = [];
@@ -98,7 +116,79 @@ export function checkTheme(input: unknown): Checked {
 		out[mode] = palette(raw[mode] as Record<string, unknown>, mode, nudged);
 	}
 	if (!out.light && !out.dark) return { ok: false, error: 'no colours' };
+	const specs = schema.sections as Record<string, Spec>;
+	for (const name of SECTIONS) {
+		const c = cleanSection(raw[name], specs[name]);
+		if (c) (out as unknown as Record<string, unknown>)[name] = c;
+	}
+	const ov: NonNullable<ThemeFile['overrides']> = {};
+	for (const mode of ['light', 'dark'] as Mode[]) {
+		const m: Record<string, Section> = {};
+		for (const name of schema.overridable) {
+			const c = cleanSection(obj(obj(obj(raw.overrides)[mode])[name]), specs[name]);
+			if (c) m[name] = c as Section;
+		}
+		if (Object.keys(m).length) ov[mode] = m;
+	}
+	if (Object.keys(ov).length) out.overrides = ov;
 	return { ok: true, theme: out, nudged };
+}
+
+type Spec = { [k: string]: unknown };
+
+const ASSET_RE = /^([a-z0-9][a-z0-9-]{0,31}\/)?[a-z0-9][a-z0-9_-]{0,63}\.([a-z0-9]{2,5})$/;
+
+/** Keeps the keys of raw that spec knows and whose values check out (the server's cleanSection); undefined when none do. */
+function cleanSection(raw: unknown, spec: Spec | undefined): Record<string, unknown> | undefined {
+	if (!isObj(raw) || !spec) return undefined;
+	const out: Record<string, unknown> = {};
+	for (const [k, sv] of Object.entries(spec)) {
+		if (!(k in raw)) continue;
+		const c = cleanValue(raw[k], sv);
+		if (c !== undefined) out[k] = c;
+	}
+	return Object.keys(out).length ? out : undefined;
+}
+
+function cleanValue(v: unknown, spec: unknown): unknown {
+	if (typeof spec === 'boolean') return typeof v === 'boolean' ? v : undefined;
+	if (Array.isArray(spec)) {
+		if (typeof spec[0] === 'string') return typeof v === 'string' && spec.includes(v) ? v : undefined;
+		if (typeof v !== 'number' || !Number.isFinite(v) || spec.length !== 3) return undefined;
+		return Math.round(clamp(v, spec[0], spec[1]) * 1000) / 1000;
+	}
+	if (isObj(spec)) return cleanSection(v, spec);
+	if (typeof spec !== 'string' || typeof v !== 'string') return undefined;
+	if (spec === 'colour') {
+		const c = parseColour(v);
+		return c ? formatColour(c) : undefined;
+	}
+	if (spec === 'dir') return /^[a-z0-9][a-z0-9-]{0,31}\/$/.test(v) ? v : undefined;
+	if (spec.startsWith('text:')) return plainText(v, Number(spec.slice(5))) || undefined;
+	if (spec.startsWith('asset:')) return assetOK(v, spec.slice(6)) ? v : undefined;
+	return undefined;
+}
+
+/** A file a theme may name for kind (image, video, font, audio): relative, at most one folder deep, plain names, an allowed extension. */
+export function assetOK(p: string, kind: string): boolean {
+	const m = ASSET_RE.exec(p);
+	return !!m && ((schema.assets as Record<string, string[]>)[kind] ?? []).includes(m[2]);
+}
+
+/** Where a theme's files are served: a built-in's in static/themes/<id>/, a theme pack's from the server (plugins/theme_packs.go AssetBase). */
+export function assetUrl(t: Pick<ThemeFile, 'id' | 'version'>, path: string): string {
+	if (BUILT_IN_IDS.includes(t.id)) return `/themes/${t.id}/${path}`;
+	return `/api/v1/public/theme-assets/${encodeURIComponent(t.id)}/${encodeURIComponent(t.version)}/assets/${path}`;
+}
+
+/** A section value with the schema default filled in: the mode's override, then the theme's own, then the default. */
+export function sectionValue(t: ThemeFile, mode: Mode, name: SectionName, key: string): string | number | boolean | undefined {
+	const own = t.overrides?.[mode]?.[name]?.[key] ?? (t[name] as Section | undefined)?.[key];
+	if (own !== undefined) return own;
+	const spec = (schema.sections as Record<string, Spec>)[name]?.[key];
+	if (typeof spec === 'boolean') return spec;
+	if (Array.isArray(spec)) return spec[typeof spec[0] === 'string' ? 0 : 2] as string | number;
+	return undefined;
 }
 
 /** Reads a CSS colour written as hex, rgb() or hsl(); anything else is null. */
@@ -181,9 +271,9 @@ function palette(raw: Record<string, unknown>, mode: Mode, nudged: Nudge[]): Pal
 		}
 		parsed[key] = c;
 	}
-	// Backgrounds are read as solid: a see-through page colour would show whatever is behind the app.
-	for (const key of schema.readOn) parsed[key] = [...parsed[key].slice(0, 3), 1] as Rgba;
-	const bgs = schema.readOn.map((k) => parsed[k]);
+	// The page colour is read as solid: a see-through one would show whatever is behind the app.
+	parsed.bg = [...parsed.bg.slice(0, 3), 1] as Rgba;
+	const bgs = readBackgrounds(parsed);
 	for (const key of schema.mustRead) {
 		const fixed = nudge(parsed[key], bgs, schema.minContrast);
 		if (fixed !== parsed[key]) nudged.push({ mode, key, from: formatColour(parsed[key]), to: formatColour(fixed) });
@@ -193,7 +283,13 @@ function palette(raw: Record<string, unknown>, mode: Mode, nudged: Nudge[]): Pal
 	return out;
 }
 
-function over([r, g, b, a]: Rgba, bg: Rgba): Rgba {
+/** The backgrounds text must read on, as they show: the page colour, and see-through surfaces (Glass) laid over it. */
+export function readBackgrounds(pal: Record<string, Rgba | null | undefined>): Rgba[] {
+	const bg: Rgba = [...((pal.bg ?? [0, 0, 0, 1]) as Rgba).slice(0, 3), 1] as Rgba;
+	return schema.readOn.map((k) => (k === 'bg' ? bg : over((pal[k] ?? bg) as Rgba, bg)));
+}
+
+export function over([r, g, b, a]: Rgba, bg: Rgba): Rgba {
 	if (a >= 1) return [r, g, b, 1];
 	return [Math.round(r * a + bg[0] * (1 - a)), Math.round(g * a + bg[1] * (1 - a)), Math.round(b * a + bg[2] * (1 - a)), 1];
 }

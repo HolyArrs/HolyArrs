@@ -747,7 +747,7 @@
 	@media (max-width: 767px) { .phone-field { position: sticky; top: 8px; z-index: 22; display: flex; justify-content: center; } .phone-field :global(.ui-search) { width: 100%; } }
 	/* The same floating glass pill as Explore's type switch. */
 	.types { display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; pointer-events: none; }
-	.types > :global(.ui-btn) { pointer-events: auto; }
+	.types > :global(:is(.ui-btn, .ui-sheet)) { pointer-events: auto; }
 	.types :global(.ui-seg) { pointer-events: auto; background: color-mix(in srgb, var(--surface-2) 70%, transparent); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); box-shadow: 0 10px 30px rgb(0 0 0 / 0.28), 0 0 0 0.5px color-mix(in srgb, var(--text) 14%, transparent); }
 	@media (max-width: 767px) { .types :global(.ui-seg) { display: grid; width: 100%; } .types :global(.ui-seg button) { padding: 0 6px; } }
 	/* Narrow phones: the words stay (they say more than the icons), the icons go, so five kinds fit in one row; a long word wraps, never cut. */
@@ -769,7 +769,7 @@
 	.browse-section { display: flex; flex-direction: column; gap: 16px; margin-top: 16px; }
 	.browse-section:first-of-type { margin-top: 0; } .browse-section h3 { margin: 0; }
 	/* Ghost tiles use the shared skeleton shimmer (tokens.css .sk), sized like BrowseTile. */
-	.ghost { aspect-ratio: 3 / 4; border-radius: 16px; }
+	.ghost { aspect-ratio: 3 / 4; border-radius: var(--r-panel); }
 	.more .tiles { width: 100%; }
 	.grid-sk { min-width: 0; }
 	.grid.plain-grid { margin-top: 16px; }
@@ -780,7 +780,7 @@
 	.recent { display: flex; flex-direction: column; gap: 12px; }
 	/* The same head as a Shelf row: the name at the left, its action at the right edge like See all. */
 	.recent-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-	.clear-all { display: inline-flex; align-items: center; min-height: 44px; flex: none; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--accent-text); font: var(--t-callout); font-weight: 500; cursor: pointer; }
+	.clear-all { display: inline-flex; align-items: center; min-height: 44px; flex: none; padding: 0; border: 0; border-radius: var(--r-sm); background: none; color: var(--accent-text); font: var(--t-callout); font-weight: 500; cursor: pointer; }
 	.clear-all:hover { text-decoration: underline; text-underline-offset: 3px; } .clear-all:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 	.chips { display: flex; flex-wrap: wrap; gap: 8px; }
 	.people-chips { margin: 0 0 16px; }

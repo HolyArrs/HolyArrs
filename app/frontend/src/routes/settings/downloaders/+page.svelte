@@ -771,6 +771,6 @@
 	.sablogin { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
 	.keybox:has(.key-acts) .input { padding-inline-end: 200px; }
 	.key-acts { position: absolute; inset-inline-end: 6px; top: 5px; bottom: 5px; display: flex; gap: 6px; }
-	.key-fetch, .key-get { display: inline-flex; align-items: center; gap: 4px; padding: 0 12px; border-radius: 10px; font: 600 13px/1 var(--font-ui); white-space: nowrap; }
+	.key-fetch, .key-get { display: inline-flex; align-items: center; gap: 4px; padding: 0 12px; border-radius: var(--r-btn); font: 600 13px/1 var(--font-ui); white-space: nowrap; }
 	.key-fetch { border: 1px solid var(--line); background: var(--surface-2); color: inherit; cursor: pointer; } .key-get { background: var(--accent); color: var(--on-accent, #fff); text-decoration: none; }
 </style>

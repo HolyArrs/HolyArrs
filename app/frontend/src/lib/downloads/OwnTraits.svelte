@@ -326,7 +326,7 @@
 	.form { display: flex; flex-direction: column; gap: 16px; }
 	.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 	.conds { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-	.cond { display: flex; flex-direction: column; gap: 8px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; }
+	.cond { display: flex; flex-direction: column; gap: 8px; padding: 12px; border: 1px solid var(--line); border-radius: var(--r-card); }
 	.cond[aria-invalid='true'] { border-color: var(--red); }
 	.cond-head { display: flex; gap: 8px; align-items: center; }
 	.cond-head select { flex: 1; min-width: 0; }

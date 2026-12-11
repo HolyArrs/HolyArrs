@@ -1,0 +1,30 @@
+<script lang="ts">
+	// The HolyArrs mark drawn inline, so each part takes the theme's logo colours (--logo-* in tokens.css).
+	// The theme's logo decoration (effects.logo) shows from the <html data-logo> flag; `logo` overrides it (the theme editor's preview).
+	let { size = 28, edge = true, logo }: { size?: number; edge?: boolean; logo?: string } = $props();
+	const id = $props.id();
+</script>
+
+<span class="bm" class:hat-on={logo === 'santa-hat'} class:hat-off={logo !== undefined && logo !== 'santa-hat'} style:width="{size}px" style:height="{size}px"
+><svg class="brand-mark" width={size} height={size} viewBox="0 0 100 100" aria-hidden="true"
+	><defs><clipPath id="bm{id}"><rect x="17.5" y="17.5" width="65" height="65" rx="4" transform="rotate(45 50 50)" /></clipPath></defs
+	>{#if edge}<rect x="17.5" y="17.5" width="65" height="65" rx="4" transform="rotate(45 50 50)" fill="none" stroke="var(--logo-edge)" stroke-width="2.2" />{/if}<g clip-path="url(#bm{id})"
+		><rect width="100" height="100" fill="var(--logo-base)" /><path d="M50 0C42 18 46 32 58 41C70 50 66 70 54 100L110 100L110 0Z" fill="var(--logo-red)" /><path
+			d="M50 0C42 18 46 32 58 41C70 50 66 70 54 100L110 100L110 0Z"
+			fill="var(--logo-grey)"
+			transform="rotate(180 50 50)"
+		/></g
+	><path d="M50 26.8Q54.5 44.3 72 48.8Q54.5 53.3 50 70.8Q45.5 53.3 28 48.8Q45.5 44.3 50 26.8Z" fill="var(--logo-star)" /></svg
+><picture class="hat" aria-hidden="true"><source srcset="/brand/xmas/hat_still.webp" media="(prefers-reduced-motion: reduce)" /><img src="/brand/xmas/hat_anim.webp" alt="" width="432" height="320" decoding="async" loading="lazy" /></picture></span
+>
+
+<style>
+	.bm { position: relative; display: block; flex: none; line-height: 0; }
+	.brand-mark { display: block; flex: none; }
+	/* The site's Santa hat: a 432x320 overlay drawn for a 275px mark placed at (61,45). */
+	.hat { display: none; position: absolute; left: -22.18%; top: -16.36%; width: 157.09%; height: 116.36%; pointer-events: none; z-index: 2; }
+	.hat img { display: block; width: 100%; height: 100%; max-width: none; object-fit: fill; }
+	:global(html[data-logo='santa-hat']) .bm:not(.hat-off) .hat, .bm.hat-on .hat { display: block; }
+	/* Reduce motion in the app (not only the device) gets the still hat too. */
+	:global(html[data-motion='reduce']) .hat img { content: url('/brand/xmas/hat_still.webp'); }
+</style>

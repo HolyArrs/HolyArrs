@@ -76,7 +76,7 @@
 	li > span:last-child { padding-top: 6px; min-width: 0; overflow-wrap: anywhere; }
 	.col { display: flex; flex-direction: column; gap: 6px; }
 	.kinds { display: flex; flex-wrap: wrap; gap: 6px; }
-	.kind { padding: 2px 10px; border-radius: 999px; background: var(--well); color: var(--text-muted); font: var(--t-footnote); font-weight: 600; }
+	.kind { padding: 2px 10px; border-radius: var(--r-pill); background: var(--well); color: var(--text-muted); font: var(--t-footnote); font-weight: 600; }
 	.acts { display: flex; flex-wrap: wrap; gap: 8px; }
 	@container home (max-width: 560px) {
 		ul { grid-template-columns: minmax(0, 1fr); }

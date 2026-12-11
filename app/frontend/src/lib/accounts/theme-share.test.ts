@@ -59,8 +59,8 @@ describe('importing hostile theme JSON', () => {
 		expect(r.theme.name).toBe('img src=x onerror=alert(1)Evil');
 		expect(r.theme.light!.bg).toBe(BUILT_IN[0].light!.bg);
 		expect(r.theme.type).toEqual({ display: 'geist', ui: 'geist', weight: 900, uppercase: false, tracking: -0.05 });
-		expect(r.theme.shape).toEqual({ radius: 0, border: 2, shadow: 'soft' });
-		expect(r.theme.effects).toEqual({ glass: false, glow: true, pattern: 'none', motion: 'normal' });
+		expect(r.theme.shape).toEqual({ radius: 0, border: 2, shadow: 'soft', controls: 'modern' });
+		expect(r.theme.effects).toEqual({ glass: false, glow: true, pattern: 'none', motion: 'normal', particles: 'none', amount: 50, logo: 'none' });
 		expect(r.nudged.map((n) => n.key)).toEqual(expect.arrayContaining(['bg', 'accent', 'text']));
 	});
 
@@ -88,12 +88,12 @@ describe('accent colour', () => {
 	it('leaves HolyArrs untouched without an accent, and sets shape and title switches for Retro', () => {
 		expect(paint(BUILT_IN[0])).toEqual({ vars: { light: {}, dark: {} }, flags: {} });
 		const retro = paint(BUILT_IN.find((t) => t.id === 'retro')!);
-		expect(retro.flags).toEqual({ shadow: 'hard', border: '2', titleCase: '' });
-		expect(retro.vars.light!['--font-title']).toContain('Anton');
-		expect(retro.vars.light!['--title-tracking']).toBe('0.02em');
-		expect(retro.vars.light!['--radius-scale']).toBe('0.167');
-		const neon = paint(BUILT_IN.find((t) => t.id === 'neon')!);
-		expect(neon.flags).toMatchObject({ glow: '', pattern: 'grid' });
+		expect(retro.flags).toEqual({ shadow: 'hard', border: '1', controls: 'classic' });
+		expect(retro.vars.light!['--font-title']).toContain('Georgia');
+		expect(retro.vars.light!['--title-tracking']).toBe('0em');
+		expect(retro.vars.light!['--radius-scale']).toBe('0');
+		const matrix = paint(BUILT_IN.find((t) => t.id === 'matrix')!);
+		expect(matrix.flags).toMatchObject({ glow: '', particles: 'code' });
 	});
 });
 
@@ -108,21 +108,33 @@ describe('theme store', () => {
 	});
 	afterEach(() => vi.unstubAllGlobals());
 
+	it('drops a kept pick of a removed built-in, so the account pick or the server default shows', async () => {
+		localStorage.setItem('holyarrs-theme-v2', JSON.stringify({ id: 'sakura', mode: 'dark', colourBlind: true, vars: {}, flags: {} }));
+		const s = await import('./theme.svelte.ts');
+		expect(s.theme.id).toBe('holyarrs');
+		expect(s.theme.choice).toBe('dark');
+		expect(s.theme.colourBlind).toBe(true);
+		expect(s.activeTheme().id).toBe('holyarrs');
+		s.useSigninTheme({ id: 'ocean', mode: 'light' });
+		expect(s.theme.id).toBe('ocean');
+		expect(s.theme.choice).toBe('dark');
+	});
+
 	it('switches, keeps the last three used and gives back the pick before for Undo', async () => {
 		const s = await import('./theme.svelte.ts');
-		for (const id of ['neon', 'retro', 'paper', 'holiday']) s.switchTheme({ id });
-		expect(s.recentThemes()).toEqual(['holiday', 'paper', 'retro']);
-		const before = s.switchTheme({ id: 'neon', mode: 'dark' });
-		expect(before).toMatchObject({ id: 'holiday', mode: 'system' });
+		for (const id of ['matrix', 'retro', 'ocean', 'christmas']) s.switchTheme({ id });
+		expect(s.recentThemes()).toEqual(['christmas', 'ocean', 'retro']);
+		const before = s.switchTheme({ id: 'matrix', mode: 'dark' });
+		expect(before).toMatchObject({ id: 'christmas', mode: 'system' });
 		expect(document.documentElement.dataset.theme).toBe('dark');
-		expect(JSON.parse(localStorage.getItem(s.KEY_V2)!)).toMatchObject({ id: 'neon', mode: 'dark' });
+		expect(JSON.parse(localStorage.getItem(s.KEY_V2)!)).toMatchObject({ id: 'matrix', mode: 'dark' });
 		s.switchTheme(before);
-		expect(s.theme.id).toBe('holiday');
+		expect(s.theme.id).toBe('christmas');
 	});
 
 	it('shows a poster colour as the accent without keeping it for the next load', async () => {
 		const s = await import('./theme.svelte.ts');
-		s.setThemePick({ id: 'neon', posterAccent: true });
+		s.setThemePick({ id: 'matrix', posterAccent: true });
 		s.setPosterColour('#12ab34');
 		const kept = JSON.parse(localStorage.getItem(s.KEY_V2)!);
 		expect(kept.posterAccent).toBe(true);

@@ -195,7 +195,7 @@
 	/* Fixed so scroll containers cannot clip it. */
 	.panel {
 		position: fixed; z-index: 70; max-width: calc(100vw - 24px); max-height: min(70dvh, 480px); overflow: auto; overscroll-behavior: contain;
-		padding: 6px; border-radius: 14px; background: var(--surface-1); color: var(--text);
+		padding: 6px; border-radius: calc(14px * var(--radius-scale, 1)); background: var(--surface-1); color: var(--text);
 		box-shadow: var(--shadow-lift), 0 0 0 1px light-dark(var(--line), transparent);
 	}
 	.panel:focus { outline: none; }

@@ -160,7 +160,7 @@
 		h2 a::after { content: ''; position: absolute; inset-inline: 0; top: 50%; height: 44px; transform: translateY(-50%); }
 	}
 	p { color: var(--text-muted); font: var(--t-callout); margin-top: 2px; }
-	.all { display: inline-flex; align-items: center; gap: 2px; min-height: 44px; flex: none; color: var(--accent-text); font: var(--t-callout); font-weight: 500; border-radius: 6px; }
+	.all { display: inline-flex; align-items: center; gap: 2px; min-height: 44px; flex: none; color: var(--accent-text); font: var(--t-callout); font-weight: 500; border-radius: var(--r-sm); }
 	.all:hover { text-decoration: underline; text-underline-offset: 3px; }
 	.wrap { position: relative; }
 	.row {

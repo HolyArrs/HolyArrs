@@ -26,7 +26,7 @@
 <style>
 	/* Offset keeps the heading clear of the sticky top bar when scrolled to. */
 	.tp-library { border-top: 1px solid var(--line); padding-top: 8px; scroll-margin-top: calc(var(--topbar, 56px) + 16px); }
-	summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; cursor: pointer; list-style: none; border-radius: 8px; }
+	summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; cursor: pointer; list-style: none; border-radius: calc(8px * var(--radius-scale, 1)); }
 	/* Hide the default marker; the chevron replaces it. */
 	summary::-webkit-details-marker { display: none; }
 	summary:focus-visible { outline: none; box-shadow: var(--focus-ring); }

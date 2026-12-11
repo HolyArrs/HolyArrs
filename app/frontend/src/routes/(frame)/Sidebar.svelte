@@ -1,4 +1,5 @@
 <script lang="ts">
+	import BrandMark from '#lib/ui/BrandMark.svelte';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import IconButton from '#lib/ui/IconButton.svelte';
 	import SidebarItem from './SidebarItem.svelte';
@@ -76,7 +77,7 @@
 <aside {id} class="ui-sidebar" class:collapsed class:overlay aria-label={t('frame.sidebar.label')}>
 	<div class="top">
 		<a class="brand" href={brandHref} aria-label={t('frame.sidebar.home')} onclick={onpick}>
-			<img src={markSrc} alt="" width="28" height="28" /><span class="word">HolyArrs</span>
+			<BrandMark size={28} /><span class="word">HolyArrs</span>
 		</a>
 		<span class="tog">
 			<IconButton bind:node={toggle} icon="sidebar" label={collapsed ? t('frame.sidebar.show') : t('frame.sidebar.hide')} aria-expanded={!collapsed} aria-controls={id} tipSide={collapsed ? 'right' : 'below'} onclick={ontoggle} />
@@ -121,8 +122,8 @@
 	@supports not (backdrop-filter: blur(1px)) { .ui-sidebar { background: var(--sidebar-solid); } }
 	.overlay { box-shadow: var(--shadow-modal); background: var(--sidebar-solid); }
 	.top { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 44px; padding: 0 2px 0 8px; margin-bottom: 6px; }
-	.brand { display: flex; align-items: center; gap: 10px; min-width: 0; height: 40px; border-radius: 8px; font: var(--t-headline); font-size: 17px; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; }
-	.brand img { flex: none; }
+	.brand { display: flex; align-items: center; gap: 10px; min-width: 0; height: 40px; border-radius: calc(8px * var(--radius-scale, 1)); font: var(--t-headline); font-size: 17px; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; }
+	.brand :global(.brand-mark) { flex: none; }
 	.brand:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 	.word { transition: opacity var(--dur-fast) var(--ease-out) var(--label-delay); }
 	.collapsed .word { opacity: 0; }
@@ -132,7 +133,7 @@
 	.collapsed .brand .word { display: none; }
 	.scroll { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; margin: 0 -4px; padding: 0 4px; scrollbar-width: thin; }
 	.list { position: relative; }
-	.pill { position: absolute; z-index: 0; left: 0; right: 0; top: 0; border-radius: 9px; background: var(--surface-3); opacity: 0; transition: transform var(--dur) var(--ease-spring), height var(--dur) var(--ease-spring), opacity var(--dur-fast) var(--ease-out); }
+	.pill { position: absolute; z-index: 0; left: 0; right: 0; top: 0; border-radius: calc(9px * var(--radius-scale, 1)); background: var(--surface-3); opacity: 0; transition: transform var(--dur) var(--ease-spring), height var(--dur) var(--ease-spring), opacity var(--dur-fast) var(--ease-out); }
 	.pill.on { opacity: 1; }
 	.pill.still { transition: opacity var(--dur-fast) var(--ease-out); }
 	.section + .section { margin-top: 14px; }

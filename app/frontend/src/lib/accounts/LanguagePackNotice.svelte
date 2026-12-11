@@ -56,7 +56,7 @@
 {/if}
 
 <style>
-	.lpn { position: fixed; z-index: 60; inset-inline: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); margin-inline: auto; max-width: 520px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding: 12px 14px; border-radius: 14px; background: var(--surface-1); border: 1px solid var(--line); box-shadow: 0 8px 28px rgb(0 0 0 / 28%); color: var(--text); }
+	.lpn { position: fixed; z-index: 60; inset-inline: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); margin-inline: auto; max-width: 520px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding: 12px 14px; border-radius: calc(14px * var(--radius-scale, 1)); background: var(--surface-1); border: 1px solid var(--line); box-shadow: 0 8px 28px rgb(0 0 0 / 28%); color: var(--text); }
 	.lpn > :global(svg) { flex: none; color: var(--text-muted); }
 	.q { flex: 1 1 200px; min-width: 0; margin: 0; font: var(--t-callout); overflow-wrap: anywhere; }
 	.acts { display: flex; gap: 8px; margin-inline-start: auto; align-items: center; }

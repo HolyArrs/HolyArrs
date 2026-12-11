@@ -60,7 +60,7 @@
 	.pq-name { font: var(--t-footnote); font-weight: 600; color: var(--text-muted); }
 	.pq-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 132px), 1fr)); gap: var(--s-2); }
 	/* Off and on share one shape: a hairline box with an empty ring, or a dark ring around the box with a filled tick. */
-	.pq-box { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); min-width: 0; min-height: 44px; padding: var(--s-2) var(--s-3); border: 0; border-radius: 12px; background: var(--surface-1); box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--text-muted); font: var(--t-subhead); font-weight: 600; text-align: start; cursor: pointer; transition: box-shadow 160ms var(--ease-out), color 160ms var(--ease-out), background 160ms var(--ease-out), transform 120ms var(--ease-out); }
+	.pq-box { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); min-width: 0; min-height: 44px; padding: var(--s-2) var(--s-3); border: 0; border-radius: var(--r-card); background: var(--surface-1); box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--text-muted); font: var(--t-subhead); font-weight: 600; text-align: start; cursor: pointer; transition: box-shadow 160ms var(--ease-out), color 160ms var(--ease-out), background 160ms var(--ease-out), transform 120ms var(--ease-out); }
 	@media (hover: hover) and (pointer: fine) {
 		.pq-box:hover:not([aria-disabled='true'], :disabled) { background: var(--surface-2); color: var(--text); }
 	}

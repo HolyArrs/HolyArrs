@@ -106,7 +106,7 @@
 	.caps { display: flex; flex-direction: column; gap: 2px; min-width: 0; height: 38px; overflow: hidden; }
 	.cap { color: var(--text-muted); font: var(--t-footnote); line-height: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 	.cap.when { color: var(--text); font-weight: 700; font-variant-numeric: tabular-nums; }
-	.tap { all: unset; display: flex; flex-direction: column; gap: 2px; min-width: 0; height: 38px; overflow: hidden; cursor: pointer; border-radius: 6px; }
+	.tap { all: unset; display: flex; flex-direction: column; gap: 2px; min-width: 0; height: 38px; overflow: hidden; cursor: pointer; border-radius: var(--r-sm); }
 	.tap:hover .cap.when { text-decoration: underline; text-underline-offset: 3px; }
 	.tap:focus-visible { box-shadow: var(--focus-ring); }
 	.have { color: var(--ok-text, var(--ok)); }

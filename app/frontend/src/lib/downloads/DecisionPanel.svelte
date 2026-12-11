@@ -324,7 +324,7 @@
 	.one { font-weight: 600; margin-right: 6px; }
 	.sub { color: var(--text-muted); }
 	.acts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-	.whyb { min-height: 32px; padding: 0 8px; border: 0; background: none; color: var(--text-muted); font: var(--t-footnote); cursor: pointer; border-radius: 6px; }
+	.whyb { min-height: 32px; padding: 0 8px; border: 0; background: none; color: var(--text-muted); font: var(--t-footnote); cursor: pointer; border-radius: var(--r-sm); }
 	.whyb:hover, .whyb[aria-expanded='true'] { color: var(--text); }
 	.whyb:hover { text-decoration: underline; text-underline-offset: 3px; }
 	.whyb:focus-visible { outline: none; box-shadow: var(--focus-ring); }

@@ -1,7 +1,7 @@
 {
 	"format": 1,
 	"id": "holyarrs",
-	"name": "HolyArrs",
+	"name": "HolyArrs Default",
 	"author": "HolyArrs",
 	"version": "1",
 	"light": {
@@ -20,7 +20,14 @@
 		"wait": "#b25000",
 		"fail": "#d70015",
 		"info": "#0071e3",
-		"scrim": "rgb(0 0 0 / 40%)"
+		"scrim": "rgb(0 0 0 / 40%)",
+		"logo-red": "#f23a2e",
+		"logo-grey": "#55585e",
+		"logo-base": "#1c1d21",
+		"logo-star": "#ffffff",
+		"logo-edge": "rgb(58 61 68 / 0%)",
+		"logo-ring": "#e5352b",
+		"logo-track": "rgb(124 124 128 / 30%)"
 	},
 	"dark": {
 		"bg": "#0b0b0c",
@@ -38,7 +45,14 @@
 		"wait": "#ffb340",
 		"fail": "#ff6961",
 		"info": "#409cff",
-		"scrim": "rgb(0 0 0 / 60%)"
+		"scrim": "rgb(0 0 0 / 60%)",
+		"logo-red": "#f23a2e",
+		"logo-grey": "#55585e",
+		"logo-base": "#1c1d21",
+		"logo-star": "#ffffff",
+		"logo-edge": "#3a3d44",
+		"logo-ring": "#ff453a",
+		"logo-track": "rgb(124 124 128 / 30%)"
 	},
 	"type": {
 		"display": "geist",
@@ -50,12 +64,16 @@
 	"shape": {
 		"radius": 12,
 		"border": 1,
-		"shadow": "soft"
+		"shadow": "soft",
+		"controls": "modern"
 	},
 	"effects": {
 		"glass": false,
 		"glow": false,
 		"pattern": "none",
-		"motion": "normal"
+		"motion": "normal",
+		"particles": "none",
+		"amount": 50,
+		"logo": "none"
 	}
 }

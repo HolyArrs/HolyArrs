@@ -5,7 +5,7 @@
 	import SegmentedControl from '#lib/ui/SegmentedControl.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import { DEFAULT_RATINGS, MAX_RATINGS, RATING_SOURCES, ratingPicks, resetRatingPicks, setRatingPick } from '#lib/ui/rating-picks.svelte.ts';
-	import { ThemePicker, ThemeAdmin, motionPref, setMotionPref, type MotionChoice, backdrop, setBackdrop, type Backdrop, ABOUT_ITEMS, aboutIsDefault, aboutPicks, resetAboutPicks, setAboutPick, Table, LanguagePicker, LanguageRetry } from '#lib/accounts/index.ts';
+	import { ThemePicker, ThemeAdmin, motionPref, setMotionPref, particlesPref, setParticlesPref, setParticlesAmount, type MotionChoice, backdrop, setBackdrop, type Backdrop, ABOUT_ITEMS, aboutIsDefault, aboutPicks, resetAboutPicks, setAboutPick, Table, LanguagePicker, LanguageRetry } from '#lib/accounts/index.ts';
 	import { onMount } from 'svelte';
 	import { api } from '#lib/core/api.ts';
 	import { plainMessage as message } from '#lib/core/settings.ts';
@@ -228,6 +228,16 @@
 		<SegmentedControl label={t('settings.appearance.motion')} options={motions} bind:value={motionChoice} onchange={(v) => setMotionPref(v)} />
 		{#if motionChoice === 'system'}<p class="motion-line">{t('settings.appearance.motionNote')}</p>{/if}
 	</div>
+	<label class="switch particles-row" data-testid="show-particles"><input type="checkbox" checked={particlesPref.on} onchange={(e) => setParticlesPref(e.currentTarget.checked)} /><span class="sw" aria-hidden="true"></span><span>{t('accounts.theme.showParticles')}</span></label>
+	<p class="motion-line particles-note">{t('accounts.theme.showParticlesNote')}</p>
+	{#if particlesPref.on}
+		<label class="amount-row" data-testid="particle-amount">
+			<span>{t('accounts.theme.particleAmount')}</span>
+			<input type="range" min="0" max="100" step="5" value={particlesPref.amount} oninput={(e) => setParticlesAmount(Number(e.currentTarget.value))} aria-valuetext="{particlesPref.amount * 2}%" />
+			<output>{particlesPref.amount * 2}%</output>
+		</label>
+		<p class="motion-line particles-note">{t('accounts.theme.particleAmountNote')}</p>
+	{/if}
 </SettingsCard>
 
 <style>
@@ -241,4 +251,11 @@
 	.picks > li + li { box-shadow: inset 0 1px 0 var(--line); }
 	.look-hint { margin: 8px 0 0; color: var(--text-muted); font: var(--t-subhead); }
 	.motion-line { margin: 0; padding-block: 14px; color: var(--text-muted); font: var(--t-subhead); }
+	.particles-row { min-height: 44px; box-shadow: inset 0 1px 0 var(--line); }
+	.particles-note { padding-block: 0 14px; }
+	/* Label, slider and value on one line, with the same divider as the switch rows. */
+	.amount-row { display: grid; grid-template-columns: max-content minmax(80px, 1fr) 5ch; align-items: center; gap: 12px; min-height: 44px; box-shadow: inset 0 1px 0 var(--line); font: var(--t-body); color: var(--text); }
+	.amount-row span { white-space: nowrap; }
+	.amount-row input { width: 100%; accent-color: var(--accent); }
+	.amount-row output { color: var(--text-muted); font-variant-numeric: tabular-nums; text-align: end; }
 </style>

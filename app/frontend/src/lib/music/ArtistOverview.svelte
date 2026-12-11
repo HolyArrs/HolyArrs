@@ -713,13 +713,13 @@
 	.libbits { display: flex; flex-direction: column; gap: 8px; margin-top: calc(var(--gap) * -1 + 16px); }
 	.libline { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; color: var(--text-muted); font: var(--t-footnote); }
 	.libword { color: var(--text); font-weight: 600; }
-	.bar { width: 120px; height: 4px; border-radius: 99px; background: var(--line); overflow: hidden; }
+	.bar { width: 120px; height: 4px; border-radius: calc(99px * var(--radius-scale, 1)); background: var(--line); overflow: hidden; }
 	.bar i { display: block; height: 100%; background: var(--text); border-radius: inherit; }
 
 	.block { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
-	.cov { position: relative; display: block; flex: none; width: 48px; height: 48px; overflow: hidden; border-radius: 6px; background: var(--surface-2); }
+	.cov { position: relative; display: block; flex: none; width: 48px; height: 48px; overflow: hidden; border-radius: var(--r-sm); background: var(--surface-2); }
 	.cov img { width: 100%; height: 100%; object-fit: cover; }
-	.cov.small { width: 72px; height: 72px; border-radius: 8px; }
+	.cov.small { width: 72px; height: 72px; border-radius: calc(8px * var(--radius-scale, 1)); }
 	.soon-words { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 
 	.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--music-item), 1fr)); gap: 24px 16px; margin: 0; padding: 0; list-style: none; --poster-ratio: 1; }

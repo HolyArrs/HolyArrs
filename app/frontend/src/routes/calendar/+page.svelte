@@ -530,7 +530,7 @@
 	<!-- Placeholder: a few day rows at the real rows' size. -->
 	<div class="days-sk" aria-busy="true" aria-label={t('discover.calendar.loadingTheCalendar')} data-testid="calendar-skeleton">
 		{#each [0, 1, 2] as d (d)}
-			<div class="day-sk"><span class="sk" style="width: 56px; height: 64px; border-radius: 10px"></span><span class="sk" style="flex: 1; aspect-ratio: 16 / 7; border-radius: var(--r-panel)"></span></div>
+			<div class="day-sk"><span class="sk" style="width: 56px; height: 64px; border-radius: var(--r-btn)"></span><span class="sk" style="flex: 1; aspect-ratio: 16 / 7; border-radius: var(--r-panel)"></span></div>
 		{/each}
 	</div>
 {:else if error && entries.length === 0}
@@ -604,7 +604,7 @@
 	@media (min-width: 1024px) { .cal-body.month-off { grid-template-columns: minmax(0, 1fr) 0px; column-gap: 0px; } }
 	.cal-body .side { transition: top var(--dur) var(--ease-out), opacity var(--dur) var(--ease-out), transform var(--dur) var(--ease-out); }
 	.cal-body.month-off .side { opacity: 0; transform: translateX(24px); pointer-events: none; overflow: hidden; visibility: hidden; width: 0; padding: 0; outline: 0; box-shadow: none; }
-	.month-btn { display: inline-flex; align-items: center; gap: 2px; height: 36px; padding: 0 10px; border: 0; border-radius: 999px; background: var(--surface-2); color: var(--text); cursor: pointer; transition: background var(--dur-fast) var(--ease-out); }
+	.month-btn { display: inline-flex; align-items: center; gap: 2px; height: 36px; padding: 0 10px; border: 0; border-radius: var(--r-pill); background: var(--surface-2); color: var(--text); cursor: pointer; transition: background var(--dur-fast) var(--ease-out); }
 	.month-btn.sm { height: 32px; padding: 0 8px; }
 	.month-btn:hover { background: var(--surface-3); }
 	.month-btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
@@ -653,11 +653,11 @@
 	.showing .sw b { font: var(--t-headline); font-size: 15px; }
 	.showing .sw { flex: 1; }
 	.showing .sw span { color: var(--text-muted); font: var(--t-footnote); }
-	.showing .n { flex: none; min-width: 24px; padding: 1px 7px; border-radius: 999px; background: var(--surface-2); color: var(--text-muted); font: var(--t-caption); font-variant-numeric: tabular-nums; text-align: center; }
+	.showing .n { flex: none; min-width: 24px; padding: 1px 7px; border-radius: var(--r-pill); background: var(--surface-2); color: var(--text-muted); font: var(--t-caption); font-variant-numeric: tabular-nums; text-align: center; }
 	.showing button.on .n { background: var(--surface-3); color: var(--text); }
 	.follow-note { display: flex; align-items: center; gap: 8px; margin: 0 0 16px; color: var(--text-muted); font: var(--t-callout); animation: view-in var(--dur) var(--ease-out) both; }
 	/* Today, once it shows: a soft ring pulses twice so the eye finds it. */
-	.today-btn { display: inline-flex; border-radius: 999px; animation: today-ping 1.2s var(--ease-out) 2; }
+	.today-btn { display: inline-flex; border-radius: var(--r-pill); animation: today-ping 1.2s var(--ease-out) 2; }
 	@keyframes today-ping { from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent-fill) 55%, transparent); } to { box-shadow: 0 0 0 10px transparent; } }
 	/* While the bar shows, the small month and picked days sit below it. */
 	.cal-body.barred .side { top: calc(var(--topbar) + 76px); }
@@ -687,7 +687,7 @@
 	.bwrap { position: absolute; top: 0; bottom: 0; left: -12px; right: -12px; }
 	/* Each row is its own soft card: rounded picture, a small gap between rows (no fades into the page, which turned white in light mode). */
 	@media (min-width: 641px) {
-		.bwrap { border-radius: 12px; overflow: hidden; }
+		.bwrap { border-radius: var(--r-card); overflow: hidden; }
 		.item + .item { border-top: 0; margin-top: 6px; }
 	}
 	.bwrap :global(.cal-banner) { -webkit-mask-image: none; mask-image: none; }

@@ -131,7 +131,7 @@
 	.bar-gap { flex: 1 1 auto; }
 	/* Phone action sheet: 48px rows, icons in one column, headings lined up with the labels. */
 	.acts { display: flex; flex-direction: column; margin-inline: -10px; }
-	.act { display: flex; align-items: center; gap: 14px; min-height: 48px; padding-inline: 10px; border-radius: 12px; color: var(--text); font: var(--t-body); text-align: start; }
+	.act { display: flex; align-items: center; gap: 14px; min-height: 48px; padding-inline: 10px; border-radius: var(--r-card); color: var(--text); font: var(--t-body); text-align: start; }
 	.act:active:not(:disabled) { background: var(--surface-3); }
 	.act:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--accent); }
 	.act:disabled { opacity: var(--disabled-opacity); }
@@ -140,7 +140,7 @@
 	.lbl { flex: 1; min-width: 0; padding-block: 12px; overflow-wrap: break-word; }
 	.sep { height: 1px; margin: 6px 10px; background: var(--line); }
 	.picks { display: flex; flex-wrap: wrap; gap: 8px; padding: 6px 10px 8px 48px; }
-	.pick { max-width: 100%; min-height: 44px; padding: 10px 16px; overflow-wrap: anywhere; text-align: start; border-radius: 999px; background: var(--surface-3); color: var(--text); font: var(--t-callout); font-weight: 600; }
+	.pick { max-width: 100%; min-height: 44px; padding: 10px 16px; overflow-wrap: anywhere; text-align: start; border-radius: var(--r-pill); background: var(--surface-3); color: var(--text); font: var(--t-callout); font-weight: 600; }
 	.pick:active:not(:disabled) { background: var(--line-strong); }
 	.pick:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--accent); }
 	.pick:disabled { opacity: var(--disabled-opacity); }

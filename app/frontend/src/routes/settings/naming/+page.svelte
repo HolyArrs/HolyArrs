@@ -522,7 +522,7 @@
 		margin: 12px 0 14px;
 		padding: 12px 14px;
 		background: color-mix(in srgb, var(--text) 4%, transparent);
-		border-radius: 12px;
+		border-radius: var(--r-card);
 	}
 	.path {
 		overflow-wrap: anywhere;

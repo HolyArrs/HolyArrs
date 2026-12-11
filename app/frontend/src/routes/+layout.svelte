@@ -1,4 +1,5 @@
 <script lang="ts">
+	import BrandMark from '#lib/ui/BrandMark.svelte';
 	import { t, startLang, langPack } from '#lib/core/i18n/i18n.svelte.ts';
 	import { resolve } from '$app/paths';
 	import { personName } from '#lib/core/plain.ts';
@@ -19,7 +20,7 @@
 	import Theater from './(frame)/Theater.svelte';
 	import { theater } from '#lib/core/trailer/theater.svelte.ts';
 	import { session } from '#lib/core/session.svelte.ts';
-	import { keepPersonPic, theme, setTheme, type ThemeChoice, backdrop, loadProfile, forgetProfile, profile, LanguagePackNotice, loadAccountTheme, useSigninTheme, recentThemes, knownTheme, switchTheme, loadOwnThemes } from '#lib/accounts/index.ts';
+	import { keepPersonPic, theme, setTheme, type ThemeChoice, backdrop, loadProfile, forgetProfile, profile, LanguagePackNotice, loadAccountTheme, useSigninTheme, recentThemes, knownTheme, switchTheme, loadOwnThemes, ThemeParticles } from '#lib/accounts/index.ts';
 	import { fetchMissing } from '#lib/core/i18n/language-packs.svelte.ts';
 	import { live } from '#lib/core/live.svelte.ts';
 	import { dlPush, decisions, refreshDecisions, activeDownloads, refreshActiveDownloads, resetActiveDownloads, dlTop } from '#lib/downloads/index.ts';
@@ -223,7 +224,7 @@
 	onMount(() => {
 		void session.load();
 		readLibraryResumeLinks();
-		const mq = [matchMedia('(min-width: 768px)'), matchMedia('(min-width: 1024px)')];
+		const mq = [matchMedia('(min-width: 768px)'), matchMedia('(min-width: 1120px)')];
 		const sync = () => {
 			mode = shellMode(window.innerWidth);
 			if (mode !== 'tablet') overlayOpen = false;
@@ -561,7 +562,7 @@
 {#if bare}
 	{@render children()}
 {:else if !ready}
-	<div class="boot" aria-busy="true" aria-label={t('frame.layout.loading')}><img src={to(mark)} alt="" width="40" height="40" /></div>
+	<div class="boot" aria-busy="true" aria-label={t('frame.layout.loading')}><BrandMark size={40} /></div>
 {:else if firstRunWelcome}
 	<main id="main">{@render children()}</main>
 {:else if session.s.setupOpen && path !== '/login'}
@@ -639,6 +640,7 @@
 	</Sheet>
 {/if}
 <ReconnectPill show={reconnectPill} />
+<ThemeParticles />
 <ToastList />
 {#if session.s.state === 'signed_in'}<LanguagePackNotice />{/if}
 <AskHost />
@@ -668,7 +670,7 @@
 	.alerts-bell { position: relative; flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; color: var(--text-muted); }
 	.alerts-bell:hover, .alerts-bell[aria-expanded='true'] { color: var(--text); background: var(--surface-2); }
 	.alerts-bell:focus-visible { outline: none; box-shadow: var(--focus-ring); }
-	.alerts-count { position: absolute; top: 2px; right: 0; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; display: grid; place-items: center; font: 700 10px/1 var(--font-ui); font-variant-numeric: tabular-nums; color: #fff; background: var(--text-muted); box-shadow: 0 0 0 2px var(--sidebar-solid, var(--bg)); }
+	.alerts-count { position: absolute; top: 2px; right: 0; min-width: 16px; height: 16px; padding: 0 4px; border-radius: calc(8px * var(--radius-scale, 1)); display: grid; place-items: center; font: 700 10px/1 var(--font-ui); font-variant-numeric: tabular-nums; color: var(--bg); background: var(--text-muted); box-shadow: 0 0 0 2px var(--sidebar-solid, var(--bg)); }
 	.alerts-count.bad { background: var(--fail, #d70015); }
 	.more { display: flex; flex-direction: column; gap: 16px; }
 	.more h3 { padding: 0 12px 4px; color: var(--text-muted); font: 600 12px/1.3 var(--font-ui); }
