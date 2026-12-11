@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"io/fs"
+	"log/slog"
 	"os"
 	"path"
 	"path/filepath"
@@ -94,6 +95,10 @@ func (r *run) title(it Item) (string, string) {
 			if !r.dry {
 				if n := r.recordQualities(id, t); n > 0 {
 					d = "already in the Library; the quality or release of " + strconv.Itoa(n) + " files was updated"
+				}
+				// Waiting files of a show imported before are placed too.
+				if n := r.placeWaiting(id, t); n > 0 {
+					d += "; " + strconv.Itoa(n) + " waiting files were placed by their air day and name"
 				}
 			}
 			if t.FourK != nil {
@@ -369,10 +374,14 @@ func (r *run) title(it Item) (string, string) {
 		fourKNote += note
 	}
 	placed := 0
-	if other != "" && !noFiles && fallback == "" {
-		// Read from the old app's list once: a file is placed only where its
-		// episode's air day and name agree with one here.
-		placed, _ = r.m.Library.PlaceByOldEpisodes(r.ctx, id, t.OldEpisodes, r.by)
+	if !noFiles && fallback == "" {
+		// The old app knows which episodes each file holds, and the details
+		// source here may number them otherwise: a file is tied only where an
+		// episode's air day and name agree.
+		var e error
+		if placed, e = r.m.Library.PlaceByOldEpisodes(r.ctx, id, lfID, t.Folder, t.OldEpisodes, true, r.by); e != nil {
+			slog.Warn("import: files not matched by the old app's episode list", "title", id, "error", e)
+		}
 	}
 	// The old app's season numbers are not this show's when its seasons
 	// differ, so its season choices are left out.
@@ -414,9 +423,9 @@ func (r *run) title(it Item) (string, string) {
 		}
 		r.attnTitle, r.here = id, other
 		d = seasonsNote(d, other, !noFiles && fallback == "")
-		if placed > 0 {
-			d = fmt.Sprintf("%s. %d of its files were placed, since their air day and name match an episode here", d, placed)
-		}
+	}
+	if placed > 0 {
+		d = fmt.Sprintf("%s. %d of its files were placed, since their air day and name match an episode here", d, placed)
 	}
 	d += fourKNote
 	d = skippedNote(d, musicSkipped)
