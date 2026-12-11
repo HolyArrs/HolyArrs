@@ -133,6 +133,8 @@ export default defineConfig({
 		// Trailers: the trailer pass looks titles up on a fake YouTube; the title hero plays the kept address, an age-restricted trailer gives way to the next, removed ones say so on screen, a title not looked up yet plays in YouTube's player.
 		// Check releases: other Pick rules keep the same window open; desktop and a 390-wide phone.
 		{ name: 'checkreleases', testMatch: '**/discover/check-releases.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
+		// #1972: a long custom quality set name keeps Lite, Standard and Best readable, desktop and phone.
+		{ name: 'qualityrow', testMatch: '**/discover/title-quality-row.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		{ name: 'checkreleases-phone', testMatch: '**/discover/check-releases.spec.ts', use: { ...devices['Pixel 7'], viewport: { width: 390, height: 844 } }, dependencies: ['setup'] },
 		{ name: 'trailers', testMatch: '**/metadata/trailers.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		// A router or VPN in fake-IP mode: Settings > Metadata names 198.18.x.x and the host to add, at desktop and phone width.

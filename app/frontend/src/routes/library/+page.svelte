@@ -11,7 +11,7 @@
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import { audienceOf } from '#lib/ui/title-status.ts';
 	import { densityLabels, loadDensity, loadPosterSize, posterLabels, saveDensity, savePosterSize, type Density, type PosterSize } from '#lib/ui/library-art.ts';
-	import { libraryGrid, libraryGridPath, createReloader, filters, matchesTitleQuery, ofKind, titleQuery, type Kind, readFilter, activeCount, filterCounts, loadColumns, loadSaved, saveSort, passes, saveColumns, saveSaved, sortTitles, sortsFor, startDir, chosenColumns, columnsFor, defaultSort, type Column, type FilterContext, type FilterState, type LibKind, type SavedFilter, type SortDir, type SortKey, detailLabels, loadPosterDetail, savePosterDetail, loadPosterDates, savePosterDates, type PosterDetail, rememberLibraryKind, partsNow, codecLabel, resolutionLabel, type CopySearchPreview, type CopySearchResult, statusCount, bulkSearchBody, folderFor, type BulkRemove, type RelinkResult, collectionTmdb, loadMissing, type MissingParts, forLater } from '#lib/mediafiles/index.ts';
+	import { gridWho, keptGrid, libraryGrid, libraryGridPath, createReloader, filters, matchesTitleQuery, ofKind, titleQuery, type Kind, readFilter, activeCount, filterCounts, loadColumns, loadSaved, saveSort, passes, saveColumns, saveSaved, sortTitles, sortsFor, startDir, chosenColumns, columnsFor, defaultSort, type Column, type FilterContext, type FilterState, type LibKind, type SavedFilter, type SortDir, type SortKey, detailLabels, loadPosterDetail, savePosterDetail, loadPosterDates, savePosterDates, type PosterDetail, rememberLibraryKind, partsNow, codecLabel, resolutionLabel, type CopySearchPreview, type CopySearchResult, statusCount, bulkSearchBody, folderFor, type BulkRemove, type RelinkResult, collectionTmdb, loadMissing, type MissingParts, forLater } from '#lib/mediafiles/index.ts';
 	import { episodeLabel, showProgress } from '#lib/shows/index.ts';
 	import { artistProgress, artistHref, UnmatchedMusicNote } from '#lib/music/index.ts';
 	import { DlFind, searchShortcut, dlTop } from '#lib/downloads/index.ts';
@@ -32,7 +32,7 @@
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import { appLocale, t as tr } from '#lib/core/i18n/i18n.svelte.ts';
 	import { shelfEntries, readKind, readLibrarySort, readLibraryView, readMissing, libraryAddress, glidePosters, readCollections, missingToAdd, eachTitle, bulkReport as report, refreshTitle, relinkReport } from '#lib/mediafiles/index.ts';
-	let titles = $state<TitleView[]>([]);
+	let titles = $state.raw<TitleView[]>([]);
 	let loaded = $state(false);
 	let error = $state('');
 	let searchError = $state('');
@@ -671,11 +671,19 @@
 		});
 	});
 	let loadedKind: Kind | '' = '', loadSeq = 0;
+	// Puts the kept list for a kind on screen; true when it needs no new read.
+	function showKept(k: Kind, onlyFresh = false): boolean {
+		const kept = keptGrid(api, k, gridWho());
+		if (!kept || (onlyFresh && !kept.fresh)) return false;
+		titles = kept.titles; myId = session.s.id; error = ''; loaded = true; loadRevision++;
+		if (kept.fresh) loadedKind = k, loadSeq++;
+		return kept.fresh;
+	}
 	async function load(forKind = kind): Promise<boolean> {
 		loadedKind = forKind;
 		const seq = ++loadSeq;
 		try {
-			const next = await libraryGrid(api, forKind);
+			const next = await libraryGrid(api, forKind, gridWho());
 			if (seq !== loadSeq || !mounted) return true;
 			titles = next; myId = session.s.id; error = ''; loadRevision++;
 			return true;
@@ -692,8 +700,8 @@
 		const k = kind;
 		if (!mounted || k === loadedKind) return;
 		reloader.reset();
-		if (!api.has(libraryGridPath(k))) loaded = false;
-		void load(k);
+		if (!keptGrid(api, k, gridWho()) && !api.has(libraryGridPath(k))) loaded = false;
+		untrack(() => showKept(k) || void load(k));
 	});
 	onMount(() => {
 		mounted = true;
@@ -708,7 +716,7 @@
 				lastOpenedId = Number.isSafeInteger(saved.titleId) && saved.titleId > 0 ? saved.titleId : null;
 			}
 		} catch { /* Start normally if a saved position is unavailable. */ }
-		void load(kind);
+		if (!showKept(kind, true)) void load(kind);
 		const offs = [live.on('title', reload), live.on('slot', reload), live.on('resync', reload)];
 		return () => {
 			offs.forEach((off) => off());
@@ -743,6 +751,7 @@
 			{#if filter.subs}<Chip label={tr('library.page.missingSubs')} selected onclick={() => setFilter({ subs: false })} onremove={() => setFilter({ subs: false })} />{/if}
 			{#if filter.watched}<Chip label={tr('mediafiles.watched.byAnyone')} selected onclick={() => setFilter({ watched: false })} onremove={() => setFilter({ watched: false })} />{/if}
 			{#if filter.copies}<Chip label={tr('mediafiles.copies.moreThanOne')} selected onclick={() => setFilter({ copies: false })} onremove={() => setFilter({ copies: false })} />{/if}
+			{#if filter.length}<Chip label={tr('mediafiles.sortFilter.lengthOff')} selected onclick={() => setFilter({ length: false })} onremove={() => setFilter({ length: false })} />{/if}
 			{#if q}<Chip label={tr('library.page.searchChip', { q })} selected onclick={clearSearch} onremove={clearSearch} />{/if}
 			{#if grouped}<Chip label={tr('library.page.grouped')} selected onclick={() => { groupSets = false; syncUrl(); }} onremove={() => { groupSets = false; syncUrl(); }} />{/if}
 			{#if grouped && missingMode !== 'off'}<Chip label={tr(missingMode === 'only' ? 'mediafiles.sortFilter.onlyMissing' : 'mediafiles.sortFilter.showMissing')} selected onclick={() => { missingMode = 'off'; syncUrl(); }} onremove={() => { missingMode = 'off'; syncUrl(); }} />{/if}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { abilities, categories, categoryLabel, developers, findPlugins, inTab, notices, platformLabel, safeLink, shownName, sortPlugins, reaches, pluginName, pluginState, shownVersion, noLockNotice, showsNoLockCard, showsNoLockTag, stateLabel } from './view.ts';
+import { abilities, categories, categoryLabel, developers, findPlugins, inTab, notices, platformLabel, safeLink, shownName, sortPlugins, reaches, pluginName, pluginState, shownVersion, noLockNotice, showsNoLockCard, showsNoLockTag, stateLabel, pluginAbout } from './view.ts';
 import { eventLabel, needLabel, newAbilities } from './view.ts';
 import { isNew, freshUpdate, trendingIds, shortDate, pluginIcon, devPicture, takesOwnerHosts, showsSigned } from './view.ts';
 import { approveSnapshot, folderChoices, scopeLine, scopeLines } from './view.ts';
@@ -265,5 +265,16 @@ describe('the media server scope', () => {
 	it('names it in the approval list', () => {
 		const p = { id: 'tofa', scope_groups: [{ id: 'media-servers', scopes: ['media-servers.provider'] }] } as unknown as Plugin;
 		expect(needLabel('scope:media-servers.provider', p)).toContain('Act as a media server');
+	});
+});
+
+describe('pluginAbout', () => {
+	const line = 'Search and download music albums from Internet Archive.';
+	const of = (id: string, description?: string) => pluginAbout({ id, description } as Plugin);
+	it('uses our line only while the signed English is unchanged', () => {
+		expect(of('archive', line)).toBe(line);
+		expect(of('archive', 'Something new.')).toBe('Something new.');
+		expect(of('unlisted', line)).toBe(line);
+		expect(of('archive')).toBe('');
 	});
 });

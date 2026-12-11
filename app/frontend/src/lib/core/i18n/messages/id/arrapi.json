@@ -57,6 +57,7 @@
 	"arrapi.keys.revoke": "Cabut",
 	"arrapi.ai.title": "Hubungkan aplikasi AI",
 	"arrapi.ai.startAgain": "Mulai lagi dari aplikasi AI kamu.",
+	"arrapi.ai.linkGone": "Tautan ini sudah kedaluwarsa atau tidak lengkap.",
 	"arrapi.ai.loading": "Memuat…",
 	"arrapi.ai.connected": "{name} terhubung",
 	"arrapi.ai.connectedBody": "Kembali ke {name}; kamu bisa menutup tab ini. Untuk memutuskannya nanti, cabut kuncinya di Pengaturan, Aplikasi AI.",

@@ -37,7 +37,7 @@
 	"settings.requests.plexFriends": "Cynnwys ffrindiau Plex",
 	"settings.requests.plexFriendsHint": "Ffrindiau a fewnforiwyd gennych o Plex. Darllenir eu rhestrau gwylio drwy eich cysylltiad Plex, ac mae Terfynau pob ffrind yn berthnasol.",
 	"settings.requests.plexFriendsNoLink": "Cysylltwch Plex yn Gosodiadau › Mewngofnodi yn gyntaf.",
-	"settings.requests.plexFriendsNone": "Neb wedi'u mewnforio o Plex eto.",
+	"settings.requests.plexFriendsNone": "Neb wedi'u mewnforio o Plex eto",
 	"settings.requests.plexFriendsRead": "Rhestr wylio wedi'i gwirio {when}",
 	"settings.requests.plexFriendsNotYet": "Rhestr wylio heb ei gwirio eto",
 	"settings.requests.plexFriendsAsked": "Ceisiadau: {n}",

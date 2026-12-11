@@ -57,6 +57,7 @@
 	"arrapi.keys.revoke": "ሰርዝ",
 	"arrapi.ai.title": "የAI መተግበሪያ ያገናኙ",
 	"arrapi.ai.startAgain": "ከAI መተግበሪያዎ እንደገና ይጀምሩ።",
+	"arrapi.ai.linkGone": "ይህ ማገናኛ ጊዜው አልፎበታል ወይም ያልተሟላ ነው።",
 	"arrapi.ai.loading": "በመጫን ላይ…",
 	"arrapi.ai.connected": "{name} ተገናኝቷል",
 	"arrapi.ai.connectedBody": "ወደ {name} ይመለሱ፤ ይህን ትር መዝጋት ይችላሉ። በኋላ ለማቋረጥ ቁልፉን በቅንብሮች፣ AI apps ስር ይሰርዙ።",

@@ -18,6 +18,7 @@ import (
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasepolicy"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 )
 
 // Searcher runs the search jobs.
@@ -60,6 +61,10 @@ type Searcher struct {
 	// outside download (0: the first that takes the protocol) and returns
 	// that Downloader's name. Nil: such Releases cannot be sent.
 	SendOutside func(ctx context.Context, downloaderID int64, protocol, name, link, infoHash string, src domain.Source) (string, error)
+
+	// SearchMovies looks films up by name and year, to tell apart films whose
+	// names differ little. Nil: not looked up.
+	SearchMovies func(ctx context.Context, name string, year int) ([]metadata.Movie, error)
 
 	// OnRecovered is told when a failing Source answers again. Nil: no one.
 	OnRecovered func(ctx context.Context)
@@ -401,6 +406,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 	var rels []mediafiles.ReleaseFacts
 	var vs []mediafiles.Verdict
 	c.listing, shows.listing = show, show
+	c.searched = true
 	judge := func(all []found) error {
 		var err error
 		if isShow {

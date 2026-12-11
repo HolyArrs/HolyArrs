@@ -57,6 +57,7 @@
 	"arrapi.keys.revoke": "Baliogabetu",
 	"arrapi.ai.title": "Konektatu AA aplikazio bat",
 	"arrapi.ai.startAgain": "Hasi berriro zure AA aplikaziotik.",
+	"arrapi.ai.linkGone": "Esteka hau iraungita dago edo osatu gabe dago.",
 	"arrapi.ai.loading": "Kargatzen…",
 	"arrapi.ai.connected": "Konektatuta: {name}",
 	"arrapi.ai.connectedBody": "Itzuli {name} aplikaziora; fitxa hau itxi dezakezu. Geroago deskonektatzeko, baliogabetu haren gakoa Ezarpenak, AA aplikazioak atalean.",

@@ -57,6 +57,7 @@
 	"arrapi.keys.revoke": "Anulo",
 	"arrapi.ai.title": "Lidh një aplikacion AI",
 	"arrapi.ai.startAgain": "Fillo sërish nga aplikacioni yt AI.",
+	"arrapi.ai.linkGone": "Kjo lidhje ka skaduar ose është e paplotë.",
 	"arrapi.ai.loading": "Po ngarkohet…",
 	"arrapi.ai.connected": "{name} është lidhur",
 	"arrapi.ai.connectedBody": "Kthehu te {name}; mund ta mbyllësh këtë skedë. Për ta shkëputur më vonë, anuloje çelësin te Cilësimet, Aplikacionet AI.",

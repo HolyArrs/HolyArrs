@@ -57,6 +57,7 @@
 	"arrapi.keys.revoke": "Revoca",
 	"arrapi.ai.title": "Connecta una app d'IA",
 	"arrapi.ai.startAgain": "Torna a començar des de la teva app d'IA.",
+	"arrapi.ai.linkGone": "Aquest enllaç ha caducat o està incomplet.",
 	"arrapi.ai.loading": "Carregant…",
 	"arrapi.ai.connected": "{name} està connectat",
 	"arrapi.ai.connectedBody": "Torna a {name}; pots tancar aquesta pestanya. Per desconnectar-lo més tard, revoca'n la clau a Configuració, Apps d'IA.",

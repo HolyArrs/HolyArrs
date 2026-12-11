@@ -29,7 +29,7 @@
 		still?: string;
 		keep_up_to_date?: boolean;
 		outside_order?: boolean;
-		slots: { id: number; state: string; state_label: string; reason?: string; file?: Record<string, any> | null; good_enough?: boolean; points?: number; good_enough_points?: number }[];
+		slots: { id: number; version_id?: number; state: string; state_label: string; reason?: string; file?: Record<string, any> | null; good_enough?: boolean; points?: number; good_enough_points?: number }[];
 	};
 
 	let {
@@ -40,8 +40,9 @@
 		manage = false,
 		show = null,
 		onchange,
-		ondelete
-	}: { open?: boolean; ep: SheetEpisode | null; titleId: number; tmdb?: string; manage?: boolean; show?: TitleView | null; onchange?: () => void; ondelete?: () => void } = $props();
+		ondelete,
+		version = ''
+	}: { open?: boolean; ep: SheetEpisode | null; titleId: number; tmdb?: string; manage?: boolean; show?: TitleView | null; onchange?: () => void; ondelete?: () => void; version?: string } = $props();
 
 	let story = $state('');
 	let events = $state<EventRecord[]>([]);
@@ -199,7 +200,7 @@
 
 			{#if fileFacts}
 				<article class="es-file">
-					<p class="es-badges"><b>{t('shows.sheet.file')}</b>{#each fileFacts.badges as b (b)}<span class="es-badge">{b}</span>{/each}</p>
+					<p class="es-badges"><b>{[t('shows.sheet.file'), version].filter(Boolean).join(' · ')}</b>{#each fileFacts.badges as b (b)}<span class="es-badge">{b}</span>{/each}</p>
 					<div class="es-tiles"><div><span>{t('shows.sheet.quality')}</span><b>{fileFacts.res || '—'}</b></div><div><span>{t('shows.sheet.size')}</span><b>{fileFacts.size || '—'}</b></div><div><span>{t('shows.sheet.added')}</span><b>{fileFacts.addedOn || '—'}</b></div></div>
 					{#if fileFacts.audio.length || fileFacts.subs.length}
 						<p class="es-langs">{#if fileFacts.audio.length}<span class="muted">{t('shows.sheet.audio')}</span>{#each fileFacts.audio as l (l)}<span class="es-lang">{l}</span>{/each}{/if}{#if fileFacts.subs.length}<span class="muted">{t('shows.sheet.subtitles')}</span>{#each fileFacts.subs as l (l)}<span class="es-lang">{l}</span>{/each}{/if}</p>
