@@ -27,5 +27,5 @@ export const versionRows = <E extends { slots: (PointsSlot & { version_id?: numb
 // A season's counts for one Version, when the server sent them; else the main Version's.
 export const seasonOf = <S extends { by_version?: Record<string, object> }>(se: S, versionId: number): S => (versionId && se.by_version?.[versionId] ? { ...se, ...se.by_version[versionId] } : se);
 
-// A season search or release list for the Version picked; every Version with none picked.
+// A season's release list for the Version picked; every Version with none picked.
 export const versionScope = (body: Record<string, unknown>, versionId: number) => (versionId ? { ...body, version_id: versionId } : body);

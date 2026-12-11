@@ -131,6 +131,12 @@ test('the Versions card on a phone', async ({ browser }) => {
 	await expect(sw.getByRole('radio', { name: 'Main' })).toBeChecked();
 	await sw.getByRole('radio', { name: '4K' }).click();
 	await expect(sw.getByRole('radio', { name: '4K' })).toBeChecked();
+	// Arrow keys move the pick and the focus, as in any radio group.
+	await phone.keyboard.press('ArrowLeft');
+	await expect(sw.getByRole('radio', { name: 'Main' })).toBeChecked();
+	await expect(sw.getByRole('radio', { name: 'Main' })).toBeFocused();
+	await phone.keyboard.press('ArrowLeft');
+	await expect(sw.getByRole('radio', { name: '4K' })).toBeChecked();
 	await noSidewaysScroll(phone);
 	await axe(phone, 'show Versions on a phone');
 	await ctx.close();

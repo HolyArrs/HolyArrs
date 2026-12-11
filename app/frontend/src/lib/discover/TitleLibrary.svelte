@@ -23,7 +23,7 @@
 	import { api, message } from '#lib/core/api.ts';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import { session } from '#lib/core/session.svelte.ts';
-	import type { LibraryFolder, PickRulesView, TitleView } from '#lib/core/types.ts';
+	import type { LibraryFolder, PickRulesView, SeasonSummary, TitleView } from '#lib/core/types.ts';
 	import { bytes, ago, date } from '#lib/core/format.ts';
 	import { orderLabel, splitOutside } from './episode-groups.ts';
 	import { EpisodeOrder } from './episode-order.svelte.ts';
@@ -62,6 +62,8 @@
 	}
 	// The episode with every Version's copy, so the open sheet follows a later switch.
 	const rawEp = (e: SheetEpisode) => Object.values(sl.eps).flat().find((x) => x.id === e.id) ?? e;
+	// Get the missing episodes looks for every Version, so it stays on while any of them misses one.
+	const anyMissing = (se: SeasonSummary) => se.missing > 0 || Object.values(se.by_version ?? {}).some((c) => c.missing > 0);
 	const verLabel = $derived(owned?.versions?.find((v) => v.id === ver)?.label ?? '');
 	const sl = new SeasonLists(() => ({ id: owned?.id, seasons: owned?.show?.seasons, rev: own.episodesRev, manage }));
 	const below = $derived(manage ? Object.values(sl.eps).flat().map((x) => onlyVersion(x, ver)).filter(belowGoodEnough).length : 0);
@@ -444,10 +446,10 @@
 								</button>
 								{#if manage}
 									<span class="lib-sr-acts">
-										<button type="button" class="lib-ico" title={t('discover.titleLibrary.getTheMissingEpisodes')} aria-label={t('discover.titleLibrary.getTheMissingEpisodes2', { number: se.number })} disabled={!se.missing || busyAction === `s${se.number}`} onclick={() => epSearch(versionScope({ season: se.number }, ver), `s${se.number}`, t('discover.titleOwned.searchingFor', { name: o.name }), { body: t('discover.titleLibrary.seasonN', { n: se.number }), season: se.number })}><Icon name="search" size={15} /></button>
+										<button type="button" class="lib-ico" title={t('discover.titleLibrary.getTheMissingEpisodes')} aria-label={t('discover.titleLibrary.getTheMissingEpisodes2', { number: se.number })} disabled={!anyMissing(se) || busyAction === `s${se.number}`} onclick={() => epSearch({ season: se.number }, `s${se.number}`, t('discover.titleOwned.searchingFor', { name: o.name }), { body: t('discover.titleLibrary.seasonN', { n: se.number }), season: se.number })}><Icon name="search" size={15} /></button>
 										<button type="button" class="lib-ico" title={t('discover.titleLibrary.chooseAReleaseFor')} aria-label={t('discover.titleLibrary.chooseAReleaseFor2', { number: se.number })} onclick={() => own.openPick({ label: [se.number === 0 ? t('discover.titleLibrary.specials') : t('discover.titleLibrary.seasonN', { n: se.number }), verLabel].filter(Boolean).join(' · '), query: `season=${se.number}${ver ? `&version_id=${ver}` : ''}`, body: versionScope({ season: se.number }, ver) })}><Icon name="grid" size={15} /></button>
 										<button type="button" class="lib-ico" title={t('discover.titleLibrary.seasonTools')} aria-label={t('discover.titleLibrary.seasonTools2', { number: se.number })} onclick={() => openTools(o.id, se.number)}><Icon name="more" size={15} /></button>
-										<span class="lib-sr-more"><Menu label={t('discover.titleLibrary.seasonTools2', { number: se.number })} variant="icon" icon="more" align="end" width={240} items={[{ label: t('discover.titleLibrary.getTheMissingEpisodes'), icon: 'search', disabled: !se.missing || busyAction === `s${se.number}`, onselect: () => epSearch(versionScope({ season: se.number }, ver), `s${se.number}`, t('discover.titleOwned.searchingFor', { name: o.name }), { body: t('discover.titleLibrary.seasonN', { n: se.number }), season: se.number }) }, { label: t('discover.titleLibrary.chooseAReleaseFor'), icon: 'grid', onselect: () => own.openPick({ label: [se.number === 0 ? t('discover.titleLibrary.specials') : t('discover.titleLibrary.seasonN', { n: se.number }), verLabel].filter(Boolean).join(' · '), query: `season=${se.number}${ver ? `&version_id=${ver}` : ''}`, body: versionScope({ season: se.number }, ver) }) }, { label: t('discover.titleLibrary.seasonTools'), icon: 'more', onselect: () => openTools(o.id, se.number) }]} /></span>
+										<span class="lib-sr-more"><Menu label={t('discover.titleLibrary.seasonTools2', { number: se.number })} variant="icon" icon="more" align="end" width={240} items={[{ label: t('discover.titleLibrary.getTheMissingEpisodes'), icon: 'search', disabled: !anyMissing(se) || busyAction === `s${se.number}`, onselect: () => epSearch({ season: se.number }, `s${se.number}`, t('discover.titleOwned.searchingFor', { name: o.name }), { body: t('discover.titleLibrary.seasonN', { n: se.number }), season: se.number }) }, { label: t('discover.titleLibrary.chooseAReleaseFor'), icon: 'grid', onselect: () => own.openPick({ label: [se.number === 0 ? t('discover.titleLibrary.specials') : t('discover.titleLibrary.seasonN', { n: se.number }), verLabel].filter(Boolean).join(' · '), query: `season=${se.number}${ver ? `&version_id=${ver}` : ''}`, body: versionScope({ season: se.number }, ver) }) }, { label: t('discover.titleLibrary.seasonTools'), icon: 'more', onselect: () => openTools(o.id, se.number) }]} /></span>
 									</span>
 								{/if}
 							</div>
