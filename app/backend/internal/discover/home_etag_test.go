@@ -8,7 +8,9 @@ import (
 	"testing"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/parts"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 )
 
@@ -48,10 +50,9 @@ func TestHomePreQueryETagShortCircuitsAndInvalidatesOnWrite(t *testing.T) {
 		t.Fatalf("repeat GET: status=%d body=%d, want 304 empty", rec2.Code, rec2.Body.Len())
 	}
 
-	// 3. After a main DB write, MainTag advances -> same If-None-Match gets 200 with a new ETag.
+	// 3. After a write that changes Home, the same If-None-Match gets 200 with a new ETag.
 	if err := s.Write(context.Background(), func(tx *sql.Tx) error {
-		_, err := tx.Exec(`INSERT OR REPLACE INTO settings (grp, key, value, created_at, created_by, updated_at, updated_by)
-			VALUES ('this_app', 'k', 'v', '2026-01-01T00:00:00Z', '{"kind":"system"}', '2026-01-01T00:00:00Z', '{"kind":"system"}')`)
+		_, err := database.Insert(tx, "titles", &mediafiles.Title{Kind: "movie", Name: "New", SortName: "new", MetadataSource: "tmdb", WhyAdded: "by_hand", State: "active", NewPartsPolicy: "all", ReleaseGate: "released", GateDriver: "none", Status: "released"}, domain.System)
 		return err
 	}); err != nil {
 		t.Fatal(err)

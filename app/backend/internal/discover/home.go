@@ -150,7 +150,7 @@ func (h *Handlers) home(w http.ResponseWriter, r *http.Request) {
 		strings.Join(kinds, ","),
 		fmt.Sprintf("%d", now.UTC().Truncate(time.Minute).Unix()),
 	)
-	if webserver.NotModified(w, r, tag) {
+	if webserver.Unchanged(w, r, tag) {
 		return
 	}
 	run := func(f func() error) {
@@ -207,7 +207,7 @@ func (h *Handlers) home(w http.ResponseWriter, r *http.Request) {
 	}
 	soon = kept
 	has := homeHas{Empty: titles == 0 && asked == 0, Attention: failed > 0, Arrived: len(arrived) > 0, NewSeason: len(seasons) > 0, Following: len(following) > 0, Soon: len(soon) > 0}
-	webserver.WriteJSONWithTag(w, r, tag, map[string]any{
+	webserver.WriteKeyedJSON(w, r, tag, map[string]any{
 		"rows": homeRows(v, has), "owner": v.Owner, "kid": v.Kid,
 		"arrived": arrived, "new_seasons": seasons, "following": following, "soon": soon,
 		"ask_progress": progress, "library": library,

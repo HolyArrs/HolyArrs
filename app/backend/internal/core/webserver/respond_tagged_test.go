@@ -15,8 +15,8 @@ func TestTagForAndNotModified(t *testing.T) {
 
 	rec := httptest.NewRecorder()
 	req := httptest.NewRequest(http.MethodGet, "/api/v1/titles?kind=movie", nil)
-	WriteJSONWithTag(rec, req, tag, map[string]any{"titles": []int{1, 2}})
-	if rec.Code != http.StatusOK || rec.Header().Get("ETag") != tag {
+	WriteKeyedJSON(rec, req, tag, map[string]any{"titles": []int{1, 2}})
+	if rec.Code != http.StatusOK || rec.Header().Get("ETag") == "" {
 		t.Fatalf("first response: code=%d etag=%q want 200 %q", rec.Code, rec.Header().Get("ETag"), tag)
 	}
 
@@ -48,5 +48,35 @@ func TestTagForAndNotModified(t *testing.T) {
 	}
 	if rec4.Header().Get("ETag") != "" {
 		t.Fatalf("expected empty ETag when NotModified=false, got %q", rec4.Header().Get("ETag"))
+	}
+}
+
+func TestUnchangedKeepsBodyETagAcrossKeys(t *testing.T) {
+	t.Parallel()
+	do := func(key, inm string, body any) *httptest.ResponseRecorder {
+		rec := httptest.NewRecorder()
+		req := httptest.NewRequest(http.MethodGet, "/x", nil)
+		req.Header.Set("If-None-Match", inm)
+		if !Unchanged(rec, req, key) {
+			WriteKeyedJSON(rec, req, key, body)
+		}
+		return rec
+	}
+	first := do("keep-1", "", "a")
+	tag := first.Header().Get("ETag")
+	if first.Code != http.StatusOK || tag == "" {
+		t.Fatalf("first: %d %q", first.Code, tag)
+	}
+	// Same key: 304 before the body is built (a different body proves it).
+	if got := do("keep-1", tag, "never built"); got.Code != http.StatusNotModified {
+		t.Fatalf("same key: %d", got.Code)
+	}
+	// New key (next minute or a write), same body: still 304, nothing sent.
+	if got := do("keep-2", tag, "a"); got.Code != http.StatusNotModified || got.Body.Len() != 0 {
+		t.Fatalf("new key same body: %d %d", got.Code, got.Body.Len())
+	}
+	// New key, changed body: sent.
+	if got := do("keep-3", tag, "b"); got.Code != http.StatusOK || got.Header().Get("ETag") == tag {
+		t.Fatalf("changed body: %d", got.Code)
 	}
 }

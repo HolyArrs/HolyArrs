@@ -94,18 +94,14 @@ func (a *handlers) listTitles(w http.ResponseWriter, r *http.Request) {
 	if !wantBrief {
 		tag = a.titlesTag(r)
 		webserver.CacheHeaders(w, "", false)
-		if webserver.NotModified(w, r, tag) {
+		if webserver.Unchanged(w, r, tag) {
 			return
 		}
 	}
 	if kind != "" {
 		if p, ok := parts.ForTitleKind(kind); ok && !a.partIsOn(p) && !a.s.Parts.SafeMode {
 			webserver.CacheHeaders(w, "", false)
-			if tag != "" {
-				webserver.WriteJSONWithTag(w, r, tag, map[string]any{"titles": []TitleView{}})
-			} else {
-				webserver.WriteTaggedJSON(w, r, map[string]any{"titles": []TitleView{}})
-			}
+			webserver.WriteKeyedJSON(w, r, tag, map[string]any{"titles": []TitleView{}})
 			return
 		}
 	}
@@ -127,7 +123,7 @@ func (a *handlers) listTitles(w http.ResponseWriter, r *http.Request) {
 	}
 	if len(ts) == 0 {
 		webserver.CacheHeaders(w, "", false)
-		webserver.WriteJSONWithTag(w, r, tag, map[string]any{"titles": []TitleView{}})
+		webserver.WriteKeyedJSON(w, r, tag, map[string]any{"titles": []TitleView{}})
 		return
 	}
 	// A narrow search reads facts for its matches only; a wide one (over
@@ -202,10 +198,10 @@ func (a *handlers) listTitles(w http.ResponseWriter, r *http.Request) {
 	}
 	webserver.CacheHeaders(w, "", false)
 	if wantGrid {
-		webserver.WriteJSONWithTag(w, r, tag, map[string]any{"titles": grid})
+		webserver.WriteKeyedJSON(w, r, tag, map[string]any{"titles": grid})
 		return
 	}
-	webserver.WriteJSONWithTag(w, r, tag, map[string]any{"titles": out})
+	webserver.WriteKeyedJSON(w, r, tag, map[string]any{"titles": out})
 }
 
 func (a *handlers) titleID(w http.ResponseWriter, r *http.Request) (mediafiles.Title, bool) {

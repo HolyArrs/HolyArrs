@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"strconv"
 	"strings"
+	"sync"
 )
 
 // TagFor hashes parts into a quoted ETag. Length-prefixing prevents boundary
@@ -53,37 +54,54 @@ func NotModified(w http.ResponseWriter, r *http.Request, tag string) bool {
 	return true
 }
 
-// WriteJSONWithTag writes v with a precomputed ETag without buffering and
-// hashing the serialized body a second time.
-func WriteJSONWithTag(w http.ResponseWriter, r *http.Request, tag string, v any) {
-	if NotModified(w, r, tag) {
+// seen maps a request's inputs (a TagFor of the data revision, the viewer
+// and the query) to the ETag of the body last built from them.
+var seen = struct {
+	sync.Mutex
+	tags map[string]string
+}{tags: map[string]string{}}
+
+// seenMax bounds seen; past it the map starts over.
+const seenMax = 1024
+
+// Unchanged answers 304 without building the reply when the browser already
+// holds the body built from the same key.
+func Unchanged(w http.ResponseWriter, r *http.Request, key string) bool {
+	seen.Lock()
+	tag := seen.tags[key]
+	seen.Unlock()
+	return NotModified(w, r, tag)
+}
+
+// WriteKeyedJSON is WriteTaggedJSON that remembers the body's ETag under key.
+// The ETag stays a hash of the body, so an unchanged reply is still a 304
+// after the key moves on (a new minute, or a write elsewhere).
+func WriteKeyedJSON(w http.ResponseWriter, r *http.Request, key string, v any) {
+	tag := WriteTaggedJSON(w, r, v)
+	if key == "" || tag == "" {
 		return
 	}
-	h := w.Header()
-	if tag != "" {
-		h.Set("ETag", tag)
+	seen.Lock()
+	defer seen.Unlock()
+	if len(seen.tags) >= seenMax {
+		clear(seen.tags)
 	}
-	if h.Get("Cache-Control") == "" {
-		h.Set("Cache-Control", "private, no-cache")
-	}
-	h.Set("Content-Type", "application/json")
-	w.WriteHeader(http.StatusOK)
-	_ = json.NewEncoder(w).Encode(v)
+	seen.tags[key] = tag
 }
 
 // WriteTaggedJSON writes v with an ETag (a hash of the body) and, unless
 // the handler set its own, "private, no-cache", so the browser keeps the
 // answer and revalidates it; a matching If-None-Match gets 304.
-func WriteTaggedJSON(w http.ResponseWriter, r *http.Request, v any) {
+func WriteTaggedJSON(w http.ResponseWriter, r *http.Request, v any) string {
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(v); err != nil {
 		Internal(w, "webserver", err)
-		return
+		return ""
 	}
 	sum := sha256.Sum256(buf.Bytes())
 	tag := `"` + hex.EncodeToString(sum[:12]) + `"`
 	if NotModified(w, r, tag) {
-		return
+		return tag
 	}
 	h := w.Header()
 	h.Set("ETag", tag)
@@ -93,4 +111,5 @@ func WriteTaggedJSON(w http.ResponseWriter, r *http.Request, v any) {
 	h.Set("Content-Type", "application/json")
 	w.WriteHeader(http.StatusOK)
 	_, _ = w.Write(buf.Bytes())
+	return tag
 }
