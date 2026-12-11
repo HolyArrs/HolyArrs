@@ -248,3 +248,41 @@ func TestSuperSubtitlesDownloadGuards(t *testing.T) {
 		t.Fatalf("expected HTML response to be rejected, got: %v", err)
 	}
 }
+
+// The site lists many films and some shows with their original title in
+// brackets, like "Parasite (Gisaengchung) (2019)" or "Dark Angel (UK) (2016)".
+func TestSuperSubtitlesNameWithOriginalTitle(t *testing.T) {
+	for _, c := range []struct {
+		site, title string
+		want        bool
+	}{
+		{"Parasite (Gisaengchung)", "Parasite", true},
+		{"Parasite (Gisaengchung)", "Gisaengchung", true},
+		{"Amélie (Le fabuleux destin d'Amélie Poulain)", "Amélie", true},
+		{"Bound by Honor (aka. Blood In Blood Out)", "Blood In Blood Out", true},
+		{"Bound by Honor (aka. Blood In Blood Out)", "Bound by Honor", true},
+		{"Dark Angel (UK)", "Dark Angel", true},
+		{"Inception", "Inception", true},
+		{"Inception - The Making of", "Inception", false},
+		{"Parasite (Gisaengchung)", "Parasite Dolls", false},
+		{"()", "", false},
+	} {
+		if got := ssNameMatches(c.site, c.title); got != c.want {
+			t.Errorf("ssNameMatches(%q, %q) = %v, want %v", c.site, c.title, got, c.want)
+		}
+	}
+	entries := []ssAutoEntry{{Name: "Dark Angel (2000)", ID: "1"}, {Name: "Dark Angel (UK) (2016)", ID: "2"}}
+	if id := ssMatchShow(entries, "Dark Angel", 2016); id != "2" {
+		t.Fatalf("show with a bracketed country picked %q, want 2", id)
+	}
+}
+
+func TestSuperSubtitlesMovieWithOriginalTitle(t *testing.T) {
+	page := strings.ReplaceAll(ssMovieHTML, "Inception (2010) (NF.WEBRip, 1080p-HiDt)", "Parasite (Gisaengchung) (2019) (BDRip-REGRET, 1080p-REGRET)")
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { _, _ = w.Write([]byte(page)) }))
+	defer srv.Close()
+	got, err := newTestSuperSubtitles(t, srv).Search(context.Background(), Query{Kind: "movie", Title: "Parasite", Year: 2019, Languages: []string{"en"}})
+	if err != nil || len(got) != 1 || got[0].Year != 2019 || len(got[0].ReleaseNames) != 2 {
+		t.Fatalf("got %+v, %v", got, err)
+	}
+}

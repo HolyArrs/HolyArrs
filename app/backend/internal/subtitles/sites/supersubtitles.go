@@ -49,7 +49,8 @@ var (
 	ssShowYear  = regexp.MustCompile(`\s*\(\s*([0-9]{4})\s*\)\s*$`)
 	ssEpisodeRe = regexp.MustCompile(`(?i)\s+-\s+([0-9]{1,3})\s*[x×]\s*([0-9]{1,4})(?:\s+-\s+.*)?$`)
 	ssSeasonRe  = regexp.MustCompile(`(?i)\s*\(\s*Season\s+([0-9]{1,3})\s*\)\s*$`)
-	ssAkaRe     = regexp.MustCompile(`(?i)\s*\(\s*aka\.?\s+[^)]*\)\s*`)
+	ssParenRe   = regexp.MustCompile(`\(([^()]*)\)`)
+	ssAkaRe     = regexp.MustCompile(`(?i)^aka\.?\s+`)
 	ssDigitsRe  = regexp.MustCompile(`^[0-9]{1,15}$`)
 )
 
@@ -133,8 +134,7 @@ func ssMatchShow(entries []ssAutoEntry, title string, year int) string {
 			continue
 		}
 		name, y := ssSplitNameYear(e.Name)
-		clean := strings.TrimSpace(ssAkaRe.ReplaceAllString(name, " "))
-		if !sameName(name, title) && !sameName(clean, title) {
+		if !ssNameMatches(name, title) {
 			continue
 		}
 		if year > 0 && y > 0 {
@@ -148,6 +148,29 @@ func ssMatchShow(entries []ssAutoEntry, title string, year int) string {
 		}
 	}
 	return fallback
+}
+
+// ssNameMatches says whether a name as the site lists it is the asked title.
+// The site often adds the original title or a country in brackets, as in
+// "Parasite (Gisaengchung)", "Dark Angel (UK)" or "Bound by Honor (aka. Blood
+// In Blood Out)", so the name without its brackets and each bracketed name
+// count too.
+func ssNameMatches(name, title string) bool {
+	if sameName(name, title) {
+		return true
+	}
+	if !strings.Contains(name, "(") {
+		return false
+	}
+	if sameName(ssParenRe.ReplaceAllString(name, " "), title) {
+		return true
+	}
+	for _, m := range ssParenRe.FindAllStringSubmatch(name, -1) {
+		if sameName(ssAkaRe.ReplaceAllString(strings.TrimSpace(m[1]), ""), title) {
+			return true
+		}
+	}
+	return false
 }
 
 type ssRow struct {
@@ -373,8 +396,7 @@ func (s *supersubtitles) Search(ctx context.Context, q Query) ([]Candidate, erro
 
 		if q.Kind == "movie" {
 			name, y := ssSplitNameYear(head)
-			clean := strings.TrimSpace(ssAkaRe.ReplaceAllString(name, " "))
-			if !sameName(name, q.Title) && !sameName(clean, q.Title) {
+			if !ssNameMatches(name, q.Title) {
 				continue
 			}
 			if q.Year > 0 && y > 0 && (y < q.Year-1 || y > q.Year+1) {
