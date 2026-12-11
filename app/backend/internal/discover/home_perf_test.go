@@ -193,3 +193,49 @@ func TestHomeComingSoonAndArrivalsPerf(t *testing.T) {
 		t.Errorf("Coming soon reaches slots through slots_state: %s", soonPlan)
 	}
 }
+
+func TestHomeNewSeasonsUsesItemsAirIndex(t *testing.T) {
+	t.Parallel()
+	s, err := database.Open(t.TempDir(), database.Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = s.Close() })
+
+	now := time.Date(2026, 12, 11, 12, 0, 0, 0, time.UTC)
+	from := database.FormatTime(now.AddDate(0, 0, -homeSeasonDays))
+	until := database.FormatTime(now.AddDate(0, 0, homeSeasonDays))
+	where := "t.state != 'removed' AND t.kind IN ('movie','show','artist')"
+
+	rows, err := s.Read().QueryContext(context.Background(), `EXPLAIN QUERY PLAN
+		SELECT t.id, t.name, t.year, t.backdrop, t.logo, t.artwork, p.number, min(i.air_date) AS first, i.air_timed, i.air_day
+		FROM parts p JOIN titles t ON t.id = p.title_id JOIN items i ON i.part_id = p.id
+		WHERE p.id IN (SELECT DISTINCT part_id FROM items WHERE kind = 'episode' AND part_id IS NOT NULL AND air_date >= ? AND air_date <= ?)
+		AND p.kind = 'season' AND p.number > 1 AND t.kind = 'show' AND i.air_date IS NOT NULL AND `+where+`
+		GROUP BY p.id HAVING first >= ? AND first <= ?
+		ORDER BY first DESC, t.id`, from, until, from, until)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer rows.Close()
+
+	var plan []string
+	usesItemsAir := false
+	for rows.Next() {
+		var id, parent, notused int
+		var detail string
+		if err := rows.Scan(&id, &parent, &notused, &detail); err != nil {
+			t.Fatal(err)
+		}
+		plan = append(plan, detail)
+		if strings.Contains(detail, "USING INDEX items_air") {
+			usesItemsAir = true
+		}
+	}
+	if err := rows.Err(); err != nil {
+		t.Fatal(err)
+	}
+	if !usesItemsAir {
+		t.Fatalf("homeNewSeasons plan does not use items_air index:\n%s", strings.Join(plan, "\n"))
+	}
+}

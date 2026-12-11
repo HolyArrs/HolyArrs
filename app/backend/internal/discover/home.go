@@ -157,9 +157,9 @@ func (h *Handlers) home(w http.ResponseWriter, r *http.Request) {
 		}()
 	}
 	run(func() error {
-		return db.QueryRowContext(ctx, "SELECT count(*) FROM titles WHERE state != 'removed'").Scan(&titles)
+		return db.QueryRowContext(ctx, "SELECT EXISTS(SELECT 1 FROM titles WHERE state != 'removed')").Scan(&titles)
 	})
-	run(func() error { return db.QueryRowContext(ctx, "SELECT count(*) FROM asks").Scan(&asked) })
+	run(func() error { return db.QueryRowContext(ctx, "SELECT EXISTS(SELECT 1 FROM asks)").Scan(&asked) })
 	run(func() (err error) { arrived, err = homeArrivals(ctx, db, where, args, now); return })
 	run(func() (err error) { seasons, err = homeNewSeasons(ctx, db, where, args, now); return })
 	if !v.Kid {
@@ -169,11 +169,11 @@ func (h *Handlers) home(w http.ResponseWriter, r *http.Request) {
 	run(func() (err error) { progress, err = homeAskProgress(ctx, db, me); return })
 	if v.Owner {
 		run(func() error {
-			return db.QueryRowContext(ctx, "SELECT count(*) FROM slots WHERE state = 'failed'").Scan(&failed)
+			return db.QueryRowContext(ctx, "SELECT EXISTS(SELECT 1 FROM slots WHERE state = 'failed')").Scan(&failed)
 		})
 		if !signed || who.Has(webserver.PermSettings) {
 			run(func() error {
-				return db.QueryRowContext(ctx, "SELECT count(*) FROM health_checks WHERE confirmed != 'ok'").Scan(&sick)
+				return db.QueryRowContext(ctx, "SELECT EXISTS(SELECT 1 FROM health_checks WHERE confirmed != 'ok')").Scan(&sick)
 			})
 		}
 	}
@@ -310,7 +310,7 @@ func homeLibraryCounts(ctx context.Context, db *sql.DB, where string, args []any
 // with a plain line (Movie, Show, Music).
 func homeArrivals(ctx context.Context, db *sql.DB, where string, args []any, now time.Time) ([]HomeCard, error) {
 	cut := database.FormatTime(now.AddDate(0, 0, -homeArrivedDays))
-	rows, err := db.QueryContext(ctx, `SELECT DISTINCT t.id, t.kind, t.name, t.year, t.backdrop, t.logo, t.artwork, t.created_at,
+	rows, err := db.QueryContext(ctx, `SELECT t.id, t.kind, t.name, t.year, t.backdrop, t.logo, t.artwork, t.created_at,
 			i.id, COALESCE(p.id, 0), COALESCE(p.number, 0), COALESCE(p.name, ''), f.added_at
 		FROM slots s JOIN files f ON f.id = s.file_id JOIN items i ON i.id = s.item_id
 		JOIN titles t ON t.id = i.title_id LEFT JOIN parts p ON p.id = i.part_id
@@ -365,11 +365,60 @@ func homeArrivals(ctx context.Context, db *sql.DB, where string, args []any, now
 		return nil, err
 	}
 	rows.Close()
+	// Pre-fetch aired episode counts for all show cards in one query instead of
+	// running one query per show card.
+	if len(order) > homeCardsMax {
+		order = order[:homeCardsMax]
+	}
+	topPartID := map[int64]int64{}
+	var showPartIDs []int64
+	for _, id := range order {
+		g := groups[id]
+		if g.card.Kind != "show" {
+			continue
+		}
+		var topID int64
+		var top *part
+		for _, pid := range g.order {
+			if p := g.parts[pid]; top == nil || p.number > top.number {
+				top, topID = p, pid
+			}
+		}
+		if top != nil && topID != 0 {
+			topPartID[id] = topID
+			showPartIDs = append(showPartIDs, topID)
+		}
+	}
+	airedByPart := map[int64]int{}
+	if len(showPartIDs) > 0 {
+		raw, err := json.Marshal(showPartIDs)
+		if err != nil {
+			return nil, err
+		}
+		ar, err := db.QueryContext(ctx, `SELECT i.part_id, count(*) FROM items i
+			WHERE i.part_id IN (SELECT value FROM json_each(?)) AND i.air_date IS NOT NULL AND i.air_date <= ?
+			GROUP BY i.part_id`, string(raw), database.FormatTime(now))
+		if err != nil {
+			return nil, err
+		}
+		for ar.Next() {
+			var pid int64
+			var cnt int
+			if err := ar.Scan(&pid, &cnt); err != nil {
+				ar.Close()
+				return nil, err
+			}
+			airedByPart[pid] = cnt
+		}
+		if err := ar.Err(); err != nil {
+			ar.Close()
+			return nil, err
+		}
+		ar.Close()
+	}
+
 	out := []HomeCard{}
 	for _, id := range order {
-		if len(out) == homeCardsMax {
-			break
-		}
 		g := groups[id]
 		c := g.card
 		c.Key = fmt.Sprintf("a%d", id)
@@ -387,12 +436,7 @@ func homeArrivals(ctx context.Context, db *sql.DB, where string, args []any, now
 				c.Line = "Show" // nothing new in the last two weeks
 				break
 			}
-			var aired int
-			if err := db.QueryRowContext(ctx, `SELECT count(*) FROM items i JOIN parts p ON p.id = i.part_id
-				WHERE i.title_id = ? AND p.kind = 'season' AND p.number = ? AND i.air_date IS NOT NULL AND i.air_date <= ?`,
-				id, top.number, database.FormatTime(now)).Scan(&aired); err != nil {
-				return nil, err
-			}
+			aired := airedByPart[topPartID[id]]
 			newCount := len(top.items)
 			c.Season = top.number
 			c.Href += fmt.Sprintf("?season=%d", top.number)
@@ -452,11 +496,18 @@ func homeArtistLine(n int, albums []homeAlbum) string {
 func homeNewSeasons(ctx context.Context, db *sql.DB, where string, args []any, now time.Time) ([]HomeCard, error) {
 	from, until := database.FormatTime(now.AddDate(0, 0, -homeSeasonDays)), database.FormatTime(now.AddDate(0, 0, homeSeasonDays))
 	// The bare air_timed and air_day come from the first episode's row (the one min picks).
+	// Pre-filter candidate season parts via items_air so SQLite does not group
+	// every season of every show in the Library before applying HAVING.
+	qArgs := make([]any, 0, len(args)+4)
+	qArgs = append(qArgs, from, until)
+	qArgs = append(qArgs, args...)
+	qArgs = append(qArgs, from, until)
 	rows, err := db.QueryContext(ctx, `SELECT t.id, t.name, t.year, t.backdrop, t.logo, t.artwork, p.number, min(i.air_date) AS first, i.air_timed, i.air_day
 		FROM parts p JOIN titles t ON t.id = p.title_id JOIN items i ON i.part_id = p.id
-		WHERE p.kind = 'season' AND p.number > 1 AND t.kind = 'show' AND i.air_date IS NOT NULL AND `+where+`
+		WHERE p.id IN (SELECT DISTINCT part_id FROM items WHERE kind = 'episode' AND part_id IS NOT NULL AND air_date >= ? AND air_date <= ?)
+		AND p.kind = 'season' AND p.number > 1 AND t.kind = 'show' AND i.air_date IS NOT NULL AND `+where+`
 		GROUP BY p.id HAVING first >= ? AND first <= ?
-		ORDER BY first DESC, t.id`, append(args, from, until)...)
+		ORDER BY first DESC, t.id`, qArgs...)
 	if err != nil {
 		return nil, err
 	}
