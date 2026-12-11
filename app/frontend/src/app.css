@@ -97,6 +97,10 @@ img {
 	display: block;
 	max-width: 100%;
 }
+/* A cover the page hides after it fails to load stays hidden, even where a component sets its own display. */
+img[hidden] {
+	display: none !important;
+}
 .mono {
 	font-family: var(--font-mono);
 }
