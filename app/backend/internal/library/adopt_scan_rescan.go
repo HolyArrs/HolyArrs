@@ -8,6 +8,7 @@ import (
 	"os"
 	"path"
 	"path/filepath"
+	"reflect"
 	"slices"
 	"strings"
 
@@ -31,6 +32,49 @@ func (s *Service) withRescanLocks(ctx context.Context, fn func() error) error {
 	}
 	defer unlock()
 	return fn()
+}
+
+// lockFree marks a point where a rescan holds no lock; tests change things there.
+func (s *Service) lockFree(stage string) {
+	if s.rescanPaused != nil {
+		s.rescanPaused(stage)
+	}
+}
+
+// rescanBatch is how many files one lock window of a rescan writes.
+const rescanBatch = 100
+
+// unchangedFile reads f again and says whether it is as the rescan saw it:
+// same state, path and facts, its Version still in Library folder lfID and
+// its title not removed.
+func (s *Service) unchangedFile(ctx context.Context, f mediafiles.File, lfID int64) (mediafiles.File, bool, error) {
+	var cur mediafiles.File
+	if err := database.Get(ctx, s.Store.Read(), "files", f.ID, &cur); err != nil {
+		if errors.Is(err, database.ErrNotFound) {
+			return cur, false, nil
+		}
+		return cur, false, err
+	}
+	if cur.State != f.State || cur.RelativePath != f.RelativePath || !reflect.DeepEqual(cur.MediaInfo, f.MediaInfo) {
+		return cur, false, nil
+	}
+	_, ok, err := s.stillIn(ctx, cur.VersionID, lfID)
+	return cur, ok, err
+}
+
+// stillIn returns the Version when it is still in Library folder lfID and its
+// title was not removed; both can happen while the locks are free.
+func (s *Service) stillIn(ctx context.Context, versionID, lfID int64) (mediafiles.Version, bool, error) {
+	var v mediafiles.Version
+	var t mediafiles.Title
+	err := database.Get(ctx, s.Store.Read(), "versions", versionID, &v)
+	if err == nil {
+		err = database.Get(ctx, s.Store.Read(), "titles", v.TitleID, &t)
+	}
+	if errors.Is(err, database.ErrNotFound) {
+		return v, false, nil
+	}
+	return v, err == nil && v.LibraryFolderID == lfID && t.State != "removed", err
 }
 
 // rescanFolderChunked rescans one Library folder without holding the file lock
@@ -103,7 +147,9 @@ func (s *Service) rescanFolderChunked(ctx context.Context, id int64, res *Rescan
 			info, changed := InspectLibraryVideo(lf.Path, f.RelativePath, f.MediaInfo, backfill)
 			replaced := changed && fileReplacedInPlace(f, info) || info != nil && namesOtherResolution(f, info)
 			if changed || replaced {
-				inspected = append(inspected, fileInspect{f: f, info: info, replaced: replaced})
+				seen := f
+				seen.State = "present" // a missing file found again is marked present first
+				inspected = append(inspected, fileInspect{f: seen, info: info, replaced: replaced})
 				if backfill {
 					(*backfillLeft)--
 				}
@@ -120,65 +166,51 @@ func (s *Service) rescanFolderChunked(ctx context.Context, id int64, res *Rescan
 		}
 	}
 
-	// Phase 3: re-acquire locks, re-verify any changed files, enforce the
-	// folder-wide mass-gone guard, and write state transitions.
-	if len(changes) > 0 {
-		folderRemoved := false
+	// The mass-gone guard is decided here, without the lock, from what was
+	// just seen: re-checking can only lower the count, so a folder judged
+	// safe stays safe, and a dropped share is never stat'ed under the lock.
+	var goneFiles []mediafiles.File
+	for _, c := range changes {
+		if c.to == "missing" {
+			goneFiles = append(goneFiles, c.f)
+		}
+	}
+	gone := len(goneFiles)
+	if gone >= 2 {
+		gone -= replacedInPlace(lf, goneFiles, knownPaths)
+	}
+	if (gone >= 2 && gone == present) || (gone >= massGoneMin && gone*2 > present) {
+		res.Unreachable++
+		s.Emit(ctx, &domain.Event{Actor: by, Kind: domain.EventFolderUnreachable,
+			Summary: fmt.Sprintf("Library folder %s: %d of %d files are gone at once; is a drive or share not mounted? No file was marked missing", lf.Label, gone, present),
+			Data:    map[string]any{"library_folder_id": lf.ID, "path": lf.Path, "reason": "most files gone at once", "gone": gone, "known": present}})
+		changes = slices.DeleteFunc(changes, func(c fileChange) bool { return c.to == "missing" })
+	}
+
+	s.lockFree("changes")
+	// Writes go in short lock windows of rescanBatch files; each file is
+	// read again there and skipped when anything about it moved meanwhile.
+	for len(changes) > 0 || len(inspected) > 0 {
+		nc, ni := min(len(changes), rescanBatch), min(len(inspected), max(rescanBatch-min(len(changes), rescanBatch), 0))
+		batchC, batchI := changes[:nc], inspected[:ni]
+		changes, inspected = changes[nc:], inspected[ni:]
+		folderGone := false
 		if err := s.withRescanLocks(ctx, func() error {
-			db := s.Store.Read()
 			var curLF mediafiles.LibraryFolder
-			if err := database.Get(ctx, db, "library_folders", lf.ID, &curLF); err != nil {
-				if errors.Is(err, database.ErrNotFound) {
-					folderRemoved = true
+			if err := database.Get(ctx, s.Store.Read(), "library_folders", lf.ID, &curLF); err != nil || curLF.Path != lf.Path {
+				folderGone = err == nil || errors.Is(err, database.ErrNotFound)
+				if folderGone {
 					return nil
 				}
 				return err
 			}
-			if curLF.Path != lf.Path {
-				folderRemoved = true
-				return nil
-			}
-			lf = curLF
-
-			var verified []fileChange
-			var goneFiles []mediafiles.File
-			gone := 0
-			for _, c := range changes {
-				var cur mediafiles.File
-				if err := database.Get(ctx, db, "files", c.f.ID, &cur); err != nil {
-					if errors.Is(err, database.ErrNotFound) {
-						continue
-					}
+			for _, c := range batchC {
+				cur, ok, err := s.unchangedFile(ctx, c.f, lf.ID)
+				if err != nil {
 					return err
 				}
-				if cur.State != c.f.State || cur.RelativePath != c.f.RelativePath {
-					continue
-				}
 				_, statErr := os.Stat(filepath.Join(lf.Path, filepath.FromSlash(cur.RelativePath)))
-				if c.to == "missing" {
-					if !errors.Is(statErr, os.ErrNotExist) {
-						continue
-					}
-					gone++
-					goneFiles = append(goneFiles, cur)
-				} else if statErr != nil {
-					continue
-				}
-				verified = append(verified, fileChange{f: cur, to: c.to})
-			}
-
-			if gone >= 2 {
-				gone -= replacedInPlace(lf, goneFiles, knownPaths)
-			}
-			massGone := (gone >= 2 && gone == present) || (gone >= massGoneMin && gone*2 > present)
-			if massGone {
-				res.Unreachable++
-				s.Emit(ctx, &domain.Event{Actor: by, Kind: domain.EventFolderUnreachable,
-					Summary: fmt.Sprintf("Library folder %s: %d of %d files are gone at once; is a drive or share not mounted? No file was marked missing", lf.Label, gone, present),
-					Data:    map[string]any{"library_folder_id": lf.ID, "path": lf.Path, "reason": "most files gone at once", "gone": gone, "known": present}})
-			}
-			for _, c := range verified {
-				if c.to == "missing" && massGone {
+				if !ok || c.to == "missing" && !errors.Is(statErr, os.ErrNotExist) || c.to == "present" && statErr != nil {
 					continue
 				}
 				if c.to == "missing" {
@@ -186,68 +218,43 @@ func (s *Service) rescanFolderChunked(ctx context.Context, id int64, res *Rescan
 				} else {
 					res.Back++
 				}
-				if err := s.setFileState(ctx, c.f, c.to, by); err != nil {
+				if err := s.setFileState(ctx, cur, c.to, by); err != nil {
 					return err
 				}
 				if c.to == "missing" {
-					if err := s.unkeepDeleted(ctx, lf, c.f, by); err != nil {
+					if err := s.unkeepDeleted(ctx, lf, cur, by); err != nil {
 						return err
 					}
-					if err := s.lookAgainDeleted(ctx, lf, c.f, by); err != nil {
+					if err := s.lookAgainDeleted(ctx, lf, cur, by); err != nil {
 						return err
 					}
+				}
+			}
+			for _, ins := range batchI {
+				cur, ok, err := s.unchangedFile(ctx, ins.f, lf.ID)
+				if err != nil || !ok || cur.State != "present" {
+					if err != nil {
+						return err
+					}
+					continue
+				}
+				update := s.updateFileInspection
+				if ins.replaced {
+					update = s.updateReplacedFile
+				}
+				if err := update(ctx, cur.ID, ins.info, by); err != nil {
+					return err
 				}
 			}
 			return nil
 		}); err != nil {
 			return err
 		}
-		if folderRemoved {
+		if folderGone {
 			return nil
 		}
-	}
-
-	// Apply metadata inspection updates one lock window per file so a 200-file
-	// backfill never holds the file lock across a burst of writes.
-	for _, ins := range inspected {
 		if err := ctx.Err(); err != nil {
 			return err
-		}
-		folderRemoved := false
-		if err := s.withRescanLocks(ctx, func() error {
-			db := s.Store.Read()
-			var curLF mediafiles.LibraryFolder
-			if err := database.Get(ctx, db, "library_folders", lf.ID, &curLF); err != nil {
-				if errors.Is(err, database.ErrNotFound) {
-					folderRemoved = true
-					return nil
-				}
-				return err
-			}
-			if curLF.Path != lf.Path {
-				folderRemoved = true
-				return nil
-			}
-			var cur mediafiles.File
-			if err := database.Get(ctx, db, "files", ins.f.ID, &cur); err != nil {
-				if errors.Is(err, database.ErrNotFound) {
-					return nil
-				}
-				return err
-			}
-			if cur.State != "present" || cur.RelativePath != ins.f.RelativePath {
-				return nil
-			}
-			update := s.updateFileInspection
-			if ins.replaced {
-				update = s.updateReplacedFile
-			}
-			return update(ctx, cur.ID, ins.info, by)
-		}); err != nil {
-			return err
-		}
-		if folderRemoved {
-			return nil
 		}
 	}
 
@@ -285,11 +292,8 @@ func (s *Service) recordFoundChunked(ctx context.Context, lf mediafiles.LibraryF
 					}
 					return err
 				}
-				var curV mediafiles.Version
-				if err := database.Get(ctx, s.Store.Read(), "versions", v.ID, &curV); err != nil {
-					if errors.Is(err, database.ErrNotFound) {
-						return nil
-					}
+				curV, ok, err := s.stillIn(ctx, v.ID, lf.ID)
+				if err != nil || !ok || curLF.Path != lf.Path {
 					return err
 				}
 				if lf.Kind == "music" {
@@ -323,6 +327,7 @@ func (s *Service) recordFoundChunked(ctx context.Context, lf mediafiles.LibraryF
 		if len(unknown) == 0 && !hasUnlinkedFound[v.ID] {
 			continue
 		}
+		s.lockFree("found")
 		if err := s.withRescanLocks(ctx, func() error {
 			db := s.Store.Read()
 			var curLF mediafiles.LibraryFolder
@@ -332,15 +337,9 @@ func (s *Service) recordFoundChunked(ctx context.Context, lf mediafiles.LibraryF
 				}
 				return err
 			}
-			var curV mediafiles.Version
-			if err := database.Get(ctx, db, "versions", v.ID, &curV); err != nil {
-				if errors.Is(err, database.ErrNotFound) {
-					return nil
-				}
+			curV, ok, err := s.stillIn(ctx, v.ID, lf.ID)
+			if err != nil || !ok || curLF.Path != lf.Path || curV.FolderName != v.FolderName {
 				return err
-			}
-			if curLF.Path != lf.Path || curV.FolderName != v.FolderName {
-				return nil
 			}
 			// Re-check this version's current known paths under lock so a file
 			// imported while unlocked is never recorded as found.
