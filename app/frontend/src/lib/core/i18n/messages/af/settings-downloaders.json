@@ -103,7 +103,7 @@
 	"settings.downloaders.failedNothingHint": "Net wanneer geen kopie in plek is nie. Hou aan wag kyk steeds na nuwe Vrystellings.",
 	"settings.downloaders.failedAsk": "Vra my",
 	"settings.downloaders.failedWait": "Hou aan wag",
-	"settings.downloaders.autoAdd": "Voeg gepaste titels by jou Biblioteek",
+	"settings.downloaders.autoAdd": "Voeg gepaste titels by jou biblioteek",
 	"settings.downloaders.autoAddHint": "Seker passings wat reeds in 'n aflaaier is, word sonder soek bygevoeg",
 	"settings.downloaders.autoImport": "Voer gepaste eksterne aflaaie outomaties in",
 	"settings.downloaders.autoImportHint": "Voltooide torrents in 'n HolyArrs-kategorie wat by 'n titel in jou biblioteek pas, word ingevoer. Kopieë wat jy reeds het, word nie vervang nie",

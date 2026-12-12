@@ -1453,7 +1453,7 @@
 	"downloads.rm.leaveIt": "Jäta see sinna",
 	"downloads.rm.leaveItHint": "{name} hoiab seda ja selle faile alles; HolyArrs lõpetab selle jälgimise.",
 	"downloads.rm.thisRelease": "See väljalase",
-	"downloads.rm.blockSearch": "Blokeeri ja otsi uuesti",
+	"downloads.rm.blockSearch": "Blokeeri, otsi uuesti",
 	"downloads.rm.blockOnly": "Ainult blokeeri",
 	"downloads.rm.noBlock": "Ära blokeeri"
 }

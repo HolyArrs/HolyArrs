@@ -1453,7 +1453,7 @@
 	"downloads.rm.leaveIt": "Сол жерде қалдыру",
 	"downloads.rm.leaveItHint": "{name} оны файлдарымен бірге сақтайды; HolyArrs оны бақылауды тоқтатады.",
 	"downloads.rm.thisRelease": "Бұл шығарылым",
-	"downloads.rm.blockSearch": "Бұғаттап, қайта іздеу",
+	"downloads.rm.blockSearch": "Бұғаттап, қайта ізде",
 	"downloads.rm.blockOnly": "Тек бұғаттау",
 	"downloads.rm.noBlock": "Бұғаттамау"
 }

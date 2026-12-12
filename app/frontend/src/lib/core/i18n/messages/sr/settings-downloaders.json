@@ -103,7 +103,7 @@
 	"settings.downloaders.failedNothingHint": "Само када нема копије. „Настави да чекаш“ наставља да тражи међу новим издањима.",
 	"settings.downloaders.failedAsk": "Питај ме",
 	"settings.downloaders.failedWait": "Настави да чекаш",
-	"settings.downloaders.autoAdd": "Додај подударене наслове у своју Библиотеку",
+	"settings.downloaders.autoAdd": "Додај подударене наслове у своју библиотеку",
 	"settings.downloaders.autoAddHint": "Сигурна подударања која су већ у Преузимачу додају се без претраге",
 	"settings.downloaders.autoImport": "Аутоматски увези подударена спољна преузимања",
 	"settings.downloaders.autoImportHint": "Завршени торенти у HolyArrs категорији који одговарају наслову у Библиотеци се увозе. Постојеће копије се не замењују",

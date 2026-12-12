@@ -1453,7 +1453,7 @@
 	"downloads.rm.leaveIt": "Ei adael yno",
 	"downloads.rm.leaveItHint": "Mae {name} yn ei gadw a'i ffeiliau; mae HolyArrs yn peidio â'i ddilyn.",
 	"downloads.rm.thisRelease": "Y rhyddhad hwn",
-	"downloads.rm.blockSearch": "Ei rwystro a chwilio eto",
+	"downloads.rm.blockSearch": "Rhwystro, chwilio eto",
 	"downloads.rm.blockOnly": "Ei rwystro yn unig",
 	"downloads.rm.noBlock": "Peidio â'i rwystro"
 }

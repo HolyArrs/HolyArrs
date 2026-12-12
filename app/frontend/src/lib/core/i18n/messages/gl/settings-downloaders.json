@@ -103,7 +103,7 @@
 	"settings.downloaders.failedNothingHint": "Só cando non hai ningunha copia no sitio. Seguir agardando segue mirando novas Versións.",
 	"settings.downloaders.failedAsk": "Preguntarme",
 	"settings.downloaders.failedWait": "Seguir agardando",
-	"settings.downloaders.autoAdd": "Engadir os títulos coincidentes á túa Biblioteca",
+	"settings.downloaders.autoAdd": "Engadir os títulos coincidentes á túa biblioteca",
 	"settings.downloaders.autoAddHint": "As coincidencias seguras que xa están nun descargador engádense sen buscar",
 	"settings.downloaders.autoImport": "Importar automaticamente as descargas externas coincidentes",
 	"settings.downloaders.autoImportHint": "Impórtanse os torrents rematados nunha categoría de HolyArrs que coinciden cun título da túa biblioteca. As copias que xa tes non se substitúen",

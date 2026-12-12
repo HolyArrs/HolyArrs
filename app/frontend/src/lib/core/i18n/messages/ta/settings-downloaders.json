@@ -102,7 +102,7 @@
 	"settings.downloaders.failedNothing": "ஒரு பதிவிறக்கம் தோல்வியடைந்து வேறு எதுவும் தேறாதபோது",
 	"settings.downloaders.failedNothingHint": "நகல் இல்லாதபோது மட்டும். தொடர்ந்து காத்திருத்தல் புதிய வெளியீடுகளில் தேடுவதைத் தொடரும்.",
 	"settings.downloaders.failedAsk": "என்னிடம் கேள்",
-	"settings.downloaders.failedWait": "தொடர்ந்து காத்திரு",
+	"settings.downloaders.failedWait": "காத்திரு",
 	"settings.downloaders.autoAdd": "பொருந்திய தலைப்புகளை உங்கள் நூலகத்தில் சேர்",
 	"settings.downloaders.autoAddHint": "பதிவிறக்கியில் ஏற்கெனவே உள்ள உறுதியான பொருத்தங்கள் தேடாமல் சேர்க்கப்படும்",
 	"settings.downloaders.autoImport": "பொருந்திய வெளிப் பதிவிறக்கங்களைத் தானாக இறக்குமதி செய்",

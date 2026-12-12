@@ -103,7 +103,7 @@
 	"settings.downloaders.failedNothingHint": "Bare når det ikke finnes noen kopi. Vent videre fortsetter å lete blant nye utgivelser.",
 	"settings.downloaders.failedAsk": "Spør meg",
 	"settings.downloaders.failedWait": "Vent videre",
-	"settings.downloaders.autoAdd": "Legg til samsvarende titler i Biblioteket",
+	"settings.downloaders.autoAdd": "Legg til samsvarende titler i biblioteket",
 	"settings.downloaders.autoAddHint": "Sikre treff som allerede er i en nedlaster, legges til uten søk",
 	"settings.downloaders.autoImport": "Importer samsvarende eksterne nedlastinger automatisk",
 	"settings.downloaders.autoImportHint": "Ferdige torrenter i en HolyArrs-kategori som samsvarer med en tittel i biblioteket, importeres. Kopier du allerede har, erstattes ikke",

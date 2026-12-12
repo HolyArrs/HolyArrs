@@ -103,7 +103,7 @@
 	"settings.downloaders.failedNothingHint": "Bara när det inte finns någon kopia. Fortsätt vänta fortsätter att leta bland nya utgåvor.",
 	"settings.downloaders.failedAsk": "Fråga mig",
 	"settings.downloaders.failedWait": "Fortsätt vänta",
-	"settings.downloaders.autoAdd": "Lägg till matchade titlar i ditt Bibliotek",
+	"settings.downloaders.autoAdd": "Lägg till matchade titlar i ditt bibliotek",
 	"settings.downloaders.autoAddHint": "Säkra träffar som redan finns i en nedladdare läggs till utan sökning",
 	"settings.downloaders.autoImport": "Importera matchade externa nedladdningar automatiskt",
 	"settings.downloaders.autoImportHint": "Färdiga torrenter i en HolyArrs-kategori som matchar en titel i ditt bibliotek importeras. Kopior du redan har ersätts inte",

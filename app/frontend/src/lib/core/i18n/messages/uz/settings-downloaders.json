@@ -103,7 +103,7 @@
 	"settings.downloaders.failedNothingHint": "Faqat hech qanday nusxa bo'lmaganda. «Kutishda davom etish» yangi relizlarni qidirishda davom etadi.",
 	"settings.downloaders.failedAsk": "Mendan so'rash",
 	"settings.downloaders.failedWait": "Kutishda davom etish",
-	"settings.downloaders.autoAdd": "Mos kelgan nomlarni Kutubxonangizga qo'shish",
+	"settings.downloaders.autoAdd": "Mos kelgan nomlarni kutubxonangizga qo'shish",
 	"settings.downloaders.autoAddHint": "Yuklovchida allaqachon bor aniq mosliklar qidiruvsiz qo'shiladi",
 	"settings.downloaders.autoImport": "Mos kelgan tashqi yuklamalarni avtomatik import qilish",
 	"settings.downloaders.autoImportHint": "HolyArrs toifasidagi, Kutubxonangizdagi nomga mos tugagan torrentlar import qilinadi. Sizdagi nusxalar almashtirilmaydi",

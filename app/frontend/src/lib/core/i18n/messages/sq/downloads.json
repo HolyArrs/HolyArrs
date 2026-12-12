@@ -1453,7 +1453,7 @@
 	"downloads.rm.leaveIt": "Lëre aty",
 	"downloads.rm.leaveItHint": "{name} e mban atë me skedarët e tij; HolyArrs ndalon ta ndjekë.",
 	"downloads.rm.thisRelease": "Ky publikim",
-	"downloads.rm.blockSearch": "Bllokoje dhe kërko përsëri",
+	"downloads.rm.blockSearch": "Bllokoje, kërko",
 	"downloads.rm.blockOnly": "Vetëm bllokoje",
 	"downloads.rm.noBlock": "Mos e blloko"
 }

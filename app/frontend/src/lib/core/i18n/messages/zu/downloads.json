@@ -1453,7 +1453,7 @@
 	"downloads.rm.leaveIt": "Yiyeke lapho",
 	"downloads.rm.leaveItHint": "I-{name} iyayigcina kanye namafayela ayo; i-HolyArrs iyayeka ukuyilandela.",
 	"downloads.rm.thisRelease": "Lokhu kukhishwa",
-	"downloads.rm.blockSearch": "Yivimbe bese usesha futhi",
+	"downloads.rm.blockSearch": "Vimba, usesha futhi",
 	"downloads.rm.blockOnly": "Yivimbe kuphela",
 	"downloads.rm.noBlock": "Ungayivimbi"
 }

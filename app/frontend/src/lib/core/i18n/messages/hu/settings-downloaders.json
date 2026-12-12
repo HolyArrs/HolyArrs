@@ -103,7 +103,7 @@
 	"settings.downloaders.failedNothingHint": "Csak ha nincs a helyén másolat. A Várakozás tovább tovább keres az új kiadások között.",
 	"settings.downloaders.failedAsk": "Kérdezz meg",
 	"settings.downloaders.failedWait": "Várakozás tovább",
-	"settings.downloaders.autoAdd": "Egyező címek hozzáadása a Médiatárhoz",
+	"settings.downloaders.autoAdd": "Egyező címek hozzáadása a médiatárhoz",
 	"settings.downloaders.autoAddHint": "A Letöltőben már meglévő biztos egyezések keresés nélkül kerülnek hozzáadásra",
 	"settings.downloaders.autoImport": "Egyező külső letöltések automatikus importálása",
 	"settings.downloaders.autoImportHint": "A HolyArrs kategóriájában lévő, a médiatár egyik címével egyező kész torrentek importálásra kerülnek. A meglévő példányok nem cserélődnek le",

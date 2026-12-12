@@ -1453,7 +1453,7 @@
 	"downloads.rm.leaveIt": "Թողնել այնտեղ",
 	"downloads.rm.leaveItHint": "{name}-ը պահում է այն իր ֆայլերով; HolyArrs-ը դադարում է հետևել դրան։",
 	"downloads.rm.thisRelease": "Այս թողարկումը",
-	"downloads.rm.blockSearch": "Արգելափակել և նորից որոնել",
-	"downloads.rm.blockOnly": "Միայն արգելափակել",
+	"downloads.rm.blockSearch": "Արգելել, որոնել",
+	"downloads.rm.blockOnly": "Միայն արգելել",
 	"downloads.rm.noBlock": "Չարգելափակել"
 }

@@ -1453,7 +1453,7 @@
 	"downloads.rm.leaveIt": "Hagyd ott",
 	"downloads.rm.leaveItHint": "{name} megtartja a fájljaival együtt; a HolyArrs nem követi tovább.",
 	"downloads.rm.thisRelease": "Ez a kiadás",
-	"downloads.rm.blockSearch": "Tiltás és új keresés",
+	"downloads.rm.blockSearch": "Tiltás, új keresés",
 	"downloads.rm.blockOnly": "Csak tiltás",
 	"downloads.rm.noBlock": "Ne tiltsd"
 }

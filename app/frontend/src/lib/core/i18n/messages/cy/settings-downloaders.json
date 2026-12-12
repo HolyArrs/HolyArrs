@@ -103,7 +103,7 @@
 	"settings.downloaders.failedNothingHint": "Dim ond pan nad oes copi yn ei le. Mae Dal i aros yn parhau i edrych ar Ryddhadau newydd.",
 	"settings.downloaders.failedAsk": "Gofyn i mi",
 	"settings.downloaders.failedWait": "Dal i aros",
-	"settings.downloaders.autoAdd": "Ychwanegu teitlau cyfatebol i'ch Llyfrgell",
+	"settings.downloaders.autoAdd": "Ychwanegu teitlau cyfatebol i'ch llyfrgell",
 	"settings.downloaders.autoAddHint": "Caiff cyfatebiaethau sicr sydd eisoes mewn lawrlwythwr eu hychwanegu heb chwilio",
 	"settings.downloaders.autoImport": "Mewnforio lawrlwythiadau allanol cyfatebol yn awtomatig",
 	"settings.downloaders.autoImportHint": "Caiff torrents gorffenedig mewn categori HolyArrs sy'n cyfateb i deitl yn eich llyfrgell eu mewnforio. Nid yw copïau sydd gennych eisoes yn cael eu disodli",

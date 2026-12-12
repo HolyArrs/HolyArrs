@@ -103,7 +103,7 @@
 	"settings.downloaders.failedNothingHint": "Зөвхөн хуулбар байхгүй үед. Хүлээсээр байх нь шинэ хувилбаруудыг хайсаар байна.",
 	"settings.downloaders.failedAsk": "Надаас асуух",
 	"settings.downloaders.failedWait": "Хүлээсээр байх",
-	"settings.downloaders.autoAdd": "Тохирсон гарчгуудыг Сандаа нэмэх",
+	"settings.downloaders.autoAdd": "Тохирсон гарчгуудыг сандаа нэмэх",
 	"settings.downloaders.autoAddHint": "Татагчид аль хэдийн байгаа итгэлтэй тохирлуудыг хайлтгүйгээр нэмнэ",
 	"settings.downloaders.autoImport": "Тохирсон гадны татан авалтыг автоматаар импортлох",
 	"settings.downloaders.autoImportHint": "HolyArrs ангилал дахь, Сан дахь гарчигтай тохирсон дууссан торрентуудыг импортлоно. Танд байгаа хуулбаруудыг солихгүй",

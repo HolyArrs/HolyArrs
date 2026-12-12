@@ -1453,7 +1453,7 @@
 	"downloads.rm.leaveIt": "Тэнд нь үлдээх",
 	"downloads.rm.leaveItHint": "{name} үүнийг файлуудтай нь хадгална; HolyArrs үүнийг дагахаа болино.",
 	"downloads.rm.thisRelease": "Энэ хувилбар",
-	"downloads.rm.blockSearch": "Хориглоод дахин хайх",
+	"downloads.rm.blockSearch": "Хориглоод хайх",
 	"downloads.rm.blockOnly": "Зөвхөн хориглох",
 	"downloads.rm.noBlock": "Бүү хориглох"
 }

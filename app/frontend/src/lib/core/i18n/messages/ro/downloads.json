@@ -1453,7 +1453,7 @@
 	"downloads.rm.leaveIt": "Lasă-l acolo",
 	"downloads.rm.leaveItHint": "{name} îl păstrează împreună cu fișierele; HolyArrs nu îl mai urmărește.",
 	"downloads.rm.thisRelease": "Această lansare",
-	"downloads.rm.blockSearch": "Blochează-l și caută din nou",
+	"downloads.rm.blockSearch": "Blochează, caută",
 	"downloads.rm.blockOnly": "Doar blochează-l",
 	"downloads.rm.noBlock": "Nu-l bloca"
 }

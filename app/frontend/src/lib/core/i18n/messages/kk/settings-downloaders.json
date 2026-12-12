@@ -103,7 +103,7 @@
 	"settings.downloaders.failedNothingHint": "Тек көшірме орнында жоқ кезде. «Күте беру» жаңа Релиздерді іздеуді жалғастырады.",
 	"settings.downloaders.failedAsk": "Менен сұрау",
 	"settings.downloaders.failedWait": "Күте беру",
-	"settings.downloaders.autoAdd": "Сәйкес атауларды Кітапханаға қосу",
+	"settings.downloaders.autoAdd": "Сәйкес атауларды кітапханаға қосу",
 	"settings.downloaders.autoAddHint": "Жүктеушіде бар нақты сәйкестіктер іздеусіз қосылады",
 	"settings.downloaders.autoImport": "Сәйкес сыртқы жүктеулерді автоматты импорттау",
 	"settings.downloaders.autoImportHint": "HolyArrs санатындағы, Кітапханадағы атауға сәйкес аяқталған торренттер импортталады. Бар көшірмелер ауыстырылмайды",

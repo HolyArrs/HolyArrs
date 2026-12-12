@@ -1453,7 +1453,7 @@
 	"downloads.rm.leaveIt": "U yerda qoldirish",
 	"downloads.rm.leaveItHint": "{name} uni fayllari bilan saqlaydi; HolyArrs uni kuzatishni to‘xtatadi.",
 	"downloads.rm.thisRelease": "Bu reliz",
-	"downloads.rm.blockSearch": "Bloklash va qayta qidirish",
+	"downloads.rm.blockSearch": "Blokla, qayta qidir",
 	"downloads.rm.blockOnly": "Faqat bloklash",
 	"downloads.rm.noBlock": "Bloklamaslik"
 }

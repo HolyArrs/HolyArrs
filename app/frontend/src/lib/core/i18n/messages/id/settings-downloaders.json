@@ -103,7 +103,7 @@
 	"settings.downloaders.failedNothingHint": "Hanya jika belum ada salinan. Tetap menunggu terus mencari di rilis baru.",
 	"settings.downloaders.failedAsk": "Tanya saya",
 	"settings.downloaders.failedWait": "Tetap menunggu",
-	"settings.downloaders.autoAdd": "Tambahkan judul yang cocok ke Pustakamu",
+	"settings.downloaders.autoAdd": "Tambahkan judul yang cocok ke pustakamu",
 	"settings.downloaders.autoAddHint": "Kecocokan pasti yang sudah ada di pengunduh ditambahkan tanpa pencarian",
 	"settings.downloaders.autoImport": "Impor otomatis unduhan luar yang cocok",
 	"settings.downloaders.autoImportHint": "Torrent selesai dalam kategori HolyArrs yang cocok dengan judul di pustakamu akan diimpor. Salinan yang sudah ada tidak diganti",

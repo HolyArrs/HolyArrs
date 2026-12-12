@@ -1453,7 +1453,7 @@
 	"downloads.rm.leaveIt": "वहीं रहने दें",
 	"downloads.rm.leaveItHint": "{name} इसे और इसकी फ़ाइलों को रखता है; HolyArrs इसे फ़ॉलो करना बंद कर देता है।",
 	"downloads.rm.thisRelease": "यह रिलीज़",
-	"downloads.rm.blockSearch": "ब्लॉक करें और फिर से खोजें",
+	"downloads.rm.blockSearch": "ब्लॉक, फिर खोजें",
 	"downloads.rm.blockOnly": "सिर्फ़ ब्लॉक करें",
 	"downloads.rm.noBlock": "ब्लॉक न करें"
 }

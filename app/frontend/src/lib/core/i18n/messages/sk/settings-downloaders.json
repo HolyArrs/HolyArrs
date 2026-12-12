@@ -103,7 +103,7 @@
 	"settings.downloaders.failedNothingHint": "Len keď nie je na mieste žiadna kópia. Čakať ďalej hľadá ďalej medzi novými vydaniami.",
 	"settings.downloaders.failedAsk": "Opýtať sa ma",
 	"settings.downloaders.failedWait": "Čakať ďalej",
-	"settings.downloaders.autoAdd": "Pridať zhodné tituly do Knižnice",
+	"settings.downloaders.autoAdd": "Pridať zhodné tituly do knižnice",
 	"settings.downloaders.autoAddHint": "Isté zhody, ktoré už sú v Sťahovači, sa pridajú bez vyhľadávania",
 	"settings.downloaders.autoImport": "Automaticky importovať zhodné externé sťahovania",
 	"settings.downloaders.autoImportHint": "Dokončené torrenty v kategórii HolyArrs, ktoré zodpovedajú titulu v Knižnici, sa importujú. Kópie, ktoré už máte, sa nenahrádzajú",

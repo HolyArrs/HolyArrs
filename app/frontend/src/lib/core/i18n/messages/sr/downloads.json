@@ -1453,7 +1453,7 @@
 	"downloads.rm.leaveIt": "Остави га тамо",
 	"downloads.rm.leaveItHint": "{name} га задржава заједно са датотекама; HolyArrs престаје да га прати.",
 	"downloads.rm.thisRelease": "Ово издање",
-	"downloads.rm.blockSearch": "Блокирај и тражи поново",
+	"downloads.rm.blockSearch": "Блокирај, тражи",
 	"downloads.rm.blockOnly": "Само блокирај",
 	"downloads.rm.noBlock": "Не блокирај"
 }

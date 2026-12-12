@@ -103,7 +103,7 @@
 	"settings.downloaders.failedNothingHint": "Vetëm kur nuk ka asnjë kopje në vend. Vazhdo të presësh vazhdon të kërkojë Publikime të reja.",
 	"settings.downloaders.failedAsk": "Më pyet",
 	"settings.downloaders.failedWait": "Vazhdo të presësh",
-	"settings.downloaders.autoAdd": "Shto titujt e përputhur në Bibliotekë",
+	"settings.downloaders.autoAdd": "Shto titujt e përputhur në bibliotekë",
 	"settings.downloaders.autoAddHint": "Përputhjet e sigurta që janë tashmë në një shkarkues shtohen pa kërkim",
 	"settings.downloaders.autoImport": "Importo automatikisht shkarkimet e jashtme të përputhura",
 	"settings.downloaders.autoImportHint": "Torrentet e përfunduara në një kategori HolyArrs që përputhen me një titull në bibliotekë importohen. Kopjet që ke tashmë nuk zëvendësohen",

@@ -103,7 +103,7 @@
 	"settings.downloaders.failedNothingHint": "Yalnız yerində nüsxə olmadıqda. Gözləməyə davam et yeni Buraxılışlara baxmağa davam edir.",
 	"settings.downloaders.failedAsk": "Məndən soruş",
 	"settings.downloaders.failedWait": "Gözləməyə davam et",
-	"settings.downloaders.autoAdd": "Uyğun gələn başlıqları Kitabxananıza əlavə edin",
+	"settings.downloaders.autoAdd": "Uyğun gələn başlıqları kitabxananıza əlavə edin",
 	"settings.downloaders.autoAddHint": "Artıq Yükləyicidə olan dəqiq uyğunluqlar axtarışsız əlavə olunur",
 	"settings.downloaders.autoImport": "Uyğun gələn kənar yükləmələri avtomatik import et",
 	"settings.downloaders.autoImportHint": "HolyArrs kateqoriyasındakı, Kitabxananızdakı başlığa uyğun gələn bitmiş torrentlər import olunur. Artıq sizdə olan nüsxələr əvəz edilmir",

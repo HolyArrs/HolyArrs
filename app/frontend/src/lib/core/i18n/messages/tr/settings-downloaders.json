@@ -103,7 +103,7 @@
 	"settings.downloaders.failedNothingHint": "Yalnızca yerinde bir kopya yoksa. Beklemeye devam et, yeni sürümlerde aramayı sürdürür.",
 	"settings.downloaders.failedAsk": "Bana sor",
 	"settings.downloaders.failedWait": "Beklemeye devam et",
-	"settings.downloaders.autoAdd": "Eşleşen başlıkları Kütüphanene ekle",
+	"settings.downloaders.autoAdd": "Eşleşen başlıkları kütüphanene ekle",
 	"settings.downloaders.autoAddHint": "Bir indiricide zaten olan kesin eşleşmeler aramadan eklenir",
 	"settings.downloaders.autoImport": "Eşleşen dış indirmeleri otomatik içe aktar",
 	"settings.downloaders.autoImportHint": "Bir HolyArrs kategorisindeki tamamlanmış ve Kütüphanendeki bir başlıkla eşleşen torrentler içe aktarılır. Zaten sahip olduğun kopyalar değiştirilmez",

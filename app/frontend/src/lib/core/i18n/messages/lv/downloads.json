@@ -1453,7 +1453,7 @@
 	"downloads.rm.leaveIt": "Atstāt tur",
 	"downloads.rm.leaveItHint": "{name} to patur kopā ar failiem; HolyArrs pārtrauc tam sekot.",
 	"downloads.rm.thisRelease": "Šis laidiens",
-	"downloads.rm.blockSearch": "Bloķēt un meklēt vēlreiz",
+	"downloads.rm.blockSearch": "Bloķēt, meklēt vēl",
 	"downloads.rm.blockOnly": "Tikai bloķēt",
 	"downloads.rm.noBlock": "Nebloķēt"
 }

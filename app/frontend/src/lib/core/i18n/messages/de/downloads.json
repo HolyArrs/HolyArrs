@@ -1453,7 +1453,7 @@
 	"downloads.rm.leaveIt": "Dort lassen",
 	"downloads.rm.leaveItHint": "{name} behält ihn samt Dateien; HolyArrs verfolgt ihn nicht mehr.",
 	"downloads.rm.thisRelease": "Dieses Release",
-	"downloads.rm.blockSearch": "Blockieren und erneut suchen",
+	"downloads.rm.blockSearch": "Sperren, neu suchen",
 	"downloads.rm.blockOnly": "Nur blockieren",
 	"downloads.rm.noBlock": "Nicht blockieren"
 }

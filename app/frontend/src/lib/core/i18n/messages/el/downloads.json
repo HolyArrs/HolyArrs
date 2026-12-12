@@ -1453,7 +1453,7 @@
 	"downloads.rm.leaveIt": "Άφησέ το εκεί",
 	"downloads.rm.leaveItHint": "Το {name} το κρατά μαζί με τα αρχεία του· το HolyArrs σταματά να το παρακολουθεί.",
 	"downloads.rm.thisRelease": "Αυτή η κυκλοφορία",
-	"downloads.rm.blockSearch": "Αποκλεισμός και νέα αναζήτηση",
+	"downloads.rm.blockSearch": "Φραγή, ξανά ψάξιμο",
 	"downloads.rm.blockOnly": "Μόνο αποκλεισμός",
 	"downloads.rm.noBlock": "Χωρίς αποκλεισμό"
 }

@@ -103,7 +103,7 @@
 	"settings.downloaders.failedNothingHint": "Chỉ khi chưa có bản nào. Tiếp tục chờ sẽ tiếp tục tìm trong các bản phát hành mới.",
 	"settings.downloaders.failedAsk": "Hỏi tôi",
 	"settings.downloaders.failedWait": "Tiếp tục chờ",
-	"settings.downloaders.autoAdd": "Thêm các tựa khớp vào Thư viện của bạn",
+	"settings.downloaders.autoAdd": "Thêm các tựa khớp vào thư viện của bạn",
 	"settings.downloaders.autoAddHint": "Các kết quả khớp chắc chắn đã có trong trình tải được thêm mà không cần tìm",
 	"settings.downloaders.autoImport": "Tự động nhập các lượt tải bên ngoài đã khớp",
 	"settings.downloaders.autoImportHint": "Các torrent đã xong trong danh mục HolyArrs khớp với một tựa trong thư viện sẽ được nhập. Bản bạn đã có không bị thay thế",

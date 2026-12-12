@@ -1453,7 +1453,7 @@
 	"downloads.rm.leaveIt": "იქ დატოვება",
 	"downloads.rm.leaveItHint": "{name} ინახავს მას ფაილებთან ერთად; HolyArrs აღარ ადევნებს თვალს.",
 	"downloads.rm.thisRelease": "ეს გამოშვება",
-	"downloads.rm.blockSearch": "დაბლოკვა და ხელახლა ძებნა",
-	"downloads.rm.blockOnly": "მხოლოდ დაბლოკვა",
+	"downloads.rm.blockSearch": "დაბლოკვა, ძებნა",
+	"downloads.rm.blockOnly": "მხოლოდ ბლოკი",
 	"downloads.rm.noBlock": "არ დაბლოკო"
 }

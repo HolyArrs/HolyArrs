@@ -1453,7 +1453,7 @@
 	"downloads.rm.leaveIt": "Biarkan di situ",
 	"downloads.rm.leaveItHint": "{name} menyimpannya bersama failnya; HolyArrs berhenti mengikutinya.",
 	"downloads.rm.thisRelease": "Keluaran ini",
-	"downloads.rm.blockSearch": "Sekat dan cari semula",
+	"downloads.rm.blockSearch": "Sekat, cari semula",
 	"downloads.rm.blockOnly": "Sekat sahaja",
 	"downloads.rm.noBlock": "Jangan sekat"
 }

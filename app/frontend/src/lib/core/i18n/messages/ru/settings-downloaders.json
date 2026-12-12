@@ -103,7 +103,7 @@
 	"settings.downloaders.failedNothingHint": "Только если копии нет. «Продолжать ждать» продолжает поиск среди новых релизов.",
 	"settings.downloaders.failedAsk": "Спросить меня",
 	"settings.downloaders.failedWait": "Продолжать ждать",
-	"settings.downloaders.autoAdd": "Добавлять совпавшие тайтлы в Медиатеку",
+	"settings.downloaders.autoAdd": "Добавлять совпавшие тайтлы в медиатеку",
 	"settings.downloaders.autoAddHint": "Точные совпадения, уже находящиеся в загрузчике, добавляются без поиска",
 	"settings.downloaders.autoImport": "Автоматически импортировать совпавшие внешние загрузки",
 	"settings.downloaders.autoImportHint": "Завершённые торренты в категории HolyArrs, совпадающие с тайтлом в Медиатеке, импортируются. Имеющиеся копии не заменяются",

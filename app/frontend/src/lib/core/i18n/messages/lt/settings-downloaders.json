@@ -103,7 +103,7 @@
 	"settings.downloaders.failedNothingHint": "Tik kai nėra jokios kopijos. Laukti toliau ir toliau ieško naujuose leidimuose.",
 	"settings.downloaders.failedAsk": "Klausti manęs",
 	"settings.downloaders.failedWait": "Laukti toliau",
-	"settings.downloaders.autoAdd": "Pridėti atitikusius kūrinius į savo Biblioteką",
+	"settings.downloaders.autoAdd": "Pridėti atitikusius kūrinius į savo biblioteką",
 	"settings.downloaders.autoAddHint": "Tikri atitikmenys, jau esantys Atsisiuntėjuje, pridedami be paieškos",
 	"settings.downloaders.autoImport": "Automatiškai importuoti atitikusius išorinius atsisiuntimus",
 	"settings.downloaders.autoImportHint": "Baigti HolyArrs kategorijos torentai, atitinkantys bibliotekos kūrinį, importuojami. Jau turimos kopijos nekeičiamos",

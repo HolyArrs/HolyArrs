@@ -202,3 +202,44 @@ html[data-theme='dark'] .settings-shell[data-settings-look='2'] .settings-conten
 	.settings-shell[data-settings-look='compact'] .settings-content.settings-content.settings-content section.ui-settings .ui-btn { min-height: 44px; height: auto; }
 	.settings-shell[data-settings-look='compact'] .settings-content.settings-content.settings-content section.ui-settings :is(.body, .adv-body) :is(.checkline:not(.box)) { min-height: 48px !important; }
 }
+
+/* Compact: ONE control size (Luis, 2026-12-12). Every dropdown, number box and text box in a Settings row or edit panel is exactly
+   --ck-w x --ck-h (160 x 32; 44 tall on touch), on phone and desktop alike, in one slot at the row's right edge, so all controls share one
+   left and one right edge. Help text stays in the words column beside it. Switches end at the same right edge. Labels that do not fit are
+   reworded, never cut. */
+.settings-shell[data-settings-look='compact'] .settings-content.settings-content.settings-content { --ck-w: 160px; --ck-h: 32px; --fr-slot: var(--ck-w); --fr-gap: 16px; }
+@media (pointer: coarse) { .settings-shell[data-settings-look='compact'] .settings-content.settings-content.settings-content { --ck-h: 44px; } }
+.settings-shell[data-settings-look='compact'] .settings-content.settings-content.settings-content :is(.ui-settings, .card, .ui-sheet) .field:not(.ask *, .row-fields *):has(> :is(input.input.input:not([type='checkbox'], [type='radio']), select.input.input:not([multiple]))) { display: grid !important; grid-template-columns: minmax(0, 1fr) var(--ck-w) !important; column-gap: var(--fr-gap) !important; row-gap: 2px; align-items: center; }
+.settings-shell[data-settings-look='compact'] .settings-content.settings-content.settings-content :is(.ui-settings, .card, .ui-sheet) .field:not(.ask *, .row-fields *):has(> :is(input.input.input:not([type='checkbox'], [type='radio']), select.input.input:not([multiple]))) > * { grid-column: 1 !important; grid-row: auto !important; }
+.settings-shell[data-settings-look='compact'] .settings-content.settings-content.settings-content :is(.ui-settings, .card, .ui-sheet) .field:not(.ask *, .row-fields *):has(> .hint) > label:first-child { align-self: end; }
+.settings-shell[data-settings-look='compact'] .settings-content.settings-content.settings-content :is(.ui-settings, .card, .ui-sheet) .field:not(.ask *, .row-fields *) > :is(input.input.input:not([type='checkbox'], [type='radio']), select.input.input:not([multiple])),
+.settings-shell[data-settings-look='compact'] .settings-content.settings-content.settings-content .srow > .ctl > :is(input.input.input:not([type='checkbox'], [type='radio']), select.input.input:not([multiple])) {
+	grid-column: 2 !important; grid-row: 1 / span 3 !important; align-self: center; justify-self: end;
+	width: var(--ck-w) !important; min-width: var(--ck-w) !important; max-width: var(--ck-w) !important;
+	height: var(--ck-h) !important; min-height: var(--ck-h) !important; box-sizing: border-box; border-radius: 8px; font-size: 13px; padding-block: 0;
+}
+.settings-shell[data-settings-look='compact'] .settings-content.settings-content.settings-content :is(.ui-settings, .card, .ui-sheet) .field:not(.ask *, .row-fields *) > select.input.input:not([multiple]),
+.settings-shell[data-settings-look='compact'] .settings-content.settings-content.settings-content .srow > .ctl > select.input.input:not([multiple]) { padding-inline: 8px 4px; text-overflow: clip; }
+[dir='rtl'] .settings-shell[data-settings-look='compact'] .settings-content.settings-content.settings-content :is(.ui-settings, .card, .ui-sheet) .field > select.input.input:not([multiple]) { padding-inline: 8px 4px; }
+.settings-shell[data-settings-look='compact'] .settings-content.settings-content.settings-content :is(.ui-settings, .card, .ui-sheet) .field:not(.ask *, .row-fields *) > input.input[type='number'] { text-align: end; }
+.settings-shell[data-settings-look='compact'] .settings-content.settings-content.settings-content .srow { grid-template-columns: minmax(0, 1fr) var(--ck-w); column-gap: var(--fr-gap); }
+.settings-shell[data-settings-look='compact'] .settings-content.settings-content.settings-content section.ui-settings .srow > .ctl { width: var(--ck-w) !important; max-width: none; justify-self: end; justify-content: flex-end; }
+/* Switch lines: words in the words column, switch at the slot's right edge (phone too). */
+.settings-shell[data-settings-look='compact'] .settings-content.settings-content.settings-content .checkline:not(.box) { gap: var(--fr-gap); }
+.settings-shell[data-settings-look='compact'] .settings-content.settings-content.settings-content .checkline:not(.box) > :not(input) { flex: 0 1 calc(100% - var(--ck-w) - var(--fr-gap)); min-width: 0; max-width: calc(100% - var(--ck-w) - var(--fr-gap)); }
+.settings-shell[data-settings-look='compact'] .settings-content.settings-content.settings-content .checkline:not(.box) > input[type='checkbox'] { margin-inline-start: auto; }
+@container settings (max-width: 599.98px) {
+	.settings-shell[data-settings-look='compact'] .settings-content.settings-content.settings-content .checkline:not(.box) > :not(input) { flex: 1 1 auto; max-width: none; }
+}
+/* Phone: phones keep 16px control text (no iOS zoom), which does not fit 160px, so every control spans the full row under its words and
+   help text: still one shared left and right edge, help never under the control. */
+@container settings (max-width: 599.98px) {
+	.settings-shell[data-settings-look='compact'] .settings-content.settings-content.settings-content :is(.ui-settings, .card, .ui-sheet) .field:not(.ask *, .row-fields *):has(> :is(input.input.input:not([type='checkbox'], [type='radio']), select.input.input:not([multiple]))) { grid-template-columns: minmax(0, 1fr) !important; row-gap: 4px; }
+	.settings-shell[data-settings-look='compact'] .settings-content.settings-content.settings-content :is(.ui-settings, .card, .ui-sheet) .field:not(.ask *, .row-fields *) > label:first-child { grid-row: 1 !important; }
+	.settings-shell[data-settings-look='compact'] .settings-content.settings-content.settings-content :is(.ui-settings, .card, .ui-sheet) .field:not(.ask *, .row-fields *) > .hint { grid-row: 2 !important; }
+	.settings-shell[data-settings-look='compact'] .settings-content.settings-content.settings-content :is(.ui-settings, .card, .ui-sheet) .field:not(.ask *, .row-fields *) > .field-error { grid-row: 4 !important; }
+	.settings-shell[data-settings-look='compact'] .settings-content.settings-content.settings-content :is(.ui-settings, .card, .ui-sheet) .field:not(.ask *, .row-fields *) > :is(input.input.input:not([type='checkbox'], [type='radio']), select.input.input:not([multiple])) { grid-column: 1 !important; grid-row: 3 !important; width: 100% !important; min-width: 0 !important; max-width: none !important; margin-top: 4px; }
+	.settings-shell[data-settings-look='compact'] .settings-content.settings-content.settings-content .srow { grid-template-columns: minmax(0, 1fr); }
+	.settings-shell[data-settings-look='compact'] .settings-content.settings-content.settings-content section.ui-settings .srow > .ctl { width: 100% !important; }
+	.settings-shell[data-settings-look='compact'] .settings-content.settings-content.settings-content .srow > .ctl > :is(input.input.input:not([type='checkbox'], [type='radio']), select.input.input:not([multiple])) { width: 100% !important; min-width: 0 !important; max-width: none !important; }
+}

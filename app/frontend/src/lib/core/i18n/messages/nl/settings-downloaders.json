@@ -103,7 +103,7 @@
 	"settings.downloaders.failedNothingHint": "Alleen als er geen kopie is. Blijven wachten blijft zoeken tussen nieuwe releases.",
 	"settings.downloaders.failedAsk": "Vraag het mij",
 	"settings.downloaders.failedWait": "Blijven wachten",
-	"settings.downloaders.autoAdd": "Passende titels aan je Bibliotheek toevoegen",
+	"settings.downloaders.autoAdd": "Passende titels aan je bibliotheek toevoegen",
 	"settings.downloaders.autoAddHint": "Zekere overeenkomsten die al in een downloader staan, worden toegevoegd zonder te zoeken",
 	"settings.downloaders.autoImport": "Passende externe downloads automatisch importeren",
 	"settings.downloaders.autoImportHint": "Voltooide torrents in een HolyArrs-categorie die bij een titel in je bibliotheek passen, worden geïmporteerd. Kopieën die je al hebt, worden niet vervangen",

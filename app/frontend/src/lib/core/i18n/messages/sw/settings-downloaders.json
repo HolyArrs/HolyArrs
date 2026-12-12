@@ -103,7 +103,7 @@
 	"settings.downloaders.failedNothingHint": "Tu wakati hakuna nakala iliyopo. Endelea kusubiri huendelea kutazama Matoleo mapya.",
 	"settings.downloaders.failedAsk": "Niulize",
 	"settings.downloaders.failedWait": "Endelea kusubiri",
-	"settings.downloaders.autoAdd": "Ongeza vichwa vilivyolingana kwenye Maktaba yako",
+	"settings.downloaders.autoAdd": "Ongeza vichwa vilivyolingana kwenye maktaba yako",
 	"settings.downloaders.autoAddHint": "Zinazolingana kwa uhakika ambazo tayari ziko kwenye kipakuzi huongezwa bila kutafuta",
 	"settings.downloaders.autoImport": "Ingiza otomatiki upakuaji wa nje uliolingana",
 	"settings.downloaders.autoImportHint": "Torrent zilizokamilika kwenye kategoria ya HolyArrs zinazolingana na kichwa kwenye maktaba yako huingizwa. Nakala ulizo nazo tayari hazibadilishwi",

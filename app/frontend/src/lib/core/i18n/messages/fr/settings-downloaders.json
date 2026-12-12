@@ -103,7 +103,7 @@
 	"settings.downloaders.failedNothingHint": "Seulement s'il n'y a aucune copie en place. Continuer d'attendre continue de chercher parmi les nouvelles releases.",
 	"settings.downloaders.failedAsk": "Me demander",
 	"settings.downloaders.failedWait": "Continuer d'attendre",
-	"settings.downloaders.autoAdd": "Ajouter les titres reconnus à votre Bibliothèque",
+	"settings.downloaders.autoAdd": "Ajouter les titres reconnus à votre bibliothèque",
 	"settings.downloaders.autoAddHint": "Les correspondances sûres déjà dans un client de téléchargement sont ajoutées sans recherche",
 	"settings.downloaders.autoImport": "Importer automatiquement les téléchargements externes reconnus",
 	"settings.downloaders.autoImportHint": "Les torrents terminés d'une catégorie HolyArrs qui correspondent à un titre de votre bibliothèque sont importés. Les copies déjà présentes ne sont pas remplacées",

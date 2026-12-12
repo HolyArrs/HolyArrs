@@ -1453,7 +1453,7 @@
 	"downloads.rm.leaveIt": "Palikti ten",
 	"downloads.rm.leaveItHint": "{name} pasilieka jį su failais; HolyArrs nustoja jį sekti.",
 	"downloads.rm.thisRelease": "Šis leidimas",
-	"downloads.rm.blockSearch": "Blokuoti ir ieškoti iš naujo",
+	"downloads.rm.blockSearch": "Blokuoti, ieškoti",
 	"downloads.rm.blockOnly": "Tik blokuoti",
 	"downloads.rm.noBlock": "Neblokuoti"
 }

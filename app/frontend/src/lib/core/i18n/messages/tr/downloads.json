@@ -1453,7 +1453,7 @@
 	"downloads.rm.leaveIt": "Orada bırak",
 	"downloads.rm.leaveItHint": "{name} onu dosyalarıyla birlikte tutar; HolyArrs onu izlemeyi bırakır.",
 	"downloads.rm.thisRelease": "Bu sürüm",
-	"downloads.rm.blockSearch": "Engelle ve yeniden ara",
+	"downloads.rm.blockSearch": "Engelle, yine ara",
 	"downloads.rm.blockOnly": "Yalnızca engelle",
 	"downloads.rm.noBlock": "Engelleme"
 }

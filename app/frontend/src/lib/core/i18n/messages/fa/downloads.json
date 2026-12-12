@@ -1453,7 +1453,7 @@
 	"downloads.rm.leaveIt": "همان‌جا بماند",
 	"downloads.rm.leaveItHint": "{name} آن و فایل‌هایش را نگه می‌دارد؛ HolyArrs دیگر دنبالش نمی‌کند.",
 	"downloads.rm.thisRelease": "این انتشار",
-	"downloads.rm.blockSearch": "مسدود کن و دوباره جست‌وجو کن",
+	"downloads.rm.blockSearch": "مسدود کن، باز بگرد",
 	"downloads.rm.blockOnly": "فقط مسدود کن",
 	"downloads.rm.noBlock": "مسدود نکن"
 }

@@ -1453,7 +1453,7 @@
 	"downloads.rm.leaveIt": "Nechat tam",
 	"downloads.rm.leaveItHint": "{name} si ho ponechá i se soubory; HolyArrs ho přestane sledovat.",
 	"downloads.rm.thisRelease": "Toto vydání",
-	"downloads.rm.blockSearch": "Zablokovat a hledat znovu",
+	"downloads.rm.blockSearch": "Blokovat a hledat",
 	"downloads.rm.blockOnly": "Jen zablokovat",
 	"downloads.rm.noBlock": "Neblokovat"
 }

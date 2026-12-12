@@ -1453,7 +1453,7 @@
 	"downloads.rm.leaveIt": "Låt den vara kvar",
 	"downloads.rm.leaveItHint": "{name} behåller den och dess filer; HolyArrs slutar följa den.",
 	"downloads.rm.thisRelease": "Den här utgåvan",
-	"downloads.rm.blockSearch": "Blockera och sök igen",
+	"downloads.rm.blockSearch": "Blockera, sök igen",
 	"downloads.rm.blockOnly": "Bara blockera",
 	"downloads.rm.noBlock": "Blockera inte"
 }

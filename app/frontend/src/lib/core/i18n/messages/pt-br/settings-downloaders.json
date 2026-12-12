@@ -103,7 +103,7 @@
 	"settings.downloaders.failedNothingHint": "Só quando não há nenhuma cópia. Continuar esperando segue procurando entre os novos lançamentos.",
 	"settings.downloaders.failedAsk": "Perguntar para mim",
 	"settings.downloaders.failedWait": "Continuar esperando",
-	"settings.downloaders.autoAdd": "Adicionar títulos reconhecidos à sua Biblioteca",
+	"settings.downloaders.autoAdd": "Adicionar títulos reconhecidos à sua biblioteca",
 	"settings.downloaders.autoAddHint": "Correspondências certas que já estão num gerenciador são adicionadas sem buscar",
 	"settings.downloaders.autoImport": "Importar automaticamente downloads externos reconhecidos",
 	"settings.downloaders.autoImportHint": "Torrents concluídos em uma categoria do HolyArrs que correspondem a um título da biblioteca são importados. As cópias que você já tem não são substituídas",

@@ -1453,7 +1453,7 @@
 	"downloads.rm.leaveIt": "Utzi bertan",
 	"downloads.rm.leaveItHint": "{name}-(e)k bere fitxategiekin gordetzen du; HolyArrs-ek ez dio jarraitzen.",
 	"downloads.rm.thisRelease": "Argitalpen hau",
-	"downloads.rm.blockSearch": "Blokeatu eta bilatu berriro",
+	"downloads.rm.blockSearch": "Blokeatu, bilatu",
 	"downloads.rm.blockOnly": "Blokeatu soilik",
 	"downloads.rm.noBlock": "Ez blokeatu"
 }

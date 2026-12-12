@@ -1453,7 +1453,7 @@
 	"downloads.rm.leaveIt": "هلته یې پرېږده",
 	"downloads.rm.leaveItHint": "{name} دا د خپلو فایلونو سره ساتي؛ HolyArrs یې تعقیبول بندوي.",
 	"downloads.rm.thisRelease": "دا خپرونه",
-	"downloads.rm.blockSearch": "بند یې کړه او بیا ولټوه",
+	"downloads.rm.blockSearch": "بند، بیا ولټوه",
 	"downloads.rm.blockOnly": "یوازې بند یې کړه",
 	"downloads.rm.noBlock": "بند یې مه کوه"
 }

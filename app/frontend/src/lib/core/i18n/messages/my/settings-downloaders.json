@@ -103,7 +103,7 @@
 	"settings.downloaders.failedNothingHint": "မိတ္တူ မရှိသေးမှသာ။ ဆက်စောင့်ရန် က release အသစ်များကို ဆက်ရှာသည်။",
 	"settings.downloaders.failedAsk": "ကျွန်ုပ်ကို မေးပါ",
 	"settings.downloaders.failedWait": "ဆက်စောင့်ရန်",
-	"settings.downloaders.autoAdd": "ကိုက်ညီသော ခေါင်းစဉ်များကို သင့် Library သို့ ထည့်ရန်",
+	"settings.downloaders.autoAdd": "ကိုက်ညီသော ခေါင်းစဉ်များကို သင့် library သို့ ထည့်ရန်",
 	"settings.downloaders.autoAddHint": "Downloader ထဲရှိပြီးသား သေချာသော ကိုက်ညီမှုများကို မရှာဘဲ ထည့်သည်",
 	"settings.downloaders.autoImport": "ကိုက်ညီသော ပြင်ပ ဒေါင်းလုဒ်များကို အလိုအလျောက် import လုပ်ရန်",
 	"settings.downloaders.autoImportHint": "HolyArrs category ထဲရှိ ပြီးဆုံးသော torrent များ သင့် Library ရှိ ခေါင်းစဉ်နှင့် ကိုက်ညီလျှင် import လုပ်သည်။ ရှိပြီးသား မိတ္တူများကို မအစားထိုးပါ",

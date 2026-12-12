@@ -181,7 +181,7 @@
 	"settings.downloaders.prefer": "ಆದ್ಯತೆ",
 	"settings.downloaders.preferUsenet": "Usenet",
 	"settings.downloaders.preferTorrent": "ಟೊರೆಂಟ್",
-	"settings.downloaders.preferNone": "ಯಾವುದೇ ಆದ್ಯತೆ ಇಲ್ಲ",
+	"settings.downloaders.preferNone": "ಆದ್ಯತೆ ಇಲ್ಲ",
 	"settings.downloaders.waitOther": "ಇನ್ನೊಂದು ಬಗೆಗಾಗಿ ಕಾಯಿರಿ",
 	"settings.downloaders.waitOtherHint": "ಇನ್ನೊಂದು ಬಗೆಯ ರಿಲೀಸ್ ಕಾಯುವ ನಿಮಿಷಗಳು, ನೀವು ಆದ್ಯತೆ ನೀಡುವ ಬಗೆಯದು ಮೊದಲು ಕಾಣಿಸಿಕೊಳ್ಳಲು. ತಮ್ಮದೇ ಕಾಯುವಿಕೆ ಇರುವ ಆಯ್ಕೆ ನಿಯಮಗಳು ಅದನ್ನೇ ಉಳಿಸುತ್ತವೆ.",
 	"settings.downloaders.waitTitle": "ತೆಗೆದುಕೊಳ್ಳುವ ಮೊದಲು ಕಾಯಿರಿ",

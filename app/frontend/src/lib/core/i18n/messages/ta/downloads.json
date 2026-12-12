@@ -1453,7 +1453,7 @@
 	"downloads.rm.leaveIt": "அங்கேயே விடு",
 	"downloads.rm.leaveItHint": "{name} இதையும் இதன் கோப்புகளையும் வைத்திருக்கும்; HolyArrs இதைப் பின்தொடர்வதை நிறுத்தும்.",
 	"downloads.rm.thisRelease": "இந்த வெளியீடு",
-	"downloads.rm.blockSearch": "தடுத்து மீண்டும் தேடு",
+	"downloads.rm.blockSearch": "தடுத்து தேடு",
 	"downloads.rm.blockOnly": "தடுக்க மட்டும்",
-	"downloads.rm.noBlock": "தடுக்க வேண்டாம்"
+	"downloads.rm.noBlock": "தடுக்காதே"
 }

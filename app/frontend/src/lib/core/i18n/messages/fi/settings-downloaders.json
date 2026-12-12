@@ -103,7 +103,7 @@
 	"settings.downloaders.failedNothingHint": "Vain kun kopiota ei ole paikallaan. Odota edelleen jatkaa uusien julkaisujen etsimistä.",
 	"settings.downloaders.failedAsk": "Kysy minulta",
 	"settings.downloaders.failedWait": "Odota edelleen",
-	"settings.downloaders.autoAdd": "Lisää täsmänneet nimikkeet Kirjastoosi",
+	"settings.downloaders.autoAdd": "Lisää täsmänneet nimikkeet kirjastoosi",
 	"settings.downloaders.autoAddHint": "Varmat osumat, jotka ovat jo lataajassa, lisätään hakematta",
 	"settings.downloaders.autoImport": "Tuo täsmäävät ulkoiset lataukset automaattisesti",
 	"settings.downloaders.autoImportHint": "HolyArrs-luokan valmiit torrentit, jotka vastaavat Kirjastosi nimikettä, tuodaan. Jo olevia kopioita ei korvata",

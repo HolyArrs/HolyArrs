@@ -1453,7 +1453,7 @@
 	"downloads.rm.leaveIt": "ទុកវានៅទីនោះ",
 	"downloads.rm.leaveItHint": "{name} រក្សាវា និងឯកសាររបស់វា; HolyArrs ឈប់តាមដានវា។",
 	"downloads.rm.thisRelease": "ការចេញផ្សាយនេះ",
-	"downloads.rm.blockSearch": "បិទវា ហើយស្វែងរកម្តងទៀត",
+	"downloads.rm.blockSearch": "បិទ ហើយរកម្តងទៀត",
 	"downloads.rm.blockOnly": "បិទវាតែប៉ុណ្ណោះ",
 	"downloads.rm.noBlock": "កុំបិទវា"
 }
