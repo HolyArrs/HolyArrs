@@ -47,7 +47,7 @@ const steps = new Map(Object.entries(enDownloads as Record<string, string>).filt
 // The rotating row titles (suggest/titles, music/rowtpl) are shaped lines too.
 const rotating = /^server\.(titles|musictitles)\./;
 // What a name gap holds: a seed title, a person, a service, an artist, typed as the server wrote it.
-const names = new Set(['name', 'name_of_seed', 'person', 'title', 'service', 'artist', 'artist2', 'artists']);
+const names = new Set(['name', 'name_of_seed', 'person', 'title', 'service', 'artist', 'artist2', 'artists', 'names']);
 const inCountry = Object.entries(en as Record<string, string>).find(([k, v]) => v === 'in {country}' && rotating.test(k))?.[0];
 const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -158,6 +158,8 @@ function look(text: string, depth: number): string {
 
 // One gap of a shaped line in the app's language, or undefined when it does not hold what its name says.
 function shapedSlot(slot: string, v: string): string | undefined {
+	// A list of episode labels may end "and 3 more".
+	if (slot === 'names') return v.replace(/\band (\d+) more$/, (_, count: string) => t('ui.wikiFacts.andMore', { count }));
 	if (names.has(slot)) return v;
 	if (slot === 'n' || slot === 'min' || slot === 'season' || slot === 'episode' || slot === 'decade' || slot === 'count' || slot === 'year') return number.test(v) ? v : undefined;
 	if (slot === 'day' && WEEKDAYS.includes(v)) return weekday(v);

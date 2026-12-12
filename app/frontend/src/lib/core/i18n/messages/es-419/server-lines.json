@@ -2650,7 +2650,7 @@
 	"server.suggest.pirates": "Piratas",
 	"server.suggest.politics": "Política",
 	"server.suggest.post-apocalyptic": "Postapocalípticas",
-	"server.suggest.premieres": "Se estrena {date}",
+	"server.suggest.premieres": "Se estrena el {date}",
 	"server.suggest.prison": "Prisión",
 	"server.suggest.quirky": "Peculiares",
 	"server.suggest.recently-added": "Agregado recientemente",
