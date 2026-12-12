@@ -99,6 +99,8 @@
 	"settings.downloaders.wrong": "Kad preuzimanja krenu po zlu",
 	"settings.downloaders.removeFailedDl": "Ukloni neuspjela preuzimanja iz programa za preuzimanje",
 	"settings.downloaders.removeFailedHint": "Briše i njihove datoteke",
+	"settings.downloaders.removeStalled": "Ukloni i zastale i mrtve torrente",
+	"settings.downloaders.removeStalledHint": "Kad je isključeno, nastavljaju seedati. Torrent s oznakom holyarrs-keep nikad ne propada zbog zastoja.",
 	"settings.downloaders.failedNothing": "Kad preuzimanje ne uspije i ništa drugo ne prođe",
 	"settings.downloaders.failedNothingHint": "Samo kad nema nijedne kopije. „Nastavi čekati” i dalje prati nova izdanja.",
 	"settings.downloaders.failedAsk": "Pitaj me",

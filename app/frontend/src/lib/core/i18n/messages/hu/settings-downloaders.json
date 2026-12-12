@@ -99,6 +99,8 @@
 	"settings.downloaders.wrong": "Ha a letöltések hibásak",
 	"settings.downloaders.removeFailedDl": "Sikertelen letöltések eltávolítása a Letöltőből",
 	"settings.downloaders.removeFailedHint": "A fájlokat is törli",
+	"settings.downloaders.removeStalled": "Az elakadt és halott torrentek eltávolítása is",
+	"settings.downloaders.removeStalledHint": "Kikapcsolva tovább seedelnek. A holyarrs-keep címkéjű torrent elakadás miatt sosem számít sikertelennek.",
 	"settings.downloaders.failedNothing": "Ha egy letöltés sikertelen, és semmi más nem felel meg",
 	"settings.downloaders.failedNothingHint": "Csak ha nincs a helyén másolat. A Várakozás tovább tovább keres az új kiadások között.",
 	"settings.downloaders.failedAsk": "Kérdezz meg",

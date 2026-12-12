@@ -99,6 +99,8 @@
 	"settings.downloaders.wrong": "Når downloads går galt",
 	"settings.downloaders.removeFailedDl": "Fjern mislykkede downloads fra Downloaderen",
 	"settings.downloaders.removeFailedHint": "Sletter også deres filer",
+	"settings.downloaders.removeStalled": "Fjern også gået i stå og døde torrents",
+	"settings.downloaders.removeStalledHint": "Slået fra seeder de videre. En torrent med tagget holyarrs-keep bliver aldrig opgivet, fordi den går i stå.",
 	"settings.downloaders.failedNothing": "Når en download fejler, og intet andet består",
 	"settings.downloaders.failedNothingHint": "Kun når der ikke er nogen kopi på plads. Vent videre bliver ved med at kigge efter nye udgivelser.",
 	"settings.downloaders.failedAsk": "Spørg mig",

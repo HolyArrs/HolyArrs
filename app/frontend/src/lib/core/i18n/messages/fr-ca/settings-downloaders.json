@@ -99,6 +99,8 @@
 	"settings.downloaders.wrong": "Quand un téléchargement tourne mal",
 	"settings.downloaders.removeFailedDl": "Retirer les téléchargements échoués du téléchargeur",
 	"settings.downloaders.removeFailedHint": "Supprime aussi leurs fichiers",
+	"settings.downloaders.removeStalled": "Retirer aussi les torrents bloqués et morts",
+	"settings.downloaders.removeStalledHint": "Désactivé, ils continuent de partager. Un torrent avec l’étiquette holyarrs-keep n’échoue jamais parce qu’il est bloqué.",
 	"settings.downloaders.failedNothing": "Quand un téléchargement échoue et que rien d'autre ne passe",
 	"settings.downloaders.failedNothingHint": "Seulement quand aucune copie n'est en place. Continuer d'attendre continue de chercher de nouvelles versions.",
 	"settings.downloaders.failedAsk": "Me demander",

@@ -99,6 +99,8 @@
 	"settings.downloaders.wrong": "Kai atsisiuntimai nepavyksta",
 	"settings.downloaders.removeFailedDl": "Šalinti nepavykusius atsisiuntimus iš Atsisiuntėjo",
 	"settings.downloaders.removeFailedHint": "Ištrina ir jų failus",
+	"settings.downloaders.removeStalled": "Šalinti ir įstrigusius bei mirusius torentus",
+	"settings.downloaders.removeStalledHint": "Išjungus jie toliau dalijami. Torentas su žyma holyarrs-keep niekada nelaikomas nepavykusiu dėl įstrigimo.",
 	"settings.downloaders.failedNothing": "Kai atsisiuntimas nepavyksta ir niekas kitas netinka",
 	"settings.downloaders.failedNothingHint": "Tik kai nėra jokios kopijos. Laukti toliau ir toliau ieško naujuose leidimuose.",
 	"settings.downloaders.failedAsk": "Klausti manęs",

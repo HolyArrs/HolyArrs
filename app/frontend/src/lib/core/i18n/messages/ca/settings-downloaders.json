@@ -99,6 +99,8 @@
 	"settings.downloaders.wrong": "Quan les baixades van malament",
 	"settings.downloaders.removeFailedDl": "Elimina les baixades fallides del Gestor de baixades",
 	"settings.downloaders.removeFailedHint": "També suprimeix els seus fitxers",
+	"settings.downloaders.removeStalled": "Treu també els torrents encallats i morts",
+	"settings.downloaders.removeStalledHint": "Si està desactivat, continuen compartint. Un torrent amb l’etiqueta holyarrs-keep mai no falla per estar encallat.",
 	"settings.downloaders.failedNothing": "Quan una baixada falla i no passa res més",
 	"settings.downloaders.failedNothingHint": "Només quan no hi ha cap còpia al seu lloc. Continua esperant segueix buscant entre les noves versions.",
 	"settings.downloaders.failedAsk": "Pregunta'm",

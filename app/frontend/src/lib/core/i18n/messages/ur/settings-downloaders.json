@@ -99,6 +99,8 @@
 	"settings.downloaders.wrong": "جب ڈاؤن لوڈز خراب ہوں",
 	"settings.downloaders.removeFailedDl": "ناکام ڈاؤن لوڈز ڈاؤن لوڈر سے ہٹائیں",
 	"settings.downloaders.removeFailedHint": "ان کی فائلیں بھی حذف کرتا ہے",
+	"settings.downloaders.removeStalled": "رکے ہوئے اور مردہ ٹورنٹ بھی ہٹائیں",
+	"settings.downloaders.removeStalledHint": "بند ہو تو وہ سیڈ کرتے رہتے ہیں۔ holyarrs-keep ٹیگ والا ٹورنٹ رکنے کی وجہ سے کبھی ناکام نہیں مانا جاتا۔",
 	"settings.downloaders.failedNothing": "جب ڈاؤن لوڈ ناکام ہو اور کچھ اور پاس نہ ہو",
 	"settings.downloaders.failedNothingHint": "صرف جب کوئی نقل موجود نہ ہو۔ انتظار جاری رکھیں نئی ریلیزز دیکھتا رہتا ہے۔",
 	"settings.downloaders.failedAsk": "مجھ سے پوچھیں",

@@ -99,6 +99,8 @@
 	"settings.downloaders.wrong": "Când descărcările merg prost",
 	"settings.downloaders.removeFailedDl": "Elimină descărcările eșuate din Programul de descărcare",
 	"settings.downloaders.removeFailedHint": "Șterge și fișierele lor",
+	"settings.downloaders.removeStalled": "Elimină și torrentele blocate și moarte",
+	"settings.downloaders.removeStalledHint": "Dezactivat, ele continuă să facă seed. Un torrent cu eticheta holyarrs-keep nu eșuează niciodată din cauza blocării.",
 	"settings.downloaders.failedNothing": "Când o descărcare eșuează și nimic altceva nu trece",
 	"settings.downloaders.failedNothingHint": "Doar când nu există nicio copie. Așteaptă în continuare caută mai departe printre lansările noi.",
 	"settings.downloaders.failedAsk": "Întreabă-mă",

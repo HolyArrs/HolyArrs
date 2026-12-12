@@ -99,6 +99,8 @@
 	"settings.downloaders.wrong": "下载出问题时",
 	"settings.downloaders.removeFailedDl": "从下载器中移除失败的下载",
 	"settings.downloaders.removeFailedHint": "它们的文件也会一并删除",
+	"settings.downloaders.removeStalled": "同时移除停滞和失效的种子",
+	"settings.downloaders.removeStalledHint": "关闭后它们会继续做种。带 holyarrs-keep 标签的种子绝不会因停滞而判为失败。",
 	"settings.downloaders.failedNothing": "下载失败且没有其他可用版本时",
 	"settings.downloaders.failedNothingHint": "仅在没有现有副本时。选择继续等待会继续在新的资源中寻找。",
 	"settings.downloaders.failedAsk": "询问我",

@@ -99,6 +99,8 @@
 	"settings.downloaders.wrong": "Кад преузимања пођу по злу",
 	"settings.downloaders.removeFailedDl": "Уклони неуспела преузимања из Преузимача",
 	"settings.downloaders.removeFailedHint": "Брише и њихове датотеке",
+	"settings.downloaders.removeStalled": "Уклони и заглављене и мртве торенте",
+	"settings.downloaders.removeStalledHint": "Искључено: настављају да сидују. Торент са ознаком holyarrs-keep никада не пропада због заглављивања.",
 	"settings.downloaders.failedNothing": "Када преузимање не успе и ништа друго не пролази",
 	"settings.downloaders.failedNothingHint": "Само када нема копије. „Настави да чекаш“ наставља да тражи међу новим издањима.",
 	"settings.downloaders.failedAsk": "Питај ме",

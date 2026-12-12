@@ -99,6 +99,8 @@
 "settings.downloaders.wrong": "ダウンロードがうまくいかないとき",
 "settings.downloaders.removeFailedDl": "失敗したダウンロードをダウンローダーから削除",
 "settings.downloaders.removeFailedHint": "ファイルも削除します",
+"settings.downloaders.removeStalled": "停滞・停止したトレントも削除する",
+"settings.downloaders.removeStalledHint": "オフにするとシードを続けます。holyarrs-keep タグを付けたトレントは、停滞で失敗扱いになりません。",
 "settings.downloaders.failedNothing": "ダウンロードが失敗し、ほかに通るものがないとき",
 "settings.downloaders.failedNothingHint": "コピーがない場合のみ。待ち続けるを選ぶと、新しいリリースを探し続けます。",
 "settings.downloaders.failedAsk": "確認する",

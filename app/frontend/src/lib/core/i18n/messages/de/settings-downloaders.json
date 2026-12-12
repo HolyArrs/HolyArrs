@@ -99,6 +99,8 @@
 	"settings.downloaders.wrong": "Wenn Downloads schiefgehen",
 	"settings.downloaders.removeFailedDl": "Fehlgeschlagene Downloads aus dem Downloader entfernen",
 	"settings.downloaders.removeFailedHint": "Löscht auch ihre Dateien",
+	"settings.downloaders.removeStalled": "Auch hängende und tote Torrents entfernen",
+	"settings.downloaders.removeStalledHint": "Aus: Sie seeden weiter. Ein Torrent mit dem Tag holyarrs-keep gilt nie als fehlgeschlagen, weil er hängt.",
 	"settings.downloaders.failedNothing": "Wenn ein Download fehlschlägt und nichts anderes passt",
 	"settings.downloaders.failedNothingHint": "Nur wenn keine Kopie vorhanden ist. Weiter warten sucht weiter unter neuen Releases.",
 	"settings.downloaders.failedAsk": "Mich fragen",

@@ -99,6 +99,8 @@
 	"settings.downloaders.wrong": "Pan fo lawrlwythiadau'n mynd o chwith",
 	"settings.downloaders.removeFailedDl": "Tynnu lawrlwythiadau a fethodd o'r Lawrlwythwr",
 	"settings.downloaders.removeFailedHint": "Yn dileu eu ffeiliau hefyd",
+	"settings.downloaders.removeStalled": "Tynnu torrents sydd wedi sefyll neu farw hefyd",
+	"settings.downloaders.removeStalledHint": "Os yw wedi’i ddiffodd, maent yn parhau i hadu. Ni fydd torrent â’r tag holyarrs-keep byth yn methu am sefyll yn ei unfan.",
 	"settings.downloaders.failedNothing": "Pan fo lawrlwythiad yn methu a dim byd arall yn pasio",
 	"settings.downloaders.failedNothingHint": "Dim ond pan nad oes copi yn ei le. Mae Dal i aros yn parhau i edrych ar Ryddhadau newydd.",
 	"settings.downloaders.failedAsk": "Gofyn i mi",

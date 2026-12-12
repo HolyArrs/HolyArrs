@@ -99,6 +99,8 @@
 	"settings.downloaders.wrong": "ডাউনলোড ভুল হলে",
 	"settings.downloaders.removeFailedDl": "ব্যর্থ ডাউনলোড ডাউনলোডার থেকে সরান",
 	"settings.downloaders.removeFailedHint": "এদের ফাইলও মোছে",
+	"settings.downloaders.removeStalled": "আটকে থাকা ও মৃত টরেন্টও সরান",
+	"settings.downloaders.removeStalledHint": "বন্ধ থাকলে সেগুলো সিড করতে থাকে। holyarrs-keep ট্যাগ দেওয়া টরেন্ট আটকে থাকার জন্য কখনো ব্যর্থ ধরা হয় না।",
 	"settings.downloaders.failedNothing": "কোনো ডাউনলোড ব্যর্থ হলে এবং আর কিছু উত্তীর্ণ না হলে",
 	"settings.downloaders.failedNothingHint": "শুধু যখন কোনো কপি নেই। অপেক্ষা চালিয়ে গেলে নতুন রিলিজে খোঁজা চলতে থাকে।",
 	"settings.downloaders.failedAsk": "আমাকে জিজ্ঞেস করো",

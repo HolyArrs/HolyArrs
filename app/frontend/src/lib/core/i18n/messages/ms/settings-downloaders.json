@@ -99,6 +99,8 @@
 	"settings.downloaders.wrong": "Apabila muat turun bermasalah",
 	"settings.downloaders.removeFailedDl": "Buang muat turun yang gagal daripada Pemuat turun",
 	"settings.downloaders.removeFailedHint": "Fail mereka turut dipadam",
+	"settings.downloaders.removeStalled": "Buang juga torrent yang tersekat dan mati",
+	"settings.downloaders.removeStalledHint": "Jika dimatikan, ia terus seeding. Torrent bertag holyarrs-keep tidak akan digagalkan kerana tersekat.",
 	"settings.downloaders.failedNothing": "Apabila muat turun gagal dan tiada yang lain lulus",
 	"settings.downloaders.failedNothingHint": "Hanya apabila tiada salinan. Terus menunggu terus mencari dalam keluaran baharu.",
 	"settings.downloaders.failedAsk": "Tanya saya",

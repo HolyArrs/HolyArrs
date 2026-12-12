@@ -478,11 +478,14 @@ func (a *Web) markFailed(w http.ResponseWriter, r *http.Request) {
 
 // DownloaderSettings are the choices on Settings > Downloaders.
 type DownloaderSettings struct {
-	StalledAfterHours  float64 `json:"stalled_after_hours"`
-	StalledActHours    float64 `json:"stalled_act_hours"`
-	RemoveFailed       bool    `json:"remove_failed"`
-	FailDangerous      bool    `json:"fail_dangerous"`
-	ReplaceVanished    bool    `json:"replace_vanished"`
+	StalledAfterHours float64 `json:"stalled_after_hours"`
+	StalledActHours   float64 `json:"stalled_act_hours"`
+	RemoveFailed      bool    `json:"remove_failed"`
+	FailDangerous     bool    `json:"fail_dangerous"`
+	ReplaceVanished   bool    `json:"replace_vanished"`
+	// RemoveStalled off keeps stalled and dead torrents seeding in the
+	// Downloader; left out of a save, it stays as it is.
+	RemoveStalled      *bool   `json:"remove_stalled,omitempty"`
 	GrabSpacingSeconds float64 `json:"grab_spacing_seconds"`
 	TryNextDownloader  bool    `json:"try_next_downloader"`
 	// The Remove dialog starts from these (stage 4.1.1).
@@ -540,6 +543,9 @@ func (a *Web) readDownloaderSettings(ctx context.Context) (DownloaderSettings, e
 			st.FailDangerous = v != "false"
 		case "links/" + SettingReplaceVanished:
 			st.ReplaceVanished = v != "false"
+		case "links/" + SettingRemoveStalled:
+			on := v != "false"
+			st.RemoveStalled = &on
 		case "links/remove_delete_files":
 			st.RemoveDeleteFiles = v != "false"
 		case "links/remove_turn_down":
@@ -592,6 +598,10 @@ func (a *Web) readDownloaderSettings(ctx context.Context) (DownloaderSettings, e
 	if st.AutoDownloads == nil {
 		on := true
 		st.AutoDownloads = &on
+	}
+	if st.RemoveStalled == nil {
+		on := true
+		st.RemoveStalled = &on
 	}
 	if st.SABOutside == nil {
 		on := true // shown by default
@@ -648,6 +658,9 @@ func (a *Web) putDownloaderSettings(w http.ResponseWriter, r *http.Request) {
 		{"links", "remove_delete_files", strconv.FormatBool(in.RemoveDeleteFiles)},
 		{"links", "remove_turn_down", strconv.FormatBool(in.RemoveTurnDown)},
 		{"links", "remove_search_again", strconv.FormatBool(in.RemoveSearchAgain)},
+	}
+	if in.RemoveStalled != nil {
+		vals = append(vals, struct{ grp, key, value string }{"links", SettingRemoveStalled, strconv.FormatBool(*in.RemoveStalled)})
 	}
 	if in.SABOutside != nil {
 		vals = append(vals, struct{ grp, key, value string }{"links", SettingSABOutside, strconv.FormatBool(*in.SABOutside)})

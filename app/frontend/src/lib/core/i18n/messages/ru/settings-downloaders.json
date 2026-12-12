@@ -99,6 +99,8 @@
 	"settings.downloaders.wrong": "Когда загрузки идут не так",
 	"settings.downloaders.removeFailedDl": "Удалять неудачные загрузки из загрузчика",
 	"settings.downloaders.removeFailedHint": "Вместе с их файлами",
+	"settings.downloaders.removeStalled": "Удалять также зависшие и мёртвые торренты",
+	"settings.downloaders.removeStalledHint": "Если выключено, они продолжают раздаваться. Торрент с тегом holyarrs-keep никогда не считается неудачным из-за зависания.",
 	"settings.downloaders.failedNothing": "Когда загрузка не удалась и больше ничего не подходит",
 	"settings.downloaders.failedNothingHint": "Только если копии нет. «Продолжать ждать» продолжает поиск среди новых релизов.",
 	"settings.downloaders.failedAsk": "Спросить меня",

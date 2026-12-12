@@ -99,6 +99,8 @@
 	"settings.downloaders.wrong": "Kui allalaadimised lähevad valesti",
 	"settings.downloaders.removeFailedDl": "Eemalda ebaõnnestunud allalaadimised allalaadijast",
 	"settings.downloaders.removeFailedHint": "Kustutab ka nende failid",
+	"settings.downloaders.removeStalled": "Eemalda ka seiskunud ja surnud torrentid",
+	"settings.downloaders.removeStalledHint": "Väljas: need jätkavad seemendamist. Sildiga holyarrs-keep torrent ei ebaõnnestu kunagi seiskumise tõttu.",
 	"settings.downloaders.failedNothing": "Kui allalaadimine nurjub ja miski muu ei sobi",
 	"settings.downloaders.failedNothingHint": "Ainult siis, kui koopiat pole. Oota edasi jätkab uute väljalasete otsimist.",
 	"settings.downloaders.failedAsk": "Küsi minult",

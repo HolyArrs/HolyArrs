@@ -99,6 +99,8 @@
 	"settings.downloaders.wrong": "Quando os downloads dão errado",
 	"settings.downloaders.removeFailedDl": "Remover downloads com falha do gestor de downloads",
 	"settings.downloaders.removeFailedHint": "Apaga os ficheiros deles também",
+	"settings.downloaders.removeStalled": "Remover também torrents parados e mortos",
+	"settings.downloaders.removeStalledHint": "Desligado, continuam a semear. Um torrent com a etiqueta holyarrs-keep nunca falha por ficar parado.",
 	"settings.downloaders.failedNothing": "Quando uma transferência falha e nada mais passa",
 	"settings.downloaders.failedNothingHint": "Só quando não há nenhuma cópia. Continuar à espera continua a procurar entre os novos lançamentos.",
 	"settings.downloaders.failedAsk": "Perguntar-me",

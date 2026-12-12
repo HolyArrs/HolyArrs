@@ -99,6 +99,8 @@
 	"settings.downloaders.wrong": "డౌన్‌లోడ్‌లు తప్పుగా జరిగినప్పుడు",
 	"settings.downloaders.removeFailedDl": "విఫలమైన డౌన్‌లోడ్‌లను డౌన్‌లోడర్ నుండి తీసివేయి",
 	"settings.downloaders.removeFailedHint": "వాటి ఫైల్‌లను కూడా తొలగిస్తుంది",
+	"settings.downloaders.removeStalled": "నిలిచిపోయిన, డెడ్ టొరెంట్‌లను కూడా తొలగించు",
+	"settings.downloaders.removeStalledHint": "ఆఫ్ చేస్తే అవి సీడ్ చేస్తూనే ఉంటాయి. holyarrs-keep ట్యాగ్ ఉన్న టొరెంట్ నిలిచిపోవడం వల్ల ఎప్పటికీ విఫలం కాదు.",
 	"settings.downloaders.failedNothing": "డౌన్‌లోడ్ విఫలమై, మరేదీ పాస్ కానప్పుడు",
 	"settings.downloaders.failedNothingHint": "ఏ కాపీ లేనప్పుడు మాత్రమే. వేచి ఉండు ఎంచుకుంటే కొత్త రిలీజ్‌లను చూస్తూనే ఉంటుంది.",
 	"settings.downloaders.failedAsk": "నన్ను అడుగు",

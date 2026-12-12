@@ -99,6 +99,8 @@
 	"settings.downloaders.wrong": "عندما تسوء التنزيلات",
 	"settings.downloaders.removeFailedDl": "أزل التنزيلات الفاشلة من برنامج التنزيل",
 	"settings.downloaders.removeFailedHint": "يحذف ملفاتها أيضًا",
+	"settings.downloaders.removeStalled": "إزالة ملفات التورنت المتوقفة والميتة أيضًا",
+	"settings.downloaders.removeStalledHint": "عند الإيقاف تبقى في وضع البذر. التورنت الموسوم holyarrs-keep لا يُعدّ فاشلًا أبدًا بسبب التوقف.",
 	"settings.downloaders.failedNothing": "عندما يفشل تنزيل ولا يجتاز أي إصدار آخر",
 	"settings.downloaders.failedNothingHint": "فقط عندما لا توجد نسخة في مكانها. مع «واصل الانتظار» يستمر البحث في الإصدارات الجديدة.",
 	"settings.downloaders.failedAsk": "اسألني",

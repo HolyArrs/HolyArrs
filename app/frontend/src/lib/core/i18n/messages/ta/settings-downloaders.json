@@ -99,6 +99,8 @@
 	"settings.downloaders.wrong": "பதிவிறக்கங்கள் தவறும்போது",
 	"settings.downloaders.removeFailedDl": "தோற்ற பதிவிறக்கங்களைப் பதிவிறக்கியிலிருந்து நீக்கு",
 	"settings.downloaders.removeFailedHint": "அவற்றின் கோப்புகளையும் நீக்கும்",
+	"settings.downloaders.removeStalled": "நின்றுபோன மற்றும் இறந்த டொரண்டுகளையும் நீக்கு",
+	"settings.downloaders.removeStalledHint": "அணைத்தால் அவை சீட் செய்துகொண்டே இருக்கும். holyarrs-keep குறிச்சொல் உள்ள டொரண்ட் நின்றதற்காக ஒருபோதும் தோல்வியாகாது.",
 	"settings.downloaders.failedNothing": "ஒரு பதிவிறக்கம் தோல்வியடைந்து வேறு எதுவும் தேறாதபோது",
 	"settings.downloaders.failedNothingHint": "நகல் இல்லாதபோது மட்டும். தொடர்ந்து காத்திருத்தல் புதிய வெளியீடுகளில் தேடுவதைத் தொடரும்.",
 	"settings.downloaders.failedAsk": "என்னிடம் கேள்",

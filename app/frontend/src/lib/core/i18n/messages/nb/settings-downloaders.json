@@ -99,6 +99,8 @@
   "settings.downloaders.wrong": "Når nedlastinger går galt",
   "settings.downloaders.removeFailedDl": "Fjern mislykkede nedlastinger fra nedlasteren",
   "settings.downloaders.removeFailedHint": "Sletter filene deres også",
+  "settings.downloaders.removeStalled": "Fjern også stoppede og døde torrenter",
+  "settings.downloaders.removeStalledHint": "Av: de fortsetter å seede. En torrent merket holyarrs-keep blir aldri gitt opp fordi den står stille.",
   "settings.downloaders.failedNothing": "Når en nedlasting mislykkes og ingenting annet består",
   "settings.downloaders.failedNothingHint": "Bare når det ikke finnes noen kopi. Vent videre fortsetter å lete blant nye utgivelser.",
   "settings.downloaders.failedAsk": "Spør meg",

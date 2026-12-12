@@ -99,6 +99,8 @@
 	"settings.downloaders.wrong": "Gdy pobierania idą źle",
 	"settings.downloaders.removeFailedDl": "Usuwaj nieudane pobierania z Downloadera",
 	"settings.downloaders.removeFailedHint": "Usuwa też ich pliki",
+	"settings.downloaders.removeStalled": "Usuwaj też zablokowane i martwe torrenty",
+	"settings.downloaders.removeStalledHint": "Po wyłączeniu nadal seedują. Torrent z tagiem holyarrs-keep nigdy nie jest uznawany za nieudany z powodu zastoju.",
 	"settings.downloaders.failedNothing": "Gdy pobieranie się nie powiedzie i nic innego nie przechodzi",
 	"settings.downloaders.failedNothingHint": "Tylko gdy nie ma żadnej kopii. Czekaj dalej nadal szuka wśród nowych wydań.",
 	"settings.downloaders.failedAsk": "Zapytaj mnie",

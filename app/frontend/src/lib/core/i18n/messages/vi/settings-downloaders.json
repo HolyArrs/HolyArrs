@@ -99,6 +99,8 @@
 	"settings.downloaders.wrong": "Khi các lượt tải gặp trục trặc",
 	"settings.downloaders.removeFailedDl": "Xóa các lượt tải thất bại khỏi Trình tải",
 	"settings.downloaders.removeFailedHint": "Xóa cả tệp của chúng",
+	"settings.downloaders.removeStalled": "Gỡ cả torrent bị kẹt và đã chết",
+	"settings.downloaders.removeStalledHint": "Nếu tắt, chúng vẫn tiếp tục seed. Torrent gắn thẻ holyarrs-keep không bao giờ bị coi là lỗi vì bị kẹt.",
 	"settings.downloaders.failedNothing": "Khi một lượt tải xuống thất bại và không có gì khác đạt",
 	"settings.downloaders.failedNothingHint": "Chỉ khi chưa có bản nào. Tiếp tục chờ sẽ tiếp tục tìm trong các bản phát hành mới.",
 	"settings.downloaders.failedAsk": "Hỏi tôi",

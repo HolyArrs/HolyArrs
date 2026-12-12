@@ -2259,6 +2259,11 @@
             "description": "the Remove dialog starts with search again on (only with turn down)",
             "type": "boolean"
           },
+          "remove_stalled": {
+            "default": true,
+            "description": "off leaves stalled and dead torrents in the Downloader (only with remove_failed)",
+            "type": "boolean"
+          },
           "remove_turn_down": {
             "default": false,
             "description": "the Remove dialog starts with turn the Release down on",
