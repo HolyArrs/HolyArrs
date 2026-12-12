@@ -86,6 +86,7 @@ export interface DownloaderSettings {
 	stalled_after_hours: number;
 	stalled_act_hours: number;
 	remove_failed: boolean;
+	remove_stalled?: boolean;
 	fail_dangerous: boolean;
 	replace_vanished: boolean;
 	grab_spacing_seconds: number;

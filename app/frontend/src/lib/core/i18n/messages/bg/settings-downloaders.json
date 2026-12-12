@@ -99,6 +99,8 @@
 	"settings.downloaders.wrong": "Когато изтеглянията се объркат",
 	"settings.downloaders.removeFailedDl": "Премахване на неуспешните изтегляния от програмата за изтегляне",
 	"settings.downloaders.removeFailedHint": "Изтрива и файловете им",
+	"settings.downloaders.removeStalled": "Премахвай и заседналите и мъртви торенти",
+	"settings.downloaders.removeStalledHint": "Изключено: продължават да се споделят. Торент с етикет holyarrs-keep никога не се отчита като неуспешен заради засядане.",
 	"settings.downloaders.failedNothing": "Когато изтегляне се провали и нищо друго не минава",
 	"settings.downloaders.failedNothingHint": "Само когато няма копие на място. „Продължи да чакаш“ продължава да търси сред новите издания.",
 	"settings.downloaders.failedAsk": "Питай ме",

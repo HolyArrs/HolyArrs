@@ -99,6 +99,8 @@
 	"settings.downloaders.wrong": "เมื่อดาวน์โหลดมีปัญหา",
 	"settings.downloaders.removeFailedDl": "ลบดาวน์โหลดที่ล้มเหลวออกจากตัวดาวน์โหลด",
 	"settings.downloaders.removeFailedHint": "ลบไฟล์ของมันด้วย",
+	"settings.downloaders.removeStalled": "ลบทอร์เรนต์ที่ค้างและตายแล้วด้วย",
+	"settings.downloaders.removeStalledHint": "หากปิด ทอร์เรนต์จะ seed ต่อไป ทอร์เรนต์ที่ติดแท็ก holyarrs-keep จะไม่ถูกนับว่าล้มเหลวเพราะค้าง",
 	"settings.downloaders.failedNothing": "เมื่อการดาวน์โหลดล้มเหลวและไม่มีอย่างอื่นผ่าน",
 	"settings.downloaders.failedNothingHint": "เฉพาะเมื่อยังไม่มีสำเนา รอต่อไปจะค้นหาในรีลีสใหม่ต่อไป",
 	"settings.downloaders.failedAsk": "ถามฉัน",

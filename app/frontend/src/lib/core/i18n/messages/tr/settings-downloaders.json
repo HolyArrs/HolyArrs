@@ -99,6 +99,8 @@
 	"settings.downloaders.wrong": "İndirmeler ters gittiğinde",
 	"settings.downloaders.removeFailedDl": "Başarısız indirmeleri indiriciden kaldır",
 	"settings.downloaders.removeFailedHint": "Dosyalarını da siler",
+	"settings.downloaders.removeStalled": "Takılan ve ölü torrentleri de kaldır",
+	"settings.downloaders.removeStalledHint": "Kapalıyken paylaşmayı sürdürürler. holyarrs-keep etiketli bir torrent takıldığı için asla başarısız sayılmaz.",
 	"settings.downloaders.failedNothing": "Bir indirme başarısız olup başka hiçbir şey geçmediğinde",
 	"settings.downloaders.failedNothingHint": "Yalnızca yerinde bir kopya yoksa. Beklemeye devam et, yeni sürümlerde aramayı sürdürür.",
 	"settings.downloaders.failedAsk": "Bana sor",

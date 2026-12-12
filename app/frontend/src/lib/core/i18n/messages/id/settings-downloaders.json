@@ -99,6 +99,8 @@
 	"settings.downloaders.wrong": "Saat unduhan bermasalah",
 	"settings.downloaders.removeFailedDl": "Hapus unduhan yang gagal dari Pengunduh",
 	"settings.downloaders.removeFailedHint": "Menghapus file-nya juga",
+	"settings.downloaders.removeStalled": "Hapus juga torrent yang macet dan mati",
+	"settings.downloaders.removeStalledHint": "Jika mati, torrent tetap melakukan seeding. Torrent bertag holyarrs-keep tidak pernah dianggap gagal karena macet.",
 	"settings.downloaders.failedNothing": "Saat unduhan gagal dan tidak ada yang lain lolos",
 	"settings.downloaders.failedNothingHint": "Hanya jika belum ada salinan. Tetap menunggu terus mencari di rilis baru.",
 	"settings.downloaders.failedAsk": "Tanya saya",

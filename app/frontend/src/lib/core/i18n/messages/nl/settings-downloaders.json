@@ -99,6 +99,8 @@
 	"settings.downloaders.wrong": "Als downloads misgaan",
 	"settings.downloaders.removeFailedDl": "Mislukte downloads uit de Downloader verwijderen",
 	"settings.downloaders.removeFailedHint": "Verwijdert ook hun bestanden",
+	"settings.downloaders.removeStalled": "Ook vastgelopen en dode torrents verwijderen",
+	"settings.downloaders.removeStalledHint": "Uit: ze blijven seeden. Een torrent met de tag holyarrs-keep mislukt nooit omdat hij vastloopt.",
 	"settings.downloaders.failedNothing": "Als een download mislukt en niets anders voldoet",
 	"settings.downloaders.failedNothingHint": "Alleen als er geen kopie is. Blijven wachten blijft zoeken tussen nieuwe releases.",
 	"settings.downloaders.failedAsk": "Vraag het mij",

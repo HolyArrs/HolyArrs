@@ -5,6 +5,7 @@ All notable changes to HolyArrs are listed here. The format follows [Keep a Chan
 ## [Unreleased]
 ### Added
 - HolyArrs is now in 75 languages, with 25 new ones: Urdu, Pashto, Marathi, Gujarati, Kannada, Punjabi, Nepali, Sinhala, Burmese, Khmer, Amharic, Swahili, Zulu, Afrikaans, Uzbek, Kazakh, Azerbaijani, Georgian, Armenian, Mongolian, Albanian, Macedonian, Galician, Welsh and French (Canada).
+- Stalled and dead torrents can stay in your Downloader to keep seeding: turn off Remove stalled and dead torrents too, or tag one torrent holyarrs-keep so it is never given up on for stalling. ([#1867](https://github.com/HolyArrs/HolyArrs/issues/1867)) [@jcharette]
 ### Fixed
 - A search no longer downloads .torrent files for releases your Pick rules would turn down, or from private sites, so it stops using up a tracker's daily download limit. ([#2048](https://github.com/HolyArrs/HolyArrs/issues/2048)) [@brydenryder1987-cyber]
 - Shows on TheTVDB details work without a TheTVDB key of your own: HolyArrs reads TheTVDB through its metadata server, and shows imported from Sonarr come in on TheTVDB so their episode numbers match the file names. ([#482](https://github.com/HolyArrs/HolyArrs/issues/482)) [sittingmongoose]

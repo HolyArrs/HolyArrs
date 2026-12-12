@@ -99,6 +99,8 @@
 	"settings.downloaders.wrong": "როცა ჩამოტვირთვა ცუდად მიდის",
 	"settings.downloaders.removeFailedDl": "ჩავარდნილი ჩამოტვირთვების წაშლა ჩამომტვირთავიდან",
 	"settings.downloaders.removeFailedHint": "მათ ფაილებსაც შლის",
+	"settings.downloaders.removeStalled": "გაჭედილი და მკვდარი ტორენტების წაშლაც",
+	"settings.downloaders.removeStalledHint": "გამორთვისას ისინი სიდირებას განაგრძობენ. holyarrs-keep ტეგის მქონე ტორენტი გაჭედვის გამო არასდროს ჩაითვლება წარუმატებლად.",
 	"settings.downloaders.failedNothing": "როცა ჩამოტვირთვა ჩავარდება და სხვა არაფერი გადის",
 	"settings.downloaders.failedNothingHint": "მხოლოდ როცა ასლი ადგილზე არ არის. „ლოდინის გაგრძელება“ ახალ რელიზებს ეძებს.",
 	"settings.downloaders.failedAsk": "მკითხეთ",

@@ -99,6 +99,8 @@
 	"settings.downloaders.wrong": "Upakuaji unapoharibika",
 	"settings.downloaders.removeFailedDl": "Ondoa upakuaji ulioshindwa kutoka kwa Kipakuzi",
 	"settings.downloaders.removeFailedHint": "Hufuta faili zake pia",
+	"settings.downloaders.removeStalled": "Ondoa pia torrenti zilizokwama na zilizokufa",
+	"settings.downloaders.removeStalledHint": "Ikizimwa, zinaendelea kusambaza. Torrenti yenye lebo holyarrs-keep haihesabiwi kamwe kuwa imeshindwa kwa kukwama.",
 	"settings.downloaders.failedNothing": "Upakuaji unaposhindwa na hakuna kingine kinachopita",
 	"settings.downloaders.failedNothingHint": "Tu wakati hakuna nakala iliyopo. Endelea kusubiri huendelea kutazama Matoleo mapya.",
 	"settings.downloaders.failedAsk": "Niulize",

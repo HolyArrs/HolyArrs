@@ -99,6 +99,8 @@
 	"settings.downloaders.wrong": "כשהורדות משתבשות",
 	"settings.downloaders.removeFailedDl": "הסרת הורדות שנכשלו מהמוריד",
 	"settings.downloaders.removeFailedHint": "מוחק גם את הקבצים שלהן",
+	"settings.downloaders.removeStalled": "להסיר גם טורנטים תקועים ומתים",
+	"settings.downloaders.removeStalledHint": "כשכבוי, הם ממשיכים לשתף. טורנט עם התג holyarrs-keep לעולם לא ייכשל בגלל תקיעה.",
 	"settings.downloaders.failedNothing": "כשהורדה נכשלת ושום דבר אחר לא עובר",
 	"settings.downloaders.failedNothingHint": "רק כשאין עותק במקום. עם „להמשיך לחכות” החיפוש בגרסאות חדשות נמשך.",
 	"settings.downloaders.failedAsk": "לשאול אותי",

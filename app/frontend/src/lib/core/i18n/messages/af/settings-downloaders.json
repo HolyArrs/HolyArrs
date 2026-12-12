@@ -99,6 +99,8 @@
 	"settings.downloaders.wrong": "Wanneer aflaaie verkeerd loop",
 	"settings.downloaders.removeFailedDl": "Verwyder mislukte aflaaie uit die Aflaaier",
 	"settings.downloaders.removeFailedHint": "Vee ook hul lêers uit",
+	"settings.downloaders.removeStalled": "Verwyder ook vasgevalle en dooie torrents",
+	"settings.downloaders.removeStalledHint": "Af laat hulle aanhou saai. ’n Torrent met die etiket holyarrs-keep misluk nooit omdat dit vassteek nie.",
 	"settings.downloaders.failedNothing": "Wanneer 'n aflaai misluk en niks anders slaag nie",
 	"settings.downloaders.failedNothingHint": "Net wanneer geen kopie in plek is nie. Hou aan wag kyk steeds na nuwe Vrystellings.",
 	"settings.downloaders.failedAsk": "Vra my",

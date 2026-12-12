@@ -99,6 +99,8 @@
 	"settings.downloaders.wrong": "Kapag nagkakamali ang mga download",
 	"settings.downloaders.removeFailedDl": "Alisin ang mga nabigong download sa Downloader",
 	"settings.downloaders.removeFailedHint": "Dine-delete din ang mga file nila",
+	"settings.downloaders.removeStalled": "Alisin din ang mga natigil at patay na torrent",
+	"settings.downloaders.removeStalledHint": "Kapag naka-off, patuloy silang nagsi-seed. Ang torrent na may tag na holyarrs-keep ay hindi kailanman ibinabagsak dahil natigil.",
 	"settings.downloaders.failedNothing": "Kapag pumalya ang isang download at walang ibang pumasa",
 	"settings.downloaders.failedNothingHint": "Kapag walang kopyang nakalagay lang. Sa Maghintay pa rin, patuloy na hinahanap sa mga bagong release.",
 	"settings.downloaders.failedAsk": "Tanungin ako",

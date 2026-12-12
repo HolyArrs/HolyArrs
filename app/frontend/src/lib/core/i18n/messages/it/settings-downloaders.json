@@ -99,6 +99,8 @@
 	"settings.downloaders.wrong": "Quando i download vanno male",
 	"settings.downloaders.removeFailedDl": "Rimuovi i download non riusciti dal downloader",
 	"settings.downloaders.removeFailedHint": "Elimina anche i loro file",
+	"settings.downloaders.removeStalled": "Rimuovi anche i torrent bloccati e morti",
+	"settings.downloaders.removeStalledHint": "Se disattivato restano in condivisione. Un torrent con il tag holyarrs-keep non fallisce mai perché bloccato.",
 	"settings.downloaders.failedNothing": "Quando un download non riesce e nient'altro passa",
 	"settings.downloaders.failedNothingHint": "Solo se non c'è nessuna copia. Continua ad aspettare continua a cercare tra le nuove uscite.",
 	"settings.downloaders.failedAsk": "Chiedimi",

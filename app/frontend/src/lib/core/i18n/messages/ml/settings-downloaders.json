@@ -99,6 +99,8 @@
 	"settings.downloaders.wrong": "ഡൗൺലോഡുകൾ പിഴയ്ക്കുമ്പോൾ",
 	"settings.downloaders.removeFailedDl": "പരാജയപ്പെട്ട ഡൗൺലോഡുകൾ ഡൗൺലോഡറിൽ നിന്ന് നീക്കം ചെയ്യുക",
 	"settings.downloaders.removeFailedHint": "അവയുടെ ഫയലുകളും ഇല്ലാതാക്കും",
+	"settings.downloaders.removeStalled": "നിലച്ചതും നിർജീവവുമായ ടോറന്റുകളും നീക്കുക",
+	"settings.downloaders.removeStalledHint": "ഓഫ് ആണെങ്കിൽ അവ സീഡ് ചെയ്തുകൊണ്ടിരിക്കും. holyarrs-keep ടാഗുള്ള ടോറന്റ് നിലച്ചതിന്റെ പേരിൽ ഒരിക്കലും പരാജയപ്പെടില്ല.",
 	"settings.downloaders.failedNothing": "ഒരു ഡൗൺലോഡ് പരാജയപ്പെട്ട് മറ്റൊന്നും പാസാകാത്തപ്പോൾ",
 	"settings.downloaders.failedNothingHint": "ഒരു കോപ്പിയും ഇല്ലാത്തപ്പോൾ മാത്രം. 'കാത്തിരിക്കുക' പുതിയ റിലീസുകൾ നോക്കുന്നത് തുടരും.",
 	"settings.downloaders.failedAsk": "എന്നോട് ചോദിക്കുക",

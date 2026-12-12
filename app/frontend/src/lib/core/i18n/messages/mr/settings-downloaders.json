@@ -99,6 +99,8 @@
 	"settings.downloaders.wrong": "डाउनलोड चुकल्यास",
 	"settings.downloaders.removeFailedDl": "अयशस्वी डाउनलोड डाउनलोडरमधून काढा",
 	"settings.downloaders.removeFailedHint": "त्यांच्या फाइलही हटवते",
+	"settings.downloaders.removeStalled": "अडकलेले आणि मृत टॉरेंटही काढा",
+	"settings.downloaders.removeStalledHint": "बंद असल्यास ते सीड करत राहतात. holyarrs-keep टॅग असलेला टॉरेंट अडकल्यामुळे कधीही अयशस्वी धरला जात नाही.",
 	"settings.downloaders.failedNothing": "डाउनलोड अयशस्वी झाल्यावर आणि दुसरे काहीही पास न झाल्यास",
 	"settings.downloaders.failedNothingHint": "फक्त कोणतीही प्रत जागेवर नसताना. वाट पाहत राहा नवीन रिलीज पाहत राहते.",
 	"settings.downloaders.failedAsk": "मला विचारा",

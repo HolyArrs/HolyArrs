@@ -99,6 +99,8 @@
 	"settings.downloaders.wrong": "Þegar niðurhöl fara úrskeiðis",
 	"settings.downloaders.removeFailedDl": "Fjarlægja misheppnuð niðurhöl úr niðurhalaranum",
 	"settings.downloaders.removeFailedHint": "Eyðir skrám þeirra líka",
+	"settings.downloaders.removeStalled": "Fjarlægja líka stopp og dauð torrent",
+	"settings.downloaders.removeStalledHint": "Þegar slökkt er halda þau áfram að deila. Torrent merkt holyarrs-keep mistekst aldrei vegna stöðvunar.",
 	"settings.downloaders.failedNothing": "Þegar niðurhal mistekst og ekkert annað stenst",
 	"settings.downloaders.failedNothingHint": "Aðeins þegar ekkert eintak er til staðar. Bíða áfram heldur áfram að leita í nýjum útgáfum.",
 	"settings.downloaders.failedAsk": "Spyrja mig",

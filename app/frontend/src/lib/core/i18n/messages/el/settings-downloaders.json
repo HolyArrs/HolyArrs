@@ -99,6 +99,8 @@
 	"settings.downloaders.wrong": "Όταν οι λήψεις πάνε στραβά",
 	"settings.downloaders.removeFailedDl": "Αφαίρεση αποτυχημένων λήψεων από το Πρόγραμμα λήψης",
 	"settings.downloaders.removeFailedHint": "Διαγράφει και τα αρχεία τους",
+	"settings.downloaders.removeStalled": "Αφαίρεση και των κολλημένων και νεκρών torrent",
+	"settings.downloaders.removeStalledHint": "Όταν είναι ανενεργό, συνεχίζουν να κάνουν seed. Ένα torrent με την ετικέτα holyarrs-keep δεν αποτυγχάνει ποτέ επειδή κόλλησε.",
 	"settings.downloaders.failedNothing": "Όταν μια λήψη αποτύχει και τίποτε άλλο δεν περνά",
 	"settings.downloaders.failedNothingHint": "Μόνο όταν δεν υπάρχει αντίγραφο στη θέση του. Η συνέχιση της αναμονής συνεχίζει να ψάχνει στις νέες εκδόσεις.",
 	"settings.downloaders.failedAsk": "Ρώτα με",

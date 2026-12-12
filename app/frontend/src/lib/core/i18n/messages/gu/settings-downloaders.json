@@ -99,6 +99,8 @@
 	"settings.downloaders.wrong": "જ્યારે ડાઉનલોડ ખોટા પડે",
 	"settings.downloaders.removeFailedDl": "નિષ્ફળ ડાઉનલોડ Downloader માંથી કાઢો",
 	"settings.downloaders.removeFailedHint": "તેમની ફાઇલો પણ ડિલીટ કરે છે",
+	"settings.downloaders.removeStalled": "અટકેલા અને મૃત ટોરેન્ટ પણ દૂર કરો",
+	"settings.downloaders.removeStalledHint": "બંધ હોય તો તે સીડ કરતા રહે છે. holyarrs-keep ટૅગવાળો ટોરેન્ટ અટકવાને કારણે ક્યારેય નિષ્ફળ ગણાતો નથી.",
 	"settings.downloaders.failedNothing": "જ્યારે ડાઉનલોડ નિષ્ફળ જાય અને બીજું કંઈ પાસ ન થાય",
 	"settings.downloaders.failedNothingHint": "ફક્ત જ્યારે કોઈ કૉપી હાજર ન હોય. રાહ જોતા રહો નવા Releases જોતું રહે છે.",
 	"settings.downloaders.failedAsk": "મને પૂછો",

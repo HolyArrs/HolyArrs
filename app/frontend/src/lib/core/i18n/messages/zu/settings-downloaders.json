@@ -99,6 +99,8 @@
 	"settings.downloaders.wrong": "Uma okulandwayo kungahambi kahle",
 	"settings.downloaders.removeFailedDl": "Susa okulandwayo okwehlulekile kuMlandi",
 	"settings.downloaders.removeFailedHint": "Kususa namafayela akho",
+	"settings.downloaders.removeStalled": "Susa nama-torrent amile nafile",
+	"settings.downloaders.removeStalledHint": "Uma kuvaliwe, ayaqhubeka eseed-a. I-torrent enethegi holyarrs-keep ayilokothi ibhekwe njengehlulekile ngoba imile.",
 	"settings.downloaders.failedNothing": "Uma okulandwayo kwehluleka futhi kungekho okunye okuphumelelayo",
 	"settings.downloaders.failedNothingHint": "Kuphela uma ingekho ikhophi ekhona. Qhubeka ulinde kuqhubeka kubheka Ukukhishwa okusha.",
 	"settings.downloaders.failedAsk": "Ngibuze",

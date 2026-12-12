@@ -99,6 +99,8 @@
 	"settings.downloaders.wrong": "Kad lejupielādes neizdodas",
 	"settings.downloaders.removeFailedDl": "Noņemt neizdevušās lejupielādes no Lejupielādētāja",
 	"settings.downloaders.removeFailedHint": "Dzēš arī to failus",
+	"settings.downloaders.removeStalled": "Noņemt arī iestrēgušos un mirušos torentus",
+	"settings.downloaders.removeStalledHint": "Izslēgts: tie turpina dalīties. Torents ar tagu holyarrs-keep nekad netiek atzīts par neizdevušos iestrēgšanas dēļ.",
 	"settings.downloaders.failedNothing": "Kad lejupielāde neizdodas un nekas cits neder",
 	"settings.downloaders.failedNothingHint": "Tikai tad, ja kopijas nav. Gaidīt tālāk turpina meklēt jaunajos laidienos.",
 	"settings.downloaders.failedAsk": "Jautāt man",

@@ -99,6 +99,8 @@
 	"settings.downloaders.wrong": "Yükləmələr alınmayanda",
 	"settings.downloaders.removeFailedDl": "Alınmayan yükləmələri Yükləyicidən sil",
 	"settings.downloaders.removeFailedHint": "Onların fayllarını da silir",
+	"settings.downloaders.removeStalled": "İlişmiş və ölü torrentləri də sil",
+	"settings.downloaders.removeStalledHint": "Söndürüləndə paylamağa davam edirlər. holyarrs-keep etiketli torrent ilişdiyinə görə heç vaxt uğursuz sayılmır.",
 	"settings.downloaders.failedNothing": "Yükləmə alınmayanda və başqa heç nə uyğun gəlmədikdə",
 	"settings.downloaders.failedNothingHint": "Yalnız yerində nüsxə olmadıqda. Gözləməyə davam et yeni Buraxılışlara baxmağa davam edir.",
 	"settings.downloaders.failedAsk": "Məndən soruş",

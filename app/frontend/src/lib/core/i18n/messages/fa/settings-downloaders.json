@@ -99,6 +99,8 @@
 	"settings.downloaders.wrong": "وقتی دانلودها خراب می‌شوند",
 	"settings.downloaders.removeFailedDl": "حذف دانلودهای ناموفق از دانلودر",
 	"settings.downloaders.removeFailedHint": "فایل‌هایشان را هم حذف می‌کند",
+	"settings.downloaders.removeStalled": "تورنت‌های متوقف و مرده هم حذف شوند",
+	"settings.downloaders.removeStalledHint": "اگر خاموش باشد، به سید کردن ادامه می‌دهند. تورنتی با برچسب holyarrs-keep هرگز به‌خاطر توقف ناموفق شمرده نمی‌شود.",
 	"settings.downloaders.failedNothing": "وقتی دانلودی ناموفق است و هیچ چیز دیگری قبول نمی‌شود",
 	"settings.downloaders.failedNothingHint": "فقط وقتی هیچ نسخه‌ای سر جایش نیست. «همچنان صبر کن» جست‌وجو در انتشارهای تازه را ادامه می‌دهد.",
 	"settings.downloaders.failedAsk": "از من بپرس",

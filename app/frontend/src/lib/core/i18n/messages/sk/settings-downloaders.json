@@ -99,6 +99,8 @@
 	"settings.downloaders.wrong": "Keď sa sťahovanie pokazí",
 	"settings.downloaders.removeFailedDl": "Odstrániť zlyhané sťahovania zo Sťahovača",
 	"settings.downloaders.removeFailedHint": "Odstráni aj ich súbory",
+	"settings.downloaders.removeStalled": "Odstraňovať aj zaseknuté a mŕtve torrenty",
+	"settings.downloaders.removeStalledHint": "Vypnuté: seedujú ďalej. Torrent so štítkom holyarrs-keep sa pre zaseknutie nikdy neoznačí ako neúspešný.",
 	"settings.downloaders.failedNothing": "Keď sťahovanie zlyhá a nič iné neprejde",
 	"settings.downloaders.failedNothingHint": "Len keď nie je na mieste žiadna kópia. Čakať ďalej hľadá ďalej medzi novými vydaniami.",
 	"settings.downloaders.failedAsk": "Opýtať sa ma",

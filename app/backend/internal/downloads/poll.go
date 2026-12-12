@@ -409,7 +409,7 @@ func (m *Manager) applyPaused(ctx context.Context, dr domain.Downloader, d domai
 				held := now.Add(-st.stallAfter)
 				next.ProgressAt = &held
 			}
-		case quiet >= st.actAfter:
+		case quiet >= st.actAfter && !keptByTag(j):
 			next.State = "failed"
 			failReason = StallPrefix + hours(quiet)
 			next.StateReason = &failReason
