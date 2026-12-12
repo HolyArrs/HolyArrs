@@ -177,5 +177,21 @@
 	"settings.downloaders.keyWrongLogin": "SABnzbd godtog inte det användarnamnet och lösenordet.",
 	"settings.downloaders.keyNotFound": "Kunde inte läsa nyckeln. Använd Hämta nyckel och kopiera den därifrån.",
 	"settings.downloaders.pluginKind": "Tillägg",
-	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader."
+	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader.",
+	"settings.downloaders.prefer": "Föredra",
+	"settings.downloaders.preferUsenet": "Usenet",
+	"settings.downloaders.preferTorrent": "Torrent",
+	"settings.downloaders.preferNone": "Ingen preferens",
+	"settings.downloaders.waitOther": "Vänta på den andra sorten",
+	"settings.downloaders.waitOtherHint": "Minuter som en utgåva av den andra sorten väntar, så att en av sorten du föredrar kan dyka upp först. Valregler med egen väntetid behåller den.",
+	"settings.downloaders.waitTitle": "Vänta innan hämtning",
+	"settings.downloaders.outsideJobs": "Visa jobb som andra appar skickat",
+	"settings.downloaders.downloadingOff": "Nedladdning är av. Inget nytt startar.",
+	"settings.downloaders.completed": "Klara nedladdningar",
+	"settings.downloaders.completedRemove": "Ta bort den",
+	"settings.downloaders.completedHide": "Fortsätt seeda, dölj i HolyArrs",
+	"settings.downloaders.completedKeep": "Behåll den och fortsätt visa den",
+	"settings.downloaders.folderPaths": "Mappsökvägar",
+	"settings.downloaders.colTheirs": "Vad {app} ser",
+	"settings.downloaders.colOurs": "Vad HolyArrs ser"
 }

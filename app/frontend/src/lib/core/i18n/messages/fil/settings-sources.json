@@ -109,5 +109,19 @@
 	"settings.sources.noLanguage": "Kapag walang wika sa pangalan",
 	"settings.sources.noLanguageHint": "Mga code ng wika ng audio na dala ng bawat release dito kapag walang wika sa pangalan, gaya ng uk. Kapag walang laman, binabasa ang pangalan bilang orihinal na wika ng title.",
 	"settings.sources.picked": "napili",
-	"settings.sources.pickedTitle": "{n} napili sa nakaraang 30 araw · huling pinili {pick} · huling resulta {result}"
+	"settings.sources.pickedTitle": "{n} napili sa nakaraang 30 araw · huling pinili {pick} · huling resulta {result}",
+	"settings.sources.minAge": "Pinakamababang edad",
+	"settings.sources.minAgeHint": "Ilang minutong dapat nakapost ang isang Usenet post bago ito mapili",
+	"settings.sources.retention": "Retention",
+	"settings.sources.retentionHint": "Mga araw; nilalaktawan ang mas lumang Usenet post",
+	"settings.sources.maxSize": "Pinakamalaking laki",
+	"settings.sources.maxSizeHint": "MB; nilalaktawan ang mas malalaking release",
+	"settings.sources.noLimit": "Walang limitasyon",
+	"settings.sources.limitsSaved": "Nai-save ang mga limitasyon",
+	"settings.sources.colName": "Pangalan",
+	"settings.sources.colType": "Uri",
+	"settings.sources.colPriority": "Priyoridad",
+	"settings.sources.colSpeed": "Bilis",
+	"settings.sources.colPicks": "Mga pinili",
+	"settings.sources.colActions": "Mga aksyon"
 }

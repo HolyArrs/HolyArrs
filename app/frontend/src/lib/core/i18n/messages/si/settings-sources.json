@@ -109,5 +109,19 @@
 	"settings.sources.noLanguage": "නමක භාෂාවක් නොපෙන්වන විට",
 	"settings.sources.noLanguageHint": "නමේ කිසිවක් නොපෙන්වන විට මෙහි සෑම release එකකම ඇති ශ්‍රව්‍ය භාෂා කේත, uk වැනි. හිස් නම් එවැනි නමක් මාතෘකාවේ මුල් භාෂාව ලෙස කියවයි.",
 	"settings.sources.picked": "තෝරාගත්",
-	"settings.sources.pickedTitle": "අවසන් දින 30 තුළ {n} තෝරා ගත්තා · අවසන් තේරීම {pick} · අවසන් ප්‍රතිඵලය {result}"
+	"settings.sources.pickedTitle": "අවසන් දින 30 තුළ {n} තෝරා ගත්තා · අවසන් තේරීම {pick} · අවසන් ප්‍රතිඵලය {result}",
+	"settings.sources.minAge": "අවම වයස",
+	"settings.sources.minAgeHint": "Usenet පළ කිරීමක් තෝරා ගැනීමට පෙර තිබිය යුතු මිනිත්තු",
+	"settings.sources.retention": "රඳවා ගැනීම",
+	"settings.sources.retentionHint": "දින; පැරණි Usenet පළ කිරීම් මඟ හැරේ",
+	"settings.sources.maxSize": "උපරිම ප්‍රමාණය",
+	"settings.sources.maxSizeHint": "MB; විශාල නිකුතු මඟ හැරේ",
+	"settings.sources.noLimit": "සීමාවක් නැත",
+	"settings.sources.limitsSaved": "සීමා සුරකින ලදී",
+	"settings.sources.colName": "නම",
+	"settings.sources.colType": "වර්ගය",
+	"settings.sources.colPriority": "ප්‍රමුඛතාව",
+	"settings.sources.colSpeed": "වේගය",
+	"settings.sources.colPicks": "තේරීම්",
+	"settings.sources.colActions": "ක්‍රියා"
 }

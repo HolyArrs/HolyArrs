@@ -1447,5 +1447,13 @@
 	"downloads.ot.src.bluray": "Blu-ray",
 	"downloads.ot.src.remux": "Remux",
 	"downloads.ot.src.disc_image": "Idiski egcwele",
-	"downloads.pr.traits.audio_description": "Incazelo yomsindo (ithrekhi echazwayo)"
+	"downloads.pr.traits.audio_description": "Incazelo yomsindo (ithrekhi echazwayo)",
+	"downloads.rm.inClient": "Ku-app yokulanda",
+	"downloads.rm.removeIt": "Yisuse",
+	"downloads.rm.leaveIt": "Yiyeke lapho",
+	"downloads.rm.leaveItHint": "I-{name} iyayigcina kanye namafayela ayo; i-HolyArrs iyayeka ukuyilandela.",
+	"downloads.rm.thisRelease": "Lokhu kukhishwa",
+	"downloads.rm.blockSearch": "Yivimbe bese usesha futhi",
+	"downloads.rm.blockOnly": "Yivimbe kuphela",
+	"downloads.rm.noBlock": "Ungayivimbi"
 }

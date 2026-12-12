@@ -1447,5 +1447,13 @@
 	"downloads.ot.src.bluray": "Blu-ray",
 	"downloads.ot.src.remux": "Remux",
 	"downloads.ot.src.disc_image": "Hel disk",
-	"downloads.pr.traits.audio_description": "Synstolkning (fortalt spor)"
+	"downloads.pr.traits.audio_description": "Synstolkning (fortalt spor)",
+	"downloads.rm.inClient": "I download-appen",
+	"downloads.rm.removeIt": "Fjern den",
+	"downloads.rm.leaveIt": "Lad den blive",
+	"downloads.rm.leaveItHint": "{name} beholder den og dens filer; HolyArrs holder op med at følge den.",
+	"downloads.rm.thisRelease": "Denne udgivelse",
+	"downloads.rm.blockSearch": "Bloker den og søg igen",
+	"downloads.rm.blockOnly": "Bloker den kun",
+	"downloads.rm.noBlock": "Bloker den ikke"
 }

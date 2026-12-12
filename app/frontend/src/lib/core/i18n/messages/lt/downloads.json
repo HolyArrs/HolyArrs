@@ -1447,5 +1447,13 @@
 	"downloads.ot.src.bluray": "Blu-ray",
 	"downloads.ot.src.remux": "Remux",
 	"downloads.ot.src.disc_image": "Visas diskas",
-	"downloads.pr.traits.audio_description": "Garsinis vaizdavimas (įgarsintas takelis)"
+	"downloads.pr.traits.audio_description": "Garsinis vaizdavimas (įgarsintas takelis)",
+	"downloads.rm.inClient": "Atsisiuntimo programoje",
+	"downloads.rm.removeIt": "Pašalinti",
+	"downloads.rm.leaveIt": "Palikti ten",
+	"downloads.rm.leaveItHint": "{name} pasilieka jį su failais; HolyArrs nustoja jį sekti.",
+	"downloads.rm.thisRelease": "Šis leidimas",
+	"downloads.rm.blockSearch": "Blokuoti ir ieškoti iš naujo",
+	"downloads.rm.blockOnly": "Tik blokuoti",
+	"downloads.rm.noBlock": "Neblokuoti"
 }

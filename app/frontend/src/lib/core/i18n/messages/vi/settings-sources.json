@@ -109,5 +109,19 @@
 	"settings.sources.noLanguage": "Khi tên không ghi ngôn ngữ",
 	"settings.sources.noLanguageHint": "Mã ngôn ngữ âm thanh mà mọi bản phát hành ở đây có khi tên không ghi ngôn ngữ, như uk. Để trống thì coi tên đó là ngôn ngữ gốc của tựa.",
 	"settings.sources.picked": "đã chọn",
-	"settings.sources.pickedTitle": "{n} đã chọn trong 30 ngày qua · lần chọn cuối {pick} · kết quả cuối {result}"
+	"settings.sources.pickedTitle": "{n} đã chọn trong 30 ngày qua · lần chọn cuối {pick} · kết quả cuối {result}",
+	"settings.sources.minAge": "Tuổi tối thiểu",
+	"settings.sources.minAgeHint": "Số phút một bài Usenet phải có mặt trước khi có thể được chọn",
+	"settings.sources.retention": "Thời gian lưu giữ",
+	"settings.sources.retentionHint": "Ngày; bài Usenet cũ hơn sẽ bị bỏ qua",
+	"settings.sources.maxSize": "Kích thước tối đa",
+	"settings.sources.maxSizeHint": "MB; bản phát hành lớn hơn sẽ bị bỏ qua",
+	"settings.sources.noLimit": "Không giới hạn",
+	"settings.sources.limitsSaved": "Đã lưu giới hạn",
+	"settings.sources.colName": "Tên",
+	"settings.sources.colType": "Loại",
+	"settings.sources.colPriority": "Ưu tiên",
+	"settings.sources.colSpeed": "Tốc độ",
+	"settings.sources.colPicks": "Lựa chọn",
+	"settings.sources.colActions": "Thao tác"
 }

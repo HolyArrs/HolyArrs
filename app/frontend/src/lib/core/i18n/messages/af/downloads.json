@@ -1447,5 +1447,13 @@
 	"downloads.ot.src.bluray": "Blu-ray",
 	"downloads.ot.src.remux": "Remux",
 	"downloads.ot.src.disc_image": "Volle skyf",
-	"downloads.pr.traits.audio_description": "Oudiobeskrywing (vertelde snit)"
+	"downloads.pr.traits.audio_description": "Oudiobeskrywing (vertelde snit)",
+	"downloads.rm.inClient": "In die aflaai-app",
+	"downloads.rm.removeIt": "Verwyder dit",
+	"downloads.rm.leaveIt": "Los dit daar",
+	"downloads.rm.leaveItHint": "{name} hou dit en sy lêers; HolyArrs volg dit nie meer nie.",
+	"downloads.rm.thisRelease": "Hierdie vrystelling",
+	"downloads.rm.blockSearch": "Blokkeer dit en soek weer",
+	"downloads.rm.blockOnly": "Blokkeer dit net",
+	"downloads.rm.noBlock": "Moenie dit blokkeer nie"
 }

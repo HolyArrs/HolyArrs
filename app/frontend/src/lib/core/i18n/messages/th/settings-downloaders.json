@@ -177,5 +177,21 @@
 	"settings.downloaders.keyWrongLogin": "SABnzbd ไม่ยอมรับชื่อผู้ใช้และรหัสผ่านนี้",
 	"settings.downloaders.keyNotFound": "อ่านคีย์ไม่ได้ ใช้ รับคีย์ แล้วคัดลอกจากที่นั่น",
 	"settings.downloaders.pluginKind": "ปลั๊กอิน",
-	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader."
+	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader.",
+	"settings.downloaders.prefer": "เลือกก่อน",
+	"settings.downloaders.preferUsenet": "Usenet",
+	"settings.downloaders.preferTorrent": "ทอร์เรนต์",
+	"settings.downloaders.preferNone": "ไม่มีที่ชอบ",
+	"settings.downloaders.waitOther": "รอแบบอื่น",
+	"settings.downloaders.waitOtherHint": "จำนวนนาทีที่รีลีสแบบอื่นรอ เพื่อให้รีลีสแบบที่คุณชอบมีโอกาสปรากฏก่อน กฎการเลือกที่มีเวลารอของตัวเองจะใช้ค่านั้น",
+	"settings.downloaders.waitTitle": "รอก่อนดึง",
+	"settings.downloaders.outsideJobs": "แสดงงานที่แอปอื่นส่งมา",
+	"settings.downloaders.downloadingOff": "ปิดการดาวน์โหลดอยู่ จะไม่มีอะไรใหม่เริ่ม",
+	"settings.downloaders.completed": "ดาวน์โหลดที่เสร็จแล้ว",
+	"settings.downloaders.completedRemove": "ลบออก",
+	"settings.downloaders.completedHide": "ซีดต่อ แต่ซ่อนจาก HolyArrs",
+	"settings.downloaders.completedKeep": "เก็บไว้และแสดงต่อ",
+	"settings.downloaders.folderPaths": "พาธโฟลเดอร์",
+	"settings.downloaders.colTheirs": "สิ่งที่ {app} เห็น",
+	"settings.downloaders.colOurs": "สิ่งที่ HolyArrs เห็น"
 }

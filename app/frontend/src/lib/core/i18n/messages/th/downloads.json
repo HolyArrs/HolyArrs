@@ -1447,5 +1447,13 @@
 	"downloads.ot.src.bluray": "Blu-ray",
 	"downloads.ot.src.remux": "Remux",
 	"downloads.ot.src.disc_image": "ทั้งแผ่น",
-	"downloads.pr.traits.audio_description": "เสียงบรรยายภาพ (แทร็กบรรยาย)"
+	"downloads.pr.traits.audio_description": "เสียงบรรยายภาพ (แทร็กบรรยาย)",
+	"downloads.rm.inClient": "ในแอปดาวน์โหลด",
+	"downloads.rm.removeIt": "ลบออก",
+	"downloads.rm.leaveIt": "ปล่อยไว้ที่นั่น",
+	"downloads.rm.leaveItHint": "{name} เก็บไว้พร้อมไฟล์ HolyArrs จะเลิกติดตาม",
+	"downloads.rm.thisRelease": "รีลีสนี้",
+	"downloads.rm.blockSearch": "บล็อกแล้วค้นหาอีกครั้ง",
+	"downloads.rm.blockOnly": "บล็อกอย่างเดียว",
+	"downloads.rm.noBlock": "ไม่บล็อก"
 }

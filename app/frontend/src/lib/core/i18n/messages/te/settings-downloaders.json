@@ -177,5 +177,21 @@
 	"settings.downloaders.keyWrongLogin": "SABnzbd ఆ యూజర్‌నేమ్, పాస్‌వర్డ్‌ను అంగీకరించలేదు.",
 	"settings.downloaders.keyNotFound": "కీ చదవలేకపోయాం. కీ పొందు వాడి అక్కడి నుండి కాపీ చేయండి.",
 	"settings.downloaders.pluginKind": "ప్లగిన్",
-	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader."
+	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader.",
+	"settings.downloaders.prefer": "ప్రాధాన్యత",
+	"settings.downloaders.preferUsenet": "Usenet",
+	"settings.downloaders.preferTorrent": "టోరెంట్",
+	"settings.downloaders.preferNone": "ప్రాధాన్యత లేదు",
+	"settings.downloaders.waitOther": "మరో రకం కోసం వేచి ఉండండి",
+	"settings.downloaders.waitOtherHint": "మరో రకం విడుదల వేచి ఉండే నిమిషాలు, మీరు ఇష్టపడే రకంలోది ముందుగా కనిపించేందుకు. సొంత నిరీక్షణ ఉన్న ఎంపిక నియమాలు దాన్నే ఉంచుతాయి.",
+	"settings.downloaders.waitTitle": "తీసుకునే ముందు వేచి ఉండండి",
+	"settings.downloaders.outsideJobs": "ఇతర యాప్‌లు పంపిన పనులను చూపించు",
+	"settings.downloaders.downloadingOff": "డౌన్‌లోడ్ ఆఫ్‌లో ఉంది. కొత్తది ఏదీ మొదలవదు.",
+	"settings.downloaders.completed": "పూర్తయిన డౌన్‌లోడ్‌లు",
+	"settings.downloaders.completedRemove": "దీన్ని తీసివేయండి",
+	"settings.downloaders.completedHide": "సీడింగ్ కొనసాగించండి, HolyArrs నుండి దాచండి",
+	"settings.downloaders.completedKeep": "ఉంచి, చూపిస్తూ ఉండండి",
+	"settings.downloaders.folderPaths": "ఫోల్డర్ పాత్‌లు",
+	"settings.downloaders.colTheirs": "{app} చూసేది",
+	"settings.downloaders.colOurs": "HolyArrs చూసేది"
 }

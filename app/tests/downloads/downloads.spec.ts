@@ -98,21 +98,19 @@ test('Seeding rules: the sheet opens from the details, sets a ratio and saves it
 	await expect(pane()).toBeHidden();
 });
 
-test('Remove asks first, starts from the settings and can turn the Release down and search again', async () => {
+test('Remove asks first, starts from the settings and can block the release and search again', async () => {
 	const r = iron();
 	await removeFromMenu(r);
 	const dialog = page.getByRole('dialog');
 	await expect(dialog.getByRole('heading', { name: 'Remove this download?' })).toBeVisible();
-	await expect(dialog.getByLabel('Also delete files')).toBeChecked();
-	await expect(dialog.getByLabel('Add its Release to Turned down')).not.toBeChecked();
-	await expect(dialog.getByLabel('Search again')).toBeDisabled();
+	await expect(dialog.getByRole('radio', { name: /^Remove it/ })).toBeChecked();
+	await expect(dialog.getByRole('radio', { name: 'Block it and search again' })).toBeChecked();
+	await expect(dialog.getByRole('radio', { name: /^Leave it there/ })).not.toBeChecked();
 	await dialog.getByRole('button', { name: 'Cancel' }).click();
 	await expect(dialog).toBeHidden();
 
 	const before = (await (await fetch(`${qbit}/state`)).json()).deleted.length;
 	await removeFromMenu(r);
-	await dialog.getByLabel('Add its Release to Turned down').check();
-	await expect(dialog.getByLabel('Search again')).toBeChecked();
 	// The confirm button names what goes: "Remove and delete files" here.
 	await dialog.getByTestId('dl-remove-confirm').click();
 	await expect(page.getByText('Download removed')).toBeVisible();

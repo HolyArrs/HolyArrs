@@ -109,5 +109,19 @@
 	"settings.sources.noLanguage": "名称未标明语言时",
 	"settings.sources.noLanguageHint": "名称未标明语言时，此处每个发布都带有的音轨语言代码，如 uk。留空则把这样的名称视为作品原语言。",
 	"settings.sources.picked": "已选",
-	"settings.sources.pickedTitle": "过去 30 天已选 {n} · 最近选中 {pick} · 最近结果 {result}"
+	"settings.sources.pickedTitle": "过去 30 天已选 {n} · 最近选中 {pick} · 最近结果 {result}",
+	"settings.sources.minAge": "最短时长",
+	"settings.sources.minAgeHint": "Usenet 帖子需要发布多少分钟后才能被选中",
+	"settings.sources.retention": "保留期",
+	"settings.sources.retentionHint": "天；更早的 Usenet 帖子会被跳过",
+	"settings.sources.maxSize": "最大大小",
+	"settings.sources.maxSizeHint": "MB；更大的发布会被跳过",
+	"settings.sources.noLimit": "无限制",
+	"settings.sources.limitsSaved": "限制已保存",
+	"settings.sources.colName": "名称",
+	"settings.sources.colType": "类型",
+	"settings.sources.colPriority": "优先级",
+	"settings.sources.colSpeed": "速度",
+	"settings.sources.colPicks": "选中",
+	"settings.sources.colActions": "操作"
 }

@@ -1447,5 +1447,13 @@
 	"downloads.ot.src.bluray": "Blu-ray",
 	"downloads.ot.src.remux": "Remux",
 	"downloads.ot.src.disc_image": "Disc întreg",
-	"downloads.pr.traits.audio_description": "Audiodescriere (pistă narată)"
+	"downloads.pr.traits.audio_description": "Audiodescriere (pistă narată)",
+	"downloads.rm.inClient": "În aplicația de descărcare",
+	"downloads.rm.removeIt": "Elimină-l",
+	"downloads.rm.leaveIt": "Lasă-l acolo",
+	"downloads.rm.leaveItHint": "{name} îl păstrează împreună cu fișierele; HolyArrs nu îl mai urmărește.",
+	"downloads.rm.thisRelease": "Această lansare",
+	"downloads.rm.blockSearch": "Blochează-l și caută din nou",
+	"downloads.rm.blockOnly": "Doar blochează-l",
+	"downloads.rm.noBlock": "Nu-l bloca"
 }

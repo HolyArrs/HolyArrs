@@ -109,5 +109,19 @@
 	"settings.sources.noLanguage": "Keď názov neuvádza jazyk",
 	"settings.sources.noLanguageHint": "Kódy jazykov zvuku, ktoré má každé vydanie tu, keď názov žiadny neuvádza, napr. uk. Prázdne číta taký názov ako pôvodný jazyk titulu.",
 	"settings.sources.picked": "vybrané",
-	"settings.sources.pickedTitle": "{n} vybraných za posledných 30 dní · posledný výber {pick} · posledný výsledok {result}"
+	"settings.sources.pickedTitle": "{n} vybraných za posledných 30 dní · posledný výber {pick} · posledný výsledok {result}",
+	"settings.sources.minAge": "Minimálny vek",
+	"settings.sources.minAgeHint": "Koľko minút musí byť príspevok na Usenete dostupný, kým ho možno vybrať",
+	"settings.sources.retention": "Doba uchovania",
+	"settings.sources.retentionHint": "Dni; staršie príspevky na Usenete sa preskočia",
+	"settings.sources.maxSize": "Maximálna veľkosť",
+	"settings.sources.maxSizeHint": "MB; väčšie vydania sa preskočia",
+	"settings.sources.noLimit": "Bez limitu",
+	"settings.sources.limitsSaved": "Limity uložené",
+	"settings.sources.colName": "Názov",
+	"settings.sources.colType": "Typ",
+	"settings.sources.colPriority": "Priorita",
+	"settings.sources.colSpeed": "Rýchlosť",
+	"settings.sources.colPicks": "Výbery",
+	"settings.sources.colActions": "Akcie"
 }

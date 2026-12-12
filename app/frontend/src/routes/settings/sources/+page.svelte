@@ -45,6 +45,41 @@
 	let sendGone = $state(false);
 	let results = $state<Record<number, { ok: boolean; text: string; extra?: string; hover?: string }>>({});
 
+	// Limits: Usenet age and retention, and the largest release, 0 for none.
+	type Limits = { minimum_age_minutes: number; retention_days: number; maximum_size_mb: number };
+	let limits = $state<Limits | null>(null);
+	let limitsSaved = $state('');
+	let limitsBusy = $state(false);
+	let limitsError = $state('');
+	const limitsDirty = $derived(limits !== null && JSON.stringify(limits) !== limitsSaved);
+	function limitsOf(st: Limits): Limits {
+		return { minimum_age_minutes: st.minimum_age_minutes ?? 0, retention_days: st.retention_days ?? 0, maximum_size_mb: st.maximum_size_mb ?? 0 };
+	}
+	async function loadLimits() {
+		try {
+			limits = limitsOf(await api.get<Limits>('/settings/search'));
+			limitsSaved = JSON.stringify(limits);
+		} catch {
+			limits = null;
+		}
+	}
+	async function saveLimits(e: SubmitEvent) {
+		e.preventDefault();
+		if (!limits) return;
+		limitsBusy = true;
+		limitsError = '';
+		try {
+			const body = { minimum_age_minutes: Number(limits.minimum_age_minutes) || 0, retention_days: Number(limits.retention_days) || 0, maximum_size_mb: Number(limits.maximum_size_mb) || 0 };
+			limits = limitsOf(await api.put<Limits>('/settings/search', body));
+			limitsSaved = JSON.stringify(limits);
+			toasts.push(t('settings.sources.limitsSaved'), 'ok');
+		} catch (err) {
+			limitsError = message(err);
+		} finally {
+			limitsBusy = false;
+		}
+	}
+
 	async function load() {
 		try {
 			sources = (await api.get<{ sources: SourceView[] }>('/sources')).sources;
@@ -65,6 +100,7 @@
 	}
 	onMount(() => {
 		load();
+		void loadLimits();
 		loadDownloaders();
 		// A Source that pauses or answers again updates its row without a reload.
 		return live.on('source', (d) => {
@@ -374,24 +410,33 @@
 {:else}
 	{#if error}<LoadError hasData message={error} onretry={load} />{/if}
 	{#if partOff('sources')}<EmptyState compact icon="source" title={t('settings.sources.off')} text={t('settings.sources.offText')} action={{ label: t('settings.sources.openParts'), href: to('/settings/parts') }} />{/if}
-	<ul class="fl">
+	<div class="ui-tablewrap">
+	<table class="ix">
+		<caption class="sr-only">{t('core.settings.sources.label')}</caption>
+		<thead><tr><th scope="col">{t('settings.sources.colName')}</th><th scope="col">{t('settings.sources.colType')}</th><th scope="col" class="n">{t('settings.sources.colPriority')}</th><th scope="col" class="n">{t('settings.sources.colSpeed')}</th><th scope="col" class="n">{t('settings.sources.colPicks')}</th><th scope="col"><span class="sr-only">{t('settings.sources.colActions')}</span></th></tr></thead>
+		<tbody>
 		{#each withoutEditing(sources, editing?.id) as s (s.id)}
-			<li class="dl" data-testid="source" data-edit-row={s.id} title={t('settings.sources.rowTitle', { url: s.url, priority: s.priority, uses: uses(s) })}>
-				<div class="main">
-					<span class="ic"><Icon name="source" size={20} /></span>
-					<div class="grow">
-						<div class="top"><a class="name" href={to(`/settings/sources/${s.id}`)}>{s.name}</a>{#if s.via}<span class="chip" data-testid="source-via">{s.via === 'jackett' ? t('settings.sources.badgeJackett') : t('settings.sources.badgeProwlarr')}</span>{:else if s.format === 'site'}<span class="chip" data-testid="source-via">{t('settings.sources.badgeBuiltIn')}</span>{/if}{#if results[s.id]}<span data-testid={results[s.id].ok ? 'source-test' : undefined}><TestTag ok={results[s.id].ok} text={results[s.id].text} hover={results[s.id].hover} extra={results[s.id].extra} /></span>{/if}</div>
-						<div class="sub">{s.format === 'rss' ? 'RSS' : s.format === 'site' ? (builtInSites.find((x) => x.id === s.site)?.name ?? t('settings.sources.site')) : words(s.format)} · {words(s.protocol)}</div>
-						<div class="sr-only">{s.url}{#if s.format === 'rss' && s.api_key}?{s.api_key}{/if} · 
+			<tr data-testid="source" data-edit-row={s.id} title={t('settings.sources.rowTitle', { url: s.url, priority: s.priority, uses: uses(s) })}>
+				<td class="nm">
+					<div class="top"><a class="name" href={to(`/settings/sources/${s.id}`)}>{s.name}</a>{#if s.via}<span class="chip" data-testid="source-via">{s.via === 'jackett' ? t('settings.sources.badgeJackett') : t('settings.sources.badgeProwlarr')}</span>{:else if s.format === 'site'}<span class="chip" data-testid="source-via">{t('settings.sources.badgeBuiltIn')}</span>{/if}{#if results[s.id]}<span data-testid={results[s.id].ok ? 'source-test' : undefined}><TestTag ok={results[s.id].ok} text={results[s.id].text} hover={results[s.id].hover} extra={results[s.id].extra} /></span>{/if}</div>
+					<div class="sr-only">{s.url}{#if s.format === 'rss' && s.api_key}?{s.api_key}{/if} · 
 							{t('settings.sources.priorityUses', { priority: s.priority, uses: uses(s) })}
 							{#if s.api_key && s.format !== 'rss'} · {t('settings.sources.keyIs', { key: s.api_key })}{/if}
 							{#if s.proxy} · {t('settings.sources.through', { proxy: s.proxy })}{/if}
 							{#if s.allow_local_network} · {t('settings.sources.mayReach')}{/if}
 							{#if s.tags?.length} · <span data-testid="source-tags">{t('settings.sources.tagsList', { tags: s.tags.join(', ') })}</span>{/if}
 						</div>
-					</div>
-					<div class="num">{#if s.summary.calls_24h > 0 && s.summary.avg_ms_24h}<span class="numin" title={t('settings.sources.lastAnswer', { ago: s.summary.last_success ? ago(s.summary.last_success) : t('settings.sources.never'), failed: s.summary.failures_24h, calls: s.summary.calls_24h })}><b>{ms(s.summary.avg_ms_24h)}</b><small>{t('settings.sources.avg')}</small></span>{/if}<span class="numin" data-testid="source-picked" title={t('settings.sources.pickedTitle', { n: s.summary.grabs_30d ?? 0, pick: s.summary.last_grab ? ago(s.summary.last_grab) : t('settings.sources.never'), result: s.summary.last_result ? ago(s.summary.last_result) : t('settings.sources.never') })}><b>{s.summary.grabs_30d ?? 0}</b><small>{t('settings.sources.picked')}</small></span></div>
-					{#if healthTone(s.health) === 'ok'}<span class="st"><span class="sr-only" data-testid="source-state">{healthWord(s.health)}</span></span>{:else}<span class="st {healthTone(s.health)}"><i></i><span data-testid="source-state">{healthWord(s.health)}</span></span>{/if}
+				<p class="note" class:bad-text={s.health.state !== 'working' && s.health.state !== 'disabled'} class:sr-only={s.health.state === 'working' || s.health.state === 'disabled' || s.state === 'paused' || (results[s.id] && !results[s.id].ok)} data-testid="source-text">{serverWords(s.health.text)}{until(s.health)}</p>
+				{#if s.health.block === 'bot_check' || results[s.id]?.text.includes("site's bot check")}<p class="note"><a href="#connect-bridge" data-testid="source-bridge-link">{t('settings.sources.bridge')}</a></p>{/if}
+				{#if results[s.id]}
+					{#if !results[s.id].ok}<p class="note bad-text" role="status" data-testid="source-test">{serverWords(results[s.id].text)}<ConnectHelp text={results[s.id].text} /></p>{/if}
+				{/if}
+				</td>
+				<td data-label={t('settings.sources.colType')}>{s.format === 'rss' ? 'RSS' : s.format === 'site' ? (builtInSites.find((x) => x.id === s.site)?.name ?? t('settings.sources.site')) : words(s.format)} · {words(s.protocol)}</td>
+				<td class="n" data-label={t('settings.sources.colPriority')}>{s.priority}</td>
+				<td class="n" data-label={t('settings.sources.colSpeed')}>{#if s.summary.calls_24h > 0 && s.summary.avg_ms_24h}<span title={t('settings.sources.lastAnswer', { ago: s.summary.last_success ? ago(s.summary.last_success) : t('settings.sources.never'), failed: s.summary.failures_24h, calls: s.summary.calls_24h })}>{ms(s.summary.avg_ms_24h)}</span>{:else}<span class="muted">–</span>{/if}</td>
+				<td class="n" data-label={t('settings.sources.colPicks')}><span data-testid="source-picked" title={t('settings.sources.pickedTitle', { n: s.summary.grabs_30d ?? 0, pick: s.summary.last_grab ? ago(s.summary.last_grab) : t('settings.sources.never'), result: s.summary.last_result ? ago(s.summary.last_result) : t('settings.sources.never') })}>{s.summary.grabs_30d ?? 0}</span></td>
+				<td class="end">{#if healthTone(s.health) === 'ok'}<span class="st"><span class="sr-only" data-testid="source-state">{healthWord(s.health)}</span></span>{:else}<span class="st {healthTone(s.health)}"><i></i><span data-testid="source-state">{healthWord(s.health)}</span></span>{/if}
 					<div class="acts">
 						<Button variant="secondary" size="sm" type="button" disabled={testing === s.id} aria-busy={testing === s.id} onclick={() => test(s)}>{t('settings.sources.test')}</Button>
 						{#if s.state === 'disabled'}
@@ -404,22 +449,38 @@
 						<Button variant="secondary" size="sm" type="button" data-edit-change onclick={() => startChange(s)}>{t('settings.sources.changeButton')}</Button>
 						<Button variant="secondary" size="sm" type="button" onclick={() => remove(s)} aria-label={t('settings.sources.removeName', { name: s.name })}>{t('settings.sources.remove')}</Button>
 					</div>
-				</div>
-				<p class="note" class:bad-text={s.health.state !== 'working' && s.health.state !== 'disabled'} class:sr-only={s.health.state === 'working' || s.health.state === 'disabled' || s.state === 'paused' || (results[s.id] && !results[s.id].ok)} data-testid="source-text">{serverWords(s.health.text)}{until(s.health)}</p>
-				{#if s.health.block === 'bot_check' || results[s.id]?.text.includes("site's bot check")}<p class="note"><a href="#connect-bridge" data-testid="source-bridge-link">{t('settings.sources.bridge')}</a></p>{/if}
-				{#if results[s.id]}
-					{#if !results[s.id].ok}<p class="note bad-text" role="status" data-testid="source-test">{serverWords(results[s.id].text)}<ConnectHelp text={results[s.id].text} /></p>{/if}
-				{/if}
-			</li>
+				</td>
+			</tr>
 		{/each}
-	</ul>
+		</tbody>
+	</table>
+	</div>
 	{#if !partOff('sources')}
 		<ConnectBridge onchange={load} />
 		{#if sources.length}<SourceCheck />{/if}
 	{/if}
 {/if}
 
+{#if loaded && !editing && limits && !partOff('sources')}
+	<form class="sc-form limits" onsubmit={saveLimits} data-testid="source-limits">
+		<SettingsCard id="limits-card" title={t('settings.sources.limits')}>
+			<Field id="lim-age" label={t('settings.sources.minAge')} hint={t('settings.sources.minAgeHint')}>
+				<input id="lim-age" class="input narrow" type="number" min="0" max="1440" step="1" placeholder={t('settings.sources.noLimit')} bind:value={limits.minimum_age_minutes} aria-describedby="lim-age-hint" />
+			</Field>
+			<Field id="lim-ret" label={t('settings.sources.retention')} hint={t('settings.sources.retentionHint')}>
+				<input id="lim-ret" class="input narrow" type="number" min="0" max="36500" step="1" placeholder={t('settings.sources.noLimit')} bind:value={limits.retention_days} aria-describedby="lim-ret-hint" />
+			</Field>
+			<Field id="lim-size" label={t('settings.sources.maxSize')} hint={limits.maximum_size_mb ? t('settings.sources.maxSizeHint') : t('settings.sources.noLimit')}>
+				<input id="lim-size" class="input narrow" type="number" min="0" max="10000000" step="1" placeholder={t('settings.sources.noLimit')} bind:value={limits.maximum_size_mb} aria-describedby="lim-size-hint" />
+			</Field>
+			{#if limitsError}<p class="form-error" role="alert">{limitsError}</p>{/if}
+			{#if limitsDirty}<FormActions save={t('settings.sources.save')} busy={limitsBusy} oncancel={() => (limits = JSON.parse(limitsSaved))} cancelLabel={t('settings.sources.cancel')} />{/if}
+		</SettingsCard>
+	</form>
+{/if}
+
 <style>
+	.limits { margin-top: var(--s-6, 32px); }
 	.testline { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
 	.lead {
 		margin-bottom: var(--s-4);
@@ -489,39 +550,35 @@
 	}
 
 	/* The list: one glass sheet, one row per Source (the Library folders pattern). */
-	.fl { list-style: none; margin: 0; padding: 0; border: var(--sheet-edge); border-radius: var(--sheet-r); background: var(--sheet-bg);  box-shadow: var(--sheet-shadow); overflow: hidden; }
-	.dl { padding: 14px 16px 14px 18px; }
-	.dl + .dl { box-shadow: inset 0 1px 0 var(--line); }
-	.dl:hover { background: color-mix(in srgb, var(--text) 3%, transparent); }
-	.main { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto auto auto; align-items: center; column-gap: 16px; }
-	.dl .ic { width: 24px; height: 24px; background: none; border-radius: 0; color: color-mix(in srgb, var(--text) 55%, transparent); }
-	.top { display: flex; align-items: center; gap: 8px; min-width: 0; }
-	.name { font: 600 15px/1.3 var(--font-ui); letter-spacing: -0.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-	.sub { margin-top: 3px; color: var(--text-muted); font: 400 13px/1.3 var(--font-ui); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-	.facts { margin-top: 2px; color: var(--text-muted); font: 400 12px/1.35 var(--font-ui); }
-	.num { display: flex; justify-content: flex-end; gap: 12px; min-width: 72px; }
-	.numin { display: flex; align-items: baseline; gap: 4px; white-space: nowrap; font-variant-numeric: tabular-nums; }
-	.num b { font: 600 15px/1 var(--font-ui); } .num small { color: var(--text-muted); font: 400 12px/1 var(--font-ui); }
+	.ui-tablewrap { overflow-x: auto; border: var(--sheet-edge); border-radius: var(--sheet-r); background: var(--sheet-bg); box-shadow: var(--sheet-shadow); }
+	.ix { width: 100%; border-collapse: separate; border-spacing: 0; font: var(--t-callout); font-variant-numeric: tabular-nums; }
+	.ix th { padding: 9px 14px; color: var(--text-muted); font: var(--t-footnote); font-weight: 600; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+	.ix td { padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+	.ix tbody tr:last-child td { border-bottom: 0; }
+	.ix tbody tr:hover td { background: color-mix(in srgb, var(--text) 3%, transparent); }
+	.ix .n { text-align: right; white-space: nowrap; }
+	.ix .end { text-align: right; }
+	.ix .end .st { margin-bottom: 8px; }
+	.ix .nm { min-width: 180px; }
+	@media (max-width: 767px) {
+		.ix thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+		.ix, .ix tbody, .ix tr, .ix td { display: block; width: 100%; box-sizing: border-box; }
+		.ix tr { padding: 12px 14px; border-bottom: 1px solid var(--line); }
+		.ix tbody tr:last-child { border-bottom: 0; }
+		.ix td { border: 0; padding: 2px 0; text-align: left; }
+		.ix td[data-label] { display: flex; justify-content: space-between; gap: 12px; }
+		.ix td[data-label]::before { content: attr(data-label); color: var(--text-muted); }
+		.ix .end { margin-top: 8px; }
+		.ix .acts > :global(.ui-btn) { flex: 1 1 auto; }
+	}
+	.top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; }
+	.name { font: 600 15px/1.3 var(--font-ui); letter-spacing: -0.01em; overflow-wrap: anywhere; }
 	.st { display: inline-flex; align-items: center; gap: 6px; color: var(--text-muted); font: 500 12px/1 var(--font-ui); white-space: nowrap; }
 	.st i { width: 7px; height: 7px; border-radius: 50%; background: var(--text-faint); }
 	.st.ok i { background: var(--ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 18%, transparent); }
 	.st.wait i { background: var(--wait); box-shadow: 0 0 0 3px color-mix(in srgb, var(--wait) 22%, transparent); }
 	.st.fail i, .st.bad i { background: var(--fail); box-shadow: 0 0 0 3px color-mix(in srgb, var(--fail) 22%, transparent); }
-	/* Always shown: on a narrow sheet the buttons wrap instead of running past its clipped edge. */
 	.acts { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 6px; min-width: 0; }
-	@media (hover: hover) and (min-width: 761px) {
-		.dl { position: relative; }
-	}
-	.note { margin: 8px 0 0 40px; font: 400 13px/1.35 var(--font-ui); color: var(--text-muted); }
-	.dl .attempt-review { margin: 10px 0 0 40px; }
-	@media (max-width: 760px) {
-		.main { grid-template-columns: 24px auto minmax(0, 1fr); grid-template-areas: 'ic grow grow' 'ic st num' 'ic acts acts'; row-gap: 6px; }
-		.main > .ic { grid-area: ic; align-self: start; } .main > .grow { grid-area: grow; } .main > .st { grid-area: st; justify-self: start; }
-		.main > .num { grid-area: num; justify-self: end; min-width: 0; } .main > .acts { grid-area: acts; justify-self: stretch; flex-wrap: wrap; margin-top: 4px; }
-		.top { flex-wrap: wrap; row-gap: 4px; } .name { white-space: normal; overflow-wrap: anywhere; }
-		.main > .acts > :global(.ui-btn) { flex: 1 1 auto; }
-		/* Notes keep the name column indent, so they line up with the name and buttons. */
-	}
+	.note { margin: 6px 0 0; font: 400 13px/1.35 var(--font-ui); color: var(--text-muted); }
 	.name { color: inherit; text-decoration: none; } .name:hover { text-decoration: underline; }
-	.note { margin-top: 6px; }
 </style>

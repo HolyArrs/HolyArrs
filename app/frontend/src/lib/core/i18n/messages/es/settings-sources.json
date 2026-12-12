@@ -109,5 +109,19 @@
 	"settings.sources.noLanguage": "Cuando el nombre no indica idioma",
 	"settings.sources.noLanguageHint": "Códigos de los idiomas de audio que trae cada lanzamiento aquí cuando el nombre no indica ninguno, como uk. Vacío lee ese nombre como el idioma original del título.",
 	"settings.sources.picked": "elegidos",
-	"settings.sources.pickedTitle": "{n} elegidos en los últimos 30 días · última elección {pick} · último resultado {result}"
+	"settings.sources.pickedTitle": "{n} elegidos en los últimos 30 días · última elección {pick} · último resultado {result}",
+	"settings.sources.minAge": "Antigüedad mínima",
+	"settings.sources.minAgeHint": "Minutos que una publicación de Usenet debe estar disponible antes de poder elegirse",
+	"settings.sources.retention": "Retención",
+	"settings.sources.retentionHint": "Días; las publicaciones de Usenet más antiguas se omiten",
+	"settings.sources.maxSize": "Tamaño máximo",
+	"settings.sources.maxSizeHint": "MB; las versiones más grandes se omiten",
+	"settings.sources.noLimit": "Sin límite",
+	"settings.sources.limitsSaved": "Límites guardados",
+	"settings.sources.colName": "Nombre",
+	"settings.sources.colType": "Tipo",
+	"settings.sources.colPriority": "Prioridad",
+	"settings.sources.colSpeed": "Velocidad",
+	"settings.sources.colPicks": "Elecciones",
+	"settings.sources.colActions": "Acciones"
 }

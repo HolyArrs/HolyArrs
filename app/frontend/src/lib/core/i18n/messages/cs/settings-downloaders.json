@@ -177,5 +177,21 @@
 	"settings.downloaders.keyWrongLogin": "SABnzbd toto uživatelské jméno a heslo nepřijal.",
 	"settings.downloaders.keyNotFound": "Klíč se nepodařilo přečíst. Použijte Získat klíč a zkopírujte ho odtud.",
 	"settings.downloaders.pluginKind": "Plugin",
-	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader."
+	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader.",
+	"settings.downloaders.prefer": "Upřednostnit",
+	"settings.downloaders.preferUsenet": "Usenet",
+	"settings.downloaders.preferTorrent": "Torrent",
+	"settings.downloaders.preferNone": "Bez preference",
+	"settings.downloaders.waitOther": "Počkat na druhý typ",
+	"settings.downloaders.waitOtherHint": "Kolik minut čeká vydání druhého typu, aby se nejdřív mohlo objevit vydání typu, který upřednostňujete. Pravidla výběru s vlastním čekáním si ho ponechají.",
+	"settings.downloaders.waitTitle": "Čekat před stažením",
+	"settings.downloaders.outsideJobs": "Zobrazit úlohy odeslané jinými aplikacemi",
+	"settings.downloaders.downloadingOff": "Stahování je vypnuté. Nic nového se nespustí.",
+	"settings.downloaders.completed": "Dokončená stahování",
+	"settings.downloaders.completedRemove": "Odebrat",
+	"settings.downloaders.completedHide": "Dál sdílet, skrýt z HolyArrs",
+	"settings.downloaders.completedKeep": "Ponechat a dál zobrazovat",
+	"settings.downloaders.folderPaths": "Cesty ke složkám",
+	"settings.downloaders.colTheirs": "Co vidí {app}",
+	"settings.downloaders.colOurs": "Co vidí HolyArrs"
 }

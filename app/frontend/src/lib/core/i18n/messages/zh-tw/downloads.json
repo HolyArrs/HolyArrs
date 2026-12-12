@@ -1447,5 +1447,13 @@
 	"downloads.ot.src.bluray": "Blu-ray",
 	"downloads.ot.src.remux": "Remux",
 	"downloads.ot.src.disc_image": "整張光碟",
-	"downloads.pr.traits.audio_description": "口述影像（解說音軌）"
+	"downloads.pr.traits.audio_description": "口述影像（解說音軌）",
+	"downloads.rm.inClient": "在下載應用程式中",
+	"downloads.rm.removeIt": "移除",
+	"downloads.rm.leaveIt": "留在那裡",
+	"downloads.rm.leaveItHint": "{name} 會保留它及其檔案；HolyArrs 不再追蹤它。",
+	"downloads.rm.thisRelease": "此發行",
+	"downloads.rm.blockSearch": "封鎖並重新搜尋",
+	"downloads.rm.blockOnly": "僅封鎖",
+	"downloads.rm.noBlock": "不封鎖"
 }

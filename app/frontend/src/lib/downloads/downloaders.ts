@@ -97,6 +97,12 @@ export interface DownloaderSettings {
 	remove_delete_files: boolean;
 	remove_turn_down: boolean;
 	remove_search_again: boolean;
+	/** The Remove dialog's starting answers; read from the three switches above when missing. */
+	remove_in_client?: InClient;
+	remove_release?: ReleaseChoice;
+	/** The simple wait rule: the kind preferred and how long the other kind waits. */
+	prefer_kind?: 'usenet' | 'torrent' | 'either';
+	wait_other_minutes?: number;
 	/** Add the movie or show of a matched outside item to the Library, without a search. Off by default. */
 	downloads_auto_add?: boolean;
 	downloads_auto_import?: boolean;
@@ -155,7 +161,13 @@ export interface RemoveChoice {
 	delete_files: boolean;
 	turn_down: boolean;
 	search_again: boolean;
+	/** HolyArrs' own downloads: removed from the download app with its files, or left there. */
+	in_client?: InClient;
 }
+
+export type InClient = 'remove' | 'leave';
+/** What happens to the release: blocked and searched again, blocked only, or not blocked. */
+export type ReleaseChoice = 'search' | 'block' | 'keep';
 
 /** DecisionGroup is one card on Needs a decision: a movie, an episode, or
  *  the stuck episodes of one season pack together. */
@@ -258,8 +270,9 @@ export function emptyForm(kind: DownloaderView['kind'] = 'qbittorrent'): Downloa
 		seed_ratio: '',
 		seed_hours: '',
 		seed_delete_files: false,
-		category_after_import: '',
-		after_import_mode: 'off',
+		// qBittorrent keeps seeding and hides imported torrents in their own category by default.
+		category_after_import: kind === 'qbittorrent' ? 'holyarrs-imported' : '',
+		after_import_mode: kind === 'qbittorrent' ? 'single' : 'off',
 		category_after_import_movies: '',
 		category_after_import_shows: '',
 		category_after_import_music: '',
@@ -347,6 +360,28 @@ function goal(v: number | '' | null): number | null {
 }
 
 /** Which After seeding fields a Downloader gets: none for Usenet, goals only where ratio and time are reported. */
+/** What happens to a finished torrent: removed after seeding, kept seeding but moved out of HolyArrs' view, or kept and shown. */
+export type Completed = 'remove' | 'hide' | 'keep';
+
+/** completedOf reads the choice from the older switches: remove after seeding wins, then a category after import. */
+export function completedOf(f: Pick<DownloaderForm, 'seed_remove' | 'after_import_mode' | 'category_after_import' | 'category_after_import_movies' | 'category_after_import_shows' | 'category_after_import_music'>): Completed {
+	if (f.seed_remove) return 'remove';
+	if (f.after_import_mode === 'single' && f.category_after_import.trim()) return 'hide';
+	if (f.after_import_mode === 'type' && [f.category_after_import_movies, f.category_after_import_shows, f.category_after_import_music].some((c) => c.trim())) return 'hide';
+	return 'keep';
+}
+
+/** withCompleted sets the older switches for a choice. Hide needs qBittorrent's categories. */
+export function withCompleted(f: DownloaderForm, c: Completed): DownloaderForm {
+	const next = { ...f, seed_remove: c === 'remove' };
+	if (c !== 'hide') next.after_import_mode = 'off';
+	else if (completedOf({ ...next, seed_remove: false }) !== 'hide') {
+		next.after_import_mode = 'single';
+		next.category_after_import = f.category_after_import.trim() || 'holyarrs-imported';
+	}
+	return next;
+}
+
 export function seedingFields(kind: DownloaderView['kind']): 'none' | 'remove' | 'goals' {
 	if (kind === 'sabnzbd' || kind === 'nzbget' || kind === 'plugin') return 'none';
 	return seedGoalKinds.includes(kind) ? 'goals' : 'remove';
@@ -421,14 +456,28 @@ export function split(rows: DownloadRow[]): { now: DownloadRow[]; past: Download
 }
 
 /** removeStart is where the Remove dialog starts, from the settings. */
-export function removeStart(s: Pick<DownloaderSettings, 'remove_delete_files' | 'remove_turn_down' | 'remove_search_again'> | null): RemoveChoice {
-	if (!s) return { delete_files: true, turn_down: false, search_again: true };
-	return { delete_files: s.remove_delete_files, turn_down: s.remove_turn_down, search_again: s.remove_search_again };
+export function removeStart(s: Pick<DownloaderSettings, 'remove_delete_files' | 'remove_turn_down' | 'remove_search_again' | 'remove_in_client' | 'remove_release'> | null): RemoveChoice {
+	if (!s) return withRelease({ delete_files: true, turn_down: true, search_again: true, in_client: 'remove' }, 'search');
+	const inClient: InClient = s.remove_in_client ?? (s.remove_delete_files ? 'remove' : 'leave');
+	const old: ReleaseChoice = s.remove_turn_down ? (s.remove_search_again ? 'search' : 'block') : 'keep';
+	return withRelease({ delete_files: inClient === 'remove', turn_down: false, search_again: false, in_client: inClient }, s.remove_release ?? old);
+}
+
+/** releaseOf reads the release answer from a choice. */
+export function releaseOf(c: Pick<RemoveChoice, 'turn_down' | 'search_again'>): ReleaseChoice {
+	return c.turn_down ? (c.search_again ? 'search' : 'block') : 'keep';
+}
+
+/** withRelease sets the release answer on a choice. */
+export function withRelease(c: RemoveChoice, r: ReleaseChoice): RemoveChoice {
+	return { ...c, turn_down: r !== 'keep', search_again: r === 'search' };
 }
 
 /** removeBody is what is sent; search again counts only with Turned down. */
 export function removeBody(c: RemoveChoice): RemoveChoice {
-	return { delete_files: c.delete_files, turn_down: c.turn_down, search_again: c.turn_down && c.search_again };
+	const body: RemoveChoice = { delete_files: c.in_client ? c.in_client === 'remove' : c.delete_files, turn_down: c.turn_down, search_again: c.turn_down && c.search_again };
+	if (c.in_client) body.in_client = c.in_client;
+	return body;
 }
 
 /** decisionName names what waits: the movie (and year) or the show and episode. */

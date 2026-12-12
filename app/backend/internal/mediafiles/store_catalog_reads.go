@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
+	"strconv"
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
@@ -246,8 +247,43 @@ func LoadTitle(ctx context.Context, q database.Querier, id int64, dest *Title) e
 }
 
 // LoadPickRules reads one set of pick rules by id into dest.
+// A set whose own protocol rule is untouched follows the simple wait rule
+// on Settings > Downloaders (SettingPreferKind, SettingWaitOtherMinutes).
 func LoadPickRules(ctx context.Context, q database.Querier, id int64, dest *PickRules) error {
-	return database.Get(ctx, q, "pick_rules", id, dest)
+	if err := database.Get(ctx, q, "pick_rules", id, dest); err != nil {
+		return err
+	}
+	applyGrabWait(ctx, q, &dest.Body.Protocol)
+	return nil
+}
+
+// The simple wait rule: which kind is preferred and how long the other waits.
+const (
+	SettingPreferKind       = "prefer_kind"        // usenet, torrent or either
+	SettingWaitOtherMinutes = "wait_other_minutes" // 0 to 10080
+)
+
+// applyGrabWait sets p from the simple wait rule when p is the default.
+func applyGrabWait(ctx context.Context, q database.Querier, p *ProtocolRule) {
+	if (p.Prefer != "" && p.Prefer != "either") || p.WaitMinutesTorrent != 0 || p.WaitMinutesUsenet != 0 {
+		return
+	}
+	var pref, wait string
+	_ = q.QueryRowContext(ctx, "SELECT value FROM settings WHERE grp = 'what_to_pick' AND key = ?", SettingPreferKind).Scan(&pref)
+	_ = q.QueryRowContext(ctx, "SELECT value FROM settings WHERE grp = 'what_to_pick' AND key = ?", SettingWaitOtherMinutes).Scan(&wait)
+	if pref != "usenet" && pref != "torrent" {
+		return
+	}
+	p.Prefer = pref
+	n, err := strconv.Atoi(wait)
+	if err != nil || n <= 0 {
+		return
+	}
+	if pref == "usenet" {
+		p.WaitMinutesTorrent = min(n, 10080)
+	} else {
+		p.WaitMinutesUsenet = min(n, 10080)
+	}
 }
 
 // LoadPart reads one Part (a season or an album) by id into dest.

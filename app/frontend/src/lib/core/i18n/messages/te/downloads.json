@@ -1447,5 +1447,13 @@
 	"downloads.ot.src.bluray": "Blu-ray",
 	"downloads.ot.src.remux": "Remux",
 	"downloads.ot.src.disc_image": "పూర్తి డిస్క్",
-	"downloads.pr.traits.audio_description": "ఆడియో వివరణ (వివరించే ట్రాక్)"
+	"downloads.pr.traits.audio_description": "ఆడియో వివరణ (వివరించే ట్రాక్)",
+	"downloads.rm.inClient": "డౌన్‌లోడ్ యాప్‌లో",
+	"downloads.rm.removeIt": "దీన్ని తీసివేయండి",
+	"downloads.rm.leaveIt": "అక్కడే ఉంచండి",
+	"downloads.rm.leaveItHint": "{name} దీన్ని, దీని ఫైల్‌లను ఉంచుతుంది; HolyArrs దీన్ని అనుసరించడం ఆపుతుంది.",
+	"downloads.rm.thisRelease": "ఈ విడుదల",
+	"downloads.rm.blockSearch": "బ్లాక్ చేసి మళ్లీ వెతకండి",
+	"downloads.rm.blockOnly": "బ్లాక్ మాత్రమే చేయండి",
+	"downloads.rm.noBlock": "బ్లాక్ చేయవద్దు"
 }

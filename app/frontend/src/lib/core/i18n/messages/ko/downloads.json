@@ -1447,5 +1447,13 @@
 	"downloads.ot.src.bluray": "Blu-ray",
 	"downloads.ot.src.remux": "Remux",
 	"downloads.ot.src.disc_image": "디스크 전체",
-	"downloads.pr.traits.audio_description": "화면 해설(내레이션 트랙)"
+	"downloads.pr.traits.audio_description": "화면 해설(내레이션 트랙)",
+	"downloads.rm.inClient": "다운로드 앱에서",
+	"downloads.rm.removeIt": "제거",
+	"downloads.rm.leaveIt": "그대로 두기",
+	"downloads.rm.leaveItHint": "{name}에 파일과 함께 남고, HolyArrs는 더 이상 추적하지 않습니다.",
+	"downloads.rm.thisRelease": "이 릴리스",
+	"downloads.rm.blockSearch": "차단하고 다시 검색",
+	"downloads.rm.blockOnly": "차단만",
+	"downloads.rm.noBlock": "차단 안 함"
 }

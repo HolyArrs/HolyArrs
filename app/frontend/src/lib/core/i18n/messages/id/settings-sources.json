@@ -109,5 +109,19 @@
 	"settings.sources.noLanguage": "Saat nama tidak menyebut bahasa",
 	"settings.sources.noLanguageHint": "Kode bahasa audio yang dimiliki setiap rilis di sini saat namanya tidak menyebut bahasa, seperti uk. Kosong membaca nama itu sebagai bahasa asli judul.",
 	"settings.sources.picked": "dipilih",
-	"settings.sources.pickedTitle": "{n} dipilih dalam 30 hari terakhir · pilihan terakhir {pick} · hasil terakhir {result}"
+	"settings.sources.pickedTitle": "{n} dipilih dalam 30 hari terakhir · pilihan terakhir {pick} · hasil terakhir {result}",
+	"settings.sources.minAge": "Usia minimum",
+	"settings.sources.minAgeHint": "Menit sebuah postingan Usenet harus tersedia sebelum bisa dipilih",
+	"settings.sources.retention": "Retensi",
+	"settings.sources.retentionHint": "Hari; postingan Usenet yang lebih lama dilewati",
+	"settings.sources.maxSize": "Ukuran maksimum",
+	"settings.sources.maxSizeHint": "MB; rilis yang lebih besar dilewati",
+	"settings.sources.noLimit": "Tanpa batas",
+	"settings.sources.limitsSaved": "Batas disimpan",
+	"settings.sources.colName": "Nama",
+	"settings.sources.colType": "Jenis",
+	"settings.sources.colPriority": "Prioritas",
+	"settings.sources.colSpeed": "Kecepatan",
+	"settings.sources.colPicks": "Pilihan",
+	"settings.sources.colActions": "Tindakan"
 }

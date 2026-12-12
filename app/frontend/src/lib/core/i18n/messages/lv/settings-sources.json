@@ -109,5 +109,19 @@
 	"settings.sources.noLanguage": "Ja nosaukumā nav valodas",
 	"settings.sources.noLanguageHint": "Audio valodu kodi, kas ir katram izdevumam šeit, ja nosaukumā nav valodas, piem., uk. Tukšs nolasa šādu nosaukumu kā nosaukuma oriģinālvalodu.",
 	"settings.sources.picked": "izvēlēti",
-	"settings.sources.pickedTitle": "{n} izvēlēti pēdējās 30 dienās · pēdējā izvēle {pick} · pēdējais rezultāts {result}"
+	"settings.sources.pickedTitle": "{n} izvēlēti pēdējās 30 dienās · pēdējā izvēle {pick} · pēdējais rezultāts {result}",
+	"settings.sources.minAge": "Minimālais vecums",
+	"settings.sources.minAgeHint": "Minūtes, cik ilgi Usenet ierakstam jābūt pieejamam, pirms to var izvēlēties",
+	"settings.sources.retention": "Glabāšana",
+	"settings.sources.retentionHint": "Dienas; vecāki Usenet ieraksti tiek izlaisti",
+	"settings.sources.maxSize": "Maksimālais izmērs",
+	"settings.sources.maxSizeHint": "MB; lielāki laidieni tiek izlaisti",
+	"settings.sources.noLimit": "Bez ierobežojuma",
+	"settings.sources.limitsSaved": "Ierobežojumi saglabāti",
+	"settings.sources.colName": "Nosaukums",
+	"settings.sources.colType": "Veids",
+	"settings.sources.colPriority": "Prioritāte",
+	"settings.sources.colSpeed": "Ātrums",
+	"settings.sources.colPicks": "Izvēles",
+	"settings.sources.colActions": "Darbības"
 }

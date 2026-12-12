@@ -109,5 +109,19 @@
 	"settings.sources.noLanguage": "Kur një emër nuk tregon gjuhë",
 	"settings.sources.noLanguageHint": "Kodet e gjuhës audio që mbart çdo release këtu kur emri i tij nuk tregon asnjë, si uk. Bosh e lexon një emër të tillë si gjuhën origjinale të titullit.",
 	"settings.sources.picked": "zgjedhur",
-	"settings.sources.pickedTitle": "{n} të zgjedhur në 30 ditët e fundit · zgjedhja e fundit {pick} · rezultati i fundit {result}"
+	"settings.sources.pickedTitle": "{n} të zgjedhur në 30 ditët e fundit · zgjedhja e fundit {pick} · rezultati i fundit {result}",
+	"settings.sources.minAge": "Mosha minimale",
+	"settings.sources.minAgeHint": "Minutat që një postim Usenet duhet të jetë i disponueshëm para se të mund të zgjidhet",
+	"settings.sources.retention": "Ruajtja",
+	"settings.sources.retentionHint": "Ditë; postimet më të vjetra Usenet anashkalohen",
+	"settings.sources.maxSize": "Madhësia maksimale",
+	"settings.sources.maxSizeHint": "MB; publikimet më të mëdha anashkalohen",
+	"settings.sources.noLimit": "Pa kufi",
+	"settings.sources.limitsSaved": "Kufijtë u ruajtën",
+	"settings.sources.colName": "Emri",
+	"settings.sources.colType": "Lloji",
+	"settings.sources.colPriority": "Përparësia",
+	"settings.sources.colSpeed": "Shpejtësia",
+	"settings.sources.colPicks": "Zgjedhjet",
+	"settings.sources.colActions": "Veprimet"
 }

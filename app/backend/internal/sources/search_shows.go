@@ -420,6 +420,7 @@ func (s *Searcher) judgeShow(ctx context.Context, set showSet, all []found, hand
 			}
 		}
 	}
+	s.refuseOverLimits(ctx, rels, vs, time.Now())
 	s.holdStalled(ctx, rels, vs, hand, time.Now())
 	for i := range vs {
 		pv.finish(i, &vs[i])

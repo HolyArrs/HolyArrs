@@ -2,7 +2,7 @@
 	import { ask } from '#lib/ui/ask.svelte.ts';
 	import { t, tn } from '#lib/core/i18n/i18n.svelte.ts';
 	import { libraryBrief } from '#lib/mediafiles/index.ts';
-	import { decisionName, manyWords, mergeRest, removeBody, removeFilesWords, removeDeletesFiles, removeTitle, doneLine, doneInLibrary, finishedOwn, removeStart, rowName, rowPath, type DownloaderSettings, type DownloaderView, type RemoveChoice, applyPatch, fromAnswer, isDl, mergeClient, wentStale, type Sync, dlPush, decisions, refreshDecisions, DlSections, ConfirmMatch, byDownload, AddTorrents, SteerSheet, BULK_DONE, byClient, type BulkAction, showsReview, mayRemove, expand, groupRows } from '#lib/downloads/index.ts';
+	import { decisionName, manyWords, mergeRest, removeBody, removeFilesWords, removeDeletesFiles, removeTitle, doneLine, doneInLibrary, finishedOwn, removeStart, releaseOf, withRelease, type ReleaseChoice, rowName, rowPath, type DownloaderSettings, type DownloaderView, type RemoveChoice, applyPatch, fromAnswer, isDl, mergeClient, wentStale, type Sync, dlPush, decisions, refreshDecisions, DlSections, ConfirmMatch, byDownload, AddTorrents, SteerSheet, BULK_DONE, byClient, type BulkAction, showsReview, mayRemove, expand, groupRows } from '#lib/downloads/index.ts';
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import { to } from '#lib/core/paths.ts';
@@ -367,6 +367,11 @@
 	const target = $derived(targets.length === 1 ? targets[0] : null);
 	let choice = $state<RemoveChoice>(removeStart(null));
 	let removeError = $state('');
+	const releaseChoices: { value: ReleaseChoice; label: string }[] = $derived([
+		{ value: 'search', label: t('downloads.rm.blockSearch') },
+		{ value: 'block', label: t('downloads.rm.blockOnly') },
+		{ value: 'keep', label: t('downloads.rm.noBlock') }
+	]);
 	let removeBusy = $state(false);
 	// Torrents HolyArrs did not send are removed only by someone with the settings permission.
 	const blocked = $derived(session.can('settings') ? [] : targets.filter((r) => r.outside));
@@ -381,10 +386,15 @@
 		}
 		targets = ok;
 		const own = ok.length === 1 && !ok[0].client_item;
-		choice = own ? removeStart(settings) : { delete_files: false, turn_down: false, search_again: false };
-		// A finished download is often still seeding from the files the library copy came from: delete files starts off.
+		const start = removeStart(settings);
+		// HolyArrs' own downloads answer two questions; other apps' items keep the delete-files tick.
+		choice = own ? start : { delete_files: false, turn_down: false, search_again: false, in_client: ok.some((r) => !r.client_item) ? start.in_client : undefined };
+		// A finished outside item is often still seeding from files something else uses: delete files starts off.
 		if (ok.some(finishedOwn)) choice.delete_files = false;
-		if (withFiles) choice.delete_files = true;
+		if (withFiles) {
+			choice.delete_files = true;
+			if (choice.in_client) choice.in_client = 'remove';
+		}
 		// A removed Downloader's rows: no Downloader is left to delete files from.
 		if (ok.every((r) => r.downloader_gone)) choice.delete_files = false;
 		removeError = '';
@@ -412,7 +422,7 @@
 		const failed = new Set<DownloadRow>();
 		// Removed in HolyArrs, but the Downloader refused: said at once, and HolyArrs asks it again.
 		const notes: string[] = [];
-		const left = choice.delete_files ? twinsLeft.length : 0;
+		const left = (choice.in_client ? choice.in_client === 'remove' : choice.delete_files) ? twinsLeft.length : 0;
 		let kept = 0;
 		try {
 			// Client items go in one call per Downloader; HolyArrs' own each through HolyArrs.
@@ -438,7 +448,7 @@
 			}
 			for (const r of list.filter((x) => !x.client_item)) {
 				try {
-					const res = await api.post<{ client_note?: string }>(`/downloads/${r.id}/remove`, removeBody(list.length === 1 && !doneInLibrary(r) ? choice : { delete_files: choice.delete_files, turn_down: false, search_again: false }));
+					const res = await api.post<{ client_note?: string }>(`/downloads/${r.id}/remove`, removeBody(list.length === 1 && !doneInLibrary(r) ? choice : { delete_files: choice.delete_files, turn_down: false, search_again: false, in_client: choice.in_client }));
 					if (res?.client_note) notes.push(`${who(r)}: ${serverWords(res.client_note)}`);
 				} catch (err) {
 					bad.push(`${who(r)}: ${message(err)}`);
@@ -661,24 +671,31 @@
 				<ul class="many" data-testid="dl-remove-list">{#each targets.slice(0, 6) as r (r.id)}<li>{who(r)}</li>{/each}{#if targets.length > 6}<li class="hint">{t('downloads.page.andMore', { count: targets.length - 6 })}</li>{/if}</ul>
 			{/if}
 			{#if !targets.every((r) => r.downloader_gone)}
+			{#if choice.in_client}
+			<fieldset class="ask" data-testid="dl-remove-in-client">
+				<legend>{t('downloads.rm.inClient')}</legend>
+				<label class="checkline"><input type="radio" name="in-client" value="remove" bind:group={choice.in_client} /><span><b>{t('downloads.rm.removeIt')}</b><br /><span class="hint">{shared ? '' : removeFilesWords(targets) + (targets.some((r) => doneInLibrary(r)) ? ' ' + t('downloads.rm.libraryStays') : '')}</span></span></label>
+				<label class="checkline"><input type="radio" name="in-client" value="leave" bind:group={choice.in_client} /><span><b>{t('downloads.rm.leaveIt')}</b><br /><span class="hint">{t('downloads.rm.leaveItHint', { name: target?.downloader || t('downloads.rm.theDownloader') })}</span></span></label>
+			</fieldset>
+			{/if}
+			{#if targets.some((r) => r.client_item)}
 			<label class="checkline">
 				<input type="checkbox" bind:checked={choice.delete_files} data-testid="dl-remove-files" />
-				<span><b>{t('downloads.page.alsoDelete')}</b><br /><span class="hint" data-testid="dl-remove-files-hint">{choice.delete_files ? (shared ? '' : removeFilesWords(targets) + (targets.some((r) => doneInLibrary(r)) ? ' ' + t('downloads.rm.libraryStays') : '')) : t('downloads.page.offKeeps', { name: target?.downloader || t('downloads.rm.theDownloader') })}</span></span>
+				<span><b>{t('downloads.page.alsoDelete')}</b><br /><span class="hint" data-testid="dl-remove-files-hint">{choice.delete_files ? (shared ? '' : removeFilesWords(targets)) : t('downloads.page.offKeeps', { name: target?.downloader || t('downloads.rm.theDownloader') })}</span></span>
 			</label>
 			{/if}
-			{#if choice.delete_files && twinsLeft.length}
+			{/if}
+			{#if (choice.in_client ? choice.in_client === 'remove' : choice.delete_files) && twinsLeft.length}
 			<p class="hint" data-testid="dl-remove-twins">{tn('downloads.rm.twinsStay', twinsLeft.length)}</p>
 			<div><Button onclick={removeAllCopies} data-testid="dl-remove-all-copies">{t('downloads.rm.removeAllCopies', { n: twinsLeft.length + targets.length })}</Button></div>
 			{/if}
 			{#if target && !target.client_item && !doneInLibrary(target)}
-			<label class="checkline">
-				<input type="checkbox" bind:checked={choice.turn_down} />
-				<span><b>{t('downloads.page.addTurnedDown')}</b><br /><span class="hint">{t('downloads.page.neverPicks', { what: manyWords(target.kind) ? t('downloads.dp.these', { many: manyWords(target.kind)?.many ?? '' }) : t('downloads.page.thisMovie') })}</span></span>
-			</label>
-			<label class="checkline" class:off={!choice.turn_down}>
-				<input type="checkbox" bind:checked={choice.search_again} disabled={!choice.turn_down} />
-				<span><b>{t('downloads.page.searchAgain')}</b><br /><span class="hint">{t('downloads.page.lookNext', { what: manyWords(target.kind) ? t('downloads.page.moviesWait', { many: manyWords(target.kind)?.many ?? '' }) : t('downloads.page.movieWaits') })}</span></span>
-			</label>
+			<fieldset class="ask" data-testid="dl-remove-release">
+				<legend>{t('downloads.rm.thisRelease')}</legend>
+				{#each releaseChoices as c (c.value)}
+				<label class="checkline"><input type="radio" name="release" value={c.value} checked={releaseOf(choice) === c.value} onchange={() => (choice = withRelease(choice, c.value))} /><span><b>{c.label}</b></span></label>
+				{/each}
+			</fieldset>
 			{/if}
 			{#if blocked.length}<p class="hint" data-testid="dl-remove-blocked">{blocked.length === targets.length ? t('downloads.page.blockedAll') : t('downloads.page.blockedSome', { count: blocked.length })}</p>{/if}
 			{#if removeError}<p class="form-error" role="alert">{removeError}</p>{/if}
@@ -687,7 +704,7 @@
 	{#snippet footer()}
 		{@const n = targets.length - blocked.length}
 		<Button variant="plain" onclick={() => (removeOpen = false)}>{t('downloads.sel.cancel')}</Button>
-		<Button variant="destructive" type="submit" form="remove-form" busy={removeBusy} disabled={removeBusy || n === 0} data-testid="dl-remove-confirm">{n > 1 ? t('downloads.page.removeCount', { count: n }) : t('downloads.act.remove')}{removeDeletesFiles(choice.delete_files, targets.filter((r) => !blocked.includes(r)), shared) ? t('downloads.page.andDeleteFiles') : ''}</Button>
+		<Button variant="destructive" type="submit" form="remove-form" busy={removeBusy} disabled={removeBusy || n === 0} data-testid="dl-remove-confirm">{n > 1 ? t('downloads.page.removeCount', { count: n }) : t('downloads.act.remove')}{removeDeletesFiles(choice.in_client ? choice.in_client === 'remove' : choice.delete_files, targets.filter((r) => !blocked.includes(r)), shared) ? t('downloads.page.andDeleteFiles') : ''}</Button>
 	{/snippet}
 </Sheet>
 
@@ -733,9 +750,10 @@
 	.many { margin: 0; padding-left: 18px; font: var(--t-callout); display: grid; gap: 2px; }
 	.who { font: var(--t-headline); margin-bottom: 4px; }
 	form { display: flex; flex-direction: column; gap: 14px; }
+	.ask { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+	.ask > legend { padding: 0 0 6px; color: var(--text-muted); font: 600 11px/1.2 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; }
 	.checkline { display: flex; gap: 12px; align-items: flex-start; font: var(--t-callout); cursor: pointer; }
 	.checkline input { width: 20px; height: 20px; margin-top: 1px; flex: none; accent-color: var(--accent); }
 	.hint { color: var(--text-muted); font: var(--t-subhead); font-weight: 400; }
-	.off { opacity: 0.6; }
 	.form-error { color: var(--fail); font: var(--t-callout); }
 </style>

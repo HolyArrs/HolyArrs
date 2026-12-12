@@ -355,8 +355,6 @@ func (m *Manager) settings(ctx context.Context) settings {
 				}
 			case SettingRemoveFailed:
 				st.removeFailed = v != "false"
-			case SettingFailDangerous:
-				st.failDangerous = v != "false"
 			case SettingReplaceVanished:
 				st.replaceVanished = v != "false"
 			case SettingDeadMetadata:

@@ -109,5 +109,19 @@
 	"settings.sources.noLanguage": "Kai pavadinime nėra kalbos",
 	"settings.sources.noLanguageHint": "Garso kalbų kodai, kuriuos turi kiekvienas leidimas čia, kai pavadinime nėra kalbos, pvz., uk. Tuščia skaito tokį pavadinimą kaip kūrinio originalo kalbą.",
 	"settings.sources.picked": "pasirinkta",
-	"settings.sources.pickedTitle": "{n} pasirinkta per paskutines 30 dienų · paskutinis pasirinkimas {pick} · paskutinis rezultatas {result}"
+	"settings.sources.pickedTitle": "{n} pasirinkta per paskutines 30 dienų · paskutinis pasirinkimas {pick} · paskutinis rezultatas {result}",
+	"settings.sources.minAge": "Mažiausias amžius",
+	"settings.sources.minAgeHint": "Minutės, kiek Usenet įrašas turi būti paskelbtas, kol jį galima pasirinkti",
+	"settings.sources.retention": "Saugojimas",
+	"settings.sources.retentionHint": "Dienos; senesni Usenet įrašai praleidžiami",
+	"settings.sources.maxSize": "Didžiausias dydis",
+	"settings.sources.maxSizeHint": "MB; didesni leidimai praleidžiami",
+	"settings.sources.noLimit": "Be ribos",
+	"settings.sources.limitsSaved": "Ribos išsaugotos",
+	"settings.sources.colName": "Pavadinimas",
+	"settings.sources.colType": "Rūšis",
+	"settings.sources.colPriority": "Prioritetas",
+	"settings.sources.colSpeed": "Greitis",
+	"settings.sources.colPicks": "Pasirinkimai",
+	"settings.sources.colActions": "Veiksmai"
 }

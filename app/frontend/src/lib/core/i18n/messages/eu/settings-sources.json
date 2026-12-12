@@ -109,5 +109,19 @@
 	"settings.sources.noLanguage": "Izenak hizkuntzarik erakusten ez duenean",
 	"settings.sources.noLanguageHint": "Hemengo argitalpen orok dakartzan audio-hizkuntzen kodeak izenak bat ere erakusten ez duenean, adibidez uk. Hutsik, izen hori izenburuaren jatorrizko hizkuntza gisa irakurtzen da.",
 	"settings.sources.picked": "aukeratuak",
-	"settings.sources.pickedTitle": "{n} aukeratu azken 30 egunetan · azken aukera: {pick} · azken emaitza: {result}"
+	"settings.sources.pickedTitle": "{n} aukeratu azken 30 egunetan · azken aukera: {pick} · azken emaitza: {result}",
+	"settings.sources.minAge": "Gutxieneko adina",
+	"settings.sources.minAgeHint": "Usenet mezu batek zenbat minutu egon behar duen hautatu ahal izan aurretik",
+	"settings.sources.retention": "Atxikipena",
+	"settings.sources.retentionHint": "Egunak; Usenet mezu zaharragoak saltatzen dira",
+	"settings.sources.maxSize": "Gehieneko tamaina",
+	"settings.sources.maxSizeHint": "MB; argitalpen handiagoak saltatzen dira",
+	"settings.sources.noLimit": "Mugarik ez",
+	"settings.sources.limitsSaved": "Mugak gordeta",
+	"settings.sources.colName": "Izena",
+	"settings.sources.colType": "Mota",
+	"settings.sources.colPriority": "Lehentasuna",
+	"settings.sources.colSpeed": "Abiadura",
+	"settings.sources.colPicks": "Aukerak",
+	"settings.sources.colActions": "Ekintzak"
 }

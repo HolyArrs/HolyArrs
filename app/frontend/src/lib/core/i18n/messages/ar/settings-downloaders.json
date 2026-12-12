@@ -177,5 +177,21 @@
 	"settings.downloaders.keyWrongLogin": "لم يقبل SABnzbd اسم المستخدم وكلمة المرور هذين.",
 	"settings.downloaders.keyNotFound": "تعذّرت قراءة المفتاح. استخدم احصل على المفتاح وانسخه من هناك.",
 	"settings.downloaders.pluginKind": "إضافة",
-	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader."
+	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader.",
+	"settings.downloaders.prefer": "التفضيل",
+	"settings.downloaders.preferUsenet": "Usenet",
+	"settings.downloaders.preferTorrent": "تورنت",
+	"settings.downloaders.preferNone": "بلا تفضيل",
+	"settings.downloaders.waitOther": "انتظر النوع الآخر",
+	"settings.downloaders.waitOtherHint": "عدد الدقائق التي ينتظرها إصدار من النوع الآخر، حتى يظهر أولًا إصدار من النوع الذي تفضّله. قواعد الاختيار التي لها انتظار خاص بها تحتفظ به.",
+	"settings.downloaders.waitTitle": "الانتظار قبل الالتقاط",
+	"settings.downloaders.outsideJobs": "إظهار المهام التي أرسلتها تطبيقات أخرى",
+	"settings.downloaders.downloadingOff": "التنزيل متوقف. لن يبدأ أي شيء جديد.",
+	"settings.downloaders.completed": "التنزيلات المكتملة",
+	"settings.downloaders.completedRemove": "أزله",
+	"settings.downloaders.completedHide": "واصل البذر، وأخفه عن HolyArrs",
+	"settings.downloaders.completedKeep": "احتفظ به واستمر في عرضه",
+	"settings.downloaders.folderPaths": "مسارات المجلدات",
+	"settings.downloaders.colTheirs": "ما يراه {app}",
+	"settings.downloaders.colOurs": "ما يراه HolyArrs"
 }

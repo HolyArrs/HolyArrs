@@ -177,5 +177,21 @@
 	"settings.downloaders.keyWrongLogin": "I-SABnzbd ayilamukelanga lelo gama lomsebenzisi nephasiwedi.",
 	"settings.downloaders.keyNotFound": "Akukwazanga ukufunda ukhiye. Sebenzisa u-Thola ukhiye bese uwukopisha lapho.",
 	"settings.downloaders.pluginKind": "I-plugin",
-	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader."
+	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader.",
+	"settings.downloaders.prefer": "Khetha kuqala",
+	"settings.downloaders.preferUsenet": "Usenet",
+	"settings.downloaders.preferTorrent": "I-torrent",
+	"settings.downloaders.preferNone": "Akukho ukukhetha",
+	"settings.downloaders.waitOther": "Linda olunye uhlobo",
+	"settings.downloaders.waitOtherHint": "Amaminithi okukhishwa kolunye uhlobo okulindayo, ukuze okohlobo olukhethayo kuvele kuqala. Imithetho yokukhetha enokulinda kwayo iyakugcina.",
+	"settings.downloaders.waitTitle": "Linda ngaphambi kokuthatha",
+	"settings.downloaders.outsideJobs": "Bonisa imisebenzi ethunyelwe ezinye izinhlelo",
+	"settings.downloaders.downloadingOff": "Ukulanda kuvaliwe. Akukho okusha okuzoqala.",
+	"settings.downloaders.completed": "Okulandiwe okuqediwe",
+	"settings.downloaders.completedRemove": "Yisuse",
+	"settings.downloaders.completedHide": "Qhubeka u-seed, yifihle ku-HolyArrs",
+	"settings.downloaders.completedKeep": "Yigcine futhi uqhubeke uyibonisa",
+	"settings.downloaders.folderPaths": "Izindlela zamafolda",
+	"settings.downloaders.colTheirs": "Lokho i-{app} ekubonayo",
+	"settings.downloaders.colOurs": "Lokho i-HolyArrs ekubonayo"
 }

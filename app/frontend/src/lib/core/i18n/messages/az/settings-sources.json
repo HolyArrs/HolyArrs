@@ -109,5 +109,19 @@
 	"settings.sources.noLanguage": "Ad heç bir dil göstərməyəndə",
 	"settings.sources.noLanguageHint": "Adı dil göstərməyəndə buradakı hər buraxılışın daşıdığı səs dili kodları, məsələn uk. Boş olsa belə ad başlığın orijinal dili kimi oxunur.",
 	"settings.sources.picked": "seçildi",
-	"settings.sources.pickedTitle": "Son 30 gündə {n} seçildi · son seçim {pick} · son nəticə {result}"
+	"settings.sources.pickedTitle": "Son 30 gündə {n} seçildi · son seçim {pick} · son nəticə {result}",
+	"settings.sources.minAge": "Minimum yaş",
+	"settings.sources.minAgeHint": "Usenet paylaşımının seçilə bilməsi üçün onlayn qalmalı olduğu dəqiqələr",
+	"settings.sources.retention": "Saxlama müddəti",
+	"settings.sources.retentionHint": "Gün; daha köhnə Usenet paylaşımları ötürülür",
+	"settings.sources.maxSize": "Maksimum ölçü",
+	"settings.sources.maxSizeHint": "MB; daha böyük buraxılışlar ötürülür",
+	"settings.sources.noLimit": "Limit yoxdur",
+	"settings.sources.limitsSaved": "Limitlər saxlanıldı",
+	"settings.sources.colName": "Ad",
+	"settings.sources.colType": "Növ",
+	"settings.sources.colPriority": "Prioritet",
+	"settings.sources.colSpeed": "Sürət",
+	"settings.sources.colPicks": "Seçimlər",
+	"settings.sources.colActions": "Əməliyyatlar"
 }

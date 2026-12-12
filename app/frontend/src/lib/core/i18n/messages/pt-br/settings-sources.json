@@ -109,5 +109,19 @@
 	"settings.sources.noLanguage": "Quando o nome não indica idioma",
 	"settings.sources.noLanguageHint": "Códigos dos idiomas de áudio que cada lançamento aqui traz quando o nome não indica nenhum, como uk. Vazio lê esse nome como o idioma original do título.",
 	"settings.sources.picked": "escolhidos",
-	"settings.sources.pickedTitle": "{n} escolhidos nos últimos 30 dias · última escolha {pick} · último resultado {result}"
+	"settings.sources.pickedTitle": "{n} escolhidos nos últimos 30 dias · última escolha {pick} · último resultado {result}",
+	"settings.sources.minAge": "Idade mínima",
+	"settings.sources.minAgeHint": "Minutos que uma postagem da Usenet precisa estar no ar antes de poder ser escolhida",
+	"settings.sources.retention": "Retenção",
+	"settings.sources.retentionHint": "Dias; postagens mais antigas da Usenet são ignoradas",
+	"settings.sources.maxSize": "Tamanho máximo",
+	"settings.sources.maxSizeHint": "MB; lançamentos maiores são ignorados",
+	"settings.sources.noLimit": "Sem limite",
+	"settings.sources.limitsSaved": "Limites salvos",
+	"settings.sources.colName": "Nome",
+	"settings.sources.colType": "Tipo",
+	"settings.sources.colPriority": "Prioridade",
+	"settings.sources.colSpeed": "Velocidade",
+	"settings.sources.colPicks": "Escolhas",
+	"settings.sources.colActions": "Ações"
 }

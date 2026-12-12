@@ -109,5 +109,19 @@
 	"settings.sources.noLanguage": "పేరులో భాష లేనప్పుడు",
 	"settings.sources.noLanguageHint": "పేరులో భాష లేనప్పుడు ఇక్కడి ప్రతి రిలీజ్‌లో ఉండే ఆడియో భాష కోడ్‌లు, ఉదా. uk. ఖాళీగా ఉంటే అలాంటి పేరును టైటిల్ అసలు భాషగా చదువుతుంది.",
 	"settings.sources.picked": "ఎంచుకున్నవి",
-	"settings.sources.pickedTitle": "గత 30 రోజుల్లో {n} ఎంచుకున్నవి · చివరి ఎంపిక {pick} · చివరి ఫలితం {result}"
+	"settings.sources.pickedTitle": "గత 30 రోజుల్లో {n} ఎంచుకున్నవి · చివరి ఎంపిక {pick} · చివరి ఫలితం {result}",
+	"settings.sources.minAge": "కనిష్ఠ వయస్సు",
+	"settings.sources.minAgeHint": "Usenet పోస్ట్‌ను ఎంచుకునే ముందు అది ఉండాల్సిన నిమిషాలు",
+	"settings.sources.retention": "నిలుపుదల",
+	"settings.sources.retentionHint": "రోజులు; పాత Usenet పోస్ట్‌లు దాటవేయబడతాయి",
+	"settings.sources.maxSize": "గరిష్ఠ పరిమాణం",
+	"settings.sources.maxSizeHint": "MB; పెద్ద విడుదలలు దాటవేయబడతాయి",
+	"settings.sources.noLimit": "పరిమితి లేదు",
+	"settings.sources.limitsSaved": "పరిమితులు సేవ్ అయ్యాయి",
+	"settings.sources.colName": "పేరు",
+	"settings.sources.colType": "రకం",
+	"settings.sources.colPriority": "ప్రాధాన్యత",
+	"settings.sources.colSpeed": "వేగం",
+	"settings.sources.colPicks": "ఎంపికలు",
+	"settings.sources.colActions": "చర్యలు"
 }

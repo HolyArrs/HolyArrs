@@ -109,5 +109,19 @@
 	"settings.sources.noLanguage": "ಹೆಸರಿನಲ್ಲಿ ಭಾಷೆ ಕಾಣದಿದ್ದಾಗ",
 	"settings.sources.noLanguageHint": "ಹೆಸರಿನಲ್ಲಿ ಯಾವುದೂ ಕಾಣದಿದ್ದಾಗ ಇಲ್ಲಿನ ಪ್ರತಿ Release ನಲ್ಲಿರುವ ಆಡಿಯೊ ಭಾಷಾ ಕೋಡ್‌ಗಳು, ಉದಾ uk. ಖಾಲಿ ಇದ್ದರೆ ಅಂತಹ ಹೆಸರನ್ನು ಶೀರ್ಷಿಕೆಯ ಮೂಲ ಭಾಷೆ ಎಂದು ಓದುತ್ತದೆ.",
 	"settings.sources.picked": "ಆರಿಸಲಾಗಿದೆ",
-	"settings.sources.pickedTitle": "ಕಳೆದ 30 ದಿನಗಳಲ್ಲಿ {n} ಆರಿಸಲಾಗಿದೆ · ಕೊನೆಯ ಆಯ್ಕೆ {pick} · ಕೊನೆಯ ಫಲಿತಾಂಶ {result}"
+	"settings.sources.pickedTitle": "ಕಳೆದ 30 ದಿನಗಳಲ್ಲಿ {n} ಆರಿಸಲಾಗಿದೆ · ಕೊನೆಯ ಆಯ್ಕೆ {pick} · ಕೊನೆಯ ಫಲಿತಾಂಶ {result}",
+	"settings.sources.minAge": "ಕನಿಷ್ಠ ವಯಸ್ಸು",
+	"settings.sources.minAgeHint": "Usenet ಪೋಸ್ಟ್ ಆಯ್ಕೆ ಮಾಡುವ ಮೊದಲು ಎಷ್ಟು ನಿಮಿಷ ಇರಬೇಕು",
+	"settings.sources.retention": "ಉಳಿಸುವ ಅವಧಿ",
+	"settings.sources.retentionHint": "ದಿನಗಳು; ಹಳೆಯ Usenet ಪೋಸ್ಟ್‌ಗಳನ್ನು ಬಿಡಲಾಗುತ್ತದೆ",
+	"settings.sources.maxSize": "ಗರಿಷ್ಠ ಗಾತ್ರ",
+	"settings.sources.maxSizeHint": "MB; ದೊಡ್ಡ ರಿಲೀಸ್‌ಗಳನ್ನು ಬಿಡಲಾಗುತ್ತದೆ",
+	"settings.sources.noLimit": "ಮಿತಿ ಇಲ್ಲ",
+	"settings.sources.limitsSaved": "ಮಿತಿಗಳನ್ನು ಉಳಿಸಲಾಗಿದೆ",
+	"settings.sources.colName": "ಹೆಸರು",
+	"settings.sources.colType": "ಬಗೆ",
+	"settings.sources.colPriority": "ಆದ್ಯತೆ",
+	"settings.sources.colSpeed": "ವೇಗ",
+	"settings.sources.colPicks": "ಆಯ್ಕೆಗಳು",
+	"settings.sources.colActions": "ಕ್ರಿಯೆಗಳು"
 }

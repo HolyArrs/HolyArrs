@@ -109,5 +109,19 @@
 	"settings.sources.noLanguage": "Ha a név nem jelöl nyelvet",
 	"settings.sources.noLanguageHint": "Hangsávnyelvek kódjai, amelyek minden kiadásban megvannak itt, ha a név nem jelöl nyelvet, pl. uk. Üresen az ilyen név a cím eredeti nyelvének számít.",
 	"settings.sources.picked": "kiválasztva",
-	"settings.sources.pickedTitle": "{n} kiválasztva az elmúlt 30 napban · utolsó választás {pick} · utolsó találat {result}"
+	"settings.sources.pickedTitle": "{n} kiválasztva az elmúlt 30 napban · utolsó választás {pick} · utolsó találat {result}",
+	"settings.sources.minAge": "Minimális kor",
+	"settings.sources.minAgeHint": "Ennyi percig kell elérhetőnek lennie egy Usenet-bejegyzésnek, mielőtt kiválasztható",
+	"settings.sources.retention": "Megőrzés",
+	"settings.sources.retentionHint": "Nap; a régebbi Usenet-bejegyzések kimaradnak",
+	"settings.sources.maxSize": "Maximális méret",
+	"settings.sources.maxSizeHint": "MB; a nagyobb kiadások kimaradnak",
+	"settings.sources.noLimit": "Nincs korlát",
+	"settings.sources.limitsSaved": "Korlátok mentve",
+	"settings.sources.colName": "Név",
+	"settings.sources.colType": "Fajta",
+	"settings.sources.colPriority": "Prioritás",
+	"settings.sources.colSpeed": "Sebesség",
+	"settings.sources.colPicks": "Választások",
+	"settings.sources.colActions": "Műveletek"
 }

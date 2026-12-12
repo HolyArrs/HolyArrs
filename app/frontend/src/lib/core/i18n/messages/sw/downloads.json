@@ -1447,5 +1447,13 @@
 	"downloads.ot.src.bluray": "Blu-ray",
 	"downloads.ot.src.remux": "Remux",
 	"downloads.ot.src.disc_image": "Diski nzima",
-	"downloads.pr.traits.audio_description": "Maelezo ya sauti (wimbo wa msimulizi)"
+	"downloads.pr.traits.audio_description": "Maelezo ya sauti (wimbo wa msimulizi)",
+	"downloads.rm.inClient": "Kwenye programu ya kupakua",
+	"downloads.rm.removeIt": "Iondoe",
+	"downloads.rm.leaveIt": "Iache hapo",
+	"downloads.rm.leaveItHint": "{name} inaihifadhi pamoja na faili zake; HolyArrs inaacha kuifuatilia.",
+	"downloads.rm.thisRelease": "Toleo hili",
+	"downloads.rm.blockSearch": "Izuie na utafute tena",
+	"downloads.rm.blockOnly": "Izuie tu",
+	"downloads.rm.noBlock": "Usiizuie"
 }

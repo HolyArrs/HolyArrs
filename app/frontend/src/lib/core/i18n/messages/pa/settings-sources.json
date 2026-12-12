@@ -109,5 +109,19 @@
 	"settings.sources.noLanguage": "ਜਦੋਂ ਨਾਂ ਵਿੱਚ ਕੋਈ ਭਾਸ਼ਾ ਨਾ ਦਿਸੇ",
 	"settings.sources.noLanguageHint": "ਆਡੀਓ ਭਾਸ਼ਾ ਕੋਡ ਜੋ ਇੱਥੇ ਹਰ ਰਿਲੀਜ਼ ਵਿੱਚ ਹੁੰਦੇ ਹਨ ਜਦੋਂ ਉਸ ਦੇ ਨਾਂ ਵਿੱਚ ਕੋਈ ਨਾ ਦਿਸੇ, ਜਿਵੇਂ uk। ਖਾਲੀ ਹੋਣ 'ਤੇ ਅਜਿਹੇ ਨਾਂ ਨੂੰ ਟਾਈਟਲ ਦੀ ਮੂਲ ਭਾਸ਼ਾ ਮੰਨਿਆ ਜਾਂਦਾ ਹੈ।",
 	"settings.sources.picked": "ਚੁਣੀਆਂ",
-	"settings.sources.pickedTitle": "ਪਿਛਲੇ 30 ਦਿਨਾਂ ਵਿੱਚ {n} ਚੁਣੀਆਂ · ਆਖਰੀ ਚੋਣ {pick} · ਆਖਰੀ ਨਤੀਜਾ {result}"
+	"settings.sources.pickedTitle": "ਪਿਛਲੇ 30 ਦਿਨਾਂ ਵਿੱਚ {n} ਚੁਣੀਆਂ · ਆਖਰੀ ਚੋਣ {pick} · ਆਖਰੀ ਨਤੀਜਾ {result}",
+	"settings.sources.minAge": "ਘੱਟੋ-ਘੱਟ ਉਮਰ",
+	"settings.sources.minAgeHint": "Usenet ਪੋਸਟ ਚੁਣੇ ਜਾਣ ਤੋਂ ਪਹਿਲਾਂ ਕਿੰਨੇ ਮਿੰਟ ਮੌਜੂਦ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ",
+	"settings.sources.retention": "ਰੱਖਣ ਦੀ ਮਿਆਦ",
+	"settings.sources.retentionHint": "ਦਿਨ; ਪੁਰਾਣੀਆਂ Usenet ਪੋਸਟਾਂ ਛੱਡ ਦਿੱਤੀਆਂ ਜਾਂਦੀਆਂ ਹਨ",
+	"settings.sources.maxSize": "ਵੱਧ ਤੋਂ ਵੱਧ ਆਕਾਰ",
+	"settings.sources.maxSizeHint": "MB; ਵੱਡੀਆਂ ਰਿਲੀਜ਼ਾਂ ਛੱਡ ਦਿੱਤੀਆਂ ਜਾਂਦੀਆਂ ਹਨ",
+	"settings.sources.noLimit": "ਕੋਈ ਸੀਮਾ ਨਹੀਂ",
+	"settings.sources.limitsSaved": "ਸੀਮਾਵਾਂ ਸੰਭਾਲੀਆਂ ਗਈਆਂ",
+	"settings.sources.colName": "ਨਾਮ",
+	"settings.sources.colType": "ਕਿਸਮ",
+	"settings.sources.colPriority": "ਤਰਜੀਹ",
+	"settings.sources.colSpeed": "ਗਤੀ",
+	"settings.sources.colPicks": "ਚੋਣਾਂ",
+	"settings.sources.colActions": "ਕਾਰਵਾਈਆਂ"
 }

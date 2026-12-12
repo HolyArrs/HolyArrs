@@ -109,5 +109,19 @@
 	"settings.sources.noLanguage": "เมื่อชื่อไม่ระบุภาษา",
 	"settings.sources.noLanguageHint": "รหัสภาษาเสียงที่ทุกรีลีสที่นี่มีเมื่อชื่อไม่ระบุภาษา เช่น uk ถ้าว่างจะถือว่าชื่อนั้นเป็นภาษาต้นฉบับของเรื่อง",
 	"settings.sources.picked": "เลือกแล้ว",
-	"settings.sources.pickedTitle": "เลือกแล้ว {n} ใน 30 วันที่ผ่านมา · เลือกล่าสุด {pick} · ผลล่าสุด {result}"
+	"settings.sources.pickedTitle": "เลือกแล้ว {n} ใน 30 วันที่ผ่านมา · เลือกล่าสุด {pick} · ผลล่าสุด {result}",
+	"settings.sources.minAge": "อายุขั้นต่ำ",
+	"settings.sources.minAgeHint": "จำนวนนาทีที่โพสต์ Usenet ต้องอยู่ก่อนจะเลือกได้",
+	"settings.sources.retention": "ระยะเก็บรักษา",
+	"settings.sources.retentionHint": "วัน; โพสต์ Usenet ที่เก่ากว่านี้จะถูกข้าม",
+	"settings.sources.maxSize": "ขนาดสูงสุด",
+	"settings.sources.maxSizeHint": "MB; รีลีสที่ใหญ่กว่านี้จะถูกข้าม",
+	"settings.sources.noLimit": "ไม่จำกัด",
+	"settings.sources.limitsSaved": "บันทึกขีดจำกัดแล้ว",
+	"settings.sources.colName": "ชื่อ",
+	"settings.sources.colType": "ประเภท",
+	"settings.sources.colPriority": "ลำดับความสำคัญ",
+	"settings.sources.colSpeed": "ความเร็ว",
+	"settings.sources.colPicks": "การเลือก",
+	"settings.sources.colActions": "การทำงาน"
 }

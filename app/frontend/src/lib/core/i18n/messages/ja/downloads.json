@@ -1447,5 +1447,13 @@
 	"downloads.ot.src.bluray": "Blu-ray",
 	"downloads.ot.src.remux": "Remux",
 	"downloads.ot.src.disc_image": "ディスク丸ごと",
-	"downloads.pr.traits.audio_description": "音声解説(ナレーション付きトラック)"
+	"downloads.pr.traits.audio_description": "音声解説(ナレーション付きトラック)",
+	"downloads.rm.inClient": "ダウンロードアプリ内",
+	"downloads.rm.removeIt": "削除する",
+	"downloads.rm.leaveIt": "そのまま残す",
+	"downloads.rm.leaveItHint": "{name} はファイルごと保持し、HolyArrs は追跡をやめます。",
+	"downloads.rm.thisRelease": "このリリース",
+	"downloads.rm.blockSearch": "ブロックして再検索",
+	"downloads.rm.blockOnly": "ブロックのみ",
+	"downloads.rm.noBlock": "ブロックしない"
 }

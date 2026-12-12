@@ -1447,5 +1447,13 @@
 	"downloads.ot.src.bluray": "Blu-ray",
 	"downloads.ot.src.remux": "Remux",
 	"downloads.ot.src.disc_image": "Terve plaat",
-	"downloads.pr.traits.audio_description": "Kirjeldustõlge (jutustatud rada)"
+	"downloads.pr.traits.audio_description": "Kirjeldustõlge (jutustatud rada)",
+	"downloads.rm.inClient": "Allalaadimise rakenduses",
+	"downloads.rm.removeIt": "Eemalda see",
+	"downloads.rm.leaveIt": "Jäta see sinna",
+	"downloads.rm.leaveItHint": "{name} hoiab seda ja selle faile alles; HolyArrs lõpetab selle jälgimise.",
+	"downloads.rm.thisRelease": "See väljalase",
+	"downloads.rm.blockSearch": "Blokeeri ja otsi uuesti",
+	"downloads.rm.blockOnly": "Ainult blokeeri",
+	"downloads.rm.noBlock": "Ära blokeeri"
 }

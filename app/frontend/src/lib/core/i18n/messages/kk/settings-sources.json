@@ -109,5 +109,19 @@
 	"settings.sources.noLanguage": "Атауда тіл көрсетілмегенде",
 	"settings.sources.noLanguageHint": "Атауында тіл жоқ болса, мұндағы әр релизде болатын дыбыс тілінің кодтары, мысалы uk. Бос болса, мұндай атау атаудың түпнұсқа тілі деп оқылады.",
 	"settings.sources.picked": "таңдалды",
-	"settings.sources.pickedTitle": "Соңғы 30 күнде {n} таңдалды · соңғы таңдау {pick} · соңғы нәтиже {result}"
+	"settings.sources.pickedTitle": "Соңғы 30 күнде {n} таңдалды · соңғы таңдау {pick} · соңғы нәтиже {result}",
+	"settings.sources.minAge": "Ең аз жас",
+	"settings.sources.minAgeHint": "Usenet жазбасы таңдалмас бұрын қанша минут тұруы керек",
+	"settings.sources.retention": "Сақтау мерзімі",
+	"settings.sources.retentionHint": "Күндер; ескірек Usenet жазбалары өткізіліп жіберіледі",
+	"settings.sources.maxSize": "Ең үлкен өлшем",
+	"settings.sources.maxSizeHint": "МБ; үлкенірек шығарылымдар өткізіліп жіберіледі",
+	"settings.sources.noLimit": "Шектеусіз",
+	"settings.sources.limitsSaved": "Шектеулер сақталды",
+	"settings.sources.colName": "Атауы",
+	"settings.sources.colType": "Түрі",
+	"settings.sources.colPriority": "Басымдық",
+	"settings.sources.colSpeed": "Жылдамдық",
+	"settings.sources.colPicks": "Таңдаулар",
+	"settings.sources.colActions": "Әрекеттер"
 }

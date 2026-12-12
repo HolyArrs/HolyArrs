@@ -109,5 +109,19 @@
 	"settings.sources.noLanguage": "ስም ምንም ቋንቋ ሳያሳይ",
 	"settings.sources.noLanguageHint": "ስሙ ምንም ሳያሳይ እዚህ ያለ እያንዳንዱ release የሚይዛቸው የድምፅ ቋንቋ ኮዶች፣ እንደ uk። ባዶ እንዲህ ያለውን ስም እንደ ርዕሱ የመጀመሪያ ቋንቋ ያነባል።",
 	"settings.sources.picked": "ተመርጠዋል",
-	"settings.sources.pickedTitle": "ባለፉት 30 ቀናት {n} ተመርጠዋል · የመጨረሻ ምርጫ {pick} · የመጨረሻ ውጤት {result}"
+	"settings.sources.pickedTitle": "ባለፉት 30 ቀናት {n} ተመርጠዋል · የመጨረሻ ምርጫ {pick} · የመጨረሻ ውጤት {result}",
+	"settings.sources.minAge": "ዝቅተኛ ዕድሜ",
+	"settings.sources.minAgeHint": "የUsenet ልጥፍ ከመመረጡ በፊት መቆየት ያለበት ደቂቃ",
+	"settings.sources.retention": "የማቆያ ጊዜ",
+	"settings.sources.retentionHint": "ቀናት፤ የቆዩ የUsenet ልጥፎች ይዘለላሉ",
+	"settings.sources.maxSize": "ከፍተኛ መጠን",
+	"settings.sources.maxSizeHint": "MB፤ ትላልቅ ልቀቶች ይዘለላሉ",
+	"settings.sources.noLimit": "ገደብ የለም",
+	"settings.sources.limitsSaved": "ገደቦች ተቀምጠዋል",
+	"settings.sources.colName": "ስም",
+	"settings.sources.colType": "ዓይነት",
+	"settings.sources.colPriority": "ቅድሚያ",
+	"settings.sources.colSpeed": "ፍጥነት",
+	"settings.sources.colPicks": "ምርጫዎች",
+	"settings.sources.colActions": "ድርጊቶች"
 }

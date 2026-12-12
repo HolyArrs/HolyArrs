@@ -227,6 +227,7 @@ func (s *Searcher) judgeAll(ctx context.Context, c slotCtx, all []found, out, ha
 		}
 		vs[i] = copyChoiceVerdict(c.ti, c.ver, rels[i], mediafiles.Judge(rels[i], set, body))
 	}
+	s.refuseOverLimits(ctx, rels, vs, time.Now())
 	s.holdStalled(ctx, rels, vs, hand, time.Now())
 	for i := range vs {
 		pv.finish(i, &vs[i])

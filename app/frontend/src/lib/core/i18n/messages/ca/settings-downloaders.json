@@ -177,5 +177,21 @@
 	"settings.downloaders.keyWrongLogin": "SABnzbd no ha acceptat aquest usuari i contrasenya.",
 	"settings.downloaders.keyNotFound": "No s'ha pogut llegir la clau. Fes servir Obtén la clau i copia-la d'allà.",
 	"settings.downloaders.pluginKind": "Connector",
-	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader."
+	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader.",
+	"settings.downloaders.prefer": "Preferència",
+	"settings.downloaders.preferUsenet": "Usenet",
+	"settings.downloaders.preferTorrent": "Torrent",
+	"settings.downloaders.preferNone": "Sense preferència",
+	"settings.downloaders.waitOther": "Espera l'altre tipus",
+	"settings.downloaders.waitOtherHint": "Minuts que espera una versió de l'altre tipus, perquè primer en pugui aparèixer una del tipus que prefereixes. Les regles de tria amb espera pròpia la mantenen.",
+	"settings.downloaders.waitTitle": "Espera abans d'agafar",
+	"settings.downloaders.outsideJobs": "Mostra les tasques enviades per altres aplicacions",
+	"settings.downloaders.downloadingOff": "Les baixades estan aturades. No començarà res de nou.",
+	"settings.downloaders.completed": "Baixades completades",
+	"settings.downloaders.completedRemove": "Elimina-ho",
+	"settings.downloaders.completedHide": "Continua compartint, amaga-ho d'HolyArrs",
+	"settings.downloaders.completedKeep": "Conserva-ho i continua mostrant-ho",
+	"settings.downloaders.folderPaths": "Camins de carpetes",
+	"settings.downloaders.colTheirs": "El que veu {app}",
+	"settings.downloaders.colOurs": "El que veu HolyArrs"
 }

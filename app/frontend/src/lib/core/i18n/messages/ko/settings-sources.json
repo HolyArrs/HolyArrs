@@ -109,5 +109,19 @@
 	"settings.sources.noLanguage": "이름에 언어가 없을 때",
 	"settings.sources.noLanguageHint": "이름에 언어가 없을 때 이곳의 모든 릴리스에 들어 있는 오디오 언어 코드(예: uk). 비워 두면 그런 이름을 작품의 원래 언어로 봅니다.",
 	"settings.sources.picked": "선택",
-	"settings.sources.pickedTitle": "최근 30일 선택 {n}개 · 마지막 선택 {pick} · 마지막 결과 {result}"
+	"settings.sources.pickedTitle": "최근 30일 선택 {n}개 · 마지막 선택 {pick} · 마지막 결과 {result}",
+	"settings.sources.minAge": "최소 경과 시간",
+	"settings.sources.minAgeHint": "Usenet 게시물을 선택하기 전까지 올라와 있어야 하는 시간(분)",
+	"settings.sources.retention": "보존 기간",
+	"settings.sources.retentionHint": "일; 더 오래된 Usenet 게시물은 건너뜁니다",
+	"settings.sources.maxSize": "최대 크기",
+	"settings.sources.maxSizeHint": "MB; 더 큰 릴리스는 건너뜁니다",
+	"settings.sources.noLimit": "제한 없음",
+	"settings.sources.limitsSaved": "제한을 저장했습니다",
+	"settings.sources.colName": "이름",
+	"settings.sources.colType": "종류",
+	"settings.sources.colPriority": "우선순위",
+	"settings.sources.colSpeed": "속도",
+	"settings.sources.colPicks": "선택",
+	"settings.sources.colActions": "작업"
 }

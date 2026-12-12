@@ -109,5 +109,19 @@
 	"settings.sources.noLanguage": "Wenn der Name keine Sprache nennt",
 	"settings.sources.noLanguageHint": "Codes der Audiosprachen, die jedes Release hier hat, wenn der Name keine nennt, z. B. uk. Leer liest so einen Namen als Originalsprache des Titels.",
 	"settings.sources.picked": "gewählt",
-	"settings.sources.pickedTitle": "{n} gewählt in den letzten 30 Tagen · zuletzt gewählt {pick} · letztes Ergebnis {result}"
+	"settings.sources.pickedTitle": "{n} gewählt in den letzten 30 Tagen · zuletzt gewählt {pick} · letztes Ergebnis {result}",
+	"settings.sources.minAge": "Mindestalter",
+	"settings.sources.minAgeHint": "Minuten, die ein Usenet-Beitrag online sein muss, bevor er gewählt werden kann",
+	"settings.sources.retention": "Vorhaltezeit",
+	"settings.sources.retentionHint": "Tage; ältere Usenet-Beiträge werden übersprungen",
+	"settings.sources.maxSize": "Maximale Größe",
+	"settings.sources.maxSizeHint": "MB; größere Releases werden übersprungen",
+	"settings.sources.noLimit": "Keine Grenze",
+	"settings.sources.limitsSaved": "Grenzen gespeichert",
+	"settings.sources.colName": "Name",
+	"settings.sources.colType": "Art",
+	"settings.sources.colPriority": "Priorität",
+	"settings.sources.colSpeed": "Tempo",
+	"settings.sources.colPicks": "Auswahlen",
+	"settings.sources.colActions": "Aktionen"
 }

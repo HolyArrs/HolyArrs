@@ -177,5 +177,21 @@
 	"settings.downloaders.keyWrongLogin": "O SABnzbd não aceitou esse usuário e senha.",
 	"settings.downloaders.keyNotFound": "Não foi possível ler a chave. Use Obter chave e copie de lá.",
 	"settings.downloaders.pluginKind": "Plugin",
-	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader."
+	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader.",
+	"settings.downloaders.prefer": "Preferir",
+	"settings.downloaders.preferUsenet": "Usenet",
+	"settings.downloaders.preferTorrent": "Torrent",
+	"settings.downloaders.preferNone": "Sem preferência",
+	"settings.downloaders.waitOther": "Esperar pelo outro tipo",
+	"settings.downloaders.waitOtherHint": "Minutos que um lançamento do outro tipo espera, para que um do tipo que você prefere apareça primeiro. Regras de escolha com espera própria mantêm a sua.",
+	"settings.downloaders.waitTitle": "Esperar antes de pegar",
+	"settings.downloaders.outsideJobs": "Mostrar tarefas enviadas por outros apps",
+	"settings.downloaders.downloadingOff": "O download está desligado. Nada novo vai começar.",
+	"settings.downloaders.completed": "Downloads concluídos",
+	"settings.downloaders.completedRemove": "Remover",
+	"settings.downloaders.completedHide": "Continuar semeando, ocultar do HolyArrs",
+	"settings.downloaders.completedKeep": "Manter e continuar mostrando",
+	"settings.downloaders.folderPaths": "Caminhos das pastas",
+	"settings.downloaders.colTheirs": "O que o {app} vê",
+	"settings.downloaders.colOurs": "O que o HolyArrs vê"
 }

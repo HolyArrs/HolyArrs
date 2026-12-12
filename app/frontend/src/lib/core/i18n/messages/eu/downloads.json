@@ -1447,5 +1447,13 @@
 	"downloads.ot.src.bluray": "Blu-ray",
 	"downloads.ot.src.remux": "Remux",
 	"downloads.ot.src.disc_image": "Disko osoa",
-	"downloads.pr.traits.audio_description": "Audio-deskribapena (pista kontatua)"
+	"downloads.pr.traits.audio_description": "Audio-deskribapena (pista kontatua)",
+	"downloads.rm.inClient": "Deskarga-aplikazioan",
+	"downloads.rm.removeIt": "Kendu",
+	"downloads.rm.leaveIt": "Utzi bertan",
+	"downloads.rm.leaveItHint": "{name}-(e)k bere fitxategiekin gordetzen du; HolyArrs-ek ez dio jarraitzen.",
+	"downloads.rm.thisRelease": "Argitalpen hau",
+	"downloads.rm.blockSearch": "Blokeatu eta bilatu berriro",
+	"downloads.rm.blockOnly": "Blokeatu soilik",
+	"downloads.rm.noBlock": "Ez blokeatu"
 }

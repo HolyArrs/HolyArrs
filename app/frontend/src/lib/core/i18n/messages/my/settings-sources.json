@@ -109,5 +109,19 @@
 	"settings.sources.noLanguage": "အမည်တွင် ဘာသာစကား မပြသည့်အခါ",
 	"settings.sources.noLanguageHint": "အမည်တွင် မပြသည့်အခါ ဤနေရာရှိ release တိုင်းတွင် ပါသော အသံဘာသာစကား code များ၊ ဥပမာ uk။ အလွတ်ဆိုလျှင် ထိုအမည်ကို ခေါင်းစဉ်၏ မူရင်းဘာသာစကားအဖြစ် ဖတ်သည်။",
 	"settings.sources.picked": "ရွေးပြီး",
-	"settings.sources.pickedTitle": "နောက်ဆုံး 30 ရက်တွင် {n} ခု ရွေးပြီး · နောက်ဆုံး ရွေးချယ်မှု {pick} · နောက်ဆုံး ရလဒ် {result}"
+	"settings.sources.pickedTitle": "နောက်ဆုံး 30 ရက်တွင် {n} ခု ရွေးပြီး · နောက်ဆုံး ရွေးချယ်မှု {pick} · နောက်ဆုံး ရလဒ် {result}",
+	"settings.sources.minAge": "အနည်းဆုံး သက်တမ်း",
+	"settings.sources.minAgeHint": "Usenet ပို့စ်တစ်ခုကို ရွေးချယ်နိုင်မီ ရှိနေရမည့် မိနစ်များ",
+	"settings.sources.retention": "သိမ်းဆည်းချိန်",
+	"settings.sources.retentionHint": "ရက်များ; ပိုဟောင်းသော Usenet ပို့စ်များကို ကျော်သည်",
+	"settings.sources.maxSize": "အများဆုံး အရွယ်အစား",
+	"settings.sources.maxSizeHint": "MB; ပိုကြီးသော ထုတ်ဝေမှုများကို ကျော်သည်",
+	"settings.sources.noLimit": "ကန့်သတ်ချက်မရှိ",
+	"settings.sources.limitsSaved": "ကန့်သတ်ချက်များ သိမ်းပြီး",
+	"settings.sources.colName": "အမည်",
+	"settings.sources.colType": "အမျိုးအစား",
+	"settings.sources.colPriority": "ဦးစားပေးမှု",
+	"settings.sources.colSpeed": "အမြန်နှုန်း",
+	"settings.sources.colPicks": "ရွေးချယ်မှုများ",
+	"settings.sources.colActions": "လုပ်ဆောင်ချက်များ"
 }

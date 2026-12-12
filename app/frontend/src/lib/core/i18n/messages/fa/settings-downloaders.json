@@ -177,5 +177,21 @@
 	"settings.downloaders.keyWrongLogin": "SABnzbd این نام کاربری و رمز عبور را نپذیرفت.",
 	"settings.downloaders.keyNotFound": "کلید خوانده نشد. از دریافت کلید استفاده کنید و آن را از آنجا کپی کنید.",
 	"settings.downloaders.pluginKind": "افزونه",
-	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader."
+	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader.",
+	"settings.downloaders.prefer": "ترجیح",
+	"settings.downloaders.preferUsenet": "Usenet",
+	"settings.downloaders.preferTorrent": "تورنت",
+	"settings.downloaders.preferNone": "بدون ترجیح",
+	"settings.downloaders.waitOther": "منتظر نوع دیگر بمان",
+	"settings.downloaders.waitOtherHint": "دقیقه‌هایی که انتشاری از نوع دیگر صبر می‌کند تا یکی از نوع دلخواه شما اول پیدا شود. قوانین انتخابی که انتظار خودشان را دارند همان را نگه می‌دارند.",
+	"settings.downloaders.waitTitle": "انتظار پیش از برداشتن",
+	"settings.downloaders.outsideJobs": "نمایش کارهایی که برنامه‌های دیگر فرستاده‌اند",
+	"settings.downloaders.downloadingOff": "دانلود خاموش است. چیز تازه‌ای شروع نمی‌شود.",
+	"settings.downloaders.completed": "دانلودهای تکمیل‌شده",
+	"settings.downloaders.completedRemove": "حذفش کن",
+	"settings.downloaders.completedHide": "به سید دادن ادامه بده، از HolyArrs پنهان کن",
+	"settings.downloaders.completedKeep": "نگهش دار و همچنان نشانش بده",
+	"settings.downloaders.folderPaths": "مسیر پوشه‌ها",
+	"settings.downloaders.colTheirs": "آنچه {app} می‌بیند",
+	"settings.downloaders.colOurs": "آنچه HolyArrs می‌بیند"
 }

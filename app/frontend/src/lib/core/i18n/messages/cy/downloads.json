@@ -1447,5 +1447,13 @@
 	"downloads.ot.src.bluray": "Blu-ray",
 	"downloads.ot.src.remux": "Remux",
 	"downloads.ot.src.disc_image": "Disg llawn",
-	"downloads.pr.traits.audio_description": "Disgrifiad sain (trac wedi'i adrodd)"
+	"downloads.pr.traits.audio_description": "Disgrifiad sain (trac wedi'i adrodd)",
+	"downloads.rm.inClient": "Yn yr ap lawrlwytho",
+	"downloads.rm.removeIt": "Ei dynnu",
+	"downloads.rm.leaveIt": "Ei adael yno",
+	"downloads.rm.leaveItHint": "Mae {name} yn ei gadw a'i ffeiliau; mae HolyArrs yn peidio â'i ddilyn.",
+	"downloads.rm.thisRelease": "Y rhyddhad hwn",
+	"downloads.rm.blockSearch": "Ei rwystro a chwilio eto",
+	"downloads.rm.blockOnly": "Ei rwystro yn unig",
+	"downloads.rm.noBlock": "Peidio â'i rwystro"
 }

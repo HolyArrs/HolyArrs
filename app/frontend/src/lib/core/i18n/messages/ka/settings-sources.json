@@ -109,5 +109,19 @@
 	"settings.sources.noLanguage": "როცა სახელში ენა არ ჩანს",
 	"settings.sources.noLanguageHint": "აუდიოს ენის კოდები, რომლებიც აქ ყველა რელიზს აქვს, როცა სახელში ენა არ ჩანს, მაგ. uk. ცარიელი ასეთ სახელს სათაურის ორიგინალ ენად კითხულობს.",
 	"settings.sources.picked": "არჩეული",
-	"settings.sources.pickedTitle": "ბოლო 30 დღეში არჩეულია {n} · ბოლო არჩევანი {pick} · ბოლო შედეგი {result}"
+	"settings.sources.pickedTitle": "ბოლო 30 დღეში არჩეულია {n} · ბოლო არჩევანი {pick} · ბოლო შედეგი {result}",
+	"settings.sources.minAge": "მინიმალური ასაკი",
+	"settings.sources.minAgeHint": "წუთები, რამდენიც Usenet-ის პოსტი უნდა იყოს ხელმისაწვდომი, სანამ მისი არჩევა შეიძლება",
+	"settings.sources.retention": "შენახვის ვადა",
+	"settings.sources.retentionHint": "დღეები; უფრო ძველი Usenet-ის პოსტები გამოტოვებულია",
+	"settings.sources.maxSize": "მაქსიმალური ზომა",
+	"settings.sources.maxSizeHint": "MB; უფრო დიდი გამოშვებები გამოტოვებულია",
+	"settings.sources.noLimit": "ლიმიტის გარეშე",
+	"settings.sources.limitsSaved": "ლიმიტები შენახულია",
+	"settings.sources.colName": "სახელი",
+	"settings.sources.colType": "ტიპი",
+	"settings.sources.colPriority": "პრიორიტეტი",
+	"settings.sources.colSpeed": "სიჩქარე",
+	"settings.sources.colPicks": "არჩევანი",
+	"settings.sources.colActions": "მოქმედებები"
 }

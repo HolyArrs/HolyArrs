@@ -109,5 +109,19 @@
 	"settings.sources.noLanguage": "כשהשם לא מציין שפה",
 	"settings.sources.noLanguageHint": "קודי שפות השמע שיש בכל הוצאה כאן כשהשם לא מציין שפה, למשל uk. ריק קורא שם כזה כשפת המקור של הכותר.",
 	"settings.sources.picked": "נבחרו",
-	"settings.sources.pickedTitle": "{n} נבחרו ב-30 הימים האחרונים · בחירה אחרונה {pick} · תוצאה אחרונה {result}"
+	"settings.sources.pickedTitle": "{n} נבחרו ב-30 הימים האחרונים · בחירה אחרונה {pick} · תוצאה אחרונה {result}",
+	"settings.sources.minAge": "גיל מינימלי",
+	"settings.sources.minAgeHint": "דקות שפוסט ב-Usenet צריך להיות זמין לפני שאפשר לבחור בו",
+	"settings.sources.retention": "שמירה",
+	"settings.sources.retentionHint": "ימים; פוסטים ישנים יותר ב-Usenet מדולגים",
+	"settings.sources.maxSize": "גודל מקסימלי",
+	"settings.sources.maxSizeHint": "MB; גרסאות גדולות יותר מדולגות",
+	"settings.sources.noLimit": "ללא מגבלה",
+	"settings.sources.limitsSaved": "המגבלות נשמרו",
+	"settings.sources.colName": "שם",
+	"settings.sources.colType": "סוג",
+	"settings.sources.colPriority": "עדיפות",
+	"settings.sources.colSpeed": "מהירות",
+	"settings.sources.colPicks": "בחירות",
+	"settings.sources.colActions": "פעולות"
 }

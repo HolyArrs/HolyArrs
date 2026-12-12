@@ -1447,5 +1447,13 @@
 	"downloads.ot.src.bluray": "Blu-ray",
 	"downloads.ot.src.remux": "Remux",
 	"downloads.ot.src.disc_image": "Бүтэн диск",
-	"downloads.pr.traits.audio_description": "Аудио тайлбар (өгүүлэмжтэй зам)"
+	"downloads.pr.traits.audio_description": "Аудио тайлбар (өгүүлэмжтэй зам)",
+	"downloads.rm.inClient": "Татах апп дотор",
+	"downloads.rm.removeIt": "Устгах",
+	"downloads.rm.leaveIt": "Тэнд нь үлдээх",
+	"downloads.rm.leaveItHint": "{name} үүнийг файлуудтай нь хадгална; HolyArrs үүнийг дагахаа болино.",
+	"downloads.rm.thisRelease": "Энэ хувилбар",
+	"downloads.rm.blockSearch": "Хориглоод дахин хайх",
+	"downloads.rm.blockOnly": "Зөвхөн хориглох",
+	"downloads.rm.noBlock": "Бүү хориглох"
 }

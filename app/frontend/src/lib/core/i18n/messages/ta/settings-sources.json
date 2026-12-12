@@ -109,5 +109,19 @@
 	"settings.sources.noLanguage": "பெயரில் மொழி இல்லாதபோது",
 	"settings.sources.noLanguageHint": "பெயரில் மொழி இல்லாதபோது இங்குள்ள ஒவ்வொரு வெளியீட்டிலும் இருக்கும் ஒலி மொழிக் குறியீடுகள், எ.கா. uk. காலியாக இருந்தால் அந்தப் பெயர் தலைப்பின் மூல மொழியாகக் கொள்ளப்படும்.",
 	"settings.sources.picked": "தேர்ந்தவை",
-	"settings.sources.pickedTitle": "கடந்த 30 நாட்களில் {n} தேர்ந்தவை · கடைசி தேர்வு {pick} · கடைசி முடிவு {result}"
+	"settings.sources.pickedTitle": "கடந்த 30 நாட்களில் {n} தேர்ந்தவை · கடைசி தேர்வு {pick} · கடைசி முடிவு {result}",
+	"settings.sources.minAge": "குறைந்தபட்ச வயது",
+	"settings.sources.minAgeHint": "ஒரு Usenet இடுகையைத் தேர்வுசெய்யும் முன் அது இருக்க வேண்டிய நிமிடங்கள்",
+	"settings.sources.retention": "தக்கவைப்பு",
+	"settings.sources.retentionHint": "நாட்கள்; பழைய Usenet இடுகைகள் தவிர்க்கப்படும்",
+	"settings.sources.maxSize": "அதிகபட்ச அளவு",
+	"settings.sources.maxSizeHint": "MB; பெரிய வெளியீடுகள் தவிர்க்கப்படும்",
+	"settings.sources.noLimit": "வரம்பு இல்லை",
+	"settings.sources.limitsSaved": "வரம்புகள் சேமிக்கப்பட்டன",
+	"settings.sources.colName": "பெயர்",
+	"settings.sources.colType": "வகை",
+	"settings.sources.colPriority": "முன்னுரிமை",
+	"settings.sources.colSpeed": "வேகம்",
+	"settings.sources.colPicks": "தேர்வுகள்",
+	"settings.sources.colActions": "செயல்கள்"
 }

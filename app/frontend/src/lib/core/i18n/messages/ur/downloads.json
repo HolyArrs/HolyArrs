@@ -1447,5 +1447,13 @@
 	"downloads.ot.src.bluray": "Blu-ray",
 	"downloads.ot.src.remux": "Remux",
 	"downloads.ot.src.disc_image": "مکمل ڈسک",
-	"downloads.pr.traits.audio_description": "آڈیو وضاحت (بیان والا ٹریک)"
+	"downloads.pr.traits.audio_description": "آڈیو وضاحت (بیان والا ٹریک)",
+	"downloads.rm.inClient": "ڈاؤن لوڈ ایپ میں",
+	"downloads.rm.removeIt": "اسے ہٹائیں",
+	"downloads.rm.leaveIt": "وہیں رہنے دیں",
+	"downloads.rm.leaveItHint": "{name} اسے اور اس کی فائلیں رکھتا ہے؛ HolyArrs اس کی پیروی بند کر دیتا ہے۔",
+	"downloads.rm.thisRelease": "یہ ریلیز",
+	"downloads.rm.blockSearch": "بلاک کریں اور دوبارہ تلاش کریں",
+	"downloads.rm.blockOnly": "صرف بلاک کریں",
+	"downloads.rm.noBlock": "بلاک نہ کریں"
 }

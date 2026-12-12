@@ -1447,5 +1447,13 @@
 	"downloads.ot.src.bluray": "Blu-ray",
 	"downloads.ot.src.remux": "Remux",
 	"downloads.ot.src.disc_image": "Tam disk",
-	"downloads.pr.traits.audio_description": "Sesli betimleme (anlatımlı parça)"
+	"downloads.pr.traits.audio_description": "Sesli betimleme (anlatımlı parça)",
+	"downloads.rm.inClient": "İndirme uygulamasında",
+	"downloads.rm.removeIt": "Kaldır",
+	"downloads.rm.leaveIt": "Orada bırak",
+	"downloads.rm.leaveItHint": "{name} onu dosyalarıyla birlikte tutar; HolyArrs onu izlemeyi bırakır.",
+	"downloads.rm.thisRelease": "Bu sürüm",
+	"downloads.rm.blockSearch": "Engelle ve yeniden ara",
+	"downloads.rm.blockOnly": "Yalnızca engelle",
+	"downloads.rm.noBlock": "Engelleme"
 }

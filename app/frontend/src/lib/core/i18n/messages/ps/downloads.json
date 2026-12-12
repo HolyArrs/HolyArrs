@@ -1447,5 +1447,13 @@
 	"downloads.ot.src.bluray": "Blu-ray",
 	"downloads.ot.src.remux": "Remux",
 	"downloads.ot.src.disc_image": "بشپړه ډیسک",
-	"downloads.pr.traits.audio_description": "غږیز تشریح (روایت شوی ټریک)"
+	"downloads.pr.traits.audio_description": "غږیز تشریح (روایت شوی ټریک)",
+	"downloads.rm.inClient": "د ډاونلوډ اپ کې",
+	"downloads.rm.removeIt": "لرې یې کړه",
+	"downloads.rm.leaveIt": "هلته یې پرېږده",
+	"downloads.rm.leaveItHint": "{name} دا د خپلو فایلونو سره ساتي؛ HolyArrs یې تعقیبول بندوي.",
+	"downloads.rm.thisRelease": "دا خپرونه",
+	"downloads.rm.blockSearch": "بند یې کړه او بیا ولټوه",
+	"downloads.rm.blockOnly": "یوازې بند یې کړه",
+	"downloads.rm.noBlock": "بند یې مه کوه"
 }

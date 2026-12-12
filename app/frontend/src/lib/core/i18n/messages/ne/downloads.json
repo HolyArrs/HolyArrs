@@ -1447,5 +1447,13 @@
 	"downloads.ot.src.bluray": "Blu-ray",
 	"downloads.ot.src.remux": "Remux",
 	"downloads.ot.src.disc_image": "पूरा डिस्क",
-	"downloads.pr.traits.audio_description": "अडियो विवरण (वर्णन गरिएको ट्र्याक)"
+	"downloads.pr.traits.audio_description": "अडियो विवरण (वर्णन गरिएको ट्र्याक)",
+	"downloads.rm.inClient": "डाउनलोड एपमा",
+	"downloads.rm.removeIt": "यसलाई हटाउनुहोस्",
+	"downloads.rm.leaveIt": "त्यहीँ छोड्नुहोस्",
+	"downloads.rm.leaveItHint": "{name} ले यसलाई र यसका फाइलहरू राख्छ; HolyArrs ले यसलाई पछ्याउन छोड्छ।",
+	"downloads.rm.thisRelease": "यो रिलिज",
+	"downloads.rm.blockSearch": "ब्लक गरेर फेरि खोज्नुहोस्",
+	"downloads.rm.blockOnly": "ब्लक मात्र गर्नुहोस्",
+	"downloads.rm.noBlock": "ब्लक नगर्नुहोस्"
 }

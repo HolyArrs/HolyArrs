@@ -109,5 +109,19 @@
 	"settings.sources.noLanguage": "جب نام میں کوئی زبان نہ ہو",
 	"settings.sources.noLanguageHint": "آڈیو زبان کے کوڈ جو یہاں کی ہر ریلیز میں ہوتے ہیں جب نام میں کوئی نہ ہو، جیسے uk۔ خالی ہو تو ایسا نام ٹائٹل کی اصل زبان سمجھا جاتا ہے۔",
 	"settings.sources.picked": "چنی گئیں",
-	"settings.sources.pickedTitle": "پچھلے 30 دنوں میں {n} چنی گئیں · آخری چناؤ {pick} · آخری نتیجہ {result}"
+	"settings.sources.pickedTitle": "پچھلے 30 دنوں میں {n} چنی گئیں · آخری چناؤ {pick} · آخری نتیجہ {result}",
+	"settings.sources.minAge": "کم از کم عمر",
+	"settings.sources.minAgeHint": "Usenet پوسٹ منتخب ہونے سے پہلے کتنے منٹ موجود رہنی چاہیے",
+	"settings.sources.retention": "محفوظ رکھنے کی مدت",
+	"settings.sources.retentionHint": "دن؛ پرانی Usenet پوسٹس چھوڑ دی جاتی ہیں",
+	"settings.sources.maxSize": "زیادہ سے زیادہ سائز",
+	"settings.sources.maxSizeHint": "MB؛ بڑی ریلیزز چھوڑ دی جاتی ہیں",
+	"settings.sources.noLimit": "کوئی حد نہیں",
+	"settings.sources.limitsSaved": "حدود محفوظ ہو گئیں",
+	"settings.sources.colName": "نام",
+	"settings.sources.colType": "قسم",
+	"settings.sources.colPriority": "ترجیح",
+	"settings.sources.colSpeed": "رفتار",
+	"settings.sources.colPicks": "انتخاب",
+	"settings.sources.colActions": "کارروائیاں"
 }

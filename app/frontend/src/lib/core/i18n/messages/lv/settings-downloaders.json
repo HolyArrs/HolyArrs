@@ -177,5 +177,21 @@
 	"settings.downloaders.keyWrongLogin": "SABnzbd nepieņēma šo lietotājvārdu un paroli.",
 	"settings.downloaders.keyNotFound": "Neizdevās nolasīt atslēgu. Izmantojiet “Iegūt atslēgu” un nokopējiet to no turienes.",
 	"settings.downloaders.pluginKind": "Spraudnis",
-	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader."
+	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader.",
+	"settings.downloaders.prefer": "Priekšroka",
+	"settings.downloaders.preferUsenet": "Usenet",
+	"settings.downloaders.preferTorrent": "Torrent",
+	"settings.downloaders.preferNone": "Bez priekšrokas",
+	"settings.downloaders.waitOther": "Gaidīt otru veidu",
+	"settings.downloaders.waitOtherHint": "Minūtes, ko gaida otra veida laidiens, lai vispirms varētu parādīties tā veida laidiens, kam dodat priekšroku. Izvēles noteikumi ar savu gaidīšanu to patur.",
+	"settings.downloaders.waitTitle": "Gaidīt pirms paņemšanas",
+	"settings.downloaders.outsideJobs": "Rādīt citu lietotņu sūtītos darbus",
+	"settings.downloaders.downloadingOff": "Lejupielāde ir izslēgta. Nekas jauns nesāksies.",
+	"settings.downloaders.completed": "Pabeigtās lejupielādes",
+	"settings.downloaders.completedRemove": "Noņemt",
+	"settings.downloaders.completedHide": "Turpināt koplietot, paslēpt no HolyArrs",
+	"settings.downloaders.completedKeep": "Paturēt un turpināt rādīt",
+	"settings.downloaders.folderPaths": "Mapju ceļi",
+	"settings.downloaders.colTheirs": "Ko redz {app}",
+	"settings.downloaders.colOurs": "Ko redz HolyArrs"
 }

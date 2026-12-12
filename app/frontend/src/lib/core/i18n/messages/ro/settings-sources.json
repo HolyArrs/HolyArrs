@@ -109,5 +109,19 @@
 	"settings.sources.noLanguage": "Când numele nu indică limba",
 	"settings.sources.noLanguageHint": "Coduri ale limbilor audio pe care le are fiecare lansare aici când numele nu indică niciuna, ca uk. Gol citește numele ca limba originală a titlului.",
 	"settings.sources.picked": "alese",
-	"settings.sources.pickedTitle": "{n} alese în ultimele 30 de zile · ultima alegere {pick} · ultimul rezultat {result}"
+	"settings.sources.pickedTitle": "{n} alese în ultimele 30 de zile · ultima alegere {pick} · ultimul rezultat {result}",
+	"settings.sources.minAge": "Vârstă minimă",
+	"settings.sources.minAgeHint": "Minutele în care o postare Usenet trebuie să fie disponibilă înainte de a putea fi aleasă",
+	"settings.sources.retention": "Retenție",
+	"settings.sources.retentionHint": "Zile; postările Usenet mai vechi sunt sărite",
+	"settings.sources.maxSize": "Dimensiune maximă",
+	"settings.sources.maxSizeHint": "MB; lansările mai mari sunt sărite",
+	"settings.sources.noLimit": "Fără limită",
+	"settings.sources.limitsSaved": "Limite salvate",
+	"settings.sources.colName": "Nume",
+	"settings.sources.colType": "Tip",
+	"settings.sources.colPriority": "Prioritate",
+	"settings.sources.colSpeed": "Viteză",
+	"settings.sources.colPicks": "Alegeri",
+	"settings.sources.colActions": "Acțiuni"
 }

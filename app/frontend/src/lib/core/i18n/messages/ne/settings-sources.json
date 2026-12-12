@@ -109,5 +109,19 @@
 	"settings.sources.noLanguage": "नामले कुनै भाषा नदेखाउँदा",
 	"settings.sources.noLanguageHint": "नामले कुनै नदेखाउँदा यहाँका हरेक Release मा हुने अडियो भाषा कोड, जस्तै uk। खाली भए त्यस्तो नामलाई शीर्षकको मूल भाषा मानिन्छ।",
 	"settings.sources.picked": "छानियो",
-	"settings.sources.pickedTitle": "पछिल्ला 30 दिनमा {n} छानिए · अन्तिम छनोट {pick} · अन्तिम नतिजा {result}"
+	"settings.sources.pickedTitle": "पछिल्ला 30 दिनमा {n} छानिए · अन्तिम छनोट {pick} · अन्तिम नतिजा {result}",
+	"settings.sources.minAge": "न्यूनतम उमेर",
+	"settings.sources.minAgeHint": "Usenet पोस्ट छान्न सकिनुअघि कति मिनेट उपलब्ध हुनुपर्छ",
+	"settings.sources.retention": "राख्ने अवधि",
+	"settings.sources.retentionHint": "दिन; पुराना Usenet पोस्टहरू छोडिन्छन्",
+	"settings.sources.maxSize": "अधिकतम आकार",
+	"settings.sources.maxSizeHint": "MB; ठूला रिलिजहरू छोडिन्छन्",
+	"settings.sources.noLimit": "कुनै सीमा छैन",
+	"settings.sources.limitsSaved": "सीमाहरू सुरक्षित गरियो",
+	"settings.sources.colName": "नाम",
+	"settings.sources.colType": "किसिम",
+	"settings.sources.colPriority": "प्राथमिकता",
+	"settings.sources.colSpeed": "गति",
+	"settings.sources.colPicks": "छनोटहरू",
+	"settings.sources.colActions": "कार्यहरू"
 }

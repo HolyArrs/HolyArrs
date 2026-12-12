@@ -1447,5 +1447,13 @@
 	"downloads.ot.src.bluray": "Blu-ray",
 	"downloads.ot.src.remux": "Remux",
 	"downloads.ot.src.disc_image": "Nguyên đĩa",
-	"downloads.pr.traits.audio_description": "Mô tả âm thanh (bản thuyết minh)"
+	"downloads.pr.traits.audio_description": "Mô tả âm thanh (bản thuyết minh)",
+	"downloads.rm.inClient": "Trong ứng dụng tải xuống",
+	"downloads.rm.removeIt": "Gỡ bỏ",
+	"downloads.rm.leaveIt": "Để nguyên đó",
+	"downloads.rm.leaveItHint": "{name} giữ nó cùng các tệp; HolyArrs ngừng theo dõi nó.",
+	"downloads.rm.thisRelease": "Bản phát hành này",
+	"downloads.rm.blockSearch": "Chặn và tìm lại",
+	"downloads.rm.blockOnly": "Chỉ chặn",
+	"downloads.rm.noBlock": "Không chặn"
 }

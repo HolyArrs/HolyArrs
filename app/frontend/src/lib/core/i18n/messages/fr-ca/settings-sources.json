@@ -109,5 +109,19 @@
 	"settings.sources.noLanguage": "Quand un nom n'indique aucune langue",
 	"settings.sources.noLanguageHint": "Codes de langue audio de chaque release d'ici quand son nom n'en indique aucune, comme uk. Vide lit un tel nom comme la langue originale du titre.",
 	"settings.sources.picked": "choisis",
-	"settings.sources.pickedTitle": "{n} choisis dans les 30 derniers jours · dernier choix {pick} · dernier résultat {result}"
+	"settings.sources.pickedTitle": "{n} choisis dans les 30 derniers jours · dernier choix {pick} · dernier résultat {result}",
+	"settings.sources.minAge": "Âge minimum",
+	"settings.sources.minAgeHint": "Minutes pendant lesquelles un message Usenet doit être en ligne avant de pouvoir être choisi",
+	"settings.sources.retention": "Rétention",
+	"settings.sources.retentionHint": "Jours; les messages Usenet plus anciens sont ignorés",
+	"settings.sources.maxSize": "Taille maximale",
+	"settings.sources.maxSizeHint": "Mo; les sorties plus grandes sont ignorées",
+	"settings.sources.noLimit": "Aucune limite",
+	"settings.sources.limitsSaved": "Limites enregistrées",
+	"settings.sources.colName": "Nom",
+	"settings.sources.colType": "Type",
+	"settings.sources.colPriority": "Priorité",
+	"settings.sources.colSpeed": "Vitesse",
+	"settings.sources.colPicks": "Choix",
+	"settings.sources.colActions": "Actions"
 }

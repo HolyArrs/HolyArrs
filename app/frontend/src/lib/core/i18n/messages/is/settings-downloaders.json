@@ -177,5 +177,21 @@
 	"settings.downloaders.keyWrongLogin": "SABnzbd samþykkti ekki þetta notandanafn og lykilorð.",
 	"settings.downloaders.keyNotFound": "Ekki tókst að lesa lykilinn. Notaðu Sækja lykil og afritaðu hann þaðan.",
 	"settings.downloaders.pluginKind": "Viðbót",
-	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader."
+	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader.",
+	"settings.downloaders.prefer": "Kjósa",
+	"settings.downloaders.preferUsenet": "Usenet",
+	"settings.downloaders.preferTorrent": "Torrent",
+	"settings.downloaders.preferNone": "Engin ósk",
+	"settings.downloaders.waitOther": "Bíða eftir hinni gerðinni",
+	"settings.downloaders.waitOtherHint": "Mínútur sem útgáfa af hinni gerðinni bíður, svo ein af gerðinni sem þú kýst geti birst fyrst. Valreglur með eigin bið halda henni.",
+	"settings.downloaders.waitTitle": "Bíða áður en sótt er",
+	"settings.downloaders.outsideJobs": "Sýna verk sem önnur forrit sendu",
+	"settings.downloaders.downloadingOff": "Niðurhal er af. Ekkert nýtt fer af stað.",
+	"settings.downloaders.completed": "Lokið niðurhal",
+	"settings.downloaders.completedRemove": "Fjarlægja",
+	"settings.downloaders.completedHide": "Halda áfram að deila, fela í HolyArrs",
+	"settings.downloaders.completedKeep": "Halda og sýna áfram",
+	"settings.downloaders.folderPaths": "Möppuslóðir",
+	"settings.downloaders.colTheirs": "Það sem {app} sér",
+	"settings.downloaders.colOurs": "Það sem HolyArrs sér"
 }

@@ -109,5 +109,19 @@
 	"settings.sources.noLanguage": "Nomda til ko'rsatilmaganda",
 	"settings.sources.noLanguageHint": "Nomida til yo'q bo'lsa, bu yerdagi har bir relizdagi audio til kodlari, masalan uk. Bo'sh bo'lsa bunday nom asarning asl tili deb o'qiladi.",
 	"settings.sources.picked": "tanlandi",
-	"settings.sources.pickedTitle": "Oxirgi 30 kunda {n} ta tanlangan · oxirgi tanlov {pick} · oxirgi natija {result}"
+	"settings.sources.pickedTitle": "Oxirgi 30 kunda {n} ta tanlangan · oxirgi tanlov {pick} · oxirgi natija {result}",
+	"settings.sources.minAge": "Eng kam yosh",
+	"settings.sources.minAgeHint": "Usenet posti tanlanishidan oldin necha daqiqa turishi kerak",
+	"settings.sources.retention": "Saqlash muddati",
+	"settings.sources.retentionHint": "Kunlar; eskiroq Usenet postlari o‘tkazib yuboriladi",
+	"settings.sources.maxSize": "Eng katta hajm",
+	"settings.sources.maxSizeHint": "MB; kattaroq relizlar o‘tkazib yuboriladi",
+	"settings.sources.noLimit": "Cheklovsiz",
+	"settings.sources.limitsSaved": "Cheklovlar saqlandi",
+	"settings.sources.colName": "Nomi",
+	"settings.sources.colType": "Turi",
+	"settings.sources.colPriority": "Ustuvorlik",
+	"settings.sources.colSpeed": "Tezlik",
+	"settings.sources.colPicks": "Tanlovlar",
+	"settings.sources.colActions": "Amallar"
 }

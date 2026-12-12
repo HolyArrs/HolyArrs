@@ -177,5 +177,21 @@
 	"settings.downloaders.keyWrongLogin": "SABnzbd bu istifadəçi adı və parolu qəbul etmədi.",
 	"settings.downloaders.keyNotFound": "Açarı oxumaq olmadı. Açarı göstər düyməsindən istifadə edib oradan kopyalayın.",
 	"settings.downloaders.pluginKind": "Plagin",
-	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader."
+	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader.",
+	"settings.downloaders.prefer": "Üstünlük",
+	"settings.downloaders.preferUsenet": "Usenet",
+	"settings.downloaders.preferTorrent": "Torrent",
+	"settings.downloaders.preferNone": "Üstünlük yoxdur",
+	"settings.downloaders.waitOther": "Digər növü gözlə",
+	"settings.downloaders.waitOtherHint": "Digər növdən olan buraxılışın gözlədiyi dəqiqələr, belə ki, üstün tutduğunuz növdən biri əvvəlcə görünə bilsin. Öz gözləmə vaxtı olan seçim qaydaları onu saxlayır.",
+	"settings.downloaders.waitTitle": "Götürməzdən əvvəl gözlə",
+	"settings.downloaders.outsideJobs": "Digər tətbiqlərin göndərdiyi işləri göstər",
+	"settings.downloaders.downloadingOff": "Yükləmə söndürülüb. Yeni heç nə başlamayacaq.",
+	"settings.downloaders.completed": "Tamamlanmış yükləmələr",
+	"settings.downloaders.completedRemove": "Sil",
+	"settings.downloaders.completedHide": "Paylamağa davam et, HolyArrs-dan gizlət",
+	"settings.downloaders.completedKeep": "Saxla və göstərməyə davam et",
+	"settings.downloaders.folderPaths": "Qovluq yolları",
+	"settings.downloaders.colTheirs": "{app} nə görür",
+	"settings.downloaders.colOurs": "HolyArrs nə görür"
 }

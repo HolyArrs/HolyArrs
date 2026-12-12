@@ -1447,5 +1447,13 @@
 	"downloads.ot.src.bluray": "Blu-ray",
 	"downloads.ot.src.remux": "Remux",
 	"downloads.ot.src.disc_image": "മുഴുവൻ ഡിസ്ക്",
-	"downloads.pr.traits.audio_description": "ഓഡിയോ വിവരണം (വിവരിക്കുന്ന ട്രാക്ക്)"
+	"downloads.pr.traits.audio_description": "ഓഡിയോ വിവരണം (വിവരിക്കുന്ന ട്രാക്ക്)",
+	"downloads.rm.inClient": "ഡൗൺലോഡ് ആപ്പിൽ",
+	"downloads.rm.removeIt": "ഇത് നീക്കം ചെയ്യുക",
+	"downloads.rm.leaveIt": "അവിടെത്തന്നെ വിടുക",
+	"downloads.rm.leaveItHint": "{name} ഇതും ഇതിന്റെ ഫയലുകളും സൂക്ഷിക്കുന്നു; HolyArrs ഇത് പിന്തുടരുന്നത് നിർത്തുന്നു.",
+	"downloads.rm.thisRelease": "ഈ റിലീസ്",
+	"downloads.rm.blockSearch": "ബ്ലോക്ക് ചെയ്ത് വീണ്ടും തിരയുക",
+	"downloads.rm.blockOnly": "ബ്ലോക്ക് മാത്രം ചെയ്യുക",
+	"downloads.rm.noBlock": "ബ്ലോക്ക് ചെയ്യരുത്"
 }

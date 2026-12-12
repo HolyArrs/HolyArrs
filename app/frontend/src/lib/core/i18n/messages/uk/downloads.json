@@ -1447,5 +1447,13 @@
 	"downloads.ot.src.bluray": "Blu-ray",
 	"downloads.ot.src.remux": "Remux",
 	"downloads.ot.src.disc_image": "Повний диск",
-	"downloads.pr.traits.audio_description": "Аудіоопис (доріжка з описом)"
+	"downloads.pr.traits.audio_description": "Аудіоопис (доріжка з описом)",
+	"downloads.rm.inClient": "У застосунку завантаження",
+	"downloads.rm.removeIt": "Видалити",
+	"downloads.rm.leaveIt": "Залишити там",
+	"downloads.rm.leaveItHint": "{name} залишить його разом із файлами; HolyArrs перестане за ним стежити.",
+	"downloads.rm.thisRelease": "Цей реліз",
+	"downloads.rm.blockSearch": "Заблокувати й шукати знову",
+	"downloads.rm.blockOnly": "Лише заблокувати",
+	"downloads.rm.noBlock": "Не блокувати"
 }

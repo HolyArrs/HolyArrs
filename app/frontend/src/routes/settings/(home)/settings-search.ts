@@ -174,6 +174,7 @@ export const settingIndex: SettingEntry[] = [
 	e('/settings/outside-lists', 'never-card', 'Never-add list', 'never add exclusion block list'),
 
 	e('/settings/sources', '', 'Sources', 'indexer torznab newznab rss tracker usenet add source'),
+	e('/settings/sources', 'limits-card', 'Indexer limits', 'minimum age retention maximum size usenet'),
 	e('/settings/search', 'feed-minutes', 'Check Source feeds every', 'rss feed minutes interval', true),
 	e('/settings/search', 'missing-count', 'Titles to search each night', 'nightly search missing'),
 	e('/settings/search', 'better-nightly', 'Also find better copies each night', 'upgrade better copy nightly'),
@@ -197,12 +198,11 @@ export const settingIndex: SettingEntry[] = [
 	e('/settings/download-handling', 'st-stall', 'Stalled after', 'stalled stuck hours download', true),
 	e('/settings/download-handling', 'st-act', 'Give up and try the next Release after', 'give up hours retry', true),
 	e('/settings/download-handling', 'remove-failed', 'Remove failed downloads from the Downloader', 'failed remove cleanup'),
-	e('/settings/download-handling', 'fail-programs', 'Fail downloads that hold programs or fakes', 'exe virus fake', true),
 	e('/settings/download-handling', 'replace-removed', 'Replace downloads removed outside HolyArrs', 'removed outside', true),
-	e('/settings/download-handling', 'remove-defaults', 'What removing a download does by default', 'remove delete files turned down search again'),
+	e('/settings/download-handling', 'remove-defaults', 'What removing a download does by default', 'remove delete files block search again leave it there'),
+	e('/settings/download-handling', 'wait-rule', 'Wait before grabbing', 'prefer usenet torrent delay wait other kind minutes'),
 	e('/settings/download-handling', 'auto-downloads', 'Download on its own', 'stop pause automatic grab manual only'),
 	e('/settings/download-handling', 'try-next-dl', 'Try the next Downloader', 'fallback downloader', true),
-	e('/settings/download-handling', 'st-gap', 'Wait between sends (seconds)', 'delay seconds send gap', true),
 	e('/settings/pick-rules', 'pick-rules-card', 'Quality', 'quality profile quality formats resolution 4k 1080p pick rules'),
 	// The editor works on one set at a time, so these open the list to pick which set to change.
 	e('/settings/pick-rules', 'pick-rules-card', 'New quality set', 'make add create copy new quality profile'),

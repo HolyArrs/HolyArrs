@@ -177,5 +177,21 @@
 	"settings.downloaders.keyWrongLogin": "SABnzbd không chấp nhận tên người dùng và mật khẩu đó.",
 	"settings.downloaders.keyNotFound": "Không đọc được khóa. Dùng Lấy khóa và sao chép từ đó.",
 	"settings.downloaders.pluginKind": "Plugin",
-	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader."
+	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader.",
+	"settings.downloaders.prefer": "Ưu tiên",
+	"settings.downloaders.preferUsenet": "Usenet",
+	"settings.downloaders.preferTorrent": "Torrent",
+	"settings.downloaders.preferNone": "Không ưu tiên",
+	"settings.downloaders.waitOther": "Chờ loại còn lại",
+	"settings.downloaders.waitOtherHint": "Số phút một bản phát hành thuộc loại còn lại phải chờ, để bản thuộc loại bạn ưu tiên có thể xuất hiện trước. Quy tắc chọn có thời gian chờ riêng sẽ giữ nguyên.",
+	"settings.downloaders.waitTitle": "Chờ trước khi lấy",
+	"settings.downloaders.outsideJobs": "Hiện tác vụ do ứng dụng khác gửi",
+	"settings.downloaders.downloadingOff": "Tải xuống đang tắt. Sẽ không có gì mới bắt đầu.",
+	"settings.downloaders.completed": "Tải xuống đã xong",
+	"settings.downloaders.completedRemove": "Gỡ bỏ",
+	"settings.downloaders.completedHide": "Tiếp tục seed, ẩn khỏi HolyArrs",
+	"settings.downloaders.completedKeep": "Giữ lại và tiếp tục hiển thị",
+	"settings.downloaders.folderPaths": "Đường dẫn thư mục",
+	"settings.downloaders.colTheirs": "Những gì {app} thấy",
+	"settings.downloaders.colOurs": "Những gì HolyArrs thấy"
 }

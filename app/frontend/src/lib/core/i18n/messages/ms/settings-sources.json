@@ -109,5 +109,19 @@
 	"settings.sources.noLanguage": "Apabila nama tidak menyebut bahasa",
 	"settings.sources.noLanguageHint": "Kod bahasa audio yang ada pada setiap keluaran di sini apabila namanya tidak menyebut bahasa, seperti uk. Kosong membaca nama itu sebagai bahasa asal tajuk.",
 	"settings.sources.picked": "dipilih",
-	"settings.sources.pickedTitle": "{n} dipilih dalam 30 hari lepas · pilihan terakhir {pick} · hasil terakhir {result}"
+	"settings.sources.pickedTitle": "{n} dipilih dalam 30 hari lepas · pilihan terakhir {pick} · hasil terakhir {result}",
+	"settings.sources.minAge": "Umur minimum",
+	"settings.sources.minAgeHint": "Minit sesuatu siaran Usenet mesti tersedia sebelum ia boleh dipilih",
+	"settings.sources.retention": "Tempoh simpanan",
+	"settings.sources.retentionHint": "Hari; siaran Usenet yang lebih lama dilangkau",
+	"settings.sources.maxSize": "Saiz maksimum",
+	"settings.sources.maxSizeHint": "MB; keluaran yang lebih besar dilangkau",
+	"settings.sources.noLimit": "Tiada had",
+	"settings.sources.limitsSaved": "Had disimpan",
+	"settings.sources.colName": "Nama",
+	"settings.sources.colType": "Jenis",
+	"settings.sources.colPriority": "Keutamaan",
+	"settings.sources.colSpeed": "Kelajuan",
+	"settings.sources.colPicks": "Pilihan",
+	"settings.sources.colActions": "Tindakan"
 }

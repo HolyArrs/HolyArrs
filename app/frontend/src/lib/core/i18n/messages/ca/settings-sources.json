@@ -109,5 +109,19 @@
 	"settings.sources.noLanguage": "Quan el nom no indica idioma",
 	"settings.sources.noLanguageHint": "Codis dels idiomes d'àudio que porta cada llançament aquí quan el nom no n'indica cap, com uk. Buit llegeix el nom com l'idioma original del títol.",
 	"settings.sources.picked": "triats",
-	"settings.sources.pickedTitle": "{n} triats els últims 30 dies · última tria {pick} · últim resultat {result}"
+	"settings.sources.pickedTitle": "{n} triats els últims 30 dies · última tria {pick} · últim resultat {result}",
+	"settings.sources.minAge": "Antiguitat mínima",
+	"settings.sources.minAgeHint": "Minuts que una publicació d'Usenet ha d'estar disponible abans que es pugui triar",
+	"settings.sources.retention": "Retenció",
+	"settings.sources.retentionHint": "Dies; les publicacions d'Usenet més antigues s'ometen",
+	"settings.sources.maxSize": "Mida màxima",
+	"settings.sources.maxSizeHint": "MB; les versions més grans s'ometen",
+	"settings.sources.noLimit": "Sense límit",
+	"settings.sources.limitsSaved": "Límits desats",
+	"settings.sources.colName": "Nom",
+	"settings.sources.colType": "Tipus",
+	"settings.sources.colPriority": "Prioritat",
+	"settings.sources.colSpeed": "Velocitat",
+	"settings.sources.colPicks": "Tries",
+	"settings.sources.colActions": "Accions"
 }

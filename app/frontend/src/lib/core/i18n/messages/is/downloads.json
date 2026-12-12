@@ -1447,5 +1447,13 @@
 	"downloads.ot.src.bluray": "Blu-ray",
 	"downloads.ot.src.remux": "Remux",
 	"downloads.ot.src.disc_image": "Heill diskur",
-	"downloads.pr.traits.audio_description": "Hljóðlýsing (lesið hljóðrás)"
+	"downloads.pr.traits.audio_description": "Hljóðlýsing (lesið hljóðrás)",
+	"downloads.rm.inClient": "Í niðurhalsforritinu",
+	"downloads.rm.removeIt": "Fjarlægja",
+	"downloads.rm.leaveIt": "Láta vera þar",
+	"downloads.rm.leaveItHint": "{name} heldur því og skrám þess; HolyArrs hættir að fylgja því.",
+	"downloads.rm.thisRelease": "Þessi útgáfa",
+	"downloads.rm.blockSearch": "Loka á og leita aftur",
+	"downloads.rm.blockOnly": "Bara loka á",
+	"downloads.rm.noBlock": "Ekki loka á"
 }

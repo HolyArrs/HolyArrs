@@ -1447,5 +1447,13 @@
 	"downloads.ot.src.bluray": "Blu-ray",
 	"downloads.ot.src.remux": "Remux",
 	"downloads.ot.src.disc_image": "Disk i plotë",
-	"downloads.pr.traits.audio_description": "Përshkrim audio (pistë e rrëfyer)"
+	"downloads.pr.traits.audio_description": "Përshkrim audio (pistë e rrëfyer)",
+	"downloads.rm.inClient": "Në aplikacionin e shkarkimit",
+	"downloads.rm.removeIt": "Hiqe",
+	"downloads.rm.leaveIt": "Lëre aty",
+	"downloads.rm.leaveItHint": "{name} e mban atë me skedarët e tij; HolyArrs ndalon ta ndjekë.",
+	"downloads.rm.thisRelease": "Ky publikim",
+	"downloads.rm.blockSearch": "Bllokoje dhe kërko përsëri",
+	"downloads.rm.blockOnly": "Vetëm bllokoje",
+	"downloads.rm.noBlock": "Mos e blloko"
 }

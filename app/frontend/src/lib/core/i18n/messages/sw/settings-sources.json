@@ -109,5 +109,19 @@
 	"settings.sources.noLanguage": "Jina lisipoonyesha lugha",
 	"settings.sources.noLanguageHint": "Misimbo ya lugha ya sauti ambayo kila toleo hapa linabeba jina lake lisipoonyesha yoyote, kama uk. Tupu husoma jina kama hilo kuwa lugha asili ya mada.",
 	"settings.sources.picked": "zimechaguliwa",
-	"settings.sources.pickedTitle": "{n} zimechaguliwa katika siku 30 zilizopita · uchaguzi wa mwisho {pick} · matokeo ya mwisho {result}"
+	"settings.sources.pickedTitle": "{n} zimechaguliwa katika siku 30 zilizopita · uchaguzi wa mwisho {pick} · matokeo ya mwisho {result}",
+	"settings.sources.minAge": "Umri wa chini",
+	"settings.sources.minAgeHint": "Dakika ambazo chapisho la Usenet lazima liwe hewani kabla ya kuchaguliwa",
+	"settings.sources.retention": "Muda wa kuhifadhi",
+	"settings.sources.retentionHint": "Siku; machapisho ya zamani zaidi ya Usenet yanarukwa",
+	"settings.sources.maxSize": "Ukubwa wa juu",
+	"settings.sources.maxSizeHint": "MB; matoleo makubwa zaidi yanarukwa",
+	"settings.sources.noLimit": "Hakuna kikomo",
+	"settings.sources.limitsSaved": "Vikomo vimehifadhiwa",
+	"settings.sources.colName": "Jina",
+	"settings.sources.colType": "Aina",
+	"settings.sources.colPriority": "Kipaumbele",
+	"settings.sources.colSpeed": "Kasi",
+	"settings.sources.colPicks": "Machaguo",
+	"settings.sources.colActions": "Vitendo"
 }

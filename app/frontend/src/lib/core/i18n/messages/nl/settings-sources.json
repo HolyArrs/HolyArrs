@@ -109,5 +109,19 @@
 	"settings.sources.noLanguage": "Als de naam geen taal noemt",
 	"settings.sources.noLanguageHint": "Codes van de audiotalen die elke release hier heeft als de naam er geen noemt, zoals uk. Leeg leest zo'n naam als de originele taal van de titel.",
 	"settings.sources.picked": "gekozen",
-	"settings.sources.pickedTitle": "{n} gekozen in de laatste 30 dagen · laatst gekozen {pick} · laatste resultaat {result}"
+	"settings.sources.pickedTitle": "{n} gekozen in de laatste 30 dagen · laatst gekozen {pick} · laatste resultaat {result}",
+	"settings.sources.minAge": "Minimale leeftijd",
+	"settings.sources.minAgeHint": "Minuten dat een Usenet-post online moet staan voordat hij gekozen kan worden",
+	"settings.sources.retention": "Bewaartijd",
+	"settings.sources.retentionHint": "Dagen; oudere Usenet-posts worden overgeslagen",
+	"settings.sources.maxSize": "Maximale grootte",
+	"settings.sources.maxSizeHint": "MB; grotere releases worden overgeslagen",
+	"settings.sources.noLimit": "Geen limiet",
+	"settings.sources.limitsSaved": "Limieten opgeslagen",
+	"settings.sources.colName": "Naam",
+	"settings.sources.colType": "Soort",
+	"settings.sources.colPriority": "Prioriteit",
+	"settings.sources.colSpeed": "Snelheid",
+	"settings.sources.colPicks": "Keuzes",
+	"settings.sources.colActions": "Acties"
 }

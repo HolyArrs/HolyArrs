@@ -109,5 +109,19 @@
 	"settings.sources.noLanguage": "Når navnet ikke angiver sprog",
 	"settings.sources.noLanguageHint": "Koder for lydsprog, som hver udgivelse her har, når navnet ikke angiver noget, fx uk. Tom læser sådan et navn som titlens originalsprog.",
 	"settings.sources.picked": "valgt",
-	"settings.sources.pickedTitle": "{n} valgt de sidste 30 dage · sidste valg {pick} · sidste resultat {result}"
+	"settings.sources.pickedTitle": "{n} valgt de sidste 30 dage · sidste valg {pick} · sidste resultat {result}",
+	"settings.sources.minAge": "Minimumsalder",
+	"settings.sources.minAgeHint": "Minutter et Usenet-opslag skal have været oppe, før det kan vælges",
+	"settings.sources.retention": "Opbevaring",
+	"settings.sources.retentionHint": "Dage; ældre Usenet-opslag springes over",
+	"settings.sources.maxSize": "Maksimal størrelse",
+	"settings.sources.maxSizeHint": "MB; større udgivelser springes over",
+	"settings.sources.noLimit": "Ingen grænse",
+	"settings.sources.limitsSaved": "Grænser gemt",
+	"settings.sources.colName": "Navn",
+	"settings.sources.colType": "Type",
+	"settings.sources.colPriority": "Prioritet",
+	"settings.sources.colSpeed": "Hastighed",
+	"settings.sources.colPicks": "Valg",
+	"settings.sources.colActions": "Handlinger"
 }

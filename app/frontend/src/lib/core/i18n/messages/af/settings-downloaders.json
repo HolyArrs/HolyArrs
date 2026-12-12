@@ -177,5 +177,21 @@
 	"settings.downloaders.keyWrongLogin": "SABnzbd het nie daardie gebruikersnaam en wagwoord aanvaar nie.",
 	"settings.downloaders.keyNotFound": "Kon nie die sleutel lees nie. Gebruik Kry sleutel en kopieer dit daarvandaan.",
 	"settings.downloaders.pluginKind": "Inprop",
-	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader."
+	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader.",
+	"settings.downloaders.prefer": "Verkies",
+	"settings.downloaders.preferUsenet": "Usenet",
+	"settings.downloaders.preferTorrent": "Torrent",
+	"settings.downloaders.preferNone": "Geen voorkeur",
+	"settings.downloaders.waitOther": "Wag vir die ander soort",
+	"settings.downloaders.waitOtherHint": "Minute wat 'n vrystelling van die ander soort wag, sodat een van die soort wat jy verkies eerste kan verskyn. Kiesreëls met hul eie wagtyd behou dit.",
+	"settings.downloaders.waitTitle": "Wag voor aflaai",
+	"settings.downloaders.outsideJobs": "Wys take wat ander apps gestuur het",
+	"settings.downloaders.downloadingOff": "Aflaai is af. Niks nuuts sal begin nie.",
+	"settings.downloaders.completed": "Voltooide aflaaie",
+	"settings.downloaders.completedRemove": "Verwyder dit",
+	"settings.downloaders.completedHide": "Hou aan saai, versteek van HolyArrs",
+	"settings.downloaders.completedKeep": "Hou dit en wys dit steeds",
+	"settings.downloaders.folderPaths": "Vouerpaaie",
+	"settings.downloaders.colTheirs": "Wat {app} sien",
+	"settings.downloaders.colOurs": "Wat HolyArrs sien"
 }

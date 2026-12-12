@@ -109,5 +109,19 @@
 	"settings.sources.noLanguage": "Gdy nazwa nie podaje języka",
 	"settings.sources.noLanguageHint": "Kody języków audio, które ma każde wydanie tutaj, gdy nazwa żadnego nie podaje, np. uk. Puste czyta taką nazwę jako język oryginalny tytułu.",
 	"settings.sources.picked": "wybrane",
-	"settings.sources.pickedTitle": "{n} wybranych w ostatnich 30 dniach · ostatni wybór {pick} · ostatni wynik {result}"
+	"settings.sources.pickedTitle": "{n} wybranych w ostatnich 30 dniach · ostatni wybór {pick} · ostatni wynik {result}",
+	"settings.sources.minAge": "Minimalny wiek",
+	"settings.sources.minAgeHint": "Minuty, przez które post na Usenecie musi być dostępny, zanim można go wybrać",
+	"settings.sources.retention": "Retencja",
+	"settings.sources.retentionHint": "Dni; starsze posty na Usenecie są pomijane",
+	"settings.sources.maxSize": "Maksymalny rozmiar",
+	"settings.sources.maxSizeHint": "MB; większe wydania są pomijane",
+	"settings.sources.noLimit": "Bez limitu",
+	"settings.sources.limitsSaved": "Limity zapisane",
+	"settings.sources.colName": "Nazwa",
+	"settings.sources.colType": "Rodzaj",
+	"settings.sources.colPriority": "Priorytet",
+	"settings.sources.colSpeed": "Szybkość",
+	"settings.sources.colPicks": "Wybory",
+	"settings.sources.colActions": "Akcje"
 }

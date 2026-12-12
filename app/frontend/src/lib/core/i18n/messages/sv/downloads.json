@@ -1447,5 +1447,13 @@
 	"downloads.ot.src.bluray": "Blu-ray",
 	"downloads.ot.src.remux": "Remux",
 	"downloads.ot.src.disc_image": "Hel skiva",
-	"downloads.pr.traits.audio_description": "Syntolkning (berättat spår)"
+	"downloads.pr.traits.audio_description": "Syntolkning (berättat spår)",
+	"downloads.rm.inClient": "I nedladdningsappen",
+	"downloads.rm.removeIt": "Ta bort den",
+	"downloads.rm.leaveIt": "Låt den vara kvar",
+	"downloads.rm.leaveItHint": "{name} behåller den och dess filer; HolyArrs slutar följa den.",
+	"downloads.rm.thisRelease": "Den här utgåvan",
+	"downloads.rm.blockSearch": "Blockera och sök igen",
+	"downloads.rm.blockOnly": "Bara blockera",
+	"downloads.rm.noBlock": "Blockera inte"
 }

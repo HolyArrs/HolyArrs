@@ -19,7 +19,7 @@
 	import LoadError from '#lib/ui/LoadError.svelte';
 	import TestTag from '#lib/ui/TestTag.svelte';
 	import ConnectHelp from '#lib/ui/ConnectHelp.svelte';
-	import { AppTiles, FailedNothingField, StallFields, KindCategories, ImportedCategories, MissingCategory, emptyForm, samePathPair, formBody, formFrom, testBody, healthLabel, healthTone, kindWords, pendingAttempts, seedingFields, deadRuleOn, addressPlaceholder, categoryHint, type DownloaderAttempt, type DownloaderForm, type DownloaderHealth, type DownloaderSettings, type DownloaderView } from '#lib/downloads/index.ts';
+	import { AppTiles, FailedNothingField, StallFields, KindCategories, ImportedCategories, MissingCategory, emptyForm, samePathPair, formBody, formFrom, testBody, healthLabel, healthTone, kindWords, pendingAttempts, seedingFields, completedOf, withCompleted, type Completed, deadRuleOn, addressPlaceholder, categoryHint, type DownloaderAttempt, type DownloaderForm, type DownloaderHealth, type DownloaderSettings, type DownloaderView } from '#lib/downloads/index.ts';
 	import { onMount } from 'svelte';
 	import { api } from '#lib/core/api.ts';
 	import { fetchSabKey } from '#lib/downloads/index.ts';
@@ -61,6 +61,10 @@
 		remove_delete_files: true,
 		remove_turn_down: false,
 		remove_search_again: true,
+		remove_in_client: 'remove',
+		remove_release: 'search',
+		prefer_kind: 'either',
+		wait_other_minutes: 0,
 		downloads_auto_add: false,
 		downloads_auto_import: false,
 		downloads_sab_outside: true,
@@ -177,11 +181,27 @@
 		return kind === 'transmission' || kind === 'nzbget' || kind === 'rtorrent' || (kind === 'qbittorrent' && qbitWay === 'login');
 	}
 
+	// "Show jobs other apps sent" is one choice for every Usenet Downloader; its panel shows and saves it.
+	let outsideJobs = $state(true);
+	let loadedOutside = $state<boolean | null>(null);
+	$effect(() => {
+		if (editing || isNew) {
+			loadedOutside = saved ? ((JSON.parse(saved) as DownloaderSettings).downloads_sab_outside ?? true) : null;
+			outsideJobs = loadedOutside ?? true;
+		}
+	});
+	async function saveOutsideJobs() {
+		if (loadedOutside === null || outsideJobs === loadedOutside || (form.kind !== 'sabnzbd' && form.kind !== 'nzbget')) return;
+		const next = await api.put<DownloaderSettings>('/settings/downloaders', { ...(JSON.parse(saved) as DownloaderSettings), downloads_sab_outside: outsideJobs });
+		settings = { ...settings, downloads_sab_outside: next.downloads_sab_outside };
+		saved = JSON.stringify(next);
+	}
 	async function save(e?: SubmitEvent) {
 		e?.preventDefault();
 		busy = true;
 		formError = '';
 		try {
+			await saveOutsideJobs();
 			const body = formBody(form);
 			const saved = isNew ? await api.post<DownloaderView>('/downloaders', body) : await api.put<DownloaderView>(`/downloaders/${editing!.id}`, body);
 			toasts.push(t('settings.downloaders.saved', { name: saved.name }), 'ok');
@@ -314,6 +334,7 @@
 <p class="small muted lead" id="downloaders-card" tabindex="-1">
 	{t('settings.downloaders.lead')}
 </p>
+{#if saved && settings.auto_downloads === false}<p class="notice warn" role="status" data-testid="dl-auto-off"><Icon name="info" size={18} /><span>{t('settings.downloaders.downloadingOff')}</span></p>{/if}
 {#if !editing}<FromPlugin kind="downloader" taken={list.map((d) => d.url)} onadded={load} />{/if}
 {/if}
 
@@ -339,25 +360,38 @@
 		<input type="checkbox" bind:checked={form.own_only} data-testid="dl-own-only" />
 		<span><b>{t('settings.downloaders.ownOnly')}</b><br /><span class="hint">{t('settings.downloaders.ownOnlyHint')}</span></span>
 	</label>
+{:else if loadedOutside !== null}
+	<label class="checkline">
+		<input id="sab-outside" type="checkbox" bind:checked={outsideJobs} data-testid="dl-outside-jobs" />
+		<span><b>{t('settings.downloaders.outsideJobs')}</b><br /><span class="hint">{t('settings.downloaders.sabOutsideHint')}</span></span>
+	</label>
 {/if}
 <details class="more" open={form.path_map.length > 0}>
-	<summary>{t('settings.downloaders.folderNames')}</summary>
+	<summary>{t('settings.downloaders.folderPaths')}</summary>
 	<p class="hint">{t('settings.downloaders.folderNamesHint')}</p>
-	{#each form.path_map as p, i (i)}
-		<div class="two">
-			<Field id="pm-theirs-{i}" label={t('settings.downloaders.theirPath')}>
-				<input id="pm-theirs-{i}" class="input mono" bind:value={p.theirs} placeholder="/data/downloads" />
-			</Field>
-			<Field id="pm-ours-{i}" label={t('settings.downloaders.ourPath')}>
-				<input id="pm-ours-{i}" class="input mono" bind:value={p.ours} placeholder="/downloads" />
-			</Field>
-		</div>
-		<label class="checkline">
-			<input type="checkbox" bind:checked={p.link} data-testid="pm-link-{i}" />
-			<span><b>{t('settings.downloaders.linkPair')}</b><br /><span class="hint">{t('settings.downloaders.linkPairHint')}</span></span>
-		</label>
-		{#if samePathPair(p)}<p class="hint" data-testid="pm-same-{i}">{t('settings.downloaders.samePair')}</p>{/if}
-	{/each}
+	{#if form.path_map.length}
+	<div class="pm-wrap">
+		<table class="pm" data-testid="dl-path-table">
+			<thead><tr><th scope="col">{t('settings.downloaders.colTheirs', { app: kindWords[form.kind] })}</th><th scope="col">{t('settings.downloaders.colOurs')}</th><th scope="col"><span class="sr-only">{t('settings.downloaders.remove')}</span></th></tr></thead>
+			<tbody>
+			{#each form.path_map as p, i (i)}
+				<tr>
+					<td data-label={t('settings.downloaders.colTheirs', { app: kindWords[form.kind] })}><input id="pm-theirs-{i}" class="input mono" bind:value={p.theirs} placeholder="/data/downloads" aria-label={t('settings.downloaders.colTheirs', { app: kindWords[form.kind] })} /></td>
+					<td data-label={t('settings.downloaders.colOurs')}>
+						<input id="pm-ours-{i}" class="input mono" bind:value={p.ours} placeholder="/downloads" aria-label={t('settings.downloaders.colOurs')} />
+						<label class="checkline pm-link">
+							<input type="checkbox" bind:checked={p.link} data-testid="pm-link-{i}" />
+							<span><b>{t('settings.downloaders.linkPair')}</b><br /><span class="hint">{t('settings.downloaders.linkPairHint')}</span></span>
+						</label>
+						{#if samePathPair(p)}<p class="hint" data-testid="pm-same-{i}">{t('settings.downloaders.samePair')}</p>{/if}
+					</td>
+					<td class="pm-x"><Button variant="plain" size="sm" type="button" onclick={() => form.path_map.splice(i, 1)} data-testid="pm-remove-{i}">{t('settings.downloaders.remove')}</Button></td>
+				</tr>
+			{/each}
+			</tbody>
+		</table>
+	</div>
+	{/if}
 	<Button variant="plain" type="button" style="margin-top: var(--s-3)" onclick={() => form.path_map.push({ theirs: '', ours: '' })}>{t('settings.downloaders.addPair')}</Button>
 </details>
 {/snippet}
@@ -423,11 +457,13 @@
 				{@const goals = seedingFields(form.kind) === 'goals'}
 				{@const app = kindWords[form.kind]}
 				<fieldset class="defaults" data-testid="dl-after-seeding">
-					<legend>{t('settings.downloaders.afterSeeding')}</legend>
-					<label class="checkline" class:off={!form.writable}>
-						<input type="checkbox" bind:checked={form.seed_remove} disabled={!form.writable} data-testid="dl-seed-remove" />
-						<span><b>{t('settings.downloaders.seedRemove')}</b><br /><span class="hint">{!form.writable ? t('settings.downloaders.seedNeedsWritable') : goals ? t('settings.downloaders.seedRemoveHintGoal', { app }) : t('settings.downloaders.seedRemoveHint', { app })}</span></span>
-					</label>
+					<Field id="dl-completed" label={t('settings.downloaders.completed')} hint={!form.writable ? t('settings.downloaders.seedNeedsWritable') : completedOf(form) === 'remove' ? (goals ? t('settings.downloaders.seedRemoveHintGoal', { app }) : t('settings.downloaders.seedRemoveHint', { app })) : undefined}>
+						<select id="dl-completed" class="input" value={completedOf(form)} disabled={!form.writable} onchange={(e) => (form = withCompleted(form, e.currentTarget.value as Completed))} data-testid="dl-completed">
+							<option value="remove">{t('settings.downloaders.completedRemove')}</option>
+							{#if form.kind === 'qbittorrent'}<option value="hide">{t('settings.downloaders.completedHide')}</option>{/if}
+							<option value="keep">{t('settings.downloaders.completedKeep')}</option>
+						</select>
+					</Field>
 					{#if form.seed_remove && form.writable}
 						<div class="dead">
 							{#if goals}
@@ -567,24 +603,34 @@
 			<input id="auto-import" type="checkbox" bind:checked={settings.downloads_auto_import} />
 			<span><b>{t('settings.downloaders.autoImport')}</b><br /><span class="hint">{t('settings.downloaders.autoImportHint')}</span></span>
 		</label>
-		<label class="checkline">
-			<input id="sab-outside" type="checkbox" bind:checked={settings.downloads_sab_outside} />
-			<span><b>{t('settings.downloaders.sabOutside')}</b><br /><span class="hint">{t('settings.downloaders.sabOutsideHint')}</span></span>
-		</label>
 		<fieldset class="defaults" id="remove-defaults" tabindex="-1">
 			<legend>{t('settings.downloaders.whenRemove')}</legend>
-		<label class="checkline">
-			<input type="checkbox" bind:checked={settings.remove_delete_files} />
-			<span><b>{t('settings.downloaders.deleteFiles')}</b></span>
-		</label>
-		<label class="checkline">
-			<input type="checkbox" bind:checked={settings.remove_turn_down} />
-			<span><b>{t('settings.downloaders.turnDown')}</b><br /><span class="hint">{t('settings.downloaders.turnDownHint')}</span></span>
-		</label>
-		<label class="checkline">
-			<input type="checkbox" bind:checked={settings.remove_search_again} />
-			<span><b>{t('settings.downloaders.searchAgain')}</b><br /><span class="hint">{t('settings.downloaders.searchAgainHint')}</span></span>
-		</label>
+			<Field id="st-rm-client" label={t('downloads.rm.inClient')}>
+				<select id="st-rm-client" class="input" bind:value={settings.remove_in_client}>
+					<option value="remove">{t('downloads.rm.removeIt')}</option>
+					<option value="leave">{t('downloads.rm.leaveIt')}</option>
+				</select>
+			</Field>
+			<Field id="st-rm-release" label={t('downloads.rm.thisRelease')}>
+				<select id="st-rm-release" class="input" bind:value={settings.remove_release}>
+					<option value="search">{t('downloads.rm.blockSearch')}</option>
+					<option value="block">{t('downloads.rm.blockOnly')}</option>
+					<option value="keep">{t('downloads.rm.noBlock')}</option>
+				</select>
+			</Field>
+		</fieldset>
+		<fieldset class="defaults" id="wait-rule" tabindex="-1">
+			<legend>{t('settings.downloaders.waitTitle')}</legend>
+			<Field id="st-prefer" label={t('settings.downloaders.prefer')}>
+				<select id="st-prefer" class="input" bind:value={settings.prefer_kind}>
+					<option value="either">{t('settings.downloaders.preferNone')}</option>
+					<option value="usenet">{t('settings.downloaders.preferUsenet')}</option>
+					<option value="torrent">{t('settings.downloaders.preferTorrent')}</option>
+				</select>
+			</Field>
+			<Field id="st-wait-other" label={t('settings.downloaders.waitOther')} hint={t('settings.downloaders.waitOtherHint')}>
+				<input id="st-wait-other" class="input narrow" type="number" min="0" max="10080" step="1" bind:value={settings.wait_other_minutes} disabled={settings.prefer_kind === 'either'} aria-describedby="st-wait-other-hint" />
+			</Field>
 		</fieldset>
 		{#snippet advanced()}
 			<div class="two"><StallFields bind:this={stallFields} bind:after={settings.stalled_after_hours} bind:act={settings.stalled_act_hours} savedAct={saved ? (JSON.parse(saved) as DownloaderSettings).stalled_act_hours : undefined} /></div>
@@ -609,14 +655,6 @@
 				</div>
 			{/if}
 			<label class="checkline">
-				<input id="fail-programs" type="checkbox" bind:checked={settings.fail_dangerous} />
-				<span
-					><b>{t('settings.downloaders.failPrograms')}</b><br /><span class="hint"
-						>{t('settings.downloaders.failProgramsHint')}</span
-					></span
-				>
-			</label>
-			<label class="checkline">
 				<input id="replace-removed" type="checkbox" bind:checked={settings.replace_vanished} />
 				<span><b>{t('settings.downloaders.replace')}</b><br /><span class="hint">{t('settings.downloaders.replaceHint')}</span></span>
 			</label>
@@ -624,9 +662,6 @@
 				<input id="try-next-dl" type="checkbox" bind:checked={settings.try_next_downloader} />
 				<span><b>{t('settings.downloaders.tryNextDl')}</b><br /><span class="hint">{t('settings.downloaders.tryNextDlHint')}</span></span>
 			</label>
-			<Field id="st-gap" label={t('settings.downloaders.spacing')}>
-				<input id="st-gap" class="input narrow" type="number" min="0" max="60" step="0.5" bind:value={settings.grab_spacing_seconds} />
-			</Field>
 		{/snippet}
 	</SettingsCard>
 	{#if setError}<p class="form-error" role="alert">{setError}</p>{/if}
@@ -647,6 +682,22 @@
 	}
 	.settings {
 		margin-top: var(--s-6, 32px);
+	}
+	.pm-wrap { overflow-x: auto; margin-top: var(--s-3); border-radius: var(--r-card); box-shadow: 0 0 0 1px var(--line); }
+	.pm { width: 100%; border-collapse: separate; border-spacing: 0; font: var(--t-callout); }
+	.pm th { padding: 9px 12px; color: var(--text-muted); font: var(--t-footnote); font-weight: 600; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+	.pm td { padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+	.pm tbody tr:last-child td { border-bottom: 0; }
+	.pm .pm-x { width: 1%; text-align: right; }
+	.pm .pm-link { margin-top: 8px; }
+	@media (max-width: 600px) {
+		.pm thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+		.pm, .pm tbody, .pm tr, .pm td { display: block; width: 100%; box-sizing: border-box; }
+		.pm tr { padding: 10px 12px; border-bottom: 1px solid var(--line); }
+		.pm tbody tr:last-child { border-bottom: 0; }
+		.pm td { border: 0; padding: 4px 0; }
+		.pm td[data-label]::before { content: attr(data-label); display: block; margin-bottom: 4px; color: var(--text-muted); font: var(--t-footnote); }
+		.pm .pm-x { width: auto; text-align: left; }
 	}
 	.defaults {
 		border: 0;

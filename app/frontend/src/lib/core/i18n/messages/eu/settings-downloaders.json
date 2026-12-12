@@ -177,5 +177,21 @@
 	"settings.downloaders.keyWrongLogin": "SABnzbd-k ez ditu erabiltzaile-izen eta pasahitz horiek onartu.",
 	"settings.downloaders.keyNotFound": "Ezin izan da gakoa irakurri. Erabili Lortu gakoa eta kopiatu handik.",
 	"settings.downloaders.pluginKind": "Plugina",
-	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader."
+	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader.",
+	"settings.downloaders.prefer": "Lehentasuna",
+	"settings.downloaders.preferUsenet": "Usenet",
+	"settings.downloaders.preferTorrent": "Torrent",
+	"settings.downloaders.preferNone": "Lehentasunik ez",
+	"settings.downloaders.waitOther": "Itxaron beste motari",
+	"settings.downloaders.waitOtherHint": "Beste motako argitalpen batek itxaroten dituen minutuak, nahiago duzun motako bat lehenago ager dadin. Beren itxaronaldia duten aukeraketa-arauek hura mantentzen dute.",
+	"settings.downloaders.waitTitle": "Itxaron hartu aurretik",
+	"settings.downloaders.outsideJobs": "Erakutsi beste aplikazioek bidalitako lanak",
+	"settings.downloaders.downloadingOff": "Deskargak itzalita daude. Ez da ezer berririk hasiko.",
+	"settings.downloaders.completed": "Amaitutako deskargak",
+	"settings.downloaders.completedRemove": "Kendu",
+	"settings.downloaders.completedHide": "Jarraitu partekatzen, ezkutatu HolyArrs-etik",
+	"settings.downloaders.completedKeep": "Gorde eta erakusten jarraitu",
+	"settings.downloaders.folderPaths": "Karpeta-bideak",
+	"settings.downloaders.colTheirs": "{app}-(e)k ikusten duena",
+	"settings.downloaders.colOurs": "HolyArrs-ek ikusten duena"
 }

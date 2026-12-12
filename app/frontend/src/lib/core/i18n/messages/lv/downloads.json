@@ -1447,5 +1447,13 @@
 	"downloads.ot.src.bluray": "Blu-ray",
 	"downloads.ot.src.remux": "Remux",
 	"downloads.ot.src.disc_image": "Viss disks",
-	"downloads.pr.traits.audio_description": "Audioapraksts (ierunāts celiņš)"
+	"downloads.pr.traits.audio_description": "Audioapraksts (ierunāts celiņš)",
+	"downloads.rm.inClient": "Lejupielādes lietotnē",
+	"downloads.rm.removeIt": "Noņemt",
+	"downloads.rm.leaveIt": "Atstāt tur",
+	"downloads.rm.leaveItHint": "{name} to patur kopā ar failiem; HolyArrs pārtrauc tam sekot.",
+	"downloads.rm.thisRelease": "Šis laidiens",
+	"downloads.rm.blockSearch": "Bloķēt un meklēt vēlreiz",
+	"downloads.rm.blockOnly": "Tikai bloķēt",
+	"downloads.rm.noBlock": "Nebloķēt"
 }

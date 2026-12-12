@@ -1447,5 +1447,13 @@
 	"downloads.ot.src.bluray": "Blu-ray",
 	"downloads.ot.src.remux": "Remux",
 	"downloads.ot.src.disc_image": "ဒစ်အပြည့်",
-	"downloads.pr.traits.audio_description": "အသံဖြင့် ဖော်ပြချက် (ပြောပြသော track)"
+	"downloads.pr.traits.audio_description": "အသံဖြင့် ဖော်ပြချက် (ပြောပြသော track)",
+	"downloads.rm.inClient": "ဒေါင်းလုဒ်အက်ပ်ထဲတွင်",
+	"downloads.rm.removeIt": "ဖယ်ရှားရန်",
+	"downloads.rm.leaveIt": "ထိုနေရာတွင် ထားရန်",
+	"downloads.rm.leaveItHint": "{name} က ၎င်းနှင့် ၎င်း၏ဖိုင်များကို ထားရှိသည်; HolyArrs က ၎င်းကို ဆက်မလိုက်တော့ပါ။",
+	"downloads.rm.thisRelease": "ဤထုတ်ဝေမှု",
+	"downloads.rm.blockSearch": "ပိတ်ပြီး ထပ်ရှာရန်",
+	"downloads.rm.blockOnly": "ပိတ်ရုံသာ",
+	"downloads.rm.noBlock": "မပိတ်ပါနှင့်"
 }

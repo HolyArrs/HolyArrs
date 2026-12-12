@@ -177,5 +177,21 @@
 	"settings.downloaders.keyWrongLogin": "SABnzbd bu foydalanuvchi nomi va parolni qabul qilmadi.",
 	"settings.downloaders.keyNotFound": "Kalitni o'qib bo'lmadi. «Kalitni olish» dan foydalaning va uni o'sha yerdan nusxalang.",
 	"settings.downloaders.pluginKind": "Plagin",
-	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader."
+	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader.",
+	"settings.downloaders.prefer": "Afzal ko‘rish",
+	"settings.downloaders.preferUsenet": "Usenet",
+	"settings.downloaders.preferTorrent": "Torrent",
+	"settings.downloaders.preferNone": "Afzallik yo‘q",
+	"settings.downloaders.waitOther": "Boshqa turni kutish",
+	"settings.downloaders.waitOtherHint": "Boshqa turdagi reliz kutadigan daqiqalar, shunda siz afzal ko‘rgan turdagisi oldin chiqishi mumkin. O‘z kutish vaqti bor tanlov qoidalari uni saqlaydi.",
+	"settings.downloaders.waitTitle": "Olishdan oldin kutish",
+	"settings.downloaders.outsideJobs": "Boshqa ilovalar yuborgan ishlarni ko‘rsatish",
+	"settings.downloaders.downloadingOff": "Yuklab olish o‘chirilgan. Yangi hech narsa boshlanmaydi.",
+	"settings.downloaders.completed": "Tugallangan yuklamalar",
+	"settings.downloaders.completedRemove": "Olib tashlash",
+	"settings.downloaders.completedHide": "Tarqatishda davom etish, HolyArrs’dan yashirish",
+	"settings.downloaders.completedKeep": "Saqlash va ko‘rsatishda davom etish",
+	"settings.downloaders.folderPaths": "Jild yo‘llari",
+	"settings.downloaders.colTheirs": "{app} nimani ko‘radi",
+	"settings.downloaders.colOurs": "HolyArrs nimani ko‘radi"
 }

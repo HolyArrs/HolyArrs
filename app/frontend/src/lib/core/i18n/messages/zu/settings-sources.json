@@ -109,5 +109,19 @@
 	"settings.sources.noLanguage": "Uma igama lingabonisi ulimi",
 	"settings.sources.noLanguageHint": "Amakhodi ezilimi zomsindo konke okukhishiwe lapha okuphethe uma igama lako lingabonisi lutho, njenge-uk. Okungenalutho kufunda igama elinjalo njengolimi lokuqala lwesihloko.",
 	"settings.sources.picked": "kukhethiwe",
-	"settings.sources.pickedTitle": "{n} kukhethiwe ezinsukwini ezingu-30 zokugcina · ukukhetha kokugcina {pick} · umphumela wokugcina {result}"
+	"settings.sources.pickedTitle": "{n} kukhethiwe ezinsukwini ezingu-30 zokugcina · ukukhetha kokugcina {pick} · umphumela wokugcina {result}",
+	"settings.sources.minAge": "Ubudala obuncane",
+	"settings.sources.minAgeHint": "Amaminithi okuthunyelwe kwe-Usenet okumele kube khona ngaphambi kokuthi kukhethwe",
+	"settings.sources.retention": "Isikhathi sokugcina",
+	"settings.sources.retentionHint": "Izinsuku; okuthunyelwe kwe-Usenet okudala kweqiwa",
+	"settings.sources.maxSize": "Usayizi omkhulu",
+	"settings.sources.maxSizeHint": "MB; okukhishwa okukhulu kweqiwa",
+	"settings.sources.noLimit": "Akukho mkhawulo",
+	"settings.sources.limitsSaved": "Imikhawulo ilondoloziwe",
+	"settings.sources.colName": "Igama",
+	"settings.sources.colType": "Uhlobo",
+	"settings.sources.colPriority": "Okubalulekile",
+	"settings.sources.colSpeed": "Isivinini",
+	"settings.sources.colPicks": "Okukhethiwe",
+	"settings.sources.colActions": "Izenzo"
 }

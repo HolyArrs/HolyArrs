@@ -109,5 +109,19 @@
 	"settings.sources.noLanguage": "নামে ভাষা না থাকলে",
 	"settings.sources.noLanguageHint": "নামে কোনো ভাষা না থাকলে এখানে প্রতিটি রিলিজে থাকা অডিও ভাষার কোড, যেমন uk। খালি রাখলে এমন নামকে টাইটেলের মূল ভাষা ধরা হয়।",
 	"settings.sources.picked": "বাছাই",
-	"settings.sources.pickedTitle": "গত 30 দিনে {n} বাছাই · শেষ বাছাই {pick} · শেষ ফলাফল {result}"
+	"settings.sources.pickedTitle": "গত 30 দিনে {n} বাছাই · শেষ বাছাই {pick} · শেষ ফলাফল {result}",
+	"settings.sources.minAge": "ন্যূনতম বয়স",
+	"settings.sources.minAgeHint": "একটি Usenet পোস্ট বাছাই করার আগে কত মিনিট থাকতে হবে",
+	"settings.sources.retention": "সংরক্ষণকাল",
+	"settings.sources.retentionHint": "দিন; এর চেয়ে পুরোনো Usenet পোস্ট বাদ দেওয়া হয়",
+	"settings.sources.maxSize": "সর্বোচ্চ আকার",
+	"settings.sources.maxSizeHint": "MB; এর চেয়ে বড় রিলিজ বাদ দেওয়া হয়",
+	"settings.sources.noLimit": "কোনো সীমা নেই",
+	"settings.sources.limitsSaved": "সীমা সংরক্ষিত হয়েছে",
+	"settings.sources.colName": "নাম",
+	"settings.sources.colType": "ধরন",
+	"settings.sources.colPriority": "অগ্রাধিকার",
+	"settings.sources.colSpeed": "গতি",
+	"settings.sources.colPicks": "বাছাই",
+	"settings.sources.colActions": "কাজ"
 }

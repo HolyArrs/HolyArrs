@@ -109,5 +109,19 @@
 	"settings.sources.noLanguage": "नावात कोणतीही भाषा दिसत नसेल तेव्हा",
 	"settings.sources.noLanguageHint": "नावात भाषा नसताना इथली प्रत्येक release बाळगते ते ऑडिओ भाषा कोड, जसे uk. रिकामे असल्यास असे नाव शीर्षकाच्या मूळ भाषेचे मानले जाते.",
 	"settings.sources.picked": "निवडले",
-	"settings.sources.pickedTitle": "गेल्या 30 दिवसांत {n} निवडले · शेवटची निवड {pick} · शेवटचा निकाल {result}"
+	"settings.sources.pickedTitle": "गेल्या 30 दिवसांत {n} निवडले · शेवटची निवड {pick} · शेवटचा निकाल {result}",
+	"settings.sources.minAge": "किमान वय",
+	"settings.sources.minAgeHint": "Usenet पोस्ट निवडता येण्यापूर्वी किती मिनिटे उपलब्ध असावी",
+	"settings.sources.retention": "रिटेन्शन",
+	"settings.sources.retentionHint": "दिवस; जुन्या Usenet पोस्ट वगळल्या जातात",
+	"settings.sources.maxSize": "कमाल आकार",
+	"settings.sources.maxSizeHint": "MB; मोठ्या रिलीज वगळल्या जातात",
+	"settings.sources.noLimit": "मर्यादा नाही",
+	"settings.sources.limitsSaved": "मर्यादा जतन केल्या",
+	"settings.sources.colName": "नाव",
+	"settings.sources.colType": "प्रकार",
+	"settings.sources.colPriority": "प्राधान्य",
+	"settings.sources.colSpeed": "वेग",
+	"settings.sources.colPicks": "निवडी",
+	"settings.sources.colActions": "क्रिया"
 }

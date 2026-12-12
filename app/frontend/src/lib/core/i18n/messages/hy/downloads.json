@@ -1447,5 +1447,13 @@
 	"downloads.ot.src.bluray": "Blu-ray",
 	"downloads.ot.src.remux": "Remux",
 	"downloads.ot.src.disc_image": "Ամբողջական սկավառակ",
-	"downloads.pr.traits.audio_description": "Աուդիոնկարագրություն (պատմողի ձայնով)"
+	"downloads.pr.traits.audio_description": "Աուդիոնկարագրություն (պատմողի ձայնով)",
+	"downloads.rm.inClient": "Ներբեռնման հավելվածում",
+	"downloads.rm.removeIt": "Հեռացնել",
+	"downloads.rm.leaveIt": "Թողնել այնտեղ",
+	"downloads.rm.leaveItHint": "{name}-ը պահում է այն իր ֆայլերով; HolyArrs-ը դադարում է հետևել դրան։",
+	"downloads.rm.thisRelease": "Այս թողարկումը",
+	"downloads.rm.blockSearch": "Արգելափակել և նորից որոնել",
+	"downloads.rm.blockOnly": "Միայն արգելափակել",
+	"downloads.rm.noBlock": "Չարգելափակել"
 }

@@ -177,5 +177,21 @@
 	"settings.downloaders.keyWrongLogin": "SABnzbd ei hyväksynyt tätä käyttäjänimeä ja salasanaa.",
 	"settings.downloaders.keyNotFound": "Avainta ei voitu lukea. Käytä Hae avain ja kopioi se sieltä.",
 	"settings.downloaders.pluginKind": "Liitännäinen",
-	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader."
+	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader.",
+	"settings.downloaders.prefer": "Suosi",
+	"settings.downloaders.preferUsenet": "Usenet",
+	"settings.downloaders.preferTorrent": "Torrent",
+	"settings.downloaders.preferNone": "Ei suosikkia",
+	"settings.downloaders.waitOther": "Odota toista tyyppiä",
+	"settings.downloaders.waitOtherHint": "Minuutit, jotka toisen tyypin julkaisu odottaa, jotta suosimasi tyypin julkaisu ehtii ilmestyä ensin. Valintasäännöt, joilla on oma odotus, pitävät sen.",
+	"settings.downloaders.waitTitle": "Odota ennen noutoa",
+	"settings.downloaders.outsideJobs": "Näytä muiden sovellusten lähettämät työt",
+	"settings.downloaders.downloadingOff": "Lataus on pois päältä. Mitään uutta ei aloiteta.",
+	"settings.downloaders.completed": "Valmiit lataukset",
+	"settings.downloaders.completedRemove": "Poista se",
+	"settings.downloaders.completedHide": "Jatka jakamista, piilota HolyArrsista",
+	"settings.downloaders.completedKeep": "Säilytä ja näytä edelleen",
+	"settings.downloaders.folderPaths": "Kansiopolut",
+	"settings.downloaders.colTheirs": "Mitä {app} näkee",
+	"settings.downloaders.colOurs": "Mitä HolyArrs näkee"
 }

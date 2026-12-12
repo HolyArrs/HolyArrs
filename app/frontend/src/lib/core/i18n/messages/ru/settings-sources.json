@@ -109,5 +109,19 @@
 	"settings.sources.noLanguage": "Когда название не указывает язык",
 	"settings.sources.noLanguageHint": "Коды языков аудио, которые есть в каждом релизе здесь, если название их не указывает, например uk. Пусто считает такое название языком оригинала.",
 	"settings.sources.picked": "выбрано",
-	"settings.sources.pickedTitle": "{n} выбрано за последние 30 дней · последний выбор {pick} · последний результат {result}"
+	"settings.sources.pickedTitle": "{n} выбрано за последние 30 дней · последний выбор {pick} · последний результат {result}",
+	"settings.sources.minAge": "Минимальный возраст",
+	"settings.sources.minAgeHint": "Сколько минут пост в Usenet должен провисеть, прежде чем его можно выбрать",
+	"settings.sources.retention": "Срок хранения",
+	"settings.sources.retentionHint": "Дни; более старые посты в Usenet пропускаются",
+	"settings.sources.maxSize": "Максимальный размер",
+	"settings.sources.maxSizeHint": "МБ; релизы большего размера пропускаются",
+	"settings.sources.noLimit": "Без ограничений",
+	"settings.sources.limitsSaved": "Ограничения сохранены",
+	"settings.sources.colName": "Название",
+	"settings.sources.colType": "Тип",
+	"settings.sources.colPriority": "Приоритет",
+	"settings.sources.colSpeed": "Скорость",
+	"settings.sources.colPicks": "Выборы",
+	"settings.sources.colActions": "Действия"
 }

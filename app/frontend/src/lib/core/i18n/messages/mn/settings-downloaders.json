@@ -177,5 +177,21 @@
 	"settings.downloaders.keyWrongLogin": "SABnzbd тэр хэрэглэгчийн нэр, нууц үгийг хүлээж авсангүй.",
 	"settings.downloaders.keyNotFound": "Түлхүүрийг уншиж чадсангүй. Түлхүүр авах-г ашиглаад тэндээс хуул.",
 	"settings.downloaders.pluginKind": "Plugin",
-	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader."
+	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader.",
+	"settings.downloaders.prefer": "Илүүд үзэх",
+	"settings.downloaders.preferUsenet": "Usenet",
+	"settings.downloaders.preferTorrent": "Торрент",
+	"settings.downloaders.preferNone": "Сонголтгүй",
+	"settings.downloaders.waitOther": "Нөгөө төрлийг хүлээх",
+	"settings.downloaders.waitOtherHint": "Нөгөө төрлийн хувилбар хүлээх минут, ингэснээр таны илүүд үздэг төрлийнх эхэлж гарч ирж болно. Өөрийн хүлээлттэй сонголтын дүрмүүд түүнийгээ хадгална.",
+	"settings.downloaders.waitTitle": "Авахаас өмнө хүлээх",
+	"settings.downloaders.outsideJobs": "Бусад аппын илгээсэн ажлуудыг харуулах",
+	"settings.downloaders.downloadingOff": "Татах унтраалттай. Шинэ юу ч эхлэхгүй.",
+	"settings.downloaders.completed": "Дууссан татлагууд",
+	"settings.downloaders.completedRemove": "Устгах",
+	"settings.downloaders.completedHide": "Түгээсээр байх, HolyArrs-аас нуух",
+	"settings.downloaders.completedKeep": "Хадгалж, харуулсаар байх",
+	"settings.downloaders.folderPaths": "Хавтасны замууд",
+	"settings.downloaders.colTheirs": "{app} юу хардаг",
+	"settings.downloaders.colOurs": "HolyArrs юу хардаг"
 }

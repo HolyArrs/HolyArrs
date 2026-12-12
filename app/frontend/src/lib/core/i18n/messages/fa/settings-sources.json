@@ -109,5 +109,19 @@
 	"settings.sources.noLanguage": "وقتی نام زبانی نشان نمی‌دهد",
 	"settings.sources.noLanguageHint": "کدهای زبان صدا که هر انتشار اینجا دارد وقتی نامش زبانی نشان نمی‌دهد، مثل uk. خالی، چنین نامی را زبان اصلی عنوان می‌خواند.",
 	"settings.sources.picked": "انتخاب‌شده",
-	"settings.sources.pickedTitle": "{n} انتخاب‌شده در ۳۰ روز گذشته · آخرین انتخاب {pick} · آخرین نتیجه {result}"
+	"settings.sources.pickedTitle": "{n} انتخاب‌شده در ۳۰ روز گذشته · آخرین انتخاب {pick} · آخرین نتیجه {result}",
+	"settings.sources.minAge": "حداقل عمر",
+	"settings.sources.minAgeHint": "دقیقه‌هایی که یک پست Usenet باید موجود باشد تا بتوان آن را انتخاب کرد",
+	"settings.sources.retention": "مدت نگهداری",
+	"settings.sources.retentionHint": "روز؛ پست‌های قدیمی‌تر Usenet نادیده گرفته می‌شوند",
+	"settings.sources.maxSize": "حداکثر اندازه",
+	"settings.sources.maxSizeHint": "مگابایت؛ انتشارهای بزرگ‌تر نادیده گرفته می‌شوند",
+	"settings.sources.noLimit": "بدون محدودیت",
+	"settings.sources.limitsSaved": "محدودیت‌ها ذخیره شد",
+	"settings.sources.colName": "نام",
+	"settings.sources.colType": "نوع",
+	"settings.sources.colPriority": "اولویت",
+	"settings.sources.colSpeed": "سرعت",
+	"settings.sources.colPicks": "انتخاب‌ها",
+	"settings.sources.colActions": "کارها"
 }

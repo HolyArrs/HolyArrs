@@ -1447,5 +1447,13 @@
 	"downloads.ot.src.bluray": "Blu-ray",
 	"downloads.ot.src.remux": "Remux",
 	"downloads.ot.src.disc_image": "Celý disk",
-	"downloads.pr.traits.audio_description": "Audiopopis (namluvená stopa)"
+	"downloads.pr.traits.audio_description": "Audiopopis (namluvená stopa)",
+	"downloads.rm.inClient": "V aplikaci pro stahování",
+	"downloads.rm.removeIt": "Odebrat",
+	"downloads.rm.leaveIt": "Nechat tam",
+	"downloads.rm.leaveItHint": "{name} si ho ponechá i se soubory; HolyArrs ho přestane sledovat.",
+	"downloads.rm.thisRelease": "Toto vydání",
+	"downloads.rm.blockSearch": "Zablokovat a hledat znovu",
+	"downloads.rm.blockOnly": "Jen zablokovat",
+	"downloads.rm.noBlock": "Neblokovat"
 }

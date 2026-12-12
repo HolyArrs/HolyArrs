@@ -1447,5 +1447,13 @@
 	"downloads.ot.src.bluray": "Blu-ray",
 	"downloads.ot.src.remux": "Remux",
 	"downloads.ot.src.disc_image": "Disco completo",
-	"downloads.pr.traits.audio_description": "Audiodescrizione (traccia narrata)"
+	"downloads.pr.traits.audio_description": "Audiodescrizione (traccia narrata)",
+	"downloads.rm.inClient": "Nell'app di download",
+	"downloads.rm.removeIt": "Rimuovilo",
+	"downloads.rm.leaveIt": "Lascialo lì",
+	"downloads.rm.leaveItHint": "{name} lo conserva con i suoi file; HolyArrs smette di seguirlo.",
+	"downloads.rm.thisRelease": "Questa release",
+	"downloads.rm.blockSearch": "Bloccalo e cerca di nuovo",
+	"downloads.rm.blockOnly": "Bloccalo soltanto",
+	"downloads.rm.noBlock": "Non bloccarlo"
 }

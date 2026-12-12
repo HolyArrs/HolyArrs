@@ -177,5 +177,21 @@
 	"settings.downloaders.keyWrongLogin": "SABnzbd nu a acceptat acest nume de utilizator și această parolă.",
 	"settings.downloaders.keyNotFound": "Cheia nu a putut fi citită. Folosește Obține cheia și copiaz-o de acolo.",
 	"settings.downloaders.pluginKind": "Plugin",
-	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader."
+	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader.",
+	"settings.downloaders.prefer": "Preferință",
+	"settings.downloaders.preferUsenet": "Usenet",
+	"settings.downloaders.preferTorrent": "Torrent",
+	"settings.downloaders.preferNone": "Fără preferință",
+	"settings.downloaders.waitOther": "Așteaptă celălalt tip",
+	"settings.downloaders.waitOtherHint": "Minutele în care o lansare de celălalt tip așteaptă, ca una de tipul preferat să poată apărea mai întâi. Regulile de alegere cu propria așteptare o păstrează.",
+	"settings.downloaders.waitTitle": "Așteaptă înainte de preluare",
+	"settings.downloaders.outsideJobs": "Arată sarcinile trimise de alte aplicații",
+	"settings.downloaders.downloadingOff": "Descărcarea este oprită. Nimic nou nu va începe.",
+	"settings.downloaders.completed": "Descărcări finalizate",
+	"settings.downloaders.completedRemove": "Elimină-l",
+	"settings.downloaders.completedHide": "Continuă seeding-ul, ascunde din HolyArrs",
+	"settings.downloaders.completedKeep": "Păstrează-l și continuă să-l arăți",
+	"settings.downloaders.folderPaths": "Căile folderelor",
+	"settings.downloaders.colTheirs": "Ce vede {app}",
+	"settings.downloaders.colOurs": "Ce vede HolyArrs"
 }

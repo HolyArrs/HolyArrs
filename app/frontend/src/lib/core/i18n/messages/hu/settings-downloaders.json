@@ -177,5 +177,21 @@
 	"settings.downloaders.keyWrongLogin": "A SABnzbd nem fogadta el ezt a felhasználónevet és jelszót.",
 	"settings.downloaders.keyNotFound": "Nem sikerült beolvasni a kulcsot. Használd ezt: Kulcs lekérése, és másold ki onnan.",
 	"settings.downloaders.pluginKind": "Bővítmény",
-	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader."
+	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader.",
+	"settings.downloaders.prefer": "Előnyben",
+	"settings.downloaders.preferUsenet": "Usenet",
+	"settings.downloaders.preferTorrent": "Torrent",
+	"settings.downloaders.preferNone": "Nincs előny",
+	"settings.downloaders.waitOther": "Várj a másik fajtára",
+	"settings.downloaders.waitOtherHint": "Ennyi percet vár a másik fajta kiadása, hogy előbb megjelenhessen egy az általad előnyben részesített fajtából. A saját várakozással rendelkező választási szabályok azt tartják meg.",
+	"settings.downloaders.waitTitle": "Várakozás letöltés előtt",
+	"settings.downloaders.outsideJobs": "Más alkalmazások által küldött feladatok mutatása",
+	"settings.downloaders.downloadingOff": "A letöltés ki van kapcsolva. Semmi új nem indul.",
+	"settings.downloaders.completed": "Befejezett letöltések",
+	"settings.downloaders.completedRemove": "Eltávolítás",
+	"settings.downloaders.completedHide": "Seedelés tovább, elrejtés a HolyArrsban",
+	"settings.downloaders.completedKeep": "Megtartás és további megjelenítés",
+	"settings.downloaders.folderPaths": "Mappaútvonalak",
+	"settings.downloaders.colTheirs": "Amit a(z) {app} lát",
+	"settings.downloaders.colOurs": "Amit a HolyArrs lát"
 }

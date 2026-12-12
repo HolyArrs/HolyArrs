@@ -109,5 +109,19 @@
 	"settings.sources.noLanguage": "Кога името не покажува јазик",
 	"settings.sources.noLanguageHint": "Кодови на аудио јазици што ги носи секое издание тука кога името не покажува ниеден, како uk. Празно го чита таквото име како оригинален јазик на насловот.",
 	"settings.sources.picked": "избрани",
-	"settings.sources.pickedTitle": "{n} избрани во последните 30 дена · последен избор {pick} · последен резултат {result}"
+	"settings.sources.pickedTitle": "{n} избрани во последните 30 дена · последен избор {pick} · последен резултат {result}",
+	"settings.sources.minAge": "Минимална старост",
+	"settings.sources.minAgeHint": "Минути колку што објава на Usenet мора да биде достапна пред да може да се избере",
+	"settings.sources.retention": "Задржување",
+	"settings.sources.retentionHint": "Денови; постарите објави на Usenet се прескокнуваат",
+	"settings.sources.maxSize": "Максимална големина",
+	"settings.sources.maxSizeHint": "MB; поголемите изданија се прескокнуваат",
+	"settings.sources.noLimit": "Без ограничување",
+	"settings.sources.limitsSaved": "Ограничувањата се зачувани",
+	"settings.sources.colName": "Име",
+	"settings.sources.colType": "Вид",
+	"settings.sources.colPriority": "Приоритет",
+	"settings.sources.colSpeed": "Брзина",
+	"settings.sources.colPicks": "Избори",
+	"settings.sources.colActions": "Дејства"
 }

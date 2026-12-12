@@ -109,5 +109,19 @@
 	"settings.sources.noLanguage": "Нэрэнд хэл харагдахгүй үед",
 	"settings.sources.noLanguageHint": "Нэрэнд хэл заагаагүй үед энд байгаа гаргалт бүрийн агуулах дууны хэлний кодууд, жишээ нь uk. Хоосон бол ийм нэрийг гарчгийн эх хэлээр уншина.",
 	"settings.sources.picked": "сонгогдсон",
-	"settings.sources.pickedTitle": "Сүүлийн 30 хоногт {n} сонгогдсон · сүүлийн сонголт {pick} · сүүлийн үр дүн {result}"
+	"settings.sources.pickedTitle": "Сүүлийн 30 хоногт {n} сонгогдсон · сүүлийн сонголт {pick} · сүүлийн үр дүн {result}",
+	"settings.sources.minAge": "Хамгийн бага нас",
+	"settings.sources.minAgeHint": "Usenet нийтлэлийг сонгохоос өмнө байх ёстой минут",
+	"settings.sources.retention": "Хадгалах хугацаа",
+	"settings.sources.retentionHint": "Өдөр; хуучин Usenet нийтлэлүүдийг алгасна",
+	"settings.sources.maxSize": "Хамгийн их хэмжээ",
+	"settings.sources.maxSizeHint": "МБ; том хувилбаруудыг алгасна",
+	"settings.sources.noLimit": "Хязгааргүй",
+	"settings.sources.limitsSaved": "Хязгаар хадгалагдлаа",
+	"settings.sources.colName": "Нэр",
+	"settings.sources.colType": "Төрөл",
+	"settings.sources.colPriority": "Тэргүүлэх эрэмбэ",
+	"settings.sources.colSpeed": "Хурд",
+	"settings.sources.colPicks": "Сонголтууд",
+	"settings.sources.colActions": "Үйлдлүүд"
 }

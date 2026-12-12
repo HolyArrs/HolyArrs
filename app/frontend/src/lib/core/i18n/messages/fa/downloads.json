@@ -1447,5 +1447,13 @@
 	"downloads.ot.src.bluray": "Blu-ray",
 	"downloads.ot.src.remux": "Remux",
 	"downloads.ot.src.disc_image": "دیسک کامل",
-	"downloads.pr.traits.audio_description": "توصیف صوتی (ترک روایت‌شده)"
+	"downloads.pr.traits.audio_description": "توصیف صوتی (ترک روایت‌شده)",
+	"downloads.rm.inClient": "در برنامهٔ دانلود",
+	"downloads.rm.removeIt": "حذفش کن",
+	"downloads.rm.leaveIt": "همان‌جا بماند",
+	"downloads.rm.leaveItHint": "{name} آن و فایل‌هایش را نگه می‌دارد؛ HolyArrs دیگر دنبالش نمی‌کند.",
+	"downloads.rm.thisRelease": "این انتشار",
+	"downloads.rm.blockSearch": "مسدود کن و دوباره جست‌وجو کن",
+	"downloads.rm.blockOnly": "فقط مسدود کن",
+	"downloads.rm.noBlock": "مسدود نکن"
 }

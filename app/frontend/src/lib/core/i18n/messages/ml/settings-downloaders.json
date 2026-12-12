@@ -177,5 +177,21 @@
 	"settings.downloaders.keyWrongLogin": "SABnzbd ആ ഉപയോക്തൃനാമവും പാസ്‌വേഡും സ്വീകരിച്ചില്ല.",
 	"settings.downloaders.keyNotFound": "key വായിക്കാനായില്ല. Get key ഉപയോഗിച്ച് അവിടെ നിന്ന് പകർത്തുക.",
 	"settings.downloaders.pluginKind": "പ്ലഗിൻ",
-	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader."
+	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader.",
+	"settings.downloaders.prefer": "മുൻഗണന",
+	"settings.downloaders.preferUsenet": "Usenet",
+	"settings.downloaders.preferTorrent": "ടോറന്റ്",
+	"settings.downloaders.preferNone": "മുൻഗണനയില്ല",
+	"settings.downloaders.waitOther": "മറ്റേ തരത്തിനായി കാത്തിരിക്കുക",
+	"settings.downloaders.waitOtherHint": "മറ്റേ തരത്തിലുള്ള റിലീസ് കാത്തിരിക്കുന്ന മിനിറ്റുകൾ, നിങ്ങൾ മുൻഗണന നൽകുന്ന തരത്തിലുള്ളത് ആദ്യം വരാൻ. സ്വന്തം കാത്തിരിപ്പുള്ള തിരഞ്ഞെടുപ്പ് നിയമങ്ങൾ അത് നിലനിർത്തുന്നു.",
+	"settings.downloaders.waitTitle": "എടുക്കുന്നതിന് മുമ്പ് കാത്തിരിക്കുക",
+	"settings.downloaders.outsideJobs": "മറ്റ് ആപ്പുകൾ അയച്ച ജോലികൾ കാണിക്കുക",
+	"settings.downloaders.downloadingOff": "ഡൗൺലോഡ് ഓഫാണ്. പുതിയതൊന്നും തുടങ്ങില്ല.",
+	"settings.downloaders.completed": "പൂർത്തിയായ ഡൗൺലോഡുകൾ",
+	"settings.downloaders.completedRemove": "ഇത് നീക്കം ചെയ്യുക",
+	"settings.downloaders.completedHide": "സീഡിംഗ് തുടരുക, HolyArrs-ൽ നിന്ന് മറയ്ക്കുക",
+	"settings.downloaders.completedKeep": "സൂക്ഷിച്ച് കാണിക്കുന്നത് തുടരുക",
+	"settings.downloaders.folderPaths": "ഫോൾഡർ പാതകൾ",
+	"settings.downloaders.colTheirs": "{app} കാണുന്നത്",
+	"settings.downloaders.colOurs": "HolyArrs കാണുന്നത്"
 }

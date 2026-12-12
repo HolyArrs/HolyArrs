@@ -177,5 +177,21 @@
 	"settings.downloaders.keyWrongLogin": "SABnzbd ਨੇ ਉਹ ਯੂਜ਼ਰਨੇਮ ਅਤੇ ਪਾਸਵਰਡ ਨਹੀਂ ਮੰਨਿਆ।",
 	"settings.downloaders.keyNotFound": "ਕੁੰਜੀ ਪੜ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕੀ। ਕੁੰਜੀ ਲਓ ਵਰਤੋ ਅਤੇ ਉੱਥੋਂ ਕਾਪੀ ਕਰੋ।",
 	"settings.downloaders.pluginKind": "ਪਲੱਗਇਨ",
-	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader."
+	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader.",
+	"settings.downloaders.prefer": "ਤਰਜੀਹ",
+	"settings.downloaders.preferUsenet": "Usenet",
+	"settings.downloaders.preferTorrent": "ਟੋਰੈਂਟ",
+	"settings.downloaders.preferNone": "ਕੋਈ ਤਰਜੀਹ ਨਹੀਂ",
+	"settings.downloaders.waitOther": "ਦੂਜੀ ਕਿਸਮ ਦੀ ਉਡੀਕ ਕਰੋ",
+	"settings.downloaders.waitOtherHint": "ਦੂਜੀ ਕਿਸਮ ਦੀ ਰਿਲੀਜ਼ ਕਿੰਨੇ ਮਿੰਟ ਉਡੀਕਦੀ ਹੈ, ਤਾਂ ਜੋ ਤੁਹਾਡੀ ਤਰਜੀਹ ਵਾਲੀ ਕਿਸਮ ਦੀ ਪਹਿਲਾਂ ਆ ਸਕੇ। ਆਪਣੀ ਉਡੀਕ ਵਾਲੇ ਚੋਣ ਨਿਯਮ ਉਹੀ ਰੱਖਦੇ ਹਨ।",
+	"settings.downloaders.waitTitle": "ਲੈਣ ਤੋਂ ਪਹਿਲਾਂ ਉਡੀਕ",
+	"settings.downloaders.outsideJobs": "ਹੋਰ ਐਪਾਂ ਵੱਲੋਂ ਭੇਜੇ ਕੰਮ ਦਿਖਾਓ",
+	"settings.downloaders.downloadingOff": "ਡਾਊਨਲੋਡ ਬੰਦ ਹੈ। ਕੁਝ ਨਵਾਂ ਸ਼ੁਰੂ ਨਹੀਂ ਹੋਵੇਗਾ।",
+	"settings.downloaders.completed": "ਪੂਰੇ ਹੋਏ ਡਾਊਨਲੋਡ",
+	"settings.downloaders.completedRemove": "ਇਸਨੂੰ ਹਟਾਓ",
+	"settings.downloaders.completedHide": "ਸੀਡ ਕਰਦੇ ਰਹੋ, HolyArrs ਤੋਂ ਲੁਕਾਓ",
+	"settings.downloaders.completedKeep": "ਰੱਖੋ ਅਤੇ ਦਿਖਾਉਂਦੇ ਰਹੋ",
+	"settings.downloaders.folderPaths": "ਫੋਲਡਰ ਪਾਥ",
+	"settings.downloaders.colTheirs": "{app} ਕੀ ਦੇਖਦਾ ਹੈ",
+	"settings.downloaders.colOurs": "HolyArrs ਕੀ ਦੇਖਦਾ ਹੈ"
 }

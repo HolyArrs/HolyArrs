@@ -1447,5 +1447,13 @@
 	"downloads.ot.src.bluray": "Blu-ray",
 	"downloads.ot.src.remux": "Remux",
 	"downloads.ot.src.disc_image": "דיסק מלא",
-	"downloads.pr.traits.audio_description": "תיאור קולי (רצועה מוקראת)"
+	"downloads.pr.traits.audio_description": "תיאור קולי (רצועה מוקראת)",
+	"downloads.rm.inClient": "באפליקציית ההורדות",
+	"downloads.rm.removeIt": "להסיר",
+	"downloads.rm.leaveIt": "להשאיר שם",
+	"downloads.rm.leaveItHint": "{name} שומר אותו ואת הקבצים שלו; HolyArrs מפסיק לעקוב אחריו.",
+	"downloads.rm.thisRelease": "הגרסה הזו",
+	"downloads.rm.blockSearch": "לחסום ולחפש שוב",
+	"downloads.rm.blockOnly": "רק לחסום",
+	"downloads.rm.noBlock": "לא לחסום"
 }

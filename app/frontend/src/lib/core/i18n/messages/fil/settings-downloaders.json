@@ -177,5 +177,21 @@
 	"settings.downloaders.keyWrongLogin": "Hindi tinanggap ng SABnzbd ang username at password na iyon.",
 	"settings.downloaders.keyNotFound": "Hindi mabasa ang key. Gamitin ang Kunin ang key at kopyahin ito mula roon.",
 	"settings.downloaders.pluginKind": "Plugin",
-	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader."
+	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader.",
+	"settings.downloaders.prefer": "Mas gusto",
+	"settings.downloaders.preferUsenet": "Usenet",
+	"settings.downloaders.preferTorrent": "Torrent",
+	"settings.downloaders.preferNone": "Walang kagustuhan",
+	"settings.downloaders.waitOther": "Hintayin ang ibang uri",
+	"settings.downloaders.waitOtherHint": "Ilang minutong naghihintay ang release ng ibang uri, para maunang lumabas ang isa sa uring gusto mo. Ang mga panuntunan sa pagpili na may sariling paghihintay ay iyon ang ginagamit.",
+	"settings.downloaders.waitTitle": "Maghintay bago kunin",
+	"settings.downloaders.outsideJobs": "Ipakita ang mga job na ipinadala ng ibang app",
+	"settings.downloaders.downloadingOff": "Naka-off ang pag-download. Walang bagong magsisimula.",
+	"settings.downloaders.completed": "Mga natapos na download",
+	"settings.downloaders.completedRemove": "Alisin ito",
+	"settings.downloaders.completedHide": "Ituloy ang pag-seed, itago sa HolyArrs",
+	"settings.downloaders.completedKeep": "Itago ito at patuloy na ipakita",
+	"settings.downloaders.folderPaths": "Mga path ng folder",
+	"settings.downloaders.colTheirs": "Ang nakikita ng {app}",
+	"settings.downloaders.colOurs": "Ang nakikita ng HolyArrs"
 }

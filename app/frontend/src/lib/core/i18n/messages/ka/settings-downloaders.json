@@ -177,5 +177,21 @@
 	"settings.downloaders.keyWrongLogin": "SABnzbd-მა ეს მომხმარებელი და პაროლი არ მიიღო.",
 	"settings.downloaders.keyNotFound": "გასაღები ვერ წაიკითხა. გამოიყენეთ „გასაღების აღება“ და იქიდან დააკოპირეთ.",
 	"settings.downloaders.pluginKind": "დანამატი",
-	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader."
+	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader.",
+	"settings.downloaders.prefer": "უპირატესობა",
+	"settings.downloaders.preferUsenet": "Usenet",
+	"settings.downloaders.preferTorrent": "ტორენტი",
+	"settings.downloaders.preferNone": "უპირატესობის გარეშე",
+	"settings.downloaders.waitOther": "მეორე ტიპის ლოდინი",
+	"settings.downloaders.waitOtherHint": "წუთები, რამდენსაც მეორე ტიპის გამოშვება ელოდება, რომ ჯერ თქვენთვის სასურველი ტიპის გამოჩნდეს. საკუთარი ლოდინის მქონე არჩევის წესები მას ინარჩუნებენ.",
+	"settings.downloaders.waitTitle": "ლოდინი აღებამდე",
+	"settings.downloaders.outsideJobs": "სხვა აპების გამოგზავნილი სამუშაოების ჩვენება",
+	"settings.downloaders.downloadingOff": "ჩამოტვირთვა გამორთულია. ახალი არაფერი დაიწყება.",
+	"settings.downloaders.completed": "დასრულებული ჩამოტვირთვები",
+	"settings.downloaders.completedRemove": "წაშლა",
+	"settings.downloaders.completedHide": "გაზიარების გაგრძელება, HolyArrs-ში დამალვა",
+	"settings.downloaders.completedKeep": "შენახვა და ჩვენების გაგრძელება",
+	"settings.downloaders.folderPaths": "საქაღალდის გზები",
+	"settings.downloaders.colTheirs": "რას ხედავს {app}",
+	"settings.downloaders.colOurs": "რას ხედავს HolyArrs"
 }

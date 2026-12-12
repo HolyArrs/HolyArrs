@@ -177,5 +177,21 @@
 	"settings.downloaders.keyWrongLogin": "SABnzbd не принял это имя пользователя и пароль.",
 	"settings.downloaders.keyNotFound": "Не удалось прочитать ключ. Нажмите «Получить ключ» и скопируйте его оттуда.",
 	"settings.downloaders.pluginKind": "Плагин",
-	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader."
+	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader.",
+	"settings.downloaders.prefer": "Предпочтение",
+	"settings.downloaders.preferUsenet": "Usenet",
+	"settings.downloaders.preferTorrent": "Торрент",
+	"settings.downloaders.preferNone": "Без предпочтения",
+	"settings.downloaders.waitOther": "Ждать другой тип",
+	"settings.downloaders.waitOtherHint": "Сколько минут релиз другого типа ждёт, чтобы сначала мог появиться релиз предпочтительного типа. Правила выбора со своим ожиданием сохраняют его.",
+	"settings.downloaders.waitTitle": "Ожидание перед захватом",
+	"settings.downloaders.outsideJobs": "Показывать задачи от других приложений",
+	"settings.downloaders.downloadingOff": "Загрузка выключена. Ничего нового не начнётся.",
+	"settings.downloaders.completed": "Завершённые загрузки",
+	"settings.downloaders.completedRemove": "Удалить",
+	"settings.downloaders.completedHide": "Продолжать раздачу, скрыть из HolyArrs",
+	"settings.downloaders.completedKeep": "Оставить и продолжать показывать",
+	"settings.downloaders.folderPaths": "Пути к папкам",
+	"settings.downloaders.colTheirs": "Что видит {app}",
+	"settings.downloaders.colOurs": "Что видит HolyArrs"
 }

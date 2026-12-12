@@ -109,5 +109,19 @@
 	"settings.sources.noLanguage": "പേരിൽ ഭാഷ ഇല്ലാത്തപ്പോൾ",
 	"settings.sources.noLanguageHint": "പേരിൽ ഭാഷയൊന്നും ഇല്ലാത്തപ്പോൾ ഇവിടെയുള്ള ഓരോ റിലീസിലുമുള്ള ഓഡിയോ ഭാഷാ കോഡുകൾ, ഉദാ. uk. ശൂന്യമെങ്കിൽ അത്തരം പേര് ടൈറ്റിലിന്റെ ഒറിജിനൽ ഭാഷയായി വായിക്കും.",
 	"settings.sources.picked": "തിരഞ്ഞെടുത്തു",
-	"settings.sources.pickedTitle": "കഴിഞ്ഞ 30 ദിവസത്തിൽ {n} തിരഞ്ഞെടുത്തു · അവസാന തിരഞ്ഞെടുപ്പ് {pick} · അവസാന ഫലം {result}"
+	"settings.sources.pickedTitle": "കഴിഞ്ഞ 30 ദിവസത്തിൽ {n} തിരഞ്ഞെടുത്തു · അവസാന തിരഞ്ഞെടുപ്പ് {pick} · അവസാന ഫലം {result}",
+	"settings.sources.minAge": "കുറഞ്ഞ പഴക്കം",
+	"settings.sources.minAgeHint": "ഒരു Usenet പോസ്റ്റ് തിരഞ്ഞെടുക്കുന്നതിന് മുമ്പ് എത്ര മിനിറ്റ് ലഭ്യമായിരിക്കണം",
+	"settings.sources.retention": "നിലനിർത്തൽ",
+	"settings.sources.retentionHint": "ദിവസങ്ങൾ; പഴയ Usenet പോസ്റ്റുകൾ ഒഴിവാക്കുന്നു",
+	"settings.sources.maxSize": "പരമാവധി വലിപ്പം",
+	"settings.sources.maxSizeHint": "MB; വലിയ റിലീസുകൾ ഒഴിവാക്കുന്നു",
+	"settings.sources.noLimit": "പരിധിയില്ല",
+	"settings.sources.limitsSaved": "പരിധികൾ സംരക്ഷിച്ചു",
+	"settings.sources.colName": "പേര്",
+	"settings.sources.colType": "തരം",
+	"settings.sources.colPriority": "മുൻഗണന",
+	"settings.sources.colSpeed": "വേഗം",
+	"settings.sources.colPicks": "തിരഞ്ഞെടുപ്പുകൾ",
+	"settings.sources.colActions": "പ്രവർത്തനങ്ങൾ"
 }

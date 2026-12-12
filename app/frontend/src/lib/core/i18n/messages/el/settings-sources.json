@@ -109,5 +109,19 @@
 	"settings.sources.noLanguage": "Όταν το όνομα δεν δείχνει γλώσσα",
 	"settings.sources.noLanguageHint": "Κωδικοί γλωσσών ήχου που έχει κάθε κυκλοφορία εδώ όταν το όνομα δεν δείχνει καμία, π.χ. uk. Κενό διαβάζει το όνομα ως την αρχική γλώσσα του τίτλου.",
 	"settings.sources.picked": "επιλεγμένα",
-	"settings.sources.pickedTitle": "{n} επιλεγμένα τις τελευταίες 30 ημέρες · τελευταία επιλογή {pick} · τελευταίο αποτέλεσμα {result}"
+	"settings.sources.pickedTitle": "{n} επιλεγμένα τις τελευταίες 30 ημέρες · τελευταία επιλογή {pick} · τελευταίο αποτέλεσμα {result}",
+	"settings.sources.minAge": "Ελάχιστη ηλικία",
+	"settings.sources.minAgeHint": "Λεπτά που πρέπει να είναι διαθέσιμη μια ανάρτηση Usenet πριν μπορεί να επιλεγεί",
+	"settings.sources.retention": "Διατήρηση",
+	"settings.sources.retentionHint": "Ημέρες· οι παλαιότερες αναρτήσεις Usenet παραλείπονται",
+	"settings.sources.maxSize": "Μέγιστο μέγεθος",
+	"settings.sources.maxSizeHint": "MB· οι μεγαλύτερες κυκλοφορίες παραλείπονται",
+	"settings.sources.noLimit": "Χωρίς όριο",
+	"settings.sources.limitsSaved": "Τα όρια αποθηκεύτηκαν",
+	"settings.sources.colName": "Όνομα",
+	"settings.sources.colType": "Είδος",
+	"settings.sources.colPriority": "Προτεραιότητα",
+	"settings.sources.colSpeed": "Ταχύτητα",
+	"settings.sources.colPicks": "Επιλογές",
+	"settings.sources.colActions": "Ενέργειες"
 }

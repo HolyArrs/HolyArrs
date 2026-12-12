@@ -177,5 +177,21 @@
 	"settings.downloaders.keyWrongLogin": "SABnzbd nepriėmė šio vartotojo vardo ir slaptažodžio.",
 	"settings.downloaders.keyNotFound": "Nepavyko nuskaityti rakto. Naudokite „Gauti raktą“ ir nukopijuokite jį iš ten.",
 	"settings.downloaders.pluginKind": "Papildinys",
-	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader."
+	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader.",
+	"settings.downloaders.prefer": "Teikti pirmenybę",
+	"settings.downloaders.preferUsenet": "Usenet",
+	"settings.downloaders.preferTorrent": "Torrent",
+	"settings.downloaders.preferNone": "Be pirmenybės",
+	"settings.downloaders.waitOther": "Laukti kitos rūšies",
+	"settings.downloaders.waitOtherHint": "Minutės, kurias laukia kitos rūšies leidimas, kad pirmiau galėtų pasirodyti jūsų pageidaujamos rūšies leidimas. Pasirinkimo taisyklės su savo laukimu jį išlaiko.",
+	"settings.downloaders.waitTitle": "Laukti prieš paimant",
+	"settings.downloaders.outsideJobs": "Rodyti kitų programų atsiųstus darbus",
+	"settings.downloaders.downloadingOff": "Atsisiuntimas išjungtas. Nieko naujo nebus pradėta.",
+	"settings.downloaders.completed": "Baigti atsisiuntimai",
+	"settings.downloaders.completedRemove": "Pašalinti",
+	"settings.downloaders.completedHide": "Toliau dalintis, slėpti HolyArrs",
+	"settings.downloaders.completedKeep": "Palikti ir toliau rodyti",
+	"settings.downloaders.folderPaths": "Aplankų keliai",
+	"settings.downloaders.colTheirs": "Ką mato {app}",
+	"settings.downloaders.colOurs": "Ką mato HolyArrs"
 }

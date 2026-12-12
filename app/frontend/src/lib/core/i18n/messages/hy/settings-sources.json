@@ -109,5 +109,19 @@
 	"settings.sources.noLanguage": "Երբ անունը լեզու ցույց չի տալիս",
 	"settings.sources.noLanguageHint": "Ձայնի լեզվի կոդեր, որոնք ունի այստեղի յուրաքանչյուր թողարկում, երբ անունը լեզու չի նշում, օրինակ՝ uk։ Դատարկի դեպքում այդպիսի անունը համարվում է վերնագրի բնօրինակ լեզվով։",
 	"settings.sources.picked": "ընտրված",
-	"settings.sources.pickedTitle": "Վերջին 30 օրում ընտրված՝ {n} · վերջին ընտրություն՝ {pick} · վերջին արդյունք՝ {result}"
+	"settings.sources.pickedTitle": "Վերջին 30 օրում ընտրված՝ {n} · վերջին ընտրություն՝ {pick} · վերջին արդյունք՝ {result}",
+	"settings.sources.minAge": "Նվազագույն տարիք",
+	"settings.sources.minAgeHint": "Րոպեներ, որքան Usenet գրառումը պետք է հասանելի լինի, մինչև այն կարելի է ընտրել",
+	"settings.sources.retention": "Պահպանում",
+	"settings.sources.retentionHint": "Օրեր; ավելի հին Usenet գրառումները բաց են թողնվում",
+	"settings.sources.maxSize": "Առավելագույն չափ",
+	"settings.sources.maxSizeHint": "ՄԲ; ավելի մեծ թողարկումները բաց են թողնվում",
+	"settings.sources.noLimit": "Առանց սահմանաչափի",
+	"settings.sources.limitsSaved": "Սահմանաչափերը պահպանվեցին",
+	"settings.sources.colName": "Անուն",
+	"settings.sources.colType": "Տեսակ",
+	"settings.sources.colPriority": "Առաջնահերթություն",
+	"settings.sources.colSpeed": "Արագություն",
+	"settings.sources.colPicks": "Ընտրություններ",
+	"settings.sources.colActions": "Գործողություններ"
 }

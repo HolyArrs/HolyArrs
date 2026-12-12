@@ -1447,5 +1447,13 @@
 	"downloads.ot.src.bluray": "Blu-ray",
 	"downloads.ot.src.remux": "Remux",
 	"downloads.ot.src.disc_image": "სრული დისკი",
-	"downloads.pr.traits.audio_description": "აუდიოაღწერა (გახმოვანებული ტრეკი)"
+	"downloads.pr.traits.audio_description": "აუდიოაღწერა (გახმოვანებული ტრეკი)",
+	"downloads.rm.inClient": "ჩამოტვირთვის აპში",
+	"downloads.rm.removeIt": "წაშლა",
+	"downloads.rm.leaveIt": "იქ დატოვება",
+	"downloads.rm.leaveItHint": "{name} ინახავს მას ფაილებთან ერთად; HolyArrs აღარ ადევნებს თვალს.",
+	"downloads.rm.thisRelease": "ეს გამოშვება",
+	"downloads.rm.blockSearch": "დაბლოკვა და ხელახლა ძებნა",
+	"downloads.rm.blockOnly": "მხოლოდ დაბლოკვა",
+	"downloads.rm.noBlock": "არ დაბლოკო"
 }

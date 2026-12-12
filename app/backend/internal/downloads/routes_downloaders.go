@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"errors"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 	"net/http"
 	"strconv"
 	"strings"
@@ -486,6 +487,16 @@ type DownloaderSettings struct {
 	RemoveDeleteFiles bool `json:"remove_delete_files"`
 	RemoveTurnDown    bool `json:"remove_turn_down"`
 	RemoveSearchAgain bool `json:"remove_search_again"`
+	// RemoveInClient is the dialog's start for the Downloader: "remove",
+	// or "leave". RemoveRelease is its start for the Release:
+	// "search" (turn down and search again), "block" or "keep". Read from the
+	// three old keys until first saved.
+	RemoveInClient string `json:"remove_in_client"`
+	RemoveRelease  string `json:"remove_release"`
+	// PreferKind ("usenet", "torrent" or "either") and WaitOtherMinutes are
+	// the simple wait rule; left out of a save, each stays as it is.
+	PreferKind       *string `json:"prefer_kind,omitempty"`
+	WaitOtherMinutes *int    `json:"wait_other_minutes,omitempty"`
 	// Sync is downloads.sync: always "on" now (the background
 	// reader always runs); a saved value is ignored. SABOutside is
 	// downloads.sab_outside; left out of a save, it stays as it is.
@@ -543,6 +554,15 @@ func (a *Web) readDownloaderSettings(ctx context.Context) (DownloaderSettings, e
 			st.RemoveTurnDown = v == "true"
 		case "links/remove_search_again":
 			st.RemoveSearchAgain = v != "false"
+		case "links/remove_in_client":
+			st.RemoveInClient = v
+		case "links/remove_release":
+			st.RemoveRelease = v
+		case "what_to_pick/" + mediafiles.SettingPreferKind:
+			st.PreferKind = &v
+		case "what_to_pick/" + mediafiles.SettingWaitOtherMinutes:
+			m := int(n)
+			st.WaitOtherMinutes = &m
 		case "what_to_pick/try_next_downloader":
 			st.TryNextDownloader = v != "false"
 		case "what_to_pick/" + sources.SettingFailedNothingPasses:
@@ -567,6 +587,32 @@ func (a *Web) readDownloaderSettings(ctx context.Context) (DownloaderSettings, e
 			st.CrawlHours = &n
 		}
 	}
+	if !validInClient(st.RemoveInClient) {
+		// A saved "keep the files" kept them in the Downloader's folder; leaving it there is the safe match.
+		st.RemoveInClient = InClientLeave
+		if st.RemoveDeleteFiles {
+			st.RemoveInClient = InClientRemove
+		}
+	}
+	switch st.RemoveRelease {
+	case "search", "block", "keep":
+	default:
+		// A Release choice a person saved before remove_release; the seeded one is not.
+		var n int
+		_ = a.Store.Read().QueryRowContext(ctx, `SELECT COUNT(*) FROM settings WHERE grp = 'links' AND key = 'remove_turn_down' AND updated_by NOT LIKE '%"system"%'`).Scan(&n)
+		oldRelease := n > 0
+		st.RemoveRelease = "search"
+		if oldRelease && !st.RemoveTurnDown {
+			st.RemoveRelease = "keep"
+		} else if oldRelease && st.RemoveTurnDown {
+			st.RemoveRelease = "block"
+			if st.RemoveSearchAgain {
+				st.RemoveRelease = "search"
+			}
+		}
+	}
+	st.RemoveTurnDown, st.RemoveSearchAgain = st.RemoveRelease != "keep", st.RemoveRelease == "search"
+	st.RemoveDeleteFiles = st.RemoveInClient == InClientRemove
 	mode := ModeOn // any stored value reads as on
 	st.Sync = &mode
 	if st.AutoAdd == nil {
@@ -585,6 +631,13 @@ func (a *Web) readDownloaderSettings(ctx context.Context) (DownloaderSettings, e
 	if st.FailedNothingPasses == nil || *st.FailedNothingPasses != "wait" {
 		ask := "ask"
 		st.FailedNothingPasses = &ask
+	}
+	if st.PreferKind == nil || (*st.PreferKind != "usenet" && *st.PreferKind != "torrent") {
+		either := "either"
+		st.PreferKind = &either
+	}
+	if st.WaitOtherMinutes == nil {
+		st.WaitOtherMinutes = new(int)
 	}
 	if st.AutoDownloads == nil {
 		on := true
@@ -627,6 +680,29 @@ func (a *Web) putDownloaderSettings(w http.ResponseWriter, r *http.Request) {
 		webserver.Fail(w, http.StatusBadRequest, "failed_nothing_passes is ask or wait")
 		return
 	}
+	if in.PreferKind != nil && *in.PreferKind != "usenet" && *in.PreferKind != "torrent" && *in.PreferKind != "either" {
+		webserver.Fail(w, http.StatusBadRequest, "prefer_kind is usenet, torrent or either")
+		return
+	}
+	if in.WaitOtherMinutes != nil && (*in.WaitOtherMinutes < 0 || *in.WaitOtherMinutes > 10080) {
+		webserver.Fail(w, http.StatusBadRequest, "wait_other_minutes is 0 to 10080")
+		return
+	}
+	if in.RemoveInClient != "" && !validInClient(in.RemoveInClient) {
+		webserver.Fail(w, http.StatusBadRequest, `remove_in_client is "remove" or "leave"`)
+		return
+	}
+	switch in.RemoveRelease {
+	case "search", "block", "keep":
+		in.RemoveTurnDown, in.RemoveSearchAgain = in.RemoveRelease != "keep", in.RemoveRelease == "search"
+	case "":
+	default:
+		webserver.Fail(w, http.StatusBadRequest, `remove_release is "search", "block" or "keep"`)
+		return
+	}
+	if in.RemoveInClient != "" {
+		in.RemoveDeleteFiles = in.RemoveInClient == InClientRemove
+	}
 	if msg := deadRuleProblem(in); msg != "" {
 		webserver.Fail(w, http.StatusBadRequest, msg)
 		return
@@ -645,6 +721,18 @@ func (a *Web) putDownloaderSettings(w http.ResponseWriter, r *http.Request) {
 		{"links", "remove_delete_files", strconv.FormatBool(in.RemoveDeleteFiles)},
 		{"links", "remove_turn_down", strconv.FormatBool(in.RemoveTurnDown)},
 		{"links", "remove_search_again", strconv.FormatBool(in.RemoveSearchAgain)},
+	}
+	if in.RemoveInClient != "" {
+		vals = append(vals, struct{ grp, key, value string }{"links", "remove_in_client", in.RemoveInClient})
+	}
+	if in.PreferKind != nil {
+		vals = append(vals, struct{ grp, key, value string }{"what_to_pick", mediafiles.SettingPreferKind, *in.PreferKind})
+	}
+	if in.WaitOtherMinutes != nil {
+		vals = append(vals, struct{ grp, key, value string }{"what_to_pick", mediafiles.SettingWaitOtherMinutes, strconv.Itoa(*in.WaitOtherMinutes)})
+	}
+	if in.RemoveRelease != "" {
+		vals = append(vals, struct{ grp, key, value string }{"links", "remove_release", in.RemoveRelease})
 	}
 	if in.SABOutside != nil {
 		vals = append(vals, struct{ grp, key, value string }{"links", SettingSABOutside, strconv.FormatBool(*in.SABOutside)})
@@ -729,4 +817,8 @@ func probeDial(allowLocal bool) doctor.Dial {
 		return policyDial(outbound.NotMetadata)
 	}
 	return policyDial(outbound.PublicOnly)
+}
+
+func validInClient(v string) bool {
+	return v == InClientRemove || v == InClientLeave
 }

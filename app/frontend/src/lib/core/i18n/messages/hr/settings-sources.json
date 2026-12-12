@@ -109,5 +109,19 @@
 	"settings.sources.noLanguage": "Kad naziv ne navodi jezik",
 	"settings.sources.noLanguageHint": "Kodovi audio jezika koje ima svako izdanje ovdje kad naziv ne navodi nijedan, npr. uk. Prazno čita takav naziv kao izvorni jezik naslova.",
 	"settings.sources.picked": "odabrano",
-	"settings.sources.pickedTitle": "{n} odabrano u zadnjih 30 dana · zadnji odabir {pick} · zadnji rezultat {result}"
+	"settings.sources.pickedTitle": "{n} odabrano u zadnjih 30 dana · zadnji odabir {pick} · zadnji rezultat {result}",
+	"settings.sources.minAge": "Minimalna starost",
+	"settings.sources.minAgeHint": "Minute koliko Usenet objava mora biti dostupna prije nego što se može odabrati",
+	"settings.sources.retention": "Zadržavanje",
+	"settings.sources.retentionHint": "Dani; starije Usenet objave se preskaču",
+	"settings.sources.maxSize": "Najveća veličina",
+	"settings.sources.maxSizeHint": "MB; veća izdanja se preskaču",
+	"settings.sources.noLimit": "Bez ograničenja",
+	"settings.sources.limitsSaved": "Ograničenja spremljena",
+	"settings.sources.colName": "Naziv",
+	"settings.sources.colType": "Vrsta",
+	"settings.sources.colPriority": "Prioritet",
+	"settings.sources.colSpeed": "Brzina",
+	"settings.sources.colPicks": "Odabiri",
+	"settings.sources.colActions": "Radnje"
 }

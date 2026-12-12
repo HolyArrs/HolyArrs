@@ -177,5 +177,21 @@
 	"settings.downloaders.keyWrongLogin": "SABnzbd ያንን የተጠቃሚ ስም እና የይለፍ ቃል አልተቀበለም።",
 	"settings.downloaders.keyNotFound": "ቁልፉን ማንበብ አልተቻለም። ቁልፍ አግኝን ይጠቀሙ እና ከዚያ ይቅዱት።",
 	"settings.downloaders.pluginKind": "ፕለጊን",
-	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader."
+	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader.",
+	"settings.downloaders.prefer": "ምረጥ",
+	"settings.downloaders.preferUsenet": "Usenet",
+	"settings.downloaders.preferTorrent": "ቶረንት",
+	"settings.downloaders.preferNone": "ምርጫ የለም",
+	"settings.downloaders.waitOther": "ሌላውን ዓይነት ጠብቅ",
+	"settings.downloaders.waitOtherHint": "የሌላው ዓይነት ልቀት የሚጠብቀው ደቂቃ፣ የመረጥከው ዓይነት መጀመሪያ እንዲታይ። የራሳቸው መጠበቂያ ያላቸው የመምረጫ ደንቦች ያንን ይይዛሉ።",
+	"settings.downloaders.waitTitle": "ከመውሰድ በፊት ጠብቅ",
+	"settings.downloaders.outsideJobs": "ሌሎች መተግበሪያዎች የላኳቸውን ስራዎች አሳይ",
+	"settings.downloaders.downloadingOff": "ማውረድ ጠፍቷል። ምንም አዲስ አይጀምርም።",
+	"settings.downloaders.completed": "የተጠናቀቁ ውርዶች",
+	"settings.downloaders.completedRemove": "አስወግደው",
+	"settings.downloaders.completedHide": "ማጋራቱን ቀጥል፣ ከHolyArrs ደብቅ",
+	"settings.downloaders.completedKeep": "አቆየውና ማሳየቱን ቀጥል",
+	"settings.downloaders.folderPaths": "የአቃፊ ዱካዎች",
+	"settings.downloaders.colTheirs": "{app} የሚያየው",
+	"settings.downloaders.colOurs": "HolyArrs የሚያየው"
 }

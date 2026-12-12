@@ -1447,5 +1447,13 @@
 	"downloads.ot.src.bluray": "Blu-ray",
 	"downloads.ot.src.remux": "Remux",
 	"downloads.ot.src.disc_image": "القرص كاملًا",
-	"downloads.pr.traits.audio_description": "وصف صوتي (مسار مروي)"
+	"downloads.pr.traits.audio_description": "وصف صوتي (مسار مروي)",
+	"downloads.rm.inClient": "في تطبيق التنزيل",
+	"downloads.rm.removeIt": "أزله",
+	"downloads.rm.leaveIt": "اتركه هناك",
+	"downloads.rm.leaveItHint": "يحتفظ به {name} مع ملفاته؛ ويتوقف HolyArrs عن متابعته.",
+	"downloads.rm.thisRelease": "هذا الإصدار",
+	"downloads.rm.blockSearch": "احظره وابحث مجددًا",
+	"downloads.rm.blockOnly": "احظره فقط",
+	"downloads.rm.noBlock": "لا تحظره"
 }

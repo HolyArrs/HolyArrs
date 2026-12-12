@@ -1447,5 +1447,13 @@
 	"downloads.ot.src.bluray": "Blu-ray",
 	"downloads.ot.src.remux": "Remux",
 	"downloads.ot.src.disc_image": "Cel disk",
-	"downloads.pr.traits.audio_description": "Zvočni opis (pripovedovana sled)"
+	"downloads.pr.traits.audio_description": "Zvočni opis (pripovedovana sled)",
+	"downloads.rm.inClient": "V aplikaciji za prenos",
+	"downloads.rm.removeIt": "Odstrani",
+	"downloads.rm.leaveIt": "Pusti tam",
+	"downloads.rm.leaveItHint": "{name} ga obdrži skupaj z datotekami; HolyArrs ga preneha spremljati.",
+	"downloads.rm.thisRelease": "Ta izdaja",
+	"downloads.rm.blockSearch": "Blokiraj in išči znova",
+	"downloads.rm.blockOnly": "Samo blokiraj",
+	"downloads.rm.noBlock": "Ne blokiraj"
 }

@@ -1447,5 +1447,13 @@
 	"downloads.ot.src.bluray": "Blu-ray",
 	"downloads.ot.src.remux": "Remux",
 	"downloads.ot.src.disc_image": "Tam disk",
-	"downloads.pr.traits.audio_description": "Səsli təsvir (izahlı trek)"
+	"downloads.pr.traits.audio_description": "Səsli təsvir (izahlı trek)",
+	"downloads.rm.inClient": "Yükləmə tətbiqində",
+	"downloads.rm.removeIt": "Sil",
+	"downloads.rm.leaveIt": "Orada saxla",
+	"downloads.rm.leaveItHint": "{name} onu və fayllarını saxlayır; HolyArrs onu izləməyi dayandırır.",
+	"downloads.rm.thisRelease": "Bu buraxılış",
+	"downloads.rm.blockSearch": "Blokla və yenidən axtar",
+	"downloads.rm.blockOnly": "Yalnız blokla",
+	"downloads.rm.noBlock": "Bloklama"
 }

@@ -1447,5 +1447,13 @@
 	"downloads.ot.src.bluray": "Blu-ray",
 	"downloads.ot.src.remux": "Remux",
 	"downloads.ot.src.disc_image": "Buong disc",
-	"downloads.pr.traits.audio_description": "Audio description (may nagsasalaysay na track)"
+	"downloads.pr.traits.audio_description": "Audio description (may nagsasalaysay na track)",
+	"downloads.rm.inClient": "Sa download app",
+	"downloads.rm.removeIt": "Alisin ito",
+	"downloads.rm.leaveIt": "Iwan doon",
+	"downloads.rm.leaveItHint": "Itinatago ito ng {name} kasama ang mga file nito; hindi na ito sinusundan ng HolyArrs.",
+	"downloads.rm.thisRelease": "Ang release na ito",
+	"downloads.rm.blockSearch": "I-block at maghanap ulit",
+	"downloads.rm.blockOnly": "I-block lang",
+	"downloads.rm.noBlock": "Huwag i-block"
 }

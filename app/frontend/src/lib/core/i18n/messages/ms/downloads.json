@@ -1447,5 +1447,13 @@
 	"downloads.ot.src.bluray": "Blu-ray",
 	"downloads.ot.src.remux": "Remux",
 	"downloads.ot.src.disc_image": "Cakera penuh",
-	"downloads.pr.traits.audio_description": "Huraian audio (trek bernaratif)"
+	"downloads.pr.traits.audio_description": "Huraian audio (trek bernaratif)",
+	"downloads.rm.inClient": "Dalam apl muat turun",
+	"downloads.rm.removeIt": "Buang",
+	"downloads.rm.leaveIt": "Biarkan di situ",
+	"downloads.rm.leaveItHint": "{name} menyimpannya bersama failnya; HolyArrs berhenti mengikutinya.",
+	"downloads.rm.thisRelease": "Keluaran ini",
+	"downloads.rm.blockSearch": "Sekat dan cari semula",
+	"downloads.rm.blockOnly": "Sekat sahaja",
+	"downloads.rm.noBlock": "Jangan sekat"
 }

@@ -1447,5 +1447,13 @@
 	"downloads.ot.src.bluray": "Blu-ray",
 	"downloads.ot.src.remux": "Remux",
 	"downloads.ot.src.disc_image": "Толық диск",
-	"downloads.pr.traits.audio_description": "Аудиосипаттама (дауыспен түсіндірме)"
+	"downloads.pr.traits.audio_description": "Аудиосипаттама (дауыспен түсіндірме)",
+	"downloads.rm.inClient": "Жүктеу қолданбасында",
+	"downloads.rm.removeIt": "Өшіру",
+	"downloads.rm.leaveIt": "Сол жерде қалдыру",
+	"downloads.rm.leaveItHint": "{name} оны файлдарымен бірге сақтайды; HolyArrs оны бақылауды тоқтатады.",
+	"downloads.rm.thisRelease": "Бұл шығарылым",
+	"downloads.rm.blockSearch": "Бұғаттап, қайта іздеу",
+	"downloads.rm.blockOnly": "Тек бұғаттау",
+	"downloads.rm.noBlock": "Бұғаттамау"
 }

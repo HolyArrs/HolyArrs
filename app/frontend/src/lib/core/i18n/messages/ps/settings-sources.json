@@ -109,5 +109,19 @@
 	"settings.sources.noLanguage": "کله چې نوم هېڅ ژبه ونه ښيي",
 	"settings.sources.noLanguageHint": "د غږ ژبې کوډونه چې دلته هر Release یې لري کله چې نوم یې هېڅ ونه ښيي، لکه uk. تش داسې نوم د سرلیک اصلي ژبه ګڼي.",
 	"settings.sources.picked": "ټاکل شوې",
-	"settings.sources.pickedTitle": "په وروستیو ۳۰ ورځو کې {n} ټاکل شوې · وروستۍ ټاکنه {pick} · وروستۍ پایله {result}"
+	"settings.sources.pickedTitle": "په وروستیو ۳۰ ورځو کې {n} ټاکل شوې · وروستۍ ټاکنه {pick} · وروستۍ پایله {result}",
+	"settings.sources.minAge": "لږ تر لږه عمر",
+	"settings.sources.minAgeHint": "هغه دقیقې چې د Usenet پوسټ باید شتون ولري مخکې له دې چې وټاکل شي",
+	"settings.sources.retention": "د ساتلو موده",
+	"settings.sources.retentionHint": "ورځې؛ زاړه Usenet پوسټونه پرېښودل کېږي",
+	"settings.sources.maxSize": "تر ټولو لوی اندازه",
+	"settings.sources.maxSizeHint": "MB؛ لویې خپرونې پرېښودل کېږي",
+	"settings.sources.noLimit": "هېڅ حد نشته",
+	"settings.sources.limitsSaved": "حدونه خوندي شول",
+	"settings.sources.colName": "نوم",
+	"settings.sources.colType": "ډول",
+	"settings.sources.colPriority": "لومړیتوب",
+	"settings.sources.colSpeed": "سرعت",
+	"settings.sources.colPicks": "انتخابونه",
+	"settings.sources.colActions": "کړنې"
 }

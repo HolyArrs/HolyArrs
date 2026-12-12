@@ -109,5 +109,19 @@
 	"settings.sources.noLanguage": "នៅពេលឈ្មោះមិនបង្ហាញភាសា",
 	"settings.sources.noLanguageHint": "កូដភាសាសំឡេងដែលគ្រប់ release នៅទីនេះមាន នៅពេលឈ្មោះមិនបង្ហាញ ដូចជា uk។ ទទេអានឈ្មោះបែបនោះជាភាសាដើមរបស់ចំណងជើង។",
 	"settings.sources.picked": "បានជ្រើស",
-	"settings.sources.pickedTitle": "{n} បានជ្រើសក្នុង 30 ថ្ងៃចុងក្រោយ · ការជ្រើសចុងក្រោយ {pick} · លទ្ធផលចុងក្រោយ {result}"
+	"settings.sources.pickedTitle": "{n} បានជ្រើសក្នុង 30 ថ្ងៃចុងក្រោយ · ការជ្រើសចុងក្រោយ {pick} · លទ្ធផលចុងក្រោយ {result}",
+	"settings.sources.minAge": "អាយុអប្បបរមា",
+	"settings.sources.minAgeHint": "ចំនួននាទីដែលការបង្ហោះ Usenet ត្រូវតែមាន មុនពេលអាចជ្រើសរើសវាបាន",
+	"settings.sources.retention": "រយៈពេលរក្សាទុក",
+	"settings.sources.retentionHint": "ថ្ងៃ; ការបង្ហោះ Usenet ចាស់ជាងនេះត្រូវបានរំលង",
+	"settings.sources.maxSize": "ទំហំអតិបរមា",
+	"settings.sources.maxSizeHint": "MB; ការចេញផ្សាយធំជាងនេះត្រូវបានរំលង",
+	"settings.sources.noLimit": "គ្មានដែនកំណត់",
+	"settings.sources.limitsSaved": "បានរក្សាទុកដែនកំណត់",
+	"settings.sources.colName": "ឈ្មោះ",
+	"settings.sources.colType": "ប្រភេទ",
+	"settings.sources.colPriority": "អាទិភាព",
+	"settings.sources.colSpeed": "ល្បឿន",
+	"settings.sources.colPicks": "ការជ្រើសរើស",
+	"settings.sources.colActions": "សកម្មភាព"
 }

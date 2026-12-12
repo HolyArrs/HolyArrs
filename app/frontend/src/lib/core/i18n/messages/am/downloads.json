@@ -1447,5 +1447,13 @@
 	"downloads.ot.src.bluray": "Blu-ray",
 	"downloads.ot.src.remux": "Remux",
 	"downloads.ot.src.disc_image": "ሙሉ ዲስክ",
-	"downloads.pr.traits.audio_description": "የድምፅ ገለጻ (የተተረከ ትራክ)"
+	"downloads.pr.traits.audio_description": "የድምፅ ገለጻ (የተተረከ ትራክ)",
+	"downloads.rm.inClient": "በማውረጃ መተግበሪያው ውስጥ",
+	"downloads.rm.removeIt": "አስወግደው",
+	"downloads.rm.leaveIt": "እዚያው ተወው",
+	"downloads.rm.leaveItHint": "{name} እሱንና ፋይሎቹን ያስቀምጣል፤ HolyArrs መከታተሉን ያቆማል።",
+	"downloads.rm.thisRelease": "ይህ ልቀት",
+	"downloads.rm.blockSearch": "አግደውና እንደገና ፈልግ",
+	"downloads.rm.blockOnly": "አግደው ብቻ",
+	"downloads.rm.noBlock": "አታግደው"
 }

@@ -33,16 +33,25 @@ func (a *Web) removeDownload(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var in struct {
-		DeleteFiles *bool `json:"delete_files"`
-		TurnDown    *bool `json:"turn_down"`
-		SearchAgain *bool `json:"search_again"`
+		DeleteFiles *bool   `json:"delete_files"`
+		TurnDown    *bool   `json:"turn_down"`
+		SearchAgain *bool   `json:"search_again"`
+		InClient    *string `json:"in_client"`
 	}
-	if !webserver.DecodeOptional(w, r, &in, `body is {"delete_files": bool, "turn_down": bool, "search_again": bool}, each optional (defaults in Settings > Downloaders)`) {
+	if !webserver.DecodeOptional(w, r, &in, `body is {"in_client": "remove" | "leave", "delete_files": bool, "turn_down": bool, "search_again": bool}, each optional (defaults in Settings > Downloaders)`) {
 		return
 	}
-	c := RemoveChoice{DeleteFiles: st.RemoveDeleteFiles, TurnDown: st.RemoveTurnDown, SearchAgain: st.RemoveSearchAgain}
+	c := RemoveChoice{DeleteFiles: st.RemoveDeleteFiles, TurnDown: st.RemoveTurnDown, SearchAgain: st.RemoveSearchAgain, InClient: st.RemoveInClient}
 	if in.DeleteFiles != nil {
-		c.DeleteFiles = *in.DeleteFiles
+		// The old body: removed from the Downloader, files as asked.
+		c.DeleteFiles, c.InClient = *in.DeleteFiles, ""
+	}
+	if in.InClient != nil {
+		if !validInClient(*in.InClient) {
+			webserver.Fail(w, http.StatusBadRequest, `in_client is "remove" or "leave"`)
+			return
+		}
+		c.InClient = *in.InClient
 	}
 	if in.TurnDown != nil {
 		c.TurnDown = *in.TurnDown

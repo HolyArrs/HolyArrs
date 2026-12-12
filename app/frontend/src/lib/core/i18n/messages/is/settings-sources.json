@@ -109,5 +109,19 @@
 	"settings.sources.noLanguage": "Þegar nafnið sýnir ekkert tungumál",
 	"settings.sources.noLanguageHint": "Kóðar hljóðtungumála sem hver útgáfa hér hefur þegar nafnið sýnir ekkert, t.d. uk. Autt les slíkt nafn sem upprunalegt tungumál titilsins.",
 	"settings.sources.picked": "valið",
-	"settings.sources.pickedTitle": "{n} valið síðustu 30 daga · síðasta val {pick} · síðasta niðurstaða {result}"
+	"settings.sources.pickedTitle": "{n} valið síðustu 30 daga · síðasta val {pick} · síðasta niðurstaða {result}",
+	"settings.sources.minAge": "Lágmarksaldur",
+	"settings.sources.minAgeHint": "Mínútur sem Usenet-færsla þarf að hafa verið uppi áður en hægt er að velja hana",
+	"settings.sources.retention": "Geymslutími",
+	"settings.sources.retentionHint": "Dagar; eldri Usenet-færslum er sleppt",
+	"settings.sources.maxSize": "Hámarksstærð",
+	"settings.sources.maxSizeHint": "MB; stærri útgáfum er sleppt",
+	"settings.sources.noLimit": "Engin takmörk",
+	"settings.sources.limitsSaved": "Takmörk vistuð",
+	"settings.sources.colName": "Heiti",
+	"settings.sources.colType": "Gerð",
+	"settings.sources.colPriority": "Forgangur",
+	"settings.sources.colSpeed": "Hraði",
+	"settings.sources.colPicks": "Val",
+	"settings.sources.colActions": "Aðgerðir"
 }

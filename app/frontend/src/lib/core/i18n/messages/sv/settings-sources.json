@@ -109,5 +109,19 @@
 	"settings.sources.noLanguage": "När namnet inte anger språk",
 	"settings.sources.noLanguageHint": "Koder för ljudspråk som varje release här har när namnet inte anger något, t.ex. uk. Tomt läser ett sådant namn som titelns originalspråk.",
 	"settings.sources.picked": "valda",
-	"settings.sources.pickedTitle": "{n} valda de senaste 30 dagarna · senast vald {pick} · senaste resultat {result}"
+	"settings.sources.pickedTitle": "{n} valda de senaste 30 dagarna · senast vald {pick} · senaste resultat {result}",
+	"settings.sources.minAge": "Minsta ålder",
+	"settings.sources.minAgeHint": "Minuter ett Usenet-inlägg måste ha legat uppe innan det kan väljas",
+	"settings.sources.retention": "Lagringstid",
+	"settings.sources.retentionHint": "Dagar; äldre Usenet-inlägg hoppas över",
+	"settings.sources.maxSize": "Största storlek",
+	"settings.sources.maxSizeHint": "MB; större utgåvor hoppas över",
+	"settings.sources.noLimit": "Ingen gräns",
+	"settings.sources.limitsSaved": "Gränser sparade",
+	"settings.sources.colName": "Namn",
+	"settings.sources.colType": "Typ",
+	"settings.sources.colPriority": "Prioritet",
+	"settings.sources.colSpeed": "Hastighet",
+	"settings.sources.colPicks": "Val",
+	"settings.sources.colActions": "Åtgärder"
 }

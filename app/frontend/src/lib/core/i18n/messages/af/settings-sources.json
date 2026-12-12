@@ -109,5 +109,19 @@
 	"settings.sources.noLanguage": "As 'n naam geen taal wys nie",
 	"settings.sources.noLanguageHint": "Klanktaalkodes wat elke release hier dra as sy naam niks wys nie, soos uk. Leeg lees so 'n naam as die titel se oorspronklike taal.",
 	"settings.sources.picked": "gekies",
-	"settings.sources.pickedTitle": "{n} gekies in die laaste 30 dae · laaste keuse {pick} · laaste resultaat {result}"
+	"settings.sources.pickedTitle": "{n} gekies in die laaste 30 dae · laaste keuse {pick} · laaste resultaat {result}",
+	"settings.sources.minAge": "Minimum ouderdom",
+	"settings.sources.minAgeHint": "Minute wat 'n Usenet-plasing aanlyn moet wees voordat dit gekies kan word",
+	"settings.sources.retention": "Bewaring",
+	"settings.sources.retentionHint": "Dae; ouer Usenet-plasings word oorgeslaan",
+	"settings.sources.maxSize": "Maksimum grootte",
+	"settings.sources.maxSizeHint": "MB; groter vrystellings word oorgeslaan",
+	"settings.sources.noLimit": "Geen limiet",
+	"settings.sources.limitsSaved": "Limiete gestoor",
+	"settings.sources.colName": "Naam",
+	"settings.sources.colType": "Soort",
+	"settings.sources.colPriority": "Prioriteit",
+	"settings.sources.colSpeed": "Spoed",
+	"settings.sources.colPicks": "Keuses",
+	"settings.sources.colActions": "Aksies"
 }

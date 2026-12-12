@@ -177,5 +177,21 @@
 	"settings.downloaders.keyWrongLogin": "Το SABnzbd δεν δέχτηκε αυτό το όνομα χρήστη και κωδικό.",
 	"settings.downloaders.keyNotFound": "Δεν ήταν δυνατή η ανάγνωση του κλειδιού. Χρησιμοποιήστε «Λήψη κλειδιού» και αντιγράψτε το από εκεί.",
 	"settings.downloaders.pluginKind": "Πρόσθετο",
-	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader."
+	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader.",
+	"settings.downloaders.prefer": "Προτίμηση",
+	"settings.downloaders.preferUsenet": "Usenet",
+	"settings.downloaders.preferTorrent": "Torrent",
+	"settings.downloaders.preferNone": "Καμία προτίμηση",
+	"settings.downloaders.waitOther": "Αναμονή για το άλλο είδος",
+	"settings.downloaders.waitOtherHint": "Λεπτά που περιμένει μια κυκλοφορία του άλλου είδους, ώστε να εμφανιστεί πρώτα μία του είδους που προτιμάς. Οι κανόνες επιλογής με δική τους αναμονή την κρατούν.",
+	"settings.downloaders.waitTitle": "Αναμονή πριν τη λήψη",
+	"settings.downloaders.outsideJobs": "Εμφάνιση εργασιών από άλλες εφαρμογές",
+	"settings.downloaders.downloadingOff": "Οι λήψεις είναι απενεργοποιημένες. Τίποτα νέο δεν θα ξεκινήσει.",
+	"settings.downloaders.completed": "Ολοκληρωμένες λήψεις",
+	"settings.downloaders.completedRemove": "Αφαίρεσέ το",
+	"settings.downloaders.completedHide": "Συνέχισε το seeding, κρύψ' το από το HolyArrs",
+	"settings.downloaders.completedKeep": "Κράτα το και συνέχισε να το δείχνεις",
+	"settings.downloaders.folderPaths": "Διαδρομές φακέλων",
+	"settings.downloaders.colTheirs": "Τι βλέπει το {app}",
+	"settings.downloaders.colOurs": "Τι βλέπει το HolyArrs"
 }

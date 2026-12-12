@@ -38,6 +38,11 @@ type SearchSettings struct {
 	ImportSizeFloors       bool `json:"import_size_floors"`        // the fixed least sizes at import and the judged-size check; off leaves empty files and the sizes set above
 	HoldUnknownReleases    bool `json:"hold_unknown_releases"`     // automatic searches hold a Release of unknown size or dates for a person; off warns only
 	EpisodeDefaultMinutes  int  `json:"episode_default_minutes"`   // length taken for an episode of unknown length by the size floor; 1 to 240
+	// Indexer limits, 0 for none: a Usenet post younger than MinimumAgeMinutes
+	// or older than RetentionDays is refused, as is any Release over MaximumSizeMB.
+	MinimumAgeMinutes int `json:"minimum_age_minutes"` // 0 to 1440
+	RetentionDays     int `json:"retention_days"`      // 0 to 36500
+	MaximumSizeMB     int `json:"maximum_size_mb"`     // 0 to 10000000
 }
 
 func (h *Handlers) readSearchSettings(ctx context.Context) (SearchSettings, error) {
@@ -81,6 +86,8 @@ func (h *Handlers) readSearchSettings(ctx context.Context) (SearchSettings, erro
 	st.ImportMinTrackKB, _ = strconv.Atoi(Setting(ctx, db, "import_min_track_kb"))
 	st.ImportSizeFloors = Setting(ctx, db, SettingImportFloors) != "false"
 	st.HoldUnknownReleases, st.EpisodeDefaultMinutes = ch.HoldUnknown, ch.EpisodeMinutes
+	l := readIndexerLimits(ctx, db)
+	st.MinimumAgeMinutes, st.RetentionDays, st.MaximumSizeMB = l.minAge, l.retention, l.maxSize
 	return st, nil
 }
 
@@ -141,6 +148,10 @@ func (h *Handlers) putSearchSettings(w http.ResponseWriter, r *http.Request) {
 	}
 	if in.MissingSearchCount < 0 || in.MissingSearchCount > 500 {
 		webserver.Fail(w, http.StatusBadRequest, "missing_search_count is 0 (off) to 500")
+		return
+	}
+	if in.MinimumAgeMinutes < 0 || in.MinimumAgeMinutes > 1440 || in.RetentionDays < 0 || in.RetentionDays > 36500 || in.MaximumSizeMB < 0 || in.MaximumSizeMB > 10000000 {
+		webserver.Fail(w, http.StatusBadRequest, "minimum_age_minutes is 0 to 1440, retention_days 0 to 36500 and maximum_size_mb 0 to 10000000")
 		return
 	}
 	err = h.Store.Write(r.Context(), func(tx *sql.Tx) error { return saveSearchSettings(tx, in, actorOf(r), time.Now()) })

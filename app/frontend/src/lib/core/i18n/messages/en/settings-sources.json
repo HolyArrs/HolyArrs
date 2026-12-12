@@ -109,5 +109,19 @@
 	"settings.sources.noLanguage": "When a name shows no language",
 	"settings.sources.noLanguageHint": "Audio language codes every release here carries when its name shows none, like uk. Empty reads such a name as the title's original language.",
 	"settings.sources.picked": "picked",
-	"settings.sources.pickedTitle": "{n} picked in the last 30 days · last pick {pick} · last result {result}"
+	"settings.sources.pickedTitle": "{n} picked in the last 30 days · last pick {pick} · last result {result}",
+	"settings.sources.minAge": "Minimum age",
+	"settings.sources.minAgeHint": "Minutes a Usenet post must be up before it can be picked",
+	"settings.sources.retention": "Retention",
+	"settings.sources.retentionHint": "Days; older Usenet posts are skipped",
+	"settings.sources.maxSize": "Maximum size",
+	"settings.sources.maxSizeHint": "MB; bigger releases are skipped",
+	"settings.sources.noLimit": "No limit",
+	"settings.sources.limitsSaved": "Limits saved",
+	"settings.sources.colName": "Name",
+	"settings.sources.colType": "Type",
+	"settings.sources.colPriority": "Priority",
+	"settings.sources.colSpeed": "Speed",
+	"settings.sources.colPicks": "Picks",
+	"settings.sources.colActions": "Actions"
 }

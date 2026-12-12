@@ -1447,5 +1447,13 @@
 	"downloads.ot.src.bluray": "Blu-ray",
 	"downloads.ot.src.remux": "Remux",
 	"downloads.ot.src.disc_image": "Disc sencer",
-	"downloads.pr.traits.audio_description": "Audiodescripció (pista narrada)"
+	"downloads.pr.traits.audio_description": "Audiodescripció (pista narrada)",
+	"downloads.rm.inClient": "A l'aplicació de baixades",
+	"downloads.rm.removeIt": "Elimina-ho",
+	"downloads.rm.leaveIt": "Deixa-ho allà",
+	"downloads.rm.leaveItHint": "{name} el conserva amb els seus fitxers; HolyArrs deixa de seguir-lo.",
+	"downloads.rm.thisRelease": "Aquesta versió",
+	"downloads.rm.blockSearch": "Bloqueja-ho i torna a cercar",
+	"downloads.rm.blockOnly": "Només bloqueja-ho",
+	"downloads.rm.noBlock": "No ho bloquegis"
 }

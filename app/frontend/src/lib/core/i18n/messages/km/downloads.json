@@ -1447,5 +1447,13 @@
 	"downloads.ot.src.bluray": "Blu-ray",
 	"downloads.ot.src.remux": "Remux",
 	"downloads.ot.src.disc_image": "ឌីសពេញ",
-	"downloads.pr.traits.audio_description": "ការពិពណ៌នាជាសំឡេង (បទមានអ្នកនិទាន)"
+	"downloads.pr.traits.audio_description": "ការពិពណ៌នាជាសំឡេង (បទមានអ្នកនិទាន)",
+	"downloads.rm.inClient": "នៅក្នុងកម្មវិធីទាញយក",
+	"downloads.rm.removeIt": "ដកវាចេញ",
+	"downloads.rm.leaveIt": "ទុកវានៅទីនោះ",
+	"downloads.rm.leaveItHint": "{name} រក្សាវា និងឯកសាររបស់វា; HolyArrs ឈប់តាមដានវា។",
+	"downloads.rm.thisRelease": "ការចេញផ្សាយនេះ",
+	"downloads.rm.blockSearch": "បិទវា ហើយស្វែងរកម្តងទៀត",
+	"downloads.rm.blockOnly": "បិទវាតែប៉ុណ្ណោះ",
+	"downloads.rm.noBlock": "កុំបិទវា"
 }

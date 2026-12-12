@@ -177,5 +177,21 @@
 	"settings.downloaders.keyWrongLogin": "SABnzbd tidak menerima nama pengguna dan kata laluan itu.",
 	"settings.downloaders.keyNotFound": "Tidak dapat membaca kunci. Gunakan Dapatkan kunci dan salin dari situ.",
 	"settings.downloaders.pluginKind": "Pemalam",
-	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader."
+	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader.",
+	"settings.downloaders.prefer": "Utamakan",
+	"settings.downloaders.preferUsenet": "Usenet",
+	"settings.downloaders.preferTorrent": "Torrent",
+	"settings.downloaders.preferNone": "Tiada keutamaan",
+	"settings.downloaders.waitOther": "Tunggu jenis yang lain",
+	"settings.downloaders.waitOtherHint": "Minit keluaran jenis lain menunggu, supaya keluaran jenis yang anda utamakan boleh muncul dahulu. Peraturan pilihan dengan masa tunggu sendiri mengekalkannya.",
+	"settings.downloaders.waitTitle": "Tunggu sebelum mengambil",
+	"settings.downloaders.outsideJobs": "Tunjukkan kerja yang dihantar apl lain",
+	"settings.downloaders.downloadingOff": "Muat turun dimatikan. Tiada yang baharu akan bermula.",
+	"settings.downloaders.completed": "Muat turun selesai",
+	"settings.downloaders.completedRemove": "Buang",
+	"settings.downloaders.completedHide": "Terus seeding, sembunyikan daripada HolyArrs",
+	"settings.downloaders.completedKeep": "Simpan dan terus tunjukkan",
+	"settings.downloaders.folderPaths": "Laluan folder",
+	"settings.downloaders.colTheirs": "Apa yang {app} lihat",
+	"settings.downloaders.colOurs": "Apa yang HolyArrs lihat"
 }

@@ -109,5 +109,19 @@
 	"settings.sources.noLanguage": "Cando un nome non mostra idioma",
 	"settings.sources.noLanguageHint": "Códigos de idioma de audio que leva aquí cada release cando o seu nome non mostra ningún, como uk. Baleiro le ese nome como o idioma orixinal do título.",
 	"settings.sources.picked": "escollidos",
-	"settings.sources.pickedTitle": "{n} escollidos nos últimos 30 días · última escolla {pick} · último resultado {result}"
+	"settings.sources.pickedTitle": "{n} escollidos nos últimos 30 días · última escolla {pick} · último resultado {result}",
+	"settings.sources.minAge": "Antigüidade mínima",
+	"settings.sources.minAgeHint": "Minutos que unha publicación de Usenet debe estar dispoñible antes de poder escollerse",
+	"settings.sources.retention": "Retención",
+	"settings.sources.retentionHint": "Días; as publicacións de Usenet máis antigas omítense",
+	"settings.sources.maxSize": "Tamaño máximo",
+	"settings.sources.maxSizeHint": "MB; as versións máis grandes omítense",
+	"settings.sources.noLimit": "Sen límite",
+	"settings.sources.limitsSaved": "Límites gardados",
+	"settings.sources.colName": "Nome",
+	"settings.sources.colType": "Tipo",
+	"settings.sources.colPriority": "Prioridade",
+	"settings.sources.colSpeed": "Velocidade",
+	"settings.sources.colPicks": "Escollas",
+	"settings.sources.colActions": "Accións"
 }

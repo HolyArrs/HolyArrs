@@ -1447,5 +1447,13 @@
 	"downloads.ot.src.bluray": "Blu-ray",
 	"downloads.ot.src.remux": "Remux",
 	"downloads.ot.src.disc_image": "Disk penuh",
-	"downloads.pr.traits.audio_description": "Deskripsi audio (trek bernarasi)"
+	"downloads.pr.traits.audio_description": "Deskripsi audio (trek bernarasi)",
+	"downloads.rm.inClient": "Di aplikasi unduhan",
+	"downloads.rm.removeIt": "Hapus",
+	"downloads.rm.leaveIt": "Biarkan di sana",
+	"downloads.rm.leaveItHint": "{name} menyimpannya beserta filenya; HolyArrs berhenti mengikutinya.",
+	"downloads.rm.thisRelease": "Rilis ini",
+	"downloads.rm.blockSearch": "Blokir dan cari lagi",
+	"downloads.rm.blockOnly": "Blokir saja",
+	"downloads.rm.noBlock": "Jangan blokir"
 }

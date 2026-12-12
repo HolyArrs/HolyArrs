@@ -177,5 +177,21 @@
 	"settings.downloaders.keyWrongLogin": "SABnzbd neprijal toto používateľské meno a heslo.",
 	"settings.downloaders.keyNotFound": "Kľúč sa nepodarilo prečítať. Použite Získať kľúč a skopírujte ho odtiaľ.",
 	"settings.downloaders.pluginKind": "Doplnok",
-	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader."
+	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader.",
+	"settings.downloaders.prefer": "Uprednostniť",
+	"settings.downloaders.preferUsenet": "Usenet",
+	"settings.downloaders.preferTorrent": "Torrent",
+	"settings.downloaders.preferNone": "Bez preferencie",
+	"settings.downloaders.waitOther": "Počkať na druhý typ",
+	"settings.downloaders.waitOtherHint": "Koľko minút čaká vydanie druhého typu, aby sa najprv mohlo objaviť vydanie typu, ktorý uprednostňujete. Pravidlá výberu s vlastným čakaním si ho ponechajú.",
+	"settings.downloaders.waitTitle": "Čakať pred stiahnutím",
+	"settings.downloaders.outsideJobs": "Zobraziť úlohy odoslané inými aplikáciami",
+	"settings.downloaders.downloadingOff": "Sťahovanie je vypnuté. Nič nové sa nespustí.",
+	"settings.downloaders.completed": "Dokončené sťahovania",
+	"settings.downloaders.completedRemove": "Odstrániť",
+	"settings.downloaders.completedHide": "Ďalej zdieľať, skryť z HolyArrs",
+	"settings.downloaders.completedKeep": "Ponechať a ďalej zobrazovať",
+	"settings.downloaders.folderPaths": "Cesty k priečinkom",
+	"settings.downloaders.colTheirs": "Čo vidí {app}",
+	"settings.downloaders.colOurs": "Čo vidí HolyArrs"
 }

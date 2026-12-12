@@ -177,5 +177,21 @@
 	"settings.downloaders.keyWrongLogin": "SABnzbd nije prihvatio to korisničko ime i lozinku.",
 	"settings.downloaders.keyNotFound": "Ključ se ne može pročitati. Koristi Uzmi ključ i kopiraj ga odatle.",
 	"settings.downloaders.pluginKind": "Dodatak",
-	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader."
+	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader.",
+	"settings.downloaders.prefer": "Prednost",
+	"settings.downloaders.preferUsenet": "Usenet",
+	"settings.downloaders.preferTorrent": "Torrent",
+	"settings.downloaders.preferNone": "Bez prednosti",
+	"settings.downloaders.waitOther": "Čekaj drugu vrstu",
+	"settings.downloaders.waitOtherHint": "Minute koliko izdanje druge vrste čeka, kako bi se prvo moglo pojaviti izdanje vrste kojoj daješ prednost. Pravila izbora s vlastitim čekanjem zadržavaju svoje.",
+	"settings.downloaders.waitTitle": "Čekaj prije preuzimanja",
+	"settings.downloaders.outsideJobs": "Prikaži poslove koje su poslale druge aplikacije",
+	"settings.downloaders.downloadingOff": "Preuzimanje je isključeno. Ništa novo neće početi.",
+	"settings.downloaders.completed": "Završena preuzimanja",
+	"settings.downloaders.completedRemove": "Ukloni ga",
+	"settings.downloaders.completedHide": "Nastavi dijeliti, sakrij iz HolyArrs",
+	"settings.downloaders.completedKeep": "Zadrži ga i nastavi prikazivati",
+	"settings.downloaders.folderPaths": "Putanje mapa",
+	"settings.downloaders.colTheirs": "Šta vidi {app}",
+	"settings.downloaders.colOurs": "Šta vidi HolyArrs"
 }

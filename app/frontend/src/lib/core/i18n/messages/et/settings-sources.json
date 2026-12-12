@@ -109,5 +109,19 @@
 	"settings.sources.noLanguage": "Kui nimi keelt ei näita",
 	"settings.sources.noLanguageHint": "Helikeelte koodid, mis igal väljalaskel siin on, kui nimi keelt ei näita, nt uk. Tühi loeb sellise nime pealkirja algkeeleks.",
 	"settings.sources.picked": "valitud",
-	"settings.sources.pickedTitle": "{n} valitud viimase 30 päevaga · viimane valik {pick} · viimane tulemus {result}"
+	"settings.sources.pickedTitle": "{n} valitud viimase 30 päevaga · viimane valik {pick} · viimane tulemus {result}",
+	"settings.sources.minAge": "Minimaalne vanus",
+	"settings.sources.minAgeHint": "Minutid, mille Usenet-postitus peab üleval olema, enne kui seda saab valida",
+	"settings.sources.retention": "Säilitusaeg",
+	"settings.sources.retentionHint": "Päevad; vanemad Usenet-postitused jäetakse vahele",
+	"settings.sources.maxSize": "Maksimaalne suurus",
+	"settings.sources.maxSizeHint": "MB; suuremad väljalasked jäetakse vahele",
+	"settings.sources.noLimit": "Piirang puudub",
+	"settings.sources.limitsSaved": "Piirangud salvestatud",
+	"settings.sources.colName": "Nimi",
+	"settings.sources.colType": "Liik",
+	"settings.sources.colPriority": "Prioriteet",
+	"settings.sources.colSpeed": "Kiirus",
+	"settings.sources.colPicks": "Valikud",
+	"settings.sources.colActions": "Toimingud"
 }

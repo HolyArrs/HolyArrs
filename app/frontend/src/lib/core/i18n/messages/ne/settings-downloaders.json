@@ -177,5 +177,21 @@
 	"settings.downloaders.keyWrongLogin": "SABnzbd ले त्यो प्रयोगकर्ता नाम र पासवर्ड स्वीकारेन।",
 	"settings.downloaders.keyNotFound": "कुञ्जी पढ्न सकिएन। 'कुञ्जी लिनुहोस्' प्रयोग गरेर त्यहाँबाट कपी गर्नुहोस्।",
 	"settings.downloaders.pluginKind": "प्लगइन",
-	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader."
+	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader.",
+	"settings.downloaders.prefer": "प्राथमिकता",
+	"settings.downloaders.preferUsenet": "Usenet",
+	"settings.downloaders.preferTorrent": "टोरेन्ट",
+	"settings.downloaders.preferNone": "कुनै प्राथमिकता छैन",
+	"settings.downloaders.waitOther": "अर्को किसिमको पर्खनुहोस्",
+	"settings.downloaders.waitOtherHint": "अर्को किसिमको रिलिजले पर्खने मिनेट, ताकि तपाईंले रुचाउने किसिमको पहिले देखिन सकोस्। आफ्नै पर्खाइ भएका छनोट नियमहरूले त्यही राख्छन्।",
+	"settings.downloaders.waitTitle": "लिनुअघि पर्खनुहोस्",
+	"settings.downloaders.outsideJobs": "अन्य एपहरूले पठाएका कामहरू देखाउनुहोस्",
+	"settings.downloaders.downloadingOff": "डाउनलोड बन्द छ। केही नयाँ सुरु हुँदैन।",
+	"settings.downloaders.completed": "पूरा भएका डाउनलोडहरू",
+	"settings.downloaders.completedRemove": "यसलाई हटाउनुहोस्",
+	"settings.downloaders.completedHide": "सिड गरिरहनुहोस्, HolyArrs बाट लुकाउनुहोस्",
+	"settings.downloaders.completedKeep": "राख्नुहोस् र देखाइरहनुहोस्",
+	"settings.downloaders.folderPaths": "फोल्डर पाथहरू",
+	"settings.downloaders.colTheirs": "{app} ले के देख्छ",
+	"settings.downloaders.colOurs": "HolyArrs ले के देख्छ"
 }

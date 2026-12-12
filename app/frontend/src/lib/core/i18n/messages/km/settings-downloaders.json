@@ -177,5 +177,21 @@
 	"settings.downloaders.keyWrongLogin": "SABnzbd មិនទទួលយកឈ្មោះអ្នកប្រើ និងពាក្យសម្ងាត់នោះទេ។",
 	"settings.downloaders.keyNotFound": "មិនអាចអាន key បាន។ ប្រើ Get key ហើយចម្លងវាពីទីនោះ។",
 	"settings.downloaders.pluginKind": "Plugin",
-	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader."
+	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader.",
+	"settings.downloaders.prefer": "ចូលចិត្ត",
+	"settings.downloaders.preferUsenet": "Usenet",
+	"settings.downloaders.preferTorrent": "តូរ៉េន",
+	"settings.downloaders.preferNone": "គ្មានចំណូលចិត្ត",
+	"settings.downloaders.waitOther": "រង់ចាំប្រភេទផ្សេង",
+	"settings.downloaders.waitOtherHint": "ចំនួននាទីដែលការចេញផ្សាយប្រភេទផ្សេងរង់ចាំ ដើម្បីឱ្យប្រភេទដែលអ្នកចូលចិត្តអាចបង្ហាញមុន។ ច្បាប់ជ្រើសរើសដែលមានការរង់ចាំផ្ទាល់ខ្លួនរក្សាវាទុក។",
+	"settings.downloaders.waitTitle": "រង់ចាំមុនពេលយក",
+	"settings.downloaders.outsideJobs": "បង្ហាញការងារដែលកម្មវិធីផ្សេងបានផ្ញើ",
+	"settings.downloaders.downloadingOff": "ការទាញយកត្រូវបានបិទ។ គ្មានអ្វីថ្មីនឹងចាប់ផ្តើមទេ។",
+	"settings.downloaders.completed": "ការទាញយកដែលបានបញ្ចប់",
+	"settings.downloaders.completedRemove": "ដកវាចេញ",
+	"settings.downloaders.completedHide": "បន្ត seed លាក់ពី HolyArrs",
+	"settings.downloaders.completedKeep": "រក្សាទុក ហើយបន្តបង្ហាញ",
+	"settings.downloaders.folderPaths": "ផ្លូវថត",
+	"settings.downloaders.colTheirs": "អ្វីដែល {app} ឃើញ",
+	"settings.downloaders.colOurs": "អ្វីដែល HolyArrs ឃើញ"
 }

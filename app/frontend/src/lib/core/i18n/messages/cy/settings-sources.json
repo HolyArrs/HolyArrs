@@ -109,5 +109,19 @@
 	"settings.sources.noLanguage": "Pan nad yw enw'n dangos iaith",
 	"settings.sources.noLanguageHint": "Codau iaith sain y mae pob release yma'n eu cario pan nad yw ei enw'n dangos dim, fel uk. Mae gwag yn darllen enw o'r fath fel iaith wreiddiol y teitl.",
 	"settings.sources.picked": "wedi'u dewis",
-	"settings.sources.pickedTitle": "{n} wedi'u dewis yn y 30 diwrnod diwethaf · dewis olaf {pick} · canlyniad olaf {result}"
+	"settings.sources.pickedTitle": "{n} wedi'u dewis yn y 30 diwrnod diwethaf · dewis olaf {pick} · canlyniad olaf {result}",
+	"settings.sources.minAge": "Oed lleiaf",
+	"settings.sources.minAgeHint": "Munudau mae'n rhaid i neges Usenet fod i fyny cyn y gellir ei dewis",
+	"settings.sources.retention": "Cadw",
+	"settings.sources.retentionHint": "Dyddiau; caiff negeseuon Usenet hŷn eu hepgor",
+	"settings.sources.maxSize": "Maint mwyaf",
+	"settings.sources.maxSizeHint": "MB; caiff rhyddhadau mwy eu hepgor",
+	"settings.sources.noLimit": "Dim terfyn",
+	"settings.sources.limitsSaved": "Terfynau wedi'u cadw",
+	"settings.sources.colName": "Enw",
+	"settings.sources.colType": "Math",
+	"settings.sources.colPriority": "Blaenoriaeth",
+	"settings.sources.colSpeed": "Cyflymder",
+	"settings.sources.colPicks": "Dewisiadau",
+	"settings.sources.colActions": "Gweithredoedd"
 }

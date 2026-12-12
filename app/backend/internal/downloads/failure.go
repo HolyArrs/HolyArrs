@@ -43,7 +43,21 @@ type RemoveChoice struct {
 	DeleteFiles bool `json:"delete_files"`
 	TurnDown    bool `json:"turn_down"`
 	SearchAgain bool `json:"search_again"`
+	// InClient is what happens in the Downloader: "remove" (with its files)
+	// or "leave". Empty keeps the old way: removed, files as DeleteFiles says.
+	InClient string `json:"in_client,omitempty"`
 }
+
+// stays reports whether the download stays in the Downloader.
+func (c RemoveChoice) stays() bool {
+	return c.InClient == InClientLeave
+}
+
+// The Remove dialog's choices for the Downloader.
+const (
+	InClientRemove = "remove"
+	InClientLeave  = "leave"
+)
 
 // MarkFailed fails an active download by hand. who is shown in the reason.
 func (m *Manager) MarkFailed(ctx context.Context, downloadID int64, by domain.Actor, who string) error {
@@ -138,6 +152,9 @@ func (m *Manager) RemoveSaid(ctx context.Context, downloadID int64, c RemoveChoi
 	if d.State == "cleaned" {
 		// Already removed here: only a removal still waiting on the
 		// Downloader is asked again, with the files as now chosen.
+		if c.stays() {
+			return "", ErrNotActive
+		}
 		note, err := m.RetryRemoval(ctx, d.ID, c.DeleteFiles)
 		if errors.Is(err, ErrNoRemoval) {
 			err = ErrNotActive
@@ -166,6 +183,12 @@ func (m *Manager) RemoveSaid(ctx context.Context, downloadID int64, c RemoveChoi
 	// removing it here would end HolyArrs' record while it goes on there.
 	if isActive(d.State) && !gone && readOnlyFor(dr) {
 		return "", ErrDownloaderReadOnly
+	}
+	switch c.InClient {
+	case InClientRemove:
+		c.DeleteFiles = true
+	case InClientLeave:
+		c.DeleteFiles = false
 	}
 	kept, later := "", false
 	if finishedState(d.State) && !gone {
@@ -296,7 +319,10 @@ func (m *Manager) RemoveSaid(ctx context.Context, downloadID int64, c RemoveChoi
 	} else {
 		m.eventWith(ctx, &next, "download_removed", said, extra)
 	}
-	if !gone && !later {
+	switch {
+	case gone || later:
+	case c.InClient == InClientLeave:
+	default:
 		note = m.removeFromClient(ctx, dr, d.ID, &next, c.DeleteFiles)
 	}
 	for _, sid := range freed {
