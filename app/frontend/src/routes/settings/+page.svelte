@@ -16,7 +16,7 @@
 	import { goto, preloadData } from '$app/navigation';
 	import { onMount, tick } from 'svelte';
 	import { to } from '#lib/core/paths.ts';
-	import { groupPath, grouped, groups as allGroups, sections as all, visible } from '#lib/core/settings.ts';
+	import { groupAt, groupPath, grouped, groups as allGroups, sections as all, visible } from '#lib/core/settings.ts';
 	import { session } from '#lib/core/session.svelte.ts';
 	import { settingsFind } from '#lib/core/settings-find.svelte.ts';
 
@@ -129,7 +129,7 @@
 							<SettingsTile icon={s?.icon ?? 'settings'} tint={s?.tint ?? 'gray'} />
 							<span class="setting-copy">
 								<strong>{entryLabel(r)}</strong>
-								<span>{r.href === '/settings/logs' ? t('settings.home.statusLogs') : r.anchor ? `${groupLabel(r.href)} › ${s?.label ?? ''}${r.advanced ? ' › ' + t('settings.home.advanced') : ''}` : t('settings.home.page', { group: groupLabel(r.href) })}</span>
+								<span>{r.href === '/settings/logs' ? t('settings.home.statusLogs') : r.anchor ? `${groupLabel(r.href)} › ${s?.label ?? ''}${r.advanced ? ' › ' + t('settings.home.advanced') : ''}` : (groupAt(r.href)?.line ?? t('settings.home.page', { group: groupLabel(r.href) }))}</span>
 							</span>
 							<Icon name="chevronRight" size={16} />
 						</a>
