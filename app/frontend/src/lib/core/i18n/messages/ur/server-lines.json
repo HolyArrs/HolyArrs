@@ -2578,5 +2578,7 @@
 	"server.health.run-clean-up-rules": "صفائی کے قواعد چلائیں",
 	"server.health.search-for-missing": "غائب چیزیں تلاش کریں",
 	"server.health.try-held-releases-again": "روکی گئی ریلیزز دوبارہ آزمائیں",
-	"server.health.undo-import": "درآمد واپس لیں"
+	"server.health.undo-import": "درآمد واپس لیں",
+	"server.health.the-downloader-stalled-and-has-not": "ڈاؤن لوڈر {name} رک گیا ہے اور تب سے آگے نہیں بڑھا",
+	"server.downloads.moved-to-after-its-file-was-2": "فائل بدلنے کے بعد {name} کو {cat} پر منتقل کیا"
 }

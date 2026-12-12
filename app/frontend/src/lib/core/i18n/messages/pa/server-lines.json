@@ -2578,5 +2578,7 @@
 	"server.health.run-clean-up-rules": "ਸਫ਼ਾਈ ਨਿਯਮ ਚਲਾਓ",
 	"server.health.search-for-missing": "ਗੁੰਮ ਲੱਭੋ",
 	"server.health.try-held-releases-again": "ਰੋਕੀਆਂ ਰਿਲੀਜ਼ਾਂ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ",
-	"server.health.undo-import": "ਇੰਪੋਰਟ ਵਾਪਸ ਕਰੋ"
+	"server.health.undo-import": "ਇੰਪੋਰਟ ਵਾਪਸ ਕਰੋ",
+	"server.health.the-downloader-stalled-and-has-not": "ਡਾਊਨਲੋਡਰ {name} ਅਟਕ ਗਿਆ ਹੈ ਅਤੇ ਉਦੋਂ ਤੋਂ ਅੱਗੇ ਨਹੀਂ ਵਧਿਆ",
+	"server.downloads.moved-to-after-its-file-was-2": "ਫ਼ਾਈਲ ਬਦਲਣ ਤੋਂ ਬਾਅਦ {name} ਨੂੰ {cat} 'ਤੇ ਭੇਜਿਆ"
 }

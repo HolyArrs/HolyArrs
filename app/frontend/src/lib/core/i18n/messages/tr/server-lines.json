@@ -2578,5 +2578,7 @@
 	"server.health.run-clean-up-rules": "Temizlik kurallarını çalıştır",
 	"server.health.search-for-missing": "Eksikleri ara",
 	"server.health.try-held-releases-again": "Bekletilen sürüm adaylarını yeniden dene",
-	"server.health.undo-import": "İçe aktarmayı geri al"
+	"server.health.undo-import": "İçe aktarmayı geri al",
+	"server.health.the-downloader-stalled-and-has-not": "{name} İndiricisi takıldı ve o zamandan beri ilerlemedi",
+	"server.downloads.moved-to-after-its-file-was-2": "Dosyası değiştirildikten sonra {name} {cat} kategorisine taşındı"
 }

@@ -2578,5 +2578,7 @@
 	"server.health.run-clean-up-rules": "د پاکولو قواعد وچلوئ",
 	"server.health.search-for-missing": "ورک توکي ولټوئ",
 	"server.health.try-held-releases-again": "ساتل شوې خپرونې بیا وازمویئ",
-	"server.health.undo-import": "راوړل بېرته واخلئ"
+	"server.health.undo-import": "راوړل بېرته واخلئ",
+	"server.health.the-downloader-stalled-and-has-not": "Downloader {name} ودرېد او له هغه وخته یې پرمختګ نه دی کړی",
+	"server.downloads.moved-to-after-its-file-was-2": "وروسته له دې چې فايل يې بدل شو {name} {cat} ته ولېږدول شو"
 }

@@ -14,7 +14,13 @@ import (
 // with when that wait ends. A send alone, or a Download that failed for
 // another reason, is not moving: only real progress or a finished Download is.
 func (m *Manager) stalledDownloaders(ctx context.Context, now time.Time) (map[int64]time.Time, map[int64]string, error) {
-	rows, err := m.Store.Read().QueryContext(ctx, `SELECT d.id, d.protocol,
+	return StalledDownloaders(ctx, m.Store.Read(), now)
+}
+
+// StalledDownloaders is stalledDownloaders for callers outside a Manager, such
+// as the health line and the status bar.
+func StalledDownloaders(ctx context.Context, db *sql.DB, now time.Time) (map[int64]time.Time, map[int64]string, error) {
+	rows, err := db.QueryContext(ctx, `SELECT d.id, d.protocol,
 		(SELECT MAX(x.updated_at) FROM downloads x WHERE x.downloader_id = d.id AND x.state = 'failed' AND x.state_reason LIKE ? || '%') AS stalled_at,
 		(SELECT MAX(CASE WHEN x.state IN ('finished', 'seeding', 'cleaned') THEN MAX(COALESCE(x.finished_at, ''), COALESCE(x.progress_at, ''))
 			WHEN x.progress > 0 AND COALESCE(x.state_reason, '') NOT LIKE ? || '%' THEN COALESCE(x.progress_at, '') ELSE '' END)

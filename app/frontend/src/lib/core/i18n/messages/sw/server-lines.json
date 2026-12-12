@@ -2578,5 +2578,7 @@
 	"server.health.run-clean-up-rules": "Endesha kanuni za usafishaji",
 	"server.health.search-for-missing": "Tafuta yanayokosekana",
 	"server.health.try-held-releases-again": "Jaribu tena Matoleo yaliyoshikiliwa",
-	"server.health.undo-import": "Tendua uletaji"
+	"server.health.undo-import": "Tendua uletaji",
+	"server.health.the-downloader-stalled-and-has-not": "Kipakuzi {name} kimekwama na hakijasonga tangu hapo",
+	"server.downloads.moved-to-after-its-file-was-2": "{name} imehamishwa hadi {cat} baada ya faili lake kubadilishwa"
 }

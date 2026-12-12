@@ -2578,5 +2578,7 @@
 	"server.health.run-clean-up-rules": "साफसफाई नियम चालवा",
 	"server.health.search-for-missing": "उणे शोधा",
 	"server.health.try-held-releases-again": "रोखलेली प्रकाशने पुन्हा वापरून पहा",
-	"server.health.undo-import": "आयात पूर्ववत करा"
+	"server.health.undo-import": "आयात पूर्ववत करा",
+	"server.health.the-downloader-stalled-and-has-not": "Downloader {name} अडकला आहे आणि तेव्हापासून पुढे सरकला नाही",
+	"server.downloads.moved-to-after-its-file-was-2": "फाइल बदलल्यानंतर {name} {cat} कडे हलवले"
 }

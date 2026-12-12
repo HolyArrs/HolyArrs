@@ -700,14 +700,6 @@ func (s *Searcher) albumSearchSlots(ctx context.Context, rel domain.Release) (ga
 	return gain, asGood, kept, part.Name
 }
 
-// episodeLabel names an episode as S01E02 for messages.
-func episodeLabel(it mediafiles.Item) string {
-	if it.Numbers.Season == nil || it.Numbers.Episode == nil {
-		return "an episode"
-	}
-	return fmt.Sprintf("S%02dE%02d", *it.Numbers.Season, *it.Numbers.Episode)
-}
-
 // chooseMany picks one Release for several Slots at once. Slots that cannot take it are passed over, and it fails only when none can. An album with left-out tracks needs force because the copies would mix.
 func (s *Searcher) chooseMany(ctx context.Context, rel domain.Release, slots []int64, skipped []string, album, force bool, also []string, by domain.Actor) (Choice, error) {
 	ch := Choice{ReleaseID: rel.ID, SlotID: slots[0], Warnings: []string{}}

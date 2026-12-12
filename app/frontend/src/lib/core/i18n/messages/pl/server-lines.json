@@ -2578,5 +2578,7 @@
 	"server.health.run-clean-up-rules": "Uruchom reguły czyszczenia",
 	"server.health.search-for-missing": "Szukaj brakujących",
 	"server.health.try-held-releases-again": "Ponów wstrzymane release'y",
-	"server.health.undo-import": "Cofnij import"
+	"server.health.undo-import": "Cofnij import",
+	"server.health.the-downloader-stalled-and-has-not": "Downloader {name} utknął i od tego czasu nie ruszył dalej",
+	"server.downloads.moved-to-after-its-file-was-2": "Przeniesiono {name} do {cat} po zastąpieniu pliku"
 }

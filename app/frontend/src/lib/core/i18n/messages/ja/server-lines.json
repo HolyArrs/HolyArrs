@@ -2578,5 +2578,7 @@
 	"server.health.run-clean-up-rules": "整理ルールを実行",
 	"server.health.search-for-missing": "不足分を検索",
 	"server.health.try-held-releases-again": "保留中のリリースを再試行",
-	"server.health.undo-import": "インポートを取り消す"
+	"server.health.undo-import": "インポートを取り消す",
+	"server.health.the-downloader-stalled-and-has-not": "ダウンローダー {name} が停滞し、それ以降進んでいません",
+	"server.downloads.moved-to-after-its-file-was-2": "ファイルが置き換えられたため {name} を {cat} に移動しました"
 }

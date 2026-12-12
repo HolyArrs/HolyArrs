@@ -2578,5 +2578,7 @@
 	"server.health.run-clean-up-rules": "اجرای قوانین پاک‌سازی",
 	"server.health.search-for-missing": "جستجوی موارد کم‌شده",
 	"server.health.try-held-releases-again": "تلاش دوباره برای ریلیزهای نگه‌داشته",
-	"server.health.undo-import": "برگرداندن ورود"
+	"server.health.undo-import": "برگرداندن ورود",
+	"server.health.the-downloader-stalled-and-has-not": "دانلودر {name} متوقف شد و از آن زمان پیشرفتی نداشته است",
+	"server.downloads.moved-to-after-its-file-was-2": "{name} پس از جایگزینی فایلش به {cat} منتقل شد"
 }

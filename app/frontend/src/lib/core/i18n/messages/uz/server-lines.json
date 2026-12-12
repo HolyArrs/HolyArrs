@@ -2578,5 +2578,7 @@
 	"server.health.run-clean-up-rules": "Tozalash qoidalarini ishga tushirish",
 	"server.health.search-for-missing": "Yetishmayotganlarni qidirish",
 	"server.health.try-held-releases-again": "Ushlab turilgan relizlarni qayta urinish",
-	"server.health.undo-import": "Importni bekor qilish"
+	"server.health.undo-import": "Importni bekor qilish",
+	"server.health.the-downloader-stalled-and-has-not": "{name} Yuklagichi to'xtab qoldi va o'shandan beri oldinga siljimadi",
+	"server.downloads.moved-to-after-its-file-was-2": "Fayli almashtirilgach {name} {cat} ga ko'chirildi"
 }

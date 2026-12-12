@@ -2578,5 +2578,7 @@
 	"server.health.run-clean-up-rules": "Запустить правила очистки",
 	"server.health.search-for-missing": "Искать недостающее",
 	"server.health.try-held-releases-again": "Повторить Отложенные релизы",
-	"server.health.undo-import": "Отменить импорт"
+	"server.health.undo-import": "Отменить импорт",
+	"server.health.the-downloader-stalled-and-has-not": "Загрузчик «{name}» застрял и с тех пор не продвинулся",
+	"server.downloads.moved-to-after-its-file-was-2": "{name} перенесено в {cat} после замены файла"
 }

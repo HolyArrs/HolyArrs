@@ -2578,5 +2578,7 @@
 	"server.health.run-clean-up-rules": "Aufräumregeln ausführen",
 	"server.health.search-for-missing": "Fehlendes suchen",
 	"server.health.try-held-releases-again": "Zurückgehaltene Releases erneut versuchen",
-	"server.health.undo-import": "Import rückgängig machen"
+	"server.health.undo-import": "Import rückgängig machen",
+	"server.health.the-downloader-stalled-and-has-not": "Der Downloader {name} ist hängen geblieben und kommt seitdem nicht voran",
+	"server.downloads.moved-to-after-its-file-was-2": "{name} nach {cat} verschoben, nachdem die Datei ersetzt wurde"
 }

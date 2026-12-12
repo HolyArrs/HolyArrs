@@ -2578,5 +2578,7 @@
 	"server.health.run-clean-up-rules": "정리 규칙 실행",
 	"server.health.search-for-missing": "누락 항목 검색",
 	"server.health.try-held-releases-again": "보류된 릴리스 다시 시도",
-	"server.health.undo-import": "가져오기 되돌리기"
+	"server.health.undo-import": "가져오기 되돌리기",
+	"server.health.the-downloader-stalled-and-has-not": "다운로더 {name}이(가) 멈췄고 그 이후로 진행되지 않았습니다",
+	"server.downloads.moved-to-after-its-file-was-2": "파일이 교체되어 {name}을(를) {cat}(으)로 옮겼습니다"
 }

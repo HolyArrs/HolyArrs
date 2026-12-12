@@ -2578,5 +2578,7 @@
 	"server.health.run-clean-up-rules": "સફાઈના નિયમો ચલાવો",
 	"server.health.search-for-missing": "ખૂટતું શોધો",
 	"server.health.try-held-releases-again": "રોકેલી રિલીઝ ફરી પ્રયાસ કરો",
-	"server.health.undo-import": "ઇમ્પોર્ટ પૂર્વવત્ કરો"
+	"server.health.undo-import": "ઇમ્પોર્ટ પૂર્વવત્ કરો",
+	"server.health.the-downloader-stalled-and-has-not": "ડાઉનલોડર {name} અટકી ગયો છે અને ત્યારથી આગળ વધ્યો નથી",
+	"server.downloads.moved-to-after-its-file-was-2": "તેની ફાઇલ બદલાયા પછી {name} {cat}માં ખસેડ્યું"
 }

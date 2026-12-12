@@ -2578,5 +2578,7 @@
 	"server.health.run-clean-up-rules": "Exekutatu garbiketa-arauak",
 	"server.health.search-for-missing": "Bilatu falta dena",
 	"server.health.try-held-releases-again": "Saiatu berriro atxikitako argitalpenekin",
-	"server.health.undo-import": "Desegin inportazioa"
+	"server.health.undo-import": "Desegin inportazioa",
+	"server.health.the-downloader-stalled-and-has-not": "{name} deskarga-kudeatzailea gelditu egin da eta ez du aurrera egin ordutik",
+	"server.downloads.moved-to-after-its-file-was-2": "{name} {cat} kategoriara eramana bere fitxategia ordeztu ondoren"
 }

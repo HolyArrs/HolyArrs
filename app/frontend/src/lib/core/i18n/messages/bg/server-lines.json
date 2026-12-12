@@ -2578,5 +2578,7 @@
 	"server.health.run-clean-up-rules": "Изпълни правилата за почистване",
 	"server.health.search-for-missing": "Търси липсващото",
 	"server.health.try-held-releases-again": "Опитай отново задържаните релийзи",
-	"server.health.undo-import": "Отмяна на импорта"
+	"server.health.undo-import": "Отмяна на импорта",
+	"server.health.the-downloader-stalled-and-has-not": "Програмата за изтегляне {name} блокира и оттогава не е напреднала",
+	"server.downloads.moved-to-after-its-file-was-2": "{name} е преместено в {cat}, след като файлът му беше заменен"
 }

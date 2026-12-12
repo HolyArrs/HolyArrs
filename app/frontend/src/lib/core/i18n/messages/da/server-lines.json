@@ -2578,5 +2578,7 @@
 	"server.health.run-clean-up-rules": "Kør oprydningsregler",
 	"server.health.search-for-missing": "Søg efter manglende",
 	"server.health.try-held-releases-again": "Prøv tilbageholdte udgivelser igen",
-	"server.health.undo-import": "Fortryd import"
+	"server.health.undo-import": "Fortryd import",
+	"server.health.the-downloader-stalled-and-has-not": "Downloaderen {name} gik i stå og har ikke flyttet sig siden",
+	"server.downloads.moved-to-after-its-file-was-2": "{name} flyttet til {cat}, efter at filen blev erstattet"
 }
