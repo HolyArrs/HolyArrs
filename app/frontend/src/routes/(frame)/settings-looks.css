@@ -72,70 +72,119 @@ html[data-theme='dark'] .settings-shell[data-settings-look='2'] .settings-conten
 
 /* ===== Look "frames": every group in a box breaks out into its own small frame, its name above the frame like a section title. =====
    The box (section.ui-settings) loses its own surface; its leading rows, each SettingGroup, Advanced and the footer each get one. Rows keep the current look. */
-.settings-shell[data-settings-look='frames'] .settings-content { row-gap: 24px; }
-.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content section.ui-settings { --fr-bg: var(--surface-1); --fr-edge: var(--line); background: none; box-shadow: none; border-radius: 0; overflow: visible; }
-.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content section.ui-settings.danger { --fr-edge: var(--fail); }
-.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content section.ui-settings:focus-visible { box-shadow: var(--focus-ring); border-radius: 12px; }
-.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content section.ui-settings > header { padding: 0 0 8px; }
-.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content section.ui-settings > .body { padding: 0; gap: 0; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; }
+.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content { row-gap: 24px; }
+.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content section.ui-settings { --fr-bg: var(--surface-1); --fr-edge: var(--line); background: none; box-shadow: none; border-radius: 0; overflow: visible; }
+.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content section.ui-settings.danger { --fr-edge: var(--fail); }
+.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content section.ui-settings:focus-visible { box-shadow: var(--focus-ring); border-radius: 12px; }
+.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content section.ui-settings > header { padding: 0 0 8px; }
+.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content section.ui-settings > .body { padding: 0; gap: 0; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; }
 /* Group names sit above their frame, in the section title style. */
-.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content section.ui-settings .ui-group { display: block; }
-.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content section.ui-settings .ui-group > .ui-group-label { float: none; width: 100%; padding: 0 0 8px; font: var(--t-headline); font-size: 15px; font-weight: 600; color: var(--text); }
-.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content section.ui-settings > .body > .ui-group:not(:first-child),
-.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content section.ui-settings > :is(.advanced, footer) { margin-top: 24px; }
+.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content section.ui-settings .ui-group { display: block; }
+.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content section.ui-settings .ui-group > .ui-group-label { float: none; width: 100%; padding: 0 0 8px; font: var(--t-headline); font-size: 15px; font-weight: 600; color: var(--text); }
+.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content section.ui-settings > .body > .ui-group:not(:first-child),
+.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content section.ui-settings > :is(.advanced, footer) { margin-top: 24px; }
 /* Frame surface: leading rows (a run of rows outside any group), each group's rows, Advanced, footer. Corners and edges only on the ends of each run. */
-.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content section.ui-settings > .body > :not(.ui-group),
-.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content section.ui-settings > .body > .ui-group > :not(legend) { background: var(--fr-bg); padding-inline: 14px; box-shadow: inset 1px 0 var(--fr-edge), inset -1px 0 var(--fr-edge); }
-.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content section.ui-settings > .body > :not(.ui-group):is(:first-child, .ui-group + *),
-.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content section.ui-settings > .body > .ui-group > legend + * { border-top: 0; border-start-start-radius: 12px; border-start-end-radius: 12px; box-shadow: inset 1px 0 var(--fr-edge), inset -1px 0 var(--fr-edge), inset 0 1px var(--fr-edge); }
-.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content section.ui-settings > .body > :not(.ui-group):is(:last-child, :has(+ .ui-group)),
-.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content section.ui-settings > .body > .ui-group > :last-child:not(legend) { border-end-start-radius: 12px; border-end-end-radius: 12px; box-shadow: inset 1px 0 var(--fr-edge), inset -1px 0 var(--fr-edge), inset 0 -1px var(--fr-edge); }
+.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content section.ui-settings > .body > :not(.ui-group),
+.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content section.ui-settings > .body > .ui-group > :not(legend) { background: var(--fr-bg); padding-inline: 14px; box-shadow: inset 1px 0 var(--fr-edge), inset -1px 0 var(--fr-edge); }
+.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content section.ui-settings > .body > :not(.ui-group):is(:first-child, .ui-group + *),
+.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content section.ui-settings > .body > .ui-group > legend + * { border-top: 0; border-start-start-radius: 12px; border-start-end-radius: 12px; box-shadow: inset 1px 0 var(--fr-edge), inset -1px 0 var(--fr-edge), inset 0 1px var(--fr-edge); }
+.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content section.ui-settings > .body > :not(.ui-group):is(:last-child, :has(+ .ui-group)),
+.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content section.ui-settings > .body > .ui-group > :last-child:not(legend) { border-end-start-radius: 12px; border-end-end-radius: 12px; box-shadow: inset 1px 0 var(--fr-edge), inset -1px 0 var(--fr-edge), inset 0 -1px var(--fr-edge); }
 /* A run of one row is both ends. */
-.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content section.ui-settings > .body > :not(.ui-group):is(:first-child, .ui-group + *):is(:last-child, :has(+ .ui-group)),
-.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content section.ui-settings > .body > .ui-group > legend + :last-child { border-radius: 12px; box-shadow: inset 0 0 0 1px var(--fr-edge); }
+.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content section.ui-settings > .body > :not(.ui-group):is(:first-child, .ui-group + *):is(:last-child, :has(+ .ui-group)),
+.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content section.ui-settings > .body > .ui-group > legend + :last-child { border-radius: 12px; box-shadow: inset 0 0 0 1px var(--fr-edge); }
 /* Advanced: its own frame, the toggle is the title row. Footer: its own frame. */
-.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content section.ui-settings > :is(.advanced, footer) { background: var(--fr-bg); border: 0; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--fr-edge); }
-.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content section.ui-settings > .advanced[open] > summary { border-bottom: 1px solid var(--line); }
-.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content section.ui-settings > .advanced > summary:focus-visible { outline: none; border-radius: 12px; box-shadow: var(--focus-ring); }
-.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content section.ui-settings > .advanced > .adv-body > :first-child { border-top: 0; }
+.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content section.ui-settings > :is(.advanced, footer) { background: var(--fr-bg); border: 0; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--fr-edge); }
+.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content section.ui-settings > .advanced[open] > summary { border-bottom: 1px solid var(--line); }
+.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content section.ui-settings > .advanced > summary:focus-visible { outline: none; border-radius: 12px; box-shadow: var(--focus-ring); }
+.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content section.ui-settings > .advanced > .adv-body > :first-child { border-top: 0; }
 
 /* Frames: one fixed control slot (--fr-slot, 280px) at the row's right edge for every field, row and switch line, so every control in Settings and in edit panels shares one left and one right edge. Help text stays in the words column, never under the control. */
-.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content { --fr-slot: 280px; --fr-gap: 24px; --fr-pad: 14px; }
+.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content { --fr-slot: 280px; --fr-gap: 24px; --fr-pad: 14px; }
 /* Every row gets the same side padding inside its frame (groups and Advanced add none of their own). */
-.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content section.ui-settings > .body > .ui-group { padding-inline: 0 !important; }
-.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content section.ui-settings > .advanced > .adv-body { padding: 0 !important; border: 0; border-radius: 0 0 12px 12px; background: none; }
-.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content section.ui-settings > .advanced { margin: 24px 0 0; padding: 0; }
-.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content section.ui-settings > .advanced > summary { padding-inline: var(--fr-pad); min-height: 48px; color: var(--text); font: 600 15px/1.3 var(--font-ui); box-shadow: none; }
-.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content section.ui-settings > .advanced > .adv-body > :is(.field, .checkline, .srow, p) { padding-inline: var(--fr-pad) !important; }
-.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content section.ui-settings > .advanced > .adv-body > p.hint { padding-block: 0 12px; }
+.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content section.ui-settings > .body > .ui-group { padding-inline: 0 !important; }
+.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content section.ui-settings > .advanced > .adv-body { padding: 0 !important; border: 0; border-radius: 0 0 12px 12px; background: none; }
+.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content section.ui-settings > .advanced { margin: 24px 0 0; padding: 0; }
+.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content section.ui-settings > .advanced > summary { padding-inline: var(--fr-pad); min-height: 48px; color: var(--text); font: 600 15px/1.3 var(--font-ui); box-shadow: none; }
+.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content section.ui-settings > .advanced > .adv-body > :is(.field, .checkline, .srow, p) { padding-inline: var(--fr-pad) !important; }
+.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content section.ui-settings > .advanced > .adv-body > p.hint { padding-block: 0 12px; }
 @container settings (min-width: 600px) {
-	.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content :is(.ui-settings, .card, .ui-sheet) .field:not(.ask > *, .row-fields > *) { grid-template-columns: minmax(0, 1fr) var(--fr-slot) !important; column-gap: var(--fr-gap); }
-	.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content .srow { grid-template-columns: minmax(0, 1fr) var(--fr-slot); column-gap: var(--fr-gap); }
-	.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content section.ui-settings .srow > .ctl { width: var(--fr-slot) !important; max-width: none; flex: none; justify-self: end; justify-content: flex-end; }
-	.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content .srow > .ctl > .input { width: 100%; }
+	.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content :is(.ui-settings, .card, .ui-sheet) .field:not(.ask > *, .row-fields > *) { grid-template-columns: minmax(0, 1fr) var(--fr-slot) !important; column-gap: var(--fr-gap); }
+	.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content .srow { grid-template-columns: minmax(0, 1fr) var(--fr-slot); column-gap: var(--fr-gap); }
+	.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content section.ui-settings .srow > .ctl { width: var(--fr-slot) !important; max-width: none; flex: none; justify-self: end; justify-content: flex-end; }
+	.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content .srow > .ctl > .input { width: 100%; }
 	/* Switch lines: words take the words column only; the switch sits at the slot's right edge. */
-	.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content .checkline:not(.box) { gap: var(--fr-gap); }
-	.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content .checkline:not(.box) > :not(input) { flex: 0 1 calc(100% - var(--fr-slot) - var(--fr-gap)); max-width: calc(100% - var(--fr-slot) - var(--fr-gap)); }
-	.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content .srow:not(:has(> .ctl > :is(.input, .ui-seg))) > .txt { max-width: none; }
+	.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content .checkline:not(.box) { gap: var(--fr-gap); }
+	.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content .checkline:not(.box) > :not(input) { flex: 0 1 calc(100% - var(--fr-slot) - var(--fr-gap)); max-width: calc(100% - var(--fr-slot) - var(--fr-gap)); }
+	.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content .srow:not(:has(> .ctl > :is(.input, .ui-seg))) > .txt { max-width: none; }
 }
 /* Every field control fills the slot exactly: dropdowns, number and text boxes, one width and one height. */
-.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content :is(.ui-settings, .card, .ui-sheet) .field:not(.ask *, .row-fields *) > :is(input.input:not([type='checkbox'], [type='radio']), select.input) { width: 100% !important; max-width: none !important; height: 40px; min-height: 40px; box-sizing: border-box; justify-self: stretch; }
+.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content :is(.ui-settings, .card, .ui-sheet) .field:not(.ask *, .row-fields *) > :is(input.input:not([type='checkbox'], [type='radio']), select.input) { width: 100% !important; max-width: none !important; height: 40px; min-height: 40px; box-sizing: border-box; justify-self: stretch; }
 @media (pointer: coarse) {
-	.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content :is(.ui-settings, .card, .ui-sheet) .field:not(.ask *, .row-fields *) > :is(input.input:not([type='checkbox'], [type='radio']), select.input) { height: 44px; min-height: 44px; }
+	.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content :is(.ui-settings, .card, .ui-sheet) .field:not(.ask *, .row-fields *) > :is(input.input:not([type='checkbox'], [type='radio']), select.input) { height: 44px; min-height: 44px; }
 }
 /* Subtle row hover (pointer screens only), quick so it never trails the cursor. */
-.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content section.ui-settings :is(.body, .adv-body) :is(.field, .checkline:not(.box), .srow):not(.ask *, .row-fields *) { transition: background-color 120ms ease; }
+.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content section.ui-settings :is(.body, .adv-body) :is(.field, .checkline:not(.box), .srow):not(.ask *, .row-fields *) { transition: background-color 120ms ease; }
 @media (hover: hover) and (pointer: fine) {
-	.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content section.ui-settings :is(.body, .adv-body) :is(.field, .checkline:not(.box), .srow):not(.ask *, .row-fields *):hover { background-color: color-mix(in srgb, var(--text) 3.5%, var(--fr-bg)); }
+	.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content section.ui-settings :is(.body, .adv-body) :is(.field, .checkline:not(.box), .srow):not(.ask *, .row-fields *):hover { background-color: color-mix(in srgb, var(--text) 3.5%, var(--fr-bg)); }
 }
 /* Advanced opens and closes smoothly where the browser can animate to auto height; elsewhere it snaps. */
-.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content section.ui-settings > .advanced { interpolate-size: allow-keywords; }
-.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content section.ui-settings > .advanced::details-content { block-size: 0; overflow: clip; opacity: 0; transition: block-size 220ms cubic-bezier(0.23, 1, 0.32, 1), opacity 180ms ease, content-visibility 220ms allow-discrete; }
-.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content section.ui-settings > .advanced[open]::details-content { block-size: auto; opacity: 1; }
+.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content section.ui-settings > .advanced { interpolate-size: allow-keywords; }
+.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content section.ui-settings > .advanced::details-content { block-size: 0; overflow: clip; opacity: 0; transition: block-size 220ms cubic-bezier(0.23, 1, 0.32, 1), opacity 180ms ease, content-visibility 220ms allow-discrete; }
+.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content section.ui-settings > .advanced[open]::details-content { block-size: auto; opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
-	.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content section.ui-settings > .advanced::details-content { transition: opacity 120ms ease, content-visibility 120ms allow-discrete; }
-	.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content section.ui-settings :is(.field, .checkline, .srow) { transition: none; }
+	.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content section.ui-settings > .advanced::details-content { transition: opacity 120ms ease, content-visibility 120ms allow-discrete; }
+	.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content section.ui-settings :is(.field, .checkline, .srow) { transition: none; }
 }
 /* Frames: a group is not a row, so no row hairline on it; 24px between frames. */
-.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content section.ui-settings > .body > .ui-group { box-shadow: none !important; border: 0 !important; }
-.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content section.ui-settings > .body > .ui-group:not(:first-child) { margin-top: 24px !important; }
+.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content section.ui-settings > .body > .ui-group { box-shadow: none !important; border: 0 !important; }
+.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content section.ui-settings > .body > .ui-group:not(:first-child) { margin-top: 24px !important; }
+
+/* Frames and Compact: Advanced sits outside its frame like any group name (chevron + "Advanced" above); the frame holds only its rows and shows when open. The native details/summary keeps keyboard and expanded state. */
+.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content section.ui-settings > .advanced { background: none; box-shadow: none; border-radius: 0; }
+.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content section.ui-settings > .advanced > summary { padding: 0 0 8px; min-height: 0; gap: 4px; border: 0 !important; margin-inline-start: -2px; }
+.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content section.ui-settings > .advanced > summary:focus-visible { border-radius: 6px; }
+.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content section.ui-settings > .advanced > .adv-body { background: var(--fr-bg); border-radius: 12px; box-shadow: inset 0 0 0 1px var(--fr-edge); overflow: hidden; }
+@media (pointer: coarse) {
+	.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content section.ui-settings > .advanced > summary { min-height: 44px; padding-bottom: 0; }
+}
+/* More options (a fold around whole boxes) reads as a group name too. */
+.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content .more-options > summary { padding-inline: 0; color: var(--text); font-weight: 600; }
+
+/* ===== Look "compact": Frames with calmer, smaller sizes (work/releases/1.4.0/settings-redesign/loop/ui-look/sizing-study.md).
+   Same single control slot and matching edges; rows 10px padding / 48px min, labels 14px, help 12px, titles 14px semibold, controls 240x32 (44 on touch), switches 36x20, 20px between frames, 6px title-to-frame, 720px content. ===== */
+.settings-shell[data-settings-look='compact']:not(.home) { max-width: 720px !important; }
+.settings-shell[data-settings-look='compact'] .settings-content { row-gap: 20px; }
+.settings-shell[data-settings-look='compact'] .settings-content.settings-content.settings-content { --fr-slot: 240px; --fr-gap: 20px; --fr-pad: 14px; }
+.settings-shell[data-settings-look='compact'] .settings-content.settings-content.settings-content section.ui-settings > header { padding: 0 0 6px; }
+.settings-shell[data-settings-look='compact'] .settings-content.settings-content.settings-content section.ui-settings > header h2 { font: 600 14px/1.3 var(--font-ui); }
+.settings-shell[data-settings-look='compact'] .settings-content.settings-content.settings-content section.ui-settings > header p { font-size: 12px; }
+.settings-shell[data-settings-look='compact'] .settings-content.settings-content.settings-content section.ui-settings .ui-group > .ui-group-label,
+.settings-shell[data-settings-look='compact'] .settings-content.settings-content.settings-content section.ui-settings > .advanced > summary { padding-bottom: 6px; font: 600 14px/1.3 var(--font-ui); }
+.settings-shell[data-settings-look='compact'] .settings-content.settings-content.settings-content section.ui-settings > .body > .ui-group:not(:first-child),
+.settings-shell[data-settings-look='compact'] .settings-content.settings-content.settings-content section.ui-settings > :is(.advanced, footer) { margin-top: 20px !important; }
+/* Rows. */
+.settings-shell[data-settings-look='compact'] .settings-content.settings-content.settings-content section.ui-settings :is(.body, .adv-body) :is(.field, .srow, .checkline:not(.box)):not(.ask *, .row-fields *),
+.settings-shell[data-settings-look='compact'] .settings-content.settings-content.settings-content section.ui-settings > .body > :is(.srow, .field, ul > li, .row),
+.settings-shell[data-settings-look='compact'] .settings-content.settings-content.settings-content section.ui-settings > .body > form:not(.ask) > :is(.srow, .field) { min-height: 48px !important; padding-block: 10px !important; }
+.settings-shell[data-settings-look='compact'] .settings-content.settings-content.settings-content section.ui-settings :is(.srow > .txt > :is(.label, label), .field > label:first-child, .field > .label, .field > legend) { font: 500 14px/1.3 var(--font-ui) !important; }
+.settings-shell[data-settings-look='compact'] .settings-content.settings-content.settings-content .checkline:not(.box) > span > :is(b, strong) { font: 500 14px/1.3 var(--font-ui); }
+.settings-shell[data-settings-look='compact'] .settings-content.settings-content.settings-content section.ui-settings :is(.srow > .txt > .hint, .field > .hint, label.switch .hint, .checkline .hint) { font-size: 12px !important; line-height: 1.35 !important; }
+/* Controls: one 240 x 32 slot; 44px on touch. */
+.settings-shell[data-settings-look='compact'] .settings-content.settings-content.settings-content :is(.ui-settings, .card, .ui-sheet) .field:not(.ask *, .row-fields *) > :is(input.input:not([type='checkbox'], [type='radio']), select.input) { height: 32px; min-height: 32px; border-radius: 8px; font-size: 13px; padding-block: 0; }
+.settings-shell[data-settings-look='compact'] .settings-content.settings-content.settings-content .srow > .ctl > :is(input.input:not([type='checkbox'], [type='radio']), select.input) { height: 32px; min-height: 32px; border-radius: 8px; font-size: 13px; }
+.settings-shell[data-settings-look='compact'] .settings-content.settings-content.settings-content section.ui-settings .ui-btn { min-height: 32px; height: 32px; font-size: 13px; }
+/* Switches 36 x 20. */
+.settings-shell[data-settings-look='compact'] .settings-content.settings-content.settings-content .checkline:not(.box) > input[type='checkbox'] { width: 36px; height: 20px; background: radial-gradient(circle at 10px 50%, #fff 0 7px, transparent 8px), var(--line-strong); }
+.settings-shell[data-settings-look='compact'] .settings-content.settings-content.settings-content .checkline:not(.box) > input[type='checkbox']:checked { background: radial-gradient(circle at 26px 50%, #fff 0 7px, transparent 8px), var(--ha-red-press); }
+[dir='rtl'] .settings-shell[data-settings-look='compact'] .settings-content.settings-content.settings-content .checkline:not(.box) > input[type='checkbox'] { background: radial-gradient(circle at 26px 50%, #fff 0 7px, transparent 8px), var(--line-strong); }
+[dir='rtl'] .settings-shell[data-settings-look='compact'] .settings-content.settings-content.settings-content .checkline:not(.box) > input[type='checkbox']:checked { background: radial-gradient(circle at 10px 50%, #fff 0 7px, transparent 8px), var(--ha-red-press); }
+.settings-shell[data-settings-look='compact'] .settings-content.settings-content.settings-content .switch :is(input, .sw) { width: 36px; height: 20px; }
+.settings-shell[data-settings-look='compact'] .settings-content.settings-content.settings-content .switch .sw::after { top: 3px; width: 14px; height: 14px; }
+.settings-shell[data-settings-look='compact'] .settings-content.settings-content.settings-content .switch input:checked + .sw::after { transform: translateX(calc(16px * var(--dir))); }
+@media (pointer: coarse) {
+	.settings-shell[data-settings-look='compact'] .settings-content.settings-content.settings-content :is(.ui-settings, .card, .ui-sheet) .field:not(.ask *, .row-fields *) > :is(input.input:not([type='checkbox'], [type='radio']), select.input),
+	.settings-shell[data-settings-look='compact'] .settings-content.settings-content.settings-content .srow > .ctl > :is(input.input:not([type='checkbox'], [type='radio']), select.input) { height: 44px; min-height: 44px; }
+	.settings-shell[data-settings-look='compact'] .settings-content.settings-content.settings-content section.ui-settings .ui-btn { min-height: 44px; height: auto; }
+	.settings-shell[data-settings-look='compact'] .settings-content.settings-content.settings-content section.ui-settings :is(.body, .adv-body) :is(.checkline:not(.box)) { min-height: 48px !important; }
+}

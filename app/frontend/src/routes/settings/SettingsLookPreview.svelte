@@ -1,10 +1,10 @@
 <script lang="ts">
-	// PREVIEW ONLY (remove before PR, with settings-looks.css): a dev switch between the current Settings look and trial looks 2, 10 and Frames. Not translated on purpose. ?look=2 / ?look=10 / ?look=frames in the address picks one; the choice is kept in this browser.
+	// PREVIEW ONLY (remove before PR, with settings-looks.css): a dev switch between the current Settings look and trial looks 2, 10, Frames and Compact (Frames with smaller sizes). Not translated on purpose. ?look=2 / ?look=10 / ?look=frames / ?look=compact in the address picks one; the choice is kept in this browser.
 	import { onMount } from 'svelte';
 
 	const KEY = 'holyarrs.preview.settingsLook';
-	const looks = ['', '2', '10', 'frames'] as const;
-	const names: Record<string, string> = { '': 'Current', frames: 'Frames' };
+	const looks = ['', '2', '10', 'frames', 'compact'] as const;
+	const names: Record<string, string> = { '': 'Current', frames: 'Frames', compact: 'Compact' };
 	let { look = $bindable('') }: { look?: string } = $props();
 
 	onMount(() => {
