@@ -249,6 +249,9 @@
 	.sx-wall img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 10px; display: block; }
 	.sx-wall .veil { position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 58%, transparent), color-mix(in srgb, var(--bg) 70%, transparent)), radial-gradient(130% 90% at 50% 10%, transparent, color-mix(in srgb, var(--bg) 70%, transparent)); }
 	@media (max-width: 767px) { .sx-wall { left: 0; } .sx-wall .tiles { grid-template-columns: repeat(4, 1fr); } }
+	/* The wall drifts very slowly, so the home feels alive without pulling the eye. */
+	.sx-wall .tiles { animation: wall-drift 60s ease-in-out infinite alternate; }
+	@keyframes wall-drift { to { transform: rotate(-8deg) scale(1.15) translate(-40px, -60px); } }
 
 	.settings-shell { position: relative; isolation: isolate; }
 	.settings-workspace { min-width: 0; max-width: 980px; }
@@ -308,6 +311,7 @@
 	@media (prefers-reduced-motion: reduce) {
 		.settings-content :global(.flash-target) { animation: none; background: var(--accent-soft); box-shadow: 0 0 0 6px var(--accent-soft); }
 		.sx-wall, .cap, .back-home { transition: none; }
+		.sx-wall .tiles { animation: none; }
 	}
 
 	/* Plain cards and buttons on the page. */
