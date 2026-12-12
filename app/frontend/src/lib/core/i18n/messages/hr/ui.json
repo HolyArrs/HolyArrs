@@ -236,5 +236,10 @@
 	"ui.ask.markFailed": "Označi kao neuspjelo",
 	"ui.ask.reset": "Poništi",
 	"ui.ask.import": "Uvezi",
-	"ui.chip.excluded": "isključeno"
+	"ui.chip.excluded": "isključeno",
+	"ui.awards.winner": "Dobitnik nagrade {award}",
+	"ui.awards.nominee": "Nominiran za {award}",
+	"ui.awards.count": "{n} × {award}",
+	"ui.reviews.rating": "{n} ocjena",
+	"ui.reviews.ratings": "{n} ocjena"
 }

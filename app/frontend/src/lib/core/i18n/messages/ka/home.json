@@ -58,6 +58,7 @@
 	"home.health": "მდგომარეობა",
 	"home.homeCouldNotCheck": "მთავარმა ახლა ვერ შეამოწმა {what}.",
 	"home.needADecision": "{n} საჭიროებს გადაწყვეტილებას",
+	"home.needADecisionOne": "{n} გადაწყვეტილებას ელოდება",
 	"home.downloadsFailed": "{n} ჩამოტვირთვა ვერ მოხერხდა",
 	"home.moreOnHealth": "კიდევ {n} მდგომარეობაში",
 	"home.moreOnStatus": "კიდევ {n} სტატუსში",

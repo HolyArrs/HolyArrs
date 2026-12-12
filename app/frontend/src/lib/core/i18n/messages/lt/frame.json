@@ -23,6 +23,7 @@
 	"frame.nav.goTo": "Eiti į",
 	"frame.nav.active": "Aktyvių: {n}, {percent}%",
 	"frame.nav.decide": "Reikia sprendimo: {n}",
+	"frame.nav.decideOne": "{n} laukia sprendimo",
 	"frame.bell.approved": "Užsakymas patvirtintas",
 	"frame.bell.turnedDown": "Užsakymas atmestas",
 	"frame.bell.ready": "Galima žiūrėti",

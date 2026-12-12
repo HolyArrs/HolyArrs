@@ -58,6 +58,7 @@
 	"home.health": "gesondheid",
 	"home.homeCouldNotCheck": "Tuis kon nie nou {what} nagaan nie.",
 	"home.needADecision": "{n} het 'n besluit nodig",
+	"home.needADecisionOne": "{n} het 'n besluit nodig",
 	"home.downloadsFailed": "{n} aflaaie het misluk",
 	"home.moreOnHealth": "{n} meer op Gesondheid",
 	"home.moreOnStatus": "{n} meer op Status",

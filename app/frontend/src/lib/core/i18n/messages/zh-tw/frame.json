@@ -23,6 +23,7 @@
 	"frame.nav.goTo": "前往",
 	"frame.nav.active": "{n} 個進行中，{percent}%",
 	"frame.nav.decide": "{n} 項待你決定",
+	"frame.nav.decideOne": "{n} 項待決定",
 	"frame.bell.approved": "請求已核准",
 	"frame.bell.turnedDown": "請求已被拒絕",
 	"frame.bell.ready": "可以觀看",

@@ -58,6 +58,7 @@
 	"home.health": "gezondheid",
 	"home.homeCouldNotCheck": "Start kon {what} nu niet controleren.",
 	"home.needADecision": "{n} hebben een beslissing nodig",
+	"home.needADecisionOne": "{n} wacht op een beslissing",
 	"home.downloadsFailed": "{n} downloads mislukt",
 	"home.moreOnHealth": "{n} meer onder Gezondheid",
 	"home.moreOnStatus": "{n} meer onder Status",
@@ -284,6 +285,7 @@
 	"home.popularThisWeek": "Populaire releases die deze week uitkomen",
 	"home.peopleCheck": "Personencontrole",
 	"home.cantReadUsers": "gebruikerslijst niet leesbaar",
+	"home.pluginImportCheck": "Importcontrole door plugin",
 	"home.joined.title": "Welkom, {name}",
 	"home.joined.find": "Vind iets in {explore} of {search}.",
 	"home.joined.ask": "Tik op {request} bij een titel om hem te krijgen. Je kunt vragen om:",
@@ -292,6 +294,5 @@
 	"home.joined.gotIt": "Begrepen",
 	"home.joined.explore": "{explore} openen",
 	"home.joined.watch": "Kijk op {server}: log in als {account}.",
-	"home.joined.open": "{server} openen",
-	"home.pluginImportCheck": "Importcontrole door plugin"
+	"home.joined.open": "{server} openen"
 }

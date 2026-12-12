@@ -58,6 +58,7 @@
 	"home.health": "эрүүл мэнд",
 	"home.homeCouldNotCheck": "Нүүр одоогоор {what}-г шалгаж чадсангүй.",
 	"home.needADecision": "{n} шийдвэр хүлээж байна",
+	"home.needADecisionOne": "{n} шийдвэр хүлээж байна",
 	"home.downloadsFailed": "{n} татан авалт амжилтгүй",
 	"home.moreOnHealth": "Эрүүл мэнд дээр {n} бусад",
 	"home.moreOnStatus": "Төлөв дээр {n} бусад",

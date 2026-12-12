@@ -236,5 +236,10 @@
 	"ui.ask.markFailed": "Амжилтгүй гэж тэмдэглэх",
 	"ui.ask.reset": "Дахин тохируулах",
 	"ui.ask.import": "Импортлох",
-	"ui.chip.excluded": "хассан"
+	"ui.chip.excluded": "хассан",
+	"ui.awards.winner": "{award} шагналт",
+	"ui.awards.nominee": "{award} нэр дэвшигч",
+	"ui.awards.count": "{n} {award} шагнал",
+	"ui.reviews.rating": "{n} үнэлгээ",
+	"ui.reviews.ratings": "{n} үнэлгээ"
 }

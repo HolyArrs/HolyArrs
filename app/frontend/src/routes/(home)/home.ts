@@ -266,7 +266,7 @@ export function groupAttention(items: Attention[]): AttentionGroup[] {
 		const level = cause.endsWith(':error') ? 'error' : 'warning';
 		const names = list.map((i) => i.subject).filter(Boolean);
 		if (w) out.push({ ...base, key: `g${cause}`, title: `${n} ${w.many}`, reason: names.length === n ? `${names.join(', ')} ${w[level][1]}` : w[level][1] });
-		else if (cause === 'decision') out.push({ ...base, key: `g${cause}`, title: t('home.needADecision', { n: n }), reason: list.map((i) => i.title).join(', ') });
+		else if (cause === 'decision') out.push({ ...base, key: `g${cause}`, title: t(n === 1 ? 'home.needADecisionOne' : 'home.needADecision', { n: n }), reason: list.map((i) => i.title).join(', ') });
 		else out.push({ ...base, key: `g${cause}`, title: t('home.downloadsFailed', { n: n }), reason: list.map((i) => i.title).join(', ') });
 	}
 	return out;

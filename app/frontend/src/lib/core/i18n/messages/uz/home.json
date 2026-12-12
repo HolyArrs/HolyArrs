@@ -58,6 +58,7 @@
 	"home.health": "holat",
 	"home.homeCouldNotCheck": "Bosh sahifa hozir {what} ni tekshira olmadi.",
 	"home.needADecision": "{n} tasi qaror kutmoqda",
+	"home.needADecisionOne": "{n} ta qaror kutilmoqda",
 	"home.downloadsFailed": "{n} ta yuklama muvaffaqiyatsiz",
 	"home.moreOnHealth": "Holatda yana {n} ta",
 	"home.moreOnStatus": "Holatda yana {n} ta",

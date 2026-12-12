@@ -23,6 +23,7 @@
 	"frame.nav.goTo": "Fara á",
 	"frame.nav.active": "{n} virk, {percent}%",
 	"frame.nav.decide": "{n} þarfnast ákvörðunar",
+	"frame.nav.decideOne": "{n} bíður ákvörðunar",
 	"frame.bell.approved": "Beiðni samþykkt",
 	"frame.bell.turnedDown": "Beiðni hafnað",
 	"frame.bell.ready": "Tilbúið til áhorfs",

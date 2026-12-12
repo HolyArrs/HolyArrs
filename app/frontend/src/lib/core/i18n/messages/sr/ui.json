@@ -102,8 +102,8 @@
 	"ui.titleRows.moreFromDirector": "Још од режисера",
 	"ui.titleRows.creator": "Аутор",
 	"ui.titleRows.director": "Режисер",
-	"ui.titleRows.leadActor": "Главни глумац",
 	"ui.titleRows.leadActorPlays": "Главни глумац · игра: {character}",
+	"ui.titleRows.leadActor": "Главни глумац",
 	"ui.trailerPlayer.play": "Пусти трејлер",
 	"ui.trailerPlayer.pause": "Паузирај трејлер",
 	"ui.trailerPlayer.soundOff": "Искључи звук",
@@ -236,5 +236,10 @@
 	"ui.ask.markFailed": "Označi kao neuspelo",
 	"ui.ask.reset": "Resetuj",
 	"ui.ask.import": "Uvezi",
-	"ui.chip.excluded": "isključeno"
+	"ui.chip.excluded": "isključeno",
+	"ui.awards.winner": "Добитник награде {award}",
+	"ui.awards.nominee": "Номинација за {award}",
+	"ui.awards.count": "{n} × {award}",
+	"ui.reviews.rating": "Оцена: {n}",
+	"ui.reviews.ratings": "Оцена: {n}"
 }

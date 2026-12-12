@@ -353,12 +353,12 @@
 {/snippet}
 
 {#snippet dls(p: Plugin)}
-	{#if p.stats?.downloads != null}<span class="dls" data-testid="plugin-downloads">{t('plugins.downloads', { n: shortCount(p.stats.downloads, appLocale()) })}</span>{/if}
+	{#if p.stats?.downloads != null}<span class="dls" data-testid="plugin-downloads">{t(p.stats.downloads === 1 ? 'plugins.download' : 'plugins.downloads', { n: shortCount(p.stats.downloads, appLocale()) })}</span>{/if}
 {/snippet}
 
 {#snippet dlChip(p: Plugin)}
 	{@const dl = p.stats?.downloads != null ? shortCount(p.stats.downloads, appLocale()) : ''}
-	{#if dl}<span class="chip xs dlc" data-drop="1" title={t('plugins.downloads', { n: dl })} data-testid="plugin-downloads"><span class="sr-only">{t('plugins.downloads', { n: dl })}</span><span class="dnum" aria-hidden="true"><Icon name="download" size={11} />{dl}</span></span>{/if}
+	{#if dl}<span class="chip xs dlc" data-drop="1" title={t(dl === '1' ? 'plugins.download' : 'plugins.downloads', { n: dl })} data-testid="plugin-downloads"><span class="sr-only">{t(dl === '1' ? 'plugins.download' : 'plugins.downloads', { n: dl })}</span><span class="dnum" aria-hidden="true"><Icon name="download" size={11} />{dl}</span></span>{/if}
 {/snippet}
 
 {#snippet footChips(p: Plugin)}

@@ -236,5 +236,10 @@
 	"ui.ask.markFailed": "Merk som mislykket",
 	"ui.ask.reset": "Tilbakestill",
 	"ui.ask.import": "Importer",
-	"ui.chip.excluded": "utelatt"
+	"ui.chip.excluded": "utelatt",
+	"ui.awards.winner": "{award}-vinner",
+	"ui.awards.nominee": "{award}-nominert",
+	"ui.awards.count": "{n} {award}-priser",
+	"ui.reviews.rating": "{n} vurdering",
+	"ui.reviews.ratings": "{n} vurderinger"
 }

@@ -58,6 +58,7 @@
 	"home.health": "稼働状態",
 	"home.homeCouldNotCheck": "ホームは今、{what}を確認できませんでした。",
 	"home.needADecision": "{n} 件が判断待ち",
+	"home.needADecisionOne": "{n}件が判断待ち",
 	"home.downloadsFailed": "{n} 件のダウンロードが失敗",
 	"home.moreOnHealth": "稼働状態にほか {n} 件",
 	"home.moreOnStatus": "ステータスにほか {n} 件",
@@ -284,6 +285,7 @@
 	"home.popularThisWeek": "今週公開の人気作品",
 	"home.peopleCheck": "利用者チェック",
 	"home.cantReadUsers": "ユーザー一覧を読み取れません",
+	"home.pluginImportCheck": "プラグインの取り込みチェック",
 	"home.joined.title": "ようこそ、{name}さん",
 	"home.joined.find": "{explore} か {search} で探せます。",
 	"home.joined.ask": "作品の {request} を押すと届きます。リクエストできるもの:",
@@ -292,6 +294,5 @@
 	"home.joined.gotIt": "OK",
 	"home.joined.explore": "{explore} を開く",
 	"home.joined.watch": "{server} で見る：{account} としてサインインしてください。",
-	"home.joined.open": "{server} を開く",
-	"home.pluginImportCheck": "プラグインの取り込みチェック"
+	"home.joined.open": "{server} を開く"
 }

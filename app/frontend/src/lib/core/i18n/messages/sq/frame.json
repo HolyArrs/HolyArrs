@@ -23,6 +23,7 @@
 	"frame.nav.goTo": "Shko te",
 	"frame.nav.active": "{n} aktive, {percent}%",
 	"frame.nav.decide": "{n} kërkojnë vendim",
+	"frame.nav.decideOne": "{n} kërkon vendim",
 	"frame.bell.approved": "Kërkesa u miratua",
 	"frame.bell.turnedDown": "Kërkesa u refuzua",
 	"frame.bell.ready": "Gati për t'u parë",

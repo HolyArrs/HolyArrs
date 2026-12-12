@@ -58,6 +58,7 @@
 	"home.health": "ఆరోగ్యం",
 	"home.homeCouldNotCheck": "హోమ్ ప్రస్తుతం దీన్ని తనిఖీ చేయలేకపోయింది: {what}.",
 	"home.needADecision": "{n} నిర్ణయం కోసం వేచి ఉన్నాయి",
+	"home.needADecisionOne": "{n} నిర్ణయం కోసం వేచి ఉంది",
 	"home.downloadsFailed": "{n} డౌన్‌లోడ్‌లు విఫలమయ్యాయి",
 	"home.moreOnHealth": "ఆరోగ్యంలో మరో {n}",
 	"home.moreOnStatus": "స్థితిలో మరో {n}",

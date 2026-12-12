@@ -236,5 +236,10 @@
 	"ui.ask.markFailed": "ناکام په نښه کړئ",
 	"ui.ask.reset": "بیا تنظیمول",
 	"ui.ask.import": "واردول",
-	"ui.chip.excluded": "پرېښودل شوی"
+	"ui.chip.excluded": "پرېښودل شوی",
+	"ui.awards.winner": "{award} ګټونکی",
+	"ui.awards.nominee": "{award} نوماند",
+	"ui.awards.count": "{n} {award} جایزې",
+	"ui.reviews.rating": "{n} درجه بندي",
+	"ui.reviews.ratings": "{n} درجه بندۍ"
 }

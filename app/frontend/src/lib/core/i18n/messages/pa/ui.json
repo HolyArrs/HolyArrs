@@ -236,5 +236,10 @@
 	"ui.ask.markFailed": "ਅਸਫ਼ਲ ਮਾਰਕ ਕਰੋ",
 	"ui.ask.reset": "ਰੀਸੈੱਟ ਕਰੋ",
 	"ui.ask.import": "ਇੰਪੋਰਟ ਕਰੋ",
-	"ui.chip.excluded": "ਬਾਹਰ ਰੱਖਿਆ"
+	"ui.chip.excluded": "ਬਾਹਰ ਰੱਖਿਆ",
+	"ui.awards.winner": "{award} ਜੇਤੂ",
+	"ui.awards.nominee": "{award} ਨਾਮਜ਼ਦ",
+	"ui.awards.count": "{n} {award} ਪੁਰਸਕਾਰ",
+	"ui.reviews.rating": "{n} ਰੇਟਿੰਗ",
+	"ui.reviews.ratings": "{n} ਰੇਟਿੰਗਾਂ"
 }

@@ -23,6 +23,7 @@
 	"frame.nav.goTo": "გადასვლა",
 	"frame.nav.active": "{n} აქტიური, {percent}%",
 	"frame.nav.decide": "{n} საჭიროებს გადაწყვეტილებას",
+	"frame.nav.decideOne": "{n} გადაწყვეტილებას ელოდება",
 	"frame.bell.approved": "მოთხოვნა დამტკიცდა",
 	"frame.bell.turnedDown": "მოთხოვნა უარყოფილია",
 	"frame.bell.ready": "მზადაა საყურებლად",

@@ -236,5 +236,10 @@
 	"ui.ask.markFailed": "סמן כנכשל",
 	"ui.ask.reset": "אפס",
 	"ui.ask.import": "ייבא",
-	"ui.chip.excluded": "לא כלול"
+	"ui.chip.excluded": "לא כלול",
+	"ui.awards.winner": "זוכה {award}",
+	"ui.awards.nominee": "מועמד ל{award}",
+	"ui.awards.count": "{n} פרסי {award}",
+	"ui.reviews.rating": "דירוג {n}",
+	"ui.reviews.ratings": "{n} דירוגים"
 }

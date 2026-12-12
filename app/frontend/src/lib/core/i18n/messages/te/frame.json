@@ -23,6 +23,7 @@
 	"frame.nav.goTo": "వెళ్లండి",
 	"frame.nav.active": "{n} యాక్టివ్, {percent}%",
 	"frame.nav.decide": "{n} నిర్ణయం కోసం వేచి ఉన్నాయి",
+	"frame.nav.decideOne": "{n} నిర్ణయం కోసం వేచి ఉంది",
 	"frame.bell.approved": "అభ్యర్థన ఆమోదించబడింది",
 	"frame.bell.turnedDown": "అభ్యర్థన తిరస్కరించబడింది",
 	"frame.bell.ready": "చూడటానికి సిద్ధం",

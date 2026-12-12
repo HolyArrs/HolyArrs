@@ -23,6 +23,7 @@
 	"frame.nav.goTo": "Mynd i",
 	"frame.nav.active": "{n} yn weithredol, {percent}%",
 	"frame.nav.decide": "{n} angen penderfyniad",
+	"frame.nav.decideOne": "Mae angen penderfyniad ar {n}",
 	"frame.bell.approved": "Cais wedi'i gymeradwyo",
 	"frame.bell.turnedDown": "Cais wedi'i wrthod",
 	"frame.bell.ready": "Yn barod i'w wylio",

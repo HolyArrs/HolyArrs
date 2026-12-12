@@ -249,10 +249,13 @@ func notFoundShow(err error) error {
 }
 
 // usRating is the first US content rating.
-func (m tmdbShow) usRating() string {
+func (m tmdbShow) usRating() string { return m.ratingIn("US") }
+
+// ratingIn is one country's rating of the show, "" when it has none.
+func (m tmdbShow) ratingIn(country string) string {
 	if m.ContentRatings != nil {
 		for _, c := range m.ContentRatings.Results {
-			if c.Country == "US" && c.Rating != "" {
+			if c.Country == country && c.Rating != "" {
 				return c.Rating
 			}
 		}

@@ -58,6 +58,7 @@
 	"home.health": "상태",
 	"home.homeCouldNotCheck": "홈에서 지금 {what}을(를) 확인하지 못했습니다.",
 	"home.needADecision": "{n}건 결정 필요",
+	"home.needADecisionOne": "{n}개 결정 필요",
 	"home.downloadsFailed": "다운로드 {n}건 실패",
 	"home.moreOnHealth": "상태에 {n}건 더 있음",
 	"home.moreOnStatus": "상태에 {n}건 더 있음",
@@ -284,6 +285,7 @@
 	"home.popularThisWeek": "이번 주 공개되는 인기 작품",
 	"home.peopleCheck": "사용자 확인",
 	"home.cantReadUsers": "사용자 목록을 읽을 수 없음",
+	"home.pluginImportCheck": "플러그인 가져오기 확인",
 	"home.joined.title": "환영합니다, {name}님",
 	"home.joined.find": "{explore} 또는 {search}에서 찾아보세요.",
 	"home.joined.ask": "작품에서 {request}을(를) 누르면 받을 수 있어요. 요청할 수 있는 것:",
@@ -292,6 +294,5 @@
 	"home.joined.gotIt": "확인",
 	"home.joined.explore": "{explore} 열기",
 	"home.joined.watch": "{server}에서 보기: {account}(으)로 로그인하세요.",
-	"home.joined.open": "{server} 열기",
-	"home.pluginImportCheck": "플러그인 가져오기 확인"
+	"home.joined.open": "{server} 열기"
 }

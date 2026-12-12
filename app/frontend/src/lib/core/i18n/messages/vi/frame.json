@@ -23,6 +23,7 @@
 	"frame.nav.goTo": "Đi tới",
 	"frame.nav.active": "{n} đang chạy, {percent}%",
 	"frame.nav.decide": "{n} cần quyết định",
+	"frame.nav.decideOne": "{n} cần quyết định",
 	"frame.bell.approved": "Yêu cầu đã được duyệt",
 	"frame.bell.turnedDown": "Yêu cầu bị từ chối",
 	"frame.bell.ready": "Sẵn sàng để xem",

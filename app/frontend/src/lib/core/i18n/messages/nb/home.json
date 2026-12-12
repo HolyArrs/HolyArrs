@@ -25,6 +25,9 @@
 	"home.lostIfTheContainer": "går tapt hvis containeren opprettes på nytt",
 	"home.downloads": "Nedlastinger",
 	"home.waitingForTheirFiles": "venter på filene sine",
+	"home.waitingToBeCleared": "venter på å bli ryddet bort",
+	"home.noSaveFolder": "har ingen lagringsmappe",
+	"home.noSaveFolderMany": "har ingen lagringsmappe",
 	"home.masterKey": "Hovednøkkel",
 	"home.noKeyKitSaved": "ingen nøkkelpakke lagret",
 	"home.trailers": "Trailere",
@@ -55,6 +58,7 @@
 	"home.health": "helse",
 	"home.homeCouldNotCheck": "Hjem kunne ikke sjekke {what} akkurat nå.",
 	"home.needADecision": "{n} trenger en avgjørelse",
+	"home.needADecisionOne": "{n} trenger en avgjørelse",
 	"home.downloadsFailed": "{n} nedlastinger feilet",
 	"home.moreOnHealth": "{n} til under Helse",
 	"home.moreOnStatus": "{n} til under Status",
@@ -268,9 +272,6 @@
 	"home.metadataServerDown": "Metadataserveren er nede",
 	"home.metadataServerOnline": "Metadataserveren er online",
 	"home.homeCouldNotRead3": "Hjem kunne ikke lese nedlastinger akkurat nå.",
-	"home.waitingToBeCleared": "venter på å bli ryddet bort",
-	"home.noSaveFolder": "har ingen lagringsmappe",
-	"home.noSaveFolderMany": "har ingen lagringsmappe",
 	"home.off": "Av",
 	"home.sourcesOff": "Slått av i Deler",
 	"home.noneForSources": "mangler for det kildene dine finner",
@@ -284,6 +285,7 @@
 	"home.popularThisWeek": "Populære utgivelser som kommer denne uken",
 	"home.peopleCheck": "Personsjekk",
 	"home.cantReadUsers": "brukerlisten kan ikke leses",
+	"home.pluginImportCheck": "Importsjekk fra plugin",
 	"home.joined.title": "Velkommen, {name}",
 	"home.joined.find": "Finn noe i {explore} eller {search}.",
 	"home.joined.ask": "Trykk {request} på en tittel for å få den. Du kan be om:",
@@ -292,6 +294,5 @@
 	"home.joined.gotIt": "Skjønner",
 	"home.joined.explore": "Åpne {explore}",
 	"home.joined.watch": "Se på {server}: logg inn som {account}.",
-	"home.joined.open": "Åpne {server}",
-	"home.pluginImportCheck": "Importsjekk fra plugin"
+	"home.joined.open": "Åpne {server}"
 }

@@ -236,5 +236,10 @@
 	"ui.ask.markFailed": "Als fehlgeschlagen markieren",
 	"ui.ask.reset": "Zurücksetzen",
 	"ui.ask.import": "Importieren",
-	"ui.chip.excluded": "ausgeschlossen"
+	"ui.chip.excluded": "ausgeschlossen",
+	"ui.awards.winner": "{award}-Gewinner",
+	"ui.awards.nominee": "{award}-Nominierung",
+	"ui.awards.count": "{n}× {award}",
+	"ui.reviews.rating": "{n} Bewertung",
+	"ui.reviews.ratings": "{n} Bewertungen"
 }

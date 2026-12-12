@@ -25,6 +25,9 @@
 	"home.lostIfTheContainer": "губи се ако се контејнер поново направи",
 	"home.downloads": "Преузимања",
 	"home.waitingForTheirFiles": "чекају своје датотеке",
+	"home.waitingToBeCleared": "чека чишћење",
+	"home.noSaveFolder": "нема фасциклу за чување",
+	"home.noSaveFolderMany": "немају фасциклу за чување",
 	"home.masterKey": "Главни кључ",
 	"home.noKeyKitSaved": "комплет кључа није сачуван",
 	"home.trailers": "Трејлери",
@@ -55,6 +58,7 @@
 	"home.health": "стање",
 	"home.homeCouldNotCheck": "Почетна сада није могла да провери: {what}.",
 	"home.needADecision": "{n} захтева одлуку",
+	"home.needADecisionOne": "{n} чека одлуку",
 	"home.downloadsFailed": "{n} преузимања није успело",
 	"home.moreOnHealth": "још {n} на Стању",
 	"home.moreOnStatus": "још {n} на Статусу",
@@ -268,9 +272,6 @@
 	"home.metadataServerDown": "Сервер метаподатака не ради",
 	"home.metadataServerOnline": "Сервер метаподатака ради",
 	"home.homeCouldNotRead3": "Почетна сада није могла да прочита преузимања.",
-	"home.waitingToBeCleared": "чека чишћење",
-	"home.noSaveFolder": "нема фасциклу за чување",
-	"home.noSaveFolderMany": "немају фасциклу за чување",
 	"home.off": "Искључено",
 	"home.sourcesOff": "Искључено у Деловима",
 	"home.noneForSources": "недостаје за оно што твоји извори проналазе",
@@ -284,6 +285,7 @@
 	"home.popularThisWeek": "Популарна издања која стижу ове недеље",
 	"home.peopleCheck": "Провера особа",
 	"home.cantReadUsers": "списак корисника не може да се прочита",
+	"home.pluginImportCheck": "Провера увоза додатком",
 	"home.joined.title": "Добро дошли, {name}",
 	"home.joined.find": "Пронађите нешто у {explore} или {search}.",
 	"home.joined.ask": "Додирните {request} на наслову да га добијете. Можете тражити:",
@@ -292,6 +294,5 @@
 	"home.joined.gotIt": "Разумем",
 	"home.joined.explore": "Отвори {explore}",
 	"home.joined.watch": "Гледај на {server}: пријави се као {account}.",
-	"home.joined.open": "Отвори {server}",
-	"home.pluginImportCheck": "Провера увоза додатком"
+	"home.joined.open": "Отвори {server}"
 }

@@ -236,5 +236,10 @@
 	"ui.ask.markFailed": "Mark failed",
 	"ui.ask.reset": "Reset",
 	"ui.ask.import": "Import",
-	"ui.chip.excluded": "left out"
+	"ui.chip.excluded": "left out",
+	"ui.awards.winner": "{award} winner",
+	"ui.awards.nominee": "{award} nominee",
+	"ui.awards.count": "{n} {award}s",
+	"ui.reviews.rating": "{n} rating",
+	"ui.reviews.ratings": "{n} ratings"
 }

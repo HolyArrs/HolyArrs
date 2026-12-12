@@ -58,6 +58,7 @@
 	"home.health": "السلامة",
 	"home.homeCouldNotCheck": "تعذّر على الرئيسية فحص {what} الآن.",
 	"home.needADecision": "{n} بحاجة إلى قرار",
+	"home.needADecisionOne": "{n} يحتاج إلى قرار",
 	"home.downloadsFailed": "فشل {n} تنزيلات",
 	"home.moreOnHealth": "{n} أخرى في السلامة",
 	"home.moreOnStatus": "{n} أخرى في الحالة",
@@ -284,6 +285,7 @@
 	"home.popularThisWeek": "إصدارات رائجة تصل هذا الأسبوع",
 	"home.peopleCheck": "فحص الأشخاص",
 	"home.cantReadUsers": "تعذّرت قراءة قائمة المستخدمين",
+	"home.pluginImportCheck": "فحص الاستيراد بالإضافة",
 	"home.joined.title": "مرحبًا، {name}",
 	"home.joined.find": "ابحث عن شيء في {explore} أو {search}.",
 	"home.joined.ask": "اضغط {request} على أي عنوان للحصول عليه. يمكنك طلب:",
@@ -292,6 +294,5 @@
 	"home.joined.gotIt": "فهمت",
 	"home.joined.explore": "افتح {explore}",
 	"home.joined.watch": "شاهد على {server}: سجّل الدخول باسم {account}.",
-	"home.joined.open": "فتح {server}",
-	"home.pluginImportCheck": "فحص الاستيراد بالإضافة"
+	"home.joined.open": "فتح {server}"
 }

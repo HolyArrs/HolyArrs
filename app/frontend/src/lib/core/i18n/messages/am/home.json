@@ -58,6 +58,7 @@
 	"home.health": "ጤና",
 	"home.homeCouldNotCheck": "መነሻ አሁን {what}ን መፈተሽ አልቻለም።",
 	"home.needADecision": "{n} ውሳኔ ይፈልጋሉ",
+	"home.needADecisionOne": "{n} ውሳኔ ይፈልጋል",
 	"home.downloadsFailed": "{n} ውርዶች አልተሳኩም",
 	"home.moreOnHealth": "{n} ተጨማሪ በጤና ላይ",
 	"home.moreOnStatus": "{n} ተጨማሪ በሁኔታ ላይ",

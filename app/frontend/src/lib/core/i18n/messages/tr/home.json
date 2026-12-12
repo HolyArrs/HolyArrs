@@ -58,6 +58,7 @@
 	"home.health": "sağlık",
 	"home.homeCouldNotCheck": "Ana sayfa şu an {what} bilgisini denetleyemedi.",
 	"home.needADecision": "{n} tanesi karar bekliyor",
+	"home.needADecisionOne": "{n} karar bekliyor",
 	"home.downloadsFailed": "{n} indirme başarısız",
 	"home.moreOnHealth": "Sağlık'ta {n} tane daha",
 	"home.moreOnStatus": "Durum'da {n} tane daha",
@@ -284,6 +285,7 @@
 	"home.popularThisWeek": "Bu hafta gelen popüler yapımlar",
 	"home.peopleCheck": "Kişi denetimi",
 	"home.cantReadUsers": "kullanıcı listesi okunamıyor",
+	"home.pluginImportCheck": "Eklenti içe aktarma denetimi",
 	"home.joined.title": "Hoş geldin, {name}",
 	"home.joined.find": "{explore} ya da {search} içinde bir şey bul.",
 	"home.joined.ask": "Almak için bir başlıkta {request} düğmesine dokun. İsteyebileceklerin:",
@@ -292,6 +294,5 @@
 	"home.joined.gotIt": "Anladım",
 	"home.joined.explore": "{explore} aç",
 	"home.joined.watch": "{server} üzerinde izle: {account} olarak oturum aç.",
-	"home.joined.open": "{server} aç",
-	"home.pluginImportCheck": "Eklenti içe aktarma denetimi"
+	"home.joined.open": "{server} aç"
 }

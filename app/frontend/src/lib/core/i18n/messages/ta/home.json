@@ -25,6 +25,9 @@
 	"home.lostIfTheContainer": "கொள்கலன் மீண்டும் உருவாக்கப்பட்டால் இழக்கப்படும்",
 	"home.downloads": "பதிவிறக்கங்கள்",
 	"home.waitingForTheirFiles": "அவற்றின் கோப்புகளுக்காகக் காத்திருக்கின்றன",
+	"home.waitingToBeCleared": "அழிக்கப்படக் காத்திருக்கிறது",
+	"home.noSaveFolder": "சேமிக்கும் கோப்புறை இல்லை",
+	"home.noSaveFolderMany": "சேமிக்கும் கோப்புறை இல்லை",
 	"home.masterKey": "முதன்மை விசை",
 	"home.noKeyKitSaved": "விசைத் தொகுப்பு சேமிக்கப்படவில்லை",
 	"home.trailers": "டிரெய்லர்கள்",
@@ -55,6 +58,7 @@
 	"home.health": "நலம்",
 	"home.homeCouldNotCheck": "முகப்பால் இப்போது {what} ஐச் சோதிக்க முடியவில்லை.",
 	"home.needADecision": "{n} க்கு முடிவு தேவை",
+	"home.needADecisionOne": "{n} முடிவுக்குக் காத்திருக்கிறது",
 	"home.downloadsFailed": "{n} பதிவிறக்கங்கள் தோல்வியடைந்தன",
 	"home.moreOnHealth": "நலத்தில் மேலும் {n}",
 	"home.moreOnStatus": "நிலையில் மேலும் {n}",
@@ -268,9 +272,6 @@
 	"home.metadataServerDown": "மெட்டாடேட்டா சேவையகம் செயலிழந்தது",
 	"home.metadataServerOnline": "மெட்டாடேட்டா சேவையகம் இணைப்பில் உள்ளது",
 	"home.homeCouldNotRead3": "முகப்பால் இப்போது பதிவிறக்கங்களைப் படிக்க முடியவில்லை.",
-	"home.waitingToBeCleared": "அழிக்கப்படக் காத்திருக்கிறது",
-	"home.noSaveFolder": "சேமிக்கும் கோப்புறை இல்லை",
-	"home.noSaveFolderMany": "சேமிக்கும் கோப்புறை இல்லை",
 	"home.off": "அணை",
 	"home.sourcesOff": "பகுதிகளில் அணைக்கப்பட்டுள்ளது",
 	"home.noneForSources": "உங்கள் மூலங்கள் கண்டறிவதற்கு இல்லை",
@@ -284,6 +285,7 @@
 	"home.popularThisWeek": "இந்த வாரம் வரும் பிரபல வெளியீடுகள்",
 	"home.peopleCheck": "நபர் சரிபார்ப்பு",
 	"home.cantReadUsers": "பயனர் பட்டியலைப் படிக்க முடியவில்லை",
+	"home.pluginImportCheck": "செருகுநிரல் இறக்குமதி சரிபார்ப்பு",
 	"home.joined.title": "வரவேற்கிறோம், {name}",
 	"home.joined.find": "{explore} அல்லது {search} இல் ஏதாவது தேடுங்கள்.",
 	"home.joined.ask": "பெற ஒரு தலைப்பில் {request} தட்டுங்கள். நீங்கள் கேட்கலாம்:",
@@ -292,6 +294,5 @@
 	"home.joined.gotIt": "புரிந்தது",
 	"home.joined.explore": "{explore} திற",
 	"home.joined.watch": "{server} இல் பாருங்கள்: {account} ஆக உள்நுழையவும்.",
-	"home.joined.open": "{server} ஐத் திற",
-	"home.pluginImportCheck": "செருகுநிரல் இறக்குமதி சரிபார்ப்பு"
+	"home.joined.open": "{server} ஐத் திற"
 }

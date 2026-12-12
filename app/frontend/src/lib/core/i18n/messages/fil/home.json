@@ -25,6 +25,9 @@
 	"home.lostIfTheContainer": "mawawala kapag ginawa ulit ang container",
 	"home.downloads": "Mga Download",
 	"home.waitingForTheirFiles": "naghihintay ng mga file nila",
+	"home.waitingToBeCleared": "naghihintay ma-clear",
+	"home.noSaveFolder": "walang save folder",
+	"home.noSaveFolderMany": "walang save folder",
 	"home.masterKey": "Master key",
 	"home.noKeyKitSaved": "walang naka-save na key kit",
 	"home.trailers": "Mga Trailer",
@@ -55,6 +58,7 @@
 	"home.health": "health",
 	"home.homeCouldNotCheck": "Hindi masuri ng Home ang {what} ngayon.",
 	"home.needADecision": "{n} ang kailangan ng desisyon",
+	"home.needADecisionOne": "{n} ang kailangang pagpasyahan",
 	"home.downloadsFailed": "{n} download ang nabigo",
 	"home.moreOnHealth": "{n} pa sa Health",
 	"home.moreOnStatus": "{n} pa sa Status",
@@ -268,9 +272,6 @@
 	"home.metadataServerDown": "Down ang metadata server",
 	"home.metadataServerOnline": "Online ang metadata server",
 	"home.homeCouldNotRead3": "Hindi mabasa ng Home ang mga download ngayon.",
-	"home.waitingToBeCleared": "naghihintay ma-clear",
-	"home.noSaveFolder": "walang save folder",
-	"home.noSaveFolderMany": "walang save folder",
 	"home.off": "Off",
 	"home.sourcesOff": "Naka-off sa Mga Bahagi",
 	"home.noneForSources": "wala para sa nahahanap ng mga Source mo",
@@ -284,6 +285,7 @@
 	"home.popularThisWeek": "Mga sikat na release na darating ngayong linggo",
 	"home.peopleCheck": "Pagsusuri ng mga tao",
 	"home.cantReadUsers": "hindi mabasa ang listahan ng user",
+	"home.pluginImportCheck": "Pagsusuri ng plugin bago mag-import",
 	"home.joined.title": "Maligayang pagdating, {name}",
 	"home.joined.find": "Maghanap ng gusto mo sa {explore} o {search}.",
 	"home.joined.ask": "I-tap ang {request} sa isang title para makuha ito. Puwede kang humingi ng:",
@@ -292,6 +294,5 @@
 	"home.joined.gotIt": "Sige",
 	"home.joined.explore": "Buksan ang {explore}",
 	"home.joined.watch": "Manood sa {server}: mag-sign in bilang {account}.",
-	"home.joined.open": "Buksan ang {server}",
-	"home.pluginImportCheck": "Pagsusuri ng plugin bago mag-import"
+	"home.joined.open": "Buksan ang {server}"
 }

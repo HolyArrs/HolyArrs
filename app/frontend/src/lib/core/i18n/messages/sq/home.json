@@ -58,6 +58,7 @@
 	"home.health": "shëndetin",
 	"home.homeCouldNotCheck": "Kreu nuk mundi të kontrollonte {what} tani.",
 	"home.needADecision": "{n} kërkojnë vendim",
+	"home.needADecisionOne": "{n} kërkon vendim",
 	"home.downloadsFailed": "{n} shkarkime dështuan",
 	"home.moreOnHealth": "{n} të tjera te Shëndeti",
 	"home.moreOnStatus": "{n} të tjera te Gjendja",

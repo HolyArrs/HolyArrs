@@ -236,5 +236,10 @@
 	"ui.ask.markFailed": "असफल चिन्ह लगाउनुहोस्",
 	"ui.ask.reset": "रिसेट गर्नुहोस्",
 	"ui.ask.import": "आयात गर्नुहोस्",
-	"ui.chip.excluded": "छुटाइएको"
+	"ui.chip.excluded": "छुटाइएको",
+	"ui.awards.winner": "{award} विजेता",
+	"ui.awards.nominee": "{award} मनोनीत",
+	"ui.awards.count": "{n} {award} पुरस्कार",
+	"ui.reviews.rating": "{n} रेटिङ",
+	"ui.reviews.ratings": "{n} रेटिङ"
 }
