@@ -115,3 +115,47 @@ func TestRemoveHeldClearsStallRecord(t *testing.T) {
 		})
 	}
 }
+
+// After a Download stalls, the next Release (a different name, no streak of
+// its own) is not sent into the same dead route: it is held with the stalled
+// one. Once the route is alive again, it is chosen.
+func TestNextReleaseWaitsAfterAStall(t *testing.T) {
+	old := time.Now().Add(-2 * time.Hour)
+	lf := &liveFeed{}
+	lf.set(feedOf(item(web1080, old, 50, "")))
+	f := seed(t, lf.url(t))
+	slot := &domain.Subject{Type: "slot", ID: f.slotID}
+	if j := runKind(t, f, &Searcher{Store: f.s}, jobs.KindSearchSlot, slot, map[string]any{"choose": false}); j.State != "done" {
+		t.Fatalf("first search %s", j.State)
+	}
+	rel := relByName(t, f, web1080)
+	var proto string
+	if err := f.s.Read().QueryRow("SELECT protocol FROM releases WHERE id = ?", rel.ID).Scan(&proto); err != nil {
+		t.Fatal(err)
+	}
+	dead := map[string]time.Time{}
+	sr := &Searcher{Store: f.s, DeadRoutes: func(context.Context, time.Time) (map[string]time.Time, error) { return dead, nil }}
+	search := func(params map[string]any) (mediafiles.Slot, domain.Release) {
+		t.Helper()
+		exec(t, f, "UPDATE slots SET state = 'wanted', chosen_release_id = NULL, held_release_id = NULL WHERE id = ?", f.slotID)
+		exec(t, f, "UPDATE releases SET state = 'judged', hold_until = NULL WHERE id = ?", rel.ID)
+		if j := runKind(t, f, sr, jobs.KindSearchSlot, slot, params); j.State != "done" {
+			t.Fatalf("search %s", j.State)
+		}
+		return slotState(t, f), relByName(t, f, web1080)
+	}
+	dead[proto] = time.Now().Add(23 * time.Hour)
+	if sl, r := search(nil); sl.State != mediafiles.SlotHeld || r.State != "held" || r.HoldUntil == nil || r.HoldUntil.Sub(dead[proto]).Abs() > time.Minute {
+		t.Fatalf("after a stall: slot %s, release %s until %v", sl.State, r.State, r.HoldUntil)
+	}
+	// A person's own search is never held.
+	if _, r := search(map[string]any{"by_hand": true}); r.State == "held" {
+		t.Fatalf("a hand search was held")
+	}
+	// Another protocol is not affected.
+	dead[proto+"x"], dead[proto] = dead[proto], time.Time{}
+	delete(dead, proto)
+	if sl, _ := search(nil); sl.State != mediafiles.SlotChosen {
+		t.Fatalf("route alive: slot %s", sl.State)
+	}
+}
