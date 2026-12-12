@@ -258,9 +258,6 @@
 	.narrow {
 		max-width: 160px;
 	}
-	.checkline {
-		margin-top: var(--s-4);
-	}
 	.now {
 		display: inline-flex;
 		gap: var(--s-2);

@@ -128,7 +128,7 @@
 			</Field>
 			<p class="xs muted" role="status">{t('settings.api.count', { shown: filterOps(ops, q).length, total: ops.length })}</p>
 			{#each shown as g (g.tag)}
-				<h3 class="tag">{g.tag}</h3>
+				<h3>{g.tag}</h3>
 				<ul class="ops">
 					{#each g.ops as o (o.method + o.path)}
 						{@const id = o.method + ' ' + o.path}
@@ -184,10 +184,6 @@
 	}
 	.address { align-items: center; margin-top: var(--s-2); }
 	.cmd :global(button) { flex: none; min-width: var(--tap); min-height: var(--tap); }
-	.tag {
-		font-size: 0.9375rem;
-		margin: var(--s-4) 0 var(--s-2);
-	}
 	.ops {
 		list-style: none;
 		padding: 0;

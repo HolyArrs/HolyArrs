@@ -723,7 +723,7 @@
 	.fl .folder + .folder { box-shadow: inset 0 1px 0 var(--line); }
 	.fl .folder:hover { background: color-mix(in srgb, var(--text) 3%, transparent); }
 	.fl-groups { display: flex; flex-direction: column; gap: 18px; }
-	.fl-group h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px 6px; color: var(--text-muted); font: 600 13px/1 var(--font-ui); letter-spacing: 0.02em; }
+	.fl-group h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px 6px; }
 	.fl-group h3 .cnt { padding: 3px 8px; border-radius: var(--r-pill); background: var(--surface-2); font-size: 11px; font-variant-numeric: tabular-nums; }
 	.kind { display: none; }
 

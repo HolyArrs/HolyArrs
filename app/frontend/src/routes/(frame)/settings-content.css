@@ -68,7 +68,7 @@
 .settings-content .srow > .txt > :is(.label, label) { font: var(--t-callout); font-weight: 400; color: var(--text); }
 .settings-content .srow > .txt > .hint { color: var(--text-muted); }
 .settings-content .srow > .ctl { justify-self: end; display: flex; align-items: center; gap: 8px; min-width: 0; }
-.settings-content .srow > .ctl > .input { width: 260px; height: 40px; padding-block: 0; }
+.settings-content .srow > .ctl > .input { width: 300px; height: 40px; padding-block: 0; }
 .settings-content .srow > .below { grid-column: 1 / -1; padding-top: 8px; min-width: 0; }
 .settings-content .srow .switch { margin: 0; min-height: 36px; }
 .settings-content .srow > .txt > label { display: block; margin: 0; }
@@ -107,26 +107,37 @@
 .settings-content .sc-form { grid-template-columns: minmax(0, 1fr) !important; }
 .settings-content > section.ui-settings:last-of-type:nth-of-type(odd) { grid-column: auto; }
 /* Fields a page sets side by side stack instead: a label-left row in a half or third of a card squeezes both halves. */
-.settings-content :is(.ui-settings, .card) :is(.two, .three, .pair, .kind-row, .row):has(> .field) {
+.settings-content :is(.ui-settings, .card, .ui-sheet) :is(.two, .three, .pair, .kind-row, .row):has(> .field) {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
 	gap: 0;
 }
 /* The pane's own width decides (not the window's): with the settings sidebar open a wide window can still leave a narrow pane, so label and control only sit side by side when the pane has room for both; otherwise they stack. */
 @container settings (min-width: 600px) {
-	.settings-content :is(.ui-settings, .card) .field {
+	.settings-content :is(.ui-settings, .card, .ui-sheet) .field {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
 		column-gap: 24px;
+		grid-auto-flow: row dense;
+		row-gap: 1px;
 		align-items: center;
-		padding: 8px 0;
+		min-height: 52px;
+		box-sizing: border-box;
+		padding: 7px 0;
 		border-top: 1px solid var(--line);
 	}
-	.settings-content :is(.ui-settings, .card) .field:first-child { border-top: 0; }
-	.settings-content :is(.ui-settings, .card) .field + .field { margin-top: 0; }
-	.settings-content :is(.ui-settings, .card) .field > :first-child { grid-column: 1; grid-row: 1 / span 3; font: var(--t-callout); font-weight: 400; color: var(--text); }
-	.settings-content :is(.ui-settings, .card) .field > :not(:first-child) { grid-column: 2; min-width: 0; }
+	.settings-content :is(.ui-settings, .card, .ui-sheet) .field:first-child { border-top: 0; }
+	.settings-content :is(.ui-settings, .card, .ui-sheet) .field + .field { margin-top: 0; }
+	.settings-content :is(.ui-settings, .card, .ui-sheet) .field > :first-child { grid-column: 1; align-self: end; font: var(--t-callout); font-weight: 400; color: var(--text); }
+	.settings-content :is(.ui-settings, .card, .ui-sheet) .field > :not(:first-child) { grid-column: 2; grid-row: span 2; min-width: 0; }
+	/* Help sits under the label on the left, like .srow. */
+	.settings-content :is(.ui-settings, .card, .ui-sheet) .field > .hint:not(:first-child) { grid-column: 1; grid-row: auto; align-self: start; }
+	.settings-content :is(.ui-settings, .card, .ui-sheet) .field:not(:has(> .hint)) > :first-child { grid-row: span 2; align-self: center; }
 }
+/* Side panels are their own box: rows when the panel is wide enough, stacked when narrow. */
+.settings-content .ui-sheet .body { container: settings / inline-size; }
+/* Headings inside a box (groups of rows): one size and color everywhere. */
+.settings-content :is(.ui-settings, .ui-sheet) h3 { margin: 12px 0 0; font: var(--t-subhead); font-weight: 600; color: var(--text-muted); }
 
 /* On/off rows: every checkbox line reads like a switch row, text on the left and the switch on the right, so a card never mixes ticks and switches. The real checkbox is drawn as the switch. A row of choices (.box, such as Movies / TV shows / Music) keeps its ticks. */
 .settings-content .checkline:not(.box) {

@@ -244,7 +244,7 @@
 			{/snippet}
 		</SettingsCard>
 		<SettingsCard id="approvals" title={t('settings.requests.approvals')}>
-			<h3 class="q-kind">{t('settings.requests.autoApprove')}</h3>
+			<h3>{t('settings.requests.autoApprove')}</h3>
 			{#if people.length}
 				{#each people as r (r.id)}
 					<label class="switch q-shown approve-row">
@@ -318,7 +318,7 @@
 			<SettingsCard id="ask-qualities" title={t('settings.requests.choices')} description={t('settings.requests.choicesDesc')}>
 				{#each lineKinds as k (k.kind)}
 					<div class="q-group">
-						<h3 class="q-kind">{k.title}</h3>
+						<h3>{k.title}</h3>
 						<QualityLines bind:lines={settings.qualities[k.kind]} kind={k.kind} rules={k.rules} folders={k.folders} hint={(l) => lineHint(l, k.plain, k.fourK)} />
 					</div>
 				{/each}
@@ -355,7 +355,7 @@
 		</SettingsCard>
 		<SettingsCard id="my-streaming" title={t('settings.requests.streaming')} description={t('settings.requests.streamingDesc')}>
 			<StreamingServices bind:region={settings.streaming_region} bind:services={settings.streaming_services} bind:skip={settings.skip_on_services} />
-			<h3 class="q-kind">{t('settings.requests.cleanup')}</h3>
+			<h3>{t('settings.requests.cleanup')}</h3>
 			<p class="hint">{t('settings.requests.cleanupDesc')}</p>
 			<StreamingCleanup ready={streamingSaved} {dirty} />
 		</SettingsCard>
@@ -378,12 +378,6 @@
 		display: grid;
 		gap: var(--s-2);
 		padding-block: var(--s-4);
-	}
-	.q-kind {
-		margin: 0;
-		font: var(--t-subhead);
-		font-weight: 600;
-		color: var(--text-muted);
 	}
 	.q-shown {
 		display: inline-flex;
