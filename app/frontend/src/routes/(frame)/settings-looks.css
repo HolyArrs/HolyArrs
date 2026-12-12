@@ -1,0 +1,71 @@
+/* PREVIEW ONLY (remove before PR): two trial looks for every Settings page, from work/releases/1.4.0/settings-redesign/page/ui-looks-10.html.
+   Keyed by data-settings-look on .settings-shell (set by SettingsLookPreview.svelte). No attribute = the current look. */
+
+/* ===== Look 2: inset grouped list (phone settings style) ===== */
+html:has(.settings-shell[data-settings-look='2']) { --bg: #f2f2f7; }
+html[data-theme='dark']:has(.settings-shell[data-settings-look='2']) { --bg: #000; }
+html:has(.settings-shell[data-settings-look='2']) body { background: var(--bg); }
+.settings-shell[data-settings-look='2'] .settings-content.settings-content.settings-content { --sheet-edge: 0 solid transparent; --sheet-r: 12px; --sheet-bg: #fff; --sheet-shadow: none; --line: #e6e6ea; --lk-sub: #6b6b75; }
+html[data-theme='dark'] .settings-shell[data-settings-look='2'] .settings-content.settings-content.settings-content { --sheet-bg: #1c1c1e; --line: #2c2c2e; --lk-sub: #9a9aa6; }
+/* Section heading: small caps above the box; the description moves under the box as a footnote. */
+.settings-shell[data-settings-look='2'] .settings-content.settings-content.settings-content section.ui-settings { display: flex; flex-direction: column; }
+.settings-shell[data-settings-look='2'] .settings-content.settings-content.settings-content section.ui-settings > header { display: contents; }
+.settings-shell[data-settings-look='2'] .settings-content.settings-content.settings-content section.ui-settings > header h2 { order: 0; padding: 0 16px 6px; color: var(--lk-sub); font: 600 12px/1.2 var(--font-ui); text-transform: uppercase; letter-spacing: 0.06em; }
+.settings-shell[data-settings-look='2'] .settings-content.settings-content.settings-content section.ui-settings > :is(.body, .advanced) { order: 1; }
+.settings-shell[data-settings-look='2'] .settings-content.settings-content.settings-content section.ui-settings > header p { order: 2; padding: 6px 16px 0; color: var(--lk-sub); font: 400 12px/1.35 var(--font-ui); }
+.settings-shell[data-settings-look='2'] .settings-content.settings-content.settings-content section.ui-settings > footer { order: 3; }
+.settings-shell[data-settings-look='2'] .settings-content.settings-content.settings-content section.ui-settings > .body { overflow: hidden; }
+/* Group labels inside a box: the same small caps. */
+.settings-shell[data-settings-look='2'] .settings-content.settings-content.settings-content :is(section.ui-settings, .ui-sheet) :is(fieldset > legend, .ui-group > .ui-group-label, h3) { color: var(--lk-sub); font: 600 12px/1.2 var(--font-ui); text-transform: uppercase; letter-spacing: 0.06em; padding: 18px 0 6px; }
+/* Hairlines between rows start 16px in, like a phone list. */
+.settings-shell[data-settings-look='2'] .settings-content.settings-content.settings-content section.ui-settings :is(.field, .srow, .checkline:not(.box)) { border-top: 0 !important; }
+.settings-shell[data-settings-look='2'] .settings-content.settings-content.settings-content section.ui-settings > .body > * + *,
+.settings-shell[data-settings-look='2'] .settings-content.settings-content.settings-content section.ui-settings > .body > form:not(.ask) > * + *,
+.settings-shell[data-settings-look='2'] .settings-content.settings-content.settings-content section.ui-settings :is(.ui-group, .adv-body, [data-testid]) > :is(.field, .checkline:not(.box)) + :is(.field, .checkline:not(.box)) { box-shadow: inset 16px 1px 0 var(--sheet-bg), inset 0 1px 0 var(--line) !important; }
+/* Labels: regular weight, like a phone list. */
+.settings-shell[data-settings-look='2'] .settings-content.settings-content.settings-content section.ui-settings :is(.srow > .txt > :is(.label, label), .field > label:first-child, .field > .label, .field > legend) { font: 400 15px/1.3 var(--font-ui) !important; }
+/* Dropdowns: no box, grey value, end-aligned. */
+.settings-shell[data-settings-look='2'] .settings-content.settings-content.settings-content select.input { border: 0; background-color: transparent; box-shadow: none; color: var(--lk-sub); text-align: end; text-align-last: end; }
+.settings-shell[data-settings-look='2'] .settings-content.settings-content.settings-content select.input:focus-visible { box-shadow: var(--focus-ring); }
+
+/* ===== Look 10: dense compact (tool style) ===== */
+.settings-shell[data-settings-look='10'] .settings-content.settings-content.settings-content { --sheet-r: 8px; --sheet-edge: 1px solid var(--line); font-size: 13px; }
+.settings-shell[data-settings-look='10']:not(.home) { max-width: 760px !important; }
+.settings-shell[data-settings-look='10'] .group-name { font-size: 19px; line-height: 1.25; }
+.settings-shell[data-settings-look='10'] .settings-content.settings-content.settings-content section.ui-settings > header h2 { font: 600 13px/1.2 var(--font-ui); color: var(--text); letter-spacing: normal; }
+.settings-shell[data-settings-look='10'] .settings-content.settings-content.settings-content section.ui-settings > header p { font-size: 12px; }
+.settings-shell[data-settings-look='10'] .settings-content.settings-content.settings-content :is(section.ui-settings, .ui-sheet) :is(fieldset > legend, .ui-group > .ui-group-label, h3) { font: 600 13px/1.3 var(--font-ui); padding: 12px 0 4px; }
+/* Rows: 9px padding, no tall minimum. */
+.settings-shell[data-settings-look='10'] .settings-content.settings-content.settings-content section.ui-settings :is(.body, .adv-body) :is(.field, .srow, .checkline:not(.box)),
+.settings-shell[data-settings-look='10'] .settings-content.settings-content.settings-content section.ui-settings > .body > :is(.srow, .field, ul > li, .row),
+.settings-shell[data-settings-look='10'] .settings-content.settings-content.settings-content section.ui-settings > .body > form:not(.ask) > :is(.srow, .field) { min-height: 0 !important; padding-block: 9px !important; transition: background-color 0.1s; }
+@media (hover: hover) {
+	.settings-shell[data-settings-look='10'] .settings-content.settings-content.settings-content section.ui-settings :is(.field, .srow, .checkline:not(.box)):hover { background: color-mix(in srgb, var(--text) 3%, transparent); }
+}
+.settings-shell[data-settings-look='10'] .settings-content.settings-content.settings-content section.ui-settings :is(.srow > .txt > :is(.label, label), .field > label:first-child, .field > .label, .field > legend) { font: 500 13px/1.3 var(--font-ui) !important; }
+.settings-shell[data-settings-look='10'] .settings-content.settings-content.settings-content section.ui-settings :is(.srow > .txt > .hint, .field > .hint, label.switch .hint, .checkline .hint) { font-size: 12px !important; }
+/* Fields: 30px tall, 13px text, 6px corners; numbers in a fixed-width face. */
+.settings-shell[data-settings-look='10'] .settings-content.settings-content.settings-content :is(input.input:not([type='checkbox'], [type='radio']), select.input) { min-height: 30px; height: 30px; border-radius: 6px; font-size: 13px; padding-block: 0; }
+.settings-shell[data-settings-look='10'] .settings-content.settings-content.settings-content input.input[type='number'] { font-family: ui-monospace, Consolas, monospace !important; max-width: 80px; }
+/* Small switches: 32 x 18, 12px knob. */
+.settings-shell[data-settings-look='10'] .settings-content.settings-content.settings-content .checkline:not(.box) > input[type='checkbox'] { width: 32px; height: 18px; background: radial-gradient(circle at 9px 50%, #fff 0 5.5px, transparent 6.5px), var(--line-strong); }
+.settings-shell[data-settings-look='10'] .settings-content.settings-content.settings-content .checkline:not(.box) > input[type='checkbox']:checked { background: radial-gradient(circle at 23px 50%, #fff 0 5.5px, transparent 6.5px), var(--ha-red-press); }
+[dir='rtl'] .settings-shell[data-settings-look='10'] .settings-content.settings-content.settings-content .checkline:not(.box) > input[type='checkbox'] { background: radial-gradient(circle at 23px 50%, #fff 0 5.5px, transparent 6.5px), var(--line-strong); }
+[dir='rtl'] .settings-shell[data-settings-look='10'] .settings-content.settings-content.settings-content .checkline:not(.box) > input[type='checkbox']:checked { background: radial-gradient(circle at 9px 50%, #fff 0 5.5px, transparent 6.5px), var(--ha-red-press); }
+.settings-shell[data-settings-look='10'] .settings-content.settings-content.settings-content .switch .sw { width: 32px; height: 18px; }
+.settings-shell[data-settings-look='10'] .settings-content.settings-content.settings-content .switch .sw::after { width: 12px; height: 12px; }
+.settings-shell[data-settings-look='10'] .settings-content.settings-content.settings-content .switch input:checked + .sw::after { transform: translateX(calc(14px * var(--dir))); }
+/* Buttons: 30px, 13px. */
+.settings-shell[data-settings-look='10'] .ui-btn { min-height: 30px; height: 30px; font-size: 13px; padding-inline: 12px; }
+/* Touch screens keep 44px targets for fields and buttons. */
+@media (pointer: coarse) {
+	.settings-shell[data-settings-look='10'] .settings-content.settings-content.settings-content :is(input.input:not([type='checkbox'], [type='radio']), select.input) { min-height: 44px; height: 44px; }
+	.settings-shell[data-settings-look='10'] .ui-btn { min-height: 44px; height: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.settings-shell[data-settings-look='10'] .settings-content.settings-content.settings-content section.ui-settings :is(.field, .srow, .checkline) { transition: none; }
+}
+
+/* On/off row names (bold in the current look) follow each look's label style. */
+.settings-shell[data-settings-look='2'] .settings-content.settings-content.settings-content .checkline:not(.box) > span > :is(b, strong) { font: 400 15px/1.3 var(--font-ui); }
+.settings-shell[data-settings-look='10'] .settings-content.settings-content.settings-content .checkline:not(.box) > span > :is(b, strong) { font: 500 13px/1.3 var(--font-ui); }

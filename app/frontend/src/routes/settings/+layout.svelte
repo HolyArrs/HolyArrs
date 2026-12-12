@@ -1,6 +1,9 @@
 <script lang="ts">
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import '../(frame)/settings-content.css';
+	// PREVIEW ONLY (remove before PR): trial Settings looks 2 and 10.
+	import '../(frame)/settings-looks.css';
+	import SettingsLookPreview from './SettingsLookPreview.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import StatusPill from '#lib/ui/StatusPill.svelte';
 	import SettingsCard from '#lib/ui/SettingsCard.svelte';
@@ -35,6 +38,7 @@
 	};
 
 	let { children }: { children: Snippet } = $props();
+	let previewLook = $state(''); // PREVIEW ONLY
 	const current = $derived(appPath(page.url.pathname));
 	const home = $derived(current === '/settings');
 	const currentSection = $derived(sectionFor(sections, current));
@@ -186,7 +190,8 @@
 	</div>
 {/if}
 
-<div class="settings-shell look-fold" class:home>
+<div class="settings-shell look-fold" class:home data-settings-look={previewLook || undefined}>
+	<SettingsLookPreview bind:look={previewLook} /><!-- PREVIEW ONLY -->
 	{#if !home}
 		<div class="group-top">
 			<!-- Settings home is for staff; a member on their own pages goes back Home instead of being bounced. -->
